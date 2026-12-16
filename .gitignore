@@ -7,3 +7,9 @@ __pycache__/
 dubrovin_1983.pdf
 on-the-riemann-theta-function-of-a-trigonal-curve-and-az76vcr1hx.pdf
 0612654v1.pdf
+
+# Third-party paper saved for reference (Buchstaber, Enolskii, Leykin 2000, Russian original)
+faa307.pdf
+
+# Build output of tools/build_pdf.ps1
+tools/_build/

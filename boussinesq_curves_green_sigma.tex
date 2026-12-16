@@ -65,7 +65,8 @@ and $f\,dz$ is a differential on the curve with divisor $\Dd(x)+\Dd^*(x)-2P_\inf
 \item The resolvent as a matrix series, its normalization by quadratic relations, and the resulting formula for a tau function are due to Drinfeld and Sokolov \cite{DS} and, in the form closest to ours, to Bertola, Dubrovin and Yang \cite{BDY}. Zhou \cite{Z} applied this to algebro-geometric solutions of the Gelfand--Dickey hierarchies. Our nonlinear system is a scalar form of the rank-one condition in that setting.
 \item For first-order matrix operators that depend linearly on the spectral parameter $\lambda$, Dubrovin \cite{Du77,Du} found the matrix form of \eqref{eq:intro} and of its divisor. Let $M(\lambda)$ be the matrix of the commuting flow and $R(\lambda,\nu)=\det(\nu-M)$. The contribution of one sheet to Green's matrix on the diagonal is the spectral projector $\adj(\nu-M)/R_\nu$, and a linear combination of its entries, multiplied by $d\lambda$, has double poles at the points at infinity and vanishes at the poles of the eigenfunction and of the dual eigenfunction \cite[Lemma 4.4 and (4.33)]{Du}. Theorems~\ref{thm:green} and~\ref{thm:diff} are the counterparts for scalar operators of order $p$, where the curve has one point at infinity.
 \item A differential with divisor $\Dd+\Dd^*-2P_\infty$ is also used in the theory of the Kadomtsev--Petviashvili (KP) equation to define the dual Baker--Akhiezer function; see \cite{DN}.
-\item That $\wp_{11}$ on a trigonal curve satisfies the Boussinesq equation goes back to Buchstaber, Enolskii and Leykin \cite{BEL00}; see also \cite{BEGO} for cyclic curves of genus four. The Jacobi inversion formulas for trigonal curves are from \cite{EEMOP,BL}; \cite{BL} also treats plane curves with one point at infinity in general. For curves of type $(3,3N+1)$, Bernatska and Skrypnyk \cite{BS} integrate the Boussinesq hierarchy in terms of these $\wp$-functions.
+\item Buchstaber, Enolskii and Leykin \cite{BEL00} treat trigonal curves of both types, $m=3n+1$ and $m=3n+2$ in our notation. From the curve alone, they attach to each point of the Jacobian three polynomials of weights $2g$, $2g+1$ and $2g+2$, whose coefficients are the functions $\wp_{1k}$, $\wp_{2k}$ and their derivatives; the first two solve the Jacobi inversion problem \cite[Theorem 4.1]{BEL00}. They show that $2\wp_{11}$ satisfies the Boussinesq equation \cite[(5.1)]{BEL00}, and state without formulas that the relations of higher weight lead to the Boussinesq hierarchy. So the formulas for $F_m$, $G_m$ and $q_1$ in Theorem~\ref{thm:sigma} are known results, once $Fy+\alpha$ is identified with the first of these polynomials. What we add is this identification, which goes through the Green's function. Later forms of the inversion formulas are in \cite{EEMOP,BEGO,BL}; \cite{BL} also treats plane curves with one point at infinity in general. For curves of type $(3,3N+1)$, Bernatska and Skrypnyk \cite{BS} integrate the Boussinesq hierarchy in terms of these $\wp$-functions.
+\item Nakayashiki \cite{Na} showed that the sigma function of such a curve is, up to the exponential of a quadratic form, a tau function of the KP hierarchy, in which the times enter linearly through the expansion of the holomorphic differentials at $P_\infty$. Theorem~\ref{thm:hier} is the explicit form of this for the Boussinesq flows of \cite{DGU1,DGU2}, with all constants.
 \end{itemize}
 We have not found in the literature the identification of the Green's function with the Jacobi inversion function, the scalar system in Theorem~\ref{thm:nonlin}, or a proof of the expansion for the actual Green's function. Our search was not exhaustive.
 
@@ -362,7 +363,7 @@ is a basis of the holomorphic differentials. Let $u(\Dd)=\sum_{P\in\Dd}\int_{P_\
 \[
 \wp_{ij}(u)=-\partial_{u_i}\partial_{u_j}\log\sigma(u),\qquad \wp_{ijl}=\partial_{u_l}\wp_{ij},
 \]
-where the subscripts are gaps. For a nonspecial divisor $\Dd$ of degree $g$, the Jacobi inversion theorem \cite{EEMOP,BL} states that $\Dd$ is the common zero divisor of
+where the subscripts are gaps. For a nonspecial divisor $\Dd$ of degree $g$, the Jacobi inversion theorem \cite{BEL00,EEMOP,BL} states that $\Dd$ is the common zero divisor of
 \begin{align}
 R_{2g}(z,y;u)&=\varphi_{2g}-\sum_k\wp_{1k}(u)\,\varphi_k,\label{eq:R1}\\
 R_{2g+1}(z,y;u)&=2\varphi_{2g+1}-\sum_k\bigl(\wp_{2k}(u)-\wp_{11k}(u)\bigr)\varphi_k,\qquad u=u(\Dd).\label{eq:R2}
@@ -410,6 +411,14 @@ G_m=\delta_{\varepsilon1}\,z^n-\tfrac12\sum_{\varphi_k=z^ay}\wp_{2k}\,z^a .
 \end{equation}
 For $m=3n+1$ compare (61) of \cite{BS}. Comparing \eqref{eq:greendiff} with Theorem~\ref{thm:tau}(iii) gives the known relation between $\tau$ and $\sigma$ \cite{Na}, restricted to second derivatives in which one variable is $x$. If $P_m$ does contain a multiple of $P_{m-1}$ for $m=3n+2$, \eqref{eq:main1} still holds, but $\partial_{t_2}$ is no longer $\partial_{u_2}$, and the formulas for $q_0$ and $q_1$ change; see Theorem~\ref{thm:hier}(iii).
 
+The polynomials of Buchstaber, Enolskii and Leykin \cite{BEL00} are entries of $\adj(y-J)$. Write $(a_{ij})=\adj(y-J)$, with the normalization of Theorem~\ref{thm:sigma}. By Theorem~\ref{thm:J3}(i), $a_{13}'=a_{23}-a_{12}$, \eqref{eq:main1} and \eqref{eq:main2},
+\begin{align*}
+a_{13}&=\varphi_{2g}-\sum_k\wp_{1k}\,\varphi_k,\\
+2a_{12}&=2\varphi_{2g+1}-\sum_k(\wp_{2k}-\wp_{11k})\,\varphi_k,\qquad
+2a_{23}=2\varphi_{2g+1}-\sum_k(\wp_{2k}+\wp_{11k})\,\varphi_k .
+\end{align*}
+In \cite[Theorem 4.1]{BEL00} these are $\tau$ and, up to sign and the order of the pair, $\rho^{\pm}$. There the variables of weights one and two are called $v_g$ and $v_{g-1}$, so that $\wp_{1k}$ and $\wp_{2k}$ are written $\wp_{g,k}$ and $\wp_{g-1,k}$. The first row of $\adj(y-J)$ vanishes on $\Dd(x)$ and its last column on $\Dd^*(x)$. This is why one of $\rho^{\pm}$ vanishes on a divisor and the other on its image under $u\mapsto-u$. The quadratic identity (2.6) of \cite{BEL00}, which on the curve reads $\rho^+\rho^-=2\tau\,(\cdots)$, is the vanishing of the minor $a_{12}a_{23}-a_{13}a_{22}$ of a matrix of rank one. In \cite{BEL00} the polynomials are constructed from the curve, as a symmetric matrix of rank at most four. Here they come from the commuting operator, and $a_{13}$ is the numerator of the Green's function.
+
 \subsection*{The time-dependent hierarchy}
 In \cite{DGU2} the algebro-geometric solutions of the stationary equations and of the time-dependent flows are written with the Riemann theta function. In terms of $\sigma$ the same solutions have a shorter form, in which every constant is a polynomial in the coefficients of the curve. In this subsection we assume only that the coefficient of $z^{m-1}$ in $T_m$ is zero. Expand at $P_\infty$, in the parameter $\kappa=z^{-1/3}$,
 \begin{equation}\label{eq:expand}
@@ -450,6 +459,12 @@ Comparing the coefficients of $\kappa^{r-1}\,d\kappa$ with \eqref{eq:expand} giv
 
 So every flow of the hierarchy is a straight line on the Jacobian, in a direction that is read off from the expansion of the holomorphic differentials at $P_\infty$, and each $f[r]$ differs from a second logarithmic derivative of $\sigma$ by a constant. The theta function representation in \cite{DGU2} contains the same information in terms of a homology basis: the periods of the normalized differentials of the second kind give the directions, and the vector of Riemann constants enters the argument. None of these appear in Theorem~\ref{thm:hier}, since $\sigma$ does not depend on the homology basis. For numerical values one still writes $\sigma$ as an exponential factor times a theta function, as in the proof of Proposition~\ref{prop:conj}. By \eqref{eq:hier}, $\tau$ and $\sigma(u_0+\sum t_sU_s)$ differ by the exponential of a quadratic form in the times, as far as derivatives containing $x$ are concerned; the full statement is in \cite{Na}.
 
+For the flow $t_2$, part (iii) can be compared with \cite{BEL00}. The curve there is $y^3-P_1y-P_0=0$, so $P_1=-S_m$. Equation (5.1) of \cite{BEL00} states that $U=2\wp_{11}$, as a function of the variables $\xi$ and $\eta$ of weights one and two, satisfies
+\[
+3U_{\eta\eta}+(U_{\xi\xi\xi}-6UU_\xi)_\xi-a\,U_{\xi\eta}-b\,U_{\xi\xi}=0,
+\]
+where $a=0$ and $b=-4s$ if $m=3n+1$, and $a=-2s_*$ and $b=s_*^2$ if $m=3n+2$. Put $\partial_t=\partial_\eta-\tfrac16a\,\partial_\xi$ and $\tilde U=U+\tfrac16b+\tfrac1{72}a^2$. Then $3\tilde U_{tt}+(\tilde U_{\xi\xi\xi}-6\tilde U\tilde U_\xi)_\xi=0$, which is \eqref{eq:bsq} below for $-\tfrac32\tilde U$. In both cases $\partial_t$ is $\partial_{t_2}$ of part (ii), and $-\tfrac32\tilde U$ is $q_1$ of part (iii). (Our $u$ is $-v$ in the notation of \cite{BEL00}; this changes neither the equation nor the line.) So for $q_1$ and the flow $t_2$, part (iii) is contained in \cite{BEL00}, and the agreement is a check of the constants. The formula for $q_0$ and the flows $t_r$ with $r\ge4$ are not given there: the authors state that the relations of higher weight between the $\wp$-functions lead to the Boussinesq hierarchy, and leave the details to later publications.
+
 For example, let $\mathbf e_k$ be the unit vector that belongs to the gap $k$, and let $s_2$ be the coefficient of $z^2$ in $S_m$. For $m=4$ we get $U_2=\mathbf e_2$, $U_4=\tfrac13s_2\mathbf e_2$ and $U_5=\mathbf e_5-\tfrac19s_2^2\mathbf e_1$. For $m=5$ with $s_*=0$ we get $U_2=\mathbf e_2$, $U_4=\mathbf e_4$ and $U_5=\tfrac13s_2\mathbf e_1$. That $U_m$ is a combination of the $U_r$ with $r<m$ expresses that the flow of $P_m$ is stationary.
 
 The first part of the theorem is not special to order three.
@@ -485,7 +500,7 @@ t_2&=-4\wp_{11}^3+3\wp_{11}\wp_{1111}+\tfrac32\wp_{111}^2-\tfrac16\wp_{111111}-\
 The second of these, and the first after using $\wp_{1111}=6\wp_{11}^2-3\wp_{22}$, agree with the relations found in \cite{EEMOP} by expanding the sigma function. (In \cite{EEMOP} the variables $u_1,u_2,u_5$ are called $u_3,u_2,u_1$.) In this way the stationary Boussinesq recursion generates relations on the Jacobian for every $m$. Conversely, the equations \eqref{eq:system} with $f=\Omega_x/dz$ are differential equations for $\wp_{11},\wp_{12},\wp_{15}$.
 
 \subsection*{Formulas for \texorpdfstring{$m=5$ and $m=2$}{m=5 and m=2}}
-The orders $m=3n+2$ are covered by the theorems above in the same way as the orders $m=3n+1$. The literature on trigonal sigma functions and the Boussinesq equation mostly treats the curves with $m=3n+1$ \cite{EEMOP,BS}. For $m=5$, Baldwin, Eilbeck, Gibbons and \^Onishi \cite{BEGO} treat the cyclic curve, in which $S_5=0$. Take
+The orders $m=3n+2$ are covered by the theorems above in the same way as the orders $m=3n+1$. Buchstaber, Enolskii and Leykin \cite{BEL00} treat both types of curves. The later literature on trigonal sigma functions and the Boussinesq equation mostly treats the curves with $m=3n+1$ \cite{EEMOP,BS}. For $m=5$, Baldwin, Eilbeck, Gibbons and \^Onishi \cite{BEGO} treat the cyclic curve, in which $S_5=0$. Take
 \[
 \cF=y^3+(s_2z^2+s_1z+s_0)\,y-(z^5+t_3z^3+t_2z^2+t_1z+t_0),
 \]
@@ -639,7 +654,7 @@ This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Se
 
 \bibitem{BEGO} S. Baldwin, J. C. Eilbeck, J. Gibbons, and Y. \^Onishi, \emph{Abelian functions for cyclic trigonal curves of genus four}, preprint, 2006. arXiv:math/0612654.
 
-\bibitem{BEL00} V. M. Buchstaber, V. Z. Enolskii, and D. V. Leykin, \emph{Uniformization of Jacobi varieties of trigonal curves and nonlinear equations}, Funct. Anal. Appl. \textbf{34} (2000), 159--171.
+\bibitem{BEL00} V. M. Buchstaber, V. Z. Enolskii, and D. V. Leykin, \emph{Uniformization of Jacobi varieties of trigonal curves and nonlinear differential equations}, Funct. Anal. Appl. \textbf{34} (2000), 159--171. Russian original: Funktsional. Anal. i Prilozhen. \textbf{34} (2000), no. 3, 1--16.
 
 \bibitem{BEL} V. M. Buchstaber, V. Z. Enolskii, and D. V. Leykin, \emph{Multi-dimensional sigma-functions}, preprint, 2012. arXiv:1208.0990.
 

@@ -1,0 +1,94 @@
+# CLAUDE.md: Boussinesq curves, Green's functions and sigma functions
+
+Read README.md first. It says what each file is and how to run things.
+
+## What this is
+
+- A draft mathematics paper by Ronnie Dickson (RD), written with Claude in December 2026. It follows up RD's two
+  1999 papers with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198, 51-108, and
+  Rev. Math. Phys. 11, 823-879, arXiv:solv-int/9809004).
+- It is personal work. It has nothing to do with RD's employer or its data. Keep its files out of any work folder.
+- The repository is private: https://github.com/ronnie-canopy/boussinesq. Nothing has been posted publicly or sent to
+  anyone. RD decides when that happens.
+
+## Rules for working here
+
+- **Write self-contained text** (RD: "who is their? These comments are not self contained"). Name people and papers
+  in full, in the paper, in commit messages and in replies. Not "their conjecture" but "Conjecture 3 of Bernatska and
+  Skrypnyk (arXiv:2507.19179)".
+- **Do not overstate what is new.** RD asked three times whether the paper is new work or a survey. The list under
+  "What is new, and what is known" below is the current answer. Before adding a claim of novelty, read the paper
+  that is most likely to contain it. If it cannot be read, say so in the draft's wording.
+- **Every formula in the paper is backed by a script** in `checks/`, or the README says it is not. A new formula
+  gets a check before it goes in. Prefer exact rational arithmetic to floating point.
+- **The `.tex` file is the source of truth.** The PDF is built from it by `tools/build_pdf.ps1`. After a build, look
+  at the pages that changed: a wide display formula can run off the page, since the PDF is made from HTML.
+- No LaTeX is installed on RD's machine, so the `.tex` has never been compiled by LaTeX. The converter in `tools/`
+  understands only the commands the paper uses; it prints any command it did not understand.
+- Python: `C:\venvs\BaseVenv\Scripts\python.exe`. Lint with `ruff check --fix`. Never run `ruff format`.
+- Papers by other authors that RD saves in this folder are listed in `.gitignore` and are not committed (publishers'
+  copyright). Add a new one to `.gitignore` before the next commit.
+- Text copied from a PDF can be unreadable when the fonts are encoded oddly. The Russian original of Buchstaber,
+  Enolskii and Leykin (2000) was like this: split it into one-page PDFs and read the pages as images.
+
+## Notation of the paper
+
+- `L_3 = d^3 + q_1 d + (1/2) q_1' + q_0`. `P_m` commutes with it, `m = 3n + 1` or `3n + 2`.
+- Curve: `F(z, y) = y^3 + S_m(z) y - T_m(z) = 0`. Genus `g = m - 1`. Weights: `z` has 3, `y` has `m`.
+- `J` is the matrix of `P_m` on the jets `(psi, psi', psi'')` of solutions of `L_3 psi = z psi`. `F(z, y) = det(y - J)`.
+- The gaps are the positive integers that are not of the form `3a + mb`. For a gap `k`, `phi_k` is the monomial of
+  weight `2g - 1 - k`, and `du_k = -phi_k dz / F_y`.
+- The Green's function on the diagonal is `(F_m y + alpha_m) / F_y`, and `F_m y + alpha_m` is the (1,3) entry of
+  `adj(y - J)`.
+- `D(x)` is the divisor of zeros of the Baker-Akhiezer function, `D*(x)` that of the adjoint equation.
+
+## What is new, and what is known
+
+State of knowledge on 2026-12-15, after reading the papers listed below. The search was not exhaustive.
+
+**Not found in the literature:**
+
+- The diagonal Green's function of `L_3` as a differential on the curve, with divisor `D + D* - 2 P_infinity`, and its
+  numerator as the first Jacobi inversion function (Theorems 4.1, 4.4, 7.2). Dubrovin (1983) has the counterpart
+  for first-order matrix operators.
+- A proof, with convergence, of the expansion that Karl Unterkofler conjectured in his 1999 Habilitationsschrift
+  (Conjecture 5.6 there), for the actual Green's function (Theorems 6.1 to 6.3).
+- The scalar nonlinear system for the pair `(f, h)` (Theorem 5.1).
+- Real bounded solutions from real curves with `g + 1` ovals; the answers to Conjectures 2 and 3 of Bernatska and
+  Skrypnyk (arXiv:2507.19179); the numerical counterexample to their Conjecture 3 (Section 8).
+
+**Known, and credited in the draft:**
+
+- `S_m` and `T_m` by integrating factors: Karl Unterkofler found them first. The symmetric Wronskian formulas are
+  from the 1999 papers.
+- The three polynomials of weights `2g`, `2g + 1`, `2g + 2` that solve the inversion problem on a trigonal curve,
+  with coefficients `wp_1k`, `wp_2k`: Buchstaber, Enolskii and Leykin, Funct. Anal. Appl. 34 (2000), Theorem 4.1,
+  for both `m = 3n + 1` and `m = 3n + 2`. In the draft they are the entries (1,3), (1,2), (2,3) of `adj(y - J)`.
+- `2 wp_11` satisfies the Boussinesq equation: the same paper, equation (5.1), including the coefficient of weight
+  one when `m = 3n + 2`. It agrees with Theorem 7.3(iii) for `q_1` and the flow `t_2`. The paper states that the
+  relations of higher weight give the Boussinesq hierarchy, without formulas.
+- The sigma function is a tau function, with times entering linearly: Nakayashiki, arXiv:0904.0846. So
+  **Theorem 7.3 is an explicit form of known results, not a new theorem.** What it adds: the directions `U_r` and
+  the constants for the flows of the 1999 papers, and the formula for `q_0` when `m = 3n + 2` is not normalized.
+- The formal resolvent expansion: Gelfand and Dickey; Drinfeld and Sokolov; Bertola, Dubrovin and Yang.
+
+**Papers read in full for this:** Matveev and Smirnov (Lett. Math. Phys. 14, 1987); Dubrovin, "Matrix finite-zone
+operators" (1983); Baldwin, Eilbeck, Gibbons and Onishi (arXiv:math/0612654); Buchstaber, Enolskii and Leykin (2000,
+in Russian); Bernatska and Leykin (arXiv:2212.14492); Bernatska and Skrypnyk (arXiv:2507.19179); Unterkofler's
+Habilitationsschrift (1999).
+
+## Open, for RD
+
+- Fritz Gesztesy and Karl Unterkofler have not seen the draft. Karl's conjecture and formula are central to it:
+  RD is considering asking him to be a coauthor.
+- The draft says the integrating factor `beta` is misprinted in the 1999 Math. Nachr. paper (three terms missing).
+  Karl or Fritz should confirm.
+- Write to Julia Bernatska and Taras Skrypnyk before anything is public: the draft says their Conjecture 3 fails on
+  their own first example.
+- That counterexample is numerical (periods to about 13 digits), not a proof with interval arithmetic.
+- Proposition 7.4 (operators of any order) has a proof but no numerical test.
+- Question 5 of the draft: for which `m` does the family contain real curves with `g + 1` ovals? Yes for `m = 2`
+  and `m = 4`. For `m = 5` a search found three finite ovals, not four.
+- The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
+  number only.
+- The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.
