@@ -111,6 +111,9 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   components, exist for every convex lattice Newton polygon. The original papers (Itenberg and Viro, Math.
   Intelligencer 18 (1996); Mikhalkin, Ann. of Math. 151 (2000), Corollary A4) were not read. The draft claims the
   formulas only, and says existence is not new. The literature was not searched for the formulas themselves.
+- Proposition 10.6 (2026-12-16): for `m = 3n + 2` and `s_* = 0` at most `3n` compact ovals, so no curve with g + 1
+  ovals. Not compared with the literature on real trigonal curves (or on amoebas and Harnack curves with a vanishing
+  interior coefficient, which is where it would most likely be known).
 - Proposition 10.5: Conjecture 3 of Bernatska and Skrypnyk holds if and only if sigma has no zeros on the torus
   u[K] + R^g (the converse needs density of the plane and a transversal zero).
 
@@ -143,7 +146,10 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   `Delta(eps) = Res_z(-4 S^3 - 27 T^2, 3 T'^2 + S S'^2)`, computed exactly by `check_m_curves.py` (`eps_0 = 1.4651,
   3.7264, 2868.6, 16672, 8.99e7, 8.53e8` for `m = 4, 5, 7, 8, 10, 11`; sharp for `m = 4, 5`). The `eps` used for
   `m = 13, 14, 16` were small only because of the floating-point pre-screen. The construction always gives `s_* < 0` for `m = 3n + 2`.
-  Open (now Question 3): `m = 3n + 2` with `s_* = 0`. Both PDFs were rebuilt with LaTeX on the Mac on
+  Question 3 (`m = 3n + 2` with `s_* = 0`) was answered on 2026-12-16 by Proposition 10.6 (`prop:sstar`, new
+  subsection at the end of Section 10, so no number changed): no, at most `3n` compact ovals. Question 3 now asks
+  whether `3n` is attained (for `m = 5` only 2 were found, by an exact count and a random search).
+  `checks/check_s_star_zero.py`. Literature not searched for this statement. Both PDFs were rebuilt with LaTeX on the Mac on
   2026-12-15, after the two branches were merged (`sh tools/build_pdf.sh` now builds every paper): no overfull
   boxes or undefined references.
 - The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
@@ -378,6 +384,14 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     novelty, and `sh tools/build_pdf.sh --no-status boussinesq_spectral_theory` writes a copy without the status
     notes (`boussinesq_spectral_theory_no_status.pdf`, not committed). Revisit the introduction's paragraph "What is
     known, and what was not checked" when the literature search (item 1) is done.
+
+18. A discrete analogue (RD asked on 2026-12-16: "as KdV is to Toda lattice, is there a discrete analog of
+    Boussinesq"). Claude's answer, from memory and not checked: the counterpart of `L_3` is a difference operator
+    with one diagonal above and two below, whose commuting operators have trigonal curves (van Moerbeke and Mumford,
+    Acta Math. 1979); its flows are three-field lattices (Bogoyavlensky, Blaszak-Marciniak); the fully discrete
+    lattice Boussinesq equation is due to Nijhoff, Papageorgiou, Capel and Quispel (about 1992), classified by
+    Hietarinta (about 2011). A spectral theory of that difference operator with a xi-function would be the
+    counterpart of paper 2. Nothing was read.
 
 ## Moving between computers
 
