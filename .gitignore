@@ -1,0 +1,8 @@
+# Python and linter caches
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# Published papers by other authors, kept locally for reference (copyright of their publishers)
+dubrovin_1983.pdf
+on-the-riemann-theta-function-of-a-trigonal-curve-and-az76vcr1hx.pdf
