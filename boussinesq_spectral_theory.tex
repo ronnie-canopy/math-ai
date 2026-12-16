@@ -94,6 +94,8 @@ is minus the derivative of the Floquet exponent; this gives the density of state
 exactly on the spectrum of multiplicity three, and an expansion at infinity whose coefficients are the averages of
 the $a_k$.
 \item Theorems of Borg type (Section~\ref{sec:unique}).
+\item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
+periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
 \item Operators of any odd order (Section~\ref{sec:odd}): the description of the spectrum at high energy carries
 over, with a Lagrange form of signature $(k+1,k)$ or $(k,k+1)$ for order $2k+1$.
 \end{enumerate}
@@ -1510,10 +1512,80 @@ whether $D$ can be recovered from it was not studied.
 \end{status}
 
 \section{The non-self-adjoint case}
-The real solutions of the companion paper (Theorem 10.1 there, $q_0,q_1$ real) give a non-self-adjoint $L_3$.
+The real solutions of the companion paper (Theorem 10.1 there, $q_0,q_1$ real) give a non-self-adjoint $L_3$. With
+$q_0$ real, $H=iL_3=H_0+iq_0$, where $H_0$ is the operator of Lemma~\ref{lem:sa} with $p=0$.
+
+\begin{proposition}\label{prop:nsa}
+Let $q_1$ and $q_0$ be real, smooth and bounded with all derivatives, and $H=iL_3$ on $W^{3,2}(\R)$.
+\begin{enumerate}
+\item[(i)] $H$ is closed, its spectrum lies in the strip $\inf q_0\le\operatorname{Im}\lambda\le\sup q_0$, and
+$\|(H-\lambda)^{-1}\|\le1/d(\lambda)$, where $d(\lambda)$ is the distance of $\operatorname{Im}\lambda$ from
+$[\inf q_0,\sup q_0]$.
+\item[(ii)] The spectrum is symmetric under $\lambda\mapsto-\bar\lambda$.
+\item[(iii)] Let the coefficients have period $1$. Then $\lambda\in\sigma(H)$ if and only if the monodromy matrix
+$M(\lambda)$ has an eigenvalue of modulus one. There are $R$ and $s_0$ such that $\sigma(H)\cap\{|\operatorname{Re}
+\lambda|>R\}$ is one curve $\{\lambda(s):|s|>s_0\}$, $s$ real, with
+\[
+\lambda(s)=s^3-\langle q_1\rangle s+i\langle q_0\rangle-\frac i3\,\bigl(\langle q_0q_1\rangle-\langle q_0\rangle\langle
+q_1\rangle\bigr)\,s^{-2}+c_3s^{-3}+O(s^{-4}),
+\]
+with a real $c_3$. So $\operatorname{Im}\lambda\to\langle q_0\rangle$ at high energy.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $iq_0$ is bounded, so $H$ is closed on the domain of $H_0$, and $H^*=H_0-iq_0$. For $f\in W^{3,2}$,
+$\operatorname{Im}\langle(H-\lambda)f,f\rangle=\langle(q_0-\operatorname{Im}\lambda)f,f\rangle$, whose modulus is at
+least $d(\lambda)\|f\|^2$; so $\|(H-\lambda)f\|\ge d(\lambda)\|f\|$, and the same holds for $H^*-\bar\lambda$. If
+$d(\lambda)>0$, $H-\lambda$ is injective with closed range, and the range is dense because $\ker(H^*-\bar\lambda)=0$.
+
+(ii) The coefficients of $L_3$ are real, so complex conjugation $C$ satisfies $CHC=-H$, and $C(H-\lambda)^{-1}C=
+-(H+\bar\lambda)^{-1}$.
+
+(iii) If no multiplier has modulus one, the periodic system has an exponential dichotomy on $\R$ \cite[Ch.~1]{Co},
+and its Green's matrix, which decays exponentially, gives a bounded inverse of $H-\lambda$, as in the proof of
+Lemma~\ref{lem:weyl}. If $\rho$ is a multiplier with $|\rho|=1$, the Floquet solution $u$ is bounded with its
+derivatives, and $u_L(x)=\theta(x/L)u(x)$ with a fixed cut-off $\theta\in C_c^\infty$ satisfies
+$\|(H-\lambda)u_L\|/\|u_L\|=O(L^{-1})$, so $\lambda\in\sigma(H)$.
+
+For $|\operatorname{Re}\lambda|$ large and $|\operatorname{Im}\lambda|\le\sup|q_0|+1$, the proof of
+Theorem~\ref{thm:ac}(i) applies without change, since it uses only bounds on the coefficients: the solutions split into
+three lines, and the jets of two of them grow or decay by a factor $e^{\pm c|\lambda|^{1/3}}$ over a period, so only
+the multiplier $\rho_c$ of the central line can have modulus one. As in the proof of
+Proposition~\ref{prop:avg}(iv), $\log\rho_c=\zeta_c+\int_0^1(\Lambda_N)_{cc}\,dx+O(\zeta_c^{-N})$, where $\zeta_c$ is the
+cube root of $z=-i\lambda$ near the imaginary axis. The averages of the coefficients of the formal series
+$(\Lambda_N)_{cc}$ are differential polynomials in $q_0$, $q_1$, modulo derivatives, and the same polynomials for
+each of the three roots. For real $q_1$ and imaginary $q_0$ they are given by Proposition~\ref{prop:avg}(iv); an
+identity between such averages that holds for all real $q_1$ and imaginary $q_0$ is an identity of polynomials, so it
+holds for real $q_0$ as well. Hence
+$w=\log\rho_c=\zeta_c-\frac{\langle q_1\rangle}{3\zeta_c}-\frac{\langle q_0\rangle}{3\zeta_c^2}-\frac{\langle
+q_0q_1\rangle}{9\zeta_c^4}+O(\zeta_c^{-5})$, now with real $q_0$. The spectrum is where $w=is$ with real $s$;
+inverting the series and $\lambda=i\zeta_c^3$ gives the expansion.
+\end{proof}
+
+For constant coefficients the curve is exactly $\lambda=s^3-q_1s+iq_0$, so the term in $s^{-2}$ measures the
+correlation of $q_0$ and $q_1$. At low energy the spectrum can leave the line $\operatorname{Im}\lambda=\langle
+q_0\rangle$, but never the strip of (i).
+
 \begin{status}
-Open. The Herglotz argument fails. Possible replacements: the argument principle on the curve, or the
-non-self-adjoint Weyl--Titchmarsh theory of Clark and Gesztesy for Dirac-type operators \cite{CG}.
+(i)--(iii) added on 2026-12-16. (i), (ii) and the first statement of (iii) are proved above. The expansion in (iii)
+is proved only in outline: the step that carries the averaged coefficients over from imaginary to real $q_0$ uses the
+fact that the three diagonal entries of the formal diagonalization of \cite{Dpaper} are one formal series evaluated at
+the three roots, which was not checked against the construction there. Tested by the script
+\texttt{check\_nonselfadjoint.py} in \texttt{spectral/checks} for $q_1=2+3\cos2\pi x+\sin4\pi x$,
+$q_0=\frac12+2\cos2\pi x+\frac7{10}\sin4\pi x$ ($\langle q_0q_1\rangle-\langle q_0\rangle\langle q_1\rangle=3.35$):
+(C) exactly, the inversion of the series; (A) independent of the Floquet theory, the 355 eigenvalues with
+$|\operatorname{Re}\lambda|<21600$ of $H$ on a circle of 40 periods (a non-Hermitian matrix in 763 exponentials) have
+$0.4717\le\operatorname{Im}\lambda\le0.5829$, inside the strip $[-1.85,2.85]$, and those with
+$|\operatorname{Re}\lambda|>1000$ lie on the curve to $3.3\,s^{-4}$; (B) at $\operatorname{Re}\lambda=\pm30,\dots,\pm10^4$
+the imaginary part where the central multiplier has modulus one gives $(\operatorname{Im}\lambda-\langle
+q_0\rangle)s^2=-1.1155$ at $\pm3000$ against $-\frac{3.35}3=-1.1167$, the remainder times $s^4$ stays below $15$, and
+the values at $\pm\operatorname{Re}\lambda$ agree, as (ii) requires. Not done: the Green's function and a substitute for
+$\xi$. The Herglotz argument fails; possible replacements are the argument principle on the curve, or the
+non-self-adjoint Weyl--Titchmarsh theory of Clark and Gesztesy for Dirac-type operators \cite{CG}. The literature on
+non-self-adjoint periodic differential operators (for example the work of Rofe-Beketov, and for Hill operators with
+complex potentials that of Shkalikov and of Djakov and Mityagin) was not consulted; the references are given from
+memory.
 \end{status}
 
 \section{Operators of any odd order}\label{sec:odd}

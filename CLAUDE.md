@@ -361,9 +361,13 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     Appl. Math. 35, 1982); the trace formula integrated over `x` should give the conserved quantities.
 13. Done on 2026-12-16 for odd order at high energy (Section 8). Left open: the expansion of `G_H` and the trace
     formulas for order >= 5, a test for n >= 7, and even order.
-14. The non-self-adjoint case (real `q_0`, Section 7 of the draft): Lemma 5.3 has a bilinear version, but there is no
-    Herglotz property. The contour argument of Theorem 4.6 does not use self-adjointness, so a version with `arg G`
-    may survive.
+14. The non-self-adjoint case. Done in part on 2026-12-16: Proposition 7.1 (`prop:nsa`): spectrum in the strip
+    `inf q_0 <= Im lam <= sup q_0` (numerical range), symmetric under `lam -> -conj(lam)`; for periodic coefficients
+    `lam` is in the spectrum iff a multiplier has modulus one, and at high energy the spectrum is the curve
+    `lam(s) = s^3 - <q_1> s + i <q_0> - (i/3) cov(q_0, q_1) s^-2 + c_3 s^-3 + O(s^-4)`
+    (`check_nonselfadjoint.py`). The expansion is proved only in outline: it assumes that the three diagonal entries
+    of the formal diagonalization of paper 1 are one series at the three roots (not checked). Open: the Green's
+    function and a substitute for `xi`; the literature (Rofe-Beketov; Shkalikov; Djakov and Mityagin, from memory).
 15. `xi` and the Dirichlet divisor: for finite-gap Schroedinger operators `xi` encodes the Dirichlet points. Here the
     zeros of `G` are the divisor `D + D*` of the first paper, off the real axis; an argument-principle formula could
     relate `xi` to them.
