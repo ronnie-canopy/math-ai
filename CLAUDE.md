@@ -547,8 +547,11 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       Sussmann (1972), Jurdjevic and Kupka (1981).
   - Notation (RD, 2026-12-16: "switch both papers to the q_{1,x} notation", as in the 1999 papers). In both `.tex` files the
     x-derivatives of `q_0`, `q_1` and `p` are subscripts (`q_{1,x}`, `q_{1,xx}`, `p_x`; `q_{1,x}^\sharp`); `q_1^{(m)}` stays for a
-    general order. Keep this in new text. Primes remain for other functions (`u'`, `psi'`, `F'`, `D'(lambda)`). The scripts, the
-    README and the older notes in this file still write `q_1'`, which means the same.
+    general order. Then (RD, the same day: "convert F', G' and psi' to subscripts too"): `F_x`, `G_{xx}`, `psi_x`, `psi^*_x` in both
+    papers, and with them in the first paper `f_x`, `\hat f_{j,x}`, `a_{k,x}`, `S_x`, `T_x`, `g[m]_x`, `\Omega_{km,x}`. Keep this in
+    new text. Primes remain for functions of one variable (`u'`, `s'`, `\wp'`, `D'(lambda)`, the fixed eigenfunction `varphi` of
+    Proposition 5.13), vectors and matrices (`w'`, `J'`, `\Pi'`) and `B(u, v)'`. The scripts, the README and the older notes in
+    this file still write `q_1'`, which means the same.
   - Statements of the second paper that are still made without a full written proof: none known, apart from what
     each status note marks (for example the count of conditions and the numerical eigenvalue in the discussion of
     Proposition 5.12). Open questions, as opposed to unproven statements: the zeros of `\mathcal N` in

@@ -158,8 +158,8 @@ Throughout, $q_1$ is real and $q_0=ip$ with $p$ real, so that
 Hu=iu'''+iq_1u'+\tfrac i2q_{1,x}u-pu .
 \]
 Derivatives of the coefficients $q_0$, $q_1$, $p$ with respect to $x$ are written as subscripts, $q_{1,x}$, $q_{1,xx}$ and
-so on, and $q_1^{(j)}$ is the derivative of order $j$. For functions of one variable, such as $u$ here or a function of
-$\lambda$, a prime denotes the derivative.
+so on, and $q_1^{(j)}$ is the derivative of order $j$; in the same way $\psi_x$ for a solution $\psi(x,\lambda)$. For
+functions of one variable, such as $u$ here or a function of $\lambda$, a prime denotes the derivative.
 
 \begin{lemma}\label{lem:sa}
 If $q_1$, $q_{1,x}$ and $p$ are bounded, $H$ is self-adjoint on the Sobolev space $W^{3,2}(\R)$.
@@ -1015,7 +1015,7 @@ the first-order term in $c$ of $\frac1\pi\arg\frac1{2\pi}\int_\R\frac{dk}{k^3-ck
 $q_1=c$.
 
 (v) The Floquet solution of $L_3\psi=z\psi$ on the sheet $y$ satisfies $P_2\psi=y\psi$ with $P_2=\partial^2-2W$, that
-is, the Lam\'e equation $-\psi''+2W\psi=-y\psi$. Its multiplier has modulus one exactly when $-y$ lies in the
+is, the Lam\'e equation $-\psi_{xx}+2W\psi=-y\psi$. Its multiplier has modulus one exactly when $-y$ lies in the
 spectrum of the Hill operator $-\partial^2+2\wp(x+\omega_3)$, which is $[-e_1,-e_2]\cup[-e_3,\infty)$, the band
 edges $-e_j$ belonging to the periodic or antiperiodic eigenfunctions $(W-e_j)^{1/2}$ \cite{MW}. So the
 multiplier of the sheet $y$ has modulus one exactly when $y$ is real and $P(y)=4(y-e_1)(y-e_2)(y-e_3)\le0$. For
@@ -1126,7 +1126,7 @@ $d=0.7$ in 30 digits: $\xi=\frac12$ on $\mathfrak S_3=(-2.7,1.3)$ to 25 digits a
 
 Benchmark of the numerical method. The numerical checks compute $G_H$ from the monodromy matrix and the projector
 onto the solutions that decay at $+\infty$. The script \texttt{check\_hill\_benchmark.py} in
-\texttt{spectral/checks} applies the same code to Hill operators $-\psi''+V\psi$, where the answers are classical. For the Lam\'e potential $V=2\wp(x+\omega_3)$ it
+\texttt{spectral/checks} applies the same code to Hill operators $-\psi_{xx}+V\psi$, where the answers are classical. For the Lam\'e potential $V=2\wp(x+\omega_3)$ it
 reproduces the finite-gap Green's function $G^2=-(E+\wp)^2/(4\prod_j(E+e_j))$ to $4\cdot10^{-12}$, and $\xi=\frac12$
 on the bands, $\xi\in\{0,1\}$ in the gap with the jump at the Dirichlet point $-\wp(x+\omega_3)$. For the Mathieu
 potential $V=3\cos2\pi x$, which is not finite-gap, $\xi=\frac12$ at the band midpoints to $5\cdot10^{-9}$, and the
@@ -1508,7 +1508,7 @@ followed continuously, to $8\cdot10^{-6}$. (C) $\gamma=0$ at the 32 of 61 points
 of modulus one for the first potential, and $\gamma>0$, equal to the logarithm of the largest modulus, at the others.
 (D) On the rays $\arg\lambda=0,\frac\pi2,\pi$ with $|\lambda|$ from $10^2$ to $3\cdot10^4$, the remainder after the
 term in $\zeta_+^{-5}$, times $|\zeta_+|^6$, stays bounded; times $|\zeta_+|^5$ it decreases to $0.1$. Not tested:
-quasi-periodic coefficients, for which the counterpart of $w$ is the average of $\psi_-'/\psi_-$.
+quasi-periodic coefficients, for which the counterpart of $w$ is the average of $\psi_{-,x}/\psi_-$.
 \end{status}
 
 \subsection*{Coefficients with compact support}
@@ -1686,7 +1686,7 @@ $\beta(t)=\exp\bigl(1-\frac1{1-t^2}\bigr)$ for $|t|<1$ and $0$ otherwise, and $a
 complex $\lambda$ and at $\lambda=\pm150,\pm600$, with $D'$ from a difference quotient of fourth order, to
 $4\cdot10^{-7}$; $B(\psi,\chi)=3\zeta^2D$ to $10^{-10}$. (B) At $\lambda=\pm60,\pm150,\pm600$ the bounded solution
 is computed at each $x$ as the solution orthogonal to $\psi$ and $\chi$ for $B$; the integral of
-$\operatorname{Im}(\varphi'/\varphi)-k$ over $\R$ is $\arg T$, and $e^{i\arg T}$ agrees with $\bar D/D$ to
+$\operatorname{Im}(\varphi_x/\varphi)-k$ over $\R$ is $\arg T$, and $e^{i\arg T}$ agrees with $\bar D/D$ to
 $2\cdot10^{-11}$, although $|D|$ is between $0.76$ and $0.94$; part (iv) holds to $10^{-6}$; and
 $|3k^2|\varphi|^2-1|$ is at most $1.6\,k^{-2}$ on the whole line, which tests Theorem~\ref{thm:ac}(iii) for coefficients
 that are not periodic. (C) On the rays $\arg\lambda=0,\frac\pi2,\pi$ with $|\lambda|=10^3,10^4,10^5$ the remainder of
@@ -2190,7 +2190,7 @@ with $\alpha=\alpha(\lambda)$ and $\beta=\beta(\lambda)$. Let $n(\zeta)=3\zeta^2
 \begin{proposition}\label{prop:cs}
 \begin{enumerate}
 \item[(i)] $n$ is the restriction to the sector $|\arg\zeta|\le\frac\pi6$ of an entire function of $\zeta$, and
-$n(0)=\psi_0''(a)$, where $\psi_0$ is the solution of $L_3\psi_0=0$ with $\psi_0=1$ for $x\le-a$. For real
+$n(0)=\psi_{0,xx}(a)$, where $\psi_0$ is the solution of $L_3\psi_0=0$ with $\psi_0=1$ for $x\le-a$. For real
 $\lambda\ne0$,
 \[
 k^2|\alpha|^2=2\operatorname{Re}\bigl(\zeta^2D\,\bar\beta\bigr) .
@@ -2230,7 +2230,7 @@ T(\lambda)=e^{-2\pi i\,\xi_K(\lambda)},\qquad
 \xi_K'(\lambda)=-\frac1{2\pi}\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx .
 \]
 $\xi_K$ jumps by $-1$ at each eigenvalue $\lambda_j$ and by $\frac{2-m}3$ at $0$, where $m\ge0$ is the order of the
-zero of $n$ at $\zeta=0$ (so by $\frac23$ if $\psi_0''(a)\ne0$), and
+zero of $n$ at $\zeta=0$ (so by $\frac23$ if $\psi_{0,xx}(a)\ne0$), and
 \[
 \xi_K(t)=\mp\frac{\int q_1}{6\pi}\,|t|^{-1/3}-\frac{\int p}{6\pi}\,|t|^{-2/3}+O\bigl(|t|^{-4/3}\bigr),\qquad t\to\pm\infty .
 \]
@@ -2243,7 +2243,7 @@ $\Sigma'$,
 \end{proposition}
 
 \begin{proof}
-(i) By \eqref{eq:Bright} at $x=a$, $n(\zeta)=(\psi''+\zeta\psi'+\zeta^2\psi)(a)\,e^{-\zeta a}$. The jet of $\psi$ at $a$
+(i) By \eqref{eq:Bright} at $x=a$, $n(\zeta)=(\psi_{xx}+\zeta\psi_x+\zeta^2\psi)(a)\,e^{-\zeta a}$. The jet of $\psi$ at $a$
 is the solution at $a$ of an equation whose coefficients are polynomials in $\zeta$ (through $z=\zeta^3$), with the
 jet $(1,\zeta,\zeta^2)e^{-\zeta a}$ at $-a$; so it is entire in $\zeta$, and at $\zeta=0$ it is the jet of $\psi_0$.
 
@@ -2345,8 +2345,8 @@ $D=0$ is three real conditions and not two. With the one real unknown $\lambda$ 
 the coefficients. This is a count and not a theorem. If $q_1$ and $p$ are even, then
 $\chi(x)=\overline{\psi(-x)}$, and $B(\psi,\chi)$ at $x=0$, with $B(\psi,\psi)=0$, gives
 \[
-3\zeta^2D=\psi(0)^2\bigl(2r^2+2i(w+ry)\bigr),\qquad\frac{\psi'(0)}{\psi(0)}=r+iy,\quad
-w=\operatorname{Im}\frac{\psi''(0)}{\psi(0)} ;
+3\zeta^2D=\psi(0)^2\bigl(2r^2+2i(w+ry)\bigr),\qquad\frac{\psi_x(0)}{\psi(0)}=r+iy,\quad
+w=\operatorname{Im}\frac{\psi_{xx}(0)}{\psi(0)} ;
 \]
 so, where $\psi(0)\ne0$, $D=0$ if and only if $r=0$ and $w=0$: two real conditions on $\lambda$ and the coefficients. In a family of even
 coefficients with one real parameter, eigenvalues are then to be expected at isolated values of the parameter, and

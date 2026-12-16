@@ -41,18 +41,18 @@ For the Schr\"odinger operator $L_2=\partial^2+u$ with an algebro-geometric pote
 \begin{equation}\label{eq:L3}
 L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0 .
 \end{equation}
-Derivatives of the coefficients with respect to $x$ are written as subscripts, $q_{1,x}$, $q_{1,xx}$ and so on, and $q_1^{(j)}$ is the derivative of order $j$; for other functions of $x$ a prime denotes the derivative.
+Derivatives with respect to $x$ of the coefficients, of the eigenfunctions and of other scalar functions of $(z,x)$ are written as subscripts, $q_{1,x}$, $\psi_x$, $F_{xx}$ and so on, and $q_1^{(j)}$, $\psi^{(j)}$ are the derivatives of order $j$. For vectors and matrices, and for functions of one variable, a prime denotes the derivative.
 
 The algebro-geometric solutions of this hierarchy were treated in \cite{DGU1,DGU2}. Unterkofler's Habilitationsschrift \cite{U} has a short last chapter on the diagonal Green's function. It contains a formula in terms of the curve, a fourth-order nonlinear differential equation, and a conjecture on the expansion as $|z|\to\infty$. These results are the starting point here.
 
 \medskip
-\noindent\textbf{Results.} Let $[P_m,L_3]=0$. On $\ker(L_3-z)$ the operator $P_m$ reduces to $F\partial^2+(G-\tfrac12F')\partial+H$, with $F=F_m$ and $G=G_m$ polynomials in $z$, and its characteristic polynomial is $\cF(z,y)=y^3+S_m(z)y-T_m(z)$.
+\noindent\textbf{Results.} Let $[P_m,L_3]=0$. On $\ker(L_3-z)$ the operator $P_m$ reduces to $F\partial^2+(G-\tfrac12F_x)\partial+H$, with $F=F_m$ and $G=G_m$ polynomials in $z$, and its characteristic polynomial is $\cF(z,y)=y^3+S_m(z)y-T_m(z)$.
 
 \begin{enumerate}
 \item The Wronskian formulas for $S_m$ and $T_m$ from \cite{DGU1} hold for any order, as the characteristic polynomial of an explicit matrix $J$ (Section~\ref{sec:J}).
 \item The contribution of one sheet to the diagonal Green's function is
 \begin{equation}\label{eq:intro}
-f=\frac{F\,y+\alpha}{\partial\cF/\partial y},\qquad \alpha=G^2+\tfrac13q_1F^2+\tfrac13FF''-\tfrac14F'^2,
+f=\frac{F\,y+\alpha}{\partial\cF/\partial y},\qquad \alpha=G^2+\tfrac13q_1F^2+\tfrac13FF_{xx}-\tfrac14F_x^2,
 \end{equation}
 and $f\,dz$ is a differential on the curve with divisor $\Dd(x)+\Dd^*(x)-2P_\infty$ (Section~\ref{sec:green}).
 \item The pair $(f,h)$, where $h$ is the companion of $f$, satisfies two nonlinear equations that characterize products of solutions of $L_3\psi=z\psi$ and of the adjoint equation (Section~\ref{sec:nonlin}). They give the conjectured expansion (Section~\ref{sec:asym}).
@@ -78,9 +78,9 @@ We have not found in the literature the identification of the Green's function w
 
 \section{The matrix \texorpdfstring{$J$}{J} and the Wronskian formulas}\label{sec:J}
 
-Let $L=\partial^p+\sum_{j=0}^{p-1}u_j\partial^j$ and let $P$ be a monic operator of order $m$, with $[L,P]=0$. For $\psi\in\ker(L-z)$ put $w=(\psi,\psi',\dots,\psi^{(p-1)})^T$. Then $w'=Uw$, where $U$ is the companion matrix with ones above the diagonal and last row $(z-u_0,-u_1,\dots,-u_{p-1})$. Since $P$ maps $\ker(L-z)$ to itself, there is a unique matrix $J=J(z,x)$, polynomial in $z$, with
+Let $L=\partial^p+\sum_{j=0}^{p-1}u_j\partial^j$ and let $P$ be a monic operator of order $m$, with $[L,P]=0$. For $\psi\in\ker(L-z)$ put $w=(\psi,\psi_x,\dots,\psi^{(p-1)})^T$. Then $w'=Uw$, where $U$ is the companion matrix with ones above the diagonal and last row $(z-u_0,-u_1,\dots,-u_{p-1})$. Since $P$ maps $\ker(L-z)$ to itself, there is a unique matrix $J=J(z,x)$, polynomial in $z$, with
 \begin{equation}\label{eq:J}
-\bigl(P\psi,(P\psi)',\dots,(P\psi)^{(p-1)}\bigr)^T=J\,w,\qquad J'=[U,J].
+\bigl(P\psi,(P\psi)_x,\dots,(P\psi)^{(p-1)}\bigr)^T=J\,w,\qquad J'=[U,J].
 \end{equation}
 Its first row is the remainder of $P$ on right division by $L-z$, and its rows $\rho_i$ satisfy $\rho_{i+1}=\rho_i'+\rho_iU$.
 
@@ -119,24 +119,24 @@ Indeed, $\epsilon_1J^k\bW$ is the row $(y_j^k\psi_j)_j$, and $\bW^{-1}J^ke_p$ is
 
 Let $L_3$ be as in \eqref{eq:L3} and $m=3n+\varepsilon$ with $\varepsilon\in\{1,2\}$. On $\ker(L_3-z)$,
 \begin{equation}\label{eq:P}
-P_m=F\partial^2+\widetilde G\,\partial+H,\qquad \widetilde G=G-\tfrac12F',\quad H=\tfrac16F''+\tfrac23q_1F-G' .
+P_m=F\partial^2+\widetilde G\,\partial+H,\qquad \widetilde G=G-\tfrac12F_x,\quad H=\tfrac16F_{xx}+\tfrac23q_1F-G_x .
 \end{equation}
 For arbitrary functions $F$ and $G$ of $x$, define $J=J(F,G)$ by taking $(H,\widetilde G,F)$ as first row and applying $\rho_{i+1}=\rho_i'+\rho_iU$. This matrix is linear in $(F,G)$ and has trace zero, and
 \begin{equation}\label{eq:rowtwo}
-J_{12}=G-\tfrac12F',\qquad J_{13}=F,\qquad J_{23}=G+\tfrac12F' .
+J_{12}=G-\tfrac12F_x,\qquad J_{13}=F,\qquad J_{23}=G+\tfrac12F_x .
 \end{equation}
 The condition $J'=[U,J]$ is the pair of linear equations $E_1=E_2=0$, where
 \begin{align}
-E_1&=2G'''+2q_1G'+q_{1,x}G-3(z-q_0)F'+2q_{0,x}F,\label{eq:E1}\\
-E_2&=\tfrac16F^{(5)}+\tfrac56q_1F'''+\tfrac54q_{1,x}F''+\bigl(\tfrac34q_{1,xx}+\tfrac23q_1^2\bigr)F'+\bigl(\tfrac16q_{1,xxx}+\tfrac23q_1q_{1,x}\bigr)F\notag\\
-&\quad+3(z-q_0)G'-q_{0,x}G .\label{eq:E2}
+E_1&=2G_{xxx}+2q_1G_x+q_{1,x}G-3(z-q_0)F_x+2q_{0,x}F,\label{eq:E1}\\
+E_2&=\tfrac16F_{xxxxx}+\tfrac56q_1F_{xxx}+\tfrac54q_{1,x}F_{xx}+\bigl(\tfrac34q_{1,xx}+\tfrac23q_1^2\bigr)F_x+\bigl(\tfrac16q_{1,xxx}+\tfrac23q_1q_{1,x}\bigr)F\notag\\
+&\quad+3(z-q_0)G_x-q_{0,x}G .\label{eq:E2}
 \end{align}
 For later use we record two remarks. Let $M$ be any trace-free matrix function with $M'=[U,M]$. Then $M=J(F,G)$ with $F=M_{13}$ and $G=\tfrac12(M_{12}+M_{23})$, because the first row determines the others and the trace condition determines $M_{11}$. Second, let
 \begin{align}
-\alpha&=\alpha[F,G]=G^2+\tfrac13q_1F^2+\tfrac13FF''-\tfrac14F'^2,\label{eq:alpha}\\
-\beta&=\beta[F,G]=\tfrac23q_1FG-(z-q_0)F^2+FG''-\tfrac12F'G'+\tfrac16F''G,\label{eq:beta}\\
-S&=S[F,G]=-\tfrac16F''''F+\tfrac16F'''F'-\tfrac1{12}F''^2-\tfrac56q_1F''F-\tfrac5{12}q_{1,x}F'F+\tfrac5{12}q_1F'^2\notag\\
-&\quad-\tfrac13\bigl(\tfrac12q_{1,xx}+q_1^2\bigr)F^2+2G''G-G'^2+q_1G^2-3(z-q_0)FG,\label{eq:S}
+\alpha&=\alpha[F,G]=G^2+\tfrac13q_1F^2+\tfrac13FF_{xx}-\tfrac14F_x^2,\label{eq:alpha}\\
+\beta&=\beta[F,G]=\tfrac23q_1FG-(z-q_0)F^2+FG_{xx}-\tfrac12F_xG_x+\tfrac16F_{xx}G,\label{eq:beta}\\
+S&=S[F,G]=-\tfrac16F_{xxxx}F+\tfrac16F_{xxx}F_x-\tfrac1{12}F_{xx}^2-\tfrac56q_1F_{xx}F-\tfrac5{12}q_{1,x}F_xF+\tfrac5{12}q_1F_x^2\notag\\
+&\quad-\tfrac13\bigl(\tfrac12q_{1,xx}+q_1^2\bigr)F^2+2G_{xx}G-G_x^2+q_1G^2-3(z-q_0)FG,\label{eq:S}
 \end{align}
 and let $T[F,G]$ be the cubic expression (2.24) of \cite{DGU2}.
 
@@ -145,7 +145,7 @@ For arbitrary $F$ and $G$:
 \begin{enumerate}
 \item[(i)] the $(1,3)$ entry of $\adj(y-J)$ is $Fy+\alpha$, and half the sum of its $(1,2)$ and $(2,3)$ entries is $Gy-\beta$;
 \item[(ii)] $\det(y-J)=y^3+S\,y-T+\tfrac12E_1(Fy+\alpha)$;
-\item[(iii)] $S'=G\,E_1-F\,E_2$ and $T'=\beta\,E_1+\alpha\,E_2$.
+\item[(iii)] $S_x=G\,E_1-F\,E_2$ and $T_x=\beta\,E_1+\alpha\,E_2$.
 \end{enumerate}
 In particular, if $E_1=E_2=0$, then $\cF(z,y)=y^3+S_m(z)y-T_m(z)$.
 \end{theorem}
@@ -154,7 +154,7 @@ In particular, if $E_1=E_2=0$, then $\cF(z,y)=y^3+S_m(z)y-T_m(z)$.
 These are identities between polynomials in $z$, $q_0$, $q_1$, $F$, $G$ and their derivatives. They can be checked by expansion, which we did by computer algebra. Part (iii) is also the derivative of (ii): $\partial_x\det(y-J)$ is a combination of $E_1$ and $E_2$ whose coefficients are cofactors of $y-J$.
 \end{proof}
 
-The factors $G$, $-F$, $\beta$, $\alpha$ in (iii) are the integrating factors by which $S_m$ and $T_m$ were first obtained. In \cite{DGU1} the factor $\beta$ is printed without the terms $FG''-\tfrac12F'G'+\tfrac16F''G$. This misprint does not affect $S_m$ or $T_m$.
+The factors $G$, $-F$, $\beta$, $\alpha$ in (iii) are the integrating factors by which $S_m$ and $T_m$ were first obtained. In \cite{DGU1} the factor $\beta$ is printed without the terms $FG_{xx}-\tfrac12F_xG_x+\tfrac16F_{xx}G$. This misprint does not affect $S_m$ or $T_m$.
 
 \section{The Green's function as a differential on the curve}\label{sec:green}
 
@@ -226,11 +226,11 @@ So the divisor $\Dd(x)+\Dd^*(x)$ determines the contributions of all sheets to t
 
 From now on $p=3$. For $\psi\in\ker(L_3-z)$ and a solution $\psi^*$ of the adjoint equation
 \[
-\psi^{*\prime\prime\prime}=-q_1\psi^{*\prime}-\bigl(\tfrac12q_{1,x}-q_0+z\bigr)\psi^*,
+\psi^*_{xxx}=-q_1\psi^*_x-\bigl(\tfrac12q_{1,x}-q_0+z\bigr)\psi^*,
 \]
-the expression $\psi''\psi^*-\psi'\psi^{*\prime}+\psi\psi^{*\prime\prime}+q_1\psi\psi^*$ does not depend on $x$. We call the pair normalized if it equals $1$, and put
+the expression $\psi_{xx}\psi^*-\psi_x\psi^*_x+\psi\psi^*_{xx}+q_1\psi\psi^*$ does not depend on $x$. We call the pair normalized if it equals $1$, and put
 \begin{equation}\label{eq:fh}
-f=\psi\psi^*,\qquad h=\tfrac12(\psi'\psi^*-\psi\psi^{*\prime}) .
+f=\psi\psi^*,\qquad h=\tfrac12(\psi_x\psi^*-\psi\psi^*_x) .
 \end{equation}
 
 \begin{theorem}\label{thm:nonlin}
@@ -246,20 +246,20 @@ In this case $(f,h)$ also satisfies the linear equations $E_1=E_2=0$, and $T[f,h
 \end{theorem}
 
 \begin{proof}
-Assume (i). Let $w$ be the jet of $\psi$, and let $w^*$ be the row with $w^{*\prime}=-w^*U$ and last entry $\psi^*$. Then $\Pi=ww^*$ satisfies $\Pi'=[U,\Pi]$. Computing $w^*$ from its last entry, one finds that $w^*w$ is the constant expression above. So $\Pi$ has trace one and $\Pi^2=\Pi$. The trace-free matrix $M=\Pi-\tfrac13$ also satisfies $M'=[U,M]$, so $M=J(f,h)$ by the first remark after \eqref{eq:E2}, since $\Pi_{13}=\psi\psi^*$, $\Pi_{12}+\Pi_{23}=\psi'\psi^*-\psi\psi^{*\prime}$. Therefore $E_1=E_2=0$. The eigenvalues of $M$ are $\tfrac23,-\tfrac13,-\tfrac13$, which gives $S=-\tfrac13$ and $T=\tfrac2{27}$. For a trace-free matrix $\adj(y-M)=y^2+yM+M^2+S$, so $\alpha=(M^2)_{13}$. From $M^2=\tfrac13\Pi+\tfrac19$ we get $\alpha=\tfrac13f$.
+Assume (i). Let $w$ be the jet of $\psi$, and let $w^*$ be the row with $w^{*\prime}=-w^*U$ and last entry $\psi^*$. Then $\Pi=ww^*$ satisfies $\Pi'=[U,\Pi]$. Computing $w^*$ from its last entry, one finds that $w^*w$ is the constant expression above. So $\Pi$ has trace one and $\Pi^2=\Pi$. The trace-free matrix $M=\Pi-\tfrac13$ also satisfies $M'=[U,M]$, so $M=J(f,h)$ by the first remark after \eqref{eq:E2}, since $\Pi_{13}=\psi\psi^*$, $\Pi_{12}+\Pi_{23}=\psi_x\psi^*-\psi\psi^*_x$. Therefore $E_1=E_2=0$. The eigenvalues of $M$ are $\tfrac23,-\tfrac13,-\tfrac13$, which gives $S=-\tfrac13$ and $T=\tfrac2{27}$. For a trace-free matrix $\adj(y-M)=y^2+yM+M^2+S$, so $\alpha=(M^2)_{13}$. From $M^2=\tfrac13\Pi+\tfrac19$ we get $\alpha=\tfrac13f$.
 
 Assume (ii). The first equation in \eqref{eq:system} gives
 \begin{equation}\label{eq:hsq}
-h^2=\tfrac13f-\tfrac13q_1f^2-\tfrac13ff''+\tfrac14f'^2 .
+h^2=\tfrac13f-\tfrac13q_1f^2-\tfrac13ff_{xx}+\tfrac14f_x^2 .
 \end{equation}
-As $h\ne0$, it expresses $h$ through $f,f',f''$ and a sign. Substituting in the second equation gives a differential equation of order four for $f$, in which the coefficient of $f''''$ is $-\tfrac12f\neq0$. So $(f,h)$ is determined by the values of $f,f',f'',f'''$ at one point $x_0$ and the sign of $h$. It is enough to find a normalized pair with the same data at $x_0$, because it satisfies (ii) by the first part. Take $\psi(x_0)=1$ and $\psi^*(x_0)=f$. The values of $\psi'$ and $\psi^{*\prime}$ follow from $f'$ and $h$. The second derivatives $a=\psi''$, $b=\psi^{*\prime\prime}$ have to satisfy two linear equations. The normalization is $fa+b=1+\psi'\psi^{*\prime}-q_1f$; by \eqref{eq:hsq} it gives the prescribed value of $f''$. Differentiating $f''=\psi''\psi^*+2\psi'\psi^{*\prime}+\psi\psi^{*\prime\prime}$ and using the two differential equations, the value of $f'''$ prescribes $\psi^{*\prime}a+\psi'b$. The determinant of these two equations is $f\psi'-\psi^{*\prime}=2h\ne0$.
+As $h\ne0$, it expresses $h$ through $f,f_x,f_{xx}$ and a sign. Substituting in the second equation gives a differential equation of order four for $f$, in which the coefficient of $f_{xxxx}$ is $-\tfrac12f\neq0$. So $(f,h)$ is determined by the values of $f,f_x,f_{xx},f_{xxx}$ at one point $x_0$ and the sign of $h$. It is enough to find a normalized pair with the same data at $x_0$, because it satisfies (ii) by the first part. Take $\psi(x_0)=1$ and $\psi^*(x_0)=f$. The values of $\psi_x$ and $\psi^*_x$ follow from $f_x$ and $h$. The second derivatives $a=\psi_{xx}$, $b=\psi^*_{xx}$ have to satisfy two linear equations. The normalization is $fa+b=1+\psi_x\psi^*_x-q_1f$; by \eqref{eq:hsq} it gives the prescribed value of $f_{xx}$. Differentiating $f_{xx}=\psi_{xx}\psi^*+2\psi_x\psi^*_x+\psi\psi^*_{xx}$ and using the two differential equations, the value of $f_{xxx}$ prescribes $\psi^*_xa+\psi_xb$. The determinant of these two equations is $f\psi_x-\psi^*_x=2h\ne0$.
 \end{proof}
 
-The analogue for $L_2=\partial^2+u$ is the familiar equation $(z-u)f^2-\tfrac12ff''+\tfrac14f'^2=\tfrac14$. In both cases the equation says that a projector has rank one. Eliminating $h$ from \eqref{eq:system} gives a single fourth-order equation for $f$, which is Theorem 5.5 of \cite{U}. The system is easier to use, because it is polynomial and of low degree.
+The analogue for $L_2=\partial^2+u$ is the familiar equation $(z-u)f^2-\tfrac12ff_{xx}+\tfrac14f_x^2=\tfrac14$. In both cases the equation says that a projector has rank one. Eliminating $h$ from \eqref{eq:system} gives a single fourth-order equation for $f$, which is Theorem 5.5 of \cite{U}. The system is easier to use, because it is polynomial and of low degree.
 
 \section{The expansion for large \texorpdfstring{$|z|$}{|z|}}\label{sec:asym}
 
-Let $\hat f_j^{(\varepsilon)},\hat g_j^{(\varepsilon)}$, $\varepsilon\in\{1,2\}$, be the homogeneous coefficients of the Boussinesq recursion: $(\hat f_0^{(1)},\hat g_0^{(1)})=(0,1)$, $(\hat f_0^{(2)},\hat g_0^{(2)})=(1,0)$, and for $j\ge1$ the pair $(3\hat f_j',3\hat g_j')$ is the linear expression in $(\hat f_{j-1},\hat g_{j-1})$ obtained from \eqref{eq:E1} and \eqref{eq:E2}, with all integration constants zero (equation (2.3) of \cite{DGU2}). That these are differential polynomials in $q_0$ and $q_1$ is usually derived separately; it is also part of the next theorem. Let $q_1^{(i)}$ and $q_0^{(i)}$ have the weights $2+i$ and $3+i$.
+Let $\hat f_j^{(\varepsilon)},\hat g_j^{(\varepsilon)}$, $\varepsilon\in\{1,2\}$, be the homogeneous coefficients of the Boussinesq recursion: $(\hat f_0^{(1)},\hat g_0^{(1)})=(0,1)$, $(\hat f_0^{(2)},\hat g_0^{(2)})=(1,0)$, and for $j\ge1$ the pair $(3\hat f_{j,x},3\hat g_{j,x})$ is the linear expression in $(\hat f_{j-1},\hat g_{j-1})$ obtained from \eqref{eq:E1} and \eqref{eq:E2}, with all integration constants zero (equation (2.3) of \cite{DGU2}). That these are differential polynomials in $q_0$ and $q_1$ is usually derived separately; it is also part of the next theorem. Let $q_1^{(i)}$ and $q_0^{(i)}$ have the weights $2+i$ and $3+i$.
 
 \begin{theorem}\label{thm:formal}
 There is exactly one pair of formal series
@@ -268,7 +268,7 @@ There is exactly one pair of formal series
 \end{equation}
 that satisfies \eqref{eq:system}. The $a_k$ and $b_k$ are differential polynomials in $q_0,q_1$ with rational coefficients, homogeneous of weights $k-2$ and $k-1$. They are given without integrations by $a_{k+1}=\tfrac13(A_k+2B_k)$ and $b_k=\tfrac13(B_k-A_k)$ for $k\ge2$, where
 \begin{align}
-A_k&=\sum_{i=2}^{k-1}b_ib_{k+1-i}+\sum_{i=2}^{k-1}\Bigl(\tfrac13q_1a_ia_{k+1-i}+\tfrac13a_ia_{k+1-i}''-\tfrac14a_i'a_{k+1-i}'\Bigr),\label{eq:Ak}\\
+A_k&=\sum_{i=2}^{k-1}b_ib_{k+1-i}+\sum_{i=2}^{k-1}\Bigl(\tfrac13q_1a_ia_{k+1-i}+\tfrac13a_ia_{k+1-i,xx}-\tfrac14a_{i,x}a_{k+1-i,x}\Bigr),\label{eq:Ak}\\
 B_k&=\tfrac13S^{\circ}_{k-1}-\sum_{i=3}^{k}a_ib_{k+2-i},\label{eq:Bk}
 \end{align}
 and $S^\circ_{k-1}$ is the coefficient of $\zeta^{-(k-1)}$ in $S[3f,3h]+3z\cdot3f\cdot3h$. Moreover
@@ -286,7 +286,7 @@ a_{3j+1}=\hat f_j^{(1)},\quad a_{3j+2}=\hat f_j^{(2)},\quad b_{3j+1}=\hat g_j^{(
 \]
 and since the entries of $\Omega$ are distinct, its off-diagonal part determines $T_{k+1}$ and its diagonal part determines $\Lambda_k$, both as differential polynomials. Put $\Pi_j=DVT\,E_{jj}\,T^{-1}V^{-1}D^{-1}$. Since $E_{jj}$ commutes with $\zeta\Omega+\Lambda$, we get $\Pi_j'=[U,\Pi_j]$. Also $\Pi_j^2=\Pi_j$ and $\tr\Pi_j=1$. As in the proof of Theorem~\ref{thm:nonlin}, $f=(\Pi_1)_{13}$ and $h=\tfrac12((\Pi_1)_{12}+(\Pi_1)_{23})$ satisfy \eqref{eq:system} and $E_1=E_2=0$. Their leading terms are those for $T=1$, namely $\tfrac13\zeta^{-2}$ and $\tfrac13\zeta^{-1}$. So this is the solution \eqref{eq:series}.
 
-\emph{Identification.} The equations $E_1=E_2=0$ are linear and contain only integral powers of $z$. So they hold separately for the parts of $(f,h)$ with exponents $k\equiv0,1,2\pmod3$. For each part they are the Boussinesq recursion in $j$. The starting values are $(a_1,b_1)=(0,1)$ for the first class and $(a_2,b_2)=(1,0)$ for the second, because $b_2$ has weight one and there is no differential polynomial of weight one. The third class starts with $a_3'=b_3'=0$. A differential polynomial of positive weight whose derivative is zero vanishes. So all integration constants are zero in the first two classes, and $a_{3j}=b_{3j}=0$ for all $j$ in the third. This gives \eqref{eq:ident}.
+\emph{Identification.} The equations $E_1=E_2=0$ are linear and contain only integral powers of $z$. So they hold separately for the parts of $(f,h)$ with exponents $k\equiv0,1,2\pmod3$. For each part they are the Boussinesq recursion in $j$. The starting values are $(a_1,b_1)=(0,1)$ for the first class and $(a_2,b_2)=(1,0)$ for the second, because $b_2$ has weight one and there is no differential polynomial of weight one. The third class starts with $a_{3,x}=b_{3,x}=0$. A differential polynomial of positive weight whose derivative is zero vanishes. So all integration constants are zero in the first two classes, and $a_{3j}=b_{3j}=0$ for all $j$ in the third. This gives \eqref{eq:ident}.
 \end{proof}
 
 The first coefficients are $a_4=\tfrac13q_1$, $a_5=\tfrac23q_0$, $b_4=\tfrac13q_0$ and $b_5=-\tfrac1{18}q_{1,xx}-\tfrac19q_1^2$.
@@ -330,7 +330,7 @@ The $(1,3)$ entry of a matrix $DXD^{-1}$ is $\zeta^{-2}X_{13}$. So $G(z,x,x)=[\P
 \subsection*{The tau function}
 Let $q_0,q_1$ depend on $t_1=x,t_2,t_4,t_5,\dots$ (finitely many, not divisible by $3$) and solve the homogeneous flows
 \begin{equation}\label{eq:flows}
-\partial_{t_m}q_1=3\hat f_{n+1}^{(\varepsilon)\prime},\qquad \partial_{t_m}q_0=3\hat g_{n+1}^{(\varepsilon)\prime},\qquad m=3n+\varepsilon .
+\partial_{t_m}q_1=3\hat f_{n+1,x}^{(\varepsilon)},\qquad \partial_{t_m}q_0=3\hat g_{n+1,x}^{(\varepsilon)},\qquad m=3n+\varepsilon .
 \end{equation}
 Write $f[m]=\hat f_{n+1}^{(\varepsilon)}$ and $g[m]=\hat g_{n+1}^{(\varepsilon)}$. So $f[1]=\tfrac13q_1$ and $f[2]=\tfrac23q_0$.
 
@@ -351,9 +351,9 @@ for all $m$. In particular $q_1=3\,\partial_x^2\log\tau$ and $q_0=\tfrac32\,\par
 \end{theorem}
 
 \begin{proof}
-(i) The homogeneous operator $\hat P_m$ of the hierarchy is the differential part of $L_3^{m/3}$. From $[L_3^{m/3},L_3]=0$ we get $[(L_3^{m/3})_+,L_3]=[L_3,(L_3^{m/3})_-]$, whose leading term is $3(\res L_3^{m/3})'\partial$. Comparison with \eqref{eq:flows} shows that $f[m]$ and $\res L_3^{m/3}$ have the same derivative. Both are differential polynomials of weight $m+1$, so they are equal.
+(i) The homogeneous operator $\hat P_m$ of the hierarchy is the differential part of $L_3^{m/3}$. From $[L_3^{m/3},L_3]=0$ we get $[(L_3^{m/3})_+,L_3]=[L_3,(L_3^{m/3})_-]$, whose leading term is $3(\res L_3^{m/3})_x\partial$. Comparison with \eqref{eq:flows} shows that $f[m]$ and $\res L_3^{m/3}$ have the same derivative. Both are differential polynomials of weight $m+1$, so they are equal.
 
-(ii) Let $X=L_3^{k/3}$ and $Y=L_3^{m/3}$. Then $\partial_{t_k}f[m]=\res[X_+,Y]=\res[X_+,Y_-]$ and $\partial_{t_m}f[k]=\res[Y_+,X_-]$. Taking the residue of $0=[X,Y]$, where $[X_+,Y_+]$ and $[X_-,Y_-]$ do not contribute, shows that the two are equal. The residue of a commutator is an $x$-derivative. So $\partial_{t_k}f[m]=\Omega_{km}'$ with a unique homogeneous differential polynomial $\Omega_{km}=\Omega_{mk}$, and $\Omega_{1m}=f[m]$. The flows commute, so $(\partial_{t_l}\Omega_{km})'=\partial_{t_l}\partial_{t_k}f[m]$ is symmetric in $k,l,m$, and by homogeneity so is $\partial_{t_l}\Omega_{km}$. Hence there is a function $\log\tau$ with $\partial_{t_k}\partial_{t_m}\log\tau=\Omega_{km}$. For $k=1$ this is the first equation in \eqref{eq:tau}. For $k=2$ we have $\Omega_{2m}'=\partial_{t_m}f[2]=\tfrac23\partial_{t_m}q_0=2g[m]'$, and so $\Omega_{2m}=2g[m]$, again by homogeneity.
+(ii) Let $X=L_3^{k/3}$ and $Y=L_3^{m/3}$. Then $\partial_{t_k}f[m]=\res[X_+,Y]=\res[X_+,Y_-]$ and $\partial_{t_m}f[k]=\res[Y_+,X_-]$. Taking the residue of $0=[X,Y]$, where $[X_+,Y_+]$ and $[X_-,Y_-]$ do not contribute, shows that the two are equal. The residue of a commutator is an $x$-derivative. So $\partial_{t_k}f[m]=\Omega_{km,x}$ with a unique homogeneous differential polynomial $\Omega_{km}=\Omega_{mk}$, and $\Omega_{1m}=f[m]$. The flows commute, so $(\partial_{t_l}\Omega_{km})_x=\partial_{t_l}\partial_{t_k}f[m]$ is symmetric in $k,l,m$, and by homogeneity so is $\partial_{t_l}\Omega_{km}$. Hence there is a function $\log\tau$ with $\partial_{t_k}\partial_{t_m}\log\tau=\Omega_{km}$. For $k=1$ this is the first equation in \eqref{eq:tau}. For $k=2$ we have $\Omega_{2m,x}=\partial_{t_m}f[2]=\tfrac23\partial_{t_m}q_0=2g[m]_x$, and so $\Omega_{2m}=2g[m]$, again by homogeneity.
 
 (iii) This is \eqref{eq:ident}, since $a_k$ with $k=m+3$ is $f[m]$, and similarly for $b_k$.
 \end{proof}
@@ -401,9 +401,9 @@ which is $x-x_0$ for $k=1$ and zero otherwise.
 
 \emph{First formula.} By \eqref{eq:alpha} and the degrees of $F$ and $G$, $F_my+\alpha_m-\varphi_{2g}$ is a combination of monomials $z^ay^b$ with $b\le1$ and weight at most $2g-2$. These are the $\varphi_k$. By Theorem~\ref{thm:diff}, $F_my+\alpha_m$ vanishes on $\Dd(x)$, and so does \eqref{eq:R1} with $u=u(x)$. The difference is a combination of the $\varphi_k$ that vanishes on $\Dd(x)$, so it gives a holomorphic differential vanishing on $\Dd(x)$. For $x$ such that $\Dd(x)$ is nonspecial the difference is zero, and \eqref{eq:main1} follows for all $x$ by continuity.
 
-\emph{Second formula.} By \eqref{eq:beta} and the normalization, $G_my-\beta_m-\varphi_{2g+1}$ is a combination of the $\varphi_k$. Let $(a_{ij})=\adj(y-J)$. Since $\adj(y-J)'=[U,\adj(y-J)]$, we have $a_{13}'=a_{23}-a_{12}$. On $\Dd(x)$ the first row of $\adj(y-J)$ vanishes, so there
+\emph{Second formula.} By \eqref{eq:beta} and the normalization, $G_my-\beta_m-\varphi_{2g+1}$ is a combination of the $\varphi_k$. Let $(a_{ij})=\adj(y-J)$. Since $\adj(y-J)'=[U,\adj(y-J)]$, we have $a_{13,x}=a_{23}-a_{12}$. On $\Dd(x)$ the first row of $\adj(y-J)$ vanishes, so there
 \[
-2(G_my-\beta_m)=a_{12}+a_{23}=a_{13}'=-\sum_k\wp_{11k}(u(x))\,\varphi_k
+2(G_my-\beta_m)=a_{12}+a_{23}=a_{13,x}=-\sum_k\wp_{11k}(u(x))\,\varphi_k
 \]
 by \eqref{eq:main1}. With \eqref{eq:R2} this shows that $2(G_my-\beta_m)-2\varphi_{2g+1}+\sum_k\wp_{2k}\varphi_k$ vanishes on $\Dd(x)$, and we conclude as before.
 
@@ -417,7 +417,7 @@ G_m=\delta_{\varepsilon1}\,z^n-\tfrac12\sum_{\varphi_k=z^ay}\wp_{2k}\,z^a .
 \end{equation}
 For $m=3n+1$ compare (61) of \cite{BS}. Comparing \eqref{eq:greendiff} with Theorem~\ref{thm:tau}(iii) gives the known relation between $\tau$ and $\sigma$ \cite{Na}, restricted to second derivatives in which one variable is $x$. If $P_m$ does contain a multiple of $P_{m-1}$ for $m=3n+2$, \eqref{eq:main1} still holds, but $\partial_{t_2}$ is no longer $\partial_{u_2}$, and the formulas for $q_0$ and $q_1$ change; see Theorem~\ref{thm:hier}(iii).
 
-The polynomials of Buchstaber, Enolskii and Leykin \cite{BEL00} are entries of $\adj(y-J)$. Write $(a_{ij})=\adj(y-J)$, with the normalization of Theorem~\ref{thm:sigma}. By Theorem~\ref{thm:J3}(i), $a_{13}'=a_{23}-a_{12}$, \eqref{eq:main1} and \eqref{eq:main2},
+The polynomials of Buchstaber, Enolskii and Leykin \cite{BEL00} are entries of $\adj(y-J)$. Write $(a_{ij})=\adj(y-J)$, with the normalization of Theorem~\ref{thm:sigma}. By Theorem~\ref{thm:J3}(i), $a_{13,x}=a_{23}-a_{12}$, \eqref{eq:main1} and \eqref{eq:main2},
 \begin{align*}
 a_{13}&=\varphi_{2g}-\sum_k\wp_{1k}\,\varphi_k,\\
 2a_{12}&=2\varphi_{2g+1}-\sum_k(\wp_{2k}-\wp_{11k})\,\varphi_k,\qquad
