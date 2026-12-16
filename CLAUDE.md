@@ -8,8 +8,11 @@ Read README.md first. It says what each file is and how to run things.
   1999 papers with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198, 51-108, and
   Rev. Math. Phys. 11, 823-879, arXiv:solv-int/9809004).
 - It is personal work. It has nothing to do with RD's employer or its data. Keep its files out of any work folder.
-- The repository is private: https://github.com/ronnie-canopy/boussinesq. Nothing has been posted publicly or sent to
-  anyone. RD decides when that happens.
+- The repository is private: https://github.com/ronnie-canopy/boussinesq. Nothing has been posted publicly. On 2026-12-15 RD
+  emailed the two PDFs to Lotfi Hermi, now a professor, for a first opinion. They were graduate students together:
+  Mark Ashbaugh was Lotfi's PhD supervisor and Fritz Gesztesy was RD's. Lotfi works mostly with Mark Ashbaugh on
+  eigenvalue problems for Laplacians, and also with Fritz, so he is not an expert on the novelty question for paper 2
+  himself; he has library access to MathSciNet and to paywalled papers. RD decides when anything else is shared.
 
 ## Rules for working here
 
@@ -19,6 +22,9 @@ Read README.md first. It says what each file is and how to run things.
 - **Do not overstate what is new.** RD asked three times whether the paper is new work or a survey. The list under
   "What is new, and what is known" below is the current answer. Before adding a claim of novelty, read the paper
   that is most likely to contain it. If it cannot be read, say so in the draft's wording.
+- **Validate against known results in the literature** (RD, 2026-12-15: "that adds confidence to output"). Where a
+  method or formula has a special case that is already published (second-order operators, Lame, free or constant
+  coefficients, the examples of other papers), test the code on that case too, and say so in the status note.
 - **Every formula in the paper is backed by a script** in `checks/`, or the README says it is not. A new formula
   gets a check before it goes in. Prefer exact rational arithmetic to floating point.
 - **The `.tex` file is the source of truth.** On the Mac the PDF is built with LaTeX by `sh tools/build_pdf.sh`, which
@@ -100,6 +106,11 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 
 ## Open, for RD
 
+- Fritz Gesztesy was RD's PhD supervisor, so RD can write to him directly; no introduction is needed.
+- On 2026-12-15 RD emailed Lotfi Hermi a request for the paywalled papers listed in this file (Gesztesy-Holden RMP
+  1994, the J. Math. Phys. version of Bernatska-Skrypnyk, the Gesztesy-Holden book Vol. I, Grebert-Guillot-Klopp,
+  the BEGO journal reference) and a MathSciNet search for papers citing Gesztesy-Simon "The xi function" on
+  odd-order operators. Waiting for the reply.
 - Fritz Gesztesy and Karl Unterkofler have not seen the draft. Karl's conjecture and formula are central to it:
   RD is considering asking him to be a coauthor.
 - The `beta` misprint in the 1999 Math. Nachr. paper is confirmed (2026-12-15): the printed factor after (5.15) is
@@ -117,15 +128,29 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 - Question 3 of the draft (formerly Question 5) (curves with `g + 1` ovals): answered for `m = 4, 5, 7, 8` by Proposition 10.2 and
   `checks/check_m_curves.py` (Harnack perturbation of rational curves with `g` solitary points; exact certificate).
   For `m = 5` the construction forces `s_* != 0`; Theorem 10.1 was restated so that it does not need `s_* = 0`.
-  Open: all `m`, and `m = 3n + 2` with `s_* = 0`. Runs for `m = 10, 11` were started on 2026-12-15.
+  Open: all `m`, and `m = 3n + 2` with `s_* = 0`. Runs for `m = 10, 11` on 2026-12-15 were stopped after an hour, still in the
+  random hill-climbing search for parameters (they never reached certification): a better search is needed there.
 - The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
   number only.
 - The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.
 
 ## Second paper: spectral theory of H = i L_3 (`boussinesq_spectral_theory.tex`, checks in `spectral/checks/`)
 
-- Started 2026-12-15. Theorem 4.1 (first trace formula, sketch) and Proposition 5.1 (genus one) are tested; see
-  README.
+- Started 2026-12-15. Theorem 4.1 (trace formulas (i) for Im q0 and (ii) for q1; proof complete given Theorem 6.3
+  of paper 1), Corollary 4.2 (xi for all x determines q0, q1; xi independent of x iff the coefficients are
+  constant), the constant-coefficient example (exact test, `check_xi_const.py`), Theorem 4.3 (xi = 1/2 on the
+  spectrum of multiplicity three, periodic coefficients, short proof from the projector formula; works for any
+  order), Theorem 5.1 (expansion of xi at infinity on the real axis when G is algebraic, e.g. finite-gap; gives
+  Proposition 5.2(iv) and the unregularized trace formula lim int_{-R}^{R} (xi - xi0) = (2/3) Im q0), Theorem 5.3
+  (higher trace formulas: regularized moments of xi - xi0 = -Re(i^(j+1) b_{3j+3}); j = 1 explicit) and
+  Proposition 5.2 (genus one) are tested; see README. Novelty not established: the
+  remaining search is MathSciNet for papers citing Gesztesy-Simon "The xi function" on odd-order operators.
+- What is still to do for paper 2, and possible avenues, are listed in README.md under "Paper 2: still to do" and
+  "Paper 2: possible avenues". Keep that list current when a result is added.
+- Paper 2 cites Gesztesy, Holden, Simon and Zhao, Rev. Math. Phys. 7 (1995) 893-922 (higher order trace relations for
+  Schroedinger operators) as the analogue of Theorem 5.3, from memory: the reference has not been checked or read.
+- Karl Unterkofler's elliptic examples (ExamplesL_3P_r.pdf) all have q0 = c wp', real on the real line, and
+  rotating to a vertical line does not make i L_3 self-adjoint: they are test cases for the non-self-adjoint case.
 - Literature, 2026-12-15: Gesztesy and Holden, Rev. Math. Phys. 6 (1994) 51-95, could not be read (paywall). Its
   abstract (via OpenAlex) lists KdV, NLS, sine-Gordon, infinite Toda and the AKNS-ZS class: no third-order
   operators. The Teschl-Unterkofler survey (arXiv:1207.5183) covers only Schroedinger. McKean (1981) and Badanin

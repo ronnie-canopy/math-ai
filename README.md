@@ -1,6 +1,7 @@
 # Burchnall–Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy
 
-Draft paper by Ronnie Dickson, December 2026. Private; not yet shown to anyone.
+Draft paper by Ronnie Dickson, December 2026. Private. On 2026-12-15 the PDFs of both papers were emailed to Lotfi
+Hermi for a first opinion; nothing has been posted publicly.
 
 ## New results
 
@@ -103,7 +104,7 @@ need python-flint (0.9 or later, for `acb_mat.theta`). Run the checks from insid
 | `check_reality.py` | Theorem 10.3(ii) and Conjecture 3 of Bernatska and Skrypnyk (arXiv:2507.19179), on the two curves in that paper | numerical, from the periods printed there (about 2 minutes) |
 | `check_conjecture3.py` | The counterexample to Conjecture 3 of Bernatska and Skrypnyk | numerical, all periods computed from the curve |
 | `check_conjecture3_certified.py` | The same counterexample, as a proof by computer | ball arithmetic (python-flint): Krawczyk-certified continuation, rigorous integration, certified theta function, exact winding numbers (about 3 minutes) |
-| `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for m = 4, 5, 7, 8 (Question 3) | exact: nonsingularity by resultants, oval count by Sturm sequences on the discriminant; the parameters for m >= 7 come from a numerical search (minutes) |
+| `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for m = 4, 5, 7, 8 (Question 3) | exact and certified: nonsingularity by exact gcd of resultants, oval count by certified root isolation of the discriminant (python-flint); the parameters for m >= 7 come from a numerical search (minutes) |
 | `check_beta_misprint.py` | The integrating factor beta after Theorem 3.1: the beta printed in Math. Nachr. 198 (1999) after (5.15) does not make the combination for T an exact derivative; the full beta does | symbolic (Euler operator) |
 | `check_anyp.py` | Proposition 7.3 for p = 4, m = 5 (genus 6), except Theorem 2 of Bernatska and Leykin itself | exact rational arithmetic for the operators, the curve and the shape of the entry (1,4); 50 digits for the divisor and its motion |
 | `check_matveev_smirnov.py` | The application of Theorem 10.3 to the curve of Matveev and Smirnov (1987) | symbolic and numerical |
@@ -126,14 +127,73 @@ Not tested numerically:
   from their printed periods.
 - The full list of open points is in `CLAUDE.md`.
 
-## Second paper (draft plan): spectral theory of H = i L_3
+## Second paper (draft): spectral theory of H = i L_3
 
 `boussinesq_spectral_theory.tex` (build with `sh tools/build_pdf.sh boussinesq_spectral_theory`). Checks in `spectral/checks/`:
 
 | Script | What it tests | How |
 |---|---|---|
 | `check_free_xi.py` | xi of the free operator i d^3: 5/6 for lambda > 0, 1/6 for lambda < 0 | residues against numerical integral |
-| `check_xi_m2.py` | Proposition 5.1 (genus one, q_1 = -3 wp(x + omega_3)): Green's function formula, Herglotz property, xi = 1/2 on the band, xi(-lambda) = 1 - xi(lambda), xi = 5/6 + (sqrt 3 / 6 pi) q_1 lambda^(-2/3) + ... | monodromy matrix by ODE integration (double precision, |lambda| <= 1000); sign fixed on the free operator |
-| `check_trace_xi.py` | Theorem 4.1 (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
+| `check_xi_m2.py` | Proposition 5.2 (genus one, q_1 = -3 wp(x + omega_3)): Green's function formula, Herglotz property, xi = 1/2 on the band, xi(-lambda) = 1 - xi(lambda), xi = 5/6 + (sqrt 3 / 6 pi) q_1 lambda^(-2/3) + ... | monodromy matrix by ODE integration (double precision, |lambda| <= 1000); sign fixed on the free operator |
+| `check_xi_mult3.py` | Theorem 4.3: xi = 1/2 on the spectrum of multiplicity three, for a periodic potential that is not algebro-geometric (q_0 imaginary, nonzero) | monodromy matrix; 62 points of the multiplicity-three set, four values of x (4 s) |
+| `check_trace_xi.py` | Theorem 4.1 (trace formulas, proved given Theorem 6.3 of paper 1): (i) the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x); (ii) the odd kernel gives q_1(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
+| `check_xi_const.py` | Example after Corollary 4.2 (constant coefficients q_1 = 3, q_0 = 0.7i): xi = 1/2 on the multiplicity-three interval (-2.7, 1.3), and both trace formulas of Theorem 4.1, with errors decreasing like y^(-2/3) | exact residue formula in 30-digit mpmath, compared with the k-integral to 5e-32 (15 s) |
+| `check_xi_boundary.py` | Theorem 5.1: the expansion of xi on the real axis at infinity for algebraic Green's functions; (i) two terms at +/- infinity, (ii) even part O(lambda^(-5/3)), (iii) int_0^inf (xi(lambda) + xi(-lambda) - 1) = (2/3) Im q_0. Constant coefficients and genus one | 40-digit mpmath, residue formula and Proposition 5.2(i); integral to 4e-12 (5 s) |
+| `check_lame_bands.py` | Proposition 5.2(v): the band is the spectrum of multiplicity three, via the Lame (n = 1) Hill equation for the eigenvalues of P_2 | Lame bands at 93 energies; L_3 and Hill multipliers compared at 8 values of lambda (3 s) |
+| `check_hill_benchmark.py` | Benchmark of the projector method on second-order Hill operators against known results: Lame Green's function, xi = 1/2 on bands and 0 or 1 in gaps (Gesztesy-Simon), and the Gesztesy-Simon trace formula V = E_0 + int (1 - 2 xi) for Mathieu V = 3 cos 2 pi x | monodromy projector; band edges from Hill's Fourier matrix, gap widths checked against perturbation theory; trace formula to 1e-8 (20 s) |
+| `check_resolvent_coeffs.py` | The coefficients a_k (k <= 9) and b_k (k <= 7) of the high-energy expansion, by the WKB sheet formula; used in Theorem 5.3 | sympy, exact; benchmarked against paper 1 (a_2..a_5), the exact constant-coefficient expansion (a_2..a_9), and for second order against i/(2 sqrt(E - V)) and the Lame formula (12 s) |
+| `check_trace_higher.py` | Theorem 5.3 for j = 1: the regularized first moment of xi - xi_0 equals Re b_6 | 30-digit mpmath, Richardson in R^(-2/3); constant coefficients to 5e-11, genus one to 3e-12 at four values of W (11 s) |
 
-Part (iv) of Proposition 5.1 (the lambda^(-2/3) term) is tested, not proved.
+All parts of Proposition 5.2 are proved: (iv) as a case of Theorem 5.1, (v) by reduction to the Lame equation.
+
+### Paper 2: results so far
+
+| Result | Status |
+|---|---|
+| Theorem 4.1: trace formulas for Im q_0 (even kernel) and q_1 (odd kernel, y^(2/3)) | proved, given Theorem 6.3 of paper 1; tested |
+| Corollary 4.2: xi for all x determines q_0, q_1; xi independent of x iff the coefficients are constant | proved |
+| Theorem 4.3: xi = 1/2 on the spectrum of multiplicity three (periodic coefficients, any order) | proved; the Floquet facts used should be written out; tested |
+| Theorem 5.1: convergent expansion of xi at infinity when G is algebraic (finite-gap); unregularized trace formula | proved; tested |
+| Proposition 5.2: genus one, all parts | proved; tested |
+| Theorem 5.3: higher trace formulas, regularized moments of xi - xi_0 = -Re(i^(j+1) b_{3j+3}); j = 1 explicit | proved; j = 1 tested |
+
+### Paper 2: still to do
+
+1. **Novelty.** MathSciNet search for papers citing Gesztesy and Simon, "The xi function" (Acta Math. 176, 1996), on
+   odd-order operators (asked of Lotfi Hermi). Read Gesztesy and Holden, Rev. Math. Phys. 6 (1994), and check and
+   read Gesztesy, Holden, Simon and Zhao, Rev. Math. Phys. 7 (1995), cited from memory. Then write to Fritz Gesztesy.
+2. **Theorem 4.3:** write out the Floquet facts it uses (analytic simple multipliers, discrete exceptional set), or
+   cite them from Badanin and Korotyaev.
+3. **Theorem 5.3 for j = 2:** extend `check_resolvent_coeffs.py` to b_9 and test the second moment. Routine.
+4. **Examples of higher genus with q_0 not constant.** Self-adjointness needs q_1 real and q_0 imaginary, a reality
+   condition different from the one in paper 1 (q_0 real). Karl Unterkofler's elliptic examples have q_0 real on the
+   real line, so they do not qualify. Needs either theta functions or a search among elliptic commuting pairs.
+5. **The introduction and the "Goal" section** were written before the results; rewrite them as an abstract and a
+   statement of results, and drop the status notes before anything is shared beyond Lotfi and Fritz.
+
+### Paper 2: possible avenues
+
+- **Smooth periodic coefficients that are not finite-gap.** Theorems 5.1 and 5.3 need G to be algebraic. For general
+  periodic coefficients the expansion of xi on the real axis is open; high-energy Floquet asymptotics in the spirit of
+  Badanin and Korotyaev may give it.
+- **Averaged xi and the Floquet exponent.** For Schroedinger operators the x-average of G(x, x, z) is the derivative of
+  the Floquet exponent. The same identity for L_3, with the growing multiplier, would tie the x-average of xi to the
+  Lyapunov function of Badanin and Korotyaev, and give a density-of-states form of Theorem 4.3.
+- **Uniqueness from one point.** Does xi(., x_0) for a single x_0, with other data, determine q_0, q_1 (the
+  counterpart of the Gesztesy-Simon results)? Does xi = xi_0 off a bounded set force constant coefficients
+  (Section 6 has the first step)?
+- **A converse to Theorem 4.3** (reflectionless operators): if xi = 1/2 almost everywhere on a set, is the
+  multiplicity three there? This is the third-order analogue of Kotani theory, for ergodic coefficients.
+- **xi and the Dirichlet divisor.** For finite-gap Schroedinger operators xi encodes the Dirichlet points mu_j(x).
+  Here the zeros of G are the divisor D + D* of paper 1, off the real axis; an argument-principle formula could relate
+  xi to them.
+- **Higher order.** Theorem 4.3 works for any order n. The trace formulas should extend to the Gelfand-Dickey
+  operators of order n, with expansions in z^(1/n), using the WKB formula of Theorem 5.3 for any n.
+- **The non-self-adjoint case** (Section 7): xi is not defined by the Herglotz argument. The contour argument of
+  Theorem 5.3 does not use self-adjointness, so a version with arg G may survive.
+
+### Paper 1: possible avenues
+
+- Question 3 (curves with g + 1 ovals) for m >= 10: the random search for parameters in `checks/check_m_curves.py`
+  does not finish; a constructive choice of the solitary points is needed.
+- The other questions in Section 11 of paper 1.

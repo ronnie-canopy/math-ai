@@ -17,7 +17,8 @@ Construction (Harnack's method of small perturbation of solitary points).
      nonsingular (resultants), and its real points form exactly g + 1 components. The count: over each interval where the discriminant D = -4 S^3 - 27 T^2 is positive there are three
      real sheets, and an oval lies over such an interval exactly when the same pair of sheets (lower or upper) merges
      at both ends. At a simple real root of D the double root of the cubic is 3T/(2S) and the simple one -3T/S, so the
-     lower pair merges if and only if T S < 0 there. Real roots of D are isolated exactly (sympy, Sturm sequences).
+     lower pair merges if and only if T S < 0 there. Real roots of D are isolated with certified bounds (python-flint, Arb).
+     Earlier versions used sympy (Sturm sequences); the flint version is much faster and gives the same results.
 
 For m = 3n + 2 the coefficient s_* of z^{2n+1} in S has weight one, so it is a multiple of b_{m-1}, the only
 parameter of weight one. For m = 5, s_* = -3 b_4 = 6 (u_1 + ... + u_4), and s_* = 0 would force a < 0 and
@@ -27,6 +28,7 @@ parameter of weight one. For m = 5, s_* = -3 b_4 = 6 (u_1 + ... + u_4), and s_* 
 import sys
 from fractions import Fraction
 
+import flint
 import mpmath as mp
 import numpy as np
 import sympy as sp
@@ -167,36 +169,55 @@ def coefficients(f_expr: sp.Expr) -> tuple[sp.Poly, sp.Poly]:
     return sp.Poly(fy.coeff_monomial(y), z), sp.Poly(-fy.coeff_monomial(1), z)
 
 
+def _flint_st(f_expr: sp.Expr) -> tuple[flint.fmpq_poly, flint.fmpq_poly]:
+    s_poly, t_poly = coefficients(f_expr)
+
+    def conv(p: sp.Poly) -> flint.fmpq_poly:
+        cs = [sp.Rational(c) for c in reversed(p.all_coeffs())]
+        return flint.fmpq_poly([flint.fmpq(int(c.p), int(c.q)) for c in cs])
+
+    return conv(s_poly), conv(t_poly)
+
+
 def nonsingular(f_expr: sp.Expr) -> bool:
-    fz, fy = sp.diff(f_expr, z), sp.diff(f_expr, y)
-    r1 = sp.Poly(sp.resultant(f_expr, fy, y), z)
-    r2 = sp.Poly(sp.resultant(fy, fz, y), z)
-    return sp.gcd(r1, r2).degree() == 0
+    """F = y^3 + S y - T: Res_y(F, F_y) = -(4 S^3 + 27 T^2) and Res_y(F_y, F_z) = 3 T'^2 + S S'^2 (up to constants).
+    As before, the curve is accepted if the two have no common zero (exact gcd, in python-flint)."""
+    s, t = _flint_st(f_expr)
+    disc = -4 * s**3 - 27 * t**2
+    r2 = 3 * t.derivative() ** 2 + s * s.derivative() ** 2
+    return disc.gcd(r2).degree() == 0
 
 
 def count_ovals(f_expr: sp.Expr) -> int:
-    """Number of compact real components (ovals) of F = 0 in the affine plane, exactly."""
-    s_poly, t_poly = coefficients(f_expr)
-    disc = sp.Poly(-4 * s_poly.as_expr() ** 3 - 27 * t_poly.as_expr() ** 2, z)
-    assert sp.gcd(disc, disc.diff(z)).degree() == 0, "discriminant has a multiple root"
-    intervals = [iv for iv, _ in disc.intervals()]  # exact isolating intervals of the real roots, increasing
-    ts = sp.Poly(t_poly.as_expr() * s_poly.as_expr(), z)
+    """Number of compact real components (ovals) of F = 0 in the affine plane, exactly.
 
-    def sign_at(lo: sp.Rational, hi: sp.Rational) -> int:
-        # The sign of T S at the root of D in [lo, hi]: refine until T S has no root in [lo, hi].
-        while ts.count_roots(lo, hi) > 0:
-            lo, hi = disc.refine_root(lo, hi, eps=(hi - lo) / 16)
-        return 1 if ts.eval((lo + hi) / 2) > 0 else -1
-
-    signs = [sign_at(sp.Rational(lo), sp.Rational(hi)) for lo, hi in intervals]
-    roots = intervals
-    lead = disc.LC()
-    ovals = 0
-    # D < 0 near -infinity (leading term -27 z^{2m}); positive intervals are (r_0, r_1), (r_2, r_3), ...
-    assert lead < 0 and disc.degree() % 2 == 0
-    for i in range(0, len(roots), 2):
-        ovals += signs[i] == signs[i + 1]
-    return ovals
+    Certified with Arb (python-flint): the real roots of the discriminant D = -4 S^3 - 27 T^2 (squarefree) are
+    enclosed in disjoint balls, and the sign of T S at each root is read off a ball that excludes 0; the working
+    precision is raised until all signs are determined. An interval where D > 0 carries an oval if and only if
+    T S has the same sign at both ends."""
+    s, t = _flint_st(f_expr)
+    disc = -4 * s**3 - 27 * t**2
+    assert disc.gcd(disc.derivative()).degree() == 0, "discriminant has a multiple root"
+    dz = disc.numer()
+    ts = (t * s).numer()
+    assert dz.degree() % 2 == 0 and dz.coeffs()[-1] < 0  # D < 0 near -infinity: positive intervals (r0, r1), ...
+    prec = 256
+    while True:
+        old = flint.ctx.prec
+        flint.ctx.prec = prec
+        try:
+            # complex_roots isolates all roots; real roots come back with an exactly zero imaginary part
+            roots = sorted((r.real for r, _ in dz.complex_roots() if r.imag.is_zero()), key=lambda b: b.mid())
+            vals = [ts(r) for r in roots]
+        finally:
+            flint.ctx.prec = old
+        if all(v > 0 or v < 0 for v in vals):
+            break
+        prec *= 4
+        assert prec < 10**6, "signs of T S not determined"
+    signs = [1 if v > 0 else -1 for v in vals]
+    assert len(signs) % 2 == 0
+    return sum(signs[i] == signs[i + 1] for i in range(0, len(signs), 2))
 
 
 def build(m: int) -> None:
