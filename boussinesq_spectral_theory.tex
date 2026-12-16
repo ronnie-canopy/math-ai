@@ -108,8 +108,10 @@ $\det(1+(H-H_0)(H_0-\lambda)^{-1})$. At every real energy (Proposition~\ref{prop
 the eigenvalues of $H$, finitely many and simple, embedded in the continuous spectrum; elsewhere there is one
 bounded solution and no reflection; $\frac1\pi\arg D(\lambda+i0)$ is the spectral shift function of Krein, and the
 total time delay counts the eigenvalues, as in Levinson's theorem. Eigenvalues do occur: for every real
-$\lambda_0\ne0$ we give coefficients of compact support with the eigenvalue $\lambda_0$
-(Proposition~\ref{prop:embedded}).
+$\lambda_0\ne0$ we give explicit coefficients of compact support with the eigenvalue $\lambda_0$
+(Proposition~\ref{prop:embedded}), and every finite set of real numbers other than $0$ consists of eigenvalues of $H$ for suitable smooth
+coefficients with support in any given interval (Theorem~\ref{thm:control}). The proof is by control theory: the transfer matrices at finitely many
+real energies can be prescribed arbitrarily.
 \item The three sheets (Proposition~\ref{prop:sheets}), when a symmetric operator commutes with $H$: the values of
 the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
 function of $\lambda$ whose zeros $\mu_j(x)$ take the place of the Dirichlet eigenvalues; the power sums of the
@@ -2344,7 +2346,7 @@ so, where $\psi(0)\ne0$, $D=0$ if and only if $r=0$ and $w=0$: two real conditio
 coefficients with one real parameter, eigenvalues are then to be expected at isolated values of the parameter, and
 the script finds one (see the note below). We have no proof that this example has an eigenvalue; the evidence is
 numerical. Other coefficients of compact support with an eigenvalue, at any prescribed real energy other than zero, are
-constructed with a proof in Proposition~\ref{prop:embedded}; and the soliton of Proposition~\ref{prop:soliton} is an
+constructed with a proof in Proposition~\ref{prop:embedded}, with several eigenvalues in Theorem~\ref{thm:control}; and the soliton of Proposition~\ref{prop:soliton} is an
 explicit example with coefficients that decay exponentially.
 
 \emph{The names.} By Proposition~\ref{prop:scat}(vi), $V(H_0-z)^{-1}$ is of trace class and $D$ is the perturbation
@@ -2450,10 +2452,146 @@ $a=\frac32$: for the explicit choice with $\lambda_0=-8$ and $\lambda_0=3$, and 
 not constant, $|D(\lambda_0)/\beta|$ and $|\alpha/\beta|$ are at most $4\cdot10^{-12}$, $\psi$ is a multiple of $\varphi$ to
 $2\cdot10^{-11}$, and the Levinson-type formula of Proposition~\ref{prop:cs}(v) gives $N=1.000000000$ in all three
 cases. For coefficients that decay exponentially any finite number of eigenvalues can be prescribed
-(Proposition~\ref{prop:insert}). Open: whether $N\ge2$ occurs for compact support (for $p=0$ and even $q_1$ the search after
+(Proposition~\ref{prop:insert}), and for compact support too (Theorem~\ref{thm:control}; for $p=0$ and even $q_1$ the search after
 Proposition~\ref{prop:cs} found a pair $\pm\lambda$ numerically). Constructing coefficients from an eigenfunction in the
 continuous spectrum is the idea of von Neumann and Wigner for Schr\"odinger operators (from memory, no reference);
 the literature for operators of odd order was not searched, and nothing here is claimed as new.
+\end{status}
+
+\subsection*{Any finite set of eigenvalues, on any interval}
+Proposition~\ref{prop:embedded} gives one eigenvalue. Several can be prescribed at once, for coefficients with support in any given
+interval. The reason is that the equation at $N$ different energies is a control system, with $q_1$ and $p$ as the controls,
+which can be steered to every position. In the jets
+\begin{equation}\label{eq:canonical}
+v=\bigl(u,\;u',\;u''+\tfrac12q_1u\bigr)^T\quad\text{the equation $Hu=\lambda u$ is}\quad
+v'=\bigl(\mathsf E-\lambda\mathsf Y-\tfrac12q_1\mathsf X-p\,\mathsf Y\bigr)v,
+\end{equation}
+\[
+\mathsf E=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
+\mathsf X=\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix},\qquad
+\mathsf Y=\begin{pmatrix}0&0&0\\0&0&0\\i&0&0\end{pmatrix},
+\]
+without derivatives of $q_1$, and the Lagrange form is $B_0(v,w)=v_3\bar w_1-v_2\bar w_2+v_1\bar w_3$, with constant coefficients. The three matrices lie
+in the Lie algebra $\mathfrak g$ of the group $G$ of the complex matrices of determinant one that preserve $B_0$; $G$ is
+isomorphic to $SU(1,2)$, connected and simple, and $\dim\mathfrak g=8$. So for real $\lambda$ the transfer matrix of \eqref{eq:canonical} between two points is in $G$. Outside the support of
+$q_1$ the jets are the usual ones.
+
+\begin{theorem}\label{thm:control}
+Let $\lambda_1,\dots,\lambda_N$ be different real numbers, and let $a>0$.
+\begin{enumerate}
+\item[(i)] For all $g_1,\dots,g_N\in G$ there are smooth real $q_1$, $p$ with support in $(-a,a)$ for which the transfer matrix
+of \eqref{eq:canonical} from $-a$ to $a$ at $\lambda=\lambda_j$ is $g_j$, for every $j$.
+\item[(ii)] Let all $\lambda_j$ be different from $0$, and let $(D_j,\alpha_j,\beta_j)$ be nonzero vectors in $\C^3$ with
+$k^2|\alpha_j|^2=2\operatorname{Re}(\zeta^2D_j\bar\beta_j)$, where $k$ and $\zeta$ belong to $\lambda_j$. Then there are smooth real $q_1$, $p$ with support in $(-a,a)$
+and $D(\lambda_j)=D_j$, $\alpha(\lambda_j)=\alpha_j$, $\beta(\lambda_j)=\beta_j$ for every $j$. In particular the values
+$D(\lambda_1),\dots,D(\lambda_N)$ can be prescribed arbitrarily in $\C$.
+\item[(iii)] For every finite set of real numbers different from $0$ there are smooth real $q_1$, $p$ with support in $(-a,a)$ for
+which all numbers of the set are eigenvalues of $H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(ii) and (iii) follow from (i). By Proposition~\ref{prop:cs}(i) and \eqref{eq:Bfree}, the condition on $(D_j,\alpha_j,\beta_j)$ says that the jet at $a$ of
+$D_je^{\zeta x}+\alpha_je^{ikx}+\beta_je^{-\bar\zeta x}$ is a null vector of $B_0$. The jet of $e^{\zeta x}$ at $-a$ is one too. The
+group $G$ acts transitively on the nonzero null vectors: by Witt's theorem the unitary group of $B_0$ does, and the stabilizer of a null vector $e$ in
+that group contains elements of every determinant of modulus one (multiply a vector orthogonal to $e$ and to a second null vector
+$e'$ with $B_0(e,e')\ne0$ by that number). So there is $g_j\in G$ that takes the second jet to the first. For any $D_j\in\C$ the vector $(D_j,0,\beta_j)$ with
+$\beta_j=i\zeta^2D_j$, or with $\beta_j=1$ if $D_j=0$, satisfies the condition. For (iii) take $D_j=0$, $\alpha_j=0$, $\beta_j=1$ and use
+Proposition~\ref{prop:cs}(ii).
+
+(i) \emph{Notation.} Let $\mathcal G=G^N$ with the Lie algebra $\mathfrak g^N$. For $Z\in\mathfrak g$ let $\hat Z=(Z,\dots,Z)$ and
+$\Lambda^rZ=(\lambda_1^rZ,\dots,\lambda_N^rZ)$, and let $A=\hat{\mathsf E}-\Lambda\mathsf Y$. For a control $w=(q_1,p)$, integrable on $[0,T]$, let $\Phi_w$ be the
+solution of $\Phi'=(A-\frac12q_1\hat{\mathsf X}-p\,\hat{\mathsf Y})\Phi$, $\Phi(0)=1$. Its value $\Phi_w(T)$, the endpoint of $w$, is a smooth function of $w\in L^1$. With $\mathsf H=\operatorname{diag}(1,0,-1)$,
+\begin{equation}\label{eq:ad}
+\begin{aligned}
+\operatorname{Ad}(e^{s\mathsf X})\mathsf E&=\mathsf E-s\mathsf H-\tfrac12s^2\mathsf X,&\operatorname{Ad}(e^{s\mathsf X})\mathsf Y&=\mathsf Y,\\
+\operatorname{Ad}(e^{s\mathsf H})\mathsf E&=e^s\mathsf E,&\operatorname{Ad}(e^{s\mathsf H})\mathsf Y&=e^{-2s}\mathsf Y .
+\end{aligned}
+\end{equation}
+Two algebraic facts. (1) \emph{$\mathsf E$, $\mathsf X$ and $\mathsf Y$ generate $\mathfrak g$.} $\mathsf E$, $\mathsf X$, $\mathsf H$ span a principal
+$\mathfrak{sl}_2$, under which $\mathfrak g$ is the sum of irreducible parts of dimensions $3$ and $5$, and $\mathsf Y$, which commutes with $\mathsf X$ and is not a multiple of it, is not in
+the first. (2) \emph{A subalgebra $\mathfrak a$ of $\mathfrak g^N$ that contains $\hat Z$ for all $Z\in\mathfrak g$, and $\Lambda Z_0$ for one $Z_0\ne0$, is
+$\mathfrak g^N$.} The $Z$ with $\Lambda Z\in\mathfrak a$ form an ideal, so they are all of $\mathfrak g$; since $[\mathfrak g,\mathfrak g]=\mathfrak g$,
+$\mathfrak a$ contains $\Lambda^rZ$ for all $r$ and $Z$; and the $\lambda_j$ are different (Vandermonde).
+
+\emph{Step 1: every element of $\mathcal G$ is a limit of endpoints of piecewise constant controls on intervals whose lengths tend to zero.} Let
+$S$ be the set of these limits. It is a closed semigroup. Let $L$ be the set of $Z\in\mathfrak g^N$ with $e^{tZ}\in S$ for all $t\ge0$, and
+$\mathfrak l=L\cap(-L)$. By the formula of Trotter $L$ is a closed convex cone, and $\operatorname{Ad}(g)L\subset L$ if $g$ and $g^{-1}$ are in $S$. So
+$\mathfrak l$ is a subspace, invariant under $\operatorname{Ad}(e^Z)$ for $Z\in\mathfrak l$, hence a Lie algebra. Moreover:
+\begin{equation}\label{eq:limit}
+\text{if }g_n\in e^{\mathfrak l},\ W_n\in\mathfrak l,\ \delta_n\downarrow0\text{ and }\delta_n\operatorname{Ad}(g_n)A+W_n\to Z,\text{ then }Z\in L.
+\end{equation}
+For $e^{t\delta_n\operatorname{Ad}(g_n)A}=g_ne^{t\delta_nA}g_n^{-1}$ is a limit of endpoints on intervals whose lengths tend to $t\delta_n$, by
+Trotter's formula the same is true for $e^{t(\delta_n\operatorname{Ad}(g_n)A+W_n)}$, and $n\to\infty$.
+
+With constant controls of size $1/\delta$ on intervals of length $\delta\to0$ one gets $\pm\hat{\mathsf X},\pm\hat{\mathsf Y}\in L$. By \eqref{eq:ad}, for real $c$,
+\[
+\delta\operatorname{Ad}(e^{-(c/\delta)\hat{\mathsf X}})A+\tfrac{c^2}{2\delta}\hat{\mathsf X}=\delta A+c\,\hat{\mathsf H}\to c\,\hat{\mathsf H}\qquad(\delta\to0),
+\]
+so $\hat{\mathsf H}\in\mathfrak l$ by \eqref{eq:limit}. Next $\operatorname{Ad}(e^{s\hat{\mathsf H}})A=e^s\hat{\mathsf E}-e^{-2s}\Lambda\mathsf Y$. Multiplied by
+$e^{-s}$ this tends to $\hat{\mathsf E}$ for $s\to\infty$, and multiplied by $e^{2s}$ to $-\Lambda\mathsf Y$ for $s\to-\infty$. So $\hat{\mathsf E}$ and $-\Lambda\mathsf Y$
+are in $L$. The matrix $\mathsf E-\mathsf X$ has the eigenvalues $0$, $\pm i\sqrt2$, so $e^{t(\mathsf E-\mathsf X)}$ is periodic in $t$; hence with
+$\hat{\mathsf E}-\hat{\mathsf X}$ also $-(\hat{\mathsf E}-\hat{\mathsf X})$ is in $L$, and $\hat{\mathsf E}\in\mathfrak l$. By fact (1), $\hat Z\in\mathfrak l$ for all
+$Z\in\mathfrak g$, and $S$ contains the diagonal of $\mathcal G$.
+
+It remains to reverse the direction $-\Lambda\mathsf Y$. Let $u_0$ be a vector with $B_0(u_0,u_0)=1$ and $K\subset G$ the stabilizer of the line $\C u_0$, a compact
+group: $B_0$ is negative definite on the orthogonal complement of $u_0$. Let $P=\int_K\operatorname{Ad}(k)\mathsf Y\,dk$ with the invariant measure of mass one. Since $L$ is convex, closed and
+invariant under $\operatorname{Ad}(\hat k)$, $-\Lambda P\in L$. Now $\mathsf Yv=iB_0(v,e)\,e$ with the null vector $e=(0,0,1)^T$, so
+$\operatorname{Ad}(k)\mathsf Yv=iB_0(v,ke)\,ke$ and
+\[
+-i\,B_0(Pu_0,u_0)=\int_K|B_0(u_0,ke)|^2dk>0 ,
+\]
+because a null vector is not orthogonal to $u_0$. So $P\ne0$. It commutes with $K$, so it is a multiple of the identity on $\C u_0$ and on its orthogonal complement, it has
+trace zero, and $\{e^{tP}\}$ is a circle in $K$. The element $g=e^{-t\Lambda P}$ of $S$ lies in a product of $N$ circles, a compact group; so some sequence of powers $g^{n_i}$, $n_i\to\infty$, tends to $1$, and
+$g^{n_i-1}\to g^{-1}\in S$. Hence $\Lambda P\in\mathfrak l$. By fact (2), $\mathfrak l=\mathfrak g^N$, and $S=\mathcal G$ because $\mathcal G$ is connected.
+
+\emph{Step 2: for every $\tau>0$ there is a control $w\in C_c^\infty(0,\tau)$ at which the derivative of the endpoint is onto.} Multiplied by $\Phi_w(\tau)^{-1}$, the derivative in the direction
+$(\dot q,\dot p)$ is $-\int_0^\tau\operatorname{Ad}(\Phi_w(x)^{-1})(\frac12\dot q\,\hat{\mathsf X}+\dot p\,\hat{\mathsf Y})\,dx$. Its range is the span $V_w$ of
+$\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf X}$ and $\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf Y}$, $0\le x\le\tau$. The largest dimension of $V_w$ for piecewise
+constant controls on intervals of length at most $\tau$ does not increase as $\tau\downarrow0$, so it is constant for $\tau\le\tau_*$. Let $w$ on $[0,\tau_1]$,
+$\tau_1<\min(\tau,\tau_*)$, have the largest dimension. If $w$ is continued, on an interval of length less than $\min(\tau,\tau_*)$, the space $V_w$ can only grow, so it stays the same. Continue $w$ by the constant controls that belong to
+$C_1,\dots,C_r\in A+\R\hat{\mathsf X}+\R\hat{\mathsf Y}$ on intervals of small lengths $s_1,\dots,s_r$. Then
+$\operatorname{Ad}(e^{-s_1C_1}\cdots e^{-s_rC_r})\hat{\mathsf X}$ is in $W=\operatorname{Ad}(\Phi_w(\tau_1))V_w$ for all small $s_i\ge0$, and so is its derivative
+$(-1)^r\operatorname{ad}C_1\cdots\operatorname{ad}C_r\,\hat{\mathsf X}$ at $s=0$; the same holds for $\hat{\mathsf Y}$. So $W$ contains the smallest subspace $\mathfrak m$ that
+contains $\hat{\mathsf X}$, $\hat{\mathsf Y}$ and is invariant under $\operatorname{ad}A$, $\operatorname{ad}\hat{\mathsf X}$ and $\operatorname{ad}\hat{\mathsf Y}$. It is contained in the
+Lie algebra generated by $A$, $\hat{\mathsf X}$, $\hat{\mathsf Y}$ and is an ideal of it. By \eqref{eq:ad} it contains $\hat{\mathsf H}=[A,\hat{\mathsf X}]$,
+$[\hat{\mathsf H},A]=\hat{\mathsf E}+2\Lambda\mathsf Y$ and $[\hat{\mathsf H},\hat{\mathsf E}+2\Lambda\mathsf Y]=\hat{\mathsf E}-4\Lambda\mathsf Y$, hence $\hat{\mathsf E}$ and
+$\Lambda\mathsf Y$, and by the facts (1) and (2) $\mathfrak m=\mathfrak g^N$. So $V_w=\mathfrak g^N$ for this piecewise constant $w$. The range is still everything for
+controls close to $w$ in $L^1$, and $C_c^\infty(0,\tau_1)$ is dense in $L^1$; extend by zero to $(0,\tau)$.
+
+\emph{Step 3.} Let $g=(g_1,\dots,g_N)$, let $\tau<2a$, and $\tau'=2a-\tau$. By Step 2 and the implicit function theorem, the endpoints of the controls in
+$C_c^\infty(0,\tau)$ contain a nonempty open set $\mathcal O$. Let $h\in g\,\mathcal O^{-1}$. By Step 1, $he^{-\tau'A}=\lim r_n$ with endpoints $r_n$ of piecewise constant
+controls on intervals of lengths $\delta_n\to0$. The control that is zero on $[0,\tau'-\delta_n]$ and then the one of $r_n$ has the endpoint $r_ne^{(\tau'-\delta_n)A}\to h$.
+So for some $n$ this endpoint is in the open set $g\,\mathcal O^{-1}$, and by the density of $C_c^\infty(0,\tau')$ in $L^1$ there is $w_2\in C_c^\infty(0,\tau')$ with
+$\Phi_{w_2}(\tau')\in g\,\mathcal O^{-1}$. So $\Phi_{w_2}(\tau')\Phi_{w_1}(\tau)=g$ for some $w_1\in C_c^\infty(0,\tau)$. The control $w_1$ followed by $w_2$, moved to
+$(-a,a)$, is smooth with compact support, and its transfer matrices are $g_1,\dots,g_N$.
+\end{proof}
+
+So for coefficients of compact support the eigenvalues inside the continuous spectrum can be prescribed: any finite set of real numbers other than
+$0$ (which is never an eigenvalue), on any interval. The theorem does not say that $H$ has no other eigenvalues. It also shows how little finitely many energies determine: the whole transfer
+matrix at finitely many real $\lambda$, so also the phase $T=\bar D/D$ there, is arbitrary. For one
+energy, Proposition~\ref{prop:embedded} gives formulas; here the proof gives none, and for a small interval the coefficients are large.
+
+\emph{An example with two eigenvalues.} For $a=\frac32$ let $q_1$ and $p$ be combinations of the nine bumps $\beta(2(x-x_i))$, $x_i=-1,-\frac34,\dots,1$, with the function
+$\beta$ of the note after Proposition~\ref{prop:scat}. With the coefficients
+\begin{align*}
+q_1:&\quad1.679,\ 7.570,\ 5.651,\ 3.879,\ 5.838,\ 6.288,\ 1.830,\ -0.141,\ 12.337,\\
+p:&\quad-0.757,\ -7.479,\ -0.201,\ 2.141,\ -2.297,\ -2.647,\ 0.921,\ 3.311,\ -5.169
+\end{align*}
+(rounded) both $-8$ and $3$ are eigenvalues of $H$, numerically, and there is no other one by the Levinson-type formula of Proposition~\ref{prop:cs}(v). That exact values near these
+exist is a numerical statement; the theorem proves that suitable coefficients exist, not that these are such.
+
+\begin{status}
+Proved above; added on 2026-12-16. It answers the question, open until then, whether more than one eigenvalue can occur for compact support. Tested by the script
+\texttt{check\_control.py} in \texttt{spectral/checks}. Exact: \eqref{eq:canonical}; \eqref{eq:ad}; fact (1), by the dimension; $P$, which is $\frac i4\operatorname{diag}(2,-1,-1)$ in
+a basis that begins with $u_0=(1,0,1)^T/\sqrt2$; and $\mathfrak m=\mathfrak g^N$ by the exact rank, $8N$, for $\{2\}$, $\{2,-1\}$, $\{0,1,-3\}$ and $\{1,2,-2,5\}$, while for $\lambda_1=\lambda_2=2$ the dimension is $8$
+and not $16$. Numerical, from the differential equation with support $[-\frac32,\frac32]$: the example, found by a Gauss--Newton iteration for the conditions $D=\alpha=0$,
+has $|D/\beta|$ and $|\alpha/\beta|$ at most $10^{-11}$ at $-8$ and $3$, orthogonal eigenfunctions to $10^{-10}$, and the formula of
+Proposition~\ref{prop:cs}(v) gives $2.000000000$ eigenvalues; coefficients of the same kind with the three eigenvalues $-8$, $3$, $20$ were found too, with the number $3.000000000$; and for part (ii)
+$D(-8)=0.5+0.8i$, $D(3)=-0.3+1.1i$. The limits in Step 1 have no numerical test.
+The method is that of control theory on Lie groups (Jurdjevic and Sussmann \cite{JS}, Jurdjevic and Kupka \cite{JK}; neither was read, and the proof above does not use
+them). For fourth-order operators Papanicolaou \cite{Pa} gives examples with eigenvalues in the continuous spectrum, also for coefficients of compact support (first pages read). A web search found no result of this
+kind for odd order; it was short, and nothing is claimed as new. Open: whether the eigenvalues can be prescribed exactly, with no others.
 \end{status}
 
 \subsection*{Is there a reflectionless class?}
@@ -3465,8 +3603,8 @@ the solution that behaves like $e^{ikx}$ with the cube root $k$ of $\lambda_0$ i
 coefficients are again exponentially close to zero at $+\infty$, so the step can be repeated. So for every finite set of different real numbers
 $\lambda_1,\dots,\lambda_N$ other than zero there are coefficients for which $H$ has exactly these eigenvalues, each of
 them simple, and is otherwise unitarily equivalent to $i\partial^3$. Starting from $q_1=p=0$ they are the solitons of
-the next proposition, and they decay exponentially at both ends. Whether more than one eigenvalue can occur for
-coefficients of \emph{compact} support (Proposition~\ref{prop:embedded} gives one) is not answered by this. The last statement of the proposition means that
+the next proposition, and they decay exponentially at both ends. For coefficients of compact support the eigenvalues can be prescribed too
+(Theorem~\ref{thm:control}), but there the proof does not exclude further ones. The last statement of the proposition means that
 $\xi(\cdot,x_0)$ does not see an eigenvalue whose eigenfunction vanishes at $x_0$.
 
 \subsection*{Several solitons}
@@ -3898,6 +4036,9 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
 \bibitem{GHSZ} F. Gesztesy, H. Holden, B. Simon, and Z. Zhao, \emph{Higher order trace relations for Schr\"odinger operators}, Rev. Math. Phys. \textbf{7} (1995), 893--922.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
+\bibitem{JK} V. Jurdjevic and I. Kupka, \emph{Control systems on semi-simple Lie groups and their homogeneous spaces}, Ann. Inst. Fourier (Grenoble) \textbf{31} (1981), no. 4, 151--179.
+\bibitem{JS} V. Jurdjevic and H. J. Sussmann, \emph{Control systems on Lie groups}, J. Differential Equations \textbf{12} (1972), 313--329.
+\bibitem{Pa} V. G. Papanicolaou, \emph{Examples of fourth-order scattering-type operators with embedded eigenvalues in their continuous spectra}, preprint, 2021. arXiv:2110.00739.
 \bibitem{MW} W. Magnus and S. Winkler, \emph{Hill's Equation}, Interscience, New York, 1966.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
 \end{thebibliography}

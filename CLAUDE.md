@@ -507,10 +507,10 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       smooth `s` from `kappa` to `-kappa`, smooth `t` equal to `nu` outside, `phi = exp(int (s + i t))`,
       `q_1 = 3 t^2 - s^2 - 2 s'`, `p = -lambda_0 - 2 s^2 t - 2 t^3 - 3 s t' - s' t - t''`. It comes from
       `B(phi, phi) = 0`. Conversely every pair of compact support with an eigenfunction without zeros is of this form.
-      `check_embedded.py`. Open: a proof that two or more eigenvalues can occur for compact support.
+      `check_embedded.py`. Two or more eigenvalues for compact support: Theorem 5.14, below.
   - Then (RD: "if there is a long running python job, it can be run on this PC while other steps are completed"): several
     solitons, which led to a general theorem. Everything before this item was committed and pushed as `20490f1`
-    (2026-12-16); this item was not committed when this note was written. All 31 older check scripts of `spectral/checks`
+    (2026-12-16); this item was committed and pushed as `dfdc257`. All 31 older check scripts of `spectral/checks`
     were rerun on that day and pass.
     - Theorem 6.8 (`thm:transform`), Propositions 6.9 (`prop:insert`) and 6.10 (`prop:nsolitons`), last three subsections of
       Section 6; `check_transform.py`. Statements: see the last item of the README's state list.
@@ -532,6 +532,22 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
     - Open now: all bounded coefficients with a commuting operator and a curve of genus zero; the set of all bounded
       coefficients with a given `xi(., x_0)`; solitons on a background of positive genus (Proposition 6.9 gives them, but
       the count for `xi(., x_0)` was not done).
+  - Then (RD: "continue with compact support"): Theorem 5.14 (`thm:control`, subsection "Any finite set of eigenvalues, on any
+    interval", before the remark on a reflectionless class; no earlier number changed), `check_control.py`. Not committed when
+    this note was written.
+    - In the jets `v = (u, u', u'' + q_1 u / 2)` the equation is `v' = (E - lambda Y - (q_1/2) X - p Y) v` with constant
+      matrices in su(1,2), so `q_1` and `p` are the controls of a system on `SU(1,2)^N`, one factor for each energy. Every
+      position can be reached on any interval, with smooth controls of compact support.
+    - The steps of the proof: limits of piecewise constant controls on intervals of length tending to zero form a closed
+      semigroup; large controls give the directions `X`, `Y`, `H = diag(1, 0, -1)`, `E` in both senses and `-Lambda Y` in one
+      sense; the average of `Ad(k) Y` over the maximal compact subgroup generates circles, so recurrence reverses it; the
+      different `lambda_j` give all of `su(1,2)^N` (Vandermonde). Then a control at which the endpoint map is a submersion.
+    - Open: exactly the prescribed eigenvalues and no others (the examples found numerically have no others).
+    - Related, only first pages read: Papanicolaou, arXiv:2110.00739 (fourth order, compact support). Not read: Jurdjevic and
+      Sussmann (1972), Jurdjevic and Kupka (1981).
+  - Notation (RD asked on 2026-12-16 why the drafts write `q_1'` and not `q_{1,x}` as in the 1999 papers): there is no reason
+    except Claude's habit. Claude recommended `q_{1,x}`, `q_{0,x}`, `p_x` in both papers, with primes only for derivatives in
+    `lambda` or `k`, as a commit of its own. Waiting for RD's decision.
   - Statements of the second paper that are still made without a full written proof: none known, apart from what
     each status note marks (for example the count of conditions and the numerical eigenvalue in the discussion of
     Proposition 5.12). Open questions, as opposed to unproven statements: the zeros of `\mathcal N` in
@@ -626,7 +642,7 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     as the eigenvalues of `H`, the spectral shift function and a Levinson-type formula. Since Proposition 5.13
     (2026-12-16): coefficients of compact support with an eigenvalue at any prescribed nonzero energy. The decaying
     soliton (Proposition 6.7) is one explicit example without compact support; since Proposition 6.9 any finite set of
-    nonzero eigenvalues occurs for exponentially decaying coefficients. Left open: two or more eigenvalues for compact support; general coefficients that
+    nonzero eigenvalues occurs for exponentially decaying coefficients, and since Theorem 5.14 for compact support in any interval. Left open: general coefficients that
     decay without compact support; wave operators; a formula for `int (xi - xi_0) dx`; the comparison with the
     scattering data of Deift, Tomei and Trubowitz (Comm. Pure Appl. Math. 35, 1982), which was not read.
 13. Done on 2026-12-16 for odd order at high energy (Section 8); order 7 is tested since the same day. Left open: the

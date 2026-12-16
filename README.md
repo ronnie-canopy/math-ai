@@ -186,6 +186,7 @@ Not tested numerically:
 | `check_soliton.py` | Proposition 6.7 (order two with a singular curve: the soliton on a constant background): the eigenfunctions psi(x, k) = e^(ikx) (k - k_c + i kappa tanh), the singular point of the curve and its discriminant, the form B and the Green's function on the curve, the embedded eigenvalue lambda_b with its residue, the trace identity with D = (k - conj k_1) / (k - k_1), the transmission factor, the decaying case | exact (sympy); and G_H(x, x, lambda) from Weyl solutions computed by integrating the differential equation, for two sets of parameters at 12 values each, to 3e-13. The uniqueness statement (iv) has no numerical test |
 | `check_embedded.py` | Proposition 5.13 (coefficients of compact support with an eigenvalue at a prescribed real energy): the formulas q_1 = 3 t^2 - s^2 - 2 s' and p = -lambda_0 - 2 s^2 t - 2 t^3 - 3 s t' - s' t - t'' for arbitrary functions s, t; the soliton as a special case | exact for the formulas; for three choices with lambda_0 = -8, 3, -2, D(lambda_0) and alpha(lambda_0) from the differential equation alone vanish to 4e-12, and the Levinson-type formula counts one eigenvalue (1 min) |
 | `check_transform.py` | Theorem 6.8 and Propositions 6.9, 6.10 (double commutation for H, what xi at one point does not see, eigenvalues at prescribed real energies, N solitons): the identities for arbitrary coefficients; the periodic example q_1 = 9 r^2 (2 cos t - 1)/(2 - cos t)^2, p = 0 with xi(., 0) = xi_0 and the Floquet multipliers of i d^3; a general periodic background; a decaying example; two added eigenvalues; the 2^3 choices for N = 3 | exact for the identities and the example; Green's functions from Weyl solutions or the monodromy matrix of the new operator alone, 1e-11 or better; residues 1e-7 |
+| `check_control.py` | Theorem 5.14 (transfer matrices at finitely many real energies prescribed arbitrarily; any finite set of nonzero real eigenvalues for coefficients with support in any given interval): the equation as a control system in the jets (u, u', u'' + q_1 u/2), the relations of the proof, the generated Lie algebra for up to four energies; pairs with support in [-3/2, 3/2] and the eigenvalues {-8, 3} and {-8, 3, 20}; prescribed values of D at two energies | exact for the algebra; numerical for the examples (D/beta below 1e-10, number of eigenvalues 2.000000000 and 3.000000000) |
 
 State on 2026-12-15 (second session):
 
@@ -445,5 +446,11 @@ State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
   - Literature. Gesztesy and Teschl (Proc. AMS 124, 1996) have the method for Sturm-Liouville operators and real
     `lambda_0`. Aktosun, Choque-Rivero, Toledo and Unlu (arXiv:2412.10971, Example 6.1) have the decaying `N`-solitons of
     this operator, so that part is known. The case of non-real `lambda_0` was not found in a short search.
+- Several eigenvalues for compact support (RD, 2026-12-16: "continue with compact support"). Theorem 5.14 (`thm:control`, last
+  numbered item of Section 5; no earlier number changed). For different real `lambda_1, ..., lambda_N` and any `a > 0`
+  there are smooth real `q_1`, `p` with support in `(-a, a)` whose transfer matrices at all `lambda_j` are any given
+  elements of the group (isomorphic to SU(1,2)) that preserves the Lagrange form. So any finite set of nonzero real
+  numbers consists of eigenvalues of `H`, and the values `D(lambda_j)` can be prescribed, on any interval. The proof is
+  self-contained, by control theory on Lie groups. It does not exclude further eigenvalues. Test: `check_control.py`.
 
 The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second paper".
