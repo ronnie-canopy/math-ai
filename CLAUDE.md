@@ -277,6 +277,14 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   `spectral/checks/check_spectral_resolution.py` (`check_commuting.py` now has a `__main__` guard so it can be
   imported). The matrix test on a circle converges slowly for a narrow window in the short interval (20.61, 24.67) of
   the genus-4 example (5e-5 at 320 periods, not monotone in the length); the others reach 2e-7 to 1e-6.
+  Then (RD: "keep doing as many planned steps as you can") Proposition 5.7 (`prop:avg`, subsection "Averages over a
+  period and the Floquet exponent", after 5.6): for period-1 coefficients `<G_H(x, x, lam)> = -w'(lam)`, `w = log rho_-`;
+  the averaged spectral measure from `Im w`; `Re w(lam + i0) = 0` exactly on the spectrum of multiplicity three; and
+  `w = zeta_+ - sum_k <a_k> zeta_+^(3 - k) / (k - 3)`, written out through `zeta^-5`
+  (`<a_8> = -(5/81)<q_1^3> - (5/9)<p^2> + (5/108)<q_1'^2>`). The constant is fixed by the diagonalization in the proof
+  of Theorem 4.2. Test: `spectral/checks/check_floquet_average.py`. The Schroedinger counterpart is classical (Johnson
+  and Moser, cited from memory); the literature for third order was not searched; the average of `xi` (as opposed to
+  that of `G_H`) is not treated; the Lyapunov function of Badanin and Korotyaev was not compared with `w`.
 
 ## Next steps for the second paper (list of 2026-12-15, proposed by Claude, order not fixed by RD)
 
@@ -334,9 +342,9 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
 10. A reflectionless class: `xi = 1/2` on the spectrum of multiplicity three is the counterpart of the
     reflectionless property of Schroedinger operators. Converse question: does this property, with finitely many
     bands, force algebro-geometric coefficients?
-11. Almost periodic coefficients: relate the average over `x` of `G_H(x, x, lambda)` to the derivative of the
-    Floquet exponent (as Johnson and Moser did for Schroedinger operators), and to the Lyapunov function of Badanin
-    and Korotyaev.
+11. Done for periodic coefficients on 2026-12-16 (Proposition 5.7). Left open: almost periodic coefficients
+    (average of `psi_-'/psi_-`), the comparison with the Lyapunov function of Badanin and Korotyaev, and the average of
+    `xi`.
 12. Decaying coefficients: relate `xi - xi_0` to the scattering data of Deift, Tomei and Trubowitz (Comm. Pure
     Appl. Math. 35, 1982); the trace formula integrated over `x` should give the conserved quantities.
 13. Other orders: for odd order `2k + 1` the high-energy picture should carry over, with a Lagrange form of

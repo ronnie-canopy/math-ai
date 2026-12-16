@@ -89,6 +89,10 @@ $\xi$ at infinity converges (Proposition~\ref{prop:conv}).
 \item The spectral resolution at all energies, when a symmetric operator commutes with $H$
 (Proposition~\ref{prop:res}): off a finite set the spectrum is purely absolutely continuous, of multiplicity one or
 three, with an eigenfunction expansion in terms of the eigenfunctions of the commuting operator and the form $B$.
+\item Periodic coefficients (Proposition~\ref{prop:avg}): the average of the diagonal Green's function over a period
+is minus the derivative of the Floquet exponent; this gives the density of states, a Lyapunov exponent that vanishes
+exactly on the spectrum of multiplicity three, and an expansion at infinity whose coefficients are the averages of
+the $a_k$.
 \item Theorems of Borg type (Section~\ref{sec:unique}).
 \end{enumerate}
 
@@ -1249,6 +1253,110 @@ which is what an under-resolved sum over the eigenvalues of the circle gives, an
 is exact there to $10^{-15}$. Not tested: periodic coefficients without a commuting operator (the remark after the
 proof), quasi-periodic coefficients, and the points of $\Lambda$. Whether $H$ can have an eigenvalue at a point of
 $\Lambda$ for quasi-periodic coefficients is open. Novelty not checked beyond Badanin and Korotyaev \cite{BK3}.
+\end{status}
+
+\subsection*{Averages over a period and the Floquet exponent}
+Let $q_1$ and $p$ be real, smooth and of period $1$, and write $\langle f\rangle=\int_0^1f\,dx$. For
+$\operatorname{Im}\lambda>0$ let $\rho_-(\lambda)$ be the multiplier of the Weyl solution $\psi_-$, the one outside the
+unit circle (Proposition~\ref{prop:per}). It is a simple eigenvalue of the monodromy matrix, so it is analytic and
+has no zeros, and on the simply connected upper half plane it has an analytic logarithm $w(\lambda)$, the Floquet
+exponent of $\psi_-$. Let $\nu$ be the average of the spectral measures of the functions $G_H(x,x,\cdot)$: the measure
+in the Herglotz representation of $\langle G_H(\cdot,\cdot,\lambda)\rangle$.
+
+\begin{proposition}\label{prop:avg}
+\begin{enumerate}
+\item[(i)] For $\operatorname{Im}\lambda>0$,
+\[
+\int_0^1G_H(x,x,\lambda)\,dx=-w'(\lambda).
+\]
+\item[(ii)] For real $\lambda_1<\lambda_2$,
+$\nu\bigl((\lambda_1,\lambda_2)\bigr)=-\frac1\pi\lim_{\varepsilon\downarrow0}\operatorname{Im}\bigl(w(\lambda_2+i\varepsilon)-w(\lambda_1+i\varepsilon)\bigr)$.
+\item[(iii)] Let $\Lambda$ be the discrete set of real $\lambda$ at which two multipliers coincide. Off $\Lambda$,
+$w$ extends continuously to the real axis, and the Lyapunov exponent $\gamma(\lambda)=\operatorname{Re}w(\lambda+i0)$
+is zero where the three multipliers have modulus one and positive where only one has: then $e^\gamma$ is the
+largest modulus of a multiplier. So the spectrum of multiplicity three is the set where $\gamma$ vanishes.
+\item[(iv)] The branch of $w$ can be chosen so that, for every $N\ge4$, as $|\lambda|\to\infty$ with
+$\operatorname{Im}\lambda\ge0$,
+\[
+w(\lambda)=\zeta_+-\sum_{k=4}^N\frac{\langle a_k\rangle}{k-3}\,\zeta_+^{3-k}+O\bigl(|\lambda|^{-(N-2)/3}\bigr),
+\]
+with the $a_k$ of Theorem~\ref{thm:boundary}. In particular
+\[
+w(\lambda)=\zeta_+-\frac{\langle q_1\rangle}{3\zeta_+}-\frac{i\langle p\rangle}{3\zeta_+^2}
+-\frac{i\langle q_1p\rangle}{9\zeta_+^4}
++\Bigl(\frac{\langle q_1^3\rangle}{81}+\frac{\langle p^2\rangle}9-\frac{\langle q_1'^2\rangle}{108}\Bigr)\zeta_+^{-5}
++O(\zeta_+^{-6}).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $\psi=\psi_-(\cdot,\lambda)$, normalized by a jet at $0$ that is analytic in $\lambda$ (the eigenvector of a
+simple eigenvalue), let $\dot\psi=\partial_\lambda\psi$, and let $\chi=\chi_+(\cdot,\bar\lambda)$, with the multiplier
+$\sigma$. By Proposition~\ref{prop:per}(i), $\sigma=1/\bar\rho_-$. Differentiating $H\psi=\lambda\psi$ gives
+$(H-\lambda)\dot\psi=\psi$, and differentiating $\psi(x+1)=\rho_-\psi(x)$ gives
+$\dot\psi(x+1)=\rho_-\dot\psi(x)+\rho_-'\psi(x)$. The identity $(Hf)\bar g-f\,\overline{Hg}=iB(f,g)'$ with $f=\dot\psi$,
+$g=\chi$ gives $\psi\bar\chi=iB(\dot\psi,\chi)'$, and so
+\[
+\int_0^1\psi\bar\chi\,dx=i\bigl(B(\dot\psi,\chi)(1)-B(\dot\psi,\chi)(0)\bigr)=i\,\bar\sigma\rho_-'\,B(\psi,\chi)
+=i\,\frac{\rho_-'}{\rho_-}\,B(\psi,\chi),
+\]
+because $B(\dot\psi,\chi)(1)=\bar\sigma\rho_-B(\dot\psi,\chi)(0)+\bar\sigma\rho_-'B(\psi,\chi)$ and $\bar\sigma\rho_-=1$.
+By Lemma~\ref{lem:weyl}(iii), $\int_0^1G_H(x,x,\lambda)\,dx=i\int_0^1\psi\bar\chi\,dx/B(\psi,\chi)=-\rho_-'/\rho_-$.
+
+(ii) $\langle G_H\rangle$ is a Herglotz function, and its measure is $\nu$. Integrating (i) along
+$[\lambda_1,\lambda_2]+i\varepsilon$ gives $\frac1\pi\int_{\lambda_1}^{\lambda_2}\operatorname{Im}\langle
+G_H(\lambda+i\varepsilon)\rangle\,d\lambda=-\frac1\pi\operatorname{Im}\bigl(w(\lambda_2+i\varepsilon)-w(\lambda_1+i\varepsilon)\bigr)$,
+and by the Stieltjes inversion formula the left side tends to
+$\nu((\lambda_1,\lambda_2))+\frac12\nu(\{\lambda_1\})+\frac12\nu(\{\lambda_2\})$. The measure $\nu$ has no atoms: an
+atom would be an atom of the spectral measure of $G_H(x,x,\cdot)$ for some $x$, hence an eigenvalue of $H$, and a
+periodic $H$ has none (the remark after Proposition~\ref{prop:res}).
+
+(iii) Near a real $\lambda\notin\Lambda$ the multipliers are distinct analytic functions in a whole disc, and $\rho_-$
+is one of them on the half disc, so it extends analytically across the real axis and $|\rho_-(\lambda+i0)|\ge1$. If
+the three multipliers have modulus one, $\gamma=0$. If only one has, the remark after Proposition~\ref{prop:res}
+(with the monodromy matrix in place of $\mathcal J$) shows that $\psi_-$ does not tend to the bounded Floquet
+solution, so $\rho_-(\lambda+i0)$ is the multiplier of modulus greater than one.
+
+(iv) With $\lambda=i\zeta^3$, $\zeta=\zeta_+$, part (i) and Theorem~\ref{thm:boundary}(iv), averaged over $x$, give
+\[
+\frac{dw}{d\zeta}=-3i\zeta^2\langle G_H\rangle=\sum_{k=2}^N\langle a_k\rangle\zeta^{2-k}+O(\zeta^{1-N}),
+\]
+uniformly for $\operatorname{Im}\lambda\ge0$; here $a_2=1$ and $a_3=0$. Integrating along rays gives the expansion up
+to a constant $c$. To see that $e^c=1$, use the proof of Theorem~\ref{thm:boundary}: write the jet of $\psi_-$ as $DVT_Nv$; then $v$ lies in the kernel of the projector $E_A+O(\zeta^{-N-1})$, so $v=v_1(e_1+O(\zeta^{-N-1}))$, and the
+first row of the equation gives $(\log v_1)'=\zeta+(\Lambda_N)_{11}+O(\zeta^{-N})$ with $(\Lambda_N)_{11}=O(\zeta^{-1})$.
+The matrix $DVT_N$ has period one, so $v(x+1)=\rho_-v(x)$, and
+$\log\rho_-=\zeta+\int_0^1(\Lambda_N)_{11}dx+O(\zeta^{-N})=\zeta+O(\zeta^{-1})$ modulo $2\pi i$. In the special case,
+$a_4=\frac13q_1$, $a_5=\frac23q_0$, $a_6=0$ and $a_7=\frac49q_0q_1+\frac29q_0''$; and $a_8$, the coefficient of
+$\zeta^{-6}$ in $\exp\sum_kb_k\zeta^{-k}$ with $b_k=i^kd_k$, is
+$-\frac5{81}q_1^3-\frac59p^2-\frac1{324}(60q_1q_1''+45q_1'^2+12q_1'''')$ by Lemma~\ref{lem:d8}, whose average is
+$-\frac5{81}\langle q_1^3\rangle-\frac59\langle p^2\rangle+\frac5{108}\langle q_1'^2\rangle$.
+\end{proof}
+
+For the free operator $w=\zeta_+$, and for $\lambda>0$ part (ii) gives $\nu((0,\lambda))=\lambda^{1/3}/(2\pi)$, the
+number of $k\in(0,\lambda^{1/3})$ per unit length and per $2\pi$. The coefficients $\langle a_k\rangle$ in (iv) are
+constant along every flow of the hierarchy that keeps the coefficients periodic, because such a flow is isospectral
+and so does not change the multipliers. Proposition~\ref{prop:avg} concerns the average of $G_H$; the average of
+$\xi$ is a different quantity, since $\xi$ comes from $\log G_H$, and it is not treated here. The Lyapunov function
+of Badanin and Korotyaev \cite{BK3} is built from the monodromy matrix; it was not compared with $w$.
+
+\begin{status}
+Proved above; added on 2026-12-16. For the Schr\"odinger operator the counterpart of (i) and (ii) is classical (the
+average of the diagonal Green's function is minus the derivative of the Floquet exponent, and its imaginary part is
+the rotation number, as in R. Johnson and J. Moser, Comm. Math. Phys. 84 (1982), a reference given from memory and not
+checked); the literature for third-order operators was not searched, and McKean
+\cite{McK} was not compared. Tested by the script \texttt{check\_floquet\_average.py} in \texttt{spectral/checks} for
+$q_1=12+2\cos2\pi x+\sin4\pi x$, $p=\frac32\sin2\pi x+\frac12\cos4\pi x+\frac3{10}$ (the potential of
+Proposition~\ref{prop:per}) and $q_1=\frac12+3\cos2\pi x+\sin4\pi x$, $p=\frac12+2\cos2\pi x+\frac7{10}\sin4\pi x$,
+neither of which has a curve. (A) (i) at five complex $\lambda$, with $w'$ from a central difference, to
+$2\cdot10^{-9}$. (B) Independent of all formulas: for three smooth windows $f$ with compact support, $\frac1{400}$
+times the sum of $f$ over the eigenvalues of $H$ on a circle of 400 periods (a Hermitian matrix in a Fourier basis)
+agrees with $\int f\,d\nu=\frac1\pi\int f'(\lambda)\operatorname{Im}w(\lambda+10^{-7}i)\,d\lambda$, the branch
+followed continuously, to $8\cdot10^{-6}$. (C) $\gamma=0$ at the 32 of 61 points of $[-30,30]$ with three multipliers
+of modulus one for the first potential, and $\gamma>0$, equal to the logarithm of the largest modulus, at the others.
+(D) On the rays $\arg\lambda=0,\frac\pi2,\pi$ with $|\lambda|$ from $10^2$ to $3\cdot10^4$, the remainder after the
+term in $\zeta_+^{-5}$, times $|\zeta_+|^6$, stays bounded; times $|\zeta_+|^5$ it decreases to $0.1$. Not tested:
+quasi-periodic coefficients, for which the counterpart of $w$ is the average of $\psi_-'/\psi_-$.
 \end{status}
 
 \section{Uniqueness theorems}\label{sec:unique}
