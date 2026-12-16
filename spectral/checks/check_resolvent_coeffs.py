@@ -9,9 +9,11 @@ Dividing by psi_1 ... psi_n it becomes a rational expression in the chi_j(x) = c
     Lame potential V = 2 wp(x + omega_3) the finite-gap formula G^2 = -(E + wp)^2 / (4 (E + e1)(E + e2)(E + e3)).
  2. n = 3, L_3 = d^3 + q1 d + q1'/2 + q0: the sheet contribution is (1/3) sum_k a_k zeta^(-k); check a_2 = 1,
     a_3 = a_6 = 0, a_4 = q1/3, a_5 = 2 q0/3 (paper 1, Theorems 6.1 and 7.1), and that every a_k is free of omega.
-    Then b_k, the coefficients of log(G_H/G_0) = sum b_k z^(-k/3) used in Theorem 4.4 and Proposition 5.5 of paper 2 (there b_k = i^k d_k), from
+    Then b_k, the coefficients of log(G_H/G_0) = sum b_k z^(-k/3) used in Theorems 4.4 and 4.6 and Proposition 5.5 of paper 2 (there b_k = i^k d_k), from
     G/G_0 = sum_k a_k c_k z^(-(k-2)/3), c_k = -2 if 3 | k, else 1.
 """
+
+import sys
 
 import sympy as sp
 
@@ -154,7 +156,7 @@ print("   G = (i/2 sqrt E)(1 + sum r_k E^(-k)):", [sp.factor(sp.expand(g_s.coeff
 # ---------------------------------------------------------------- 2. n = 3
 Q1 = [jet("q1", k) for k in range(16)]
 Q0 = [jet("q0", k) for k in range(16)]
-K = 9  # a_2 .. a_K
+K = int(sys.argv[1]) if len(sys.argv) > 1 else 9  # a_2 .. a_K; run with 11 for b_9 (Theorem 4.6, j = 2)
 ORDER3 = K + 1
 Ser.TOP = ORDER3
 
@@ -193,7 +195,7 @@ fconst = sp.expand(sp.series(1 / (3 * kser.subs(sol) ** 2 + cc), tt, 0, K + 1).r
 const_sub = {Q1[0]: cc, Q0[0]: q0c} | {Q1[j]: 0 for j in range(1, 16)} | {Q0[j]: 0 for j in range(1, 16)}
 for k in range(2, K + 1):
     assert sp.expand(a[k].subs(const_sub) - 3 * fconst.coeff(tt, k)) == 0, f"a_{k} fails for constant coefficients"
-print("   constant coefficients: a_2..a_9 agree with the exact 1/(3k^2 + c) expansion")
+print(f"   constant coefficients: a_2..a_{K} agree with the exact 1/(3k^2 + c) expansion")
 assert sp.expand(a[4] - Q1[0] / 3) == 0 and sp.expand(a[5] - 2 * Q0[0] / 3) == 0
 
 # b_k: log of G/G_0 = 1 + sum_{k>=4} a_k c_k u^(k-2), u = z^(-1/3)

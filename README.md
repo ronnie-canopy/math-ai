@@ -66,11 +66,11 @@ What was already known is credited in the paper's introduction ("What was known"
 | File | What it is |
 |---|---|
 | `boussinesq_curves_green_sigma.tex` | The paper (amsart). Needs the two `.png` files beside it. The source of truth. |
-| `boussinesq_curves_green_sigma.pdf` | Reading copy, current with the `.tex`. Built on Windows through HTML by `tools\build_pdf.ps1` on 2026-12-15, so it is not typeset by LaTeX: rebuild it on the Mac with `sh tools/build_pdf.sh` for the LaTeX version and the check for overfull boxes. |
+| `boussinesq_curves_green_sigma.pdf` | Reading copy, current with the `.tex`. Built with LaTeX on the Mac by `sh tools/build_pdf.sh` on 2026-12-15, with no overfull boxes. |
 | `genus3.py` | The real genus-3 example: moves three points on the curve and checks the equations. |
 | `figures.py` | Makes both figures (about a minute). |
 | `checks/` | One script per group of statements; see below. |
-| `tools/build_pdf.sh` | Build the PDFs with LaTeX (Mac): every paper by default, or the ones named. |
+| `tools/build_pdf.sh` | Build the PDFs with LaTeX (Mac): every paper by default, or the ones named. With `--no-status`, a copy of the second paper without its status notes, to send (`*_no_status.pdf`, not committed). |
 | `tools/build_pdf.ps1`, `tools/tex2html.py` | Build a PDF through HTML (Windows, no LaTeX). |
 | `tools/page_shots.py` | After a Windows build: pictures of the HTML page in slices, each with the number of formulas MathJax could not typeset. The way to look at the pages that changed on Windows. |
 | `tools/ps_text.py` | Text of a preprint that exists only as PostScript (used for Grébert, Guillot and Klopp, mp_arc 97-9). |
@@ -117,7 +117,7 @@ need python-flint (0.9 or later, for `acb_mat.theta`). Run the checks from insid
 | `check_reality.py` | Theorem 10.3(ii) and Conjecture 3 of Bernatska and Skrypnyk (arXiv:2507.19179), on the two curves in that paper | numerical, from the periods printed there (about 2 minutes) |
 | `check_conjecture3.py` | The counterexample to Conjecture 3 of Bernatska and Skrypnyk | numerical, all periods computed from the curve |
 | `check_conjecture3_certified.py` | The same counterexample, as a proof by computer | ball arithmetic (python-flint): Krawczyk-certified continuation, rigorous integration, certified theta function, exact winding numbers (about 3 minutes) |
-| `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for every m, from the rational curve z = s^3, y = s beta(z) + s^2 gamma(z) with g solitary points. Part (i) (prescribed positive roots force the other n roots to be real and negative) for all m <= 20 and two sets of roots; part (ii) for m = 4, 5, 7, 8, 10, 11 with eps = 1/100 | exact: root counts by Sturm sequences, nonsingularity by resultants, oval count by Sturm sequences on the discriminant. No search: 16 seconds in all (m = 10 takes 1 s, m = 11 takes 5 s). Other m as arguments: m = 13, 14, 16 were certified on 2026-12-15 in 27 s, 45 s and 197 s; `--full` prints S and T |
+| `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for every m, from the rational curve z = s^3, y = s beta(z) + s^2 gamma(z) with g solitary points. Part (i) (prescribed positive roots force the other n roots to be real and negative) for all m <= 20 and two sets of roots; part (ii) for m = 4, 5, 7, 8, 10, 11 with eps = 1/100 | exact: root counts by Sturm sequences, nonsingularity by resultants, oval count by Sturm sequences on the discriminant. Also the exact bound eps_0 after the proof (the smallest positive root of a resultant in eps; for 0 < eps < eps_0 the conclusion holds) for each m, and for m = 4, 5 the exact oval counts just below and above eps_0, which show that it is sharp there. No search: about 5 seconds in all. Other m as arguments: m = 13, 14, 16 were certified on 2026-12-15 in 27 s, 45 s and 197 s; `--full` prints S and T |
 | `check_beta_misprint.py` | The integrating factor beta after Theorem 3.1: the beta printed in Math. Nachr. 198 (1999) after (5.15) does not make the combination for T an exact derivative; the full beta does | symbolic (Euler operator) |
 | `check_anyp.py` | Proposition 7.3 for p = 4, m = 5 (genus 6), except Theorem 2 of Bernatska and Leykin itself | exact rational arithmetic for the operators, the curve and the shape of the entry (1,4); 50 digits for the divisor and its motion |
 | `check_matveev_smirnov.py` | The application of Theorem 10.3 to the curve of Matveev and Smirnov (1987) | symbolic and numerical |
@@ -152,7 +152,7 @@ Not tested numerically:
 | `check_boundary_xi.py` | Lemma 2.3 (Weyl solutions), Theorem 4.2 (boundary values of the Green's function on the real axis at high energy, and its expansion there), Corollary 4.3 (expansion of xi on the real axis to order abs(lambda)^(-5/3)), Theorem 4.4 (first trace formula, both forms) | ODE integration of the two Weyl solutions, for a periodic and a quasi-periodic potential with no curve, abs(lambda) up to 1e7 (about 2 minutes). Principal-value trace formula: 1.759784 against (2/3) p = 1.759763 |
 | `check_center.py` | Theorem 4.5 (the spectrum at high energy): three lines of solutions and their Lagrange forms, the one bounded solution phi, the Green's function off the diagonal on the real axis, the spectral density phi(x) conj(phi(x')) / (2 pi), and the eigenfunction expansion | Floquet solutions of a periodic potential with no curve; the kernel at lambda + 1e-7 i from Lemma 2.3 alone; and, independent of the paper's formulas, the eigenvalues and eigenvectors of H on a circle of length 60 (a Hermitian matrix of size 1801): agreement 4e-11 (about 1 minute) |
 | `check_commuting.py` | Lemma 5.3 and Proposition 5.4: for a symmetric Q commuting with H, B(Qu, v) = B(u, Qv), and xi = 1/2 where the three eigenvalues of Q are real. Examples: genus 4 (q_1 = -24 wp(x + omega_3), q_0 = 0, Q = i P_5) and genus 1 with q_0 not constant | exact (sympy) for the commutator, the symmetry, the form identity and the curve; numerical for the Green's function (about 1 minute) |
-| `check_borg.py` | Section 6: Lemma 6.1 (the coefficients d_6, d_7, d_8 of log(G_H/G_0)), Theorem 6.2 (xi is the free xi-function, up to a shift, only for q_1 = 0 and constant p) and Theorem 6.3 (xi does not depend on x only for constant q_1 and p) | exact (sympy, with the recursion of `checks/check2.py`); 40 digits for constant coefficients; ODE integration for three examples (about 1 minute) |
+| `check_borg.py` | Section 6: Lemma 6.1 (the coefficients d_6, d_7, d_8 of log(G_H/G_0), and d_9 for Theorem 4.6), Theorem 6.2 (xi is the free xi-function, up to a shift, only for q_1 = 0 and constant p) and Theorem 6.3 (xi does not depend on x only for constant q_1 and p) | exact (sympy, with the recursion of `checks/check2.py`); 40 digits for constant coefficients; ODE integration for three examples (about 1 minute) |
 | `search_elliptic.py` | The search behind the genus-4 example: for q_1 = -s wp(x), q_0 = 0, an operator of order 4 commutes with L_3 only for s = 3, and one of order 5 for s = 3 and s = 24 | exact (sympy), a few seconds |
 | `check_reality_flows.py` | Section 2: P_r^* = (-1)^r P_r, and the flow t_r keeps q_1 real and q_0 imaginary for real t_r (r odd) or imaginary t_r (r even), for r = 1, 2, 4, 5, 7, 8 | exact, L_3^(1/3) as a pseudo-differential series |
 | `check_trace_xi.py` | Theorem 4.4(i) (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x); and Theorem 4.4(iii): the odd kernel gives q_1(x)/4; for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
@@ -162,8 +162,8 @@ Not tested numerically:
 | `check_xi_boundary.py` | Proposition 5.5 and Corollary 4.3 for algebraic Green's functions: the terms of xi at +/- infinity, the even part -(2 sqrt3 / 9 pi)(p'' + q_1 p) abs(lambda)^(-5/3), and Theorem 4.4(ii) without a remainder. Constant coefficients and genus one | 40-digit mpmath, residue formula and Proposition 5.1(i); the integral to 4e-12 (5 s) |
 | `check_lame_bands.py` | Proposition 5.1(v): the band is the spectrum of multiplicity three, via the Lame (n = 1) Hill equation for the eigenvalues of P_2 | Lame bands at 93 energies; L_3 and Hill multipliers compared at 8 values of lambda (3 s) |
 | `check_hill_benchmark.py` | Benchmark of the monodromy-projector method on second-order Hill operators, where the answers are known: the Lame Green's function, xi = 1/2 on bands and 0 or 1 in gaps (Gesztesy and Simon), and the Gesztesy-Simon trace formula V = E_0 + int (1 - 2 xi) for the Mathieu potential V = 3 cos 2 pi x | monodromy projector; band edges from Hill's Fourier matrix; trace formula to 1e-8 (20 s) |
-| `check_resolvent_coeffs.py` | The coefficients a_k (k <= 9) and b_k = i^k d_k (k <= 7) of the high-energy expansion, by the formal WKB method, independently of the recursion of the first paper; used in Theorem 5.6 | sympy, exact; against the first paper (a_2..a_5), the exact constant-coefficient expansion (a_2..a_9), and for second order against i/(2 sqrt(E - V)) and the Lame formula (12 s) |
-| `check_trace_higher.py` | Theorem 5.6 for j = 1: the regularized first moment of xi - xi_0 equals -d_6 | 30-digit mpmath, Richardson extrapolation in R^(-2/3); constant coefficients to 5e-11, genus one to 3e-12 at four values of W (11 s) |
+| `check_resolvent_coeffs.py` | The coefficients a_k (k <= 9, or k <= 11 with the argument 11, 30 s) and b_k = i^k d_k (k <= 7, or 9) of the high-energy expansion, by the formal WKB method, independently of the recursion of the first paper; used in Theorem 5.6 | sympy, exact; against the first paper (a_2..a_5), the exact constant-coefficient expansion (a_2..a_9), and for second order against i/(2 sqrt(E - V)) and the Lame formula (12 s) |
+| `check_trace_higher.py` | Theorem 4.6 for j = 1 (the regularized first moment of xi - xi_0 equals -d_6) and j = 2 (constant coefficients, -d_9, to 1e-10) | 30-digit mpmath, Richardson extrapolation in R^(-2/3); constant coefficients to 5e-11, genus one to 3e-12 at four values of W (11 s) |
 
 State on 2026-12-15 (second session):
 
@@ -221,11 +221,16 @@ is unchanged. Added from `update-2026-12-15`:
   `y^(2/3) int (xi - xi_0) (lambda/(lambda^2 + y^2) - lambda/(lambda^2 + 64 y^2)) dlambda = q_1/4 - (5/96) q_1^2 y^(-2/3) + O(y^(-4/3))`.
   So `xi(., x)` determines `q_1(x)` and `p(x)`.
 - Proposition 5.5 (proved): for finite-gap coefficients the expansion of `xi` at infinity converges.
-- Theorem 5.6 (proved for finite-gap coefficients): trace formulas for all moments,
+- Theorem 5.6 (now Theorem 4.6, proved after the merge for all smooth bounded coefficients): trace formulas for all moments,
   `lim [int_{-R}^{R} lambda^j (xi - xi_0) dlambda - D_j(R)] = -d_{3j+3}(x)`, where `D_j(R)` subtracts the
   non-integrable tails. For `j = 1` the right side is `-(108 p^2 + 16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''') / 324`.
 - The example with constant coefficients after Proposition 5.2, and the tests in the last seven rows of the table.
 - Both PDFs were rebuilt with LaTeX (`sh tools/build_pdf.sh`, which now builds every paper): no overfull boxes or
   undefined references.
+
+After the merge, the same day: the higher trace formulas became Theorem 4.6 and hold for all smooth bounded
+coefficients (tested for j = 1 and j = 2); Lemma 2.4 proves `P_r^* = (-1)^r P_r` for all `r`; Lemma 2.3(iv) and the
+proof of Theorem 4.2 fill the steps that cited standard facts in one line; the second paper has an abstract and an
+introduction that state its results; and Proposition 10.2 of the first paper has an exact bound on `eps`.
 
 The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second paper".

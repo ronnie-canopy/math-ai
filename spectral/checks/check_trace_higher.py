@@ -1,4 +1,5 @@
-"""Second trace formula (paper 2, Theorem 5.6, j = 1) for coefficients whose Green's function is algebraic:
+"""Higher trace formulas (paper 2, Theorem 4.6, j = 1 and j = 2), tested where the Green's function is algebraic
+(the integrals up to R = 1e8 need xi in closed form):
 
     lim_{R -> inf} [ int_{-R}^{R} lam (xi - xi_0) dlam - (sqrt3/4pi) q1 R^(4/3) + (sqrt3/12pi) q1^2 R^(2/3) ] = Re b_6,
     Re b_6 = -(108 (Im q0)^2 + 16 q1^3 + 60 q1 q1'' + 45 q1'^2 + 12 q1'''') / 324      (check_resolvent_coeffs.py).
@@ -9,6 +10,7 @@ first term left is Re b_8), and the limit is extrapolated in R^(-2/3).
  A. constant coefficients q1 = c = 3, q0 = i d, d = 0.7 (exact residue formula): Re b_6 = -d^2/3 - 4 c^3/81;
  B. genus one, q1 = -3W, q0 = 0 (Proposition 5.1(i)): Re b_6 = -(W'^2 + 2 g3)/12, W'^2 = 4W^3 - g2 W - g3, at four
     values of W(x); here xi(-lam) = 1 - xi(lam) and xi = 1/2 on the band.
+ C. j = 2, constant coefficients as in A: the limit is -d_9 = (36 d^3 + 16 d c^3)/162.
 """
 
 import mpmath as mp
@@ -100,4 +102,34 @@ for w in (e3, mp.mpf("-0.6"), mp.mpf("-0.35"), e2):
     print(f"   W = {mp.nstr(w, 3):>5}: limit {mp.nstr(lim, 10)}   -(W'^2 + 2g3)/12 = {mp.nstr(target, 10)}   "
           f"difference {mp.nstr(lim - target, 2)}")
     assert abs(lim - target) < mp.mpf(10) ** -5
+
+# ---------------------------------------------------------------- C
+# Theorem 4.6 for j = 2, constant coefficients q1 = c, p = d (as in A). The even part of xi - xi_0 has the terms
+# k = 5, 7 (k = 3 has epsilon_3 = 0), with phi_k^+ + phi_k^- = (sqrt3/2pi) * (-2 d_5, 2 d_7), so
+#   D_2(R) = (sqrt3/2pi) (-(3/2) d_5 R^(4/3) + 3 d_7 R^(2/3)),  d_5 = (2/9) c d,  d_7 = (2/27) c^2 d,
+# and the limit is -d_9 = (36 d^3 + 16 d c^3)/162 for constant coefficients (check_borg.py, check_resolvent_coeffs.py 11).
+# The first term left is k = 11, of order R^(-2/3).
+print("\nC. j = 2, constant coefficients c = 3, d = 0.7")
+
+
+def even_c(t):
+    return (xi_c(t) - mp.mpf(5) / 6) + (xi_c(-t) - mp.mpf(1) / 6)
+
+
+d5, d7 = 2 * C * D / 9, 2 * C**2 * D / 27
+rs = [mp.mpf(10) ** e for e in (5, 6, 7, 8)]
+pts = sorted({mp.mpf(0), abs(-D + half), abs(-D - half)} | {mp.mpf(10) ** e for e in range(1, 9)})
+vals2, acc, last = [], mp.mpf(0), mp.mpf(0)
+for r in rs:
+    acc += mp.quad(lambda t: t**2 * even_c(t), [p for p in pts if last <= p <= r])
+    last = r
+    vals2.append(acc - S3 / (2 * mp.pi) * (-mp.mpf(3) / 2 * d5 * r ** (mp.mpf(4) / 3) + 3 * d7 * r ** (mp.mpf(2) / 3)))
+qr = mp.mpf(10) ** (mp.mpf(2) / 3)
+rich2 = [(qr * vals2[i + 1] - vals2[i]) / (qr - 1) for i in range(len(vals2) - 1)]
+target2 = (36 * D**3 + 16 * D * C**3) / 162
+print("   truncated, R = 1e5..1e8:", [mp.nstr(v, 10) for v in vals2])
+print("   Richardson:            ", [mp.nstr(v, 10) for v in rich2])
+print(f"   limit {mp.nstr(rich2[-1], 10)}   -d_9 = (36 d^3 + 16 d c^3)/162 = {mp.nstr(target2, 10)}   "
+      f"difference {mp.nstr(rich2[-1] - target2, 2)}")
+assert abs(rich2[-1] - target2) < mp.mpf(10) ** -5
 print("PASS")

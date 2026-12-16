@@ -15,9 +15,11 @@ Theorem 6.3: q_1 and p constant  <=>  xi(lam, x) does not depend on x  <=>  xi(l
   The last step: if q_1 = c > 0 and p'' + c p = k, then p = k/c + A cos(sqrt(c) x + phi), and
      d_8 = constant + (4/9) c A^2 cos^2(sqrt(c) x + phi).
 
-Part A (exact): the d_j from the recursion of paper 1 (checks/check2.py), and the last formula.
+Part A (exact): the d_j, j <= 9, from the recursion of paper 1 (checks/check2.py), and the last formula.
+  d_9 = -(36 p^3 + 16 p q_1^3 + 60 p q_1 q_1'' + 45 p q_1'^2 + 12 p q_1'''' + 80 p' q_1 q_1' + 28 p' q_1''' + 36 p'' q_1^2
+         + 52 p'' q_1'' + 48 p''' q_1' + 24 p'''' q_1 + 4 p^(6)) / 162   (Theorem 4.6 for j = 2).
 Part B (40 digits): constant coefficients, where G_H(lam + i0) = i sum 1/(3 k^2 - c) over the roots k of
-  k^3 - c k - p = lam that lie in the upper half plane for lam + i0; the series to j = 8 leaves a remainder O(kappa^-9).
+  k^3 - c k - p = lam that lie in the upper half plane for lam + i0; the series to j = 9 leaves a remainder O(kappa^-10).
 Part C (ODE integration, Weyl solutions as in check_boundary_xi.py): the three statements on examples.
 """
 
@@ -47,17 +49,17 @@ def seven_tenths(x: float) -> float:
 
 
 def coefficients() -> dict[int, sp.Expr]:
-    """d_2, ..., d_8 as polynomials in Q_k = d^k q_1 and P_k = d^k p."""
+    """d_2, ..., d_9 as polynomials in Q_k = d^k q_1 and P_k = d^k p."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "checks"))
     check2 = importlib.import_module("check2")
     jetlib = importlib.import_module("jetlib")
     f1, _ = check2.recursion(1, 3)  # a_(3j+1)
     f2, _ = check2.recursion(2, 3)  # a_(3j+2); a_(3j) = 0
-    a = {4: f1[1], 5: f2[1], 7: f1[2], 8: f2[2], 10: f1[3]}
+    a = {4: f1[1], 5: f2[1], 7: f1[2], 8: f2[2], 10: f1[3], 11: f2[3]}
     t = sp.Symbol("t")
-    log_series = sp.series(sp.log(1 + sum(v * t ** (k - 2) for k, v in a.items())), t, 0, 9).removeO()
+    log_series = sp.series(sp.log(1 + sum(v * t ** (k - 2) for k, v in a.items())), t, 0, 10).removeO()
     rep = {jetlib.jet("q0", k): sp.I * P[k] for k in range(8)} | {jetlib.jet("q1", k): Q[k] for k in range(8)}
-    return {j: sp.expand(sp.I ** (-j) * log_series.coeff(t, j).subs(rep, simultaneous=True)) for j in range(2, 9)}
+    return {j: sp.expand(sp.I ** (-j) * log_series.coeff(t, j).subs(rep, simultaneous=True)) for j in range(2, 10)}
 
 
 P = sp.symbols("P0:8", real=True)
@@ -72,16 +74,20 @@ EXPECTED: dict[int, sp.Expr] = {
     8: (-R(11, 972) * Q[0] ** 4 - Q[0] ** 2 * Q[2] / 9 - R(55, 324) * Q[0] * Q[1] ** 2 - R(2, 27) * Q[0] * Q[4]
         - R(35, 162) * Q[1] * Q[3] - R(49, 324) * Q[2] ** 2 - Q[6] / 81 - R(5, 27) * Q[0] * P[0] ** 2
         - R(10, 27) * P[0] * P[2] - R(7, 27) * P[1] ** 2),
+    # d_9: Lemma 6.1 and Theorem 4.6 for j = 2; agrees with b_9 = i^9 d_9 of check_resolvent_coeffs.py 11
+    9: -(36 * P[0] ** 3 + 16 * P[0] * Q[0] ** 3 + 60 * P[0] * Q[0] * Q[2] + 45 * P[0] * Q[1] ** 2 + 12 * P[0] * Q[4]
+         + 80 * P[1] * Q[0] * Q[1] + 28 * P[1] * Q[3] + 36 * P[2] * Q[0] ** 2 + 52 * P[2] * Q[2] + 48 * P[3] * Q[1]
+         + 24 * P[4] * Q[0] + 4 * P[6]) / 162,
 }
 
 
 def part_a() -> None:
-    print("== A: the coefficients d_2, ..., d_8 (exact)")
+    print("== A: the coefficients d_2, ..., d_9 (exact)")
     d = coefficients()
     for j, dj in d.items():
         assert sp.im(dj) == 0, f"d_{j} is real"
         assert sp.expand(dj - EXPECTED[j]) == 0, f"d_{j}"
-    print("   d_j real and equal to the formulas of Corollary 4.3(iv) and Lemma 6.1, j = 2, ..., 8")
+    print("   d_j real and equal to the formulas of Corollary 4.3(iv) and Lemma 6.1, j = 2, ..., 9")
     x, c, k, amp, phi = sp.symbols("x c k A phi", positive=True)
     p = k / c + amp * sp.cos(sp.sqrt(c) * x + phi)
     assert sp.simplify(sp.diff(p, x, 2) + c * p - k) == 0
@@ -95,7 +101,7 @@ def part_a() -> None:
 
 
 def part_b() -> None:
-    print("\n== B: constant coefficients q_1 = c, p = p0, 40 digits: remainder of the series to j = 8, times |kappa|^9")
+    print("\n== B: constant coefficients q_1 = c, p = p0, 40 digits: remainder of the series to j = 9, times |kappa|^10")
     mp.mp.dps = 40
     for c_exact, p_exact in ((R(3, 2), R(7, 10)), (R(-2), R(-1, 3))):
         c, p0 = mp.mpf(c_exact.p) / c_exact.q, mp.mpf(p_exact.p) / p_exact.q
@@ -112,7 +118,7 @@ def part_b() -> None:
             kappa = abs(lam) ** (mp.mpf(1) / 3) * mp.expj(-2 * mp.pi / 3 if lam > 0 else -mp.pi / 3)
             log_ratio = mp.log(green / (mp.mpc(0, -1) / 3 * kappa**-2))  # G_0 = -(i/3) kappa^-2
             rem = log_ratio - sum(d[j] * kappa**-j for j in d)
-            scaled.append(abs(rem) * abs(kappa) ** 9)
+            scaled.append(abs(rem) * abs(kappa) ** 10)
         print(f"   c = {mp.nstr(c, 4)}, p0 = {mp.nstr(p0, 4)}:  lam = 1e6, -1e6, 1e9, -1e9: {[mp.nstr(v, 6) for v in scaled]}")
         assert all(v < 5 for v in scaled) and abs(scaled[2] - scaled[0]) < 0.05 * scaled[0] + 1e-3
 

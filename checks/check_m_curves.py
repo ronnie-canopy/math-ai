@@ -35,20 +35,27 @@ Construction (Harnack's method of small perturbation of solitary points), with n
      such an interval exactly when the same pair of sheets (lower or upper) merges at both ends. At a simple real
      root of D the double root of the cubic is 3T/(2S) and the simple one -3T/S, so the lower pair merges if and
      only if T S < 0 there. Real roots of D are isolated exactly (sympy, Sturm sequences).
+  5. How small eps must be (paper 1, after Proposition 10.2): the curve is nonsingular where
+         Delta(eps) = Res_z(-4 S^3 - 27 T^2, 3 T'^2 + S S'^2) != 0,
+     and the number of ovals cannot change on an interval of nonsingular curves. So the conclusion holds for
+     0 < eps < eps_0, the smallest positive root of Delta. eps_0 is computed exactly (python-flint), and for m = 4, 5
+     the count is certified just below and just above eps_0: g ovals below, fewer above, so eps_0 is sharp there.
 
 For m = 3n + 2 the coefficient s_* of z^(2n+1) in S is -3 times the coefficient of z^n in beta. If it is zero,
 f has no monomials t^(3n) and t^(3n-1), and a polynomial with two consecutive zero coefficients and nonzero roots
 does not have only real roots. So this construction cannot give s_* = 0. Theorem 10.1 does not need s_* = 0.
 
 Usage: python check_m_curves.py [m ...]    (default 4 5 7 8 10 11)
-Run time on a laptop: under a second for m <= 8, 1 s for m = 10, 5 s for m = 11.
+Run time on a laptop: about 5 s in all, with the bounds eps_0 and the sharpness test (m = 11 takes most of it).
 """
 
 import itertools
+import math
 import sys
 import time
 from collections.abc import Sequence
 
+import flint
 import mpmath as mp
 import sympy as sp
 from mpmath.libmp import NoConvergence
@@ -184,6 +191,51 @@ def certify(m: int, s_poly: sp.Poly, t_poly: sp.Poly) -> bool:
     return in_family and nonsingular(s_poly=s_poly, t_poly=t_poly) and count_ovals(s_poly=s_poly, t_poly=t_poly) == m - 1
 
 
+def epsilon_bound(s0: sp.Poly, t0: sp.Poly, gamma: sp.Poly) -> tuple[int, int, flint.arb]:
+    """The bound eps_0 after Proposition 10.2: the smallest positive root of
+        Delta(eps) = Res_z(-4 S^3 - 27 T^2, 3 T'^2 + S S'^2),   T = T_0 - eps gamma.
+    The two polynomials are Res_y(F, F_y) and Res_y(F_y, F_z) up to constants, so the curve is nonsingular where
+    Delta(eps) != 0. Exact resultant over Z (python-flint); the real roots are isolated in ball arithmetic, with the
+    precision raised until every real root has a certain sign. Returns the order of Delta at 0, the degree of the
+    rest, and a ball containing eps_0. (The shift of z in perturbed() does not change Delta.)"""
+    ctx = flint.fmpz_mpoly_ctx.get(("z", "e"), "lex")
+    zz, ee = ctx.gens()
+
+    def to_z(p: sp.Poly) -> tuple[flint.fmpz_mpoly, int]:
+        cs = [sp.Rational(c) for c in reversed(p.all_coeffs())]
+        den = math.lcm(*[int(c.q) for c in cs])
+        return sum((int(c * den) * zz**i for i, c in enumerate(cs)), ctx.from_dict({})), den
+
+    s_z, d_s = to_z(s0)
+    t_z, d_t = to_z(t0)
+    g_z, d_g = to_z(gamma)
+    lc = math.lcm(d_t, d_g)
+    t_scaled = (lc // d_t) * t_z - (lc // d_g) * ee * g_z  # lc * T
+    disc = -4 * s_z**3 * lc**2 - 27 * t_scaled**2 * d_s**3  # d_s^3 lc^2 (-4 S^3 - 27 T^2)
+    r2 = 3 * t_scaled.derivative("z") ** 2 * d_s**3 + s_z * s_z.derivative("z") ** 2 * lc**2
+    coeffs: dict[int, int] = {}
+    for (iz, ie), c in disc.resultant(r2, "z").to_dict().items():
+        assert iz == 0
+        coeffs[ie] = int(c)
+    order = min(coeffs)
+    delta = flint.fmpz_poly([coeffs.get(i, 0) for i in range(order, max(coeffs) + 1)])
+    prec = 128
+    while True:
+        old = flint.ctx.prec
+        flint.ctx.prec = prec
+        try:
+            real = [r.real for r, _ in delta.complex_roots() if r.imag.is_zero()]
+        finally:
+            flint.ctx.prec = old
+        if all(r > 0 or r < 0 for r in real):
+            break
+        prec *= 4
+        assert prec < 10**6, "signs of the real roots of Delta not determined"
+    positive = [r for r in real if r > 0]
+    assert positive, "Delta has no positive root"
+    return order, delta.degree(), min(positive, key=lambda b: b.mid())
+
+
 def build(m: int) -> None:
     g = m - 1
     start = time.time()
@@ -191,6 +243,10 @@ def build(m: int) -> None:
     print(f"\nm = {m}, genus {g}: rational curve with {g} solitary points ({time.time() - start:.1f} s)", flush=True)
     print(f"  beta = {beta.as_expr()}")
     print(f"  gamma = {gamma.as_expr()}")
+    order, degree, eps0 = epsilon_bound(s0=s0, t0=t0, gamma=gamma)
+    assert order == g, "Delta should vanish to order g at eps = 0 (the g solitary points)"
+    print(f"  Delta(eps) = eps^{order} * (degree {degree}); nonsingular with g + 1 ovals for 0 < eps < eps_0, "
+          f"eps_0 = {eps0.str(6)}", flush=True)
     if m % 3 == 2:
         print(f"  s_* (coefficient of z^{(2 * m - 1) // 3} in S) = {s0.coeff_monomial(z ** ((2 * m - 1) // 3))}")
     for k in range(2, 200, 2):
@@ -203,11 +259,28 @@ def build(m: int) -> None:
         print(f"  eps = 1e-{k}: exact certificate {'PASS' if ok else 'fail'}: nonsingular, {g} ovals and the branch "
               f"through P_infinity ({time.time() - start:.1f} s)", flush=True)
         if ok:
+            assert eps < eps0, "the certified eps lies beyond eps_0"
             if "--full" in sys.argv:
                 print(f"  S = {s_poly.as_expr()}")
                 print(f"  T = {t_poly.as_expr()}")
             return
     raise AssertionError(f"no maximal curve found for m = {m}")
+
+
+def sharpness_test(m: int) -> None:
+    """eps_0 is sharp for m = 4, 5: exact oval counts at rational eps just below and just above eps_0."""
+    s0, t0, _, gamma = rational_curve(m=m)
+    _, _, eps0 = epsilon_bound(s0=s0, t0=t0, gamma=gamma)
+    below = sp.Rational(math.floor(float(eps0.mid()) * 10**4) - 1, 10**4)
+    above = sp.Rational(math.ceil(float(eps0.mid()) * 10**4) + 1, 10**4)
+    assert eps0 > float(below) and eps0 < float(above)
+    counts = []
+    for eps in (below, above):
+        s_poly, t_poly = perturbed(m=m, s0=s0, t0=t0, gamma=gamma, eps=eps)
+        assert nonsingular(s_poly=s_poly, t_poly=t_poly)
+        counts.append(count_ovals(s_poly=s_poly, t_poly=t_poly))
+    assert counts[0] == m - 1 and counts[1] < m - 1
+    print(f"m = {m}: eps_0 is sharp: {counts[0]} ovals at eps = {float(below)}, {counts[1]} at eps = {float(above)}")
 
 
 def lemma_tests(m_max: int) -> None:
@@ -226,4 +299,8 @@ if __name__ == "__main__":
     lemma_tests(m_max=20)
     for m_arg in [int(a) for a in sys.argv[1:] if a != "--full"] or [4, 5, 7, 8, 10, 11]:
         build(m=m_arg)
+    if not [a for a in sys.argv[1:] if a != "--full"]:
+        print()
+        for m_arg in (4, 5):
+            sharpness_test(m=m_arg)
     print("\nAll curves certified. With --full the shifted S and T are printed.")

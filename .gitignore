@@ -17,3 +17,6 @@ tools/_build/
 # Dickson, Gesztesy, Unterkofler, Math. Nachr. 198 (1999), from Karl Unterkofler's homepage (Wiley copyright)
 MN1999_DGUb.pdf
 spectral/checks/xi_grid_*.npy
+
+# copies without status notes, to send (tools/build_pdf.sh --no-status)
+*_no_status.pdf

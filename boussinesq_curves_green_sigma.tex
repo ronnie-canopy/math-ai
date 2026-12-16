@@ -648,7 +648,24 @@ so the pair is $\gamma=\prod_i(z+\eta_i)$, $\beta=z\gamma R$. The residues of $R
 (ii) Two parameters $s_1\ne s_2$ give the same point of \eqref{eq:ratcurve} exactly when $s_2=\rho s_1$ with a primitive cube root of unity $\rho$ and $\beta(z)=t\,\gamma(z)$ for $t=\rho^2s_1$, that is, when $f(t)=0$, $t^3=z$. So the double points correspond to the roots of $f$. By (i) there are $g=\deg f$ of them, all with real $t\ne0$. The two parameters $\rho t$ and $\rho^2t$ are then complex conjugate, and the point $(z,y)=(t^3,-t^2\gamma(t^3))$ is real. The real parameter $t$ gives the different point with $y=2t^2\gamma(t^3)$. So each double point is a solitary real point. The rational curve has genus zero and the nonsingular curves of the family have genus $g$, so these $g$ points are ordinary double points and there are no other singular points. At a solitary point $\cF$ has a nondegenerate critical point with a definite Hessian and critical value zero. It is a minimum if $\cF_{yy}=6y>0$, that is if $\gamma(z)<0$, and a maximum if $\gamma(z)>0$. Hence the curve $\cF+\varepsilon\gamma(z)=0$ has a small oval near each solitary point for small $\varepsilon>0$. The image of the real parameters is a smooth arc through $P_\infty$ that stays away from the solitary points, and it persists. The singular points of the curves with $0\le\varepsilon\le1$ lie in a bounded set, because the part of highest weight of $\cF$ is $y^3-z^m$, and near the solitary points the critical values of $\cF+\varepsilon\gamma$ are $\varepsilon\gamma(z)+O(\varepsilon^2)\ne0$. So the curve is nonsingular for small $\varepsilon>0$. It has genus $g$ and at least $g+1$ real components, and by Harnack's inequality \cite{GHa} it has no more.
 \end{proof}
 
-How small $\varepsilon$ must be is not estimated in the proof. For the roots $t_k=k$ and $\varepsilon=\frac1{100}$ we verified in exact arithmetic, for $m=4,5,7,8,10,11$, that $\cF$, $\cF_z$, $\cF_y$ have no common zero and that the real points form $g$ ovals and the branch through $P_\infty$. For the count, an oval lies over an interval on which the discriminant $-4S^3-27T^2$ is positive exactly when the same pair of real roots in $y$ merges at both ends, and this is decided by the sign of $ST$ at the real roots of the discriminant. Part (i) was tested in the same way for all $m\le20$ and two choices of the $t_k$.
+\emph{How small $\varepsilon$ must be.} Let $T=T_0-\varepsilon\gamma$ and
+\[
+\Delta(\varepsilon)=\operatorname{Res}_z\bigl(-4S^3-27T^2,\ 3T'^2+SS'^2\bigr).
+\]
+Up to constant factors the two polynomials are $\operatorname{Res}_y(\cF,\cF_y)$ and $\operatorname{Res}_y(\cF_y,\cF_z)$, so
+both vanish over a singular point of the curve, and the curve is nonsingular whenever $\Delta(\varepsilon)\ne0$. Their
+leading coefficients in $z$ do not depend on $\varepsilon$, so $\Delta$ is a polynomial in $\varepsilon$; it vanishes at
+$\varepsilon=0$, where the curve has the $g$ solitary points. Let $\varepsilon_0$ be its smallest positive root. Then
+the conclusion of (ii) holds for every $\varepsilon\in(0,\varepsilon_0)$. Indeed, on a compact subinterval there is
+$\rho$ such that for $|z|\ge\rho$ the discriminant is negative, so the real points there form the graph of the one
+real root, which belongs to the branch through $P_\infty$, while for $|z|\le\rho$ the real points are bounded. So the
+ovals stay in a fixed compact set, and since $\nabla\cF\ne0$ on the curve, the implicit function theorem shows that
+for $\varepsilon'$ near $\varepsilon$ the real curve in that set is a small deformation of the one at $\varepsilon$:
+ovals do not appear, disappear or merge. The number of ovals is therefore constant on $(0,\varepsilon_0)$, and by
+(ii) it is $g$. For the roots $t_k=k$ the bound is $\varepsilon_0=1.4651$, $3.7264$, $2868.6$, $16672$,
+$8.99\cdot10^7$, $8.53\cdot10^8$ for $m=4,5,7,8,10,11$, computed from the exact polynomial $\Delta$; for $m=4$ and
+$m=5$ the curves just beyond $\varepsilon_0$ have $g-1$ ovals, so there the bound is sharp. As a check, for the roots
+$t_k=k$ and $\varepsilon=\frac1{100}$ we verified in exact arithmetic, for $m=4,5,7,8,10,11$, that $\cF$, $\cF_z$, $\cF_y$ have no common zero and that the real points form $g$ ovals and the branch through $P_\infty$. For the count, an oval lies over an interval on which the discriminant $-4S^3-27T^2$ is positive exactly when the same pair of real roots in $y$ merges at both ends, and this is decided by the sign of $ST$ at the real roots of the discriminant. Part (i) was tested in the same way for all $m\le20$ and two choices of the $t_k$.
 
 That real curves with the maximal number of ovals exist is not new. According to Mikhalkin and Rullg{\aa}rd \cite{MR}, a theorem of Harnack, Itenberg and Viro states that Harnack curves, which by definition have $g+1$ real components, exist for every convex lattice polygon as Newton polygon; here the polygon is the triangle with vertices $(0,0)$, $(m,0)$, $(0,3)$, and the term in $y^2$ is removed by a shift of $y$. We know this statement only from \cite{MR} and have not consulted the original papers. Proposition~\ref{prop:mcurves} gives such curves by formulas.
 

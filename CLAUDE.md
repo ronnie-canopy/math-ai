@@ -28,7 +28,8 @@ Read README.md first. It says what each file is and how to run things.
 - **Every formula in the paper is backed by a script** in `checks/`, or the README says it is not. A new formula
   gets a check before it goes in. Prefer exact rational arithmetic to floating point.
 - **The `.tex` file is the source of truth.** On the Mac the PDF is built with LaTeX by `sh tools/build_pdf.sh`, which
-  must report no overfull boxes or undefined references. On Windows `tools/build_pdf.ps1` builds it through HTML.
+  must report no overfull boxes or undefined references (`--no-status` builds a copy of the second paper without
+  its status notes, to send). On Windows `tools/build_pdf.ps1` builds it through HTML.
   After a build, look at the pages that changed.
 - RD's Mac has LaTeX (TeX Live 2026); the `.tex` compiles cleanly with `latexmk` (first done 2026-12-15). Keep the
   HTML converter in `tools/` working too: it understands only the commands the paper uses, and prints any command it
@@ -137,8 +138,11 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 - Question 3 of the draft (curves with `g + 1` ovals): answered for every `m` by Proposition 10.2 (see above) and
   `checks/check_m_curves.py`, rewritten on 2026-12-15 with no numerical search (the old hill-climbing search did not
   finish one attempt for `m = 10` in 10 minutes; the new script certifies `m = 10` in 1 s). Exact certificates:
-  `m = 4, 5, 7, 8, 10, 11` with `eps = 1/100`, and `m = 13, 14, 16` (`eps = 1e-4, 1e-2, 1e-4`). The proof of part (ii)
-  does not estimate how small `eps` must be. The construction always gives `s_* < 0` for `m = 3n + 2`.
+  `m = 4, 5, 7, 8, 10, 11` with `eps = 1/100`, and `m = 13, 14, 16` (`eps = 1e-4, 1e-2, 1e-4`). How small `eps` must be
+  (2026-12-15, after the merge): for `0 < eps < eps_0`, the smallest positive root of
+  `Delta(eps) = Res_z(-4 S^3 - 27 T^2, 3 T'^2 + S S'^2)`, computed exactly by `check_m_curves.py` (`eps_0 = 1.4651,
+  3.7264, 2868.6, 16672, 8.99e7, 8.53e8` for `m = 4, 5, 7, 8, 10, 11`; sharp for `m = 4, 5`). The `eps` used for
+  `m = 13, 14, 16` were small only because of the floating-point pre-screen. The construction always gives `s_* < 0` for `m = 3n + 2`.
   Open (now Question 3): `m = 3n + 2` with `s_* = 0`. Both PDFs were rebuilt with LaTeX on the Mac on
   2026-12-15, after the two branches were merged (`sh tools/build_pdf.sh` now builds every paper): no overfull
   boxes or undefined references.
@@ -180,8 +184,8 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
     with the unitary map `f -> f_hat(lambda) = int conj(phi(x, lambda)) f(x) dx` onto `L^2(dlambda / 2 pi)`.
   Novelty was not checked beyond Grebert, Guillot and Klopp (see the literature note below). The proof should work
   for every odd order at high energy (one exponent on the imaginary axis); this was not written.
-- Not done (RD stopped the plan after its fourth item on 2026-12-15): an explicit bound on `eps` in
-  Proposition 10.2(ii) of the first paper.
+- Done after the merge (RD: "2 to 4 can be done"): the explicit bound on `eps` in Proposition 10.2(ii) of the
+  first paper (paragraph after its proof).
 - Second session, 2026-12-15: Lemma 2.1 (self-adjoint on W^{3,2}(R), Kato-Rellich), Lemma 2.2 (Lagrange identity
   `(lam - conj(mu)) u conj(v) = i B(u, v)'`, with `B(u, v) = u'' conj(v) - u' conj(v') + u conj(v'') + q_1 u conj(v)`,
   signature (1, 2)), and Proposition 5.2 (periodic coefficients: Green's function from Floquet solutions and `B`;
@@ -204,7 +208,8 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
     the remainder coefficient was added at the merge and checked in `check_xi_const.py`. So `xi(., x)` determines
     `q_1(x)` and `p(x)` (sentence after Theorem 4.4).
   - Proposition 5.5: for finite-gap coefficients the expansion of Corollary 4.3(iv) converges (Puiseux series).
-  - Theorem 5.6: trace formulas for all moments, for finite-gap coefficients:
+  - Theorem 5.6 (now Theorem 4.6, for all smooth bounded coefficients; see the next item): trace formulas for all
+    moments, for finite-gap coefficients:
     `lim [int_{-R}^{R} lam^j (xi - xi_0) dlam - D_j(R)] = -d_{3j+3}(x)`; `j = 0` is Theorem 4.4(ii), `j = 1` gives
     `-(108 p^2 + 16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''') / 324`. In the other branch's notation
     `log(G_H/G_0) = sum b_k z^(-k/3)` with `b_k = i^k d_k`; `check_resolvent_coeffs.py` (WKB) and the recursion of
@@ -216,8 +221,15 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   Theorem 5.1 for algebraic G (now Corollary 4.3 and Proposition 5.5), and its Corollary 4.2(ii) (now Theorem 6.3).
   In the first paper the other branch had certified the oval count of the old construction in ball arithmetic;
   `-b` replaced that construction, and its exact Sturm-sequence count was kept.
+- After the merge, 2026-12-15 (Mac; RD: "2 to 4 can be done", with the novelty check left until Lotfi Hermi sends
+  papers): Lemma 2.4 (`L_3^* = -L_3`, `P_r^* = (-1)^r P_r` for all `r`, by uniqueness of the monic cube root;
+  which flows keep the reality conditions; when `Q = i^m sum c_r P_r` is symmetric); Lemma 2.3(i) with the
+  interpolation inequality cited and (iv) (the jets of the Green's function are analytic in `lambda`); the
+  continuity of `Pi^s` in Theorem 4.2 written out with the roughness theorem; Theorem 4.6 (higher trace formulas,
+  moved from Section 5 and proved for all smooth bounded coefficients, with `j = 2` and `d_9`); new abstract and
+  introduction; the status notes can be left out of a build. Numbers of earlier results did not change.
 - Paper 2 cites Gesztesy, Holden, Simon and Zhao, Rev. Math. Phys. 7 (1995) 893-922 (higher order trace relations for
-  Schroedinger operators) as the analogue of Theorem 5.6, from memory: the reference has not been checked or read.
+  Schroedinger operators) as the analogue of Theorem 4.6, from memory: the reference has not been checked or read.
 - Karl Unterkofler's elliptic examples (ExamplesL_3P_r.pdf) all have q0 = c wp', real on the real line, and
   rotating to a vertical line does not make i L_3 self-adjoint: they are test cases for the non-self-adjoint case.
 - Literature, 2026-12-15: Gesztesy and Holden, Rev. Math. Phys. 6 (1994) 51-95, could not be read (paywall). Its
@@ -264,18 +276,19 @@ Gaps in what is written:
    London Math. Soc. 2008, not read) for Theorem 4.5, Badanin and Korotyaev (arXiv:1112.4973, arXiv:1112.4587,
    arXiv:1105.3545), and the literature on elliptic finite-gap potentials for third-order operators (for
    `q_1 = -24 wp`). Grebert, Guillot and Klopp was read and compared (see the literature note above).
-   For the trace formulas and Theorem 5.6: a MathSciNet search for papers citing Gesztesy and Simon, "The xi
+   For the trace formulas and Theorem 4.6: a MathSciNet search for papers citing Gesztesy and Simon, "The xi
    function", on odd-order operators (asked of Lotfi Hermi on 2026-12-15), and the reference of Gesztesy, Holden,
    Simon and Zhao (cited from memory).
 2. Done on 2026-12-15 (fifth session): Theorem 4.5 of the draft, with `spectral/checks/check_center.py`: purely
    absolutely continuous spectrum of multiplicity one on `|lambda| > C M^3`, for all bounded `q_1`, `q_1'`, `p`,
    with the eigenfunction expansion. Left open there: the value of `C`; a test with coefficients that are not
    periodic; the same theorem for odd order `n >= 5`.
-3. `P_r^* = (-1)^r P_r` for all `r`, as a proof (now: an argument in the status of Section 2, and an exact check
-   for `r <= 8`).
-4. An explicit bound on `eps` in Proposition 10.2(ii) of the first paper. (The reference for the spectrum of the
+3. Done after the merge: `P_r^* = (-1)^r P_r` for all `r` is Lemma 2.4, with a proof.
+4. Done after the merge: the explicit bound `eps_0` in Proposition 10.2(ii) of the first paper. (The reference for the spectrum of the
    Lame operator in Proposition 5.1(v), Magnus and Winkler, was added at the merge.)
-5. The three steps of the new proofs that cite a standard fact in one line: the interpolation inequality in
+5. Done after the merge (Lemma 2.3(i) cites Adams and Fournier, Ch. 5; Lemma 2.3(iv) is new and proves the
+   analyticity; Theorem 4.2 has the roughness argument written out). Were: the three steps of the new proofs that
+   cite a standard fact in one line: the interpolation inequality in
    Lemma 2.3, continuity in `lambda` of the projector of the exponential dichotomy in Theorem 4.2, and analyticity
    in `lambda` of the jet of the Green's function in Proposition 5.4. Write them out or give exact references.
 
@@ -292,10 +305,12 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
    enough: constant `q_1 < 0`). The literature on Borg-type theorems was not read: Clark, Gesztesy, Holden and
    Levitan (matrix Schroedinger operators, by trace formulas) is the first paper to compare with, and its reference
    was not verified, so the draft names the authors in a status block without a bibliography entry.
-7. Trace formulas of all orders. Done for finite-gap coefficients at the merge (Theorem 5.6, from the branch
-   `update-2026-12-15`): the regularized `j`-th moment of `xi - xi_0` is `-d_{3j+3}`. Left open: all smooth bounded
-   coefficients (Theorem 4.2(iv) gives the expansion uniformly on the arc; the boundary values of `Re log(G_H/G_0)`
-   need an estimate); a test for `j = 2` (extend `check_resolvent_coeffs.py` to `b_9`).
+7. Trace formulas of all orders. Done: Theorem 4.6, for all smooth bounded coefficients (the regularized `j`-th
+   moment of `xi - xi_0` is `-d_{3j+3}`; the proof uses Theorem 4.2(iv) on the arc and a conjugate-Poisson bound near
+   the real axis). `d_9` is computed two ways (WKB, `check_resolvent_coeffs.py 11`, and the recursion of paper 1,
+   `check_borg.py`), and `j = 2` is tested for constant coefficients (`check_trace_higher.py`, to `1e-10`). Left
+   open: a numerical test of `j = 2` with nonconstant `p` (needs `xi` in closed form, e.g. the genus-one example with
+   nonconstant `q_0` of Proposition 5.4), and any test with coefficients that are not finite-gap.
 8. Uniqueness from one point: does `xi(., x_0)` determine `q_1` and `p`? The coefficients `d_j(x_0)` seem to carry
    only part of the jet of `(q_1, p)` at `x_0`, so the companion function `h` of the first paper (Theorem 5.1
    there) is probably needed as well.
@@ -313,7 +328,7 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     signature `(k, k + 1)`; for `k >= 2` the diagonal Green's function is no longer a single product. Even order
     behaves like the Schroedinger case.
 14. The non-self-adjoint case (real `q_0`, Section 7 of the draft): Lemma 5.3 has a bilinear version, but there is no
-    Herglotz property. The contour argument of Theorem 5.6 does not use self-adjointness, so a version with `arg G`
+    Herglotz property. The contour argument of Theorem 4.6 does not use self-adjointness, so a version with `arg G`
     may survive.
 15. `xi` and the Dirichlet divisor: for finite-gap Schroedinger operators `xi` encodes the Dirichlet points. Here the
     zeros of `G` are the divisor `D + D*` of the first paper, off the real axis; an argument-principle formula could
@@ -321,8 +336,10 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
 16. Examples of higher genus with `q_0` not constant (the genus-four example of Proposition 5.4 has `q_0 = 0`; the
     genus-one example there has `q_0` not constant). Karl Unterkofler's elliptic examples have `q_0` real, so they
     do not qualify.
-17. Before anything is shared beyond Lotfi Hermi and Fritz Gesztesy: rewrite the abstract and the "Goal" section of
-    the second paper as a statement of results, and drop the status notes.
+17. Done after the merge: the abstract and the introduction of the second paper state the results, with no claim of
+    novelty, and `sh tools/build_pdf.sh --no-status boussinesq_spectral_theory` writes a copy without the status
+    notes (`boussinesq_spectral_theory_no_status.pdf`, not committed). Revisit the introduction's paragraph "What is
+    known, and what was not checked" when the literature search (item 1) is done.
 
 ## Moving between computers
 
