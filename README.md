@@ -1,6 +1,7 @@
 # Burchnall–Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy
 
-Draft paper by Ronnie Dickson, December 2026. Private; not yet shown to anyone.
+Draft paper by Ronnie Dickson, December 2026. Private. On 2026-12-15 the PDFs of both papers were emailed to Lotfi
+Hermi for a first opinion; nothing has been posted publicly.
 
 ## New results
 
@@ -69,7 +70,7 @@ What was already known is credited in the paper's introduction ("What was known"
 | `genus3.py` | The real genus-3 example: moves three points on the curve and checks the equations. |
 | `figures.py` | Makes both figures (about a minute). |
 | `checks/` | One script per group of statements; see below. |
-| `tools/build_pdf.sh` | Build the PDF with LaTeX (Mac). |
+| `tools/build_pdf.sh` | Build the PDFs with LaTeX (Mac): every paper by default, or the ones named. |
 | `tools/build_pdf.ps1`, `tools/tex2html.py` | Build a PDF through HTML (Windows, no LaTeX). |
 | `tools/page_shots.py` | After a Windows build: pictures of the HTML page in slices, each with the number of formulas MathJax could not typeset. The way to look at the pages that changed on Windows. |
 | `tools/ps_text.py` | Text of a preprint that exists only as PostScript (used for Grébert, Guillot and Klopp, mp_arc 97-9). |
@@ -139,9 +140,9 @@ Not tested numerically:
   from their printed periods.
 - The full list of open points is in `CLAUDE.md`.
 
-## Second paper (draft plan): spectral theory of H = i L_3
+## Second paper (draft): spectral theory of H = i L_3
 
-`boussinesq_spectral_theory.tex` (build with `sh tools/build_pdf.sh boussinesq_spectral_theory`). Checks in
+`boussinesq_spectral_theory.tex` (built with the first paper by `sh tools/build_pdf.sh`, or alone with `sh tools/build_pdf.sh boussinesq_spectral_theory`). Checks in
 `spectral/checks/`; run them from inside that folder, because they import each other:
 
 | Script | What it tests | How |
@@ -154,13 +155,20 @@ Not tested numerically:
 | `check_borg.py` | Section 6: Lemma 6.1 (the coefficients d_6, d_7, d_8 of log(G_H/G_0)), Theorem 6.2 (xi is the free xi-function, up to a shift, only for q_1 = 0 and constant p) and Theorem 6.3 (xi does not depend on x only for constant q_1 and p) | exact (sympy, with the recursion of `checks/check2.py`); 40 digits for constant coefficients; ODE integration for three examples (about 1 minute) |
 | `search_elliptic.py` | The search behind the genus-4 example: for q_1 = -s wp(x), q_0 = 0, an operator of order 4 commutes with L_3 only for s = 3, and one of order 5 for s = 3 and s = 24 | exact (sympy), a few seconds |
 | `check_reality_flows.py` | Section 2: P_r^* = (-1)^r P_r, and the flow t_r keeps q_1 real and q_0 imaginary for real t_r (r odd) or imaginary t_r (r even), for r = 1, 2, 4, 5, 7, 8 | exact, L_3^(1/3) as a pseudo-differential series |
-| `check_trace_xi.py` | Theorem 4.4(i) (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
+| `check_trace_xi.py` | Theorem 4.4(i) (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x); and Theorem 4.4(iii): the odd kernel gives q_1(x)/4; for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
 | `check_mult3.py` | Lemma 2.2 (Lagrange identity) and Proposition 5.2 (periodic coefficients): multipliers at conj(lambda) are 1/conj of those at lambda; the Green's function is i psi_- conj(chi_+) / B(psi_-, chi_+); where the three Floquet multipliers are distinct and of modulus one, G(x, x, lambda + i0) = i abs(psi)^2 / B(psi, psi) and xi = 1/2. Also the integral behind the remark on fractional powers in Section 4 | monodromy matrix, for a periodic potential with no curve (10 s); agreement 1e-13 off the real axis, 1e-8 on it |
+| `check_xi_mult3.py` | Proposition 5.2(iii): xi = 1/2 on the spectrum of multiplicity three, a second test with a large periodic potential that has no curve (q_0 imaginary, nonzero) | monodromy matrix; 62 points of the multiplicity-three set, four values of x (4 s) |
+| `check_xi_const.py` | The example with constant coefficients after Proposition 5.2 (q_1 = 3, q_0 = 0.7i): xi = 1/2 on the multiplicity-three interval (-2.7, 1.3); Theorem 4.4(i) and (iii), and the coefficient -(5/96) q_1^2 of the remainder in (iii) | exact residue formula in 30-digit mpmath, compared with the k-integral (about a minute) |
+| `check_xi_boundary.py` | Proposition 5.5 and Corollary 4.3 for algebraic Green's functions: the terms of xi at +/- infinity, the even part -(2 sqrt3 / 9 pi)(p'' + q_1 p) abs(lambda)^(-5/3), and Theorem 4.4(ii) without a remainder. Constant coefficients and genus one | 40-digit mpmath, residue formula and Proposition 5.1(i); the integral to 4e-12 (5 s) |
+| `check_lame_bands.py` | Proposition 5.1(v): the band is the spectrum of multiplicity three, via the Lame (n = 1) Hill equation for the eigenvalues of P_2 | Lame bands at 93 energies; L_3 and Hill multipliers compared at 8 values of lambda (3 s) |
+| `check_hill_benchmark.py` | Benchmark of the monodromy-projector method on second-order Hill operators, where the answers are known: the Lame Green's function, xi = 1/2 on bands and 0 or 1 in gaps (Gesztesy and Simon), and the Gesztesy-Simon trace formula V = E_0 + int (1 - 2 xi) for the Mathieu potential V = 3 cos 2 pi x | monodromy projector; band edges from Hill's Fourier matrix; trace formula to 1e-8 (20 s) |
+| `check_resolvent_coeffs.py` | The coefficients a_k (k <= 9) and b_k = i^k d_k (k <= 7) of the high-energy expansion, by the formal WKB method, independently of the recursion of the first paper; used in Theorem 5.6 | sympy, exact; against the first paper (a_2..a_5), the exact constant-coefficient expansion (a_2..a_9), and for second order against i/(2 sqrt(E - V)) and the Lame formula (12 s) |
+| `check_trace_higher.py` | Theorem 5.6 for j = 1: the regularized first moment of xi - xi_0 equals -d_6 | 30-digit mpmath, Richardson extrapolation in R^(-2/3); constant coefficients to 5e-11, genus one to 3e-12 at four values of W (11 s) |
 
 State on 2026-12-15 (second session):
 
 - Proposition 5.1 (genus one) is now proved in all five parts. The proof of (iv) uses Theorem 6.3 of the first paper
-  on the positive imaginary axis; the proof of (v) uses the classical spectrum of the Lamé operator (reference to add).
+  on the positive imaginary axis; the proof of (v) uses the classical spectrum of the Lamé operator (Magnus and Winkler, added at the merge).
 - Proposition 5.2 is new in the draft and proved there: `xi = 1/2` on the spectrum of multiplicity three, for any
   smooth periodic coefficients. Whether it is in the literature was not checked beyond the papers already listed.
 - The scripts choose the growing Floquet solution as the one with the largest multiplier. The earlier test
@@ -204,7 +212,20 @@ State on 2026-12-15 (third session). The numbering of Section 4 changed: the fir
     frequencies, for every odd order, by a KAM method. Whether Theorem 4.5 is in the literature was not checked
     beyond that paper; Behncke and Hinton (Proc. London Math. Soc. 2008) is the next one to read.
 - Not checked against the literature: all of the above. See the status blocks in the draft.
-- The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second
-  paper", with a note on moving between computers (the latest work is on the branch `update-2026-12-15-b`).
-- `boussinesq_spectral_theory.pdf` was rebuilt on Windows through HTML on 2026-12-15 and is current. The source was
-  not yet compiled with LaTeX after these changes: run `sh tools/build_pdf.sh boussinesq_spectral_theory` on the Mac.
+
+State on 2026-12-15 (merge, on the Mac). The branches `update-2026-12-15` and `update-2026-12-15-b` were written in
+parallel and are both merged into `main`. Where both had a result, the version of `-b` was kept; the numbering of `-b`
+is unchanged. Added from `update-2026-12-15`:
+
+- Theorem 4.4(iii) (proved): a trace formula for `q_1` with an odd kernel,
+  `y^(2/3) int (xi - xi_0) (lambda/(lambda^2 + y^2) - lambda/(lambda^2 + 64 y^2)) dlambda = q_1/4 - (5/96) q_1^2 y^(-2/3) + O(y^(-4/3))`.
+  So `xi(., x)` determines `q_1(x)` and `p(x)`.
+- Proposition 5.5 (proved): for finite-gap coefficients the expansion of `xi` at infinity converges.
+- Theorem 5.6 (proved for finite-gap coefficients): trace formulas for all moments,
+  `lim [int_{-R}^{R} lambda^j (xi - xi_0) dlambda - D_j(R)] = -d_{3j+3}(x)`, where `D_j(R)` subtracts the
+  non-integrable tails. For `j = 1` the right side is `-(108 p^2 + 16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''') / 324`.
+- The example with constant coefficients after Proposition 5.2, and the tests in the last seven rows of the table.
+- Both PDFs were rebuilt with LaTeX (`sh tools/build_pdf.sh`, which now builds every paper): no overfull boxes or
+  undefined references.
+
+The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second paper".

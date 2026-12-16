@@ -153,7 +153,7 @@ and
 Checked numerically by \texttt{spectral/checks/check\_free\_xi.py} (residues against the integral, 30 digits).
 \end{status}
 
-\section{The $\xi$-function}
+\section{The $\xi$-function}\label{sec:xi}
 For $\operatorname{Im}\lambda>0$ the diagonal Green's function is $G_H(x,x,\lambda)=\langle\delta_x,(H-\lambda)^{-1}\delta_x\rangle$, and
 $\operatorname{Im}G_H(x,x,\lambda)=\operatorname{Im}\lambda\int_\R|G_H(x',x,\lambda)|^2dx'>0$. So $\lambda\mapsto G_H(x,x,\lambda)$ is a
 Herglotz function, and so is $G_0$. For a Herglotz function $G$ we write $\log G$ for the branch with
@@ -235,7 +235,10 @@ $[0,\infty)$, and its kernel of those that are bounded on $(-\infty,0]$. This is
 \end{equation}
 and, with a constant $C$ that depends on $\lambda$,
 \begin{equation}\label{eq:rates}
-|w(x)|\le Ce^{(\mu-a)(x-x')}|w(x')|\ \ (x\ge x',\ u\in K^s),\qquad|w(x)|\le Ce^{-(\mu+a)(x'-x)}|w(x')|\ \ (x\le x',\ u\in K^u).
+\begin{aligned}
+|w(x)|&\le Ce^{(\mu-a)(x-x')}|w(x')|&&(x\ge x',\ u\in K^s),\\
+|w(x)|&\le Ce^{-(\mu+a)(x'-x)}|w(x')|&&(x\le x',\ u\in K^u).
+\end{aligned}
 \end{equation}
 A small change of $\lambda$, or of the shift $\mu$, is a small bounded perturbation of the shifted system. So, by the
 roughness theorem again, the two spaces do not depend on the choice of the shift near $\mu$, and $\Pi^s$ is
@@ -267,7 +270,7 @@ those of the roughness theorem are.
 \emph{Reality.} Since $H$ is self-adjoint, $G_H(x,x,\bar\lambda)=\overline{G_H(x,x,\lambda)}$. At $\lambda=iy$, $y>0$,
 (iv) gives $\overline{G_H(x,x,iy)}\sim-\frac i3\sum_k\overline{a_k}\,y^{-k/3}$. At $\bar\lambda=-iy$ we have $z=-y$, the
 only cube root of $z$ with negative real part is $-y^{1/3}$, and \cite[Theorem 6.3]{Dpaper} gives
-$G_H(x,x,-iy)=-i\,G_{L_3}(-y,x,x)\sim-\frac i3\sum_ka_k(-y^{1/3})^{-k}$. So $\overline{a_k}=(-1)^ka_k$. Finally
+$G_H(x,x,-iy)=-i\,G_{L_3}(x,x,-y)\sim-\frac i3\sum_ka_k(-y^{1/3})^{-k}$. So $\overline{a_k}=(-1)^ka_k$. Finally
 $\zeta_+^{-k}=(i\kappa)^{-k}$.
 \end{proof}
 
@@ -336,8 +339,14 @@ Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}, and $q_0=ip$. For every $
 =\tfrac23\,p(x)+\frac{\sqrt3}{3\pi}\,(p''+q_1p)(x)\,R^{-2/3}+O(R^{-4/3}).
 \]
 In particular $\lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23\operatorname{Im}q_0(x)$.
+\item[(iii)] As $y\to\infty$,
+\[
+y^{2/3}\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\Bigl(\frac{\lambda}{\lambda^2+y^2}-\frac{\lambda}{\lambda^2+64y^2}\Bigr)d\lambda
+=\tfrac14\,q_1(x)-\tfrac5{96}\,q_1(x)^2\,y^{-2/3}+O(y^{-4/3}).
+\]
 \end{enumerate}
-Both remainders are uniform in $x$.
+All remainders are uniform in $x$. The kernels in (i) and (ii) are even and that in (iii) is odd, so $p$ is
+determined by the even part of $\xi-\xi_0$ and $q_1$ by the odd part.
 \end{theorem}
 
 \begin{proof}
@@ -352,7 +361,20 @@ integrable on $(0,\infty)$. The kernel in (i) is even, so the integral in (i) is
 $\int_0^\infty e(\lambda)\,y^2(\lambda^2+y^2)^{-1}d\lambda$, which tends to $\int_0^\infty e\,d\lambda$ by dominated
 convergence. Hence $\int_0^\infty e\,d\lambda=\frac23p(x)$, and
 $\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23p(x)-\int_R^\infty e\,d\lambda$.
+
+(iii) Subtract the representations of Lemma~\ref{lem:exp} for $G_H$ and $G_0$, take real parts at $\mu=iy$ and at
+$\mu=8iy$, where $\operatorname{Re}(\lambda-\mu)^{-1}=\lambda/(\lambda^2+|\mu|^2)$, and subtract. The constants and the
+terms $\lambda/(1+\lambda^2)$ cancel, the remaining kernel is $O(y^2|\lambda|^{-3})$ and absolutely integrable, and the
+integral in (iii) is $y^{2/3}\bigl(\operatorname{Re}\log(G_H/G_0)(iy)-\operatorname{Re}\log(G_H/G_0)(8iy)\bigr)$. In
+\eqref{eq:logexp} with $\zeta_+=y^{1/3}$ the terms with $a_5$ and $c_5$ are imaginary, and the coefficient of
+$\zeta_+^{-6}$ is real, so $\operatorname{Re}\log(G_H/G_0)(iy)=\frac13q_1y^{-2/3}-\frac1{18}q_1^2y^{-4/3}+O(y^{-2})$.
+Since $8^{-2/3}=\frac14$ and $8^{-4/3}=\frac1{16}$, the difference is $\frac14q_1y^{-2/3}-\frac5{96}q_1^2y^{-4/3}+O(y^{-2})$.
 \end{proof}
+
+So $\xi(\cdot,x)$ determines $q_1(x)$ and $p(x)$: (iii) gives $q_1(x)$, which is also the coefficient of
+$|\lambda|^{-2/3}$ in \eqref{eq:xiexp}, and (i) or (ii) gives $p(x)$. Hence the function $\xi$ on $\R\times\R$
+determines $q_1$ and $p$. That $\xi$ does not depend on $x$ only for constant coefficients is
+Theorem~\ref{thm:const} below.
 
 The formula in (ii) is the counterpart of the trace formula for $V(x)$ of Gesztesy and Simon \cite{GS}. It is a
 principal value: the odd part of $\xi-\xi_0$ decays like $|\lambda|^{-2/3}$ and is not integrable. The powers of
@@ -513,8 +535,8 @@ $K^c$. This is the reason why bounded coefficients of any kind, random ones incl
 the spectrum there, in contrast to Schr\"odinger operators.
 
 \begin{status}
-Theorem~\ref{thm:ac} is proved above; it was added on 2026-12-15. Tested by \texttt{spectral/checks/check\_center.py}
-for $q_1=4\cos2\pi x+2\sin4\pi x$, $p=3\sin2\pi x+1+\frac32\cos4\pi x$, which has period one and no curve. (A) At $\lambda=\pm40,\pm150,\pm600,\pm2500$ the three Floquet
+Theorem~\ref{thm:ac} is proved above; it was added on 2026-12-15. Tested by the script \texttt{check\_center.py} in
+\texttt{spectral/checks} for $q_1=4\cos2\pi x+2\sin4\pi x$, $p=3\sin2\pi x+1+\frac32\cos4\pi x$, which has period one and no curve. (A) At $\lambda=\pm40,\pm150,\pm600,\pm2500$ the three Floquet
 multipliers have modulus $>1$, $1$ (to $10^{-11}$), $<1$; the five entries of the matrix of $B$ that should vanish
 do, to $10^{-10}$; $B(\varphi,\varphi)<0$; $\operatorname{Im}G_H(x,x,\lambda+i0)$, computed from $\psi$ and $\chi$
 alone, is $|\varphi(x)|^2/(2|B(\varphi,\varphi)|)$ to $10^{-10}$; and $3|\lambda|^{2/3}|\varphi(x)|^2-1$ is
@@ -562,7 +584,11 @@ Corollary~\ref{cor:xi}(iii) to four digits. Theorem~\ref{thm:trace}(ii): for the
 $|\lambda|<10^7$ plus the tail from \eqref{eq:xiexp} is $1.759784$, against $\frac23p(0.3)=1.759763$.
 Theorem~\ref{thm:trace}(i) is tested by the same script for $10^3\le y\le10^6$, and by
 \texttt{spectral/checks/check\_trace\_xi.py}, where the spectral side, from $6001$ values of $\xi$ on
-$|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$. The coefficient
+$|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$. For (iii) the same
+script finds that the spectral side agrees with $4y^{2/3}[\operatorname{Re}\log(G_H/G_0)(iy)-\operatorname{Re}\log(G_H/G_0)(8iy)]$
+to $10^{-3}$ for $y\le40$, and a fit of the latter for $100\le y\le1300$ in powers of $y^{-1/3}$ gives $-2.419$
+against $q_1(0.3)=-2.412$. For constant coefficients \texttt{spectral/checks/check\_xi\_const.py} (30 digits) checks
+(i) and (iii) from $\xi$ alone, and the coefficient $-\frac5{96}q_1^2$ in (iii) to four digits. The coefficient
 $a_7$ is printed by \texttt{checks/check\_nonlinear.py} of the companion paper.
 
 Novelty not checked. Gesztesy and Holden
@@ -571,28 +597,32 @@ Novelty not checked. Gesztesy and Holden
 and the infinite Toda lattice, with methods that apply to the AKNS--ZS class; third-order operators are not
 mentioned; its zbMATH summary agrees. The survey of Teschl and Unterkofler \cite{TU} describes only the
 Schr\"odinger case. Badanin and Korotyaev \cite{BK1,BK3} treat the spectrum, its multiplicity and the Lyapunov
-function of this operator with periodic coefficients; they do not use the diagonal Green's function. Also
-to read: Gesztesy, Race, Unterkofler and Weikard on Gelfand--Dickey systems \cite{GRUW}, Gesztesy, Race and Weikard
-on Boussinesq-type systems,
-the algebraic trace formulas of \cite[Lemma 6.5]{DGU1}, which express the symmetric functions of the Dirichlet
-points as differential polynomials in $q_0,q_1$ (for $m=2$: $\mu_1=\frac16q_1'+q_0$ up to constants, which for the
-genus-one potential of Proposition~\ref{prop:g1} is $-\frac12W'(x)$, so $\lambda=i\mu_1$ is off the real axis), and McKean \cite{McK} and Badanin and Korotyaev
-\cite{BK2}, whose trace formulas are for Dirichlet-type eigenvalues, before claiming anything. To do: trace
-formulas of higher order, which need more terms of \eqref{eq:xiexp} and a subtraction of the non-integrable tails.
+function of this operator with periodic coefficients; they do not use the diagonal Green's function. Gesztesy,
+Race, Unterkofler and Weikard \cite{GRUW} treat Miura transformations, not spectral trace formulas (from the zbMATH
+summary). The trace formulas of \cite[Lemma 6.5]{DGU1} are algebraic: they express the symmetric functions of the
+Dirichlet points as differential polynomials in $q_0,q_1$ (for $m=2$: $\mu_1=\frac16q_1'+q_0$ up to constants, which
+for the genus-one potential of Proposition~\ref{prop:g1} is $-\frac12W'(x)$, so $\lambda=i\mu_1$ is off the real
+axis). McKean \cite{McK} and Badanin and Korotyaev \cite{BK2} have trace formulas for Dirichlet-type eigenvalues.
+Still to read before claiming anything: Gesztesy, Race and Weikard on Boussinesq-type systems, and papers citing
+\cite{GS} on operators of odd order. Trace formulas of higher order are in Section~\ref{sec:fg}, for finite-gap
+coefficients (Theorem~\ref{thm:higher}).
 \end{status}
 
-\section{Finite-gap operators}
+\section{Finite-gap and periodic coefficients}\label{sec:fg}
 For algebro-geometric coefficients the companion paper gives the contribution of one sheet,
 \[
 f=\frac{F_m(z,x)\,y+\alpha_m(z,x)}{\partial\mathcal F/\partial y},
 \]
 and the diagonal Green's function of $L_3-z$ is the sum of $f$ over the sheets on which the Baker--Akhiezer function
 decays at $+\infty$ \cite[Theorem 4.1]{Dpaper}. Since $\sum y^k/\mathcal F_y=0$ over the three sheets for $k=0,1$,
-this sum is $-f(z,y_+)$, where $y_+$ belongs to the one sheet on which the solution grows at $+\infty$. For
-$H=iL_3$ and $z=-i\lambda$,
+this sum is $-f(z,y_+)$, where $y_+$ belongs to the one sheet on which the solution grows at $+\infty$. Here, as
+everywhere in this paper, the spectral parameter is the last argument of a Green's function; \cite{Dpaper} writes
+$G(z,x,x)$ for $G_{L_3}(x,x,z)$. For $H=iL_3$ and $z=-i\lambda$,
 \begin{equation}\label{eq:GH}
 G_H(x,x,\lambda)=-i\,G_{L_3}(x,x,z)=i\,\frac{F_m(z,x)\,y_++\alpha_m(z,x)}{\mathcal F_y(z,y_+)} .
 \end{equation}
+So for finite-gap coefficients $G_H(x,x,\cdot)$ is a branch of an algebraic function, and its expansion at infinity
+converges up to the real axis (Proposition~\ref{prop:conv}).
 
 \subsection*{Genus one}
 Let $q_0=0$ and $q_1=-3W$, $W(x)=\wp(x+\omega_3)$, with real $e_1>e_2>e_3$ and $\omega_3$ the imaginary
@@ -638,7 +668,8 @@ $q_1=c$.
 
 (v) The Floquet solution of $L_3\psi=z\psi$ on the sheet $y$ satisfies $P_2\psi=y\psi$ with $P_2=\partial^2-2W$, that
 is, the Lam\'e equation $-\psi''+2W\psi=-y\psi$. Its multiplier has modulus one exactly when $-y$ lies in the
-spectrum of the Hill operator $-\partial^2+2\wp(x+\omega_3)$, which is $[-e_1,-e_2]\cup[-e_3,\infty)$. So the
+spectrum of the Hill operator $-\partial^2+2\wp(x+\omega_3)$, which is $[-e_1,-e_2]\cup[-e_3,\infty)$, the band
+edges $-e_j$ belonging to the periodic or antiperiodic eigenfunctions $(W-e_j)^{1/2}$ \cite{MW}. So the
 multiplier of the sheet $y$ has modulus one exactly when $y$ is real and $P(y)=4(y-e_1)(y-e_2)(y-e_3)\le0$. For
 real $\lambda$ every real root of $P(y)=-4\lambda^2$ has this property, and a root that is not real does not. When
 the three roots are distinct, the three sheets give three independent solutions. So the number of multipliers of
@@ -656,9 +687,12 @@ $\lambda=\pm\frac i2W'(x)$.
 the monodromy matrix agrees with (i) to $10^{-12}$ at 15 points $(\lambda,x)$, $\xi=\frac12$ on the band at 8
 points, and $(\xi-\frac56)\lambda^{2/3}/q_1(x)$ at $\lambda=1000$ is within $0.5\%$ of $\frac{\sqrt3}{6\pi}$ at four
 values of $x$, approaching it as $\lambda$ grows. The sign of the projector formula was fixed on the free operator.
-(v) is tested at 8 values of $\lambda$ by the same script. The proof of (iv) uses Theorem 6.3 of \cite{Dpaper} on
-the positive imaginary axis, and the proof of (v) the classical spectrum of the Lam\'e operator, for which a
-reference has to be added. Part (iv) is now a case of Corollary~\ref{cor:xi}, which holds for all smooth bounded
+(v) is tested at 8 values of $\lambda$ by the same script, and by \texttt{spectral/checks/check\_lame\_bands.py},
+which checks the Lam\'e bands at 93 values of $E$ and, at eight values of $\lambda$, compares the moduli of the three
+multipliers of $L_3$ with those of the Hill multipliers at $E=-y_j$: all equal to one on the band; outside it, one
+equal to one and the other two equal to the Hill multipliers of the two non-real $y_j$ (for example $0.3013$ and
+$3.3189$ at $\lambda=1.5$). The proof of (iv) uses Theorem 6.3 of \cite{Dpaper} on the positive imaginary axis, and
+the proof of (v) the classical spectrum of the Lam\'e operator \cite{MW}. Part (iv) is now a case of Corollary~\ref{cor:xi}, which holds for all smooth bounded
 $q_1,q_0$ and gives the remainder $O(\lambda^{-4/3})$ with its coefficient; part (ii) is the case $m=2$ of
 Proposition~\ref{prop:Q}, which holds in any genus.
 \end{status}
@@ -714,9 +748,20 @@ density $1/(\pi h)$ of its measure must be locally integrable. So $\psi_j(x)\ne0
 $\xi=\frac1\pi\arg G_H=\frac12$.
 \end{proof}
 
-For a constant $q_1=c>0$ and $p=0$ the set $\mathfrak S_3$ is the interval $|\lambda|<2(c/3)^{3/2}$, on which
-$k^3-ck=\lambda$ has three real roots. On $\mathfrak S_3$ the spectral measure of $G_H(x,x,\cdot)$ has the density
-$|\psi(x)|^2/(\pi B(\psi,\psi))$.
+On $\mathfrak S_3$ the spectral measure of $G_H(x,x,\cdot)$ has the density $|\psi(x)|^2/(\pi B(\psi,\psi))$. For
+the Schr\"odinger operator the counterpart of (iii) is the statement that $\xi=\frac12$ on the bands of a periodic Schr\"odinger operator
+\cite{GS}.
+
+\medskip
+\noindent\textbf{Example: constant coefficients.} Let $q_1=c$ and $p=d$ with $c,d\in\R$. Then $H$ acts on $e^{ikx}$
+as $k^3-ck-d$, and
+\[
+G_H(\lambda)=\frac1{2\pi}\int_\R\frac{dk}{k^3-ck-d-\lambda}=i\sum_{j}\frac1{3k_j^2-c},
+\]
+summed over the roots of $k^3-ck=d+\lambda$ in the upper half plane; for $\lambda+i0$ a real root counts if and only
+if $3k^2>c$. If $c>0$, then $\mathfrak S_3=\bigl(-d-2(c/3)^{3/2},-d+2(c/3)^{3/2}\bigr)$, where $\xi=\frac12$ as
+Proposition~\ref{prop:per}(iii) requires; if $c\le0$, the spectrum has multiplicity one everywhere.
+Theorem~\ref{thm:trace} gives the limits $\frac23d$ and $\frac14c$.
 
 \begin{status}
 Proved above, for periodic coefficients. Tested by \texttt{spectral/checks/check\_mult3.py} for
@@ -724,7 +769,24 @@ $q_1=12+2\cos2\pi x+\sin4\pi x$, $p=\frac32\sin2\pi x+\frac12\cos4\pi x+\frac3{1
 (ii) at 15 points $(\lambda,x)$ with $\operatorname{Im}\lambda>0$, to $10^{-13}$; (iii) at 29 real $\lambda$ with
 three multipliers of modulus one and three values of $x$, with $|\xi-\frac12|<10^{-8}$ and the formula for $G_H$
 to $3\cdot10^{-8}$; at the 5 values of $\lambda$ tried with one multiplier of modulus one, $\xi$ differs from
-$\frac12$ by more than $0.4$. Novelty not checked beyond the papers listed after Theorem~\ref{thm:trace}: Badanin
+$\frac12$ by more than $0.4$. A second test, \texttt{spectral/checks/check\_xi\_mult3.py}, takes
+$q_1=40\cos2\pi x+10\sin4\pi x$, $p=10\sin2\pi x+\frac12$, which has no curve and $\mathfrak S_3\approx[-3.9,2.2]$:
+$|\xi-\frac12|\le1.4\cdot10^{-5}$ at $62$ points of $\mathfrak S_3$ and four values of $x$ (the largest deviations at
+the ends, from $\varepsilon=10^{-6}$), while at nearby points of multiplicity one $\xi$ is within $0.06$ of $0$ or
+$1$. The example with constant coefficients is checked by \texttt{spectral/checks/check\_xi\_const.py} for $c=3$,
+$d=0.7$ in 30 digits: $\xi=\frac12$ on $\mathfrak S_3=(-2.7,1.3)$ to 25 digits and not outside it.
+
+Benchmark of the numerical method. The numerical checks compute $G_H$ from the monodromy matrix and the projector
+onto the solutions that decay at $+\infty$. The script \texttt{check\_hill\_benchmark.py} in
+\texttt{spectral/checks} applies the same code to Hill operators $-\psi''+V\psi$, where the answers are classical. For the Lam\'e potential $V=2\wp(x+\omega_3)$ it
+reproduces the finite-gap Green's function $G^2=-(E+\wp)^2/(4\prod_j(E+e_j))$ to $4\cdot10^{-12}$, and $\xi=\frac12$
+on the bands, $\xi\in\{0,1\}$ in the gap with the jump at the Dirichlet point $-\wp(x+\omega_3)$. For the Mathieu
+potential $V=3\cos2\pi x$, which is not finite-gap, $\xi=\frac12$ at the band midpoints to $5\cdot10^{-9}$, and the
+trace formula of Gesztesy and Simon \cite{GS}, $V(x)=E_0+\int_{E_0}^\infty(1-2\xi(E,x))\,dE$, with $\xi$ from the
+projector and the band edges from Hill's Fourier matrix, holds at three values of $x$ to $1.1\cdot10^{-8}$, the width
+of the first gap left out.
+
+Novelty not checked beyond the papers listed after Theorem~\ref{thm:trace}: Badanin
 and Korotyaev \cite{BK1,BK3} do not use the Green's function. Part (ii) is now a case of Lemma~\ref{lem:weyl}, which
 holds for all bounded coefficients, with Weyl solutions in place of Floquet solutions; at high energy the boundary
 values are given by Theorem~\ref{thm:boundary}. To do: the spectrum of multiplicity one at low energy, where
@@ -828,18 +890,113 @@ finite-gap potentials for third-order operators was not checked. Novelty of Lemm
 Proposition~\ref{prop:Q} was not checked.
 \end{status}
 
-\section{Uniqueness theorems}
+\subsection*{Convergence of the expansion, and higher trace formulas}
+\begin{proposition}\label{prop:conv}
+Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}, fix $x$, and suppose that $G_H(x,x,\cdot)$ on the upper half
+plane is a branch of an algebraic function of $\lambda$, as it is for algebro-geometric coefficients by \eqref{eq:GH}
+and for constant ones by the example after Proposition~\ref{prop:per}. Then there is $R>0$ such that
+$\log(G_H/G_0)=\sum_{j\ge2}d_j\kappa^{-j}$, with the $d_j$ of Corollary~\ref{cor:xi}(iv), for $\operatorname{Im}\lambda\ge0$
+and $|\lambda|>R$, and the series converges there. Hence, for real $|\lambda|>R$, the expansion of $\xi-\xi_0$ in
+Corollary~\ref{cor:xi}(iv) is a convergent series.
+\end{proposition}
+
+\begin{proof}
+An algebraic function has finitely many branch points and poles. Let $R_1$ be larger than their moduli. The set
+$\{|\lambda|>R_1,\ \operatorname{Im}\lambda>0\}$ is simply connected, and on it $G_H$ is one branch, given by a Puiseux
+series at infinity in powers of $\lambda^{-1/n}$ for some $n$, which converges for $|\lambda|>R_1$ up to the real axis.
+Along $\lambda=iy$ the same function has the asymptotic expansion of Theorem~\ref{thm:boundary}(iv) in powers of
+$\zeta_+^{-1}$, and asymptotic expansions are unique; so the Puiseux series is that expansion, and $G_H/G_0$ is a
+convergent series in $\kappa^{-1}$ with leading term $1$. Take $R\ge R_1$ with $|G_H/G_0-1|<\frac12$ for
+$|\lambda|\ge R$. Then $\log(G_H/G_0)$ is a convergent series in $\kappa^{-1}$, and its coefficients are the $d_j$.
+On the real axis its imaginary part is $\pi(\xi-\xi_0)$: both are continuous on the closed region by
+Corollary~\ref{cor:xi}(ii), they differ by a constant multiple of $2\pi$, and both are small for large $|\lambda|$.
+\end{proof}
+
+\begin{status}
+Proved above. Tested by \texttt{spectral/checks/check\_xi\_boundary.py} (40 digits). Constant coefficients
+$q_1=3$, $p=0.7$: the remainders after the terms in $|\lambda|^{-2/3}$ and $|\lambda|^{-4/3}$ of \eqref{eq:xiexp},
+times $|\lambda|^{5/3}$, tend to $-0.12864$ at $\pm\lambda$ for $\lambda=10^3,\dots,10^{11}$, and the even part
+$\xi(\lambda)+\xi(-\lambda)-1$ times $|\lambda|^{5/3}$ tends to $-0.25729$, which is
+$-\frac{2\sqrt3}{9\pi}(p''+q_1p)$ as in Corollary~\ref{cor:xi}(iii); the integral in Theorem~\ref{thm:trace}(ii),
+computed over $(0,10^8)$ plus the tail, is $0.466666666663$ against $\frac23p=0.466666666667$. Genus one
+(Proposition~\ref{prop:g1}): the same remainders, times $|\lambda|^{5/3}$, are below $5\cdot10^{-6}$ at
+$\lambda=10^4$ and decrease like $\lambda^{-1}$, at four values of $W(x)$. For smooth coefficients that are not
+finite-gap the series need not converge.
+\end{status}
+
+For finite-gap coefficients the convergent expansion of Proposition~\ref{prop:conv} gives trace formulas for all
+moments, after the non-integrable tails are subtracted. By Proposition~\ref{prop:conv} and Corollary~\ref{cor:xi}(iv),
+for $\pm\lambda>R$
+\[
+\xi(\lambda,x)-\xi_0(\lambda)=\sum_{k\ge2}\varphi_k^\pm|\lambda|^{-k/3},\qquad\varphi_k^\pm=\frac{\sqrt3}{2\pi}\,\epsilon_k^\pm\,d_k,
+\]
+where $\epsilon_k^+$ and $\epsilon_k^-$ are the signs $\epsilon_k$ of Corollary~\ref{cor:xi}(iv) for $\lambda\to+\infty$ and
+$\lambda\to-\infty$.
+
+\begin{theorem}\label{thm:higher}
+Under the assumptions of Proposition~\ref{prop:conv}, let
+$D_j(R)=\sum_{k<3j+3}(\varphi_k^++(-1)^j\varphi_k^-)\,R^{\,j+1-k/3}/(j+1-k/3)$. For every $j\ge0$,
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda^j\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda-D_j(R)\Bigr]=-d_{3j+3}(x).
+\]
+For $j=0$ this is Theorem~\ref{thm:trace}(ii), since $D_0=0$ and $d_3=-\frac23p$. For $j=1$,
+$D_1(R)=\frac{\sqrt3}{4\pi}q_1R^{4/3}-\frac{\sqrt3}{12\pi}q_1^2R^{2/3}$, and by Lemma~\ref{lem:d8} below
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda\,(\xi-\xi_0)\,d\lambda-D_1(R)\Bigr]
+=-\frac{108p^2+16q_1^3+60q_1q_1''+45q_1'^2+12q_1''''}{324}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $F=\log(G_H/G_0)$, analytic on the upper half plane, with $\operatorname{Im}F=\pi(\xi-\xi_0)$ on $\R$. Its
+boundary values are those of the logarithm of an algebraic function, with at most logarithmic singularities at
+finitely many points, so they are locally integrable, and Cauchy's theorem on the half disc of radius $R$ gives
+$\int_{-R}^R\lambda^jF\,d\lambda=-\int_{\mathrm{arc}}\mu^jF\,d\mu$. On the arc use the convergent series of
+Proposition~\ref{prop:conv}, written as $F=\sum_kb_k\zeta_+^{-k}$ with $b_k=i^kd_k$ (since $\kappa=-i\zeta_+$). For
+$\mu=Re^{i\theta}$, $0\le\theta\le\pi$, we have $z=-i\mu=Re^{i(\theta-\pi/2)}$, and with $\alpha=j+1-k/3$,
+\[
+\int_{\mathrm{arc}}\mu^j\zeta_+^{-k}\,d\mu=iR^\alpha e^{i\pi k/6}\int_0^\pi e^{i\alpha\theta}d\theta=
+\begin{cases}R^\alpha e^{i\pi k/6}(e^{i\pi\alpha}-1)/\alpha,&\alpha\ne0,\\ i\pi\,i^{\,j+1},&k=3j+3.\end{cases}
+\]
+The terms with $\alpha<0$ tend to zero. Take imaginary parts and divide by $\pi$. Since
+$e^{i\pi k/6}e^{i\pi\alpha}=(-1)^{j+1}e^{-i\pi k/6}$, a term with $\alpha>0$ contributes
+$(\varphi_k^++(-1)^j\varphi_k^-)R^\alpha/\alpha$, and the term with $k=3j+3$ contributes
+$-\operatorname{Re}(i^{j+1}b_{3j+3})=-d_{3j+3}$. For $j=1$, $d_3$ and $d_5$ enter the even part only, so
+$\varphi_k^+=\varphi_k^-$ for $k=3,5$, and $k=2,4$ give the two terms of $D_1$.
+\end{proof}
+
+No term in $\log R$ appears: it would come from $k=3j+3$ in the sum, and its coefficient $\epsilon_{3j+3}$ is zero
+because $3$ divides $3j+3$. The case $j=1$ is the counterpart of the higher-order trace relations for Schr\"odinger
+operators of Gesztesy, Holden, Simon and Zhao \cite{GHSZ} (not yet read for this draft).
+
+\begin{status}
+Proved above, for finite-gap coefficients. By Theorem~\ref{thm:boundary}(iv) the expansion holds uniformly on the arc
+for all smooth bounded coefficients, so the proof should extend to them, with an estimate of the boundary values of
+$\operatorname{Re}F$ near the real axis in place of the algebraic structure; this was not written out. The
+coefficients: \texttt{spectral/checks/check\_resolvent\_coeffs.py} derives $a_2,\dots,a_9$ and $b_1,\dots,b_7$ by the
+formal WKB method, independently of the recursion of the companion paper, and checks them three ways: $a_2,\dots,a_5$
+as in the companion paper; all of $a_2,\dots,a_9$ against the exact expansion for constant coefficients; and the same
+code for second-order operators against $G=i/(2\sqrt{E-V})$ and the Lam\'e finite-gap formula. (An earlier version
+truncated one order too soon and gave a wrong $a_8$; the comparison with constant coefficients found it.) The theorem
+for $j=1$: \texttt{spectral/checks/check\_trace\_higher.py}, extrapolating in $R^{-2/3}$ from $R=10^5,\dots,10^8$,
+gives $-1.4966666667$ for $q_1=3$, $p=0.7$ against $-\frac{p^2}3-\frac{4q_1^3}{81}$ (difference $5\cdot10^{-11}$), and
+for genus one, where the right side is $-(W'^2+2g_3)/12$, agrees to $3\cdot10^{-12}$ at four values of $W(x)$, which
+tests the derivative terms of $d_6$.
+\end{status}
+
+\section{Uniqueness theorems}\label{sec:unique}
 Borg's theorem says that a periodic Schr\"odinger operator without spectral gaps has a constant potential. The two
 theorems of this section are statements of this type for $H$: the $\xi$-function of the free operator, or a
 $\xi$-function that does not depend on $x$, occurs only for the obvious coefficients. In both it is enough to know
 $\xi(\lambda,x)$ for large positive $\lambda$, to a finite order. Throughout, $q_1$ and $p$ are real, smooth and
-bounded with all derivatives, and $d_j$ are the coefficients of Corollary~\ref{cor:xi}(iv).
+bounded with all derivatives, and $d_j$ are the coefficients of Corollary~\ref{cor:xi}(iv). That $\xi$ on $\R\times\R$ determines
+$q_1$ and $p$ was shown after Theorem~\ref{thm:trace}.
 
 \begin{lemma}\label{lem:d8}
 \begin{align*}
 d_6&=\tfrac1{324}\bigl(16q_1^3+60q_1q_1''+45q_1'^2+12q_1''''+108p^2\bigr),\qquad d_7=\tfrac2{27}\,q_1(p''+q_1p),\\
-d_8&=-\tfrac{11}{972}q_1^4-\tfrac19q_1^2q_1''-\tfrac{55}{324}q_1q_1'^2-\tfrac2{27}q_1q_1''''-\tfrac{35}{162}q_1'q_1'''
--\tfrac{49}{324}q_1''^2-\tfrac1{81}q_1^{(6)}-\tfrac5{27}q_1p^2-\tfrac{10}{27}pp''-\tfrac7{27}p'^2 .
+d_8&=-\tfrac{11}{972}q_1^4-\tfrac19q_1^2q_1''-\tfrac{55}{324}q_1q_1'^2-\tfrac2{27}q_1q_1''''-\tfrac{35}{162}q_1'q_1'''\\
+&\quad-\tfrac{49}{324}q_1''^2-\tfrac1{81}q_1^{(6)}-\tfrac5{27}q_1p^2-\tfrac{10}{27}pp''-\tfrac7{27}p'^2 .
 \end{align*}
 Hence, with $s=\operatorname{sgn}\lambda$, the expansion \eqref{eq:xiexp} continues with
 \[
@@ -956,7 +1113,9 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
 \bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
+\bibitem{GHSZ} F. Gesztesy, H. Holden, B. Simon, and Z. Zhao, \emph{Higher order trace relations for Schr\"odinger operators}, Rev. Math. Phys. \textbf{7} (1995), 893--922.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
+\bibitem{MW} W. Magnus and S. Winkler, \emph{Hill's Equation}, Interscience, New York, 1966.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
 \end{thebibliography}
 

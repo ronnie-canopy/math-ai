@@ -16,3 +16,4 @@ tools/_build/
 
 # Dickson, Gesztesy, Unterkofler, Math. Nachr. 198 (1999), from Karl Unterkofler's homepage (Wiley copyright)
 MN1999_DGUb.pdf
+spectral/checks/xi_grid_*.npy

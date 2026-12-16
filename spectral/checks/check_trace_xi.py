@@ -101,3 +101,15 @@ for cut in (300.0, 1000.0, 3000.0):
 print("   odd part check: (xi - xi0)(lam) + (xi - xi0)(-lam) at |lam| ~ 1000 :",
       f"{np.interp(1000, lams, d) + np.interp(-1000, lams, d):+.2e}; odd part times lam^(2/3) / q1:",
       f"{(np.interp(1000, lams, d) - np.interp(-1000, lams, d)) / 2 * 1000 ** (2 / 3) / q1(x0):.5f} (sqrt3/(6 pi) = {np.sqrt(3) / (6 * np.pi):.5f})", flush=True)
+
+print("\n== D: second trace formula, q1(x) = 4 lim y^(2/3) int (xi - xi0) [lam/(lam^2+y^2) - lam/(lam^2+64 y^2)] dlam", flush=True)
+print(f"   target q1(x0) = {q1(x0):.6f}", flush=True)
+for y in (5.0, 10.0, 20.0, 40.0):
+    kern = lams / (lams**2 + y**2) - lams / (lams**2 + 64 * y**2)
+    spec = 4 * y ** (2 / 3) * np.sum(w * d * kern)
+    r1, r8 = (np.log(g_h(1j * s, x0) / g0(1j * s)).real for s in (y, 8 * y))
+    expn = 4 * y ** (2 / 3) * (r1 - r8)
+    print(f"   y = {y:4.0f}   spectral side = {spec:.5f}   4 y^(2/3) [Re log(G/G0)(iy) - Re log(G/G0)(8iy)] = {expn:.5f}", flush=True)
+for y in (100.0, 300.0, 1000.0):
+    r1, r8 = (np.log(g_h(1j * s, x0) / g0(1j * s)).real for s in (y, 8 * y))
+    print(f"   y = {y:5.0f}   expansion side only: {4 * y ** (2 / 3) * (r1 - r8):.5f}   (-> q1 = {q1(x0):.5f})", flush=True)
