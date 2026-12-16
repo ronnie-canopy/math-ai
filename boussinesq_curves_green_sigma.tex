@@ -65,7 +65,7 @@ and $f\,dz$ is a differential on the curve with divisor $\Dd(x)+\Dd^*(x)-2P_\inf
 \item The resolvent as a matrix series, its normalization by quadratic relations, and the resulting formula for a tau function are due to Drinfeld and Sokolov \cite{DS} and, in the form closest to ours, to Bertola, Dubrovin and Yang \cite{BDY}. Zhou \cite{Z} applied this to algebro-geometric solutions of the Gelfand--Dickey hierarchies. Our nonlinear system is a scalar form of the rank-one condition in that setting.
 \item For first-order matrix operators that depend linearly on the spectral parameter $\lambda$, Dubrovin \cite{Du77,Du} found the matrix form of \eqref{eq:intro} and of its divisor. Let $M(\lambda)$ be the matrix of the commuting flow and $R(\lambda,\nu)=\det(\nu-M)$. The contribution of one sheet to Green's matrix on the diagonal is the spectral projector $\adj(\nu-M)/R_\nu$, and a linear combination of its entries, multiplied by $d\lambda$, has double poles at the points at infinity and vanishes at the poles of the eigenfunction and of the dual eigenfunction \cite[Lemma 4.4 and (4.33)]{Du}. Theorems~\ref{thm:green} and~\ref{thm:diff} are the counterparts for scalar operators of order $p$, where the curve has one point at infinity.
 \item A differential with divisor $\Dd+\Dd^*-2P_\infty$ is also used in the theory of the Kadomtsev--Petviashvili (KP) equation to define the dual Baker--Akhiezer function; see \cite{DN}.
-\item The Jacobi inversion formulas for trigonal curves are from \cite{EEMOP,BL}; \cite{BL} also treats plane curves with one point at infinity in general. For curves of type $(3,3N+1)$, Bernatska and Skrypnyk \cite{BS} integrate the Boussinesq hierarchy in terms of these $\wp$-functions.
+\item That $\wp_{11}$ on a trigonal curve satisfies the Boussinesq equation goes back to Buchstaber, Enolskii and Leykin \cite{BEL00}; see also \cite{BEGO} for cyclic curves of genus four. The Jacobi inversion formulas for trigonal curves are from \cite{EEMOP,BL}; \cite{BL} also treats plane curves with one point at infinity in general. For curves of type $(3,3N+1)$, Bernatska and Skrypnyk \cite{BS} integrate the Boussinesq hierarchy in terms of these $\wp$-functions.
 \end{itemize}
 We have not found in the literature the identification of the Green's function with the Jacobi inversion function, the scalar system in Theorem~\ref{thm:nonlin}, or a proof of the expansion for the actual Green's function. Our search was not exhaustive.
 
@@ -485,7 +485,7 @@ t_2&=-4\wp_{11}^3+3\wp_{11}\wp_{1111}+\tfrac32\wp_{111}^2-\tfrac16\wp_{111111}-\
 The second of these, and the first after using $\wp_{1111}=6\wp_{11}^2-3\wp_{22}$, agree with the relations found in \cite{EEMOP} by expanding the sigma function. (In \cite{EEMOP} the variables $u_1,u_2,u_5$ are called $u_3,u_2,u_1$.) In this way the stationary Boussinesq recursion generates relations on the Jacobian for every $m$. Conversely, the equations \eqref{eq:system} with $f=\Omega_x/dz$ are differential equations for $\wp_{11},\wp_{12},\wp_{15}$.
 
 \subsection*{Formulas for \texorpdfstring{$m=5$ and $m=2$}{m=5 and m=2}}
-The orders $m=3n+2$ are covered by the theorems above in the same way as the orders $m=3n+1$. The literature on trigonal sigma functions and the Boussinesq equation mostly treats the curves with $m=3n+1$ \cite{EEMOP,BS}; for the cyclic curve with $m=5$ see \cite{BEGO}. Take
+The orders $m=3n+2$ are covered by the theorems above in the same way as the orders $m=3n+1$. The literature on trigonal sigma functions and the Boussinesq equation mostly treats the curves with $m=3n+1$ \cite{EEMOP,BS}. For $m=5$, Baldwin, Eilbeck, Gibbons and \^Onishi \cite{BEGO} treat the cyclic curve, in which $S_5=0$. Take
 \[
 \cF=y^3+(s_2z^2+s_1z+s_0)\,y-(z^5+t_3z^3+t_2z^2+t_1z+t_0),
 \]
@@ -500,7 +500,13 @@ The recursion gives $G_5=-\tfrac1{18}q_1''-\tfrac19q_1^2-\tfrac13s_2$. With this
 \wp_{14}&=\tfrac13\wp_{1112}-2\wp_{11}\wp_{12},\\
 \wp_{17}&=\wp_{11}\wp_{12}^2-\tfrac13\wp_{12}\wp_{1112}+\tfrac14\wp_{112}^2-\tfrac14\wp_{22}^2 .
 \end{align*}
+In the same way the coefficient of $z$ in $\beta_5$ and \eqref{eq:main2} give
+\[
+\wp_{24}=2\wp_{11}\wp_{22}+4\wp_{12}^2-\wp_{1122} .
+\]
 The first relation, differentiated twice in $u_1$, is the Boussinesq equation \eqref{eq:bsq} below.
+
+These formulas can be compared with \cite{BEGO}, where the variables $u_1,u_2,u_4,u_7$ are called $u_4,u_3,u_2,u_1$. For the cyclic curve without the term $z^4$, the numerator of $\Omega_x$ is the Jacobi inversion formula (4.8) of \cite{BEGO}. The relations for $\wp_{22}$, $\wp_{14}$ and $\wp_{24}$ are the relations for $Q_{4444}$, $Q_{3444}$ and $Q_{3344}$ in Proposition 7.1 there, and the relation for $\wp_{17}$ follows from these and (4.14) there. In \cite{BEGO} they are obtained from the Klein bidifferential and the power series of $\sigma$; here they come from the recursion of the hierarchy, and hold for every $S_5$ without the term $z^3$. The agreement is an independent check of Theorem~\ref{thm:sigma} for $m=3n+2$, including \eqref{eq:main2}. That the first relation gives the Boussinesq equation is noted in \cite{BEGO}.
 
 The simplest case is $m=2$, which was excluded in Theorem~\ref{thm:sigma} because $2$ is then not a gap. The curve is $y^3+s_0y=z^2+t_0$, of genus one, and $F_2=1$, $G_2=0$, $\alpha_2=\tfrac13q_1$. The formulas for $S_2$ and $T_2$ give $q_0=0$ and $q_1=-3\wp(x+c)$ with the Weierstrass function for $g_2=-4s_0$, $g_3=4t_0$. So $L_3=\partial^3-3\wp\,\partial-\tfrac32\wp'$ and $P_2=\partial^2-2\wp$, the Lam\'e operator. With $y=\wp(v)$, $z=\tfrac12\wp'(v)$ the numerator of the Green's function and the Green's differential are
 \[
@@ -632,6 +638,8 @@ This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Se
 \begin{thebibliography}{99}
 
 \bibitem{BEGO} S. Baldwin, J. C. Eilbeck, J. Gibbons, and Y. \^Onishi, \emph{Abelian functions for cyclic trigonal curves of genus four}, preprint, 2006. arXiv:math/0612654.
+
+\bibitem{BEL00} V. M. Buchstaber, V. Z. Enolskii, and D. V. Leykin, \emph{Uniformization of Jacobi varieties of trigonal curves and nonlinear equations}, Funct. Anal. Appl. \textbf{34} (2000), 159--171.
 
 \bibitem{BEL} V. M. Buchstaber, V. Z. Enolskii, and D. V. Leykin, \emph{Multi-dimensional sigma-functions}, preprint, 2012. arXiv:1208.0990.
 
