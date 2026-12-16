@@ -2,25 +2,54 @@
 
 Draft paper by Ronnie Dickson, December 2026. Private; not yet shown to anyone.
 
-## What the paper does
+## New results
 
-It continues two 1999 papers by Dickson, Gesztesy and Unterkofler on the Boussinesq hierarchy
-(Math. Nachr. 198, 51–108; Rev. Math. Phys. 11, 823–879, arXiv:solv-int/9809004).
+These were not found in the literature. The search covered the papers listed in `CLAUDE.md` and was not exhaustive.
 
-- `L_3` is the third-order operator of the hierarchy, and `P_m` commutes with it. They satisfy `F(L_3, P_m) = 0` for
-  a curve `F(z, y) = y^3 + S_m(z) y - T_m(z) = 0`.
-- **Main result:** on the diagonal, the Green's function of `L_3` is `(F_m y + alpha_m) / F_y`.
-  - `F_y` is the derivative of the curve's polynomial in `y`.
-  - The numerator vanishes exactly at the Dirichlet divisors of `L_3` and of its adjoint.
-  - On a nonsingular curve the numerator is the first of the functions that solve the Jacobi inversion problem.
-- The Green's function and a companion function satisfy a nonlinear differential system. It gives the high-energy
-  expansion that Karl Unterkofler conjectured in 1999, with a proof.
-- The solutions of the hierarchy are written with the sigma function of the curve, for `m = 3n + 1` and `m = 3n + 2`.
-- Real curves with the maximal number of ovals give real bounded solutions. This answers a question of Bernatska and
-  Skrypnyk (arXiv:2507.19179) and decides part of two of their conjectures.
+1. **The Green's function is a differential on the curve** (Theorems 4.1 and 4.4).
+   - On the diagonal, the Green's function of `L_3` is `(F_m y + alpha_m) / F_y`, where `F_y` is the derivative in
+     `y` of the curve's polynomial.
+   - Multiplied by `dz`, it has one double pole, at infinity, and vanishes exactly at the Dirichlet divisors of `L_3`
+     and of its adjoint.
+   - A similar statement holds for operators of any order.
+2. **Its numerator solves the Jacobi inversion problem** (Theorem 7.2).
+   - On a nonsingular curve, `F_m y + alpha_m` is the first of the functions that solve the inversion problem, with
+     Kleinian `wp`-functions as coefficients.
+   - The inversion polynomials of Buchstaber, Enolskii and Leykin (2000) are the entries (1,3), (1,2) and (2,3) of
+     `adj(y - J)`. They built them from the curve alone; here they come from the commuting operator.
+3. **A nonlinear differential system for the Green's function** (Theorem 5.1).
+   - The Green's function `f` and a companion function `h` satisfy two scalar equations. They say that a spectral
+     projector has rank one.
+   - The system gives the high-energy expansion by a recursion with no integrations.
+4. **Proof of Karl Unterkofler's conjecture of 1999** (Theorems 6.1 to 6.3).
+   - The expansion he conjectured in his Habilitationsschrift (Conjecture 5.6 there) holds for the actual Green's
+     function, and it converges for algebro-geometric potentials.
+5. **Real bounded solutions** (Section 8).
+   - A real curve with the maximal number `g + 1` of ovals gives real bounded solutions. With fewer ovals, real
+     solutions with dense orbits are unbounded.
+   - This answers a question of Bernatska and Skrypnyk (arXiv:2507.19179). Their Conjecture 3 is true for `g + 1`
+     ovals, and fails on their own first example. The failure is shown numerically, not proved.
+   - An explicit bounded example of genus 3 is computed and drawn.
 
-What is new and what was already known is set out in the paper's introduction ("What was known") and, in short form,
-in `CLAUDE.md`.
+**Explicit forms of known results, not new theorems:**
+
+- Theorem 7.3 writes every flow of the hierarchy with the sigma function: straight lines on the Jacobian, with
+  directions and constants that are polynomials in the curve's coefficients. In substance this is Nakayashiki's
+  relation between the sigma function and the tau function (arXiv:0904.0846), and for the first flow the Boussinesq
+  equation of Buchstaber, Enolskii and Leykin. Added here: the directions and constants for the flows of the 1999
+  papers, and the formula for `q_0` when `m = 3n + 2` is not normalized.
+- The formulas for `m = 5` (genus 4) and `m = 2` (genus 1). For the cyclic curve with `m = 5` they agree with
+  Baldwin, Eilbeck, Gibbons and Ônishi (arXiv:math/0612654).
+
+What was already known is credited in the paper's introduction ("What was known").
+
+## Setting
+
+- The paper continues two 1999 papers by Dickson, Gesztesy and Unterkofler on the Boussinesq hierarchy
+  (Math. Nachr. 198, 51–108; Rev. Math. Phys. 11, 823–879, arXiv:solv-int/9809004).
+- `L_3` is the third-order operator of the hierarchy, and `P_m` commutes with it, `m = 3n + 1` or `3n + 2`.
+- They satisfy `F(L_3, P_m) = 0` for the curve `F(z, y) = y^3 + S_m(z) y - T_m(z) = 0`.
+- `J` is the matrix of `P_m` on solutions of `L_3 psi = z psi`, and `F(z, y) = det(y - J)`.
 
 ## Files
 
