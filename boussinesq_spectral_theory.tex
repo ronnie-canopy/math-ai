@@ -1462,10 +1462,51 @@ with the theorems of this type that Clark, Gesztesy, Holden and Levitan proved f
 trace formulas (reference to add after reading), and with what Badanin and Korotyaev prove in the periodic case
 \cite{BK1,BK2}. To do. (a) One point: if $\xi(\lambda,x_0)=\xi_0(\lambda)$ for almost every $\lambda$ at one $x_0$, then
 $G_H(x_0,x_0,\cdot)=G_0$ and $d_j(x_0)=0$ for all $j$; this gives $q_1(x_0)=p(x_0)=p''(x_0)=0$ and
-$4q_1''''(x_0)+15q_1'(x_0)^2=0$, and we do not know whether it forces $q_1=0$ and $p=0$. The same question for the
-uniqueness of $q_1,p$ from $\xi(\cdot,x_0)$, as in Gesztesy--Simon \cite{GS}. (b) A version of Borg's theorem in terms
+$4q_1''''(x_0)+15q_1'(x_0)^2=0$, and we do not know whether it forces $q_1=0$ and $p=0$. For the uniqueness of $q_1,p$ from
+$\xi(\cdot,x_0)$, as in Gesztesy--Simon \cite{GS}, see Proposition~\ref{prop:onepoint}: it holds at most up to a
+reflection. (b) A version of Borg's theorem in terms
 of the spectrum alone, for periodic coefficients. Absence of spectrum of multiplicity three is not enough: for
 constant $q_1<0$ the symbol $k^3-q_1k-p$ is monotone.
+\end{status}
+
+\subsection*{One point}
+\begin{proposition}\label{prop:onepoint}
+Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}, let $x_0\in\R$, and let $\hat q_1(x)=q_1(2x_0-x)$ and
+$\hat p(x)=p(2x_0-x)$, with the operator $\hat H$.
+\begin{enumerate}
+\item[(i)] $G_{\hat H}(x,x',\lambda)=G_H(2x_0-x',2x_0-x,\lambda)$. In particular
+$G_{\hat H}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot)$ and $\xi_{\hat H}(\cdot,x_0)=\xi_H(\cdot,x_0)$, so $\xi(\cdot,x_0)$ does
+not determine $q_1$ and $p$ unless they are known to be even about $x_0$.
+\item[(ii)] Every $d_j$ of Corollary~\ref{cor:xi} is even: in each of its monomials in $q_1^{(r)}$ and $p^{(r)}$ the sum
+of the orders $r$ is even.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $(Uf)(x)=\overline{f(2x_0-x)}$, an antiunitary involution. With $R\partial R=-\partial$ for the reflection $R$
+and $C\,i\,C=-i$ for the conjugation $C$, $RHR=-i\partial^3-i\hat q_1\partial-\frac i2\hat q_1'-\hat p$, and
+$U H U=CRHRC=\hat H$. Hence $(\hat H-\lambda)^{-1}=U(H-\bar\lambda)^{-1}U$, whose kernel is
+$\overline{G_H(2x_0-x,2x_0-x',\bar\lambda)}=G_H(2x_0-x',2x_0-x,\lambda)$. (ii) By Corollary~\ref{cor:xi}(iv) and
+Theorem~\ref{thm:boundary}(iv), $d_j(x_0)$ is determined by $G_H(x_0,x_0,\cdot)$, so by (i) it is the same for $H$
+and $\hat H$. The jets of $\hat q_1$, $\hat p$ at $x_0$ are those of $q_1$, $p$ with the odd derivatives negated, and
+the jets at a point can be prescribed arbitrarily; so each $d_j$, a polynomial in the jets, is invariant under this
+change of sign.
+\end{proof}
+
+This is the counterpart of the same fact for Schr\"odinger operators, where $G(x_0,x_0,\cdot)$ is unchanged by the
+reflection $V(x)\mapsto V(2x_0-x)$. It shows why the coefficients $d_j(x_0)$, which $\xi(\cdot,x_0)$ determines, cannot
+give the whole jet of $(q_1,p)$ at $x_0$: the odd derivatives enter only through even combinations, such as
+$q_1'^2$ in $d_6$ and $p'q_1q_1'$ in $d_9$.
+
+\begin{status}
+Proved above; added on 2026-12-16. Tested by the script \texttt{check\_one\_point.py} in \texttt{spectral/checks}:
+(ii) exactly for $d_2,\dots,d_9$ from the recursion of the companion paper; (i) for the periodic coefficients $q_1=4\cos2\pi x+2\sin4\pi x$,
+$p=3\sin2\pi x+1+\frac32\cos4\pi x$ of the status note after Theorem~\ref{thm:ac}, which are not symmetric about $x_0=0$ or $x_0=0.3$, at five values of $\lambda$ (two of them
+within $10^{-2}$ of the real axis) and two points $x$, to $1.4\cdot10^{-12}$, while $G_H$ at two different points of
+the same operator differs by at least $4\%$. Open: whether $\xi(\cdot,x_0)$ determines $q_1$, $p$ up to this reflection.
+For finite-gap Schr\"odinger operators it does not (the Dirichlet data at $x_0$ leave the sheets of the Dirichlet
+points free); for finite-gap $H$ the zeros of $G_H(x_0,x_0,\cdot)$ are the divisor $D+D^*$ of the companion paper, and
+whether $D$ can be recovered from it was not studied.
 \end{status}
 
 \section{The non-self-adjoint case}

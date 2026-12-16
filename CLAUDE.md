@@ -343,9 +343,12 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
    `check_borg.py`), and `j = 2` is tested for constant coefficients (`check_trace_higher.py`, to `1e-10`) and, since
    2026-12-16, for nonconstant `p` (`check_trace_nonconstant.py`, to `4e-11`). Left open: any test with coefficients
    that are not finite-gap.
-8. Uniqueness from one point: does `xi(., x_0)` determine `q_1` and `p`? The coefficients `d_j(x_0)` seem to carry
-   only part of the jet of `(q_1, p)` at `x_0`, so the companion function `h` of the first paper (Theorem 5.1
-   there) is probably needed as well.
+8. Uniqueness from one point. Done on 2026-12-16, in part: Proposition 6.4 (`prop:onepoint`, end of Section 6):
+   `xi(., x_0)` is unchanged by the reflection `(q_1, p)(x) -> (q_1, p)(2 x_0 - x)` (an antiunitary map), so it
+   determines the coefficients at most up to this reflection, and every `d_j` is even in the derivatives
+   (`check_one_point.py`). Open: uniqueness up to the reflection (probably false for genus >= 2, as for finite-gap
+   Schroedinger operators, where the sheets of the Dirichlet points are free); whether `xi(., x_0) = xi_0` forces
+   `q_1 = p = 0`.
 9. Done on 2026-12-16: Proposition 5.6 (see the session note above). Left open: eigenvalues at the points of
    `Lambda` for quasi-periodic coefficients; a test for periodic coefficients without `Q`.
 10. A reflectionless class: `xi = 1/2` on the spectrum of multiplicity three is the counterpart of the
