@@ -371,8 +371,10 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     `inf q_0 <= Im lam <= sup q_0` (numerical range), symmetric under `lam -> -conj(lam)`; for periodic coefficients
     `lam` is in the spectrum iff a multiplier has modulus one, and at high energy the spectrum is the curve
     `lam(s) = s^3 - <q_1> s + i <q_0> - (i/3) cov(q_0, q_1) s^-2 + c_3 s^-3 + O(s^-4)`
-    (`check_nonselfadjoint.py`). The expansion is proved only in outline: it assumes that the three diagonal entries
-    of the formal diagonalization of paper 1 are one series at the three roots (not checked). Open: the Green's
+    (`check_nonselfadjoint.py`). The step that was missing from the proof (the three diagonal entries of the formal
+    diagonalization of paper 1 are one series at the three roots) was proved on 2026-12-16 by the symmetry
+    `Lambda(omega zeta) = P^-1 Lambda(zeta) P`, and `lambda_1..lambda_5` are now computed directly for complex `q_0`
+    (part D of the script, exact). Open: the Green's
     function and a substitute for `xi`; the literature (Rofe-Beketov; Shkalikov; Djakov and Mityagin, from memory).
 15. `xi` and the Dirichlet divisor: for finite-gap Schroedinger operators `xi` encodes the Dirichlet points. Here the
     zeros of `G` are the divisor `D + D*` of the first paper, off the real axis; an argument-principle formula could

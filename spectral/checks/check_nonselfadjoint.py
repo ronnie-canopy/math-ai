@@ -14,6 +14,13 @@ Example: q_1 = 2 + 3 cos 2 pi x + sin 4 pi x, q_0 = 0.5 + 2 cos 2 pi x + 0.7 sin
  B. the Floquet multipliers: for Re lam = +-30 ... +-1e4, Im lam where the central multiplier has modulus one, against (ii):
     (Im lam - <q_0>) s^2 tends to -cov/3, and the remainder after the s^-2 term, times s^4, stays bounded;
  C. exact (sympy): the inversion of the series of w that gives (ii).
+ D. exact (sympy, in Q(omega)): the step of the proof of (iii) that gives the series of w for real q_0. With
+    v' = (zeta Omega + B) v as in the companion paper, zeta -> omega zeta conjugates zeta Omega + B by the cyclic
+    permutation P = V^-1 Omega V, so by uniqueness Lambda(omega zeta) = P^-1 Lambda(zeta) P: the j-th diagonal entry of
+    Lambda_k is omega^(-(j-1) k) lambda_k with lambda_k = (Lambda_k)_11 (tested for k <= 5). The lambda_k are
+    differential polynomials in q_0, q_1 (q_0 complex), and modulo derivatives (Euler operator)
+    lambda_1 = -q_1/3, lambda_2 = -q_0/3, lambda_3 = 0, lambda_4 = -q_0 q_1/9, lambda_5 = (4 q_1^3 - 36 q_0^2 - 3 q_1'^2)/324;
+    for q_0 = i p, lambda_5 agrees with -<a_8>/5 of Proposition 5.7(iv).
 """
 
 import numpy as np
@@ -132,7 +139,75 @@ def part_c() -> None:
     print("   with A1 = <q_1>/3, A2 = <q_0>/3, A4 = <q_0 q_1>/9:  3i (A1 A2 - A4) = -(i/3) cov(q_0, q_1)")
 
 
+def part_d() -> None:
+    import sympy as sp
+    from sympy.calculus.euler import euler_equations
+
+    x, zeta, w = sp.symbols("x zeta w")
+    q1f, q0f = sp.Function("q1")(x), sp.Function("q0")(x)
+    minpoly = w**2 + w + 1
+
+    def red(e):
+        e = sp.expand(sp.expand(e) * w**30)  # w^30 = 1 clears negative powers of w
+        return sp.expand(sp.rem(e, minpoly, w)) if e.has(w) else e
+
+    def redm(m):
+        return m.applyfunc(red)
+
+    def inv(e):  # 1 / (a + b w) in Q(w)
+        e = red(e)
+        a, b = e.coeff(w, 0), e.coeff(w, 1)
+        return red((a + b * w**2) / (a * a - a * b + b * b))
+
+    om = sp.diag(1, w, w**2)
+    v = sp.Matrix(3, 3, lambda i, j: w ** ((i * j) % 3))
+    vi = sp.Matrix(3, 3, lambda i, j: w ** ((-i * j) % 3) / 3)
+    d, di = sp.diag(1, zeta, zeta**2), sp.diag(1, 1 / zeta, 1 / zeta**2)
+    u = sp.Matrix([[0, 1, 0], [0, 0, 1], [zeta**3 - q0f - sp.diff(q1f, x) / 2, -q1f, 0]])
+    b = redm(redm(vi * di * u * d * v) - zeta * om)
+    bk = {k: b.applyfunc(lambda e, k=k: sp.expand(e).coeff(zeta, -k)) for k in (1, 2)}
+    assert redm(b - bk[1] / zeta - bk[2] / zeta**2) == sp.zeros(3)
+    perm = redm(vi * om * v)
+    assert perm == sp.Matrix([[0, 0, 1], [1, 0, 0], [0, 1, 0]])
+    bw = redm(b.subs(zeta, w * zeta))
+    assert redm(w * zeta * om + bw - perm.T * (zeta * om + b) * perm) == sp.zeros(3)
+    n_max = 6
+    t = {0: sp.eye(3)}
+    lam = {}
+    for k in range(n_max):
+        rhs = sp.zeros(3)
+        for i in (1, 2):
+            if i <= k:
+                rhs += bk[i] * t[k - i]
+        for i in range(1, k):
+            rhs -= t[k - i] * lam[i]
+        rhs = redm(rhs - t[k].diff(x))
+        if k >= 1:
+            lam[k] = sp.diag(*[rhs[j, j] for j in range(3)])
+        t[k + 1] = sp.Matrix(3, 3, lambda i, j, rhs=rhs: 0 if i == j else red(rhs[i, j] * inv(om[j, j] - om[i, i])))
+    for k in range(1, n_max):
+        for j in range(3):
+            assert red(lam[k][j, j] - w ** ((-j * k) % 3) * lam[k][0, 0]) == 0, (k, j)
+    expected = {
+        1: -q1f / 3,
+        2: -q0f / 3,
+        3: sp.Integer(0),
+        4: -q0f * q1f / 9,
+        5: (4 * q1f**3 - 36 * q0f**2 - 3 * sp.diff(q1f, x) ** 2) / 324,
+    }
+    for k, e in expected.items():
+        diff = sp.expand(lam[k][0, 0] - e)
+        eqs = euler_equations(diff, [q0f, q1f], x) if diff != 0 else []
+        assert all(sp.simplify(eq.lhs) == 0 for eq in eqs), (k, diff)
+    p = sp.Function("p")(x)
+    a8 = -sp.Rational(5, 81) * q1f**3 - sp.Rational(5, 9) * p**2 + sp.Rational(5, 108) * sp.diff(q1f, x) ** 2
+    assert sp.expand(expected[5].subs(q0f, sp.I * p) - (-a8 / 5)) == 0
+    print("D. Lambda(omega zeta) = P^-1 Lambda(zeta) P (j-th diagonal entry = lambda(omega^(j-1) zeta)), k <= 5;")
+    print("   <lambda_k> = -<q1>/3, -<q0>/3, 0, -<q0 q1>/9, <4 q1^3 - 36 q0^2 - 3 q1'^2>/324 for complex q0: exact")
+
+
 if __name__ == "__main__":
+    part_d()
     part_c()
     part_a()
     part_b()

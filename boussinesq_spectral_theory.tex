@@ -1553,13 +1553,16 @@ Theorem~\ref{thm:ac}(i) applies without change, since it uses only bounds on the
 three lines, and the jets of two of them grow or decay by a factor $e^{\pm c|\lambda|^{1/3}}$ over a period, so only
 the multiplier $\rho_c$ of the central line can have modulus one. As in the proof of
 Proposition~\ref{prop:avg}(iv), $\log\rho_c=\zeta_c+\int_0^1(\Lambda_N)_{cc}\,dx+O(\zeta_c^{-N})$, where $\zeta_c$ is the
-cube root of $z=-i\lambda$ near the imaginary axis. The averages of the coefficients of the formal series
-$(\Lambda_N)_{cc}$ are differential polynomials in $q_0$, $q_1$, modulo derivatives, and the same polynomials for
-each of the three roots. For real $q_1$ and imaginary $q_0$ they are given by Proposition~\ref{prop:avg}(iv); an
-identity between such averages that holds for all real $q_1$ and imaginary $q_0$ is an identity of polynomials, so it
-holds for real $q_0$ as well. Hence
+cube root of $z=-i\lambda$ near the imaginary axis. Here $(\Lambda_N)_{cc}$ is the partial sum of the diagonal entry of
+$\Lambda$ that belongs to $\zeta_c$, and it is one series for all three roots: in the notation of \cite{Dpaper},
+$\zeta\mapsto\omega\zeta$ changes $\zeta\Omega+B$ into $P^{-1}(\zeta\Omega+B)P$, where $P=V^{-1}\Omega V$ is a cyclic
+permutation, and $T$, $\Lambda$ are unique, so $\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$. Hence the diagonal entry
+for the root $\omega^{j-1}\zeta$ is $\lambda(\omega^{j-1}\zeta)$, where $\lambda(\zeta)=\sum_k\lambda_k\zeta^{-k}$ is the
+$(1,1)$ entry. The $\lambda_k$ are differential polynomials in $q_0$ and $q_1$, with no reality condition, and
+$\lambda_1=-\frac13q_1$, $\lambda_2=-\frac13q_0-\frac16q_1'$, $\lambda_3=0$, $\lambda_4=-\frac19q_0q_1-\frac5{54}q_1q_1'$.
+Averaging over a period gives
 $w=\log\rho_c=\zeta_c-\frac{\langle q_1\rangle}{3\zeta_c}-\frac{\langle q_0\rangle}{3\zeta_c^2}-\frac{\langle
-q_0q_1\rangle}{9\zeta_c^4}+O(\zeta_c^{-5})$, now with real $q_0$. The spectrum is where $w=is$ with real $s$;
+q_0q_1\rangle}{9\zeta_c^4}+\frac{\langle\lambda_5\rangle}{\zeta_c^5}+O(\zeta_c^{-6})$, with $\langle\lambda_5\rangle=\frac1{324}\langle4q_1^3-36q_0^2-3q_1'^2\rangle$ real. (For $q_0=ip$ this is the series of Proposition~\ref{prop:avg}(iv).) The spectrum is where $w=is$ with real $s$;
 inverting the series and $\lambda=i\zeta_c^3$ gives the expansion.
 \end{proof}
 
@@ -1569,9 +1572,10 @@ q_0\rangle$, but never the strip of (i).
 
 \begin{status}
 (i)--(iii) added on 2026-12-16. (i), (ii) and the first statement of (iii) are proved above. The expansion in (iii)
-is proved only in outline: the step that carries the averaged coefficients over from imaginary to real $q_0$ uses the
-fact that the three diagonal entries of the formal diagonalization of \cite{Dpaper} are one formal series evaluated at
-the three roots, which was not checked against the construction there. Tested by the script
+was first proved only in outline; on 2026-12-16 the missing step (the three diagonal entries of the formal
+diagonalization of \cite{Dpaper} are one series at the three roots) was proved by the symmetry
+$\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$, and $\lambda_1,\dots,\lambda_5$ were computed directly, so the detour
+through imaginary $q_0$ is no longer used. Both are checked exactly (part D of the script below, for $k\le5$). Tested by the script
 \texttt{check\_nonselfadjoint.py} in \texttt{spectral/checks} for $q_1=2+3\cos2\pi x+\sin4\pi x$,
 $q_0=\frac12+2\cos2\pi x+\frac7{10}\sin4\pi x$ ($\langle q_0q_1\rangle-\langle q_0\rangle\langle q_1\rangle=3.35$):
 (C) exactly, the inversion of the series; (A) independent of the Floquet theory, the 355 eigenvalues with
