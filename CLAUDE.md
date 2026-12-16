@@ -94,7 +94,16 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   Gesztesy, Holden and Teschl (Toda, Rev. Mat. Iberoam. 24, 2008) and Gesztesy, Holden, Michor and Teschl
   (Ablowitz-Ladik, DCDS 26, 2010). Gesztesy and Holden's Camassa-Holm paper (2003) is local only. Their book
   (Vol. I, 2003) was not read: check it for a continuous full-measure statement before calling 7.5 new.
-- Proposition 10.2: real curves with g + 1 ovals for m = 4, 5, 7, 8 (Question 3).
+- Proposition 10.2 (rewritten 2026-12-15, later the same day): real curves with g + 1 ovals for every m, by formulas.
+  The rational curve `z = s^3`, `y = s beta(z) + s^2 gamma(z)` is `y^3 - 3 z beta gamma y = z beta^3 + z^2 gamma^3`.
+  Its double points are the roots of `f(t) = beta(t^3) - t gamma(t^3)`; prescribing 2n (m = 3n + 1) or 2n + 1
+  (m = 3n + 2) positive roots forces the other n to be real and negative (proof by Gauss and Gauss-Radau quadrature
+  for `x^(-1/3) dx / omega(-x)`), and `T - eps gamma` opens every solitary point into an oval. **Existence is known**:
+  Mikhalkin and Rullgård (arXiv:math/0010087, read in the ar5iv rendering; journal reference not confirmed, so the
+  draft cites the arXiv number) state a theorem of Harnack, Itenberg and Viro that Harnack curves, with g + 1
+  components, exist for every convex lattice Newton polygon. The original papers (Itenberg and Viro, Math.
+  Intelligencer 18 (1996); Mikhalkin, Ann. of Math. 151 (2000), Corollary A4) were not read. The draft claims the
+  formulas only, and says existence is not new. The literature was not searched for the formulas themselves.
 - Proposition 10.5: Conjecture 3 of Bernatska and Skrypnyk holds if and only if sigma has no zeros on the torus
   u[K] + R^g (the converse needs density of the plane and a transversal zero).
 
@@ -114,10 +123,13 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 - That counterexample is certified by `checks/check_conjecture3_certified.py` (ball arithmetic). Not certified: the
   identification of their homology basis from five printed digits, and the sigma-theta relation (standard theory).
 - Proposition 7.3 is tested for p = 4, m = 5 by `checks/check_anyp.py`, apart from Theorem 2 of Bernatska and Leykin.
-- Question 3 of the draft (formerly Question 5) (curves with `g + 1` ovals): answered for `m = 4, 5, 7, 8` by Proposition 10.2 and
-  `checks/check_m_curves.py` (Harnack perturbation of rational curves with `g` solitary points; exact certificate).
-  For `m = 5` the construction forces `s_* != 0`; Theorem 10.1 was restated so that it does not need `s_* = 0`.
-  Open: all `m`, and `m = 3n + 2` with `s_* = 0`. Runs for `m = 10, 11` were started on 2026-12-15.
+- Question 3 of the draft (curves with `g + 1` ovals): answered for every `m` by Proposition 10.2 (see above) and
+  `checks/check_m_curves.py`, rewritten on 2026-12-15 with no numerical search (the old hill-climbing search did not
+  finish one attempt for `m = 10` in 10 minutes; the new script certifies `m = 10` in 1 s). Exact certificates:
+  `m = 4, 5, 7, 8, 10, 11` with `eps = 1/100`, and `m = 13, 14, 16` (`eps = 1e-4, 1e-2, 1e-4`). The proof of part (ii)
+  does not estimate how small `eps` must be. The construction always gives `s_* < 0` for `m = 3n + 2`.
+  Open (now Question 3): `m = 3n + 2` with `s_* = 0`. The PDF was not rebuilt after this change (no LaTeX on
+  Windows): run `sh tools/build_pdf.sh` on the Mac and check for overfull boxes in Proposition 10.2.
 - The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
   number only.
 - The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.
@@ -126,6 +138,17 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 
 - Started 2026-12-15. Theorem 4.1 (first trace formula, sketch) and Proposition 5.1 (genus one) are tested; see
   README.
+- Second session, 2026-12-15: Lemma 2.1 (self-adjoint on W^{3,2}(R), Kato-Rellich), Lemma 2.2 (Lagrange identity
+  `(lam - conj(mu)) u conj(v) = i B(u, v)'`, with `B(u, v) = u'' conj(v) - u' conj(v') + u conj(v'') + q_1 u conj(v)`,
+  signature (1, 2)), and Proposition 5.2 (periodic coefficients: Green's function from Floquet solutions and `B`;
+  `xi = 1/2` wherever the three multipliers are distinct and of modulus one) were added with proofs and
+  `spectral/checks/check_mult3.py`. Proposition 5.1(iv) and (v) are now proved. Novelty of Proposition 5.2 was not
+  checked. Not yet checked by a script: which flows keep `q_1` real and `q_0` imaginary (odd `r` in real time, even
+  `r` in imaginary time; argument in the status note of Section 2).
+- The fractional powers in the expansion of `log(G_H / G_0)(i y)` come from the non-integrable tails of
+  `xi - xi_0`, not from `G_0`: an earlier status note said otherwise and was corrected.
+- In the scripts, pick the growing Floquet solution by `argmax(abs(multiplier))`, never by `abs(multiplier) > 1`:
+  near the real axis one multiplier is within rounding error of the unit circle.
 - Literature, 2026-12-15: Gesztesy and Holden, Rev. Math. Phys. 6 (1994) 51-95, could not be read (paywall). Its
   abstract (via OpenAlex) lists KdV, NLS, sine-Gordon, infinite Toda and the AKNS-ZS class: no third-order
   operators. The Teschl-Unterkofler survey (arXiv:1207.5183) covers only Schroedinger. McKean (1981) and Badanin

@@ -34,6 +34,11 @@ These were not found in the literature. The search covered the papers listed in 
    - Independently, Zixuan He (Zenodo, December 2026, doi:10.5281/zenodo.24962521) proved that Conjecture 3 fails on
      another curve, with three ovals, in a homology basis chosen in the construction. The draft cites this.
    - An explicit bounded example of genus 3 is computed and drawn.
+   - Curves with `g + 1` ovals are given for every `m` by formulas (Proposition 10.2): perturb the rational curve
+     `y^3 - 3 z beta gamma y = z beta^3 + z^2 gamma^3`, whose `g` double points are all solitary when `beta` and
+     `gamma` come from a Gauss quadrature formula. That such curves exist is known (Harnack, Itenberg and Viro, as
+     stated by Mikhalkin and Rullgård, arXiv:math/0010087); the formulas were not found in the literature, which
+     was not searched for them beyond that paper.
 
 **Explicit forms of known results, not new theorems:**
 
@@ -60,7 +65,7 @@ What was already known is credited in the paper's introduction ("What was known"
 | File | What it is |
 |---|---|
 | `boussinesq_curves_green_sigma.tex` | The paper (amsart). Needs the two `.png` files beside it. The source of truth. |
-| `boussinesq_curves_green_sigma.pdf` | Reading copy, 21 pages, compiled with LaTeX by `tools/build_pdf.sh`. |
+| `boussinesq_curves_green_sigma.pdf` | Reading copy, 21 pages, compiled with LaTeX by `tools/build_pdf.sh`. It predates the rewrite of Proposition 10.2 on 2026-12-15 (made on Windows, without LaTeX): rebuild it on the Mac. |
 | `genus3.py` | The real genus-3 example: moves three points on the curve and checks the equations. |
 | `figures.py` | Makes both figures (about a minute). |
 | `checks/` | One script per group of statements; see below. |
@@ -103,7 +108,7 @@ need python-flint (0.9 or later, for `acb_mat.theta`). Run the checks from insid
 | `check_reality.py` | Theorem 10.3(ii) and Conjecture 3 of Bernatska and Skrypnyk (arXiv:2507.19179), on the two curves in that paper | numerical, from the periods printed there (about 2 minutes) |
 | `check_conjecture3.py` | The counterexample to Conjecture 3 of Bernatska and Skrypnyk | numerical, all periods computed from the curve |
 | `check_conjecture3_certified.py` | The same counterexample, as a proof by computer | ball arithmetic (python-flint): Krawczyk-certified continuation, rigorous integration, certified theta function, exact winding numbers (about 3 minutes) |
-| `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for m = 4, 5, 7, 8 (Question 3) | exact: nonsingularity by resultants, oval count by Sturm sequences on the discriminant; the parameters for m >= 7 come from a numerical search (minutes) |
+| `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for every m, from the rational curve z = s^3, y = s beta(z) + s^2 gamma(z) with g solitary points. Part (i) (prescribed positive roots force the other n roots to be real and negative) for all m <= 20 and two sets of roots; part (ii) for m = 4, 5, 7, 8, 10, 11 with eps = 1/100 | exact: root counts by Sturm sequences, nonsingularity by resultants, oval count by Sturm sequences on the discriminant. No search: 16 seconds in all (m = 10 takes 1 s, m = 11 takes 5 s). Other m as arguments: m = 13, 14, 16 were certified on 2026-12-15 in 27 s, 45 s and 197 s; `--full` prints S and T |
 | `check_beta_misprint.py` | The integrating factor beta after Theorem 3.1: the beta printed in Math. Nachr. 198 (1999) after (5.15) does not make the combination for T an exact derivative; the full beta does | symbolic (Euler operator) |
 | `check_anyp.py` | Proposition 7.3 for p = 4, m = 5 (genus 6), except Theorem 2 of Bernatska and Leykin itself | exact rational arithmetic for the operators, the curve and the shape of the entry (1,4); 50 digits for the divisor and its motion |
 | `check_matveev_smirnov.py` | The application of Theorem 10.3 to the curve of Matveev and Smirnov (1987) | symbolic and numerical |
@@ -135,5 +140,15 @@ Not tested numerically:
 | `check_free_xi.py` | xi of the free operator i d^3: 5/6 for lambda > 0, 1/6 for lambda < 0 | residues against numerical integral |
 | `check_xi_m2.py` | Proposition 5.1 (genus one, q_1 = -3 wp(x + omega_3)): Green's function formula, Herglotz property, xi = 1/2 on the band, xi(-lambda) = 1 - xi(lambda), xi = 5/6 + (sqrt 3 / 6 pi) q_1 lambda^(-2/3) + ... | monodromy matrix by ODE integration (double precision, |lambda| <= 1000); sign fixed on the free operator |
 | `check_trace_xi.py` | Theorem 4.1 (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
+| `check_mult3.py` | Lemma 2.2 (Lagrange identity) and Proposition 5.2 (periodic coefficients): multipliers at conj(lambda) are 1/conj of those at lambda; the Green's function is i psi_- conj(chi_+) / B(psi_-, chi_+); where the three Floquet multipliers are distinct and of modulus one, G(x, x, lambda + i0) = i abs(psi)^2 / B(psi, psi) and xi = 1/2. Also the integral behind the remark on fractional powers in Section 4 | monodromy matrix, for a periodic potential with no curve (10 s); agreement 1e-13 off the real axis, 1e-8 on it |
 
-Part (iv) of Proposition 5.1 (the lambda^(-2/3) term) is tested, not proved.
+State on 2026-12-15 (second session):
+
+- Proposition 5.1 (genus one) is now proved in all five parts. The proof of (iv) uses Theorem 6.3 of the first paper
+  on the positive imaginary axis; the proof of (v) uses the classical spectrum of the Lamé operator (reference to add).
+- Proposition 5.2 is new in the draft and proved there: `xi = 1/2` on the spectrum of multiplicity three, for any
+  smooth periodic coefficients. Whether it is in the literature was not checked beyond the papers already listed.
+- Theorem 4.1 (first trace formula) is still a sketch.
+- The scripts choose the growing Floquet solution as the one with the largest multiplier. The earlier test
+  `abs(multiplier) < 1` failed on Windows at `lambda = 1000`, where one multiplier is within `1e-8` of the unit circle.
+- `boussinesq_spectral_theory.pdf` predates these changes: rebuild it on the Mac.

@@ -47,11 +47,47 @@ $H=iL_3$ is formally self-adjoint when $q_1$ is real and $q_0$ is purely imagina
 ``bad'' Boussinesq equation studied by Deift, Tomei and Trubowitz \cite{DTT} on the line and by Badanin and Korotyaev
 \cite{BK1} with periodic coefficients.
 
+Throughout, $q_1$ is real and $q_0=ip$ with $p$ real, so that
+\[
+Hu=iu'''+iq_1u'+\tfrac i2q_1'u-pu .
+\]
+
+\begin{lemma}\label{lem:sa}
+If $q_1$, $q_1'$ and $p$ are bounded, $H$ is self-adjoint on the Sobolev space $W^{3,2}(\R)$.
+\end{lemma}
+
+\begin{proof}
+The operator $i\partial^3$ is self-adjoint on $W^{3,2}(\R)$, by the Fourier transform. The remaining terms form a
+symmetric operator of first order, which is bounded relative to $i\partial^3$ with relative bound zero. The claim
+follows from the Kato--Rellich theorem \cite[Theorem X.12]{RS2}.
+\end{proof}
+
+\begin{lemma}[Lagrange identity]\label{lem:lagrange}
+If $Hu=\lambda u$ and $Hv=\mu v$, then
+\begin{equation}\label{eq:lagrange}
+(\lambda-\bar\mu)\,u\bar v=i\,\frac d{dx}B(u,v),\qquad B(u,v)=u''\bar v-u'\bar v'+u\bar v''+q_1u\bar v .
+\end{equation}
+On the jets $(u,u',u'')$, $B$ is the Hermitian form with the matrix
+$\left(\begin{smallmatrix}q_1&0&1\\0&-1&0\\1&0&0\end{smallmatrix}\right)$. Its determinant is $1$ and its signature
+is $(1,2)$.
+\end{lemma}
+
+\begin{proof}
+$(Hu)\bar v-u\,\overline{Hv}=i(u'''\bar v+u\bar v''')+i(q_1u\bar v)'$, and $u'''\bar v+u\bar v'''=(u''\bar v-u'\bar
+v'+u\bar v'')'$. The matrix has the eigenvalue $-1$ and the two eigenvalues of
+$\left(\begin{smallmatrix}q_1&1\\1&0\end{smallmatrix}\right)$, whose product is $-1$.
+\end{proof}
+
 \begin{status}
-To do. (a) $H$ is self-adjoint on $L^2(\R)$ for bounded smooth coefficients; on a half-line an operator of odd order
+Lemma~\ref{lem:lagrange} is tested by \texttt{spectral/checks/check\_mult3.py} through its consequences in
+Proposition~\ref{prop:per}. To do. (a) On a half-line an operator of odd order
 has unequal deficiency indices, so there is no self-adjoint half-line restriction, and the Weyl--Titchmarsh theory has
 to be set up on $\R$ directly. Check the literature on deficiency indices of third-order operators on a half-line
 before writing this. (b) Which flows of the hierarchy preserve the reality conditions $q_1\in\R$, $q_0\in i\R$?
+An argument, not yet checked by a script: $L_3^*=-L_3$ gives $(L_3^{1/3})^*=-L_3^{1/3}$, so $P_r=(L_3^{r/3})_+$
+satisfies $P_r^*=(-1)^rP_r$ and $[P_r,L_3]^*=(-1)^r[P_r,L_3]$. The flow $\partial_{t_r}L_3=[P_r,L_3]$ keeps $L_3$
+skew-adjoint if $r$ is odd; for even $r$, in particular for the Boussinesq flow $r=2$, it does so with imaginary
+time $t_r$. Combinations of flows must have the same parity, with real constants.
 \end{status}
 
 \section{The free operator}
@@ -79,10 +115,18 @@ $\xi-\xi_0$.
 \begin{status}
 To do. State the exponential representation precisely (normalization at infinity from $G\sim G_0$), following
 Gesztesy--Simon \cite{GS}. Since $\xi-\xi_0$ decays only like $\lambda^{-2/3}$ (Proposition~\ref{prop:g1}(iv)),
-it is not integrable, and the representation needs a subtraction. Expected trace formulas: compare the expansion of $\log G$ in powers of $z^{-1/3}$ with
-the companion paper's expansion; the first should express $q_1(x)$ as an integral of $\xi(\lambda,x)-\xi_0(\lambda)$
-against a power of $\lambda$. Only integer powers of $z^{-1}$ can come from the Herglotz integral, so the coefficients
-of the other powers must vanish or come from $G_0$: check this against the companion paper's Theorem 6.1.
+it is not integrable, and the representation needs a subtraction. The powers of $y^{-1/3}$ in the expansion of
+$\log(G_H/G_0)(iy)$ that are not powers of $y^{-1}$ come from the tails of $\xi-\xi_0$. An odd tail
+$a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}$ contributes
+\[
+\int_\R\frac{a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}}{\lambda-iy}\,d\lambda
+=2a\,y^{-2/3}\int_0^\infty\frac{t^{1/3}\,dt}{1+t^2}=\frac{2\pi}{\sqrt3}\,a\,y^{-2/3},
+\]
+and with $a=\frac{\sqrt3}{6\pi}q_1(x)$ from Proposition~\ref{prop:g1}(iv) this is the term $\frac13q_1y^{-2/3}$ in
+the proof of Theorem~\ref{thm:trace} below. (The integral is checked in \texttt{spectral/checks/check\_mult3.py}.)
+So a trace formula of higher order needs the expansion of $\xi$ on the real axis to the corresponding order. An
+earlier version of this plan said that only integer powers of $z^{-1}$ can come from the Herglotz integral; that
+is true only for an integrable density.
 \end{status}
 
 \begin{theorem}[first trace formula]\label{thm:trace}
@@ -165,14 +209,33 @@ In this situation, for every $x\in\R$:
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof of (i)--(iii); (iv) and (v) are tested, not proved]
+\begin{proof}
 (i) is \eqref{eq:GH}. (ii) For real $\lambda$ with $0<|\lambda|<\lambda_c$ all three $y$ are real, so the
 boundary value of the right side of (i) is purely imaginary. It is not zero: $y_+=W(x)$ would give
 $-4\lambda^2=P(W)=W'^2\ge0$. Since $G_H$ is a Herglotz function, $\operatorname{Im}G_H\ge0$, so $G_H(x,x,\lambda+i0)\in
 i(0,\infty)$ and $\xi=\frac12$. (iii) Since $q_0=0$, $L_3$ has real coefficients, so $\overline{G_{L_3}(z)}=G_{L_3}(\bar
 z)$; with $z=-i\lambda$ this gives $G_H(-\bar\lambda)=-\overline{G_H(\lambda)}$.
-(iv) The constant $\frac{\sqrt3}{6\pi}$ is the first-order term in $c$ of $\frac1\pi\arg\frac1{2\pi}\int_\R
-\frac{dk}{k^3-ck-\lambda}$, which is the case of a constant $q_1=c$; it is computed by residues.
+(iv) By \cite[Theorem 6.3]{Dpaper}, $G_H(x,x,i\tau)/G_0(i\tau)\to1$ as $\tau\to+\infty$, and
+$G_0(i\tau)=\frac i3\tau^{-2/3}$. By (i), $G_H=\frac i{3y_+}(1+O(y_+^{-1}))$, so at $\lambda=i\tau$ the root $y_+$ is
+the positive one. For large $|\lambda|$ the three roots of $P(y)=-4\lambda^2$ are distinct, and $y_+$ depends
+continuously on $\lambda$ in the closed upper half plane, because exactly one Floquet solution grows at $+\infty$
+(Proposition~\ref{prop:per}(i)). Hence $y_+=(-i\lambda)^{2/3}(1+O(\lambda^{-4/3}))$ with the principal branch, which
+is $\lambda^{2/3}e^{-i\pi/3}(1+O(\lambda^{-4/3}))$ for $\lambda\to+\infty$. Then (i) gives
+\[
+\pi\xi=\arg G_H=\frac\pi2-\arg y_+-\operatorname{Im}\frac{W}{y_+}+O(\lambda^{-4/3})
+=\frac{5\pi}6-\frac{\sqrt3}2\,W\lambda^{-2/3}+O(\lambda^{-4/3}),
+\]
+and $W=-\frac13q_1$. So the remainder in (iv) is $O(\lambda^{-4/3})$. The constant $\frac{\sqrt3}{6\pi}$ is also
+the first-order term in $c$ of $\frac1\pi\arg\frac1{2\pi}\int_\R\frac{dk}{k^3-ck-\lambda}$, the case of a constant
+$q_1=c$.
+
+(v) The Floquet solution of $L_3\psi=z\psi$ on the sheet $y$ satisfies $P_2\psi=y\psi$ with $P_2=\partial^2-2W$, that
+is, the Lam\'e equation $-\psi''+2W\psi=-y\psi$. Its multiplier has modulus one exactly when $-y$ lies in the
+spectrum of the Hill operator $-\partial^2+2\wp(x+\omega_3)$, which is $[-e_1,-e_2]\cup[-e_3,\infty)$. So the
+multiplier of the sheet $y$ has modulus one exactly when $y$ is real and $P(y)=4(y-e_1)(y-e_2)(y-e_3)\le0$. For
+real $\lambda$ every real root of $P(y)=-4\lambda^2$ has this property, and a root that is not real does not. When
+the three roots are distinct, the three sheets give three independent solutions. So the number of multipliers of
+modulus one is the number of real roots: three for $|\lambda|<\lambda_c$ and one for $|\lambda|>\lambda_c$.
 \end{proof}
 
 So $\xi$ is \emph{not} piecewise constant, unlike the $\xi$-function of a finite-gap Schr\"odinger operator. It equals
@@ -186,8 +249,76 @@ $\lambda=\pm\frac i2W'(x)$.
 the monodromy matrix agrees with (i) to $10^{-12}$ at 15 points $(\lambda,x)$, $\xi=\frac12$ on the band at 8
 points, and $(\xi-\frac56)\lambda^{2/3}/q_1(x)$ at $\lambda=1000$ is within $0.5\%$ of $\frac{\sqrt3}{6\pi}$ at four
 values of $x$, approaching it as $\lambda$ grows. The sign of the projector formula was fixed on the free operator.
-To do: prove (iv) for general $q_1,q_0$ from the expansion of the companion paper; prove (v), and decide whether
-$\xi=\frac12$ on the spectrum of multiplicity three in general; higher genus.
+(v) is tested at 8 values of $\lambda$ by the same script. The proof of (iv) uses Theorem 6.3 of \cite{Dpaper} on
+the positive imaginary axis, and the proof of (v) the classical spectrum of the Lam\'e operator, for which a
+reference has to be added. To do: prove (iv) for general $q_1,q_0$; higher genus.
+\end{status}
+
+\subsection*{Periodic coefficients}
+Let $q_1$ and $p$ be real, smooth and of period $1$. A Floquet solution of $H\psi=\lambda\psi$ satisfies
+$\psi(x+1)=\rho\,\psi(x)$; the multipliers $\rho$ are the eigenvalues of the monodromy matrix $M(\lambda)$. Badanin
+and Korotyaev \cite{BK3} show that the spectrum of $H$ is $\R$, with multiplicity one or three. Let
+$\mathfrak S_3\subset\R$ be the open set of all $\lambda$ at which the three multipliers are distinct and of modulus
+one. Proposition~\ref{prop:g1}(ii) is a case of part (iii) of the following statement.
+
+\begin{proposition}\label{prop:per}
+\begin{enumerate}
+\item[(i)] If $\rho$ is a multiplier at $\lambda$, then $1/\bar\rho$ is a multiplier at $\bar\lambda$. For
+$\operatorname{Im}\lambda>0$ no multiplier has modulus one, and exactly one lies outside the unit circle.
+\item[(ii)] For $\operatorname{Im}\lambda>0$ let $\psi_-$ be the Floquet solution at $\lambda$ whose multiplier lies
+outside the unit circle, and $\chi_+$ the Floquet solution at $\bar\lambda$ whose multiplier lies inside. Then
+\[
+G_H(x,x',\lambda)=\frac{i\,\psi_-(x)\,\overline{\chi_+(x')}}{B(\psi_-,\chi_+)},\qquad x\le x' .
+\]
+\item[(iii)] Let $\lambda\in\mathfrak S_3$. Exactly one Floquet solution $\psi$ at $\lambda$ has $B(\psi,\psi)>0$.
+It has no zeros, and for every $x$
+\[
+G_H(x,x,\lambda+i0)=\frac{i\,|\psi(x)|^2}{B(\psi,\psi)},\qquad \xi(\lambda,x)=\tfrac12 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By \eqref{eq:lagrange}, $B(u,v)$ is constant if $Hu=\lambda u$ and $Hv=\bar\lambda v$. With the matrix
+$\mathbf B$ of $B$ at one point this is $M(\bar\lambda)^*\,\mathbf B\,M(\lambda)=\mathbf B$, so $M(\bar\lambda)^*$ is
+similar to $M(\lambda)^{-1}$. If $u$ is a Floquet solution with $|\rho|=1$, then $B(u,u)$ has period $1$, and
+integrating \eqref{eq:lagrange} with $v=u$ over a period gives $(\lambda-\bar\lambda)\int_0^1|u|^2dx=0$, so $\lambda$
+is real. Hence the number of multipliers outside the unit circle is constant for $\operatorname{Im}\lambda>0$, and
+it does not change when $q_1$, $p$ are replaced by $sq_1$, $sp$ with $0\le s\le1$. For $s=0$ the multipliers are
+$e^{ik}$ with $k^3=\lambda$, and exactly one $k$ has negative imaginary part.
+
+(ii) Let $g=G_H(\cdot,x',\lambda)$ and $v=\chi_+$. Then $(H-\lambda)g=\delta_{x'}$, and \eqref{eq:lagrange} gives
+$i\,B(g,v)'=\overline{v(x')}\,\delta_{x'}$. For $x>x'$ both $g$ and $v$ decay, so $B(g,v)=0$ there, and
+$B(g,v)=i\,\overline{v(x')}$ for $x<x'$. For $x<x'$ the function $g$ decays at $-\infty$, so by (i) it is a multiple
+$c\,\psi_-$ of $\psi_-$, and $c\,B(\psi_-,\chi_+)=i\,\overline{\chi_+(x')}$.
+
+(iii) The Floquet solutions $\psi_1,\psi_2,\psi_3$ at $\lambda$ satisfy $B(\psi_j,\psi_k)(x+1)=\rho_j\bar\rho_k
+B(\psi_j,\psi_k)(x)$, and $\rho_j\bar\rho_k=\rho_j/\rho_k\ne1$ for $j\ne k$. So they are orthogonal for $B$, and
+by the signature of $B$ exactly one of the numbers $B(\psi_j,\psi_j)$ is positive and two are negative. As
+$\lambda'\to\lambda$ from the upper half plane, the multiplier of $\psi_-(\cdot,\lambda')$ tends to some $\rho_j$, and
+by (i) that of $\chi_+(\cdot,\bar\lambda')$ tends to $1/\bar\rho_j=\rho_j$. The multipliers are simple, so both
+solutions tend to multiples of $\psi_j$, and (ii) gives $G_H(x,x,\lambda+i0)=i|\psi_j(x)|^2/B(\psi_j,\psi_j)$. This is
+analytic in $\lambda\in\mathfrak S_3$ and purely imaginary, and $\operatorname{Im}G_H\ge0$, so
+$B(\psi_j,\psi_j)>0$. If $\psi_j(x)$ vanished at some $\lambda_0\in\mathfrak S_3$, then $h=-iG_H(x,x,\cdot+i0)\ge0$
+would have a zero of even order there. But $-1/G_H$ is a Herglotz function with boundary values $i/h$, and the
+density $1/(\pi h)$ of its measure must be locally integrable. So $\psi_j(x)\ne0$, and
+$\xi=\frac1\pi\arg G_H=\frac12$.
+\end{proof}
+
+For a constant $q_1=c>0$ and $p=0$ the set $\mathfrak S_3$ is the interval $|\lambda|<2(c/3)^{3/2}$, on which
+$k^3-ck=\lambda$ has three real roots. On $\mathfrak S_3$ the spectral measure of $G_H(x,x,\cdot)$ has the density
+$|\psi(x)|^2/(\pi B(\psi,\psi))$.
+
+\begin{status}
+Proved above, for periodic coefficients. Tested by \texttt{spectral/checks/check\_mult3.py} for
+$q_1=12+2\cos2\pi x+\sin4\pi x$, $p=\frac32\sin2\pi x+\frac12\cos4\pi x+\frac3{10}$, which has no curve: (i) and
+(ii) at 15 points $(\lambda,x)$ with $\operatorname{Im}\lambda>0$, to $10^{-13}$; (iii) at 29 real $\lambda$ with
+three multipliers of modulus one and three values of $x$, with $|\xi-\frac12|<10^{-8}$ and the formula for $G_H$
+to $3\cdot10^{-8}$; at the 5 values of $\lambda$ tried with one multiplier of modulus one, $\xi$ differs from
+$\frac12$ by more than $0.4$. Novelty not checked beyond the papers listed after Theorem~\ref{thm:trace}: Badanin
+and Korotyaev \cite{BK1,BK3} do not use the Green's function. To do: the same for the spectrum of multiplicity
+one, where $G_H(x,x,\lambda+i0)$ is given by (ii) with the two Floquet solutions that are not bounded; almost
+periodic and general bounded coefficients, with Weyl solutions in place of Floquet solutions.
 \end{status}
 
 \section{Uniqueness theorems}
@@ -221,6 +352,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
 \bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
 \bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
+\bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.

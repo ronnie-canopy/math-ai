@@ -1,242 +1,229 @@
-"""Question 5 of the draft: real curves y^3 + S(z) y = T(z) with the maximal number g + 1 of ovals, for every m.
+"""Question 3 of the draft: real curves y^3 + S(z) y = T(z) with the maximal number g + 1 of ovals.
 
-Construction (Harnack's method of small perturbation of solitary points).
-  1. The rational curve z = p(s) = s^3 + a s, y = q(s) = s^m + b_{m-1} s^{m-1} + ... + b_1 s has the weights of the
-     family and has delta = g double points. A pair of complex conjugate parameters s = u +- iv with p(s), q(s) real
-     gives a solitary real point (an isolated real node). Im p = 0 means v^2 = 3u^2 + a, and then Im q / v = 0 is a
-     polynomial equation R(u) = 0 of degree m - 1 = g in u, affine in the b_k, with leading coefficient
-     2^m sin(pi m / 3) / sqrt(3) != 0. We need g real roots with 3u^2 + a > 0; then all g double points are
-     solitary. R is not arbitrary: with P(u) = Re p = -8u^3 - 2au it has the form A(P(u)) + u B(P(u)), which imposes
-     about g/3 linear conditions. For m = 4, 5 the roots u = 1, ..., g or roots centred at 0 can be prescribed exactly.
-     Otherwise a and the b_k come from a numerical search (hill climbing), rounded to rationals.
-  2. Implicitize (resultant), remove the y^2 term by a shift of y and the z^{m-1} term of T by a shift of z. Then
-     F_0 = y^3 + S(z) y - T(z), with rational coefficients.
-  3. Near a solitary point F_0 has a strict local extremum (definite Hessian, checked to 60 digits). Add eps G(z)
-     to T, with deg G <= m - 2 and the sign of G at each solitary point chosen so that the point opens into a small oval.
+Construction (Harnack's method of small perturbation of solitary points), with no numerical search.
+  1. The rational curve z = s^3, y = s beta(z) + s^2 gamma(z) is
+         F_0 = y^3 - 3 z beta gamma y - (z beta^3 + z^2 gamma^3) = 0,
+     so S_0 = -3 z beta gamma and T_0 = z beta^3 + z^2 gamma^3. It belongs to the family of weight (3, m) if
+         m = 3n + 1: beta monic of degree n, deg gamma <= n - 1;
+         m = 3n + 2: gamma monic of degree n, deg beta <= n.
+     Its discriminant is -4 S_0^3 - 27 T_0^2 = -27 z^2 (beta^3 - z gamma^3)^2. Two parameters s_1 != s_2 give the
+     same point exactly when s_2 = w s_1 with w a cube root of unity and beta(z) = t gamma(z), t^3 = z, that is when
+         f(t) = beta(t^3) - t gamma(t^3) = 0.
+     A real root t != 0 of f gives the pair s = w t, w^2 t of complex conjugate parameters, so the real point
+     (t^3, -t^2 gamma(t^3)) is a solitary double point. The polynomial f has degree g = m - 1 and no monomials
+     t^(3j+2). If all its roots are real, distinct and nonzero, all g double points are solitary.
+  2. f is determined by 2n (m = 3n + 1) or 2n + 1 (m = 3n + 2) of its roots, by linear equations. Lemma: if the
+     prescribed roots t_k are positive and distinct, the remaining n roots are real, negative and simple.
+     Proof for m = 3n + 1, with z_k = t_k^3 and omega(z) = prod (z - z_k), which is positive on z < 0: the measure
+     dnu = (sqrt(3)/(2 pi)) x^(-1/3) dx / omega(-x) on x > 0 has finite moments up to order 2n - 1. Let xi_i and
+     Lambda_i > 0 be the nodes and weights of its n-point Gauss quadrature. Applying the quadrature to the
+     polynomial (omega(zeta) - omega(-x))/(zeta + x) of degree 2n - 1 in x shows that
+         R(zeta) = sum_i Lambda_i omega(-xi_i) / (zeta + xi_i)
+     equals zeta^(-1/3) at the z_k. So beta = prod (z + xi_i) and gamma = beta R: gamma / beta has n poles on the
+     negative axis, with positive residues. On z < 0 the equation f = 0 is gamma/beta = z^(-1/3) (real cube root),
+     and the left side runs from +infinity to -infinity between two poles, and from 0- to -infinity to the left of
+     all poles, where z^(-1/3) is larger. That gives n negative roots. For m = 3n + 2 the same argument with
+     x^(-2/3) / |omega(-x)| and the Gauss-Radau quadrature with a node at 0 gives beta / (z gamma) with positive
+     residues at 0 and at n negative poles. The lemma and the residues are tested below for two sets of roots.
+     In the constructions the prescribed roots are 1, 2, 3, ....
+  3. At the solitary point F_0 has a strict local extremum, a minimum if y = -t^2 gamma(t^3) > 0 and a maximum if
+     y < 0. So F_0 + eps gamma(z), that is T = T_0 - eps gamma, turns every solitary point into a small oval for
+     small eps > 0: no interpolation is needed for the perturbation. Then z is shifted to remove z^(m-1) from T.
   4. Exact checks on the final curve (these alone are the certificate; steps 1 to 3 only find it): it is
-     nonsingular (resultants), and its real points form exactly g + 1 components. The count: over each interval where the discriminant D = -4 S^3 - 27 T^2 is positive there are three
-     real sheets, and an oval lies over such an interval exactly when the same pair of sheets (lower or upper) merges
-     at both ends. At a simple real root of D the double root of the cubic is 3T/(2S) and the simple one -3T/S, so the
-     lower pair merges if and only if T S < 0 there. Real roots of D are isolated exactly (sympy, Sturm sequences).
+     nonsingular (resultants), and its real points form exactly g + 1 components. The count: over each interval
+     where the discriminant D = -4 S^3 - 27 T^2 is positive there are three real sheets, and an oval lies over
+     such an interval exactly when the same pair of sheets (lower or upper) merges at both ends. At a simple real
+     root of D the double root of the cubic is 3T/(2S) and the simple one -3T/S, so the lower pair merges if and
+     only if T S < 0 there. Real roots of D are isolated exactly (sympy, Sturm sequences).
 
-For m = 3n + 2 the coefficient s_* of z^{2n+1} in S has weight one, so it is a multiple of b_{m-1}, the only
-parameter of weight one. For m = 5, s_* = -3 b_4 = 6 (u_1 + ... + u_4), and s_* = 0 would force a < 0 and
-3u_i^2 + a < 0 for some i: this construction cannot give s_* = 0 when m = 5. Theorem 10.1 does not need s_* = 0.
+For m = 3n + 2 the coefficient s_* of z^(2n+1) in S is -3 times the coefficient of z^n in beta. If it is zero,
+f has no monomials t^(3n) and t^(3n-1), and a polynomial with two consecutive zero coefficients and nonzero roots
+does not have only real roots. So this construction cannot give s_* = 0. Theorem 10.1 does not need s_* = 0.
+
+Usage: python check_m_curves.py [m ...]    (default 4 5 7 8 10 11)
+Run time on a laptop: under a second for m <= 8, 1 s for m = 10, 5 s for m = 11.
 """
 
+import itertools
 import sys
-from fractions import Fraction
+import time
+from collections.abc import Sequence
 
 import mpmath as mp
-import numpy as np
 import sympy as sp
+from mpmath.libmp import NoConvergence
 
-mp.mp.dps = 60
-
-s, u, v2, z, y = sp.symbols("s u v2 z y")
-
-
-def solitary_polynomial(m: int, a: sp.Expr, bs: list[sp.Expr]) -> sp.Poly:
-    """Im q(u + iv) / v with v^2 = 3u^2 + a, for q = s^m + sum b_k s^k: its real roots u with 3u^2 + a > 0 give the
-    solitary points of the rational curve z = s^3 + a s, y = q(s)."""
-    q = s**m + sum(b * s**k for k, b in enumerate(bs, start=1))
-    vv = sp.Symbol("vv", positive=True)
-    expanded = sp.expand(q.subs(s, u + sp.I * vv))
-    im_part = sp.expand((expanded - expanded.subs(sp.I, -sp.I)) / (2 * sp.I))  # u, a, b_k are real
-    reduced = sp.expand(sp.expand(sp.cancel(im_part / vv)).subs(vv, sp.sqrt(v2)))
-    return sp.Poly(sp.expand(reduced.subs(v2, 3 * u**2 + a)), u)
+t, z, y = sp.symbols("t z y")
 
 
-def parameters_with_rational_roots(m: int) -> tuple[sp.Rational, list[sp.Rational]] | None:
-    """a and b_k such that the solitary points have u = 1, ..., g, or u centred at 0; None if neither works."""
+def prescribed_count(m: int) -> int:
+    """How many roots of f determine it: 2n for m = 3n + 1, 2n + 1 for m = 3n + 2."""
+    n, r = divmod(m, 3)
+    assert r in (1, 2), "m must not be divisible by 3"
+    return 2 * n + r - 1
+
+
+def node_polynomial(m: int, roots: Sequence[sp.Rational]) -> tuple[sp.Poly, sp.Poly, sp.Poly]:
+    """beta, gamma (in z) and f(t) = +-(beta(t^3) - t gamma(t^3)), monic, vanishing at the given roots."""
+    n, r = divmod(m, 3)
+    assert len(roots) == prescribed_count(m=m)
+    n_beta = n if r == 1 else n + 1  # number of unknown coefficients of beta
+    b_syms = list(sp.symbols(f"b0:{n_beta}"))
+    c_syms = list(sp.symbols(f"c0:{n}"))
+    beta = sum(b * z**j for j, b in enumerate(b_syms)) + (z**n if r == 1 else 0)
+    gamma = sum(c * z**j for j, c in enumerate(c_syms)) + (z**n if r == 2 else 0)
+    f = beta.subs(z, t**3) - t * gamma.subs(z, t**3)
+    (sol,) = sp.linsolve([f.subs(t, k) for k in roots], b_syms + c_syms)
+    values = dict(zip(b_syms + c_syms, sol, strict=True))
+    beta_poly = sp.Poly(beta.subs(values), z, domain="QQ")
+    gamma_poly = sp.Poly(gamma.subs(values), z, domain="QQ")
+    f_poly = sp.Poly(sp.expand(f.subs(values)), t, domain="QQ")
+    return beta_poly, gamma_poly, f_poly.monic()
+
+
+def check_lemma(m: int, roots: Sequence[sp.Rational]) -> None:
+    """The lemma of step 2 for one m and one set of positive roots: exact root counts, residues to 40 digits."""
+    n, r = divmod(m, 3)
     g = m - 1
-    a = sp.Symbol("a")
-    bs = list(sp.symbols(f"b1:{m}"))
-    target_poly = solitary_polynomial(m, a, bs)
-    assert target_poly.degree() == g
-    lead = target_poly.LC()
-    for roots in ([sp.Integer(k) for k in range(1, g + 1)], [sp.Rational(2 * k - g - 1, 2) for k in range(1, g + 1)]):
-        want = sp.Poly(lead * sp.prod([u - r for r in roots]), u)
-        eqs = [sp.expand(target_poly.coeff_monomial(u**k) - want.coeff_monomial(u**k)) for k in range(g)]
-        a_eqs = [e for e in eqs if not e.free_symbols & set(bs) and e != 0]
-        if any(not e.free_symbols for e in a_eqs):
-            continue  # a nonzero constant: these roots are impossible
-        a_choices = [d[a] for d in sp.solve(a_eqs, a, dict=True)] if a_eqs else [sp.Integer(10 * g * g)]
-        a_choices = [c for c in a_choices if c.is_real and c.is_rational]
-        if not a_choices:
-            continue
-        a_now = max(a_choices)
-        lin = [sp.expand(e.subs(a, a_now)) for e in eqs if e.free_symbols & set(bs)]
-        sol_set = sp.linsolve(lin, bs)
-        if sol_set == sp.EmptySet:
-            continue
-        (row,) = list(sol_set)
-        pick = dict.fromkeys(bs, 0)
-        b_vals = [sp.Rational(sp.sympify(val).subs(pick)) for val in row]
-        if all(3 * r**2 + a_now > 0 for r in roots):
-            return sp.Rational(a_now), b_vals
-    return None
+    beta, gamma, f = node_polynomial(m=m, roots=roots)
+    assert f.degree() == g and sp.gcd(f, f.diff(t)).degree() == 0, "f has a multiple root"
+    assert f.eval(0) != 0 and f.count_roots() == g, "f does not have g nonzero real roots"
+    assert f.count_roots(-sp.oo, 0) == n, "f does not have n negative roots"
+    assert sp.gcd(beta, gamma).degree() == 0, "beta and gamma have a common root"
+    assert all(c > 0 for c in beta.all_coeffs() + gamma.all_coeffs()), "beta, gamma have positive coefficients"
+    # m = 3n + 1: gamma / beta; m = 3n + 2: beta / (z gamma). n (or n + 1) poles <= 0, positive residues.
+    num, den = (gamma, beta) if r == 1 else (beta, sp.Poly(z, z, domain="QQ") * gamma)
+    assert den.count_roots(-sp.oo, 0) == den.degree() and sp.gcd(den, den.diff(z)).degree() == 0
+    with mp.workdps(40):
+        for pole in sp.Poly(den, z).nroots(n=40):
+            residue = mp.mpf(num.eval(pole) / den.diff(z).eval(pole))
+            assert residue > 0, "a residue is not positive"
 
 
-def search_parameters(m: int, seed: int) -> tuple[sp.Rational, list[sp.Rational]] | None:
-    """Numerical search (hill climbing) for a, b_k such that the solitary polynomial has g real roots with
-    3u^2 + a > 0, keeping a margin (root separation, distance from 3u^2 + a = 0). Uses the recursion
-    s^k = X_k + i v Y_k: X_{k+1} = u X_k - (3u^2 + a) Y_k, Y_{k+1} = X_k + u Y_k, and R = Y_m + sum b_k Y_k.
-    The result is rounded to rationals; it is only a starting point, the final curve is certified exactly."""
-    g = m - 1
-    rng = np.random.default_rng(seed)
-    pp = np.polynomial.polynomial
-
-    def score(x: np.ndarray) -> float:
-        a, b = x[0], x[1:]
-        big_x, big_y = np.array([1.0]), np.array([0.0])
-        r_poly = np.zeros(1)
-        for k in range(1, m + 1):
-            big_x, big_y = pp.polysub(pp.polymul([0, 1], big_x), pp.polymul([a, 0, 3], big_y)), pp.polyadd(
-                big_x, pp.polymul([0, 1], big_y))
-            r_poly = pp.polyadd(r_poly, (b[k - 1] if k < m else 1.0) * big_y)
-        r = pp.polyroots(r_poly)
-        scale = 1 + np.abs(r).max()
-        real = np.sort(r[np.abs(r.imag) < 1e-7 * scale].real)
-        good = real[3 * real**2 + a > 0]
-        if len(good) < g:
-            return len(good) - float(np.sum(np.abs(r.imag))) / scale / g
-        sep = float(np.min(np.diff(good))) / scale if g > 1 else 1.0
-        return g + min(sep, float(np.min(3 * good**2 + a)) / scale**2)
-
-    for _ in range(3000):
-        x = np.concatenate([[rng.uniform(-2, 2)], rng.normal(size=m - 1) * rng.uniform(0.1, 3) ** np.arange(m - 1, 0, -1)])
-        sc, step = score(x), 0.3
-        for _ in range(4000):
-            trial = x + step * rng.normal(size=x.size) * (np.abs(x) + 1e-3)
-            t = score(trial)
-            if t >= sc:
-                x, sc = trial, t
-            else:
-                step = max(step * 0.998, 1e-4)
-        if sc > g + 1e-3:
-            return sp.Rational(Fraction(x[0]).limit_denominator(10**8)), [
-                sp.Rational(Fraction(v).limit_denominator(10**8)) for v in x[1:]]
-    return None
+def rational_curve(m: int) -> tuple[sp.Poly, sp.Poly, sp.Poly, sp.Poly]:
+    """S_0, T_0, beta and gamma for the rational curve of weight (3, m) with g solitary double points."""
+    roots = [sp.Integer(k) for k in range(1, prescribed_count(m=m) + 1)]
+    check_lemma(m=m, roots=roots)
+    beta, gamma, _ = node_polynomial(m=m, roots=roots)
+    zp = sp.Poly(z, z, domain="QQ")
+    s0 = -3 * zp * beta * gamma
+    t0 = zp * beta**3 + zp**2 * gamma**3
+    # the implicit equation, checked on the parametrization
+    s_par = sp.Symbol("s")
+    y_par = s_par * beta.as_expr().subs(z, s_par**3) + s_par**2 * gamma.as_expr().subs(z, s_par**3)
+    assert sp.expand(y_par**3 + s0.as_expr().subs(z, s_par**3) * y_par - t0.as_expr().subs(z, s_par**3)) == 0
+    assert (-4 * s0**3 - 27 * t0**2 + 27 * zp**2 * (beta**3 - zp * gamma**3) ** 2).is_zero
+    return s0, t0, beta, gamma
 
 
-def rational_curve(m: int) -> tuple[sp.Expr, list[tuple[mp.mpf, mp.mpf]], sp.Expr, sp.Expr]:
-    g = m - 1
-    found = parameters_with_rational_roots(m)
-    seed = 0
-    while True:
-        if found is None:
-            found = search_parameters(m, seed)
-            seed += 1
-            if found is None:
-                continue
-        a_val, b_vals = found
-        rpoly = solitary_polynomial(m, a_val, b_vals)
-        roots = [r for r in mp.polyroots([mp.mpf(c.p) / c.q for c in map(sp.Rational, rpoly.all_coeffs())],
-                                         maxsteps=500, extraprec=500)
-                 if abs(mp.im(r)) < mp.mpf(10) ** -40]
-        roots = [mp.re(r) for r in roots if 3 * mp.re(r) ** 2 + a_val > 0]
-        if len(roots) == g:
-            break
-        found = None  # rounding lost a solitary point: search again
-    p_val = s**3 + a_val * s
-    q_val = s**m + sum(b * s**k for k, b in enumerate(b_vals, start=1))
-    # implicit equation and normalization
-    f = sp.Poly(sp.resultant(p_val - z, q_val - y, s), y, z)
-    f_expr = sp.expand(f.as_expr() / sp.Poly(f.as_expr(), y).LC())
-    y_shift = sp.Poly(f_expr, y).coeff_monomial(y**2) / 3  # a polynomial in z of weight m: alpha z + beta
-    f_expr = sp.expand(f_expr.subs(y, y - y_shift))
-    t_poly = sp.Poly(-sp.Poly(f_expr, y).coeff_monomial(1), z)
-    z_shift = t_poly.coeff_monomial(z ** (m - 1)) / m
-    f_expr = sp.expand(f_expr.subs(z, z - z_shift))
-    # the solitary points, in the new coordinates
-    p_num, q_num = sp.lambdify(s, p_val, "mpmath"), sp.lambdify(s, q_val, "mpmath")
-    y_shift_num = sp.lambdify(z, y_shift, "mpmath")
-    points = []
-    for r in roots:
-        sc = mp.mpc(r, mp.sqrt(3 * r**2 + a_val))
-        pr, qr = p_num(sc), q_num(sc)
-        assert abs(mp.im(pr)) + abs(mp.im(qr)) < mp.mpf(10) ** -30 * (1 + abs(pr) + abs(qr))
-        points.append((mp.re(pr) + z_shift, mp.re(qr) + y_shift_num(mp.re(pr))))
-    return f_expr, points, p_val, q_val
+def perturbed(m: int, s0: sp.Poly, t0: sp.Poly, gamma: sp.Poly, eps: sp.Rational) -> tuple[sp.Poly, sp.Poly]:
+    """S and T of the curve F_0 + eps gamma = 0, after the shift of z that removes z^(m-1) from T."""
+    t_new = t0 - eps * gamma
+    shift = t_new.coeff_monomial(z ** (m - 1)) / m
+    return (sp.Poly(s0.as_expr().subs(z, z - shift), z, domain="QQ"),
+            sp.Poly(t_new.as_expr().subs(z, z - shift), z, domain="QQ"))
 
 
-def coefficients(f_expr: sp.Expr) -> tuple[sp.Poly, sp.Poly]:
-    fy = sp.Poly(f_expr, y)
-    assert fy.coeff_monomial(y**2) == 0 and fy.LC() == 1
-    return sp.Poly(fy.coeff_monomial(y), z), sp.Poly(-fy.coeff_monomial(1), z)
+def discriminant(s_poly: sp.Poly, t_poly: sp.Poly) -> sp.Poly:
+    return -4 * s_poly**3 - 27 * t_poly**2
 
 
-def nonsingular(f_expr: sp.Expr) -> bool:
+def ovals_numerical(s_poly: sp.Poly, t_poly: sp.Poly, digits: int) -> int:
+    """The oval count in floating point, used only to choose eps. Returns -1 if D seems to have a multiple root."""
+    with mp.workdps(digits):
+        def to_mp(p: sp.Poly) -> list[mp.mpf]:
+            return [mp.mpf(c.p) / c.q for c in map(sp.Rational, p.all_coeffs())]
+
+        s_c, t_c, d_c = to_mp(s_poly), to_mp(t_poly), to_mp(discriminant(s_poly=s_poly, t_poly=t_poly))
+        try:
+            roots = mp.polyroots(d_c, maxsteps=400, extraprec=4 * digits)
+        except NoConvergence:
+            return -1
+        tol = mp.mpf(10) ** (-digits // 3)
+        real = sorted(mp.re(r) for r in roots if abs(mp.im(r)) < tol * (1 + abs(r)))
+        if len(real) % 2 or any(b - a < tol * (1 + abs(a)) for a, b in itertools.pairwise(real)):
+            return -1
+        signs = [mp.sign(mp.polyval(s_c, r) * mp.polyval(t_c, r)) for r in real]
+        return sum(signs[i] == signs[i + 1] for i in range(0, len(real), 2))
+
+
+def nonsingular(s_poly: sp.Poly, t_poly: sp.Poly) -> bool:
+    """F, F_z, F_y have no common zero (exact)."""
+    f_expr = y**3 + s_poly.as_expr() * y - t_poly.as_expr()
     fz, fy = sp.diff(f_expr, z), sp.diff(f_expr, y)
     r1 = sp.Poly(sp.resultant(f_expr, fy, y), z)
     r2 = sp.Poly(sp.resultant(fy, fz, y), z)
     return sp.gcd(r1, r2).degree() == 0
 
 
-def count_ovals(f_expr: sp.Expr) -> int:
-    """Number of compact real components (ovals) of F = 0 in the affine plane, exactly."""
-    s_poly, t_poly = coefficients(f_expr)
-    disc = sp.Poly(-4 * s_poly.as_expr() ** 3 - 27 * t_poly.as_expr() ** 2, z)
+def count_ovals(s_poly: sp.Poly, t_poly: sp.Poly) -> int:
+    """Number of compact real components (ovals) of y^3 + S y = T in the affine plane, exactly."""
+    disc = discriminant(s_poly=s_poly, t_poly=t_poly)
     assert sp.gcd(disc, disc.diff(z)).degree() == 0, "discriminant has a multiple root"
     intervals = [iv for iv, _ in disc.intervals()]  # exact isolating intervals of the real roots, increasing
-    ts = sp.Poly(t_poly.as_expr() * s_poly.as_expr(), z)
+    ts = t_poly * s_poly
 
     def sign_at(lo: sp.Rational, hi: sp.Rational) -> int:
         # The sign of T S at the root of D in [lo, hi]: refine until T S has no root in [lo, hi].
-        while ts.count_roots(lo, hi) > 0:
+        while lo != hi and ts.count_roots(lo, hi) > 0:
             lo, hi = disc.refine_root(lo, hi, eps=(hi - lo) / 16)
-        return 1 if ts.eval((lo + hi) / 2) > 0 else -1
+        value = ts.eval((lo + hi) / 2)
+        assert value != 0
+        return 1 if value > 0 else -1
 
-    signs = [sign_at(sp.Rational(lo), sp.Rational(hi)) for lo, hi in intervals]
-    roots = intervals
-    lead = disc.LC()
-    ovals = 0
-    # D < 0 near -infinity (leading term -27 z^{2m}); positive intervals are (r_0, r_1), (r_2, r_3), ...
-    assert lead < 0 and disc.degree() % 2 == 0
-    for i in range(0, len(roots), 2):
-        ovals += signs[i] == signs[i + 1]
-    return ovals
+    signs = [sign_at(lo=sp.Rational(lo), hi=sp.Rational(hi)) for lo, hi in intervals]
+    # D < 0 near -infinity and +infinity (leading term -27 z^(2m)): the positive intervals are (r_0, r_1), (r_2, r_3), ...
+    assert disc.LC() < 0 and disc.degree() % 2 == 0 and len(signs) % 2 == 0
+    return sum(signs[i] == signs[i + 1] for i in range(0, len(signs), 2))
+
+
+def certify(m: int, s_poly: sp.Poly, t_poly: sp.Poly) -> bool:
+    """Exact certificate: the curve is in the family, nonsingular, and has g ovals besides the branch through P_infinity."""
+    in_family = (t_poly.degree() == m and t_poly.LC() == 1 and t_poly.coeff_monomial(z ** (m - 1)) == 0
+                 and 3 * s_poly.degree() <= 2 * m)
+    return in_family and nonsingular(s_poly=s_poly, t_poly=t_poly) and count_ovals(s_poly=s_poly, t_poly=t_poly) == m - 1
 
 
 def build(m: int) -> None:
     g = m - 1
-    f0, points, p_val, q_val = rational_curve(m)
-    s0, _ = coefficients(f0)
-    print(f"\nm = {m}, genus {g}: z = {p_val}, y = {q_val}")
-    star = s0.coeff_monomial(z ** ((2 * m - 1) // 3)) if m % 3 == 2 else None
-    if star is not None:
-        print(f"  s_* (coefficient of z^{(2 * m - 1) // 3} in S) = {star}")
-    hess = sp.lambdify((z, y), sp.hessian(f0, (z, y)), "mpmath")
-    grad = sp.lambdify((z, y), [f0, sp.diff(f0, z), sp.diff(f0, y)], "mpmath")
-    hess_sign = []
-    for zp, yp in points:
-        scale = 1 + abs(zp) ** m
-        assert all(abs(e) < mp.mpf(10) ** -25 * scale**3 for e in grad(zp, yp)), "not a singular point"
-        h = hess(zp, yp)
-        assert h[0, 0] * h[1, 1] - h[0, 1] ** 2 > 0, "the node is not solitary"
-        hess_sign.append(1 if h[0, 0] > 0 else -1)
-    # G(z) of degree <= g - 1 = m - 2 with G = hess_sign_i near z_i; T -> T + eps G, so F -> F - eps G
-    zs = [sp.Rational(str(mp.nstr(zp, 30))) for zp, _ in points]
-    g_poly = sp.interpolate(list(zip(zs, hess_sign, strict=True)), z)
-    for k in range(4, 40, 2):
+    start = time.time()
+    s0, t0, beta, gamma = rational_curve(m=m)
+    print(f"\nm = {m}, genus {g}: rational curve with {g} solitary points ({time.time() - start:.1f} s)", flush=True)
+    print(f"  beta = {beta.as_expr()}")
+    print(f"  gamma = {gamma.as_expr()}")
+    if m % 3 == 2:
+        print(f"  s_* (coefficient of z^{(2 * m - 1) // 3} in S) = {s0.coeff_monomial(z ** ((2 * m - 1) // 3))}")
+    for k in range(2, 200, 2):
         eps = sp.Rational(1, 10**k)
-        f = sp.expand(f0 - eps * g_poly)
-        if not nonsingular(f):
+        s_poly, t_poly = perturbed(m=m, s0=s0, t0=t0, gamma=gamma, eps=eps)
+        if ovals_numerical(s_poly=s_poly, t_poly=t_poly, digits=60 + 6 * k) != g:
             continue
-        n = count_ovals(f)
-        print(f"  eps = 1e-{k}: nonsingular, {n} ovals and the branch through P_infinity")
-        if n == g:
-            s_poly, t_poly = coefficients(f)
-            print(f"  S = {s_poly.as_expr()}")
-            print(f"  T = {t_poly.as_expr()}")
+        start = time.time()
+        ok = certify(m=m, s_poly=s_poly, t_poly=t_poly)
+        print(f"  eps = 1e-{k}: exact certificate {'PASS' if ok else 'fail'}: nonsingular, {g} ovals and the branch "
+              f"through P_infinity ({time.time() - start:.1f} s)", flush=True)
+        if ok:
+            if "--full" in sys.argv:
+                print(f"  S = {s_poly.as_expr()}")
+                print(f"  T = {t_poly.as_expr()}")
             return
     raise AssertionError(f"no maximal curve found for m = {m}")
 
 
-if __name__ == "__main__":
-    ms = [int(a) for a in sys.argv[1:]] or [4, 5, 7, 8]
-    for m in ms:
-        build(m)
+def lemma_tests(m_max: int) -> None:
+    """The lemma of step 2 for all m <= m_max and two sets of prescribed positive roots."""
+    count = 0
+    for m in (k for k in range(4, m_max + 1) if k % 3):
+        k = prescribed_count(m=m)
+        for roots in ([sp.Integer(j) for j in range(1, k + 1)], [sp.Rational(j * j + 1, j + 2) for j in range(1, k + 1)]):
+            check_lemma(m=m, roots=roots)
+            count += 1
+    print(f"Lemma (prescribed positive roots force n more real negative roots, positive residues): "
+          f"{count} cases, m <= {m_max}: PASS", flush=True)
 
-# Run time: seconds for m = 4, 5; minutes for larger m, mostly the search. Usage: python check_m_curves.py [m ...]
+
+if __name__ == "__main__":
+    lemma_tests(m_max=20)
+    for m_arg in [int(a) for a in sys.argv[1:] if a != "--full"] or [4, 5, 7, 8, 10, 11]:
+        build(m=m_arg)
+    print("\nAll curves certified. With --full the shifted S and T are printed.")

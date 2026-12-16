@@ -49,7 +49,10 @@ def g_h(lam, x0):
     mon = s.y[:, -1].reshape(3, 3)
     ev, er = np.linalg.eig(mon)
     inv = np.linalg.inv(er)
-    q = sum(np.outer(er[:, j], inv[j, :]) for j in range(3) if abs(ev[j]) < 1)
+    # For Im lam > 0 exactly one multiplier lies outside the unit circle (paper 2, Proposition 5.2(i)); the other two
+    # decay at +infinity. Near the real axis one of them is within rounding error of the circle, so do not test |ev| < 1.
+    grow = int(np.argmax(np.abs(ev)))
+    q = sum(np.outer(er[:, j], inv[j, :]) for j in range(3) if j != grow)
     return -1j * q[0, 2]
 
 

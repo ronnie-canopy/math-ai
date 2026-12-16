@@ -61,7 +61,9 @@ def direct(lam, x0):
     mon, w = monodromy(z, x0)
     ev, er = np.linalg.eig(mon)
     inv = np.linalg.inv(er)
-    dec = [j for j in range(3) if abs(ev[j]) < 1]
+    # For Im lam > 0 exactly one multiplier lies outside the unit circle (paper 2, Proposition 5.2(i)); the other two
+    # decay at +infinity. Near the real axis one of them is within rounding error of the circle, so do not test |ev| < 1.
+    dec = [j for j in range(3) if j != int(np.argmax(np.abs(ev)))]
     q = sum(np.outer(er[:, j], inv[j, :]) for j in dec)
     g_l = q[0, 2]  # kernel of (L_3 - z)^{-1} on the diagonal (sign fixed against the free operator, see test 0)
     ys = [(er[2, j] - 2 * w * er[0, j]) / er[0, j] for j in range(3)]  # eigenvalue of P_2 = d^2 - 2W on the jet
