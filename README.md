@@ -161,12 +161,12 @@ Not tested numerically:
 | `check_spectral_resolution.py` | Proposition 5.6 (the spectral resolution at all energies, with a commuting Q): the pattern of the Lagrange form on the spectrum of multiplicity one, the limits of the Weyl solutions, the spectral densities of rank one and rank three, and the eigenfunction expansion | the two examples of `check_commuting.py`; the kernel at lambda + 1e-7 i from Lemma 2.3 alone, to 4e-7; and, independent of the paper's formulas, H on a circle of 40 and 320 periods (Hermitian matrices up to size 4815): agreement 2e-7 to 5e-5, improving with the length (about 2 minutes) |
 | `check_floquet_average.py` | Proposition 5.7 (periodic coefficients): the average of G_H(x, x, lambda) over a period is -w'(lambda), w = log of the multiplier of the Weyl solution; the density of states from Im w; the Lyapunov exponent Re w vanishes exactly on the spectrum of multiplicity three; the expansion of w at infinity through zeta^-5 | two periodic potentials with no curve; the density of states against the eigenvalues of H on a circle of 400 periods, to 8e-6 (about 1.5 minutes) |
 | `check_trace_nonconstant.py` | Theorems 4.4(ii) and 4.6 (j = 0, 1, 2) for coefficients with p not constant: the genus-one example of Proposition 5.4, with xi in closed form from the eigenvectors of J (Proposition 5.6) | 30 digits, integrals up to R = 1e8 with Richardson extrapolation; agreement 4e-11 at six points x, with all derivative terms of d_6 and d_9 (about 10 minutes) |
-| `check_odd_order.py` | Lemma 8.1 and Theorem 8.2 (odd order n): the Lagrange form from the concomitant, its signature, the three spaces at high energy, sign B(phi, phi) = (-1)^k, |phi|^2, the rank-one density, the eigenfunction expansion | n = 3 against Lemma 2.2, and a periodic operator of order 5; the kernel from the projectors of Lemma 8.1(iv) to 3e-8; H on a circle of 120 periods (917 exponentials) to 1e-8 (about 30 s) |
+| `check_odd_order.py` | Lemma 8.1 and Theorem 8.2 (odd order n): the Lagrange form from the concomitant, its signature, the three spaces at high energy, sign B(phi, phi) = (-1)^k, |phi|^2, the rank-one density, the eigenfunction expansion | n = 3 against Lemma 2.2, and periodic operators of order 5 and, since 2026-12-16, order 7 (signature (3, 4), B(phi, phi) < 0: the other case of the signs); the kernel from the projectors of Lemma 8.1(iv) to 4e-8; H on a circle of 120 periods (917 exponentials, order 5) and of 200 periods (1527 exponentials, order 7) to 1.4e-8 (about 2 minutes) |
 | `check_one_point.py` | Proposition 6.4: xi(., x0) is unchanged by the reflection (q_1, p)(x) -> (q_1, p)(2 x0 - x); every d_j is even in the derivatives | exact for d_2, ..., d_9 (recursion of the companion paper); numerical for a periodic potential that is not symmetric, to 1.4e-12 (1 s) |
 | `check_nonselfadjoint.py` | Proposition 7.1 (q_0 real, H not self-adjoint): the spectrum in the strip inf q_0 <= Im lam <= sup q_0, the symmetry lam -> -conj(lam), and for periodic coefficients the spectral curve lam(s) = s^3 - <q_1> s + i <q_0> - (i/3) cov(q_0, q_1) s^-2 + ... | exact inversion of the series (sympy); the eigenvalues of a non-Hermitian matrix on a circle of 40 periods; the central Floquet multiplier from forward and backward integration, up to Re lam = 1e4; part D, exact in Q(omega): the cyclic symmetry of the formal diagonalization and its diagonal coefficients lambda_1..lambda_5 for complex q_0, the step that completes the proof of (iii) (about 10 s) |
 | `check_borg.py` | Section 6: Lemma 6.1 (the coefficients d_6, d_7, d_8 of log(G_H/G_0), and d_9 for Theorem 4.6), Theorem 6.2 (xi is the free xi-function, up to a shift, only for q_1 = 0 and constant p) and Theorem 6.3 (xi does not depend on x only for constant q_1 and p) | exact (sympy, with the recursion of `checks/check2.py`); 40 digits for constant coefficients; ODE integration for three examples (about 1 minute) |
 | `search_elliptic.py` | The search behind the genus-4 example: for q_1 = -s wp(x), q_0 = 0, an operator of order 4 commutes with L_3 only for s = 3, and one of order 5 for s = 3 and s = 24. With `--extended`: a parameter gamma of weight one in q_1 and q_0 = gamma (b wp + e gamma^2) gives b != 0 only for s = 3 (orders 4, 5), and s = 8, 15 commute with nothing up to order 14 (orders tested) | exact (sympy), a few seconds; 20 s with `--extended` |
-| `check_reality_flows.py` | Section 2: P_r^* = (-1)^r P_r, and the flow t_r keeps q_1 real and q_0 imaginary for real t_r (r odd) or imaginary t_r (r even), for r = 1, 2, 4, 5, 7, 8 | exact, L_3^(1/3) as a pseudo-differential series |
+| `check_reality_flows.py` | Section 2: P_r^* = (-1)^r P_r, and the flow t_r keeps q_1 real and q_0 imaginary for real t_r (r odd) or imaginary t_r (r even), for r = 1, 2, 4, 5, 7, 8 | exact, L_3^(1/3) as a pseudo-differential series. Since 2026-12-16 its computation is in functions (`cube_root`, `main`), so `check_stationary_analytic.py` can import it |
 | `check_trace_xi.py` | Theorem 4.4(i) (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x); and Theorem 4.4(iii): the odd kernel gives q_1(x)/4; for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
 | `check_mult3.py` | Lemma 2.2 (Lagrange identity) and Proposition 5.2 (periodic coefficients): multipliers at conj(lambda) are 1/conj of those at lambda; the Green's function is i psi_- conj(chi_+) / B(psi_-, chi_+); where the three Floquet multipliers are distinct and of modulus one, G(x, x, lambda + i0) = i abs(psi)^2 / B(psi, psi) and xi = 1/2. Also the integral behind the remark on fractional powers in Section 4 | monodromy matrix, for a periodic potential with no curve (10 s); agreement 1e-13 off the real axis, 1e-8 on it |
 | `check_xi_mult3.py` | Proposition 5.2(iii): xi = 1/2 on the spectrum of multiplicity three, a second test with a large periodic potential that has no curve (q_0 imaginary, nonzero) | monodromy matrix; 62 points of the multiplicity-three set, four values of x (4 s) |
@@ -176,6 +176,15 @@ Not tested numerically:
 | `check_hill_benchmark.py` | Benchmark of the monodromy-projector method on second-order Hill operators, where the answers are known: the Lame Green's function, xi = 1/2 on bands and 0 or 1 in gaps (Gesztesy and Simon), and the Gesztesy-Simon trace formula V = E_0 + int (1 - 2 xi) for the Mathieu potential V = 3 cos 2 pi x | monodromy projector; band edges from Hill's Fourier matrix; trace formula to 1e-8 (20 s) |
 | `check_resolvent_coeffs.py` | The coefficients a_k (k <= 9, or k <= 11 with the argument 11, 30 s) and b_k = i^k d_k (k <= 7, or 9) of the high-energy expansion, by the formal WKB method, independently of the recursion of the first paper; used in Theorem 5.6 | sympy, exact; against the first paper (a_2..a_5), the exact constant-coefficient expansion (a_2..a_9), and for second order against i/(2 sqrt(E - V)) and the Lame formula (12 s) |
 | `check_trace_higher.py` | Theorem 4.6 for j = 1 (the regularized first moment of xi - xi_0 equals -d_6) and j = 2 (constant coefficients, -d_9, to 1e-10) | 30-digit mpmath, Richardson extrapolation in R^(-2/3); constant coefficients to 5e-11, genus one to 3e-12 at four values of W (11 s) |
+| `check_trace_periodic.py` | Theorem 4.6 for j = 1 with coefficients that are not finite-gap: the periodic potential with no curve of `check_center.py`, at x = 0.3 | xi from the monodromy matrix for abs(lambda) < 300 and from Weyl solutions for 300 < lambda < 2e4; the tail from the expansion of Corollary 4.3, with the coefficient of lambda^(-8/3) from d_8 and the next one fitted. Left side 988.473 against -d_6 = 988.382: relative difference 9e-5, the accuracy of the tail. A much weaker test than those with xi in closed form (about 3 minutes) |
+| `check_periodic_resolution.py` | Proposition 5.11 (first stated as a remark after Proposition 5.6): the spectral resolution at all energies for periodic coefficients with no commuting operator, with Floquet solutions and the monodromy matrix. q_1 = 40 cos 2 pi x + 10 sin 4 pi x, p = 10 sin 2 pi x + 1/2, all at abs(lambda) <= 40, far below the range of Theorem 4.5 | three multipliers of modulus one exactly on [-3.90, 2.25] (grid of step 0.05), one elsewhere; the matrix of B diagonal there with one positive and two negative entries; the densities of rank one and three at lambda + 1e-6 i from Lemma 2.3 alone, to 5e-7; H on a circle of 240 periods (a Hermitian matrix of size 2751), with Gaussian windows inside the spectrum of multiplicity three and on both sides of it: agreement 1e-8 (about 1.5 minutes) |
+| `check_scattering.py` | Proposition 5.8 (coefficients of compact support): B(psi, chi) = 3 zeta^2 D; int (G_H(x, x, lambda) - G_0) dx = -D'/D; the bounded solution is transmitted with the factor T = conj(D)/D of modulus one; the time delay int (abs(phi)^2 - (1/3) abs(lambda)^(-2/3)) dx = d(arg T)/d lambda; the expansion of log D through zeta^-5; which densities are conserved by the Boussinesq flow. Part B is also the test of Theorem 4.5(iii) for coefficients that are not periodic | two smooth bumps for q_1 and two for p, support [-1.5, 1.5]; ODE integration; (ii) to 4e-7, T to 2e-11 with abs(D) between 0.76 and 0.94, the time delay to 1e-6; exact (sympy, Euler operator) for the conserved densities: q_1, q_0, q_0 q_1 and the density of A_8 are conserved, d_6 is not. Part E, for Proposition 5.8(vi): det(1 + (H - H_0)(H_0 - lambda)^-1), computed on L^2(-a, a) from the kernel V_x G_0(x, y) by the trapezoidal rule with one extrapolation, equals D(lambda) from the differential equation to 4e-11 at six lambda. Parts F to H, for Proposition 5.12 (every real energy): the identity k^2 abs(alpha)^2 = 2 Re(zeta^2 D conj(beta)); the trace identity, T = conj(D)/D and the time delay at lambda = +-0.3, +-1, +-4, +-15, far below the range of Theorem 4.5; xi_K = (1/pi) arg D(lambda + i0) jumps by 2/3 at 0, arg D followed along the whole real axis returns to 0, and log D(z) = int xi_K(t)/(t - z) dt to 5e-10 at four z; an eigenvalue in the continuous spectrum for the even pair q_1 = s bump(x/a), p = 2 bump(x/a), a = 3/2, at lambda = -19.5957892927, s = 36.0844744518 (D and alpha vanish to 4e-13, psi = beta chi to 9e-13, D' from the eigenfunction to 4e-12), and the Levinson count N = 1.000000000 for it and N = 0.000000000 for the first potential (several minutes) |
+| `check_sheets.py` | Proposition 5.9 (the diagonal Green's function on the three sheets of the curve): the three values over one lambda add up to zero; the symmetry under (lambda, eta) -> (conj lambda, conj eta); the cubic equation; the product of the three values is (i/27) M / E with E the monic discriminant, and sum beta_l^n - sum mu_j^n = 3 n d_3n for the roots beta_l of E and mu_j of M; the values on the real axis; xi -> 1 at the right end and xi -> 0 at the left end of each band of multiplicity three, with a square-root law | the two examples of `check_commuting.py` (genus 4 and genus 1): exact (sympy) for the cubic, M, E and the power sums for n = 1, 2, 3; numerical for the rest, to 4e-7 or better; the band ends also for the periodic potential with no curve of `check_periodic_resolution.py`. Part E, for Proposition 5.10 (the same statements for periodic coefficients, with the monodromy matrix and the Floquet multipliers), on that potential: G_H computed without Floquet theory against the sheet of the largest multiplier to 3e-13; symmetry, the formula with B, the sum and e_3 = i NN / DD to 2e-12; the discriminant DD real, negative exactly where three multipliers have modulus one; the values on the real axis to 2e-7; two complex zeros of NN where a Floquet solution vanishes at x (a few minutes) |
+| `check_stationary_analytic.py` | Lemma 2.5: [P_m, L_3] = E_1 d + E_0; the linear parts of E_1, E_0 are the remainder of u(xi)((xi + K)^m - xi^m) modulo (xi + K)^3 - xi^3 (plane waves), the determinant of the coefficients of the highest derivatives q_1^(m), q_0^(m-1), q_1^(m+1), q_0^(m) is 3^(1-m), and the nonlinear terms have lower order. So the stationary equations can be solved for the highest derivatives and their solutions are real analytic. Also the two equations for m = 2 with the lower flow c_1 P_1 | exact, for m = 1, 2, 4, 5, 7, 8, with L_3^(1/3) from `check_reality_flows.py` (20 s) |
+| `check_genus_one_unique.py` | Proposition 6.5 (xi at one point, genus zero and one), the identities of the proof: an operator of order two that commutes with L_3 is alpha P_2 + b_1 P_1 + c; the stationary equations reduce to w''' = 12 w w'; the curve eta^3 + eta (A - 3 gamma lambda) + lambda^2 + b lambda + C and its Weierstrass form mu^2 = -(y^3 - (g_2/4) y - g_3/4); the comparison of coefficients that gives equal parameters; the rational curve for constant coefficients | exact (sympy), a few seconds. The statement itself is a uniqueness statement and has no numerical test |
+| `check_divisor.py` | Proposition 6.6 (xi at one point for genus at least three, and the divisors of real bounded coefficients), on the genus-4 example q_1 = -24 W, p = 0 at x_0 = 0.37: the divisor D(x_0) of four points and the numerator N of the Green's function from them; the motion of the points in x; the sign of N / F_eta on the real points and the Stokes identity (the real points bound a half of the curve); the 16 divisors with the same D + tau D; the range of q_1 and p over all coefficients with this curve | the points are moved by equations of Dubrovin type, with a detour in the complex x-plane around collisions of two points; against D(x) from J to 9e-10. The integral of lam^2 dlam / F_eta over the real points is -1e-12 with the boundary orientation and 0.59 with the orientation of increasing lambda. All 16 divisors give real coefficients without poles and with the period of W (imaginary parts at most 2e-5, at most 1e-9 where no two points come close); the Floquet discriminant of the new operator equals that of H to 9e-9 and its Green's function at (x_0, x_0), from its own monodromy matrix, equals that of H to 2e-8; N'(x)/N(x_0) >= 0 at 3900 real points; any two of the 16 pairs differ by at least 0.38; eight have p not constant. Linear program: -24.14 <= q_1 <= 72.81, abs(p) <= 30.92 for all coefficients with this curve (about 3 minutes) |
+| `check_soliton.py` | Proposition 6.7 (order two with a singular curve: the soliton on a constant background): the eigenfunctions psi(x, k) = e^(ikx) (k - k_c + i kappa tanh), the singular point of the curve and its discriminant, the form B and the Green's function on the curve, the embedded eigenvalue lambda_b with its residue, the trace identity with D = (k - conj k_1) / (k - k_1), the transmission factor, the decaying case | exact (sympy); and G_H(x, x, lambda) from Weyl solutions computed by integrating the differential equation, for two sets of parameters at 12 values each, to 3e-13. The uniqueness statement (iv) has no numerical test |
+| `check_embedded.py` | Proposition 5.13 (coefficients of compact support with an eigenvalue at a prescribed real energy): the formulas q_1 = 3 t^2 - s^2 - 2 s' and p = -lambda_0 - 2 s^2 t - 2 t^3 - 3 s t' - s' t - t'' for arbitrary functions s, t; the soliton as a special case | exact for the formulas; for three choices with lambda_0 = -8, 3, -2, D(lambda_0) and alpha(lambda_0) from the differential equation alone vanish to 4e-12, and the Levinson-type formula counts one eigenvalue (1 min) |
 
 State on 2026-12-15 (second session):
 
@@ -244,5 +253,178 @@ After the merge, the same day: the higher trace formulas became Theorem 4.6 and 
 coefficients (tested for j = 1 and j = 2); Lemma 2.4 proves `P_r^* = (-1)^r P_r` for all `r`; Lemma 2.3(iv) and the
 proof of Theorem 4.2 fill the steps that cited standard facts in one line; the second paper has an abstract and an
 introduction that state its results; and Proposition 10.2 of the first paper has an exact bound on `eps`.
+
+State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
+
+- Every check script that arrived with the pull was run on Windows, and all 18 pass. The two in `checks/` that import
+  `flint` needed python-flint, which is now installed in `C:\venvs\BaseVenv` (version 0.9.0). Details are in
+  `CLAUDE.md` under "Session of 2026-12-16 on the Windows PC".
+- New tests of results that were already in the draft: Theorem 4.6 for a periodic potential with no curve
+  (`check_trace_periodic.py`), the spectral resolution at low energy for periodic coefficients with no commuting
+  operator (`check_periodic_resolution.py`), and order 7 in `check_odd_order.py`.
+- Proposition 5.8 (new, proved; subsection "Coefficients with compact support" at the end of Section 5, so no number
+  changed). For smooth `q_1`, `p` with support in `[-a, a]`, let `psi = e^(zeta x)` for `x <= -a` and let `D(lambda)`
+  be the coefficient of `e^(zeta x)` in `psi` for `x >= a`. Then:
+  - `B(psi, chi) = 3 zeta^2 D`, and `D` is analytic without zeros in the upper half plane;
+  - `int (G_H(x, x, lambda) - G_0(lambda)) dx = -D'(lambda)/D(lambda)`;
+  - at high energy the bounded solution of Theorem 4.5 is `e^(ikx)` on the left and `T e^(ikx)` on the right, up to
+    decaying terms, with `T = conj(D)/D`, so `|T| = 1`: no reflection;
+  - with `B(phi, phi) = -1`: `int (|phi|^2 - (1/3)|lambda|^(-2/3)) dx = d(arg T)/d lambda` (time delay);
+  - `log D = -sum_{k>=4} A_k zeta_+^(3-k) / (k - 3)`, `A_k = int a_k dx`. The `A_k` are constants of motion; `-5 A_8`
+    is a multiple of the Boussinesq Hamiltonian `int (q_0^2 + q_1'^2/12 - q_1^3/9) dx`.
+  - The trace formulas of Theorem 4.6 integrated over `x` do not give constants of motion: `int d_6 dx` is not
+    conserved (exact check). An earlier note in `CLAUDE.md` expected the opposite.
+  - Not compared with the scattering theory of Deift, Tomei and Trubowitz (Comm. Pure Appl. Math. 35, 1982), which
+    was not read. Since part (vi), added later the same day, `D` is proved to be the perturbation determinant (see
+    below). The names "spectral shift function" and "Birman-Krein formula" are still used as analogies.
+- Remark "Is there a reflectionless class?" (after Proposition 5.8): `xi = 1/2` on a spectrum of multiplicity three
+  that consists of finitely many bands does not force algebro-geometric coefficients, because it holds for every
+  smooth periodic pair (Proposition 5.2(iii)) and algebro-geometric coefficients are real analytic.
+- After Theorem 4.5: the constant `C` of that theorem satisfies `C >= 1 + 2/(3 sqrt 3) = 1.3849...`, from
+  `q_1 = c > 0`, `p = c^(3/2)` (an earlier version had `p = 0` and the weaker bound `0.3849`). No upper bound is known.
+- The HTML converter handles the second paper as it is now: no unknown commands, 0 MathJax errors. The committed
+  `boussinesq_spectral_theory.pdf` is still the LaTeX build made on the Mac before these additions; it was not
+  replaced by an HTML build. Rebuild it with `sh tools/build_pdf.sh` on the Mac.
+- Proposition 5.9 (new, proved, later the same day; subsection "The three sheets, and the zeros of the Green's
+  function", before the remark on a reflectionless class, so no number changed). Setting: a symmetric operator `Q`
+  commutes with `H`. `GG(P, x) = i [Pi_P(x)]_13` is the diagonal Green's function as a function on the curve.
+  - Over each `lambda` the three values add up to zero (this is in the first paper), `GG(tau P) = -conj(GG(P))` for
+    `tau(lambda, eta) = (conj lambda, conj eta)`, and `GG(P) = i psi_P(x) conj(psi_tauP(x)) / B(psi_P, psi_tauP)`.
+  - `GG^3 + e_2 GG - e_3 = 0`, and `e_3 = (i/27) M(lambda, x) / E(lambda)`, `E` the monic discriminant of the curve.
+    The roots `mu_j(x)` of `M` are the points where an eigenfunction of `Q` at `mu` or at `conj(mu)` vanishes at `x`:
+    the counterparts of the Dirichlet eigenvalues, not real in general.
+  - `sum_l beta_l^n - sum_j mu_j(x)^n = 3 n d_3n(x)` for the roots `beta_l` of `E`. With Theorem 4.6 the power sums
+    of the `mu_j(x)` are the regularized moments of `xi`; for `n = 1`:
+    `sum_j mu_j(x) = sum_l beta_l + 2 p(x) = sum_l beta_l + 3 lim int_{-R}^{R} (xi - xi_0) dlambda`.
+  - At the right end of each band of multiplicity three `xi -> 1`, at the left end `xi -> 0`, with a difference of
+    order `|lambda - e|^(1/2)` (under two conditions that hold generically). So between two bands `xi` goes
+    continuously from 1 to 0. This also holds for periodic coefficients without `Q`: Proposition 5.10 (below).
+  - `xi(., x_0)` at one point determines the curve, up to a birational map that preserves `lambda`, and the divisor
+    of zeros `D(x_0) + tau D(x_0)`. The reflection about `x_0` exchanges `D(x_0)` and `tau D(x_0)`. Open: whether for
+    genus at least 2 another choice of `g` of the `2g` points belongs to real bounded coefficients. Uniqueness up to
+    reflection in genus one is Proposition 6.5 (below).
+  - Novelty not checked. Not compared with the algebraic trace formulas of the 1999 Math. Nachr. paper (Lemma 6.5).
+- Four statements that the draft had stated without a written proof are now proved (RD, 2026-12-16: "can we prove
+  more unproven statements"). The numbers of earlier results did not change: each new item is the last of its section,
+  or a new part of an existing proposition.
+  - Lemma 2.5 (`lem:analytic`, end of Section 2). `[P_r, L_3] = E_1 d + E_0`. The linear parts of `E_1`, `E_0` are
+    `alpha_1 q_1^(m) + beta_1 q_0^(m-1)` and `alpha_2 q_1^(m+1) + beta_2 q_0^(m)` with
+    `alpha_1 beta_2 - alpha_2 beta_1 = 3^(1-m)`, and the other terms have lower order. So if `L_3` commutes with
+    `P_m + sum_{r<m} c_r P_r`, `m` not divisible by three, then `q_1` and `q_0` are real analytic. The proof computes
+    the linear part on plane waves. `check_stationary_analytic.py`. The remark on a reflectionless class used this
+    without proof before. Surely known; the literature was not searched.
+  - Proposition 5.10 (`prop:persheets`, subsection "The three sheets for periodic coefficients"). For every smooth
+    pair of period one, with the monodromy matrix `M_x(lambda)` on the jets at `x`, its characteristic polynomial, the
+    discriminant `DD(lambda)` (an entire function, real on the real axis) and `tau(lambda, rho) = (conj lambda, 1/conj rho)`:
+    `DD < 0` exactly on the spectrum of multiplicity three and `DD > 0` where one multiplier has modulus one; the three
+    values of `i [Pi_P]_13` add up to zero, with the symmetry under `tau`, the formula with `B`, and `G_H` on the sheet
+    of the multiplier outside the unit circle; their product is `i NN / DD` with `NN = det(M_13 M + M_12 M_23 - M_13 M_22)`
+    entire, and `NN(mu) = 0` if and only if a Floquet solution at `mu` or `conj(mu)` vanishes at `x`; the values on the
+    real axis; and `xi -> 1`, `xi -> 0` at the right and left ends of the bands of multiplicity three, with the
+    square-root law. `check_sheets.py`, part E. Not done: the zeros of `NN` and a product formula; irreducibility of
+    the curve of multipliers; the comparison with the Lyapunov function of Badanin and Korotyaev.
+  - Proposition 6.5 (`prop:genusone`, subsection "One point: genus zero and genus one" at the end of Section 6).
+    `C_0` = constant pairs; `C_1` = real, smooth, bounded pairs for which `H` commutes with a symmetric operator of
+    order two with a nonsingular curve. (i) `C_1` is the family `q_1 = -3 wp(x - a + omega_3) + (3/4) gamma^2`,
+    `p = -(gamma/2) q_1 + p_0`. (ii) Within `C_1`, `xi(., x_0)` determines `q_1` and `p` up to the reflection about
+    `x_0` (which Proposition 6.4 shows cannot be removed). (iii) Within `C_0` and `C_1` together, constants are
+    determined, and `xi(., x_0) = xi_0` only for `q_1 = p = 0`. The proof: Proposition 5.9(v) gives an isomorphism of
+    the two elliptic curves that preserves `lambda`; by Riemann-Roch it is `eta -> alpha eta + beta`; comparing
+    coefficients gives the same polynomial, so the same `gamma, p_0, g_2, g_3`; and `q_1(x_0)` fixes the translation
+    up to the reflection. `check_genus_one_unique.py`. Order two with a singular curve (a soliton on a constant
+    background) is Proposition 6.7, genus at least 3 is Proposition 6.6 (both below). Not covered: coefficients with
+    no commuting operator.
+  - Proposition 5.8(vi): for coefficients of compact support, `V (H_0 - lambda)^-1` with `V = H - H_0` is of trace
+    class, `tr((H - lambda)^-1 - (H_0 - lambda)^-1) = int (G_H(x, x, lambda) - G_0) dx`, and
+    `D(lambda) = det(1 + V (H_0 - lambda)^-1)`. The trace class property is proved directly (a product of two
+    Hilbert-Schmidt operators plus an operator of rank one). The general properties of such determinants are cited
+    from Simon, "Trace Ideals and Their Applications", from memory, without theorem numbers: check the reference.
+    `check_scattering.py`, part E.
+  - Also corrected: a sentence in the status note of Theorem 4.5 that said odd order was not written (it is
+    Section 8).
+  - The HTML conversion was run again after these additions: no unknown commands, 0 MathJax errors. The PDF was
+    not rebuilt (LaTeX is on the Mac).
+- The last two statements that the draft made without a written proof are now propositions (RD, 2026-12-16: "Let's
+  1 by 1 address missing proofs and open math"). Both are new last items of Section 5; no earlier number changed.
+  - Proposition 5.11 (`prop:perres`, subsection "The spectral resolution for periodic coefficients"). For every
+    smooth periodic pair: the Green's function on the real axis off the finite set `Lambda` of real zeros of the
+    discriminant of the monodromy matrix; the spectral density, of rank one where one multiplier has modulus one and
+    of rank three where all have; the eigenfunction expansion with the Floquet solutions normalized by the form `B`;
+    no eigenvalues, and a unitary map of `L^2(R)` onto `L^2(S_1, dlam/2pi) + L^2(S_3, dlam/2pi; C^3)`. The proof
+    combines Proposition 5.10(iii) with the proofs of Theorem 4.5(vi) and Proposition 5.6. It replaces the remark
+    after Proposition 5.6. `check_periodic_resolution.py`. That the spectrum is `R` with multiplicity one or three is
+    the theorem of Badanin and Korotyaev; the form of the expansion is what the proposition adds. Novelty not checked.
+  - Proposition 5.12 (`prop:cs`, subsection "Compact support: every real energy, eigenvalues, and the spectral shift
+    function"). For coefficients of compact support and every real `lambda != 0`, with
+    `psi = D e^(zeta x) + alpha e^(ikx) + beta e^(-conj(zeta) x)` on the right of the support:
+    - `3 zeta^2 D` is an entire function of `zeta`, and `k^2 |alpha|^2 = 2 Re(zeta^2 D conj(beta))`;
+    - the real zeros of `D` are exactly the eigenvalues of `H`; there are finitely many, each simple, with
+      `D'(lambda_j) = -(i/(3 zeta^2)) int psi conj(chi) dx`; `0` is not an eigenvalue;
+    - where `D != 0` there is one bounded solution, transmitted with `T = conj(D)/D`: no reflection at any energy;
+    - the spectrum is `R`, absolutely continuous of multiplicity one, with the eigenvalues embedded in it and no
+      singular continuous part;
+    - `xi_K = (1/pi) Im log D(. + i0)` satisfies `log D(z) = int xi_K(t)/(t - z) dt` and Krein's trace formula for
+      the resolvents, `T = exp(-2 pi i xi_K)`, it jumps by `-1` at each eigenvalue and by `2/3` at `0` (generically),
+      and the total time delay is `2 pi (2/3 - N)`, a counterpart of Levinson's theorem.
+    - Eigenvalues do occur: proved by Proposition 5.13 (below) for other coefficients. For even coefficients `D = 0`
+      is two real conditions, and the script finds one numerically for `q_1 = s bump(x/a)`, `p = 2 bump(x/a)`. For
+      typical coefficients none is expected (a count of conditions).
+    - Not done: wave operators, so that `T` is the scattering matrix is not proved; Krein's general theory was not
+      looked up; coefficients that decay without compact support. Novelty not checked.
+    `check_scattering.py`, parts F to H.
+- First item of the open mathematics, same request: which divisors give real, smooth, bounded coefficients, and what
+  `xi` at one point determines when the genus is greater than one. Proposition 6.6 (`prop:divisor`, new last
+  subsection of Section 6, "One point: the divisor, and the divisors of bounded real coefficients"; no earlier number
+  changed). Class `C_m`, `m >= 4`: real smooth bounded pairs with a symmetric commuting `Q = i^m P_m`, the curve
+  nonsingular and in normal form (no `eta^2`, no `lambda^(m-1)`), genus `g = m - 1`. `K` is the compact curve, `K_R`
+  its real points with the point at infinity, `theta_x = N dlam / F_eta = -i G dlam` (the Green's differential of
+  the first paper times `i`), `tau(lambda, eta) = (conj lambda, conj eta)`.
+  - (i) The real points separate the curve: `K \ K_R = K^+ + tau K^+`, where `K^+` contains the sheet of the Weyl
+    solution over the upper half plane. With `K_R` oriented as the boundary of `K^+` (increasing `lambda` where
+    `B(psi, psi) > 0`, decreasing where `B(psi, psi) < 0`), `theta_x >= 0` on `K_R`, and the integral over `K_R` of
+    every holomorphic differential is zero.
+  - (ii) The set `P` of real numerators `n` (leading monomial fixed, the rest in the span of the `g` monomials of
+    the holomorphic differentials) with `n dlam / F_eta >= 0` on `K_R` is convex and compact.
+  - (iii) For `n` in `P` and any divisor `D'` of degree `g` with `D' + tau D'` equal to the zeros of `n`: `D'` is
+    nonspecial, and the coefficients that the curve and `D'` determine (Theorem 8.2(i) of the first paper) are
+    real, without poles on the real axis, bounded with all derivatives, and in `C_m`. Every pair in `C_m` with this
+    curve arises in this way. So this is the condition on the divisor that was open.
+  - (iv), (v) With `n = N(x_0)`: every `D'` gives the same Green's function at `(x_0, x_0)` and the same
+    `xi(., x_0)`; different `D'` give different pairs; `D(x_0)` gives the pair itself and `tau D(x_0)` its
+    reflection; if the `2g` zeros are distinct there are `2^g` pairs; and any pair in some `C_m'` with the same
+    `xi(., x_0)` is one of them. So for genus at least three `xi` at one point does not determine the coefficients
+    up to reflection.
+  - (vi) `q_1(x)` and `p(x)` are affine functions of the numerator, so their values over all pairs with a given
+    curve fill a compact convex set, computed by a linear program.
+  - Genus-4 example (`q_1 = -24 W`, `p = 0`): 16 pairs with the same `xi(., 0.37)`, all computed; eight have `p`
+    not constant (values between -27.8 and 27.8), so there are coefficients of genus four with `q_0` not constant,
+    though not by formulas; `-24.14 <= q_1 <= 72.81` and `|p| <= 30.92` for all coefficients with this curve.
+  - `check_divisor.py`. Not tested: (v), and a curve with `m = 3n + 1`. Not proved: that these divisors fill whole
+    components of the real part of the Jacobian. Literature: conditions of this kind (a real structure and the sign
+    of a differential on the real ovals) are due to Cherednik, and Dubrovin and Natanzon treat KP; this is from
+    memory, neither paper was read, so (i) to (iii) may be known in substance and nothing is claimed as new.
+  - The HTML conversion was run again: no unknown commands, 0 MathJax errors on the new pages. The PDF was not
+    rebuilt.
+- Order two with a singular curve (RD, 2026-12-16: "Continue with the singular curve of order two"). Proposition 6.7
+  (`prop:soliton`, new last subsection of Section 6; no earlier number changed).
+  - (i) The real, smooth, bounded coefficients with a symmetric commuting operator of order two and a singular curve
+    are the constants and the solitons `q_1 = c + 3 kappa^2 sech^2(kappa (x - a))`, `p = k_c q_1 + p_0`,
+    `c = 3 k_c^2 - kappa^2`.
+  - (ii) Eigenfunctions and Green's function in closed form.
+  - (iii) The spectrum is `R`, purely absolutely continuous except for one simple eigenvalue
+    `lambda_b = -2 k_c (k_c^2 + kappa^2) - k_c c - p_0` embedded in it, with the eigenfunction
+    `e^(i k_c x) sech(kappa (x - a))`; `xi -> 0` on its left and `xi -> 1` on its right.
+  - (iv) `xi(., x_0)` determines the coefficients up to the reflection about `x_0` among all real bounded
+    coefficients with a commuting operator of order two, and `xi(., x_0) = xi_0` only for `q_1 = p = 0` there.
+  - `check_soliton.py`. Solitons of the Boussinesq equation are classical, and Deift, Tomei and Trubowitz was not
+    read, so (ii) and (iii) may be known; nothing is claimed as new. Not covered: singular curves of higher order
+    (several solitons, solitons on a background of positive genus).
+- Proposition 5.13 (`prop:embedded`, subsection "Coefficients with an eigenvalue at a prescribed energy", last
+  numbered item of Section 5; no earlier number changed). For every real `lambda_0 != 0` and `a > 0` there are smooth
+  real `q_1`, `p` with support in `[-a, a]` for which `lambda_0` is an eigenvalue of `H`, inside the continuous
+  spectrum. They are given by formulas: start from the eigenfunction `phi = exp(int (s + i t))`; `B(phi, phi) = 0`
+  gives `q_1 = 3 t^2 - s^2 - 2 s'`, and the equation gives `p`. All coefficients of compact support with an eigenfunction
+  without zeros are of this form. This replaces numerical evidence by a proof. `check_embedded.py`. The idea is that
+  of von Neumann and Wigner (from memory); the literature for odd order was not searched.
 
 The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second paper".

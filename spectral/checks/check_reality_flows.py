@@ -67,38 +67,48 @@ def adjoint(a: Series) -> Series:
 Q1, Q0 = A[0], sp.I * C[0]
 L3: Series = {3: sp.Integer(1), 1: Q1, 0: A[1] / 2 + Q0}
 
-# cube root: the coefficient of d^(2 - k) in Lambda^3 is 3 u_k + (terms with u_j, j < k)
-root: Series = {1: sp.Integer(1)}
-for k in range(1, TRUNC + 1):
+def cube_root() -> Series:
+    """L_3^(1/3): the coefficient of d^(2 - k) in Lambda^3 is 3 u_k + (terms with u_j, j < k)."""
+    root: Series = {1: sp.Integer(1)}
+    for k in range(1, TRUNC + 1):
+        cube = multiply(a=multiply(a=root, b=root), b=root)
+        u_k = sp.expand((L3.get(2 - k, sp.Integer(0)) - cube.get(2 - k, sp.Integer(0))) / 3)
+        if u_k != 0:
+            root[-k] = u_k
     cube = multiply(a=multiply(a=root, b=root), b=root)
-    u_k = sp.expand((L3.get(2 - k, sp.Integer(0)) - cube.get(2 - k, sp.Integer(0))) / 3)
-    if u_k != 0:
-        root[-k] = u_k
-cube = multiply(a=multiply(a=root, b=root), b=root)
-assert all(n < 3 - TRUNC for n in subtract(a=cube, b=L3)), "Lambda^3 = L_3 up to the truncation"
-print(f"L_3^(1/3) = d + ({root[-1]}) d^-1 + ({sp.factor(root[-2])}) d^-2 + ...   (cube checked to order d^{3 - TRUNC})")
+    assert all(n < 3 - TRUNC for n in subtract(a=cube, b=L3)), "Lambda^3 = L_3 up to the truncation"
+    return root
 
-power: Series = {0: sp.Integer(1)}
-ok = True
-for r in range(1, 9):
-    power = multiply(a=power, b=root)
-    if r % 3 == 0:
-        continue
-    assert r - 1 <= TRUNC - 1
-    p_r = positive(a=power)
-    flow = subtract(a=multiply(a=p_r, b=L3), b=multiply(a=L3, b=p_r))
-    assert max(flow, default=0) <= 1, "the commutator has order at most one"
-    a_r = flow.get(1, sp.Integer(0))
-    b_r = sp.expand(flow.get(0, sp.Integer(0)) - dx(a_r) / 2)
-    symmetric = subtract(a=adjoint(a=p_r), b={n: (-1) ** r * c for n, c in p_r.items()}) == {}
-    if r % 2:
-        parity = sp.im(a_r) == 0 and sp.re(b_r) == 0
-    else:
-        parity = sp.re(a_r) == 0 and sp.im(b_r) == 0
-    ok = ok and symmetric and parity and (a_r != 0 or b_r != 0)
-    kind = "real t: q_1,t real, q_0,t imaginary" if r % 2 else "imaginary t: q_1,t imaginary, q_0,t real"
-    print(f"r = {r}: order of P_r = {max(p_r)},  P_r^* = (-1)^r P_r: {symmetric},  {kind}: {parity}")
-    if r <= 2:
-        print(f"       q_1,t = {a_r}   q_0,t = {b_r}     (a_k = d^k q_1, c_k = d^k p, q_0 = i p)")
-assert ok
-print("ALL PASS")
+
+def main() -> None:
+    root = cube_root()
+    print(f"L_3^(1/3) = d + ({root[-1]}) d^-1 + ({sp.factor(root[-2])}) d^-2 + ...   (cube checked to order d^{3 - TRUNC})")
+
+    power: Series = {0: sp.Integer(1)}
+    ok = True
+    for r in range(1, 9):
+        power = multiply(a=power, b=root)
+        if r % 3 == 0:
+            continue
+        assert r - 1 <= TRUNC - 1
+        p_r = positive(a=power)
+        flow = subtract(a=multiply(a=p_r, b=L3), b=multiply(a=L3, b=p_r))
+        assert max(flow, default=0) <= 1, "the commutator has order at most one"
+        a_r = flow.get(1, sp.Integer(0))
+        b_r = sp.expand(flow.get(0, sp.Integer(0)) - dx(a_r) / 2)
+        symmetric = subtract(a=adjoint(a=p_r), b={n: (-1) ** r * c for n, c in p_r.items()}) == {}
+        if r % 2:
+            parity = sp.im(a_r) == 0 and sp.re(b_r) == 0
+        else:
+            parity = sp.re(a_r) == 0 and sp.im(b_r) == 0
+        ok = ok and symmetric and parity and (a_r != 0 or b_r != 0)
+        kind = "real t: q_1,t real, q_0,t imaginary" if r % 2 else "imaginary t: q_1,t imaginary, q_0,t real"
+        print(f"r = {r}: order of P_r = {max(p_r)},  P_r^* = (-1)^r P_r: {symmetric},  {kind}: {parity}")
+        if r <= 2:
+            print(f"       q_1,t = {a_r}   q_0,t = {b_r}     (a_k = d^k q_1, c_k = d^k p, q_0 = i p)")
+    assert ok
+    print("ALL PASS")
+
+
+if __name__ == "__main__":
+    main()

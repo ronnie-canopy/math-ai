@@ -1,5 +1,9 @@
-"""The spectrum at high energy for odd order n = 2k + 1 (paper 2, Lemma 8.1 and Theorem 8.2), tested for n = 5 and,
-as a check of the code, for n = 3 against the matrix of Lemma 2.2.
+"""The spectrum at high energy for odd order n = 2k + 1 (paper 2, Lemma 8.1 and Theorem 8.2), tested for n = 5 and
+n = 7 and, as a check of the code, for n = 3 against the matrix of Lemma 2.2.
+
+The example for n = 7 (added on 2026-12-16) is built by symmetric_operator from six periodic coefficients; its
+signature is (3, 4) and sign B(phi, phi) = -1, the other case of the lemma than n = 5. Its tests are at
+|lam| = 3e4 ... 3e7, and on a circle of 200 periods with windows at +/- 2e6.
 
 H = i d^n + S, S formally symmetric of order <= n - 2. For n = 5 the example is
     H = i d^5 + (i/2)(a d^3 + d^3 a) + d b d + (i/2)(c d + d c) + e,
@@ -23,6 +27,7 @@ and |phi(x)|^2 = (1/n) |lam|^(-(n-1)/n) (1 + o(1)) when |B(phi, phi)| = 1.
 """
 
 import math
+from collections.abc import Callable
 
 import numpy as np
 from scipy.integrate import solve_ivp
@@ -47,12 +52,16 @@ def trig(c0: float, terms: list[tuple[float, int, str]]):
     return deriv
 
 
+Trig = Callable[[int], Callable[[np.ndarray | float], np.ndarray]]  # order of the derivative -> that derivative
+
+
 class Operator:
     """H = sum_j h_j(x) d^j with h_n = i; h_j given as functions with derivatives h_j^(r)."""
 
-    def __init__(self, n: int, coeff) -> None:
+    def __init__(self, n: int, coeff, parts: dict[str, Trig] | None = None) -> None:
         self.n = n
         self.coeff = coeff  # coeff(j, r) -> callable, the r-th derivative of h_j
+        self.parts: dict[str, Trig] = parts or {}  # the real coefficient functions the operator was built from
 
     def companion(self, x: float, lam: complex) -> np.ndarray:
         n = self.n
@@ -111,9 +120,7 @@ def example5() -> Operator:
             return lambda x: 0.5j * a(r + 3)(x) + 0.5j * c(r + 1)(x) + e(r)(x)
         return lambda x: 0j
 
-    op = Operator(5, coeff)
-    op.fourier = {"a": a, "b": b, "c": c, "e": e}
-    return op
+    return Operator(5, coeff, parts={"a": a, "b": b, "c": c, "e": e})
 
 
 def example3() -> Operator:
@@ -127,22 +134,65 @@ def example3() -> Operator:
             return lambda x: 0.5j * q(r + 1)(x) - p(r)(x)
         return lambda x: 0j
 
-    op = Operator(3, coeff)
-    op.q = q
-    return op
+    return Operator(3, coeff, parts={"q": q})
+
+
+def symmetric_operator(n: int, odd: dict[int, Trig], even: dict[int, Trig]) -> Operator:
+    """H = i d^n + sum_r (i/2)(a_r d^r + d^r a_r) + sum_s d^s b_s d^s, with a_r = odd[r] (r odd) and b_s = even[s].
+
+    By the Leibniz rule (i/2)(a d^r + d^r a) = i a d^r + (i/2) sum_{j<r} C(r, j) a^(r-j) d^j and
+    d^s b d^s = sum_t C(s, t) b^(s-t) d^(s+t). Every term is formally symmetric for real a_r, b_s.
+    """
+    assert all(r % 2 == 1 and r <= n - 2 for r in odd) and all(2 * s <= n - 2 for s in even)
+    terms: dict[int, list[tuple[complex, Trig, int]]] = {j: [] for j in range(n)}
+    for r, a in odd.items():
+        terms[r].append((1j, a, 0))
+        for j in range(r):
+            terms[j].append((0.5j * math.comb(r, j), a, r - j))
+    for s, b in even.items():
+        for t in range(s + 1):
+            terms[s + t].append((complex(math.comb(s, t)), b, s - t))
+
+    def coeff(j: int, r: int) -> Callable[[np.ndarray | float], np.ndarray]:
+        return lambda x: sum((c * fn(shift + r)(x) for c, fn, shift in terms[j]), 0j * np.asarray(x, dtype=float))
+
+    return Operator(n, coeff)
+
+
+def example7() -> Operator:
+    """H = i d^7 + (i/2)(a d^5 + d^5 a) + d^2 b d^2 + (i/2)(c d^3 + d^3 c) + d g d + (i/2)(h d + d h) + e."""
+    return symmetric_operator(
+        n=7,
+        odd={5: trig(0.5, [(1.5, 1, "cos"), (0.5, 2, "sin")]),
+             3: trig(-1.0, [(2.0, 1, "sin")]),
+             1: trig(0.7, [(1.0, 1, "cos"), (1.0, 2, "cos")])},
+        even={2: trig(0.5, [(1.0, 1, "sin")]),
+              1: trig(-0.4, [(1.5, 2, "cos")]),
+              0: trig(0.3, [(2.0, 1, "sin")])},
+    )
 
 
 def part_a() -> None:
     print("== A. the Lagrange form")
     op3 = example3()
     for x in (0.0, 0.3):
-        lemma = np.array([[op3.q(0)(x), 0, 1], [0, -1, 0], [1, 0, 0]], dtype=complex)
+        lemma = np.array([[op3.parts["q"](0)(x), 0, 1], [0, -1, 0], [1, 0, 0]], dtype=complex)
         assert np.max(np.abs(op3.bmatrix(x) - lemma)) < 1e-13
     print("   n = 3: the matrix equals that of Lemma 2.2")
-    for op in (op3, example5()):
+    # the general construction of symmetric_operator against the coefficients of example5, written out by hand
+    op5 = example5()
+    built = symmetric_operator(n=5, odd={3: op5.parts["a"], 1: op5.parts["c"]},
+                               even={1: op5.parts["b"], 0: op5.parts["e"]})
+    gap = max(abs(built.coeff(j, r)(x) - op5.coeff(j, r)(x)) for j in range(5) for r in range(3) for x in (0.0, 0.3, 0.71))
+    print(f"   n = 5: symmetric_operator reproduces the coefficients of example5 and their derivatives to {gap:.0e}")
+    assert gap < 1e-9
+    for op in (op3, op5, example7()):
         n = op.n
         bm = op.bmatrix(0.2)
-        assert np.max(np.abs(bm - bm.conj().T)) < 1e-13
+        # relative to the largest entry: for n = 7 the entries contain fifth derivatives of the coefficients
+        size = max(1.0, float(np.max(np.abs(bm))))
+        asym = float(np.max(np.abs(bm - bm.conj().T)))
+        assert asym < 1e-13 * size, (asym, size)
         anti = np.array([[(-1) ** b if a + b == n - 1 else 0 for a in range(n)] for b in range(n)])
         above = max(abs(bm[b, a] - anti[b, a]) for a in range(n) for b in range(n) if a + b >= n - 1)
         eig = np.linalg.eigvalsh(bm)
@@ -153,9 +203,9 @@ def part_a() -> None:
         for lam in (2 + 1j, -5 + 0.5j):
             m1 = op.transfer(lam, 0.2, 1.2, np.eye(n))
             m2 = op.transfer(np.conj(lam), 0.2, 1.2, np.eye(n))
-            worst = max(worst, float(np.max(np.abs(m2.conj().T @ bm @ m1 - bm))))
+            worst = max(worst, float(np.max(np.abs(m2.conj().T @ bm @ m1 - bm))) / size)
         print(f"   n = {n}: Hermitian, B - B_0 vanishes on and below the antidiagonal, signature {expected},"
-              f" conserved to {worst:.0e}")
+              f" conserved to {worst:.0e} of the largest entry ({size:.3g})")
         assert worst < 1e-8
 
 
@@ -165,8 +215,8 @@ def part_bc(op: Operator) -> None:
     print(f"== B, C. n = {n}: multipliers, the form B, the density")
     worst_gram, worst_dens = 0.0, 0.0
     # the monodromy matrix grows like exp(Re zeta): |lam| is limited so that the smallest multiplier stays accurate
-    top = 3000.0 if n == 3 else 300000.0
-    lams = [s * m for m in (300.0, 3000.0, 30000.0, 300000.0) if m <= top for s in (1, -1)]
+    sizes = {3: (300.0, 3000.0), 5: (300.0, 3000.0, 30000.0, 300000.0), 7: (3e4, 3e5, 3e6, 3e7)}
+    lams = [s * m for m in sizes[n] for s in (1, -1)]
     for lam in lams:
         ev, er, _ = op.floquet(lam + 0j, 0.0)
         mods = np.abs(ev)
@@ -236,7 +286,8 @@ def f_hat(op: Operator, lam: float) -> complex:
 
 
 WINDOWS = {3: ((400.0, 40.0), (-400.0, 40.0), (3000.0, 300.0), (-3000.0, 300.0)),
-           5: ((3000.0, 300.0), (-3000.0, 300.0), (20000.0, 2000.0), (-20000.0, 2000.0))}
+           5: ((3000.0, 300.0), (-3000.0, 300.0), (20000.0, 2000.0), (-20000.0, 2000.0)),
+           7: ((2e6, 2e5), (-2e6, 2e5))}
 
 
 def part_d(op: Operator, length: int, kmax: float) -> None:
@@ -279,6 +330,8 @@ def main() -> None:
     part_bc(example3())
     part_bc(example5())
     part_d(example5(), length=120, kmax=24.0)
+    part_bc(example7())
+    part_d(example7(), length=200, kmax=24.0)
     print("ALL PASS")
 
 
