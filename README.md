@@ -71,6 +71,8 @@ What was already known is credited in the paper's introduction ("What was known"
 | `checks/` | One script per group of statements; see below. |
 | `tools/build_pdf.sh` | Build the PDF with LaTeX (Mac). |
 | `tools/build_pdf.ps1`, `tools/tex2html.py` | Build a PDF through HTML (Windows, no LaTeX). |
+| `tools/page_shots.py` | After a Windows build: pictures of the HTML page in slices, each with the number of formulas MathJax could not typeset. The way to look at the pages that changed on Windows. |
+| `tools/ps_text.py` | Text of a preprint that exists only as PostScript (used for Grébert, Guillot and Klopp, mp_arc 97-9). |
 | `CLAUDE.md` | Notes for a later session with Claude: rules, notation, what is new, what is open. |
 
 Papers by other authors saved in this folder for reference are not in the repository (see `.gitignore`).
@@ -90,6 +92,11 @@ On Windows, without LaTeX, `pwsh -NoProfile -File tools\build_pdf.ps1` makes a P
 headless Edge instead. Its converter, `tools/tex2html.py`, lists uncited references and any LaTeX command it did not
 understand. Both lists should be empty. For the second paper add its name:
 `pwsh -NoProfile -File tools\build_pdf.ps1 boussinesq_spectral_theory`.
+
+To look at the result on Windows, photograph the HTML page in slices of 1250 pixels:
+`C:\venvs\BaseVenv\Scripts\python.exe tools\page_shots.py boussinesq_spectral_theory 4 6` writes
+`tools\_build\shots\boussinesq_spectral_theory_4.png` to `..._6.png`. Each picture shows "MathJax errors: N" in its
+top right corner; N should be 0.
 
 ## Checks
 
@@ -134,14 +141,17 @@ Not tested numerically:
 
 ## Second paper (draft plan): spectral theory of H = i L_3
 
-`boussinesq_spectral_theory.tex` (build with `sh tools/build_pdf.sh boussinesq_spectral_theory`). Checks in `spectral/checks/`:
+`boussinesq_spectral_theory.tex` (build with `sh tools/build_pdf.sh boussinesq_spectral_theory`). Checks in
+`spectral/checks/`; run them from inside that folder, because they import each other:
 
 | Script | What it tests | How |
 |---|---|---|
 | `check_free_xi.py` | xi of the free operator i d^3: 5/6 for lambda > 0, 1/6 for lambda < 0 | residues against numerical integral |
 | `check_xi_m2.py` | Proposition 5.1 (genus one, q_1 = -3 wp(x + omega_3)): Green's function formula, Herglotz property, xi = 1/2 on the band, xi(-lambda) = 1 - xi(lambda), xi = 5/6 + (sqrt 3 / 6 pi) q_1 lambda^(-2/3) + ... | monodromy matrix by ODE integration (double precision, |lambda| <= 1000); sign fixed on the free operator |
 | `check_boundary_xi.py` | Lemma 2.3 (Weyl solutions), Theorem 4.2 (boundary values of the Green's function on the real axis at high energy, and its expansion there), Corollary 4.3 (expansion of xi on the real axis to order abs(lambda)^(-5/3)), Theorem 4.4 (first trace formula, both forms) | ODE integration of the two Weyl solutions, for a periodic and a quasi-periodic potential with no curve, abs(lambda) up to 1e7 (about 2 minutes). Principal-value trace formula: 1.759784 against (2/3) p = 1.759763 |
+| `check_center.py` | Theorem 4.5 (the spectrum at high energy): three lines of solutions and their Lagrange forms, the one bounded solution phi, the Green's function off the diagonal on the real axis, the spectral density phi(x) conj(phi(x')) / (2 pi), and the eigenfunction expansion | Floquet solutions of a periodic potential with no curve; the kernel at lambda + 1e-7 i from Lemma 2.3 alone; and, independent of the paper's formulas, the eigenvalues and eigenvectors of H on a circle of length 60 (a Hermitian matrix of size 1801): agreement 4e-11 (about 1 minute) |
 | `check_commuting.py` | Lemma 5.3 and Proposition 5.4: for a symmetric Q commuting with H, B(Qu, v) = B(u, Qv), and xi = 1/2 where the three eigenvalues of Q are real. Examples: genus 4 (q_1 = -24 wp(x + omega_3), q_0 = 0, Q = i P_5) and genus 1 with q_0 not constant | exact (sympy) for the commutator, the symmetry, the form identity and the curve; numerical for the Green's function (about 1 minute) |
+| `check_borg.py` | Section 6: Lemma 6.1 (the coefficients d_6, d_7, d_8 of log(G_H/G_0)), Theorem 6.2 (xi is the free xi-function, up to a shift, only for q_1 = 0 and constant p) and Theorem 6.3 (xi does not depend on x only for constant q_1 and p) | exact (sympy, with the recursion of `checks/check2.py`); 40 digits for constant coefficients; ODE integration for three examples (about 1 minute) |
 | `search_elliptic.py` | The search behind the genus-4 example: for q_1 = -s wp(x), q_0 = 0, an operator of order 4 commutes with L_3 only for s = 3, and one of order 5 for s = 3 and s = 24 | exact (sympy), a few seconds |
 | `check_reality_flows.py` | Section 2: P_r^* = (-1)^r P_r, and the flow t_r keeps q_1 real and q_0 imaginary for real t_r (r odd) or imaginary t_r (r even), for r = 1, 2, 4, 5, 7, 8 | exact, L_3^(1/3) as a pseudo-differential series |
 | `check_trace_xi.py` | Theorem 4.4(i) (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
@@ -172,6 +182,27 @@ State on 2026-12-15 (third session). The numbering of Section 4 changed: the fir
 - Lemma 5.3 and Proposition 5.4 (new, proved): `xi = 1/2` for algebro-geometric coefficients of any genus, on the set
   where the three points of the curve over `lambda` are real in the sense of the symmetric operator `Q = i^m P_m`.
   No period is needed. Test case of genus 4, found by a symbolic search: `q_1 = -24 wp(x + omega_3)`, `q_0 = 0`.
+- Section 6 (new on 2026-12-15, fourth session, proved): two theorems of Borg type, with `q_0 = i p`.
+  - Theorem 6.2: `q_1 = 0` and `p` constant, if and only if `xi(lambda, x) = xi_0(lambda + c)` for all `x`, if and
+    only if `xi(lambda, x) - xi_0(lambda) = o(lambda^(-5/3))` as `lambda -> +infinity` for every `x`.
+  - Theorem 6.3: `q_1` and `p` constant, if and only if `xi(lambda, x)` does not depend on `x`, if and only if
+    `xi(lambda, x) - xi(lambda, x') = o(lambda^(-8/3))` as `lambda -> +infinity` for all `x`, `x'`. The order `8/3` is
+    sharp: for `q_1 = c > 0` and `p = k/c + A cos(sqrt(c) x + phi)` the difference is of exactly that order.
+- Theorem 4.5 (new on 2026-12-15, fifth session, proved): the spectrum at high energy, for coefficients that are
+  only bounded (`q_1`, `q_1'`, `p`; no smoothness, periodicity or decay). Let
+  `M = max(sup abs(q_1)^(1/2), (sup abs(q_1') + sup abs(p))^(1/3))`. There is an absolute constant `C` such that for
+  real `abs(lambda) >= C M^3`:
+  - `H u = lambda u` has exactly one bounded solution `phi` up to a factor; the other two grow or decay at the rate
+    `(sqrt3 / 2) abs(lambda)^(1/3)`. The Lagrange form is negative on `phi`, and with `B(phi, phi) = -1`,
+    `abs(phi(x))^2 = (1/3) abs(lambda)^(-2/3) (1 + O(M^2 abs(lambda)^(-2/3)))` uniformly in `x`.
+  - The Green's function extends continuously to the real axis, off the diagonal too, and
+    `(G(x, x') - conj(G(x', x))) / (2 pi i) = phi(x) conj(phi(x')) / (2 pi)`.
+  - So the spectrum of `H` contains `abs(lambda) > C M^3`, and is purely absolutely continuous and of multiplicity one
+    there. `f -> int conj(phi(x, lambda)) f(x) dx` is the eigenfunction expansion.
+  - Compared with Grébert, Guillot and Klopp (J. Differential Equations 135 (1997), read as the preprint
+    mp_arc 97-9): they prove the same conclusion for quasi-periodic analytic coefficients with Diophantine
+    frequencies, for every odd order, by a KAM method. Whether Theorem 4.5 is in the literature was not checked
+    beyond that paper; Behncke and Hinton (Proc. London Math. Soc. 2008) is the next one to read.
 - Not checked against the literature: all of the above. See the status blocks in the draft.
 - The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second
   paper", with a note on moving between computers (the latest work is on the branch `update-2026-12-15-b`).

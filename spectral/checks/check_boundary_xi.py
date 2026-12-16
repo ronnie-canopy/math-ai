@@ -120,86 +120,91 @@ def xi_minus_free(lam: float, x0: float, pot: Potential) -> float:
     return log_ratio(lam=lam, x0=x0, pot=pot).imag / np.pi
 
 
-X0: float = float(sys.argv[1]) if len(sys.argv) > 1 else 0.3
-PER: Potential = periodic()
-QP: Potential = quasi_periodic()
+def main() -> None:
+    X0: float = float(sys.argv[1]) if len(sys.argv) > 1 else 0.3
+    PER: Potential = periodic()
+    QP: Potential = quasi_periodic()
 
-print("== 1: the formula with the two dominant solutions against the resolvent from the monodromy matrix (periodic)")
-worst = 0.0
-for lam in (30 + 5j, -80 + 1j, 200 + 0.3j, 40j, 60 + 1e-7j, -150 + 1e-7j, 300 + 1e-7j, -300 + 1e-7j):
-    lam_dom = complex(lam.real, 0.0) if lam.imag < 1e-6 else lam  # on the real axis the new formula needs no i eps
-    a, b = green_dominant(lam=lam_dom, x0=X0, pot=PER), green_monodromy(lam=lam, x0=X0, pot=PER)
-    worst = max(worst, abs(a - b) / abs(b))
-    print(f"   lam = {lam!s:>14}  G_H = {a:.9f}  relative difference {abs(a - b) / abs(b):.1e}")
-assert worst < 2e-6, worst
+    print("== 1: the formula with the two dominant solutions against the resolvent from the monodromy matrix (periodic)")
+    worst = 0.0
+    for lam in (30 + 5j, -80 + 1j, 200 + 0.3j, 40j, 60 + 1e-7j, -150 + 1e-7j, 300 + 1e-7j, -300 + 1e-7j):
+        lam_dom = complex(lam.real, 0.0) if lam.imag < 1e-6 else lam  # on the real axis the new formula needs no i eps
+        a, b = green_dominant(lam=lam_dom, x0=X0, pot=PER), green_monodromy(lam=lam, x0=X0, pot=PER)
+        worst = max(worst, abs(a - b) / abs(b))
+        print(f"   lam = {lam!s:>14}  G_H = {a:.9f}  relative difference {abs(a - b) / abs(b):.1e}")
+    assert worst < 2e-6, worst
 
-print("\n== 2, 3: remainders on the real axis. r = log(G_H/G_0) - (a_4 zeta^-2 + a_5 zeta^-3 - a_4^2/2 zeta^-4)")
-print("   columns, for lam > 0 and lam < 0: r zeta^5 (-> c_5 = (2i/9)(p'' + q_1 p), since a_7 = (4/9) q_0 q_1 + (2/9) q_0''),")
-print("            (xi - xi_0 - first term) |lam|^(4/3) / q_1^2  (-> -+ sqrt(3)/(36 pi) = -+0.015315);")
-print("            then the even part of xi - xi_0 times |lam|^(5/3)  (-> -(2 sqrt(3)/(9 pi)) (p'' + q_1 p))")
-STEP: float = 10 ** (1 / 3)  # the corrections are one power of zeta smaller, and lam grows by 10 per row
-for name, pot in (("periodic", PER), ("quasi-periodic", QP)):
-    q1_0 = pot[0](X0)
-    c5 = 2j / 9 * (pot[3](X0) + q1_0 * pot[2](X0))
-    even_limit = -2 * ROOT3 / (9 * np.pi) * (pot[3](X0) + q1_0 * pot[2](X0))
-    print(f"   {name}: q_1 = {q1_0:.5f}, p = {pot[2](X0):.5f}, c_5 = {c5:.4f}, limit of the even part = {even_limit:.4f}")
-    table: list[list[complex]] = []
-    for lam in (1e3, 1e4, 1e5, 1e6, 1e7):
-        row: list[complex] = []
-        for sgn in (1, -1):
-            r = log_ratio(lam=sgn * lam, x0=X0, pot=pot) - series(lam=sgn * lam, x0=X0, pot=pot)
-            d = xi_minus_free(lam=sgn * lam, x0=X0, pot=pot)
-            first = sgn * ROOT3 / (6 * np.pi) * q1_0 * lam ** (-2 / 3)
-            row += [r * zeta_plus(sgn * lam) ** 5, (d - first) * lam ** (4 / 3) / q1_0**2]
-        even = xi_minus_free(lam=lam, x0=X0, pot=pot) + xi_minus_free(lam=-lam, x0=X0, pot=pot)
-        row.append(even * lam ** (5 / 3))
-        table.append(row)
-        print(f"     |lam| = {lam:.0e}:  +: {row[0]:9.3f} {row[1].real:+.6f}   -: {row[2]:9.3f} {row[3].real:+.6f}   even: {row[4].real:+.4f}")
-    # Richardson extrapolation of the last two rows, for an error proportional to 1/zeta
-    limit = [(b * STEP - a) / (STEP - 1) for a, b in zip(table[-2], table[-1], strict=True)]
-    c2 = ROOT3 / (36 * np.pi)
-    print(f"     extrapolated:   +: {limit[0]:9.3f} {limit[1].real:+.6f}   -: {limit[2]:9.3f} {limit[3].real:+.6f}   even: {table[-1][4].real:+.4f}")
-    assert abs(limit[1] + c2) < 0.01 * c2 and abs(limit[3] - c2) < 0.01 * c2, "second term of xi"
-    assert abs(limit[0] - c5) < 0.03 * abs(c5) and abs(limit[2] - c5) < 0.03 * abs(c5), "coefficient of zeta^-5"
-    assert abs(table[-1][4] - even_limit) < 0.002 * abs(even_limit), "even part of xi - xi_0"
+    print("\n== 2, 3: remainders on the real axis. r = log(G_H/G_0) - (a_4 zeta^-2 + a_5 zeta^-3 - a_4^2/2 zeta^-4)")
+    print("   columns, for lam > 0 and lam < 0: r zeta^5 (-> c_5 = (2i/9)(p'' + q_1 p), since a_7 = (4/9) q_0 q_1 + (2/9) q_0''),")
+    print("            (xi - xi_0 - first term) |lam|^(4/3) / q_1^2  (-> -+ sqrt(3)/(36 pi) = -+0.015315);")
+    print("            then the even part of xi - xi_0 times |lam|^(5/3)  (-> -(2 sqrt(3)/(9 pi)) (p'' + q_1 p))")
+    STEP: float = 10 ** (1 / 3)  # the corrections are one power of zeta smaller, and lam grows by 10 per row
+    for name, pot in (("periodic", PER), ("quasi-periodic", QP)):
+        q1_0 = pot[0](X0)
+        c5 = 2j / 9 * (pot[3](X0) + q1_0 * pot[2](X0))
+        even_limit = -2 * ROOT3 / (9 * np.pi) * (pot[3](X0) + q1_0 * pot[2](X0))
+        print(f"   {name}: q_1 = {q1_0:.5f}, p = {pot[2](X0):.5f}, c_5 = {c5:.4f}, limit of the even part = {even_limit:.4f}")
+        table: list[list[complex]] = []
+        for lam in (1e3, 1e4, 1e5, 1e6, 1e7):
+            row: list[complex] = []
+            for sgn in (1, -1):
+                r = log_ratio(lam=sgn * lam, x0=X0, pot=pot) - series(lam=sgn * lam, x0=X0, pot=pot)
+                d = xi_minus_free(lam=sgn * lam, x0=X0, pot=pot)
+                first = sgn * ROOT3 / (6 * np.pi) * q1_0 * lam ** (-2 / 3)
+                row += [r * zeta_plus(sgn * lam) ** 5, (d - first) * lam ** (4 / 3) / q1_0**2]
+            even = xi_minus_free(lam=lam, x0=X0, pot=pot) + xi_minus_free(lam=-lam, x0=X0, pot=pot)
+            row.append(even * lam ** (5 / 3))
+            table.append(row)
+            print(f"     |lam| = {lam:.0e}:  +: {row[0]:9.3f} {row[1].real:+.6f}   -: {row[2]:9.3f} {row[3].real:+.6f}   even: {row[4].real:+.4f}")
+        # Richardson extrapolation of the last two rows, for an error proportional to 1/zeta
+        limit = [(b * STEP - a) / (STEP - 1) for a, b in zip(table[-2], table[-1], strict=True)]
+        c2 = ROOT3 / (36 * np.pi)
+        print(f"     extrapolated:   +: {limit[0]:9.3f} {limit[1].real:+.6f}   -: {limit[2]:9.3f} {limit[3].real:+.6f}   even: {table[-1][4].real:+.4f}")
+        assert abs(limit[1] + c2) < 0.01 * c2 and abs(limit[3] - c2) < 0.01 * c2, "second term of xi"
+        assert abs(limit[0] - c5) < 0.03 * abs(c5) and abs(limit[2] - c5) < 0.03 * abs(c5), "coefficient of zeta^-5"
+        assert abs(table[-1][4] - even_limit) < 0.002 * abs(even_limit), "even part of xi - xi_0"
 
-print("\n== 4: trace formula, lim int_{-R}^{R} (xi - xi_0) dlam = (2/3) p(x0), periodic potential")
-target = 2 / 3 * PER[2](X0)
-R0, R1 = 300.0, 1e7
-t0 = time.time()
-u = np.linspace(-np.arcsinh(R0 / 2), np.arcsinh(R0 / 2), 4001)
-lams = 2 * np.sinh(u)  # dense near 0, where xi has structure
-xi = np.array([np.angle(green_monodromy(lam=complex(lam, 1e-7), x0=X0, pot=PER)) / np.pi for lam in lams])
-assert xi.min() > -1e-6 and xi.max() < 1 + 1e-6
-w = 2 * np.cosh(u) * (u[1] - u[0])
-w[0] /= 2
-w[-1] /= 2
-low = float(np.sum(w * (xi - np.where(lams > 0, 5 / 6, 1 / 6))))
-# R0 < |lam| < R1: the even part e(lam) = (xi - xi_0)(lam) + (xi - xi_0)(-lam), integrated in t = log(lam) by Simpson
-t = np.linspace(np.log(R0), np.log(R1), 401)
-e = np.array([xi_minus_free(lam=float(np.exp(s)), x0=X0, pot=PER) + xi_minus_free(lam=-float(np.exp(s)), x0=X0, pot=PER)
-              for s in t])
-f = e * np.exp(t)
-h = t[1] - t[0]
-high = float(h / 3 * (f[0] + f[-1] + 4 * np.sum(f[1:-1:2]) + 2 * np.sum(f[2:-1:2])))
-tail = float(e[-1] * R1 ** (5 / 3) * 1.5 * R1 ** (-2 / 3))  # e ~ c lam^(-5/3) beyond R1
-total = low + high + tail
-print(f"   |lam| < {R0:.0f} (monodromy, {len(lams)} points): {low:.6f};  {R0:.0f} < |lam| < {R1:.0e}: {high:+.6f};  tail: {tail:+.6f}")
-print(f"   total {total:.6f},  target (2/3) p(x0) = {target:.6f},  difference {total - target:+.1e}   ({time.time() - t0:.0f} s)")
-assert abs(total - target) < 5e-3
+    print("\n== 4: trace formula, lim int_{-R}^{R} (xi - xi_0) dlam = (2/3) p(x0), periodic potential")
+    target = 2 / 3 * PER[2](X0)
+    R0, R1 = 300.0, 1e7
+    t0 = time.time()
+    u = np.linspace(-np.arcsinh(R0 / 2), np.arcsinh(R0 / 2), 4001)
+    lams = 2 * np.sinh(u)  # dense near 0, where xi has structure
+    xi = np.array([np.angle(green_monodromy(lam=complex(lam, 1e-7), x0=X0, pot=PER)) / np.pi for lam in lams])
+    assert xi.min() > -1e-6 and xi.max() < 1 + 1e-6
+    w = 2 * np.cosh(u) * (u[1] - u[0])
+    w[0] /= 2
+    w[-1] /= 2
+    low = float(np.sum(w * (xi - np.where(lams > 0, 5 / 6, 1 / 6))))
+    # R0 < |lam| < R1: the even part e(lam) = (xi - xi_0)(lam) + (xi - xi_0)(-lam), integrated in t = log(lam) by Simpson
+    t = np.linspace(np.log(R0), np.log(R1), 401)
+    e = np.array([xi_minus_free(lam=float(np.exp(s)), x0=X0, pot=PER) + xi_minus_free(lam=-float(np.exp(s)), x0=X0, pot=PER)
+                  for s in t])
+    f = e * np.exp(t)
+    h = t[1] - t[0]
+    high = float(h / 3 * (f[0] + f[-1] + 4 * np.sum(f[1:-1:2]) + 2 * np.sum(f[2:-1:2])))
+    tail = float(e[-1] * R1 ** (5 / 3) * 1.5 * R1 ** (-2 / 3))  # e ~ c lam^(-5/3) beyond R1
+    total = low + high + tail
+    print(f"   |lam| < {R0:.0f} (monodromy, {len(lams)} points): {low:.6f};  {R0:.0f} < |lam| < {R1:.0e}: {high:+.6f};  tail: {tail:+.6f}")
+    print(f"   total {total:.6f},  target (2/3) p(x0) = {target:.6f},  difference {total - target:+.1e}   ({time.time() - t0:.0f} s)")
+    assert abs(total - target) < 5e-3
 
-print("\n== 5: y Im log(G_H/G_0)(i y) = (2/3) p + (2/9)(p'' + q_1 p) y^(-2/3) + O(y^(-4/3))")
-for name, pot in (("periodic", PER), ("quasi-periodic", QP)):
-    lead = 2 / 3 * pot[2](X0)
-    second = 2 / 9 * (pot[3](X0) + pot[0](X0) * pot[2](X0))
-    print(f"   {name}: (2/3) p = {lead:.6f}, (2/9)(p'' + q_1 p) = {second:.5f}")
-    rests: list[float] = []
-    for y in (1e3, 1e4, 1e5, 1e6):
-        value = y * log_ratio(lam=1j * y, x0=X0, pot=pot).imag
-        rests.append((value - lead - second * y ** (-2 / 3)) * y)
-        print(f"     y = {y:.0e}:  {value:.7f}   without the second term {value - lead:+.2e}   remainder times y: {rests[-1]:+.3f}")
-    # the coefficients a_k are real for even k and imaginary for odd k, so there is no term of order 1/y:
-    # (remainder times y) tends to zero
-    assert all(abs(b) < abs(a) for a, b in itertools.pairwise(rests)), rests
-    assert abs(rests[-1]) < 0.05, rests
-print("\nALL PASS")
+    print("\n== 5: y Im log(G_H/G_0)(i y) = (2/3) p + (2/9)(p'' + q_1 p) y^(-2/3) + O(y^(-4/3))")
+    for name, pot in (("periodic", PER), ("quasi-periodic", QP)):
+        lead = 2 / 3 * pot[2](X0)
+        second = 2 / 9 * (pot[3](X0) + pot[0](X0) * pot[2](X0))
+        print(f"   {name}: (2/3) p = {lead:.6f}, (2/9)(p'' + q_1 p) = {second:.5f}")
+        rests: list[float] = []
+        for y in (1e3, 1e4, 1e5, 1e6):
+            value = y * log_ratio(lam=1j * y, x0=X0, pot=pot).imag
+            rests.append((value - lead - second * y ** (-2 / 3)) * y)
+            print(f"     y = {y:.0e}:  {value:.7f}   without the second term {value - lead:+.2e}   remainder times y: {rests[-1]:+.3f}")
+        # the coefficients a_k are real for even k and imaginary for odd k, so there is no term of order 1/y:
+        # (remainder times y) tends to zero
+        assert all(abs(b) < abs(a) for a, b in itertools.pairwise(rests)), rests
+        assert abs(rests[-1]) < 0.05, rests
+    print("\nALL PASS")
+
+
+if __name__ == "__main__":
+    main()

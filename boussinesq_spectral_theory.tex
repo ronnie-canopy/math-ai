@@ -366,6 +366,187 @@ to $\log(G_H/G_0)(iy)$, and with $a=\frac{\sqrt3}{6\pi}q_1$ from \eqref{eq:xiexp
 \eqref{eq:logexp}. In the same way the even tail $b|\lambda|^{-5/3}$, $b=-\frac{\sqrt3}{9\pi}(p''+q_1p)$, contributes
 $-\frac{2\pi}{\sqrt3}\,b\,y^{-2/3}$ to the left side of (i), which is the second term there.
 
+\subsection*{The spectrum at high energy}
+For real $\lambda$ the form $B(u,v)$ of two solutions of $Hu=\lambda u$ does not depend on $x$, by
+\eqref{eq:lagrange}. With this, the splitting of Theorem~\ref{thm:boundary} gives the whole Green's function on the
+real axis at high energy, not only its diagonal, and the spectral resolution of $H$ there. No smoothness,
+periodicity or decay of the coefficients is needed. Let
+\[
+M=\max\Bigl(\|q_1\|_\infty^{1/2},\ \bigl(\|q_1'\|_\infty+\|p\|_\infty\bigr)^{1/3}\Bigr).
+\]
+
+\begin{theorem}[spectrum at high energy]\label{thm:ac}
+Let $q_1$ and $p$ be real, with $q_1$, $q_1'$ and $p$ bounded. There is an absolute constant $C$ such that the
+following holds for every real $\lambda\ne0$ with $|\lambda|\ge CM^3$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$, and
+write $w_u=(u,u',u'')$ for the jet of a solution.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is the sum of three lines,
+$K^u(\lambda)\oplus K^c(\lambda)\oplus K^{ss}(\lambda)$: $K^u$ is the line of Theorem~\ref{thm:boundary}(i), on which
+$e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ is bounded on $[0,\infty)$; and on $K^c$,
+$e^{-\mu|x|}w_u$ is bounded on $\R$. The space $K^s$ of Theorem~\ref{thm:boundary}(i) is $K^c\oplus K^{ss}$.
+\item[(ii)] Let $\psi$, $\varphi$, $\chi$ span $K^u$, $K^c$, $K^{ss}$. Then
+\[
+B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 .
+\]
+\item[(iii)] $\varphi$ is bounded and has no zeros: if $B(\varphi,\varphi)=-1$, then
+\[
+|\varphi(x)|^2=\tfrac13|\lambda|^{-2/3}\bigl(1+O(M^2|\lambda|^{-2/3})\bigr)
+\]
+uniformly in $x\in\R$, with an absolute constant.
+\item[(iv)] For all $x,x'$ the Green's function $G_H(x,x',\cdot)$ extends continuously from the upper half plane to
+these $\lambda$, locally uniformly in $(x,x')$. With $B(\varphi,\varphi)=-1$ the extension is
+\[
+G_H(x,x',\lambda+i0)=\begin{cases}
+\dfrac{i\,\psi(x)\overline{\chi(x')}}{B(\psi,\chi)},&x\le x',\\[2ex]
+i\,\varphi(x)\overline{\varphi(x')}-\dfrac{i\,\chi(x)\overline{\psi(x')}}{B(\chi,\psi)},&x\ge x'.
+\end{cases}
+\]
+\item[(v)] For all $x,x'$,
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=\frac1{2\pi}\,\varphi(x)\overline{\varphi(x')} .
+\]
+In particular $\operatorname{Im}G_H(x,x,\lambda+i0)=\frac12|\varphi(x)|^2$.
+\item[(vi)] Let $\Sigma=\{\lambda\in\R:\ |\lambda|>CM^3\}$, let $E$ be the spectral resolution of $H$, and choose
+$\varphi(\cdot,\lambda)$ with $B(\varphi,\varphi)=-1$ and $\varphi(0,\lambda)>0$. For $f\in L^2(\R)$ with compact
+support let $\hat f(\lambda)=\int_\R\overline{\varphi(x,\lambda)}f(x)\,dx$. Then for such $f$, $g$ and every Borel
+set $\Delta\subset\Sigma$,
+\[
+\langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\overline{\hat f(\lambda)}\,\hat g(\lambda)\,d\lambda ,
+\]
+and $f\mapsto\hat f$ extends to a unitary map of the range of $E(\Sigma)$ onto $L^2(\Sigma,\frac{d\lambda}{2\pi})$
+that carries $H$ to the multiplication by $\lambda$. So $\Sigma$ belongs to the spectrum of $H$, and in $\Sigma$ the
+spectrum is purely absolutely continuous and of multiplicity one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Scaling.} For $s>0$ let $\tilde q_1(x)=s^2q_1(sx)$, $\tilde p(x)=s^3p(sx)$ and $\tilde u(x)=u(sx)$. Then
+$\tilde H\tilde u=s^3(Hu)(s\,\cdot)$, the form $B$ is multiplied by $s^2$, and $\tilde M=sM$. All statements are
+invariant under this change, with $\lambda$ replaced by $s^3\lambda$. With $s=1/M$ it is enough to prove them for
+$\|q_1\|_\infty$, $\|q_1'\|_\infty$, $\|p\|_\infty\le1$ and $|\lambda|\ge C$. If $M=0$, $H$ is the free operator and
+everything below holds for all $\lambda\ne0$.
+
+\emph{(i).} We use the proof of Theorem~\ref{thm:boundary} with $T_N=1$: for $w=DVv$ the equation is
+$v'=(\zeta\Omega+R_1)v$ with $|R_1|\le c\,|\zeta|^{-1}$, where $c$ is absolute because the coefficients are bounded by
+one. The exponents $\omega^j\zeta$ have the real parts $\frac{\sqrt3}2|\zeta|$, $0$ and $-\frac{\sqrt3}2|\zeta|$,
+in an order that depends on the sign of $\lambda$; let $e_c$ and $e_{ss}$ be the unit vectors that belong to the
+second and the third. The shift $v=e^{\mu x}\tilde v$ gives $K^s$ and $K^u$, as before. The shift
+$v=e^{-\mu x}\tilde v$ gives in the same way an exponential dichotomy whose projector is $E_{ss}+O(\zeta^{-2})$,
+where $E_{ss}$ is the projector on $e_{ss}$. Its range is a line $K^{ss}$, on which $e^{\mu x}w_u$ is bounded on
+$[0,\infty)$, and its kernel a plane $K^{cu}$, on which $e^{\mu x}w_u$ is bounded on $(-\infty,0]$. As in
+\eqref{eq:rates},
+\begin{equation}\label{eq:rates2}
+\begin{aligned}
+|w_u(x)|&\le Ce^{-(\mu+a)(x-x')}|w_u(x')|&&(x\ge x',\ u\in K^{ss}),\\
+|w_u(x)|&\le Ce^{(\mu-a)(x'-x)}|w_u(x')|&&(x\le x',\ u\in K^{cu}).
+\end{aligned}
+\end{equation}
+Clearly $K^{ss}\subset K^s$ and $K^u\subset K^{cu}$, and $K^{ss}\cap K^{cu}=0$. So the planes $K^s$ and $K^{cu}$ are
+different, $K^c=K^s\cap K^{cu}$ is a line, it consists of the solutions with $e^{-\mu|x|}w_u$ bounded,
+$K^s=K^c\oplus K^{ss}$, and the three lines span the space.
+
+\emph{(ii).} All six numbers are constants. By \eqref{eq:rates} the jet of $\psi$ tends to zero at $-\infty$, so
+$B(\psi,\psi)=0$, and by \eqref{eq:rates2} $B(\chi,\chi)=0$. For $x\le0$ we have $|w_\psi(x)|\le Ce^{(\mu+a)x}$ and
+$|w_\varphi(x)|\le Ce^{-(\mu-a)x}$, so $B(\varphi,\psi)=0$; in the same way $B(\varphi,\chi)=0$ from $x\ge0$. On the
+space of solutions $B$ is nondegenerate with signature $(1,2)$, by Lemma~\ref{lem:lagrange}. Its matrix in the basis
+$\psi,\varphi,\chi$ has only the entries $B(\psi,\chi)$, its conjugate and $B(\varphi,\varphi)$. So both are
+different from zero; the form on the span of $\psi$ and $\chi$ has signature $(1,1)$, and therefore
+$B(\varphi,\varphi)<0$.
+
+\emph{(iii).} In the coordinates $v$ the projector on $K^c$ along $K^u\oplus K^{ss}$ is the difference of the
+projectors of the two dichotomies, $E_c+O(\zeta^{-2})$ uniformly in $x$, where $E_c$ is the projector on $e_c$. So the jet of $\varphi$ at $x$ is
+$c(x)\,DV(e_c+O(\zeta^{-2}))$ with a scalar $c(x)$. Now $DVe_c=(1,ik,-k^2)^T$, where $ik$ is the purely imaginary
+cube root of $z$, so that $k$ is the real cube root of $\lambda$; and $DV$ maps a vector of size $O(\zeta^{-2})$ to
+$(O(k^{-2}),O(k^{-1}),O(1))^T$. So $w_\varphi=c(x)\,(1+O(k^{-2}),\ ik+O(k^{-1}),\ -k^2+O(1))^T$, and by the matrix of
+$B$,
+\[
+B(\varphi,\varphi)=|c(x)|^2\bigl(-3k^2+O(1)\bigr),\qquad|\varphi(x)|^2=|c(x)|^2\bigl(1+O(k^{-2})\bigr).
+\]
+For the free operator $\varphi=e^{ikx}$ and $B(\varphi,\varphi)=-3k^2$.
+
+\emph{(iv).} Let $\operatorname{Im}\lambda>0$, $g=G_H(\cdot,x',\lambda)$, and let $w_L$, $w_R$ be the jets of $g$ at
+$x'$ from the left and from the right, as in the proof of Lemma~\ref{lem:weyl}. Then $w_L\in K^u(\lambda)$. If
+$u\in N_+(\lambda)$ and $\chi_+$ spans $N_+(\bar\lambda)$, then $B(u,\chi_+)$ is constant by \eqref{eq:lagrange} and
+tends to zero at $+\infty$; so $N_+(\lambda)$ lies in the kernel of $B(\cdot,\chi_+)$, which is $K^s(\lambda)$ by the
+proof of Theorem~\ref{thm:boundary}. So $w_R\in K^s(\lambda)$, and $w_R-w_L=-ie_3$ gives
+\[
+w_R=-i\,\Pi^s(x',\lambda)e_3,\qquad w_L=i\,(1-\Pi^s(x',\lambda))e_3 .
+\]
+$G_H(x,x',\lambda)$ is the first component of the solution with the jet $w_R$ at $x'$ if $x\ge x'$, and $w_L$ if
+$x\le x'$. The solutions depend continuously on $(x,x')$ and analytically on $\lambda$, and $\Pi^s(x',\lambda)$ is
+continuous on $\operatorname{Im}\lambda\ge0$, $|\lambda|\ge C$, jointly with $x'$, because the projector at $x'$ is
+the projector at $0$ conjugated by the transfer matrix from $0$ to $x'$. This gives the continuous extension. On the real axis, by (ii),
+\[
+(1-\Pi^s)u=\psi\,\frac{B(u,\chi)}{B(\psi,\chi)},\qquad
+\Pi^su=\varphi\,\frac{B(u,\varphi)}{B(\varphi,\varphi)}+\chi\,\frac{B(u,\psi)}{B(\chi,\psi)} ,
+\]
+because the right sides have the correct values on $\psi$, $\varphi$ and $\chi$. If the jet of $u$ at $x'$ is $e_3$,
+then $B(u,v)=\overline{v(x')}$ by the matrix of $B$. This gives the two formulas.
+
+\emph{(v).} Let $b=B(\psi,\chi)$ and $x\le x'$. By (iv), $G_H(x,x',\lambda+i0)=i\psi(x)\overline{\chi(x')}/b$ and
+$\overline{G_H(x',x,\lambda+i0)}=-i\varphi(x)\overline{\varphi(x')}+i\psi(x)\overline{\chi(x')}/b$. The difference is
+$i\varphi(x)\overline{\varphi(x')}$. The left side of (v) is Hermitian in $(x,x')$, and so is the right side; so the
+formula holds for $x\ge x'$ as well.
+
+\emph{(vi).} The jet of $\varphi(\cdot,\lambda)$ at $0$ spans the range of a projector that is continuous in
+$\lambda$, so $\varphi(x,\lambda)$ is continuous in $(x,\lambda)$. Let $f\in L^2(\R)$ have compact support. By (iv)
+the Herglotz function $\langle f,(H-\lambda)^{-1}f\rangle=\iint\overline{f(x)}\,G_H(x,x',\lambda)f(x')\,dx\,dx'$
+extends continuously to $\Sigma$. So its measure $\langle f,E(\cdot)f\rangle$ is absolutely continuous on $\Sigma$,
+with the density $\frac1\pi$ times the imaginary part of the extension. Written as $\frac1{2\pi i}$ times the
+difference of the extension and its complex conjugate, this density is the integral of $\overline{f(x)}f(x')$
+against the left side of (v), which is $\frac1{2\pi}|\hat f(\lambda)|^2$. The formula for
+$\langle f,E(\Delta)g\rangle$ follows by polarization. On the linear span of the vectors $E(\Delta)f$ define
+$U\sum_jE(\Delta_j)f_j=\sum_j1_{\Delta_j}\hat f_j$. By the formula, $U$ preserves the norm, so it is well defined and
+extends to an isometry of the range of $E(\Sigma)$ into $L^2(\Sigma,\frac{d\lambda}{2\pi})$, with
+$UE(\Delta)=1_\Delta U$. If $h$ is orthogonal to its range, then $\int_\Delta\bar h\hat f\,d\lambda=0$ for all
+$\Delta$, so $\bar h\hat f=0$ almost everywhere, for every $f$. For every $\lambda$ there is an interval with
+rational end points on which the integral of $\overline{\varphi(\cdot,\lambda)}$ is not zero. So $h=0$ almost
+everywhere, and $U$ is unitary. The absolutely continuous subspace of $H$ is closed and contains every $E(\Delta)f$,
+so it contains the range of $E(\Sigma)$.
+\end{proof}
+
+For the free operator $\varphi(x,\lambda)=e^{ikx}/(\sqrt3|k|)$ with $k^3=\lambda$, and (vi) is the Plancherel theorem,
+since $d\lambda=3k^2dk$. For periodic coefficients $\varphi$ is the Floquet solution whose multiplier has modulus
+one. In general $H$ has, at high energy, one bounded solution and no pair of solutions that could interact: the
+other two grow or decay at the rate $\frac{\sqrt3}2|\lambda|^{1/3}$, and the conserved form $B$ is definite on
+$K^c$. This is the reason why bounded coefficients of any kind, random ones included, do not change the nature of
+the spectrum there, in contrast to Schr\"odinger operators.
+
+\begin{status}
+Theorem~\ref{thm:ac} is proved above; it was added on 2026-12-15. Tested by \texttt{spectral/checks/check\_center.py}
+for $q_1=4\cos2\pi x+2\sin4\pi x$, $p=3\sin2\pi x+1+\frac32\cos4\pi x$, which has period one and no curve. (A) At $\lambda=\pm40,\pm150,\pm600,\pm2500$ the three Floquet
+multipliers have modulus $>1$, $1$ (to $10^{-11}$), $<1$; the five entries of the matrix of $B$ that should vanish
+do, to $10^{-10}$; $B(\varphi,\varphi)<0$; $\operatorname{Im}G_H(x,x,\lambda+i0)$, computed from $\psi$ and $\chi$
+alone, is $|\varphi(x)|^2/(2|B(\varphi,\varphi)|)$ to $10^{-10}$; and $3|\lambda|^{2/3}|\varphi(x)|^2-1$ is
+$-\frac13q_1(x)|\lambda|^{-2/3}$ up to $O(|\lambda|^{-1})$. (B) The left side of (v) at $\lambda+10^{-7}i$, computed
+from Lemma~\ref{lem:weyl} and the jump of $g''$ only, agrees with the right side to $3\cdot10^{-9}$ at five triples
+$(\lambda,x,x')$. (C) Independent of all formulas of this paper: $H$ on a circle of length $60$ is a Hermitian
+matrix in a basis of $1801$ exponentials; for a test function $f$ and Gaussian windows $w$ centered at
+$\pm120$ and $\pm400$, the sum $\sum_jw(E_j)|\langle v_j,f\rangle|^2$ over its eigenvalues and eigenvectors agrees with
+$\frac1{2\pi}\int w|\hat f|^2d\lambda$ to $4\cdot10^{-11}$. Not tested: coefficients that are not periodic, and the
+value of the constant $C$, which the proof does not give.
+
+Literature. Gr\'ebert, Guillot and Klopp \cite{GGK} were read as the preprint mp\_arc 97-9; the published version
+was not read. For operators $D^n+p_{n-2}D^{n-2}+\dots+p_0$ of odd order $n$, $D=-i\,d/dt$, with quasi-periodic
+coefficients that are analytic in a strip and have a Diophantine frequency vector, they prove that the spectrum
+contains $|\lambda|\ge f(|p|_r)$ for a continuous increasing $f$ with $f(0)=0$, and is absolutely continuous and
+simple there (their Theorem 1.1); for $n=3$ they prove the same on the set where the operator with averaged
+coefficients has one simple real characteristic root, if the oscillating parts are small (their Theorem 1.2). The
+method is a KAM iteration for Floquet solutions, and then the Green's function and the Titchmarsh--Kodaira theorem.
+Their spectral density is the reciprocal of the Lagrange form of the one bounded solution, as in (v), and their
+introduction gives the same heuristic reason. They state that their proofs rely on quasi-periodicity, and that
+``for general (e.g. random) potentials, it is a classical result that nothing can be said about the perturbation
+of absolutely continuous spectrum''. For $n=3$ and high energy, Theorem~\ref{thm:ac} has their conclusion for all
+bounded coefficients, with the threshold $CM^3$ in place of $f$; it does not contain their Theorem 1.2, and it says
+nothing for $n\ge5$, where the same proof should work (one exponent on the imaginary axis for every odd $n$) but
+was not written. Badanin and Korotyaev \cite{BK1,BK3} have the periodic case with coefficients in $L^1$:
+absolutely continuous spectrum, of multiplicity one at high energy. Whether Theorem~\ref{thm:ac} is new was not
+checked beyond this. Not read, and to read before any claim: Behncke and Hinton, \emph{Eigenfunctions, deficiency
+indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (2008), found by a search
+(asymptotic integration, a different method; whether it treats bounded coefficients on the line is not known to
+us), and Badanin and Korotyaev, arXiv:1105.3545, on small periodic coefficients.
+\end{status}
+
 \begin{status}
 Lemma~\ref{lem:exp}, Theorem~\ref{thm:boundary}, Corollary~\ref{cor:xi} and Theorem~\ref{thm:trace} are proved above.
 An earlier version had Theorem~\ref{thm:trace}(i) with a sketch and (ii) as a conjecture. Tested by
@@ -384,11 +565,7 @@ Theorem~\ref{thm:trace}(i) is tested by the same script for $10^3\le y\le10^6$, 
 $|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$. The coefficient
 $a_7$ is printed by \texttt{checks/check\_nonlinear.py} of the companion paper.
 
-Novelty not checked. Corollary~\ref{cor:xi}(i), applied to $\langle f,(H-\lambda)^{-1}f\rangle$ in place of the
-diagonal, should give that the spectrum of $H$ is purely absolutely continuous outside a compact interval, for all
-bounded $q_1$, $q_1'$, $p$: write this out, and compare with Gr\'ebert, Guillot and Klopp \cite{GGK}, who obtain
-absolutely continuous spectrum for quasi-periodic coefficients by a KAM method (their paper was not read, only its
-zbMATH summary). Gesztesy and Holden
+Novelty not checked. Gesztesy and Holden
 \cite{GH94} derive trace formulas for Lax operators by contour integration. The paper could not be read
 (paywall), but its abstract lists the operators: those of KdV, the nonlinear Schr\"odinger and sine-Gordon equations
 and the infinite Toda lattice, with methods that apply to the AKNS--ZS class; third-order operators are not
@@ -652,10 +829,103 @@ Proposition~\ref{prop:Q} was not checked.
 \end{status}
 
 \section{Uniqueness theorems}
+Borg's theorem says that a periodic Schr\"odinger operator without spectral gaps has a constant potential. The two
+theorems of this section are statements of this type for $H$: the $\xi$-function of the free operator, or a
+$\xi$-function that does not depend on $x$, occurs only for the obvious coefficients. In both it is enough to know
+$\xi(\lambda,x)$ for large positive $\lambda$, to a finite order. Throughout, $q_1$ and $p$ are real, smooth and
+bounded with all derivatives, and $d_j$ are the coefficients of Corollary~\ref{cor:xi}(iv).
+
+\begin{lemma}\label{lem:d8}
+\begin{align*}
+d_6&=\tfrac1{324}\bigl(16q_1^3+60q_1q_1''+45q_1'^2+12q_1''''+108p^2\bigr),\qquad d_7=\tfrac2{27}\,q_1(p''+q_1p),\\
+d_8&=-\tfrac{11}{972}q_1^4-\tfrac19q_1^2q_1''-\tfrac{55}{324}q_1q_1'^2-\tfrac2{27}q_1q_1''''-\tfrac{35}{162}q_1'q_1'''
+-\tfrac{49}{324}q_1''^2-\tfrac1{81}q_1^{(6)}-\tfrac5{27}q_1p^2-\tfrac{10}{27}pp''-\tfrac7{27}p'^2 .
+\end{align*}
+Hence, with $s=\operatorname{sgn}\lambda$, the expansion \eqref{eq:xiexp} continues with
+\[
++\frac{\sqrt3}{27\pi}\,q_1(p''+q_1p)\,|\lambda|^{-7/3}-s\,\frac{\sqrt3}{2\pi}\,d_8\,|\lambda|^{-8/3}+O(|\lambda|^{-10/3}).
+\]
+\end{lemma}
+
+\begin{proof}
+The coefficients $a_8$ and $a_{10}$ come from the recursion of \cite[Theorem 6.1]{Dpaper}, and $a_9=0$. Expand
+$\log(1+a_4t^2+a_5t^3+a_7t^5+a_8t^6+a_{10}t^8)$ in powers of $t=\zeta_+^{-1}$ and multiply the coefficient of $t^j$ by
+$i^{-j}$. For instance the coefficient of $t^7$ is $-a_4a_7+a_4^2a_5=-a_4c_5$. The signs are those of
+Corollary~\ref{cor:xi}(iv): $\epsilon_7=1$ on both half-axes, $\epsilon_8=-s$, and $\epsilon_9=0$.
+\end{proof}
+
+\begin{theorem}[the free operator]\label{thm:borg}
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] $q_1=0$ and $p$ is constant.
+\item[(ii)] There is a real $c$ such that $\xi(\lambda,x)=\xi_0(\lambda+c)$ for all $x$ and all real $\lambda\ne-c$.
+\item[(iii)] For every $x$, $\xi(\lambda,x)-\xi_0(\lambda)=o(\lambda^{-5/3})$ as $\lambda\to+\infty$.
+\end{enumerate}
+In (ii), $c=p$. Moreover $q_1=0$ if and only if $\xi(\lambda,x)-\xi_0(\lambda)=o(\lambda^{-2/3})$ as
+$\lambda\to+\infty$ for every $x$.
+\end{theorem}
+
+\begin{proof}
+If (i) holds, then $H=H_0-p$, so $G_H(x,x,\lambda)=G_0(\lambda+p)$, which is (ii) with $c=p$. If (ii) holds, then
+$\xi(\lambda,x)=\frac56=\xi_0(\lambda)$ for $\lambda>|c|$. Assume (iii). In \eqref{eq:xiexp} the coefficient of
+$\lambda^{-2/3}$ is $\frac{\sqrt3}{6\pi}q_1(x)$, so $q_1=0$. Then the term with $\lambda^{-4/3}$ vanishes, and the
+coefficient of $\lambda^{-5/3}$ is $-\frac{\sqrt3}{9\pi}p''(x)$. So $p''=0$, and a bounded function with $p''=0$ is
+constant.
+\end{proof}
+
+In particular, if for every $x$ the function $\xi(\cdot,x)$ takes only the values $\frac16$ and $\frac56$ of the free
+operator at large positive $\lambda$, then $q_1=0$ and $p$ is constant: $\xi$ is continuous there and tends to
+$\frac56$, so it equals $\frac56$. In case (ii) the trace formula of Theorem~\ref{thm:trace} is the identity
+$\int_\R(\xi_0(\lambda+c)-\xi_0(\lambda))\,d\lambda=\frac23c$.
+
+\begin{theorem}[constant coefficients]\label{thm:const}
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] $q_1$ and $p$ are constant.
+\item[(ii)] For almost every real $\lambda$, $\xi(\lambda,x)$ does not depend on $x$.
+\item[(iii)] For all $x$ and $x'$, $\xi(\lambda,x)-\xi(\lambda,x')=o(\lambda^{-8/3})$ as $\lambda\to+\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If (i) holds, $H$ commutes with translations, so $G_H(x,x,\lambda)$ does not depend on $x$. If (ii) holds, then by
+the continuity in Corollary~\ref{cor:xi}(ii) the difference in (iii) vanishes for large $\lambda$. Assume (iii).
+Then the coefficients of $\lambda^{-2/3}$, $\lambda^{-5/3}$ and $\lambda^{-8/3}$ in the expansion of $\xi$ are constant
+functions of $x$: $q_1=c$, $p''+cp=k$, and $d_8$ is constant. If $c<0$, the only bounded solution of $p''+cp=k$ is
+the constant $k/c$. If $c=0$, a bounded solution of $p''=k$ exists only for $k=0$, and it is constant. If $c>0$, then
+$p=k/c+A\cos(\sqrt c\,x+\varphi)$, and by Lemma~\ref{lem:d8} with $q_1=c$
+\[
+d_8=-\tfrac{11}{972}c^4-\tfrac5{27}cp^2-\tfrac{10}{27}pp''-\tfrac7{27}p'^2
+=\mathrm{const}+\tfrac49\,cA^2\cos^2(\sqrt c\,x+\varphi),
+\]
+which is constant only if $A=0$.
+\end{proof}
+
+The order in (iii) cannot be lowered: for $q_1=c>0$ and $p=k/c+A\cos(\sqrt c\,x+\varphi)$ the coefficients $d_2$,
+$d_4$, $d_5$ and $d_7$ are constant, so $\xi(\lambda,x)-\xi(\lambda,x')=O(\lambda^{-8/3})$. Under (ii) there is a
+second proof, which uses only $a_4$ and $a_5$: by Lemma~\ref{lem:exp}, $G_H(x,x,\mu)/G_H(x',x',\mu)$ is a constant, which
+is one by Theorem~\ref{thm:boundary}(iv), so every $a_k$ is a constant function, in particular $a_4=\frac13q_1$ and
+$a_5=\frac{2i}3p$.
+
 \begin{status}
-To do, after Sections 4 and 5. Candidates: a Borg-type theorem (if $\xi$ takes only the free values, are $q_1,q_0$
-constant?), and uniqueness of $q_1,q_0$ from $\xi(\cdot,x_0)$ for one $x_0$, as in Gesztesy--Simon. Check first
-what Badanin and Korotyaev prove in the periodic case \cite{BK1,BK2}.
+Proved above. Tested by \texttt{spectral/checks/check\_borg.py}. Exact: $d_2,\dots,d_8$ from the recursion of the
+companion paper (its script \texttt{checks/check2.py}), their reality, and the formula for $d_8$ in the proof of
+Theorem~\ref{thm:const}. With 40 digits, for constant coefficients $(q_1,p)=(\frac32,\frac7{10})$ and
+$(-2,-\frac13)$, where $G_H$ is a sum of two residues: the series $\sum_{j\le8}d_j\kappa^{-j}$ leaves a remainder
+that is $0.31\,|\kappa|^{-9}$ and $0.26\,|\kappa|^{-9}$ at $|\lambda|=10^6$ and $10^9$, on both half-axes. With Weyl
+solutions computed by integration: for $q_1=0$, $p=0.7$, $\xi(\lambda,x)=\xi_0(\lambda+0.7)$ to $10^{-15}$ at six values
+of $\lambda$; for $q_1=0$ and $p=\sin2\pi x+\frac12\cos(2\sqrt2\pi x)$, $(\xi-\xi_0)\lambda^{5/3}$ at $\lambda=10^5$
+agrees with $-\frac{\sqrt3}{9\pi}p''(x)$ to four digits at three values of $x$; for $q_1=9$, $p=\frac12+2\cos3x$,
+$(\xi(\lambda,0)-\xi(\lambda,\frac\pi6))|\lambda|^{8/3}$ is $-4.40$ and $4.40$ at $\lambda=\pm10^5$, against the
+limits $\mp4.41$. Novelty not checked, and the literature on Borg-type theorems was not read for this draft: compare
+with the theorems of this type that Clark, Gesztesy, Holden and Levitan proved for matrix Schr\"odinger operators by
+trace formulas (reference to add after reading), and with what Badanin and Korotyaev prove in the periodic case
+\cite{BK1,BK2}. To do. (a) One point: if $\xi(\lambda,x_0)=\xi_0(\lambda)$ for almost every $\lambda$ at one $x_0$, then
+$G_H(x_0,x_0,\cdot)=G_0$ and $d_j(x_0)=0$ for all $j$; this gives $q_1(x_0)=p(x_0)=p''(x_0)=0$ and
+$4q_1''''(x_0)+15q_1'(x_0)^2=0$, and we do not know whether it forces $q_1=0$ and $p=0$. The same question for the
+uniqueness of $q_1,p$ from $\xi(\cdot,x_0)$, as in Gesztesy--Simon \cite{GS}. (b) A version of Borg's theorem in terms
+of the spectrum alone, for periodic coefficients. Absence of spectrum of multiplicity three is not enough: for
+constant $q_1<0$ the symbol $k^3-q_1k-p$ is monotone.
 \end{status}
 
 \section{The non-self-adjoint case}
@@ -676,7 +946,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, preprint, 2011. arXiv:1112.4973.
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
-\bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65.
+\bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators}, preprint, 2005. arXiv:math/0511369.
 \bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.

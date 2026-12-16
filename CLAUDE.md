@@ -155,9 +155,21 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 - Genus-4 self-adjoint test case, found by solving `[P_5, L_3] = 0` for `q_1 = -s wp`: `s = 24`, `q_0 = 0`,
   `P_5 = d^5 - 40 wp d^3 - 60 wp' d^2 + (40 wp^2 + 38 g2) d + 160 wp wp'`. For order 4 only `s = 3` occurs.
   The search is `spectral/checks/search_elliptic.py`. Whether this potential is in the literature was not checked.
-- To write out next: purely absolutely continuous spectrum of `H` outside a compact interval for all bounded
-  coefficients (from Theorem 4.2 applied to `<f, (H - lambda)^(-1) f>`), and a comparison with Grebert, Guillot and
-  Klopp (JDE 135, 1997), which was read only as a zbMATH summary.
+- Fifth session, 2026-12-15 (RD: "do 2 now"): Theorem 4.5, the spectrum at high energy, proved and tested by
+  `spectral/checks/check_center.py`. Assumption: only `q_1`, `q_1'`, `p` bounded. With
+  `M = max(|q_1|_inf^(1/2), (|q_1'|_inf + |p|_inf)^(1/3))` and an absolute constant `C` (by scaling; its value is not
+  known), for real `|lambda| >= C M^3`:
+  - the solutions of `H u = lambda u` are three lines `K^u` (psi), `K^c` (phi), `K^ss` (chi), from two shifted
+    exponential dichotomies (shifts `+mu` and `-mu`, `mu = (sqrt3/4)|lambda|^(1/3)`);
+  - `B(psi,psi) = B(chi,chi) = B(phi,psi) = B(phi,chi) = 0`, `B(psi,chi) != 0`, `B(phi,phi) < 0`;
+  - with `B(phi,phi) = -1`: `|phi(x)|^2 = (1/3)|lambda|^(-2/3) (1 + O(M^2 |lambda|^(-2/3)))` uniformly in `x`;
+  - the whole Green's function extends continuously to the real axis: `i psi(x) conj(chi(x')) / B(psi,chi)` for
+    `x <= x'`, and `i phi(x) conj(phi(x')) - i chi(x) conj(psi(x')) / B(chi,psi)` for `x >= x'`;
+  - `(G(x,x') - conj(G(x',x))) / (2 pi i) = phi(x) conj(phi(x')) / (2 pi)`: a spectral density of rank one;
+  - so the spectrum contains `|lambda| > C M^3` and is purely absolutely continuous and of multiplicity one there,
+    with the unitary map `f -> f_hat(lambda) = int conj(phi(x, lambda)) f(x) dx` onto `L^2(dlambda / 2 pi)`.
+  Novelty was not checked beyond Grebert, Guillot and Klopp (see the literature note below). The proof should work
+  for every odd order at high energy (one exponent on the imaginary axis); this was not written.
 - Not done (RD stopped the plan after its fourth item on 2026-12-15): an explicit bound on `eps` in
   Proposition 10.2(ii) of the first paper.
 - Second session, 2026-12-15: Lemma 2.1 (self-adjoint on W^{3,2}(R), Kato-Rellich), Lemma 2.2 (Lagrange identity
@@ -178,9 +190,28 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   and Korotyaev have trace formulas for Dirichlet-type eigenvalues, not a xi-function. Read in full: Badanin and
   Korotyaev, arXiv:1112.4973 and arXiv:1112.4587 (Russian): spectrum = R, multiplicity 1 or 3, Lyapunov function;
   no Green's function, no xi. Veliev arXiv:2307.14037: Bloch eigenvalues only. From zbMATH summaries (paywalled):
-  Grebert, Guillot and Klopp, JDE 135 (1997): simple a.c. spectrum, KAM method, no Green's function; Gesztesy,
-  Race, Unterkofler and Weikard (1994) and Gesztesy, Race and Weikard (JLMS 1993): Miura and Baecklund
-  transformations, no trace formulas. Fritz's Baylor site (sites.baylor.edu/fritz_gesztesy) has no paper PDFs.
+  Gesztesy, Race, Unterkofler and Weikard (1994) and Gesztesy, Race and Weikard (JLMS 1993): Miura and Baecklund
+  transformations, no trace formulas.
+- Grebert, Guillot and Klopp, "On the spectrum of odd order self-adjoint ordinary differential operators on the real
+  line with quasi-periodic coefficients" (J. Differential Equations 135 (1997) 41-65; the journal version is
+  paywalled and was not read). Read in full on 2026-12-15 as the preprint mp_arc 97-9, 23 pages:
+  https://web.ma.utexas.edu/mp_arc/c/97/97-9.ps.gz (gzipped PostScript; `python -I tools/ps_text.py <file> <out.txt>`
+  extracts its text, with many spaces between words missing; do not commit the paper or the extracted text).
+  Content: operators `D^n + p_(n-2) D^(n-2) + ... + p_0`, `n` odd, `D = -i d/dt`, quasi-periodic coefficients
+  analytic in a strip, Diophantine frequencies. Their Theorem 1.1: the spectrum contains `|lambda| >= f(|p|_r)`, `f`
+  continuous, increasing, `f(0) = 0`, and is absolutely continuous and simple there. Their Theorem 1.2 (`n = 3`):
+  the same where the operator with averaged coefficients has one simple real characteristic root, for small
+  oscillating parts. Method: KAM iteration for Floquet solutions, then the Green's function (Dunford and Schwartz)
+  and the Titchmarsh-Kodaira theorem; the density is the reciprocal of the Lagrange form of the one bounded
+  solution, as in Theorem 4.5(v). They write that the proofs rely on quasi-periodicity and that for general
+  potentials "nothing can be said about the perturbation of absolutely continuous spectrum" (an abstract remark on
+  Schatten-class perturbations). Theorem 4.5 has their conclusion for `n = 3` at high energy for all bounded
+  coefficients; it does not contain their Theorem 1.2.
+- Found by a web search on 2026-12-15 and not read: Behncke and Hinton, "Eigenfunctions, deficiency indices and
+  spectra of odd-order differential operators", Proc. London Math. Soc. (2008), doi:10.1112/plms/pdn002 as the
+  search gave it, not verified (asymptotic integration; read it before any claim that Theorem 4.5 is new); Badanin
+  and Korotyaev, "Third order operator with small periodic coefficients", arXiv:1105.3545.
+- Other literature notes of 2026-12-15: Fritz's Baylor site (sites.baylor.edu/fritz_gesztesy) has no paper PDFs.
   The trace formulas of the 1999 Math. Nachr. paper (Lemmas 3.3 and 6.5) are algebraic: symmetric functions of the
   Dirichlet and Neumann points as differential polynomials in q0, q1. They are not spectral integrals.
 
@@ -188,15 +219,19 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 
 Notation: `q_0 = i p`, `xi_0` is the xi-function of the free operator `i d^3`, `B` is the Lagrange form of Lemma 2.2.
 Claude recommended starting with items 6 and 2, which are short and follow from Theorem 4.2 and Corollary 4.3.
+Items 6 and 2 are done. `check_boundary_xi.py` now has its tests in `main()`, so `check_borg.py` and
+`check_center.py` can import its functions.
 
 Gaps in what is written:
 
-1. Literature check for every new statement of the second paper. Most likely overlaps: Grebert, Guillot and Klopp
-   (J. Differential Equations 135, 1997), Badanin and Korotyaev (arXiv:1112.4973, arXiv:1112.4587), and the
-   literature on elliptic finite-gap potentials for third-order operators (for `q_1 = -24 wp`).
-2. Purely absolutely continuous spectrum of `H` outside a compact interval, for all bounded `q_1`, `q_1'`, `p`:
-   apply Theorem 4.2 to `<f, (H - lambda)^(-1) f>` with `f` of compact support, then compare with Grebert, Guillot
-   and Klopp, who used a KAM method for quasi-periodic coefficients.
+1. Literature check for every new statement of the second paper. Most likely overlaps: Behncke and Hinton (Proc.
+   London Math. Soc. 2008, not read) for Theorem 4.5, Badanin and Korotyaev (arXiv:1112.4973, arXiv:1112.4587,
+   arXiv:1105.3545), and the literature on elliptic finite-gap potentials for third-order operators (for
+   `q_1 = -24 wp`). Grebert, Guillot and Klopp was read and compared (see the literature note above).
+2. Done on 2026-12-15 (fifth session): Theorem 4.5 of the draft, with `spectral/checks/check_center.py`: purely
+   absolutely continuous spectrum of multiplicity one on `|lambda| > C M^3`, for all bounded `q_1`, `q_1'`, `p`,
+   with the eigenfunction expansion. Left open there: the value of `C`; a test with coefficients that are not
+   periodic; the same theorem for odd order `n >= 5`.
 3. `P_r^* = (-1)^r P_r` for all `r`, as a proof (now: an argument in the status of Section 2, and an exact check
    for `r <= 8`).
 4. An explicit bound on `eps` in Proposition 10.2(ii) of the first paper, and a reference for the spectrum of the
@@ -207,10 +242,17 @@ Gaps in what is written:
 
 Extensions (item 6 follows from Corollary 4.3; the others are suggestions and nothing in them was checked):
 
-6. A Borg-type theorem, derived in conversation and not yet in the draft or in a script: if
-   `xi(lambda, x) - xi_0(lambda) = o(|lambda|^(-5/3))` as `|lambda| -> infinity` for every `x`, then `q_1 = 0` (from
-   the term of order `|lambda|^(-2/3)`) and `p'' = 0` (from the term of order `|lambda|^(-5/3)`), so the bounded
-   function `p` is constant. A constant `p` only shifts `lambda`. This would be the first result of Section 6.
+6. Done on 2026-12-15 (fourth session; RD: "do the borg"): Section 6 of the draft, with
+   `spectral/checks/check_borg.py`. Lemma 6.1 gives `d_6`, `d_7 = (2/27) q_1 (p'' + q_1 p)` and `d_8`.
+   Theorem 6.2: `q_1 = 0` and `p` constant if and only if `xi(lambda, x) - xi_0(lambda) = o(lambda^(-5/3))` as
+   `lambda -> +infinity` for every `x` (a constant `p` only shifts `lambda`). Theorem 6.3: `q_1` and `p` constant if
+   and only if `xi(lambda, x) - xi(lambda, x') = o(lambda^(-8/3))` for all `x`, `x'`; the order is sharp, because for
+   `q_1 = c > 0` and `p = k/c + A cos(sqrt(c) x + phi)` one has `d_8 = constant + (4/9) c A^2 cos^2(sqrt(c) x + phi)`
+   while `d_2`, `d_4`, `d_5`, `d_7` are constant. Left open there: the one-point question (item 8), and a Borg theorem
+   in terms of the spectrum alone for periodic coefficients (absence of spectrum of multiplicity three is not
+   enough: constant `q_1 < 0`). The literature on Borg-type theorems was not read: Clark, Gesztesy, Holden and
+   Levitan (matrix Schroedinger operators, by trace formulas) is the first paper to compare with, and its reference
+   was not verified, so the draft names the authors in a status block without a bibliography entry.
 7. Trace formulas of all orders. By Corollary 4.3(iv) the odd part of `xi - xi_0` contains only the even powers
    `|lambda|^(-j/3)` and the even part only the odd ones; subtract the tails and integrate against powers of
    `lambda` to get one formula for each differential polynomial `d_j`.
@@ -236,9 +278,17 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
 ## Moving between computers
 
 - Everything needed is in the repository except: the papers by other authors listed in `.gitignore` (copy them
-  separately if wanted), Claude's memory folder (local to each computer; nothing in it is needed), and scratch
-  files of a session.
-- On 2026-12-15 the latest work is on the branch `update-2026-12-15-b`, which is two commits or more ahead of
+  separately if wanted; nothing in the scripts or the build reads them), and Claude's memory
+  folder (local to each computer; it was empty on the Windows PC on 2026-12-15, so nothing is lost).
+- Checked on 2026-12-15 (RD: "copy files and md files to the repo as needed for portability"): the session's
+  scratch folder on the Windows PC held nothing else that is needed. Its two reusable scripts are now
+  `tools/page_shots.py` (screenshots of the HTML build with the MathJax error count, the only way to look at the
+  rendering on Windows) and `tools/ps_text.py` (text of a PostScript preprint). Its exploratory scripts were
+  superseded by `spectral/checks/check_borg.py` and `spectral/checks/search_elliptic.py`.
+- On 2026-12-15 the latest work is on the branch `update-2026-12-15-b`, which is several commits ahead of
   `main` and has no pull request. On another computer: `git fetch`, then `git switch update-2026-12-15-b`.
-- Windows: Python is `C:\venvs\BaseVenv\Scripts\python.exe`, PDFs through `tools\build_pdf.ps1`. Mac: the uv
-  environment named under "Rules for working here", PDFs with LaTeX through `tools/build_pdf.sh`.
+- Windows: Python is `C:\venvs\BaseVenv\Scripts\python.exe`, PDFs through `tools\build_pdf.ps1`, then
+  `tools\page_shots.py <paper> <first> <last>` to look at the pages. Mac: the uv environment named under "Rules for
+  working here", PDFs with LaTeX through `tools/build_pdf.sh`.
+- Run the scripts in `spectral/checks/` from inside that folder (they import each other), and `ruff check` from
+  the repository root (the import sorting differs when it is run from inside `spectral/checks`).
