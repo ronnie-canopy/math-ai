@@ -154,7 +154,7 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   checked.
 - Genus-4 self-adjoint test case, found by solving `[P_5, L_3] = 0` for `q_1 = -s wp`: `s = 24`, `q_0 = 0`,
   `P_5 = d^5 - 40 wp d^3 - 60 wp' d^2 + (40 wp^2 + 38 g2) d + 160 wp wp'`. For order 4 only `s = 3` occurs.
-  Whether this potential is in the literature was not checked.
+  The search is `spectral/checks/search_elliptic.py`. Whether this potential is in the literature was not checked.
 - To write out next: purely absolutely continuous spectrum of `H` outside a compact interval for all bounded
   coefficients (from Theorem 4.2 applied to `<f, (H - lambda)^(-1) f>`), and a comparison with Grebert, Guillot and
   Klopp (JDE 135, 1997), which was read only as a zbMATH summary.
@@ -183,3 +183,62 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   transformations, no trace formulas. Fritz's Baylor site (sites.baylor.edu/fritz_gesztesy) has no paper PDFs.
   The trace formulas of the 1999 Math. Nachr. paper (Lemmas 3.3 and 6.5) are algebraic: symmetric functions of the
   Dirichlet and Neumann points as differential polynomials in q0, q1. They are not spectral integrals.
+
+## Next steps for the second paper (list of 2026-12-15, proposed by Claude, order not fixed by RD)
+
+Notation: `q_0 = i p`, `xi_0` is the xi-function of the free operator `i d^3`, `B` is the Lagrange form of Lemma 2.2.
+Claude recommended starting with items 6 and 2, which are short and follow from Theorem 4.2 and Corollary 4.3.
+
+Gaps in what is written:
+
+1. Literature check for every new statement of the second paper. Most likely overlaps: Grebert, Guillot and Klopp
+   (J. Differential Equations 135, 1997), Badanin and Korotyaev (arXiv:1112.4973, arXiv:1112.4587), and the
+   literature on elliptic finite-gap potentials for third-order operators (for `q_1 = -24 wp`).
+2. Purely absolutely continuous spectrum of `H` outside a compact interval, for all bounded `q_1`, `q_1'`, `p`:
+   apply Theorem 4.2 to `<f, (H - lambda)^(-1) f>` with `f` of compact support, then compare with Grebert, Guillot
+   and Klopp, who used a KAM method for quasi-periodic coefficients.
+3. `P_r^* = (-1)^r P_r` for all `r`, as a proof (now: an argument in the status of Section 2, and an exact check
+   for `r <= 8`).
+4. An explicit bound on `eps` in Proposition 10.2(ii) of the first paper, and a reference for the spectrum of the
+   Lame operator used in Proposition 5.1(v).
+5. The three steps of the new proofs that cite a standard fact in one line: the interpolation inequality in
+   Lemma 2.3, continuity in `lambda` of the projector of the exponential dichotomy in Theorem 4.2, and analyticity
+   in `lambda` of the jet of the Green's function in Proposition 5.4. Write them out or give exact references.
+
+Extensions (item 6 follows from Corollary 4.3; the others are suggestions and nothing in them was checked):
+
+6. A Borg-type theorem, derived in conversation and not yet in the draft or in a script: if
+   `xi(lambda, x) - xi_0(lambda) = o(|lambda|^(-5/3))` as `|lambda| -> infinity` for every `x`, then `q_1 = 0` (from
+   the term of order `|lambda|^(-2/3)`) and `p'' = 0` (from the term of order `|lambda|^(-5/3)`), so the bounded
+   function `p` is constant. A constant `p` only shifts `lambda`. This would be the first result of Section 6.
+7. Trace formulas of all orders. By Corollary 4.3(iv) the odd part of `xi - xi_0` contains only the even powers
+   `|lambda|^(-j/3)` and the even part only the odd ones; subtract the tails and integrate against powers of
+   `lambda` to get one formula for each differential polynomial `d_j`.
+8. Uniqueness from one point: does `xi(., x_0)` determine `q_1` and `p`? The coefficients `d_j(x_0)` seem to carry
+   only part of the jet of `(q_1, p)` at `x_0`, so the companion function `h` of the first paper (Theorem 5.1
+   there) is probably needed as well.
+9. Low energy and the spectrum of multiplicity one: a formula for `xi` on the curve where one eigenvalue of
+   `Q = i^m P_m` is real and two are complex conjugate.
+10. A reflectionless class: `xi = 1/2` on the spectrum of multiplicity three is the counterpart of the
+    reflectionless property of Schroedinger operators. Converse question: does this property, with finitely many
+    bands, force algebro-geometric coefficients?
+11. Almost periodic coefficients: relate the average over `x` of `G_H(x, x, lambda)` to the derivative of the
+    Floquet exponent (as Johnson and Moser did for Schroedinger operators), and to the Lyapunov function of Badanin
+    and Korotyaev.
+12. Decaying coefficients: relate `xi - xi_0` to the scattering data of Deift, Tomei and Trubowitz (Comm. Pure
+    Appl. Math. 35, 1982); the trace formula integrated over `x` should give the conserved quantities.
+13. Other orders: for odd order `2k + 1` the high-energy picture should carry over, with a Lagrange form of
+    signature `(k, k + 1)`; for `k >= 2` the diagonal Green's function is no longer a single product. Even order
+    behaves like the Schroedinger case.
+14. The non-self-adjoint case (real `q_0`, Section 7 of the draft): Lemma 5.3 has a bilinear version, but there is no
+    Herglotz property.
+
+## Moving between computers
+
+- Everything needed is in the repository except: the papers by other authors listed in `.gitignore` (copy them
+  separately if wanted), Claude's memory folder (local to each computer; nothing in it is needed), and scratch
+  files of a session.
+- On 2026-12-15 the latest work is on the branch `update-2026-12-15-b`, which is two commits or more ahead of
+  `main` and has no pull request. On another computer: `git fetch`, then `git switch update-2026-12-15-b`.
+- Windows: Python is `C:\venvs\BaseVenv\Scripts\python.exe`, PDFs through `tools\build_pdf.ps1`. Mac: the uv
+  environment named under "Rules for working here", PDFs with LaTeX through `tools/build_pdf.sh`.
