@@ -449,13 +449,13 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       `lambda^(m-1)`; the second is arranged by adding a constant to `p`). `K` the compact curve, genus `g = m - 1`,
       `K_R` its real points and `P_inf`. `V` the span of the monomials `lambda^a eta^b`, `b <= 1`, `3a + mb <= 2g - 2`
       (the holomorphic differentials are `v dlam / F_eta`). `N(x; .)` is in `nu + V` with a fixed leading monomial `nu`.
-      `theta_x = N dlam / F_eta = -i G dlam`, which is `i` times `Omega(x)` of the first paper. The new coefficients
+      `theta(x) = N dlam / F_eta = -i G dlam`, which is `i` times `Omega(x)` of the first paper. The new coefficients
       are written with a sharp in the draft (`q_1^sharp`), because a prime is a derivative there.
     - (i) `K \ K_R = K^+ + tau K^+` with `K^+ = X_- + A + tau Y`: `X_-` the sheet of the Weyl solution over the upper
       half plane, `Y` the other points over the upper half plane, `A` the non-real points over the spectrum of
       multiplicity one that are limits of `X_-`. So `int_{K_R} (holomorphic differential) = 0` with the boundary
       orientation (Stokes), the orientation is that of increasing `lambda` where `B(psi_R, psi_R) > 0` and of
-      decreasing `lambda` where it is negative, and `theta_x = |psi_R(x)|^2 dlam / B(psi_R, psi_R) >= 0` on `K_R`.
+      decreasing `lambda` where it is negative, and `theta(x) = |psi_R(x)|^2 dlam / B(psi_R, psi_R) >= 0` on `K_R`.
     - (ii) `P = {n in nu + V real, n dlam / F_eta >= 0 on K_R}` is convex and compact (a recession direction would be
       a nonnegative holomorphic differential with integral zero).
     - (iii) For `n` in `P` and `D'` with `D' + tau D'` = zeros of `n`: `D'` is nonspecial (if a holomorphic `w`

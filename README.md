@@ -379,11 +379,11 @@ State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
   subsection of Section 6, "One point: the divisor, and the divisors of bounded real coefficients"; no earlier number
   changed). Class `C_m`, `m >= 4`: real smooth bounded pairs with a symmetric commuting `Q = i^m P_m`, the curve
   nonsingular and in normal form (no `eta^2`, no `lambda^(m-1)`), genus `g = m - 1`. `K` is the compact curve, `K_R`
-  its real points with the point at infinity, `theta_x = N dlam / F_eta = -i G dlam` (the Green's differential of
+  its real points with the point at infinity, `theta(x) = N dlam / F_eta = -i G dlam` (the Green's differential of
   the first paper times `i`), `tau(lambda, eta) = (conj lambda, conj eta)`.
   - (i) The real points separate the curve: `K \ K_R = K^+ + tau K^+`, where `K^+` contains the sheet of the Weyl
     solution over the upper half plane. With `K_R` oriented as the boundary of `K^+` (increasing `lambda` where
-    `B(psi, psi) > 0`, decreasing where `B(psi, psi) < 0`), `theta_x >= 0` on `K_R`, and the integral over `K_R` of
+    `B(psi, psi) > 0`, decreasing where `B(psi, psi) < 0`), `theta(x) >= 0` on `K_R`, and the integral over `K_R` of
     every holomorphic differential is zero.
   - (ii) The set `P` of real numerators `n` (leading monomial fixed, the rest in the span of the `g` monomials of
     the holomorphic differentials) with `n dlam / F_eta >= 0` on `K_R` is convex and compact.
