@@ -449,7 +449,7 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       `lambda^(m-1)`; the second is arranged by adding a constant to `p`). `K` the compact curve, genus `g = m - 1`,
       `K_R` its real points and `P_inf`. `V` the span of the monomials `lambda^a eta^b`, `b <= 1`, `3a + mb <= 2g - 2`
       (the holomorphic differentials are `v dlam / F_eta`). `N(x; .)` is in `nu + V` with a fixed leading monomial `nu`.
-      `theta_x = N dlam / F_eta = -i G dlam`, which is `i` times `Omega_x` of the first paper. The new coefficients
+      `theta_x = N dlam / F_eta = -i G dlam`, which is `i` times `Omega(x)` of the first paper. The new coefficients
       are written with a sharp in the draft (`q_1^sharp`), because a prime is a derivative there.
     - (i) `K \ K_R = K^+ + tau K^+` with `K^+ = X_- + A + tau Y`: `X_-` the sheet of the Weyl solution over the upper
       half plane, `Y` the other points over the upper half plane, `A` the non-real points over the spectrum of

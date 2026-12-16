@@ -204,9 +204,9 @@ By \eqref{eq:green}, the left side is $\prod_j\partial_y\cF(z,y_j)\prod_j\psi_j\
 Now let $\gcd(p,m)=1$ and let the affine curve $\cF=0$ be nonsingular. Its compactification $\mathcal K$ has one point $P_\infty$ at infinity, with local parameter $\kappa=\zeta^{-1}$, where $\zeta^p=z$ and $y=\zeta^m(1+o(1))$. The genus is $g=(p-1)(m-1)/2$.
 
 \begin{theorem}\label{thm:diff}
-For fixed $x$ at which the coefficients of $L$ are finite, put $\Omega_x=f\,dz$, where $f=[\adj(y-J)]_{1p}/\cF_y$. Then:
+For fixed $x$ at which the coefficients of $L$ are finite, put $\Omega(x)=f\,dz$, where $f=[\adj(y-J)]_{1p}/\cF_y$. Then:
 \begin{enumerate}
-\item[(i)] $\Omega_x$ is a meromorphic differential on $\mathcal K$ that is holomorphic except for a double pole at $P_\infty$, where $\Omega_x=d\zeta\,(1+O(\zeta^{-1}))$.
+\item[(i)] $\Omega(x)$ is a meromorphic differential on $\mathcal K$ that is holomorphic except for a double pole at $P_\infty$, where $\Omega(x)=d\zeta\,(1+O(\zeta^{-1}))$.
 \item[(ii)] Its divisor is $\Dd(x)+\Dd^*(x)-2P_\infty$, where $\Dd(x)$ is the zero divisor of the eigenfunction $\psi(P,x)$ and $\Dd^*(x)$ that of the dual eigenfunction $\psi^*(P,x)$.
 \item[(iii)] If $\Delta$ and $\Delta^*$ have simple zeros in $z$, then $\Dd(x)$ and $\Dd^*(x)$ each consist of $g$ points, one over each zero of $\Delta$ and of $\Delta^*$, respectively.
 \end{enumerate}
@@ -215,12 +215,12 @@ For fixed $x$ at which the coefficients of $L$ are finite, put $\Omega_x=f\,dz$,
 \begin{proof}
 (i) On a nonsingular affine curve $dz/\cF_y=-dy/\cF_z$ is holomorphic, and the numerator is a polynomial in $z$ and $y$. Give $z$, $y$, $\partial$, $u_j^{(i)}$ the weights $p$, $m$, $1$, $p-j+i$, and the coefficients of $P$ the weights that make $P$ homogeneous of weight $m$. Then $[\adj(y-J)]_{1p}$ is homogeneous of weight $(p-1)(m-1)=2g$. So its leading behavior at $P_\infty$ is that of zero potentials, for which $\psi_j\psi_j^*=1/(p\zeta^{p-1})$. Hence $f\,dz=d\zeta\,(1+O(\zeta^{-1}))$.
 
-(ii) If $y-J$ had corank at least two at a point of the curve, then $\adj(y-J)=0$ and $d\cF=\tr(\adj(y-J)\,d(y-J))=0$ there, so the point would be singular. Hence $\adj(y-J)$ has rank one at every point of the affine curve. Locally it is $w\,v$, with a holomorphic column $w$ and a holomorphic row $v$ that do not vanish; $w$ is the jet of $\psi(P,\cdot)$ up to a factor, and the last entry of $v$ is $\psi^*(P,\cdot)$ up to a factor. So the zeros of the $(1,p)$ entry are the zeros of $\psi$ and those of $\psi^*$. The degree of $\Omega_x$ is $2g-2$, so there are $2g$ zeros.
+(ii) If $y-J$ had corank at least two at a point of the curve, then $\adj(y-J)=0$ and $d\cF=\tr(\adj(y-J)\,d(y-J))=0$ there, so the point would be singular. Hence $\adj(y-J)$ has rank one at every point of the affine curve. Locally it is $w\,v$, with a holomorphic column $w$ and a holomorphic row $v$ that do not vanish; $w$ is the jet of $\psi(P,\cdot)$ up to a factor, and the last entry of $v$ is $\psi^*(P,\cdot)$ up to a factor. So the zeros of the $(1,p)$ entry are the zeros of $\psi$ and those of $\psi^*$. The degree of $\Omega(x)$ is $2g-2$, so there are $2g$ zeros.
 
 (iii) If $\psi(P,x)=0$, then $w$ has first entry zero and $\epsilon_1J^kw=y^k\epsilon_1w=0$ for all $k$, so $\Delta=0$ at $z(P)$. Conversely, at a zero of $\Delta$ the vectors $w$ with $\epsilon_1J^kw=0$ for all $k$ form a nonzero $J$-invariant space, which contains an eigenvector of $J$. So $\Dd(x)$ has a point over each of the $g$ zeros of $\Delta$. The same holds for $\Dd^*(x)$, and $2g$ is the total.
 \end{proof}
 
-So the divisor $\Dd(x)+\Dd^*(x)$ determines the contributions of all sheets to the Green's function, and is determined by them: the quotient of two differentials with the same divisor is constant, and (i) fixes the constant. The Green's function itself is the sum of $\Omega_x/dz$ over the sheets in $A$.
+So the divisor $\Dd(x)+\Dd^*(x)$ determines the contributions of all sheets to the Green's function, and is determined by them: the quotient of two differentials with the same divisor is constant, and (i) fixes the constant. The Green's function itself is the sum of $\Omega(x)/dz$ over the sheets in $A$.
 
 \section{The nonlinear system}\label{sec:nonlin}
 
@@ -383,7 +383,7 @@ G_m\,y-\beta_m&=\varphi_{2g+1}-\tfrac12\sum_k\wp_{2k}(u(x))\,\varphi_k.\label{eq
 \end{align}
 Consequently the Green's differential is
 \begin{equation}\label{eq:greendiff}
-\Omega_x=\frac{\varphi_{2g}\,dz}{\cF_y}+\sum_k\wp_{1k}(u(x))\,du_k ,
+\Omega(x)=\frac{\varphi_{2g}\,dz}{\cF_y}+\sum_k\wp_{1k}(u(x))\,du_k ,
 \end{equation}
 and $q_0=-\tfrac32\wp_{12}(u(x))$, $q_1=-3\wp_{11}(u(x))+s$, where $s$ is the coefficient of $z^{2n}$ in $S_m$ if $m=3n+1$, and $s=0$ if $m=3n+2$.
 \end{theorem}
@@ -470,9 +470,9 @@ q_1=-3\wp_{11}-\tfrac13s_*^2,\qquad q_0=-\tfrac32\wp_{12}-\tfrac12s_*\wp_{11}-\t
 \begin{proof}
 (i) By \cite{DGU2}, the quotient $\psi(P,t)/\psi(P,t^0)$ of Baker--Akhiezer functions has zeros $\Dd(t)$ and poles $\Dd(t^0)$, and behaves like $\exp\sum_r(t_r-t_r^0)\zeta^r$ at $P_\infty$, where $\zeta^3=z$ exactly. The residue computation in the proof of Theorem~\ref{thm:sigma}, now with $d\zeta^r=-r\kappa^{-r-1}d\kappa$, gives the shift $\sum_r(t_r-t_r^0)c_{k,r}$ of $u_k$. If $r=3j$, then $c_{k,r}$ is the residue at $P_\infty$ of $z^j\,du_k$. This differential has no other pole, so the residue is zero.
 
-(ii) The flows do not change the curve. So \eqref{eq:main1} holds for every $t$; its proof did not use the normalization of $S_m$. Hence $\Omega_x=\varphi_{2g}\,dz/\cF_y+\sum_k\wp_{1k}(u)\,du_k$. On the other hand, by Theorems~\ref{thm:conv} and~\ref{thm:tau}(iii),
+(ii) The flows do not change the curve. So \eqref{eq:main1} holds for every $t$; its proof did not use the normalization of $S_m$. Hence $\Omega(x)=\varphi_{2g}\,dz/\cF_y+\sum_k\wp_{1k}(u)\,du_k$. On the other hand, by Theorems~\ref{thm:conv} and~\ref{thm:tau}(iii),
 \[
-\Omega_x=f\,dz=-\sum_{j\ge2}a_j\,\kappa^{j-4}\,d\kappa,\qquad a_{r+3}=f[r] .
+\Omega(x)=f\,dz=-\sum_{j\ge2}a_j\,\kappa^{j-4}\,d\kappa,\qquad a_{r+3}=f[r] .
 \]
 Comparing the coefficients of $\kappa^{r-1}\,d\kappa$ with \eqref{eq:expand} gives the first equality in \eqref{eq:hier}. The second follows from (i), since $\partial_x=\partial_{u_1}$ and $\partial_{t_r}=\sum_kc_{k,r}\partial_{u_k}$. The potentials are $q_1=3f[1]$ and $q_0=\tfrac32f[2]$. The coefficient of $\kappa^{-1}d\kappa$ gives $e_1=a_3=0$.
 
@@ -523,7 +523,7 @@ The theorem is a statement about generic complex initial data. The six zeros fou
 Take $\cF=y^3+(s_2z^2+s_1z+s_0)y-(z^4+t_2z^2+t_1z+t_0)$. The gaps are $1,2,5$, and $\varphi_1=y$, $\varphi_2=z$, $\varphi_5=1$, $\varphi_6=z^2$, $\varphi_7=zy$. Theorem~\ref{thm:sigma} gives
 \[
 F_4=-\wp_{11},\qquad G_4=z-\tfrac12\wp_{12},\qquad
-\Omega_x=\frac{z^2-\wp_{11}y-\wp_{12}z-\wp_{15}}{3y^2+s_2z^2+s_1z+s_0}\,dz .
+\Omega(x)=\frac{z^2-\wp_{11}y-\wp_{12}z-\wp_{15}}{3y^2+s_2z^2+s_1z+s_0}\,dz .
 \]
 Let $s_2=0$, so that $q_1=-3\wp_{11}$ and $q_0=-\tfrac32\wp_{12}$. Then the coefficients of $\alpha_4$, $S_4$ and $T_4$ become relations between $\wp$-functions, for instance
 \begin{align*}
@@ -531,7 +531,7 @@ Let $s_2=0$, so that $q_1=-3\wp_{11}$ and $q_0=-\tfrac32\wp_{12}$. Then the coef
 s_1&=6\wp_{11}\wp_{12}-\wp_{1112},\\
 t_2&=-4\wp_{11}^3+3\wp_{11}\wp_{1111}+\tfrac32\wp_{111}^2-\tfrac16\wp_{111111}-\tfrac32\wp_{12}^2 .
 \end{align*}
-The second of these, and the first after using $\wp_{1111}=6\wp_{11}^2-3\wp_{22}$, agree with the relations found in \cite{EEMOP} by expanding the sigma function. (In \cite{EEMOP} the variables $u_1,u_2,u_5$ are called $u_3,u_2,u_1$.) In this way the stationary Boussinesq recursion generates relations on the Jacobian for every $m$. Conversely, the equations \eqref{eq:system} with $f=\Omega_x/dz$ are differential equations for $\wp_{11},\wp_{12},\wp_{15}$.
+The second of these, and the first after using $\wp_{1111}=6\wp_{11}^2-3\wp_{22}$, agree with the relations found in \cite{EEMOP} by expanding the sigma function. (In \cite{EEMOP} the variables $u_1,u_2,u_5$ are called $u_3,u_2,u_1$.) In this way the stationary Boussinesq recursion generates relations on the Jacobian for every $m$. Conversely, the equations \eqref{eq:system} with $f=\Omega(x)/dz$ are differential equations for $\wp_{11},\wp_{12},\wp_{15}$.
 
 \subsection*{Formulas for \texorpdfstring{$m=5$ and $m=2$}{m=5 and m=2}}
 The orders $m=3n+2$ are covered by the theorems above in the same way as the orders $m=3n+1$. Buchstaber, Enolskii and Leykin \cite{BEL00} treat both types of curves. The later literature on trigonal sigma functions and the Boussinesq equation mostly treats the curves with $m=3n+1$ \cite{EEMOP,BS}. For $m=5$, Baldwin, Eilbeck, Gibbons and \^Onishi \cite{BEGO} treat the cyclic curve, in which $S_5=0$. Take
@@ -541,7 +541,7 @@ The orders $m=3n+2$ are covered by the theorems above in the same way as the ord
 of genus four. The gaps are $1,2,4,7$, and $\varphi_1=z^2$, $\varphi_2=y$, $\varphi_4=z$, $\varphi_7=1$, $\varphi_8=zy$, $\varphi_9=z^3$. Theorem~\ref{thm:sigma} gives $q_1=-3\wp_{11}$, $q_0=-\tfrac32\wp_{12}$ and
 \[
 F_5=z-\wp_{12},\qquad G_5=-\tfrac12\wp_{22},\qquad
-\Omega_x=\frac{zy-\wp_{11}z^2-\wp_{12}y-\wp_{14}z-\wp_{17}}{3y^2+s_2z^2+s_1z+s_0}\,dz .
+\Omega(x)=\frac{zy-\wp_{11}z^2-\wp_{12}y-\wp_{14}z-\wp_{17}}{3y^2+s_2z^2+s_1z+s_0}\,dz .
 \]
 The recursion gives $G_5=-\tfrac1{18}q_{1,xx}-\tfrac19q_1^2-\tfrac13s_2$. With this, $G_5$ and the coefficients of $\alpha_5$ become
 \begin{align*}
@@ -555,11 +555,11 @@ In the same way the coefficient of $z$ in $\beta_5$ and \eqref{eq:main2} give
 \]
 The first relation, differentiated twice in $u_1$, is the Boussinesq equation \eqref{eq:bsq}.
 
-These formulas can be compared with \cite{BEGO}, where the variables $u_1,u_2,u_4,u_7$ are called $u_4,u_3,u_2,u_1$. For the cyclic curve without the term $z^4$, the numerator of $\Omega_x$ is the Jacobi inversion formula (4.8) of \cite{BEGO}. The relations for $\wp_{22}$, $\wp_{14}$ and $\wp_{24}$ are the relations for $Q_{4444}$, $Q_{3444}$ and $Q_{3344}$ in Proposition 7.1 there, and the relation for $\wp_{17}$ follows from these and (4.14) there. In \cite{BEGO} they are obtained from the Klein bidifferential and the power series of $\sigma$; here they come from the recursion of the hierarchy, and hold for every $S_5$ without the term $z^3$. The agreement is an independent check of Theorem~\ref{thm:sigma} for $m=3n+2$, including \eqref{eq:main2}. That the first relation gives the Boussinesq equation is noted in \cite{BEGO}.
+These formulas can be compared with \cite{BEGO}, where the variables $u_1,u_2,u_4,u_7$ are called $u_4,u_3,u_2,u_1$. For the cyclic curve without the term $z^4$, the numerator of $\Omega(x)$ is the Jacobi inversion formula (4.8) of \cite{BEGO}. The relations for $\wp_{22}$, $\wp_{14}$ and $\wp_{24}$ are the relations for $Q_{4444}$, $Q_{3444}$ and $Q_{3344}$ in Proposition 7.1 there, and the relation for $\wp_{17}$ follows from these and (4.14) there. In \cite{BEGO} they are obtained from the Klein bidifferential and the power series of $\sigma$; here they come from the recursion of the hierarchy, and hold for every $S_5$ without the term $z^3$. The agreement is an independent check of Theorem~\ref{thm:sigma} for $m=3n+2$, including \eqref{eq:main2}. That the first relation gives the Boussinesq equation is noted in \cite{BEGO}.
 
 The simplest case is $m=2$, which was excluded in Theorem~\ref{thm:sigma} because $2$ is then not a gap. The curve is $y^3+s_0y=z^2+t_0$, of genus one, and $F_2=1$, $G_2=0$, $\alpha_2=\tfrac13q_1$. The formulas for $S_2$ and $T_2$ give $q_0=0$ and $q_1=-3\wp(x+c)$ with the Weierstrass function for $g_2=-4s_0$, $g_3=4t_0$. So $L_3=\partial^3-3\wp\,\partial-\tfrac32\wp'$ and $P_2=\partial^2-2\wp$, the Lam\'e operator. With $y=\wp(v)$, $z=\tfrac12\wp'(v)$ the numerator of the Green's function and the Green's differential are
 \[
-F_2\,y+\alpha_2=\wp(v)-\wp(x+c),\qquad \Omega_x=\bigl(\wp(v)-\wp(x+c)\bigr)\,dv .
+F_2\,y+\alpha_2=\wp(v)-\wp(x+c),\qquad \Omega(x)=\bigl(\wp(v)-\wp(x+c)\bigr)\,dv .
 \]
 The zeros $v=\pm(x+c)$ are the divisors $\Dd(x)$ and $\Dd^*(x)$. If the cubic $y^3+s_0y-t_0$ has three real roots, the curve has $g+1=2$ ovals. Then $c$ equal to the imaginary half-period puts the point of $\Dd(x)$ on the finite oval, and $q_1$ is real and bounded; for $c=0$ it is real with double poles. This is the case $g=1$ of Theorems~\ref{thm:real} and~\ref{thm:class} below.
 
