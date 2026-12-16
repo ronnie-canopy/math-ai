@@ -285,6 +285,15 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   of Theorem 4.2. Test: `spectral/checks/check_floquet_average.py`. The Schroedinger counterpart is classical (Johnson
   and Moser, cited from memory); the literature for third order was not searched; the average of `xi` (as opposed to
   that of `G_H`) is not treated; the Lyapunov function of Badanin and Korotyaev was not compared with `w`.
+  Item 4 (j = 2 with p not constant): `spectral/checks/check_trace_nonconstant.py`, genus-one example of Proposition
+  5.4 with `xi` in closed form from the eigenvectors of `J`; j = 0, 1, 2 hold to 4e-11 (status note of Theorem 4.6).
+  Item 3 (odd order): new Section 8 (`sec:odd`, after Section 7, before the final literature note), Lemma 8.1
+  (`lem:odd`: self-adjointness, the Lagrange form `B = B_0 + E` with `B_0` antidiagonal `(-1)^b`, signature
+  `(k+1, k)` for even `k` and `(k, k+1)` for odd `k`, Weyl spaces of dimensions `p_+`, `p_-` by the Green's
+  functions of `delta^(m)`, the Green's function by projectors) and Theorem 8.2 (`thm:odd`: Theorem 4.5 for order
+  `n = 2k + 1`, `mu = (1/2) sin(pi/n) |lambda|^(1/n)`, `sign B(phi, phi) = (-1)^k`, `|phi|^2 ~ |lambda|^(-(n-1)/n)/n`; for
+  `k` even the bounded solution is a limit of `N_-`). Test: `spectral/checks/check_odd_order.py` (n = 3 and 5). The
+  expansion of `G_H` and the trace formulas were not carried over to higher order.
 
 ## Next steps for the second paper (list of 2026-12-15, proposed by Claude, order not fixed by RD)
 
@@ -331,9 +340,9 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
 7. Trace formulas of all orders. Done: Theorem 4.6, for all smooth bounded coefficients (the regularized `j`-th
    moment of `xi - xi_0` is `-d_{3j+3}`; the proof uses Theorem 4.2(iv) on the arc and a conjugate-Poisson bound near
    the real axis). `d_9` is computed two ways (WKB, `check_resolvent_coeffs.py 11`, and the recursion of paper 1,
-   `check_borg.py`), and `j = 2` is tested for constant coefficients (`check_trace_higher.py`, to `1e-10`). Left
-   open: a numerical test of `j = 2` with nonconstant `p` (needs `xi` in closed form, e.g. the genus-one example with
-   nonconstant `q_0` of Proposition 5.4), and any test with coefficients that are not finite-gap.
+   `check_borg.py`), and `j = 2` is tested for constant coefficients (`check_trace_higher.py`, to `1e-10`) and, since
+   2026-12-16, for nonconstant `p` (`check_trace_nonconstant.py`, to `4e-11`). Left open: any test with coefficients
+   that are not finite-gap.
 8. Uniqueness from one point: does `xi(., x_0)` determine `q_1` and `p`? The coefficients `d_j(x_0)` seem to carry
    only part of the jet of `(q_1, p)` at `x_0`, so the companion function `h` of the first paper (Theorem 5.1
    there) is probably needed as well.
@@ -347,9 +356,8 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     `xi`.
 12. Decaying coefficients: relate `xi - xi_0` to the scattering data of Deift, Tomei and Trubowitz (Comm. Pure
     Appl. Math. 35, 1982); the trace formula integrated over `x` should give the conserved quantities.
-13. Other orders: for odd order `2k + 1` the high-energy picture should carry over, with a Lagrange form of
-    signature `(k, k + 1)`; for `k >= 2` the diagonal Green's function is no longer a single product. Even order
-    behaves like the Schroedinger case.
+13. Done on 2026-12-16 for odd order at high energy (Section 8). Left open: the expansion of `G_H` and the trace
+    formulas for order >= 5, a test for n >= 7, and even order.
 14. The non-self-adjoint case (real `q_0`, Section 7 of the draft): Lemma 5.3 has a bilinear version, but there is no
     Herglotz property. The contour argument of Theorem 4.6 does not use self-adjointness, so a version with `arg G`
     may survive.
