@@ -185,6 +185,7 @@ Not tested numerically:
 | `check_divisor.py` | Proposition 6.6 (xi at one point for genus at least three, and the divisors of real bounded coefficients), on the genus-4 example q_1 = -24 W, p = 0 at x_0 = 0.37: the divisor D(x_0) of four points and the numerator N of the Green's function from them; the motion of the points in x; the sign of N / F_eta on the real points and the Stokes identity (the real points bound a half of the curve); the 16 divisors with the same D + tau D; the range of q_1 and p over all coefficients with this curve | the points are moved by equations of Dubrovin type, with a detour in the complex x-plane around collisions of two points; against D(x) from J to 9e-10. The integral of lam^2 dlam / F_eta over the real points is -1e-12 with the boundary orientation and 0.59 with the orientation of increasing lambda. All 16 divisors give real coefficients without poles and with the period of W (imaginary parts at most 2e-5, at most 1e-9 where no two points come close); the Floquet discriminant of the new operator equals that of H to 9e-9 and its Green's function at (x_0, x_0), from its own monodromy matrix, equals that of H to 2e-8; N'(x)/N(x_0) >= 0 at 3900 real points; any two of the 16 pairs differ by at least 0.38; eight have p not constant. Linear program: -24.14 <= q_1 <= 72.81, abs(p) <= 30.92 for all coefficients with this curve (about 3 minutes) |
 | `check_soliton.py` | Proposition 6.7 (order two with a singular curve: the soliton on a constant background): the eigenfunctions psi(x, k) = e^(ikx) (k - k_c + i kappa tanh), the singular point of the curve and its discriminant, the form B and the Green's function on the curve, the embedded eigenvalue lambda_b with its residue, the trace identity with D = (k - conj k_1) / (k - k_1), the transmission factor, the decaying case | exact (sympy); and G_H(x, x, lambda) from Weyl solutions computed by integrating the differential equation, for two sets of parameters at 12 values each, to 3e-13. The uniqueness statement (iv) has no numerical test |
 | `check_embedded.py` | Proposition 5.13 (coefficients of compact support with an eigenvalue at a prescribed real energy): the formulas q_1 = 3 t^2 - s^2 - 2 s' and p = -lambda_0 - 2 s^2 t - 2 t^3 - 3 s t' - s' t - t'' for arbitrary functions s, t; the soliton as a special case | exact for the formulas; for three choices with lambda_0 = -8, 3, -2, D(lambda_0) and alpha(lambda_0) from the differential equation alone vanish to 4e-12, and the Levinson-type formula counts one eigenvalue (1 min) |
+| `check_transform.py` | Theorem 6.8 and Propositions 6.9, 6.10 (double commutation for H, what xi at one point does not see, eigenvalues at prescribed real energies, N solitons): the identities for arbitrary coefficients; the periodic example q_1 = 9 r^2 (2 cos t - 1)/(2 - cos t)^2, p = 0 with xi(., 0) = xi_0 and the Floquet multipliers of i d^3; a general periodic background; a decaying example; two added eigenvalues; the 2^3 choices for N = 3 | exact for the identities and the example; Green's functions from Weyl solutions or the monodromy matrix of the new operator alone, 1e-11 or better; residues 1e-7 |
 
 State on 2026-12-15 (second session):
 
@@ -417,8 +418,7 @@ State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
   - (iv) `xi(., x_0)` determines the coefficients up to the reflection about `x_0` among all real bounded
     coefficients with a commuting operator of order two, and `xi(., x_0) = xi_0` only for `q_1 = p = 0` there.
   - `check_soliton.py`. Solitons of the Boussinesq equation are classical, and Deift, Tomei and Trubowitz was not
-    read, so (ii) and (iii) may be known; nothing is claimed as new. Not covered: singular curves of higher order
-    (several solitons, solitons on a background of positive genus).
+    read, so (ii) and (iii) may be known; nothing is claimed as new. Several solitons: Proposition 6.10, below.
 - Proposition 5.13 (`prop:embedded`, subsection "Coefficients with an eigenvalue at a prescribed energy", last
   numbered item of Section 5; no earlier number changed). For every real `lambda_0 != 0` and `a > 0` there are smooth
   real `q_1`, `p` with support in `[-a, a]` for which `lambda_0` is an eigenvalue of `H`, inside the continuous
@@ -426,5 +426,24 @@ State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
   gives `q_1 = 3 t^2 - s^2 - 2 s'`, and the equation gives `p`. All coefficients of compact support with an eigenfunction
   without zeros are of this form. This replaces numerical evidence by a proof. `check_embedded.py`. The idea is that
   of von Neumann and Wigner (from memory); the literature for odd order was not searched.
+- Several solitons, and all bounded coefficients (RD, 2026-12-16: "close as many gaps as possible"). Three new
+  subsections at the end of Section 6; no earlier number changed. Test: `check_transform.py`.
+  - Theorem 6.8 (`thm:transform`). Let `H f = lambda_0 f`, `nu = Im lambda_0 > 0`, `f` square integrable at `+inf`,
+    `tau = int_x^inf |f|^2`. Then `q_1# = q_1 + 3 (log tau)''`, `p# = p - 3 (Im(f' conj f) / tau)'` are again real, smooth
+    and bounded, and the new operator is unitarily equivalent to `H`. For every `x_0` and `lambda_0` there is one such `f`
+    with `f(x_0) = 0`, and then `xi(., x_0)` does not change while `q_1'(x_0)` changes by `-12 nu`. So `xi` at one point
+    never determines the coefficients among all bounded ones. For periodic coefficients and a Floquet solution `f` the
+    new coefficients are periodic with the same Floquet multipliers.
+  - Example from `q_1 = p = 0`: `q_1 = 9 r^2 (2 cos t - 1)/(2 - cos t)^2`, `p = 0`, `t = sqrt(3) r x + pi/3`. It has
+    `xi(., 0) = xi_0`, the spectrum of `i d^3` and its Floquet multipliers, and commutes with `P_4 + r^2 P_2`. So
+    `xi(., x_0) = xi_0` does not force `q_1 = p = 0`, and there is no Borg theorem for `H` in terms of the spectrum alone.
+    Other `lambda_0` give decaying coefficients with the same property.
+  - Proposition 6.9 (`prop:insert`): the same formulas with real `lambda_0` and `tau = alpha + int_x^inf |f|^2` add the
+    eigenvalue `lambda_0`. Any finite set of nonzero real eigenvalues occurs for exponentially decaying coefficients.
+  - Proposition 6.10 (`prop:nsolitons`): `N` solitons on a constant background, `N` embedded eigenvalues; `xi(., x_0)` leaves in
+    general `2^N` choices, one zero from each conjugate pair, if no eigenfunction vanishes at `x_0`.
+  - Literature. Gesztesy and Teschl (Proc. AMS 124, 1996) have the method for Sturm-Liouville operators and real
+    `lambda_0`. Aktosun, Choque-Rivero, Toledo and Unlu (arXiv:2412.10971, Example 6.1) have the decaying `N`-solitons of
+    this operator, so that part is known. The case of non-real `lambda_0` was not found in a short search.
 
 The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second paper".

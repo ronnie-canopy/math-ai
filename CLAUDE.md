@@ -120,6 +120,9 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 ## Open, for RD
 
 - Fritz Gesztesy was RD's PhD supervisor, so RD can write to him directly; no introduction is needed.
+- Gerald Teschl was a graduate student at the same time as RD (RD, 2026-12-16), so RD can write to him directly too. He is the
+  coauthor of the double commutation paper that Theorem 6.8 of the second paper extends: the natural person to ask
+  whether the case of a non-real spectral parameter is known. Nothing has been sent.
 - On 2026-12-15 RD emailed Lotfi Hermi a request for the paywalled papers listed in this file (Gesztesy-Holden RMP
   1994, the J. Math. Phys. version of Bernatska-Skrypnyk, the Gesztesy-Holden book Vol. I, Grebert-Guillot-Klopp,
   the BEGO journal reference) and a MathSciNet search for papers citing Gesztesy-Simon "The xi function" on
@@ -505,11 +508,34 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       `q_1 = 3 t^2 - s^2 - 2 s'`, `p = -lambda_0 - 2 s^2 t - 2 t^3 - 3 s t' - s' t - t''`. It comes from
       `B(phi, phi) = 0`. Conversely every pair of compact support with an eigenfunction without zeros is of this form.
       `check_embedded.py`. Open: a proof that two or more eigenvalues can occur for compact support.
+  - Then (RD: "if there is a long running python job, it can be run on this PC while other steps are completed"): several
+    solitons, which led to a general theorem. Everything before this item was committed and pushed as `20490f1`
+    (2026-12-16); this item was not committed when this note was written. All 31 older check scripts of `spectral/checks`
+    were rerun on that day and pass.
+    - Theorem 6.8 (`thm:transform`), Propositions 6.9 (`prop:insert`) and 6.10 (`prop:nsolitons`), last three subsections of
+      Section 6; `check_transform.py`. Statements: see the last item of the README's state list.
+    - Why it works: for `H f = lambda_0 f`, `tau = -B(f, f) / (2 nu)` is positive and the factor `lambda_0 - conj(lambda_0)`
+      takes the place of the constant that a real `lambda_0` needs. The operator identity is
+      `H#(g - f Y / tau) = H g - (f / tau)(conj(lambda_0) Y - i B(g, f))` for every `g` and `Y' = -conj(f) g`.
+    - It settles: the one-point question among all bounded coefficients (negative, for every pair), `xi(., x_0) = xi_0`
+      (does not force zero), a Borg theorem from the spectrum alone (does not exist), several solitons (`2^N` choices).
+    - The commuting operator of the new coefficients of genus zero: `U R(-i d) U^-1` with real `R`, `R(a) = R(b)`, is a
+      differential operator, because an integral operator with a one-sided kernel is not symmetric.
+    - A slip to avoid in the numerics: two solutions in `N_+(lambda_0)` with very different decay rates degenerate when
+      they are integrated over a long interval; choose `lambda_0` with similar rates or a shorter interval.
+    - Read: Gesztesy and Teschl, "On the double commutation method" (Proc. AMS 124, 1996, 1831-1840, authors' version,
+      pages 1 to 4 in detail); Aktosun, Choque-Rivero, Toledo and Unlu, arXiv:2412.10971v2, Section 6 (same self-adjoint
+      operator, decaying `N`-solitons by inverse scattering; it says that Deift, Tomei and Trubowitz assume transmission
+      coefficients equal to one). Its sentence that real `q` needs the poles on one ray is about bound states; the decaying example of
+      Theorem 6.8 has no bound state and is not of that kind. Not searched: binary Darboux transformations in the
+      soliton literature, and periodic solutions of the Kaup-Kupershmidt equation (the example has `p = 0`).
+    - Open now: all bounded coefficients with a commuting operator and a curve of genus zero; the set of all bounded
+      coefficients with a given `xi(., x_0)`; solitons on a background of positive genus (Proposition 6.9 gives them, but
+      the count for `xi(., x_0)` was not done).
   - Statements of the second paper that are still made without a full written proof: none known, apart from what
     each status note marks (for example the count of conditions and the numerical eigenvalue in the discussion of
     Proposition 5.12). Open questions, as opposed to unproven statements: the zeros of `\mathcal N` in
-    Proposition 5.10; singular curves of order four or more in the one-point question, and whether `xi(., x_0) = xi_0` forces `q_1 = p = 0`
-    among coefficients with no commuting operator; whether the regular divisors of Proposition 6.6 fill whole
+    Proposition 5.10; the set of all bounded coefficients with a given `xi(., x_0)`; whether the regular divisors of Proposition 6.6 fill whole
     components of the real torus. Every "Novelty not checked" note waits for the literature (item 1).
 
 ## Next steps for the second paper (list of 2026-12-15, proposed by Claude, order not fixed by RD)
@@ -550,9 +576,9 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
    `lambda -> +infinity` for every `x` (a constant `p` only shifts `lambda`). Theorem 6.3: `q_1` and `p` constant if
    and only if `xi(lambda, x) - xi(lambda, x') = o(lambda^(-8/3))` for all `x`, `x'`; the order is sharp, because for
    `q_1 = c > 0` and `p = k/c + A cos(sqrt(c) x + phi)` one has `d_8 = constant + (4/9) c A^2 cos^2(sqrt(c) x + phi)`
-   while `d_2`, `d_4`, `d_5`, `d_7` are constant. Left open there: the one-point question (item 8), and a Borg theorem
-   in terms of the spectrum alone for periodic coefficients (absence of spectrum of multiplicity three is not
-   enough: constant `q_1 < 0`). The literature on Borg-type theorems was not read: Clark, Gesztesy, Holden and
+   while `d_2`, `d_4`, `d_5`, `d_7` are constant. Both questions left open there were answered on 2026-12-16 by Theorem 6.8: the
+   one-point question (item 8), and a Borg theorem in terms of the spectrum alone for periodic coefficients, which does not
+   exist (a nonconstant periodic pair has the spectrum and the Floquet multipliers of `i d^3`). The literature on Borg-type theorems was not read: Clark, Gesztesy, Holden and
    Levitan (matrix Schroedinger operators, by trace formulas) is the first paper to compare with, and its reference
    was not verified, so the draft names the authors in a status block without a bibliography entry.
 7. Trace formulas of all orders. Done: Theorem 4.6, for all smooth bounded coefficients (the regularized `j`-th
@@ -577,9 +603,9 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
    one of the up to `2^g` choices of `g` points belongs to real bounded coefficients, and these are all the
    coefficients of that kind with the same `xi(., x_0)`: uniqueness up to reflection fails, uniqueness up to `2^g`
    choices holds. No pair in these classes has `xi(., x_0) = xi_0`. Order two with a singular curve
-   is Proposition 6.7 since 2026-12-16: uniqueness up to reflection. Still open: singular curves of order four or
-   more (several solitons; expected, not checked: as in Proposition 6.6, a choice of one zero from each pair), and
-   coefficients with no commuting operator.
+   is Proposition 6.7 since 2026-12-16: uniqueness up to reflection. Finished on 2026-12-16: among all bounded
+   coefficients `xi(., x_0)` never determines the pair, and `xi(., x_0) = xi_0` does not force `q_1 = p = 0` (Theorem 6.8);
+   `N` solitons: `2^N` choices (Proposition 6.10).
 9. Done on 2026-12-16: Proposition 5.6 (see the session note above). Left open: eigenvalues at the points of
    `Lambda` for quasi-periodic coefficients (for a soliton there is one, Proposition 6.7). The test for periodic coefficients without `Q` was added on 2026-12-16
    (`check_periodic_resolution.py`); it has no window that contains an end point of the spectrum of multiplicity three.
@@ -599,7 +625,8 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     `det(1 + (H - H_0)(H_0 - lambda)^-1)`. Since Proposition 5.12 (2026-12-16): every real energy, the real zeros of `D`
     as the eigenvalues of `H`, the spectral shift function and a Levinson-type formula. Since Proposition 5.13
     (2026-12-16): coefficients of compact support with an eigenvalue at any prescribed nonzero energy. The decaying
-    soliton (Proposition 6.7) is one explicit example without compact support. Left open: general coefficients that
+    soliton (Proposition 6.7) is one explicit example without compact support; since Proposition 6.9 any finite set of
+    nonzero eigenvalues occurs for exponentially decaying coefficients. Left open: two or more eigenvalues for compact support; general coefficients that
     decay without compact support; wave operators; a formula for `int (xi - xi_0) dx`; the comparison with the
     scattering data of Deift, Tomei and Trubowitz (Comm. Pure Appl. Math. 35, 1982), which was not read.
 13. Done on 2026-12-16 for odd order at high energy (Section 8); order 7 is tested since the same day. Left open: the

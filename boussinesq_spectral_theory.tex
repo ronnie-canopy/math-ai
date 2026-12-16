@@ -41,7 +41,9 @@ coefficients that are only bounded, the spectrum at high energy is purely absolu
 bounded solution and an explicit eigenfunction expansion. On the spectrum of multiplicity three $\xi=\frac12$, for
 periodic coefficients and for algebro-geometric coefficients of any genus. Two theorems of Borg type follow: $\xi$ is
 the free $\xi$-function up to a shift only for $q_1=0$ and constant $p$, and $\xi$ does not depend on $x$ only for
-constant coefficients; in both, the behavior of $\xi$ at large positive $\lambda$ to a finite order suffices.
+constant coefficients; in both, the behavior of $\xi$ at large positive $\lambda$ to a finite order suffices. At a single
+point $\xi$ does not suffice: a transformation of double commutation type with a non-real spectral parameter gives, for
+all bounded coefficients, infinitely many others with the same $\xi$ at that point and a unitarily equivalent operator.
 \end{abstract}
 
 \maketitle
@@ -115,14 +117,20 @@ $\mu_j(x)$ are the regularized moments of $\xi$; at the two ends of each band of
 and to $0$; and $\xi(\cdot,x_0)$ at one point determines the curve and the divisor of zeros. The formulas for the
 three sheets and the behavior of $\xi$ at the ends of the bands hold for all smooth periodic coefficients, with the
 curve of Floquet multipliers (Proposition~\ref{prop:persheets}).
-\item Theorems of Borg type (Section~\ref{sec:unique}), and what $\xi$ at one point determines: at most the
-coefficients up to a reflection about that point (Proposition~\ref{prop:onepoint}), and exactly that for
+\item Theorems of Borg type (Section~\ref{sec:unique}), and what $\xi$ at one point determines. Among all bounded
+coefficients it is never enough: for every pair $(q_1,p)$ and every $x_0$ there are infinitely many other pairs with the same
+$\xi(\cdot,x_0)$ and with an operator unitarily equivalent to $H$ (Theorem~\ref{thm:transform}). In particular there are explicit
+periodic coefficients, not constant, with $\xi(\cdot,0)=\xi_0$, with the spectrum of $i\partial^3$ and with its Floquet multipliers, so a
+Borg theorem in terms of the spectrum alone does not hold for $H$. Inside classes of coefficients with a commuting operator $\xi(\cdot,x_0)$
+determines more: the coefficients up to a reflection about $x_0$ (which it never sees, Proposition~\ref{prop:onepoint}) for
 coefficients of genus one (Proposition~\ref{prop:genusone}) and for a soliton on a constant background, where $H$ has
 one explicit eigenvalue inside its continuous spectrum (Proposition~\ref{prop:soliton}). For coefficients with a commuting operator of order
 $m\ge4$ and a nonsingular curve, of genus $g=m-1$, it determines them up to the choice of $g$ of the $2g$ zeros of the
 Green's function on the curve, in general $2^g$ choices, and every choice belongs to real bounded coefficients
 (Proposition~\ref{prop:divisor}). That proposition also says which divisors on a curve belong to real, smooth and
-bounded coefficients, and gives the exact range of the values of $q_1$ and $p$ for a given curve.
+bounded coefficients, and gives the exact range of the values of $q_1$ and $p$ for a given curve. For $N$ solitons there are in
+general $2^N$ choices (Proposition~\ref{prop:nsolitons}). The same transformation adds an eigenvalue at a prescribed real energy
+(Proposition~\ref{prop:insert}), so $H$ can have any finite number of prescribed eigenvalues inside its continuous spectrum.
 \item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
 periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
 \item Operators of any odd order (Section~\ref{sec:odd}): the description of the spectrum at high energy carries
@@ -2441,7 +2449,8 @@ Numerical, with $\psi$ and $D$ from the differential equation alone (the functio
 $a=\frac32$: for the explicit choice with $\lambda_0=-8$ and $\lambda_0=3$, and for $\lambda_0=-2$ with a function $t$ that is
 not constant, $|D(\lambda_0)/\beta|$ and $|\alpha/\beta|$ are at most $4\cdot10^{-12}$, $\psi$ is a multiple of $\varphi$ to
 $2\cdot10^{-11}$, and the Levinson-type formula of Proposition~\ref{prop:cs}(v) gives $N=1.000000000$ in all three
-cases. Open: whether $N\ge2$ occurs for compact support (for $p=0$ and even $q_1$ the search after
+cases. For coefficients that decay exponentially any finite number of eigenvalues can be prescribed
+(Proposition~\ref{prop:insert}). Open: whether $N\ge2$ occurs for compact support (for $p=0$ and even $q_1$ the search after
 Proposition~\ref{prop:cs} found a pair $\pm\lambda$ numerically). Constructing coefficients from an eigenfunction in the
 continuous spectrum is the idea of von Neumann and Wigner for Schr\"odinger operators (from memory, no reference);
 the literature for operators of odd order was not searched, and nothing here is claimed as new.
@@ -2568,15 +2577,16 @@ with the theorems of this type that Clark, Gesztesy, Holden and Levitan proved f
 trace formulas (reference to add after reading), and with what Badanin and Korotyaev prove in the periodic case
 \cite{BK1,BK2}. To do. (a) One point: if $\xi(\lambda,x_0)=\xi_0(\lambda)$ for almost every $\lambda$ at one $x_0$, then
 $G_H(x_0,x_0,\cdot)=G_0$ and $d_j(x_0)=0$ for all $j$; this gives $q_1(x_0)=p(x_0)=p''(x_0)=0$ and
-$4q_1''''(x_0)+15q_1'(x_0)^2=0$, and we do not know whether it forces $q_1=0$ and $p=0$; it does among constant
+$4q_1''''(x_0)+15q_1'(x_0)^2=0$. It does not force $q_1=0$ and $p=0$: Theorem~\ref{thm:transform} and the example
+\eqref{eq:example} (answered on 2026-12-16). It does among constant
 coefficients, those of genus one and the solitons on a constant background
 (Propositions~\ref{prop:genusone}(iii) and~\ref{prop:soliton}(iv)), and by the same argument no pair in the
 classes $\mathcal C_m$ of Proposition~\ref{prop:divisor} has $\xi(\cdot,x_0)=\xi_0$, since its curve is not of genus
 zero. For the uniqueness of $q_1,p$ from
 $\xi(\cdot,x_0)$, as in Gesztesy--Simon \cite{GS}, see Proposition~\ref{prop:onepoint}: it holds at most up to a
 reflection, and in the classes $\mathcal C_m$ only up to the $2^g$ choices of Proposition~\ref{prop:divisor}. (b) A version of Borg's theorem in terms
-of the spectrum alone, for periodic coefficients. Absence of spectrum of multiplicity three is not enough: for
-constant $q_1<0$ the symbol $k^3-q_1k-p$ is monotone.
+of the spectrum alone, for periodic coefficients, does not exist: the periodic pair \eqref{eq:example} is not constant, and its operator has the
+spectrum, the multiplicity and the Floquet multipliers of $i\partial^3$ (answered on 2026-12-16).
 \end{status}
 
 \subsection*{One point}
@@ -2613,7 +2623,8 @@ Proved above; added on 2026-12-16. Tested by the script \texttt{check\_one\_poin
 (ii) exactly for $d_2,\dots,d_9$ from the recursion of the companion paper; (i) for the periodic coefficients $q_1=4\cos2\pi x+2\sin4\pi x$,
 $p=3\sin2\pi x+1+\frac32\cos4\pi x$ of the status note after Theorem~\ref{thm:ac}, which are not symmetric about $x_0=0$ or $x_0=0.3$, at five values of $\lambda$ (two of them
 within $10^{-2}$ of the real axis) and two points $x$, to $1.4\cdot10^{-12}$, while $G_H$ at two different points of
-the same operator differs by at least $4\%$. Open: whether $\xi(\cdot,x_0)$ determines $q_1$, $p$ up to this reflection.
+the same operator differs by at least $4\%$. Whether $\xi(\cdot,x_0)$ determines $q_1$, $p$ up to this reflection depends on the class of coefficients.
+Among all bounded coefficients it never does (Theorem~\ref{thm:transform}). Inside the classes with a commuting operator:
 For finite-gap Schr\"odinger operators it does not (the Dirichlet data at $x_0$ leave the sheets of the Dirichlet
 points free). For $H$ with a commuting operator, Proposition~\ref{prop:sheets}(v) and the discussion after it reduce
 the question to a finite one: $\xi(\cdot,x_0)$ determines the curve and the divisor
@@ -2622,7 +2633,8 @@ $\tau\mathcal D(x_0)$, and the question is whether, for $g\ge2$, another choice 
 real bounded coefficients. For genus zero and one the answer is Proposition~\ref{prop:genusone}: uniqueness up to
 the reflection. For a commuting operator of order $m\ge4$ and a nonsingular curve it is
 Proposition~\ref{prop:divisor}: every choice does, so the answer to the open question is no. For order two with a
-singular curve it is Proposition~\ref{prop:soliton}: uniqueness up to the reflection.
+singular curve it is Proposition~\ref{prop:soliton}: uniqueness up to the reflection. For $N$ solitons it is
+Proposition~\ref{prop:nsolitons}: in general $2^N$ choices.
 \end{status}
 
 \subsection*{One point: genus zero and genus one}
@@ -2736,8 +2748,8 @@ and the theorem number there, III.4.11 from memory, was not confirmed, so it is 
 $w'^2=4w^3-g_2w-g_3$ is standard and is used without a reference. Order two with a singular curve is Proposition~\ref{prop:soliton}. Not covered: the comparison of $\mathcal C_1$ with coefficients that have a commuting operator of higher order (there
 Proposition~\ref{prop:sheets}(v) still gives a birational map of the curves, so only curves of genus one can occur);
 and coefficients with no commuting operator. Genus at least three with a nonsingular curve is
-Proposition~\ref{prop:divisor}. For coefficients with no commuting operator the question whether
-$\xi(\cdot,x_0)=\xi_0$ forces $q_1=p=0$ stays open. Novelty not checked.
+Proposition~\ref{prop:divisor}. Among all bounded coefficients $\xi(\cdot,x_0)=\xi_0$ does not force $q_1=p=0$
+(Theorem~\ref{thm:transform}). Novelty not checked.
 \end{status}
 
 \subsection*{One point: the divisor, and the divisors of bounded real coefficients}
@@ -3232,11 +3244,387 @@ from Weyl solutions computed by integrating the differential equation, for
 $(\kappa,k_c,p_0,a)=(1,\frac1{\sqrt3},0,0.3)$ and $(0.7,0.9,0.3,-0.2)$ (for the second $c>0$, with spectrum of
 multiplicity three), at four $\lambda$ and three $x$ each: relative difference at most $3\cdot10^{-13}$. From the formula of
 (ii), $\xi$ at $\lambda_b\mp10^{-4}$ is $0.000007$ and $0.999993$. The uniqueness in (iv) has no numerical test.
-Solitons of the Boussinesq equation, their eigenfunctions and the absence of reflection are classical, and the
+Solitons of the Boussinesq equation, their eigenfunctions and the absence of reflection are classical. For the decaying case
+$c=p_\infty=0$ the coefficients, the real eigenvalue and the transmission without reflection are in Aktosun, Choque-Rivero, Toledo and Unlu
+\cite[Example 6.1, $N=1$]{ACTU}, for the same self-adjoint operator (read on 2026-12-16). The
 scattering theory of $H$ with decaying coefficients is that of Deift, Tomei and Trubowitz \cite{DTT}, which was not
-read; so (ii), (iii) and the paragraph on scattering may be known, and nothing here is claimed as new. Not covered by
-(iv): singular curves of a commuting operator of order four or more (several solitons, or solitons on a background of
-positive genus), and coefficients with no commuting operator.
+read; nothing here is claimed as new. Several solitons are Proposition~\ref{prop:nsolitons}, and all bounded coefficients
+Theorem~\ref{thm:transform}. Not covered: solitons on a background of positive genus.
+\end{status}
+
+\subsection*{One point: what $\xi(\cdot,x_0)$ does not see}
+For coefficients with a commuting operator and a nonsingular curve, $\xi$ at one point leaves finitely many choices
+(Proposition~\ref{prop:divisor}). Among all bounded coefficients it leaves infinitely many, for every pair $(q_1,p)$
+and every point $x_0$; and there are coefficients other than $q_1=p=0$ with $\xi(\cdot,x_0)=\xi_0$. The reason is a
+transformation of $H$ that is built from one solution $f$ of $Hf=\lambda_0f$ with a non-real $\lambda_0$ and that
+changes nothing at a zero of $f$. For Sturm--Liouville operators and real $\lambda_0$ this is the double commutation
+method of Gesztesy and Teschl \cite{GT}. There $\lambda_0$ has to be real to give a real potential. Here the Lagrange form $B$ makes non-real $\lambda_0$ possible.
+
+Let $q_1$ and $p$ be real, smooth and bounded with all derivatives. Let $\lambda_0=\mu+i\nu$ with $\nu>0$, let
+$f\ne0$ be in $N_+(\lambda_0)$, and put
+\begin{equation}\label{eq:tau}
+\tau(x)=\int_x^\infty|f|^2\,dy=-\frac{B(f,f)(x)}{2\nu},\qquad
+q_1^\sharp=q_1+3(\log\tau)'',\qquad p^\sharp=p-3\left(\frac{\operatorname{Im}(f'\bar f)}\tau\right)' .
+\end{equation}
+The second expression for $\tau$ is from the proof of Lemma~\ref{lem:weyl}(i). Let $H^\sharp$ be the operator with the
+coefficients $q_1^\sharp$, $p^\sharp$, and $B^\sharp$ its Lagrange form. For a solution $u$ of $Hu=\lambda u$ with
+$\lambda\ne\bar\lambda_0$ let
+\[
+X_u=-\frac{i\,B(u,f)}{\lambda-\bar\lambda_0},\qquad u^\sharp=u-\frac{f\,X_u}\tau .
+\]
+
+\begin{theorem}\label{thm:transform}
+\begin{enumerate}
+\item[(i)] $q_1^\sharp$ and $p^\sharp$ are real, smooth and bounded with all derivatives. The operator
+\[
+(Ug)(x)=g(x)-\frac{f(x)}{\tau(x)}\int_x^\infty\bar f\,g\,dy
+\]
+is unitary on $L^2(\R)$, and $H^\sharp=UHU^{-1}$.
+\item[(ii)] If $Hu=\lambda u$, then $H^\sharp u^\sharp=\lambda u^\sharp$. For $\operatorname{Im}\lambda>0$, with
+$\psi_-$, $\chi_+$ as in Lemma~\ref{lem:weyl}(iii),
+\[
+G_{H^\sharp}(x,x,\lambda)=\frac{i\,\psi_-^\sharp(x)\,\overline{\chi_+^\sharp(x)}}{B(\psi_-,\chi_+)}
+=G_H(x,x,\lambda)+\frac{i}{B(\psi_-,\chi_+)}\,\frac d{dx}\,\frac{X_{\psi_-}\overline{X_{\chi_+}}}{\tau}
+\qquad(\lambda\ne\lambda_0).
+\]
+\item[(iii)] Let $x_0\in\R$. For every $\lambda_0$ with $\nu>0$ there is, up to a constant factor, exactly one
+$f\ne0$ in $N_+(\lambda_0)$ with $f(x_0)=0$. For this $f$
+\[
+G_{H^\sharp}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot),\qquad\xi_{H^\sharp}(\cdot,x_0)=\xi_H(\cdot,x_0),
+\]
+while $q_1^\sharp(x_0)=q_1(x_0)$, $p^\sharp(x_0)=p(x_0)$ and
+\[
+(q_1^\sharp)'(x_0)=q_1'(x_0)-12\nu .
+\]
+So for every pair $(q_1,p)$ and every $x_0$ there are infinitely many pairs of the same kind with the same
+$\xi(\cdot,x_0)$.
+\item[(iv)] If $q_1$ and $p$ have the period one and $f$ is a Floquet solution, then $q_1^\sharp$ and $p^\sharp$ have the
+period one, and for every $\lambda\in\C$ the monodromy matrices of $H$ and $H^\sharp$ have the same characteristic
+polynomial.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Identities.} By definition $\tau'=-|f|^2$. Let $g$ be a smooth function and $Y$ a function with $Y'=-\bar f\,g$. Then
+\begin{equation}\label{eq:sharp}
+H^\sharp\Bigl(g-\frac{f\,Y}\tau\Bigr)=Hg-\frac f\tau\bigl(\bar\lambda_0Y-i\,B(g,f)\bigr) .
+\end{equation}
+To see this, replace $f'''$ and $\bar f'''$ by the equation for $f$; the difference of the two sides is then $B(f,f)+2\nu\tau$
+times a polynomial in $Y$, $\tau^{-1}$ and the jets of $g$, $f$, $\bar f$, $q_1$, $p$, and $B(f,f)+2\nu\tau=0$. If $Hu=\lambda u$, then $X_u'=-\bar f\,u$ by
+\eqref{eq:lagrange}, and $\bar\lambda_0X_u-i\,B(u,f)=\lambda X_u$, so \eqref{eq:sharp} gives
+$H^\sharp u^\sharp=\lambda u^\sharp$. Directly from $\tau'$ and $X'$, for $Hu=\lambda u$ and $Hv=\mu v$ with $\lambda,\mu\ne\bar\lambda_0$,
+\begin{equation}\label{eq:sharp2}
+u^\sharp\,\overline{v^\sharp}=u\bar v+\left(\frac{X_u\overline{X_v}}\tau\right)',\qquad
+B^\sharp(u^\sharp,v^\sharp)=B(u,v)-i(\lambda-\bar\mu)\,\frac{X_u\overline{X_v}}\tau ,
+\end{equation}
+the second again by computing with jets and $B(f,f)=-2\nu\tau$. These are identities of differential polynomials in
+arbitrary $q_1$, $p$.
+
+(i) The functions are real by definition. By the estimate in the proof of Lemma~\ref{lem:weyl}(i) on the interval
+$[x,x+1]$, $|f(x)|^2+|f'(x)|^2+|f''(x)|^2\le C\int_x^{x+1}|f|^2\le C\,\tau(x)$ with $C$ independent of $x$, and by the
+equation the same holds for all derivatives of $f$. The derivatives of $|f|^2/\tau$ and of
+$\operatorname{Im}(f'\bar f)/\tau$ are polynomials in the quotients $f^{(j)}\overline{f^{(k)}}/\tau$, because $\tau'=-|f|^2$. So
+they are bounded.
+
+$\tau(x)\to\infty$ as $x\to-\infty$: otherwise $f\in L^2(\R)$ would be an eigenfunction of the self-adjoint operator
+$H$ at a non-real $\lambda_0$. Let $g\in L^2(\R)$ and $\phi=\int_x^\infty\bar fg\,dy$. As in \eqref{eq:sharp2},
+$|Ug|^2=|g|^2+(|\phi|^2/\tau)'$. By the Cauchy--Schwarz inequality $|\phi|^2/\tau\le\int_x^\infty|g|^2$, which tends to
+zero at $+\infty$; and at $-\infty$, for every $y$,
+\[
+\frac{|\phi(x)|^2}{\tau(x)}\le\frac{2|\phi(y)|^2}{\tau(x)}+2\int_{-\infty}^y|g|^2\qquad(x<y),
+\]
+so $|\phi|^2/\tau\to0$ there too. Hence $\|Ug\|=\|g\|$. With $h=Ug$ we have $(\phi/\tau)'=-\bar fh/\tau$ and
+$\phi/\tau\to0$ at $-\infty$, so $g=h-f\int_{-\infty}^x\bar f\,h\,\tau^{-1}dy$. Conversely let $h\in L^2(\R)$ have
+compact support, let $\omega=-\int_{-\infty}^x\bar fh\,\tau^{-1}dy$ and $g=h+f\omega$. Then $g$ vanishes to the left of the support,
+is a multiple of $f$ to the right of it, so $g\in L^2(\R)$, and $(\tau\omega)'=-\bar fg$ with $\tau\omega\to0$ at
+$+\infty$. So $\phi=\tau\omega$ and $Ug=h$. The range of the isometry $U$ is closed and contains a dense set, so $U$ is unitary.
+
+Let $g$ be smooth with compact support. The Lagrange identity gives
+$\int_x^\infty\bar f\,Hg\,dy=\bar\lambda_0\phi-i\,B(g,f)$ with $\phi=\int_x^\infty\bar fg\,dy$, so \eqref{eq:sharp} with $Y=\phi$ is
+$H^\sharp Ug=UHg$. Here $Ug$ is smooth, vanishes to the right of the support of $g$, and is a multiple of $f/\tau$ to the left of it; and $f/\tau$ is
+square integrable near $-\infty$ with all its derivatives, since $\int_{-\infty}^x|f|^2\tau^{-2}=1/\tau(x)$ and by the estimate above. So
+$Ug\in W^{3,2}(\R)$. The operators $UHU^{-1}$ and $H^\sharp$ are self-adjoint (Lemma~\ref{lem:sa}) and agree on the image under $U$ of the
+functions of compact support, which are a core of $H$. So $H^\sharp\supseteq UHU^{-1}$, and self-adjoint operators that extend
+each other are equal.
+
+(ii) The first statement was shown above. Let $\operatorname{Im}\lambda>0$ and $\lambda\ne\lambda_0$. By
+\eqref{eq:sharp2} with $v=u=\psi_-$, for $y<x$
+\[
+\int_y^x|\psi_-^\sharp|^2=\int_y^x|\psi_-|^2+\frac{|X_{\psi_-}|^2}\tau(x)-\frac{|X_{\psi_-}|^2}\tau(y)
+\le\int_{-\infty}^x|\psi_-|^2+\frac{|X_{\psi_-}|^2}\tau(x),
+\]
+so $\psi_-^\sharp$ is square integrable near $-\infty$. For $\chi_+$, at $\bar\lambda$, $B(\chi_+,f)\to0$ at $+\infty$,
+so $X_{\chi_+}=\int_x^\infty\bar f\chi_+$, $|X_{\chi_+}|^2/\tau\le\int_x^\infty|\chi_+|^2$, and $\chi_+^\sharp$ is square
+integrable near $+\infty$. If $u^\sharp=0$, then $(X_u/\tau)'=-\bar fu^\sharp/\tau=0$ and $u$ is a multiple of $f$, so
+$\lambda=\lambda_0$, which is excluded for both functions. So they span $N_-(\lambda)$ and
+$N_+(\bar\lambda)$ for $H^\sharp$. By \eqref{eq:sharp2}, where now $\mu=\bar\lambda$, $B^\sharp(\psi_-^\sharp,\chi_+^\sharp)=B(\psi_-,\chi_+)$, and
+Lemma~\ref{lem:weyl}(iii) and \eqref{eq:sharp2} give the formula.
+
+(iii) \emph{$\dim N_+(\lambda_0)=2$.} By Lemma~\ref{lem:weyl}(i) and the signature of $B$ it is at most two. Let $w$ be
+a solution of $Hw=\lambda_0w$, $\theta$ a smooth function with $\theta=0$ for $x<-1$ and $\theta=1$ for $x>0$, and
+$g=(H-\lambda_0)^{-1}(H-\lambda_0)(\theta w)$, where $(H-\lambda_0)(\theta w)$ is smooth with compact support. Then
+$s=\theta w-g$ is a solution, $s=-g$ for $x<-1$, so $s\in N_-(\lambda_0)$, and $w-s=g$ for $x>0$, so
+$w-s\in N_+(\lambda_0)$. So every solution is a sum of elements of $N_-(\lambda_0)$ and $N_+(\lambda_0)$, and
+$\dim N_+(\lambda_0)\ge3-1$.
+
+So there is $f\ne0$ in $N_+(\lambda_0)$ with $f(x_0)=0$. For every such $f$, $2\nu\tau(x_0)=-B(f,f)(x_0)=|f'(x_0)|^2$, so $f'(x_0)\ne0$; two
+independent functions of this kind would have a combination with $f(x_0)=f'(x_0)=0$, so $f$ is unique up to a factor.
+Since $f(x_0)=0$, $\psi_-^\sharp(x_0)=\psi_-(x_0)$ and $\chi_+^\sharp(x_0)=\chi_+(x_0)$, and (ii) gives the equality of
+the Green's functions, at $\lambda_0$ by continuity. With $(\log\tau)'=-|f|^2/\tau$,
+\[
+(\log\tau)''=-\frac{(|f|^2)'}\tau-\frac{|f|^4}{\tau^2},\qquad
+(\log\tau)'''(x_0)=-\frac{2|f'(x_0)|^2}{\tau(x_0)}=-4\nu ,
+\]
+and $(\log\tau)''(x_0)=0$. The derivative of $\operatorname{Im}(f'\bar f)/\tau$ is
+$\operatorname{Im}(f''\bar f)/\tau+\operatorname{Im}(f'\bar f)|f|^2/\tau^2$, which vanishes at $x_0$. Different $\nu$
+give different values of $(q_1^\sharp)'(x_0)$.
+
+(iv) Let $f(x+1)=\rho f(x)$. Since $f\in N_+(\lambda_0)$, $0<|\rho|<1$ and $\tau(x+1)=|\rho|^2\tau(x)$, so the functions
+in \eqref{eq:tau} are periodic. Let $u$ be a Floquet solution at $\lambda$ with the multiplier $r$, and
+$\lambda\ne\lambda_0,\bar\lambda_0$. Then $X_u(x+1)=r\bar\rho X_u(x)$, so $u^\sharp(x+1)=r\,u^\sharp(x)$, and
+$u^\sharp\ne0$ as in (ii). So if the three multipliers of $H$ at $\lambda$ are distinct, they are the multipliers of
+$H^\sharp$. This is so for all $\lambda$ outside a discrete set, and the coefficients of the two characteristic
+polynomials are entire functions of $\lambda$.
+\end{proof}
+
+\emph{Example.} For $q_1=p=0$ and $\lambda_0=ir^3$, $r>0$, the two cube roots of $\lambda_0$ in the upper half plane are
+$r e^{i\pi/6}$ and $re^{5i\pi/6}$, and the solution with $f(0)=0$ is $f=2i\,e^{-rx/2}\sin(\frac{\sqrt3}2rx)$. Here
+$f'\bar f$ is real and $\tau=\frac1r\,e^{-rx}(2-\cos t)$ with $t=\sqrt3\,rx+\frac\pi3$, so that
+\begin{equation}\label{eq:example}
+q_1^\sharp(x)=9r^2\,\frac{2\cos t-1}{(2-\cos t)^2},\qquad p^\sharp=0,\qquad t=\sqrt3\,rx+\tfrac\pi3 .
+\end{equation}
+By the theorem this smooth periodic pair has three properties. First, $\xi(\lambda,0)=\xi_0(\lambda)$ for all $\lambda\ne0$, although
+$q_1^\sharp$ is not zero: so the condition $\xi(\cdot,x_0)=\xi_0$ at one point does not force $q_1=p=0$ among bounded
+coefficients, and Theorem~\ref{thm:borg}, which asks for this at every $x$, has no version with one point. Second,
+$H^\sharp$ is unitarily equivalent to the free operator $i\partial^3$. Third, with the period $2\pi/(\sqrt3\,r)$, it has
+at every $\lambda$ the Floquet multipliers of $i\partial^3$. So a Borg theorem for periodic coefficients in terms of the
+spectrum alone, or of the spectrum with its multiplicity, or of the curve of the Floquet multipliers, does not hold for
+$H$, not even for the free operator. For the Schr\"odinger operator Borg's theorem says that a periodic potential with the
+spectrum of $-\partial^2$ is zero.
+
+If $\lambda_0$ is not on the imaginary axis, the two cube roots $a$, $b$ of $\lambda_0$ in the upper half plane have
+different imaginary parts, say $\operatorname{Im}a<\operatorname{Im}b$. With $f=e^{iax}-e^{ibx}$ the coefficients
+$q_1^\sharp$, $p^\sharp$ then decay exponentially at $\pm\infty$, and again $\xi(\cdot,0)=\xi_0$. So the one-point
+question has a negative answer also for decaying coefficients. This $H^\sharp$ has no eigenvalue, being unitarily equivalent to
+$i\partial^3$, but it is not without scattering: with $k(\lambda)$ the cube root of $\lambda$ in the lower half plane,
+the integral over $x$ of the formula in (ii) is
+\[
+\int_\R\bigl(G_{H^\sharp}(x,x,\lambda)-G_0(\lambda)\bigr)dx=-\frac{D'(\lambda)}{D(\lambda)},\qquad
+D=\frac{(k-a)(k-\bar b)}{(k-\bar a)(k-b)} ,
+\]
+because the function that is differentiated there tends to
+$-\frac{i}{3k^2}\frac{2\operatorname{Im}a}{(k-a)(k-\bar a)}=-\frac d{d\lambda}\log\frac{k-a}{k-\bar a}$ at $+\infty$, where $f\sim e^{iax}$,
+and to the same with $b$ in place of $a$ at $-\infty$, where $f\sim-e^{ibx}$. As $x$ goes from $-\infty$ to $+\infty$, $e^{-ikx}\psi_-^\sharp$
+goes from $\frac{k-b}{k-\bar b}$ to $\frac{k-a}{k-\bar a}$, and $D$ is the quotient.
+
+\emph{What $\xi(\cdot,x_0)$ determines.} By (iii) the function $\xi(\cdot,x_0)$ does not determine $q_1'(x_0)^2$, and the
+transformation can be repeated with other $\lambda_0$, always with a solution that vanishes at $x_0$. With
+Proposition~\ref{prop:onepoint} this answers the question raised there: $\xi$ at one point is far from determining
+bounded coefficients up to a reflection. The uniqueness statements of Propositions~\ref{prop:genusone},
+\ref{prop:divisor} and~\ref{prop:soliton} hold only inside their classes. The transformation leads out of the classes. In the
+examples the eigenfunctions $\psi^\sharp(\cdot,k)$, the transforms of $e^{ikx}$, take the same value at the two points
+$k=a$ and $k=b$ with $\lambda=\lambda_0$, because $f=e^{iax}-e^{ibx}$ and $f^\sharp=f-f\tau/\tau=0$: two points of the $k$-sphere are identified,
+as at a singular point of a curve.
+
+\subsection*{Eigenvalues at prescribed real energies}
+For real $\lambda_0$ the same formulas add an eigenvalue, as in the double commutation method for Sturm--Liouville
+operators. Let $\lambda_0\in\R$, let $f\ne0$ be a solution of $Hf=\lambda_0f$ that is square integrable near $+\infty$ and
+not near $-\infty$, and let $\alpha>0$. Define $q_1^\sharp$, $p^\sharp$, $u^\sharp$ and $U$ as before, with
+\[
+\tau(x)=\alpha+\int_x^\infty|f|^2\,dy .
+\]
+
+\begin{proposition}\label{prop:insert}
+The functions $q_1^\sharp$ and $p^\sharp$ are real, smooth and bounded with all derivatives. The function $f/\tau$ is in
+$L^2(\R)$, with $\|f/\tau\|^2=1/\alpha$, and $H^\sharp(f/\tau)=\lambda_0f/\tau$. The operator $U$ is an isometry of
+$L^2(\R)$ onto the orthogonal complement of $f/\tau$, and $H^\sharp Ug=UHg$ for $g$ in the domain of $H$. So $H^\sharp$ is
+unitarily equivalent to the orthogonal sum of $H$ and the number $\lambda_0$ on a space of dimension one. The formula of
+Theorem~\ref{thm:transform}(ii) holds for $\operatorname{Im}\lambda>0$. If $f(x_0)=0$, then
+$G_{H^\sharp}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot)$.
+\end{proposition}
+
+\begin{proof}
+For real $\lambda_0$, $B(f,f)$ is constant, and by the estimate in the proof of Lemma~\ref{lem:weyl}(i), $f$, $f'$ and
+$f''$ tend to zero at $+\infty$; so $B(f,f)=0=-2\nu\tau$ with $\nu=0$, and the identities \eqref{eq:sharp} and
+\eqref{eq:sharp2} hold again. The bounds are proved as before. From $(1/\tau)'=|f|^2/\tau^2$,
+$\int_\R|f|^2\tau^{-2}=1/\alpha$. Equation \eqref{eq:sharp} with $g=f$ and
+$Y=\tau-\alpha$, where $g-fY/\tau=\alpha f/\tau$ and $B(g,f)=0$, is $H^\sharp(\alpha f/\tau)=\lambda_0\alpha f/\tau$. In the proof of (i) of
+the theorem, $\|Ug\|=\|g\|$ holds as before, since $\tau\to\infty$ at $-\infty$. From $h=Ug$,
+$(\phi/\tau)'=-\bar fh/\tau$ and $\phi/\tau\to0$ at both ends, so $h$ is orthogonal to $f/\tau$. Conversely, if $h$ has
+compact support and is orthogonal to $f/\tau$, then $\omega=-\int_{-\infty}^x\bar fh\,\tau^{-1}$ has compact support,
+$g=h+f\omega$ has compact support, and $Ug=h$. Such $h$ are dense in the orthogonal complement of $f/\tau$. The relation
+$H^\sharp Ug=UHg$ for smooth $g$ of compact support is proved as before ($Ug$ is in $W^{3,2}(\R)$ because $f/\tau$ is, with its
+derivatives), and it extends to the domain of $H$ because $H^\sharp$ is closed. So the range of $U$ and its complement
+reduce $H^\sharp$. The proof of (ii) applies, where $\lambda\ne\bar\lambda_0$ holds for all $\lambda$ with
+$\operatorname{Im}\lambda>0$ and $u^\sharp=0$ would again give $\lambda=\lambda_0$; and the last statement follows from
+$\psi_-^\sharp(x_0)=\psi_-(x_0)$, $\chi_+^\sharp(x_0)=\chi_+(x_0)$.
+\end{proof}
+
+For coefficients that vanish near $+\infty$, or tend to zero there exponentially, such an $f$ exists at every real $\lambda_0\ne0$ that is not an eigenvalue:
+the solution that behaves like $e^{ikx}$ with the cube root $k$ of $\lambda_0$ in the upper half plane. The new
+coefficients are again exponentially close to zero at $+\infty$, so the step can be repeated. So for every finite set of different real numbers
+$\lambda_1,\dots,\lambda_N$ other than zero there are coefficients for which $H$ has exactly these eigenvalues, each of
+them simple, and is otherwise unitarily equivalent to $i\partial^3$. Starting from $q_1=p=0$ they are the solitons of
+the next proposition, and they decay exponentially at both ends. Whether more than one eigenvalue can occur for
+coefficients of \emph{compact} support (Proposition~\ref{prop:embedded} gives one) is not answered by this. The last statement of the proposition means that
+$\xi(\cdot,x_0)$ does not see an eigenvalue whose eigenfunction vanishes at $x_0$.
+
+\subsection*{Several solitons}
+Let $c$ and $p_\infty$ be real, $\Lambda(k)=k^3-ck-p_\infty$, and let $k_1,\dots,k_N$ be distinct numbers in the upper
+half plane with $\Lambda(k_j)\in\R$; with $k_j=u_j+iv_j$ this means $v_j^2=3u_j^2-c>0$. Let $c_1,\dots,c_N>0$. Put
+$e_j(x)=e^{ik_jx}$, and let $M(x)$ be the Hermitian matrix and $h(x)$ the vector with
+\[
+M_{jl}=\frac{\delta_{jl}}{c_j}+\int_x^\infty e_j\bar e_l\,dy=\frac{\delta_{jl}}{c_j}+\frac{i\,e_j\bar e_l}{k_j-\bar k_l},\qquad
+M h=(e_1,\dots,e_N)^T .
+\]
+$M$ is positive definite. Let $\mathcal S_N$ be the set of the pairs
+\[
+q_1=c+3(\log\det M)'',\qquad p=p_\infty-3\operatorname{Re}\Bigl(\sum_j\bar k_j\,\bar e_j\,h_j\Bigr)' ,
+\]
+and $\psi(x,k)=e^{ikx}\bigl(1-i\sum_jh_j(x)\bar e_j(x)/(k-\bar k_j)\bigr)$. For $N=0$ these are the constants, and for $N=1$ the
+pairs of $\mathcal C_{\mathrm s}$ in Proposition~\ref{prop:soliton}. For $c=p_\infty=0$ the pairs of $\mathcal S_N$ are
+the $N$-soliton coefficients that Aktosun, Choque-Rivero, Toledo and Unlu obtain by inverse scattering
+\cite[Example 6.1]{ACTU}.
+
+\begin{proposition}\label{prop:nsolitons}
+\begin{enumerate}
+\item[(i)] The pairs in $\mathcal S_N$ are real, smooth and bounded with all derivatives, and $H\psi=\Lambda(k)\psi$. $H$
+is unitarily equivalent to the orthogonal sum of $i\partial^3+ic\,\partial-p_\infty$ and the diagonal matrix with the entries
+$\Lambda(k_1),\dots,\Lambda(k_N)$. These are $N$ different simple eigenvalues, embedded in the continuous spectrum, with
+the orthogonal eigenfunctions $h_j=c_j\,\psi(\cdot,k_j)$, $\|h_j\|^2=c_j$.
+\item[(ii)] For $\operatorname{Im}\lambda>0$, $G_H(x,x,\lambda)=\mathcal G(k(\lambda),x)$ with the root $k(\lambda)$ of
+$\Lambda(k)=\lambda$ in the lower half plane and
+\[
+\mathcal G(k,x)=-\frac i{\Lambda'(k)}\,\frac{n(x;k)}{\prod_j(k-k_j)(k-\bar k_j)},\qquad n(x;k)=P(x;k)\,\overline{P(x;\bar k)},
+\]
+where $P(x;k)=e^{-ikx}\psi(x,k)\prod_j(k-\bar k_j)$ is a monic polynomial in $k$ of degree $N$. The polynomial $n$ is real, monic
+of degree $2N$, and nonnegative for real $k$.
+\item[(iii)] Let $x_0\in\R$, and let a pair in $\mathcal S_N$ be given with $h_j(x_0)\ne0$ for all $j$. Let $P^\sharp$ be
+a monic polynomial of degree $N$ with $P^\sharp(k)\,\overline{P^\sharp(\bar k)}=n(x_0;k)$. Then there is exactly one pair in $\mathcal S_N$ with
+the same $c$, $p_\infty$, $k_1,\dots,k_N$ for which $P(x_0;\cdot)=P^\sharp$; it has the constants
+\[
+c_j^\sharp=c_j\,\frac{|P(x_0;k_j)|^2}{|P^\sharp(k_j)|^2}
+\]
+and the same $\xi(\cdot,x_0)$. If the zeros of $n(x_0;\cdot)$ are distinct, these are $2^N$ different pairs, and the
+choice $P^\sharp(k)=\overline{P(x_0;\bar k)}$ is the reflection about $x_0$.
+\item[(iv)] Let $(q_1,p)\in\mathcal S_N$ and $(\tilde q_1,\tilde p)\in\mathcal S_{\tilde N}$ have the same
+$\xi(\cdot,x_0)$ at a point $x_0$ at which none of their eigenfunctions $h_j$, $\tilde h_j$ vanishes. Then $\tilde N=N$,
+and $(\tilde q_1,\tilde p)$ is one of the pairs of (iii).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Induction on $N$, by Proposition~\ref{prop:insert}. Let the statements hold for $N-1$ and the numbers
+$k_1,\dots,k_{N-1}$, $c_1,\dots,c_{N-1}$, with the functions $\psi_0(x,k)$ and the operator $H_0'$. For large $x$ the functions $\bar e_jh_j$ are exponentially
+small, so $\psi_0(x,k)=e^{ikx}(1+o(1))$. Take $\lambda_0=\Lambda(k_N)$, $f=\psi_0(\cdot,k_N)$ and $\alpha=1/c_N$. Then
+$f$ is square integrable near $+\infty$; it is not near $-\infty$, because $\lambda_0$ is not an eigenvalue of $H_0'$ (the
+equation $\Lambda(k)=\lambda_0$ has only the root $k_N$ in the upper half plane, so $\Lambda(k_N)\ne\Lambda(k_j)$; and $i\partial^3+ic\partial-p_\infty$ has no eigenvalue). Let $\psi=\psi_0^\sharp$, with
+$X=\int_x^\infty\bar f\psi_0\,dy$ for $\operatorname{Im}k>-v_N$, continued as a rational function of $k$ times $e^{ikx}$. By
+$X=-iB(\psi_0,f)/(\Lambda(k)-\lambda_0)$ its poles other than $\bar k_1,\dots,\bar k_{N-1}$ are roots of $\Lambda(k)=\lambda_0$, and the integral
+shows that only $\bar k_N$ is one. The residue there is $-iB(\psi_0(\cdot,\bar k_N),f)/\Lambda'(\bar k_N)$. This $B$ does not depend on
+$x$, and for $x\to\infty$ it is the form of $e^{i\bar k_Nx}$ and $e^{ik_Nx}$, which is $-3\bar k_N^2+c=-\Lambda'(\bar k_N)$. So the residue is $i$. On the other hand
+$\psi(x,k_N)=f-f(\tau-\alpha)/\tau=\alpha f/\tau$. So $\operatorname{Res}_{k=\bar k_N}\psi=-if/\tau=-ic_N\psi(x,k_N)$. At
+$\bar k_j$, $j<N$, the relation $\operatorname{Res}_{k=\bar k_j}\psi_0=-ic_j\psi_0(x,k_j)$ goes over to $\psi$, because $X$ depends linearly on
+$\psi_0$. So
+\begin{equation}\label{eq:residues}
+\psi(x,k)=e^{ikx}\Bigl(1+\sum_{j=1}^N\frac{r_j(x)}{k-\bar k_j}\Bigr),\qquad
+\operatorname{Res}_{k=\bar k_j}\psi(x,\cdot)=-i\,c_j\,\psi(x,k_j)\quad(1\le j\le N).
+\end{equation}
+With $h_j=c_j\psi(x,k_j)$, so that $r_j=-ih_j\bar e_j$, the values of $\psi$ at $k_1,\dots,k_N$ give
+the system $Mh=(e_1,\dots,e_N)^T$. So $\psi$ is the function defined before the proposition, and the conditions \eqref{eq:residues} determine it. If
+$\psi=e^{ikx}(1+s_1k^{-1}+s_2k^{-2}+\dots)$ at $k=\infty$, the coefficients of $k$ and $k^0$ in $e^{-ikx}(H-\Lambda(k))\psi=0$ are
+\[
+q_1=c-3is_1',\qquad p=p_\infty-3is_2'-\tfrac32s_1''+3is_1s_1' .
+\]
+Here $s_1=-iS$ with $S=\sum_j\bar e_jh_j=\bar e^TM^{-1}e$, and $M'=-e\bar e^T$ gives $S=-(\log\det M)'$: this is the formula
+for $q_1$. Next $s_2=-iz$ with $z=\sum_j\bar k_j\bar e_jh_j$, and differentiating $S=\bar e^TM^{-1}e$ gives
+$S'=2\operatorname{Im}z+S^2$. So $p-p_\infty=-3z'+\frac{3i}2(S'-S^2)'=-3\operatorname{Re}z'$. The unitary equivalence and
+the eigenvalues are those of Proposition~\ref{prop:insert}. The functions $h_j$ are eigenfunctions, and orthogonal because the eigenvalues differ. From
+$(M^{-1})'=M^{-1}e\bar e^TM^{-1}=h\bar h^T$ and $M^{-1}\to\operatorname{diag}(c_j)$ at $+\infty$,
+$\|h_j\|^2\le c_j$, with equality if $M^{-1}\to0$ at $-\infty$. The latter holds: the smallest eigenvalue of the Gram
+matrix of $e_1,\dots,e_N$ on $[x,\infty)$ tends to infinity as $x\to-\infty$, since no combination of the $e_j$ other than zero is
+square integrable on $\R$.
+
+(ii) For the root $k=k(\lambda)$ in the lower half plane $\psi(\cdot,k)$ spans $N_-(\lambda)$ and $\psi(\cdot,\bar k)$ spans $N_+(\bar\lambda)$, by the
+transformation of Weyl solutions in Theorem~\ref{thm:transform}(ii), starting from $e^{ikx}$ and $e^{i\bar kx}$. The form $B$ of the two does not change in the
+steps, and for $e^{ikx}$, $e^{i\bar kx}$ it is $-3k^2+c=-\Lambda'(k)$. Lemma~\ref{lem:weyl}(iii) gives the formula, and
+$n(x;k)=|P(x;k)|^2$ for real $k$.
+
+(iii) By \eqref{eq:residues} a monic polynomial $P$ of degree $N$ is $P(x_0;\cdot)$ for the constants $c_j$ if and only if
+\[
+\frac{P(\bar k_j)\,e^{i\bar k_jx_0}}{\prod_{l\ne j}(\bar k_j-\bar k_l)}=-i\,c_j\,\frac{P(k_j)\,e^{ik_jx_0}}{\prod_l(k_j-\bar k_l)}
+\qquad(1\le j\le N):
+\]
+the linear system for the $r_j(x_0)$ has only one solution. Since $h_j(x_0)\ne0$, $P(x_0;k_j)\ne0$, then also $P(x_0;\bar k_j)\ne0$, and
+$n(x_0;k_j)=P(x_0;k_j)\overline{P(x_0;\bar k_j)}\ne0$. So $P^\sharp(k_j)\ne0$, and
+\[
+\frac{P^\sharp(\bar k_j)}{P^\sharp(k_j)}=\frac{\overline{n(x_0;k_j)}}{|P^\sharp(k_j)|^2}
+=\frac{P(x_0;\bar k_j)}{P(x_0;k_j)}\cdot\frac{|P(x_0;k_j)|^2}{|P^\sharp(k_j)|^2} .
+\]
+Hence $P^\sharp$ satisfies the conditions with the constants $c_j^\sharp$, which are positive, and with no others. By (ii) the Green's function
+at $x_0$ is the same. Different $P^\sharp$ give different pairs: if two pairs are equal, their functions $\psi(\cdot,k)$ span the
+same space $N_-(\lambda)$ for $\operatorname{Im}\lambda>0$, and since both are $e^{ikx}(1+o(1))$ at $+\infty$ they are equal. There
+are $2^N$ ways to choose one zero from each pair of complex conjugate zeros. For $P^\sharp(k)=\overline{P(x_0;\bar k)}$ let $u(x)=\overline{\psi(2x_0-x,\bar k)}$, which by the proof of
+Proposition~\ref{prop:onepoint} is an eigenfunction of the reflected operator $\hat H$ at $\Lambda(k)$. Multiplied by
+$e^{2ikx_0}\prod_j(k-k_j)/(k-\bar k_j)$ it is $e^{ikx}$ times a monic polynomial of degree $N$ divided by $\prod_j(k-\bar k_j)$. By \eqref{eq:residues} its residue at $\bar k_j$ and its value at $k_j$ are both multiples of
+$\overline{h_j(2x_0-x)}$. So it satisfies \eqref{eq:residues} with some constants in place of the $c_j$; at $x_0$ its polynomial is $P^\sharp$, so these are the
+positive constants $c_j^\sharp$. Hence it is the function $\psi$ of the pair with these constants, and that pair is the reflected one.
+
+(iv) By (ii) and Lemma~\ref{lem:exp}, $\mathcal G(k(\lambda),x_0)=\tilde{\mathcal G}(\tilde k(\lambda),x_0)$ for
+$\operatorname{Im}\lambda>0$ (the positive constant in that lemma is one by Theorem~\ref{thm:boundary}(iv)). The functions $\Lambda$ and $\mathcal G$ generate the field of rational functions of $k$: its
+subfield $\C(\Lambda)$ has the index three, which is prime, and $\mathcal G=-\frac i3k^{-2}(1+o(1))$ is not a function
+of $\Lambda$. So $\tilde k(\lambda)=\Phi(k(\lambda))$ with a rational map $\Phi$ of degree one,
+$\tilde\Lambda\circ\Phi=\Lambda$, $\tilde{\mathcal G}\circ\Phi=\mathcal G$, and as there $\Phi(k)=k$, $\tilde c=c$,
+$\tilde p_\infty=p_\infty$. By (ii) the quotients $n(x_0;k)/\prod_j(k-k_j)(k-\bar k_j)$ agree. The numerator does
+not vanish at $k_j$, $\bar k_j$, and the denominator has simple zeros. So the sets of the $k_j$ agree, and then the
+polynomials $n(x_0;\cdot)$.
+\end{proof}
+
+So for solitons the answer is the same as for nonsingular curves in Proposition~\ref{prop:divisor}: $\xi$ at one point
+leaves the choice of one zero of the Green's function from each conjugate pair, here $2^N$ choices. For $N=1$ the two
+choices are the soliton and its reflection, in agreement with Proposition~\ref{prop:soliton}(iv). The condition that no
+eigenfunction vanishes at $x_0$ is needed. For $c=-1$, $p_\infty=0$ and $k_1=i$, $k_{2,3}=\mp u+i\sqrt{3u^2+1}$, $u=\frac7{10}$, with a suitable $c_2=c_3$,
+$h_1(0)=0$, and by Proposition~\ref{prop:insert} the function $\xi(\cdot,0)$ is then that of a pair in
+$\mathcal S_2$ with $k_2$, $k_3$ alone.
+
+The pairs of $\mathcal S_N$ are not all bounded coefficients with a commuting operator and a curve of genus zero.
+Theorem~\ref{thm:transform}, applied to constants, gives others, in which two points $a$, $b$ of the upper half plane with the same non-real value
+$\lambda_0=\Lambda(a)=\Lambda(b)$ are identified instead of $k_j$ and $\bar k_j$. Let $f=c_1e^{iax}+c_2e^{ibx}$, and let
+$R(k)=k^4+\alpha k^2+\beta k$ with the real numbers $\alpha$, $\beta$ for which $R(a)=R(b)$; they exist and are unique, because this
+is $(a+b)(a^2+b^2)+\alpha(a+b)+\beta=0$ and $\operatorname{Im}(a+b)>0$. Then $H^\sharp$ commutes with a formally symmetric differential operator $Q^\sharp$ of
+order four, $Q^\sharp=UR(-i\partial)U^{-1}$, and the functions $\psi^\sharp(\cdot,k)$ are its eigenfunctions with the eigenvalues $R(k)$. To see this,
+put $Q=R(-i\partial)$ and $\rho=R(a)$, so that $Qf=\rho f$. For smooth $g$ of compact support and
+$\phi=\int_x^\infty\bar fg\,dy$, integration by parts gives $\int_x^\infty\bar f\,Qg\,dy=\bar\rho\,\phi$ plus a linear form in the jet of $g$ at $x$. So $UQg$ is
+$-\bar\rho f\phi/\tau$ plus a differential operator applied to $g$, and since $Ug=g-f\phi/\tau$ there are a differential operator $Q^\sharp$ of order
+four and a smooth function $W$ with $UQg=Q^\sharp Ug-W\phi$. With $\phi/\tau=-\int_{-\infty}^x\bar f\,(Ug)\,\tau^{-1}dy$ from the proof of
+Theorem~\ref{thm:transform}(i), the operator $UQU^{-1}$ is $Q^\sharp$ plus an integral operator with the kernel
+$W(x)\tau(x)\,\overline{f(y)}/\tau(y)$ for $y<x$ and zero for $y>x$. Since $UQU^{-1}$ is symmetric and $Q^\sharp$ is local, the kernel is also zero for $y<x$, so
+$W=0$. As $UQU^{-1}$ commutes with $H^\sharp=UHU^{-1}$, so does $Q^\sharp$. For the example \eqref{eq:example}, $R=k^4-r^2k^2$ and $Q^\sharp=P_4+r^2P_2$.
+
+\begin{status}
+Proved above; added on 2026-12-16. The three statements answer the questions left open after
+Propositions~\ref{prop:onepoint} and~\ref{prop:soliton}. Tested by the script \texttt{check\_transform.py} in
+\texttt{spectral/checks}.
+Exact, for arbitrary coefficients (jets as independent symbols; $g$ arbitrary in the first): \eqref{eq:sharp} and \eqref{eq:sharp2} modulo $B(f,f)+2\nu\tau$ (with the factor
+$4$ in place of $3$ in $q_1^\sharp$ the identity fails), and the values at a zero of $f$. The example \eqref{eq:example}: $\tau$, $q_1^\sharp$ and $[P_4+r^2P_2,L_3^\sharp]=0$ exactly, and
+$d_6=d_7=d_8=0$ at $x=0$ although $(q_1^\sharp)'(0)=-12r^3$ and $(q_1^\sharp)''''(0)=-540r^6$; from the monodromy matrix of $H^\sharp$ with period one, at four $\lambda$, the
+characteristic polynomial is that of $i\partial^3$ to $1.2\cdot10^{-12}$ and $G_{H^\sharp}(0,0,\lambda)=G_0(\lambda)$ to $1.2\cdot10^{-11}$, while at
+$x=0.3$ the two differ by at least $76\%$. Theorem~\ref{thm:transform}(iii) for a periodic pair that is not constant, $x_0=0.3$, $\lambda_0=4+9i$ and $-6+12i$: $G_{H^\sharp}$ from Weyl
+solutions computed with $q_1^\sharp$, $p^\sharp$ alone agrees at $x_0$ with $G_H$ to $2\cdot10^{-12}$, and differs at $x_0+0.2$ by at least
+$15\%$; part (iv) for the same pair and both Floquet solutions to $5\cdot10^{-13}$. The decaying example: the formula with $D$ to $10^{-7}$.
+Proposition~\ref{prop:insert}: two eigenvalues, $5$ and then $-8$, added to a pair with compact support; the residues of $G_{H^\sharp}$ at the new eigenvalue agree with $|f|^2/\tau^2$ times
+$\alpha$ to $10^{-7}$. Proposition~\ref{prop:nsolitons}, $N=3$: (ii) against Weyl solutions to $6\cdot10^{-14}$, the orthogonality to $5\cdot10^{-12}$, and for (iii) all eight
+choices of zeros, with the same $G_H(x_0,x_0,\cdot)$, any two of the pairs different, and the reflection. Statement (iv) has no numerical test.
+Literature. The double commutation method for Sturm--Liouville operators, with the unitary operator $U$ and the identity
+for $|Ug|^2$, is that of Gesztesy and Teschl \cite{GT} (read in the authors' version); it has real $\lambda_0$ and inserts eigenvalues in spectral gaps. In soliton
+theory transformations of this form are called binary Darboux transformations; that literature was not searched
+beyond one web search. The decaying $N$-solitons of this self-adjoint operator, $c=p_\infty=0$, and their eigenvalues are in
+Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU} (Section 6 read; it also describes the scattering theory of Deift, Tomei and Trubowitz \cite{DTT}, which assumes transmission coefficients equal to
+one and so excludes these solitons). So Proposition~\ref{prop:nsolitons}(i) is known for $c=p_\infty=0$. We did not find in these papers the case of non-real $\lambda_0$, the
+example \eqref{eq:example}, or the statements about $\xi$ at one point; the search was short, and nothing is claimed as new.
+The example has $p=0$, so that $L_3=\partial^3+q_1\partial+\frac12q_1'$ is the operator of the Kaup--Kupershmidt equation; its
+periodic solutions were not searched. Open: a description of all bounded coefficients with a commuting operator and a curve of genus zero;
+and the set of all bounded coefficients with a given $\xi(\cdot,x_0)$.
 \end{status}
 
 \section{The non-self-adjoint case}
@@ -3486,6 +3874,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \end{status}
 
 \begin{thebibliography}{99}
+\bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, preprint, 2025. arXiv:2412.10971.
 \bibitem{AF} R. A. Adams and J. J. F. Fournier, \emph{Sobolev Spaces}, 2nd ed., Pure and Applied Mathematics \textbf{140}, Academic Press, Amsterdam, 2003.
 \bibitem{AD} N. Aronszajn and W. F. Donoghue, \emph{On exponential representations of analytic functions in the upper half-plane with positive imaginary part}, J. Anal. Math. \textbf{5} (1956/57), 321--388.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
@@ -3505,6 +3894,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
 \bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
 \bibitem{Si} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Math. Surveys Monogr. \textbf{120}, Amer. Math. Soc., Providence, 2005.
+\bibitem{GT} F. Gesztesy and G. Teschl, \emph{On the double commutation method}, Proc. Amer. Math. Soc. \textbf{124} (1996), 1831--1840.
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
 \bibitem{GHSZ} F. Gesztesy, H. Holden, B. Simon, and Z. Zhao, \emph{Higher order trace relations for Schr\"odinger operators}, Rev. Math. Phys. \textbf{7} (1995), 893--922.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
