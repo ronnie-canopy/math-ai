@@ -217,6 +217,7 @@ def run(ex: Example) -> None:
     assert n_in >= 5 and worst_in < 1e-5 and worst_formula < 1e-5 and worst_orth < 1e-6
 
 
-for example in (EX1, EX2):
-    run(ex=example)
-print("\nALL PASS")
+if __name__ == "__main__":
+    for example in (EX1, EX2):
+        run(ex=example)
+    print("\nALL PASS")

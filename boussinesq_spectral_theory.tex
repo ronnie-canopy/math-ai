@@ -86,6 +86,9 @@ of multiplicity one, with an explicit eigenfunction expansion.
 three Floquet multipliers of a periodic operator lie on the unit circle, and, for algebro-geometric coefficients of any
 genus, wherever the three points of the curve over $\lambda$ are real. For finite-gap coefficients the expansion of
 $\xi$ at infinity converges (Proposition~\ref{prop:conv}).
+\item The spectral resolution at all energies, when a symmetric operator commutes with $H$
+(Proposition~\ref{prop:res}): off a finite set the spectrum is purely absolutely continuous, of multiplicity one or
+three, with an eigenfunction expansion in terms of the eigenfunctions of the commuting operator and the form $B$.
 \item Theorems of Borg type (Section~\ref{sec:unique}).
 \end{enumerate}
 
@@ -989,9 +992,8 @@ of the first gap left out.
 Novelty not checked beyond the papers listed after Theorem~\ref{thm:trace}: Badanin
 and Korotyaev \cite{BK1,BK3} do not use the Green's function. Part (ii) is now a case of Lemma~\ref{lem:weyl}, which
 holds for all bounded coefficients, with Weyl solutions in place of Floquet solutions; at high energy the boundary
-values are given by Theorem~\ref{thm:boundary}. To do: the spectrum of multiplicity one at low energy, where
-$G_H(x,x,\lambda+i0)$ is given by (ii) with the two Floquet solutions that are not bounded; a counterpart of (iii) for
-almost periodic coefficients without a commuting operator.
+values are given by Theorem~\ref{thm:boundary}. The spectrum of multiplicity one at low energy is treated in Proposition~\ref{prop:res} and the remark after it.
+To do: a counterpart of (iii) for almost periodic coefficients without a commuting operator.
 \end{status}
 
 \subsection*{A commuting operator: any genus}
@@ -1120,6 +1122,133 @@ computed over $(0,10^8)$ plus the tail, is $0.466666666663$ against $\frac23p=0.
 (Proposition~\ref{prop:g1}): the same remainders, times $|\lambda|^{5/3}$, are below $5\cdot10^{-6}$ at
 $\lambda=10^4$ and decrease like $\lambda^{-1}$, at four values of $W(x)$. For smooth coefficients that are not
 finite-gap the series need not converge.
+\end{status}
+
+\subsection*{The spectral resolution at all energies}
+Let $q_1$, $p$ and $Q$ be as in Proposition~\ref{prop:Q}, and suppose that the three eigenvalues of
+$\mathcal J(x,\lambda)$ are distinct for some $\lambda$. Then the discriminant of $\det(\eta-\mathcal J(x,\lambda))$
+with respect to $\eta$ is a polynomial in $\lambda$ that does not vanish identically; let $\Lambda$ be the finite set
+of its real roots. For real $\lambda\notin\Lambda$ the characteristic polynomial is real with distinct roots
+(Lemma~\ref{lem:Q}(iii)), so either all three eigenvalues are real, $\lambda\in\mathfrak S_3^Q$, or one is real and two
+are complex conjugate; let $\mathfrak S_1^Q$ be the set of these $\lambda$. So $\R\setminus\Lambda=\mathfrak
+S_1^Q\cup\mathfrak S_3^Q$, and both sets are finite unions of open intervals.
+
+\begin{proposition}\label{prop:res}
+\begin{enumerate}
+\item[(i)] Let $\lambda\in\mathfrak S_1^Q$, let $\varphi$ be the eigenfunction of $Q$ in $\ker(H-\lambda)$ with the real
+eigenvalue, and $\psi$, $\chi$ those with the eigenvalues $\eta$ and $\bar\eta$, $\operatorname{Im}\eta\ne0$. Then
+\[
+B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 .
+\]
+The labels can be chosen so that, as $\lambda'\to\lambda$ with $\operatorname{Im}\lambda'>0$, the Weyl solutions
+$\psi_-(\cdot,\lambda')$ and $\chi_+(\cdot,\bar\lambda')$ of Lemma~\ref{lem:weyl} tend to multiples of $\psi$ and of
+$\chi$. The Green's function $G_H(x,x',\cdot)$ extends continuously to $\lambda$, by the two formulas of
+Theorem~\ref{thm:ac}(iv), and
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)
+=\frac{\varphi(x)\overline{\varphi(x')}}{2\pi\,|B(\varphi,\varphi)|} .
+\]
+In particular $\operatorname{Im}G_H(x,x,\lambda+i0)=|\varphi(x)|^2/(2|B(\varphi,\varphi)|)$, and $0<\xi(\lambda,x)<1$
+wherever $\varphi(x)\ne0$.
+\item[(ii)] Let $\lambda\in\mathfrak S_3^Q$, let $\psi_1=\psi$ be the eigenfunction of Proposition~\ref{prop:Q}, with
+$B(\psi_1,\psi_1)>0$, and $\psi_2$, $\psi_3$ the other two. Then $G_H(x,x',\cdot)$ extends continuously to $\lambda$,
+\[
+G_H(x,x',\lambda+i0)=\begin{cases}
+\dfrac{i\,\psi_1(x)\overline{\psi_1(x')}}{B(\psi_1,\psi_1)},&x\le x',\\[2ex]
+i\displaystyle\sum_{k=2}^3\frac{\psi_k(x)\overline{\psi_k(x')}}{|B(\psi_k,\psi_k)|},&x\ge x',
+\end{cases}
+\]
+and
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)
+=\frac1{2\pi}\sum_{k=1}^3\frac{\psi_k(x)\overline{\psi_k(x')}}{|B(\psi_k,\psi_k)|} .
+\]
+\item[(iii)] On each interval of $\R\setminus\Lambda$ choose the eigenfunctions of (i) and (ii) continuous in
+$\lambda$, with $|B|=1$: on $\mathfrak S_1^Q$ let $\psi_1=\varphi$ and $n(\lambda)=1$, on $\mathfrak S_3^Q$ let
+$n(\lambda)=3$. For $f\in L^2(\R)$ with compact support let $\hat f_k(\lambda)=\int_\R\overline{\psi_k(x,\lambda)}f(x)\,dx$,
+$k\le n(\lambda)$. Then for such $f$, $g$ and every Borel set $\Delta\subset\R\setminus\Lambda$,
+\[
+\langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\sum_{k=1}^{n(\lambda)}\overline{\hat f_k(\lambda)}\,\hat
+g_k(\lambda)\,d\lambda ,
+\]
+and $f\mapsto(\hat f_k)$ extends to a unitary map of the range of $E(\R\setminus\Lambda)$ onto
+$L^2(\mathfrak S_1^Q,\frac{d\lambda}{2\pi})\oplus L^2(\mathfrak S_3^Q,\frac{d\lambda}{2\pi};\C^3)$ that carries $H$ to
+the multiplication by $\lambda$. So the spectrum of $H$ is $\R$; off the finite set $\Lambda$ it is purely
+absolutely continuous, of multiplicity one on $\mathfrak S_1^Q$ and three on $\mathfrak S_3^Q$; and the singular
+part of $H$ consists at most of eigenvalues in $\Lambda$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) By Lemma~\ref{lem:Q}(ii), $B(u,v)=0$ for eigenfunctions $u$, $v$ unless the eigenvalue of $u$ is the complex
+conjugate of that of $v$. This leaves only $B(\varphi,\varphi)$, $B(\psi,\chi)$ and $B(\chi,\psi)$, and the rest
+follows from the signature of $B$, as in the proof of Theorem~\ref{thm:ac}(ii). Near $\lambda$ the eigenvalues of
+$\mathcal J(x,\cdot)$ are distinct analytic functions $\eta_j$, and their eigenprojections are analytic, in a whole
+disc around $\lambda$. As in the proof of Proposition~\ref{prop:Q}(ii), the jet of $\psi_-(\cdot,\lambda')$ is an
+eigenvector of $\mathcal J(x,\lambda')$ with the eigenvalue $\eta_j(\lambda')$, the same $j$ for all $\lambda'$ in a
+half disc; so it is the eigenprojection of $\eta_j$ applied to a fixed vector, up to a factor, and it tends to the
+jet of an eigenfunction with the eigenvalue $\eta_j(\lambda)$. By Lemma~\ref{lem:weyl}(i), $B(\psi_-,\psi_-)>0$; with
+the jets normalized at one point, the limit has $B\ge0$, so it is not $\varphi$. Call it $\psi$. By
+Lemma~\ref{lem:Q}(iv) the eigenvalue of $\chi_+(\cdot,\bar\lambda')$ is $\overline{\eta_j(\lambda')}$, which tends to
+$\bar\eta$; so $\chi_+$ tends to a multiple of $\chi$. Lemma~\ref{lem:weyl}(iii) and $B(\psi,\chi)\ne0$ give the
+continuous extension $i\psi(x)\overline{\chi(x')}/B(\psi,\chi)$ for $x\le x'$. For $x\ge x'$ the jet of
+$G_H(\cdot,x',\lambda)$ at $x'$ from the right is the jet from the left minus $ie_3$, and the solution $u$ with the jet
+$e_3$ at $x'$ has $B(u,v)=\overline{v(x')}$; by the pattern of $B$,
+\[
+u=\frac{\overline{\varphi(x')}}{B(\varphi,\varphi)}\,\varphi+\frac{\overline{\chi(x')}}{B(\psi,\chi)}\,\psi
++\frac{\overline{\psi(x')}}{B(\chi,\psi)}\,\chi ,
+\]
+which gives the second formula of Theorem~\ref{thm:ac}(iv), and (v) of that theorem follows in the same way. Where
+$\varphi(x)\ne0$ the imaginary part of $G_H(x,x,\lambda+i0)$ is positive, so its argument lies in $(0,\pi)$.
+
+(ii) By the proof of Proposition~\ref{prop:Q}(ii) both Weyl solutions tend to multiples of $\psi_1$, which gives the
+formula for $x\le x'$. Now the eigenfunctions are orthogonal for $B$, the solution with the jet $e_3$ at $x'$ is
+$\sum_k\overline{\psi_k(x')}\,\psi_k/B(\psi_k,\psi_k)$, and $B(\psi_k,\psi_k)<0$ for $k=2,3$; this gives the formula
+for $x\ge x'$. For $x\le x'$ the left side of the last formula is
+$i\psi_1(x)\overline{\psi_1(x')}/B(\psi_1,\psi_1)+i\sum_{k\ge2}\psi_k(x)\overline{\psi_k(x')}/|B(\psi_k,\psi_k)|$
+divided by $2\pi i$; both sides are Hermitian in $(x,x')$.
+
+(iii) The extensions in (i) and (ii) are built from eigenprojections that are analytic in a disc around each point
+of $\R\setminus\Lambda$, so $G_H(x,x',\cdot)$ extends continuously to $\{\operatorname{Im}\lambda\ge0\}$ near every
+compact subset of $\R\setminus\Lambda$, locally uniformly in $(x,x')$. From here the proof of
+Theorem~\ref{thm:ac}(vi) applies with one change: if $h=(h_k)$ is orthogonal to the range, then for almost every
+$\lambda$ the solution $\sum_k\overline{h_k(\lambda)}\,\overline{\psi_k(\cdot,\lambda)}$ of the conjugate equation has
+integral zero over every interval with rational end points, so it vanishes, and $h(\lambda)=0$ because the $\psi_k$
+are linearly independent. Every point of $\R\setminus\Lambda$ is in the spectrum, and the spectrum is closed. A
+finite set carries no continuous measure, so the singular part of $E$ lives on eigenvalues in $\Lambda$.
+\end{proof}
+
+For large $|\lambda|$, $\lambda$ lies in $\mathfrak S_1^Q$ by Corollary~\ref{cor:xi} and Proposition~\ref{prop:Q}, and
+(i) agrees with Theorem~\ref{thm:ac}: $\varphi$ is the solution on the line $K^c$. If the coefficients are periodic,
+$H$ has no eigenvalues at all: an eigenspace would be invariant under the translation by a period and of dimension at
+most three, so it would contain a Floquet solution, which is not square integrable. For periodic coefficients without
+a commuting operator the proof applies with the monodromy matrix in place of $\mathcal J$: the condition
+$\eta_u=\overline{\eta_v}$ of Lemma~\ref{lem:Q}(ii) becomes $\rho_u\bar\rho_v=1$, as in the proof of
+Proposition~\ref{prop:per}(iii), and $\Lambda$ becomes the discrete set of real $\lambda$ where two multipliers
+coincide. That the spectrum of a periodic $H$ is $\R$, of multiplicity one or three, is a theorem of Badanin and
+Korotyaev \cite{BK3}; what Proposition~\ref{prop:res} adds is the eigenfunction expansion in terms of $B$, and the
+quasi-periodic algebro-geometric case.
+
+\begin{status}
+Proved above; added on 2026-12-16. Tested on the two examples of Proposition~\ref{prop:Q} by the script
+\texttt{check\_spectral\_resolution.py} in \texttt{spectral/checks}. (A) At 8 points of $\mathfrak S_1^Q$ and
+6 of $\mathfrak S_3^Q$ for the first example, 4 and 2 for the second, with the eigenvectors of $\mathcal J$ computed
+by algebra: the entries of the matrix of $B$ that should vanish do, to $3\cdot10^{-14}$, with the signs of (i) and
+Proposition~\ref{prop:Q}(i); the Floquet solutions $\psi_-$ at $\lambda+10^{-7}i$ and $\chi_+$ at
+$\lambda-10^{-7}i$ point in the directions of $\psi$ and $\chi$ of (i), respectively of $\psi_1$ of (ii), to
+$10^{-14}$. (B) The left sides of the density formulas in (i) and (ii), computed at $\lambda+10^{-7}i$ from
+Lemma~\ref{lem:weyl} and the jump of $g''$ only, agree with the right sides, computed from the eigenvectors of
+$\mathcal J$, to $4\cdot10^{-7}$ at four pairs $(x,x')$ for each $\lambda$. (C) Independent of all formulas: $H$ on a
+circle of 320 periods is a Hermitian matrix in a basis of $4815$ exponentials; for a test function $f$ and smooth
+windows $w$ with compact support inside an interval of $\mathfrak S_1^Q$ or of $\mathfrak S_3^Q$ (four windows for the
+first example, three for the second), $\sum_jw(E_j)|\langle v_j,f\rangle|^2$ agrees with
+$\frac1{2\pi}\int w\sum_k|\hat f_k|^2d\lambda$ to $2\cdot10^{-7}$ to $5\cdot10^{-5}$, after $3\cdot10^{-3}$ to
+$2\cdot10^{-2}$ on a circle of 40 periods. The slowest window lies in the short interval $(20.61,24.67)$ of
+$\mathfrak S_3^Q$ of the first example; its error does not decrease monotonically with the length of the circle,
+which is what an under-resolved sum over the eigenvalues of the circle gives, and the quadrature of the formula side
+is exact there to $10^{-15}$. Not tested: periodic coefficients without a commuting operator (the remark after the
+proof), quasi-periodic coefficients, and the points of $\Lambda$. Whether $H$ can have an eigenvalue at a point of
+$\Lambda$ for quasi-periodic coefficients is open. Novelty not checked beyond Badanin and Korotyaev \cite{BK3}.
 \end{status}
 
 \section{Uniqueness theorems}\label{sec:unique}

@@ -263,6 +263,21 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   The trace formulas of the 1999 Math. Nachr. paper (Lemmas 3.3 and 6.5) are algebraic: symmetric functions of the
   Dirichlet and Neumann points as differential polynomials in q0, q1. They are not spectral integrals.
 
+- Session of 2026-12-16 (RD: "start working through them", the list of extensions proposed on 2026-12-15, in order).
+  Done: Proposition 5.6 (`prop:res`, new subsection "The spectral resolution at all energies" at the end of Section 5;
+  no number changed). Setting of Proposition 5.4 (symmetric `Q` commuting with `H`). Off the finite set `Lambda` of
+  real roots of the discriminant of the curve: on `S_1^Q` (one real `eta`, eigenfunction `phi`) the pattern of `B` of
+  Theorem 4.5(ii) holds, the Weyl solutions tend to the pair `psi`, `chi` (not to `phi`, because `B(psi_-, psi_-) > 0`),
+  the Green's function is given by the formulas of Theorem 4.5(iv), and the density is
+  `phi(x) conj(phi(x')) / (2 pi |B(phi, phi)|)`; on `S_3^Q` the density is
+  `sum_k psi_k(x) conj(psi_k(x')) / (2 pi |B(psi_k, psi_k)|)`, of rank three. Eigenfunction expansion; spectrum `R`,
+  purely a.c. off `Lambda`, multiplicity 1 or 3; eigenvalues only possibly in `Lambda` (none for periodic
+  coefficients). A remark says the proof works for periodic coefficients without `Q` (monodromy in place of `J`);
+  multiplicity 1 or 3 for periodic `H` is Badanin and Korotyaev's theorem, and the draft says so. Test:
+  `spectral/checks/check_spectral_resolution.py` (`check_commuting.py` now has a `__main__` guard so it can be
+  imported). The matrix test on a circle converges slowly for a narrow window in the short interval (20.61, 24.67) of
+  the genus-4 example (5e-5 at 320 periods, not monotone in the length); the others reach 2e-7 to 1e-6.
+
 ## Next steps for the second paper (list of 2026-12-15, proposed by Claude, order not fixed by RD)
 
 Notation: `q_0 = i p`, `xi_0` is the xi-function of the free operator `i d^3`, `B` is the Lagrange form of Lemma 2.2.
@@ -314,8 +329,8 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
 8. Uniqueness from one point: does `xi(., x_0)` determine `q_1` and `p`? The coefficients `d_j(x_0)` seem to carry
    only part of the jet of `(q_1, p)` at `x_0`, so the companion function `h` of the first paper (Theorem 5.1
    there) is probably needed as well.
-9. Low energy and the spectrum of multiplicity one: a formula for `xi` on the curve where one eigenvalue of
-   `Q = i^m P_m` is real and two are complex conjugate.
+9. Done on 2026-12-16: Proposition 5.6 (see the session note above). Left open: eigenvalues at the points of
+   `Lambda` for quasi-periodic coefficients; a test for periodic coefficients without `Q`.
 10. A reflectionless class: `xi = 1/2` on the spectrum of multiplicity three is the counterpart of the
     reflectionless property of Schroedinger operators. Converse question: does this property, with finitely many
     bands, force algebro-geometric coefficients?
