@@ -13,3 +13,6 @@ faa307.pdf
 
 # Build output of tools/build_pdf.ps1
 tools/_build/
+
+# Dickson, Gesztesy, Unterkofler, Math. Nachr. 198 (1999), from Karl Unterkofler's homepage (Wiley copyright)
+MN1999_DGUb.pdf

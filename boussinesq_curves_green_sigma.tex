@@ -2,6 +2,7 @@
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,graphicx}
 \usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,14 +23,14 @@
 \newcommand{\res}{\operatorname{res}}
 \newcommand{\re}{\operatorname{Re}}
 
-\title{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}
+\title[Green's functions and sigma functions for Boussinesq]{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}
 \author{Ronnie Dickson}
 \date{Draft, December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Let $L_3$ be the third-order Lax operator of the Boussinesq hierarchy, and let $P_m$ commute with it. We show that the diagonal Green's function of $L_3$, multiplied by $dz$, is a distinguished differential on the Burchnall--Chaundy curve $\cF(z,y)=0$: it equals $(F_my+\alpha_m)\,dz/\cF_y$, has one double pole, at infinity, and vanishes exactly at the Dirichlet divisors of $L_3$ and of its adjoint. A similar statement holds for operators of any order. The Green's function and a companion function satisfy a nonlinear differential system that expresses the fact that a spectral projector has rank one. The system determines the high-energy expansion by a recursion without integrations, and we use it to prove an expansion conjectured by K.~Unterkofler in 1999; for algebro-geometric potentials the expansion converges. The coefficients are second logarithmic derivatives of a tau function. On a nonsingular curve the numerator $F_my+\alpha_m$ is the first of the functions that solve the Jacobi inversion problem, so that $F_m$ and $G_m$ are given by Kleinian $\wp$-functions. This gives the solutions of the whole time-dependent hierarchy in terms of the sigma function, with all constants polynomial in the coefficients of the curve. We write out the formulas for $m=2$, $4$ and $5$. We determine which real curves have real bounded solutions, compute an example of genus three, and discuss recent conjectures of Bernatska and Skrypnyk.
+Let $L_3$ be the third-order Lax operator of the Boussinesq hierarchy, and let $P_m$ commute with it. We show that the diagonal Green's function of $L_3$, multiplied by $dz$, is a distinguished differential on the Burchnall--Chaundy curve $\cF(z,y)=0$: it equals $(F_my+\alpha_m)\,dz/\cF_y$, has one double pole, at infinity, and vanishes exactly at the Dirichlet divisors of $L_3$ and of its adjoint. A similar statement holds for operators of any order. The Green's function and a companion function satisfy a nonlinear differential system that expresses the fact that a spectral projector has rank one. The system determines the high-energy expansion by a recursion without integrations, and we use it to prove an expansion conjectured by K.~Unterkofler in 1999; for algebro-geometric potentials the expansion converges. The coefficients are second logarithmic derivatives of a tau function. On a nonsingular curve the numerator $F_my+\alpha_m$ is the first of the functions that solve the Jacobi inversion problem, so that $F_m$ and $G_m$ are given by Kleinian $\wp$-functions. This gives the solutions of the whole time-dependent hierarchy in terms of the sigma function, with all constants polynomial in the coefficients of the curve. We write out the formulas for $m=2$, $4$ and $5$. We solve the algebro-geometric initial value problem for complex-valued data. Real curves with the maximal number of ovals give real bounded solutions, and we construct such curves for $m=4$, $5$, $7$ and $8$. We prove a conjecture of Bernatska and Skrypnyk on bounded solutions for these curves, reduce it in general to the zeros of $\sigma$ on a real torus, and show by a computer-assisted proof that it fails on their own first example.
 \end{abstract}
 
 \maketitle
@@ -55,7 +56,8 @@ f=\frac{F\,y+\alpha}{\partial\cF/\partial y},\qquad \alpha=G^2+\tfrac13q_1F^2+\t
 and $f\,dz$ is a differential on the curve with divisor $\Dd(x)+\Dd^*(x)-2P_\infty$ (Section~\ref{sec:green}).
 \item The pair $(f,h)$, where $h$ is the companion of $f$, satisfies two nonlinear equations that characterize products of solutions of $L_3\psi=z\psi$ and of the adjoint equation (Section~\ref{sec:nonlin}). They give the conjectured expansion (Section~\ref{sec:asym}).
 \item The coefficients of the expansion are $\partial_x\partial_{t_m}\log\tau$, and on a nonsingular curve $Fy+\alpha$ is the first Jacobi inversion function, with coefficients $\wp_{1k}$. Every flow of the hierarchy is a straight line on the Jacobian, and the solutions are second logarithmic derivatives of $\sigma$ along explicitly given directions (Theorem~\ref{thm:hier}). For operators of any order, the first row of $\adj(y-J)$ solves the inversion problem (Section~\ref{sec:tau}).
-\item If the real curve has the maximal number $g+1$ of ovals, there are real bounded solutions, and otherwise real solutions with dense orbits are unbounded. This answers a question of Bernatska and Skrypnyk \cite{BS} and decides two of their conjectures in part (Section~\ref{sec:four}).
+\item The algebro-geometric initial value problem for complex-valued initial data has a unique global solution, meromorphic in $x$ and $t$, and for almost all initial divisors its real singular points are isolated double poles (Theorem~\ref{thm:ivp}). This is the continuous counterpart of the result of Gesztesy, Holden and Teschl for the Toda hierarchy \cite{GHT}.
+\item If the real curve has the maximal number $g+1$ of ovals, there are real bounded solutions, and such curves exist for $m=4,5,7,8$; otherwise real solutions with dense orbits are unbounded. This answers a question of Bernatska and Skrypnyk \cite{BS}. Their Conjecture 3 holds for curves with $g+1$ ovals in a suitable homology basis, comes down in general to whether $\sigma$ vanishes on a real torus, and fails on their own first example, in their basis; the last statement has a computer-assisted proof. Z.~He \cite{He} has independently shown that the conjecture fails on another curve (Section~\ref{sec:real}).
 \end{enumerate}
 
 \noindent\textbf{What was known.} Several ingredients are not new, and some of the statements have formal counterparts in the literature.
@@ -68,7 +70,10 @@ and $f\,dz$ is a differential on the curve with divisor $\Dd(x)+\Dd^*(x)-2P_\inf
 \item Buchstaber, Enolskii and Leykin \cite{BEL00} treat trigonal curves of both types, $m=3n+1$ and $m=3n+2$ in our notation. From the curve alone, they attach to each point of the Jacobian three polynomials of weights $2g$, $2g+1$ and $2g+2$, whose coefficients are the functions $\wp_{1k}$, $\wp_{2k}$ and their derivatives; the first two solve the Jacobi inversion problem \cite[Theorem 4.1]{BEL00}. They show that $2\wp_{11}$ satisfies the Boussinesq equation \cite[(5.1)]{BEL00}, and state without formulas that the relations of higher weight lead to the Boussinesq hierarchy. So the formulas for $F_m$, $G_m$ and $q_1$ in Theorem~\ref{thm:sigma} are known results, once $Fy+\alpha$ is identified with the first of these polynomials. What we add is this identification, which goes through the Green's function. Later forms of the inversion formulas are in \cite{EEMOP,BEGO,BL}; \cite{BL} also treats plane curves with one point at infinity in general. For curves of type $(3,3N+1)$, Bernatska and Skrypnyk \cite{BS} integrate the Boussinesq hierarchy in terms of these $\wp$-functions.
 \item Nakayashiki \cite{Na} showed that the sigma function of such a curve is, up to the exponential of a quadratic form, a tau function of the KP hierarchy, in which the times enter linearly through the expansion of the holomorphic differentials at $P_\infty$. Theorem~\ref{thm:hier} is the explicit form of this for the Boussinesq flows of \cite{DGU1,DGU2}, with all constants.
 \end{itemize}
-We have not found in the literature the identification of the Green's function with the Jacobi inversion function, the scalar system in Theorem~\ref{thm:nonlin}, or a proof of the expansion for the actual Green's function. Our search was not exhaustive.
+We have not found in the literature the identification of the Green's function with the Jacobi inversion function, the scalar system in Theorem~\ref{thm:nonlin}, a proof of the expansion for the actual Green's function, or the results on real solutions in Section~\ref{sec:real}. Our search was not exhaustive.
+
+\medskip
+\noindent\textbf{Organization.} Section~\ref{sec:J} treats the matrix $J$ for operators of any order, and Section~\ref{sec:bsq} specializes to $L_3$. Section~\ref{sec:green} identifies the Green's function with a differential on the curve, Section~\ref{sec:nonlin} derives the nonlinear system, and Section~\ref{sec:asym} the expansion for large $|z|$. Section~\ref{sec:tau} relates the coefficients to tau and sigma functions, and Section~\ref{sec:hier} gives the time-dependent hierarchy and the initial value problem. Section~\ref{sec:four} writes out the cases $m=2,4,5$, and Section~\ref{sec:real} treats real solutions and the conjectures of \cite{BS}. Section~\ref{sec:q} lists open questions.
 
 \section{The matrix \texorpdfstring{$J$}{J} and the Wronskian formulas}\label{sec:J}
 
@@ -154,7 +159,7 @@ The factors $G$, $-F$, $\beta$, $\alpha$ in (iii) are the integrating factors by
 
 Let the coefficients of $L$ be smooth and bounded on $\R$, together with their derivatives, and let $z$ be such that the system $w'=Uw$ of Section~\ref{sec:J} has an exponential dichotomy on $\R$ \cite{Co}. This means that $\ker(L-z)=K_+\oplus K_-$ and that, for a Wronskian matrix $\bW$ and the projection $\Pi_0$ onto $K_+$ along $K_-$ in the corresponding basis,
 \[
-|\bW(x)\Pi_0\bW(x')^{-1}|\le Ke^{-a(x-x')}\quad(x\ge x'),\qquad |\bW(x)(1-\Pi_0)\bW(x')^{-1}|\le Ke^{-a(x'-x)}\quad(x\le x'),
+|\bW(x)\Pi_0\bW(x')^{-1}|\le Ke^{-a(x-x')}\quad(x\ge x'),\quad |\bW(x)(1-\Pi_0)\bW(x')^{-1}|\le Ke^{-a(x'-x)}\quad(x\le x'),
 \]
 with constants $K,a>0$. Then the elements of $K_\pm$ and their derivatives decay exponentially as $x\to\pm\infty$, and $L-z$ has a bounded inverse on $L^2(\R)$, whose kernel is the Green's function $G(z,x,x')$. Decay of the elements of $K_\pm$ alone would not be enough, because it need not be uniform. The dichotomy holds for the $z$ in Theorem~\ref{thm:smooth}. To avoid confusion with the polynomial $G$, we always write its arguments.
 
@@ -419,8 +424,24 @@ a_{13}&=\varphi_{2g}-\sum_k\wp_{1k}\,\varphi_k,\\
 \end{align*}
 In \cite[Theorem 4.1]{BEL00} these are $\tau$ and, up to sign and the order of the pair, $\rho^{\pm}$. There the variables of weights one and two are called $v_g$ and $v_{g-1}$, so that $\wp_{1k}$ and $\wp_{2k}$ are written $\wp_{g,k}$ and $\wp_{g-1,k}$. The first row of $\adj(y-J)$ vanishes on $\Dd(x)$ and its last column on $\Dd^*(x)$. This is why one of $\rho^{\pm}$ vanishes on a divisor and the other on its image under $u\mapsto-u$. The quadratic identity (2.6) of \cite{BEL00}, which on the curve reads $\rho^+\rho^-=2\tau\,(\cdots)$, is the vanishing of the minor $a_{12}a_{23}-a_{13}a_{22}$ of a matrix of rank one. In \cite{BEL00} the polynomials are constructed from the curve, as a symmetric matrix of rank at most four. Here they come from the commuting operator, and $a_{13}$ is the numerator of the Green's function.
 
-\subsection*{The time-dependent hierarchy}
-In \cite{DGU2} the algebro-geometric solutions of the stationary equations and of the time-dependent flows are written with the Riemann theta function. In terms of $\sigma$ the same solutions have a shorter form, in which every constant is a polynomial in the coefficients of the curve. In this subsection we assume only that the coefficient of $z^{m-1}$ in $T_m$ is zero. Expand at $P_\infty$, in the parameter $\kappa=z^{-1/3}$,
+Formula \eqref{eq:main1} is not special to order three.
+
+\begin{proposition}\label{prop:anyp}
+Let $[L,P]=0$ with orders $p$ and $m$, $\gcd(p,m)=1$, let $\cF(z,y)=0$ be nonsingular, and let $\tr J=0$, which can be achieved by adding a polynomial in $L$ to $P$. Then $\Dd(x)$ is the divisor of common zeros of the first row of $\adj(y-J)$. If $\Dd(x)$ is nonspecial, then
+\begin{equation}\label{eq:anyp}
+[\adj(y-J)]_{1p}=\varphi_{2g}-\sum_k\wp_{1k}(u(x))\,\varphi_k,
+\end{equation}
+where $k$ runs over the $g$ gaps, $\varphi_k$ is the monomial $z^ay^b$, $b\le p-1$, of weight $pa+mb=2g-1-k$, and the $\wp_{1k}$ are normalized as in \cite{BL}.
+\end{proposition}
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:diff}(ii), $\adj(y-J)$ is locally $w\,v$ with $w$ and $v$ without zeros. Its first row is $w_1v$, so its divisor of common zeros is the zero divisor of $w_1$, which is $\Dd(x)$. The entry $[\adj(y-J)]_{1p}$ is a polynomial of degree at most $p-1$ in $y$, and by the weights in the proof of Theorem~\ref{thm:diff}(i) it is $\varphi_{2g}$ plus a combination of monomials of weight less than $2g$. Since $2g-1$ is a gap, these are the $\varphi_k$. By \cite[Theorem 2]{BL} the right side of \eqref{eq:anyp} also vanishes on $\Dd(x)$. The difference is a combination of the $\varphi_k$ that vanishes on a nonspecial divisor of degree $g$, so it is zero.
+\end{proof}
+
+The entries $(1,p),(1,p-1),\dots,(1,2)$ have the weights $2g,2g+1,\dots,2g+p-2$. These are the weights of the $p-1$ functions by which the inversion problem is solved in \cite{BL}.
+
+\section{The time-dependent hierarchy}\label{sec:hier}
+In \cite{DGU2} the algebro-geometric solutions of the stationary equations and of the time-dependent flows are written with the Riemann theta function. In terms of $\sigma$ the same solutions have a shorter form, in which every constant is a polynomial in the coefficients of the curve. In this section we assume only that the coefficient of $z^{m-1}$ in $T_m$ is zero. Expand at $P_\infty$, in the parameter $\kappa=z^{-1/3}$,
 \begin{equation}\label{eq:expand}
 du_k=\sum_{r\ge k}c_{k,r}\,\kappa^{r-1}\,d\kappa,\qquad \frac{\varphi_{2g}\,dz}{\cF_y}=-\sum_{j\ge0}e_j\,\kappa^{j-2}\,d\kappa ,
 \end{equation}
@@ -459,31 +480,43 @@ Comparing the coefficients of $\kappa^{r-1}\,d\kappa$ with \eqref{eq:expand} giv
 
 So every flow of the hierarchy is a straight line on the Jacobian, in a direction that is read off from the expansion of the holomorphic differentials at $P_\infty$, and each $f[r]$ differs from a second logarithmic derivative of $\sigma$ by a constant. The theta function representation in \cite{DGU2} contains the same information in terms of a homology basis: the periods of the normalized differentials of the second kind give the directions, and the vector of Riemann constants enters the argument. None of these appear in Theorem~\ref{thm:hier}, since $\sigma$ does not depend on the homology basis. For numerical values one still writes $\sigma$ as an exponential factor times a theta function, as in the proof of Proposition~\ref{prop:conj}. By \eqref{eq:hier}, $\tau$ and $\sigma(u_0+\sum t_sU_s)$ differ by the exponential of a quadratic form in the times, as far as derivatives containing $x$ are concerned; the full statement is in \cite{Na}.
 
+With $t=t_2$, the flow \eqref{eq:flows} is $\partial_tq_1=2q_0'$, $\partial_tq_0=-\tfrac16q_1'''-\tfrac23q_1q_1'$, so that
+\begin{equation}\label{eq:bsq}
+3\,\partial_t^2q_1+q_1''''+2(q_1^2)''=0 .
+\end{equation}
+
 For the flow $t_2$, part (iii) can be compared with \cite{BEL00}. The curve there is $y^3-P_1y-P_0=0$, so $P_1=-S_m$. Equation (5.1) of \cite{BEL00} states that $U=2\wp_{11}$, as a function of the variables $\xi$ and $\eta$ of weights one and two, satisfies
 \[
 3U_{\eta\eta}+(U_{\xi\xi\xi}-6UU_\xi)_\xi-a\,U_{\xi\eta}-b\,U_{\xi\xi}=0,
 \]
-where $a=0$ and $b=-4s$ if $m=3n+1$, and $a=-2s_*$ and $b=s_*^2$ if $m=3n+2$. Put $\partial_t=\partial_\eta-\tfrac16a\,\partial_\xi$ and $\tilde U=U+\tfrac16b+\tfrac1{72}a^2$. Then $3\tilde U_{tt}+(\tilde U_{\xi\xi\xi}-6\tilde U\tilde U_\xi)_\xi=0$, which is \eqref{eq:bsq} below for $-\tfrac32\tilde U$. In both cases $\partial_t$ is $\partial_{t_2}$ of part (ii), and $-\tfrac32\tilde U$ is $q_1$ of part (iii). (Our $u$ is $-v$ in the notation of \cite{BEL00}; this changes neither the equation nor the line.) So for $q_1$ and the flow $t_2$, part (iii) is contained in \cite{BEL00}, and the agreement is a check of the constants. The formula for $q_0$ and the flows $t_r$ with $r\ge4$ are not given there: the authors state that the relations of higher weight between the $\wp$-functions lead to the Boussinesq hierarchy, and leave the details to later publications.
+where $a=0$ and $b=-4s$ if $m=3n+1$, and $a=-2s_*$ and $b=s_*^2$ if $m=3n+2$. Put $\partial_t=\partial_\eta-\tfrac16a\,\partial_\xi$ and $\tilde U=U+\tfrac16b+\tfrac1{72}a^2$. Then $3\tilde U_{tt}+(\tilde U_{\xi\xi\xi}-6\tilde U\tilde U_\xi)_\xi=0$, which is \eqref{eq:bsq} for $-\tfrac32\tilde U$. In both cases $\partial_t$ is $\partial_{t_2}$ of part (ii), and $-\tfrac32\tilde U$ is $q_1$ of part (iii). (Our $u$ is $-v$ in the notation of \cite{BEL00}; this changes neither the equation nor the line.) So for $q_1$ and the flow $t_2$, part (iii) is contained in \cite{BEL00}, and the agreement is a check of the constants. The formula for $q_0$ and the flows $t_r$ with $r\ge4$ are not given there: the authors state that the relations of higher weight between the $\wp$-functions lead to the Boussinesq hierarchy, and leave the details to later publications.
 
 For example, let $\mathbf e_k$ be the unit vector that belongs to the gap $k$, and let $s_2$ be the coefficient of $z^2$ in $S_m$. For $m=4$ we get $U_2=\mathbf e_2$, $U_4=\tfrac13s_2\mathbf e_2$ and $U_5=\mathbf e_5-\tfrac19s_2^2\mathbf e_1$. For $m=5$ with $s_*=0$ we get $U_2=\mathbf e_2$, $U_4=\mathbf e_4$ and $U_5=\tfrac13s_2\mathbf e_1$. That $U_m$ is a combination of the $U_r$ with $r<m$ expresses that the flow of $P_m$ is stationary.
 
-The first part of the theorem is not special to order three.
+\subsection*{The initial value problem for complex-valued data}
+For the Toda and Ablowitz--Ladik hierarchies, Gesztesy, Holden, Michor and Teschl \cite{GHT,GHMT} solved the algebro-geometric initial value problem for complex-valued initial data. The Dirichlet points may then collide or go to infinity, so the Dubrovin equations break down. They replaced these equations by a first-order system for the symmetric functions of the points, and showed that the solution is global in time for a set of initial divisors of full measure. For the Camassa--Holm hierarchy, a continuous model, the solution in \cite{GH03} is local, on an open set where the points stay distinct. In the Boussinesq case Theorems~\ref{thm:sigma} and~\ref{thm:hier} give the corresponding statement directly. The symmetric functions are the coefficients $\wp_{1k}$, $\wp_{2k}$ of $F_m$ and $G_m$, and collisions play no role. Since $x$ and $t$ are both continuous, singularities cannot be avoided in general, but they are as simple as possible.
 
-\begin{proposition}\label{prop:anyp}
-Let $[L,P]=0$ with orders $p$ and $m$, $\gcd(p,m)=1$, let $\cF(z,y)=0$ be nonsingular, and let $\tr J=0$, which can be achieved by adding a polynomial in $L$ to $P$. Then $\Dd(x)$ is the divisor of common zeros of the first row of $\adj(y-J)$. If $\Dd(x)$ is nonspecial, then
-\begin{equation}\label{eq:anyp}
-[\adj(y-J)]_{1p}=\varphi_{2g}-\sum_k\wp_{1k}(u(x))\,\varphi_k,
-\end{equation}
-where $k$ runs over the $g$ gaps, $\varphi_k$ is the monomial $z^ay^b$, $b\le p-1$, of weight $pa+mb=2g-1-k$, and the $\wp_{1k}$ are normalized as in \cite{BL}.
-\end{proposition}
+\begin{theorem}\label{thm:ivp}
+Let $\cF=y^3+S(z)y-T(z)$ define a nonsingular curve, with the coefficient of $z^{m-1}$ in $T$ equal to zero, let $\Dd_0$ be a nonspecial divisor of degree $g$ that does not contain $P_\infty$, let $u_0=u(\Dd_0)$, and let $r\ge1$ with $3\nmid r$. Put $u(x,t)=u_0+(x-x_0)U_1+(t-t_0)U_r$ and define $q_1,q_0$ by the formulas of Theorem~\ref{thm:hier}(ii).
+\begin{enumerate}
+\item[(i)] $q_1$ and $q_0$ are meromorphic on $\C^2$. For each $t$ they are a stationary solution with the curve $\cF$, they solve the flow $t_r$, and at $(x_0,t_0)$ the divisor is $\Dd_0$. On any connected open set containing $(x_0,t_0)$ they are the only such solution.
+\item[(ii)] For $u_0$ outside a set of measure zero, the set $Z=\{(x,t)\in\R^2:\sigma(u(x,t))=0\}$ of real singular points is closed and discrete in $\R^2$. At each $(x_*,t_*)\in Z$ the derivative $\partial_x\sigma(u)$ is nonzero, so that $q_1(x,t_*)=-3(x-x_*)^{-2}+O(1)$, and $\sigma\circ u$, as a map from $\R^2$ to $\R^2$, has winding number $\pm1$ around $(x_*,t_*)$.
+\item[(iii)] For $u_0$ outside a set of measure zero, $q_1(\cdot,t_0)$ and $q_0(\cdot,t_0)$ have no poles on $\R$.
+\end{enumerate}
+Since the Abel map from divisors of degree $g$ to the Jacobian is birational, ``outside a set of measure zero'' may equally be read in the space of initial divisors.
+\end{theorem}
 
 \begin{proof}
-By the proof of Theorem~\ref{thm:diff}(ii), $\adj(y-J)$ is locally $w\,v$ with $w$ and $v$ without zeros. Its first row is $w_1v$, so its divisor of common zeros is the zero divisor of $w_1$, which is $\Dd(x)$. The entry $[\adj(y-J)]_{1p}$ is a polynomial of degree at most $p-1$ in $y$, and by the weights in the proof of Theorem~\ref{thm:diff}(i) it is $\varphi_{2g}$ plus a combination of monomials of weight less than $2g$. Since $2g-1$ is a gap, these are the $\varphi_k$. By \cite[Theorem 2]{BL} the right side of \eqref{eq:anyp} also vanishes on $\Dd(x)$. The difference is a combination of the $\varphi_k$ that vanishes on a nonspecial divisor of degree $g$, so it is zero.
+(i) Since $\Dd_0$ is nonspecial and does not contain $P_\infty$, $\sigma(u_0)\ne0$, so $\sigma\circ u$ is an entire function on $\C^2$ that does not vanish identically, and $q_1,q_0$ are meromorphic. That they solve the stationary equations and the flow is Theorem~\ref{thm:hier}. For uniqueness, let $\tilde q$ be another such solution on a connected open set $\Omega$. Its divisor $\tilde\Dd(x,t)$ is nonspecial outside a closed set of measure zero, and there the proof of Theorem~\ref{thm:hier}(i), which is local, gives $u(\tilde\Dd(x,t))=u_0+(x-x_0)U_1+(t-t_0)U_r$, since the two divisors agree at $(x_0,t_0)$. So $\tilde q=q$ on a dense open subset of $\Omega$, and hence on $\Omega$.
+
+(ii) Let $\Theta\subset\C^g$ be the zero set of $\sigma$, $\Theta_{\rm reg}$ its smooth part and $\Theta_{\rm sing}$ the rest. By the Riemann singularity theorem $\Theta_{\rm sing}$ is a translate of $W^1_{g-1}$, which has dimension at most $g-3$ by Martens' theorem \cite{Ma}. The image of $\R^2\times\Theta_{\rm sing}$ under $(x,t,\theta)\mapsto\theta-(x-x_0)U_1-(t-t_0)U_r$ has real dimension at most $2g-4$, so it has measure zero. The map $\Phi(x,t,\theta)=\theta-(x-x_0)U_1-(t-t_0)U_r$ on $\R^2\times\Theta_{\rm reg}$ goes between manifolds of the same real dimension $2g$, so by Sard's theorem almost every $u_0$ is a regular value. For such $u_0$, outside the first set, the points of $Z$ correspond to points of $\Phi^{-1}(u_0)$, and $\Phi$ is a local diffeomorphism there. So $Z$ is discrete, and it is closed as the zero set of a continuous function. That $d\Phi$ is onto at such a point means that the real-linear map $(a,b)\mapsto a\,\partial_{U_1}\sigma+b\,\partial_{U_r}\sigma$ from $\R^2$ to $\C$ is onto, since $d\sigma\ne0$ on $\Theta_{\rm reg}$. So $\partial_{U_1}\sigma=\partial_x(\sigma\circ u)\ne0$, the zero in $x$ is simple, and the winding number is the sign of the determinant of this map. The formula for $q_1$ follows from $q_1=3e_2+3\partial_x^2\log\sigma(u)$.
+
+(iii) The set of $u_0$ for which the line $u_0+\R U_1$ meets $\Theta$ is the image of $\R\times\Theta$, of real dimension at most $2g-1$.
 \end{proof}
 
-The entries $(1,p),(1,p-1),\dots,(1,2)$ have the weights $2g,2g+1,\dots,2g+p-2$. These are the weights of the $p-1$ functions by which the inversion problem is solved in \cite{BL}.
+The theorem is a statement about generic complex initial data. The six zeros found in Section~\ref{sec:real} for a curve of Bernatska and Skrypnyk have winding number $-1$, as in (ii), although $u[K]$ is a special point. By Theorem~\ref{thm:real}, $Z$ is empty for the real solutions on curves with $g+1$ ovals.
 
-\section{Examples and real solutions}\label{sec:four}
+\section{Examples}\label{sec:four}
 
 \subsection*{Formulas for \texorpdfstring{$m=4$}{m=4}}
 Take $\cF=y^3+(s_2z^2+s_1z+s_0)y-(z^4+t_2z^2+t_1z+t_0)$. The gaps are $1,2,5$, and $\varphi_1=y$, $\varphi_2=z$, $\varphi_5=1$, $\varphi_6=z^2$, $\varphi_7=zy$. Theorem~\ref{thm:sigma} gives
@@ -519,7 +552,7 @@ In the same way the coefficient of $z$ in $\beta_5$ and \eqref{eq:main2} give
 \[
 \wp_{24}=2\wp_{11}\wp_{22}+4\wp_{12}^2-\wp_{1122} .
 \]
-The first relation, differentiated twice in $u_1$, is the Boussinesq equation \eqref{eq:bsq} below.
+The first relation, differentiated twice in $u_1$, is the Boussinesq equation \eqref{eq:bsq}.
 
 These formulas can be compared with \cite{BEGO}, where the variables $u_1,u_2,u_4,u_7$ are called $u_4,u_3,u_2,u_1$. For the cyclic curve without the term $z^4$, the numerator of $\Omega_x$ is the Jacobi inversion formula (4.8) of \cite{BEGO}. The relations for $\wp_{22}$, $\wp_{14}$ and $\wp_{24}$ are the relations for $Q_{4444}$, $Q_{3444}$ and $Q_{3344}$ in Proposition 7.1 there, and the relation for $\wp_{17}$ follows from these and (4.14) there. In \cite{BEGO} they are obtained from the Klein bidifferential and the power series of $\sigma$; here they come from the recursion of the hierarchy, and hold for every $S_5$ without the term $z^3$. The agreement is an independent check of Theorem~\ref{thm:sigma} for $m=3n+2$, including \eqref{eq:main2}. That the first relation gives the Boussinesq equation is noted in \cite{BEGO}.
 
@@ -529,25 +562,23 @@ F_2\,y+\alpha_2=\wp(v)-\wp(x+c),\qquad \Omega_x=\bigl(\wp(v)-\wp(x+c)\bigr)\,dv 
 \]
 The zeros $v=\pm(x+c)$ are the divisors $\Dd(x)$ and $\Dd^*(x)$. If the cubic $y^3+s_0y-t_0$ has three real roots, the curve has $g+1=2$ ovals. Then $c$ equal to the imaginary half-period puts the point of $\Dd(x)$ on the finite oval, and $q_1$ is real and bounded; for $c=0$ it is real with double poles. This is the case $g=1$ of Theorems~\ref{thm:real} and~\ref{thm:class} below.
 
+\section{Real solutions}\label{sec:real}
+
 \subsection*{Real bounded solutions}
-With $t=t_2$, the flow \eqref{eq:flows} is $\partial_tq_1=2q_0'$, $\partial_tq_0=-\tfrac16q_1'''-\tfrac23q_1q_1'$, so that
-\begin{equation}\label{eq:bsq}
-3\,\partial_t^2q_1+q_1''''+2(q_1^2)''=0 .
-\end{equation}
-This is the form of the Boussinesq equation studied in \cite{BS}. Bernatska and Skrypnyk report in \cite{BS} that they found only singular solutions among the real ones, and leave the construction of bounded real solutions as an open problem. Real-valued solutions of genus three were given by Matveev and Smirnov \cite{MS} in 1987, for the same equation up to scaling and for the curve $w^4=\prod_{k=1}^4(\lambda-E_k)$ with real $E_k$. For this curve the theta function reduces to one-dimensional ones. They do not discuss whether the solutions are bounded; we return to this after Theorem~\ref{thm:class}. For the KP equation with real $x$, $y$, $t$ (KP-II) the corresponding problem was solved by Dubrovin and Natanzon \cite{DN}. Solutions of \eqref{eq:bsq} are solutions of KP-II that do not depend on the third time, so the following theorem can also be obtained from \cite{DN}. The argument is short for our curves, and we give it in full.
+Equation \eqref{eq:bsq} is the form of the Boussinesq equation studied in \cite{BS}. Bernatska and Skrypnyk report in \cite{BS} that they found only singular solutions among the real ones, and leave the construction of bounded real solutions as an open problem. Real-valued solutions of genus three were given by Matveev and Smirnov \cite{MS} in 1987, for the same equation up to scaling and for the curve $w^4=\prod_{k=1}^4(\lambda-E_k)$ with real $E_k$. For this curve the theta function reduces to one-dimensional ones. They do not discuss whether the solutions are bounded; we return to this after Theorem~\ref{thm:class}. For the KP equation with real $x$, $y$, $t$ (KP-II) the corresponding problem was solved by Dubrovin and Natanzon \cite{DN}. Solutions of \eqref{eq:bsq} are solutions of KP-II that do not depend on the third time, so the following theorem can also be obtained from \cite{DN}. The argument is short for our curves, and we give it in full.
 
 \begin{theorem}\label{thm:real}
-Let $\cF(z,y)=y^3+S(z)y-T(z)$ with $\gcd(3,m)=1$ have real coefficients and define a nonsingular curve of genus $g=m-1$, normalized as in Section~\ref{sec:tau}. Suppose that its real points form $g+1$ ovals, one through $P_\infty$ and $g$ others, $\Gamma_1,\dots,\Gamma_g$. Let $\Dd_0=P_1+\dots+P_g$ with $P_i\in\Gamma_i$. Then the solution $q_1(x,t)$, $q_0(x,t)$ with $\Dd(0,0)=\Dd_0$ is real analytic, bounded and quasi-periodic on $\R^2$.
+Let $\cF(z,y)=y^3+S(z)y-T(z)$ with $\gcd(3,m)=1$ have real coefficients and define a nonsingular curve of genus $g=m-1$, with the coefficient of $z^{m-1}$ in $T$ equal to zero. Suppose that its real points form $g+1$ ovals, one through $P_\infty$ and $g$ others, $\Gamma_1,\dots,\Gamma_g$. Let $\Dd_0=P_1+\dots+P_g$ with $P_i\in\Gamma_i$. Then the solution $q_1(x,t)$, $q_0(x,t)$ with $\Dd(0,0)=\Dd_0$ is real analytic, bounded and quasi-periodic on $\R^2$.
 \end{theorem}
 
 \begin{proof}
 Let $P_i=(z_i,y_i)\in\Gamma_i$ for all $i$, and let $\Phi=(\varphi_k(P_i))_{k,i}$. We claim $\det\Phi\ne0$. Otherwise there is a real holomorphic differential $\eta=\sum_kc_k\varphi_k\,dz/\cF_y\ne0$ that vanishes at $P_1,\dots,P_g$. On the circle $\Gamma_i$ it is $b(\theta)\,d\theta$ with a real periodic function $b$, so the number of its zeros on $\Gamma_i$, counted with multiplicity, is even. It is positive, so it is at least two. Then $\eta$ has at least $2g$ zeros, but its degree is $2g-2$.
 
-By Theorem~\ref{thm:sigma}, and the same argument for $t$, the divisor moves linearly under the Abel map, in the direction of $u_1$ for $x$ and of $u_2$ for $t$. In terms of the points this is
+By Theorem~\ref{thm:hier}(i), the divisor moves linearly under the Abel map, in the direction $U_1$ for $x$ and $U_2$ for $t$. In terms of the points this is
 \[
 \dot z_i=\cF_y(P_i)\,v_i,\qquad \dot y_i=-\cF_z(P_i)\,v_i,\qquad \Phi\,v=-e,
 \]
-where $e$ is the first unit vector for the flow in $x$ and the second for the flow in $t$. This is a real analytic vector field on the compact torus $\Gamma_1\times\dots\times\Gamma_g$, since $\det\Phi\neq0$ there. So its solutions exist for all real $x$ and $t$ and stay on the torus. By \eqref{eq:R1} the functions $\wp_{1k}$ are obtained from $\sum_k\wp_{1k}\varphi_k(P_i)=\varphi_{2g}(P_i)$, a linear system with matrix $\Phi^T$. Hence they are real analytic functions on the torus and bounded, and so are $q_1$ and $q_0$. They are quasi-periodic because the Abel map carries the two flows to linear flows on a real torus.
+where $e$ is the first unit vector for the flow in $x$ and $U_2$ of Theorem~\ref{thm:hier} for the flow in $t$; this is the second unit vector if $s_*=0$, and it is real in any case. This is a real analytic vector field on the compact torus $\Gamma_1\times\dots\times\Gamma_g$, since $\det\Phi\neq0$ there. So its solutions exist for all real $x$ and $t$ and stay on the torus. By \eqref{eq:R1} the functions $\wp_{1k}$ are obtained from $\sum_k\wp_{1k}\varphi_k(P_i)=\varphi_{2g}(P_i)$, a linear system with matrix $\Phi^T$. Hence they are real analytic functions on the torus and bounded, and so are $q_1$ and $q_0$, by Theorem~\ref{thm:hier}(iii). They are quasi-periodic because the Abel map carries the two flows to linear flows on a real torus.
 \end{proof}
 
 For $m=4$ the matrix $\Phi$ has the rows $y_i$, $z_i$, $1$, and the claim says that three points on three different ovals of a plane quartic are never collinear. This also follows from B\'ezout's theorem, since a line meets each oval an even number of times and the quartic at most four times.
@@ -573,6 +604,24 @@ Figure~\ref{fig:green}(a) compares two computations of $G(z,x,x)$ for this poten
 \caption{(a) The diagonal Green's function at $z=1+2i$ from the curve and from a direct computation. (b) Relative error at $x=t=0$ of the expansion \eqref{eq:conj}, cut off after the power $z^{-k/3}$.}\label{fig:green}
 \end{figure}
 
+\subsection*{Curves with $g+1$ ovals}
+Theorem~\ref{thm:real} needs curves of the family with $g+1$ ovals. They can be found by Harnack's method of small perturbations.
+
+\begin{proposition}\label{prop:mcurves}
+For $m=4,5,7,8$ the family $y^3+S(z)\,y=T(z)$ contains nonsingular real curves whose real points form $g+1$ ovals. For $m=5$ an example is
+\begin{align*}
+S&=60z^3+\tfrac{1059056}{3}z^2+\tfrac{2023938560}{3}z+\tfrac{1138454097920}{3},\\
+T&=z^5-\tfrac{1421310080}{27}z^3-\tfrac{2258006640640}{9}z^2-\tfrac{4130241905524736}{9}z-\tfrac{82883658411173478399973}{270000}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}[Construction]
+The rational curve $z=p(s)=s^3+as$, $y=q(s)=s^m+b_{m-1}s^{m-1}+\dots+b_1s$ belongs to the family after a shift of $y$ by a polynomial of weight $m$ in $z$, and it has $\delta=g$ double points. A pair $s=u\pm iv$, $v\ne0$, with $p(s)$ and $q(s)$ real gives a solitary real point. The first condition is $v^2=3u^2+a$, and then the second is $R(u)=0$ for a polynomial $R$ of degree $g$, with leading coefficient $2^m\sin(\pi m/3)/\sqrt3\ne0$, that depends affinely on the $b_k$. If $R$ has $g$ real roots with $3u^2+a>0$, all double points are solitary. For $m=5$ we take the roots $1,2,3,4$, which gives $a=140$ and $q=s^5-20s^4-5200s^2-19984s$; for $m=4$ the roots $-1,0,1$; for $m=7,8$ the parameters were found by a numerical search. Near a solitary point the polynomial $\cF$ has a strict local extremum, so adding $\varepsilon G(z)$ to $T$, with $\deg G\le m-2$ and the sign of $G$ at the solitary points chosen suitably, turns each of them into a small oval for small $\varepsilon>0$, and leaves the branch through $P_\infty$. For the resulting curves (for $m=5$ the one above, with $\varepsilon=10^{-4}$) we verified in exact arithmetic that $\cF$, $\cF_z$, $\cF_y$ have no common zero, and that the real points form $g$ ovals and the branch through $P_\infty$. For the count, an oval lies over an interval on which the discriminant $-4S^3-27T^2$ is positive exactly when the same pair of real roots in $y$ merges at both ends, and this is decided by the sign of $ST$ at the real roots of the discriminant.
+\end{proof}
+
+For $m=3n+2$ the coefficient $s_*$ of $z^{2n+1}$ in $S$ has weight one, so in this construction it is a multiple of $b_{m-1}$. For $m=5$ it is $s_*=-3b_4=6(u_1+\dots+u_4)$, and $s_*=0$ would force $a<0$ and $3u_i^2+a<0$ for some root. So the construction does not give $s_*=0$ for $m=5$. Theorem~\ref{thm:real} does not need $s_*=0$.
+
+\subsection*{Unbounded real solutions}
 The condition on the ovals cannot be dropped. Let the curve be as in Theorem~\ref{thm:real}, but let its real points form $r\le g+1$ ovals, one of them through $P_\infty$. Complex conjugation acts on the Jacobian by $u\mapsto\bar u$. Its fixed points are the classes $u(\Dd)$ of real divisors $\Dd$ of degree $g$, and these are the divisors that belong to real $q_0,q_1$.
 
 \begin{theorem}\label{thm:class}
@@ -603,7 +652,7 @@ which belongs to the case $m=4$. The real points form one finite oval, over $[r_
 \]
 The ratio is a nonconstant analytic function of the cross ratio of the $E_k$, so this happens for at most countably many values. For all other values the real solutions on this curve are unbounded by Theorem~\ref{thm:class}(iii). The bounded solutions of Theorem~\ref{thm:real} are therefore of a different kind.
 
-\subsection*{Three conjectures}
+\subsection*{The conjectures of Bernatska and Skrypnyk}
 Bernatska and Skrypnyk state three conjectures on real curves in Section 6 of \cite{BS}. The first concerns the choice of periods. The second and third can be decided to a large extent.
 
 \medskip
@@ -628,24 +677,36 @@ Without a condition on the ovals the conjecture fails. Take the first example in
 \[
 y^3-(8z+238)\,y=z^4-192z^2-836z+680,
 \]
-with $r=1$, and the homology basis used there. We computed the periods by integrating along closed loops around the branch points. The Riemann matrix obtained is symmetric to $10^{-13}$ and agrees with the one printed in \cite{BS} to the five digits given. With it, $\theta$ vanishes at
+with $r=1$, and the homology basis used there. We computed the periods by integrating along closed loops around the branch points, in ball arithmetic \cite{Jo}: the analytic continuation of $y$ along each path is certified by the Krawczyk test \cite{Kr}, and the integrals carry rigorous error bounds. Each loop is assigned its homology class by comparison with the five-digit periods printed in \cite{BS}. The resulting enclosures of $\omega$ and of the Riemann matrix have radii below $10^{-22}$; the Riemann matrix is symmetric within these bounds and agrees with the one printed in \cite{BS} to the five digits given. With it, $\theta$ vanishes at
 \[
 (x,t)\approx\pm(3.0684,-4.5794),\qquad \pm(1.5298,-2.4783),\qquad \pm(6.0087,3.3065).
 \]
-Around each of these points $\theta$, as a map from $\R^2$ to $\R^2$, has winding number $-1$ on a circle of radius $0.02$, on which $|\theta|$ is larger than the numerical error by many orders of magnitude. The zeros are nondegenerate, so $\partial_x\theta\ne0$ there and $q_1$ has double poles in $x$. This is a numerical result; we have not carried out the computation in interval arithmetic. For the second curve, with $r=2$, a numerical search found no zeros on $u[K]+\R^3$, so the conjecture may be true for some curves with $r\le g$.
+More precisely, around each of these points there is a circle of radius $0.02$ on which $\theta$, as a map from $\R^2$ to $\R^2$, has winding number $-1$. This was proved by computer. The theta function was evaluated with certified error bounds \cite{EK} on boxes that cover the circle, each enclosure avoids $0$, and so the winding number is determined exactly. By the degree theorem $\theta$ has a zero $(x_*,t_*)$ inside each circle. The function $x\mapsto\theta$ at $t=t_*$ is real analytic and does not vanish identically, since the line $t=t_*$ meets the circle, so its zero at $x_*$ has finite order $k\ge1$, and $q_1=3\,\partial_x^2\log\sigma+{}$const behaves like $-3k(x-x_*)^{-2}$. So the solution of Conjecture 3 of \cite{BS} for this curve and this homology basis has poles. The only inputs that are not certified are the identification of the homology basis with the one in \cite{BS}, which rests on their printed periods, and the relation between $\sigma$ and $\theta$ used above.
+
+Independently, Z.~He \cite{He} has shown that Conjecture 3 of \cite{BS} fails on the curve $w^3-3w=(z^2-A)^2$ for suitable $A>\sqrt2$, which has three ovals, with a homology basis chosen in the construction. There the solution is unbounded without passing through a pole: the closure of the line contains a zero of $\theta$. Both mechanisms are governed by one compact torus. Since the curve is real, the periods in $\R^g$ form a lattice $\Lambda_\R$ of rank $g$, so $T_K=(u[K]+\R^g)/\Lambda_\R$ is a compact real torus, and the solution of Conjecture 3 is $3\,\partial_x^2\log\sigma$ along the plane $u[K]+\R(1,0,\dots,0)+\R(0,1,0,\dots,0)$ in it.
+
+\begin{proposition}\label{prop:torus}
+If $\sigma$ has no zeros on $u[K]+\R^g$, the solution of Conjecture 3 is bounded and real analytic on $\R^2$. If $\sigma$ has a zero $w\in u[K]+\R^g$ with $\partial_{u_1}\sigma(w)\ne0$, and the plane is dense in $T_K$, the solution is unbounded on the set where it is finite.
+\end{proposition}
+
+\begin{proof}
+The functions $\wp_{ij}$ are periodic, so in the first case $\wp_{11}$ is continuous on the compact set $T_K$. In the second case $\wp_{11}(w+s\mathbf e_1)=s^{-2}+O(1)$ for small real $s\ne0$, and by density the plane passes arbitrarily close to each of these points, where $\wp_{11}$ is continuous.
+\end{proof}
+
+The density holds unless an integer linear form on $\Lambda_\R$ vanishes on the plane, which is a countable set of conditions. For the second curve of \cite{BS}, with $r=2$, a numerical search found no zeros on $u[K]+\R^3$. So, as far as that search goes, Conjecture 3 holds for this curve, and the solution is bounded.
 
 \section{Questions}\label{sec:q}
 
 \begin{enumerate}
-\item For $p\ge4$ the rank-one condition on a projector should again give a closed system of nonlinear equations for $f=\psi\psi^*$ and $p-2$ companions. What is its simplest form, and which combinations of the entries of $\adj(y-J)$ replace $G_my-\beta_m$ in \eqref{eq:main2}?
-\item Commuting operators of order three also have spectral curves that are not planar \cite{RZ}, and sigma functions exist for such curves \cite{KMP}. Theorem~\ref{thm:nonlin} does not refer to a curve. Does it lead to the analogue of \eqref{eq:main1} in that case?
-\item Trace formulas for $L_2$ follow from its diagonal Green's function by a Herglotz argument. $L_3$ is not self-adjoint for real $q_0$, $q_1$. Which measure should replace the Krein spectral shift function for the potentials of Theorem~\ref{thm:real}?
-\item For which real curves with at most $g$ ovals, and which homology bases, is Conjecture 3 of \cite{BS} true?
-\item For which $m$ does the family $y^3+S_m(z)\,y=T_m(z)$ contain real curves with $g+1$ ovals, as Theorem~\ref{thm:real} requires? For $m=2$ and $m=4$ it does. For $m=5$ a numerical search found curves with three finite ovals, but none with four.
+\item Two generalizations. For $p\ge4$ the rank-one condition on a projector should again give a closed system of nonlinear equations for $f=\psi\psi^*$ and $p-2$ companions: what is its simplest form, and which combinations of the entries of $\adj(y-J)$ replace $G_my-\beta_m$ in \eqref{eq:main2}? Commuting operators of order three also have spectral curves that are not planar \cite{RZ}, and sigma functions exist for such curves \cite{KMP}; Theorem~\ref{thm:nonlin} does not refer to a curve, so does it lead to the analogue of \eqref{eq:main1} in that case?
+\item By Proposition~\ref{prop:torus}, Conjecture 3 of \cite{BS} comes down to whether $\sigma$ vanishes on $u[K]+\R^g$. For which real curves with at most $g$ ovals, and which homology bases, does it not?
+\item Does the family $y^3+S_m(z)\,y=T_m(z)$ contain real curves with $g+1$ ovals for every $m$, as Theorem~\ref{thm:real} requires? Proposition~\ref{prop:mcurves} gives $m=4,5,7,8$, and $m=2$ is elementary. For $m=3n+2$, are there such curves with $s_*=0$?
 \end{enumerate}
 
+Trace formulas and a replacement for the Krein spectral shift function, built on the diagonal Green's function of Theorem~\ref{thm:green}, are the subject of a sequel.
+
 \section*{Computations}
-The algebraic identities in Theorem~\ref{thm:J3}, Proposition~\ref{prop:norm} (for $p\le5$, on random integer matrices) and Section~\ref{sec:four} were checked by computer algebra, as was the recursion of Theorem~\ref{thm:formal} for $j\le3$. Theorem~\ref{thm:sigma} was tested in exact rational arithmetic for $m=4$ and $m=5$, and Theorem~\ref{thm:hier}, with the relations for $m=5$, for $m=4,5,7,8$ and the flows up to $t_8$ (up to $t_5$ for $m=7,8$). A curve was put through $g$ random rational points, the points were moved along the flow as power series, $F_m$ and $\alpha_m$ were computed from \eqref{eq:R1}, and the expressions $S_m$ and $T_m$ of \cite{DGU2} were found to reproduce the coefficients of the curve. The expansion of Theorem~\ref{thm:smooth} was compared with a numerical resolvent for a smooth potential that has no curve. The counterexample in Section~\ref{sec:four} was computed in double precision. The programs accompany this draft.
+The algebraic identities in Theorem~\ref{thm:J3}, Proposition~\ref{prop:norm} (for $p\le5$, on random integer matrices) and Section~\ref{sec:four} were checked by computer algebra, as was the recursion of Theorem~\ref{thm:formal} for $j\le3$. Theorem~\ref{thm:sigma} was tested in exact rational arithmetic for $m=4$ and $m=5$, and Theorem~\ref{thm:hier}, with the relations for $m=5$, for $m=4,5,7,8$ and the flows up to $t_8$ (up to $t_5$ for $m=7,8$). A curve was put through $g$ random rational points, the points were moved along the flow as power series, $F_m$ and $\alpha_m$ were computed from \eqref{eq:R1}, and the expressions $S_m$ and $T_m$ of \cite{DGU2} were found to reproduce the coefficients of the curve. The expansion of Theorem~\ref{thm:smooth} was compared with a numerical resolvent for a smooth potential that has no curve. The counterexample in Section~\ref{sec:real} was computed in ball arithmetic with rigorous error bounds, as described there. Proposition~\ref{prop:anyp} was tested for $p=4$, $m=5$ (genus $6$): a commuting pair was constructed from random rational initial data by solving $[P,L]=0$ jet by jet, with $P=(L^{5/4})_++c_3(L^{3/4})_++c_2(L^{1/2})_++c_1(L^{1/4})_+$; the curve is nonsingular, the entry $(1,4)$ of $\adj(y-J)$ has the form \eqref{eq:anyp}, the first row has exactly $6$ common zeros on the curve, and $x$ moves their Abel image by the unit vector of $u_1$, to $50$ digits. Theorem 2 of \cite{BL} itself was not tested. The programs accompany this draft.
 
 \section*{Acknowledgments}
 This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Section~\ref{sec:asym} answers a question from Unterkofler's thesis. The literature search, computations, proofs and drafting were assisted by Anthropic's Claude.
@@ -662,7 +723,7 @@ This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Se
 
 \bibitem{BL} J. Bernatska and D. Leykin, \emph{Solution of the Jacobi inversion problem on non-hyperelliptic curves}, Lett. Math. Phys. \textbf{113} (2023), 110. arXiv:2212.14492.
 
-\bibitem{BS} J. Bernatska and T. Skrypnyk, \emph{Algebro-geometric integration of the Boussinesq hierarchy}, preprint, 2025. arXiv:2507.19179.
+\bibitem{BS} J. Bernatska and T. Skrypnyk, \emph{Algebro-geometric integration of the Boussinesq hierarchy}, preprint, 2025. arXiv:2507.19179v2. Published as \emph{Classical $R$-matrices, orbit method and finite-gap integration of the Boussinesq hierarchy}, J. Math. Phys. \textbf{67} (2026), no. 5, 053502. We refer to the numbering of arXiv v2.
 
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
 
@@ -682,15 +743,31 @@ This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Se
 
 \bibitem{EEMOP} J. C. Eilbeck, V. Z. Enolski, S. Matsutani, Y. \^Onishi, and E. Previato, \emph{Abelian functions for trigonal curves of genus three}, Int. Math. Res. Not. (2008). arXiv:math/0610019.
 
+\bibitem{EK} N. D. Elkies and J. Kieffer, \emph{Fast evaluation of Riemann theta functions in any dimension}, preprint, 2025. arXiv:2505.22382.
+
 \bibitem{GD} I. M. Gelfand and L. A. Dickey, \emph{Fractional powers of operators and Hamiltonian systems}, Funct. Anal. Appl. \textbf{10} (1976), 259--273.
 
 \bibitem{GHa} B. H. Gross and J. Harris, \emph{Real algebraic curves}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{14} (1981), 157--182.
 
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I: $(1+1)$-Dimensional Continuous Models}, Cambridge Stud. Adv. Math. \textbf{79}, Cambridge Univ. Press, 2003.
 
+\bibitem{GH03} F. Gesztesy and H. Holden, \emph{Algebro-geometric solutions of the Camassa--Holm hierarchy}, Rev. Mat. Iberoam. \textbf{19} (2003), 73--142.
+
+\bibitem{GHMT} F. Gesztesy, H. Holden, J. Michor, and G. Teschl, \emph{The algebro-geometric initial value problem for the Ablowitz--Ladik hierarchy}, Discrete Contin. Dyn. Syst. \textbf{26} (2010), 151--196. arXiv:0706.3370.
+
+\bibitem{GHT} F. Gesztesy, H. Holden, and G. Teschl, \emph{The algebro-geometric Toda hierarchy initial value problem for complex-valued initial data}, Rev. Mat. Iberoam. \textbf{24} (2008), 117--182. arXiv:nlin/0601039.
+
+\bibitem{He} Z. He, \emph{An unbounded genus-three Boussinesq wave at the prescribed Riemann phase}, preprint, 2026. Zenodo, doi:10.5281/zenodo.24962521.
+
 \bibitem{Il} P. Iliev, \emph{Higher-order heat equation and the Gelfand--Dickey hierarchy}, preprint, 2021, revised 2024. arXiv:2108.10857.
 
+\bibitem{Jo} F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
 \bibitem{KMP} J. Komeda, S. Matsutani, and E. Previato, \emph{Algebraic construction of the sigma function for general Weierstrass curves}, Mathematics \textbf{10} (2022), no. 16, 3010. arXiv:2207.02690.
+
+\bibitem{Kr} R. Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969), 187--201.
+
+\bibitem{Ma} H. H. Martens, \emph{On the varieties of special divisors on a curve}, J. Reine Angew. Math. \textbf{227} (1967), 111--120.
 
 \bibitem{MS} V. B. Matveev and A. O. Smirnov, \emph{On the Riemann theta function of a trigonal curve and solutions of the Boussinesq and KP equations}, Lett. Math. Phys. \textbf{14} (1987), 25--31.
 

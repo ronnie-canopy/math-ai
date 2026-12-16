@@ -1,4 +1,4 @@
-"""Section 8, real solutions: the two genus-3 curves of Bernatska and Skrypnyk, arXiv:2507.19179, Section 7.
+"""Section 10, real solutions: the two genus-3 curves of Bernatska and Skrypnyk, arXiv:2507.19179, Section 7.
 
 Curve: w^3 - (h5 z + h8) w = z^4 + h6 z^2 + h9 z + h12. The period data below are the ones printed there.
   1. number of real ovals, counted on the curve and from the Riemann matrix (rank of 2 Re tau mod 2 = g + 1 - r);
