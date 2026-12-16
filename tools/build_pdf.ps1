@@ -1,8 +1,11 @@
-# Builds the reading copy boussinesq_curves_green_sigma.pdf from the .tex source.
+# Builds the reading copy <paper>.pdf from <paper>.tex. The default paper is boussinesq_curves_green_sigma.
 # No LaTeX is installed on this machine, so the route is: .tex -> HTML with MathJax -> PDF by headless Edge.
 # MathJax is loaded from cdn.jsdelivr.net, so the build needs an internet connection.
 # Run from anywhere:  pwsh -NoProfile -File tools\build_pdf.ps1
+#                     pwsh -NoProfile -File tools\build_pdf.ps1 boussinesq_spectral_theory
 # The script is safe to run again: it overwrites its own outputs only.
+
+param([string]$Paper = 'boussinesq_curves_green_sigma')
 
 $tools = $PSScriptRoot
 $repo = Split-Path $tools -Parent
@@ -11,11 +14,11 @@ $py = 'C:\venvs\BaseVenv\Scripts\python.exe'
 $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 
 New-Item -ItemType Directory -Force $build | Out-Null
-$html = Join-Path $build 'paper.html'
-$pdf = Join-Path $build 'paper.pdf'
+$html = Join-Path $build "$Paper.html"
+$pdf = Join-Path $build "$Paper.html.pdf"
 
 # The converter also reports uncited references, unreferenced labels and LaTeX commands it did not understand.
-& $py (Join-Path $tools 'tex2html.py') (Join-Path $repo 'boussinesq_curves_green_sigma.tex') $html
+& $py (Join-Path $tools 'tex2html.py') (Join-Path $repo "$Paper.tex") $html
 if ($LASTEXITCODE -ne 0) { throw 'tex2html.py failed' }
 
 if (Test-Path $pdf) { Remove-Item $pdf }
@@ -32,5 +35,5 @@ while (-not (Test-Path $pdf) -and $waited -lt 90) { Start-Sleep 1; $waited++ }
 Start-Sleep 2
 if (-not (Test-Path $pdf)) { throw 'Edge did not write the PDF within 90 seconds' }
 
-Copy-Item $pdf (Join-Path $repo 'boussinesq_curves_green_sigma.pdf') -Force
-Write-Output "wrote boussinesq_curves_green_sigma.pdf ($((Get-Item $pdf).Length) bytes)"
+Copy-Item $pdf (Join-Path $repo "$Paper.pdf") -Force
+Write-Output "wrote $Paper.pdf ($((Get-Item $pdf).Length) bytes)"

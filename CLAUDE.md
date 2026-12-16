@@ -128,23 +128,46 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   finish one attempt for `m = 10` in 10 minutes; the new script certifies `m = 10` in 1 s). Exact certificates:
   `m = 4, 5, 7, 8, 10, 11` with `eps = 1/100`, and `m = 13, 14, 16` (`eps = 1e-4, 1e-2, 1e-4`). The proof of part (ii)
   does not estimate how small `eps` must be. The construction always gives `s_* < 0` for `m = 3n + 2`.
-  Open (now Question 3): `m = 3n + 2` with `s_* = 0`. The PDF was not rebuilt after this change (no LaTeX on
-  Windows): run `sh tools/build_pdf.sh` on the Mac and check for overfull boxes in Proposition 10.2.
+  Open (now Question 3): `m = 3n + 2` with `s_* = 0`. Both PDFs in the repository were rebuilt on Windows through
+  HTML on 2026-12-15 (`tools\build_pdf.ps1`, which takes the paper's name as an optional argument), so they are
+  current but not typeset by LaTeX: run `sh tools/build_pdf.sh` on the Mac for each paper and check for overfull
+  boxes, in Proposition 10.2 of the first paper and everywhere in the second.
 - The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
   number only.
 - The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.
 
 ## Second paper: spectral theory of H = i L_3 (`boussinesq_spectral_theory.tex`, checks in `spectral/checks/`)
 
-- Started 2026-12-15. Theorem 4.1 (first trace formula, sketch) and Proposition 5.1 (genus one) are tested; see
-  README.
+- Started 2026-12-15. The first trace formula (Theorem 4.1 until the third session, now Theorem 4.4) and
+  Proposition 5.1 (genus one) are tested; see README.
+- Third session, 2026-12-15. Section 4 was renumbered. Added with proofs: Lemma 2.3 (Weyl solutions: for
+  `Im lambda > 0` and bounded coefficients `dim N_-(lambda) = dim N_+(conj(lambda)) = 1` and
+  `G_H = i psi_- conj(chi_+) / B(psi_-, chi_+)`); Lemma 4.1 (exponential Herglotz representation, citing Aronszajn
+  and Donoghue 1956/57); Theorem 4.2 (for `|lambda| >= R` the solution space splits by a shifted exponential
+  dichotomy with shift `(sqrt3/4)|lambda|^(1/3)`, `G_H(x, x, lambda) = -i [Pi^s]_13` extends continuously to the real
+  axis, the expansion of Theorem 6.3 of the first paper holds uniformly on the closed upper half plane, and `a_k` is
+  real for even `k`, imaginary for odd `k`); Corollary 4.3 (expansion of `xi` on the real axis; the odd part of
+  `xi - xi_0` has only the even powers `|lambda|^(-j/3)`, the even part only the odd ones); Theorem 4.4 (trace
+  formula proved, with the term `(2/9)(p'' + q_1 p) y^(-2/3)`, and as a principal value); Lemma 5.3 and
+  Proposition 5.4 (`xi = 1/2` in any genus, through a symmetric commuting `Q = i^m P_m` and `B(Qu, v) = B(u, Qv)`).
+  Checks: `check_boundary_xi.py`, `check_commuting.py`, `check_reality_flows.py`. Novelty of none of this was
+  checked.
+- Genus-4 self-adjoint test case, found by solving `[P_5, L_3] = 0` for `q_1 = -s wp`: `s = 24`, `q_0 = 0`,
+  `P_5 = d^5 - 40 wp d^3 - 60 wp' d^2 + (40 wp^2 + 38 g2) d + 160 wp wp'`. For order 4 only `s = 3` occurs.
+  Whether this potential is in the literature was not checked.
+- To write out next: purely absolutely continuous spectrum of `H` outside a compact interval for all bounded
+  coefficients (from Theorem 4.2 applied to `<f, (H - lambda)^(-1) f>`), and a comparison with Grebert, Guillot and
+  Klopp (JDE 135, 1997), which was read only as a zbMATH summary.
+- Not done (RD stopped the plan after its fourth item on 2026-12-15): an explicit bound on `eps` in
+  Proposition 10.2(ii) of the first paper.
 - Second session, 2026-12-15: Lemma 2.1 (self-adjoint on W^{3,2}(R), Kato-Rellich), Lemma 2.2 (Lagrange identity
   `(lam - conj(mu)) u conj(v) = i B(u, v)'`, with `B(u, v) = u'' conj(v) - u' conj(v') + u conj(v'') + q_1 u conj(v)`,
   signature (1, 2)), and Proposition 5.2 (periodic coefficients: Green's function from Floquet solutions and `B`;
   `xi = 1/2` wherever the three multipliers are distinct and of modulus one) were added with proofs and
   `spectral/checks/check_mult3.py`. Proposition 5.1(iv) and (v) are now proved. Novelty of Proposition 5.2 was not
-  checked. Not yet checked by a script: which flows keep `q_1` real and `q_0` imaginary (odd `r` in real time, even
-  `r` in imaginary time; argument in the status note of Section 2).
+  checked. Which flows keep `q_1` real and `q_0` imaginary (odd `r` in real time, even `r` in imaginary time) is
+  checked exactly for `r <= 8` by `spectral/checks/check_reality_flows.py`; the argument for all `r` is in the status
+  note of Section 2 and is not written as a proof.
 - The fractional powers in the expansion of `log(G_H / G_0)(i y)` come from the non-integrable tails of
   `xi - xi_0`, not from `G_0`: an earlier status note said otherwise and was corrected.
 - In the scripts, pick the growing Floquet solution by `argmax(abs(multiplier))`, never by `abs(multiplier) > 1`:

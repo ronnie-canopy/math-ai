@@ -7,6 +7,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
@@ -78,13 +79,58 @@ v'+u\bar v'')'$. The matrix has the eigenvalue $-1$ and the two eigenvalues of
 $\left(\begin{smallmatrix}q_1&1\\1&0\end{smallmatrix}\right)$, whose product is $-1$.
 \end{proof}
 
+The identity $(Hf)\bar g-f\,\overline{Hg}=i\,B(f,g)'$ in this proof holds for all smooth $f$ and $g$.
+
+For $\lambda\notin\R$ let $N_\pm(\lambda)$ be the space of solutions of $Hu=\lambda u$ that are square integrable near
+$\pm\infty$. The resolvent $(H-\lambda)^{-1}$ maps $W^{-1,2}(\R)$ to $W^{2,2}(\R)$, so the Green's function
+$G_H(x,x',\lambda)$, the kernel of the resolvent, is continuous, and $g=G_H(\cdot,x',\lambda)$ is the solution in
+$W^{2,2}(\R)$ of $(H-\lambda)g=\delta_{x'}$.
+
+\begin{lemma}[Weyl solutions]\label{lem:weyl}
+Let $q_1$, $q_1'$ and $p$ be bounded, and $\operatorname{Im}\lambda>0$.
+\begin{enumerate}
+\item[(i)] $B(u,u)>0$ for $u\ne0$ in $N_-(\lambda)$ or in $N_+(\bar\lambda)$, and $B(u,u)<0$ for $u\ne0$ in
+$N_+(\lambda)$ or in $N_-(\bar\lambda)$.
+\item[(ii)] $\dim N_-(\lambda)=\dim N_+(\bar\lambda)=1$.
+\item[(iii)] If $\psi_-$ spans $N_-(\lambda)$ and $\chi_+$ spans $N_+(\bar\lambda)$, then $B(\psi_-,\chi_+)\ne0$ and
+\[
+G_H(x,x',\lambda)=\frac{i\,\psi_-(x)\,\overline{\chi_+(x')}}{B(\psi_-,\chi_+)},\qquad x\le x' .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $Hu=\lambda u$. On an interval $I$ of length one, $\|u'\|_{L^2(I)}\le\varepsilon\|u'''\|_{L^2(I)}+C_\varepsilon\|u\|_{L^2(I)}$
+with constants that do not depend on $I$, and $u'''$ is a combination of $u$ and $u'$ with bounded coefficients. So
+$\|u\|_{W^{3,2}(I)}\le C\|u\|_{L^2(I)}$, and if $u$ is square integrable near $-\infty$, then $u$, $u'$ and $u''$ tend to
+zero there. Integrating \eqref{eq:lagrange} with $v=u$ gives $B(u,u)(x)=2\operatorname{Im}\lambda\int_{-\infty}^x|u|^2$
+for $u\in N_-(\lambda)$. In the same way $B(u,u)(x)=-2\operatorname{Im}\lambda\int_x^\infty|u|^2$ for $u\in
+N_+(\lambda)$, and at $\bar\lambda$ the signs are reversed.
+
+(ii) By (i) and the signature of $B$, both dimensions are at most one. Let $g=G_H(\cdot,x',\lambda)$, and let $w_L$,
+$w_R$ be its jets at $x'$ from the left and from the right. They are the jets of elements of $N_-(\lambda)$ and
+$N_+(\lambda)$, and $w_R-w_L=(0,0,-i)^T$, because $ig''$ jumps by one. If $w_L=0$, then $B(w_R,w_R)=0$ by the matrix
+of $B$, which contradicts (i). So $N_-(\lambda)\ne0$. For $G_H(\cdot,x',\bar\lambda)$ the same argument with $w_R=0$
+shows that $N_+(\bar\lambda)\ne0$.
+
+(iii) Let $g$ be as in (ii) and $v=\chi_+$. Then $(H-\lambda)g=\delta_{x'}$, $(H-\bar\lambda)v=0$, and the Lagrange
+identity gives $i\,B(g,v)'=\overline{v(x')}\,\delta_{x'}$. For $x>x'$ both $g$ and $v$ tend to zero at $+\infty$ with
+their first two derivatives, so $B(g,v)=0$ there, and $B(g,v)=i\,\overline{v(x')}$ for $x<x'$. For $x<x'$ we have
+$g=c\,\psi_-$ by (ii), with $c$ depending on $x'$, and $c\,B(\psi_-,\chi_+)=i\,\overline{\chi_+(x')}$. Since $\chi_+$
+does not vanish identically, $B(\psi_-,\chi_+)\ne0$.
+\end{proof}
+
 \begin{status}
 Lemma~\ref{lem:lagrange} is tested by \texttt{spectral/checks/check\_mult3.py} through its consequences in
-Proposition~\ref{prop:per}. To do. (a) On a half-line an operator of odd order
+Proposition~\ref{prop:per}, and Lemma~\ref{lem:weyl}(iii) by the same script for a periodic potential and by
+\texttt{spectral/checks/check\_boundary\_xi.py} at high energy. To do. (a) On a half-line an operator of odd order
 has unequal deficiency indices, so there is no self-adjoint half-line restriction, and the Weyl--Titchmarsh theory has
 to be set up on $\R$ directly. Check the literature on deficiency indices of third-order operators on a half-line
 before writing this. (b) Which flows of the hierarchy preserve the reality conditions $q_1\in\R$, $q_0\in i\R$?
-An argument, not yet checked by a script: $L_3^*=-L_3$ gives $(L_3^{1/3})^*=-L_3^{1/3}$, so $P_r=(L_3^{r/3})_+$
+Checked exactly for $r=1,2,4,5,7,8$ by \texttt{spectral/checks/check\_reality\_flows.py}, which computes
+$L_3^{1/3}$ as a pseudo-differential series: $P_r^*=(-1)^rP_r$, and the flow $q_{1,t_r}$, $q_{0,t_r}$ is (real,
+imaginary) for odd $r$ and (imaginary, real) for even $r$. For example $q_{1,t_2}=2q_0'$,
+$q_{0,t_2}=-\frac16q_1'''-\frac23q_1q_1'$. The argument for all $r$, not written out as a proof: $L_3^*=-L_3$ gives $(L_3^{1/3})^*=-L_3^{1/3}$, so $P_r=(L_3^{r/3})_+$
 satisfies $P_r^*=(-1)^rP_r$ and $[P_r,L_3]^*=(-1)^r[P_r,L_3]$. The flow $\partial_{t_r}L_3=[P_r,L_3]$ keeps $L_3$
 skew-adjoint if $r$ is odd; for even $r$, in particular for the Boussinesq flow $r=2$, it does so with imaginary
 time $t_r$. Combinations of flows must have the same parity, with real constants.
@@ -93,9 +139,12 @@ time $t_r$. Combinations of flows must have the same parity, with real constants
 \section{The free operator}
 For $H_0=i\partial^3$ the diagonal Green's function is
 \[
-G_0(z)=\frac1{2\pi}\int_\R\frac{dk}{k^3-z}=\frac i3\bigl(k_0^{-2}+k_1^{-2}\bigr),\qquad \operatorname{Im} z>0,
+G_0(\lambda)=\frac1{2\pi}\int_\R\frac{dk}{k^3-\lambda}=\frac i3\bigl(k_0^{-2}+k_1^{-2}\bigr)=\frac i3\,\zeta_+^{-2},\qquad \operatorname{Im}\lambda>0,
 \]
-where $k_0,k_1$ are the roots of $k^3=z$ in the upper half plane. It is a Herglotz function, $G_0(z)\sim cz^{-2/3}$,
+where $k_0,k_1$ are the roots of $k^3=\lambda$ in the upper half plane. Here and below, for
+$\operatorname{Im}\lambda\ge0$, $\lambda\ne0$, we write $z=-i\lambda$, so that $Hu=\lambda u$ is $L_3u=zu$, and
+$\zeta_+=\zeta_+(\lambda)$ for the cube root of $z$ with $|\arg\zeta_+|\le\pi/6$. The other two cube roots are $ik_0$
+and $ik_1$, and the sum of $\zeta^{-2}$ over the three is zero. $G_0$ is a Herglotz function,
 and
 \[
 \xi_0(\lambda)=\frac1\pi\arg G_0(\lambda+i0)=\begin{cases}5/6,&\lambda>0,\\1/6,&\lambda<0.\end{cases}
@@ -105,73 +154,254 @@ Checked numerically by \texttt{spectral/checks/check\_free\_xi.py} (residues aga
 \end{status}
 
 \section{The $\xi$-function}
-For $H$ self-adjoint, $z\mapsto G(x,x,z)$ is Herglotz, so
-\[
-\xi(\lambda,x)=\frac1\pi\lim_{\varepsilon\downarrow0}\arg G(x,x,\lambda+i\varepsilon)\in[0,1]
-\]
-exists for almost every $\lambda$, and $\log G-\log G_0$ has a Herglotz representation with density
-$\xi-\xi_0$.
+For $\operatorname{Im}\lambda>0$ the diagonal Green's function is $G_H(x,x,\lambda)=\langle\delta_x,(H-\lambda)^{-1}\delta_x\rangle$, and
+$\operatorname{Im}G_H(x,x,\lambda)=\operatorname{Im}\lambda\int_\R|G_H(x',x,\lambda)|^2dx'>0$. So $\lambda\mapsto G_H(x,x,\lambda)$ is a
+Herglotz function, and so is $G_0$. For a Herglotz function $G$ we write $\log G$ for the branch with
+$0<\operatorname{Im}\log G<\pi$, and $\log(G_H/G_0)$ for $\log G_H-\log G_0$.
 
-\begin{status}
-To do. State the exponential representation precisely (normalization at infinity from $G\sim G_0$), following
-Gesztesy--Simon \cite{GS}. Since $\xi-\xi_0$ decays only like $\lambda^{-2/3}$ (Proposition~\ref{prop:g1}(iv)),
-it is not integrable, and the representation needs a subtraction. The powers of $y^{-1/3}$ in the expansion of
-$\log(G_H/G_0)(iy)$ that are not powers of $y^{-1}$ come from the tails of $\xi-\xi_0$. An odd tail
-$a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}$ contributes
+\begin{lemma}[exponential representation]\label{lem:exp}
+Let $q_1$, $q_1'$ and $p$ be bounded. For every $x$ the limit
 \[
-\int_\R\frac{a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}}{\lambda-iy}\,d\lambda
-=2a\,y^{-2/3}\int_0^\infty\frac{t^{1/3}\,dt}{1+t^2}=\frac{2\pi}{\sqrt3}\,a\,y^{-2/3},
+\xi(\lambda,x)=\frac1\pi\lim_{\varepsilon\downarrow0}\arg G_H(x,x,\lambda+i\varepsilon)\in[0,1]
 \]
-and with $a=\frac{\sqrt3}{6\pi}q_1(x)$ from Proposition~\ref{prop:g1}(iv) this is the term $\frac13q_1y^{-2/3}$ in
-the proof of Theorem~\ref{thm:trace} below. (The integral is checked in \texttt{spectral/checks/check\_mult3.py}.)
-So a trace formula of higher order needs the expansion of $\xi$ on the real axis to the corresponding order. An
-earlier version of this plan said that only integer powers of $z^{-1}$ can come from the Herglotz integral; that
-is true only for an integrable density.
-\end{status}
-
-\begin{theorem}[first trace formula]\label{thm:trace}
-Let $q_1$ be real and $q_0$ purely imaginary, both in $C^\infty(\R)$ and bounded with all derivatives. Then for every
-$x\in\R$
+exists for almost every $\lambda\in\R$, and for $\operatorname{Im}\mu>0$
 \[
-\lim_{y\to\infty}\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda=\tfrac23\operatorname{Im}q_0(x).
+\log G_H(x,x,\mu)=c(x)+\int_\R\xi(\lambda,x)\Bigl(\frac1{\lambda-\mu}-\frac\lambda{1+\lambda^2}\Bigr)d\lambda,\qquad c(x)=\operatorname{Re}\log G_H(x,x,i).
 \]
-\end{theorem}
+The same holds for $G_0$ and $\xi_0$. Hence, for every $y>0$,
+\begin{equation}\label{eq:exact}
+y\operatorname{Im}\log\frac{G_H(x,x,iy)}{G_0(iy)}=\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda .
+\end{equation}
+\end{lemma}
 
-\begin{proof}[Sketch]
-Both $G_H$ and $G_0$ are Herglotz functions, so $\log G_H-\log G_0=C+\int(\xi-\xi_0)\bigl(\frac1{\lambda-\mu}-\frac\lambda{1+\lambda^2}\bigr)d\lambda$
-for $\operatorname{Im}\mu>0$. At $\mu=iy$ we have $z=-i\mu=y>0$, which lies in a sector where Theorem 6.3 of
-\cite{Dpaper} applies. With $a_2=1$, $a_3=0$, $a_4=\frac13q_1$, $a_5=\frac23q_0$, $a_6=0$ and the two decaying
-roots $\zeta=y^{1/3}e^{\pm2\pi i/3}$ it gives
-$\log(G_H/G_0)(iy)=\frac13q_1y^{-2/3}+\frac23q_0y^{-1}-\frac1{18}q_1^2y^{-4/3}+O(y^{-5/3})$. The imaginary part of
-the representation is $\int(\xi-\xi_0)\,y\,(\lambda^2+y^2)^{-1}d\lambda$; multiply by $y$.
+\begin{proof}
+$\log G_H(x,x,\cdot)$ is a Herglotz function with imaginary part between $0$ and $\pi$. The measure in the Herglotz
+representation of such a function is absolutely continuous, with density $\frac1\pi\operatorname{Im}\log G_H(x,x,\lambda+i0)$,
+and the representation has no linear term \cite{AD}. For \eqref{eq:exact}, subtract the two representations, take
+the imaginary part at $\mu=iy$, where $\operatorname{Im}(\lambda-iy)^{-1}=y/(\lambda^2+y^2)$, and multiply by $y$. The
+integral converges absolutely, since $|\xi-\xi_0|\le1$.
 \end{proof}
 
-The odd part of $\xi-\xi_0$ is not integrable (Proposition~\ref{prop:g1}(iv)), but the kernel $y^2/(\lambda^2+y^2)$ is
-even, so only the even part enters. If the boundary expansion of Proposition~\ref{prop:g1}(iv) holds for these
-potentials, with an even remainder $O(|\lambda|^{-5/3})$, the formula becomes
-$\lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23\operatorname{Im}q_0(x)$, the counterpart of the
-trace formula for $V(x)$ in \cite{GS}.
+The next theorem gives the boundary values of $G_H$ on the real axis at high energy, and extends the expansion of
+\cite[Theorem 6.3]{Dpaper}, which holds in closed sectors that avoid the real $\lambda$-axis, to the closed upper half
+plane. Let $a_k$ be the coefficients of \cite[Theorem 6.1]{Dpaper}: differential polynomials in $q_0,q_1$ with
+\[
+a_2=1,\quad a_3=0,\quad a_4=\tfrac13q_1,\quad a_5=\tfrac23q_0,\quad a_6=0,\quad a_7=\tfrac49q_0q_1+\tfrac29q_0'' .
+\]
+
+\begin{theorem}\label{thm:boundary}
+Let $q_1$ and $p$ be real, in $C^\infty(\R)$, and bounded with all derivatives. There is $R>0$ such that the following
+holds for all $\lambda$ with $\operatorname{Im}\lambda\ge0$ and $|\lambda|\ge R$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is $K^s(\lambda)\oplus K^u(\lambda)$, where $K^s(\lambda)$, of
+dimension two, consists of the $u$ for which $e^{-\mu x}(u,u',u'')$ is bounded on $[0,\infty)$, and $K^u(\lambda)$, of
+dimension one, of those for which it is bounded on $(-\infty,0]$. Let $\Pi^s(x,\lambda)$ be the projector onto
+$K^s(\lambda)$ along $K^u(\lambda)$, as a matrix acting on the jets $(u,u',u'')$ at $x$. It is continuous in $\lambda$.
+\item[(ii)] If $\operatorname{Im}\lambda>0$, then $K^u(\lambda)=N_-(\lambda)$, and $G_H(x,x,\lambda)=-i\,[\Pi^s(x,\lambda)]_{13}$.
+\item[(iii)] For every $x$ the function $G_H(x,x,\cdot)$ extends continuously to the real $\lambda$ with
+$|\lambda|\ge R$, and $G_H(x,x,\lambda+i0)=-i\,[\Pi^s(x,\lambda)]_{13}$.
+\item[(iv)] For every $N\ge2$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+G_H(x,x,\lambda)=\frac i3\sum_{k=2}^{N}a_k(x)\,\zeta_+^{-k}+O\bigl(|\lambda|^{-(N+1)/3}\bigr),
+\]
+uniformly in $x\in\R$ and in $\arg\lambda\in[0,\pi]$. For real $\lambda$ the left side is the boundary value of (iii).
+\item[(v)] $a_k$ is real for even $k$ and purely imaginary for odd $k$. So, with the cube root $\kappa=-i\zeta_+$ of
+$\lambda$, which has $-\frac{2\pi}3\le\arg\kappa\le-\frac\pi3$, the expansion (iv) is $G_H\sim\frac i3\sum_{k\ge2}\alpha_k\kappa^{-k}$
+with real $\alpha_k=i^{-k}a_k$, $\alpha_2=-1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $z=-i\lambda$ and $\zeta=\zeta_+$. Then $\operatorname{Re}z\ge0$, so $\operatorname{Re}\zeta\ge\frac{\sqrt3}2|\zeta|$, and
+the other two cube roots $\omega\zeta$, $\omega^2\zeta$ of $z$, $\omega=e^{2\pi i/3}$, have real part at most zero. On
+the real $\lambda$-axis one of them is purely imaginary, which is why \cite[Theorem 6.3]{Dpaper} does not apply there.
+
+\emph{The splitting.} We use the notation of the proofs of Theorems 6.1 and 6.3 of \cite{Dpaper}:
+$\Omega=\operatorname{diag}(1,\omega,\omega^2)$, $D=\operatorname{diag}(1,\zeta,\zeta^2)$, $V=(\omega^{(i-1)(j-1)})$, and
+the partial sums $T_N$, $\Lambda_N$ of the formal series that diagonalize the equation. For the jets
+$w=(u,u',u'')^T$ and $w=DVT_Nv$, the equation $Hu=\lambda u$ becomes
+\[
+v'=(\zeta\Omega+\Lambda_N+R_N)v,\qquad\Lambda_N=O(\zeta^{-1})\ \text{diagonal},\quad R_N=O(\zeta^{-N}),
+\]
+uniformly in $x$. Put $v=e^{\mu x}\tilde v$. Since $\operatorname{Re}\zeta-\mu\ge\frac{\sqrt3}4|\zeta|$ and
+$\operatorname{Re}\omega^j\zeta-\mu\le-\frac{\sqrt3}4|\zeta|$ for $j=1,2$, the diagonal system
+$\tilde v'=(\zeta\Omega-\mu+\Lambda_N)\tilde v$ has, for large $|\zeta|$, an exponential dichotomy on $\R$ with constant
+one, rate $\frac{\sqrt3}8|\zeta|$ and projector $E_A=E_{22}+E_{33}$. By the roughness theorem \cite[Ch.~4]{Co} the
+system with $R_N$ has an exponential dichotomy with a rate $a>0$ and a projector $E_A+O(\zeta^{-N-1})$, uniformly in $x$.
+For an exponential dichotomy on $\R$ the range of the projector consists of the solutions that are bounded on
+$[0,\infty)$, and its kernel of those that are bounded on $(-\infty,0]$. This is (i), with
+\begin{equation}\label{eq:Pis}
+\Pi^s=DVT_N\bigl(E_A+O(\zeta^{-N-1})\bigr)T_N^{-1}V^{-1}D^{-1},
+\end{equation}
+and, with a constant $C$ that depends on $\lambda$,
+\begin{equation}\label{eq:rates}
+|w(x)|\le Ce^{(\mu-a)(x-x')}|w(x')|\ \ (x\ge x',\ u\in K^s),\qquad|w(x)|\le Ce^{-(\mu+a)(x'-x)}|w(x')|\ \ (x\le x',\ u\in K^u).
+\end{equation}
+A small change of $\lambda$, or of the shift $\mu$, is a small bounded perturbation of the shifted system. So, by the
+roughness theorem again, the two spaces do not depend on the choice of the shift near $\mu$, and $\Pi^s$ is
+continuous in $\lambda$.
+
+At $\bar\lambda$ the cube roots of $-i\bar\lambda=-\bar z$ are $-\bar\zeta$, with real part at most
+$-\frac{\sqrt3}2|\zeta|$, and two with real part at least zero. The same argument with the shift $-\mu$ gives a
+one-dimensional space $K^{ss}(\bar\lambda)$ of solutions $v$ of $Hv=\bar\lambda v$ whose jets satisfy
+$|w(x)|\le Ce^{-(\mu+a)(x-x')}|w(x')|$ for $x\ge x'$.
+
+\emph{The Green's function.} Let $\operatorname{Im}\lambda>0$. By \eqref{eq:rates} the elements of $K^u(\lambda)$ decay
+exponentially at $-\infty$, so $K^u(\lambda)\subset N_-(\lambda)$, and both have dimension one
+(Lemma~\ref{lem:weyl}). In the same way $K^{ss}(\bar\lambda)=N_+(\bar\lambda)$. Let $\psi$ and $\chi$ span these two
+spaces. By Lemma~\ref{lem:weyl}, $B(\psi,\chi)\ne0$ and $G_H(x,x,\lambda)=i\,\psi(x)\overline{\chi(x)}/B(\psi,\chi)$.
+If $u\in K^s(\lambda)$, the jets of $u$ and of $\chi$ satisfy $|w_u(x)|\,|w_\chi(x)|\le C'e^{-2ax}$ for $x\ge0$, so the
+constant $B(u,\chi)$ is zero. Hence the map $u\mapsto\psi\,B(u,\chi)/B(\psi,\chi)$ on the solutions of $Hu=\lambda u$
+is zero on $K^s(\lambda)$ and the identity on $K^u(\lambda)$: it is $1-\Pi^s$. By the matrix of $B$ in
+Lemma~\ref{lem:lagrange}, $B(u,\chi)=\overline{\chi(x)}$ if the jet of $u$ at $x$ is $(0,0,1)^T$. So
+$[1-\Pi^s(x,\lambda)]_{13}=\psi(x)\overline{\chi(x)}/B(\psi,\chi)$, which is (ii). Now (iii) follows from the
+continuity of $\Pi^s$ on the closed set.
+
+\emph{The expansion.} The $(1,3)$ entry of a matrix $DXD^{-1}$ is $\zeta^{-2}X_{13}$. So by \eqref{eq:Pis},
+$[\Pi^s]_{13}$ agrees, up to $O(\zeta^{-N-3})$, with the sum of the $(1,3)$ entries of the formal projectors
+$\Pi_2$ and $\Pi_3$ of \cite[proof of Theorem 6.1]{Dpaper}, truncated. These entries are the series
+$\frac13\sum_ka_k(\omega^j\zeta)^{-k}$, $j=1,2$. Since $1+\omega^{-k}+\omega^{-2k}=0$ unless $3$ divides $k$, and
+$a_{3j}=0$, their sum is $-\frac13\sum_ka_k\zeta^{-k}$. The error terms are uniform in $x$ and in $\arg\lambda$ because
+those of the roughness theorem are.
+
+\emph{Reality.} Since $H$ is self-adjoint, $G_H(x,x,\bar\lambda)=\overline{G_H(x,x,\lambda)}$. At $\lambda=iy$, $y>0$,
+(iv) gives $\overline{G_H(x,x,iy)}\sim-\frac i3\sum_k\overline{a_k}\,y^{-k/3}$. At $\bar\lambda=-iy$ we have $z=-y$, the
+only cube root of $z$ with negative real part is $-y^{1/3}$, and \cite[Theorem 6.3]{Dpaper} gives
+$G_H(x,x,-iy)=-i\,G_{L_3}(-y,x,x)\sim-\frac i3\sum_ka_k(-y^{1/3})^{-k}$. So $\overline{a_k}=(-1)^ka_k$. Finally
+$\zeta_+^{-k}=(i\kappa)^{-k}$.
+\end{proof}
+
+Parts (i) to (iii) use only that $q_1$, $q_1'$ and $p$ are bounded: take $T_N=1$ in the proof. The free operator
+has $\Pi^s=DVE_AV^{-1}D^{-1}$ and $G_0=\frac i3\zeta_+^{-2}$, the first term of (iv).
+
+\begin{corollary}[$\xi$ on the real axis]\label{cor:xi}
+Under the assumptions of Theorem~\ref{thm:boundary}, after enlarging $R$:
+\begin{enumerate}
+\item[(i)] On $|\lambda|>R$ the measure in the Herglotz representation of $G_H(x,x,\cdot)$ is absolutely continuous,
+with the continuous and positive density $\frac1\pi\operatorname{Im}G_H(x,x,\lambda+i0)=\frac1{6\pi}|\lambda|^{-2/3}(1+O(|\lambda|^{-2/3}))$.
+\item[(ii)] $\xi(\lambda,x)=\frac1\pi\arg G_H(x,x,\lambda+i0)$ is defined for every real $\lambda$ with $|\lambda|\ge R$,
+is continuous in $\lambda$, and with $s=\operatorname{sgn}\lambda$, as $|\lambda|\to\infty$,
+\begin{equation}\label{eq:xiexp}
+\xi=\xi_0+s\,\frac{\sqrt3}{6\pi}\,q_1\,|\lambda|^{-2/3}-s\,\frac{\sqrt3}{36\pi}\,q_1^2\,|\lambda|^{-4/3}
+-\frac{\sqrt3}{9\pi}\,(p''+q_1p)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3}),
+\end{equation}
+uniformly in $x$.
+\item[(iii)] $\xi(\lambda,x)+\xi(-\lambda,x)-1=-\frac{2\sqrt3}{9\pi}\,(p''+q_1p)(x)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3})$.
+\item[(iv)] In general $\log(G_H/G_0)\sim\sum_{j\ge2}d_j(x)\,\kappa^{-j}$ with real differential polynomials $d_j$ in
+$q_1$ and $p$, and
+\[
+\xi-\xi_0\sim\frac{\sqrt3}{2\pi}\sum_{j\ge2}\epsilon_j\,d_j\,|\lambda|^{-j/3},
+\]
+where $\epsilon_j=0$ if $3$ divides $j$; for $\lambda\to+\infty$, $\epsilon_j=1$ if $j\equiv1$ and $-1$ if
+$j\equiv2\pmod3$; for $\lambda\to-\infty$, $\epsilon_j=1$ if $j\equiv1,2$ and $-1$ if $j\equiv4,5\pmod6$. The first
+coefficients are $d_2=-\frac13q_1$, $d_3=-\frac23p$, $d_4=-\frac1{18}q_1^2$ and $d_5=\frac29(p''+q_1p)$. The odd part of
+$\xi-\xi_0$ contains only the even $j$, and the even part only the odd $j$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) A Herglotz function that extends continuously to an interval of the real axis has an absolutely continuous
+measure there, with density $\frac1\pi$ times the imaginary part of the extension. The asymptotic form is the term
+$k=2$ of Theorem~\ref{thm:boundary}(iv): $\operatorname{Im}(i\zeta_+^{-2})=\frac12|\lambda|^{-2/3}$ for real
+$\lambda$. (ii) By Theorem~\ref{thm:boundary}(iv) with $N=7$,
+$G_H/G_0=1+a_4\zeta_+^{-2}+a_5\zeta_+^{-3}+a_7\zeta_+^{-5}+O(\zeta_+^{-6})$, so
+\begin{equation}\label{eq:logexp}
+\log\frac{G_H}{G_0}=a_4\zeta_+^{-2}+a_5\zeta_+^{-3}-\tfrac12a_4^2\zeta_+^{-4}+c_5\zeta_+^{-5}+O(\zeta_+^{-6}),\qquad
+c_5=a_7-a_4a_5=\tfrac{2i}9(p''+q_1p),
+\end{equation}
+uniformly for $\operatorname{Im}\lambda\ge0$, and $\pi(\xi-\xi_0)$ is the imaginary part on the real axis. There
+$\zeta_+=|\lambda|^{1/3}e^{-is\pi/6}$, so $\zeta_+^{-2}$ and $\zeta_+^{-4}$ have the imaginary parts
+$s\frac{\sqrt3}2|\lambda|^{-2/3}$ and $s\frac{\sqrt3}2|\lambda|^{-4/3}$, the term $a_5\zeta_+^{-3}=-\frac23p/\lambda$ is real,
+and $\operatorname{Im}(i\zeta_+^{-5})=-\frac{\sqrt3}2|\lambda|^{-5/3}$ for both signs. The term with $\zeta_+^{-6}=-\lambda^{-2}$
+has a real coefficient by Theorem~\ref{thm:boundary}(v), so the remainder is $O(|\lambda|^{-7/3})$. (iii) Add
+\eqref{eq:xiexp} at $\lambda$ and $-\lambda$; $\xi_0(\lambda)+\xi_0(-\lambda)=1$. (iv) By
+Theorem~\ref{thm:boundary}(v), $G_H/G_0$ is a series in $\kappa^{-1}$ with real coefficients, and so is its
+logarithm. On the real axis $\kappa=|\lambda|^{1/3}e^{-2\pi i/3}$ for $\lambda>0$ and $|\lambda|^{1/3}e^{-\pi i/3}$ for
+$\lambda<0$, so $\operatorname{Im}\kappa^{-j}$ is $|\lambda|^{-j/3}$ times $\sin\frac{2\pi j}3$ or $\sin\frac{\pi j}3$.
+The sum of these two sines vanishes for even $j$, and their difference for odd $j$. The $d_j$ are the coefficients of
+\eqref{eq:logexp} times $i^{-j}$.
+\end{proof}
+
+\begin{theorem}[first trace formula]\label{thm:trace}
+Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}, and $q_0=ip$. For every $x\in\R$:
+\begin{enumerate}
+\item[(i)] As $y\to\infty$,
+\[
+\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda
+=\tfrac23\,p(x)+\tfrac29\,(p''+q_1p)(x)\,y^{-2/3}+O(y^{-4/3}).
+\]
+\item[(ii)] As $R\to\infty$,
+\[
+\int_{-R}^{R}\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda
+=\tfrac23\,p(x)+\frac{\sqrt3}{3\pi}\,(p''+q_1p)(x)\,R^{-2/3}+O(R^{-4/3}).
+\]
+In particular $\lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23\operatorname{Im}q_0(x)$.
+\end{enumerate}
+Both remainders are uniform in $x$.
+\end{theorem}
+
+\begin{proof}
+(i) By \eqref{eq:exact} the integral is $y\operatorname{Im}\log(G_H/G_0)(x,x,iy)$. At $\lambda=iy$ we have $z=y$ and
+$\zeta_+=y^{1/3}>0$, and for large $y$ the difference of the two logarithms is the principal logarithm of the
+quotient. In \eqref{eq:logexp} the coefficients $a_4$ and $a_4^2$ are real, and $a_5=\frac{2i}3p$ and $c_5$ are
+purely imaginary. So $\operatorname{Im}\log(G_H/G_0)(iy)=\frac23p\,y^{-1}+\frac29(p''+q_1p)\,y^{-5/3}+O(y^{-7/3})$; the coefficient of $y^{-2}$ is real by Theorem~\ref{thm:boundary}(v).
+
+(ii) Let $e(\lambda)=(\xi-\xi_0)(\lambda)+(\xi-\xi_0)(-\lambda)$ for $\lambda>0$. Then $|e|\le2$, and by
+Corollary~\ref{cor:xi}(iii) $e(\lambda)=-\frac{2\sqrt3}{9\pi}(p''+q_1p)\lambda^{-5/3}+O(\lambda^{-7/3})$, so $e$ is
+integrable on $(0,\infty)$. The kernel in (i) is even, so the integral in (i) is
+$\int_0^\infty e(\lambda)\,y^2(\lambda^2+y^2)^{-1}d\lambda$, which tends to $\int_0^\infty e\,d\lambda$ by dominated
+convergence. Hence $\int_0^\infty e\,d\lambda=\frac23p(x)$, and
+$\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23p(x)-\int_R^\infty e\,d\lambda$.
+\end{proof}
+
+The formula in (ii) is the counterpart of the trace formula for $V(x)$ of Gesztesy and Simon \cite{GS}. It is a
+principal value: the odd part of $\xi-\xi_0$ decays like $|\lambda|^{-2/3}$ and is not integrable. The powers of
+$y^{-1/3}$ in $\log(G_H/G_0)(iy)$ that are not powers of $y^{-1}$ come from these tails. An odd tail
+$a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}$ of $\xi-\xi_0$ contributes
+\[
+\int_\R\frac{a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}}{\lambda-iy}\,d\lambda
+=2a\,y^{-2/3}\int_0^\infty\frac{t^{1/3}\,dt}{1+t^2}=\frac{2\pi}{\sqrt3}\,a\,y^{-2/3}
+\]
+to $\log(G_H/G_0)(iy)$, and with $a=\frac{\sqrt3}{6\pi}q_1$ from \eqref{eq:xiexp} this is the term $a_4y^{-2/3}$ of
+\eqref{eq:logexp}. In the same way the even tail $b|\lambda|^{-5/3}$, $b=-\frac{\sqrt3}{9\pi}(p''+q_1p)$, contributes
+$-\frac{2\pi}{\sqrt3}\,b\,y^{-2/3}$ to the left side of (i), which is the second term there.
 
 \begin{status}
-Sketch to be written out (the exponential Herglotz representation, and the uniformity in Theorem 6.3 of
-\cite{Dpaper}). Tested by \texttt{spectral/checks/check\_trace\_xi.py} for $q_1=4\cos2\pi x+2\sin4\pi x$,
-$q_0=i(3\sin2\pi x+1+\frac32\cos4\pi x)$ at $x=0.3$: the spectral side, from $6001$ values of $\xi$ on
-$|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$, and an
-extrapolation of the latter from $y\le6000$ gives $1.741$--$1.748$ against $\frac23\operatorname{Im}q_0=1.760$.
-Convergence is slow for this potential, whose derivatives are large. Novelty not checked. Gesztesy and Holden
+Lemma~\ref{lem:exp}, Theorem~\ref{thm:boundary}, Corollary~\ref{cor:xi} and Theorem~\ref{thm:trace} are proved above.
+An earlier version had Theorem~\ref{thm:trace}(i) with a sketch and (ii) as a conjecture. Tested by
+\texttt{spectral/checks/check\_boundary\_xi.py} for $q_1=4\cos2\pi x+2\sin4\pi x$,
+$p=3\sin2\pi x+1+\frac32\cos4\pi x$ (period one, no curve) and for the quasi-periodic
+$q_1=2\cos2\pi x+\frac32\sin(2\sqrt2\pi x)+1$, $p=\sin2\pi x+\frac7{10}\cos(2\sqrt2\pi x)-\frac25$, at $x=0.3$. The
+formula of Theorem~\ref{thm:boundary}(ii), computed from the two solutions $\psi$, $\chi$, agrees with the resolvent
+from the monodromy matrix to $2\cdot10^{-9}$ at 8 values of $\lambda$, four of them real. For real $\lambda$ with
+$10^3\le|\lambda|\le10^7$ the remainder of \eqref{eq:logexp} after three terms, times $\zeta_+^5$, extrapolates to
+$c_5$ within $0.3\%$ for both potentials and both signs; the coefficient of $|\lambda|^{-4/3}$ in \eqref{eq:xiexp} is
+found within $0.2\%$; and $(\xi(\lambda)+\xi(-\lambda)-1)|\lambda|^{5/3}$ at $|\lambda|=10^7$ agrees with
+Corollary~\ref{cor:xi}(iii) to four digits. Theorem~\ref{thm:trace}(ii): for the periodic potential the integral over
+$|\lambda|<10^7$ plus the tail from \eqref{eq:xiexp} is $1.759784$, against $\frac23p(0.3)=1.759763$.
+Theorem~\ref{thm:trace}(i) is tested by the same script for $10^3\le y\le10^6$, and by
+\texttt{spectral/checks/check\_trace\_xi.py}, where the spectral side, from $6001$ values of $\xi$ on
+$|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$. The coefficient
+$a_7$ is printed by \texttt{checks/check\_nonlinear.py} of the companion paper.
+
+Novelty not checked. Corollary~\ref{cor:xi}(i), applied to $\langle f,(H-\lambda)^{-1}f\rangle$ in place of the
+diagonal, should give that the spectrum of $H$ is purely absolutely continuous outside a compact interval, for all
+bounded $q_1$, $q_1'$, $p$: write this out, and compare with Gr\'ebert, Guillot and Klopp \cite{GGK}, who obtain
+absolutely continuous spectrum for quasi-periodic coefficients by a KAM method (their paper was not read, only its
+zbMATH summary). Gesztesy and Holden
 \cite{GH94} derive trace formulas for Lax operators by contour integration. The paper could not be read
 (paywall), but its abstract lists the operators: those of KdV, the nonlinear Schr\"odinger and sine-Gordon equations
 and the infinite Toda lattice, with methods that apply to the AKNS--ZS class; third-order operators are not
 mentioned; its zbMATH summary agrees. The survey of Teschl and Unterkofler \cite{TU} describes only the
 Schr\"odinger case. Badanin and Korotyaev \cite{BK1,BK3} treat the spectrum, its multiplicity and the Lyapunov
-function of this operator with periodic coefficients, and Gr\'ebert, Guillot and Klopp \cite{GGK} the
-absolutely continuous spectrum for quasi-periodic coefficients; neither uses the diagonal Green's function. Also
+function of this operator with periodic coefficients; they do not use the diagonal Green's function. Also
 to read: Gesztesy, Race, Unterkofler and Weikard on Gelfand--Dickey systems \cite{GRUW}, Gesztesy, Race and Weikard
 on Boussinesq-type systems,
 the algebraic trace formulas of \cite[Lemma 6.5]{DGU1}, which express the symmetric functions of the Dirichlet
 points as differential polynomials in $q_0,q_1$ (for $m=2$: $\mu_1=\frac16q_1'+q_0$ up to constants, which for the
-genus-one potential above is $-\frac12W'(x)$, so $\lambda=i\mu_1$ is off the real axis, as found above), and McKean \cite{McK} and Badanin and Korotyaev
-\cite{BK2}, whose trace formulas are for Dirichlet-type eigenvalues, before claiming anything.
+genus-one potential of Proposition~\ref{prop:g1} is $-\frac12W'(x)$, so $\lambda=i\mu_1$ is off the real axis), and McKean \cite{McK} and Badanin and Korotyaev
+\cite{BK2}, whose trace formulas are for Dirichlet-type eigenvalues, before claiming anything. To do: trace
+formulas of higher order, which need more terms of \eqref{eq:xiexp} and a subtraction of the non-integrable tails.
 \end{status}
 
 \section{Finite-gap operators}
@@ -251,7 +481,9 @@ points, and $(\xi-\frac56)\lambda^{2/3}/q_1(x)$ at $\lambda=1000$ is within $0.5
 values of $x$, approaching it as $\lambda$ grows. The sign of the projector formula was fixed on the free operator.
 (v) is tested at 8 values of $\lambda$ by the same script. The proof of (iv) uses Theorem 6.3 of \cite{Dpaper} on
 the positive imaginary axis, and the proof of (v) the classical spectrum of the Lam\'e operator, for which a
-reference has to be added. To do: prove (iv) for general $q_1,q_0$; higher genus.
+reference has to be added. Part (iv) is now a case of Corollary~\ref{cor:xi}, which holds for all smooth bounded
+$q_1,q_0$ and gives the remainder $O(\lambda^{-4/3})$ with its coefficient; part (ii) is the case $m=2$ of
+Proposition~\ref{prop:Q}, which holds in any genus.
 \end{status}
 
 \subsection*{Periodic coefficients}
@@ -316,9 +548,107 @@ $q_1=12+2\cos2\pi x+\sin4\pi x$, $p=\frac32\sin2\pi x+\frac12\cos4\pi x+\frac3{1
 three multipliers of modulus one and three values of $x$, with $|\xi-\frac12|<10^{-8}$ and the formula for $G_H$
 to $3\cdot10^{-8}$; at the 5 values of $\lambda$ tried with one multiplier of modulus one, $\xi$ differs from
 $\frac12$ by more than $0.4$. Novelty not checked beyond the papers listed after Theorem~\ref{thm:trace}: Badanin
-and Korotyaev \cite{BK1,BK3} do not use the Green's function. To do: the same for the spectrum of multiplicity
-one, where $G_H(x,x,\lambda+i0)$ is given by (ii) with the two Floquet solutions that are not bounded; almost
-periodic and general bounded coefficients, with Weyl solutions in place of Floquet solutions.
+and Korotyaev \cite{BK1,BK3} do not use the Green's function. Part (ii) is now a case of Lemma~\ref{lem:weyl}, which
+holds for all bounded coefficients, with Weyl solutions in place of Floquet solutions; at high energy the boundary
+values are given by Theorem~\ref{thm:boundary}. To do: the spectrum of multiplicity one at low energy, where
+$G_H(x,x,\lambda+i0)$ is given by (ii) with the two Floquet solutions that are not bounded; a counterpart of (iii) for
+almost periodic coefficients without a commuting operator.
+\end{status}
+
+\subsection*{A commuting operator: any genus}
+Let $q_1$ and $p$ be real, smooth and bounded with all derivatives, and let $Q$ be a differential operator whose
+coefficients are smooth and bounded with all derivatives, which is formally symmetric and commutes with $H$. In the
+hierarchy, $Q=i^mP_m$ with $P_m=\sum_rc_r(L_3^{r/3})_+$ is formally symmetric if $c_r$ is real for $r\equiv m$ and
+purely imaginary for $r\not\equiv m\pmod2$ (see the status of Section 2). On the three-dimensional space
+$\ker(H-\lambda)$ the operator $Q$ acts, in terms of the jets $(u,u',u'')$ at $x$, by a matrix $\mathcal J(x,\lambda)$,
+whose eigenvalues $\eta$ do not depend on $x$. For $Q=i^mP_m$ they are $\eta=i^my$, where $(z,y)$, $z=-i\lambda$, are
+the points of the curve of the companion paper.
+
+\begin{lemma}\label{lem:Q}
+\begin{enumerate}
+\item[(i)] $B(Qu,v)=B(u,Qv)$ if $Hu=\lambda u$ and $Hv=\bar\lambda v$. In terms of the matrix $\mathbf B(x)$ of $B$:
+$\mathcal J(x,\bar\lambda)^*\,\mathbf B(x)=\mathbf B(x)\,\mathcal J(x,\lambda)$.
+\item[(ii)] If moreover $Qu=\eta u$ and $Qv=\eta'v$, then $(\eta-\overline{\eta'})\,B(u,v)=0$.
+\item[(iii)] The eigenvalues of $Q$ on $\ker(H-\bar\lambda)$ are the complex conjugates of those on $\ker(H-\lambda)$. For
+real $\lambda$ the characteristic polynomial of $\mathcal J(x,\lambda)$ is real.
+\item[(iv)] For $\operatorname{Im}\lambda>0$ the Weyl solutions $\psi_-\in N_-(\lambda)$ and $\chi_+\in N_+(\bar\lambda)$ of
+Lemma~\ref{lem:weyl} are eigenfunctions of $Q$, with complex conjugate eigenvalues.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\theta$ be smooth, $\theta=0$ for $x\le a$ and $\theta=1$ for $x\ge b$. The identity
+$(Hf)\bar g-f\,\overline{Hg}=iB(f,g)'$ with $f=\theta u$ and $g=v$ gives, since $B(u,v)$ is constant,
+\[
+i\,B(u,v)=\int_\R\bigl((H-\lambda)(\theta u)\bigr)\,\bar v\,dx ,
+\]
+and $(H-\lambda)(\theta u)$ has compact support. Apply this to $u$ and $Qv$, and integrate by parts:
+$iB(u,Qv)=\int Q\bigl((H-\lambda)(\theta u)\bigr)\bar v\,dx=\int\bigl((H-\lambda)Q(\theta u)\bigr)\bar v\,dx$. Apply it to
+$Qu$ and $v$: $iB(Qu,v)=\int\bigl((H-\lambda)(\theta Qu)\bigr)\bar v\,dx$. The difference is
+$\int\bigl((H-\lambda)h\bigr)\bar v\,dx$ with $h=Q(\theta u)-\theta Qu$, which has compact support, and this integral is
+$\int h\,\overline{(H-\bar\lambda)v}\,dx=0$. (ii) follows from (i). (iii) $B$ is a nondegenerate pairing of
+$\ker(H-\lambda)$ with $\ker(H-\bar\lambda)$, and by (i) the two restrictions of $Q$ are adjoint to each other for it.
+(iv) If $u$ is a solution that is square integrable near $-\infty$, so are its derivatives, by the estimate in the proof
+of Lemma~\ref{lem:weyl} applied to the differentiated equation; so $Q$ maps $N_-(\lambda)$ to itself, and likewise
+$N_+(\bar\lambda)$. Both have dimension one, and $B(\psi_-,\chi_+)\ne0$. Now use (ii).
+\end{proof}
+
+Let $\mathfrak S_3^Q$ be the set of real $\lambda$ at which the three eigenvalues $\eta$ are real and distinct. It is
+bounded by real roots of the discriminant of the curve, so it is a finite union of open intervals.
+
+\begin{proposition}\label{prop:Q}
+Let $\lambda\in\mathfrak S_3^Q$, and let $\psi_1,\psi_2,\psi_3$ be the eigenfunctions of $Q$ in $\ker(H-\lambda)$.
+\begin{enumerate}
+\item[(i)] They are orthogonal for $B$, and exactly one of them, $\psi$, has $B(\psi,\psi)>0$.
+\item[(ii)] $\psi$ has no zeros, and for every $x$
+\[
+G_H(x,x,\lambda+i0)=\frac{i\,|\psi(x)|^2}{B(\psi,\psi)},\qquad\xi(\lambda,x)=\tfrac12 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Orthogonality is Lemma~\ref{lem:Q}(ii). Since $B$ is nondegenerate, no $B(\psi_j,\psi_j)$ vanishes, and by the
+signature of $B$ exactly one is positive. (ii) Near $\lambda$ the three eigenvalues are distinct analytic functions
+$\eta_j(\lambda')$, real on the real axis, so $\overline{\eta_j(\lambda')}=\eta_j(\bar\lambda')$. For
+$\operatorname{Im}\lambda'>0$ the jet at $x$ of $G_H(\cdot,x,\lambda')$ from the left is analytic in $\lambda'$ and spans
+$N_-(\lambda')$ (proof of Lemma~\ref{lem:weyl}(ii)). By Lemma~\ref{lem:Q}(iv) it is an eigenvector of
+$\mathcal J(x,\lambda')$; by continuity its eigenvalue is $\eta_j(\lambda')$ with the same $j$ in a half disc around
+$\lambda$, and $\chi_+$ has the eigenvalue $\eta_j(\bar\lambda')$. The eigenvalues are simple, so as $\lambda'\to\lambda$
+both Weyl solutions tend to multiples of $\psi_j$, and Lemma~\ref{lem:weyl}(iii) gives
+$G_H(x,x,\lambda+i0)=i|\psi_j(x)|^2/B(\psi_j,\psi_j)$. The rest is as in the proof of
+Proposition~\ref{prop:per}(iii): the imaginary part is nonnegative, so $B(\psi_j,\psi_j)>0$, and a zero of $\psi_j(x)$
+would contradict the Herglotz property of $-1/G_H$.
+\end{proof}
+
+With \eqref{eq:GH}: on $\mathfrak S_3^Q$ the sheet $y_+$ is the one whose eigenfunction is positive for $B$, and
+$(F_my_++\alpha_m)/\mathcal F_y(z,y_+)$ is positive. Proposition~\ref{prop:g1}(ii) is the case $m=2$, $Q=-P_2$. For
+periodic coefficients Proposition~\ref{prop:Q} agrees with Proposition~\ref{prop:per}(iii), but it needs no period: it
+applies to quasi-periodic algebro-geometric coefficients. By Corollary~\ref{cor:xi}, $\mathfrak S_3^Q$ is bounded.
+
+\begin{status}
+Proved above. Tested by \texttt{spectral/checks/check\_commuting.py} on two examples with
+$W(x)=\wp(x+\omega_3)$. The first has genus four and was found for this purpose by solving $[P_5,L_3]=0$ for
+$q_1=-s\wp$: $q_1=-24W$, $q_0=0$,
+\[
+P_5=\partial^5-40W\partial^3-60W'\partial^2+(40W^2+38g_2)\partial+160WW',\qquad Q=iP_5,
+\]
+with the curve $\eta^3-(44g_2\lambda^2+3136g_2g_3)\eta+\lambda^5+208g_3\lambda^3+(3136g_2^3+12544g_3^2)\lambda=0$. The
+second has genus one and a nonconstant $q_0$: $q_1=-3W+\frac34\gamma^2$, $p=-\frac\gamma2q_1+p_0$,
+$Q=\partial^2+\frac23q_1+i\gamma\partial$. For both, $[Q,H]=0$, $Q=Q^*$, Lemma~\ref{lem:Q}(i) in matrix form, and the
+independence of the curve of $x$ are verified exactly. Numerically, for $e_j=1.2,-0.2,-1$ (and $\gamma=0.8$,
+$p_0=0.3$): Lemma~\ref{lem:Q}(iv) at three complex $\lambda$; for the first example $\mathfrak
+S_3^Q=(-24.67,-20.61)\cup(-1.92,1.92)\cup(20.61,24.67)$, and at 16 points of it $|\xi-\frac12|<3\cdot10^{-8}$,
+exactly one eigenvector of $\mathcal J$ is positive for $B$, and the formula of Proposition~\ref{prop:Q}(ii),
+computed from $\mathcal J$ alone, agrees with the resolvent from the monodromy matrix to $10^{-7}$; at 40 points
+outside, one Floquet multiplier has modulus one. For the second example $\mathfrak S_3^Q=(-0.47,1.91)$; at 23 points
+of it $|\xi-\frac12|<10^{-6}$ and the formula holds to $3\cdot10^{-6}$, and at 21 points outside one multiplier has
+modulus one. Both examples are periodic, so they also test
+Proposition~\ref{prop:per}; a quasi-periodic example of genus at least two was not computed. Not proved: that
+$(L_3^{r/3})_+^*=(-1)^r(L_3^{r/3})_+$ for all $r$ (the argument is in the status of Section 2; for $r\le8$ see
+\texttt{spectral/checks/check\_reality\_flows.py}). Whether $q_1=-24\wp$ is in the literature on elliptic
+finite-gap potentials for third-order operators was not checked. Novelty of Lemma~\ref{lem:Q} and
+Proposition~\ref{prop:Q} was not checked.
 \end{status}
 
 \section{Uniqueness theorems}
@@ -341,6 +671,8 @@ Badanin--Korotyaev on third-order operators \cite{BK1,BK2}; Deift--Tomei--Trubow
 Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-order operators.
 
 \begin{thebibliography}{99}
+\bibitem{AD} N. Aronszajn and W. F. Donoghue, \emph{On exponential representations of analytic functions in the upper half-plane with positive imaginary part}, J. Anal. Math. \textbf{5} (1956/57), 321--388.
+\bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, preprint, 2011. arXiv:1112.4973.
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).

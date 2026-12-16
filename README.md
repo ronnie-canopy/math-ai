@@ -65,7 +65,7 @@ What was already known is credited in the paper's introduction ("What was known"
 | File | What it is |
 |---|---|
 | `boussinesq_curves_green_sigma.tex` | The paper (amsart). Needs the two `.png` files beside it. The source of truth. |
-| `boussinesq_curves_green_sigma.pdf` | Reading copy, 21 pages, compiled with LaTeX by `tools/build_pdf.sh`. It predates the rewrite of Proposition 10.2 on 2026-12-15 (made on Windows, without LaTeX): rebuild it on the Mac. |
+| `boussinesq_curves_green_sigma.pdf` | Reading copy, current with the `.tex`. Built on Windows through HTML by `tools\build_pdf.ps1` on 2026-12-15, so it is not typeset by LaTeX: rebuild it on the Mac with `sh tools/build_pdf.sh` for the LaTeX version and the check for overfull boxes. |
 | `genus3.py` | The real genus-3 example: moves three points on the curve and checks the equations. |
 | `figures.py` | Makes both figures (about a minute). |
 | `checks/` | One script per group of statements; see below. |
@@ -88,7 +88,8 @@ sh tools/build_pdf.sh
 
 On Windows, without LaTeX, `pwsh -NoProfile -File tools\build_pdf.ps1` makes a PDF through HTML and MathJax with
 headless Edge instead. Its converter, `tools/tex2html.py`, lists uncited references and any LaTeX command it did not
-understand. Both lists should be empty.
+understand. Both lists should be empty. For the second paper add its name:
+`pwsh -NoProfile -File tools\build_pdf.ps1 boussinesq_spectral_theory`.
 
 ## Checks
 
@@ -139,7 +140,10 @@ Not tested numerically:
 |---|---|---|
 | `check_free_xi.py` | xi of the free operator i d^3: 5/6 for lambda > 0, 1/6 for lambda < 0 | residues against numerical integral |
 | `check_xi_m2.py` | Proposition 5.1 (genus one, q_1 = -3 wp(x + omega_3)): Green's function formula, Herglotz property, xi = 1/2 on the band, xi(-lambda) = 1 - xi(lambda), xi = 5/6 + (sqrt 3 / 6 pi) q_1 lambda^(-2/3) + ... | monodromy matrix by ODE integration (double precision, |lambda| <= 1000); sign fixed on the free operator |
-| `check_trace_xi.py` | Theorem 4.1 (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
+| `check_boundary_xi.py` | Lemma 2.3 (Weyl solutions), Theorem 4.2 (boundary values of the Green's function on the real axis at high energy, and its expansion there), Corollary 4.3 (expansion of xi on the real axis to order abs(lambda)^(-5/3)), Theorem 4.4 (first trace formula, both forms) | ODE integration of the two Weyl solutions, for a periodic and a quasi-periodic potential with no curve, abs(lambda) up to 1e7 (about 2 minutes). Principal-value trace formula: 1.759784 against (2/3) p = 1.759763 |
+| `check_commuting.py` | Lemma 5.3 and Proposition 5.4: for a symmetric Q commuting with H, B(Qu, v) = B(u, Qv), and xi = 1/2 where the three eigenvalues of Q are real. Examples: genus 4 (q_1 = -24 wp(x + omega_3), q_0 = 0, Q = i P_5) and genus 1 with q_0 not constant | exact (sympy) for the commutator, the symmetry, the form identity and the curve; numerical for the Green's function (about 1 minute) |
+| `check_reality_flows.py` | Section 2: P_r^* = (-1)^r P_r, and the flow t_r keeps q_1 real and q_0 imaginary for real t_r (r odd) or imaginary t_r (r even), for r = 1, 2, 4, 5, 7, 8 | exact, L_3^(1/3) as a pseudo-differential series |
+| `check_trace_xi.py` | Theorem 4.4(i) (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
 | `check_mult3.py` | Lemma 2.2 (Lagrange identity) and Proposition 5.2 (periodic coefficients): multipliers at conj(lambda) are 1/conj of those at lambda; the Green's function is i psi_- conj(chi_+) / B(psi_-, chi_+); where the three Floquet multipliers are distinct and of modulus one, G(x, x, lambda + i0) = i abs(psi)^2 / B(psi, psi) and xi = 1/2. Also the integral behind the remark on fractional powers in Section 4 | monodromy matrix, for a periodic potential with no curve (10 s); agreement 1e-13 off the real axis, 1e-8 on it |
 
 State on 2026-12-15 (second session):
@@ -148,7 +152,25 @@ State on 2026-12-15 (second session):
   on the positive imaginary axis; the proof of (v) uses the classical spectrum of the Lamé operator (reference to add).
 - Proposition 5.2 is new in the draft and proved there: `xi = 1/2` on the spectrum of multiplicity three, for any
   smooth periodic coefficients. Whether it is in the literature was not checked beyond the papers already listed.
-- Theorem 4.1 (first trace formula) is still a sketch.
 - The scripts choose the growing Floquet solution as the one with the largest multiplier. The earlier test
   `abs(multiplier) < 1` failed on Windows at `lambda = 1000`, where one multiplier is within `1e-8` of the unit circle.
-- `boussinesq_spectral_theory.pdf` predates these changes: rebuild it on the Mac.
+
+State on 2026-12-15 (third session). The numbering of Section 4 changed: the first trace formula is now Theorem 4.4.
+
+- Lemma 2.3 (new, proved): for `Im lambda > 0` and bounded coefficients, one solution is square integrable at
+  `-infinity`, one solution at `conj(lambda)` at `+infinity`, and
+  `G_H(x, x', lambda) = i psi_-(x) conj(chi_+(x')) / B(psi_-, chi_+)` for `x <= x'`.
+- Theorem 4.2 (new, proved): for `abs(lambda) >= R` the diagonal Green's function extends continuously to the real
+  axis, and the expansion `G_H ~ (i/3) sum a_k zeta_+^(-k)` of the first paper holds uniformly on the closed upper
+  half plane. The coefficients `a_k` are real for even `k` and imaginary for odd `k`.
+- Corollary 4.3 (new, proved), with `s = sign(lambda)`:
+  `xi = xi_0 + s (sqrt3 / 6 pi) q_1 abs(lambda)^(-2/3) - s (sqrt3 / 36 pi) q_1^2 abs(lambda)^(-4/3)
+  - (sqrt3 / 9 pi) (p'' + q_1 p) abs(lambda)^(-5/3) + O(abs(lambda)^(-7/3))`, where `q_0 = i p`.
+- Theorem 4.4 (first trace formula) is now proved, with the next term, and in principal-value form:
+  `lim_{R -> infinity} int_{-R}^{R} (xi - xi_0) dlambda = (2/3) Im q_0(x)`.
+- Lemma 5.3 and Proposition 5.4 (new, proved): `xi = 1/2` for algebro-geometric coefficients of any genus, on the set
+  where the three points of the curve over `lambda` are real in the sense of the symmetric operator `Q = i^m P_m`.
+  No period is needed. Test case of genus 4, found by a symbolic search: `q_1 = -24 wp(x + omega_3)`, `q_0 = 0`.
+- Not checked against the literature: all of the above. See the status blocks in the draft.
+- `boussinesq_spectral_theory.pdf` was rebuilt on Windows through HTML on 2026-12-15 and is current. The source was
+  not yet compiled with LaTeX after these changes: run `sh tools/build_pdf.sh boussinesq_spectral_theory` on the Mac.
