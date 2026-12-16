@@ -25,7 +25,7 @@ assert not stack, stack
 macros = {}
 for nm, val in re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}\n", pre):
     macros[nm] = val
-title = re.search(r"\\title\{(.*)\}", pre).group(1)
+title = re.search(r"\\title(?:\[[^\]]*\])?\{(.*)\}", pre).group(1)
 author = re.search(r"\\author\{(.*)\}", pre).group(1)
 date = re.search(r"\\date\{(.*)\}", pre).group(1)
 

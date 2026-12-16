@@ -21,11 +21,15 @@ Read README.md first. It says what each file is and how to run things.
   that is most likely to contain it. If it cannot be read, say so in the draft's wording.
 - **Every formula in the paper is backed by a script** in `checks/`, or the README says it is not. A new formula
   gets a check before it goes in. Prefer exact rational arithmetic to floating point.
-- **The `.tex` file is the source of truth.** The PDF is built from it by `tools/build_pdf.ps1`. After a build, look
-  at the pages that changed: a wide display formula can run off the page, since the PDF is made from HTML.
-- No LaTeX is installed on RD's machine, so the `.tex` has never been compiled by LaTeX. The converter in `tools/`
-  understands only the commands the paper uses; it prints any command it did not understand.
-- Python: `C:\venvs\BaseVenv\Scripts\python.exe`. Lint with `ruff check --fix`. Never run `ruff format`.
+- **The `.tex` file is the source of truth.** On the Mac the PDF is built with LaTeX by `sh tools/build_pdf.sh`, which
+  must report no overfull boxes or undefined references. On Windows `tools/build_pdf.ps1` builds it through HTML.
+  After a build, look at the pages that changed.
+- RD's Mac has LaTeX (TeX Live 2026); the `.tex` compiles cleanly with `latexmk` (first done 2026-12-15). Keep the
+  HTML converter in `tools/` working too: it understands only the commands the paper uses, and prints any command it
+  did not understand.
+- Python: on Windows `C:\venvs\BaseVenv\Scripts\python.exe`; on RD's Mac the uv base environment
+  `~/Documents/GitHub/.venv.nosync/bin/python` (it has python-flint for the certified checks). Lint with
+  `ruff check --fix`. Never run `ruff format`.
 - Papers by other authors that RD saves in this folder are listed in `.gitignore` and are not committed (publishers'
   copyright). Add a new one to `.gitignore` before the next commit.
 - Text copied from a PDF can be unreadable when the fonts are encoded oddly. The Russian original of Buchstaber,
@@ -55,7 +59,11 @@ State of knowledge on 2026-12-15, after reading the papers listed below. The sea
   (Conjecture 5.6 there), for the actual Green's function (Theorems 6.1 to 6.3).
 - The scalar nonlinear system for the pair `(f, h)` (Theorem 5.1).
 - Real bounded solutions from real curves with `g + 1` ovals; the answers to Conjectures 2 and 3 of Bernatska and
-  Skrypnyk (arXiv:2507.19179); the numerical counterexample to their Conjecture 3 (Section 8).
+  Skrypnyk (arXiv:2507.19179); the counterexample to their Conjecture 3 on their own first example, in their
+  homology basis (Section 10), now certified in ball arithmetic. Zixuan He (Zenodo, 8 December 2026,
+  doi:10.5281/zenodo.24962521) independently disproved Conjecture 3 on a different curve (w^3 - 3w = (z^2 - A)^2,
+  three ovals) in a basis constructed in that paper, by a proof. So the draft is not the only counterexample, and must not
+  claim to be the first.
 
 **Known, and credited in the draft:**
 
@@ -65,17 +73,30 @@ State of knowledge on 2026-12-15, after reading the papers listed below. The sea
   with coefficients `wp_1k`, `wp_2k`: Buchstaber, Enolskii and Leykin, Funct. Anal. Appl. 34 (2000), Theorem 4.1,
   for both `m = 3n + 1` and `m = 3n + 2`. In the draft they are the entries (1,3), (1,2), (2,3) of `adj(y - J)`.
 - `2 wp_11` satisfies the Boussinesq equation: the same paper, equation (5.1), including the coefficient of weight
-  one when `m = 3n + 2`. It agrees with Theorem 7.3(iii) for `q_1` and the flow `t_2`. The paper states that the
+  one when `m = 3n + 2`. It agrees with Theorem 8.1(iii) for `q_1` and the flow `t_2`. The paper states that the
   relations of higher weight give the Boussinesq hierarchy, without formulas.
 - The sigma function is a tau function, with times entering linearly: Nakayashiki, arXiv:0904.0846. So
-  **Theorem 7.3 is an explicit form of known results, not a new theorem.** What it adds: the directions `U_r` and
+  **Theorem 8.1 is an explicit form of known results, not a new theorem.** What it adds: the directions `U_r` and
   the constants for the flows of the 1999 papers, and the formula for `q_0` when `m = 3n + 2` is not normalized.
 - The formal resolvent expansion: Gelfand and Dickey; Drinfeld and Sokolov; Bertola, Dubrovin and Yang.
 
 **Papers read in full for this:** Matveev and Smirnov (Lett. Math. Phys. 14, 1987); Dubrovin, "Matrix finite-zone
 operators" (1983); Baldwin, Eilbeck, Gibbons and Onishi (arXiv:math/0612654); Buchstaber, Enolskii and Leykin (2000,
 in Russian); Bernatska and Leykin (arXiv:2212.14492); Bernatska and Skrypnyk (arXiv:2507.19179); Unterkofler's
-Habilitationsschrift (1999).
+Habilitationsschrift (1999); Zixuan He (Zenodo, 2026, 6 pages).
+
+Bernatska and Skrypnyk was published in J. Math. Phys. 67 (2026), 053502, under a new title. That version could not
+be read (paywall): check whether Conjecture 3 and its numbering survived before citing the journal version.
+
+**Added on 2026-12-15 (not yet compared with the literature beyond what is said here):**
+
+- Theorem 8.2: the algebro-geometric initial value problem for complex-valued data, the continuous counterpart of
+  Gesztesy, Holden and Teschl (Toda, Rev. Mat. Iberoam. 24, 2008) and Gesztesy, Holden, Michor and Teschl
+  (Ablowitz-Ladik, DCDS 26, 2010). Gesztesy and Holden's Camassa-Holm paper (2003) is local only. Their book
+  (Vol. I, 2003) was not read: check it for a continuous full-measure statement before calling 7.5 new.
+- Proposition 10.2: real curves with g + 1 ovals for m = 4, 5, 7, 8 (Question 3).
+- Proposition 10.5: Conjecture 3 of Bernatska and Skrypnyk holds if and only if sigma has no zeros on the torus
+  u[K] + R^g (the converse needs density of the plane and a transversal zero).
 
 ## Open, for RD
 
@@ -85,10 +106,13 @@ Habilitationsschrift (1999).
   Karl or Fritz should confirm.
 - Write to Julia Bernatska and Taras Skrypnyk before anything is public: the draft says their Conjecture 3 fails on
   their own first example.
-- That counterexample is numerical (periods to about 13 digits), not a proof with interval arithmetic.
-- Proposition 7.4 (operators of any order) has a proof but no numerical test.
-- Question 5 of the draft: for which `m` does the family contain real curves with `g + 1` ovals? Yes for `m = 2`
-  and `m = 4`. For `m = 5` a search found three finite ovals, not four.
+- That counterexample is certified by `checks/check_conjecture3_certified.py` (ball arithmetic). Not certified: the
+  identification of their homology basis from five printed digits, and the sigma-theta relation (standard theory).
+- Proposition 7.3 is tested for p = 4, m = 5 by `checks/check_anyp.py`, apart from Theorem 2 of Bernatska and Leykin.
+- Question 3 of the draft (formerly Question 5) (curves with `g + 1` ovals): answered for `m = 4, 5, 7, 8` by Proposition 10.2 and
+  `checks/check_m_curves.py` (Harnack perturbation of rational curves with `g` solitary points; exact certificate).
+  For `m = 5` the construction forces `s_* != 0`; Theorem 10.1 was restated so that it does not need `s_* = 0`.
+  Open: all `m`, and `m = 3n + 2` with `s_* = 0`. Runs for `m = 10, 11` were started on 2026-12-15.
 - The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
   number only.
 - The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.

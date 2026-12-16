@@ -1,0 +1,213 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{status}{Status}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[Spectral theory of the Boussinesq Lax operator]{Spectral theory of the third-order Boussinesq Lax operator: the $\xi$-function and trace formulas}
+\author{Ronnie Dickson}
+\date{Plan and draft, started December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+DRAFT PLAN, NOT A PAPER YET. Every section below states a goal, what is known, and what must be checked. Nothing here
+is claimed as proved unless a section says so and names its check.
+\end{abstract}
+
+\maketitle
+
+\section{Goal}
+For the Schr\"odinger operator $L_2=-\partial^2+V$, Gesztesy and Simon built a spectral theory around the diagonal
+Green's function $G(x,x,z)$: its exponential Herglotz representation defines the $\xi$-function, the analogue of
+Krein's spectral shift function, and the high-energy expansion of $G$ gives trace formulas and uniqueness theorems of
+Borg type \cite{GS}. The companion paper \cite{Dpaper} leaves open what replaces this for the Boussinesq
+operator
+\[
+L_3=\partial^3+q_1\partial+\tfrac12q_1'+q_0 .
+\]
+The companion paper supplies the ingredients: the diagonal Green's function as a differential on the curve, its
+nonlinear system, and its high-energy expansion with coefficients $\partial_x\partial_{t_m}\log\tau$.
+
+\section{The self-adjoint case}
+Write $L_3=A+q_0$ with $A=\partial^3+q_1\partial+\frac12q_1'$. If $q_1$ is real, $A$ is formally skew-symmetric. So
+$H=iL_3$ is formally self-adjoint when $q_1$ is real and $q_0$ is purely imaginary. This is the operator of the
+``bad'' Boussinesq equation studied by Deift, Tomei and Trubowitz \cite{DTT} on the line and by Badanin and Korotyaev
+\cite{BK1} with periodic coefficients.
+
+\begin{status}
+To do. (a) $H$ is self-adjoint on $L^2(\R)$ for bounded smooth coefficients; on a half-line an operator of odd order
+has unequal deficiency indices, so there is no self-adjoint half-line restriction, and the Weyl--Titchmarsh theory has
+to be set up on $\R$ directly. Check the literature on deficiency indices of third-order operators on a half-line
+before writing this. (b) Which flows of the hierarchy preserve the reality conditions $q_1\in\R$, $q_0\in i\R$?
+\end{status}
+
+\section{The free operator}
+For $H_0=i\partial^3$ the diagonal Green's function is
+\[
+G_0(z)=\frac1{2\pi}\int_\R\frac{dk}{k^3-z}=\frac i3\bigl(k_0^{-2}+k_1^{-2}\bigr),\qquad \operatorname{Im} z>0,
+\]
+where $k_0,k_1$ are the roots of $k^3=z$ in the upper half plane. It is a Herglotz function, $G_0(z)\sim cz^{-2/3}$,
+and
+\[
+\xi_0(\lambda)=\frac1\pi\arg G_0(\lambda+i0)=\begin{cases}5/6,&\lambda>0,\\1/6,&\lambda<0.\end{cases}
+\]
+\begin{status}
+Checked numerically by \texttt{spectral/checks/check\_free\_xi.py} (residues against the integral, 30 digits).
+\end{status}
+
+\section{The $\xi$-function}
+For $H$ self-adjoint, $z\mapsto G(x,x,z)$ is Herglotz, so
+\[
+\xi(\lambda,x)=\frac1\pi\lim_{\varepsilon\downarrow0}\arg G(x,x,\lambda+i\varepsilon)\in[0,1]
+\]
+exists for almost every $\lambda$, and $\log G-\log G_0$ has a Herglotz representation with density
+$\xi-\xi_0$.
+
+\begin{status}
+To do. State the exponential representation precisely (normalization at infinity from $G\sim G_0$), following
+Gesztesy--Simon \cite{GS}. Since $\xi-\xi_0$ decays only like $\lambda^{-2/3}$ (Proposition~\ref{prop:g1}(iv)),
+it is not integrable, and the representation needs a subtraction. Expected trace formulas: compare the expansion of $\log G$ in powers of $z^{-1/3}$ with
+the companion paper's expansion; the first should express $q_1(x)$ as an integral of $\xi(\lambda,x)-\xi_0(\lambda)$
+against a power of $\lambda$. Only integer powers of $z^{-1}$ can come from the Herglotz integral, so the coefficients
+of the other powers must vanish or come from $G_0$: check this against the companion paper's Theorem 6.1.
+\end{status}
+
+\begin{theorem}[first trace formula]\label{thm:trace}
+Let $q_1$ be real and $q_0$ purely imaginary, both in $C^\infty(\R)$ and bounded with all derivatives. Then for every
+$x\in\R$
+\[
+\lim_{y\to\infty}\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda=\tfrac23\operatorname{Im}q_0(x).
+\]
+\end{theorem}
+
+\begin{proof}[Sketch]
+Both $G_H$ and $G_0$ are Herglotz functions, so $\log G_H-\log G_0=C+\int(\xi-\xi_0)\bigl(\frac1{\lambda-\mu}-\frac\lambda{1+\lambda^2}\bigr)d\lambda$
+for $\operatorname{Im}\mu>0$. At $\mu=iy$ we have $z=-i\mu=y>0$, which lies in a sector where Theorem 6.3 of
+\cite{Dpaper} applies. With $a_2=1$, $a_3=0$, $a_4=\frac13q_1$, $a_5=\frac23q_0$, $a_6=0$ and the two decaying
+roots $\zeta=y^{1/3}e^{\pm2\pi i/3}$ it gives
+$\log(G_H/G_0)(iy)=\frac13q_1y^{-2/3}+\frac23q_0y^{-1}-\frac1{18}q_1^2y^{-4/3}+O(y^{-5/3})$. The imaginary part of
+the representation is $\int(\xi-\xi_0)\,y\,(\lambda^2+y^2)^{-1}d\lambda$; multiply by $y$.
+\end{proof}
+
+The odd part of $\xi-\xi_0$ is not integrable (Proposition~\ref{prop:g1}(iv)), but the kernel $y^2/(\lambda^2+y^2)$ is
+even, so only the even part enters. If the boundary expansion of Proposition~\ref{prop:g1}(iv) holds for these
+potentials, with an even remainder $O(|\lambda|^{-5/3})$, the formula becomes
+$\lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23\operatorname{Im}q_0(x)$, the counterpart of the
+trace formula for $V(x)$ in \cite{GS}.
+
+\begin{status}
+Sketch to be written out (the exponential Herglotz representation, and the uniformity in Theorem 6.3 of
+\cite{Dpaper}). Tested by \texttt{spectral/checks/check\_trace\_xi.py} for $q_1=4\cos2\pi x+2\sin4\pi x$,
+$q_0=i(3\sin2\pi x+1+\frac32\cos4\pi x)$ at $x=0.3$: the spectral side, from $6001$ values of $\xi$ on
+$|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$, and an
+extrapolation of the latter from $y\le6000$ gives $1.741$--$1.748$ against $\frac23\operatorname{Im}q_0=1.760$.
+Convergence is slow for this potential, whose derivatives are large. Novelty not checked: read Gesztesy and Holden,
+\emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994),
+the trace formulas of \cite{DGU1} in terms of the Dirichlet points, and McKean \cite{McK} and Badanin and Korotyaev
+\cite{BK2}, whose trace formulas are for Dirichlet-type eigenvalues, before claiming anything.
+\end{status}
+
+\section{Finite-gap operators}
+For algebro-geometric coefficients the companion paper gives the contribution of one sheet,
+\[
+f=\frac{F_m(z,x)\,y+\alpha_m(z,x)}{\partial\mathcal F/\partial y},
+\]
+and the diagonal Green's function of $L_3-z$ is the sum of $f$ over the sheets on which the Baker--Akhiezer function
+decays at $+\infty$ \cite[Theorem 4.1]{Dpaper}. Since $\sum y^k/\mathcal F_y=0$ over the three sheets for $k=0,1$,
+this sum is $-f(z,y_+)$, where $y_+$ belongs to the one sheet on which the solution grows at $+\infty$. For
+$H=iL_3$ and $z=-i\lambda$,
+\begin{equation}\label{eq:GH}
+G_H(x,x,\lambda)=-i\,G_{L_3}(x,x,z)=i\,\frac{F_m(z,x)\,y_++\alpha_m(z,x)}{\mathcal F_y(z,y_+)} .
+\end{equation}
+
+\subsection*{Genus one}
+Let $q_0=0$ and $q_1=-3W$, $W(x)=\wp(x+\omega_3)$, with real $e_1>e_2>e_3$ and $\omega_3$ the imaginary
+half-period, so that $W$ is real, smooth and $2\omega_1$-periodic with values in $[e_3,e_2]$. Then $m=2$,
+$F_2=1$, $\alpha_2=-W$, and the curve is $y^3-\frac{g_2}4y=z^2+\frac{g_3}4$ \cite[Section 9]{Dpaper}. For real
+$\lambda$ the equation for $y$ is
+\[
+P(y):=4y^3-g_2y-g_3=-4\lambda^2 .
+\]
+Let $\lambda_c>0$ be given by $-4\lambda_c^2=\min_{[e_2,e_1]}P$. For $|\lambda|<\lambda_c$ the three roots are
+real; for $|\lambda|>\lambda_c$ one root is real and two are complex conjugate.
+
+\begin{proposition}\label{prop:g1}
+In this situation, for every $x\in\R$:
+\begin{enumerate}
+\item[(i)] $G_H(x,x,\lambda)=i\,(y_+-W(x))/(3y_+^2-\frac{g_2}4)$ for $\operatorname{Im}\lambda>0$.
+\item[(ii)] $\xi(\lambda,x)=\frac12$ for $0<|\lambda|<\lambda_c$.
+\item[(iii)] $\xi(-\lambda,x)=1-\xi(\lambda,x)$.
+\item[(iv)] As $\lambda\to+\infty$, $\xi(\lambda,x)=\frac56+\frac{\sqrt3}{6\pi}\,q_1(x)\,\lambda^{-2/3}+o(\lambda^{-2/3})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of (i)--(iii); (iv) is tested, not proved]
+(i) is \eqref{eq:GH}. (ii) For real $\lambda$ with $0<|\lambda|<\lambda_c$ all three $y$ are real, so the
+boundary value of the right side of (i) is purely imaginary. It is not zero: $y_+=W(x)$ would give
+$-4\lambda^2=P(W)=W'^2\ge0$. Since $G_H$ is a Herglotz function, $\operatorname{Im}G_H\ge0$, so $G_H(x,x,\lambda+i0)\in
+i(0,\infty)$ and $\xi=\frac12$. (iii) Since $q_0=0$, $L_3$ has real coefficients, so $\overline{G_{L_3}(z)}=G_{L_3}(\bar
+z)$; with $z=-i\lambda$ this gives $G_H(-\bar\lambda)=-\overline{G_H(\lambda)}$.
+(iv) The constant $\frac{\sqrt3}{6\pi}$ is the first-order term in $c$ of $\frac1\pi\arg\frac1{2\pi}\int_\R
+\frac{dk}{k^3-ck-\lambda}$, which is the case of a constant $q_1=c$; it is computed by residues.
+\end{proof}
+
+So $\xi$ is \emph{not} piecewise constant, unlike the $\xi$-function of a finite-gap Schr\"odinger operator. It equals
+$\frac12$ on the band $(-\lambda_c,\lambda_c)$, where the three $y$ are real, jumps there to
+values near $0$ and $1$, and outside the band it is real analytic in $\lambda$, depends on $x$, and tends to the
+free values. The Dirichlet divisor plays no role on the real axis: its points $y=W(x)$ lie over
+$\lambda=\pm\frac i2W'(x)$.
+
+\begin{status}
+(i)--(iii) proved above; (i)--(iv) tested by \texttt{spectral/checks/check\_xi\_m2.py}: the Green's function from
+the monodromy matrix agrees with (i) to $10^{-12}$ at 15 points $(\lambda,x)$, $\xi=\frac12$ on the band at 8
+points, and $(\xi-\frac56)\lambda^{2/3}/q_1(x)$ at $\lambda=1000$ is within $0.5\%$ of $\frac{\sqrt3}{6\pi}$ at four
+values of $x$, approaching it as $\lambda$ grows. The sign of the projector formula was fixed on the free operator.
+To do: prove (iv) for general $q_1,q_0$ from the expansion of the companion paper; check whether the band is the
+spectrum of multiplicity three in the sense of Badanin and Korotyaev \cite{BK1}; higher genus.
+\end{status}
+
+\section{Uniqueness theorems}
+\begin{status}
+To do, after Sections 4 and 5. Candidates: a Borg-type theorem (if $\xi$ takes only the free values, are $q_1,q_0$
+constant?), and uniqueness of $q_1,q_0$ from $\xi(\cdot,x_0)$ for one $x_0$, as in Gesztesy--Simon. Check first
+what Badanin and Korotyaev prove in the periodic case \cite{BK1,BK2}.
+\end{status}
+
+\section{The non-self-adjoint case}
+The real solutions of the companion paper (Theorem 10.1 there, $q_0,q_1$ real) give a non-self-adjoint $L_3$.
+\begin{status}
+Open. The Herglotz argument fails. Possible replacements: the argument principle on the curve, or the
+non-self-adjoint Weyl--Titchmarsh theory of Clark and Gesztesy for Dirac-type operators \cite{CG}.
+\end{status}
+
+\section*{Literature to read before claiming anything new}
+Gesztesy--Simon on the $\xi$-function \cite{GS}; Gesztesy--Holden, Vol.~I, chapters on KdV and AKNS \cite{GH};
+Badanin--Korotyaev on third-order operators \cite{BK1,BK2}; Deift--Tomei--Trubowitz \cite{DTT}; McKean \cite{McK};
+Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-order operators.
+
+\begin{thebibliography}{99}
+\bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, preprint, 2011. arXiv:1112.4973.
+\bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
+\bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators}, preprint, 2005. arXiv:math/0511369.
+\bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
+\bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
+\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
+\bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
+\bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
+\bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\end{thebibliography}
+
+\end{document}

@@ -24,16 +24,20 @@ These were not found in the literature. The search covered the papers listed in 
 4. **Proof of Karl Unterkofler's conjecture of 1999** (Theorems 6.1 to 6.3).
    - The expansion he conjectured in his Habilitationsschrift (Conjecture 5.6 there) holds for the actual Green's
      function, and it converges for algebro-geometric potentials.
-5. **Real bounded solutions** (Section 8).
+5. **Real bounded solutions** (Section 10).
    - A real curve with the maximal number `g + 1` of ovals gives real bounded solutions. With fewer ovals, real
      solutions with dense orbits are unbounded.
    - This answers a question of Bernatska and Skrypnyk (arXiv:2507.19179). Their Conjecture 3 is true for `g + 1`
-     ovals, and fails on their own first example. The failure is shown numerically, not proved.
+     ovals, and fails on their own first example. The failure is proved by a computation with rigorous error bounds
+     (ball arithmetic). The only uncertified inputs are the identification of their homology basis from their
+     five-digit periods, and the relation between sigma and theta.
+   - Independently, Zixuan He (Zenodo, December 2026, doi:10.5281/zenodo.24962521) proved that Conjecture 3 fails on
+     another curve, with three ovals, in a homology basis chosen in the construction. The draft cites this.
    - An explicit bounded example of genus 3 is computed and drawn.
 
 **Explicit forms of known results, not new theorems:**
 
-- Theorem 7.3 writes every flow of the hierarchy with the sigma function: straight lines on the Jacobian, with
+- Theorem 8.1 writes every flow of the hierarchy with the sigma function: straight lines on the Jacobian, with
   directions and constants that are polynomials in the curve's coefficients. In substance this is Nakayashiki's
   relation between the sigma function and the tau function (arXiv:0904.0846), and for the first flow the Boussinesq
   equation of Buchstaber, Enolskii and Leykin. Added here: the directions and constants for the flows of the 1999
@@ -56,28 +60,35 @@ What was already known is credited in the paper's introduction ("What was known"
 | File | What it is |
 |---|---|
 | `boussinesq_curves_green_sigma.tex` | The paper (amsart). Needs the two `.png` files beside it. The source of truth. |
-| `boussinesq_curves_green_sigma.pdf` | Reading copy, 23 pages. Made through HTML, not LaTeX, so equations are numbered (1), (2), … throughout. |
+| `boussinesq_curves_green_sigma.pdf` | Reading copy, 21 pages, compiled with LaTeX by `tools/build_pdf.sh`. |
 | `genus3.py` | The real genus-3 example: moves three points on the curve and checks the equations. |
 | `figures.py` | Makes both figures (about a minute). |
 | `checks/` | One script per group of statements; see below. |
-| `tools/build_pdf.ps1`, `tools/tex2html.py` | Build the PDF from the `.tex`. |
+| `tools/build_pdf.sh` | Build the PDF with LaTeX (Mac). |
+| `tools/build_pdf.ps1`, `tools/tex2html.py` | Build a PDF through HTML (Windows, no LaTeX). |
 | `CLAUDE.md` | Notes for a later session with Claude: rules, notation, what is new, what is open. |
 
 Papers by other authors saved in this folder for reference are not in the repository (see `.gitignore`).
 
 ## Building the PDF
 
-```powershell
-pwsh -NoProfile -File tools\build_pdf.ps1
+On the Mac, with LaTeX (MacTeX):
+
+```sh
+sh tools/build_pdf.sh
 ```
 
-- It converts the `.tex` to HTML with MathJax and prints it with headless Edge. It needs an internet connection.
-- The converter lists uncited references and any LaTeX command it did not understand. Both lists should be empty.
-- The `.tex` has not been compiled with LaTeX itself. Do that once before submitting anywhere.
+- It runs `latexmk` in `tools/_build` and copies the PDF to the repository root.
+- It prints overfull boxes, undefined references and LaTeX warnings. The list should be empty.
+
+On Windows, without LaTeX, `pwsh -NoProfile -File tools\build_pdf.ps1` makes a PDF through HTML and MathJax with
+headless Edge instead. Its converter, `tools/tex2html.py`, lists uncited references and any LaTeX command it did not
+understand. Both lists should be empty.
 
 ## Checks
 
-Run the scripts with Python 3, sympy, mpmath, numpy, scipy and matplotlib installed. Run the checks from inside `checks/`.
+Run the scripts with Python 3, sympy, mpmath, numpy, scipy and matplotlib installed; the two certified checks also
+need python-flint (0.9 or later, for `acb_mat.theta`). Run the checks from inside `checks/`.
 
 | Script | Statement checked | How |
 |---|---|---|
@@ -88,15 +99,20 @@ Run the scripts with Python 3, sympy, mpmath, numpy, scipy and matplotlib instal
 | `check_rest.py` | Proposition 4.3 for p ≤ 5, the m = 4 relations, Theorem 6.3 for a potential with no curve | exact and numerical |
 | `check_tau.py` | Theorem 7.1 | symbolic |
 | `check_sigma.py` | Theorem 7.2 for m = 4 and m = 5 | exact rational arithmetic |
-| `check_hierarchy.py` | Theorem 7.3 (all flows in sigma-function form) for m = 4, 5, 7, 8, also without the normalization for m = 5; the m = 5 relations | exact rational arithmetic |
-| `check_reality.py` | Theorem 8.2(ii) and Conjecture 3 of Bernatska and Skrypnyk (arXiv:2507.19179), on the two curves in that paper | numerical, from the periods printed there (about 2 minutes) |
+| `check_hierarchy.py` | Theorem 8.1 (all flows in sigma-function form) for m = 4, 5, 7, 8, also without the normalization for m = 5; the m = 5 relations | exact rational arithmetic |
+| `check_reality.py` | Theorem 10.3(ii) and Conjecture 3 of Bernatska and Skrypnyk (arXiv:2507.19179), on the two curves in that paper | numerical, from the periods printed there (about 2 minutes) |
 | `check_conjecture3.py` | The counterexample to Conjecture 3 of Bernatska and Skrypnyk | numerical, all periods computed from the curve |
-| `check_matveev_smirnov.py` | The application of Theorem 8.2 to the curve of Matveev and Smirnov (1987) | symbolic and numerical |
+| `check_conjecture3_certified.py` | The same counterexample, as a proof by computer | ball arithmetic (python-flint): Krawczyk-certified continuation, rigorous integration, certified theta function, exact winding numbers (about 3 minutes) |
+| `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for m = 4, 5, 7, 8 (Question 3) | exact: nonsingularity by resultants, oval count by Sturm sequences on the discriminant; the parameters for m >= 7 come from a numerical search (minutes) |
+| `check_anyp.py` | Proposition 7.3 for p = 4, m = 5 (genus 6), except Theorem 2 of Bernatska and Leykin itself | exact rational arithmetic for the operators, the curve and the shape of the entry (1,4); 50 digits for the divisor and its motion |
+| `check_matveev_smirnov.py` | The application of Theorem 10.3 to the curve of Matveev and Smirnov (1987) | symbolic and numerical |
 
 Not tested numerically:
 
-- Proposition 7.4 (operators of any order). It rests on its proof and on Theorem 2 of Bernatska and Leykin
-  (arXiv:2212.14492).
+- Theorem 8.2 (the initial value problem for complex-valued data) and Proposition 10.5 (Conjecture 3 and the torus
+  `u[K] + R^g`) rest on their proofs. The six certified zeros in Section 10 are an instance of Theorem 8.2(ii).
+- Theorem 2 of Bernatska and Leykin (arXiv:2212.14492), on which Proposition 7.3 rests. `check_anyp.py` tests
+  everything else in the proposition.
 - The comparisons with other papers' formulas were made by hand: Baldwin, Eilbeck, Gibbons and Ônishi
   (arXiv:math/0612654) for m = 5, and Buchstaber, Enolskii and Leykin (Funct. Anal. Appl. 34, 2000) for the three
   inversion polynomials and the Boussinesq equation.
@@ -105,5 +121,18 @@ Not tested numerically:
 
 - Fritz Gesztesy and Karl Unterkofler should read it. Karl's 1999 conjecture and formula are central to it.
 - Write to Julia Bernatska and Taras Skrypnyk first: the paper says their Conjecture 3 fails on one of their own
-  examples, and that evidence is numerical.
+  examples. The evidence is now a computation with rigorous error bounds, but it identifies their homology basis
+  from their printed periods.
 - The full list of open points is in `CLAUDE.md`.
+
+## Second paper (draft plan): spectral theory of H = i L_3
+
+`boussinesq_spectral_theory.tex` (build with `sh tools/build_pdf.sh boussinesq_spectral_theory`). Checks in `spectral/checks/`:
+
+| Script | What it tests | How |
+|---|---|---|
+| `check_free_xi.py` | xi of the free operator i d^3: 5/6 for lambda > 0, 1/6 for lambda < 0 | residues against numerical integral |
+| `check_xi_m2.py` | Proposition 5.1 (genus one, q_1 = -3 wp(x + omega_3)): Green's function formula, Herglotz property, xi = 1/2 on the band, xi(-lambda) = 1 - xi(lambda), xi = 5/6 + (sqrt 3 / 6 pi) q_1 lambda^(-2/3) + ... | monodromy matrix by ODE integration (double precision, |lambda| <= 1000); sign fixed on the free operator |
+| `check_trace_xi.py` | Theorem 4.1 (first trace formula): the integral of xi - xi_0 against y^2/(lambda^2 + y^2) tends to (2/3) Im q_0(x), for a smooth periodic potential with imaginary q_0 | monodromy matrix; 6001 values of xi (18 s); agreement about 1%, slow convergence; output in `trace_x0.3.log.txt` |
+
+Part (iv) of Proposition 5.1 (the lambda^(-2/3) term) is tested, not proved.
