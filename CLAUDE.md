@@ -545,9 +545,10 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
     - Open: exactly the prescribed eigenvalues and no others (the examples found numerically have no others).
     - Related, only first pages read: Papanicolaou, arXiv:2110.00739 (fourth order, compact support). Not read: Jurdjevic and
       Sussmann (1972), Jurdjevic and Kupka (1981).
-  - Notation (RD asked on 2026-12-16 why the drafts write `q_1'` and not `q_{1,x}` as in the 1999 papers): there is no reason
-    except Claude's habit. Claude recommended `q_{1,x}`, `q_{0,x}`, `p_x` in both papers, with primes only for derivatives in
-    `lambda` or `k`, as a commit of its own. Waiting for RD's decision.
+  - Notation (RD, 2026-12-16: "switch both papers to the q_{1,x} notation", as in the 1999 papers). In both `.tex` files the
+    x-derivatives of `q_0`, `q_1` and `p` are subscripts (`q_{1,x}`, `q_{1,xx}`, `p_x`; `q_{1,x}^\sharp`); `q_1^{(m)}` stays for a
+    general order. Keep this in new text. Primes remain for other functions (`u'`, `psi'`, `F'`, `D'(lambda)`). The scripts, the
+    README and the older notes in this file still write `q_1'`, which means the same.
   - Statements of the second paper that are still made without a full written proof: none known, apart from what
     each status note marks (for example the count of conditions and the numerical eigenvalue in the discussion of
     Proposition 5.12). Open questions, as opposed to unproven statements: the zeros of `\mathcal N` in

@@ -39,8 +39,9 @@ Let $L_3$ be the third-order Lax operator of the Boussinesq hierarchy, and let $
 
 For the Schr\"odinger operator $L_2=\partial^2+u$ with an algebro-geometric potential, the diagonal Green's function is $F(z,x)/2y$. Here $F$ is a polynomial in $z$ whose zeros are the Dirichlet eigenvalues, and $y^2=R(z)$ is the Korteweg--de Vries (KdV) curve. This one formula links the spectral theory of $L_2$, the recursion that defines the hierarchy, and the curve; see \cite{GH}. The present paper is about the same formula for the operator of the Boussinesq hierarchy,
 \begin{equation}\label{eq:L3}
-L_3=\partial^3+q_1\partial+\tfrac12q_1'+q_0 .
+L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0 .
 \end{equation}
+Derivatives of the coefficients with respect to $x$ are written as subscripts, $q_{1,x}$, $q_{1,xx}$ and so on, and $q_1^{(j)}$ is the derivative of order $j$; for other functions of $x$ a prime denotes the derivative.
 
 The algebro-geometric solutions of this hierarchy were treated in \cite{DGU1,DGU2}. Unterkofler's Habilitationsschrift \cite{U} has a short last chapter on the diagonal Green's function. It contains a formula in terms of the curve, a fourth-order nonlinear differential equation, and a conjecture on the expansion as $|z|\to\infty$. These results are the starting point here.
 
@@ -126,16 +127,16 @@ J_{12}=G-\tfrac12F',\qquad J_{13}=F,\qquad J_{23}=G+\tfrac12F' .
 \end{equation}
 The condition $J'=[U,J]$ is the pair of linear equations $E_1=E_2=0$, where
 \begin{align}
-E_1&=2G'''+2q_1G'+q_1'G-3(z-q_0)F'+2q_0'F,\label{eq:E1}\\
-E_2&=\tfrac16F^{(5)}+\tfrac56q_1F'''+\tfrac54q_1'F''+\bigl(\tfrac34q_1''+\tfrac23q_1^2\bigr)F'+\bigl(\tfrac16q_1'''+\tfrac23q_1q_1'\bigr)F\notag\\
-&\quad+3(z-q_0)G'-q_0'G .\label{eq:E2}
+E_1&=2G'''+2q_1G'+q_{1,x}G-3(z-q_0)F'+2q_{0,x}F,\label{eq:E1}\\
+E_2&=\tfrac16F^{(5)}+\tfrac56q_1F'''+\tfrac54q_{1,x}F''+\bigl(\tfrac34q_{1,xx}+\tfrac23q_1^2\bigr)F'+\bigl(\tfrac16q_{1,xxx}+\tfrac23q_1q_{1,x}\bigr)F\notag\\
+&\quad+3(z-q_0)G'-q_{0,x}G .\label{eq:E2}
 \end{align}
 For later use we record two remarks. Let $M$ be any trace-free matrix function with $M'=[U,M]$. Then $M=J(F,G)$ with $F=M_{13}$ and $G=\tfrac12(M_{12}+M_{23})$, because the first row determines the others and the trace condition determines $M_{11}$. Second, let
 \begin{align}
 \alpha&=\alpha[F,G]=G^2+\tfrac13q_1F^2+\tfrac13FF''-\tfrac14F'^2,\label{eq:alpha}\\
 \beta&=\beta[F,G]=\tfrac23q_1FG-(z-q_0)F^2+FG''-\tfrac12F'G'+\tfrac16F''G,\label{eq:beta}\\
-S&=S[F,G]=-\tfrac16F''''F+\tfrac16F'''F'-\tfrac1{12}F''^2-\tfrac56q_1F''F-\tfrac5{12}q_1'F'F+\tfrac5{12}q_1F'^2\notag\\
-&\quad-\tfrac13\bigl(\tfrac12q_1''+q_1^2\bigr)F^2+2G''G-G'^2+q_1G^2-3(z-q_0)FG,\label{eq:S}
+S&=S[F,G]=-\tfrac16F''''F+\tfrac16F'''F'-\tfrac1{12}F''^2-\tfrac56q_1F''F-\tfrac5{12}q_{1,x}F'F+\tfrac5{12}q_1F'^2\notag\\
+&\quad-\tfrac13\bigl(\tfrac12q_{1,xx}+q_1^2\bigr)F^2+2G''G-G'^2+q_1G^2-3(z-q_0)FG,\label{eq:S}
 \end{align}
 and let $T[F,G]$ be the cubic expression (2.24) of \cite{DGU2}.
 
@@ -225,7 +226,7 @@ So the divisor $\Dd(x)+\Dd^*(x)$ determines the contributions of all sheets to t
 
 From now on $p=3$. For $\psi\in\ker(L_3-z)$ and a solution $\psi^*$ of the adjoint equation
 \[
-\psi^{*\prime\prime\prime}=-q_1\psi^{*\prime}-\bigl(\tfrac12q_1'-q_0+z\bigr)\psi^*,
+\psi^{*\prime\prime\prime}=-q_1\psi^{*\prime}-\bigl(\tfrac12q_{1,x}-q_0+z\bigr)\psi^*,
 \]
 the expression $\psi''\psi^*-\psi'\psi^{*\prime}+\psi\psi^{*\prime\prime}+q_1\psi\psi^*$ does not depend on $x$. We call the pair normalized if it equals $1$, and put
 \begin{equation}\label{eq:fh}
@@ -279,7 +280,7 @@ a_{3j+1}=\hat f_j^{(1)},\quad a_{3j+2}=\hat f_j^{(2)},\quad b_{3j+1}=\hat g_j^{(
 \begin{proof}
 \emph{Uniqueness and recursion.} By homogeneity \eqref{eq:system} is equivalent to $\alpha[3f,3h]=3f$ and $S[3f,3h]=-3$. The coefficient of $\zeta^{-(k+1)}$ in the first equation is $2b_k+A_k=a_{k+1}$, because $a_1=0$ and $b_1=1$. The term $-3z\cdot3f\cdot3h$ contributes $-3(a_{k+1}+b_k+\sum_{i=3}^ka_ib_{k+2-i})$ to the coefficient of $\zeta^{-(k-1)}$ in the second equation, so $a_{k+1}+b_k=B_k$ for $k\ge2$. The sums $A_k$ and $B_k$ contain only $a_i$ with $i\le k$ and $b_i$ with $i\le k-1$. The two linear equations have determinant $3$ and the stated solution. For $k=1$ both equations hold by the choice of $a_2$ and $b_1$. The weights follow by induction.
 
-\emph{Existence.} Let $\omega=e^{2\pi i/3}$, $\Omega=\diag(1,\omega,\omega^2)$, $D=\diag(1,\zeta,\zeta^2)$ and $V=(\omega^{(i-1)(j-1)})_{i,j}$. With $w=DVv$, the equation $w'=Uw$ becomes $v'=(\zeta\Omega+B)v$, where $B$ is a polynomial in $\zeta^{-1}$ without constant term whose coefficients are linear in $q_1$ and $\tfrac12q_1'+q_0$. There are formal series $T=1+\sum_{k\ge1}T_k\zeta^{-k}$, with $T_k$ zero on the diagonal, and $\Lambda=\sum_{k\ge1}\Lambda_k\zeta^{-k}$, with $\Lambda_k$ diagonal, such that $T'+T(\zeta\Omega+\Lambda)=(\zeta\Omega+B)T$. Indeed, the coefficient of $\zeta^{-k}$ reads
+\emph{Existence.} Let $\omega=e^{2\pi i/3}$, $\Omega=\diag(1,\omega,\omega^2)$, $D=\diag(1,\zeta,\zeta^2)$ and $V=(\omega^{(i-1)(j-1)})_{i,j}$. With $w=DVv$, the equation $w'=Uw$ becomes $v'=(\zeta\Omega+B)v$, where $B$ is a polynomial in $\zeta^{-1}$ without constant term whose coefficients are linear in $q_1$ and $\tfrac12q_{1,x}+q_0$. There are formal series $T=1+\sum_{k\ge1}T_k\zeta^{-k}$, with $T_k$ zero on the diagonal, and $\Lambda=\sum_{k\ge1}\Lambda_k\zeta^{-k}$, with $\Lambda_k$ diagonal, such that $T'+T(\zeta\Omega+\Lambda)=(\zeta\Omega+B)T$. Indeed, the coefficient of $\zeta^{-k}$ reads
 \[
 [T_{k+1},\Omega]=\sum_{i\ge1}B_iT_{k-i}-\sum_{i\ge1}T_{k-i}\Lambda_i-T_k',
 \]
@@ -288,7 +289,7 @@ and since the entries of $\Omega$ are distinct, its off-diagonal part determines
 \emph{Identification.} The equations $E_1=E_2=0$ are linear and contain only integral powers of $z$. So they hold separately for the parts of $(f,h)$ with exponents $k\equiv0,1,2\pmod3$. For each part they are the Boussinesq recursion in $j$. The starting values are $(a_1,b_1)=(0,1)$ for the first class and $(a_2,b_2)=(1,0)$ for the second, because $b_2$ has weight one and there is no differential polynomial of weight one. The third class starts with $a_3'=b_3'=0$. A differential polynomial of positive weight whose derivative is zero vanishes. So all integration constants are zero in the first two classes, and $a_{3j}=b_{3j}=0$ for all $j$ in the third. This gives \eqref{eq:ident}.
 \end{proof}
 
-The first coefficients are $a_4=\tfrac13q_1$, $a_5=\tfrac23q_0$, $b_4=\tfrac13q_0$ and $b_5=-\tfrac1{18}q_1''-\tfrac19q_1^2$.
+The first coefficients are $a_4=\tfrac13q_1$, $a_5=\tfrac23q_0$, $b_4=\tfrac13q_0$ and $b_5=-\tfrac1{18}q_{1,xx}-\tfrac19q_1^2$.
 
 \begin{theorem}\label{thm:conv}
 Let $[P_m,L_3]=0$ with $\gcd(3,m)=1$. For each $x$ at which $q_0$ and $q_1$ are finite, the function \eqref{eq:green3} on the sheet $y=\zeta^m(1+o(1))$ is, for large $|z|$, the sum of the convergent series
@@ -480,9 +481,9 @@ Comparing the coefficients of $\kappa^{r-1}\,d\kappa$ with \eqref{eq:expand} giv
 
 So every flow of the hierarchy is a straight line on the Jacobian, in a direction that is read off from the expansion of the holomorphic differentials at $P_\infty$, and each $f[r]$ differs from a second logarithmic derivative of $\sigma$ by a constant. The theta function representation in \cite{DGU2} contains the same information in terms of a homology basis: the periods of the normalized differentials of the second kind give the directions, and the vector of Riemann constants enters the argument. None of these appear in Theorem~\ref{thm:hier}, since $\sigma$ does not depend on the homology basis. For numerical values one still writes $\sigma$ as an exponential factor times a theta function, as in the proof of Proposition~\ref{prop:conj}. By \eqref{eq:hier}, $\tau$ and $\sigma(u_0+\sum t_sU_s)$ differ by the exponential of a quadratic form in the times, as far as derivatives containing $x$ are concerned; the full statement is in \cite{Na}.
 
-With $t=t_2$, the flow \eqref{eq:flows} is $\partial_tq_1=2q_0'$, $\partial_tq_0=-\tfrac16q_1'''-\tfrac23q_1q_1'$, so that
+With $t=t_2$, the flow \eqref{eq:flows} is $\partial_tq_1=2q_{0,x}$, $\partial_tq_0=-\tfrac16q_{1,xxx}-\tfrac23q_1q_{1,x}$, so that
 \begin{equation}\label{eq:bsq}
-3\,\partial_t^2q_1+q_1''''+2(q_1^2)''=0 .
+3\,\partial_t^2q_1+q_{1,xxxx}+2(q_1^2)_{xx}=0 .
 \end{equation}
 
 For the flow $t_2$, part (iii) can be compared with \cite{BEL00}. The curve there is $y^3-P_1y-P_0=0$, so $P_1=-S_m$. Equation (5.1) of \cite{BEL00} states that $U=2\wp_{11}$, as a function of the variables $\xi$ and $\eta$ of weights one and two, satisfies
@@ -542,7 +543,7 @@ of genus four. The gaps are $1,2,4,7$, and $\varphi_1=z^2$, $\varphi_2=y$, $\var
 F_5=z-\wp_{12},\qquad G_5=-\tfrac12\wp_{22},\qquad
 \Omega_x=\frac{zy-\wp_{11}z^2-\wp_{12}y-\wp_{14}z-\wp_{17}}{3y^2+s_2z^2+s_1z+s_0}\,dz .
 \]
-The recursion gives $G_5=-\tfrac1{18}q_1''-\tfrac19q_1^2-\tfrac13s_2$. With this, $G_5$ and the coefficients of $\alpha_5$ become
+The recursion gives $G_5=-\tfrac1{18}q_{1,xx}-\tfrac19q_1^2-\tfrac13s_2$. With this, $G_5$ and the coefficients of $\alpha_5$ become
 \begin{align*}
 \wp_{22}&=2\wp_{11}^2-\tfrac13\wp_{1111}+\tfrac23s_2,\\
 \wp_{14}&=\tfrac13\wp_{1112}-2\wp_{11}\wp_{12},\\

@@ -29,7 +29,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $L_3=\partial^3+q_1\partial+\frac12q_1'+q_0$ be the Lax operator of the Boussinesq hierarchy, with $q_1$ real and
+Let $L_3=\partial^3+q_1\partial+\frac12q_{1,x}+q_0$ be the Lax operator of the Boussinesq hierarchy, with $q_1$ real and
 $q_0=ip$ purely imaginary, so that $H=iL_3$ is self-adjoint on $L^2(\R)$. Following Gesztesy and Simon, we define the
 $\xi$-function of $H$ by the exponential Herglotz representation of the diagonal Green's function, and study it with
 the high-energy expansion of the companion paper. For smooth coefficients that are bounded with all derivatives, the
@@ -54,7 +54,7 @@ Green's function: its exponential Herglotz representation defines the $\xi$-func
 spectral shift function, and the high-energy expansion of the Green's function gives trace formulas and uniqueness
 theorems of Borg type \cite{GS}. This paper does the same for the third-order operator
 \[
-L_3=\partial^3+q_1\partial+\tfrac12q_1'+q_0
+L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0
 \]
 of the Boussinesq hierarchy, in the self-adjoint case: $q_1$ real and $q_0=ip$ with $p$ real, and $H=iL_3$. The
 companion paper \cite{Dpaper} supplies the ingredients: the diagonal Green's function as a differential on the
@@ -148,18 +148,21 @@ for other Lax operators. The search of the literature for this paper is not comp
 taken as new before it is finished.
 
 \section{The self-adjoint case}\label{sec:sa}
-Write $L_3=A+q_0$ with $A=\partial^3+q_1\partial+\frac12q_1'$. If $q_1$ is real, $A$ is formally skew-symmetric. So
+Write $L_3=A+q_0$ with $A=\partial^3+q_1\partial+\frac12q_{1,x}$. If $q_1$ is real, $A$ is formally skew-symmetric. So
 $H=iL_3$ is formally self-adjoint when $q_1$ is real and $q_0$ is purely imaginary. This is the operator of the
 ``bad'' Boussinesq equation studied by Deift, Tomei and Trubowitz \cite{DTT} on the line and by Badanin and Korotyaev
 \cite{BK1} with periodic coefficients.
 
 Throughout, $q_1$ is real and $q_0=ip$ with $p$ real, so that
 \[
-Hu=iu'''+iq_1u'+\tfrac i2q_1'u-pu .
+Hu=iu'''+iq_1u'+\tfrac i2q_{1,x}u-pu .
 \]
+Derivatives of the coefficients $q_0$, $q_1$, $p$ with respect to $x$ are written as subscripts, $q_{1,x}$, $q_{1,xx}$ and
+so on, and $q_1^{(j)}$ is the derivative of order $j$. For functions of one variable, such as $u$ here or a function of
+$\lambda$, a prime denotes the derivative.
 
 \begin{lemma}\label{lem:sa}
-If $q_1$, $q_1'$ and $p$ are bounded, $H$ is self-adjoint on the Sobolev space $W^{3,2}(\R)$.
+If $q_1$, $q_{1,x}$ and $p$ are bounded, $H$ is self-adjoint on the Sobolev space $W^{3,2}(\R)$.
 \end{lemma}
 
 \begin{proof}
@@ -192,7 +195,7 @@ $G_H(x,x',\lambda)$, the kernel of the resolvent, is continuous, and $g=G_H(\cdo
 $W^{2,2}(\R)$ of $(H-\lambda)g=\delta_{x'}$.
 
 \begin{lemma}[Weyl solutions]\label{lem:weyl}
-Let $q_1$, $q_1'$ and $p$ be bounded, and $\operatorname{Im}\lambda>0$.
+Let $q_1$, $q_{1,x}$ and $p$ be bounded, and $\operatorname{Im}\lambda>0$.
 \begin{enumerate}
 \item[(i)] $B(u,u)>0$ for $u\ne0$ in $N_-(\lambda)$ or in $N_+(\bar\lambda)$, and $B(u,u)<0$ for $u\ne0$ in
 $N_+(\lambda)$ or in $N_-(\bar\lambda)$.
@@ -210,7 +213,7 @@ functions of $\lambda$ in the upper half plane.
 (i) Let $Hu=\lambda u$, and let $I$ be an interval of length one. By the interpolation inequality for
 intermediate derivatives \cite[Ch.~5]{AF}, for every $\varepsilon>0$ there is $C_\varepsilon$ such that
 $\|f^{(k)}\|_{L^2(I)}\le\varepsilon\|f'''\|_{L^2(I)}+C_\varepsilon\|f\|_{L^2(I)}$ for $k=1,2$ and $f\in W^{3,2}(I)$; by
-translation, $C_\varepsilon$ does not depend on $I$. The equation gives $u'''=-i(\lambda+p)u-q_1u'-\frac12q_1'u$, so
+translation, $C_\varepsilon$ does not depend on $I$. The equation gives $u'''=-i(\lambda+p)u-q_1u'-\frac12q_{1,x}u$, so
 $\|u'''\|_{L^2(I)}\le K(\|u\|_{L^2(I)}+\|u'\|_{L^2(I)})$ with $K$ independent of $I$. With $\varepsilon K\le\frac12$ this gives
 $\|u'\|_{L^2(I)}\le C\|u\|_{L^2(I)}$, then the same for $u'''$ and $u''$, so $\|u\|_{W^{3,2}(I)}\le C\|u\|_{L^2(I)}$. By the
 Sobolev inequality on $I$, $\sup_I(|u|+|u'|+|u''|)\le C\|u\|_{L^2(I)}$. So if $u$ is square integrable near $-\infty$,
@@ -236,7 +239,7 @@ converges in the norm of bounded operators from $W^{-1,2}(\R)$ to $W^{2,2}(\R)$;
 and $H-\lambda$ is injective on $W^{2,2}(\R)$ (a solution of $(H-\lambda)u=0$ there lies in $W^{3,2}(\R)$ by the
 equation, and $\lambda$ is not real), so it is $(H-\lambda)^{-1}$. Hence $g=(H-\lambda)^{-1}\delta_{x'}$ is an analytic function of $\lambda$ with values in
 $W^{2,2}(\R)\subset C^1(\R)$, and $g(y)$, $g'(y)$ are analytic for every $y$. For $t<y<x'$ the equation gives
-$i\bigl(g''(y)-g''(t)\bigr)=\int_t^y\bigl((\lambda+p)g-iq_1g'-\frac i2q_1'g\bigr)ds$. Integrating over $t\in[y-1,y]$
+$i\bigl(g''(y)-g''(t)\bigr)=\int_t^y\bigl((\lambda+p)g-iq_1g'-\frac i2q_{1,x}g\bigr)ds$. Integrating over $t\in[y-1,y]$
 expresses $ig''(y)$ as $i\bigl(g'(y)-g'(y-1)\bigr)$ plus a double integral of an analytic integrand, so $g''(y)$ is
 analytic as well. The jet at $x'$ from the left is the jet at $y$ multiplied by the transfer matrix of the equation
 from $y$ to $x'$, which is an entire function of $\lambda$. The same argument applies from the right.
@@ -258,7 +261,7 @@ $r\equiv m$ and purely imaginary for $r\not\equiv m\pmod 2$.
 \end{lemma}
 
 \begin{proof}
-$L_3^*=-\partial^3-\partial\circ q_1+\frac12q_1'+\bar q_0=-\partial^3-q_1\partial-\frac12q_1'-q_0=-L_3$. A monic cube root of
+$L_3^*=-\partial^3-\partial\circ q_1+\frac12q_{1,x}+\bar q_0=-\partial^3-q_1\partial-\frac12q_{1,x}-q_0=-L_3$. A monic cube root of
 $L_3$ is unique: if $A$ and $B=A+C$ both have the leading term $\partial$ and $A^3=B^3$, and $C$ has the leading term
 $c\,\partial^k$ with $k\le0$ and $c\ne0$, then $B^3-A^3$ has the leading term $3c\,\partial^{k+2}\ne0$. The operator
 $A=-(L_3^{1/3})^*$ has the leading term $\partial$ and $A^3=-\bigl((L_3^{1/3})^3\bigr)^*=-L_3^*=L_3$, so
@@ -344,11 +347,11 @@ to be set up on $\R$ directly. Check the literature on deficiency indices of thi
 before writing this. (b) Lemma~\ref{lem:adj} is proved above, and checked exactly for $r=1,2,4,5,7,8$ by
 \texttt{spectral/checks/check\_reality\_flows.py}, which computes $L_3^{1/3}$ as a pseudo-differential series:
 $P_r^*=(-1)^rP_r$, and the flow $q_{1,t_r}$, $q_{0,t_r}$ is (real, imaginary) for odd $r$ and (imaginary, real) for
-even $r$. For example $q_{1,t_2}=2q_0'$, $q_{0,t_2}=-\frac16q_1'''-\frac23q_1q_1'$. (c) Lemma~\ref{lem:analytic} is
+even $r$. For example $q_{1,t_2}=2q_{0,x}$, $q_{0,t_2}=-\frac16q_{1,xxx}-\frac23q_1q_{1,x}$. (c) Lemma~\ref{lem:analytic} is
 proved above (added on 2026-12-16) and checked exactly for $m=1,2,4,5,7,8$ by
 \texttt{spectral/checks/check\_stationary\_analytic.py}, with the same pseudo-differential series: the linear parts
 of $E_1^{(m)}$ and $E_0^{(m)}$ agree with the remainder formula of the proof, the determinant is $3^{1-m}$ (for
-example $E_1^{(4)}=\frac23q_0'''+\dots$, $E_0^{(4)}=-\frac1{18}q_1^{(5)}+\frac13q_0''''+\dots$), and the terms of higher
+example $E_1^{(4)}=\frac23q_{0,xxx}+\dots$, $E_0^{(4)}=-\frac1{18}q_{1,xxxxx}+\frac13q_{0,xxxx}+\dots$), and the terms of higher
 degree contain only the lower derivatives stated in the proof. That the stationary equations of a Gelfand--Dickey
 hierarchy are in normal form is surely known; the literature was not searched for it.
 \end{status}
@@ -377,7 +380,7 @@ Herglotz function, and so is $G_0$. For a Herglotz function $G$ we write $\log G
 $0<\operatorname{Im}\log G<\pi$, and $\log(G_H/G_0)$ for $\log G_H-\log G_0$.
 
 \begin{lemma}[exponential representation]\label{lem:exp}
-Let $q_1$, $q_1'$ and $p$ be bounded. For every $x$ the limit
+Let $q_1$, $q_{1,x}$ and $p$ be bounded. For every $x$ the limit
 \[
 \xi(\lambda,x)=\frac1\pi\lim_{\varepsilon\downarrow0}\arg G_H(x,x,\lambda+i\varepsilon)\in[0,1]
 \]
@@ -403,7 +406,7 @@ The next theorem gives the boundary values of $G_H$ on the real axis at high ene
 \cite[Theorem 6.3]{Dpaper}, which holds in closed sectors that avoid the real $\lambda$-axis, to the closed upper half
 plane. Let $a_k$ be the coefficients of \cite[Theorem 6.1]{Dpaper}: differential polynomials in $q_0,q_1$ with
 \[
-a_2=1,\quad a_3=0,\quad a_4=\tfrac13q_1,\quad a_5=\tfrac23q_0,\quad a_6=0,\quad a_7=\tfrac49q_0q_1+\tfrac29q_0'' .
+a_2=1,\quad a_3=0,\quad a_4=\tfrac13q_1,\quad a_5=\tfrac23q_0,\quad a_6=0,\quad a_7=\tfrac49q_0q_1+\tfrac29q_{0,xx} .
 \]
 
 \begin{theorem}\label{thm:boundary}
@@ -499,7 +502,7 @@ $G_H(x,x,-iy)=-i\,G_{L_3}(x,x,-y)\sim-\frac i3\sum_ka_k(-y^{1/3})^{-k}$. So $\ov
 $\zeta_+^{-k}=(i\kappa)^{-k}$.
 \end{proof}
 
-Parts (i) to (iii) use only that $q_1$, $q_1'$ and $p$ are bounded: take $T_N=1$ in the proof. The free operator
+Parts (i) to (iii) use only that $q_1$, $q_{1,x}$ and $p$ are bounded: take $T_N=1$ in the proof. The free operator
 has $\Pi^s=DVE_AV^{-1}D^{-1}$ and $G_0=\frac i3\zeta_+^{-2}$, the first term of (iv).
 
 \begin{corollary}[$\xi$ on the real axis]\label{cor:xi}
@@ -511,10 +514,10 @@ with the continuous and positive density $\frac1\pi\operatorname{Im}G_H(x,x,\lam
 is continuous in $\lambda$, and with $s=\operatorname{sgn}\lambda$, as $|\lambda|\to\infty$,
 \begin{equation}\label{eq:xiexp}
 \xi=\xi_0+s\,\frac{\sqrt3}{6\pi}\,q_1\,|\lambda|^{-2/3}-s\,\frac{\sqrt3}{36\pi}\,q_1^2\,|\lambda|^{-4/3}
--\frac{\sqrt3}{9\pi}\,(p''+q_1p)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3}),
+-\frac{\sqrt3}{9\pi}\,(p_{xx}+q_1p)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3}),
 \end{equation}
 uniformly in $x$.
-\item[(iii)] $\xi(\lambda,x)+\xi(-\lambda,x)-1=-\frac{2\sqrt3}{9\pi}\,(p''+q_1p)(x)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3})$.
+\item[(iii)] $\xi(\lambda,x)+\xi(-\lambda,x)-1=-\frac{2\sqrt3}{9\pi}\,(p_{xx}+q_1p)(x)\,|\lambda|^{-5/3}+O(|\lambda|^{-7/3})$.
 \item[(iv)] In general $\log(G_H/G_0)\sim\sum_{j\ge2}d_j(x)\,\kappa^{-j}$ with real differential polynomials $d_j$ in
 $q_1$ and $p$, and
 \[
@@ -522,7 +525,7 @@ $q_1$ and $p$, and
 \]
 where $\epsilon_j=0$ if $3$ divides $j$; for $\lambda\to+\infty$, $\epsilon_j=1$ if $j\equiv1$ and $-1$ if
 $j\equiv2\pmod3$; for $\lambda\to-\infty$, $\epsilon_j=1$ if $j\equiv1,2$ and $-1$ if $j\equiv4,5\pmod6$. The first
-coefficients are $d_2=-\frac13q_1$, $d_3=-\frac23p$, $d_4=-\frac1{18}q_1^2$ and $d_5=\frac29(p''+q_1p)$. The odd part of
+coefficients are $d_2=-\frac13q_1$, $d_3=-\frac23p$, $d_4=-\frac1{18}q_1^2$ and $d_5=\frac29(p_{xx}+q_1p)$. The odd part of
 $\xi-\xi_0$ contains only the even $j$, and the even part only the odd $j$.
 \end{enumerate}
 \end{corollary}
@@ -535,7 +538,7 @@ $\lambda$. (ii) By Theorem~\ref{thm:boundary}(iv) with $N=7$,
 $G_H/G_0=1+a_4\zeta_+^{-2}+a_5\zeta_+^{-3}+a_7\zeta_+^{-5}+O(\zeta_+^{-6})$, so
 \begin{equation}\label{eq:logexp}
 \log\frac{G_H}{G_0}=a_4\zeta_+^{-2}+a_5\zeta_+^{-3}-\tfrac12a_4^2\zeta_+^{-4}+c_5\zeta_+^{-5}+O(\zeta_+^{-6}),\qquad
-c_5=a_7-a_4a_5=\tfrac{2i}9(p''+q_1p),
+c_5=a_7-a_4a_5=\tfrac{2i}9(p_{xx}+q_1p),
 \end{equation}
 uniformly for $\operatorname{Im}\lambda\ge0$, and $\pi(\xi-\xi_0)$ is the imaginary part on the real axis. There
 $\zeta_+=|\lambda|^{1/3}e^{-is\pi/6}$, so $\zeta_+^{-2}$ and $\zeta_+^{-4}$ have the imaginary parts
@@ -556,12 +559,12 @@ Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}, and $q_0=ip$. For every $
 \item[(i)] As $y\to\infty$,
 \[
 \int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda
-=\tfrac23\,p(x)+\tfrac29\,(p''+q_1p)(x)\,y^{-2/3}+O(y^{-4/3}).
+=\tfrac23\,p(x)+\tfrac29\,(p_{xx}+q_1p)(x)\,y^{-2/3}+O(y^{-4/3}).
 \]
 \item[(ii)] As $R\to\infty$,
 \[
 \int_{-R}^{R}\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda
-=\tfrac23\,p(x)+\frac{\sqrt3}{3\pi}\,(p''+q_1p)(x)\,R^{-2/3}+O(R^{-4/3}).
+=\tfrac23\,p(x)+\frac{\sqrt3}{3\pi}\,(p_{xx}+q_1p)(x)\,R^{-2/3}+O(R^{-4/3}).
 \]
 In particular $\lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23\operatorname{Im}q_0(x)$.
 \item[(iii)] As $y\to\infty$,
@@ -578,10 +581,10 @@ determined by the even part of $\xi-\xi_0$ and $q_1$ by the odd part.
 (i) By \eqref{eq:exact} the integral is $y\operatorname{Im}\log(G_H/G_0)(x,x,iy)$. At $\lambda=iy$ we have $z=y$ and
 $\zeta_+=y^{1/3}>0$, and for large $y$ the difference of the two logarithms is the principal logarithm of the
 quotient. In \eqref{eq:logexp} the coefficients $a_4$ and $a_4^2$ are real, and $a_5=\frac{2i}3p$ and $c_5$ are
-purely imaginary. So $\operatorname{Im}\log(G_H/G_0)(iy)=\frac23p\,y^{-1}+\frac29(p''+q_1p)\,y^{-5/3}+O(y^{-7/3})$; the coefficient of $y^{-2}$ is real by Theorem~\ref{thm:boundary}(v).
+purely imaginary. So $\operatorname{Im}\log(G_H/G_0)(iy)=\frac23p\,y^{-1}+\frac29(p_{xx}+q_1p)\,y^{-5/3}+O(y^{-7/3})$; the coefficient of $y^{-2}$ is real by Theorem~\ref{thm:boundary}(v).
 
 (ii) Let $e(\lambda)=(\xi-\xi_0)(\lambda)+(\xi-\xi_0)(-\lambda)$ for $\lambda>0$. Then $|e|\le2$, and by
-Corollary~\ref{cor:xi}(iii) $e(\lambda)=-\frac{2\sqrt3}{9\pi}(p''+q_1p)\lambda^{-5/3}+O(\lambda^{-7/3})$, so $e$ is
+Corollary~\ref{cor:xi}(iii) $e(\lambda)=-\frac{2\sqrt3}{9\pi}(p_{xx}+q_1p)\lambda^{-5/3}+O(\lambda^{-7/3})$, so $e$ is
 integrable on $(0,\infty)$. The kernel in (i) is even, so the integral in (i) is
 $\int_0^\infty e(\lambda)\,y^2(\lambda^2+y^2)^{-1}d\lambda$, which tends to $\int_0^\infty e\,d\lambda$ by dominated
 convergence. Hence $\int_0^\infty e\,d\lambda=\frac23p(x)$, and
@@ -610,7 +613,7 @@ $a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}$ of $\xi-\xi_0$ contributes
 =2a\,y^{-2/3}\int_0^\infty\frac{t^{1/3}\,dt}{1+t^2}=\frac{2\pi}{\sqrt3}\,a\,y^{-2/3}
 \]
 to $\log(G_H/G_0)(iy)$, and with $a=\frac{\sqrt3}{6\pi}q_1$ from \eqref{eq:xiexp} this is the term $a_4y^{-2/3}$ of
-\eqref{eq:logexp}. In the same way the even tail $b|\lambda|^{-5/3}$, $b=-\frac{\sqrt3}{9\pi}(p''+q_1p)$, contributes
+\eqref{eq:logexp}. In the same way the even tail $b|\lambda|^{-5/3}$, $b=-\frac{\sqrt3}{9\pi}(p_{xx}+q_1p)$, contributes
 $-\frac{2\pi}{\sqrt3}\,b\,y^{-2/3}$ to the left side of (i), which is the second term there.
 
 \subsection*{The spectrum at high energy}
@@ -619,11 +622,11 @@ For real $\lambda$ the form $B(u,v)$ of two solutions of $Hu=\lambda u$ does not
 real axis at high energy, not only its diagonal, and the spectral resolution of $H$ there. No smoothness,
 periodicity or decay of the coefficients is needed. Let
 \[
-M=\max\Bigl(\|q_1\|_\infty^{1/2},\ \bigl(\|q_1'\|_\infty+\|p\|_\infty\bigr)^{1/3}\Bigr).
+M=\max\Bigl(\|q_1\|_\infty^{1/2},\ \bigl(\|q_{1,x}\|_\infty+\|p\|_\infty\bigr)^{1/3}\Bigr).
 \]
 
 \begin{theorem}[spectrum at high energy]\label{thm:ac}
-Let $q_1$ and $p$ be real, with $q_1$, $q_1'$ and $p$ bounded. There is an absolute constant $C$ such that the
+Let $q_1$ and $p$ be real, with $q_1$, $q_{1,x}$ and $p$ bounded. There is an absolute constant $C$ such that the
 following holds for every real $\lambda\ne0$ with $|\lambda|\ge CM^3$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$, and
 write $w_u=(u,u',u'')$ for the jet of a solution.
 \begin{enumerate}
@@ -670,7 +673,7 @@ spectrum is purely absolutely continuous and of multiplicity one.
 \emph{Scaling.} For $s>0$ let $\tilde q_1(x)=s^2q_1(sx)$, $\tilde p(x)=s^3p(sx)$ and $\tilde u(x)=u(sx)$. Then
 $\tilde H\tilde u=s^3(Hu)(s\,\cdot)$, the form $B$ is multiplied by $s^2$, and $\tilde M=sM$. All statements are
 invariant under this change, with $\lambda$ replaced by $s^3\lambda$. With $s=1/M$ it is enough to prove them for
-$\|q_1\|_\infty$, $\|q_1'\|_\infty$, $\|p\|_\infty\le1$ and $|\lambda|\ge C$. If $M=0$, $H$ is the free operator and
+$\|q_1\|_\infty$, $\|q_{1,x}\|_\infty$, $\|p\|_\infty\le1$ and $|\lambda|\ge C$. If $M=0$, $H$ is the free operator and
 everything below holds for all $\lambda\ne0$.
 
 \emph{(i).} We use the proof of Theorem~\ref{thm:boundary} with $T_N=1$: for $w=DVv$ the equation is
@@ -837,7 +840,7 @@ Schr\"odinger case. Badanin and Korotyaev \cite{BK1,BK3} treat the spectrum, its
 function of this operator with periodic coefficients; they do not use the diagonal Green's function. Gesztesy,
 Race, Unterkofler and Weikard \cite{GRUW} treat Miura transformations, not spectral trace formulas (from the zbMATH
 summary). The trace formulas of \cite[Lemma 6.5]{DGU1} are algebraic: they express the symmetric functions of the
-Dirichlet points as differential polynomials in $q_0,q_1$ (for $m=2$: $\mu_1=\frac16q_1'+q_0$ up to constants, which
+Dirichlet points as differential polynomials in $q_0,q_1$ (for $m=2$: $\mu_1=\frac16q_{1,x}+q_0$ up to constants, which
 for the genus-one potential of Proposition~\ref{prop:g1} is $-\frac12W'(x)$, so $\lambda=i\mu_1$ is off the real
 axis). McKean \cite{McK} and Badanin and Korotyaev \cite{BK2} have trace formulas for Dirichlet-type eigenvalues.
 Still to read before claiming anything: Gesztesy, Race and Weikard on Boussinesq-type systems, and papers citing
@@ -867,14 +870,14 @@ For $j=0$ this is Theorem~\ref{thm:trace}(ii), since $D_0=0$ and $d_3=-\frac23p$
 $D_1(R)=\frac{\sqrt3}{4\pi}q_1R^{4/3}-\frac{\sqrt3}{12\pi}q_1^2R^{2/3}$, and by Lemma~\ref{lem:d8} below
 \[
 \lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda\,(\xi-\xi_0)\,d\lambda-D_1(R)\Bigr]
-=-\frac{108p^2+16q_1^3+60q_1q_1''+45q_1'^2+12q_1''''}{324}.
+=-\frac{108p^2+16q_1^3+60q_1q_{1,xx}+45q_{1,x}^2+12q_{1,xxxx}}{324}.
 \]
 For $j=2$, $D_2(R)=\frac{\sqrt3}{2\pi}\bigl(-\frac32d_5R^{4/3}+3d_7R^{2/3}\bigr)$ with $d_7$ from
 Lemma~\ref{lem:d8}, and the limit is
 \[
 \begin{aligned}
--d_9=\tfrac1{162}\bigl(&36p^3+16pq_1^3+60pq_1q_1''+45pq_1'^2+12pq_1''''+80p'q_1q_1'+28p'q_1'''\\
-&+36p''q_1^2+52p''q_1''+48p'''q_1'+24p''''q_1+4p^{(6)}\bigr).
+-d_9=\tfrac1{162}\bigl(&36p^3+16pq_1^3+60pq_1q_{1,xx}+45pq_{1,x}^2+12pq_{1,xxxx}+80p_xq_1q_{1,x}+28p_xq_{1,xxx}\\
+&+36p_{xx}q_1^2+52p_{xx}q_{1,xx}+48p_{xxx}q_{1,x}+24p_{xxxx}q_1+4p_{xxxxxx}\bigr).
 \end{aligned}
 \]
 \end{theorem}
@@ -1259,7 +1262,7 @@ Proved above. Tested by \texttt{spectral/checks/check\_xi\_boundary.py} (40 digi
 $q_1=3$, $p=0.7$: the remainders after the terms in $|\lambda|^{-2/3}$ and $|\lambda|^{-4/3}$ of \eqref{eq:xiexp},
 times $|\lambda|^{5/3}$, tend to $-0.12864$ at $\pm\lambda$ for $\lambda=10^3,\dots,10^{11}$, and the even part
 $\xi(\lambda)+\xi(-\lambda)-1$ times $|\lambda|^{5/3}$ tends to $-0.25729$, which is
-$-\frac{2\sqrt3}{9\pi}(p''+q_1p)$ as in Corollary~\ref{cor:xi}(iii); the integral in Theorem~\ref{thm:trace}(ii),
+$-\frac{2\sqrt3}{9\pi}(p_{xx}+q_1p)$ as in Corollary~\ref{cor:xi}(iii); the integral in Theorem~\ref{thm:trace}(ii),
 computed over $(0,10^8)$ plus the tail, is $0.466666666663$ against $\frac23p=0.466666666667$. Genus one
 (Proposition~\ref{prop:g1}): the same remainders, times $|\lambda|^{5/3}$, are below $5\cdot10^{-6}$ at
 $\lambda=10^4$ and decrease like $\lambda^{-1}$, at four values of $W(x)$. For smooth coefficients that are not
@@ -1433,7 +1436,7 @@ with the $a_k$ of Theorem~\ref{thm:boundary}. In particular
 \[
 w(\lambda)=\zeta_+-\frac{\langle q_1\rangle}{3\zeta_+}-\frac{i\langle p\rangle}{3\zeta_+^2}
 -\frac{i\langle q_1p\rangle}{9\zeta_+^4}
-+\Bigl(\frac{\langle q_1^3\rangle}{81}+\frac{\langle p^2\rangle}9-\frac{\langle q_1'^2\rangle}{108}\Bigr)\zeta_+^{-5}
++\Bigl(\frac{\langle q_1^3\rangle}{81}+\frac{\langle p^2\rangle}9-\frac{\langle q_{1,x}^2\rangle}{108}\Bigr)\zeta_+^{-5}
 +O(\zeta_+^{-6}).
 \]
 \end{enumerate}
@@ -1476,10 +1479,10 @@ to a constant $c$. To see that $e^c=1$, use the proof of Theorem~\ref{thm:bounda
 first row of the equation gives $(\log v_1)'=\zeta+(\Lambda_N)_{11}+O(\zeta^{-N})$ with $(\Lambda_N)_{11}=O(\zeta^{-1})$.
 The matrix $DVT_N$ has period one, so $v(x+1)=\rho_-v(x)$, and
 $\log\rho_-=\zeta+\int_0^1(\Lambda_N)_{11}dx+O(\zeta^{-N})=\zeta+O(\zeta^{-1})$ modulo $2\pi i$. In the special case,
-$a_4=\frac13q_1$, $a_5=\frac23q_0$, $a_6=0$ and $a_7=\frac49q_0q_1+\frac29q_0''$; and $a_8$, the coefficient of
+$a_4=\frac13q_1$, $a_5=\frac23q_0$, $a_6=0$ and $a_7=\frac49q_0q_1+\frac29q_{0,xx}$; and $a_8$, the coefficient of
 $\zeta^{-6}$ in $\exp\sum_kb_k\zeta^{-k}$ with $b_k=i^kd_k$, is
-$-\frac5{81}q_1^3-\frac59p^2-\frac1{324}(60q_1q_1''+45q_1'^2+12q_1'''')$ by Lemma~\ref{lem:d8}, whose average is
-$-\frac5{81}\langle q_1^3\rangle-\frac59\langle p^2\rangle+\frac5{108}\langle q_1'^2\rangle$.
+$-\frac5{81}q_1^3-\frac59p^2-\frac1{324}(60q_1q_{1,xx}+45q_{1,x}^2+12q_{1,xxxx})$ by Lemma~\ref{lem:d8}, whose average is
+$-\frac5{81}\langle q_1^3\rangle-\frac59\langle p^2\rangle+\frac5{108}\langle q_{1,x}^2\rangle$.
 \end{proof}
 
 For the free operator $w=\zeta_+$, and for $\lambda>0$ part (ii) gives $\nu((0,\lambda))=\lambda^{1/3}/(2\pi)$, the
@@ -1551,9 +1554,9 @@ T(\lambda)=\frac{\overline{D(\lambda)}}{D(\lambda)},\qquad|T(\lambda)|=1 .
 with the logarithm that tends to zero. In particular
 \[
 \log D=-\frac{\int q_1}{3\zeta_+}-\frac{i\int p}{3\zeta_+^2}-\frac{i\int q_1p}{9\zeta_+^4}
-+\Bigl(\frac{\int q_1^3}{81}+\frac{\int p^2}9-\frac{\int q_1'^2}{108}\Bigr)\zeta_+^{-5}+O(\zeta_+^{-6}).
++\Bigl(\frac{\int q_1^3}{81}+\frac{\int p^2}9-\frac{\int q_{1,x}^2}{108}\Bigr)\zeta_+^{-5}+O(\zeta_+^{-6}).
 \]
-\item[(vi)] Let $H_0=i\partial^3$ and $V=H-H_0=iq_1\partial+\frac i2q_1'-p$. For $\operatorname{Im}\lambda>0$ the
+\item[(vi)] Let $H_0=i\partial^3$ and $V=H-H_0=iq_1\partial+\frac i2q_{1,x}-p$. For $\operatorname{Im}\lambda>0$ the
 operators $V(H_0-\lambda)^{-1}$ and $(H-\lambda)^{-1}-(H_0-\lambda)^{-1}$ are of trace class on $L^2(\R)$,
 \[
 \operatorname{tr}\bigl((H-\lambda)^{-1}-(H_0-\lambda)^{-1}\bigr)=\int_\R\bigl(G_H(x,x,\lambda)-G_0(\lambda)\bigr)\,dx,
@@ -1631,8 +1634,11 @@ $\|\vartheta\|_2(2\tau)^{-1/2}$. The third has the kernel $-if(x)e^{\tau x}\cdot
 otherwise, so it has rank one and norm at most $\|f\|_2e^{-\tau}(2\tau)^{-1/2}$. Hence $f\,(-i\partial+i\tau)^{-2}$ is of
 trace class, with trace norm $O(1/\tau)$. Now
 \[
-VR_0=-q_1\,(-i\partial+i\tau)^{-2}\,m_1(-i\partial)+\bigl(\tfrac i2q_1'-p\bigr)(-i\partial+i\tau)^{-2}\,m_0(-i\partial),
-\qquad m_1(k)=\frac{k(k+i\tau)^2}{k^3-\lambda},\quad m_0(k)=\frac{(k+i\tau)^2}{k^3-\lambda},
+VR_0=-q_1\,(-i\partial+i\tau)^{-2}\,m_1(-i\partial)+\bigl(\tfrac i2q_{1,x}-p\bigr)(-i\partial+i\tau)^{-2}\,m_0(-i\partial),
+\]
+where
+\[
+m_1(k)=\frac{k(k+i\tau)^2}{k^3-\lambda},\quad m_0(k)=\frac{(k+i\tau)^2}{k^3-\lambda},
 \]
 and $m_1$, $m_0$ are bounded, and analytic in $\lambda$ for the supremum norm. So $VR_0$ is of trace class and analytic
 in $\lambda$ in the trace norm. For $\lambda=i\tau^3$ we have $m_1(\tau s)=s(s+i)^2/(s^3-i)$ and
@@ -1666,7 +1672,7 @@ real energies that are not covered by Theorem~\ref{thm:ac}. The
 $A_k$ are constants of motion of the hierarchy, in the sense that the time derivative of $a_k$ along
 each flow is a total derivative: this holds for periodic coefficients by the remark after
 Proposition~\ref{prop:avg}, and so it is an identity between differential polynomials. The first that is not
-linear or bilinear is $-5A_8=\int\bigl(\frac{25}{81}q_1^3+\frac{25}9p^2-\frac{25}{108}q_1'^2\bigr)dx$, a multiple of
+linear or bilinear is $-5A_8=\int\bigl(\frac{25}{81}q_1^3+\frac{25}9p^2-\frac{25}{108}q_{1,x}^2\bigr)dx$, a multiple of
 the Hamiltonian of the Boussinesq equation. These are the coefficients of $G_H$, not of $\log G_H$: the
 $\xi$-function tends to $\xi_0$ exponentially fast as $|x|\to\infty$, but the trace formulas of
 Theorem~\ref{thm:higher}, integrated over $x$, give $\int d_{3j+3}\,dx$, and $\int d_6\,dx$ is not a constant of
@@ -1686,7 +1692,7 @@ $|3k^2|\varphi|^2-1|$ is at most $1.6\,k^{-2}$ on the whole line, which tests Th
 that are not periodic. (C) On the rays $\arg\lambda=0,\frac\pi2,\pi$ with $|\lambda|=10^3,10^4,10^5$ the remainder of
 $\log D$ after the term in $\zeta_+^{-5}$, times $|\zeta_+|^5$, decreases to $0.004$; times $|\zeta_+|^6$ it stays
 below $0.35$. (D) Exact, with the Euler operator: along
-$q_{1,t}=2q_0'$, $q_{0,t}=-\frac16q_1'''-\frac23q_1q_1'$ the time derivatives of $q_1$, $q_0$, $q_0q_1$ and of the
+$q_{1,t}=2q_{0,x}$, $q_{0,t}=-\frac16q_{1,xxx}-\frac23q_1q_{1,x}$ the time derivatives of $q_1$, $q_0$, $q_0q_1$ and of the
 density of $A_8$ are total derivatives, and that of $d_6$ is not. (E) Part (vi), added later on 2026-12-16: the
 determinant of $1+V(H_0-\lambda)^{-1}$, computed on $L^2(-a,a)$ from the kernel $V_xG_0(x,y)$ by the trapezoidal rule
 with $400$, $800$ and $1600$ intervals (observed order $2.00$) and one extrapolation, agrees with $D(\lambda)$ from
@@ -2417,9 +2423,9 @@ eigenvalue of $H$ with an eigenfunction that has no zero. Then $q_1$ and $p$ are
 (i) Let $\varphi=\exp\int(s+it)\,dx$ and $\sigma=s+it$. Then $\varphi'/\varphi=\sigma$, $\varphi''/\varphi=\sigma'+\sigma^2$ and
 $\varphi'''/\varphi=\sigma''+3\sigma\sigma'+\sigma^3$. The equation $H\varphi=\lambda_0\varphi$, divided by $i\varphi$, is
 \[
-\sigma''+3\sigma\sigma'+\sigma^3+q_1\sigma+\tfrac12q_1'+i(p+\lambda_0)=0 .
+\sigma''+3\sigma\sigma'+\sigma^3+q_1\sigma+\tfrac12q_{1,x}+i(p+\lambda_0)=0 .
 \]
-Its real part is $s''+3(ss'-tt')+s^3-3st^2+q_1s+\frac12q_1'=0$, and $q_1=3t^2-s^2-2s'$ solves it. Its imaginary part is
+Its real part is $s''+3(ss'-tt')+s^3-3st^2+q_1s+\frac12q_{1,x}=0$, and $q_1=3t^2-s^2-2s'$ solves it. Its imaginary part is
 $p+\lambda_0=-t''-3(st'+s't)-3s^2t+t^3-q_1t$, which is the formula for $p$. For $|x|\ge a$ the first formula gives
 $q_1=3\nu^2-\kappa^2=0$, and the second $p=-\lambda_0-2\kappa^2\nu-2\nu^3=-\lambda_0-8\nu^3=0$. There
 $|\varphi|$ is a constant times $e^{-\kappa|x|}$, so $\varphi\in L^2(\R)$.
@@ -2615,8 +2621,8 @@ Proposition~\ref{prop:conv} a necessary condition is that the expansion of $\xi$
 Added on 2026-12-16; this settles, in the negative, the question whether $\xi=\frac12$ on finitely many bands of
 multiplicity three forces algebro-geometric coefficients. The statement that the stationary equations can be solved
 for the highest derivatives is now Lemma~\ref{lem:analytic}, proved for every $m$ not divisible by three and checked
-by a script for $m\le8$; for $m=2$ the equations are $2q_0'+c_1q_1'=0$ and
-$-\frac16q_1'''-\frac23q_1q_1'+c_1q_0'=0$. Open: whether convergence of the expansion of $\xi$ at infinity, for one $x$
+by a script for $m\le8$; for $m=2$ the equations are $2q_{0,x}+c_1q_{1,x}=0$ and
+$-\frac16q_{1,xxx}-\frac23q_1q_{1,x}+c_1q_{0,x}=0$. Open: whether convergence of the expansion of $\xi$ at infinity, for one $x$
 or for all $x$, characterizes the algebro-geometric coefficients among the periodic ones.
 \end{status}
 
@@ -2630,13 +2636,13 @@ $q_1$ and $p$ was shown after Theorem~\ref{thm:trace}.
 
 \begin{lemma}\label{lem:d8}
 \begin{align*}
-d_6&=\tfrac1{324}\bigl(16q_1^3+60q_1q_1''+45q_1'^2+12q_1''''+108p^2\bigr),\qquad d_7=\tfrac2{27}\,q_1(p''+q_1p),\\
-d_8&=-\tfrac{11}{972}q_1^4-\tfrac19q_1^2q_1''-\tfrac{55}{324}q_1q_1'^2-\tfrac2{27}q_1q_1''''-\tfrac{35}{162}q_1'q_1'''\\
-&\quad-\tfrac{49}{324}q_1''^2-\tfrac1{81}q_1^{(6)}-\tfrac5{27}q_1p^2-\tfrac{10}{27}pp''-\tfrac7{27}p'^2 .
+d_6&=\tfrac1{324}\bigl(16q_1^3+60q_1q_{1,xx}+45q_{1,x}^2+12q_{1,xxxx}+108p^2\bigr),\qquad d_7=\tfrac2{27}\,q_1(p_{xx}+q_1p),\\
+d_8&=-\tfrac{11}{972}q_1^4-\tfrac19q_1^2q_{1,xx}-\tfrac{55}{324}q_1q_{1,x}^2-\tfrac2{27}q_1q_{1,xxxx}-\tfrac{35}{162}q_{1,x}q_{1,xxx}\\
+&\quad-\tfrac{49}{324}q_{1,xx}^2-\tfrac1{81}q_{1,xxxxxx}-\tfrac5{27}q_1p^2-\tfrac{10}{27}pp_{xx}-\tfrac7{27}p_x^2 .
 \end{align*}
 Hence, with $s=\operatorname{sgn}\lambda$, the expansion \eqref{eq:xiexp} continues with
 \[
-+\frac{\sqrt3}{27\pi}\,q_1(p''+q_1p)\,|\lambda|^{-7/3}-s\,\frac{\sqrt3}{2\pi}\,d_8\,|\lambda|^{-8/3}+O(|\lambda|^{-10/3}).
++\frac{\sqrt3}{27\pi}\,q_1(p_{xx}+q_1p)\,|\lambda|^{-7/3}-s\,\frac{\sqrt3}{2\pi}\,d_8\,|\lambda|^{-8/3}+O(|\lambda|^{-10/3}).
 \]
 \end{lemma}
 
@@ -2662,7 +2668,7 @@ $\lambda\to+\infty$ for every $x$.
 If (i) holds, then $H=H_0-p$, so $G_H(x,x,\lambda)=G_0(\lambda+p)$, which is (ii) with $c=p$. If (ii) holds, then
 $\xi(\lambda,x)=\frac56=\xi_0(\lambda)$ for $\lambda>|c|$. Assume (iii). In \eqref{eq:xiexp} the coefficient of
 $\lambda^{-2/3}$ is $\frac{\sqrt3}{6\pi}q_1(x)$, so $q_1=0$. Then the term with $\lambda^{-4/3}$ vanishes, and the
-coefficient of $\lambda^{-5/3}$ is $-\frac{\sqrt3}{9\pi}p''(x)$. So $p''=0$, and a bounded function with $p''=0$ is
+coefficient of $\lambda^{-5/3}$ is $-\frac{\sqrt3}{9\pi}p_{xx}(x)$. So $p_{xx}=0$, and a bounded function with $p_{xx}=0$ is
 constant.
 \end{proof}
 
@@ -2684,11 +2690,11 @@ The following are equivalent.
 If (i) holds, $H$ commutes with translations, so $G_H(x,x,\lambda)$ does not depend on $x$. If (ii) holds, then by
 the continuity in Corollary~\ref{cor:xi}(ii) the difference in (iii) vanishes for large $\lambda$. Assume (iii).
 Then the coefficients of $\lambda^{-2/3}$, $\lambda^{-5/3}$ and $\lambda^{-8/3}$ in the expansion of $\xi$ are constant
-functions of $x$: $q_1=c$, $p''+cp=k$, and $d_8$ is constant. If $c<0$, the only bounded solution of $p''+cp=k$ is
-the constant $k/c$. If $c=0$, a bounded solution of $p''=k$ exists only for $k=0$, and it is constant. If $c>0$, then
+functions of $x$: $q_1=c$, $p_{xx}+cp=k$, and $d_8$ is constant. If $c<0$, the only bounded solution of $p_{xx}+cp=k$ is
+the constant $k/c$. If $c=0$, a bounded solution of $p_{xx}=k$ exists only for $k=0$, and it is constant. If $c>0$, then
 $p=k/c+A\cos(\sqrt c\,x+\varphi)$, and by Lemma~\ref{lem:d8} with $q_1=c$
 \[
-d_8=-\tfrac{11}{972}c^4-\tfrac5{27}cp^2-\tfrac{10}{27}pp''-\tfrac7{27}p'^2
+d_8=-\tfrac{11}{972}c^4-\tfrac5{27}cp^2-\tfrac{10}{27}pp_{xx}-\tfrac7{27}p_x^2
 =\mathrm{const}+\tfrac49\,cA^2\cos^2(\sqrt c\,x+\varphi),
 \]
 which is constant only if $A=0$.
@@ -2708,14 +2714,14 @@ $(-2,-\frac13)$, where $G_H$ is a sum of two residues: the series $\sum_{j\le8}d
 that is $0.31\,|\kappa|^{-9}$ and $0.26\,|\kappa|^{-9}$ at $|\lambda|=10^6$ and $10^9$, on both half-axes. With Weyl
 solutions computed by integration: for $q_1=0$, $p=0.7$, $\xi(\lambda,x)=\xi_0(\lambda+0.7)$ to $10^{-15}$ at six values
 of $\lambda$; for $q_1=0$ and $p=\sin2\pi x+\frac12\cos(2\sqrt2\pi x)$, $(\xi-\xi_0)\lambda^{5/3}$ at $\lambda=10^5$
-agrees with $-\frac{\sqrt3}{9\pi}p''(x)$ to four digits at three values of $x$; for $q_1=9$, $p=\frac12+2\cos3x$,
+agrees with $-\frac{\sqrt3}{9\pi}p_{xx}(x)$ to four digits at three values of $x$; for $q_1=9$, $p=\frac12+2\cos3x$,
 $(\xi(\lambda,0)-\xi(\lambda,\frac\pi6))|\lambda|^{8/3}$ is $-4.40$ and $4.40$ at $\lambda=\pm10^5$, against the
 limits $\mp4.41$. Novelty not checked, and the literature on Borg-type theorems was not read for this draft: compare
 with the theorems of this type that Clark, Gesztesy, Holden and Levitan proved for matrix Schr\"odinger operators by
 trace formulas (reference to add after reading), and with what Badanin and Korotyaev prove in the periodic case
 \cite{BK1,BK2}. To do. (a) One point: if $\xi(\lambda,x_0)=\xi_0(\lambda)$ for almost every $\lambda$ at one $x_0$, then
-$G_H(x_0,x_0,\cdot)=G_0$ and $d_j(x_0)=0$ for all $j$; this gives $q_1(x_0)=p(x_0)=p''(x_0)=0$ and
-$4q_1''''(x_0)+15q_1'(x_0)^2=0$. It does not force $q_1=0$ and $p=0$: Theorem~\ref{thm:transform} and the example
+$G_H(x_0,x_0,\cdot)=G_0$ and $d_j(x_0)=0$ for all $j$; this gives $q_1(x_0)=p(x_0)=p_{xx}(x_0)=0$ and
+$4q_{1,xxxx}(x_0)+15q_{1,x}(x_0)^2=0$. It does not force $q_1=0$ and $p=0$: Theorem~\ref{thm:transform} and the example
 \eqref{eq:example} (answered on 2026-12-16). It does among constant
 coefficients, those of genus one and the solitons on a constant background
 (Propositions~\ref{prop:genusone}(iii) and~\ref{prop:soliton}(iv)), and by the same argument no pair in the
@@ -2742,7 +2748,7 @@ of the orders $r$ is even.
 
 \begin{proof}
 (i) Let $(Uf)(x)=\overline{f(2x_0-x)}$, an antiunitary involution. With $R\partial R=-\partial$ for the reflection $R$
-and $C\,i\,C=-i$ for the conjugation $C$, $RHR=-i\partial^3-i\hat q_1\partial-\frac i2\hat q_1'-\hat p$, and
+and $C\,i\,C=-i$ for the conjugation $C$, $RHR=-i\partial^3-i\hat q_1\partial-\frac i2\hat q_{1,x}-\hat p$, and
 $U H U=CRHRC=\hat H$. Hence $(\hat H-\lambda)^{-1}=U(H-\bar\lambda)^{-1}U$, whose kernel is
 $\overline{G_H(2x_0-x,2x_0-x',\bar\lambda)}=G_H(2x_0-x',2x_0-x,\lambda)$. (ii) By Corollary~\ref{cor:xi}(iv) and
 Theorem~\ref{thm:boundary}(iv), $d_j(x_0)$ is determined by $G_H(x_0,x_0,\cdot)$, so by (i) it is the same for $H$
@@ -2754,7 +2760,7 @@ change of sign.
 This is the counterpart of the same fact for Schr\"odinger operators, where $G(x_0,x_0,\cdot)$ is unchanged by the
 reflection $V(x)\mapsto V(2x_0-x)$. It shows why the coefficients $d_j(x_0)$, which $\xi(\cdot,x_0)$ determines, cannot
 give the whole jet of $(q_1,p)$ at $x_0$: the odd derivatives enter only through even combinations, such as
-$q_1'^2$ in $d_6$ and $p'q_1q_1'$ in $d_9$.
+$q_{1,x}^2$ in $d_6$ and $p_xq_1q_{1,x}$ in $d_9$.
 
 \begin{status}
 Proved above; added on 2026-12-16. Tested by the script \texttt{check\_one\_point.py} in \texttt{spectral/checks}:
@@ -2812,12 +2818,12 @@ point $x_0$ only for $q_1=p=0$.
 \begin{proof}
 (i) Let $Q=\alpha\partial^2+b_1\partial+b_0$ commute with $L_3$, with smooth functions $\alpha$, $b_1$, $b_0$. The
 coefficient of $\partial^4$ in $[Q,L_3]$ is $-3\alpha'$; if $\alpha$ is constant, that of $\partial^3$ is $-3b_1'$; and
-if $b_1$ is constant too, that of $\partial^2$ is $2\alpha q_1'-3b_0'$. So $\alpha$ and $b_1$ are constants and
+if $b_1$ is constant too, that of $\partial^2$ is $2\alpha q_{1,x}-3b_0'$. So $\alpha$ and $b_1$ are constants and
 $b_0=\frac23\alpha q_1+c$. If $Q=Q^*$ has order two, then $\alpha\ne0$ and $c$ are real and $b_1=i\alpha\gamma$ with real
 $\gamma$, so $Q=\alpha Q_\gamma+c$; the curves of $Q$ and of $Q_\gamma$ differ by the map
 $\eta\mapsto\alpha\eta+c$, which preserves singular points. Now $[Q_\gamma,L_3]=0$ is the pair of equations
 \[
-2q_0'+i\gamma q_1'=0,\qquad-\tfrac16q_1'''-\tfrac23q_1q_1'+i\gamma q_0'=0 .
+2q_{0,x}+i\gamma q_{1,x}=0,\qquad-\tfrac16q_{1,xxx}-\tfrac23q_1q_{1,x}+i\gamma q_{0,x}=0 .
 \]
 With $q_0=ip$ the first is $p=-\frac\gamma2q_1+p_0$, and with $q_1=-3w+\frac34\gamma^2$ the second becomes
 $w'''=12ww'$, so that $w''=6w^2-\frac12g_2$ and $w'^2=4w^3-g_2w-g_3$ with real constants $g_2$, $g_3$. Computing
@@ -2873,7 +2879,7 @@ because in genus one the curve leaves only the translation free.
 Proved above; added on 2026-12-16, in place of a sentence after Proposition~\ref{prop:sheets} that only expected it.
 The algebraic identities of the proof are checked exactly by the script \texttt{check\_genus\_one\_unique.py} in
 \texttt{spectral/checks}: the three leading coefficients of $[\alpha\partial^2+b_1\partial+b_0,L_3]$ and the
-commutator $[b_1\partial+c,L_3]=b_1(q_1'\partial+\frac12q_1''+q_0')$; the reduction of the stationary equations to
+commutator $[b_1\partial+c,L_3]=b_1(q_{1,x}\partial+\frac12q_{1,xx}+q_{0,x})$; the reduction of the stationary equations to
 $w'''=12ww'$ (the equations themselves are checked against the commutator by
 \texttt{check\_stationary\_analytic.py}); the curve $\mathcal F_{Q_\gamma}$ and its form in the coordinates $\mu$, $y$;
 the comparison of coefficients in $\mathcal F_{\tilde Q}(\lambda,\alpha\eta+\beta)=\alpha^3\mathcal F_Q$; and the curve for
@@ -3432,7 +3438,7 @@ G_{H^\sharp}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot),\qquad\xi_{H^\sharp}(\cdot,x_0)=\
 \]
 while $q_1^\sharp(x_0)=q_1(x_0)$, $p^\sharp(x_0)=p(x_0)$ and
 \[
-(q_1^\sharp)'(x_0)=q_1'(x_0)-12\nu .
+q_{1,x}^\sharp(x_0)=q_{1,x}(x_0)-12\nu .
 \]
 So for every pair $(q_1,p)$ and every $x_0$ there are infinitely many pairs of the same kind with the same
 $\xi(\cdot,x_0)$.
@@ -3515,7 +3521,7 @@ the Green's functions, at $\lambda_0$ by continuity. With $(\log\tau)'=-|f|^2/\t
 \]
 and $(\log\tau)''(x_0)=0$. The derivative of $\operatorname{Im}(f'\bar f)/\tau$ is
 $\operatorname{Im}(f''\bar f)/\tau+\operatorname{Im}(f'\bar f)|f|^2/\tau^2$, which vanishes at $x_0$. Different $\nu$
-give different values of $(q_1^\sharp)'(x_0)$.
+give different values of $q_{1,x}^\sharp(x_0)$.
 
 (iv) Let $f(x+1)=\rho f(x)$. Since $f\in N_+(\lambda_0)$, $0<|\rho|<1$ and $\tau(x+1)=|\rho|^2\tau(x)$, so the functions
 in \eqref{eq:tau} are periodic. Let $u$ be a Floquet solution at $\lambda$ with the multiplier $r$, and
@@ -3555,7 +3561,7 @@ $-\frac{i}{3k^2}\frac{2\operatorname{Im}a}{(k-a)(k-\bar a)}=-\frac d{d\lambda}\l
 and to the same with $b$ in place of $a$ at $-\infty$, where $f\sim-e^{ibx}$. As $x$ goes from $-\infty$ to $+\infty$, $e^{-ikx}\psi_-^\sharp$
 goes from $\frac{k-b}{k-\bar b}$ to $\frac{k-a}{k-\bar a}$, and $D$ is the quotient.
 
-\emph{What $\xi(\cdot,x_0)$ determines.} By (iii) the function $\xi(\cdot,x_0)$ does not determine $q_1'(x_0)^2$, and the
+\emph{What $\xi(\cdot,x_0)$ determines.} By (iii) the function $\xi(\cdot,x_0)$ does not determine $q_{1,x}(x_0)^2$, and the
 transformation can be repeated with other $\lambda_0$, always with a solution that vanishes at $x_0$. With
 Proposition~\ref{prop:onepoint} this answers the question raised there: $\xi$ at one point is far from determining
 bounded coefficients up to a reflection. The uniqueness statements of Propositions~\ref{prop:genusone},
@@ -3745,7 +3751,7 @@ Propositions~\ref{prop:onepoint} and~\ref{prop:soliton}. Tested by the script \t
 \texttt{spectral/checks}.
 Exact, for arbitrary coefficients (jets as independent symbols; $g$ arbitrary in the first): \eqref{eq:sharp} and \eqref{eq:sharp2} modulo $B(f,f)+2\nu\tau$ (with the factor
 $4$ in place of $3$ in $q_1^\sharp$ the identity fails), and the values at a zero of $f$. The example \eqref{eq:example}: $\tau$, $q_1^\sharp$ and $[P_4+r^2P_2,L_3^\sharp]=0$ exactly, and
-$d_6=d_7=d_8=0$ at $x=0$ although $(q_1^\sharp)'(0)=-12r^3$ and $(q_1^\sharp)''''(0)=-540r^6$; from the monodromy matrix of $H^\sharp$ with period one, at four $\lambda$, the
+$d_6=d_7=d_8=0$ at $x=0$ although $q_{1,x}^\sharp(0)=-12r^3$ and $q_{1,xxxx}^\sharp(0)=-540r^6$; from the monodromy matrix of $H^\sharp$ with period one, at four $\lambda$, the
 characteristic polynomial is that of $i\partial^3$ to $1.2\cdot10^{-12}$ and $G_{H^\sharp}(0,0,\lambda)=G_0(\lambda)$ to $1.2\cdot10^{-11}$, while at
 $x=0.3$ the two differ by at least $76\%$. Theorem~\ref{thm:transform}(iii) for a periodic pair that is not constant, $x_0=0.3$, $\lambda_0=4+9i$ and $-6+12i$: $G_{H^\sharp}$ from Weyl
 solutions computed with $q_1^\sharp$, $p^\sharp$ alone agrees at $x_0$ with $G_H$ to $2\cdot10^{-12}$, and differs at $x_0+0.2$ by at least
@@ -3760,7 +3766,7 @@ beyond one web search. The decaying $N$-solitons of this self-adjoint operator, 
 Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU} (Section 6 read; it also describes the scattering theory of Deift, Tomei and Trubowitz \cite{DTT}, which assumes transmission coefficients equal to
 one and so excludes these solitons). So Proposition~\ref{prop:nsolitons}(i) is known for $c=p_\infty=0$. We did not find in these papers the case of non-real $\lambda_0$, the
 example \eqref{eq:example}, or the statements about $\xi$ at one point; the search was short, and nothing is claimed as new.
-The example has $p=0$, so that $L_3=\partial^3+q_1\partial+\frac12q_1'$ is the operator of the Kaup--Kupershmidt equation; its
+The example has $p=0$, so that $L_3=\partial^3+q_1\partial+\frac12q_{1,x}$ is the operator of the Kaup--Kupershmidt equation; its
 periodic solutions were not searched. Open: a description of all bounded coefficients with a commuting operator and a curve of genus zero;
 and the set of all bounded coefficients with a given $\xi(\cdot,x_0)$.
 \end{status}
@@ -3813,10 +3819,10 @@ $\zeta\mapsto\omega\zeta$ changes $\zeta\Omega+B$ into $P^{-1}(\zeta\Omega+B)P$,
 permutation, and $T$, $\Lambda$ are unique, so $\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$. Hence the diagonal entry
 for the root $\omega^{j-1}\zeta$ is $\lambda(\omega^{j-1}\zeta)$, where $\lambda(\zeta)=\sum_k\lambda_k\zeta^{-k}$ is the
 $(1,1)$ entry. The $\lambda_k$ are differential polynomials in $q_0$ and $q_1$, with no reality condition, and
-$\lambda_1=-\frac13q_1$, $\lambda_2=-\frac13q_0-\frac16q_1'$, $\lambda_3=0$, $\lambda_4=-\frac19q_0q_1-\frac5{54}q_1q_1'$.
+$\lambda_1=-\frac13q_1$, $\lambda_2=-\frac13q_0-\frac16q_{1,x}$, $\lambda_3=0$, $\lambda_4=-\frac19q_0q_1-\frac5{54}q_1q_{1,x}$.
 Averaging over a period gives
 $w=\log\rho_c=\zeta_c-\frac{\langle q_1\rangle}{3\zeta_c}-\frac{\langle q_0\rangle}{3\zeta_c^2}-\frac{\langle
-q_0q_1\rangle}{9\zeta_c^4}+\frac{\langle\lambda_5\rangle}{\zeta_c^5}+O(\zeta_c^{-6})$, with $\langle\lambda_5\rangle=\frac1{324}\langle4q_1^3-36q_0^2-3q_1'^2\rangle$ real. (For $q_0=ip$ this is the series of Proposition~\ref{prop:avg}(iv).) The spectrum is where $w=is$ with real $s$;
+q_0q_1\rangle}{9\zeta_c^4}+\frac{\langle\lambda_5\rangle}{\zeta_c^5}+O(\zeta_c^{-6})$, with $\langle\lambda_5\rangle=\frac1{324}\langle4q_1^3-36q_0^2-3q_{1,x}^2\rangle$ real. (For $q_0=ip$ this is the series of Proposition~\ref{prop:avg}(iv).) The spectrum is where $w=is$ with real $s$;
 inverting the series and $\lambda=i\zeta_c^3$ gives the expansion.
 \end{proof}
 
@@ -3853,7 +3859,7 @@ $n=2k+1\ge3$ and
 H=i\partial^n+\sum_{j=0}^{n-2}h_j(x)\,\partial^j ,
 \]
 formally symmetric, with complex $h_j\in C^\infty(\R)$ that are bounded with all their derivatives. For $n=3$ this is
-$i L_3$ with $h_1=iq_1$, $h_0=\frac i2q_1'-p$. Let $M=\max_j\|h_j\|_\infty^{1/(n-j)}$, and let $p_+=k+1$, $p_-=k$ if $k$
+$i L_3$ with $h_1=iq_1$, $h_0=\frac i2q_{1,x}-p$. Let $M=\max_j\|h_j\|_\infty^{1/(n-j)}$, and let $p_+=k+1$, $p_-=k$ if $k$
 is even and $p_+=k$, $p_-=k+1$ if $k$ is odd. Write $w_u=(u,u',\dots,u^{(n-1)})$ for the jet of $u$, and $e_n$ for the
 last unit vector.
 
