@@ -381,7 +381,11 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     relate `xi` to them.
 16. Examples of higher genus with `q_0` not constant (the genus-four example of Proposition 5.4 has `q_0 = 0`; the
     genus-one example there has `q_0` not constant). Karl Unterkofler's elliptic examples have `q_0` real, so they
-    do not qualify.
+    do not qualify. Searched on 2026-12-16 (`search_elliptic.py --extended`), with no example found: with one pole
+    per period, `q_1 = -s wp + alpha gamma^2` and `q_0 = gamma (b wp + e gamma^2)`, `b != 0` occurs at orders 4 and 5
+    only for `s = 3` (genus one); and `s = 8`, `15` commute with no operator of orders 7 to 14 (those tested). Not
+    tried: two poles per period (Treibich-Verdier type), or a numerical stationary-flow construction from initial
+    data, where real `q_1` and imaginary `q_0` might develop poles.
 17. Done after the merge: the abstract and the introduction of the second paper state the results, with no claim of
     novelty, and `sh tools/build_pdf.sh --no-status boussinesq_spectral_theory` writes a copy without the status
     notes (`boussinesq_spectral_theory_no_status.pdf`, not committed). Revisit the introduction's paragraph "What is
