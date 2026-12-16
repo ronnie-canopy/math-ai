@@ -104,6 +104,7 @@ need python-flint (0.9 or later, for `acb_mat.theta`). Run the checks from insid
 | `check_conjecture3.py` | The counterexample to Conjecture 3 of Bernatska and Skrypnyk | numerical, all periods computed from the curve |
 | `check_conjecture3_certified.py` | The same counterexample, as a proof by computer | ball arithmetic (python-flint): Krawczyk-certified continuation, rigorous integration, certified theta function, exact winding numbers (about 3 minutes) |
 | `check_m_curves.py` | Proposition 10.2: real curves with g + 1 ovals for m = 4, 5, 7, 8 (Question 3) | exact: nonsingularity by resultants, oval count by Sturm sequences on the discriminant; the parameters for m >= 7 come from a numerical search (minutes) |
+| `check_beta_misprint.py` | The integrating factor beta after Theorem 3.1: the beta printed in Math. Nachr. 198 (1999) after (5.15) does not make the combination for T an exact derivative; the full beta does | symbolic (Euler operator) |
 | `check_anyp.py` | Proposition 7.3 for p = 4, m = 5 (genus 6), except Theorem 2 of Bernatska and Leykin itself | exact rational arithmetic for the operators, the curve and the shape of the entry (1,4); 50 digits for the divisor and its motion |
 | `check_matveev_smirnov.py` | The application of Theorem 10.3 to the curve of Matveev and Smirnov (1987) | symbolic and numerical |
 

@@ -114,9 +114,19 @@ Sketch to be written out (the exponential Herglotz representation, and the unifo
 $q_0=i(3\sin2\pi x+1+\frac32\cos4\pi x)$ at $x=0.3$: the spectral side, from $6001$ values of $\xi$ on
 $|\lambda|\le3000$, agrees with $y\operatorname{Im}\log(G_H/G_0)(iy)$ to $0.2\%$ at $y=50$ and $200$, and an
 extrapolation of the latter from $y\le6000$ gives $1.741$--$1.748$ against $\frac23\operatorname{Im}q_0=1.760$.
-Convergence is slow for this potential, whose derivatives are large. Novelty not checked: read Gesztesy and Holden,
-\emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994),
-the trace formulas of \cite{DGU1} in terms of the Dirichlet points, and McKean \cite{McK} and Badanin and Korotyaev
+Convergence is slow for this potential, whose derivatives are large. Novelty not checked. Gesztesy and Holden
+\cite{GH94} derive trace formulas for Lax operators by contour integration. The paper could not be read
+(paywall), but its abstract lists the operators: those of KdV, the nonlinear Schr\"odinger and sine-Gordon equations
+and the infinite Toda lattice, with methods that apply to the AKNS--ZS class; third-order operators are not
+mentioned; its zbMATH summary agrees. The survey of Teschl and Unterkofler \cite{TU} describes only the
+Schr\"odinger case. Badanin and Korotyaev \cite{BK1,BK3} treat the spectrum, its multiplicity and the Lyapunov
+function of this operator with periodic coefficients, and Gr\'ebert, Guillot and Klopp \cite{GGK} the
+absolutely continuous spectrum for quasi-periodic coefficients; neither uses the diagonal Green's function. Also
+to read: Gesztesy, Race, Unterkofler and Weikard on Gelfand--Dickey systems \cite{GRUW}, Gesztesy, Race and Weikard
+on Boussinesq-type systems,
+the algebraic trace formulas of \cite[Lemma 6.5]{DGU1}, which express the symmetric functions of the Dirichlet
+points as differential polynomials in $q_0,q_1$ (for $m=2$: $\mu_1=\frac16q_1'+q_0$ up to constants, which for the
+genus-one potential above is $-\frac12W'(x)$, so $\lambda=i\mu_1$ is off the real axis, as found above), and McKean \cite{McK} and Badanin and Korotyaev
 \cite{BK2}, whose trace formulas are for Dirichlet-type eigenvalues, before claiming anything.
 \end{status}
 
@@ -151,10 +161,11 @@ In this situation, for every $x\in\R$:
 \item[(ii)] $\xi(\lambda,x)=\frac12$ for $0<|\lambda|<\lambda_c$.
 \item[(iii)] $\xi(-\lambda,x)=1-\xi(\lambda,x)$.
 \item[(iv)] As $\lambda\to+\infty$, $\xi(\lambda,x)=\frac56+\frac{\sqrt3}{6\pi}\,q_1(x)\,\lambda^{-2/3}+o(\lambda^{-2/3})$.
+\item[(v)] The band $(-\lambda_c,\lambda_c)$ is the part of the spectrum of multiplicity three in the sense of Badanin and Korotyaev \cite{BK3}: there all three Floquet multipliers have modulus one, outside it exactly one.
 \end{enumerate}
 \end{proposition}
 
-\begin{proof}[Proof of (i)--(iii); (iv) is tested, not proved]
+\begin{proof}[Proof of (i)--(iii); (iv) and (v) are tested, not proved]
 (i) is \eqref{eq:GH}. (ii) For real $\lambda$ with $0<|\lambda|<\lambda_c$ all three $y$ are real, so the
 boundary value of the right side of (i) is purely imaginary. It is not zero: $y_+=W(x)$ would give
 $-4\lambda^2=P(W)=W'^2\ge0$. Since $G_H$ is a Herglotz function, $\operatorname{Im}G_H\ge0$, so $G_H(x,x,\lambda+i0)\in
@@ -175,8 +186,8 @@ $\lambda=\pm\frac i2W'(x)$.
 the monodromy matrix agrees with (i) to $10^{-12}$ at 15 points $(\lambda,x)$, $\xi=\frac12$ on the band at 8
 points, and $(\xi-\frac56)\lambda^{2/3}/q_1(x)$ at $\lambda=1000$ is within $0.5\%$ of $\frac{\sqrt3}{6\pi}$ at four
 values of $x$, approaching it as $\lambda$ grows. The sign of the projector formula was fixed on the free operator.
-To do: prove (iv) for general $q_1,q_0$ from the expansion of the companion paper; check whether the band is the
-spectrum of multiplicity three in the sense of Badanin and Korotyaev \cite{BK1}; higher genus.
+To do: prove (iv) for general $q_1,q_0$ from the expansion of the companion paper; prove (v), and decide whether
+$\xi=\frac12$ on the spectrum of multiplicity three in general; higher genus.
 \end{status}
 
 \section{Uniqueness theorems}
@@ -201,11 +212,16 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \begin{thebibliography}{99}
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, preprint, 2011. arXiv:1112.4973.
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
+\bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
+\bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators}, preprint, 2005. arXiv:math/0511369.
 \bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
 \bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
+\bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
+\bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
+\bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
 \end{thebibliography}

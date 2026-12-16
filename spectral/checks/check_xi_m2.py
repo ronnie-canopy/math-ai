@@ -125,3 +125,11 @@ for x0 in (0.0, 0.3, 1.1, 1.5):
     print(f"x = {x0:3.1f}  q1 = {-3 * w:+.5f}  (xi - 5/6) lam^(2/3) / q1 at lam = 100, 300, 1000: {np.round(vals, 5)}  exact c = {c_exact:.5f}")
     assert abs(vals[-1] - c_exact) < 0.01 * c_exact and abs(vals[-1] - c_exact) < abs(vals[0] - c_exact)
 print("PASS (lam = 3000 is beyond double precision for the monodromy matrix)")
+
+print("\n== 6: the band (-lam_c, lam_c) is the spectrum of multiplicity three (Badanin-Korotyaev): all |multipliers| = 1")
+for lam in (0.0, 0.3, 0.6, 0.85, -0.5, 0.9, 1.2, -0.9):
+    mon, _ = monodromy(-1j * lam, 0.0)
+    on = int(np.sum(np.abs(np.abs(np.linalg.eigvals(mon)) - 1) < 1e-6))
+    print(f"lam = {lam:5.2f}  multipliers on the unit circle: {on}")
+    assert on == (3 if abs(lam) < lam_c else 1)
+print("PASS")

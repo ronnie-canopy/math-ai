@@ -102,8 +102,13 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 
 - Fritz Gesztesy and Karl Unterkofler have not seen the draft. Karl's conjecture and formula are central to it:
   RD is considering asking him to be a coauthor.
-- The draft says the integrating factor `beta` is misprinted in the 1999 Math. Nachr. paper (three terms missing).
-  Karl or Fritz should confirm.
+- The `beta` misprint in the 1999 Math. Nachr. paper is confirmed (2026-12-15): the printed factor after (5.15) is
+  `(2/3) q1 F G - (z - q0) F^2`, and `checks/check_beta_misprint.py` shows that only the full beta gives an exact
+  derivative. The paper is `MN1999_DGUb.pdf` (in `.gitignore`), from Karl Unterkofler's page
+  https://itp.tugraz.at/~karl/pdfs/ . That folder also has the 1999 Rev. Math. Phys. paper, the Gelfand-Dickey
+  paper (ReMP1994_GRUWb.pdf: matrix traces only, no spectral trace formulas), his Habilitationsschrift, and
+  example notes ExamplesL_3P_r.pdf and ExamplesL_4P_5.pdf (commuting pairs with elliptic coefficients and their
+  curves: test cases of higher genus, mostly with real q0, so non-self-adjoint).
 - Write to Julia Bernatska and Taras Skrypnyk before anything is public: the draft says their Conjecture 3 fails on
   their own first example.
 - That counterexample is certified by `checks/check_conjecture3_certified.py` (ball arithmetic). Not certified: the
@@ -116,3 +121,19 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 - The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
   number only.
 - The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.
+
+## Second paper: spectral theory of H = i L_3 (`boussinesq_spectral_theory.tex`, checks in `spectral/checks/`)
+
+- Started 2026-12-15. Theorem 4.1 (first trace formula, sketch) and Proposition 5.1 (genus one) are tested; see
+  README.
+- Literature, 2026-12-15: Gesztesy and Holden, Rev. Math. Phys. 6 (1994) 51-95, could not be read (paywall). Its
+  abstract (via OpenAlex) lists KdV, NLS, sine-Gordon, infinite Toda and the AKNS-ZS class: no third-order
+  operators. The Teschl-Unterkofler survey (arXiv:1207.5183) covers only Schroedinger. McKean (1981) and Badanin
+  and Korotyaev have trace formulas for Dirichlet-type eigenvalues, not a xi-function. Read in full: Badanin and
+  Korotyaev, arXiv:1112.4973 and arXiv:1112.4587 (Russian): spectrum = R, multiplicity 1 or 3, Lyapunov function;
+  no Green's function, no xi. Veliev arXiv:2307.14037: Bloch eigenvalues only. From zbMATH summaries (paywalled):
+  Grebert, Guillot and Klopp, JDE 135 (1997): simple a.c. spectrum, KAM method, no Green's function; Gesztesy,
+  Race, Unterkofler and Weikard (1994) and Gesztesy, Race and Weikard (JLMS 1993): Miura and Baecklund
+  transformations, no trace formulas. Fritz's Baylor site (sites.baylor.edu/fritz_gesztesy) has no paper PDFs.
+  The trace formulas of the 1999 Math. Nachr. paper (Lemmas 3.3 and 6.5) are algebraic: symmetric functions of the
+  Dirichlet and Neumann points as differential polynomials in q0, q1. They are not spectral integrals.
