@@ -201,6 +201,22 @@ version" at the end of the subsection on the conjectures).
     the drafts. If confirmed, Part I's comparison with Theorem I.4.6 (tails subtracted) should mention the different regularization.
   - New lead: Charlier and Lenells, arXiv:2003.02777, the "good" Boussinesq equation (real coefficients, two reflection
     coefficients; not the self-adjoint H, which belongs to the "bad" equation). Abstract only; cited in Part II's introduction.
+  - From a third AI answer (pasted 2026-12-16), checked by Claude in the arXiv versions:
+    - Ostensson and Yafaev, arXiv:1104.5439 (Oper. Theory Adv. Appl. 218, 2012, 541-570), read: for any order N,
+      Tr(R - R0) = -Delta'/Delta with Delta the normalized Wronskian (Theorems 4.3 compact support, 6.3 short range), and
+      Delta = perturbation determinant when there is no term of order N - 1 (Theorem 6.4). So Proposition II.2.1(ii), (vi)
+      (old 5.8) are known. Part II now says so after the proof of II.2.1.
+    - Korotyaev, "Resonances of third order differential operators", J. Math. Anal. Appl. 478 (2019) 82-107,
+      arXiv:1605.01842, read (first pages, theorems, references): the same H with compactly supported (p, q); the
+      Fredholm determinant in k = lambda^(1/3), its continuation, asymptotics and a trace formula (Theorem 1.1), the
+      S-matrix as D_-/D_+ (Theorem 1.2), resonances. **His Section 1.1 says H has purely a.c. spectrum and no
+      eigenvalues** (citing Caudrey 1980, DTT 1982, Beals 1985, Beals-Deift-Tomei 1988). Proposition II.2.3 (old 5.13)
+      contradicts this; `check_embedded.py` was rerun on 2026-12-16 and passes (exact, and D(lam_0) = 0 from the ODE).
+      Part II says so politely after Proposition II.2.3. For RD: consider telling Korotyaev before anything is public.
+    - DTT (not read): reportedly six scattering functions (two transmission, two primary and two secondary reflection
+      coefficients), Schwartz-class coefficients, transmission coefficients identically one. Their reflection data
+      live on the rays where two exponents have equal real parts (non-real lambda), not at real lambda, where Part II
+      proves no reflection for the bounded solution; this distinction is Claude's reading, not checked in DTT.
   - Not useful: Chattopadhyay-Sinha "Third order trace formula" (third order of perturbation, not of the operator).
   - Lotfi Hermi: a short Gmail draft (unsent) asks only for the other 49 MathSciNet records (RD: "I do not want to burden
     Lotfi too much").

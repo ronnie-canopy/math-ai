@@ -110,7 +110,10 @@ nonsingular curve of genus $g$ there are $2^{g+N}$; there a choice changes the b
 
 \noindent\textbf{What is known, and what was not checked.} The scattering theory of $H$ with decaying coefficients is
 due to Deift, Tomei and Trubowitz \cite{DTT}, which we have not read; Aktosun, Choque-Rivero, Toledo and Unlu
-\cite{ACTU} construct decaying solitons for the same operator by inverse scattering. Charlier and Lenells \cite{CL}
+\cite{ACTU} construct decaying solitons for the same operator by inverse scattering. For coefficients of compact support, the perturbation determinant, the trace of the
+difference of the resolvents and the scattering matrix are known (\"Ostensson and Yafaev \cite{OY}, for any order;
+Korotyaev \cite{Ko}, who studies the resonances of $H$); see the remark after Proposition~\ref{prop:scat}. Korotyaev
+writes that $H$ then has no eigenvalues; Proposition~\ref{prop:embedded} shows that it can have them. Charlier and Lenells \cite{CL}
 set up inverse scattering, with two reflection coefficients, for the ``good'' Boussinesq equation, whose Lax operator
 has real coefficients and is not of the form of $H$ (we have read only the abstract). For Schr\"odinger operators,
 Gesztesy and Holden \cite{GH94} have Levinson-type theorems of higher order. The double commutation method for
@@ -294,6 +297,18 @@ $\xi$-function tends to $\xi_0$ exponentially fast as $|x|\to\infty$, but the tr
 Theorem~I.\ref{I-thm:higher}, integrated over $x$, give $\int d_{3j+3}\,dx$, and $\int d_6\,dx$ is not a constant of
 motion.
 
+Parts (ii) and (vi) are known. For operators $i^{-N}\partial^N+V$ of any order $N$ with coefficients of compact
+support, or of short range, \"Ostensson and Yafaev \cite[Theorems 4.3, 6.3 and 6.4]{OY} prove that the integral of
+$G_H(x,x,\lambda)-G_0(x,x,\lambda)$ over $\R$ is $-\Delta'/\Delta$, where $\Delta$ is the Wronskian of solutions normalized at
+$-\infty$ and at $+\infty$ divided by its free value, and that $\Delta$ is the perturbation determinant when there is no term
+of order $N-1$; for $H$, $\Delta$ is $D$, since the terms of $\psi$ in $e^{\omega\zeta x}$ and $e^{\omega^2\zeta x}$ for $x\ge a$ drop out of the Wronskian. For $H$ with coefficients of compact support,
+Korotyaev \cite{Ko} studies the same determinant as a function of $k=\lambda^{1/3}$: its continuation to the whole
+$k$-plane, the first terms of its expansion at infinity, a trace formula, and the scattering matrix as a quotient of
+the values of the determinant on two sheets \cite[Theorems 1.1 and 1.2]{Ko}, which corresponds to (iii); his subject
+is the resonances, the zeros of the determinant on the other sheets. What is added here is the direct proof through
+the Lagrange form, the transmission without reflection of the bounded solution, the time delay (iv), and the
+expansion (v) with its constants of motion.
+
 \begin{status}
 Proved above; added on 2026-12-16. Tested by the script \texttt{check\_scattering.py} in \texttt{spectral/checks}
 for $q_1=3\beta\bigl(\frac{x-0.2}{1.2}\bigr)-2\beta\bigl(\frac{x+0.5}{0.8}\bigr)$,
@@ -317,8 +332,9 @@ $-300+30i$. The proof of (vi) uses the standard properties of determinants of tr
 identity (analyticity, the formula for the logarithmic derivative, and the trace of a product of two
 Hilbert--Schmidt operators), cited from Simon's book \cite{Si} from memory, without theorem numbers. Not treated: coefficients that decay without
 compact support; a formula for $\int(\xi-\xi_0)\,dx$. The zeros of $D$ on the real axis and the eigenvalues of $H$
-are in Proposition~\ref{prop:cs}. Not compared with the scattering theory of Deift, Tomei and Trubowitz \cite{DTT}, which was
-not read for this; the literature on spectral shift functions for operators of odd order was not searched. An
+are in Proposition~\ref{prop:cs}. Literature (2026-12-16): \"Ostensson and Yafaev \cite{OY} and Korotyaev \cite{Ko} were read for this note (arXiv
+versions); see the paragraph after the proof. Not compared with the scattering theory of Deift, Tomei and Trubowitz
+\cite{DTT}, which was not read; the literature on spectral shift functions for operators of odd order was not searched. An
 earlier note in this project expected the trace formulas integrated over $x$ to give the constants of motion; by
 (D) that was wrong, and the paragraph before this note says what is true.
 \end{status}
@@ -594,6 +610,16 @@ q_1=\kappa^2-s^2-2s',\qquad p=\nu\,(2\kappa^2-2s^2-s') .
 For $t=\nu$ and $s=-\kappa\tanh\kappa x$ the same formulas give the decaying soliton of
 Proposition~\ref{prop:soliton}, whose support is not compact. This does not contradict the count of conditions after
 Proposition~\ref{prop:cs}: that count says that eigenvalues are not to be expected for a given pair of coefficients.
+
+It does contradict a statement in the literature. Korotyaev \cite[Section 1.1]{Ko} considers $H_0+V$ with
+$V=p\partial+\partial p+q$, $\partial=-i\,d/dx$, and $(p,q)$ in $L^2$ with $p'\in L^2$ and compact support, which
+contains the coefficients above (his $p$ and $q$ are $-\frac12q_1$ and $-p$ here). He writes that the spectrum of $H$
+is purely absolutely continuous, with references to Caudrey, to Deift, Tomei and Trubowitz \cite{DTT}, to Beals, and to
+Beals, Deift and Tomei, and that $H$ has no eigenvalues. Proposition~\ref{prop:embedded} shows that this is not so in
+general. We have not read the papers cited there; by \cite[Section 6]{ACTU}, \cite{DTT} assumes that the transmission
+coefficients are identically one, which excludes such eigenvalues. Korotyaev uses the statement to say that his
+determinant has no zeros in the sectors that correspond to the upper and lower half planes, which is true because the
+eigenvalues are real; his other results are not affected as far as we can see.
 
 \begin{status}
 Proved above; added on 2026-12-16. Tested by the script \texttt{check\_embedded.py} in \texttt{spectral/checks}. Exact:
@@ -2170,6 +2196,8 @@ was not searched for this operator, for the reality condition in terms of residu
 
 \begin{thebibliography}{99}
 \bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, preprint, 2025. arXiv:2412.10971.
+\bibitem{Ko} E. L. Korotyaev, \emph{Resonances of third order differential operators}, J. Math. Anal. Appl. \textbf{478} (2019), 82--107. arXiv:1605.01842.
+\bibitem{OY} J. \"Ostensson and D. R. Yafaev, \emph{A trace formula for differential operators of arbitrary order}, in: A Panorama of Modern Operator Theory and Related Topics, Oper. Theory Adv. Appl. \textbf{218}, Birkh\"auser, Basel, 2012, 541--570. arXiv:1104.5439.
 \bibitem{CL} C. Charlier and J. Lenells, \emph{The ``good'' Boussinesq equation: a Riemann--Hilbert approach}, preprint, 2020. arXiv:2003.02777.
 \bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{DGU2} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{Algebro-geometric solutions of the Boussinesq hierarchy}, Rev. Math. Phys. \textbf{11} (1999), 823--879. arXiv:solv-int/9809004.
