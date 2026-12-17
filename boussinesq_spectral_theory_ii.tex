@@ -92,8 +92,10 @@ order not divisible by $3$ commutes with $L_3$ (Proposition~\ref{prop:onto}). Fo
 eigenvalue: an eigenvalue costs two real conditions.
 \item Coefficients that decay (Proposition~\ref{prop:decay}): for integrable coefficients $D$ is defined by Jost
 solutions, there is no reflection at any real energy, the eigenvalues are the real zeros of $D$, a countable set, and
-there is no singular continuous spectrum; for exponentially decaying coefficients the eigenvalues are simple and can
-accumulate only at $0$, and the wave operators exist and are complete.
+there is no singular continuous spectrum; for exponentially decaying coefficients there are finitely many eigenvalues,
+all simple, $0$ is not one, the wave operators exist and are complete, and the trace formula, the time delay, the
+expansion of $\log D$, the spectral shift function and the count of eigenvalues of the compact case hold
+(Proposition~\ref{prop:expdecay}).
 \item One point (Section~\ref{sec:onepoint}): $\xi(\cdot,x_0)$ never sees the reflection about $x_0$
 (Proposition~\ref{prop:onepoint}). Up to this reflection it determines coefficients of genus one
 (Proposition~\ref{prop:genusone}) and a soliton on a constant background, for which $H$ has one explicit eigenvalue
@@ -337,7 +339,8 @@ $-300+30i$. The proof of (vi) uses the standard properties of determinants of tr
 identity (analyticity, the formula for the logarithmic derivative, and the trace of a product of two
 Hilbert--Schmidt operators), cited from Simon's book \cite{Si} from memory, without theorem numbers. Coefficients that decay without
 compact support: Proposition~\ref{prop:decay} carries over (i) and (iii), at every real energy; (ii) and (vi) are in
-\cite{OY} for short-range coefficients; (iv) and (v) are not proved for them. Not treated: a formula for $\int(\xi-\xi_0)\,dx$. The zeros of $D$ on the real axis and the eigenvalues of $H$
+\cite{OY} for short-range coefficients; (ii), (iv) and (v) are proved under exponential decay in
+Proposition~\ref{prop:expdecay}, and (vi) there in Proposition~\ref{prop:decay}(iv). Not treated: a formula for $\int(\xi-\xi_0)\,dx$. The zeros of $D$ on the real axis and the eigenvalues of $H$
 are in Proposition~\ref{prop:cs}. Literature (2026-12-16): \"Ostensson and Yafaev \cite{OY} and Korotyaev \cite{Ko} were read for this note (arXiv
 versions); see the paragraph after the proof. Not compared with the scattering theory of Deift, Tomei and Trubowitz
 \cite{DTT}, which was not read; the literature on spectral shift functions for operators of odd order was not searched. An
@@ -601,8 +604,8 @@ $2\cdot10^{-6}$, against $0.45$, $0.08$ and $0.66$ for the identity. Not done: a
 eigenvalue (a certified computation of the two conditions and their Jacobian could do it; Proposition~\ref{prop:embedded}
 gives other coefficients with a proof); for coefficients that decay without compact support, Proposition~\ref{prop:decay} carries over
 (ii) (with countably many eigenvalues, finitely many away from $0$ and simple under exponential decay), (iii), (iv), and (vi)
-under exponential decay; (i) and (v) are not proved for them; the case $m>0$, of which only the free
-operator is known to us. The definition of the spectral shift function and the formula of Birman and Krein are
+under exponential decay; (i) and (v) are proved under exponential decay in Proposition~\ref{prop:expdecay}, where the
+decaying soliton has $m=2$. The definition of the spectral shift function and the formula of Birman and Krein are
 quoted from memory, with no reference; Levinson's theorem is named as an analogy. The literature on eigenvalues in
 the continuous spectrum of operators of odd order, and on scattering for $i\partial^3$ with a perturbation, was not
 searched; Deift, Tomei and Trubowitz \cite{DTT} was not read. Novelty not checked.
@@ -1134,9 +1137,9 @@ $q_1=3\kappa^2\operatorname{sech}^2(\kappa(x-a))$ and $p=k_cq_1$, the function $
 \[
 D(\lambda)=\frac{K-\bar k_1}{K-k_1},\qquad K=-i\zeta_+(\lambda),
 \]
-with the one zero $\lambda_b=\Lambda(k_1)=-\frac8{3\sqrt3}\kappa^3$ on the real axis: (iv) with exactly one eigenvalue. In
-general we do not know whether $Z$ can be infinite (accumulating at $0$), or whether $0$ can be an eigenvalue, when the
-coefficients decay; for compact support neither happens (Proposition~\ref{prop:cs}(ii)). Parts (ii) and (vi) of
+with the one zero $\lambda_b=\Lambda(k_1)=-\frac8{3\sqrt3}\kappa^3$ on the real axis: (iv) with exactly one eigenvalue. For
+coefficients of compact support (Proposition~\ref{prop:cs}(ii)), and for those that decay exponentially
+(Proposition~\ref{prop:expdecay}(i)), $Z$ is finite and $0$ is not an eigenvalue. Parts (ii) and (vi) of
 Proposition~\ref{prop:scat} for short-range coefficients are in \"Ostensson and Yafaev \cite{OY}.
 
 \begin{status}
@@ -1155,7 +1158,153 @@ is proved there only for compact support. Not proved for coefficients that only 
 delay (iv) of Proposition~\ref{prop:scat}, the formulas of Proposition~\ref{prop:cs}(v) (the spectral shift function and
 the count of eigenvalues), and anything at $\lambda=0$; the wave operators under integrable decay alone. Novelty not
 checked: for Schr\"odinger operators all of this is classical, and for $H$ the scattering theory of Deift, Tomei and
-Trubowitz \cite{DTT} (not read) assumes decaying coefficients.
+Trubowitz \cite{DTT} (not read) assumes decaying coefficients. Under exponential decay these gaps are closed by
+Proposition~\ref{prop:expdecay}.
+\end{status}
+
+\subsection*{Exponential decay: zero energy, the expansion, and the spectral shift function}
+Under exponential decay the rest of Propositions~\ref{prop:scat} and~\ref{prop:cs} carries over. Let $n(\zeta)=3\zeta^2D$
+for $\zeta=\zeta_+(\lambda)$, $\operatorname{Im}\lambda\ge0$, $\lambda\ne0$, that is for $\zeta$ in the closed sector
+$|\arg\zeta|\le\frac\pi6$, as in Proposition~\ref{prop:cs}.
+
+\begin{proposition}\label{prop:expdecay}
+Let $q_1$, $p$ be as in Proposition~\ref{prop:decay}, with $|q_1(x)|+|p(x)|\le Ce^{-c|x|}$ for some $c>0$.
+\begin{enumerate}
+\item[(i)] $n$ is the restriction to the sector of a function that is analytic on $\{|\zeta|<\frac c2\}$ together with a
+neighborhood of the rest of the closed sector, and $n(0)=\lim_{x\to+\infty}\psi_{0,xx}(x)$, where $\psi_0$ is the solution of
+$L_3\psi_0=0$ with $\psi_0\to1$ at $-\infty$. The set $Z$ of real zeros of $D$ is finite, and $0$ is not an eigenvalue
+of $H$. For real $\lambda\ne0$, with $\psi=D\,u_++\alpha\varphi_++\beta\chi$ in the solutions of the proof of
+Proposition~\ref{prop:decay}(ii),
+\[
+k^2|\alpha|^2=2\operatorname{Re}\bigl(\zeta^2D\,\bar\beta\bigr) .
+\]
+\item[(ii)] Part (ii) of Proposition~\ref{prop:scat} holds: for $\operatorname{Im}\lambda>0$, and for real
+$\lambda\notin Z\cup\{0\}$ with $G_H(x,x,\lambda+i0)$,
+\[
+\int_\R\bigl(G_H(x,x,\lambda)-G_0(\lambda)\bigr)\,dx=-\frac{D'(\lambda)}{D(\lambda)},
+\]
+with an absolutely convergent integral; and so does part (iv), the time delay, at real $\lambda\notin Z\cup\{0\}$.
+\item[(iii)] If moreover every derivative of $q_1$ and $p$ is $O(e^{-c|x|})$, then part (v) of
+Proposition~\ref{prop:scat} holds: for every $N\ge4$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+\log D(\lambda)=-\sum_{k=4}^N\frac{A_k}{k-3}\,\zeta_+^{3-k}+O\bigl(|\lambda|^{-(N-2)/3}\bigr),\qquad A_k=\int_\R a_k\,dx .
+\]
+\item[(iv)] Part (v) of Proposition~\ref{prop:cs} holds, with $\lambda_1,\dots,\lambda_N$ the points of $Z$ and $m$ the
+order of the zero of $n$ at $\zeta=0$, and with the trace of the difference of the resolvents replaced by
+$\int_\R(G_H-G_0)\,dx$; the expansion of $\xi_K$ at infinity needs the hypothesis of (iii). In particular
+\[
+\int_\R\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx\,d\lambda=2\pi\Bigl(\frac{2-m}3-N\Bigr) .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) In the jets of \eqref{eq:canonical}, $\mathsf A=\mathsf E-i\zeta^3\mathsf Y$ is a polynomial in $\zeta$, and
+$\mathsf Ae(\zeta)=\zeta e(\zeta)$ for every $\zeta$, also outside the sector. Let
+\[
+w(x)=e(\zeta)+\int_{-\infty}^xe^{(\mathsf A-\zeta)(x-y)}\,\mathsf Q(y)\,w(y)\,dy,\qquad v=e^{\zeta x}w .
+\]
+The eigenvalues of $\mathsf A-\zeta$ are $\omega^j\zeta-\zeta$, of modulus at most $2|\zeta|$, and by the Schur form of
+$\mathsf A-\zeta$, $\|e^{(\mathsf A-\zeta)t}\|\le e^{2|\zeta|t}\sum_{k\le2}(\|\mathsf A-\zeta\|t)^k/k!\le C(1+t)^2e^{2|\zeta|t}$
+for $t\ge0$ and $|\zeta|\le1$. For $y\le x\le0$ and $|\zeta|\le r<\frac c2$ the kernel is therefore at most
+$C(1+|y|)^2e^{(c-2r)y}$, which is integrable; so the Neumann series converges uniformly on $(-\infty,0]$, $w$ is analytic in
+$\zeta$, $v'=(\mathsf A+\mathsf Q)v$, and $|w(x)-e(\zeta)|\le C(1+|x|)^2e^{cx}$. For $\operatorname{Im}\lambda>0$ this $v$ is the
+jet of the $\psi$ of Proposition~\ref{prop:decay}: the difference of the two is a solution with $v\,e^{-\zeta x}\to0$ at
+$-\infty$, and it vanishes, because $\operatorname{Re}\zeta$ is the largest of the real parts of the three roots, so that
+every other solution of Levinson's basis at $-\infty$ grows faster than $e^{\zeta x}$ there. By continuity the two agree
+on the closed sector. The construction at $+\infty$ for $\chi$ is the same with $\sigma=-\bar\zeta$ in place of $\zeta$, because
+the matrix for $\bar\lambda$ is $\mathsf E-i\sigma^3\mathsf Y$; so the jet of $\chi$ at $0$ is analytic in $\sigma$, and its
+conjugate is analytic in $\zeta$. Hence $n=B_0(v_\psi(0),v_\chi(0))$ is analytic on $|\zeta|<\frac c2$. Near the rest of the
+closed sector $n=3\zeta^2D$ is analytic by Proposition~\ref{prop:decay}(iv).
+
+At $\zeta=0$ the jets of $\psi_0$ and $\chi_0$ are $e^{\mathsf Ex}(\tilde w+o(1))$ at $+\infty$ and $e_1+O((1+x)^2e^{-cx})$, where
+$\tilde w$ is a constant vector, by the same Volterra equation with $\mathsf A=\mathsf E$ (writing $v=e^{\mathsf Ex}\tilde w(x)$,
+$\tilde w'=e^{-\mathsf Ex}\mathsf Qe^{\mathsf Ex}\tilde w$, whose coefficient is integrable). Since $B_0(a,e_1)=a_3$ and the third
+component of the jet of $\psi_0$ is $\psi_{0,xx}+\frac12q_1\psi_0$, with $\psi_0$ of polynomial growth, $n(0)=\lim\psi_{0,xx}$.
+
+$n$ is not identically zero, since $D\ne0$ in the upper half plane, so its zeros in $|\zeta|\le\frac c4$ are finitely many;
+the zeros of $D$ on the real axis away from $0$ can accumulate only at $0$ by Proposition~\ref{prop:decay}(iv), and they are
+bounded. So $Z$ is finite. Every solution of $Hu=0$ has, at $-\infty$, the jet $e^{\mathsf Ex}(\tilde w+O(e^{-c|x|/2}))$ with a
+constant $\tilde w\ne0$, by the same equation; its first component is $u=\tilde w_1+\tilde w_2x+\frac12\tilde w_3x^2+O(e^{-c|x|/4})$,
+and a polynomial that is not zero is not square integrable near $-\infty$. So $0$ is not an eigenvalue. Finally,
+$B(\psi,\psi)=0$, because $\psi$ decays at $-\infty$; at $+\infty$ the relations in the proof of
+Proposition~\ref{prop:decay}(ii) give $B(\psi,\psi)=3\zeta^2D\bar\beta+3\bar\zeta^2\beta\bar D-3k^2|\alpha|^2$.
+
+(ii) Let $\lambda_0\ne0$ with $\operatorname{Im}\lambda_0\ge0$. As in the proof of Proposition~\ref{prop:decay}(iv), but now
+also for non-real $\lambda_0$: for each root $\theta_j$ integrate in \eqref{eq:volterra} (with $\theta_j$, $e_j$ in place of $\zeta$,
+$e_1$) from $+\infty$ the components $l$ with $\operatorname{Re}(\theta_l-\theta_j)(\lambda_0)>-\frac c4$, and from $x_0$ the
+others. On a neighborhood $U$ of $\lambda_0$ on which the real parts of the differences of the roots move by less than
+$\frac c8$, the kernels are at most $e^{c(y-x)/2}$ for $y\ge x$ and $e^{-c(x-y)/8}$ for $y\le x$, so for large $x_0$ the
+equation is a contraction, and it gives solutions $u_{\theta_j}$ with
+$|v_{\theta_j}e^{-\theta_jx}-e(\theta_j)|\le Ce^{-cx/8}$ on $[x_0,\infty)$, analytic in $\lambda\in U$; by Cauchy's estimate the
+same bound holds for the $\lambda$-derivative of $v_{\theta_j}e^{-\theta_jx}-e(\theta_j)$ on a smaller neighborhood. The same holds at
+$-\infty$, where $\psi$ itself is such a solution. Write $\psi=D\,u_\zeta+c_1u_{\omega\zeta}+c_2u_{\omega^2\zeta}$ near $+\infty$, with
+coefficients analytic on $U\cap\{\operatorname{Im}\lambda\ge0\}$ (the coefficient of $u_\zeta$ is $B(\psi,\chi)/(3\zeta^2)$, since
+$B(u_\theta,\chi)=0$ for $\theta\ne\zeta$ as in the proof of Proposition~\ref{prop:decay}(ii)). Now the proof of
+Proposition~\ref{prop:scat}(ii) applies with $u_\theta$ in place of $e^{\theta x}$: the terms that it computes from the
+exponentials change by $O\bigl((1+|x|)e^{-c|x|/8}\bigr)$, and the others tend to zero because
+$\operatorname{Re}(\omega^j-1)\zeta\le-\frac{\sqrt3}2|\zeta|$. This gives
+$B(\dot\psi,\chi)(b)=3\zeta^2D'+D\dot\zeta(3\zeta+3\zeta^2b)+o(1)$ and $B(\dot\psi,\chi)(-b)=D\dot\zeta(3\zeta-3\zeta^2b)+o(1)$, and so
+the formula. The same estimates give $|G_H(x,x,\lambda)-G_0|=\bigl|\frac i{3\zeta^2}\bigl(\psi\bar\chi/D-1\bigr)\bigr|\le Ce^{-c'|x|}$ with some
+$c'>0$, uniformly on $U\cap\{\operatorname{Im}\lambda>0\}$ when $D(\lambda_0)\ne0$. With the continuity of the Green's function up to
+the real axis (Proposition~\ref{prop:decay}(ii)) this gives the absolute convergence and the formula at real
+$\lambda\notin Z\cup\{0\}$. The time delay follows from it as in the proof of Proposition~\ref{prop:scat}(iv), with
+Theorem~I.\ref{I-thm:ac}(v) at $\lambda$ from Proposition~\ref{prop:decay}(ii) and the analyticity of $D$ near $\lambda$ from
+Proposition~\ref{prop:decay}(iv).
+
+(iii) Use the proof of Theorem~I.\ref{I-thm:boundary}: for the jets $w=(u,u',u'')^T$ and $w=DVT_Nv$ the equation becomes
+$v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are
+differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $DV$ itself;
+so they are $O(e^{-c|x|})$ for $|\zeta|\ge1$. Shift by $\mu$ as in the proof of Theorem~I.\ref{I-thm:ac}(i), with
+$\Theta=\zeta\Omega-\mu$, $R=\Lambda_N+R_N$, $\delta=C|\zeta|^{-1}$, $\gamma=\frac{\sqrt3}4|\zeta|$ and $\rho=2\delta/\gamma$. For large
+$|\lambda|$ part (d) of the splittings by cones in that proof applies, and $\psi$, which decays at $-\infty$, satisfies
+$|v_2|+|v_3|\le2\rho|v_1|$ on $\R$. So $v_1$ has no zeros, and the first row of the equation gives
+\[
+(\log v_1)'=\zeta+(\Lambda_N)_{11}+O\bigl(|\zeta|^{-N}e^{-c|x|}\bigr).
+\]
+As $x\to-\infty$, $e^{-\zeta x}w\to e(\zeta)=DVe_1$ and $T_N\to1$, so $e^{-\zeta x}v_1\to1$; as $x\to+\infty$,
+$e^{-\zeta x}w\to D\,e(\zeta)$ by (ii), so $e^{-\zeta x}v_1\to D$. Hence $\log D=\int_\R(\Lambda_N)_{11}dx+O(|\zeta|^{-N})$, with the
+branch that tends to zero. Write $(\Lambda_N)_{11}=\sum_j\ell_j\zeta^{-j}$. It remains to see that $\int\ell_j=-A_{j+3}/j$. For
+coefficients of compact support this is the proof of Proposition~\ref{prop:scat}(v). Apply it to $q_1(x)\vartheta(x/R)$,
+$p(x)\vartheta(x/R)$, with a smooth $\vartheta$ of compact support equal to $1$ near $0$: the derivatives of these are
+$O(e^{-c|x|})$ uniformly in $R\ge1$, and $\ell_j$, $a_{j+3}$ are differential polynomials without constant term, so both
+integrals converge to those for $q_1$, $p$ as $R\to\infty$, by dominated convergence.
+
+(iv) The proof of Proposition~\ref{prop:cs}(v) uses: $D$ has no zeros in the upper half plane and is continuous up to
+$\R\setminus(Z\cup\{0\})$ (Proposition~\ref{prop:decay}(i)); $Z$ is finite, by (i); $D$ is analytic near each
+$\lambda_j$, with a simple zero (Proposition~\ref{prop:decay}(iv)); $D=c\,\zeta^{m-2}(1+O(\zeta))$ near $0$ with $c\ne0$, by (i);
+$\log D=O(|\lambda|^{-1/3})$ at infinity (Proposition~\ref{prop:decay}(i)); $T=\bar D/D$ (Proposition~\ref{prop:decay}(ii));
+the time delay, by (ii); and, for the expansion of $\xi_K$, the expansion of $\log D$, by (iii). All of these hold, so the
+proof applies.
+\end{proof}
+
+For the decaying soliton (the example after Proposition~\ref{prop:decay}) $q_1$ and $p$ decay like
+$e^{-2\kappa|x|}$, so $c=2\kappa$ in (i), and $n=3\zeta^2(K-\bar k_1)/(K-k_1)$, $K=-i\zeta$, has its only pole at
+$|\zeta|=|k_1|=\frac2{\sqrt3}\kappa$, outside the disc $|\zeta|<\kappa$ of (i). Since $D(0)=\bar k_1/k_1\ne0$, here $m=2$,
+as for the free operator, and $\xi_K$ does not jump at $0$; with the one eigenvalue $\lambda_b$, the total time delay is
+$-2\pi$. For coefficients of compact support $m=0$ unless $\psi_{0,xx}(a)=0$. By (iii) the constants of motion $A_k$ of the
+remark after Proposition~\ref{prop:scat} are the coefficients of $\log D$ for all coefficients that decay exponentially
+with their derivatives. For coefficients that decay only integrably we still do not know whether $Z$ can be infinite or
+$0$ an eigenvalue. That $\int(G_H-G_0)\,dx$ is the trace of the difference of the resolvents is proved, for short-range
+coefficients, by \"Ostensson and Yafaev \cite[Theorem 6.3]{OY}; with it the second formula of
+Proposition~\ref{prop:cs}(v) is Krein's trace formula here as well.
+
+\begin{status}
+Proved above; added on 2026-12-16. The bound on $e^{t\mathsf M}$ from the Schur form and Cauchy's estimate for the
+$\lambda$-derivatives are standard and used without reference. Tested by the script \texttt{check\_expdecay.py} in
+\texttt{spectral/checks}. (A) The decaying soliton with $\kappa=1$, exactly: the trace formula (ii) with $G_H$ of
+Proposition~\ref{prop:soliton}; the expansion of $\log D$ through $\zeta^{-5}$ against the integrals of $q_1$, $p$,
+$q_1p$, $q_1^3$, $p^2$ and $q_{1,x}^2$; and numerically $D(0)=e^{-2\pi i/3}$, so $m=2$, and the sum of the changes of
+$\arg D$ over the intervals of $\Sigma'$ is $0.999999\,\pi=\pi(N-\frac{2-m}3)$ with $N=1$; the time delay at
+$\lambda=0.7,3,-2$ to $10^{-10}$. (B) For $q_1=2\operatorname{sech}^2x$,
+$p=\operatorname{sech}x\tanh x+\frac12\operatorname{sech}^2(x-1)$, with no closed forms: $n$ from the Volterra solutions on
+the circle $|\zeta|=0.3$ reproduces $n$ at three points inside by Cauchy's formula to $8\cdot10^{-10}$ (the disc of (i) is
+$|\zeta|<\frac12$), with $n(0)=2.57\ne0$, so $m=0$; $\xi_K(10^3)=-0.02175$ agrees with its expansion; the changes of $\xi_K$
+on $[-10^3,-10^{-9}]$ and $[10^{-9},10^3]$ with the tails from the expansion give $N=-0.001$, so no eigenvalue; and at
+$\lambda=\pm2\cdot10^3$, $2\cdot10^3i$, $2\cdot10^4$ the remainder of $\log D$ after $\zeta_+^{-5}$, times $|\zeta_+|^6$, is at most
+$0.003$. Open: integrable decay alone (whether $Z$ is finite, $m$, the expansion). Novelty not checked; for
+Schr\"odinger operators the counterparts (finitely many eigenvalues and Levinson's theorem under exponential decay) are
+classical.
 \end{status}
 
 \section{What the $\xi$-function at one point determines}\label{sec:onepoint}

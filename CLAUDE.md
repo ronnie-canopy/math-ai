@@ -282,8 +282,9 @@ version" at the end of the subsection on the conjectures).
   The search is `spectral/checks/search_elliptic.py`. Whether this potential is in the literature was not checked.
 - Fifth session, 2026-12-15 (RD: "do 2 now"): Theorem 4.5, the spectrum at high energy, proved and tested by
   `spectral/checks/check_center.py`. Assumption: only `q_1`, `q_1'`, `p` bounded. With
-  `M = max(|q_1|_inf^(1/2), (|q_1'|_inf + |p|_inf)^(1/3))` and an absolute constant `C` (by scaling; its value is not
-  known), for real `|lambda| >= C M^3`:
+  `M = max(|q_1|_inf^(1/2), (|q_1'|_inf + |p|_inf)^(1/3))` and `C = 4.45` (explicit since 2026-12-16: the proof
+  uses cones, a Lyapunov function, in place of the roughness theorem; `check_constant_c.py`; no zeros of `phi` for
+  `|lambda| >= 23.3 M^3`; the best constant is in `[1.385, 4.45]`), for real `|lambda| >= C M^3`:
   - the solutions of `H u = lambda u` are three lines `K^u` (psi), `K^c` (phi), `K^ss` (chi), from two shifted
     exponential dichotomies (shifts `+mu` and `-mu`, `mu = (sqrt3/4)|lambda|^(1/3)`);
   - `B(psi,psi) = B(chi,chi) = B(phi,psi) = B(phi,chi) = 0`, `B(psi,chi) != 0`, `B(phi,phi) < 0`;
@@ -511,7 +512,7 @@ version" at the end of the subsection on the conjectures).
       draft cites Simon, "Trace Ideals and Their Applications" (2nd ed., AMS 2005) from memory, without theorem
       numbers, for the general properties of determinants: check the reference before the paper goes anywhere.
   - Not started in this session: item 18; the open parts of items 8, 11, 14 and 16; trace formulas for
-    order >= 5; an upper bound for `C`; whether `3n` compact ovals occur (Question 3 of the first paper).
+    order >= 5; an upper bound for `C` (done later: 4.45); whether `3n` compact ovals occur (Question 3 of the first paper).
   - Still later the same day (RD: "Let's 1 by 1 address missing proofs and open math"). The two statements that were
     still made without a written proof are now propositions with proofs. Both are new last items of Section 5, placed
     before the remark on a reflectionless class, so no earlier number changed. Nothing of this was committed when
@@ -707,8 +708,9 @@ Gaps in what is written:
 2. Done on 2026-12-15 (fifth session): Theorem 4.5 of the draft, with `spectral/checks/check_center.py`: purely
    absolutely continuous spectrum of multiplicity one on `|lambda| > C M^3`, for all bounded `q_1`, `q_1'`, `p`,
    with the eigenfunction expansion. Since 2026-12-16: `C >= 1 + 2/(3 sqrt 3)`; part (iii) is tested for coefficients
-   of compact support (`check_scattering.py`, part B); odd order is Section 8. Left open: an upper bound for `C`; a
-   test with coefficients that are neither periodic nor of compact support.
+   of compact support (`check_scattering.py`, part B); odd order is Section 8. Upper bound `C <= 4.45` since 2026-12-16
+   (cones; `check_constant_c.py`). Left open: the best constant (between 1.385 and 4.45); the constant `C_n` for odd order
+   (Section 8 still uses the roughness theorem); a test with coefficients that are neither periodic nor of compact support.
 3. Done after the merge: `P_r^* = (-1)^r P_r` for all `r` is Lemma 2.4, with a proof.
 4. Done after the merge: the explicit bound `eps_0` in Proposition 10.2(ii) of the first paper. (The reference for the spectrum of the
    Lame operator in Proposition 5.1(v), Magnus and Winkler, was added at the merge.)
@@ -783,11 +785,22 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     `|D - 1| <= C(e^(2 eps) - 1)`; at every real `lambda != 0`: eigenvalue iff `D = 0`, otherwise one bounded solution, `T = conj(D)/D`;
     the zero set `Z` is countable (orthogonal eigenvectors), no singular continuous spectrum. For exponential decay: `D` analytic across
     the real axis, eigenvalues simple, accumulating only at 0, `D'` formula, wave operators (proof of II.2.2(vi) with `a = 0`).
-    Levinson's theorem is used with its construction written out (Coddington-Levinson cited from memory). Left open: whether `Z`
+    Levinson's theorem is used with its construction written out (Coddington-Levinson cited from memory). Left open (for
+    integrable decay; exponential decay is II.2.8 below): whether `Z`
     can be infinite or 0 an eigenvalue; the expansion of `log D`, time delay, spectral shift function and wave operators under
     integrable decay alone; the trace formula II.2.1(ii) beyond what Ostensson-Yafaev give. Formerly left open here: general coefficients that
     decay without compact support (done as above); wave operators (done); a formula for `int (xi - xi_0) dx`; the comparison with the
     scattering data of Deift, Tomei and Trubowitz (Comm. Pure Appl. Math. 35, 1982), which was not read.
+    Exponential decay: Proposition II.2.8 (`prop:expdecay`, 2026-12-16, after II.2.7, no number changed; `check_expdecay.py`, 73 s;
+    RD: "keep the math moving"). (i) `n = 3 zeta^2 D` is analytic on `|zeta| < c/2` (Volterra with the free propagator, Schur
+    bound), `n(0) = lim psi_0,xx` at `+infinity`; so `Z` is finite; 0 is not an eigenvalue (solutions of `Hu = 0` are polynomials plus
+    exponentially small terms); `k^2 |alpha|^2 = 2 Re(zeta^2 D conj(beta))`. (ii) trace formula and time delay (Levinson solutions
+    analytic in a neighborhood, threshold `-c/4` for the split). (iii) expansion of `log D` (cone lemma (d) of Part I keeps
+    `v_1 != 0`; `int ell_j = -A_(j+3)/j` by smooth cut-offs from compact support, no Euler operator needed). (iv) all of II.2.3(v):
+    `xi_K`, jumps, Levinson count. The decaying soliton has `m = 2` (as the free operator), total time delay `-2 pi`. Krein's trace
+    formula through Ostensson-Yafaev Theorem 6.3. Still open: integrable decay alone (finiteness of `Z`, `m`, the expansion).
+    A slip to avoid: for real `lambda`, `K = -i zeta_+` is `|lambda|^(1/3) e^(-2 pi i/3)` for `lambda > 0` and `e^(-i pi/3)` for
+    `lambda < 0`; sympy does not evaluate `int sech^2` over R (substitute `t = tanh`).
 13. Done on 2026-12-16 for odd order at high energy (Section 8); order 7 is tested since the same day. Left open: the
     expansion of `G_H` and the trace formulas for order >= 5, a test for n >= 9, and even order.
 14. The non-self-adjoint case. Done in part on 2026-12-16: Proposition 7.1 (`prop:nsa`): spectrum in the strip

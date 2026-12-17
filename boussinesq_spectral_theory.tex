@@ -621,8 +621,8 @@ M=\max\Bigl(\|q_1\|_\infty^{1/2},\ \bigl(\|q_{1,x}\|_\infty+\|p\|_\infty\bigr)^{
 \]
 
 \begin{theorem}[spectrum at high energy]\label{thm:ac}
-Let $q_1$ and $p$ be real, with $q_1$, $q_{1,x}$ and $p$ bounded. There is an absolute constant $C$ such that the
-following holds for every real $\lambda\ne0$ with $|\lambda|\ge CM^3$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$, and
+Let $q_1$ and $p$ be real, with $q_1$, $q_{1,x}$ and $p$ bounded, and let $C=4.45$. The following holds for every
+real $\lambda\ne0$ with $|\lambda|\ge CM^3$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$, and
 write $w_u=(u,u',u'')$ for the jet of a solution.
 \begin{enumerate}
 \item[(i)] The space of solutions of $Hu=\lambda u$ is the sum of three lines,
@@ -633,11 +633,11 @@ $e^{-\mu|x|}w_u$ is bounded on $\R$. The space $K^s$ of Theorem~\ref{thm:boundar
 \[
 B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 .
 \]
-\item[(iii)] $\varphi$ is bounded and has no zeros: if $B(\varphi,\varphi)=-1$, then
+\item[(iii)] $\varphi$ is bounded, and if $B(\varphi,\varphi)=-1$, then
 \[
 |\varphi(x)|^2=\tfrac13|\lambda|^{-2/3}\bigl(1+O(M^2|\lambda|^{-2/3})\bigr)
 \]
-uniformly in $x\in\R$, with an absolute constant.
+uniformly in $x\in\R$, with an absolute constant. If $|\lambda|\ge23.3\,M^3$, then $\varphi$ has no zeros.
 \item[(iv)] For all $x,x'$ the Green's function $G_H(x,x',\cdot)$ extends continuously from the upper half plane to
 these $\lambda$, locally uniformly in $(x,x')$. With $B(\varphi,\varphi)=-1$ the extension is
 \[
@@ -668,18 +668,48 @@ spectrum is purely absolutely continuous and of multiplicity one.
 \emph{Scaling.} For $s>0$ let $\tilde q_1(x)=s^2q_1(sx)$, $\tilde p(x)=s^3p(sx)$ and $\tilde u(x)=u(sx)$. Then
 $\tilde H\tilde u=s^3(Hu)(s\,\cdot)$, the form $B$ is multiplied by $s^2$, and $\tilde M=sM$. All statements are
 invariant under this change, with $\lambda$ replaced by $s^3\lambda$. With $s=1/M$ it is enough to prove them for
-$\|q_1\|_\infty$, $\|q_{1,x}\|_\infty$, $\|p\|_\infty\le1$ and $|\lambda|\ge C$. If $M=0$, $H$ is the free operator and
+$\|q_1\|_\infty\le1$, $\|q_{1,x}\|_\infty+\|p\|_\infty\le1$ (that is, $M\le1$) and $|\lambda|\ge C$. If $M=0$, $H$ is the free operator and
 everything below holds for all $\lambda\ne0$.
 
+\emph{Splittings by cones.} Instead of the roughness theorem we use a Lyapunov function, which gives the constants.
+Let $\tilde v'=(\Theta+R(x))\tilde v$ on $\C^3$, with $\Theta$ constant and diagonal and $R$ continuous with
+$\|R(x)\|\le\delta$ for all $x$. Let the indices split into $I_+\ne\emptyset$ and $I_-\ne\emptyset$ with
+$\operatorname{Re}\Theta_{jj}\ge\gamma$ on $I_+$ and $\le-\gamma$ on $I_-$, write $\tilde v=v_++v_-$ accordingly, and let
+$\delta<\gamma$. Then $V=|v_+|^2-|v_-|^2$ satisfies, along solutions,
+\[
+V'\ge2\gamma|\tilde v|^2-2\bigl(|v_+|\,|(R\tilde v)_+|+|v_-|\,|(R\tilde v)_-|\bigr)\ge2(\gamma-\delta)|\tilde v|^2 .
+\]
+(a) If $V(x_0)>0$, then $V'\ge2(\gamma-\delta)V$ as long as $V\ge0$, so $V$ grows exponentially and the solution is
+unbounded on $[x_0,\infty)$; if $V(x_0)<0$, it is unbounded on $(-\infty,x_0]$. (b) So a solution that is bounded on
+$[0,\infty)$ has $V\le0$ on $\R$; then $\int_x^\infty|\tilde v|^2\le|V(x)|/(2(\gamma-\delta))\le|\tilde v(x)|^2/(2(\gamma-\delta))$,
+so this integral, and with it $\tilde v$ (whose derivative is at most a constant times $|\tilde v|$), decays
+exponentially. The solutions with $v_+(L)=0$ form a subspace of dimension $|I_-|$ with $V\le0$ on $(-\infty,L]$, by (a);
+a limit point as $L\to\infty$ in the Grassmannian is a subspace of dimension $|I_-|$ with $V\le0$ on $\R$. In the same way
+there is a subspace of dimension $|I_+|$ with $V\ge0$ on $\R$, and the two meet only in $0$, because $V\equiv0$ forces
+$\tilde v=0$. Hence the solutions bounded on $[0,\infty)$ form a subspace $S$ of dimension $|I_-|$, those bounded on
+$(-\infty,0]$ a subspace $U$ of dimension $|I_+|$, they decay exponentially there, and $S\oplus U$ is the whole space.
+(c) If $\Theta$ and $R$ depend continuously on a parameter, uniformly in $x$, with the same $\gamma$ and $\delta$, then
+$S$ and $U$ (as subspaces of initial values at $0$) depend continuously on it: a limit of the subspaces $S$ consists of
+solutions with $V\le0$ on $\R$ for the limit parameter, and has the right dimension. (d) If moreover
+$\delta<\gamma\rho/(1+\rho^2)$ with $0<\rho\le1$, then $|v_+|\le\rho|v_-|$ on $S$ and $|v_-|\le\rho|v_+|$ on $U$: where
+$V_\rho=|v_+|^2-\rho^2|v_-|^2\ge0$, the estimates $|\tilde v|\le|v_+|(1+\rho^{-2})^{1/2}$ and
+$(|v_+|^2+\rho^4|v_-|^2)^{1/2}\le|v_+|(1+\rho^2)^{1/2}$ give
+$V_\rho'\ge2\bigl(\gamma-\delta(1+\rho^2)/\rho\bigr)|v_+|^2$, and (a) applies to $V_\rho$; $U$ is symmetric.
+
 \emph{(i).} We use the proof of Theorem~\ref{thm:boundary} with $T_N=1$: for $w=DVv$ the equation is
-$v'=(\zeta\Omega+R_1)v$ with $|R_1|\le c\,|\zeta|^{-1}$, where $c$ is absolute because the coefficients are bounded by
-one. The exponents $\omega^j\zeta$ have the real parts $\frac{\sqrt3}2|\zeta|$, $0$ and $-\frac{\sqrt3}2|\zeta|$,
+$v'=(\zeta\Omega+R_1)v$, where $R_1=V^{-1}D^{-1}\hat QDV$ and $\hat Q$ has the only nonzero row
+$(-ip-\frac12q_{1,x},\,-q_1,\,0)$, the third. Since $V/\sqrt3$ is unitary, $\|R_1\|$ is the length of the third row of
+$D^{-1}\hat QD$, that is $\bigl(|p+\frac i2q_{1,x}|^2|\zeta|^{-4}+|q_1|^2|\zeta|^{-2}\bigr)^{1/2}\le\bigl(|\lambda|^{-4/3}+|\lambda|^{-2/3}\bigr)^{1/2}=:\delta$,
+because $|q_1|\le1$ and $|p|+|q_{1,x}|\le1$. The exponents $\omega^j\zeta$ have the real parts $\frac{\sqrt3}2|\zeta|$, $0$ and $-\frac{\sqrt3}2|\zeta|$,
 in an order that depends on the sign of $\lambda$; let $e_c$ and $e_{ss}$ be the unit vectors that belong to the
-second and the third. The shift $v=e^{\mu x}\tilde v$ gives $K^s$ and $K^u$, as before. The shift
-$v=e^{-\mu x}\tilde v$ gives in the same way an exponential dichotomy whose projector is $E_{ss}+O(\zeta^{-2})$,
-where $E_{ss}$ is the projector on $e_{ss}$. Its range is a line $K^{ss}$, on which $e^{\mu x}w_u$ is bounded on
-$[0,\infty)$, and its kernel a plane $K^{cu}$, on which $e^{\mu x}w_u$ is bounded on $(-\infty,0]$. As in
-\eqref{eq:rates},
+second and the third. After the shift $v=e^{\mu x}\tilde v$ the real parts are $\ge\gamma$ for the first index and
+$\le-\gamma$ for the others, $\gamma=\frac{\sqrt3}4|\zeta|$, also for $\operatorname{Im}\lambda>0$; after the shift
+$v=e^{-\mu x}\tilde v$ they are $\le-\gamma$ for $e_{ss}$ and $\ge\gamma$ for the others. The condition $\delta<\gamma$ reads
+$t+1<\frac3{16}t^3$ with $t=|\lambda|^{2/3}$, and it holds for $|\lambda|\ge4.45$ (the root is $t=2.7030\ldots$,
+$t^{3/2}=4.4440\ldots$). So the cones apply. The first shift gives the plane $K^s$ and the line $K^u$ of
+Theorem~\ref{thm:boundary}(i), continuous in $\lambda$ on $\operatorname{Im}\lambda\ge0$, $|\lambda|\ge4.45$, by (c). The
+second gives a line $K^{ss}$, on which $e^{\mu x}w_u$ is bounded on $[0,\infty)$, and a plane $K^{cu}$, on which
+$e^{\mu x}w_u$ is bounded on $(-\infty,0]$. By (b), with some $a>0$ and $C$ depending on $\lambda$,
 \begin{equation}\label{eq:rates2}
 \begin{aligned}
 |w_u(x)|&\le Ce^{-(\mu+a)(x-x')}|w_u(x')|&&(x\ge x',\ u\in K^{ss}),\\
@@ -698,16 +728,22 @@ $\psi,\varphi,\chi$ has only the entries $B(\psi,\chi)$, its conjugate and $B(\v
 different from zero; the form on the span of $\psi$ and $\chi$ has signature $(1,1)$, and therefore
 $B(\varphi,\varphi)<0$.
 
-\emph{(iii).} In the coordinates $v$ the projector on $K^c$ along $K^u\oplus K^{ss}$ is the difference of the
-projectors of the two dichotomies, $E_c+O(\zeta^{-2})$ uniformly in $x$, where $E_c$ is the projector on $e_c$. So the jet of $\varphi$ at $x$ is
-$c(x)\,DV(e_c+O(\zeta^{-2}))$ with a scalar $c(x)$. Now $DVe_c=(1,ik,-k^2)^T$, where $ik$ is the purely imaginary
+\emph{(iii).} Let $\rho=2\delta/\gamma$, which is $O(|\lambda|^{-2/3})$; for large $|\lambda|$, $\rho\le1$ and
+$\delta<\gamma\rho/(1+\rho^2)$. Write $v=e^{\mu x}\tilde v$ for the jet of $\varphi$ in the coordinates of the first shift. By (d),
+$|v_1|\le\rho(|v_c|+|v_{ss}|)$ on $K^s\ni\varphi$, and, from the second shift, $|v_{ss}|\le\rho(|v_1|+|v_c|)$ on
+$K^{cu}\ni\varphi$, where $v_1$, $v_c$, $v_{ss}$ are the components (the shifts multiply all of them by the same factor). Together
+$|v_1|,|v_{ss}|\le\frac\rho{1-\rho}|v_c|$. So the jet of $\varphi$ at $x$ is
+$c(x)\,DV(e_c+O(\zeta^{-2}))$ with a scalar $c(x)=v_c(x)$, uniformly in $x$. Now $DVe_c=(1,ik,-k^2)^T$, where $ik$ is the purely imaginary
 cube root of $z$, so that $k$ is the real cube root of $\lambda$; and $DV$ maps a vector of size $O(\zeta^{-2})$ to
 $(O(k^{-2}),O(k^{-1}),O(1))^T$. So $w_\varphi=c(x)\,(1+O(k^{-2}),\ ik+O(k^{-1}),\ -k^2+O(1))^T$, and by the matrix of
 $B$,
 \[
 B(\varphi,\varphi)=|c(x)|^2\bigl(-3k^2+O(1)\bigr),\qquad|\varphi(x)|^2=|c(x)|^2\bigl(1+O(k^{-2})\bigr).
 \]
-For the free operator $\varphi=e^{ikx}$ and $B(\varphi,\varphi)=-3k^2$.
+For the free operator $\varphi=e^{ikx}$ and $B(\varphi,\varphi)=-3k^2$. The first entry of $DV$ is $(1,1,1)$, so
+$|\varphi(x)|\ge|v_c|\bigl(1-\frac{2\rho}{1-\rho}\bigr)>0$ if $\rho<\frac13$. By (d) this $\rho$ is allowed if
+$\delta<\frac3{10}\gamma$, that is $t+1<\frac{27}{1600}t^3$, which holds for $|\lambda|\ge23.3$ ($t=8.1562\ldots$,
+$t^{3/2}=23.293\ldots$): then $\varphi$ has no zeros.
 
 \emph{(iv).} Let $\operatorname{Im}\lambda>0$, $g=G_H(\cdot,x',\lambda)$, and let $w_L$, $w_R$ be the jets of $g$ at
 $x'$ from the left and from the right, as in the proof of Lemma~\ref{lem:weyl}. Then $w_L\in K^u(\lambda)$. If
@@ -719,7 +755,7 @@ w_R=-i\,\Pi^s(x',\lambda)e_3,\qquad w_L=i\,(1-\Pi^s(x',\lambda))e_3 .
 \]
 $G_H(x,x',\lambda)$ is the first component of the solution with the jet $w_R$ at $x'$ if $x\ge x'$, and $w_L$ if
 $x\le x'$. The solutions depend continuously on $(x,x')$ and analytically on $\lambda$, and $\Pi^s(x',\lambda)$ is
-continuous on $\operatorname{Im}\lambda\ge0$, $|\lambda|\ge C$, jointly with $x'$, because the projector at $x'$ is
+continuous on $\operatorname{Im}\lambda\ge0$, $|\lambda|\ge C$, by (c), jointly with $x'$, because the projector at $x'$ is
 the projector at $0$ conjugated by the transfer matrix from $0$ to $x'$. This gives the continuous extension. On the real axis, by (ii),
 \[
 (1-\Pi^s)u=\psi\,\frac{B(u,\chi)}{B(\psi,\chi)},\qquad
@@ -757,13 +793,15 @@ other two grow or decay at the rate $\frac{\sqrt3}2|\lambda|^{1/3}$, and the con
 $K^c$. This is the reason why bounded coefficients of any kind, random ones included, do not change the nature of
 the spectrum there, in contrast to Schr\"odinger operators.
 
-The proof does not give the constant $C$. A lower bound comes from constant coefficients: for $q_1=c>0$ and
+The constant $C=4.45$ comes from the cones in the proof, which use only the size of the perturbation; it is not
+optimal. A lower bound for the best constant comes from constant coefficients: for $q_1=c>0$ and
 $p=c^{3/2}$ the operator acts on $e^{ikx}$ as $k^3-ck-p$, which takes every value $\lambda$ with
 $|\lambda+p|<2(c/3)^{3/2}$ three times, so the spectrum has multiplicity three there, and $M=c^{1/2}$. These values
 come as close as we like to $-\bigl(1+\frac2{3\sqrt3}\bigr)M^3$. Hence
 \[
-C\ge1+\frac2{3\sqrt3}=1.3849\ldots.
+C\ge1+\frac2{3\sqrt3}=1.3849\ldots
 \]
+for every constant with which the theorem holds. So the best constant lies in $[1.385,4.45]$.
 
 \begin{status}
 Theorem~\ref{thm:ac} is proved above; it was added on 2026-12-15. Tested by the script \texttt{check\_center.py} in
@@ -780,8 +818,11 @@ $\frac1{2\pi}\int w|\hat f|^2d\lambda$ to $4\cdot10^{-11}$. Coefficients that ar
 part (B) of the script \texttt{check\_scattering.py}, for the coefficients of compact support of
 Proposition~II.\ref{II-prop:scat}, finds the bounded solution at $\lambda=\pm60,\pm150,\pm600$ as the complement of $\psi$
 and $\chi$ with respect to $B$, and $3k^2|\varphi(x)|^2-1$ is at most $1.6\,k^{-2}$ in absolute value on the whole line,
-with $k=|\lambda|^{1/3}$, as (iii) predicts. Not known: an upper bound for the constant $C$ (the lower bound
-$1+\frac2{3\sqrt3}$ is above). Not tested: coefficients that are neither periodic nor of compact support.
+with $k=|\lambda|^{1/3}$, as (iii) predicts. The explicit constant (added on 2026-12-16): the proof with cones in place
+of the roughness theorem gives $C=4.45$ and $23.3$ for the absence of zeros; the script \texttt{check\_constant\_c.py}
+computes the two roots, checks that $\|R_1\|$ is the length of one row, and tests the conclusions of (i) to (iii) at
+$|\lambda|=4.45M^3$ and $23.3M^3$ for periodic coefficients with $M=1$. The best constant is between
+$1+\frac2{3\sqrt3}$ and $4.45$. Not tested: coefficients that are neither periodic nor of compact support.
 
 Literature. Gr\'ebert, Guillot and Klopp \cite{GGK} were read as the preprint mp\_arc 97-9; the published version
 was not read. For operators $D^n+p_{n-2}D^{n-2}+\dots+p_0$ of odd order $n$, $D=-i\,d/dt$, with quasi-periodic
