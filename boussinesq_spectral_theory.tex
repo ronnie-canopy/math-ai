@@ -2376,9 +2376,9 @@ $(x,x')$, which gives $x>x'$.
 So at high energy every odd-order operator of this kind, with merely bounded coefficients, has one bounded solution,
 on which the conserved form is definite, and an absolutely continuous spectrum of multiplicity one. For $n=3$
 Theorem~\ref{thm:odd} is Theorem~\ref{thm:ac}, with the same $\mu$; for $n\equiv1\pmod4$ the bounded solution is a limit
-of solutions that decay at $-\infty$ rather than at $+\infty$, and $B(\varphi,\varphi)>0$. The expansion of the diagonal
-Green's function (Theorem~\ref{thm:boundary}(iv)) and the trace formulas were not carried over: for $k\ge2$,
-$G_H(x,x,\cdot)$ is no longer one product of two solutions.
+of solutions that decay at $-\infty$ rather than at $+\infty$, and $B(\varphi,\varphi)>0$. For $k\ge2$,
+$G_H(x,x,\cdot)$ is no longer one product of two solutions, but its expansion and the trace formulas carry over
+(Theorem~\ref{thm:oddtrace} below).
 
 \begin{status}
 Proved above; added on 2026-12-16. Tested by the script \texttt{check\_odd\_order.py} in \texttt{spectral/checks}. (A)
@@ -2413,6 +2413,138 @@ not optimal; no lower bound was computed for $n\ge5$. Not tested: coefficients t
 and $n\ge9$. Literature: Gr\'ebert, Guillot and Klopp \cite{GGK} prove the same conclusion for quasi-periodic
 coefficients with Diophantine frequencies, for every odd $n$; Behncke and Hinton \cite{BH} treat decaying coefficients (abstract only; see the status note
 after Theorem~\ref{thm:ac}). Novelty not checked.
+\end{status}
+
+\subsection*{The expansion of the Green's function, and trace formulas}
+We use the notation of the proof of Theorem~\ref{thm:odd}: $z=-i\lambda$, now with $\zeta=z^{1/n}$ the principal root,
+so that $|\arg\zeta|\le\frac\pi{2n}$ for $\operatorname{Im}\lambda\ge0$; $\omega=e^{2\pi i/n}$, $\Omega$, $D$ and $V$.
+For the jets $w_u=DVv$ the equation $Hu=\lambda u$ becomes
+\[
+v'=\bigl(\zeta\Omega+R(\zeta)\bigr)v,\qquad R(\zeta)=\sum_{m=1}^{n-1}\zeta^{-m}R_m,\qquad
+R_m=i\,h_{n-1-m}\,V^{-1}E_{n-1,n-1-m}V,
+\]
+where $E_{a,b}$ is the matrix unit. As in \cite[proof of Theorem 6.1]{Dpaper} there are unique formal series
+$T=1+\sum_{m\ge1}T_m\zeta^{-m}$, with $T_m$ zero on the diagonal, and $\Lambda=\sum_{m\ge1}\Lambda_m\zeta^{-m}$, diagonal,
+such that $T'+T(\zeta\Omega+\Lambda)=(\zeta\Omega+R)T$: with $X_s=\sum_{a=1}^{\min(s,n-1)}R_aT_{s-a}-T_s'-\sum_{a=1}^{s-1}T_a\Lambda_{s-a}$,
+$\Lambda_s$ is the diagonal of $X_s$ and $(T_{s+1})_{cd}=-(X_s)_{cd}/(\omega^c-\omega^d)$ for $c\ne d$. The entries
+of $T_m$ and $\Lambda_m$ are differential polynomials in the $h_j$ with coefficients in $\mathbb Q(\omega)$. Let
+\[
+r(\zeta)=\frac1n\Bigl(\sum_cT_{c0}\Bigr)\Bigl(\sum_d(T^{-1})_{0d}\,\omega^d\Bigr)=\sum_{m\ge0}\rho_m\zeta^{-m},\qquad\rho_0=\frac1n ,
+\]
+which is the $(1,n)$ entry of the formal projector onto the root $\zeta$, divided by $\zeta^{-(n-1)}$. Let
+$S=\{b:\cos\frac{2\pi b}n<0\}$, a set of $p_-$ indices, and $s_m=\sum_{b\in S}\omega^{-b(n-1+m)}$; so
+$s_0=\sum_{b\in S}\cos\frac{2\pi b}n<0$.
+
+\begin{theorem}\label{thm:oddtrace}
+Let $H$ be as above, with $n=2k+1\ge3$.
+\begin{enumerate}
+\item[(i)] For every $N\ge0$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+G_H(x,x,\lambda)=-i\sum_{b\in S}\sum_{m=0}^N\rho_m(x)\,(\omega^b\zeta)^{-(n-1+m)}+O\bigl(|\lambda|^{-(n+N)/n}\bigr)
+\]
+uniformly in $x\in\R$ and $\arg\lambda\in[0,\pi]$; for real $\lambda$ the left side is the boundary value of
+Theorem~\ref{thm:odd}(iv).
+\item[(ii)] The free operator has $G_0=-\frac in s_0\zeta^{-(n-1)}$, and $\xi_0=1-\frac1{2n}$ for $\lambda>0$,
+$\xi_0=\frac1{2n}$ for $\lambda<0$. Let $g_m=n\rho_ms_m/s_0$ and $\log(1+\sum_{m\ge1}g_m\zeta^{-m})=\sum_{m\ge1}c_m\zeta^{-m}$
+as formal series. Then $\log(G_H/G_0)=\sum_{m\le N}c_m\zeta^{-m}+O(|\lambda|^{-(N+1)/n})$ in the same sense.
+\item[(iii)] Let $\xi(\lambda,x)$ be defined from $G_H(x,x,\cdot)$ by Lemma~\ref{lem:exp}, and for $j\ge0$ let
+\[
+D_j(R)=\sum_{m<n(j+1)}\frac{R^{\alpha_m}}{\pi\alpha_m}\operatorname{Im}\Bigl[c_m\bigl(e^{i\pi m/2n}+(-1)^je^{-i\pi m/2n}\bigr)\Bigr],
+\qquad\alpha_m=j+1-\frac mn .
+\]
+Then
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda^j\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda-D_j(R)\Bigr]
+=-\operatorname{Re}\bigl(i^{\,j+1}c_{n(j+1)}(x)\bigr).
+\]
+For $n=3$, $c_m=i^md_m$, and (iii) is Theorem~\ref{thm:higher}.
+\item[(iv)] Let $n=5$ and $H=i\partial^5+\frac i2(a\partial^3+\partial^3a)+\partial b\,\partial+\frac i2(c\,\partial+\partial c)+e$
+with real $a$, $b$, $c$, $e$. Then $\rho_1=0$, $\rho_2=\frac a{25}$, $\rho_3=-\frac{2i}{25}b$,
+$\rho_4=-\frac3{125}a^2+\frac1{25}a_{xx}+\frac3{25}c$, $\rho_5=i\bigl(\frac4{125}ab+\frac2{25}b_{xx}-\frac4{25}e\bigr)$,
+$G_0=\frac i5\phi\,\zeta^{-4}$ with $\phi=\frac{1+\sqrt5}2$, and
+\[
+c_2=\tfrac15a,\quad c_3=\tfrac{3-\sqrt5}5\,ib,\quad
+c_4=\tfrac{8-3\sqrt5}{50}a^2-\tfrac{3-\sqrt5}{10}a_{xx}-\tfrac{3(3-\sqrt5)}{10}c,\quad
+c_5=i\Bigl(\tfrac{1+\sqrt5}{25}ab+\tfrac25b_{xx}-\tfrac45e\Bigr).
+\]
+For $j=0$ only $m=3$ contributes to $D_0$, and
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda-\frac{3-\sqrt5}\pi\sin\frac\pi5\,b(x)\,R^{2/5}\Bigr]
+=-\frac45e+\frac25b_{xx}+\frac{1+\sqrt5}{25}\,ab .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) \emph{One series for all roots.} $D(\omega\zeta)=D(\zeta)\Omega$ and $\Omega V=V\Sigma$, where $\Sigma$ is the
+cyclic permutation matrix with $\Sigma e_b=e_{b+1}$ (indices mod $n$). So $D(\omega\zeta)Vv=D(\zeta)V\Sigma v$: the
+two changes of variables describe the same equation, and
+$\omega\zeta\Omega+R(\omega\zeta)=\Sigma^{-1}\bigl(\zeta\Omega+R(\zeta)\bigr)\Sigma$ (for $n=3$ this is the argument in the
+proof of Proposition~\ref{prop:nsa}). By uniqueness, $T(\omega\zeta)=\Sigma^{-1}T(\zeta)\Sigma$, and the formal projector onto the root $\omega^b\zeta$, transported to
+the jets, is that onto the root $\zeta$ with $\zeta$ replaced by $\omega^b\zeta$. So its $(1,n)$ entry is
+$(\omega^b\zeta)^{-(n-1)}r(\omega^b\zeta)$.
+
+\emph{The splitting.} As in the proof of Theorem~\ref{thm:boundary}, with the partial sums $T_N$, $\Lambda_N$ and $w=DVT_Nv$
+the equation becomes $v'=(\zeta\Omega+\Lambda_N+O(\zeta^{-N-1}))v$, uniformly in $x$. For $\operatorname{Im}\lambda\ge0$ the
+roots $\omega^b\zeta$ with $b\in S$ have real part at most $-2\mu$ and the others at least $0$ if $k$ is even; if $k$ is
+odd, those with $b\in S$ have real part at most $0$ and the others at least $2\mu$; here $\mu=\frac12\sin\frac\pi n|\zeta|$
+(proof of Theorem~\ref{thm:odd}(iv), which applies to every $\lambda$ in the closed upper half plane, since $\arg\zeta$ stays in
+$[-\frac\pi{2n},\frac\pi{2n}]$). With the shift used in the proof of Theorem~\ref{thm:odd}(iv), the diagonal system has an exponential dichotomy with the
+projector $E_S=\sum_{b\in S}E_{b,b}$, and by the roughness theorem \cite[Ch.~4]{Co} the full system has one with the
+projector $E_S+O(\zeta^{-N-1})$, uniformly in $x$ and $\arg\lambda$, for large $|\lambda|$. Its range consists of the
+solutions that decay at $+\infty$ relative to the shift, so for $\operatorname{Im}\lambda>0$ it contains $N_+(\lambda)$
+and has its dimension $p_-$; on the real axis it is the limit of Theorem~\ref{thm:odd}(iv). Hence
+$P=DVT_N(E_S+O(\zeta^{-N-1}))T_N^{-1}V^{-1}D^{-1}$, and by Lemma~\ref{lem:odd}(iv) (with $x\downarrow x'$; $G_H$ is
+continuous on the diagonal since $n\ge3$) $G_H(x,x,\lambda)=-i[P(x,\lambda)]_{1n}$. The $(1,n)$ entry of $DXD^{-1}$ is
+$\zeta^{-(n-1)}X_{1n}$, the first row of $V$ is $(1,\dots,1)$ and the last column of $V^{-1}$ is
+$\frac1n(\omega^d)_d$; so $[P]_{1n}$ is the sum over $b\in S$ of the $(1,n)$ entries of the formal projectors,
+truncated, up to $O(\zeta^{-(n-1)-N-1})$. By the first step this is (i).
+
+(ii) For $h_j=0$, $T=1$ and $r=\frac1n$, so $G_0=-\frac i n\sum_{b\in S}(\omega^b\zeta)^{-(n-1)}=-\frac in s_0\zeta^{-(n-1)}$,
+and $\omega^{-b(n-1)}=\omega^b$ gives $s_0=\sum_{b\in S}\omega^b$, which is real (the set $S$ is symmetric under
+$b\mapsto n-b$) and negative. On the real axis $\zeta=|\lambda|^{1/n}e^{\mp i\pi/2n}$ for $\lambda\gtrless0$, so
+$\arg G_0=\frac\pi2\pm\frac{(n-1)\pi}{2n}$, which gives $\xi_0$. By (i),
+$G_H/G_0=1+\sum_{m=1}^Ng_m\zeta^{-m}+O(\zeta^{-N-1})$, and the logarithm follows.
+
+(iii) $\operatorname{Im}G_H(x,x,\lambda)=\operatorname{Im}\lambda\,\|G_H(\cdot,x,\lambda)\|^2>0$ for
+$\operatorname{Im}\lambda>0$, so Lemma~\ref{lem:exp} applies, and by (i), (ii) and Theorem~\ref{thm:odd}(iv), $G_H$ is
+continuous and has no zeros for large $|\lambda|$ in the closed upper half plane. The proof of Theorem~\ref{thm:higher}
+applies word for word with $F=\log(G_H/G_0)=\sum_mc_m\zeta^{-m}+O(R^{-K/n})$ on the half circle, where now
+$\zeta=R^{1/n}e^{i(\theta-\pi/2)/n}$:
+\[
+\int_0^\pi(Re^{i\theta})^j\zeta^{-m}\,iRe^{i\theta}\,d\theta=iR^{\alpha_m}e^{i\pi m/2n}\int_0^\pi e^{i\alpha_m\theta}d\theta ,
+\]
+and $e^{i\pi m/2n}e^{i\pi\alpha_m}=(-1)^{j+1}e^{-i\pi m/2n}$. Taking imaginary parts and dividing by $-\pi$ gives the terms of
+$D_j(R)$ for $\alpha_m>0$, terms that tend to zero for $\alpha_m<0$, and $-\operatorname{Re}(i^{j+1}c_{n(j+1)})$ for
+$\alpha_m=0$. For $n=3$, $S=\{1,2\}$, $s_m=-1$ unless $3$ divides $m+2$, and the series is that of
+Theorem~\ref{thm:boundary}(iv); the logarithm is the one of the proof of Theorem~\ref{thm:higher}, so $c_m=b_m=i^md_m$.
+
+(iv) Here $h_3=ia$, $h_2=\frac{3i}2a_x+b$, $h_1=\frac{3i}2a_{xx}+b_x+ic$, $h_0=\frac i2a_{xxx}+\frac i2c_x+e$; the
+$\rho_m$ and $c_m$ follow from the recursion, $S=\{2,3\}$, $s_0=2\cos\frac{4\pi}5=-\phi$. In $D_0$, the term $m=2$ has
+$\operatorname{Im}[c_2\cdot2\cos\frac\pi5]=0$ and so does $m=4$, while $m=3$ gives
+$\frac{5}{2\pi}R^{2/5}\cdot\frac{3-\sqrt5}5\,b\cdot2\cos\frac{3\pi}{10}$, and $\cos\frac{3\pi}{10}=\sin\frac\pi5$.
+The limit is $-\operatorname{Re}(ic_5)$.
+\end{proof}
+
+So for every odd order the regularized moments of $\xi(\cdot,x)$ are differential polynomials in the coefficients
+at $x$, as for $n=3$; there is no term in $\log R$, because the expansion of (ii) has only powers of $\zeta$. In
+contrast with $n=3$ (where $D_0=0$), for $n=5$ the zeroth moment needs a regularization: the first-order term
+$\partial b\,\partial$ leaves a tail $|\lambda|^{-3/5}$ in $\xi-\xi_0$ that is not integrable and does not cancel
+between $\lambda>0$ and $\lambda<0$. The constant $e$, the counterpart of $-p$ for $n=3$, enters as $-\frac45e$,
+which is the shift of $\xi_0$ by $e$ ($\xi_0$ jumps by $1-\frac1n$ at $0$).
+
+\begin{status}
+Proved above; added on 2026-12-16. Tested by the scripts \texttt{odd\_resolvent.py} (the formal diagonalization for any
+odd $n$, in 50-digit arithmetic, with the coefficients identified in $\mathbb Q(\sqrt5)$ by integer relations) and
+\texttt{check\_trace\_odd.py} in \texttt{spectral/checks}. (A) For $n=3$ the general recursion gives $c_6=-d_6$ and
+$c_9=id_9$, with $d_6$ and $d_9$ as in Theorem~\ref{thm:higher} (exact). (B) For $n=5$ with constant
+$a=1.3$, $b=0.7$, $c=-0.4$, $e=0.9$, where $G_H$ is $i\sum1/\sigma'(\kappa)$ over the roots $\kappa$ of the symbol
+$\sigma$ in the upper half plane (and the real roots with $\sigma'>0$): the expansion (i) to $m=14$ agrees with $G_H$ to
+$0.68|\zeta|^{-15}$ on $|\lambda|=3\cdot10^3$ and $3\cdot10^4$ for $\arg\lambda\in[0,\pi]$; (iv) for $j=0$ holds to
+$5\cdot10^{-12}$ at $R=10^4$, and (iii) for $j=1$ to $10^{-7}$. (C) For $n=5$ with the periodic coefficients $a=0.4+0.6\cos2\pi x$, $b=0.5+0.8\sin2\pi x+0.3\cos4\pi x$, $c=-0.3+0.5\sin2\pi x$, $e=0.2+0.7\cos2\pi x$ at $x=0.3$, where the limit in (iv) is $3.357126$ and is dominated by its term $\frac25b_{xx}$: $\xi$ is computed from the monodromy matrix at $\lambda+10^{-9}|\lambda|i$ for $|\lambda|<3000$ and from the projector of Theorem~\ref{thm:odd}(iv) (decaying and growing subspaces integrated with orthonormalization) for $3000<|\lambda|<10^7$; the two agree at $\pm3000$ to $2\cdot10^{-10}$. With the expansion up to $m=5$ subtracted on the second range and integrated exactly, $\int_{-R}^R(\xi-\xi_0)\,d\lambda-D_0(R)$ at $R=10^7$ agrees with the limit to $3\cdot10^{-5}$. (Subtracting terms up to $m=14$ is worse, $3\cdot10^{-2}$: at $|\lambda|=3000$, $|\zeta|\approx5$, and the $c_m$ grow quickly with $m$, since every derivative of the coefficients brings a factor $2\pi$ or $4\pi$; the series is used there far outside its useful range.)
+Not tested: $n\ge7$ beyond the recursion. Literature: the formal diagonalization is that of \cite{Dpaper}, after
+Gelfand and Dickey and Drinfeld and Sokolov; trace formulas for operators of order five on the line were not searched
+for. Novelty not checked.
 \end{status}
 
 \begin{status}

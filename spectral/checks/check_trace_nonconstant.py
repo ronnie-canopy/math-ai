@@ -16,10 +16,16 @@ Targets, with the regularizations of Theorem 4.6 (d_5 = (2/9)(p'' + q_1 p), d_7 
 The remainders are O(R^(-2/3)); the limits are extrapolated (Richardson in R^(-2/3)) from R = 1e5 ... 1e8.
 """
 
+import contextlib
+import io
+import multiprocessing
+from functools import cache
+
 import mpmath as mp
 import sympy as sp
 from check_commuting import EX2, G2, G3, d, eta, exact_part, g2, g3, lam, p0, w, wp
 from check_commuting import gam as gamma_sym
+from parallel import pmap
 
 mp.mp.dps = 30
 S3 = mp.sqrt(3)
@@ -33,8 +39,11 @@ def derivatives(f: sp.Expr, n: int) -> list[sp.Expr]:
     return out
 
 
-def main() -> None:
-    jm, char = exact_part(ex=EX2)
+@cache
+def _setup():
+    """The jet matrix, the functions of (W, W') and the real roots of the discriminant (once per process)."""
+    with contextlib.redirect_stdout(io.StringIO()) if multiprocessing.parent_process() else contextlib.nullcontext():
+        jm, char = exact_part(ex=EX2)  # prints its exact checks once, in the main process
     subs = {g2: sp.Rational(G2).limit_denominator(10**6), g3: sp.Rational(G3).limit_denominator(10**6),
             gamma_sym: sp.Rational(4, 5), p0: sp.Rational(3, 10)}
     assert abs(float(subs[g2]) - G2) < 1e-12 and abs(float(subs[g3]) - G3) < 1e-12
@@ -53,60 +62,70 @@ def main() -> None:
            (("q1", q1), ("p", pp), ("d5", d5), ("d7", d7), ("t1", t1), ("t2", t2))}
     disc = sp.Poly(sp.discriminant(char, eta).subs(subs), lam)
     edges = sorted(mp.mpf(str(sp.re(r))) for r in disc.nroots(n=30, maxsteps=200) if abs(sp.im(r)) < 1e-20)
+    return jet, fns, edges
+
+
+def _case(args: tuple) -> str:
+    """The three trace formulas at one point (W, sign of W'); returns the printed line, asserts the agreement."""
+    w0, sign_w1 = args
+    jet, fns, edges = _setup()
+    w1 = sign_w1 * mp.sqrt(4 * w0**3 - G2 * w0 - G3)
+    bm = mp.matrix([[fns["q1"](w0, w1), 0, 1], [0, -1, 0], [1, 0, 0]])
+
+    def green(lam0, sign, w0=w0, w1=w1, bm=bm):
+        ev, er = mp.eig(jet(w0, w1, lam0))
+        ims = [mp.im(e) for e in ev]
+        if max(abs(v) for v in ims) < mp.mpf(10) ** -18 * (1 + max(abs(e) for e in ev)):
+            return None  # S_3: xi = 1/2
+        k_psi = max(range(3), key=lambda k: sign * ims[k])
+        k_chi = min(range(3), key=lambda k: sign * ims[k])
+        psi, chi = er[:, k_psi], er[:, k_chi]
+        b = (chi.H * bm * psi)[0]
+        return 1j * psi[0] * mp.conj(chi[0]) / b
+
+    # the sign of Im eta for psi on (edges[-1], inf) and on (-inf, edges[0]): xi -> 5/6 and 1/6
+    signs = {}
+    for side, target in ((1, mp.mpf(5) / 6), (-1, mp.mpf(1) / 6)):
+        lam0 = side * mp.mpf(10) ** 4
+        signs[side] = min((1, -1), key=lambda s, lam0=lam0, target=target: abs(mp.arg(green(lam0, s)) / mp.pi - target))
+
+    def xi(lam0, signs=signs, green=green):
+        g = green(mp.mpf(lam0), signs[1 if lam0 > 0 else -1])
+        return mp.mpf(1) / 2 if g is None else mp.arg(g) / mp.pi
+
+    pts = sorted({mp.mpf(0)} | {abs(e) for e in edges} | {mp.mpf(10) ** e for e in range(9)})
+    rs = [mp.mpf(10) ** e for e in (5, 6, 7, 8)]
+    vals = {0: [], 1: [], 2: []}
+    acc = {0: mp.mpf(0), 1: mp.mpf(0), 2: mp.mpf(0)}
+    last = mp.mpf(0)
+    for r in rs:
+        seg = [x for x in pts if last <= x <= r]
+        acc[0] += mp.quad(lambda t: xi(t) + xi(-t) - 1, seg)
+        acc[1] += mp.quad(lambda t: t * (xi(t) - mp.mpf(5) / 6 - xi(-t) + mp.mpf(1) / 6), seg)
+        acc[2] += mp.quad(lambda t: t**2 * (xi(t) + xi(-t) - 1), seg)
+        last = r
+        qv, d5v, d7v = fns["q1"](w0, w1), fns["d5"](w0, w1), fns["d7"](w0, w1)
+        vals[0].append(acc[0])
+        vals[1].append(acc[1] - S3 / (4 * mp.pi) * qv * r ** (mp.mpf(4) / 3) + S3 / (12 * mp.pi) * qv**2 * r ** (mp.mpf(2) / 3))
+        vals[2].append(acc[2] - S3 / (2 * mp.pi) * (-mp.mpf(3) / 2 * d5v * r ** (mp.mpf(4) / 3) + 3 * d7v * r ** (mp.mpf(2) / 3)))
+    ratio = mp.mpf(10) ** (mp.mpf(2) / 3)
+    targets = {0: 2 * fns["p"](w0, w1) / 3, 1: fns["t1"](w0, w1), 2: fns["t2"](w0, w1)}
+    line = f"   W = {mp.nstr(w0, 3):>5}, W' {'+' if sign_w1 > 0 else '-'} (signs {signs[1]:+d}, {signs[-1]:+d}):"
+    for j in (0, 1, 2):
+        rich = [(ratio * vals[j][i + 1] - vals[j][i]) / (ratio - 1) for i in range(3)]
+        diff = rich[-1] - targets[j]
+        line += f"  j={j}: {mp.nstr(rich[-1], 9)} vs {mp.nstr(targets[j], 9)} ({mp.nstr(diff, 2)})"
+        assert abs(diff) < mp.mpf(10) ** -5 * (1 + abs(targets[j])), (j, rich, targets[j])
+    return line
+
+
+def main() -> None:
+    edges = _setup()[2]
     print(f"genus one, gamma = 4/5, p0 = 3/10, e = 1.2, -0.2, -1.0; real roots of the discriminant: {[mp.nstr(e, 8) for e in edges]}")
-
-    for w0 in (E3, mp.mpf("-0.6"), mp.mpf("-0.35"), E2):
-        for sign_w1 in (1, -1):
-            if sign_w1 == -1 and w0 in (E3, E2):
-                continue  # W' = 0 there
-            w1 = sign_w1 * mp.sqrt(4 * w0**3 - G2 * w0 - G3)
-            bm = mp.matrix([[fns["q1"](w0, w1), 0, 1], [0, -1, 0], [1, 0, 0]])
-
-            def green(lam0, sign, w0=w0, w1=w1, bm=bm):
-                ev, er = mp.eig(jet(w0, w1, lam0))
-                ims = [mp.im(e) for e in ev]
-                if max(abs(v) for v in ims) < mp.mpf(10) ** -18 * (1 + max(abs(e) for e in ev)):
-                    return None  # S_3: xi = 1/2
-                k_psi = max(range(3), key=lambda k: sign * ims[k])
-                k_chi = min(range(3), key=lambda k: sign * ims[k])
-                psi, chi = er[:, k_psi], er[:, k_chi]
-                b = (chi.H * bm * psi)[0]
-                return 1j * psi[0] * mp.conj(chi[0]) / b
-
-            # the sign of Im eta for psi on (edges[-1], inf) and on (-inf, edges[0]): xi -> 5/6 and 1/6
-            signs = {}
-            for side, target in ((1, mp.mpf(5) / 6), (-1, mp.mpf(1) / 6)):
-                lam0 = side * mp.mpf(10) ** 4
-                signs[side] = min((1, -1), key=lambda s, lam0=lam0, target=target: abs(mp.arg(green(lam0, s)) / mp.pi - target))
-
-            def xi(lam0, signs=signs, green=green):
-                g = green(mp.mpf(lam0), signs[1 if lam0 > 0 else -1])
-                return mp.mpf(1) / 2 if g is None else mp.arg(g) / mp.pi
-
-            pts = sorted({mp.mpf(0)} | {abs(e) for e in edges} | {mp.mpf(10) ** e for e in range(9)})
-            rs = [mp.mpf(10) ** e for e in (5, 6, 7, 8)]
-            vals = {0: [], 1: [], 2: []}
-            acc = {0: mp.mpf(0), 1: mp.mpf(0), 2: mp.mpf(0)}
-            last = mp.mpf(0)
-            for r in rs:
-                seg = [x for x in pts if last <= x <= r]
-                acc[0] += mp.quad(lambda t: xi(t) + xi(-t) - 1, seg)
-                acc[1] += mp.quad(lambda t: t * (xi(t) - mp.mpf(5) / 6 - xi(-t) + mp.mpf(1) / 6), seg)
-                acc[2] += mp.quad(lambda t: t**2 * (xi(t) + xi(-t) - 1), seg)
-                last = r
-                qv, d5v, d7v = fns["q1"](w0, w1), fns["d5"](w0, w1), fns["d7"](w0, w1)
-                vals[0].append(acc[0])
-                vals[1].append(acc[1] - S3 / (4 * mp.pi) * qv * r ** (mp.mpf(4) / 3) + S3 / (12 * mp.pi) * qv**2 * r ** (mp.mpf(2) / 3))
-                vals[2].append(acc[2] - S3 / (2 * mp.pi) * (-mp.mpf(3) / 2 * d5v * r ** (mp.mpf(4) / 3) + 3 * d7v * r ** (mp.mpf(2) / 3)))
-            ratio = mp.mpf(10) ** (mp.mpf(2) / 3)
-            targets = {0: 2 * fns["p"](w0, w1) / 3, 1: fns["t1"](w0, w1), 2: fns["t2"](w0, w1)}
-            line = f"   W = {mp.nstr(w0, 3):>5}, W' {'+' if sign_w1 > 0 else '-'} (signs {signs[1]:+d}, {signs[-1]:+d}):"
-            for j in (0, 1, 2):
-                rich = [(ratio * vals[j][i + 1] - vals[j][i]) / (ratio - 1) for i in range(3)]
-                diff = rich[-1] - targets[j]
-                line += f"  j={j}: {mp.nstr(rich[-1], 9)} vs {mp.nstr(targets[j], 9)} ({mp.nstr(diff, 2)})"
-                assert abs(diff) < mp.mpf(10) ** -5 * (1 + abs(targets[j])), (j, rich, targets[j])
-            print(line, flush=True)
+    cases = [(w0, s) for w0 in (E3, mp.mpf("-0.6"), mp.mpf("-0.35"), E2) for s in (1, -1)
+             if not (s == -1 and w0 in (E3, E2))]  # W' = 0 at E3 and E2
+    for line in pmap(_case, cases):  # one case per process
+        print(line, flush=True)
     print("PASS")
 
 

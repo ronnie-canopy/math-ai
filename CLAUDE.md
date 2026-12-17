@@ -807,8 +807,12 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     formula through Ostensson-Yafaev Theorem 6.3. Still open: integrable decay alone (finiteness of `Z`, `m`, the expansion).
     A slip to avoid: for real `lambda`, `K = -i zeta_+` is `|lambda|^(1/3) e^(-2 pi i/3)` for `lambda > 0` and `e^(-i pi/3)` for
     `lambda < 0`; sympy does not evaluate `int sech^2` over R (substitute `t = tanh`).
-13. Done on 2026-12-16 for odd order at high energy (Section 8); order 7 is tested since the same day. Left open: the
-    expansion of `G_H` and the trace formulas for order >= 5, a test for n >= 9, and even order.
+13. Done on 2026-12-16 for odd order at high energy (Section 8); order 7 is tested since the same day. Also done on
+    2026-12-16 (RD: "trace formula"): Theorem I.8.3 (`thm:oddtrace`, new subsection at the end of Section 8, no number changed),
+    the expansion of `G_H` for every odd order (one series `r` for all roots by the cyclic symmetry `D(omega zeta) V = D(zeta) V Sigma`)
+    and the trace formulas for all moments; for `n = 5`, `j = 0`: `-(4/5) e + (2/5) b_xx + ((1 + sqrt5)/25) a b`, after subtracting
+    `((3 - sqrt5)/pi) sin(pi/5) b R^(2/5)`. `odd_resolvent.py`, `check_trace_odd.py` (Part C, periodic coefficients, 14 minutes:
+    subtract the expansion only to m = 5 there; to m = 14 it is 1000 times worse). Left open: a test for n >= 7, and even order.
 14. The non-self-adjoint case. Done in part on 2026-12-16: Proposition 7.1 (`prop:nsa`): spectrum in the strip
     `inf q_0 <= Im lam <= sup q_0` (numerical range), symmetric under `lam -> -conj(lam)`; for periodic coefficients
     `lam` is in the spectrum iff a multiplier has modulus one, and at high energy the spectrum is the curve
@@ -851,6 +855,10 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     counterpart of paper 2. Nothing was read.
 
 ## Moving between computers
+
+- Mac mini for parallel runs (2026-12-16): RD's iMac can send scripts to a Mac mini over SSH; the commands, host and
+  environment are in `literature/mac-share.md` (ignored by git, so it exists only on the iMac). Tested: `check_constant_cn.py` and
+  `odd_resolvent.py` give the same results there.
 
 - Everything needed is in the repository except: the papers by other authors listed in `.gitignore` (copy them
   separately if wanted; nothing in the scripts or the build reads them), and Claude's memory

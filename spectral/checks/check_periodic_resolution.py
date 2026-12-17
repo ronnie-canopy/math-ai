@@ -29,6 +29,7 @@ import time
 import numpy as np
 from check_boundary_xi import TWO_PI, Potential, lagrange_form, rhs
 from check_center import box_matrix, kernel, monodromy, propagate, test_function
+from parallel import pmap
 from scipy.integrate import solve_ivp
 
 UNIT_TOL: float = 1e-7
@@ -53,10 +54,18 @@ def bounded_floquet(lam: float, x0: float, pot: Potential) -> list[tuple[complex
     return found
 
 
+def _count(lam: float) -> int:
+    return len(bounded_floquet(lam=lam, x0=0.0, pot=potential()))
+
+
+def _density(lam: float) -> float:
+    return density(lam=lam, pot=potential())
+
+
 def part_a(pot: Potential) -> tuple[float, float]:
     print("== A: the number of multipliers of modulus one, for lam from -40 to 40")
     lams = np.round(np.arange(-40.0, 40.01, 0.05), 10)
-    count = np.array([len(bounded_floquet(lam=float(lam), x0=0.0, pot=pot)) for lam in lams])
+    count = pmap(_count, [float(v) for v in lams])
     assert set(count.tolist()) <= {1, 3}, set(count.tolist())
     three = lams[count == 3]
     low, high = float(three.min()), float(three.max())
@@ -142,7 +151,7 @@ def part_d(pot: Potential, low: float, high: float, length: int, n_max: int) -> 
             assert lams[0] > low and lams[-1] < high
         else:
             assert lams[0] > high + 0.5 or lams[-1] < low - 0.5
-        dens = np.array([density(lam=float(lam), pot=pot) for lam in lams]) / (2 * np.pi)
+        dens = pmap(_density, [float(v) for v in lams]) / (2 * np.pi)
         integrand = np.exp(-((lams - center) ** 2) / (2 * width**2)) * dens
         step = lams[1] - lams[0]
         line = float(step / 3 * (integrand[0] + integrand[-1] + 4 * np.sum(integrand[1:-1:2]) + 2 * np.sum(integrand[2:-1:2])))

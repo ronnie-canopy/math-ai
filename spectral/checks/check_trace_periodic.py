@@ -29,6 +29,7 @@ import numpy as np
 import sympy as sp
 from check_borg import EXPECTED
 from check_boundary_xi import green_monodromy, periodic, xi_minus_free
+from parallel import pmap
 
 ROOT3: float = float(np.sqrt(3))
 P = sp.symbols("P0:10", real=True)  # the same symbols as in check_borg for k < 8
@@ -72,6 +73,16 @@ def tail(lam: np.ndarray, rest: np.ndarray, exact: list[tuple[float, float]], fi
     return sum(c * r1 ** (1 - s) / (s - 1) for c, s in pairs), coef.tolist()
 
 
+def _xi_monodromy(args: tuple[float, float]) -> float:
+    lam, x0 = args
+    return float(np.angle(green_monodromy(lam=complex(lam, 1e-7), x0=x0, pot=periodic())) / np.pi)
+
+
+def _xi_weyl(args: tuple[float, float]) -> float:
+    lam, x0 = args
+    return xi_minus_free(lam=lam, x0=x0, pot=periodic())
+
+
 def main() -> None:
     x0: float = float(sys.argv[1]) if len(sys.argv) > 1 else 0.3
     pot = periodic()
@@ -84,7 +95,7 @@ def main() -> None:
     t0 = time.time()
     u = np.linspace(-np.arcsinh(r0 / 2), np.arcsinh(r0 / 2), 8001)
     lams = 2 * np.sinh(u)  # dense near 0, where xi has structure
-    xi = np.array([np.angle(green_monodromy(lam=complex(lam, 1e-7), x0=x0, pot=pot)) / np.pi for lam in lams])
+    xi = pmap(_xi_monodromy, [(float(v), x0) for v in lams])
     w = 2 * np.cosh(u) * (u[1] - u[0])
     w[0] /= 2
     w[-1] /= 2
@@ -93,8 +104,8 @@ def main() -> None:
 
     s = np.linspace(np.log(r0), np.log(r1), 801)
     lam = np.exp(s)
-    plus = np.array([xi_minus_free(lam=v, x0=x0, pot=pot) for v in lam])
-    minus = np.array([xi_minus_free(lam=-v, x0=x0, pot=pot) for v in lam])
+    both = pmap(_xi_weyl, [(float(v), x0) for v in np.concatenate([lam, -lam])])
+    plus, minus = both[: len(lam)], both[len(lam):]
     print(f"   xi on {r0:.0f} < |lam| < {r1:.0e} from the Weyl solutions   ({time.time() - t0:.0f} s)")
     k = ROOT3 / np.pi
 

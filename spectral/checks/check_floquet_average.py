@@ -22,6 +22,7 @@ with <q_1 p> != 0 and <q_1> small):
 import numpy as np
 from check_boundary_xi import TWO_PI, Potential, green_monodromy, zeta_plus
 from check_center import box_matrix, monodromy
+from parallel import pmap
 
 
 def potential_a() -> Potential:  # check_mult3.py
@@ -76,7 +77,12 @@ def window_prime(lam: np.ndarray, center: float, half: float) -> np.ndarray:
     return out
 
 
-def part_b(pot: Potential, windows: list[tuple[float, float]]) -> None:
+def _im_log_rho(args: tuple) -> float:
+    lam, maker = args  # maker: potential_a or potential_b (module-level functions pickle by name)
+    return log_rho(complex(lam, 1e-7), maker()).imag
+
+
+def part_b(pot: Potential, windows: list[tuple[float, float]], maker) -> None:
     copies = 400
     _, h = box_matrix(pot=pot, length=copies, n_max=int(18 * copies / (2 * np.pi)))
     energies = np.linalg.eigvalsh(h)
@@ -84,7 +90,7 @@ def part_b(pot: Potential, windows: list[tuple[float, float]]) -> None:
     for center, half in windows:
         box = float(np.sum(window(lam=energies, center=center, half=half))) / copies
         lams = np.linspace(center - half, center + half, 4001)
-        args = np.unwrap([log_rho(complex(x, 1e-7), pot).imag for x in lams])
+        args = np.unwrap(pmap(_im_log_rho, [(float(x), maker) for x in lams]))
         integrand = window_prime(lam=lams, center=center, half=half) * args
         line = float(np.trapezoid(integrand, lams)) / np.pi
         err = abs(box - line) / abs(line)
@@ -132,15 +138,16 @@ def part_d(pot: Potential) -> None:
 
 
 def main() -> None:
-    for name, pot, windows in (
-        ("q_1 = 12 + 2 cos 2 pi x + sin 4 pi x,  p = 1.5 sin 2 pi x + 0.5 cos 4 pi x + 0.3", potential_a(),
+    for name, maker, windows in (
+        ("q_1 = 12 + 2 cos 2 pi x + sin 4 pi x,  p = 1.5 sin 2 pi x + 0.5 cos 4 pi x + 0.3", potential_a,
          [(0.0, 3.0), (-15.0, 6.0), (25.0, 10.0)]),
-        ("q_1 = 0.5 + 3 cos 2 pi x + sin 4 pi x,  p = 0.5 + 2 cos 2 pi x + 0.7 sin 4 pi x", potential_b(),
+        ("q_1 = 0.5 + 3 cos 2 pi x + sin 4 pi x,  p = 0.5 + 2 cos 2 pi x + 0.7 sin 4 pi x", potential_b,
          [(0.0, 3.0), (-15.0, 6.0), (25.0, 10.0)]),
     ):
+        pot = maker()
         print(f"\n== {name}")
         part_a(pot=pot)
-        part_b(pot=pot, windows=windows)
+        part_b(pot=pot, windows=windows, maker=maker)
         part_c(pot=pot)
         part_d(pot=pot)
     print("\nALL PASS")
