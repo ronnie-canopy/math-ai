@@ -850,3 +850,22 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   solution, integrated with it (`d_and_derivative`), removed it.
 - The three slow checks never rerun after the `lax3.py` refactor (`check_background`, `check_trace_periodic`, `check_divisor`) pass
   on the Mac mini (29 s, 16 s, 6 s with 10 cores). So every check script has passed since the refactor.
+
+## 2026-12-16, night: offloaded searches (RD: "do all"; "is the mac mini offload helping?")
+
+- Question 3 of the first paper (`m = 3n + 2`, `s_* = 0`: is the bound `3n` of Proposition 10.6 attained?): yes for `m = 5`
+  and `m = 8`. Method (`checks/search_s_star_zero.py`): `F = y^3 + S y - T` is linear in the coefficients, so `3n` double
+  points `(z_i, y_i)` give `9n` linear equations `F = F_y = F_z = 0`; for random `z_i` minimize the least-squares residual over
+  the `y_i` (variable projection), keep solutions where every point is solitary (`F_zz F_yy - F_zy^2 > 0`), then perturb
+  `T -> T + eps g` with `g(z_i)` of the sign of `y_i`. The old random search (10^5 curves) never found 3 ovals for `m = 5`: the
+  region is thin, but solitary-node configurations are common (12 of 300 samples for `n = 1`, 4 of 300 for `n = 2`).
+  Examples, exact counts in `check_s_star_zero.py` part E: `m = 5`, `S = -3 - 3z - 12z^2`, `T = z^5 - 6z^4 - 5z^3 - 14z^2 - 3z
+  - 39/20` (three compact ovals; constant term in about (-2, -1.925)); `m = 8` with coefficients in units of 10^-6 and
+  `eps = 1/1000` (six compact ovals; `eps = 1/100` gives only four). A contour plot of the `m = 5` curve shows the same three
+  closed components. Trap: rounding the coefficients of the nodal `m = 5` curve to integers kept only the double point (0, 1);
+  the text says so. Open: a construction for every `n` (a reducible curve `(y - a)(y^2 + a y + b)` cannot have `s_* = 0`, by
+  degrees). `n = 3` (`m = 11`, nine nodes) on the Mac mini: with the z_i fixed, 62 of 3000 samples converged, at most 3 solitary
+  points (2.5 min); with `--free` (SLSQP raising the smallest Hessian), 69 of 4000, at most 2 (3.3 min). The random-start
+  method does not reach 9; a continuation from the curves of Proposition 10.2 (drop one of the 3n + 1 nodes and move s_* to
+  0) was tried for n = 1 with minimal-norm Newton steps and stalled at once (a Hessian reaches 0); it needs a step that
+  chooses among the 2n + 1 free directions.

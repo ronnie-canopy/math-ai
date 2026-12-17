@@ -14,6 +14,13 @@ C. (numerical, 40 digits) The argument principle count: for S of degree 2n with 
 D. (exact) An example for m = 5, s_* = 0 with two finite ovals, and a random search: no curve with s_* = 0 and more
    than 3n finite ovals is found for m = 5 and m = 8 (floating-point counts; any count above 3n would be rechecked
    exactly).
+E. (exact) The bound 3n is attained for m = 5 and m = 8 (Question 3 of the first paper). The curves were found by
+   search_s_star_zero.py: 3n solitary real double points on a curve with s_* = 0, opened into ovals by T -> T -+ eps.
+   m = 5: S = -3 - 3z - 12z^2, T = z^5 - 6z^4 - 5z^3 - 14z^2 - 3z + t_0 has three finite ovals for t_0 = -39/20 (and
+   two for t_0 = -19/10, one for t_0 = 0; at t_0 = -2 it is singular, with a double point at (0, 1); the curve before rounding the coefficients had three
+   solitary double points, over z = -1, 0, 1). m = 8: six finite
+   ovals, coefficients in units of 10^-6. A floating-point contour plot of the m = 5 curve also shows three closed
+   components (not part of this script).
 """
 
 import sys
@@ -136,12 +143,38 @@ def part_d(samples: int) -> None:
         print(f"   m = {m}: {samples} random curves with s_* = 0, at most {best} finite ovals (bound 3n = {3 * n})")
 
 
+M8_S = [-86549679, 25896834, 28463808, -8905487, -8343972]  # s_0, ..., s_4 in units of 10^-6
+M8_T = [309918131, -139107652, -142431323, 71333012, 51638263, -13533233, -6128101, 2027076]  # t_0, ..., t_7
+
+
+def part_e() -> None:
+    r = sp.Rational
+    s5 = sp.Poly(-12 * z**2 - 3 * z - 3, z)
+    for t0, expected in ((r(-39, 20), 3), (r(-19, 10), 2), (r(0), 1)):
+        t5 = sp.Poly(z**5 - 6 * z**4 - 5 * z**3 - 14 * z**2 - 3 * z + t0, z)
+        assert nonsingular(s5, t5)
+        assert count_ovals(s5, t5) == expected
+    t5 = z**5 - 6 * z**4 - 5 * z**3 - 14 * z**2 - 3 * z - 2
+    f = y**3 + s5.as_expr() * y - t5
+    assert all(g.subs({z: 0, y: 1}) == 0 for g in (f, sp.diff(f, z), sp.diff(f, y)))
+    print("E. m = 5, S =", s5.as_expr(), ", T = z^5 - 6z^4 - 5z^3 - 14z^2 - 3z - 39/20: nonsingular, 3 finite ovals (exact)")
+    s8 = sp.Poly(sum(r(v, 10**6) * z**k for k, v in enumerate(M8_S)), z)
+    t8 = sp.Poly(sum(r(v, 10**6) * z**k for k, v in enumerate(M8_T)) + z**8 - r(1, 1000), z)
+    assert s8.degree() == 4 and t8.degree() == 8 and t8.LC() == 1
+    assert nonsingular(s8, t8)
+    assert count_ovals(s8, t8) == 6
+    print("   m = 8, deg S = 4, T monic of degree 8 (coefficients in the script): nonsingular, 6 finite ovals (exact)")
+    print("   so 3n finite ovals occur for n = 1 and n = 2")
+
+
 def main() -> None:
     samples = int(sys.argv[1]) if len(sys.argv) > 1 else 100000
     part_a()
     part_b()
     part_c()
     part_d(samples)
+    part_e()
+    print("ALL PASS")
 
 
 if __name__ == "__main__":

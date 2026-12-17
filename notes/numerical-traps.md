@@ -74,3 +74,13 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 - A difference quotient for `D'(lambda)` loses relative accuracy at large `|lambda|` (1e-8 at 5e4, from the ODE tolerance
   divided by the step). Integrate the `lambda`-derivative of the solution together with it (`check_sum_rules.d_and_derivative`):
   `L_3 psi_lambda = z psi_lambda - i psi`, with initial jets `(0, zeta', 2 zeta zeta')`, `zeta' = -i / (3 zeta^2)`.
+
+## Searches with many workers (2026-12-16)
+
+- numpy's BLAS starts its own threads in every `multiprocessing` worker: 10 workers on the 10-core Mac mini gave a load of 18.
+  Set `OMP_NUM_THREADS=1` when running a pool.
+- Least squares for curves with prescribed double points: if the positions of the points are free unknowns, the optimizer
+  makes points merge (a double point counted twice satisfies the equations cheaply). Keep the points apart by constraints,
+  or fix them and solve for the rest (`checks/search_s_star_zero.py`).
+- Rounding the coefficients of a nodal curve destroys most of its double points; only those whose equations are satisfied
+  by the rounded coefficients survive (for example a point with z = 0). Certify the rounded curve, not the nodal one.
