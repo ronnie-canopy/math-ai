@@ -55,7 +55,8 @@ Read README.md first. It says what each file is and how to run things.
 
 ## Notation of the paper
 
-- `L_3 = d^3 + q_1 d + (1/2) q_1' + q_0`. `P_m` commutes with it, `m = 3n + 1` or `3n + 2`.
+- `L_3 = d^3 + q_1 d + (1/2) q_1' + q_0`. `P_m` commutes with it, `m = 3n + 1` or `3n + 2`. An operator carries its order
+  as a subscript (`L_p`, `P_m` for general orders, `L_3`, `P_m`, `P_r`); a bare `P` is a point of the curve (2026-12-17).
 - Curve: `F(z, y) = y^3 + S_m(z) y - T_m(z) = 0`. Genus `g = m - 1`. Weights: `z` has 3, `y` has `m`.
 - `J` is the matrix of `P_m` on the jets `(psi, psi', psi'')` of solutions of `L_3 psi = z psi`. `F(z, y) = det(y - J)`.
 - The gaps are the positive integers that are not of the form `3a + mb`. For a gap `k`, `phi_k` is the monomial of

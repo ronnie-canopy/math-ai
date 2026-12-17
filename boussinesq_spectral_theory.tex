@@ -290,8 +290,8 @@ $\alpha_2q_1^{(m+1)}+\beta_2q_0^{(m)}$, with rational numbers that satisfy
 \[
 \alpha_1\beta_2-\alpha_2\beta_1=3^{1-m}.
 \]
-\item[(ii)] Let $P=P_m+\sum_{r<m}c_rP_r$ with complex constants $c_r$, and let $q_1$ and $q_0$ be complex-valued
-functions on an interval, of class $C^{m+1}$ and $C^m$, with $[P,L_3]=0$. Then $q_1^{(m+1)}$ and $q_0^{(m)}$ are
+\item[(ii)] Let $\widetilde P_m=P_m+\sum_{r<m}c_rP_r$ with complex constants $c_r$, and let $q_1$ and $q_0$ be complex-valued
+functions on an interval, of class $C^{m+1}$ and $C^m$, with $[\widetilde P_m,L_3]=0$. Then $q_1^{(m+1)}$ and $q_0^{(m)}$ are
 polynomials in $q_1,\dots,q_1^{(m)}$ and $q_0,\dots,q_0^{(m-1)}$, and $q_1$ and $q_0$ are real analytic.
 \end{enumerate}
 \end{lemma}
@@ -324,7 +324,7 @@ since $(\omega-1)(\omega^2-1)=3$ and $3$ does not divide $m$. On the other hand
 $A_1=\alpha_1K^m\hat q_1+\beta_1K^{m-1}\hat q_0$ and $A_0=\alpha_2K^{m+1}\hat q_1+\beta_2K^m\hat q_0$, with the
 determinant $(\alpha_1\beta_2-\alpha_2\beta_1)K^{2m}$.
 
-(ii) The operators $P_r$ with $3\mid r$ are powers of $L_3$ and do not contribute. So $[P,L_3]=0$ means $E_1=0$ and
+(ii) The operators $P_r$ with $3\mid r$ are powers of $L_3$ and do not contribute. So $[\widetilde P_m,L_3]=0$ means $E_1=0$ and
 $E_0=0$ with $E_i=E_i^{(m)}+\sum_{r<m}c_rE_i^{(r)}$. By homogeneity a term of degree at least two in $E_1^{(m)}$
 contains $q_1$ with at most $m-2$ and $q_0$ with at most $m-3$ derivatives, and one in $E_0^{(m)}$ at most $m-1$ and
 $m-2$; and $E_1^{(r)}$, $E_0^{(r)}$ contain $q_1$ with at most $r$ and $r+1$ derivatives and $q_0$ with at most $r-1$
@@ -1038,9 +1038,9 @@ half-period, so that $W$ is real, smooth and $2\omega_1$-periodic with values in
 $F_2=1$, $\alpha_2=-W$, and the curve is $y^3-\frac{g_2}4y=z^2+\frac{g_3}4$ \cite[Section 9]{Dpaper}. For real
 $\lambda$ the equation for $y$ is
 \[
-P(y):=4y^3-g_2y-g_3=-4\lambda^2 .
+R(y):=4y^3-g_2y-g_3=-4\lambda^2 .
 \]
-Let $\lambda_c>0$ be given by $-4\lambda_c^2=\min_{[e_2,e_1]}P$. For $|\lambda|<\lambda_c$ the three roots are
+Let $\lambda_c>0$ be given by $-4\lambda_c^2=\min_{[e_2,e_1]}R$. For $|\lambda|<\lambda_c$ the three roots are
 real; for $|\lambda|>\lambda_c$ one root is real and two are complex conjugate.
 
 \begin{proposition}\label{prop:g1}
@@ -1057,12 +1057,12 @@ In this situation, for every $x\in\R$:
 \begin{proof}
 (i) is \eqref{eq:GH}. (ii) For real $\lambda$ with $0<|\lambda|<\lambda_c$ all three $y$ are real, so the
 boundary value of the right side of (i) is purely imaginary. It is not zero: $y_+=W(x)$ would give
-$-4\lambda^2=P(W)=W'^2\ge0$. Since $G_H$ is a Herglotz function, $\operatorname{Im}G_H\ge0$, so $G_H(x,x,\lambda+i0)\in
+$-4\lambda^2=R(W)=W'^2\ge0$. Since $G_H$ is a Herglotz function, $\operatorname{Im}G_H\ge0$, so $G_H(x,x,\lambda+i0)\in
 i(0,\infty)$ and $\xi=\frac12$. (iii) Since $q_0=0$, $L_3$ has real coefficients, so $\overline{G_{L_3}(z)}=G_{L_3}(\bar
 z)$; with $z=-i\lambda$ this gives $G_H(-\bar\lambda)=-\overline{G_H(\lambda)}$.
 (iv) By \cite[Theorem 6.3]{Dpaper}, $G_H(x,x,i\tau)/G_0(i\tau)\to1$ as $\tau\to+\infty$, and
 $G_0(i\tau)=\frac i3\tau^{-2/3}$. By (i), $G_H=\frac i{3y_+}(1+O(y_+^{-1}))$, so at $\lambda=i\tau$ the root $y_+$ is
-the positive one. For large $|\lambda|$ the three roots of $P(y)=-4\lambda^2$ are distinct, and $y_+$ depends
+the positive one. For large $|\lambda|$ the three roots of $R(y)=-4\lambda^2$ are distinct, and $y_+$ depends
 continuously on $\lambda$ in the closed upper half plane, because exactly one Floquet solution grows at $+\infty$
 (Proposition~\ref{prop:per}(i)). Hence $y_+=(-i\lambda)^{2/3}(1+O(\lambda^{-4/3}))$ with the principal branch, which
 is $\lambda^{2/3}e^{-i\pi/3}(1+O(\lambda^{-4/3}))$ for $\lambda\to+\infty$. Then (i) gives
@@ -2500,9 +2500,9 @@ $-iPe_n$ if $x>x'$.
 \begin{proof}
 (i) As Lemma~\ref{lem:sa}: by the interpolation inequality \cite[Ch.~5]{AF} the terms of order at most $n-2$ are
 bounded relative to $i\partial^n$ with relative bound zero, and they form a symmetric operator on $W^{n,2}(\R)$.
-(ii) For $L=\sum_jh_j\partial^j$ and its formal adjoint $L^+g=\sum_j(-1)^j(\bar h_jg)^{(j)}$,
-$(Lf)\bar g-f\,\overline{L^+g}$ is the derivative of $\sum_j\sum_{m<j}(-1)^mf^{(j-1-m)}(h_j\bar g)^{(m)}$, and
-$L^+=L$. Set $B=-i$ times this sum. The term $h_n=i$ gives $\mathbf B_0$; a term with $j\le n-2$ gives products
+(ii) Write $H=\sum_jh_j\partial^j$ with $h_n=i$ and $h_{n-1}=0$, and let $H^+g=\sum_j(-1)^j(\bar h_jg)^{(j)}$ be its formal adjoint. Then
+$(Hf)\bar g-f\,\overline{H^+g}$ is the derivative of $\sum_j\sum_{m<j}(-1)^mf^{(j-1-m)}(h_j\bar g)^{(m)}$, and
+$H^+=H$. Set $B=-i$ times this sum. The term $h_n=i$ gives $\mathbf B_0$; a term with $j\le n-2$ gives products
 $f^{(a)}\bar g^{(b)}$ with $a+b\le j-1\le n-3$. A matrix with zeros below the antidiagonal and constant antidiagonal
 has a constant determinant, so the signature of $\mathbf B_0+t\mathbf E$ does not depend on $t$. $\mathbf B_0$ is the
 sum of $k$ blocks $\left(\begin{smallmatrix}0&\pm1\\\pm1&0\end{smallmatrix}\right)$ and the middle entry $(-1)^k$.

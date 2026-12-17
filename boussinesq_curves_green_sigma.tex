@@ -78,22 +78,22 @@ We have not found in the literature the identification of the Green's function w
 
 \section{The matrix \texorpdfstring{$J$}{J} and the Wronskian formulas}\label{sec:J}
 
-Let $L=\partial^p+\sum_{j=0}^{p-1}u_j\partial^j$ and let $P$ be a monic operator of order $m$, with $[L,P]=0$. For $\psi\in\ker(L-z)$ put $w=(\psi,\psi_x,\dots,\psi^{(p-1)})^T$. Then $w'=Uw$, where $U$ is the companion matrix with ones above the diagonal and last row $(z-u_0,-u_1,\dots,-u_{p-1})$. Since $P$ maps $\ker(L-z)$ to itself, there is a unique matrix $J=J(z,x)$, polynomial in $z$, with
+Let $L_p=\partial^p+\sum_{j=0}^{p-1}u_j\partial^j$ and let $P_m$ be a monic operator of order $m$, with $[L_p,P_m]=0$. For $\psi\in\ker(L_p-z)$ put $w=(\psi,\psi_x,\dots,\psi^{(p-1)})^T$. Then $w'=Uw$, where $U$ is the companion matrix with ones above the diagonal and last row $(z-u_0,-u_1,\dots,-u_{p-1})$. Since $P_m$ maps $\ker(L_p-z)$ to itself, there is a unique matrix $J=J(z,x)$, polynomial in $z$, with
 \begin{equation}\label{eq:J}
-\bigl(P\psi,(P\psi)_x,\dots,(P\psi)^{(p-1)}\bigr)^T=J\,w,\qquad J'=[U,J].
+\bigl(P_m\psi,(P_m\psi)_x,\dots,(P_m\psi)^{(p-1)}\bigr)^T=J\,w,\qquad J'=[U,J].
 \end{equation}
-Its first row is the remainder of $P$ on right division by $L-z$, and its rows $\rho_i$ satisfy $\rho_{i+1}=\rho_i'+\rho_iU$.
+Its first row is the remainder of $P_m$ on right division by $L_p-z$, and its rows $\rho_i$ satisfy $\rho_{i+1}=\rho_i'+\rho_iU$.
 
 \begin{theorem}\label{thm:wronsk}
-Let $\psi_1,\dots,\psi_p$ be a basis of $\ker(L-z)$ with Wronskian $W$, and write $\det(y-J)=y^p+\sum_{k=1}^p(-1)^k\sigma_ky^{p-k}$. Then
+Let $\psi_1,\dots,\psi_p$ be a basis of $\ker(L_p-z)$ with Wronskian $W$, and write $\det(y-J)=y^p+\sum_{k=1}^p(-1)^k\sigma_ky^{p-k}$. Then
 \begin{equation}\label{eq:sigma}
-\sigma_k=\frac1W\sum_{|A|=k}W(\psi_1^A,\dots,\psi_p^A),\qquad \psi_j^A=P\psi_j\ (j\in A),\quad \psi_j^A=\psi_j\ (j\notin A),
+\sigma_k=\frac1W\sum_{|A|=k}W(\psi_1^A,\dots,\psi_p^A),\qquad \psi_j^A=P_m\psi_j\ (j\in A),\quad \psi_j^A=\psi_j\ (j\notin A),
 \end{equation}
-where $A$ runs over the $k$-element subsets of $\{1,\dots,p\}$. The $\sigma_k$ are polynomials in $z$ that do not depend on $x$, and $\cF(z,y)=\det(y-J)$ satisfies $\cF(L,P)=0$.
+where $A$ runs over the $k$-element subsets of $\{1,\dots,p\}$. The $\sigma_k$ are polynomials in $z$ that do not depend on $x$, and $\cF(z,y)=\det(y-J)$ satisfies $\cF(L_p,P_m)=0$.
 \end{theorem}
 
 \begin{proof}
-Let $\bW$ be the Wronskian matrix of the $\psi_j$. The columns of $J\bW$ are the jets of the functions $P\psi_j$, so $W\det(y-J)=\det(y\bW-J\bW)$. Expanding the right side column by column gives \eqref{eq:sigma}. By \eqref{eq:J}, $\tr J^k$ is constant in $x$ for every $k$, and hence so are the $\sigma_k$. By the Cayley--Hamilton theorem $\cF(L,P)$ annihilates $\ker(L-z)$ for every $z$, so its kernel is infinite dimensional and it is zero.
+Let $\bW$ be the Wronskian matrix of the $\psi_j$. The columns of $J\bW$ are the jets of the functions $P_m\psi_j$, so $W\det(y-J)=\det(y\bW-J\bW)$. Expanding the right side column by column gives \eqref{eq:sigma}. By \eqref{eq:J}, $\tr J^k$ is constant in $x$ for every $k$, and hence so are the $\sigma_k$. By the Cayley--Hamilton theorem $\cF(L_p,P_m)$ annihilates $\ker(L_p-z)$ for every $z$, so its kernel is infinite dimensional and it is zero.
 \end{proof}
 
 For $p=3$ and $\sigma_1=0$, \eqref{eq:sigma} gives
@@ -109,7 +109,7 @@ Let $\epsilon_1$ be the first unit row vector and $e_p$ the last unit column vec
 \Delta=\det\begin{pmatrix}\epsilon_1\\ \epsilon_1J\\ \vdots\\ \epsilon_1J^{p-1}\end{pmatrix},\qquad
 \Delta^*=\det\bigl(e_p,\,Je_p,\,\dots,\,J^{p-1}e_p\bigr).
 \end{equation}
-Suppose $P$ has distinct eigenvalues $y_1,\dots,y_p$ on $\ker(L-z)$, with eigenfunctions $\psi_j$. Let $\psi_j^*$ be the entries of the last column of $\bW^{-1}$; they solve the adjoint equation $L^*\psi^*=z\psi^*$. With $V=\prod_{j<l}(y_l-y_j)$,
+Suppose $P_m$ has distinct eigenvalues $y_1,\dots,y_p$ on $\ker(L_p-z)$, with eigenfunctions $\psi_j$. Let $\psi_j^*$ be the entries of the last column of $\bW^{-1}$; they solve the adjoint equation $L_p^*\psi^*=z\psi^*$. With $V=\prod_{j<l}(y_l-y_j)$,
 \begin{equation}\label{eq:products}
 \prod_j\psi_j=\frac{W}{V}\,\Delta,\qquad \prod_j\psi_j^*=\frac{1}{WV}\,\Delta^* .
 \end{equation}
@@ -156,23 +156,33 @@ These are identities between polynomials in $z$, $q_0$, $q_1$, $F$, $G$ and thei
 
 The factors $G$, $-F$, $\beta$, $\alpha$ in (iii) are the integrating factors by which $S_m$ and $T_m$ were first obtained. In \cite{DGU1} the factor $\beta$ is printed without the terms $FG_{xx}-\tfrac12F_xG_x+\tfrac16F_{xx}G$. This misprint does not affect $S_m$ or $T_m$.
 
+The coefficients in \eqref{eq:P} have a simple origin. If $J$ is built from any first row $(H,\widetilde G,F)$, then $\tr J=3H+3\widetilde G_x+F_{xx}-2q_1F$, so $H$ is fixed by $\tr J=0$; this is where $\tfrac16=\tfrac12-\tfrac13$ comes from. The choice $\widetilde G=G-\tfrac12F_x$ gives $J_{12}=G-\tfrac12F_x$ and $J_{23}=G+\tfrac12F_x$, and it reflects a symmetry. Let a hat denote the substitution $q_0\mapsto-q_0$, $z\mapsto-z$. The transpose of $L_3$ (the formal adjoint without complex conjugation) is $L_3^t=-\widehat L_3$, so $L_3^t\chi=z\chi$ is the hatted equation. Let
+\[
+B=\begin{pmatrix}q_1&0&1\\0&-1&0\\1&0&0\end{pmatrix}.
+\]
+Then $B_x+BU+\widehat U^TB=0$, so $v^TBw$ is constant if $w$ is the jet of a solution of $L_3\psi=z\psi$ and $v$ that of a solution of $L_3^t\chi=z\chi$; this is the Lagrange identity. For arbitrary $F$ and $G$,
+\[
+B\,J(F,G)+\widehat J(-F,G)^TB=-E_1\,e_1e_1^T,
+\]
+where $\widehat J(-F,G)$ is $J(-F,G)$ built with the hatted coefficients, and $e_1$ is the first unit column vector. So if $E_1=0$, then $J$ is skew for this pairing, with $F$ odd and $G$ even: $G$ is the even part of $J_{12}$ and $J_{23}$ under the transposition, and $\tfrac12F_x$ the odd part. No other choice of the signs of $F$ and $G$ gives such an identity.
+
 \section{The Green's function as a differential on the curve}\label{sec:green}
 
-Let the coefficients of $L$ be smooth and bounded on $\R$, together with their derivatives, and let $z$ be such that the system $w'=Uw$ of Section~\ref{sec:J} has an exponential dichotomy on $\R$ \cite{Co}. This means that $\ker(L-z)=K_+\oplus K_-$ and that, for a Wronskian matrix $\bW$ and the projection $\Pi_0$ onto $K_+$ along $K_-$ in the corresponding basis,
+Let the coefficients of $L_p$ be smooth and bounded on $\R$, together with their derivatives, and let $z$ be such that the system $w'=Uw$ of Section~\ref{sec:J} has an exponential dichotomy on $\R$ \cite{Co}. This means that $\ker(L_p-z)=K_+\oplus K_-$ and that, for a Wronskian matrix $\bW$ and the projection $\Pi_0$ onto $K_+$ along $K_-$ in the corresponding basis,
 \[
 |\bW(x)\Pi_0\bW(x')^{-1}|\le Ke^{-a(x-x')}\quad(x\ge x'),\quad |\bW(x)(1-\Pi_0)\bW(x')^{-1}|\le Ke^{-a(x'-x)}\quad(x\le x'),
 \]
-with constants $K,a>0$. Then the elements of $K_\pm$ and their derivatives decay exponentially as $x\to\pm\infty$, and $L-z$ has a bounded inverse on $L^2(\R)$, whose kernel is the Green's function $G(z,x,x')$. Decay of the elements of $K_\pm$ alone would not be enough, because it need not be uniform. The dichotomy holds for the $z$ in Theorem~\ref{thm:smooth}. To avoid confusion with the polynomial $G$, we always write its arguments.
+with constants $K,a>0$. Then the elements of $K_\pm$ and their derivatives decay exponentially as $x\to\pm\infty$, and $L_p-z$ has a bounded inverse on $L^2(\R)$, whose kernel is the Green's function $G(z,x,x')$. Decay of the elements of $K_\pm$ alone would not be enough, because it need not be uniform. The dichotomy holds for the $z$ in Theorem~\ref{thm:smooth}. To avoid confusion with the polynomial $G$, we always write its arguments.
 
 \begin{theorem}\label{thm:green}
-Let $p\ge2$ and $[L,P]=0$, and let $P$ have distinct eigenvalues $y_1,\dots,y_p$ on $\ker(L-z)$. Assume that the remainder of $P$ modulo $L-z$ has bounded coefficients. Let $A$ be the set of $j$ with $\psi_j\in K_+$. Then
+Let $p\ge2$ and $[L_p,P_m]=0$, and let $P_m$ have distinct eigenvalues $y_1,\dots,y_p$ on $\ker(L_p-z)$. Assume that the remainder of $P_m$ modulo $L_p-z$ has bounded coefficients. Let $A$ be the set of $j$ with $\psi_j\in K_+$. Then
 \begin{equation}\label{eq:green}
 G(z,x,x)=\sum_{j\in A}f_j(z,x),\qquad f_j=\psi_j\psi_j^*=\frac{[\adj(y_j-J)]_{1p}}{\partial_y\cF(z,y_j)},\qquad \sum_{j=1}^pf_j=0 .
 \end{equation}
 \end{theorem}
 
 \begin{proof}
-The operator $P$ maps $K_+$ and $K_-$ to themselves, since it preserves exponential decay. Hence each $\psi_j$ lies in $K_+$ or in $K_-$. Let $\Pi_+$ be the projection onto $K_+$ along $K_-$, acting on jets at $x$. Then
+The operator $P_m$ maps $K_+$ and $K_-$ to themselves, since it preserves exponential decay. Hence each $\psi_j$ lies in $K_+$ or in $K_-$. Let $\Pi_+$ be the projection onto $K_+$ along $K_-$, acting on jets at $x$. Then
 \[
 G(z,x,x')=\begin{cases}\epsilon_1\bW(x)\,\Pi\,\bW(x')^{-1}e_p,&x>x',\\ -\epsilon_1\bW(x)\,(1-\Pi)\,\bW(x')^{-1}e_p,&x<x',\end{cases}
 \]
@@ -204,7 +214,7 @@ By \eqref{eq:green}, the left side is $\prod_j\partial_y\cF(z,y_j)\prod_j\psi_j\
 Now let $\gcd(p,m)=1$ and let the affine curve $\cF=0$ be nonsingular. Its compactification $\mathcal K$ has one point $P_\infty$ at infinity, with local parameter $\kappa=\zeta^{-1}$, where $\zeta^p=z$ and $y=\zeta^m(1+o(1))$. The genus is $g=(p-1)(m-1)/2$.
 
 \begin{theorem}\label{thm:diff}
-For fixed $x$ at which the coefficients of $L$ are finite, put $\Omega(x)=f\,dz$, where $f=[\adj(y-J)]_{1p}/\cF_y$. Then:
+For fixed $x$ at which the coefficients of $L_p$ are finite, put $\Omega(x)=f\,dz$, where $f=[\adj(y-J)]_{1p}/\cF_y$. Then:
 \begin{enumerate}
 \item[(i)] $\Omega(x)$ is a meromorphic differential on $\mathcal K$ that is holomorphic except for a double pole at $P_\infty$, where $\Omega(x)=d\zeta\,(1+O(\zeta^{-1}))$.
 \item[(ii)] Its divisor is $\Dd(x)+\Dd^*(x)-2P_\infty$, where $\Dd(x)$ is the zero divisor of the eigenfunction $\psi(P,x)$ and $\Dd^*(x)$ that of the dual eigenfunction $\psi^*(P,x)$.
@@ -213,7 +223,7 @@ For fixed $x$ at which the coefficients of $L$ are finite, put $\Omega(x)=f\,dz$
 \end{theorem}
 
 \begin{proof}
-(i) On a nonsingular affine curve $dz/\cF_y=-dy/\cF_z$ is holomorphic, and the numerator is a polynomial in $z$ and $y$. Give $z$, $y$, $\partial$, $u_j^{(i)}$ the weights $p$, $m$, $1$, $p-j+i$, and the coefficients of $P$ the weights that make $P$ homogeneous of weight $m$. Then $[\adj(y-J)]_{1p}$ is homogeneous of weight $(p-1)(m-1)=2g$. So its leading behavior at $P_\infty$ is that of zero potentials, for which $\psi_j\psi_j^*=1/(p\zeta^{p-1})$. Hence $f\,dz=d\zeta\,(1+O(\zeta^{-1}))$.
+(i) On a nonsingular affine curve $dz/\cF_y=-dy/\cF_z$ is holomorphic, and the numerator is a polynomial in $z$ and $y$. Give $z$, $y$, $\partial$, $u_j^{(i)}$ the weights $p$, $m$, $1$, $p-j+i$, and the coefficients of $P_m$ the weights that make $P_m$ homogeneous of weight $m$. Then $[\adj(y-J)]_{1p}$ is homogeneous of weight $(p-1)(m-1)=2g$. So its leading behavior at $P_\infty$ is that of zero potentials, for which $\psi_j\psi_j^*=1/(p\zeta^{p-1})$. Hence $f\,dz=d\zeta\,(1+O(\zeta^{-1}))$.
 
 (ii) If $y-J$ had corank at least two at a point of the curve, then $\adj(y-J)=0$ and $d\cF=\tr(\adj(y-J)\,d(y-J))=0$ there, so the point would be singular. Hence $\adj(y-J)$ has rank one at every point of the affine curve. Locally it is $w\,v$, with a holomorphic column $w$ and a holomorphic row $v$ that do not vanish; $w$ is the jet of $\psi(P,\cdot)$ up to a factor, and the last entry of $v$ is $\psi^*(P,\cdot)$ up to a factor. So the zeros of the $(1,p)$ entry are the zeros of $\psi$ and those of $\psi^*$. The degree of $\Omega(x)$ is $2g-2$, so there are $2g$ zeros.
 
@@ -428,7 +438,7 @@ In \cite[Theorem 4.1]{BEL00} these are $\tau$ and, up to sign and the order of t
 Formula \eqref{eq:main1} is not special to order three.
 
 \begin{proposition}\label{prop:anyp}
-Let $[L,P]=0$ with orders $p$ and $m$, $\gcd(p,m)=1$, let $\cF(z,y)=0$ be nonsingular, and let $\tr J=0$, which can be achieved by adding a polynomial in $L$ to $P$. Then $\Dd(x)$ is the divisor of common zeros of the first row of $\adj(y-J)$. If $\Dd(x)$ is nonspecial, then
+Let $[L_p,P_m]=0$ with orders $p$ and $m$, $\gcd(p,m)=1$, let $\cF(z,y)=0$ be nonsingular, and let $\tr J=0$, which can be achieved by adding a polynomial in $L_p$ to $P_m$. Then $\Dd(x)$ is the divisor of common zeros of the first row of $\adj(y-J)$. If $\Dd(x)$ is nonspecial, then
 \begin{equation}\label{eq:anyp}
 [\adj(y-J)]_{1p}=\varphi_{2g}-\sum_k\wp_{1k}(u(x))\,\varphi_k,
 \end{equation}
@@ -758,11 +768,11 @@ Let $m=3n+2$ and $s_*=0$, that is, $\deg S\le2n$. Then the real points of a nons
 \begin{proof}
 As in the paragraph after the proof of Proposition~\ref{prop:mcurves}, the number of ovals is locally constant on the set of nonsingular curves, and $\deg S\le2n$ is kept by small perturbations. So we may assume that the real roots of $S$ are simple, that $T$ does not vanish at them, and that $\deg S=2n$ if $S$ has $2n$ real roots. Let $D=-4S^3-27T^2$. Over a zero of $D$ the double root of $y^3+Sy-T$ is $y_0=3T/(2S)$, since $\cF(y_0)=-TD/(8S^3)$ and $\cF_y(y_0)=-D/(4S^2)$.
 
-\emph{Ovals and critical points.} Where $S\ge0$ we have $D<0$, so the compact ovals lie over $\{S<0\}$. Let $C$ be a component of $\{S<0\}$, and on $C$ let $R=T/|S|^{3/2}$, so that $D>0$ exactly where $|R|<c_0=2/\sqrt{27}$. $R$ tends to $\pm\infty$ at the ends of $C$. By the oval count after Proposition~\ref{prop:mcurves}, a compact oval lies over an interval $J$, a component of $\{|R|<c_0\}$ with closure in $C$, at whose two ends $y_0$ has the same sign; that is, $R=c_0$ at both ends or $R=-c_0$ at both ends. So $R$ has a critical point in $J$. Let $J$, $J'$ belong to two neighboring ovals in $C$, and let $b$ be the right end of $J$ and $a'$ the left end of $J'$. If $R(b)=c_0$, then $R\ge c_0$ just to the right of $b$, and $R(a')=\pm c_0$, so $R$ has an interior maximum on $[b,a']$; the case $R(b)=-c_0$ is the same with a minimum. So if $C$ holds $P$ ovals and $R$ has $k$ critical points on $C$, then $k\ge2P-1$. If $k=2P-1$, each oval contains exactly one critical point, and these critical points and the separating ones alternate; so the critical points in the ovals are all minima or all maxima, $R$ tends to $+\infty$ at both ends of $C$ in the first case and to $-\infty$ in the second, and the ovals lie at the level $+c_0$ in the first case and $-c_0$ in the second.
+\emph{Ovals and critical points.} Where $S\ge0$ we have $D<0$, so the compact ovals lie over $\{S<0\}$. Let $C$ be a component of $\{S<0\}$, and on $C$ let $R=T/|S|^{3/2}$, so that $D>0$ exactly where $|R|<c_0=2/\sqrt{27}$. $R$ tends to $\pm\infty$ at the ends of $C$. By the oval count after Proposition~\ref{prop:mcurves}, a compact oval lies over an interval $J$, a component of $\{|R|<c_0\}$ with closure in $C$, at whose two ends $y_0$ has the same sign; that is, $R=c_0$ at both ends or $R=-c_0$ at both ends. So $R$ has a critical point in $J$. Let $J$, $J'$ belong to two neighboring ovals in $C$, and let $b$ be the right end of $J$ and $a'$ the left end of $J'$. If $R(b)=c_0$, then $R\ge c_0$ just to the right of $b$, and $R(a')=\pm c_0$, so $R$ has an interior maximum on $[b,a']$; the case $R(b)=-c_0$ is the same with a minimum. So if $C$ holds $N$ ovals and $R$ has $k$ critical points on $C$, then $k\ge2N-1$. If $k=2N-1$, each oval contains exactly one critical point, and these critical points and the separating ones alternate; so the critical points in the ovals are all minima or all maxima, $R$ tends to $+\infty$ at both ends of $C$ in the first case and to $-\infty$ in the second, and the ovals lie at the level $+c_0$ in the first case and $-c_0$ in the second.
 
 On $C$, $R'=-W/(2|S|^{5/2})$ with $W=2T'S-3TS'$. If $\deg S=2n$, the leading coefficient of $W$ is four times that of $S$, so $\deg W\le5n+1$ in any case. The set $\{S<0\}$ has at most $n+1$ components, so the number of compact ovals is at most $\frac12(5n+1+n+1)=3n+1$.
 
-\emph{Equality.} Suppose that there are $3n+1$ compact ovals. Then $S$ has $2n$ simple real roots and a negative leading coefficient, $\{S<0\}$ has $n+1$ components, $k=2P-1$ on each of them, and $W$ has $5n+1$ real simple roots, all in $\{S<0\}$. Let $I_1,\dots,I_n$ be the bounded intervals on which $S>0$, and let $\Omega=\mathbb C\setminus(I_1\cup\dots\cup I_n)$. Each $I_j$ contains two roots of $S$, so $(-S)^{1/2}$ has a branch on $\Omega$ that is positive to the right of all roots, and $f=T/(-S)^{3/2}$ is analytic on $\Omega$, with $f(z)=\kappa z^2(1+O(z^{-1}))$, $\kappa>0$. On each component of $\{S<0\}$, $f=\pm R$ is real, $|f|=|R|$, and the conclusions of the first step hold for $f$ in place of $R$. On the upper side of $I_j$, $f=iV$ with $V$ real, and on the lower side $f=-iV$, where $V=\pm T/S^{3/2}$ and $V'=\pm W/(2S^{5/2})$. As $W$ has no zero on $I_j$, $V$ is strictly monotone there. Near an end $r$ of $I_j$, $f=A(z-r)^{-3/2}(1+O(z-r))$ with $A\ne0$, so the limit of $V$ at the right end of $I_j$ is $+\infty$ exactly when $f\to+\infty$ on the component to the right of $I_j$, and the limit at the left end is $-\infty$ exactly when $f\to+\infty$ on the component to the left. By monotonicity, $f$ tends to infinity with the same sign on the two components that border $I_j$. As $f\to+\infty$ at $+\infty$, and $f$ has the same limit at both ends of each component, $f\to+\infty$ at every end of every component. So every compact oval lies at the level $f=c_0$, and $f-c_0$ has at least $2(3n+1)$ zeros in $\Omega$.
+\emph{Equality.} Suppose that there are $3n+1$ compact ovals. Then $S$ has $2n$ simple real roots and a negative leading coefficient, $\{S<0\}$ has $n+1$ components, $k=2N-1$ on each of them, and $W$ has $5n+1$ real simple roots, all in $\{S<0\}$. Let $I_1,\dots,I_n$ be the bounded intervals on which $S>0$, and let $\Omega=\mathbb C\setminus(I_1\cup\dots\cup I_n)$. Each $I_j$ contains two roots of $S$, so $(-S)^{1/2}$ has a branch on $\Omega$ that is positive to the right of all roots, and $f=T/(-S)^{3/2}$ is analytic on $\Omega$, with $f(z)=\kappa z^2(1+O(z^{-1}))$, $\kappa>0$. On each component of $\{S<0\}$, $f=\pm R$ is real, $|f|=|R|$, and the conclusions of the first step hold for $f$ in place of $R$. On the upper side of $I_j$, $f=iV$ with $V$ real, and on the lower side $f=-iV$, where $V=\pm T/S^{3/2}$ and $V'=\pm W/(2S^{5/2})$. As $W$ has no zero on $I_j$, $V$ is strictly monotone there. Near an end $r$ of $I_j$, $f=A(z-r)^{-3/2}(1+O(z-r))$ with $A\ne0$, so the limit of $V$ at the right end of $I_j$ is $+\infty$ exactly when $f\to+\infty$ on the component to the right of $I_j$, and the limit at the left end is $-\infty$ exactly when $f\to+\infty$ on the component to the left. By monotonicity, $f$ tends to infinity with the same sign on the two components that border $I_j$. As $f\to+\infty$ at $+\infty$, and $f$ has the same limit at both ends of each component, $f\to+\infty$ at every end of every component. So every compact oval lies at the level $f=c_0$, and $f-c_0$ has at least $2(3n+1)$ zeros in $\Omega$.
 
 \emph{Counting zeros.} We apply the argument principle to $f-c_0$ on $\Omega$, cut off by a large circle and by small circles around the $2n$ roots of $S$. On $I_j$, $\operatorname{Re}(f-c_0)=-c_0<0$. Along the upper side of $I_j$, from left to right, $f-c_0=-c_0+iV$ runs up the line $\operatorname{Re}w=-c_0$ from $-i\infty$ to $+i\infty$, and its argument decreases by $\pi$; along the lower side, from right to left, it does the same. On a small circle around a root of $S$, run clockwise, the argument increases by $3\pi$, because $f\sim A(z-r)^{-3/2}$, and on the large circle it increases by $4\pi$. So $f-c_0$ has exactly
 \[
@@ -788,7 +798,7 @@ is nonsingular and has three compact ovals (exact count). It was found as a pert
 Trace formulas and a replacement for the Krein spectral shift function, built on the diagonal Green's function of Theorem~\ref{thm:green}, are the subject of a sequel.
 
 \section*{Computations}
-The algebraic identities in Theorem~\ref{thm:J3}, Proposition~\ref{prop:norm} (for $p\le5$, on random integer matrices) and Section~\ref{sec:four} were checked by computer algebra, as was the recursion of Theorem~\ref{thm:formal} for $j\le3$. Theorem~\ref{thm:sigma} was tested in exact rational arithmetic for $m=4$ and $m=5$, and Theorem~\ref{thm:hier}, with the relations for $m=5$, for $m=4,5,7,8$ and the flows up to $t_8$ (up to $t_5$ for $m=7,8$). A curve was put through $g$ random rational points, the points were moved along the flow as power series, $F_m$ and $\alpha_m$ were computed from \eqref{eq:R1}, and the expressions $S_m$ and $T_m$ of \cite{DGU2} were found to reproduce the coefficients of the curve. The expansion of Theorem~\ref{thm:smooth} was compared with a numerical resolvent for a smooth potential that has no curve. The counterexample in Section~\ref{sec:real} was computed in ball arithmetic with rigorous error bounds, as described there. Proposition~\ref{prop:anyp} was tested for $p=4$, $m=5$ (genus $6$): a commuting pair was constructed from random rational initial data by solving $[P,L]=0$ jet by jet, with $P=(L^{5/4})_++c_3(L^{3/4})_++c_2(L^{1/2})_++c_1(L^{1/4})_+$; the curve is nonsingular, the entry $(1,4)$ of $\adj(y-J)$ has the form \eqref{eq:anyp}, the first row has exactly $6$ common zeros on the curve, and $x$ moves their Abel image by the unit vector of $u_1$, to $50$ digits. Theorem 2 of \cite{BL} itself was not tested. For Proposition~\ref{prop:sstar} the identities for $y_0$ and $W$ were checked symbolically for $n\le4$, the count of zeros of $f-c$ in $\Omega$ (in the general form $3n+2-\#\{j:f\to+\infty\text{ at both ends of }I_j\}+\#\{j:f\to-\infty\text{ at both ends}\}$) was compared with the roots of $T^2-c^2(-S)^3$ for $120$ random $S$, $T$, $c$ with $n\le3$, and the examples with two ovals ($m=5$) and with $3n$ ovals ($m=5$ and $m=8$) were verified exactly; a contour plot of the curve with $m=5$ shows the same three ovals. The programs accompany this draft.
+The algebraic identities in Theorem~\ref{thm:J3} and in the remark after it, Proposition~\ref{prop:norm} (for $p\le5$, on random integer matrices) and Section~\ref{sec:four} were checked by computer algebra, as was the recursion of Theorem~\ref{thm:formal} for $j\le3$. Theorem~\ref{thm:sigma} was tested in exact rational arithmetic for $m=4$ and $m=5$, and Theorem~\ref{thm:hier}, with the relations for $m=5$, for $m=4,5,7,8$ and the flows up to $t_8$ (up to $t_5$ for $m=7,8$). A curve was put through $g$ random rational points, the points were moved along the flow as power series, $F_m$ and $\alpha_m$ were computed from \eqref{eq:R1}, and the expressions $S_m$ and $T_m$ of \cite{DGU2} were found to reproduce the coefficients of the curve. The expansion of Theorem~\ref{thm:smooth} was compared with a numerical resolvent for a smooth potential that has no curve. The counterexample in Section~\ref{sec:real} was computed in ball arithmetic with rigorous error bounds, as described there. Proposition~\ref{prop:anyp} was tested for $p=4$, $m=5$ (genus $6$): a commuting pair was constructed from random rational initial data by solving $[P_5,L_4]=0$ jet by jet, with $P_5=(L_4^{5/4})_++c_3(L_4^{3/4})_++c_2(L_4^{1/2})_++c_1(L_4^{1/4})_+$; the curve is nonsingular, the entry $(1,4)$ of $\adj(y-J)$ has the form \eqref{eq:anyp}, the first row has exactly $6$ common zeros on the curve, and $x$ moves their Abel image by the unit vector of $u_1$, to $50$ digits. Theorem 2 of \cite{BL} itself was not tested. For Proposition~\ref{prop:sstar} the identities for $y_0$ and $W$ were checked symbolically for $n\le4$, the count of zeros of $f-c$ in $\Omega$ (in the general form $3n+2-\#\{j:f\to+\infty\text{ at both ends of }I_j\}+\#\{j:f\to-\infty\text{ at both ends}\}$) was compared with the roots of $T^2-c^2(-S)^3$ for $120$ random $S$, $T$, $c$ with $n\le3$, and the examples with two ovals ($m=5$) and with $3n$ ovals ($m=5$ and $m=8$) were verified exactly; a contour plot of the curve with $m=5$ shows the same three ovals. The programs accompany this draft.
 
 \section*{Acknowledgments}
 This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Section~\ref{sec:asym} answers a question from Unterkofler's thesis. The literature search, computations, proofs and drafting were assisted by Anthropic's Claude.

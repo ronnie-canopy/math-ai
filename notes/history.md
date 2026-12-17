@@ -869,3 +869,18 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   method does not reach 9; a continuation from the curves of Proposition 10.2 (drop one of the 3n + 1 nodes and move s_* to
   0) was tried for n = 1 with minimal-norm Newton steps and stalled at once (a Hessian reaches 0); it needs a step that
   chooses among the 2n + 1 free directions.
+
+## 2026-12-17: notation and the symmetry of J (RD: "paper 1 equation 7, is there underlying logic or pattern to the definitions?"; "symmetries?"; "can we be more consistent with subscripting the order of L and P throughout?"; "comment on symmetry and fix subscripts")
+
+- Paper 1, remark after Theorem 3.1 (no number changed): H in (7) is fixed by tr J = 0 (1/6 = 1/2 - 1/3; the factorial
+  pattern 1/2!, 1/3! is a coincidence), and G -+ F_x/2 reflects the identity B J(F, G) + Jhat(-F, G)^T B = -E_1 e_1 e_1^T,
+  hat = (q_0 -> -q_0, z -> -z), B the Lagrange form of the pair L_3, L_3^t = -Lhat_3. `checks/check_j_symmetry.py`. Not
+  checked: what the identity says about F_m, G_m of the hierarchy under the hat (a parity in z is expected from
+  P_m^t = (-1)^m Phat_m, not tested).
+- Subscripts: an operator carries its order (L_p, P_m for general orders in Sections 2, 4, 7 and the Computations of paper 1;
+  P_5, L_4 in the test of Proposition 7.3); bare P is a point of the curve. Paper 1: the number of ovals in the proof of
+  Proposition 10.6 is now N (was P). Part I: tilde P_m = P_m + sum c_r P_r in Lemma 2.4(ii); H instead of L in the proof of
+  Section 8; the Weierstrass cubic is R(y) (was P(y)). Part II: P_m for the commuting operator in the count of commuting
+  operators. Left as they are: matrices and projectors called P in proofs (Part I Sections 5 and 8, Part II Section 2), the
+  probability measure P, and intervals J, J' in the proof of Proposition 10.6 (the letter of the matrix J).
+- gcd(3, m) = 2 cannot occur (3 is prime); RD asked about it for Theorem 6.2.
