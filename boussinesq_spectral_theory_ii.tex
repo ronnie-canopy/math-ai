@@ -81,7 +81,8 @@ $\det(1+(H-H_0)(H_0-\lambda)^{-1})$.
 \item Every real energy (Proposition~\ref{prop:cs}): the real zeros of $D$ are the eigenvalues of $H$, finitely many
 and simple, embedded in the continuous spectrum; elsewhere there is one bounded solution and no reflection;
 $\frac1\pi\arg D(\lambda+i0)$ is the spectral shift function of Krein, and the total time delay counts the
-eigenvalues, as in Levinson's theorem.
+eigenvalues, as in Levinson's theorem. The wave operators exist and are complete, and the scattering operator is
+$T(H_0)$.
 \item Eigenvalues occur: for every real $\lambda_0\ne0$ there are explicit coefficients of compact support with the
 eigenvalue $\lambda_0$ (Proposition~\ref{prop:embedded}), and every finite set of real numbers other than $0$ is
 exactly the set of eigenvalues of $H$ for suitable smooth coefficients with support in any given interval
@@ -400,6 +401,12 @@ $\Sigma'$,
 \[
 \int_\R\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx\,d\lambda=2\pi\Bigl(\frac{2-m}3-N\Bigr) .
 \]
+\item[(vi)] The wave operators $W_\pm=\operatorname{s-lim}_{t\to\pm\infty}e^{itH}e^{-itH_0}$ exist and are complete:
+each is an isometry of $L^2(\R)$ onto the orthogonal complement of the eigenfunctions. The scattering operator
+$S=W_+^*W_-$ is $T(H_0)$: in terms of the Fourier transform $(\mathcal F_0f)(k)=\int_\R e^{-ikx}f(x)\,dx$,
+\[
+(\mathcal F_0Sf)(k)=T(k^3)\,(\mathcal F_0f)(k) .
+\]
 \end{enumerate}
 \end{proposition}
 
@@ -493,6 +500,34 @@ $\frac\pi6$ to $-\frac\pi6$, so $\arg D$ changes by $(2-m)\frac\pi3$. The expans
 of Proposition~\ref{prop:scat}(v): for $t\to\pm\infty$, $\zeta_+^{-1}=|t|^{-1/3}e^{\pm i\pi/6}$. Finally $\xi_K$ tends to
 zero at both ends of the line, so the sum of its changes over the intervals of $\Sigma'$ is minus the sum of its
 jumps, $N-\frac{2-m}3$; multiply by $-2\pi$.
+
+(vi) We use the variable $k=\lambda^{1/3}\in\R$. Let $K_0$ be the finite set of $k$ with $k=0$ or $k^3=\lambda_j$ for
+some $j$. For $k\notin K_0$ let $\varphi_-(x,k)=\sqrt3|k|\,\varphi(x,k^3)$, so that $\varphi_-=e^{ikx}+c\,e^{\zeta x}$ for
+$x\le-a$ and $\varphi_-=T\,e^{ikx}+c'e^{-\bar\zeta x}$ for $x\ge a$, by (iii); and let $\varphi_+=\varphi_-/T$, which is
+$e^{ikx}+(c'/T)\,e^{-\bar\zeta x}$ for $x\ge a$. These functions depend smoothly on $k\notin K_0$, since $D$ is real
+analytic and not zero there and the solutions of the equation depend analytically on $\lambda$. Let
+$(\mathcal F_\pm f)(k)=\int_\R\overline{\varphi_\pm(x,k)}f(x)\,dx$. Since $d\lambda=3k^2dk$, (iv) says that $\mathcal F_-$
+is a unitary map of the orthogonal complement of the eigenfunctions onto $L^2(\R,\frac{dk}{2\pi})$ that carries $H$ to
+the multiplication by $k^3$; and $\mathcal F_+=T(k^3)\,\mathcal F_-$, because $|T|=1$, so $\mathcal F_+$ has the same
+properties.
+
+Let $g\in L^2(\R)$ with $\hat g=\mathcal F_0g$ smooth and of compact support in $\R\setminus K_0$; these $g$ are dense.
+By (iv) and the spectral theorem,
+\[
+\bigl(e^{-itH}\mathcal F_-^*\hat g-e^{-itH_0}g\bigr)(x)=\frac1{2\pi}\int_\R\hat g(k)\,e^{-ik^3t}\bigl(\varphi_-(x,k)-e^{ikx}\bigr)dk .
+\]
+For $x\le-a$ the bracket is $c(k)e^{\zeta x}$, and $\operatorname{Re}\zeta\ge\delta>0$ on the support of $\hat g$; for
+$|x|\le a$ it is bounded; for $x\ge a$ it is $(T-1)e^{ikx}+c'e^{-\bar\zeta x}$. All the terms except the one with $T-1$ are
+bounded by $Ce^{-\delta|x|}$, uniformly in $t$, and tend to zero for every $x$ as $|t|\to\infty$, by the lemma of Riemann
+and Lebesgue in the variable $k^3$; so their norm in $L^2(\R)$ tends to zero. In the remaining term, for $x\ge a$ and
+$t<0$, the derivative of the phase $kx-k^3t$ is $x+3k^2|t|\ge a+3k_0^2|t|$, where $k_0>0$ is the distance of the support of
+$\hat g$ from $0$; integration by parts $n$ times bounds the term by $C_n(x+|t|)^{-n}$, so its norm in $L^2(a,\infty)$ tends
+to zero as $t\to-\infty$. Hence $e^{itH}e^{-itH_0}g\to\mathcal F_-^*\mathcal F_0g$ as $t\to-\infty$. The operators
+$e^{itH}e^{-itH_0}$ are unitary, so $W_-$ exists and equals $\mathcal F_-^*\mathcal F_0$. In the same way, with
+$\varphi_+$ and $t\to+\infty$ (now the term with $1/T-1$ lives on $x\le-a$, where the derivative of the phase is at most
+$-a-3k_0^2t$), $W_+=\mathcal F_+^*\mathcal F_0$. Both are isometries onto the range of $\mathcal F_\mp^*$, which is the
+orthogonal complement of the eigenfunctions. Finally
+$S=W_+^*W_-=\mathcal F_0^*\mathcal F_+\mathcal F_-^*\mathcal F_0=\mathcal F_0^*\,T(k^3)\,\mathcal F_0$.
 \end{proof}
 
 So coefficients of compact support cause no reflection at any energy. The scattering is described by the phase
@@ -524,8 +559,11 @@ to a constant. So $\xi_K$ is the spectral shift function of the pair $H$, $H_0$.
 class of functions $f$ the general theory then gives the trace formula. The formula $T=e^{-2\pi i\xi_K}$ has the form
 of the formula of Birman and Krein for the determinant of the scattering matrix. The solutions
 $e^{i(kx-\lambda t)}$, $\lambda=k^3$, of $iu_t=H_0u$ all travel to the right, with the group velocity $3k^2$, so a
-wave comes in from the left and leaves to the right, and $T$ is what the scattering matrix should be; but we did not
-construct the wave operators, so this is not proved here.
+wave comes in from the left and leaves to the right, and by (vi) $T$ is the scattering matrix. With (v),
+$T=e^{-2\pi i\xi_K}$ is then the formula of Birman and Krein for the pair $H_0$, $H$. That the wave operators exist and are
+unitary is stated by Korotyaev \cite[Section 1.3]{Ko}, with references to Deift, Tomei and Trubowitz \cite{DTT}, to Beals,
+and to Beals, Deift and Tomei; there the eigenvalues found below are not taken into account. Part (vi) gives a short
+direct proof for coefficients of compact support, and the scattering operator in closed form.
 
 \begin{status}
 Proved above (except what the last three paragraphs mark as a count, as numerical, or as not proved); added on
@@ -551,8 +589,12 @@ $3\zeta^2D$ with even coefficients holds to $7\cdot10^{-13}$ at four $\lambda$. 
 $\lambda=-17.7844363744$, $s=35.6870660321$; then $17.7844363744$ is an eigenvalue too, because for $p=0$ and even
 $q_1$ the reflection $x\mapsto-x$ changes the sign of $H$. A warning for such searches: by (i) the real part of
 $\zeta^2\bar\beta D$ is nonnegative, so a least squares search for a zero of $D$ in two real parameters has a singular
-Jacobian at the zero. Not done: a proof that these coefficients have an eigenvalue (a certified
-computation of the two conditions and their Jacobian could do it); the wave operators; coefficients that decay without compact support; the case $m>0$, of which only the free
+Jacobian at the zero. Part (vi), added later on 2026-12-16, is tested by the script \texttt{check\_wave\_operators.py}:
+$H$ is discretized on a circle of length $300$ (Fourier method, $6144$ points), and for Gaussian wave packets around
+$k=3$, $-3$ and $2.2$ the operator $e^{itH_0}e^{-2itH}e^{itH_0}$ agrees with $T(H_0)$ to $3\cdot10^{-8}$, $3\cdot10^{-7}$ and
+$2\cdot10^{-6}$, against $0.45$, $0.08$ and $0.66$ for the identity. Not done: a proof that these coefficients have an
+eigenvalue (a certified computation of the two conditions and their Jacobian could do it; Proposition~\ref{prop:embedded}
+gives other coefficients with a proof); coefficients that decay without compact support; the case $m>0$, of which only the free
 operator is known to us. The definition of the spectral shift function and the formula of Birman and Krein are
 quoted from memory, with no reference; Levinson's theorem is named as an analogy. The literature on eigenvalues in
 the continuous spectrum of operators of odd order, and on scattering for $i\partial^3$ with a perturbation, was not

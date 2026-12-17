@@ -217,6 +217,10 @@ version" at the end of the subsection on the conjectures).
       coefficients), Schwartz-class coefficients, transmission coefficients identically one. Their reflection data
       live on the rays where two exponents have equal real parts (non-real lambda), not at real lambda, where Part II
       proves no reflection for the bounded solution; this distinction is Claude's reading, not checked in DTT.
+  - Proposition II.2.2(vi) (2026-12-16, RD: "follow your recommendation"): wave operators exist and are complete, S = T(H_0),
+    proved from the eigenfunction expansion II.2.2(iv) (Riemann-Lebesgue plus non-stationary phase; all waves move right).
+    Test: `check_wave_operators.py` (2 minutes; pseudospectral H on a circle, 6144 points; packets must start far from the
+    support and must not wrap: the first versions failed for exactly these reasons). Closes the gap "T is the scattering matrix".
   - Not useful: Chattopadhyay-Sinha "Third order trace formula" (third order of perturbation, not of the operator).
   - Lotfi Hermi: a short Gmail draft (unsent) asks only for the other 49 MathSciNet records (RD: "I do not want to burden
     Lotfi too much").
