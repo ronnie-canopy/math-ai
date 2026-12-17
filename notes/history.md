@@ -1015,3 +1015,17 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
 - `spectral/checks/check_kotani.py` (27 s on 10 cores): A constant q_1 = 12, B period one, C quasi-periodic. In C the defect at
   lam = 5 falls from 3.7e-5 to 4.6e-6 over eps = 0.1 ... 0.01, slower than eps^2 (an assertion of a factor 10 failed; 5 is used).
 
+## 2026-12-17: the chiral channel, a.c. spectrum of ergodic H is R (RD: "yes", after the Kotani commit; then the random-H question)
+
+- Literature search for random third-order operators: nothing on scalar odd order found. Closest: Ludwig, Schulz-Baldes and
+  Stolz (J. Stat. Phys. 152, 2013, arXiv:1212.0322, Section 5): Dirac operators with transfer matrices in U(N,M), M > N, have
+  M - N forced zero exponents and (they state, via Kotani theory, no proof) a.c. spectrum of multiplicity M - N; Sadel and
+  Schulz-Baldes (CMP 295, 2010, arXiv:0902.1935). H is the case U(1,2): the waves of i d^3 all move right (velocity 3k^2).
+- Theorem I.5.15 (`thm:chiral`, end of Section 5): (i) L_+- null for B, B(L_-, L_+) != 0, psi_0 B-negative; (ii) the boundary
+  lines of the Weyl solutions are invariant measurable line fields of the cocycle, hence Oseledets lines (ratio argument:
+  rho(T_x omega) -> 0 but has a fixed distribution), not L_0 (B < 0), not equal (G would blow up); then the (1,1) entry of
+  B^-1 is 0, which gives Im G(x, x, E + i0) = |psi_0(x)|^2 / (2 |B(psi_0, psi_0)|); (iii) with Theorem 5.14(ii): a.c. spectrum
+  is R almost surely. Theorem 4.5(ii), (v) is the same structure at high energy (K^u, K^c, K^ss).
+- `spectral/checks/check_chiral.py` (11 s on 10 cores): A exact; B constant; C period one; D quasi-periodic.
+- Open: point spectrum of random H; which of [v], [u] tends to L_- in general (at high energy and for period one, [v]).
+

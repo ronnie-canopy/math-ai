@@ -119,7 +119,11 @@ $e^{\gamma(\lambda)|x|}$ (Proposition~\ref{prop:thouless}, by the method of Crai
 (Theorem~\ref{thm:kotani}, after Simon's account of Kotani's theory for Jacobi matrices): with the Weyl functions replaced by lines in the
 ball of $B$-positive lines, $H$ is reflectionless almost everywhere on $\{\gamma=0\}$, its absolutely continuous spectrum contains the
 essential closure of that set, and if it has positive measure the coefficients are deterministic. Non-deterministic coefficients
-give absolutely continuous spectrum of multiplicity one, which is never empty.
+give absolutely continuous spectrum of multiplicity one, which is never empty. In fact the absolutely continuous spectrum of $H$ is
+$\R$ for all ergodic coefficients (Theorem~\ref{thm:chiral}): where $\gamma>0$ the boundary values of the Weyl solutions are the two
+exponentially decaying solutions, the solution of exponent $0$ is negative for $B$, and
+$\operatorname{Im}G_H(x,x,\lambda+i0)=|\psi_0(x)|^2/(2|B(\psi_0,\psi_0)|)>0$; no randomness localizes the channel of $i\partial^3$, all
+of whose waves move to the right, as for the chiral channels of Ludwig, Schulz-Baldes and Stolz.
 \item The three sheets (Proposition~\ref{prop:sheets}), when a symmetric operator commutes with $H$: the values of
 the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
 function of $\lambda$ whose zeros $\mu_j(x)$ take the place of the Dirichlet eigenvalues; the power sums of the
@@ -2534,8 +2538,8 @@ density of rank one.
 For Schr\"odinger operators (iv) would say that the absolutely continuous spectrum is empty \cite[Theorems~0 and~3]{Si83}. For
 $H$ it never is: the one oscillating solution of $i\partial^3$ at each real energy carries absolutely continuous spectrum of
 multiplicity one at high energy whatever the coefficients are, and randomness can only remove the multiplicity that comes from
-$\gamma=0$. Whether $H$ with non-deterministic coefficients has any point spectrum, and whether its absolutely continuous spectrum
-fills $\R$, are left open; the count of conditions after Proposition~II.\ref{II-prop:cs} (an eigenvalue costs two real
+$\gamma=0$; by Theorem~\ref{thm:chiral} below the absolutely continuous spectrum is in fact $\R$. Whether $H$ with non-deterministic
+coefficients has any point spectrum is left open; the count of conditions after Proposition~II.\ref{II-prop:cs} (an eigenvalue costs two real
 conditions on the coefficients of compact support) suggests that eigenvalues are rare. Also open is whether the multiplicity on
 $A$ is three, as it is for constant and periodic coefficients; (ii) gives only that it is at least one.
 
@@ -2556,6 +2560,95 @@ lines found by integrating the dominant direction from $\mp40/\varepsilon$: at $
 $a$ over $[0,50]$ at $\varepsilon=0.1$ is $0.0872$ and $11.973$, against $T(\lambda)/\varepsilon=0.0877$ and $11.974$ from QR steps along an orbit of
 length $4000$ (Step~1). The script does not test (iii) and (iv). Fatou's theorem, Privalov's theorem and the boundary values of Poisson
 integrals of measures are used without reference. Novelty not checked; the literature on ergodic operators of higher order was not searched.
+\end{status}
+
+\subsection*{Ergodic coefficients: the chiral channel}
+For $i\partial^3$ the plane waves $e^{ikx}$ have $\lambda=k^3$ and group velocity $3k^2\ge0$: all of them move to the right. For
+Dirac operators with more channels moving one way than the other, Ludwig, Schulz-Baldes and Stolz \cite[Section~5]{LSS13} observe
+that the transfer matrices lie in a group $U(N,M)$ with $M>N$, that $M-N$ Lyapunov exponents vanish for every potential, and they
+state that Kotani theory then gives absolutely continuous spectrum of multiplicity $M-N$; for $\mathbf 1\otimes i\partial+v$ this is
+elementary \cite[Section~1]{SSB10}. For $H$ the transfer matrices at real $\lambda$ preserve $B$, of signature $(1,2)$, and the forced
+exponent is the $0$ of Proposition~\ref{prop:ip}(i). The following theorem shows that this channel survives every ergodic
+perturbation.
+
+\begin{theorem}\label{thm:chiral}
+Keep the setting of Proposition~\ref{prop:ergodic}, and let $\lambda=E$ be real with $\gamma(E)>0$. Let $L_-$ and $L_+$ be the
+lines of jets of the solutions that decay exponentially at $-\infty$ and at $+\infty$ (Proposition~\ref{prop:ip}(iii) and its
+proof), and $\psi_0$ a solution whose jets are $B$-orthogonal to $L_-$ and $L_+$.
+\begin{enumerate}
+\item[(i)] $B$ vanishes on $L_-$ and on $L_+$, $B(L_-,L_+)\ne0$, $B(\psi_0,\psi_0)<0$, and $\psi_0$ has exponent $0$ at $\pm\infty$.
+\item[(ii)] For almost every such $E$ and $P$-almost every $\omega$, the boundary values $[v(E+i0)]$ and $[u(E+i0)]$ of the lines of
+Theorem~\ref{thm:kotani} are $L_-$ and $L_+$, in some order, and for every $x$
+\[
+\operatorname{Im}G_{H_\omega}(x,x,E+i0)=\frac{|\psi_0(x)|^2}{2\,|B(\psi_0,\psi_0)|} .
+\]
+\item[(iii)] For $P$-almost every $\omega$, the absolutely continuous part of the spectral measure of $H_\omega$ charges every subset of
+$\R$ of positive measure: the absolutely continuous spectrum is $\R$. Its multiplicity is one almost everywhere on
+$\{\gamma>0\}$, and at least one on $\{\gamma=0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) At real $E$ the form $B$ of two solutions does not depend on $x$ (Lemma~\ref{lem:lagrange}). For $\ell\in L_+$ the jets of $\ell$
+tend to zero at $+\infty$, so $B(\ell,\ell)=0$; and $B(\psi_0,\ell)=0$ for every solution $\psi_0$ that grows subexponentially at $+\infty$; the same at
+$-\infty$ for $L_-$. A form of signature $(1,2)$ has no isotropic plane, so $B(L_-,L_+)\ne0$ and $B$ has signature $(1,1)$ on
+$L_-+L_+$; its $B$-orthogonal complement is a line on which $B$ is negative. The solutions with jets in $\mathcal V^+\cap\mathcal V^-$ of the
+proof of Proposition~\ref{prop:ip}(iii) are $B$-orthogonal to $L_+$ and $L_-$, so they span this line.
+
+(ii) By Fatou's theorem and Fubini's theorem, as in Step~4 of the proof of Theorem~\ref{thm:kotani}, for almost every $E$ and almost
+every $\omega$ the limits $\ell(\omega)=[v(E+i0,\omega)]$ and $[u(E+i0,\omega)]$ exist; they lie in the closure of $\mathbb D$, and since
+$v(\lambda,T_x\omega)$ is the jet at $x$ of $\psi_-(\cdot,\lambda,\omega)$, $\ell(T_x\omega)=\Phi(x,E,\omega)\ell(\omega)$ for all $x$. At $E$ the
+Oseledets theorem gives, for almost every $\omega$, the measurable invariant splitting $\C^3=L_-\oplus L_0\oplus L_+$, $L_0$ the line of
+the jets of $\psi_0$, on which $\frac1x\log|\Phi(x,E,\omega)e|$ tends to $\gamma$, $0$, $-\gamma$ as $x\to+\infty$ ($L_-\not\subset\mathcal V^+$, since
+$L_-\ne L_0$). Write a nonzero $e\in\ell(\omega)$ as $e_-+e_0+e_+$. The set of the components that are not zero is invariant, so constant
+almost surely. If it contained two, with rates $r>r'$, the ratio $\rho(\omega)\in(0,\infty)$ of the norms of the slower and of the faster
+component would satisfy $\rho(T_x\omega)\to0$ as $x\to\infty$, almost surely; but $\rho\circ T_x$ has the distribution of $\rho$, so
+$P(\rho>\delta)=P(\rho\circ T_x>\delta)\to0$ for every $\delta>0$, a contradiction. So $\ell(\omega)$ is one of $L_-$, $L_0$, $L_+$, and it is
+not $L_0$, on which $B$ is negative. The same holds for $[u]$. If both limits were the same line $L_\pm$, then, with first components not
+zero (almost surely, as in Step~4), $|G_{H_\omega}(0,0,E+i\varepsilon)|=|v_1||u_1|/|B(v,u)|\to\infty$, while the Herglotz function
+$G_{H_\omega}(0,0,\cdot)$ has finite boundary values almost everywhere; by Fubini this happens for almost no $(E,\omega)$. So the limits
+are $L_-$ and $L_+$, and $B(v,u)\to B(\ell_-,\ell_+)$ or its conjugate, which is not zero. In both cases
+$\operatorname{Im}G_{H_\omega}(x,x,E+i0)=\operatorname{Re}(\ell_{-,1}\overline{\ell_{+,1}}/B(\ell_-,\ell_+))$ at $x$, for $\ell_\pm$ spanning
+$L_\pm$. Now let $W(x)$ be the matrix with the jets of $\ell_-$, $\ell_+$, $\psi_0$ at $x$ as columns, $\mathbf B(x)$ the matrix of $B$ on jets
+(Lemma~\ref{lem:lagrange}), and $K=W^*\mathbf BW$, which by (i) is constant with entries $K_{12}=\overline\beta$, $K_{21}=\beta$,
+$K_{33}=B(\psi_0,\psi_0)$, $\beta=B(\ell_-,\ell_+)$, and the others zero. Then $\mathbf B^{-1}=WK^{-1}W^*$, and the $(1,1)$ entry of
+\[
+\mathbf B(x)^{-1}=\begin{pmatrix}0&0&1\\0&-1&0\\1&0&-q_1(x)\end{pmatrix}
+\]
+is zero: $\ell_{-,1}\overline{\ell_{+,1}}/\beta+\ell_{+,1}\overline{\ell_{-,1}}/\overline\beta+|\psi_{0,1}|^2/B(\psi_0,\psi_0)=0$. This is the formula.
+
+(iii) By (ii), Theorem~\ref{thm:kotani}(ii) and Fubini, for almost every $\omega$, $\operatorname{Im}G_{H_\omega}(x,x,E+i0)>0$ for almost
+every $E\in\R$ and all $x$ outside a discrete set. The argument of the proof of Theorem~\ref{thm:kotani}(ii), with $K$ any set of positive
+measure, shows that the absolutely continuous part of the spectral measure charges $K$. The multiplicity is at most one on $\{\gamma>0\}$ by
+Proposition~\ref{prop:ip}(iv).
+\end{proof}
+
+So $H$ with ergodic coefficients has no Anderson localization: whatever the randomness, one channel conducts at almost every
+energy. The splitting of (i) and the formula of (ii) are those of Theorem~\ref{thm:ac}(ii), (v) ($L_-=K^u$, $L_+=K^{ss}$, $\psi_0$
+spanning $K^c$), there for every $|\lambda|\ge CM^3$ and bounded coefficients, here for almost every energy with $\gamma>0$ and ergodic
+coefficients. For Schr\"odinger operators the same computation, with the Wronskian in place of $B$ and no third line, gives
+$\operatorname{Im}G=0$ where $\gamma>0$, in agreement with the theorem of Ishii and Pastur. The proof does not show which of $[v]$ and $[u]$
+tends to $L_-$; at high energy it is $[v]$ (Theorem~\ref{thm:ac}(iv)), and for coefficients of period one too (the Floquet solutions).
+Theorem~\ref{thm:kotani}(iv) is contained in (iii) except at high energy, where Theorem~\ref{thm:ac} gives more: the spectrum there is
+purely absolutely continuous, with an explicit eigenfunction expansion. Whether $H_\omega$ has point spectrum, embedded in the absolutely continuous spectrum, is open; by
+Proposition~\ref{prop:ip}(ii) no fixed energy is an eigenvalue, almost surely.
+
+\begin{status}
+Proved above; added on 2026-12-17. The paper of Ludwig, Schulz-Baldes and Stolz \cite{LSS13}, read on 2026-12-17
+(arXiv:1212.0322: the introduction and Section~5), and that of Sadel and Schulz-Baldes \cite{SSB10}, read on the same day (arXiv:0902.1935: Section~1 and
+the statement of Theorem~4), are the models: there the forced vanishing exponents of $U(N,M)$ are said to give absolutely continuous
+spectrum through Kotani theory, and no proof is written out for $M\ne N$. The proof above uses the invariance of the boundary
+lines and the zero entry of $\mathbf B^{-1}$ instead. Kotani theory for higher-order scalar operators and the physics literature on
+chiral edge channels were not searched further. The script \texttt{check\_chiral.py}, in the folder \texttt{spectral/checks}, tests: (A)
+Exact, in rational arithmetic, for three values of $q_1$ and null jets: $B(\psi_0,\psi_0)<0$ and the identity of the proof. (B)
+$q_1=12$, $p=0$ (roots in closed form), $E=20$, $40$, $-30$: $\operatorname{Im}G(E+i\varepsilon)$ from the Weyl solutions minus the
+right side of (ii) is $1.3\cdot10^{-4}$, $1.3\cdot10^{-5}$, $1.3\cdot10^{-6}$ for $\varepsilon=10^{-2}$, $10^{-3}$, $10^{-4}$ at $E=20$, and
+linear in $\varepsilon$ at the others. (C) Period one, the coefficients of the test of Theorem~\ref{thm:kotani}, $E=25$, $30$, $-25$
+(multipliers of modulus $0.30$, $1$, $3.31$ at $E=25$): the same, errors $4.1\cdot10^{-7}$ at $\varepsilon=10^{-4}$, and $[v]\to L_-$,
+$[u]\to L_+$ to $6\cdot10^{-13}$. (D) The quasi-periodic coefficients of the test of Theorem~\ref{thm:kotani}, $E=25$, $-20$, $18$, with
+$L_\pm$ from integrations over $300$: $B$ vanishes on $L_\pm$ to $10^{-13}$, $|B(L_-,L_+)|\ge0.22$, $B(\psi_0,\psi_0)\approx-0.12$, and
+$\operatorname{Im}G$ at $\varepsilon=0.1$, $0.05$, $0.02$, extrapolated linearly to $\varepsilon=0$, agrees with the right side of (ii) to
+$10^{-7}$ at $E=25$ and $-20$ and to $1.1\cdot10^{-6}$ at $E=18$. Novelty not checked.
 \end{status}
 
 \section{Theorems of Borg type}\label{sec:unique}
@@ -3241,10 +3334,12 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{JM} R. Johnson and J. Moser, \emph{The rotation number for almost periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), 403--438; Erratum, ibid. \textbf{90} (1983), 317--318.
 \bibitem{Ko84} S. Kotani, \emph{Ljaponov indices determine absolutely continuous spectra of stationary random one-dimensional Schr\"odinger operators}, in: Stochastic Analysis (K. It\^o, ed.), North-Holland, Amsterdam, 1984, 225--248.
 \bibitem{KS88} S. Kotani and B. Simon, \emph{Stochastic Schr\"odinger operators and Jacobi matrices on the strip}, Comm. Math. Phys. \textbf{119} (1988), 403--429.
+\bibitem{LSS13} A. W. W. Ludwig, H. Schulz-Baldes, and M. Stolz, \emph{Lyapunov spectra for all ten symmetry classes of quasi-one-dimensional disordered systems of non-interacting Fermions}, J. Stat. Phys. \textbf{152} (2013), 275--304. arXiv:1212.0322.
 \bibitem{MW} W. Magnus and S. Winkler, \emph{Hill's Equation}, Interscience, New York, 1966.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
 \bibitem{Pa80} L. A. Pastur, \emph{Spectral properties of disordered systems in the one-body approximation}, Comm. Math. Phys. \textbf{75} (1980), 179--196.
 \bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
+\bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
 \bibitem{Si82} B. Simon, \emph{Schr\"odinger semigroups}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 447--526.
 \bibitem{Si83} B. Simon, \emph{Kotani theory for one dimensional stochastic Jacobi matrices}, Comm. Math. Phys. \textbf{89} (1983), 227--234.
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
