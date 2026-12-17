@@ -123,8 +123,13 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 - Gerald Teschl was a graduate student at the same time as RD (RD, 2026-12-16), so RD can write to him directly too. He is the
   coauthor of the double commutation paper that Theorem 6.8 of the second paper extends: the natural person to ask
   whether the case of a non-real spectral parameter is known. Nothing has been sent.
-- Lotfi Hermi has sent the requested papers (RD, 2026-12-16). RD will put them on the Mac. Add their file names to `.gitignore` before the next
-  commit there. Then item 1 of the next steps (the literature check) can start.
+- Lotfi Hermi has sent the requested papers (RD, 2026-12-16). On the Mac they are in `literature/` (ignored as a whole by
+  `.gitignore`, never committed): `GesztesyHolden1994.pdf` (Rev. Math. Phys. 6), `GesztesyHolden2003_Vol1_book.pdf` (the
+  book, Vol. I, 519 pages) and `GesztesyHolden2003_Vol1_excerpt.pdf` (9 pages), `Bernatska2026.pdf` (J. Math. Phys.
+  version of Bernatska and Skrypnyk), `Baldwin2008.pdf` (journal version of Baldwin, Eilbeck, Gibbons and Onishi),
+  `GrebertGuillotKlopp1997.pdf` (J. Differential Equations version), and
+  `MathReviewsGesztesySimonXiFunction69articles.pdf` (MathSciNet: the 69 papers citing Gesztesy and Simon, "The xi
+  function"). All have text that `pypdf` extracts (the 1994 paper only a little: probably scanned). Item 1 can start.
 - On 2026-12-15 RD emailed Lotfi Hermi a request for the paywalled papers listed in this file (Gesztesy-Holden RMP
   1994, the J. Math. Phys. version of Bernatska-Skrypnyk, the Gesztesy-Holden book Vol. I, Grebert-Guillot-Klopp,
   the BEGO journal reference) and a MathSciNet search for papers citing Gesztesy-Simon "The xi function" on
@@ -312,9 +317,8 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
     `checks/check_s_star_zero.py`, `checks/check_m_curves.py`). The two in `checks/` import `flint`: python-flint
     0.9.0 was installed in `C:\venvs\BaseVenv` for them (`uv pip install --python ... python-flint==0.9.0`).
     `check_trace_nonconstant.py` takes 16 minutes on this PC.
-  - The HTML converter handles the second paper (no unknown commands, 0 MathJax errors). The committed
-    `boussinesq_spectral_theory.pdf` is still the LaTeX build from the Mac, made before this session's additions;
-    `tools\build_pdf.ps1` was not run, because it would replace it with an HTML build. Rebuild with LaTeX on the Mac.
+  - The HTML converter handles the second paper (no unknown commands, 0 MathJax errors). Both PDFs were
+    rebuilt with LaTeX on the Mac on 2026-12-16 after the pull (`cbbdad5`): no problems reported.
   - Proposition 5.8 (`prop:scat`, subsection "Coefficients with compact support" at the end of Section 5; no number
     changed; Section 5 is now titled "Finite-gap, periodic and compactly supported coefficients"). `psi = e^(zeta x)`
     for `x <= -a`, and `D(lambda)` is the coefficient of `e^(zeta x)` in `psi` for `x >= a`. (i) `B(psi, chi) =

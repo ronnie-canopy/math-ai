@@ -20,3 +20,6 @@ spectral/checks/xi_grid_*.npy
 
 # copies without status notes, to send (tools/build_pdf.sh --no-status)
 *_no_status.pdf
+
+# Papers by other authors sent by Lotfi Hermi on 2026-12-16 (publishers' copyright), not committed
+literature/
