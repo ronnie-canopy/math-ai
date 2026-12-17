@@ -68,3 +68,9 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 - PDFs from Project Euclid cannot be fetched by `curl` or WebFetch (bot protection); Simon's papers are at
   `https://math.caltech.edu/SimonPapers/<number>.pdf` (numbers from `https://math.caltech.edu/simon/biblio.html`), arXiv PDFs at
   `https://arxiv.org/pdf/<id>`. Scanned PDFs: `gs -sDEVICE=pnggray -r300`, then `tesseract` page by page.
+
+## Derivatives in the spectral parameter
+
+- A difference quotient for `D'(lambda)` loses relative accuracy at large `|lambda|` (1e-8 at 5e4, from the ODE tolerance
+  divided by the step). Integrate the `lambda`-derivative of the solution together with it (`check_sum_rules.d_and_derivative`):
+  `L_3 psi_lambda = z psi_lambda - i psi`, with initial jets `(0, zeta', 2 zeta zeta')`, `zeta' = -i / (3 zeta^2)`.

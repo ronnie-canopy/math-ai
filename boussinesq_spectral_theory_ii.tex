@@ -1500,8 +1500,13 @@ against $\lambda_b^j$ to $2\cdot10^{-9}$; the first formula for $n=1$ above to $
 Proposition~\ref{prop:scat}, with $D$ from the differential equation alone, Gauss panels in $k=\lambda^{1/3}$ up to $R=64000$:
 (i) for $n=1,\dots,5$, with $A_4,\dots,A_8$ from the integrals of part C of \texttt{check\_scattering.py}, to $2\cdot10^{-9}$,
 $4\cdot10^{-8}$, $2\cdot10^{-6}$, $1.1\cdot10^{-4}$ and $5.5\cdot10^{-3}$; the error is the first unknown term, $O(R^{(n-7)/3})$,
-and it falls by the factors $8.6$ and $4.4$ (predicted $8$ and $4$) for $n=4,5$ from $R=8000$. Not tested: (ii) for coefficients
-with compact support and an eigenvalue. References for the comparison: Buslaev and Faddeev \cite{BF60} (trace identities on the
+and it falls by the factors $8.6$ and $4.4$ (predicted $8$ and $4$) for $n=4,5$ from $R=8000$. (C) Statement (ii) with an embedded eigenvalue: the coefficients of Proposition~\ref{prop:embedded} with
+$\lambda_0=-8$ and support in $[-\frac32,\frac32]$ (exactly one eigenvalue, by the count of Proposition~\ref{prop:cs}(v)),
+$\xi_K'=\frac1\pi\operatorname{Im}(D'/D)$ with $D'$ from the derivative of the solution in $\lambda$, integrated with it: for
+$j=1$, with the terms through $A_8$ subtracted, the error is $1.6\cdot10^{-4}$ at $R=10^3$ and $2.8\cdot10^{-7}$ at $R=40^3$; for
+$j=2$ the remainder decays only like $R^{-1/3}$ (it comes from $A_{10}$ and $A_{11}$, which were not computed), and a
+least-squares fit in powers of $R^{-1/3}$ over seven values of $R$ from $10^3$ to $40^3$ gives $63.988$ for
+$\lambda_0^2=64$. Part (C) added on 2026-12-16. References for the comparison: Buslaev and Faddeev \cite{BF60} (trace identities on the
 half-line, short-range potentials), Zakharov and Faddeev \cite{ZF71} (on the line, with $\log|T|$), Killip and Simon \cite{KS03,KS09} (sum rules for Jacobi matrices, and for Schr\"odinger
 operators with $V\in L^2$); their content is as stated in the papers that cite them, and the originals were not read; the literature on sum rules for third-order operators was not searched. Novelty not checked.
 \end{status}

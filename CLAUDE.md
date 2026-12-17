@@ -125,7 +125,7 @@ Read README.md first. It says what each file is and how to run things.
 
 - From the list of extensions: reflectionless limits in the sense of Remling (to be restated: `H` has no reflection at any
   energy for compact support); isospectral sets for periodic coefficients (Theorem II.4.1 shows they are larger than for
-  Schroedinger); a local Borg-Marchenko theorem; (ii) of Proposition II.2.10 tested with an eigenvalue for compact support.
+  Schroedinger); a local Borg-Marchenko theorem.
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.385 and 4.45);
   Kotani's converse for `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   whether the regular divisors of Proposition II.3.3 fill whole components; zeros of the entire function of Proposition I.5.9;

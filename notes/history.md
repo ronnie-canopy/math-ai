@@ -840,3 +840,13 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   KS03, KS09, Kr62, vNW, ZF71.
 - CLAUDE.md shortened from 98 KB to 12 KB; this file and `notes/literature.md` hold the moved text word for word;
   `notes/numerical-traps.md` collects the slips; `.claude/skills/add-result/SKILL.md` is the checklist for a new result.
+
+## 2026-12-16, night: open mathematics, item 1 (RD: "address open math")
+
+- Proposition II.2.10(ii) tested with an embedded eigenvalue and compact support: `check_sum_rules.py`, part C (coefficients of
+  Proposition II.2.3 with lambda_0 = -8; Levinson count 1; j = 1 to 2.8e-7 at R = 40^3, error falling like R^(-4/3); j = 2 by a
+  least-squares fit in powers of R^(-1/3), 63.988 against 64, since A_10 and A_11 were not computed). Trap: D' by a fourth-order
+  difference quotient has relative error 1e-8 at |lambda| = 5e4 and left a floor of 3e-5; D' from the lambda-derivative of the
+  solution, integrated with it (`d_and_derivative`), removed it.
+- The three slow checks never rerun after the `lax3.py` refactor (`check_background`, `check_trace_periodic`, `check_divisor`) pass
+  on the Mac mini (29 s, 16 s, 6 s with 10 cores). So every check script has passed since the refactor.
