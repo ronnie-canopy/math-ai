@@ -79,7 +79,10 @@ does not apply there directly.
 \noindent\textbf{Results.}
 \begin{enumerate}
 \item Basic theory on the line (Section~\ref{sec:sa}): $H$ is self-adjoint, the Lagrange form $B$ of the equation has
-signature $(1,2)$, and the Weyl solutions give the Green's function. The flows of the hierarchy that keep $q_1$ real and
+signature $(1,2)$, and the Weyl solutions give the Green's function. For all bounded real coefficients the boundary values of the
+lines of the two Weyl solutions determine the absolutely continuous part of $H$: its multiplicity at almost every energy is three if
+the lines agree, and otherwise one plus the number of them on which $B$ is positive; so it is never zero, and the absolutely continuous
+spectrum of $H$ is $\R$ (Theorem~\ref{thm:acmult}). The flows of the hierarchy that keep $q_1$ real and
 $q_0$ imaginary are the odd ones in real time and the even ones in imaginary time (Lemma~\ref{lem:adj}). Coefficients
 for which $L_3$ commutes with an operator of an order not divisible by three are real analytic
 (Lemma~\ref{lem:analytic}).
@@ -123,7 +126,8 @@ give absolutely continuous spectrum of multiplicity one, which is never empty. I
 $\R$ for all ergodic coefficients (Theorem~\ref{thm:chiral}): where $\gamma>0$ the boundary values of the Weyl solutions are the two
 exponentially decaying solutions, the solution of exponent $0$ is negative for $B$, and
 $\operatorname{Im}G_H(x,x,\lambda+i0)=|\psi_0(x)|^2/(2|B(\psi_0,\psi_0)|)>0$; no randomness localizes the channel of $i\partial^3$, all
-of whose waves move to the right, as for the chiral channels of Ludwig, Schulz-Baldes and Stolz.
+of whose waves move to the right, as for the chiral channels of Ludwig, Schulz-Baldes and Stolz. The multiplicity is three almost
+everywhere on $\{\gamma=0\}$ and one elsewhere (Corollary~\ref{cor:mult3}).
 \item The three sheets (Proposition~\ref{prop:sheets}), when a symmetric operator commutes with $H$: the values of
 the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
 function of $\lambda$ whose zeros $\mu_j(x)$ take the place of the Dirichlet eigenvalues; the power sums of the
@@ -373,6 +377,93 @@ of $E_1^{(m)}$ and $E_0^{(m)}$ agree with the remainder formula of the proof, th
 example $E_1^{(4)}=\frac23q_{0,xxx}+\dots$, $E_0^{(4)}=-\frac1{18}q_{1,xxxxx}+\frac13q_{0,xxxx}+\dots$), and the terms of higher
 degree contain only the lower derivatives stated in the proof. That the stationary equations of a Gelfand--Dickey
 hierarchy are in normal form is surely known; the literature was not searched for it.
+\end{status}
+
+\subsection*{The absolutely continuous spectrum from the Weyl solutions}
+For $\operatorname{Im}\lambda>0$ let $v(\lambda)$ and $u(\lambda)$ be the jets at $0$ of nonzero elements of $N_-(\lambda)$ and of $N_+(\bar\lambda)$
+(Lemma~\ref{lem:weyl}), let $\mathbf B$ be the matrix of $B$ on jets at $0$, so that $B(w,w')=w'^*\mathbf Bw$, and let
+$\mathbb D\subset\C P^2$ be the set of lines of jets on which $B$ is positive: a complex ball of dimension two, in the affine chart of a
+basis $e_0,e_1,e_2$ with $B(e_j,e_k)=\pm\delta_{jk}$, $B(e_0,e_0)=1$. By Lemma~\ref{lem:weyl}(i), $[v(\lambda)]$ and $[u(\lambda)]$ lie in
+$\mathbb D$. Let
+\[
+\mathcal K(\lambda)=\frac12\Bigl(\frac{v\,u^*}{B(v,u)}+\frac{u\,v^*}{\overline{B(v,u)}}-\mathbf B^{-1}\Bigr),
+\]
+which does not depend on the normalization of $v$ and $u$, and let $\Phi(x,\lambda)$ be the transfer matrix of the jets from $0$ to $x$.
+
+\begin{theorem}\label{thm:acmult}
+Let $q_1$, $q_{1,x}$ and $p$ be real and bounded, and $E(\cdot)$ the spectral resolution of $H$.
+\begin{enumerate}
+\item[(i)] For almost every real $\lambda$ the limits $[v(\lambda+i0)]$ and $[u(\lambda+i0)]$ exist, lie in the closure of $\mathbb D$, and
+$B(v,u)\ne0$ at the limits. At such $\lambda$, $G_H(x,x',\lambda+i\varepsilon)$ converges locally uniformly in $(x,x')$, and
+\[
+\frac1{2i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=e_1^T\,\Phi(x,\lambda)\,\mathcal K(\lambda+i0)\,\Phi(x',\lambda)^*e_1 ,
+\]
+with $e_1=(1,0,0)^T$.
+\item[(ii)] For $f\in L^2(\R)$ with compact support let $\hat f(\lambda)=\int_\R\Phi(x,\lambda)^*e_1f(x)\,dx\in\C^3$. Then
+$\langle f,E_{ac}(\Delta)g\rangle=\frac1\pi\int_\Delta\hat f^*\mathcal K(\lambda+i0)\hat g\,d\lambda$ for such $f$, $g$ and Borel sets $\Delta$, and
+$f\mapsto\hat f$ extends to a unitary map of the absolutely continuous subspace of $H$ onto $L^2\bigl(\R,\C^3;\frac1\pi\mathcal K(\lambda+i0)\,d\lambda\bigr)$
+that carries $H$ to the multiplication by $\lambda$. So the multiplicity of the absolutely continuous spectrum at almost every
+$\lambda$ is the rank of $\mathcal K(\lambda+i0)$.
+\item[(iii)] The rank of $\mathcal K(\lambda+i0)$ is three if the two limit lines are equal (they then lie in $\mathbb D$), and otherwise one plus
+the number of the two lines that lie in $\mathbb D$. In particular the absolutely continuous spectrum of $H$ is $\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) In the chart of $\mathbb D$, $\lambda\mapsto[v(\lambda)]$ is holomorphic (Lemma~\ref{lem:weyl}(iv)) and $\lambda\mapsto[u(\lambda)]$ antiholomorphic,
+since $N_+(\bar\lambda)$ is the $B$-orthogonal complement of $N_+(\lambda)$; both are bounded. By Fatou's theorem they have limits at almost
+every $\lambda$, along vertical lines, in the closure of $\mathbb D$. If $B(v,u)\to0$, the limits are the same line $\ell$ with $B(\ell,\ell)=0$:
+for distinct lines in the closure of $\mathbb D$ the form $B$ has signature $(1,1)$ on their span (for $B(v,v)>0$,
+$|B(v,u)|^2\ge B(v,v)B(u,u)$ with equality only if $[u]=[v]$, because $B$ is negative definite on the $B$-orthogonal complement of $v$;
+and two null lines with $B(v,u)=0$ would span an isotropic plane). Then $|G_H(x,x,\lambda+i\varepsilon)|=|v_1(x)||u_1(x)|/|B(v,u)|\to\infty$
+at every $x$ where the first component of the solution with jets $\ell$ is not zero, which is every $x$ in a countable dense set outside a
+discrete set; the Herglotz functions $G_H(x,x,\cdot)$ have finite boundary values almost everywhere, so this happens only on a null set.
+For the kernel, let $x\le x'$. By Lemma~\ref{lem:weyl}(iii), $G_H(x,x',\lambda)=i\,e_1^T\Phi(x,\lambda)vu^*\Phi(x',\bar\lambda)^*e_1/B(v,u)$. For
+$x>x'$ the difference between $G_H(\cdot,x',\lambda)$ and this expression solves the equation, with the jet $(0,0,-i)^T$ at $x'$, the jump of the
+jets of $G_H$ (proof of Lemma~\ref{lem:weyl}(ii)); since $\Phi(x',\bar\lambda)^*\mathbf B(x')\Phi(x',\lambda)=\mathbf B$ by Lemma~\ref{lem:lagrange} and
+$\mathbf B(x')e_3=e_1$, it is $-i\,e_1^T\Phi(x,\lambda)\mathbf B^{-1}\Phi(x',\bar\lambda)^*e_1$. These formulas converge locally uniformly. At real
+$\lambda$ both terms of the left side of (i) are of the form $e_1^T\Phi(x,\lambda)\,M\,\Phi(x',\lambda)^*e_1$, with
+$M=\frac1{2i}\bigl(ivu^*/B(v,u)+iuv^*/\overline{B(v,u)}-i\mathbf B^{-1}\bigr)=\mathcal K$ for $x\ne x'$ (the two terms with $\mathbf B^{-1}$ come
+from $x>x'$ and from $x<x'$, and $\mathbf B^{-1}$ is Hermitian), and by continuity also for $x=x'$.
+
+(ii) The Herglotz function $\langle f,(H-\lambda)^{-1}f\rangle=\iint\overline{f(x)}G_H(x,x',\lambda)f(x')\,dx\,dx'$ has imaginary part
+$\iint\overline{f(x)}\frac1{2i}(G_H(x,x',\lambda)-\overline{G_H(x',x,\lambda)})f(x')\,dx\,dx'$, which tends to $\hat f^*\mathcal K\hat f$ at every
+$\lambda$ of (i). The absolutely continuous part of the measure $\langle f,E(\cdot)f\rangle$ has the density $\frac1\pi$ times this limit almost
+everywhere, which gives the formula, and polarization gives it for $f$, $g$. In particular $\mathcal K(\lambda+i0)\ge0$. From here the proof of
+Theorem~\ref{thm:ac}(vi) applies, with $E_{ac}$ in place of $E$: $E_{ac}(\Delta)f\mapsto1_\Delta\hat f$ extends to an isometry onto a closed subspace
+invariant under multiplication by bounded functions, and if $h$ is orthogonal to it, then for almost every $\lambda$ the solution with the jet
+$\mathcal K(\lambda+i0)h(\lambda)$ at $0$ has integral zero over every interval with rational end points, so it vanishes, and $h=0$ in
+$L^2(\frac1\pi\mathcal K\,d\lambda)$. A multiplication operator on $L^2(\R,\C^3;\frac1\pi\mathcal K\,d\lambda)$ has multiplicity $\operatorname{rank}\mathcal K(\lambda)$
+at $\lambda$ (diagonalize $\mathcal K$ measurably).
+
+(iii) Let $P w=v\,B(w,u)/B(v,u)$, the projection onto $[v]$ along the $B$-orthogonal complement of $u$, and
+$P^\dagger w=u\,B(w,v)/\overline{B(v,u)}$ its $B$-adjoint. Then $\mathcal K=\frac12(P+P^\dagger-1)\mathbf B^{-1}$, so the rank of $\mathcal K$ is that of
+$M=1-P-P^\dagger$. If $[v]=[u]$, then $B(v,v)=B(v,u)\ne0$, so $B(v,v)>0$, $P=P^\dagger$ and $M^2=1$: rank three. Otherwise $B$ has signature
+$(1,1)$ on the span $\Pi$ of $v$ and $u$, as in (i), so $\C^3=\Pi\oplus\Pi^\perp$ with the $B$-orthogonal complement $\Pi^\perp$, a line on
+which $P=P^\dagger=0$ and $M=1$; on $\Pi$, $Mv=-u\,B(v,v)/\overline{B(v,u)}$ and $Mu=-v\,B(u,u)/B(v,u)$. So the rank is one plus the number of
+the lines with $B(v,v)>0$, respectively $B(u,u)>0$, that is, of the lines in $\mathbb D$.
+\end{proof}
+
+For $q_1=c>0$, $p=0$ the rank is three on $|\lambda|<\frac2{3\sqrt3}c^{3/2}$ and one outside, and $\frac1\pi\mathcal K(\lambda+i0)$ is the Fourier density
+$\frac1{2\pi}\sum_kj_kj_k^*/|3k^2-c|$ over the real roots of $k^3-ck=\lambda$, $j_k=(1,ik,-k^2)^T$. At high energy the limits are the lines
+$K^u$ and $K^{ss}$ of Theorem~\ref{thm:ac}, both null, and (ii) is Theorem~\ref{thm:ac}(vi). For a step, coefficients that tend to
+$q_1=c$ at $-\infty$ and to $0$ at $+\infty$, at $|\lambda|<\frac2{3\sqrt3}c^{3/2}$ the line $[v]$ lies in $\mathbb D$ and $[u]$ is null: multiplicity two.
+The same algebra for a form of signature $(1,1)$ has no line $\Pi^\perp$: for Schr\"odinger operators the rank is the number of the two
+boundary lines in the disc, that is, of the half-line Weyl functions $m_\pm(\lambda+i0)$ with positive imaginary part. For $H$ the line
+$\Pi^\perp$ is a channel that no bounded coefficients remove; it carries the waves of $i\partial^3$, which all move to the right.
+
+\begin{status}
+Proved above; added on 2026-12-17. The script \texttt{check\_acmult.py}, in the folder \texttt{spectral/checks}, tests: (A) exactly, in
+rational arithmetic, the rank of $P+P^\dagger-1$ in the five configurations of (iii), and the ranks $0$, $1$, $2$ for a form of signature
+$(1,1)$; (B) for $q_1=12$, $p=0$, $\frac1\pi\mathcal K(\lambda+i0)$ against the Fourier density, to $10^{-15}$ at $\lambda=5$ and $-3$ (rank three) and
+$10^{-10}$ at $\lambda=20$ (rank one); (C) a smooth step $q_1=6(1\mp\tanh x)$ and a bump $q_1=12e^{-x^2}$, lines from integrations over $60$
+(no closed form): at $\lambda=5$ the step has one line in $\mathbb D$ and two eigenvalues of $\mathcal K$ that stay ($0.45$ and $3.4$) while the third falls
+like $\varepsilon$, the bump has rank one, and at $\lambda=20$ both have rank one; (D) the quasi-periodic coefficients of the test of
+Theorem~\ref{thm:kotani}, rank three at $\lambda=5$ and one at $\lambda=25$ (Corollary~\ref{cor:mult3}); (E) as an observation, $\mathcal K>0$ for
+$2000$ random pairs of lines in $\mathbb D$. The description of the multiplicity of Schr\"odinger operators by $m_\pm$ is classical; the
+reference was not checked. Fatou's theorem and the boundary values of Borel transforms of measures are used without reference.
+Whether the absolutely continuous spectrum of operators of odd order is always $\R$ is not known to us; Behncke and Hinton
+\cite{BH} (only the abstract read) and the literature on odd-order operators were not searched for it. Novelty not checked.
 \end{status}
 
 \section{The free operator}
@@ -2290,8 +2381,8 @@ with respect to the absolutely continuous part of $\rho$.
 For coefficients of period one this is contained in Proposition~\ref{prop:avg}(iii) and Proposition~\ref{prop:perres}: the
 spectrum of multiplicity three is the set where all three multipliers have modulus one. The converse of (iv), the
 counterpart of Kotani's theorem, is Theorem~\ref{thm:kotani} below: the absolutely continuous spectrum contains the essential
-closure of $\{\gamma=0\}$, and $\gamma=0$ on a set of positive measure forces the coefficients to be deterministic. Whether the
-multiplicity there is three is open. The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
+closure of $\{\gamma=0\}$, and $\gamma=0$ on a set of positive measure forces the coefficients to be deterministic. By Corollary~\ref{cor:mult3}
+the multiplicity there is three. The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
 Proposition~\ref{prop:ergodic} is Proposition~\ref{prop:thouless} below: they are equal at every real $\lambda$. The difference from the Schr\"odinger case is the exponent $0$: the planes $\mathcal V^+$ and $\mathcal V^-$ of the
 proof always meet, so at every real $\lambda$ there is a solution that grows subexponentially in both directions, whatever
 $\gamma(\lambda)$ is, and the absolutely continuous spectrum of multiplicity one is not excluded by $\gamma>0$; at high
@@ -2540,8 +2631,7 @@ $H$ it never is: the one oscillating solution of $i\partial^3$ at each real ener
 multiplicity one at high energy whatever the coefficients are, and randomness can only remove the multiplicity that comes from
 $\gamma=0$; by Theorem~\ref{thm:chiral} below the absolutely continuous spectrum is in fact $\R$. Whether $H$ with non-deterministic
 coefficients has any point spectrum is left open; the count of conditions after Proposition~II.\ref{II-prop:cs} (an eigenvalue costs two real
-conditions on the coefficients of compact support) suggests that eigenvalues are rare. Also open is whether the multiplicity on
-$A$ is three, as it is for constant and periodic coefficients; (ii) gives only that it is at least one.
+conditions on the coefficients of compact support) suggests that eigenvalues are rare. The multiplicity on $A$ is three: Corollary~\ref{cor:mult3} below.
 
 \begin{status}
 Proved above; added on 2026-12-17. Simon \cite{Si83} was read on 2026-12-17 (Simon's page, paper 168): the identities (1.2)
@@ -2649,6 +2739,28 @@ $[u]\to L_+$ to $6\cdot10^{-13}$. (D) The quasi-periodic coefficients of the tes
 $L_\pm$ from integrations over $300$: $B$ vanishes on $L_\pm$ to $10^{-13}$, $|B(L_-,L_+)|\ge0.22$, $B(\psi_0,\psi_0)\approx-0.12$, and
 $\operatorname{Im}G$ at $\varepsilon=0.1$, $0.05$, $0.02$, extrapolated linearly to $\varepsilon=0$, agrees with the right side of (ii) to
 $10^{-7}$ at $E=25$ and $-20$ and to $1.1\cdot10^{-6}$ at $E=18$. Novelty not checked.
+\end{status}
+
+\begin{corollary}\label{cor:mult3}
+In the setting of Proposition~\ref{prop:ergodic}, for $P$-almost every $\omega$ the absolutely continuous spectrum of $H_\omega$ has
+multiplicity three at almost every $\lambda$ with $\gamma(\lambda)=0$, and multiplicity one at almost every $\lambda$ with $\gamma(\lambda)>0$.
+\end{corollary}
+
+\begin{proof}
+By Fubini's theorem it is enough to show this for almost every $\lambda$, almost surely. Where $\gamma=0$, the two limit lines are equal and
+lie in $\mathbb D$ (Theorem~\ref{thm:kotani}(i)), and where $\gamma>0$ they are the two null lines $L_-\ne L_+$ (Theorem~\ref{thm:chiral}(ii)).
+Theorem~\ref{thm:acmult}(ii), (iii) gives the ranks three and one.
+\end{proof}
+
+So the counterpart of Kotani's theorem holds for $H$ in its complete form: the absolutely continuous spectrum of multiplicity three
+is the essential closure of $\{\gamma=0\}$, the rest of $\R$ carries multiplicity one, and a set of positive measure with $\gamma=0$ forces
+deterministic coefficients. For coefficients of period one the spectrum of multiplicity three is that of Badanin and Korotyaev \cite{BK3}.
+
+\begin{status}
+Proved above; added on 2026-12-17. Tested by \texttt{check\_acmult.py}, part D: for the quasi-periodic coefficients of the test of
+Theorem~\ref{thm:kotani}, the three eigenvalues of $\mathcal K(5+i\varepsilon)$ are $0.0364$, $0.517$, $6.65$ for $\varepsilon=0.1$, $0.03$, $0.01$ (rank three),
+and at $\lambda=25$ two of them fall like $\varepsilon$ (to $1.8\cdot10^{-5}$ and $5.0\cdot10^{-4}$ at $\varepsilon=0.01$) while the third stays at $4.18$ (rank one).
+Novelty not checked.
 \end{status}
 
 \section{Theorems of Borg type}\label{sec:unique}

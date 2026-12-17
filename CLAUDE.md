@@ -12,7 +12,10 @@ Read README.md first. It says what each file is and how to run things.
   emailed the two PDFs to Lotfi Hermi, now a professor, for a first opinion. They were graduate students together:
   Mark Ashbaugh was Lotfi's PhD supervisor and Fritz Gesztesy was RD's. Lotfi works mostly with Mark Ashbaugh on
   eigenvalue problems for Laplacians, and also with Fritz, so he is not an expert on the novelty question for paper 2
-  himself; he has library access to MathSciNet and to paywalled papers. RD decides when anything else is shared.
+  himself; he has library access to MathSciNet and to paywalled papers. On 2026-12-17 Lotfi told RD that he had sent a draft
+  to Fritz Gesztesy (which version is not recorded here; the 2026-12-15 PDFs had none of Theorems I.5.13 to I.5.15). Fritz
+  had always planned a third volume of Gesztesy-Holden, "Soliton Equations and Their Algebro-Geometric Solutions", on
+  Boussinesq-type hierarchies. RD decides when anything else is shared.
 
 ## Rules for working here
 
@@ -87,9 +90,10 @@ Read README.md first. It says what each file is and how to run things.
 - **Paper 1**, `boussinesq_curves_green_sigma.tex`, checks in `checks/`: Burchnall-Chaundy curves, Green's functions and
   sigma functions for the Boussinesq hierarchy; Section 10 on real curves and Conjectures 2 and 3 of Bernatska and Skrypnyk
   (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502).
-- **Spectral Part I**, `boussinesq_spectral_theory.tex`: self-adjointness, Weyl solutions, the xi-function and trace formulas
+- **Spectral Part I**, `boussinesq_spectral_theory.tex`: self-adjointness, Weyl solutions, the a.c. spectrum from the Weyl lines
+  (Theorem 2.6: multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients), the xi-function and trace formulas
   of all orders (Section 4, with high-energy spectrum Theorem 4.5, C = 4.45); finite-gap, periodic and ergodic coefficients
-  (Section 5; Thouless formula 5.13, Kotani theory 5.14, a.c. spectrum R for ergodic coefficients 5.15); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8).
+  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8).
 - **Spectral Part II**, `boussinesq_spectral_theory_ii.tex`: compact support and decaying coefficients, embedded eigenvalues,
   scattering, sum rules (Section 2); xi at one point, divisors of real bounded coefficients (3); double commutation, solitons,
   solitons on a background of positive genus (4).
@@ -114,8 +118,16 @@ Read README.md first. It says what each file is and how to run things.
 
 ## Open, for RD
 
-- Nothing has been sent to anyone except the drafts to Lotfi Hermi (2026-12-15, and a short request on 2026-12-16 for the
-  other 49 MathSciNet records citing Gesztesy-Simon "The xi function"; waiting).
+- Sent: the drafts to Lotfi Hermi (2026-12-15, and a short request on 2026-12-16 for the other 49 MathSciNet records citing
+  Gesztesy-Simon "The xi function"; waiting). Lotfi forwarded a draft to Fritz Gesztesy (RD learned this on 2026-12-17;
+  which of the two sends is not known). The versions sent, matched by git blob hash and by text (copies in
+  `literature/sent/`, Mac only):
+  - 2026-12-15, 20:26 Pacific ("Works in progress"): paper 1 = the PDF of commit 86487ba (head of branch update-2026-12-15);
+    the single spectral paper = a build between commits 8831ce6 and 86487ba (no commit has it exactly).
+  - 2026-12-16, 19:11 Pacific (with the request for the other 49 records): paper 1 = commit 2607203; Part I = commit 5f0dde3;
+    Part II = a build between commits 1ee5bdf and ed7dda2. Neither send has the ergodic results (Propositions I.5.11 to I.5.13,
+    Theorems I.5.14, I.5.15), Theorem I.6.4, Propositions II.2.9, II.2.10, nor the constant C = 4.45 of Theorem I.4.5,
+    Theorem I.8.3 for every odd order or the certified embedded eigenvalue of Part II (all committed after 2026-12-16 19:11 Pacific).
 - To write before anything is public: Julia Bernatska and Taras Skrypnyk (their Conjecture 3 fails on their own first
   example); E. Korotyaev (embedded eigenvalues). Fritz Gesztesy (RD's supervisor) and Gerald Teschl (double commutation;
   Theorem II.4.1 extends Gesztesy-Teschl) can be written to directly. RD is considering asking Karl Unterkofler to be a

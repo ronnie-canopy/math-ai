@@ -1029,3 +1029,20 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
 - `spectral/checks/check_chiral.py` (11 s on 10 cores): A exact; B constant; C period one; D quasi-periodic.
 - Open: point spectrum of random H; which of [v], [u] tends to L_- in general (at high energy and for period one, [v]).
 
+## 2026-12-17: the a.c. spectrum from the Weyl lines; multiplicity three on {gamma = 0} (RD: "yes")
+
+- Theorem I.2.6 (`thm:acmult`, end of Section 2, no number changed): for bounded real coefficients the jets at (0,0) of
+  (G(x,x') - conj G(x',x))/(2i) are K = (v u^*/beta + u v^*/conj beta - B^-1)/2 (the Cauchy kernel contributes -i B^-1);
+  at the boundary lines (Fatou) the a.c. part is multiplication on L^2(C^3; K dE/pi); rank K = rank(1 - P - P^dagger) =
+  3 if [v] = [u], else 1 + #{lines in D}. Never 0: the a.c. spectrum of H is R for all bounded real coefficients (the line
+  orthogonal to span(v, u) is a channel no coefficient removes). Signature (1,1): rank = #{m_+- with Im > 0} (Schroedinger).
+- Corollary I.5.16 (`cor:mult3`): ergodic, multiplicity 3 a.e. on {gamma = 0}, 1 elsewhere (with Theorems 5.14(i), 5.15(ii)).
+- `spectral/checks/check_acmult.py` (20 s): exact ranks; constant q_1 = 12 against the Fourier density; smooth step (rank 2)
+  and bump (rank 1); quasi-periodic (rank 3 at E = 5, 1 at E = 25); K > 0 for random lines in D (observation, not proved).
+- Not checked: whether "a.c. spectrum of odd-order operators is R" is known (Behncke-Hinton, odd-order literature); the
+  Schroedinger multiplicity reference. Kac-Gilbert (Simon, J. Funct. Anal. 223, 2005) is about simple singular spectrum,
+  not this.
+- Same session: RD's questions on Gesztesy-Holden Volumes I, II (gap analysis given in the reply: Miura/modified Boussinesq,
+  Hamiltonian formalism, degenerations and rational solutions, discrete model, other third-order hierarchies, elliptic
+  solutions); the versions sent to Lotfi Hermi matched to commits (CLAUDE.md, "Open, for RD").
+
