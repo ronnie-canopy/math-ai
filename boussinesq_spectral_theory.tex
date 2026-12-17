@@ -132,7 +132,8 @@ $m\ge4$ and a nonsingular curve, of genus $g=m-1$, it determines them up to the 
 Green's function on the curve, in general $2^g$ choices, and every choice belongs to real bounded coefficients
 (Proposition~\ref{prop:divisor}). That proposition also says which divisors on a curve belong to real, smooth and
 bounded coefficients, and gives the exact range of the values of $q_1$ and $p$ for a given curve. For $N$ solitons there are in
-general $2^N$ choices (Proposition~\ref{prop:nsolitons}). The same transformation adds an eigenvalue at a prescribed real energy
+general $2^N$ choices (Proposition~\ref{prop:nsolitons}), and for $N$ solitons on a background with a nonsingular curve of genus $g$ there are $2^{g+N}$;
+there a choice changes the background as well as the solitons (Theorem~\ref{thm:background}). The same transformation adds an eigenvalue at a prescribed real energy
 (Proposition~\ref{prop:insert}), so $H$ can have any finite number of prescribed eigenvalues inside its continuous spectrum.
 \item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
 periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
@@ -2935,7 +2936,8 @@ real bounded coefficients. For genus zero and one the answer is Proposition~\ref
 the reflection. For a commuting operator of order $m\ge4$ and a nonsingular curve it is
 Proposition~\ref{prop:divisor}: every choice does, so the answer to the open question is no. For order two with a
 singular curve it is Proposition~\ref{prop:soliton}: uniqueness up to the reflection. For $N$ solitons it is
-Proposition~\ref{prop:nsolitons}: in general $2^N$ choices.
+Proposition~\ref{prop:nsolitons}: in general $2^N$ choices; on a background of genus $g$ it is
+Theorem~\ref{thm:background}: in general $2^{g+N}$ choices.
 \end{status}
 
 \subsection*{One point: genus zero and genus one}
@@ -3550,7 +3552,7 @@ $c=p_\infty=0$ the coefficients, the real eigenvalue and the transmission withou
 \cite[Example 6.1, $N=1$]{ACTU}, for the same self-adjoint operator (read on 2026-12-16). The
 scattering theory of $H$ with decaying coefficients is that of Deift, Tomei and Trubowitz \cite{DTT}, which was not
 read; nothing here is claimed as new. Several solitons are Proposition~\ref{prop:nsolitons}, and all bounded coefficients
-Theorem~\ref{thm:transform}. Not covered: solitons on a background of positive genus.
+Theorem~\ref{thm:transform}. Solitons on a background of positive genus are Theorem~\ref{thm:background}.
 \end{status}
 
 \subsection*{One point: what $\xi(\cdot,x_0)$ does not see}
@@ -3926,6 +3928,208 @@ example \eqref{eq:example}, or the statements about $\xi$ at one point; the sear
 The example has $p=0$, so that $L_3=\partial^3+q_1\partial+\frac12q_{1,x}$ is the operator of the Kaup--Kupershmidt equation; its
 periodic solutions were not searched. Open: a description of all bounded coefficients with a commuting operator and a curve of genus zero;
 and the set of all bounded coefficients with a given $\xi(\cdot,x_0)$.
+\end{status}
+
+\subsection*{Solitons on a background of positive genus}
+Propositions~\ref{prop:divisor} and~\ref{prop:nsolitons} give the same answer for two different classes: $\xi$ at one point
+leaves the choice of one zero of the Green's function from each conjugate pair. Here we join them. The background is now a
+pair with a nonsingular curve of genus $g$, on which $N$ solitons are placed at real energies. There are $g+N$ zeros to be chosen,
+every choice occurs, and in general a choice changes both the solitons and the background.
+
+Let $m=2$, or let $m\ge4$ not be divisible by $3$, and let $\mathcal C_m$ be the set of pairs defined before
+Proposition~\ref{prop:divisor}; for $m=2$ these are, up to a constant added to $p$, the pairs of $\mathcal C_1$ in
+Proposition~\ref{prop:genusone}. Fix a curve $\mathcal F_Q=0$ of a pair in $\mathcal C_m$, with $\mathcal K$, $\mathcal K_\R$,
+$\tau$, $\mathcal K^+$ and $\mathcal P$ as in Proposition~\ref{prop:divisor}. So $g=m-1$. Parts (i) to (iii) of that proposition hold for
+$m=2$ too; this is the first step of the proof below. Let $\lambda_1,\dots,\lambda_N$ be different
+numbers in $\mathfrak S_1^Q$. Over $\lambda_j$ there are one real point $R_j$ and two points that are not real and that $\tau$ exchanges. Let $P_j$ be the
+one of these two that is not in $\mathcal K^+$, so that $\tau P_j\in\mathcal K^+$.
+
+For a pair $(q_1,p)\in\mathcal C_m$ with this curve let $f_j$ be the eigenfunction of $Q$ at $P_j$. It is square
+integrable near $+\infty$ and not near $-\infty$ (Step 2 below). For constants $c_1,\dots,c_N>0$ put
+\[
+M_{jl}=\frac{\delta_{jl}}{c_j}+\int_x^\infty f_j\bar f_l\,dy,\qquad M h=(f_1,\dots,f_N)^T,\qquad
+X_l(P)=-\frac{i\,B(\psi_P,f_l)}{\lambda(P)-\lambda_l},
+\]
+\[
+q_1^\sharp=q_1+3(\log\det M)'',\qquad p^\sharp=p-3\operatorname{Im}\Bigl(\sum_jf_j'\,\bar h_j\Bigr)',\qquad
+\psi^\sharp_P=\psi_P-\sum_lh_l\,X_l(P).
+\]
+Let $\mathcal B_N$ be the set of all pairs $(q_1^\sharp,p^\sharp)$, for all $(q_1,p)\in\mathcal C_m$ with the curve
+$\mathcal F_Q$ and all $c_j>0$. The curve and the numbers $\lambda_j$ are fixed. Let $H^\sharp$ be the operator with these coefficients. With
+$f_j=e_j$ on a constant background these are the formulas before Proposition~\ref{prop:nsolitons}.
+
+The quotient $w_x(P)=\psi^\sharp_P(x)/\psi_P(x)$ is a meromorphic function on $\mathcal K$ with $w_x(P_\infty)=1$ and with poles at most at
+$\mathcal D(x)+\sum_j\tau P_j$. So $\mathcal D^\sharp(x)=(w_x)+\mathcal D(x)+\sum_j\tau P_j$, where $(w_x)$ is the divisor of $w_x$, is an effective
+divisor of degree $g+N$: the zeros of the new eigenfunctions. Let
+\[
+\theta^\sharp(x)=\frac{\psi^\sharp_P(x)\,\overline{\psi^\sharp_{\tau P}(x)}}{B(\psi_P,\psi_{\tau P})}\,d\lambda .
+\]
+
+\begin{theorem}\label{thm:background}
+\begin{enumerate}
+\item[(i)] The pairs in $\mathcal B_N$ are real, smooth and bounded with all derivatives. $H^\sharp$ is unitarily equivalent to the orthogonal sum of
+$H$ and the diagonal matrix with the entries $\lambda_1,\dots,\lambda_N$. The $\lambda_j$ are simple eigenvalues embedded in the continuous spectrum,
+with the orthogonal eigenfunctions $h_j$, $\|h_j\|^2=c_j$. The functions $\psi^\sharp_P$ are solutions of $H^\sharp u=\lambda(P)u$, and
+$G_{H^\sharp}(x,x,\lambda)\,d\lambda=i\,\theta^\sharp(x)$ at the point $P_-(\lambda)$, for $\operatorname{Im}\lambda>0$.
+\item[(ii)] The differential $\theta^\sharp(x)$ is nonnegative on $\mathcal K_\R$, oriented as the boundary of $\mathcal K^+$. It has the same double pole at
+$P_\infty$ as $\theta(x)$, and otherwise at most simple poles at the points $P_j$, $\tau P_j$, with
+\[
+\operatorname{Res}_{\tau P_j}\theta^\sharp(x)=\frac{i\,|h_j(x)|^2}{c_j}=-\operatorname{Res}_{P_j}\theta^\sharp(x).
+\]
+If no $h_j$ vanishes at $x$, the divisor of its zeros is $\mathcal D^\sharp(x)+\tau\mathcal D^\sharp(x)$, of degree $2(g+N)$.
+\item[(iii)] Let $(q_1^\sharp,p^\sharp)\in\mathcal B_N$ and let $x_0\in\R$ with $h_j(x_0)\ne0$ for all $j$. For every effective divisor
+$\mathcal D^\flat$ with $\mathcal D^\flat+\tau\mathcal D^\flat=\mathcal D^\sharp(x_0)+\tau\mathcal D^\sharp(x_0)$ there is exactly one pair
+$(q_1^\flat,p^\flat)$ in $\mathcal B_N$ for which $\mathcal D^\flat$ is the divisor of zeros at $x_0$, and $\xi^\flat(\cdot,x_0)=\xi^\sharp(\cdot,x_0)$.
+The divisor $\mathcal D_0^\flat$ at $x_0$ of its background is the only effective divisor for which
+\[
+\mathcal D_0^\flat+\sum_j\tau P_j\quad\text{is linearly equivalent to}\quad\mathcal D^\flat .
+\]
+Different $\mathcal D^\flat$ give different pairs; so these are $2^{g+N}$ pairs if the $2(g+N)$ zeros are distinct. The
+choice $\mathcal D^\flat=\tau\mathcal D^\sharp(x_0)$ is the reflection about $x_0$.
+\item[(iv)] Conversely, let a pair in some class of this kind, with any curve and any finite number of eigenvalues $\tilde\lambda_j$, have the
+same $\xi(\cdot,x_0)$ as $(q_1^\sharp,p^\sharp)$, and let none of its eigenfunctions $\tilde h_j$ and none of the $h_j$ vanish at $x_0$. Then it has the same curve and the same
+$\lambda_j$, and it is one of the pairs of (iii).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: order two.} We show that Proposition~\ref{prop:divisor}(i) to (iii) holds for $m=2$. The proofs of (i) and (ii) apply; here $V$ is spanned by $1$, and
+$N(x;\cdot)=\eta-\gamma^2+\frac13q_1(x)$ for $Q=Q_\gamma$. So $\mathcal P$ is a compact interval of numerators $n_s=\eta-\gamma^2+\frac13s$ that contains
+those with $s=q_1(x)$. By Proposition~\ref{prop:genusone}(i), $q_1$ is even about $a$ and about $a+\omega_1$, where it takes its largest and its smallest value. At these $x$ the pair is its own reflection, so
+the one point of $\mathcal D(x)$ is real, and $\theta(x)$ has a double zero there. The differential $d\lambda/\partial_\eta\mathcal F_Q$
+has no zero, so one of the two changes of $s$ makes $\theta_{n_s}$ negative near this point. So these two $x$ give the end points of $\mathcal P$, and every
+$n\in\mathcal P$ is $N(x;\cdot)$ for some $x$. The point $\mathcal D(x)$ and its image under $\tau$ belong to $(q_1,p)$ and to its reflection about $x$. Both are
+translates of $(q_1,p)$, and all pairs with this curve are translates (proof of
+Proposition~\ref{prop:genusone}(ii)). This is (iii) of Proposition~\ref{prop:divisor}.
+
+\emph{Step 2: $f_j$ is square integrable near $+\infty$.} Let $U$ be a small disc around $P_j$ in the complement of $\mathcal K^+\cup\mathcal K_\R$, with $\lambda$ as a coordinate, and let
+$\psi_P$, $P\in U$, be eigenfunctions whose jets at $0$ are holomorphic in $P$ and not zero. By the description of $\mathcal K^+$ in the proof of Proposition~\ref{prop:divisor}(i), a
+point $P\in U$ with $\operatorname{Im}\lambda(P)>0$ is not $P_-(\lambda)$. The space $N_+(\lambda)$ is invariant under $Q$, has dimension two, and $N_-(\lambda)\cap N_+(\lambda)=0$; so it
+is spanned by the two eigenfunctions other than that at $P_-(\lambda)$, and $\psi_P\in N_+(\lambda)$. If $\operatorname{Im}\lambda(P)<0$, then $P=\tau P_-(\bar\lambda)$, and
+$\psi_P\in N_+(\lambda)$ by Lemma~\ref{lem:Q}(iv). In both cases the proof of Lemma~\ref{lem:weyl}(i) gives
+\[
+\int_0^\infty|\psi_P|^2dx=\frac{|B(\psi_P,\psi_P)(0)|}{2|\operatorname{Im}\lambda(P)|}\le\frac C{|\operatorname{Im}\lambda(P)|}.
+\]
+For $L>0$ the function $P\mapsto\log\int_0^L|\psi_P|^2dx$ is subharmonic on $U$, because $\psi_P(x)$ is holomorphic in $P$, and it is at most $\log C-\log|\operatorname{Im}\lambda(P)|$. This bound is
+integrable over a disc. So by the mean value inequality $\int_0^L|\psi_P|^2dx$ is bounded for $P$ near $P_j$ and all $L>0$. Hence $\int_0^\infty|\psi_P|^2dx$ is bounded near $P_j$, and $f_j\in L^2(0,\infty)$. If $f_j$ were
+square integrable near $-\infty$ too, $\lambda_j$ would be an eigenvalue of $H$; but $\lambda_j\notin\Lambda$ (Proposition~\ref{prop:res}(iii)).
+
+\emph{Step 3: the functions $X_l$.} $X_l(P)'=-\bar f_l\psi_P$ by \eqref{eq:lagrange}. Let $\psi_P$ be normalized near a given point so that its jets are holomorphic in $P$ and not zero.
+Then $X_l(P)$ is holomorphic there except for a simple pole at $\tau P_l$: $B(\psi_P,f_l)$ is zero at $R_l$ and at $P_l$, where the eigenvalue of $Q$ is not the complex conjugate of that of $f_l$
+(Lemma~\ref{lem:Q}(ii)), and $B(\psi_{\tau P_l},f_l)\ne0$. Moreover
+\begin{equation}\label{eq:xpl}
+X_l(P_j)=\int_x^\infty\bar f_l\,f_j\,dy .
+\end{equation}
+For $j\ne l$ this follows because $f_j$, $f_l$ and their derivatives tend to zero at $+\infty$. For $j=l$ the two sides have the same derivative. For $P$ near $P_l$, not over $\R$, $X_l(P)=\int_x^\infty\bar f_l\psi_P$, so by Step 2
+$|X_l(P)(x)|^2\le C\int_x^\infty|f_l|^2$ for $x\ge0$; by continuity this holds at $P_l$, and $X_l(P_l)\to0$ at $+\infty$.
+
+By \eqref{eq:xpl}, $M_{jl}=\delta_{jl}/c_j+X_l(P_j)$, and therefore
+\begin{equation}\label{eq:glue}
+\psi^\sharp_{P_j}=f_j-\sum_lh_lX_l(P_j)=\frac{h_j}{c_j},\qquad
+\lim_{P\to\tau P_j}(\lambda(P)-\lambda_j)\,\psi^\sharp_P=i\,B(\psi_{\tau P_j},f_j)\,h_j .
+\end{equation}
+
+\emph{Step 4: the formulas for $N$ steps, and (i).} Apply Proposition~\ref{prop:insert} $N$ times, at the $n$-th step with $\lambda_n$, $\alpha=1/c_n$ and the function $f_n^\circ$ into which the previous steps
+transform $f_n$. It is not zero, because $u^\sharp=0$ implies that $u$ is a multiple of $f$ and belongs to the energy of $f$ (proof of Theorem~\ref{thm:transform}(ii)). By \eqref{eq:sharp2} it is square integrable near $+\infty$, as $\chi_+^\sharp$ in that proof, and it is not
+near $-\infty$, because the eigenvalues of the operator before this step are $\lambda_1,\dots,\lambda_{n-1}$, by the proposition and the absence of eigenvalues of $H$ at these points. Suppose that after $n-1$ steps the formulas hold with the matrix $M^\circ$ of
+$a=(f_1,\dots,f_{n-1})^T$, and let $M$ be the matrix for $n$, $b^*=(M_{n1},\dots,M_{n,n-1})$ its last row without the last entry. By the formulas, $f_n^\circ=f_n-b^*M^{\circ-1}a$; by \eqref{eq:sharp2}, applied $n-1$ times,
+\[
+\tau=\frac1{c_n}+\int_x^\infty|f_n^\circ|^2=M_{nn}-b^*M^{\circ-1}b=\frac{\det M}{\det M^\circ},
+\]
+and in the same way $X_n(P)$ becomes $X_n(P)-\sum_{j,l<n}X_j(P)(M^{\circ-1})_{jl}M_{ln}$. This gives the formula for $q_1^\sharp$, and by the inverse of a block matrix that for $\psi^\sharp$, with $h_n=f_n^\circ/\tau$. For $p^\sharp$, from $M'=-f\bar f^T$ one finds
+$(b^*M^{\circ-1})'=-f_n^\circ\,\bar a^TM^{\circ-1}$, so
+\[
+\sum_{j\le n}f_j'\bar h_j-\sum_{j<n}f_j'\bar h_j^\circ=\frac{(f_n'-b^*M^{\circ-1}a')\,\overline{f_n^\circ}}\tau
+=\frac{(f_n^\circ)'\,\overline{f_n^\circ}}\tau-\frac{|f_n^\circ|^2}\tau\,\bar a^TM^{\circ-1}a ,
+\]
+and the last term is real. This is the formula for $p^\sharp$. The order of the steps does not matter for the result, so each $h_j$ is the eigenfunction $f/\tau$ of a last step, with $\|h_j\|^2=c_j$. The rest of (i) is
+Proposition~\ref{prop:insert}; for the last statement, each step preserves $B(\psi_P,\psi_{\tau P})$ by \eqref{eq:sharp2}, where $\lambda-\bar\mu=0$.
+
+\emph{Step 5: (ii).} The components of the jet of $\psi_P$ at $x$, divided by $\psi_P(x)$, are meromorphic on $\mathcal K$, with the orders $\zeta$, $\zeta^2$ at $P_\infty$, $\zeta^3=-i\lambda$; so $X_l(P)/\psi_P(x)$ is meromorphic and zero at $P_\infty$, and by Step 3
+its poles are at most $\mathcal D(x)+\tau P_l$. This proves the statements about $w_x$. Let $w^\tau=\overline{w\circ\tau}$. Since $\theta^\sharp(x)=w_xw_x^\tau\,\theta(x)$, it is nonnegative on $\mathcal K_\R$, where $w_xw_x^\tau=|w_x|^2$, its divisor is
+\begin{equation}\label{eq:divsharp}
+\mathcal D^\sharp(x)+\tau\mathcal D^\sharp(x)-\sum_j(P_j+\tau P_j)-2P_\infty ,
+\end{equation}
+and the double pole is that of $\theta(x)$. More generally, for the function $w=1+\sum_ls_lX_l/\psi_P(x)$ with any numbers $s_l$, the residue of $X_l$ in Step 3 gives
+\begin{equation}\label{eq:res}
+\operatorname{Res}_{\tau P_l}\,w\,w^\tau\,\theta(x)=-i\,s_l\,\overline{F_l},\qquad F_l=f_l(x)+\sum_js_jX_j(P_l) .
+\end{equation}
+For $w=w_x$ we have $s_l=-h_l$ and $F_l=h_l/c_l$ by \eqref{eq:glue}. The residue at $P_l$ follows from $\overline{\tau^*\theta^\sharp}=\theta^\sharp$.
+
+\emph{Step 6: positivity.} Let $\vartheta$ be a differential on $\mathcal K$ that is nonnegative on $\mathcal K_\R$ and holomorphic except for simple poles at the $\tau P_j$ and $P_j$, with the residues $i\rho_j$, $\rho_j\ge0$, at
+$\tau P_j$. Then $\vartheta=0$: by the residue theorem on $\mathcal K^+$,
+\begin{equation}\label{eq:stokes2}
+0\le\int_{\mathcal K_\R}\vartheta=2\pi i\sum_ji\rho_j=-2\pi\sum_j\rho_j\le0 .
+\end{equation}
+So $\vartheta$ vanishes on $\mathcal K_\R$, hence identically.
+
+\emph{Step 7: (iii), existence.} Let $\theta_0=\theta^\sharp(x_0)$ and $r_j=|h_j(x_0)|^2/c_j>0$. By \eqref{eq:divsharp} its zeros are $\mathcal D^\flat+\tau\mathcal D^\flat$. (None of them is at a $P_j$ or $\tau P_j$, where $\theta_0$ has poles.) By the theorem of Riemann and
+Roch there is a meromorphic function $v\ne0$ with poles at most at $\mathcal D^\flat$ and zeros at the points $\tau P_1,\dots,\tau P_N$, because $(g+N)-N-g+1=1$. The differential $v\,v^\tau\theta_0$ has no pole except
+possibly a double one at $P_\infty$, and it is nonnegative on $\mathcal K_\R$. If $v(P_\infty)=0$, it is holomorphic, and it vanishes by Step 6; this is impossible. So $v(P_\infty)\ne0$ for each such $v$, and there is exactly one with
+$v(P_\infty)=1$. For this $v$, $v\,v^\tau\theta_0$ has the same double pole as $\theta(x_0)$, so the two differ by a holomorphic differential, and $v\,v^\tau\theta_0=\theta_n$ with $n\in\mathcal P$. Its zeros are $\mathcal D_0^\flat+\tau\mathcal D_0^\flat$ with the effective divisor
+$\mathcal D_0^\flat=(v)+\mathcal D^\flat-\sum_j\tau P_j$. By Proposition~\ref{prop:divisor}(iii), $\mathcal D_0^\flat$ is nonspecial and is the divisor at $x_0$ of a pair in $\mathcal C_m$ with the curve $\mathcal F_Q$. From now on $f_j$, $X_j$, $\psi_P$ belong to this background.
+
+Let $w=1/v$. Its poles are at most at $\mathcal D_0^\flat+\sum_j\tau P_j$. The functions of this kind form a space of dimension $N+1$, since $\mathcal D_0^\flat$ is nonspecial, and $1$, $X_1/\psi_P(x_0),\dots,X_N/\psi_P(x_0)$ is a basis: multiplied by
+$\psi_P(x_0)$, with the normalization of Step 3, only the one with $X_l$ has a pole at $\tau P_l$. As $w(P_\infty)=1$, $w=1+\sum_ls_lX_l/\psi_P(x_0)$. Since $\theta_0=w\,w^\tau\theta_n$, \eqref{eq:res} gives $s_l\overline{F_l}=-r_l$. So $F_l\ne0$, and with
+\[
+c_l^\flat=\frac{r_l}{|F_l|^2}>0,\qquad h_l^\flat=-s_l=c_l^\flat F_l ,
+\]
+the definition of $F_l$ is the equation $M^\flat h^\flat=(f_1,\dots,f_N)^T$ at $x_0$. So $w$ is the function $w_{x_0}$ of the pair in $\mathcal B_N$ with this background and the constants $c_l^\flat$. Its divisor of zeros at $x_0$ is $(w)+\mathcal D_0^\flat+\sum_j\tau P_j=\mathcal D^\flat$, and its
+differential at $x_0$ is $\theta_0$. The points $P_-(\lambda)$ are those of $\mathcal K^+$ over the upper half plane, the same for all pairs with this curve, so by (i) the Green's functions at $x_0$ agree, and so do the functions $\xi$.
+
+\emph{Uniqueness.} Let a pair in $\mathcal B_N$ have the divisor $\mathcal D^\flat$ at $x_0$. By \eqref{eq:divsharp} its differential $\theta$ at $x_0$ is $\theta_0$, and $1/w_{x_0}$ is the function $v$ above. So $v$ determines the divisor of the background, hence the background (Proposition~\ref{prop:divisor}(iii)), then
+the $s_l$, and $c_l=-s_l/F_l$. The statement about linear equivalence says that $v$ is unique up to a factor.
+
+\emph{Different divisors.} Let $u_P(x)=\psi^\sharp_P(x)/\psi^\sharp_P(x_0)$. For $P=P_-(\lambda)$ it is the element of $N_-(\lambda)$, for $H^\sharp$, with the value one at $x_0$; so the pair determines $u_P(x)$ as a meromorphic function of $P\ne P_\infty$. Near any point, in the
+normalization of Step 3 and multiplied by $\lambda-\lambda_j$ at $\tau P_j$, $\psi^\sharp_P$ is holomorphic in $P$ and never the zero function of $x$, by Step 4 and \eqref{eq:glue}. So for all $x$ outside a discrete set the divisor of the poles of $u_P(x)$ is $\mathcal D^\sharp(x_0)$, and the pair determines it.
+
+\emph{The reflection.} By \eqref{eq:glue},
+\begin{equation}\label{eq:identified}
+u_{P_j}(x)=u_{\tau P_j}(x)=\frac{h_j(x)}{h_j(x_0)}\qquad(1\le j\le N),
+\end{equation}
+and $u_P(x)=e^{\zeta(x-x_0)}(1+o(1))$ at $P_\infty$. Let $\hat u_P(x)=\overline{u_{\tau P}(2x_0-x)}$. It is a solution for the reflected operator at $\lambda(P)$ (proof of Proposition~\ref{prop:onepoint}), it satisfies the first equation of \eqref{eq:identified}, it has
+the same behavior at $P_\infty$ because $\zeta\circ\tau=-\bar\zeta$, and its poles are at most $\tau\mathcal D^\sharp(x_0)$. Let $u^\flat_P$ belong to the pair with $\mathcal D^\flat=\tau\mathcal D^\sharp(x_0)$. Fix $x$ at which no $h^\flat_j$ vanishes. Then
+$h=(\hat u_P(x)-u^\flat_P(x))/u_P^\flat(x)$ is meromorphic on $\mathcal K$, with poles at most at the divisor of zeros $\mathcal D^\flat(x)$ of the second pair at $x$, $h(P_\infty)=0$, and $h(P_j)=h(\tau P_j)$. Let $\theta^\flat(x)$ be its differential. Then $h\,h^\tau\theta^\flat(x)$ is holomorphic except for simple poles at $P_j$ and $\tau P_j$, with the residue
+$h(\tau P_j)\,\overline{h(P_j)}\,i|h_j^\flat(x)|^2/c_j^\flat=i\,|h(P_j)|^2|h_j^\flat(x)|^2/c_j^\flat$ at $\tau P_j$, and it is nonnegative on $\mathcal K_\R$. By \eqref{eq:stokes2}, $h=0$. So $\hat u_P(x)=u_P^\flat(x)$ for a dense set of $x$, hence for all $x$, and the reflected operator and that of the pair $(q_1^\flat,p^\flat)$
+have these solutions for all $P$; so they are equal.
+
+\emph{(iv)} As in the proof of Proposition~\ref{prop:nsolitons}(iv) the two Green's functions at $x_0$ agree. Let $\mathcal G^\sharp=i\,\theta^\sharp(x_0)/d\lambda$. At $P_\infty$, $\lambda=i\kappa^{-3}$ and $\mathcal G^\sharp=\frac i3\kappa^2(1+o(1))$ with a local parameter $\kappa$, so $\mathcal G^\sharp$ is not a function of $\lambda$; and the field of
+$\mathcal K$ has the prime degree three over $\C(\lambda)$. So $\lambda$ and $\mathcal G^\sharp$ generate it, and there is an isomorphism $\Phi$ of $\mathcal K$ and $\tilde{\mathcal K}$ that takes $\tilde\lambda$, $\tilde{\mathcal G}^\sharp$ to $\lambda$, $\mathcal G^\sharp$. Now the proof of Proposition~\ref{prop:divisor}(v)
+applies without change, for $m=2$ too: the genus and so $m$ is the same, $\mathcal F_{\tilde Q}=\mathcal F_Q$, and $\Phi$ is the identity. So the two differentials at $x_0$ are equal. Their poles other than $P_\infty$ are the points $P_j$, $\tau P_j$, with residues that are not zero; so the sets of the $\lambda_j$ agree. Their zeros agree,
+and the statement follows from the uniqueness in (iii).
+\end{proof}
+
+By \eqref{eq:identified} the functions $u_P$ take the same value at $P_j$ and $\tau P_j$. So they are the Baker--Akhiezer functions of the singular curve that arises from $\mathcal K$ when $P_j$ and $\tau P_j$ are
+identified for each $j$, a curve of arithmetic genus $g+N$, and Theorem~\ref{thm:background} is Proposition~\ref{prop:divisor} for such curves. For a constant background ($g=0$) it is Proposition~\ref{prop:nsolitons}. The new condition is the sign of the residues: among the
+differentials that are nonnegative on the real points, those with the residues $ir_j$, $r_j>0$, at the points $\tau P_j$ belong to real coefficients with $N$ solitons.
+
+\emph{The background is not determined.} $\mathcal D_0^\flat$ depends on the choice of all $g+N$ zeros. Already for $g=N=1$ there are four pairs with the same $\xi(\cdot,x_0)$: the given one, its reflection, and two more. In genus one all backgrounds with the same curve are translates of each other,
+so $\xi(\cdot,x_0)$ leaves finitely many positions of the background relative to $x_0$, each with its own constants $c_j$. The eigenvalues are determined, if no eigenfunction vanishes at $x_0$.
+
+\emph{Example.} In the setting of Proposition~\ref{prop:genusone} let $e_j=1.2,-0.2,-1$, $\gamma=0.8$, $p_0=0.3$, with two solitons at the energies $-3$ and $4$, and $x_0=0.37$. The background of the given pair is translated to $a=0.150$; those of the seven other pairs, in the order in which
+the script lists them, to
+\[
+a=0.040,\ -1.172,\ 1.082,\ -0.410,\ -0.520,\ 0.632,\ 0.522
+\]
+modulo the period $2\omega_1=2.364$. The last one is the reflection. Its background is not the reflection of the given background, which would be translated to $2x_0-0.150=0.590$. The reason is the phase shift.
+
+\emph{The phase shift.} As $x\to+\infty$, $f_j\to0$ and $M\to\operatorname{diag}(1/c_j)$, so the pair tends to its background $(q_1,p)$. As $x\to-\infty$ it tends to another pair in $\mathcal C_m$ with the same curve, whose divisor at $x_0$ is the effective divisor
+linearly equivalent to
+\[
+\mathcal D(x_0)+\sum_{j=1}^N(\tau P_j-P_j) .
+\]
+For the proof choose $x_0$ so that no $h_j$ vanishes there. The reflected pair tends at $+\infty$ to its own background, with the divisor $\mathcal D_0^\flat$ at $x_0$, and by (iii)
+$\mathcal D_0^\flat+\sum_j\tau P_j$ is equivalent to $\tau\mathcal D^\sharp(x_0)$. So the given pair tends at $-\infty$ to the reflection of that background, whose divisor is $\tau\mathcal D_0^\flat$ (Proposition~\ref{prop:divisor}(iv)); and
+$\tau\mathcal D_0^\flat$ is equivalent to $\mathcal D^\sharp(x_0)-\sum_jP_j$, hence to $\mathcal D(x_0)+\sum_j(\tau P_j-P_j)$ by the definition of $\mathcal D^\sharp$. The shift does not depend on the constants $c_j$. In the example the background is translated to $0.150$ at $+\infty$ and to $0.218$ at $-\infty$, and $2x_0-0.218=0.522$.
+
+\begin{status}
+Proved above; added on 2026-12-16. It answers the question left open after Propositions~\ref{prop:soliton} and~\ref{prop:nsolitons}. Tested by the script \texttt{check\_background.py} in \texttt{spectral/checks}. Genus one with closed formulas, $N=2$ (the example above): $\langle h_j,h_l\rangle=c_j\delta_{jl}$ to $3\cdot10^{-10}$;
+$G_{H^\sharp}$ from Weyl solutions of the differential equation with $q_1^\sharp$, $p^\sharp$ alone against (i) to $10^{-13}$; the residues in (ii); the sign of $\theta^\sharp$ at $50$ real points; and for each of the eight choices of the three zeros: $\mathcal D_0^\flat$, computed from the
+linear equivalence by addition on the torus, is the divisor of a real translate of the background (to $2\cdot10^{-14}$), the $c_j^\flat$ are real (to a relative error of $2\cdot10^{-12}$) and positive, between $0.21$ and $998$, and $G(x_0,x_0,\lambda)$ from the new coefficients alone agrees to $2\cdot10^{-14}$; any two of the pairs
+differ, and the choice of all three images is the reflection to $10^{-13}$. The phase shift: the distance of $(q_1^\sharp,p^\sharp)$ from the two backgrounds is at most $4\cdot10^{-8}$ at $x=\pm12$. Genus four, the background of the note after Proposition~\ref{prop:divisor} with one soliton at $\lambda_1=31$: for each of the $32$ choices $v$ was found by linear algebra with polynomials on the curve; the numerator $n$ is real and has the right
+sign at $780$ real points, and $c_1^\flat>0$, with $c_1^\flat|f_1(x_0)|^2$ between $1.2$ and $16.0$. For all $32$ the new coefficients were computed from the motion of $\mathcal D_0^\flat$ and the equation for $f_1$, and $G(x_0,x_0,\lambda)$ at one $\lambda$ agrees to $2\cdot10^{-8}$, with any two of the pairs different. Statement (iv) has no
+numerical test. Not covered: points $\lambda_j$ in $\Lambda$, and quasi-periodic examples were not computed. That solitons on a finite-gap background are Baker--Akhiezer functions of a curve with double points is standard in the theory of the Korteweg--de Vries and Kadomtsev--Petviashvili equations (stated from memory); the literature
+was not searched for this operator, for the reality condition in terms of residues, or for the count of pairs with the same $\xi(\cdot,x_0)$. Nothing is claimed as new.
 \end{status}
 
 \section{The non-self-adjoint case}

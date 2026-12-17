@@ -123,6 +123,8 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
 - Gerald Teschl was a graduate student at the same time as RD (RD, 2026-12-16), so RD can write to him directly too. He is the
   coauthor of the double commutation paper that Theorem 6.8 of the second paper extends: the natural person to ask
   whether the case of a non-real spectral parameter is known. Nothing has been sent.
+- Lotfi Hermi has sent the requested papers (RD, 2026-12-16). RD will put them on the Mac. Add their file names to `.gitignore` before the next
+  commit there. Then item 1 of the next steps (the literature check) can start.
 - On 2026-12-15 RD emailed Lotfi Hermi a request for the paywalled papers listed in this file (Gesztesy-Holden RMP
   1994, the J. Math. Phys. version of Bernatska-Skrypnyk, the Gesztesy-Holden book Vol. I, Grebert-Guillot-Klopp,
   the BEGO journal reference) and a MathSciNet search for papers citing Gesztesy-Simon "The xi function" on
@@ -530,8 +532,7 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       Theorem 6.8 has no bound state and is not of that kind. Not searched: binary Darboux transformations in the
       soliton literature, and periodic solutions of the Kaup-Kupershmidt equation (the example has `p = 0`).
     - Open now: all bounded coefficients with a commuting operator and a curve of genus zero; the set of all bounded
-      coefficients with a given `xi(., x_0)`; solitons on a background of positive genus (Proposition 6.9 gives them, but
-      the count for `xi(., x_0)` was not done).
+      coefficients with a given `xi(., x_0)`. Solitons on a background of positive genus: Theorem 6.11, below.
   - Then (RD: "continue with compact support"): Theorem 5.14 (`thm:control`, subsection "Any finite set of eigenvalues, on any
     interval", before the remark on a reflectionless class; no earlier number changed), `check_control.py`. Committed as
     `96def32`.
@@ -557,6 +558,20 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       eigenvalue point transversally to a suitable change of the coefficients, and `n(0) != 0` keeps eigenvalues away from zero.
     - A slip to avoid: in the numerical removal, prescribe the coordinate `gamma`, not the value of `D`, which is badly scaled.
     - Open: formulas (as in Proposition 5.13) for more than one eigenvalue; the same theorem for other operators of odd order.
+  - Then (RD: "continue with the solitons"): Theorem 6.11 (`thm:background`), new last subsection of Section 6, "Solitons on a background of
+    positive genus"; no earlier number changed. `check_background.py`. Committed on 2026-12-16.
+    - Statement: see the last item of the README's state list. It contains Propositions 6.6 (`N = 0`) and 6.10 (`g = 0`) as special cases in
+      substance, and it covers genus one (`m = 2`), for which Step 1 of the proof shows Proposition 6.6(i) to (iii).
+    - The idea: let `theta#` be the new differential at `x_0`, `D'` any splitting of its `2(g + N)` zeros. The function `v` with poles `D'`, zeros at
+      the `tau P_j` and `v = 1` at infinity exists and is unique, because `v v^tau theta#` is nonnegative on the real points (Stokes). Its other
+      zeros are the divisor of the new background, and `1/v` gives the constants. `c_j > 0` is equivalent to the sign of the residues:
+      `Res theta# = i r_j`, `r_j > 0`, at `tau P_j`, the point of the pair that lies in `K^+`.
+    - That the eigenfunction at `P_j` is square integrable near `+infinity` (no period is assumed) is proved with the subharmonic function
+      `log int_0^L |psi_P|^2 dx` of `P`.
+    - A slip to avoid: the background of the reflected pair is not the reflection of the background. They differ by the phase shift.
+    - A slip to avoid in the numerics: build the potential from a table over one period (Chebyshev), not from theta functions at every step of the
+      integration; and find decaying solutions over a long interval in segments, not from one transfer matrix.
+    - Not covered: energies in the finite set `Lambda`; a quasi-periodic example; solitons with eigenfunctions that vanish at `x_0`.
   - Notation (RD, 2026-12-16: "switch both papers to the q_{1,x} notation", as in the 1999 papers). In both `.tex` files the
     x-derivatives of `q_0`, `q_1` and `p` are subscripts (`q_{1,x}`, `q_{1,xx}`, `p_x`; `q_{1,x}^\sharp`); `q_1^{(m)}` stays for a
     general order. Then (RD, the same day: "convert F', G' and psi' to subscripts too"): `F_x`, `G_{xx}`, `psi_x`, `psi^*_x` in both
