@@ -39,7 +39,8 @@ Read README.md first. It says what each file is and how to run things.
   did not understand.
 - Python: on Windows `C:\venvs\BaseVenv\Scripts\python.exe`; on RD's Mac the uv base environment
   `~/Documents/GitHub/.venv.nosync/bin/python` (it has python-flint for the certified checks). Lint with
-  `ruff check --fix`. Never run `ruff format`.
+  `ruff check --fix`. Never run `ruff format`. For others, `pyproject.toml` and `uv.lock` (2026-12-17) fix the versions:
+  `uv sync`, then `uv run python ...` (README, "Checks"). A new third-party import goes into `pyproject.toml`, then `uv lock`.
 - Papers by other authors that RD saves in this folder are listed in `.gitignore` and are not committed (publishers'
   copyright). Add a new one to `.gitignore` before the next commit.
 - Text copied from a PDF can be unreadable when the fonts are encoded oddly. The Russian original of Buchstaber,
@@ -89,11 +90,12 @@ Read README.md first. It says what each file is and how to run things.
 
 - **Paper 1**, `boussinesq_curves_green_sigma.tex`, checks in `checks/`: Burchnall-Chaundy curves, Green's functions and
   sigma functions for the Boussinesq hierarchy; Section 10 on real curves and Conjectures 2 and 3 of Bernatska and Skrypnyk
-  (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502).
+  (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502). Proposition 4.5 (2026-12-17): Theorem 4.4 on singular curves
+  (solitons, rational solutions), checks/check_singular.py.
 - **Spectral Part I**, `boussinesq_spectral_theory.tex`: self-adjointness, Weyl solutions, the a.c. spectrum from the Weyl lines
   (Theorem 2.6: multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients), the xi-function and trace formulas
   of all orders (Section 4, with high-energy spectrum Theorem 4.5, C = 4.45); finite-gap, periodic and ergodic coefficients
-  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8).
+  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8; Theorem 8.4, 2026-12-17: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U).
 - **Spectral Part II**, `boussinesq_spectral_theory_ii.tex`: compact support and decaying coefficients, embedded eigenvalues,
   scattering, sum rules (Section 2); xi at one point, divisors of real bounded coefficients (3); double commutation, solitons,
   solitons on a background of positive genus (4).

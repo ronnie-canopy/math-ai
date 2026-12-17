@@ -114,8 +114,21 @@ top right corner; N should be 0.
 
 ## Checks
 
-Run the scripts with Python 3, sympy, mpmath, numpy, scipy and matplotlib installed; the two certified checks also
-need python-flint (0.9 or later, for `acb_mat.theta`). Run the checks from inside `checks/`.
+The scripts need Python 3.12 or later with numpy, scipy, sympy, mpmath and matplotlib; the two certified checks also
+need python-flint (0.9 or later, for `acb_mat.theta`). The versions used are fixed in `pyproject.toml` and `uv.lock`, so with
+[uv](https://docs.astral.sh/uv/) installed, from the repository root:
+
+```
+uv sync                                       # makes .venv with the locked versions
+uv run python tools/run_checks.py --skip-slow # all checks but the six slow ones
+cd spectral/checks && uv run python lax3.py   # one script, from its own folder
+```
+
+`uv sync --no-dev` leaves out ruff and pypdf, which only the writing of the papers needs. On a Mac whose Documents folder
+is in iCloud, keep the environment out of iCloud: `export UV_PROJECT_ENVIRONMENT=.venv.nosync` before `uv sync` (iCloud
+skips names ending in `.nosync`). Do not point `UV_PROJECT_ENVIRONMENT` at a shared environment: `uv sync` removes the
+packages that the lock file does not list. Without uv, `pip install numpy scipy sympy mpmath python-flint matplotlib` in any
+Python 3.12 environment also works. Run the checks from inside their folder.
 
 `python tools/run_checks.py` runs every `check_*.py` of `checks/` and `spectral/checks/`, each in its own folder, several at a
 time (`--jobs`, default 3), and writes a table of PASS/FAIL and times to `tools/_build/checks.txt`. `--skip-slow` leaves out the six
@@ -127,6 +140,7 @@ passed (about 25 minutes with four jobs).
 | `check_theorem31.py` | Theorem 3.1 | symbolic |
 | `check1.py`, `check2.py` | S_m, T_m and the Wronskian formulas for low m; signs for zero potentials | symbolic |
 | `check_green_m2.py` | Theorem 4.1 for m = 2 | direct numerical resolvent |
+| `check_singular.py` | Proposition 4.5: Theorem 4.4 on singular curves (nodes of solitons, cusps of rational solutions) | exact over Q(sqrt(-3)): operators made by dressing, expanded in Taylor series at a generic point; [adj(y-J)]_13 from psi psi^* against the same entry from P_m, det(y-J) = F, the orders of dz/F_y and of Omega at the singular preimages; one and two solitons, rational operators, m = 2, 4, 5; the closed form for the cusp y^3 = z^2; the nodal Lame limit symbolically. 7 s |
 | `check_nonlinear.py` | Theorem 5.1 (first part), Theorem 5.5 of Unterkofler's Habilitationsschrift, the recursion for j ≤ 3 | symbolic |
 | `check_rest.py` | Proposition 4.3 for p ≤ 5, the m = 4 relations, Theorem 6.3 for a potential with no curve | exact and numerical |
 | `check_tau.py` | Theorem 7.1 | symbolic |
@@ -221,6 +235,7 @@ because they import each other:
 | `check_kotani.py` | Theorem I.5.14 (Kotani theory): E[a] = E[b] = gamma/eps for a = abs(v_1)^2/B(v,v), b = abs(u_1)^2/B(u,u); Im G <= sqrt(ab) <= (a+b)/2 with equality iff the lines [v], [u] agree; reflectionless on {gamma = 0}; a.c. spectrum on {gamma = 0}; deterministic if {gamma = 0} has positive measure | constant q_1 = 12 (closed form): a = b = gamma/eps, defect 1 - B(v,v)B(u,u)/abs(B(v,u))^2 falls like eps^2 at lam = 5, tends to 1 at lam = 20; period one (Floquet): period average of a = log abs(rho)/eps to 1e-6, defect like eps^2 at lam = 2, 9, tends to 1 at 25; quasi-periodic: defect 3.7e-5, 1.5e-5, 4.6e-6 at lam = 5 for eps = 0.1, 0.03, 0.01, 1 at lam = 25, average of a against T/eps by QR 0.0872/0.0877 and 11.973/11.974. (iii), (iv) not tested. 27 s on 10 cores |
 | `check_chiral.py` | Theorem I.5.15 (the chiral channel): where gamma > 0 the boundary lines of the Weyl solutions are the decaying lines L_-, L_+ (B-null), psi_0 (exponent 0) has B(psi_0, psi_0) < 0, and Im G(x, x, E + i0) = abs(psi_0(x))^2 / (2 abs(B(psi_0, psi_0))); a.c. spectrum of ergodic H is all of R | exact identity (sympy, rational null jets, three q_1); constant q_1 = 12 at E = 20, 40, -30 and period one at 25, 30, -25: Im G(E + i eps) - prediction linear in eps, 1.3e-6 and 4.1e-7 at eps = 1e-4, [v] -> L_-, [u] -> L_+ to 6e-13; quasi-periodic at 25, -20, 18: B(L,L) = 1e-13, linear extrapolation of Im G from eps = 0.1, 0.05, 0.02 agrees to 1e-7 (1.1e-6 at E = 18). 11 s on 10 cores |
 | `check_acmult.py` | Theorem I.2.6 (a.c. spectrum from the Weyl lines, all bounded coefficients): jet matrix K = (v u^*/B(v,u) + u v^*/conj B(v,u) - B^-1)/2 of the spectral density; multiplicity = rank K(E + i0) = 3 if the lines agree, else 1 + number of lines in the ball D; a.c. spectrum is R. Corollary I.5.16: multiplicity 3 on {gamma = 0}, 1 elsewhere (ergodic) | exact ranks (sympy) in all configurations, also for signature (1,1) (Schroedinger); q_1 = 12: K/pi = Fourier density to 1e-15, ranks 3, 3, 1; smooth step: rank 2, bump: rank 1; quasi-periodic: rank 3 at E = 5, 1 at E = 25; K > 0 for 2000 random line pairs. 20 s on 10 cores |
+| `check_acmult_odd.py` | Theorem I.8.4: the a.c. spectrum for every odd order n = 2k + 1 from the Weyl spaces: K = (P + P^dagger - 1) B^-1 / 2, rank K = n - dim rad V - dim rad U >= 1, so the a.c. spectrum is R | (A) exact over Q(sqrt 2): n = 3, 5, 7 and signature (1,1), 64 configurations of radicals, ker(1 - P - P^dagger) = rad V + rad U; (B) n = 5 constant coefficients: K/pi = Fourier density to 6e-15, ranks 5, 3, 1; (C) n = 5 bump and steps supported in [-3, -1]: K >= 0, rank = n - d_V - d_U, (n_- + n_+)/2 for steps; the bump moves V by 0.51, 0.36, 0.02. 2 s |
 | `check_trace_nonconstant.py` | Theorems 4.4(ii) and 4.6 (j = 0, 1, 2) for coefficients with p not constant: the genus-one example of Proposition 5.4, with xi in closed form from the eigenvectors of J (Proposition 5.6) | 30 digits, integrals up to R = 1e8 with Richardson extrapolation; agreement 4e-11 at six points x, with all derivative terms of d_6 and d_9 (95 s on 10 cores, the six points in parallel; about 10 minutes on one core) |
 | `check_odd_order.py` | Lemma 8.1 and Theorem 8.2 (odd order n): the Lagrange form from the concomitant, its signature, the three spaces at high energy, sign B(phi, phi) = (-1)^k, |phi|^2, the rank-one density, the eigenfunction expansion | n = 3 against Lemma 2.2, and periodic operators of order 5 and, since 2026-12-16, order 7 (signature (3, 4), B(phi, phi) < 0: the other case of the signs); the kernel from the projectors of Lemma 8.1(iv) to 4e-8; H on a circle of 120 periods (917 exponentials, order 5) and of 200 periods (1527 exponentials, order 7) to 1.4e-8 (about 2 minutes) |
 | `check_one_point.py` | Proposition 6.4: xi(., x0) is unchanged by the reflection (q_1, p)(x) -> (q_1, p)(2 x0 - x); every d_j is even in the derivatives | exact for d_2, ..., d_9 (recursion of the companion paper); numerical for a periodic potential that is not symmetric, to 1.4e-12 (1 s) |

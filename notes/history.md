@@ -1136,3 +1136,54 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   rational solutions; (2) Sawada-Kotera / Kaup-Kupershmidt reductions; (3) Kleinian sigma realization (done in paper 1);
   (4) real-line spectral theory for quasi-periodic coefficients (done in Part I); (5) n-th order (partly: Proposition 7.3
   of paper 1, Section 8 of Part I). (1) and (2) match items 3 and 5 of the Gesztesy-Holden gap list.
+
+## 2026-12-17: uv project; singular curves (RD: "should we make this a project with uv ...", and "move in with your recommended plan")
+
+- uv: `pyproject.toml` (numpy, scipy, sympy, mpmath, python-flint, matplotlib; dev group ruff, pypdf; `package = false`) and
+  `uv.lock` (same versions as RD's Mac environment). Tested: `uv sync --locked` into a scratch environment, then lax3,
+  check_weyl_one, check_sigma, check_embedded_certified, check_conjecture3_certified (203 s) all PASS under `uv run`. README
+  "Checks" has the commands and the iCloud warning (`UV_PROJECT_ENVIRONMENT=.venv.nosync`; never point it at the shared
+  base environment, since `uv sync` removes unlisted packages). `.venv/`, `.venv.nosync/` in `.gitignore`.
+- The reply on alternative proofs and L_n (RD's question): the strongest candidate is Theorem I.2.6 for odd order 2k + 1
+  (signature (k + 1, k), so rank K >= 1 and a.c. spectrum R for every bounded odd-order operator), which would answer the
+  question left open in Part I; the other suggestions (Serre duality, Segal-Wilson, Vinnikov, Bennewitz-style
+  Borg-Marchenko, control theory) were from memory and are not checked. Krichever's dual Baker-Akhiezer function is
+  already credited through Dubrovin-Natanzon (intro item of paper 1, [DN] (3.3), (3.22)).
+- Paper 1, Proposition 4.5 (`prop:singular`, new subsection "Singular curves" at the end of Section 4): on the
+  normalization, dz/F_y has divisor (2g - 2) P_inf - c with c_Q >= 1 at the singular preimages, deg c = 2 delta;
+  div Omega = D + D* - 2 P_inf + sum (ord_Q phi - c_Q) Q, phi = [adj(y - J)]_{1p}; if phi != 0 on Sigma (and Delta, Delta*
+  have simple zeros off z(Sigma)) then D, D* have g points each; at a point with two independent eigenfunctions adj = 0.
+  Examples in the text: the cusp y^3 = z^2 (q_1 = -3/x^2, Omega = (k^2 - 1/x^2) dk/k^2) and the nodal Lame limit
+  (q_1 = 3 kappa^2 sech^2(kappa x) - kappa^2, phi(node) = kappa^2 sech^2 != 0). Intro item 2 and "Computations" updated.
+- Test: `checks/check_singular.py` (7 s), exact over Q(sqrt(-3)), operators made by dressing, Taylor series at a generic
+  point; phi from psi psi* equals [adj(y-J)]_13 from P_m, det(y - J) = F. Results (N = dim of the dressing kernel):
+  rational V = {x}: m = 2 clean (g = 1); m = 4, 5 phi vanishes at the cusp, deg D = deg D* = 1. V = {x, x^4 + ax + b},
+  m = 5: deg D = 2, deg D* = 3 (asymmetric). One soliton: m = 2 clean (one node, c_Q = 1, 1; P_2 has the term
+  omega^2 kappa d, a travelling wave); m = 4: three singular preimages with c_Q = 2 each, phi vanishes there. Two
+  solitons: m = 4, three nodes, phi = 0 at the unglued one, deg D = deg D* = 2; m = 5, four nodes, deg D = deg D* = 2.
+- Not proved, recorded as observation only: that the defect sum ord_Q phi is governed by the ring of all operators
+  commuting with L_3 (a first guess, defect = 2(g - N), fails for V = {x, x^4 + ax + b}). Novelty not checked; no claim
+  made. For KdV the analogous fact (Dirichlet data stuck at closed gaps) is classical, not cited (not looked up).
+- Traps: sympy's resultant has a sign convention (F was not monic in y; build F as the product over the sheets); sympy's
+  rational function fields over Q(sqrt(-3)) were too slow for four exponentials (six minutes) and their `==` is
+  unreliable (compare numerators); Poly * custom class must have the custom object on the left; simplify on radicals at
+  the singular preimages was the first bottleneck (use the irreducible factors over Q(sqrt(-3)) instead).
+
+## 2026-12-17: the a.c. spectrum for every odd order (RD: "continue")
+
+- Part I, Theorem 8.4 (`thm:acodd`, new subsection at the end of Section 8, before the general literature note): for
+  H of odd order n = 2k + 1 as in Lemma I.8.1, the Weyl spaces V(lam) (jets of N_-(lam)) and U(lam) (of N_+(conj lam))
+  are maximal B-positive, dimension p_+; boundary values exist a.e. (Fatou in the matrix-ball chart), the pairing is
+  nondegenerate a.e. (det(1 - Z_U^* Z_V) is bounded analytic and nonzero inside), K = (P + P^dagger - 1) B^-1 / 2 gives the
+  a.c. spectral density in jets, and ker(1 - P - P^dagger) = rad V + rad U, so rank K = n - dim rad V - dim rad U >= n - 2k = 1:
+  the a.c. spectrum is R for all bounded smooth coefficients. Remark: for coefficients constant near each end the
+  multiplicity is (n_- + n_+)/2. Intro (results list and the paragraph on Theorem 2.6) and the status note of Theorem 2.6
+  updated (the open question there is answered).
+- Test: `spectral/checks/check_acmult_odd.py` (2 s), see README.
+- Literature read: Behncke and Hinton, J. Spectr. Theory 3 (2013) 361-398 (open access; literature/web/bh2013), Section 3,
+  Theorem 3.1, (3.14), (3.15), Example 1 (pages read as images): asymptotic integration under integrability conditions,
+  (-inf, -K) u (K, inf) in the a.c. spectrum, the step has a.c. spectrum R. Yafaev, arXiv:1511.04683, abstract only:
+  rapidly decaying coefficients, a.c. spectrum R and simple for odd n. No result for all bounded coefficients found; the
+  odd-order literature not searched systematically. New bibitems BH13, Ya15.
+- Trap: a closure in a loop over cases did not bind the loop variable (ruff B023); the run was right by accident, since
+  the second loop rebound the same name. Bind loop variables as default arguments.

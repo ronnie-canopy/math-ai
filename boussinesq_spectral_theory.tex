@@ -82,7 +82,7 @@ does not apply there directly.
 signature $(1,2)$, and the Weyl solutions give the Green's function. For all bounded real coefficients the boundary values of the
 lines of the two Weyl solutions determine the absolutely continuous part of $H$: its multiplicity at almost every energy is three if
 the lines agree, and otherwise one plus the number of them on which $B$ is positive; so it is never zero, and the absolutely continuous
-spectrum of $H$ is $\R$ (Theorem~\ref{thm:acmult}). The flows of the hierarchy that keep $q_1$ real and
+spectrum of $H$ is $\R$ (Theorem~\ref{thm:acmult}); the same holds for every odd order (Theorem~\ref{thm:acodd}). The flows of the hierarchy that keep $q_1$ real and
 $q_0$ imaginary are the odd ones in real time and the even ones in imaginary time (Lemma~\ref{lem:adj}). Coefficients
 for which $L_3$ commutes with an operator of an order not divisible by three are real analytic
 (Lemma~\ref{lem:analytic}).
@@ -149,7 +149,9 @@ periodic coefficients it is, at high energy, a curve whose imaginary part tends 
 \item Operators of any odd order (Section~\ref{sec:odd}): the description of the spectrum at high energy carries
 over, with a Lagrange form of signature $(k+1,k)$ or $(k,k+1)$ for order $2k+1$ and explicit constants
 (Theorem~\ref{thm:odd}), and so do the expansion of the diagonal Green's function and the trace formulas for all
-moments (Theorem~\ref{thm:oddtrace}).
+moments (Theorem~\ref{thm:oddtrace}). For all bounded smooth coefficients the absolutely continuous spectrum is $\R$: its
+multiplicity is $n-\dim V_0-\dim U_0\ge1$, where $V_0$ and $U_0$ are the radicals of $B$ on the boundary values of the two Weyl spaces
+(Theorem~\ref{thm:acodd}).
 \end{enumerate}
 
 \noindent\textbf{Part II.} The companion Part II \cite{PartII} treats coefficients of compact support (the perturbation
@@ -467,8 +469,8 @@ like $\varepsilon$, the bump has rank one, and at $\lambda=20$ both have rank on
 Theorem~\ref{thm:kotani}, rank three at $\lambda=5$ and one at $\lambda=25$ (Corollary~\ref{cor:mult3}); (E) as an observation, $\mathcal K>0$ for
 $2000$ random pairs of lines in $\mathbb D$. The description of the multiplicity of Schr\"odinger operators by $m_\pm$ is classical; the
 reference was not checked. Fatou's theorem and the boundary values of Borel transforms of measures are used without reference.
-Whether the absolutely continuous spectrum of operators of odd order is always $\R$ is not known to us; Behncke and Hinton
-\cite{BH} (only the abstract read) and the literature on odd-order operators were not searched for it. Novelty not checked.
+For every odd order the absolutely continuous spectrum is $\R$ by the same argument (Theorem~\ref{thm:acodd}, with the literature read for
+it). Novelty not checked.
 \end{status}
 
 \section{The free operator}
@@ -3523,6 +3525,105 @@ Gelfand and Dickey and Drinfeld and Sokolov; trace formulas for operators of ord
 for. Novelty not checked.
 \end{status}
 
+\subsection*{The absolutely continuous spectrum for every odd order}
+Theorem~\ref{thm:acmult} carries over to every odd order. With $n=2k+1$, $H$, $\mathbf B$ and $p_\pm$ as in
+Lemma~\ref{lem:odd}, for $\operatorname{Im}\lambda>0$ let $V(\lambda)\subset\C^n$ be the space of jets at $0$ of the elements of $N_-(\lambda)$ and
+$U(\lambda)$ that of $N_+(\bar\lambda)$. Both have dimension $p_+$, and $B$ is positive definite on both: for $V$ this is
+Lemma~\ref{lem:odd}(iii), and for $U$ the same argument at $\bar\lambda$ gives $B(u,u)>0$ on $N_+(\bar\lambda)$ and $B(u,u)<0$ on
+$N_-(\bar\lambda)$, so the dimensions are at most $p_+$ and $p_-$, and they add up to at least $n$. For subspaces $V$, $U$ of
+dimension $p_+$ on which the pairing $B\colon V\times U\to\C$ is nondegenerate, let $P$ be the projection onto $V$ along the
+$B$-orthogonal complement $U^\perp$ of $U$, $P^\dagger=\mathbf B^{-1}P^*\mathbf B$ its $B$-adjoint, which is the projection onto $U$ along $V^\perp$, and
+\[
+\mathcal K=\tfrac12\bigl(P+P^\dagger-1\bigr)\mathbf B^{-1}.
+\]
+For $n=3$ this is the matrix $\mathcal K$ of Theorem~\ref{thm:acmult}. Let $\Phi(x,\lambda)$ be the transfer matrix of the jets from $0$ to $x$, and $e_1$
+the first unit vector.
+
+\begin{theorem}\label{thm:acodd}
+Let $n=2k+1\ge3$, let $H$ be as in Lemma~\ref{lem:odd}, and let $E(\cdot)$ be its spectral resolution.
+\begin{enumerate}
+\item[(i)] For almost every real $\lambda$ the limits $V=V(\lambda+i0)$ and $U=U(\lambda+i0)$ exist in the Grassmannian of $p_+$-dimensional
+subspaces, $B$ is positive semidefinite on each, and the pairing $B\colon V\times U\to\C$ is nondegenerate. At such $\lambda$,
+$G_H(x,x',\lambda+i\varepsilon)$ converges locally uniformly in $(x,x')$, and
+\[
+\frac1{2i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=e_1^T\,\Phi(x,\lambda)\,\mathcal K(\lambda+i0)\,\Phi(x',\lambda)^*e_1 .
+\]
+\item[(ii)] With $\hat f(\lambda)=\int_\R\Phi(x,\lambda)^*e_1f(x)\,dx\in\C^n$ for $f\in L^2(\R)$ with compact support, $f\mapsto\hat f$ extends to a unitary
+map of the absolutely continuous subspace of $H$ onto $L^2\bigl(\R,\C^n;\frac1\pi\mathcal K(\lambda+i0)\,d\lambda\bigr)$ that carries $H$ to the
+multiplication by $\lambda$. So the multiplicity of the absolutely continuous spectrum at almost every $\lambda$ is the rank of $\mathcal K(\lambda+i0)$.
+\item[(iii)] Let $V_0=V\cap V^\perp$ and $U_0=U\cap U^\perp$ be the radicals of $B$ on $V$ and on $U$. Then
+\[
+\ker\bigl(1-P-P^\dagger\bigr)=V_0\oplus U_0,\qquad \operatorname{rank}\mathcal K(\lambda+i0)=n-\dim V_0-\dim U_0\ \ge\ 1 .
+\]
+In particular the absolutely continuous spectrum of $H$ is $\R$, and its multiplicity is $n$ exactly where $B$ is positive definite on
+both limits.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $f\in C_c^\infty((0,\infty))$ the function $(H-\lambda)^{-1}f$ is an analytic function of $\lambda$ with values in $W^{n,2}(\R)$,
+by the resolvent identity as in the proof of Lemma~\ref{lem:weyl}(iv), so its jet at $0$, which lies in $V(\lambda)$, is analytic. By
+Lemma~\ref{lem:odd}(iv) this jet is $i\,P(\lambda)\mathbf B^{-1}\int_0^\infty\Phi(x',\bar\lambda)^*e_1f(x')\,dx'$, with $P(\lambda)$ the projection onto
+$V(\lambda)$ along the jets of $N_+(\lambda)$ (see below), and the integrals span $\C^n$, since a vector $c$ orthogonal to all of them
+gives a solution $e_1^T\Phi(x',\bar\lambda)c$ that vanishes on $(0,\infty)$. So $V(\lambda)$ is spanned by analytic vectors, and in the same
+way $U(\lambda)$ is spanned by antianalytic vectors (take $f$ supported in $(-\infty,0)$ and the resolvent at $\bar\lambda$). Choose a
+basis of $\C^n$ in which $\mathbf B=\operatorname{diag}(1_{p_+},-1_{p_-})$. A subspace of dimension $p_+$ on which $B$ is positive definite is
+the graph $\{(a,Za)\}$ of a $p_-\times p_+$ matrix $Z$ with $\|Z\|<1$, so $V(\lambda)$ and $U(\lambda)$ are given by bounded
+matrix functions $Z_V$, analytic, and $Z_U$, antianalytic. By Fatou's theorem they have limits almost everywhere, of norm at most
+one, which are the graphs of subspaces on which $B\ge0$. The matrix of the pairing in the bases $(e_j,Z_Ve_j)$ and $(e_j,Z_Ue_j)$
+is $S=1-Z_U^*Z_V$, an analytic and bounded matrix function. For $\operatorname{Im}\lambda>0$ the jets of $N_+(\lambda)$ are $U(\lambda)^\perp$
+(for $u\in N_+(\lambda)$ and $w\in N_+(\bar\lambda)$, $B(u,w)$ is constant by Lemma~\ref{lem:odd}(ii) and tends to zero at $+\infty$, and the
+dimensions are $p_-$ and $n-p_+$), and they are complementary to $V(\lambda)$ by Lemma~\ref{lem:odd}(iii); so $\det S\ne0$ there.
+A bounded analytic function on the half plane that is not identically zero has nonzero boundary values almost everywhere, so the
+pairing of the limits is nondegenerate almost everywhere. By Lemma~\ref{lem:odd}(iv), transported from $x'$ to $0$,
+\[
+G_H(x,x',\lambda)=\begin{cases}i\,e_1^T\Phi(x,\lambda)\,P\,\Phi(x',\lambda)^{-1}e_n,&x<x',\\ -i\,e_1^T\Phi(x,\lambda)(1-P)\Phi(x',\lambda)^{-1}e_n,&x>x',\end{cases}
+\]
+with $P=P(\lambda)$, and $\Phi(x',\lambda)^{-1}e_n=\mathbf B^{-1}\Phi(x',\bar\lambda)^*e_1$, because $\Phi(x',\bar\lambda)^*\mathbf B(x')\Phi(x',\lambda)=\mathbf B$
+by Lemma~\ref{lem:odd}(ii) and $\mathbf B(x')e_n=e_1$ by the form of $\mathbf B_0$ and $\mathbf E$. These expressions converge locally uniformly
+where the limits exist and the pairing is nondegenerate, and at real $\lambda$ the left side of (i) is
+$\frac12e_1^T\Phi(x,\lambda)\bigl(P\mathbf B^{-1}+\mathbf B^{-1}P^*-\mathbf B^{-1}\bigr)\Phi(x',\lambda)^*e_1$ for $x<x'$, and the same for $x>x'$ and,
+by continuity, for $x=x'$.
+
+(ii) As in the proof of Theorem~\ref{thm:acmult}(ii), with $\C^n$ in place of $\C^3$.
+
+(iii) $M=1-P-P^\dagger$. If $w\in V_0$, then $Pw=w$, and $P^\dagger w=0$ because $w\in V^\perp$; so $Mw=0$, and in the same way $MU_0=0$.
+Conversely, let $Mw=0$, $a=Pw\in V$ and $b=P^\dagger w\in U$, so $w=a+b$. Then $b=w-a=(1-P)w\in U^\perp$, so $b\in U_0$, and
+$a=(1-P^\dagger)w\in V^\perp$, so $a\in V_0$. The sum is direct: a vector of $V_0\cap U_0$ lies in $V$ and is $B$-orthogonal to $U$, so
+it is zero by the nondegeneracy of the pairing. So the rank of $M$, which is that of $\mathcal K$, is $n-\dim V_0-\dim U_0$. A subspace on
+which $B$ vanishes has dimension at most $\min(p_+,p_-)=k$, so the rank is at least $n-2k=1$. By (ii) the multiplicity is at least one
+almost everywhere, and the absolutely continuous spectrum is $\R$.
+\end{proof}
+
+For $n=3$, $\dim V_0$ is $0$ or $1$ according as the line $[v]$ lies in $\mathbb D$ or on its boundary, and (iii) is
+Theorem~\ref{thm:acmult}(iii). For a form of signature $(1,1)$ the same algebra gives $2-\dim V_0-\dim U_0$, which can be zero: the count by
+the boundary values of $m_\pm$ for Schr\"odinger operators. The lower bound $|p_+-p_-|$ is the counterpart of the index $|N-M|$ of
+Ludwig, Schulz-Baldes and Stolz \cite{LSS13} for Dirac operators of signature $(N,M)$. For coefficients that are constant on each side of
+a compact set, with $n_\pm$ real roots of the symbol at $\lambda$ for the coefficients near $\pm\infty$, the limits are spanned by the
+exponential and oscillating solutions, the solution $e^{\zeta x}$ with $\operatorname{Re}\zeta\ne0$ is $B$-orthogonal to all solutions of the background except $e^{-\bar\zeta x}$, and
+$\dim V_0=\frac12(n-n_-)$, $\dim U_0=\frac12(n-n_+)$: the multiplicity is $\frac12(n_-+n_+)$, two for the step of Theorem~\ref{thm:acmult}.
+
+\begin{status}
+Proved above; added on 2026-12-17. The script \texttt{check\_acmult\_odd.py}, in the folder \texttt{spectral/checks}, tests: (A) exactly,
+over $\mathbb Q(\sqrt2)$, the algebra of (iii) for $n=3,5,7$ with the form $\mathbf B_0$ of Lemma~\ref{lem:odd} and a random congruent form, and
+for signature $(1,1)$: pairs of maximal semidefinite subspaces with radicals of all admissible dimensions, built from rational orthogonal
+matrices and contractions; $\ker M=V_0\oplus U_0$ and $\operatorname{rank}\mathcal K=n-\dim V_0-\dim U_0$ in all $64$ configurations. (B) For
+$n=5$ and constant coefficients, $H=i\partial^5+ia\partial^3+ib\partial$ with $a=5$, $b=4$, the matrix $\mathbf B$ from the formula of
+Lemma~\ref{lem:odd}(ii), the limits from the exponents, and $\frac1\pi\mathcal K(\lambda+i0)$ against the Fourier density
+$\frac1{2\pi}\sum j_\xi j_\xi^*/|\sigma'(\xi)|$ over the real roots of the symbol $\sigma(\xi)=-\xi^5+a\xi^3-b\xi=\lambda$,
+$j_\xi=(1,i\xi,\dots,(i\xi)^4)^T$: agreement to $6\cdot10^{-15}$ (relative), with ranks $5$, $3$, $1$ at $\lambda=0.3$, $2.5$, $40$.
+(C) For $n=5$ and a smooth bump in $a$ and two smooth steps between $a=5$ and $a=0$, supported in $[-3,-1]$ (no closed form; jets
+integrated by DOP853 with tolerance $10^{-12}$): $\mathcal K\ge0$, and the rank is $n-\dim V_0-\dim U_0$, equal to that of the background for
+the bump (which moves $V(\lambda+i0)$ by $0.51$, $0.36$, $0.02$ in the norm of the difference of the orthogonal projections at $\lambda=0.3$, $2.5$, $30$) and to $\frac12(n_-+n_+)$ for the steps ($3$ and $2$ at $\lambda=0.3$ and $2.5$, $1$ at $\lambda=30$). Not tested: coefficients
+that are not constant near $\pm\infty$ (where the limits cannot be computed directly) and $n\ge7$ numerically. Literature: Behncke and Hinton
+\cite{BH13} (read: Section~3, Theorem~3.1, (3.14), (3.15), Example~1) show by asymptotic integration that
+$(-\infty,-K)\cup(K,\infty)$ lies in the absolutely continuous spectrum of an operator of odd order on $\R$ whose coefficients satisfy
+integrability conditions on their derivatives, and that the absolutely continuous spectrum of a step is $\R$; Yafaev \cite{Ya15} (only the
+abstract read) states that it is $\R$ and simple for coefficients that decay sufficiently rapidly. A statement for all bounded coefficients was
+not found in what was read; the literature on odd-order operators was not searched systematically. Fatou's theorem and the uniqueness
+theorem for boundary values of bounded analytic functions are used without reference. Novelty not checked.
+\end{status}
+
 \begin{status}
 Literature to read before claiming anything new: Gesztesy--Simon on the $\xi$-function \cite{GS}; Gesztesy--Holden, Vol.~I, chapters on KdV and AKNS \cite{GH};
 Badanin--Korotyaev on third-order operators \cite{BK1,BK2}; Deift--Tomei--Trubowitz \cite{DTT}; McKean \cite{McK};
@@ -3537,6 +3638,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{BH} H. Behncke and D. B. Hinton, \emph{Eigenfunctions, deficiency indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 425--449. doi:10.1112/plms/pdn002.
+\bibitem{BH13} H. Behncke and D. B. Hinton, \emph{Spectral theory of higher order differential operators by examples}, J. Spectr. Theory \textbf{3} (2013), 361--398. doi:10.4171/JST/48.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators}, preprint, 2005. arXiv:math/0511369.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
 \bibitem{CS83} W. Craig and B. Simon, \emph{Subharmonicity of the Lyaponov index}, Duke Math. J. \textbf{50} (1983), 551--560.
@@ -3565,6 +3667,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{Si83} B. Simon, \emph{Kotani theory for one dimensional stochastic Jacobi matrices}, Comm. Math. Phys. \textbf{89} (1983), 227--234.
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
 \bibitem{Th72} D. J. Thouless, \emph{A relation between the density of states and range of localization for one dimensional random systems}, J. Phys. C \textbf{5} (1972), 77--81.
+\bibitem{Ya15} D. R. Yafaev, \emph{Spectral and scattering theory for differential and Hankel operators}, preprint, 2015. arXiv:1511.04683.
 \end{thebibliography}
 
 \end{document}

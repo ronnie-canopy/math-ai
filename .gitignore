@@ -1,4 +1,6 @@
-# Python and linter caches
+# Python and linter caches, uv environments
+.venv/
+.venv.nosync/
 __pycache__/
 *.pyc
 .ruff_cache/

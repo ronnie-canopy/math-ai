@@ -1,0 +1,24 @@
+[project]
+name = "boussinesq-checks"
+version = "0.1.0"
+description = "Check scripts for three papers on the Boussinesq hierarchy: Burchnall-Chaundy curves, Green's functions and sigma functions, and the spectral theory of third-order operators (parts I and II)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "sympy>=1.13",
+    "mpmath>=1.3",
+    "python-flint>=0.9",  # acb_mat.theta, for the two certified checks
+    "matplotlib>=3.8",    # figures.py and the plots of a few scripts
+]
+
+[dependency-groups]
+# tools used while writing the papers: lint, reading PDFs
+dev = [
+    "ruff",
+    "pypdf",
+]
+
+[tool.uv]
+package = false

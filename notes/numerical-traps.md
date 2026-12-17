@@ -99,3 +99,7 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   bump. On iR_+ two exponents tie and each Delta m_j oscillates in |zeta|: fit many points (`check_local_bm.py`).
 - The Mac mini's shell is zsh: `set -- $a` does not split `$a` into words, so a loop over "N d" pairs started nothing
   useful (2026-12-17). Write the commands out, or use `${=a}`.
+- sympy with Q(sqrt(-3)) (2026-12-17, `checks/check_singular.py`): `resultant` is not monic in y (build F as a product
+  over the sheets); rational-function fields (`sp.field`) blow up with four exponentials and their `==` is unreliable
+  (compare `.numer.is_zero`); `simplify` at algebraic points is very slow (use the irreducible factors over the field).
+  Exact Taylor series at a generic point (exponentials replaced by independent rationals) took 7 s for everything.
