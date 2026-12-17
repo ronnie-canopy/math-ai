@@ -96,6 +96,8 @@ there is no singular continuous spectrum; for exponentially decaying coefficient
 all simple, $0$ is not one, the wave operators exist and are complete, and the trace formula, the time delay, the
 expansion of $\log D$, the spectral shift function and the count of eigenvalues of the compact case hold
 (Proposition~\ref{prop:expdecay}).
+\item How many eigenvalues (Proposition~\ref{prop:count}): for support in $[-a,a]$ their number is at most
+$2.80+14.3\,aM$, where $M$ is the constant of Theorem~I.\ref{I-thm:ac} that measures the size of the coefficients.
 \item One point (Section~\ref{sec:onepoint}): $\xi(\cdot,x_0)$ never sees the reflection about $x_0$
 (Proposition~\ref{prop:onepoint}). Up to this reflection it determines coefficients of genus one
 (Proposition~\ref{prop:genusone}) and a soliton on a constant background, for which $H$ has one explicit eigenvalue
@@ -1266,9 +1268,9 @@ $\lambda\notin Z\cup\{0\}$. The time delay follows from it as in the proof of Pr
 Theorem~I.\ref{I-thm:ac}(v) at $\lambda$ from Proposition~\ref{prop:decay}(ii) and the analyticity of $D$ near $\lambda$ from
 Proposition~\ref{prop:decay}(iv).
 
-(iii) Use the proof of Theorem~I.\ref{I-thm:boundary}: for the jets $w=(u,u',u'')^T$ and $w=DVT_Nv$ the equation becomes
+(iii) Use the proof of Theorem~I.\ref{I-thm:boundary}: for the jets $w=(u,u',u'')^T$ and $w=\Delta VT_Nv$, with $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ (written $D$ there), the equation becomes
 $v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are
-differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $DV$ itself;
+differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $\Delta V$ itself;
 so they are $O(e^{-c|x|})$ for $|\zeta|\ge1$. Shift by $\mu$ as in the proof of Theorem~I.\ref{I-thm:ac}(i), with
 $\Theta=\zeta\Omega-\mu$, $R=\Lambda_N+R_N$, $\delta=C|\zeta|^{-1}$, $\gamma=\frac{\sqrt3}4|\zeta|$ and $\rho=2\delta/\gamma$. For large
 $|\lambda|$ part (d) of the splittings by cones in that proof applies, and $\psi$, which decays at $-\infty$, satisfies
@@ -1276,7 +1278,7 @@ $|v_2|+|v_3|\le2\rho|v_1|$ on $\R$. So $v_1$ has no zeros, and the first row of 
 \[
 (\log v_1)'=\zeta+(\Lambda_N)_{11}+O\bigl(|\zeta|^{-N}e^{-c|x|}\bigr).
 \]
-As $x\to-\infty$, $e^{-\zeta x}w\to e(\zeta)=DVe_1$ and $T_N\to1$, so $e^{-\zeta x}v_1\to1$; as $x\to+\infty$,
+As $x\to-\infty$, $e^{-\zeta x}w\to e(\zeta)=\Delta Ve_1$ and $T_N\to1$, so $e^{-\zeta x}v_1\to1$; as $x\to+\infty$,
 $e^{-\zeta x}w\to D\,e(\zeta)$ by (ii), so $e^{-\zeta x}v_1\to D$. Hence $\log D=\int_\R(\Lambda_N)_{11}dx+O(|\zeta|^{-N})$, with the
 branch that tends to zero. Write $(\Lambda_N)_{11}=\sum_j\ell_j\zeta^{-j}$. It remains to see that $\int\ell_j=-A_{j+3}/j$. For
 coefficients of compact support this is the proof of Proposition~\ref{prop:scat}(v). Apply it to $q_1(x)\vartheta(x/R)$,
@@ -1391,7 +1393,7 @@ Calogero on the number of bound states; here the eigenvalues are embedded, and e
 Proved above; added on 2026-12-16. Jensen's formula and the comparison argument for the cone are standard and used
 without reference. Tested by the script \texttt{check\_eigen\_count.py} in \texttt{spectral/checks}. (A) The constants:
 the cone condition; $\max_b\operatorname{Re}((\omega^b-1)\zeta)$ on the circle sampled at $2\cdot10^5$ points equals
-$\sqrt3R-\frac32K$; a grid search over $(K,R,\rho)$ finds no smaller $c_2$ than $14.39$, so the choice is near the best for
+$\sqrt3R-\frac32K$; a coarse grid search over $(K,R,\rho)$ finds nothing better (its smallest $c_2$ is $14.39$), so the choice is near the best for
 this method. (B) The formula for $n$ against $D$ of Proposition~\ref{prop:scat} at four real $\lambda$, to $5\cdot10^{-12}$,
 and $n$ entire: Cauchy's formula on $|\zeta|=2$ reproduces $n$ at three points, one of them $0$, to $2\cdot10^{-8}$. (C)
 Four random pairs with support in $[-\frac32,\frac32]$ ($aM=1.5$, $4.3$, $6.6$, $16$) and the two pairs of

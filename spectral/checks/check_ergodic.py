@@ -32,10 +32,11 @@ BETA_C, L_C = 577 / 408, 408  # the periodic approximant on the circle
 TWO_PI = 2 * np.pi
 
 
-def make_pot(beta: float):
-    q1 = lambda x: 2 * np.cos(TWO_PI * x) + 1.5 * np.cos(TWO_PI * beta * x)
-    dq1 = lambda x: -2 * TWO_PI * np.sin(TWO_PI * x) - 1.5 * TWO_PI * beta * np.sin(TWO_PI * beta * x)
-    p = lambda x: np.sin(TWO_PI * x) + 0.7 * np.cos(TWO_PI * beta * x + 0.3)
+def make_pot(beta: float, amp: float = 1.0, shift: float = 0.0):
+    """q_1 = shift + amp (2 cos 2 pi x + 1.5 cos 2 pi beta x), p = amp (sin 2 pi x + 0.7 cos(2 pi beta x + 0.3))."""
+    q1 = lambda x: shift + amp * (2 * np.cos(TWO_PI * x) + 1.5 * np.cos(TWO_PI * beta * x))
+    dq1 = lambda x: amp * (-2 * TWO_PI * np.sin(TWO_PI * x) - 1.5 * TWO_PI * beta * np.sin(TWO_PI * beta * x))
+    p = lambda x: amp * (np.sin(TWO_PI * x) + 0.7 * np.cos(TWO_PI * beta * x + 0.3))
     return q1, dq1, p, None
 
 
@@ -149,10 +150,43 @@ def part_b(eig: np.ndarray, eig0: np.ndarray) -> None:
     assert worst < 3e-6
 
 
+def exponents(args: tuple) -> np.ndarray:
+    """Lyapunov exponents at real lam over [0, length], by QR steps of length one (lam, length, beta, amp, shift)."""
+    lam, length, beta, amp, shift = args
+    pot = make_pot(beta, amp, shift)
+    y = np.eye(3, dtype=complex)
+    acc = np.zeros(3)
+    for x0 in np.arange(0.0, length, 1.0):
+        s = solve_ivp(rhs, (x0, x0 + 1.0), y.ravel(), args=(-1j * lam, pot), rtol=1e-11, atol=1e-13, method="DOP853")
+        y, r = np.linalg.qr(s.y[:, -1].reshape(3, 3))  # rows: u, u', u''; columns: solutions
+        acc += np.log(np.abs(np.diag(r)))
+    return np.sort(acc / length)[::-1]
+
+
+def part_c() -> None:
+    print("\n== C: the Lyapunov exponents at real lam are gamma, 0, -gamma (Proposition 5.12(i))")
+    lams = np.arange(-30.0, 30.01, 5.0)
+    e1, e2 = (pmap(exponents, [(float(v), length, BETA, 1.0, 0.0) for v in lams]) for length in (1000.0, 2000.0))
+    g1, g2 = (np.max(np.abs(e[:, 1])) for e in (e1, e2))
+    sums = max(np.max(np.abs(e.sum(axis=1))) for e in (e1, e2))
+    print(f"   {lams.size} energies in [-30, 30]; gamma_1 + gamma_2 + gamma_3 = 0 to {sums:.0e} (det = 1);"
+          f" gamma_1 in [{e2[:, 0].min():.3f}, {e2[:, 0].max():.3f}]")
+    print(f"   max |gamma_2| = {g1:.1e} on [0, 1000] and {g2:.1e} on [0, 2000]: L |gamma_2| = {1000 * g1:.2f}, {2000 * g2:.2f},"
+          " that is, the middle growth stays bounded (it would be e^(gamma_2 L) otherwise)")
+    assert sums < 1e-9 and 1000 * g1 < 1 and 2000 * g2 < 1
+    print("   q_1 shifted by 12, oscillation times 0.3: the free operator with q_1 = 12 has multiplicity three on |lam| < 16")
+    lams = np.arange(-24.0, 24.01, 2.0)
+    e = pmap(exponents, [(float(v), 2000.0, BETA, 0.3, 12.0) for v in lams])
+    inner, outer = np.abs(lams) <= 14, np.abs(lams) >= 16
+    print(f"   gamma_1 on [0, 2000]: at most {e[inner, 0].max():.1e} for |lam| <= 14, at least {e[outer, 0].min():.3f} for |lam| >= 16")
+    assert e[inner, 0].max() < 2e-3 and e[outer, 0].min() > 0.03
+
+
 def main() -> None:
     part_a()
     eig, eig0 = circle_eigenvalues(n_max=3600), circle_eigenvalues(n_max=3600, free=True)
     part_b(eig, eig0)
+    part_c()
     print("\nALL PASS")
 
 

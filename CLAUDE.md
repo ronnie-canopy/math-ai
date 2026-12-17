@@ -693,6 +693,34 @@ version" at the end of the subsection on the conjectures).
     Proposition 5.10; the set of all bounded coefficients with a given `xi(., x_0)`; whether the regular divisors of Proposition 6.6 fill whole
     components of the real torus. Every "Novelty not checked" note waits for the literature (item 1).
 
+- Review of all three papers, 2026-12-16 (RD: "Review all proofs are correct. Review all language for clarity. Across all 3
+  papers. Check notation is self consistent"). Every proof was read step by step; no proof was found wrong. Not committed when
+  this note was written. Changes:
+  - Paper 1: the abstract and item 6 of the introduction no longer say "we prove a conjecture ... and show that it fails" (RD:
+    "how can we prove it and show it fails?"): Conjecture 3 of Bernatska and Skrypnyk is proved for curves with g + 1 ovals in a
+    suitable basis, reduced to zeros of sigma on a real torus in general, and false as stated (their first example, one oval).
+    In "How small eps must be": the count of ovals is g + 1 (g compact ones and the one through P_infinity), not g.
+  - Part I: Theorem 4.5(iii) and Theorem 8.2(iii) now state the estimate with explicit quantifiers (constants C_1 >= C, C_2;
+    the old "1 + O(...)" hid that the error is small only for |lambda| >= C_1 M^3), and the proof of 4.5(iii) shows that phi is
+    bounded; 4.5(vi) no longer normalizes phi(0, lambda) > 0 (phi can vanish at 0), it takes a continuous choice on each
+    interval. Proposition 5.12 had det of the matrix of B equal to -1 (it is 1, Lemma 2.2). The introduction now lists
+    Propositions 5.11, 5.12 and Theorem 8.3.
+  - Part I notation: in the ergodic subsections the spectral parameter is lambda (was z), the expectation is `\mathbb E`, the
+    density of states is nu, that of i d^3 is nu_0, the difference is nu_r (was k, k_0, nu); the matrix of B is `\mathbf B`
+    everywhere; the Oseledets planes and lines are calligraphic V, L; the trace of the monodromy matrix in Proposition 5.10 is
+    T_M; the diagonal series in Proposition 7.1 is ell(zeta), ell_k (was lambda(zeta), lambda_k).
+  - Part II: in the proof of Proposition 2.8(iii) the diagonal matrix is Delta (D is the function D(lambda) there), as in
+    Proposition 2.9; the status of 2.9 says plainly that the grid search found nothing better than 14.28 (its grid minimum is
+    14.39); the introduction now lists Proposition 2.9.
+  - Left as they are (told to RD): symbols with several local meanings. Paper 1: Omega, beta, gamma, omega, f, R, zeta, T.
+    Part I: M (constant of Theorem 4.5, monodromy matrix, polynomial M(lambda, x)), Lambda, Sigma, s, e, and Omega, omega, P in
+    the ergodic subsections (probability space) against diag(1, omega, omega^2). Part II: nu, kappa, tau, T, P, Lambda, sigma.
+    Paper 1 writes G(z, x, x'), the spectral papers G_H(x, x', lambda) (Part I says so). The proofs of Part I index the
+    components of v from 1 in Section 4 and from 0 in Section 8, and Part II follows whichever it cites. The bibliographies
+    of the spectral papers are not in alphabetical order.
+  - The remark after Theorem I.4.4 on the even tail b |lambda|^(-5/3) now says "taken on |lambda| >= 1" (the tail is not
+    integrable at 0; on |lambda| >= 1 it gives 3b - (2 pi / sqrt 3) b y^(-2/3) + O(y^-2)).
+
 ## Next steps for the second paper (list of 2026-12-15, proposed by Claude, order not fixed by RD)
 
 Notation: `q_0 = i p`, `xi_0` is the xi-function of the free operator `i d^3`, `B` is the Lagrange form of Lemma 2.2.
@@ -779,7 +807,13 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     w = E[m], Re w = growth rate, w' = -E[G] (pathwise: d_z m = -G + S' with S bounded stationary), the Thouless formula
     w = zeta_+ + int log(t - z) d(k - k_0) with nu = k - k_0 finite, mass 0, and Im w on the real axis = the relative IDS.
     A slip to avoid in the test: compare the orbit and the circle for the same frequency (577/408); sqrt 2 against 577/408 differs by 1e-5.
-    Open: Ishii-Pastur-Kotani; that the exponents are gamma, 0, -gamma (stated, not proved). Was: done for periodic coefficients
+    Then Proposition I.5.12 (`prop:ip`, new subsection after 5.11, before Section 6; no number changed; RD: "next math"): at real lambda
+    the exponents are gamma, 0, -gamma (B is preserved, so the singular values of Phi^-1 and Phi* match); a fixed lambda is a.s. not an
+    eigenvalue; where gamma > 0 at most one subexponentially bounded solution (the planes V+, V- of Oseledets are the B-complements of the
+    decaying lines; equal planes would give an eigenfunction); so a.c. multiplicity <= 1 on {gamma > 0} (Berezanskii generalized
+    eigenfunctions, cited from Simon's survey BAMS 1982 from memory). Ishii-Pastur in its Schroedinger form is false for H: at high energy
+    the a.c. spectrum has gamma > 0. Kotani's converse is open. `check_ergodic.py` part C (QR exponents: L |gamma_2| stays bounded, not
+    gamma_2 < 1e-9; with q_1 + 12 a region gamma = 0 on |lam| <= 14). New bibliography entries KS88 (Kotani-Simon, strip) and Si82, from memory. Was: done for periodic coefficients
     (Proposition 5.7). Left open then: almost periodic coefficients
     (average of `psi_-'/psi_-`), the comparison with the Lyapunov function of Badanin and Korotyaev, and the average of
     `xi`.
