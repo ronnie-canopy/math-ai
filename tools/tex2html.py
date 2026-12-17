@@ -29,13 +29,42 @@ title = re.search(r"\\title(?:\[[^\]]*\])?\{(.*)\}", pre).group(1)
 author = re.search(r"\\author\{(.*)\}", pre).group(1)
 date = re.search(r"\\date\{(.*)\}", pre).group(1)
 
+
+
+def theorem_numbers(text: str) -> dict[str, str]:
+    """Numbers of the sections and numbered results of a document, by label, as LaTeX prints them."""
+    out: dict[str, str] = {}
+    n_sec = n_thm = 0
+    pat = (r"\\section\*|\\section\{(?:[^{}]|\{[^{}]*\})*\}(?:\\label\{(?P<sl>[^}]*)\})?"
+           r"|\\begin\{(?:theorem|lemma|proposition|corollary|remark|conjecture)\}(?:\[[^\]]*\])?(?:\\label\{(?P<tl>[^}]*)\})?")
+    for mm in re.finditer(pat, re.sub(r"(?<!\\)%.*", "", text)):
+        if mm.group(0) == r"\section*":
+            continue
+        if mm.group(0).startswith(r"\section"):
+            n_sec, n_thm = n_sec + 1, 0
+            if mm.group("sl"):
+                out[mm.group("sl")] = str(n_sec)
+        else:
+            n_thm += 1
+            if mm.group("tl"):
+                out[mm.group("tl")] = f"{n_sec}.{n_thm}"
+    return out
+
+
+# Labels of another paper, from \externaldocument[prefix]{name} of the xr-hyper package (sections and results only).
+external: dict[str, str] = {}
+for prefix, other in re.findall(r"\\externaldocument\[([^\]]*)\]\{([^}]+)\}", pre):
+    other_tex = Path(os.path.dirname(os.path.abspath(sys.argv[1])), other + ".tex").read_text(encoding="utf-8")
+    other_body = other_tex.split(r"\begin{document}")[1]
+    external.update({prefix + k: v for k, v in theorem_numbers(other_body).items()})
+
 bib_keys = re.findall(r"\\bibitem\{(\w+)\}", body)
-labels = set(re.findall(r"\\label\{([^}]+)\}", body))
+labels = set(re.findall(r"\\label\{([^}]+)\}", body)) | set(external)
 for r in re.findall(r"\\(?:eq)?ref\{([^}]+)\}", body):
     assert r in labels, f"undefined ref {r}"
 cited = {k.strip() for c in re.findall(r"\\cite\{([^}]+)\}", body) for k in c.split(",")} | set(re.findall(r"\\citeopt\{[^}]*\}\{(\w+)\}", body))
 assert cited <= set(bib_keys), cited - set(bib_keys)
-print("uncited:", set(bib_keys) - cited, "| unreferenced labels:", {x for x in labels if f"ref{{{x}}}" not in body})
+print("uncited:", set(bib_keys) - cited, "| unreferenced labels:", {x for x in labels - set(external) if f"ref{{{x}}}" not in body})
 
 # protect math
 store: list[str] = []
@@ -56,7 +85,7 @@ body = re.sub(r"\$[^$]+\$", keep, body)
 # numbering
 sec = 0
 thm = 0
-refs: dict[str, str] = {}
+refs: dict[str, str] = dict(external)
 names = {"lemma": "Lemma", "theorem": "Theorem", "proposition": "Proposition", "corollary": "Corollary", "remark": "Remark"}
 
 

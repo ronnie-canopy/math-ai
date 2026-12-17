@@ -75,7 +75,8 @@ What was already known is credited in the paper's introduction ("What was known"
 | `genus3.py` | The real genus-3 example: moves three points on the curve and checks the equations. |
 | `figures.py` | Makes both figures (about a minute). |
 | `checks/` | One script per group of statements; see below. |
-| `tools/build_pdf.sh` | Build the PDFs with LaTeX (Mac): every paper by default, or the ones named. With `--no-status`, a copy of the second paper without its status notes, to send (`*_no_status.pdf`, not committed). |
+| `boussinesq_spectral_theory.tex`, `boussinesq_spectral_theory_ii.tex` | The second paper, in two parts (see "Second paper" below), with their PDFs. |
+| `tools/build_pdf.sh` | Build the PDFs with LaTeX (Mac): every paper by default, or the ones named. With `--no-status`, copies of the two parts of the second paper without their status notes, to send (`*_no_status.pdf`, not committed). |
 | `tools/build_pdf.ps1`, `tools/tex2html.py` | Build a PDF through HTML (Windows, no LaTeX). |
 | `tools/page_shots.py` | After a Windows build: pictures of the HTML page in slices, each with the number of formulas MathJax could not typeset. The way to look at the pages that changed on Windows. |
 | `tools/ps_text.py` | Text of a preprint that exists only as PostScript (used for Grébert, Guillot and Klopp, mp_arc 97-9). |
@@ -96,8 +97,8 @@ sh tools/build_pdf.sh
 
 On Windows, without LaTeX, `pwsh -NoProfile -File tools\build_pdf.ps1` makes a PDF through HTML and MathJax with
 headless Edge instead. Its converter, `tools/tex2html.py`, lists uncited references and any LaTeX command it did not
-understand. Both lists should be empty. For the second paper add its name:
-`pwsh -NoProfile -File tools\build_pdf.ps1 boussinesq_spectral_theory`.
+understand. Both lists should be empty. For the second paper add the name of a part:
+`pwsh -NoProfile -File tools\build_pdf.ps1 boussinesq_spectral_theory` (or `boussinesq_spectral_theory_ii`).
 
 To look at the result on Windows, photograph the HTML page in slices of 1250 pixels:
 `C:\venvs\BaseVenv\Scripts\python.exe tools\page_shots.py boussinesq_spectral_theory 4 6` writes
@@ -146,10 +147,49 @@ Not tested numerically:
   from their printed periods.
 - The full list of open points is in `CLAUDE.md`.
 
-## Second paper (draft): spectral theory of H = i L_3
+## Second paper (draft): spectral theory of H = i L_3, in two parts
 
-`boussinesq_spectral_theory.tex` (built with the first paper by `sh tools/build_pdf.sh`, or alone with `sh tools/build_pdf.sh boussinesq_spectral_theory`). Checks in
-`spectral/checks/`; run them from inside that folder, because they import each other:
+On 2026-12-16 the second paper (80 pages) was split into two parts, at RD's request after a review of its
+structure:
+
+- Part I, `boussinesq_spectral_theory.tex`: the xi-function and trace formulas. Sections 1 to 4 as before; Section 5
+  "Finite-gap and periodic coefficients"; Section 6 "Theorems of Borg type"; Section 7 the non-self-adjoint case;
+  Section 8 operators of any odd order.
+- Part II, `boussinesq_spectral_theory_ii.tex`: compact support, embedded eigenvalues, and the xi-function at one
+  point. Section 2 coefficients of compact support; Section 3 what xi at one point determines; Section 4 double
+  commutation and solitons.
+
+Each part refers to the other as "Theorem I.4.5" or "Proposition II.3.3", through `\externaldocument` of the
+`xr-hyper` package, so the numbers stay correct when either part changes. `sh tools/build_pdf.sh` compiles each part
+once more first so that both `.aux` files exist; `tools/tex2html.py` numbers the other part itself.
+
+**Renumbering.** The notes below, the older notes in `CLAUDE.md` and the docstrings of the scripts use the numbers
+of the single paper. Sections 1 to 4, 7 and 8 and Propositions 5.1 to 5.7 and 6.1 to 6.3 keep their numbers in
+Part I. The others:
+
+| Old | New | Label |
+|---|---|---|
+| Proposition 5.8 | Proposition II.2.1 | `prop:scat` |
+| Proposition 5.9 | Proposition I.5.8 | `prop:sheets` |
+| Proposition 5.10 | Proposition I.5.9 | `prop:persheets` |
+| Proposition 5.11 | Proposition I.5.10 | `prop:perres` |
+| Proposition 5.12 | Proposition II.2.2 | `prop:cs` |
+| Proposition 5.13 | Proposition II.2.3 | `prop:embedded` |
+| Theorem 5.14 | Theorem II.2.4 | `thm:control` |
+| Proposition 5.15 | Proposition II.2.5 | `prop:onto` |
+| Theorem 5.16 | Theorem II.2.6 | `thm:exact` |
+| Proposition 6.4 | Proposition II.3.1 | `prop:onepoint` |
+| Proposition 6.5 | Proposition II.3.2 | `prop:genusone` |
+| Proposition 6.6 | Proposition II.3.3 | `prop:divisor` |
+| Proposition 6.7 | Proposition II.3.4 | `prop:soliton` |
+| Theorem 6.8 | Theorem II.4.1 | `thm:transform` |
+| Proposition 6.9 | Proposition II.4.2 | `prop:insert` |
+| Proposition 6.10 | Proposition II.4.3 | `prop:nsolitons` |
+| Theorem 6.11 | Theorem II.4.4 | `thm:background` |
+
+Both parts build with `sh tools/build_pdf.sh` (or `sh tools/build_pdf.sh boussinesq_spectral_theory
+boussinesq_spectral_theory_ii`). The checks for both parts are in `spectral/checks/`; run them from inside that folder,
+because they import each other:
 
 | Script | What it tests | How |
 |---|---|---|

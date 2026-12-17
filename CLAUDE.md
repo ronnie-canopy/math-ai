@@ -65,7 +65,8 @@ State of knowledge on 2026-12-15, after reading the papers listed below. The sea
 - A proof, with convergence, of the expansion that Karl Unterkofler conjectured in his 1999 Habilitationsschrift
   (Conjecture 5.6 there), for the actual Green's function (Theorems 6.1 to 6.3).
 - The scalar nonlinear system for the pair `(f, h)` (Theorem 5.1).
-- Real bounded solutions from real curves with `g + 1` ovals; the answers to Conjectures 2 and 3 of Bernatska and
+- Real bounded solutions from real curves with `g + 1` ovals (in substance the Boussinesq case of the KP2 theorem of
+  Dubrovin and Natanzon, which the draft credits; read on 2026-12-16; what is new is the explicit curves and the rest); the answers to Conjectures 2 and 3 of Bernatska and
   Skrypnyk (arXiv:2507.19179); the counterexample to their Conjecture 3 on their own first example, in their
   homology basis (Section 10), now certified in ball arithmetic. Zixuan He (Zenodo, 8 December 2026,
   doi:10.5281/zenodo.24962521) independently disproved Conjecture 3 on a different curve (w^3 - 3w = (z^2 - A)^2,
@@ -96,7 +97,8 @@ Bernatska and Skrypnyk was published in J. Math. Phys. 67 (2026), 053502, under 
 Lotfi Hermi) and compared with arXiv v2 (the latest arXiv version): the journal has four conjectures. arXiv Conjecture
 3 (bounded solution at `u[K]`) is journal Conjecture 4, stronger (no singular points on `u[K] + R^g` or `u[K] + iR^g`),
 so the counterexample refutes it too; journal Conjecture 3 is new (counts real subspaces from half-periods not
-congruent to 0; not examined); journal Conjecture 2 drops "have poles" (moved into Conjecture 1). The first example and
+congruent to 0; since 2026-12-16 the draft shows, with Theorem 10.3(i), that its first count is equivalent to `|I| = r - 1`,
+r the number of ovals; whether their periods satisfy this, and the second count, were not examined); journal Conjecture 2 drops "have poles" (moved into Conjecture 1). The first example and
 all 101 decimals printed in v2 are unchanged. The draft keeps the arXiv numbering and says so (paragraph "The journal
 version" at the end of the subsection on the conjectures).
 
@@ -143,7 +145,8 @@ version" at the end of the subsection on the conjectures).
   Gesztesy-Holden 1994 and the book, Gesztesy-Holden-Simon-Zhao and Grebert-Guillot-Klopp in this file. The MathSciNet
   file holds full records for only 20 of the 69 citing papers (the most recent, 2014-2026); none is about third-order or
   odd-order operators. Still to obtain: the other 49 records (a second page of the MathSciNet list); Behncke and Hinton
-  (Proc. London Math. Soc. 2008); Dubrovin and Natanzon (for Proposition 6.6 of paper 2); Deift, Tomei and Trubowitz
+  (Proc. London Math. Soc. 2008); Dubrovin, "Theta functions and non-linear equations" (Russian Math. Surveys 36,
+  1981: sufficiency in the theorem of Dubrovin and Natanzon); Cherednik (Funct. Anal. Appl. 12, 1978); Deift, Tomei and Trubowitz
   (Comm. Pure Appl. Math. 35, 1982), and Beals, Deift and Tomei (the inverse scattering book for third-order operators,
   cited by Grebert-Guillot-Klopp as [BDT]); Simon, "Trace Ideals" (theorem numbers); Gesztesy-Holden-Simon-Zhao itself;
   Birnir (1986-87); Johnson and Moser (1982); Gesztesy and Teschl's double commutation paper is already read.
@@ -184,6 +187,23 @@ version" at the end of the subsection on the conjectures).
 - The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.
 
 ## Second paper: spectral theory of H = i L_3 (`boussinesq_spectral_theory.tex`, checks in `spectral/checks/`)
+
+- **Split on 2026-12-16** (RD: "perform all your suggestions", after a review of the structure) into Part I
+  (`boussinesq_spectral_theory.tex`, 42 pages: Sections 1-4, 5 finite-gap and periodic, 6 Borg, 7 non-self-adjoint,
+  8 odd order) and Part II (`boussinesq_spectral_theory_ii.tex`, 41 pages: 2 compact support, 3 one point, 4 double
+  commutation and solitons). Cross references are `Theorem~I.\ref{I-thm:ac}` and `II.\ref{II-...}` through `xr-hyper`;
+  the build compiles each part twice. **All the notes below use the numbers of the single paper**; the table "Renumbering"
+  in README.md maps them (for example old Proposition 6.6 is Proposition II.3.3, old 5.9 is I.5.8).
+- Dubrovin and Natanzon (Math. USSR-Izv. 32, 1989; Izv. 52, 1988) was read in full on 2026-12-16 (PDF from RD, in
+  `literature/DubrovinNatanzon1988.pdf`). For KP1 (Lax operator self-adjoint after `x -> ix`: the setting of `H`) they
+  show: the curve is of dividing type, `D + sigma D` is the zero divisor of a differential with a double pole at
+  `P_inf`, positive on the real ovals oriented as the boundary of one half (Section 3, by averaging `psi psi^+ dlam`
+  over a period, which gives `dp`), and the smooth real solutions are exactly one component of the real part of the
+  Jacobian (by Fay). Sufficiency is Dubrovin 1981 (not read); necessity needs an extra assumption, which holds for
+  periodic coefficients. So Proposition II.3.3 (old 6.6) (i)-(iii) are known in substance, and its open question
+  (whole components) is answered by them. Part II now says this, after the remark that follows the proof. For KP2 (real `x`, `y`, `t`;
+  the setting of paper 1, Section 10): g + 1 ovals and a phase purely imaginary in the oval basis; paper 1 already
+  credited this (from memory), and the citations there are now precise.
 
 - Started 2026-12-15. The first trace formula (Theorem 4.1 until the third session, now Theorem 4.4) and
   Proposition 5.1 (genus one) are tested; see README.
