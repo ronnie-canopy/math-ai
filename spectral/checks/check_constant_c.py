@@ -8,6 +8,13 @@ for no zeros), with delta = ||R_1|| <= (|lam|^(-4/3) + |lam|^(-2/3))^(1/2) and g
     Floquet multiplier of modulus one, B(phi, phi) < 0 for its Floquet solution, and at |lam| = 23.3 the bounded solution
     has no zeros (its minimum modulus over a period, relative to the maximum).
  D. The lower bound: q_1 = 1, p = 1 (M = 1) has three multipliers of modulus one just above lam = -(1 + 2/(3 sqrt3)).
+ E. A better lower bound for the theorem as stated (the rate mu in (i)): for q_1 = 1, p = -1 (M = 1) the solutions are
+    e^{ikx} with k^3 - k + 1 = lam. For lam > 1 + 2/(3 sqrt3) there is one real root r and the pair -r/2 +- i eta,
+    eta = sqrt(3 r^2 - 4)/2, and (i) needs eta >= mu = (sqrt3/4) lam^(1/3). Equality: lam = r^3 - r + 1 with
+        (r^3 - r + 1)^2 = (64/27)(3 r^2 - 4)^3,   r > 2/sqrt3,
+    so lam_* = 1.949863318...; (i) fails for 0.615 < lam < lam_* (three real roots below 1.385, eta < mu above), checked
+    also by Floquet multipliers at lam_* -+ 0.01. Over constant (q_1, p) with M <= 1 (a 41 x 41 grid, both signs of lam)
+    no larger lam fails: the corner is the worst constant case. Periodic coefficients: search_constant_c.py.
 """
 
 import numpy as np
@@ -112,11 +119,41 @@ def part_d() -> None:
     print("   so no constant below 1 + 2/(3 sqrt3) = 1.3849 works.  PASS")
 
 
+def part_e() -> None:
+    r = sp.Symbol("r", positive=True)
+    poly = sp.Poly(27 * (r**3 - r + 1) ** 2 - 64 * (3 * r**2 - 4) ** 3, r)
+    roots = [x for x in poly.nroots(n=30) if x.is_real and x > 2 / sp.sqrt(3)]
+    assert len(roots) == 1
+    lam_star = roots[0] ** 3 - roots[0] + 1
+    eta = sp.sqrt(3 * roots[0] ** 2 - 4) / 2
+    assert abs(eta - sp.sqrt(3) / 4 * lam_star ** sp.Rational(1, 3)) < 1e-25
+    print(f"E. q_1 = 1, p = -1: (i) fails up to lam_* = {sp.N(lam_star, 15)} (r = {sp.N(roots[0], 12)})")
+    assert abs(float(lam_star) - 1.949863318) < 1e-9
+    q1, dq1, p = (lambda x: 1.0 + 0 * x), (lambda x: 0 * x), (lambda x: -1.0 + 0 * x)
+    for lam, fails in ((float(lam_star) - 0.01, True), (float(lam_star) + 0.01, False)):
+        _, _, mods = floquet_on_circle(lam, q1, dq1, p, 2 * np.pi)
+        rate = np.log(mods.max()) / (2 * np.pi)
+        assert (rate < np.sqrt(3) / 4 * lam ** (1 / 3)) == fails, (lam, rate)
+    worst = 0.0
+    for c in np.linspace(-1, 1, 41):
+        for pp in np.linspace(-1, 1, 41):
+            for lam in np.linspace(1.2, 2.2, 101):
+                for sign in (1, -1):
+                    kr = np.roots([1, 0, -c, -pp - sign * lam])
+                    et = np.max(np.abs(kr.imag))
+                    if et < np.sqrt(3) / 4 * lam ** (1 / 3):
+                        worst = max(worst, lam)
+    print(f"   largest failing |lam| over constant (q_1, p) with M <= 1, grid step 0.01: {worst:.2f}")
+    assert worst <= float(lam_star) + 1e-12
+    print("   so no constant below 1.9498 works for the theorem as stated.  PASS")
+
+
 def main() -> None:
     part_a()
     part_b()
     part_c()
     part_d()
+    part_e()
     print("ALL PASS")
 
 

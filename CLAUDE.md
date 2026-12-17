@@ -129,7 +129,8 @@ Read README.md first. It says what each file is and how to run things.
   energy for compact support); isospectral sets for periodic coefficients (Theorem II.4.1 shows they are larger than for
   Schroedinger). The local Borg-Marchenko theorem is Theorem I.6.4 (2026-12-17); open there: rays other than iR_+, and
   whether one of m_1, m_2 suffices.
-- Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.385 and 4.45);
+- Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
+  nothing larger);
   Kotani's converse for `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   whether the regular divisors of Proposition II.3.3 fill whole components; zeros of the entire function of Proposition I.5.9;
   even order; trace formulas tested for odd order `n >= 7`; a discrete analogue (item 18 of the old list in

@@ -928,3 +928,16 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
 - Literature: Gesztesy-Simon, CMP 211 (2000), read (Theorems 1.1, 2.3, Remark 2.8). Not read: Simon's Annals paper,
   Bennewitz (CMP 218, 2001), Yurko on higher-order inverse problems. Novelty not checked.
 - Open: (iii) along another ray; whether one of m_1, m_2 suffices.
+
+## 2026-12-17: offloaded items (RD: "yes" to the m-curves for m = 17, 19, 20 and the constant C of Theorem I.4.5)
+
+- Paper 1, Proposition 10.2: `check_m_curves.py 17`, `19`, `20` on the Mac mini certify g + 1 ovals exactly (eps = 1e-10,
+  1e-12, 1e-14; 90 s, 212 s, 454 s; eps_0 = 2.6e20, 3.4e25, 6.2e26). Added to the paragraph after the proof (with m = 13, 14,
+  16 of 2026-12-15) and to the README. Trap: a watcher waiting for "real" fired on "real negative roots" (numerical-traps).
+- Part I, Theorem 4.5, best constant: (i) asks for the rate mu = (sqrt3/4)|lam|^(1/3), and constant coefficients q_1 = 1,
+  p = -1 (M = 1) break it up to lam_* = 1.94986 (real root r of (r^3 - r + 1)^2 = (64/27)(3r^2 - 4)^3, lam_* = r^3 - r + 1).
+  So the best constant for the theorem as stated is in [1.9498, 4.45] (was [1.385, 4.45]; 1.385 remains the bound for the
+  multiplicity). `check_constant_c.py` part E. Periodic coefficients: `search_constant_c.py` (new; |lam|/M^3 is dilation
+  invariant, so period 2 pi and no constraint), differential evolution over trigonometric polynomials of degree K = 1, 2, 3
+  on the mini (4, 11, 20 min) found nothing above lam_*, and 400 random perturbations of the corner all lower it (about
+  linearly). Conjecture, not proved: lam_* is the best constant for (i). The upper bound 4.45 was not improved.

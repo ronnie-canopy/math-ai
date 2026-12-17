@@ -823,7 +823,16 @@ come as close as we like to $-\bigl(1+\frac2{3\sqrt3}\bigr)M^3$. Hence
 \[
 C\ge1+\frac2{3\sqrt3}=1.3849\ldots
 \]
-for every constant with which the theorem holds. So the best constant lies in $[1.385,4.45]$.
+for every constant with which the theorem holds. The rate $\mu$ in (i) gives more. For $q_1=1$ and $p=-1$ ($M=1$) and
+$\lambda>1+\frac2{3\sqrt3}$ the solutions are $e^{ikx}$ with $k^3-k+1=\lambda$: one real root $r$ and the pair
+$-\frac r2\pm i\eta$, $\eta=\frac12(3r^2-4)^{1/2}$. Part (i) needs a solution that decays at $-\infty$ at the rate $\mu$,
+that is $\eta\ge\frac{\sqrt3}4\lambda^{1/3}$, and this fails up to the value $\lambda_*=r^3-r+1$ at which
+$(r^3-r+1)^2=\frac{64}{27}(3r^2-4)^3$, $r>2/\sqrt3$. So
+\[
+C\ge\lambda_*=1.9498\ldots
+\]
+for the theorem as stated, and the best constant lies in $[1.9498,4.45]$; for the multiplicity alone the bound is
+$1.385$. Among constant coefficients with $M\le1$ the pair $(1,-1)$, and $(1,1)$ for $\lambda<0$, is the worst case.
 
 \begin{status}
 Theorem~\ref{thm:ac} is proved above; it was added on 2026-12-15. Tested by the script \texttt{check\_center.py} in
@@ -844,7 +853,14 @@ with $k=|\lambda|^{1/3}$, as (iii) predicts. The explicit constant (added on 202
 of the roughness theorem gives $C=4.45$ and $23.3$ for the absence of zeros; the script \texttt{check\_constant\_c.py}
 computes the two roots, checks that $\|R_1\|$ is the length of one row, and tests the conclusions of (i) to (iii) at
 $|\lambda|=4.45M^3$ and $23.3M^3$ for periodic coefficients with $M=1$. The best constant is between
-$1+\frac2{3\sqrt3}$ and $4.45$. Not tested: coefficients that are neither periodic nor of compact support.
+$\lambda_*=1.9498$ and $4.45$ (lower bound added on 2026-12-17: part E of the same script computes $\lambda_*$ from
+the polynomial, confirms the failure of (i) at $\lambda_*\mp0.01$ by Floquet multipliers, and finds no larger
+failure on a grid of constant coefficients with $M\le1$). Since $|\lambda|/M^3$ is invariant under dilations, a
+search over periodic coefficients needs no constraint: \texttt{search\_constant\_c.py} maximizes the largest $|\lambda|/M^3$
+at which (i) fails (Floquet multipliers) over trigonometric polynomials of degree $K\le3$ by differential evolution, and
+found nothing above $\lambda_*$ for $K=1,2,3$; and every one of $400$ random periodic perturbations of the corner lowers
+the value, about linearly in the size of the perturbation. This suggests that $\lambda_*$ is the best constant for (i);
+we have no proof. The upper bound $4.45$ was not improved. Not tested: coefficients that are neither periodic nor of compact support.
 
 Literature. Gr\'ebert, Guillot and Klopp \cite{GGK} were read as the preprint mp\_arc 97-9; the published version
 was not read. For operators $D^n+p_{n-2}D^{n-2}+\dots+p_0$ of odd order $n$, $D=-i\,d/dt$, with quasi-periodic

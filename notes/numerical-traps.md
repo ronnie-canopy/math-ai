@@ -84,3 +84,12 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   or fix them and solve for the rest (`checks/search_s_star_zero.py`).
 - Rounding the coefficients of a nodal curve destroys most of its double points; only those whose equations are satisfied
   by the rounded coefficients survive (for example a point with z = 0). Certify the rounded curve, not the nodal one.
+- A watcher that waits for `/usr/bin/time`'s "real" in a log fires at once if the script itself prints the word ("real
+  negative roots" in `check_m_curves.py`). Wait for the script's own last line ("All curves certified") or for "Traceback".
+
+## Exponentially small differences (2026-12-17)
+
+- Differences of Weyl functions of size e^{-r a}: integrate psi ^ psi~ by its own equation (for 3 x 3 trace-free A,
+  c = u x v satisfies c' = -A^T c), never subtract two m-functions. A very smooth perturbation (C^3 bump) makes the true
+  difference at the edge of agreement of size r^{-5}, which at |zeta| = 70 is the noise level of the ODE solver: use a C^1
+  bump. On iR_+ two exponents tie and each Delta m_j oscillates in |zeta|: fit many points (`check_local_bm.py`).
