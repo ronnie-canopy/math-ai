@@ -903,3 +903,6 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
 - The random searches for 9 solitary double points (m = 11) reached at most 5 (20000 samples here, 36 min) and 4 (30000 on
   the mini): the wrong method; recorded in case someone tries it again.
 - Novelty not checked: the literature on real trigonal curves (Orevkov; Degtyarev, Itenberg and Zvonilov) was not read.
+- Later the same day: `check_patchwork.py --exact 2 t` on the Mac mini certified 6 compact ovals, nonsingular, for n = 2 at
+  t = 1/8, 1/12, 1/20 (6, 10 and 17 minutes). Added to the remark after Proposition 10.7, the docstring and the README.
+  The free search for n = 3 (`n3free.txt`, superseded by patchworking) also finished; not used.

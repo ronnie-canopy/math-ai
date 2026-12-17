@@ -13,7 +13,9 @@ A. (exact, every n <= N) The lower hull of the lifted points (h(C) chosen with h
    By Viro's Theorems 1.7.A and 1.3.C each such vertex gives a compact oval of b_t for small t.
 B. (exact) For n = 1 the polynomial b_t, normalized (y^3 coefficient 1, y^2 term removed by y -> y - c(z)/3, z -> -z if
    needed so that T has positive leading coefficient), is nonsingular with 3 finite ovals for t = 1/8, 1/10, 1/20; and the
-   normalization keeps deg S <= 2n. Larger n: python check_patchwork.py --exact n t (n = 2 needs small t; slow).
+   normalization keeps deg S <= 2n. Larger n: python check_patchwork.py --exact n t. For n = 2 this
+   gave 6 finite ovals, nonsingular, at t = 1/8, 1/12, 1/20 (Mac mini, 2026-12-17: 6, 10 and 17 minutes); t = 1/5 gave 4
+   and t = 1/2, 1/3 gave 2 with an earlier lift, so t must be small.
 Run from inside checks/.
 """
 
