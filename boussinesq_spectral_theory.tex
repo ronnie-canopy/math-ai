@@ -2284,8 +2284,10 @@ and $N_+(\lambda)$, and the right one minus the left one is $-ie_n$.
 \end{proof}
 
 \begin{theorem}\label{thm:odd}
-There is a constant $C$, depending only on $n$, such that the following holds for every real $\lambda$ with
-$|\lambda|\ge CM^n$. Let $\mu=\frac12\sin\frac\pi n\,|\lambda|^{1/n}$.
+Let $C_n=T_n^{n/2}$, where $T_n$ is the positive root of
+$\sum_{m=1}^{n-1}T^{-m}=\frac14\sin^2\frac\pi n\,T$; so $C_3=4.4440\ldots$, $C_5=30.659\ldots$, $C_7=307.12\ldots$, and
+$T_n=2n/\pi+O(1)$ as $n\to\infty$. The following holds for every real $\lambda$ with $|\lambda|\ge C_nM^n$. Let
+$\mu=\frac12\sin\frac\pi n\,|\lambda|^{1/n}$.
 \begin{enumerate}
 \item[(i)] The space of solutions of $Hu=\lambda u$ is $K^u\oplus K^c\oplus K^{ss}$, of dimensions $k$, $1$, $k$: on
 $K^u$, $e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ is bounded on $[0,\infty)$; on $K^c$,
@@ -2293,7 +2295,9 @@ $e^{-\mu|x|}w_u$ is bounded on $\R$.
 \item[(ii)] $B$ vanishes on $K^u\times K^u$, on $K^{ss}\times K^{ss}$ and on $K^c\times(K^u\oplus K^{ss})$, it pairs
 $K^u$ with $K^{ss}$ nondegenerately, and for $\varphi\ne0$ in $K^c$ the sign of $B(\varphi,\varphi)$ is $(-1)^k$.
 \item[(iii)] If $|B(\varphi,\varphi)|=1$, then $|\varphi(x)|^2=\frac1n|\lambda|^{-(n-1)/n}\bigl(1+O(M^2|\lambda|^{-2/n})\bigr)$
-uniformly in $x$.
+uniformly in $x$, with a constant that depends only on $n$. If $|\lambda|\ge Z_nM^n$, where $Z_n$ is defined as $C_n$
+with $\sin\frac\pi n$ replaced by $\sin\frac\pi n\cdot\rho_0/(1+\rho_0^2)$, $\rho_0=1/(1+2\sqrt k)$, then $\varphi$ has no zeros;
+$Z_3=23.29\ldots$, $Z_5=790.1\ldots$, $Z_7=50869\ldots$.
 \item[(iv)] As $\lambda'\to\lambda$ with $\operatorname{Im}\lambda'>0$, $N_-(\lambda')$ tends to $K^u\oplus K^c$ if $k$ is
 even and to $K^u$ if $k$ is odd, and $N_+(\lambda')$ to the other summands. The Green's function $G_H(x,x',\cdot)$
 extends continuously to $\lambda$, and
@@ -2301,14 +2305,14 @@ extends continuously to $\lambda$, and
 \frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)
 =\frac{\varphi(x)\overline{\varphi(x')}}{2\pi\,|B(\varphi,\varphi)|} .
 \]
-\item[(v)] On $\{|\lambda|>CM^n\}$ the spectrum of $H$ is purely absolutely continuous and of multiplicity one, with
+\item[(v)] On $\{|\lambda|>C_nM^n\}$ the spectrum of $H$ is purely absolutely continuous and of multiplicity one, with
 the eigenfunction expansion of Theorem~\ref{thm:ac}(vi), $|B(\varphi,\varphi)|=1$ in place of $B(\varphi,\varphi)=-1$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
 \emph{Scaling.} With $\tilde h_j(x)=s^{n-j}h_j(sx)$ and $\tilde u(x)=u(sx)$, $\tilde H\tilde u=s^n(Hu)(s\,\cdot)$, $\tilde
-M=sM$, and $B$ is multiplied by $s^{n-1}$. So we may take $M\le1$ and $|\lambda|\ge C$.
+M=sM$, and $B$ is multiplied by $s^{n-1}$. So we may take $M\le1$ and $|\lambda|\ge C_n$; then $\|h_j\|_\infty\le1$ for all $j$.
 
 \emph{(i).} Let $\zeta$ be an $n$-th root of $z=-i\lambda$, $\omega=e^{2\pi i/n}$, $\Omega=\operatorname{diag}(\omega^b)$,
 $D=\operatorname{diag}(\zeta^b)$ and $V=(\omega^{ab})$, $0\le a,b\le n-1$. For $w_u=DVv$ the equation becomes
@@ -2316,8 +2320,11 @@ $v'=(\zeta\Omega+R_1)v$, where $R_1=V^{-1}D^{-1}AD\,V$ and $A$ carries the terms
 are $O(|\zeta|^{j-(n-1)})=O(|\zeta|^{-1})$. Since $z$ is purely imaginary and $n$ is odd, exactly one root
 $\zeta\omega^b$ is purely imaginary; the others are its rotations by the angles $\frac{2\pi j}n$, $1\le j\le n-1$, with
 the real parts $\pm|\zeta|\sin\frac{2\pi j}n$, and $|\sin\frac{2\pi j}n|\ge\sin\frac\pi n$. So $k$ of them have real
-part at least $\sin\frac\pi n|\zeta|=2\mu$ and $k$ at most $-2\mu$. From here the proof of Theorem~\ref{thm:ac}(i)
-applies word for word, with two shifted exponential dichotomies.
+part at least $\sin\frac\pi n|\zeta|=2\mu$ and $k$ at most $-2\mu$. Since $V/\sqrt n$ is unitary, $\|R_1\|$ is the length of
+the last row of $D^{-1}AD$, which is $\bigl(\sum_{j\le n-2}|h_j|^2|\zeta|^{-2(n-1-j)}\bigr)^{1/2}\le\bigl(\sum_{m=1}^{n-1}T^{-m}\bigr)^{1/2}=:\delta$
+with $T=|\lambda|^{2/n}$. After the shift by $\mu$ or by $-\mu$ the real parts are at least $\gamma=\mu$ or at most $-\gamma$, and
+$\delta<\gamma$ is the inequality that defines $C_n$. From here the proof of Theorem~\ref{thm:ac}(i) by cones applies word
+for word, with the two shifts.
 
 \emph{(ii).} The vanishing follows from the rates, as in Theorem~\ref{thm:ac}(ii), since $\mathbf B$ is bounded. In
 a basis of $K^u$, $\varphi$, a basis of $K^{ss}$ the matrix of $B$ is
@@ -2327,7 +2334,13 @@ $K^u\oplus K^{ss}$ the signature is $(k,k)$. So $b>0$ if $p_+=k+1$, and $b<0$ if
 \emph{(iii).} As in Theorem~\ref{thm:ac}(iii), $w_\varphi=c(x)\,DV(e_c+O(\zeta^{-2}))$, where $\zeta\omega^c=i\kappa$
 with real $\kappa$, $|\kappa|=|\lambda|^{1/n}$, and $DVe_c=(1,i\kappa,\dots,(i\kappa)^{n-1})$. Then
 $B_0(\varphi,\varphi)=|c|^2\sum_{m=0}^{n-1}(-1)^m(i\kappa)^{n-1-m}(-i\kappa)^m=|c|^2n(-1)^k\kappa^{n-1}$, and the error
-terms and $\mathbf E$ change this by the factor $1+O(\kappa^{-2})$.
+terms and $\mathbf E$ change this by the factor $1+O(\kappa^{-2})$. For the zeros: with $\rho=2\delta/\gamma$, part (d) of the
+splittings by cones gives $|v_+|\le\rho(|v_c|+|v_{ss}|)$ from the first shift and $|v_{ss}|\le\rho(|v_+|+|v_c|)$ from the second,
+where $v_+$ and $v_{ss}$ are the groups of $k$ components with positive and negative real parts; so
+$|v_+|+|v_{ss}|\le\frac{2\rho}{1-\rho}|v_c|$. The first row of $DV$ is $(1,\dots,1)$, so
+$|\varphi|\ge|v_c|-\sqrt k(|v_+|+|v_{ss}|)>0$ if $\rho(1+2\sqrt k)<1$; by (d) $\rho=\rho_0$ is allowed if
+$\delta<\gamma\rho_0/(1+\rho_0^2)$, which is the inequality that defines $Z_n$. For $n=3$ these are the constants of
+Theorem~\ref{thm:ac}.
 
 \emph{(iv).} As $\lambda$ moves into the upper half plane, $\arg z$ moves away from $\mp\frac\pi2$ and all roots
 turn by the same small angle. The purely imaginary root lies at the angle $-\frac\pi2$ (for $\lambda>0$) or
@@ -2335,8 +2348,8 @@ $\frac\pi2$ (for $\lambda<0$) exactly when $n\equiv1\pmod4$, that is, $k$ even, 
 plane; for $k$ odd it moves into the left half plane. So for $\lambda'$ in a closed half disc around $\lambda$ the
 roots split into $p_+$ with real part at least $0$ and $p_-$ with real part at most $-2\mu$ ($k$ even), or $p_+$
 with real part at least $2\mu$ and $p_-$ with real part at most $0$ ($k$ odd). The shift by $-\mu$, respectively
-$+\mu$, gives an exponential dichotomy that is continuous in $\lambda'$, by the argument in the proof of
-Theorem~\ref{thm:boundary}. For $\operatorname{Im}\lambda'>0$ its unstable space contains $N_-(\lambda')$ and has the
+$+\mu$, gives a splitting that is continuous in $\lambda'$, by part (c) of the splittings by cones in the proof of
+Theorem~\ref{thm:ac}, since $\delta<\gamma$ persists near $\lambda$. For $\operatorname{Im}\lambda'>0$ its unstable space contains $N_-(\lambda')$ and has the
 same dimension $p_+$, so it equals $N_-(\lambda')$; likewise for the stable space and $N_+(\lambda')$. At
 $\lambda'=\lambda$ these spaces are the sums named in (iv). So $P(x',\cdot)$ extends continuously, and by
 Lemma~\ref{lem:odd}(iv) so does $G_H$. For the formula, let $U$ and $S$ be the limits of $N_-$ and $N_+$, and let $u$
@@ -2391,7 +2404,12 @@ $5\cdot10^{-13}$ of its largest entry. At $\lambda=\pm3\cdot10^4,\dots,\pm3\cdot
 $(>1,>1,>1,1,<1,<1,<1)$, the entries of the matrix of $B$ that should vanish do, to $6\cdot10^{-12}$,
 $B(\varphi,\varphi)<0$, and $7|\lambda|^{6/7}|\varphi|^2-1$ decreases from $-0.04$ to $-0.003$; (iv) holds to
 $4\cdot10^{-8}$; and on a circle of 200 periods (1527 exponentials) the eigenfunction expansion holds to
-$1.4\cdot10^{-8}$ for Gaussian windows at $\pm2\cdot10^6$. Not tested: coefficients that are not periodic,
+$1.4\cdot10^{-8}$ for Gaussian windows at $\pm2\cdot10^6$. The constants $C_n$ and $Z_n$ (added later on 2026-12-16): the
+script \texttt{check\_constant\_cn.py} certifies the roots for $n=3,\dots,11$ in ball arithmetic (for $n=3$ they are the
+constants of Theorem~\ref{thm:ac}), checks the norm of $R_1$, and for periodic operators of order $5$ and $7$ (with
+$M=2.06$ and $3.03$, computed on a grid) finds at $\lambda=\pm C_nM^n$ the multipliers $(>1,\dots,1,\dots,<1)$ and the sign
+$(-1)^k$ of $B(\varphi,\varphi)$, and at $\pm Z_nM^n$ a bounded solution with $\min|\varphi|/\max|\varphi|>0.99$. The constants are
+not optimal; no lower bound was computed for $n\ge5$. Not tested: coefficients that are not periodic,
 and $n\ge9$. Literature: Gr\'ebert, Guillot and Klopp \cite{GGK} prove the same conclusion for quasi-periodic
 coefficients with Diophantine frequencies, for every odd $n$; Behncke and Hinton \cite{BH} treat decaying coefficients (abstract only; see the status note
 after Theorem~\ref{thm:ac}). Novelty not checked.

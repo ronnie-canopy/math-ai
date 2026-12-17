@@ -553,9 +553,15 @@ $\chi(x)=\overline{\psi(-x)}$, and $B(\psi,\chi)$ at $x=0$, with $B(\psi,\psi)=0
 w=\operatorname{Im}\frac{\psi_{xx}(0)}{\psi(0)} ;
 \]
 so, where $\psi(0)\ne0$, $D=0$ if and only if $r=0$ and $w=0$: two real conditions on $\lambda$ and the coefficients. In a family of even
-coefficients with one real parameter, eigenvalues are then to be expected at isolated values of the parameter, and
-the script finds one (see the note below). We have no proof that this example has an eigenvalue; the evidence is
-numerical. Other coefficients of compact support with an eigenvalue, at any prescribed real energy other than zero, are
+coefficients with one real parameter, eigenvalues are then to be expected at isolated values of the parameter. For
+$a=\frac32$, $q_1=s\,\beta(x/a)$ and $p=2\beta(x/a)$, with $\beta(t)=\exp\bigl(1-\frac1{1-t^2}\bigr)$ for $|t|<1$ and $0$
+otherwise, a computation in ball arithmetic proves that there is exactly one pair $(\lambda,s)$ with $r=w=0$ in the box
+\[
+|\lambda+19.5957892927443|\le10^{-12},\qquad|s-36.0844744517989|\le10^{-12},
+\]
+and $\psi(0)\ne0$ there; so for this $s$ the number $\lambda$ is an eigenvalue of $H$. For $p=0$ the same holds with
+$\lambda=-17.7844363743995$ and $s=35.6870660321345$, and then $-\lambda$ is an eigenvalue too, because for $p=0$ and even
+$q_1$ the reflection $x\mapsto-x$ changes the sign of $H$ (see the note below). Other coefficients of compact support with an eigenvalue, at any prescribed real energy other than zero, are
 constructed with a proof in Proposition~\ref{prop:embedded}, with several eigenvalues in Theorem~\ref{thm:control}; and the soliton of Proposition~\ref{prop:soliton} is an
 explicit example with coefficients that decay exponentially.
 
@@ -574,7 +580,8 @@ and to Beals, Deift and Tomei; there the eigenvalues found below are not taken i
 direct proof for coefficients of compact support, and the scattering operator in closed form.
 
 \begin{status}
-Proved above (except what the last three paragraphs mark as a count, as numerical, or as not proved); added on
+Proved above (except what the last three paragraphs mark as a count, or as not proved; the eigenvalue of the
+example is a computer-assisted proof); added on
 2026-12-16. Tested by the script \texttt{check\_scattering.py}, parts F to H, with the coefficients of the note after
 Proposition~\ref{prop:scat} unless said otherwise. (F) The identity of (i) at $\lambda=\pm0.3,\pm1,\pm4,\pm15$ to
 $10^{-10}$ and at $\pm60$ to $10^{-8}$ (it loses digits by cancellation as $|\lambda|$ grows). At the first eight of
@@ -600,9 +607,15 @@ $\zeta^2\bar\beta D$ is nonnegative, so a least squares search for a zero of $D$
 Jacobian at the zero. Part (vi), added later on 2026-12-16, is tested by the script \texttt{check\_wave\_operators.py}:
 $H$ is discretized on a circle of length $300$ (Fourier method, $6144$ points), and for Gaussian wave packets around
 $k=3$, $-3$ and $2.2$ the operator $e^{itH_0}e^{-2itH}e^{itH_0}$ agrees with $T(H_0)$ to $3\cdot10^{-8}$, $3\cdot10^{-7}$ and
-$2\cdot10^{-6}$, against $0.45$, $0.08$ and $0.66$ for the identity. Not done: a proof that these coefficients have an
-eigenvalue (a certified computation of the two conditions and their Jacobian could do it; Proposition~\ref{prop:embedded}
-gives other coefficients with a proof); for coefficients that decay without compact support, Proposition~\ref{prop:decay} carries over
+$2\cdot10^{-6}$, against $0.45$, $0.08$ and $0.66$ for the identity. The eigenvalues of (H) are certified by the script
+\texttt{check\_embedded\_certified.py} (python-flint, 7 seconds): the equation in the jets of \eqref{eq:canonical},
+with its derivatives in $\lambda$ and $s$, is solved in ball arithmetic from $-a$ to $0$; on $[-a,-a+\frac1{64}]$, where
+the coefficients are below $10^{-19}$, by a Gronwall bound around the free solution, and then by $82$ Taylor steps of
+$50$ terms, whose tails are bounded by Cauchy's estimate and a majorant, because $|\beta(t)|\le e$ on the strip
+$|\operatorname{Re}t|<1$ (there $\operatorname{Re}\frac1{1-t^2}>0$). The Krawczyk test for $(r,w)$ on the box of radius
+$10^{-12}$ maps it into a box of radius $5\cdot10^{-15}$ about its center, and $|\psi(0)|\ge0.6$ there; the enclosures
+agree with the floating-point solver to $8\cdot10^{-13}$. That $N=1$ (no other eigenvalue) for these coefficients is still only
+numerical. Not done: for coefficients that decay without compact support, Proposition~\ref{prop:decay} carries over
 (ii) (with countably many eigenvalues, finitely many away from $0$ and simple under exponential decay), (iii), (iv), and (vi)
 under exponential decay; (i) and (v) are proved under exponential decay in Proposition~\ref{prop:expdecay}, where the
 decaying soliton has $m=2$. The definition of the spectral shift function and the formula of Birman and Krein are
@@ -612,7 +625,8 @@ searched; Deift, Tomei and Trubowitz \cite{DTT} was not read. Novelty not checke
 \end{status}
 
 \subsection*{Coefficients with an eigenvalue at a prescribed energy}
-The evidence for eigenvalues after Proposition~\ref{prop:cs} is numerical. One can also start from the eigenfunction.
+The eigenvalues after Proposition~\ref{prop:cs} are found by a computer-assisted proof. One can also start from the
+eigenfunction, which gives formulas.
 If $H\varphi=\lambda_0\varphi$ with $\lambda_0$ real and $\varphi$ square integrable, then $B(\varphi,\varphi)$ is
 constant by Lemma~I.\ref{I-lem:lagrange}, hence zero, and this equation gives $q_1$; the differential equation then gives
 $p$.

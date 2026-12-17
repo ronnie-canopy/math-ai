@@ -537,9 +537,13 @@ version" at the end of the subsection on the conjectures).
       resolvents, `T = exp(-2 pi i xi_K)`, jumps `-1` at eigenvalues and `(2 - m)/3` at `0` (`m` the order of the
       zero of `n` at `0`; generically `2/3`), and the Levinson-type formula: the total time delay is
       `2 pi ((2 - m)/3 - N)`.
-      **Embedded eigenvalues** (proved for other coefficients by Proposition 5.13, below; here numerical): for even coefficients `D = 0` is the two real conditions
+      **Embedded eigenvalues** (proved for other coefficients by Proposition 5.13, below; this example certified on 2026-12-16 by `check_embedded_certified.py`, see below): for even coefficients `D = 0` is the two real conditions
       `Re psi'(0)/psi(0) = 0`, `Im psi''(0)/psi(0) = 0`, and for `q_1 = s bump(x/a)`, `p = 2 bump(x/a)`, `a = 3/2`, the
       script finds `lam = -19.5957892927`, `s = 36.0844744518`, with exactly one eigenvalue by the Levinson count.
+      Certified (2026-12-16, RD: "next math"): ball arithmetic (python-flint), Krawczyk on `(r, w)`, box radius 1e-12 around
+      `lam = -19.5957892927443`, `s = 36.0844744517989` (and for `p = 0`: `-17.7844363743995`, `35.6870660321345`). The ODE in canonical
+      jets with derivatives in `lam`, `s`; Gronwall on `[-a, -a + 1/64]` (coefficients < 1e-19), then Taylor steps with Cauchy-majorant tails,
+      using `|beta(t)| <= e` on the strip `|Re t| < 1`. Keep step lengths dyadic so that the last step ends exactly at 0. That `N = 1` is still numerical.
       For typical coefficients there is none (codimension two; a theorem since Theorem 5.16).
       A slip to avoid: solving `D = 0` over two real parameters by least squares on `(Re D, Im D)` is degenerate,
       because by (i) `Re(zeta^2 conj(beta) D) >= 0` near a zero; solve the two conditions above instead.
@@ -684,7 +688,7 @@ version" at the end of the subsection on the conjectures).
     Proposition 5.13), vectors and matrices (`w'`, `J'`, `\Pi'`) and `B(u, v)'`. The scripts, the README and the older notes in
     this file still write `q_1'`, which means the same.
   - Statements of the second paper that are still made without a full written proof: none known, apart from what
-    each status note marks (for example the numerical eigenvalue in the discussion of
+    each status note marks (for example the count N = 1 of eigenvalues, numerical, in the discussion of
     Proposition 5.12). Open questions, as opposed to unproven statements: the zeros of `\mathcal N` in
     Proposition 5.10; the set of all bounded coefficients with a given `xi(., x_0)`; whether the regular divisors of Proposition 6.6 fill whole
     components of the real torus. Every "Novelty not checked" note waits for the literature (item 1).
@@ -709,8 +713,10 @@ Gaps in what is written:
    absolutely continuous spectrum of multiplicity one on `|lambda| > C M^3`, for all bounded `q_1`, `q_1'`, `p`,
    with the eigenfunction expansion. Since 2026-12-16: `C >= 1 + 2/(3 sqrt 3)`; part (iii) is tested for coefficients
    of compact support (`check_scattering.py`, part B); odd order is Section 8. Upper bound `C <= 4.45` since 2026-12-16
-   (cones; `check_constant_c.py`). Left open: the best constant (between 1.385 and 4.45); the constant `C_n` for odd order
-   (Section 8 still uses the roughness theorem); a test with coefficients that are neither periodic nor of compact support.
+   (cones; `check_constant_c.py`). Left open: the best constant (between 1.385 and 4.45); a lower bound for `C_n`, `n >= 5`. Done on 2026-12-16 (RD: "keep going"):
+   explicit `C_n` for odd order in Theorem I.8.2 (`T_n^(n/2)`, `T_n` the root of `sum_{m<n} T^-m = sin^2(pi/n) T/4`; `C_5 = 30.66`,
+   `C_7 = 307.1`; `T_n = 2n/pi + O(1)`, numerically `+ 1/2`), and `Z_n` for no zeros of `phi` (`rho_0 = 1/(1 + 2 sqrt k)`; `Z_5 = 790`, `Z_7 = 50869`);
+   `check_constant_cn.py`; a test with coefficients that are neither periodic nor of compact support.
 3. Done after the merge: `P_r^* = (-1)^r P_r` for all `r` is Lemma 2.4, with a proof.
 4. Done after the merge: the explicit bound `eps_0` in Proposition 10.2(ii) of the first paper. (The reference for the spectrum of the
    Lame operator in Proposition 5.1(v), Magnus and Winkler, was added at the merge.)
