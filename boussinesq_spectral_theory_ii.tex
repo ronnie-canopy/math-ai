@@ -97,7 +97,9 @@ all simple, $0$ is not one, the wave operators exist and are complete, and the t
 expansion of $\log D$, the spectral shift function and the count of eigenvalues of the compact case hold
 (Proposition~\ref{prop:expdecay}).
 \item How many eigenvalues (Proposition~\ref{prop:count}): for support in $[-a,a]$ their number is at most
-$2.80+14.3\,aM$, where $M$ is the constant of Theorem~I.\ref{I-thm:ac} that measures the size of the coefficients.
+$2.80+14.3\,aM$, where $M$ is the constant of Theorem~I.\ref{I-thm:ac} that measures the size of the coefficients; and
+this order is attained up to a logarithm: copies of one pair with an eigenvalue, glued and retuned, give $N$
+eigenvalues with $aM\le CN\log(N+1)$. Numerically $N\approx0.085\,aM$ is reached without the logarithm.
 \item Sum rules (Proposition~\ref{prop:sumrules}): Cauchy's theorem ties the moments of $\log D$ on the real axis, against
 the weights $\zeta_+^n/\lambda$, to the constants of motion $A_{n+3}$, and the power sums of the eigenvalues to regularized
 moments of the time delay.
@@ -1337,7 +1339,8 @@ $M=\max\bigl(\|q_1\|_\infty^{1/2},(\|q_{1,x}\|_\infty+\|p\|_\infty)^{1/3}\bigr)$
 scaling $q_1\mapsto s^2q_1(s\,\cdot)$, $p\mapsto s^3p(s\,\cdot)$, $a\mapsto a/s$.
 
 \begin{proposition}\label{prop:count}
-Let $q_1$ and $p$ be real and smooth, with support in $[-a,a]$, and let $N$ be the number of eigenvalues of $H$. Then
+\begin{enumerate}
+\item[(i)] Let $q_1$ and $p$ be real and smooth, with support in $[-a,a]$, and let $N$ be the number of eigenvalues of $H$. Then
 \[
 N\le c_1+c_2\,aM,
 \]
@@ -1347,10 +1350,15 @@ c_2=\frac{2\sqrt3R-3K+2\delta(R-K)+3\delta(K)}{\log\frac RK}=14.28\ldots,
 \]
 with $K=1.85$, $R=4.44$ and $\delta(s)=(s^{-2}+s^{-4})^{1/2}$. In particular $N$ eigenvalues for coefficients with
 support in an interval of length $2a$ need $M\ge(N-c_1)/(c_2a)$.
+\item[(ii)] There is a constant $C$ such that for every $N\ge1$ there are smooth real $q_1$, $p$ with support in an
+interval $[-a,a]$ for which $H$ has at least $N$ eigenvalues and $aM\le C\,N\log(N+1)$.
+\end{enumerate}
 \end{proposition}
 
+So (i) is of the right order in $aM$, up to the logarithm.
+
 \begin{proof}
-By scaling we may take $M=1$. \emph{Where the eigenvalues are.} By Theorem~I.\ref{I-thm:ac} the spectrum is purely
+(i) By scaling we may take $M=1$. \emph{Where the eigenvalues are.} By Theorem~I.\ref{I-thm:ac} the spectrum is purely
 absolutely continuous on $|\lambda|>4.45$, so every eigenvalue $\lambda_j$ has $|\lambda_j|\le4.45$, and its
 $\zeta_j=\zeta_+(\lambda_j)=|\lambda_j|^{1/3}e^{\mp i\pi/6}$ has $|\zeta_j|\le4.45^{1/3}=1.645\ldots<K$. A point
 $te^{\pm i\pi/6}$ with $0\le t\le K$ has distance at most $K$ from $K$, so the $\zeta_j$ lie in the closed disc
@@ -1388,12 +1396,83 @@ since $\operatorname{Re}(\omega^b-1)=-\frac32$ and $|\omega^b-1|=\sqrt3$ for $b\
 \log\Bigl(\max_{|\zeta-K|=R}|n|\big/|n(K)|\Bigr)\Big/\log\frac RK ,
 \]
 and the two bounds give $c_1+c_2a$.
+
+(ii) We glue $N$ copies of one pair with an eigenvalue, each changed a little so that the eigenvalues survive.
+Constants $C$, $c$ below do not depend on $N$; they may change from line to line.
+
+\emph{Coordinates.} Let $\lambda\ne0$ be real. On an interval where $q_1=p=0$ a solution of $Hu=\lambda u$ is
+$u=c_1e^{\zeta(x-y)}+c_2e^{ik(x-y)}+c_3e^{-\bar\zeta(x-y)}$; we call $c\in\C^3$ its coordinates at the point $y$. Since
+$r^2-r\bar s+\bar s^2=(r^3+\bar s^3)/(r+\bar s)=0$ for two of these exponents with $r+\bar s\ne0$, the Lagrange form is
+$B(u,u)=3h(c)$ with $h(c)=2\operatorname{Re}(\zeta^2c_1\bar c_3)-k^2|c_2|^2$. A null line is a line on which $h=0$; $e_1$ and
+$e_3$ span null lines. For a pair $w=(q_1,p)$ with support in $[-b,b]$ let $A(\lambda,w)$ be the matrix that takes
+the coordinates at $-b$ to those at $b$. It preserves $h$, so $A^{-1}=\mathbf H^{-1}A^*\mathbf H$ with the matrix
+$\mathbf H$ of $h$, which pairs $e_1$ with $e_3$; hence $(A^{-1})_{33}=\overline{A_{11}}$. The solution that is $e^{\zeta x}$
+for $x\le-b$ has the coordinates $e^{-b\zeta}e_1$ at $-b$, so $A_{11}=d(\lambda,w)=e^{2b\zeta}D(\lambda)$, and $\lambda$ is an
+eigenvalue if and only if $[Ae_1]=[e_3]$ (Proposition~\ref{prop:cs}(ii)).
+
+\emph{One copy.} Let $w_0$ be a pair with support in $(-b,b)$ and an eigenvalue $\lambda_0$
+(Proposition~\ref{prop:embedded}). The group of matrices that preserve $h$ acts transitively on the null lines, as $G$
+does on those of $B_0$, so by Theorem~\ref{thm:exact}(i) the derivative of $w\mapsto[A(\lambda_0,w)e_1]$ at $w_0$ is onto
+the tangent space of the null lines at $[e_3]$, which has real dimension three. On the null lines near $[e_3]$,
+$\gamma([x])=\bigl(\operatorname{Im}(\zeta^2x_1\bar x_3)/|x_3|^2,\,x_2/x_3\bigr)\in\R\times\C$ is a coordinate with $\gamma([e_3])=0$, as in
+the proof of Theorem~\ref{thm:exact}, since $h=0$ fixes $\operatorname{Re}(\zeta^2x_1\bar x_3)$. There are
+$w_1,w_2,w_3\in C_c^\infty((-b,b),\R^2)$ such that for $w(c)=w_0+\sum c_kw_k$ the derivative of
+$\Gamma(\lambda,c)=\gamma([A(\lambda,w(c))e_1])$ with respect to $c\in\R^3$ is invertible at $(\lambda_0,0)$. By the
+implicit function theorem there are $\varepsilon>0$ and a smooth $c(\lambda)$ on $|\lambda-\lambda_0|\le\varepsilon$ with
+$c(\lambda_0)=0$ and $\Gamma(\lambda,c(\lambda))=0$, so $\lambda$ is an eigenvalue for $w(c(\lambda))$, and, after shrinking
+$\varepsilon$, $\partial_c\Gamma(\lambda,c(\lambda))$ has an inverse bounded by $C$. By Proposition~\ref{prop:cs}(ii),
+$\partial_\lambda d(\lambda,w(c(\lambda)))\ne0$; so, after shrinking $\varepsilon$ again, there are $\kappa,\rho>0$ with
+\[
+|d(\mu,w(c))|\ge2\kappa|\mu-\lambda|-C|c-c(\lambda)|\qquad(|\mu-\lambda_0|,|\lambda-\lambda_0|\le\varepsilon,\ |c-c(\lambda)|\le\rho) .
+\]
+
+\emph{The glued pair.} For $N=1$ take $w_0$. Let $N\ge2$, $\lambda_j=\lambda_0+\varepsilon(2j-N-1)/N$ for $j=1,\dots,N$, so that
+$|\lambda_i-\lambda_j|\ge\delta_0=2\varepsilon/N$ for $i\ne j$, let $\ell>0$, and let the glued pair be $w(c_j)$ translated by
+$(j-1)(2b+\ell)$, $j=1,\dots,N$, with $c=(c_1,\dots,c_N)\in\R^{3N}$ in the cube $Q$ of the $c$ with
+$|c_j-c(\lambda_j)|\le r$ for all $j$. Fix $j$, let $\lambda=\lambda_j$, $A_i=A(\lambda_j,w(c_i))$ and
+$F=\operatorname{diag}(e^{\zeta\ell},e^{ik\ell},e^{-\bar\zeta\ell})$, which takes the coordinates at the right end of copy $i$
+to those at the left end of copy $i+1$. Let $u_i$ be the line of the solution that decays at $-\infty$, in the coordinates
+at the left end of copy $i$, and $v_i$ that of the solution that decays at $+\infty$, at the right end of copy $i$. Both are
+null lines, because $B$ is constant and tends to $0$ where the solution decays; $u_1=[e_1]$, $v_N=[e_3]$,
+$u_{i+1}=[FA_iu_i]$, $v_{i-1}=[F^{-1}A_i^{-1}v_i]$, and $\lambda_j$ is an eigenvalue of the glued pair if and only if
+$[A_ju_j]=v_j$. Let $\eta=e^{-\gamma_0\ell}$ with $\gamma_0=\min\operatorname{Re}\zeta_+(\lambda)$ over $|\lambda-\lambda_0|\le\varepsilon$.
+If $x\in\C^3$ has $|x_1|\ge\theta|x|$, then $Fx/(Fx)_1=e_1+O(\eta/\theta)$, with derivative in $x$ of size $O(\eta/\theta^2)$,
+because $|e^{(ik-\zeta)\ell}|\le\eta$ and $e^{-2\operatorname{Re}\zeta\ell}\le\eta^2$. The same holds for $F^{-1}$ and $e_3$.
+
+Let $r\le\kappa\delta_0/C$, so that $\delta=\kappa\delta_0$ satisfies $|A_{i,11}|=|(A_i^{-1})_{33}|\ge\delta$ for all $i\ne j$ on $Q$.
+If $C\eta\le\delta^2$, induction gives, for the representatives $u_j$ with first coordinate $1$ and $v_j$ with third
+coordinate $1$: $|u_j-e_1|+|v_j-e_3|\le C\eta/\delta$, and the derivatives of $u_j$, $v_j$ with respect to $c_m$, $m\ne j$, are
+bounded by $(C\eta/\delta^2)^{|m-j|}$. Choose smooth maps $u\mapsto g_u$ near $[e_1]$ and $v\mapsto g'_v$ near $[e_3]$
+into the group of $h$ with $g_u[e_1]=u$, $g'_v[e_3]=v$ and $g_{[e_1]}=g'_{[e_3]}=1$. Then $\lambda_j$ is an eigenvalue if and
+only if
+\[
+\Phi_j(c)=\gamma\bigl([g'^{-1}_{v_j}A_jg_{u_j}e_1]\bigr)=\Gamma(\lambda_j,c_j)+R_j(c)=0,
+\qquad |R_j|\le C\frac\eta\delta,\quad\sum_m\|\partial_{c_m}R_j\|\le C\frac\eta{\delta^2} .
+\]
+
+\emph{The fixed point.} Let $\Psi(c)_j=c_j-\partial_c\Gamma(\lambda_j,c(\lambda_j))^{-1}\Phi_j(c)$. Its derivative differs from
+$0$ by at most $C(r+\eta/\delta^2)$ in the norm of $\ell^\infty(\R^{3N})$, and $|\Psi(c^\circ)_j-c(\lambda_j)|\le C\eta/\delta$ at the
+centre $c^\circ$ of $Q$. With $r=\min(\kappa\delta_0/C,1/(4C),\rho)$ and $\eta\le c\,\delta_0^2$ for a small $c$, $\Psi$ maps
+$Q$ into itself and is a contraction there, and its fixed point gives $\Phi_j=0$ for every $j$: the glued pair has the $N$
+eigenvalues $\lambda_1,\dots,\lambda_N$. Here $\ell=\gamma_0^{-1}\log(1/(c\,\delta_0^2))\le C\log(N+1)$. The supports of the copies
+are disjoint, so $M$ of the glued pair is the largest $M$ of the copies, bounded on $|c|\le\rho$; and the glued pair has
+support in an interval of length $2bN+\ell(N-1)$. So $aM\le CN\log(N+1)$.
 \end{proof}
 
-The bound counts all zeros of $n$ in the disc, and eigenvalues are only those on the two rays $\arg\zeta=\pm\frac\pi6$:
+The bound (i) counts all zeros of $n$ in the disc, and eigenvalues are only those on the two rays $\arg\zeta=\pm\frac\pi6$:
 it is far from sharp. For the pairs of Theorem~\ref{thm:control} with support in $[-\frac32,\frac32]$ and the eigenvalues
-$\{-8,3\}$ and $\{-8,3,20\}$, $aM=5.9$ and $6.4$, and the bound is $87$ and $95$. Whether $N$ can grow linearly in $aM$,
-and what the best constants are, is open. For Schr\"odinger operators the counterparts are the bounds of Bargmann \cite{Ba52} and
+$\{-8,3\}$ and $\{-8,3,20\}$, $aM=5.9$ and $6.4$, and the bound is $87$ and $95$.
+
+The logarithm in (ii) comes from the gaps $\ell$, which grow with $N$ so that the coupling $e^{-\gamma_0\ell}$ stays below
+the square of the spacing of the eigenvalues. Numerically it is not needed. Take as copies the even pair of the
+paragraph after Proposition~\ref{prop:cs} with one more, odd, term: $q_1=s\beta(x/b)$, $p=t\beta(x/b)+u\,(x/b)\beta(x/b)$,
+$b=\frac32$, which has the proved eigenvalue $\lambda_0=-19.5957\ldots$ at $s=36.0844\ldots$, $t=2$, $u=0$; take the
+eigenvalues $\lambda_0+3(\{j\phi\}-\frac12)$, $j=0,\dots,N-1$, with the golden ratio $\phi$, so that neighbouring copies
+have eigenvalues far apart, and the fixed gap $\ell=1$. Then Newton's method in the $3N$ parameters $(s,t,u)$ of the
+copies converges in three or four steps for $N=2,4,8,16,32,64$, changes the parameters by at most $0.34$, and gives
+$M\le6.037$ and $N/(aM)$ between $0.095$ and $0.083$, against $c_2=14.28$ in (i); with the gap $\ell=\frac12$ and
+$N=16$, $32$, $N/(aM)=0.096$ and $0.095$. Whether $N\ge c\,aM$ can be proved for
+some $c>0$, and what the best constants are, is open. For Schr\"odinger operators the counterparts are the bounds of Bargmann \cite{Ba52} and
 Calogero \cite{Ca65} on the number of bound states; here the eigenvalues are embedded, and each costs two real conditions.
 
 \begin{status}
@@ -1407,6 +1486,21 @@ Four random pairs with support in $[-\frac32,\frac32]$ ($aM=1.5$, $4.3$, $6.6$, 
 \texttt{check\_control.py}: the lower bound at $K$ and the upper bound on the circle hold (with margins $15$ to $2\cdot10^{14}$),
 and the number of zeros of $n$ in the disc, by the argument principle, is $1$, $2$, $2$, $17$, and $4$ and $4$ for the
 pairs with $2$ and $3$ eigenvalues, against the bounds $24$, $64$, $97$, $232$, $87$, $95$. Novelty not checked.
+
+Part (ii) was added on 2026-12-17 (part (i) was the whole proposition before). Proved above; the gluing is the standard
+implicit function argument, written out without a reference. Tested by the script \texttt{check\_eigen\_gluing.py}
+in \texttt{spectral/checks}, with the copies of the paragraph after the proof. (A) At the certified $\lambda_0$, $|D/\beta|=4.5\cdot10^{-9}$ and
+$|\alpha/\beta|=8\cdot10^{-10}$ (the accuracy of the RK4 integration); the derivative of the coordinate $\gamma$ in $(s,t,u)$ is
+invertible, with the singular values $9.02$, $0.0565$, $0.0037$ for two step sizes of the difference quotient; and $|d'(\lambda_0)/\beta|=0.80$. So the
+three directions of the proof can be taken explicit here. (B) Three copies solved one by one and glued without a change: the
+residual falls from $3.6\cdot10^{-2}$ at the gap $1$ to $1.4\cdot10^{-5}$ at the gap $4$, with the rate $2.62$, faster than
+$\gamma_0=2.32$ of the proof. (C) Chains of $N=2,4,8$ copies at the gap $1$, retuned by Newton's method: residual
+$10^{-10}$, and the eigenvalues confirmed by an independent integration (DOP853 through the whole glued pair: the
+decaying solutions from both ends are parallel at the centre of each copy to $2.3\cdot10^{-10}$); $N/(aM)=0.095$, $0.088$,
+$0.086$. With the option \texttt{--big} the same for $N=16$, $32$, $64$ ($39$ minutes on one core of the Mac mini): three or four Newton steps, the eigenvalues confirmed to $2.4\cdot10^{-10}$,
+$M\le6.037$, and $N/(aM)=0.084$, $0.084$, $0.083$ at $aM=190$, $383$, $770$. Copies that touch (gap $0$) are coupled too strongly: for three copies Newton's method left the neighbourhood
+of the single copies and did not converge. The proof of (ii) uses the existence of the three directions by
+Theorem~\ref{thm:exact}(i), not this numerical check. Novelty not checked.
 \end{status}
 
 \subsection*{Sum rules}

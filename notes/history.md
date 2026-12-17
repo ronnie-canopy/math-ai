@@ -956,3 +956,25 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   diag(|zeta|^-j) w: unscaled ones lost G_H = -i P_{1n} to 1e-9 at |lam| = 1e8. (3) np.roots has relative error 1e-14, so
   the test of the expansion to m = 16 (factor |zeta|^17) must stay at |lam| <= 1e5.
 - Not tested: (iii) integrated over the real axis for variable coefficients of order seven; n >= 9.
+
+## 2026-12-17: how many eigenvalues, a lower bound (RD: "yes" to going on with the eigenvalue counts of Proposition II.2.9)
+
+- Question (status of Proposition II.2.9): can the number N of eigenvalues grow linearly in a M? Proposition II.2.9 now has
+  two parts: (i) the old bound N <= c_1 + c_2 a M; (ii) new: for every N there are coefficients with at least N eigenvalues
+  and a M <= C N log(N + 1). No number changed (Proposition 2.10, sum rules, follows).
+- Proof of (ii): one pair w_0 with an eigenvalue lam_0 (Proposition II.2.3); three directions w_1, w_2, w_3 in which the
+  line [A e_1] moves onto the tangent space of the null lines (Theorem II.2.6(i) and transitivity), so a curve c(lam) of
+  copies with the eigenvalue lam; N copies with eigenvalues lam_0 + eps (2j - N - 1)/N, glued at gaps l; in the coordinates
+  of exponentials B(u, u) = 3 h(c), h = 2 Re(zeta^2 c_1 conj c_3) - k^2 |c_2|^2, so (A^-1)_33 = conj(A_11) = conj(d): the
+  same d governs the lines coming from both ends; the free gap contracts lines with first coordinate >= theta towards e_1
+  by eta / theta, eta = exp(-gamma_0 l); a contraction on the cube of the 3 N parameters in the max norm needs
+  eta <= c delta_0^2, delta_0 = 2 eps / N, so l = O(log N).
+- Numerics (`check_eigen_gluing.py`): the copies are the certified even pair of the note after Proposition II.2.2 plus an
+  odd term u (x/b) beta(x/b) in p; eigenvalues ordered by the golden ratio, fixed gap 1. Newton converges in 3 steps for
+  N = 2 ... 64 (scratch runs on the Mac mini, then `--big`), M = 6.035, N/(a M) from 0.095 down to 0.0832 (N = 64, a M = 770; 4 Newton steps, 28 minutes on one core); gap 0.5: N = 16, 32 give 0.096, 0.095: linear growth
+  numerically; whether the logarithm can be removed in a proof is open.
+- Traps: (1) copies that touch (gap 0) are coupled too strongly; Newton left the neighbourhood. (2) The residual: compare
+  the left- and right-decaying lines at copy j (cross product of unit jets; both are dominant directions of their
+  integrations, so stable over long chains), not D of the whole chain (the growing solution over a M ~ 200 swamps it).
+  (3) The Jacobian copy by copy: the parameters of copy i enter only its own transfer matrices (3 N^2 RK4 integrations per
+  Jacobian instead of 3 N^3). (4) In zsh, `set -- $a` does not split words: the first batch of mini runs never started.

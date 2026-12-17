@@ -32,6 +32,8 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 - Two solutions in `N_+(lambda_0)` with very different decay rates become dependent when integrated over a long interval:
   choose `lambda_0` with similar rates, a shorter interval, or integrate in segments.
 - Find decaying solutions over a long interval in segments, not from one transfer matrix.
+- An eigenvalue of a long chain of copies (`check_eigen_gluing.py`): compare the line decaying at the left with the one
+  decaying at the right, at one copy (each is the dominant direction of its own integration), not `D` of the whole chain.
 - `green_dominant` (two dominant solutions) needs well-separated exponents: at `lambda = -1 + 0.5i` it was wrong by 1.5e-5.
   Use `green_monodromy` for periodic coefficients at small `|lambda|`.
 
@@ -93,3 +95,5 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   c = u x v satisfies c' = -A^T c), never subtract two m-functions. A very smooth perturbation (C^3 bump) makes the true
   difference at the edge of agreement of size r^{-5}, which at |zeta| = 70 is the noise level of the ODE solver: use a C^1
   bump. On iR_+ two exponents tie and each Delta m_j oscillates in |zeta|: fit many points (`check_local_bm.py`).
+- The Mac mini's shell is zsh: `set -- $a` does not split `$a` into words, so a loop over "N d" pairs started nothing
+  useful (2026-12-17). Write the commands out, or use `${=a}`.
