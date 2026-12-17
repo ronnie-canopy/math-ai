@@ -1046,3 +1046,17 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   Hamiltonian formalism, degenerations and rational solutions, discrete model, other third-order hierarchies, elliptic
   solutions); the versions sent to Lotfi Hermi matched to commits (CLAUDE.md, "Open, for RD").
 
+
+## 2026-12-17: referee pass, first part (RD: "y" to a referee pass of the main proofs)
+
+- Read as a referee: Theorem I.2.6, Proposition I.5.13, Theorems I.5.14, I.5.15, Corollary I.5.16, and the hypotheses of the
+  results they cite (Lemma I.2.3, Theorem I.6.4, Propositions I.5.11, I.5.12).
+- Gap fixed: Theorem I.2.6(i) justified the antiholomorphy of [u(lambda)] by Lemma I.2.3(iv), which is stated for the upper
+  half plane and the first variable; now u(lambda) is the right jet of G_H(., 0, conj lambda), analytic in the lower half plane
+  by the same proof (it uses only the analyticity of the resolvent off the real axis).
+- Checked and found sound: subharmonicity of T in Proposition I.5.13 (decreasing limit along x = 2^n, not an infimum); the
+  symmetry T(conj lambda) = T(lambda); Theorem I.6.4 applies in the ergodic setting (bounded continuous coefficients; m_1, m_2
+  depend only on the line N_-); Steps 1 to 4 of Theorem I.5.14 (exponents at conj lambda are the negatives of those at lambda,
+  so N_+(conj lambda) decays at the rate gamma); the invariant-line argument of Theorem I.5.15.
+- Not resolved by reading: novelty of Theorem I.2.6 (odd order with unequal deficiency indices may be classical; Behncke and
+  Hinton, PLMS 97 (2008), still to obtain).
