@@ -107,12 +107,15 @@ eigenfunctions, and then $H$ has no eigenvalues (Proposition~\ref{prop:perres}).
 is minus the derivative of the Floquet exponent; this gives the density of states, a Lyapunov exponent that vanishes
 exactly on the spectrum of multiplicity three, and an expansion at infinity whose coefficients are the averages of
 the $a_k$.
-\item Ergodic coefficients (Propositions~\ref{prop:ergodic} and~\ref{prop:ip}): the same with the expectation in
+\item Ergodic coefficients (Propositions~\ref{prop:ergodic}, \ref{prop:ip} and~\ref{prop:thouless}): the same with the expectation in
 place of the average over a period. The expectation of the diagonal Green's function is minus the derivative of the
 expectation $w$ of the logarithmic derivative of the Weyl solution; $w$ has a representation of Thouless type by the
 density of states relative to that of $i\partial^3$. At real energies the Lyapunov exponents are $\gamma$, $0$,
 $-\gamma$, and where $\gamma>0$ the absolutely continuous spectrum has multiplicity at most one. It need not be empty
-there: the theorem of Ishii and Pastur in its form for Schr\"odinger operators does not hold for $H$.
+there: the theorem of Ishii and Pastur in its form for Schr\"odinger operators does not hold for $H$. The Thouless formula
+holds at every real energy, $\gamma(\lambda)=\lim_{\varepsilon\downarrow0}\operatorname{Re}w(\lambda+i\varepsilon)$, the density of
+states is log-H\"older continuous, and almost surely no solution at any real $\lambda$ grows or decays faster than
+$e^{\gamma(\lambda)|x|}$ (Proposition~\ref{prop:thouless}, by the method of Craig and Simon).
 \item The three sheets (Proposition~\ref{prop:sheets}), when a symmetric operator commutes with $H$: the values of
 the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
 function of $\lambda$ whose zeros $\mu_j(x)$ take the place of the Dirichlet eigenvalues; the power sums of the
@@ -2280,8 +2283,8 @@ For coefficients of period one this is contained in Proposition~\ref{prop:avg}(i
 spectrum of multiplicity three is the set where all three multipliers have modulus one. The converse of (iv), the
 counterpart of Kotani's theorem, would say that the absolutely continuous spectrum of multiplicity three is the essential
 closure of $\{\gamma=0\}$, and that $\gamma=0$ on a set of positive measure forces the coefficients to be deterministic. It is
-open here, and so is the relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
-Proposition~\ref{prop:ergodic}. The difference from the Schr\"odinger case is the exponent $0$: the planes $\mathcal V^+$ and $\mathcal V^-$ of the
+open here. The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
+Proposition~\ref{prop:ergodic} is Proposition~\ref{prop:thouless} below: they are equal at every real $\lambda$. The difference from the Schr\"odinger case is the exponent $0$: the planes $\mathcal V^+$ and $\mathcal V^-$ of the
 proof always meet, so at every real $\lambda$ there is a solution that grows subexponentially in both directions, whatever
 $\gamma(\lambda)$ is, and the absolutely continuous spectrum of multiplicity one is not excluded by $\gamma>0$; at high
 energy it occurs (Theorem~\ref{thm:ac}).
@@ -2301,6 +2304,123 @@ $4\cdot10^{-13}$, $\gamma_1\in[0.138,2.691]$, and $L|\gamma_2|\le0.28$ and $0.45
 (the middle solution grows less than by a bounded factor). With $q_1$ replaced by $12+0.3\,q_1$ and $p$ by $0.3\,p$ (the
 operator with $q_1=12$, $p=0$ has spectrum of multiplicity three on $|\lambda|<16$): $\gamma_1\le10^{-3}$ for $|\lambda|\le14$
 and $\gamma_1\ge0.035$ for $|\lambda|\ge16$, on an orbit of length $2000$. Novelty not checked.
+\end{status}
+
+\subsection*{Ergodic coefficients: the Thouless formula at every real energy}
+Proposition~\ref{prop:ergodic}(iv) is a formula of Thouless type off the real axis, and Proposition~\ref{prop:ip} defines
+$\gamma$ on the real axis by the transfer matrices. For Schr\"odinger operators Craig and Simon \cite[Theorems~2.1
+and~4.2]{CS83} join the two by the subharmonicity of the Lyapunov exponent. For $H$ the exponent of the largest singular
+value is not symmetric under $\lambda\mapsto\bar\lambda$; the function to use is the larger of the exponents of the transfer
+matrix and of its inverse. Keep the setting of Proposition~\ref{prop:ergodic}, let $\Phi(x,\lambda,\omega)$ be the transfer
+matrix of the jets, as in Proposition~\ref{prop:ip}, for complex $\lambda$ as well, and let
+\[
+T(\lambda)=\lim_{x\to\infty}\frac1x\,\mathbb E\log\max\bigl(\|\Phi(x,\lambda,\cdot)\|,\|\Phi(x,\lambda,\cdot)^{-1}\|\bigr),
+\]
+\[
+U(\lambda)=\int_\R\bigl(\log|t-\lambda|-\log|t-i|\bigr)\,d\nu(t)\in[-\infty,\infty),
+\]
+with the density of states $\nu=\nu_0+\nu_{\mathrm r}\ge0$ of Proposition~\ref{prop:ergodic}(iv); $\int d\nu/(1+|t|)<\infty$, since
+$\nu_0$ has the density $\frac1{6\pi}|t|^{-2/3}$ and $\nu_{\mathrm r}$ is finite.
+
+\begin{proposition}\label{prop:thouless}
+\begin{enumerate}
+\item[(i)] The limit $T(\lambda)$ exists for every complex $\lambda$. $T$ is subharmonic on $\C$, $T(\bar\lambda)=T(\lambda)$,
+$T(\lambda)=\operatorname{Re}w(\lambda)$ for $\operatorname{Im}\lambda>0$, and $T(\lambda)=\gamma(\lambda)$, the exponent of
+Proposition~\ref{prop:ip}, for real $\lambda$. There is a real constant $c$ with $T=c+U$ on $\C$.
+\item[(ii)] For every real $\lambda$ the integral $\int\log|t-\lambda|\,d\nu_{\mathrm r}(t)$ converges absolutely,
+\[
+\gamma(\lambda)=\tfrac{\sqrt3}2|\lambda|^{1/3}+\int_\R\log|t-\lambda|\,d\nu_{\mathrm r}(t),
+\]
+and $\operatorname{Re}w(\lambda+i\varepsilon)$ decreases to $\gamma(\lambda)$ as $\varepsilon\downarrow0$.
+\item[(iii)] $\nu$ has no atoms. For every $R>0$ there is $C$ such that $\nu([\lambda_0-\delta,\lambda_0+\delta])\le C/\log(1/\delta)$
+for $|\lambda_0|\le R$ and $0<\delta\le\frac12$. So (v) of Proposition~\ref{prop:ergodic} holds at every real $\lambda$, and the
+integrated density of states relative to that of $i\partial^3$ is log-H\"older continuous.
+\item[(iv)] For $P$-almost every $\omega$, for every real $\lambda$ and every solution $u\ne0$ of $H_\omega u=\lambda u$,
+\[
+\limsup_{|x|\to\infty}\frac1{|x|}\log|w_u(x)|\le\gamma(\lambda),\qquad\liminf_{|x|\to\infty}\frac1{|x|}\log|w_u(x)|\ge-\gamma(\lambda).
+\]
+In particular, at every $\lambda$ with $\gamma(\lambda)=0$ all solutions grow and decay subexponentially in both directions.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $f_x(\lambda,\omega)=\log\max(\|\Phi(x,\lambda,\omega)\|,\|\Phi(x,\lambda,\omega)^{-1}\|)$. Since $\det\Phi=1$, $f_x\ge0$, and
+$f_x\le C_Kx$ for $\lambda$ in a compact set $K$, uniformly in $\omega$, because the coefficients are bounded. Since
+$\max(\|AB\|,\|(AB)^{-1}\|)\le\max(\|A\|,\|A^{-1}\|)\max(\|B\|,\|B^{-1}\|)$ and $\Phi$ is a cocycle, $f$ is subadditive, and Kingman's
+theorem gives the limit $T(\lambda)=\inf_x\frac1x\mathbb E f_x(\lambda,\cdot)$, almost surely and in mean; along $x=2^n$ the
+quotients decrease. $\Phi(x,\cdot,\omega)$ and $\Phi(x,\cdot,\omega)^{-1}$ are entire, so $f_x$ is continuous and subharmonic in
+$\lambda$ \cite[Theorem~1.4]{CS83}, and so is $\mathbb Ef_x$ (submean by Fubini's theorem, continuous by dominated
+convergence). A decreasing limit of subharmonic functions is subharmonic \cite[Theorem~1.3]{CS83}.
+
+\emph{Symmetry.} By Lemma~\ref{lem:lagrange} with $\mu=\bar\lambda$, $B(u,v)$ is constant for $Hu=\lambda u$, $Hv=\bar\lambda v$;
+so $\Phi(x,\bar\lambda,\omega)^*\mathbf B(x)\Phi(x,\lambda,\omega)=\mathbf B(0)$ and $\Phi(x,\lambda,\omega)^{-1}=\mathbf B(0)^{-1}
+\Phi(x,\bar\lambda,\omega)^*\mathbf B(x)$. The matrices $\mathbf B(x)^{\pm1}$ are bounded uniformly, so $f_x(\lambda,\omega)-
+f_x(\bar\lambda,\omega)$ is bounded uniformly, and $T(\bar\lambda)=T(\lambda)$.
+
+\emph{The upper half plane.} By the Oseledets theorem $T=\max(\gamma_1,-\gamma_3)$ for the exponents $\gamma_1\ge\gamma_2\ge\gamma_3$ of the
+cocycle at $\lambda$. The elements of $N_+(\lambda)$ are square integrable at $+\infty$, so their jets tend to zero (as in the
+proof of Proposition~\ref{prop:ip}(iv)); $N_+(\lambda)$ has dimension two, so $\gamma_2\le0$ and $-\gamma_3=\gamma_1+\gamma_2\le\gamma_1$. The
+jet of $\psi_-$ grows at the rate $\operatorname{Re}w(\lambda)\ge0$ by Proposition~\ref{prop:ergodic}(i), (ii), and the jets of all solutions are combinations of
+it and of those of $N_+(\lambda)$; so $\gamma_1=\operatorname{Re}w(\lambda)=T(\lambda)$. On the real axis the exponents are $\gamma$, $0$, $-\gamma$
+(Proposition~\ref{prop:ip}(i)), so $T=\gamma$ there.
+
+\emph{The representation.} By Proposition~\ref{prop:ergodic}(iv), $\operatorname{Re}w=\operatorname{Re}\zeta_++\int\log|t-\lambda|\,d\nu_{\mathrm r}$
+on the upper half plane. There $\zeta_+'=-G_0=-\int d\nu_0(t)/(t-\lambda)$, which is also the derivative of
+$\int(\log(t-\lambda)-\log(t-i))\,d\nu_0(t)$; so $\operatorname{Re}\zeta_+=c_0+U_0$ with $U_0$ defined as $U$ with $\nu_0$ in place of $\nu$,
+and $T=\operatorname{Re}w=c+U$ on the upper half plane, with $c=c_0+\int\log|t-i|\,d\nu_{\mathrm r}$. Both sides are symmetric, so
+$T=c+U$ on $\C\setminus\R$. $U$ is subharmonic on $\C$: for $|\lambda|<R$ the part of the integral over $|t|>2R+1$ is harmonic
+in $\lambda$, its integrand being $O(R/|t|)$, and the part over $|t|\le2R+1$ is the potential of a finite measure, which is
+subharmonic by the argument of \cite[Lemma~4.1]{CS83}. Two subharmonic functions that agree almost everywhere agree everywhere
+\cite[Theorem~1.1]{CS83}; so $T=c+U$ on $\C$.
+
+(ii) At real $\lambda$, $U(\lambda)=\gamma(\lambda)-c>-\infty$, so $\int_{|t-\lambda|<1}|\log|t-\lambda||\,d\nu<\infty$. The density of
+$\nu_0$ is integrable against $|\log|t-\lambda||$ near $\lambda$, and $\int\log(2+|t|)\,d|\nu_{\mathrm r}|<\infty$; so
+$\int\log|t-\lambda|\,d\nu_{\mathrm r}$ converges absolutely. The identity $\operatorname{Re}\zeta_+=c_0+U_0$ extends to the real axis by
+continuity, where $\operatorname{Re}\zeta_+(\lambda)=\frac{\sqrt3}2|\lambda|^{1/3}$; this gives the formula. As $\varepsilon\downarrow0$,
+$\log|t-\lambda-i\varepsilon|$ decreases to $\log|t-\lambda|$, so $U(\lambda+i\varepsilon)$ decreases to $U(\lambda)$ by monotone
+convergence.
+
+(iii) As in \cite[Theorem~5.1]{CS83}. Let $|\lambda_0|\le R$, $0<\delta\le\frac12$ and $I_\delta=[\lambda_0-\delta,\lambda_0+\delta]$. In
+$0\le\gamma(\lambda_0)=c+U(\lambda_0)$ the part of the integral over $I_\delta$ is at most $-\log(1/\delta)\,\nu(I_\delta)$, the part over
+$\delta<|t-\lambda_0|\le1$ is at most $0$ because $|t-i|\ge1$, and the rest is at most a constant $C_R$. So
+$\nu(I_\delta)\le(c+C_R)/\log(1/\delta)$. Then $\nu$ and $\nu_{\mathrm r}$ have no atoms.
+
+(iv) As in \cite[Theorem~2.3]{CS83}. For fixed $\omega$ let $T_\omega(\lambda)=\limsup_{x\to\infty}\frac1xf_x(\lambda,\omega)$; it is
+submean \cite[Theorem~1.2]{CS83}. For each $\lambda$, $T_\omega(\lambda)=T(\lambda)$ almost surely; by Fubini's theorem, for almost
+every $\omega$, $T_\omega=T$ almost everywhere on $\C$. For such $\omega$ and real $\lambda$, by \cite[Theorem~1.1]{CS83} for $T_\omega$
+(submean) and for $T$ (subharmonic),
+\[
+T_\omega(\lambda)\le\liminf_{r\to0}\frac1{\pi r^2}\int_{|\lambda'-\lambda|<r}T_\omega\,d^2\lambda'
+=\lim_{r\to0}\frac1{\pi r^2}\int_{|\lambda'-\lambda|<r}T\,d^2\lambda'=T(\lambda)=\gamma(\lambda).
+\]
+So $\frac1x\log\|\Phi(x,\lambda,\omega)\|$ and $\frac1x\log\|\Phi(x,\lambda,\omega)^{-1}\|$ have $\limsup\le\gamma(\lambda)$, and
+$|w_u(x)|\le\|\Phi(x)\|\,|w_u(0)|$, $|w_u(0)|\le\|\Phi(x)^{-1}\|\,|w_u(x)|$ give the claim as $x\to+\infty$. For $x\to-\infty$ use
+the reversed flow: $\Phi(-x,\lambda,\omega)$, $x>0$, is a cocycle over $T_{-x}$ with the same distribution as $\Phi(x,\lambda,\cdot)^{-1}$,
+and $f$ does not change when $\Phi$ is replaced by $\Phi^{-1}$; so the function $T$ is the same.
+\end{proof}
+
+For Schr\"odinger operators (i) to (iii) are \cite[Theorems~2.1, 4.2 and~5.2]{CS83}, and (iv) is the form that
+\cite[Theorems~2.3 and~3.2]{CS83} take here, where the exponents come in the pairs $\pm\gamma$ and $0$. Part (iv) adds to
+Proposition~\ref{prop:ip}(iii): at a fixed $\lambda$ that proposition gives one subexponential solution for almost every $\omega$;
+here, for almost every $\omega$, every solution at every real $\lambda$ grows at most at the rate $\gamma(\lambda)$, and an
+eigenfunction at $\lambda$ cannot decay faster than $e^{-\gamma(\lambda)|x|}$.
+
+\begin{status}
+Proved above; added on 2026-12-17. It answers the question, left open after Proposition~\ref{prop:ip}, of the relation
+between $\gamma$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$. Craig and Simon \cite{CS83} was read on
+2026-12-17 (Simon's page, paper 155): Theorems~1.1 to~1.4, 2.1, 2.3, 3.2, Lemma~4.1, Theorem~4.2 and the remarks after it,
+and Theorems~5.1, 5.2 are used or quoted as stated there. Kingman's and Oseledets' theorems are used without reference.
+Tested by the script \texttt{check\_thouless\_real.py} in \texttt{spectral/checks}. (A) Exact: the identity
+$\mathbf A(\bar\lambda)^*\mathbf B+\mathbf B_x+\mathbf B\mathbf A(\lambda)=0$ for the matrix $\mathbf A$ of the equation in jets, behind the
+symmetry. (B) Coefficients of period one, the known case (Proposition~\ref{prop:avg}): $T$ from the Floquet multipliers,
+$|T(\lambda+i\varepsilon)-T(\lambda-i\varepsilon)|\le4\cdot10^{-14}$, and $T(\lambda+i\varepsilon)$ decreases to $\gamma(\lambda)$, like
+$\varepsilon$, at ten energies, three of them with $\gamma=0$ (spectrum of multiplicity three). (C) The quasi-periodic
+coefficients of Proposition~\ref{prop:ergodic}, an orbit of length $2000$, at $\lambda=3$, $-8$, $20$, and at $\lambda=5$ with $q_1$ replaced by $12+0.3\,q_1$ and $p$ by $0.3\,p$
+(where $\gamma=0$; the orbit gives $2.5\cdot10^{-4}$): $T(\lambda\pm i\varepsilon)$ by QR steps agree to $4\cdot10^{-4}$, the error of
+the orbit average; $T(\lambda+i\varepsilon)$ decreases, about linearly, for $\varepsilon=0.4,\dots,0.02$, and at $\varepsilon=0.02$
+exceeds $\gamma(\lambda)$, computed by QR steps at real $\lambda$, by $4.5\cdot10^{-4}$ to $1.6\cdot10^{-3}$; and
+$\operatorname{Re}w(\lambda+i\varepsilon)$ from the Weyl solution, a different method, agrees with $T$ to $5\cdot10^{-5}$. Novelty not checked; the literature on
+ergodic operators of higher order was not searched.
 \end{status}
 
 \section{Theorems of Borg type}\label{sec:unique}

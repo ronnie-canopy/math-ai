@@ -58,6 +58,8 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 ## Symbolic
 
 - sympy does not evaluate `int sech^2` over R: substitute `t = tanh`.
+- sympy keeps `conjugate(Derivative(q1(x), x))` even for a real function `q1`: use real symbols for the values of
+  `q_1`, `q_1,x`, `p` at a point when checking a matrix identity.
 
 ## Tools
 

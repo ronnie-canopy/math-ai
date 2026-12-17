@@ -978,3 +978,22 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   integrations, so stable over long chains), not D of the whole chain (the growing solution over a M ~ 200 swamps it).
   (3) The Jacobian copy by copy: the parameters of copy i enter only its own transfer matrices (3 N^2 RK4 integrations per
   Jacobian instead of 3 N^3). (4) In zsh, `set -- $a` does not split words: the first batch of mini runs never started.
+
+## 2026-12-17: the Thouless formula at every real energy (RD: "commit and push, then next math steps")
+
+- Choice: among the open items, isospectral sets for periodic coefficients need McKean, "Boussinesq's equation on the
+  circle" (CPAM 34, 1981), not available (paywalled); the finite-gap version (whether the divisors of Proposition II.3.3
+  fill a component) was already answered by Dubrovin and Natanzon (stale entry removed from CLAUDE.md). Remling and Kotani
+  are long projects. The question left open after Proposition I.5.12 (gamma against the limit of Re w(lam + i eps)) was
+  concrete: Proposition I.5.13 (`prop:thouless`, end of Section 5, no number changed).
+- Proof: Craig and Simon (Duke 50, 1983; read in full, Simon's paper 155) for Schroedinger. For H the top exponent gamma_1 is
+  not symmetric (gamma_1(conj lam) = -gamma_3(lam)); the function T = lim (1/x) E log max(|Phi|, |Phi^-1|) is subadditive,
+  subharmonic, symmetric by the Lagrange identity at lam and conj lam, equal to Re w above the axis (gamma_2 <= 0 there
+  because N_+ has dimension two) and to gamma on the axis (exponents gamma, 0, -gamma). The Thouless formula of
+  Proposition I.5.11(iv) rewritten with the positive measure nu (Re zeta_+ = c_0 + U_0) gives T = c + U on C. Consequences:
+  the formula at every real lam, Re w(lam + i eps) decreasing to gamma, nu without atoms and log-Hoelder, and (a.s., every
+  real lam) all solutions within e^(+-gamma |x|).
+- `spectral/checks/check_thouless_real.py` (44 s on 10 cores): A exact identity; B period one (known case), symmetric to
+  4e-14, decreasing like eps, three energies with gamma = 0; C quasi-periodic, QR exponents and the Weyl solution.
+- Trap: sympy does not know that the derivative of a real function is real (conjugate(Derivative(q1)) stays); use real
+  symbols for the values of q_1, q_1,x, p at a point.
