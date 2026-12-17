@@ -997,3 +997,21 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   4e-14, decreasing like eps, three energies with gamma = 0; C quasi-periodic, QR exponents and the Weyl solution.
 - Trap: sympy does not know that the derivative of a real function is real (conjugate(Derivative(q1)) stays); use real
   symbols for the values of q_1, q_1,x, p at a point.
+
+## 2026-12-17: Kotani theory for H (RD: "The ask is time bound by others. Keep making math progress for now")
+
+- The converse of Proposition I.5.12(iv), open since 2026-12-16, is Theorem I.5.14 (`thm:kotani`, end of Section 5, before
+  Section 6; no number changed). Model: Simon, CMP 89 (1983), paper 168 (read in full); Kotani 1984 not read.
+- Setting: v = jet of psi_- (N_-(lam)), u = jet of chi (N_+(conj lam)); both B-positive; the B-positive lines form a complex
+  2-ball. a = |v_1|^2/B(v,v), b = |u_1|^2/B(u,u), G = i v_1 conj u_1 / B(v,u). Step 1 E[a] = E[b] = gamma/eps (Birkhoff and
+  Proposition I.5.13(i) for b); Step 2 reverse Cauchy-Schwarz for signature (1, 2): Im G <= sqrt(ab) <= (a+b)/2, equality iff
+  [u] = [v]; Step 3 deficit -eps d(gamma/eps)/d eps >= 0, integrable against d eps/eps at almost every E with gamma(E) = 0;
+  Step 4 Fatou for the bounded holomorphic map lam -> [v] into the ball: limits in the open ball and equal (reflectionless).
+  (ii) the a.c. part of E_omega charges every subset of {gamma = 0} of positive measure: Poisson integral of
+  nu(Delta) = ||E(Delta) chi||_HS^2 equals int_{-1}^1 Im G(x, x, lam) dx. (iii) determinism: Privalov for [u], the reflection
+  x -> -x (q_1(-x), -p(-x), lam -> -lam) and the local Borg-Marchenko Theorem I.6.4. (iv) non-deterministic: multiplicity one,
+  and never empty (Theorem I.4.5), unlike Schroedinger where Kotani gives empty a.c. spectrum.
+- Open: whether the multiplicity on {gamma = 0} is three; point spectrum of random H; whether its a.c. spectrum fills R.
+- `spectral/checks/check_kotani.py` (27 s on 10 cores): A constant q_1 = 12, B period one, C quasi-periodic. In C the defect at
+  lam = 5 falls from 3.7e-5 to 4.6e-6 over eps = 0.1 ... 0.01, slower than eps^2 (an assertion of a factor 10 failed; 5 is used).
+

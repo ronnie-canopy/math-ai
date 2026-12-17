@@ -115,7 +115,11 @@ $-\gamma$, and where $\gamma>0$ the absolutely continuous spectrum has multiplic
 there: the theorem of Ishii and Pastur in its form for Schr\"odinger operators does not hold for $H$. The Thouless formula
 holds at every real energy, $\gamma(\lambda)=\lim_{\varepsilon\downarrow0}\operatorname{Re}w(\lambda+i\varepsilon)$, the density of
 states is log-H\"older continuous, and almost surely no solution at any real $\lambda$ grows or decays faster than
-$e^{\gamma(\lambda)|x|}$ (Proposition~\ref{prop:thouless}, by the method of Craig and Simon).
+$e^{\gamma(\lambda)|x|}$ (Proposition~\ref{prop:thouless}, by the method of Craig and Simon). Kotani theory
+(Theorem~\ref{thm:kotani}, after Simon's account of Kotani's theory for Jacobi matrices): with the Weyl functions replaced by lines in the
+ball of $B$-positive lines, $H$ is reflectionless almost everywhere on $\{\gamma=0\}$, its absolutely continuous spectrum contains the
+essential closure of that set, and if it has positive measure the coefficients are deterministic. Non-deterministic coefficients
+give absolutely continuous spectrum of multiplicity one, which is never empty.
 \item The three sheets (Proposition~\ref{prop:sheets}), when a symmetric operator commutes with $H$: the values of
 the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
 function of $\lambda$ whose zeros $\mu_j(x)$ take the place of the Dirichlet eigenvalues; the power sums of the
@@ -2281,9 +2285,9 @@ with respect to the absolutely continuous part of $\rho$.
 
 For coefficients of period one this is contained in Proposition~\ref{prop:avg}(iii) and Proposition~\ref{prop:perres}: the
 spectrum of multiplicity three is the set where all three multipliers have modulus one. The converse of (iv), the
-counterpart of Kotani's theorem, would say that the absolutely continuous spectrum of multiplicity three is the essential
-closure of $\{\gamma=0\}$, and that $\gamma=0$ on a set of positive measure forces the coefficients to be deterministic. It is
-open here. The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
+counterpart of Kotani's theorem, is Theorem~\ref{thm:kotani} below: the absolutely continuous spectrum contains the essential
+closure of $\{\gamma=0\}$, and $\gamma=0$ on a set of positive measure forces the coefficients to be deterministic. Whether the
+multiplicity there is three is open. The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
 Proposition~\ref{prop:ergodic} is Proposition~\ref{prop:thouless} below: they are equal at every real $\lambda$. The difference from the Schr\"odinger case is the exponent $0$: the planes $\mathcal V^+$ and $\mathcal V^-$ of the
 proof always meet, so at every real $\lambda$ there is a solution that grows subexponentially in both directions, whatever
 $\gamma(\lambda)$ is, and the absolutely continuous spectrum of multiplicity one is not excluded by $\gamma>0$; at high
@@ -2421,6 +2425,137 @@ the orbit average; $T(\lambda+i\varepsilon)$ decreases, about linearly, for $\va
 exceeds $\gamma(\lambda)$, computed by QR steps at real $\lambda$, by $4.5\cdot10^{-4}$ to $1.6\cdot10^{-3}$; and
 $\operatorname{Re}w(\lambda+i\varepsilon)$ from the Weyl solution, a different method, agrees with $T$ to $5\cdot10^{-5}$. Novelty not checked; the literature on
 ergodic operators of higher order was not searched.
+\end{status}
+
+\subsection*{Ergodic coefficients: Kotani theory}
+Kotani's theorems for Schr\"odinger operators \cite{Ko84}, in the form Simon gave them for Jacobi matrices
+\cite[Theorems~1 and~3]{Si83}, say that where the Lyapunov exponent vanishes on a set of positive measure the operator is
+reflectionless there, has absolutely continuous spectrum there, and the potential is deterministic. For $H$ the Weyl
+functions $h_\pm$ are replaced by lines of jets. For $\operatorname{Im}\lambda>0$ the space $N_-(\lambda)$ and the space
+$N_+(\bar\lambda)$ of the solutions at $\bar\lambda$ that are square integrable at $+\infty$ are lines; let $v(\lambda)$ and
+$u(\lambda)$ be the jets at $0$ of $\psi_-\in N_-(\lambda)$ and of $\chi\in N_+(\bar\lambda)$, nonzero. Both are positive for $B$,
+because
+\[
+B(\psi_-,\psi_-)(x)=2\operatorname{Im}\lambda\int_{-\infty}^x|\psi_-|^2\,dy,\qquad
+B(\chi,\chi)(x)=2\operatorname{Im}\lambda\int_x^\infty|\chi|^2\,dy
+\]
+by Lemma~\ref{lem:lagrange}. The lines on which $B$ is positive form a ball $\mathbb D\subset\C P^2$ (a complex ball of dimension
+two, in the affine chart of an orthonormal basis for $B$). We call $H$ \emph{reflectionless} at a real $\lambda$ if the limits
+$[v(\lambda+i0)]$ and $[u(\lambda+i0)]$ of the lines exist, lie in $\mathbb D$, and are equal. For $i\partial^3$ this never happens, and
+for $q_1=c>0$, $p=0$ it happens exactly on $|\lambda|<\frac{2}{3\sqrt3}c^{3/2}$, where the spectrum has multiplicity three. For
+Schr\"odinger operators the same definition, with the Wronskian in place of $B$, is $h_+(\lambda+i0)=-\overline{h_-(\lambda+i0)}$.
+
+\begin{theorem}\label{thm:kotani}
+Keep the setting of Proposition~\ref{prop:ergodic}, and let $A=\{\lambda\in\R:\gamma(\lambda)=0\}$.
+\begin{enumerate}
+\item[(i)] For $P$-almost every $\omega$, $H_\omega$ is reflectionless at almost every $\lambda\in A$.
+\item[(ii)] For $P$-almost every $\omega$, $\operatorname{Im}G_{H_\omega}(0,0,\lambda+i0)>0$ for almost every $\lambda\in A$. So the absolutely continuous spectrum
+of $H_\omega$ contains the essential closure of $A$; with Proposition~\ref{prop:ip}(iv), the absolutely continuous spectrum of multiplicity two
+or three lies in the essential closure of $A$, which lies in the absolutely continuous spectrum.
+\item[(iii)] If $A$ has positive measure, the coefficients are deterministic: there is a set $\Omega_0$ of full measure such that
+two $\omega,\omega'\in\Omega_0$ whose coefficients agree on $(-\infty,0]$ have the same coefficients on $\R$.
+\item[(iv)] If the coefficients are not deterministic, then $\gamma>0$ almost everywhere, and for $P$-almost every $\omega$ the
+absolutely continuous spectrum of $H_\omega$ has multiplicity one; it contains $\{|\lambda|\ge CM^3\}$, where it is the whole spectrum.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $\lambda=E+i\varepsilon$, $\varepsilon>0$, and
+\[
+a=\frac{|v_1|^2}{B(v,v)},\qquad b=\frac{|u_1|^2}{B(u,u)},\qquad G=G_{H_\omega}(0,0,\lambda)=\frac{i\,v_1\overline{u_1}}{B(v,u)} ,
+\]
+which do not depend on the normalization of $v$ and $u$ (the last formula is Lemma~\ref{lem:weyl}).
+
+\emph{Step 1: $\mathbb E[a]=\mathbb E[b]=\gamma(\lambda)/\varepsilon$.} With $a(x)$ defined by the jets at $x$, $a(x,\omega)=a(0,T_x\omega)$ and
+$(\log B(\psi_-,\psi_-))_x=2\varepsilon a(x)$. Since $|w(x)|\le C\|\psi_-\|_{L^2(x-1,x)}$ for the jet $w$ (as in the proof of
+Proposition~\ref{prop:ip}(iv)), $a\le C/\varepsilon$, and $\frac1x\log B(\psi_-,\psi_-)(x)\to2\gamma(\lambda)$ by Proposition~\ref{prop:ergodic}(ii);
+Birkhoff's theorem gives $\mathbb E[a]=\gamma/\varepsilon$. In the same way $(\log B(\chi,\chi))_x=-2\varepsilon b(x)$, and $\chi$ decays at $+\infty$ at the
+rate $T(\bar\lambda)=T(\lambda)=\gamma(\lambda)$ of Proposition~\ref{prop:thouless}(i): at $\bar\lambda$ the exponents are those at $\lambda$ with
+the opposite signs, and $N_+(\bar\lambda)$ is the line of the one negative exponent. So $\mathbb E[b]=\gamma/\varepsilon$.
+
+\emph{Step 2: the inequality.} $B$ has signature $(1,2)$, so for $B(v,v)>0$ it is negative definite on the $B$-orthogonal complement of
+$v$; writing $u=cv+n$ with $n$ in this complement gives $|B(v,u)|^2\ge B(v,v)B(u,u)$, with equality only if $[u]=[v]$. Hence
+\[
+\operatorname{Im}G\le|G|\le\sqrt{ab}\le\tfrac12(a+b),
+\]
+with equality throughout only if $[u]=[v]$.
+
+\emph{Step 3: the deficit.} By Proposition~\ref{prop:ergodic}(iii), $\partial_\varepsilon\gamma(E+i\varepsilon)=\operatorname{Re}(iw')=f(\varepsilon)$ with
+$f(\varepsilon)=\mathbb E[\operatorname{Im}G]$. By Steps~1 and~2 the deficit $d(\varepsilon)=\mathbb E[\frac12(a+b)-\operatorname{Im}G]$ is
+$\gamma/\varepsilon-f=-\varepsilon\,\partial_\varepsilon(\gamma/\varepsilon)\ge0$. Let $E\in A$ be such that the Herglotz function $\mathbb E[G]$ has a finite
+boundary value at $E$ (almost every $E$). Since $\gamma(E+i\varepsilon)\downarrow\gamma(E)=0$ (Proposition~\ref{prop:thouless}(ii)),
+$\gamma(E+i\varepsilon)/\varepsilon=\frac1\varepsilon\int_0^\varepsilon f$ tends to $\operatorname{Im}\mathbb E[G](E+i0)<\infty$. Then
+$\int_0^1d(\varepsilon)\,d\varepsilon/\varepsilon=\lim_{\delta\downarrow0}\gamma(E+i\delta)/\delta-\gamma(E+i)<\infty$, so $d(\varepsilon_n)\to0$ along a
+sequence $\varepsilon_n\downarrow0$, and $\mathbb E[a(E+i\varepsilon_n)]$ stays bounded.
+
+\emph{Step 4: boundary values.} For fixed $\omega$, $\lambda\mapsto[v(\lambda)]$ is a holomorphic map of the upper half plane into
+$\mathbb D$, and $\lambda\mapsto[u(\lambda)]$ an antiholomorphic one, since $N_+(\bar\lambda)$ is the $B$-orthogonal complement of $N_+(\lambda)$. In
+the chart of $\mathbb D$ both are bounded, so by Fatou's theorem they have limits at almost every real $E$, also along every vertical
+sequence. By Fubini's theorem, for almost every $E$ the limits exist for almost every $\omega$. The limit line is that of the jet of a
+solution at $E$, and by stationarity the probability that its first component vanishes is the same at every $x$; for each $\omega$ it vanishes
+only at isolated $x$, because a solution that vanishes at the points of a convergent sequence vanishes with its first two derivatives at the limit.
+So the first components of the limits are not zero, almost surely. By Fatou's lemma $\mathbb E[\liminf_na(E+i\varepsilon_n)]<\infty$, and since
+$a\to\infty$ at a line on the boundary of $\mathbb D$ with $v_1\ne0$, the limit of $[v]$ lies in $\mathbb D$; so does that of $[u]$. On
+$\mathbb D\times\mathbb D$, with nonzero first components, $\frac12(a+b)-\operatorname{Im}G$ is continuous, so by Fatou's lemma again it
+vanishes at the limits for almost every $\omega$. By Step~2 the limits are equal. This is (i).
+
+(ii) At such $E$ and $\omega$, $\operatorname{Im}G(E+i0)=a(E+i0)>0$. The same holds at every $x$ except isolated points: the
+jets at $x$ are $\Phi(x,\lambda)v$ and $\Phi(x,\lambda)u$, $\Phi$ is continuous up to $\varepsilon=0$, and at real $E$ it preserves $B$, so the
+limit lines at $x$ exist, lie in $\mathbb D$ and are equal; and $G_{H_\omega}(x,x,\lambda)=i\,v_1(x)\overline{u_1(x)}/B(v,u)$ with $B(v,u)$
+independent of $x$. To pass to the spectrum, let $\chi$ be the indicator of $[-1,1]$, $E_\omega(\cdot)$ the spectral projections of
+$H_\omega$, $(e_j)$ an orthonormal basis of $L^2$, and $\nu(\Delta)=\|E_\omega(\Delta)\chi\|_{HS}^2=\sum_j\mu_{\chi e_j}(\Delta)$, with
+$\mu_f$ the spectral measure of $f$. With $R=(H_\omega-\lambda)^{-1}$ and $\operatorname{Im}G_{H_\omega}(x,x,\lambda)=
+\varepsilon\int|G_{H_\omega}(x,y,\lambda)|^2dy$ (the proof of Proposition~\ref{prop:ip}(iv)),
+\[
+\int_{-1}^1\operatorname{Im}G_{H_\omega}(x,x,E+i\varepsilon)\,dx=\varepsilon\|\chi R\|_{HS}^2=\sum_j\int\frac{\varepsilon\,d\mu_{\chi e_j}(t)}{|t-\lambda|^2}
+=\int\frac{\varepsilon\,d\nu(t)}{(t-E)^2+\varepsilon^2} .
+\]
+At $\lambda=i$ this shows $\int d\nu/(1+t^2)<\infty$, so the right side is the Poisson integral of $\nu$, which tends to $\pi$ times
+the density of the absolutely continuous part of $\nu$ at almost every $E$. Let $K\subset A$ have positive measure, and let $S$ be a null
+set with $E_\omega(\R\setminus S)$ the absolutely continuous part of $E_\omega$. If $E_\omega(K)$ had no absolutely continuous part,
+then $E_\omega(K\setminus S)=0$, so $\nu(K\setminus S)=0$ and the left side would tend to zero at almost every $E\in K$; but by Fatou's
+lemma its lower limit is at least $\int_{-1}^1\operatorname{Im}G_{H_\omega}(x,x,E+i0)\,dx>0$ at almost every $E\in A$, for almost every
+$\omega$ (Fubini). So the absolutely continuous part of $E_\omega$ charges every subset of $A$ of positive measure.
+
+(iii) Let $\Omega_0$ be the set of $\omega$ for which (i) holds on $A$ minus a null set, and let $\omega,\omega'\in\Omega_0$ have the same
+coefficients on $(-\infty,0]$. Then $[v]$ is the same for both, since $N_-(\lambda)$ depends only on the coefficients on $(-\infty,0]$, and by (i)
+the boundary values of $[u]$ agree on a subset of $A$ of positive measure. Bounded holomorphic functions on a half plane whose boundary values
+agree on a set of positive measure are equal (Privalov's uniqueness theorem); so $[u(\lambda)]$ is the same for all $\operatorname{Im}\lambda>0$. The
+reflection $x\mapsto-x$ takes $H$ to the operator with the coefficients $q_1(-x)$, $-p(-x)$, takes $\lambda$ to $-\lambda$, and takes
+$N_+(\bar\lambda)$ to the space $N_-(-\bar\lambda)$ of the reflected operator, with the jets $(u_1,-u_2,u_3)$. So the Weyl functions of the half line
+$(-\infty,0]$ of the reflected operators agree, and by Theorem~\ref{thm:localbm} the reflected coefficients agree on $(-\infty,0]$: the
+coefficients agree on $[0,\infty)$.
+
+(iv) By (iii), $A$ is a null set. By Proposition~\ref{prop:ip}(iv) the absolutely continuous spectrum has multiplicity at most one
+almost everywhere, and by Theorem~\ref{thm:ac}(iv), (v) the spectrum on $|\lambda|\ge CM^3$ is absolutely continuous with a spectral
+density of rank one.
+\end{proof}
+
+For Schr\"odinger operators (iv) would say that the absolutely continuous spectrum is empty \cite[Theorems~0 and~3]{Si83}. For
+$H$ it never is: the one oscillating solution of $i\partial^3$ at each real energy carries absolutely continuous spectrum of
+multiplicity one at high energy whatever the coefficients are, and randomness can only remove the multiplicity that comes from
+$\gamma=0$. Whether $H$ with non-deterministic coefficients has any point spectrum, and whether its absolutely continuous spectrum
+fills $\R$, are left open; the count of conditions after Proposition~II.\ref{II-prop:cs} (an eigenvalue costs two real
+conditions on the coefficients of compact support) suggests that eigenvalues are rare. Also open is whether the multiplicity on
+$A$ is three, as it is for constant and periodic coefficients; (ii) gives only that it is at least one.
+
+\begin{status}
+Proved above; added on 2026-12-17. Simon \cite{Si83} was read on 2026-12-17 (Simon's page, paper 168): the identities (1.2)
+to (1.5) of Kotani, Theorem~2.6 and Section~3 are the model for Steps~1 to~4; the facts on Herglotz functions are those listed in
+its Section~3. Kotani's own paper \cite{Ko84} was not read. Kotani and Simon \cite{KS88} carried the theory to strips, where the form on
+the jets is symplectic; whether their methods cover a Hermitian form of signature $(1,2)$, as here, was not checked beyond their
+Theorems~5.4 and~7.2. Tested by the script \texttt{check\_kotani.py} in \texttt{spectral/checks}, with
+the defect $1-B(v,v)B(u,u)/|B(v,u)|^2\in[0,1)$, which is zero only if $[u]=[v]$. (A) $q_1=12$, $p=0$ (the roots in closed form):
+$a=b=\gamma/\varepsilon$ to $10^{-9}$, the inequalities of Step~2, and at $\lambda=5$ (multiplicity three) the defect is $3.0\cdot10^{-5}$,
+$3.0\cdot10^{-7}$, $3.0\cdot10^{-9}$ for $\varepsilon=0.1$, $0.01$, $0.001$; at $\lambda=20$ ($\gamma>0$) it tends to $1$: the lines
+go to the boundary of $\mathbb D$. (B) Period one, $q_1$ and $p$ of the test of Proposition~\ref{prop:thouless} scaled by $0.3$ and $q_1$
+shifted by $12$, the lines from the Floquet multipliers: the average of $a$ over a period is $\log|\rho|/\varepsilon$ to $10^{-6}$ (Step~1),
+the defect falls like $\varepsilon^2$ to $2\cdot10^{-9}$ and $6\cdot10^{-9}$ at $\lambda=2$, $9$, and tends to $1$ at $\lambda=25$. (C)
+Quasi-periodic coefficients $q_1=12+0.3(2\cos2\pi x+1.5\cos2\pi\sqrt2x)$, $p=0.3(\sin2\pi x+0.7\cos(2\pi\sqrt2x+0.3))$, with the
+lines found by integrating the dominant direction from $\mp40/\varepsilon$: at $\lambda=5$ the defect at $x=0$ is $3.7\cdot10^{-5}$, $1.5\cdot10^{-5}$, $4.6\cdot10^{-6}$ for $\varepsilon=0.1$, $0.03$, $0.01$, at $\lambda=25$ it is $1$; the average of
+$a$ over $[0,50]$ at $\varepsilon=0.1$ is $0.0872$ and $11.973$, against $T(\lambda)/\varepsilon=0.0877$ and $11.974$ from QR steps along an orbit of
+length $4000$ (Step~1). The script does not test (iii) and (iv). Fatou's theorem, Privalov's theorem and the boundary values of Poisson
+integrals of measures are used without reference. Novelty not checked; the literature on ergodic operators of higher order was not searched.
 \end{status}
 
 \section{Theorems of Borg type}\label{sec:unique}
@@ -3111,6 +3246,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{Pa80} L. A. Pastur, \emph{Spectral properties of disordered systems in the one-body approximation}, Comm. Math. Phys. \textbf{75} (1980), 179--196.
 \bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
 \bibitem{Si82} B. Simon, \emph{Schr\"odinger semigroups}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 447--526.
+\bibitem{Si83} B. Simon, \emph{Kotani theory for one dimensional stochastic Jacobi matrices}, Comm. Math. Phys. \textbf{89} (1983), 227--234.
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
 \bibitem{Th72} D. J. Thouless, \emph{A relation between the density of states and range of localization for one dimensional random systems}, J. Phys. C \textbf{5} (1972), 77--81.
 \end{thebibliography}
