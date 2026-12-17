@@ -187,6 +187,7 @@ Not tested numerically:
 | `check_embedded.py` | Proposition 5.13 (coefficients of compact support with an eigenvalue at a prescribed real energy): the formulas q_1 = 3 t^2 - s^2 - 2 s' and p = -lambda_0 - 2 s^2 t - 2 t^3 - 3 s t' - s' t - t'' for arbitrary functions s, t; the soliton as a special case | exact for the formulas; for three choices with lambda_0 = -8, 3, -2, D(lambda_0) and alpha(lambda_0) from the differential equation alone vanish to 4e-12, and the Levinson-type formula counts one eigenvalue (1 min) |
 | `check_transform.py` | Theorem 6.8 and Propositions 6.9, 6.10 (double commutation for H, what xi at one point does not see, eigenvalues at prescribed real energies, N solitons): the identities for arbitrary coefficients; the periodic example q_1 = 9 r^2 (2 cos t - 1)/(2 - cos t)^2, p = 0 with xi(., 0) = xi_0 and the Floquet multipliers of i d^3; a general periodic background; a decaying example; two added eigenvalues; the 2^3 choices for N = 3 | exact for the identities and the example; Green's functions from Weyl solutions or the monodromy matrix of the new operator alone, 1e-11 or better; residues 1e-7 |
 | `check_control.py` | Theorem 5.14 (transfer matrices at finitely many real energies prescribed arbitrarily; any finite set of nonzero real eigenvalues for coefficients with support in any given interval): the equation as a control system in the jets (u, u', u'' + q_1 u/2), the relations of the proof, the generated Lie algebra for up to four energies; pairs with support in [-3/2, 3/2] and the eigenvalues {-8, 3} and {-8, 3, 20}; prescribed values of D at two energies | exact for the algebra; numerical for the examples (D/beta below 1e-10, number of eigenvalues 2.000000000 and 3.000000000) |
+| `check_exact.py` | Proposition 5.15 (the transfer matrices at different real energies vary independently unless an operator of an order not divisible by 3 commutes with L_3; the rank is 8N minus the number of such orders up to 3N - 4) and Theorem 5.16 (exactly prescribed eigenvalues for compact support): the identities of the proof; ranks for zero, constant, genus-one, genus-four and polynomial coefficients, N = 1, ..., 6; the rank for compact support; an eigenvalue removed with two others kept | exact for the identities and the 36 ranks; numerical for the rest (number of eigenvalues 3.000000000 before, 2.000000000 after) |
 
 State on 2026-12-15 (second session):
 
@@ -452,5 +453,15 @@ State on 2026-12-16 (Windows PC, after pulling the work done on the Mac):
   elements of the group (isomorphic to SU(1,2)) that preserves the Lagrange form. So any finite set of nonzero real
   numbers consists of eigenvalues of `H`, and the values `D(lambda_j)` can be prescribed, on any interval. The proof is
   self-contained, by control theory on Lie groups. It does not exclude further eigenvalues. Test: `check_control.py`.
+- Exactly prescribed eigenvalues for compact support (RD, 2026-12-16: "continue with the next open math item").
+  Proposition 5.15 (`prop:onto`) and Theorem 5.16 (`thm:exact`), the last numbered items of Section 5; no earlier number changed.
+  - Proposition 5.15: at different real energies `lambda_1, ..., lambda_N` the transfer matrices vary independently under small changes
+    of `q_1`, `p`, unless an operator of an order not divisible by 3 commutes with `L_3`. The rank of the derivative is `8N - nu_N`, where
+    `nu_N` is the number of orders `m <= 3N - 4`, not divisible by 3, of commuting operators; for a nonsingular curve of genus `g`
+    it is `6N + 2 + g` for large `N`.
+  - Theorem 5.16: every finite set of nonzero real numbers is exactly the set of eigenvalues of `H` for suitable smooth
+    coefficients with support in any given interval. Coefficients without eigenvalues contain an open dense set, and an
+    eigenvalue persists only on a submanifold of codimension two. This proves the count of conditions made after Proposition 5.12.
+  - Test: `check_exact.py`.
 
 The list of next steps, gaps and possible generalizations is in `CLAUDE.md`, under "Next steps for the second paper".

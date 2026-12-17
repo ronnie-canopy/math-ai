@@ -434,7 +434,7 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       **Embedded eigenvalues** (proved for other coefficients by Proposition 5.13, below; here numerical): for even coefficients `D = 0` is the two real conditions
       `Re psi'(0)/psi(0) = 0`, `Im psi''(0)/psi(0) = 0`, and for `q_1 = s bump(x/a)`, `p = 2 bump(x/a)`, `a = 3/2`, the
       script finds `lam = -19.5957892927`, `s = 36.0844744518`, with exactly one eigenvalue by the Levinson count.
-      For typical coefficients none is expected (a count of conditions, not a theorem: codimension two).
+      For typical coefficients there is none (codimension two; a theorem since Theorem 5.16).
       A slip to avoid: solving `D = 0` over two real parameters by least squares on `(Re D, Im D)` is degenerate,
       because by (i) `Re(zeta^2 conj(beta) D) >= 0` near a zero; solve the two conditions above instead.
       Not done: wave operators (so "T is the scattering matrix" is not proved); Krein's general theory was not
@@ -533,8 +533,8 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       coefficients with a given `xi(., x_0)`; solitons on a background of positive genus (Proposition 6.9 gives them, but
       the count for `xi(., x_0)` was not done).
   - Then (RD: "continue with compact support"): Theorem 5.14 (`thm:control`, subsection "Any finite set of eigenvalues, on any
-    interval", before the remark on a reflectionless class; no earlier number changed), `check_control.py`. Not committed when
-    this note was written.
+    interval", before the remark on a reflectionless class; no earlier number changed), `check_control.py`. Committed as
+    `96def32`.
     - In the jets `v = (u, u', u'' + q_1 u / 2)` the equation is `v' = (E - lambda Y - (q_1/2) X - p Y) v` with constant
       matrices in su(1,2), so `q_1` and `p` are the controls of a system on `SU(1,2)^N`, one factor for each energy. Every
       position can be reached on any interval, with smooth controls of compact support.
@@ -542,9 +542,21 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
       semigroup; large controls give the directions `X`, `Y`, `H = diag(1, 0, -1)`, `E` in both senses and `-Lambda Y` in one
       sense; the average of `Ad(k) Y` over the maximal compact subgroup generates circles, so recurrence reverses it; the
       different `lambda_j` give all of `su(1,2)^N` (Vandermonde). Then a control at which the endpoint map is a submersion.
-    - Open: exactly the prescribed eigenvalues and no others (the examples found numerically have no others).
+    - Exactly the prescribed eigenvalues and no others: Theorem 5.16, next item.
     - Related, only first pages read: Papanicolaou, arXiv:2110.00739 (fourth order, compact support). Not read: Jurdjevic and
       Sussmann (1972), Jurdjevic and Kupka (1981).
+  - Then (RD: "continue with the next open math item"): Proposition 5.15 (`prop:onto`) and Theorem 5.16 (`thm:exact`), subsection
+    "Independent energies, and exactly prescribed eigenvalues", before the remark on a reflectionless class; no earlier number
+    changed. `check_exact.py` (needs python-flint). Committed on 2026-12-16.
+    - The idea: a linear relation between the energies is `sum F_j = sum G_j = 0` for solutions `(F_j, G_j)` of the linear equations
+      `E_1 = E_2 = 0` of the first paper at `z_j = -i lambda_j`. These are `K(F, G) = 3z (F_x, -G_x)` with `K` free of `z`, so
+      `U(z) = sum_j prod_{l != j} (z - z_l) (F_j, G_j)` solves them for every `z`: it is a commuting operator. So the rank of the
+      derivative is `8N - #{m <= 3N - 4, 3 not dividing m, some operator of order m commutes with L_3}`. Coefficients of compact support
+      are not analytic, so by Lemma 2.5 no operator commutes and the rank is `8N`.
+    - Then unwanted eigenvalues are removed one by one: the null lines form a 3-sphere, the curve `gamma(lambda)` in it meets the
+      eigenvalue point transversally to a suitable change of the coefficients, and `n(0) != 0` keeps eigenvalues away from zero.
+    - A slip to avoid: in the numerical removal, prescribe the coordinate `gamma`, not the value of `D`, which is badly scaled.
+    - Open: formulas (as in Proposition 5.13) for more than one eigenvalue; the same theorem for other operators of odd order.
   - Notation (RD, 2026-12-16: "switch both papers to the q_{1,x} notation", as in the 1999 papers). In both `.tex` files the
     x-derivatives of `q_0`, `q_1` and `p` are subscripts (`q_{1,x}`, `q_{1,xx}`, `p_x`; `q_{1,x}^\sharp`); `q_1^{(m)}` stays for a
     general order. Then (RD, the same day: "convert F', G' and psi' to subscripts too"): `F_x`, `G_{xx}`, `psi_x`, `psi^*_x` in both
@@ -553,7 +565,7 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
     Proposition 5.13), vectors and matrices (`w'`, `J'`, `\Pi'`) and `B(u, v)'`. The scripts, the README and the older notes in
     this file still write `q_1'`, which means the same.
   - Statements of the second paper that are still made without a full written proof: none known, apart from what
-    each status note marks (for example the count of conditions and the numerical eigenvalue in the discussion of
+    each status note marks (for example the numerical eigenvalue in the discussion of
     Proposition 5.12). Open questions, as opposed to unproven statements: the zeros of `\mathcal N` in
     Proposition 5.10; the set of all bounded coefficients with a given `xi(., x_0)`; whether the regular divisors of Proposition 6.6 fill whole
     components of the real torus. Every "Novelty not checked" note waits for the literature (item 1).
@@ -646,7 +658,7 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     as the eigenvalues of `H`, the spectral shift function and a Levinson-type formula. Since Proposition 5.13
     (2026-12-16): coefficients of compact support with an eigenvalue at any prescribed nonzero energy. The decaying
     soliton (Proposition 6.7) is one explicit example without compact support; since Proposition 6.9 any finite set of
-    nonzero eigenvalues occurs for exponentially decaying coefficients, and since Theorem 5.14 for compact support in any interval. Left open: general coefficients that
+    nonzero eigenvalues occurs for exponentially decaying coefficients, and since Theorems 5.14 and 5.16 for compact support in any interval, exactly. Left open: general coefficients that
     decay without compact support; wave operators; a formula for `int (xi - xi_0) dx`; the comparison with the
     scattering data of Deift, Tomei and Trubowitz (Comm. Pure Appl. Math. 35, 1982), which was not read.
 13. Done on 2026-12-16 for odd order at high energy (Section 8); order 7 is tested since the same day. Left open: the

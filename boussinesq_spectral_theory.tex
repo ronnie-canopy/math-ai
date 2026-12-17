@@ -109,9 +109,10 @@ the eigenvalues of $H$, finitely many and simple, embedded in the continuous spe
 bounded solution and no reflection; $\frac1\pi\arg D(\lambda+i0)$ is the spectral shift function of Krein, and the
 total time delay counts the eigenvalues, as in Levinson's theorem. Eigenvalues do occur: for every real
 $\lambda_0\ne0$ we give explicit coefficients of compact support with the eigenvalue $\lambda_0$
-(Proposition~\ref{prop:embedded}), and every finite set of real numbers other than $0$ consists of eigenvalues of $H$ for suitable smooth
-coefficients with support in any given interval (Theorem~\ref{thm:control}). The proof is by control theory: the transfer matrices at finitely many
-real energies can be prescribed arbitrarily.
+(Proposition~\ref{prop:embedded}), and every finite set of real numbers other than $0$ is the set of the eigenvalues of $H$ for suitable smooth
+coefficients with support in any given interval (Theorems~\ref{thm:control} and~\ref{thm:exact}). The proof is by control theory: the transfer matrices at finitely many
+real energies can be prescribed arbitrarily, and they vary independently of each other unless an operator of an order not divisible by $3$ commutes with $L_3$
+(Proposition~\ref{prop:onto}). For most coefficients there is no eigenvalue: an eigenvalue costs two real conditions.
 \item The three sheets (Proposition~\ref{prop:sheets}), when a symmetric operator commutes with $H$: the values of
 the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
 function of $\lambda$ whose zeros $\mu_j(x)$ take the place of the Dirichlet eigenvalues; the power sums of the
@@ -2342,7 +2343,7 @@ $n=3\zeta^2$, $m=2$ and $N=0$.
 \emph{Eigenvalues do occur, but not for typical coefficients.} By (i) the vector $(D,\alpha,\beta)$ lies on the cone
 $k^2|\alpha|^2=2\operatorname{Re}(\zeta^2D\bar\beta)$ in $\C^3$, and on this cone $D=0$ forces $\alpha=0$: there,
 $D=0$ is three real conditions and not two. With the one real unknown $\lambda$ this leaves two real conditions on
-the coefficients. This is a count and not a theorem. If $q_1$ and $p$ are even, then
+the coefficients. This is a count; Theorem~\ref{thm:exact}(iii) makes it a theorem. If $q_1$ and $p$ are even, then
 $\chi(x)=\overline{\psi(-x)}$, and $B(\psi,\chi)$ at $x=0$, with $B(\psi,\psi)=0$, gives
 \[
 3\zeta^2D=\psi(0)^2\bigl(2r^2+2i(w+ry)\bigr),\qquad\frac{\psi_x(0)}{\psi(0)}=r+iy,\quad
@@ -2574,7 +2575,8 @@ $(-a,a)$, is smooth with compact support, and its transfer matrices are $g_1,\do
 \end{proof}
 
 So for coefficients of compact support the eigenvalues inside the continuous spectrum can be prescribed: any finite set of real numbers other than
-$0$ (which is never an eigenvalue), on any interval. The theorem does not say that $H$ has no other eigenvalues. It also shows how little finitely many energies determine: the whole transfer
+$0$ (which is never an eigenvalue), on any interval. The theorem does not say that $H$ has no other eigenvalues; that this can be
+arranged too is Theorem~\ref{thm:exact}. It also shows how little finitely many energies determine: the whole transfer
 matrix at finitely many real $\lambda$, so also the phase $T=\bar D/D$ there, is arbitrary. For one
 energy, Proposition~\ref{prop:embedded} gives formulas; here the proof gives none, and for a small interval the coefficients are large.
 
@@ -2597,7 +2599,162 @@ Proposition~\ref{prop:cs}(v) gives $2.000000000$ eigenvalues; coefficients of th
 $D(-8)=0.5+0.8i$, $D(3)=-0.3+1.1i$. The limits in Step 1 have no numerical test.
 The method is that of control theory on Lie groups (Jurdjevic and Sussmann \cite{JS}, Jurdjevic and Kupka \cite{JK}; neither was read, and the proof above does not use
 them). For fourth-order operators Papanicolaou \cite{Pa} gives examples with eigenvalues in the continuous spectrum, also for coefficients of compact support (first pages read). A web search found no result of this
-kind for odd order; it was short, and nothing is claimed as new. Open: whether the eigenvalues can be prescribed exactly, with no others.
+kind for odd order; it was short, and nothing is claimed as new. That the eigenvalues can be prescribed exactly, with no others, is Theorem~\ref{thm:exact}.
+\end{status}
+
+\subsection*{Independent energies, and exactly prescribed eigenvalues}
+Theorem~\ref{thm:control} does not exclude further eigenvalues. To remove them we need to know at which coefficients the transfer
+matrices at several energies can be varied independently of each other. The answer is a statement about commuting operators.
+
+Let $q_1$, $p$ be smooth and real on an interval $[b,c]$, let $\lambda_1,\dots,\lambda_N$ be different real numbers, and let
+$\Phi_j(x)$ be the solution of \eqref{eq:canonical} at $\lambda_j$ with values in $G$ and $\Phi_j(b)=1$. Let $V\subset\mathfrak g^N$ be the real span of
+\[
+\bigl(\Phi_j(x)^{-1}\mathsf X\,\Phi_j(x)\bigr)_{j=1}^N,\qquad\bigl(\Phi_j(x)^{-1}\mathsf Y\,\Phi_j(x)\bigr)_{j=1}^N,\qquad b\le x\le c .
+\]
+By the formula at the beginning of Step 2 above, the derivative of $(q_1,p)\mapsto(\Phi_j(c))_j$, multiplied by $(\Phi_j(c)^{-1})_j$ from the left, has the range $V$. The
+variations in $C_c^\infty((b,c))$ suffice for this, because the two families are continuous in $x$ and $V$ has finite dimension.
+
+\begin{proposition}\label{prop:onto}
+\begin{enumerate}
+\item[(i)] $\dim V=8N-\nu_N$, where $\nu_N$ is the number of integers $m\le3N-4$, not divisible by $3$, for which there is a differential operator of order
+$m$ on $(b,c)$ that commutes with $L_3$.
+\item[(ii)] If no operator of an order not divisible by $3$ commutes with $L_3$ on $(b,c)$, in particular if $q_1$ and $p$ are not both real analytic on
+$(b,c)$, then $V=\mathfrak g^N$ for all $N$ and all $\lambda_1,\dots,\lambda_N$. If there is such an operator, then $V\ne\mathfrak g^N$ for all large $N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The form $\operatorname{tr}(ZW)$ is real and nondegenerate on $\mathfrak g$, so $8N-\dim V$ is the dimension of the space of the
+$(Z_j)\in\mathfrak g^N$ with $\sum_j\operatorname{tr}(Z_jW_j)=0$ for all $(W_j)\in V$. Put $\Pi_j(x)=\Phi_jZ_j\Phi_j^{-1}$. It is a solution with values in $\mathfrak g$ of
+\begin{equation}\label{eq:Pij}
+\Pi_j'=[A_j,\Pi_j],\qquad A_j=\mathsf E-\lambda_j\mathsf Y-\tfrac12q_1\mathsf X-p\,\mathsf Y,
+\end{equation}
+and every such solution arises in this way. The change from the jets $(u,u',u'')$ to those of \eqref{eq:canonical} is
+$1+\frac12q_1e_{31}$ with the matrix unit $e_{31}$, and it does not change the $(1,3)$ entry of a matrix nor the sum of its $(1,2)$ and $(2,3)$ entries. So by the first
+remark after the equations $E_1=E_2=0$ in \cite[Section 3]{Dpaper}, $\Pi_j$ is determined by $F_j=(\Pi_j)_{13}$ and
+$G_j=\frac12\bigl((\Pi_j)_{12}+(\Pi_j)_{23}\bigr)$, and \eqref{eq:Pij} means that $(F_j,G_j)$ satisfies the linear equations $E_1=E_2=0$ at $z_j=-i\lambda_j$. They have
+the form
+\begin{equation}\label{eq:pencil}
+\mathcal K(F,G)=3z\,(F_x,-G_x),
+\end{equation}
+where the linear differential operator $\mathcal K$ does not contain $z$. Since $\operatorname{tr}(\Pi_j\mathsf X)=2G_j$ and $\operatorname{tr}(\Pi_j\mathsf Y)=iF_j$, the condition on $(Z_j)$ is
+\begin{equation}\label{eq:sums}
+\sum_jF_j=0,\qquad\sum_jG_j=0\qquad\text{on }[b,c].
+\end{equation}
+
+\emph{From $N$ energies to all energies.} Given such $(F_j,G_j)$, let
+\begin{equation}\label{eq:Uz}
+U(z)=\sum_{j=1}^N\prod_{l\ne j}(z-z_l)\,(F_j,G_j) .
+\end{equation}
+This is a polynomial in $z$ of degree at most $N-2$, because its coefficient of $z^{N-1}$ is zero by \eqref{eq:sums}. With $J_0(F,G)=3(F_x,-G_x)$,
+\[
+(\mathcal K-zJ_0)\,U(z)=\sum_j\prod_{l\ne j}(z-z_l)\,(z_j-z)\,J_0(F_j,G_j)=-\prod_l(z-z_l)\,J_0\sum_j(F_j,G_j)=0 .
+\]
+So $U(z)$ satisfies $E_1=E_2=0$ for every $z$. Conversely let $U$ be a polynomial solution of \eqref{eq:pencil} for all $z$, of degree at most $N-2$. Then
+$(F_j,G_j)=U(z_j)/\prod_{l\ne j}(z_j-z_l)$ satisfies \eqref{eq:pencil} at $z_j$, and \eqref{eq:sums} holds, since $\sum_jU(z_j)/\prod_{l\ne j}(z_j-z_l)$ is the coefficient of $z^{N-1}$
+in $U$ by Lagrange's interpolation formula. These two maps are inverse to each other.
+
+\emph{Reality.} $\Pi\in\mathfrak g$ implies that $F=\Pi_{13}$ is imaginary and $\Pi_{23}=\overline{\Pi_{12}}$, so $G$ is real. Conversely, if $\Pi$ satisfies
+\eqref{eq:Pij} and has trace zero, so does $-\mathbf B_0^{-1}\Pi^*\mathbf B_0$, where $\mathbf B_0$ is the matrix of $B_0$, and the functions $F$, $G$ that belong to it are $-\bar F$, $\bar G$. So $\Pi\in\mathfrak g$ if and only if
+$F$ is imaginary and $G$ is real. Because $\prod_{l\ne j}(z_j-z_l)$ is a real multiple of $(-i)^{N-1}$, the condition on $U$ is that $i^{N-1}U(-i\lambda)$ is in $i\R\times\R$ for $\lambda=\lambda_1,\dots,\lambda_N$,
+hence for all real $\lambda$, as its degree is less than $N$. The polynomial solutions of degree at most $N-2$ form a complex vector space $\mathcal U_N$, and this condition describes the fixed points of an antilinear involution of it. So
+$8N-\dim V=\dim_\C\mathcal U_N$.
+
+\emph{Commuting operators.} Let $0\ne U=\sum_{i\le d}(F_i,G_i)z^i\in\mathcal U_N$ with $(F_d,G_d)\ne0$. The coefficient of $z^{d+1}$ in \eqref{eq:pencil} shows that $F_d$ and $G_d$
+are constant. Let $\widetilde G_i=G_i-\frac12F_{i,x}$ and $H_i=\frac16F_{i,xx}+\frac23q_1F_i-G_{i,x}$, as in \cite[Section 3]{Dpaper}. The operator
+$P=\sum_i(F_i\partial^2+\widetilde G_i\partial+H_i)L_3^i$ maps $\ker(L_3-z)$ to itself for every $z$, so $[P,L_3]$ vanishes on all these spaces and is zero.
+The order of $P$ is $3d+2$ if $F_d\ne0$ and $3d+1$ if $F_d=0$; it is at most $3(N-2)+2=3N-4$ and not divisible by $3$. Conversely let $P$ have
+the order $m\le3N-4$, not divisible by $3$, and commute with $L_3$. Its leading coefficient is constant. Division by $L_3$ gives
+$P=\sum_i(F_i\partial^2+\widetilde G_i\partial+H_i)L_3^i$ with some functions, and the matrix of $P$ on the jets of $\ker(L_3-z)$ satisfies the equation $J'=[U,J]$ of \cite[Section 2]{Dpaper}, so its trace is a
+polynomial in $z$ with constant coefficients. We subtract a third of this polynomial at $L_3$ from $P$, which does not change $F_i$ and $\widetilde G_i$. Then $J$ has trace zero, and $\sum_i(F_i,G_i)z^i$ is in $\mathcal U_N$ and has the
+order $m$ in the sense above. So the elements of $\mathcal U_N$ have exactly the orders that are counted by $\nu_N$. The differences of two elements of the same order, suitably multiplied, have a lower order or vanish; hence
+$\dim_\C\mathcal U_N=\nu_N$.
+
+(ii) If no such operator exists, all $\nu_N$ are zero. If one exists, of order $m$, then $\nu_N>0$ as soon as $3N-4\ge m$. It can be divided by its leading
+coefficient, and then it is $P_m+\sum_{r<m}c_rP_r$, so by Lemma~\ref{lem:analytic}(ii) $q_1$ and $q_0=ip$ are real analytic.
+\end{proof}
+
+So the energies are independent unless the coefficients are algebro-geometric, and then the number of relations is visible in the curve. If
+the orders of the commuting operators are the nonnegative integers of the form $3i+mj$, as for a nonsingular curve of genus $g=m-1$ with $P_m$ as the operator of the lowest order not divisible by $3$, then
+$2(N-1)-\nu_N$ is the number of gaps up to $3N-4$, and $\dim V=6N+2+g$ for all large $N$. For $q_1=p=0$ it is $6N+2$.
+
+\begin{theorem}\label{thm:exact}
+Let $a>0$.
+\begin{enumerate}
+\item[(i)] Let $(q_1,p)\ne0$ be a smooth real pair with compact support in $(-a,a)$. For all different real $\lambda_1,\dots,\lambda_N$ the derivative at
+$(q_1,p)$ of the map from $C_c^\infty((-a,a),\R^2)$ to $G^N$ that takes the coefficients to the transfer matrices from $-a$ to $a$ at
+$\lambda_1,\dots,\lambda_N$ is onto.
+\item[(ii)] For every finite set of real numbers different from $0$ there are smooth real $q_1$, $p$ with support in $(-a,a)$ for which the set of the
+eigenvalues of $H$ is \emph{equal} to this set.
+\item[(iii)] Let $\mathfrak B$ be the Banach space of the real pairs $q_1\in C^1$, $p\in C^0$ with support in $[-a,a]$. The pairs in $\mathfrak B$ for which $H$ has no
+eigenvalue contain an open and dense subset of $\mathfrak B$. Let $(q_1,p)\ne0$ be as in (i), let $\lambda_1,\dots,\lambda_N$ be the eigenvalues of $H$, and let $\psi_{0,xx}(a)\ne0$ in the
+notation of Proposition~\ref{prop:cs}(i). Then in a neighborhood of $(q_1,p)$ in $\mathfrak B$ there are smooth submanifolds $M_1,\dots,M_N$ of codimension two through $(q_1,p)$, in general position, such that for every
+pair in this neighborhood the number of eigenvalues is the number of the $M_j$ that contain it; the eigenvalue that belongs to $M_j$ is close to $\lambda_j$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $q_1$ and $p$ were real analytic on $(-a,a)$, they would vanish there, since they vanish near $\pm a$. So this is Proposition~\ref{prop:onto}(ii).
+
+\emph{A coordinate.} Let $\lambda\ne0$ be real. Near a point with $\beta\ne0$ let
+\[
+\gamma=\Bigl(\frac{\operatorname{Im}(\zeta^2D\bar\beta)}{|\beta|^2},\ \frac\alpha\beta\Bigr)\in\R\times\C=\R^3 .
+\]
+By the relation of Proposition~\ref{prop:cs}(i), $\operatorname{Re}(\zeta^2D\bar\beta)=\frac12k^2|\alpha|^2$. So $\gamma$ is a coordinate on the set of the lines spanned by
+$(D,\alpha,\beta)$, that is, by null vectors of $B_0$, and $D=0$ if and only if $\gamma=0$. For a pair in $\mathfrak B$, $\gamma=\gamma(\lambda)$ is a smooth function of $\lambda$ and of the
+pair, because the transfer matrix is analytic in $\lambda$ and in $(q_1,p)$. If $\gamma(\lambda_0)=0$, then $\partial_\lambda \gamma(\lambda_0)\ne0$: there $\alpha=0$,
+the derivative of the relation gives $\operatorname{Re}(\zeta^2D'\bar\beta)=0$, and $D'\ne0$ by Proposition~\ref{prop:cs}(ii), so
+$\operatorname{Im}(\zeta^2D'\bar\beta)\ne0$. The group $G$ acts transitively on the null lines. So by (i), for a pair as in (i) the derivative of
+$(\gamma(\lambda_1),\dots,\gamma(\lambda_N))$ with respect to the coefficients is onto $\R^{3N}$.
+
+\emph{Where eigenvalues can be.} The parts of Propositions~\ref{prop:scat} and~\ref{prop:cs} that are used here, $D=0$ at the eigenvalues, $D'\ne0$ there and the
+entire function $n$, hold with the same proofs for pairs in $\mathfrak B$. By Theorem~\ref{thm:ac}(v) there is no
+eigenvalue with $|\lambda|\ge CM^3$, where $M$ is bounded on bounded subsets of $\mathfrak B$. If $n(0)=\psi_{0,xx}(a)\ne0$, then $n\ne0$ for small $|\zeta|$, also for all
+pairs close to the given one; so they have no eigenvalues close to $0$. On the remaining compact set of $\lambda$ the function $D$
+depends continuously on the pair.
+
+(ii) Let the set be $\{\lambda_1,\dots,\lambda_N\}$. If it is empty, take $q_1=p=0$. Otherwise let $w=(q_1,p)$ be a pair as in Theorem~\ref{thm:control}(iii), for which these numbers
+are eigenvalues. It is not zero, because $i\partial^3$ has no eigenvalue.
+
+\emph{Step 1: we can assume that $n(0)\ne0$.} Let $n(0)=0$. The jet of $\psi_0$ at $a$ is a null vector of $B_0$ with the third component $n(0)=0$. So its second component is zero too, and it is $v_1(1,0,0)^T$ with
+$v_1\ne0$. By (i) for the energies $0,\lambda_1,\dots,\lambda_N$ and the implicit function theorem in a suitable space of finite dimension, there is a smooth curve $w_\varepsilon=w+O(\varepsilon)$
+of pairs in $C_c^\infty((-a,a))$ for which the transfer matrices at $\lambda_1,\dots,\lambda_N$ do not change and that at $0$ is multiplied by $1+\varepsilon\mathsf Y+O(\varepsilon^2)$ from
+the left. Then $n(0)=i\varepsilon v_1+O(\varepsilon^2)\ne0$ for small $\varepsilon\ne0$, and $\lambda_1,\dots,\lambda_N$ are still eigenvalues.
+
+\emph{Step 2: the other eigenvalues can be removed.} Let $n(0)\ne0$, and let $\mu_1,\dots,\mu_r$ be the other eigenvalues of $H$; there are finitely many. Choose vectors
+$e_l\in\R^3$ that are not multiples of $\partial_\lambda \gamma(\mu_l)$. By (i) for the energies $\lambda_1,\dots,\lambda_N,\mu_1,\dots,\mu_r$ there is
+a smooth curve $w_\varepsilon$ as before, $w_0=w$, for which $\gamma(\lambda_j)$ stays zero for every $j$ and the derivative of $\gamma(\mu_l)$ at $\varepsilon=0$ is $e_l$. Near $(\mu_l,0)$,
+\[
+\gamma(\lambda)=(\lambda-\mu_l)\,\partial_\lambda \gamma(\mu_l)+\varepsilon\,e_l+O\bigl((|\lambda-\mu_l|+|\varepsilon|)^2\bigr),
+\]
+and the two vectors are linearly independent, so $|\gamma(\lambda)|\ge\delta(|\lambda-\mu_l|+|\varepsilon|)$ with $\delta>0$ for $\lambda$ close to $\mu_l$ and small $\varepsilon$. So for small $\varepsilon\ne0$
+there is no eigenvalue near $\mu_l$. Near $\lambda_j$ there is none except $\lambda_j$ itself, because $D'(\lambda_j)\ne0$ for $\varepsilon=0$. Elsewhere there is none for small $\varepsilon$ by the preceding paragraph and by compactness. So $w_\varepsilon$ has
+exactly the eigenvalues $\lambda_1,\dots,\lambda_N$.
+
+(iii) Let $\mathfrak B_0$ be the set of the pairs in $\mathfrak B$ with $n(0)\ne0$ and without eigenvalues. It is open, by compactness as above. It is dense: the pairs in $C_c^\infty((-a,a))$ that are not zero are dense in $\mathfrak B$, and
+by the two steps above with $N=0$ there are pairs of $\mathfrak B_0$ arbitrarily close to each of them.
+
+Let $(q_1,p)$ be as in the second statement. The derivative of $\gamma(\lambda_j)$ with respect to the pair is onto also on $\mathfrak B$. Let $\ell_j$ be a linear form on $\R^3$ with
+$\ell_j(\partial_\lambda \gamma(\lambda_j))=1$. For pairs near $(q_1,p)$ the equation $\ell_j(\gamma(\lambda))=0$ has a unique solution $\lambda$ near $\lambda_j$, a smooth function of the pair, and there is an
+eigenvalue near $\lambda_j$ if and only if the two remaining components of $\gamma$, along the kernel of $\ell_j$, vanish at this $\lambda$. The derivative of these two functions with respect to the pair, at $(q_1,p)$, is the
+projection along $\partial_\lambda \gamma(\lambda_j)$ to the kernel of $\ell_j$ of the derivative of $\gamma(\lambda_j)$. Together for all $j$ these derivatives are onto $\R^{2N}$. So the equations define
+submanifolds $M_j$ of codimension two in general position. By compactness there are no other eigenvalues for pairs close to $(q_1,p)$.
+\end{proof}
+
+So the count of conditions after Proposition~\ref{prop:cs} is now a theorem: for coefficients of compact support an embedded eigenvalue persists only under the small
+changes of the coefficients that satisfy two real conditions. Step 2 of the proof of Theorem~\ref{thm:control} also follows from Proposition~\ref{prop:onto}, for every
+$w\ne0$ in $C_c^\infty$; we have kept the elementary argument. The same proposition applies to the monodromy matrices of periodic coefficients at finitely many real energies: if no operator of an order not divisible by $3$ commutes with $H$, they can be varied independently of each
+other.
+
+\begin{status}
+Proved above; added on 2026-12-16. It answers the question left open by Theorem~\ref{thm:control}, and it replaces a count of conditions by a theorem. Tested by the script \texttt{check\_exact.py} in
+\texttt{spectral/checks}. Exact: the correspondence between \eqref{eq:Pij} and $E_1=E_2=0$, the traces with $\mathsf X$ and $\mathsf Y$, and the identity for \eqref{eq:Uz} with $N=3$. Exact ranks over the rationals for $N=1,\dots,6$, with energies $\lambda$ and $-\lambda$ and $0$
+among them, agree with Proposition~\ref{prop:onto}(i) in all cases: $8,14,20,26,32,38$ for zero and for constant coefficients; $8,15,21,27,33,39$ for the genus-one example of Proposition~\ref{prop:Q} (commuting operators of
+orders $2,4,5,7,\dots$); $8,16,23,30,36,42$ for the genus-four example (orders $5,8,10,11,\dots$); and $8N$ for two pairs of polynomials (so no operator of an order up to $14$, not divisible by $3$, commutes with $L_3$ there). Numerical, from the differential equation: for the pair of bumps of the note after Proposition~\ref{prop:scat} the rank is $16$ for the energies $\pm4$ and $24$ for $\pm4$ and $0$ (the smallest singular values that are not
+zero are small, $8\cdot10^{-7}$ and $2\cdot10^{-9}$ of the largest, against $10^{-15}$ for the next). Step 2 of the proof of the theorem: the pair with the three eigenvalues $-8$, $3$, $20$ from the note after Theorem~\ref{thm:control} is changed, by at most $0.22$ in each of
+its $18$ coefficients, so that $\gamma(-8)=\gamma(3)=0$ and $|\gamma(20)|=0.03$. Then $|\gamma|\ge0.030$ for $18\le\lambda\le22$, and the formula of Proposition~\ref{prop:cs}(v) counts $2.000000000$ eigenvalues in place of $3.000000000$.
+The relations \eqref{eq:sums} are linear relations between products of solutions (``squared eigenfunctions''), and \eqref{eq:pencil} is the recursion operator of the hierarchy; that such relations are related to finite-gap coefficients is surely
+known in some form. The literature was not searched, and nothing is claimed as new.
 \end{status}
 
 \subsection*{Is there a reflectionless class?}
@@ -3609,8 +3766,8 @@ the solution that behaves like $e^{ikx}$ with the cube root $k$ of $\lambda_0$ i
 coefficients are again exponentially close to zero at $+\infty$, so the step can be repeated. So for every finite set of different real numbers
 $\lambda_1,\dots,\lambda_N$ other than zero there are coefficients for which $H$ has exactly these eigenvalues, each of
 them simple, and is otherwise unitarily equivalent to $i\partial^3$. Starting from $q_1=p=0$ they are the solitons of
-the next proposition, and they decay exponentially at both ends. For coefficients of compact support the eigenvalues can be prescribed too
-(Theorem~\ref{thm:control}), but there the proof does not exclude further ones. The last statement of the proposition means that
+the next proposition, and they decay exponentially at both ends. For coefficients of compact support the eigenvalues can be prescribed
+exactly too (Theorem~\ref{thm:exact}), but not with formulas. The last statement of the proposition means that
 $\xi(\cdot,x_0)$ does not see an eigenvalue whose eigenfunction vanishes at $x_0$.
 
 \subsection*{Several solitons}
