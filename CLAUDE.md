@@ -188,6 +188,23 @@ version" at the end of the subsection on the conjectures).
 
 ## Second paper: spectral theory of H = i L_3 (`boussinesq_spectral_theory.tex`, checks in `spectral/checks/`)
 
+- Answers of two other AIs (ChatGPT and Google AI Mode), pasted by RD on 2026-12-16, to the questions Claude wrote about the
+  papers still not read. Used only where Claude checked them against a primary source:
+  - Behncke and Hinton: Proc. London Math. Soc. (3) 97 (2008), no. 2, 425-449, doi:10.1112/plms/pdn002 (publisher's page;
+    Google gave "96, 425-452", wrong). Abstract: odd order, half-line then line, smooth coefficients **that decay**; spectra of
+    self-adjoint extensions; no singular continuous spectrum. So it does not contain Theorem I.4.5 (bounded, no decay). Now
+    cited as `BH` in Part I. Full text not read.
+  - Dubrovin 1981 (Russian Math. Surveys 36:2, 11-92) is free at people.sissa.it/~dubrovin/Papers/1981/dubrovin_1981_umn.pdf.
+    Read pages 51-52: KP1 sufficient conditions (3.1.41)-(3.1.42'), stated without proof; Boussinesq is (3.1.39). Cited in Part II.
+  - Gesztesy-Holden-Simon-Zhao: ChatGPT says it read it (via academia.edu) and that the main result is Theorem 5.4, with a
+    heat-kernel (Abel) regularization `e^(-t lambda)`, `t -> 0`, Schroedinger only. **Not verified by Claude**; not used in
+    the drafts. If confirmed, Part I's comparison with Theorem I.4.6 (tails subtracted) should mention the different regularization.
+  - New lead: Charlier and Lenells, arXiv:2003.02777, the "good" Boussinesq equation (real coefficients, two reflection
+    coefficients; not the self-adjoint H, which belongs to the "bad" equation). Abstract only; cited in Part II's introduction.
+  - Not useful: Chattopadhyay-Sinha "Third order trace formula" (third order of perturbation, not of the operator).
+  - Lotfi Hermi: a short Gmail draft (unsent) asks only for the other 49 MathSciNet records (RD: "I do not want to burden
+    Lotfi too much").
+
 - **Split on 2026-12-16** (RD: "perform all your suggestions", after a review of the structure) into Part I
   (`boussinesq_spectral_theory.tex`, 42 pages: Sections 1-4, 5 finite-gap and periodic, 6 Borg, 7 non-self-adjoint,
   8 odd order) and Part II (`boussinesq_spectral_theory_ii.tex`, 41 pages: 2 compact support, 3 one point, 4 double
