@@ -95,7 +95,7 @@ Read README.md first. It says what each file is and how to run things.
 - **Spectral Part I**, `boussinesq_spectral_theory.tex`: self-adjointness, Weyl solutions, the a.c. spectrum from the Weyl lines
   (Theorem 2.6: multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients), the xi-function and trace formulas
   of all orders (Section 4, with high-energy spectrum Theorem 4.5, C = 4.45); finite-gap, periodic and ergodic coefficients
-  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8; Theorem 8.4, 2026-12-17: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U).
+  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8; Theorem 8.4, 2026-12-17: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U; Proposition 8.5, ergodic coefficients of odd order: 1 <= multiplicity <= n - 2r, r = number of positive Lyapunov exponents; Theorem 8.6, Kotani theory for odd order: multiplicity n where all exponents vanish, so = n - 2r on {r = 0} and {r = k}).
 - **Spectral Part II**, `boussinesq_spectral_theory_ii.tex`: compact support and decaying coefficients, embedded eigenvalues,
   scattering, sum rules (Section 2); xi at one point, divisors of real bounded coefficients (3); double commutation, solitons,
   solitons on a background of positive genus (4).
@@ -147,7 +147,7 @@ Read README.md first. It says what each file is and how to run things.
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
   nothing larger);
   whether the logarithm in Proposition II.2.9(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
-  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem I.5.14) and the chiral channel (Theorem I.5.15: the a.c. spectrum of ergodic `H` is R, 2026-12-17): whether the multiplicity on {gamma = 0} is three, and point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem I.5.14) and the chiral channel (Theorem I.5.15: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition I.8.5, Theorem I.8.6 prove it on {r = 0} and {r = k}; Kotani-Simon's exterior-power argument for the strip needs a full-rank mass term, here it has rank one); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   zeros of the entire function of Proposition I.5.9;
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in

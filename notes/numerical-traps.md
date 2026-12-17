@@ -103,3 +103,11 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   over the sheets); rational-function fields (`sp.field`) blow up with four exponentials and their `==` is unreliable
   (compare `.numer.is_zero`); `simplify` at algebraic points is very slow (use the irreducible factors over the field).
   Exact Taylor series at a generic point (exponentials replaced by independent rationals) took 7 s for everything.
+- Conservation tests along solutions (2026-12-17, `spectral/checks/check_ergodic_odd.py`): a conserved form like B(f, g)
+  inherits the error of the integrator, which grows with the coefficients and their derivatives; with rtol 1e-10 it was
+  1.5e-7 at x = 2.5 for the strong quasi-periodic coefficients. Before suspecting the formula, check that the error falls
+  with the tolerance (here 1e-5, 1e-7, 3e-9, 2e-10 for rtol 1e-8, 1e-10, 1e-12, 1e-13).
+- Weyl spaces as dominant subspaces (2026-12-17, `check_ergodic_odd.py`, `check_kotani_odd.py`): where Lyapunov exponents
+  vanish at a real lam, the exponents at lam + i eps split only by O(eps) (gamma_3 - gamma_4 was about eps / 4 for n = 5), so
+  subspace iteration from -L converges like exp(-eps L / 4). Orbits of length 400 at eps = 0.04 left an error of 1e-2 and
+  1200 at eps = 0.01 gave an indefinite Gram matrix. Use L of order 100/eps and compare with a second start.

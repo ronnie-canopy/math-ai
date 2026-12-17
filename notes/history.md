@@ -1187,3 +1187,39 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   odd-order literature not searched systematically. New bibitems BH13, Ya15.
 - Trap: a closure in a loop over cases did not bind the loop variable (ruff B023); the run was right by accident, since
   the second loop rebound the same name. Bind loop variables as default arguments.
+
+## 2026-12-17: ergodic coefficients of odd order (RD: "next math")
+
+- Part I, Proposition 8.5 (`prop:ipodd`, new subsection "Ergodic coefficients of odd order" at the end of Section 8, after
+  Theorem 8.4's status note and before the general literature note): for H_omega of odd order n = 2k + 1 with ergodic
+  coefficients (smooth, all derivatives bounded uniformly): (i) Lyapunov exponents exist a.s., gamma_j = -gamma_{n+1-j}
+  (Phi^* B Phi = B, det Phi = 1), gamma_{k+1} = 0; r = number of positive ones; (ii) no fixed eigenvalue; (iii) the
+  solutions subexponential at both ends form a space of dimension exactly n - 2r (F^+_{<=0} = (F^+_{<0})^perp by B, and
+  F^+_{<0} meets F^-_{<0} only in 0 by (ii)); (iv) 1 <= m = n - dim V_0 - dim U_0 <= n - 2r a.e. (Simon's generalized
+  eigenfunctions; Hilbert-Schmidt from the Sobolev embedding of W^{n,2}). So m = 1 where r = k (chiral channel for every
+  odd order); dim V_0 + dim U_0 >= 2r. Intro item (12) extended.
+- Open: equality m = n - 2r for n >= 5 (Kotani-Simon strip theorem analogue; for n = 3 it is Corollary 5.16).
+- Test: `spectral/checks/check_ergodic_odd.py` (100 s), see README. Rank of K(lam + i0) = n - 2r in all six cases.
+- Literature: Grebert-Guillot-Klopp compared in the status note (simple a.c. spectrum for quasi-periodic analytic
+  coefficients at high energy; consistent with the case r = k). Ergodic higher-order literature not searched.
+- Trap: the test of B conservation failed at 1.5e-7 with rtol 1e-10 at x = 2.5 (strong coefficients); the error falls
+  with the tolerance (1e-5, 1e-7, 3e-9, 2e-10 for rtol 1e-8 to 1e-13), so it was the integrator. Use rtol 1e-13 there.
+
+## 2026-12-17: Kotani theory for every odd order (RD: "next math?", then "follow that")
+
+- Part I, Theorem 8.6 (`thm:kotaniodd`) and Lemma 8.7 (`lem:rcs`), new subsection "Kotani theory for every odd order" at the
+  end of Section 8, after Proposition 8.5. (i) The w-function of odd order: f = first p_+ x p_+ minor of the jets of N_-(lam)
+  never vanishes (a zero gives B(u, u) <= 0), m = f'/f is stationary and bounded, w = E m, Re w = eps E a = eps E b (the
+  ratio R = det G_V det G_U / |det S|^2 is bounded, (log R)' = 2 eps (a - b)), w' = -E G (the n = 3 proof with traces).
+  (ii) On A_0 = {all exponents zero}: V(lam + i0) = U(lam + i0), B > 0 on it, multiplicity n (Steps 3 and 4 of Theorem 5.14;
+  the deficit matrix D is transported by Phi, so vanishing of e_1^T D e_1 at all x gives D = 0). (iii) So m = n - 2r on
+  {r = 0} and {r = k}. Lemma 8.7: S^* G_U^-1 S >= G_V (reverse Cauchy-Schwarz) and D = (Q_V + Q_U)/2 - (P + P^dagger) B^-1 / 2 >= 0,
+  both equalities iff V = U (Schur complement).
+- Open: {1 <= r <= k - 1} for n >= 5 (Kotani-Simon, CMP 119 (1988), Theorems 6.5, 6.6 and (6.6C), read again: their inequality
+  comes from the full-rank term Im E in Y' = -Im E - XY - YX; here the mass term has rank one); determinism (needs a local
+  Borg-Marchenko theorem of order n). Proposition 8.5's closing remark and the intro item (12) updated.
+- Tests: `spectral/checks/check_kotani_odd.py` (110 s), see README.
+- Correction: `check_ergodic_odd.py` (Proposition 8.5) used orbits of length 400 to 1200 at eps = 0.04 to 0.01, which were not
+  converged where the middle exponents vanish (the gap gamma_3 - gamma_4 at lam + i eps is about eps / 4). Now eps = 0.16,
+  0.04, 0.01 with orbits of length 100/eps, a convergence test (second start at 3/4 of the length, agreement 1e-6), and
+  parallel.pmap (4 min on 7 cores). The ranks are unchanged (5, 3, 1, 3, 1, 1); the status note of Proposition 8.5 updated.
