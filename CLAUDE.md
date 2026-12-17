@@ -92,15 +92,24 @@ operators" (1983); Baldwin, Eilbeck, Gibbons and Onishi (arXiv:math/0612654); Bu
 in Russian); Bernatska and Leykin (arXiv:2212.14492); Bernatska and Skrypnyk (arXiv:2507.19179); Unterkofler's
 Habilitationsschrift (1999); Zixuan He (Zenodo, 2026, 6 pages).
 
-Bernatska and Skrypnyk was published in J. Math. Phys. 67 (2026), 053502, under a new title. That version could not
-be read (paywall): check whether Conjecture 3 and its numbering survived before citing the journal version.
+Bernatska and Skrypnyk was published in J. Math. Phys. 67 (2026), 053502, under a new title. Read on 2026-12-16 (PDF from
+Lotfi Hermi) and compared with arXiv v2 (the latest arXiv version): the journal has four conjectures. arXiv Conjecture
+3 (bounded solution at `u[K]`) is journal Conjecture 4, stronger (no singular points on `u[K] + R^g` or `u[K] + iR^g`),
+so the counterexample refutes it too; journal Conjecture 3 is new (counts real subspaces from half-periods not
+congruent to 0; not examined); journal Conjecture 2 drops "have poles" (moved into Conjecture 1). The first example and
+all 101 decimals printed in v2 are unchanged. The draft keeps the arXiv numbering and says so (paragraph "The journal
+version" at the end of the subsection on the conjectures).
 
 **Added on 2026-12-15 (not yet compared with the literature beyond what is said here):**
 
 - Theorem 8.2: the algebro-geometric initial value problem for complex-valued data, the continuous counterpart of
   Gesztesy, Holden and Teschl (Toda, Rev. Mat. Iberoam. 24, 2008) and Gesztesy, Holden, Michor and Teschl
   (Ablowitz-Ladik, DCDS 26, 2010). Gesztesy and Holden's Camassa-Holm paper (2003) is local only. Their book
-  (Vol. I, 2003) was not read: check it for a continuous full-measure statement before calling 7.5 new.
+  (Vol. I, 2003) was searched on 2026-12-16 (PDF from Lotfi Hermi): every initial value problem there (KdV, sine-Gordon,
+  AKNS, classical massive Thirring, Camassa-Holm) is solved "at least locally" on an open connected set; the notes to
+  Appendix F cite Birnir (1986-87) for desingularized Dubrovin equations, complex periodic KdV (not read); no
+  full-measure statement like Theorem 8.2(ii), (iii) was found. The book does not treat the Boussinesq hierarchy of
+  `L_3` (its preface leaves Boussinesq and Gelfand-Dickey to a later project). The draft now says this.
 - Proposition 10.2 (rewritten 2026-12-15, later the same day): real curves with g + 1 ovals for every m, by formulas.
   The rational curve `z = s^3`, `y = s beta(z) + s^2 gamma(z)` is `y^3 - 3 z beta gamma y = z beta^3 + z^2 gamma^3`.
   Its double points are the roots of `f(t) = beta(t^3) - t gamma(t^3)`; prescribing 2n (m = 3n + 1) or 2n + 1
@@ -130,6 +139,14 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   `GrebertGuillotKlopp1997.pdf` (J. Differential Equations version), and
   `MathReviewsGesztesySimonXiFunction69articles.pdf` (MathSciNet: the 69 papers citing Gesztesy and Simon, "The xi
   function"). All have text that `pypdf` extracts (the 1994 paper only a little: probably scanned). Item 1 can start.
+  Literature check with these papers, done on 2026-12-16 (Mac): see the notes on Bernatska and Skrypnyk, Baldwin et al.,
+  Gesztesy-Holden 1994 and the book, Gesztesy-Holden-Simon-Zhao and Grebert-Guillot-Klopp in this file. The MathSciNet
+  file holds full records for only 20 of the 69 citing papers (the most recent, 2014-2026); none is about third-order or
+  odd-order operators. Still to obtain: the other 49 records (a second page of the MathSciNet list); Behncke and Hinton
+  (Proc. London Math. Soc. 2008); Dubrovin and Natanzon (for Proposition 6.6 of paper 2); Deift, Tomei and Trubowitz
+  (Comm. Pure Appl. Math. 35, 1982), and Beals, Deift and Tomei (the inverse scattering book for third-order operators,
+  cited by Grebert-Guillot-Klopp as [BDT]); Simon, "Trace Ideals" (theorem numbers); Gesztesy-Holden-Simon-Zhao itself;
+  Birnir (1986-87); Johnson and Moser (1982); Gesztesy and Teschl's double commutation paper is already read.
 - On 2026-12-15 RD emailed Lotfi Hermi a request for the paywalled papers listed in this file (Gesztesy-Holden RMP
   1994, the J. Math. Phys. version of Bernatska-Skrypnyk, the Gesztesy-Holden book Vol. I, Grebert-Guillot-Klopp,
   the BEGO journal reference) and a MathSciNet search for papers citing Gesztesy-Simon "The xi function" on
@@ -162,8 +179,8 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   `checks/check_s_star_zero.py`. Literature not searched for this statement. Both PDFs were rebuilt with LaTeX on the Mac on
   2026-12-15, after the two branches were merged (`sh tools/build_pdf.sh` now builds every paper): no overfull
   boxes or undefined references.
-- The journal reference for Baldwin, Eilbeck, Gibbons and Onishi was not confirmed, so the draft cites the arXiv
-  number only.
+- Baldwin, Eilbeck, Gibbons and Onishi: J. Geom. Phys. 58 (2008) 450-467 (confirmed 2026-12-16 from the journal PDF
+  sent by Lotfi Hermi; (4.8), (4.14) and Proposition 7.1, which the draft cites, have the same numbers there).
 - The earlier short note on the Wronskian formulas is in `Downloads\BC_Wronskian_note`, outside this repository.
 
 ## Second paper: spectral theory of H = i L_3 (`boussinesq_spectral_theory.tex`, checks in `spectral/checks/`)
@@ -245,10 +262,13 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   moved from Section 5 and proved for all smooth bounded coefficients, with `j = 2` and `d_9`); new abstract and
   introduction; the status notes can be left out of a build. Numbers of earlier results did not change.
 - Paper 2 cites Gesztesy, Holden, Simon and Zhao, Rev. Math. Phys. 7 (1995) 893-922 (higher order trace relations for
-  Schroedinger operators) as the analogue of Theorem 4.6, from memory: the reference has not been checked or read.
+  Schroedinger operators) as the analogue of Theorem 4.6. The reference was confirmed on 2026-12-16 from the MathSciNet
+  records sent by Lotfi Hermi (MR1348829); the paper itself was not read.
 - Karl Unterkofler's elliptic examples (ExamplesL_3P_r.pdf) all have q0 = c wp', real on the real line, and
   rotating to a vertical line does not make i L_3 self-adjoint: they are test cases for the non-self-adjoint case.
-- Literature, 2026-12-15: Gesztesy and Holden, Rev. Math. Phys. 6 (1994) 51-95, could not be read (paywall). Its
+- Literature, 2026-12-15: Gesztesy and Holden, Rev. Math. Phys. 6 (1994) 51-95 (read on 2026-12-16 by OCR of the scanned
+  copy from Lotfi Hermi: sections on Schroedinger, KdV, NLS, sine-Gordon, Toda; no third-order operators; it has
+  higher-order Levinson-type theorems for Schroedinger, now mentioned next to Proposition 5.12). Its
   abstract (via OpenAlex) lists KdV, NLS, sine-Gordon, infinite Toda and the AKNS-ZS class: no third-order
   operators. The Teschl-Unterkofler survey (arXiv:1207.5183) covers only Schroedinger. McKean (1981) and Badanin
   and Korotyaev have trace formulas for Dirichlet-type eigenvalues, not a xi-function. Read in full: Badanin and
@@ -261,6 +281,7 @@ be read (paywall): check whether Conjecture 3 and its numbering survived before 
   paywalled and was not read). Read in full on 2026-12-15 as the preprint mp_arc 97-9, 23 pages:
   https://web.ma.utexas.edu/mp_arc/c/97/97-9.ps.gz (gzipped PostScript; `python -I tools/ps_text.py <file> <out.txt>`
   extracts its text, with many spaces between words missing; do not commit the paper or the extracted text).
+  The journal version (PDF from Lotfi Hermi, 2026-12-16) has the same Theorems 1.1 and 1.2.
   Content: operators `D^n + p_(n-2) D^(n-2) + ... + p_0`, `n` odd, `D = -i d/dt`, quasi-periodic coefficients
   analytic in a strip, Diophantine frequencies. Their Theorem 1.1: the spectrum contains `|lambda| >= f(|p|_r)`, `f`
   continuous, increasing, `f(0) = 0`, and is absolutely continuous and simple there. Their Theorem 1.2 (`n = 3`):
