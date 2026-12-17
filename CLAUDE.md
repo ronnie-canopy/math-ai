@@ -237,8 +237,9 @@ version" at the end of the subsection on the conjectures).
     Test: `check_wave_operators.py` (2 minutes; pseudospectral H on a circle, 6144 points; packets must start far from the
     support and must not wrap: the first versions failed for exactly these reasons). Closes the gap "T is the scattering matrix".
   - Not useful: Chattopadhyay-Sinha "Third order trace formula" (third order of perturbation, not of the operator).
-  - Lotfi Hermi: a short Gmail draft (unsent) asks only for the other 49 MathSciNet records (RD: "I do not want to burden
-    Lotfi too much").
+  - Lotfi Hermi: RD sent a short email on 2026-12-16 asking only for the other 49 MathSciNet records (RD: "I do not want to
+    burden Lotfi too much"), with the current drafts (Claude suggested the three `--no-status` PDFs; which were attached
+    was not confirmed). Waiting for the reply.
 
 - **Split on 2026-12-16** (RD: "perform all your suggestions", after a review of the structure) into Part I
   (`boussinesq_spectral_theory.tex`, 42 pages: Sections 1-4, 5 finite-gap and periodic, 6 Borg, 7 non-self-adjoint,
