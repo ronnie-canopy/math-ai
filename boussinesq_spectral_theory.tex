@@ -607,7 +607,8 @@ $|\lambda|^{-2/3}$ in \eqref{eq:xiexp}, and (i) or (ii) gives $p(x)$. Hence the 
 determines $q_1$ and $p$. That $\xi$ does not depend on $x$ only for constant coefficients is
 Theorem~\ref{thm:const} below.
 
-The formula in (ii) is the counterpart of the trace formula for $V(x)$ of Gesztesy and Simon \cite{GS}. It is a
+The formula in (ii) is the counterpart of the trace formula for $V(x)$ of Gesztesy and Simon \cite[Theorem~3.1]{GS},
+which is regularized by $e^{-\alpha\lambda}$, $\alpha\downarrow0$. It is a
 principal value: the odd part of $\xi-\xi_0$ decays like $|\lambda|^{-2/3}$ and is not integrable. The powers of
 $y^{-1/3}$ in $\log(G_H/G_0)(iy)$ that are not powers of $y^{-1}$ come from these tails. An odd tail
 $a\operatorname{sgn}(\lambda)|\lambda|^{-2/3}$ of $\xi-\xi_0$ contributes
@@ -977,7 +978,8 @@ $\epsilon_3=0$, $\epsilon_5^\pm=-1$, $\epsilon_7^\pm=1$. The formula for $d_9$ c
 
 No term in $\log R$ appears: it would come from $k=3j+3$ in the sum, and its coefficient $\epsilon_{3j+3}$ is zero
 because $3$ divides $3j+3$. The case $j=1$ is the counterpart of the higher-order trace relations for Schr\"odinger
-operators of Gesztesy, Holden, Simon and Zhao \cite{GHSZ} (its bibliographic data confirmed from MathSciNet, MR1348829; the paper itself not yet read). For finite-gap coefficients
+operators of Gesztesy, Holden, Simon and Zhao \cite[Theorem~5.4]{GHSZ}, which are regularized differently: by the factor
+$e^{-t\lambda}$, $t\downarrow0$, in place of the cut-off at $\pm R$ with the tails subtracted. For finite-gap coefficients
 the series in $D_j$ is a finite part of a convergent series (Proposition~\ref{prop:conv}).
 
 \begin{status}
@@ -1105,7 +1107,7 @@ Proposition~\ref{prop:Q}, which holds in any genus.
 
 \subsection*{Periodic coefficients}
 Let $q_1$ and $p$ be real, smooth and of period $1$. A Floquet solution of $H\psi=\lambda\psi$ satisfies
-$\psi(x+1)=\rho\,\psi(x)$; the multipliers $\rho$ are the eigenvalues of the monodromy matrix $M(\lambda)$. Badanin
+$\psi(x+1)=\rho\,\psi(x)$; the multipliers $\rho$ are the eigenvalues of the monodromy matrix $\mathbf M(\lambda)$. Badanin
 and Korotyaev \cite{BK3} show that the spectrum of $H$ is $\R$, with multiplicity one or three. Let
 $\mathfrak S_3\subset\R$ be the open set of all $\lambda$ at which the three multipliers are distinct and of modulus
 one. Proposition~\ref{prop:g1}(ii) is a case of part (iii) of the following statement.
@@ -1129,8 +1131,8 @@ G_H(x,x,\lambda+i0)=\frac{i\,|\psi(x)|^2}{B(\psi,\psi)},\qquad \xi(\lambda,x)=\t
 
 \begin{proof}
 (i) By \eqref{eq:lagrange}, $B(u,v)$ is constant if $Hu=\lambda u$ and $Hv=\bar\lambda v$. With the matrix
-$\mathbf B$ of $B$ at one point this is $M(\bar\lambda)^*\,\mathbf B\,M(\lambda)=\mathbf B$, so $M(\bar\lambda)^*$ is
-similar to $M(\lambda)^{-1}$. If $u$ is a Floquet solution with $|\rho|=1$, then $B(u,u)$ has period $1$, and
+$\mathbf B$ of $B$ at one point this is $\mathbf M(\bar\lambda)^*\,\mathbf B\,\mathbf M(\lambda)=\mathbf B$, so $\mathbf M(\bar\lambda)^*$ is
+similar to $\mathbf M(\lambda)^{-1}$. If $u$ is a Floquet solution with $|\rho|=1$, then $B(u,u)$ has period $1$, and
 integrating \eqref{eq:lagrange} with $v=u$ over a period gives $(\lambda-\bar\lambda)\int_0^1|u|^2dx=0$, so $\lambda$
 is real. Hence the number of multipliers outside the unit circle is constant for $\operatorname{Im}\lambda>0$, and
 it does not change when $q_1$, $p$ are replaced by $sq_1$, $sp$ with $0\le s\le1$. For $s=0$ the multipliers are
@@ -1156,7 +1158,7 @@ $\xi=\frac1\pi\arg G_H=\frac12$.
 
 On $\mathfrak S_3$ the spectral measure of $G_H(x,x,\cdot)$ has the density $|\psi(x)|^2/(\pi B(\psi,\psi))$. For
 the Schr\"odinger operator the counterpart of (iii) is the statement that $\xi=\frac12$ on the bands of a periodic Schr\"odinger operator
-\cite{GS}.
+\cite[proof of Theorem~5.5]{GS}.
 
 \medskip
 \noindent\textbf{Example: constant coefficients.} Let $q_1=c$ and $p=d$ with $c,d\in\R$. Then $H$ acts on $e^{ikx}$
@@ -1188,7 +1190,7 @@ onto the solutions that decay at $+\infty$. The script \texttt{check\_hill\_benc
 reproduces the finite-gap Green's function $G^2=-(E+\wp)^2/(4\prod_j(E+e_j))$ to $4\cdot10^{-12}$, and $\xi=\frac12$
 on the bands, $\xi\in\{0,1\}$ in the gap with the jump at the Dirichlet point $-\wp(x+\omega_3)$. For the Mathieu
 potential $V=3\cos2\pi x$, which is not finite-gap, $\xi=\frac12$ at the band midpoints to $5\cdot10^{-9}$, and the
-trace formula of Gesztesy and Simon \cite{GS}, $V(x)=E_0+\int_{E_0}^\infty(1-2\xi(E,x))\,dE$, with $\xi$ from the
+trace formula of Gesztesy and Simon \cite[(1.10)]{GS}, $V(x)=E_0+\int_{E_0}^\infty(1-2\xi(E,x))\,dE$, with $\xi$ from the
 projector and the band edges from Hill's Fourier matrix, holds at three values of $x$ to $1.1\cdot10^{-8}$, the width
 of the first gap left out.
 
@@ -1551,10 +1553,11 @@ $\xi$ is a different quantity, since $\xi$ comes from $\log G_H$, and it is not 
 of Badanin and Korotyaev \cite{BK3} is built from the monodromy matrix; it was not compared with $w$.
 
 \begin{status}
-Proved above; added on 2026-12-16. For the Schr\"odinger operator the counterpart of (i) and (ii) is classical (the
-average of the diagonal Green's function is minus the derivative of the Floquet exponent, and its imaginary part is
-the rotation number, as in R. Johnson and J. Moser, Comm. Math. Phys. 84 (1982), a reference given from memory and not
-checked); the literature for third-order operators was not searched, and McKean
+Proved above; added on 2026-12-16. For the Schr\"odinger operator the counterpart of (i) and (ii) is due to Johnson and Moser \cite{JM}, for almost
+periodic potentials: $w=M_x(m_+)=-M_x(m_-)$, the mean of the logarithmic derivative of the Weyl solution
+\cite[Proposition~3.7, (1.17)]{JM}, has $\operatorname{Re}w<0$ \cite[(3.8)]{JM}, $\operatorname{Im}w(z)\to\alpha(\lambda)$, the rotation
+number, as $z\to\lambda$ \cite[(1.9), Theorem~5.11]{JM}, and $dw/dz=M_x(G(x,x,z))$ \cite[Theorem~6.4]{JM}. With the Weyl
+solution that decays at $-\infty$, as here, the sign of the last formula changes (checked on 2026-12-16); the literature for third-order operators was not searched, and McKean
 \cite{McK} was not compared. Tested by the script \texttt{check\_floquet\_average.py} in \texttt{spectral/checks} for
 $q_1=12+2\cos2\pi x+\sin4\pi x$, $p=\frac32\sin2\pi x+\frac12\cos4\pi x+\frac3{10}$ (the potential of
 Proposition~\ref{prop:per}) and $q_1=\frac12+3\cos2\pi x+\sin4\pi x$, $p=\frac12+2\cos2\pi x+\frac7{10}\sin4\pi x$,
@@ -1605,17 +1608,17 @@ So $\mathcal G(P,x)=0$ if and only if $\psi_P(x)=0$ or $\psi_{\tau P}(x)=0$.
 $\mathcal G^3+e_2\,\mathcal G-e_3=0$ on the curve. This cubic is irreducible over $\C(\lambda)$, so $\lambda$ and
 $\mathcal G(\cdot,x)$ generate the field of rational functions on the curve. Moreover
 \[
-e_3=\mathcal G(P_1,x)\,\mathcal G(P_2,x)\,\mathcal G(P_3,x)=\frac i{27}\,\frac{M(\lambda,x)}{\mathcal E(\lambda)},
+e_3=\mathcal G(P_1,x)\,\mathcal G(P_2,x)\,\mathcal G(P_3,x)=\frac i{27}\,\frac{\mathcal M(\lambda,x)}{\mathcal E(\lambda)},
 \]
-where $M$ is a monic polynomial in $\lambda$ of degree $d-2$ with real coefficients; for large $|\lambda|$,
+where $\mathcal M$ is a monic polynomial in $\lambda$ of degree $d-2$ with real coefficients; for large $|\lambda|$,
 \[
 e_3=\frac i{27\lambda^2}\exp\Bigl(3\sum_{n\ge1}d_{3n}(x)\,\lambda^{-n}\Bigr),
 \]
-and, for the roots $\mu_1(x),\dots,\mu_{d-2}(x)$ of $M$, with multiplicity,
+and, for the roots $\mu_1(x),\dots,\mu_{d-2}(x)$ of $\mathcal M$, with multiplicity,
 \[
 \sum_{l=1}^{d}\beta_l^{\,n}-\sum_{j=1}^{d-2}\mu_j(x)^n=3n\,d_{3n}(x)\qquad(n\ge1).
 \]
-A point $\mu$ with $\mathcal E(\mu)\ne0$ is a root of $M(\cdot,x)$ if and only if an eigenfunction of $Q$ in $\ker(H-\mu)$ or
+A point $\mu$ with $\mathcal E(\mu)\ne0$ is a root of $\mathcal M(\cdot,x)$ if and only if an eigenfunction of $Q$ in $\ker(H-\mu)$ or
 in $\ker(H-\bar\mu)$ vanishes at $x$.
 \item[(iii)] Let $\lambda\in\mathfrak S_3^Q$. Then $\mathcal G(P_k,x)=i\,|\psi_k(x)|^2/B(\psi_k,\psi_k)$ for the three
 eigenfunctions of Proposition~\ref{prop:Q}: one value in $i[0,\infty)$, which is $G_H(x,x,\lambda+i0)$, and two in
@@ -1678,9 +1681,9 @@ is also satisfied when $\zeta_+$ is replaced by $\omega\zeta_+$ and by $\omega^2
 different, because $G_0$ is not a function of $\zeta^3$, so they are the three values. Their product is
 $\bigl(\frac i3\bigr)^3\zeta_+^{-6}\exp\bigl(3\sum_nb_{3n}\zeta_+^{-3n}\bigr)$, and $\zeta_+^{-6}=-\lambda^{-2}$,
 $b_{3n}\zeta_+^{-3n}=d_{3n}\lambda^{-n}$. Hence $e_3\sim\frac i{27}\lambda^{-2}$, which gives the degree and the
-leading coefficient of $M$; by (i), $e_3(\bar\lambda)=-\overline{e_3(\lambda)}$, so $M$ is real. The power sums come
-from $\log\bigl(\lambda^2M/\mathcal E\bigr)=\sum_{n\ge1}\bigl(\sum_l\beta_l^n-\sum_j\mu_j^n\bigr)/(n\lambda^n)$. The last statement
-is the last statement of (i), since $M(\mu,x)$ is a constant times $\prod_kN(x;\mu,\eta_k)$.
+leading coefficient of $\mathcal M$; by (i), $e_3(\bar\lambda)=-\overline{e_3(\lambda)}$, so $\mathcal M$ is real. The power sums come
+from $\log\bigl(\lambda^2\mathcal M/\mathcal E\bigr)=\sum_{n\ge1}\bigl(\sum_l\beta_l^n-\sum_j\mu_j^n\bigr)/(n\lambda^n)$. The last statement
+is the last statement of (i), since $\mathcal M(\mu,x)$ is a constant times $\prod_kN(x;\mu,\eta_k)$.
 
 (iii) For $\lambda\in\mathfrak S_3^Q$ the points over $\lambda$ are fixed by $\tau$, and the formula is that of (i);
 the signs are those of Proposition~\ref{prop:Q}. For $\lambda\in\mathfrak S_1^Q$ the eigenprojections are continuous
@@ -1763,13 +1766,13 @@ points. This is Proposition~\ref{prop:persheets} below.
 Proved above; added on 2026-12-16. Tested by the script \texttt{check\_sheets.py} in \texttt{spectral/checks}, on the
 two examples of Proposition~\ref{prop:Q} (genus four and genus one). Exact, with $W'^2=4W^3-g_2W-g_3$: the curve is
 irreducible; the resultant that gives the cubic for $\mathcal G$ has no quadratic term and the leading coefficient
-minus the discriminant; $M$ is monic and real, of degree $8$ for genus four ($d=10$) and $2$ for genus one ($d=4$);
+minus the discriminant; $\mathcal M$ is monic and real, of degree $8$ for genus four ($d=10$) and $2$ for genus one ($d=4$);
 and $\sum_l\beta_l^n-\sum_j\mu_j^n=3nd_{3n}$ for $n=1,2,3$, as identities in $W$ and $W'$, with $d_6$ and $d_9$ of
 Theorem~\ref{thm:higher} (for the second example $\sum_j\mu_j=3\gamma W+\frac54\gamma^3-2p_0$ and $\sum_l\beta_l=2\gamma^3-4p_0$).
 Numerical, at $x=0.37$: at four complex $\lambda$ the resolvent from the monodromy matrix agrees with $\mathcal G$ on
 the sheet of $\psi_-$ to $4\cdot10^{-13}$, and the symmetry under $\tau$, the formula with $B$ and the values of
 $e_2$, $e_3$ hold to $3\cdot10^{-12}$; (iii) at 8 points of $\mathfrak S_3^Q$ and 12 of $\mathfrak S_1^Q$ to
-$4\cdot10^{-7}$, with $G_H$ at $\lambda+10^{-7}i$; at each of the roots of $M$ (eight for genus four, none of them
+$4\cdot10^{-7}$, with $G_H$ at $\lambda+10^{-7}i$; at each of the roots of $\mathcal M$ (eight for genus four, none of them
 real: $\pm7.32\pm2.12i$, $\pm26.82i$, $\pm26.55i$; two for genus one) an eigenvector of $\mathcal J$ at $\mu$ or at
 $\bar\mu$ has first component zero to $2\cdot10^{-12}$. Part (iv): at all eight end points of
 $\mathfrak S_3^Q$ of the two examples, and at the two end points $-3.91088$ and $2.27350$ of the spectrum of
@@ -1784,7 +1787,8 @@ and bounded, are answered by Proposition~II.\ref{II-prop:divisor} for nonsingula
 in genus one is now Proposition~II.\ref{II-prop:genusone}, and the case of a singular curve of a commuting operator of
 order two is Proposition~II.\ref{II-prop:soliton}. The periodic
 case without a commuting operator is Proposition~\ref{prop:persheets}, with its own proof and test. The
-Schr\"odinger formula and the form of the trace formula of Gesztesy and Simon \cite{GS} are quoted from memory. The
+Schr\"odinger formula is \cite[(1.3)]{GS}, there for periodic potentials with the Dirichlet eigenvalues on $[x,x+1]$, and the
+trace formula is \cite[(1.9), (1.10), Theorem~3.1]{GS} (checked on 2026-12-16). The
 comparison with the trace formulas of \cite[Lemma 6.5]{DGU1},
 which express symmetric functions of the points of $\mathcal D(x)$ alone, was not made (that paper is not at hand on
 this computer). Novelty not checked.
@@ -2151,13 +2155,15 @@ bounded; $\nu_{\mathrm r}$ is finite.
 \end{proof}
 
 For Schr\"odinger operators these are the Thouless formula and the identification of the integrated density of states with
-a rotation number (Johnson and Moser). Here the Lyapunov exponent is that of the one growing solution. On the real axis
+a rotation number (Johnson and Moser \cite{JM}). Here the Lyapunov exponent is that of the one growing solution. On the real axis
 the three Lyapunov exponents are $\gamma$, $0$, $-\gamma$ (Proposition~\ref{prop:ip} below).
 
 \begin{status}
 Proved above; added on 2026-12-16. Birkhoff's ergodic theorem, the Stieltjes inversion formula and the Herglotz
-representation are used without reference; the Schr\"odinger results are cited from memory (Thouless; Avron and Simon;
-Craig and Simon; Johnson and Moser; Kotani), and the literature on Thouless formulas for operators of higher order was not
+representation are used without reference; the Schr\"odinger results are the Thouless formula \cite{Th72}, proved by Avron and Simon
+\cite[Theorem~5.1]{AS83} with the same subtraction of the free operator as in (iv), and the rotation number of Johnson and
+Moser \cite[(1.9), Theorem~6.4]{JM}; see also Craig and Simon \cite{CS83} and Kotani \cite{Ko84} (cited from
+\cite{KS88}, not read). Checked on 2026-12-16; the literature on Thouless formulas for operators of higher order was not
 searched. Tested by the script
 \texttt{check\_ergodic.py} in \texttt{spectral/checks}, with the quasi-periodic coefficients
 $q_1=2\cos2\pi x+1.5\cos2\sqrt2\pi x$, $p=\sin2\pi x+0.7\cos(2\sqrt2\pi x+0.3)$, expectations as averages along one orbit.
@@ -2236,9 +2242,12 @@ whose jets lie in $\mathcal V^+\cap \mathcal V^-$, form a space of dimension one
 function $\gamma$ is measurable as a pointwise limit. Fix such an $\omega$. The operator $(1+x^2)^{-1/2}(H_\omega-i)^{-1}$ is
 Hilbert--Schmidt, because $\int|G_H(x,y,i)|^2dy=\operatorname{Im}G_H(x,x,i)$ (the resolvent identity) is bounded
 uniformly in $x$ (Lemma~\ref{lem:weyl}). By the theorem on
-generalized eigenfunctions of Berezanskii, Gel'fand and Kostyuchenko there are a spectral measure $\rho$ of $H_\omega$ and, for
+generalized eigenfunctions (Berezanskii, Browder, G{\aa}rding, Gel'fand and Kac, in the form of \cite[Theorems~C.5.1 to
+C.5.4]{Si82}) there are a spectral measure $\rho$ of $H_\omega$ and, for
 $\rho$-almost every $\lambda$, a space $\mathcal E_\lambda$ of solutions of $H_\omega u=\lambda u$ with
-$\int|u|^2(1+x^2)^{-1}dx<\infty$, whose dimension is the multiplicity of the spectrum at $\lambda$ \cite[Section C5]{Si82}.
+$\int|u|^2(1+x^2)^{-1}dx<\infty$, whose dimension is the multiplicity of the spectrum at $\lambda$. In \cite{Si82} this is stated for Schr\"odinger
+operators; the proof of Theorem~C.5.2 there uses only that $E(\Delta)(1+x^2)^{-1/2}$ is Hilbert--Schmidt for bounded
+$\Delta$, which holds here by the bound above.
 Since the coefficients and their derivatives are bounded, $|w_u(x)|\le C\|u\|_{L^2(x-1,x+1)}$ with $C$ independent of $x$
 (the norm $\|u\|_{L^2(x-1,x+1)}$ is a norm on the solutions, continuous in the coefficients restricted to $[x-1,x+1]$, which
 lie in a compact set of $C^0$). So $|w_u(x)|\le C'(1+|x|)$ for $u\in\mathcal E_\lambda$, and by (iii)
@@ -2257,11 +2266,14 @@ $\gamma(\lambda)$ is, and the absolutely continuous spectrum of multiplicity one
 energy it occurs (Theorem~\ref{thm:ac}).
 
 \begin{status}
-Proved above; added on 2026-12-16. Kingman's subadditive ergodic theorem, the Oseledets theorem and the theorem on
-generalized eigenfunctions are used without checking a reference beyond Simon's survey \cite{Si82}, which is cited from
-memory. The argument of (ii) is the usual one for ergodic operators (Pastur), and (iii), (iv) follow the proof of the theorem of
-Ishii and Pastur; the Schr\"odinger results and the strip theorem of Kotani and Simon \cite{KS88} (absolutely continuous
-multiplicity at most twice the number of zero exponents) are cited from memory, and the literature on ergodic operators of
+Proved above; added on 2026-12-16. Kingman's subadditive ergodic theorem and the Oseledets theorem are used without a reference; the theorem on
+generalized eigenfunctions is \cite[Section~C5]{Si82} (checked on 2026-12-16). The argument of (ii) is the usual one for
+ergodic operators (Pastur \cite{Pa80}), and (iii), (iv) follow the proof of the theorem of Ishii \cite{Is73} and Pastur \cite{Pa80}.
+The strip theorem of Kotani and Simon \cite[Theorems~5.4 and 7.2]{KS88} (checked on 2026-12-16): for $\C^l$-valued
+Schr\"odinger operators the absolutely continuous multiplicity on the set where exactly $2j$ exponents vanish is at most $2j$
+(their strip analogue of Ishii--Pastur, proved by Pastur's argument), and in fact that set is the essential support of the
+absolutely continuous spectrum of multiplicity $2j$. The data of \cite{Is73} and \cite{Pa80} are taken from the
+bibliography of \cite{KS88}; and the literature on ergodic operators of
 higher order was not searched. Tested by \texttt{check\_ergodic.py}, part C, with the coefficients of
 Proposition~\ref{prop:ergodic}: the exponents by QR steps of length one, at $13$ energies in $[-30,30]$: $\gamma_1+\gamma_2+\gamma_3=0$ to
 $4\cdot10^{-13}$, $\gamma_1\in[0.138,2.691]$, and $L|\gamma_2|\le0.28$ and $0.45$ for orbits of length $L=1000$ and $2000$
@@ -2389,7 +2401,7 @@ $\|(H-\lambda)^{-1}\|\le1/d(\lambda)$, where $d(\lambda)$ is the distance of $\o
 $[\inf q_0,\sup q_0]$.
 \item[(ii)] The spectrum is symmetric under $\lambda\mapsto-\bar\lambda$.
 \item[(iii)] Let the coefficients have period $1$. Then $\lambda\in\sigma(H)$ if and only if the monodromy matrix
-$M(\lambda)$ has an eigenvalue of modulus one. There are $R$ and $s_0$ such that $\sigma(H)\cap\{|\operatorname{Re}
+$\mathbf M(\lambda)$ has an eigenvalue of modulus one. There are $R$ and $s_0$ such that $\sigma(H)\cap\{|\operatorname{Re}
 \lambda|>R\}$ is one curve $\{\lambda(s):|s|>s_0\}$, $s$ real, with
 \[
 \lambda(s)=s^3-\langle q_1\rangle s+i\langle q_0\rangle-\frac i3\,\bigl(\langle q_0q_1\rangle-\langle q_0\rangle\langle
@@ -2607,7 +2619,7 @@ The matrix $\mathbf B$, built from the concomitant: for $n=3$ it is the matrix o
 and for the operator $H=i\partial^5+\frac i2(a\partial^3+\partial^3a)+\partial b\partial+\frac i2(c\partial+\partial c)+e$
 with $a=1+2\cos2\pi x+\frac12\sin4\pi x$, $b=\frac12+\frac32\sin2\pi x$, $c=-1+2\cos2\pi x+\cos4\pi x$,
 $e=\frac3{10}+3\sin2\pi x$, it is Hermitian, of the stated form and signature ($(3,2)$ for $n=5$), and conserved,
-$M(\bar\lambda)^*\mathbf BM(\lambda)=\mathbf B$, to $5\cdot10^{-12}$. (B) For $n=5$ at $\lambda=\pm300,\dots,\pm3\cdot10^5$
+$\mathbf M(\bar\lambda)^*\mathbf B\,\mathbf M(\lambda)=\mathbf B$, to $5\cdot10^{-12}$. (B) For $n=5$ at $\lambda=\pm300,\dots,\pm3\cdot10^5$
 (and $n=3$ at $\pm300$, $\pm3000$): the Floquet multipliers have the moduli $(>1,>1,1,<1,<1)$; the entries of the
 matrix of $B$ that should vanish do, to $4\cdot10^{-11}$; $B(\varphi,\varphi)>0$ for $n=5$; and
 $5|\lambda|^{4/5}|\varphi|^2-1$ decreases from $-0.04$ to $-0.005$. (C) The left side of (iv) at $\lambda+10^{-8}|\lambda|i$,
@@ -2697,11 +2709,11 @@ For $j=0$ only $m=3$ contributes to $D_0$, and
 \end{theorem}
 
 \begin{proof}
-(i) \emph{One series for all roots.} $D(\omega\zeta)=D(\zeta)\Omega$ and $\Omega V=V\Sigma$, where $\Sigma$ is the
-cyclic permutation matrix with $\Sigma e_b=e_{b+1}$ (indices mod $n$). So $D(\omega\zeta)Vv=D(\zeta)V\Sigma v$: the
+(i) \emph{One series for all roots.} $D(\omega\zeta)=D(\zeta)\Omega$ and $\Omega V=V\mathsf C$, where $\mathsf C$ is the
+cyclic permutation matrix with $\mathsf C e_b=e_{b+1}$ (indices mod $n$). So $D(\omega\zeta)Vv=D(\zeta)V\mathsf C v$: the
 two changes of variables describe the same equation, and
-$\omega\zeta\Omega+R(\omega\zeta)=\Sigma^{-1}\bigl(\zeta\Omega+R(\zeta)\bigr)\Sigma$ (for $n=3$ this is the argument in the
-proof of Proposition~\ref{prop:nsa}). By uniqueness, $T(\omega\zeta)=\Sigma^{-1}T(\zeta)\Sigma$, and the formal projector onto the root $\omega^b\zeta$, transported to
+$\omega\zeta\Omega+R(\omega\zeta)=\mathsf C^{-1}\bigl(\zeta\Omega+R(\zeta)\bigr)\mathsf C$ (for $n=3$ this is the argument in the
+proof of Proposition~\ref{prop:nsa}). By uniqueness, $T(\omega\zeta)=\mathsf C^{-1}T(\zeta)\mathsf C$, and the formal projector onto the root $\omega^b\zeta$, transported to
 the jets, is that onto the root $\zeta$ with $\zeta$ replaced by $\omega^b\zeta$. So its $(1,n)$ entry is
 $(\omega^b\zeta)^{-(n-1)}r(\omega^b\zeta)$.
 
@@ -2777,28 +2789,35 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \begin{thebibliography}{99}
 \bibitem{AF} R. A. Adams and J. J. F. Fournier, \emph{Sobolev Spaces}, 2nd ed., Pure and Applied Mathematics \textbf{140}, Academic Press, Amsterdam, 2003.
 \bibitem{AD} N. Aronszajn and W. F. Donoghue, \emph{On exponential representations of analytic functions in the upper half-plane with positive imaginary part}, J. Anal. Math. \textbf{5} (1956/57), 321--388.
-\bibitem{BH} H. Behncke and D. B. Hinton, \emph{Eigenfunctions, deficiency indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 425--449. doi:10.1112/plms/pdn002.
-\bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
+\bibitem{AS83} J. Avron and B. Simon, \emph{Almost periodic Schr\"odinger operators, II. The integrated density of states}, Duke Math. J. \textbf{50} (1983), 369--391.
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, preprint, 2011. arXiv:1112.4973.
-\bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
-\bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
+\bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
+\bibitem{BH} H. Behncke and D. B. Hinton, \emph{Eigenfunctions, deficiency indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 425--449. doi:10.1112/plms/pdn002.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators}, preprint, 2005. arXiv:math/0511369.
-\bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
-\bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
+\bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
+\bibitem{CS83} W. Craig and B. Simon, \emph{Subharmonicity of the Lyaponov index}, Duke Math. J. \textbf{50} (1983), 551--560.
 \bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
-\bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
-\bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
-\bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
+\bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{PartII} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, II: compact support, embedded eigenvalues, and the $\xi$-function at one point}, draft, 2026.
-\bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
-\bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
+\bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
+\bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
+\bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
 \bibitem{GHSZ} F. Gesztesy, H. Holden, B. Simon, and Z. Zhao, \emph{Higher order trace relations for Schr\"odinger operators}, Rev. Math. Phys. \textbf{7} (1995), 893--922.
+\bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
-\bibitem{MW} W. Magnus and S. Winkler, \emph{Hill's Equation}, Interscience, New York, 1966.
+\bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
+\bibitem{Is73} K. Ishii, \emph{Localization of eigenstates and transport phenomena in the one-dimensional disordered system}, Progr. Theoret. Phys. Suppl. \textbf{53} (1973), 77--138.
+\bibitem{JM} R. Johnson and J. Moser, \emph{The rotation number for almost periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), 403--438; Erratum, ibid. \textbf{90} (1983), 317--318.
+\bibitem{Ko84} S. Kotani, \emph{Ljaponov indices determine absolutely continuous spectra of stationary random one-dimensional Schr\"odinger operators}, in: Stochastic Analysis (K. It\^o, ed.), North-Holland, Amsterdam, 1984, 225--248.
 \bibitem{KS88} S. Kotani and B. Simon, \emph{Stochastic Schr\"odinger operators and Jacobi matrices on the strip}, Comm. Math. Phys. \textbf{119} (1988), 403--429.
-\bibitem{Si82} B. Simon, \emph{Schr\"odinger semigroups}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 447--526.
+\bibitem{MW} W. Magnus and S. Winkler, \emph{Hill's Equation}, Interscience, New York, 1966.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\bibitem{Pa80} L. A. Pastur, \emph{Spectral properties of disordered systems in the one-body approximation}, Comm. Math. Phys. \textbf{75} (1980), 179--196.
+\bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
+\bibitem{Si82} B. Simon, \emph{Schr\"odinger semigroups}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 447--526.
+\bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
+\bibitem{Th72} D. J. Thouless, \emph{A relation between the density of states and range of localization for one dimensional random systems}, J. Phys. C \textbf{5} (1972), 77--81.
 \end{thebibliography}
 
 \end{document}

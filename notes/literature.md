@@ -1,0 +1,111 @@
+# Literature: what is new, what is known, and which citations were checked
+
+The first section was moved here word for word from CLAUDE.md on 2026-12-16. It is about the first paper
+(`boussinesq_curves_green_sigma.tex`); the literature notes of the spectral papers are in `notes/history.md`, under
+"Second paper", and are summarized in the table at the end of this file.
+
+## What is new, and what is known
+
+State of knowledge on 2026-12-15, after reading the papers listed below. The search was not exhaustive.
+
+**Not found in the literature:**
+
+- The diagonal Green's function of `L_3` as a differential on the curve, with divisor `D + D* - 2 P_infinity`, and its
+  numerator as the first Jacobi inversion function (Theorems 4.1, 4.4, 7.2). Dubrovin (1983) has the counterpart
+  for first-order matrix operators.
+- A proof, with convergence, of the expansion that Karl Unterkofler conjectured in his 1999 Habilitationsschrift
+  (Conjecture 5.6 there), for the actual Green's function (Theorems 6.1 to 6.3).
+- The scalar nonlinear system for the pair `(f, h)` (Theorem 5.1).
+- Real bounded solutions from real curves with `g + 1` ovals (in substance the Boussinesq case of the KP2 theorem of
+  Dubrovin and Natanzon, which the draft credits; read on 2026-12-16; what is new is the explicit curves and the rest); the answers to Conjectures 2 and 3 of Bernatska and
+  Skrypnyk (arXiv:2507.19179); the counterexample to their Conjecture 3 on their own first example, in their
+  homology basis (Section 10), now certified in ball arithmetic. Zixuan He (Zenodo, 8 December 2026,
+  doi:10.5281/zenodo.24962521) independently disproved Conjecture 3 on a different curve (w^3 - 3w = (z^2 - A)^2,
+  three ovals) in a basis constructed in that paper, by a proof. So the draft is not the only counterexample, and must not
+  claim to be the first.
+
+**Known, and credited in the draft:**
+
+- `S_m` and `T_m` by integrating factors: Karl Unterkofler found them first. The symmetric Wronskian formulas are
+  from the 1999 papers.
+- The three polynomials of weights `2g`, `2g + 1`, `2g + 2` that solve the inversion problem on a trigonal curve,
+  with coefficients `wp_1k`, `wp_2k`: Buchstaber, Enolskii and Leykin, Funct. Anal. Appl. 34 (2000), Theorem 4.1,
+  for both `m = 3n + 1` and `m = 3n + 2`. In the draft they are the entries (1,3), (1,2), (2,3) of `adj(y - J)`.
+- `2 wp_11` satisfies the Boussinesq equation: the same paper, equation (5.1), including the coefficient of weight
+  one when `m = 3n + 2`. It agrees with Theorem 8.1(iii) for `q_1` and the flow `t_2`. The paper states that the
+  relations of higher weight give the Boussinesq hierarchy, without formulas.
+- The sigma function is a tau function, with times entering linearly: Nakayashiki, arXiv:0904.0846. So
+  **Theorem 8.1 is an explicit form of known results, not a new theorem.** What it adds: the directions `U_r` and
+  the constants for the flows of the 1999 papers, and the formula for `q_0` when `m = 3n + 2` is not normalized.
+- The formal resolvent expansion: Gelfand and Dickey; Drinfeld and Sokolov; Bertola, Dubrovin and Yang.
+
+**Papers read in full for this:** Matveev and Smirnov (Lett. Math. Phys. 14, 1987); Dubrovin, "Matrix finite-zone
+operators" (1983); Baldwin, Eilbeck, Gibbons and Onishi (arXiv:math/0612654); Buchstaber, Enolskii and Leykin (2000,
+in Russian); Bernatska and Leykin (arXiv:2212.14492); Bernatska and Skrypnyk (arXiv:2507.19179); Unterkofler's
+Habilitationsschrift (1999); Zixuan He (Zenodo, 2026, 6 pages).
+
+Bernatska and Skrypnyk was published in J. Math. Phys. 67 (2026), 053502, under a new title. Read on 2026-12-16 (PDF from
+Lotfi Hermi) and compared with arXiv v2 (the latest arXiv version): the journal has four conjectures. arXiv Conjecture
+3 (bounded solution at `u[K]`) is journal Conjecture 4, stronger (no singular points on `u[K] + R^g` or `u[K] + iR^g`),
+so the counterexample refutes it too; journal Conjecture 3 is new (counts real subspaces from half-periods not
+congruent to 0; since 2026-12-16 the draft shows, with Theorem 10.3(i), that its first count is equivalent to `|I| = r - 1`,
+r the number of ovals; whether their periods satisfy this, and the second count, were not examined); journal Conjecture 2 drops "have poles" (moved into Conjecture 1). The first example and
+all 101 decimals printed in v2 are unchanged. The draft keeps the arXiv numbering and says so (paragraph "The journal
+version" at the end of the subsection on the conjectures).
+
+**Added on 2026-12-15 (not yet compared with the literature beyond what is said here):**
+
+- Theorem 8.2: the algebro-geometric initial value problem for complex-valued data, the continuous counterpart of
+  Gesztesy, Holden and Teschl (Toda, Rev. Mat. Iberoam. 24, 2008) and Gesztesy, Holden, Michor and Teschl
+  (Ablowitz-Ladik, DCDS 26, 2010). Gesztesy and Holden's Camassa-Holm paper (2003) is local only. Their book
+  (Vol. I, 2003) was searched on 2026-12-16 (PDF from Lotfi Hermi): every initial value problem there (KdV, sine-Gordon,
+  AKNS, classical massive Thirring, Camassa-Holm) is solved "at least locally" on an open connected set; the notes to
+  Appendix F cite Birnir (1986-87) for desingularized Dubrovin equations, complex periodic KdV (not read); no
+  full-measure statement like Theorem 8.2(ii), (iii) was found. The book does not treat the Boussinesq hierarchy of
+  `L_3` (its preface leaves Boussinesq and Gelfand-Dickey to a later project). The draft now says this.
+- Proposition 10.2 (rewritten 2026-12-15, later the same day): real curves with g + 1 ovals for every m, by formulas.
+  The rational curve `z = s^3`, `y = s beta(z) + s^2 gamma(z)` is `y^3 - 3 z beta gamma y = z beta^3 + z^2 gamma^3`.
+  Its double points are the roots of `f(t) = beta(t^3) - t gamma(t^3)`; prescribing 2n (m = 3n + 1) or 2n + 1
+  (m = 3n + 2) positive roots forces the other n to be real and negative (proof by Gauss and Gauss-Radau quadrature
+  for `x^(-1/3) dx / omega(-x)`), and `T - eps gamma` opens every solitary point into an oval. **Existence is known**:
+  Mikhalkin and Rullgård (arXiv:math/0010087, read in the ar5iv rendering; journal reference not confirmed, so the
+  draft cites the arXiv number) state a theorem of Harnack, Itenberg and Viro that Harnack curves, with g + 1
+  components, exist for every convex lattice Newton polygon. The original papers (Itenberg and Viro, Math.
+  Intelligencer 18 (1996); Mikhalkin, Ann. of Math. 151 (2000), Corollary A4) were not read. The draft claims the
+  formulas only, and says existence is not new. The literature was not searched for the formulas themselves.
+- Proposition 10.6 (2026-12-16): for `m = 3n + 2` and `s_* = 0` at most `3n` compact ovals, so no curve with g + 1
+  ovals. Not compared with the literature on real trigonal curves (or on amoebas and Harnack curves with a vanishing
+  interior coefficient, which is where it would most likely be known).
+- Proposition 10.5: Conjecture 3 of Bernatska and Skrypnyk holds if and only if sigma has no zeros on the torus
+  u[K] + R^g (the converse needs density of the plane and a transversal zero).
+
+
+## Citations checked on 2026-12-16 (RD: "where you are 'from memory', can you validate with research")
+
+Every passage of the three drafts that said "from memory" or "without a reference" was looked up. Open-access copies are in
+`literature/web/<name>/` (ignored by git; text extracted with pypdf, or by OCR with `gs` and `tesseract` for scans).
+
+| Citation | Where | What was checked, and how | Result |
+|---|---|---|---|
+| Simon, "Schroedinger semigroups", BAMS 7 (1982) | Part I, Proposition 5.12 | read Section C5 (pp. 502-505) | Theorems C.5.1 to C.5.4: BGK eigenfunction expansion (Berezanskii, Browder, Garding, Gel'fand, Kac), n polynomially bounded eigenfunctions where the multiplicity is n. Stated for Schroedinger operators; the draft now says the proof carries over. The draft had named "Berezanskii, Gel'fand and Kostyuchenko". |
+| Kotani and Simon, CMP 119 (1988) | Part I, status of Proposition 5.12 | read Theorems 5.4 and 7.2 | **The draft was wrong by a factor 2**: it said "a.c. multiplicity at most twice the number of zero exponents". Theorem 5.4: on the set where exactly 2j exponents vanish the a.c. multiplicity is at most 2j (strip analogue of Ishii-Pastur); Theorem 7.2: that set is the essential support of the a.c. spectrum of multiplicity 2j. Corrected. |
+| Ishii, Prog. Theor. Phys. Suppl. 53 (1973) 77-138; Pastur, CMP 75 (1980) 179-196 | Part I | references of Kotani-Simon; pages and title by search (the title is singular: "the one-dimensional disordered system") | added to the bibliography; not read |
+| Johnson and Moser, CMP 84 (1982) 403-438, erratum 90 (1983) 317-318 | Part I, Propositions 5.7, 5.11 | read (PDF downloaded by RD in a browser; Project Euclid blocks automated download) | w = M_x(m_+) = -M_x(m_-) (Proposition 3.7, (1.17)), Re w < 0 (3.8), Im w -> alpha, the rotation number (1.9), Theorem 5.11, dw/dz = M_x(G(x, x, z)) (Theorem 6.4). With the Weyl solution decaying at -infinity, as in Part I, the sign is minus, as the draft says. Precise citations added. |
+| Avron and Simon, Duke 50 (1983) 369-391 | Part I, Proposition 5.11 | read Section 1 and Theorem 5.1 | Thouless formula for Schroedinger, gamma = gamma_0 + int log|E - E'| d(k - k_0), the same subtraction as Proposition I.5.11(iv) |
+| Thouless, J. Phys. C 5 (1972) 77-81; Craig and Simon, Duke 50 (1983) 551-560; Kotani, in Stochastic Analysis (1984) 225-248 | Part I | references of Avron-Simon and Kotani-Simon, Simon's publication list | added to the bibliography; not read |
+| Gesztesy and Simon, "The xi function", Acta Math. 176 (1996) | Parts I and II | read | Theorem 3.1 and (1.9): trace formula regularized by e^(-alpha lambda); (1.10) when 1 - 2 xi is integrable; (1.3) periodic formula with Dirichlet eigenvalues; xi in {0, 1/2, 1} for periodic V (proof of Theorem 5.5); Section 6: what xi(x_0, .) determines; (6.6)-(6.8): g(x, z) depends only on the mu_n(x). All as the drafts say; precise citations added. |
+| Gesztesy, Holden, Simon and Zhao, RMP 7 (1995) 893-922 | Part I, Theorem 4.6 | OCR of the scan (Simon's paper 239) | Theorem 5.4: higher trace relations with the factor e^(-t lambda), t -> 0, Schroedinger only. ChatGPT's description (recorded in notes/history.md) is right. Part I now names the different regularization. |
+| Buslaev and Faddeev, Dokl. 132 (1960); Zakharov and Faddeev, FAA 5 (1971) 280-287; Killip and Simon, Annals 158 (2003) and 170 (2009) | Part II, Proposition 2.10 | bibliographic data and content from papers that cite them | added to the bibliography; originals not read |
+| Birman and Krein, Dokl. 144 (1962) 475-478; Krein, Dokl. 144 (1962) 268-271 | Part II, Proposition 2.2 | formula and sign in Pushnitski (arXiv:math/9911182, (1.5)) and Behrndt-Malamud-Neidhardt (arXiv:math-ph/0604013, (4.8)) | det S = exp(-2 pi i xi): the sign used in the draft (T = exp(-2 pi i xi_K)). Yafaev's book, Section 8.4, is the textbook source (not read). |
+| von Neumann and Wigner, Phys. Z. 30 (1929) 465-467 | Part II, Proposition 2.3 | data from Ulam's bibliography of von Neumann (BAMS 1958) | added. (ADS merges it with the next paper, page 467: do not use the ADS bibcode.) |
+| Bargmann, PNAS 38 (1952) 961-966; Calogero, CMP 1 (1965) 80-88 | Part II, Proposition 2.9 | publisher pages | added |
+| Coddington and Levinson (1955), Chapter 3, Theorem 8.1, p. 92 | Part II, Proposition 2.7 | two papers that cite the theorem by page | added; the book was not at hand |
+| Clark, Gesztesy, Holden and Levitan, JDE 167 (2000) 181-210 | Part I, Section 6 status | ScienceDirect abstract (Borg theorem for reflectionless matrix potentials, by trace formulas) | confirmed; the draft names it in a status note only |
+
+Still not checked (books not at hand, or not found):
+- Simon, "Trace Ideals" (2nd ed., 2005): the theorem numbers for analyticity of the determinant, the logarithmic derivative, and
+  the trace of a product of two Hilbert-Schmidt operators. Found only: multiplicativity is Theorem 3.5, Lidskii's theorem 3.7
+  (as cited by Bornemann, arXiv:0804.2543).
+- Farkas and Kra, Riemann-Roch: the theorem number (III.4.11 from memory) was not confirmed; the draft gives the section only.
+- That solitons on a finite-gap background are Baker-Akhiezer functions of a curve with double points (Part II, status of
+  Theorem 4.4): standard for KdV and KP, no reference found yet.

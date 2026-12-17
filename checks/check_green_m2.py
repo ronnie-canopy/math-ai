@@ -14,7 +14,7 @@ print("== norm of F y + alpha over the three sheets, for the flows m = 2, 4")
 for m in (2, 4):
     f, g = fg(m)
 
-    def put(e: sp.Expr) -> sp.Expr:
+    def put(e: sp.Expr, f: sp.Expr = f, g: sp.Expr = g) -> sp.Expr:
         rep = {s: dx(f if s.name[0] == "F" else g, int(s.name.split("_")[1])) for s in e.free_symbols if s.name[:2] in ("F_", "G_")}
         return sp.expand(e.subs(rep, simultaneous=True))
 
@@ -36,10 +36,8 @@ w1, w3 = mp.mpf(1), mp.mpc(0, "0.8")  # half periods
 def make_wp():
     tau = w3 / w1
     q = mp.exp(1j * mp.pi * tau)
-    e = []
     th = lambda n, v, d=0: mp.jtheta(n, v, q, d)
     c = mp.pi / (2 * w1)
-    eta = -(c**2) * w1 / (3 * 1) * th(1, 0, 3) / th(1, 0, 1) / w1  # wp = -eta_shift - (log theta1)''
     return lambda x: -eta_fix(c, th) - c**2 * d2log(th, c * x)
 
 
@@ -67,7 +65,7 @@ for zz in (mp.mpc(2, "0.7"), mp.mpc(-3, "1.1"), mp.mpc("0.6", -4)):
     n = 400
     h = per / n
 
-    def transport(x0, steps, M0):
+    def transport(x0, steps, M0, zz=zz, h=h):
         M, x = M0.copy(), x0
         A = lambda s: mp.matrix([[0, 1, 0], [0, 0, 1], [zz + mp.mpf(3) / 2 * W1(s), 3 * W(s), 0]])
         for _ in range(steps):

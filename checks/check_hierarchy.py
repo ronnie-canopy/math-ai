@@ -18,7 +18,6 @@ import sys
 from fractions import Fraction as Fr
 
 import sympy as sp
-
 from check2 import recursion
 from jetlib import dx, jet
 

@@ -24,6 +24,7 @@ import itertools
 
 import numpy as np
 from check_boundary_xi import rhs
+from lax3 import zeta_plus
 from parallel import pmap
 from scipy.integrate import solve_ivp
 
@@ -40,8 +41,6 @@ def make_pot(beta: float, amp: float = 1.0, shift: float = 0.0):
     return q1, dq1, p, None
 
 
-def zeta_plus(z: complex) -> complex:
-    return complex((-1j * z) ** (1 / 3))  # principal root: |arg| <= pi/6 for Im z >= 0
 
 
 def b_form(u: np.ndarray, v: np.ndarray, q1: float) -> complex:

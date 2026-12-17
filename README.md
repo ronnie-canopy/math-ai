@@ -80,9 +80,14 @@ What was already known is credited in the paper's introduction ("What was known"
 | `tools/build_pdf.ps1`, `tools/tex2html.py` | Build a PDF through HTML (Windows, no LaTeX). |
 | `tools/page_shots.py` | After a Windows build: pictures of the HTML page in slices, each with the number of formulas MathJax could not typeset. The way to look at the pages that changed on Windows. |
 | `tools/ps_text.py` | Text of a preprint that exists only as PostScript (used for Grébert, Guillot and Klopp, mp_arc 97-9). |
-| `CLAUDE.md` | Notes for a later session with Claude: rules, notation, what is new, what is open. |
+| `CLAUDE.md` | Notes for a later session with Claude: rules, notation, a short state of the papers, what is new, what is open (shortened on 2026-12-16; the detail is in `notes/`). |
+| `notes/history.md` | Every session note up to 2026-12-16, moved word for word from CLAUDE.md: what was proved when, how it was tested, what was read. |
+| `notes/literature.md` | What is new and what is known (first paper), and the record of citations checked against their sources on 2026-12-16, with those still unchecked. |
+| `notes/numerical-traps.md` | Slips met in the numerics and the tools, to read before writing a check. |
+| `.claude/skills/add-result/SKILL.md` | The steps for adding a result to a paper (a project skill for Claude Code). |
+| `tools/run_checks.py` | Runs every check script, several at a time, and writes a table of results. |
 
-Papers by other authors saved in this folder for reference are not in the repository (see `.gitignore`).
+Papers by other authors saved in this folder for reference are not in the repository (see `.gitignore`); `literature/web/` holds open-access copies fetched while checking citations.
 
 ## Building the PDF
 
@@ -109,6 +114,11 @@ top right corner; N should be 0.
 
 Run the scripts with Python 3, sympy, mpmath, numpy, scipy and matplotlib installed; the two certified checks also
 need python-flint (0.9 or later, for `acb_mat.theta`). Run the checks from inside `checks/`.
+
+`python tools/run_checks.py` runs every `check_*.py` of `checks/` and `spectral/checks/`, each in its own folder, several at a
+time (`--jobs`, default 3), and writes a table of PASS/FAIL and times to `tools/_build/checks.txt`. `--skip-slow` leaves out the six
+scripts that take more than a quarter of an hour; words after the options select scripts by name. On 2026-12-16 all 54 other scripts
+passed (about 25 minutes with four jobs).
 
 | Script | Statement checked | How |
 |---|---|---|
@@ -195,6 +205,7 @@ because they import each other:
 |---|---|---|
 | `check_free_xi.py` | xi of the free operator i d^3: 5/6 for lambda > 0, 1/6 for lambda < 0 | residues against numerical integral |
 | `check_xi_m2.py` | Proposition 5.1 (genus one, q_1 = -3 wp(x + omega_3)): Green's function formula, Herglotz property, xi = 1/2 on the band, xi(-lambda) = 1 - xi(lambda), xi = 5/6 + (sqrt 3 / 6 pi) q_1 lambda^(-2/3) + ... | monodromy matrix by ODE integration (double precision, |lambda| <= 1000); sign fixed on the free operator |
+| `lax3.py` | Not a check: the shared numerical core of the spectral checks (zeta_+, xi_0, G_0, the equation in jets, monodromy, Floquet solutions, the matrix of B, G_H from the monodromy and from the two dominant solutions) | `python lax3.py` tests it against the free operator, constant coefficients and the decaying soliton (closed forms), and the two G_H against each other for a periodic potential: errors 2e-15 to 2e-13, under a second |
 | `check_boundary_xi.py` | Lemma 2.3 (Weyl solutions), Theorem 4.2 (boundary values of the Green's function on the real axis at high energy, and its expansion there), Corollary 4.3 (expansion of xi on the real axis to order abs(lambda)^(-5/3)), Theorem 4.4 (first trace formula, both forms) | ODE integration of the two Weyl solutions, for a periodic and a quasi-periodic potential with no curve, abs(lambda) up to 1e7 (about 2 minutes). Principal-value trace formula: 1.759784 against (2/3) p = 1.759763 |
 | `check_center.py` | Theorem 4.5 (the spectrum at high energy): three lines of solutions and their Lagrange forms, the one bounded solution phi, the Green's function off the diagonal on the real axis, the spectral density phi(x) conj(phi(x')) / (2 pi), and the eigenfunction expansion | Floquet solutions of a periodic potential with no curve; the kernel at lambda + 1e-7 i from Lemma 2.3 alone; and, independent of the paper's formulas, the eigenvalues and eigenvectors of H on a circle of length 60 (a Hermitian matrix of size 1801): agreement 4e-11 (about 1 minute) |
 | `check_commuting.py` | Lemma 5.3 and Proposition 5.4: for a symmetric Q commuting with H, B(Qu, v) = B(u, Qv), and xi = 1/2 where the three eigenvalues of Q are real. Examples: genus 4 (q_1 = -24 wp(x + omega_3), q_0 = 0, Q = i P_5) and genus 1 with q_0 not constant | exact (sympy) for the commutator, the symmetry, the form identity and the curve; numerical for the Green's function (about 1 minute) |
@@ -238,6 +249,7 @@ because they import each other:
 | `parallel.py` | (helper) `pmap`: maps a function over independent inputs on all cores of the computer; `PARALLEL=0` runs it in one process | used by `check_trace_odd.py`, `check_trace_nonconstant.py`, `check_trace_periodic.py`, `check_floquet_average.py`, `check_periodic_resolution.py` |
 | `check_expdecay.py` | Proposition II.2.8 (exponential decay: n analytic near zero energy, finitely many eigenvalues, 0 not an eigenvalue, the trace formula, the expansion of log D, the spectral shift function and the eigenvalue count) | (A) exact for the decaying soliton: the trace formula and the expansion of log D through zeta^-5; the eigenvalue count (N = 1, m = 2) and the time delay to 1e-10. (B) q_1 = 2 sech^2 x, p = sech x tanh x + (1/2) sech^2(x - 1): n analytic near 0 (Cauchy's formula, 8e-10), n(0) = 2.57, so m = 0, count N = -0.001 (no eigenvalue), log D against its expansion (remainder times abs(zeta)^6 at most 0.003). 73 s |
 | `check_eigen_count.py` | Proposition II.2.9: the number of eigenvalues for compact support, N <= c_1 + c_2 a M (c_1 = 2.796, c_2 = 14.28), by Jensen's formula for the entire n(zeta) | the constants and the cone condition; n against D (5e-12) and entire (Cauchy, 2e-8); four random pairs (a M = 1.5 to 16) and the pairs of `check_control.py` with 2 and 3 eigenvalues: lower bound at K M, upper bound on the circle, zeros of n in the disc by the argument principle between N and the bound (bounds 24 to 232; the pairs with 2 and 3 eigenvalues give 87 and 95, so the bound is far from sharp). 6 minutes on 10 cores |
+| `check_sum_rules.py` | Proposition II.2.10: sum rules. (i) int w_n log D(t + i0) dt - Gamma_n(R) -> i pi A_(n+3)/n for the weights w_n = zeta_+^n / t; (ii) the power sums of the eigenvalues as regularized moments of the time delay | (A) the decaying soliton, D in closed form, 20 digits: (i) for n = 1..7 (2e-8 for n = 1, 1.3e-13 otherwise), (ii) for j = 1..4 against lam_b^j (2e-9), the real form for n = 1 (3e-9); (B) the pair of bumps of `check_scattering.py`, D from the ODE: (i) for n = 1..5, errors 2e-9 to 5.5e-3 at R = 64000, as predicted by the first unknown term. 45 seconds |
 | `check_embedded_certified.py` | The eigenvalues of the even example after Proposition II.2.3 (q_1 = s beta(x/a), p = 2 beta(x/a) and p = 0), a computer-assisted proof | ball arithmetic (python-flint): the equation with its derivatives in lam and s, Gronwall near -a, Taylor steps with Cauchy-majorant tails; Krawczyk test for (r, w) on a box of radius 1e-12; psi(0) != 0; enclosures against the floating-point solver to 8e-13. 7 s |
 | `check_control.py` | Theorem 5.14 (transfer matrices at finitely many real energies prescribed arbitrarily; any finite set of nonzero real eigenvalues for coefficients with support in any given interval): the equation as a control system in the jets (u, u', u'' + q_1 u/2), the relations of the proof, the generated Lie algebra for up to four energies; pairs with support in [-3/2, 3/2] and the eigenvalues {-8, 3} and {-8, 3, 20}; prescribed values of D at two energies | exact for the algebra; numerical for the examples (D/beta below 1e-10, number of eigenvalues 2.000000000 and 3.000000000) |
 | `check_exact.py` | Proposition 5.15 (the transfer matrices at different real energies vary independently unless an operator of an order not divisible by 3 commutes with L_3; the rank is 8N minus the number of such orders up to 3N - 4) and Theorem 5.16 (exactly prescribed eigenvalues for compact support): the identities of the proof; ranks for zero, constant, genus-one, genus-four and polynomial coefficients, N = 1, ..., 6; the rank for compact support; an eigenvalue removed with two others kept | exact for the identities and the 36 ranks; numerical for the rest (number of eigenvalues 3.000000000 before, 2.000000000 after) |

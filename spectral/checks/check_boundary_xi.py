@@ -33,15 +33,23 @@ Tested, for the periodic potential of check_trace_xi.py (which has no curve) and
 import itertools
 import sys
 import time
-from collections.abc import Callable
 
+import lax3
 import numpy as np
-from scipy.integrate import solve_ivp
+from lax3 import (
+    ROOT3,
+    TWO_PI,
+    Fn,
+    Potential,
+    green_dominant,
+    green_monodromy,
+    rhs,
+    zeta_plus,
+)
 
-TWO_PI: float = 2 * np.pi
-ROOT3: float = float(np.sqrt(3))
-Fn = Callable[[float], float]
-Potential = tuple[Fn, Fn, Fn, Fn]  # q_1, q_1', p, p''
+# Older scripts import these names from this file; they now live in lax3.py.
+__all__ = ["TWO_PI", "Fn", "Potential", "green_dominant", "green_monodromy", "lagrange_form", "periodic",
+           "quasi_periodic", "rhs", "xi_minus_free", "zeta_plus"]
 
 
 def periodic() -> Potential:
@@ -59,49 +67,21 @@ def quasi_periodic() -> Potential:
             lambda x: -(TWO_PI**2) * np.sin(TWO_PI * x) - 0.7 * 2 * TWO_PI**2 * np.cos(TWO_PI * r2 * x))
 
 
-def rhs(x: float, v: np.ndarray, z: complex, pot: Potential) -> np.ndarray:
-    # L_3 psi = z psi with q_0 = i p:  psi''' = (z - i p - q_1'/2) psi - q_1 psi'
-    q1, dq1, p, _ = pot
-    m = v.reshape(3, -1)
-    return np.vstack([m[1], m[2], (z - 1j * p(x) - 0.5 * dq1(x)) * m[0] - q1(x) * m[1]]).ravel()
 
 
-def dominant_jet(lam: complex, x0: float, pot: Potential, forward: bool) -> np.ndarray:
-    """Jet at x0 of the solution of H psi = lam psi that decays fastest at -infinity (forward) or +infinity."""
-    length = 45 / (ROOT3 / 2 * abs(lam) ** (1 / 3))  # 45 e-foldings of the gap between the exponents
-    start = x0 - length if forward else x0 + length
-    v0 = np.array([1.0, 0.3 - 0.2j, 0.1 + 0.4j], dtype=complex)
-    s = solve_ivp(rhs, (start, x0), v0, args=(-1j * lam, pot), rtol=1e-12, atol=1e-13, method="DOP853")
-    v = s.y[:, -1]
-    return v / np.linalg.norm(v)
+
+
+
+
+
+
+
+
 
 
 def lagrange_form(u: np.ndarray, v: np.ndarray, x0: float, pot: Potential) -> complex:
-    b = np.array([[pot[0](x0), 0, 1], [0, -1, 0], [1, 0, 0]], dtype=complex)
-    return complex(np.conj(v) @ b @ u)
-
-
-def green_dominant(lam: complex, x0: float, pot: Potential) -> complex:
-    """G_H(x0, x0, lam) for Im lam >= 0 from the two dominant solutions (Theorem 4.2)."""
-    psi = dominant_jet(lam=lam, x0=x0, pot=pot, forward=True)
-    chi = dominant_jet(lam=np.conj(lam), x0=x0, pot=pot, forward=False)
-    return 1j * psi[0] * np.conj(chi[0]) / lagrange_form(u=psi, v=chi, x0=x0, pot=pot)
-
-
-def green_monodromy(lam: complex, x0: float, pot: Potential) -> complex:
-    """G_H(x0, x0, lam) for Im lam > 0 and a 1-periodic potential, from the monodromy matrix."""
-    s = solve_ivp(rhs, (x0, x0 + 1.0), np.eye(3, dtype=complex).ravel(), args=(-1j * lam, pot), rtol=1e-11, atol=1e-12,
-                  method="DOP853")
-    ev, er = np.linalg.eig(s.y[:, -1].reshape(3, 3))
-    inv = np.linalg.inv(er)
-    grow = int(np.argmax(np.abs(ev)))
-    return complex(-1j * sum(er[0, j] * inv[j, 2] for j in range(3) if j != grow))
-
-
-def zeta_plus(lam: complex) -> complex:
-    """The cube root of z = -i lam with |arg| <= pi/6, for Im lam >= 0."""
-    z = -1j * complex(lam)
-    return abs(z) ** (1 / 3) * np.exp(1j * np.angle(z) / 3)
+    """B(u, v) from the jets of u and v at x0 (the signature that the scripts importing this one use)."""
+    return lax3.lagrange_form(u=u, v=v, q1=pot[0](x0))
 
 
 def log_ratio(lam: complex, x0: float, pot: Potential) -> complex:

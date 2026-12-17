@@ -37,18 +37,14 @@ from check_boundary_xi import (
     periodic,
     rhs,
 )
+from lax3 import (
+    floquet as monodromy,  # multipliers and Floquet jets, sorted by decreasing modulus
+)
 from scipy.integrate import solve_ivp
 
 ROOT3: float = float(np.sqrt(3))
 
 
-def monodromy(lam: complex, x0: float, pot: Potential) -> tuple[np.ndarray, np.ndarray]:
-    """Multipliers and Floquet jets at x0 (columns), sorted by decreasing modulus of the multiplier."""
-    s = solve_ivp(rhs, (x0, x0 + 1.0), np.eye(3, dtype=complex).ravel(), args=(-1j * lam, pot), rtol=1e-12, atol=1e-13,
-                  method="DOP853")
-    ev, er = np.linalg.eig(s.y[:, -1].reshape(3, 3))
-    order = np.argsort(-np.abs(ev))
-    return ev[order], er[:, order]
 
 
 def propagate(w: np.ndarray, lam: complex, start: float, end: float, pot: Potential) -> np.ndarray:

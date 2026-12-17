@@ -5,6 +5,7 @@ Figure 2: the diagonal Green's function from the curve against a direct computat
 """
 
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import matplotlib as mpl
@@ -74,7 +75,7 @@ def green_direct(state: np.ndarray, z: complex, xs: np.ndarray, pad: float = 14.
         steps = np.unique(np.concatenate([np.linspace(x0, x1, 400), out]))
         steps = steps if x1 > x0 else steps[::-1]
         res = {}
-        for a, b in zip(steps[:-1], steps[1:], strict=True):
+        for a, b in pairwise(steps):
             sol = solve_ivp(rhs, (a, b), q.ravel(), method="DOP853", rtol=1e-11, atol=1e-12)
             q, _ = np.linalg.qr(sol.y[:, -1].reshape(3, dim))
             res[b] = q

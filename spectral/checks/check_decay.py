@@ -15,6 +15,7 @@ C. Coefficients that decay like x^-2 (integrable, not exponentially): D computed
 """
 
 import numpy as np
+from lax3 import zeta_plus
 from scipy.integrate import solve_ivp
 
 ROOT3 = np.sqrt(3.0)
@@ -27,9 +28,6 @@ def b0(v: np.ndarray, w: np.ndarray) -> complex:
     return complex(v[2] * np.conj(w[0]) - v[1] * np.conj(w[1]) + v[0] * np.conj(w[2]))
 
 
-def zeta_plus(lam: complex) -> complex:
-    z = -1j * complex(lam)
-    return abs(z) ** (1 / 3) * np.exp(1j * np.angle(z) / 3)
 
 
 def jost(lam: complex, theta: complex, q1, p, start: float, end: float, dense: bool = False):

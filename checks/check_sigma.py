@@ -240,7 +240,7 @@ def run(m: int, homogeneous: bool) -> None:
     _ = (cs, dsy)
 
     if m == 4:
-        p11, p22 = P1[1], None
+        p11 = P1[1]
         p1111 = der(P1[1], 2)
         R0 = (6 * p11[0] ** 2 - 4 * sc[2] * p11[0] - p1111[0]) / 3
         BETA0 = R0

@@ -98,6 +98,9 @@ expansion of $\log D$, the spectral shift function and the count of eigenvalues 
 (Proposition~\ref{prop:expdecay}).
 \item How many eigenvalues (Proposition~\ref{prop:count}): for support in $[-a,a]$ their number is at most
 $2.80+14.3\,aM$, where $M$ is the constant of Theorem~I.\ref{I-thm:ac} that measures the size of the coefficients.
+\item Sum rules (Proposition~\ref{prop:sumrules}): Cauchy's theorem ties the moments of $\log D$ on the real axis, against
+the weights $\zeta_+^n/\lambda$, to the constants of motion $A_{n+3}$, and the power sums of the eigenvalues to regularized
+moments of the time delay.
 \item One point (Section~\ref{sec:onepoint}): $\xi(\cdot,x_0)$ never sees the reflection about $x_0$
 (Proposition~\ref{prop:onepoint}). Up to this reflection it determines coefficients of genus one
 (Proposition~\ref{prop:genusone}) and a soliton on a constant background, for which $H$ has one explicit eigenvalue
@@ -339,7 +342,9 @@ with $400$, $800$ and $1600$ intervals (observed order $2.00$) and one extrapola
 the differential equation to $4\cdot10^{-11}$ at six $\lambda$ in the upper half plane, among them $2+i$ and
 $-300+30i$. The proof of (vi) uses the standard properties of determinants of trace class perturbations of the
 identity (analyticity, the formula for the logarithmic derivative, and the trace of a product of two
-Hilbert--Schmidt operators), cited from Simon's book \cite{Si} from memory, without theorem numbers. Coefficients that decay without
+Hilbert--Schmidt operators), from Simon's book \cite{Si}, without theorem numbers: the book was not at hand, and a search on 2026-12-16 found
+only that the multiplicativity of the determinant is its Theorem~3.5 and Lidskii's theorem its Theorem~3.7 (as cited by
+Bornemann, arXiv:0804.2543). Coefficients that decay without
 compact support: Proposition~\ref{prop:decay} carries over (i) and (iii), at every real energy; (ii) and (vi) are in
 \cite{OY} for short-range coefficients; (ii), (iv) and (v) are proved under exponential decay in
 Proposition~\ref{prop:expdecay}, and (vi) there in Proposition~\ref{prop:decay}(iv). Not treated: a formula for $\int(\xi-\xi_0)\,dx$. The zeros of $D$ on the real axis and the eigenvalues of $H$
@@ -620,8 +625,10 @@ agree with the floating-point solver to $8\cdot10^{-13}$. That $N=1$ (no other e
 numerical. Not done: for coefficients that decay without compact support, Proposition~\ref{prop:decay} carries over
 (ii) (with countably many eigenvalues, finitely many away from $0$ and simple under exponential decay), (iii), (iv), and (vi)
 under exponential decay; (i) and (v) are proved under exponential decay in Proposition~\ref{prop:expdecay}, where the
-decaying soliton has $m=2$. The definition of the spectral shift function and the formula of Birman and Krein are
-quoted from memory, with no reference; Levinson's theorem is named as an analogy. The literature on eigenvalues in
+decaying soliton has $m=2$. The spectral shift function is defined from the perturbation determinant as by Krein
+\cite{Kr62}, and the formula $\det S(\lambda)=e^{-2\pi i\xi(\lambda)}$ of Birman and Krein \cite{BK62} has the sign used here; the
+form and the sign were checked on 2026-12-16 in papers that restate them (Pushnitski, arXiv:math/9911182, (1.5);
+Behrndt, Malamud and Neidhardt, arXiv:math-ph/0604013, (4.8)), not in the original notes; Levinson's theorem is named as an analogy. The literature on eigenvalues in
 the continuous spectrum of operators of odd order, and on scattering for $i\partial^3$ with a perturbation, was not
 searched; Deift, Tomei and Trubowitz \cite{DTT} was not read. Novelty not checked.
 \end{status}
@@ -699,7 +706,7 @@ $2\cdot10^{-11}$, and the Levinson-type formula of Proposition~\ref{prop:cs}(v) 
 cases. For coefficients that decay exponentially any finite number of eigenvalues can be prescribed
 (Proposition~\ref{prop:insert}), and for compact support too (Theorem~\ref{thm:control}; for $p=0$ and even $q_1$ the search after
 Proposition~\ref{prop:cs} found a pair $\pm\lambda$ numerically). Constructing coefficients from an eigenfunction in the
-continuous spectrum is the idea of von Neumann and Wigner for Schr\"odinger operators (from memory, no reference);
+continuous spectrum is the idea of von Neumann and Wigner \cite{vNW} for Schr\"odinger operators;
 the literature for operators of odd order was not searched, and nothing here is claimed as new.
 \end{status}
 
@@ -1160,8 +1167,8 @@ Proposition~\ref{prop:scat} for short-range coefficients are in \"Ostensson and 
 
 \begin{status}
 Proved above; added on 2026-12-16. Levinson's theorem is used in the form recalled in the proof, with its construction;
-the classical reference is Coddington and Levinson's book on ordinary differential equations (Chapter~3), cited from
-memory and not checked. Tested by the script \texttt{check\_decay.py} in \texttt{spectral/checks}. (A) The decaying
+the classical reference is \cite[Chapter~3, Theorem~8.1]{CL55} (the theorem and its page, 92, are confirmed by papers that
+cite it; the book itself was not at hand). Tested by the script \texttt{check\_decay.py} in \texttt{spectral/checks}. (A) The decaying
 soliton with $\kappa=1$, $a=0.3$: $D$ from the Volterra solutions (integrated from $\pm40$) agrees with the formula above to
 $3\cdot10^{-13}$ at $13$ values of $\lambda$, complex and real, among them $\lambda_b$, where both vanish; the formula of
 (iv) for $D'(\lambda_b)$ holds to $10^{-6}$ (trapezoidal rule), and there $\psi$ is a multiple of $\chi$. (B) At five
@@ -1386,8 +1393,8 @@ and the two bounds give $c_1+c_2a$.
 The bound counts all zeros of $n$ in the disc, and eigenvalues are only those on the two rays $\arg\zeta=\pm\frac\pi6$:
 it is far from sharp. For the pairs of Theorem~\ref{thm:control} with support in $[-\frac32,\frac32]$ and the eigenvalues
 $\{-8,3\}$ and $\{-8,3,20\}$, $aM=5.9$ and $6.4$, and the bound is $87$ and $95$. Whether $N$ can grow linearly in $aM$,
-and what the best constants are, is open. For Schr\"odinger operators the counterparts are the bounds of Bargmann and
-Calogero on the number of bound states; here the eigenvalues are embedded, and each costs two real conditions.
+and what the best constants are, is open. For Schr\"odinger operators the counterparts are the bounds of Bargmann \cite{Ba52} and
+Calogero \cite{Ca65} on the number of bound states; here the eigenvalues are embedded, and each costs two real conditions.
 
 \begin{status}
 Proved above; added on 2026-12-16. Jensen's formula and the comparison argument for the cone are standard and used
@@ -1402,9 +1409,106 @@ and the number of zeros of $n$ in the disc, by the argument principle, is $1$, $
 pairs with $2$ and $3$ eigenvalues, against the bounds $24$, $64$, $97$, $232$, $87$, $95$. Novelty not checked.
 \end{status}
 
+\subsection*{Sum rules}
+The expansion of $\log D$ at infinity and its boundary values on the real axis are tied together by Cauchy's theorem.
+This gives sum rules, the counterparts of the trace identities of Buslaev and Faddeev \cite{BF60} for Schr\"odinger operators.
+For $n\ge1$ and real $t\ne0$ let $\zeta_+(t)=|t|^{1/3}e^{-i\pi\operatorname{sgn}(t)/6}$, the boundary value of
+$\zeta_+$ from the upper half plane, and for $R>0$
+\[
+\Gamma_n(R)=6i\sum_{1\le m<n}\frac{A_{m+3}}{m(n-m)}\,\sin\frac{\pi(n-m)}6\,R^{(n-m)/3},
+\]
+with the constants of motion $A_k=\int_\R a_k\,dx$ of Proposition~\ref{prop:scat}(v). By \cite[Theorem 6.1]{Dpaper},
+$a_{3j}=0$ for all $j$, so $A_{3j}=0$.
+
+\begin{proposition}\label{prop:sumrules}
+Let $q_1$ and $p$ be real and smooth with compact support, or as in Proposition~\ref{prop:expdecay}(iii). Let
+$\lambda_1,\dots,\lambda_N$ be the eigenvalues of $H$, and let $\log D$ and $\xi_K$ be as in
+Proposition~\ref{prop:cs}(v), or Proposition~\ref{prop:expdecay}(iv).
+\begin{enumerate}
+\item[(i)] For every $n\ge1$ the function $\zeta_+(t)^n\log D(t+i0)/t$ is integrable on bounded intervals, and
+\[
+\lim_{R\to\infty}\Bigl(\int_{-R}^{R}\zeta_+(t)^n\,\log D(t+i0)\,\frac{dt}t-\Gamma_n(R)\Bigr)=\frac{i\pi}n\,A_{n+3} .
+\]
+For $n=3j$ the right side is zero.
+\item[(ii)] For every $j\ge1$, with the integral over $[-R,R]\cap\Sigma'$,
+\[
+\sum_{i=1}^N\lambda_i^j=\lim_{R\to\infty}\Bigl(\int_{-R}^{R}t^j\,\xi_K'(t)\,dt-R^j\xi_K(R)+(-R)^j\xi_K(-R)
++\frac j\pi\operatorname{Im}\bigl(i^j\,\Gamma_{3j}(R)\bigr)\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) The function $w_n(\lambda)=\zeta_+(\lambda)^n/\lambda$ is analytic in the upper half plane, with
+$|w_n(\lambda)|=|\lambda|^{n/3-1}$. By the proof of Proposition~\ref{prop:cs}(v) (or Proposition~\ref{prop:expdecay}(iv)),
+$\log D$ is analytic in the upper half plane and continuous up to the real axis except at $0$ and the $\lambda_i$, where it
+has at most logarithmic singularities: $D=c\,\zeta^{m-2}(1+O(\zeta))$ near $0$, and $D$ is analytic with a simple zero at
+each $\lambda_i$. So $w_n\log D$ is integrable near these points, since $n\ge1$, and Cauchy's theorem on the half disc
+$\{|\lambda|<R,\ \operatorname{Im}\lambda>0\}$, with small half circles around $0$ and the $\lambda_i$, whose contributions tend
+to zero, gives
+\[
+\int_{-R}^{R}w_n(t)\log D(t+i0)\,dt=-\int_{C_R}w_n\log D\,d\lambda ,
+\]
+where $C_R$ is the half circle $\lambda=Re^{i\theta}$, $0\le\theta\le\pi$. By Proposition~\ref{prop:scat}(v) (or
+Proposition~\ref{prop:expdecay}(iii)), for every $M\ge n+3$, $\log D=-\sum_{m=1}^{M-3}\frac{A_{m+3}}m\zeta_+^{-m}+O(R^{-(M-2)/3})$
+uniformly on $C_R$. The remainder contributes $O(R^{(n-M+2)/3})\to0$. On $C_R$, $\zeta_+=R^{1/3}e^{i(\theta-\pi/2)/3}$, so with
+$\gamma=\frac{n-m}3$,
+\[
+\int_{C_R}\zeta_+^{n-m}\,\frac{d\lambda}\lambda=iR^\gamma\int_0^\pi e^{i\gamma(\theta-\pi/2)}\,d\theta=
+\begin{cases}2iR^\gamma\sin(\pi\gamma/2)/\gamma,&\gamma\ne0,\\ i\pi,&\gamma=0.\end{cases}
+\]
+The terms with $m<n$ give $\Gamma_n(R)$, those with $m>n$ tend to zero, and the term $m=n$ gives $i\pi A_{n+3}/n$.
+
+(ii) For $n=3j$ and real $t$, $w_n(t)=(-i)^jt^{j-1}$, and $A_{3j+3}=0$. So by (i)
+\[
+\pi\int_{-R}^{R}t^{j-1}\xi_K(t)\,dt=\operatorname{Im}\int_{-R}^{R}t^{j-1}\log D(t+i0)\,dt
+=\operatorname{Im}\bigl(i^j\Gamma_{3j}(R)\bigr)+o(1).
+\]
+On each interval of $\Sigma'$ the function $\xi_K$ is smooth, and $\xi_K'$ is integrable near the end points: it is bounded
+near each $\lambda_i$, where $D$ is analytic, and $O(|t|^{-2/3})$ near $0$, where $D=c\zeta^{m-2}(1+O(\zeta))$ and
+$\zeta=O(|t|^{1/3})$. The function $\xi_K$ jumps by $-1$ at each $\lambda_i$ and by $\frac{2-m}3$ at $0$. For $R>\max|\lambda_i|$, integration by
+parts on each interval gives
+\[
+j\int_{-R}^{R}t^{j-1}\xi_K\,dt=R^j\xi_K(R)-(-R)^j\xi_K(-R)-\int_{-R}^{R}t^j\xi_K'\,dt+\sum_i\lambda_i^j ,
+\]
+where the jump at $0$ does not contribute, because $j\ge1$. Together with the previous display this is (ii).
+\end{proof}
+
+By Proposition~\ref{prop:cs}(v), $-2\pi\xi_K'(\lambda)$ is the time delay $\int_\R(|\varphi(x,\lambda)|^2-\frac13|\lambda|^{-2/3})\,dx$. So (ii)
+says that the power sums of the embedded eigenvalues are regularized moments of the time delay; the last formula of
+Proposition~\ref{prop:cs}(v), the count of the eigenvalues, is the case $j=0$, where the jump at $0$ does contribute. The
+counterterms in (ii) involve only $A_k$ with $k<3j+3$ and the values of $\xi_K$ at $\pm R$, which follow from the expansion of $\log D$. For Schr\"odinger operators on the line the trace identities of Zakharov and Faddeev \cite{ZF71} contain, besides the eigenvalues, the
+integral of $\log|T|^{-1}\ge0$ over the continuous spectrum, and their positivity is the starting point of the sum rules of
+Killip and Simon \cite{KS03,KS09}. Here there is no reflection, $|T|=1$, and the time delay has no sign; the conserved quantities appear in
+(i), at the orders not divisible by three, through $\log|D|$ and $\xi_K$ together. For $n=1$, (i) reads, with symmetric
+limits,
+\[
+\int_\R|t|^{-2/3}\Bigl(\frac{\sqrt3}2\operatorname{sgn}(t)\,\xi_K(t)-\frac1{2\pi}\log|D(t+i0)|\Bigr)dt=\frac13\int_\R q_1\,dx,
+\]
+and
+\[
+\int_\R|t|^{-2/3}\Bigl(\frac{\sqrt3}2\operatorname{sgn}(t)\log|D(t+i0)|+\frac\pi2\,\xi_K(t)\Bigr)dt=0 ,
+\]
+and for $n=2$ the right side is $-\frac\pi3\int p\,dx$, after the counterterm $\Gamma_2(R)$.
+
+\begin{status}
+Proved above; added on 2026-12-16. Tested by the script \texttt{check\_sum\_rules.py} in \texttt{spectral/checks}. (A) The
+decaying soliton of Proposition~\ref{prop:soliton} with $\kappa=1$, $D$ in closed form, $A_{m+3}=-2i^{m+1}\operatorname{Im}k_1^m$
+(zero for $3\mid m$, because $k_1^3$ is real): (i) for $n=1,\dots,7$ at $R=10^4$, with all terms of the series subtracted, to
+$2\cdot10^{-8}$ for $n=1$ (the quadrature at $t=0$ limits) and $1.3\cdot10^{-13}$ for $n=2,\dots,7$; (ii) for $j=1,\dots,4$
+against $\lambda_b^j$ to $2\cdot10^{-9}$; the first formula for $n=1$ above to $3\cdot10^{-9}$ at $R=10^6$. (B) The pair of bumps of the note after
+Proposition~\ref{prop:scat}, with $D$ from the differential equation alone, Gauss panels in $k=\lambda^{1/3}$ up to $R=64000$:
+(i) for $n=1,\dots,5$, with $A_4,\dots,A_8$ from the integrals of part C of \texttt{check\_scattering.py}, to $2\cdot10^{-9}$,
+$4\cdot10^{-8}$, $2\cdot10^{-6}$, $1.1\cdot10^{-4}$ and $5.5\cdot10^{-3}$; the error is the first unknown term, $O(R^{(n-7)/3})$,
+and it falls by the factors $8.6$ and $4.4$ (predicted $8$ and $4$) for $n=4,5$ from $R=8000$. Not tested: (ii) for coefficients
+with compact support and an eigenvalue. References for the comparison: Buslaev and Faddeev \cite{BF60} (trace identities on the
+half-line, short-range potentials), Zakharov and Faddeev \cite{ZF71} (on the line, with $\log|T|$), Killip and Simon \cite{KS03,KS09} (sum rules for Jacobi matrices, and for Schr\"odinger
+operators with $V\in L^2$); their content is as stated in the papers that cite them, and the originals were not read; the literature on sum rules for third-order operators was not searched. Novelty not checked.
+\end{status}
+
 \section{What the $\xi$-function at one point determines}\label{sec:onepoint}
 By the trace formulas of Part I (the remark after Theorem~I.\ref{I-thm:trace}), $\xi$ on $\R\times\R$ determines $q_1$ and $p$. Here we ask what $\xi(\cdot,x_0)$ at one point
-$x_0$ determines, the question that Gesztesy and Simon \cite{GS} studied for Schr\"odinger operators.
+$x_0$ determines, the question that Gesztesy and Simon \cite[Section~6]{GS} studied for Schr\"odinger operators.
 
 \subsection*{The reflection}
 \begin{proposition}\label{prop:onepoint}
@@ -1909,7 +2013,8 @@ functions (Funct. Anal. Appl. 12, 1978, cited in \cite{DN}). The identification 
 orientations for constant coefficients; $X_-\subset\Gamma^+$). The signs in \cite{DN} were read from a scan in which some
 signs are hard to read; the argument above uses only (3.8), (3.18), (3.22), (3.23) and $\Gamma^+=\{\operatorname{Im}p<0\}$.
 Nothing in (i) to (iii) is claimed as new; (iv) to (vi), the one-point statements and the linear program, were not
-found in \cite{DN}. The statement about finite-gap Schr\"odinger operators is quoted from memory.
+found in \cite{DN}. The statement about finite-gap Schr\"odinger operators is (6.6) to (6.8) of \cite{GS}: there $\xi(\cdot,x)$ and $G(x,x,\cdot)$
+depend only on the Dirichlet eigenvalues $\mu_n(x)$.
 \end{status}
 
 \subsection*{Order two with a singular curve, and an embedded eigenvalue}
@@ -2684,22 +2789,32 @@ was not searched for this operator, for the reality condition in terms of residu
 
 \begin{thebibliography}{99}
 \bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, preprint, 2025. arXiv:2412.10971.
-\bibitem{Ko} E. L. Korotyaev, \emph{Resonances of third order differential operators}, J. Math. Anal. Appl. \textbf{478} (2019), 82--107. arXiv:1605.01842.
-\bibitem{OY} J. \"Ostensson and D. R. Yafaev, \emph{A trace formula for differential operators of arbitrary order}, in: A Panorama of Modern Operator Theory and Related Topics, Oper. Theory Adv. Appl. \textbf{218}, Birkh\"auser, Basel, 2012, 541--570. arXiv:1104.5439.
+\bibitem{Ba52} V. Bargmann, \emph{On the number of bound states in a central field of force}, Proc. Nat. Acad. Sci. U.S.A. \textbf{38} (1952), 961--966.
+\bibitem{BK62} M. Sh. Birman and M. G. Krein, \emph{On the theory of wave operators and scattering operators}, Dokl. Akad. Nauk SSSR \textbf{144} (1962), 475--478; English transl.: Soviet Math. Dokl. \textbf{3} (1962), 740--744.
+\bibitem{BF60} V. S. Buslaev and L. D. Faddeev, \emph{Formulas for traces for a singular Sturm--Liouville differential operator}, Dokl. Akad. Nauk SSSR \textbf{132} (1960), 13--16; English transl.: Soviet Math. Dokl. \textbf{1} (1960), 451--454.
+\bibitem{Ca65} F. Calogero, \emph{Upper and lower limits for the number of bound states in a given central potential}, Comm. Math. Phys. \textbf{1} (1965), 80--88.
 \bibitem{CL} C. Charlier and J. Lenells, \emph{The ``good'' Boussinesq equation: a Riemann--Hilbert approach}, preprint, 2020. arXiv:2003.02777.
-\bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
-\bibitem{DGU2} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{Algebro-geometric solutions of the Boussinesq hierarchy}, Rev. Math. Phys. \textbf{11} (1999), 823--879. arXiv:solv-int/9809004.
-\bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili equation}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~2; English transl.: Math. USSR-Izv. \textbf{32} (1989), 269--288.
-\bibitem{Du81} B. A. Dubrovin, \emph{Theta functions and non-linear equations}, Uspekhi Mat. Nauk \textbf{36} (1981), no.~2, 11--80; English transl.: Russian Math. Surveys \textbf{36} (1981), no.~2, 11--92.
+\bibitem{CL55} E. A. Coddington and N. Levinson, \emph{Theory of Ordinary Differential Equations}, McGraw-Hill, New York, 1955.
 \bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
+\bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
+\bibitem{PartI} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, I: the $\xi$-function and trace formulas}, draft, 2026.
+\bibitem{DGU2} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{Algebro-geometric solutions of the Boussinesq hierarchy}, Rev. Math. Phys. \textbf{11} (1999), 823--879. arXiv:solv-int/9809004.
+\bibitem{Du81} B. A. Dubrovin, \emph{Theta functions and non-linear equations}, Uspekhi Mat. Nauk \textbf{36} (1981), no.~2, 11--80; English transl.: Russian Math. Surveys \textbf{36} (1981), no.~2, 11--92.
+\bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili equation}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~2; English transl.: Math. USSR-Izv. \textbf{32} (1989), 269--288.
 \bibitem{FK} H. M. Farkas and I. Kra, \emph{Riemann Surfaces}, 2nd ed., Graduate Texts in Math. \textbf{71}, Springer, New York, 1992.
 \bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
-\bibitem{PartI} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, I: the $\xi$-function and trace formulas}, draft, 2026.
-\bibitem{Si} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Math. Surveys Monogr. \textbf{120}, Amer. Math. Soc., Providence, 2005.
-\bibitem{GT} F. Gesztesy and G. Teschl, \emph{On the double commutation method}, Proc. Amer. Math. Soc. \textbf{124} (1996), 1831--1840.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
+\bibitem{GT} F. Gesztesy and G. Teschl, \emph{On the double commutation method}, Proc. Amer. Math. Soc. \textbf{124} (1996), 1831--1840.
 \bibitem{JK} V. Jurdjevic and I. Kupka, \emph{Control systems on semi-simple Lie groups and their homogeneous spaces}, Ann. Inst. Fourier (Grenoble) \textbf{31} (1981), no. 4, 151--179.
 \bibitem{JS} V. Jurdjevic and H. J. Sussmann, \emph{Control systems on Lie groups}, J. Differential Equations \textbf{12} (1972), 313--329.
+\bibitem{KS03} R. Killip and B. Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann. of Math. (2) \textbf{158} (2003), 253--321.
+\bibitem{KS09} R. Killip and B. Simon, \emph{Sum rules and spectral measures of Schr\"odinger operators with $L^2$ potentials}, Ann. of Math. (2) \textbf{170} (2009), 739--782.
+\bibitem{Ko} E. L. Korotyaev, \emph{Resonances of third order differential operators}, J. Math. Anal. Appl. \textbf{478} (2019), 82--107. arXiv:1605.01842.
+\bibitem{Kr62} M. G. Krein, \emph{On perturbation determinants and a trace formula for unitary and self-adjoint operators}, Dokl. Akad. Nauk SSSR \textbf{144} (1962), 268--271; English transl.: Soviet Math. Dokl. \textbf{3} (1962), 707--710.
+\bibitem{vNW} J. von Neumann and E. Wigner, \emph{\"Uber merkw\"urdige diskrete Eigenwerte}, Phys. Z. \textbf{30} (1929), 465--467.
+\bibitem{OY} J. \"Ostensson and D. R. Yafaev, \emph{A trace formula for differential operators of arbitrary order}, in: A Panorama of Modern Operator Theory and Related Topics, Oper. Theory Adv. Appl. \textbf{218}, Birkh\"auser, Basel, 2012, 541--570. arXiv:1104.5439.
 \bibitem{Pa} V. G. Papanicolaou, \emph{Examples of fourth-order scattering-type operators with embedded eigenvalues in their continuous spectra}, preprint, 2021. arXiv:2110.00739.
+\bibitem{Si} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Math. Surveys Monogr. \textbf{120}, Amer. Math. Soc., Providence, 2005.
+\bibitem{ZF71} V. E. Zakharov and L. D. Faddeev, \emph{Korteweg--de Vries equation: a completely integrable Hamiltonian system}, Funct. Anal. Appl. \textbf{5} (1971), 280--287.
 \end{thebibliography}
 \end{document}

@@ -1,7 +1,6 @@
 """Theorem 3.1: adj(y-J), det(y-J), S' and T' for arbitrary F and G (no assumption that E1 = E2 = 0)."""
 
 import sympy as sp
-
 from jetlib import dx, jet, jet_matrix, y, z
 
 R = sp.Rational

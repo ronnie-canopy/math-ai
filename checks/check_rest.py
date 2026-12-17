@@ -1,5 +1,7 @@
 """Norm of the Green's numerator for any p; ODE order of the nonlinear system; formulas for m = 4; smooth potentials."""
 
+from itertools import pairwise
+
 import numpy as np
 import sympy as sp
 from check1 import s_dgu
@@ -62,7 +64,7 @@ def direct(z: complex, x0: float) -> complex:
     for dim, sgn in ((n, 1), (3 - n, -1)):
         q, _ = np.linalg.qr(rng.normal(size=(3, dim)) + 0j)
         g = np.linspace(x0 + sgn * L, x0, 120)
-        for a, b in zip(g[:-1], g[1:], strict=True):
+        for a, b in pairwise(g):
             q = solve_ivp(rhs, (a, b), q.ravel(), method="DOP853", rtol=1e-12, atol=1e-13).y[:, -1].reshape(3, dim)
             q, _ = np.linalg.qr(q)
         out.append(q)

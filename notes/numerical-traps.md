@@ -1,0 +1,70 @@
+# Numerical and practical traps met in this project
+
+Collected on 2026-12-16 from the session notes (`notes/history.md`), where each was first recorded. Read this before writing
+a new check script. Add a trap here when a check fails for a reason that is not the mathematics.
+
+## Branches and roots
+
+- `zeta_+` is the cube root of `-i lambda` with `|arg| <= pi/6` (`lax3.zeta_plus`). On the real axis `K = -i zeta_+` is
+  `|lambda|^(1/3) e^(-2 pi i/3)` for `lambda > 0` and `|lambda|^(1/3) e^(-i pi/3)` for `lambda < 0`.
+- Principal logarithms of a closed-form `D(lambda)` jump where the argument crosses the negative axis, which need not be at
+  an eigenvalue (the soliton: at `+-lambda_b`). Fix the branch by continuity from infinity, and test that `xi_K` jumps only
+  where it should.
+- Pick the growing Floquet solution by `argmax(abs(multiplier))`, never by `abs(multiplier) > 1`: near the real axis one
+  multiplier is within rounding error of the unit circle.
+
+## Precision near real zeros and in cancellations
+
+- A zero that is real in exact arithmetic (the soliton's `k_1^3`) is off the axis by about 1e-20 at 20 digits, so
+  `Im D'/D` carries a spurious Lorentzian of mass `pi` there. Integrate with a small gap around the point when the integrand
+  is bounded there; do not subtract `1/(t - lambda_b)` (cancellation at nodes 1e-20 from it).
+- `R^j xi_K(R)` and similar counterterms cancel to many digits: at 20 digits `R = 1e5` already loses the answer for `j >= 3`.
+- Asking for 1e-25 at `mp.dps = 20` fails: tolerances must sit below the working precision.
+- Subtracting more terms of an asymptotic expansion is not always better: in `check_trace_odd.py`, part C, subtracting to
+  `m = 14` was 1000 times worse than to `m = 5`.
+- Compare an orbit average and a circle for the same frequency (577/408, not sqrt 2: they differ by 1e-5).
+
+## Ill-posed numerical problems
+
+- Solving `D = 0` over two real parameters by least squares on `(Re D, Im D)` is degenerate, because
+  `Re(zeta^2 conj(beta) D) >= 0` near a zero. Solve the two real conditions of Proposition II.2.2 instead.
+- When removing an unwanted eigenvalue, prescribe the coordinate `gamma`, not the value of `D`, which is badly scaled.
+- Two solutions in `N_+(lambda_0)` with very different decay rates become dependent when integrated over a long interval:
+  choose `lambda_0` with similar rates, a shorter interval, or integrate in segments.
+- Find decaying solutions over a long interval in segments, not from one transfer matrix.
+- `green_dominant` (two dominant solutions) needs well-separated exponents: at `lambda = -1 + 0.5i` it was wrong by 1.5e-5.
+  Use `green_monodromy` for periodic coefficients at small `|lambda|`.
+
+## Moving divisors and building potentials
+
+- Two points of a divisor that collide on the real axis stop a real integration (step-size error). Go around in the complex
+  `x`-plane (half circle of radius 0.005 where two points are closer than 0.05): the coefficients are meromorphic in `x`, and
+  a collision is a branch point for the points only.
+- Build a quasi-periodic or finite-gap potential from a table over one period (Chebyshev), not from theta functions at every
+  step of the integration.
+- The background of the reflected pair is not the reflection of the background: they differ by the phase shift.
+
+## Wave packets and circles
+
+- Packets on a circle must start far from the support and must not wrap around (`check_wave_operators.py` failed for both
+  reasons before it passed).
+
+## Certified (ball) arithmetic
+
+- Keep Taylor step lengths dyadic, so that the last step ends exactly at the endpoint.
+
+## Symbolic
+
+- sympy does not evaluate `int sech^2` over R: substitute `t = tanh`.
+
+## Tools
+
+- Run `ruff check --fix` from the repository root: run inside `spectral/checks` it sorts the imports differently.
+- `ruff --fix` deletes imports that a file does not use itself, including names that other scripts import from it. List such
+  names in `__all__` (as in `check_boundary_xi.py`); the project's ruff settings reject `import x as x`.
+- `parallel.pmap` uses every core. `tools/run_checks.py --jobs 4` with several pmap scripts oversubscribes the machine: the
+  times in its table are then not comparable. Run the slow parallel scripts alone, or on the Mac mini.
+- A script that rewrites a `.tex` file with `Path.write_text(..., newline="\n")` turns CRLF into LF on Windows.
+- PDFs from Project Euclid cannot be fetched by `curl` or WebFetch (bot protection); Simon's papers are at
+  `https://math.caltech.edu/SimonPapers/<number>.pdf` (numbers from `https://math.caltech.edu/simon/biblio.html`), arXiv PDFs at
+  `https://arxiv.org/pdf/<id>`. Scanned PDFs: `gs -sDEVICE=pnggray -r300`, then `tesseract` page by page.
