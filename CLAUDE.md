@@ -99,7 +99,8 @@ Read README.md first. It says what each file is and how to run things.
 
 - Paper 1, not found in the literature: the diagonal Green's function of `L_3` as a differential on the curve (Theorems 4.1,
   4.4, 7.2); a proof of Karl Unterkofler's Conjecture 5.6 (Habilitationsschrift, 1999) for the actual Green's function; the
-  scalar system for `(f, h)` (Theorem 5.1); explicit curves with g + 1 ovals (existence is known: Harnack curves); the answers
+  scalar system for `(f, h)` (Theorem 5.1); explicit curves with g + 1 ovals (existence is known: Harnack curves); curves with s_* = 0 have at most 3n compact ovals, and 3n occur for
+  every n (Propositions 10.6, 10.7; the second by Viro's patchworking; real trigonal literature not searched); the answers
   to Conjectures 2 and 3 of Bernatska and Skrypnyk, and a certified counterexample to their Conjecture 3. Zixuan He (Zenodo,
   2026, doi:10.5281/zenodo.24962521) disproved Conjecture 3 independently: never claim to be first.
 - Paper 1, known and credited: `S_m`, `T_m` (Unterkofler); the three inversion polynomials and the Boussinesq equation for

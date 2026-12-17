@@ -884,3 +884,22 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   operators. Left as they are: matrices and projectors called P in proofs (Part I Sections 5 and 8, Part II Section 2), the
   probability measure P, and intervals J, J' in the proof of Proposition 10.6 (the letter of the matrix J).
 - gcd(3, m) = 2 cannot occur (3 is prime); RD asked about it for Theorem 6.2.
+
+## 2026-12-17: Question 3 of the first paper answered for every n (RD: "any theory or numerical method for better starting point or convergence")
+
+- Proposition 10.7 (`prop:patch`, after Proposition 10.6, end of Section 10, no number changed): for every m = 3n + 2 there
+  are nonsingular curves with s_* = 0 and exactly 3n compact ovals. Proof by Viro's patchworking (Viro, arXiv:math/0611382,
+  read: 1.1.B-D, 1.3.C charts of trinomials, 1.6 convexifying functions, Theorem 1.7.A): the triangle D = (0,3), C = (m,0),
+  E = (m-1,0) has area 3/2, primitive sides and X = (2n+1,1) as its centroid; the rest is triangulated unimodularly (a
+  generic strictly convex lift); Harnack's signs (-1)^(i+j+ij) isolate every interior vertex with primitive edges, in the
+  quadrant ((-1)^v_2, (-1)^v_1). Then normal form (Tschirnhausen keeps deg S <= 2n, since deg c <= n) and a small change of
+  the constant term for complex nonsingularity (finitely many critical values). Question 3 removed from Section 11.
+- `checks/check_patchwork.py`: exact for n <= 10 (triangulation, integrality at X, isolation); n = 1 exact oval count 3 for
+  t <= 1/8 (t = 1/5 gives 2, t = 1/2 gives 0: t must be small). n = 2 exact counts started on the Mac mini (t = 1/8, 1/12,
+  1/20); t = 1/5 gave 4 of 6 locally (350 s).
+- How it was found: random liftings with a parity-constraint solver (union-find) found patchworks for n <= 4 but not 5, 6;
+  then the structure (the area-3/2 triangle around X) came from the requirement that all edges be primitive mod 2, since an
+  area-1 triangle always has an even edge (Pick) and Harnack's rule fails on even edges.
+- The random searches for 9 solitary double points (m = 11) reached at most 5 (20000 samples here, 36 min) and 4 (30000 on
+  the mini): the wrong method; recorded in case someone tries it again.
+- Novelty not checked: the literature on real trigonal curves (Orevkov; Degtyarev, Itenberg and Zvonilov) was not read.
