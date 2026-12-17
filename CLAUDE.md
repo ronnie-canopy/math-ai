@@ -213,6 +213,21 @@ version" at the end of the subsection on the conjectures).
       eigenvalues** (citing Caudrey 1980, DTT 1982, Beals 1985, Beals-Deift-Tomei 1988). Proposition II.2.3 (old 5.13)
       contradicts this; `check_embedded.py` was rerun on 2026-12-16 and passes (exact, and D(lam_0) = 0 from the ODE).
       Part II says so politely after Proposition II.2.3. For RD: consider telling Korotyaev before anything is public.
+      Web search on 2026-12-16 for papers citing Korotyaev (2019): nearly all of the hits are Korotyaev's own papers on
+      resonances of other operators (fourth order arXiv:1703.01784, which does have finitely many simple eigenvalues for
+      compact support; Jacobi; energy-dependent; Euler-Bernoulli arXiv:1704.00499). None of them is about eigenvalues of
+      the third-order operator. Related and not read: Badanin and Korotyaev arXiv:1903.07411, 2408.01886 and 2409.10988
+      (three-point problem, good Boussinesq). Full Google Scholar "cited by" list (20 results, pasted by RD on
+      2026-12-16): none is about eigenvalues, scattering or the xi-function of the third-order operator on the line. They
+      are Korotyaev's resonance papers (fourth order, Euler-Bernoulli, Dirac, Jacobi, energy-dependent, manifolds), and
+      third-order problems on an interval: Bondarenko (Results Math. 2023, inverse problem, coefficients that are
+      distributions), Ao and Li (2025, two papers, dissipative), Zhang, Li and Wang (JMAA 2023, regular approximation),
+      Zhang, Hao and Wang (Open Math. 2023, self-adjoint domains of odd order), Niikuni (Bull. Iranian Math. Soc. 2026,
+      periodic with a delta interaction). Closest in spirit, not read: Badanin and Korotyaev, "Asymptotics of determinants
+      of 4-th order operators at zero" (Math. Nachr. 2020), the fourth-order counterpart of n(0) and of the jump of xi_K
+      at 0 in Proposition II.2.2. ScienceDirect showed RD's browser only a security check. The journal PDF (from RD, `literature/Korotyaev2019.pdf`) has the same
+      text as arXiv: "purely absolutely continuous" in Section 1.1, "H has not eigenvalues" in Section 1.2 (the draft now
+      cites 1.2 for it), wave operators "exist and are unitary" in Section 1.3 (also false when there is an eigenvalue).
     - DTT (not read): reportedly six scattering functions (two transmission, two primary and two secondary reflection
       coefficients), Schwartz-class coefficients, transmission coefficients identically one. Their reflection data
       live on the rays where two exponents have equal real parts (non-real lambda), not at real lambda, where Part II
@@ -239,7 +254,12 @@ version" at the end of the subsection on the conjectures).
   Jacobian (by Fay). Sufficiency is Dubrovin 1981 (not read); necessity needs an extra assumption, which holds for
   periodic coefficients. So Proposition II.3.3 (old 6.6) (i)-(iii) are known in substance, and its open question
   (whole components) is answered by them. Part II now says this, after the remark that follows the proof. For KP2 (real `x`, `y`, `t`;
-  the setting of paper 1, Section 10): g + 1 ovals and a phase purely imaginary in the oval basis; paper 1 already
+  the setting of paper 1, Section 10): g + 1 ovals and a phase purely imaginary in the oval basis. Normalizations
+  checked on 2026-12-16 (`spectral/checks/check_dn_normalization.py`, exact; paragraph after the remark on
+  Proposition II.3.3): with `k = lambda^(1/3)`, their `[L^3]_+` after `x -> ix` is `H`, `sigma = tau`, their (3.2) is
+  `D* = tau D`, their y-flow is `P_2` in imaginary time; their `Omega` of (3.22) is `-theta` (jets in `-i d`), their
+  `Gamma^+ = {Im p < 0}` is `K^+`, and their boundary orientation is opposite to Stokes' (forced by `p ~ k`, (3.8), and
+  `Omega ~ dk`, (3.18)); the two signs cancel, so their positivity is exactly Proposition II.3.3(i); paper 1 already
   credited this (from memory), and the citations there are now precise.
 
 - Started 2026-12-15. The first trace formula (Theorem 4.1 until the third session, now Theorem 4.4) and
@@ -715,8 +735,9 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
    the real axis). `d_9` is computed two ways (WKB, `check_resolvent_coeffs.py 11`, and the recursion of paper 1,
    `check_borg.py`), and `j = 2` is tested for constant coefficients (`check_trace_higher.py`, to `1e-10`) and, since
    2026-12-16, for nonconstant `p` (`check_trace_nonconstant.py`, to `4e-11`). Coefficients that are not finite-gap:
-   `j = 1` only, to `9e-5` (`check_trace_periodic.py`, 2026-12-16). Left open: `j = 2` for such coefficients, and a
-   sharper test (the tail of the integral limits the accuracy).
+   `check_trace_periodic.py` (2026-12-16), with `d_8`, `d_10`, `d_11` exact in the tail: `j = 1` to `3e-7`, `j = 2` to
+   `1.4e-5` (was `j = 1` only, to `9e-5`). `d_10`, `d_11` are from `check_resolvent_coeffs.py 13` (86 s), and the numerical
+   xi confirms `d_11` to `2e-4`. Double precision limits further gains.
 8. Uniqueness from one point. Done on 2026-12-16, in part: Proposition 6.4 (`prop:onepoint`, end of Section 6):
    `xi(., x_0)` is unchanged by the reflection `(q_1, p)(x) -> (q_1, p)(2 x_0 - x)` (an antiunitary map), so it
    determines the coefficients at most up to this reflection, and every `d_j` is even in the derivatives
@@ -755,8 +776,16 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     as the eigenvalues of `H`, the spectral shift function and a Levinson-type formula. Since Proposition 5.13
     (2026-12-16): coefficients of compact support with an eigenvalue at any prescribed nonzero energy. The decaying
     soliton (Proposition 6.7) is one explicit example without compact support; since Proposition 6.9 any finite set of
-    nonzero eigenvalues occurs for exponentially decaying coefficients, and since Theorems 5.14 and 5.16 for compact support in any interval, exactly. Left open: general coefficients that
-    decay without compact support; wave operators; a formula for `int (xi - xi_0) dx`; the comparison with the
+    nonzero eigenvalues occurs for exponentially decaying coefficients, and since Theorems 5.14 and 5.16 for compact support in any interval, exactly.
+    Decaying coefficients: Proposition II.2.7 (`prop:decay`, 2026-12-16, end of Section 2, no number changed; `check_decay.py`).
+    For `||q_1||_1 + ||p||_1 < infinity`: Jost solutions by Volterra equations in the jets of (eq:canonical), `D = B(psi, chi)/(3 zeta^2)`,
+    `|D - 1| <= C(e^(2 eps) - 1)`; at every real `lambda != 0`: eigenvalue iff `D = 0`, otherwise one bounded solution, `T = conj(D)/D`;
+    the zero set `Z` is countable (orthogonal eigenvectors), no singular continuous spectrum. For exponential decay: `D` analytic across
+    the real axis, eigenvalues simple, accumulating only at 0, `D'` formula, wave operators (proof of II.2.2(vi) with `a = 0`).
+    Levinson's theorem is used with its construction written out (Coddington-Levinson cited from memory). Left open: whether `Z`
+    can be infinite or 0 an eigenvalue; the expansion of `log D`, time delay, spectral shift function and wave operators under
+    integrable decay alone; the trace formula II.2.1(ii) beyond what Ostensson-Yafaev give. Formerly left open here: general coefficients that
+    decay without compact support (done as above); wave operators (done); a formula for `int (xi - xi_0) dx`; the comparison with the
     scattering data of Deift, Tomei and Trubowitz (Comm. Pure Appl. Math. 35, 1982), which was not read.
 13. Done on 2026-12-16 for odd order at high energy (Section 8); order 7 is tested since the same day. Left open: the
     expansion of `G_H` and the trace formulas for order >= 5, a test for n >= 9, and even order.

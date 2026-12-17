@@ -90,6 +90,10 @@ exactly the set of eigenvalues of $H$ for suitable smooth coefficients with supp
 many real energies can be prescribed arbitrarily, and they vary independently of each other unless an operator of an
 order not divisible by $3$ commutes with $L_3$ (Proposition~\ref{prop:onto}). For most coefficients there is no
 eigenvalue: an eigenvalue costs two real conditions.
+\item Coefficients that decay (Proposition~\ref{prop:decay}): for integrable coefficients $D$ is defined by Jost
+solutions, there is no reflection at any real energy, the eigenvalues are the real zeros of $D$, a countable set, and
+there is no singular continuous spectrum; for exponentially decaying coefficients the eigenvalues are simple and can
+accumulate only at $0$, and the wave operators exist and are complete.
 \item One point (Section~\ref{sec:onepoint}): $\xi(\cdot,x_0)$ never sees the reflection about $x_0$
 (Proposition~\ref{prop:onepoint}). Up to this reflection it determines coefficients of genus one
 (Proposition~\ref{prop:genusone}) and a soliton on a constant background, for which $H$ has one explicit eigenvalue
@@ -125,7 +129,7 @@ type KP1; what is added there is a proof through the Lagrange form and the conse
 result here should be taken as new before it is finished.
 
 \medskip
-\noindent\textbf{Organization.} Section~\ref{sec:cs} treats coefficients of compact support and their eigenvalues,
+\noindent\textbf{Organization.} Section~\ref{sec:cs} treats coefficients of compact support and their eigenvalues, and at its end coefficients that decay,
 Section~\ref{sec:onepoint} the classes of coefficients in which $\xi(\cdot,x_0)$ determines the coefficients up to
 finitely many choices, and Section~\ref{sec:dc} the transformation that shows that in general it does not, and its
 use to build solitons.
@@ -331,8 +335,9 @@ with $400$, $800$ and $1600$ intervals (observed order $2.00$) and one extrapola
 the differential equation to $4\cdot10^{-11}$ at six $\lambda$ in the upper half plane, among them $2+i$ and
 $-300+30i$. The proof of (vi) uses the standard properties of determinants of trace class perturbations of the
 identity (analyticity, the formula for the logarithmic derivative, and the trace of a product of two
-Hilbert--Schmidt operators), cited from Simon's book \cite{Si} from memory, without theorem numbers. Not treated: coefficients that decay without
-compact support; a formula for $\int(\xi-\xi_0)\,dx$. The zeros of $D$ on the real axis and the eigenvalues of $H$
+Hilbert--Schmidt operators), cited from Simon's book \cite{Si} from memory, without theorem numbers. Coefficients that decay without
+compact support: Proposition~\ref{prop:decay} carries over (i) and (iii), at every real energy; (ii) and (vi) are in
+\cite{OY} for short-range coefficients; (iv) and (v) are not proved for them. Not treated: a formula for $\int(\xi-\xi_0)\,dx$. The zeros of $D$ on the real axis and the eigenvalues of $H$
 are in Proposition~\ref{prop:cs}. Literature (2026-12-16): \"Ostensson and Yafaev \cite{OY} and Korotyaev \cite{Ko} were read for this note (arXiv
 versions); see the paragraph after the proof. Not compared with the scattering theory of Deift, Tomei and Trubowitz
 \cite{DTT}, which was not read; the literature on spectral shift functions for operators of odd order was not searched. An
@@ -594,7 +599,9 @@ $H$ is discretized on a circle of length $300$ (Fourier method, $6144$ points), 
 $k=3$, $-3$ and $2.2$ the operator $e^{itH_0}e^{-2itH}e^{itH_0}$ agrees with $T(H_0)$ to $3\cdot10^{-8}$, $3\cdot10^{-7}$ and
 $2\cdot10^{-6}$, against $0.45$, $0.08$ and $0.66$ for the identity. Not done: a proof that these coefficients have an
 eigenvalue (a certified computation of the two conditions and their Jacobian could do it; Proposition~\ref{prop:embedded}
-gives other coefficients with a proof); coefficients that decay without compact support; the case $m>0$, of which only the free
+gives other coefficients with a proof); for coefficients that decay without compact support, Proposition~\ref{prop:decay} carries over
+(ii) (with countably many eigenvalues, finitely many away from $0$ and simple under exponential decay), (iii), (iv), and (vi)
+under exponential decay; (i) and (v) are not proved for them; the case $m>0$, of which only the free
 operator is known to us. The definition of the spectral shift function and the formula of Birman and Krein are
 quoted from memory, with no reference; Levinson's theorem is named as an analogy. The literature on eigenvalues in
 the continuous spectrum of operators of odd order, and on scattering for $i\partial^3$ with a perturbation, was not
@@ -657,7 +664,7 @@ It does contradict a statement in the literature. Korotyaev \cite[Section 1.1]{K
 $V=p\partial+\partial p+q$, $\partial=-i\,d/dx$, and $(p,q)$ in $L^2$ with $p'\in L^2$ and compact support, which
 contains the coefficients above (his $p$ and $q$ are $-\frac12q_1$ and $-p$ here). He writes that the spectrum of $H$
 is purely absolutely continuous, with references to Caudrey, to Deift, Tomei and Trubowitz \cite{DTT}, to Beals, and to
-Beals, Deift and Tomei, and that $H$ has no eigenvalues. Proposition~\ref{prop:embedded} shows that this is not so in
+Beals, Deift and Tomei, and in \cite[Section 1.2]{Ko} that $H$ has no eigenvalues. Proposition~\ref{prop:embedded} shows that this is not so in
 general. We have not read the papers cited there; by \cite[Section 6]{ACTU}, \cite{DTT} assumes that the transmission
 coefficients are identically one, which excludes such eigenvalues. Korotyaev uses the statement to say that his
 determinant has no zeros in the sectors that correspond to the upper and lower half planes, which is true because the
@@ -969,6 +976,187 @@ The relations \eqref{eq:sums} are linear relations between products of solutions
 known in some form. The literature was not searched, and nothing is claimed as new.
 \end{status}
 
+
+\subsection*{Coefficients that decay}
+Propositions~\ref{prop:scat} and~\ref{prop:cs} use the compact support mainly through the exponential solutions outside
+$[-a,a]$. For integrable coefficients they are replaced by Jost solutions, which come from Volterra equations, as in
+the scattering theory of Schr\"odinger operators. In this subsection $q_1$ and $p$ are real, smooth and bounded with all
+their derivatives, as in Part~I, and
+\[
+\|q_1\|_1+\|p\|_1<\infty .
+\]
+We use the jets of \eqref{eq:canonical}: $v'=(\mathsf A+\mathsf Q(x))v$ with $\mathsf A=\mathsf E-\lambda\mathsf Y$ and
+$\mathsf Q=-\frac12q_1\mathsf X-p\,\mathsf Y$, which is integrable on $\R$. For $\lambda\ne0$ the eigenvalues of
+$\mathsf A$ are the three roots $\theta$ of $\theta^3=z=-i\lambda$, with the eigenvectors $e(\theta)=(1,\theta,\theta^2)^T$, the
+jets of $e^{\theta x}$. A solution $u$ is \emph{asymptotic to $e^{\theta x}$} at $+\infty$ (or $-\infty$) if its jet
+satisfies $v(x)e^{-\theta x}\to e(\theta)$ there. As before $\zeta=\zeta_+(\lambda)$ for $\operatorname{Im}\lambda\ge0$; the
+three roots are $\zeta$, $\omega\zeta$, $\omega^2\zeta$, and for real $\lambda\ne0$ they are $\zeta$, $ik$ and $-\bar\zeta$,
+$k=\lambda^{1/3}\in\R$.
+
+\begin{proposition}\label{prop:decay}
+\begin{enumerate}
+\item[(i)] For $\operatorname{Im}\lambda\ge0$, $\lambda\ne0$, there is a solution $\psi(\cdot,\lambda)$ of
+$H\psi=\lambda\psi$ that is asymptotic to $e^{\zeta x}$ at $-\infty$, and a solution $\chi(\cdot,\lambda)$ of
+$H\chi=\bar\lambda\chi$ that is asymptotic to $e^{-\bar\zeta x}$ at $+\infty$, given by the Volterra equations
+\eqref{eq:volterra} below. Their jets are analytic in $\lambda$ (for $\chi$: antianalytic) for
+$\operatorname{Im}\lambda>0$ and continuous on $\{\operatorname{Im}\lambda\ge0\}\setminus\{0\}$, locally uniformly in
+$x$. Let
+\[
+D(\lambda)=\frac{B(\psi,\chi)}{3\zeta^2} .
+\]
+For coefficients of compact support $\psi$, $\chi$ and $D$ are those of Proposition~\ref{prop:scat}. $D$ is analytic
+and without zeros for $\operatorname{Im}\lambda>0$, continuous on $\{\operatorname{Im}\lambda\ge0\}\setminus\{0\}$, and
+\[
+|D(\lambda)-1|\le C\bigl(e^{2\varepsilon}-1\bigr),\qquad
+\varepsilon=C\bigl(\|q_1\|_1|\lambda|^{-1/3}+\|p\|_1|\lambda|^{-2/3}\bigr),
+\]
+with an absolute constant $C$. In particular $D\to1$ as $|\lambda|\to\infty$, uniformly for $\operatorname{Im}\lambda\ge0$.
+\item[(ii)] Let $\lambda\ne0$ be real. Then $\lambda$ is an eigenvalue of $H$ if and only if $D(\lambda)=0$, and then
+$\psi$ is a multiple of $\chi$ and spans the eigenspace. If $D(\lambda)\ne0$, there is up to a factor one solution
+$\varphi$ of $H\varphi=\lambda\varphi$ that is bounded on $\R$; it can be normalized so that it is asymptotic to
+$e^{ikx}$ at $-\infty$ and to $T(\lambda)e^{ikx}$ at $+\infty$, and then
+\[
+T(\lambda)=\frac{\overline{D(\lambda)}}{D(\lambda)},\qquad|T(\lambda)|=1 .
+\]
+The solutions $\psi$, $\varphi$, $\chi$ have the pattern of $B$ of Theorem~I.\ref{I-thm:ac}(ii), with
+$B(\varphi,\varphi)=-3k^2$, and parts (iv) and (v) of Theorem~I.\ref{I-thm:ac} hold at $\lambda$. So there is no
+reflection at any energy.
+\item[(iii)] The set $Z$ of the real $\lambda\ne0$ with $D(\lambda)=0$ is bounded, closed in $\R\setminus\{0\}$, and
+countable. On $\Sigma'=\R\setminus(Z\cup\{0\})$ the spectrum of $H$ is absolutely continuous of multiplicity one, with
+the eigenfunction expansion of Proposition~\ref{prop:cs}(iv). The eigenvalues of $H$ are the points of $Z$ and possibly
+$0$. The spectrum of $H$ is $\R$, and $H$ has no singular continuous spectrum.
+\item[(iv)] Let moreover $|q_1(x)|+|p(x)|\le Ce^{-c|x|}$ with $c>0$. Then $D$ extends to an analytic function on a
+neighborhood of $\R\setminus\{0\}$, so $Z$ has no accumulation point except possibly $0$. Every $\lambda_j\in Z$ is a
+simple zero of $D$, with
+\[
+D'(\lambda_j)=-\frac{i}{3\zeta^2}\int_\R\psi\,\bar\chi\,dx\ne0 ,
+\]
+and the wave operators of Proposition~\ref{prop:cs}(vi) exist and are complete, with $S=T(H_0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $\theta_1=\zeta$, $\theta_2$, $\theta_3$ be the three roots, $\Theta=\operatorname{diag}(\theta_l)$ and
+$\mathsf P=(e(\theta_1),e(\theta_2),e(\theta_3))$, so that $\mathsf A\mathsf P=\mathsf P\Theta$. Since $\theta_l=\zeta\,\omega_l$
+with cube roots of unity $\omega_l$, $\mathsf P=\mathsf S\mathsf V$ with $\mathsf S=\operatorname{diag}(1,\zeta,\zeta^2)$ and a
+fixed invertible Vandermonde matrix $\mathsf V$, and
+$\mathsf P^{-1}\mathsf Q\mathsf P=-\mathsf V^{-1}\bigl(\frac{q_1}{2\zeta}\mathsf X+\frac p{\zeta^2}\mathsf Y\bigr)\mathsf V$. So
+$\|\mathsf P^{-1}\mathsf Q(x)\mathsf P\|\le C\bigl(|q_1(x)||\lambda|^{-1/3}+|p(x)||\lambda|^{-2/3}\bigr)$. Let
+\begin{equation}\label{eq:volterra}
+w(x)=e_1+\int_{-\infty}^xe^{(\Theta-\zeta)(x-y)}\,\mathsf P^{-1}\mathsf Q(y)\mathsf P\,w(y)\,dy,\qquad
+v_\psi(x)=e^{\zeta x}\mathsf P\,w(x).
+\end{equation}
+For $\operatorname{Im}\lambda\ge0$ and $\lambda\ne0$, $\operatorname{Re}(\theta_l-\zeta)\le0$ for all $l$ (as in the proof of
+Proposition~\ref{prop:scat}(ii), and for real $\lambda$ because $\operatorname{Re}\zeta>0$), so the matrix exponential has
+norm at most one for $x\ge y$. With $m(x)=\int_{-\infty}^x\|\mathsf P^{-1}\mathsf Q\mathsf P\|\,dy$ the Neumann series converges,
+$|w(x)-e_1|\le e^{m(x)}-1$, and $w\to e_1$ at $-\infty$. Differentiating, $w'=(\Theta-\zeta)w+\mathsf P^{-1}\mathsf Q\mathsf Pw$,
+because $(\Theta-\zeta)e_1=0$, and so $v_\psi'=(\mathsf A+\mathsf Q)v_\psi$. Every term of the series is analytic in $\lambda$ for
+$\operatorname{Im}\lambda>0$ and continuous up to the real axis away from $0$, and the convergence is locally uniform. The
+solution $\chi$ comes from the same construction at $+\infty$ for $\bar\lambda$, whose roots are $-\bar\theta_l$, the one
+with the smallest real part being $-\bar\zeta$. For compact support the integrand vanishes for $x\le-a$, so
+$\psi=e^{\zeta x}$ there, and in the same way $\chi=e^{-\bar\zeta x}$ for $x\ge a$.
+
+The Lagrange form in these jets is $B_0$, with constant coefficients, and $B(\psi,\chi)$ is constant by
+Lemma~I.\ref{I-lem:lagrange}. So $D$ is analytic, and continuous up to the real axis. For $\operatorname{Im}\lambda>0$,
+$|v_\psi|\le Ce^{\operatorname{Re}\zeta x}$ on $(-\infty,0]$, so $\psi$ spans $N_-(\lambda)$, $\chi$ spans $N_+(\bar\lambda)$, and
+$D\ne0$ by Lemma~I.\ref{I-lem:weyl}. At $x=0$, with $\mathsf S'=\operatorname{diag}(1,-\bar\zeta,\bar\zeta^2)$ for $\chi$, one has
+$B_0(\mathsf Sa,\mathsf S'b)=\zeta^2(a_3\bar b_1+a_2\bar b_2+a_1\bar b_3)$; so $D$ is a fixed sesquilinear form in $\mathsf Vw_\psi(0)$
+and $\mathsf V'w_\chi(0)$, equal to $1$ when both $w$ are $e_1$, and the bound follows from $|w-e_1|\le e^{\varepsilon}-1$ for both.
+
+(ii) For real $\lambda\ne0$ the real parts of $\zeta$, $ik$, $-\bar\zeta$ are different. By Levinson's theorem there is at each end,
+for each root $\theta$, a solution asymptotic to $e^{\theta x}$. We recall the construction at $+\infty$ for the root
+$\theta_j$: in \eqref{eq:volterra}, with $\theta_j$ in place of $\zeta$ and $e_j$ in place of $e_1$, integrate the components
+$l$ with $\operatorname{Re}\theta_l\ge\operatorname{Re}\theta_j$ from $+\infty$ to $x$ (with a minus sign) and the others from $x_0$ to
+$x$; for $x_0$ with $\int_{x_0}^\infty\|\mathsf P^{-1}\mathsf Q\mathsf P\|<\frac12$ this is a contraction on bounded functions on
+$[x_0,\infty)$, and $w\to e_j$ by dominated convergence. Let $\psi$, $\varphi_-$, $u_-$ be the solutions asymptotic to
+$e^{\zeta x}$, $e^{ikx}$, $e^{-\bar\zeta x}$ at $-\infty$, and $u_+$, $\varphi_+$, $\chi$ those asymptotic to the same exponentials
+at $+\infty$. If $u$ is asymptotic to $e^{\theta x}$ and $w$ to $e^{\sigma x}$ at the same end, then
+\[
+B(u,w)=e^{(\theta+\bar\sigma)x}\bigl(B_0(e(\theta),e(\sigma))+o(1)\bigr),
+\]
+and $B(u,w)$ is constant. By \eqref{eq:Bfree}, if $\theta=-\bar\sigma$ the exponential factor is $1$ and $B(u,w)=3\theta^2$;
+otherwise $B_0(e(\theta),e(\sigma))=0$, and $B(u,w)=0$ when $\operatorname{Re}(\theta+\bar\sigma)x\to-\infty$ at that end. This gives
+\[
+\begin{gathered}
+B(\psi,\psi)=B(\psi,\varphi_-)=B(\chi,\chi)=B(\varphi_+,\chi)=0,\\
+B(\varphi_\pm,\varphi_\pm)=-3k^2,\qquad B(\psi,u_-)=B(u_+,\chi)=3\zeta^2 .
+\end{gathered}
+\]
+So the coefficient of $u_+$ in $\psi$ is $B(\psi,\chi)/(3\zeta^2)=D$, and that of $u_-$ in $\chi$ is $\bar D$.
+
+A solution that is square integrable near $-\infty$ is a multiple of $\psi$: a combination
+$a\psi+b\varphi_-+c\,u_-$ with $c\ne0$ grows exponentially, and one with $c=0\ne b$ tends to $|b|$ in modulus. In the
+same way it is a multiple of $\chi$ near $+\infty$. So an eigenfunction is a multiple of both, and then
+$3\zeta^2D=B(\psi,\chi)$ is a multiple of $B(\chi,\chi)=0$. Conversely, let $D=0$. Then $\psi=\alpha\varphi_++\beta\chi$, and
+$0=B(\psi,\psi)=-3k^2|\alpha|^2$ by the relations above; so $\psi=\beta\chi$ is square integrable, and $\beta\ne0$.
+
+Let $D\ne0$. The solutions bounded near $-\infty$ form the plane $U_-$ spanned by $\psi$ and $\varphi_-$, and those
+bounded near $+\infty$ the plane $U_+$ spanned by $\varphi_+$ and $\chi$. If $\psi$ were in $U_+$, then
+$B(\psi,\chi)=0$. So $U_-\cap U_+$ is a line, spanned by $\varphi=\varphi_-+c\,\psi$, with $c=-B(\varphi_-,\chi)/(3\zeta^2D)$, the
+value for which the coefficient of $u_+$ vanishes; and $\varphi=T\varphi_++c'\chi$. By the relations above
+$B(\varphi,\psi)=B(\varphi,\chi)=0$ and $-3k^2=B(\varphi,\varphi)=-3k^2|T|^2$. The trace of $\mathsf A+\mathsf Q$ is zero, so the Wronskian
+determinant $W$ of the jets of $\psi$, $\varphi$, $\chi$ is constant. As $x\to-\infty$ it is that of $\psi$, $\varphi_-$, $\bar Du_-$,
+which tends to $\bar D\,W_0$, $W_0=\det(e(\zeta),e(ik),e(-\bar\zeta))$, because $\zeta+ik-\bar\zeta=0$; as $x\to+\infty$ it is that of
+$Du_+$, $T\varphi_+$, $\chi$, which tends to $DT\,W_0$. So $T=\bar D/D$. The rest is the proof of Proposition~\ref{prop:cs}(iii),
+which uses only these relations and the continuity of the jets of $\psi$, $\chi$ and of $D$ up to the real axis.
+
+(iii) $Z$ is closed in $\R\setminus\{0\}$ because $D$ is continuous there, and bounded by (i). The eigenfunctions that
+belong to different points of $Z$ are orthogonal, and $L^2(\R)$ is separable, so $Z$ is countable. The solutions $\varphi_-$
+of the construction above depend continuously on $\lambda$, and so do $c$ and $\varphi$ on $\Sigma'$, which is open. As in
+the proof of Proposition~\ref{prop:cs}(iv), the proof of Theorem~I.\ref{I-thm:ac}(vi) then applies to $\Sigma'$: the spectral
+measure is absolutely continuous on $\Sigma'$, of multiplicity one, with the eigenfunction expansion, and $\Sigma'$ is dense,
+so the spectrum is $\R$. The rest of the spectral measure lives on the countable set $Z\cup\{0\}$, so it is a sum of
+eigenprojections, and by (ii) the eigenvalues in $Z$ are exactly the points of $Z$.
+
+(iv) Let $\lambda_0\ne0$ be real, and continue the roots analytically to a complex neighborhood $U$ of $\lambda_0$ so small that
+the real parts of their differences change by less than $c/2$. In \eqref{eq:volterra} the kernel is then at most
+$e^{c(x-y)/2}$ for $y\le x$, and $e^{c(x-y)/2}e^{-c|y|}\le e^{-c|y|/2}$ for $y\le x\le0$; so the series converges on
+$(-\infty,0]$ for $\lambda\in U$ and is analytic there. The same holds for every solution of Levinson's construction, at either
+end. So $D$ is analytic on $U$; it is not identically zero, so its zeros in $\R\setminus\{0\}$ are isolated, and with (i)
+they can accumulate only at $0$. The $\lambda$-derivatives of the jets satisfy $|\partial_\lambda(v\,e^{-\theta x})|\le C(1+|x|)$.
+At $\lambda_j\in Z$, with $\dot\psi=\partial_\lambda\psi$ and $\chi=\chi(\cdot,\lambda_j)$ fixed: $(H-\lambda_j)\dot\psi=\psi$, so
+$\psi\bar\chi=iB(\dot\psi,\chi)'$ as in the proof of Proposition~\ref{prop:scat}(ii). Near $+\infty$ and for $\lambda\in U$,
+$\psi=D\,u_++\alpha\varphi_++\beta\tilde\chi$, where $u_+$, $\varphi_+$, $\tilde\chi$ are the solutions of $Hu=\lambda u$ of
+Levinson's construction, continued analytically ($\tilde\chi=\chi$ at $\lambda_j$), and the coefficients are analytic;
+$D=\alpha=0$ at $\lambda_j$. So $B(\dot\psi,\chi)\to3\zeta^2D'(\lambda_j)$ as $x\to+\infty$, because
+$B(u_+,\chi)=3\zeta^2$, $B(\varphi_+,\chi)=B(\chi,\chi)=0$ and $B(\partial_\lambda\tilde\chi,\chi)=O\bigl((1+x)e^{-2\operatorname{Re}\zeta x}\bigr)$.
+Near $-\infty$, $\dot\psi=O\bigl((1+|x|)e^{\operatorname{Re}\zeta x}\bigr)$ and $\chi=\psi/\beta=O(e^{\operatorname{Re}\zeta x})$, with
+their derivatives, so $B(\dot\psi,\chi)\to0$. This gives the formula for $D'(\lambda_j)$, and the integral is
+$\beta\int|\chi|^2dx\ne0$. Finally, for $k$ in a compact subset of $\R$ away from $0$ and the $k$ with $k^3\in Z$, the same
+Volterra equations give $|\varphi_\pm(x,k)-e^{ikx}|\le Ce^{-\delta|x|}$ on $(-\infty,0]$ and $[0,\infty)$ respectively,
+$|\psi|\le Ce^{-\delta|x|}$ on $(-\infty,0]$ and $|\chi|\le Ce^{-\delta|x|}$ on $[0,\infty)$, with some $\delta>0$. These are
+the only properties of the exponentials outside $[-a,a]$ that the proof of Proposition~\ref{prop:cs}(vi) uses, with $a=0$
+there; so it applies.
+\end{proof}
+
+For the decaying soliton of Proposition~\ref{prop:soliton}, that is $c=0$ and $p_\infty=0$, so $k_c=\kappa/\sqrt3$,
+$q_1=3\kappa^2\operatorname{sech}^2(\kappa(x-a))$ and $p=k_cq_1$, the function $\psi(\cdot,k)$ of that proposition gives
+\[
+D(\lambda)=\frac{K-\bar k_1}{K-k_1},\qquad K=-i\zeta_+(\lambda),
+\]
+with the one zero $\lambda_b=\Lambda(k_1)=-\frac8{3\sqrt3}\kappa^3$ on the real axis: (iv) with exactly one eigenvalue. In
+general we do not know whether $Z$ can be infinite (accumulating at $0$), or whether $0$ can be an eigenvalue, when the
+coefficients decay; for compact support neither happens (Proposition~\ref{prop:cs}(ii)). Parts (ii) and (vi) of
+Proposition~\ref{prop:scat} for short-range coefficients are in \"Ostensson and Yafaev \cite{OY}.
+
+\begin{status}
+Proved above; added on 2026-12-16. Levinson's theorem is used in the form recalled in the proof, with its construction;
+the classical reference is Coddington and Levinson's book on ordinary differential equations (Chapter~3), cited from
+memory and not checked. Tested by the script \texttt{check\_decay.py} in \texttt{spectral/checks}. (A) The decaying
+soliton with $\kappa=1$, $a=0.3$: $D$ from the Volterra solutions (integrated from $\pm40$) agrees with the formula above to
+$3\cdot10^{-13}$ at $13$ values of $\lambda$, complex and real, among them $\lambda_b$, where both vanish; the formula of
+(iv) for $D'(\lambda_b)$ holds to $10^{-6}$ (trapezoidal rule), and there $\psi$ is a multiple of $\chi$. (B) At five
+real $\lambda$, $\bar D/D$ agrees with the transmission factor of the explicit bounded solution to $10^{-10}$. (C) For
+$q_1=2/(1+x^2)$, $p=1.5/(1+x^2)+0.8x/(1+x^2)^2$, which decay only like $x^{-2}$: the values of $D$ computed from $\pm L$
+converge as $L$ doubles from $100$ to $800$, with differences halving (order $1/L$, the tail of $\|\mathsf Q\|_1$); and
+$|D-1|\,|\zeta|$ tends to $\frac13\int q_1=2.094$ along three rays ($1.97$ to $2.04$ at $|\lambda|=10^4$), and at
+$\lambda=10^5$ $\log D$ agrees with $-\int q_1/(3\zeta)$ to $2\%$, the first term of Proposition~\ref{prop:scat}(v), which
+is proved there only for compact support. Not proved for coefficients that only decay: the expansion (v) and the time
+delay (iv) of Proposition~\ref{prop:scat}, the formulas of Proposition~\ref{prop:cs}(v) (the spectral shift function and
+the count of eigenvalues), and anything at $\lambda=0$; the wave operators under integrable decay alone. Novelty not
+checked: for Schr\"odinger operators all of this is classical, and for $H$ the scattering theory of Deift, Tomei and
+Trubowitz \cite{DTT} (not read) assumes decaying coefficients.
+\end{status}
 
 \section{What the $\xi$-function at one point determines}\label{sec:onepoint}
 By the trace formulas of Part I (the remark after Theorem~I.\ref{I-thm:trace}), $\xi$ on $\R\times\R$ determines $q_1$ and $p$. Here we ask what $\xi(\cdot,x_0)$ at one point
@@ -1414,8 +1602,19 @@ and the condition that $\mathcal P$ is not empty in the description of the curve
 The proof given here is different: \cite{DN} obtains the positivity for periodic coefficients from the average of
 $\theta(x)$ over a period, which is the differential of the quasimomentum, and the rest from Fay's theory of theta
 functions on real curves; here it comes from the Lagrange form, $\theta(x)=|\psi_R(x)|^2\,d\lambda/B(\psi_R,\psi_R)$,
-and needs no period. We have not checked in detail that the reduction from the hierarchy of \cite{DN} to that of
-$L_3$ preserves their normalizations.
+and needs no period. The normalizations agree. Take the local parameter $k=\lambda^{1/3}$, real at the real points
+near $P_\infty$. Then $\sigma=\tau$ and $\sigma^*k=\bar k$ (from Proposition~I.\ref{I-prop:sheets}(i), the exponents
+of $\psi_P$ and $\overline{\psi_{\tau P}}$ cancel), the operator $[\lambda(L)]_+=[L^3]_+$ of \cite[(3.12)]{DN} is, after
+the change $x\mapsto ix$, an operator of the form of $H$ with $\psi\sim e^{ikx}$, and their reality condition
+\cite[(3.2)]{DN} is $\mathcal D^*=\tau\mathcal D$ (Proposition~I.\ref{I-prop:sheets}(i)). Their second time, real
+after $y\mapsto iy$, is the flow of $P_2$ in imaginary time, which keeps $H$ symmetric
+(Lemma~I.\ref{I-lem:adj}). Their differential $\Omega(x;P)$ \cite[(3.22)]{DN} is $d\lambda$ times the $(1,3)$ entry of
+the spectral projector, computed in the jets $(u,-iu_x,-u_{xx})$ of the variable of $L$; ours uses $(u,u_x,u_{xx})$, so
+$\Omega(x;P)=-\theta(x)$. Their half $\Gamma^+=\{\operatorname{Im}p<0\}$, with the quasimomentum $p\sim k$ at
+$P_\infty$ \cite[(3.8)]{DN}, contains $X_-$, on which $\psi$ decays at $-\infty$, so it is $\mathcal K^+$ (the real points of a curve of dividing type cut it into exactly two parts); and since
+$\Omega$ has the principal part $dk$ and $dp$ is positive on the boundary of $\Gamma^+$, their orientation of the
+boundary is the opposite of the one in Stokes' theorem used here. The two changes of sign cancel, and their positivity
+of $\Omega$ is the positivity of $\theta$ in (i).
 
 In the example of genus four of Proposition~I.\ref{I-prop:Q}, $q_1=-24W$ and $p=0$, the eight zeros of
 $N(x_0;\cdot)$ at $x_0=0.37$ are distinct, so there are $16$ pairs with the same $\xi(\cdot,x_0)$. They were computed
@@ -1461,7 +1660,10 @@ Dubrovin \cite{Du81}, pages 51 and 52 of the English version, read on 2026-12-16
 sufficient conditions for KP1 (a dividing anti-involution, the point and the local parameter real, and the phase on one
 torus) are stated there without proof (``this can be deduced from [8]'' there), and the Boussinesq reduction is his
 (3.1.39). Not read: Cherednik's paper on the reality of Baker--Akhiezer
-functions (Funct. Anal. Appl. 12, 1978, cited in \cite{DN}). Not checked: the identification of the reduction in detail.
+functions (Funct. Anal. Appl. 12, 1978, cited in \cite{DN}). The identification of the normalizations (the paragraph before this note) is checked, for the signs, by
+\texttt{check\_dn\_normalization.py} (exact: $\Omega=-\theta$ for all coefficients; $\theta=-dk$, $\Omega=dk=dp$ and the
+orientations for constant coefficients; $X_-\subset\Gamma^+$). The signs in \cite{DN} were read from a scan in which some
+signs are hard to read; the argument above uses only (3.8), (3.18), (3.22), (3.23) and $\Gamma^+=\{\operatorname{Im}p<0\}$.
 Nothing in (i) to (iii) is claimed as new; (iv) to (vi), the one-point statements and the linear program, were not
 found in \cite{DN}. The statement about finite-gap Schr\"odinger operators is quoted from memory.
 \end{status}

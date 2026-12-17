@@ -944,13 +944,17 @@ and finds Theorem~\ref{thm:trace}(ii) and Theorem~\ref{thm:higher} for $j=1$ and
 terms of $d_6$ and $d_9$, to $4\cdot10^{-11}$ at six points $x$ (four values of $W$, and both signs of $W'$ where
 $W'\ne0$; the results do not depend on the sign, as the formulas predict). Coefficients that are not finite-gap
 (added on 2026-12-16): the script \texttt{check\_trace\_periodic.py} takes $q_1=4\cos2\pi x+2\sin4\pi x$,
-$p=3\sin2\pi x+1+\frac32\cos4\pi x$, which has period one and no curve, at $x=0.3$ and $j=1$. Here $\xi$ is not known
-in closed form: it is computed from the monodromy matrix for $|\lambda|<300$ and from Weyl solutions for
-$300<\lambda<2\cdot10^4$, and the tail beyond is integrated from the expansion of Corollary~\ref{cor:xi}, with the
-coefficient of $\lambda^{-8/3}$ from $d_8$ and the next one fitted. The left side is $988.473$ and $-d_6(x)=988.382$:
-a relative difference of $9\cdot10^{-5}$, which is the accuracy of the tail (the four parts are $-352.955$,
-$679.536$, $626.094$ and $35.798$). This is a much weaker test than those with $\xi$ in closed form, where the
-integrals reach $R=10^8$. The case $j=2$ was not tested for such coefficients.
+$p=3\sin2\pi x+1+\frac32\cos4\pi x$, which has period one and no curve, at $x=0.3$, for $j=1$ and $j=2$. Here $\xi$ is
+not known in closed form: it is computed from the monodromy matrix for $|\lambda|<300$ and from Weyl solutions for
+$300<|\lambda|<10^5$, and the tail beyond is integrated from the expansion of Corollary~\ref{cor:xi}(iv), with the
+exact coefficients $d_8$, $d_{10}$ (for $j=1$) and $d_{11}$ (for $j=2$) and the next two fitted. The coefficients
+$d_{10}$ and $d_{11}$ come from \texttt{check\_resolvent\_coeffs.py} run to order $13$, which checks them against
+constant coefficients; the numerical $\xi$ confirms them independently, since $\lambda^{5/3}$ times the remainder at
+$\lambda=10^5$ equals the predicted coefficient to $8\cdot10^{-4}$ ($d_8$) and $2\cdot10^{-4}$ ($d_{11}$). For $j=1$ the
+left side is $988.382139$ and $-d_6(x)=988.381846$, a relative difference of $3\cdot10^{-7}$; for $j=2$ it is
+$147666.56$ against $-d_9(x)=147668.56$, a relative difference of $1.4\cdot10^{-5}$, with all the derivative terms of
+$d_9$ (here $d_9$ is dominated by its term $-\frac4{162}p_{xxxxxx}$). Double precision limits these tests: an error $\varepsilon$
+in $\xi$ contributes about $\varepsilon\,10^{5(j+1)}/(j+1)$.
 \end{status}
 
 \section{Finite-gap and periodic coefficients}\label{sec:fg}
