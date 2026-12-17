@@ -101,8 +101,13 @@ Every passage of the three drafts that said "from memory" or "without a referenc
 | Bargmann, PNAS 38 (1952) 961-966; Calogero, CMP 1 (1965) 80-88 | Part II, Proposition 2.9 | publisher pages | added |
 | Coddington and Levinson (1955), Chapter 3, Theorem 8.1, p. 92 | Part II, Proposition 2.7 | two papers that cite the theorem by page | added; the book was not at hand |
 | Clark, Gesztesy, Holden and Levitan, JDE 167 (2000) 181-210 | Part I, Section 6 status | ScienceDirect abstract (Borg theorem for reflectionless matrix potentials, by trace formulas) | confirmed; the draft names it in a status note only |
+| Gesztesy and Simon, "On local Borg-Marchenko uniqueness results", CMP 211 (2000) 273-287, arXiv:math/9910089 | Part I, Theorem 6.4 | read the arXiv version (`literature/web/gs00/`); journal data from Springer (doi:10.1007/s002200050812), 2026-12-17 | Theorem 1.1 (local theorem, along arg z = pi - epsilon), Remark 2.8 (any curve to infinity in pi/2 + epsilon < arg z < pi - epsilon), Theorem 2.3 (the converse, for epsilon < arg z < pi - epsilon); cited as such |
 
 Still not checked (books not at hand, or not found):
+- Simon's original local Borg-Marchenko paper ("A new approach to inverse spectral theory, I", Annals of Math., "to appear" in
+  Gesztesy-Simon [33]; volume not checked), Bennewitz's proof
+  (CMP 218 (2001) 131-132, data from a later paper found by search), and Yurko's inverse problems for higher-order operators
+  on the half line: not read for Part I, Theorem 6.4; they may contain its converse or the global statement.
 - Simon, "Trace Ideals" (2nd ed., 2005): the theorem numbers for analyticity of the determinant, the logarithmic derivative, and
   the trace of a product of two Hilbert-Schmidt operators. Found only: multiplicativity is Theorem 3.5, Lidskii's theorem 3.7
   (as cited by Bornemann, arXiv:0804.2543).

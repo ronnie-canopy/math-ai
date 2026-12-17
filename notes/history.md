@@ -906,3 +906,25 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
 - Later the same day: `check_patchwork.py --exact 2 t` on the Mac mini certified 6 compact ovals, nonsingular, for n = 2 at
   t = 1/8, 1/12, 1/20 (6, 10 and 17 minutes). Added to the remark after Proposition 10.7, the docstring and the README.
   The free search for n = 3 (`n3free.txt`, superseded by patchworking) also finished; not used.
+
+## 2026-12-17: local Borg-Marchenko theorem, Part I Theorem 6.4 (RD: "do all", item (b); "continue")
+
+- Added at the end of Section 6 of Part I (no number changed): for the Weyl functions m_1 = psi_x/psi, m_2 = psi_xx/psi at 0
+  of the half line (-inf, 0], with r(lambda) = Re zeta - max(Re omega zeta, Re omega^2 zeta) = sqrt3 |zeta| cos(|arg zeta| + pi/6):
+  (i) coefficients agree on [-a, 0] <=> (ii) |Delta m_1| <= C|lambda|^{-1/3} e^{-r a}, |Delta m_2| <= C e^{-r a} in the upper half
+  plane <=> (iii) Delta m_j = O(kappa^N e^{-(3/2) kappa^{1/3} a}) along lambda = i kappa. Corollary: m_1, m_2 on a half line of iR_+
+  determine the coefficients on (-inf, 0].
+- Proof: in the coordinates w = D V v of the proof of Theorem 4.2, a cone |t| <= c|zeta|^{-2} for the Riccati equation of the
+  line (t = (v_2/v_1, v_3/v_1)) is forward invariant and contracting at the rate r; the Weyl line lies in it. For the converse,
+  T = Y Ytilde^{-1} is entire of order 1/3 and bounded by C kappa^{2/3} on iR_+ (there the two other exponents tie, which makes
+  a 1 + 2 block structure; on other rays the estimate fails); Phragmen-Lindeloef in sigma with lambda = -i sigma^2 makes T
+  constant; then [e_3 e_1^T, T] = 0 and the lambda^0 equation give -3 tau' = 0, T = 1, equal coefficients.
+- Check `spectral/checks/check_local_bm.py`, 8 s CPU. Traps: (1) a C^3 bump makes the true difference of the Weyl lines at -b
+  of size r^{-5}, about 1e-9 at |zeta| = 70, which is the noise level of the integration: the fitted exponent drifted to 0.92.
+  A C^1 bump (allowed: only q_1, q_1', p bounded are needed) fixed it. (2) On iR_+ each Delta m_j oscillates in |zeta| (the
+  exponents omega zeta and omega^2 zeta have equal real parts); fit 15 points, and fit the quantity of (iii). (3) Small |zeta|
+  (6 to 9) biases the fit by the next exponential; use |zeta| in [12, 70]. (4) Compute psi ^ psi~ by its own equation
+  c' = -A^T c (cross product), never as a difference of m-functions.
+- Literature: Gesztesy-Simon, CMP 211 (2000), read (Theorems 1.1, 2.3, Remark 2.8). Not read: Simon's Annals paper,
+  Bennewitz (CMP 218, 2001), Yurko on higher-order inverse problems. Novelty not checked.
+- Open: (iii) along another ray; whether one of m_1, m_2 suffices.

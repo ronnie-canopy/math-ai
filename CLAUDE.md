@@ -89,7 +89,7 @@ Read README.md first. It says what each file is and how to run things.
   (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502).
 - **Spectral Part I**, `boussinesq_spectral_theory.tex`: self-adjointness, Weyl solutions, the xi-function and trace formulas
   of all orders (Section 4, with high-energy spectrum Theorem 4.5, C = 4.45); finite-gap, periodic and ergodic coefficients
-  (Section 5); Borg-type theorems (6); non-self-adjoint (7); odd order (8).
+  (Section 5); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8).
 - **Spectral Part II**, `boussinesq_spectral_theory_ii.tex`: compact support and decaying coefficients, embedded eigenvalues,
   scattering, sum rules (Section 2); xi at one point, divisors of real bounded coefficients (3); double commutation, solitons,
   solitons on a background of positive genus (4).
@@ -127,7 +127,8 @@ Read README.md first. It says what each file is and how to run things.
 
 - From the list of extensions: reflectionless limits in the sense of Remling (to be restated: `H` has no reflection at any
   energy for compact support); isospectral sets for periodic coefficients (Theorem II.4.1 shows they are larger than for
-  Schroedinger); a local Borg-Marchenko theorem.
+  Schroedinger). The local Borg-Marchenko theorem is Theorem I.6.4 (2026-12-17); open there: rays other than iR_+, and
+  whether one of m_1, m_2 suffices.
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.385 and 4.45);
   Kotani's converse for `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   whether the regular divisors of Proposition II.3.3 fill whole components; zeros of the entire function of Proposition I.5.9;
