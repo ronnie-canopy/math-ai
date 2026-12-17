@@ -2939,7 +2939,17 @@ $a=1.3$, $b=0.7$, $c=-0.4$, $e=0.9$, where $G_H$ is $i\sum1/\sigma'(\kappa)$ ove
 $\sigma$ in the upper half plane (and the real roots with $\sigma'>0$): the expansion (i) to $m=14$ agrees with $G_H$ to
 $0.68|\zeta|^{-15}$ on $|\lambda|=3\cdot10^3$ and $3\cdot10^4$ for $\arg\lambda\in[0,\pi]$; (iv) for $j=0$ holds to
 $5\cdot10^{-12}$ at $R=10^4$, and (iii) for $j=1$ to $10^{-7}$. (C) For $n=5$ with the periodic coefficients $a=0.4+0.6\cos2\pi x$, $b=0.5+0.8\sin2\pi x+0.3\cos4\pi x$, $c=-0.3+0.5\sin2\pi x$, $e=0.2+0.7\cos2\pi x$ at $x=0.3$, where the limit in (iv) is $3.357126$ and is dominated by its term $\frac25b_{xx}$: $\xi$ is computed from the monodromy matrix at $\lambda+10^{-9}|\lambda|i$ for $|\lambda|<3000$ and from the projector of Theorem~\ref{thm:odd}(iv) (decaying and growing subspaces integrated with orthonormalization) for $3000<|\lambda|<10^7$; the two agree at $\pm3000$ to $2\cdot10^{-10}$. With the expansion up to $m=5$ subtracted on the second range and integrated exactly, $\int_{-R}^R(\xi-\xi_0)\,d\lambda-D_0(R)$ at $R=10^7$ agrees with the limit to $3\cdot10^{-5}$. (Subtracting terms up to $m=14$ is worse, $3\cdot10^{-2}$: at $|\lambda|=3000$, $|\zeta|\approx5$, and the $c_m$ grow quickly with $m$, since every derivative of the coefficients brings a factor $2\pi$ or $4\pi$; the series is used there far outside its useful range.)
-Not tested: $n\ge7$ beyond the recursion. Literature: the formal diagonalization is that of \cite{Dpaper}, after
+Order seven (added on 2026-12-17), \texttt{check\_trace\_odd7.py}, for
+$H=i\partial^7+\frac i2(a\partial^5+\partial^5a)+\partial^2b\,\partial^2+\frac i2(c\partial^3+\partial^3c)+\partial g\,\partial+\frac i2(h\partial+\partial h)+e$: $c_m$ is
+real for even $m$ and imaginary for odd $m$ ($m\le10$), and $e$ enters the zeroth trace formula as $-\frac67e$, the shift
+of $\xi_0$; the formula $-\operatorname{Re}(ic_7)$ also contains $-\frac47b_{xxxx}+\frac47g_{xx}-\frac{18}{49}a_xb_x$ and terms with
+irrational coefficients. For constant coefficients, where $G_H$ is a sum over the roots of the symbol, (i) holds to
+$0.05|\zeta|^{-17}$ (series to $m=16$) on $|\lambda|=10^4$, $3\cdot10^4$, $10^5$, and (iii) for $j=0$ and $j=1$ to
+$5\cdot10^{-10}$ and $7\cdot10^{-5}$ at $R=10^5$. For coefficients $\mathrm{const}+\mathrm{amp}\cos$ or $\sin(0.3\pi x)$,
+with $G_H$ from the projector (subspaces integrated in scaled jets), $(\log(G_H/G_0)-\sum_{m\le6}c_m\zeta^{-m})\zeta^7$
+differs from $c_7+c_8\zeta^{-1}+c_9\zeta^{-2}$ by $0.06$ to $0.10$ times $|\zeta|^{-3}$ for $|\lambda|=10^5,\dots,10^9$ on
+the rays $\arg\lambda=\frac\pi2,\frac\pi4$; the derivative terms contribute $0.30$ to $c_7=-0.7917i$. Not tested: the
+integrated form (iii) for variable coefficients of order seven, and $n\ge9$. Literature: the formal diagonalization is that of \cite{Dpaper}, after
 Gelfand and Dickey and Drinfeld and Sokolov; trace formulas for operators of order five on the line were not searched
 for. Novelty not checked.
 \end{status}

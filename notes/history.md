@@ -941,3 +941,18 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   invariant, so period 2 pi and no constraint), differential evolution over trigonometric polynomials of degree K = 1, 2, 3
   on the mini (4, 11, 20 min) found nothing above lam_*, and 400 random perturbations of the corner all lower it (about
   linearly). Conjecture, not proved: lam_* is the best constant for (i). The upper bound 4.45 was not improved.
+
+## 2026-12-17: trace formulas for odd order seven (RD: "ok", item: trace formulas for n >= 7)
+
+- `spectral/checks/check_trace_odd7.py` (13 s) tests Theorem I.8.3 for n = 7 with the symmetric operator of
+  `check_odd_order.example7` (coefficients a, b, c, g, h, e). A: c_m real for even m, imaginary for odd m (m <= 10); e enters
+  the zeroth trace formula -Re(i c_7) as -(6/7) e; that formula also has -(4/7) b_xxxx + (4/7) g_xx - (18/49) a_x b_x and
+  terms with irrational coefficients (printed). B: constant coefficients, the expansion to m = 16 (constant 0.05 times
+  |zeta|^-17) and the trace formulas j = 0, 1 by quadrature (5e-10, 7e-5 at R = 1e5). C: variable coefficients, the
+  expansion of log(G_H/G_0) at complex lam against c_7 + c_8/zeta + c_9/zeta^2, remainder 0.06-0.10 |zeta|^-3 for
+  |lam| = 1e5 ... 1e9; the derivative terms are 0.30 of c_7 = -0.79 i.
+- Traps: (1) with period-1 coefficients each derivative brings 2 pi, c_7 = -420 i is dominated by b_xxxx and the series does
+  not converge at |zeta| <= 20: use slow coefficients (the projector needs no periodicity). (2) Integrate scaled jets
+  diag(|zeta|^-j) w: unscaled ones lost G_H = -i P_{1n} to 1e-9 at |lam| = 1e8. (3) np.roots has relative error 1e-14, so
+  the test of the expansion to m = 16 (factor |zeta|^17) must stay at |lam| <= 1e5.
+- Not tested: (iii) integrated over the real axis for variable coefficients of order seven; n >= 9.

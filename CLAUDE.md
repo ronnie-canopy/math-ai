@@ -133,7 +133,8 @@ Read README.md first. It says what each file is and how to run things.
   nothing larger);
   Kotani's converse for `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   whether the regular divisors of Proposition II.3.3 fill whole components; zeros of the entire function of Proposition I.5.9;
-  even order; trace formulas tested for odd order `n >= 7`; a discrete analogue (item 18 of the old list in
+  even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
+  coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in
   `notes/history.md`).
 - After the mathematics: whether to split Part II (Section 2, scattering, as its own paper).
 
