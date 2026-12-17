@@ -141,7 +141,9 @@ constant coefficients (Theorem~\ref{thm:const}). In both it is enough to know $\
 finite order, and the order in Theorem~\ref{thm:const} is sharp. A local Borg--Marchenko theorem
 (Theorem~\ref{thm:localbm}): the coefficients agree on $[-a,0]$ if and only if the two Weyl functions of the half line
 $(-\infty,0]$ agree up to $O(\kappa^Ne^{-\frac32\kappa^{1/3}a})$ along $\lambda=i\kappa$; the rate $e^{-r(\lambda)a}$ is
-attained in the whole upper half plane.
+attained in the whole upper half plane. Both Weyl functions are needed, at least to first order: at zero coefficients each of
+them has a direction of perturbation in which its first variation is exponentially small to depth $a$, although each
+alone determines the first variation of the coefficients (Proposition~\ref{prop:oneweyl}).
 \item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
 periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
 \item Operators of any odd order (Section~\ref{sec:odd}): the description of the spectrum at high energy carries
@@ -2998,7 +3000,8 @@ infinity in the sector $\frac\pi2+\varepsilon<\arg z<\pi-\varepsilon$ \cite[Theo
 (i) implies (ii), is \cite[Theorem 2.3]{GS00}, for $\varepsilon<\arg z<\pi-\varepsilon$. Here the ray
 $i\R_+$ is special: on any other ray in the upper half plane the three exponents have different real parts, (ii) controls
 the Weyl line only in the direction of the second exponent, and the bound on $T_v$ in the proof fails. We do not know
-whether (iii) along another ray implies (i), nor whether one of $m_1$, $m_2$ alone suffices.
+whether (iii) along another ray implies (i). Whether one of $m_1$, $m_2$ alone suffices is the subject of the next
+proposition: to first order, it does not.
 
 \begin{status}
 Proved above; added on 2026-12-17. Tested by \texttt{spectral/checks/check\_local\_bm.py} (8 seconds). Exact (sympy): the
@@ -3014,6 +3017,109 @@ reproduces the rate $e^{-2\operatorname{Im}(z^{1/2})a}$ of \cite[Theorem 2.3]{GS
 read: Simon's original paper, Bennewitz's proof (Comm. Math. Phys. 218 (2001)), and the literature on inverse problems for
 higher-order operators on the half line (Yurko's Weyl matrix), which may contain (iii)$\Rightarrow$(i) or the global
 statement. Novelty not checked.
+\end{status}
+
+\subsection*{One Weyl function}
+The proof of Theorem~\ref{thm:localbm} uses the whole Weyl line, that is, both $m_1$ and $m_2$. At zero coefficients
+the first variations of $m_1$ and $m_2$ can be written down, and they show what each function sees. Let $\delta q_1$
+and $\delta p$ be real and continuous with support in $[-c,0]$ for some $c>0$, with $\delta q_1\in C^1$, and let
+$\delta m_j(\lambda)$ be the derivative at $\varepsilon=0$ of the Weyl function $m_j(\lambda)$ of the pair
+$(\varepsilon\,\delta q_1,\varepsilon\,\delta p)$. Put $s_1=(1-\omega)\zeta$ and $s_2=(1-\omega^2)\zeta$, with
+$\zeta=\zeta_+(\lambda)$; then $\operatorname{Re}s_k\ge r(\lambda)$.
+
+\begin{proposition}\label{prop:oneweyl}
+\begin{enumerate}
+\item[(i)] For $\operatorname{Im}\lambda>0$,
+\begin{align*}
+\delta m_1&=\frac1{2\sqrt3\,i}\int_{-c}^0\bigl(\omega^2e^{s_1y}-\omega e^{s_2y}\bigr)\delta q_1\,dy
+-\frac1{\sqrt3\,\zeta}\int_{-c}^0\bigl(e^{s_1y}-e^{s_2y}\bigr)\delta p\,dy,\\
+\delta m_2&=-\tfrac12\,\delta q_1(0)-\frac{\zeta}{2\sqrt3\,i}\int_{-c}^0\bigl(\omega e^{s_1y}-\omega^2e^{s_2y}\bigr)\delta q_1\,dy
++\frac1{\sqrt3}\int_{-c}^0\bigl(\omega^2e^{s_1y}-\omega e^{s_2y}\bigr)\delta p\,dy .
+\end{align*}
+\item[(ii)] If $\delta m_1=0$ on the upper half plane, then $\delta q_1=\delta p=0$. The same holds for $\delta m_2$.
+\item[(iii)] Let $b>0$, let $\chi\in C^1$ be equal to $1$ on $[-b,0]$ and have support in $[-c,0]$, and let $\delta q_1=\chi P$,
+$\delta p=\chi Q$ with real polynomials $P$, $Q$. If $P$ contains only powers $x^j$ with $j\equiv3$ and $Q$ only powers with
+$j\equiv5\pmod6$, then $|\delta m_1(\lambda)|\le Ce^{-r(\lambda)b}$ for $\operatorname{Im}\lambda>0$, $|\lambda|\ge1$. If $P$
+contains only powers with $j\equiv1$ and $Q$ only powers with $j\equiv3\pmod6$, then
+$|\delta m_2(\lambda)|\le C|\lambda|^{1/3}e^{-r(\lambda)b}$.
+\end{enumerate}
+\end{proposition}
+
+So in (iii) the first variation of $m_1$ alone satisfies hypothesis (iii) of Theorem~\ref{thm:localbm} with $a=b$, and that
+of $m_2$ alone with $a=b$ and $N=\frac13$, although $\delta q_1=P\ne0$ on $[-b,0]$: to first order, neither Weyl function
+alone has the local Borg--Marchenko property, while by (ii) each alone determines the perturbation. No power of $x$ is
+missed by both, as Theorem~\ref{thm:localbm} requires.
+
+\begin{proof}
+(i) Below $-c$ the coefficients vanish, so there $\psi$ is a multiple of $e^{\zeta x}$ and $\sigma=\psi_x/\psi=\zeta$,
+for every $\varepsilon$. Divided by $\psi$, the equation $L_3\psi=z\psi$ is the Riccati equation
+$\sigma_{xx}+3\sigma\sigma_x+\sigma^3+q_1\sigma+\frac12q_{1,x}+ip=\zeta^3$. Its derivative at $\varepsilon=0$, where $\sigma=\zeta$, is
+$d_{xx}+3\zeta d_x+3\zeta^2d=-f$ for $d=\partial_\varepsilon\sigma$, with $f=\zeta\,\delta q_1+\frac12\delta q_{1,x}+i\,\delta p$ and $d=0$
+below $-c$. The roots of $\rho^2+3\zeta\rho+3\zeta^2$ are $-s_1$ and $-s_2$, and $s_2-s_1=i\sqrt3\,\zeta$, so
+\[
+d(x)=-\int_{-c}^xk(x-y)f(y)\,dy,\qquad k(t)=\frac{e^{-s_1t}-e^{-s_2t}}{i\sqrt3\,\zeta},\quad k(0)=0,\ k'(0)=1 .
+\]
+Now $m_1=\sigma(0)$ and $m_2=\sigma_x(0)+\sigma(0)^2$, so $\delta m_1=d(0)$ and $\delta m_2=d_x(0)+2\zeta d(0)$, with
+$d_x(0)=-\int k'(-y)f(y)\,dy$. Integrating the term with $\delta q_{1,x}$ by parts (the boundary term is $0$ for $d(0)$ and
+$-\frac12\delta q_1(0)$ for $d_x(0)$), and using $1+\omega=-\omega^2$ and $1+\omega^2=-\omega$, gives (i).
+
+(ii) Let $G(s)=\int\delta q_1(y)e^{sy}\,dy=\sum g_ns^n$ and $F(s)=\int\delta p(y)e^{sy}\,dy=\sum f_ns^n$. They are entire, their
+Taylor coefficients are real, and $|G|\le\|\delta q_1\|_1$, $|F|\le\|\delta p\|_1$ for $\operatorname{Re}s\ge0$. By (i),
+$\delta m_1=(\omega^2G(s_1)-\omega G(s_2))/(2\sqrt3\,i)-(F(s_1)-F(s_2))/(\sqrt3\,\zeta)$, which extends to an entire function
+of $\zeta$; if it vanishes for $|\arg\zeta|<\frac\pi6$, it vanishes identically. Since
+$s_1^n=3^{n/2}e^{-in\pi/6}\zeta^n$ and $s_2^n=3^{n/2}e^{in\pi/6}\zeta^n$, the coefficient of $\zeta^n$ is
+\[
+-3^{(n-1)/2}\sin\tfrac{(n+4)\pi}6\;g_n+2i\,3^{n/2}\sin\tfrac{(n+1)\pi}6\;f_{n+1},
+\]
+a real number plus an imaginary one. So $g_n=0$ unless $n\equiv2$, and $f_m=0$ unless $m\equiv0\pmod6$; that is,
+$G(\eta s)=\eta^2G(s)$ and $F(\eta s)=F(s)$ for $\eta=e^{i\pi/3}$. The six half planes $\eta^k\{\operatorname{Re}s\ge0\}$ cover
+$\C$, so $G$ and $F$ are bounded, hence constant. Then $G=G(0)=0$, and $F=0$ because $F(t)\to0$ as $t\to+\infty$. So
+the Fourier transforms of $\delta q_1$ and $\delta p$ vanish. For $\delta m_2$ the same computation gives the
+coefficients $-3^{(n-1)/2}\sin\frac{(4-n)\pi}6\,g_n$ (real) and $-2i\,3^{(n-1)/2}\sin\frac{(n+5)\pi}6\,f_{n+1}$ (imaginary) of
+$\zeta^{n+1}$, and $-\frac12\delta q_1(0)-if_0$ for $\zeta^0$; so $\delta q_1(0)=f_0=0$, $G(\eta s)=\eta^4G(s)$,
+$F(\eta s)=\eta^2F(s)$, and the conclusion is the same.
+
+(iii) For $\operatorname{Re}s>0$, $\int_{-\infty}^0y^je^{sy}\,dy=(-1)^jj!/s^{j+1}$. In the kernels of (i), extended to
+$(-\infty,0]$, the power $x^j$ therefore enters with the factors
+\[
+\omega^2e^{i(j+1)\pi/6}-\omega e^{-i(j+1)\pi/6}=2i\sin\tfrac{(j-3)\pi}6,\qquad e^{i(j+1)\pi/6}-e^{-i(j+1)\pi/6}=2i\sin\tfrac{(j+1)\pi}6
+\]
+for $\delta q_1$ and $\delta p$ in $\delta m_1$, and
+$\omega e^{i(j+1)\pi/6}-\omega^2e^{-i(j+1)\pi/6}=2i\sin\frac{(j+5)\pi}6$ and $2i\sin\frac{(j-3)\pi}6$ in $\delta m_2$. These vanish for the
+powers in the hypotheses, and $P(0)=0$ in the case of $\delta m_2$. So the integrals over $(-\infty,0]$ of the kernels
+against $P$ and $Q$ are zero, and $\delta m_1$ is minus the integral of the kernels against $(1-\chi)P$ and $(1-\chi)Q$ over
+$(-\infty,-b]$. There $|e^{s_ky}|\le e^{r(\lambda)y}$, and $r(\lambda)\ge\frac{\sqrt3}2$ for $|\lambda|\ge1$, so
+$|\delta m_1|\le C\int_{-\infty}^{-b}e^{r(\lambda)y}(1+|y|)^{\deg}\,dy\le Ce^{-r(\lambda)b}$. For $\delta m_2$ the factor $\zeta$ gives
+$|\lambda|^{1/3}$.
+\end{proof}
+
+Beyond the first variation the blind directions seem to persist. For $p=0$ the Riccati equation has a formal
+solution with $\sigma(0)=\zeta$ to order $\varepsilon^{13}$ for
+\[
+q_1=\varepsilon x^3-\tfrac3{80}\varepsilon^2x^8+\tfrac7{7200}\varepsilon^3x^{13}-\tfrac{19}{864000}\varepsilon^4x^{18}+\dotsb
+\]
+(powers $x^{5n-2}$): at each order the defect at $0$ is a multiple of one power of $\zeta$, which the power $x^{5n-2}$ of the
+next term removes, and at the orders $n=7$ and $13$, where $x^{5n-2}$ is blind for $m_1$, the defect is zero. Likewise
+$q_1=\varepsilon x-\frac5{32}\varepsilon^2x^4-\dotsb$ (powers $x^{3n-2}$) keeps $m_2$ free to order $\varepsilon^{13}$, with zero
+defect at all odd orders, where the power is blind. Numerically, these series truncated at order $12$ and cut off
+below $-1$ give $|m_1-\zeta|$ and $|m_2-\zeta^2|$ below $0.03\,e^{-\frac32\zeta}$ on $i\R_+$, while $m_2-\zeta^2$ for the first series
+is $-\varepsilon/(3\zeta^3)$ to $0.1\%$. We have not proved that the defects vanish at all orders, nor that the series
+converge; if both hold, they give pairs of real smooth coefficients that differ on $[-b,0]$ while $m_1$ (or $m_2$) agrees to
+the order $e^{-r(\lambda)b}$, so that Theorem~\ref{thm:localbm} fails with one Weyl function. Whether $m_1$ alone determines the
+coefficients on $(-\infty,0]$, as (ii) suggests, is open.
+
+\begin{status}
+Proved above; added on 2026-12-17 (RD: ``keep solving the outstanding problems''; the question was left open after
+Theorem~\ref{thm:localbm}). Tested by \texttt{spectral/checks/check\_weyl\_one.py} (2 seconds). (A) Exact (sympy): the first
+variations of $m_1$ and $m_2$ for $\delta q_1=x^j$ and $\delta p=x^j$, $j\le13$, computed from the polynomial solution of the
+linearized Riccati equation, vanish exactly for the powers of (iii) and for no others, and agree with the four kernels of
+(i). (B) Exact (rational arithmetic, $\zeta=1$ by homogeneity): the formal series above to order $13$, with zero defect at
+the blind orders. (C) Numerically (DOP853), with the series cut off by a smooth step between $-2$ and $-1$ and
+$\varepsilon=\frac12$: $|m_1-\zeta|\,e^{\frac32\zeta}\le0.021$ and $|m_2-\zeta^2|\,e^{\frac32\zeta}\le0.018$ for $3\le\zeta\le10$ on $i\R_+$ (the
+decay is faster than $e^{-\frac32\zeta}$, since the step is flat at $-1$), against $\zeta^{-3.02}$ for the visible perturbation
+$\delta q_1=\frac12x^2$; on the ray $\arg\lambda=\frac\pi4$, $\log|m_1-\zeta|$ falls with slope $-1.55$ in $r(\lambda)$. Not proved: the
+nonlinear statement. Literature: the same as for Theorem~\ref{thm:localbm}; whether results on inverse problems for
+third-order operators (Yurko's Weyl matrix) treat a single Weyl function was not checked. Novelty not checked.
 \end{status}
 
 \section{The non-self-adjoint case}

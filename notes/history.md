@@ -1060,3 +1060,79 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   so N_+(conj lambda) decays at the rate gamma); the invariant-line argument of Theorem I.5.15.
 - Not resolved by reading: novelty of Theorem I.2.6 (odd order with unequal deficiency indices may be classical; Behncke and
   Hinton, PLMS 97 (2008), still to obtain).
+
+## 2026-12-17: referee pass, second part (RD: "yes" to going on in the order proposed)
+
+- Proposition II.2.3 (`prop:embedded`, embedded eigenvalues) and the statement about Korotyaev (J. Math. Anal. Appl. 478
+  (2019) 82-107): the algebra of (i) and (ii) redone by hand and by sympy for general s, t (L_3 phi / phi + i lambda_0 = 0
+  identically; B(phi, phi) = 0; (kappa + i nu)^3 = -i lambda_0; q_1 = p = 0 outside [-a, a]; the explicit tanh choice).
+  Korotyaev's text re-read in literature/Korotyaev2019.pdf: (1.1) H = H_0 + p d + d p + q with d = -i d/dx, H_0 = i d^3,
+  so his p, q are -q_1/2 and -p here; the class (1.2) is L^2 with p' in L^2 and support in [0, gamma]; Section 1.1 says the
+  spectrum is purely a.c. (references [12] Caudrey, [14] Deift-Tomei-Trubowitz, [7] Beals, [8] Beals-Deift-Tomei), Section 1.2
+  that D_+- has no zeros in K_+- "since the operator H has not eigenvalues", Section 1.3 that the wave operators are unitary.
+  Added to Part II: the Section 1.3 statement (unitary wave operators also exclude eigenvalues). check_embedded.py (45 s) and
+  check_embedded_certified.py (7 s) rerun: ALL PASS.
+- Paper 1: Theorems 2.1, 3.1 (structure), 4.1, 4.4, 5.1, 7.1, 7.2 and Proposition 10.4 read line by line; the counterexample
+  to Conjecture 3 of Bernatska and Skrypnyk re-read against the journal version (Section VI, Conjecture 4 there);
+  check_conjecture3.py and check_conjecture3_certified.py (179 s) rerun: PASS, winding number exactly -1.
+  Gap fixed in the proof of Theorem 7.2: (main1) was proved for nonspecial D(x) and extended "by continuity" without saying
+  why such x are dense. Added: an effective divisor of degree g off P_infty is special iff sigma(u(D)) = 0; sigma(u(x)) is
+  entire in x and not identically zero (presupposed by the formulas); at an isolated zero -d^2/dx^2 log sigma would have a
+  double pole while F_m, alpha_m are smooth; so D(x) is nonspecial for every x. The general statement that a smooth rank-one
+  commuting pair has a nonspecial divisor (Krichever; Segal-Wilson, the big cell) was not cited, as it was not read.
+- Theorem I.4.5 and Theorem I.4.4 (trace formulas): the cone estimates, ||R_1||, the real parts of the exponents (also for
+  Im lambda > 0 with the first shift; the second shift is used only on the real axis), the scaling, B(phi, phi) = -3k^2 + O(1)
+  and the constants (roots t = 2.70304, t^{3/2} = 4.44405 < 4.45; t = 8.15627, t^{3/2} = 23.2936 < 23.3) recomputed; the
+  constants -5/96, sqrt3/(3 pi) and the tail integral 2 pi a / sqrt3 rederived. check_constant_c, check_constant_cn,
+  check_trace_* (seven scripts) and checks/check_sigma.py rerun: 9 of 9 PASS.
+- No error found in these statements. Novelty questions are unchanged (see CLAUDE.md).
+
+## 2026-12-17: the Gemini review (RD: "there is now a gemini.md with some literature review and comments")
+
+- File: ~/Downloads/Gemini-v2.md (not copied into the repository). Its theorem numbers belong to an older build (it writes
+  Theorem 2.3 for I.2.6, 5.7 to 5.10 for I.5.13 to I.5.16, 4.3 for I.4.5, Section 9 of paper 1 for Section 10).
+- Already in the drafts: Grebert-Guillot-Klopp (read in full), Badanin-Korotyaev (read), Behncke-Hinton (abstract only),
+  Charlier-Lenells 2020, Korotyaev 2019, Yurko's Weyl matrix, Coddington-Levinson Ch. 3 Thm 8.1, Simon and Farkas-Kra
+  without theorem numbers.
+- Checked and added: Charlier-Lenells arXiv:2302.14593 exists (abstract read); one clause and a bibitem (CL23) in Part II.
+  Bondarenko arXiv:2303.13124 exists (finite interval, separated boundary conditions); not added.
+- Checked and not adopted: the theorem numbers for Simon, Trace Ideals (3.3, 3.5/3.6, 3.9) and Farkas-Kra (III.4.11, III.4.10):
+  a web search confirmed none of them (Theorem 3.5 is multiplicativity as cited by Bornemann, arXiv:0804.2543; the
+  log-derivative formula was not found). The drafts keep citing the books without numbers.
+- Proof notes: (1) Theorem I.6.4, psi(0) != 0 from the cone: already in the proof ("In particular psi(0) = v_1(1+t_2+t_3) != 0").
+  (2) Theorem II.2.4(ii): the null jet at a is nonzero because the exponents zeta, ik, -conj(zeta) are different for
+  lambda_j != 0: added.
+- Not adopted: removing "novelty not checked" where Gemini calls results "clearly original" (CLAUDE.md: read the likely
+  source first); "zero mathematical gaps" (the referee pass of the same day found one, in Theorem 7.2 of paper 1);
+  "stronger than a generic Weyl-matrix uniqueness theorem" for Theorem I.6.4 (not compared with Yurko's theorems).
+  Gemini's unverified descriptions of Behncke-Hinton (deficiency indices, no singular continuous spectrum) are not used.
+- For RD: the suggestion to split into four papers (paper 1; Part I Sections 1-4, 6-8; Part I Section 5 with Theorem 2.6;
+  Part II) is close to the earlier advice to send focused papers.
+
+## 2026-12-17: one Weyl function (RD: "keep solving the outstanding problems")
+
+- Open question after Theorem I.6.4: does one of m_1, m_2 suffice?  Answer to first order: no, locally; yes, globally.
+- Proposition I.6.5 (`prop:oneweyl`, new subsection "One Weyl function" at the end of Section 6, no number changed):
+  (i) the first variations of m_1, m_2 at zero coefficients, from the linearized Riccati equation
+  d'' + 3 zeta d' + 3 zeta^2 d = -(zeta dq_1 + dq_1'/2 + i dp) (kernel k(t) = (e^{-s_1 t} - e^{-s_2 t})/(i sqrt3 zeta),
+  s_k = (1 - omega^k) zeta; m_2 has the boundary term -dq_1(0)/2); (ii) each of dm_1 = 0, dm_2 = 0 alone forces
+  dq_1 = dp = 0 (Taylor coefficients of the Laplace transforms G, F: real plus imaginary; G(eta s) = eta^2 G(s),
+  F(eta s) = F(s), eta = e^{i pi/3}; bounded on six half planes, so constant); (iii) blind directions: for m_1
+  dq_1 = chi x^j, j = 3 mod 6, dp = chi x^j, j = 5 mod 6; for m_2 j = 1 and j = 3 mod 6; then |dm| <= C e^{-r b}
+  (times |lam|^{1/3} for m_2) although dq_1 != 0 on [-b, 0].  No power is blind for both.
+- Formal nonlinear continuation (p = 0, zeta = 1 by homogeneity, exact fractions): q_1 = eps x^3 - 3/80 eps^2 x^8
+  + 7/7200 eps^3 x^13 - 19/864000 eps^4 x^18 + ... keeps sigma(0) = zeta to order 13; at the blind orders 7 and 13 the
+  defect is exactly zero (no obstruction).  For m_2: q_1 = eps x - 5/32 eps^2 x^4 - 517/2867200 eps^4 x^10 - ...,
+  zero defect at all odd orders.  Not proved: all orders, convergence (ratios of coefficients tend to about -0.016).
+- `spectral/checks/check_weyl_one.py` (2 s): A exact (sympy) monomial table and the four kernels; B the formal series;
+  C numerics with the truncated series cut off below -1 (eps = 1/2): |m_1 - zeta| e^{3/2 zeta} <= 0.021, |m_2 - zeta^2|
+  e^{3/2 zeta} <= 0.018 on iR_+, visible perturbation ~ zeta^-3.02, m_2 - zeta^2 = -eps/(3 zeta^3) to 0.04% for the
+  m_1-blind series; ray arg lam = pi/4: slope -1.55 in r(lam).
+- Trap: the smooth cutoff is flat at -b, so the measured decay is faster than e^{-(3/2) zeta b}; test the bound, not the
+  slope.  First derivation of the kernel normalization was off by a constant; the sympy table caught it.
+- Same session: a second Gemini file, ~/Downloads/Gemini.md ("Research Audit & Editorial Plan"). It does not describe
+  these drafts (it cites a Part I "Theorem 5.9" on Burchnall-Chaundy curves, a Part II "Theorem 2.4" on Dubrovin
+  equations, an operator "L_43"); RD: "This was proposed work". Its five extensions: (1) degenerate curves, solitons,
+  rational solutions; (2) Sawada-Kotera / Kaup-Kupershmidt reductions; (3) Kleinian sigma realization (done in paper 1);
+  (4) real-line spectral theory for quasi-periodic coefficients (done in Part I); (5) n-th order (partly: Proposition 7.3
+  of paper 1, Section 8 of Part I). (1) and (2) match items 3 and 5 of the Gesztesy-Holden gap list.

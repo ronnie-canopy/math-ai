@@ -118,3 +118,6 @@ Still not checked (books not at hand, or not found):
 - Farkas and Kra, Riemann-Roch: the theorem number (III.4.11 from memory) was not confirmed; the draft gives the section only.
 - That solitons on a finite-gap background are Baker-Akhiezer functions of a curve with double points (Part II, status of
   Theorem 4.4): standard for KdV and KP, no reference found yet.
+- Charlier and Lenells, "Direct and inverse scattering for the Boussinesq equation with solitons", arXiv:2302.14593 (2023):
+  abstract read on 2026-12-17 (extends their arXiv:2003.02777 to solutions with solitons); cited in Part II as CL23. The
+  abstract does not say "good"; that it is the same (good) equation is inferred from "in a recent paper, we developed".
