@@ -2050,6 +2050,115 @@ $-\frac16q_{1,xxx}-\frac23q_1q_{1,x}+c_1q_{0,x}=0$. Open: whether convergence of
 or for all $x$, characterizes the algebro-geometric coefficients among the periodic ones.
 \end{status}
 
+\subsection*{Ergodic coefficients: the Lyapunov exponent, the density of states and a Thouless formula}
+Proposition~\ref{prop:avg} has a counterpart for ergodic coefficients, with averages over the probability space in
+place of averages over a period. Let $(\Omega,P)$ be a probability space with a measurable flow $(T_y)_{y\in\R}$ that
+preserves $P$ and is ergodic, and let $q_1(x,\omega)=f(T_x\omega)$, $p(x,\omega)=g(T_x\omega)$ with real measurable $f$,
+$g$ such that for every $\omega$ the functions $q_1(\cdot,\omega)$ and $p(\cdot,\omega)$ are smooth, and every derivative
+is bounded uniformly in $x$ and $\omega$. Write $H_\omega$, $E$ for the expectation, and, for
+$\operatorname{Im}z>0$, $\psi_-(\cdot,z,\omega)$ for a nonzero element of $N_-(z)$ (Lemma~\ref{lem:weyl}). The free
+operator $i\partial^3$ has $G_0=\frac i3\zeta_+^{-2}$, whose measure is $k_0(dt)=\frac1{6\pi}|t|^{-2/3}dt$.
+
+\begin{proposition}\label{prop:ergodic}
+\begin{enumerate}
+\item[(i)] For $\operatorname{Im}z>0$, $\psi_-(x,z,\omega)\ne0$ for all $x$. The function
+$m(x,z,\omega)=\psi_{-,x}/\psi_-$ satisfies $m(x,z,\omega)=m(0,z,T_x\omega)$, is analytic in $z$, and is bounded on every
+compact subset of the upper half plane, uniformly in $x$ and $\omega$. So $w(z)=E\bigl[m(0,z,\cdot)\bigr]$ is analytic.
+\item[(ii)] For every $z$ and $P$-almost every $\omega$, $\frac1x\bigl(\log\psi_-(x)-\log\psi_-(0)\bigr)\to w(z)$ as
+$x\to\pm\infty$, with the continuous branch of the logarithm along $x$. So $\gamma(z)=\operatorname{Re}w(z)\ge0$ is the
+rate of growth of $\psi_-$ (its Lyapunov exponent), and $\operatorname{Im}w(z)$ is the mean rate of rotation of
+$\arg\psi_-$.
+\item[(iii)] $w'(z)=-E\bigl[G_{H_\cdot}(0,0,z)\bigr]$.
+\item[(iv)] Let $k$ be the measure in the Herglotz representation of $E[G_{H_\cdot}(0,0,\cdot)]$ (the density of
+states). Then $\nu=k-k_0$ is a finite signed measure with $\int\log(2+|t|)\,d|\nu|(t)<\infty$ and $\nu(\R)=0$, and
+\[
+w(z)=\zeta_+(z)+\int_\R\log(t-z)\,d\nu(t),\qquad
+\gamma(z)=\operatorname{Re}\zeta_+(z)+\int_\R\log|t-z|\,d\nu(t),
+\]
+with $-\pi<\arg(t-z)<0$.
+\item[(v)] If $\nu(\{\lambda\})=0$, then $\operatorname{Im}w(\lambda+i\varepsilon)\to\operatorname{Im}\zeta_+(\lambda)-\pi\,\nu\bigl((-\infty,\lambda)\bigr)$
+as $\varepsilon\downarrow0$: the integrated density of states, relative to that of $i\partial^3$, is a rotation number.
+\end{enumerate}
+For coefficients of period one ($\Omega$ the circle) $w$ is the Floquet exponent of Proposition~\ref{prop:avg}, and (iii)
+is Proposition~\ref{prop:avg}(i).
+\end{proposition}
+
+\begin{proof}
+(i) The resolvent identity gives $\operatorname{Im}G_H(x,x,z)=\operatorname{Im}z\int|G_H(y,x,z)|^2dy>0$, and
+$G_H(x,x,z)=i\psi_-(x)\overline{\chi(x)}/B(\psi_-,\chi)$ with $\chi\in N_+(\bar z)$ (Lemma~\ref{lem:weyl}), so
+$\psi_-(x)\ne0$. The integral has a lower bound: for a real $\phi\in C_c^\infty$ with $\phi(0)=1$ and
+$\phi_x(y)=\phi(y-x)$, $1=\overline{\phi_x(x)}=\langle(H-\bar z)\phi_x,G_H(\cdot,x,z)\rangle\le\|(H-\bar z)\phi_x\|\,
+\|G_H(\cdot,x,z)\|$, and $\|(H-\bar z)\phi_x\|$ is bounded uniformly. For $x<x'$,
+$G_H(x,x',z)=i\psi_-(x)\overline{\chi(x')}/B(\psi_-,\chi)$, so $m(x)=\partial_xG_H(x,x',z)/G_H(x,x',z)$ at $x'=x+0$, and
+$\psi_{-,xx}/\psi_-$ is the same with $\partial_x^2$. The jets of $G_H$ at the diagonal are analytic in $z$
+(Lemma~\ref{lem:weyl}(iv)), and bounded on compact sets uniformly in $x$ and $\omega$, because the estimates of that proof
+use only bounds on the coefficients. With the lower bound on $|G_H(x,x,z)|\ge\operatorname{Im}G_H(x,x,z)$ this bounds $m$
+and $\psi_{-,xx}/\psi_-$. Translation by $y$ conjugates $H_\omega$ to $H_{T_y\omega}$ and maps $N_-$ to $N_-$, which gives
+the stationarity.
+
+(ii) $\log\psi_-(x)-\log\psi_-(0)=\int_0^xm(0,z,T_y\omega)\,dy$, and Birkhoff's ergodic theorem applies to the bounded
+function $m(0,z,\cdot)$. Since $\psi_-$ is square integrable on $(-\infty,0]$ and $|(|\psi_-|^2)_x|\le2C|\psi_-|^2$,
+$\psi_-(x)\to0$ as $x\to-\infty$, so the limit of $\frac1x\log|\psi_-(x)|$ there, which is $\gamma(z)$, is not negative.
+
+(iii) Fix $\omega$ and normalize $\psi=\psi_-$ by $\psi(0,z)=1$; then $\psi(x,z)=\exp\int_0^xm$ is analytic in $z$. Let
+$\dot\psi=\partial_z\psi$, so that $(H-z)\dot\psi=\psi$ and $\dot\psi/\psi=\int_0^x\partial_zm$. Lemma~\ref{lem:lagrange}
+with $f=\dot\psi$, $g=\chi$ gives $\psi\bar\chi=iB(\dot\psi,\chi)'$. So $c(x)=B(\dot\psi,\chi)(x)/B(\psi,\chi)$ satisfies
+$c'=-i\psi\bar\chi/B(\psi,\chi)=-G_H(x,x,z)$. The jet $\rho(x)=w_{\dot\psi}(x)-c(x)w_\psi(x)$ satisfies
+$B(\rho(x),w_\chi(x))=0$, so it is the jet at $x$ of an element of $N_+(z)$: the solutions $u$ with $B(u,\chi)=0$ are
+$N_+(z)$, since $B(u,\chi)$ is constant and tends to zero at $+\infty$ for $u\in N_+(z)$, and both spaces have
+dimension two. Let $S(x)=\rho_0(x)/\psi(x)$, $\rho_0$ the first component. Then
+\[
+\partial_zm(x)=\Bigl(\frac{\dot\psi}\psi\Bigr)'(x)=-G_H(x,x,z)+S'(x).
+\]
+Replacing $\psi$ by $\phi(z)\psi$ replaces $c$ by $c+\phi'/\phi$ and $\rho$ by $\phi\rho$, so $S$ does not depend on the
+normalization; hence $S(x,\omega)=S(0,T_x\omega)$. With the normalization at $x$ itself, $w_{\dot\psi}(x)=
+(0,\partial_zm,\partial_z(\psi_{xx}/\psi))(x)$, which is bounded by (i) and Cauchy's estimate, and $\rho(x)$ is its
+projection onto the jets of $N_+(z)$ along $w_\psi(x)$; the entries of the complementary projection are
+$\psi^{(a)}(x)\overline{\chi^{(b)}(x)}/B(\psi,\chi)$, the jets of $G_H$ at the diagonal, which are bounded. So $S$ is
+bounded, and averaging over $[0,x]$ and letting $x\to\infty$ gives $E[\partial_zm]=-E[G_H(0,0,z)]$ by Birkhoff's theorem.
+Finally $E[\partial_zm]=w'$, by the uniform bounds and Cauchy's estimate.
+
+(iv) The constants of Theorem~\ref{thm:boundary} depend only on bounds for finitely many derivatives of $q_1$ and $p$.
+So, uniformly in $\omega$, $G_H(0,0,\cdot)$ extends continuously to $\{|\lambda|\ge R,\ \operatorname{Im}\lambda\ge0\}$ and
+$G_H-G_0=O(\zeta_+^{-4})=O(|\lambda|^{-4/3})$ there, since $a_2=1$ and $a_3=0$ in Theorem~\ref{thm:boundary}(iv). By the
+Stieltjes inversion formula $k$ has the density $\frac1\pi\operatorname{Im}E[G_H(0,0,t+i0)]$ on $|t|>R$, so $|\nu|$ has a
+density $O(|t|^{-4/3})$ there and is finite. The difference of the Herglotz representations of $E[G_H]$ and $G_0$ is a
+constant plus $\int d\nu(t)/(t-z)$; both tend to zero along $z=iy$, so the constant is zero, and since
+$E[G_H]-G_0=o(1/y)$ while $iy\int d\nu/(t-iy)\to-\nu(\R)$, $\nu(\R)=0$. Now $\zeta_+'=-\frac i3\zeta_+^{-2}=-G_0$, so by
+(iii) $w-\zeta_+$ and $\int\log(t-z)\,d\nu$ have the same derivative $-\int d\nu/(t-z)$. Both tend to zero along $z=iy$: the
+integral is $\int\log(1+it/y)\,d\nu$ because $\nu(\R)=0$, and dominated convergence applies; and by
+\eqref{eq:Pis} the jet of $\psi_-$ at $x$ is a multiple of $DVT_N(e_1+O(\zeta_+^{-N-1}))$, and $T_1=0$ because $L_3$ has no
+term of order two, so $m=\zeta_+(1+O(\zeta_+^{-2}))$ uniformly in $x$ and $\omega$.
+
+(v) $\operatorname{Im}\log(t-\lambda-i\varepsilon)$ tends to $0$ for $t>\lambda$ and to $-\pi$ for $t<\lambda$, and is
+bounded; $\nu$ is finite.
+\end{proof}
+
+For Schr\"odinger operators these are the Thouless formula and the identification of the integrated density of states with
+a rotation number (Johnson and Moser). Here the Lyapunov exponent is that of the one growing solution: for real $\lambda$
+the transfer matrices preserve $B$, of signature $(1,2)$, so their three Lyapunov exponents are $\gamma$, $0$, $-\gamma$.
+Open: the counterpart of the theorems of Ishii, Pastur and Kotani, which would relate the set where
+$\gamma(\lambda+i0)=0$ to the absolutely continuous spectrum of multiplicity three (for periodic coefficients this is
+Proposition~\ref{prop:avg}(iii)).
+
+\begin{status}
+Proved above; added on 2026-12-16. Birkhoff's ergodic theorem, the Stieltjes inversion formula and the Herglotz
+representation are used without reference; the Schr\"odinger results are cited from memory (Thouless; Avron and Simon;
+Craig and Simon; Johnson and Moser; Kotani), and the literature on Thouless formulas for operators of higher order was not
+searched. That the three Lyapunov exponents are $\gamma,0,-\gamma$ is stated without proof. Tested by the script
+\texttt{check\_ergodic.py} in \texttt{spectral/checks}, with the quasi-periodic coefficients
+$q_1=2\cos2\pi x+1.5\cos2\sqrt2\pi x$, $p=\sin2\pi x+0.7\cos(2\sqrt2\pi x+0.3)$, expectations as averages along one orbit.
+(A) $w'$ from finite differences of the orbit averages against $-E[G_H]$, with $G_H$ from $\psi_-$ and $\chi$, at $z=2+i$ and
+$-6+0.6i$, orbits of length $500$ and $1000$: agreement to $9\cdot10^{-7}$. (B) The Thouless formula (iv) at $z=3+i$,
+$-8+0.5i$, $15+2i$, $0.5+0.3i$, with $\sqrt2$ replaced by $\frac{577}{408}$ (period $408$): $w-\zeta_+$ from an orbit
+of five periods against $\frac1{L}\sum_j\log\frac{E_j-z}{E_j^0-z}$, with $E_j$ the eigenvalues of $H$ on the circle of length
+$L=408$ (an exact Fourier matrix of size $7201$) and $E_j^0$ those of $i\partial^3$, paired in order: agreement to
+$1.2\cdot10^{-6}$ (the values are of size $2\cdot10^{-3}$; the difference is the truncation of the matrix, $1.5\cdot10^{-5}$
+at size $4801$). With $\sqrt2$ itself on an orbit of length $2000$ the values differ from these by $10^{-5}$. Part (v), the
+limit on the real axis, is not tested separately: on this circle the eigenvalues near $|\lambda|=10$ are $0.2$ apart.
+Novelty not checked.
+\end{status}
+
 \section{Theorems of Borg type}\label{sec:unique}
 Borg's theorem says that a periodic Schr\"odinger operator without spectral gaps has a constant potential. The two
 theorems of this section are statements of this type for $H$: the $\xi$-function of the free operator, or a

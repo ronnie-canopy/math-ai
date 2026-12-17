@@ -1321,6 +1321,85 @@ Schr\"odinger operators the counterparts (finitely many eigenvalues and Levinson
 classical.
 \end{status}
 
+\subsection*{How many eigenvalues}
+Theorems~\ref{thm:control} and \ref{thm:exact} give any finite number of eigenvalues on any interval, so the support alone
+bounds nothing. With the size of the coefficients it does. Let $M$ be as in Theorem~I.\ref{I-thm:ac},
+$M=\max\bigl(\|q_1\|_\infty^{1/2},(\|q_{1,x}\|_\infty+\|p\|_\infty)^{1/3}\bigr)$; the product $aM$ does not change under the
+scaling $q_1\mapsto s^2q_1(s\,\cdot)$, $p\mapsto s^3p(s\,\cdot)$, $a\mapsto a/s$.
+
+\begin{proposition}\label{prop:count}
+Let $q_1$ and $p$ be real and smooth, with support in $[-a,a]$, and let $N$ be the number of eigenvalues of $H$. Then
+\[
+N\le c_1+c_2\,aM,
+\]
+\[
+c_1=\frac{2\log\frac{K+R}K}{\log\frac RK}=2.796\ldots,\qquad
+c_2=\frac{2\sqrt3R-3K+2\delta(R-K)+3\delta(K)}{\log\frac RK}=14.28\ldots,
+\]
+with $K=1.85$, $R=4.44$ and $\delta(s)=(s^{-2}+s^{-4})^{1/2}$. In particular $N$ eigenvalues for coefficients with
+support in an interval of length $2a$ need $M\ge(N-c_1)/(c_2a)$.
+\end{proposition}
+
+\begin{proof}
+By scaling we may take $M=1$. \emph{Where the eigenvalues are.} By Theorem~I.\ref{I-thm:ac} the spectrum is purely
+absolutely continuous on $|\lambda|>4.45$, so every eigenvalue $\lambda_j$ has $|\lambda_j|\le4.45$, and its
+$\zeta_j=\zeta_+(\lambda_j)=|\lambda_j|^{1/3}e^{\mp i\pi/6}$ has $|\zeta_j|\le4.45^{1/3}=1.645\ldots<K$. A point
+$te^{\pm i\pi/6}$ with $0\le t\le K$ has distance at most $K$ from $K$, so the $\zeta_j$ lie in the closed disc
+$|\zeta-K|\le K$. By Proposition~\ref{prop:cs}(ii) they are distinct zeros of $n=3\zeta^2D$.
+
+\emph{The entire function.} For complex $\zeta$ let $\psi(\cdot,\zeta)$ solve $L_3\psi=\zeta^3\psi$ with $\psi=e^{\zeta x}$
+for $x\le-a$, and $w$ its jet. With $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ (written $D$ in the proof of
+Theorem~I.\ref{I-thm:odd}) and $V=(\omega^{ab})$, $v=V^{-1}\Delta^{-1}w$ satisfies $v'=(\zeta\Omega+R_1)v$, where $\|R_1\|$ is the length of the
+vector $(-(\frac12q_{1,x}+ip)\zeta^{-2},-q_1\zeta^{-1},0)$, so $\|R_1\|\le\delta(|\zeta|)$. Here $v=e^{\zeta x}e_0$ for
+$x\le-a$, and for $x\ge a$ and $\zeta$ in the sector $|\arg\zeta|\le\frac\pi6$, $v_0=De^{\zeta x}$. Since the first row
+of $V^{-1}$ is $\frac13(1,1,1)$,
+\[
+n(\zeta)=3\zeta^2e^{-\zeta a}v_0(a)=e^{-\zeta a}\bigl(\zeta^2\psi+\zeta\psi_x+\psi_{xx}\bigr)(a),
+\]
+which is entire, and is the function of Proposition~\ref{prop:cs}(i).
+
+\emph{A lower bound at $K$.} Let $\zeta=K$, $f=|v_0|$ and $g=|(v_1,v_2)|$. Since $\operatorname{Re}\zeta\Omega$ is
+$\operatorname{diag}(K,-\frac K2,-\frac K2)$, $f'\ge Kf-\delta(K)(f+g)$ and $g'\le-\frac K2g+\delta(K)(f+g)$ (Dini
+derivatives). With $\rho=\frac12$, $\delta(K)(1+\rho)^2=1.3825\ldots<\frac32K\rho=1.3875$, so $g'-\rho f'<0$ where
+$g=\rho f$, and the cone $g\le\rho f$, which contains $v(-a)$, is invariant. In it $f'\ge(K-\delta(K)(1+\rho))f$, so
+$|v_0(a)|\ge e^{-Ka}e^{2a(K-\delta(K)(1+\rho))}$ and
+\[
+|n(K)|\ge3K^2e^{-3a\delta(K)} .
+\]
+
+\emph{An upper bound on $|\zeta-K|=R$.} There $|\zeta|\ge R-K$, so $\|R_1\|\le\delta(R-K)$, and $\|v\|'\le(\mu+\delta(R-K))\|v\|$
+with $\mu=\max_b\operatorname{Re}\omega^b\zeta$. Hence
+$|n(\zeta)|\le3|\zeta|^2e^{-a\operatorname{Re}\zeta}\|v(a)\|\le3|\zeta|^2e^{2a(\mu-\operatorname{Re}\zeta+\delta(R-K))}$,
+and for $\zeta=K+Re^{i\theta}$,
+$\mu-\operatorname{Re}\zeta=\max_b\operatorname{Re}\bigl((\omega^b-1)(K+Re^{i\theta})\bigr)\le\max\bigl(0,-\frac32K+\sqrt3R\bigr)$,
+since $\operatorname{Re}(\omega^b-1)=-\frac32$ and $|\omega^b-1|=\sqrt3$ for $b\ne0$.
+
+\emph{Jensen's formula.} The number of zeros of $n$ in $|\zeta-K|\le K$ is at most
+\[
+\log\Bigl(\max_{|\zeta-K|=R}|n|\big/|n(K)|\Bigr)\Big/\log\frac RK ,
+\]
+and the two bounds give $c_1+c_2a$.
+\end{proof}
+
+The bound counts all zeros of $n$ in the disc, and eigenvalues are only those on the two rays $\arg\zeta=\pm\frac\pi6$:
+it is far from sharp. For the pairs of Theorem~\ref{thm:control} with support in $[-\frac32,\frac32]$ and the eigenvalues
+$\{-8,3\}$ and $\{-8,3,20\}$, $aM=5.9$ and $6.4$, and the bound is $87$ and $95$. Whether $N$ can grow linearly in $aM$,
+and what the best constants are, is open. For Schr\"odinger operators the counterparts are the bounds of Bargmann and
+Calogero on the number of bound states; here the eigenvalues are embedded, and each costs two real conditions.
+
+\begin{status}
+Proved above; added on 2026-12-16. Jensen's formula and the comparison argument for the cone are standard and used
+without reference. Tested by the script \texttt{check\_eigen\_count.py} in \texttt{spectral/checks}. (A) The constants:
+the cone condition; $\max_b\operatorname{Re}((\omega^b-1)\zeta)$ on the circle sampled at $2\cdot10^5$ points equals
+$\sqrt3R-\frac32K$; a grid search over $(K,R,\rho)$ finds no smaller $c_2$ than $14.39$, so the choice is near the best for
+this method. (B) The formula for $n$ against $D$ of Proposition~\ref{prop:scat} at four real $\lambda$, to $5\cdot10^{-12}$,
+and $n$ entire: Cauchy's formula on $|\zeta|=2$ reproduces $n$ at three points, one of them $0$, to $2\cdot10^{-8}$. (C)
+Four random pairs with support in $[-\frac32,\frac32]$ ($aM=1.5$, $4.3$, $6.6$, $16$) and the two pairs of
+\texttt{check\_control.py}: the lower bound at $K$ and the upper bound on the circle hold (with margins $15$ to $2\cdot10^{14}$),
+and the number of zeros of $n$ in the disc, by the argument principle, is $1$, $2$, $2$, $17$, and $4$ and $4$ for the
+pairs with $2$ and $3$ eigenvalues, against the bounds $24$, $64$, $97$, $232$, $87$, $95$. Novelty not checked.
+\end{status}
+
 \section{What the $\xi$-function at one point determines}\label{sec:onepoint}
 By the trace formulas of Part I (the remark after Theorem~I.\ref{I-thm:trace}), $\xi$ on $\R\times\R$ determines $q_1$ and $p$. Here we ask what $\xi(\cdot,x_0)$ at one point
 $x_0$ determines, the question that Gesztesy and Simon \cite{GS} studied for Schr\"odinger operators.

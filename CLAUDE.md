@@ -774,7 +774,13 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     for every smooth periodic pair, so it does not force algebro-geometric coefficients. Open: whether convergence of
     the expansion of `xi` at infinity does, among periodic coefficients. The real analyticity that the remark uses is
     Lemma 2.5 since 2026-12-16.
-11. Done for periodic coefficients on 2026-12-16 (Proposition 5.7). Left open: almost periodic coefficients
+11. Ergodic coefficients done on 2026-12-16 (RD accepted the plan, item 2): Proposition I.5.11 (`prop:ergodic`, new last subsection of
+    Section 5, no number changed; `check_ergodic.py`). psi_- has no zeros for Im z > 0 (Im G > 0), m = psi_-'/psi_- bounded and stationary,
+    w = E[m], Re w = growth rate, w' = -E[G] (pathwise: d_z m = -G + S' with S bounded stationary), the Thouless formula
+    w = zeta_+ + int log(t - z) d(k - k_0) with nu = k - k_0 finite, mass 0, and Im w on the real axis = the relative IDS.
+    A slip to avoid in the test: compare the orbit and the circle for the same frequency (577/408); sqrt 2 against 577/408 differs by 1e-5.
+    Open: Ishii-Pastur-Kotani; that the exponents are gamma, 0, -gamma (stated, not proved). Was: done for periodic coefficients
+    (Proposition 5.7). Left open then: almost periodic coefficients
     (average of `psi_-'/psi_-`), the comparison with the Lyapunov function of Badanin and Korotyaev, and the average of
     `xi`.
 12. Decaying coefficients. Done on 2026-12-16 for compact support: Proposition 5.8 (see the session note of the
@@ -797,6 +803,10 @@ Extensions (item 6 follows from Corollary 4.3; the others are suggestions and no
     integrable decay alone; the trace formula II.2.1(ii) beyond what Ostensson-Yafaev give. Formerly left open here: general coefficients that
     decay without compact support (done as above); wave operators (done); a formula for `int (xi - xi_0) dx`; the comparison with the
     scattering data of Deift, Tomei and Trubowitz (Comm. Pure Appl. Math. 35, 1982), which was not read.
+    How many eigenvalues: Proposition II.2.9 (`prop:count`, 2026-12-16, end of Section 2, no number changed; `check_eigen_count.py`;
+    RD accepted the plan "item 7"): `N <= 2.796 + 14.28 a M` for support in `[-a, a]`, `M` of Theorem I.4.5, by Jensen's formula for the
+    entire `n(zeta)` on the discs about `zeta = 1.85 M` (eigenvalues have `|zeta| <= 4.45^(1/3) M` by Theorem I.4.5). Far from sharp (87 against
+    N = 2 at a M = 5.9). Open: whether N can grow linearly in `a M`; the best constants.
     Exponential decay: Proposition II.2.8 (`prop:expdecay`, 2026-12-16, after II.2.7, no number changed; `check_expdecay.py`, 73 s;
     RD: "keep the math moving"). (i) `n = 3 zeta^2 D` is analytic on `|zeta| < c/2` (Volterra with the free propagator, Schur
     bound), `n(0) = lim psi_0,xx` at `+infinity`; so `Z` is finite; 0 is not an eigenvalue (solutions of `Hu = 0` are polynomials plus
