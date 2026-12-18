@@ -1748,6 +1748,8 @@ vanish. Their proof passes from the upper half plane to the axis with the monoto
 \cite[Theorem~6.6]{KS88}; here that step is replaced by Lemma~\ref{lem:sublip}, which uses only that the partial sums of the exponents are
 subharmonic across the axis, together with the upper bound for $\operatorname{Re}w$, which is harmonic with a Herglotz derivative. The same
 argument should apply on the strip. Proposition~\ref{prop:kstransfer} and the monotonicity of the window eigenvalues are not needed.
+Oliveira and Carvalho \cite[Theorem~1.1]{OC22} prove the analogue of \cite[Theorem~7.2]{KS88} for ergodic block Jacobi operators, adapting its
+proof; there the exponents vanish in pairs and odd multiplicities do not occur, while for odd order the multiplicity $n-2r$ is odd.
 
 \emph{Why the rate comes for free.} On the upper half plane the central exponents are the difference of the harmonic function $\operatorname{Re}w$
 and the subharmonic function $T_j$, and a boundary value zero says nothing about the rate (the status note after Proposition~\ref{prop:window}).
@@ -1767,9 +1769,15 @@ test of Proposition~\ref{prop:ipodd} (no closed form), at energies with $r=1$, t
 $0.019$, $0.019$, $0.019$ (weak, $E=2.5$) and $0.105$ to $0.106$ (strong, $E=0.5$) for $\varepsilon=0.04,\dots,0.005$, and $(T_3(E+i\varepsilon)-T_3(E))/\varepsilon$
 between $0.119$ and $0.132$, and between $0.328$ and $0.340$; their differences, $0.112$, $0.111$, $0.108$, $0.100$ at $E=2.5$, are the ratios
 $(\kappa_2+\kappa_3)/\varepsilon$ found independently by \texttt{check\_window\_odd.py}; (C) the duality of the exponents used for $U$: at
-$2.5\pm0.05i$ the exponents forward at $\lambda$ and backward at $\bar\lambda$ agree to $1.2\cdot10^{-4}$ on different segments of the orbit. Not tested:
-$n\ge7$. Kingman's theorem and the Riesz decomposition are used without reference. Lemma~\ref{lem:sublip} is elementary and was not looked for in the
-literature; we did not find the argument of the theorem in \cite{KS88}, and the literature after it (including on the strip) was not searched. Novelty
+$2.5\pm0.05i$ the exponents forward at $\lambda$ and backward at $\bar\lambda$ agree to $1.2\cdot10^{-4}$ on different segments of the orbit. The script \texttt{check\_strip\_odd7.py} (17~s) does the same for $n=7$, where
+both $r=1$ and $r=2$ lie between the cases already covered: $H=i\partial_x^7+\frac i2(a\partial_x^5+\partial_x^5a)+\frac i2(b\partial_x^3+\partial_x^3b)+\frac i2(c\partial_x+\partial_x c)$
+with quasi-periodic $a$, $b$, $c$ around the constant operator of symbol $k(k^2-\frac14)(k^2-1)(k^2-\frac94)$. The exponents at real $E$ are symmetric
+to $2\cdot10^{-4}$; the ratio $(\kappa_{r+1}+\dots+\kappa_4)/\varepsilon$ at $E+i\varepsilon$ is $1.63$, $1.68$, $1.68$, $1.64$ at $E=0.14$ ($r=1$) and $0.27$,
+$0.26$, $0.24$, $0.21$ at $E=0.45$ ($r=2$), for $\varepsilon=0.02,\dots,0.0025$, so the central exponents are $O(\varepsilon)$, as the proof
+shows; the duality holds to $7\cdot10^{-5}$. Not tested: $n\ge9$. Kingman's theorem and the Riesz decomposition are used without reference. Lemma~\ref{lem:sublip} is elementary and was not looked for in the
+literature; we did not find the argument of the theorem in \cite{KS88}, and the literature after it was searched on arXiv only (2026-12-17: \cite{OC22}, Sections~1 and~3 and the start of Section~4 read; Sadel's
+Herman--Avila--Bochi formula for $U(c,d)$ cocycles, arXiv:1307.8414, abstract only; nothing found for odd order or for unequal signature; MathSciNet not
+searched). Novelty
 not checked.
 \end{status}
 
@@ -1805,6 +1813,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{KS88} S. Kotani and B. Simon, \emph{Stochastic Schr\"odinger operators and Jacobi matrices on the strip}, Comm. Math. Phys. \textbf{119} (1988), 403--429.
 \bibitem{LSS13} A. W. W. Ludwig, H. Schulz-Baldes, and M. Stolz, \emph{Lyapunov spectra for all ten symmetry classes of quasi-one-dimensional disordered systems of non-interacting Fermions}, J. Stat. Phys. \textbf{152} (2013), 275--304. arXiv:1212.0322.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\bibitem{OC22} F. V. Oliveira and S. L. Carvalho, \emph{Kotani theory for ergodic block Jacobi operators}, Oper. Matrices \textbf{16} (2022), 827--857. arXiv:2105.11524.
 \bibitem{Pa80} L. A. Pastur, \emph{Spectral properties of disordered systems in the one-body approximation}, Comm. Math. Phys. \textbf{75} (1980), 179--196.
 \bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
 \bibitem{Si82} B. Simon, \emph{Schr\"odinger semigroups}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 447--526.

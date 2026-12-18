@@ -1635,3 +1635,16 @@ Checked independently (scripts in the session scratchpad, slab/slab_check.py and
 - References: all three exist; publication data confirmed on Crossref (literature.md).
 Open: literature on Szego-type theorems for periodic (non-convolution) backgrounds not searched; Prop. C (theta third
 derivatives) untested on a nonsingular curve (the note says so).
+
+## 2026-12-17: Theorem III.4.8 tested for n = 7 (RD: "commit and push and keep going")
+
+check_strip_odd7.py: H = i d^7 + symmetrized a d^5, b d^3, c d with quasi-periodic coefficients around the symbol
+k (k^2 - 1/4)(k^2 - 1)(k^2 - 9/4). At E = 0.14 (r = 1) and E = 0.45 (r = 2) the ratio (kappa_{r+1} + ... + kappa_4)/eps is
+flat for eps = 0.02 ... 0.0025 (1.63-1.68, 0.27-0.21); exponents symmetric to 2e-4; duality to 7e-5. 17 s on 7 cores.
+Trap: a first family around k (k^2 - 1)(k^2 - 4)(k^2 - 9) at E = 18, 60 passed too, but all increments were about 0.001
+(steep symbol), and the relative spread test failed on values near zero; rescaling the roots made the test discriminating.
+Status note of Theorem III.4.8 updated ("Not tested: n >= 9").
+Then (RD: "are we making progress or finding others already did the work"): arXiv search for Kotani theory beyond the strip.
+Oliveira-Carvalho (Oper. Matrices 2022, arXiv:2105.11524) do block Jacobi operators along Kotani-Simon Theorem 7.2 (even
+multiplicities only); cited in Part III after Theorem 4.8, status note updated (arXiv only, MathSciNet not searched). Nothing
+for odd order. Details in notes/literature.md.

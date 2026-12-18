@@ -230,3 +230,19 @@ Saved in `literature/web/teschl/` (git-ignored): `DComm.pdf` and `Deform.pdf`, a
   references, not read: Boettcher, Wiener-Hopf determinants with rational symbols, Math. Nachr. 144 (1989) 39-64; Albeverio
   and Makarov, Acta Appl. Math. 62 (2000) 155-186; Kac (1954), Akhiezer (1964) not seen.
 - Basor and Ehrhardt, arXiv:math/0204304 (literature/web/szego/): introduction only, calls it the Szego-Akhiezer-Kac formula.
+
+## 2026-12-17: Kotani theory after Kotani-Simon (for Theorem III.4.8; RD: "are we making progress or finding others already did the work")
+
+arXiv searched (abstracts: "Kotani theory", ti:Kotani, Schulz-Baldes, Sadel, Stolz, pseudo-unitary, U(p,q) cocycle, odd order
+with absolutely continuous). MathSciNet not searched (Lotfi Hermi has access).
+- Oliveira and Carvalho, Kotani theory for ergodic block Jacobi operators, Oper. Matrices 16 (2022) 827-857,
+  doi:10.7153/oam-2022-16-58 (Crossref; volume read off the DOI; arXiv title "Kotani Theory for ergodic matrix-like Jacobi
+  operators", arXiv:2105.11524). Read: Section 1 (Theorem 1.1: ess closure of {exactly 2r exponents vanish} = sigma_ac,2r; no
+  odd multiplicities), Section 3 (Thouless formula, Corollary 3.6: normal derivative of the full sum via the density of
+  states), the start of Section 4 (adapts the proof of Kotani-Simon Theorem 7.2, Sylvester's law of inertia). Cited in Part III
+  after Theorem 4.8.
+- Sadel, A Herman-Avila-Bochi formula for higher dimensional pseudo-unitary and hermitian-symplectic cocycles,
+  arXiv:1307.8414: abstract only (average of the top d exponents over a one-parameter family of U(c, d) cocycles). Not cited.
+- Also listed, not relevant: Avila-Krikorian (monotonic cocycles), Damanik's survey math-ph/0605054, Kotani-Last papers.
+- Nothing found on ergodic operators of odd order or on Kotani theory for cocycles of unequal signature, other than
+  Ludwig-Schulz-Baldes-Stolz [LSS13] (already cited; statement without proof for U(N, M) Dirac operators).
