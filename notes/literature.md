@@ -147,3 +147,44 @@ Still not checked (books not at hand, or not found):
   = Contemp. Math. 412 (2006) 103-140; BK1 = J. Differential Equations 253 (2012) 3113-3146; DTT title and pages, Behncke-Hinton
   2008 and 2013 titles confirmed as in the drafts. Not read, suggested by Gemini: Clark-Gesztesy-Holden-Levitan (JDE 167
   (2000), per Gemini, unchecked; arXiv:math/9905143), Behncke-Hinton Math. Nachr. 278 (2005) 1430-1457.
+
+## 2026-12-17: Gerald Teschl's papers (from his web page, https://www.mat.univie.ac.at/~gerald/ftp/index.html)
+
+Saved in `literature/web/teschl/` (git-ignored): `DComm.pdf` and `Deform.pdf`, authors' versions.
+
+- F. Gesztesy and G. Teschl, On the double commutation method, Proc. AMS 124 (1996), 1831-1840 (cited in Part V as [GT]).
+  Read in full. Lemma 2.1: U_gamma f = f - gamma psi_gamma int_a^x psi-bar f, psi_gamma = psi/(1 + gamma int_a^x |psi|^2), is
+  unitary from (1 - P)H onto (1 - P_gamma)H for any psi in L^2_loc near a and gamma > 0 (no equation needed); (2.8) is the
+  identity for int |f_gamma|^2. Hypothesis (H.3.1): lambda real, psi real-valued. Theorem 3.2: H_gamma = U H U^{-1} off the
+  new eigenvalue lambda_1. Remark 3.3(iii): transformed solutions (3.14), |v|^2 (3.15), Wronskians (3.16); Remark 3.3(v):
+  the limit gamma = infinity; Remark 3.6(ii): the ends a and b may be exchanged. Theorem 4.1: N eigenvalues. So Part V's
+  U (tau = int_x^infinity |f|^2) is their gamma = infinity limit with the ends exchanged; the new step in Part V is that for
+  L_3 the coefficients stay real for non-real lambda_0 (through B).
+- F. Gesztesy, B. Simon and G. Teschl, Spectral deformations of one-dimensional Schroedinger operators, J. d'Analyse Math.
+  70 (1996), 267-324 (cited in Part V as [GST]). Read: introduction, Sections 3 to 4 (Corollary 3.3, Theorem 3.7, Theorem
+  4.4, Remarks 4.5 to 4.9), Appendix B. Theorem 4.4(i): the Dirichlet deformation (mu, sigma) -> (mu~, sigma~) inside a gap is
+  unitary. Remark 4.6(iii) and Remark B.3(i): the limit gamma -> infinity of double commutation, V - 2 (ln int_x^{+-infinity}
+  psi^2)'', is the flip (mu, sigma) -> (mu, -sigma); for periodic V first used by McKean and van Moerbeke (not read). Remark
+  4.7: for periodic and finite-gap V the flips and moves of the Dirichlet data realize the isospectral set (periodic case:
+  Finkel, Isaacson and Trubowitz 1987, not read). Remark 4.9: for discrete spectra, sigma(H) and sigma(H^D) determine
+  G(z, x0, x0); the signs sigma_j are the extra data. This makes the flip the Schroedinger analogue of Theorem V.3.1(iii)
+  (tested by `spectral/checks/check_schrodinger_flip.py`); Part V now says so in the introduction, at the start of Section 3
+  and in the status note of Theorem V.3.1.
+- F. Gesztesy, M. Krishna and G. Teschl, On isospectral sets of Jacobi operators, Comm. Math. Phys. 181 (1996), 631-645
+  (IsoJac.pdf; Part V [GKT]). Read: introduction, Sections 3 and 4. Hypothesis 3.1: bounded, reflectionless (xi = 1/2 a.e. on
+  sigma_ess), countably many accumulation points of gap edges. (3.21): g(z, n) = diagonal Green's function = product over the
+  gaps of (z - mu_j(n)) / ((z - E_{2j-1})^{1/2} (z - E_{2j})^{1/2}); (3.23) xi(., n); (3.25) trace formula for b(n). Theorem 4.3:
+  the isospectral set is in bijection with the Dirichlet data (mu_j, sigma_j) at one site. So xi at one site leaves the signs
+  sigma_j: cited in the status note of Proposition V.2.3 as the second-order counterpart.
+- I. Egorova, J. Michor and G. Teschl, Soliton solutions of the Toda hierarchy on quasi-periodic backgrounds revisited, Math.
+  Nachr. 282 (2009), 526-539 (TodaSolqp.pdf; Part V [EMT]). Read: Sections 1 to 4. Lemma 4.1 (single commutation), Lemma 4.2
+  and (4.9), (4.10) (double commutation): background kept at -infinity, Dirichlet divisor shifted by 2 A(lambda^_1) at
+  +infinity, independent of gamma; eigenvalues in gaps. Schroedinger case attributed to Gesztesy and Svirsky, Mem. AMS 563
+  (1995), not read. Cited in the status note of Theorem V.3.5 for the phase shift.
+- G. Teschl, Algebro-geometric constraints on solitons with respect to quasi-periodic backgrounds, Bull. London Math. Soc. 39
+  (2007), 677-684 (QpScatJacAlg.pdf; Part V [Te07]; on the index page the file names sit after the titles, so TodaStabR.pdf is
+  a different paper, Kamvissis-Teschl, Phys. Lett. A 2007). Read: introduction and Theorem 3.7 (single-valuedness of the
+  transmission coefficient, i.e. the same background at both ends, condition (3.15) on the eigenvalues and R). Credits the
+  first observation of the phase shift to Kuznetsov and Mikhailov (KdV, two-gap Weierstrass background; not read).
+- Not yet read from the same page: KdV.pdf (Gesztesy, Ratnaseelan and Teschl, KdV trace formulas), CommJac.pdf (Gesztesy and
+  Teschl, commutation methods for Jacobi operators, JDE 128, 1996).

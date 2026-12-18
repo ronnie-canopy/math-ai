@@ -108,7 +108,8 @@ Read README.md first. It says what each file is and how to run things.
     {gamma = 0} 2.6 (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
     ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
     Proposition 4.4: the intermediate cases reduced to a rate of the central exponents; Lemma 4.5: the Weyl spaces carry the
-    largest exponents (Re w = T), and Gamma/eps is monotone in an analytic (Herglotz) normalization (4).
+    largest exponents (Re w = T), Gamma/eps is monotone in an analytic (Herglotz) normalization, eps*a is monotone; Proposition 4.6:
+    m = n - 2r follows from a monotonicity of the window eigenvalues eps*rho_i (conjectured, numerically true) (4).
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3).
@@ -133,7 +134,9 @@ Read README.md first. It says what each file is and how to run things.
   Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
   where their (1.13) has 4 p_0^2/(3 nu n): constant coefficients settle it; the remark says so politely. The leading splitting of the pairs of zeros of E_M is in
   Badanin-Korotyaev arXiv:1112.4973 (JDE 253, 2012), Theorem 1.1(iii); Proposition II.5.4 adds the ellipse and points out that
-  their (1.15) lost a factor 1/sqrt 3 which the last lines of their proof contain. Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
+  their (1.15) lost a factor 1/sqrt 3 which the last lines of their proof contain. Theorem V.3.1(iii) (same xi at one point) has a Schroedinger analogue: the isospectral Dirichlet flip of Gesztesy, Simon and
+  Teschl (J. d'Analyse Math. 70, 1996, Remark B.3(i)), the gamma = infinity limit of double commutation; Part V credits it (2026-12-17). The phase shift of Theorem V.3.5 is the counterpart of Egorova-Michor-Teschl (Math. Nachr.
+  282, 2009, Lemma 4.2) for Toda; xi at one point leaving one sign per gap is Gesztesy-Krishna-Teschl (CMP 181, 1996, Theorem 4.3) for Jacobi. Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
   to 1.3; the draft says so politely.
 
 ## Open, for RD
@@ -148,12 +151,17 @@ Read README.md first. It says what each file is and how to run things.
     the old Part II = a build between commits 1ee5bdf and ed7dda2. Neither send has the ergodic results (Propositions III.2.1 to III.2.3,
     Theorems III.2.4, III.2.5), Theorem I.6.3, Propositions IV.4.1, IV.4.2, nor the constant C = 4.45 of Theorem I.4.5,
     Theorem III.3.3 for every odd order or the certified embedded eigenvalue of Part IV (all committed after 2026-12-16 19:11 Pacific).
+- RD (2026-12-17): the four developments most worth an expert's examination, with the most potential beyond the Boussinesq
+  hierarchy: the spectral projector reading of the Green's function (paper 1, Theorems 4.1, 4.4, 5.1); the protected channel
+  (Part III: Theorem 2.5, Theorem 3.4, the flux remark after it); control theory for the transfer matrices (Part IV,
+  Theorem 2.4); double commutation with a complex parameter (Part V, Section 3).
 - To write before anything is public: Julia Bernatska and Taras Skrypnyk (their Conjecture 3 fails on their own first
   example); E. Korotyaev (embedded eigenvalues). Fritz Gesztesy (RD's supervisor) and Gerald Teschl (double commutation;
   Theorem V.3.1 extends Gesztesy-Teschl) can be written to directly. RD is considering asking Karl Unterkofler to be a
   coauthor of paper 1.
 - Papers still to obtain: Behncke and Hinton (PLMS 97, 2008) full text; Deift, Tomei and Trubowitz (CPAM 35, 1982); Beals,
-  Deift and Tomei (book); Cherednik (FAA 12, 1978); Birnir (1986-87); Simon's "Trace Ideals" (theorem numbers); Farkas and Kra (Riemann-Roch theorem number).
+  Deift and Tomei (book); Cherednik (FAA 12, 1978); Birnir (1986-87); Simon's "Trace Ideals" (theorem numbers); Farkas and Kra (Riemann-Roch theorem number); Gesztesy and Svirsky
+  (Mem. AMS 563, 1995: KdV solitons on quasi-periodic backgrounds, the phase shift); Kuznetsov and Mikhailov (KdV, two-gap Weierstrass).
   Project Euclid PDFs (open access) need a browser: RD downloads them; Johnson and Moser was obtained this way on 2026-12-16.
 
 ## Open mathematics (2026-12-16)
@@ -165,7 +173,7 @@ Read README.md first. It says what each file is and how to run things.
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
   nothing larger);
   whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
-  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Proposition III.4.4 (2026-12-17) reduces it, by the Gramian over a window, to: the central exponents kappa_{r+1} + ... + kappa_{p_+} at E + i eps are O(eps); numerically true in the examples; Lemma III.4.5 supplies the two ingredients of Kotani-Simon Theorem 6.6 (top exponents on V, a monotone Gramian); missing: an exact window inequality in the analytic normalization, since the source is rank one, not eps times the identity); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Proposition III.4.4 (2026-12-17) reduces it, by the Gramian over a window, to: the central exponents kappa_{r+1} + ... + kappa_{p_+} at E + i eps are O(eps); numerically true in the examples; Lemma III.4.5 supplies the two ingredients of Kotani-Simon Theorem 6.6 (top exponents on V, a monotone Gramian); Proposition III.4.6 reduces it to: eps*rho_i(E + i eps) nondecreasing in eps for the j largest window eigenvalues; proved for windows of length zero and for the product, numerically true everywhere tested, open for the j largest separately); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   the splitting of the pairs of zeros of E_M for fixed coefficients beyond first order (gap lengths; Proposition II.5.4 is first order);
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in

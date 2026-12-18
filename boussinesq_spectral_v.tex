@@ -97,7 +97,10 @@ decay, with their scattering theory and embedded eigenvalues.
 
 \medskip
 \noindent\textbf{What is known, and what was not checked.} The double commutation method for Sturm--Liouville operators
-and real spectral parameters is due to Gesztesy and Teschl \cite{GT}. The description of the divisors of real smooth
+and real spectral parameters is due to Gesztesy and Teschl \cite{GT}. For Schr\"odinger operators its limiting case
+without the constant $1$ in $\tau$ is the flip of a Dirichlet eigenvalue from one side of a point to the other, an isospectral
+deformation studied by Gesztesy, Simon and Teschl \cite{GST}; it leaves the diagonal Green's function at that point unchanged, and is
+the second-order analogue of Theorem~\ref{thm:transform}(iii). The description of the divisors of real smooth
 coefficients in Proposition~\ref{prop:divisor}(i) to (iii) is, in substance, the case of $L_3$ of the theorem of Dubrovin and
 Natanzon \cite{DN} on real solutions of the Kadomtsev--Petviashvili equation of type KP1; what is added there is a proof
 through the Lagrange form and the consequences for $\xi(\cdot,x_0)$. Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU}
@@ -617,7 +620,11 @@ orientations for constant coefficients; $X_-\subset\Gamma^+$). The signs in \cit
 signs are hard to read; the argument above uses only (3.8), (3.18), (3.22), (3.23) and $\Gamma^+=\{\operatorname{Im}p<0\}$.
 Nothing in (i) to (iii) is claimed as new; (iv) to (vi), the one-point statements and the linear program, were not
 found in \cite{DN}. The statement about finite-gap Schr\"odinger operators is (6.6) to (6.8) of \cite{GS}: there $\xi(\cdot,x)$ and $G(x,x,\cdot)$
-depend only on the Dirichlet eigenvalues $\mu_n(x)$.
+depend only on the Dirichlet eigenvalues $\mu_n(x)$. For reflectionless Jacobi operators, with possibly infinitely many gaps, Gesztesy, Krishna and
+Teschl \cite{GKT} (read on 2026-12-17 in the authors' version) show that the diagonal Green's function at a site $n$ is the product (3.21) there, fixed by
+the spectrum and the Dirichlet eigenvalues $\mu_j(n)$, and that the isospectral set is in one-to-one correspondence with the Dirichlet data $(\mu_j,\sigma_j)$ at one site
+(their Theorem 4.3), the sign $\sigma_j$ saying on which side of $n$ the eigenvalue $\mu_j$ lives. So there too $\xi$ at one point leaves exactly the choice of
+the signs, one for each gap in which $\mu_j$ is not at an edge: the second-order counterpart of the choice of one zero from each conjugate pair here.
 \end{status}
 
 \subsection*{Order two with a singular curve, and an embedded eigenvalue}
@@ -819,6 +826,11 @@ and every point $x_0$; and there are coefficients other than $q_1=p=0$ with $\xi
 transformation of $H$ that is built from one solution $f$ of $Hf=\lambda_0f$ with a non-real $\lambda_0$ and that
 changes nothing at a zero of $f$. For Sturm--Liouville operators and real $\lambda_0$ this is the double commutation
 method of Gesztesy and Teschl \cite{GT}. There $\lambda_0$ has to be real to give a real potential. Here the Lagrange form $B$ makes non-real $\lambda_0$ possible.
+The form of $\tau$ below, an integral to $+\infty$ with no constant added, is the limiting case $\gamma=\infty$ of their
+construction \cite[Remarks 3.3(v), 3.6(ii)]{GT}. For Schr\"odinger operators this limit, taken with a solution $\psi(\mu,\cdot)$
+that vanishes at $x_0$, flips the Dirichlet eigenvalue $\mu$ from one side of $x_0$ to the other and leaves the spectrum unchanged
+(Gesztesy, Simon and Teschl \cite[Remark B.3(i), Remark 4.6(iii), Theorem 4.4(i)]{GST}); part (iii) below is the analogue of this flip, with any
+$\lambda_0$ in the upper half-plane in place of a Dirichlet eigenvalue.
 
 Let $q_1$ and $p$ be real, smooth and bounded with all derivatives. Let $\lambda_0=\mu+i\nu$ with $\nu>0$, let
 $f\ne0$ be in $N_+(\lambda_0)$, and put
@@ -1179,7 +1191,16 @@ Proposition~\ref{prop:insert}: two eigenvalues, $5$ and then $-8$, added to a pa
 $\alpha$ to $10^{-7}$. Proposition~\ref{prop:nsolitons}, $N=3$: (ii) against Weyl solutions to $6\cdot10^{-14}$, the orthogonality to $5\cdot10^{-12}$, and for (iii) all eight
 choices of zeros, with the same $G_H(x_0,x_0,\cdot)$, any two of the pairs different, and the reflection. Statement (iv) has no numerical test.
 Literature. The double commutation method for Sturm--Liouville operators, with the unitary operator $U$ and the identity
-for $|Ug|^2$, is that of Gesztesy and Teschl \cite{GT} (read in the authors' version); it has real $\lambda_0$ and inserts eigenvalues in spectral gaps. In soliton
+for $|Ug|^2$, is that of Gesztesy and Teschl \cite{GT} (read in the authors' version, on 2026-12-17 again from Teschl's web page): the unitarity is their
+Lemma 2.1, which holds for any locally square integrable function, the identity for $|Ug|^2$ is their (2.8), the transformed solutions and their
+Wronskians are their (3.14) to (3.16), and the operator is their Theorem 3.2, with real $\lambda_1$ and a real solution, which inserts an eigenvalue in a spectral gap;
+our $\tau$ is their limit $\gamma=\infty$ (Remark 3.3(v)) with the ends exchanged (Remark 3.6(ii)). Gesztesy, Simon and Teschl \cite{GST}
+(read on 2026-12-17 in the authors' version) identify this limit for Schr\"odinger operators with the isospectral flip $(\mu,\sigma)\to(\mu,-\sigma)$ of a Dirichlet
+eigenvalue (Remark B.3(i), Remark 4.6(iii); the flip goes back to McKean and van Moerbeke, not read), and note that $G(z,x_0,x_0)$ is determined by the spectra of $H$ and of the Dirichlet
+operator at $x_0$ when they are discrete (Remark 4.9), so the flips are the freedom left by the diagonal Green's function at one point. When $\psi(\mu,x_0)=0$, (3.14) and (3.16) of \cite{GT} give
+$G(z,x_0,x_0)$ unchanged by the same computation as in the proof of (iii); \texttt{check\_schrodinger\_flip.py} tests this for the Mathieu potential $6\cos(2\pi x)$, $x_0=0.17$, in the first two gaps: the flipped
+potential is periodic with the same discriminant (to $6\cdot10^{-13}$), $G(z,x_0,x_0)$ is unchanged to $2\cdot10^{-12}$ at four $z$, and $G(z,x_0+0.3,x_0+0.3)$ changes by $0.7\%$ to $140\%$.
+What part (iii) adds is that for $L_3$ the point $\lambda_0$ is free in the upper half-plane, where for Schr\"odinger operators it is one of the Dirichlet eigenvalues $\mu_j(x_0)$. In soliton
 theory transformations of this form are called binary Darboux transformations; that literature was not searched
 beyond one web search. The decaying $N$-solitons of this self-adjoint operator, $c=p_\infty=0$, and their eigenvalues are in
 Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU} (Section 6 read; it also describes the scattering theory of Deift, Tomei and Trubowitz \cite{DTT}, which assumes transmission coefficients equal to
@@ -1389,7 +1410,15 @@ linear equivalence by addition on the torus, is the divisor of a real translate 
 differ, and the choice of all three images is the reflection to $10^{-13}$. The phase shift: the distance of $(q_1^\sharp,p^\sharp)$ from the two backgrounds is at most $4\cdot10^{-8}$ at $x=\pm12$. Genus four, the background of the note after Proposition~\ref{prop:divisor} with one soliton at $\lambda_1=31$: for each of the $32$ choices $v$ was found by linear algebra with polynomials on the curve; the numerator $n$ is real and has the right
 sign at $780$ real points, and $c_1^\flat>0$, with $c_1^\flat|f_1(x_0)|^2$ between $1.2$ and $16.0$. For all $32$ the new coefficients were computed from the motion of $\mathcal D_0^\flat$ and the equation for $f_1$, and $G(x_0,x_0,\lambda)$ at one $\lambda$ agrees to $2\cdot10^{-8}$, with any two of the pairs different. Statement (iv) has no
 numerical test. Not covered: points $\lambda_j$ in $\Lambda$, and quasi-periodic examples were not computed. That solitons on a finite-gap background are Baker--Akhiezer functions of a curve with double points is standard in the theory of the Korteweg--de Vries and Kadomtsev--Petviashvili equations (stated from memory); the literature
-was not searched for this operator, for the reality condition in terms of residues, or for the count of pairs with the same $\xi(\cdot,x_0)$. Nothing is claimed as new.
+was not searched for this operator, for the reality condition in terms of residues, or for the count of pairs with the same $\xi(\cdot,x_0)$.
+The phase shift has a known counterpart for second-order operators, with the eigenvalues in the gaps instead of embedded: for the Toda lattice, Egorova, Michor and
+Teschl \cite{EMT} (Lemma 4.2 and (4.9), (4.10); read on 2026-12-17 in the authors' version) show that one double commutation step at $\lambda_1$ leaves the background
+at one end and shifts its Dirichlet divisor at the other by $2A(\hat\lambda_1)$ in the Jacobian, independently of the constant $\gamma$; on a hyperelliptic curve with a
+branch point as base point $A(\tau P)=-A(P)$, so up to the choice of sheet this is $A(\tau P)-A(P)$, the form of the shift above. They refer for Schr\"odinger operators to
+Gesztesy and Svirsky (Mem. Amer. Math. Soc. 563, 1995), and Teschl \cite{Te07} to Kuznetsov and Mikhailov for the two-gap Weierstrass background of the
+Korteweg--de Vries equation; neither was read. Teschl \cite[Theorem 3.7]{Te07} gives the condition on the eigenvalues and the reflection coefficient under which a short-range
+perturbation has the same quasi-periodic background at both ends. Here the pair has the same background at both ends exactly when $\sum_j(\tau P_j-P_j)$ is linearly
+equivalent to zero, because $\mathcal D(x_0)$ is nonspecial, so the only effective divisor in its class, and the divisor at $x_0$ determines the pair (Proposition~\ref{prop:divisor}(iii)). Nothing is claimed as new.
 \end{status}
 
 \begin{thebibliography}{99}
@@ -1403,9 +1432,13 @@ was not searched for this operator, for the reality condition in terms of residu
 \bibitem{DGU2} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{Algebro-geometric solutions of the Boussinesq hierarchy}, Rev. Math. Phys. \textbf{11} (1999), 823--879. arXiv:solv-int/9809004.
 \bibitem{Du81} B. A. Dubrovin, \emph{Theta functions and non-linear equations}, Uspekhi Mat. Nauk \textbf{36} (1981), no.~2, 11--80; English transl.: Russian Math. Surveys \textbf{36} (1981), no.~2, 11--92.
 \bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili equation}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~2; English transl.: Math. USSR-Izv. \textbf{32} (1989), 269--288.
+\bibitem{EMT} I. Egorova, J. Michor, and G. Teschl, \emph{Soliton solutions of the Toda hierarchy on quasi-periodic backgrounds revisited}, Math. Nachr. \textbf{282} (2009), 526--539.
 \bibitem{FK} H. M. Farkas and I. Kra, \emph{Riemann Surfaces}, 2nd ed., Graduate Texts in Math. \textbf{71}, Springer, New York, 1992.
+\bibitem{GKT} F. Gesztesy, M. Krishna, and G. Teschl, \emph{On isospectral sets of Jacobi operators}, Comm. Math. Phys. \textbf{181} (1996), 631--645.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
+\bibitem{GST} F. Gesztesy, B. Simon, and G. Teschl, \emph{Spectral deformations of one-dimensional Schr\"odinger operators}, J. Analyse Math. \textbf{70} (1996), 267--324.
 \bibitem{GT} F. Gesztesy and G. Teschl, \emph{On the double commutation method}, Proc. Amer. Math. Soc. \textbf{124} (1996), 1831--1840.
+\bibitem{Te07} G. Teschl, \emph{Algebro-geometric constraints on solitons with respect to quasi-periodic backgrounds}, Bull. London Math. Soc. \textbf{39} (2007), 677--684.
 \end{thebibliography}
 
 \end{document}

@@ -103,7 +103,9 @@ over: the boundary values of the two Weyl spaces are equal and $B$ is positive d
 are $O(\varepsilon)$ (Proposition~\ref{prop:window}, after the inequality of Kotani and Simon for exterior powers, with the Gramian over a window in
 place of a source of full rank); numerically this holds in the examples tested. The Weyl spaces carry the largest exponents, and the
 Gramian on them divided by $\varepsilon$ is monotone in a normalization where it is the imaginary part of an analytic matrix function
-(Lemma~\ref{lem:split}), as in the argument of Kotani and Simon; what is missing is an exact form of the inequality over a window.
+(Lemma~\ref{lem:split}), as in the argument of Kotani and Simon. This reduces the cases in between to a monotonicity in $\varepsilon$ of
+the eigenvalues over a window (Proposition~\ref{prop:kstransfer}), proved for windows of length zero and for the product of the eigenvalues,
+and observed numerically in every case tested.
 \end{enumerate}
 
 \noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas, the
@@ -1527,6 +1529,12 @@ $\Gamma_V(E+i\varepsilon)/\varepsilon$ is nonincreasing in $\varepsilon>0$, in t
 \item[(iii)] If $p_+=p_--1$, (ii) holds for $V^\perp$, the jets of $N_-(\bar\lambda)$, with $-\mathbf B$ in place of $\mathbf B$ and
 $M$ analytic in $\bar\lambda$; the function $-\overline{\xi^*\mathcal G(\bar\lambda)\xi}$ is then Herglotz, and $\Gamma_{V^\perp}(E+i\varepsilon)/\varepsilon$
 is again nonincreasing. At a real $E$ where $V(E+i0)$ exists, $V^\perp$ tends to $V(E+i0)^\perp$, and the radical of $B$ on it is $V_0$.
+\item[(iv)] In (ii) the first block can be chosen inside $\{v:e_1^Tv=0\}$. Then $e_1^TW$ does not depend on $\lambda$, and
+\[
+\varepsilon a(\lambda)=\varepsilon\,e_1^TW\Gamma_V^{-1}W^*e_1=\sup_{u\in N_-(\lambda)}\frac{|u(0)|^2}{2\int_{-\infty}^0|u|^2}
+\]
+is nondecreasing in $\varepsilon=\operatorname{Im}\lambda$, for every real $E=\operatorname{Re}\lambda$. In the case of (iii) the same holds for
+$N_-(\bar\lambda)$ in place of $N_-(\lambda)$.
 \end{enumerate}
 \end{lemma}
 
@@ -1555,25 +1563,65 @@ and $v\in N_-(\bar\lambda)$, $B(u,v)$ is constant and tends to zero at $-\infty$
 $\operatorname{Im}\xi^*\mathcal G(\mu)\xi>0$ for $\operatorname{Im}\mu<0$, and $f(\lambda)=-\overline{\xi^*\mathcal G(\bar\lambda)\xi}$ is analytic in
 the upper half plane with $\operatorname{Im}f(\lambda)=\xi^*\Gamma_{V^\perp}\xi$. Since $\mathbf B$ is nondegenerate, the $\mathbf B$-orthogonal
 complement is continuous on the Grassmannian, and $X^\perp\cap X^{\perp\perp}=X^\perp\cap X$ is the radical of $X$.
+
+(iv) Number the jet coordinates $0,\dots,n-1$. By Lemma~\ref{lem:odd}(ii) (see the proof of Theorem~\ref{thm:kotaniodd}(i)) the entries of
+$\mathbf B$ at places $(b,a)$ with $a+b=n-1$ are those of the antidiagonal, $\pm1$, and all others have $a+b\le n-3$. So the last unit vector
+$e_n$ is $\mathbf B$-orthogonal to $\{v_0=0\}$, itself included, and in the order $(0;1,\dots,n-2;n-1)$
+\[
+\mathbf B=\begin{pmatrix}\beta&r&\pm1\\r^*&C&0\\\pm1&0&0\end{pmatrix},
+\]
+so $C$, the form on the coordinates $1,\dots,n-2$, is nondegenerate and $\mathbf B$ is $C$ plus a hyperbolic plane: $C$ has signature
+$(p_+-1,p_--1)$. Let $N$ be spanned by $e_n$ and a maximal isotropic subspace of $C$; it is isotropic for $\mathbf B$, of dimension
+$1+\min(p_+,p_-)-1=p_-$, and lies in $\{v_0=0\}$. By Witt's theorem it is the first block of a basis $\mathcal T$ as in (ii). Then
+$e_1^TW=e_1^T\mathcal T\binom M1=e_1^T\mathcal T\binom01=:g$, and
+\[
+\varepsilon a=\sup_\xi\frac{|g\xi|^2}{\xi^*(\Gamma_V/\varepsilon)\xi},
+\]
+where each quotient is nondecreasing in $\varepsilon$ by (ii). The formula with $N_-(\lambda)$ is $B(u,u)(0)=2\varepsilon\int_{-\infty}^0|u|^2$. In the
+case of (iii) the same construction applies to $-\mathbf B$ and $V^\perp$.
 \end{proof}
 
-With the lemma, the proof of \cite[Theorem~6.6]{KS88} can be followed up to one step. Let $j=r(E)$ and $\delta<\varepsilon$. By
-Proposition~\ref{prop:window}(i) at $E+i\delta$, the $j$ largest $\rho_i(E+i\delta)$ bound $2L(\kappa_1+\dots+\kappa_j)(E+i\delta)$ from above, which by (i) is
-a subharmonic function of $\lambda$; as $\delta\downarrow0$ it tends to $2L(\gamma_1+\dots+\gamma_j)(E)$ for almost every $E$, by the argument of
-\cite[Lemma~6.1(b)]{KS88}, and no rate is needed there. The total sum $2L\operatorname{Re}w$ at $E+i\varepsilon$ is harmonic, and differs from its
-boundary value by $O(\varepsilon)$ at almost every $E$. Kotani and Simon join the two by the monotonicity of the eigenvalues of
-$\operatorname{Im}M_\pm/\varepsilon$, which enter their inequality through $1+\operatorname{Im}E\,Y^{-1}$, because the source term in
-\cite[(6.6C)]{KS88} is $\operatorname{Im}E$ times the identity in the normalized basis. Here the corresponding step needs
-$\varepsilon\rho_i(E+i\varepsilon)\ge\delta\rho_i(E+i\delta)$ for $i\le j$, and $\rho_i$ are the eigenvalues of $\Gamma_V^{-1}O$, not of $\Gamma_V^{-1}$: the
-source $2\varepsilon W^*e_1e_1^TW$ has rank one, and its integral over a window, $O=W^*\hat O(\lambda)W$ with
-$\hat O(\lambda)=\int_0^L\Phi(y,\lambda)^*e_1e_1^T\Phi(y,\lambda)\,dy$, depends on $\lambda$ and is not a multiple of the identity in the analytic
-normalization of (ii). Monotonicity of $\Gamma_V/\varepsilon$ together with $c_L\le\hat O\le C_L$ gives the comparison only up to a bounded factor,
-and a bounded factor costs an additive constant in each window, which is of the order of the quantity to be estimated. An exact form of the
-window inequality in the analytic normalization would complete the proof of $m_\omega=n-2r$.
+With the lemma, the proof of \cite[Theorem~6.6]{KS88} goes through once one monotonicity is known. For real $E$, $j=r(E)$ and $L>0$ let
+\[
+\Lambda_j(\varepsilon)=\mathbb E\Bigl[\,\sum_{i\le j}\log\bigl(1+2\varepsilon\rho_i(E+i\varepsilon)\bigr)\Bigr],
+\]
+with $\rho_i$ as in Proposition~\ref{prop:window}, and $\Lambda^U_j$ the same for $U$ and the window $[-L,0]$.
+
+\begin{proposition}\label{prop:kstransfer}
+Suppose that at almost every $E$ with $1\le r(E)\le k-1$ the functions $\Lambda_j$ and $\Lambda^U_j$ are nondecreasing on an interval $(0,\varepsilon_0)$.
+Then, for $P$-almost every $\omega$, $m_\omega=n-2r$ almost everywhere.
+\end{proposition}
+
+\begin{proof}
+Fix $E$ with $j=r(E)\in[1,k-1]$ at which the hypothesis holds, the limits $V(E+i0)$, $U(E+i0)$ exist almost surely (Theorem~\ref{thm:acodd}(i)
+and Fubini's theorem), $\operatorname{Im}\mathbb E[G_{H_\cdot}(0,0,E+i\varepsilon)]$ has a finite limit as $\varepsilon\downarrow0$, and
+$(\gamma_1+\dots+\gamma_j)(E+i\delta)\to(\gamma_1+\dots+\gamma_j)(E)$ as $\delta\downarrow0$; the last holds for almost every $E$ by the argument of
+\cite[Lemma~6.1(b)]{KS88}, because the sum is subharmonic on $\C$ (Lemma~\ref{lem:split}(i)). Let $0<\delta<\varepsilon<\varepsilon_0$. By the proof of
+Proposition~\ref{prop:window}(i) and Lemma~\ref{lem:split}(i),
+$\Lambda_j(\varepsilon)\ge\Lambda_j(\delta)\ge2L(\kappa_1+\dots+\kappa_j)(E+i\delta)=2L(\gamma_1+\dots+\gamma_j)(E+i\delta)$, and as $\delta\downarrow0$,
+$\Lambda_j(\varepsilon)\ge2L(\gamma_1+\dots+\gamma_j)(E)=2LT(E)$, since $\gamma_i(E)=0$ for $j<i\le p_+$. On the other hand
+$\mathbb E[\sum_i\log(1+2\varepsilon\rho_i)]=2L\operatorname{Re}w(E+i\varepsilon)$ by Proposition~\ref{prop:window}(i), and
+$\partial_\varepsilon\operatorname{Re}w=\operatorname{Im}\mathbb E[G_{H_\cdot}(0,0,E+i\varepsilon)]$ is bounded on $(0,\varepsilon_0)$, so
+$\operatorname{Re}w(E+i\varepsilon)\le\operatorname{Re}w(E+i0)+C\varepsilon$, where $\operatorname{Re}w(E+i0)=\lim_\delta T(E+i\delta)\le T(E)$ by
+Lemma~\ref{lem:split}(i) and the upper semicontinuity of $T$. Subtracting,
+$\mathbb E[\sum_{i>j}\log(1+2\varepsilon\rho_i)]\le2LC\varepsilon$ for $\varepsilon<\varepsilon_0$. This is the bound that the proof of
+Proposition~\ref{prop:window}(ii) draws from its hypothesis; so $\dim V_0\le j$, in the same way $\dim U_0\le j$, and
+Proposition~\ref{prop:ipodd}(iv) gives $m_\omega=n-2j$.
+\end{proof}
+
+We expect the hypothesis to hold in the stronger form that each $\varepsilon\rho_i(E+i\varepsilon)$ is nondecreasing in $\varepsilon$, for every
+$\omega$ and every window. Two cases of this are proved. For windows of length $L\to0$, $\rho_1\approx La$, and Lemma~\ref{lem:split}(iv)
+applies. For the product of all the $1+2\varepsilon\rho_i$, which is $\det\Gamma_V(L)/\det\Gamma_V(0)=\exp\bigl(2\varepsilon\int_0^La(y)\,dy\bigr)$
+with $a(y)$ formed at $y$, Lemma~\ref{lem:split}(iv) at each $y$ applies (in the case $p_+=p_-+1$). For Schr\"odinger operators, where
+$p_+=1$, the analogue is the statement that $|\psi(x)|^2/\int_{-\infty}^x|\psi|^2=\varepsilon/\operatorname{Im}(-m_x)$ is nondecreasing in
+$\varepsilon$, which is the Herglotz property of the Weyl function $m_x$ of the left half line. What is missing is the statement for the $j$
+largest $\rho_i$ separately: the source $2\varepsilon W^*e_1e_1^TW$ has rank one, and the window matrix $O=W^*\hat O(\lambda)W$, with
+$\hat O(\lambda)=\int_0^L\Phi(y,\lambda)^*e_1e_1^T\Phi(y,\lambda)\,dy$, depends on $\lambda$ in the normalizations used here, while in
+\cite[(6.6C)]{KS88} the source is $\operatorname{Im}E$ times the identity in the normalized basis.
 
 \begin{status}
 Proved above; added on 2026-12-17, after reading Sections 6 and 7 of \cite{KS88} (pages 422--426, from the scanned PDF). The script
-\texttt{check\_weyl\_split.py}, in the folder \texttt{spectral/checks} (50~s on seven cores), tests: (A) constant coefficients (closed form:
+\texttt{check\_weyl\_split.py}, in the folder \texttt{spectral/checks} (two minutes on seven cores), tests: (A) constant coefficients (closed form:
 $V$ is spanned by the exponentials $e^{\zeta x}$ with $\operatorname{Re}\zeta>0$), $n=3$ (symbol $k^3-12k$, signature $(1,2)$, so (iii)),
 $n=5$ ($a=5$, $b=4$, signature $(3,2)$, so (ii)) and $n=7$ (symbol $k(k^2-1)(k^2-4)(k^2-9)$, signature $(3,4)$, (iii)), at $E=-3$, $0.3$, $2.5$,
 $20$ and $\varepsilon=0.4,0.2,\dots,0.0125$: the conservation of $B$ at real $\lambda$, the formula for $\Gamma$ to $4\cdot10^{-13}$, the
@@ -1584,7 +1632,14 @@ orbits of length $120/\varepsilon$ (converged to $5\cdot10^{-8}$): $B>0$ on $V$ 
 bases ($0.008$ and $0.006$; the angle of (i) is of the order of $\varepsilon$), monotonicity of $\Gamma_V/\varepsilon$ in the normalization of (ii),
 and at $\lambda=2.5+0.1i$ and $0.3+0.1i$ the exponents on $V$ against the three largest of the whole cocycle over an orbit of length $1500$:
 $(0.3935,0.0085,0.0033)$ against $(0.3960,0.0097,0.0033)$, the other two $-0.0157$, $-0.3933$, partial sums equal to $4\cdot10^{-3}$ (the finite
-orbit). Not tested: the subharmonicity, and the remark after the proof, which is not a theorem. The argument of \cite[Lemma~6.1(b)]{KS88} rests on
+orbit); (C) for (iv), with the block chosen inside $\{v_0=0\}$: $e_1^TW$ constant in $\lambda$ and $\varepsilon a$ nondecreasing, for constant
+coefficients ($n=5$, four energies) and for the quasi-periodic coefficients, weak at $E=2.5$, $0.3$ and strong ($a=b=0$ perturbed) at $E=0.5$, $3.0$
+($\varepsilon a=0.4256,0.4111,0.4041,0.4007$ at $\varepsilon=0.2,\dots,0.025$ for weak, $E=2.5$); (D) the conjecture after
+Proposition~\ref{prop:kstransfer}: $\varepsilon\rho_i$ nondecreasing in $\varepsilon$ on each of six windows along one orbit, for these coefficients at
+$E=2.5$ (weak; $L=1$ and $L=3$), $E=0.5$ and $E=3.0$ (strong, where $r=2$), $\varepsilon=0.2,\dots,0.025$; the largest $\varepsilon\rho_i$ tend to finite
+limits ($0.60$ at $E=2.5$, $L=1$) and the others fall like $\varepsilon$. A scratch run with $25$ windows per case and the analogue for Schr\"odinger
+operators (periodic, quasi-periodic and bump potentials, in gaps and bands) found no exception either. Proposition~\ref{prop:kstransfer} is
+proved above, from its hypothesis; the hypothesis is not proved. Not tested: the subharmonicity. The argument of \cite[Lemma~6.1(b)]{KS88} rests on
 a reference ([14] there, p.~141) that was not read. Novelty not checked.
 \end{status}
 

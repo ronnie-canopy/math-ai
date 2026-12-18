@@ -1,4 +1,4 @@
-"""Lemma III.4.5: the Weyl spaces split the cocycle, Re w = T, and the Gramian over epsilon is monotone in a graph normalization.
+"""Lemma III.4.5 and Proposition III.4.6: the Weyl spaces split the cocycle, Re w = T, and the Gramian over epsilon is monotone in a graph normalization.
 
 Setting: H = i d^n + sum_{j <= n-2} h_j d^j of odd order n, lam = E + i eps, V = jets at 0 of N_-(lam) (dimension p_+),
 N_+ = jets of N_+(lam) (dimension p_-), B the form of Lemma III.3.1(ii) (entry (b, a) multiplies f^(a) conj(g^(b))).
@@ -21,19 +21,76 @@ B. n = 5, the quasi-periodic weak coefficients of check_ergodic_odd.py (no close
    the largest on N_+ for orthonormal bases, and the angle; the exponents of the cocycle on V against the top three of the full
    cocycle over [0, 1500]; (ii) monotonicity of Gamma/eps at x = 0 for eps = 0.2, 0.1, 0.05, 0.025.
 
+C. (iv): with the isotropic block chosen inside {v_1 = 0} (e_n and a maximal isotropic subspace of B on the coordinates
+   2..n-1), e_1^T W is constant in lam, Gamma/eps is monotone, and eps * a = eps e_1^T W Gamma^-1 W^* e_1 is nondecreasing in eps:
+   constant coefficients n = 5 (E = -3, 0.3, 2.5, 20), and the quasi-periodic weak (E = 2.5, 0.3) and strong (E = 0.5, 3.0)
+   coefficients, eps = 0.2 ... 0.025.
+D. The conjecture after Proposition III.4.6: eps * rho_i(E + i eps) nondecreasing in eps on each of 6 windows along one orbit,
+   for (weak, 2.5, L = 1), (strong, 0.5, L = 1), (strong, 3.0, L = 1), (weak, 2.5, L = 3); numerical evidence only.
+
 Run from spectral/checks: python check_weyl_split.py   (about 2 minutes on 7 cores)
 """
 
 import math
 
 import numpy as np
-from check_ergodic_odd import Bmat, dominant, family, step
+from check_ergodic_odd import Bmat, dominant, family, rhs_factory, step
 from parallel import pmap
+from scipy.integrate import solve_ivp
 from scipy.linalg import expm
 
 
 def herm(M):
     return 0.5 * (M + M.conj().T)
+
+
+# ---------- (iv): the isotropic block inside {v_1 = 0}, and eps * a monotone ----------
+
+
+def canonical_e1(Bm):
+    """T = (N, N', c) with T^* B T = [[0, I, 0], [I, 0, 0], [0, 0, 1]] and e_1^T N = 0 (good case p_+ = p_- + 1).
+    N = span(e_n, maximal isotropic subspace of B on the coordinates 2..n-1)."""
+    n = Bm.shape[0]
+    Bh = herm(Bm)
+    assert np.abs(Bh[n - 1, 1:]).max() < 1e-12  # e_n is B-orthogonal to {v_1 = 0}
+    C = Bh[1 : n - 1, 1 : n - 1]
+    d, U = np.linalg.eigh(C)
+    pos = [U[:, i] / math.sqrt(d[i]) for i in range(len(d)) if d[i] > 0]
+    neg = [U[:, i] / math.sqrt(-d[i]) for i in range(len(d)) if d[i] < 0]
+    cols = [np.eye(n)[:, n - 1].astype(complex)]
+    for i in range(min(len(pos), len(neg))):
+        v = np.zeros(n, complex)
+        v[1 : n - 1] = pos[i] + neg[i]
+        cols.append(v)
+    Nm = np.column_stack(cols)
+    q = Nm.shape[1]
+    Y = Bh @ Nm @ np.linalg.inv(Nm.conj().T @ Bh @ Bh @ Nm)
+    Z = herm(Y.conj().T @ Bh @ Y)
+    Y = Y - 0.5 * Nm @ Z
+    K = np.hstack([Nm, Y])
+    _, _, vh = np.linalg.svd(K.conj().T @ Bh)
+    c = vh[-1].conj()
+    c = c / math.sqrt((c.conj() @ Bh @ c).real)
+    T = np.column_stack([Nm, Y, c])
+    can = np.zeros((n, n))
+    can[:q, q : 2 * q] = np.eye(q)
+    can[q : 2 * q, :q] = np.eye(q)
+    can[-1, -1] = 1
+    assert np.abs(T.conj().T @ Bh @ T - can).max() < 1e-9 and np.abs(T[0, :q]).max() < 1e-12
+    return T, q
+
+
+def eps_a(W, Bm, eps):
+    """eps * a with a = e_1^T W Gamma^{-1} W^* e_1 (independent of the basis of V)."""
+    G = herm(W.conj().T @ herm(Bm) @ W)
+    f = W[0, :]
+    return eps * (f @ np.linalg.solve(G, f.conj())).real
+
+
+def first_row_graph(W, T, q):
+    Cc = np.linalg.solve(T, W)
+    Wg = T @ (Cc @ np.linalg.inv(Cc[q:, :]))
+    return Wg[0, :], Wg
 
 
 # ---------- constant coefficients, any odd order ----------
@@ -234,9 +291,88 @@ def part_b() -> None:
               + ", ".join(f"{v:.4f}" for v in kf) + f"; partial sums agree to {diff:.1e}")
 
 
+def v_job(item):
+    kind, E, eps = item
+    return dominant(family(kind), E + 1j * eps, -int(120 / eps), 0, 3).ravel()
+
+
+def window_job(item):
+    """eps * rho_i on windows [x0, x0 + L] along one orbit (V transported in unit steps with QR)."""
+    kind, E, eps, xs, L = item
+    coeffs = family(kind)
+    lam = E + 1j * eps
+    V = dominant(coeffs, lam, -int(120 / eps), 0, 3)
+    x, out = 0.0, []
+    for x0 in xs:
+        while x < x0:
+            x1 = min(x + 1.0, x0)
+            V, _ = np.linalg.qr(step(coeffs, lam, V, x, x1, rtol=1e-11))
+            x = x1
+        grid = np.linspace(x0, x0 + L, 161)
+        sol = solve_ivp(rhs_factory(coeffs, lam), (x0, x0 + L), V.ravel(), method="DOP853", rtol=1e-11, atol=1e-13, t_eval=grid)
+        first = sol.y.T.reshape(len(grid), 5, 3)[:, 0, :]
+        O = herm(np.trapezoid(np.einsum("ti,tj->tij", first.conj(), first), grid, axis=0))
+        G = herm(V.conj().T @ herm(Bmat(coeffs, x0)) @ V)
+        out.append(eps * np.sort(np.linalg.eigvals(np.linalg.solve(G, O)).real)[::-1])
+    return np.array(out).ravel()
+
+
+def part_c() -> None:
+    """(iv): eps * a nondecreasing in eps; e_1^T W constant in the normalization with e_1^T N = 0; Gamma/eps monotone there."""
+    epss = [0.2, 0.1, 0.05, 0.025, 0.0125]
+    h = {5: 1j, 3: 5j, 1: 4j}
+    Bc = b_const(h, 5)
+    T, q = canonical_e1(Bc)
+    for E in (-3.0, 0.3, 2.5, 20.0):
+        ea, rows, gam = [], [], []
+        for e in epss:
+            W, _ = weyl_const(h, 5, E + 1j * e)
+            ea.append(eps_a(W, Bc, e))
+            f, Wg = first_row_graph(W, T, q)
+            rows.append(f)
+            gam.append(herm(Wg.conj().T @ herm(Bc) @ Wg))
+        assert np.all(np.diff(ea) <= 1e-12 * max(ea)), ea
+        assert np.abs(np.array(rows) - rows[0]).max() < 1e-9
+        assert monotone_ok(gam, epss) > -1e-9
+    print("C. constant coefficients n = 5: e_1^T W constant in the normalization with e_1^T N = 0, Gamma/eps monotone there, "
+          "eps*a nondecreasing in eps (E = -3, 0.3, 2.5, 20)")
+    cases = [("weak", 2.5), ("weak", 0.3), ("strong", 0.5), ("strong", 3.0)]
+    epss = [0.2, 0.1, 0.05, 0.025]
+    items = [(k, E, e) for k, E in cases for e in epss]
+    res = dict(zip(items, pmap(v_job, items), strict=True))
+    for k, E in cases:
+        Bm = herm(Bmat(family(k), 0.0))
+        T, q = canonical_e1(Bm)
+        ea, rows = [], []
+        for e in epss:
+            V = res[(k, E, e)].reshape(5, 3)
+            ea.append(eps_a(V, Bm, e))
+            rows.append(first_row_graph(V, T, q)[0])
+        assert np.all(np.diff(ea) <= 1e-9 * max(ea)), (k, E, ea)
+        assert np.abs(np.array(rows) - rows[0]).max() < 1e-6
+        print(f"   {k}, E = {E}: eps*a at eps = 0.2 ... 0.025: " + ", ".join(f"{v:.4g}" for v in ea) + " (nondecreasing in eps)")
+
+
+def part_d() -> None:
+    """The conjecture after Proposition III.4.6: eps * rho_i(E + i eps) nondecreasing in eps, window by window."""
+    epss = [0.2, 0.1, 0.05, 0.025]
+    xs = [0.0, 13.7, 41.2, 77.9, 120.5, 166.3]
+    cases = [("weak", 2.5, 1.0), ("strong", 0.5, 1.0), ("strong", 3.0, 1.0), ("weak", 2.5, 3.0)]
+    items = [(k, E, e, xs, L) for k, E, L in cases for e in epss]
+    res = dict(zip([it[:3] + (it[4],) for it in items], pmap(window_job, items), strict=True))
+    for k, E, L in cases:
+        arr = np.array([res[(k, E, e, L)].reshape(len(xs), 3) for e in epss])
+        rel = (np.diff(arr, axis=0) / np.abs(arr[:-1])).max()
+        assert rel < 1e-6, (k, E, L, rel)
+        print(f"D. {k}, E = {E}, L = {L}, {len(xs)} windows: eps*rho_1 at eps = 0.025 in [{arr[-1, :, 0].min():.3g}, "
+              f"{arr[-1, :, 0].max():.3g}]; largest relative increase of eps*rho_i as eps falls {rel:.1e} (< 0: monotone)")
+
+
 def main() -> None:
     part_a()
     part_b()
+    part_c()
+    part_d()
     print("ALL PASS")
 
 

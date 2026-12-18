@@ -1470,3 +1470,34 @@ papers and checks no citations.
   Remark after it: what still fails is the exact transfer eps rho_i(eps) >= delta rho_i(delta): rho_i are eigenvalues of
   Gamma^{-1} O with O = W^* Ohat(lam) W, not of Gamma^{-1}; bounded factors cost O(1) per window.
 - check_weyl_split.py (50 s). Trap: parallel.pmap builds np.array of the results, so jobs must return arrays of one shape.
+
+## 2026-12-17: the transfer step (RD: "push on")
+- Numerical question first: is eps * rho_i(E + i eps) nondecreasing in eps, window by window? Yes in every case tried
+  (n = 5 quasi-periodic, weak and strong, E with r = 0, 1, 2, L = 1, 2, 3, 25 random windows; scratch kot/transfer.py),
+  and the Schroedinger analogue (ratio int_{-inf}^{x+L} |psi|^2 / int_{-inf}^x |psi|^2) is monotone too (periodic,
+  quasi-periodic, bumps; gaps and bands; scratch kot/schr.py).
+- Why, for one point: for Schroedinger |psi(x)|^2 / int_{-inf}^x |psi|^2 = eps / Im(-m_x), m_x Herglotz. For odd order:
+  e_n is B-orthogonal to {v_0 = 0}, so the isotropic block of Lemma III.4.5(ii) fits inside {v_0 = 0}; then e_1^T W is
+  constant in lam and eps*a = sup |g xi|^2 / xi^*(Gamma/eps) xi is nondecreasing: Lemma III.4.5(iv). It gives the
+  window statement for L -> 0 and for the product of all 1 + 2 eps rho_i (det ratio = exp(2 eps int a)).
+- Proposition III.4.6 (`prop:kstransfer`): if Lambda_j(eps) = E sum_{i<=j} log(1 + 2 eps rho_i) (and the U analogue) is
+  nondecreasing near 0 at a.e. E with 1 <= r <= k - 1, then m = n - 2r a.e. Proof = Kotani-Simon Theorem 6.6 with Lemma
+  III.4.5(i). Open: the j largest rho_i separately (conjecture, stated in the text with the proved cases).
+
+## 2026-12-17: Teschl's papers and Part V (RD: "Gerald has his papers available https://www.mat.univie.ac.at/~gerald/ftp/index.html"; "He is a fantastic resource")
+
+- Read Gesztesy-Teschl (PAMS 1996) in full and Gesztesy-Simon-Teschl (J. d'Analyse Math. 1996), Sections 3-4 and Appendix B
+  (details in `notes/literature.md`).
+- Finding: Part V's tau = int_x^infinity |f|^2 (no constant 1) is the gamma = infinity limit of double commutation; for
+  Schroedinger operators that limit is the isospectral Dirichlet flip of GST, which keeps G(z, x0, x0) when psi(mu, x0) = 0.
+  So Theorem V.3.1(iii) has a Schroedinger analogue in the literature; what it adds is that lambda_0 is free in the upper
+  half-plane instead of being a Dirichlet eigenvalue.
+- Part V: [GST] added to the bibliography; credit in the introduction ("What is known"), at the start of Section 3, and in
+  the status note of Theorem V.3.1 (theorem and equation numbers of GT and GST).
+- New check `spectral/checks/check_schrodinger_flip.py` (3 s): Mathieu 6 cos(2 pi x), x0 = 0.17, first two gaps; flipped
+  potential periodic, discriminants agree to 6e-13, G(z, x0, x0) to 2e-12, G at x0 + 0.3 changes by 0.7% to 140%.
+- Then (RD: "read the papers"): read Gesztesy-Krishna-Teschl (CMP 1996), Egorova-Michor-Teschl (Math. Nachr. 2009) and Teschl
+  (Bull. LMS 2007). Part V: [GKT] in the status note of Proposition V.2.3 (xi at one site leaves the signs sigma_j, their Theorem
+  4.3); [EMT] and [Te07] in the status note of Theorem V.3.5 (the phase shift D(x0) + sum (tau P_j - P_j) is the counterpart of their
+  2 A(lambda^_1), Lemma 4.2; same background at both ends iff sum (tau P_j - P_j) ~ 0, the reflectionless counterpart of Te07
+  Theorem 3.7). No new mathematics; no check needed beyond the existing check_background.py (the phase shift is tested there).
