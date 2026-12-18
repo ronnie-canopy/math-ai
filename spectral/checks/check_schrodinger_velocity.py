@@ -20,7 +20,10 @@ Tests:
      window), and (V) pathwise for the phases 0.03, 0.1, 0.17, 0.24: direct evolution of delta_0 on 8001 sites at
      t = 1600 (0.4553, 0.5018, 0.5612, 0.6008) against sum_j |<delta_0, e_j>|^2 v(E_j)^2 with v(E) from the Bloch
      velocities of the approximant (0.4533, 0.4999, 0.5586, 0.5986).
-Run time about 48 s (part C in parallel).
+  D  the Deift-Simon bound v(E) <= 2 sin(pi k(E)) (Deift-Simon, CMP 90 (1983), Theorem 1.4, alpha = pi k), quoted in
+     Remark 6.2, on the Bloch tables of the period-three operator and of the almost Mathieu approximant 144/233:
+     max v/(2 sin pi k) = 0.9130 and 0.9022 (equality only for V = 0).
+Run time about 64 s (part C in parallel).
 Traps: the eigenvalue spacing of a cut-off chain is a biased estimator of k' (edge states sit in the gaps); sample
 phases evenly over [0, 1), not over [0, 1/p); the almost Mathieu phases theta, theta + 1/2 and -theta give the same
 <n^2> (V -> -V is H -> -H up to the gauge (-1)^n), so take phases in [0, 1/4]; E = -1.1 is in a gap.
@@ -205,8 +208,12 @@ def amo(n, theta, alpha=GOLD):
 
 def bloch_table(p, q, nt=400):
     """Band functions E_b(t) and velocities p dE_b/dt (Hellmann-Feynman) of the approximant q/p."""
-    n = np.arange(p)
-    v = amo(n, 0.0, q / p)
+    return bloch_table_pot(amo(np.arange(p), 0.0, q / p), nt)
+
+
+def bloch_table_pot(v, nt=400):
+    """Band functions E_b(t), t in (0, pi), and velocities p |dE_b/dt| of the periodic potential v (one period)."""
+    p = len(v)
     es, vs = [], []
     for t in (np.arange(nt) + 0.5) * np.pi / nt:
         h = np.diag(v).astype(complex) + np.diag(np.ones(p - 1), 1) + np.diag(np.ones(p - 1), -1)
@@ -263,6 +270,21 @@ def weyl_mean(e, theta, eps, length, tail):
     return np.mean(np.abs(phi) ** 2), abs(np.mean(phi**2))
 
 
+def ds_ratio(es, vs):
+    """max over the table of v / (2 sin(pi k)): Deift-Simon, Theorem 1.4 (2 sin(alpha) d alpha/dE >= 1, alpha = pi k),
+    says v = 1/(pi k') <= 2 sin(pi k).  The uniform t grid samples the Floquet IDS k(E) uniformly."""
+    flat = np.sort(es.ravel())
+    k = (np.searchsorted(flat, es.ravel()) + 0.5) / flat.size
+    return np.max(vs.ravel() / (2 * np.sin(np.pi * k)))
+
+
+def part_d():
+    r3 = ds_ratio(*bloch_table_pot(PER))
+    r233 = ds_ratio(*bloch_table(233, 144))
+    print(f"D Deift-Simon bound v <= 2 sin(pi k): max v/(2 sin pi k) = {r3:.4f} (period 3), {r233:.4f} (almost Mathieu 144/233)")
+    assert r3 < 1 and r233 < 1
+
+
 def part_c():
     es, vs = bloch_table(233, 144)
     centers = (es.max(1) + es.min(1)) / 2
@@ -287,6 +309,7 @@ def main():
     part_a()
     part_b()
     part_c()
+    part_d()
     print("ALL PASS")
 
 

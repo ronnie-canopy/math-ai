@@ -139,3 +139,18 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 ## Time evolution in the cubic packet check
 
 - With box radius 12W the smallest packet in `check_velocity_audit.py` had about 9.8e-7 of its mass in the outer tenth of the box. Halving the time step can also change how far fast components reach. Use radius 32W and compare with 40W at width 64, checking time and space refinements separately. Conservation of the discrete norm alone cannot detect reflection at the box boundary.
+
+## Continuum split-step evolution (check_continuum_velocity.py, 2026-12-18)
+
+- A periodic potential with Fourier modes at 2 pi and 4 pi gives a slow Gaussian spectral weight of about 1e-4 near
+  E = 50 and 1e-6 near E = 180, moving at speeds 15 and 27. The box must hold these speeds (here 34), or the wrapped mass
+  spoils <x^2>/t^2 at the 1e-3 level; the prediction integrals must go to E = 400 for the same reason.
+- A Gaussian of width 1 has almost no momentum one reciprocal vector (2 pi) away, so translating a periodic potential
+  changes the asymptotic velocity by 1e-9: such a test is not pathwise. Width 0.35 makes the phases differ by 9%.
+- Strang splitting is not accurate enough for <x^2> at t = 40 with kinetic energies of several hundred; the fourth-order
+  Forest-Ruth composition of three Strang steps (weights w1, 1 - 2 w1, w1, w1 = 1/(2 - 2^(1/3))) is.
+- The Weyl solution at E + i eps by backward propagation needs a tail of several v/eps (v up to 2 sqrt(E + 1)); multiply
+  the cell matrices by pairwise reduction in chunks of 2e5 (memory), and use Richardson in eps for the window mean.
+- Before asking RD to download a paper, look in literature/web/: Simon, CMP 89 (1983) was already there as
+  simon168/S168.pdf (fetched on 2026-12-17 from Simon's page) when RD downloaded it again on 2026-12-18.
+

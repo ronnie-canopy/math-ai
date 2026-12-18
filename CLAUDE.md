@@ -123,12 +123,16 @@ Read README.md first. It says what each file is and how to run things.
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3).
-- **Note** `ergodic_velocity.tex` (2026-12-17, 9 pages, separate from the Boussinesq papers): for ergodic discrete
-  Schroedinger operators with bounded potential, for a.e. omega, strong ballistic transport on H_ac with velocities
+- **Note** `ergodic_velocity.tex` (2026-12-17, 13 pages, separate from the Boussinesq papers): for ergodic discrete
+  Schroedinger operators with bounded potential (Section 8, 2026-12-18: also -d^2/dx^2 + V, speeds 1/E[Im G(0,0,E+i0)],
+  from Kotani-Simon 1988; check_continuum_velocity.py), for a.e. omega, strong ballistic transport on H_ac with velocities
   +-1/(pi k'(E)) on {gamma = 0}; the second-order case of Theorem III.4.12, proved from Kotani theory (Damanik's survey)
-  alone; checks in spectral/checks/check_schrodinger_velocity.py. Novelty not checked (closest: Kachkovskiy 2016,
-  Ge-Kachkovskiy 2023, Zhang-Zhao 2017, all quasi-periodic; Damanik-Malinovitch-Young survey, Open Question 4, asks
-  about every operator, not a.e. omega).
+  alone; checks in spectral/checks/check_schrodinger_velocity.py. Known and credited (read 2026-12-18): the normalized
+  Weyl solutions and the mean of |phi|^2 (Deift-Simon, CMP 90, 1983, Theorem 7.1), the expansion and direction of motion
+  of the channels (Breuer-Ryckman-Simon, CMP 295, 2010, Theorems 2.1-2.3, Corollary 1.4), v <= 2 sin(pi k) (Deift-Simon
+  Theorem 1.4). Not found elsewhere: the speeds, convergence of X/t, mean of phi^2 = 0, the resolvent profile (closest:
+  Kachkovskiy 2016, Ge-Kachkovskiy 2023, Zhang-Zhao 2017, all quasi-periodic; Damanik-Malinovitch-Young survey, Open
+  Question 4, asks about every operator, not a.e. omega).
 - Cross references between the spectral papers are `Theorem~III.\ref{III-thm:chiral}` (xr-hyper; each paper names in an
   `\externaldocument[III-]{boussinesq_spectral_iii}` the papers it refers to). "Part I" ... "Part V" name them in prose. Notes
   from before 2026-12-17 mean the old two parts by "Part I" and "Part II".
