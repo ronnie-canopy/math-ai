@@ -376,7 +376,11 @@ Let $T_N$ and $\Lambda_N$ be the partial sums, up to $\zeta^{-N}$, of the series
 \[
 u'=(\zeta\Omega+\Lambda_N+R_N)u,\qquad R_N=O(\zeta^{-N}),\quad \Lambda_N=O(\zeta^{-1}),
 \]
-uniformly in $x$. For $z\in\Sigma$ no cube root of $z$ is purely imaginary, and $|\re\zeta\omega^j|\ge c|\zeta|$ for $j=0,1,2$ with $c>0$. So the diagonal system with $R_N=0$ has an exponential dichotomy on $\R$ with rate $\tfrac12c|\zeta|$, constant one, and projector $E_A=\sum_{j\in A}E_{jj}$, where $A$ is the set of cube roots with negative real part. By the roughness theorem \cite[Ch.~4]{Co}, the perturbed system has an exponential dichotomy with a projector $E_A+O(\zeta^{-N-1})$, uniformly in $x$. Hence $z$ is in the resolvent set, and
+uniformly in $x$. For $z\in\Sigma$ no cube root of $z$ is purely imaginary, and $|\re\zeta\omega^j|\ge c|\zeta|$ for $j=0,1,2$ with $c>0$. So the diagonal system with $R_N=0$ has an exponential dichotomy on $\R$ with rate $\tfrac12c|\zeta|$, constant one, and projector $E_A=\sum_{j\in A}E_{jj}$, where $A$ is the set of cube roots with negative real part. To quantify the change of projector, let $K_0(x,y)$ be the diagonal Green matrix, taken from the right at the jump, and put $a=c|\zeta|/2$. Then $\|K_0(x,y)\|\le e^{-a|x-y|}$. For fixed $y$ solve
+\[
+ K(x,y)=K_0(x,y)+\int_\R K_0(x,t)R_N(t)K(t,y)\,dt .
+\]
+In the norm $\sup_x e^{a|x-y|/2}\|K(x,y)\|$ the integral operator has norm at most $4\|R_N\|_\infty/a$ by the triangle inequality. Thus the Neumann series converges uniformly in $y$ in these norms, and the correction is continuous at $x=y$ and $O(|\zeta|^{-N-1})$. The jump is the identity. The right and negative left limits therefore split each initial vector into data decaying at $+\infty$ and $-\infty$, respectively. Their intersection is zero since any bounded homogeneous solution satisfies the same integral equation without $K_0(x,y)$ by variation of constants, a contraction also in the unweighted supremum norm. Hence $K(y+,y)$ is the dichotomy projector, with the exponential bounds supplied by the weighted norm. Thus $z$ is in the resolvent set, and
 \[
 \Pi_+=DVT_N\bigl(E_A+O(\zeta^{-N-1})\bigr)T_N^{-1}V^{-1}D^{-1}.
 \]

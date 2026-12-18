@@ -1291,8 +1291,13 @@ $\psi_P\in N_+(\lambda)$ by Lemma~II.\ref{II-lem:Q}(iv). In both cases the proof
 \[
 \int_0^\infty|\psi_P|^2dx=\frac{|B(\psi_P,\psi_P)(0)|}{2|\operatorname{Im}\lambda(P)|}\le\frac C{|\operatorname{Im}\lambda(P)|}.
 \]
-For $L>0$ the function $P\mapsto\log\int_0^L|\psi_P|^2dx$ is subharmonic on $U$, because $\psi_P(x)$ is holomorphic in $P$, and it is at most $\log C-\log|\operatorname{Im}\lambda(P)|$. This bound is
-integrable over a disc. So by the mean value inequality $\int_0^L|\psi_P|^2dx$ is bounded for $P$ near $P_j$ and all $L>0$. Hence $\int_0^\infty|\psi_P|^2dx$ is bounded near $P_j$, and $f_j\in L^2(0,\infty)$. If $f_j$ were
+Shrink $U$ so the initial jets are bounded there. For $P$ in the concentric half-disc choose a fixed radius $r$ smaller than half the radius of $U$.
+Apply the disc mean value formula to $\psi_P(x)$ in the coordinate $\lambda$ and then Minkowski's integral inequality on $[0,L]$. With $dA$ denoting area in this coordinate,
+\[
+ \|\psi_P\|_{L^2(0,L)}\le\frac{1}{\pi r^2}\int_U\|\psi_Q\|_{L^2(0,L)}\,dA(Q)
+ \le\frac{\sqrt C}{\pi r^2}\int_U|\operatorname{Im}\lambda(Q)|^{-1/2}\,dA(Q).
+\]
+The last integral is finite and independent of $L$. Hence $\int_0^\infty|\psi_P|^2dx$ is bounded near $P_j$, and $f_j\in L^2(0,\infty)$. If $f_j$ were
 square integrable near $-\infty$ too, $\lambda_j$ would be an eigenvalue of $H$; but $\lambda_j\notin\Lambda$ (Proposition~II.\ref{II-prop:res}(iii)).
 
 \emph{Step 3: the functions $X_l$.} $X_l(P)'=-\bar f_l\psi_P$ by the Lagrange identity (Lemma~I.\ref{I-lem:lagrange}). Let $\psi_P$ be normalized near a given point so that its jets are holomorphic in $P$ and not zero.

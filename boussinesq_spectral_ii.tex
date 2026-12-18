@@ -1450,7 +1450,7 @@ Let $q_1$ and $p$ be real, smooth and of period $1$. There is $n_0$ such that fo
 \begin{enumerate}
 \item[(i)] $U_n$ contains exactly one point $\mu_n(x)$ of $\mathcal Z(x)$, and it is a simple zero of $\mathfrak D(\cdot,x)$.
 The points of $\mathcal Z(x)$ in $|\lambda|>R_{n_0-1}$ are the $\mu_n(x)$, $|n|\ge n_0$.
-\item[(ii)] For every $J\ge1$ the equation $\Gamma_J(\zeta)=t_n$ has exactly one solution $\zeta_{n,J}$ with
+\item[(ii)] For each fixed $J\ge1$ and $|n|$ sufficiently large depending on $J$, the equation $\Gamma_J(\zeta)=t_n$ has exactly one solution $\zeta_{n,J}$ with
 $|\zeta-t_n|<1$, and $\mu_n(x)=i\zeta_{n,J}^3+O(|n|^{1-J})$, uniformly in $x$. So $\mu_n(x)-\mu_n(y)=O(|n|^{-K})$ for
 every $K$: the expansion of $\mu_n(x)$ does not depend on $x$. Explicitly, $-i\mu_n$ has the asymptotic expansion
 \begin{multline*}
@@ -1535,9 +1535,15 @@ $U_{-m}$ lie in the annulus $R_{m-1}<|\lambda|<R_m$, since $\frac12t_1>1$; by Th
 annulus contains exactly two points of $\mathcal Z(x)$, so these are $\mu_m(x)$ and $\mu_{-m}(x)$.
 
 (ii) At $\zeta_*$, $e^{\vartheta}=1+O(\zeta^{-N})$, and $\vartheta(\zeta_*)$ lies within $\sqrt3+o(1)$ of $-2\pi in$;
-so $\vartheta(\zeta_*)=-2\pi in+O(\zeta^{-N})$, that is, $\Gamma_N(\zeta_*)=t_n+O(\zeta^{-N})$. Since
-$\Gamma_J'=1+O(\zeta^{-2})$ on the disc, $\Gamma_J(\zeta)=t_n$ has exactly one solution there, and it differs from
-$\zeta_*$ by $O(|n|^{-J-1})$ when $N>J$; multiplying by $3\zeta^2$ gives the error $O(|n|^{1-J})$ for $\lambda=i\zeta^3$.
+so $\vartheta(\zeta_*)=-2\pi in+O(\zeta^{-N})$, that is, $\Gamma_N(\zeta_*)=t_n+O(\zeta^{-N})$. Fix $J$ and take $N>J$.
+On the boundary of the disc, $|\Gamma_J(\zeta)-\zeta|=O_J(|n|^{-1})<1$ for large $|n|$.
+Rouch\'e's theorem applied to $\Gamma_J-t_n$ and $\zeta-t_n$ gives a unique root $\zeta_{n,J}$ of the former inside.
+On the segment from $\zeta_{n,J}$ to $\zeta_*$, $\Gamma_J'=1+O_J(|n|^{-2})$. Integration gives
+\[
+ (1-O_J(|n|^{-2}))|\zeta_*-\zeta_{n,J}|
+ \le |\Gamma_J(\zeta_*)-t_n|=O_J(|n|^{-J-1}),
+\]
+where the last estimate follows by truncating $\Gamma_N$. Factoring the difference of cubes gives the asserted error.
 The expansion in powers of $t_n$ is the inversion of $\Gamma(\zeta)=t_n$, computed with \texttt{check\_threepoint\_asym.py}.
 For the explicit form, $\langle b_1\rangle=-\frac13\langle q_1\rangle$, $\langle b_2\rangle=-\frac i3\langle p\rangle$,
 and modulo derivatives of differential polynomials
@@ -1603,15 +1609,22 @@ by (iv), $\overline{\mathfrak D(\bar\lambda,x)}=\lim_m\prod_{|\mu_j|<R_m}(\bar\m
 zeros of $\mathcal N(\cdot,x)$ are the $\mu_j(x)$ and the $\bar\mu_j(x)$. Dividing gives the second formula.
 \end{proof}
 
-For constant coefficients, $u=\sum_la_le^{k_lx}$ with the three roots $k_l$ of $k^3+q_1k+q_0=z$, and the three-point
-condition $u(x)=u(x+1)=u(x+2)=0$ is the vanishing of the Vandermonde determinant of the $e^{k_l}$: the points of
-$\mathcal Z$ are the $\lambda=iz$ at which $k_a-k_b=2\pi in$ for two roots, $n\ne0$. The expansion in (ii) then has
+For constant coefficients let $k_l$ be the roots of $k^3+q_1k+q_0=z$. For distinct roots the exponential basis gives
+$\mathfrak D=\prod_{a<b}(e^{k_b}-e^{k_a})/(k_b-k_a)$ by division by the initial Wronskian.
+At coincident roots the corresponding factor extends to $e^{k_a}\ne0$, so by continuity the only zeros occur when
+$k_a-k_b=2\pi in$, $n\ne0$. Write $k_a,k_b=-s/2\pm i\pi n$. The third root is $s$, and comparison of coefficients gives
+$s^2=t_n^2-4q_1/3$. Taking $s/t_n\to1$ selects the zero near $it_n^3$. Thus
+\[
+ -i\mu_n-q_0=s(s^2+q_1)=t_n^3(1-4q_1/(3t_n^2))^{1/2}(1-q_1/(3t_n^2)).
+\]
+The quadratic terms in $q_1/t_n^2$ cancel, explaining the absence of a $t_n^{-1}$ term. In (ii) we have
 $\langle b_1\rangle\langle b_2\rangle+\langle b_4\rangle=0$, and $-i\mu_n=t_n^3-q_1t_n+q_0-\frac2{27}q_1^3t_n^{-3}+O(t_n^{-4})$;
-\texttt{check\_threepoint\_asym.py} confirms this with 50 digits from the exact equation. Badanin and Korotyaev
+\texttt{check\_threepoint\_asym.py} confirms this with 50 digits from the exact equation. For estimates of both the three-point spectrum and the associated norming constants for small coefficients,
+see Badanin and Korotyaev \cite{BKdiv}. In their earlier paper, Badanin and Korotyaev
 \cite[Theorem 1.1]{BK2} prove, for the operator $\partial^3+p\partial+\partial p+q$ with real $p,q\in L^1$ (so $q_1=2p$,
 $q_0=q$, and their spectral parameter is $z$), that the eigenvalues $\mu_n$ with large $|n|$ are real and simple, and
 their (1.12), $\mu_n=\mu^0_n-2t_np_0+q_0+(\text{Fourier coefficients})+O(n^{-1/2})$ with $p_0=\langle p\rangle$, agrees
-with (ii) (for smooth coefficients the Fourier coefficients are $O(n^{-K})$). Their (1.13), and (7.10) in their Lemma
+with (ii) (for smooth coefficients the Fourier coefficients are $O(n^{-K})$). In arXiv:1903.07411v1, (1.13) and (7.10) in Lemma
 7.3, have in addition the term $4p_0^2/(3t_n)$, which is $\langle q_1\rangle^2/(3t_n)$ here. For constant coefficients,
 which satisfy their hypotheses, the exact equation has no term in $1/t_n$ (with $q_1=2$, $q_0=0$ and $n=40$,
 $(-i\mu_n-t_n^3+2t_n)\,t_n=-2.8\cdot10^{-5}$, while $\langle q_1\rangle^2/3=1.33$), and the numerical tests below exclude
@@ -1849,6 +1862,7 @@ memory.
 \begin{thebibliography}{99}
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
+\bibitem{BKdiv} A. Badanin and E. L. Korotyaev, \emph{Asymptotics of the divisor for the good Boussinesq equation}, arXiv:2409.10988v2 (2024).
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.

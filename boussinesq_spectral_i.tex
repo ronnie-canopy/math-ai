@@ -1138,7 +1138,14 @@ Theorem~III.\ref{III-thm:kotani}, rank three at $\lambda=5$ and one at $\lambda=
 $2000$ random pairs of lines in $\mathbb D$. The description of the multiplicity of Schr\"odinger operators by $m_\pm$ is classical; the
 reference was not checked. Fatou's theorem and the boundary values of Borel transforms of measures are used without reference.
 For every odd order the absolutely continuous spectrum is $\R$ by the same argument (Theorem~III.\ref{III-thm:acodd}, with the literature read for
-it). Novelty not checked.
+it). The mechanism has a half-line counterpart in the work of Mogilevskii \cite{Mo15} (arXiv:1307.6741, read on 2026-12-17: the
+introduction, Theorem~5.14 and Section~6). For a first-order symmetric system on a half-line whose minimal operator has deficiency indices
+$n_+<n_-$, the spectral function of an exit space self-adjoint extension (with a boundary parameter of the form he calls truncated)
+contains the block $\frac1{2\pi}s\,I$ of dimension $n_--n_+$, whatever the coefficients, so its absolutely continuous spectrum is $\R$
+\cite[(1.11), Theorem~5.14]{Mo15}; his Section~6 applies this to symmetric expressions of odd order, after the Titchmarsh--Weyl theory of
+Everitt and Krishna Kumar (Nieuw Arch. Wisk. (3) 24 (1976), cited there, not read). For order three $n_--n_+=1$, the one channel found
+here. That extension acts in a larger space than $L^2(0,\infty)$; the statement for $H$ itself on $L^2(\R)$ is left there for later work, and
+none was found among his arXiv papers up to 2020. Novelty not checked.
 \end{status}
 
 \section{Theorems of Borg type}\label{sec:unique}
@@ -1318,8 +1325,9 @@ $\operatorname{Re}\langle v,(\zeta\Omega+R)v\rangle\ge(-\zeta/2-K/\zeta)|v|^2$;
 (b) the Weyl solution of either equation, with $v_1=1$ at $0$, has $|v(x)|\le2e^{-(\zeta-C/\zeta)s}$, and the factor by
 which it grows from $x$ to $0$ is at most $e^{(\zeta+C/\zeta)s}$, by the bounds on $(\log|v_1|)_x$ along $\Gamma$;
 (c) if a solution of the second equation is written as $\gamma\tilde n+(0,\beta)$ with $\beta\in E$, then
-$\beta_x=(\zeta\operatorname{diag}(\omega,\omega^2)+R_{EE}-\tilde t_*R_{1E})\beta$, a system whose eigenvalues have real part
-$-\zeta/2$ and whose perturbation is $O(\zeta^{-1})$; so $|\beta(0)|\le e^{-(\zeta/2-C/\zeta)s}|\beta(x)|$, and
+$\beta_x=(\zeta\operatorname{diag}(\omega,\omega^2)+R_{EE}-\tilde t_*R_{1E})\beta$, whose diagonal principal part has Hermitian part
+$-(\zeta/2)I$. The remaining matrix has norm at most $C/\zeta$. Taking the real part of the inner product with $\beta$
+gives $(|\beta|^2)_x\le(-\zeta+2C/\zeta)|\beta|^2$, whence $|\beta(0)|\le e^{-(\zeta/2-C/\zeta)s}|\beta(x)|$, and
 $\gamma_x=(\zeta+R_{11}+R_{1E}\tilde t_*)\gamma+R_{1E}\beta$ gives $|\gamma(0)|\le Ce^{(\zeta+C/\zeta)s}$ for data of norm one at $x$.
 Now let $|u|=1$ at $x$, and follow the solution of the second equation through $u$ to $0$:
 $u\mapsto\gamma(0)\tilde n(0)+(0,\beta(0))$. Then
@@ -1369,8 +1377,11 @@ $1.5$ to $0.015$. The cone of the proof: $|\zeta|^2(|t_2|+|t_3|)\le0.39$ at $0$.
 reproduces the rate $e^{-2\operatorname{Im}(z^{1/2})a}$ of \cite[Theorem 2.3]{GS00} to $0.2\%$ on three rays. The converse
 (iii)$\Rightarrow$(i) is not tested numerically beyond this. Read: Gesztesy and Simon \cite{GS00} (arXiv version). Not
 read: Simon's original paper, Bennewitz's proof (Comm. Math. Phys. 218 (2001)), and the literature on inverse problems for
-higher-order operators on the half line (Yurko's Weyl matrix), which may contain (iii)$\Rightarrow$(i) or the global
-statement. Novelty not checked.
+higher-order operators on the half line (Yurko's Weyl matrix; his monograph \emph{Method of Spectral Mappings in the Inverse Problem
+Theory}, 2002, was not seen), which may contain (iii)$\Rightarrow$(i) or the global statement. A web search on 2026-12-17 found the recent
+work of Bondarenko and coauthors on third and higher order (arXiv:2303.13124, 2402.18343, 2606.16718, abstracts read): uniqueness from the
+Weyl--Yurko matrix, from several of its entries, or from several spectra, on a finite interval or the half line; no local theorem of
+Borg--Marchenko type for order three or more was found. Novelty not checked.
 \end{status}
 
 \subsection*{One Weyl function}
@@ -1499,6 +1510,8 @@ third-order operators (Yurko's Weyl matrix) treat a single Weyl function was not
 \bibitem{GS00} F. Gesztesy and B. Simon, \emph{On local Borg--Marchenko uniqueness results}, Comm. Math. Phys. \textbf{211} (2000), 273--287. arXiv:math/9910089.
 \bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\bibitem{Mo15} V. Mogilevskii, \emph{On eigenfunction expansions of first-order symmetric systems and ordinary differential operators of
+an odd order}, Integral Equations Operator Theory \textbf{82} (2015), 301--337. arXiv:1307.6741.
 \bibitem{RS2} M. Reed and B. Simon, \emph{Methods of Modern Mathematical Physics II: Fourier Analysis, Self-Adjointness}, Academic Press, New York, 1975.
 \bibitem{TU} G. Teschl and K. Unterkofler, \emph{Spectral theory as influenced by Fritz Gesztesy}, in: Spectral Analysis, Differential Equations and Mathematical Physics, Proc. Sympos. Pure Math. \textbf{87}, Amer. Math. Soc., 2013. arXiv:1207.5183.
 \end{thebibliography}

@@ -135,3 +135,7 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 - On RD's Mac (numpy 2.5.5) np.linalg.det prints "RuntimeWarning: divide by zero / overflow / invalid value encountered
   in det" even for a random well-conditioned 200 x 200 matrix: a spurious floating-point flag from the BLAS, not a
   failure. Check the value (finite, and against a second method) rather than the warning (2026-12-17).
+
+## Time evolution in the cubic packet check
+
+- With box radius 12W the smallest packet in `check_velocity_audit.py` had about 9.8e-7 of its mass in the outer tenth of the box. Halving the time step can also change how far fast components reach. Use radius 32W and compare with 40W at width 64, checking time and space refinements separately. Conservation of the discrete norm alone cannot detect reflection at the box boundary.

@@ -246,3 +246,73 @@ with absolutely continuous). MathSciNet not searched (Lotfi Hermi has access).
 - Also listed, not relevant: Avila-Krikorian (monotonic cocycles), Damanik's survey math-ph/0605054, Kotani-Last papers.
 - Nothing found on ergodic operators of odd order or on Kotani theory for cocycles of unequal signature, other than
   Ludwig-Schulz-Baldes-Stolz [LSS13] (already cited; statement without proof for U(N, M) Dirac operators).
+
+## 2026-12-17: the a.c. spectrum R for odd order (Theorems I.5.1, III.3.4; RD: "keep working")
+
+- Mogilevskii, On eigenfunction expansions of first-order symmetric systems and ordinary differential operators of an odd
+  order, Integral Equations Operator Theory 82 (2015) 301-337 (Crossref), arXiv:1307.6741 (literature/web/oddorder/). Read:
+  introduction (pp. 1-6), Theorem 5.14, Section 6. Half-line, regular endpoint, n_+ < n_-: the spectral function of an exit
+  space self-adjoint extension with a truncated boundary parameter has the block (1/2 pi) s I of dimension n_- - n_+ (1.11),
+  so sigma_ac = R (Theorem 5.14, (S1)); Section 6 applies it to odd-order expressions; the whole line is "considered
+  elsewhere". His arXiv papers up to 2020 (1611.03174, 1812.00204, 2002.02502, 2007.01782 by abstract) do not do it.
+  Cited in Parts I (after Theorem 5.1) and III (after Theorem 3.4).
+- Not read, cited by Mogilevskii: Everitt and Krishna Kumar, Nieuw Arch. Wisk. (3) 24 (1976) 1-48, 109-145 (odd-order
+  Titchmarsh-Weyl theory); Krishna Kumar, Quaestiones Math. 5 (1982) 165-185; Hinton and Schneider, J. Spectral Math. 1
+  (2006) 1-36 (rectangular Weyl coefficient; no copy found).
+- Badanin and Korotyaev, arXiv:1105.3545 (small periodic coefficients: a.c. spectrum R of multiplicity one) is already cited
+  in Part I.
+- Web search for "third order", "odd order", "absolutely continuous spectrum", "whole real line", bounded coefficients: only
+  the periodic results of Badanin and Korotyaev.
+- Theorem I.6.3 (local Borg-Marchenko): web search for local uniqueness with a Weyl matrix of higher order. Found Gesztesy-Simon
+  (math/9910089, already cited as GS00) and the second-order and Dirac literature; for order >= 3 only the Weyl-Yurko matrix
+  work of Bondarenko and coauthors (arXiv:2303.13124, 2402.18343, 2606.16718; abstracts): uniqueness from the matrix, from some
+  of its entries, or from several spectra, finite interval or half line. No local theorem found. Yurko's monograph (2002) not
+  seen. Status note of Theorem I.6.3 updated.
+
+## 2026-12-17 — Theorems III.4.8 and Corollary III.4.9
+
+- [Jairo Bochi, The multiplicative ergodic theorem of Oseledets](https://www.mat.uc.cl/~jairo.bochi/docs/oseledets.pdf), May 27, 2008. Theorems 1 and 3 and Addendum 4 checked. Discrete ergodic time and real matrices. Part III explains the choice of an ergodic time on coefficient paths and realification. The time-one map need not be ergodic.
+- [Boris Khoruzhenko, LTCC course on potential theory](https://maths.qmul.ac.uk/~boris/potential_th_notes.pdf#page=30), Theorem 45. Riesz decomposition on a relatively compact open subset. The notes put the factor 1/(2π) into the measure.
+- [Christian Sadel and Hermann Schulz-Baldes, Random Dirac operators with time reversal symmetry](https://arxiv.org/pdf/0902.1935#page=16). Checked equation (1), Proposition 8 and Theorem 4. The multiplicity comparison is with Theorem 4 for stochastic Dirac systems on 2L components, distinct from the time reversal application in Theorem 1. This is prior work on restricted exponents and the zero-exponent count. The scalar odd-order argument treats unequal indices and a rank-one observation.
+- Targeted searches on ergodic differential systems, zero Lyapunov exponents and Kotani multiplicity yielded no verified priority determination. No MathSciNet search. A survey of general canonical systems and unequal-index first-order systems is still needed.
+
+## 2026-12-17 — Spectral weights and partial reflectionlessness, III.4.10
+
+- [Michael Hochman, Notes on ergodic theory](https://math.huji.ac.il/~mhochman/courses/ergodic-theory-2012/notes.final.pdf#page=35). Theorem 4.3.1 checked. Birkhoff gives the conditional expectation on invariant sets. The extension by unitary matrices need not be ergodic.
+- [Lingrui Ge, Svetlana Jitomirskaya and Jiangong You, Kotani theory, Puig’s argument, and stability of the Ten Martini problem](https://arxiv.org/pdf/2308.09321#page=7). Read the statement of Theorem 1.3 and Remark 1.6. Reduction to rotations with a two-dimensional center for partially hyperbolic finite-range cocycles over minimal dynamics. The remark anticipates an extension to larger centers. [The robust Ten Martini problem](https://arxiv.org/pdf/2609.15812#page=9), introduction and statement of Theorem 1.3, concerns analytic one-frequency cocycles under additional hypotheses.
+- [Lingrui Ge, Svetlana Jitomirskaya, Jiangong You and Qi Zhou, Multiplicative Jensen’s formula and quantitative global theory of one-frequency Schrödinger operators](https://www.cambridge.org/core/journals/forum-of-mathematics-pi/article/multiplicative-jensens-formula-and-quantitative-global-theory-of-onefrequency-schrodinger-operators/51367B2A658BCC68254246522F0EB278), discussion of partial reflectionlessness and reference 31. The reference to Lingrui Ge, Kotani theory for minimal finite-range operators, is marked in preparation there. I have not verified the scope of that manuscript. These comparisons do not settle priority for the scalar differential case.
+
+## 2026-12-17 — Spatial means, partial reflectionlessness and the Green function, III.4.10–11
+
+- R. Johnson, S. Novo and R. Obaya, [Ergodic properties and Weyl M-functions for random linear Hamiltonian systems](https://doi.org/10.1017/S0308210500000573), Proc. Roy. Soc. Edinburgh Sect. A 130 (2000), 1045–1079. Checked [author text](https://www.researchgate.net/publication/232005116_Ergodic_properties_and_Weyl_M-functions_for_random_linear_Hamiltonian_systems), Section 3, equations (3.1) and (3.2), items (i)–(v) after (3.2), and statements of Theorems 3.2 and 3.4. A full positive definite integrable symplectic metric is assumed. The transported perturbation is averaged over symmetric intervals. The resulting invariant Lagrange planes give radial Weyl limits in L¹ over the base, for a positive definite perturbation and for the specified Schrödinger perturbation. Section 4 concerns disconjugacy. Its discussion of zero exponents should be kept separate from the assumptions of Section 3.
+- [Ge, Jitomirskaya and You, The robust Ten Martini problem](https://arxiv.org/pdf/2609.15812#page=49). Checked Theorems 1.3, 7.4 and 7.5 and Remark 1.4(1). Theorem 7.4(3) gives equality of the opposite central Weyl limits locally on the zero set of the center exponent. The acceleration condition occurs in the reducibility result. The remark points to Ge and D. Xu, reference [37] listed as in preparation. Its scope has not been verified.
+- B. Eichinger, M. Lukić and B. Simanek, [An approach to universality using Weyl m-functions](https://annals.math.princeton.edu/2026/203-2/p02), Ann. of Math. 203 (2026), 471–510. Checked [preprint](https://arxiv.org/pdf/2108.01629#page=8), Hypothesis 1.7, (1.22) and Theorem 1.8. The kernel at equal real energies integrates the transported observation form. Their equivalence uses trace normalization, a two-dimensional system and a scalar Weyl function.
+- Also screened [The Oracle Theorem for Matrix-Valued Jacobi Operators](https://arxiv.org/pdf/2607.03507), abstract and introduction. The reflectionless conclusion there concerns full multiplicity. No citation added. Targeted searches for a scaled Green function profile did not establish priority. An expert search on systems with unequal indices and a MathSciNet check remain open.
+
+### Citation checked only in part
+
+S. Novo, C. Núñez and R. Obaya, [Ergodic properties and rotation number for linear Hamiltonian systems](https://doi.org/10.1006/jdeq.1998.3469), J. Differential Equations 148 (1998), 148–185. Publisher abstract and bibliographic data checked. Section 4 is credited for the averaging construction by Johnson, Novo and Obaya immediately before (3.2). The original proof in Section 4 has not been checked directly.
+
+## 2026-12-17 — Asymptotic velocity and ballistic transport, III.4.12
+
+The references in the manuscript use the numbering in the linked preprints.
+
+- Joachim Asch and Andreas Knauf, [Motion in periodic potentials](https://arxiv.org/pdf/cond-mat/9710169#page=5), Theorem 2.3 checked. Periodic Schrödinger evolution and the asymptotic velocity expressed via derivatives of the band energies. The free odd-order sign check is −b = σ′(κ).
+- David Damanik and Serguei Tcheremchantsev, [Power-law bounds on transfer matrices and quantum dynamics in one dimension](https://arxiv.org/pdf/math-ph/0206025#page=4), equation (14) checked. The exponentially weighted time integral at a lattice site is expressed through a resolvent integral. Part III derives the continuous-space version with a bounded position test by Plancherel.
+- David Damanik, Tal Malinovitch and Giorgio Young, [What is ballistic transport?](https://arxiv.org/pdf/2403.19618#page=4), Definitions 2.1(1) and 2.6 and nearby discussion checked. The strong position limit is a statement on vectors in the requisite domains. A global strong resolvent statement has a different scope.
+- Lingrui Ge and Ilya Kachkovskiy, [Ballistic transport for one-dimensional quasiperiodic Schrödinger operators](https://arxiv.org/pdf/2009.02896#page=10), Theorems 2.1 and 2.2 and condition (2.10) checked. Local and global transport for discrete quasiperiodic families under smooth reducibility assumptions, with an integrability condition in the global theorem. Their all-phase conclusions and projected current should be distinguished from almost sure convergence on the absolutely continuous subspace here.
+
+The search for ergodic asymptotic velocity, Kotani theory, and strong ballistic transport was targeted. It establishes precedents for the methods and conclusions in related settings. Priority for the odd-order theorem and for the recovery of individual times from the full family of averages remains open.
+
+## 2026-12-17: ballistic transport for second-order ergodic operators (for extending Theorem III.4.12; pasted proposal)
+
+- Damanik, Malinovitch and Young, What is ballistic transport?, arXiv:2403.19618 (literature/web/transport/), read pp. 14-18:
+  Open Question 4: does every one-dimensional Schroedinger operator with purely a.c. spectrum show ballistic transport (in any
+  non-time-averaged sense)? Open Question 5: strong ballistic transport for all states in D(Q), for all finite-gap Jacobi
+  matrices? Open Question 6: a dense set of states for the Sodin-Yuditskii class. Known (as listed there): periodic (Asch and
+  Knauf; Damanik, Lukic and Yessen), limit-periodic Pastur-Tkachenko class (Fillman; continuum version), quasi-periodic with
+  reducibility (Ge and Kachkovskiy, arXiv:2009.02896) or via duality (Kachkovskiy, arXiv:2001.01314), phase-averaged
+  (Kachkovskiy), exponent sense for one-frequency analytic with purely a.c. spectrum (Zhang and Zhao). The time-averaged
+  lower bound follows from Guarneri-Combes-Last.
+- So a proof of strong ballistic transport on the a.c. subspace for a.e. realization of every ergodic Schroedinger operator
+  would bear on Open Question 4 (and on Question 5 for a.e. phase only). Nothing of this is in the drafts.

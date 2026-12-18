@@ -114,7 +114,12 @@ Read README.md first. It says what each file is and how to run things.
     m = n - 2r follows if the partial sums of log(1 + 2 eps rho_i) over the j = r largest window eigenvalues are nondecreasing in eps up to
     O(eps) (numerically true; each eigenvalue separately is not monotone: free i d^5 is a counterexample); Lemma 4.7: a subharmonic
     function falls off the real axis at most linearly at a.e. point; Theorem 4.8 (2026-12-17): multiplicity n - 2r a.e. for every odd
-    order (the counterpart of Kotani-Simon Theorem 7.2), which makes the hypothesis of Proposition 4.6 unnecessary (4).
+    order (the counterpart of Kotani-Simon Theorem 7.2), which makes the hypothesis of Proposition 4.6 unnecessary.
+    Alternative boundary proof by an integrated log estimate and Fatou. Corollary 4.9: range of K = zero exponent
+    subspace, signature and rank-one normalization. Theorem 4.10: partial reflectionlessness on Z, density from
+    real-energy solutions via the mean of products and flux. Corollary 4.11 gives the scaled Green function
+    on each half-line. Theorem 4.12 identifies asymptotic velocity on the absolutely continuous subspace
+    with minus the flux eigenvalues relative to the spatial mean. See notes/part-iii-guide.md (4).
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3).
@@ -138,7 +143,8 @@ Read README.md first. It says what each file is and how to run things.
 - Spectral papers: novelty is mostly **not checked**. Known and credited: Proposition IV.2.1(ii), (vi) (Ostensson and
   Yafaev); Proposition V.2.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
   Korotyaev). Theorem III.2.5 (a.c. spectrum R for ergodic H) has an analogue stated without proof for U(N,M) Dirac operators by
-  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
+  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem I.5.1 (a.c. spectrum R for all bounded coefficients) has a half-line counterpart: Mogilevskii (IEOT 82, 2015,
+  arXiv:1307.6741, Theorem 5.14, Section 6), a.c. spectrum R for exit space extensions when n_+ < n_-; the whole line was left open there. Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
   where their (1.13) has 4 p_0^2/(3 nu n): constant coefficients settle it; the remark says so politely. The leading splitting of the pairs of zeros of E_M is in
   Badanin-Korotyaev arXiv:1112.4973 (JDE 253, 2012), Theorem 1.1(iii); Proposition II.5.4 adds the ellipse and points out that
   their (1.15) lost a factor 1/sqrt 3 which the last lines of their proof contain. Theorem V.3.1(iii) (same xi at one point) has a Schroedinger analogue: the isospectral Dirichlet flip of Gesztesy, Simon and
@@ -168,7 +174,8 @@ Read README.md first. It says what each file is and how to run things.
   coauthor of paper 1.
 - Papers still to obtain: Behncke and Hinton (PLMS 97, 2008) full text; Deift, Tomei and Trubowitz (CPAM 35, 1982); Beals,
   Deift and Tomei (book); Cherednik (FAA 12, 1978); Birnir (1986-87); Simon's "Trace Ideals" (theorem numbers); Farkas and Kra (Riemann-Roch theorem number); Gesztesy and Svirsky
-  (Mem. AMS 563, 1995: KdV solitons on quasi-periodic backgrounds, the phase shift); Kuznetsov and Mikhailov (KdV, two-gap Weierstrass).
+  (Mem. AMS 563, 1995: KdV solitons on quasi-periodic backgrounds, the phase shift); Kuznetsov and Mikhailov (KdV, two-gap Weierstrass); Everitt and
+  Krishna Kumar (Nieuw Arch. Wisk. (3) 24, 1976, Titchmarsh-Weyl theory of odd order); Hinton and Schneider (J. Spectral Math. 1, 2006).
   Project Euclid PDFs (open access) need a browser: RD downloads them; Johnson and Moser was obtained this way on 2026-12-16.
 
 ## Open mathematics (2026-12-16)

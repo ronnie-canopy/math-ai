@@ -1648,3 +1648,127 @@ Then (RD: "are we making progress or finding others already did the work"): arXi
 Oliveira-Carvalho (Oper. Matrices 2022, arXiv:2105.11524) do block Jacobi operators along Kotani-Simon Theorem 7.2 (even
 multiplicities only); cited in Part III after Theorem 4.8, status note updated (arXiv only, MathSciNet not searched). Nothing
 for odd order. Details in notes/literature.md.
+
+## 2026-12-17: literature for Theorems I.5.1 and III.3.4 (RD: "keep working", after "so what looks new in the 6 papers")
+
+Mogilevskii (IEOT 82, 2015, arXiv:1307.6741) has the half-line, exit-space form of the protected channel: unequal deficiency
+indices give a Lebesgue block of dimension n_- - n_+ in the spectral function, so sigma_ac = R. Credited in the status notes
+of Theorem I.5.1 and Theorem III.3.4; the whole-line statement for H itself on L^2(R) was not found. Everitt-Krishna Kumar
+(1976) and Hinton-Schneider (2006) added to the papers to obtain.
+Also: Theorem I.6.3 status note records the Weyl-Yurko search (no local theorem for order >= 3 found).
+
+## 2026-12-17 — Part III, second review of the multiplicity theorem
+
+RD asked to “continue as you plan” and explained the goal of exploring original work. See notes/part-iii-guide.md.
+The earlier proof of III.4.1(iii) counted jets of nonpositive rate at both ends without excluding decay at just one end.
+The two-sided Oseledets splitting gives the identification and a min-max comparison matches multiplicities. Added a
+discrete-time reduction on the coefficient path space, measurability details, and the same argument for III.2.2.
+The density argument now covers order three directly. Clarified the fixed-energy conclusion in III.4.4 and the notation
+for the backward space U. In III.4.8 the integrated logarithmic kernel estimate gives the needed subsequence by Fatou
+without the derivative formula for w. Kept III.4.7 for the stronger all-heights argument. Added III.4.9 (cor:center),
+identifying the density range and its signature and deriving the single-channel formula by a trace. No priority claimed.
+check_density_center.py passed for three energies with A = 0, 0.25 and seven logarithmic kernel heights. Also passed
+check_strip_odd.py, check_strip_odd7.py, check_chiral.py, check_acmult_odd.py, check_weyl_split.py. Both PDFs built cleanly.
+The earlier review in Downloads predates the present boundary argument. The multichannel question in the guide remains open.
+
+## 2026-12-17 — RD asked to continue in spectral density
+
+Added Theorem III.4.10 (thm:meanflux) and a section in notes/part-iii-guide.md. The common positive directions
+of the left and right Weyl spaces inside Z come from the generalized eigenvalue problem for the flux J and
+mean M. For averaged-orthonormal solutions, K = sum of initial outer products divided by twice the absolute
+flux, and (2KB)^2 is the identity on Z. Proof uses the covariant density frame, Birkhoff on the unitary
+extension, and the mixed Lagrange identity at distance t/eps. The exceptional-set argument uses integrability
+of tr K and bounded endpoint jets on fixed windows. The finite-dimensional ambiguity of flux alone does
+not establish nonuniqueness for two operators. No priority or independent referee check.
+check_multichannel.py (46 s) and check_density_center.py passed. At length 2048 relative errors against the
+complex-energy density were 0.000722 and 0.000710 on opposite sides, with relative change 0.0000078 on halving
+the three heights. Quasiperiodic test assumes r = 1 and uses a finite length. See notes/literature.md.
+
+## 2026-12-17 — Referee pass on III.4.10
+
+Replaced the exceptional-set split by a squared quotient D_N with the extra squared norm of the
+projection in its denominator. D_N is bounded by two even at arbitrarily small angles. In the
+scaled integral the cost of this extra term is controlled by the integrable trace of K and the
+bounded amplitudes on compact intervals. Send epsilon to zero before increasing N. Expanded the
+sign, equicontinuity, measurability and Fubini steps. The statement is unchanged.
+check_meanflux_limit.py passed for exact oblique projections and for the order-five examples on both
+half-lines. check_density_center.py and check_multichannel.py also passed. Both PDFs compiled cleanly.
+See notes/publication-review.md for remaining caveats.
+
+## 2026-12-17 — RD “continue” on spectral density
+
+Compared III.4.10 with the averaging construction in Johnson, Novo and Obaya (2000),
+the boundary identity of Ge, Jitomirskaya and You (Theorem 7.4(3)), and the two-dimensional
+rescaling of Eichinger, Lukić and Simanek. See notes/literature.md for the sources and limits.
+
+Added Corollary III.4.11 (cor:greenprofile), the scaled L² approximation to the Green function
+on each entire half-line and its tail masses. The sign must use upper-half-plane energy on both
+sides. At the source the radicals affect the jump but have zero limiting flux. The full norm
+identity closes the argument at infinity. The new check_green_profile.py integrates all cells
+by geometric sums including evanescent modes in the exact solution. Six examples passed in
+0.4 s. The other three density scripts passed, and both Part III PDFs compiled cleanly.
+Priority and independent verification of the preceding theorems remain open.
+
+## 2026-12-17 — RD “continue” from the resolvent profile to transport
+
+Added Theorem III.4.12 (thm:velocity). The channel velocity is −b. The proof extends III.4.11
+to compact sources and both energy signs, projects before integrating, then uses Plancherel
+at a family of rates, a commutator bound and uniqueness of Laplace integrals. A separate
+position cutoff and interpolation control the current on D(H) and position on D(H) intersected
+with D(Q), restricted to the absolutely continuous subspace. Only the bounded tests are
+asserted for every absolutely continuous state. See notes/publication-review.md for the audit.
+check_velocity.py passed in 0.4 s for free second order and free and periodic fifth order,
+both time directions and a free Laplace test. The four earlier density scripts passed too.
+Both versions of Part III compiled cleanly. No independent verification or priority claim.
+
+## 2026-12-17 — RD “y” on attempting to break III.4.12
+
+Rechecked the proof and followed its dependencies through the density, splitting and window
+arguments. No counterexample to the stated result found. Replaced the subsequence argument by
+positive finite combinations of exponential weights concentrating at time one. Made the spatial
+cutoff error explicit after the upper limit in time. The counterexamples in publication-review.md
+show why equicontinuity, the absolutely continuous projection and the tail estimate matter.
+
+Added the unnumbered zero-energy packet calculation after thm:velocity. The identity for L₃ on
+u F(s) and a bounded correction to the coordinate give speed 4/mean(u²) directly. The time
+interval grows with the width of the initial state. This checks the normalization separately
+from the long-time theorem for fixed data. In check_velocity_audit.py the width-64 forward
+and backward centroid speeds are both about 3.75422 against 3.75358. The first box was too
+small for the edge-mass check. See numerical-traps.md. The 11 selected checks passed, both
+PDFs and the HTML conversion were clean, and the changed pages were inspected. The work is
+an internal mathematical review. Originality and independent verification remain open.
+
+## 2026-12-17 — RD "2nd pass": Claude's line-by-line audit of Theorems III.4.10 to III.4.12
+
+ChatGPT wrote Corollary III.4.9, Theorems III.4.10, III.4.12 and Corollary III.4.11 (uncommitted at the time). Claude read the
+proofs line by line (Part III, lines 1863-2461) and found no gap. Steps checked, with the reason each holds:
+- Theorem III.4.10. Covariance K(T_x omega) = Phi K Phi^*: P similarity, B(x)^{-1} = Phi B(0)^{-1} Phi^*. The frame
+  X_0 X_0^* = K makes the time-one cocycle unitary; the skew product with Haar measure on U(d) need not be ergodic. The
+  forward and backward means are the same conditional expectation, positive because a solution vanishing on [0, 1] is zero.
+  D_N tends to 0: the top r singular directions are killed, and the complementary ones tend to the nonpositive flags,
+  whose intersection is Z. The bound ||(1 - Pi_x) w||^2 <= D_N(T_x omega) q_N, with Cauchy-Schwarz and the flow ergodic
+  theorem (the flow is ergodic in Section 2), closes the claim. The limit equation gives a_j(t) = a_j(0) e^{-t/b_j}. The
+  bound O(1 + sqrt t) excludes b_j < 0, and inertia gives equality of dimensions.
+- Theorem III.4.12. Plancherel in time (as in Damanik-Tcheremchantsev, eq. (14)). The profile of R(E + i delta) f at
+  distances r/delta holds at a.e. E for the fixed realization; the good set of E does not depend on the source g. Fatou
+  is applied to phi and to 1 - phi: their sum is exact for every T, and it equals the sum of the limits because the channel
+  representation is unitary (Im G = (1/2) sum |psi_j|^2/|b_j|). So no domination uniform in E is needed. Individual
+  times: p(s)^m is a finite sum of exponentials, peaked at s = 1, with F_T Lipschitz uniformly in T >= 1 on D(H).
+  Cutoff removal: (A - A_L) has coefficients vanishing on |x| <= L, a commutator bound on eta(Q/L)^2, and interpolation,
+  which gives C R^{-1/(2n)}.
+Points that could be written out more fully (presentation, not gaps):
+- The sign and projection bookkeeping of the compact-source claim (lines 2282-2301) is "the same proof".
+- Joint measurability in (omega, E) for Fubini is asserted.
+- check_velocity.py tests only free and periodic coefficients, where the splitting is uniform.
+Second order: on {gamma = 0} one has r = 0 and Z is everything, so Pi = 1 and the D_N step is empty. The inputs are
+Kotani theory and the Weyl-Titchmarsh kernel formula. The velocities are +-1/(pi k'(E)), k the integrated density of states.
+Scratchpad test (not in checks/), almost Mathieu, lambda = 0.5, golden frequency, phase averaged:
+- the limit of <n^2>/t^2 predicted from periodic approximants (period up to 610, Hellmann-Feynman) is 0.5231;
+- direct evolution with 48 stratified phases gives 0.5273, 0.5256, 0.5240 at t = 400, 800, 1600;
+- the free case gives 2 on both sides.
+This case is covered by Ge-Kachkovskiy (arXiv:2009.02896). Related work, abstracts only:
+- Kachkovskiy (arXiv:1505.07150): group velocities (2/pi) dE/dN, quasi-periodic XY chains;
+- Zhang-Zhao (arXiv:1512.02195): beta^+- = 1 for analytic one-frequency operators with purely a.c. spectrum;
+- Zhao (arXiv:1507.08909, 1604.00210).
+The Damanik-Malinovitch-Young survey (arXiv:2403.19618), Open Questions 4 and 5, asks about every operator in a class. An
+almost-every-omega result would not answer them as posed. Novelty not checked.

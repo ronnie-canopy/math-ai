@@ -47,7 +47,10 @@ operators of any odd order $n=2k+1$ we describe the spectrum at high energy, car
 Green's function and the trace formulas, and show that the absolutely continuous spectrum is $\R$ for all bounded smooth
 coefficients. For ergodic coefficients of odd order its multiplicity is $n-2r$ almost everywhere, where $r$ is the number of
 positive Lyapunov exponents: the counterpart of the theorem of Kotani and Simon on the strip, with a subharmonicity argument in place of
-their monotone Weyl matrices.
+their monotone Weyl matrices. The range of the spectral density in jet coordinates is precisely the zero Lyapunov
+subspace. On that subspace the two limiting Weyl spaces select the same positive directions.
+We recover the density from the conserved flux and the spatial means of products of real-energy solutions.
+The same two forms determine the asymptotic velocity on the absolutely continuous subspace.
 \end{abstract}
 
 \maketitle
@@ -86,7 +89,7 @@ coefficients are deterministic. Non-deterministic coefficients give absolutely c
 which is never empty.
 \item The chiral channel (Theorem~\ref{thm:chiral}): the absolutely continuous spectrum of $H$ is $\R$ for all ergodic
 coefficients. Where $\gamma>0$ the boundary values of the Weyl solutions are the two exponentially decaying solutions, the
-solution of exponent $0$ is negative for $B$, and $\operatorname{Im}G_H(x,x,\lambda+i0)=|\psi_0(x)|^2/(2|B(\psi_0,\psi_0)|)>0$;
+solution of exponent $0$ is negative for $B$, and $\operatorname{Im}G_H(x,x,\lambda+i0)=|\psi_0(x)|^2/(2|B(\psi_0,\psi_0)|)$ away from the zeros of $\psi_0$;
 no randomness localizes the channel of $i\partial^3$, all of whose waves move to the right, as for the chiral channels of
 Ludwig, Schulz-Baldes and Stolz. The multiplicity is three almost everywhere on $\{\gamma=0\}$ and one elsewhere
 (Corollary~\ref{cor:mult3}).
@@ -100,18 +103,23 @@ spaces (Theorem~\ref{thm:acodd}).
 around a zero exponent, and the multiplicity lies between $1$ and $n-2r$, where $r$ is the number of positive exponents; so it
 is one where all $k$ of them are positive (Proposition~\ref{prop:ipodd}). Where all the exponents vanish, Kotani theory carries
 over: the boundary values of the two Weyl spaces are equal and $B$ is positive definite on them, so the multiplicity is $n$
-(Theorem~\ref{thm:kotaniodd}). In all cases the multiplicity is $n-2r$ almost everywhere (Theorem~\ref{thm:strip}). The cases in between, $1\le r\le k-1$,
-follow where the central exponents at $E+i\varepsilon$
-are $O(\varepsilon)$ (Proposition~\ref{prop:window}, after the inequality of Kotani and Simon for exterior powers, with the Gramian over a window in
-place of a source of full rank); numerically this holds in the examples tested. The Weyl spaces carry the largest exponents, and the
-Gramian on them divided by $\varepsilon$ is monotone in a normalization where it is the imaginary part of an analytic matrix function
-(Lemma~\ref{lem:split}), as in the argument of Kotani and Simon. This reduces the cases in between to a monotonicity in $\varepsilon$ of
-the eigenvalues over a window (Proposition~\ref{prop:kstransfer}), needed only up to $O(\varepsilon)$, proved for windows of length zero and for the product of the
-eigenvalues, and observed numerically in every case tested; each eigenvalue separately need not
-be monotone: the free operator of order $5$ is a counterexample. The rate is supplied instead by Lemma~\ref{lem:sublip}: the partial sums of the
-exponents are subharmonic on the whole plane, and a subharmonic function falls off the real axis at most linearly at almost every point; the
-upper bound comes from $\operatorname{Re}w$, whose derivative in $\varepsilon$ is the imaginary part of a Herglotz function. This proves
-Theorem~\ref{thm:strip}.
+(Theorem~\ref{thm:kotaniodd}). In all cases the multiplicity is $n-2r$ almost everywhere (Theorem~\ref{thm:strip}).
+The proof integrates the rank-one Lagrange identity over a finite interval (Proposition~\ref{prop:window}) and
+identifies the exponents on the Weyl spaces with the largest exponents of the full system (Lemma~\ref{lem:split}(i)).
+Subharmonicity across the real axis then gives the required boundary estimate. We give both a pointwise argument
+using Lemma~\ref{lem:sublip} and a shorter argument in mean which requires only a subsequence at each energy.
+The conditional argument of Proposition~\ref{prop:kstransfer} can be skipped.
+Corollary~\ref{cor:center} identifies the solutions that give the absolutely continuous density and extends the
+single-solution formula of Theorem~\ref{thm:chiral} to every odd order where $r=k$.
+Theorem~\ref{thm:meanflux} gives the weights for arbitrary multiplicity. The left and right means of products
+of zero exponent solutions agree. Diagonalizing the flux relative to this positive form gives the density
+and a partial reflectionless identity even when some exponents are positive.
+Corollary~\ref{cor:greenprofile} uses the same data to describe the Green function on the scale
+$|x|\sim 1/\varepsilon$ at energy $E+i\varepsilon$. Theorem~\ref{thm:velocity} identifies
+the channel velocities as the negatives of the flux eigenvalues relative to the mean.
+It passes from the resolvent to individual times using a family of exponential averages
+and a commutator bound. A direct wave packet calculation for a third-order family
+checks the velocity at zero energy.
 \end{enumerate}
 
 \noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas, the
@@ -253,6 +261,56 @@ $H_\omega u=\lambda u$, and let $\mathbf B(x)$ be the matrix of the Lagrange for
 $B(u,v)=w_v(x)^*\mathbf B(x)w_u(x)$, with the entries $q_1(x)$, $1$, $-1$, $1$ in the positions $(1,1)$, $(1,3)$, $(2,2)$,
 $(3,1)$; so $\det\mathbf B(x)=1$.
 
+\emph{Ergodic theorems used below.} We explain the passage to discrete time once, also for Section~\ref{sec:ergodicodd}.
+We may work with the law of the coefficient paths on the space of smooth functions with the topology of local smooth
+convergence. This is an ergodic factor under translation (the path map is measurable by evaluation at rational points).
+Its $L^2$ is separable and translations act strongly continuously, by approximation by bounded continuous functions.
+Some time $h>0$ acts ergodically. Indeed, if a nonzero mean-zero function $g$ is fixed by time $h$, the $L^2$-valued
+periodic function $t\mapsto g\circ T_t$ has a nonzero Fourier coefficient of index $m\ne0$, since its constant
+coefficient is invariant under the flow and hence zero. This gives a flow eigenfunction of frequency $2\pi m/h$.
+Distinct frequencies are orthogonal, so only countably many $h$ can fail.
+
+Apply Kingman's theorem and the two-sided multiplicative ergodic theorem at such a time $h$
+\cite[Theorems~1 and~3]{Bo08}. Complex matrices may be viewed as real matrices of twice the size.
+The splitting is invariant under multiplication by $i$ by uniqueness, and singular values then occur twice.
+The transfer matrices and their inverses are uniformly bounded on $|x|\le h$ at each fixed energy, by the differential
+equation. This gives integrability and extends all exponential rates, divided by $h$, from the iterates to continuous
+time. We use $1/|x|$ to normalize growth at either end. In a sum of components of distinct rates the largest forward
+rate prevails at $+\infty$, and the negative of the smallest at $-\infty$, by the triangle inequality.
+
+We record measurability for the uses of Fubini below. The transfer matrices depend continuously on the paths
+and energy on compact intervals. Off the real axis the resolvent applied to fixed $L^2$ data depends continuously
+in $W^{n,2}$ on the paths in their closure and on the spectral parameter. Indeed the graph norm estimate is
+uniform by interpolation and the uniform coefficient bounds. In the resolvent identity the coefficient differences
+applied to a fixed $W^{n,2}$ function tend to zero in $L^2$ by dominated convergence. The jets of resolvent images of a countable dense set of data supported on the right half-line
+span the left Weyl space. Indeed, they lie in that space and any left Weyl solution cut off smoothly to zero
+between $1$ and $2$ is the resolvent image of right-supported data obtained by applying $H-\lambda$ to the cutoff
+solution. Approximation suffices since the jet space is finite dimensional. Thus this space and likewise the right
+Weyl space are measurable. Their boundary values wherever they exist are measurable by taking heights $1/m$.
+Likewise the eigenprojection at $E$ is the strong limit of $-i\varepsilon(H-E-i\varepsilon)^{-1}$, and its
+continuous kernel is recovered by averaging against approximate identities in both variables.
+
+In the two-sided splitting of a system of dimension $n$, list the
+forward rates $\alpha_1\ge\dots\ge\alpha_n$ with their complex multiplicities. Suppose the normalized logarithmic
+singular values tend at both ends to $\gamma_1\ge\dots\ge\gamma_n$, with $\gamma_{n+1-j}=-\gamma_j$ as verified
+below at real energies. Fix a basis
+adapted to the splitting. On the span of the last $n-j+1$ basis vectors the norm of $\Phi(x)$ is at most
+$C_\delta e^{(\alpha_j+\delta)x}$ for $x\ge0$ and any $\delta>0$, by bounding each column. Thus the min-max
+principle gives $\gamma_j\le\alpha_j$. At $-\infty$ the first $j$ vectors give in the same way
+$\gamma_{n+1-j}\le-\alpha_j$. By symmetry both inequalities are equalities.
+
+For clarity, the splitting can be taken jointly measurable in energy and path on a set of full product measure.
+The $\gamma_j$ are measurable by the limits of expected logarithmic singular values divided by time.
+At each strict gap $\gamma_j>\gamma_{j+1}$, the forward space of rates at most $\gamma_{j+1}$ is the limit of
+the last $n-j$ right singular subspaces of $\Phi(m)$ taken together, as integers $m\to\infty$. Indeed the projection
+of any vector $v$ of that space onto the first $j$ right singular directions has norm at most
+$|\Phi(m)v|/s_j(\Phi(m))\to0$, and the dimensions agree. Use the spectral projection across the gap,
+defined arbitrarily before the gap opens. The backward flags follow in the same way. Intersecting the two
+flags at opposite rates recovers each summand. Existence of the projection limits, the direct sum dimensions
+and the stated rates on each summand are measurable conditions. For the last condition use the largest
+and smallest singular values of the restriction. Both give the same rate almost surely at each fixed energy
+by \cite[Addendum~4]{Bo08} applied to the restricted cocycle in measurable orthonormal frames.
+
 \begin{proposition}\label{prop:ip}
 \begin{enumerate}
 \item[(i)] For every real $\lambda$ the Lyapunov exponents
@@ -260,10 +318,10 @@ $(3,1)$; so $\det\mathbf B(x)=1$.
 \gamma_j(\lambda)=\lim_{x\to\infty}\tfrac1x\log s_j\bigl(\Phi(x,\lambda,\omega)\bigr),\qquad s_1\ge s_2\ge s_3\text{ the singular values},
 \]
 exist and are the same for $P$-almost every $\omega$, and they are $\gamma(\lambda)$, $0$, $-\gamma(\lambda)$ with
-$\gamma(\lambda)\ge0$. The same holds as $x\to-\infty$, with the same exponents.
+$\gamma(\lambda)\ge0$. The same holds as $x\to-\infty$, with $1/|x|$ in the limit.
 \item[(ii)] For every real $\lambda$, $\lambda$ is an eigenvalue of $H_\omega$ for $P$-almost no $\omega$.
-\item[(iii)] Let $\lambda$ be real with $\gamma(\lambda)>0$. For $P$-almost every $\omega$ there is, up to a factor, at most
-one solution of $H_\omega u=\lambda u$ with $\frac1{|x|}\log|w_u(x)|\to0$ as $x\to+\infty$ and as $x\to-\infty$.
+\item[(iii)] Let $\lambda$ be real with $\gamma(\lambda)>0$. For $P$-almost every $\omega$ there is, up to a factor, exactly
+one nonzero solution of $H_\omega u=\lambda u$ with $\frac1{|x|}\log|w_u(x)|\to0$ as $x\to+\infty$ and as $x\to-\infty$.
 \item[(iv)] For $P$-almost every $\omega$, the absolutely continuous part of $H_\omega$ restricted to
 $\{\lambda:\gamma(\lambda)>0\}$ has multiplicity at most one. So the absolutely continuous spectrum of multiplicity two or
 three is contained in the essential closure of $\{\lambda:\gamma(\lambda)=0\}$, which does not depend on $\omega$.
@@ -293,31 +351,27 @@ L\,\mathbb E[f_\cdot(0)]=\mathbb E\int_0^Lf_\cdot(x)\,dx\le \mathbb E[\operatorn
 \]
 so $\mathbb E[f_\cdot(0)]=0$, and by Fubini $f_\omega(x)=0$ for almost every $x$, almost surely; then $\mathcal P_\omega=0$.
 
-(iii) The Oseledets theorem, for the cocycle $\Phi$ and for its time reversal, gives for almost every $\omega$ (in addition
-to (ii)) a plane $\mathcal V^+$ and a line $\mathcal L^+\subset \mathcal V^+$ of initial jets such that $\frac1x\log|\Phi(x)v|\to0$ for
-$v\in \mathcal V^+\setminus \mathcal L^+$, $\to-\gamma$ for $v\in \mathcal L^+\setminus\{0\}$ and $\to\gamma$ for $v\notin \mathcal V^+$, as $x\to+\infty$; and
-$\mathcal V^-$, $\mathcal L^-$ with the same properties as $x\to-\infty$. Let $u$ have jets in $\mathcal V^+$ and $\ell$ have jets in $\mathcal L^+$. Then
-$B(u,\ell)=w_\ell(x)^*\mathbf B(x)w_u(x)$ is constant and $O(e^{(-\gamma+2\varepsilon)x})$ for every $\varepsilon>0$, so it is
-zero. Thus $\mathcal V^+=\{v:\ell^*\mathbf B(0)v=0\}$ is the $B$-orthogonal complement of $\mathcal L^+$, both being planes, and likewise
-$\mathcal V^-$ is that of $\mathcal L^-$. If $\mathcal V^+=\mathcal V^-$, then $\mathcal L^+=\mathcal L^-$, and the solution with jets in this line decays exponentially, with all
-its derivatives, at both ends: it is an eigenfunction, which (ii) excludes. So $\mathcal V^+\ne \mathcal V^-$, and the solutions of (iii),
-whose jets lie in $\mathcal V^+\cap \mathcal V^-$, form a space of dimension one.
+(iii) In the two-sided splitting let $\mathcal L^+$ and $\mathcal L^-$ be the lines of rates $-\gamma$ and
+$\gamma$ at $+\infty$, respectively. Their rates at $-\infty$ are $\gamma$ and $-\gamma$. The planes
+$\mathcal V^\pm$ of jets of nonpositive growth rate at the respective ends are the sums of $\mathcal L^\pm$
+with the zero exponent line. Their intersection is exactly that line. Here we used the comparison with the singular value limits above.
 
-(iv) By Fubini, (iii) holds for almost every $\omega$ and Lebesgue-almost every $\lambda$ with $\gamma(\lambda)>0$; the
-function $\gamma$ is measurable as a pointwise limit. Fix such an $\omega$. The operator $(1+x^2)^{-1/2}(H_\omega-i)^{-1}$ is
-Hilbert--Schmidt, because $\int|G_H(x,y,i)|^2dy=\operatorname{Im}G_H(x,x,i)$ (the resolvent identity) is bounded
-uniformly in $x$ (Lemma~I.\ref{I-lem:weyl}). By the theorem on
-generalized eigenfunctions (Berezanskii, Browder, G{\aa}rding, Gel'fand and Kac, in the form of \cite[Theorems~C.5.1 to
-C.5.4]{Si82}) there are a spectral measure $\rho$ of $H_\omega$ and, for
-$\rho$-almost every $\lambda$, a space $\mathcal E_\lambda$ of solutions of $H_\omega u=\lambda u$ with
-$\int|u|^2(1+x^2)^{-1}dx<\infty$, whose dimension is the multiplicity of the spectrum at $\lambda$. In \cite{Si82} this is stated for Schr\"odinger
-operators; the proof of Theorem~C.5.2 there uses only that $E(\Delta)(1+x^2)^{-1/2}$ is Hilbert--Schmidt for bounded
-$\Delta$, which holds here by the bound above.
-Since the coefficients and their derivatives are bounded, $|w_u(x)|\le C\|u\|_{L^2(x-1,x+1)}$ with $C$ independent of $x$
-(the norm $\|u\|_{L^2(x-1,x+1)}$ is a norm on the solutions, continuous in the coefficients restricted to $[x-1,x+1]$, which
-lie in a compact set of $C^0$). So $|w_u(x)|\le C'(1+|x|)$ for $u\in\mathcal E_\lambda$, and by (iii)
-$\dim\mathcal E_\lambda\le1$ for Lebesgue-almost every $\lambda$ with $\gamma(\lambda)>0$, so for almost every such $\lambda$
-with respect to the absolutely continuous part of $\rho$.
+(iv) We first record a local estimate.
+Uniformly in $x,\omega$ and on compact energy sets, the jet at $x$ is bounded by a constant times
+$\|u\|_{L^2(x,x+1)}$ or $\|u\|_{L^2(x-1,x)}$. Otherwise translate to $x=0$ and take solutions with unit initial
+jets and norms tending to zero. The translated coefficients are precompact on $[-1,1]$ by the derivative bounds.
+Passing to convergent subsequences of the coefficients and jets gives a solution with unit jet vanishing on an
+interval, a contradiction. The argument works unchanged in every order.
+
+By Fubini, fix a realization where (iii) and the splitting hold at almost every energy with $\gamma>0$.
+By Theorem~I.\ref{I-thm:acmult} the solutions $u_j(x)=e_1^T\Phi(x,\lambda)\mathcal K^{1/2}e_j$
+satisfy $\sum_j|u_j(x)|^2=\operatorname{Im}G_H(x,x,\lambda+i0)$ and their initial jets span the range of
+the spectral density matrix. The Herglotz representation bounds the integral of this sum against
+$d\lambda/(\pi(1+\lambda^2))$ by $\operatorname{Im}G_H(x,x,i)$, uniformly bounded in $x$ by the resolvent
+identity and bounded point evaluation on $W^{1,2}$. Integrating against $dx/(1+x^2)$ and using Tonelli gives
+$\int |u_j(x)|^2\,dx/(1+x^2)<\infty$ for almost every energy. The local estimate gives
+$|w_{u_j}(x)|=O(1+|x|)$, so the jets at zero lie in $\mathcal V^+\cap\mathcal V^-$ where $\gamma>0$.
+Thus the rank, which is the absolutely continuous multiplicity, is at most one there almost everywhere.
 \end{proof}
 
 For coefficients of period one this is contained in Proposition~II.\ref{II-prop:avg}(iii) and Proposition~II.\ref{II-prop:perres}: the
@@ -325,14 +379,13 @@ spectrum of multiplicity three is the set where all three multipliers have modul
 counterpart of Kotani's theorem, is Theorem~\ref{thm:kotani} below: the absolutely continuous spectrum contains the essential
 closure of $\{\gamma=0\}$, and $\gamma=0$ on a set of positive measure forces the coefficients to be deterministic. By Corollary~\ref{cor:mult3}
 the multiplicity there is three. The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
-Proposition~\ref{prop:ergodic} is Proposition~\ref{prop:thouless} below: they are equal at every real $\lambda$. The difference from the Schr\"odinger case is the exponent $0$: the planes $\mathcal V^+$ and $\mathcal V^-$ of the
-proof always meet, so at every real $\lambda$ there is a solution that grows subexponentially in both directions, whatever
-$\gamma(\lambda)$ is, and the absolutely continuous spectrum of multiplicity one is not excluded by $\gamma>0$; at high
+Proposition~\ref{prop:ergodic} is Proposition~\ref{prop:thouless} below: they are equal at every real $\lambda$. The difference from the Schr\"odinger case is the exponent $0$. At each fixed real $\lambda$ the splitting
+almost surely gives a solution of zero rate at both ends, whatever $\gamma(\lambda)$ is, and the absolutely continuous spectrum of multiplicity one is not excluded by $\gamma>0$; at high
 energy it occurs (Theorem~I.\ref{I-thm:ac}).
 
 \begin{status}
-Proved above; added on 2026-12-16. Kingman's subadditive ergodic theorem and the Oseledets theorem are used without a reference; the theorem on
-generalized eigenfunctions is \cite[Section~C5]{Si82} (checked on 2026-12-16). The argument of (ii) is the usual one for
+Proved above; added on 2026-12-16. For the ergodic theorems see \cite{Bo08}. The proof of (iv) now uses the spectral density directly.
+The argument of (ii) is the usual one for
 ergodic operators (Pastur \cite{Pa80}), and (iii), (iv) follow the proof of the theorem of Ishii \cite{Is73} and Pastur \cite{Pa80}.
 The strip theorem of Kotani and Simon \cite[Theorems~5.4 and 7.2]{KS88} (checked on 2026-12-16): for $\C^l$-valued
 Schr\"odinger operators the absolutely continuous multiplicity on the set where exactly $2j$ exponents vanish is at most $2j$
@@ -388,8 +441,9 @@ In particular, at every $\lambda$ with $\gamma(\lambda)=0$ all solutions grow an
 (i) Let $f_x(\lambda,\omega)=\log\max(\|\Phi(x,\lambda,\omega)\|,\|\Phi(x,\lambda,\omega)^{-1}\|)$. Since $\det\Phi=1$, $f_x\ge0$, and
 $f_x\le C_Kx$ for $\lambda$ in a compact set $K$, uniformly in $\omega$, because the coefficients are bounded. Since
 $\max(\|AB\|,\|(AB)^{-1}\|)\le\max(\|A\|,\|A^{-1}\|)\max(\|B\|,\|B^{-1}\|)$ and $\Phi$ is a cocycle, $f$ is subadditive, and Kingman's
-theorem gives the limit $T(\lambda)=\inf_x\frac1x\mathbb E f_x(\lambda,\cdot)$, almost surely and in mean; along $x=2^n$ the
-quotients decrease. $\Phi(x,\cdot,\omega)$ and $\Phi(x,\cdot,\omega)^{-1}$ are entire, so $f_x$ is continuous and subharmonic in
+theorem gives the limit $T(\lambda)$ almost surely and in mean. For any $x>0$, subadditivity at multiples of $x$
+gives $T(\lambda)\le\frac1x\mathbb E f_x(\lambda,\cdot)$, hence $T$ is the infimum of these quotients.
+Along $x=2^n$ the quotients of expectations decrease. $\Phi(x,\cdot,\omega)$ and $\Phi(x,\cdot,\omega)^{-1}$ are entire, so $f_x$ is continuous and subharmonic in
 $\lambda$ \cite[Theorem~1.4]{CS83}, and so is $\mathbb Ef_x$ (submean by Fubini's theorem, continuous by dominated
 convergence). A decreasing limit of subharmonic functions is subharmonic \cite[Theorem~1.3]{CS83}.
 
@@ -450,7 +504,7 @@ eigenfunction at $\lambda$ cannot decay faster than $e^{-\gamma(\lambda)|x|}$.
 Proved above; added on 2026-12-17. It answers the question, left open after Proposition~\ref{prop:ip}, of the relation
 between $\gamma$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$. Craig and Simon \cite{CS83} was read on
 2026-12-17 (Simon's page, paper 155): Theorems~1.1 to~1.4, 2.1, 2.3, 3.2, Lemma~4.1, Theorem~4.2 and the remarks after it,
-and Theorems~5.1, 5.2 are used or quoted as stated there. Kingman's and Oseledets' theorems are used without reference.
+and Theorems~5.1, 5.2 are used or quoted as stated there. For the ergodic theorems see \cite{Bo08}.
 Tested by the script \texttt{check\_thouless\_real.py} in \texttt{spectral/checks}. (A) Exact: the identity
 $\mathbf A(\bar\lambda)^*\mathbf B+\mathbf B_x+\mathbf B\mathbf A(\lambda)=0$ for the matrix $\mathbf A$ of the equation in jets, behind the
 symmetry. (B) Coefficients of period one, the known case (Proposition~II.\ref{II-prop:avg}): $T$ from the Floquet multipliers,
@@ -542,7 +596,7 @@ limit lines at $x$ exist, lie in $\mathbb D$ and are equal; and $G_{H_\omega}(x,
 independent of $x$. To pass to the spectrum, let $\chi$ be the indicator of $[-1,1]$, $E_\omega(\cdot)$ the spectral projections of
 $H_\omega$, $(e_j)$ an orthonormal basis of $L^2$, and $\nu(\Delta)=\|E_\omega(\Delta)\chi\|_{HS}^2=\sum_j\mu_{\chi e_j}(\Delta)$, with
 $\mu_f$ the spectral measure of $f$. With $R=(H_\omega-\lambda)^{-1}$ and $\operatorname{Im}G_{H_\omega}(x,x,\lambda)=
-\varepsilon\int|G_{H_\omega}(x,y,\lambda)|^2dy$ (the proof of Proposition~\ref{prop:ip}(iv)),
+\varepsilon\int|G_{H_\omega}(x,y,\lambda)|^2dy$ (the resolvent identity),
 \[
 \int_{-1}^1\operatorname{Im}G_{H_\omega}(x,x,E+i\varepsilon)\,dx=\varepsilon\|\chi R\|_{HS}^2=\sum_j\int\frac{\varepsilon\,d\mu_{\chi e_j}(t)}{|t-\lambda|^2}
 =\int\frac{\varepsilon\,d\nu(t)}{(t-E)^2+\varepsilon^2} .
@@ -606,7 +660,7 @@ perturbation.
 \begin{theorem}\label{thm:chiral}
 Keep the setting of Proposition~\ref{prop:ergodic}, and let $\lambda=E$ be real with $\gamma(E)>0$. Let $L_-$ and $L_+$ be the
 lines of jets of the solutions that decay exponentially at $-\infty$ and at $+\infty$ (Proposition~\ref{prop:ip}(iii) and its
-proof), and $\psi_0$ a solution whose jets are $B$-orthogonal to $L_-$ and $L_+$.
+proof), defined almost surely at each fixed $E$, and $\psi_0$ a nonzero solution whose jets are $B$-orthogonal to $L_-$ and $L_+$.
 \begin{enumerate}
 \item[(i)] $B$ vanishes on $L_-$ and on $L_+$, $B(L_-,L_+)\ne0$, $B(\psi_0,\psi_0)<0$, and $\psi_0$ has exponent $0$ at $\pm\infty$.
 \item[(ii)] For almost every such $E$ and $P$-almost every $\omega$, the boundary values $[v(E+i0)]$ and $[u(E+i0)]$ of the lines of
@@ -631,8 +685,7 @@ proof of Proposition~\ref{prop:ip}(iii) are $B$-orthogonal to $L_+$ and $L_-$, s
 every $\omega$ the limits $\ell(\omega)=[v(E+i0,\omega)]$ and $[u(E+i0,\omega)]$ exist; they lie in the closure of $\mathbb D$, and since
 $v(\lambda,T_x\omega)$ is the jet at $x$ of $\psi_-(\cdot,\lambda,\omega)$, $\ell(T_x\omega)=\Phi(x,E,\omega)\ell(\omega)$ for all $x$. At $E$ the
 Oseledets theorem gives, for almost every $\omega$, the measurable invariant splitting $\C^3=L_-\oplus L_0\oplus L_+$, $L_0$ the line of
-the jets of $\psi_0$, on which $\frac1x\log|\Phi(x,E,\omega)e|$ tends to $\gamma$, $0$, $-\gamma$ as $x\to+\infty$ ($L_-\not\subset\mathcal V^+$, since
-$L_-\ne L_0$). Write a nonzero $e\in\ell(\omega)$ as $e_-+e_0+e_+$. The set of the components that are not zero is invariant, so constant
+the jets of $\psi_0$, on which $\frac1x\log|\Phi(x,E,\omega)e|$ tends to $\gamma$, $0$, $-\gamma$ as $x\to+\infty$ ($L_-$ has forward rate $\gamma$ by the two-sided splitting). Write a nonzero $e\in\ell(\omega)$ as $e_-+e_0+e_+$. The set of the components that are not zero is invariant, so constant
 almost surely. If it contained two, with rates $r>r'$, the ratio $\rho(\omega)\in(0,\infty)$ of the norms of the slower and of the faster
 component would satisfy $\rho(T_x\omega)\to0$ as $x\to\infty$, almost surely; but $\rho\circ T_x$ has the distribution of $\rho$, so
 $P(\rho>\delta)=P(\rho\circ T_x>\delta)\to0$ for every $\delta>0$, a contradiction. So $\ell(\omega)$ is one of $L_-$, $L_0$, $L_+$, and it is
@@ -1050,7 +1103,7 @@ $G_H(x,x',\lambda+i\varepsilon)$ converges locally uniformly in $(x,x')$, and
 \[
 \frac1{2i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=e_1^T\,\Phi(x,\lambda)\,\mathcal K(\lambda+i0)\,\Phi(x',\lambda)^*e_1 .
 \]
-\item[(ii)] With $\hat f(\lambda)=\int_\R\Phi(x,\lambda)^*e_1f(x)\,dx\in\C^n$ for $f\in L^2(\R)$ with compact support, $f\mapsto\hat f$ extends to a unitary
+\item[(ii)] With $\hat f(\lambda)=\int_\R\Phi(x,\lambda)^*e_1f(x)\,dx\in\C^n$ for $f\in L^2(\R)$ with compact support, $E_{ac}(\R)f\mapsto\hat f$, where $E_{ac}$ is the absolutely continuous part of $E$, extends to a unitary
 map of the absolutely continuous subspace of $H$ onto $L^2\bigl(\R,\C^n;\frac1\pi\mathcal K(\lambda+i0)\,d\lambda\bigr)$ that carries $H$ to the
 multiplication by $\lambda$. So the multiplicity of the absolutely continuous spectrum at almost every $\lambda$ is the rank of $\mathcal K(\lambda+i0)$.
 \item[(iii)] Let $V_0=V\cap V^\perp$ and $U_0=U\cap U^\perp$ be the radicals of $B$ on $V$ and on $U$. Then
@@ -1135,7 +1188,14 @@ that are not constant near $\pm\infty$ (where the limits cannot be computed dire
 $(-\infty,-K)\cup(K,\infty)$ lies in the absolutely continuous spectrum of an operator of odd order on $\R$ whose coefficients satisfy
 integrability conditions on their derivatives, and that the absolutely continuous spectrum of a step is $\R$; Yafaev \cite{Ya15} (only the
 abstract read) states that it is $\R$ and simple for coefficients that decay sufficiently rapidly. A statement for all bounded coefficients was
-not found in what was read; the literature on odd-order operators was not searched systematically. Fatou's theorem and the uniqueness
+not found in what was read. The mechanism has a half-line counterpart in the work of Mogilevskii \cite{Mo15} (arXiv:1307.6741, read on 2026-12-17: the
+introduction, Theorem~5.14 and Section~6). For a first-order symmetric system on a half-line whose minimal operator has deficiency indices
+$n_+<n_-$, the spectral function of an exit space self-adjoint extension (with a boundary parameter of the form he calls truncated)
+contains the block $\frac1{2\pi}s\,I$ of dimension $n_--n_+$, whatever the coefficients, so its absolutely continuous spectrum is $\R$
+\cite[(1.11), Theorem~5.14]{Mo15}; his Section~6 applies this to symmetric expressions of odd order, after the Titchmarsh--Weyl theory of
+Everitt and Krishna Kumar (Nieuw Arch. Wisk. (3) 24 (1976), cited there, not read). For order three $n_--n_+=1$, the one channel of
+Theorem~I.\ref{I-thm:acmult}. That extension acts in a larger space than $L^2(0,\infty)$; the statement for $H$ itself on $L^2(\R)$ is left there for later work, and
+none was found among his arXiv papers up to 2020. The literature on odd-order operators was not searched systematically. Fatou's theorem and the uniqueness
 theorem for boundary values of bounded analytic functions are used without reference. Novelty not checked.
 \end{status}
 
@@ -1155,7 +1215,7 @@ $x\to-\infty$; they satisfy $\gamma_j=-\gamma_{n+1-j}$, so $\gamma_{k+1}=0$. Let
 $\gamma_j(\lambda)>0$.
 \item[(ii)] For every real $\lambda$, $\lambda$ is an eigenvalue of $H_\omega$ for $P$-almost no $\omega$.
 \item[(iii)] For every real $\lambda$ and $P$-almost every $\omega$, the solutions of $H_\omega u=\lambda u$ with
-$\frac1{|x|}\log|w_u(x)|\to0$ as $x\to+\infty$ and as $x\to-\infty$ form a space of dimension exactly $n-2r(\lambda)$.
+$\frac1{|x|}\log|w_u(x)|\to0$ as $x\to+\infty$ and as $x\to-\infty$, together with the zero solution, form a space of dimension exactly $n-2r(\lambda)$.
 \item[(iv)] For $P$-almost every $\omega$, the multiplicity $m_\omega(\lambda)$ of the absolutely continuous spectrum of $H_\omega$
 satisfies, for Lebesgue-almost every $\lambda$,
 \[
@@ -1176,20 +1236,14 @@ and $\gamma_j=-\gamma_{n+1-j}$. The limits as $x\to-\infty$ follow as there.
 
 (ii) The proof of Proposition~\ref{prop:ip}(ii), with $\operatorname{tr}\mathcal P_\omega\le n$.
 
-(iii) Fix $\omega$ such that (ii) holds and the Oseledets theorem applies to the cocycle and to its time reversal. For $x\to+\infty$ it
-gives the subspaces $F^+_{<0}\subset F^+_{\le0}$ of initial jets $v$ with $\limsup\frac1x\log|\Phi(x)v|<0$ and $\le0$; their dimensions are
-$r$ and $n-r$, the numbers of negative and nonpositive exponents, by (i). Let $v\in F^+_{\le0}$ and $\ell\in F^+_{<0}$. The constant
-$\ell^*\mathbf B(0)v=(\Phi(x)\ell)^*\mathbf B(x)\Phi(x)v$ is $O(e^{(-\gamma_r+2\varepsilon)x})$ for every $\varepsilon>0$, so it is zero. So
-$F^+_{\le0}$ lies in the $B$-orthogonal complement of $F^+_{<0}$, and both have dimension $n-r$: $F^+_{\le0}=(F^+_{<0})^\perp$. In the same
-way $F^-_{\le0}=(F^-_{<0})^\perp$ for $x\to-\infty$, where $F^-_{<0}$ again has dimension $r$, since the exponents as $x\to-\infty$ are the same.
-A jet in $F^+_{<0}\cap F^-_{<0}$ is that of a solution that decays exponentially at both ends, with its first $n-1$ derivatives; it is
-an eigenfunction, which (ii) excludes. So $F^+_{<0}+F^-_{<0}$ has dimension $2r$, and the space of (iii), whose jets form
-$F^+_{\le0}\cap F^-_{\le0}=(F^+_{<0}+F^-_{<0})^\perp$, has dimension $n-2r$.
+(iii) At a fixed real energy the comparison before Proposition~\ref{prop:ip} identifies the
+two-sided rates with the exponents in (i). Let $F^\pm_{\le0}$ be the jets with nonpositive growth rate at the indicated end, including zero.
+A vector with a positive-rate component grows exponentially at $+\infty$, and one with a negative-rate component
+grows exponentially at $-\infty$. Thus $F^+_{\le0}\cap F^-_{\le0}$ is precisely the zero exponent subspace,
+of dimension $n-2r$. Every nonzero vector in it has rate zero in both directions.
 
-(iv) The equality and the lower bound are Theorem~\ref{thm:acodd}(ii), (iii). For the upper bound we use the density of
-Theorem~\ref{thm:acodd} directly, which avoids the theorem on generalized eigenfunctions used for Proposition~\ref{prop:ip}(iv). By Fubini,
-(iii) holds for almost every $\omega$ and Lebesgue-almost every $\lambda$; $r$ is measurable, since the $\gamma_j$ are pointwise limits. Fix
-such an $\omega$. By Theorem~\ref{thm:acodd}(ii) the matrix $\mathcal K=\mathcal K(\lambda+i0)$ is positive semidefinite for almost every
+(iv) The equality and the lower bound are Theorem~\ref{thm:acodd}(ii), (iii). By Fubini, (iii) holds for almost every
+$\omega$ and Lebesgue-almost every $\lambda$. Fix such an $\omega$. By Theorem~\ref{thm:acodd}(ii) the matrix $\mathcal K=\mathcal K(\lambda+i0)$ is positive semidefinite for almost every
 $\lambda$, and by Theorem~\ref{thm:acodd}(i), with $x=x'$,
 \[
 \operatorname{Im}G_{H_\omega}(x,x,\lambda+i0)=e_1^T\Phi(x,\lambda)\,\mathcal K\,\Phi(x,\lambda)^*e_1=\sum_{j=1}^n|u_j(x,\lambda)|^2,\qquad
@@ -1209,7 +1263,7 @@ $n-2r(\lambda)$ by the proof of (iii). So $\operatorname{rank}\mathcal K\le n-2r
 $\lambda$ by Theorem~\ref{thm:acodd}(ii). For $\lambda$ with
 $r(\lambda)\ge j+1$ this gives $m_\omega(\lambda)<n-2j$; so the set where $m_\omega\ge n-2j$ is contained, up to a null set, in
 $\{r\le j\}$, and the essential closure of $\{r\le j\}$ does not depend on $\omega$, since $r$ does not. For $n=3$ the same argument, with
-Theorem~I.\ref{I-thm:acmult} in place of Theorem~\ref{thm:acodd}, gives Proposition~\ref{prop:ip}(iv) again. The solutions $u_j$ are those of
+Theorem~I.\ref{I-thm:acmult} in place of Theorem~\ref{thm:acodd}, was used in Proposition~\ref{prop:ip}(iv). The solutions $u_j$ are those of
 the theorem on generalized eigenfunctions, obtained here from the boundary values of the Green's function.
 \end{proof}
 
@@ -1233,10 +1287,9 @@ $\varepsilon=0.16$, $0.04$, $0.01$ (the ratio from $\varepsilon=0.16$ to $0.01$ 
 about like $\varepsilon$, and $0.62$ to $1.07$ for the others), with the Weyl spaces as the dominant subspaces of orbits of length
 $100/\varepsilon$, converged to $10^{-6}$ (a second start at three quarters of the length; the gap $\gamma_3-\gamma_4$ at $\lambda+i\varepsilon$ is
 only about $\varepsilon/4$): it lies in $[1,n-2r]$, and in all six cases it is
-$n-2r$ (ranks $5$, $3$, $1$, $3$, $1$, $1$). This agrees with the equality $m_\omega=n-2r$, proved in Theorem~\ref{thm:strip}. Not tested: the dimension count of (iii) directly, and $n\ge7$. Kingman's and Oseledets' theorems are used without reference, as in
-Proposition~\ref{prop:ip}. On 2026-12-17, after a proposal in an outside review, the proof of the upper bound in (iv) was changed: it now
-reads the solutions off the density $\mathcal K$ of Theorem~\ref{thm:acodd} with Tonelli's theorem, instead of using the theorem on generalized
-eigenfunctions \cite[Section~C5]{Si82}, which the earlier proof applied beyond the Schr\"odinger case in which it is stated. Gr\'ebert, Guillot and Klopp \cite{GGK} (read in full; see the introduction) prove, for quasi-periodic
+$n-2r$ (ranks $5$, $3$, $1$, $3$, $1$, $1$). This agrees with the equality $m_\omega=n-2r$, proved in Theorem~\ref{thm:strip}. For a direct periodic test of the zero exponent space see Corollary~\ref{cor:center}.
+The ergodic theorems are used as in Proposition~\ref{prop:ip}. The proof of (iv) via the density avoids extending
+\cite[Section~C5]{Si82} beyond the Schr\"odinger setting. Gr\'ebert, Guillot and Klopp \cite{GGK} (read in full; see the introduction) prove, for quasi-periodic
 analytic coefficients with Diophantine frequencies, that the spectrum is absolutely continuous and simple at high energy for every odd
 order, and for $n=3$ near averaged operators with one real characteristic root; this is consistent with the case $r=k$ of (iv), which gives
 multiplicity one for all ergodic coefficients there but says nothing about singular spectrum. Beyond this the literature on ergodic operators
@@ -1430,11 +1483,11 @@ operators of higher order was not searched. Novelty not checked.
 \subsection*{The cases in between: a reduction}
 The rank-one source $\Gamma_V'=2\varepsilon W^*e_1e_1^TW$ becomes a source of full rank over a window of positive length, since no
 solution vanishes on an interval. With it, the inequality of Kotani and Simon \cite[Theorem~6.5]{KS88} for the exterior powers carries
-over, and it reduces the open equality to a statement about the exponents near the real axis. For $\operatorname{Im}\lambda=\varepsilon>0$ let
+over, and it reduces the multiplicity formula to a statement about the exponents near the real axis. For $\operatorname{Im}\lambda=\varepsilon>0$ let
 $\kappa_1(\lambda)\ge\dots\ge\kappa_{p_+}(\lambda)$ be the Lyapunov exponents of the cocycle $\Phi(x,\lambda,\omega)$ restricted to the
 subspaces $V(\lambda,T_x\omega)=\Phi(x,\lambda,\omega)V(\lambda,\omega)$: by Kingman's theorem $\frac1x\log\|\wedge^\ell\Phi(x,\lambda,\omega)|_V\|$
 tends almost surely to a constant, $\kappa_1+\dots+\kappa_\ell$. In the same way let $\kappa^U_1\ge\dots\ge\kappa^U_{p_+}$ be the exponents of
-$\Phi(x,\bar\lambda,\omega)$ on $U(\bar\lambda,T_x\omega)$ as $x\to-\infty$. For $L>0$ let $O(\omega)=\int_0^LW^*e_1e_1^TW\,dy$, with $W$ the jets of a
+$\Phi(x,\bar\lambda,\omega)$ on $U(\lambda,T_x\omega)$ as $x\to-\infty$. For $L>0$ let $O(\omega)=\int_0^LW^*e_1e_1^TW\,dy$, with $W$ the jets of a
 basis of $N_-(\lambda)$, and let $\rho_1\ge\dots\ge\rho_{p_+}$ be the eigenvalues of $\Gamma_V^{-1}O$, which do not depend on the basis.
 
 \begin{proposition}\label{prop:window}
@@ -1463,8 +1516,11 @@ and $R$ has the eigenvalues $\rho_i(T_x\omega)$. Since $\|\wedge^\ell(A\,Y\!A^*)
 \log\|\wedge^\ell\Gamma(x+L)\|\le\log\|\wedge^\ell\Gamma(x)\|+\sum_{i\le\ell}\log\bigl(1+2\varepsilon\rho_i(T_x\omega)\bigr),
 \]
 with equality for $\ell=p_+$, where the norms are determinants. The $\rho_i$ are bounded, since $O\le C_LW^*W$ by the local bound for solutions
-used in the proof of Theorem~\ref{thm:kotaniodd}. Summing over $x=0,L,\dots,(N-1)L$, dividing by $NL$ and taking expectations (Birkhoff's
-theorem for $T_L$, which need not be ergodic, and dominated convergence) gives $2L(\kappa_1+\dots+\kappa_\ell)\le\mathbb E[\sum_{i\le\ell}\log(1+2\varepsilon\rho_i)]$,
+used in the proof of Theorem~\ref{thm:kotaniodd}. Sum over $x=0,L,\dots,(N-1)L$ and take expectations. By stationarity each increment on the right has the same
+expectation. On the left the logarithms telescope. After division by $N$, the initial term tends to zero and the terminal
+term converges in expectation by dominated convergence. Indeed, the fundamental matrix and its inverse grow at most
+exponentially with uniform constants for fixed $\lambda$, so the comparison with $W^*W$ bounds the normalized logarithms
+uniformly. Thus $2L(\kappa_1+\dots+\kappa_\ell)\le\mathbb E[\sum_{i\le\ell}\log(1+2\varepsilon\rho_i)]$,
 with equality for $\ell=p_+$, where the left side is $2L\operatorname{Re}w$ by the proof of Theorem~\ref{thm:kotaniodd}(i). Subtracting gives (i).
 For $U$ the same argument applies to $x\to-\infty$, since $\Gamma_U'=-2\varepsilon W_U^*e_1e_1^TW_U$.
 
@@ -1475,7 +1531,9 @@ Then $\Gamma_V\to W_\infty^*\mathbf BW_\infty$, which has a kernel of dimension 
 to zero; and $O\to\int_0^LW_\infty^*\Phi(y,E)^*e_1e_1^T\Phi(y,E)W_\infty\,dy$, which is positive definite, because a solution that vanishes on
 $[0,L]$ is zero. So $O\ge o>0$ for large $m$, $\Gamma_V^{-1/2}O\,\Gamma_V^{-1/2}\ge o\,\Gamma_V^{-1}$, and $\rho_{j+1}\to\infty$ by the min-max principle.
 Then $F_m\ge\rho_{j+1}/(1+2\varepsilon_m\rho_{j+1})\ge\frac13\min(\rho_{j+1},\varepsilon_m^{-1})\to\infty$, a contradiction. So $\dim V_0\le j$,
-and in the same way $\dim U_0\le j$. With Proposition~\ref{prop:ipodd}(iv), $m_\omega=n-\dim V_0-\dim U_0=n-2j$.
+and in the same way $\dim U_0\le j$. These bounds hold at the fixed energy on the stated event.
+If the hypothesis holds almost everywhere in the intermediate cases, Fubini's theorem and Proposition~\ref{prop:ipodd}(iv)
+give $m_\omega=n-2r$ there almost everywhere. The endpoints are Theorem~\ref{thm:kotaniodd}(iii).
 \end{proof}
 
 For $j=0$ the condition is $\operatorname{Re}w(E+i\varepsilon)=O(\varepsilon)$, which the proof of Theorem~\ref{thm:kotaniodd}(ii) derives from
@@ -1498,8 +1556,7 @@ $\varepsilon=0$ (about $4\cdot10^{-4}$) subtracted: $(\gamma_2+\gamma_3)/\vareps
 $\varepsilon=0.08,\dots,0.005$ at $E=2.5$ (weak coefficients), and $0.223$, $0.225$, $0.228$ for $\varepsilon=0.04$, $0.02$, $0.01$ at $E=0.5$ (strong
 coefficients), where a law $c\sqrt\varepsilon$ would change the ratio by factors $4$ and $2$. So the condition of (ii) holds in these examples, as
 far as numbers can show; with the test of Proposition~\ref{prop:ipodd}, which found rank $n-2r$ at these energies, this is consistent. Not tested:
-the exponents $\kappa^U$ (by the duality $\Phi(x,\bar\lambda)=\mathbf B(x)^{-1}\Phi(x,\lambda)^{-*}\mathbf B$ they should be the $\kappa_i$; not proved
-here). That the half-line problem has no self-adjoint restriction is the count of Lemma~\ref{lem:odd}(iii); whether some other monotone
+the exponents $\kappa^U$ (their equality with the $\kappa_i$ is proved in Theorem~\ref{thm:strip}). That the half-line problem has no self-adjoint restriction is the count of Lemma~\ref{lem:odd}(iii); whether some other monotone
 quantity (for instance the full-line matrix of the Green's function at a point, whose imaginary part divided by $\varepsilon$ is monotone) can replace
 \cite[Theorem~6.6]{KS88} was not settled. Two attempts to supply the rate (2026-12-17) stopped at the following points. (1) The function
 $t=\operatorname{Re}w-(\kappa_1+\dots+\kappa_j)$ is nonnegative on the upper half plane, and superharmonic there if $\kappa_1+\dots+\kappa_j$ is the
@@ -1677,7 +1734,7 @@ $\varepsilon_0>0$ with $s(E\pm i\varepsilon)\ge s(E)-C\varepsilon$ for $0<\varep
 
 \begin{proof}
 Covering $I$ by finitely many intervals, we may assume that $I\times[-2\varepsilon_0,2\varepsilon_0]$ lies in an open disk $D$ whose closure lies in
-the open set, and that $s\not\equiv-\infty$. By the Riesz decomposition, $s=p+h$ on $D$, where $h$ is harmonic on $D$ and
+the open set, and that $s\not\equiv-\infty$. By the Riesz decomposition \cite[Theorem~45]{Kh11}, $s=p+h$ on $D$, where $h$ is harmonic on $D$ and
 $p(\lambda)=\frac1{2\pi}\int\log|\lambda-\zeta|\,d\mu(\zeta)$ with a finite positive measure $\mu$ on $\overline D$. On the compact set
 $I\times[-\varepsilon_0,\varepsilon_0]$ the function $h$ is Lipschitz, say with constant $L$. We treat $E+i\varepsilon$; $E-i\varepsilon$ is the
 mirror image. For $\zeta=x+i\eta$ and $t=E-x$,
@@ -1709,7 +1766,7 @@ set where the absolutely continuous spectrum has multiplicity $n-2j$; there is n
 \end{theorem}
 
 \begin{proof}
-For $\lambda\in\C$ and $j\le n$ let $T_j(\lambda)=\lim_{x\to\infty}\frac1x\mathbb E\log\|\wedge^j\Phi(x,\lambda,\cdot)\|$, which exists by Kingman's theorem
+Set $T_0=0$. For $\lambda\in\C$ and $1\le j\le n$ let $T_j(\lambda)=\lim_{x\to\infty}\frac1x\mathbb E\log\|\wedge^j\Phi(x,\lambda,\cdot)\|$, which exists by Kingman's theorem
 and is the almost sure limit. It is subharmonic on $\C$ by the argument of Proposition~\ref{prop:thouless}(i) with $\wedge^j\Phi$ in place of $\Phi$
 \cite[Theorems~1.3 and~1.4]{CS83}. For real $E$, $T_j(E)=\gamma_1(E)+\dots+\gamma_j(E)$; for $\operatorname{Im}\lambda>0$ and $j\le p_+$,
 $T_j(\lambda)=\kappa_1(\lambda)+\dots+\kappa_j(\lambda)$ by Lemma~\ref{lem:split}(i), and $T_{p_+}=\operatorname{Re}w$.
@@ -1717,7 +1774,9 @@ $T_j(\lambda)=\kappa_1(\lambda)+\dots+\kappa_j(\lambda)$ by Lemma~\ref{lem:split
 \emph{The central exponents.} By Lemma~\ref{lem:sublip}, applied to $T_0,\dots,T_{p_+}$ on intervals exhausting $\R$, for almost every $E$ there are $C$
 and $\varepsilon_0$ with $T_j(E+i\varepsilon)\ge T_j(E)-C\varepsilon$ for all $j\le p_+$ and $0<\varepsilon<\varepsilon_0$. For almost every $E$ the
 Herglotz function $\mathbb E[G_{H_\cdot}(0,0,\cdot)]$ has a finite boundary value at $E$, so $g(\varepsilon)=\operatorname{Im}\mathbb E[G_{H_\cdot}(0,0,E+i\varepsilon)]$
-is bounded on $(0,\varepsilon_0)$, and as in the proof of Proposition~\ref{prop:kstransfer}, $\operatorname{Re}w(E+i\varepsilon)\le T_{p_+}(E)+C\varepsilon$.
+is bounded on $(0,\varepsilon_0)$. Integrating $\partial_\varepsilon\operatorname{Re}w=g$ from $\delta$ to $\varepsilon$
+and using upper semicontinuity of $T_{p_+}$ at $E$ gives, on letting $\delta\downarrow0$,
+$\operatorname{Re}w(E+i\varepsilon)\le T_{p_+}(E)+C\varepsilon$ after increasing $C$.
 At such an $E$, with $j=r(E)$,
 \begin{align*}
 \kappa_{j+1}+\dots+\kappa_{p_+}&=T_{p_+}(E+i\varepsilon)-T_j(E+i\varepsilon)\le T_{p_+}(E)-T_j(E)+2C\varepsilon\\
@@ -1736,10 +1795,32 @@ $\bigl|\log\|\wedge^\ell\Phi(-x,\bar\lambda,\omega)\|-\log\|\wedge^\ell\Phi(x,\l
 expectations and using the invariance of $P$ gives $\kappa^U_1+\dots+\kappa^U_\ell=T_\ell(\lambda)$. So the same bound holds for
 $\kappa^U_{j+1}+\dots+\kappa^U_{p_+}$.
 
-\emph{Conclusion.} The condition of Proposition~\ref{prop:window}(ii) holds at almost every $E$, for every value of $r(E)$, so $\dim V_0\le r$ and
+\emph{Conclusion.} Use the fixed sequence $\varepsilon_m=1/m$, discarding finitely many terms at each $E$.
+By Theorem~\ref{thm:acodd}(i) and Fubini's theorem, for almost every $E$ the two boundary spaces exist almost surely.
+At each such energy where the bounds hold, Proposition~\ref{prop:window}(ii) gives the dimension bounds almost surely.
+Applying Fubini again to the measurable boundary ranks gives, for almost every $\omega$ and almost every $E$, $\dim V_0\le r$ and
 $\dim U_0\le r$, and $m_\omega=n-\dim V_0-\dim U_0\ge n-2r$ almost everywhere. Proposition~\ref{prop:ipodd}(iv) gives the reverse inequality. Since
 $n$ is odd, $n-2r$ is odd.
 \end{proof}
+
+\emph{A shorter proof of the boundary step.} If only the multiplicity is wanted, we can bypass both
+Lemma~\ref{lem:sublip} and the derivative formula for $w$. For any of the functions $s=T_j$ and any compact real interval $I$,
+\[
+ \int_I |s(E+i\varepsilon)-s(E)|\,dE\le C_I\varepsilon\qquad(0<\varepsilon<1).
+\]
+Indeed, use the Riesz decomposition on a disk containing $I+i[0,1]$. The harmonic part has bounded gradient
+on this rectangle. For a point mass at $x+i\eta$, translate $t=E-x$ and put $a=|\eta-\varepsilon|$, $b=|\eta|$. Then
+\[
+ \int_\R \left|\tfrac12\log\frac{t^2+a^2}{t^2+b^2}\right|dt
+ =\int_{\min(a,b)}^{\max(a,b)}\int_\R\frac{u}{t^2+u^2}\,dt\,du
+ =\pi|a-b|\le\pi\varepsilon .
+\]
+Tonelli's theorem gives the estimate since the mass in the disk is finite.
+Apply Fatou's lemma to $m\sum_{j=0}^{p_+}|T_j(E+i/m)-T_j(E)|$. Its lower limit is finite for almost every $E$.
+At each such $E$ choose a single subsequence along which the sum of the absolute increments is $O(1/m)$.
+Since $T_{p_+}(E)=T_{r(E)}(E)$, subtraction gives the bound of Proposition~\ref{prop:window}(ii)
+along this subsequence on $V$ and, by the duality just proved, on $U$ as well. The subsequence may depend on
+$E$ since the proposition is applied at fixed energy before using Fubini on the boundary ranks.
 
 For $n=3$ this is Corollary~\ref{cor:mult3} with Theorem~\ref{thm:chiral}, and where $r=0$ or $r=k$ it is Theorem~\ref{thm:kotaniodd}(iii), proved
 again without Kotani's argument at the boundary. It is the counterpart for scalar operators of odd order of the theorem of Kotani and Simon on
@@ -1751,12 +1832,10 @@ argument should apply on the strip. Proposition~\ref{prop:kstransfer} and the mo
 Oliveira and Carvalho \cite[Theorem~1.1]{OC22} prove the analogue of \cite[Theorem~7.2]{KS88} for ergodic block Jacobi operators, adapting its
 proof; there the exponents vanish in pairs and odd multiplicities do not occur, while for odd order the multiplicity $n-2r$ is odd.
 
-\emph{Why the rate comes for free.} On the upper half plane the central exponents are the difference of the harmonic function $\operatorname{Re}w$
-and the subharmonic function $T_j$, and a boundary value zero says nothing about the rate (the status note after Proposition~\ref{prop:window}).
-But $T_j$ is subharmonic on both sides of the axis. Its Riesz measure near the axis is finite, and only the part of it just above a point $E$ can pull
-$T_j(E+i\varepsilon)$ below $T_j(E)$ by more than $O(\varepsilon)$; averaged over $E$ this part costs $O(\varepsilon)$, so at almost every $E$ it costs
-$O(\varepsilon)$. For the free operator, where $T_1(E+i\varepsilon)$ is the largest real part of a root of $\kappa^n=-i(E+i\varepsilon)$, all of this is
-smooth; the lemma is needed because ergodic exponents need not be.
+For stochastic Dirac operators on $\R$ with $2L$ components, Sadel and Schulz-Baldes
+\cite[Proposition~8 and Theorem~4]{SSB10} relate the restricted exponents to the full cocycle and identify
+the set with $2j$ vanishing exponents as an essential support of multiplicity $2j$.
+Here the two indices differ by one, and the scalar observation has rank one before integration over a window.
 
 \begin{status}
 Proved above; added on 2026-12-17. It settles the question left open after Proposition~\ref{prop:ipodd}, for every odd order: the hypothesis of
@@ -1773,12 +1852,689 @@ $2.5\pm0.05i$ the exponents forward at $\lambda$ and backward at $\bar\lambda$ a
 both $r=1$ and $r=2$ lie between the cases already covered: $H=i\partial_x^7+\frac i2(a\partial_x^5+\partial_x^5a)+\frac i2(b\partial_x^3+\partial_x^3b)+\frac i2(c\partial_x+\partial_x c)$
 with quasi-periodic $a$, $b$, $c$ around the constant operator of symbol $k(k^2-\frac14)(k^2-1)(k^2-\frac94)$. The exponents at real $E$ are symmetric
 to $2\cdot10^{-4}$; the ratio $(\kappa_{r+1}+\dots+\kappa_4)/\varepsilon$ at $E+i\varepsilon$ is $1.63$, $1.68$, $1.68$, $1.64$ at $E=0.14$ ($r=1$) and $0.27$,
-$0.26$, $0.24$, $0.21$ at $E=0.45$ ($r=2$), for $\varepsilon=0.02,\dots,0.0025$, so the central exponents are $O(\varepsilon)$, as the proof
-shows; the duality holds to $7\cdot10^{-5}$. Not tested: $n\ge9$. Kingman's theorem and the Riesz decomposition are used without reference. Lemma~\ref{lem:sublip} is elementary and was not looked for in the
-literature; we did not find the argument of the theorem in \cite{KS88}, and the literature after it was searched on arXiv only (2026-12-17: \cite{OC22}, Sections~1 and~3 and the start of Section~4 read; Sadel's
+$0.26$, $0.24$, $0.21$ at $E=0.45$ ($r=2$), for $\varepsilon=0.02,\dots,0.0025$, consistent with the predicted $O(\varepsilon)$ rate; the duality holds to $7\cdot10^{-5}$. Not tested: $n\ge9$. See \cite{Bo08,Kh11} for Kingman's theorem and the Riesz decomposition. Lemma~\ref{lem:sublip} is elementary and was not looked for in the
+literature; we did not find the argument of the theorem in \cite{KS88}, and the search after it is incomplete (2026-12-17:
+\cite[Proposition~8 and Theorem~4]{SSB10} read in arXiv:0902.1935; \cite{OC22}, Sections~1 and~3 and the start of Section~4 read; Sadel's
 Herman--Avila--Bochi formula for $U(c,d)$ cocycles, arXiv:1307.8414, abstract only; nothing found for odd order or for unequal signature; MathSciNet not
 searched). Novelty
 not checked.
+\end{status}
+
+\begin{corollary}\label{cor:center}
+In the setting of Theorem~\ref{thm:strip}, for almost every $\omega$ and Lebesgue-almost every $E$, let $Z$ be
+the zero exponent subspace of initial jets. Then
+\[
+ \operatorname{ran}\mathcal K(E+i0)=Z,\qquad
+ \dim V_0=\dim U_0=r,\qquad
+ B|_Z\ \text{has signature }(p_+-r,p_--r).
+\]
+In particular, where $r=k$, let $\psi$ be any solution with nonzero initial jet $v\in Z$. Then
+\[
+ \mathcal K(E+i0)=\frac{vv^*}{2|B(\psi,\psi)|},\qquad
+ \operatorname{Im}G_{H_\omega}(x,x,E+i0)=\frac{|\psi(x)|^2}{2|B(\psi,\psi)|}\quad(x\in\R).
+\]
+\end{corollary}
+
+\begin{proof}
+The columns of $\mathcal K^{1/2}$ belong to $Z$ by the weighted integral estimate in
+Proposition~\ref{prop:ipodd}(iv) and the two-sided splitting in (iii). They span $\operatorname{ran}\mathcal K$,
+whose dimension is $\dim Z$ by Theorem~\ref{thm:strip}. The proof there bounds each radical dimension by $r$,
+and their sum is $2r$ by Theorem~\ref{thm:acodd}(iii).
+
+The positive and negative exponent spaces, each of dimension $r$, are totally isotropic and orthogonal to
+$Z$ for $B$. Indeed, evaluate the conserved pairing at the end where the corresponding space decays
+exponentially, while the jets in $Z$ grow at most subexponentially. The two spaces pair nondegenerately
+with each other since a vector in the kernel of this pairing would be orthogonal to the entire splitting.
+Their sum therefore has signature $(r,r)$, giving the claimed signature on its orthogonal complement $Z$.
+
+Finally, $\operatorname{tr}(\mathcal K\mathbf B)=\tfrac12\operatorname{tr}(P+P^\dagger-1)=p_+-n/2=\pm1/2$.
+If $r=k$, positivity and the range identity give $\mathcal K=c\,vv^*$ with $c>0$.
+Taking the absolute value of the trace gives $c|v^*\mathbf Bv|=1/2$.
+The kernel formula of Theorem~\ref{thm:acodd}(i) gives the second identity.
+\end{proof}
+
+\begin{status}
+Proved above; added on 2026-12-17. The script \texttt{check\_density\_center.py} in \texttt{spectral/checks}
+(under one second) checks the integral in the shorter proof at seven heights to $9\cdot10^{-12}$.
+For $H=i(\partial^5+5\partial^3+4\partial)+A\cos(2\pi x+0.4)$, $A=0,0.25$, at $E=0.3,2.5,40$,
+it compares the unit-modulus Floquet subspace with the range of the density extrapolated from heights
+$10^{-5}$ and $2\cdot10^{-5}$. The projection distances are below $2\cdot10^{-12}$, with dimensions
+$5,3,1$. It checks the signature, the trace, the rank-one formula and, for $A=0$, the Fourier density.
+These periodic examples do not test nonperiodic zero exponent spaces. No priority claim is made.
+\end{status}
+
+\subsection*{The density from solutions at real energy}
+Corollary~\ref{cor:center} gives the range of the density. To find its weights, we use a second
+form on that range, the mean of the products of solutions. This also identifies the parts of the two
+boundary Weyl spaces in the zero exponent space. We use $V,U$ at $E+i0$ as in Theorem~\ref{thm:acodd}.
+
+\begin{theorem}\label{thm:meanflux}
+Under the hypotheses of Theorem~\ref{thm:strip}, for almost every realization and Lebesgue-almost every
+$E$, put $d=n-2r(E)$ and let the columns of $X_0$ be any basis of $Z$ in Corollary~\ref{cor:center}.
+Write $X(x)=\Phi(x,E)X_0$, $y(x)=e_1^TX(x)$ and $J=X_0^*\mathbf B(0)X_0$.
+Then the two limits
+\[
+ M=\lim_{L\to\infty}\frac1L\int_0^L y(x)^*y(x)\,dx
+  =\lim_{L\to\infty}\frac1L\int_{-L}^0 y(x)^*y(x)\,dx
+\]
+exist, agree and are positive definite. Choose coordinates in this basis by solving
+\[
+ Jc_j=b_jMc_j,\qquad c_i^*Mc_j=\delta_{ij},\qquad 1\le j\le d .
+\]
+All $b_j$ are real and nonzero. With $v_j=X_0c_j$ and $\psi_j(x)=y(x)c_j$ we have
+\[
+ V\cap Z=U\cap Z=\operatorname{span}\{v_j:b_j>0\},\qquad
+ \mathcal K(E+i0)=\frac12\sum_{j=1}^d\frac{v_jv_j^*}{|b_j|}.
+\]
+In particular
+\[
+ \operatorname{Im}G_{H_\omega}(x,x,E+i0)
+ =\frac12\sum_{j=1}^d\frac{|\psi_j(x)|^2}{|b_j|},\qquad
+ (2\mathcal K\mathbf B(0))^2|_Z=1_Z .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{An integrable choice of frame.} Fix an energy at which the preceding almost everywhere conclusions
+hold almost surely, by Fubini. Write $K(\omega)=\mathcal K(E+i0,\omega)$. We may also assume
+$\mathbb E[e_1^*Ke_1]<\infty$ by the Herglotz bound in Proposition~\ref{prop:ipodd}(iv), integrated in
+$\omega$ (the resolvent estimate at $i$ is uniform by the uniform coefficient bounds).
+The boundary spaces at $T_x\omega$ are the images under $\Phi(x,E,\omega)$ of the ones at $\omega$.
+The Lagrange identity and the formula for $\mathcal K$ therefore give
+\[
+ K(T_x\omega)=\Phi(x,E,\omega)K(\omega)\Phi(x,E,\omega)^* .
+\]
+Indeed both $P$ and $P^\dagger$ transform by similarity, and $\mathbf B^{-1}$ by congruence.
+In particular, where the two boundary spaces exist and pair nondegenerately, their transport gives
+this identity along the entire orbit, without taking an uncountable intersection of events.
+Choose measurably a full column rank $X_0$ with $X_0X_0^*=K$, for example by applying $K^{1/2}$ to a
+measurable orthonormal basis of its range. Thus $\|y(x)\|^2=e_1^*K(T_x\omega)e_1$.
+The local jet estimate in Proposition~\ref{prop:ip}(iv), summed over the columns, gives
+$\operatorname{tr}K\le C\int_0^1\|y(x)\|^2dx$, so $\mathbb E[\operatorname{tr}K]<\infty$.
+
+\emph{The two means.} Write $\Phi(1,E,\omega)X_0(\omega)=X_0(T_1\omega)R(\omega)$.
+The two frames have the same product with their respective adjoints, so $R$ exists and is unitary
+and measurable (apply a measurable left inverse of $X_0(T_1\omega)$). We work on the full measure
+set where this holds at every integer translate.
+The invertible map $(\omega,Q)\mapsto(T_1\omega,R(\omega)Q)$ preserves the product of $P$ with
+normalized Haar measure on the unitary group of degree $d$. Apply the pointwise ergodic theorem
+\cite[Theorem~4.3.1]{Ho13} in both directions to
+\[
+ Q^*A(\omega)Q,\qquad A(\omega)=\int_0^1 y(x)^*y(x)\,dx .
+\]
+This is integrable. The two limits agree since the map and its inverse have the same invariant sets.
+They dominate the conditional expectation of the smallest eigenvalue of $A$ times the identity.
+This eigenvalue is strictly positive since a solution vanishing on $[0,1]$ is zero, so its conditional
+expectation is positive almost surely. The iterates sum the integrals over successive unit intervals
+conjugated by the initial $Q$. Removing that conjugation gives the assertion for $X_0$, by Fubini.
+For the backward mean start at iterate $-1$. Positivity squeezes arbitrary lengths between consecutive
+integers. A constant change of basis gives the assertion for every frame. In particular $J$ is nonsingular by
+Corollary~\ref{cor:center}, and diagonalizing $M^{-1/2}JM^{-1/2}$ gives the indicated coordinates.
+
+For the rest of the proof we use the original frame with $X_0X_0^*=K$. This entails no loss:
+under $X_0\mapsto X_0C$ the forms transform by congruence and $c_j\mapsto C^{-1}c_j$, leaving $v_j$ unchanged.
+Inside a repeated eigenspace a unitary change preserves the sum of outer products.
+
+\emph{Selection by a half-line.} We show that both Weyl spaces select the same signs of $b_j$ in $Z$.
+Use $\sigma=1$ for $V$ and $\sigma=-1$ for $U$. Take a jet $v$ in the corresponding intersection
+with $Z$, and jets $v_\varepsilon\to v$ in the corresponding nonreal spaces.
+Let $u_\varepsilon$ have initial jet $v_\varepsilon$ and energy $E+i\sigma\varepsilon$.
+For $t\ge0$ put $x=-\sigma t/\varepsilon$ and set
+\[
+ w_\varepsilon(t)=w_{u_\varepsilon}(x),\qquad
+ a_\varepsilon(t)=J^{-1}X(x)^*\mathbf B(x)w_\varepsilon(t).
+\]
+Integrating the Lagrange identity on the decaying
+half-line gives $2\int_0^\infty|e_1^Tw_\varepsilon(t)|^2dt=v_\varepsilon^*\mathbf B(0)v_\varepsilon$.
+The local jet estimate on a unit interval pointing into that half-line and Fubini give
+$\int_0^\infty\|w_\varepsilon(t)\|^2dt\le C$ independently of small $\varepsilon$.
+The mixed Lagrange identity, with a column of $X$ at energy $E$, gives exactly
+\[
+ J a_\varepsilon'(t)=-y(x)^*e_1^Tw_\varepsilon(t).
+\]
+Indeed, differentiation in $x$ gives the factor $\sigma\varepsilon$ and $dx/dt=-\sigma/\varepsilon$.
+Thus for $0\le s<t$,
+\[
+ \|a_\varepsilon(t)-a_\varepsilon(s)\|
+ \le C\left(\int_s^t\|y(-\sigma u/\varepsilon)\|^2du\right)^{1/2},
+\]
+where $C$ is independent of the interval and of small $\varepsilon$. On every bounded $t$-interval the primitives
+$\int_0^t y(-\sigma s/\varepsilon)^*y(-\sigma s/\varepsilon)\,ds$ converge uniformly to $tM$,
+by the means just proved (apply monotonicity to quadratic forms). Taking traces in this convergence
+gives equicontinuity on compact intervals along any sequence $\varepsilon\downarrow0$.
+Since $a_\varepsilon(0)$ converges, a diagonal subsequence converges locally uniformly to a function $a$
+on $[0,\infty)$. The same estimate gives $\|a(t)-a(0)\|\le C\sqrt{t\,\operatorname{tr}M}$ for all $t\ge0$.
+
+\emph{Discarding the other directions.} Along our orbit use $Z(T_x\omega)=\operatorname{ran}K(T_x\omega)=\Phi(x,E,\omega)Z(\omega)$
+by covariance. This agrees with the zero exponent space since translating the origin by a finite distance
+preserves the two growth rates. The projection onto $Z(T_x\omega)$ along its $B$-orthogonal complement is $\Pi_x=X(x)J^{-1}X(x)^*\mathbf B(x)$. Thus $\Pi_x w_\varepsilon=X(x)a_\varepsilon$.
+We claim that for each $T<\infty$
+\[
+ \int_0^T\|y(x)\|\,\|w_\varepsilon(t)-X(x)a_\varepsilon(t)\|\,dt\longrightarrow0 .
+\]
+For each positive integer $N$ introduce the quadratic form and its associated quotient
+\begin{align*}
+ q_N(\omega,z)&=\|z\|^2+\|\Pi_0 z\|^2+
+   \|\Phi(N,E,\omega)z\|^2+\|\Phi(-N,E,\omega)z\|^2,\\
+ D_N(\omega)&=\sup_{z\ne0}\frac{\|(1-\Pi_0)z\|^2}{q_N(\omega,z)} .
+\end{align*}
+The term $\|\Pi_0z\|^2$ gives $0\le D_N\le2$ even when the projection has large norm.
+The quotient is measurable by taking the supremum over a countable dense set on the unit sphere.
+Moreover $D_N\to0$ almost surely. Indeed, otherwise at a fixed regular realization we could take
+unit vectors $z_N$ along a subsequence with quotient bounded below. Both endpoint jets would be
+bounded since $\Pi_0$ is fixed. For $r>0$ the projection of $z_N$ onto the first $r$ right singular
+directions of $\Phi(\pm N)$ has norm at most $\|\Phi(\pm N)z_N\|/s_r(\Phi(\pm N))\to0$ at either end.
+The complementary projections tend to the orthogonal projections onto the two nonpositive flags
+as shown before Proposition~\ref{prop:ip}. Any limit vector thus belongs to their intersection $Z$,
+contradicting the lower bound since $q_N(\omega,z_N)\ge1$. For $r=0$ the numerator is zero.
+
+Fix $N$ first. On $N\varepsilon\le t\le T$, the endpoint terms in $q_N(T_x\omega,w_\varepsilon(t))$
+are controlled by
+\[
+ \|\Phi(\pm N,E,T_x\omega)w_\varepsilon(t)\|
+ \le \|w_\varepsilon(t\mp\sigma N\varepsilon)\|+C_N\varepsilon\|w_\varepsilon(t)\|.
+\]
+This follows by variation of constants over a distance $N$ between the two energies, uniformly
+in the base point by the coefficient bounds. The constant $C_N$ may grow with $N$.
+For the projection term we have
+$\|\Pi_x w_\varepsilon(t)\|\le\|X(x)\|\sup_{[0,T]}\|a_\varepsilon\|$.
+The squared norm of $X(x)$ is bounded by $\operatorname{tr}K(T_x\omega)$, integrable in the base.
+Thus the ergodic theorem and the global $L^2$ bound on $w_\varepsilon$ give
+\[
+ \limsup_{\varepsilon\downarrow0}
+ \int_{N\varepsilon}^T q_N(T_x\omega,w_\varepsilon(t))\,dt\le C_T
+\]
+with $C_T$ independent of $N$. In particular the terms involving $C_N\varepsilon$ disappear
+before $N$ varies.
+
+Put $f(\omega)=e_1^*K(\omega)e_1$, so $\|y(x)\|^2=f(T_x\omega)$.
+Let $R_\varepsilon(T)$ denote the integral in the claim. On $[0,N\varepsilon]$ its contribution
+is $o(1)$ for fixed $N$ by Cauchy--Schwarz, the local bounds on $X$ for $|x|\le N$ and the bound
+on $a_\varepsilon$. On the rest apply Cauchy--Schwarz to $\sqrt{fD_N}$ and $\sqrt{q_N}$. This gives
+\[
+ \limsup_{\varepsilon\downarrow0} R_\varepsilon(T)^2
+ \le C_T\lim_{\varepsilon\downarrow0}\int_0^T(fD_N)(T_{-\sigma t/\varepsilon}\omega)\,dt
+ = C_T T\,\mathbb E[fD_N].
+\]
+The flow ergodic theorem applies simultaneously to $\operatorname{tr}K$ and all the $fD_N$ in
+both directions, since this family is countable. Now $0\le fD_N\le2f$ and $f$ is integrable.
+Dominated convergence as $N\to\infty$ proves the claim.
+
+\emph{The limiting equation.} Integrate the mixed identity and use the claim. Uniform convergence of
+$a_\varepsilon$ on compact intervals and convergence of the matrix primitives now give
+\[
+ J(a(t)-a(0))=-\int_0^t M a(s)\,ds,\qquad X_0a(0)=v.
+\]
+Indeed, approximate $a$ uniformly by step functions, using the bounded integrals of $\|y\|^2$ in the scaled
+variable. In the coordinates $c_j$ the solutions are multiples of $\exp(-t/b_j)$.
+The bound $O(1+\sqrt t)$ excludes every $b_j<0$. This proves both inclusions into the positive span.
+
+\emph{Dimension and normalization.} By Theorem~\ref{thm:acodd}(iii) and Corollary~\ref{cor:center},
+$Z^\perp=\ker(\mathcal K\mathbf B)=V_0\oplus U_0$, where $\perp$ refers to $B$.
+On this sum $P$ is the identity on $V_0$ and zero on $U_0$, and $P^\dagger$ acts oppositely.
+Thus both preserve $Z$ as well. Their ranges there are $V\cap Z$ and $U\cap Z$,
+each of dimension $p_+-r$, exactly the number of positive $b_j$ by inertia. The inclusions are equalities.
+Since the two restricted projections are adjoints for $B$ with the same nondegenerate range, both are
+the $B$-orthogonal projection onto that range. It follows that $2\mathcal K\mathbf B=P+P^\dagger-1$
+acts by the sign of $b_j$ on $v_j$ and by zero on $Z^\perp$. As $v_i^*\mathbf Bv_j=b_j\delta_{ij}$,
+this gives the asserted formula for $\mathcal K$. The diagonal follows from Theorem~\ref{thm:acodd}(i).
+Finally, the means can be tested at integer lengths in a measurable frame. The positive spectral
+projection of $M^{-1/2}JM^{-1/2}$ and the inverse of its absolute value are measurable, so the
+assertions do not require a choice of eigenvectors on a common set of energies. Fubini gives the
+stated order of the almost everywhere quantifiers.
+\end{proof}
+
+\emph{Constant coefficients.} At a regular energy with simple characteristic roots, take the plane waves
+$e^{i\xi_jx}$ for the real roots of $\sigma(\xi_j)=E$. Their mean matrix is the identity by integration
+and $b_j=-\sigma'(\xi_j)$ by the Lagrange identity following Theorem~\ref{thm:acodd}. Division by $\pi$
+gives the Fourier density $\sum_j(2\pi|\sigma'(\xi_j)|)^{-1}$. The mean in Theorem~\ref{thm:meanflux}
+plays the role of this normalization when no plane waves are available.
+
+\emph{Comparison with earlier results.} The use of a spatial mean to select Weyl spaces has a
+precedent in the theory of random real Hamiltonian systems. Johnson, Novo and Obaya
+\cite[Section~3, (3.1)--(3.2), Theorems~3.2 and~3.4]{JNO00}, drawing on
+Novo, N\'u\~nez and Obaya \cite{NNO98}, average the transported perturbation form.
+The resulting matrix selects invariant complex Lagrange planes whose graph matrices are radial
+Weyl limits in $L^1$ over the base. They assume an integrable positive definite symplectic metric
+on the full space at the reference energy. Here $M$ averages the rank-one observation
+$e_1e_1^*$ on $Z$. When $r>0$ the full space also contains exponentially growing solutions.
+At a perturbed energy the solution can leave the transported $Z$, which is why the estimate
+with $D_N$ is needed. In particular, simply restricting the differential equation to $Z$
+at energy $E$ would omit the coupling term $y^*e_1^T(1-\Pi_x)w_\varepsilon$ in the
+projected equation. For a related rescaling in two dimensions see Eichinger, Luki\'c and
+Simanek \cite[Hypothesis~1.7, (1.22) and Theorem~1.8]{ELS26}, who relate boundary values of a
+scalar Weyl function to trace-normalized kernel and transfer matrix limits.
+
+The equality on $Z$ concerns the common positive part of the boundary spaces and need not
+identify their radicals. A discrete counterpart is the equality of opposite boundary values
+of the two central Weyl functions in Ge, Jitomirskaya and You
+\cite[Theorem~7.4(3)]{GJY26}. Their Theorems~1.3 and~7.5 give a reduction to rotations up to
+a phase for analytic one-frequency cocycles with a partially hyperbolic two-dimensional center
+and an additional acceleration condition. See also \cite[Theorem~1.3 and Remark~1.6]{GJY23}.
+Here the center may have any admissible odd dimension and the proof uses an almost sure
+splitting without a uniform gap hypothesis.
+
+\begin{status}
+Added on 2026-12-17. The script \texttt{check\_multichannel.py} (46~s) tests the free third-order operator and the fifth-order Fourier density after a change of basis
+(maximum matrix error $2\cdot10^{-14}$ at $0.3,2.5,40$). It also tests the weak quasi-periodic
+example of Proposition~\ref{prop:ipodd} at $E=2.5$ with three central modes. Over lengths $128,512,2048$,
+the relative differences between the forward and backward means are $0.00193,0.000034,0.000089$.
+At length $2048$ the relative errors against the density extrapolated from heights $0.04,0.02,0.01$
+are $0.00072$ and $0.00071$. Doubling the heights changes the comparison by less than $8\cdot10^{-6}$.
+For $A=2\mathcal K\mathbf B$ the relative residual $\|A^3-A\|/\|A\|$ is below $1.3\cdot10^{-6}$.
+The numerical check assumes the central dimension in this example.
+The script \texttt{check\_meanflux\_limit.py} checks the bound $D_N\le2$ by an exact quadratic identity
+with oblique projections. At $E=2.5$ for both operators of the test of Corollary~\ref{cor:center},
+$D_N$ goes from about $0.295$ at $N=1$ to below $1.2\cdot10^{-8}$ at $N=24$.
+For both half-lines the maximum error in the projected amplitudes against $\exp(-t/b_j)$
+at integer physical distances with $0\le t\le1$ falls from $0.0123$ or less at $\varepsilon=0.04$
+to below $0.00153$ at $\varepsilon=0.005$. These tests do not establish almost sure convergence.
+The average in \cite{NNO98} is cited through \cite[Section~3]{JNO00}. Only the abstract of
+\cite{NNO98} was checked. See also \cite[Remark~1.4(1)]{GJY26} on planned work of Ge and Xu.
+Theorem~7.4(3) of \cite{GJY26} is the comparison for the boundary identity. Its
+Theorem~1.3 concerns reducibility. We have not checked whether a more general result
+on systems with unequal indices implies the density formula. No priority claim is made.
+\end{status}
+
+\subsection*{The Green function at distances of order $1/\varepsilon$}
+
+\begin{corollary}\label{cor:greenprofile}
+Under the hypotheses and almost everywhere qualifications of Theorem~\ref{thm:meanflux},
+put $G_\varepsilon(x)=G_{H_\omega}(x,0,E+i\varepsilon)$. For $h=\pm1$ write
+$I_h=\{j:hb_j<0\}$ and $\alpha_j=i\overline{\psi_j(0)}/|b_j|$. Then
+\[
+ \lim_{\varepsilon\downarrow0}\int_0^\infty
+ \left|G_\varepsilon(ht/\varepsilon)-
+   \sum_{j\in I_h}\alpha_j e^{-t/|b_j|}\psi_j(ht/\varepsilon)\right|^2dt=0 .
+\]
+In particular, for every $T\ge0$,
+\[
+ \lim_{\varepsilon\downarrow0}\varepsilon
+ \int_{hx>T/\varepsilon}|G_\varepsilon(x)|^2\,dx
+ =\sum_{j\in I_h}\frac{|\psi_j(0)|^2}{2|b_j|}\,e^{-2T/|b_j|}.
+\]
+\end{corollary}
+
+\begin{proof}
+Use the one-sided jets at the source. With $P_\varepsilon=P(E+i\varepsilon)$ as in the
+proof of Theorem~\ref{thm:acodd}(i), these jets are
+\[
+ v_{\varepsilon,-}=iP_\varepsilon e_n,\qquad
+ v_{\varepsilon,+}=-i(1-P_\varepsilon)e_n .
+\]
+Write $v_h$ for their limits. On $Z$ the limiting $P$ is the $B$-orthogonal projection
+onto the positive span, and on $Z^\perp$ it projects onto $V_0$ along $U_0$.
+Since $v_j^*\mathbf B(0)e_n=\overline{\psi_j(0)}$ and $v_j^*\mathbf B(0)v_j=b_j$,
+\[
+ v_h=\sum_{j\in I_h}\alpha_j v_j+q_h,\qquad q_-\in V_0,\quad q_+\in U_0 .
+\]
+The last terms are isotropic and orthogonal to $Z$. Thus the integrated Lagrange identity gives,
+with $g_\varepsilon(t)=G_\varepsilon(ht/\varepsilon)$,
+\[
+ \|g_\varepsilon\|_{L^2(0,\infty)}^2
+ =-\tfrac h2 v_{\varepsilon,h}^*\mathbf B(0)v_{\varepsilon,h}
+ \longrightarrow S_h=\tfrac12\sum_{j\in I_h}|b_j||\alpha_j|^2 .
+\]
+
+To see the local approximation, use the frame $X_0X_0^*=K$ in the proof of
+Theorem~\ref{thm:meanflux}. At $x=ht/\varepsilon$ let $w_\varepsilon$ be the jet of
+$G_\varepsilon$ and $a_\varepsilon=J^{-1}X(x)^*\mathbf B(x)w_\varepsilon$.
+Now $J a_\varepsilon'=h y(x)^* g_\varepsilon$ since the energy is in the upper
+half-plane on both sides. The preceding norm bound gives the same global jet bound and
+local compactness as before. The estimate with $D_N$ applies unchanged, with the two
+translated arguments $t\pm h N\varepsilon$. It only requires the bounds on the jets
+and the projected amplitudes, so the term $q_h$ causes no difficulty. Every subsequential
+limit satisfies
+\[
+ J a'=hMa,\qquad a(0)=\sum_{j\in I_h}\alpha_j c_j.
+\]
+Uniqueness gives local uniform convergence of the whole family to
+$a(t)=\sum_{j\in I_h}\alpha_j e^{-t/|b_j|}c_j$.
+
+Set $F_\varepsilon(t)=y(ht/\varepsilon)a(t)$. On each $[0,L]$ the weighted error estimate
+with $D_N$ and the uniform convergence just proved give
+\[
+ \int_0^L\overline{F_\varepsilon}(g_\varepsilon-F_\varepsilon)\,dt\longrightarrow0,\qquad
+ \int_0^L|F_\varepsilon|^2dt\longrightarrow\int_0^L a^*Ma\,dt .
+\]
+Indeed $|F_\varepsilon|\le C\|y\|$, and the second limit uses convergence of the matrix
+primitives. These limits extend to $L=\infty$. The spatial mean gives
+$\int_0^R\|y(ht/\varepsilon)\|^2dt\le C(R+\varepsilon)$ for all $R>0$.
+Summing over successive unit intervals against the exponential decay of $a$ therefore
+gives uniformly small $L^2$ tails for $F_\varepsilon$ as $L\to\infty$ for $0<\varepsilon\le1$.
+Use Cauchy--Schwarz and the global bound for $g_\varepsilon$ in the mixed term.
+By $M$-orthonormality, $\int_0^\infty a^*Ma\,dt=S_h$. Expanding the squared difference
+now proves the first assertion. Integrating $a^*Ma$ from $T$ to infinity gives the second.
+\end{proof}
+
+At $T=0$ the sum over both sides is exactly $\operatorname{Im}G_{H_\omega}(0,0,E+i0)$.
+The sign of $-b_j$ determines the side and $|b_j|$ sets the decay length in the scaled
+distance. This is a statement at fixed real energy about the resolvent.
+
+\begin{status}
+Proved above, added on 2026-12-17. The script \texttt{check\_green\_profile.py} tests the
+constant and periodic fifth-order examples of Corollary~\ref{cor:center} at $0.3,2.5,40$.
+It sums the cell integrals on both half-lines by geometric series, including the
+evanescent modes in the nonreal solution. At $2.5$ the combined $L^2$ error falls from
+below $0.0542$ to below $0.0136$ as $\varepsilon$ decreases from $0.04$ to $0.0025$.
+At the last height the largest absolute error in the tail mass at $T=1$ over all six
+examples and both sides is below $3.7\cdot10^{-5}$. These examples do not test nonuniform
+splittings. Novelty of the profile has not been established.
+\end{status}
+
+\subsection*{Asymptotic velocity}
+
+The sign convention for the flux makes $-b_j$ the velocity. We first test this assertion
+with bounded functions of position divided by time. A separate estimate is needed for
+position itself. Write $Qf(x)=xf(x)$ on its natural domain in $L^2(\R)$, $U_t=e^{-itH}$
+and $P_{\rm ac}$ for the absolutely continuous projection of $H=H_\omega$.
+
+\begin{theorem}\label{thm:velocity}
+Under the hypotheses of Theorem~\ref{thm:strip}, for almost every realization choose the
+channels of Theorem~\ref{thm:meanflux} measurably in $E$. In the unitary representation
+of $\mathcal H_{\rm ac}=P_{\rm ac}L^2(\R)$ given for compactly supported $g$ by
+\[
+ (\mathcal F P_{\rm ac}g)_j(E)
+ =\frac{g_j(E)}{\sqrt{2\pi|b_j(E)|}},\qquad
+ g_j(E)=\int_\R\overline{\psi_j(x,E)}g(x)\,dx ,
+\]
+let $\mathcal V$ be multiplication by $-b_j(E)$ on its maximal domain, transported
+back to $\mathcal H_{\rm ac}$. Then $\mathcal V$ is self-adjoint with zero kernel.
+For every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $\varphi$ on $\R$,
+\[
+ \lim_{t\to\pm\infty}U_t^*\varphi(Q/t)U_t f=\varphi(\mathcal V)f
+ \quad\text{in }L^2(\R).
+\]
+For $f\in\mathcal H_{\rm ac}\cap D(H)$ one has $f\in D(\mathcal V)$ and
+\[
+ \lim_{t\to\pm\infty}\frac1t\int_0^t U_s^* A U_s f\,ds=\mathcal V f,
+ \qquad A=i[H,Q],
+\]
+where $A$ denotes the differential expression of order $n-1$.
+If also $f\in D(Q)$, then $U_t f\in D(Q)$ for every $t$ and
+\[
+ \lim_{t\to\pm\infty}t^{-1}U_t^* Q U_t f=\mathcal V f
+ \quad\text{in }L^2(\R).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a realization where Theorems~\ref{thm:acodd} and~\ref{thm:meanflux} and the estimates
+in their proofs hold at almost every energy. The representation follows from
+Theorem~\ref{thm:acodd}(ii) and the factorization of $\mathcal K$ in Theorem~\ref{thm:meanflux}.
+Indeed the map from the weighted fibre to $\C^d$ has rows $v_j^*/\sqrt{2\pi|b_j|}$,
+so it is isometric modulo the null space and onto by independence. On each multiplicity
+set choose measurable eigenvectors by projecting the coordinate vectors onto the ordered
+eigenspaces and applying Gram--Schmidt, skipping zero remainders. Rotations within a
+repeated eigenspace commute with the velocity. The assertions on self-adjointness and the
+kernel follow since each $b_j$ is real and nonzero.
+
+\emph{A compact source and both signs of time.}
+Fix $\sigma=\pm1$, $\delta>0$, $z=E+i\sigma\delta$, and write $R(z)=(H-z)^{-1}$.
+For compactly supported $g\in L^2$ and $h=\pm1$ we claim, in $L^2(0,\infty;dr)$,
+\[
+ (R(z)g)(hr/\delta)=
+ \sum_{\sigma h b_j<0}\frac{i\sigma g_j(E)}{|b_j|}
+       e^{-r/|b_j|}\psi_j(hr/\delta,E)+o(1)
+ \qquad(\delta\downarrow0).
+\]
+Here and below the fixed-energy assertions hold for almost every $E$.
+To verify the extension of Corollary~\ref{cor:greenprofile}, continue the homogeneous
+solution from each exterior half-line back to zero. Its initial jet is
+\[
+ -ih\,P_{\sigma,h}(\delta)\mathbf B(0)^{-1}
+       \int_\R\Phi(x,\bar z)^*e_1 g(x)\,dx ,
+\]
+where $P_{\sigma,h}(\delta)$ projects onto the solutions decaying at end $h$
+along those decaying at the opposite end. This is the kernel formula in the proof of
+Theorem~\ref{thm:acodd}(i). For $h=-1$ the projections for $\sigma=1,-1$ are respectively
+$P(E+i\delta)$ and $1-P(E+i\delta)^\dagger$, by the orthogonality of the two spaces
+decaying at the same end at conjugate energies. For $h=1$ take their complements.
+Thus on $Z$ the limit selects $\sigma h b_j<0$ and the coefficient of $v_j$ is
+$-ihg_j/b_j=i\sigma g_j/|b_j|$ there. The remaining component is in $V_0$ on the
+left and $U_0$ on the right. The two identities used in Corollary~\ref{cor:greenprofile}
+now have sign $\sigma h$ in $J a'=\sigma h M a$ and factor $-\sigma h/2$ multiplying
+the initial flux in the squared norm. Hence the same proof gives the claim for the
+continued solutions. On a fixed compact interval containing zero and the support of $g$,
+both $R(z)g$ and the continuations are uniformly bounded as $\delta\downarrow0$ by the
+kernel formula and local transfer bounds. Their difference there has squared scaled norm
+$O(\delta)$, and on the rest of each half-line they agree.
+
+Set $f=P_{\rm ac}g$. The claim remains true with $R(z)f$ on the left and the same
+$g_j$ on the right. Indeed, for the singular spectral measure $\mu$ of $g-f$,
+\[
+ \delta\|R(z)(g-f)\|^2=\int\frac{\delta\,d\mu(\lambda)}
+ {(\lambda-E)^2+\delta^2}\longrightarrow0
+\]
+at every point where $\mu([E-u,E+u])=o(u)$, hence almost everywhere by differentiation
+of measures. For the limit, split at $\delta$ and sum the dyadic annuli up to a small
+fixed radius, then use finiteness of $\mu$ outside it. This step is pointwise in energy.
+In fact the integral over $E$ of the left side is $\pi\|g-f\|^2$ for every $\delta$.
+This is why the next step uses the projected source $f$ before integrating.
+
+\emph{Exponential averages.}
+Fix $a>0$, $T>0$, put $\delta=a/T$, and take $0\le\varphi\le1$ continuous. Write
+\[
+ F_T(s)=\langle U_{\sigma Ts}f,\varphi(Q/(\sigma T))U_{\sigma Ts}f\rangle .
+\]
+Plancherel in time gives
+\[
+ \int_0^\infty e^{-2as}F_T(s)\,ds
+ =\frac1{2\pi T}\int_\R
+ \langle R(E+i\sigma a/T)f,\varphi(Q/(\sigma T))R(E+i\sigma a/T)f\rangle\,dE .
+\]
+Indeed the transform with phase $e^{i\sigma TsE}$ of
+$\mathbf1_{s>0}e^{-as}U_{\sigma Ts}f$ is $-i\sigma R(E+i\sigma a/T)f/T$
+before Fourier normalization. Apply this after multiplication by $\sqrt{\varphi(Q/(\sigma T))}$.
+Compare the lattice formula \cite[(14)]{DT02}.
+
+For each half-line substitute $x=hr/\delta$. By the claim, the integrand including
+$1/(2\pi T)$ converges almost everywhere to
+\[
+ \sum_{h=\pm1}\ \sum_{\sigma h b_j<0}
+ \frac{|g_j|^2}{2\pi a|b_j|^2}
+ \int_0^\infty e^{-2r/|b_j|}\varphi(\sigma h r/a)\,dr
+ =\sum_j |(\mathcal F f)_j|^2
+ \int_0^\infty e^{-2as}\varphi(-s b_j)\,ds .
+\]
+Indeed the means of $\overline{\psi_i}\psi_j$ are $\delta_{ij}$ on either half-line.
+Approximation by step functions on compact intervals and the exponential tail bound
+of Corollary~\ref{cor:greenprofile} allow the continuous weights. The last substitution
+is $r=a|b_j|s$.
+
+Fatou's lemma gives a lower bound for the limit inferior of the energy integral.
+Apply it also to $1-\varphi$. For the constant function one, both the exact integral
+and the integral of the pointwise limit equal $\|f\|^2/(2a)$ by unitarity. Thus
+\[
+ \lim_{T\to\infty}\int_0^\infty e^{-2as}F_T(s)\,ds
+ =\int_0^\infty e^{-2as}\langle f,\varphi(s\mathcal V)f\rangle\,ds .
+\]
+In particular no domination uniform in energy has been assumed. Linearity and density
+of the projected compact sources extend this to bounded continuous $\varphi$ and
+every $f\in\mathcal H_{\rm ac}$, by the uniform quadratic form bounds.
+
+\emph{Individual times.}
+First let $f\in D(H)\cap\mathcal H_{\rm ac}$ and $\varphi\in C_c^\infty(\R)$.
+For $T\ge1$ the functions $F_T$ are uniformly Lipschitz, since
+\[
+ |F_T'(s)|\le T\|f\|\,\|[H,\varphi(Q/(\sigma T))]U_{\sigma Ts}f\|
+ \le C_\varphi\|f\|\,(\|Hf\|+\|f\|).
+\]
+Each commutator term differentiates the multiplier at least once and the state
+at most $n-1$ times. The graph norm of $H$ is equivalent to the $W^{n,2}$ norm by
+Lemma~\ref{lem:odd}(i) and its proof. Write
+$F(s)=\langle f,\varphi(s\mathcal V)f\rangle$, continuous by dominated convergence.
+To recover time $s=1$, put
+\[
+ p(s)=2^{-s}(1-2^{-s}),\qquad
+ k_m(s)=p(s)^m\bigg/\int_0^\infty p(r)^m\,dr,\quad m=1,2,\ldots .
+\]
+For fixed $m$, $k_m$ is a finite linear combination of the exponential weights already
+treated, so $\int_0^\infty k_m(F_T-F)\,ds\to0$ as $T\to\infty$.
+These probability densities concentrate at $1$, the unique maximum of $p$.
+Indeed outside any neighborhood of $1$ we have $p\le c<1/4$, so the integral
+of $p^m$ there is at most $c^{m-1}\int p$, whereas on some interval around $1$
+we have $p\ge c'>c$. By uniform boundedness and the Lipschitz estimate,
+$\int k_m F_T$ approaches $F_T(1)$ uniformly in $T\ge1$ as $m\to\infty$.
+Likewise $\int k_m F\to F(1)$. Taking $T\to\infty$ first at fixed $m$ and
+then $m\to\infty$ proves $F_T(1)\to F(1)$. Spectral truncation of $f$ extends
+this to all $f\in\mathcal H_{\rm ac}$.
+
+The scaled position distribution and the velocity distribution have equal total mass $\|f\|^2$.
+Smooth cutoffs tending to one therefore give tightness as $T\to\infty$ and extend
+the conclusion to bounded continuous tests. Polarization gives convergence of
+matrix elements between absolutely continuous vectors. Applying the same result
+to $|\varphi|^2$ gives convergence of the full squared norms. Testing against
+$\varphi(\mathcal V)f\in\mathcal H_{\rm ac}$ and expanding the squared difference
+proves strong convergence in the ambient space.
+
+\emph{Removing the position cutoff.}
+Take $f\in D(H)\cap\mathcal H_{\rm ac}$. Fix a smooth compactly supported
+$0\le\chi\le1$ equal to one on $[-1,1]$, and put $Q_L=Q\chi(Q/L)$ and $A_L=i[H,Q_L]$.
+The $A_L$ for $L\ge1$ are uniformly bounded from $W^{n-1,2}$ to $L^2$ and agree with
+$A$ on $|x|<L$. For $t=\sigma T$ and $R\ge1$ put $L=RT$. We have
+\[
+ \lim_{R\to\infty}\limsup_{T\to\infty}
+ \sup_{|s|\le T}\|(A-A_{RT})U_s f\|=0 .
+\]
+In fact take a smooth cutoff $\eta$ vanishing on $[-1/2,1/2]$ and equal to one
+outside $(-1,1)$. Differentiating the expectation of $\eta(Q/L)^2$ as above gives
+\[
+ \sup_{|s|\le T}\|\eta(Q/L)U_s f\|^2
+ \le \|\eta(Q/L)f\|^2+C_f T/L .
+\]
+Write $w=\eta(Q/L)U_s f$. Since $A-A_L$ vanishes on $|x|<L$ and $\eta=1$ for
+$|x|/L\ge1$, interpolation gives
+\[
+ \|(A-A_L)U_s f\|=\|(A-A_L)w\|\le C\|w\|_{W^{n-1,2}}
+ \le C'\|w\|_2^{1/n}\|w\|_{W^{n,2}}^{1-1/n}.
+\]
+The last Sobolev norm is uniformly bounded by the graph norm estimate and the
+product rule. Taking the upper limit in $T$ gives a bound $C_f'R^{-1/(2n)}$
+for the supremum of the error, proving the claim.
+
+For fixed $R$, integrating the commutator with the bounded multiplier $Q_{RT}$ gives
+\[
+ \frac1t\int_0^t U_s^*A_{RT}U_s f\,ds
+ =\frac{U_t^*Q_{RT}U_t f-Q_{RT}f}{t}
+ \longrightarrow \varphi_{R,\sigma}(\mathcal V)f,\qquad
+ \varphi_{R,\sigma}(v)=v\chi(\sigma v/R).
+\]
+The initial term tends to zero by dominated convergence. The left side is bounded
+independently of $R,T\ge1$ by the graph norm estimate. Fatou in the spectral
+representation yields $f\in D(\mathcal V)$, and dominated convergence then gives
+$\varphi_{R,\sigma}(\mathcal V)f\to\mathcal V f$. The cutoff error estimate proves the
+current assertion. Finally, for fixed $t$ and $f\in D(Q)$ as well, send $L\to\infty$
+in $Q_L U_t f=U_t(Q_L f+\int_0^t U_s^*A_L U_s f\,ds)$. The right side converges in
+norm by dominated convergence. The left side agrees locally with $Q U_t f$, proving
+domain invariance for these states and the last limit.
+\end{proof}
+
+For $i\partial^3$ the velocity is $3\xi^2$. More generally, in order three on
+$\{\gamma>0\}$ the sole channel has $b_1<0$ by Corollary~\ref{cor:center}.
+Consequently every absolutely continuous state supported there satisfies
+$\|\mathbf1_{(-\infty,0]}U_t f\|\to0$ as $t\to+\infty$, by the distributional
+limit and the absence of mass at velocity zero.
+
+The last limit in the theorem gives strong ballistic transport for each nonzero state
+in the stated domain in the terminology of \cite[Definition~2.1(1)]{DMY24}.
+The current limit does not require a finite initial position moment. We make no
+assertion on the singular spectral subspace or about density of $D(Q)\cap D(H)\cap
+\mathcal H_{\rm ac}$ in $\mathcal H_{\rm ac}$. For periodic Schr\"odinger operators
+Asch and Knauf \cite[Theorem~2.3]{AK97} express the asymptotic velocity by band
+derivatives. For discrete quasiperiodic Schr\"odinger operators see Ge and Kachkovskiy
+\cite[Theorems~2.1 and~2.2]{GK20} on reducibility and ballistic transport.
+
+\begin{status}
+Added on 2026-12-17. The proof depends on Theorems~\ref{thm:strip} and~\ref{thm:meanflux}
+and the argument of Corollary~\ref{cor:greenprofile}. The script
+\texttt{check\_velocity.py} tests packets near the three free fifth-order roots at $E=2.5$,
+also with potential $4\cos(2\pi x)$, and the free second-order normalization. Over
+$|t|=16,32,64,128$ the error for position divided by time drops from $1.195$ or less
+to below $0.150$ in both time directions. For the bounded test $e^{0.1iv}$ the final
+error is below $0.016$. A separate free Fourier calculation tests the normalized
+Laplace averages at $a=0.3,1,3$ with errors below $0.00048$ at $T=96$.
+The examples use finitely many Fourier modes and do not test singular spectrum or
+nonuniform splittings. The script \texttt{check\_velocity\_audit.py} also verifies the
+normalizations of the time weights for $m=2,8,32,128$. The mean distance from
+$s=1$ drops from $0.775$ to $0.073$ or less. No general rate or priority claim is made.
+\end{status}
+
+\subsection*{An independent check at zero energy}
+
+Theorem~\ref{thm:velocity} identifies velocities almost everywhere in energy.
+A prescribed energy may be exceptional. We give a direct calculation at $E=0$
+in a nonperiodic family. Here the initial packet varies with its width.
+
+Let $u$ be a real trigonometric polynomial in $x$ with arbitrary real frequencies,
+bounded away from zero and positive. Denote its mean square by $m$. Put
+\[
+ q_1=\frac{-4+u_x^2-2u u_{xx}}{u^2},\qquad
+ L_3=\partial^3+q_1\partial+\tfrac12 q_{1,x},\qquad H=iL_3 .
+\]
+Then $L_3u=0$ and $B(u,u)=-4$. In the coordinate $s(x)=\int_0^x u(y)^{-1}dy$,
+direct differentiation gives
+\[
+ L_3\bigl(u(x)F(s(x))\bigr)=u(x)^{-2}(F'''-4F')(s(x)).
+\]
+Thus $u e^{2s},u,u e^{-2s}$ form a basis at zero. Only the middle solution has
+zero exponential rate at both ends, and the flux divided by its mean square
+predicts velocity $v=4/m$ with our minus sign.
+
+For any Schwartz function $a$ and $W\ge1$ set
+\[
+ f_{W,t}(x)=W^{-1/2}u(x)a((x-vt)/W).
+\]
+For every fixed $C>0$ we have
+\[
+ \sup_{|t|\le CW}\|U_t f_{W,0}-f_{W,t}\|_2=O_C(W^{-1}).
+\]
+To prove this, let $x(s)$ be the inverse coordinate and set
+$D(s)=\int_0^{x(s)}u(y)^2dy$. Then $D'=u(x(s))^3$ and $D(s)=m x(s)+O(1)$,
+since the finitely many nonconstant terms of $u^2$ have bounded primitives.
+Define
+\[
+ Y(s)=v\int_\R \tfrac14 e^{-2|s-r|}D(r)\,dr .
+\]
+The kernel has integral $1/4$ and is the fundamental solution of $4-\partial_s^2$
+by its derivative jump. Thus $Y(s)=x(s)+O(1)$ since $D$ is Lipschitz and $vm=4$.
+Its first three derivatives are bounded, and $Y'''-4Y'=-v u(x(s))^3$.
+
+Replace $x$ in the argument of $a$ by $Y(s(x))$, calling the resulting packet
+$\widetilde f_{W,t}$. The change costs $O(W^{-1})$ in $L^2$ by the mean value
+theorem and rapid decay. In $(\partial_t-L_3)\widetilde f_{W,t}$ the terms with
+$a'$ cancel by the identity for $Y$. The remainder is
+\[
+ -W^{-1/2}u^{-2}\left(3W^{-2}Y'Y''a''+W^{-3}(Y')^3a'''\right),
+\]
+where the derivatives of $a$ are evaluated at $(Y(s(x))-vt)/W$. Its norm is
+$O(W^{-2})$ uniformly in $t$, since $Y(s(x))-x$ is bounded. Integrating the error
+using unitarity gives the assertion.
+
+In particular, for $a\ne0$ the change in mean position divided by $t$ is
+$v+O(W^{-1})$ at $t=\pm W$. Indeed the squared norms of the model packets tend
+to $m\|a\|_2^2$, and their expectations of $Q/W$ after normalization differ
+from those of the translated envelopes alone by $O(W^{-1})$, by integration by
+parts against the bounded primitive of $u^2-m$. The model and exact packets have
+uniformly bounded $\|Q\,\cdot\,\|_2/W$ on $|t|\le W$. For the latter use the
+fixed-time commutator identity in the proof of Theorem~\ref{thm:velocity}, which
+holds on $D(H)\cap D(Q)$ without a spectral restriction, and the uniform graph
+norm of $f_{W,0}$. Cauchy--Schwarz now transfers the estimate to the exact packets.
+
+\begin{status}
+Added on 2026-12-17. The script \texttt{check\_velocity\_audit.py} verifies the
+coordinate identity symbolically. For
+$u=1+0.28\cos(x+0.3)+0.23\cos(\sqrt2x-0.6)$ and $a(y)=e^{-y^2/2}$ it evolves
+the packets by implicit midpoint with a skew-symmetric difference matrix.
+For $W=8,16,32,64$ and $t=\pm W$ the errors between normalized packets decrease
+from below $0.045$ to below $0.0046$. At $W=64$ the centroid velocity is
+$3.75422$ in either direction of time, compared with $4/m=3.75358$.
+Halving the space or time step separately from $1/8$, or increasing the box
+radius from $32W$ to $40W$, changes the velocity by less than $0.00003$.
+For $u=1$ the error in the velocity at $W=64$ is below $0.0004$.
+The calculation tests the sign and normalization independently of the spectral
+argument. It does not test the infinite-time limit with fixed initial data.
+No priority claim is made.
 \end{status}
 
 \begin{status}
@@ -1789,30 +2545,44 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 
 \begin{thebibliography}{99}
 \bibitem{AF} R. A. Adams and J. J. F. Fournier, \emph{Sobolev Spaces}, 2nd ed., Pure and Applied Mathematics \textbf{140}, Academic Press, Amsterdam, 2003.
+\bibitem{AK97} J. Asch and A. Knauf, \emph{Motion in periodic potentials}, arXiv:cond-mat/9710169.
 \bibitem{AS83} J. Avron and B. Simon, \emph{Almost periodic Schr\"odinger operators, II. The integrated density of states}, Duke Math. J. \textbf{50} (1983), 369--391.
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{BH} H. Behncke and D. B. Hinton, \emph{Eigenfunctions, deficiency indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 425--449. doi:10.1112/plms/pdn002.
 \bibitem{BH13} H. Behncke and D. B. Hinton, \emph{Spectral theory of higher order differential operators by examples}, J. Spectr. Theory \textbf{3} (2013), 361--398. doi:10.4171/JST/48.
+\bibitem{Bo08} J. Bochi, \emph{The multiplicative ergodic theorem of Oseledets}, lecture notes, May 27, 2008.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
 \bibitem{CS83} W. Craig and B. Simon, \emph{Subharmonicity of the Lyaponov index}, Duke Math. J. \textbf{50} (1983), 551--560.
+\bibitem{DMY24} D. Damanik, T. Malinovitch and G. Young, \emph{What is ballistic transport?}, arXiv:2403.19618.
+\bibitem{DT02} D. Damanik and S. Tcheremchantsev, \emph{Power-law bounds on transfer matrices and quantum dynamics in one dimension}, arXiv:math-ph/0206025.
 \bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
 \bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{PartI} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, I: Weyl theory, the $\xi$-function and trace formulas}, draft, 2026.
 \bibitem{PartII} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, II: finite-gap and periodic coefficients}, draft, 2026.
 \bibitem{PartIV} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, IV: coefficients that decay: scattering, embedded eigenvalues and sum rules}, draft, 2026.
 \bibitem{PartV} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, V: the $\xi$-function at one point, double commutation and solitons}, draft, 2026.
+\bibitem{ELS26} B. Eichinger, M. Luki\'c and B. Simanek, \emph{An approach to universality using Weyl $m$-functions}, Ann. of Math. (2) \textbf{203} (2026), 471--510. Numbering as in arXiv:2108.01629.
+\bibitem{GJY23} L. Ge, S. Jitomirskaya and J. You, \emph{Kotani theory, Puig's argument, and stability of the Ten Martini problem}, arXiv:2308.09321.
+\bibitem{GJY26} L. Ge, S. Jitomirskaya and J. You, \emph{The robust Ten Martini problem}, arXiv:2609.15812.
+\bibitem{GK20} L. Ge and I. Kachkovskiy, \emph{Ballistic transport for one-dimensional quasiperiodic Schr\"odinger operators}, arXiv:2009.02896.
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
+\bibitem{Ho13} M. Hochman, \emph{Notes on ergodic theory}, lecture notes, January 27, 2013.
 \bibitem{Is73} K. Ishii, \emph{Localization of eigenstates and transport phenomena in the one-dimensional disordered system}, Progr. Theoret. Phys. Suppl. \textbf{53} (1973), 77--138.
 \bibitem{JM} R. Johnson and J. Moser, \emph{The rotation number for almost periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), 403--438; Erratum, ibid. \textbf{90} (1983), 317--318.
+\bibitem{JNO00} R. Johnson, S. Novo and R. Obaya, \emph{Ergodic properties and Weyl $M$-functions for random linear Hamiltonian systems}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{130} (2000), 1045--1079.
+\bibitem{Kh11} B. Khoruzhenko, \emph{LTCC course on potential theory}, Queen Mary University of London, Spring 2011.
 \bibitem{Ko84} S. Kotani, \emph{Ljaponov indices determine absolutely continuous spectra of stationary random one-dimensional Schr\"odinger operators}, in: Stochastic Analysis (K. It\^o, ed.), North-Holland, Amsterdam, 1984, 225--248.
 \bibitem{KS88} S. Kotani and B. Simon, \emph{Stochastic Schr\"odinger operators and Jacobi matrices on the strip}, Comm. Math. Phys. \textbf{119} (1988), 403--429.
 \bibitem{LSS13} A. W. W. Ludwig, H. Schulz-Baldes, and M. Stolz, \emph{Lyapunov spectra for all ten symmetry classes of quasi-one-dimensional disordered systems of non-interacting Fermions}, J. Stat. Phys. \textbf{152} (2013), 275--304. arXiv:1212.0322.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\bibitem{Mo15} V. Mogilevskii, \emph{On eigenfunction expansions of first-order symmetric systems and ordinary differential operators of
+an odd order}, Integral Equations Operator Theory \textbf{82} (2015), 301--337. arXiv:1307.6741.
+\bibitem{NNO98} S. Novo, C. N\'u\~nez and R. Obaya, \emph{Ergodic properties and rotation number for linear Hamiltonian systems}, J. Differential Equations \textbf{148} (1998), 148--185.
 \bibitem{OC22} F. V. Oliveira and S. L. Carvalho, \emph{Kotani theory for ergodic block Jacobi operators}, Oper. Matrices \textbf{16} (2022), 827--857. arXiv:2105.11524.
 \bibitem{Pa80} L. A. Pastur, \emph{Spectral properties of disordered systems in the one-body approximation}, Comm. Math. Phys. \textbf{75} (1980), 179--196.
 \bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
