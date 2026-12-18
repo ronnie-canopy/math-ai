@@ -99,7 +99,9 @@ spaces (Theorem~\ref{thm:acodd}).
 around a zero exponent, and the multiplicity lies between $1$ and $n-2r$, where $r$ is the number of positive exponents; so it
 is one where all $k$ of them are positive (Proposition~\ref{prop:ipodd}). Where all the exponents vanish, Kotani theory carries
 over: the boundary values of the two Weyl spaces are equal and $B$ is positive definite on them, so the multiplicity is $n$
-(Theorem~\ref{thm:kotaniodd}); the cases in between, $1\le r\le k-1$, are open.
+(Theorem~\ref{thm:kotaniodd}); the cases in between, $1\le r\le k-1$, are open. They follow where the central exponents at $E+i\varepsilon$
+are $O(\varepsilon)$ (Proposition~\ref{prop:window}, after the inequality of Kotani and Simon for exterior powers, with the Gramian over a window in
+place of a source of full rank); numerically this holds in the examples tested.
 \end{enumerate}
 
 \noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas, the
@@ -741,7 +743,7 @@ and $N_+(\lambda)$, and the right one minus the left one is $-ie_n$.
 \begin{theorem}\label{thm:odd}
 Let $C_n=T_n^{n/2}$, where $T_n$ is the positive root of
 $\sum_{m=1}^{n-1}T^{-m}=\frac14\sin^2\frac\pi n\,T$; so $C_3=4.4440\ldots$, $C_5=30.659\ldots$, $C_7=307.12\ldots$, and
-$T_n=2n/\pi+O(1)$ as $n\to\infty$. The following holds for every real $\lambda$ with $|\lambda|\ge C_nM^n$. Let
+$T_n=2n/\pi+O(1)$ as $n\to\infty$. The following holds for every real $\lambda$ with $|\lambda|>C_nM^n$ (so $\lambda\ne0$; at $\lambda=0$ and $M=0$ the solutions are polynomials). Let
 $\mu=\frac12\sin\frac\pi n\,|\lambda|^{1/n}$.
 \begin{enumerate}
 \item[(i)] The space of solutions of $Hu=\lambda u$ is $K^u\oplus K^c\oplus K^{ss}$, of dimensions $k$, $1$, $k$: on
@@ -749,9 +751,9 @@ $K^u$, $e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ 
 $e^{-\mu|x|}w_u$ is bounded on $\R$.
 \item[(ii)] $B$ vanishes on $K^u\times K^u$, on $K^{ss}\times K^{ss}$ and on $K^c\times(K^u\oplus K^{ss})$, it pairs
 $K^u$ with $K^{ss}$ nondegenerately, and for $\varphi\ne0$ in $K^c$ the sign of $B(\varphi,\varphi)$ is $(-1)^k$.
-\item[(iii)] $\varphi$ is bounded. There are constants $C_1\ge C_n$ and $C_2$ that depend only on $n$ such that, if
+\item[(iii)] $\varphi$ is bounded. There are constants $C_1>C_n$ and $C_2$ that depend only on $n$ such that, if
 $|\lambda|\ge C_1M^n$ and $|B(\varphi,\varphi)|=1$, then
-$\bigl|\,n|\lambda|^{(n-1)/n}|\varphi(x)|^2-1\bigr|\le C_2M^2|\lambda|^{-2/n}$ for all $x$. If $|\lambda|\ge Z_nM^n$, where $Z_n$ is defined as $C_n$
+$\bigl|\,n|\lambda|^{(n-1)/n}|\varphi(x)|^2-1\bigr|\le C_2M^2|\lambda|^{-2/n}$ for all $x$. If $|\lambda|>Z_nM^n$, where $Z_n$ is defined as $C_n$
 with $\sin\frac\pi n$ replaced by $\sin\frac\pi n\cdot\rho_0/(1+\rho_0^2)$, $\rho_0=1/(1+2\sqrt k)$, then $\varphi$ has no zeros;
 $Z_3=23.29\ldots$, $Z_5=790.1\ldots$, $Z_7=50869\ldots$.
 \item[(iv)] As $\lambda'\to\lambda$ with $\operatorname{Im}\lambda'>0$, $N_-(\lambda')$ tends to $K^u\oplus K^c$ if $k$ is
@@ -768,7 +770,7 @@ the eigenfunction expansion of Theorem~I.\ref{I-thm:ac}(vi), $|B(\varphi,\varphi
 
 \begin{proof}
 \emph{Scaling.} With $\tilde h_j(x)=s^{n-j}h_j(sx)$ and $\tilde u(x)=u(sx)$, $\tilde H\tilde u=s^n(Hu)(s\,\cdot)$, $\tilde
-M=sM$, and $B$ is multiplied by $s^{n-1}$. So we may take $M\le1$ and $|\lambda|\ge C_n$; then $\|h_j\|_\infty\le1$ for all $j$.
+M=sM$, and $B$ is multiplied by $s^{n-1}$. So we may take $M\le1$ and $|\lambda|>C_n$; then $\|h_j\|_\infty\le1$ for all $j$.
 
 \emph{(i).} Let $\zeta$ be an $n$-th root of $z=-i\lambda$, $\omega=e^{2\pi i/n}$, $\Omega=\operatorname{diag}(\omega^b)$,
 $D=\operatorname{diag}(\zeta^b)$ and $V=(\omega^{ab})$, $0\le a,b\le n-1$. For $w_u=DVv$ the equation becomes
@@ -779,7 +781,7 @@ the real parts $\pm|\zeta|\sin\frac{2\pi j}n$, and $|\sin\frac{2\pi j}n|\ge\sin\
 part at least $\sin\frac\pi n|\zeta|=2\mu$ and $k$ at most $-2\mu$. Since $V/\sqrt n$ is unitary, $\|R_1\|$ is the length of
 the last row of $D^{-1}AD$, which is $\bigl(\sum_{j\le n-2}|h_j|^2|\zeta|^{-2(n-1-j)}\bigr)^{1/2}\le\bigl(\sum_{m=1}^{n-1}T^{-m}\bigr)^{1/2}=:\delta$
 with $T=|\lambda|^{2/n}$. After the shift by $\mu$ or by $-\mu$ the real parts are at least $\gamma=\mu$ or at most $-\gamma$, and
-$\delta<\gamma$ is the inequality that defines $C_n$. From here the proof of Theorem~I.\ref{I-thm:ac}(i) by cones applies word
+$\delta<\gamma$ follows from $|\lambda|>C_n$, since $C_n$ is defined by $\bigl(\sum_mT^{-m}\bigr)^{1/2}=\gamma$ and the left side decreases while $\gamma$ increases with $T$; the inequality must be strict for the cones. From here the proof of Theorem~I.\ref{I-thm:ac}(i) by cones applies word
 for word, with the two shifts.
 
 \emph{(ii).} The vanishing follows from the rates, as in Theorem~I.\ref{I-thm:ac}(ii), since $\mathbf B$ is bounded. In
@@ -868,7 +870,9 @@ $(-1)^k$ of $B(\varphi,\varphi)$, and at $\pm Z_nM^n$ a bounded solution with $\
 not optimal; no lower bound was computed for $n\ge5$. Not tested: coefficients that are not periodic,
 and $n\ge9$. Literature: Gr\'ebert, Guillot and Klopp \cite{GGK} prove the same conclusion for quasi-periodic
 coefficients with Diophantine frequencies, for every odd $n$; Behncke and Hinton \cite{BH} treat decaying coefficients (abstract only; see the status note
-after Theorem~I.\ref{I-thm:ac}). Novelty not checked.
+after Theorem~I.\ref{I-thm:ac}). Novelty not checked. Corrected on 2026-12-17 after an outside review: the inequality
+$|\lambda|\ge C_nM^n$ was made strict, because $C_n$ and $Z_n$ are defined by equalities and the cones need $\delta<\gamma$, and
+because for $M=0$ it admitted $\lambda=0$, where the free solutions are polynomials.
 \end{status}
 
 \subsection*{The expansion of the Green's function, and trace formulas}
@@ -1091,6 +1095,19 @@ a compact set, with $n_\pm$ real roots of the symbol at $\lambda$ for the coeffi
 exponential and oscillating solutions, the solution $e^{\zeta x}$ with $\operatorname{Re}\zeta\ne0$ is $B$-orthogonal to all solutions of the background except $e^{-\bar\zeta x}$, and
 $\dim V_0=\frac12(n-n_-)$, $\dim U_0=\frac12(n-n_+)$: the multiplicity is $\frac12(n_-+n_+)$, two for the step of Theorem~I.\ref{I-thm:acmult}.
 
+\emph{Why at least one channel survives.} For constant coefficients with symbol $\sigma$, so that $He^{ikx}=\sigma(k)e^{ikx}$, the Lagrange identity
+gives $B(e^{ikx},e^{ik'x})=-\frac{\sigma(k)-\sigma(k')}{k-k'}\,e^{i(k-k')x}$. So at a real energy the plane waves $e^{ik_jx}$ with $\sigma(k_j)=\lambda$ are
+$B$-orthogonal, and $B(e^{ik_jx},e^{ik_jx})=-\sigma'(k_j)$ is minus the group velocity: $B$ is the flux. The other solutions come in pairs
+$e^{ikx}$, $e^{i\bar kx}$, each $B$-null and pairing with its partner, so they span planes of signature $(1,1)$. Hence
+$\#\{j:\sigma'(k_j)<0\}-\#\{j:\sigma'(k_j)>0\}=p_+-p_-$: the excess of waves moving one way over those moving the other is fixed by the
+signature of $B$, $\pm1$ for odd order (a polynomial of odd degree crosses each level once more upwards than downwards, or the reverse) and
+$0$ for even order. Theorem~\ref{thm:acodd}(iii) says that this excess survives every bounded perturbation: the radicals $V_0$ and $U_0$ are
+$B$-null subspaces, each of dimension at most $\min(p_+,p_-)$ (the Witt index), so at least $|p_+-p_-|$ directions are left. For Schr\"odinger operators the
+excess is zero, and nothing protects the absolutely continuous spectrum from localization. The analogy with chiral edge channels is only an
+analogy; the statement proved is the rank bound. (Checked exactly for orders $2$ to $8$ by \texttt{check\_flux\_signature.py}, in the
+folder \texttt{spectral/checks}: the plane-wave formula with symbolic coefficients, and the signed count of real roots against the
+signature of $B$ at $30$ energies for each order.)
+
 \begin{status}
 Proved above; added on 2026-12-17. The script \texttt{check\_acmult\_odd.py}, in the folder \texttt{spectral/checks}, tests: (A) exactly,
 over $\mathbb Q(\sqrt2)$, the algebra of (iii) for $n=3,5,7$ with the form $\mathbf B_0$ of Lemma~\ref{lem:odd} and a random congruent form, and
@@ -1159,21 +1176,34 @@ A jet in $F^+_{<0}\cap F^-_{<0}$ is that of a solution that decays exponentially
 an eigenfunction, which (ii) excludes. So $F^+_{<0}+F^-_{<0}$ has dimension $2r$, and the space of (iii), whose jets form
 $F^+_{\le0}\cap F^-_{\le0}=(F^+_{<0}+F^-_{<0})^\perp$, has dimension $n-2r$.
 
-(iv) The equality and the lower bound are Theorem~\ref{thm:acodd}(ii), (iii). For the upper bound we follow
-Proposition~\ref{prop:ip}(iv). By Fubini, (iii) holds for almost every $\omega$ and Lebesgue-almost every $\lambda$; $r$ is measurable,
-since the $\gamma_j$ are pointwise limits. Fix such an $\omega$. The operator $(1+x^2)^{-1/2}(H_\omega-i)^{-1}$ is Hilbert--Schmidt: by
-Lemma~\ref{lem:odd}(i) the resolvent maps $L^2$ boundedly to $W^{n,2}(\R)$, and point evaluation is bounded on $W^{1,2}(\R)$ uniformly in the
-point, so $\int|G_H(x,y,i)|^2dy$, the square of the norm of $f\mapsto((H_\omega-i)^{-1}f)(x)$, is bounded uniformly in $x$. The theorem on
-generalized eigenfunctions \cite[Theorems~C.5.1 to C.5.4]{Si82} then gives, for almost every $\lambda$ with respect to the spectral measure, a
-space $\mathcal E_\lambda$ of solutions of $H_\omega u=\lambda u$ with $\int|u|^2(1+x^2)^{-1}dx<\infty$ whose dimension is the
-multiplicity; as explained in the proof of Proposition~\ref{prop:ip}(iv), the proof there uses only the Hilbert--Schmidt property. As in
-Proposition~\ref{prop:ip}(iv), $|w_u(x)|\le C\|u\|_{L^2(x-1,x+1)}\le C'(1+|x|)$ for $u\in\mathcal E_\lambda$, so
-$\mathcal E_\lambda$ lies in the space of (iii), and $m_\omega(\lambda)\le n-2r(\lambda)$ for Lebesgue-almost every $\lambda$. For $\lambda$ with
+(iv) The equality and the lower bound are Theorem~\ref{thm:acodd}(ii), (iii). For the upper bound we use the density of
+Theorem~\ref{thm:acodd} directly, which avoids the theorem on generalized eigenfunctions used for Proposition~\ref{prop:ip}(iv). By Fubini,
+(iii) holds for almost every $\omega$ and Lebesgue-almost every $\lambda$; $r$ is measurable, since the $\gamma_j$ are pointwise limits. Fix
+such an $\omega$. By Theorem~\ref{thm:acodd}(ii) the matrix $\mathcal K=\mathcal K(\lambda+i0)$ is positive semidefinite for almost every
+$\lambda$, and by Theorem~\ref{thm:acodd}(i), with $x=x'$,
+\[
+\operatorname{Im}G_{H_\omega}(x,x,\lambda+i0)=e_1^T\Phi(x,\lambda)\,\mathcal K\,\Phi(x,\lambda)^*e_1=\sum_{j=1}^n|u_j(x,\lambda)|^2,\qquad
+u_j(x,\lambda)=e_1^T\Phi(x,\lambda)\mathcal K^{1/2}e_j ,
+\]
+and the $u_j(\cdot,\lambda)$ are solutions of $H_\omega u=\lambda u$ whose jets at $0$ span the range of $\mathcal K$. For fixed $x$,
+$G_{H_\omega}(x,x,\cdot)$ is a Herglotz function, so its boundary values satisfy
+$\frac1\pi\int\operatorname{Im}G_{H_\omega}(x,x,\lambda+i0)\,\frac{d\lambda}{1+\lambda^2}\le\operatorname{Im}G_{H_\omega}(x,x,i)=\int|G_{H_\omega}(y,x,i)|^2dy$
+(the resolvent identity), and this is bounded uniformly in $x$, since the resolvent maps $L^2$ boundedly to $W^{n,2}(\R)$ (Lemma~\ref{lem:odd}(i)) and point
+evaluation is bounded on $W^{1,2}(\R)$ uniformly in the point. By Tonelli's theorem
+\[
+\int_\R\frac{d\lambda}{1+\lambda^2}\int_\R\frac{dx}{1+x^2}\sum_j|u_j(x,\lambda)|^2<\infty ,
+\]
+so for almost every $\lambda$ each $u_j(\cdot,\lambda)$ has $\int|u_j|^2(1+x^2)^{-1}dx<\infty$. As in Proposition~\ref{prop:ip}(iv),
+$|w_u(x)|\le C\|u\|_{L^2(x-1,x+1)}\le C'(1+|x|)$ for such solutions, so their jets lie in $F^+_{\le0}\cap F^-_{\le0}$, which has dimension
+$n-2r(\lambda)$ by the proof of (iii). So $\operatorname{rank}\mathcal K\le n-2r(\lambda)$, and $m_\omega(\lambda)\le n-2r(\lambda)$ for almost every
+$\lambda$ by Theorem~\ref{thm:acodd}(ii). For $\lambda$ with
 $r(\lambda)\ge j+1$ this gives $m_\omega(\lambda)<n-2j$; so the set where $m_\omega\ge n-2j$ is contained, up to a null set, in
-$\{r\le j\}$, and the essential closure of $\{r\le j\}$ does not depend on $\omega$, since $r$ does not.
+$\{r\le j\}$, and the essential closure of $\{r\le j\}$ does not depend on $\omega$, since $r$ does not. For $n=3$ the same argument, with
+Theorem~I.\ref{I-thm:acmult} in place of Theorem~\ref{thm:acodd}, gives Proposition~\ref{prop:ip}(iv) again. The solutions $u_j$ are those of
+the theorem on generalized eigenfunctions, obtained here from the boundary values of the Green's function.
 \end{proof}
 
-For $n=3$ this is Proposition~\ref{prop:ip} together with Theorem~I.\ref{I-thm:acmult}. At high energy, $|\lambda|\ge C_nM^n$, the cones of
+For $n=3$ this is Proposition~\ref{prop:ip} together with Theorem~I.\ref{I-thm:acmult}. At high energy, $|\lambda|>C_nM^n$, the cones of
 Theorem~\ref{thm:odd}(i) give $\gamma_k\ge\mu>0$, so $r=k$ and $m_\omega=1$, as Theorem~\ref{thm:odd}(v) says. By (iv),
 $\dim V_0+\dim U_0\ge2r(\lambda)$ almost everywhere. Equality, so that $m_\omega=n-2r$ almost everywhere, is the counterpart of
 the strip theorem of Kotani and Simon \cite[Theorems~5.4 and 7.2]{KS88}, and of Theorem~\ref{thm:kotani} and Corollary~\ref{cor:mult3} for
@@ -1194,7 +1224,9 @@ $100/\varepsilon$, converged to $10^{-6}$ (a second start at three quarters of t
 only about $\varepsilon/4$): it lies in $[1,n-2r]$, and in all six cases it is
 $n-2r$ (ranks $5$, $3$, $1$, $3$, $1$, $1$). This agrees with the equality left open above, but is no evidence at energies where it might
 fail. Not tested: the dimension count of (iii) directly, and $n\ge7$. Kingman's and Oseledets' theorems are used without reference, as in
-Proposition~\ref{prop:ip}. Gr\'ebert, Guillot and Klopp \cite{GGK} (read in full; see the introduction) prove, for quasi-periodic
+Proposition~\ref{prop:ip}. On 2026-12-17, after a proposal in an outside review, the proof of the upper bound in (iv) was changed: it now
+reads the solutions off the density $\mathcal K$ of Theorem~\ref{thm:acodd} with Tonelli's theorem, instead of using the theorem on generalized
+eigenfunctions \cite[Section~C5]{Si82}, which the earlier proof applied beyond the Schr\"odinger case in which it is stated. Gr\'ebert, Guillot and Klopp \cite{GGK} (read in full; see the introduction) prove, for quasi-periodic
 analytic coefficients with Diophantine frequencies, that the spectrum is absolutely continuous and simple at high energy for every odd
 order, and for $n=3$ near averaged operators with one real characteristic root; this is consistent with the case $r=k$ of (iv), which gives
 multiplicity one for all ergodic coefficients there but says nothing about singular spectrum. Beyond this the literature on ergodic operators
@@ -1358,7 +1390,8 @@ Borg--Marchenko theorem of order $n$ is available, which Theorem~I.\ref{I-thm:lo
 $n\ge5$ ($r=1$ at $\lambda=2.5$ in the test of Proposition~\ref{prop:ipodd}), the equality $m_\omega=n-2r$ is open. Kotani and Simon prove the
 counterpart for the strip by inequalities for the eigenvalues of $\operatorname{Im}M_\pm$ \cite[Theorems~6.5 and~6.6]{KS88}, obtained through
 exterior powers from the equation $Y'=-\operatorname{Im}E-XY-YX$ for $Y=\operatorname{Im}M_+$ \cite[(6.6C)]{KS88}, whose term
-$\operatorname{Im}E$ has full rank; here $\Gamma_V'$ has rank one, and the argument does not carry over as it stands.
+$\operatorname{Im}E$ has full rank; here $\Gamma_V'$ has rank one, and the argument does not carry over as it stands. Proposition~\ref{prop:window}
+below replaces the rank-one source by an integral over a window and reduces the question to the size of the central exponents near the real axis.
 
 \begin{status}
 Proved above; added on 2026-12-17. The script \texttt{check\_kotani\_odd.py}, in the folder \texttt{spectral/checks} (110~s), tests:
@@ -1381,6 +1414,90 @@ come from orbits of length $100/\varepsilon$, converged to $5\cdot10^{-7}$. Not 
 of Proposition~\ref{prop:ipodd}, and the subharmonicity of $T$. Literature: the proof follows Simon \cite{Si83} and Theorem~\ref{thm:kotani};
 Kotani and Simon \cite{KS88} (Sections~6 and~7 read again on 2026-12-17) treat the strip, with a symplectic form. Kotani theory for scalar
 operators of higher order was not searched. Novelty not checked.
+\end{status}
+
+\subsection*{The cases in between: a reduction}
+The rank-one source $\Gamma_V'=2\varepsilon W^*e_1e_1^TW$ becomes a source of full rank over a window of positive length, since no
+solution vanishes on an interval. With it, the inequality of Kotani and Simon \cite[Theorem~6.5]{KS88} for the exterior powers carries
+over, and it reduces the open equality to a statement about the exponents near the real axis. For $\operatorname{Im}\lambda=\varepsilon>0$ let
+$\kappa_1(\lambda)\ge\dots\ge\kappa_{p_+}(\lambda)$ be the Lyapunov exponents of the cocycle $\Phi(x,\lambda,\omega)$ restricted to the
+subspaces $V(\lambda,T_x\omega)=\Phi(x,\lambda,\omega)V(\lambda,\omega)$: by Kingman's theorem $\frac1x\log\|\wedge^\ell\Phi(x,\lambda,\omega)|_V\|$
+tends almost surely to a constant, $\kappa_1+\dots+\kappa_\ell$. In the same way let $\kappa^U_1\ge\dots\ge\kappa^U_{p_+}$ be the exponents of
+$\Phi(x,\bar\lambda,\omega)$ on $U(\bar\lambda,T_x\omega)$ as $x\to-\infty$. For $L>0$ let $O(\omega)=\int_0^LW^*e_1e_1^TW\,dy$, with $W$ the jets of a
+basis of $N_-(\lambda)$, and let $\rho_1\ge\dots\ge\rho_{p_+}$ be the eigenvalues of $\Gamma_V^{-1}O$, which do not depend on the basis.
+
+\begin{proposition}\label{prop:window}
+\begin{enumerate}
+\item[(i)] For $\ell=0,\dots,p_+$,
+\[
+2L\,(\kappa_{\ell+1}+\dots+\kappa_{p_+})\ \ge\ \mathbb E\Bigl[\,\sum_{i>\ell}\log(1+2\varepsilon\rho_i)\Bigr],
+\]
+with equality for $\ell=0$, where both sides are $2L\operatorname{Re}w(\lambda)$. The same holds for $U$, with $\kappa^U$ and the window $[-L,0]$.
+\item[(ii)] Let $E$ be real, $j=r(E)$, and suppose that along a sequence $\varepsilon_m\downarrow0$ the sums
+$\kappa_{j+1}+\dots+\kappa_{p_+}$ and $\kappa^U_{j+1}+\dots+\kappa^U_{p_+}$ at $E+i\varepsilon_m$ are at most $C\varepsilon_m$. Then for
+$P$-almost every $\omega$ at which the limits $V(E+i0)$, $U(E+i0)$ of Theorem~\ref{thm:acodd}(i) exist, $\dim V_0\le j$ and $\dim U_0\le j$. So if
+the condition holds at almost every $E$ with $1\le r(E)\le k-1$, then $m_\omega=n-2r$ almost everywhere, for $P$-almost every $\omega$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $W(x)=\Phi(x,\lambda,\omega)W(0)$ with orthonormal columns $W(0)$, and $\Gamma(x)=W(x)^*\mathbf B(x)W(x)$. By the proof of
+Theorem~\ref{thm:kotaniodd}, $cW^*W\le\Gamma\le\|\mathbf B\|W^*W$ with $c>0$ independent of $x$ and $\omega$, so $\frac1x\log\|\wedge^\ell\Gamma(x)\|\to
+2(\kappa_1+\dots+\kappa_\ell)$; and $\Gamma'=2\varepsilon W^*e_1e_1^TW$, so $\Gamma(x+L)=\Gamma(x)+2\varepsilon O(T_x\omega)$ in these bases, that is
+\[
+\Gamma(x+L)=\Gamma(x)^{1/2}\bigl(1+2\varepsilon R\bigr)\Gamma(x)^{1/2},\qquad R=\Gamma(x)^{-1/2}O\,\Gamma(x)^{-1/2},
+\]
+and $R$ has the eigenvalues $\rho_i(T_x\omega)$. Since $\|\wedge^\ell(A\,Y\!A^*)\|\le\|\wedge^\ell A\|^2\|\wedge^\ell Y\|$,
+\[
+\log\|\wedge^\ell\Gamma(x+L)\|\le\log\|\wedge^\ell\Gamma(x)\|+\sum_{i\le\ell}\log\bigl(1+2\varepsilon\rho_i(T_x\omega)\bigr),
+\]
+with equality for $\ell=p_+$, where the norms are determinants. The $\rho_i$ are bounded, since $O\le C_LW^*W$ by the local bound for solutions
+used in the proof of Theorem~\ref{thm:kotaniodd}. Summing over $x=0,L,\dots,(N-1)L$, dividing by $NL$ and taking expectations (Birkhoff's
+theorem for $T_L$, which need not be ergodic, and dominated convergence) gives $2L(\kappa_1+\dots+\kappa_\ell)\le\mathbb E[\sum_{i\le\ell}\log(1+2\varepsilon\rho_i)]$,
+with equality for $\ell=p_+$, where the left side is $2L\operatorname{Re}w$ by the proof of Theorem~\ref{thm:kotaniodd}(i). Subtracting gives (i).
+For $U$ the same argument applies to $x\to-\infty$, since $\Gamma_U'=-2\varepsilon W_U^*e_1e_1^TW_U$.
+
+(ii) By (i) with $\ell=j$ and $\log(1+t)\ge t/(1+t)$, the functions $F_m=\sum_{i>j}\rho_i/(1+2\varepsilon_m\rho_i)$ at $E+i\varepsilon_m$ satisfy
+$\mathbb E[F_m]\le LC$, so by Fatou's lemma $\liminf_mF_m(\omega)<\infty$ for almost every $\omega$. Fix such an $\omega$ at which the limits exist,
+and suppose that $\dim V_0\ge j+1$. Choose bases $W_m$ of $V(E+i\varepsilon_m)$ that converge to an orthonormal basis $W_\infty$ of $V(E+i0)$.
+Then $\Gamma_V\to W_\infty^*\mathbf BW_\infty$, which has a kernel of dimension at least $j+1$, so at least $j+1$ eigenvalues of $\Gamma_V$ tend
+to zero; and $O\to\int_0^LW_\infty^*\Phi(y,E)^*e_1e_1^T\Phi(y,E)W_\infty\,dy$, which is positive definite, because a solution that vanishes on
+$[0,L]$ is zero. So $O\ge o>0$ for large $m$, $\Gamma_V^{-1/2}O\,\Gamma_V^{-1/2}\ge o\,\Gamma_V^{-1}$, and $\rho_{j+1}\to\infty$ by the min-max principle.
+Then $F_m\ge\rho_{j+1}/(1+2\varepsilon_m\rho_{j+1})\ge\frac13\min(\rho_{j+1},\varepsilon_m^{-1})\to\infty$, a contradiction. So $\dim V_0\le j$,
+and in the same way $\dim U_0\le j$. With Proposition~\ref{prop:ipodd}(iv), $m_\omega=n-\dim V_0-\dim U_0=n-2j$.
+\end{proof}
+
+For $j=0$ the condition is $\operatorname{Re}w(E+i\varepsilon)=O(\varepsilon)$, which the proof of Theorem~\ref{thm:kotaniodd}(ii) derives from
+$\partial_\varepsilon\operatorname{Re}w=\operatorname{Im}\mathbb E[G]$: $\operatorname{Re}w$ is harmonic, and its derivative is the imaginary part of a Herglotz
+function. For $1\le j\le k-1$ the sum $\kappa_{j+1}+\dots+\kappa_{p_+}=\operatorname{Re}w-(\kappa_1+\dots+\kappa_j)$ is the difference of a harmonic and a
+subharmonic function, and no such identity is available. Kotani and Simon avoid the question on the strip \cite[Theorem~6.6]{KS88} with the
+monotonicity of $\operatorname{Im}M_\pm(E+i\varepsilon)/\varepsilon$ in $\varepsilon$, a property of the Weyl matrices of the two half-line problems,
+which are Herglotz functions. Here the minimal operator on a half line has the deficiency indices $p_+$ and $p_-$, which differ, so it has no
+self-adjoint restriction and there are no half-line Weyl functions of this kind. A replacement for this step would complete the theory.
+
+\begin{status}
+Proved above; added on 2026-12-17, after a proposal in an outside review (the integrated Gramian over a window). The script
+\texttt{check\_window\_odd.py}, in the folder \texttt{spectral/checks} (30~s on seven cores), tests for $n=5$ with the quasi-periodic coefficients of
+the test of Proposition~\ref{prop:ipodd} (no closed form): (A) at $\lambda=2.5+0.25i$ ($r(2.5)=1$), over $400$ windows of length one, the identity
+$\Gamma(x+L)=\Gamma(x)+2\varepsilon O$ to $8\cdot10^{-6}$ (quadrature), $\kappa=(0.3975,0.0212,0.0073)$, and (i): $0.8519$ against $0.8561$ for
+$\ell=0$ (equality up to the boundary terms of the orbit), $0.0570\ge0.0194$ for $\ell=1$, $0.0147\ge0.0006$ for $\ell=2$. (B) The condition of
+(ii) at energies with $r=1$, through $\kappa_2+\kappa_3=\gamma_2+\gamma_3$ at $E+i\varepsilon$ ($V$ is the sum of the three fastest Oseledets
+spaces there; $\gamma_3>0>\gamma_4$ is checked), computed by QR steps over $[2000,4000]$ on one orbit, with the bias of the exponents that vanish at
+$\varepsilon=0$ (about $4\cdot10^{-4}$) subtracted: $(\gamma_2+\gamma_3)/\varepsilon=0.112$, $0.112$, $0.111$, $0.108$, $0.100$ for
+$\varepsilon=0.08,\dots,0.005$ at $E=2.5$ (weak coefficients), and $0.223$, $0.225$, $0.228$ for $\varepsilon=0.04$, $0.02$, $0.01$ at $E=0.5$ (strong
+coefficients), where a law $c\sqrt\varepsilon$ would change the ratio by factors $4$ and $2$. So the condition of (ii) holds in these examples, as
+far as numbers can show; with the test of Proposition~\ref{prop:ipodd}, which found rank $n-2r$ at these energies, this is consistent. Not tested:
+the exponents $\kappa^U$ (by the duality $\Phi(x,\bar\lambda)=\mathbf B(x)^{-1}\Phi(x,\lambda)^{-*}\mathbf B$ they should be the $\kappa_i$; not proved
+here). That the half-line problem has no self-adjoint restriction is the count of Lemma~\ref{lem:odd}(iii); whether some other monotone
+quantity (for instance the full-line matrix of the Green's function at a point, whose imaginary part divided by $\varepsilon$ is monotone) can replace
+\cite[Theorem~6.6]{KS88} was not settled. Two attempts to supply the rate (2026-12-17) stopped at the following points. (1) The function
+$t=\operatorname{Re}w-(\kappa_1+\dots+\kappa_j)$ is nonnegative on the upper half plane, and superharmonic there if $\kappa_1+\dots+\kappa_j$ is the
+sum of the $j$ largest exponents of the full cocycle, which is subharmonic by the argument of Craig and Simon \cite[Theorems~1.3 and~1.4]{CS83}
+(that $V$ carries the $p_+$ largest exponents was checked numerically, not proved). Its boundary value is zero at almost every $E$ with $r(E)=j$
+if $\operatorname{Re}w(E+i0)=\gamma_1(E)+\dots+\gamma_j(E)$, a Thouless-type identity proved here only for $n=3$. But a boundary value zero does
+not give a rate: the Poisson integral $t$ of a measure $\nu$ satisfies $t(E+i\varepsilon)/\varepsilon\to\frac1\pi\int d\nu(s)/(s-E)^2$, by
+monotone convergence, which can be infinite. (2) The matrix $\mathcal K(E+i\varepsilon)/\varepsilon$ is monotone, but its rank at
+$\varepsilon=0$ is the multiplicity itself, and no inequality was found that links it to $\kappa_{j+1}+\dots+\kappa_{p_+}$. Novelty not checked.
 \end{status}
 
 \begin{status}

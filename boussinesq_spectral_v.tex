@@ -40,7 +40,8 @@ with $q_1$ real and $q_0=ip$ purely imaginary, and let $\xi$ be its $\xi$-functi
 as in Part I. We ask what $\xi(\cdot,x_0)$ at one point determines. It never sees the reflection about $x_0$.
 Up to this reflection it determines coefficients of genus one and a soliton on a constant background; for a nonsingular
 curve of genus $g\ge3$ it leaves in general $2^g$ choices, all real and bounded, and we characterize the divisors that
-give real bounded coefficients. Among all bounded coefficients it determines nothing: a transformation of double
+give real bounded coefficients. Among all bounded coefficients it does not determine the coefficients, even up to the
+reflection, although it determines their values and derivatives at $x_0$ by the trace formulas of Part I: a transformation of double
 commutation type with a non-real spectral parameter gives, for every pair of coefficients, infinitely many others with
 the same $\xi$ at $x_0$ and a unitarily equivalent operator. The same transformation inserts embedded eigenvalues and
 gives $N$ solitons on any background of finite genus, with $2^{g+N}$ choices for given $\xi(\cdot,x_0)$.
@@ -901,7 +902,10 @@ $+\infty$. So $\phi=\tau\omega$ and $Ug=h$. The range of the isometry $U$ is clo
 Let $g$ be smooth with compact support. The Lagrange identity gives
 $\int_x^\infty\bar f\,Hg\,dy=\bar\lambda_0\phi-i\,B(g,f)$ with $\phi=\int_x^\infty\bar fg\,dy$, so \eqref{eq:sharp} with $Y=\phi$ is
 $H^\sharp Ug=UHg$. Here $Ug$ is smooth, vanishes to the right of the support of $g$, and is a multiple of $f/\tau$ to the left of it; and $f/\tau$ is
-square integrable near $-\infty$ with all its derivatives, since $\int_{-\infty}^x|f|^2\tau^{-2}=1/\tau(x)$ and by the estimate above. So
+square integrable near $-\infty$ with all its derivatives. Indeed, by the estimate above in its local form,
+$|f^{(j)}(y)|^2\le C\int_y^{y+1}|f|^2$, and since $\tau$ decreases, $\int_y^{y+1}|f|^2\tau(y)^{-2}\le\int_y^{y+1}|f|^2\tau^{-2}$; by Fubini's theorem
+$\int_{-\infty}^x|f^{(j)}|^2\tau^{-2}\le C\int_{-\infty}^{x+1}|f|^2\tau^{-2}=C/\tau(x+1)$. The derivatives of $f/\tau$ are sums of the
+$f^{(j)}/\tau$ times polynomials in the bounded quotients $f^{(a)}\overline{f^{(b)}}/\tau$. So
 $Ug\in W^{3,2}(\R)$. The operators $UHU^{-1}$ and $H^\sharp$ are self-adjoint (Lemma~I.\ref{I-lem:sa}) and agree on the image under $U$ of the
 functions of compact support, which are a core of $H$. So $H^\sharp\supseteq UHU^{-1}$, and self-adjoint operators that extend
 each other are equal.
@@ -1183,7 +1187,7 @@ one and so excludes these solitons). So Proposition~\ref{prop:nsolitons}(i) is k
 example \eqref{eq:example}, or the statements about $\xi$ at one point; the search was short, and nothing is claimed as new.
 The example has $p=0$, so that $L_3=\partial^3+q_1\partial+\frac12q_{1,x}$ is the operator of the Kaup--Kupershmidt equation; its
 periodic solutions were not searched. Open: a description of all bounded coefficients with a commuting operator and a curve of genus zero;
-and the set of all bounded coefficients with a given $\xi(\cdot,x_0)$.
+and the set of all bounded coefficients with a given $\xi(\cdot,x_0)$. On 2026-12-17, after an outside review, the step $Ug\in W^{3,2}(\R)$ in the proof of (i) was written out (the pointwise bound $|f^{(j)}|^2\le C\tau$ alone gives only $\int\tau^{-1}$, which can diverge; the local form of the bound and Fubini's theorem give $C/\tau(x+1)$).
 \end{status}
 
 \subsection*{Solitons on a background of positive genus}

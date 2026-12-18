@@ -712,7 +712,7 @@ v'=\bigl(\mathsf E-\lambda\mathsf Y-\tfrac12q_1\mathsf X-p\,\mathsf Y\bigr)v,
 \]
 without derivatives of $q_1$, and the Lagrange form is $B_0(v,w)=v_3\bar w_1-v_2\bar w_2+v_1\bar w_3$, with constant coefficients. The three matrices lie
 in the Lie algebra $\mathfrak g$ of the group $G$ of the complex matrices of determinant one that preserve $B_0$; $G$ is
-isomorphic to $SU(1,2)$, connected and simple, and $\dim\mathfrak g=8$. So for real $\lambda$ the transfer matrix of \eqref{eq:canonical} between two points is in $G$. Outside the support of
+isomorphic to $SU(1,2)$, connected, with simple Lie algebra $\mathfrak g$ (its centre, the cube roots of unity, is finite), and $\dim\mathfrak g=8$. So for real $\lambda$ the transfer matrix of \eqref{eq:canonical} between two points is in $G$. Outside the support of
 $q_1$ the jets are the usual ones.
 
 \begin{theorem}\label{thm:control}
@@ -728,6 +728,9 @@ $D(\lambda_1),\dots,D(\lambda_N)$ can be prescribed arbitrarily in $\C$.
 which all numbers of the set are eigenvalues of $H$.
 \end{enumerate}
 \end{theorem}
+
+The size of $q_1$ and $p$ is not bounded in the theorem, and it cannot be: with $|q_1|,|p|\le K$ on $(-a,a)$ the transfer
+matrices have norm at most $e^{2a(1+|\lambda_j|+2K)}$, since $\mathsf E$, $\mathsf X$, $\mathsf Y$ have norm one; so for $g_j$ of large norm, or small $a$, $K$ must be large.
 
 \begin{proof}
 (ii) and (iii) follow from (i). By Proposition~\ref{prop:cs}(i) and \eqref{eq:Bfree}, the condition on $(D_j,\alpha_j,\beta_j)$ says that the jet at $a$ of

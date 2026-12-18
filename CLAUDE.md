@@ -101,11 +101,13 @@ Read README.md first. It says what each file is and how to run things.
   - **II** finite-gap and periodic: periodic, genus one, commuting operator, convergence, spectral resolution (2); the three
     sheets (3); averages over a period, Proposition 4.1 (4); Lemma 5.1 and Theorem 5.2: zeros of N(., x) = McKean's three-point
     eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant; Theorem 5.3: their
-    asymptotics to all orders (x-independent), simplicity, zeros of E_M in pairs near them, product formula for D (5);
+    asymptotics to all orders (x-independent), simplicity, zeros of E_M in pairs near them, product formulas for D, E_M and
+    e_3; Proposition 5.4: small coefficients, to first order mu_n(x) runs on an ellipse whose foci are the two zeros of E_M (5);
     non-self-adjoint (6).
   - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
     {gamma = 0} 2.6 (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
-    ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish (4).
+    ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
+    Proposition 4.4: the intermediate cases reduced to a rate of the central exponents (4).
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3).
@@ -128,7 +130,9 @@ Read README.md first. It says what each file is and how to run things.
   Yafaev); Proposition V.2.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
   Korotyaev). Theorem III.2.5 (a.c. spectrum R for ergodic H) has an analogue stated without proof for U(N,M) Dirac operators by
   Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
-  where their (1.13) has 4 p_0^2/(3 nu n): constant coefficients settle it; the remark says so politely. Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
+  where their (1.13) has 4 p_0^2/(3 nu n): constant coefficients settle it; the remark says so politely. The leading splitting of the pairs of zeros of E_M is in
+  Badanin-Korotyaev arXiv:1112.4973 (JDE 253, 2012), Theorem 1.1(iii); Proposition II.5.4 adds the ellipse and points out that
+  their (1.15) lost a factor 1/sqrt 3 which the last lines of their proof contain. Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
   to 1.3; the draft says so politely.
 
 ## Open, for RD
@@ -160,8 +164,8 @@ Read README.md first. It says what each file is and how to run things.
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
   nothing larger);
   whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
-  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Kotani-Simon's exterior-power argument for the strip needs a full-rank mass term, here it has rank one); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
-  zeros of the entire function of Proposition II.3.2;
+  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Proposition III.4.4 (2026-12-17) reduces it, by the Gramian over a window, to: the central exponents kappa_{r+1} + ... + kappa_{p_+} at E + i eps are O(eps); numerically true in the examples; Kotani-Simon get this step from the monotonicity of the half-line Herglotz Im M/eps, which odd order lacks); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  the splitting of the pairs of zeros of E_M for fixed coefficients beyond first order (gap lengths; Proposition II.5.4 is first order);
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in
   `notes/history.md`).

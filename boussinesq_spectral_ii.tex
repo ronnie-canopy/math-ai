@@ -96,9 +96,11 @@ the discriminant of the monodromy matrix, summed over the discs $|\lambda|<(2\pi
 $\lim_m(\sum\mu_j(x)-\frac12\sum\varepsilon_l)=p(x)+\frac i6q_{1,x}(x)$, the absolute form of their formula, which compares two
 points $x$. For large $|n|$ the eigenvalue $\mu_n(x)$ near $i(2\pi n/\sqrt3)^3$ is simple, it has an asymptotic expansion to
 every order whose coefficients are averages over a period and do not depend on $x$, two zeros of the discriminant lie
-within $O(n^{-K})$ of it, and the characteristic function is a product over the $\mu_n(x)$. The expansion has no term in
+within $O(n^{-K})$ of it, and the characteristic function is a product over the $\mu_n(x)$; so are the
+discriminant and the product of the three sheets, as for finite-gap coefficients. The expansion has no term in
 $1/n$, while (1.13) of Badanin and Korotyaev \cite{BK2} has one; for constant coefficients the exact eigenvalues have
-none.
+none. For small coefficients (Proposition~\ref{prop:threepointsmall}), to first order, $\mu_n(x)$ runs around an ellipse
+whose foci are the two zeros of the discriminant near it, as the Dirichlet eigenvalues of Hill's equation run through a gap.
 \item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
 periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
 \end{enumerate}
@@ -949,11 +951,10 @@ size, negative at the 5 points with three multipliers of modulus one and positiv
 values in (iii) hold to $2\cdot10^{-7}$, with $G_H$ at $\lambda+10^{-7}i$. Two zeros of $\mathcal N(\cdot,0.3)$ were
 found by the secant method, $\mu=1.30932+9.63094i$ and $\mu=4.32830+33.24410i$; at each, the first component of a
 Floquet jet at $\mu$ or at $\bar\mu$ is zero to $2\cdot10^{-14}$. Part (iv) was tested before, in part D of the same
-script (see the status of Proposition~\ref{prop:sheets}). Not done: whether the curve of multipliers is irreducible;
-a product formula for $e_3$ in terms of the zeros of $\mathcal N(\cdot,x)$ and of $\mathcal E_{\mathbf M}$ (their
-count and power sums, the counterpart of Proposition~\ref{prop:sheets}(ii), are Theorem~\ref{thm:threepoint}, and the
-product formula for $\mathfrak D$, a factor of $\mathcal N$, is Theorem~\ref{thm:threepointasym}(iv), both added on
-2026-12-17); a statement like Proposition~\ref{prop:sheets}(v). Not compared with the
+script (see the status of Proposition~\ref{prop:sheets}). The counterpart of Proposition~\ref{prop:sheets}(ii) for
+the zeros of $\mathcal N(\cdot,x)$ and of $\mathcal E_{\mathbf M}$ (count, power sums and a product formula for $e_3$)
+is Theorems~\ref{thm:threepoint} and~\ref{thm:threepointasym}(v), added on 2026-12-17. Not done: whether the curve of
+multipliers is irreducible; a statement like Proposition~\ref{prop:sheets}(v). Not compared with the
 Lyapunov function of Badanin and Korotyaev \cite{BK3}. Novelty not checked.
 \end{status}
 
@@ -1476,6 +1477,15 @@ $q_1=p=0$:
 \mathfrak D_0(\lambda)=\prod_{n\ge1}\Bigl(1+\frac{\lambda^2}{t_n^6}\Bigr)=\prod_{1\le j<k\le3}\frac{\sinh s_{jk}}{s_{jk}},
 \qquad s_{jk}=\tfrac12(\omega^{k-1}-\omega^{j-1})\zeta .
 \]
+\item[(v)] With the zeros $\varepsilon_l$ of $\mathcal E_{\mathbf M}$ and $\nu_j(x)$ of $\mathcal N(\cdot,x)$, with
+multiplicity, locally uniformly in $\lambda$,
+\[
+\mathcal E_{\mathbf M}(\lambda)=27\lim_{m\to\infty}\frac{\prod_{|\varepsilon_l|<R_m}(\varepsilon_l-\lambda)}{\prod_{n=1}^mt_n^{12}},
+\qquad
+e_3(\lambda,x)=\frac i{27}\lim_{m\to\infty}\frac{\prod_{|\nu_j(x)|<R_m}(\nu_j(x)-\lambda)}{\prod_{|\varepsilon_l|<R_m}(\varepsilon_l-\lambda)},
+\]
+where $e_3=\prod_k\mathcal G(P_k,x)$ is the product of the three sheets of Proposition~\ref{prop:persheets}. For
+$q_1=p=0$, $\mathcal E_{\mathbf M}=27\lambda^2\mathfrak D_0(\lambda)^2$.
 \end{enumerate}
 \end{theorem}
 
@@ -1577,6 +1587,20 @@ $|\mu^0_n-\lambda|\ge R_m-t_{|n|}^3\ge c\,m^2(m+\frac12-|n|)$, so
 So $k_m\to1$ uniformly on compact sets. The product $\prod_n(\mu_n-\lambda)/(\mu^0_n-\lambda)$ converges absolutely
 because $\sum|\mu_n-\mu^0_n|/|n|^3<\infty$, and the first form follows from the second because
 $\mathfrak D_0(\lambda)\prod_{0<|n|\le m}(\mu^0_n-\lambda)^{-1}\prod_{n\le m}t_n^6=\prod_{n>m}(1+\lambda^2/t_n^6)\to1$.
+
+(v) For $q_1=p=0$, $\mathcal E_{\mathbf M}=\operatorname{Vand}(e^{\omega^{k-1}\zeta})^2=(v_0\zeta^3\mathfrak D_0)^2
+=27\lambda^2\mathfrak D_0^2$, with the double zeros $0$ and $\mu^0_n$. By Theorem~\ref{thm:threepoint}(ii) and part (iii), for
+$|n|\ge n_0$ the two zeros of $\mathcal E_{\mathbf M}$ in $U_n$ are all its zeros in $R_{|n|-1}<|\lambda|<R_{|n|}$; label
+them $\varepsilon_{n,1},\varepsilon_{n,2}$, and the $4n_0-2$ zeros in $|\lambda|<R_{n_0-1}$ as
+$\varepsilon_{n,1},\varepsilon_{n,2}$, $|n|<n_0$, in any way, with $\mu^0_0=0$. By (ii) and (iii),
+$|\varepsilon_{n,k}-\mu^0_n|=O(|n|)$. On $|\lambda|=R_m$, $\mathcal E_{\mathbf M}/\mathcal E_0=1+O(R_m^{-1/3})$ (proof of
+Theorem~\ref{thm:threepoint}(ii)), and the rest of the proof of (iv) applies to
+$\prod_{|n|\le m,\,k}(\varepsilon_{n,k}-\lambda)/(\mu^0_n-\lambda)$; since
+$\prod_{|n|\le m}(\mu^0_n-\lambda)^2=\lambda^2\prod_{n\le m}(t_n^6+\lambda^2)^2$, the limit is the first formula. By
+Proposition~\ref{prop:persheets} and Lemma~\ref{lem:threepoint}(i),
+$e_3=i\mathcal N/\mathcal E_{\mathbf M}$ and $\mathcal N(\lambda,x)=\mathfrak D(\lambda,x)\overline{\mathfrak D(\bar\lambda,x)}$;
+by (iv), $\overline{\mathfrak D(\bar\lambda,x)}=\lim_m\prod_{|\mu_j|<R_m}(\bar\mu_j-\lambda)/\prod_{n\le m}t_n^6$, and the
+zeros of $\mathcal N(\cdot,x)$ are the $\mu_j(x)$ and the $\bar\mu_j(x)$. Dividing gives the second formula.
 \end{proof}
 
 For constant coefficients, $u=\sum_la_le^{k_lx}$ with the three roots $k_l$ of $k^3+q_1k+q_0=z$, and the three-point
@@ -1592,10 +1616,13 @@ with (ii) (for smooth coefficients the Fourier coefficients are $O(n^{-K})$). Th
 which satisfy their hypotheses, the exact equation has no term in $1/t_n$ (with $q_1=2$, $q_0=0$ and $n=40$,
 $(-i\mu_n-t_n^3+2t_n)\,t_n=-2.8\cdot10^{-5}$, while $\langle q_1\rangle^2/3=1.33$), and the numerical tests below exclude
 it for variable coefficients too; we have not found where the computation in their Section 7 differs from ours. The
-proof of Theorem~\ref{thm:threepointasym} uses the reality of $q_1$ and $p$ nowhere, and neither do the parts of
+proof of Theorem~\ref{thm:threepointasym}(i) to (iv), and of the formula for $\mathcal E_{\mathbf M}$ in (v), uses the
+reality of $q_1$ and $p$ nowhere (the formula for $e_3$ uses it, through Lemma~\ref{lem:threepoint}(i)), and neither do the parts of
 Lemma~\ref{lem:threepoint}(ii), (iii) and of Theorem~\ref{thm:threepoint}(i), (ii) that it uses (the first formula of (i)
 and the count of $\mathcal Z(x)$); so the theorem holds for smooth complex $q_1$, $q_0$ of period $1$, among them the
-real $q_0$ of \cite{BK2}, with $ip$ replaced by $q_0$. Part (iv) is the counterpart of the product formula for the
+real $q_0$ of \cite{BK2}, with $ip$ replaced by $q_0$. Part (v) is the counterpart of Proposition~\ref{prop:sheets}(ii), where for a curve
+$e_3=\frac i{27}\mathcal M/\mathcal E$ with polynomials $\mathcal M$ and $\mathcal E$; here the polynomials are replaced by
+the products over the discs. Part (iv) is the counterpart of the product formula for the
 Dirichlet characteristic function of Hill's equation, and (iii) of the fact that the Dirichlet eigenvalues lie in the
 gaps, whose ends approach each other. Since the zeros of $\mathcal E_{\mathbf M}$ come in pairs close to the
 $\mu_n(x)$, the sums in Theorem~\ref{thm:threepoint}(iii), grouped by annuli $R_{m-1}<|\lambda|<R_m$, converge
@@ -1620,15 +1647,122 @@ $7\cdot10^{-10}$ at $|n|=5$ in the first example and at most $7.3\cdot10^{-9}$ a
 of $|\mu_{14}|$, the precision of the computation; $|\mu_n(x)-\mu_n(x')|$ is $4\cdot10^{-2}$, $7\cdot10^{-11}$ at
 $|n|=2,5$ in the first example and at most $1.3\cdot10^{-8}$ at $|n|=14$. For (iii): at $\mu_n(x)$ the two multipliers of
 equal size agree to $|\rho_2/\rho_3-1|\le2\cdot10^{-12}$ for $|n|\ge9$ (to $6\cdot10^{-4}$ at $|n|=2$ in the first
-example); the zeros of $\mathcal E_{\mathbf M}$ themselves were not computed beyond $R_1$. For (iv): at five $\lambda$
+example); and the zeros of $\mathcal E_{\mathbf M}$ in $U_n$, $0<|n|\le14$, were computed from the moments of
+$h=(\rho_2-\rho_3)^2/(\rho_2\rho_3)$ on $|\zeta-t_n|=\frac12$, with $\rho_2+\rho_3$ and $\rho_2\rho_3$ taken from
+$\operatorname{tr}\mathbf M^{\pm1}$ and the separated multiplier (stable at large $|\lambda|$): there are two in each $U_n$;
+the mean of the two is within $5\cdot10^{-10}$ of $\mu_n(x)$ at $|n|=5$ in the first example and within $9\cdot10^{-9}$ at
+$|n|=14$ in all three; half their distance, in $\zeta$, is at most $1.6\cdot10^{-6}$ for $|n|\ge5$, which does not
+decrease with $|n|$ and is the noise floor of this method (the square root of the error of $h$), so the splitting itself
+was not resolved. For (v): the six zeros of $\mathcal E_{\mathbf M}$ in $|\lambda|<R_1$ from the moments of
+$\log(\mathcal E_{\mathbf M}/\mathcal E_0)$ and Newton's method (in the first example the two near $0$ are $-0.69959$ and
+$-0.70041$, close to $-\langle p\rangle$), the pairs above for $2\le|n|\le14$ and the expansion of (ii), doubled, beyond:
+the product agrees with $\mathcal E_{\mathbf M}$ at the same five $\lambda$ to $3.6\cdot10^{-11}$; the formula for
+$e_3$ follows from those for $\mathfrak D$ and $\mathcal E_{\mathbf M}$ and was not tested separately. For (iv): at five $\lambda$
 with $|\lambda|\le60$, $\mathfrak D$ from the monodromy over $[x,x+2]$ against the product over the computed $\mu_n$,
 $|n|\le14$, then the expansion for $14<|n|\le2\cdot10^5$ and an estimate of the rest: relative difference at most
 $1.8\cdot10^{-11}$. Literature: Badanin and Korotyaev \cite{BK2}, Theorem 1.1, (1.11) to (1.13), Lemma 7.3 and the end of
 its proof, and Section 8, which proves their trace formula through $\mathfrak D(\lambda,t)/\mathfrak D(\lambda,0)$, read
 on 2026-12-17; a search of their text found no product formula. McKean \cite{McK} was not read. The product formula for the Dirichlet characteristic function of
-Hill's equation is quoted from general knowledge, not from a source checked here. Not done: a product formula for
-$\mathcal E_{\mathbf M}$ (and so for $e_3=i\mathcal N/\mathcal E_{\mathbf M}$), which the argument of (iv) should give
-from (iii); the zeros of $\mathcal E_{\mathbf M}$ computed individually. Novelty not checked.
+Hill's equation is quoted from general knowledge, not from a source checked here. Part (v) was added later on
+2026-12-17. The splitting of the pairs of zeros of $\mathcal E_{\mathbf M}$ (the counterpart of the gap lengths of
+Hill's equation) is computed to first order in Proposition~\ref{prop:threepointsmall}; for fixed coefficients it is not
+done. Novelty not checked.
+\end{status}
+
+For small coefficients the motion of $\mu_n(x)$ and the two zeros of $\mathcal E_{\mathbf M}$ near $\mu^0_n$ can be
+computed to first order. Write $\hat f(k)=\int_0^1f(s)e^{-2\pi iks}\,ds$.
+
+\begin{proposition}\label{prop:threepointsmall}
+Let $Q$ and $P$ be real, smooth and of period $1$, let $q_1=hQ$ and $p=hP$ with $h$ real, fix $n\ne0$, and put
+\[
+a_n^\pm=\tfrac12t_n\hat Q(\pm n)-i\hat P(\pm n),\qquad \mu^1_n=\mu^0_n-iht_n\langle Q\rangle-h\langle P\rangle .
+\]
+As $h\to0$, uniformly in $x$:
+\begin{enumerate}
+\item[(i)] the zero $\mu_n(x)$ of $\mathfrak D(\cdot,x)$ near $\mu^0_n$ is
+\[
+\mu_n(x)=\mu^1_n+\frac h{\sqrt3}\bigl(\omega\,a_n^+e^{2\pi inx}-\omega^2a_n^-e^{-2\pi inx}\bigr)+O(h^2);
+\]
+\item[(ii)] the two zeros of $\mathcal E_{\mathbf M}$ near $\mu^0_n$ are $\mu^1_n\pm\frac{2ih}{\sqrt3}\sqrt{a_n^+a_n^-}+O(h^2)$
+if $a_n^+a_n^-\ne0$, and $\mu^1_n+O(|h|^{3/2})$ if $a_n^+a_n^-=0$.
+\end{enumerate}
+So, to first order, as $x$ runs through a period, $\mu_n(x)$ runs $|n|$ times around an ellipse whose foci are the two
+zeros of $\mathcal E_{\mathbf M}$. The ellipse is the segment between them exactly when $|a_n^+|=|a_n^-|$, that is,
+when $\operatorname{Im}\bigl(\hat Q(n)\overline{\hat P(n)}\bigr)=0$, for instance when $P$ is constant; then the zeros
+of $\mathcal E_{\mathbf M}$ are the extreme positions of $\mu_n(x)$, and their distance is
+$\frac2{\sqrt3}|ht_n\hat Q(n)|+O(h^2)$.
+\end{proposition}
+
+\begin{proof}
+Fix $x$, let $\lambda=\mu^0_n+\delta$ and $k_l=\omega^{l-1}t_n$, so that $k_l^3=-i\mu^0_n$, $k_2-k_3=2\pi in$ and
+$e^{k_2}=e^{k_3}=:\varrho\ne\varrho_1:=e^{k_1}$. Let $U$ be the matrix of the jets at $x$ of $\varphi_l(s)=e^{k_l(s-x)}$; it
+is a Vandermonde matrix in the $k_l$, and the third column of $U^{-1}$ is $\bigl(1/(3k_l^2)\bigr)_l$, since
+$\prod_{m\ne l}(k_l-k_m)=3k_l^2$. The equation is $\psi_{xxx}=(z-hV)\psi$ with $V=Q\partial+\frac12Q_x+iP$ and
+$z=-i\lambda$. Variation of constants gives $U^{-1}\mathbf M_x(\lambda)U=\operatorname{diag}(e^{k_l})(1+\Delta)+O(\delta^2+h^2)$,
+\[
+\Delta_{jl}=\frac1{3k_j^2}\int_x^{x+1}e^{(k_l-k_j)(s-x)}\Bigl(-i\delta\,\delta_{jl}-h\bigl(k_lQ+\tfrac12Q_x+iP\bigr)(s)\Bigr)ds .
+\]
+With $k_3+\pi in=k_2-\pi in=-\frac12t_n$, $k_2^2=\omega^2t_n^2$ and $k_3^2=\omega t_n^2$, this gives
+\[
+\Delta_{33}-\Delta_{22}=-\frac{\lambda-\mu^1_n}{\sqrt3\,t_n^2}+O(\delta^2+h^2),\qquad
+\Delta_{23}=\frac{h\,\omega\,a_n^+}{3t_n^2}e^{2\pi inx},\qquad \Delta_{32}=\frac{h\,\omega^2a_n^-}{3t_n^2}e^{-2\pi inx}.
+\]
+(i) As in the proof of Theorem~\ref{thm:threepointasym}, $\mathfrak D(\lambda,x)\det U$ is the determinant of the rows
+$u$, $uA$, $uA^2$, with $u=(1,1,1)$ and $A=U^{-1}\mathbf M_xU$. At $\delta=h=0$ its last two columns agree. Expanding to
+first order (a polynomial identity, checked by the script) gives
+\[
+\mathfrak D(\lambda,x)\det U=\varrho(\varrho-\varrho_1)^2\bigl(\Delta_{23}+\Delta_{33}-\Delta_{22}-\Delta_{32}\bigr)+O(\delta^2+h^2):
+\]
+the separated mode drops out. The coefficient of $\delta$ is not zero, and the implicit function theorem gives (i).
+
+(ii) The multiplier $\varrho_1(1+O(\delta+h))$ is simple; the other two are $\varrho$ times the eigenvalues of
+$1+\Delta_{BB}$, $B=\{2,3\}$, up to $O(\delta^2+h^2)$ (the entries that couple $B$ to the first mode are $O(h)$ and enter
+through a Schur complement as $O(h^2)$). So
+$(\rho_2-\rho_3)^2/\varrho^2=(\Delta_{22}-\Delta_{33})^2+4\Delta_{23}\Delta_{32}+O(|\delta|+|h|)^3
+=\frac1{3t_n^4}\bigl((\lambda-\mu^1_n)^2+\frac43h^2a_n^+a_n^-\bigr)+O(|\delta|+|h|)^3$, while
+$(\rho_1-\rho_2)^2(\rho_1-\rho_3)^2$ does not vanish. With $\lambda-\mu^1_n=hs$, the zeros satisfy
+$s^2+\frac43a_n^+a_n^-=O(h)$, and by Rouch\'e's theorem there are two; this gives (ii).
+
+The ellipse: $Ae^{i\theta}+Be^{-i\theta}$, $\theta\in\R$, with $A=|A|e^{i\alpha}$, $B=|B|e^{i\beta}$, is
+$e^{i(\alpha+\beta)/2}$ times an ellipse with the semi-axes $|A|+|B|$ and $\bigl||A|-|B|\bigr|$ along the coordinate
+axes, so its foci are $\pm2\sqrt{|A||B|}\,e^{i(\alpha+\beta)/2}=\pm2\sqrt{AB}$. Here $A=h\omega a_n^+/\sqrt3$,
+$B=-h\omega^2a_n^-/\sqrt3$, and $2\sqrt{AB}=\pm\frac{2ih}{\sqrt3}\sqrt{a_n^+a_n^-}$. For real $Q$ and $P$,
+$a_n^-=\overline{\frac12t_n\hat Q(n)+i\hat P(n)}$, so $|a_n^+|=|a_n^-|$ if and only if
+$\operatorname{Re}\bigl(\hat Q(n)\overline{i\hat P(n)}\bigr)=0$.
+\end{proof}
+
+This is the counterpart, for $H$, of the classical first-order picture for Hill's equation, in which the Dirichlet
+eigenvalue $\mu_n(x)$ moves along the gap between the two band edges. In the notation of Badanin and Korotyaev
+\cite{BK1} ($H=i\partial^3+ip\partial+i\partial p+q$, so $q_1=2p$, and $\hat p_n$ their Fourier coefficient of $p$), the
+distance in (ii) for $P=0$ is $\frac{8\pi n}3|\hat p_n|$. Their Theorem 1.1(iii), for fixed $p,q\in L^1$ and large $n$,
+states the zeros of the discriminant (their ramifications) as $r_n^\pm=r_n^{0,\pm}-i\frac{4\pi n}{\sqrt3}\bigl(\hat
+p_0\mp|\hat p_n|+O(w_n)+O(n^{-1})\bigr)$, which gives a distance $\sqrt3$ times larger; but the last lines of their proof
+of Theorem 1.1(iii) (end of their Section 4) give $\delta_n=-\frac{\hat p_0}{\sqrt3\pi n}\pm\frac1{3\pi n}\bigl(|\hat
+p_n|+\dots\bigr)$ for the shift of the cube root, which is our distance. So the factor $\frac1{\sqrt3}$ in front of
+$|\hat p_n|$ seems to have been lost in the statement of their (1.15). The term $\nu n\tilde p_n$ of (1.12) in
+\cite{BK2}, whose extreme positions are the ramifications by \cite[Section 3.3]{BK2}, also has the amplitude
+$\frac{2}{\sqrt3}\nu n|\hat p_n|$, half of our distance.
+
+\begin{status}
+Proved above; added on 2026-12-17. Tested by part F of \texttt{check\_threepoint\_asym.py}. Exact (sympy): the
+first-order expansion of the three-point determinant in the free eigenbasis, $\varrho(\varrho-\varrho_1)^2(\Delta_{23}
++\Delta_{33}-\Delta_{22}-\Delta_{32})$, and the third column of $U^{-1}$. Numerical, for $Q=\cos6\pi x+\frac3{10}$,
+$P=\frac52\sin(6\pi x+1)+\frac25$ (an ellipse that is not a segment), $n=\pm3$, eight $x$ and $h=0.2$, $0.05$: the
+distance of $\mu_n(x)$ to (i) is at most $2.8\cdot10^{-4}$ and $1.8\cdot10^{-5}$, and that of the zeros of
+$\mathcal E_{\mathbf M}$ to (ii) is $1.9\cdot10^{-4}$ and $1.1\cdot10^{-5}$ (ratios $16.0$ and $16.3$, as for an error
+$O(h^2)$), with the zeros $1.32$ and $0.33$ apart. For fixed coefficients and large $n$ (not covered by the
+proposition): with $q_1$ whose Fourier coefficients are $2^{-|k|}$ ($k\ne0$) and $p=0$, the distance of the two zeros
+of $\mathcal E_{\mathbf M}$ near $\mu^0_n$ divided by $\frac2{\sqrt3}t_n|\hat q_1(n)|$ is $0.987$ to $0.998$ for
+$n=2,\dots,9$, and divided by the distance from (1.15) of \cite{BK1} it is $0.570$ to $0.576$ ($1/\sqrt3=0.577$).
+Exploratory runs (not in the script): for $Q=\frac15\cos6\pi x$, $P=0$, $\mu_3(x)$ moves along the segment and reaches
+both zeros of $\mathcal E_{\mathbf M}$ to $10^{-6}$; with $P\ne0$ the foci of the ellipse fitted to $\mu_3(x)$ agree with
+the zeros to $1.2\cdot10^{-4}$, and to $7.5\cdot10^{-6}$ for coefficients four times smaller. Literature: Badanin and
+Korotyaev \cite{BK1} (arXiv:1112.4973v1) read on 2026-12-17: the introduction, Theorems 1.1 to 1.3, and the proof of
+Theorem 1.1(iii) (pages 16 and 17); the rest not read. Their Theorem 1.3 is a small-coupling result at $\lambda=0$,
+where all three multipliers meet and the splitting is of the third order in the coupling constant; Proposition~\ref{prop:threepointsmall} is about
+$n\ne0$, where two meet. The classical Hill picture is quoted from general knowledge. Not done: the splitting for fixed
+coefficients to all orders (the counterpart of the gap asymptotics of Marchenko and Ostrovskii, not read); whether the
+ellipse picture persists beyond first order. Novelty not checked.
 \end{status}
 
 \section{The non-self-adjoint case}\label{sec:nsa}

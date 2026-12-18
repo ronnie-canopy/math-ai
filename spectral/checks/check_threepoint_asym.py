@@ -1,4 +1,4 @@
-"""Check of Theorem II.5.3: the large three-point eigenvalues, their simplicity, and the product formula for D.
+"""Check of Theorem II.5.3 and Proposition II.5.4: large three-point eigenvalues, simplicity, product formulas, small coefficients.
 
 For smooth 1-periodic q_1, p let D(lam, x) = m_12 (M^2)_13 - m_13 (M^2)_12 be the characteristic function of the
 three-point problem u(x) = u(x+1) = u(x+2) = 0 (Lemma II.5.1). With nu = 2 pi / sqrt 3, N = nu n, the theorem says:
@@ -9,7 +9,8 @@ Theorem II.5.2. So mu_n(x) - mu_n(y) = O(n^-K): the expansion does not depend on
     mu_n = i N^3 - i <q_1> N - <p> + (<q_1 p> - <q_1><p>)/(3 N^2)
            - i (<q_1>^3/27 + <q_1^3>/27 - <q_1'^2>/36 + (<p^2> - <p>^2)/3) N^-3 + O(N^-4),
 with no term in N^-1. The two zeros of the discriminant E_M near i N^3 are within O(n^-K) of mu_n; and
-    D(lam, x) = lim_m prod_{|mu_j| < R_m} (mu_j - lam) / prod_{n=1}^m N^6,   D_0(lam) = prod_{n >= 1} (1 + lam^2 / N^6).
+    D(lam, x) = lim_m prod_{|mu_j| < R_m} (mu_j - lam) / prod_{n=1}^m N^6,   D_0(lam) = prod_{n >= 1} (1 + lam^2 / N^6),
+    E_M(lam) = 27 lim_m prod_{|eps_l| < R_m} (eps_l - lam) / prod_{n=1}^m N^12   (part (v)).
 
 A. Exact (sympy): b_1, ..., b_5 from the Riccati recursion; b_4 + i p q_1/9 and b_5 - (p^2/9 + q_1^3/81 - q_1'^2/108) are
    x-derivatives of explicit differential polynomials (so B_4, B_5 are as stated); the inversion of the equation for zeta
@@ -28,11 +29,26 @@ C. Numerical, three examples (two with q_0 = i p, p real, as in Theorem II.5.2, 
    R_{|n|} (two zeros per annulus, so these are all of them by Theorem II.5.2(ii)); the error of the explicit series
    (to N^-4) and of i zeta_n^3 from B_1, ..., B_12 (computed on a grid by the recursion and FFT derivatives); the
    x-independence |mu_n(x) - mu_n(y)|; at lam = mu_n the two multipliers of equal size nearly coincide.
+E. The zeros of E_M (x-independent): in each U_n, 0 < |n| <= 14, from the contour moments (on |zeta - t_n| = 1/2, spectral
+   derivative) of h = (r_2 - r_3)^2/(r_2 r_3) for the two multipliers of equal size; r_2 + r_3 = tr A - 1/tau and
+   r_2 r_3 = tau, with A = M^-1 (n > 0) or M (n < 0) and tau the dominant eigenvalue of the other, which is stable at large
+   |lam|. Two zeros per U_n; their mean against mu_n; their splitting is below the noise floor (about 1e-6 in zeta, the
+   square root of the error of h). The six zeros in |lam| < R_1 from the moments of log(E_M/E_0) and Newton's method (the
+   four near +-i t_1^3 against the pairs from h). Then E_M = 27 lim prod (eps - lam)/prod t_n^12 at five lam, and
+   E_0 = 27 lam^2 D_0^2.
 D. The product formula at five lam with |lam| <= 60, where D from the monodromy over [x, x+2] is accurate: the
    product over |n| <= 14 of the computed mu_n, then the series for 14 < |n| <= 2e5, then the remainder
    -2 <q_1> / (nu^2 2e5) of the logarithm.
+F. Proposition II.5.4 (q_1 = h Q, p = h P, first order in h). Exact (sympy): the first-order expansion of the three-point
+   determinant in the free eigenbasis, rho (rho - rho_1)^2 (D23 + D33 - D22 - D32), and the third column 1/(3 k_j^2) of
+   U^-1. Numerical: Q = cos 6 pi x + 3/10, P = (5/2) sin(6 pi x + 1) + 2/5 (an ellipse, not a segment), n = +-3, eight x,
+   h = 0.2 and 0.05: mu_n(x) against (i) and the zeros of E_M against (ii); the errors fall by about 16 (order h^2).
+   Fixed coefficients and large n (outside the proposition): q_1 with Fourier coefficients 2^-|k| (k != 0), p = 0,
+   n = 2..9: the distance of the two zeros of E_M near mu_n divided by (2/sqrt 3) t_n |q_1^(n)| tends to 1, and divided by
+   the distance from (1.15) of Badanin and Korotyaev (arXiv:1112.4973v1) it tends to 1/sqrt 3: their statement has lost
+   the factor 1/sqrt 3 that the last lines of their proof of Theorem 1.1(iii) contain.
 
-Run from spectral/checks: python check_threepoint_asym.py   (about 25 s on 7 cores)
+Run from spectral/checks: python check_threepoint_asym.py   (about 60 s on 7 cores)
 """
 
 import itertools
@@ -350,6 +366,269 @@ def part_d(mus: dict, bbs: dict) -> None:
     assert worst < 1e-7
 
 
+# ---------------------------------------------------------------- E: zeros of E_M and its product formula
+
+def e_direct(lam: complex, ex: int, x: float = 0.0) -> complex:
+    """E_M = discriminant of rho^3 - t rho^2 + s rho - 1, t = tr M, s = tr M^-1 (backward); accurate for small |lam|."""
+    t, s = np.trace(transfer(lam, x, x + 1, ex)), np.trace(transfer(lam, x, x - 1, ex))
+    return t * t * s * s - 4 * s**3 - 4 * t**3 + 18 * t * s - 27
+
+
+def pair_h(lam: complex, ex: int, n: int) -> complex:
+    """h = (r_2 - r_3)^2 / (r_2 r_3) for the two multipliers of equal size near i t_n^3, computed stably:
+    A = M^-1 (n > 0) or M (n < 0) has the pair as its two large eigenvalues, tau = the dominant eigenvalue of the other
+    matrix = the product of the pair, and the pair sums to tr A - 1/tau."""
+    m, mi = transfer(lam, 0.0, 1.0, ex), transfer(lam, 0.0, -1.0, ex)
+    a, b = (mi, m) if n > 0 else (m, mi)
+    tau = max(np.linalg.eigvals(b), key=abs)
+    return ((np.trace(a) - 1 / tau) ** 2 - 4 * tau) / tau
+
+
+KE, RE = 32, 0.5  # points on the circle |zeta - t_n| = RE
+
+
+def job_h(item) -> np.ndarray:
+    ex, n, k = item
+    zeta = NU * n + RE * np.exp(2j * math.pi * k / KE)
+    v = pair_h(1j * zeta**3, ex, n)
+    return np.array([v.real, v.imag])
+
+
+def pair_moments(hv: np.ndarray, n: int) -> tuple[int, list[complex]]:
+    """Winding of h on the circle and the power sums sum zeta_k^p, p = 1..6, of its zeros inside (spectral derivative)."""
+    th = 2 * math.pi * np.arange(KE) / KE
+    ang = np.unwrap(np.angle(hv))
+    wind = round((ang[-1] - ang[0] + (np.angle(hv[0]) - ang[-1] + math.pi) % (2 * math.pi) - math.pi) / (2 * math.pi))
+    big_l = np.log(np.abs(hv)) + 1j * ang - 1j * wind * th
+    dl = np.fft.ifft(1j * np.fft.fftfreq(KE, 1 / KE) * np.fft.fft(big_l))
+    zeta = NU * n + RE * np.exp(1j * th)
+    return wind, [np.mean(zeta**p * (wind + dl / 1j)) for p in range(1, 7)]
+
+
+def job_e(item) -> np.ndarray:
+    ex, lam = item
+    v = e_direct(lam, ex)
+    return np.array([v.real, v.imag])
+
+
+def low_zeros(ex: int, npts: int = 256) -> list[complex]:
+    """The six zeros of E_M in |lam| < R_1, from the moments of log(E_M / E_0) on |lam| = R_1 and Newton's method."""
+    r = radius(1)
+    th = 2 * math.pi * np.arange(npts) / npts
+    lam = r * np.exp(1j * th)
+    vals = np.array(pmap(job_e, [(ex, v) for v in lam]))
+    e = vals[:, 0] + 1j * vals[:, 1]
+    e0 = np.array([27 * v**2 * free_d(v) ** 2 for v in lam])
+    ang = np.unwrap(np.angle(e / e0))
+    assert abs(ang[-1] - ang[0]) < 1.0  # winding 0: as many zeros as E_0, which has six in the disc
+    lg = np.log(np.abs(e / e0)) + 1j * ang
+    a = NU**3
+    zeros0 = [0, 0, 1j * a, 1j * a, -1j * a, -1j * a]
+    s = [sum(z0**k for z0 in zeros0) - k * r**k * np.mean(np.exp(1j * k * th) * lg) for k in range(1, 7)]
+    el = [1.0 + 0j]
+    for k in range(1, 7):
+        el.append(sum((-1) ** (i - 1) * el[k - i] * s[i - 1] for i in range(1, k + 1)) / k)
+    roots = list(np.roots([(-1) ** k * el[k] for k in range(7)]))
+    out = []
+    for z in roots:
+        for _ in range(30):
+            h = 1e-6 * max(1.0, abs(z))
+            dz = e_direct(z, ex) / ((e_direct(z + h, ex) - e_direct(z - h, ex)) / (2 * h))
+            z -= dz
+            if abs(dz) < 1e-12 * max(1.0, abs(z)):
+                break
+        out.append(z)
+    return out
+
+
+def free_d(lam: complex) -> complex:
+    if abs(lam) < 1e-12:
+        return 1.0
+    zeta = (-1j * lam) ** (1 / 3)
+    om = [np.exp(2j * math.pi * k / 3) for k in range(3)]
+    rho = [np.exp(zeta * o) for o in om]
+    return ((rho[1] - rho[0]) * (rho[2] - rho[0]) * (rho[2] - rho[1])) / (zeta**3 * (om[1] - om[0]) * (om[2] - om[0]) * (om[2] - om[1]))
+
+
+def part_e(mus: dict, bbs: dict) -> None:
+    exs = (1, 2, 3)
+    nlist = [s * k for k in range(1, 15) for s in (1, -1)]
+    items = [(ex, n, k) for ex in exs for n in nlist for k in range(KE)]
+    res = pmap(job_h, items)
+    hvals = {}
+    for (ex, n, k), r in zip(items, res):
+        hvals.setdefault((ex, n), np.zeros(KE, complex))[k] = complex(r[0], r[1])
+    print("   E. zeros of E_M in U_n from h = (r_2 - r_3)^2/(r_2 r_3) (two per U_n):")
+    print("      ex  |n|:  |mean of the pair - mu_n(x)|  half-splitting of the pair in zeta (noise floor about 1e-6)")
+    sym = {}  # (ex, n) -> (sum, product) of the pair in lam
+    for ex in exs:
+        x = next(c[1] for c in CONFIGS if c[0] == ex)
+        for n in nlist:
+            wind, mom = pair_moments(hvals[(ex, n)], n)
+            assert wind == 2, (ex, n, wind)
+            s1 = 1j * mom[2]  # lam = i zeta^3: sum of the pair = i sum zeta^3
+            s2 = -mom[5]  # sum lam^2 = - sum zeta^6
+            sym[(ex, n)] = (s1, (s1 * s1 - s2) / 2)
+        for k in (1, 2, 5, 9, 14):
+            row = []
+            for n in (k, -k):
+                s1, pr = sym[(ex, n)]
+                half = np.sqrt(complex(s1 * s1 / 4 - pr))
+                row.append((abs(s1 / 2 - mus[(ex, x, n)]), abs(half) / (3 * (NU * k) ** 2)))
+            e1, e2 = max(r[0] for r in row), max(r[1] for r in row)
+            print(f"      {ex}  {k:>3}:  {e1:10.3e}                    {e2:10.3e}")
+            if k == 14:
+                assert e1 / (NU * k) ** 3 < 1e-12 and e2 < 1e-5, (ex, k, e1, e2)
+    # the six zeros in |lam| < R_1, and the product formula
+    worst = 0.0
+    for ex in exs:
+        bb = bbs[ex]
+        low = low_zeros(ex)
+        near0 = sorted(low, key=abs)[:2]
+        dev = 0.0
+        for n in (1, -1):  # the other four are the pairs of U_{+-1}
+            pair = sorted(low, key=lambda v: abs(v - 1j * (NU * n) ** 3))[:2]
+            s1, pr = sym[(ex, n)]
+            dev = max(dev, abs(sum(pair) - s1) / abs(s1), abs(pair[0] * pair[1] - pr) / abs(pr))
+            assert dev < 1e-3, (ex, n, pair, s1)
+        if ex == 1:
+            print(f"      example 1: the two zeros of E_M near 0: {np.round(near0, 6).tolist()}")
+        print(f"      example {ex}: the four other zeros in |lam| < R_1 (Newton on E_M) against the pairs from h in U_(+-1):"
+              f" relative difference of sum and product {dev:.0e}")
+        ntail = 200000
+        ns = np.arange(15, ntail + 1)
+        for lam in (7.0, 25j, -30 + 10j, 55 - 3j, -12 - 40j):
+            lg = np.log(27 * np.prod([z - lam for z in low]) / (NU**12) + 0j)
+            for n in nlist[2:]:
+                s1, pr = sym[(ex, n)]
+                lg += np.log((lam * lam - s1 * lam + pr) / (NU * abs(n)) ** 6)
+            mp_ = np.array([mu_series(int(n), bb) for n in ns[:2000]])
+            mm_ = np.array([mu_series(-int(n), bb) for n in ns[:2000]])
+            lg += 2 * np.sum(np.log((mp_ - lam) * (mm_ - lam) / (NU * ns[:2000]) ** 6))
+            nn = NU * ns[2000:].astype(float)
+            a = -bb[2] * 3 * 1j
+            up = 1j * (nn**3 + 3 * bb[1] * nn) + a - lam
+            dn = -1j * (nn**3 + 3 * bb[1] * nn) + a - lam
+            lg += 2 * np.sum(np.log(up * dn / nn**6))
+            lg += 4 * 3 * bb[1] / (NU**2 * ntail)
+            worst = max(worst, abs(np.exp(lg) / e_direct(lam, ex) - 1))
+    free = max(abs(27 * lam**2 * free_d(lam) ** 2 / (27 * lam**2 * np.prod([(1 + lam**2 / (NU * k) ** 6) ** 2 for k in range(1, 200001)])) - 1)
+               for lam in (7.0, 25j, -30 + 10j))
+    print(f"      E_M(lam) = 27 lim prod_(|eps| < R_m) (eps - lam) / prod t_n^12 at five lam, three examples: max relative"
+          f" difference {worst:.2e}; free: E_0 = 27 lam^2 D_0^2 = 27 lam^2 prod (1 + lam^2/t_n^6)^2 to {free:.0e}")
+    assert worst < 1e-7 and free < 1e-9
+
+
+# ---------------------------------------------------------------- F: small coefficients, the ellipse and its foci
+
+def part_f_exact() -> None:
+    """The first-order three-point determinant in the free eigenbasis: the separated mode drops out."""
+    p1, p, e = sp.symbols("p1 p e")
+    dl = sp.Matrix(3, 3, lambda i, j: sp.Symbol(f"d{i + 1}{j + 1}"))
+    pm = sp.diag(p1, p, p)
+    u = sp.Matrix([[1, 1, 1]])
+    one = sp.eye(3)
+    m = pm * (one + e * dl)
+    rows = sp.Matrix.vstack(u, u * m, u * m * m)
+    det1 = sp.expand(rows.det()).coeff(e, 1)
+    y = dl[1, 2] + dl[2, 2] - dl[1, 1] - dl[2, 1]
+    assert sp.expand(det1 - p * (p - p1) ** 2 * y) == 0
+    # the third entry of the dual basis to the jets (1, k_l, k_l^2) is 1 / prod_{m != j}(k_j - k_m) = 1/(3 k_j^2)
+    z = sp.Symbol("z")
+    ks = [z * sp.exp(2 * sp.pi * sp.I * j / 3) for j in range(3)]
+    vinv = sp.Matrix(3, 3, lambda i, j: ks[j] ** i).inv()
+    assert all(sp.simplify(vinv[j, 2] - 1 / (3 * ks[j] ** 2)) == 0 for j in range(3))
+    print("   F. exact: to first order the three-point determinant in the free eigenbasis at a resonance is"
+          " p (p - p_1)^2 (D_23 + D_33 - D_22 - D_32); dual basis entry 1/(3 k_j^2): pass")
+
+
+def fourier(f: sp.Expr, k: int) -> complex:
+    return complex(sp.N(sp.integrate(f * sp.exp(-2 * sp.pi * sp.I * k * X), (X, 0, 1))))
+
+
+def first_order(qq: sp.Expr, pp: sp.Expr, n: int, x: float) -> tuple[complex, complex, complex]:
+    """Proposition II.5.4: mu_n(x) and the two zeros of E_M to first order (coefficients q_1 = qq, p = pp)."""
+    t = NU * n
+    w = np.exp(2j * math.pi / 3)
+    a = t / 2 * fourier(qq, n) - 1j * fourier(pp, n)
+    b = t / 2 * fourier(qq, -n) - 1j * fourier(pp, -n)
+    c = 1j * t**3 - 1j * t * fourier(qq, 0) - fourier(pp, 0)
+    th = 2 * math.pi * n * x
+    mu = c + (w * a * np.exp(1j * th) - w * w * b * np.exp(-1j * th)) / math.sqrt(3)
+    s = 2j * np.sqrt(a * b) / math.sqrt(3)
+    return mu, c + s, c - s
+
+
+def job_f(item) -> np.ndarray:
+    eps, n, x = item
+    q0, p0 = SMALL
+    e = sp.Rational(str(eps))
+    EXAMPLES[98] = (e * q0, e * p0)
+    _FUN.pop(98, None)
+    r = job((98, x, n))
+    return r[:2]
+
+
+def job_fh(item) -> np.ndarray:
+    eps, n, k, which = item
+    q0, p0 = SMALL if which == 98 else POISSON
+    e = sp.Rational(str(eps))
+    EXAMPLES[which] = (e * q0, e * p0)
+    _FUN.pop(which, None)
+    zeta = NU * n + RE * np.exp(2j * math.pi * k / KE)
+    v = pair_h(1j * zeta**3, which, n)
+    return np.array([v.real, v.imag])
+
+
+SMALL = (sp.cos(6 * sp.pi * X) + sp.Rational(3, 10), sp.Rational(5, 2) * sp.sin(6 * sp.pi * X + 1) + sp.Rational(2, 5))
+POISSON = (2 * (sp.cos(2 * sp.pi * X) / 2 - sp.Rational(1, 4)) / (sp.Rational(5, 4) - sp.cos(2 * sp.pi * X)), sp.Integer(0))
+
+
+def pair_zeros(hv: np.ndarray, n: int) -> list[complex]:
+    _, mom = pair_moments(hv, n)
+    half = np.sqrt(complex(mom[1] / 2 - mom[0] ** 2 / 4))
+    return [1j * (mom[0] / 2 + half) ** 3, 1j * (mom[0] / 2 - half) ** 3]
+
+
+def part_f() -> None:
+    part_f_exact()
+    xs = [k / 12 for k in range(8)]
+    errs = {}
+    for eps in (0.2, 0.05):
+        for n in (3, -3):
+            res = pmap(job_f, [(eps, n, x) for x in xs])
+            q0, p0 = SMALL
+            e = sp.Rational(str(eps))
+            e_mu = max(abs(complex(r[0], r[1]) - first_order(e * q0, e * p0, n, x)[0]) for r, x in zip(res, xs))
+            hv = np.array(pmap(job_fh, [(eps, n, k, 98) for k in range(KE)]))
+            zs = pair_zeros(hv[:, 0] + 1j * hv[:, 1], n)
+            _, f1, f2 = first_order(e * q0, e * p0, n, 0.0)
+            e_z = min(max(abs(zs[0] - f1), abs(zs[1] - f2)), max(abs(zs[0] - f2), abs(zs[1] - f1)))
+            errs[(eps, n)] = (e_mu, e_z, abs(f1 - f2))
+    print("      q_1 = eps (cos 6 pi x + 3/10), p = eps (5/2 sin(6 pi x + 1) + 2/5), n = +-3, x = 0, 1/12, ..., 7/12:")
+    for (eps, n), (e_mu, e_z, gap) in errs.items():
+        print(f"      eps = {eps:<5} n = {n:+d}: |mu_n(x) - first order| <= {e_mu:.2e}; zeros of E_M against the foci {e_z:.2e}"
+              f" (distance of the zeros {gap:.3f})")
+    for n in (3, -3):
+        r_mu = errs[(0.2, n)][0] / errs[(0.05, n)][0]
+        r_z = errs[(0.2, n)][1] / errs[(0.05, n)][1]
+        print(f"      n = {n:+d}: error ratios for eps 0.2 / 0.05: {r_mu:.1f} and {r_z:.1f} (16 for O(eps^2))")
+        assert 10 < r_mu < 25 and 10 < r_z < 25 and errs[(0.05, n)][0] < 1e-3 and errs[(0.05, n)][1] < 1e-3
+    # large n, fixed coefficients: q_1 with Fourier coefficients 2^-|k| (k != 0), p = 0
+    print("      q_1 with Fourier coefficients 2^-|k|, p = 0: distance of the two zeros of E_M near mu_n^0, against"
+          " (2/sqrt3) t_n |q1hat_n| (first order) and 2 t_n |q1hat_n| (Badanin-Korotyaev, arXiv:1112.4973, (1.15)):")
+    ns = list(range(2, 10))
+    hv = np.array(pmap(job_fh, [(1.0, n, k, 97) for n in ns for k in range(KE)]))
+    for i, n in enumerate(ns):
+        h = hv[i * KE:(i + 1) * KE]
+        zs = pair_zeros(h[:, 0] + 1j * h[:, 1], n)
+        t, qn = NU * n, 0.5**n
+        d = abs(zs[0] - zs[1])
+        r1, r2 = d / (2 / math.sqrt(3) * t * qn), d / (2 * t * qn)
+        print(f"        n = {n}: distance {d:.5e}, ratios {r1:.4f} and {r2:.4f}")
+        assert 0.97 < r1 < 1.01 and 0.55 < r2 < 0.59
+
+
 def main() -> None:
     print("Three-point eigenvalues: asymptotics, simplicity, product formula (Theorem II.5.3)")
     part_a()
@@ -360,7 +639,10 @@ def main() -> None:
         mq = float(sp.integrate(q1, (X, 0, 1)))
         mpv = complex(sp.integrate(p, (X, 0, 1)))
         assert abs(bb[1] + mq / 3) < 1e-12 and abs(bb[2] + 1j * mpv / 3) < 1e-12
-    part_d(part_c(bbs), bbs)
+    mus = part_c(bbs)
+    part_d(mus, bbs)
+    part_e(mus, bbs)
+    part_f()
     print("ALL PASS")
 
 

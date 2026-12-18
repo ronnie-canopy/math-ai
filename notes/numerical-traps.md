@@ -122,3 +122,11 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   their intersection line (cross product of the two normals, each a bilinear cross product of the spanning jets) has
   first entry zero exactly at an eigenvalue. This works to 1e-14 relative at |lam| = 1.5e5. mpmath.findroot on D
   itself overflows; for constant coefficients solve k_a - k_b = 2 pi i n for two roots instead.
+
+- Zeros of E_M near mu_n (2026-12-17, check_threepoint_asym.py part E): they form a near-double pair, so Newton on E_M or
+  numpy eigenvalues near the coincidence give only half the digits. Use h = (r_2 - r_3)^2/(r_2 r_3) built from traces
+  (pair sum tr A - 1/tau, pair product tau) and contour moments of h; symmetric functions of the pair stay accurate.
+  Keep the circle well inside the region where the separated multiplier is separated (at n = +-1 it is not).
+- sympy does not reliably simplify sums of exp(2 pi i k/p) to zero (check_intuition.py): replace the root of unity by a
+  symbol w and reduce modulo the cyclotomic polynomial. mpmath's cbrt of a negative number is the principal complex root,
+  not the real one: use sign(x) * cbrt(|x|) (check_free_xi.py, 2026-12-17).

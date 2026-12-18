@@ -361,8 +361,17 @@ and
 \[
 \xi_0(\lambda)=\frac1\pi\arg G_0(\lambda+i0)=\begin{cases}5/6,&\lambda>0,\\1/6,&\lambda<0.\end{cases}
 \]
+\emph{Why $5/6$ and $1/6$.} On the real axis exactly one root of $k^3=\lambda$ is real, so the density of states is
+$\frac1{2\pi}\frac{dk}{d\lambda}=\frac1{6\pi k^2}$, and $\operatorname{Im}G_0(\lambda+i0)=\frac1{6|\lambda|^{2/3}}$, while
+$|G_0(\lambda+i0)|=\frac13|\zeta_+|^{-2}=\frac1{3|\lambda|^{2/3}}$. So $\sin\pi\xi_0=\frac12$. The real part, the principal value of the
+integral, is odd in $\lambda$ (substitute $k\mapsto-k$) and equals $-\operatorname{sgn}(\lambda)\frac{\sqrt3}{6|\lambda|^{2/3}}$, which selects
+$5/6$ for $\lambda>0$ and $1/6$ for $\lambda<0$. For $-\partial^2$ the diagonal Green's function is $i/(2\sqrt\lambda)$: purely imaginary on the
+spectrum, where $\xi=\frac12$, and positive below it, where $\xi=0$. The value $\frac12$ for Schr\"odinger operators thus reflects the
+vanishing of a principal value for the symbol $k^2$; for the symbol $k^3$ the principal value has a fixed sign on each half line, and $\xi_0$
+moves from $\frac12$ by $\pm\frac13$.
 \begin{status}
-Checked numerically by \texttt{spectral/checks/check\_free\_xi.py} (residues against the integral, 30 digits).
+Checked numerically by \texttt{spectral/checks/check\_free\_xi.py} (residues against the integral, 30 digits; and the density of states,
+$|G_0|$, the real part and the case $-\partial^2$ of the remark, added on 2026-12-17).
 \end{status}
 
 \section{The $\xi$-function}\label{sec:xi}

@@ -21,6 +21,7 @@ E. (exact) The bound 3n is attained for m = 5 and m = 8 (Question 3 of the first
    solitary double points, over z = -1, 0, 1). m = 8: six finite
    ovals, coefficients in units of 10^-6. A floating-point contour plot of the m = 5 curve also shows three closed
    components (not part of this script).
+F. (exact) n = 0 is excluded: for m = 2, y^3 - 3y = z^2 (S constant, so s_* = 0) is nonsingular with one finite oval.
 """
 
 import sys
@@ -167,6 +168,13 @@ def part_e() -> None:
     print("   so 3n finite ovals occur for n = 1 and n = 2")
 
 
+def part_f() -> None:
+    s0, t0 = sp.Poly(-3, z), sp.Poly(z**2, z)
+    assert nonsingular(s0, t0) and count_ovals(s0, t0) == 1
+    print("F. n = 0 (m = 2): y^3 - 3y = z^2 has s_* = 0, is nonsingular and has 1 finite oval > 3n = 0 (exact);")
+    print("   so the proposition needs n >= 1")
+
+
 def main() -> None:
     samples = int(sys.argv[1]) if len(sys.argv) > 1 else 100000
     part_a()
@@ -174,6 +182,7 @@ def main() -> None:
     part_c()
     part_d(samples)
     part_e()
+    part_f()
     print("ALL PASS")
 
 

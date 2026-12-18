@@ -30,3 +30,18 @@ for lam in (mp.mpf(5), mp.mpf(-5)):
     xi = mp.arg(g_residues(mp.mpc(lam, 1e-20))) / mp.pi
     print(f"xi_0({lam}) = {mp.nstr(xi, 15)}")
     assert abs(xi - (mp.mpf(5) / 6 if lam > 0 else mp.mpf(1) / 6)) < 1e-15
+
+# The remark "Why 5/6 and 1/6" of Part I: at lambda + i0, Im G_0 = pi * (density of states) = 1/(6 |lambda|^(2/3)), from the one
+# real root of k^3 = lambda, while |G_0| = 1/(3 |lambda|^(2/3)); so sin(pi xi_0) = 1/2, and Re G_0 (the principal value) is odd in
+# lambda, negative for lambda > 0. For -d^2 the principal value vanishes on the spectrum and xi = 1/2 there.
+for lam in (mp.mpf(5), mp.mpf(-5), mp.mpf("0.3"), mp.mpf(-7)):
+    g = g_residues(mp.mpc(lam, 1e-25))
+    a = abs(lam) ** (mp.mpf(2) / 3)
+    assert abs(mp.im(g) - 1 / (6 * a)) < 1e-15 and abs(abs(g) - 1 / (3 * a)) < 1e-15
+    assert abs(mp.re(g) + mp.sign(lam) * mp.sqrt(3) / (6 * a)) < 1e-15
+    k = mp.sign(lam) * mp.cbrt(abs(lam))  # the real root; density of states dk/dlambda / (2 pi)
+    assert abs(mp.im(g) - mp.pi / (2 * mp.pi) / (3 * k**2)) < 1e-15
+    g2 = 1j / (2 * mp.sqrt(mp.mpc(lam, 1e-25)))  # -d^2: (1/2 pi) int dk/(k^2 - z) = i/(2 sqrt z)
+    assert abs(mp.re(g2)) < 1e-12 if lam > 0 else abs(mp.im(g2)) < 1e-12
+print("Im G_0 = 1/(6|lambda|^(2/3)), |G_0| = 1/(3|lambda|^(2/3)), Re G_0 = -sgn(lambda) sqrt3/(6|lambda|^(2/3)); -d^2: xi = 1/2, 0")
+print("ALL PASS")

@@ -133,6 +133,13 @@ Still not checked (books not at hand, or not found):
   found in the text. Their (1.13) and (7.10) have a term 4 p_0^2/(3 nu n) = 2 p_0^2/(sqrt3 pi n); for constant p, q
   (allowed by their hypotheses) the exact eigenvalues (k_a - k_b = 2 pi i n) have no 1/n term, so the term looks wrong;
   where their Section 7 computation differs was not found. Their (1.12) agrees with Theorem II.5.3.
+- 2026-12-17: Badanin and Korotyaev, arXiv:1112.4973v1 (J. Differential Equations 253 (2012) 3113-3146; same operator,
+  q_1 = 2 p_BK), saved as literature/web/bk1/1112.4973.pdf. Read: introduction, Theorems 1.1 to 1.3, and the proof of
+  Theorem 1.1(iii) at the end of Section 4 (pages 16-17). Their (1.15) gives the ramifications near the n-th free value as
+  r_n^0 - i(4 pi n/sqrt3)(p_0 -+ |p_n| + O(w_n) + O(1/n)), so a distance sqrt 3 times that of Proposition II.5.4; their
+  proof ends with delta_n = -p_0/(sqrt3 pi n) +- (|p_n| + ...)/(3 pi n), which agrees with Proposition II.5.4. So the
+  factor 1/sqrt 3 was lost in the statement (numerical test: part F of check_threepoint_asym.py, ratio 0.576 to (1.15)).
+  Not read: the rest of the paper (the Lyapunov function, the remaining proofs).
 
 - 2026-12-17 (Gemini files, checked against publisher and arXiv pages): ACTU = Stud. Appl. Math. 154 (2025) e70057,
   doi:10.1111/sapm.70057; ATU = Inverse Problems 41 (2025) 125008, arXiv:2506.09346 (abstract read; Schwartz Q, P, inverse

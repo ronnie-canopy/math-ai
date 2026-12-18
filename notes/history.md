@@ -1329,3 +1329,128 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   Schroedinger operators" (arXiv:math/9905143, open access) for Section I.6; Behncke and Hinton, "Deficiency indices and
   spectral theory of third order differential operators on the half line", Math. Nachr. 278 (2005), 1430-1457 (title from a
   search snippet; paywalled) for Part I.
+
+## 2026-12-17: product formula for E_M and e_3 (RD: "next steps proceed")
+
+- Theorem II.5.3(v) added (same theorem, no number changed): E_M = 27 lim prod_{|eps| < R_m} (eps - lam)/prod t_n^12 and
+  e_3 = (i/27) lim prod (nu_j - lam)/prod (eps_l - lam), the counterpart of Proposition II.3.1(ii) (prop:sheets) with the
+  polynomials M and E replaced by products over discs. Proof as in (iv), with (iii) and E_M/E_0 = 1 + O(R^-1/3).
+  The e_3 formula uses reality (Lemma II.5.1(i)); the remark now says so. Proposition II.3.2's "Not done" updated.
+- Test: part E of `check_threepoint_asym.py` (now 50 s). The zeros of E_M near mu_n are a near-double pair; computing
+  them from E_M or from eigenvalues loses half the digits. Stable: h = (r_2 - r_3)^2/(r_2 r_3) with the pair sum
+  tr A - 1/tau and product tau (A = M^-1 for n > 0, M for n < 0, tau the dominant eigenvalue of the other matrix), then
+  contour moments of h in zeta. Pair means within 9e-9 of mu_n at |n| = 14; splitting not resolved (noise floor 1e-6 in
+  zeta). For example 2 at n = +-1 the circle |zeta - t_1| = 1/2 is too tight (4e-5): the low zeros come from E_M directly.
+- Observation, not proved: in example 1 the two zeros of E_M near 0 are -0.69959 and -0.70041 (<p> = 0.7).
+- Open: the size of the splitting of the pairs (gap lengths).
+
+## 2026-12-17: the splitting of the pairs of zeros of E_M (RD: "keep going")
+
+- Proposition II.5.4 (`prop:threepointsmall`, new, at the end of Section 5, no number changed): q_1 = h Q, p = h P.
+  (i) mu_n(x) = mu_n^1 + (h/sqrt3)(w a_n^+ e^{2 pi i n x} - w^2 a_n^- e^{-2 pi i n x}) + O(h^2), with
+  a_n^+- = (1/2) t_n Q^(+-n) - i P^(+-n) and mu_n^1 = mu_n^0 - i h t_n <Q> - h <P>; (ii) the zeros of E_M are
+  mu_n^1 +- (2ih/sqrt3) sqrt(a_n^+ a_n^-) + O(h^2) (O(|h|^{3/2}) if a_n^+ a_n^- = 0). So mu_n(x) runs |n| times around an
+  ellipse whose foci are the two zeros of E_M; a segment iff Im(Q^(n) conj P^(n)) = 0. Proof: first-order expansion of the
+  monodromy in the free eigenbasis; in the three-point determinant the separated mode drops out
+  (rho (rho - rho_1)^2 (D23 + D33 - D22 - D32)); the pair discriminant is (D22 - D33)^2 + 4 D23 D32.
+- Test: part F of check_threepoint_asym.py (now about 60 s): exact first-order determinant; errors at h = 0.2 and 0.05
+  fall by 16; for fixed q_1 (Fourier coefficients 2^-|k|) the distance of the zeros over (2/sqrt3) t_n |q_1^(n)| is 0.987
+  to 0.998 for n = 2..9.
+- Literature: Badanin-Korotyaev arXiv:1112.4973 (JDE 2012) Theorem 1.1(iii) has the leading splitting; their (1.15) is
+  sqrt 3 too large, while their proof has the right factor (notes/literature.md). The remark after Proposition II.5.4
+  says so.
+- Exploratory runs (scratch, not in the script): for Q = 0.2 cos 6 pi x, P = 0, mu_3(x) runs along the segment and reaches
+  both zeros of E_M to 1e-6; the foci of an ellipse fitted to mu_3(x) agree with the zeros to 1.2e-4, and to 7.5e-6 for
+  coefficients four times smaller.
+- Open: the splitting for fixed coefficients to all orders; whether the ellipse persists beyond first order.
+
+## 2026-12-17: outside review made with ChatGPT (RD: "I've saved a chatgpt.md file with checks and proposals")
+
+RD saved `~/Downloads/chatgpt.md` (an "independent mathematical review", 760 lines; not in the repository). Each concrete
+claim was checked against the sources before anything changed. Adopted (all verified):
+- Paper 1, Proposition 10.6 needs n >= 1: for m = 2, y^3 - 3y = z^2 has s_* = 0, is nonsingular and has two ovals, one
+  compact (the proof already used n >= 1 at its last step). Statement, a remark after the proof, the introduction
+  ("m = 3n + 2 >= 5") and part F of check_s_star_zero.py.
+- Paper 1, Theorem 7.2: its proof said the formulas "presuppose" that sigma(u(x)) is not identically zero. Replaced by a
+  lemma with proof: the jets chi_j = w_{j+1}/w_1 of the normalized eigenvector have poles on D(x) and pole order j at
+  P_infinity, so the z^a chi_j fill L(D + k P_infinity) for large k (Riemann-Roch), hence deg D(x) = g and
+  h^0(D(x) - P_infinity) = 0: D(x) is nonspecial and sigma(u(D(x))) != 0 at every x, for L_p of any order. So the
+  hypothesis "if D(x) is nonspecial" of Proposition 7.3 was dropped. Test: checks/check_nonspecial.py (new, 3 s).
+  The proof is the familiar statement about Baker-Akhiezer divisors (Krichever); no source read here has it, so the
+  paper says so.
+- Paper 1, abstract: the Green's function is the sum over the sheets selected by decay of the differential, not the
+  differential itself.
+- Part III, Theorem 3.2: |lambda| >= C_n M^n made strict (C_n, Z_n are defined by equalities; the cones need delta <
+  gamma; M = 0 admitted lambda = 0). Part I's Theorem 4.5 already had lambda != 0 and C = 4.45 > 4.4440.
+- Part IV: "SU(1,2), connected and simple" -> "connected, with simple Lie algebra" (finite centre); a sentence after
+  Theorem 2.4 that q_1, p are not bounded in size and cannot be.
+- Part V: abstract "it determines nothing" -> "does not determine the coefficients, even up to the reflection,
+  although it determines their values and derivatives at x_0"; the domain step Ug in W^{3,2} in the proof of
+  Theorem 3.1 written out (local bound + monotone tau + Fubini give C/tau(x+1)).
+Checked and not changed: Part III's quantifiers (Proposition 2.3 is "almost surely, at every real lambda" in the
+Craig-Simon form; the remark after Theorem 2.5 already separates "no fixed energy is an eigenvalue a.s." from point
+spectrum, which is left open). The review's exact checks (Lemma 5.1 of Part II, the constant-coefficient expansion of
+Theorem II.5.3, the identities of Theorem V.3.1, Proposition IV.2.3) agree with ours; its constant-coefficient
+computation is the same as part B of check_threepoint_asym.py.
+Not adopted, for RD: its proposals (a shorter proof of Proposition III.4.1(iv) through the matrix density; the
+finite-window Gramian for the open case 1 <= r <= k-1 of order 5; orders four and five side by side; a reading guide and
+a note for Fritz Gesztesy; moving status notes into a separate log). The review names no sources beyond those in the
+papers and checks no citations.
+
+## 2026-12-17: the research proposals of the ChatGPT review (RD: "try the research proposals")
+
+- Proposition III.4.1(iv): the upper bound m <= n - 2r now has a direct proof (proposal of the review): the solutions
+  u_j = e_1^T Phi K^{1/2} e_j read off the density of Theorem III.3.4, Im G(x, x, i) bounded uniformly in x, Herglotz
+  representation and Tonelli give int |u_j|^2/(1 + x^2) < infinity for a.e. lambda; polynomial bounds put their jets in
+  F^+_{<=0} cap F^-_{<=0} (dimension n - 2r). It no longer stretches Simon's Theorem C.5 beyond Schroedinger operators.
+  Proposition III.2.2(iv) (n = 3) keeps its proof; the new argument gives it again with Theorem I.5.1.
+- Proposition III.4.4 (`prop:window`, new, end of Section III.4): over a window of length L the rank-one source of
+  Gamma_V becomes full rank (no solution vanishes on an interval), and the exterior-power inequality of Kotani-Simon
+  (KS88 Theorem 6.5) carries over: 2L(kappa_{l+1} + ... + kappa_{p_+}) >= E[sum_{i>l} log(1 + 2 eps rho_i)], equality
+  at l = 0. (ii): if the central exponents at E + i eps are O(eps) along a sequence (for V and for U), then
+  dim V_0, dim U_0 <= r and m = n - 2r. Not proved: the rate. KS get it (their Theorem 6.6) from the monotonicity of
+  Im M_+-(E + i eps)/eps of the half-line Weyl matrices; for odd order the half-line minimal operator has deficiency
+  indices p_+ != p_-, no self-adjoint restriction, no such Herglotz function. Idea not pursued: the full-line jet Green
+  matrix is Herglotz (its imaginary part over eps is monotone), but it mixes V and U.
+  Test: check_window_odd.py (30 s). The rate holds numerically: (gamma_2 + gamma_3)/eps = 0.112 ... 0.100 (eps = 0.08 to
+  0.005, weak, E = 2.5) and 0.223 ... 0.228 (strong, E = 0.5). Trap: the exponents that vanish at eps = 0 carry a bias
+  of a few 1e-4 over orbits of length 2000, comparable with the signal at eps = 0.005; subtract the eps = 0 value, and
+  use exponents over [L, 2L] on one orbit (the start-up transient cancels).
+- Proposal "orders four and five side by side": the remark after Theorem III.3.4 ("Why at least one channel survives"):
+  B(e^{ikx}, e^{ikx}) = -sigma'(k) (flux = minus group velocity), real roots B-orthogonal, non-real ones in null pairs,
+  so #{sigma' < 0} - #{sigma' > 0} = p_+ - p_-: +-1 for odd order, 0 for even (ChatGPT review Section 2.8, checked).
+  check_flux_signature.py (exact, orders 2 to 8). The other parts of that proposal (projector coordinates for p = 4, 5;
+  order four as a test of what is cubic and what is odd) are not done.
+- RD on the review's Section 2 ("why the expressions arise"): "I very much agree"; the base paper should explain the
+  forms of its formulas, and what the step from KdV to Boussinesq shows that order two hides.
+
+## 2026-12-17: why the formulas of the first paper have their form (RD: "A formula becomes considerably more interesting when its form is explained, not just verified")
+- Done while RD was away ("do you have enough work for over an hour? am going to exercise and cannot approve ideas").
+  Nothing committed.
+- Paper 1, remarks headed "Why", all without new numbers:
+  - after Corollary 4.2: the Green's function is the (1,p) entry (the source jumps the derivative of order p - 1, the
+    Green's function is the first jet component); adj(y - J) = y^2 + yJ + J^2 + S for p = 3, y + J for p = 2, so the
+    numerator is Fy + alpha with alpha = (J^2)_13, and for L_2 it has no y.
+  - after Theorem 4.4: in the free case Omega = d zeta exactly (double pole of the coordinate); for L_2 the adjoint
+    equation is the same one and D* is the mirror image of D; for L_3 it is a second divisor.
+  - after Theorem 5.1: the system is the (1,3) entry of M^2 = M/3 + 2/9 plus the value of S; S and T alone allow a
+    Jordan block (diag(2/3, -1/3, -1/3) + E_23); for L_2, M^2 = -det M, one equation.
+  - after Theorem 6.1: a second proof of a_{3j} = b_{3j} = 0 from the cube roots of unity (uniqueness for each cube root,
+    the three projectors sum to 1); for L_2 the same kills even powers: one KdV sequence against two Boussinesq ones.
+  - after Theorem 7.2: (main1) is one function: dim L(2g P_inf - D(x)) = 1 + dim L(D(x) - 2 P_inf) = 1 by Riemann-Roch
+    ((2g - 2) P_inf canonical) and the nonspecial lemma; its other g zeros are D*(x), so D* is determined by D.
+  - Introduction: paragraph "What order three shows" pointing to these remarks. Computations section mentions the check.
+- check_intuition.py (exact, 40 s). Trap: sympy does not simplify sums of exp(2 pi i k/p); reduce modulo the
+  cyclotomic polynomial.
+- The rate step of Proposition III.4.4 (item 2 of the plan): not found. Two routes recorded in its status note: (1)
+  t = Re w - (kappa_1 + ... + kappa_j) is >= 0 and superharmonic (given that V carries the top exponents, numerically
+  only), with boundary value 0 a.e. on {r = j} given a Thouless identity proved only for n = 3; but boundary value zero
+  gives no rate (Poisson integral: t/eps -> (1/pi) int dnu/(s - E)^2, possibly infinite). (2) K/eps is monotone, but
+  its rank at eps = 0 is the multiplicity itself; no inequality to the central exponents found. The KS88 text of
+  Theorem 6.6 is garbled in literature/web/ks88/ks88.txt (OCR); the direction of their inequalities could not be read
+  with certainty, so their monotonicity step was not reconstructed. Reading a clean copy is the next step.
+- Spectral papers (item 3): Part I, Section 3, remark "Why 5/6 and 1/6": one real root, Im G_0 = 1/(6|lambda|^(2/3)),
+  |G_0| = 1/(3|lambda|^(2/3)), so sin(pi xi_0) = 1/2; the principal value -sgn(lambda) sqrt3/(6|lambda|^(2/3)) picks 5/6 or 1/6;
+  for -d^2 the principal value vanishes and xi = 1/2. check_free_xi.py extended. (A first draft said evenness of the symbol forces the
+  principal value to vanish; false, the symbol k^4 has a nonzero one; removed.) The plane-wave remark after Theorem III.3.4 was
+  already written. Nothing committed.
