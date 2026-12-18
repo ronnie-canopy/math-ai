@@ -1808,4 +1808,59 @@ Open:
 - Jacobi matrices with ergodic off-diagonal terms.
 - The continuum operator -d^2 + V.
 - Every omega, as opposed to almost every.
-- The mean of phi^2 = 0 in the literature (Deift-Simon 1983 not read).
+- The mean of phi^2 = 0 in the literature (Deift-Simon 1983 not read; read on 2026-12-18, see below).
+
+## 2026-12-18 — RD "continue", then "1st one downloaded": Deift-Simon and Breuer-Ryckman-Simon read
+
+RD downloaded Deift-Simon (CMP 90, 1983) from Project Euclid (auto mode blocks Claude's curl there);
+Breuer-Ryckman-Simon (arXiv:0905.3724) was fetched from arXiv. Both are in literature/web/deiftsimon/.
+What they contain (details in notes/literature.md): Deift-Simon Theorem 7.1 is Lemma 3.1 and the mean of |phi|^2 of
+the note (continuum; Kotani's theorem identifies the mean with pi k'); Breuer-Ryckman-Simon Theorems 2.1-2.3 give
+Proposition 4.1 and the direction of motion, Corollary 1.4 dynamical reflectionlessness of ergodic Jacobi matrices.
+Changes to ergodic_velocity.tex: a sentence in the abstract; the paragraph "Earlier results on the two channels";
+credits before Lemma 3.1 and Proposition 4.1; Remark 6.2 now quotes the Deift-Simon bound v <= 2 sin(pi k)
+(Theorem 1.4); status notes narrowed to the speed, the convergence of X/t, the mean of phi^2 = 0 and the profile.
+check_schrodinger_velocity.py, new part D: max v/(2 sin pi k) on the Bloch tables is 0.9130 (period three) and 0.9022
+(almost Mathieu, 144/233). Run time 64 s. Built clean, 10 pages; page 9 looked at.
+Then RD "2 downloaded" (not found on disk; the second try arrived as Desktop/"Download (1).pdf"): Simon, CMP 89 (1983)
+227-234, read in full. It treats off-diagonal terms 1 only, so it does not give the Jacobi extension; it is the original
+source of (K1), (K2) and the Green's function formula, now cited beside Damanik's survey in Section 2 of the note.
+
+## 2026-12-18 — RD "attack next work", then "finish continuum": Section 8 of ergodic_velocity.tex
+
+Chosen next item: the continuum -d^2/dx^2 + V (determinism for L_3 is already Theorem III.2.4(iii)). Added Section 8,
+Theorem 8.1 (thm:continuum): for a.e. omega, velocities +-v(E), v = 1/m(E), m(E) = E[Im G(0,0,E+i0)],
+1/(pi k') <= v <= 2 sqrt(E + M); (i) h(X/t) on H_ac; (ii) current on H_ac cap H^1; (iii) position on H_ac cap H^1 cap D(X).
+Inputs: Kotani-Simon (CMP 119, 1988) with l = 1 for (C1)-(C3), Deift-Simon (7.7) for m <= pi k'. Equality m = pi k'
+(Kotani 1997) is not used: not read for the continuum. New in the proof: the frame equation is the same (a' = -delta C a),
+the limits at T_x omega follow from those at omega, the representation is proved by invariance of the range, and the
+unbounded current is handled by a kinetic-energy localization estimate Q'(s) = O(1/L) for f in D(H).
+Note retitled (no longer "discrete"), abstract and introduction extended. Script check_continuum_velocity.py (3.5 min):
+numbers in the status note. Built clean, 13 pages; pages 1, 10-13 looked at.
+
+
+## 2026-12-18 — RD "where would you work now? the core paper on greens function", "yes", then "make fixes but keep as one paper": referee pass on paper 1
+
+Claude read all of `boussinesq_curves_green_sigma.tex` as a referee and reported before editing. No error that breaks a
+theorem was found. RD asked for the fixes and to keep paper 1 as one paper (Section 10 stays). Changes (35 pages now):
+- Theorem 10.3(ii): the step from sigma(u) = 0 to a real effective divisor was missing; now: a real class of degree g contains a
+  real effective divisor (Riemann-Roch and a real function in L(D); Gross-Harris, Proposition 3.2 and its proof).
+- Theorem 10.3(iii): "D' is nonspecial" was wrong (an effective divisor of degree g - 1 is always special); now dim L(D') = 1,
+  so u_* is a smooth point of {sigma = 0} by the Riemann singularity theorem.
+- Matveev-Smirnov paragraph: the ratio of the oval integrals is now proved nonconstant (lam^(-1/2) growth as r2 -> r1);
+  tested in checks/check_matveev_smirnov.py (part 3).
+- Theorem 8.2(i): uniqueness now for solutions holomorphic on a connected open set V; the divisor is nonspecial at every point
+  by the lemma in the proof of Theorem 7.2. Theorem 10.1 now says that t is t_2.
+- Introduction: a bullet "Real solutions" in "What was known" (Matveev-Smirnov; Dubrovin-Natanzon for KP-II, from which
+  Theorem 10.1 follows, Theorem 10.3 being the counterpart of the converse; Harnack-Itenberg-Viro via Mikhalkin-Rullgard); item 6
+  credits Dubrovin-Natanzon; the closing sentence lists only what was not found (Proposition 10.2's formulas, the conjectures and
+  the counterexample, with He credited, Propositions 10.6 and 10.7). Acknowledgments: "Habilitationsschrift", not "thesis".
+- Notation: in Section 10 the half-period of Bernatska-Skrypnyk is varpi (was Omega), the polynomial of Proposition 10.2 is Q(t)
+  (was f), Delta(eps) is Xi(eps), in Proposition 10.6 f -> hat R, Omega -> calligraphic O, kappa -> ell, in Proposition 10.7
+  sigma(i, j) -> sgn(i, j), the triangle Delta -> calligraphic T, c_0 -> a. Proposition 7.4(iii) and the remark after it use the
+  index l in c_{k,l} (r is psi_x/psi there), and no longer refer forward to (8.2) for the definition.
+- Citations: Gross-Harris read (Propositions 2.2, 3.1, 3.2 now cited by number); Martens cited as stated by Coppens
+  (arXiv:2312.10804, new entry); Elkies-Kieffer Section 1.3 (ball arithmetic, inexact input); Komeda-Matsutani-Previato sentence
+  reworded; Iliev's journal data. See notes/literature.md, "Paper 1, referee pass of 2026-12-18".
+Open from the pass: Gautschi and Coppel not checked; IMRN article numbers; a public archive for the programs (the certified
+counterexample) before submission.

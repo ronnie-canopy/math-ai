@@ -333,4 +333,60 @@ Read:
   potentials, purely a.c. spectrum, a.e. theta.
 Cited through the survey of Damanik, Malinovitch and Young, not read: Asch-Knauf (Nonlinearity 11, 1998),
 Damanik-Lukic-Yessen (CMP 337, 2015), Fillman (CMP 350, 2017).
-Not read: Deift-Simon, CMP 90 (1983), which may contain the means of the Weyl solution.
+Read on 2026-12-18 (copies in literature/web/deiftsimon/):
+- Deift-Simon, "Almost periodic Schroedinger operators III. The absolutely continuous spectrum in one dimension",
+  CMP 90 (1983) 389-411. Theorem 7.1, (7.2)-(7.6): on {gamma = 0}, normalized solutions u_+ = conj(u_-), |u_+|^2
+  covariant, mean E(1/Im h_+); proved for the continuum, said to extend to Jacobi matrices. They could not control the
+  phase of u_+ and conjectured Bloch waves (Section 7); the end of Section 7 proposes that almost periodic operators are
+  dynamically reflectionless. Theorem 1.4 (discrete form, alpha = pi k from Section 2): 2 sin(alpha) d alpha/dE >= 1, so
+  v <= 2 sin(pi k). Credited in the note before Lemma 3.1 and in Remark 6.2. The mean of phi^2 = 0 is not there.
+- Breuer-Ryckman-Simon, "Equality of the spectral and dynamical definitions of reflection", CMP 295 (2010) 531-550
+  (arXiv:0905.3724). Theorems 2.1 and 2.2: eigenfunction expansion by Weyl solutions on the a.c. spectrum of multiplicity
+  two, any whole-line Jacobi matrix; Theorem 2.3: direction of motion of the channels; Theorem 1.3: spectral and dynamical
+  reflectionlessness are equivalent; Corollary 1.4: ergodic Jacobi matrices are dynamically reflectionless (the
+  Deift-Simon conjecture). Credited before Proposition 4.1 and in the abstract. No speeds, no convergence of X/t.
+After both: what the note adds, as far as found, is the speed 1/(pi k'), the convergence of X/t (strong ballistic
+transport on H_ac for a.e. omega), the mean of phi^2 = 0, and the resolvent profile. Searched arXiv (2026-12-18) for
+reflectionless + velocity, dynamically reflectionless, ballistic + Kotani: nothing more found.
+- Simon, "Kotani theory for one dimensional stochastic Jacobi matrices", CMP 89 (1983) 227-234, read in full on
+  2026-12-18 (literature/web/simon83/, RD downloaded it). Despite the title, the operator is u(n+1) + u(n-1) + V u(n):
+  off-diagonal terms 1, so it does not cover ergodic off-diagonal terms. Section 2: G(n, m) formula, (2.7)
+  -1/G(0,0) = m_+ + m_- + E - V(0), Proposition 2.4 E ln(1 + Im E / Im m_+) = 2 gamma, Theorem 2.6; Section 3: (3.5)
+  E(1/Im m_pm(E+i0)) < infinity, (3.6)-(3.7) reflectionless on {gamma = 0}; Theorems 1-3 (a.c. spectrum = essential
+  closure of {gamma = 0}; pure a.c. on intervals; determinism). Cited in the note beside Damanik's survey for (K1),
+  (K2) and the Green's function. Its reference [10] confirms the title of Kotani's paper: "Lyaponov indices determine
+  absolutely continuous spectra of stationary random one-dimensional Schroedinger operators", Proc. Kyoto Stoch. Conf.,
+  1982 (Simon's spelling).
+- Note: the same paper was already in literature/web/simon168/S168.pdf (Part III cites it as Si83); identical bytes.
+- Kotani-Simon, CMP 119 (1988) 403-429 (literature/web/ks88/), read again on 2026-12-18 for Section 8 of the note (the
+  continuum), with l = 1: Section 2 (M_+ = F_+'(0), M_- = -F_-'(0), Proposition 2.3), Theorem 3.2 (Green's function),
+  Theorem 5.4 (no a.c. spectrum where all exponents are positive), Theorem 6.2C(d) (E[1/Im M_pm] = 2 gamma/Im E),
+  Lemma 7.1, Theorems 7.2 and 7.3 (M_-(E+i0) = -conj M_+(E+i0) on {gamma = 0}). The extracted text is damaged in many
+  displays; statements were read through the proofs.
+- Deift-Simon, Theorem 1.2 (continuum: d alpha^2/dE >= 1 on {gamma = 0}, alpha = pi k) and (7.7) (mean |u_+|^2 <= 2
+  d alpha/dE, |u_+|^2 = 1/Im h_+): used for 1/(pi k') <= v and, if Kotani's equality holds, v <= 2 pi k.
+- Young, J. Spectral Theory 13 (2023) 451-489 (limit-periodic continuum, strong ballistic transport): cited as described
+  in Damanik-Malinovitch-Young, Section 4.3 and reference [87]; not read.
+Not yet read: Kotani 1984 (Taniguchi Symposium) and Kotani 1997 (equality k_ac = E[nu_ac]) for the continuum; a source
+for Kotani theory with ergodic off-diagonal terms (needed for the Jacobi extension; not identified).
+
+## Paper 1, referee pass of 2026-12-18: citations checked
+
+- Gross and Harris, Real algebraic curves, Ann. Sci. ENS 14 (1981) 157-182, read on Numdam (copy in
+  `literature/web/grossharris/`): Proposition 2.2 (if X(R) is nonempty, every real divisor class is represented by a real
+  divisor), Proposition 3.1 (Harnack: n(X) <= g + 1; an M-curve is dividing), Proposition 3.2 and its proof (n(J) = 2^(n(X)-1);
+  a real class of degree d >= g contains a real effective divisor; components of S^d X(R) by parities on the ovals). Cited in
+  Theorem 10.3, Proposition 10.2 and the remark on dividing curves with these numbers.
+- Martens, J. reine angew. Math. 227 (1967) 111-120: not read; the theorem (dim W^r_d <= d - 2r for 2r <= d <= g - 1 + r,
+  equality iff hyperelliptic) is cited as stated in the introduction of Coppens, arXiv:2312.10804 (now in the bibliography).
+- Elkies and Kieffer, arXiv:2505.22382, Section 1.3 read (HTML): ball arithmetic, provably correct bounds for exact input; for
+  inexact input the implementation propagates errors by bounds on derivatives of theta. The draft now says which is used.
+- Komeda, Matsutani and Previato: journal data confirmed at MDPI (Mathematics 10 (2022) 3010; a correction appeared in 2023).
+  The abstract: sigma functions for Weierstrass curves, to which every compact Riemann surface is birational. The draft's
+  sentence in Section 11 was reworded to say this.
+- Rueda and Zurro, arXiv:2311.09988: abstract read ("the first explicit example of a non-planar spectral curve"); no journal.
+- Iliev, arXiv:2108.10857: published, Bull. Sci. Math. 191 (2024) 103399 (bibliography updated); abstract read (heat kernel
+  coefficients through the resolvent, Gelfand-Dickey hierarchy).
+- Still not checked: Gautschi's book (Gauss and Gauss-Radau quadrature, cited without theorem numbers) and Coppel's
+  Dichotomies (cited for exponential dichotomies, no theorem number); the article numbers of the IMRN papers of
+  Eilbeck-Enolski-Matsutani-Onishi-Previato (2008) and Nakayashiki (2010); the Russian page numbers of Dubrovin-Natanzon (1988).
