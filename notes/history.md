@@ -1501,3 +1501,137 @@ papers and checks no citations.
   4.3); [EMT] and [Te07] in the status note of Theorem V.3.5 (the phase shift D(x0) + sum (tau P_j - P_j) is the counterpart of their
   2 A(lambda^_1), Lemma 4.2; same background at both ends iff sum (tau P_j - P_j) ~ 0, the reflectionless counterpart of Te07
   Theorem 3.7). No new mathematics; no check needed beyond the existing check_background.py (the phase shift is tested there).
+
+## 2026-12-17: the window eigenvalues are not monotone one by one (RD: "keep working")
+
+- Read also Gesztesy, Ratnaseelan and Teschl, "The KdV hierarchy and associated trace formulas" (Oper. Theory Adv. Appl. 87, 1996):
+  Section 5, the ODE (5.20) for G(z, x, x) and the recursion (5.22) for the high-energy coefficients (Gelfand-Dikii), Theorem 5.4
+  (moments of xi, citing GHSZ). Paper 1 already credits Gelfand-Dickey and Part I GHSZ; no change to the papers.
+- Isospectral sets for periodic coefficients: still needs McKean, "Boussinesq's equation on the circle" (CPAM 34, 1981), not available.
+- The conjecture after Proposition III.4.6 ("each eps*rho_i nondecreasing") is false. Free i d^5 in closed form (Gram matrices of
+  exponentials over (-inf, 0] and [0, L]): E = 1, L = 3, the second eigenvalue decreases for 0.1 < eps < 0.4; L = 6, the sum of the
+  logs of the two largest decreases at small eps (n = 5, 7, 9). Also the strong quasi-periodic coefficients at E = 3.0, L = 6. All
+  these are at energies with r = k, outside the hypothesis. The largest eigenvalue and the product were nondecreasing in every
+  case (200 free cases, n = 5 to 13; six quasi-periodic cases with L = 6, 12).
+- The decreases are O(eps) (at most 0.76 eps). Proposition III.4.6 now assumes only Lambda_j(delta) <= Lambda_j(eps) + C_1 eps for
+  delta < eps (the proof is unchanged up to the constant). For n = 5 the hypothesis concerns only the largest eigenvalue.
+- check_weyl_split.py part E (closed form, mpmath, 3 s). Trap met again: pmap with arrays of different shapes (p_+ depends on n);
+  padded with NaN.
+- Open: the largest eigenvalue (n = 5) or the j largest up to O(eps). The quotient form: 2 eps rho_i are the max-min values of
+  int_0^L |u|^2 / int_{-inf}^0 |u|^2 over u in N_-(E + i eps).
+
+## 2026-12-17: higher_order_green_sigma.md (RD: "downloaded a new md file on related work")
+
+- File: ~/Downloads/higher_order_green_sigma.md ("Beyond Boussinesq: Green's functions and algebraic geometry for L_N"; not
+  copied into the repository). It explores Question 1 of paper 1 (order p >= 4).
+- Checked independently (scratch scripts formal.py, genus6.py in the session scratchpad):
+  - the (r, f) system (Riccati R(r) = z and Q_r^t f = 1), through its formal solution: K_s = res L^((s-1)/N) for N = 3, 4, 5,
+    s = 2..5 (second route: own pseudo-differential code), K_s = 0 for s = 1 mod N; for N = 3, K_2 = q_1/3, as in paper 1;
+  - the displayed K_2..K_5 for L_4 and L_5: correct except a misprint, K_5 for L_5 has -2c'/5, not -2c''/5 (weight 5), and
+    in the formula for d the last term is c'/2, not c''/2;
+  - the rational example L_N T = T D^N, T = D - 1/x, N = 4, 5, 6: operators, psi, psi*, concomitant 1, f (exact);
+  - the row recursion M_{j+1} = (r - D) M_j + u_{N-j-1} M_0 for M_j = adj(y - J)_{1,N-j}: exact, modulo F, on the genus-6
+    (4, 5) pair of checks/check_anyp.py (noncyclic curve);
+  - the coefficients of L_4 from the Green's differential: u2 = 4 K2, u1 = u2' + 2 K3, u0 = 4/3 K4 + u2^2/8 - u2''/12 + u1'/2,
+    K5 = 0, and K_s = e_s - sum_k c_{k,s-1} wp_1k (Laurent comparison with Proposition 7.3), exact at x = 0 on that pair; the curve
+    terms e_2, e_3, e_4 = -2/3, -3, -3/2 are not zero there, so the cyclic simplification K_s = -wp_{1,s-1} does not apply.
+- Not checked: the novelty (the tetragonal Abelian-function literature, e.g. England and Eilbeck on the cyclic (4, 5) curve, not
+  read); the "canonical interpolation basis" R_s of its Section 7 beyond what the recursion gives.
+- Proposed to RD: (1) add the verified part to paper 1 after reading the tetragonal literature; (2) a paper of its own: not
+  advised (mostly known or in paper 1); (3) a targeted search on topological recursion. RD: "1 and 3 for now then".
+
+## 2026-12-17: Proposition 7.4 of paper 1, and the topological recursion literature (RD: "1 and 3 for now then")
+
+- Added Proposition 7.4 (prop:higher) at the end of Section 7 (no number changed): (i) a_{i+1,k} = B_i(r) a_{1k} and the row
+  recursion M_{j+1} = (r - d) M_j + u_{p-j-1} M_0 for any p (from adj = F_y w v, v' = -vU); (ii) the pair (r, f) solves
+  R(r) = z, Q_r^* f = 1, uniquely as formal series; K_1 = 0, K_2 = u_{p-2}/p; for p = 4, u2 = 4K2, u1 = u2' + 2K3,
+  u0 = 4/3 K4 + u2^2/8 - u2''/12 + u1'/2; (iii) K_s = e_s - sum_k c_{k,s-1} wp_1k with c, e of (36) (kappa = 1/zeta), so
+  u_{p-2} = p e_2 - p wp_11. For p = 3, (iii) contains Theorem 8.1(ii) at t = 0 (first written with my own c_{k,s}; the page
+  review showed the clash with (36), and the notation of Section 8 was adopted).
+- Proof of Q_r^* f = 1 without the concomitant formula: write v w_{psi h} = sum c_i h^(i); (v w_u)' = psi^* (L - z) u gives
+  f b_i = c_{i-1} + c_{i,x}, and the sum telescopes to c_0 = vw = 1.
+- Credited: Nakayashiki (sigma is a KP tau function); England and Eilbeck, J. Phys. A 42 (2009) 095210, Theorem 8.1 (wp_gg in
+  their numbering = our wp_11 solves a KP equation for (n, s)-curves, n >= 4; their u_6 has weight 1; read); Gelfand-Dickey for
+  K_{s+1} = res L^{s/p} (checked by computer for p <= 5, s <= 4, not proved for p >= 4 in the paper). No novelty claimed; the
+  Gelfand-Dickey literature was not searched for (i) or the p = 4 formulas.
+- Question 1 shortened: the open part is a polynomial closed system for f and p - 2 companions (r has poles on D(x)).
+- Check: checks/check_higher_order.py (from the scratch scripts formal.py and genus6.py, plus a closed-form test of
+  Q_r^* f = C(psi, psi^*) on the rational operators), ALL PASS, 75 s. Lint trap: lambdas inside loops (B023), replaced by functions.
+- Topological recursion, read: Bergere-Eynard (arXiv:0901.3273) and Bergere-Borot-Eynard (arXiv:1312.4237): rank-one projectors
+  Psi E_a Psi^-1 as here, with the companion matrix, but for the string equation [P, Q] = hbar, not commuting operators; they
+  prove topological recursion for genus-0 semiclassical curves only and expect it to fail for g > 0; their W_1 corresponds to
+  y dx, not to the Green's differential. Seiberg-Shih (hep-th/0312170): the (p, q) minimal string curve T_q(x) = T_p(y), genus
+  0 with nodes (crossings, not solitary points), so not an M-curve construction. Bertola-Dubrovin-Yang (arXiv:1610.07534,
+  1508.03750): already cited in paper 1. Nothing added to the papers from this reading.
+
+## 2026-12-17: the research project on topological recursion (RD: "start work on this unless the current papers have gaps or problems left")
+
+- Gaps first: none found beyond the open questions the papers state. One overstatement fixed in paper 1: the Computations said
+  check_anyp.py confirms the motion of D(x) "to 50 digits"; it computes with 50 digits and asserts 30. Now "to 30 digits in a
+  computation with 50 digits".
+- The project (determinantal correlators of the projector at positive genus against topological recursion) is largely done:
+  - Dubrovin, Algebraic spectral curves over Q and their tau-functions (arXiv:1807.11258; in Integrable Systems and Algebraic
+    Geometry, vol. 2, Cambridge University Press, 2020, 41-91, as quoted by Zhou): Main Theorem, for n x n matrix polynomials
+    with distinct leading eigenvalues, tr Phi(Q1)Phi(Q2)/(z1 - z2)^2 dz1 dz2/(R_w R_w) = theta(Q1 - Q2 - u0) theta(Q1 - Q2 + u0)
+    / (theta(u0)^2 E^2), and the N-point formula (N >= 3) = sum d^N log theta omega...omega, with Phi = (R(z, W) - R(z, w))/(W - w).
+  - Dubrovin, Approximating tau-functions by theta-functions (arXiv:1807.03377; Commun. Number Theory Phys. 13 (2019)
+    203-223, as quoted by Zhou): KdV, Theorem 1.4 (N-point functions of the matrix resolvent define the tau function).
+  - Zhou, arXiv:2603.07636 (already cited in paper 1 as [Z]): Theorem 1, the same for the Gelfand-Dickey hierarchies (one point
+    at infinity, our case); Proposition 3 = Fay's identity form for N = 2; (127) the Szego-kernel form, credited to Kawamoto,
+    Namikawa, Tsuchiya and Yamada (CMP 116, 1988; not read).
+  - Borot and Eynard, Geometry of spectral curves and all order dispersive integrable system, SIGMA 8 (2012) 100,
+    arXiv:1110.4936 (abstract and introduction read): the topological-recursion side at positive genus, a non-perturbative tau
+    function with theta functions, Hirota checked to two orders and conjectured to all orders.
+  - Eynard and Marino, arXiv:0810.4273, downloaded, not read.
+- Done: checks/check_npoint.py tests the Dubrovin-Zhou formula on paper 1's projector in genus one (p = 2 KdV, p = 3 with
+  m = 2), N = 2 (x-derivative), 3, 4, exactly modulo F; with Proposition 7.4(iii) it predicts -d_x^{N-2} wp_11 du^N, and the
+  sign of N = 3 confirms that x moves u(D(x)) by +e_1. ALL PASS, 17 s. Paper 1: intro item on BDY/Zhou extended, a paragraph
+  after Theorem 7.2 with the formula and the test, Computations, bibliography [Du20].
+- Not done, and not advised now: the comparison with topological recursion itself (Borot-Eynard's conjecture), which is far
+  from the papers' methods. Genus >= 2 tests need all wp_klm.
+
+## 2026-12-17: multiplicity n - 2r for every odd order (RD: "follow your suggestion", the n = 5 case of Proposition III.4.6)
+
+- Instead of the monotonicity of the largest window eigenvalue, a different route closed the question for every odd order:
+  Lemma III.4.7 (lem:sublip): a subharmonic function s near a real interval has s(E +- i eps) >= s(E) - C(E) eps for small eps at
+  a.e. E (Riesz decomposition; the potential of the Riesz mass in the upper half plane is controlled by a maximal function
+  M(E) = (1/2 pi) int K dmu, K(t, eta) = 4 eta/(t^2 + eta^2) + log(1 + eta^2/t^2)/eta, int K dt = 6 pi, so M is integrable).
+  Theorem III.4.8 (thm:strip): T_j = gamma_1 + ... + gamma_j is subharmonic on all of C (Craig-Simon), so T_j(E + i eps) >= T_j(E)
+  - C eps; Re w = T_{p_+} has d/d eps = Im E[G] bounded at a.e. E, so T_{p_+}(E + i eps) <= T(E) + C eps; the difference is the
+  central sum, <= sum_{j < i <= p_+} gamma_i(E) + 2C eps = 2C eps at r(E) = j. The U side by the duality
+  Phi(x, conj lam)^{-1} = B(0)^{-1} Phi(x, lam)^* B(x) (kappa^U = kappa; this was "not proved" in the status note of
+  Proposition III.4.4). Then Proposition III.4.4(ii) gives m = n - 2r a.e., all odd n, all r.
+- Why the earlier attempt (1) in the status note of Proposition III.4.4 failed: it used the superharmonic t = Re w - T_j on the
+  upper half plane only; a zero boundary value gives no rate. Subharmonicity across the axis does.
+- Check: spectral/checks/check_strip_odd.py (45 s, 7 cores): A the maximal-function inequality (exact formula, 400 random point
+  masses accumulating at the axis, 2000 E x 60 eps); B n = 5 at r = 1 (weak E = 2.5, strong E = 0.5): (T_1(E + i eps) - T_1(E))/eps
+  = 0.019-0.020 and 0.105-0.106, (T_3(...) - T_3(E))/eps = 0.119-0.132 and 0.328-0.340, differences = the window check's
+  (kappa_2 + kappa_3)/eps; C duality to 1.2e-4.
+- Text: abstract and introduction of Part III, the remarks after Proposition 4.1, Theorem 4.2, Proposition 4.4 and the status of
+  Proposition 4.6 now point to Theorem 4.8. Proposition 4.6 is kept (correct, now unnecessary).
+- Not done: n >= 7 numerically; the literature after Kotani-Simon (including the strip) was not searched for this argument; the same
+  argument should give Kotani-Simon Theorem 7.2 without their Theorem 6.6 (not written).
+
+## 2026-12-17: "higher_order_green_sigma (1).md", Parts II and III (RD: "fresh md file"; before it, pasted text on Jost functions)
+
+The new note (Downloads, 21:46, 80,906 bytes, written by another AI) keeps the old Sections 1-9 and adds Part II (Sections
+10-17: half-line split of the resolvent identity, C_reg = -tr(P_z^2)/2, interface overlap determinants D_m, the Zhou/Fay
+theta form, a rational dressing test for N = 4, 5) and Part III (Sections 18-24: D_2 as a ratio of mixed Evans determinants,
+the finite-slab Fredholm determinant as an Evans determinant, the long-slab limit F (d(w)/d(z))^m -> D_2 on a periodic
+background, C_reg as a cross-cut resolvent trace, the dressed example with Jost determinant 1 and D_2 = D_2^0 (1 - gamma^2 /
+(x + i)^2)). It claims no priority and says the novelty is not checked. Not in any paper.
+
+Checked independently (scripts in the session scratchpad, slab/slab_check.py and slab/dressed_check.py, under 2 s each):
+- Constant coefficients: the long-slab constant D_2^0 is the Kac-Akhiezer constant E(sigma) of Widom (arXiv:math/0605076,
+  eq. (3)) for sigma(xi) = ((-i xi)^N - w)/((-i xi)^N - z), and the bulk factor is G(sigma): agreement to 5e-16 for N = 3, 4, 5
+  (both ranks), 6, also by residues. So the free case of Section 21 is a known theorem; the note does not say so.
+- Periodic background (L = D^N + 0.1 cos 2 pi x for N = 4, 5; L_3 with q_1 = 0.3 cos, q_0 = 0.2 sin): a Nystrom Fredholm
+  determinant (48 Gauss points per period, Floquet kernel) equals the Evans formula of Section 20 to 5e-10 (N = 3, 4) and
+  3e-14 (N = 5) for m = 1..8 periods, and F (d(w)/d(z))^m - D_2 falls 1e-3 -> 2e-7 (N = 4, 5) and 5e-4 -> 3e-9 (N = 3). The
+  note's own periodic test evaluated its spectral sum, not a Fredholm determinant; the numbers agree with it (N = 4: 9.2e-4 at
+  m = 1, 2.6e-7 at m = 6).
+- Section 23: D_2 = D_2^0 (1 - gamma^2/(x + i)^2) to 1e-40 for N = 3, 4, 5 at x = 0.3, -1.7, jets from sympy derivatives.
+  For N = 3 the dressed operator is q_1 = -3/s^2, q_0 = 0 (s = x + i).
+- References: all three exist; publication data confirmed on Crossref (literature.md).
+Open: literature on Szego-type theorems for periodic (non-convolution) backgrounds not searched; Prop. C (theta third
+derivatives) untested on a nonsingular curve (the note says so).

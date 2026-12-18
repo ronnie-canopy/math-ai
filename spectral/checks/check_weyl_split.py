@@ -25,14 +25,21 @@ C. (iv): with the isotropic block chosen inside {v_1 = 0} (e_n and a maximal iso
    2..n-1), e_1^T W is constant in lam, Gamma/eps is monotone, and eps * a = eps e_1^T W Gamma^-1 W^* e_1 is nondecreasing in eps:
    constant coefficients n = 5 (E = -3, 0.3, 2.5, 20), and the quasi-periodic weak (E = 2.5, 0.3) and strong (E = 0.5, 3.0)
    coefficients, eps = 0.2 ... 0.025.
-D. The conjecture after Proposition III.4.6: eps * rho_i(E + i eps) nondecreasing in eps on each of 6 windows along one orbit,
-   for (weak, 2.5, L = 1), (strong, 0.5, L = 1), (strong, 3.0, L = 1), (weak, 2.5, L = 3); numerical evidence only.
+D. The window eigenvalues eps * rho_i(E + i eps) on each of 6 windows along one orbit, for (weak, 2.5, L = 1), (strong, 0.5, L = 1),
+   (strong, 3.0, L = 1), (weak, 2.5, L = 3): all nondecreasing in eps there; numerical evidence only.
+E. The free operator i d^n, closed form (mpmath, 40 digits): on N_-(lam), spanned by e^{kappa x} with Re kappa > 0, the window
+   eigenvalues r_i = 2 eps rho_i are the generalized eigenvalues of C_ij = (e^{s L} - 1)/s against A_ij = 1/s, s = kappa_i + conj kappa_j
+   (int_0^L against int_{-inf}^0). Asserted: the strong form "each eps * rho_i nondecreasing" is false (n = 5, E = 1, L = 3: r_2
+   decreases on 0.1 < eps < 0.4); the largest r_1 and the product of all 1 + r_i are nondecreasing (n = 5, 7, 9; E = +-0.2, +-1, +-3;
+   L = 0.5, 3, 6); every partial sum S_j = sum_{i <= j} log(1 + r_i) satisfies S_j(delta) - S_j(eps) <= eps for delta < eps
+   (the hypothesis of Proposition III.4.6 in its form "nondecreasing up to C eps", here with C = 1).
 
-Run from spectral/checks: python check_weyl_split.py   (about 2 minutes on 7 cores)
+Run from spectral/checks: python check_weyl_split.py   (about 4 minutes on 7 cores)
 """
 
 import math
 
+import mpmath as mp
 import numpy as np
 from check_ergodic_odd import Bmat, dominant, family, rhs_factory, step
 from parallel import pmap
@@ -368,11 +375,60 @@ def part_d() -> None:
               f"{arr[-1, :, 0].max():.3g}]; largest relative increase of eps*rho_i as eps falls {rel:.1e} (< 0: monotone)")
 
 
+def free_ratios(n, E, eps, L):
+    """Window eigenvalues r_1 >= r_2 >= ... of i d^n at E + i eps (closed form, mpmath)."""
+    with mp.workdps(40):
+        w = -1j * mp.mpc(E, eps)  # i kappa^n = lam
+        rad, th = abs(w) ** (mp.mpf(1) / n), mp.arg(w)
+        kp = [k for k in (rad * mp.expj((th + 2 * mp.pi * j) / n) for j in range(n)) if mp.re(k) > 0]
+        m = len(kp)
+        A, C = mp.matrix(m, m), mp.matrix(m, m)
+        for i in range(m):
+            for j in range(m):
+                sij = kp[i] + mp.conj(kp[j])
+                A[i, j], C[i, j] = 1 / sij, (mp.exp(sij * L) - 1) / sij
+        Li = mp.inverse(mp.cholesky(A))
+        ev = mp.eighe(Li * C * Li.H)[0]
+        return sorted((float(mp.re(e)) for e in ev), reverse=True)
+
+
+def free_job(item):
+    n, E, L, epss = item
+    R = np.full((len(epss), 5), np.nan)  # pmap needs arrays of one shape; p_+ <= 5 for n <= 9
+    for i, e in enumerate(epss):
+        r = free_ratios(n, E, e, L)
+        R[i, : len(r)] = r
+    return R
+
+
+def part_e() -> None:
+    """Free operator: the strong form fails; the largest and the product are monotone; partial sums monotone up to eps."""
+    epss = np.geomspace(0.1, 0.4, 13)
+    R = free_job((5, 1.0, 3.0, epss))[:, :3]
+    drop2 = (np.diff(R[:, 1]) / R[1:, 1]).min()
+    assert drop2 < -1e-3, drop2
+    print(f"E. free n = 5, E = 1, L = 3: r_2 decreases by up to {-drop2:.1e} (relative) between eps = 0.1 and 0.4: the strong form is false")
+    epss = np.geomspace(1e-5, 0.5, 30)
+    items = [(n, E, L, epss) for n in (5, 7, 9) for E in (-3.0, -1.0, -0.2, 0.2, 1.0, 3.0) for L in (0.5, 3.0, 6.0)]
+    worst_top, worst_prod, worst_drop = 0.0, 0.0, 0.0
+    for R in pmap(free_job, items):
+        R = R[:, ~np.isnan(R[0])]
+        S = np.cumsum(np.log1p(R), axis=1)
+        worst_top = min(worst_top, (np.diff(R[:, 0]) / R[1:, 0]).min())
+        worst_prod = min(worst_prod, np.diff(S[:, -1]).min())
+        for i in range(1, len(epss)):
+            worst_drop = max(worst_drop, (S[:i].max(axis=0) - S[i]).max() / epss[i])
+    assert worst_top > -1e-12 and worst_prod > -1e-12 and worst_drop < 1.0, (worst_top, worst_prod, worst_drop)
+    print(f"   {len(items)} cases (n = 5, 7, 9): the largest r_1 and the product nondecreasing in eps (worst steps {worst_top:.1e}, "
+          f"{worst_prod:.1e}); max over j, delta < eps of (S_j(delta) - S_j(eps))/eps = {worst_drop:.3f}")
+
+
 def main() -> None:
     part_a()
     part_b()
     part_c()
     part_d()
+    part_e()
     print("ALL PASS")
 
 

@@ -132,3 +132,6 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   not the real one: use sign(x) * cbrt(|x|) (check_free_xi.py, 2026-12-17).
 - parallel.pmap returns np.array(list(results)): jobs that return tuples of arrays of different shapes fail with
   "inhomogeneous shape". Return one flat array and unpack it (check_weyl_split.py, 2026-12-17).
+- On RD's Mac (numpy 2.5.5) np.linalg.det prints "RuntimeWarning: divide by zero / overflow / invalid value encountered
+  in det" even for a random well-conditioned 200 x 200 matrix: a spurious floating-point flag from the BLAS, not a
+  failure. Check the value (finite, and against a second method) rather than the warning (2026-12-17).

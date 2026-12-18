@@ -91,7 +91,9 @@ Read README.md first. It says what each file is and how to run things.
 - **Paper 1**, `boussinesq_curves_green_sigma.tex`, checks in `checks/`: Burchnall-Chaundy curves, Green's functions and
   sigma functions for the Boussinesq hierarchy; Section 10 on real curves and Conjectures 2 and 3 of Bernatska and Skrypnyk
   (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502). Proposition 4.5 (2026-12-17): Theorem 4.4 on singular curves
-  (solitons, rational solutions), checks/check_singular.py.
+  (solitons, rational solutions), checks/check_singular.py. Proposition 7.4 (2026-12-17): for L_p of any order, the row
+  recursion of adj(y - J), the pair (psi_x/psi, psi psi^*) and the coefficients of L_4 from the Green's differential
+  (u_{p-2} = p e_2 - p wp_11); no novelty claimed; checks/check_higher_order.py.
 - **Spectral papers**, five parts since 2026-12-17 (split from two parts at RD's request; README, "Spectral papers", has the
   renumbering table), `boussinesq_spectral_i.tex` to `_v.tex`:
   - **I** Weyl theory, xi-function, trace formulas: self-adjointness, Weyl solutions (2); free operator (3); xi, trace formulas of
@@ -109,7 +111,10 @@ Read README.md first. It says what each file is and how to run things.
     ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
     Proposition 4.4: the intermediate cases reduced to a rate of the central exponents; Lemma 4.5: the Weyl spaces carry the
     largest exponents (Re w = T), Gamma/eps is monotone in an analytic (Herglotz) normalization, eps*a is monotone; Proposition 4.6:
-    m = n - 2r follows from a monotonicity of the window eigenvalues eps*rho_i (conjectured, numerically true) (4).
+    m = n - 2r follows if the partial sums of log(1 + 2 eps rho_i) over the j = r largest window eigenvalues are nondecreasing in eps up to
+    O(eps) (numerically true; each eigenvalue separately is not monotone: free i d^5 is a counterexample); Lemma 4.7: a subharmonic
+    function falls off the real axis at most linearly at a.e. point; Theorem 4.8 (2026-12-17): multiplicity n - 2r a.e. for every odd
+    order (the counterpart of Kotani-Simon Theorem 7.2), which makes the hypothesis of Proposition 4.6 unnecessary (4).
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3).
@@ -126,7 +131,9 @@ Read README.md first. It says what each file is and how to run things.
   to Conjectures 2 and 3 of Bernatska and Skrypnyk, and a certified counterexample to their Conjecture 3. Zixuan He (Zenodo,
   2026, doi:10.5281/zenodo.24962521) disproved Conjecture 3 independently: never claim to be first.
 - Paper 1, known and credited: `S_m`, `T_m` (Unterkofler); the three inversion polynomials and the Boussinesq equation for
-  `2 wp_11` (Buchstaber, Enolskii and Leykin 2000); sigma as a tau function (Nakayashiki). Theorem 8.1 is an explicit form of
+  `2 wp_11` (Buchstaber, Enolskii and Leykin 2000); sigma as a tau function (Nakayashiki); the N-point
+  functions of the projector adj(y - J)/F_y as derivatives of log theta (Dubrovin, arXiv:1807.11258; Zhou, Theorem 1), tested
+  in genus one by checks/check_npoint.py. Theorem 8.1 is an explicit form of
   known results.
 - Spectral papers: novelty is mostly **not checked**. Known and credited: Proposition IV.2.1(ii), (vi) (Ostensson and
   Yafaev); Proposition V.2.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
@@ -173,7 +180,8 @@ Read README.md first. It says what each file is and how to run things.
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
   nothing larger);
   whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
-  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Proposition III.4.4 (2026-12-17) reduces it, by the Gramian over a window, to: the central exponents kappa_{r+1} + ... + kappa_{p_+} at E + i eps are O(eps); numerically true in the examples; Lemma III.4.5 supplies the two ingredients of Kotani-Simon Theorem 6.6 (top exponents on V, a monotone Gramian); Proposition III.4.6 reduces it to: eps*rho_i(E + i eps) nondecreasing in eps for the j largest window eigenvalues; proved for windows of length zero and for the product, numerically true everywhere tested, open for the j largest separately); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order, the multiplicity n - 2r a.e. is proved (Theorem III.4.8, 2026-12-17; Lemma III.4.7 gives the rate
+  of the central exponents from the subharmonicity of the partial sums across the axis; not tested for n >= 7); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   the splitting of the pairs of zeros of E_M for fixed coefficients beyond first order (gap lengths; Proposition II.5.4 is first order);
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in

@@ -186,5 +186,47 @@ Saved in `literature/web/teschl/` (git-ignored): `DComm.pdf` and `Deform.pdf`, a
   a different paper, Kamvissis-Teschl, Phys. Lett. A 2007). Read: introduction and Theorem 3.7 (single-valuedness of the
   transmission coefficient, i.e. the same background at both ends, condition (3.15) on the eigenvalues and R). Credits the
   first observation of the phase shift to Kuznetsov and Mikhailov (KdV, two-gap Weierstrass background; not read).
-- Not yet read from the same page: KdV.pdf (Gesztesy, Ratnaseelan and Teschl, KdV trace formulas), CommJac.pdf (Gesztesy and
-  Teschl, commutation methods for Jacobi operators, JDE 128, 1996).
+- F. Gesztesy, R. Ratnaseelan and G. Teschl, The KdV hierarchy and associated trace formulas, in Recent Developments in Operator
+  Theory and its Applications, Oper. Theory Adv. Appl. 87, Birkhaeuser 1996, 125-163 (KdV.pdf). Read: introduction and Section 5.
+  (5.19), (5.20): the ODEs for G(z, x, x) (Gelfand-Dikii); (5.22): recursion for its high-energy coefficients; Theorem 5.3 (trace
+  coefficients), Theorem 5.4 (moments of xi, from GHSZ). Counterparts in paper 1 (Theorem 5.1, the recursion of Theorem 6.1) and Part I
+  (`thm:higher`), which already credit Gelfand-Dickey and GHSZ. Not cited; no change.
+- Not yet read from the same page: CommJac.pdf (Gesztesy and Teschl, commutation methods for Jacobi operators, JDE 128, 1996).
+
+## 2026-12-17: tetragonal curves and topological recursion (for Proposition 7.4 of paper 1)
+
+- England and Eilbeck, Abelian functions associated with a cyclic tetragonal curve of genus six, J. Phys. A: Math. Theor. 42
+  (2009) 095210, arXiv:0806.2377 (journal reference from the arXiv page). Read: Definition 2.2 (weights of u_1..u_6 are
+  11, 7, 6, 3, 2, 1), Theorems 5.1, 5.2 (Klein formula, Jacobi inversion), Section 8 and Theorem 8.1 (W = wp_gg solves
+  (W_xxx - 12 W W_x - b W_t)_x - a W_yy = 0 for (n, s)-curves, n >= 4). No operator L_4, no Green's function, no formula for
+  u_1, u_0. Cited in paper 1 after Proposition 7.4.
+- Bergere and Eynard, arXiv:0901.3273; Bergere, Borot and Eynard, arXiv:1312.4237 (49 pages, sections on projectors and the
+  q-th reduction read): rank-one projectors P^a = Psi E_a Psi^-1, hbar d_t P = [M, P] with the companion matrix; spectral curve
+  det(y - L(x)) = 0; topological recursion proved for genus-0 semiclassical curves, a breakdown expected for g > 0; (p, q)
+  models from the string equation [P, Q] = hbar. Not cited.
+- Seiberg and Shih, hep-th/0312170: M_{p,q} is T_q(x) = T_p(y), genus 0, (p - 1)(q - 1)/2 nodes ("pinched A-cycles"); FZZT
+  disk amplitude y dx; ZZ branes as integrals over the pinched cycles. Not cited.
+- Bertola, Dubrovin and Yang, arXiv:1508.03750 (topological ODEs) read in part; arXiv:1610.07534 already cited.
+- Not read: Sato's papers; the Gelfand-Dickey literature beyond [GD, Di] for the row recursion of Proposition 7.4(i).
+- Dubrovin, arXiv:1807.11258 (Main Theorem read, pages 1-3) and arXiv:1807.03377 (Theorem 1.4 read); Zhou, arXiv:2603.07636
+  (Theorem 1, Proposition 3, Section 3 read); Borot-Eynard, arXiv:1110.4936 (abstract, introduction). Publication data of the
+  two Dubrovin papers are quoted from Zhou's bibliography ([14], [15] there), not checked at the publisher. Cited in paper 1:
+  Dubrovin 2020 as [Du20], Zhou's Theorem 1. Kawamoto-Namikawa-Tsuchiya-Yamada (CMP 116, 1988) and Eynard-Marino
+  (arXiv:0810.4273) not read.
+
+## 2026-12-17: Jost-Evans determinants and long slabs (for Parts II and III of "higher_order_green_sigma (1).md")
+
+- Gesztesy, Latushkin and Makarov, Evans functions, Jost functions, and Fredholm determinants, Arch. Ration. Mech. Anal. 186
+  (2007) 361-421, doi:10.1007/s00205-007-0071-7 (journal data from Crossref), arXiv:math/0511372. Read: abstract, Section 7,
+  Hypothesis 7.1, Definition 7.2, Theorem 7.8 (det_2(I + K) = e^Theta det(Y_+ + Y_-) for a first-order system with an
+  exponential splitting, under ||R|| in L^1(R; e^{beta|x|} dx)). Not cited.
+- Badanin and Korotyaev, Resonances of 4-th order differential operators, arXiv:1703.01784, Asymptotic Analysis 111 (2019)
+  137-177, doi:10.3233/ASY-181489 (journal data from Crossref; the arXiv search for "fourth-order" misses it). Abstract only.
+  Their threshold paper arXiv:1612.07500 (Asymptotics of determinants of 4-th order operators at zero) not read. Korotyaev's
+  third-order paper arXiv:1605.01842 is [Ko] of Part IV.
+- Widom, On the inverse and determinant of certain truncated Wiener-Hopf operators, arXiv:math/0605076 (literature/web/szego/).
+  Read: Section 1, eq. (3), the Kac-Akhiezer formula det W_alpha(sigma) ~ G(sigma)^alpha E(sigma), G = exp((1/2 pi) int log
+  sigma), E = exp((1/2 pi i) int (log sigma_+)' log sigma_-), Fourier convention k^(xi) = int e^{ix xi} k(x) dx. His
+  references, not read: Boettcher, Wiener-Hopf determinants with rational symbols, Math. Nachr. 144 (1989) 39-64; Albeverio
+  and Makarov, Acta Appl. Math. 62 (2000) 155-186; Kac (1954), Akhiezer (1964) not seen.
+- Basor and Ehrhardt, arXiv:math/0204304 (literature/web/szego/): introduction only, calls it the Szego-Akhiezer-Kac formula.
