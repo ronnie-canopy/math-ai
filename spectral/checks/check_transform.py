@@ -1,4 +1,4 @@
-"""Double commutation for H = i L_3, and what xi at one point does not see (paper 2, Theorem 6.8, Propositions 6.9 and 6.10).
+"""Double commutation for H = i L_3, and what xi at one point does not see (Theorem V.3.1, Propositions V.3.2 and V.3.3).
 
 H u = i u''' + i q u' + (i/2) q' u - p u, B(u, v) = u'' conj(v) - u' conj(v') + u conj(v'') + q u conj(v).
 Let H f = lam0 f with f square integrable at +infinity, nu = Im lam0 >= 0, and

@@ -1248,3 +1248,30 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
 - RD asked whether to split the long drafts; review given (five spectral papers of 21-27 pages; three proofs depend on later
   sections: Lemma 6.1 used in Section 4 and 5, Theorem 2.6 uses Theorem 4.5(vi), Kotani determinism uses Theorem 6.4).
   RD chose: finish this result, then split on a branch with an old-to-new table.
+
+## 2026-12-17: the two spectral parts split into five papers (RD: "some of these documents are very long now. Split into more papers?", "if splitting, first review content for appropriate material ordering and grouping", then "do not create.a new branch")
+
+- Done on `main`, not on a branch (RD's correction of the plan above). The old Part I (76 pages) and Part II (55 pages) are now
+  `boussinesq_spectral_i.tex` to `boussinesq_spectral_v.tex` (27, 27, 28, 30, 27 pages): I Weyl theory, xi, trace formulas,
+  a.c. spectrum, Borg; II finite-gap and periodic; III ergodic and odd order; IV decay, scattering, embedded eigenvalues, sum
+  rules; V xi at one point, double commutation, solitons. README, "Spectral papers", has the old-to-new table, made from the
+  labels of the old and new `.aux` files (every label of the old parts lands in exactly one new paper).
+- Made by a script (kept only in the session scratchpad) from the text of commit e52cfa6: segments of the old files by line
+  range, reordered; every `\ref`/`\eqref` rewritten (same paper: `\ref{L}`; other paper Q: `Q.\ref{Q-L}`, equations
+  `(Q.\ref{Q-L})`); `\externaldocument` for each paper referred to; bibliographies filtered to the keys cited, sorted by
+  surname, with entries PartI to PartV. No reference was left unresolved.
+- Order inside the papers, so that no proof uses later material: Lemma I.6.1 (d_6, d_7, d_8) moved before the higher trace
+  formulas (now Lemma I.4.6); the a.c. spectrum from the Weyl lines (old Theorem I.2.6, whose proof uses Theorem I.4.5(vi))
+  is its own Section I.5; in Part II the periodic subsection comes before genus one (whose proof uses Proposition II.2.1), and
+  averages over a period (Section II.4) after the three sheets (its proof uses Propositions II.3.2, II.3.3); the
+  non-self-adjoint case (its proof uses Proposition II.4.1) moved from Part I to the end of Part II. "How many eigenvalues"
+  and "Sum rules", which are about compact support and exponential decay, are Section IV.4, not part of "Coefficients that
+  decay". References to later material remain only in the introductions, status notes and pointers such as "this is
+  Proposition 3.2" (checked by a script on the final files: none inside a proof).
+- Text changed: new abstracts and introductions (from the old ones, with a paragraph on the series and the "What is known"
+  paragraphs divided among the papers); new headings where subsections became sections; "This subsection" -> "This section"
+  twice; one sentence before Lemma I.4.6. Statements, proofs and status notes otherwise unchanged.
+- Records: first docstring line of every spectral check in the new numbers (older numbers further down are left, as in the
+  2026-12-16 split); README check table, CLAUDE.md, notes/literature.md, numerical-traps.md mapped; `tools/tex2html.py` now
+  numbers equations of other papers (cross-paper `\eqref` is new); build_pdf.sh, build_pdf.ps1, page_shots.py and the
+  add-result skill name the new files. All six papers build with no LaTeX problems; tex2html: no leftover commands.

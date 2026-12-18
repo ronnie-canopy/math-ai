@@ -1,4 +1,4 @@
-"""The absolutely continuous spectrum of H from the boundary lines of the Weyl solutions (paper 2 Part I, Theorem 2.6 and Corollary 5.16).
+"""The absolutely continuous spectrum of H from the boundary lines of the Weyl solutions (Theorem I.5.1 and Corollary III.2.6).
 
 For Im z > 0 let v, u be the jets at 0 of psi_- (spanning N_-(z)) and chi (spanning N_+(conj z)), beta = B(v, u). The jets in x
 and x' at 0 of the kernel (G(x, x', z) - conj G(x', x, z)) / (2i) form the matrix

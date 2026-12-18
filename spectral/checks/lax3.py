@@ -15,7 +15,7 @@ Contents:
     green_dominant(lam, x0, pot)             G_H(x0, x0, lam), Im lam >= 0, |lam| large (Theorem I.4.2)
 Rule learned the hard way: pick the growing Floquet solution by argmax |multiplier|, never by |multiplier| > 1.
 `python lax3.py` tests everything against closed forms: the free operator, constant coefficients, the decaying
-soliton of Proposition II.3.4, and the two Green's functions against each other for a periodic potential.
+soliton of Proposition V.2.4, and the two Green's functions against each other for a periodic potential.
 """
 
 from collections.abc import Callable
@@ -123,7 +123,7 @@ def _test() -> None:
             worst = max(worst, abs(green_dominant(lam, 0.0, constant(c, p0)) - exact) / abs(exact))
     print(f"constant coefficients: both Green's functions against residues: {worst:.1e}")
     assert worst < 1e-8
-    # 3. the decaying soliton (Proposition II.3.4, kappa = 1, c = p_inf = 0): q_1 = 3 sech^2, p = k_c q_1, k_c = 1/sqrt 3
+    # 3. the decaying soliton (Proposition V.2.4, kappa = 1, c = p_inf = 0): q_1 = 3 sech^2, p = k_c q_1, k_c = 1/sqrt 3
     kap, kc = 1.0, 1 / ROOT3
     sol: Potential = (lambda x: 3 / np.cosh(x) ** 2, lambda x: -6 * np.tanh(x) / np.cosh(x) ** 2,
                       lambda x: 3 * kc / np.cosh(x) ** 2, lambda x: 0.0)

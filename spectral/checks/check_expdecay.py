@@ -1,10 +1,10 @@
-"""Proposition II.2.8 (prop:expdecay): coefficients that decay exponentially with all their derivatives.
+"""Proposition IV.3.2 (prop:expdecay): coefficients that decay exponentially with all their derivatives.
 
-A. Exact (sympy), the decaying soliton of Proposition II.3.4 with c = p_inf = 0 (k_c = kappa/sqrt3):
+A. Exact (sympy), the decaying soliton of Proposition V.2.4 with c = p_inf = 0 (k_c = kappa/sqrt3):
    q_1 = 3 kappa^2 sech^2(kappa x), p = k_c q_1, D = (K - conj k_1)/(K - k_1), K = -i zeta, k_1 = k_c + i kappa.
-   (a) the trace formula: int (G_H - G_0) dx = -D'/D, with G_H from Proposition II.3.4(ii);
+   (a) the trace formula: int (G_H - G_0) dx = -D'/D, with G_H from Proposition V.2.4(ii);
    (b) the expansion of log D through zeta^-5 against -sum A_k zeta^(3-k)/(k-3) with A_k = int a_k dx
-       (the formula written out in Proposition II.2.1(v));
+       (the formula written out in Proposition IV.2.1(v));
    (c) n(zeta) = 3 zeta^2 D is analytic at zeta = 0 with a zero of order m = 2, so the jump of xi_K at 0 is 0;
        N = 1 eigenvalue; the Levinson count: the total change of arg D over the intervals is pi (N - (2 - m)/3) = pi;
    (d) the time delay at real lam: int (|phi|^2 - |lam|^(-2/3)/3) dx = d arg T / d lam with B(phi, phi) = -1.
@@ -172,7 +172,7 @@ def part_b() -> None:
     assert np.min(np.abs(np.concatenate([dn, dp]))) > 1e-3, "no eigenvalue on the grid"
     change = (np.unwrap(np.angle(dn))[-1] - np.unwrap(np.angle(dn))[0]
               + np.unwrap(np.angle(dp))[-1] - np.unwrap(np.angle(dp))[0]) / np.pi
-    # tails from the expansion of xi_K at infinity (Proposition II.2.2(v)): changes xi(-big) - 0 and 0 - xi(big)
+    # tails from the expansion of xi_K at infinity (Proposition IV.2.2(v)): changes xi(-big) - 0 and 0 - xi(big)
     i_q1 = quad(q1f, -50, 50, limit=500)[0]
     i_p = quad(pf, -50, 50, limit=500)[0]
 

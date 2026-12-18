@@ -1,4 +1,4 @@
-"""Trace formulas for odd order n = 7 (Part I, Theorem 8.3), the first test beyond n = 3 and 5.
+"""Trace formulas for odd order n = 7 (Theorem III.3.3), the first test beyond n = 3 and 5.
 
     H = i d^7 + (i/2)(a d^5 + d^5 a) + d^2 b d^2 + (i/2)(c d^3 + d^3 c) + d g d + (i/2)(h d + d h) + e,
 with real a, b, c, g, h, e (the operator of check_odd_order.example7). The c_m of log(G_H / G_0) ~ sum c_m zeta^-m come

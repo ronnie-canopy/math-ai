@@ -1,17 +1,17 @@
-"""Theorem I.8.4: the absolutely continuous spectrum of a self-adjoint operator of odd order n = 2k + 1 from the Weyl spaces.
+"""Theorem III.3.4: the absolutely continuous spectrum of a self-adjoint operator of odd order n = 2k + 1 from the Weyl spaces.
 
 For Im lam > 0 let V(lam) be the jets at 0 of N_-(lam) and U(lam) those of N_+(conj lam), both of dimension p_+, and let P be the
 projection onto V along the B-orthogonal complement of U, P^dagger = B^{-1} P^* B its B-adjoint, and
 K = (1/2) (P + P^dagger - 1) B^{-1}. The theorem: (1/pi) K(lam + i0) is the density of the a.c. part of the spectral measure in the
 jets at 0, and rank K = n - dim rad(B|V) - dim rad(B|U) >= n - 2k = 1, so the a.c. spectrum is R.
 
-(A) Exact algebra (rational arithmetic, sympy): for n = 3, 5, 7 and the form B_0 of Lemma I.8.1(ii) (and a random congruent form),
+(A) Exact algebra (rational arithmetic, sympy): for n = 3, 5, 7 and the form B_0 of Lemma III.3.1(ii) (and a random congruent form),
     pairs (V, U) of maximal B-semidefinite subspaces with prescribed radicals of dimensions (d_V, d_U), built from rational
     orthogonal matrices (Cayley transforms) and contractions with d singular values 1; checked: the pairing V x U is
     nondegenerate exactly when V and U share no null vector (in the examples), ker(1 - P - P^dagger) = rad V + rad U, and
     rank = n - d_V - d_U. For a form of signature (1, 1) (Schroedinger) the same formula gives 2 - d_V - d_U, the classical count.
 (B) Constant coefficients, n = 5: H = i d^5 + i a d^3 + i b d, symbol sigma(xi) = -xi^5 + a xi^3 - b xi. The limits V(lam + i0),
-    U(lam + i0) from the exponents (classified by the sign of Re zeta at lam + i eps), B from the formula of Lemma I.8.1(ii), and
+    U(lam + i0) from the exponents (classified by the sign of Re zeta at lam + i eps), B from the formula of Lemma III.3.1(ii), and
     (1/pi) K against the Fourier density (1/2 pi) sum j j^* / |sigma'(xi)| over the real roots of sigma(xi) = lam,
     j = (1, i xi, ..., (i xi)^4): rank 1, 3 and 5 according to the number of real roots.
 (C) Variable coefficients, n = 5, no closed form: a smooth compactly supported bump in a(x) (with the symmetrizing lower terms)
@@ -32,7 +32,7 @@ R = sp.Rational
 
 # ---------- (A) exact algebra ----------
 def B0(n: int) -> sp.Matrix:
-    """The constant form of Lemma I.8.1(ii): entries (-1)^b at (b, a) with a + b = n - 1."""
+    """The constant form of Lemma III.3.1(ii): entries (-1)^b at (b, a) with a + b = n - 1."""
     return sp.Matrix(n, n, lambda b, a: (-1) ** b if a + b == n - 1 else 0)
 
 
@@ -81,7 +81,7 @@ def check_algebra() -> None:
     for n in (2, 3, 5, 7):
         if n % 2:
             k = (n - 1) // 2
-            pp = k if k % 2 else k + 1  # p_+ of Lemma I.8.1 (k odd: p_+ = k)
+            pp = k if k % 2 else k + 1  # p_+ of Lemma III.3.1 (k odd: p_+ = k)
             Bn = B0(n)
         else:  # signature (1, 1): the Schroedinger case
             pp = 1
@@ -142,7 +142,7 @@ N5 = 5
 
 
 def Bmat_const(h: list[complex]) -> np.ndarray:
-    """Matrix of B(f, g) = conj(w_g)^T B w_f for constant coefficients h_j (h_n = i), from Lemma I.8.1(ii):
+    """Matrix of B(f, g) = conj(w_g)^T B w_f for constant coefficients h_j (h_n = i), from Lemma III.3.1(ii):
     B = -i sum_j h_j sum_{m<j} (-1)^m f^{(j-1-m)} conj(g)^{(m)}."""
     n = len(h) - 1
     Bm = np.zeros((n, n), complex)

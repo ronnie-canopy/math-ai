@@ -1,4 +1,4 @@
-"""Theorem I.8.2 (odd order n = 2k + 1) with an explicit constant: the cone argument of the proof of Theorem I.4.5.
+"""Theorem III.3.2 (odd order n = 2k + 1) with an explicit constant: the cone argument of the proof of Theorem I.4.5.
 
 With M <= 1 (scaling), T = |lam|^(2/n): the perturbation in the coordinates w = DVv has norm at most
     delta = (sum_{m=1}^{n-1} T^-m)^(1/2)       (V / sqrt(n) is unitary; only the last row of D^-1 A D is not zero),

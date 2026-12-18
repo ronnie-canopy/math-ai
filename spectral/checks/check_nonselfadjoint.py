@@ -1,4 +1,4 @@
-"""The non-self-adjoint case: q_0 real (paper 2, Proposition 7.1).
+"""The non-self-adjoint case: q_0 real (Proposition II.6.1).
 
 H = i L_3 = H_0 + i q_0 with H_0 = i (d^3 + q_1 d + q_1'/2) self-adjoint. Claims:
  (i)   the spectrum lies in the strip  inf q_0 <= Im lam <= sup q_0;

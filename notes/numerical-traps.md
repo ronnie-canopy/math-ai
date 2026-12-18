@@ -27,7 +27,7 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 ## Ill-posed numerical problems
 
 - Solving `D = 0` over two real parameters by least squares on `(Re D, Im D)` is degenerate, because
-  `Re(zeta^2 conj(beta) D) >= 0` near a zero. Solve the two real conditions of Proposition II.2.2 instead.
+  `Re(zeta^2 conj(beta) D) >= 0` near a zero. Solve the two real conditions of Proposition IV.2.2 instead.
 - When removing an unwanted eigenvalue, prescribe the coordinate `gamma`, not the value of `D`, which is badly scaled.
 - Two solutions in `N_+(lambda_0)` with very different decay rates become dependent when integrated over a long interval:
   choose `lambda_0` with similar rates, a shorter interval, or integrate in segments.

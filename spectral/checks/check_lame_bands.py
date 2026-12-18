@@ -1,4 +1,4 @@
-"""Proposition 5.1(v) of paper 2: the band (-lam_c, lam_c) is the spectrum of multiplicity three (genus one).
+"""Proposition II.2.2(v): the band (-lam_c, lam_c) is the spectrum of multiplicity three (genus one).
 
 Proof used in the paper: P_2 = d^2 - 2W commutes with L_3 and with the period shift, so for distinct y_j the Floquet
 solutions of L_3 psi = z psi are the eigenfunctions P_2 psi = y_j psi, i.e. solutions of the Hill (Lame, n = 1)

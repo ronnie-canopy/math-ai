@@ -1,4 +1,4 @@
-"""Prescribed transfer matrices at several energies, and several eigenvalues for compact support (paper 2, Theorem 5.14).
+"""Prescribed transfer matrices at several energies, and several eigenvalues for compact support (Theorem IV.2.4).
 
 In the jets v = (u, u', u'' + (1/2) q_1 u) the equation H u = lam u is
     v' = (E - lam Y - (q_1 / 2) X - p Y) v,   E = e_12 + e_23, X = e_21 + e_32, Y = i e_31,

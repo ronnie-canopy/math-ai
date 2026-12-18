@@ -1,4 +1,4 @@
-"""Trace formulas of all three orders (paper 2, Theorems 4.4(ii) and 4.6, j = 0, 1, 2) for coefficients with p not
+"""Trace formulas of all three orders (Theorems I.4.4(ii) and I.4.7, j = 0, 1, 2) for coefficients with p not
 constant: the genus-one example of Proposition 5.4,
     q_1 = -3 W + (3/4) gamma^2,   p = -(gamma/2) q_1 + p0,   Q = d^2 + (2/3) q_1 + i gamma d,   W = wp(x + omega_3).
 

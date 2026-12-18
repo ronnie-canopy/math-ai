@@ -1,4 +1,4 @@
-"""Two theorems of Borg type for H = i L_3 (paper 2, Section 6), and the coefficients d_6, d_7, d_8.
+"""Two theorems of Borg type for H = i L_3 (Theorems I.6.1, I.6.2), and the coefficients d_6, d_7, d_8 (Lemma I.4.6).
 
 Setting: q_1 real, q_0 = i p, smooth and bounded with all derivatives. kappa is the cube root of lam with
 -2 pi/3 <= arg kappa <= -pi/3, and log(G_H / G_0) ~ sum_{j >= 2} d_j kappa^-j with real d_j (Corollary 4.3(iv)).

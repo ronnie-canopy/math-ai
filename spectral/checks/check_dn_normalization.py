@@ -1,4 +1,4 @@
-"""Normalizations of Dubrovin and Natanzon (KP1) against Proposition II.3.3 (prop:divisor).
+"""Normalizations of Dubrovin and Natanzon (KP1) against Proposition V.2.3 (prop:divisor).
 
 Dubrovin and Natanzon, Math. USSR-Izv. 32 (1989), Section 3, after the change x -> ix:
   - the Baker-Akhiezer function is psi ~ e^(i k x), with L psi = k psi for L = -i d + ...;
@@ -7,7 +7,7 @@ Dubrovin and Natanzon, Math. USSR-Izv. 32 (1989), Section 3, after the change x 
     inverse of the Wronskian matrix, whose rows are the jets in the variable of L, so
     (u, -i u', (-i)^2 u''); its principal part at P_inf is dk (their (3.18)), and its mean
     over a period is dp (their (3.23)).
-Part II: theta(x) = -i G d lambda = [Pi_P(x)]_13 d lambda, Pi_P the spectral projector of J
+Part V: theta(x) = -i G d lambda = [Pi_P(x)]_13 d lambda, Pi_P the spectral projector of J
 in the jets (u, u', u''), K^+ the half that contains the Weyl sheet X_-, Stokes orientation.
 
 Checked here, exactly:
@@ -20,7 +20,7 @@ Checked here, exactly:
      half k-plane is decreasing k, where theta > 0. Hence the orientation of Dubrovin and
      Natanzon ("dp positive on the ovals oriented as the boundary of Gamma^+", with p ~ k) is
      the opposite one, and their statement "Omega > 0" is the statement "theta > 0" of
-     Proposition II.3.3: the two sign changes cancel.
+     Proposition V.2.3: the two sign changes cancel.
 """
 
 import sympy as sp

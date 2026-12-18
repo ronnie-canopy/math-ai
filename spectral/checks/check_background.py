@@ -1,4 +1,4 @@
-"""Solitons on a background of positive genus, and what xi at one point leaves open (paper 2, Theorem 6.11).
+"""Solitons on a background of positive genus, and what xi at one point leaves open (Theorem V.3.4).
 
 Background: a pair (q, p) with a symmetric commuting operator Q and a nonsingular curve F(lam, eta) = 0 of genus g, with
 tau(lam, eta) = (conj lam, conj eta). N real energies lam_j of the spectrum of multiplicity one, constants c_j > 0. Over lam_j

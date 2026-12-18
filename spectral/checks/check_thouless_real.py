@@ -1,4 +1,4 @@
-"""The Thouless formula at every real energy (paper 2 Part I, Proposition 5.13).
+"""The Thouless formula at every real energy (Proposition III.2.3).
 
 For an ergodic family and complex lam let Phi(x, lam) be the transfer matrix of the jets (u, u', u'') and
     T(lam) = lim (1/x) E log max(|Phi(x, lam)|, |Phi(x, lam)^-1|) = max(gamma_1, -gamma_3)   (Lyapunov exponents).

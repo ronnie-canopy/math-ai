@@ -13,7 +13,7 @@ Read README.md first. It says what each file is and how to run things.
   Mark Ashbaugh was Lotfi's PhD supervisor and Fritz Gesztesy was RD's. Lotfi works mostly with Mark Ashbaugh on
   eigenvalue problems for Laplacians, and also with Fritz, so he is not an expert on the novelty question for paper 2
   himself; he has library access to MathSciNet and to paywalled papers. On 2026-12-17 Lotfi told RD that he had sent a draft
-  to Fritz Gesztesy (which version is not recorded here; the 2026-12-15 PDFs had none of Theorems I.5.13 to I.5.15). Fritz
+  to Fritz Gesztesy (which version is not recorded here; the 2026-12-15 PDFs had none of Theorems III.2.3 to III.2.5). Fritz
   had always planned a third volume of Gesztesy-Holden, "Soliton Equations and Their Algebro-Geometric Solutions", on
   Boussinesq-type hierarchies. RD decides when anything else is shared.
 
@@ -71,7 +71,7 @@ Read README.md first. It says what each file is and how to run things.
 
 - Spectral papers: `H = i L_3` with `q_0 = i p`, `q_1`, `p` real; `z = -i lambda`; `zeta_+` the cube root of `-i lambda` with
   `|arg| <= pi/6`; `xi_0` the xi-function of `i d^3` (5/6 for `lambda > 0`, 1/6 for `lambda < 0`); `B` the Lagrange form of
-  Lemma I.2.2, signature (1, 2); `D(lambda)` the perturbation determinant of Part II. In the `.tex` files x-derivatives are
+  Lemma I.2.2, signature (1, 2); `D(lambda)` the perturbation determinant of Part IV. In the `.tex` files x-derivatives are
   subscripts (`q_{1,x}`, `p_x`, `psi_x`); primes are kept for functions of one variable, vectors, matrices and `B(u, v)'`.
   Scripts and older notes write `q_1'`.
 
@@ -86,20 +86,30 @@ Read README.md first. It says what each file is and how to run things.
 - `literature/` (git-ignored, Mac only): papers by other authors; `literature/web/` holds open-access copies fetched by
   Claude; `literature/mac-share.md` describes the Mac mini.
 
-## The papers (2026-12-16)
+## The papers (2026-12-17)
 
 - **Paper 1**, `boussinesq_curves_green_sigma.tex`, checks in `checks/`: Burchnall-Chaundy curves, Green's functions and
   sigma functions for the Boussinesq hierarchy; Section 10 on real curves and Conjectures 2 and 3 of Bernatska and Skrypnyk
   (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502). Proposition 4.5 (2026-12-17): Theorem 4.4 on singular curves
   (solitons, rational solutions), checks/check_singular.py.
-- **Spectral Part I**, `boussinesq_spectral_theory.tex`: self-adjointness, Weyl solutions, the a.c. spectrum from the Weyl lines
-  (Theorem 2.6: multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients), the xi-function and trace formulas
-  of all orders (Section 4, with high-energy spectrum Theorem 4.5, C = 4.45); finite-gap, periodic and ergodic coefficients
-  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16; Lemma 5.17 and Theorem 5.18, 2026-12-17: zeros of N(., x) = McKean's three-point eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8; Theorem 8.4, 2026-12-17: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U; Proposition 8.5, ergodic coefficients of odd order: 1 <= multiplicity <= n - 2r, r = number of positive Lyapunov exponents; Theorem 8.6, Kotani theory for odd order: multiplicity n where all exponents vanish, so = n - 2r on {r = 0} and {r = k}).
-- **Spectral Part II**, `boussinesq_spectral_theory_ii.tex`: compact support and decaying coefficients, embedded eigenvalues,
-  scattering, sum rules (Section 2); xi at one point, divisors of real bounded coefficients (3); double commutation, solitons,
-  solitons on a background of positive genus (4).
-- Cross references between the parts are `Theorem~I.\ref{I-...}` and `II.\ref{II-...}` (xr-hyper).
+- **Spectral papers**, five parts since 2026-12-17 (split from two parts at RD's request; README, "Spectral papers", has the
+  renumbering table), `boussinesq_spectral_i.tex` to `_v.tex`:
+  - **I** Weyl theory, xi-function, trace formulas: self-adjointness, Weyl solutions (2); free operator (3); xi, trace formulas of
+    all orders, high-energy spectrum Theorem 4.5 with C = 4.45, Lemma 4.6 (d_6, d_7, d_8) (4); a.c. spectrum from the Weyl lines,
+    Theorem 5.1 (multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients) (5); Borg-type
+    theorems, local Borg-Marchenko Theorem 6.3, one Weyl function Proposition 6.4 (6).
+  - **II** finite-gap and periodic: periodic, genus one, commuting operator, convergence, spectral resolution (2); the three
+    sheets (3); averages over a period, Proposition 4.1 (4); Lemma 5.1 and Theorem 5.2: zeros of N(., x) = McKean's three-point
+    eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant (5); non-self-adjoint (6).
+  - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
+    {gamma = 0} 2.6 (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
+    ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish (4).
+  - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
+  - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
+    positive genus (3).
+- Cross references between the spectral papers are `Theorem~III.\ref{III-thm:chiral}` (xr-hyper; each paper names in an
+  `\externaldocument[III-]{boussinesq_spectral_iii}` the papers it refers to). "Part I" ... "Part V" name them in prose. Notes
+  from before 2026-12-17 mean the old two parts by "Part I" and "Part II".
 
 ## What is new, and what is known (short form; the full first-paper list is in `notes/literature.md`)
 
@@ -112,10 +122,10 @@ Read README.md first. It says what each file is and how to run things.
 - Paper 1, known and credited: `S_m`, `T_m` (Unterkofler); the three inversion polynomials and the Boussinesq equation for
   `2 wp_11` (Buchstaber, Enolskii and Leykin 2000); sigma as a tau function (Nakayashiki). Theorem 8.1 is an explicit form of
   known results.
-- Spectral papers: novelty is mostly **not checked**. Known and credited: Proposition II.2.1(ii), (vi) (Ostensson and
-  Yafaev); Proposition II.3.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
-  Korotyaev). Theorem I.5.15 (a.c. spectrum R for ergodic H) has an analogue stated without proof for U(N,M) Dirac operators by
-  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem I.5.18(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Proposition II.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
+- Spectral papers: novelty is mostly **not checked**. Known and credited: Proposition IV.2.1(ii), (vi) (Ostensson and
+  Yafaev); Proposition V.2.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
+  Korotyaev). Theorem III.2.5 (a.c. spectrum R for ergodic H) has an analogue stated without proof for U(N,M) Dirac operators by
+  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
   to 1.3; the draft says so politely.
 
 ## Open, for RD
@@ -126,13 +136,13 @@ Read README.md first. It says what each file is and how to run things.
   `literature/sent/`, Mac only):
   - 2026-12-15, 20:26 Pacific ("Works in progress"): paper 1 = the PDF of commit 86487ba (head of branch update-2026-12-15);
     the single spectral paper = a build between commits 8831ce6 and 86487ba (no commit has it exactly).
-  - 2026-12-16, 19:11 Pacific (with the request for the other 49 records): paper 1 = commit 2607203; Part I = commit 5f0dde3;
-    Part II = a build between commits 1ee5bdf and ed7dda2. Neither send has the ergodic results (Propositions I.5.11 to I.5.13,
-    Theorems I.5.14, I.5.15), Theorem I.6.4, Propositions II.2.9, II.2.10, nor the constant C = 4.45 of Theorem I.4.5,
-    Theorem I.8.3 for every odd order or the certified embedded eigenvalue of Part II (all committed after 2026-12-16 19:11 Pacific).
+  - 2026-12-16, 19:11 Pacific (with the request for the other 49 records): paper 1 = commit 2607203; the old Part I = commit 5f0dde3;
+    the old Part II = a build between commits 1ee5bdf and ed7dda2. Neither send has the ergodic results (Propositions III.2.1 to III.2.3,
+    Theorems III.2.4, III.2.5), Theorem I.6.3, Propositions IV.4.1, IV.4.2, nor the constant C = 4.45 of Theorem I.4.5,
+    Theorem III.3.3 for every odd order or the certified embedded eigenvalue of Part IV (all committed after 2026-12-16 19:11 Pacific).
 - To write before anything is public: Julia Bernatska and Taras Skrypnyk (their Conjecture 3 fails on their own first
   example); E. Korotyaev (embedded eigenvalues). Fritz Gesztesy (RD's supervisor) and Gerald Teschl (double commutation;
-  Theorem II.4.1 extends Gesztesy-Teschl) can be written to directly. RD is considering asking Karl Unterkofler to be a
+  Theorem V.3.1 extends Gesztesy-Teschl) can be written to directly. RD is considering asking Karl Unterkofler to be a
   coauthor of paper 1.
 - Papers still to obtain: Behncke and Hinton (PLMS 97, 2008) full text; Deift, Tomei and Trubowitz (CPAM 35, 1982); Beals,
   Deift and Tomei (book); Cherednik (FAA 12, 1978); Birnir (1986-87); Simon's "Trace Ideals" (theorem numbers); Farkas and Kra (Riemann-Roch theorem number).
@@ -141,18 +151,17 @@ Read README.md first. It says what each file is and how to run things.
 ## Open mathematics (2026-12-16)
 
 - From the list of extensions: reflectionless limits in the sense of Remling (to be restated: `H` has no reflection at any
-  energy for compact support); isospectral sets for periodic coefficients (Theorem II.4.1 shows they are larger than for
-  Schroedinger). The local Borg-Marchenko theorem is Theorem I.6.4 (2026-12-17); open there: rays other than iR_+, and
-  whether one of m_1, m_2 suffices (to first order no: Proposition I.6.5, 2026-12-17; nonlinear only formal, to order 13).
+  energy for compact support); isospectral sets for periodic coefficients (Theorem V.3.1 shows they are larger than for
+  Schroedinger). The local Borg-Marchenko theorem is Theorem I.6.3 (2026-12-17); open there: rays other than iR_+, and
+  whether one of m_1, m_2 suffices (to first order no: Proposition I.6.4, 2026-12-17; nonlinear only formal, to order 13).
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
   nothing larger);
-  whether the logarithm in Proposition II.2.9(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
-  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem I.5.14) and the chiral channel (Theorem I.5.15: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition I.8.5, Theorem I.8.6 prove it on {r = 0} and {r = k}; Kotani-Simon's exterior-power argument for the strip needs a full-rank mass term, here it has rank one); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
-  zeros of the entire function of Proposition I.5.9;
+  whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
+  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Kotani-Simon's exterior-power argument for the strip needs a full-rank mass term, here it has rank one); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  zeros of the entire function of Proposition II.3.2;
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in
   `notes/history.md`).
-- After the mathematics: whether to split Part II (Section 2, scattering, as its own paper).
 
 ## Moving between computers
 

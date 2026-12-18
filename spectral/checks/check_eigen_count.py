@@ -1,4 +1,4 @@
-"""A bound on the number of eigenvalues for coefficients of compact support (paper 2, Proposition 2.9).
+"""A bound on the number of eigenvalues for coefficients of compact support (Proposition IV.4.1).
 
 For real smooth q_1, p with support in [-a, a] and M = max(|q_1|^(1/2), (|q_1,x| + |p|)^(1/3)) (sup norms), the number N
 of eigenvalues of H satisfies N <= c_1 + c_2 a M. The proof: the eigenvalues have |lam| <= C M^3 (Theorem I.4.5, C = 4.45),
@@ -11,7 +11,7 @@ with delta(s) = (s^-2 + s^-4)^(1/2), the bound on the perturbation in the coordi
 
  A. The constants: K, R, rho chosen to make c_2 small; the cone condition; the bound on the circle against a dense
     sampling of max_b Re((omega^b - 1) zeta).
- B. The formula for n against D of Proposition 2.1 (Part II) at real lam, and n entire: Cauchy's formula on a circle.
+ B. The formula for n against D of Proposition IV.2.1 at real lam, and n entire: Cauchy's formula on a circle.
  C. Examples: random coefficients of several sizes, and the pairs of `check_control.py` with two and three eigenvalues.
     For each: M, a M, the lower bound at K M and the upper bound on the circle (checked), the number of zeros of n in the
     disc by the argument principle, the number N of eigenvalues, and the bound c_1 + c_2 a M.

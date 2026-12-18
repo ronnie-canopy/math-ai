@@ -1,4 +1,4 @@
-"""xi for constant coefficients q_1 = c (real), q_0 = i d (d real): an exact test of Theorem 4.4 and Proposition 5.2(iii) of paper 2.
+"""xi for constant coefficients q_1 = c (real), q_0 = i d (d real): an exact test of Theorem I.4.4 and Proposition II.2.1(iii).
 
 H = i L_3 acts on e^{ikx} as k^3 - c k - d, so G_H(mu) = (1/2 pi) int dk/(k^3 - c k - d - mu) = i sum 1/(3 k_j^2 - c)
 over the roots k_j of k^3 - c k - d - mu in the upper half plane. For mu = lam + i0 a real root k moves to

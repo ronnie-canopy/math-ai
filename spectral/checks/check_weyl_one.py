@@ -1,4 +1,4 @@
-"""Does one Weyl function suffice in the local Borg-Marchenko theorem (Theorem I.6.4)?  Proposition I.6.5.
+"""Does one Weyl function suffice in the local Borg-Marchenko theorem (Theorem I.6.3)?  Proposition I.6.4.
 
 The Weyl functions of the half line (-infinity, 0] are m_1 = psi_x / psi and m_2 = psi_xx / psi at 0, psi in N_-(lam).
 With sigma = psi_x / psi the equation H psi = lam psi is the Riccati equation
@@ -58,7 +58,7 @@ def part_a() -> None:
         # the kernel formula: m_1 response to x^j in q_1 is (-1)^(j+1) j! 3^(-(j+2)/2) sin((3-j) pi/6) / zeta^(j+1)
         pred = (-1) ** (j + 1) * sp.factorial(j) * sp.Integer(3) ** (-sp.Rational(j + 2, 2)) * sp.sin((3 - j) * sp.pi / 6)
         assert sp.simplify(m1q * z ** (j + 1) - pred) == 0, (j, m1q, pred)
-        # the kernels of Proposition I.6.5(i), with int_{-inf}^0 y^j e^{s y} dy = (-1)^j j! / s^(j+1)
+        # the kernels of Proposition I.6.4(i), with int_{-inf}^0 y^j e^{s y} dy = (-1)^j j! / s^(j+1)
         om = sp.exp(2 * sp.pi * sp.I / 3)
         s1, s2 = (1 - om) * z, (1 - om**2) * z
 
@@ -73,7 +73,7 @@ def part_a() -> None:
         for got, want in ((m1q, k1q), (m1p, k1p), (m2q, k2q), (m2p, k2p)):
             assert abs(complex(sp.N((got - want).subs(z, sp.Rational(7, 5)), 30))) < 1e-25, (j, got, want)
     print("A. first variations at zero coefficients, j <= 13: m_1 blind exactly to q_1 = x^(3 mod 6), p = x^(5 mod 6);")
-    print("   m_2 blind exactly to q_1 = x^(1 mod 6), p = x^(3 mod 6); the four kernels of Proposition I.6.5(i) agree.  PASS")
+    print("   m_2 blind exactly to q_1 = x^(1 mod 6), p = x^(3 mod 6); the four kernels of Proposition I.6.4(i) agree.  PASS")
 
 
 # ---------- B: formal nonlinear continuation, exact ----------

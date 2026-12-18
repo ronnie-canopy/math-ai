@@ -1,11 +1,11 @@
-"""Certified: the even coefficients of part H of check_scattering.py have an eigenvalue (discussion after Proposition II.2.3).
+"""Certified: the even coefficients of part H of check_scattering.py have an eigenvalue (discussion after Proposition IV.2.3).
 
 q_1 = s beta(x/a), p = 2 beta(x/a), a = 3/2, beta(t) = exp(1 - 1/(1 - t^2)) for |t| < 1 and 0 otherwise. For even coefficients
 D(lam) = 0 if and only if r = Re psi_x(0)/psi(0) = 0 and w = Im psi_xx(0)/psi(0) = 0 (where psi(0) != 0), with psi = e^(zeta x) for
 x <= -a. The script proves, by the Krawczyk test in ball arithmetic (python-flint, arb), that F(lam, s) = (r, w) has exactly one
 zero in a small box around (-19.5957892927, 36.0844744518), and that psi(0) != 0 on the box.
 
-The differential equation is solved rigorously in the jets v = (u, u_x, u_xx + q_1 u/2) of Part II, (eq:canonical):
+The differential equation is solved rigorously in the jets v = (u, u_x, u_xx + q_1 u/2) of Part IV, (eq:canonical):
     v' = M v,  M = [[0, 1, 0], [-q_1/2, 0, 1], [-i(lam + p), -q_1/2, 0]],
 together with the derivatives of v in lam and s (9 components), with the start v(-a) = (1, zeta, zeta^2) (the factor e^(-zeta a)
 does not change the ratios).

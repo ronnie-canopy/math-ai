@@ -1,4 +1,4 @@
-"""Exact identities behind Proposition 6.5 of paper 2: xi at one point, for coefficients of genus zero and one.
+"""Exact identities behind Proposition V.2.2: xi at one point, for coefficients of genus zero and one.
 
 Notation: L_3 = d^3 + q_1 d + q_1'/2 + q_0, q_0 = i p, H = i L_3.
 

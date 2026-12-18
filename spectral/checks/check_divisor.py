@@ -1,4 +1,4 @@
-"""The 2^g divisors with the same D + tau D, and the divisors of bounded real coefficients (paper 2, Proposition 6.6).
+"""The 2^g divisors with the same D + tau D, and the divisors of bounded real coefficients (Proposition V.2.3).
 
 What xi at one point x_0 does not determine: which g of the 2g zeros of the Green's function on the curve form the
 divisor D(x_0). Every choice gives real, smooth, bounded coefficients, because the differential N dlam / F_eta is

@@ -1,4 +1,4 @@
-"""High-energy behaviour of xi on the real axis for algebro-geometric coefficients (paper 2, Proposition 5.5 and Corollary 4.3).
+"""High-energy behaviour of xi on the real axis for algebro-geometric coefficients (Proposition II.2.5 and Corollary I.4.3).
 
 Claim: if G_H(x, x, mu) is an algebraic function of z = -i mu with no branch point for |z| > R, then
 log(G_H / G_0) = sum_k b_k z^(-k/3) converges up to the real axis, with b_1 = 0, b_2 = q1/3, b_3 = 2 q0/3,

@@ -1,4 +1,4 @@
-"""Coefficients of compact support with an eigenvalue at a prescribed real energy (paper 2, Proposition 5.13).
+"""Coefficients of compact support with an eigenvalue at a prescribed real energy (Proposition IV.2.3).
 
 Let lam_0 != 0 be real, nu = -lam_0^(1/3) / 2 and kappa = sqrt(3) |nu|. Let s and t be smooth real functions with
 s = kappa for x <= -a, s = -kappa for x >= a, and t = nu for |x| >= a. Put phi = exp(int (s + i t) dx) and

@@ -1,4 +1,4 @@
-"""The scattering operator for coefficients of compact support is T(H_0), T = conj(D) / D (Part II, Proposition 2.2(vi)).
+"""The scattering operator for coefficients of compact support is T(H_0), T = conj(D) / D (Proposition IV.2.2(vi)).
 
 Setting: H = i d^3 + (i/2)(q_1 d + d q_1) - p, with the compactly supported q_1, p of check_scattering.py, and
 H_0 = i d^3, which is multiplication by k^3 in the Fourier variable. The wave operators are

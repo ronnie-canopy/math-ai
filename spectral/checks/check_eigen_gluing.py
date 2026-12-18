@@ -1,4 +1,4 @@
-"""Many eigenvalues at a fixed size of the coefficients, by gluing copies (paper 2, Proposition 2.9(ii)).
+"""Many eigenvalues at a fixed size of the coefficients, by gluing copies (Proposition IV.4.1(ii)).
 
 Proposition 2.9(i) bounds the number N of eigenvalues by c_1 + c_2 a M. Part (ii): N copies of one pair with an eigenvalue,
 each retuned in three real parameters and placed at gaps l, have N eigenvalues; with l = (2 log N + C) / gamma this is

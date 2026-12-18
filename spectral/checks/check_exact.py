@@ -1,4 +1,4 @@
-"""Independent energies, and exactly prescribed eigenvalues for compact support (paper 2, Proposition 5.15, Theorem 5.16).
+"""Independent energies, and exactly prescribed eigenvalues for compact support (Proposition IV.2.5, Theorem IV.2.6).
 
 For different real lam_1, ..., lam_N let V be the real span in su(B)^N of (Ad(Phi_j(x)^-1) X)_j and (Ad(Phi_j(x)^-1) Y)_j, where
 Phi_j is the transfer matrix of v' = A v, A = E - lam_j Y - (q_1/2) X - p Y (see check_control.py). V is, up to a translation,

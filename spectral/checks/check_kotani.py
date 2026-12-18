@@ -1,4 +1,4 @@
-"""Kotani theory for H (paper 2 Part I, Theorem 5.14).
+"""Kotani theory for H (Theorem III.2.4).
 
 For Im z = eps > 0 let v be the jet at 0 of psi_- (spanning N_-(z)) and u that of chi (spanning N_+(conj z)). With the form
 B of the Lagrange identity (signature (1, 2)), B(v, v) = 2 eps int_{-inf}^0 |psi|^2 > 0 and B(u, u) = 2 eps int_0^inf |chi|^2 > 0,

@@ -48,6 +48,10 @@ def theorem_numbers(text: str) -> dict[str, str]:
             n_thm += 1
             if mm.group("tl"):
                 out[mm.group("tl")] = f"{n_sec}.{n_thm}"
+    # Equations are numbered through the whole document (the papers use only the equation environment).
+    for n, mm in enumerate(re.finditer(r"\\begin\{equation\}(?:\\label\{([^}]*)\})?", text), 1):
+        if mm.group(1):
+            out[mm.group(1)] = str(n)
     return out
 
 

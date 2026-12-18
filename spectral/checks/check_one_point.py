@@ -1,4 +1,4 @@
-"""xi at one point does not see a reflection (paper 2, Proposition 6.4).
+"""xi at one point does not see a reflection (Proposition V.2.1).
 
 The antiunitary map (U f)(x) = conj(f(2 x0 - x)) carries H = i L_3 with coefficients (q_1, p) to the operator with
 (q_1(2 x0 - x), p(2 x0 - x)). So G_H(x0, x0, lam) and xi(lam, x0) are the same for both, and every d_j is even under

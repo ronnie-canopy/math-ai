@@ -1,4 +1,4 @@
-"""The expansion of the diagonal Green's function for odd order n (Part I, Section 8), by formal diagonalization.
+"""The expansion of the diagonal Green's function for odd order n (Part III, Section 3), by formal diagonalization.
 
 H = i d^n + sum_{j <= n-2} h_j d^j. Jets w = (u, u', ..., u^(n-1)), w = D V v with D = diag(theta^b), V = (omega^(ab)): then
 v' = (theta Omega + R) v, R = sum_{m=1}^{n-1} theta^-m R_m, R_m = i h_(n-1-m) V^-1 E_(n-1, n-1-m) V. The formal diagonalization

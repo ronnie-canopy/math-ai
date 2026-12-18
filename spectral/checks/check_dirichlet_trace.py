@@ -1,7 +1,7 @@
-"""Check of Lemma I.5.17 and Theorem I.5.18: three-point eigenvalues and trace formulas, periodic coefficients.
+"""Check of Lemma II.5.1 and Theorem II.5.2: three-point eigenvalues and trace formulas, periodic coefficients.
 
 For smooth real 1-periodic q_1, p let M_x(lam) be the monodromy matrix on the jets at x, E_M its discriminant (in the
-multiplier), N(lam, x) = det(m_13 M_x + m_12 m_23 - m_13 m_22) as in Proposition I.5.9, and
+multiplier), N(lam, x) = det(m_13 M_x + m_12 m_23 - m_13 m_22) as in Proposition II.3.2, and
 D(lam, x) = m_12 (M^2)_13 - m_13 (M^2)_12, the characteristic function of the three-point problem
 u(x) = u(x+1) = u(x+2) = 0 (Badanin and Korotyaev, arXiv:1903.07411, (1.7); McKean 1981). The theorem says
     N(lam, x) = D(lam, x) conj D(conj lam, x),     D = Vand(rho) psi_1(x) psi_2(x) psi_3(x) / Wr(psi_1, psi_2, psi_3),
@@ -9,7 +9,7 @@ and on the circles |lam| = R_m = (2 pi / sqrt 3)^3 (m + 1/2)^3, uniformly in x,
     Phi_D = 27 lam^2 D^2 / E_M = exp(sum_n c_n(x) lam^-n) + O(|lam|^-K-1),   Re c_n = 3 d_{3n},
     E_M has 4m + 2 zeros eps in |lam| < R_m, D(., x) has 2m zeros mu (the set S(x)), N(., x) has 4m (S and conj S),
     sum eps^n - 2 sum_{S(x)} mu^n -> n c_n(x),    sum eps^n - sum nu^n -> 3 n d_{3n}(x),
-with d_3 = -(2/3) p, d_6 of Lemma I.6.1, d_9 of Theorem I.4.6, c_1 = -2 p - (i/3) q_1'. By the argument principle and
+with d_3 = -(2/3) p, d_6 of Lemma I.4.6, d_9 of Theorem I.4.7, c_1 = -2 p - (i/3) q_1'. By the argument principle and
 an integration by parts, sum eps^n - sum nu^n inside the circle is exactly n R^n mean(e^{i n theta} log Phi) with
 Phi = 27 lam^2 N / E_M, and likewise for Phi_D; so the tests are R^n mean(e^{i n theta} log Phi) = 3 d_{3n}(x) and
 R^n mean(e^{i n theta} log Phi_D) = c_n(x).
@@ -19,7 +19,7 @@ A. Exact (sympy): constant coefficients, the special case with a closed form. Th
    that are not nu are the two roots of the discriminant disc_k of the cubic in k. Their power sums are
    3 n d_{3n} for n = 1, 2, 3 (as polynomial identities in q_1, p). Also the formal statement used in the proof: the
    sum over the three sheets of log(G/G_0) = sum_j d_j kappa^-j (kappa = -i zeta) is 3 sum d_{3n} lam^-n.
-B. Exact: the polynomial identities of Lemma I.5.17(i) for a generic 3 x 3 matrix: N = -D D' with
+B. Exact: the polynomial identities of Lemma II.5.1(i) for a generic 3 x 3 matrix: N = -D D' with
    D' = m_13 (M^2)_23 - m_23 (M^2)_13, and, for det M = 1 and K = B M^-1 B^-1 (B of Lemma I.2.2, q_1 a symbol),
    K_21 (K^2)_31 - K_31 (K^2)_21 = -D'.
 C. Exact: the formal series. chi = zeta + sum b_k zeta^-k solves the Riccati equation
@@ -67,7 +67,7 @@ def radius(m: int) -> float:
 
 
 def trace_d(q1: sp.Expr, p: sp.Expr) -> dict[int, sp.Expr]:
-    """d_3, d_6, d_9 (Corollary I.4.3(iv), Lemma I.6.1, Theorem I.4.6), as in check_sheets.py."""
+    """d_3, d_6, d_9 (Corollary I.4.3(iv), Lemma I.4.6, Theorem I.4.7), as in check_sheets.py."""
     q = [sp.diff(q1, X, k) for k in range(5)]
     pp = [sp.diff(p, X, k) for k in range(7)]
     d6 = (108 * pp[0] ** 2 + 16 * q[0] ** 3 + 60 * q[0] * q[2] + 45 * q[1] ** 2 + 12 * q[4]) / 324
@@ -267,7 +267,7 @@ def free_e(lam: complex) -> complex:
 
 
 def free_d(lam: complex) -> complex:
-    """D of the free operator: Vand(e^{w^k zeta}) / (zeta^3 Vand(1, w, w^2)) (Lemma I.5.17(ii) with psi_k(x) = 1)."""
+    """D of the free operator: Vand(e^{w^k zeta}) / (zeta^3 Vand(1, w, w^2)) (Lemma II.5.1(ii) with psi_k(x) = 1)."""
     zeta = (-1j * lam) ** (1 / 3)
     om = [np.exp(2j * math.pi * k / 3) for k in range(3)]
     rho = [np.exp(zeta * o) for o in om]
@@ -296,7 +296,7 @@ def moments(lg: np.ndarray, r: float, th: np.ndarray) -> list[complex]:
 
 
 def main() -> None:
-    print("Three-point eigenvalues and trace formulas, periodic coefficients (Lemma I.5.17, Theorem I.5.18)")
+    print("Three-point eigenvalues and trace formulas, periodic coefficients (Lemma II.5.1, Theorem II.5.2)")
     part_a()
     part_b()
     c = part_c()

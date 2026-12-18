@@ -1,4 +1,4 @@
-"""Higher trace formulas (paper 2, Theorem 4.6, j = 1 and j = 2), tested where the Green's function is algebraic
+"""Higher trace formulas (Theorem I.4.7, j = 1 and j = 2), tested where the Green's function is algebraic
 (the integrals up to R = 1e8 need xi in closed form):
 
     lim_{R -> inf} [ int_{-R}^{R} lam (xi - xi_0) dlam - (sqrt3/4pi) q1 R^(4/3) + (sqrt3/12pi) q1^2 R^(2/3) ] = Re b_6,

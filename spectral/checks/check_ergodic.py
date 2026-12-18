@@ -1,4 +1,4 @@
-"""Ergodic coefficients: the exponent w, the density of states and the Thouless formula (paper 2 Part I, Proposition 5.11).
+"""Ergodic coefficients: the exponent w, the density of states and the Thouless formula (Proposition III.2.1).
 
 For coefficients q_1, p of an ergodic family and Im z > 0 let psi_- be the Weyl solution (decaying at -infinity),
 m = psi_-' / psi_- and w(z) = E[m(0, z)]. The proposition: w' = -E[G_H(0, 0, z)]; the Thouless formula

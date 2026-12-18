@@ -1,4 +1,4 @@
-"""The chiral channel of H (paper 2 Part I, Theorem 5.15): absolutely continuous spectrum on all of R.
+"""The chiral channel of H (Theorem III.2.5): absolutely continuous spectrum on all of R.
 
 At a real energy E with gamma(E) > 0 the solutions decaying at -infinity and at +infinity span two lines L_-, L_+ on which the
 Lagrange form B vanishes, with B(L_-, L_+) != 0; the solution psi_0 with jets B-orthogonal to both has exponent 0 and

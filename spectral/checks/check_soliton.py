@@ -1,4 +1,4 @@
-"""Order two with a singular curve: the soliton, its embedded eigenvalue, and xi at one point (paper 2, Proposition 6.7).
+"""Order two with a singular curve: the soliton, its embedded eigenvalue, and xi at one point (Proposition V.2.4).
 
 Coefficients: q_1 = c + 3 kappa^2 sech^2(kappa (x - a)), p = k_c q_1 + p_0, with c = 3 k_c^2 - kappa^2, kappa > 0.
 In the notation of Proposition 6.5: gamma = -2 k_c, w = e - 3 e sech^2, e = kappa^2 / 3, g_2 = 12 e^2, g_3 = -8 e^3,

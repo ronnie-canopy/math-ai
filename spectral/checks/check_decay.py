@@ -1,15 +1,15 @@
-"""Proposition II.2.7 (prop:decay): Jost solutions and D(lambda) for coefficients that decay.
+"""Proposition IV.3.1 (prop:decay): Jost solutions and D(lambda) for coefficients that decay.
 
 Jets v = (u, u', u'' + q_1 u / 2): H u = lam u is v' = (E - lam Y - (q_1/2) X - p Y) v, Lagrange form
 B_0(v, w) = v_3 conj(w_1) - v_2 conj(w_2) + v_1 conj(w_3). psi is asymptotic to e^(zeta x) at -infinity, chi (at
 conj(lam)) to e^(-conj(zeta) x) at +infinity, and D = B_0(psi, chi) / (3 zeta^2).
 
-A. The decaying soliton of Proposition II.3.4 (c = 0, p_inf = 0): q_1 = 3 kappa^2 sech^2(kappa (x - a)),
+A. The decaying soliton of Proposition V.2.4 (c = 0, p_inf = 0): q_1 = 3 kappa^2 sech^2(kappa (x - a)),
    p = k_c q_1 with k_c = kappa / sqrt3. Prediction: D(lam) = (K - conj k_1) / (K - k_1), K = -i zeta_+(lam),
    k_1 = k_c + i kappa; one eigenvalue lam_b = -2 k_c (k_c^2 + kappa^2), where D = 0, with
    D'(lam_b) = -(i / (3 zeta^2)) int psi conj(chi) dx  (part (iv)).
 B. The same soliton at real lam: T = conj(D) / D against the transmission factor (k - conj k_1)/(k - k_1) of the bounded
-   solution e^(ikx)(k - k_c + i kappa tanh) of Proposition II.3.4, k the real cube root.
+   solution e^(ikx)(k - k_c + i kappa tanh) of Proposition V.2.4, k the real cube root.
 C. Coefficients that decay like x^-2 (integrable, not exponentially): D computed with the Volterra solutions started at
    -L and +L converges as L grows (differences of order 1/L), and |D - 1| |zeta| stays bounded at high energy (part (i)).
 """
@@ -124,7 +124,7 @@ def part_c() -> None:
         dn = d_numeric(lam, q1, p, 400.0)
         print(f"   lam = {complex(lam):.3g}: |D - 1| |zeta| = {abs(dn - 1) * abs(zeta_plus(lam)):.4f}")
         assert abs(dn - 1) * abs(zeta_plus(lam)) < norm_q1 + norm_p
-    # the first term of log D = -int q_1 / (3 zeta) + ... (Proposition II.2.1(v) for compact support)
+    # the first term of log D = -int q_1 / (3 zeta) + ... (Proposition IV.2.1(v) for compact support)
     lam = 1e5
     dn = d_numeric(lam, q1, p, 400.0)
     first = -norm_q1 / (3 * zeta_plus(lam))

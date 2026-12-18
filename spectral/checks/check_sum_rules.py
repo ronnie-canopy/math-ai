@@ -1,4 +1,4 @@
-"""Sum rules (Part II, Proposition 2.10): moments of log D(t + i0) against the constants of motion A_k.
+"""Sum rules (Proposition IV.4.2): moments of log D(t + i0) against the constants of motion A_k.
 
 For n >= 1 let w_n(t) = zeta_+(t)^n / t, with zeta_+(t) = |t|^(1/3) exp(-i pi sgn(t) / 6) on the real axis, and
     Gamma_n(R) = 6 i sum_{1 <= m < n} A_(m+3) sin(pi (n - m) / 6) / (m (n - m)) R^((n - m) / 3).
@@ -6,7 +6,7 @@ Statement (i):  int_{-R}^{R} w_n(t) log D(t + i0) dt - Gamma_n(R) -> i pi A_(n+3
 Statement (ii): for j >= 1, with the time delay tau = -2 pi xi_K' and the eigenvalues lam_i,
     sum_i lam_i^j = lim [ -(1/2pi) int_{-R}^{R} t^j tau dt - R^j xi_K(R) + (-R)^j xi_K(-R) + (j/pi) Im(i^j Gamma_(3j)(R)) ].
 
-A. The decaying soliton of Proposition II.3.4 (kappa = 1, c = p_inf = 0), D = (K - conj k1)/(K - k1), K = -i zeta_+,
+A. The decaying soliton of Proposition V.2.4 (kappa = 1, c = p_inf = 0), D = (K - conj k1)/(K - k1), K = -i zeta_+,
    with A_(m+3) = -2 i^(m+1) Im(k1^m), in 20-digit mpmath: (i) for n = 1..7, with all terms of the series subtracted;
    (ii) for j = 1..4 against lam_b^j; and the real form of (i) for n = 1, which gives (1/3) int q_1.
    Numerical traps: k1^3 is real only to the working precision, so Im(D'/D) has a spurious Lorentzian of mass pi at

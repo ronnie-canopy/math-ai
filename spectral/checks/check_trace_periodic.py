@@ -1,4 +1,4 @@
-"""Theorem 4.6 (Part I) with j = 1 and j = 2 for coefficients that are not finite-gap.
+"""Theorem I.4.7 with j = 1 and j = 2 for coefficients that are not finite-gap.
 
 For the periodic potential of check_boundary_xi.py, which has no curve,
     q_1 = 4 cos(2 pi x) + 2 sin(4 pi x),    p = 3 sin(2 pi x) + 1 + (3/2) cos(4 pi x),
