@@ -121,3 +121,10 @@ Still not checked (books not at hand, or not found):
 - Charlier and Lenells, "Direct and inverse scattering for the Boussinesq equation with solitons", arXiv:2302.14593 (2023):
   abstract read on 2026-12-17 (extends their arXiv:2003.02777 to solutions with solitons); cited in Part II as CL23. The
   abstract does not say "good"; that it is the same (good) equation is inferred from "in a recent paper, we developed".
+
+- 2026-12-17: Badanin and Korotyaev, "Third order operators with three-point conditions associated with Boussinesq's equation",
+  arXiv:1903.07411v1 (Appl. Anal. 100 (2021) 527-560; journal version not read), read in full for Theorem I.5.18:
+  three-point problem y(0) = y(1) = y(2) = 0 for real p, q (good Boussinesq), characteristic function (1.7); Theorem 1.1
+  (eigenvalue asymptotics), Theorem 1.2 (trace formula sum (mu_n(t) - mu_n(0)) = V(0) - V(t), V = q - p'/3, after McKean),
+  Lemma 5.2 (counting), Lemma 8.1, Section 3.3 (extreme positions = branch points of McKean's multiplier curve). No
+  absolute formula against the discriminant zeros, nothing of higher order. McKean, CPAM 34 (1981) 599-691: not read.

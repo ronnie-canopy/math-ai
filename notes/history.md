@@ -1223,3 +1223,28 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   converged where the middle exponents vanish (the gap gamma_3 - gamma_4 at lam + i eps is about eps / 4). Now eps = 0.16,
   0.04, 0.01 with orbits of length 100/eps, a convergence test (second start at 3/4 of the length, agreement 1e-6), and
   parallel.pmap (4 min on 7 cores). The ranks are unchanged (5, 3, 1, 3, 1, 1); the status note of Proposition 8.5 updated.
+
+## 2026-12-17: three-point eigenvalues and trace formulas for periodic coefficients (RD: "commit and push then continue with math"; "Finish math, then split")
+
+- Added Lemma I.5.17 (`lem:threepoint`) and Theorem I.5.18 (`thm:threepoint`) at the end of Section 5 of Part I (no numbers
+  changed). The zeros nu_j(x) of N(., x) of Proposition I.5.9 are the eigenvalues of the three-point problem
+  u(x) = u(x+1) = u(x+2) = 0 (McKean 1981; Badanin and Korotyaev, arXiv:1903.07411) and their conjugates:
+  N = D(lam, x) conj D(conj lam, x), D = m_12 (M^2)_13 - m_13 (M^2)_12. Also D Wronskian = Vand(rho) psi_1 psi_2 psi_3 (x).
+- On circles |lam| = R_m = (2 pi / sqrt 3)^3 (m + 1/2)^3 every pair of free multipliers stays away from coincidence
+  (|w| = 2 pi (m + 1/2) has distance >= pi from 2 pi i Z), so a Volterra (Birkhoff-type) construction on one period plus a
+  relative perturbation of diag(rho) gives the Floquet jets DVT_N(e_k + O(zeta^-N)) uniformly; no sector analysis needed.
+- Results: counts 4m + 2 (E_M), 2m (D), 4m (N); 27 lam^2 D^2 / E_M = exp(sum c_n lam^-n), c_n from the Riccati series and
+  W_infty = det(1; chi_k; chi_k^2 + chi_k'); trace formulas sum eps^n - 2 sum mu^n -> n c_n and sum eps^n - sum nu^n ->
+  3 n d_{3n} (the counterpart of Proposition I.5.8(ii)); Re c_n = 3 d_{3n}; c_1 = -2p - (i/3) q_1'. So
+  sum mu - (1/2) sum eps -> p + (i/6) q_1', the absolute form of Badanin-Korotyaev's Theorem 1.2 (difference form, real
+  coefficients, after McKean).
+- Test: `spectral/checks/check_dirichlet_trace.py` (34 s). Trap: D from M^2 loses digits beyond R_3; the D-moments are
+  tested on m <= 3 only. Before that, S = tr M^-1 and (M^-1)_13 must come from a backward integration.
+- Literature: Badanin and Korotyaev arXiv:1903.07411v1 read (in `literature/web/bk2`, not committed). McKean (CPAM 34,
+  1981) not read; it may contain the absolute formula. Novelty not checked.
+- Set aside before this, with reasons: a local Borg-Marchenko theorem of order n (O(1/zeta) mixing between several
+  positive levels on iR_+ breaks the polynomial bound on T; the last algebraic step does generalize); removing the log in
+  Proposition II.2.9(ii) (golden-ratio ordering of the copies works except for exact resonances of far copies).
+- RD asked whether to split the long drafts; review given (five spectral papers of 21-27 pages; three proofs depend on later
+  sections: Lemma 6.1 used in Section 4 and 5, Theorem 2.6 uses Theorem 4.5(vi), Kotani determinism uses Theorem 6.4).
+  RD chose: finish this result, then split on a branch with an old-to-new table.

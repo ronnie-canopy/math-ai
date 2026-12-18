@@ -111,3 +111,8 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   vanish at a real lam, the exponents at lam + i eps split only by O(eps) (gamma_3 - gamma_4 was about eps / 4 for n = 5), so
   subspace iteration from -L converges like exp(-eps L / 4). Orbits of length 400 at eps = 0.04 left an error of 1e-2 and
   1200 at eps = 0.01 gave an indefinite Gram matrix. Use L of order 100/eps and compare with a second start.
+
+- Monodromy at large |lambda| (2026-12-17, check_dirichlet_trace.py): anything that cancels the dominant multiplier e^{|zeta|}
+  loses digits. Compute tr M^-1 and (M^-1)_13 by integrating backward over one period, not from M. The three-point
+  determinant D = m_12 (M^2)_13 - m_13 (M^2)_12 has the same problem: |N - D conj D(conj lam)| / |N| grows from 4e-10 at
+  |lam| = 2047 to 7e-5 at 13110. Check such identities pointwise on the circle before trusting a moment.

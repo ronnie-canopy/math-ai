@@ -95,7 +95,7 @@ Read README.md first. It says what each file is and how to run things.
 - **Spectral Part I**, `boussinesq_spectral_theory.tex`: self-adjointness, Weyl solutions, the a.c. spectrum from the Weyl lines
   (Theorem 2.6: multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients), the xi-function and trace formulas
   of all orders (Section 4, with high-energy spectrum Theorem 4.5, C = 4.45); finite-gap, periodic and ergodic coefficients
-  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8; Theorem 8.4, 2026-12-17: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U; Proposition 8.5, ergodic coefficients of odd order: 1 <= multiplicity <= n - 2r, r = number of positive Lyapunov exponents; Theorem 8.6, Kotani theory for odd order: multiplicity n where all exponents vanish, so = n - 2r on {r = 0} and {r = k}).
+  (Section 5; Thouless formula 5.13, Kotani theory 5.14, chiral channel 5.15, multiplicity three on {gamma = 0} 5.16; Lemma 5.17 and Theorem 5.18, 2026-12-17: zeros of N(., x) = McKean's three-point eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant); Borg-type theorems and a local Borg-Marchenko theorem (6); non-self-adjoint (7); odd order (8; Theorem 8.4, 2026-12-17: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U; Proposition 8.5, ergodic coefficients of odd order: 1 <= multiplicity <= n - 2r, r = number of positive Lyapunov exponents; Theorem 8.6, Kotani theory for odd order: multiplicity n where all exponents vanish, so = n - 2r on {r = 0} and {r = k}).
 - **Spectral Part II**, `boussinesq_spectral_theory_ii.tex`: compact support and decaying coefficients, embedded eigenvalues,
   scattering, sum rules (Section 2); xi at one point, divisors of real bounded coefficients (3); double commutation, solitons,
   solitons on a background of positive genus (4).
@@ -115,7 +115,7 @@ Read README.md first. It says what each file is and how to run things.
 - Spectral papers: novelty is mostly **not checked**. Known and credited: Proposition II.2.1(ii), (vi) (Ostensson and
   Yafaev); Proposition II.3.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
   Korotyaev). Theorem I.5.15 (a.c. spectrum R for ergodic H) has an analogue stated without proof for U(N,M) Dirac operators by
-  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Proposition II.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
+  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem I.5.18(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Proposition II.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
   to 1.3; the draft says so politely.
 
 ## Open, for RD
