@@ -130,3 +130,5 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 - sympy does not reliably simplify sums of exp(2 pi i k/p) to zero (check_intuition.py): replace the root of unity by a
   symbol w and reduce modulo the cyclotomic polynomial. mpmath's cbrt of a negative number is the principal complex root,
   not the real one: use sign(x) * cbrt(|x|) (check_free_xi.py, 2026-12-17).
+- parallel.pmap returns np.array(list(results)): jobs that return tuples of arrays of different shapes fail with
+  "inhomogeneous shape". Return one flat array and unpack it (check_weyl_split.py, 2026-12-17).

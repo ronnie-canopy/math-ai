@@ -1454,3 +1454,19 @@ papers and checks no citations.
   for -d^2 the principal value vanishes and xi = 1/2. check_free_xi.py extended. (A first draft said evenness of the symbol forces the
   principal value to vanish; false, the symbol k^4 has a nonzero one; removed.) The plane-wave remark after Theorem III.3.4 was
   already written. Nothing committed.
+
+## 2026-12-17: Kotani-Simon Theorem 6.6 read from the scan; Lemma III.4.5 (RD: "next?", then "yes", twice)
+- Committed and pushed 17a9186 first (RD: "yes" to "commit now and then read Kotani-Simon").
+- KS88 pages 422-426 read as images (literature/web/ks88/ks88.pdf, pages 20-24 of the file). Their Theorem 6.6: fix eps,
+  take delta < eps; the total exponent sum is taken at eps (harmonic, O(eps) from its boundary value), the top partial sum at
+  delta -> 0 (Lemma 6.1(b): a.e. vertical limits of subharmonic functions, no rate), joined by monotonicity of the
+  eigenvalues of Im M_+/eps, which enter through 1 + Im E Y^{-1} because the source in (6.6C) is Im E times the identity.
+- Lemma III.4.5 (`lem:split`), new subsection at the end of Section 4 of Part III:
+  (i) V + N_+ = C^n, B >= c / <= -c, angle >= c/||B||, exponents on V >= 0 >= on N_+, so kappa_i = gamma_i(lam) and
+  Re w = T (Theorem III.4.2(i) had only Re w <= T); partial sums subharmonic.
+  (ii) p_+ = p_- + 1 (n = 5, 9, ...): canonical form [[0,I,0],[I,0,0],[0,0,1]], V = graph of analytic M over the last p_+
+  coordinates, Gamma = P_b^* M + M^* P_b + P_c^* P_c = Im(2i P_b^* M + i P_c^* P_c): Herglotz, Gamma/eps nonincreasing.
+  (iii) p_+ = p_- - 1 (n = 3, 7, ...): the same for V^perp = jets of N_-(conj lam) with -B; radical of V^perp = V_0.
+  Remark after it: what still fails is the exact transfer eps rho_i(eps) >= delta rho_i(delta): rho_i are eigenvalues of
+  Gamma^{-1} O with O = W^* Ohat(lam) W, not of Gamma^{-1}; bounded factors cost O(1) per window.
+- check_weyl_split.py (50 s). Trap: parallel.pmap builds np.array of the results, so jobs must return arrays of one shape.

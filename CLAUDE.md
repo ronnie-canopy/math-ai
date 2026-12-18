@@ -107,7 +107,8 @@ Read README.md first. It says what each file is and how to run things.
   - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
     {gamma = 0} 2.6 (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
     ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
-    Proposition 4.4: the intermediate cases reduced to a rate of the central exponents (4).
+    Proposition 4.4: the intermediate cases reduced to a rate of the central exponents; Lemma 4.5: the Weyl spaces carry the
+    largest exponents (Re w = T), and Gamma/eps is monotone in an analytic (Herglotz) normalization (4).
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3).
@@ -164,7 +165,7 @@ Read README.md first. It says what each file is and how to run things.
 - Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
   nothing larger);
   whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
-  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Proposition III.4.4 (2026-12-17) reduces it, by the Gramian over a window, to: the central exponents kappa_{r+1} + ... + kappa_{p_+} at E + i eps are O(eps); numerically true in the examples; Kotani-Simon get this step from the monotonicity of the half-line Herglotz Im M/eps, which odd order lacks); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order n >= 5, whether the multiplicity is n - 2r a.e. on {1 <= r <= k - 1} (Proposition III.4.1, Theorem III.4.2 prove it on {r = 0} and {r = k}; Proposition III.4.4 (2026-12-17) reduces it, by the Gramian over a window, to: the central exponents kappa_{r+1} + ... + kappa_{p_+} at E + i eps are O(eps); numerically true in the examples; Lemma III.4.5 supplies the two ingredients of Kotani-Simon Theorem 6.6 (top exponents on V, a monotone Gramian); missing: an exact window inequality in the analytic normalization, since the source is rank one, not eps times the identity); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   the splitting of the pairs of zeros of E_M for fixed coefficients beyond first order (gap lengths; Proposition II.5.4 is first order);
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in

@@ -101,7 +101,9 @@ is one where all $k$ of them are positive (Proposition~\ref{prop:ipodd}). Where 
 over: the boundary values of the two Weyl spaces are equal and $B$ is positive definite on them, so the multiplicity is $n$
 (Theorem~\ref{thm:kotaniodd}); the cases in between, $1\le r\le k-1$, are open. They follow where the central exponents at $E+i\varepsilon$
 are $O(\varepsilon)$ (Proposition~\ref{prop:window}, after the inequality of Kotani and Simon for exterior powers, with the Gramian over a window in
-place of a source of full rank); numerically this holds in the examples tested.
+place of a source of full rank); numerically this holds in the examples tested. The Weyl spaces carry the largest exponents, and the
+Gramian on them divided by $\varepsilon$ is monotone in a normalization where it is the imaginary part of an analytic matrix function
+(Lemma~\ref{lem:split}), as in the argument of Kotani and Simon; what is missing is an exact form of the inequality over a window.
 \end{enumerate}
 
 \noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas, the
@@ -1493,11 +1495,97 @@ quantity (for instance the full-line matrix of the Green's function at a point, 
 \cite[Theorem~6.6]{KS88} was not settled. Two attempts to supply the rate (2026-12-17) stopped at the following points. (1) The function
 $t=\operatorname{Re}w-(\kappa_1+\dots+\kappa_j)$ is nonnegative on the upper half plane, and superharmonic there if $\kappa_1+\dots+\kappa_j$ is the
 sum of the $j$ largest exponents of the full cocycle, which is subharmonic by the argument of Craig and Simon \cite[Theorems~1.3 and~1.4]{CS83}
-(that $V$ carries the $p_+$ largest exponents was checked numerically, not proved). Its boundary value is zero at almost every $E$ with $r(E)=j$
+(that $V$ carries the $p_+$ largest exponents is Lemma~\ref{lem:split}(i)). Its boundary value is zero at almost every $E$ with $r(E)=j$
 if $\operatorname{Re}w(E+i0)=\gamma_1(E)+\dots+\gamma_j(E)$, a Thouless-type identity proved here only for $n=3$. But a boundary value zero does
 not give a rate: the Poisson integral $t$ of a measure $\nu$ satisfies $t(E+i\varepsilon)/\varepsilon\to\frac1\pi\int d\nu(s)/(s-E)^2$, by
 monotone convergence, which can be infinite. (2) The matrix $\mathcal K(E+i\varepsilon)/\varepsilon$ is monotone, but its rank at
 $\varepsilon=0$ is the multiplicity itself, and no inequality was found that links it to $\kappa_{j+1}+\dots+\kappa_{p_+}$. Novelty not checked.
+\end{status}
+
+\subsection*{The Weyl spaces split the cocycle, and a monotone Gramian}
+Two ingredients of the proof of Kotani and Simon \cite[Theorem~6.6]{KS88} are available for every odd order: the exponents on $V$ are the
+largest exponents of the whole cocycle, and the Gramian on $V$ divided by $\varepsilon$ is monotone in a suitable normalization. For
+$\operatorname{Im}\lambda>0$ let $N_+$ also denote the space of jets at $0$ of $N_+(\lambda)$, and let $\gamma_1(\lambda)\ge\dots\ge\gamma_n(\lambda)$ be
+the Lyapunov exponents of $\Phi(x,\lambda,\cdot)$, which exist by Kingman's theorem.
+
+\begin{lemma}\label{lem:split}
+Let $\operatorname{Im}\lambda=\varepsilon>0$.
+\begin{enumerate}
+\item[(i)] $\C^n=V\oplus N_+$, and both spaces are carried by the cocycle: $\Phi(x,\lambda,\omega)V(\lambda,\omega)=V(\lambda,T_x\omega)$, and
+the same for $N_+$. There is $c>0$, independent of $x$ and $\omega$, with $B\ge c$ on unit vectors of $V$ and $B\le-c$ on unit vectors of
+$N_+$, and unit vectors $v\in V$, $m\in N_+$ have $|v-m|\ge c/\sup_x\|\mathbf B(x)\|$. The exponents of the cocycle on $V$ are $\ge0$ and those on
+$N_+$ are $\le0$, so $\kappa_i(\lambda)=\gamma_i(\lambda)$ for $i\le p_+$. In particular $\operatorname{Re}w=T$ in Theorem~\ref{thm:kotaniodd}(i),
+and $\kappa_1+\dots+\kappa_j$ is subharmonic in the upper half plane for every $j\le p_+$.
+\item[(ii)] Let $p_+=p_-+1$, and let $\mathcal T$ be a matrix with $\mathcal T^*\mathbf B(0)\mathcal T=\left(\begin{smallmatrix}0&1&0\\1&0&0\\0&0&1\end{smallmatrix}\right)$,
+in blocks of sizes $p_-$, $p_-$, $1$. Then $\mathcal T^{-1}V(\lambda)$ is the graph $\{(M\xi,\xi):\xi\in\C^{p_+}\}$ of a $p_-\times p_+$ matrix
+$M(\lambda)$ analytic in $\lambda$. In the basis $W=\mathcal T\binom M1$ of $V$, with $P_b=(1_{p_-}\ 0)$ and $P_c=(0\ 1)$,
+\[
+\Gamma_V=W^*\mathbf BW=P_b^*M+M^*P_b+P_c^*P_c=\operatorname{Im}\mathcal G(\lambda),\qquad \mathcal G=2iP_b^*M+iP_c^*P_c ,
+\]
+where $\operatorname{Im}\mathcal G=\frac1{2i}(\mathcal G-\mathcal G^*)$. So $\xi^*\mathcal G\xi$ is a Herglotz function for every $\xi$, and
+$\Gamma_V(E+i\varepsilon)/\varepsilon$ is nonincreasing in $\varepsilon>0$, in the order of Hermitian matrices, for every real $E$.
+\item[(iii)] If $p_+=p_--1$, (ii) holds for $V^\perp$, the jets of $N_-(\bar\lambda)$, with $-\mathbf B$ in place of $\mathbf B$ and
+$M$ analytic in $\bar\lambda$; the function $-\overline{\xi^*\mathcal G(\bar\lambda)\xi}$ is then Herglotz, and $\Gamma_{V^\perp}(E+i\varepsilon)/\varepsilon$
+is again nonincreasing. At a real $E$ where $V(E+i0)$ exists, $V^\perp$ tends to $V(E+i0)^\perp$, and the radical of $B$ on it is $V_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By the proof of Theorem~\ref{thm:kotaniodd}, $B(u,u)(x)=2\varepsilon\int_{-\infty}^x|u|^2\ge c|w_u(x)|^2$ for $u\in N_-(\lambda)$, and in the same
+way $B(u,u)(x)=-2\varepsilon\int_x^\infty|u|^2\le-c|w_u(x)|^2$ for $u\in N_+(\lambda)$. So $V\cap N_+=0$, and the dimensions add up to $n$. For unit
+vectors $v\in V$ and $m\in N_+$, $2c\le B(v,v)-B(m,m)=B(v-m,v)+B(m,v-m)\le2\|\mathbf B\|\,|v-m|$. For $x\ge0$ the function $B(u,u)(x)$ is increasing,
+so $|w_u(x)|^2\ge B(u,u)(0)/\|\mathbf B\|$ for $u\in N_-(\lambda)$, and $c|w_u(x)|^2\le|B(u,u)(0)|$ for $u\in N_+(\lambda)$: the exponents on $V$ are
+$\ge0$ and those on $N_+$ are $\le0$. Let $S(x)$ map $\C^{p_+}\oplus\C^{p_-}$ onto $\C^n$ by orthonormal bases of $V(\lambda,T_x\omega)$ and of
+$N_+(\lambda,T_x\omega)$. Then $\|S(x)\|\le\sqrt2$, $\|S(x)^{-1}\|$ is bounded by the angle, and $\Phi(x)=S(x)\bigl(\Phi_V(x)\oplus\Phi_N(x)\bigr)S(0)^{-1}$
+with the restrictions written in these bases. So the singular values of $\Phi(x)$ are those of $\Phi_V(x)\oplus\Phi_N(x)$ up to bounded factors, and
+the exponents of $\Phi$ are those of $\Phi_V$ together with those of $\Phi_N$. The former are the $p_+$ largest. Hence $\operatorname{Re}w$, the sum of
+the exponents on $V$ (proof of Theorem~\ref{thm:kotaniodd}(i)), is $T(\lambda)$, and $\kappa_1+\dots+\kappa_j=\lim_x\frac1x\mathbb E\log\|\wedge^j\Phi(x,\lambda,\cdot)\|$
+is subharmonic by the argument of Proposition~\ref{prop:thouless}(i) with $\wedge^j\Phi$ in place of $\Phi$ \cite[Theorems~1.3 and~1.4]{CS83}.
+
+(ii) The first block of coordinates spans a subspace on which $\mathbf B(0)$ vanishes; it meets $V(\lambda)$, on which $B$ is positive
+definite, only in $0$, and the dimensions add up to $n$. So $\mathcal T^{-1}V(\lambda)$ is a graph over the last $p_+$ coordinates, and $M$ is analytic,
+since $V(\lambda)$ is spanned by analytic vectors (proof of Theorem~\ref{thm:acodd}(i)). For $v=\mathcal T(M\xi,\xi)$,
+$B(v,v)=2\operatorname{Re}\bigl((M\xi)^*P_b\xi\bigr)+|P_c\xi|^2$, which is the formula for $\Gamma_V$. It is positive definite, so
+$\operatorname{Im}\xi^*\mathcal G\xi>0$, and by the Herglotz representation $\xi^*\Gamma_V(E+i\varepsilon)\xi/\varepsilon=b_\xi+\int d\sigma_\xi(t)/((t-E)^2+\varepsilon^2)$
+with $b_\xi\ge0$ and a positive measure $\sigma_\xi$, which is nonincreasing in $\varepsilon$.
+
+(iii) For $\mu=\bar\lambda$ in the lower half plane and $u\in N_-(\mu)$, $-B(u,u)(x)=2\varepsilon\int_{-\infty}^x|u|^2$, so $-\mathbf B$ is positive
+on these jets, whose space has dimension $p_-=p_++1$, one more than the number of negative squares of $-\mathbf B$. It is $V^\perp$: for $u\in N_-(\lambda)$
+and $v\in N_-(\bar\lambda)$, $B(u,v)$ is constant and tends to zero at $-\infty$. The proof of (ii) applies, with analyticity in $\mu$; then
+$\operatorname{Im}\xi^*\mathcal G(\mu)\xi>0$ for $\operatorname{Im}\mu<0$, and $f(\lambda)=-\overline{\xi^*\mathcal G(\bar\lambda)\xi}$ is analytic in
+the upper half plane with $\operatorname{Im}f(\lambda)=\xi^*\Gamma_{V^\perp}\xi$. Since $\mathbf B$ is nondegenerate, the $\mathbf B$-orthogonal
+complement is continuous on the Grassmannian, and $X^\perp\cap X^{\perp\perp}=X^\perp\cap X$ is the radical of $X$.
+\end{proof}
+
+With the lemma, the proof of \cite[Theorem~6.6]{KS88} can be followed up to one step. Let $j=r(E)$ and $\delta<\varepsilon$. By
+Proposition~\ref{prop:window}(i) at $E+i\delta$, the $j$ largest $\rho_i(E+i\delta)$ bound $2L(\kappa_1+\dots+\kappa_j)(E+i\delta)$ from above, which by (i) is
+a subharmonic function of $\lambda$; as $\delta\downarrow0$ it tends to $2L(\gamma_1+\dots+\gamma_j)(E)$ for almost every $E$, by the argument of
+\cite[Lemma~6.1(b)]{KS88}, and no rate is needed there. The total sum $2L\operatorname{Re}w$ at $E+i\varepsilon$ is harmonic, and differs from its
+boundary value by $O(\varepsilon)$ at almost every $E$. Kotani and Simon join the two by the monotonicity of the eigenvalues of
+$\operatorname{Im}M_\pm/\varepsilon$, which enter their inequality through $1+\operatorname{Im}E\,Y^{-1}$, because the source term in
+\cite[(6.6C)]{KS88} is $\operatorname{Im}E$ times the identity in the normalized basis. Here the corresponding step needs
+$\varepsilon\rho_i(E+i\varepsilon)\ge\delta\rho_i(E+i\delta)$ for $i\le j$, and $\rho_i$ are the eigenvalues of $\Gamma_V^{-1}O$, not of $\Gamma_V^{-1}$: the
+source $2\varepsilon W^*e_1e_1^TW$ has rank one, and its integral over a window, $O=W^*\hat O(\lambda)W$ with
+$\hat O(\lambda)=\int_0^L\Phi(y,\lambda)^*e_1e_1^T\Phi(y,\lambda)\,dy$, depends on $\lambda$ and is not a multiple of the identity in the analytic
+normalization of (ii). Monotonicity of $\Gamma_V/\varepsilon$ together with $c_L\le\hat O\le C_L$ gives the comparison only up to a bounded factor,
+and a bounded factor costs an additive constant in each window, which is of the order of the quantity to be estimated. An exact form of the
+window inequality in the analytic normalization would complete the proof of $m_\omega=n-2r$.
+
+\begin{status}
+Proved above; added on 2026-12-17, after reading Sections 6 and 7 of \cite{KS88} (pages 422--426, from the scanned PDF). The script
+\texttt{check\_weyl\_split.py}, in the folder \texttt{spectral/checks} (50~s on seven cores), tests: (A) constant coefficients (closed form:
+$V$ is spanned by the exponentials $e^{\zeta x}$ with $\operatorname{Re}\zeta>0$), $n=3$ (symbol $k^3-12k$, signature $(1,2)$, so (iii)),
+$n=5$ ($a=5$, $b=4$, signature $(3,2)$, so (ii)) and $n=7$ (symbol $k(k^2-1)(k^2-4)(k^2-9)$, signature $(3,4)$, (iii)), at $E=-3$, $0.3$, $2.5$,
+$20$ and $\varepsilon=0.4,0.2,\dots,0.0125$: the conservation of $B$ at real $\lambda$, the formula for $\Gamma$ to $4\cdot10^{-13}$, the
+Cauchy--Riemann equations for $M$ (in $\lambda$, or in $\bar\lambda$ for (iii)) to $10^{-6}$ by finite differences, and that
+$\Gamma(E+i\delta)/\delta-\Gamma(E+i\varepsilon)/\varepsilon$ has no negative eigenvalue; (B) $n=5$ with the weak quasi-periodic coefficients of the
+test of Proposition~\ref{prop:ipodd} (no closed form), $E=2.5$ ($r=1$) and $E=0.3$ ($r=0$), $\varepsilon=0.2,\dots,0.025$, with $V$ and $N_+$ from
+orbits of length $120/\varepsilon$ (converged to $5\cdot10^{-8}$): $B>0$ on $V$ and $B<0$ on $N_+$, the smallest singular value of the pair of
+bases ($0.008$ and $0.006$; the angle of (i) is of the order of $\varepsilon$), monotonicity of $\Gamma_V/\varepsilon$ in the normalization of (ii),
+and at $\lambda=2.5+0.1i$ and $0.3+0.1i$ the exponents on $V$ against the three largest of the whole cocycle over an orbit of length $1500$:
+$(0.3935,0.0085,0.0033)$ against $(0.3960,0.0097,0.0033)$, the other two $-0.0157$, $-0.3933$, partial sums equal to $4\cdot10^{-3}$ (the finite
+orbit). Not tested: the subharmonicity, and the remark after the proof, which is not a theorem. The argument of \cite[Lemma~6.1(b)]{KS88} rests on
+a reference ([14] there, p.~141) that was not read. Novelty not checked.
 \end{status}
 
 \begin{status}
