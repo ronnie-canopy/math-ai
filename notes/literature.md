@@ -316,3 +316,21 @@ The search for ergodic asymptotic velocity, Kotani theory, and strong ballistic 
   lower bound follows from Guarneri-Combes-Last.
 - So a proof of strong ballistic transport on the a.c. subspace for a.e. realization of every ergodic Schroedinger operator
   would bear on Open Question 4 (and on Question 5 for a.e. phase only). Nothing of this is in the drafts.
+
+## The note ergodic_velocity.tex (2026-12-17)
+
+Read:
+- Damanik, survey of Kotani theory (arXiv:math-ph/0605054; Proc. Sympos. Pure Math. 76, Part 2, 2007, 539-563),
+  Sections 1 and 2. Cited: (9), (10), (12), (14), (21), (24)-(26), Theorem 5 (Kotani 1997), and the display before it
+  (Ishii-Pastur).
+- Damanik-Malinovitch-Young, "What is ballistic transport?" (arXiv:2403.19618), Definition 2.1, Section 4.3, Open
+  Questions 4 to 7.
+- Kachkovskiy, CMP 345 (2016) 659-673 (arXiv:1505.07150), Theorems 3.1 and 3.2: time-averaged velocity along a
+  sequence T_k, for a.e. phase, for L^2-degree 0 reducible quasi-periodic families; ||Q(x)|| = (1/pi) ess sup dE/dN.
+- Ge-Kachkovskiy, CPAM 76 (2023) 2577-2612 (arXiv:2009.02896), Theorems 2.1 and 2.2: every phase, on energies of
+  C^s reducibility; global under an integrability condition.
+- Zhang-Zhao, CMP 351 (2017) 877-921 (arXiv:1512.02195), Theorem 1: exponent sense, analytic one-frequency
+  potentials, purely a.c. spectrum, a.e. theta.
+Cited through the survey of Damanik, Malinovitch and Young, not read: Asch-Knauf (Nonlinearity 11, 1998),
+Damanik-Lukic-Yessen (CMP 337, 2015), Fillman (CMP 350, 2017).
+Not read: Deift-Simon, CMP 90 (1983), which may contain the means of the Weyl solution.

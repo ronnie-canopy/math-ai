@@ -123,6 +123,12 @@ Read README.md first. It says what each file is and how to run things.
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3).
+- **Note** `ergodic_velocity.tex` (2026-12-17, 9 pages, separate from the Boussinesq papers): for ergodic discrete
+  Schroedinger operators with bounded potential, for a.e. omega, strong ballistic transport on H_ac with velocities
+  +-1/(pi k'(E)) on {gamma = 0}; the second-order case of Theorem III.4.12, proved from Kotani theory (Damanik's survey)
+  alone; checks in spectral/checks/check_schrodinger_velocity.py. Novelty not checked (closest: Kachkovskiy 2016,
+  Ge-Kachkovskiy 2023, Zhang-Zhao 2017, all quasi-periodic; Damanik-Malinovitch-Young survey, Open Question 4, asks
+  about every operator, not a.e. omega).
 - Cross references between the spectral papers are `Theorem~III.\ref{III-thm:chiral}` (xr-hyper; each paper names in an
   `\externaldocument[III-]{boussinesq_spectral_iii}` the papers it refers to). "Part I" ... "Part V" name them in prose. Notes
   from before 2026-12-17 mean the old two parts by "Part I" and "Part II".

@@ -1772,3 +1772,40 @@ This case is covered by Ge-Kachkovskiy (arXiv:2009.02896). Related work, abstrac
 - Zhao (arXiv:1507.08909, 1604.00210).
 The Damanik-Malinovitch-Young survey (arXiv:2403.19618), Open Questions 4 and 5, asks about every operator in a class. An
 almost-every-omega result would not answer them as posed. Novelty not checked.
+
+## 2026-12-17 — RD "1" (write the second-order version as a separate note), then "then commmit and push"
+
+Checkpoint commit 4add655 first: ChatGPT's Part III results, the audit, Mogilevskii; all six papers built clean, the six
+new check scripts passed. Then the new note `ergodic_velocity.tex` (9 pages): ergodic discrete Schroedinger operators
+H u(n) = u(n+1) + u(n-1) + f(T^n omega) u(n), f bounded, T invertible ergodic (the setting of Damanik's survey of Kotani
+theory, arXiv:math-ph/0605054).
+- Theorem 1.1: for a.e. omega, U_t^* h(X/t) U_t f -> h(V) f, and the current converges, for every f in H_ac. Also
+  t^{-1} U_t^* X U_t f -> V f for f in H_ac and D(X). V has the eigenvalues +-1/(pi k'(E)) on each fibre E in Z, and
+  0 < v <= 2. The average of ||V P_ac delta_0||^2 over omega is (1/pi^2) int_Z dE/k'.
+- Lemma 3.1: with the Weyl solution phi at E+i0 normalized by W(conj phi, phi) = i,
+  G(n, m, E+i0) = i conj(phi(min)) phi(max) and |phi(n)|^2 = Im G(n, n).
+- Lemma 3.2: means along the orbit, by Birkhoff's theorem and a skew product on the circle.
+- Theorem 3.5: the mean of phi^2 vanishes, from the averaging Lemma 3.4 and the growth bound O(1 + sqrt r).
+- Proposition 4.1: the unitary representation with two channels.
+- Proposition 5.1: the resolvent at distances 1/delta.
+- Theorem 6.1: the dynamics (Plancherel, Fatou on h and 1 - h, the kernels p^j, the cutoff X_L).
+Inputs from Damanik's survey (read): (9), (10), (12), (14), (21), (24)-(26), Theorem 5 (Kotani 1997).
+Check: spectral/checks/check_schrodinger_velocity.py, 48 s, ALL PASS.
+- Free operator: exact.
+- Period three: pathwise for each phase to 1e-5.
+- Almost Mathieu, lambda = 0.5: pathwise for four phases to 0.5%; the mean of phi^2 at most 0.005 against the
+  mean of |phi|^2 of 0.75 to 1.22.
+Literature: the Damanik-Malinovitch-Young survey (Sections 2 and 4, Open Questions 4 to 7), Kachkovskiy CMP 345 (2016,
+Theorems 3.1 and 3.2), Ge-Kachkovskiy CPAM 76 (2023, Theorems 2.1 and 2.2), Zhang-Zhao CMP 351 (2017, Theorem 1). RD
+downloaded the last two papers to the Desktop; they were copied to literature/web/transport. Not found there: an
+almost-every-omega statement for general ergodic potentials. MathSciNet not searched; novelty not checked.
+Traps:
+- The first run's eigenvalue-spacing estimator of k' was biased (0.59 against 0.523).
+- Almost Mathieu phases theta, theta + 1/2 and -theta give equal <n^2>.
+- E = -1.1 lies in a gap for lambda = 0.5.
+- The Weyl solution at E + i eps decays over the averaging window: bias 2 eps L / v.
+Open:
+- Jacobi matrices with ergodic off-diagonal terms.
+- The continuum operator -d^2 + V.
+- Every omega, as opposed to almost every.
+- The mean of phi^2 = 0 in the literature (Deift-Simon 1983 not read).
