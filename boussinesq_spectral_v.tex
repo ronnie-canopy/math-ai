@@ -41,10 +41,14 @@ as in Part I. We ask what $\xi(\cdot,x_0)$ at one point determines. It never see
 Up to this reflection it determines coefficients of genus one and a soliton on a constant background; for a nonsingular
 curve of genus $g\ge3$ it leaves in general $2^g$ choices, all real and bounded, and we characterize the divisors that
 give real bounded coefficients. Among all bounded coefficients it does not determine the coefficients, even up to the
-reflection, although it determines their values and derivatives at $x_0$ by the trace formulas of Part I: a transformation of double
+reflection, although it determines both coefficient values at $x_0$ by the trace formulas of Part I. A transformation of double
 commutation type with a non-real spectral parameter gives, for every pair of coefficients, infinitely many others with
 the same $\xi$ at $x_0$ and a unitarily equivalent operator. The same transformation inserts embedded eigenvalues and
 gives $N$ solitons on any background of finite genus, with $2^{g+N}$ choices for given $\xi(\cdot,x_0)$.
+A second nearby observation separates the finite list under the stated nonvanishing hypotheses.
+For general smooth bounded coefficients even the full Green matrix at any two given points leaves infinitely many choices.
+We characterize the observation sets on which an embedded eigenvalue can be invisible.
+They are precisely the uniformly separated sets.
 \end{abstract}
 
 \maketitle
@@ -88,6 +92,12 @@ eigenvalue at a prescribed real energy (Proposition~\ref{prop:insert}). For $N$ 
 choices with the same $\xi(\cdot,x_0)$ (Proposition~\ref{prop:nsolitons}), and for $N$ solitons on a background with a
 nonsingular curve of genus $g$ there are $2^{g+N}$; there a choice changes the background as well as the solitons
 (Theorem~\ref{thm:background}).
+\item Two observations (Theorem~\ref{thm:two}). One additional scalar observation separates the finite list
+at every sufficiently close second point. Among general smooth bounded pairs a single transformation
+can preserve the full matrix of Green values at two prescribed points.
+\item Theorem~\ref{thm:hidden} constructs an invisible eigenvalue on any uniformly separated
+set. For finitely many prescribed sites and nonzero energy the construction gives
+real analytic exponentially decreasing coefficients.
 \end{enumerate}
 
 \noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas, the
@@ -1424,6 +1434,265 @@ Gesztesy and Svirsky (Mem. Amer. Math. Soc. 563, 1995), and Teschl \cite{Te07} t
 Korteweg--de Vries equation; neither was read. Teschl \cite[Theorem 3.7]{Te07} gives the condition on the eigenvalues and the reflection coefficient under which a short-range
 perturbation has the same quasi-periodic background at both ends. Here the pair has the same background at both ends exactly when $\sum_j(\tau P_j-P_j)$ is linearly
 equivalent to zero, because $\mathcal D(x_0)$ is nonspecial, so the only effective divisor in its class, and the divisor at $x_0$ determines the pair (Proposition~\ref{prop:divisor}(iii)). Nothing is claimed as new.
+\end{status}
+
+\subsection*{Two observation points}
+
+\begin{theorem}\label{thm:two}
+\begin{enumerate}
+\item[(i)] Fix $x_0$ and the data $\xi(\cdot,x_0)$ in any of the finite lists of
+Propositions~\ref{prop:divisor}, \ref{prop:nsolitons} or Theorem~\ref{thm:background},
+with their respective hypotheses; for the soliton lists this includes the hypothesis of their
+converse parts that no inserted eigenfunction of any pair on the list vanishes at $x_0$. For all but at most finitely
+many real $c$, the single number
+\[
+                       q_1(x_1)+c\,p(x_1)
+\]
+distinguishes the pairs on the list outside a discrete set of $x_1$ depending on the
+list and $c$. In particular every sufficiently close $x_1\ne x_0$ works, and the two
+$\xi$-functions determine the pair on the list.
+\item[(ii)] Among real smooth bounded coefficients with all derivatives bounded, fix
+any pair and any two different points $x_0,x_1$. Infinitely many distinct pairs in this
+class have the same $\xi$-functions at both points and unitarily equivalent operators.
+Even the four values $G_H(x_j,x_k,\lambda)$, $j,k=0,1$, agree throughout the upper half-plane.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The stationary backgrounds are real analytic by Lemma~I.\ref{I-lem:analytic}(ii)
+and the representation by commuting operators, or by the explicit genus-one formula.
+The $f_j$ solve linear equations with analytic coefficients. The derivative of each
+entry of $M$ is real analytic, and $M$ dominates the positive diagonal matrix of
+the $1/c_j$. Thus the transformed coefficients are real analytic too, including the
+constant background case. For two distinct pairs the difference of $q_1+c\,p$
+can vanish identically for at most one $c$. Exclude these finitely many choices.
+The union of the real zero sets of the remaining differences is locally finite by
+analyticity. Theorem~I.\ref{I-thm:trace}(i),(iii) gives the two coefficient values from
+$\xi$ at each observation point.
+
+(ii) Translate and order the points as $0,l$ with $l>0$. We will produce
+$\lambda_0=i r^3$ in the upper half-plane and a nonzero $f\in N_+(\lambda_0)$
+vanishing at both points, for a sequence
+\[
+ r=r_n^0+O(n^{-1}),\qquad r_n^0=\frac{2\pi n}{\sqrt3\,l},\qquad n\to\infty .
+\]
+To keep the two decreasing modes comparable, put $\zeta=e^{2\pi i/3}$,
+$S=((1,\alpha,\alpha^2)^T)_{\alpha=1,\zeta,\zeta^2}$ (columns) and write
+\[
+ (f,r^{-1}f',r^{-2}(f''+q_1f/2))^T=e^{-rx/2}S w(x).
+\]
+Direct substitution gives
+\[
+ w'=\operatorname{diag}(3r/2,i\sqrt3\,r/2,-i\sqrt3\,r/2)w+C_r(x)w,\qquad
+ C_r=S^{-1}\begin{pmatrix}
+ 0&0&0\\-q_1/(2r)&0&0\\-ip/r^2&-q_1/(2r)&0
+ \end{pmatrix}S .
+\]
+Uniformly for $|\operatorname{Im}r|<1$ and $\operatorname{Re}r$ large,
+$\|C_r\|_\infty=O(1/|r|)$. Write $w=(w_0,w_c)$ with $w_c$ the last two coordinates,
+and $D_c$ for the corresponding diagonal block. For $a\in\C^2$ solve on $x\ge0$
+\begin{align*}
+ w_0(x)&=-\int_x^\infty e^{3r(x-y)/2}(C_rw)_0(y)\,dy,\\
+ w_c(x)&=e^{D_c x}a+\int_0^x e^{D_c(x-y)}(C_rw)_c(y)\,dy .
+\end{align*}
+In the norm $\sup_{x\ge0}e^{-2x}\|w(x)\|$ the two integral operators have bounds
+$\|C_r\|_\infty/(3\operatorname{Re}r/2-2)$ and $\|C_r\|_\infty/(2-\sqrt3/2)$.
+Thus the convergent Neumann series gives solutions holomorphic in $r$ at fixed $x$,
+by locally uniform convergence and dominated integration. They give square integrable
+$f$ at $+\infty$, and on $[0,l]$ one has $w=(0,e^{D_c x}a)^T+O_l(\|a\|/|r|)$.
+
+Take the two coordinate vectors for $a$ and form the determinant of the values of
+$e^{rx/2}f$ with rows at $0,l$. It equals
+$-2i\sin(\sqrt3\,rl/2)+O_l(1/|r|)$.
+On $|r-r_n^0|=K/n$ the sine term dominates the error for $K$ sufficiently large
+and then $n$ sufficiently large. Rouch\'e's theorem gives a zero inside. The two
+solutions are independent since $w_c(0)=a$, so a nontrivial combination has the
+required zeros. Extend it to the left by the equation.
+
+Apply Theorem~\ref{thm:transform} to this $f$. At each point $q_{1,x}$ changes by
+$-12\operatorname{Im}\lambda_0$, and these changes are unbounded.
+For the off-diagonal assertion, $U$ from that theorem preserves evaluation at both
+points on continuous $L^2$ functions since $f$ vanishes there. In
+$R^\sharp=URU^*$ evaluate first at $x_j$. It follows that
+$\overline{G_{H^\sharp}(x_j,\cdot,\lambda)}=U\overline{G_H(x_j,\cdot,\lambda)}$
+as $L^2$ vectors. The rows are continuous by the Green formula and adjoint symmetry,
+and the integral defining $U$ preserves continuity. Evaluation at $x_k$ proves the claim.
+\end{proof}
+
+\begin{status}
+Added on 2026-12-18. For the eight choices after Theorem~\ref{thm:background},
+\texttt{check\_background.py} gives a spread below $10^{-13}$ in $q_1(x_0)$,
+minimum pairwise slope gap $0.408$ and minimum gap above $0.0004$ in $q_1(x_0\pm0.001)$.
+The script \texttt{check\_two\_sites.py} checks the free roots and a smooth compactly
+supported pair by backward propagation from the free right tail with $l=1$,
+$n=2,4,8,16$. The scaled displacements $r_n^0|r-r_n^0|$ are below $0.20$ and the
+residual at zero after a tighter integration is below $2\cdot10^{-10}$. For the free operator
+and its periodic transform \eqref{eq:example} with period one, direct matching of Floquet
+solutions at the source gives all four Green entries at four complex energies to
+$2\cdot10^{-12}$. This last check covers only the periodic example. Priority remains open.
+\end{status}
+
+\subsection*{Which observation sets can miss an eigenvalue?}
+
+Say that an eigenvalue is invisible on $D\subset\R$ if every diagonal Green
+measure at a point of $D$ gives it mass zero. Write $G_H|_{D\times D}$ for
+all the individual kernel values, with no operator norm on the array understood.
+
+\begin{theorem}\label{thm:hidden}
+Fix $\lambda_0\in\R$ and a nonempty set $D\subset\R$. In the class of real smooth
+bounded pairs with all derivatives bounded the following are equivalent.
+\begin{enumerate}
+\item[(i)] There is a $d>0$ such that any two distinct points of $D$ are at
+least $d$ apart.
+\item[(ii)] Some pair has $\lambda_0$ as an invisible eigenvalue on $D$.
+\item[(iii)] There is a real analytic pair for which $\lambda_0$ is not an eigenvalue
+and a continuum of distinct real analytic pairs for which it is a simple embedded
+eigenvalue, all with the same $G_H|_{D\times D}$ at every nonreal energy.
+The zero set of each added eigenfunction is exactly $D$.
+\end{enumerate}
+Given (i), the coefficients in (iii) admit a common bound for each derivative
+depending only on its order, $d$ and $\lambda_0$. For finite $D$ and $\lambda_0\ne0$ all the coefficients and their
+derivatives can be taken exponentially decreasing at both ends.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} At real energy the space of solutions square integrable at
+$+\infty$ has dimension at most one. Their jets tend to zero there by the estimate
+in Lemma~I.\ref{I-lem:weyl}(i), so the conserved form of signature $(1,2)$
+vanishes on the space. In particular any eigenvalue is simple. For its normalized
+eigenfunction $\psi$ the mass at $\lambda_0$ of the diagonal measure at $x$ is
+$|\psi(x)|^2$. Indeed, for $z=\lambda_0+i\delta$ and $R(z)=(H-z)^{-1}$,
+\[
+ \delta\operatorname{Im}G_H(x,x,z)
+      =\|\delta\,\operatorname{ev}_x R(z)\|^2
+      \longrightarrow |\psi(x)|^2 .
+\]
+The equality follows from the resolvent identity. For the limit apply the
+spectral theorem to the bounded functional $\operatorname{ev}_x R(i)$ and
+the multipliers $\delta(t-i)/(t-z)$, uniformly bounded for $0<\delta<1$.
+Thus (iii) implies (ii).
+
+At each zero of $\psi$, $B(\psi,\psi)=0$ forces $\psi'=0$, so $\psi''\ne0$
+by uniqueness. Put
+\[
+ M=\max\{1,\|q_1\|_\infty^{1/2},(|\lambda_0|+\|p\|_\infty)^{1/3}\}.
+\]
+In the variable $t=M(x-x_0)$ based at a zero, write $Q=q_1/M^2$ and scale the
+solution $y$ so that $y_{tt}(0)=1$. The jet $v=(y,y_t,y_{tt}+Qy/2)^T$ satisfies
+\[
+ v_t=(v_2,v_3-Qv_1/2,-i(\lambda_0+p)v_1/M^3-Qv_2/2)^T .
+\]
+The maximum row sum is at most $3/2$. Hence for $|t|\le1/4$,
+$\|v(t)-v(0)\|_\infty\le e^{3/8}-1$ and
+$|y_{tt}-1|\le(3/2)(e^{3/8}-1)<1$. The real part of $y$ is strictly convex
+there. Thus the distance to any other zero exceeds $1/(4M)$, proving (ii)
+implies (i).
+
+\emph{Prescribing the zeros.} Assume (i). Choose $b$ by $-8b^3=\lambda_0$
+if $\lambda_0\ne0$, and take $b=1$ otherwise. Set $\kappa=\sqrt3\,|b|$.
+Enumerate $D=\{x_j\}$ and put
+\[
+ w(x)=\prod_j\epsilon_j\tanh(x-x_j),\qquad
+ \epsilon_j=\begin{cases}-1&x_j>0,\\1&x_j\le0.\end{cases}
+\]
+The signs give normal convergence on compact subsets of $|\operatorname{Im}x|<\pi/4$,
+since the tail errors are $O(e^{-2|x_j|})$ there. Each factor has modulus at most
+one in the strip, so all real derivatives are uniformly bounded by Cauchy's estimates.
+Let $w_j$ denote the product omitting factor $j$. For $|x-x_j|\le d/3$ on the real line,
+\[
+        |w_j(x)|\ge\prod_{n\ge1}\tanh(nd-d/3)^2>0 .
+\]
+The product is positive by exponential convergence. The same estimate with
+distances $d/3+nd$, $n\ge0$, bounds $|w|$ below away from these neighbourhoods.
+In particular the only real zeros are the prescribed ones and they are simple.
+
+Put
+\[
+ \begin{split}
+ h(x)&=\sum_j\left(\frac\kappa2-\frac{w_j'(x_j)}{w_j(x_j)}\right)
+ (x-x_j)e^{-4(x-x_j)^2}\frac{w_j(x)^2}{w_j(x_j)^2},\\
+ g(x)&=-\kappa x/2+h(x),\qquad u=e^g w .
+ \end{split}
+\]
+The Gaussian sum converges locally uniformly and is bounded throughout the strip
+by separation. Hence $h$ has uniform real derivative bounds as well. At $x_j$
+all other summands vanish to second order. Since $w''(x_j)/(2w'(x_j))=w_j'(x_j)/w_j(x_j)$,
+we have $u''(x_j)=0$.
+
+\emph{Reconstructing the coefficients.} Define
+\[
+ A=u^2,\quad k=b w^2,\quad \phi(x)=\int_0^x k(s)\,ds,\quad f=Ae^{i\phi},
+\]
+\[
+ q_1=-4\frac{u''}u+3k^2,\qquad
+ p=-\lambda_0-3k\frac{A''}A-3k'\frac{A'}A-k''+k^3-q_1 k .
+\]
+These real quotients have removable singularities. Indeed
+$u''/u=g''+(g')^2+(w''+2g'w')/w$. Near $x_j$ divide numerator and denominator
+of the last quotient by $x-x_j$ using the integral of the first derivative.
+The resulting denominator is uniformly bounded away from zero by the product
+estimate. This gives uniform bounds for every derivative. In the formula for $p$,
+substitution of $A=e^{2g}w^2$ cancels all denominators involving $w$.
+Thus both coefficients are real analytic with the asserted bounds.
+
+In $e^{-i\phi}(H-\lambda_0)f$ the real part vanishes by the choice of $p$.
+The imaginary part is
+\[
+ A'''+(q_1-3k^2)A'+(q_1'/2-3kk')A=0 ,
+\]
+by $A=u^2$ and $q_1-3k^2=-4u''/u$. On each interval of length $2d$ there
+is a subinterval of length at least $d/3$ at distance at least $d/3$ from $D$.
+Indeed, if $[x,x+d]$ contains a site, take the interval from $d/3$ to $2d/3$
+to its right. Otherwise use the middle third of $[x,x+d]$. Consequently, uniformly in $x$,
+\[
+ c e^{-2\kappa x}\le \int_x^\infty |f|^2
+     =\int_x^\infty e^{-2\kappa s+4h(s)}w(s)^4\,ds\le C e^{-2\kappa x}.
+\]
+So $f$ spans the right square integrable solution space and fails to be square
+integrable on the left. This excludes $\lambda_0$ as an eigenvalue.
+
+\emph{Insertion and observation.} Use Proposition~\ref{prop:insert} with
+$1\le\alpha\le2$. The new eigenfunction $f/\tau$ has precisely the prescribed
+zeros. The eigenvalue is embedded by Theorem~I.\ref{I-thm:acmult}.
+All derivatives of $\tau$ of positive order are $O(e^{-2\kappa x})$.
+Together with the lower bound this gives uniform bounds on all derivatives
+of $\tau'/\tau$ and of $\operatorname{Im}(f'\bar f)/\tau=-k\tau'/\tau$.
+The transformed pair is real analytic. At any $x_j$, writing
+$f(x)=a_j(x-x_j)^2+O((x-x_j)^3)$ with $a_j\ne0$, we have
+\[
+ q_1^\sharp-q_1=3(\log\tau)''=
+ -\frac{12|a_j|^2}{\tau(x_j)}(x-x_j)^3+O((x-x_j)^4).
+\]
+This distinguishes every choice of $\alpha$.
+
+With $P$ the orthogonal projection onto $f/\tau$, the resolvent is
+$U R(z)U^*+(\lambda_0-z)^{-1}P$. At $x_j$ the projection term vanishes and
+evaluation after $U$ is unchanged by its integral formula. Thus the row at $x_j$
+is $\operatorname{ev}_{x_j}R(z)U^*$. Its representing vector is $U$ applied to
+the old representing vector, which again has unchanged values at every $x_k$.
+The rows are continuous by the Green formula and the integral in $U$ is locally
+continuous by Cauchy--Schwarz. This proves equality of every entry, hence also
+equality of the $\xi$-functions at all sites.
+
+Finally for finite $D$, $w^2=1+O(e^{-2|x|})$ and $h$ decays faster than any
+exponential, also after differentiation. The limiting coefficients are
+$-\kappa^2+3b^2=0$ and $-\lambda_0-3b\kappa^2+b^3=0$ when $\lambda_0\ne0$.
+At $+\infty$, $\tau=\alpha+O(e^{-2\kappa x})$. At $-\infty$,
+$e^{2\kappa x}\tau=1/(2\kappa)+O(e^{\varepsilon x})$ for any
+$0<\varepsilon<\min(2,2\kappa)$, by integration. Both estimates hold with
+derivatives by $\tau'=-A^2$. The two ratios in the transformation therefore
+approach constants exponentially with all derivatives, proving the decay claim.
+\end{proof}
+
+\begin{status}
+Proved above, added on 2026-12-18. The script \texttt{check\_hidden\_sites.py}
+checks both differential equations symbolically. At three unevenly spaced sites
+it compares the nine Green entries by integrating each equation separately with
+free data at $\pm17$, using $b=\pm0.42$, $\alpha=1,2$ and $z=2i,1+0.7i$.
+The largest discrepancy was below $3.2\cdot10^{-14}$. Tail truncation is common
+to these computations. They do not test infinite products or spectral type.
+The insertion uses Proposition~\ref{prop:insert}. For Schr\"odinger operators an eigenfunction
+has simple zeros, and the corresponding question was not examined. Novelty has not been established.
 \end{status}
 
 \begin{thebibliography}{99}

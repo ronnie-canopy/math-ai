@@ -4,10 +4,10 @@ For E in Z = {gamma = 0} the Weyl solution psi (psi(0) = 1, psi'/psi = m_+(E+i0,
 phi = psi / sqrt(2 Im m_+), so that W(conj phi, phi) = i with W(f, g) = f g' - f' g.  Section 8 claims:
   (G)  G(x, y, E+i0) = i conj(phi(min)) phi(max) (Kotani-Simon, Theorem 3.2, and reflectionlessness, Theorem 7.3);
   (M)  the means of |phi|^2 along the orbit equal m(E) = E[Im G(0, 0, E+i0)], and the means of phi^2 vanish;
-  (V)  the velocities are +-v(E), v = 1/m(E); for a.e. omega and f in H_ac,
+  (V)  the velocities are +-v(E), v = 1/m(E); for a.e. omega and f in H_ac intersect H^1 intersect D(X),
        ||X e^{-itH} f||^2 / t^2 -> (1/2 pi) int_Z v(E)^2 (|<phi, f>|^2 + |<conj phi, f>|^2) dE   (pathwise);
-  (B)  v(E) <= 2 sqrt(E + ||V||_infty); and m(E) <= pi k'(E) (Deift-Simon (7.7)), with equality by Kotani's theorem, so
-       that then v = 1/(pi k') <= 2 pi k(E) (Deift-Simon, Theorem 1.4 in the continuum: 2 k dk/dE >= pi^{-2}).
+  (B)  v(E) <= 2 sqrt(E + ||V||_infty); and m(E) = pi k'(E) by the Poisson argument in Section 8, so
+       that v = 1/(pi k') <= 2 pi k(E) (Deift-Simon, Theorem 1.2 in the continuum: 2 k dk/dE >= pi^{-2}).
 Tests:
   A  free operator: W = i, the Green's function, v = 2 sqrt(E) = 1/(pi k') = 2 pi k, symbolically; the prediction of (V)
      for a Gaussian equals 4 ||P f||^2, the exact limit (X(t) = X + 2 t P).

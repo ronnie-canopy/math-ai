@@ -48,8 +48,7 @@ Bernatska and Skrypnyk was published in J. Math. Phys. 67 (2026), 053502, under 
 Lotfi Hermi) and compared with arXiv v2 (the latest arXiv version): the journal has four conjectures. arXiv Conjecture
 3 (bounded solution at `u[K]`) is journal Conjecture 4, stronger (no singular points on `u[K] + R^g` or `u[K] + iR^g`),
 so the counterexample refutes it too; journal Conjecture 3 is new (counts real subspaces from half-periods not
-congruent to 0; since 2026-12-16 the draft shows, with Theorem 10.3(i), that its first count is equivalent to `|I| = r - 1`,
-r the number of ovals; whether their periods satisfy this, and the second count, were not examined); journal Conjecture 2 drops "have poles" (moved into Conjecture 1). The first example and
+congruent to 0; see the 2026-12-18 entry on both counts below). Journal Conjecture 2 drops "have poles" (moved into Conjecture 1). The first example and
 all 101 decimals printed in v2 are unchanged. The draft keeps the arXiv numbering and says so (paragraph "The journal
 version" at the end of the subsection on the conjectures).
 
@@ -345,8 +344,8 @@ Read on 2026-12-18 (copies in literature/web/deiftsimon/):
   two, any whole-line Jacobi matrix; Theorem 2.3: direction of motion of the channels; Theorem 1.3: spectral and dynamical
   reflectionlessness are equivalent; Corollary 1.4: ergodic Jacobi matrices are dynamically reflectionless (the
   Deift-Simon conjecture). Credited before Proposition 4.1 and in the abstract. No speeds, no convergence of X/t.
-After both: what the note adds, as far as found, is the speed 1/(pi k'), the convergence of X/t (strong ballistic
-transport on H_ac for a.e. omega), the mean of phi^2 = 0, and the resolvent profile. Searched arXiv (2026-12-18) for
+Priority remains open for the strong velocity limit with speed 1/(pi k') and the resolvent profile.
+The vanishing mean is in Avila, Last and Simon, as recorded below. Searched arXiv (2026-12-18) for
 reflectionless + velocity, dynamically reflectionless, ballistic + Kotani: nothing more found.
 - Simon, "Kotani theory for one dimensional stochastic Jacobi matrices", CMP 89 (1983) 227-234, read in full on
   2026-12-18 (literature/web/simon83/, RD downloaded it). Despite the title, the operator is u(n+1) + u(n-1) + V u(n):
@@ -364,11 +363,10 @@ reflectionless + velocity, dynamically reflectionless, ballistic + Kotani: nothi
   Lemma 7.1, Theorems 7.2 and 7.3 (M_-(E+i0) = -conj M_+(E+i0) on {gamma = 0}). The extracted text is damaged in many
   displays; statements were read through the proofs.
 - Deift-Simon, Theorem 1.2 (continuum: d alpha^2/dE >= 1 on {gamma = 0}, alpha = pi k) and (7.7) (mean |u_+|^2 <= 2
-  d alpha/dE, |u_+|^2 = 1/Im h_+): used for 1/(pi k') <= v and, if Kotani's equality holds, v <= 2 pi k.
+  d alpha/dE, |u_+|^2 = 1/Im h_+): used for comparison and the bound v <= 2 pi k. The note now derives the equality.
 - Young, J. Spectral Theory 13 (2023) 451-489 (limit-periodic continuum, strong ballistic transport): cited as described
   in Damanik-Malinovitch-Young, Section 4.3 and reference [87]; not read.
-Not yet read: Kotani 1984 (Taniguchi Symposium) and Kotani 1997 (equality k_ac = E[nu_ac]) for the continuum; a source
-for Kotani theory with ergodic off-diagonal terms (needed for the Jacobi extension; not identified).
+Not yet read: Kotani 1984 (Taniguchi Symposium) and Kotani 1997 (equality k_ac = E[nu_ac]) for the continuum; for the Jacobi extension start with Avila, Last and Simon, Sections 5–6.
 
 ## Paper 1, referee pass of 2026-12-18: citations checked
 
@@ -390,3 +388,17 @@ for Kotani theory with ergodic off-diagonal terms (needed for the Jacobi extensi
 - Still not checked: Gautschi's book (Gauss and Gauss-Radau quadrature, cited without theorem numbers) and Coppel's
   Dichotomies (cited for exponential dichotomies, no theorem number); the article numbers of the IMRN papers of
   Eilbeck-Enolski-Matsutani-Onishi-Previato (2008) and Nakayashiki (2010); the Russian page numbers of Dubrovin-Natanzon (1988).
+
+## 2026-12-18 follow-up on the velocity note and real translates
+
+* [Artur Avila, Yoram Last and Barry Simon, Bulk universality and clock spacing of zeros for ergodic Jacobi matrices with absolutely continuous spectrum](https://www.math.caltech.edu/SimonPapers/324.pdf#page=23), Analysis & PDE 3 (2010), 81–108. Checked (5-7), (5-8), Theorem 6.3 and (6-16) in the published numbering. The argument immediately following the theorem explains why the median exclusion still gives the almost-everywhere assertion. This settles the attribution of the discrete vanishing mean, including more general Jacobi coefficients. The publication question for the draft concerns the profile and dynamics.
+* [David Damanik, survey of Kotani theory, proof of Theorem 5](https://arxiv.org/pdf/math-ph/0605054#page=9). The reciprocal Poisson argument motivated using the diagonal Green function and its negative reciprocal for the continuum. [Alexei Poltoratski and Christian Remling, Theorem 1.1(a)](https://arxiv.org/pdf/0805.4439#page=3) supplies an alternative argument via the common carrier of the singular measures. This comparison does not settle priority for the transport theorem.
+* [Julia Bernatska and Taras Skrypnyk, journal article](https://doi.org/10.1063/5.0320397), local journal PDF, Section VI, p. 053502-15 and (80), p. 053502-22. The journal introduces a counting question as Conjecture 3. In (80) shifts one and three generate the same class, as the authors explain. Section 10 now proves both counts for the real curves under discussion. The classical real component formula is Gross–Harris Proposition 3.2. No priority claim for the lattice calculation.
+* The one-site speed bound in notes/speed-envelope.md needs a dedicated literature check. Search under the derivative of the rotation number and inequalities for the density of states as well as ballistic speed. The short initial search did not establish priority.
+
+## Four research projects, 18 December 2026
+
+* [Christian Sadel and Hermann Schulz-Baldes, Random Dirac operators with time reversal symmetry](https://arxiv.org/pdf/0902.1935#page=2), introduction and Theorem 1. The absence of singular spectrum uses random point interactions in that setting. Theorem III.2.7 works with smooth coefficients of a scalar cubic. [Poltoratski and Remling, Theorem 1.1(a)](https://arxiv.org/pdf/0805.4439#page=3) gives the common carrier used on the three-channel set in III.4.13.
+* [Mira Shamis and Sasha Sodin, On the measure of the absolutely continuous spectrum for Jacobi matrices](https://arxiv.org/pdf/1007.5033#page=5), equations (1.8) and (1.9), generalize the Deift–Simon differential inequality. [Slow propagation velocities in Schrödinger operators with large periodic potential](https://arxiv.org/pdf/2401.11508#page=3), Theorems 2.1 and 2.2, concern nondegenerate periodic potentials and large coupling. Neither comparison establishes priority for the potential-dependent bound or its stability exponent.
+* Kotani and Simon, CMP 119 (1988), pp. 425–426, Theorem 7.2 and its proof, in literature/web/ks88. The rank on the zero-exponent stratum is needed, beyond a statement about the closed support. [Damanik, Lukic and Yessen, Theorem 1.6](https://arxiv.org/pdf/1407.5067) covers periodic block dynamics. The strip note treats identity hopping and real symmetric blocks. A general priority check remains open.
+* [Badanin and Korotyaev, three-point conditions](https://arxiv.org/abs/1903.07411) and [inverse problem under three-point Dirichlet conditions](https://arxiv.org/abs/2408.01886) concern a different data set from V.3.5. The scope comparison used the abstracts. No general priority conclusion about two whole-line resolvent observations.

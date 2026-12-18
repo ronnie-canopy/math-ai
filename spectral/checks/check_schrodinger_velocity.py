@@ -5,9 +5,10 @@ psi(n+1) = -m_+(E+i0, T^n omega) psi(n)) is normalized to phi = psi / sqrt(2 Im 
 W_n(f, g) = f(n+1) g(n) - f(n) g(n+1).  The note claims:
   (G)  G(n, m, E+i0) = i conj(phi(min)) phi(max), so Im G(n, n, E+i0) = |phi(n)|^2;
   (M)  the means of |phi|^2 over both half-lines equal E[Im G(0, 0, E+i0)] = pi k'(E), and the means of phi^2 vanish;
-  (V)  the velocities are +-v(E), v = 1/(pi k'(E)); for every omega in a full-measure set and f = P_ac delta_0,
-       ||X e^{-itH} f||^2 / t^2 -> (1/pi) int_Z v(E)^2 Im G_omega(0, 0, E+i0) dE, a pathwise statement (no average);
-       averaged over omega this is (1/pi^2) int_Z dE / k'(E).
+  (V)  the velocities are +-v(E), v = 1/(pi k'(E)); for almost every omega, f = P_ac delta_0,
+       ||V_asym f||^2 = (1/pi) int_Z v(E)^2 Im G_omega(0, 0, E+i0) dE, a pathwise statement (no average);
+       averaged over omega this is (1/pi^2) int_Z dE / k'(E). If f is in D(X), this is also the pathwise
+       position limit ||X e^{-itH} f||^2 / t^2 before averaging. Projection alone need not preserve D(X).
 Tests:
   A  free operator: (G) and v = 2 sin(theta) = 1/(pi k') symbolically; sum n^2 J_n(2t)^2 = 2 t^2 = prediction * t^2.
   B  period three (every omega has positive measure, so the statements hold for each phase): (G) against a sparse

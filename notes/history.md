@@ -1864,3 +1864,45 @@ theorem was found. RD asked for the fixes and to keep paper 1 as one paper (Sect
   reworded; Iliev's journal data. See notes/literature.md, "Paper 1, referee pass of 2026-12-18".
 Open from the pass: Gautschi and Coppel not checked; IMRN article numbers; a public archive for the programs (the certified
 counterexample) before submission.
+
+## 2026-12-18 — Review for new research after d64e737
+
+RD asked to “review files as they stand now and provide suggestions for improvement and next steps. Desire is to create new results in this field”. The top of notes/publication-review.md ranks projects across the seven manuscripts. It derives the moving contribution to the cubic density from III.4.10 and isolates the contribution from averaging singular measures. Equality on the multiplicity-one set remains open in this review.
+
+* Paper 1 stays together. Added the count after Proposition 10.5 without changing numbering. The common periods of the logarithmic Hessian suffice. Real and imaginary translates both number 2^(r−1). Use independent classes, as in the journal example (80). check_real_translates.py passed both examples and 1,098 symmetric binary matrices. It checks the lattice algebra only. Paper 1 has no status environments, so the check record is here.
+* ergodic_velocity.tex now credits the discrete vanishing mean to Avila, Last and Simon. Corrected the domain and exceptional sets, left frame and resolvent tail in Sections 1–6. In Section 8 the two Poisson bounds give m = pi k′ and hence the continuum speed formula in Theorem 8.1. check_poisson_velocity.py passed 45 scalar cases with maximum error 4.4e−16. The real-time result remains a candidate for independent review.
+* notes/speed-envelope.md gives the proposed sharp bound, equality cases and quantitative estimate in a separate draft. check_speed_envelope.py passed symbolic discriminants and 51,419 periodic interior points with the exact remainder and two-step estimate. A reversed Bloch ratio in the initial test was caught by checking the current normalization and corrected. No priority claim.
+* Additional checks passed for Matveev–Smirnov, discrete and continuum velocity, order five and seven strip tests, and the independent velocity audit. Built paper 1 (36 pages), the velocity paper (14 pages) and its no-status copy. No LaTeX warnings or leftover HTML commands. The two earlier velocity script edits after the long runs affect docstrings only. No external circulation.
+
+## 2026-12-18 — RD “pursue 2,1, 3, 4”
+
+The previous working changes were retained. No existing theorem was renumbered.
+
+1. III.2.7 (thm:cell) gives almost sure pure absolute continuity for smooth independent cells whose law has a nonzero absolutely continuous component in eight parameters. The proof uses regularity of the transfer map, an order-two sublevel volume bound, and two independent cells to reduce possible singular energies to a fixed countable set. III.4.13 (cor:cubicdos) separates the averaged singular term and proves its vanishing on the zero Lyapunov set and for the new model. Equality on the general one-channel set remains open.
+2. In notes/speed-envelope.md the improved defect identity gives square-root stability in the ensemble L² norm. Perturbing the period-three and period-six examples proves optimality of the exponent in both regimes.
+3. notes/strip-velocity.md gives a proposed proof with identity hopping, bounded real symmetric blocks and arbitrary multiplicity strata. The nonperiodic argument needs independent review. A coupled periodic test checks the signs, the projected density and both speeds.
+4. V.3.5 (thm:two) separates the finite analytic lists by a generic scalar at a nearby point. For arbitrary smooth bounded pairs a high-energy two-zero solution gives infinitely many competitors preserving the full two-site Green matrix. No common derivative bound is imposed. The eight-candidate slope gap was 0.40806 and the two nearby gaps exceeded 0.0004. The independent periodic Green comparison had error 1.48e−12.
+
+Nine targeted scripts passed across the final checks: random_cell, cubic_dos, speed_envelope, strip_velocity, two_sites, background, chiral, density_center and velocity_audit. Parts III and V built with and without status notes, and both HTML conversions reported no leftover commands. The revised theorem pages were rendered for review. The checks are examples. Independent proof and literature review remain open. No commits or external circulation.
+
+## 2026-12-18 — RD "fix inconsistenciies and stress text and review III.2.7"
+
+Read as: fix the inconsistencies of the review of ChatGPT's changes, stress-test Theorem III.2.7 and review its proof.
+
+- III.2.7, proof: the Lie-algebra step took the span of the derivative directions "at the chosen values". At amplitude zero
+  these are the conjugates T^-k X T^k of one matrix; their real span has dimension at most 7, and 4 (bump in q_1) or 2 (bump
+  in p) in the tests. Repaired: S_n spans over all real parameter values; invariance under conjugation and differentiation
+  along curves make S_infinity a Lie algebra. The rest of the proof was checked (free cycle entries, Koranyi sublevel bound
+  t^theta (sqrt t)^(2 theta), the sigma-null zero set of D, two blocks, ergodicity). The t^(2 theta) bound is on a regular
+  box K with D != 0, with a constant depending on D: not a bound on E|G|^l over the whole law.
+- New spectral/checks/check_cell_stress.py (281 s): the dimension count; the sublevel slopes at E = 0.18 (1.8 to 2.3, uniform
+  and Cantor); the tail of |G(0,0,E+i0)| at amplitude 6 (uniform slopes -1.66 to -2.21; with 2e5 samples at E = +-0.7 the
+  slope is -1.87 with local slopes approaching -2: the exponent 2 theta appears attained); E = 0 has tail s^-1/2.
+  Traps: the sublevel slope is pre-asymptotic above t = spread^2 (notes/numerical-traps.md); at amplitude 1 |G| has no tail
+  away from E = 0, and an energy grid through 0 is dominated by that exceptional energy.
+- V.3.5(i): the hypothesis of the converse parts (no inserted eigenfunction vanishes at x_0) is now stated. V.3.6 status:
+  the Schroedinger question was not examined; novelty not established.
+- Paper 1: the count for journal Conjecture 3 of Bernatska and Skrypnyk is now Proposition 10.8 (prop:count), in a subsection
+  at the end of Section 10 (no renumbering); status in the Computations paragraph names check_real_translates.py.
+- Records: CLAUDE.md, README (rows for check_single_site.py, check_cell_stress.py, check_hidden_sites.py), part-iii-guide.md
+  and publication-review.md no longer say III.2.7 needs an eight-dimensional a.c. component.

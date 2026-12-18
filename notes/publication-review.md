@@ -1,4 +1,75 @@
-# Publication review of the six Boussinesq manuscripts
+# Publication review of the Boussinesq papers and the velocity manuscript
+
+## Follow-up on the four projects, 18 December 2026
+
+The following results supersede the proposed projects below. The proofs are drafts. Numerical comparisons check examples and normalizations. None establishes priority.
+
+| Priority requested | Result and location | What remains |
+|---|---|---|
+| 2. Cubic density | [Part III](../boussinesq_spectral_iii.pdf), Theorem 2.7 on pp. 15–16 and Corollary 4.13 on pp. 48–49. Pure absolutely continuous spectrum for smooth random cells. The exact density on this one-channel model is $1/(2\pi v)$. For general ergodic coefficients the reciprocal-speed sum accounts for all the density almost everywhere on the three-channel set. | On the general one-channel set the remaining term is the density of the average of the singular parts. Determine if it can be positive for a scalar third-order operator. |
+| 1. Discrete speed | [Speed bound and stability](speed-envelope.md). A sum of three nonnegative squares controls the mean-square change after two sites. The square-root rate for the norm is optimal on both branches, by perturbing periods three and six. | Search for the same inequality in density-of-states form. The sharp exponent does not imply an optimal numerical constant. |
+| 3. Block Jacobi | [Strip proof](strip-velocity.md). For identity hopping with bounded real symmetric ergodic blocks the two-site spectral density supplies an integrable frame. The argument treats mixed multiplicities, including a pair of central directions in a four-dimensional transfer system. | Audit the projected evolution and the source jump independently. Variable hopping is still open in this draft. |
+| 4. Two observations | [Part V](../boussinesq_spectral_v.pdf), Theorem 3.5 on pp. 28–29. A generic extra scalar suffices for a finite list. In the unrestricted smooth bounded class, even all four Green entries at any two prescribed points permit infinitely many pairs. | The separation radius depends on the finite list. The high-energy construction allows the derivative bounds of the competitors to grow. Study a class with one fixed a priori bound. |
+
+### What I would circulate for expert review first
+
+**Part III, Theorem 2.7.** The probabilistic step is local. Eight smooth perturbations make the cell transfer regular off a real analytic exceptional set. The contact of two boundary lines in the complex ball has parameter volume of order at most $t^2$ at tolerance $t$. This gives an integrable power strictly above one for the resolvent, enough to exclude singular spectrum on regular intervals. One random cell leaves a sample-dependent discrete set. A second independent cell reduces this to a fixed discrete set, where Proposition 2.2(ii) applies. (Update, 18 December 2026, Claude.) The final statement needs only $m\ge1$ profile pairs per cell and a law dominated by a product of $\theta$-Hölder laws with $\theta>1/2$, so a single uniform or Cantor amplitude per cell is covered; random signs are not. Its Lie-algebra step first took the span of the derivative directions at the chosen parameter values; at amplitude zero this span has dimension at most seven, so the step was repaired to take the span over all parameter values ([check_cell_stress.py](../spectral/checks/check_cell_stress.py)). The sublevel exponent $2\theta$ is confirmed numerically at one energy only.
+
+The distinction between absence of singular spectrum and a density formula is important. The former proof uses Section 2 and the basic Weyl theory. The identification of speed also uses the later transport theorem. Even if a problem were found in the latter, the random-cell argument could be assessed separately.
+
+**Part V, Theorem 3.5.** The two quantifiers are different. The finite list comes from the data, and sufficiently close additional observations distinguish it. In the unrestricted class a competitor can be constructed *after* any two sites are chosen. A complex high-energy parameter makes a right-decaying solution vanish at both sites. The unitary transformation then preserves evaluations at both, which is why the off-diagonal Green entries agree as well. This result can be read independently of Part III.
+
+---
+
+## Research decisions on 18 December 2026
+
+This review starts from commit `d64e737` and includes the working changes described here. I checked selected proofs in the two recently changed papers. For Parts I–V the priorities below build on the earlier detailed review. Independent verification and priority research remain open.
+
+**My recommendation is to finish the velocity paper first and keep the Green function paper together.** The most consequential question is whether the strong transport result survives under exactly the hypotheses of Theorems 1.1 and 8.1. The best short project for producing another theorem is the [speed bound and rigidity argument](speed-envelope.md). The most promising direction specific to the third-order problem is the spectral weight of the single surviving channel.
+
+### What the current review changed
+
+* **Velocity, Sections 1–6.** The discrete zero mean of the square of the normalized Weyl solution has a direct precedent in [Avila, Last and Simon, Theorem 6.3, (6-16) and the paragraph following it](https://www.math.caltech.edu/SimonPapers/324.pdf#page=23). The manuscript now credits it. The contribution to investigate is the combination of the spatial resolvent profile with a strong time limit for almost every realization. The position limit requires a finite second position moment. The current limit has a larger domain. The corrected profile proof initializes the left frame at −K−1, uses only the bounded total mass of the resolvent in the mixed tail, and states the projected-source assertion almost everywhere.
+* **Velocity, Section 8.** The new diagonal Green function argument gives exactly the same speed in the continuum as on the lattice, with the density of states per unit length. A second route follows from [Poltoratski and Remling, Theorem 1.1(a)](https://arxiv.org/pdf/0805.4439#page=3). The singular part for almost every realization is carried by the same set of zero-density points of the reflectionless set. This is a reason to treat the density identity as an input or a short proof, with priority research focused on dynamics.
+* **Green functions, Section 10.** The journal numbering matters. Boundedness is preprint Conjecture 3 and journal Conjecture 4. The separate counting question is journal Conjecture 3 of [Bernatska and Skrypnyk](https://doi.org/10.1063/5.0320397). A new proof after Proposition 10.5 gives the two counts as $2^{r-1}$ for a real curve with $r$ ovals. It uses the common translation periods of the logarithmic Hessian. This removes the unsupported assertion that its entries separate all points up to sign. In the imaginary period basis the relevant exponent is a binary quotient dimension. Equation (80) of the journal article already illustrates why two nonzero generators can give one shift. The new argument agrees with that example. The classical real Jacobian component count remains credited to Gross and Harris.
+
+### Three research projects in order
+
+1. **Test the sharp speed inequality for priority and stability.** The proof in [the research note](speed-envelope.md) yields a lower bound on the density of states in terms of the distribution of one potential value. It identifies constant and alternating extremizers and controls the expected change after two sites. Search independently under density of states inequalities, discriminant derivative bounds, and rotation numbers. Check the equality argument and ask whether the fourth root in the stability estimate is optimal. Try a long alternating cell with one defect, varying its length and strength. A sharp rate, or a family ruling one out, would make the result more useful. Keep this out of the submission until reviewed.
+2. **Decide when the speed determines the full density of states in the Boussinesq problem.** The argument below isolates exactly what remains. Start with a nonconstant stationary example with one central channel and nonzero Lyapunov exponents. The free and periodic cases check the factor but cannot detect hidden singular mass.
+3. **Try a mixed two-channel strip.** Use an ergodic two-component Jacobi operator with one growing and one decaying direction and two central directions. First recover both velocities in a coupled periodic example from the matrix of flux relative to the spatial mean. Require a model that cannot be diagonalized by a fixed change of basis. Then identify exactly which estimates in III.4.10 survive when the perturbed transfer leaves the center. Existing work on strips and partial reflectionlessness makes the strong dynamical conclusion the important comparison. Ordinary variable hopping in one scalar channel would be a useful preliminary check.
+
+### A consequence of III.4.10 and the actual open question
+
+Let $\nu$ be the density of states measure of the cubic operator in Part III, Section 2. Define $\nu_\omega$ by the diagonal Green function at the origin. Use the Herglotz normalization in that section, so its absolutely continuous density is $\operatorname{Im}G_\omega(0,0;E+i0)/\pi$. Work on bounded energy intervals because the spectrum extends to both infinities. Taking expectations of the Herglotz representations gives $\nu=\mathbb E\nu_\omega$ by uniqueness. The uniform bound at $i$ supplies local integrability. Averaging the two parts of each measure separately gives, at almost every energy,
+
+$$
+\frac{d\nu_{\rm ac}}{dE}
+=\frac1{2\pi}\sum_{j=1}^{3-2r(E)}\frac1{|b_j(E)|}
++\frac{d(\mathbb E[\nu_{\omega,\rm s}])_{\rm ac}}{dE}.
+$$
+
+Indeed, fix an energy where III.4.10 holds almost surely and the imaginary part of the diagonal boundary value is integrable over phases, as in its proof. By covariance and Birkhoff its spatial mean equals its phase expectation. In the displayed diagonal formula of III.4.10 each normalized solution has spatial mean square one. This gives the first term by Tonelli. The sum is deterministic almost surely even without choosing a measurable ordering of the channels. The second term is nonnegative. Averages of singular measures can have densities, as with a point mass whose location is uniformly distributed over an interval.
+
+For one channel of speed $v=|b|$ this gives $2\pi v\,d\nu_{\rm ac}/dE\ge1$. For the free cubic, $v=3|E|^{2/3}$ and the density in Part III is $|E|^{-2/3}/(6\pi)$, so the factor is correct. The research question is **whether equality must hold almost everywhere on the multiplicity-one set**. A sufficient condition is a common Lebesgue-null carrier there for the singular parts almost surely. The scalar reflectionless argument from the velocity paper requires a purely imaginary diagonal boundary value, which does not follow from one-channel multiplicity. Even the free cubic Green function has a real part. A counterexample would also be informative. Any construction must retain the scalar third-order form and the hypotheses of Part III.
+
+### What would make each paper easier to referee
+
+| Manuscript | Most useful next action |
+|---|---|
+| Curves and Green functions | Retain Section 10. Give a reproducible identification of the homology basis independent of five-decimal agreement, or state the counterexample in an explicitly constructed basis and isolate the comparison with the printed basis. Reproduce the interval certificate in a fresh environment. Preserve Zixuan He’s independent credit. |
+| Spectral I | Put the two required Weyl coordinates, comparison ray and polynomial loss beside the closest higher-order local uniqueness result. Identify precisely what the one-coordinate calculation leaves open. |
+| Spectral II | Check the constant-coefficient discrepancy against the published Badanin–Korotyaev formula and any correction. State the version compared. |
+| Spectral III | Audit the passage from III.4.8 to III.4.10 at mixed multiplicity, especially the order of null sets and the accumulated error over distances of order one over the imaginary part. Compare the single-channel identity above with the full averaged measure. |
+| Spectral IV | Give fixed-length reachability and the annihilator argument in IV.2.4–5 an independent proof check before relying on IV.2.6. Preserve the exclusions at zero and the lack of a uniform coefficient bound. |
+| Spectral V | Resolve the eight-candidate example by proving analyticity and nonvanishing of the denominators. Then the elementary two-observation argument below applies. Determine whether a separation radius can be computed from the first data. |
+| Velocity | Have a specialist check the projected-source argument, Fatou for complementary tests and the continuum kinetic-energy tail independently. Compare the precise domain, quantifiers and convergence mode with prior transport results. Keep the every-realization question separate. |
+
+For a first circulation use the reading copies without research diaries. Archive the check scripts with exact input conventions. No claim of being first is warranted by the searches so far.
+
+---
+
+## Earlier review of the six Boussinesq manuscripts
 
 17 December 2026. Targeted second reading against the saved ChatGPT review and the entries in notes/history.md headed “outside review” and “the research proposals”. This is a review of selected arguments, without a full referee audit or a priority determination.
 

@@ -42,8 +42,10 @@ lines in the ball of positive lines of a Lagrange form of signature $(1,2)$: $H$
 $\{\gamma=0\}$, and if this set has positive measure the coefficients are deterministic. Unlike for Schr\"odinger
 operators, a positive Lyapunov exponent does not remove the absolutely continuous spectrum: the absolutely continuous
 spectrum of $H$ is $\R$ for all ergodic coefficients, of multiplicity three almost everywhere on $\{\gamma=0\}$ and one
-elsewhere, because no randomness localizes the channel of $i\partial^3$, all of whose waves move to the right. For
-operators of any odd order $n=2k+1$ we describe the spectrum at high energy, carry over the expansion of the diagonal
+elsewhere, because no randomness localizes the channel of $i\partial^3$, all of whose waves move to the right.
+For smooth independent cells we prove pure absolute continuity and identify the density of states
+from the speed of the single channel. One amplitude per cell with the middle-thirds Cantor law suffices.
+For operators of any odd order $n=2k+1$ we describe the spectrum at high energy, carry over the expansion of the diagonal
 Green's function and the trace formulas, and show that the absolutely continuous spectrum is $\R$ for all bounded smooth
 coefficients. For ergodic coefficients of odd order its multiplicity is $n-2r$ almost everywhere, where $r$ is the number of
 positive Lyapunov exponents: the counterpart of the theorem of Kotani and Simon on the strip, with a subharmonicity argument in place of
@@ -93,6 +95,10 @@ solution of exponent $0$ is negative for $B$, and $\operatorname{Im}G_H(x,x,\lam
 no randomness localizes the channel of $i\partial^3$, all of whose waves move to the right, as for the chiral channels of
 Ludwig, Schulz-Baldes and Stolz. The multiplicity is three almost everywhere on $\{\gamma=0\}$ and one elsewhere
 (Corollary~\ref{cor:mult3}).
+\item For smooth random cells Theorem~\ref{thm:cell} excludes singular spectrum.
+The proof uses transfers across at most 36 cells and allows a singular amplitude law.
+Corollary~\ref{cor:cubicdos} gives the density of states $1/(2\pi v)$ in terms of the chiral speed $v$
+and isolates the extra density that could arise on averaging singular measures in the general case.
 \item Operators of any odd order (Section~\ref{sec:odd}): the description of the spectrum at high energy carries
 over, with a Lagrange form of signature $(k+1,k)$ or $(k,k+1)$ for order $2k+1$ and explicit constants
 (Theorem~\ref{thm:odd}), and so do the expansion of the diagonal Green's function and the trace formulas for all
@@ -626,7 +632,7 @@ For Schr\"odinger operators (iv) would say that the absolutely continuous spectr
 $H$ it never is: the one oscillating solution of $i\partial^3$ at each real energy carries absolutely continuous spectrum of
 multiplicity one at high energy whatever the coefficients are, and randomness can only remove the multiplicity that comes from
 $\gamma=0$; by Theorem~\ref{thm:chiral} below the absolutely continuous spectrum is in fact $\R$. Whether $H$ with non-deterministic
-coefficients has any point spectrum is left open; the count of conditions after Proposition~IV.\ref{IV-prop:cs} (an eigenvalue costs two real
+coefficients has any point spectrum in general is left open; the count of conditions after Proposition~IV.\ref{IV-prop:cs} (an eigenvalue costs two real
 conditions on the coefficients of compact support) suggests that eigenvalues are rare. The multiplicity on $A$ is three: Corollary~\ref{cor:mult3} below.
 
 \begin{status}
@@ -715,7 +721,7 @@ coefficients. For Schr\"odinger operators the same computation, with the Wronski
 $\operatorname{Im}G=0$ where $\gamma>0$, in agreement with the theorem of Ishii and Pastur. The proof does not show which of $[v]$ and $[u]$
 tends to $L_-$; at high energy it is $[v]$ (Theorem~I.\ref{I-thm:ac}(iv)), and for coefficients of period one too (the Floquet solutions).
 Theorem~\ref{thm:kotani}(iv) is contained in (iii) except at high energy, where Theorem~I.\ref{I-thm:ac} gives more: the spectrum there is
-purely absolutely continuous, with an explicit eigenfunction expansion. Whether $H_\omega$ has point spectrum, embedded in the absolutely continuous spectrum, is open; by
+purely absolutely continuous, with an explicit eigenfunction expansion. Whether $H_\omega$ has point spectrum, embedded in the absolutely continuous spectrum, is open in general. Theorem~\ref{thm:cell} below gives a class without singular spectrum. By
 Proposition~\ref{prop:ip}(ii) no fixed energy is an eigenvalue, almost surely.
 
 \begin{status}
@@ -756,6 +762,212 @@ Proved above; added on 2026-12-17. Tested by \texttt{check\_acmult.py}, part D: 
 Theorem~\ref{thm:kotani}, the three eigenvalues of $\mathcal K(5+i\varepsilon)$ are $0.0364$, $0.517$, $6.65$ for $\varepsilon=0.1$, $0.03$, $0.01$ (rank three),
 and at $\lambda=25$ two of them fall like $\varepsilon$ (to $1.8\cdot10^{-5}$ and $5.0\cdot10^{-4}$ at $\varepsilon=0.01$) while the third stays at $4.18$ (rank one).
 Novelty not checked.
+\end{status}
+
+\subsection*{A smooth random model with purely absolutely continuous spectrum}
+
+In the following result $\nu_\omega$ is the representing measure of
+$G_{H_\omega}(0,0,\cdot)$ and $\nu$ is the density of states of Proposition~\ref{prop:ergodic}.
+By uniqueness in the Herglotz representation $\nu=\mathbb E\nu_\omega$,
+using the uniform bound at $i$ to integrate the representations.
+
+\begin{theorem}\label{thm:cell}
+Fix $m\ge1$ linearly independent pairs $(Q_j,P_j)\in C_c^\infty((0,1),\R^2)$.
+In each unit cell with local coordinate $s$ take
+\[
+        (q_1,p)(s)=\sum_{j=1}^m\alpha_j(Q_j,P_j)(s).
+\]
+Translate the grid by an independent uniform phase in $[0,1)$. The cell vectors are
+independent with common compactly supported law $\rho$ on $\R^m$. Suppose that for
+some probability measures $\eta$ on $\R^m$ and $\mu_j$ on $\R$,
+\[
+ \rho\ge c\eta,\qquad \eta\le C\bigotimes_{j=1}^m\mu_j,\qquad
+ \mu_j(I)\le C |I|^\theta\quad\text{for every interval }I,
+ \qquad c>0,\quad 1/2<\theta\le1 .
+\]
+Then almost surely the spectrum is purely absolutely continuous of multiplicity one
+on $\R$. The diagonal measure $\nu_\omega$ is almost surely absolutely continuous,
+and thus so is $\nu$. Off a fixed discrete set the sample density $d\nu_\omega/dE$
+belongs almost surely to $L^l_{\rm loc}$ for every $1<l<2\theta$.
+\end{theorem}
+
+Any nonzero absolutely continuous component suffices with $\theta=1$, by restricting
+its density to a bounded level set of positive mass and taking uniform measures on a box.
+Even one scalar multiplying any nonzero pair suffices with the middle-thirds Cantor law.
+Indeed an interval of length between $3^{-n-1}$ and $3^{-n}$ meets at most two
+level-$n$ intervals of mass $2^{-n}$, giving $\theta=\log 2/\log 3$. In either case
+the rest of the law can have atoms.
+
+\begin{proof}
+\emph{A regular block.} Use jets $(u,u',u''+q_1u/2)$ and
+write $A=e_{12}+e_{23}$, $X=A^T$, $Y=i e_{31}$, with $e_{jk}$ the matrix units.
+The coefficient matrix is $A-zY-q_1X/2-pY$ and the form is
+$B_0(v,u)=u^*(e_{13}+e_{31}-e_{22})v$. At real energy $E$ the cell transfer $F(E,\alpha)$
+preserves $B_0$ and has determinant one. The group is a copy of $SU(1,2)$, of real dimension eight.
+All transfers depend real analytically on energy and parameters by the iterated integral series.
+We first allow arbitrary real parameter values, including values outside the support of the law.
+
+Fix $E$. For a product $W$ of cells with separate variables, at given parameter values,
+let $L(W)$ be the real span of the columns $W^{-1}\partial_j W$. Let $S_n$ be the span of
+all $L(W)$ over products of length at most $n$ \emph{and over all real parameter values},
+and $S_\infty=\bigcup_n S_n$. Since
+\[
+          L(WG)=L(G)+G^{-1}L(W)G ,
+\]
+$S_\infty$ is invariant under conjugation by $G^{-1}$ for every product $G$ at any parameter
+values, and hence by $G$, by finite dimensionality. For a product $G(t)$ whose parameters
+vary along a curve, $S_\infty$ is therefore invariant under conjugation by $G(0)^{-1}G(t)$,
+and differentiating at $t=0$ gives $[G(0)^{-1}G'(0),S_\infty]\subset S_\infty$. These
+elements span $S_\infty$, so $S_\infty$ is a Lie algebra. The span over all parameter values
+is needed here: at the single value zero the directions are the conjugates of one matrix by
+powers of the free transfer, and for $m=1$ their real span has dimension at most seven
+(four and two for the bumps tested in \texttt{check\_cell\_stress.py}).
+
+For all sufficiently small $E>0$ this algebra has dimension eight. To see this,
+put $T=F(E,0)=\exp(A-EY)$ and use the eigenbasis $(1,\lambda_j,\lambda_j^2)^T$
+of $A-EY$, where the three roots of $\lambda^3=-iE$ are in cyclic order.
+In this basis the $j,k$ entry of $T^{-1}\partial_{\alpha_1}F(E,0)$ is
+\[
+ -\frac{(\lambda_j+\lambda_k)\widehat Q_1(d)/2+i\widehat P_1(d)}{3\lambda_j^2},
+ \qquad d=\lambda_k-\lambda_j,\qquad
+ \widehat g(d)=\int_0^1 e^{ds}g(s)\,ds .
+\]
+Indeed the dual rows are $(\lambda_j^2,\lambda_j,1)/(3\lambda_j^2)$ and the variation
+integrates the conjugates of $-Q_1 X/2-P_1 Y$ by $\exp(-s(A-EY))$.
+For $j\ne k$, $(\lambda_j+\lambda_k)/d$ equals $i/\sqrt3$ on one directed
+three-cycle and $-i/\sqrt3$ on its reverse. The entire functions
+$\widehat P_1(d)\pm d\widehat Q_1(d)/(2\sqrt3)$ cannot both vanish identically,
+by uniqueness of the Fourier transform. One therefore has no zeros in a punctured
+disc about zero. All three entries of the corresponding cycle are nonzero for small $E>0$.
+
+The six differences are distinct and nonzero, so for such $E$ their exponentials
+are distinct and different from one. They are the off-diagonal eigenvalues of
+$M\mapsto T^{-1}MT$. Polynomial interpolation in this map isolates the three
+matrix units of the cycle in the complex span of $S_\infty$. Their brackets
+give the reverse units, then all traceless diagonals. This proves the dimension claim.
+
+Fix such an $E_*$ and work at this energy. If $S_{n+1}=S_n$, the product formula
+gives invariance under conjugation by every inverse cell transfer, hence $S_n=S_\infty$.
+Thus $\dim S_n\ge\min(n,8)$. Starting with the empty product $G$, whenever
+$\dim L(G)=r<8$, some $W$ of length at most $r+1$, at suitable parameter values, gives $\dim L(WG)>r$,
+since $\dim G^{-1}S_{r+1}G>r$. We obtain a block of $N\le36$ cells of full rank.
+Write $M(E,a)$ for its transfer, $a\in\R^{mN}$ for the block parameters and
+$D(E,a)$ for a fixed eight-rowed minor of the columns $M^{-1}\partial_j M$
+in a real Lie algebra basis with $D(E_*,a_*)\ne0$ at the chosen values.
+
+\emph{A conditional estimate.} Fix the grid and the coefficients outside one such block.
+Put $\sigma=\eta^{\otimes N}$. On a compact product $I\times K$ of an energy interval
+and a parameter box on which $D\ne0$, we claim, for $1<l<2\theta$ and every bounded
+spatial interval $J$, that
+\[
+ \sup_{x\in J,\ E\in I,\ 0<\delta<\delta_0}
+ \int_K |G_H(x,x,E+i\delta)|^l\,d\sigma(a)<\infty .
+\]
+Use linear coordinates in which $B_0$ has matrix $\operatorname{diag}(1,-1,-1)$.
+The left Weyl jet at the left endpoint for $z=E+i\delta$ and the right Weyl jet
+at the right endpoint for $\bar z$ are independent of $a$. They have positive form
+and can be written $(1,w),(1,u)$ with $|w|,|u|<1$ as in Theorem~\ref{thm:kotani}.
+Write $M(z,a)(1,w)=c(1,\zeta)$. The form increases along this forward transfer by
+the Lagrange identity, so $|\zeta|\le1$ also for $|w|\le1$ and $\delta\ge0$.
+The transfer and its inverse are uniformly bounded on the compact parameter ranges,
+so $|c|$ is bounded below. The mixed pairing is constant along the line.
+Transporting both jets to $x$ and using Lemma~I.\ref{I-lem:weyl}(iii) therefore gives
+\[
+              |G_H(x,x,z)|\le C_J |1-u^*\zeta|^{-1}.
+\]
+Here the numerator is bounded by finite-interval transfer estimates, also inside the varied block.
+
+We show that the $\sigma$-measure in $K$ where $|1-u^*\zeta|\le t$ is at most $Ct^{2\theta}$ for $0<t<1/2$,
+uniformly for $u,w$ in the closed ball. At a zero for $\delta=0$ we have $u=\zeta$ on the
+unit sphere and $|w|=1$. The differential of $a\mapsto\zeta$ spans the tangent space
+of that sphere, by $D\ne0$ and transitivity. Indeed even the subgroup
+$\operatorname{diag}(1,U)$, $U\in SU(2)$, acts transitively and freely on the unit sphere in $\C^2$.
+In coordinates near such a zero put $\xi=u/|u|$ and choose a smooth unit vector $e$ orthogonal
+to $\xi$. The three functions
+\[
+             \operatorname{Im}(\xi^*\zeta),\quad
+             \operatorname{Re}(e^*\zeta),\quad \operatorname{Im}(e^*\zeta)
+\]
+have an invertible minor in three of the parameters. Order the three so the first
+derivative of the first function in these variables is nonzero. On smaller product
+charts this derivative stays bounded away from zero, and for fixed remaining
+parameters the triple has a uniformly Lipschitz inverse on its image, also for
+small $\delta\ge0$. Indeed on a convex box the derivative can be kept arbitrarily
+close to its invertible value at the centre.
+
+On the sublevel set $|u|\ge1-t$, $|\operatorname{Im}(\xi^*\zeta)|\le2t$,
+and $|e^*\zeta|\le\sqrt{2t}$ since $\operatorname{Re}(\xi^*\zeta)\ge1-t$.
+Thus for fixed remaining parameters the three selected coordinates have joint
+diameter at most $C\sqrt t$. Once the second and third are fixed, the first
+ranges over a set of diameter at most $Ct$ by the derivative bound. Integrate
+in this order against the dominating product measure. The bound is
+$C t^\theta(\sqrt t)^{2\theta}=Ct^{2\theta}$. Finitely many charts suffice by compactness
+of the zero set with $E,a,w,u$ all included. Off their union the denominator stays
+bounded away from zero for sufficiently small $\delta$. Summing over dyadic $t$ proves the claim.
+
+\emph{From the estimate to the spectrum.} For a bounded $J$, the integral over $J$ of
+$\operatorname{Im}G_H(x,x,E+i\delta)$ is the Poisson integral, times $\pi$, of the local
+trace measure $\sum_j\mu_{\mathbf1_J e_j}$ for an orthonormal basis $(e_j)$, as in Step 4 of
+Theorem~\ref{thm:kotani}. By H\"older and the claim its $L^l(I)$ norm to the power $l$ is
+bounded after integration over $K$. Fatou along $\delta=1/n$ gives a subsequence of bounded
+norm for almost every $a\in K$ with respect to $\sigma$. Weak compactness in $L^l(I)$ and Poisson convergence
+against compactly supported continuous tests give an $L^l$ density in the interior of $I$.
+Take $J=[-m,m]$ for all positive integers $m$. The vectors $\mathbf1_J e_j$ together span
+a dense subspace, so the spectral projections there are absolutely continuous.
+The same proof without the spatial integral applies to the diagonal measure at zero.
+Take a countable cover by interiors of regular products and a sequence $l\uparrow 2\theta$.
+For $\sigma$-almost every $a$ both conclusions hold on the open set $\{E:D(E,a)\ne0\}$.
+
+\emph{Removing exceptional energies.} Write $\rho=c\eta+(1-c)\rho_0$ and use
+independent labels for this mixture. Partition the cells to the right of the origin
+into disjoint blocks of length $N$. Each has probability $c^N$ of using $\eta$
+throughout. Almost surely there are at least two such blocks. Conditional on the
+labels select the first two. For each, condition on all other blocks and apply
+the preceding conclusion, then use Fubini.
+
+A nontrivial real analytic function of $a$ has a $\sigma$-null zero set. Indeed the
+dominating factors have no atoms. Fix one coordinate at a value giving a nontrivial
+slice in the others. Outside the null zero set of this slice, by induction, the
+one-variable function has only countably many zeros. Fubini gives the assertion.
+Consequently the first block almost surely has $D(E_*,a)\ne0$ and thus a discrete
+exceptional set. Conditional on its parameters, at each of these countably many
+energies outside the fixed discrete set $S=\{E:D(E,a_*)=0\}$, the second block
+is regular almost surely. Hence singular spectrum can remain only on $S$ and
+the asserted local integrability holds on its complement.
+
+The suspension of the independent shift with constant roof one is ergodic: an invariant event
+is independent of the phase modulo null sets by translation within cells and is shift invariant
+on the sequence. All coefficient derivatives are uniformly bounded. Proposition~\ref{prop:ip}(ii)
+excludes eigenvalues on $S$ almost surely. The diagonal measure also has no atoms there:
+its average $\nu$ has no atoms by Proposition~\ref{prop:thouless}. This proves the assertion about $\nu_\omega$.
+Finally the coefficients are nondeterministic, since fixing the phase and all cells meeting
+the past leaves an independent future cell whose parameters are recovered from the profiles by linear independence.
+Theorem~\ref{thm:kotani}(iv) and Corollary~\ref{cor:mult3} give multiplicity one.
+\end{proof}
+
+\begin{status}
+Proved above, extended on 2026-12-18. The script \texttt{check\_single\_site.py}
+checks the free eigenbasis and brackets exactly. For $E=0.18$ it integrates eight scalar
+variations, with least singular value above $0.00016$ for a bump in either coefficient
+and for a pair cancelling one cycle to $8\cdot10^{-14}$ at zero amplitude.
+The earlier \texttt{check\_random\_cell.py} checks eight directions in one cell
+and compares the Green formula with free-tail matching. Neither tests almost-sure
+spectral type. Sadel and Schulz-Baldes \cite[Theorem~1 and introduction]{SSB10}
+treat a random Dirac model with time reversal symmetry and random point interactions.
+On 2026-12-18 Claude reviewed the proof, and \texttt{check\_cell\_stress.py} tests it for one
+amplitude per cell, a bump in $q_1$ or in $p$. The Lie-algebra step first used the directions at
+the chosen parameter values only. At amplitude zero these span four (bump in $q_1$) and two (bump in $p$)
+of the eight dimensions, so the step now spans over all parameter values. Eight cells at random
+amplitudes have rank eight. For a block of eight cells at $E=0.18$ the probability that
+$|1-u^*\zeta|\le t$ has log-log slopes $1.8$ to $2.1$ for the uniform law and $1.8$ to $2.3$ for the
+Cantor law ($2\theta=2$ and $1.26$), for $t$ between $10^{-3}$ and $10^{-2}$ times the median.
+The power $t^{2\theta}$ sets in only below the square of the spread of $\zeta$; at $E=1$ and $2.5$ that
+is about $10^{-6}$, out of reach. For amplitudes up to $6$ the tail of $|G_H(0,0,E+i0)|$ at four energies
+falls like $s^{-1.7}$ to $s^{-2.2}$ for the uniform law; with $2\cdot10^5$ samples at $E=\pm0.7$ the fitted slope
+is $-1.87$, with local slopes approaching $-2$, so the exponent $2\theta$ appears to be attained. At $E=0$,
+where the free cell transfer is unipotent, the tail is about $s^{-1/2}$; it is the natural candidate for the
+exceptional set $S$. These tests concern the mechanism of the proof, not the spectral type.
+Independent proof review and a priority search remain open.
 \end{status}
 
 \section{Operators of any odd order}\label{sec:odd}
@@ -2537,6 +2749,54 @@ argument. It does not test the infinite-time limit with fixed initial data.
 No priority claim is made.
 \end{status}
 
+\subsection*{Which density does the speed determine?}
+
+\begin{corollary}\label{cor:cubicdos}
+In the cubic setting of Proposition~\ref{prop:ergodic} put $\rho=\mathbb E[(\nu_\omega)_{\rm s}]$
+with the diagonal measures of Theorem~\ref{thm:cell}.
+For almost every $E$ the velocities $-b_j$ of Theorem~\ref{thm:velocity} satisfy
+\[
+ \frac{d\nu_{\rm ac}}{dE}
+  =\frac1{2\pi}\sum_j\frac1{|b_j|}+\frac{d\rho_{\rm ac}}{dE}.
+\]
+The last term vanishes almost everywhere on $\{\gamma=0\}$.
+On $\{\gamma>0\}$ we have $2\pi v\,d\nu_{\rm ac}/dE\ge1$ with $v=|b_1|$.
+For the random cells of Theorem~\ref{thm:cell} we have
+$2\pi v(E)\,d\nu/dE=1$ almost everywhere on $\R$.
+\end{corollary}
+
+\begin{proof}
+At almost every fixed $E$, $\operatorname{Im}G_{H_\omega}(0,0,E+i0)$ is integrable over
+phases by Fatou and differentiation of the averaged measure. By covariance and Birkhoff
+its expectation equals the spatial mean of $\operatorname{Im}G_{H_\omega}(x,x,E+i0)$.
+By Theorem~\ref{thm:meanflux} this mean is $\frac12\sum_j1/|b_j|$, since each of its
+solutions has mean square one. In particular the sum is deterministic almost surely.
+Tonelli applied to the densities of $(\nu_\omega)_{\rm ac}$ proves the formula.
+
+By Theorem~\ref{thm:kotani}(i) and the Green formula in its proof, for almost every
+sample the diagonal Green function has purely imaginary boundary values almost everywhere
+on $A=\{\gamma=0\}$. If $A$ has positive measure, Poltoratski and Remling
+\cite[Theorem~1.1(a)]{PR08} imply that $(\nu_\omega)_{\rm s}$ is carried by the
+set where $A$ has density zero. This carrier is independent of the sample, so $\rho$
+also gives no mass to the density-one points of $A$. These exhaust $A$ up to a null set.
+The remaining claims follow by positivity and Theorem~\ref{thm:cell}.
+\end{proof}
+
+For the free cubic $v=3|E|^{2/3}$ and $d\nu/dE=|E|^{-2/3}/(6\pi)$, as required.
+The diagonal Green function already has a nonzero real part in this example.
+The argument on $A$ therefore does not settle whether $\rho_{\rm ac}$ vanishes for
+general ergodic coefficients on $\{\gamma>0\}$.
+
+\begin{status}
+Added on 2026-12-18. The script \texttt{check\_cubic\_dos.py} checks the factor $2\pi$
+for the free operator and compares the sum of reciprocal speeds with Floquet phase
+derivatives and twice the averaged imaginary part of the Green function for constant
+and smooth nonconstant periodic coefficients with one and three channels.
+The Green comparison after two-height extrapolation has error below $4\cdot10^{-9}$
+in the eight tests. Periodic examples do not test the possible averaged singular term.
+Theorem~1.1(a) of \cite{PR08} was checked. Priority remains open.
+\end{status}
+
 \begin{status}
 Literature to read before claiming anything new: Gesztesy--Simon on the $\xi$-function \cite{GS}; Gesztesy--Holden, Vol.~I, chapters on KdV and AKNS \cite{GH};
 Badanin--Korotyaev on third-order operators \cite{BK1,BK2}; Deift--Tomei--Trubowitz \cite{DTT}; McKean \cite{McK};
@@ -2585,6 +2845,7 @@ an odd order}, Integral Equations Operator Theory \textbf{82} (2015), 301--337. 
 \bibitem{NNO98} S. Novo, C. N\'u\~nez and R. Obaya, \emph{Ergodic properties and rotation number for linear Hamiltonian systems}, J. Differential Equations \textbf{148} (1998), 148--185.
 \bibitem{OC22} F. V. Oliveira and S. L. Carvalho, \emph{Kotani theory for ergodic block Jacobi operators}, Oper. Matrices \textbf{16} (2022), 827--857. arXiv:2105.11524.
 \bibitem{Pa80} L. A. Pastur, \emph{Spectral properties of disordered systems in the one-body approximation}, Comm. Math. Phys. \textbf{75} (1980), 179--196.
+\bibitem{PR08} A. Poltoratski and C. Remling, \emph{Reflectionless Herglotz functions and generalized Lyapunov exponents}, arXiv:0805.4439.
 \bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
 \bibitem{Si82} B. Simon, \emph{Schr\"odinger semigroups}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 447--526.
 \bibitem{Si83} B. Simon, \emph{Kotani theory for one dimensional stochastic Jacobi matrices}, Comm. Math. Phys. \textbf{89} (1983), 227--234.

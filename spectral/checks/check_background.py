@@ -15,6 +15,7 @@ background has the divisor D_0 ~ D' - sum_j tau P_j, with constants c_j > 0, and
     (h_j, h_l) = c_j delta_jl; G_H# from the Weyl solutions of H# alone.
  B. The same example: the six zeros at x0, the sign of theta# and its residues; for each of the 2^3 choices of D' the
     translation of the background and the constants c_j, and G(x0, x0, lam) from the Weyl solutions of the new operator alone.
+    Two observations: compare the first derivatives and short-distance separation of the eight q values.
  C. Genus four, N = 1 (the background of check_divisor.py): for each of the 2^5 choices the background divisor D_0 by linear
     algebra on the curve; its numerator is real and nonnegative on the real points, and c > 0.
  D. Those of the 32 choices for which it is easy: the new coefficients from the flow of D_0 and the equation for f, and their Green's function at
@@ -363,6 +364,7 @@ def part_b(sol: OnGenusOne) -> None:
 
     reference = {lam: green_dominant(lam=lam, x0=X0, pot=sol.potential()) for lam in (3 + 5j, -9 + 6j)}
     found: list[tuple[float, float]] = []
+    nearby = []
     for flips in itertools.product((False, True), repeat=3):
         chosen = [tau_u(u=u) if flip else u for u, flip in zip(own, flips, strict=True)]
         s, t = lattice_part(u=sum(chosen) - sum(tau_u(u=u) for u in sol.us) + X0 + OM3)  # psi_P(x0) = 0 at u = -(x0 - a + omega_3)
@@ -382,6 +384,7 @@ def part_b(sol: OnGenusOne) -> None:
         new.memo.clear()
         pot = new.potential()
         err = max(abs(green_dominant(lam=lam, x0=X0, pot=pot) / g - 1) for lam, g in reference.items())
+        nearby.append([pot[0](X0), pot[1](X0), pot[0](X0+0.001), pot[0](X0-0.001)])
         found.append((pot[0](X0 + 0.6), pot[2](X0 + 0.6)))
         print(f"   flips {''.join('x' if f else '.' for f in flips)}: background translated to a = {a:+.6f} (distance from the real class {abs(t):.1e}),"
               f" c = ({c[0].real:.6f}, {c[1].real:.6f}), Im c {np.max(np.abs(c.imag)):.1e}; G(x0, x0, lam) from the new operator alone {err:.1e}")
@@ -389,6 +392,10 @@ def part_b(sol: OnGenusOne) -> None:
         if not any(flips):
             assert abs(np.sin(np.pi * (a - sol.bg.a) / (2 * OM1))) < 1e-7 and np.max(np.abs(c.real / sol.c - 1)) < 1e-6
     gap = min(max(abs(s[0] - t[0]), abs(s[1] - t[1])) for s, t in itertools.combinations(found, 2))
+    diffs = np.array([np.abs(np.subtract(a, b)) for a, b in itertools.combinations(nearby, 2)])
+    print(f"   two points: q spread {diffs[:, 0].max():.4g}, slope gap {diffs[:, 1].min():.5g}, "
+          f"q gap at ±0.001 {diffs[:, 2:].min():.5g}")
+    assert diffs[:, 0].max() < 1e-7 and diffs[:, 1].min() > 1e-5 and diffs[:, 2:].min() > 1e-8
     mirror = sol.at(x=X0 - 0.6)
     last = abs(found[-1][0] - mirror[0]) + abs(found[-1][1] - mirror[2])
     before = lattice_part(u=sol.bg.a + sum(tau_u(u=u) - u for u in sol.us))  # D ~ D_0 + sum (tau P_j - P_j) at -infinity

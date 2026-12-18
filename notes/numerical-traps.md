@@ -154,3 +154,16 @@ a new check script. Add a trap here when a check fails for a reason that is not 
 - Before asking RD to download a paper, look in literature/web/: Simon, CMP 89 (1983) was already there as
   simon168/S168.pdf (fetched on 2026-12-17 from Simon's page) when RD downloaded it again on 2026-12-18.
 
+
+## Velocity and the choice of transfer coordinates
+
+For a one-period transfer matrix acting on (phi_0, phi_{−1}) with eigenvalue lambda, the ratio phi_{−1}/phi_0 is (lambda − M11)/M12. The expression (lambda − M22)/M21 gives its reciprocal. The sign of the current can be reversed by conjugating, but using the reciprocal for the same site changes the local weight. In check_speed_envelope.py this failed the independent check that Bloch speed times mean weight is one.
+
+## Sublevel exponents on the boundary of the complex ball (2026-12-18)
+
+The volume of {|1 - u^* zeta| <= t} on the unit sphere of C^2 is linear in t in one tangent direction and quadratic in the
+other two (Koranyi geometry), so P(|1 - u^* zeta| <= t) ~ t^2 only once sqrt(t) is below the spread of zeta; above that the
+log-log slope is near 1. Fixed t = 0.2 .. 0.025 gave slopes near 1, t/median = 0.08 .. 0.01 gave 1.6 to 2.2; at E = 0.18 the
+slope reaches 2 only between t/median = 0.01 and 0.001 (4e6 samples). Where the product of cells contracts projectively
+(E = 1, 2.5 in check_cell_stress.py) the spread is about 1e-3 and the regime starts near 1e-6, out of Monte Carlo reach.
+Also: the singular-value ratio of an 8-row Jacobian with 12 columns is meaningless (rank <= 8); use the 8th value.

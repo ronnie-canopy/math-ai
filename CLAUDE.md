@@ -107,7 +107,7 @@ Read README.md first. It says what each file is and how to run things.
     e_3; Proposition 5.4: small coefficients, to first order mu_n(x) runs on an ellipse whose foci are the two zeros of E_M (5);
     non-self-adjoint (6).
   - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
-    {gamma = 0} 2.6 (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
+    {gamma = 0} 2.6, random cells 2.7 (pure a.c., 2026-12-18) (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
     ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
     Proposition 4.4: the intermediate cases reduced to a rate of the central exponents; Lemma 4.5: the Weyl spaces carry the
     largest exponents (Re w = T), Gamma/eps is monotone in an analytic (Herglotz) normalization, eps*a is monotone; Proposition 4.6:
@@ -119,20 +119,20 @@ Read README.md first. It says what each file is and how to run things.
     subspace, signature and rank-one normalization. Theorem 4.10: partial reflectionlessness on Z, density from
     real-energy solutions via the mean of products and flux. Corollary 4.11 gives the scaled Green function
     on each half-line. Theorem 4.12 identifies asymptotic velocity on the absolutely continuous subspace
-    with minus the flux eigenvalues relative to the spatial mean. See notes/part-iii-guide.md (4).
+    with minus the flux eigenvalues relative to the spatial mean. Corollary 4.13 (2026-12-18): density of states from the
+    channel speeds, plus the averaged singular part. See notes/part-iii-guide.md (4).
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
-    positive genus (3).
-- **Note** `ergodic_velocity.tex` (2026-12-17, 13 pages, separate from the Boussinesq papers): for ergodic discrete
-  Schroedinger operators with bounded potential (Section 8, 2026-12-18: also -d^2/dx^2 + V, speeds 1/E[Im G(0,0,E+i0)],
-  from Kotani-Simon 1988; check_continuum_velocity.py), for a.e. omega, strong ballistic transport on H_ac with velocities
-  +-1/(pi k'(E)) on {gamma = 0}; the second-order case of Theorem III.4.12, proved from Kotani theory (Damanik's survey)
-  alone; checks in spectral/checks/check_schrodinger_velocity.py. Known and credited (read 2026-12-18): the normalized
-  Weyl solutions and the mean of |phi|^2 (Deift-Simon, CMP 90, 1983, Theorem 7.1), the expansion and direction of motion
-  of the channels (Breuer-Ryckman-Simon, CMP 295, 2010, Theorems 2.1-2.3, Corollary 1.4), v <= 2 sin(pi k) (Deift-Simon
-  Theorem 1.4). Not found elsewhere: the speeds, convergence of X/t, mean of phi^2 = 0, the resolvent profile (closest:
-  Kachkovskiy 2016, Ge-Kachkovskiy 2023, Zhang-Zhao 2017, all quasi-periodic; Damanik-Malinovitch-Young survey, Open
-  Question 4, asks about every operator, not a.e. omega).
+    positive genus (3); Theorems 3.5 (two observation points) and 3.6 (invisible eigenvalue on a separated set), 2026-12-18.
+- **Velocity note** [ergodic_velocity.tex](ergodic_velocity.tex), 14 pages, Sections 1 and 8. For bounded ergodic discrete
+  and continuum Schrödinger operators, almost every phase, velocities ±1/(π k′) on the absolutely continuous subspace.
+  Strong position convergence requires D(X), and in the continuum also finite kinetic energy. Deift and Simon give the
+  normalized solutions, Breuer, Ryckman and Simon the discrete channel directions, Avila, Last and Simon the discrete
+  vanishing mean of phi squared (Theorem 6.3 and proof of Theorem 5). Section 8 now identifies the continuum density
+  by a Poisson argument. Priority of the strong velocity result remains open. See notes/publication-review.md and the
+  separate research draft notes/speed-envelope.md for a potential-dependent speed bound and stability estimate.
+- Paper 1, Section 10, after Proposition 10.5. Journal Conjecture 3 of Bernatska and Skrypnyk concerns counting translates.
+  Both counts are 2^(r−1), with independent classes of shifts. Boundedness is preprint Conjecture 3, journal Conjecture 4.
 - Cross references between the spectral papers are `Theorem~III.\ref{III-thm:chiral}` (xr-hyper; each paper names in an
   `\externaldocument[III-]{boussinesq_spectral_iii}` the papers it refers to). "Part I" ... "Part V" name them in prose. Notes
   from before 2026-12-17 mean the old two parts by "Part I" and "Part II".
@@ -188,6 +188,19 @@ Read README.md first. It says what each file is and how to run things.
   Krishna Kumar (Nieuw Arch. Wisk. (3) 24, 1976, Titchmarsh-Weyl theory of odd order); Hinton and Schneider (J. Spectral Math. 1, 2006).
   Project Euclid PDFs (open access) need a browser: RD downloads them; Johnson and Moser was obtained this way on 2026-12-16.
 
+## Four follow-ups on 2026-12-18
+
+- III.2.7 excludes singular spectrum for smooth independent random cells whose parameter law dominates a product of
+  theta-Hoelder laws, theta > 1/2: one uniform or one Cantor amplitude per cell suffices. Its Lie-algebra step was
+  repaired on 2026-12-18 (span over all parameter values); check_cell_stress.py tests the proof. III.4.13 identifies the extra density from averaged singular measures.
+  That term vanishes on the three-channel set and in the random-cell model. General one-channel equality remains open.
+- notes/speed-envelope.md proves the optimal square-root exponent for a two-site change in L² of the ensemble.
+  notes/strip-velocity.md proposes a proof for real symmetric blocks with identity hopping using Kotani–Simon 7.2.
+- V.3.5 proves separation on the finite lists and unrestricted nonuniqueness of the entire two-site Green matrix.
+  V.3.6: an eigenvalue invisible in the diagonal Green function on a set of sites exists iff the set is uniformly separated.
+  Do not confuse finite-list nonvanishing assumptions with a claim about all bounded smooth coefficients.
+- Independent review and priority checks are outstanding. See notes/publication-review.md for details.
+
 ## Open mathematics (2026-12-16)
 
 - From the list of extensions: reflectionless limits in the sense of Remling (to be restated: `H` has no reflection at any
@@ -198,7 +211,7 @@ Read README.md first. It says what each file is and how to run things.
   nothing larger);
   whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
   gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order, the multiplicity n - 2r a.e. is proved (Theorem III.4.8, 2026-12-17; Lemma III.4.7 gives the rate
-  of the central exponents from the subharmonicity of the partial sums across the axis; tested for n = 5 and n = 7, r = 1, 2); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random `H`; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  of the central exponents from the subharmonicity of the partial sums across the axis; tested for n = 5 and n = 7, r = 1, 2); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random operators outside III.2.7; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
   the splitting of the pairs of zeros of E_M for fixed coefficients beyond first order (gap lengths; Proposition II.5.4 is first order);
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in
