@@ -43,7 +43,8 @@ infinity converges. The values of the diagonal Green's function on the three she
 product locates the analogues of the Dirichlet eigenvalues. For periodic coefficients these are the eigenvalues of the
 three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean and of Badanin and Korotyaev, and their conjugates; they satisfy trace
 formulas of every order against the zeros of the discriminant of the monodromy matrix, the first of which is the absolute
-form of a formula of Badanin and Korotyaev. The average of the diagonal Green's function over a period is minus the
+form of a formula of Badanin and Korotyaev; for large $|n|$ the eigenvalues are simple, have an expansion to all orders
+that does not depend on $x$, and the characteristic function is their product. The average of the diagonal Green's function over a period is minus the
 derivative of the Floquet exponent. We also treat the non-self-adjoint case.
 \end{abstract}
 
@@ -88,12 +89,16 @@ curve of Floquet multipliers (Proposition~\ref{prop:persheets}).
 is minus the derivative of the Floquet exponent; this gives the density of states, a Lyapunov exponent that vanishes
 exactly on the spectrum of multiplicity three, and an expansion at infinity whose coefficients are the averages of
 the $a_k$.
-\item Three-point eigenvalues (Lemma~\ref{lem:threepoint} and Theorem~\ref{thm:threepoint}): for periodic coefficients the
+\item Three-point eigenvalues (Lemma~\ref{lem:threepoint}, Theorems~\ref{thm:threepoint} and~\ref{thm:threepointasym}): for periodic coefficients the
 zeros of the product of the three sheets are the eigenvalues of the three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean
 and of Badanin and Korotyaev, and their conjugates, and they satisfy trace formulas of every order against the zeros of
 the discriminant of the monodromy matrix, summed over the discs $|\lambda|<(2\pi/\sqrt3)^3(m+\frac12)^3$; the first is
 $\lim_m(\sum\mu_j(x)-\frac12\sum\varepsilon_l)=p(x)+\frac i6q_{1,x}(x)$, the absolute form of their formula, which compares two
-points $x$.
+points $x$. For large $|n|$ the eigenvalue $\mu_n(x)$ near $i(2\pi n/\sqrt3)^3$ is simple, it has an asymptotic expansion to
+every order whose coefficients are averages over a period and do not depend on $x$, two zeros of the discriminant lie
+within $O(n^{-K})$ of it, and the characteristic function is a product over the $\mu_n(x)$. The expansion has no term in
+$1/n$, while (1.13) of Badanin and Korotyaev \cite{BK2} has one; for constant coefficients the exact eigenvalues have
+none.
 \item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
 periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
 \end{enumerate}
@@ -946,7 +951,8 @@ found by the secant method, $\mu=1.30932+9.63094i$ and $\mu=4.32830+33.24410i$; 
 Floquet jet at $\mu$ or at $\bar\mu$ is zero to $2\cdot10^{-14}$. Part (iv) was tested before, in part D of the same
 script (see the status of Proposition~\ref{prop:sheets}). Not done: whether the curve of multipliers is irreducible;
 a product formula for $e_3$ in terms of the zeros of $\mathcal N(\cdot,x)$ and of $\mathcal E_{\mathbf M}$ (their
-count and power sums, the counterpart of Proposition~\ref{prop:sheets}(ii), are Theorem~\ref{thm:threepoint}, added on
+count and power sums, the counterpart of Proposition~\ref{prop:sheets}(ii), are Theorem~\ref{thm:threepoint}, and the
+product formula for $\mathfrak D$, a factor of $\mathcal N$, is Theorem~\ref{thm:threepointasym}(iv), both added on
 2026-12-17); a statement like Proposition~\ref{prop:sheets}(v). Not compared with the
 Lyapunov function of Badanin and Korotyaev \cite{BK3}. Novelty not checked.
 \end{status}
@@ -1423,8 +1429,206 @@ $5\cdot10^{-15}$. Literature: Badanin and Korotyaev \cite{BK2} read on 2026-12-1
 Lemma 5.2 (counting, on other contours), Lemma 8.1, and Section 3.3, where the extreme positions of the eigenvalues are
 the branch points of the multiplier curve. McKean \cite{McK} was not read: it treats the three-point problem and the
 multiplier curve for smooth coefficients, and it may contain the absolute form of (iv) or formulas for higher powers.
-Not done: the location of the points of $\mathcal Z(x)$ (the counterpart of \cite[Theorem 1.1]{BK2}), whether they are
-simple for large $|\mu|$, and a product formula for $\mathfrak D$. Novelty not checked.
+The location of the points of $\mathcal Z(x)$ (the counterpart of \cite[Theorem 1.1]{BK2}), their simplicity for large
+$|\mu|$ and a product formula for $\mathfrak D$ are Theorem~\ref{thm:threepointasym} below. Novelty not checked.
+\end{status}
+
+The large points of $\mathcal Z(x)$ can be located to every order. Put $t_n=2\pi n/\sqrt3$ for $n\in\mathbb Z\setminus\{0\}$,
+so that $R_m^{1/3}=t_m+\pi/\sqrt3$, let $\langle f\rangle=\int_0^1f\,dx$, and let
+\[
+U_n=\{i\zeta^3:|\zeta-t_n|<1\},\qquad
+\Gamma(\zeta)=\zeta-\sum_{j\equiv1\,(3)}\langle b_j\rangle\zeta^{-j}+\sum_{j\equiv2\,(3)}\langle b_j\rangle\zeta^{-j},
+\]
+with the coefficients $b_j$ of the Riccati series $\chi$ above; $\Gamma$ is a formal series, and $\Gamma_J$ denotes its
+sum over $j\le J$. For $q_1=p=0$ the points of $\mathcal Z(x)$ are $\mu^0_n=it_n^3$, $n\ne0$: by the remark after
+Theorem~\ref{thm:threepoint}, they are the $\lambda=i\zeta^3$ at which two of $e^{\zeta}$, $e^{\omega\zeta}$,
+$e^{\omega^2\zeta}$ agree (see the remark after Theorem~\ref{thm:threepointasym}), and $\lambda=0$ is not one of them.
+
+\begin{theorem}\label{thm:threepointasym}
+Let $q_1$ and $p$ be real, smooth and of period $1$. There is $n_0$ such that for $|n|\ge n_0$ and every $x$:
+\begin{enumerate}
+\item[(i)] $U_n$ contains exactly one point $\mu_n(x)$ of $\mathcal Z(x)$, and it is a simple zero of $\mathfrak D(\cdot,x)$.
+The points of $\mathcal Z(x)$ in $|\lambda|>R_{n_0-1}$ are the $\mu_n(x)$, $|n|\ge n_0$.
+\item[(ii)] For every $J\ge1$ the equation $\Gamma_J(\zeta)=t_n$ has exactly one solution $\zeta_{n,J}$ with
+$|\zeta-t_n|<1$, and $\mu_n(x)=i\zeta_{n,J}^3+O(|n|^{1-J})$, uniformly in $x$. So $\mu_n(x)-\mu_n(y)=O(|n|^{-K})$ for
+every $K$: the expansion of $\mu_n(x)$ does not depend on $x$. Explicitly, $-i\mu_n$ has the asymptotic expansion
+\begin{multline*}
+t_n^3+3\langle b_1\rangle t_n-3\langle b_2\rangle+3\bigl(\langle b_1\rangle\langle b_2\rangle+\langle b_4\rangle\bigr)t_n^{-2}
++\bigl(\langle b_1\rangle^3-3\langle b_2\rangle^2-3\langle b_5\rangle\bigr)t_n^{-3}\\
+-9\langle b_1\rangle\bigl(\langle b_1\rangle\langle b_2\rangle+\langle b_4\rangle\bigr)t_n^{-4}+\cdots,
+\end{multline*}
+with no term in $t_n^{-1}$, and
+\begin{multline*}
+\mu_n(x)=it_n^3-i\langle q_1\rangle t_n-\langle p\rangle+\frac{\langle q_1p\rangle-\langle q_1\rangle\langle p\rangle}{3t_n^2}\\
+-i\Bigl(\frac{\langle q_1\rangle^3+\langle q_1^3\rangle}{27}-\frac{\langle q_{1,x}^2\rangle}{36}
++\frac{\langle p^2\rangle-\langle p\rangle^2}3\Bigr)t_n^{-3}+O(t_n^{-4}).
+\end{multline*}
+\item[(iii)] $U_n$ contains exactly two zeros of $\mathcal E_{\mathbf M}$, with multiplicity, and both are
+$\mu_n(x)+O(|n|^{-K})$ for every $K$.
+\item[(iv)] Label the points of $\mathcal Z(x)$ in $|\lambda|<R_{n_0-1}$ in any way as $\mu_n(x)$, $0<|n|<n_0$. Then
+\[
+\mathfrak D(\lambda,x)=\lim_{m\to\infty}\prod_{0<|n|\le m}\frac{\mu_n(x)-\lambda}{t_{|n|}^3}
+=\mathfrak D_0(\lambda)\prod_{n\ne0}\frac{\mu_n(x)-\lambda}{\mu^0_n-\lambda},
+\]
+locally uniformly in $\lambda$, the second product converging absolutely, where $\mathfrak D_0$ is $\mathfrak D$ for
+$q_1=p=0$:
+\[
+\mathfrak D_0(\lambda)=\prod_{n\ge1}\Bigl(1+\frac{\lambda^2}{t_n^6}\Bigr)=\prod_{1\le j<k\le3}\frac{\sinh s_{jk}}{s_{jk}},
+\qquad s_{jk}=\tfrac12(\omega^{k-1}-\omega^{j-1})\zeta .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $N\ge1$. \emph{A basis on $[x,x+2]$.} The construction in the proof of Lemma~\ref{lem:threepoint}(iii), on
+$[x,x+2]$ in place of $[x,x+1]$ (with $a_j=x+2$ in place of $x+1$), gives for every large $\zeta$, with no condition on
+$\arg\zeta$, solutions $Y_1,Y_2,Y_3$ of $Hu=\lambda u$ whose jets are $DVT_N(s)v_k(s)$, with
+$v_k(s)=\exp\bigl(\int_x^s(\omega^{k-1}\zeta+(\Lambda_N)_{kk})\bigr)(e_k+O(\zeta^{-N}))$ uniformly on $[x,x+2]$. Since
+$T_N$ and $\Lambda_N$ have period one, $Y_k(x+j)=(\rho^0_k)^j\,[VT_N(x)]_{1k}(1+\eta_{jk})$ for $j=0,1,2$, with
+$\rho^0_k=\exp\bigl(\omega^{k-1}\zeta+\langle(\Lambda_N)_{kk}\rangle\bigr)$ and $\eta_{jk}=O(\zeta^{-N})$, because
+$[VT_N]_{1k}=1+O(\zeta^{-1})$. For any basis with jets $U$ at $x$, the matrix $(Y_k(x+j))_{j,k}$ is
+$(e_1^T\mathbf M_x^j)_j\,U$, and the determinant of the rows $e_1^T$, $e_1^T\mathbf M_x$, $e_1^T\mathbf M_x^2$ is
+$\mathfrak D(\lambda,x)$. Here $\det U=\det(DVT_N(x))(1+O(\zeta^{-N}))=v_0\zeta^3(1+O(\zeta^{-1}))$, so
+\begin{equation}\label{eq:threepointdet}
+\mathfrak D(\lambda,x)=\frac{\det\bigl((\rho^0_k)^j(1+\eta_{jk})\bigr)_{j,k}}{v_0\zeta^3}\,\bigl(1+O(\zeta^{-1})\bigr).
+\end{equation}
+For $q_1=p=0$ there are no errors, and $\mathfrak D_0(\lambda)=\operatorname{Vand}(e^{\zeta},e^{\omega\zeta},e^{\omega^2\zeta})/(v_0\zeta^3)$.
+
+\emph{The exponents.} The first entry of the $k$-th column of the formal solution $DVT\exp\int(\zeta\Omega+\Lambda)$ is
+a formal solution of $L_3y=zy$ whose logarithmic derivative is $\chi_k$ (proof of Theorem~\ref{thm:threepoint}(i)); so
+$\chi_k=\omega^{k-1}\zeta+\Lambda_{kk}+\partial_x\log[VT]_{1k}$, and the last term has mean zero, since
+$\log[VT]_{1k}$ is a formal series with periodic coefficients. Hence
+$\omega^{k-1}\zeta+\langle(\Lambda_N)_{kk}\rangle=g(\omega^{k-1}\zeta)+O(\zeta^{-N})$ with
+$g(\zeta)=\zeta+\sum_{j\le N}\langle b_j\rangle\zeta^{-j}$. For $\zeta$ near $t_n$ the resonant pair is $k=2,3$, and
+$(\omega^2\zeta)^{-j}-(\omega\zeta)^{-j}=(\omega^j-\omega^{2j})\zeta^{-j}$, where $\omega^j-\omega^{2j}$ is $0$, $i\sqrt3$,
+$-i\sqrt3$ for $j\equiv0,1,2$ modulo $3$, and $\omega^2-\omega=-i\sqrt3$; so
+\[
+\vartheta(\zeta):=\log\frac{\rho^0_3}{\rho^0_2}=g(\omega^2\zeta)-g(\omega\zeta)+O(\zeta^{-N})=-i\sqrt3\,\Gamma_N(\zeta)+O(\zeta^{-N}).
+\]
+
+(i) Let $|\zeta-t_n|\le1$. Then $\operatorname{Re}\zeta=t_n+O(1)$, $|\operatorname{Im}\zeta|\le1$, the two multipliers
+$\rho^0_2$, $\rho^0_3$ have comparable moduli, and $|\rho^0_1|$ is larger than both by a factor
+$e^{\frac32t_n+O(1)}$ if $n>0$ and smaller by such a factor if $n<0$. Expanding the determinant in
+\eqref{eq:threepointdet}, every term other than those that give the power $2$ to $\rho^0_1$ (if $n>0$), or the power $0$
+(if $n<0$), is exponentially small relative to them, so
+\[
+\mathfrak D(i\zeta^3,x)=c(\zeta)\bigl(e^{\vartheta(\zeta)}-1+O(\zeta^{-N})\bigr),
+\]
+with $c=(\rho^0_1)^2\rho^0_2(1+O(\zeta^{-1}))/(v_0\zeta^3)$ if $n>0$ and $c=(\rho^0_2)^2\rho^0_3(1+O(\zeta^{-1}))/(v_0\zeta^3)$
+if $n<0$.
+Here $\vartheta(\zeta)=-i\sqrt3\zeta+O(\zeta^{-1})=-2\pi in-i\sqrt3(\zeta-t_n)+O(\zeta^{-1})$. On the circle
+$|\zeta-t_n|=1$, $|e^{\vartheta}-1|$ is bounded below, since $|\sqrt3(\zeta-t_n)|=\sqrt3<2\pi$; and $e^\vartheta-1$ has
+exactly one zero in the disc for large $|n|$. By Rouch\'e's theorem $\mathfrak D(i\zeta^3,x)$ has exactly one zero
+$\zeta_*$ in the disc, and it is simple. The map $\zeta\mapsto i\zeta^3$ is injective on the disc with nonzero
+derivative, so $U_n$ contains exactly one point of $\mathcal Z(x)$, a simple zero. For $m\ge m_0+1$ the discs $U_m$ and
+$U_{-m}$ lie in the annulus $R_{m-1}<|\lambda|<R_m$, since $\frac12t_1>1$; by Theorem~\ref{thm:threepoint}(ii) the
+annulus contains exactly two points of $\mathcal Z(x)$, so these are $\mu_m(x)$ and $\mu_{-m}(x)$.
+
+(ii) At $\zeta_*$, $e^{\vartheta}=1+O(\zeta^{-N})$, and $\vartheta(\zeta_*)$ lies within $\sqrt3+o(1)$ of $-2\pi in$;
+so $\vartheta(\zeta_*)=-2\pi in+O(\zeta^{-N})$, that is, $\Gamma_N(\zeta_*)=t_n+O(\zeta^{-N})$. Since
+$\Gamma_J'=1+O(\zeta^{-2})$ on the disc, $\Gamma_J(\zeta)=t_n$ has exactly one solution there, and it differs from
+$\zeta_*$ by $O(|n|^{-J-1})$ when $N>J$; multiplying by $3\zeta^2$ gives the error $O(|n|^{1-J})$ for $\lambda=i\zeta^3$.
+The expansion in powers of $t_n$ is the inversion of $\Gamma(\zeta)=t_n$, computed with \texttt{check\_threepoint\_asym.py}.
+For the explicit form, $\langle b_1\rangle=-\frac13\langle q_1\rangle$, $\langle b_2\rangle=-\frac i3\langle p\rangle$,
+and modulo derivatives of differential polynomials
+\[
+b_4\equiv-\tfrac i9\,q_1p,\qquad b_5\equiv\tfrac19p^2+\tfrac1{81}q_1^3-\tfrac1{108}q_{1,x}^2 .
+\]
+These are, as they should be, the coefficients of the expansion of the Floquet exponent $w$ in
+Proposition~\ref{prop:avg}(iv).
+
+(iii) Use the same construction on $[x,x+1]$. As in the proof of Lemma~\ref{lem:threepoint}(iii) the monodromy is similar
+to $A=(1+F)P$ with $P=\operatorname{diag}(\rho^0_k)$ and $F=O(\zeta^{-N})$, and the separated multiplier is
+$\rho_1=\rho^0_1(1+O(\zeta^{-N}))$, analytic in $\zeta$. The other two are the solutions $\rho$ with
+$\frac12<|\rho/\rho^0_2|<2$ (for large $|n|$ there are exactly two, by Rouch\'e's theorem below) of
+$\det\bigl(S(\rho)-\rho\bigr)=0$, where $S(\rho)=A_{BB}+A_{B1}(\rho-A_{11})^{-1}A_{1B}$, $B=\{2,3\}$, is the Schur
+complement. Its correction term has the entries $F_{j1}\rho^0_1(\rho-A_{11})^{-1}F_{1k}\rho^0_k$, which are
+$O(\zeta^{-2N}|\rho^0_2|)$ whether $|\rho^0_1|$ is much larger or much smaller than $|\rho|$. So, with $t=\rho/\rho^0_2$
+and $a=\rho^0_3/\rho^0_2=e^\vartheta$, the two multipliers $\rho_2,\rho_3$ are $\rho^0_2$ times the zeros of
+$(1-t)(a-t)+O(\zeta^{-N})$ in $\frac12<|t|<2$; Rouch\'e's theorem on the two circles shows that there are two, and
+$(t_2-t_3)^2=(1-a)^2+O(\zeta^{-N})$ (if $|1-a|$ is large compared with $\zeta^{-N/2}$, each zero moves by
+$O(\zeta^{-N}/|1-a|)$; otherwise both are within $O(\zeta^{-N/2})$ of $1$). Hence
+\[
+\frac{\mathcal E_{\mathbf M}}{(\rho_1-\rho_2)^2(\rho_1-\rho_3)^2(\rho^0_2)^2}=\Bigl(\frac{\rho_2-\rho_3}{\rho^0_2}\Bigr)^2=(e^{\vartheta}-1)^2+O(\zeta^{-N}),
+\]
+where the left side is analytic in $\zeta$ because $(\rho_1-\rho_2)(\rho_1-\rho_3)$ is the derivative of the
+characteristic polynomial at the simple root $\rho_1$, and it does not vanish. Rouch\'e's theorem on $|\zeta-t_n|=1$
+gives two zeros, and at each $|e^\vartheta-1|=O(\zeta^{-N/2})$; so they are within $O(|n|^{2-N/2})$ of $\mu_n(x)$ in
+$\lambda$, and $N$ is arbitrary.
+
+(iv) The product formula for $\mathfrak D_0$: with $a_k=\omega^{k-1}\zeta$, $\sum_ka_k=0$ gives
+$\operatorname{Vand}(e^{a_k})=\prod_{j<k}2\sinh s_{jk}$ and $v_0\zeta^3=\prod_{j<k}2s_{jk}$. By the product for $\sinh$,
+and since $4s_{jk}^2=(\omega^{k-1}-\omega^{j-1})^2\zeta^2$ runs through $-3\zeta^2$, $-3\omega\zeta^2$, $-3\omega^2\zeta^2$,
+\[
+\prod_{j<k}\Bigl(1+\frac{s_{jk}^2}{\pi^2l^2}\Bigr)=1-\Bigl(\frac{3\zeta^2}{4\pi^2l^2}\Bigr)^3=1+\frac{\lambda^2}{t_l^6},
+\]
+because $\zeta^6=z^2=-\lambda^2$ and $t_l^6=(4\pi^2l^2/3)^3$. Now let $P_m(\lambda)=\prod_{0<|n|\le m}(\mu_n-\lambda)/(\mu^0_n-\lambda)$
+for $m\ge n_0$, and $k_m=\mathfrak D/(\mathfrak D_0P_m)$. In $|\lambda|\le R_m$ the zeros of $\mathfrak D$ and of
+$\mathfrak D_0$ are those of the numerator and the denominator of $P_m$, so $k_m$ is analytic there without zeros, and by
+the maximum principle $|k_m-1|$ is largest on $|\lambda|=R_m$. There, first, $\mathfrak D/\mathfrak D_0=1+O(R_m^{-1/3})$:
+by Lemma~\ref{lem:threepoint}(iii), $|\rho^0_j/\rho^0_k-1|\ge c$, so every term of the determinant in
+\eqref{eq:threepointdet} is $O(|\operatorname{Vand}(\rho^0_k)|)$ and the determinant is
+$\operatorname{Vand}(\rho^0_k)(1+O(\zeta^{-N}))$; and $\operatorname{Vand}(\rho^0_k)/\operatorname{Vand}(e^{\omega^{k-1}\zeta})
+=1+O(\zeta^{-1})$, as in the proof of Theorem~\ref{thm:threepoint}(ii). Second, by (ii), $|\mu_n-\mu^0_n|=O(|n|)$, while
+$|\mu^0_n-\lambda|\ge R_m-t_{|n|}^3\ge c\,m^2(m+\frac12-|n|)$, so
+\[
+|\log P_m(\lambda)|\le C\sum_{0<|n|\le m}\frac{|n|}{m^2(m+\frac12-|n|)}+O(R_m^{-1})=O\Bigl(\frac{\log m}m\Bigr).
+\]
+So $k_m\to1$ uniformly on compact sets. The product $\prod_n(\mu_n-\lambda)/(\mu^0_n-\lambda)$ converges absolutely
+because $\sum|\mu_n-\mu^0_n|/|n|^3<\infty$, and the first form follows from the second because
+$\mathfrak D_0(\lambda)\prod_{0<|n|\le m}(\mu^0_n-\lambda)^{-1}\prod_{n\le m}t_n^6=\prod_{n>m}(1+\lambda^2/t_n^6)\to1$.
+\end{proof}
+
+For constant coefficients, $u=\sum_la_le^{k_lx}$ with the three roots $k_l$ of $k^3+q_1k+q_0=z$, and the three-point
+condition $u(x)=u(x+1)=u(x+2)=0$ is the vanishing of the Vandermonde determinant of the $e^{k_l}$: the points of
+$\mathcal Z$ are the $\lambda=iz$ at which $k_a-k_b=2\pi in$ for two roots, $n\ne0$. The expansion in (ii) then has
+$\langle b_1\rangle\langle b_2\rangle+\langle b_4\rangle=0$, and $-i\mu_n=t_n^3-q_1t_n+q_0-\frac2{27}q_1^3t_n^{-3}+O(t_n^{-4})$;
+\texttt{check\_threepoint\_asym.py} confirms this with 50 digits from the exact equation. Badanin and Korotyaev
+\cite[Theorem 1.1]{BK2} prove, for the operator $\partial^3+p\partial+\partial p+q$ with real $p,q\in L^1$ (so $q_1=2p$,
+$q_0=q$, and their spectral parameter is $z$), that the eigenvalues $\mu_n$ with large $|n|$ are real and simple, and
+their (1.12), $\mu_n=\mu^0_n-2t_np_0+q_0+(\text{Fourier coefficients})+O(n^{-1/2})$ with $p_0=\langle p\rangle$, agrees
+with (ii) (for smooth coefficients the Fourier coefficients are $O(n^{-K})$). Their (1.13), and (7.10) in their Lemma
+7.3, have in addition the term $4p_0^2/(3t_n)$, which is $\langle q_1\rangle^2/(3t_n)$ here. For constant coefficients,
+which satisfy their hypotheses, the exact equation has no term in $1/t_n$ (with $q_1=2$, $q_0=0$ and $n=40$,
+$(-i\mu_n-t_n^3+2t_n)\,t_n=-2.8\cdot10^{-5}$, while $\langle q_1\rangle^2/3=1.33$), and the numerical tests below exclude
+it for variable coefficients too; we have not found where the computation in their Section 7 differs from ours. The
+proof of Theorem~\ref{thm:threepointasym} uses the reality of $q_1$ and $p$ nowhere, and neither do the parts of
+Lemma~\ref{lem:threepoint}(ii), (iii) and of Theorem~\ref{thm:threepoint}(i), (ii) that it uses (the first formula of (i)
+and the count of $\mathcal Z(x)$); so the theorem holds for smooth complex $q_1$, $q_0$ of period $1$, among them the
+real $q_0$ of \cite{BK2}, with $ip$ replaced by $q_0$. Part (iv) is the counterpart of the product formula for the
+Dirichlet characteristic function of Hill's equation, and (iii) of the fact that the Dirichlet eigenvalues lie in the
+gaps, whose ends approach each other. Since the zeros of $\mathcal E_{\mathbf M}$ come in pairs close to the
+$\mu_n(x)$, the sums in Theorem~\ref{thm:threepoint}(iii), grouped by annuli $R_{m-1}<|\lambda|<R_m$, converge
+absolutely.
+
+\begin{status}
+Proved above; added on 2026-12-17. Tested by \texttt{check\_threepoint\_asym.py} in \texttt{spectral/checks} (25 s on seven
+cores). Exact (sympy): $b_1,\dots,b_5$ from the recursion, the derivatives in $b_4$ and $b_5$, and the inversion of
+$\Gamma(\zeta)=t_n$ to $t_n^{-4}$ with no term in $t_n^{-1}$. Constant coefficients, 50 digits, with the exact equation
+$k_a-k_b=2\pi in$, for $(q_1,q_0)=(2,0)$, $(3,0.7)$, $(-1,1.3i)$ and $n=10,\pm40,160$: the error of the expansion to
+$t_n^{-4}$, times $t_n^5$, is at most $1.2$, $6.0$, $0.074$; and the two forms of $\mathfrak D_0$ agree to $10^{-12}$.
+Numerical, for $q_1=2\cos2\pi x$, $p=\frac32\sin2\pi x+\frac7{10}$ at $x=0.3$, $0.71$; for
+$q_1=3+4\cos2\pi x+\sin4\pi x$, $p=2\cos2\pi x-\sin4\pi x+\frac12$ at $x=0.15$, $0.55$; and for $q_1=2+2\cos2\pi x$ with
+the real $q_0=\frac35\sin2\pi x+\frac25\cos4\pi x+\frac3{10}$ (the setting of \cite{BK2}) at $x=0.2$, $0.6$: the points
+$\mu_n(x)$, $0<|n|\le14$ ($|\mu_{14}|\approx1.5\cdot10^5$), computed by carrying the plane $\{u(x)=0\}$ forward and the
+plane $\{u(x+2)=0\}$ backward to $x+1$ (from $\mathbf M^2$, $\mathfrak D$ loses digits beyond $R_3$), agree for $n=\pm1$
+with the zeros found in the tests of Theorem~\ref{thm:threepoint}, and each lies in $R_{|n|-1}<|\lambda|<R_{|n|}$, so they
+are all the points of $\mathcal Z(x)$. The distance to the expansion to $t_n^{-4}$ is $6\cdot10^{-2}$, $1.2\cdot10^{-5}$,
+$7.6\cdot10^{-8}$ at $|n|=2,5,14$ in the first example ($2.0$, $1.4\cdot10^{-4}$, $5.3\cdot10^{-7}$ in the second); the
+distance to $i\zeta_{n,12}^3$, with $\langle b_1\rangle,\dots,\langle b_{12}\rangle$ computed numerically, is
+$7\cdot10^{-10}$ at $|n|=5$ in the first example and at most $7.3\cdot10^{-9}$ at $|n|=14$ in all three, about $10^{-14}$
+of $|\mu_{14}|$, the precision of the computation; $|\mu_n(x)-\mu_n(x')|$ is $4\cdot10^{-2}$, $7\cdot10^{-11}$ at
+$|n|=2,5$ in the first example and at most $1.3\cdot10^{-8}$ at $|n|=14$. For (iii): at $\mu_n(x)$ the two multipliers of
+equal size agree to $|\rho_2/\rho_3-1|\le2\cdot10^{-12}$ for $|n|\ge9$ (to $6\cdot10^{-4}$ at $|n|=2$ in the first
+example); the zeros of $\mathcal E_{\mathbf M}$ themselves were not computed beyond $R_1$. For (iv): at five $\lambda$
+with $|\lambda|\le60$, $\mathfrak D$ from the monodromy over $[x,x+2]$ against the product over the computed $\mu_n$,
+$|n|\le14$, then the expansion for $14<|n|\le2\cdot10^5$ and an estimate of the rest: relative difference at most
+$1.8\cdot10^{-11}$. Literature: Badanin and Korotyaev \cite{BK2}, Theorem 1.1, (1.11) to (1.13), Lemma 7.3 and the end of
+its proof, and Section 8, which proves their trace formula through $\mathfrak D(\lambda,t)/\mathfrak D(\lambda,0)$, read
+on 2026-12-17; a search of their text found no product formula. McKean \cite{McK} was not read. The product formula for the Dirichlet characteristic function of
+Hill's equation is quoted from general knowledge, not from a source checked here. Not done: a product formula for
+$\mathcal E_{\mathbf M}$ (and so for $e_3=i\mathcal N/\mathcal E_{\mathbf M}$), which the argument of (iv) should give
+from (iii); the zeros of $\mathcal E_{\mathbf M}$ computed individually. Novelty not checked.
 \end{status}
 
 \section{The non-self-adjoint case}\label{sec:nsa}
@@ -1509,10 +1713,10 @@ memory.
 \end{status}
 
 \begin{thebibliography}{99}
-\bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, preprint, 2011. arXiv:1112.4973.
+\bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
-\bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators}, preprint, 2005. arXiv:math/0511369.
+\bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
 \bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{PartI} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, I: Weyl theory, the $\xi$-function and trace formulas}, draft, 2026.

@@ -116,3 +116,9 @@ a new check script. Add a trap here when a check fails for a reason that is not 
   loses digits. Compute tr M^-1 and (M^-1)_13 by integrating backward over one period, not from M. The three-point
   determinant D = m_12 (M^2)_13 - m_13 (M^2)_12 has the same problem: |N - D conj D(conj lam)| / |N| grows from 4e-10 at
   |lam| = 2047 to 7e-5 at 13110. Check such identities pointwise on the circle before trusting a moment.
+
+- Three-point eigenvalues at large |lambda| (2026-12-17, check_threepoint_asym.py): do not take zeros of D from M^2.
+  Carry the plane {u(x) = 0} forward to x+1 and the plane {u(x+2) = 0} backward to x+1, with Gram-Schmidt every 1/10;
+  their intersection line (cross product of the two normals, each a bilinear cross product of the spanning jets) has
+  first entry zero exactly at an eigenvalue. This works to 1e-14 relative at |lam| = 1.5e5. mpmath.findroot on D
+  itself overflows; for constant coefficients solve k_a - k_b = 2 pi i n for two roots instead.

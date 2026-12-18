@@ -128,3 +128,15 @@ Still not checked (books not at hand, or not found):
   (eigenvalue asymptotics), Theorem 1.2 (trace formula sum (mu_n(t) - mu_n(0)) = V(0) - V(t), V = q - p'/3, after McKean),
   Lemma 5.2 (counting), Lemma 8.1, Section 3.3 (extreme positions = branch points of McKean's multiplier curve). No
   absolute formula against the discriminant zeros, nothing of higher order. McKean, CPAM 34 (1981) 599-691: not read.
+  Read again on 2026-12-17 for Theorem II.5.3: Theorem 1.1 ((1.11)-(1.13); simplicity and reality of mu_n for large |n|),
+  Lemma 7.3 and (7.10), the end of its proof, Section 8 (trace formula through D(lam, t)/D(lam, 0)). No product formula
+  found in the text. Their (1.13) and (7.10) have a term 4 p_0^2/(3 nu n) = 2 p_0^2/(sqrt3 pi n); for constant p, q
+  (allowed by their hypotheses) the exact eigenvalues (k_a - k_b = 2 pi i n) have no 1/n term, so the term looks wrong;
+  where their Section 7 computation differs was not found. Their (1.12) agrees with Theorem II.5.3.
+
+- 2026-12-17 (Gemini files, checked against publisher and arXiv pages): ACTU = Stud. Appl. Math. 154 (2025) e70057,
+  doi:10.1111/sapm.70057; ATU = Inverse Problems 41 (2025) 125008, arXiv:2506.09346 (abstract read; Schwartz Q, P, inverse
+  problem when secondary reflection coefficients vanish, Riemann-Hilbert; no mention of embedded eigenvalues); Clark-Gesztesy
+  = Contemp. Math. 412 (2006) 103-140; BK1 = J. Differential Equations 253 (2012) 3113-3146; DTT title and pages, Behncke-Hinton
+  2008 and 2013 titles confirmed as in the drafts. Not read, suggested by Gemini: Clark-Gesztesy-Holden-Levitan (JDE 167
+  (2000), per Gemini, unchecked; arXiv:math/9905143), Behncke-Hinton Math. Nachr. 278 (2005) 1430-1457.

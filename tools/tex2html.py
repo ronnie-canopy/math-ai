@@ -80,7 +80,7 @@ def keep(m: re.Match) -> str:
 
 
 body = re.sub(r"(?<!\\)%.*", "", body)
-for env in ("equation", "align", "align*", "gather", "gather*"):
+for env in ("equation", "align", "align*", "gather", "gather*", "multline", "multline*"):
     e = re.escape(env)
     body = re.sub(rf"\\begin\{{{e}\}}.*?\\end\{{{e}\}}", keep, body, flags=re.DOTALL)
 body = re.sub(r"\\\[.*?\\\]", keep, body, flags=re.DOTALL)

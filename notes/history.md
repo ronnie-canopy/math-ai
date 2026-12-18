@@ -1275,3 +1275,57 @@ project skill, a note on numerical traps), and "where you are 'from memory', can
   2026-12-16 split); README check table, CLAUDE.md, notes/literature.md, numerical-traps.md mapped; `tools/tex2html.py` now
   numbers equations of other papers (cross-paper `\eqref` is new); build_pdf.sh, build_pdf.ps1, page_shots.py and the
   add-result skill name the new files. All six papers build with no LaTeX problems; tex2html: no leftover commands.
+
+## 2026-12-17: asymptotics, simplicity and product formula of the three-point eigenvalues (RD: "next math?", "y", "and 2 and 3")
+
+- Added Theorem II.5.3 (`thm:threepointasym`) at the end of Section II.5 (no numbers changed), with a remark comparing
+  Badanin and Korotyaev (arXiv:1903.07411) Theorem 1.1, and a status note. (i) for |n| >= n_0 one simple point mu_n(x) of
+  Z(x) in U_n = {i zeta^3 : |zeta - t_n| < 1}, t_n = 2 pi n / sqrt 3, and these exhaust Z(x) outside a disc; (ii)
+  mu_n = i zeta_n^3 + O(n^-K), Gamma(zeta_n) = t_n with Gamma = zeta - sum_{j = 1 (3)} <b_j> zeta^-j + sum_{j = 2 (3)} <b_j> zeta^-j,
+  so the expansion does not depend on x; explicit terms to t_n^-3, no 1/t_n term; (iii) two zeros of E_M within O(n^-K)
+  of mu_n; (iv) D = lim prod (mu_n - lam)/t_|n|^3 = D_0 prod (mu_n - lam)/(mu_n^0 - lam), D_0 = prod (1 + lam^2/t_n^6).
+- Proof: the Volterra construction of Lemma II.5.1(iii) on [x, x+2] for all large zeta (no sector condition); then
+  D = det(rho_k^0)^j (1 + eta_jk) / (v_0 zeta^3) for any basis; near the resonance only the factor e^theta - 1 matters,
+  theta = log rho_3^0 / rho_2^0 = -i sqrt3 Gamma(zeta); Rouche, and the count of Theorem II.5.2(ii) for exhaustion. For
+  E_M a Schur complement around the separated multiplier. Product: maximum principle on |lam| = R_m with
+  sum |mu_n - mu_n^0| / |mu_n^0 - lam| = O(log m / m).
+- Badanin-Korotyaev (1.13) has an extra 4 p_0^2/(3 nu n); constant coefficients (exact equation k_a - k_b = 2 pi i n)
+  show it is absent; written politely in the remark ("we have not found where the computation in their Section 7
+  differs"). Their Theorem 1.1 already has simplicity for real p, q; our setting q_0 = ip differs, and the proof uses no
+  reality, so the theorem holds for their real q_0 too (tested: example 3 of the script).
+- Test: `spectral/checks/check_threepoint_asym.py` (25 s on 7 cores). Numbers in the status note.
+- Converter: tools/tex2html.py now keeps multline and multline* as math.
+- Not done: a product formula for E_M (and so for e_3 of Proposition II.3.2), the zeros of E_M computed individually
+  (only |rho_2/rho_3 - 1| at mu_n was tested), McKean (1981) not read. Novelty not checked.
+
+## 2026-12-17: the third and fourth Gemini files (RD: "new gemini.md downloaded", then "added a V2")
+
+- Files: ~/Downloads/GEMINI (1).md and ~/Downloads/GEMINI-v2 (4).md (not copied into the repository). V2 = the first plus
+  six ready-made LaTeX remarks "in place of the Status paragraphs" and a master BibTeX block. Both call every citation
+  "verified"; checked against publisher and arXiv pages (web searches, no personal data).
+- Adopted (verified):
+  - ACTU (Parts IV, V): published, Stud. Appl. Math. 154 (2025), no. 6, e70057 (Wiley page; arXiv page says "to appear").
+    Our title was right; Gemini's ("N-soliton solutions of the modified bad Boussinesq equation and the Sawada-Kotera
+    equation") and its author "Julian Toledo" are wrong (Ivan Toledo).
+  - CG (Parts II, III): Contemp. Math. 412 (2006), 103-140, in "Recent Advances in Differential Equations and Mathematical
+    Physics"; full title "... Dirac-type operators: a case study". Gemini's title ("On Weyl-Titchmarsh theory for singular
+    finite difference Hamiltonian systems") belongs to another Clark-Gesztesy paper.
+  - ATU, new in Part IV (one clause in "What is known", abstract read): Aktosun, Toledo and Unlu, "Inverse scattering problem
+    for the third-order equation on the line", Inverse Problems 41 (2025) 125008, arXiv:2506.09346. Gemini's title is wrong.
+  - Found while checking, not from Gemini: BK1 (arXiv:1112.4973, Parts I-III) is published, J. Differential Equations 253
+    (2012), 3113-3146. Gemini's BadaninKorotyaev2014 entry mixes BK1's title and arXiv number with BK3's journal.
+- Rejected, with reasons:
+  - Its BibTeX titles for Deift-Tomei-Trubowitz ("Inverse scattering on the line"; the paper is "Inverse scattering and the
+    Boussinesq equation", CPAM 35 (1982) 567-628, Wiley page), Behncke-Hinton 2008 and 2013 (our titles confirmed on the
+    OUP and EMS pages; 2013 pages are 361-398, not 361-391).
+  - The six remarks: they assert contents of papers not read here (Deift-Tomei-Trubowitz "impose a small-norm condition",
+    Behncke-Hinton 2005 deficiency indices, Clark-Gesztesy-Holden-Levitan's gap mechanism), contain wrong references
+    (Part V "Section 4"; "spectrum R, see Part V" is Theorem I.5.1; Theorems III.2.5 and III.3.4 described as one result for
+    iL_{2k+1} with a "(k, k+1)" form) and novelty claims ("first complete, self-contained proof") that CLAUDE.md forbids
+    without reading the source.
+  - Deleting the status notes from the sources: they are the record; `sh tools/build_pdf.sh --no-status` builds the copy
+    without them.
+- Worth doing later (needs reading first): Clark, Gesztesy, Holden and Levitan, "Borg-type theorems for matrix-valued
+  Schroedinger operators" (arXiv:math/9905143, open access) for Section I.6; Behncke and Hinton, "Deficiency indices and
+  spectral theory of third order differential operators on the half line", Math. Nachr. 278 (2005), 1430-1457 (title from a
+  search snippet; paywalled) for Part I.

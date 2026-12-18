@@ -100,7 +100,9 @@ Read README.md first. It says what each file is and how to run things.
     theorems, local Borg-Marchenko Theorem 6.3, one Weyl function Proposition 6.4 (6).
   - **II** finite-gap and periodic: periodic, genus one, commuting operator, convergence, spectral resolution (2); the three
     sheets (3); averages over a period, Proposition 4.1 (4); Lemma 5.1 and Theorem 5.2: zeros of N(., x) = McKean's three-point
-    eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant (5); non-self-adjoint (6).
+    eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant; Theorem 5.3: their
+    asymptotics to all orders (x-independent), simplicity, zeros of E_M in pairs near them, product formula for D (5);
+    non-self-adjoint (6).
   - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
     {gamma = 0} 2.6 (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
     ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish (4).
@@ -125,7 +127,8 @@ Read README.md first. It says what each file is and how to run things.
 - Spectral papers: novelty is mostly **not checked**. Known and credited: Proposition IV.2.1(ii), (vi) (Ostensson and
   Yafaev); Proposition V.2.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
   Korotyaev). Theorem III.2.5 (a.c. spectrum R for ergodic H) has an analogue stated without proof for U(N,M) Dirac operators by
-  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
+  Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
+  where their (1.13) has 4 p_0^2/(3 nu n): constant coefficients settle it; the remark says so politely. Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
   to 1.3; the draft says so politely.
 
 ## Open, for RD
