@@ -2,6 +2,13 @@
 
 Read README.md first. It says what each file is and how to run things.
 
+**Handoff between AI models.** RD works with several AI models in turn (Claude, ChatGPT/Codex and others).
+[notes/next-directions.md](notes/next-directions.md) is the shared handoff file between them (RD, 2026-12-18).
+At the start of a session read it, and its log at the end, before anything else; then check with `git status` and
+`git diff` what the last model changed, and review that work before building on it. At the end of a session, add a dated
+entry to its log: who worked, what was changed (files, theorem numbers), what was checked and how, what is unverified,
+and the recommended next step. Keep the directions at its top current. Do not overwrite another model's entry.
+
 ## What this is
 
 - A draft mathematics paper by Ronnie Dickson (RD), written with Claude in December 2026. It follows up RD's two
@@ -178,6 +185,7 @@ Read README.md first. It says what each file is and how to run things.
   hierarchy: the spectral projector reading of the Green's function (paper 1, Theorems 4.1, 4.4, 5.1); the protected channel
   (Part III: Theorem 2.5, Theorem 3.4, the flux remark after it); control theory for the transfer matrices (Part IV,
   Theorem 2.4); double commutation with a complex parameter (Part V, Section 3).
+- RD (2026-12-18): before any of these letters, RD wants to talk to friends in academia first; do not draft them until RD asks.
 - To write before anything is public: Julia Bernatska and Taras Skrypnyk (their Conjecture 3 fails on their own first
   example); E. Korotyaev (embedded eigenvalues). Fritz Gesztesy (RD's supervisor) and Gerald Teschl (double commutation;
   Theorem V.3.1 extends Gesztesy-Teschl) can be written to directly. RD is considering asking Karl Unterkofler to be a
@@ -190,12 +198,16 @@ Read README.md first. It says what each file is and how to run things.
 
 ## Four follow-ups on 2026-12-18
 
-- III.2.7 excludes singular spectrum for smooth independent random cells whose parameter law dominates a product of
-  theta-Hoelder laws, theta > 1/2: one uniform or one Cantor amplitude per cell suffices. Its Lie-algebra step was
-  repaired on 2026-12-18 (span over all parameter values); check_cell_stress.py tests the proof. III.4.13 identifies the extra density from averaged singular measures.
-  That term vanishes on the three-channel set and in the random-cell model. General one-channel equality remains open.
+- III.2.5(ii) gives ordered boundary lines almost surely for each fixed energy with positive Lyapunov exponent.
+- III.2.7 covers an iid amplitude law with a nonzero component bounded by a multiple of a product of
+  theta-Hoelder laws, theta > 1/2. The Lie algebra uses all real parameter values. At E = 0.18 both tested
+  single bumps have rank seven at zero amplitude and eight at varied amplitudes.
+- III.2.8 gives the inverse square root tail at E = 0 for a nonnegative bump in q_1 alone under the
+  stronger density hypothesis. The symmetric density of states diverges there. By III.4.13 the harmonic
+  mean speed tends to zero. The rate and general one-channel equality remain open.
 - notes/speed-envelope.md proves the optimal square-root exponent for a two-site change in L² of the ensemble.
-  notes/strip-velocity.md proposes a proof for real symmetric blocks with identity hopping using Kotani–Simon 7.2.
+  notes/strip-velocity.md proposes a proof for real symmetric blocks with identity hopping using Kotani–Simon 7.2;
+  Claude audited it on 2026-12-18 (no error found; three compressed steps listed there for an expert).
 - V.3.5 proves separation on the finite lists and unrestricted nonuniqueness of the entire two-site Green matrix.
   V.3.6: an eigenvalue invisible in the diagonal Green function on a set of sites exists iff the set is uniformly separated.
   Do not confuse finite-list nonvanishing assumptions with a claim about all bounded smooth coefficients.

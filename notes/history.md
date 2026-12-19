@@ -1906,3 +1906,45 @@ Read as: fix the inconsistencies of the review of ChatGPT's changes, stress-test
   at the end of Section 10 (no renumbering); status in the Computations paragraph names check_real_translates.py.
 - Records: CLAUDE.md, README (rows for check_single_site.py, check_cell_stress.py, check_hidden_sites.py), part-iii-guide.md
   and publication-review.md no longer say III.2.7 needs an eight-dimensional a.c. component.
+
+## 2026-12-18 — RD "3, 4, 5" (after "any natural next steps or should I wait for the papers from Lotfi")
+
+RD also said: "before letters, I want to talk to friends in academia first" (recorded in CLAUDE.md, "Open, for RD").
+
+- 3. Energy zero in III.2.7. For a bump in q_1 alone (p = 0) at E = 0, L_3 u = 0 is the symmetric square of
+  y'' + q_1 y / 4 = 0 (products of solutions; checked in sympy), so the cell transfers lie in a 3-dimensional subgroup:
+  12 cells have rank 3, against rank 8 for a bump in p. Hence 0 is in the exceptional set S for every parameter law, and
+  the heavy tail s^-1/2 of |G(0,0,i0)| (amplitudes 1, 3, 6; s^-2 or lighter at E = 0.05) is explained. New remark after
+  Theorem III.2.7; status note corrected; test 1b in check_cell_stress.py.
+- 4. Audit of notes/strip-velocity.md: no error found; the hand checks, the citations (Kotani-Simon Theorem 7.2 on
+  pp. 425-426; Damanik-Lukic-Yessen Theorem 1.6) and the steps left for an expert are listed at the end of the note.
+  New test in check_strip_velocity.py: the projection identities of Section 1 on random non-periodic blocks, 1e-16.
+- 5. Status note of Theorem III.4.8: the OpenAlex screening of the works citing Kotani-Simon, and Wang-Zhang-Zhou
+  (arXiv:2607.25808), Theorem 1.2, whose zero-capacity region is empty in odd order. New bibitems BST26 and WZZ26.
+
+
+## 2026-12-18 — RD “Claude made changes. Review and consider next actions”
+
+Reviewed dfb7de7 and subsequent working changes. Kept Claude's all-parameter formulation in III.2.7 and the symmetric-square observation. The earlier history entry reporting ranks four and two is superseded. Conditioning at power 39 lost directions. Eight conjugates give rank seven in both tests, varied amplitudes give eight. Repaired the conjugate-energy backward solve in check_cell_stress.py, bounded temporary memory for Cantor draws, and compared with two direct solves to 4.9e-14. The full run passed in 243 s.
+
+III.2.5(ii) (thm:chiral) now identifies the ordered nontangential boundary lines at each fixed energy of positive exponent, almost surely, by a mixed Lagrange estimate. III.2.8 (thm:zerotail) proves a tail asymptotic with exponent 1/2 for one nonnegative bump in q_1 and a bounded amplitude density bounded below near zero. The symmetric derivative of the averaged density-of-states measure at zero is infinite, although the measure is absolutely continuous. III.4.13 gives vanishing harmonic mean speed near zero. No earlier theorem number changed.
+
+The new check_zero_tail.py (2 s) verifies the square, the Wronskian factor, an ordered boundary comparison and a Cauchy calibration. The eight targeted checks and the separate full stress run passed. Part III built with and without status, the HTML conversion had no leftover commands, and the changed pages were inspected. The reading copy of V was refreshed. The review records the open quantitative density problem and the proposed multiple-insertion argument. Priority and independent proof review remain open.
+
+## 2026-12-18 — RD "ChatGPT did some work and left a handoff .md file": review of ChatGPT's changes
+
+ChatGPT (Codex) left notes/next-directions.md and spectral/checks/check_zero_tail.py and changed Part III, the stress test
+and four notes. Claude's review:
+- Theorem III.2.5(ii): new fixed-energy proof by the Lagrange identities (null basis b, c, d; 2 delta ||g||^2 + |t|^2 <=
+  C delta ||g||). Checked; correct, and stronger than the old almost-every-energy argument.
+- New Theorem III.2.8 (thm:zerotail): at E = 0 for p = 0 and an amplitude density bounded and positive near zero,
+  G_* = i / (2 (m_- - m_+)^2), P(|G_*| > s) ~ C_* s^-1/2, and nu((-h,h))/(2h) -> infinity. Each step checked
+  (Furstenberg via an irrational elliptic element; bounded angular densities from the sign of d theta/da, which needs
+  beta >= 0; pairing = 2 W^2; the tail constant; the rescaled measures mu_h). No error found. Damanik's Theorem 2.9 read.
+- Correction of Claude's earlier claim: the span at zero amplitude at E = 0.18 has dimension 7, not 4 and 2. With 40
+  conjugates the condition number of T^k exceeded 1e16 and a relative cutoff lost directions (confirmed independently
+  with normalized columns: 7 significant values, the eighth 1e-14). The paper now says "at most seven".
+- Cross reference fixed by ChatGPT: Theorem I.5.1 is I-thm:acmult, not I-thm:ac (Theorem I.4.5).
+- check_cell_stress.py: the right Weyl line now uses the transfer at conj z (only the delta > 0 test is affected);
+  test_mixed_energy added. check_zero_tail.py passes (1.6 s).
+- Part III is now 54 pages; builds cleanly.

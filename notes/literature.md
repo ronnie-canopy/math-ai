@@ -402,3 +402,49 @@ Not yet read: Kotani 1984 (Taniguchi Symposium) and Kotani 1997 (equality k_ac =
 * [Mira Shamis and Sasha Sodin, On the measure of the absolutely continuous spectrum for Jacobi matrices](https://arxiv.org/pdf/1007.5033#page=5), equations (1.8) and (1.9), generalize the Deift–Simon differential inequality. [Slow propagation velocities in Schrödinger operators with large periodic potential](https://arxiv.org/pdf/2401.11508#page=3), Theorems 2.1 and 2.2, concern nondegenerate periodic potentials and large coupling. Neither comparison establishes priority for the potential-dependent bound or its stability exponent.
 * Kotani and Simon, CMP 119 (1988), pp. 425–426, Theorem 7.2 and its proof, in literature/web/ks88. The rank on the zero-exponent stratum is needed, beyond a statement about the closed support. [Damanik, Lukic and Yessen, Theorem 1.6](https://arxiv.org/pdf/1407.5067) covers periodic block dynamics. The strip note treats identity hopping and real symmetric blocks. A general priority check remains open.
 * [Badanin and Korotyaev, three-point conditions](https://arxiv.org/abs/1903.07411) and [inverse problem under three-point Dirichlet conditions](https://arxiv.org/abs/2408.01886) concern a different data set from V.3.5. The scope comparison used the abstracts. No general priority conclusion about two whole-line resolvent observations.
+
+## OpenAlex citation search, 2026-12-18 (MathSciNet needs institutional access)
+
+- Works citing Gesztesy-Simon, "The xi function" (Acta Math. 176, 1996; OpenAlex W2053977039): 94 records (MathSciNet had 69).
+  None treats third-order or odd-order operators or Boussinesq; they concern Schroedinger, Jacobi, CMV, matrix and Dirac
+  operators, trace formulas, reflectionless and quasi-periodic operators. This replaces the request to Lotfi Hermi for the
+  other 49 MathSciNet records.
+- Works citing Kotani-Simon, CMP 119 (1988) (strips; W2087671737): 92 records. To read (open access, arXiv), relevant to
+  Part III: Bermudez-Cardenas, Sadel and Taarabt, "Multiplicity criteria for the absolutely continuous spectrum of finite
+  hopping Hermitian operators", arXiv:2611.24407 (2026); Wang, Zhang and Zhou, "The Ultimate Ishii-Pastur Theorem for
+  whole-line ergodic block Jacobi operators", arXiv:2607.25808 (2026); Froese, Hasler and Spitzer, "On the AC spectrum of
+  one-dimensional random Schroedinger operators with matrix-valued potentials", Math. Phys. Anal. Geom. (2010), relevant to
+  III.2.7; Oliveira and Carvalho, "Criteria for the absolutely continuous spectral components of matrix-valued Jacobi
+  operators", Rev. Math. Phys. (2022), arXiv:2108.12485.
+  Read on 2026-12-18 (copies in literature/web/arxiv_*); none overlaps Parts I or III:
+  - Bermudez-Cardenas, Sadel and Taarabt: discrete operators on graphs with locally finite hopping; a matrix-valued
+    version of Sadel's spectral averaging formula (Theorems 1 to 3) gives lower bounds on a.c. multiplicity; applied to
+    random *decaying* shell potentials on stair-like graphs and the Bethe lattice (infinite multiplicity). No ergodic
+    multiplicity formula, no odd order, no unequal signature.
+  - Wang, Zhang and Zhou, Theorem 1.2: for ergodic block Jacobi operators (signature (m, m)) the maximal spectral measure
+    restricted to {L_m > 0} (all exponents nonzero) lives on a set of zero capacity; solves Damanik-Fillman Problem
+    4.7.18. For odd order a zero exponent is always present, so the analogous region is empty; this is consistent with
+    Theorem I.5.1. Cited in the status note of III.4.8.
+  - Froese, Hasler and Spitzer, Theorems 1 and 2: discrete strips with independent random potentials of finite expected
+    l^2 norm (decaying) have purely a.c. spectrum on an interval; generalizes Delyon-Simon-Souillard. A different regime
+    from III.2.7 (stationary, non-decaying randomness).
+  - Oliveira and Carvalho: Jitomirskaya-Last inequality and Last-Simon criterion for half-line matrix Jacobi operators;
+    a.c. components of even multiplicity constant for minimal dynamically defined ones. No odd order.
+- Works citing Mogilevskii (IEOT 82, 2015): 5 records, none on the whole-line a.c. spectrum of odd order.
+- Asked of Lotfi Hermi (draft of 2026-12-18): MathSciNet searches for odd/third order with a.c. spectrum or Lyapunov
+  exponents (MSC 34L, 47E) and for one-dimensional random operators with a.c. spectrum (47B80, 82B44); Behncke-Hinton (PLMS
+  2008); Deift-Tomei-Trubowitz (CPAM 1982); Everitt-Krishna Kumar (Nieuw Arch. Wisk. 1976).
+
+
+## Follow-up to the zero-energy computation, 18 December 2026
+
+- [Damanik, A Short Course on One-Dimensional Random Schrödinger Operators, Theorem 2.9, p. 10](https://arxiv.org/pdf/1107.1094#page=10). Checked the log moment, noncompactness and no invariant finite set hypotheses of Fürstenberg's theorem for the second-order cell at zero. Theorem III.2.8 uses this criterion only for positivity.
+- [Aizenman and Warzel, On the ubiquity of the Cauchy distribution in spectral problems](https://arxiv.org/abs/1312.7769). Abstract screened as a comparison. The new calculation uses the conditional density of a difference of slopes. It assumes no Cauchy distribution for those slopes. The Cauchy law in the check is a separate calibration.
+- Verified the scope of [Wang, Zhang and Zhou, Theorem 1.2](https://arxiv.org/pdf/2607.25808) against the local copy, including the restriction to the set of positive smallest nonnegative exponent. The analogous set for odd-order transfers is empty. [Bermúdez-Cárdenas, Sadel and Taarabt](https://arxiv.org/abs/2611.24407) give lower bounds on multiplicity in a different setting. Neither comparison establishes priority.
+- Damanik, "A short course on one-dimensional random Schroedinger operators", arXiv:1107.1094, Theorem 2.9 (Furstenberg's
+  criterion: G_nu noncompact and no invariant finite set of directions give gamma > 0): read by Claude on 2026-12-18
+  (literature/web/arxiv_1107_1094); cited correctly in the proof of Theorem III.2.8.
+- Priority to check for Theorem III.2.8 (unbounded density of states at E = 0 for p = 0): the closest known phenomenon
+  is probably the Dyson singularity of the density of states at the band centre of random off-diagonal (chiral)
+  models, and density-of-states singularities at special energies of random Sturm-Liouville equations. Nothing of this
+  literature was read; do not cite it from memory.

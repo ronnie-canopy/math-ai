@@ -166,4 +166,9 @@ other two (Koranyi geometry), so P(|1 - u^* zeta| <= t) ~ t^2 only once sqrt(t) 
 log-log slope is near 1. Fixed t = 0.2 .. 0.025 gave slopes near 1, t/median = 0.08 .. 0.01 gave 1.6 to 2.2; at E = 0.18 the
 slope reaches 2 only between t/median = 0.01 and 0.001 (4e6 samples). Where the product of cells contracts projectively
 (E = 1, 2.5 in check_cell_stress.py) the spread is about 1e-3 and the regime starts near 1e-6, out of Monte Carlo reach.
-Also: the singular-value ratio of an 8-row Jacobian with 12 columns is meaningless (rank <= 8); use the 8th value.
+For the realified 18 by 12 matrix of transfer derivatives the range lies in an eight-dimensional Lie algebra. Use the eighth singular value to check full rank.
+
+
+## Free transfer powers and the right Weyl line
+
+In check_cell_stress.py at $E=0.18$ the condition number of $T^{39}$ exceeds $10^{16}$. With 40 conjugates the apparent ranks were four and two. The first eight give rank seven in both examples, with seventh singular values above $0.002$ and eighth below $10^{-12}$. The six distinct off-diagonal eigenvalues and one common diagonal eigenvalue of conjugation give the algebraic ceiling. At nonreal energy use $F(\bar z)^{-1}=B_0F(z)^*B_0$ on the right. Direct backward solves at $\bar z$ check this identity independently. A convergence check as the height tends to zero can miss an error of conjugation.

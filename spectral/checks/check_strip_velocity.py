@@ -3,6 +3,10 @@ known speeds and a coupled cell with no common eigenbasis. Recover flux from
 complex transfer subspaces, compare it with differentiated Bloch bands, and
 reconstruct the two-site resolvent from its projection. Sort by modulus
 only off the real axis. The twist phase is per cell, position per site.
+Added 2026-12-18 (Claude's audit): Section 1 of the note on random, non-periodic
+symmetric blocks in a box of 601 sites at nonreal z: P = L - i R_10 B is a
+projection, fixes the data of solutions decaying to the right, kills those
+decaying to the left, and P(conj z) = I - P(z)^dagger with C^dagger = B C^* B.
 """
 
 import numpy as np
@@ -41,7 +45,44 @@ def bloch(pot, theta):
     return h
 
 
+def random_box(z, n=300, seed=1):
+    """Section 1 of the note for random symmetric 2 x 2 blocks, no periodicity."""
+    rng = np.random.default_rng(seed)
+    raw = 1.5 * rng.normal(size=(2 * n + 1, 2, 2))
+    pot = list((raw + raw.transpose(0, 2, 1)) / 2)
+    size = 2 * (2 * n + 1)
+    h = np.zeros((size, size))
+    for i, v in enumerate(pot):
+        h[2 * i:2 * i + 2, 2 * i:2 * i + 2] = v
+        if i < 2 * n:
+            h[2 * i:2 * i + 2, 2 * i + 2:2 * i + 4] = I
+            h[2 * i + 2:2 * i + 4, 2 * i:2 * i + 2] = I
+
+    def site(k):
+        return slice(2 * (k + n), 2 * (k + n) + 2)
+
+    def proj(w):
+        r = np.linalg.inv(h - w * np.eye(size))
+        r10 = np.block([[r[site(1), site(1)], r[site(1), site(0)]], [r[site(0), site(1)], r[site(0), site(0)]]])
+        return L - 1j * r10 @ B, r
+
+    p, r = proj(z)
+    pb, _ = proj(np.conj(z))
+
+    def states(k):
+        return np.vstack([r[site(1), site(k)], r[site(0), site(k)]])
+
+    right, left = states(-5), states(6)  # sources left of 0 and right of 1
+    errs = (np.abs(p @ p - p).max(), np.abs(p @ right - right).max(), np.abs(p @ left).max(),
+            np.abs(pb - (np.eye(4) - B @ p.conj().T @ B)).max())
+    print(f"random blocks, z = {z}: P^2 - P, P right - right, P left, P(conj z) - (I - P^dagger): "
+          + ", ".join(f"{e:.1e}" for e in errs))
+    assert max(errs) < 1e-12
+
+
 def main() -> None:
+    random_box(0.3 + 0.5j)
+    random_box(-1.1 + 0.2j)
     direct = [np.diag([0., 5.])]
     coupled = [np.array([[0.2, 0.6], [0.6, 5.1]]), np.diag([-0.3, 4.6]), np.array([[0., -0.4], [-0.4, 5.]])]
     assert np.linalg.norm(coupled[0] @ coupled[1] - coupled[1] @ coupled[0]) > 1

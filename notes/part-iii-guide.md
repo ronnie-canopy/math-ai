@@ -1,6 +1,6 @@
 # Which solutions contribute to the spectrum?
 
-Read pages 28–38 of the [Part III reading copy](../boussinesq_spectral_iii_no_status.pdf). Theorem 4.8 counts the independent channels at an energy. Corollary 4.9 identifies the solutions that supply them.
+Read pages 32–43 of the [Part III reading copy](../boussinesq_spectral_iii_no_status.pdf). Theorem 4.8 counts the independent channels at an energy. Corollary 4.9 identifies the solutions that supply them.
 
 ## Start with a polynomial
 
@@ -62,7 +62,7 @@ The order matters. First bring the imaginary offset ε to zero with N fixed. Onl
 
 ## How far does the response to a point source reach?
 
-Corollary 4.11 on pages 33–34 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
+Corollary 4.11 on pages 38–39 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
 
 A channel with positive b contributes to the left, and one with negative b contributes to the right. In the approximation, its real-energy wave is multiplied by an envelope exp(−t/|b|) and a coefficient determined by its value at the source. The squared envelope is exp(−2t/|b|). For example, if |b| = 4, the fraction of that channel’s limiting mass beyond distance 2/ε is exp(−1), about 37%. The waves still oscillate and can interfere at individual points. The result concerns an integrated squared error.
 
@@ -72,7 +72,7 @@ Here t measures scaled distance. The next argument connects this calculation to 
 
 ## Which way does the wave packet go?
 
-Theorem 4.12 on pages 34–37 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
+Theorem 4.12 on pages 39–42 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
 
 For the fifth-order polynomial at the beginning of this guide, here are the three possibilities at energy 2.5. Each velocity is the derivative of the polynomial at the indicated root.
 
@@ -95,7 +95,7 @@ The conclusions have different scopes. The distributional prediction applies to 
 
 ## A direct check in a quasiperiodic medium
 
-Pages 37–38 give a second way of finding a speed. Start with the positive function
+Pages 42–43 give a second way of finding a speed. Start with the positive function
 
     u(x) = 1 + 0.28 cos(x + 0.3) + 0.23 cos(√2 x − 0.6).
 
@@ -119,3 +119,17 @@ These are numerical solutions of the time-dependent equation. The speed also agr
 For one moving channel a slower wave spends longer in a fixed region. With the normalization in this paper the density contributed by that channel is $1/(2\pi v)$, where $v$ denotes speed. Corollary 4.13 adds these contributions. The one possible additional term comes from singular spectral measures averaged over the samples. To see why this matters, choose one uniformly random point of an interval. A unit mass at that point is singular in each sample. Averaging gives uniform density over the interval.
 
 Theorem 2.7 eliminates this possibility for a concrete smooth random model. Each unit cell carries $m\ge1$ fixed linearly independent smooth profile pairs $(Q_j,P_j)$ with random amplitudes. The amplitudes can be correlated within a cell. The vectors in different cells are independent, with one common compactly supported law that dominates a multiple of a measure bounded by a product of $\theta$-Hölder laws, $\theta>1/2$. One uniform amplitude, or one amplitude with the middle-thirds Cantor law ($\theta=\log2/\log3$), per cell suffices. Even a mixture with atoms works. At almost every energy there is one channel, and its speed determines the full density. Whether averaging can create extra density in a different one-channel model is still open here.
+
+## What happens at zero?
+
+Theorem 2.8 on pages 16–17 of the reading copy gives a case where the density becomes unbounded near one specific energy. In each cell set $p=0$ and take $q_1$ to be a smooth nonnegative bump times an independent amplitude uniform on $[-1,1]$. The theorem allows more general bounded densities positive uniformly near zero. It uses an assumption beyond those of Theorem 2.7, so this calculation does not settle the Cantor case.
+
+At exactly zero the third-order equation can be solved using products of solutions of $y''+q_1y/4=0$. Choose the solutions decaying at the two ends. Write $m_-$ and $m_+$ for their slopes $y'/y$ at the observation point. Theorem 2.5 now identifies the left and right limits **at each fixed energy with positive exponent**. In this case their Green function is
+
+$$
+G_*=\frac{i}{2(m_--m_+)^2}.
+$$
+
+When the slopes nearly coincide the denominator is very small. To get $|G_*|>s$ their difference must be less than $1/\sqrt{2s}$ in absolute value. Once we fix the position and amplitude of the cell containing the observation point, the other cells on the two sides are independent. The slope difference has a continuous density positive at zero. That is why the chance of this event is asymptotic to a positive constant times $1/\sqrt s$.
+
+The value is finite almost surely but its imaginary part has infinite mean. Rescaling the Green measure around zero and applying Fatou's lemma gives $\nu((-h,h))/(2h)\to\infty$. This is compatible with pure absolute continuity. The mass in the shrinking interval tends to zero, yet its ratio to the interval length grows without bound. By Corollary 4.13 the harmonic mean of the speed there tends to zero. We have no pointwise rate for the speed.

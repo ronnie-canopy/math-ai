@@ -25,19 +25,22 @@ polynomial in alpha (the Dyson series F = sum_k alpha^k F_k, F_k' = K0 F_k + G F
      E|G|^l for l < 2 theta only on a regular parameter box, with a constant depending on the minor D; the tail
      P(|G| > s) of the whole model is measured anyway, at E = -0.7, 0.4, 0.7, 1.0. For the uniform law it approaches
      s^-2 from the heavy side: with 2 * 10^5 samples at E = -0.7 and 0.7 the fitted slope over the quantiles
-     0.99 .. 0.9999 is -1.87 at both, with local slopes from -1.73 to about -2, so the exponent 2 theta of the proof
-     appears to be attained. Hence the test asserts the mean slope over the four energies, with a tolerance of 0.3.
+     0.99 .. 0.9999 is -1.87 at both, with local slopes from -1.73 to about -2, as an empirical comparison only.
+     The test tracks the mean slope over the four energies, with a tolerance of 0.3.
      At E = 0 the free cell transfer is unipotent and the free Green function infinite; there the tail is about
-     s^-1/2 already at amplitude 1 (median 8.9, 0.999 quantile 1.7e6). E = 0 is the natural candidate for the
-     exceptional discrete set S of the theorem, where only Proposition 2.2(ii) is used. The values at E + i delta
+     s^-1/2 at amplitudes 1, 3 and 6 (s^-2 or lighter at E = 0.05). Test 1b checks rank loss: for p = 0 and z = 0 the
+     products of solutions of y'' + q1 y / 4 = 0 solve L_3 u = 0, the transfers lie in the symmetric square of
+     SL(2, R), and 12 cells have rank 3 (rank 8 for a bump in p). So 0 lies in the exceptional set S of the
+     theorem for the q1 model, where only Proposition 2.2(ii) is used. The values at E + i delta
      approach the real-energy value.
 None of this can see singular spectrum, which lives on a Lebesgue-null set of energies; it tests the mechanism of the
-proof and the sharpness of its exponent. Run time 281 s on the Mac (2026-12-18).
+proof and possible tail behavior. Run time 243 s on the Mac (2026-12-18).
 """
 
 import time
 
 import numpy as np
+import sympy as sp
 from scipy.integrate import solve_ivp
 
 DEG = 26
@@ -106,7 +109,9 @@ def test_lie(energy: float) -> None:
         t, x = coef[0], np.linalg.solve(coef[0], coef[1])
         assert np.abs(x.conj().T @ B0 + B0 @ x).max() < 1e-10  # X lies in su(1, 2)
         conj, cols = np.eye(3, dtype=complex), []
-        for _ in range(40):
+        # The first eight powers resolve the seven-dimensional span. By power 39
+        # cond(T^k) exceeds 1e16 and a relative SVD cutoff loses directions.
+        for _ in range(8):
             cols.append(realify(np.linalg.solve(conj, x @ conj)))
             conj = t @ conj
         sv = np.linalg.svd(np.array(cols), compute_uv=False)
@@ -120,15 +125,46 @@ def test_lie(energy: float) -> None:
             cols.append(realify(np.linalg.solve(m @ prefix, d @ prefix)))
             prefix = m @ prefix
         sv8 = np.linalg.svd(np.array(cols), compute_uv=False)
-        print(f"   {kind}: Taylor vs direct {err:.1e}; real span at alpha = 0 (40 conjugates): dimension {dim0}"
+        print(f"   {kind}: Taylor vs direct {err:.1e}; real span at alpha = 0 (8 conjugates): dimension {dim0}"
               f" (singular values {sv[6]:.2e}, {sv[7]:.2e}); 8 random cells: rank {np.sum(sv8 > 1e-9 * sv8[0])},"
               f" least singular value {sv8[-1]:.2e}")
-        assert dim0 <= 7 and sv8[-1] > 1e-8 * sv8[0]
+        assert dim0 == 7 and sv8[-1] > 1e-8 * sv8[0]
+
+
+def test_zero_energy() -> None:
+    """For p = 0 and z = 0 the transfers lie in the symmetric square of SL(2, R): dimension 3, so 0 is in S."""
+    xs = sp.symbols("x")
+    q, y1, y2 = (sp.Function(name)(xs) for name in ("q", "y1", "y2"))
+    rule = {y1.diff(xs, 2): -q * y1 / 4, y2.diff(xs, 2): -q * y2 / 4}
+
+    def d(f: sp.Expr) -> sp.Expr:
+        return sp.expand(f.diff(xs)).subs(rule)
+
+    u = y1 * y2
+    assert sp.simplify(d(d(d(u))) + q * d(u) + q.diff(xs) * u / 2) == 0  # products solve L_3 u = 0
+    for kind, expected in (("Q", 3), ("P", 8)):
+        coef = taylor(0.0, kind)
+        amps = np.random.default_rng(0).uniform(-1, 1, 12)  # own generator: keeps the later tests unchanged
+        pre, cols = np.eye(3, dtype=complex), []
+        for m, dm in zip(cells(coef, amps), sum(k * amps[:, None, None] ** (k - 1) * coef[k] for k in range(1, DEG + 1))):
+            cols.append(realify(np.linalg.solve(m @ pre, dm @ pre)))
+            pre = m @ pre
+        sv = np.linalg.svd(np.array(cols), compute_uv=False)
+        rank = int((sv > 1e-9 * sv[0]).sum())
+        print(f"   {kind}: E = 0, 12 cells at random amplitudes: rank {rank}, singular values "
+              + " ".join(f"{x:.1e}" for x in sv[:9]))
+        assert rank == expected
 
 
 def cantor(n: tuple[int, ...]) -> np.ndarray:
-    digits = RNG.integers(0, 2, n + (30,)) * 2
-    return 2 * (digits * 3.0 ** -np.arange(1, 31)).sum(-1) - 1  # middle-thirds Cantor law on [-1, 1]
+    # Bound temporary memory even for millions of amplitudes.
+    out = np.empty(int(np.prod(n)))
+    weights = 3.0 ** -np.arange(1, 31)
+    for offset in range(0, out.size, 65536):
+        part = out[offset:offset+65536]
+        digits = RNG.integers(0, 2, (part.size, 30))
+        part[:] = 4 * (digits * weights).sum(-1) - 1
+    return out.reshape(n)
 
 
 def to_ball(x: np.ndarray) -> np.ndarray:
@@ -180,14 +216,30 @@ def weyl_lines(coef: np.ndarray, left: np.ndarray, right: np.ndarray) -> tuple[n
         psi = np.einsum("sij,sj->si", cells(coef, left[:, j]), psi)
         psi /= np.linalg.norm(psi, axis=1, keepdims=True)
     chi = np.broadcast_to(QB[:, 0], (right.shape[0], 3)).astype(complex)
+    # F(conj z)^-1 = B0 F(z)^* B0 by the mixed Lagrange identity.
+    inverse = B0 @ coef.conj().transpose(0, 2, 1) @ B0
     for j in range(right.shape[1] - 1, -1, -1):
-        chi = np.linalg.solve(cells(coef, right[:, j]), chi[..., None])[..., 0]
+        chi = np.einsum("sij,sj->si", cells(inverse, right[:, j]), chi)
         chi /= np.linalg.norm(chi, axis=1, keepdims=True)
     return psi, chi
 
 
 def green_abs(psi: np.ndarray, chi: np.ndarray) -> np.ndarray:
     return np.abs(psi[:, 0]) * np.abs(chi[:, 0]) / np.abs(np.einsum("si,ij,sj->s", chi.conj(), B0, psi))
+
+
+def test_mixed_energy() -> None:
+    z = .7+.25j
+    left = np.array([[-.3, .2, -.9]])
+    right = np.array([[1.1, -.7, .5]])
+    psi, chi = weyl_lines(taylor(z, "Q"), left, right)
+    v = u = QB[:, 0].astype(complex)
+    for a, b in zip(left[0, ::-1], right[0, ::-1], strict=True):
+        v = direct(z, a, "Q") @ v
+        u = np.linalg.solve(direct(z.conjugate(), b, "Q"), u)
+    err = max(np.linalg.norm(psi[0]-v/np.linalg.norm(v)), np.linalg.norm(chi[0]-u/np.linalg.norm(u)))
+    print(f"   Mixed energy, direct left and right solves {err:.2e}")
+    assert err < 1e-10
 
 
 def test_tail(samples: int, length: int, amp: float) -> None:
@@ -206,7 +258,7 @@ def test_tail(samples: int, length: int, amp: float) -> None:
             slope = np.polyfit(np.log(s[2:]), np.log(1 - q[2:]), 1)[0]
             slopes.append(slope)
             print(f"   {law}, E = {e}: quantiles 0.9 .. 0.999 of |G(0,0,E+i0)|: " + ", ".join(f"{x:.3g}" for x in s)
-                  + f"; tail slope over the last three {slope:.2f} (proof: <= {-2 * theta:.2f})")
+                  + f"; tail slope over the last three {slope:.2f} (regular-box reference {-2 * theta:.2f})")
         print(f"   {law}: median convergence L vs 2L {conv:.1e}")
         assert conv < 1e-6 and np.mean(slopes) < -2 * theta + 0.3  # single slopes rest on about 20 values
     # E = 0, where the free cell transfer is unipotent and the free Green function is infinite: not covered pointwise.
@@ -231,6 +283,9 @@ def main() -> None:
     start = time.time()
     print("1. Lie algebra at alpha = 0 and at random amplitudes (E = 0.18)")
     test_lie(0.18)
+    test_mixed_energy()
+    print("1b. Energy zero for a bump in q1 alone: the symmetric square of SL(2, R)")
+    test_zero_energy()
     print("2. Sublevel volume of the proof, block of 8 cells, E = 0.18")
     test_sublevel(0.18, 4_000_000)
     print("3. Tail of |G(0,0,E+i0)| for the random model, amplitudes up to 6")

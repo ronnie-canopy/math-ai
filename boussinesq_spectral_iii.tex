@@ -45,6 +45,8 @@ spectrum of $H$ is $\R$ for all ergodic coefficients, of multiplicity three almo
 elsewhere, because no randomness localizes the channel of $i\partial^3$, all of whose waves move to the right.
 For smooth independent cells we prove pure absolute continuity and identify the density of states
 from the speed of the single channel. One amplitude per cell with the middle-thirds Cantor law suffices.
+For a second choice of law we prove an inverse square root tail for the boundary Green
+function at zero and unbounded density of states near zero.
 For operators of any odd order $n=2k+1$ we describe the spectrum at high energy, carry over the expansion of the diagonal
 Green's function and the trace formulas, and show that the absolutely continuous spectrum is $\R$ for all bounded smooth
 coefficients. For ergodic coefficients of odd order its multiplicity is $n-2r$ almost everywhere, where $r$ is the number of
@@ -90,13 +92,16 @@ its absolutely continuous spectrum contains the essential closure of that set, a
 coefficients are deterministic. Non-deterministic coefficients give absolutely continuous spectrum of multiplicity one,
 which is never empty.
 \item The chiral channel (Theorem~\ref{thm:chiral}): the absolutely continuous spectrum of $H$ is $\R$ for all ergodic
-coefficients. Where $\gamma>0$ the boundary values of the Weyl solutions are the two exponentially decaying solutions, the
+coefficients. At each fixed $E$ with $\gamma(E)>0$ the two Weyl lines converge almost surely
+to the solutions decaying at their respective ends. The
 solution of exponent $0$ is negative for $B$, and $\operatorname{Im}G_H(x,x,\lambda+i0)=|\psi_0(x)|^2/(2|B(\psi_0,\psi_0)|)$ away from the zeros of $\psi_0$;
 no randomness localizes the channel of $i\partial^3$, all of whose waves move to the right, as for the chiral channels of
 Ludwig, Schulz-Baldes and Stolz. The multiplicity is three almost everywhere on $\{\gamma=0\}$ and one elsewhere
 (Corollary~\ref{cor:mult3}).
 \item For smooth random cells Theorem~\ref{thm:cell} excludes singular spectrum.
 The proof uses transfers across at most 36 cells and allows a singular amplitude law.
+Theorem~\ref{thm:zerotail} treats zero energy for a bump in $q_1$ with a bounded
+amplitude density positive near zero.
 Corollary~\ref{cor:cubicdos} gives the density of states $1/(2\pi v)$ in terms of the chiral speed $v$
 and isolates the extra density that could arise on averaging singular measures in the general case.
 \item Operators of any odd order (Section~\ref{sec:odd}): the description of the spectrum at high energy carries
@@ -669,8 +674,8 @@ lines of jets of the solutions that decay exponentially at $-\infty$ and at $+\i
 proof), defined almost surely at each fixed $E$, and $\psi_0$ a nonzero solution whose jets are $B$-orthogonal to $L_-$ and $L_+$.
 \begin{enumerate}
 \item[(i)] $B$ vanishes on $L_-$ and on $L_+$, $B(L_-,L_+)\ne0$, $B(\psi_0,\psi_0)<0$, and $\psi_0$ has exponent $0$ at $\pm\infty$.
-\item[(ii)] For almost every such $E$ and $P$-almost every $\omega$, the boundary values $[v(E+i0)]$ and $[u(E+i0)]$ of the lines of
-Theorem~\ref{thm:kotani} are $L_-$ and $L_+$, in some order, and for every $x$
+\item[(ii)] For each fixed such $E$ and $P$-almost every $\omega$, the nontangential limits $[v(E+i0)]$ and $[u(E+i0)]$ of the lines of
+Theorem~\ref{thm:kotani} are $L_-$ and $L_+$ respectively, and for every $x$
 \[
 \operatorname{Im}G_{H_\omega}(x,x,E+i0)=\frac{|\psi_0(x)|^2}{2\,|B(\psi_0,\psi_0)|} .
 \]
@@ -687,20 +692,35 @@ $-\infty$ for $L_-$. A form of signature $(1,2)$ has no isotropic plane, so $B(L
 $L_-+L_+$; its $B$-orthogonal complement is a line on which $B$ is negative. The solutions with jets in $\mathcal V^+\cap\mathcal V^-$ of the
 proof of Proposition~\ref{prop:ip}(iii) are $B$-orthogonal to $L_+$ and $L_-$, so they span this line.
 
-(ii) By Fatou's theorem and Fubini's theorem, as in Step~4 of the proof of Theorem~\ref{thm:kotani}, for almost every $E$ and almost
-every $\omega$ the limits $\ell(\omega)=[v(E+i0,\omega)]$ and $[u(E+i0,\omega)]$ exist; they lie in the closure of $\mathbb D$, and since
-$v(\lambda,T_x\omega)$ is the jet at $x$ of $\psi_-(\cdot,\lambda,\omega)$, $\ell(T_x\omega)=\Phi(x,E,\omega)\ell(\omega)$ for all $x$. At $E$ the
-Oseledets theorem gives, for almost every $\omega$, the measurable invariant splitting $\C^3=L_-\oplus L_0\oplus L_+$, $L_0$ the line of
-the jets of $\psi_0$, on which $\frac1x\log|\Phi(x,E,\omega)e|$ tends to $\gamma$, $0$, $-\gamma$ as $x\to+\infty$ ($L_-$ has forward rate $\gamma$ by the two-sided splitting). Write a nonzero $e\in\ell(\omega)$ as $e_-+e_0+e_+$. The set of the components that are not zero is invariant, so constant
-almost surely. If it contained two, with rates $r>r'$, the ratio $\rho(\omega)\in(0,\infty)$ of the norms of the slower and of the faster
-component would satisfy $\rho(T_x\omega)\to0$ as $x\to\infty$, almost surely; but $\rho\circ T_x$ has the distribution of $\rho$, so
-$P(\rho>\delta)=P(\rho\circ T_x>\delta)\to0$ for every $\delta>0$, a contradiction. So $\ell(\omega)$ is one of $L_-$, $L_0$, $L_+$, and it is
-not $L_0$, on which $B$ is negative. The same holds for $[u]$. If both limits were the same line $L_\pm$, then, with first components not
-zero (almost surely, as in Step~4), $|G_{H_\omega}(0,0,E+i\varepsilon)|=|v_1||u_1|/|B(v,u)|\to\infty$, while the Herglotz function
-$G_{H_\omega}(0,0,\cdot)$ has finite boundary values almost everywhere; by Fubini this happens for almost no $(E,\omega)$. So the limits
-are $L_-$ and $L_+$, and $B(v,u)\to B(\ell_-,\ell_+)$ or its conjugate, which is not zero. In both cases
-$\operatorname{Im}G_{H_\omega}(x,x,E+i0)=\operatorname{Re}(\ell_{-,1}\overline{\ell_{+,1}}/B(\ell_-,\ell_+))$ at $x$, for $\ell_\pm$ spanning
-$L_\pm$. Now let $W(x)$ be the matrix with the jets of $\ell_-$, $\ell_+$, $\psi_0$ at $x$ as columns, $\mathbf B(x)$ the matrix of $B$ on jets
+(ii) Fix $E$ and a realization with the splitting in (i). Take a left Weyl solution
+$g$ at $z=E+i\delta$, $\delta>0$, with initial jet $v$ of Euclidean norm one,
+and let $f$ have initial jet $b$ spanning $L_-$. The Lagrange identities on
+$(-\infty,0)$ give
+\[
+ B(v,v)=2\delta\|g\|_2^2,\qquad
+ |B(v,b)|\le\delta\|g\|_2\|f\|_2 .
+\]
+Here and below the norms are on the indicated half-line. The mixed identity
+has no term at infinity since both jets decay there. Complete $b$ to a basis
+$b,c,d$ with $c$ null, $B(c,b)=1$ and $d$ orthogonal to both with $B(d,d)=-1$.
+For $v=r b+s c+t d$ we have $s=B(v,b)$ and
+\[
+ 2\delta\|g\|_2^2+|t|^2=2\operatorname{Re}(r\bar s)
+          \le C\delta\|g\|_2 .
+\]
+Thus $\|g\|_2$ stays bounded, $s=O(\delta)$ and $t=O(\sqrt\delta)$.
+This proves convergence to $L_-$. The same argument on $(0,\infty)$ at
+$\bar z$ gives convergence to $L_+$. The constants may depend on $E$ and the realization.
+The argument also works for nontangential approach since $|z-E|=O(\delta)$.
+
+Finite-interval transfer gives convergence of the lines at every $x$.
+The denominator in Lemma~I.\ref{I-lem:weyl}(iii) is nonzero in the limit by (i).
+In particular, for real-energy solutions with jets $\ell_\pm$ spanning $L_\pm$,
+\[
+ G_{H_\omega}(x,x,E+i0)
+   =i\,\ell_{-,1}(x)\overline{\ell_{+,1}(x)}/B(\ell_-,\ell_+).
+\]
+Now let $W(x)$ be the matrix with the jets of $\ell_-$, $\ell_+$, $\psi_0$ at $x$ as columns, $\mathbf B(x)$ the matrix of $B$ on jets
 (Lemma~I.\ref{I-lem:lagrange}), and $K=W^*\mathbf BW$, which by (i) is constant with entries $K_{12}=\overline\beta$, $K_{21}=\beta$,
 $K_{33}=B(\psi_0,\psi_0)$, $\beta=B(\ell_-,\ell_+)$, and the others zero. Then $\mathbf B^{-1}=WK^{-1}W^*$, and the $(1,1)$ entry of
 \[
@@ -716,10 +736,9 @@ Proposition~\ref{prop:ip}(iv).
 
 So $H$ with ergodic coefficients has no Anderson localization: whatever the randomness, one channel conducts at almost every
 energy. The splitting of (i) and the formula of (ii) are those of Theorem~I.\ref{I-thm:ac}(ii), (v) ($L_-=K^u$, $L_+=K^{ss}$, $\psi_0$
-spanning $K^c$), there for every $|\lambda|\ge CM^3$ and bounded coefficients, here for almost every energy with $\gamma>0$ and ergodic
+spanning $K^c$), there for every $|\lambda|\ge CM^3$ and bounded coefficients, here almost surely at each fixed energy with $\gamma>0$ and ergodic
 coefficients. For Schr\"odinger operators the same computation, with the Wronskian in place of $B$ and no third line, gives
-$\operatorname{Im}G=0$ where $\gamma>0$, in agreement with the theorem of Ishii and Pastur. The proof does not show which of $[v]$ and $[u]$
-tends to $L_-$; at high energy it is $[v]$ (Theorem~I.\ref{I-thm:ac}(iv)), and for coefficients of period one too (the Floquet solutions).
+$\operatorname{Im}G=0$ where $\gamma>0$, in agreement with the theorem of Ishii and Pastur. The exceptional null set of realizations in (ii) may depend on the energy.
 Theorem~\ref{thm:kotani}(iv) is contained in (iii) except at high energy, where Theorem~I.\ref{I-thm:ac} gives more: the spectrum there is
 purely absolutely continuous, with an explicit eigenfunction expansion. Whether $H_\omega$ has point spectrum, embedded in the absolutely continuous spectrum, is open in general. Theorem~\ref{thm:cell} below gives a class without singular spectrum. By
 Proposition~\ref{prop:ip}(ii) no fixed energy is an eigenvalue, almost surely.
@@ -728,7 +747,8 @@ Proposition~\ref{prop:ip}(ii) no fixed energy is an eigenvalue, almost surely.
 Proved above; added on 2026-12-17. The paper of Ludwig, Schulz-Baldes and Stolz \cite{LSS13}, read on 2026-12-17
 (arXiv:1212.0322: the introduction and Section~5), and that of Sadel and Schulz-Baldes \cite{SSB10}, read on the same day (arXiv:0902.1935: Section~1 and
 the statement of Theorem~4), are the models: there the forced vanishing exponents of $U(N,M)$ are said to give absolutely continuous
-spectrum through Kotani theory, and no proof is written out for $M\ne N$. The proof above uses the invariance of the boundary
+spectrum through Kotani theory, and no proof is written out for $M\ne N$. On 2026-12-18 the mixed Lagrange identity gave the ordered
+limits at each fixed energy of positive exponent. The proof uses the geometry of null
 lines and the zero entry of $\mathbf B^{-1}$ instead. Kotani theory for higher-order scalar operators and the physics literature on
 chiral edge channels were not searched further. The script \texttt{check\_chiral.py}, in the folder \texttt{spectral/checks}, tests: (A)
 Exact, in rational arithmetic, for three values of $q_1$ and null jets: $B(\psi_0,\psi_0)<0$ and the identity of the proof. (B)
@@ -798,6 +818,13 @@ Indeed an interval of length between $3^{-n-1}$ and $3^{-n}$ meets at most two
 level-$n$ intervals of mass $2^{-n}$, giving $\theta=\log 2/\log 3$. In either case
 the rest of the law can have atoms.
 
+The exceptional set $S$ of the proof can be nonempty. If every $P_j$ vanishes, the equation at
+$E=0$ is $u_{xxx}+q_1u_x+\frac12q_{1,x}u=0$. Its solutions are spanned by the products of two
+solutions of $y_{xx}+\frac14q_1y=0$, so every cell transfer at $E=0$ lies in a three-dimensional
+subgroup, the symmetric square of $SL(2,\R)$. Then $0\in S$ for every parameter law, and at
+this energy Proposition~\ref{prop:ip}(ii) excludes an eigenvalue. Theorem~\ref{thm:zerotail}
+below describes the boundary value for a particular class of laws.
+
 \begin{proof}
 \emph{A regular block.} Use jets $(u,u',u''+q_1u/2)$ and
 write $A=e_{12}+e_{23}$, $X=A^T$, $Y=i e_{31}$, with $e_{jk}$ the matrix units.
@@ -819,9 +846,10 @@ values, and hence by $G$, by finite dimensionality. For a product $G(t)$ whose p
 vary along a curve, $S_\infty$ is therefore invariant under conjugation by $G(0)^{-1}G(t)$,
 and differentiating at $t=0$ gives $[G(0)^{-1}G'(0),S_\infty]\subset S_\infty$. These
 elements span $S_\infty$, so $S_\infty$ is a Lie algebra. The span over all parameter values
-is needed here: at the single value zero the directions are the conjugates of one matrix by
-powers of the free transfer, and for $m=1$ their real span has dimension at most seven
-(four and two for the bumps tested in \texttt{check\_cell\_stress.py}).
+is essential. When $m=1$, at zero amplitude the directions are conjugates of
+one matrix by powers of the free transfer. At small nonzero energy their span has
+dimension at most seven, since conjugation fixes both diagonal directions in the
+eigenbasis below and the orbit contributes only one diagonal component.
 
 For all sufficiently small $E>0$ this algebra has dimension eight. To see this,
 put $T=F(E,0)=\exp(A-EY)$ and use the eigenbasis $(1,\lambda_j,\lambda_j^2)^T$
@@ -954,20 +982,119 @@ The earlier \texttt{check\_random\_cell.py} checks eight directions in one cell
 and compares the Green formula with free-tail matching. Neither tests almost-sure
 spectral type. Sadel and Schulz-Baldes \cite[Theorem~1 and introduction]{SSB10}
 treat a random Dirac model with time reversal symmetry and random point interactions.
-On 2026-12-18 Claude reviewed the proof, and \texttt{check\_cell\_stress.py} tests it for one
-amplitude per cell, a bump in $q_1$ or in $p$. The Lie-algebra step first used the directions at
-the chosen parameter values only. At amplitude zero these span four (bump in $q_1$) and two (bump in $p$)
-of the eight dimensions, so the step now spans over all parameter values. Eight cells at random
-amplitudes have rank eight. For a block of eight cells at $E=0.18$ the probability that
-$|1-u^*\zeta|\le t$ has log-log slopes $1.8$ to $2.1$ for the uniform law and $1.8$ to $2.3$ for the
-Cantor law ($2\theta=2$ and $1.26$), for $t$ between $10^{-3}$ and $10^{-2}$ times the median.
-The power $t^{2\theta}$ sets in only below the square of the spread of $\zeta$; at $E=1$ and $2.5$ that
-is about $10^{-6}$, out of reach. For amplitudes up to $6$ the tail of $|G_H(0,0,E+i0)|$ at four energies
-falls like $s^{-1.7}$ to $s^{-2.2}$ for the uniform law; with $2\cdot10^5$ samples at $E=\pm0.7$ the fitted slope
-is $-1.87$, with local slopes approaching $-2$, so the exponent $2\theta$ appears to be attained. At $E=0$,
-where the free cell transfer is unipotent, the tail is about $s^{-1/2}$; it is the natural candidate for the
-exceptional set $S$. These tests concern the mechanism of the proof, not the spectral type.
+At $E=0.18$ the script \texttt{check\_cell\_stress.py} finds rank seven at
+zero amplitude and eight at random amplitudes for both single bumps. At zero
+energy twelve varied cells give ranks three and eight for the $q_1$ and $p$ bumps
+respectively. At nonreal energy the mixed transfer agrees with separate solves
+at $z$ and $\bar z$ to $5\cdot10^{-14}$. In eight cells at $E=0.18$ the fitted
+sublevel slopes range from $1.8$ to $2.3$ for uniform and Cantor laws.
+These slopes establish no optimal exponent. The estimate on regular boxes gives
+no uniform bound on the tail over the whole parameter law.
 Independent proof review and a priority search remain open.
+\end{status}
+
+\subsection*{The exceptional energy in the symmetric square}
+
+\begin{theorem}\label{thm:zerotail}
+In Theorem~\ref{thm:cell} take $p=0$, $q_1=a\beta$ on each cell, with
+$0\le\beta\in C_c^\infty(0,1)$ nonzero. Suppose the compactly supported amplitude
+law has a bounded density bounded below by a positive constant on a neighbourhood
+of zero. Then $\gamma(0)>0$ and, almost surely,
+$G_*=G_{H_\omega}(0,0,0+i0)$ exists and is finite. For some $0<C_*<\infty$,
+\[
+ \lim_{s\to\infty}\sqrt{s}\,P\{|G_*|>s\}=C_*,
+ \qquad
+ \lim_{\delta\downarrow0}\operatorname{Im}\mathbb E G_{H_\omega}(0,0,i\delta)=+\infty .
+\]
+In particular the density of states, though absolutely continuous, has
+$\lim_{h\downarrow0}\nu((-h,h))/(2h)=+\infty$.
+\end{theorem}
+
+\begin{proof}
+Write $T(a)$ for the transfer of $y''+a\beta y/4=0$ in the coordinates
+$(y,y')$. The closed group generated by the support contains the free
+shear $T(0)$, so is noncompact. Variation at zero gives
+$\operatorname{tr}T(a)=2-(a/4)\int_0^1\beta+O(a^2)$
+by inserting the lower-left entry $-\beta/4$ between the free transfers.
+Hence some small positive $a$ in the support gives an elliptic matrix with
+rotation angle irrational in units of $\pi$. Its projective action is conjugate
+to an irrational rotation, so there is no invariant finite nonempty set.
+The log moment is finite by compactness. F\"urstenberg's theorem
+\cite[Theorem~2.9]{Da11} gives a positive top exponent. At zero energy
+the cubic transfer is the symmetric square, since the jet of $y^2$ is
+$(y^2,2yy',2(y')^2)$ in the coordinates of Theorem~\ref{thm:cell}.
+The cubic exponent is twice the positive exponent, unchanged by bounded
+partial cells.
+
+Let $y_-$ and $y_+$ be real solutions of the second-order equation decaying
+at the left and right ends respectively, supplied by the multiplicative ergodic
+theorem. At a cell boundary their lines are determined by the cells strictly
+to the left and to the right respectively, by uniqueness of the decaying
+directions. The two angular laws on $\R/\pi\mathbb Z$ are stationary under
+random $T(a)$ and $T(a)^{-1}$ respectively. Each has full support, since its
+closed support is mapped into itself by every matrix in the corresponding
+support, including the irrational rotation in conjugate coordinates.
+
+Both angular laws have bounded densities positive almost everywhere.
+Indeed for unit initial data the outgoing angle $\vartheta=\arg(y(1)+iy'(1))$
+satisfies
+\[
+ \partial_a\vartheta
+   =-\frac{\int_0^1\beta(x)y(x)^2\,dx}{4(y(1)^2+y'(1)^2)}
+\]
+by differentiating the Wronskian. The derivative has magnitude bounded
+above and away from zero on the amplitude interval spanning the support,
+uniformly in the incoming angle, by compactness and uniqueness. The same holds
+for the inverse action by implicit differentiation. Thus one random step has
+bounded angular density, allowing for a uniformly bounded number of turns.
+For any target angle take its preimage at $a=0$. For input in a small
+neighbourhood of this preimage the transition density is bounded below on
+a common neighbourhood of the target, since the amplitude density is bounded
+below near zero. Full support and stationarity prove positivity.
+
+Condition on the phase and the amplitude of the cell containing zero, denoting
+this information by $\mathcal F$. Transport the left and right directions from
+the respective ends of that cell to zero. They remain conditionally independent,
+with bounded positive angular densities since the partial transfers and their
+inverses are uniformly bounded. Thus the slopes $m_\pm=y_\pm'(0)/y_\pm(0)$
+are finite almost surely and have conditional densities $h_\pm(t)$ bounded
+by $C/(1+t^2)$. Their squares as solutions, $y_\pm^2$, span the cubic
+decaying lines. The pairing of their jets is twice the squared Wronskian.
+Theorem~\ref{thm:chiral}(ii) at the fixed energy zero now gives
+\[
+ G_*=\frac{i}{2(m_--m_+)^2},\qquad
+ C_*=\sqrt2\,\mathbb E\int_\R h_-(t)h_+(t)\,dt .
+\]
+Indeed the conditional density of the difference is continuous by translation
+continuity in $L^1$ and boundedness of the other factor. Integrate it on
+$|t|<(2s)^{-1/2}$ and use dominated convergence. Positivity gives $C_*>0$.
+
+Since $G_*$ is positive imaginary, its imaginary part has infinite mean.
+Fatou's lemma gives the second limit. To pass to intervals, fix a realization
+with the nontangential limit and put $\mu_h(A)=\nu_\omega(hA)/h$.
+The measures $(1+t^2)^{-1}d\mu_h(t)$ on the one-point compactification of
+$\R$ have bounded masses as $h\downarrow0$, by the imaginary part at $ih$.
+For every $z=x+iy$ with $y>0$, integration of the continuous function
+\[
+     \frac{y(1+t^2)}{(t-x)^2+y^2},\qquad\text{with value }y\text{ at infinity},
+\]
+against them gives $\operatorname{Im}G_{H_\omega}(0,0,hz)$ up to a linear
+term $O(hy)$. The limit is $\operatorname{Im}G_*$. By uniqueness in the
+Herglotz representation every weak limit is therefore
+$(\operatorname{Im}G_*/\pi)\,dt/(1+t^2)$ with no mass at infinity, since an
+atom there would give a linear term. Thus $\mu_h((-1,1))/2\to\operatorname{Im}G_*/\pi$.
+Fatou's lemma again, using $\nu=\mathbb E\nu_\omega$, gives the last limit.
+\end{proof}
+
+\begin{status}
+Added on 2026-12-18 after \texttt{check\_cell\_stress.py}.
+The script \texttt{check\_zero\_tail.py}
+checks the pairing exactly and compares the square with a direct cubic transfer
+to $2\cdot10^{-14}$. For 160 random cells on each side the relative Green error
+against the slope formula is below $9\cdot10^{-8}$ at height $10^{-9}$.
+Independent Cauchy slopes check the normalization only. The computations
+do not establish the infinite-volume limit. The positivity criterion in
+\cite[Theorem~2.9]{Da11} was checked. Priority remains open.
 \end{status}
 
 \section{Operators of any odd order}\label{sec:odd}
@@ -2068,7 +2195,11 @@ $0.26$, $0.24$, $0.21$ at $E=0.45$ ($r=2$), for $\varepsilon=0.02,\dots,0.0025$,
 literature; we did not find the argument of the theorem in \cite{KS88}, and the search after it is incomplete (2026-12-17:
 \cite[Proposition~8 and Theorem~4]{SSB10} read in arXiv:0902.1935; \cite{OC22}, Sections~1 and~3 and the start of Section~4 read; Sadel's
 Herman--Avila--Bochi formula for $U(c,d)$ cocycles, arXiv:1307.8414, abstract only; nothing found for odd order or for unequal signature; MathSciNet not
-searched). Novelty
+searched). On 2026-12-18 the 92 works citing \cite{KS88} listed by OpenAlex were screened by title, and
+\cite{BST26} and \cite{WZZ26} were read: again nothing for odd order or unequal signature. For block Jacobi
+operators, of balanced signature, Wang, Zhang and Zhou \cite[Theorem~1.2]{WZZ26} show that a maximal spectral measure
+restricted to the energies where all exponents are positive is carried by a set of zero capacity. In odd order a zero
+exponent is always present, so that set is empty, in accordance with Theorem~I.\ref{I-thm:acmult}. Novelty
 not checked.
 \end{status}
 
@@ -2782,6 +2913,11 @@ also gives no mass to the density-one points of $A$. These exhaust $A$ up to a n
 The remaining claims follow by positivity and Theorem~\ref{thm:cell}.
 \end{proof}
 
+In the model of Theorem~\ref{thm:zerotail}, the harmonic mean speed on $(-h,h)$
+is $2h/(2\pi\nu((-h,h)))$ and tends to zero. Thus $v$ is positive almost
+everywhere and has essential infimum zero in every neighbourhood of zero.
+This gives no pointwise power law for $v(E)$.
+
 For the free cubic $v=3|E|^{2/3}$ and $d\nu/dE=|E|^{-2/3}/(6\pi)$, as required.
 The diagonal Green function already has a nonzero real part in this example.
 The argument on $A$ therefore does not settle whether $\rho_{\rm ac}$ vanishes for
@@ -2812,10 +2948,12 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{BH} H. Behncke and D. B. Hinton, \emph{Eigenfunctions, deficiency indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 425--449. doi:10.1112/plms/pdn002.
 \bibitem{BH13} H. Behncke and D. B. Hinton, \emph{Spectral theory of higher order differential operators by examples}, J. Spectr. Theory \textbf{3} (2013), 361--398. doi:10.4171/JST/48.
+\bibitem{BST26} B. Berm\'udez-C\'ardenas, C. Sadel, and A. Taarabt, \emph{Multiplicity criteria for the absolutely continuous spectrum of finite hopping Hermitian operators}, arXiv:2611.24407.
 \bibitem{Bo08} J. Bochi, \emph{The multiplicative ergodic theorem of Oseledets}, lecture notes, May 27, 2008.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
 \bibitem{CS83} W. Craig and B. Simon, \emph{Subharmonicity of the Lyaponov index}, Duke Math. J. \textbf{50} (1983), 551--560.
+\bibitem{Da11} D. Damanik, \emph{A short course on one-dimensional random Schr\"odinger operators}, arXiv:1107.1094.
 \bibitem{DMY24} D. Damanik, T. Malinovitch and G. Young, \emph{What is ballistic transport?}, arXiv:2403.19618.
 \bibitem{DT02} D. Damanik and S. Tcheremchantsev, \emph{Power-law bounds on transfer matrices and quantum dynamics in one dimension}, arXiv:math-ph/0206025.
 \bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
@@ -2850,6 +2988,7 @@ an odd order}, Integral Equations Operator Theory \textbf{82} (2015), 301--337. 
 \bibitem{Si82} B. Simon, \emph{Schr\"odinger semigroups}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 447--526.
 \bibitem{Si83} B. Simon, \emph{Kotani theory for one dimensional stochastic Jacobi matrices}, Comm. Math. Phys. \textbf{89} (1983), 227--234.
 \bibitem{Th72} D. J. Thouless, \emph{A relation between the density of states and range of localization for one dimensional random systems}, J. Phys. C \textbf{5} (1972), 77--81.
+\bibitem{WZZ26} Z. Wang, B. Zhang, and Q. Zhou, \emph{The ultimate Ishii--Pastur theorem for whole-line ergodic block Jacobi operators}, arXiv:2607.25808.
 \bibitem{Ya15} D. R. Yafaev, \emph{Spectral and scattering theory for differential and Hankel operators}, preprint, 2015. arXiv:1511.04683.
 \end{thebibliography}
 

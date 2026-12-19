@@ -102,3 +102,18 @@ For $0\le h\le1$ Fatou for $h$ and $1-h$ exhausts the total mass by unitarity. T
 ## Checks and scope
 
 [check_strip_velocity.py](../spectral/checks/check_strip_velocity.py) uses a direct sum and a period-three model whose symmetric blocks do not commute. Both have one growing and one decaying direction at the tested energies. Flux agrees with the differentiated Bloch speeds to $3\cdot10^{-10}$. The two-site density differs from two-height extrapolation by at most $4\cdot10^{-8}$, and a separate Bloch resolvent integral checks the projection sign. These periodic tests address normalization only. Periodic block transport is already covered by [Damanik, Lukic and Yessen, Theorem 1.6](https://arxiv.org/pdf/1407.5067). The scope to check for priority is general ergodic blocks at mixed multiplicity. The proof here does not treat variable or singular hopping.
+
+## Audit, 18 December 2026 (Claude)
+
+No error found. The argument follows Part III, 4.10–4.12, closely, with Kotani–Simon Theorem 7.2 supplying the rank.
+
+Checked by hand:
+- $\Phi^*B\Phi=B$ for identity hopping and real symmetric $V$; $P$ and $P^\dagger$ transform by similarity, so $K(T^n\omega)=\Phi_nK\Phi_n^*$; $2KB=P+P^\dagger-I$ from the definitions and $BLB=I-L$.
+- The flux identity $w_n^*Bw_n-w_{n-1}^*Bw_{n-1}=-2\sigma\delta\|u_n\|^2$ and the mixed identity $J(a_n-a_{n-1})=-\sigma\delta y_n^*u_n$; with a source the extra term is $i\,y_n^*g_n$.
+- The limit equation $Ja'=-s\sigma a$ selects $b_k>0$ for data decaying to the right at $E+i0$. Free case $d=1$: $b=-2\sin k=dE/dk$ and $K_{00}=1/(2|\sin k|)=\operatorname{Im}G(0,0,E+i0)$, so the sign and the factor of the density formula are right.
+- The profile coefficients $i\sigma c_k/|b_k|$ on both sides, its squared norm $\sum|c_k|^2/(2|b_k|)$, the channel integral, and the commutator bound.
+- Citations: Kotani and Simon, CMP 119 (1988), Theorem 7.2 on pp. 425–426 (read in literature/web/ks88): $S_j$ is the essential support of a.c. spectrum of multiplicity $2j$. Damanik, Lukic and Yessen, arXiv:1407.5067, Theorem 1.6 (read): periodic block Jacobi matrices, $X(t)\psi/t\to Q\psi$ with $\ker Q=0$.
+
+Tested: Section 1 on random non-periodic symmetric blocks in a box of 601 sites at two nonreal energies ([check_strip_velocity.py](../spectral/checks/check_strip_velocity.py), errors about $10^{-16}$). This also fixes the convention for $R_{10}$: the order of sites is $(1,0)$ in both rows and columns.
+
+For an expert, the compressed steps: the Birkhoff argument on the skew product with Haar measure (forward and backward means agree, $M>0$); the discarded-direction quantity $D_N\to0$ and its use on the window (endpoint terms, Cauchy–Schwarz against $\mathbb E[D_N\operatorname{tr}K]$); and the Plancherel step of Section 3 carried over from the scalar note. Priority was not searched beyond Damanik–Lukic–Yessen.
