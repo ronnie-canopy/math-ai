@@ -79,3 +79,27 @@ Uncommitted at the time of writing; the last commit is dfb7de7.
   academia. Commit or push only when RD asks.
 - **Recommended next step.** Commit this state (when RD asks); then the Dyson-singularity priority check for III.2.8;
   then direction 1 above (the rate of $\nu((-h,h))$).
+
+### 2026-12-18 · Claude (Opus 5.5), direction 1: the rate at zero
+
+Committed state before this entry: 15f133c (pushed). This session's work is uncommitted at the time of writing.
+
+- **New in Part III** (no earlier number changed): Conjecture 2.9 (`conj:zerodos`), $\nu((-h,h))\sim2K\sqrt h$ with
+  $K=\lim(2\varepsilon)^{-1}\mathbb E[N^{-1/2};|\Delta|<\varepsilon]$, $N=N_-+N_+$ the quartic integrals of the
+  normalized decaying Schrödinger solutions; Remark 2.10 (`rem:zerodos`): the residue at $\Delta=0$ ($y^2$ is an
+  eigenfunction of $H$ at 0), the approximation $G\approx i/(2\Delta^2-izN)$, Schrödinger eigenvalues near 0 as
+  resonances at $-2i\varepsilon^2/\|\varphi\|_4^4$, and the contrast with the Dyson singularity (Krishna–Bhatt,
+  arXiv:2107.08518, Section 2 read). Introduction updated. `tools/tex2html.py` renders conjectures.
+- **Checked.** `spectral/checks/check_zero_dos.py` (197 s, ALL PASS): residue ratio 1/2 to 2e-5 on four tuned
+  samples; the approximation sample by sample on 20000 samples at $h=10^{-6},10^{-8}$ on both axes and at the middle
+  of a cell (mean differences within statistical error, median relative difference 3e-5); $K=0.189\pm0.002$ at $x=0$,
+  averaged over the cell, $0.190$ at $x=1/2$; direct $\sqrt h\,\mathbb E\operatorname{Im}G(ih)=0.423\pm0.018$ at
+  $h=10^{-6}$ against 0.421. Part III builds cleanly (55 pages); page 20–21 inspected; ruff clean.
+- **Unverified.** Everything beyond the residue. The missing step: the approximation with an error that can be
+  integrated, plus a joint density of $(\Delta,N)$ (smoothing in the amplitudes of the cells next to 0, as in the
+  proof of III.2.8). The Karamata Tauberian theorem in Remark 2.10 is quoted without a checked reference.
+  Priority: only the introduction of Krishna–Bhatt was read; Dyson 1953 and Eggarter–Riedinger 1978 not read.
+- **Recommended next step.** Try to prove the conjecture, starting with two-sided bounds
+  $c\sqrt h\le\nu((-h,h))\le C\sqrt h$. On the imaginary axis everything is real ($L_3u=\pm hu$), so a lower bound
+  $D(ih)\ge c(\Delta^2+hN)$ and an upper bound on a large-probability event would suffice with the conditional density
+  of $\Delta$ from the proof of III.2.8. Then the Dyson-literature priority check through Lotfi Hermi's MathSciNet.

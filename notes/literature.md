@@ -448,3 +448,10 @@ Not yet read: Kotani 1984 (Taniguchi Symposium) and Kotani 1997 (equality k_ac =
   is probably the Dyson singularity of the density of states at the band centre of random off-diagonal (chiral)
   models, and density-of-states singularities at special energies of random Sturm-Liouville equations. Nothing of this
   literature was read; do not cite it from memory.
+- Krishna and Bhatt, "Beyond the universal Dyson singularity for 1-D chains with hopping disorder", arXiv:2107.08518
+  (literature/web/arxiv_2107_08518): Section 2 read by Claude on 2026-12-18. It quotes the Dyson form
+  rho(E) ~ 1/|E ln^3 |E|| (Eggarter and Riedinger, Phys. Rev. B 18 (1978), not read) with a localization length
+  ~ |ln |E||. Cited in Remark III.2.10 only for this contrast: there gamma(0) -> 0, here gamma(0) > 0 and the
+  conjectured rate (Conjecture III.2.9) is the pure power |E|^-1/2. Still not read: Dyson 1953, Eggarter-Riedinger,
+  any work on density-of-states singularities of random Sturm-Liouville or higher-order equations at special energies.
+  A web search on 2026-12-18 for random third-order operators and symmetric squares found nothing relevant.

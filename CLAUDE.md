@@ -114,7 +114,8 @@ and the recommended next step. Keep the directions at its top current. Do not ov
     e_3; Proposition 5.4: small coefficients, to first order mu_n(x) runs on an ellipse whose foci are the two zeros of E_M (5);
     non-self-adjoint (6).
   - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
-    {gamma = 0} 2.6, random cells 2.7 (pure a.c., 2026-12-18) (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
+    {gamma = 0} 2.6, random cells 2.7 (pure a.c., 2026-12-18), zero energy 2.8, Conjecture 2.9 (nu((-h,h)) ~ 2K sqrt h; Schroedinger
+    eigenvalues near 0 become resonances of H) (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
     ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
     Proposition 4.4: the intermediate cases reduced to a rate of the central exponents; Lemma 4.5: the Weyl spaces carry the
     largest exponents (Re w = T), Gamma/eps is monotone in an analytic (Herglotz) normalization, eps*a is monotone; Proposition 4.6:
@@ -205,6 +206,9 @@ and the recommended next step. Keep the directions at its top current. Do not ov
 - III.2.8 gives the inverse square root tail at E = 0 for a nonnegative bump in q_1 alone under the
   stronger density hypothesis. The symmetric density of states diverges there. By III.4.13 the harmonic
   mean speed tends to zero. The rate and general one-channel equality remain open.
+- Conjecture III.2.9 (2026-12-18): nu((-h,h)) ~ 2K sqrt(h), K = 0.189 for amplitudes uniform on [-1, 1]; Remark
+  III.2.10 gives the resonance mechanism; check_zero_dos.py. Proof missing: the approximation G = i/(2 Delta^2 - i z N)
+  with an integrable error and a joint density of (Delta, N).
 - notes/speed-envelope.md proves the optimal square-root exponent for a two-site change in L² of the ensemble.
   notes/strip-velocity.md proposes a proof for real symmetric blocks with identity hopping using Kotani–Simon 7.2;
   Claude audited it on 2026-12-18 (no error found; three compressed steps listed there for an expert).

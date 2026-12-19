@@ -102,6 +102,8 @@ Ludwig, Schulz-Baldes and Stolz. The multiplicity is three almost everywhere on 
 The proof uses transfers across at most 36 cells and allows a singular amplitude law.
 Theorem~\ref{thm:zerotail} treats zero energy for a bump in $q_1$ with a bounded
 amplitude density positive near zero.
+Conjecture~\ref{conj:zerodos} gives the rate: $\nu((-h,h))\sim2K\sqrt h$, from the
+eigenvalues of $-\partial^2-q_1/4$ near zero, which become resonances of $H$.
 Corollary~\ref{cor:cubicdos} gives the density of states $1/(2\pi v)$ in terms of the chiral speed $v$
 and isolates the extra density that could arise on averaging singular measures in the general case.
 \item Operators of any odd order (Section~\ref{sec:odd}): the description of the spectrum at high energy carries
@@ -1095,6 +1097,86 @@ against the slope formula is below $9\cdot10^{-8}$ at height $10^{-9}$.
 Independent Cauchy slopes check the normalization only. The computations
 do not establish the infinite-volume limit. The positivity criterion in
 \cite[Theorem~2.9]{Da11} was checked. Priority remains open.
+\end{status}
+
+Theorem~\ref{thm:zerotail} shows that $\nu((-h,h))/(2h)$ diverges, but not how fast.
+The next statement gives a rate and a constant. In the notation of the proof put
+$\Delta=m_--m_+$ and
+\[
+ N=N_-+N_+,\qquad
+ N_-=\int_{-\infty}^0\Big(\frac{y_-}{y_-(0)}\Big)^4dx,\qquad
+ N_+=\int_0^\infty\Big(\frac{y_+}{y_+(0)}\Big)^4dx .
+\]
+
+\begin{conjecture}\label{conj:zerodos}
+In the model of Theorem~\ref{thm:zerotail}, the limit
+$K=\lim_{\varepsilon\downarrow0}(2\varepsilon)^{-1}\,\mathbb E\big[N^{-1/2};\,|\Delta|<\varepsilon\big]$
+exists, $0<K<\infty$, and
+\[
+ \lim_{h\downarrow0}\sqrt h\,\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ih)=\frac{\pi}{\sqrt2}\,K,
+ \qquad
+ \lim_{h\downarrow0}\frac{\nu((-h,h))}{\sqrt h}=2K .
+\]
+So the density of states behaves like $(K/2)|E|^{-1/2}$ near zero.
+\end{conjecture}
+
+\begin{remark}\label{rem:zerodos}
+The two limits are equivalent. The integral of $h/(E^2+h^2)$ against $\nu$ depends only on the function
+$t\mapsto\nu((-\sqrt t,\sqrt t))$. The second limit gives the first by integration by parts. The converse is a
+Tauberian theorem of Karamata type for Stieltjes transforms. Its constant is
+$\Gamma(\frac54)\Gamma(\frac34)=\pi/(2\sqrt2)$.
+
+The conjecture rests on the following picture. Suppose $\Delta=0$, so that $y_-$ and $y_+$ are multiples of one
+solution $y$ that decays at both ends. Then $y^2$ is an eigenfunction of $H_\omega$ in $L^2$ with eigenvalue $0$.
+The spectral theorem gives
+\[
+ G_{H_\omega}(0,0,z)=-\frac{y(0)^4}{z\int_\R y^4}+O(1).
+\]
+For small $\Delta$ and small $z$ this pole and the value $i/(2\Delta^2)$ of
+Theorem~\ref{thm:zerotail} combine into
+\begin{equation}\label{eq:zerolorentz}
+ G_{H_\omega}(0,0,z)\approx\frac{i}{2\Delta^2-izN}.
+\end{equation}
+Let $S=-\partial^2-q_1/4$. An eigenvalue $\varepsilon$ of $S$ near zero, with eigenfunction $\varphi$ normalized in $L^2$,
+gives $\Delta\approx\varepsilon/\varphi(0)^2$, so \eqref{eq:zerolorentz} has its pole at
+$z=-2i\varepsilon^2/\|\varphi\|_4^4$. The eigenvalue of $S$ becomes a resonance of $H_\omega$ at a depth of order
+$\varepsilon^2$. The eigenvalues of $S$ have a bounded positive density near zero, namely the density of $\Delta$
+at $0$. So the energy scale of $H_\omega$ is the square of a variable with a bounded density, and the density of
+states acquires the factor $|E|^{-1/2}$. Integrating \eqref{eq:zerolorentz} over $\Delta$ gives the constants:
+\[
+ \int_\R\frac{dt}{2t^2+hN}=\frac{\pi}{\sqrt{2hN}},\qquad
+ \operatorname{Re}\int_\R\frac{dt}{2t^2-iEN}=\frac{\pi}{2\sqrt{|E|N}}\quad(E\ne0).
+\]
+The ratio of the two is $\sqrt2$, as the Tauberian relation requires. Formally,
+\[
+ K=\mathbb E\sum_k\delta(\varepsilon_k)\,\frac{\varphi_k(0)^4}{\|\varphi_k\|_4^2},
+\]
+a density of states of $S$ at zero weighted by the shape of the eigenfunctions.
+
+The Dyson singularity of random hopping chains has the different form $1/|E\ln^3|E||$. It goes with a localization
+length that diverges like $|\ln|E||$ at the band centre, as quoted by Krishna and Bhatt
+\cite[Section~2]{KB21}. Here $\gamma(0)>0$, and the singularity is a pure power.
+\end{remark}
+
+\begin{status}
+Stated on 2026-12-18 as a conjecture. Nothing beyond the residue at an eigenvalue in Remark~\ref{rem:zerodos} is
+proved. \texttt{check\_zero\_dos.py} uses the amplitudes uniform on $[-1,1]$, 300 cells on each side, and
+Chebyshev interpolants of the second-order cell data. It tests three things.
+\begin{itemize}
+\item The residue. On four samples made to have $\Delta=0$ by tuning one amplitude, $1/(-2iG(ih))$ at
+$h=10^{-8}$ equals $hN/2$ to a relative error of $2\cdot10^{-5}$.
+\item The approximation \eqref{eq:zerolorentz}, sample by sample, on 20000 samples. At $h=10^{-8}$ on the
+imaginary axis, and at $E=10^{-8}$ on the real axis, the mean difference from $\operatorname{Im}G$ (scaled by
+$\sqrt h$) is within its statistical error, about $3\cdot10^{-4}$. The median relative difference is
+$3\cdot10^{-5}$ at the cell boundary and in the middle of a cell.
+\item The constant. On $2\cdot10^5$ samples, $K=0.189\pm0.002$ both at the cell boundary and averaged over the cell,
+and $0.190$ in its middle. The density of $\Delta$ at $0$ is $1.07$. The direct mean
+$\sqrt h\,\mathbb E\operatorname{Im}G(0,0,ih)$ at $h=10^{-6}$ is $0.423\pm0.018$, against
+$\pi K/\sqrt2=0.421$. The prediction is $\nu((-h,h))\approx0.38\sqrt h$.
+\end{itemize}
+The step that is missing is \eqref{eq:zerolorentz} with an error that is uniform enough to integrate, together
+with a joint density of $(\Delta,N)$. The Dyson literature was read only in the introduction of \cite{KB21}.
+Whether this rate is known for a related model was not checked.
 \end{status}
 
 \section{Operators of any odd order}\label{sec:odd}
@@ -2974,6 +3056,7 @@ Clark--Gesztesy \cite{CG}; the half-line deficiency-index literature for third-o
 \bibitem{JM} R. Johnson and J. Moser, \emph{The rotation number for almost periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), 403--438; Erratum, ibid. \textbf{90} (1983), 317--318.
 \bibitem{JNO00} R. Johnson, S. Novo and R. Obaya, \emph{Ergodic properties and Weyl $M$-functions for random linear Hamiltonian systems}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{130} (2000), 1045--1079.
 \bibitem{Kh11} B. Khoruzhenko, \emph{LTCC course on potential theory}, Queen Mary University of London, Spring 2011.
+\bibitem{KB21} A. Krishna and R. N. Bhatt, \emph{Beyond the universal Dyson singularity for 1-D chains with hopping disorder}, arXiv:2107.08518.
 \bibitem{Ko84} S. Kotani, \emph{Ljaponov indices determine absolutely continuous spectra of stationary random one-dimensional Schr\"odinger operators}, in: Stochastic Analysis (K. It\^o, ed.), North-Holland, Amsterdam, 1984, 225--248.
 \bibitem{KS88} S. Kotani and B. Simon, \emph{Stochastic Schr\"odinger operators and Jacobi matrices on the strip}, Comm. Math. Phys. \textbf{119} (1988), 403--429.
 \bibitem{LSS13} A. W. W. Ludwig, H. Schulz-Baldes, and M. Stolz, \emph{Lyapunov spectra for all ten symmetry classes of quasi-one-dimensional disordered systems of non-interacting Fermions}, J. Stat. Phys. \textbf{152} (2013), 275--304. arXiv:1212.0322.

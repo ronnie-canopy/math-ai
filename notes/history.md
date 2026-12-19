@@ -1948,3 +1948,24 @@ and four notes. Claude's review:
 - check_cell_stress.py: the right Weyl line now uses the transfer at conj z (only the delta > 0 test is affected);
   test_mixed_energy added. check_zero_tail.py passes (1.6 s).
 - Part III is now 54 pages; builds cleanly.
+
+## 2026-12-18 — RD "commit and push and continue math": the rate of the density of states at zero (Conjecture III.2.9)
+
+Direction 1 of notes/next-directions.md, for the model of Theorem III.2.8 (amplitudes uniform on [-1, 1], one bump in q_1).
+- Numerics (scratchpad, then check_zero_dos.py): sqrt(E) E Im G(0,0,E+i0) -> about 0.30 on the real axis and
+  sqrt(h) E Im G(0,0,ih) -> about 0.43 on the imaginary axis; ratio sqrt 2, as Karamata's Tauberian theorem requires
+  for nu((-h,h)) ~ const sqrt(h). Same cells at all energies; heavy tails make the direct means noisy (sd ~ h^-1/4).
+- Mechanism found: D(z) = 1/(-2iG) = Delta^2 - (i z / 2) N + ..., N = N_- + N_+ (quartic integrals of the
+  normalized decaying solutions of y'' + q_1 y/4 = 0). At Delta = 0, y^2 is an L^2 eigenfunction of H at 0 and N/2 is
+  the residue (spectral theorem; checked on tuned samples, ratio 0.49999). By the Lagrange identity the pairing of the
+  Weyl solutions at h and -h is constant in x, which gives W_h(0) = h int y^4, half from each side.
+  Picture: an eigenvalue eps of S = -d^2 - q_1/4 becomes a resonance of H at -2 i eps^2 / ||phi||_4^4; the square map
+  gives |E|^-1/2.
+- Added Conjecture III.2.9 (conj:zerodos): nu((-h,h)) ~ 2K sqrt(h), K = density of Delta at 0 weighted by N^-1/2;
+  Remark III.2.10 (rem:zerodos) with the heuristic, the constants and the contrast with the Dyson singularity
+  (Krishna-Bhatt, arXiv:2107.08518, Section 2 read). Numbers: K = 0.189 +- 0.002 (cell boundary, cell average),
+  0.190 (middle of the cell); predicted nu((-h,h)) ~ 0.38 sqrt(h). Nothing beyond the residue is proved; the missing
+  step is the approximation with an integrable error and a joint density of (Delta, N). No numbers changed.
+- tools/tex2html.py now renders the conjecture environment (it numbered it already).
+- Trap: a test of the constant from the direct mean at h = 1e-8 is useless (heavy tail); compare sample by sample
+  with the model instead, and use h = 1e-6 for the direct mean.

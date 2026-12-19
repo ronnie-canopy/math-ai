@@ -90,7 +90,7 @@ body = re.sub(r"\$[^$]+\$", keep, body)
 sec = 0
 thm = 0
 refs: dict[str, str] = dict(external)
-names = {"lemma": "Lemma", "theorem": "Theorem", "proposition": "Proposition", "corollary": "Corollary", "remark": "Remark"}
+names = {"lemma": "Lemma", "theorem": "Theorem", "proposition": "Proposition", "corollary": "Corollary", "remark": "Remark", "conjecture": "Conjecture"}
 
 
 def structure(m: re.Match) -> str:
@@ -113,9 +113,9 @@ def structure(m: re.Match) -> str:
 
 body = re.sub(
     r"\\section\*\{(?P<st>[^}]*)\}|\\section\{(?P<st2>(?:[^{}]|\{[^{}]*\})*)\}(?:\\label\{(?P<sl>[^}]*)\})?"
-    r"|\\begin\{(?P<env>theorem|lemma|proposition|corollary|remark)\}(?:\[(?P<tt>[^\]]*)\])?(?:\\label\{(?P<tl>[^}]*)\})?",
+    r"|\\begin\{(?P<env>theorem|lemma|proposition|corollary|remark|conjecture)\}(?:\[(?P<tt>[^\]]*)\])?(?:\\label\{(?P<tl>[^}]*)\})?",
     structure, body)
-body = re.sub(r"\\end\{(theorem|lemma|proposition|corollary|remark)\}", "</div>", body)
+body = re.sub(r"\\end\{(theorem|lemma|proposition|corollary|remark|conjecture)\}", "</div>", body)
 body = body.replace(r"\begin{proof}", '<div class="proof"><i>Proof.</i> ').replace(r"\end{proof}", ' <span class="qed">&#9633;</span></div>')
 body = body.replace(r"\begin{status}", '<div class="status"><b>Status.</b> ').replace(r"\end{status}", "</div>")
 body = body.replace(r"\begin{abstract}", '<div class="abs"><b>Abstract.</b> ').replace(r"\end{abstract}", "</div>").replace(r"\maketitle", "")
@@ -197,7 +197,7 @@ startup:{{pageReady(){{return MathJax.startup.defaultPageReady().then(()=>{{docu
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"></script>
 <style>@page{{size:letter;margin:1in}}body{{font:11pt/1.45 Cambria,'Times New Roman',serif;max-width:6.5in;margin:auto;text-align:justify;hyphens:auto}}
 h1{{font-size:16pt;text-align:center;margin:.2in 0 .1in}}.by{{text-align:center}}h2{{font-size:12.5pt;margin:1.3em 0 .4em;text-align:left;break-after:avoid}}
-h3{{font-size:11pt;margin:1em 0 .3em;break-after:avoid}}.fig{{break-inside:avoid;margin:1em 0}}.fig img{{width:100%}}.abs{{margin:1.2em .5in;font-size:10pt}}.theorem,.proposition,.corollary,.lemma{{font-style:italic;margin:.8em 0}}.theorem b,.proposition b,.corollary b,.lemma b{{font-style:normal}}
+h3{{font-size:11pt;margin:1em 0 .3em;break-after:avoid}}.fig{{break-inside:avoid;margin:1em 0}}.fig img{{width:100%}}.abs{{margin:1.2em .5in;font-size:10pt}}.theorem,.proposition,.corollary,.lemma,.conjecture{{font-style:italic;margin:.8em 0}}.theorem b,.proposition b,.corollary b,.lemma b,.conjecture b{{font-style:normal}}
 .status{{margin:.8em 0 .8em .25in;font-size:10pt}}code{{font-size:9.5pt}}
 .remark,.proof{{margin:.8em 0}}.qed{{float:right}}li{{margin:.25em 0}}li.lab{{list-style:none}}li.lab span{{font-style:normal;margin-right:.3em}}p{{margin:.5em 0}}
 table{{margin:1em auto .3em;border-collapse:collapse;break-inside:avoid}}td{{padding:2px 12px;text-align:center}}tr:nth-child(2){{border-bottom:1px solid #000}}.cap{{text-align:center;font-size:10pt}}
