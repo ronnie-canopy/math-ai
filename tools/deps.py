@@ -17,13 +17,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPERS = [
-    ("boussinesq_curves_green_sigma.tex", "Paper 1", "P1"),
+    ("boussinesq_0_curves_green_sigma.tex", "Paper 0", "P0"),
     ("boussinesq_spectral_i.tex", "Part I", "I"),
     ("boussinesq_spectral_ii.tex", "Part II", "II"),
     ("boussinesq_spectral_iii.tex", "Part III", "III"),
     ("boussinesq_spectral_iv.tex", "Part IV", "IV"),
     ("boussinesq_spectral_v.tex", "Part V", "V"),
-    ("ergodic_velocity.tex", "Velocity note", "VEL"),
+    ("boussinesq_spectral_vi_ergodic_velocity.tex", "Velocity note", "VEL"),
 ]
 SHORT = {name: short for name, _, short in PAPERS}
 LISTED = ("theorem", "proposition", "lemma", "corollary", "conjecture")
@@ -58,7 +58,12 @@ def parse(name: str) -> list[dict]:
         end = tail.find(r"\end{" + env + "}")
         statement = tail[:end] if end >= 0 else tail
         rest = tail[end:] if end >= 0 else ""
-        proof = re.match(r"\\end\{" + env + r"\}\s*\\begin\{proof\}(.*?)\\end\{proof\}", rest, re.DOTALL)
+        # A motivation or example may intervene. Do not attach a later remark's
+        # proof or a proof from the next subsection to the current statement.
+        first = re.search(r"\\begin\{(?:proof|status|remark)\}|\\(?:sub)*section\b", rest)
+        proof = None
+        if first and first[0] == r"\begin{proof}":
+            proof = re.match(r"\\begin\{proof\}(.*?)\\end\{proof\}", rest[first.start():], re.DOTALL)
         body = statement + (proof.group(1) if proof else "")
         status = re.search(r"\\begin\{status\}(.*?)\\end\{status\}", tail, re.DOTALL)
         checks = sorted({c.replace(r"\_", "_") for c in re.findall(r"check(?:\\_|_)[A-Za-z0-9\\_]+\.py", status.group(1))}) if status else []

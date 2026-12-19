@@ -1,6 +1,6 @@
 ---
 name: add-result
-description: Add a new theorem, proposition, lemma or example to one of the six papers in this repository (paper 1, or one of the spectral Parts I to V), with its check script, status note, README and notes entries, build and page review. Use whenever a new mathematical result, a new part of a result, or a new numerical test of a result goes into a .tex file here.
+description: Add a new theorem, proposition, lemma or example to one of the seven papers in this repository (paper 0, one of the spectral Parts I to V, or the velocity note, file VI), with its check script, status note, README and notes entries, build and page review. Use whenever a new mathematical result, a new part of a result, or a new numerical test of a result goes into a .tex file here.
 ---
 
 # Adding a result to a paper
@@ -11,7 +11,7 @@ Follow these steps in order. Each one has been skipped at least once before, at 
 
 - Search `notes/history.md` and the status notes of the paper for the topic: it may be done, refuted or listed as open.
 - Decide where it goes. **Put it at the end of a section or subsection so that no existing number changes**; if a number
-  must change, update every reference in all six papers, the README's renumbering table and the notes. A result that
+  must change, update every reference in all seven papers, the README's renumbering table and the notes. A result that
   belongs in another spectral paper goes there; references between them are written `Theorem~III.\ref{III-thm:chiral}`.
 - Notation: x-derivatives as subscripts (`q_{1,x}`, `p_x`); check that a new symbol is not already used nearby (the overloaded
   symbols are listed in `notes/history.md`, "Review of all three papers").

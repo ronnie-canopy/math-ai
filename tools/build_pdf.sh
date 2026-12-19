@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the reading copies of the papers (boussinesq_curves_green_sigma.pdf, boussinesq_spectral_i.pdf, ...) from
+# Builds the reading copies of the papers (boussinesq_0_curves_green_sigma.pdf, boussinesq_spectral_i.pdf, ...) from
 # their .tex sources with LaTeX (on RD's Mac: MacTeX).
 # Run from anywhere:  sh tools/build_pdf.sh [--no-status] [name ...]
 #   No name: builds every .tex file in the repository root. Otherwise builds the papers named (without .tex).

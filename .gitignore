@@ -28,3 +28,6 @@ literature/
 
 # macOS Finder metadata
 .DS_Store
+
+# Lean build products and Mathlib cache
+lean/.lake/

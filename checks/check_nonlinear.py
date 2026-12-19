@@ -31,7 +31,7 @@ f = a[0] * b[0]
 g = (a[1] * b[0] - a[0] * b[1]) / 2
 # normalization: trace of the projector psi_j (W^-1)_j. = 1
 norm = a[2] * b[0] - a[1] * b[1] + a[0] * b[2] + q1 * a[0] * b[0]
-print("normalization constant in x:", sp.expand(d(norm)) == 0)
+assert sp.expand(d(norm)) == 0
 
 
 def sub_fg(expr: sp.Expr) -> sp.Expr:
@@ -45,9 +45,10 @@ def sub_fg(expr: sp.Expr) -> sp.Expr:
 
 F, G = jet("F", 0), jet("G", 0)
 alpha = sp.expand(G**2 + q1 * F**2 / 3 + F * dx(F, 2) / 3 - dx(F) ** 2 / 4)
-print("alpha[f,g] = f*N/3:", sp.expand(sub_fg(alpha) - f * norm / 3) == 0)
-print("S[f,g] = -N^2/3  :", sp.expand(sub_fg(s_dgu(F, G)) + norm**2 / 3) == 0)
-print("T[f,g] = 2N^3/27 :", sp.expand(sub_fg(t_dgu(F, G)) - R(2, 27) * norm**3) == 0)
+assert sp.expand(sub_fg(alpha) - f * norm / 3) == 0
+assert sp.expand(sub_fg(s_dgu(F, G)) + norm**2 / 3) == 0
+assert sp.expand(sub_fg(t_dgu(F, G)) - R(2, 27) * norm**3) == 0
+print("normalization, alpha, S and T verified")
 
 print("== (5.5) of the thesis as the elimination of g")
 P = sp.expand(F / 3 - q1 * F**2 / 3 - F * dx(F, 2) / 3 + dx(F) ** 2 / 4)  # = g^2
@@ -67,9 +68,11 @@ B55 = (-16 + 48 * q1**2 * Gg**2 + 32 * q1**3 * Gg**3 - 60 * q1 * G1**2 - 72 * q1
        + 24 * q1 * B * Gg**3 - 18 * B * Gg * G1**2 + 24 * B * Gg**2 * G2 - 24 * G1 * G3 - 48 * q1 * Gg * G1 * G3
        - 24 * A * Gg**2 * G3 + 12 * G1 * G2 * G3 - 12 * Gg * G3**2 + 24 * Gg * G4 + 24 * q1 * Gg**2 * G4
        - 18 * G1**2 * G4 + 24 * Gg * G2 * G4)
-print("remainder on division by f:", sp.expand(rem.as_expr()))
+assert sp.expand(rem.as_expr()) == 0
 diff = {s: sp.expand(144 * quot.as_expr() - s * B55) for s in (1, -1)}
-print("144*g^3*(z-q0)*3 bracket equals +/- second bracket of (5.5):", {k: (v if len(str(v)) < 400 else len(sp.Add.make_args(v))) for k, v in diff.items()})
+assert diff[-1] == 0
+assert sp.expand(rest + P2).coeff(F4) == -F/2
+print("elimination and fourth derivative coefficient verified")
 
 print("== integration-free recursion from alpha = f/3 and S = -1/3")
 N = 3
@@ -110,6 +113,8 @@ for k in range(2, K + 1):
 ok = True
 for j in range(1, N + 1):
     ok &= sp.expand(fc[3 * j + 1] - f1[j]) == 0 and sp.expand(fc[3 * j + 2] - f2[j]) == 0 and sp.expand(gc[3 * j + 1] - g1[j]) == 0
-    ok &= sp.expand(gc.get(3 * j + 2, g2[j]) - g2[j]) == 0
+    ok &= sp.expand(gc[3 * j + 2] - g2[j]) == 0
 print("no-integration recursion reproduces f-hat, g-hat for j <=", N, ":", ok)
+assert ok
 print("sample:", fc[4], "|", fc[5], "|", fc[7])
+print("ALL PASS")

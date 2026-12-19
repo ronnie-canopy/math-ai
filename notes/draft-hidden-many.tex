@@ -1,0 +1,101 @@
+
+\subsection*{Several hidden eigenvalues}
+
+Theorem~\ref{thm:hidden} hides one eigenvalue on an infinite set. For finitely many sites the Green matrix can hide any
+finite set of energies at once, and it cannot tell which of them are eigenvalues.
+
+\begin{theorem}\label{thm:hiddenmany}
+Let $D=\{x_1<\dots<x_m\}$ be a finite set and $\Lambda$ a finite set of real numbers other than $0$. There is a smooth
+real pair $(q_1,p)$ with compact support for which $H$ has no eigenvalue, with the following property. For every
+subset $S\subseteq\Lambda$ there are real pairs $(q_1^S,p^S)$, smooth and bounded with all derivatives, such that the
+operator $H^S$ with these coefficients satisfies:
+\begin{enumerate}
+\item[(i)] $H^S$ is unitarily equivalent to the orthogonal sum of $H$ and the multiplication by the identity on
+$\ell^2(S)$; so its eigenvalues are exactly the elements of $S$, each simple and embedded in the absolutely
+continuous spectrum $\R$;
+\item[(ii)] $G_{H^S}(x_j,x_k,z)=G_H(x_j,x_k,z)$ for $j,k=1,\dots,m$ and all non-real $z$;
+\item[(iii)] every eigenfunction of $H^S$ vanishes at every point of $D$.
+\end{enumerate}
+For $S\ne\emptyset$ there is a one-parameter family of different such pairs; operators for different subsets are not
+unitarily equivalent.
+\end{theorem}
+
+So the $m\times m$ Green matrix on $D$, at all non-real energies, is the same for $2^{|\Lambda|}$ operators with
+different point spectra. By (ii) the matrix-valued spectral measure of the point evaluations at $D$ is the same for all
+of them; it has no atoms, and the eigenvalues are invisible on $D$ in the sense of Theorem~\ref{thm:hidden}.
+
+\emph{Why this works.} The Green matrix on $D$ sees an eigenfunction only through its values on $D$, and double
+commutation with a solution that vanishes on $D$ changes nothing there (Proposition~\ref{prop:insert}). So the task is
+to find one background in which, at each energy of $\Lambda$, the solution that decays to the right vanishes at all
+points of $D$. A zero of such a solution is a double zero, and its jet is a multiple of $(0,0,1)$: so these are
+conditions on transfer matrices, $N=|\Lambda|$ of them on each interval, and Theorem~IV.\ref{IV-thm:control}(i) says that
+transfer matrices at different energies can be prescribed independently. This independence fails for algebro-geometric
+coefficients (Proposition~IV.\ref{IV-prop:onto}); it is the reason why the background is not explicit.
+
+\begin{proof}
+Write $\Lambda=\{\lambda_1,\dots,\lambda_N\}$ and use the jets $v=(u,u',u''+\frac12q_1u)^T$ and the group $G$ of
+Part~IV, Section~\ref{IV-sec:cs}. For real $\lambda\ne0$ let $s(\lambda)=-\overline{\zeta_+(\lambda)}$; then
+$\operatorname{Re}s<0$, and $e^{sx}$ is the free solution that decays at $+\infty$. Its jet $e_s(x)$ and $e_3=(0,0,1)^T$
+are null vectors of $B_0$.
+
+\emph{Zeros of decaying solutions.} Let $u\ne0$ solve $Hu=\lambda u$ with real $\lambda$ and be square integrable near
+$+\infty$. Its jet tends to zero at $+\infty$ by the estimate in the proof of Lemma~I.\ref{I-lem:weyl}(i), so the
+conserved form $B(u,u)$ is $0$. At a zero of $u$ this is $-|u'|^2=0$; so the jet of $u$ at a zero is a nonzero multiple
+of $e_3$, and conversely a solution whose jet at $x$ is a multiple of $e_3$ vanishes at $x$.
+
+\emph{Step 1: a background.} Let $I_0=(x_1-1,x_1)$, $I_k=(x_k,x_{k+1})$ for $0<k<m$, and $I_m=(x_m,x_m+1)$. The group $G$
+acts transitively on the lines spanned by null vectors (proof of Theorem~IV.\ref{IV-thm:control}(ii)). So for each $j$
+there are $g_j^+$, $g_j^-\in G$ with $g_j^+e_3\in\C e_{s_j}(x_m+1)$ and $g_j^-e_{s_j}(x_1-1)\in\C e_3$, where
+$s_j=s(\lambda_j)$. By Theorem~IV.\ref{IV-thm:control}(i), translated to each interval, there are smooth real pairs with
+compact support in $I_m$, in $I_k$ ($0<k<m$) and in $I_0$ whose transfer matrices across the interval at $\lambda_j$ are
+$g_j^+$, the identity, and $g_j^-$, for every $j$. Let $w=(q_1,p)$ be their sum. Let $f_j$ be the solution with
+$f_j=e^{s_jx}$ for $x\ge x_m+1$. Its jet at $x_m$ is a multiple of $e_3$, the identity transfers carry this to
+$x_{m-1},\dots,x_1$, and so $f_j$ vanishes on $D$. Across $I_0$ the jet goes back to a nonzero multiple of
+$e_{s_j}(x_1-1)$, so $f_j$ is a nonzero multiple of $e^{s_jx}$ for $x\le x_1-1$ and is not square integrable near
+$-\infty$. Since the right decaying solutions at $\lambda_j$ are the multiples of $f_j$, no $\lambda_j$ is an eigenvalue. The pair is
+not zero on $I_0$: the free transfer takes $e_{s_j}(x_1-1)$ to $e_{s_j}(x_1)$, whose first entry is not $0$.
+
+\emph{Step 2: no other eigenvalues.} We follow the two steps of the proof of Theorem~IV.\ref{IV-thm:exact}(ii), with
+one change: the pair is changed on $I_0$ only, and in place of keeping $\lambda_1,\dots,\lambda_N$ as eigenvalues we keep
+the transfer matrices across $I_0$ at these energies. This is possible because the transfer matrix from $x_1-1$ to $x_m+1$
+is $T^+(\lambda)T_0(\lambda)$, where $T^+$ does not change and $T_0$ is the transfer across $I_0$; a change
+$(1+\varepsilon W)T^+T_0$ of the product is the change $(1+\varepsilon\operatorname{Ad}(T^+)^{-1}W)T_0$ of $T_0$, and by
+Theorem~IV.\ref{IV-thm:exact}(i), applied on $I_0$ to the energies $\lambda_1,\dots,\lambda_N$, $0$ and the eigenvalues
+$\mu_1,\dots,\mu_r$ of $H$ (all different, as no $\lambda_j$ is an eigenvalue), the derivative of the transfers across $I_0$ with
+respect to the pair on $I_0$ is onto. The two steps give a pair, again called $w$, with $n(0)\ne0$ and no eigenvalue near any
+$\mu_l$, and the compactness argument of that proof shows that for small changes all eigenvalues are near the $\mu_l$; none is
+near a $\lambda_j$, because $\lambda_j$ was not an eigenvalue. So $H$ has no eigenvalue. The transfers at the $\lambda_j$ are those of Step 1,
+so Step 1 still describes the $f_j$.
+
+\emph{Step 3: insertion.} We show by induction on $|S|$: for every $S\subseteq\Lambda$ there is a pair $H^S$ with (i)--(iii) and, for each
+$\lambda_j\notin S$, a solution $f_j^S\ne0$ of $H^Sf=\lambda_jf$, square integrable near $+\infty$ and vanishing on $D$. For
+$S=\emptyset$ take $H$ and $f_j$. Let $S$ be given, $\lambda_0=\lambda_i\notin S$, and $f=f_i^S$. If $f$ were square integrable near
+$-\infty$, it would be in $L^2(\R)$, hence in $W^{3,2}(\R)$ by the local estimate and an eigenfunction of $H^S$ at $\lambda_0\notin S$,
+contrary to (i). So Proposition~\ref{prop:insert} applies with any $\alpha>0$ and gives $H^{S\cup\{\lambda_0\}}=H^\sharp$, unitarily
+equivalent to $H^S\oplus\lambda_0$, which is (i). Its new eigenfunction $f/\tau$ vanishes on $D$, and the old eigenfunctions are mapped by
+$U$, which does not change values on $D$, since $(Ug)(x_k)=g(x_k)-f(x_k)\tau(x_k)^{-1}\int_{x_k}^\infty\bar fg$. This is (iii). The proof
+of (ii) is the last paragraph but one of the proof of Theorem~\ref{thm:hidden}: the resolvent of $H^\sharp$ is $URU^*+(\lambda_0-z)^{-1}P$
+with the projection $P$ onto $f/\tau$, and $f$ vanishes on $D$.
+
+For $\lambda_j\notin S\cup\{\lambda_0\}$ let $u=f_j^S$ and $u^\sharp=u-fX_u/\tau$, $X_u=-iB(u,f)/(\lambda_j-\lambda_0)$. Then
+$H^\sharp u^\sharp=\lambda_ju^\sharp$ by \eqref{eq:sharp}, and $u^\sharp$ vanishes on $D$, as $u$ and $f$ do. If $u^\sharp=0$, then
+$(X_u/\tau)'=-\bar fu^\sharp/\tau=0$ and $u$ would be a multiple of $f$, a solution at another energy. The jets of $u$ and $f$ tend to
+$0$ at $+\infty$, so $B(u,f)\to0$ and $X_u(x)=\int_x^\infty\bar fu$ by $X_u'=-\bar fu$. By the Cauchy--Schwarz inequality
+$|X_u|^2\le\tau\int_x^\infty|u|^2$, so
+\[
+\Bigl|\frac{fX_u}\tau\Bigr|^2\le\frac{|f|^2}{\tau}\int_x^\infty|u|^2,\qquad\int_y^\infty\frac{|f|^2}\tau\le\frac1\alpha\int_y^\infty|f|^2<\infty ,
+\]
+and $u^\sharp$ is square integrable near $+\infty$. Put $f_j^{S\cup\{\lambda_0\}}=u^\sharp$.
+
+\emph{Different pairs.} Operators for different subsets have different eigenvalues. For $S\ne\emptyset$ fix the
+parameters of all insertions but the last, and vary the last $\alpha$. Near $x_1$, $f(x)=a(x-x_1)^2+O((x-x_1)^3)$ with $a\ne0$,
+and as in the proof of Theorem~\ref{thm:hidden}
+$q_1^\sharp-q_1=-12|a|^2\tau(x_1)^{-1}(x-x_1)^3+O((x-x_1)^4)$, where $\tau(x_1)=\alpha+\int_{x_1}^\infty|f|^2$ is strictly increasing in $\alpha$.
+\end{proof}
+
+\begin{status}
+Proved above; added on 2026-12-18 (direction 2 of \texttt{notes/next-directions.md}). The script
+\texttt{check\_hidden\_many.py} RESULTS. Not tested: the control construction of Step 1 itself (the background of the script is found by
+least squares, not by Theorem~IV.\ref{IV-thm:control}), Step 2, and eigenvalues outside the scanned window. For Schr\"odinger operators
+the eigenfunction of an insertion has simple zeros, and the corresponding question was not examined. Novelty has not been checked.
+\end{status}

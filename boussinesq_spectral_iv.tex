@@ -44,9 +44,9 @@ eigenvalue, $\frac1\pi\arg D(\lambda+i0)$ is the spectral shift function, and a 
 eigenvalues. These are the real zeros of $D$, simple and embedded in the continuous spectrum. They do occur: we give
 explicit coefficients with an eigenvalue at any prescribed nonzero energy, and, by control theory on $SU(1,2)$, show
 that every finite set of nonzero real numbers is exactly the set of eigenvalues for coefficients supported in any
-given interval. Their number is at most of the order of the size of the support times the size of the coefficients, and
+given interval, even with compatible transfers prescribed at finitely many energies. Their number is at most of the order of the size of the support times the size of the coefficients, and
 this order is attained up to a logarithm. Most of this carries over to coefficients that decay exponentially, and in part to
-integrable coefficients. Sum rules tie the moments of $\log D$ on the real axis to the constants of motion of the Boussinesq
+integrable coefficients. The moments $\int_\R(|x||q_1|+x^2|p|)\,dx<\infty$ ensure finiteness even at a zero-energy resonance. Sum rules tie the moments of $\log D$ on the real axis to the constants of motion of the Boussinesq
 flows and to the eigenvalues.
 \end{abstract}
 
@@ -84,7 +84,8 @@ $T(H_0)$.
 eigenvalue $\lambda_0$ (Proposition~\ref{prop:embedded}), and every finite set of real numbers other than $0$ is
 exactly the set of eigenvalues of $H$ for suitable smooth coefficients with support in any given interval
 (Theorems~\ref{thm:control} and~\ref{thm:exact}). The proof is by control theory: the transfer matrices at finitely
-many real energies can be prescribed arbitrarily, and they vary independently of each other unless an operator of an
+many real energies can be prescribed together with the exact point spectrum, subject only to the eigenvalues
+forced or excluded by those matrices (Theorem~\ref{thm:exact}(iv)). The transfers vary independently of each other unless an operator of an
 order not divisible by $3$ commutes with $L_3$ (Proposition~\ref{prop:onto}). For most coefficients there is no
 eigenvalue: an eigenvalue costs two real conditions.
 \item Coefficients that decay (Proposition~\ref{prop:decay}): for integrable coefficients $D$ is defined by Jost
@@ -93,8 +94,9 @@ are exactly the nonzero eigenvalues, which can accumulate only at $0$. There is 
 The wave operators are complete and the scattering operator is $T(H_0)$. For exponentially decaying coefficients
 there are finitely many eigenvalues, $0$ is not one, and the trace formula, the time delay, the
 expansion of $\log D$, the spectral shift function and the count of eigenvalues of the compact case hold
-(Proposition~\ref{prop:expdecay}). With the moments $\int(|x||q_1|+x^2|p|)<\infty$ on one half-line, $0$ is not an eigenvalue; with second moments
-there are finitely many eigenvalues when $n(0)\ne0$ (Proposition~\ref{prop:moments}).
+(Proposition~\ref{prop:expdecay}). With the moments $\int(|x||q_1|+x^2|p|)<\infty$ on one half-line, $0$ is not an eigenvalue; with these moments
+on both half-lines there are finitely many eigenvalues, even when $n(0)=0$. The phase of $D$ counts them
+with a correction determined by the existence of a bounded solution at zero (Proposition~\ref{prop:moments}).
 \item How many eigenvalues (Proposition~\ref{prop:count}): for support in $[-a,a]$ their number is at most
 $2.80+14.3\,aM$, where $M$ is the constant of Theorem~I.\ref{I-thm:ac} that measures the size of the coefficients; and
 this order is attained up to a logarithm: copies of one pair with an eigenvalue, glued and retuned, give $N$
@@ -608,11 +610,11 @@ $k=3$, $-3$ and $2.2$ the operator $e^{itH_0}e^{-2itH}e^{itH_0}$ agrees with $T(
 $2\cdot10^{-6}$, against $0.45$, $0.08$ and $0.66$ for the identity. The eigenvalues of (H) are certified by the script
 \texttt{check\_embedded\_certified.py} (python-flint, 7 seconds): the equation in the jets of \eqref{eq:canonical},
 with its derivatives in $\lambda$ and $s$, is solved in ball arithmetic from $-a$ to $0$; on $[-a,-a+\frac1{64}]$, where
-the coefficients are below $10^{-19}$, by a Gronwall bound around the free solution, and then by $82$ Taylor steps of
-$50$ terms, whose tails are bounded by Cauchy's estimate and a majorant, because $|\beta(t)|\le e$ on the strip
+the coefficients are below $10^{-19}$, by a Gronwall bound around the free solution, and then by $82$ Taylor steps for $p=2\beta$ and $75$ for $p=0$,
+each through degree $50$, whose tails are bounded by Cauchy's estimate and a majorant, because $|\beta(t)|\le e$ on the strip
 $|\operatorname{Re}t|<1$ (there $\operatorname{Re}\frac1{1-t^2}>0$). The Krawczyk test for $(r,w)$ on the box of radius
-$10^{-12}$ maps it into a box of radius $5\cdot10^{-15}$ about its center, and $|\psi(0)|\ge0.6$ there; the enclosures
-agree with the floating-point solver to $8\cdot10^{-13}$. That $N=1$ (no other eigenvalue) for these coefficients is still only
+$10^{-12}$ maps it into a box of radius $5\cdot10^{-15}$ about its center, with $|\psi(0)|\ge0.60$ for $p=2\beta$ and $|\psi(0)|\ge0.59$ for $p=0$
+when $\psi(-a)=1$. The enclosures agree with the floating-point solver to $9\cdot10^{-13}$. That $N=1$ (no other eigenvalue) for these coefficients is still only
 numerical. Not done: for coefficients that decay without compact support, Proposition~\ref{prop:decay} carries over
 the nonzero-energy conclusions of (ii), (iii), (iv) and (vi) for integrable coefficients.
 Parts (i) and (v) are proved under exponential decay in Proposition~\ref{prop:expdecay}, where the
@@ -762,9 +764,10 @@ matrices have norm at most $e^{2a(1+|\lambda_j|+2K)}$, since $\mathsf E$, $\math
 $D_je^{\zeta x}+\alpha_je^{ikx}+\beta_je^{-\bar\zeta x}$ is a null vector of $B_0$; it is not zero, because for
 $\lambda_j\ne0$ the exponents $\zeta$, $ik$, $-\bar\zeta$ are different, so the three exponentials are linearly
 independent. The jet of $e^{\zeta x}$ at $-a$ is one too. The
-group $G$ acts transitively on the nonzero null vectors: by Witt's theorem the unitary group of $B_0$ does, and the stabilizer of a null vector $e$ in
-that group contains elements of every determinant of modulus one (multiply a vector orthogonal to $e$ and to a second null vector
-$e'$ with $B_0(e,e')\ne0$ by that number). So there is $g_j\in G$ that takes the second jet to the first. For any $D_j\in\C$ the vector $(D_j,0,\beta_j)$ with
+group $G$ acts transitively on the nonzero null vectors. Indeed, complete such a vector $e$ by a vector $h$ with
+$B_0(e,h)=1$. Subtracting $\tfrac12B_0(h,h)e$ from $h$ makes it null. Complete the pair by a negative unit vector on its
+orthogonal complement. Two such bases have the same Gram matrix, and a phase on the last vector makes the change of
+basis have determinant one. So there is $g_j\in G$ that takes the second jet to the first. For any $D_j\in\C$ the vector $(D_j,0,\beta_j)$ with
 $\beta_j=i\zeta^2D_j$, or with $\beta_j=1$ if $D_j=0$, satisfies the condition. For (iii) take $D_j=0$, $\alpha_j=0$, $\beta_j=1$ and use
 Proposition~\ref{prop:cs}(ii).
 
@@ -777,9 +780,10 @@ solution of $\Phi'=(A-\frac12q_1\hat{\mathsf X}-p\,\hat{\mathsf Y})\Phi$, $\Phi(
 \operatorname{Ad}(e^{s\mathsf H})\mathsf E&=e^s\mathsf E,&\operatorname{Ad}(e^{s\mathsf H})\mathsf Y&=e^{-2s}\mathsf Y .
 \end{aligned}
 \end{equation}
-Two algebraic facts. (1) \emph{$\mathsf E$, $\mathsf X$ and $\mathsf Y$ generate $\mathfrak g$.} $\mathsf E$, $\mathsf X$, $\mathsf H$ span a principal
-$\mathfrak{sl}_2$, under which $\mathfrak g$ is the sum of irreducible parts of dimensions $3$ and $5$, and $\mathsf Y$, which commutes with $\mathsf X$ and is not a multiple of it, is not in
-the first. (2) \emph{A subalgebra $\mathfrak a$ of $\mathfrak g^N$ that contains $\hat Z$ for all $Z\in\mathfrak g$, and $\Lambda Z_0$ for one $Z_0\ne0$, is
+Two algebraic facts. (1) \emph{$\mathsf E$, $\mathsf X$ and $\mathsf Y$ generate $\mathfrak g$.} Indeed, $\mathsf E,\mathsf X,\mathsf H$ are independent real matrices. The five matrices
+$(\operatorname{ad}\mathsf E)^j\mathsf Y$, $0\le j\le4$, are purely imaginary, on distinct diagonals, and
+nonzero since the last is $6i e_{13}$, with $e_{rs}$ the matrix units.
+(2) \emph{A subalgebra $\mathfrak a$ of $\mathfrak g^N$ that contains $\hat Z$ for all $Z\in\mathfrak g$, and $\Lambda Z_0$ for one $Z_0\ne0$, is
 $\mathfrak g^N$.} The $Z$ with $\Lambda Z\in\mathfrak a$ form an ideal, so they are all of $\mathfrak g$; since $[\mathfrak g,\mathfrak g]=\mathfrak g$,
 $\mathfrak a$ contains $\Lambda^rZ$ for all $r$ and $Z$; and the $\lambda_j$ are different (Vandermonde).
 
@@ -790,8 +794,11 @@ $\mathfrak l$ is a subspace, invariant under $\operatorname{Ad}(e^Z)$ for $Z\in\
 \begin{equation}\label{eq:limit}
 \text{if }g_n\in e^{\mathfrak l},\ W_n\in\mathfrak l,\ \delta_n\downarrow0\text{ and }\delta_n\operatorname{Ad}(g_n)A+W_n\to Z,\text{ then }Z\in L.
 \end{equation}
-For $e^{t\delta_n\operatorname{Ad}(g_n)A}=g_ne^{t\delta_nA}g_n^{-1}$ is a limit of endpoints on intervals whose lengths tend to $t\delta_n$, by
-Trotter's formula the same is true for $e^{t(\delta_n\operatorname{Ad}(g_n)A+W_n)}$, and $n\to\infty$.
+Indeed take the closure of the pairs (length, endpoint) under concatenation, a closed semigroup in
+$[0,\infty)\times\mathcal G$ with fibre $S$ at zero. It contains $(0,g_n^{\pm1})$, $(0,e^{sW_n})$ and
+$(s\delta_n,e^{s\delta_nA})$ for $s\ge0$. Conjugate the last pair by $(0,g_n)$ and use the matrix product
+formula with $s=t/k$, $k\to\infty$. This gives
+$(t\delta_n,e^{t(\delta_n\operatorname{Ad}(g_n)A+W_n)})$ in the closure. Now let $n\to\infty$.
 
 With constant controls of size $1/\delta$ on intervals of length $\delta\to0$ one gets $\pm\hat{\mathsf X},\pm\hat{\mathsf Y}\in L$. By \eqref{eq:ad}, for real $c$,
 \[
@@ -803,32 +810,31 @@ are in $L$. The matrix $\mathsf E-\mathsf X$ has the eigenvalues $0$, $\pm i\sqr
 $\hat{\mathsf E}-\hat{\mathsf X}$ also $-(\hat{\mathsf E}-\hat{\mathsf X})$ is in $L$, and $\hat{\mathsf E}\in\mathfrak l$. By fact (1), $\hat Z\in\mathfrak l$ for all
 $Z\in\mathfrak g$, and $S$ contains the diagonal of $\mathcal G$.
 
-It remains to reverse the direction $-\Lambda\mathsf Y$. Let $u_0$ be a vector with $B_0(u_0,u_0)=1$ and $K\subset G$ the stabilizer of the line $\C u_0$, a compact
-group: $B_0$ is negative definite on the orthogonal complement of $u_0$. Let $P=\int_K\operatorname{Ad}(k)\mathsf Y\,dk$ with the invariant measure of mass one. Since $L$ is convex, closed and
-invariant under $\operatorname{Ad}(\hat k)$, $-\Lambda P\in L$. Now $\mathsf Yv=iB_0(v,e)\,e$ with the null vector $e=(0,0,1)^T$, so
-$\operatorname{Ad}(k)\mathsf Yv=iB_0(v,ke)\,ke$ and
+To reverse a direction that separates the energies, take $R$ to be the matrix of $B_0$. It is in $G$,
+interchanges the first and last coordinate vectors and negates the second. Put
 \[
--i\,B_0(Pu_0,u_0)=\int_K|B_0(u_0,ke)|^2dk>0 ,
+ P=\mathsf Y+\operatorname{Ad}(R)\mathsf Y=i(e_{31}+e_{13}).
 \]
-because a null vector is not orthogonal to $u_0$. So $P\ne0$. It commutes with $K$, so it is a multiple of the identity on $\C u_0$ and on its orthogonal complement, it has
-trace zero, and $\{e^{tP}\}$ is a circle in $K$. The element $g=e^{-t\Lambda P}$ of $S$ lies in a product of $N$ circles, a compact group; so some sequence of powers $g^{n_i}$, $n_i\to\infty$, tends to $1$, and
-$g^{n_i-1}\to g^{-1}\in S$. Hence $\Lambda P\in\mathfrak l$. By fact (2), $\mathfrak l=\mathfrak g^N$, and $S=\mathcal G$ because $\mathcal G$ is connected.
+Then $-\Lambda P\in L$ by conjugation by $\hat R$ and addition. Since $P$ is skew-Hermitian, the powers of
+$g=e^{-t\Lambda P}$, $t\ge0$, lie in a compact unitary group. Taking differences of indices of a convergent
+subsequence gives $g^{n_j}\to1$ with $n_j\to\infty$. Thus $g^{-1}=\lim g^{n_j-1}\in S$, so
+$\Lambda P\in\mathfrak l$. By fact (2), $\mathfrak l=\mathfrak g^N$, and $S=\mathcal G$ by connectedness.
 
 \emph{Step 2: for every $\tau>0$ there is a control $w\in C_c^\infty(0,\tau)$ at which the derivative of the endpoint is onto.} Multiplied by $\Phi_w(\tau)^{-1}$, the derivative in the direction
 $(\dot q,\dot p)$ is $-\int_0^\tau\operatorname{Ad}(\Phi_w(x)^{-1})(\frac12\dot q\,\hat{\mathsf X}+\dot p\,\hat{\mathsf Y})\,dx$. Its range is the span $V_w$ of
-$\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf X}$ and $\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf Y}$, $0\le x\le\tau$. The largest dimension of $V_w$ for piecewise
-constant controls on intervals of length at most $\tau$ does not increase as $\tau\downarrow0$, so it is constant for $\tau\le\tau_*$. Let $w$ on $[0,\tau_1]$,
-$\tau_1<\min(\tau,\tau_*)$, have the largest dimension. If $w$ is continued, on an interval of length less than $\min(\tau,\tau_*)$, the space $V_w$ can only grow, so it stays the same. Continue $w$ by the constant controls that belong to
-$C_1,\dots,C_r\in A+\R\hat{\mathsf X}+\R\hat{\mathsf Y}$ on intervals of small lengths $s_1,\dots,s_r$. Then
-$\operatorname{Ad}(e^{-s_1C_1}\cdots e^{-s_rC_r})\hat{\mathsf X}$ is in $W=\operatorname{Ad}(\Phi_w(\tau_1))V_w$ for all small $s_i\ge0$, and so is its derivative
-$(-1)^r\operatorname{ad}C_1\cdots\operatorname{ad}C_r\,\hat{\mathsf X}$ at $s=0$; the same holds for $\hat{\mathsf Y}$. So $W$ contains the smallest subspace $\mathfrak m$ that
-contains $\hat{\mathsf X}$, $\hat{\mathsf Y}$ and is invariant under $\operatorname{ad}A$, $\operatorname{ad}\hat{\mathsf X}$ and $\operatorname{ad}\hat{\mathsf Y}$. It is contained in the
-Lie algebra generated by $A$, $\hat{\mathsf X}$, $\hat{\mathsf Y}$ and is an ideal of it. By \eqref{eq:ad} it contains $\hat{\mathsf H}=[A,\hat{\mathsf X}]$,
-$[\hat{\mathsf H},A]=\hat{\mathsf E}+2\Lambda\mathsf Y$ and $[\hat{\mathsf H},\hat{\mathsf E}+2\Lambda\mathsf Y]=\hat{\mathsf E}-4\Lambda\mathsf Y$, hence $\hat{\mathsf E}$ and
-$\Lambda\mathsf Y$, and by the facts (1) and (2) $\mathfrak m=\mathfrak g^N$. So $V_w=\mathfrak g^N$ for this piecewise constant $w$. The range is still everything for
-controls close to $w$ in $L^1$, and $C_c^\infty(0,\tau_1)$ is dense in $L^1$; extend by zero to $(0,\tau)$.
+$\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf X}$ and $\operatorname{Ad}(\Phi_w(x)^{-1})\hat{\mathsf Y}$, $0\le x\le\tau$. Already the vectors
+$\operatorname{Ad}(h^{-1})\hat{\mathsf X}$ for $h\in\mathcal G$ span $\mathfrak g^N$. Their span is an ideal by
+invariance under conjugation. Bracketing $\hat{\mathsf X}$ with $\mathsf E$ in just the $j$th factor gives
+$\mathsf H$ in that factor alone, hence the entire factor by simplicity.
 
-\emph{Step 3.} Let $g=(g_1,\dots,g_N)$, let $\tau<2a$, and $\tau'=2a-\tau$. By Step 2 and the implicit function theorem, the endpoints of the controls in
+Choose $h_1,\ldots,h_{8N}$ giving a basis and put $h_0=1$. By Step 1 approximate each $h_jh_{j-1}^{-1}$ by
+a transfer in time less than $\tau/(8N)$. Concatenating, the successive endpoints can be made arbitrarily close
+to the $h_j$, so the corresponding vectors still form a basis. Extend by zero to time $\tau$ and approximate
+the control in $L^1$ by one in $C_c^\infty(0,\tau)$. The trajectories converge uniformly by the integral
+equation, so the basis property persists. The range formula holds even for smooth compactly supported
+variations, by approximation of point masses and closedness of a finite-dimensional subspace.
+
+\emph{Step 3.} Let $g=(g_1,\dots,g_N)$, let $\tau<2a$, and $\tau'=2a-\tau$. By Step 2 and the inverse function theorem on the span of preimages of a tangent basis, the endpoints of the controls in
 $C_c^\infty(0,\tau)$ contain a nonempty open set $\mathcal O$. Let $h\in g\,\mathcal O^{-1}$. By Step 1, $he^{-\tau'A}=\lim r_n$ with endpoints $r_n$ of piecewise constant
 controls on intervals of lengths $\delta_n\to0$. The control that is zero on $[0,\tau'-\delta_n]$ and then the one of $r_n$ has the endpoint $r_ne^{(\tau'-\delta_n)A}\to h$.
 So for some $n$ this endpoint is in the open set $g\,\mathcal O^{-1}$, and by the density of $C_c^\infty(0,\tau')$ in $L^1$ there is $w_2\in C_c^\infty(0,\tau')$ with
@@ -839,7 +845,7 @@ $(-a,a)$, is smooth with compact support, and its transfer matrices are $g_1,\do
 So for coefficients of compact support the eigenvalues inside the continuous spectrum can be prescribed: any finite set of real numbers other than
 $0$ (which is never an eigenvalue), on any interval. The theorem does not say that $H$ has no other eigenvalues; that this can be
 arranged too is Theorem~\ref{thm:exact}. It also shows how little finitely many energies determine: the whole transfer
-matrix at finitely many real $\lambda$, so also the phase $T=\bar D/D$ there, is arbitrary. For one
+matrix at finitely many real $\lambda$ can be prescribed, hence also the phase $T=\bar D/D$ at nonzero energies where $D\ne0$. For one
 energy, Proposition~\ref{prop:embedded} gives formulas; here the proof gives none, and for a small interval the coefficients are large.
 
 \emph{An example with two eigenvalues.} For $a=\frac32$ let $q_1$ and $p$ be combinations of the nine bumps $\beta(2(x-x_i))$, $x_i=-1,-\frac34,\dots,1$, with the function
@@ -852,15 +858,19 @@ p:&\quad-0.757,\ -7.479,\ -0.201,\ 2.141,\ -2.297,\ -2.647,\ 0.921,\ 3.311,\ -5.
 exist is a numerical statement; the theorem proves that suitable coefficients exist, not that these are such.
 
 \begin{status}
-Proved above; added on 2026-12-16. It answers the question, open until then, whether more than one eigenvalue can occur for compact support. Tested by the script
-\texttt{check\_control.py} in \texttt{spectral/checks}. Exact: \eqref{eq:canonical}; \eqref{eq:ad}; fact (1), by the dimension; $P$, which is $\frac i4\operatorname{diag}(2,-1,-1)$ in
-a basis that begins with $u_0=(1,0,1)^T/\sqrt2$; and $\mathfrak m=\mathfrak g^N$ by the exact rank, $8N$, for $\{2\}$, $\{2,-1\}$, $\{0,1,-3\}$ and $\{1,2,-2,5\}$, while for $\lambda_1=\lambda_2=2$ the dimension is $8$
-and not $16$. Numerical, from the differential equation with support $[-\frac32,\frac32]$: the example, found by a Gauss--Newton iteration for the conditions $D=\alpha=0$,
-has $|D/\beta|$ and $|\alpha/\beta|$ at most $10^{-11}$ at $-8$ and $3$, orthogonal eigenfunctions to $10^{-10}$, and the formula of
+Proved above; added on 2026-12-16. The proof was shortened on 2026-12-18. Tested by the script
+\texttt{check\_control.py} in \texttt{spectral/checks}. Exact: \eqref{eq:canonical}; \eqref{eq:ad}; fact (1), by the dimension.
+The script \texttt{check\_fixed\_transfer.py} checks the eight basis elements and the two-conjugate formula for $P$.
+As a separate test, \texttt{check\_control.py} checks that the smallest subspace containing the two controls and
+invariant under their adjoint actions and that of $A$ is $\mathfrak g^N$ by the exact rank, $8N$, for $\{2\}$, $\{2,-1\}$, $\{0,1,-3\}$ and $\{1,2,-2,5\}$, while for $\lambda_1=\lambda_2=2$ the dimension is $8$
+and not $16$. Numerical, from the differential equation with support $[-\frac32,\frac32]$: the example, refitted from rounded data at the endpoints for the conditions $D=\alpha=0$,
+has both ratios $|d/\beta|$ and $|\alpha/\beta|$ below $10^{-9}$ at $-8$ and $3$ in the local exponential basis
+anchored at $a$, with $d$ the growing coefficient in that basis. The normalized cross integral is below $10^{-7}$, and the formula of
 Proposition~\ref{prop:cs}(v) gives $2.000000000$ eigenvalues; coefficients of the same kind with the three eigenvalues $-8$, $3$, $20$ were found too, with the number $3.000000000$; and for part (ii)
 $D(-8)=0.5+0.8i$, $D(3)=-0.3+1.1i$. The limits in Step 1 have no numerical test.
-The method is that of control theory on Lie groups (Jurdjevic and Sussmann \cite{JS}, Jurdjevic and Kupka \cite{JK}; neither was read, and the proof above does not use
-them). For fourth-order operators Papanicolaou \cite{Pa} gives examples with eigenvalues in the continuous spectrum, also for coefficients of compact support (first pages read). A web search found no result of this
+For the cone and conjugation operations compare Jurdjevic and Kupka \cite[p.~160, Proposition~0]{JK}
+on closures of accessible sets. Here the length is retained as a coordinate to obtain the prescribed time.
+No control theorem is used. Jurdjevic and Sussmann \cite{JS} was not read. For fourth-order operators Papanicolaou \cite{Pa} gives examples with eigenvalues in the continuous spectrum, also for coefficients of compact support (first pages read). A web search found no result of this
 kind for odd order; it was short, and nothing is claimed as new. That the eigenvalues can be prescribed exactly, with no others, is Theorem~\ref{thm:exact}.
 \end{status}
 
@@ -886,8 +896,10 @@ $(b,c)$, then $V=\mathfrak g^N$ for all $N$ and all $\lambda_1,\dots,\lambda_N$.
 \end{proposition}
 
 \begin{proof}
-(i) The form $\operatorname{tr}(ZW)$ is real and nondegenerate on $\mathfrak g$, so $8N-\dim V$ is the dimension of the space of the
-$(Z_j)\in\mathfrak g^N$ with $\sum_j\operatorname{tr}(Z_jW_j)=0$ for all $(W_j)\in V$. Put $\Pi_j(x)=\Phi_jZ_j\Phi_j^{-1}$. It is a solution with values in $\mathfrak g$ of
+(i) Complexify. Since $\mathfrak g$ is a real form of $\mathfrak{sl}_3(\C)$, the complex dimension of the
+complexified span is $\dim_\R V$. The trace pairing on $\mathfrak{sl}_3(\C)$ is nondegenerate. Thus
+$8N-\dim_\R V$ is the complex dimension of the space of $(Z_j)\in\mathfrak{sl}_3(\C)^N$ with
+$\sum_j\operatorname{tr}(Z_jW_j)=0$ for all $(W_j)\in V$. Put $\Pi_j(x)=\Phi_jZ_j\Phi_j^{-1}$. It is a trace-free complex solution of
 \begin{equation}\label{eq:Pij}
 \Pi_j'=[A_j,\Pi_j],\qquad A_j=\mathsf E-\lambda_j\mathsf Y-\tfrac12q_1\mathsf X-p\,\mathsf Y,
 \end{equation}
@@ -916,15 +928,13 @@ So $U(z)$ satisfies $E_1=E_2=0$ for every $z$. Conversely let $U$ be a polynomia
 $(F_j,G_j)=U(z_j)/\prod_{l\ne j}(z_j-z_l)$ satisfies \eqref{eq:pencil} at $z_j$, and \eqref{eq:sums} holds, since $\sum_jU(z_j)/\prod_{l\ne j}(z_j-z_l)$ is the coefficient of $z^{N-1}$
 in $U$ by Lagrange's interpolation formula. These two maps are inverse to each other.
 
-\emph{Reality.} $\Pi\in\mathfrak g$ implies that $F=\Pi_{13}$ is imaginary and $\Pi_{23}=\overline{\Pi_{12}}$, so $G$ is real. Conversely, if $\Pi$ satisfies
-\eqref{eq:Pij} and has trace zero, so does $-\mathbf B_0^{-1}\Pi^*\mathbf B_0$, where $\mathbf B_0$ is the matrix of $B_0$, and the functions $F$, $G$ that belong to it are $-\bar F$, $\bar G$. So $\Pi\in\mathfrak g$ if and only if
-$F$ is imaginary and $G$ is real. Because $\prod_{l\ne j}(z_j-z_l)$ is a real multiple of $(-i)^{N-1}$, the condition on $U$ is that $i^{N-1}U(-i\lambda)$ is in $i\R\times\R$ for $\lambda=\lambda_1,\dots,\lambda_N$,
-hence for all real $\lambda$, as its degree is less than $N$. The polynomial solutions of degree at most $N-2$ form a complex vector space $\mathcal U_N$, and this condition describes the fixed points of an antilinear involution of it. So
-$8N-\dim V=\dim_\C\mathcal U_N$.
+Thus $8N-\dim_\R V=\dim_\C\mathcal U_N$, where $\mathcal U_N$ is the space of these complex polynomial
+solutions of degree at most $N-2$ (the zero space if $N=1$).
 
 \emph{Commuting operators.} Let $0\ne U=\sum_{i\le d}(F_i,G_i)z^i\in\mathcal U_N$ with $(F_d,G_d)\ne0$. The coefficient of $z^{d+1}$ in \eqref{eq:pencil} shows that $F_d$ and $G_d$
 are constant. Let $\widetilde G_i=G_i-\frac12F_{i,x}$ and $H_i=\frac16F_{i,xx}+\frac23q_1F_i-G_{i,x}$, as in \cite[Section 3]{Dpaper}. The operator
-$P_m=\sum_i(F_i\partial^2+\widetilde G_i\partial+H_i)L_3^i$, where $m$ is its order, maps $\ker(L_3-z)$ to itself for every $z$, so $[P_m,L_3]$ vanishes on all these spaces and is zero.
+$P_m=\sum_i(F_i\partial^2+\widetilde G_i\partial+H_i)L_3^i$, where $m$ is its order, maps $\ker(L_3-z)$ to itself for every $z$, so $[P_m,L_3]$ vanishes on all these spaces. It is zero, since on any interval on which its leading coefficient
+were nonzero its kernel would be finite dimensional, whereas eigenfunctions at distinct $z$ are linearly independent.
 Here $m=3d+2$ if $F_d\ne0$ and $m=3d+1$ if $F_d=0$, so $m\le3(N-2)+2=3N-4$ and $m$ is not divisible by $3$. Conversely let $P_m$ have
 the order $m\le3N-4$, not divisible by $3$, and commute with $L_3$. Its leading coefficient is constant. Division by $L_3$ gives
 $P_m=\sum_i(F_i\partial^2+\widetilde G_i\partial+H_i)L_3^i$ with some functions, and the matrix of $P_m$ on the jets of $\ker(L_3-z)$ satisfies the equation $J'=[U,J]$ of \cite[Section 2]{Dpaper}, so its trace is a
@@ -933,10 +943,13 @@ order $m$ in the sense above. So the elements of $\mathcal U_N$ have exactly the
 $\dim_\C\mathcal U_N=\nu_N$.
 
 (ii) If no such operator exists, all $\nu_N$ are zero. If one exists, of order $m$, then $\nu_N>0$ as soon as $3N-4\ge m$. It can be divided by its leading
-coefficient, and then it is $P_m+\sum_{r<m}c_rP_r$, so by Lemma~I.\ref{I-lem:analytic}(ii) $q_1$ and $q_0=ip$ are real analytic.
+coefficient. In the notation $P_r=(L_3^{r/3})_+$ of Part~I, subtract $P_m$ from the monic operator.
+The remainder still has commutator of order at most one with $L_3$. For a remainder of order $r$ with leading
+coefficient $b$, the coefficient at order $r+2$ of this commutator is $-3b_x$, so $b$ is constant.
+Subtract $bP_r$ and repeat down to $P_0=1$. Thus the monic operator is $P_m+\sum_{r<m}c_rP_r$, and by Lemma~I.\ref{I-lem:analytic}(ii) $q_1$ and $q_0=ip$ are real analytic.
 \end{proof}
 
-So the energies are independent unless the coefficients are algebro-geometric, and then the number of relations is visible in the curve. If
+In particular the derivative is onto at a given list exactly when the indicated range of orders contains no commuting operator. If
 the orders of the commuting operators are the nonnegative integers of the form $3i+mj$, as for a nonsingular curve of genus $g=m-1$ with $P_m$ as the operator of the lowest order not divisible by $3$, then
 $2(N-1)-\nu_N$ is the number of gaps up to $3N-4$, and $\dim V=6N+2+g$ for all large $N$. For $q_1=p=0$ it is $6N+2$.
 
@@ -951,7 +964,15 @@ eigenvalues of $H$ is \emph{equal} to this set.
 \item[(iii)] Let $\mathfrak B$ be the Banach space of the real pairs $q_1\in C^1$, $p\in C^0$ with support in $[-a,a]$. The pairs in $\mathfrak B$ for which $H$ has no
 eigenvalue contain an open and dense subset of $\mathfrak B$. Let $(q_1,p)\ne0$ be as in (i), let $\lambda_1,\dots,\lambda_N$ be the eigenvalues of $H$, and let $\psi_{0,xx}(a)\ne0$ in the
 notation of Proposition~\ref{prop:cs}(i). Then in a neighborhood of $(q_1,p)$ in $\mathfrak B$ there are smooth submanifolds $M_1,\dots,M_N$ of codimension two through $(q_1,p)$, in general position, such that for every
-pair in this neighborhood the number of eigenvalues is the number of the $M_j$ that contain it; the eigenvalue that belongs to $M_j$ is close to $\lambda_j$.
+pair in this neighborhood the number of eigenvalues is the number of the $M_j$ that contain it. The eigenvalue that belongs to $M_j$ is close to $\lambda_j$.
+\item[(iv)] Let $F\subset\R$ and $S\subset\R\setminus\{0\}$ be finite and prescribe transfers $g_\lambda\in G$
+at $\lambda\in F$. There is a smooth real pair supported in $(-a,a)$ with these transfers and point spectrum
+exactly $S$ if and only if for every nonzero $\lambda\in F$,
+\[
+ \lambda\in S\quad\Longleftrightarrow\quad
+ g_\lambda e(\zeta)\in\C e(-\bar\zeta),\qquad e(s)=(1,s,s^2)^T,\quad \zeta=\zeta_+(\lambda).
+\]
+There is no restriction on the transfer at zero.
 \end{enumerate}
 \end{theorem}
 
@@ -970,8 +991,8 @@ $\operatorname{Im}(\zeta^2D'\bar\beta)\ne0$. The group $G$ acts transitively on 
 $(\gamma(\lambda_1),\dots,\gamma(\lambda_N))$ with respect to the coefficients is onto $\R^{3N}$.
 
 \emph{Where eigenvalues can be.} The parts of Propositions~\ref{prop:scat} and~\ref{prop:cs} that are used here, $D=0$ at the eigenvalues, $D'\ne0$ there and the
-entire function $n$, hold with the same proofs for pairs in $\mathfrak B$. By Theorem~I.\ref{I-thm:ac}(v) there is no
-eigenvalue with $|\lambda|\ge CM^3$, where $M$ is bounded on bounded subsets of $\mathfrak B$. If $n(0)=\psi_{0,xx}(a)\ne0$, then $n\ne0$ for small $|\zeta|$, also for all
+entire function $n$, hold with the same proofs for pairs in $\mathfrak B$. By Theorem~I.\ref{I-thm:ac}(vi) there is no
+eigenvalue with $|\lambda|>CM^3$, where $M$ is bounded on bounded subsets of $\mathfrak B$. If $n(0)=\psi_{0,xx}(a)\ne0$, then $n\ne0$ for small $|\zeta|$, also for all
 pairs close to the given one; so they have no eigenvalues close to $0$. On the remaining compact set of $\lambda$ the function $D$
 depends continuously on the pair.
 
@@ -1002,6 +1023,35 @@ $\ell_j(\partial_\lambda \gamma(\lambda_j))=1$. For pairs near $(q_1,p)$ the equ
 eigenvalue near $\lambda_j$ if and only if the two remaining components of $\gamma$, along the kernel of $\ell_j$, vanish at this $\lambda$. The derivative of these two functions with respect to the pair, at $(q_1,p)$, is the
 projection along $\partial_\lambda \gamma(\lambda_j)$ to the kernel of $\ell_j$ of the derivative of $\gamma(\lambda_j)$. Together for all $j$ these derivatives are onto $\R^{2N}$. So the equations define
 submanifolds $M_j$ of codimension two in general position. By compactness there are no other eigenvalues for pairs close to $(q_1,p)$.
+
+(iv) The two lines in the condition are the free lines decaying at the left and the right, respectively.
+Thus the condition is necessary. To prove sufficiency, enlarge $F$ to include $S$ and zero, choosing compatible
+transfers at the added energies by the null-vector argument of Theorem~\ref{thm:control}(ii).
+Include also one unused nonzero energy with transfer equal to the identity. Its two free lines differ, and its
+free transfer has an eigenvalue of modulus greater than one. Thus a pair realizing the enlarged list by
+Theorem~\ref{thm:control}(i) is nonzero.
+
+\emph{The threshold with transfer fixed.} Write $T(\lambda)$ for the transfer across $(-a,a)$ in this proof
+and $g=T(0)$. The formula for $n$ in the proof of Proposition~\ref{prop:cs}(i) gives
+\[
+ e^{2a\zeta}n(\zeta)=(\zeta^2,\zeta,1)\,T(i\zeta^3)e(\zeta).
+\]
+If $g_{31}\ne0$, $n(0)\ne0$. Otherwise the nullity of the first column gives $g_{21}=0$. Pairing this
+column with the others and using $\det g=1$ shows that $g$ is upper triangular with diagonal
+$c,\bar c/c,1/\bar c$, where $c=g_{11}\ne0$. Hence
+\[
+ e^{2a\zeta}n(\zeta)=\zeta^2(c+\bar c/c+1/\bar c)+O(|\zeta|^3).
+\]
+The coefficient has modulus at least $|c|+1/|c|-1\ge1$. The remainder is uniform for nearby pairs with
+$T(0)=g$, by analytic dependence of the transfer. Thus for such pairs a fixed punctured neighborhood of
+zero contains no eigenvalue. Zero itself is never an eigenvalue by the free equation on the tails.
+
+Now list the eigenvalues outside $S$. All lie outside the enlarged $F$. By (i) at the union of the two lists
+we can keep the full transfers on $F$ fixed while moving the unwanted null lines in the transverse directions
+of Step 2 of (ii). Indeed the map to these transfers and the unwanted $\gamma$ coordinates has onto derivative,
+so restrict to a finite-dimensional space as in Step 1. The estimate in Step 2 removes the unwanted eigenvalues
+and the monotone coordinate there precludes additional ones near $S$. The uniform threshold exclusion just
+proved, the high-energy bound and compactness exclude all others.
 \end{proof}
 
 So the count of conditions after Proposition~\ref{prop:cs} is now a theorem: for coefficients of compact support an embedded eigenvalue persists only under the small
@@ -1011,13 +1061,19 @@ other.
 
 \begin{status}
 Proved above; added on 2026-12-16. It answers the question left open by Theorem~\ref{thm:control}, and it replaces a count of conditions by a theorem. Tested by the script \texttt{check\_exact.py} in
-\texttt{spectral/checks}. Exact: the correspondence between \eqref{eq:Pij} and $E_1=E_2=0$, the traces with $\mathsf X$ and $\mathsf Y$, and the identity for \eqref{eq:Uz} with $N=3$. Exact ranks over the rationals for $N=1,\dots,6$, with energies $\lambda$ and $-\lambda$ and $0$
+\texttt{spectral/checks}. Exact: $E_1=E_2=0$ implies \eqref{eq:Pij}, the traces with $\mathsf X$ and $\mathsf Y$, and the identity for \eqref{eq:Uz} with $N=3$. Exact ranks of the sampled derivatives over the rationals for $N=1,\dots,6$, with energies $\lambda$ and $-\lambda$ and $0$
 among them, agree with Proposition~\ref{prop:onto}(i) in all cases: $8,14,20,26,32,38$ for zero and for constant coefficients; $8,15,21,27,33,39$ for the genus-one example of Proposition~II.\ref{II-prop:Q} (commuting operators of
 orders $2,4,5,7,\dots$); $8,16,23,30,36,42$ for the genus-four example (orders $5,8,10,11,\dots$); and $8N$ for two pairs of polynomials (so no operator of an order up to $14$, not divisible by $3$, commutes with $L_3$ there). Numerical, from the differential equation: for the pair of bumps of the note after Proposition~\ref{prop:scat} the rank is $16$ for the energies $\pm4$ and $24$ for $\pm4$ and $0$ (the smallest singular values that are not
 zero are small, $8\cdot10^{-7}$ and $2\cdot10^{-9}$ of the largest, against $10^{-15}$ for the next). Step 2 of the proof of the theorem: the pair with the three eigenvalues $-8$, $3$, $20$ from the note after Theorem~\ref{thm:control} is changed, by at most $0.22$ in each of
-its $18$ coefficients, so that $\gamma(-8)=\gamma(3)=0$ and $|\gamma(20)|=0.03$. Then $|\gamma|\ge0.030$ for $18\le\lambda\le22$, and the formula of Proposition~\ref{prop:cs}(v) counts $2.000000000$ eigenvalues in place of $3.000000000$.
+its $18$ coefficients. In the local basis anchored at $a$, the targets $\gamma(-8)=\gamma(3)=0$ and
+$|\gamma(20)|=0.03$ hold to $2\cdot10^{-9}$. Then $|\gamma|>0.015$ at 161 grid points of $[18,22]$, and the formula of Proposition~\ref{prop:cs}(v) counts $2.000000000$ eigenvalues in place of $3.000000000$.
+Part (iv) was added on 2026-12-18. In \texttt{check\_fixed\_transfer.py} the triangular expansion is checked
+symbolically. The free transfers are compared with matrix exponentials. In a two-eigenvalue example
+the transfer at $-8$ changes by at most $2.1\cdot10^{-12}$ entrywise while the minimum of $|\gamma|$ at
+41 points of $[2.9,3.1]$ rises to $0.010$ (rounded). This tests local removal only. The general construction
+and the uniform exclusion near zero have no numerical certification.
 The relations \eqref{eq:sums} are linear relations between products of solutions (``squared eigenfunctions''), and \eqref{eq:pencil} is the recursion operator of the hierarchy; that such relations are related to finite-gap coefficients is surely
-known in some form. The literature was not searched, and nothing is claimed as new.
+known in some form. Priority of the dimension formula and the simultaneous prescription has not been established.
 \end{status}
 
 
@@ -1384,7 +1440,7 @@ $|\zeta|=|k_1|=\frac2{\sqrt3}\kappa$, outside the disc $|\zeta|<\kappa$ of (i). 
 as for the free operator, and $\xi_K$ does not jump at $0$; with the one eigenvalue $\lambda_b$, the total time delay is
 $-2\pi$. For coefficients of compact support $m=0$ unless $\psi_{0,xx}(a)=0$. By (iii) the constants of motion $A_k$ of the
 remark after Proposition~\ref{prop:scat} are the coefficients of $\log D$ for all coefficients that decay exponentially
-with their derivatives. For coefficients with moments, $0$ is not an eigenvalue, and $Z$ is finite when $n(0)\ne0$
+with their derivatives. Under the two-sided moments below, $0$ is not an eigenvalue and $Z$ is finite
 (Proposition~\ref{prop:moments}); for coefficients that are only integrable we do not know whether $Z$ can be infinite or
 $0$ an eigenvalue. That $\int(G_H-G_0)\,dx$ is the trace of the difference of the resolvents is proved, for short-range
 coefficients, by \"Ostensson and Yafaev \cite[Theorem 6.3]{OY}; with it the second formula of
@@ -1419,9 +1475,22 @@ Let $q_1$, $p$ be as in Proposition~\ref{prop:decay}.
 $u(x)=c|x|^j(1+o(1))$ as $x\to-\infty$ for some $j\in\{0,1,2\}$ and $c\ne0$; so no such solution is square integrable near
 $-\infty$. The same holds at $+\infty$. In particular, if one of the two integrals is finite, $0$ is not an eigenvalue of $H$, and the eigenvalues of $H$ are
 exactly the points of $Z$ (Proposition~\ref{prop:decay}(iii)).
-\item[(ii)] If $\int_\R(1+|x|)^2\bigl(|q_1|+|p|\bigr)dx<\infty$, then $n=3\zeta^2D$ extends continuously from the closed sector
-without $0$ to $\zeta=0$, with $n(0)=B(\psi_0,\chi_0)$, where $\psi_0$ and $\chi_0$ are the solutions of $Hu=0$ whose jets
-tend to $e_1=(1,0,0)^T$ at $-\infty$ and at $+\infty$. If $n(0)\ne0$, then $|D(\lambda)|\to\infty$ as $\lambda\to0$, and $Z$ is finite.
+\item[(ii)] Suppose $\int_\R(|x||q_1(x)|+x^2|p(x)|)\,dx<\infty$. Then $Z$ is finite.
+In the closed sector $|\arg\zeta|\le\pi/6$, $n=3\zeta^2D$ extends continuously to zero with
+$n(0)=B(\psi_0,\chi_0)$, where $\psi_0,\chi_0$ solve $Hu=0$ with jets tending to $e_1=(1,0,0)^T$
+at $-\infty,+\infty$, respectively. If $n(0)\ne0$ then $|D(\lambda)|\to\infty$.
+If $n(0)=0$, equivalently if there is a nonzero bounded solution at zero, then $\psi_0=c\chi_0$ and
+\[
+ \lim_{\zeta\to0} D(i\zeta^3)=\tfrac13(c+\bar c/c+1/\bar c),\qquad
+ \left|\lim_{\zeta\to0}D(i\zeta^3)\right|\ge\tfrac13 .
+\]
+This bound is sharp even for compact support and any prescribed finite point spectrum avoiding zero.
+\item[(iii)] Under the hypotheses of (ii), let $\Delta\arg D$ be the sum of the changes of a continuous
+argument on the components of $\R\setminus(Z\cup\{0\})$, each traversed from left to right. Then
+\[
+ |Z|=\frac{\Delta\arg D}{\pi}+
+ \begin{cases}2/3,&n(0)\ne0,\\0,&n(0)=0.\end{cases}
+\]
 \end{enumerate}
 \end{proposition}
 
@@ -1451,17 +1520,77 @@ combination divided by $e^{J\tau}$, $J$ the largest index with a nonzero coeffic
 $\sum_jc_jV_j$, and its first component is $u=\sum_jc_j|x|^j(1+o(1))=c_J|x|^J(1+o(1))$, because the first component of each
 $f_j$ is $1$. At $+\infty$ use $\tau=\log x$.
 
-(ii) Let $\zeta$ lie in the closed sector with $|\zeta|\le1$, now including $\zeta=0$, and define $w$ and $v=e^{\zeta x}w$ on
-$(-\infty,0]$ by the Volterra equation in the proof of Proposition~\ref{prop:expdecay}(i). In the closed sector the eigenvalues
-$(\omega^j-1)\zeta$ of $\mathsf A-\zeta$ have nonpositive real parts and $\|\mathsf A-\zeta\|\le C$, so the Schur form gives
-$\|e^{(\mathsf A-\zeta)t}\|\le C(1+t)^2$ for $t\ge0$. For $y\le x\le0$ the kernel is therefore at most $C(1+|y|)^2\|\mathsf Q(y)\|$, which is
-integrable on $(-\infty,0]$; the Neumann series converges uniformly in $x\le0$ and in $\zeta$, each term is continuous in
-$\zeta$ by dominated convergence, and so $w(0)$ is continuous in $\zeta$, also at $\zeta=0$, where $w\to e_1$ at $-\infty$ gives the
-solution $\psi_0$. For $\zeta\ne0$ it is the jet of $\psi$, as in that proof. In the same way the jet of $\chi$ at $0$, built at
-$+\infty$ with $-\bar\zeta$, is continuous up to $\zeta=0$, where it is the jet of $\chi_0$. Hence $n=B_0(v_\psi(0),v_\chi(0))$ is
-continuous at $0$ with the value $B(\psi_0,\chi_0)$. If $n(0)\ne0$, then $n\ne0$ on a neighbourhood of $0$ in the closed sector,
-so $|D|=|n|/(3|\zeta|^2)\to\infty$ and $D$ has no real zeros near $0$. By Proposition~\ref{prop:decay}(iii) its real zeros
-are bounded and accumulate at no other point, so $Z$ is finite.
+(ii) \emph{Frames at zero.} At each end take the three solutions in (i), rescaled to have leading
+terms $1,x,x^2/2$, and let $U_\pm(x)$ be their matrices of canonical jets. Number the rows and columns
+from $1$ to $3$. The asymptotics of $V_j$ in (i) give
+\[
+ (U_\pm)_{jk}=(e^{x\mathsf E})_{jk}+o(|x|^{k-j})\qquad(x\to\pm\infty).
+\]
+In particular the first columns are the jets of $\psi_0,\chi_0$ at the respective ends $-,+$.
+Each determinant is constant and equals one by these asymptotics. The constant Gram matrix of the columns
+for $B_0$ agrees with the matrix of $B_0$ in positions $j+k\le4$, by taking the limit at the given end.
+Add a multiple of column 2 to column 3 to make them orthogonal, then a real multiple of column 1 to
+column 3 to make the last column null. This preserves the asymptotics and gives $U_\pm(x)\in G$.
+
+\emph{Matching at distance of order $1/|\zeta|$.} Let $r=|\zeta|>0$, $D_r=\operatorname{diag}(1,r,r^2)$
+and $e(s)=(1,s,s^2)^T$. We claim that at $x=0$ the jets satisfy
+\[
+ \begin{aligned}
+ D_r^{-1}U_-(0)^{-1}v_\psi(0)&=e(\zeta/r)+o(1),\\
+ D_r^{-1}U_+(0)^{-1}v_\chi(0)&=e(-\bar\zeta/r)+o(1).
+ \end{aligned}
+\]
+The error is uniform in the sector. To prove both statements let $(U,v,\theta)$ be
+$(U_-,v_\psi,\zeta)$ or $(U_+,v_\chi,-\bar\zeta)$. Fix $0<\eta\le1$ and put $b=-\eta/r$ on the left,
+$b=\eta/r$ on the right. On the tail beyond $b$, the free propagator for
+$e^{-\theta x}D_r^{-1}v(x)$ is uniformly bounded in the direction from infinity towards $b$.
+Indeed its eigenvectors are $e(\omega^j\theta/r)$, $j=0,1,2$, a uniformly conditioned basis, and the
+exponents $(\omega^j-1)\theta$ have the required sign of their real parts. The perturbation has integral
+norm at most
+\[
+ C\int_{|x|\ge\eta/r}\left(\frac{|q_1|}{r}+\frac{|p|}{r^2}\right)dx
+ \le C\eta^{-2}\int_{|x|\ge\eta/r}(|x||q_1|+x^2|p|)\,dx=o(1)
+\]
+for fixed $\eta$. The Volterra equation thus gives
+$D_r^{-1}v(b)=e^{\theta b}(e(\theta/r)+o(1))$.
+Also $D_r^{-1}U(b)D_r=e^{rb\mathsf E}+o(1)$. Consequently
+$h=D_r^{-1}U^{-1}v$ satisfies $h(b)=e(\theta/r)+O(\eta)+o(1)$.
+
+Between $b$ and zero, variation of constants gives
+\[
+ h'=\theta^3 D_r^{-1}U^{-1}e_{31}U D_r h .
+\]
+Here $e_{31}$ denotes the matrix with a single one in the bottom left corner.
+The row $e_1^T U D_r$ is bounded uniformly since the first-row entries of $U$ grow at most as
+$1,1+|x|,1+x^2$. Since $U$ preserves $B_0$, $U^{-1}e_3$ consists of these first-row entries in
+reverse order, conjugated, with the middle sign changed. Thus $\|D_r^{-1}U^{-1}e_3\|\le Cr^{-2}$.
+The differential equation for $h$ has coefficient of norm at most $Cr$, with $C$ independent of $\eta$.
+It follows that $h(0)-h(b)=O(\eta)$ for sufficiently small $r$. First let $r\to0$ with $\eta$ fixed,
+then $\eta\downarrow0$. This proves the claim.
+
+\emph{The two alternatives.} Put $g=U_+^{-1}U_-\in G$, a constant matrix, and
+$u_-=U_-(0)^{-1}v_\psi(0)$, $u_+=U_+(0)^{-1}v_\chi(0)$. Then
+$n=B_0(gu_-,u_+)\to g_{31}=B(\psi_0,\chi_0)$.
+If $g_{31}=0$, the triangular calculation in the proof of Theorem~\ref{thm:exact}(iv)
+gives $ge_1=ce_1$ and diagonal $c,\bar c/c,1/\bar c$. This is exactly $\psi_0=c\chi_0$, equivalent
+by (i) to a nonzero bounded solution on the line. The claim gives
+\[
+ u_-=(1+o(1),\zeta+o(r),\zeta^2+o(r^2))^T,\qquad
+ u_+=(1+o(1),-\bar\zeta+o(r),\bar\zeta^2+o(r^2))^T .
+\]
+Only the diagonal of $g$ contributes through order two, so
+$n=\zeta^2(c+\bar c/c+1/\bar c)+o(r^2)$. The lower bound follows as in that theorem.
+In either case $D$ has no zeros near zero. Now Proposition~\ref{prop:decay}(iii) gives finiteness.
+For sharpness prescribe the transfer $\operatorname{diag}(-1,1,-1)$ at zero, with any allowed finite
+point spectrum, by Theorem~\ref{thm:exact}(iv). The threshold calculation there gives $D(0)=-1/3$ by continuity.
+
+(iii) Follow the real axis from left to right with small semicircles in the upper half-plane about zero
+and the eigenvalues, and close by a large upper semicircle. The total argument change is zero by
+Proposition~\ref{prop:decay}(i). The large arc contributes $o(1)$ since $D\to1$ uniformly, and each
+eigenvalue contributes $-\pi+o(1)$ by simplicity and analytic continuation. On the clockwise arc about
+zero the argument of $\zeta$ decreases by $\pi/3$. If $n(0)\ne0$ then $D\sim n(0)/(3\zeta^2)$ and
+the contribution is $2\pi/3+o(1)$. Otherwise it is $o(1)$ by (ii). These uniform equivalents and the
+simple zeros also give finite one-sided limits of each argument. Adding the changes proves (iii).
 \end{proof}
 
 \begin{status}
@@ -1473,9 +1602,16 @@ $0.1407$, $0.1461$, $0.1474$ at $L=100,400,1600$ on the left and $0.0590$, $0.05
 integrable at either end. (C) The Euler example of the remark, exactly. (D) For the coefficients of (B),
 $n(0)=B(\psi_0,\chi_0)=0.7579-0.2232i$ (the solutions started at $|x|=1000$ and $2000$, extrapolated in $1/L$), and
 $|n(\zeta_+(\lambda))-n(0)|$ is $0.43$, $0.11$, $0.028$ at $|\lambda|=10^{-2}$, $10^{-4}$, $10^{-6}$ (both signs): $n$ is continuous
-at $0$ with $n(0)\ne0$, so this example has finitely many eigenvalues. Not proved: finiteness of $Z$ when $n(0)=0$ (for the
-decaying soliton $n$ has a double zero at $0$), and the trace formula, the expansion of $\log D$ and the count of
-Proposition~\ref{prop:expdecay}(ii)--(iv) under moments. Novelty not checked; for Schr\"odinger operators the counterparts are
+at $0$ with $n(0)\ne0$. Part (ii) was strengthened on 2026-12-18 to the moments of (i) on both sides,
+including $n(0)=0$. The script \texttt{check\_resonant\_moments.py} compares the free and one-soliton
+determinants with their closed forms. It also constructs a bounded solution $u^2e^{i\int_{-\infty}^x k}$
+at zero with $u=(3+x/\sqrt{1+x^2})/2+(1+x^2)^{-1/4}/5$ and $k=1/(3+3x^2)$, checking the substitution
+symbolically. Here $c=4e^{i\pi/3}$ and $q_1$ has no second absolute moment. Integrating the Jost equations
+at $|\zeta|=0.04,0.01,0.0025,0.000625$ gives maximum errors $0.237,0.0846,0.0287,0.00961$ from the limit
+on the two boundary rays and the central ray. This is a finite-tail test, without a certified error
+estimate. For (iii) the script checks the small-arc correction and the one-soliton argument count.
+The phase count does not require differentiation on the real axis. The trace formula, the high-energy
+expansion of $\log D$ and the integrated time-delay formula under these moments remain open here. Novelty not checked; for Schr\"odinger operators the counterparts are
 classical.
 \end{status}
 
@@ -1752,6 +1888,9 @@ $\lambda_0^2=64$. Part (C) added on 2026-12-16. References for the comparison: B
 half-line, short-range potentials), Zakharov and Faddeev \cite{ZF71} (on the line, with $\log|T|$), Killip and Simon \cite{KS03,KS09} (sum rules for Jacobi matrices, and for Schr\"odinger
 operators with $V\in L^2$); their content is as stated in the papers that cite them, and the originals were not read; the literature on sum rules for third-order operators was not searched. Novelty not checked.
 \end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
 
 \begin{thebibliography}{99}
 \bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, Stud. Appl. Math. \textbf{154} (2025), no.~6, e70057. arXiv:2412.10971.

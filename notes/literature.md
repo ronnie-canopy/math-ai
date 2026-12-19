@@ -1,7 +1,7 @@
 # Literature: what is new, what is known, and which citations were checked
 
 The first section was moved here word for word from CLAUDE.md on 2026-12-16. It is about the first paper
-(`boussinesq_curves_green_sigma.tex`); the literature notes of the spectral papers are in `notes/history.md`, under
+(`boussinesq_0_curves_green_sigma.tex`); the literature notes of the spectral papers are in `notes/history.md`, under
 "Second paper", and are summarized in the table at the end of this file.
 
 ## Paper copies and access, 18 December 2026
@@ -678,3 +678,66 @@ sources.
   real and simple) and Section 10, Step 1, p. 639 (nice circles abs(k) = (2 pi/sqrt 3)(n + 1/2)); Badanin-Korotyaev arXiv:1903.07411v1
   (6.17), (7.16)-(7.17), Lemma 8.1; Kachkovskiy arXiv:1505.07150 Lemma 5.3, (5.1)-(5.5) and the end of Section 5; Zhang-Zhao
   arXiv:1512.02195 Theorem 1; Damanik-Malinovitch-Young arXiv:2403.19618 Open Questions 4-6.
+- 2026-12-18 (late): Zenodo preprint doi:10.5281/zenodo.25039186, "Signed asymptotic velocity on every finite-gap Jacobi torus"
+  (10 Dec 2026, author not identified): abstract only, from search results; the PDF could not be fetched (Zenodo 410/403). Cited in the
+  velocity note as abstract-only. Unread: the PDF itself; Zenodo 25058563.
+  Update the same night: Zenodo removed record 25039186 on 2026-12-18 ("Reason for removal: Spam", "User was blocked"; RD's
+  screenshot of the record page). Not a citable source: the citation was taken out of the velocity note. Treat other Zenodo uploads
+  of 10 Dec 2026 on ballistic transport (e.g. 25058563) with the same caution.
+
+## 18 December 2026 · Codex, checks for reviews 6 and 9
+
+For the three-point comparison I used the local copies of Badanin and Korotyaev, [three-point conditions](https://arxiv.org/abs/1903.07411), (1.9)–(1.13), (6.17), (7.10), (7.14)–(7.17) and (8.1), and [spectral asymptotics](https://arxiv.org/abs/1112.4973), (1.15) and the end of Section 4. Their Section 3.3 in the former discusses a particular delta example. The large-index comparison and the small-coupling result have different quantifiers. The [earlier small-coefficient paper](https://arxiv.org/abs/1105.3545) was screened only. No priority conclusion for the new degenerate splitting. I checked Korotyaev 2019, Sections 1.1–1.3 in the local journal PDF.
+
+For the velocity note I checked the local extracts of Damanik, Kotani and Simon, and Gerald Teschl's Jacobi book. In particular (2.13) converts the boundary imaginary parts, and the proof of Theorem 3.16 uses the intersection of two full-measure supports before concluding zero growth. This is more precise than an inclusion of closed spectral sets.
+
+### Several hidden eigenvalues in Part V · Codex, 18 December 2026
+
+- Aristophanes Dimakis, Folkert Müller-Hoissen and Xiao-Min Chen, [*Matrix Boussinesq solitons and their tropical limit*](https://arxiv.org/pdf/1805.09711v2#page=2), [local PDF](../literature/web/arxiv_1805_09711/1805.09711.pdf) and [text](../literature/web/arxiv_1805_09711/1805.09711.txt). Read §2, equations (2.1)–(2.4), pp. 2–3. The scalar specialization at fixed time recovers the two coefficient changes. The [derivation](review-hidden-many.md#source-comparison-for-the-introduction) records the signs in the two constant matrices and the formal time derivative. Cite for the binary Darboux algebra. The inspected formulas give no assertion about identical Green matrices or exact point spectra.
+- Rechecked Fritz Gesztesy and Gerald Teschl, [*On the double commutation method*, Theorem 4.1](https://www.mat.univie.ac.at/~gerald/ftp/articles/DComm.pdf#page=8), especially (4.4)–(4.8), for the earlier Sturm–Liouville determinant and finite insertion formulas.
+- Only the publisher's abstract was inspected for D. Levi and O. Ragnisco, [*Non-isospectral deformations and Darboux transformations for the third-order spectral problem*](https://doi.org/10.1088/0266-5611/4/3/016). This remains a lead for transformation history. No conclusion about its formulas.
+
+### Part IV control and the zero-energy limit · Codex, 18 December 2026
+
+Velimir Jurdjevic and Ivan Kupka, [*Control systems on semi-simple Lie groups and their homogeneous spaces*](https://www.numdam.org/article/AIF_1981__31_4_151_0.pdf#page=11), Annales de l'Institut Fourier 31 (1981), no. 4, 151–179. [Local PDF](../literature/web/control/JurdjevicKupka1981.pdf) and [text](../literature/web/control/JurdjevicKupka1981.txt). Checked the introduction and the definitions and propositions on pp. 159–160. Proposition 0 treats conjugation by normalizers and passage to the closed convex cone for closures of accessible sets. The prescribed-time proof in IV.2.4 uses the closure of pairs recording both time and endpoint. Jurdjevic and Sussmann (1972) remains unread.
+
+The preliminary search for self-adjoint cubic threshold scattering and simultaneous transfer interpolation was inconclusive. Do not claim priority. In particular compare the asymptotic constant of IV.3.3 with treatments of the exceptional zero-energy case for the same third-order operator, and distinguish Levinson phase counts from integrated time-delay identities.
+
+### 18 December 2026 · Codex, I.5.1 and III.2.8
+
+- Rechecked [Mogilevskii, p. 5](https://arxiv.org/pdf/1307.6741#page=5), immediately after the discussion of truncated parameters. He explicitly defers the whole-line application. Restored this qualification in I.5.1.
+- Rechecked [Damanik, Theorem 2.9](https://arxiv.org/pdf/1107.1094#page=10) for positivity. The new application establishes noncompactness and absence of finite invariant sets even for supports away from zero.
+- [Avila, Bochi and Yoccoz, Uniformly Hyperbolic Finite-Valued SL(2,R)-Cocycles](https://arxiv.org/pdf/0808.0133#page=33), saved as PDF and text in literature/web/arxiv_0808_0133/. Read the transition from §4.5 to §4.6 on elliptic products in the parameter space of triples. Compare their elliptic locus before claiming novelty for any semigroup argument. This comparison does not establish priority for cubic interval mass or negative moments.
+
+### 18 December 2026 · Codex, III.4.14
+
+- [Bonnemain and Doyon, Soliton gas of the integrable Boussinesq equation and its generalised hydrodynamics](https://arxiv.org/pdf/2402.08669), (13)–(16) on finite subset weights and the pair shifts. PDF and text in literature/web/arxiv_2402_08669/.
+- [Doyon, Where solitons are in a KdV soliton gas](https://arxiv.org/pdf/2605.18093#page=17), (2.38) on cumulative shifts of position parameters, and the statement of Theorem 2.1 on exterior bounds. PDF and text in literature/web/arxiv_2605_18093/.
+- These are relevant precedents for parametrizing finite solitons. The open priority question concerns a stationary scalar third-order operator with a prescribed averaged embedded point contribution on its one-channel set. The checks above cover selected passages. Search infinite reflectionless potentials and ergodic inverse spectral constructions separately.
+
+### 18 December 2026 · Codex, III.4.16–17
+
+- [Injo Hur and Christian Remling, Ergodic Jacobi matrices and conformal maps, (3.1) and Definition 3.1(1)](https://arxiv.org/pdf/1108.5370#page=13) and [Theorem 5.4](https://arxiv.org/pdf/1108.5370#page=29). Their admissible pair consists of a positive geometric mean $A$ and a probability on $[-2,2]$ whose logarithmic integral is at least $\log A$ at all complex points. For support in $[1,2]$ and free $A$ this is exactly the bounded potential criterion. Projecting a complex point onto the interval decreases distances. They realize the full density of states by an invariant Jacobi measure. [Proposition 9.1](https://arxiv.org/pdf/1108.5370#page=40) gives ergodic realization for extreme exponents. III.4.16 prescribes a component arising from embedded atoms in an ergodic third-order differential operator. Local PDF in literature/web/arxiv_1108_5370/.
+- [Zheng Gan and Helge Krüger, Optimality of log Hölder continuity of the integrated density of states, Theorem 1.2](https://arxiv.org/pdf/0906.3300#page=2). For each prescribed vanishing correction to the logarithmic bound they give a discrete limit-periodic example with divergent normalized limsup at every spectral point. III.4.17 gives a positive logarithmically scaled limsup with moving centres in a single example. At each fixed centre the uncorrected product tends to zero. Local PDF in literature/web/arxiv_0906_3300/.
+- [Zheng Gan and Helge Krüger, Discontinuity of the Lyapunov Exponent, Corollary 1.2](https://arxiv.org/pdf/1005.0181#page=2). The discrete example has discontinuities on a positive-measure set. The reference in III is specifically to the two-author preprint v1. Local PDF in literature/web/arxiv_1005_0181/.
+- I checked these statements. Priority is open for the realization by embedded states and for exact prescription of the discontinuity set with absolutely continuous density of states. A separate search should cover constructions of discontinuous logarithmic potentials.
+
+### 18 December 2026 · Claude, precedents for III.4.14–4.17 (infinite soliton limits)
+
+- Fritz Gesztesy, W. Karwowski and Z. Zhao, *Limits of soliton solutions*, Duke Math. J. 68 (1992), no. 1, 101–150. **Not read.**
+  Quoted by Manuela Girotti, Tamara Grava, Robert Jenkins, Ken T.-R. McLaughlin and Alexander Minakov, *Soliton versus the gas:
+  Fredholm determinants, analysis, and the rapid oscillations behind the kinetic equation*, [arXiv:2205.02601](https://arxiv.org/abs/2205.02601)
+  (local PDF and text in literature/web/solitongas/), introduction: "Gesztesy, Karwowski and Zhao showed the existence of the
+  infinite soliton limit for KdV when the point spectrum is bounded and the norming constants have sufficient decay [GKZ92]".
+  (Their own paper is about a dense mKdV soliton gas.) This is the closest precedent found for the infinite Gram limit of III.4.14 (Schrödinger, second order, no embedded
+  eigenvalues). III.4.14 does not cite it yet; Part III is claimed by Codex (claim #1), so the citation is left to Codex
+  after reading the paper. The AMS page of the announcement (Bull. AMS 27 (1992), doi:10.1090/S0273-0979-1992-00309-9)
+  returned 403 to WebFetch. Fritz Gesztesy is RD's supervisor: relevant for the letter to him.
+- Alexei Rybkin, *Continuous binary Darboux transformation as an abstract framework for KdV soliton gases*,
+  [arXiv:2512.12495](https://arxiv.org/abs/2512.12495) (abstract only): deterministic KdV soliton gases from Dyson's
+  determinant; second order, reflectionless; no embedded eigenvalues, no density-of-states statement.
+- Boussinesq soliton gases in the physics literature (Bonnemain and Doyon, arXiv:2402.08669, already cited by Codex):
+  generalized hydrodynamics, finite soliton weights; nothing on the spectral measures of the stationary operator.
+- Not found in these searches: a prescribed discontinuity set of the Lyapunov exponent (Gan and Krüger, arXiv:1005.0181,
+  give a positive-measure discontinuity set for limit-periodic Jacobi matrices; already cited). Priority for III.4.14–4.17
+  stays open.

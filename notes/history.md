@@ -2040,3 +2040,70 @@ insight". Added Theorem 9.1 (thm:jacobi), Remark 9.2 (rem:readings), Proposition
 tested by spectral/checks/check_jacobi_velocity.py (17 s). Open: independent reading; literature for 9.3 with variable a.
 Traps: the Weyl solution on a band is the Floquet solution with W(conj psi, psi)/(2i) > 0, not one with abs(multiplier) < 1; the
 resolvent at E + i eps needs second-order Richardson near narrow bands (first order left 4e-5).
+
+## 2026-12-18 · Codex · RD “claude is working. pick up your work”
+
+Resumed the independent reading of #6 and #9 on the current tree after a7be3c8. The [ledger](review-ledger.md) records the verdicts. Part II, 5.1–5.4, now uses a relative multiplier coordinate, a uniform annulus of radii 1/8 and 8, and an invariant plane near the double multiplier. A defective block amplifies the quadratic error in an individual root. For Q=cos(2πx)+cos(4πx) and P=(π/√3)sin(2πx), the branch-point separation is 2h^(3/2)/√54 + O(h²). The script check_threepoint_collision.py checks the second-order Fourier coefficient and discriminant exactly, then measures the separation by independent contour moments at three couplings. The scaled values lie between 0.27167 and 0.27254. No general second-order classification or novelty claim.
+
+The earlier IV.3.1(iv) proof uses both recessive jets for the derivative and a compact Fourier remainder for scattering. The current changes clarify the IV.2.2 certificate and Jacobi section of the velocity note. Checked the rendered changes in II (2, 22, 24, 26–29, 31–33), IV (11, 22–23) and the velocity note (5, 9, 14, 16, 18). See the handoff for tests and open questions.
+
+### 2026-12-18 · Codex review of several hidden eigenvalues
+
+RD wrote “new work for you saved.” Read Claude's draft of Part V, `thm:hiddenmany`. The [review](review-hidden-many.md) gives a shorter left perturbation argument and derives independent right masses, the distinction between first and second derivative observations, and a finite Gram formula. [Issue #12](review-ledger.md#issue-log) records the threshold point to fix. The manuscript stayed with Claude. Downloaded arXiv:1805.09711v2 and compared its §2 with the fixed-time coefficient algebra. Priority remains open.
+
+The original random fit was stopped after eight minutes. The revised check_hidden_many.py fits the three real coordinates of each null line on intervals of length three from rounded starting values. It also compares both insertion orders. A separate check_hidden_weights.py uses opposite energies, quadrature and finite differences. See the review for results and limitations. The [numerical notes](numerical-traps.md) explain the quadratic residual.
+
+### 2026-12-18 (night) · Claude: Theorem V.3.7 (several hidden eigenvalues), Lean set up
+
+- Request: RD "continue" (direction 2 of notes/next-directions.md); "can any of these proofs be verified in lean"; "let's install
+  them then, with brew if possible"; RD pasted the Palomar registry entry PALOMAR-2026-09-01-000004 (Ezzeri Esa,
+  savarin/lean-spectral-theory: spectral theorem for unbounded self-adjoint operators and Stone's theorem, Lean v4.33.0).
+- Part V, Theorem 3.7 (`thm:hiddenmany`) and Remark 3.8, end of Section 3 (no renumbering). Draft by Claude (notes/draft-hidden-many.tex,
+  blob 4dee1da9, kept because Codex's review links to it); Codex's referee report (notes/review-hidden-many.md, ledger #12) found the
+  Step 2 order gap and proposed the masses; integrated. Checks: check_hidden_many.py (fit by Claude, residual fixed by Codex: on null
+  jets Re(v1/v3) is quadratic), check_hidden_weights.py (Codex). Sources read: Gesztesy-Teschl Theorem 4.1 (p. 1838), Dimakis-Mueller-Hoissen-Chen
+  arXiv:1805.09711v2 Section 2.
+- Lean: elan via Homebrew, project lean/ pinned to Lean v4.33.0 and Mathlib v4.33.0 (same as lean-spectral-theory). Proved
+  sharp2_algebra, sharp2 (eq:sharp2 first identity), left_factor, null_jet; axioms propext, Classical.choice, Quot.sound only.
+- Traps: the residual f/|jet| lets huge coefficients cheat; Re(v1/v3) alone is quadratic on null jets (use Im(v1/v3), v2/v3). Three bumps on
+  intervals of length 1.5 could not reach the conditions with amplitudes below 40; five bumps on lengths 4 and 3 could (Mac mini search).
+- Process slip: Claude edited check_hidden_many.py while Codex held claim #3 on it; restored, apology in the handoff log.
+
+### 2026-12-18 · Referee reading of IV.2.4–2.6 and the zero-energy threshold
+
+RD wrote “do your thing” following the proposal to review IV.2.4–2.6. See [the report](review-control.md) and [issues #12–14](review-ledger.md#issue-log). The control proof now uses two conjugates instead of averaging, a finite orbit basis and the time coordinate in the semigroup closure. The rank proof complexifies first. The high-energy reference was corrected in IV and V. V.3.7 and Remark 3.8 were reread and the latter's block calculation expanded.
+
+Added simultaneous prescription in IV.2.6(iv), including an arbitrary transfer at zero, and proved finiteness for two-sided first and second moments of q₁ and p respectively in IV.3.3(ii), including the previously open resonant case. IV.3.3(iii) counts by changes of argument. The proof compares the two zero-energy frames with Jost jets at distances on the inverse cube-root scale. The sharp modulus bound 1/3 is attained with any allowed finite point spectrum. A full trace and time-delay result under just those moments remains open.
+
+New checks check_fixed_transfer.py and check_resonant_moments.py, plus control, exact, decay_moments, expdecay, hidden_many, hidden_weights and hidden_sites passed. Both Part IV and Part V built cleanly with and without status notes. Inspected IV pp. 1–2, 14–20, 27–30 and V pp. 32–35. HTML conversions clean. Ruff and git diff --check passed.
+
+The dependency parser previously required a proof to start immediately after a statement. Nine previously skipped proofs are tracked starting with this session. In-memory edits to each were detected. Six unchanged statements received a first proof baseline, as documented at the end of the ledger.
+
+## 2026-12-18 (late night) — AI acknowledgment; file names
+
+RD: "I approve acknowleding AI". An Acknowledgments section in all seven documents names Anthropic's Claude and OpenAI's
+ChatGPT/Codex and what they did; RD directed the work and takes responsibility; independent expert review has not taken
+place. RD: "maybe renumber the files the greens as 0 and the ergodic as 6?", then "go ahead": boussinesq_curves_green_sigma
+is now boussinesq_0_curves_green_sigma ("paper 0"), ergodic_velocity is now boussinesq_spectral_vi_ergodic_velocity
+(title unchanged). The notes above this entry use the old names. RD's two outreach drafts (cover email, executive summary)
+moved from Downloads to the repository root, not yet edited.
+
+### 2026-12-18 · Codex, independent review and zero-energy criterion
+
+RD asked to finish the review and check Claude's Green formula and tail coefficient. The [referee notes](review-absolute-spectrum.md) detail the two original proofs. I.5.1 now uses the projected domain, a harmonic log argument and an exact direct sum. The step threshold explains why null flux alone cannot imply decay. III.2.8–9 now allow any compactly supported bounded amplitude density. An elliptic supported product characterizes positive tail and square-root constants. Otherwise a two-step recurrence and a half-line moment estimate give all moments and linear interval mass. This last branch was added after Claude's review and needs its own check, issue #16. No numbering changes. The new check uses exact two-kick traces, scaled smooth bumps and a negative amplitude law on 512 finite samples. Resolving the bumps in their own coordinate avoids missing them in an adaptive step. All six targeted scripts passed, both PDF modes and HTML clean. Priority remains open.
+
+### 2026-12-18 · Direction 3, Codex
+
+RD asked “does the reciprocal speed give the entire one-channel density?” Added Theorem III.4.14 (thm:solitondensity) at the end of Section 4. The draft gives a counterexample by a stationary limit of Part V's finite solitons. A golden rotation followed by a quantile function distributes the energies. Compensating pair shifts leaves summable relative weights and retains a normalized embedded atom per grid site. For a bounded probability density w on [1,2] the average of the singular measures is w(E) dE/L. The finite test check_soliton_density.py took 1.4 s. Never form the raw infinite determinant. See [the guide](one-channel-density.md) for the proof checks and literature. Related Bernoulli and priority questions remain open. Both PDF modes and HTML clean. Re-ran the two earlier stale velocity checks, both passed.
+
+### 2026-12-18 · Codex, referee reading of V.3.1–3 and III.4.10, 13–15
+
+RD asked “continue your referee work”. Independently checked V.3.1–3 (31d7180), clarified periodicity and the mass sign, expanded the unitary and insertion arguments and supplied a Schur complement proof and exact deletion example (b5af32e). See [the report](review-soliton-inputs.md). Re-derived the Part III density argument as author model. Added III.4.15 (fa77fe7) on the exponent at every real energy under a stronger spacing bound. It uses the same averaged measure as III.4.14.
+
+Eight targeted checks passed through run_checks.py (transform, schrodinger_flip, background, cubic_dos, soliton_density, soliton_green_ode, soliton_zero and soliton_exponent). The last two are new. Both versions of III and V built cleanly. Inspected the changed pages. Lint and ledger clean. Confirmed Claude's independent review of #14, #16 and #17. New #19 asks for independent review of the revisions. Priority unverified. No commit or push.
+
+### 2026-12-18 · Codex, realization of measures and discontinuity sets
+
+RD wrote “you have new work”. Confirmed Claude's independent review of #19. Pursued direction 3 by extending the proof of III.4.14 beyond bounded densities. In Part III (8e54da5), Theorem III.4.16 (thm:solitonmeasure) gives a necessary and sufficient bounded logarithmic potential condition up to scale. A Cantor example has nonzero singular continuous density of states component on a set of Hausdorff dimension zero. Corollary III.4.17 (cor:solitondiscontinuity) prescribes any countable union of closed nowhere dense subsets of [1,2] as the discontinuity set of the exponent, with absolutely continuous density of states measure. Moving centres attain the uniform logarithmic order.
+
+New check_soliton_measure.py compares phase counts, pair costs, exact Cantor gaps, logarithmic quadrature and a 40-interval spike family. Log radii avoid coincident endpoints. All five targeted scripts passed. Built both PDFs and inspected pages, HTML clean, Ruff clean. Saved three comparison preprints. Open #20 requests independent review. No claim of priority. No commit or push.

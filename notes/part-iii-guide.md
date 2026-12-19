@@ -1,6 +1,6 @@
 # Which solutions contribute to the spectrum?
 
-Read pages 36–46 of the [Part III reading copy](../boussinesq_spectral_iii_no_status.pdf). Theorem 4.8 counts the independent channels at an energy. Corollary 4.9 identifies the solutions that supply them.
+Read pages 38–53 of the [Part III reading copy](../boussinesq_spectral_iii_no_status.pdf). Theorem 4.8 counts the independent channels at an energy. Corollary 4.9 identifies the solutions that supply them.
 
 ## Start with a polynomial
 
@@ -62,7 +62,7 @@ The order matters. First bring the imaginary offset ε to zero with N fixed. Onl
 
 ## How far does the response to a point source reach?
 
-Corollary 4.11 on pages 41–42 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
+Corollary 4.11 on pages 44–45 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
 
 A channel with positive b contributes to the left, and one with negative b contributes to the right. In the approximation, its real-energy wave is multiplied by an envelope exp(−t/|b|) and a coefficient determined by its value at the source. The squared envelope is exp(−2t/|b|). For example, if |b| = 4, the fraction of that channel’s limiting mass beyond distance 2/ε is exp(−1), about 37%. The waves still oscillate and can interfere at individual points. The result concerns an integrated squared error.
 
@@ -72,7 +72,7 @@ Here t measures scaled distance. The next argument connects this calculation to 
 
 ## Which way does the wave packet go?
 
-Theorem 4.12 on pages 42–45 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
+Theorem 4.12 on pages 45–49 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
 
 For the fifth-order polynomial at the beginning of this guide, here are the three possibilities at energy 2.5. Each velocity is the derivative of the polynomial at the indicated root.
 
@@ -118,11 +118,19 @@ These are numerical solutions of the time-dependent equation. The speed also agr
 
 For one moving channel a slower wave spends longer in a fixed region. With the normalization in this paper the density contributed by that channel is $1/(2\pi v)$, where $v$ denotes speed. Corollary 4.13 adds these contributions. The one possible additional term comes from singular spectral measures averaged over the samples. To see why this matters, choose one uniformly random point of an interval. A unit mass at that point is singular in each sample. Averaging gives uniform density over the interval.
 
-Theorem 2.7 eliminates this possibility for a concrete smooth random model. Each unit cell carries $m\ge1$ fixed linearly independent smooth profile pairs $(Q_j,P_j)$ with random amplitudes. The amplitudes can be correlated within a cell. The vectors in different cells are independent, with one common compactly supported law that dominates a multiple of a measure bounded by a product of $\theta$-Hölder laws, $\theta>1/2$. One uniform amplitude, or one amplitude with the middle-thirds Cantor law ($\theta=\log2/\log3$), per cell suffices. Even a mixture with atoms works. At almost every energy there is one channel, and its speed determines the full density. Whether averaging can create extra density in a different one-channel model is still open here.
+Theorem 2.7 eliminates this possibility for a concrete smooth random model. Each unit cell carries $m\ge1$ fixed linearly independent smooth profile pairs $(Q_j,P_j)$ with random amplitudes. The amplitudes can be correlated within a cell. The vectors in different cells are independent, with one common compactly supported law that dominates a multiple of a measure bounded by a product of $\theta$-Hölder laws, $\theta>1/2$. One uniform amplitude, or one amplitude with the middle-thirds Cantor law ($\theta=\log2/\log3$), per cell suffices. Even a mixture with atoms works. At almost every energy there is one channel, and its speed determines the full density. For a different ergodic model the answer changes.
+
+**Theorem 4.14 on [pages 49–52](../boussinesq_spectral_iii_no_status.pdf#page=49)** puts one localized eigenstate near each point of a grid of spacing $L$. Their energies form a dense countable set in $[1,2]$ in the simplest example. Each sample has atoms, but averaging their locations in energy spreads one unit of mass per length $L$ uniformly over that interval. The moving channel contributes $1/(2\pi v)$ and the localized states add $1/L$. For a general bounded probability density $w$ the extra contribution is $w/L$. See the [proof guide](one-channel-density.md) for how to keep these states localized as their number grows.
+
+[Corollary 4.15](../boussinesq_spectral_iii_no_status.pdf#page=52) checks the channel count a second way. Put the whole averaged density into the Thouless formula, including both the added atoms and the change in the moving waves. For this family the Lyapunov exponent is at least $\sqrt3|E|^{1/3}/4$ for sufficiently large spacing. The moving part has multiplicity one almost everywhere on the entire line. The extra density is supported only where the energies of the localized states are distributed.
+
+**How concentrated can the extra measure be?** [Theorem 4.16](../boussinesq_spectral_iii_no_status.pdf#page=53) gives a test. For each centre $x$, add up the masses within distance $e^{-s}$ by integrating over all $s>0$. The total must stay bounded independently of $x$. This is equivalent to a bounded logarithmic potential. It allows even a continuous distribution on a Cantor set of Hausdorff dimension zero.
+
+[Corollary 4.17](../boussinesq_spectral_iii_no_status.pdf#page=54) uses a different example. A small mass $m$ spread over an interval of radius $e^{-1/m}$ changes the logarithmic potential at its centre by $1+m$. Thus arbitrarily little mass can still produce a visible dip in the exponent. Place these intervals near a prescribed closed nowhere dense set and repeat with smaller weights. For example, one can arrange that the exponent is discontinuous exactly at the rational points of $[1,2]$. The density of states measure in this example is absolutely continuous.
 
 ## What happens at zero?
 
-Theorem 2.8 on pages 16–17 of the reading copy gives a case where the density becomes unbounded near one specific energy. In each cell set $p=0$ and take $q_1$ to be a smooth nonnegative bump times an independent amplitude uniform on $[-1,1]$. The theorem allows more general bounded densities positive uniformly near zero. It uses an assumption beyond those of Theorem 2.7, so this calculation does not settle the Cantor case.
+Theorem 2.8 on pages 16–19 of the reading copy gives a case where the density becomes unbounded near one specific energy. In each cell set $p=0$ and take $q_1$ to be a smooth nonnegative bump times an independent amplitude uniform on $[-1,1]$. For any compactly supported bounded amplitude density there is a test. Can we choose finitely many allowed cells so the second-order transfer through them has trace strictly between $-2$ and $2$? This is condition (E). It holds in this example. Even when each individual transfer is hyperbolic, a pair can pass the test. It uses an assumption beyond those of Theorem 2.7, so this calculation does not settle the Cantor case.
 
 At exactly zero the third-order equation can be solved using products of solutions of $y''+q_1y/4=0$. Choose the solutions decaying at the two ends. Write $m_-$ and $m_+$ for their slopes $y'/y$ at the observation point. Theorem 2.5 now identifies the left and right limits **at each fixed energy with positive exponent**. In this case their Green function is
 
@@ -135,9 +143,11 @@ When the slopes nearly coincide the denominator is very small. To get $|G_*|>s$ 
 The value is finite almost surely but its imaginary part has infinite mean. Rescaling the Green measure around zero and applying Fatou's lemma gives $\nu((-h,h))/(2h)\to\infty$. This is compatible with pure absolute continuity. The mass in the shrinking interval tends to zero, yet its ratio to the interval length grows without bound. By Corollary 4.13 the harmonic mean of the speed there tends to zero. We have no pointwise rate for the speed.
 
 
+**If no product passes the test**, the chance of two directions getting within $\varepsilon$ of each other falls faster than every power of $\varepsilon$. Even supports that just touch are allowed. Every positive moment of $|G_*|$ is then finite, and the mass in $(-h,h)$ is asymptotic to $2h\,\mathbb E\operatorname{Im}G_*/\pi$. The harmonic mean speed tends to $1/(2\mathbb E\operatorname{Im}G_*)$.
+
 ## How fast does the mass shrink?
 
-Theorem 2.9 on pages 17–20 of the [reading copy](../boussinesq_spectral_iii_no_status.pdf) gives the rate. Let $h$ denote both the height above the real axis and the half-width of the energy interval. In the model of Theorem 2.8,
+Theorem 2.9 on pages 20–22 of the [reading copy](../boussinesq_spectral_iii_no_status.pdf) gives the rate. Let $h$ denote both the height above the real axis and the half-width of the energy interval. Under condition (E) of Theorem 2.8,
 $$
 \nu((-h,h))\sim 2K\sqrt h,\qquad
 \frac{\nu((-h,h))}{2h}\sim\frac{K}{\sqrt h}.

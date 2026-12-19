@@ -1,4 +1,4 @@
-"""Checks for Section 8 of ergodic_velocity.tex: asymptotic velocity for ergodic H = -d^2/dx^2 + V on L^2(R).
+"""Checks for Section 8 of boussinesq_spectral_vi_ergodic_velocity.tex: asymptotic velocity for ergodic H = -d^2/dx^2 + V on L^2(R).
 
 For E in Z = {gamma = 0} the Weyl solution psi (psi(0) = 1, psi'/psi = m_+(E+i0, T_x omega)) is normalized to
 phi = psi / sqrt(2 Im m_+), so that W(conj phi, phi) = i with W(f, g) = f g' - f' g.  Section 8 claims:

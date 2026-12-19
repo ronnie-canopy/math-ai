@@ -90,7 +90,7 @@ is minus the derivative of the Floquet exponent; this gives the density of state
 exactly on the spectrum of multiplicity three, and an expansion at infinity whose coefficients are the averages of
 the $a_k$.
 \item Three-point eigenvalues (Lemma~\ref{lem:threepoint}, Theorems~\ref{thm:threepoint} and~\ref{thm:threepointasym}): for periodic coefficients the
-zeros of the product of the three sheets are the eigenvalues of the three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean
+zeros of the numerator $\mathcal N$ of the product of the three sheets, before cancellation, are the eigenvalues of the three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean
 and of Badanin and Korotyaev, and their conjugates, and they satisfy trace formulas of every order against the zeros of
 the discriminant of the monodromy matrix, summed over the discs $|\lambda|<(2\pi/\sqrt3)^3(m+\frac12)^3$; the first is
 $\lim_m(\sum\mu_j(x)-\frac12\sum\varepsilon_l)=p(x)+\frac i6q_{1,x}(x)$, the absolute form of their formula, which compares two
@@ -100,7 +100,8 @@ within $O(n^{-K})$ of it, and the characteristic function is a product over the 
 discriminant and the product of the three sheets, as for finite-gap coefficients. The expansion has no term in
 $1/n$, while (1.13) of Badanin and Korotyaev \cite{BK2} has one; for constant coefficients the exact eigenvalues have
 none. For small coefficients (Proposition~\ref{prop:threepointsmall}), to first order, $\mu_n(x)$ runs around an ellipse
-whose foci are the two zeros of the discriminant near it, as the Dirichlet eigenvalues of Hill's equation run through a gap.
+whose foci are the two zeros of the discriminant near it. When the ellipse is a circle its foci agree
+to first order. We give a trigonometric example where the separation is of order $h^{3/2}$.
 \item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
 periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
 \end{enumerate}
@@ -1263,7 +1264,7 @@ and $Z_0$, $Z_1$ have the columns $y(x)$, $y(x+1)$ for $k=1,2,3$; it is similar 
 $F=Z_0^{-1}Z_1-1=O(\zeta^{-N})$.
 
 The ratios: $\rho^0_j/\rho^0_k=e^w(1+O(\zeta^{-1}))$ with $w=(\omega^{j-1}-\omega^{k-1})\zeta$ and
-$|w|=\sqrt3|\zeta|=2\pi(m+\frac12)$. Such a $w$ has distance at least $\pi$ from $2\pi i\mathbb Z$. On the set of these $w$,
+$|w|=\sqrt3|\zeta|=2\pi(m+\frac12)$. Such a $w$ has distance at least $\pi$ from $2\pi i\mathbb Z$. On the larger set $\operatorname{dist}(w,2\pi i\mathbb Z)\ge\pi$,
 $|e^w-1|$ and $|e^{-w}-1|$ are at least a constant $c_0>0$: the set is invariant under $w\mapsto w+2\pi i$,
 $|e^{\pm w}-1|\ge1-e^{-1}$ where $|\operatorname{Re}w|\ge1$, and on the rest, which is compact modulo $2\pi i$,
 $e^w-1$ has no zero. Since $e^w/(e^w-1)=1/(1-e^{-w})$, we get $|e^w(1+\eta)-1|\ge|e^w-1|(1-|\eta|/c_0)\ge c_0/2$ for
@@ -1271,8 +1272,12 @@ $|\eta|\le c_0/2$. So $|\rho^0_j/\rho^0_k-1|\ge c_0/2$ for large $m$.
 
 The eigenvectors: write $(1+F)^{-1}=1+G$, $G=O(\zeta^{-N})$. An eigenvector $u=e_k+y$ of $A$, $y_k=0$, with eigenvalue
 $\rho$ satisfies $Pu=\rho(1+G)u$, that is, $\rho=\rho^0_k/(1+(Gu)_k)$ and $y_j=(Gu)_j/(\rho^0_j/\rho-1)$ for $j\ne k$.
-As long as $\rho/\rho^0_k=1+O(\zeta^{-N})$, the argument of the last paragraph gives $|\rho^0_j/\rho-1|\ge c_0/4$; so the
-map $(\rho,y)\mapsto$ (right sides) is a contraction of a ball of radius $C|\zeta|^{-N}$ around $(\rho^0_k,0)$, and its
+Use the relative variable $r=\rho/\rho^0_k$. The right sides for $r$ and $y_j$ are
+$(1+(Gu)_k)^{-1}$ and $r(Gu)_j/(\rho^0_j/\rho^0_k-r)$. On $|r-1|\le c_0/4$ the denominators in
+the latter expressions have modulus at least $c_0/4$, so the factors multiplying $(Gu)_j$ and their
+$r$-derivatives are uniformly bounded. On a ball of radius $C|\zeta|^{-N}$ about $(1,0)$ the map
+therefore has Lipschitz constant $O(|\zeta|^{-N})$ and maps the ball into itself for fixed large $C$
+and all sufficiently large $m$. Its
 fixed point gives $u=e_k+O(\zeta^{-N})$ and $\rho=\rho^0_k(1+O(\zeta^{-N}))$. These three eigenvalues are the
 multipliers; they are distinct with $|\rho_j/\rho_k-1|\ge c_0/4=c$. The matrix $Y$ of the three eigenvectors is
 $1+O(\zeta^{-N})$, so the eigenprojections of $A$ are $YE_{kk}Y^{-1}=E_{kk}+O(\zeta^{-N})$; going back with $Z_0$ and
@@ -1374,8 +1379,7 @@ $\lambda=\pm i(2\pi n/\sqrt3)^3$ and no others ($\mathcal E_0=-27z^2(1+O(z))$ at
 $\mathcal E_{\mathbf M}$ has $2+4m$ zeros in the disc. By (i), $\Phi_{\mathfrak D}$ and $\Phi$ are close to $1$ on
 the circle, so their winding numbers vanish: $2\,\#\mathcal Z+2=4m+2$ and $\#\{\nu_j\}+2=4m+2$.
 
-(iii) $\Phi_{\mathfrak D}$ is meromorphic with the zeros $\mu_j$, each twice, a double zero at $0$, and the poles
-$\varepsilon_l$. By (i) it has a continuous logarithm on the circle, so by the argument principle and an integration
+(iii) The divisor of $\Phi_{\mathfrak D}$ is $2\sum_j[\mu_j]+2[0]-\sum_l[\varepsilon_l]$, allowing cancellations. By (i) it has a continuous logarithm on the circle, so by the argument principle and an integration
 by parts
 \[
 2\sum_{|\mu_j|<R_m}\mu_j^n-\sum_{|\varepsilon_l|<R_m}\varepsilon_l^{\,n}=\frac1{2\pi i}\oint\lambda^n\frac{\Phi_{\mathfrak D}'}{\Phi_{\mathfrak D}}\,d\lambda
@@ -1479,14 +1483,16 @@ $\mu_n(x)+O(|n|^{-K})$ for every $K$.
 \mathfrak D(\lambda,x)=\lim_{m\to\infty}\prod_{0<|n|\le m}\frac{\mu_n(x)-\lambda}{t_{|n|}^3}
 =\mathfrak D_0(\lambda)\prod_{n\ne0}\frac{\mu_n(x)-\lambda}{\mu^0_n-\lambda},
 \]
-locally uniformly in $\lambda$, the second product converging absolutely, where $\mathfrak D_0$ is $\mathfrak D$ for
+locally uniformly in $\lambda$, the second product converging absolutely away from the free zeros and the full expression
+extended through them by cancellation, where $\mathfrak D_0$ is $\mathfrak D$ for
 $q_1=p=0$:
 \[
 \mathfrak D_0(\lambda)=\prod_{n\ge1}\Bigl(1+\frac{\lambda^2}{t_n^6}\Bigr)=\prod_{1\le j<k\le3}\frac{\sinh s_{jk}}{s_{jk}},
 \qquad s_{jk}=\tfrac12(\omega^{k-1}-\omega^{j-1})\zeta .
 \]
 \item[(v)] With the zeros $\varepsilon_l$ of $\mathcal E_{\mathbf M}$ and $\nu_j(x)$ of $\mathcal N(\cdot,x)$, with
-multiplicity, locally uniformly in $\lambda$,
+multiplicity, locally uniformly in $\lambda$ (for the quotient, off the discriminant zeros with
+common factors cancelled at removable singularities),
 \[
 \mathcal E_{\mathbf M}(\lambda)=27\lim_{m\to\infty}\frac{\prod_{|\varepsilon_l|<R_m}(\varepsilon_l-\lambda)}{\prod_{n=1}^mt_n^{12}},
 \qquad
@@ -1526,7 +1532,7 @@ $-i\sqrt3$ for $j\equiv0,1,2$ modulo $3$, and $\omega^2-\omega=-i\sqrt3$; so
 
 (i) Let $|\zeta-t_n|\le1$. Then $\operatorname{Re}\zeta=t_n+O(1)$, $|\operatorname{Im}\zeta|\le1$, the two multipliers
 $\rho^0_2$, $\rho^0_3$ have comparable moduli, and $|\rho^0_1|$ is larger than both by a factor
-$e^{\frac32t_n+O(1)}$ if $n>0$ and smaller by such a factor if $n<0$. Expanding the determinant in
+$e^{\frac32|t_n|+O(1)}$ if $n>0$ and smaller by such a factor if $n<0$. Expanding the determinant in
 \eqref{eq:threepointdet}, every term other than those that give the power $2$ to $\rho^0_1$ (if $n>0$), or the power $0$
 (if $n<0$), is exponentially small relative to them, so
 \[
@@ -1567,19 +1573,25 @@ Proposition~\ref{prop:avg}(iv).
 (iii) Use the same construction on $[x,x+1]$. As in the proof of Lemma~\ref{lem:threepoint}(iii) the monodromy is similar
 to $A=(1+F)P$ with $P=\operatorname{diag}(\rho^0_k)$ and $F=O(\zeta^{-N})$, and the separated multiplier is
 $\rho_1=\rho^0_1(1+O(\zeta^{-N}))$, analytic in $\zeta$. The other two are the solutions $\rho$ with
-$\frac12<|\rho/\rho^0_2|<2$ (for large $|n|$ there are exactly two, by Rouch\'e's theorem below) of
-$\det\bigl(S(\rho)-\rho\bigr)=0$, where $S(\rho)=A_{BB}+A_{B1}(\rho-A_{11})^{-1}A_{1B}$, $B=\{2,3\}$, is the Schur
-complement. Its correction term has the entries $F_{j1}\rho^0_1(\rho-A_{11})^{-1}F_{1k}\rho^0_k$, which are
-$O(\zeta^{-2N}|\rho^0_2|)$ whether $|\rho^0_1|$ is much larger or much smaller than $|\rho|$. So, with $t=\rho/\rho^0_2$
-and $a=\rho^0_3/\rho^0_2=e^\vartheta$, the two multipliers $\rho_2,\rho_3$ are $\rho^0_2$ times the zeros of
-$(1-t)(a-t)+O(\zeta^{-N})$ in $\frac12<|t|<2$; Rouch\'e's theorem on the two circles shows that there are two, and
-$(t_2-t_3)^2=(1-a)^2+O(\zeta^{-N})$ (if $|1-a|$ is large compared with $\zeta^{-N/2}$, each zero moves by
-$O(\zeta^{-N}/|1-a|)$; otherwise both are within $O(\zeta^{-N/2})$ of $1$). Hence
+$1/8<|\rho/\rho^0_2|<8$ of $\det(S(\rho)-\rho)=0$, where
+$S(\rho)=A_{BB}+A_{B1}(\rho-A_{11})^{-1}A_{1B}$, $B=\{2,3\}$. Indeed, set
+$t=\rho/\rho^0_2$ and $a=\rho^0_3/\rho^0_2=e^\vartheta$. Since $|\operatorname{Im}\zeta|\le1$,
+$e^{-\sqrt3+O(1/|n|)}\le |a|\le e^{\sqrt3+O(1/|n|)}$, so $1/7<|a|<7$ for large $|n|$.
+The pole $A_{11}/\rho^0_2$ lies outside the closed annulus for either sign of $n$. There the correction
+$F_{j1}\rho^0_1(\rho-A_{11})^{-1}F_{1k}\rho^0_k$ is $O(|\zeta|^{-2N}|\rho^0_2|)$, and
+\[
+ f(t)=\det(S(\rho)/\rho^0_2-t)=(1-t)(a-t)+O(|\zeta|^{-N}).
+\]
+The polynomial is uniformly separated from zero on both boundary circles. By the argument principle
+$f$ has two zeros $t_2,t_3$ in the annulus, counted with multiplicity. For $j=1,2$,
+$t_2^j+t_3^j=1+a^j+O(|\zeta|^{-N})$: integrate $t^j$ against the logarithmic derivative of
+$f/((1-t)(a-t))$ on the oriented boundary, then integrate by parts using the small logarithm there.
+Thus $(t_2-t_3)^2=2(t_2^2+t_3^2)-(t_2+t_3)^2=(1-a)^2+O(|\zeta|^{-N})$, including at collisions. Hence
 \[
 \frac{\mathcal E_{\mathbf M}}{(\rho_1-\rho_2)^2(\rho_1-\rho_3)^2(\rho^0_2)^2}=\Bigl(\frac{\rho_2-\rho_3}{\rho^0_2}\Bigr)^2=(e^{\vartheta}-1)^2+O(\zeta^{-N}),
 \]
 where the left side is analytic in $\zeta$ because $(\rho_1-\rho_2)(\rho_1-\rho_3)$ is the derivative of the
-characteristic polynomial at the simple root $\rho_1$, and it does not vanish. Rouch\'e's theorem on $|\zeta-t_n|=1$
+characteristic polynomial at the simple root $\rho_1$, so the denominator never vanishes. Rouch\'e's theorem on $|\zeta-t_n|=1$
 gives two zeros, and at each $|e^\vartheta-1|=O(\zeta^{-N/2})$; so they are within $O(|n|^{2-N/2})$ of $\mu_n(x)$ in
 $\lambda$, and $N$ is arbitrary.
 
@@ -1638,12 +1650,13 @@ their (1.12), $\mu_n=\mu^0_n-2t_np_0+q_0+(\text{Fourier coefficients})+O(n^{-1/2
 with (ii) (for smooth coefficients the Fourier coefficients are $O(n^{-K})$). In arXiv:1903.07411v1, (1.13) and (7.10) in Lemma
 7.3, have in addition the term $4p_0^2/(3t_n)$, which is $\langle q_1\rangle^2/(3t_n)$ here. For constant coefficients,
 which satisfy their hypotheses, the exact equation has no term in $1/t_n$ (with $q_1=2$, $q_0=0$ and $n=40$,
-$(-i\mu_n-t_n^3+2t_n)\,t_n=-2.8\cdot10^{-5}$, while $\langle q_1\rangle^2/3=1.33$), and the numerical tests below exclude
-it for variable coefficients too. The term appears to come from their (6.17): with $z=\nu n-p_0/(\sqrt3\pi n)+\delta_n$ the
+$(-i\mu_n-t_n^3+2t_n)\,t_n\approx-2.8\cdot10^{-5}$, while $\langle q_1\rangle^2/3=4/3$).
+The tests below also support (ii) for variable coefficients. The term appears to come from their (6.17): with $z=\nu n-p_0/(\sqrt3\pi n)+\delta_n$ the
 identity $e^{\tau z-2p_0\tau^2/(3z)}=(-1)^ne^{-z/2+p_0/(3z)}e^{i\sqrt3\delta_n/2}$ holds only with $p_0/(\nu n)$ in place of $p_0/z$ in the
-phase, and the true phase is $\frac{\sqrt3}2\bigl(\delta_n+4p_0^2/(9\nu^3n^3)+O(n^{-5})\bigr)$. The difference is harmless in their
+phase, and the true phase is $\frac{\sqrt3}2\bigl(\delta_n+4p_0^2/(9\nu^3n^3)+O(n^{-5}+|\delta_n|n^{-2})\bigr)$
+after subtracting $\pi n$. The difference is harmless in their
 Section~6, but (6.17) is used again in the proof of Lemma~7.3, where (7.16), (7.17) claim the accuracy $O(n^{-7/2})$; cubing,
-$3(\nu n)^2\cdot(-4p_0^2/(9\nu^3n^3))=-4p_0^2/(3\nu n)$ cancels the extra term of (7.10) and (1.13). Their own Lemma~8.1, (8.1), gives
+$3(\nu n)^2\cdot(-4p_0^2/(9\nu^3n^3))=-4p_0^2/(3\nu n)$ cancels the extra term of (7.10) and (1.13). For the smoother, zero-mean $q$ case, their Lemma~8.1, (8.1), gives at the positive roots
 $z+2p_0/(3z)=\nu n+O(n^{-4})$, hence no term in $1/n$ either. (Found by the independent review of 2026-12-18, checked by Claude in
 the arXiv text; the published version, Appl. Anal. 100 (2021), was not seen.) The same review found that the phase $\pi/6$ in their (1.10) appears to have
 the wrong sign (their own (7.10) gives $\int p\cos(2\pi nx-\pi/6)\,dx$, in agreement with Proposition~\ref{prop:threepointsmall}(i)); this
@@ -1651,7 +1664,7 @@ was not checked here, and we use only amplitudes from their paper. The
 proof of Theorem~\ref{thm:threepointasym}(i) to (iv), and of the formula for $\mathcal E_{\mathbf M}$ in (v), uses the
 reality of $q_1$ and $p$ nowhere (the formula for $e_3$ uses it, through Lemma~\ref{lem:threepoint}(i)), and neither do the parts of
 Lemma~\ref{lem:threepoint}(ii), (iii) and of Theorem~\ref{thm:threepoint}(i), (ii) that it uses (the first formula of (i)
-and the count of $\mathcal Z(x)$); so the theorem holds for smooth complex $q_1$, $q_0$ of period $1$, among them the
+and the count of $\mathcal Z(x)$); so these conclusions hold for smooth complex $q_1$, $q_0$ of period $1$, among them the
 real $q_0$ of \cite{BK2}, with $ip$ replaced by $q_0$. Part (v) is the counterpart of Proposition~\ref{prop:sheets}(ii), where for a curve
 $e_3=\frac i{27}\mathcal M/\mathcal E$ with polynomials $\mathcal M$ and $\mathcal E$; here the polynomials are replaced by
 the products over the discs. Part (iv) is the counterpart of the product formula for the
@@ -1721,8 +1734,13 @@ if $a_n^+a_n^-\ne0$, and $\mu^1_n+O(|h|^{3/2})$ if $a_n^+a_n^-=0$.
 So, to first order, as $x$ runs through a period, $\mu_n(x)$ runs $|n|$ times around an ellipse whose foci are the two
 zeros of $\mathcal E_{\mathbf M}$. The ellipse is the segment between them exactly when $|a_n^+|=|a_n^-|$, that is,
 when $\operatorname{Im}\bigl(\hat Q(n)\overline{\hat P(n)}\bigr)=0$, for instance when $P$ is constant; then the zeros
-of $\mathcal E_{\mathbf M}$ are the extreme positions of $\mu_n(x)$. In every case their distance is
-$\frac{4|h|}{\sqrt3}|a_n^+a_n^-|^{1/2}+O(h^2)$, which is $\frac2{\sqrt3}|ht_n\hat Q(n)|$ when $\hat P(n)=0$.
+of $\mathcal E_{\mathbf M}$ are the extreme positions of $\mu_n(x)$ to first order. For $a_n^+a_n^-\ne0$
+their distance is $\frac{4|h|}{\sqrt3}|a_n^+a_n^-|^{1/2}+O(h^2)$, with leading term
+$\frac2{\sqrt3}|ht_n\hat Q(n)|$ when $\hat P(n)=0$. The exponent $3/2$ in the degenerate case is sharp.
+For $n=1$, $Q=\cos(2\pi x)+\cos(4\pi x)$ and $P=(t_1/2)\sin(2\pi x)$ the two zeros as $h\downarrow0$ are
+\[
+ \mu^0_1\ \pm\ \frac{i}{\sqrt{54}}h^{3/2}+O(h^2).
+\]
 \end{proposition}
 
 \begin{proof}
@@ -1748,13 +1766,21 @@ first order (a polynomial identity, checked by the script) gives
 \]
 the entries $\Delta_{1l}$, $\Delta_{j1}$ that couple to the separated mode drop out. The coefficient of $\delta$ is not zero, and the implicit function theorem gives (i).
 
-(ii) The multiplier $\varrho_1(1+O(\delta+h))$ is simple; the other two are $\varrho$ times the eigenvalues of
-$1+\Delta_{BB}$, $B=\{2,3\}$, up to $O(\delta^2+h^2)$ (the entries that couple $B$ to the first mode are $O(|\delta|+|h|)$ and enter
-through a Schur complement as $O((|\delta|+|h|)^2)$). So
-$(\rho_2-\rho_3)^2/\varrho^2=(\Delta_{22}-\Delta_{33})^2+4\Delta_{23}\Delta_{32}+O(|\delta|+|h|)^3
-=\frac1{3t_n^4}\bigl((\lambda-\mu^1_n)^2+\frac43h^2a_n^+a_n^-\bigr)+O(|\delta|+|h|)^3$, while
-$(\rho_1-\rho_2)^2(\rho_1-\rho_3)^2$ does not vanish. With $\lambda-\mu^1_n=hs$, the zeros satisfy
-$s^2+\frac43a_n^+a_n^-=O(h)$, and by Rouch\'e's theorem there are two; this gives (ii).
+(ii) Write $B=\{2,3\}$ and $\epsilon=|\delta|+|h|$. The invariant plane near the last two coordinates
+is the graph of a row $L$ satisfying
+$A_{11}L+A_{1B}=L(A_{BB}+A_{B1}L)$. At the origin the derivative of this equation in $L$ is
+multiplication by $\varrho_1-\varrho\ne0$. The implicit function theorem gives an analytic $L=O(\epsilon)$.
+The restriction on the graph is $A_{BB}+A_{B1}L=\varrho(1+\Delta_{BB}+O(\epsilon^2))$.
+Compute its discriminant directly, since a defective block can amplify errors in individual eigenvalues:
+\[
+ \frac{(\rho_2-\rho_3)^2}{\varrho^2}
+ =(\Delta_{22}-\Delta_{33})^2+4\Delta_{23}\Delta_{32}+O(\epsilon^3)
+ =\frac{(\lambda-\mu^1_n)^2+\frac43h^2a_n^+a_n^-}{3t_n^4}+O(\epsilon^3).
+\]
+The remaining factors of the full discriminant stay nonzero. For $\lambda=\mu^1_n+hs$ divide by
+$h^2/(3t_n^4)$. On bounded $s$-sets this gives $s^2+\frac43a_n^+a_n^-+O(|h|)$.
+Rouch\'e's theorem on a sufficiently large fixed circle gives both zeros there, since the unperturbed
+discriminant has order two. Simple roots move by $O(|h|)$ in $s$, and at a double root $s=O(|h|^{1/2})$.
 
 The ellipse: $Ae^{i\theta}+Be^{-i\theta}$, $\theta\in\R$, with $A=|A|e^{i\alpha}$, $B=|B|e^{i\beta}$, is
 $e^{i(\alpha+\beta)/2}$ times an ellipse with the semi-axes $|A|+|B|$ and $\bigl||A|-|B|\bigr|$ along the coordinate
@@ -1762,22 +1788,56 @@ axes, so its foci are $\pm2\sqrt{|A||B|}\,e^{i(\alpha+\beta)/2}=\pm2\sqrt{AB}$. 
 $B=-h\omega^2a_n^-/\sqrt3$, and $2\sqrt{AB}=\pm\frac{2ih}{\sqrt3}\sqrt{a_n^+a_n^-}$. For real $Q$ and $P$,
 $a_n^-=\overline{\frac12t_n\hat Q(n)+i\hat P(n)}$, so $|a_n^+|=|a_n^-|$ if and only if
 $\operatorname{Re}\bigl(\hat Q(n)\overline{i\hat P(n)}\bigr)=0$.
+
+\emph{Sharpness.} For the stated example put $t=t_1$, $\delta=\lambda-it^3$ and
+$r_j=-t/2+(2j-1)\pi i$ for $j\in\mathbb Z$. Seek a solution $e^{(r_0+w)x}u(x)$ with $u$ periodic.
+The equation in the Fourier coefficients of $u$ has diagonal part $(r_j+w)^3-t^3+i\delta$ and perturbation
+$hV(w)$, where
+\[
+ V_{jl}(w)=\bigl((r_j+r_l)/2+w\bigr)\hat Q(j-l)+i\hat P(j-l).
+\]
+Only modes $1,0$ resonate at $w=\delta=h=0$. On the other modes the unperturbed diagonal has a bounded
+inverse from periodic $L^2$ to periodic $H^3$, since its entries grow cubically. The complementary block
+therefore has an analytic inverse nearby by a Neumann series. Eliminate it and order the remaining rows and
+columns as $1,0$. Write $V=V(0)$. The diagonal perturbations of first order vanish, $V_{10}=0$,
+$V_{01}=-t/2$, and the second-order coefficient in the upper right entry at $w=\delta=0$ is
+\[
+ -\sum_{j\in\{-1,2\}}\frac{V_{1j}V_{j0}}{r_j^3-t^3}=-\frac1{36t},
+\]
+since only these two intermediate frequencies contribute.
+
+Set $h=\tau^2$, $w=\tau^3 y$, $\delta=\tau^3 d$. The diagonal entries are
+$\tau^3(3r_j^2 y+i d)+O(\tau^4)$, the upper right is $-\tau^4/(36t)+O(\tau^5)$ and the lower left
+is $-t\tau^2/2+O(\tau^4)$. The reduced determinant divided by $\tau^6$ thus extends analytically to
+\[
+ F(y,d,0)=(3r_1^2 y+i d)(3r_0^2 y+i d)-1/72 .
+\]
+Its discriminant in $y$ is $t^4(27d^2+1/2)$. At either $d=\pm i/\sqrt{54}$ the double root satisfies
+$F_{yy}F_d\ne0$. Thus $F=F_y=0$ has two analytic continuations with $d=\pm i/\sqrt{54}+O(\tau)$.
+Each gives a repeated multiplier: in a fixed small $w$-disc the unscaled determinant has exactly two
+zeros counted with multiplicity by Rouch\'e's theorem at the free double zero. Both nearby multipliers
+have logarithms $r_0+w$ there and yield zeros by the Fourier reduction. At a double zero they must
+therefore coincide. This accounts for both discriminant zeros and proves the expansion.
 \end{proof}
 
 This is the counterpart, for $H$, of the classical first-order picture for Hill's equation, in which the Dirichlet
 eigenvalue $\mu_n(x)$ moves along the gap between the two band edges. In the notation of Badanin and Korotyaev
 \cite{BK1} ($H=i\partial^3+ip\partial+i\partial p+q$, so $q_1=2p$, and $\hat p_n$ their Fourier coefficient of $p$), the
-distance in (ii) for $P=0$ is $\frac{8\pi n}3|\hat p_n|$. Their Theorem 1.1(iii), for fixed $p,q\in L^1$ and large $n$,
-states the zeros of the discriminant (their ramifications) as $r_n^\pm=r_n^{0,\pm}-i\frac{4\pi n}{\sqrt3}\bigl(\hat
-p_0\mp|\hat p_n|+O(w_n)+O(n^{-1})\bigr)$, which gives a distance $\sqrt3$ times larger; but the last lines of their proof
-of Theorem 1.1(iii) (end of their Section 4) give $\delta_n=-\frac{\hat p_0}{\sqrt3\pi n}\pm\frac1{3\pi n}\bigl(|\hat
-p_n|+\dots\bigr)$ for the shift of the cube root, which is our distance. So the factor $\frac1{\sqrt3}$ in front of
-$|\hat p_n|$ seems to have been lost in the statement of their (1.15). The term $\nu n\tilde p_n$ of (1.12) in
-\cite{BK2}, whose extreme positions are the ramifications by \cite[Section 3.3]{BK2}, also has the amplitude
-$\frac{2}{\sqrt3}\nu n|\hat p_n|$, half of our distance.
+leading distance for $P=0$, $n>0$, is $\frac{8\pi n}3|\hat p_n|$. In arXiv:1112.4973v1, Theorem 1.1(iii)
+concerns fixed coefficients and large $n$. The coefficient of $|\hat p_n|$ in the separation inferred from
+(1.15) is $8\pi n/\sqrt3$. The last display of the proof in Section 4 instead gives a cube-root separation
+with coefficient $2/(3\pi n)$. Multiplying by $3t_n^2$ gives $8\pi n/3$, consistent with (ii).
+This is a discrepancy between two coefficients in the preprint. Our fixed-$n$ calculation alone cannot
+decide a large-$n$ estimate, especially when the Fourier term is smaller than the stated remainder.
+Section 3.3 of \cite{BK2} discusses extreme positions in an example with a delta coefficient.
 
 \begin{status}
-Proved above; added on 2026-12-17. Tested by part F of \texttt{check\_threepoint\_asym.py}. Exact (sympy): the
+Proved above. On 2026-12-18 the remainder in the distance was restricted to nonzero product and
+the sharpness example was added. The script \texttt{check\_threepoint\_collision.py} verifies the two-mode
+coefficient and discriminant symbolically. Contour moments of the monodromy give the distance divided by
+$h^{3/2}$ as $0.27167,0.27204,0.27254$ for $h=0.2,0.05,0.0125$, against $2/\sqrt{54}=0.27217$
+to five decimal places. This finite range tests the leading term. Priority for the example is unchecked.
+The original formulas, added on 2026-12-17, are tested by part F of \texttt{check\_threepoint\_asym.py}. Exact (sympy): the
 first-order expansion of the three-point determinant in the free eigenbasis, $\varrho(\varrho-\varrho_1)^2(\Delta_{23}
 +\Delta_{33}-\Delta_{22}-\Delta_{32})$, and the third column of $U^{-1}$. Numerical, for $Q=\cos6\pi x+\frac3{10}$,
 $P=\frac52\sin(6\pi x+1)+\frac25$ (an ellipse that is not a segment), $n=\pm3$, eight $x$ and $h=0.2$, $0.05$: the
@@ -1878,6 +1938,9 @@ non-self-adjoint periodic differential operators (for example the work of Rofe-B
 complex potentials that of Shkalikov and of Djakov and Mityagin) was not consulted; the references are given from
 memory.
 \end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
 
 \begin{thebibliography}{99}
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.

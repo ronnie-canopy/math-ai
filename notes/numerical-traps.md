@@ -200,3 +200,20 @@ limit, but on $4\cdot10^5$ samples it agreed. At small heights use many samples,
   roots of each factor separately.
 - The failing draw was not an error of the lemma. A double zero of the Krylov determinant Δ carried two distinct points
   of D(x) on different sheets over the same z. The test wrongly assumed one point over each zero.
+
+## Fitting a double zero of a decaying solution (Part V, 2026-12-18)
+
+In canonical jets with v3 nonzero, nullity forces 2 Re(v1/v3) = abs(v2/v3)^2. Fitting only v1/v3 gives a quadratic residual in two of the three real directions. Fit Im(v1/v3), Re(v2/v3), Im(v2/v3) jointly. For energies 2 and −3, first solve for 2 and −2 with p zero, where conjugation halves the fit, then use this result as the initial guess with p free. To scan for unwanted eigenvalues, normalize the three free waves to one at the matching point. The magnitudes of coefficients in a global exponential basis depend on the choice of origin.
+
+### Part III, narrow bumps and many solitons (2026-12-18)
+
+- For the two-bump example after III.2.8 integrate each shrinking bump in a rescaled coordinate on [0,1]. An adaptive step across the physical cell can miss a narrow support. Use the exact free transfers on the gaps.
+- For III.4.14 subtract the occupation of the reference configuration before taking covariances and use shifted log weights. The bare norming constants grow rapidly with the number of sites. The check uses the direct Gram solve only on small arrays. The proof uses relative weights throughout.
+
+## Diagonal atoms and the upper cube root (18 December 2026)
+
+For $(H-z)^{-1}$ extract the positive mass at $E$ using $(-i\varepsilon)G(E+i\varepsilon)$. The coefficient of $1/(z-E)$ has the opposite sign. Embedded atoms need no meromorphic continuation. In III.4.15 choose the upper root of $b^3=E$ for **both** signs. Its argument changes from $2\pi/3$ for positive energy to $\pi/3$ for negative energy. At zero set $b=0$.
+
+## Vanishing spike widths (III.4.17, 18 December 2026)
+
+A uniform mass $m$ on a radius $h=e^{-1/m}$ has logarithmic potential $m(1-\log h)$ at its centre. In floating point the endpoints can coincide long before $h$ underflows. Keep $\log h$ for the centre, and integrate the logarithm analytically after factoring out the distance for remote points. Only the smooth remainder can safely use coincident quadrature nodes.

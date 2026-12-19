@@ -10,12 +10,12 @@ Test with quasi-periodic coefficients q_1 = 2 cos 2 pi x + 1.5 cos 2 pi beta x, 
 beta = sqrt 2 (not periodic). E[.] is the average along one orbit, x in [0, L].
  A. w'(z) by finite differences of the orbit average against -<G_H(x, x, z)>, G_H = i psi conj(chi) / B(psi, chi) with
     chi in N_+(conj z); the difference is (S(L) - S(0)) / L with S bounded (the proof). For these coefficients the orbit
-    averages converge fast, and the difference, 1e-6, is set by the finite differences.
+    averages converge fast. A separate short interval checks the endpoint term with normalized jets.
  B. The Thouless formula at complex z: w(z) - zeta_+(z) against (1/L_c) sum_j log((E_j - z) / (E_j^0 - z)), the eigenvalues
     of H and of i d^3 on a circle of length L_c = 408, paired in order, with beta replaced by 577/408 (an exact Fourier
     matrix of size 7201; the truncation leaves about 1e-6), against the orbit average for the same beta (five periods).
     With beta = sqrt 2 on the orbit the values differ by about 1e-5: |sqrt2 - 577/408| = 2e-6 moves w that much.
-    The imaginary part is the integrated density of states relative to the free one, smoothed by the Poisson kernel of
+    Minus the imaginary part divided by pi is the relative integrated density of states smoothed by the Poisson kernel of
     width Im z. The limit Im z -> 0 (part (v)) is not tested separately: on this circle the eigenvalues are 0.2 apart
     near |lam| = 10, so a smaller width resolves single eigenvalues, not the density.
 """
@@ -26,7 +26,7 @@ import numpy as np
 from check_boundary_xi import rhs
 from lax3 import zeta_plus
 from parallel import pmap
-from scipy.integrate import solve_ivp
+from scipy.integrate import simpson, solve_ivp
 
 BETA = float(np.sqrt(2))
 BETA_C, L_C = 577 / 408, 408  # the periodic approximant on the circle
@@ -97,6 +97,32 @@ def orbit(args: tuple) -> tuple[complex, complex]:
     return w, mean_g
 
 
+def endpoint_check() -> None:
+    """Test the boundary correction in III.2.1(iii) before any averaging limit."""
+    pot = make_pot(BETA)
+    length, h = .73, 2.e-4
+    grid = np.linspace(0, length, 401)
+    for z in (2+1j, -6+.6j):
+        psi, _ = run(z, -40., length, grid, pot)
+        chi, _ = run(z.conjugate(), length+40., 0., grid, pot)
+        q = pot[0](grid)
+        g = np.array([1j*u[0]*v[0].conjugate()/b_form(u, v, a)
+                      for u, v, a in zip(psi, chi, q)])
+        derivatives = []
+        for delta in (h, -h, 1j*h, -1j*h):
+            u, logs = run(z+delta, -40., length, grid, pot)
+            jets = u[[0, -1]]
+            derivatives.append(np.r_[logs.sum(), (jets/jets[:, :1]).ravel()])
+        dz = np.array([1, -1, -1j, 1j]) @ np.array(derivatives)/(4*h)
+        dot = dz[1:].reshape(2, 3)
+        # The first jet coordinate is identically one after normalization.
+        s = 1j*g[[0, -1]]*(dot[:, 2]-dot[:, 1]*np.conj(chi[[0, -1], 1]/chi[[0, -1], 0]))
+        residual = dz[0]+simpson(g, x=grid)
+        err = abs(residual-(s[1]-s[0]))
+        print(f"   z={z}, endpoint size {abs(residual):.3g}, corrected error {err:.3g}")
+        assert abs(residual) > 1.e-4 and err < 2.e-8
+
+
 def part_a() -> None:
     print("== A: w' = -E[G_H] along one orbit")
     h = 1e-3
@@ -163,7 +189,7 @@ def exponents(args: tuple) -> np.ndarray:
 
 
 def part_c() -> None:
-    print("\n== C: the Lyapunov exponents at real lam are gamma, 0, -gamma (Proposition 5.12(i))")
+    print("\n== C: the Lyapunov exponents at real lam are gamma, 0, -gamma (Proposition III.2.2(i))")
     lams = np.arange(-30.0, 30.01, 5.0)
     e1, e2 = (pmap(exponents, [(float(v), length, BETA, 1.0, 0.0) for v in lams]) for length in (1000.0, 2000.0))
     g1, g2 = (np.max(np.abs(e[:, 1])) for e in (e1, e2))
@@ -171,7 +197,7 @@ def part_c() -> None:
     print(f"   {lams.size} energies in [-30, 30]; gamma_1 + gamma_2 + gamma_3 = 0 to {sums:.0e} (det = 1);"
           f" gamma_1 in [{e2[:, 0].min():.3f}, {e2[:, 0].max():.3f}]")
     print(f"   max |gamma_2| = {g1:.1e} on [0, 1000] and {g2:.1e} on [0, 2000]: L |gamma_2| = {1000 * g1:.2f}, {2000 * g2:.2f},"
-          " that is, the middle growth stays bounded (it would be e^(gamma_2 L) otherwise)")
+          " on the two sampled lengths")
     assert sums < 1e-9 and 1000 * g1 < 1 and 2000 * g2 < 1
     print("   q_1 shifted by 12, oscillation times 0.3: the free operator with q_1 = 12 has multiplicity three on |lam| < 16")
     lams = np.arange(-24.0, 24.01, 2.0)
@@ -182,6 +208,7 @@ def part_c() -> None:
 
 
 def main() -> None:
+    endpoint_check()
     part_a()
     eig, eig0 = circle_eigenvalues(n_max=3600), circle_eigenvalues(n_max=3600, free=True)
     part_b(eig, eig0)

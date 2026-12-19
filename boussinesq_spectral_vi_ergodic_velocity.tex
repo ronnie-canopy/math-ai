@@ -11,7 +11,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 % Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
-% copy to send, build with  sh tools/build_pdf.sh --no-status ergodic_velocity
+% copy to send, build with  sh tools/build_pdf.sh --no-status boussinesq_spectral_vi_ergodic_velocity
 \usepackage{comment}
 \newif\ifdraftnotes\draftnotestrue
 \ifdefined\nostatus\draftnotesfalse\fi
@@ -228,7 +228,10 @@ attributes Theorem~5 to Kotani (1997).
 \item[(K4)] For $\mu$-almost every $\omega$ the absolutely continuous part of the spectral measure of $\delta_0$ for
 $H_\omega$ has density zero at almost every $E\notin Z$ \cite[Section~2, the display before Theorem~5]{Da07}.
 \end{enumerate}
-Since $k$ is monotone, $k'(E)=k^{(\rm ac)}(E)$ for almost every $E$. For two sequences $f,g$ put
+Since $k$ is monotone, $k'(E)=k^{(\rm ac)}(E)$ for almost every $E$. The note does not depend on Kotani's paper for (K3): given (K1) and (K2), the
+Poisson argument of Section~\ref{sec:continuum} proves it, in the form $\E\operatorname{Im}G_\omega(0,0;E+i0)=\pi k'(E)$, which is
+(K3) by the identity $\operatorname{Im}G_\omega(0,0;E+i0)=(2\operatorname{Im}m_+(E+i0,\omega))^{-1}$ in Lemma~\ref{lem:weyl}(iv) below (its
+proof uses only (K1) and (K2)); this is (J3) of Section~\ref{sec:jacobi} with $a\equiv1$. For two sequences $f,g$ put
 $W_n(f,g)=f(n+1)g(n)-f(n)g(n+1)$. If $f$ and $g$ satisfy the difference equation at the site $n$ with the values $z_1$ and
 $z_2$, then
 \begin{equation}\label{eq:wronski}
@@ -241,10 +244,19 @@ since the left side is $g(n)\bigl(f(n+1)+f(n-1)\bigr)-f(n)\bigl(g(n+1)+g(n-1)\bi
 First restrict to the full-measure set of $E\in Z$ in (K1) and (K3) with $k'(E)=k^{(\rm ac)}(E)$.
 Let $\mathcal G_0$ consist of pairs $(E,\omega)$ at such energies for which at every $T^n\omega$, $n\in\Z$,
 the limits $m_\pm(E+i0,T^n\omega)$ exist, have positive imaginary part and satisfy (K2).
-This condition holds for almost every phase by invariance. Let $\mathcal G$ be the subset where in addition
+At each such energy this condition holds for almost every phase: (K1) and (K2) hold for $\mu$-almost every $\omega$, and
+the set of $\omega$ at which they hold at every $T^n\omega$ is a countable intersection of sets of full measure, since $T$
+preserves $\mu$. Let $\mathcal G$ be the subset where in addition
 the conclusions of Lemma~\ref{lem:means} hold, including the stated values and agreement of forward and backward limits.
-All these conditions are measurable by joint measurability of the approximating functions.
-Thus by that lemma and Fubini, $Z_\omega=\{E:(E,\omega)\in\mathcal G\}$ has full measure in $Z$ for almost every $\omega$.
+
+\emph{Measurability.} The functions $(E,\omega)\mapsto m_\pm(E+i\delta,T^n\omega)$ are measurable on $\R\times\Omega$ for each
+$\delta>0$ (continuous in $E$, measurable in $\omega$), and continuous in $\delta$. So the limit as $\delta\downarrow0$ exists if and only
+if the Cauchy condition holds along rational $\delta$, which is a countable combination of measurable conditions; the set
+where it exists is measurable, and so is the limit, as the limit along $\delta=1/j$. Positivity of the imaginary part and (K2)
+are measurable conditions on these limits. The Weyl solution $\psi(n)$ of Lemma~\ref{lem:weyl} is then a measurable function of
+$(E,\omega)$, and the sets where the averages of Lemma~\ref{lem:means} converge, with the stated values, are measurable for the same
+reason. Hence $\mathcal G_0$ and $\mathcal G$ are measurable, and by that lemma and Fubini,
+$Z_\omega=\{E:(E,\omega)\in\mathcal G\}$ has full measure in $Z$ for almost every $\omega$.
 
 The next two lemmas are the discrete form of Theorem~7.1 of Deift and Simon \cite{DS83}, except for the identification
 of the mean with $\pi k'(E)$, where they have the inequality (7.7$'$) and we use (K3); we include the short proofs.
@@ -853,7 +865,9 @@ its direction), carries $\mu$ to an invariant ergodic measure, and $J_\omega$ is
 statement below that holds almost surely there holds for $\mu$-almost every $\omega$.
 
 \emph{Kotani theory.} For $\operatorname{Im}z>0$ let $u_\pm$ be the solutions of $J_\omega u=zu$ that are square summable at
-$\pm\infty$, and $\tilde m_\pm(z,\omega)=\mp u_\pm(1)/(a(0)u_\pm(0))$ \cite[(2.12)]{Te00}. With
+$\pm\infty$, and $\tilde m_\pm(z,\omega)=\mp u_\pm(1)/(a(0)u_\pm(0))$ \cite[(2.12)]{Te00}.
+By (2.13) there, passage from the half-line $m_-$ to $\tilde m_-$ scales the boundary imaginary part
+by $a(-1)^2/a(0)^2>0$, and $\tilde m_+=m_+$. With
 $W_n(f,g)=a(n)\bigl(f(n+1)g(n)-f(n)g(n+1)\bigr)$, the identity \eqref{eq:wronski} holds verbatim, since the left side is
 $g(n)\bigl(a(n)f(n+1)+a(n-1)f(n-1)\bigr)-f(n)\bigl(a(n)g(n+1)+a(n-1)g(n-1)\bigr)$; and for $n\le m$,
 $G_\omega(n,m;z)=u_-(n)u_+(m)/W(u_+,u_-)$ \cite[(1.99)]{Te00}, where Teschl's $W(u_-,u_+)$ is our $W(u_+,u_-)$. The facts
@@ -865,8 +879,8 @@ $\pi k'(E)$ for almost every $E\in Z$: the argument of Section~\ref{sec:continuu
 applies with $F_\omega(z)=G_\omega(0,0;z)$, using $\E F_\omega(z)=\int dk(\lambda)/(\lambda-z)$ \cite[(5.69)]{Te00} in place of
 the Hilbert--Schmidt identity, and (J2), which makes $F_\omega(\lambda+i0)$ purely imaginary. (J4) Almost surely the absolutely
 continuous parts of the spectral measures of the two half-line restrictions are supported by $\{\gamma=0\}$: in
-the proof of \cite[Theorem~3.16]{Te00} the sets $S_{f,\pm}$ are supports of the absolutely continuous parts and $\gamma_\pm=0$ on
-them, and $\gamma_\pm=\gamma$ almost everywhere almost surely by \cite[Lemma~5.16]{Te00}. Since $J_\omega$ differs from the direct
+the proof of \cite[Theorem~3.16]{Te00} the intersections $B_{f,\pm}$ of the two boundary-condition supports carry the absolutely
+continuous parts, and $\gamma_\pm=0$ there for $f(n)=(1+|n|)^{-1}$, and $\gamma_\pm=\gamma$ almost everywhere almost surely by \cite[Lemma~5.16]{Te00}. Since $J_\omega$ differs from the direct
 sum of the half-line restrictions by an operator of rank two, the Kato--Rosenblum theorem gives
 $P_{\rm ac}\mathbf 1_{\R\setminus Z}(J_\omega)=0$, as in (C3).
 
@@ -964,8 +978,10 @@ for almost every $E\in Z$, and $|Z\cap(c_1,c_2)|\le2\bar a\bigl(\cos\pi k(c_1)-\
 
 For $f_1=1$ this is Theorem~1.7, Theorem~1.4 and Corollary~1.5 of Deift and Simon \cite{DS83}, and the proof is theirs
 \cite[Section~4]{DS83}, with the Thouless formula for Jacobi matrices. Equality holds for constant coefficients, where
-$v=2a\sin\theta$ and $k=\theta/\pi$. Since $\bar a\le\|a\|_\infty$, with equality only for constant $a$, the bound is sharper than
-$v\le\|A\|$, and it depends on $a$ only through the geometric mean.
+$E=b-2a\cos(\pi k)$ and $v=2a\sin(\pi k)$ inside the band.
+Indeed $2\bar a\le 2\E[f_1]\le\|A\|$ almost surely. The first inequality is Jensen's, and for the second
+test $A$ on $N^{-1/2}(-i)^n\mathbf1_{1\le n\le N}$: the expectation is $2N^{-1}\sum_{n=1}^{N-1}a(n)$,
+which tends to $2\E[f_1]$ by ergodicity.
 
 \begin{proof}
 Put $\beta(z)=\E[\log f_1]-\int\log(\lambda-z)\,dk(\lambda)$ with the branch of the logarithm used above. By the Thouless formula
@@ -994,6 +1010,9 @@ constant $a=0.8$; $|Z|=2.0573\le4\bar a=3.6663$ and $1.6\le2.5298$. Whether the 
 is stated in the literature on ergodic Jacobi matrices was not checked; it follows from Deift and Simon's argument without
 change, so no novelty is claimed.
 \end{status}
+
+\section*{Acknowledgments}
+This note was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
 
 \begin{thebibliography}{99}
 

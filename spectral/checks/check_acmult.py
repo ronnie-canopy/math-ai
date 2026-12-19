@@ -18,9 +18,9 @@ multiplicity is rank K(E + i0) = rank(P + P^dagger - 1), P the projection on [v]
     direction from -+60): at E = 5 the step has one line inside D and rank 2 (two bounded solutions), the bump rank 1; at
     E = 20 both have rank 1. The small eigenvalues fall like eps.
  D. Quasi-periodic coefficients of `check_kotani.py`: at E = 5 (gamma = 0) the three eigenvalues of K stay away from 0 as eps
-    decreases (multiplicity three, Corollary 5.16), at E = 25 (gamma > 0) two of them tend to 0 (multiplicity one).
- E. Numerically, K is positive definite for 2000 random pairs of lines inside D (observation; positivity is proved only for
-    the actual boundary values).
+    decreases (multiplicity three, Corollary III.2.6), at E = 25 (gamma > 0) two of them tend to 0 (multiplicity one).
+ E. Numerically, K is positive definite for 2000 random pairs of lines inside D (proved by congruence).
+    Part A checks the congruence exactly, including differently scaled equal lines.
 """
 
 import numpy as np
@@ -48,6 +48,10 @@ def exact_rank(bm: sp.Matrix, v: sp.Matrix, u: sp.Matrix) -> int:
     assert beta != 0
     p = v * (u.H * bm) / beta
     pd = u * (v.H * bm) / sp.conjugate(beta)
+    q = sp.eye(bm.shape[0]) - p
+    k = (v*u.H/beta + u*v.H/sp.conjugate(beta) - bm.inv())/2
+    diff = 2*bm*k*bm - (p.H*bm*p - q.H*bm*q)
+    assert diff.applyfunc(sp.simplify).is_zero_matrix
     return (p + pd - sp.eye(bm.shape[0])).applyfunc(sp.simplify).rank()
 
 
@@ -167,7 +171,7 @@ def part_d() -> None:
 
 # ---------------------------------------------------------------- E
 def part_e() -> None:
-    print("\n== E: positivity of K for random lines inside D (observation)")
+    print("\n== E: positivity of K for random lines inside D (congruence test)")
     rng = np.random.default_rng(1)
     q1 = 2.0
     w, vec = np.linalg.eigh(b_mat(q1))

@@ -1,4 +1,4 @@
-"""Checks for the note on asymptotic velocity of ergodic discrete Schroedinger operators (ergodic_velocity.tex).
+"""Checks for the note on asymptotic velocity of ergodic discrete Schroedinger operators (boussinesq_spectral_vi_ergodic_velocity.tex).
 
 H u(n) = u(n+1) + u(n-1) + V(n) u(n) on l^2(Z).  For E in Z = {gamma = 0} the Weyl solution psi (psi(0) = 1,
 psi(n+1) = -m_+(E+i0, T^n omega) psi(n)) is normalized to phi = psi / sqrt(2 Im m_+), so that W(conj phi, phi) = i with

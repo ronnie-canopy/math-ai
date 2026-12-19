@@ -16,8 +16,8 @@ Let H f = lam0 f with f square integrable at +infinity, nu = Im lam0 >= 0, and
     coefficients that are not periodic, with the same G_H(x0, x0, lam); and a Floquet solution f gives periodic
     coefficients with the same multipliers. In both cases G_H# is computed from H# alone.
  D. q = p = 0 and lam0 not imaginary: q#, p# decay at both ends; int (G# - G_0) dx = -D'/D with the stated D.
- E. An eigenvalue added at a real lam0 to a background with compact support, and a second one after it: the residues of
-    G# at the eigenvalues, from the Weyl solutions of H#.
+ E. An eigenvalue added at a real lam0 to a background with compact support, and a second one after it: the diagonal atom
+    masses from the Weyl solutions of H#. With (H-z)^-1 these are coefficients of 1/(lam0-z).
  F. N solitons: the formulas, the eigenfunctions, G_H against the Weyl solutions, and for N = 3 the 2^3 pairs with the
     same G_H(x0, x0, .). An eigenfunction that vanishes at a point: the soliton is not seen there.
 """
@@ -374,7 +374,7 @@ def insert(base: Potential, lam0: float, alpha: float, reach: float) -> tuple[Po
     return tr.potential(), lambda x: alpha * scale**2 * abs(sol.sol(x)[0]) ** 2 / tail(x) ** 2
 
 
-def residue(lam0: float, x: float, pot: Potential) -> float:
+def atom_mass(lam0: float, x: float, pot: Potential) -> float:
     """-lim i eps G(x, x, lam0 + i eps), by extrapolation in eps."""
     vals = []
     for eps in (0.02, 0.01, 0.005, 0.0025):
@@ -389,13 +389,13 @@ def part_e() -> None:
     print("\n== E: eigenvalues 5 and then -8 added to the potential with compact support of check_scattering.py")
     one, density = insert(base=COMPACT, lam0=5.0, alpha=0.7, reach=36.0)
     for x in (-0.4, 0.3):
-        r1 = residue(lam0=5.0, x=x, pot=one)
-        print(f"   one:  x = {x}: residue {r1:.8f}, |phi|^2/||phi||^2 = {density(x):.8f}; for the old H {residue(lam0=5.0, x=x, pot=COMPACT):.1e}")
+        r1 = atom_mass(lam0=5.0, x=x, pot=one)
+        print(f"   one:  x = {x}: atom mass {r1:.8f}, |phi|^2/||phi||^2 = {density(x):.8f}; for the old H {atom_mass(lam0=5.0, x=x, pot=COMPACT):.1e}")
         assert abs(r1 - density(x)) < 1e-5 * max(1, density(x))
     two, density2 = insert(base=one, lam0=-8.0, alpha=1.3, reach=30.0)
     for x in (-0.4, 0.3):
-        r1, r2 = residue(lam0=5.0, x=x, pot=two), residue(lam0=-8.0, x=x, pot=two)
-        print(f"   both: x = {x}: residue at -8 {r2:.8f}, expected {density2(x):.8f}; residue at 5 {r1:.6f}")
+        r1, r2 = atom_mass(lam0=5.0, x=x, pot=two), atom_mass(lam0=-8.0, x=x, pot=two)
+        print(f"   both: x = {x}: atom mass at -8 {r2:.8f}, expected {density2(x):.8f}; atom mass at 5 {r1:.6f}")
         assert abs(r2 - density2(x)) < 1e-5 * max(1, density2(x)) and r1 > 1e-3
 
 

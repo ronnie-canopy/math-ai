@@ -18,6 +18,14 @@ The question for Lemma I.2.3(ii) is which hypotheses **imply** the minimal dimen
 
 **What can already be checked online.** Hinton and Schneider's Definition 4.1 specifies the limit-point condition. The proof of Theorem 5.3 starts with the solution-space dimension under assumption III. Equation (5.5) characterizes the unique rectangular Weyl matrix by weighted square integrability. The introduction defers the case of two singular endpoints to a proposed sequel. Its publication remains unverified. A comparison with I.2.3(ii) should check how the dimension hypothesis is established for the scalar equation.
 
+### Issues 17 and 20 · Infinite soliton limits (III.4.14)
+
+| Source | Access on 18 December 2026 |
+|---|---|
+| Fritz Gesztesy, W. Karwowski and Z. Zhao, *Limits of soliton solutions*, Duke Math. J. 68 (1992), 101–150 | Not read. Quoted in arXiv:2205.02601 (introduction). The Bull. AMS announcement, doi:10.1090/S0273-0979-1992-00309-9, returned 403 to WebFetch; a browser or Lotfi's library access is needed |
+
+**Question.** Which hypotheses on the point spectrum and the norming constants give the infinite soliton limit for Schrödinger, and does their construction (a limit of finite Gram determinants) match the Gram limit of Theorem III.4.14? Cite it in III.4.14 as the KdV precedent.
+
 ## Copies added on 18 December 2026
 
 All ten new PDFs below have a searchable `.txt` file with the same base name. Page references refer to the PDF counter. Check formulas against the page images. The local files are excluded from Git.
