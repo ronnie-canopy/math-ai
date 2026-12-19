@@ -13,7 +13,8 @@ A. (exact, every n <= N) The lower hull of the lifted points (h(C) chosen with h
    By Viro's Theorems 1.7.A and 1.3.C each such vertex gives a compact oval of b_t for small t.
 B. (exact) For n = 1 the polynomial b_t, normalized (y^3 coefficient 1, y^2 term removed by y -> y - c(z)/3, z -> -z if
    needed so that T has positive leading coefficient), is nonsingular with 3 finite ovals for t = 1/8, 1/10, 1/20; and the
-   normalization keeps deg S <= 2n. Larger n: python check_patchwork.py --exact n t. For n = 2 this
+   normalization keeps deg S <= 2n. Also n = 2 by exact sign brackets in the default run.
+   Larger n: python check_patchwork.py --exact n t. For n = 2 this
    gave 6 finite ovals, nonsingular, at t = 1/8, 1/12, 1/20 (Mac mini, 2026-12-17: 6, 10 and 17 minutes); t = 1/5 gave 4
    and t = 1/2, 1/3 gave 2 with an earlier lift, so t must be small.
 Run from inside checks/.
@@ -26,6 +27,7 @@ from fractions import Fraction
 import numpy as np
 import sympy as sp
 from check_m_curves import count_ovals, nonsingular, z
+from flint import ctx, fmpz_poly
 from scipy.spatial import ConvexHull
 
 y = sp.Symbol("y")
@@ -105,6 +107,9 @@ def part_a(n_max: int) -> None:
         faces = lower_faces(lattice(n), h)
         big = tuple(sorted([(0, 3), (m, 0), (m - 1, 0)]))
         assert big in faces and area2(*big) == 3
+        # Strict supporting planes alone would allow a missing lower face.
+        assert len(faces) == len(set(faces))
+        assert sum(area2(*tri) for tri in faces) == 3*m
         assert all(area2(*f) == 1 for f in faces if f != big)
         x_val = Fraction(h[(0, 3)] + h[(m, 0)] + h[(m - 1, 0)], 3)  # the convex function at X, the centroid of DCE
         assert x_val.denominator == 1
@@ -126,11 +131,44 @@ def normalized(n: int, t: sp.Rational) -> tuple[sp.Poly, sp.Poly]:
     return s, tt
 
 
+def all_real_ovals(s: sp.Poly, t: sp.Poly) -> int:
+    """Exact sign brackets, with FLINT used only to suggest the centers."""
+    disc = (-4*s**3-27*t**2).clear_denoms(convert=True)[1].primitive()[1]
+    assert disc.LC() < 0 and disc.degree() % 2 == 0
+    coeffs = [int(a) for a in reversed(disc.all_coeffs())]
+    with ctx.workprec(400):
+        centers = sorted(sp.Rational(str(root.real.mid().fmpq()))
+                         for root, _ in fmpz_poly(coeffs).complex_roots())
+    assert len(centers) == disc.degree()
+    # Disjoint sign brackets numbering deg D imply one simple real root
+    # each, hence nonsingularity. Prove the sign of ST throughout each
+    # bracket by interval Horner evaluation over exact rationals.
+    signs = []
+    previous = -sp.oo
+    for center in centers:
+        delta = max(1, abs(center)) * sp.Rational(1, 2**260)
+        lo, hi = center-delta, center+delta
+        assert previous < lo and disc.eval(lo)*disc.eval(hi) < 0
+        previous = hi
+        left = right = 0
+        for a in (s*t).all_coeffs():
+            endpoints = (left*lo, left*hi, right*lo, right*hi)
+            left, right = min(endpoints)+a, max(endpoints)+a
+        assert left > 0 or right < 0
+        signs.append(left > 0)
+    return sum(int(bool(a == b)) for a, b in zip(signs[::2], signs[1::2], strict=True))
+
+
 def part_b() -> None:
     for tden in (8, 10, 20):
         s, tt = normalized(1, sp.Rational(1, tden))
-        assert nonsingular(s, tt) and count_ovals(s, tt) == 3
+        assert nonsingular(s, tt) and count_ovals(s, tt) == all_real_ovals(s, tt) == 3
     print("B. n = 1: b_t normalized is nonsingular with 3 finite ovals for t = 1/8, 1/10, 1/20 (exact)")
+
+    for tden in (8, 12, 20):
+        s, tt = normalized(2, sp.Rational(1, tden))
+        assert tt.LC() > 0 and all_real_ovals(s, tt) == 6
+    print("B. n = 2: 16 distinct real discriminant roots, 6 ovals for t = 1/8, 1/12, 1/20 (exact)")
 
 
 def main() -> None:

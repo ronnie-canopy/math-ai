@@ -6,7 +6,7 @@ on the divisor (Bernatska and Leykin, Theorems 3 and 4).  With kappa = z^(-1/3) 
 
     du_k / d kappa = sum_r c[k][r] kappa^(r-1),      3 Y^b / (3 Y^2 + kappa^(2m) S) = sum_j E[j] kappa^j   (phi_2g = z^a y^b).
 
-Claims tested (the last theorem of Section 7 of the paper):
+Claims tested (Theorem 8.1, with the absent second gap omitted for m = 2):
   (a) q1 = 3 (E[2] - wp_11),  q0 = (3/2) (E[3] - c[1][2] wp_11 - wp_12)                      (definitions)
   (b) for every r:  E[r+1] - sum_k c[k][r] wp_1k  =  f-hat of the r-th flow (zero if 3 | r)   (Green's differential)
   (c) moving the Abel image in the direction U_r = (c[k][r])_k is the r-th Boussinesq flow:
@@ -133,6 +133,10 @@ def run(m: int, normalized: bool, order: int, r_max: int, seed: int) -> bool:
     big_e = mul([3 * e for e in pw(big_y, lead[1])], dens)
     print(f"  c[1][2] = {c[1][2]},  E[1] = {big_e[1]},  E[2] = {big_e[2]},  E[3] = {big_e[3]},  top of S = {sc[ds]}")
 
+    if m == 2:
+        assert set(gaps) == {1} and c[1][2] == sc[1] / 3
+        assert big_e[2] == -sc[1]**2 / 9 and big_e[3] == -4 * sc[1]**3 / 81
+
     def flow(zs: list[Ser], ys: list[Ser], direction: dict[int, Fr]) -> tuple[list[Ser], list[Ser]]:
         """dz_i, dy_i for the motion in which the Abel image moves in the given direction."""
         fy = [add([3 * e for e in mul(y_, y_)], poly(sc, x)) for x, y_ in zip(zs, ys, strict=True)]
@@ -157,7 +161,7 @@ def run(m: int, normalized: bool, order: int, r_max: int, seed: int) -> bool:
 
     full = order + 1
     q1s = [3 * e for e in add(const(big_e[2], full), wp1[1], Fr(-1))]
-    q0s = [Fr(3, 2) * e for e in add(add(const(big_e[3], full), wp1[1], -c[1][2]), wp1[2], Fr(-1))]
+    q0s = [Fr(3, 2) * e for e in add(add(const(big_e[3], full), wp1[1], -c[1][2]), wp1.get(2, const(0, full)), Fr(-1))]
     rep = {jet(nm, k): rat(der(s, k)[0]) for nm, s in (("q1", q1s), ("q0", q0s)) for k in range(full)}
 
     def dmono(x: Ser, y_: Ser, xd: Ser, yd_: Ser, a_: int, b_: int) -> Ser:
@@ -188,7 +192,7 @@ def run(m: int, normalized: bool, order: int, r_max: int, seed: int) -> bool:
             rh.append(v)
         dwp = dict(zip(gaps, solve(mt, rh), strict=True))  # d wp_{1k} / d t_r
         q1_t = -3 * dwp[1][0]
-        q0_t = -Fr(3, 2) * (c[1][2] * dwp[1][0] + dwp[2][0])
+        q0_t = -Fr(3, 2) * (c[1][2] * dwp[1][0] + dwp.get(2, [Fr(0)])[0])
         ok_c1 = sp.expand(3 * dx(f_hat[n_r + 1]).subs(rep)) == rat(q1_t)
         ok_c0 = sp.expand(3 * dx(g_hat[n_r + 1]).subs(rep)) == rat(q0_t)
         direction = ", ".join(f"{k}: {c[k][r]}" for k in gaps if c[k][r] != 0)
@@ -208,6 +212,8 @@ def run(m: int, normalized: bool, order: int, r_max: int, seed: int) -> bool:
 
 if __name__ == "__main__":
     results = [
+        run(m=2, normalized=True, order=9, r_max=5, seed=7),
+        run(m=2, normalized=False, order=9, r_max=5, seed=11),
         run(m=4, normalized=True, order=11, r_max=8, seed=3),
         run(m=5, normalized=True, order=11, r_max=8, seed=5),
         run(m=5, normalized=False, order=11, r_max=8, seed=11),

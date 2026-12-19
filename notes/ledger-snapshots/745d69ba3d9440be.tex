@@ -1,0 +1,67 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 8.2 thm:ivp
+Let $\cF=y^3+S(z)y-T(z)$ define a nonsingular curve, with the coefficient of $z^{m-1}$ in $T$ equal to zero, let $\Dd_0$ be a nonspecial effective divisor of degree $g$ that does not contain $P_\infty$, let $u_0=u(\Dd_0)$, and let $r\ge1$ with $3\nmid r$. Put $u(x,t)=u_0+(x-x_0)U_1+(t-t_0)U_r$ and define $q_1,q_0$ by the formulas of Theorem~\ref{thm:hier}(ii).
+\begin{enumerate}
+\item[(i)] $q_1$ and $q_0$ are meromorphic on $\C^2$. For each $t$ they are a stationary solution with the curve $\cF$, they solve the flow $t_r$, and at $(x_0,t_0)$ the divisor is $\Dd_0$. Every solution with these properties that is holomorphic on a connected open set $V\subset\C^2$ containing $(x_0,t_0)$ agrees with $q_1,q_0$ on $V$.
+\item[(ii)] For $u_0$ outside a set of measure zero, the set $Z=\{(x,t)\in\R^2:\sigma(u(x,t))=0\}$ of real singular points is closed and discrete in $\R^2$. At each $(x_*,t_*)\in Z$ the derivative $\partial_x\sigma(u)$ is nonzero, so that $q_1(x,t_*)=-3(x-x_*)^{-2}+O(1)$, and $\sigma\circ u$, as a map from $\R^2$ to $\R^2$, has winding number $\pm1$ around $(x_*,t_*)$.
+\item[(iii)] For $u_0$ outside a set of measure zero, $q_1(\cdot,t_0)$ and $q_0(\cdot,t_0)$ have no poles on $\R$.
+\end{enumerate}
+Since the Abel map from divisors of degree $g$ to the Jacobian is birational, ``outside a set of measure zero'' may equally be read in the space of initial divisors.
+
+(i) \emph{Existence near the initial point.} We give the inverse construction, following
+Krichever \cite[Lemma 1.1 and Theorem 1.1]{Kr77}. Write
+$\Xi=(x-x_0)\zeta+(t-t_0)\zeta^r$ with $\zeta=\kappa^{-1}$ (for $r=1$ the two
+translations add). Take the degree-$g$ line bundle whose sections away from infinity are
+functions $\psi$ with poles bounded by $\Dd_0$ and whose expression near infinity is
+$e^{-\Xi}\psi$. At the initial point its space of sections is spanned by $1$, and no
+nonzero section vanishes at infinity. By semicontinuity and Riemann--Roch these properties
+persist locally. Hence there is a unique section with $e^{-\Xi}\psi=1+O(\kappa)$, holomorphic
+in the parameters by cohomology and base change \cite[Theorem 6.7.4 and Corollary 6.7.12]{Gui}.
+Here the projection from the product with the compact curve is proper and the glued
+line bundle is flat over the smooth parameter domain.
+
+The functions $\partial_x^j\psi$, after removal of $e^{\Xi}$, start with $\zeta^j$.
+For $a=z,y$ successively cancel the nonnegative powers of $e^{-\Xi}a\psi$ by these functions.
+The remainder is a section vanishing at infinity, hence zero. This gives monic operators
+$L_3,P_m$ with eigenvalues $z,y$. The $\partial^2$ coefficient of $L_3$ vanishes since
+$e^{-\Xi}(\partial_x^3-z)\psi=O(\zeta)$. The same cancellation gives
+$\partial_t\psi=\hat P_r\psi$, since the formal root argument in Theorem~\ref{thm:hier}(i)
+gives $e^{-\Xi}(\partial_t-\hat P_r)\psi=O(\zeta^{-1})$.
+The commutator and both Lax equations follow by applying the operators to $\psi$,
+since a nonzero differential operator cannot annihilate this family by its leading power at infinity.
+On a generic fibre these functions are nonzero and have distinct eigenvalues $y$
+for $P_m$. Hence the characteristic polynomial is $\cF$.
+
+The three entries of the jet $(\psi,\psi_x,\psi_{xx})$ in a local frame of the bundle have no common finite zero.
+Indeed $\psi,\dots,\partial_x^N\psi$ form a basis after allowing an additional pole
+$NP_\infty$ for $N$ large, by their distinct orders and Riemann--Roch. This enlarged system
+has no base point, again by Riemann--Roch. A common zero of the three entries would
+force all later ones to vanish by $L_3\psi=z\psi$. Hence these jets give a regular
+eigenvector frame, and the section divisor is the Dirichlet divisor, initially $\Dd_0$
+with its full multiplicities. Theorem~\ref{thm:hier} now identifies the local coefficients
+with the stated sigma formulas.
+
+\emph{Continuation.} Since $\sigma(u_0)\ne0$, the formulas are meromorphic on $\C^2$.
+To justify every fixed time slice, the bundle above has Abel class $u(x,t)$ relative to
+$gP_\infty$ by the same cut-surface computation as in Theorem~\ref{thm:hier}(i).
+Indeed Riemann--Roch always gives a nonzero section. If its expression at infinity
+vanishes to order $b$, the extra $b\,d\kappa/\kappa$ in the logarithmic differential
+contributes no residue after multiplication by the Abel integral vanishing there.
+Write $M_x$ for its twist by $-P_\infty$ at fixed $t$. Thus $\sigma(u(x,t))=0$
+exactly when $h^0(M_x)>0$. If this held for all $x$, choose a disc where this dimension
+is constant and minimal, and a holomorphic family of nonzero sections by base change.
+Shrink the disc so that the order $a$ at infinity of this family, measured in the frame of $M_x$, is constant.
+Differentiation in the outside frame acts near infinity by $\partial_x+\zeta$.
+Consequently the derivatives of orders $a,\ldots,a+N$ have distinct orders
+$0,-1,\ldots,-N$ there. They give $N+1$ independent sections of $M_x(NP_\infty)$,
+whose dimension for large $N$ is $N$ since $\deg M_x=g-1$. This contradiction
+excludes an entire singular slice. Wherever $\sigma(u)\ne0$ the normalized section
+construction applies, giving stationarity and the flow there and hence as meromorphic identities.
+
+\emph{Uniqueness.} On the initial slice the shift and trace formulas of
+Theorem~\ref{thm:hier} with just the spatial variable recover the same germ from $\Dd_0$.
+The flow \eqref{eq:flows} then determines all time derivatives inductively from the
+spatial germ. Holomorphic uniqueness and the identity principle on $V$ give the assertion.
+
+(ii) Let $\Theta\subset\C^g$ be the zero set of $\sigma$, $\Theta_{\rm reg}$ its smooth part and $\Theta_{\rm sing}$ the rest. By the Riemann singularity theorem $\Theta_{\rm sing}$ is a translate of $W^1_{g-1}$, which has dimension at most $g-3$ by Martens' theorem \cite{Ma}, in the form stated by Coppens \cite[Introduction]{Cop}: $\dim W^j_d\le d-2j$ for $2j\le d\le g-1+j$; here $j=1$, $d=g-1$ and $g\ge3$. (For $g=1$ the zeros of $\sigma$ are simple, and $\Theta_{\rm sing}$ is empty.) The image of $\R^2\times\Theta_{\rm sing}$ under $(x,t,\theta)\mapsto\theta-(x-x_0)U_1-(t-t_0)U_r$ has real dimension at most $2g-4$, so it has measure zero. The map $\Phi(x,t,\theta)=\theta-(x-x_0)U_1-(t-t_0)U_r$ on $\R^2\times\Theta_{\rm reg}$ goes between manifolds of the same real dimension $2g$, so by Sard's theorem almost every $u_0$ is a regular value. For such $u_0$, outside the first set, the points of $Z$ correspond to points of $\Phi^{-1}(u_0)$, and $\Phi$ is a local diffeomorphism there. So $Z$ is discrete, and it is closed as the zero set of a continuous function. That $d\Phi$ is onto at such a point means that the real-linear map $(a,b)\mapsto a\,\partial_{U_1}\sigma+b\,\partial_{U_r}\sigma$ from $\R^2$ to $\C$ is onto, since $d\sigma\ne0$ on $\Theta_{\rm reg}$. So $\partial_{U_1}\sigma=\partial_x(\sigma\circ u)\ne0$, the zero in $x$ is simple, and the winding number is the sign of the determinant of this map. The formula for $q_1$ follows from $q_1=3e_2+3\partial_x^2\log\sigma(u)$.
+
+(iii) The set of $u_0$ for which the line $u_0+\R U_1$ meets $\Theta$ is the image of $\R\times\Theta$, of real dimension at most $2g-1$.

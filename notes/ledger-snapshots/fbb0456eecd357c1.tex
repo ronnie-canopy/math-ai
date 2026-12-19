@@ -1,0 +1,15 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Proposition 4.1 prop:rep
+The map $P_{\rm ac}g\mapsto\hat g$ extends to a unitary operator $\mathcal U$ from $\mathcal H_{\rm ac}$ onto
+$L^2(Z,dE;\C^2)$ with $\mathcal U h(H_\omega)=h(E)\,\mathcal U$ for bounded Borel functions $h$.
+
+The absolutely continuous part of the spectral measure $\rho_g$ of $g$ has density $\frac1\pi\operatorname{Im}\langle
+g,(H_\omega-E-i0)^{-1}g\rangle$ at almost every $E$. For $E\in Z_\omega$, Lemma~\ref{lem:weyl}(iii) gives the kernel
+$\operatorname{Im}G(n,m;E+i0)=\frac12\bigl(\overline{\varphi(n)}\varphi(m)+\varphi(n)\overline{\varphi(m)}\bigr)$, so this density
+is $|\hat g(E)|^2$. Off $Z$ the density vanishes almost everywhere: every finitely supported $g$ is $p(H_\omega)\delta_0+q(H_\omega)\delta_1$
+with polynomials $p,q$, the spectral measure of $\delta_1$ for $H_\omega$ is that of $\delta_0$ for $H_{T\omega}$, and (K4)
+applies at $\omega$ and $T\omega$. Hence $\|P_{\rm ac}g\|^2=\int_Z|\hat g|^2dE$, and the map is well defined and isometric
+on a dense set. It intertwines $H_\omega$ with multiplication by $E$ because $\langle\varphi,H_\omega g\rangle=E\langle\varphi,g\rangle$
+for finitely supported $g$; by Weierstrass and a monotone class argument it intertwines $h(H_\omega)$ with $h(E)$. If $F$ is
+orthogonal to the range, then $\int h(E)\langle F(E),\hat g(E)\rangle dE=0$ for all bounded $h$, so $F(E)\perp\hat\delta_0(E),\hat\delta_1(E)$
+for almost every $E$. These two vectors span $\C^2$, since
+$\overline{\varphi(0)}\varphi(1)-\varphi(0)\overline{\varphi(1)}=-W_0(\overline\varphi,\varphi)=-i$. So $F=0$.

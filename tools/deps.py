@@ -23,6 +23,7 @@ PAPERS = [
     ("boussinesq_spectral_iii.tex", "Part III", "III"),
     ("boussinesq_spectral_iv.tex", "Part IV", "IV"),
     ("boussinesq_spectral_v.tex", "Part V", "V"),
+    ("boussinesq_spectral_vii.tex", "Part VII", "VII"),
     ("boussinesq_spectral_vi_ergodic_velocity.tex", "Velocity note", "VEL"),
 ]
 SHORT = {name: short for name, _, short in PAPERS}
@@ -76,7 +77,7 @@ def parse(name: str) -> list[dict]:
         out.append({
             "paper": name, "number": f"{chr(64 + sec) if appendix else sec}.{thm}", "type": env.capitalize(),
             "label": m.group(4) or "", "title": (m.group(2) or "")[1:-1], "checks": checks,
-            "hash": hashlib.sha256(" ".join(body.split()).encode()).hexdigest()[:16], "refs": refs,
+            "hash": hashlib.sha256(" ".join(body.split()).encode()).hexdigest()[:16], "refs": refs, "body": body,
         })
     return out
 

@@ -1,0 +1,42 @@
+% boussinesq_spectral_vii.tex Proposition 2.4 prop:window
+\begin{enumerate}
+\item[(i)] For $\ell=0,\dots,p_+$,
+\[
+2L\,(\kappa_{\ell+1}+\dots+\kappa_{p_+})\ \ge\ \mathbb E\Bigl[\,\sum_{i>\ell}\log(1+2\varepsilon\rho_i)\Bigr],
+\]
+with equality for $\ell=0$, where both sides are $2L\operatorname{Re}w(\lambda)$. The same holds for $U$, with $\kappa^U$ and the window $[-L,0]$.
+\item[(ii)] Let $E$ be real, $j=r(E)$, and suppose that along a sequence $\varepsilon_m\downarrow0$ the sums
+$\kappa_{j+1}+\dots+\kappa_{p_+}$ and $\kappa^U_{j+1}+\dots+\kappa^U_{p_+}$ at $E+i\varepsilon_m$ are at most $C\varepsilon_m$. Then for
+$P$-almost every $\omega$ at which the limits $V(E+i0)$, $U(E+i0)$ of Theorem~III.\ref{III-thm:acodd}(i) exist, $\dim V_0\le j$ and $\dim U_0\le j$. So if
+the condition holds at almost every $E$ with $1\le r(E)\le k-1$, then $m_\omega=n-2r$ almost everywhere, for $P$-almost every $\omega$.
+\end{enumerate}
+
+(i) Let $W(x)=\Phi(x,\lambda,\omega)W(0)$ with orthonormal columns $W(0)$, and $\Gamma(x)=W(x)^*\mathbf B(x)W(x)$. By the proof of
+Theorem~\ref{thm:kotaniodd}, $cW^*W\le\Gamma\le\|\mathbf B\|W^*W$ with $c>0$ independent of $x$ and $\omega$, so $\frac1x\log\|\wedge^\ell\Gamma(x)\|\to
+2(\kappa_1+\dots+\kappa_\ell)$; and $\Gamma'=2\varepsilon W^*e_1e_1^TW$, so $\Gamma(x+L)=\Gamma(x)+2\varepsilon O(T_x\omega)$ in these bases, that is
+\[
+\Gamma(x+L)=\Gamma(x)^{1/2}\bigl(1+2\varepsilon R\bigr)\Gamma(x)^{1/2},\qquad R=\Gamma(x)^{-1/2}O\,\Gamma(x)^{-1/2},
+\]
+and $R$ has the eigenvalues $\rho_i(T_x\omega)$. Since $\|\wedge^\ell(A\,Y\!A^*)\|\le\|\wedge^\ell A\|^2\|\wedge^\ell Y\|$,
+\[
+\log\|\wedge^\ell\Gamma(x+L)\|\le\log\|\wedge^\ell\Gamma(x)\|+\sum_{i\le\ell}\log\bigl(1+2\varepsilon\rho_i(T_x\omega)\bigr),
+\]
+with equality for $\ell=p_+$, where the norms are determinants. For fixed $\lambda$ the $\rho_i$ are bounded, since the transfer matrix on
+an interval of length $L$ is uniformly bounded and $O\le C_LW(x)^*W(x)$. Sum over $x=0,L,\dots,(N-1)L$ and take expectations. By stationarity each increment on the right has the same
+expectation. On the left the logarithms telescope. After division by $N$, the initial term tends to zero and the terminal
+term converges in expectation by dominated convergence. Indeed, the fundamental matrix and its inverse grow at most
+exponentially with uniform constants for fixed $\lambda$, so the comparison with $W^*W$ bounds the normalized logarithms
+uniformly. Thus $2L(\kappa_1+\dots+\kappa_\ell)\le\mathbb E[\sum_{i\le\ell}\log(1+2\varepsilon\rho_i)]$,
+with equality for $\ell=p_+$, where the left side is $2L\operatorname{Re}w$ by the proof of Theorem~\ref{thm:kotaniodd}(i). Subtracting gives (i).
+For $U$ the same argument applies to $x\to-\infty$, since $\Gamma_U'=-2\varepsilon W_U^*e_1e_1^TW_U$.
+
+(ii) By (i) with $\ell=j$ and $\log(1+t)\ge t/(1+t)$, the functions $F_m=\sum_{i>j}\rho_i/(1+2\varepsilon_m\rho_i)$ at $E+i\varepsilon_m$ satisfy
+$\mathbb E[F_m]\le LC$, so by Fatou's lemma $\liminf_mF_m(\omega)<\infty$ for almost every $\omega$. Fix such an $\omega$ at which the limits exist,
+and suppose that $\dim V_0\ge j+1$. Choose bases $W_m$ of $V(E+i\varepsilon_m)$ that converge to an orthonormal basis $W_\infty$ of $V(E+i0)$.
+Then $\Gamma_V\to W_\infty^*\mathbf BW_\infty$, which has a kernel of dimension at least $j+1$, so at least $j+1$ eigenvalues of $\Gamma_V$ tend
+to zero; and $O\to\int_0^LW_\infty^*\Phi(y,E)^*e_1e_1^T\Phi(y,E)W_\infty\,dy$, which is positive definite, because a solution that vanishes on
+$[0,L]$ is zero. So $O\ge o>0$ for large $m$, $\Gamma_V^{-1/2}O\,\Gamma_V^{-1/2}\ge o\,\Gamma_V^{-1}$, and $\rho_{j+1}\to\infty$ by the min-max principle.
+Then $F_m\ge\rho_{j+1}/(1+2\varepsilon_m\rho_{j+1})\ge\frac13\min(\rho_{j+1},\varepsilon_m^{-1})\to\infty$, a contradiction. So $\dim V_0\le j$,
+and in the same way $\dim U_0\le j$. These bounds hold at the fixed energy on the stated event.
+If the hypothesis holds almost everywhere in the intermediate cases, Fubini's theorem and Proposition~\ref{prop:ipodd}(iv)
+give $m_\omega=n-2r$ there almost everywhere. The endpoints are Theorem~\ref{thm:kotaniodd}(iii).

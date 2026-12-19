@@ -30,6 +30,23 @@ To list the axioms a theorem uses, put `#print axioms Boussinesq.sharp2` (or `Bo
 |---|---|
 | `Lop`, `Bform`, `sharp` | Part V, proof of Theorem 3.1, (eq:sharp): H#(g - fY/tau) = Hg - (f/tau)(conj(lambda_0) Y - i B(g, f)), with q_1# = q_1 + 3(log tau)'' and p# = p - 3(Im(f' conj f)/tau)'. Stated divided by i, for L_3 with q_0 = ip, z_0 = -i lambda_0, so that i does not appear. Proved in any differential field of characteristic zero (Mathlib's `Derivation`), with conj f an independent element. Hypotheses: L_3 f = z_0 f, tau' = -f conj(f), Y' = -conj(f) g, B(f, conj f) = -(z_0 + conj z_0) tau. The conjugate equation for conj f is not needed. The proof expands every derivative by the Leibniz rule and uses the normalization of tau once, with multiplier -fY/tau^2 (found with sympy, scratch script). This is the identity that transforms solutions of H into solutions of H#, used in Theorem 3.1, Proposition 3.2 and the soliton constructions. |
 
+## `Boussinesq/ThreePoint.lean` (2026-12-19, Claude)
+
+The algebra of Part II, Lemma 5.1 (three-point eigenvalues), over any commutative ring, with
+`𝔇(M) = m₁₂[M²]₁₃ - m₁₃[M²]₁₂` (`frakD`) and `𝔇'(M) = m₁₃[M²]₂₃ - m₂₃[M²]₁₃` (`frakD'`). Each proof expands
+the entries (`Matrix.det_fin_three`, `Matrix.adjugate_fin_three`) and closes with `ring`; the file builds in about 15 s.
+The three identities were first checked in sympy (scratch), then here.
+
+| Lean name | Statement in the papers |
+|---|---|
+| `det_shift` | Lemma II.5.1(i), first identity: `det(m₁₃M + (m₁₂m₂₃ - m₁₃m₂₂)I) = -𝔇(M)𝔇'(M)` for every 3 × 3 matrix. |
+| `lagB`, `lagBinv`, `lagB_mul_inv`, `lagBinv_mul` | The matrix of the Lagrange form `B` on jets (Lemma I.2.2) for any value of `q₁`, and its inverse. |
+| `dual_D` | Lemma II.5.1(i), second identity: with `K = B adj(M) B⁻¹`, `K₂₁[K²]₃₁ - K₃₁[K²]₂₁ = -det(M)𝔇'(M)`. The paper states it for `det M = 1` (then `adj M = M⁻¹`); it holds for every `M`. |
+| `D_vandermonde` | Lemma II.5.1(ii): `𝔇(U diag(ρ) adj U) = det(U)²(ρ₂-ρ₁)(ρ₃-ρ₁)(ρ₃-ρ₂)U₁₁U₁₂U₁₃`, which is `𝔇𝒲 = (ρ₂-ρ₁)(ρ₃-ρ₁)(ρ₃-ρ₂)ψ₁ψ₂ψ₃` after dividing by `det(U)³` (𝔇 is homogeneous of degree three). |
+
+Not formalized: the rest of Lemma II.5.1 (the reality relation `M_x(conj λ)^* = B M_x(λ)^{-1} B^{-1}` of the
+monodromy, and part (iii), which is analysis).
+
 ## What is out of reach for now
 
 The analytic statements (self-adjointness of H, Weyl solutions, Green's functions, spectral measures, Kotani theory,

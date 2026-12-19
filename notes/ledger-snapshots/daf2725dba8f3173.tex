@@ -1,0 +1,28 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 7.1 thm:tau
+\begin{enumerate}
+\item[(i)] $f[m]=\res L_3^{m/3}$.
+\item[(ii)] On a simply connected time domain there is a nonvanishing function $\tau$ with
+\begin{equation}\label{eq:tau}
+f[m]=\partial_x\partial_{t_m}\log\tau,\qquad g[m]=\tfrac12\,\partial_{t_2}\partial_{t_m}\log\tau
+\end{equation}
+for the included times. In particular $q_1=3\,\partial_x^2\log\tau$ and $q_0=\tfrac32\,\partial_x\partial_{t_2}\log\tau$.
+\item[(iii)] With time derivatives interpreted coefficientwise as the differential polynomials of (ii), the formal series of Theorem~\ref{thm:formal} are
+\[
+3f=\zeta^{-2}+\sum_m\zeta^{-m-3}\,\partial_x\partial_{t_m}\log\tau,\qquad
+3h=\zeta^{-1}+\tfrac12\sum_m\zeta^{-m-3}\,\partial_{t_2}\partial_{t_m}\log\tau .
+\]
+\end{enumerate}
+
+(i) Work in the ring of differential polynomials before evaluating on a solution.
+The homogeneous operator $\hat P_m$ of the hierarchy is the differential part of $L_3^{m/3}$.
+Indeed both are monic of weight $m$ with commutator with $L_3$ of order at most one,
+by the flow equations for the former and the negative-part identity below for the latter.
+If their difference has order $l<m$ with leading coefficient $b$, the coefficient of
+$\partial^{l+2}$ in its commutator with $L_3$ is $-3b_x$. Hence $b$ is constant,
+impossible at weight $m-l>0$. From $[L_3^{m/3},L_3]=0$ we get $[(L_3^{m/3})_+,L_3]=[L_3,(L_3^{m/3})_-]$, whose leading term is $3(\res L_3^{m/3})_x\partial$. Comparison with \eqref{eq:flows} shows that $f[m]$ and $\res L_3^{m/3}$ have the same derivative. The kernel of the total $x$-derivative there consists of constants, and both polynomials have weight $m+1>0$.
+
+(ii) Let $X=L_3^{k/3}$ and $Y=L_3^{m/3}$. Then $\partial_{t_k}f[m]=\res[X_+,Y]=\res[X_+,Y_-]$ and $\partial_{t_m}f[k]=\res[Y_+,X_-]$. Taking the residue of $0=[X,Y]$, where $[X_+,Y_+]$ and $[X_-,Y_-]$ do not contribute, shows that the two are equal. The residue of a commutator is an $x$-derivative. So $\partial_{t_k}f[m]=\Omega_{km,x}$ with a unique homogeneous differential polynomial $\Omega_{km}=\Omega_{mk}$, and $\Omega_{1m}=f[m]$. The flows commute as derivations of that ring. Indeed $\partial_{t_k}Y=[X_+,Y]$ by uniqueness
+of the monic formal root, and taking positive parts in $[X,Y]=0$ gives
+$\partial_{t_k}Y_+-\partial_{t_m}X_+=[X_+,Y_+]$. Thus $(\partial_{t_l}\Omega_{km})_x=\partial_{t_l}\partial_{t_k}f[m]$ is symmetric in $k,l,m$, and by homogeneity so is $\partial_{t_l}\Omega_{km}$. Integrating the closed rows and then the resulting closed one-form gives a function $\log\tau$ with $\partial_{t_k}\partial_{t_m}\log\tau=\Omega_{km}$. For $k=1$ this is the first equation in \eqref{eq:tau}. For $k=2$ we have $\Omega_{2m,x}=\partial_{t_m}f[2]=\tfrac23\partial_{t_m}q_0=2g[m]_x$, and so $\Omega_{2m}=2g[m]$, again by homogeneity.
+
+(iii) This is \eqref{eq:ident}, since $a_k$ with $k=m+3$ is $f[m]$, and similarly for $b_k$.

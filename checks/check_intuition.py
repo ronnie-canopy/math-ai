@@ -13,6 +13,8 @@ D. (exact series) Constant coefficients, p = 3: the root k(zeta) of k^3 + q_1 k 
    k(w^j zeta) and f(zeta) + f(w zeta) + f(w^2 zeta) = 0 (the (1,3) entry of sum Pi_j = 1). For p = 2, u constant,
    f = 1/(2k) with k^2 + u = zeta^2 has only odd powers of zeta^-1.
 
+E. The sign in Unterkofler (5.2) and the need for an adapted basis in (5.12) at x = 0.
+
 Used in the remarks headed "Why" of the first paper (after Corollary 4.2, Theorems 4.4, 5.1, 6.1, 7.2).
 Trap: sympy does not simplify sums of exp(2 pi i k/p) reliably; reduce modulo the cyclotomic polynomial instead.
 
@@ -138,7 +140,20 @@ def part_d() -> None:
           "f(zeta) + f(w zeta) + f(w^2 zeta) = 0; for p = 2 only odd powers: exact")
 
 
+def part_e():
+    z = sp.Symbol("zeta", nonzero=True)
+    w = (-1 + sp.sqrt(3) * sp.I) / 2
+    jets = sp.Matrix([[k**i for k in (z * w, z / w, z)] for i in range(3)])
+    for factor in (1, 2):
+        basis = jets.copy()
+        basis[:, 2] += (factor - 1) * basis[:, 0]
+        ratio = -basis[:2, :2].det() * basis[0, 2] / basis.det()
+        assert sp.simplify(ratio + factor / (3 * z**2)) == 0
+    print("E. Free Wronskian at 0: replacing column 3 by 3 + 1 doubles the answer, exactly")
+
+
 def main() -> None:
+    part_e()
     part_a()
     part_b()
     part_c()

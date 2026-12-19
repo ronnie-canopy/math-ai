@@ -1,4 +1,4 @@
-"""Lemma III.4.5 and Proposition III.4.6: the Weyl spaces split the cocycle, Re w = T, and the Gramian over epsilon is monotone in a graph normalization.
+"""Lemma VII.2.5 and Proposition VII.2.6: the Weyl spaces split the cocycle, Re w = T, and the Gramian over epsilon is monotone in a graph normalization.
 
 Setting: H = i d^n + sum_{j <= n-2} h_j d^j of odd order n, lam = E + i eps, V = jets at 0 of N_-(lam) (dimension p_+),
 N_+ = jets of N_+(lam) (dimension p_-), B the form of Lemma III.3.1(ii) (entry (b, a) multiplies f^(a) conj(g^(b))).
@@ -32,7 +32,7 @@ E. The free operator i d^n, closed form (mpmath, 40 digits): on N_-(lam), spanne
    (int_0^L against int_{-inf}^0). Asserted: the strong form "each eps * rho_i nondecreasing" is false (n = 5, E = 1, L = 3: r_2
    decreases on 0.1 < eps < 0.4); the largest r_1 and the product of all 1 + r_i are nondecreasing (n = 5, 7, 9; E = +-0.2, +-1, +-3;
    L = 0.5, 3, 6); every partial sum S_j = sum_{i <= j} log(1 + r_i) satisfies S_j(delta) - S_j(eps) <= eps for delta < eps
-   (the hypothesis of Proposition III.4.6 in its form "nondecreasing up to C eps", here with C = 1).
+   (the hypothesis of Proposition VII.2.6 in its form "nondecreasing up to C eps", here with C = 1).
 
 Run from spectral/checks: python check_weyl_split.py   (about 4 minutes on 7 cores)
 """
@@ -361,7 +361,7 @@ def part_c() -> None:
 
 
 def part_d() -> None:
-    """The conjecture after Proposition III.4.6: eps * rho_i(E + i eps) nondecreasing in eps, window by window."""
+    """The conjecture after Proposition VII.2.6: eps * rho_i(E + i eps) nondecreasing in eps, window by window."""
     epss = [0.2, 0.1, 0.05, 0.025]
     xs = [0.0, 13.7, 41.2, 77.9, 120.5, 166.3]
     cases = [("weak", 2.5, 1.0), ("strong", 0.5, 1.0), ("strong", 3.0, 1.0), ("weak", 2.5, 3.0)]

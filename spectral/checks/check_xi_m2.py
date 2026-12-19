@@ -23,7 +23,8 @@ g3 = 4 * e1 * e2 * e3
 s0, t0 = -g2 / 4, g3 / 4
 # real period 2 omega_1 of wp; W(x) = wp(x + omega_3) starts at W(0) = e3, W'(0) = 0
 per = float(2 * mp.quad(lambda s: 1 / mp.sqrt((s**2 + e1 - e2) * (s**2 + e1 - e3)), [0, mp.inf]))  # t = e1 + s^2
-lam_c = float(np.sqrt(-min(4 * y**3 - g2 * y - g3 for y in np.linspace(e2, e1, 200001)) / 4))
+y_edge = np.sqrt(g2 / 12)
+lam_c = np.sqrt(-(4 * y_edge**3 - g2 * y_edge - g3) / 4)
 print("== 0: sign of the projector formula, on the free operator d^3 (G_H = (1/2pi) int dk/(k^3 - lam))")
 lam_t = 0.7 + 0.4j
 a0 = np.array([[0, 1, 0], [0, 0, 1], [-1j * lam_t, 0, 0]], dtype=complex)
@@ -61,7 +62,7 @@ def direct(lam, x0):
     mon, w = monodromy(z, x0)
     ev, er = np.linalg.eig(mon)
     inv = np.linalg.inv(er)
-    # For Im lam > 0 exactly one multiplier lies outside the unit circle (paper 2, Proposition 5.2(i)); the other two
+    # For Im lam > 0 exactly one multiplier lies outside the unit circle (Part II, Proposition 2.1(i)); the other two
     # decay at +infinity. Near the real axis one of them is within rounding error of the circle, so do not test |ev| < 1.
     dec = [j for j in range(3) if j != int(np.argmax(np.abs(ev)))]
     q = sum(np.outer(er[:, j], inv[j, :]) for j in dec)
@@ -135,3 +136,17 @@ for lam in (0.0, 0.3, 0.6, 0.85, -0.5, 0.9, 1.2, -0.9):
     print(f"lam = {lam:5.2f}  multipliers on the unit circle: {on}")
     assert on == (3 if abs(lam) < lam_c else 1)
 print("PASS")
+
+# II.2.2: at zero even a turning point of W leaves the selected sheet regular.
+# Evaluate from above to avoid choosing eigenvectors within a repeated multiplier.
+for x0, turning_value in ((0.0, e3), (per / 2, e2)):
+    gh, ys, ev, w = direct(1e-5j, x0)
+    selected = ys[int(np.argmax(abs(ev)))]
+    assert abs(w - turning_value) < 1e-10
+    assert abs(selected - e1) < 1e-7 and abs(gh - 1j * f_sheet(e1, w)) < 1e-7
+
+# At a double root numerical eigenvalue errors can grow like sqrt(machine error).
+for lam in (lam_c, -lam_c):
+    mon, _ = monodromy(-1j * lam, 0.0)
+    assert np.max(abs(abs(np.linalg.eigvals(mon)) - 1)) < 1e-5
+print("PASS including both turning points at zero and the two double-root edges")

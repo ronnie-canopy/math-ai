@@ -1,0 +1,63 @@
+% boussinesq_spectral_vii.tex Theorem 2.16 thm:solitonmeasure
+Let $\mu$ be a probability measure on $[1,2]$, and write
+\[
+ P_\mu(x)=\int\log^+\frac1{|t-x|}\,d\mu(t),\qquad
+ M=\sup_{x\in\R}P_\mu(x).
+\]
+Some positive multiple of $\mu$ occurs as the averaged singular part
+$\rho$ of Corollary~\ref{cor:cubicdos} for smooth ergodic coefficients
+as in Proposition~III.\ref{III-prop:ergodic} if and only if $M<\infty$.
+
+In fact, for $\sqrt3 L>8(\log36+3M)$ one can realize $\rho=\mu/L$
+by averaging embedded point masses, with $\nu_{\rm s}=\mu_{\rm s}/L$.
+The moving density formula of Theorem~\ref{thm:solitondensity} holds
+almost everywhere on $\R$ and the exponent formula and lower bound of
+Corollary~\ref{cor:solitonexponent} hold everywhere on $\R$, with
+$w(t)\,dt$ replaced by $d\mu(t)$ in both integrals.
+
+For necessity use $\rho\le\nu$ and Proposition~III.\ref{III-prop:thouless}(i).
+For $x\in[1,2]$ the integrand of $U(x)$ is at most
+$-\log(1/|t-x|)$ on $[1,2]$ and bounded above elsewhere by
+$C/(1+|t|)$, uniformly in $x$. Since $0\le\gamma(x)=c+U(x)$,
+the logarithmic integral over $[1,2]$ against $\nu$ is uniformly bounded
+in the convention of $P_\mu$. Projecting $x$ onto $[1,2]$ can only
+increase $P_\mu(x)$. This proves necessity.
+
+Conversely $M<\infty$ excludes atoms. Use the quantile $Q$ of $\mu$
+in Theorem~\ref{thm:solitondensity}, with the same endpoint convention.
+It is strictly increasing since the continuous distribution function
+takes the value $u$ at $Q(u)$. The new point is to control all close
+pairs without any power bound on the mass of small intervals.
+
+Fix $i$ and $D\ge1$ integral. The $2D+1$ phases with $|j-i|\le D$
+are separated by at least $1/(6D)$ by the quadratic irrational estimate
+in that proof. For $s\ge0$ put $I_s=[E_i-e^{-s},E_i+e^{-s}]$.
+The interval $Q^{-1}(I_s)$ has length $\mu(I_s)$ and contains the
+central phase. Consequently
+\[
+ \#\{j:0<|j-i|\le D,\ E_j\in I_s\}\le 6D\mu(I_s).
+\]
+Including the central phase before counting removes the additive one.
+Integrating in $s$ gives
+\[
+ \sum_{0<|j-i|\le D}\log\frac1{|E_j-E_i|}
+ \le 6D P_\mu(E_i).
+\]
+Since $r_{ij}^{-1/2}\le15/|E_i-E_j|$, the sum of $\log r_{ij}^{-1}$
+is at most $4D(\log15+3M)$. Thus the relative weights in the preceding
+construction have the same summable bound with
+$\eta=\sqrt3 L-8(\log15+3M)>0$. All the differentiation, localization
+and resolvent estimates there use only this bound and $1\le E_j\le2$.
+Reindexing and integrating over the phase now give
+$\int_0^1 f(Q(u))\,du=\int f\,d\mu$. Hence $\rho=\mu/L$ and the
+remaining measure is the absolutely continuous wave term of
+\eqref{eq:gasmeasure} averaged as before.
+
+For every real $E$ the logarithm of $|t-E|$ is absolutely integrable
+against $\mu$ by hypothesis. The wave integral still has the uniform
+Poisson majorant of Corollary~\ref{cor:solitonexponent}, so the same
+calculation applies. For $1/2\le |E|^{1/3}\le2$ its correction before
+division by $L$ is bounded in magnitude by $\log36+M$. Outside this
+range the earlier bound $4|E|^{1/3}$ is unchanged. This proves the
+assertions about $\gamma$ and hence the one-channel formula by
+Corollaries~III.\ref{III-cor:mult3} and~\ref{cor:cubicdos}.

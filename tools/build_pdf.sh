@@ -8,7 +8,7 @@
 # Builds in tools/_build (ignored by git), prints any overfull boxes, undefined references and LaTeX warnings, and
 # copies each PDF to the repository root. Safe to run again: it overwrites its own outputs only.
 # Stops at the first paper that fails to compile.
-# Papers that refer to each other (the five spectral papers, through \externaldocument of the xr-hyper
+# Papers that refer to each other (the six spectral Parts and the velocity note, through \externaldocument of the xr-hyper
 # package) read each other's .aux file: every such paper is first compiled once without its status options, so that
 # all .aux files exist, and then compiled again in full.
 set -e

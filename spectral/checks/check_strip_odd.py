@@ -1,8 +1,8 @@
-"""Lemma III.4.7 and Theorem III.4.8: multiplicity n - 2r for ergodic operators of odd order.
+"""Lemma VII.2.7 and Theorem VII.2.8: multiplicity n - 2r for ergodic operators of odd order.
 
-The proof of Theorem III.4.8 rests on three facts, tested here.
+The proof of Theorem VII.2.8 rests on three facts, tested here.
 
-A. Lemma III.4.7 (a subharmonic function decreases at most linearly off the real axis, at almost every point). For
+A. Lemma VII.2.7 (a subharmonic function decreases at most linearly off the real axis, at almost every point). For
    s(lam) = (1/2 pi) sum_m w_m log|lam - zeta_m|, with 400 random points zeta_m = x_m + i eta_m in the upper half plane
    accumulating at the axis (eta_m down to 1e-6) and weights w_m summing to 1, the proof bounds
        (s(E) - s(E + i eps))_+ / eps <= (1/2 pi) sum_m w_m K(E - x_m, eta_m),

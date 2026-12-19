@@ -16,6 +16,9 @@ RD works with several AI models in turn. These files and tools connect them:
   `--stale`), so that each run is recorded in `notes/check-runs.json`. After editing a paper, run
   `python tools/ledger.py --update` to mark affected reviews STALE or CHECK. `python tools/deps.py <label>` shows what a
   result uses and what uses it.
+  `python tools/ledger.py --coverage` (`-v` for the list) shows which results lack a current independent review;
+  `python tools/ledger.py --diff <label>` shows what changed since a STALE review (snapshots from 2026-12-19 on), so a
+  re-review can start from the diff.
 - **Reviews.** Record every review in [notes/review-ledger.md](notes/review-ledger.md), as a referee would: verdicts,
   numbered issues, and originality and value with a stated confidence. Rows are keyed by LaTeX label, so they survive
   renumbering. Never rewrite another model's entries.

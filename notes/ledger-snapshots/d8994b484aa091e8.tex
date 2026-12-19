@@ -1,0 +1,26 @@
+% boussinesq_spectral_ii.tex Lemma 2.3 lem:Q
+\begin{enumerate}
+\item[(i)] $B(Qu,v)=B(u,Qv)$ if $Hu=\lambda u$ and $Hv=\bar\lambda v$. In terms of the matrix $\mathbf B(x)$ of $B$:
+$\mathcal J(x,\bar\lambda)^*\,\mathbf B(x)=\mathbf B(x)\,\mathcal J(x,\lambda)$.
+\item[(ii)] If moreover $Qu=\eta u$ and $Qv=\eta'v$, then $(\eta-\overline{\eta'})\,B(u,v)=0$.
+\item[(iii)] The eigenvalues of $Q$ on $\ker(H-\bar\lambda)$ are the complex conjugates of those on $\ker(H-\lambda)$. For
+real $\lambda$ the characteristic polynomial of $\mathcal J(x,\lambda)$ is real.
+\item[(iv)] For $\operatorname{Im}\lambda>0$ the Weyl solutions $\psi_-\in N_-(\lambda)$ and $\chi_+\in N_+(\bar\lambda)$ of
+Lemma~I.\ref{I-lem:weyl} are eigenfunctions of $Q$, with complex conjugate eigenvalues.
+\end{enumerate}
+
+(i) Let $\theta$ be smooth, $\theta=0$ for $x\le a$ and $\theta=1$ for $x\ge b$. The identity
+$(Hf)\bar g-f\,\overline{Hg}=iB(f,g)'$ with $f=\theta u$ and $g=v$ gives, since $B(u,v)$ is constant,
+\[
+i\,B(u,v)=\int_\R\bigl((H-\lambda)(\theta u)\bigr)\,\bar v\,dx ,
+\]
+and $(H-\lambda)(\theta u)$ has compact support. Apply this to $u$ and $Qv$, and integrate by parts:
+$iB(u,Qv)=\int Q\bigl((H-\lambda)(\theta u)\bigr)\bar v\,dx=\int\bigl((H-\lambda)Q(\theta u)\bigr)\bar v\,dx$. Apply it to
+$Qu$ and $v$: $iB(Qu,v)=\int\bigl((H-\lambda)(\theta Qu)\bigr)\bar v\,dx$. The difference is
+$\int\bigl((H-\lambda)h\bigr)\bar v\,dx$ with $h=Q(\theta u)-\theta Qu$, which has compact support, and this integral is
+$\int h\,\overline{(H-\bar\lambda)v}\,dx=0$. (ii) follows from (i). (iii) $B$ is a nondegenerate pairing of
+$\ker(H-\lambda)$ with $\ker(H-\bar\lambda)$, and by (i) the two restrictions of $Q$ are adjoint to each other for it.
+(iv) For $u\in N_-(\lambda)$ the estimate in Lemma~I.\ref{I-lem:weyl} gives square integrability
+of the first three derivatives near $-\infty$. Differentiating the equation expresses each higher
+derivative in terms of lower ones with bounded coefficients. Thus $Q$ preserves $N_-(\lambda)$ and likewise
+$N_+(\bar\lambda)$. Both have dimension one, and $B(\psi_-,\chi_+)\ne0$. Now use (ii).

@@ -3,21 +3,21 @@
 Setting: q_1 real, q_0 = i p, smooth and bounded with all derivatives. kappa is the cube root of lam with
 -2 pi/3 <= arg kappa <= -pi/3, and log(G_H / G_0) ~ sum_{j >= 2} d_j kappa^-j with real d_j (Corollary 4.3(iv)).
 
-Lemma 6.1:   d_6 = (16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''' + 108 p^2) / 324,
+Lemma 4.6:   d_6 = (16 q_1^3 + 60 q_1 q_1'' + 45 q_1'^2 + 12 q_1'''' + 108 p^2) / 324,
              d_7 = (2/27) q_1 (p'' + q_1 p),
              d_8 = -(11/972) q_1^4 - (1/9) q_1^2 q_1'' - (55/324) q_1 q_1'^2 - (2/27) q_1 q_1'''' - (35/162) q_1' q_1'''
                    - (49/324) q_1''^2 - (1/81) q_1^(6) - (5/27) q_1 p^2 - (10/27) p p'' - (7/27) p'^2,
   and on the real axis, with s = sign(lam),
      xi = [terms to |lam|^(-5/3)] + (sqrt(3)/(27 pi)) q_1 (p'' + q_1 p) |lam|^(-7/3)
           - s (sqrt(3)/(2 pi)) d_8 |lam|^(-8/3) + O(|lam|^(-10/3)).
-Theorem 6.2: q_1 = 0 and p constant  <=>  xi(lam, x) = xi_0(lam + c) for all x  <=>  xi - xi_0 = o(lam^(-5/3)) for all x.
-Theorem 6.3: q_1 and p constant  <=>  xi(lam, x) does not depend on x  <=>  xi(lam, x) - xi(lam, x') = o(lam^(-8/3)).
+Theorem 6.1: q_1 = 0 and p constant  <=>  xi(lam, x) = xi_0(lam + c) for all x  <=>  xi - xi_0 = o(lam^(-5/3)) for all x.
+Theorem 6.2: q_1 and p constant  <=>  xi(lam, x) does not depend on x  <=>  xi(lam, x) - xi(lam, x') = o(lam^(-8/3)).
   The last step: if q_1 = c > 0 and p'' + c p = k, then p = k/c + A cos(sqrt(c) x + phi), and
      d_8 = constant + (4/9) c A^2 cos^2(sqrt(c) x + phi).
 
 Part A (exact): the d_j, j <= 9, from the recursion of paper 1 (checks/check2.py), and the last formula.
   d_9 = -(36 p^3 + 16 p q_1^3 + 60 p q_1 q_1'' + 45 p q_1'^2 + 12 p q_1'''' + 80 p' q_1 q_1' + 28 p' q_1''' + 36 p'' q_1^2
-         + 52 p'' q_1'' + 48 p''' q_1' + 24 p'''' q_1 + 4 p^(6)) / 162   (Theorem 4.6 for j = 2).
+         + 52 p'' q_1'' + 48 p''' q_1' + 24 p'''' q_1 + 4 p^(6)) / 162   (Theorem 4.7 for j = 2).
 Part B (40 digits): constant coefficients, where G_H(lam + i0) = i sum 1/(3 k^2 - c) over the roots k of
   k^3 - c k - p = lam that lie in the upper half plane for lam + i0; the series to j = 9 leaves a remainder O(kappa^-10).
 Part C (ODE integration, Weyl solutions as in check_boundary_xi.py): the three statements on examples.
@@ -74,7 +74,7 @@ EXPECTED: dict[int, sp.Expr] = {
     8: (-R(11, 972) * Q[0] ** 4 - Q[0] ** 2 * Q[2] / 9 - R(55, 324) * Q[0] * Q[1] ** 2 - R(2, 27) * Q[0] * Q[4]
         - R(35, 162) * Q[1] * Q[3] - R(49, 324) * Q[2] ** 2 - Q[6] / 81 - R(5, 27) * Q[0] * P[0] ** 2
         - R(10, 27) * P[0] * P[2] - R(7, 27) * P[1] ** 2),
-    # d_9: Lemma 6.1 and Theorem 4.6 for j = 2; agrees with b_9 = i^9 d_9 of check_resolvent_coeffs.py 11
+    # d_9: Lemma 4.6 and Theorem 4.7 for j = 2; agrees with b_9 = i^9 d_9 of check_resolvent_coeffs.py 11
     9: -(36 * P[0] ** 3 + 16 * P[0] * Q[0] ** 3 + 60 * P[0] * Q[0] * Q[2] + 45 * P[0] * Q[1] ** 2 + 12 * P[0] * Q[4]
          + 80 * P[1] * Q[0] * Q[1] + 28 * P[1] * Q[3] + 36 * P[2] * Q[0] ** 2 + 52 * P[2] * Q[2] + 48 * P[3] * Q[1]
          + 24 * P[4] * Q[0] + 4 * P[6]) / 162,
@@ -87,7 +87,7 @@ def part_a() -> None:
     for j, dj in d.items():
         assert sp.im(dj) == 0, f"d_{j} is real"
         assert sp.expand(dj - EXPECTED[j]) == 0, f"d_{j}"
-    print("   d_j real and equal to the formulas of Corollary 4.3(iv) and Lemma 6.1, j = 2, ..., 9")
+    print("   d_j real and equal to the formulas of Corollary 4.3(iv) and Lemma 4.6, j = 2, ..., 9")
     x, c, k, amp, phi = sp.symbols("x c k A phi", positive=True)
     p = k / c + amp * sp.cos(sp.sqrt(c) * x + phi)
     assert sp.simplify(sp.diff(p, x, 2) + c * p - k) == 0
@@ -125,7 +125,7 @@ def part_b() -> None:
 
 def part_c() -> None:
     two_pi, r2 = 2 * np.pi, float(np.sqrt(2))
-    print("\n== C1 (Theorem 6.2): q_1 = 0, p = 0.7: xi(lam, x) = xi_0(lam + 0.7)")
+    print("\n== C1 (Theorem 6.1): q_1 = 0, p = 0.7: xi(lam, x) = xi_0(lam + 0.7)")
     shifted: Potential = (zero, zero, seven_tenths, zero)
     worst = 0.0
     for lam in (-50.0, -5.0, -0.3, 0.5, 5.0, 50.0):
@@ -134,7 +134,7 @@ def part_c() -> None:
     print(f"   6 values of lam, among them -0.3, where xi_0(lam) = 1/6 and xi = 5/6: largest difference {worst:.1e}")
     assert worst < 1e-8
 
-    print("\n== C2 (Theorem 6.2): q_1 = 0, p = sin(2 pi x) + 0.5 cos(2 sqrt(2) pi x):")
+    print("\n== C2 (Theorem 6.1): q_1 = 0, p = sin(2 pi x) + 0.5 cos(2 sqrt(2) pi x):")
     print("   (xi - xi_0) lam^(5/3) -> -(sqrt(3)/(9 pi)) p''(x), which is not zero")
     wave: Potential = (zero, zero,
                        lambda x: np.sin(two_pi * x) + 0.5 * np.cos(two_pi * r2 * x),
@@ -145,7 +145,7 @@ def part_c() -> None:
         print(f"   x = {x0}: lam = 1e3, 1e4, 1e5: {np.round(vals, 5)}   limit {limit:.5f}")
         assert abs(vals[-1] - limit) < 2e-3 * abs(limit) and abs(vals[-1] - limit) < abs(vals[0] - limit)
 
-    print("\n== C3 (Theorem 6.3): q_1 = 9, p = 0.5 + 2 cos(3 x), so p'' + q_1 p = 4.5 is constant:")
+    print("\n== C3 (Theorem 6.2): q_1 = 9, p = 0.5 + 2 cos(3 x), so p'' + q_1 p = 4.5 is constant:")
     print("   (xi(lam, 0) - xi(lam, pi/6)) |lam|^(8/3) -> -s (sqrt(3)/(2 pi)) (4/9) c A^2 = -s 4.41064")
     cosine: Potential = (nine, zero, lambda x: 0.5 + 2 * np.cos(3 * x), lambda x: -18 * np.cos(3 * x))
     limit = ROOT3 / (2 * np.pi) * 4 / 9 * 9 * 4

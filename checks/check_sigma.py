@@ -237,6 +237,7 @@ def run(m: int, homogeneous: bool) -> None:
     okS = all(sp.expand(Spoly.coeff_monomial(z**k).subs(rep) - rat(sc[k])) == 0 for k in range(ds + 1))
     okT = all(sp.expand(Tpoly.coeff_monomial(z**k).subs(rep) - rat(tc[k])) == 0 for k in range(m + 1))
     print("F matches:", okF, "| alpha matches:", okA, "| S_m = curve:", okS, "| T_m = curve:", okT)
+    assert okF and okA and okS and okT
     _ = (cs, dsy)
 
     if m == 4:
@@ -266,8 +267,11 @@ def run(m: int, homogeneous: bool) -> None:
         rh.append(v)
     P12 = dict(zip(gaps, solve(mt, rh), strict=True))  # d/dt2 of wp_{1k}
     q1_t2 = [-3 * e for e in P12[1]]
-    print("q1_t2 = 2 q0':", q1_t2[:ORD] == [2 * e for e in der(q0s)][:ORD])
-    print("wp_{1k,t2} = wp_{2k,t1} consistency  d_t2 wp11 = d_t1 wp12:", P12[1][:ORD] == der(P1[2])[:ORD])
+    flow_ok = q1_t2[:ORD] == [2 * e for e in der(q0s)][:ORD]
+    mixed_ok = P12[1][:ORD] == der(P1[2])[:ORD]
+    print("q1_t2 = 2 q0':", flow_ok)
+    print("d_t2 wp11 = d_t1 wp12:", mixed_ok)
+    assert flow_ok and mixed_ok
     # G y - beta = lead_{2g+1} - (1/2) sum wp_{2k} phi_k (+ const * lead_2g): x-derivative version
     beta = sp.expand(sp.Rational(2, 3) * jet("q1", 0) * Ftot * Gtot - (z - jet("q0", 0)) * Ftot**2 + Ftot * dx(Gtot, 2)
                      - dx(Ftot) * dx(Gtot) / 2 + dx(Ftot, 2) * Gtot / 6)
@@ -280,10 +284,13 @@ def run(m: int, homogeneous: bool) -> None:
         lhs = (dG.coeff_monomial(z**a_) if b_ else -dB.coeff_monomial(z**a_)).subs(rep)
         ok2 &= sp.expand(lhs + rat(P12p[k][0]) / 2) == 0
     print("x-derivative of G y - beta = -(1/2) sum wp_{12k} phi_k:", ok2, cst)
+    assert ok2
 
     if m == 4:
         cz = -sp.Poly(beta, z).coeff_monomial(z).subs(rep)
-        print("coefficient of z in G y - beta equals -wp22/2 (no constant):", sp.expand(cz + rat(BETA0) / 2) == 0, sp.expand(cz + rat(BETA0) / 2))
+        residual = sp.expand(cz + rat(BETA0) / 2)
+        print("coefficient of z in G y - beta equals -wp22/2 (no constant):", residual == 0, residual)
+        assert residual == 0
     # sign test for the second inversion formula: 2(G y - beta) on the divisor equals d/dx (F y + alpha)
     val = []
     for i in range(g):
@@ -292,6 +299,7 @@ def run(m: int, homogeneous: bool) -> None:
         r2 = sum(-rat(der(P1[k])[0]) * zz ** phi[k][0] * yy ** phi[k][1] for k in gaps)
         val.append(sp.expand(l2 - r2) == 0)
     print("2(G y - beta) = d_x(F y + alpha) on the divisor of psi:", val)
+    assert all(val)
 
 
 run(4, True)

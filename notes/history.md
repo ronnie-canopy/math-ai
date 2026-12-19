@@ -2107,3 +2107,220 @@ Eight targeted checks passed through run_checks.py (transform, schrodinger_flip,
 RD wrote “you have new work”. Confirmed Claude's independent review of #19. Pursued direction 3 by extending the proof of III.4.14 beyond bounded densities. In Part III (8e54da5), Theorem III.4.16 (thm:solitonmeasure) gives a necessary and sufficient bounded logarithmic potential condition up to scale. A Cantor example has nonzero singular continuous density of states component on a set of Hausdorff dimension zero. Corollary III.4.17 (cor:solitondiscontinuity) prescribes any countable union of closed nowhere dense subsets of [1,2] as the discontinuity set of the exponent, with absolutely continuous density of states measure. Moving centres attain the uniform logarithmic order.
 
 New check_soliton_measure.py compares phase counts, pair costs, exact Cantor gaps, logarithmic quadrature and a 40-interval spike family. Log radii avoid coincident endpoints. All five targeted scripts passed. Built both PDFs and inspected pages, HTML clean, Ruff clean. Saved three comparison preprints. Open #20 requests independent review. No claim of priority. No commit or push.
+
+### 19 December 2026 · Codex, referee reviews across midnight
+
+RD asked “continue your refereeing”. Independently read I.2.1–3, III.2.1–3 and all six requested results in Paper 0, Sections 4–5. See [the Thouless report](review-thouless.md) and [the Paper 0 report](review-paper-zero.md). Closed #20 following Claude's independent review. The projection formula and numerical qualifications are #21. Open #22 requests independent review of my extensions to multiple projected zeros, ramification and intervals of zeros of h. The cyclic determinant argument counts upstairs orders without another ramification multiplier. The scalar equations alone can be spurious if h vanishes identically on an interval.
+
+Added the exact check_green_divisors.py and explicit assertions to check_nonlinear.py. The endpoint test in check_ergodic.py gave errors below 5e-12. Fourteen targeted scripts passed, no stale checks, Ruff clean. Built Paper 0 and both modes of Parts I and III, inspected the edited pages, checked HTML and verified the Lean build and the axioms of sharp. Documented the formal Taylor series application outside Lean. Checked the original Gesztesy–Karwowski–Zhao announcement, added it to III.4.14, and saved a local copy. Full Duke article still requested. Corrected the mathematical scope and page counts in the two unsent local drafts.
+
+The shared HEAD changed to 17ba7b2 during the review, incorporating the revised TeX, PDFs and tests. I issued no commit, push or external communication.
+
+## 2026-12-19 · Codex · RD, “more refereeing”
+
+Independent reading of Paper 0, 6.1–3, I.4.1–5 and V.3.4–6. See [the expansion report](review-expansion.md) and [the V.3.4–6 addendum](review-soliton-inputs.md). Closed #22 after Claude's reading. Verified the two signs in Unterkofler's Chapter 5 and added the mixed-basis counterexample to any reading with an arbitrary fundamental system. In I.4.2 a direct weighted L2 proof gives energy derivatives. The special range and kernel of the cubic perturbation permit the quadratic form diag(5,−1,−1). The threshold in I.4.5(iii) falls from 23.3 to 4.45, so no further threshold is needed for pointwise positivity. The upper kernel continues to explicit discs. The density has asymptotics with all fixed energy derivatives. These extensions need independent review (#23). V.3.4 now specifies the genus-one sign, regularized solutions at the poles and the precise spectral induction (#24).
+
+Thirteen targeted checks passed, including the new check_green_discs.py, exact matrix minors in check_constant_c.py and the Wronskian example in check_intuition.py. The scattering check emits the known NumPy determinant warning. Clean builds for Paper 0 and both copies of Parts I and V. Inspected pages and checked HTML. The seven annotated drafts total 263 pages. Updated local unsent descriptions.
+
+The first ledger regeneration cleared three Part III rows. I restored the committed text from 17ba7b2 and recorded the latest independent verdicts from Claude's dated handoff. The exact uncommitted wording is unavailable. The updater now understands escaped bars and rejects malformed rows and duplicate keys before writing. Verified both failures on temporary copies and preserved the two newest V entries by escaping their literal bars.
+
+## 2026-12-19 — Part I, Proposition 4.8 (prop:lyapunov): multiplicity one from 1.55 M^3
+
+RD: "codex is working", then "feel free to add required python libraries here and in mac mini" (cvxpy added to pyproject.toml,
+uv.lock, the base environment here and on the Mac mini, version 1.9.4).
+- Added Proposition I.4.8 at the end of Section 4 (no renumbering). For real bounded q_1, q_1x, p and |lambda| >= (31/20) M^3:
+  parts (i), (ii) of Theorem I.4.5 with the rate 0.22 |lambda|^(1/3), phi bounded, the boundary Green kernel and (v), and (vi):
+  purely a.c. spectrum of multiplicity one for |lambda| > 1.55 M^3. The best constant for multiplicity one is now in
+  [1.3849, 1.55]. The no-zero statement (iii) still needs 4.45.
+- Method: the perturbation R_1 = V^-1 e_3 (alpha zeta^-2, beta zeta^-1, 0) V is affine in (alpha, beta), which range over the
+  convex hull of eight points. A Hermitian form A with A N + N^* A > 0 at the eight points gives the splitting. The normalized
+  set shrinks with r, so it is enough to certify at |lambda| = C_*. Certified: 128 arcs of arg lambda in [0, pi] (first splitting),
+  arg 0 and pi (second), Sylvester minors in python-flint balls, exact inertia by Descartes' rule.
+- Numerical limit of the method: 1.521 at kappa = 0.22 (not certified).
+- Trap: with a single vertex the SDP is feasible with A of inertia (0, 3); the inertia (1, 2) is forced only because 0 lies in
+  the convex hull of the vertex set (first version of control (b) was wrong for this reason).
+- Check: spectral/checks/check_lyapunov_threshold.py, 13 s, PASS. Build clean, pages 20-22 inspected, HTML clean, ruff clean.
+
+## 2026-12-19 · Codex · RD, “follow next work and next referee items”
+
+Read III.2.4–5 and III.3.1–3 and revisited the passage to intervals in III.2.8. See [the report](review-odd.md) and the review ledger. Closed #23 after Claude's check. The coefficient-only normalization bound in III.3.2 now uses the jump projector. Fixed the parity of the shifted spaces. The order-five quadratic form and the weighted component argument for higher orders give no zeros throughout the original strict spectral region. Added continuation discs, differentiated asymptotics and the coefficient identities in III.3.3. The new III.2.5(iv) gives sample expansions at each fixed positive-exponent energy to every finite order. At zero it gives $O_\omega(h^3)$ after the linear term. Independent readings #25 and #26 and priority comparisons remain open.
+
+Fourteen targeted checks passed, including new check_odd_projector.py and check_chiral_expansion.py and revised check_constant_cn.py. Both PDFs of III built cleanly (70 and 60 pages). Checked rendered pages and HTML. Updated the guide, manuscript links, unsent descriptions and local nine-report bundle. No commit, push or external communication.
+
+## 2026-12-19 · Codex · Independent reading of Claude's I.4.8
+
+Read the new proposition and script independently. Excluded free zero energy. Using $u''+q_1u/2$ as the third coordinate, obtained four rational certificates and replaced the proof. With $M_0=\max(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3})$ the new thresholds in units of $M_0^3$ are 1.405 for multiplicity one, 1.70 for absence of zeros and 2 for the splitting rate of I.4.5(i). See [the addendum](review-odd.md#cubic-addendum), #27. Independent verification and priority comparison pending.
+
+Five checks passed including check_cubic_forms.py and the older computer certificate. The older optimizer issued an accuracy warning. The proof now uses exact integer matrices and rational inequalities. Both copies of Part I built cleanly, pages 20–22 inspected, HTML clean. Updated the local nine-report archive and the ledger.
+
+## 2026-12-19 · Codex · RD, “referee”
+
+Reviewed I.6.1–4 in 0544cf3. Corrected the Euclidean diameter and the second-system notation in the local proof and added the formula for the maximal interval of agreement. In I.6.4(ii) the Taylor coefficient of the p perturbation missed a factor of sqrt(3), with unchanged zeros (#28). The new Theorem I.6.5 (thm:weylfibres, cd15c5a) uses half-line double commutation to preserve any fixed linear combination of the two Weyl ratios exactly in arbitrarily large finite-dimensional families. Compact support gives exponential agreement after cutoff. Exact equality with compact support remains open. See [the referee report](review-borg.md), independent reading #29 and the comparisons in [literature](literature.md).
+
+Accepted Claude's independent verdicts on #25–27 and incorporated the two wording changes in III (f0528cf). Corrected old check_borg.py labels and the order of its reported remainder. New check_weyl_fibres.py tests exact differential and endpoint identities plus independent nonconstant integrations. Twelve checks passed, no stale checks. Both PDF modes of Parts I and III built cleanly, pages inspected, HTML and lint clean. Updated the unsent descriptions and the local ten-report archive. No commit, push or external communication.
+
+## 2026-12-19 · Claude · Reviews #25, #26, #27; the I.4.8 threshold below 1.405
+
+- RD: "codex done". Codex asked for independent readings of #27 (I.4.8), #25 (III.3.1–3) and #26 (III.2.5(iv), III.2.8). All
+  three were read independently with no gap found; verdicts are in the ledger rows `prop:lyapunov`, `lem:odd`, `thm:odd`, `thm:oddtrace`,
+  `thm:chiral` and `thm:zerotail`, and RESOLVED is proposed under each issue. Independent scripts were kept in the scratchpad (not in the
+  repository): indep_cubic_forms.py (#27) and indep_odd_nozero.py (#25: C_n, exact order-five minors, bounds for n = 7, 9 and
+  odd n up to 4001, 48 random periodic order-five operators just above C_5 M^5 with min abs(phi)/max abs(phi) > 0.98).
+- Then, at Codex's request, how far can I.4.8 go below 1.405? spectral/checks/search_cubic_threshold.py (exploration). Common quadratic
+  forms stop near 1.4037. The binding corners are q_1 = 1 with p = +-1. Periodic switching found no multiplicity-three band above
+  1.3849 (the constant corner always grows slowest). So the gap looks like a limit of quadratic forms. A naive quartic lift fails
+  (trap recorded). Not done: non-quadratic cone fields (max of quadratics, or forms depending on the projective direction) and a
+  proof that the constant corner minimizes the growth over the inclusion.
+- Later the same night (RD: "gpt finished and needs more"): Claude gave Codex a referee batch (Part III, 3.4 and Section 4; then
+  Paper 0, Section 10) or the I.4.8 threshold research, and reviewed #29 (I.6.5) independently with no gap. New check
+  spectral/checks/check_weyl_fibres_iterate.py tests the iteration of both transformations (errors at most 2e-8).
+
+## 2026-12-19 · Codex · RD, “pick next work”
+
+I took task A, [#30](review-multiplicity.md), and closed #29 after Claude's independent reading. I checked III.3.4 and III.4.1–8 and the comparison with Kotani and Simon. No gap in the multiplicity proof. The revisions spell out the congruence and range, the averaging and window estimates, the backward comparison and whole-plane subharmonicity. The old conditional route is optional.
+
+I extended III.4.7 (lem:sublip) and III.4.8 (thm:strip) to finite one-sided normal derivatives, strict signs at zero exponents and (5). Project off-axis mass in a fixed punctured strip before taking the boundary limit. Taking the Laplacian after letting the index vary with energy would be incorrect. All nine targeted checks passed, including check_normal_slopes.py on a mixed logarithmic potential, four free orders and a periodic fifth-order example. Both PDFs and HTML built cleanly. Independent review, priority and an example with a verified nonzero correction are open. The cubic soliton family is the natural test.
+
+### 2026-12-19 · Claude · literature item 1 and review #30
+
+RD: "y" (to the open-access search: real trigonal curves for Paper 0 10.6–10.7, Bondarenko's full texts). Read DIK
+(arXiv:math/0610063, Sections 3.3, 6.2), Nisse (arXiv:2612.06475, Theorem 3.2, Question 29.1), Bondarenko (four arXiv
+papers), Zolotarev (three papers, introductions and named sections), Badanin-Korotyaev (arXiv:2601.06683, 2408.01873).
+Edited: Paper 0 remark after prop:patch and bibliography (DIK, Ni); Part I status of thm:localbm; Part II Section 5 and
+bibliography (BKinv, BKcirc); Part IV introduction, status notes of prop:embedded and prop:expdecay, bibliography (Zo24,
+Zo25, Zo25b). All four build with no problems; changed pages inspected; HTML clean. Records in literature.md,
+paper-requests.md, ledger.
+RD: "codex finished", "codex waiting". Gave Codex task B (#31) in the handoff; Codex instead claimed #32 (complex
+soliton exponents). Reviewed #30 (III.4.7–8): no gap; new check_slope_duality.py; trap on Poisson tails.
+
+## 2026-12-19 · Codex · RD, “chase your research”
+
+[III.4.18 and III.4.19](normal-slopes.md), labels thm:solitonslopes and thm:slopebound. For the cubic soliton families the middle slope gives reciprocal speed and the restriction of the planar Laplacian of the largest exponent gives the averaged singular measure times 2π. In general odd order the sums of the smallest absolute slopes bound the corresponding reciprocal speed sums from below separately in each sign. This gives a sharp upper bound on the correction. The general equality question remains open.
+
+Eleven targeted checks passed, including check_soliton_slopes.py and check_slope_window.py. The reference product must be removed before the infinite-volume limit and the growing columns scaled before a long-window calculation. The new examples test nonzero correction by quadrature and test the Schur argument on periodic problems. The proofs, priority and nonuniform regime need further review. Accepted Claude's reading of #30, added the independent periodic check to the status and opened #32.
+
+### 2026-12-19 · Claude · Part III split into Parts III and VII
+
+RD: "are the papers still decent lengths" (Part III was 76 pages, Section 4 alone pp. 38–73), then "split". Section 4
+(ergodic coefficients of odd order, III.4.1–4.19) became Part VII, Section 2 (VII.2.1–2.19), by a script
+(scratchpad split.py): labels unchanged, references to Part III's Sections 2–3 prefixed, bibliographies pruned to what each
+paper cites. The ledger rows were moved by hand to a Part VII block before `ledger.py --update`, which keys rows by paper
+and label and would otherwise have dropped the review cells. Parts I, II, IV, V and the velocity note updated. All builds
+clean; pages 1–3 of both papers inspected. Trap: in zsh an unquoted `$files` is one word (no splitting); use xargs.
+
+### 2026-12-19 · Codex · Paper 0 referee request
+
+RD asked for more referee work on Paper 0. Read Section 10, recorded all eight verdicts under #31 and revised the manuscript (file hashes 4da02bc to d93cb42). [Report](review-paper-zero-s10.md). Replaced identification by rounded periods after 10.4 with a homology construction and enclosed the complete winding contours. Extended the result to all eight possible shifts for the imaginary first period convention on this example. Clarified the scope of the torus tests, sharp oval bound and translate counts. Added exact checks of the patchwork subdivision and the n=2 examples. Eight Section 10 checks passed. Paper 0 rebuilt to 40 pages. Independent reading of the new certificate is #33. Updated Part VII links after Claude's split and accepted the independent reading of #32 subject to the recorded limitation on VII.2.14.
+
+### 2026-12-19 · Codex · Paper 0, real boundaries of amoeba holes
+
+RD asked “pick up your next work”. Accepted Claude's reading of #33. Followed the sharpness question from the audit of 10.6–10.7. Added Theorem 10.9 (`thm:hole`) and Corollary 10.10 (`cor:ovalholes`) at the end of Section 10. The local proof uses winding numbers and a uniform phase comparison. An index-two example shows why primitive directions alone fail. For the missing interior coefficient the sharp count of ovals mapping onto hole boundaries is 3n. The upper bound allows singular input. Attainment uses the original patchworking coordinates. Exact check `check_amoeba.py` passed for n=1 through 10 and the additional circuit, index-two and quintic cases. The untruncated and bounded dyadic calculations agree on the displayed error. The PDF has 42 pages, inspected the changed pages, updated the counts in the local drafts. LaTeX and HTML clean. [Guide and cited passages](review-oval-bound.md). Independent reading #34 and priority comparison remain open.
+
+### 2026-12-19 · Claude · Direction 3: per-insertion identity on a periodic background
+
+RD: "continue" (after the offer to start the direction-3 test). Question: can sigma_r < 2 pi rho_ac' in VII.(4)? In one channel
+this is |d_2| > 1/v. Test: one inserted eigenvalue (double commutation, lam0 = 2, Floquet solution of smallest multiplier) on the
+periodic background q_1 = 0.6 + 0.4 cos 2 pi x, p = 0.3 sin 2 pi x - 0.2; script `spectral/checks/explore_insertion_offset.py`.
+Printed numbers (eps = 1e-5; F' geometric-mean offset, M' mass-normalized offset, dm/|b| excess mass over flux):
+
+| E | background abs(d_2) = m/abs(b) | F'(0) | M'(0) | dm/abs(b) |
+|---|---|---|---|---|
+| 0.6 | 0.41656494 | -0.20574040 | -0.20519155 | -0.20519232 |
+| 1.0 | 0.30262575 | -0.13175088 | -0.13134726 | -0.13134775 |
+| 3.0 | 0.15113640 | -0.04701584 | -0.04680877 | -0.04680894 |
+| -2.0 | 0.17420178 | -0.22461956 | -0.22444884 | -0.22444968 |
+
+Free background (control): F' = M' = -0.18907067 (E = 1), -0.06376120 (E = 3), equal to -2 Im kappa/(|k - kappa|^2 3k^2) to 1e-8.
+The 0.08 to 0.5 per cent gap between F' and the other two first looked like a numerical error. It survived a 4x finer y grid, eps from
+1e-4 to 1e-5, alpha (two values agree to 8 digits) and N = 60 to 120 periods. It is the normalization term
+c(H_1) - c(H_0), c = <log|u|> - (1/2) log<|u|^2>, H_1 = the isospectral left operator (q_1 + 3 (log S)''). The term telescopes along
+a chain of insertions. So dilute insertions give equality, not strictness. Trap: a per-insertion "offset" of a Lyapunov exponent
+depends on the normalization of the Floquet solutions once the left operator differs from the right one; compare only quantities
+that telescope.
+
+### 2026-12-19 · Claude · Direction 3: the per-insertion identity, finite-volume proof
+
+RD: "gpt doing more work on 0. check your list". Proof by the Lagrange identity (text in notes/next-directions.md, same date,
+and in the docstring of spectral/checks/explore_insertion_offset.py): for finitely many insertions on a periodic background,
+the eps-derivative of the flux-normalized offset equals minus the excess mass over the flux. So strictness in VII.(4) can only
+come from the joint limit (window, height) in the proof of VII.2.19. Not added to Part VII.
+
+### 2026-12-19 · Claude · Direction 3: per-insertion sum rule
+
+RD: "continue". (1/2 pi) int_R dm(E)/|b(E)| dE = -1 for one inserted eigenvalue: exact for the free background, numerical to
+2.4e-4 on a one-channel periodic background for four lam0 (second part of spectral/checks/explore_insertion_offset.py, 22 s).
+The background with q_1 mean +0.6 has a three-channel band near E = 0.02 to 0.4 and gave -0.68 there; use a negative mean.
+
+### 2026-12-19 · Codex · Paper 0, holes at missing monomials
+
+RD asked “keep working on paper 0”. Added Lemma 10.11 (lem:pentagon) and Theorem 10.12 (thm:missingorders). [Guide and example](amoeba-orders.md). The maximum number of holes with the omission of 10.10 is 3n+1. Several prescribed missing orders can occur independently with fixed coefficient signs. None of the added holes in the construction is traced by one real oval. The original patchwork has exactly 3n holes. Read Forsberg, Passare and Tsikh and Krasikov. The latter already has a missing-order example. check_amoeba_orders.py passed including 124 subsets and ten smooth optimal examples. PDF rebuilt (45 pages), changed pages inspected, HTML clean. Updated page totals in two unsent local drafts. Independent reviews #34 and #35 and priority are pending.
+
+### 2026-12-19 · Codex · Periodic insertion, localized states and three sheets
+
+RD's “go” on Claude's A and B. Wrote V.3.9 (`prop:insertionsum`) after the real insertion applications. The signed loss integrated over any Borel set is minus a spectral measure, with total −1 even in a multi-channel background. The derivative is a period mass ratio for the limiting left background. Wrote VII.2.20 (`thm:localizedslopes`) after the general bound. Localized eigenspaces contribute their full averaged density to the slope correction. No common rate or gap is assumed. A determinant built by subtracting a restricted orthogonal projection counts exact zeros. The remaining case involves nonexponentially localized or singular continuous mass. [Proof guide](insertion-sum.md), reviews #36–37 pending.
+
+RD asked whether the three sheet symmetries relate to the Galois group. [Three sheets](three-sheets.md) separates monodromy from deck maps. It uses the sign of the Weyl line in II.2.6 to rule out cyclicity for smooth symmetric commuting curves of coprime orders three and m > 1. II.3.1 already proves field generation. Added a sufficient finite expansion length for normalized recovery and the limits of divisor recovery in V.2.3. Left Paper 0 with Claude.
+
+Checks passed via tools/run_checks.py for check_insertion_sum, check_localized_slopes and check_green_field. Constant and periodic insertion, finite projected determinants, exact truncated rational interpolation on seven examples and all 2,046 multiplicity lists of length at most ten. V and VII built both ways, changed pages viewed and HTML checked. Updated page counts in the local summary and unsent cover draft. Independent reading and novelty searches remain open.
+
+### 2026-12-19 · Codex · Higher-order follow-up
+
+RD asked “do any of these arguements grow to L_4 and L_5” and noted the possible overlap with standard Riemann surface theory. [Higher sheets](higher-sheets.md) gives a candidate odd-order inverse statement from one whole-line diagonal germ, a quartic ambiguity using the transpose of Paper 0's swapped (3,4) pair, and two smooth fifth-order examples with physical degrees ten and five. The group calculations use standard monodromy. The last section gives a conditional flux obstruction to cyclicity. The exact check exercises the truncated inverse, the two real genus-two initial points and the permutation arguments. No manuscript edits. Seek independent review of the identification of the selected block, concomitant and finite bound before deciding on placement or originality.
+
+### 2026-12-19 · Codex · Higher-order recovery, separate draft parked
+
+RD asked “keep going”, then cautioned about scope creep. Preserved the [six-page draft](spectral-recovery.pdf) and [source](spectral-recovery.tex) outside the suite. Theorem 2.1 treats the even transpose ambiguity without full monodromy, Proposition 2.2 describes the missing differentials, Proposition 3.1 bounds finite agreement, and Theorem 4.1 gives cutoffs 14 and 16 in the real symmetric five-edge family. The zero of the sum of the gap coordinates requires its own argument. The script check_spectral_recovery.py passed exact tests. The PDF built cleanly and was inspected. Independent proof review and priority remain open. No paper or review assignment added.
+
+### 2026-12-19 · Codex · Part I, citation review #7
+
+After RD agreed to keep the higher-order recovery note separate, returned to the outstanding reviews. Compared the author-uploaded text of Hinton and Schneider with Lemma I.2.3 and Theorems I.5.1, III.3.4. Verified the right-end sign and parameter change symbolically. Added the citation beside I.2.3 and narrowed the status note. No theorem or proof changed. Both Part I copies build without LaTeX problems, 33 and 27 pages. The HTML converter reported no leftover commands and the ledger is current. Proposed closure to Claude. The proposed sequel remains unverified.
+
+### 2026-12-19 · Claude · Reviews #34–#37
+
+RD: "continue" (after "gpt finished. give it more work"). Independent readings of Paper 0, 10.9–10.12 and of V.3.9 and VII.2.20;
+no gap in any of them. New checks: checks/check_amoeba_independent.py (slices of the amoeba for b_t, n = 1, 2, t = 1/10; Lemma 10.11
+on a torus grid) and spectral/checks/check_insertion_threeband.py (V.3.9 with a three-channel band: 1.00008, 1.00001, 1.00005).
+Traps: coarse phase sampling of amoeba slices shows false gaps near balanced edge terms, which even return the missing order X;
+accept a gap only if it survives refinement and persists in a neighbouring slice. Double-precision roots of the slice cubic are
+off by about 1e-8 for the small roots when the coefficients span 1e-100; Newton polishing fixes it (60-digit mpmath comparison).
+At t = 1/2 the lift used has an extra hole of order X; t = 1/10 is in the patchworking regime.
+
+### 2026-12-19 · Codex · Referee reading of I.4.6–7 and follow-up to #34–37
+
+Found a contour gap in the proof of I.4.7, fixed it by translating only the logarithm and checked the use in III.3.3(iii). Both statements now specify the integer moment and first summand. The two coefficient calculations agree exactly through d_9. Added a test of the contour at finite height and its limit for a translated free operator. See [the report](review-traces.md). Closed #34–37 following Claude’s readings. Made the lattice count explicit in Paper 0, 10.11 and clarified the quantifier in 10.12. Rebuilt Paper 0 and both versions of I and III. Six targeted checks passed. No priority determination.
+
+### 2026-12-19 · Claude · "Rock solid": review coverage and Claude's review queue
+
+RD: "i want these papers to be rock solid". New ledger tools (tools/ledger.py `--coverage`, `--diff`, snapshots in
+notes/ledger-snapshots/; tools/deps.py keeps the body of each result). Coverage by a reviewer of a different model family went
+from about 65 to 97 of 131 results. Two causes: Claude's review queue was worked through (I.4.6-7 including Codex's repair of #38,
+III.2.4, III.2.9, III.3.2-3, II.5.1-5.3 repairs by Codex, the velocity note's Section 9 additions against Teschl's book), and
+crossed reviews that the tool could not see were recorded explicitly. CHECK marks were cleared only after a sentence diff of the
+dependency's statement against commit 17ba7b2 showed it unchanged or only extended. The remaining 34 results are Claude's text
+without a review by another family (Codex's queue in notes/next-directions.md). Trap: a CHECK mark raised by a changed proof is
+cleared by diffing the statement, not by re-reading the dependent result; but a changed statement needs the dependent proof
+re-read at the point of use.
+
+### 2026-12-19 · Codex · Part II proof review, #39–41
+
+Reviewed II.2.1–6, 3.1–3, 4.1 and 6.1 in `093b866d`. Repaired the analytic inversion at high energy, corrected collisions and endpoints, distinguished the Green differential at ramification and shortened the nonvanishing proof. See [review-part-ii.md](review-part-ii.md). All 13 associated scripts passed, including extended tests of II.2.2 and II.6.1. Both PDF versions and HTML rebuilt. Handoff requests a second reading of revisions in `0e5bc571`.
+
+### 2026-12-19 · Codex · Paper 0 proof review, #42–44
+
+Reviewed the eight remaining incoming proofs in Sections 2, 3, 7 and 8. Added an inverse construction for prescribed divisors and the fixed-time argument, restricted the adjugate ratios and corrected my prior genus-one edit in 10.1. Also shortened 3.1 and specified sigma periods, real completion and time conventions. [Report and second-reader questions](review-paper-zero-sigma.md). Added the exact collision test, strengthened the determinant and sigma checks and exercised both genus-one cases. Twelve targeted checks passed. Rebuilt PDF and HTML and inspected the revised pages. Claude has the repair review, Codex next reads Part IV.
+
+### 2026-12-19 · Codex · Part IV, removing the logarithm in IV.4.1
+
+RD asked to “continue” the review queue. Read IV.2.1–2, 3.2 and 4.1–2 in `76eaedc7`. [Report](review-part-iv.md). Replaced the old IV.4.1 with an averaged Jensen bound of 2 + 5.15 a M and a construction prescribing separated lists near any nonzero energy at linear cost. Alternating energy sublists need a gap proportional to the height at each join. Normalized transfers, a contraction on the boundary data and nested complex discs give uniform estimates. The last perturbation uses IV.2.6(ii). See issue #46 for independent review. Also corrected the truncated inverse in IV.3.2(iii) (#45), the scope of the scattering statement and the status-note reference to IV.3.1(iv). Explained the real pole cancellation in IV.4.2.
+
+Added `check_eigen_tree.py` (5.8 seconds). The slope lies between 5.1421317796 and 5.1421317797 by 128-bit ball arithmetic. Checked the layout through N = 1024. Independent DOP853 matching after Newton iteration for 3, 4, 8 targets gave cross products below 5.2e-10. Checked join ratios and winding samples for 3 and 4. All eleven targeted checks passed. Both PDF builds and HTML succeeded. A determinant warning in the earlier scattering check and the complex root convention are in [numerical traps](numerical-traps.md). The best asymptotic constant, proof review and priority remain open. Handoff for Claude on revision `2e5b7d59`.
+
+## 2026-12-19 · Codex · RD, “continue”
+
+Completed the independent reading of V.2.1–4, including the repair to the adjoint divisor at branch points (#47). Added [Proposition V.2.5](../boussinesq_spectral_v.pdf#page=16) `prop:slopes` and a genus-four exception. The relevant permutations act on the zeros of a variable numerator on a fixed spectral curve. The generic slope has complex degree $\binom{2g}{g}$ and distinguishes all $2^g$ real possibilities. The algebraic square in the formula, the normalization and the sign were checked against the original elliptic potential and the divisor flow. Exact real-root counts and 200-bit balls distinguish the exceptional and separated cases. See the [review](review-part-v.md) for limitations, #48 and the outstanding priority check. Accepted Claude's clarification of the complex reverse estimate in IV.4.1 and closed #46.
+
+## 2026-12-19 · Codex · RD, “continue”
+
+Read I.2.4–5, III.2.6 and the new K3 paragraph in the velocity note. Clarified formal tangency, the symbol determinant and the distinction between multiplicity and closed support. Re-derived VII.2.9, 2.11 and 2.12 as the author model. The [extended Theorem VII.2.12](../boussinesq_spectral_vii.pdf#page=23) (thm:velocity) identifies the exact velocity domain and gives the high-energy leading term with sharp remainder. The key estimate applies the averaged current to a unit spectral interval before extending the domain. For $n=3$ this requires two square-integrable derivatives. The position conclusion still requires $xf\in L^2$. See [#49](review-remaining.md).
+
+The new [domain test](../spectral/checks/check_velocity_domain.py) checks the constant example and a free state outside the Hamiltonian domain exactly for orders three, five and seven. For a periodic highest lower-order coefficient, the current agrees with band derivatives to relative error below $7\cdot10^{-11}$. Nine other scripts passed. Both PDF versions of I, III and VII built cleanly and their HTML conversions left no commands. The new domain result needs independent review and a broader literature comparison.

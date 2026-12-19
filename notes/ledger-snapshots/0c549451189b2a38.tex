@@ -1,0 +1,19 @@
+% boussinesq_spectral_i.tex Lemma 4.1 lem:exp
+Let $q_1$, $q_{1,x}$ and $p$ be bounded. For every $x$ the limit
+\[
+\xi(\lambda,x)=\frac1\pi\lim_{\varepsilon\downarrow0}\arg G_H(x,x,\lambda+i\varepsilon)\in[0,1]
+\]
+exists for almost every $\lambda\in\R$, and for $\operatorname{Im}\mu>0$
+\[
+\log G_H(x,x,\mu)=c(x)+\int_\R\xi(\lambda,x)\Bigl(\frac1{\lambda-\mu}-\frac\lambda{1+\lambda^2}\Bigr)d\lambda,\qquad c(x)=\operatorname{Re}\log G_H(x,x,i).
+\]
+The same holds for $G_0$ and $\xi_0$. Hence, for every $y>0$,
+\begin{equation}\label{eq:exact}
+y\operatorname{Im}\log\frac{G_H(x,x,iy)}{G_0(iy)}=\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda .
+\end{equation}
+
+$\log G_H(x,x,\cdot)$ is a Herglotz function with imaginary part between $0$ and $\pi$. The measure in the Herglotz
+representation of such a function is absolutely continuous, with density $\frac1\pi\operatorname{Im}\log G_H(x,x,\lambda+i0)$,
+and the representation has no linear term \cite{AD}. For \eqref{eq:exact}, subtract the two representations, take
+the imaginary part at $\mu=iy$, where $\operatorname{Im}(\lambda-iy)^{-1}=y/(\lambda^2+y^2)$, and multiply by $y$. The
+integral converges absolutely, since $|\xi-\xi_0|\le1$.

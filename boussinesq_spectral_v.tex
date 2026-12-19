@@ -40,11 +40,13 @@ with $q_1$ real and $q_0=ip$ purely imaginary, and let $\xi$ be its $\xi$-functi
 as in Part I. We ask what $\xi(\cdot,x_0)$ at one point determines. It never sees the reflection about $x_0$.
 Up to this reflection it determines coefficients of genus one and a soliton on a constant background; for a nonsingular
 curve of genus $g\ge3$ it leaves in general $2^g$ choices, all real and bounded, and we characterize the divisors that
-give real bounded coefficients. Among all bounded coefficients it does not determine the coefficients, even up to the
+give real bounded coefficients. For each such curve with $g\ge3$, one additional
+number, $q_{1,x}(x_0)$, distinguishes all the choices for generic admissible numerators.
+We give a genus-four example in which this fails for exceptional data. Among all bounded coefficients it does not determine the coefficients, even up to the
 reflection, although it determines both coefficient values at $x_0$ by the trace formulas of Part I. A transformation of double
 commutation type with a non-real spectral parameter gives, for every pair of coefficients, infinitely many others with
 the same $\xi$ at $x_0$ and a unitarily equivalent operator. The same transformation inserts embedded eigenvalues and
-gives $N$ solitons on any background of finite genus, with $2^{g+N}$ choices for given $\xi(\cdot,x_0)$.
+gives $N$ solitons on any background of finite genus, with $2^{g+N}$ choices when the inserted eigenvalues are visible and the zeros are simple.
 A second nearby observation separates the finite list under the stated nonvanishing hypotheses.
 For general smooth bounded coefficients even the full Green matrix at any two given points leaves infinitely many choices.
 We characterize the observation sets on which an embedded eigenvalue can be invisible.
@@ -79,10 +81,13 @@ Derivatives with respect to $x$ are written as subscripts, as in Part I.
 (Proposition~\ref{prop:onepoint}). Up to this reflection it determines coefficients of genus one
 (Proposition~\ref{prop:genusone}) and a soliton on a constant background, for which $H$ has one explicit eigenvalue
 inside its continuous spectrum (Proposition~\ref{prop:soliton}). For a commuting operator of order $m\ge4$ and a
-nonsingular curve, of genus $g=m-1$, it determines the coefficients up to the choice of $g$ of the $2g$ zeros of the
-Green's function on the curve, in general $2^g$ choices, and every choice belongs to real bounded coefficients
+nonsingular curve, of genus $g=m-1$, it determines the coefficients up to a splitting of the $2g$ zeros of the
+Green differential into conjugate divisors. Every such splitting gives real bounded coefficients
 (Proposition~\ref{prop:divisor}). That proposition also says which divisors on a curve belong to real, smooth and
 bounded coefficients, and gives the exact range of the values of $q_1$ and $p$ for a given curve.
+For each such curve a generic admissible numerator gives $2^g$ pairs.
+Proposition~\ref{prop:slopes} shows that $q_{1,x}(x_0)$ distinguishes them at the same point.
+It also counts the choices for multiple zeros and gives an example where the derivative fails.
 \item Double commutation (Section~\ref{sec:dc}): among all bounded coefficients $\xi(\cdot,x_0)$ is never enough. For
 every pair $(q_1,p)$ and every $x_0$ there are infinitely many other pairs with the same $\xi(\cdot,x_0)$ and with an
 operator unitarily equivalent to $H$ (Theorem~\ref{thm:transform}). In particular there are explicit periodic
@@ -102,12 +107,15 @@ real analytic exponentially decreasing coefficients.
 \item Theorem~\ref{thm:hiddenmany}: for finitely many sites and finitely many nonzero energies, one Green matrix on the
 sites belongs to operators whose point spectrum is any prescribed subset of the energies, and inside each class the mass of
 each eigenfunction to the right of a chosen site can be prescribed independently.
+\item Proposition~\ref{prop:insertionsum} gives a sum rule on a periodic background.
+One insertion removes one state in total from the propagating modes. The distribution
+of this loss in energy is the spectral measure of a normalized half-line restriction of the seed.
 \end{enumerate}
 
 \noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas, the
 absolutely continuous spectrum and theorems of Borg type; Part II \cite{PartII} finite-gap and periodic coefficients;
-Part III \cite{PartIII} ergodic coefficients and operators of any odd order; and Part IV \cite{PartIV} coefficients that
-decay, with their scattering theory and embedded eigenvalues.
+Part III \cite{PartIII} ergodic coefficients and operators of any odd order; Part IV \cite{PartIV} coefficients that
+decay, with their scattering theory and embedded eigenvalues; and Part VII \cite{PartVII} ergodic coefficients of odd order.
 
 \medskip
 \noindent\textbf{What is known, and what was not checked.} The double commutation method for Sturm--Liouville operators
@@ -137,8 +145,8 @@ Let $q_1$ and $p$ be as in Theorem~I.\ref{I-thm:boundary}, let $x_0\in\R$, and l
 $\hat p(x)=p(2x_0-x)$, with the operator $\hat H$.
 \begin{enumerate}
 \item[(i)] $G_{\hat H}(x,x',\lambda)=G_H(2x_0-x',2x_0-x,\lambda)$. In particular
-$G_{\hat H}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot)$ and $\xi_{\hat H}(\cdot,x_0)=\xi_H(\cdot,x_0)$, so $\xi(\cdot,x_0)$ does
-not determine $q_1$ and $p$ unless they are known to be even about $x_0$.
+$G_{\hat H}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot)$ and $\xi_{\hat H}(\cdot,x_0)=\xi_H(\cdot,x_0)$. Thus any pair
+that is not even about $x_0$ has a distinct reflection with the same datum.
 \item[(ii)] Every $d_j$ of Corollary~I.\ref{I-cor:xi} is even: in each of its monomials in $q_1^{(r)}$ and $p^{(r)}$ the sum
 of the orders $r$ is even.
 \end{enumerate}
@@ -231,9 +239,13 @@ $\mu=\lambda+\frac12(b-3\gamma\eta)$ and $y=\eta-\frac34\gamma^2$ the curve is
 \mu^2=-\bigl(y^3-\tfrac14g_2\,y-\tfrac14g_3\bigr),
 \]
 so it has no singular point if and only if $f(y)=4y^3-g_2y-g_3$ has three distinct roots. Let this be so. A constant
-$w$ would be a double root of $f$, because $w'=0$ and $w''=\frac12f'(w)=0$; so $w$ is not constant. A real solution
-of $w'^2=f(w)$ that is bounded and not constant takes its values in a bounded interval between two real roots of $f$
-on which $f\ge0$; so $f$ has three real roots $e_3<e_2<e_1$, and $w$ oscillates between $e_3$ and $e_2$, which means
+$w$ would be a double root of $f$, because $w'=0$ and $w''=\frac12f'(w)=0$; so $w$ is not constant. The infimum and supremum of a bounded nonconstant solution
+are distinct zeros of $f$. Indeed take translates approaching either extremum.
+The equation and boundedness give uniform bounds on the first two derivatives,
+so a subsequence converges locally in $C^1$ to a solution of $w'^2=f(w)$ attaining
+that extremum, where its derivative vanishes. Thus $f$ has three real roots $e_3<e_2<e_1$, and $f\ge0$ throughout the range forces the two extrema to be $e_3,e_2$.
+The travel time $\int_{e_3}^{e_2}dy/\sqrt{f(y)}$ is finite by simplicity, so both are attained.
+Uniqueness for $w''=f'(w)/2$ then gives
 $w(x)=\wp(x-a+\omega_3)$ with a real $a$. Conversely, for such $w$ the pair is real, smooth and bounded, and
 $Q_\gamma$ is formally symmetric and commutes with $H$.
 
@@ -319,7 +331,7 @@ the set of its fixed points: the real points of the curve and $P_\infty$. Let $V
 $\lambda^a\eta^b$ with $b\le1$ and $3a+mb\le2g-2$. It has dimension $g$, and the holomorphic differentials on
 $\mathcal K$ are $v\,d\lambda/\partial_\eta\mathcal F_Q$ with $v\in V$. An effective divisor of degree $g$ is nonspecial
 if no holomorphic differential other than zero vanishes on it. For coefficients with the curve $\mathcal F_Q$, real or
-not, \cite[Theorems 4.4 and 7.2]{Dpaper} give
+not, \cite[Theorem 4.4 and the first-row argument in Theorem 8.1(ii)]{Dpaper} give
 \[
 N(x;\cdot)\in\nu+V,\qquad\theta(x)=\frac{N(x;\cdot)\,d\lambda}{\partial_\eta\mathcal F_Q}=-i\,\mathcal G(\cdot,x)\,d\lambda ,
 \]
@@ -446,45 +458,44 @@ commute, $(H^\sharp)^*$ is the operator with the coefficients $\overline{q_1^\sh
 the proof of Lemma~I.\ref{I-lem:adj}, $(Q^\sharp)^*$ is $i^m$ times an operator of the hierarchy of $(H^\sharp)^*$. The
 proof of Lemma~II.\ref{II-lem:Q}(i) gives $B(Q^\sharp u,v)=B(u,(Q^\sharp)^*v)$ if $H^\sharp u=\lambda u$ and
 $(H^\sharp)^*v=\bar\lambda v$, with $q_1^\sharp$ in place of $q_1$ in $B$. So the curve of the adjoint pair is the image
-of $\mathcal F_Q=0$ under $\tau$, which is the same curve; and the eigenfunction $v$ of $(Q^\sharp)^*$ at the point
-$\tau P$ is orthogonal for $B$ to the eigenfunctions of $Q^\sharp$ at the points over $\lambda$ other than $P$, so
-that, as in the proof of Proposition~II.\ref{II-prop:sheets}(i),
-$\mathcal G^\sharp(P,x)=i\,\psi^\sharp_P(x)\overline{v(x)}/B(\psi^\sharp_P,v)$. Comparing with
-\cite[Theorem 4.1]{Dpaper}, $\bar v$ is a multiple of the dual eigenfunction at $P$. So the divisor of zeros of the
-eigenfunctions of the adjoint pair at $x$ is $\tau$ of the divisor of the dual eigenfunctions of the pair itself; at
-$x_0$ it is $\mathcal D^\sharp$. By the uniqueness, $\overline{q_1^\sharp}=q_1^\sharp$ and
-$\overline{p^\sharp}=p^\sharp$ near $x_0$.
+of $\mathcal F_Q=0$ under $\tau$, which is the same curve. The pairing also
+identifies the zero divisors, including at ramification. In jets $(u,u_x,u_{xx})$
+let $v$ be a local nonvanishing column frame of the adjoint eigenline at $\tau P$.
+Then $v^*\mathbf B$ is a nonvanishing holomorphic left frame at $P$, since the
+pairing matrix $\mathbf B$ is invertible. Its last entry is the conjugate of
+the first entry of $v$. By the local factorization of the adjugate
+\cite[Theorem 4.4(ii)]{Dpaper}, the zero divisor of that last entry is precisely
+the dual divisor, with multiplicities. Thus at $x_0$ the adjoint pair has divisor
+$\tau(\tau\mathcal D^\sharp)=\mathcal D^\sharp$. Uniqueness gives
+$\overline{q_1^\sharp}=q_1^\sharp$ and $\overline{p^\sharp}=p^\sharp$ near $x_0$.
 
-\emph{The operator $Q^\sharp$ is formally symmetric.} Let $I$ be the largest open interval that contains $x_0$ and no
-pole of $q_1^\sharp$, $q_0^\sharp$. The coefficients are real on $I$, by analytic continuation, so
-$(H^\sharp)^*=H^\sharp$ there. Let $\mathcal D^\sharp(x)$ be the divisor of the eigenfunctions of $Q^\sharp$ at $x\in I$, and
-$\mathcal D^\flat(x)$ that of the eigenfunctions of $(Q^\sharp)^*$, which is $\tau$ of the divisor of the dual
-eigenfunctions. Both are divisors of stationary solutions with the same curve, and they agree at $x_0$; so their
-images in the Jacobian move on the same line \cite[Theorem 7.2]{Dpaper}. A nonspecial divisor is determined by its image, and
-$\mathcal D^\sharp(x)$ is nonspecial except on a discrete set, where the sigma function vanishes on that line
-\cite[proof of Theorem 8.2]{Dpaper}. So $\mathcal D^\flat(x)=\mathcal D^\sharp(x)$ off this set, and on $I$ by continuity.
-For $x\in I$ at which $\mathcal D^\sharp(x)$ is nonspecial, the functions $P\mapsto\psi^\sharp_P(x)/\psi^\sharp_P(x_0)$
-and $P\mapsto v_P(x)/v_P(x_0)$, for the eigenfunctions of $Q^\sharp$ and of $(Q^\sharp)^*$ at $P$, have the zeros
-$\mathcal D^\sharp(x)$, the poles $\mathcal D^\sharp$, and the same exponential behavior at $P_\infty$
-\cite[proof of Theorem 7.2]{Dpaper}. Their quotient is a meromorphic function on $\mathcal K$ with poles at most on
-$\mathcal D^\sharp(x)$ and the value one at $P_\infty$; it is constant, by the theorem of Riemann and Roch
-\cite[Theorem A.12]{DGU2}. This holds for a dense set of $x$, so $v_P$ is a multiple of $\psi^\sharp_P$,
-and $Q^\sharp-(Q^\sharp)^*$ annihilates $\psi^\sharp_P$ for all $P$; these functions span a space of
-infinite dimension, so $Q^\sharp=(Q^\sharp)^*$ on $I$, and the divisor of zeros of $N^\sharp(x;\cdot)$ is
-$\mathcal D^\sharp(x)+\tau\mathcal D^\sharp(x)$.
+\emph{The operator $Q^\sharp$ is formally symmetric.} Let $I$ be the largest
+open interval containing $x_0$ without a pole of the coefficients of $H^\sharp$.
+Those coefficients $q_1^\sharp,p^\sharp$ are real throughout $I$ by continuation.
+For either commuting pair the eigenfunction normalized at $x_0$ has finite poles
+bounded by $\mathcal D^\sharp$ and expansion
+$e^{\zeta(x-x_0)}(1+O(\zeta^{-1}))$ at infinity, with $\zeta^3=-i\lambda$
+and $\eta\sim i^m\zeta^m$ \cite[proof of Theorem 8.1(i)]{Dpaper}.
+By uniqueness of the normalized section in the proof of
+\cite[Theorem 8.2(i)]{Dpaper} these eigenfunctions coincide near $x_0$.
+Thus $Q^\sharp-(Q^\sharp)^*$ annihilates the common family. A nonzero
+differential operator cannot do this, by its leading power of $\zeta$ at
+infinity. Hence $Q^\sharp=(Q^\sharp)^*$ near $x_0$ and on $I$ by analyticity.
+Write $\mathcal D^\sharp(x)$ for the divisor of the common eigenfunctions at $x$.
+In particular the zeros of $N^\sharp(x;\cdot)$ have divisor
+$\mathcal D^\sharp(x)+\tau\mathcal D^\sharp(x)$ on $I$.
 
 \emph{Positivity on $I$.} Let $x\in I$, $\psi(P)=\psi^\sharp_P(x)/\psi^\sharp_P(x_0)$ and
 $\psi^\tau=\overline{\psi\circ\tau}$. At $P_\infty$, $\psi=e^{\zeta(x-x_0)}(1+o(1))$, where $\zeta^3=-i\lambda$ and
-$\eta=i^m\zeta^m(1+o(1))$ \cite[proof of Theorem 7.2]{Dpaper}. These two relations give $\zeta\circ\tau=-\bar\zeta$, so
+$\eta=i^m\zeta^m(1+o(1))$ \cite[proof of Theorem 8.1(i)]{Dpaper}. These two relations give $\zeta\circ\tau=-\bar\zeta$, so
 $\psi\,\psi^\tau\to1$ at $P_\infty$. Hence $\psi\,\psi^\tau$ and $N^\sharp(x;\cdot)/n$ are meromorphic functions on
-$\mathcal K$ with the same zeros and poles and the value one at $P_\infty$, and they are equal. On $\mathcal K_\R$ this
-is
+$\mathcal K$ with the same zeros and poles and the value one at $P_\infty$, and they are equal. On $\mathcal K_\R$ away from the zeros of $n$ this gives
 \[
 N^\sharp(x;R)=n(R)\,|\psi(R)|^2 .
 \]
-So $N^\sharp(x;\cdot)$ is real on $\mathcal K_\R$, has real coefficients as in (ii), and belongs to $\mathcal P$.
+So $N^\sharp(x;\cdot)$ is real on $\mathcal K_\R$, has real coefficients as in (ii), and belongs to $\mathcal P$ by continuity of the differential across those zeros.
 
-\emph{No poles, and bounds.} By \cite[Theorems 7.2 and 8.1(ii)]{Dpaper} the coefficients are affine functions
+\emph{No poles, and bounds.} By \cite[Theorem 8.1(ii) and its proof]{Dpaper} the coefficients are affine functions
 of the coefficients of the numerator, with constants that depend only on the curve; this is the first statement of
 (vi). So $q_1^\sharp$ and $p^\sharp$ are bounded on $I$, because $\mathcal P$ is bounded. A meromorphic function that is
 bounded on an interval has no pole at its end points, so $I=\R$. Let $\mathcal S$ be the set of all effective
@@ -542,9 +553,11 @@ of such a pair.
 \end{proof}
 
 So the question of Proposition~\ref{prop:onepoint} has this answer in the classes $\mathcal C_m$: $\xi(\cdot,x_0)$
-determines the curve and the $2g$ zeros of the Green's function on it, and the coefficients are determined up to the
-choice of one zero from each pair $\{P,\tau P\}$. All choices occur, and they give different coefficients. Only for
-$g=1$ are the two choices exchanged by the reflection (Proposition~\ref{prop:genusone}); nonsingular curves of genus
+determines the curve and the $2g$ zeros of the Green differential on it, and the coefficients are determined up to the
+splitting of this zero divisor as $\mathcal D+\tau\mathcal D$. For simple zeros this amounts to
+choosing one point from each pair $\{P,\tau P\}$. All distinct splitting divisors give different coefficients.
+Reflection exchanges complementary divisors. With simple zeros this accounts for all
+ambiguity only in genus one (Proposition~\ref{prop:genusone}). Nonsingular curves of genus
 two do not occur here, since $g=m-1$ and $3$ does not divide $m$. This is as for finite-gap Schr\"odinger operators,
 where the diagonal Green's function at $x_0$ gives the Dirichlet eigenvalues $\mu_j(x_0)$ but not the sheets on which
 the Dirichlet points lie. What differs is the condition that selects the divisors of real bounded coefficients:
@@ -590,7 +603,8 @@ $N(x_0;\cdot)$ at $x_0=0.37$ are distinct, so there are $16$ pairs with the same
 by moving the four points of the divisor: all are real, bounded and of the same period, any two differ, and eight of
 them have a function $p$ that is not constant, with values between $-27.8$ and $27.8$. These are coefficients of
 genus four with $q_0$ not constant; they are not given by formulas. For all coefficients in $\mathcal C_5$ with this
-curve, (vi) and a linear program give $-24.14\le q_1\le72.81$ and $|p|\le30.92$.
+curve, a sampled linear program for (vi) gives approximate outer bounds
+$-24.14\lesssim q_1\lesssim72.81$ and $|p|\lesssim30.92$. The rounding is not certified.
 
 \begin{status}
 Proved above; added on 2026-12-16. It answers two questions that the notes after Propositions~II.\ref{II-prop:sheets}
@@ -619,7 +633,7 @@ $[-20.85,58.65]$, $[-23.49,71.84]$ and $[-22.54,72.69]$, inside the bounds of (v
 positivity imposed at the $3900$ points only (so they are outer bounds, good to the digits given at best). Not tested:
 (v), which is a uniqueness statement, and a curve of the type $m=3n+1$. Used from the companion paper without a new
 check: the uniqueness in its Theorem 8.2(i), the behavior of the eigenfunctions at $P_\infty$ and the motion of the
-divisor on a line in the Jacobian (proof of its Theorem 7.2), and that the sigma function does not vanish at the image
+divisor on a line in the Jacobian (proof of its Theorem 8.1), and that the sigma function does not vanish at the image
 of a nonspecial divisor that does not contain $P_\infty$. The statement that the functions without poles on a nonsingular
 affine curve are the polynomials is standard (the coordinate ring is integrally closed) and is used without a
 reference. Literature: Dubrovin and Natanzon \cite{DN} was read in full on 2026-12-16 (see the paragraph before this
@@ -681,7 +695,7 @@ except for one simple eigenvalue
 \varphi_b(x)=e^{ik_cx}\operatorname{sech}(\kappa(x-a)),
 \]
 which is embedded in the continuous spectrum of multiplicity one. The multiplicity is three for
-$|\lambda+p_\infty|<2(c/3)^{3/2}$ if $c>0$, and one at all other points of the absolutely continuous spectrum. For
+$|\lambda+p_\infty|<2(c/3)^{3/2}$ if $c>0$, and one elsewhere, with multiplicity understood almost everywhere. For
 every $x$, $\xi(\lambda,x)\to0$ as $\lambda\uparrow\lambda_b$ and $\xi(\lambda,x)\to1$ as
 $\lambda\downarrow\lambda_b$.
 \item[(iv)] Let $(q_1,p)$ and $(\tilde q_1,\tilde p)$ be in
@@ -786,8 +800,8 @@ Proposition~\ref{prop:genusone}(iii).
 
 So for order two, with any curve, $\xi$ at one point determines the coefficients up to the reflection of
 Proposition~\ref{prop:onepoint}. The proof of (iv) shows where the information sits: the Green's function on the curve
-has a pole at the singular point of the curve, which gives $k_c$ and $\kappa$, and its residue there gives the
-distance from $x_0$ to the center of the soliton.
+has poles at the two preimages of the node on the normalization. These give $k_c$ and $\kappa$,
+and either residue in the $k$ coordinate then gives the distance from $x_0$ to the center of the soliton.
 
 \emph{The eigenvalue.} The coefficients tend to zero at $\pm\infty$ if $c=p_\infty=0$, that is
 $k_c=\pm\kappa/\sqrt3$ and $p_0=0$:
@@ -813,9 +827,10 @@ times $k-\bar k_1$ at $+\infty$. So each bounded wave is transmitted without ref
 \[
 \frac{k-k_c+i\kappa}{k-k_c-i\kappa}
 \]
-of modulus one, also in the spectrum of multiplicity three. Where $\Lambda(k)=\lambda$ has only one real root this
+of modulus one, also in the spectrum of multiplicity three. For $\lambda\ne\lambda_b$ where $\Lambda(k)=\lambda$ has one real and two nonreal roots this
 factor is $\overline D/D$, as in Proposition~IV.\ref{IV-prop:scat}(iii), because the product of $(k_j-\bar k_1)/(k_j-k_1)$ over
-the three roots is one.
+the three roots is one. At $\lambda_b$ the quotient $\bar D/D$ is read by cancellation of
+the simple zero along the real line.
 
 \begin{status}
 Proved above; added on 2026-12-16. Tested by the script \texttt{check\_soliton.py} in \texttt{spectral/checks}. Exact:
@@ -837,6 +852,198 @@ real energy (see the remark after Proposition~IV.\ref{IV-prop:embedded}). Nothin
 Theorem~\ref{thm:transform}. Solitons on a background of positive genus are Theorem~\ref{thm:background}.
 \end{status}
 
+
+\subsection*{One derivative at the observation point}
+The ambiguity in Proposition~\ref{prop:divisor} can usually be resolved at the same
+point. Here genericity is in the numerator, with the smooth spectral curve fixed.
+The permutation group used below acts on the zeros of a differential as the numerator
+varies. The three sheets over the energy variable play a different role.
+
+\begin{proposition}\label{prop:slopes}
+Fix $x_0$ and the curve of a pair in $\mathcal C_m$ as in
+Proposition~\ref{prop:divisor}, with $m\ge4$ and $g=m-1$.
+\begin{enumerate}
+\item[(i)] For $n\in\mathcal P$ let $s_1,\ldots,s_l$ be the multiplicities
+at one member of each nonreal conjugate pair of zeros of $\theta_n$.
+The number of coefficient pairs with this one-point datum is
+$\prod_{j=1}^l(s_j+1)$, with empty product one.
+\item[(ii)] Outside a proper real algebraic subset of the affine space of real
+numerators, each $n\in\mathcal P$ gives $2^g$ coefficient pairs, and their values
+of $q_{1,x}(x_0)$ are all different. Such $n$ form a relatively open dense subset
+of $\mathcal P$. Thus within the classes of Proposition~\ref{prop:divisor}(v),
+$\xi(\cdot,x_0)$ and the one real number $q_{1,x}(x_0)$ determine the pair
+for these data.
+\item[(iii)] Over the complex rational function field of the numerator coefficients,
+the slope obtained by selecting $g$ of the $2g$ zeros has degree $\binom{2g}{g}$.
+Complementary selections give opposite slopes.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) At each real zero the split is forced. At a conjugate pair of multiplicity
+$s_j$ the two multiplicities in the selected divisor must sum to $s_j$.
+Apply Proposition~\ref{prop:divisor}(iii)--(v).
+
+\emph{Slope formula.} Use the coordinates of \cite[Sections 7 and 8]{Dpaper}.
+Write $z=-i\lambda$, $y=i^{-m}\eta$, $F=y^3+S_m(z)y-T_m(z)$ and
+\[
+ R=i^{-2m}n(iz,i^m y)=\varphi_{2g}+\sum_k b_k\varphi_k .
+\]
+Here $k$ runs through the gaps starting with $1$, the monomials $\varphi_k$
+have pole orders $2g-1-k$, and $\varphi_{2g}$ has order $2g$.
+The factor $i^{-2m}$ removes the scaling of the adjugate.
+For a selection $D=P_1+\cdots+P_g$ of distinct zeros set
+\[
+ \Phi_D=(\varphi_k(P_j))_{k,j},\qquad r=\Phi_D^{-1}e_1,\qquad
+ \Delta=R_z F_y-R_y F_z .
+\]
+Where $\Phi_D$ is invertible, define
+\begin{equation}\label{eq:slope}
+ s_D=3\sum_{j=1}^g\Delta(P_j)r_j^2 .
+\end{equation}
+Indeed $dz/F_y=-dy/F_z$ is a nonvanishing local differential at every finite
+point, with the second expression available at ramification. In the spatial
+flow the Abel coordinates for $-\varphi_k\,dz/F_y$ have velocity $e_1$.
+Consequently $(z_{j,x},y_{j,x})=-r_j(F_y,-F_z)(P_j)$. Differentiating
+$R(P_j)=0$, allowing $b$ to move with the divisor, gives
+$\Phi_D^T b_x=(\Delta(P_j)r_j)_j$. Since $q_1=3(e_2+b_1)$ with $e_2$ depending
+only on the curve \cite[Theorem 8.1(ii) and its proof]{Dpaper}, this gives
+$q_{1,x}(x_0)=s_D$. This calculation also defines the slope algebraically for
+complex data. It uses squares, without complex conjugation.
+
+\emph{The permutations.} Allow the $b_k$ to vary freely over $\C$.
+For generic $b$ the $2g$ zeros are simple, as is seen already by varying the
+constant term and avoiding finitely many critical values.
+They have full symmetric group over $\C(b)$ by the characteristic-zero
+hyperplane section theorem \cite[Proposition 1.1]{Kadets}. Indeed map the curve to
+projective space by the $g+1$ functions $\varphi_k,\varphi_{2g}$, viewed as
+sections with pole allowance $2gP_\infty$. There is no base point, since the
+constant occurs and $\varphi_{2g}$ has full pole order. The finite coordinates
+include $1,z,y$ for $m\ge4$, so the map is an embedding there and is birational
+onto its image. The image is integral and nondegenerate by the distinct pole orders,
+and has degree $2g$. The hyperplanes with coefficient one on $\varphi_{2g}$
+give the generic hyperplane on an affine chart. They miss the image of infinity.
+
+The matrix of all $2g$ columns has rank $g$, since a nonzero combination of
+the $\varphi_k$ has pole order at most $2g-2$. Thus some selection is invertible,
+and by the permutations so is every selection at the generic point.
+For complementary selections $D,D'$ the residue theorem gives
+\[
+ M_D+M_{D'}=0,\qquad
+ M_D=\Phi_D\,\operatorname{diag}\bigl(1/\Delta(P_j)\bigr)\Phi_D^T .
+\]
+In fact the entries sum the residues of
+$\varphi_k\varphi_l\,dz/(R F_y)$, regular at infinity since $dz/F_y$ has a
+zero of order $2g-2$ there. By \eqref{eq:slope},
+$s_D=3(M_D^{-1})_{11}$, proving the assertion on complements.
+
+\emph{The slope is not identically zero.} Start with $g$ variable finite points
+at which the interpolation matrix is invertible. They determine the $b_k$
+by $R(P_j)=0$. This rational map to the $g$ coefficients is dominant, since
+its fibres are finite and its domain has dimension $g$. To see nonvanishing,
+choose $g-1$ distinct finite points giving an invertible evaluation matrix for
+the $\varphi_k$ with $k>1$. Such points exist by linear independence.
+Let the last point approach infinity, where $\kappa=z^{-1/3}$ on the branch
+$y\sim\kappa^{-m}$. The first $g-1$ equations express the $b_k$, $k>1$,
+as affine functions of $b_1$. The last equation then gives
+\[
+ b_1=-\kappa^{-2}+O(\kappa^{-1})
+\]
+by the leading monomials of orders $2g$ and $2g-2$. This Laurent expansion
+is uniform and has holomorphic coefficients as the other points vary nearby.
+The Abel differential matrix at the limiting divisor is invertible, since
+its last column in the coordinate $\kappa$ is $e_1$ and the remaining minor
+is invertible. Thus the vector field of Abel velocity $e_1$ is holomorphic
+there and $\kappa_x=1+O(\kappa)$. It follows that
+$3b_{1,x}=6\kappa^{-3}+O(\kappa^{-2})$. In particular the generic slope is nonzero.
+
+\emph{Separation.} Suppose two different selections give equal slopes over the
+generic field. If complementary, this contradicts nonvanishing. Otherwise write
+them $D,E$ and take a transposition fixing $D$ as a set and interchanging one
+point of $E\cap D$ with one of $D\setminus E$. Applying it to $s_D=s_E$
+shows equality for two selections differing in just one point. All such
+equalities follow by permutation, and successive replacements connect all
+selections. This again contradicts the opposite slopes of complements.
+Thus the orbit has size $\binom{2g}{g}$. This proves (iii).
+
+\emph{Real data.} Exclude the discriminant of the zero set, the zeros of the
+interpolation determinants and the equalities of slopes. These are contained
+in a proper algebraic subset by taking the products of squared determinants and
+squared differences over all selections and clearing denominators. Restrict to
+the real form of numerator space, taking squared absolute values if necessary.
+This real form is Zariski dense.
+
+Finally $\mathcal P$ has interior in that real form. Average $N(x;\cdot)$ over
+a nontrivial compact $x$-interval. At each finite real point the corresponding
+differential is nonnegative and cannot vanish for every $x$ in the interval.
+Indeed its zeros there come from an eigenfunction and its conjugate, including
+at ramification by the regular frames of \cite[Theorem 4.4]{Dpaper}. A nonzero
+solution cannot vanish on an interval. Hence the average is strictly positive.
+Near infinity the fixed double pole dominates small perturbations, and away from
+it strict positivity is open by compactness. By convexity the interior is dense
+in $\mathcal P$. Off the exceptional set all zeros are simple and therefore
+nonreal by Proposition~\ref{prop:divisor}(iii). Parts (i) and (iii) now give (ii).
+\end{proof}
+
+For the data in (ii), even $q_1(x_0+h)$ by itself separates the list for all
+sufficiently small nonzero $h$. All the values at $x_0$ coincide by
+Proposition~\ref{prop:divisor}(vi), and each pairwise difference has a simple
+zero there. The allowable distance depends on the datum.
+
+\emph{Why genericity matters.} Consider $q_1=-24W$, $p=0$, where
+$W(x)=\wp(x+\omega_3)$ with $g_2=124/25$, $g_3=24/25$. Take $W(x_0)=-1/2$.
+The three roots are $6/5,-1/5,-1$. The commuting operator is
+\[
+ Q=i\bigl(\partial^5-40W\partial^3-60W'\partial^2+
+              (40W^2+38g_2)\partial+160WW'\bigr).
+\]
+Substitution of $W''=6W^2-g_2/2$ and $W'^2=4W^3-g_2W-g_3$ in the commutator
+and the jet matrix gives $[H,Q]=0$, $Q=Q^*$ and
+\[
+ \mathcal F_Q=\eta^3-(44g_2\lambda^2+3136g_2g_3)\eta
+ +\lambda^5+208g_3\lambda^3+(3136g_2^3+12544g_3^2)\lambda .
+\]
+The discriminant in $\eta$ is square-free of degree ten, so the curve is smooth.
+The numerator at $x_0$ is $n_0$ in the family
+\[
+ n_t=\lambda\eta+4\lambda^2+t\lambda-1920996/625,\qquad 0\le t\le1 .
+\]
+Here are exact polynomial tests for the example. Put
+$P_t(\lambda)=\lambda^3\mathcal F_Q(\lambda,1920996/(625\lambda)-4\lambda-t)$.
+Its degree is eight with leading coefficient one and nonzero constant term.
+Exact real-root counts give no real root of $P_0$, four real roots of $P_0(i\,\cdot)$,
+and no root in $[0,1]$ of $\operatorname{disc}_\lambda P_t$.
+Thus the zeros remain simple and nonreal. The sign on every real oval persists,
+so the entire segment is in $\mathcal P$.
+
+At $t=0$ the involution $(\lambda,\eta)\mapsto(-\bar\lambda,-\bar\eta)$
+preserves the eight zeros. It fixes the four over the imaginary axis and
+interchanges the other two upper half-plane points and their conjugates.
+It therefore moves eight of the sixteen admissible selections.
+In $(z,y)$ it is ordinary conjugation and $F,R$ have real coefficients at $t=0$.
+Thus \eqref{eq:slope} conjugates the slope, which is real for every admissible
+selection. The moved selections give different pairs with identical slopes.
+At $t=1$ the computation in
+\texttt{check\_divisor\_slopes.py} gives a minimum separation greater than $0.093$
+among the sixteen slopes by ball arithmetic.
+
+\begin{status}
+Proved above, added on 19 December 2026.
+The script \texttt{check\_divisor\_slopes.py} verifies the commuting example,
+its numerator, smoothness and the polynomial counts exactly. At $200$ bits it
+isolates the roots and evaluates \eqref{eq:slope} by ball arithmetic.
+It checks the exceptional symmetry, and for $W'(x_0)>0$ checks the slope of
+the original selection against $-24\sqrt{51/50}$. At $t=1$ the $70$ complex
+selections have slopes separated by more than $0.048$, the $16$ real ones by
+more than $0.093$. Differentiating the coefficients along the numerically
+integrated divisor flow gives the latter slopes to $10^{-7}$.
+On $y^3=z^4+6z^2+1$ with $R=z^2-y+2z+3$, the $20$ complex slopes are
+separated by more than $1.86$. This last check is algebraic only.
+Both generic examples test the opposite signs for complementary subsets.
+The proof for all curves uses the classical sectional monodromy result
+\cite[Proposition 1.1]{Kadets}, checked in the preprint. Priority of the
+one-derivative inverse statement is open. Independent review is needed.
+\end{status}
 
 \section{Double commutation and solitons}\label{sec:dc}
 \subsection*{What $\xi(\cdot,x_0)$ does not see}
@@ -1361,9 +1568,9 @@ leaves the choice of one zero of the Green's function from each conjugate pair. 
 pair with a nonsingular curve of genus $g$, on which $N$ solitons are placed at real energies. There are $g+N$ zeros to be chosen,
 every choice occurs, and in general a choice changes both the solitons and the background.
 
-Let $m=2$, or let $m\ge4$ not be divisible by $3$, and let $\mathcal C_m$ be the set of pairs defined before
-Proposition~\ref{prop:divisor}; for $m=2$ these are, up to a constant added to $p$, the pairs of $\mathcal C_1$ in
-Proposition~\ref{prop:genusone}. Fix a curve $\mathcal F_Q=0$ of a pair in $\mathcal C_m$, with $\mathcal K$, $\mathcal K_\R$,
+For $m\ge4$ coprime to $3$ use $\mathcal C_m$ and the normalization before Proposition~\ref{prop:divisor}.
+For $m=2$ put $\mathcal C_2=\mathcal C_1$ and use $Q=Q_\gamma$ of Proposition~\ref{prop:genusone},
+with leading coefficient $+1$ and arbitrary $p_0$. Fix a curve $\mathcal F_Q=0$ of a pair in $\mathcal C_m$, with $\mathcal K$, $\mathcal K_\R$,
 $\tau$, $\mathcal K^+$ and $\mathcal P$ as in Proposition~\ref{prop:divisor}. So $g=m-1$. Parts (i) to (iii) of that proposition hold for
 $m=2$ too; this is the first step of the proof below. Let $\lambda_1,\dots,\lambda_N$ be different
 numbers in $\mathfrak S_1^Q$. Over $\lambda_j$ there are one real point $R_j$ and two points that are not real and that $\tau$ exchanges. Let $P_j$ be the
@@ -1394,7 +1601,8 @@ divisor of degree $g+N$: the zeros of the new eigenfunctions. Let
 \begin{enumerate}
 \item[(i)] The pairs in $\mathcal B_N$ are real, smooth and bounded with all derivatives. $H^\sharp$ is unitarily equivalent to the orthogonal sum of
 $H$ and the diagonal matrix with the entries $\lambda_1,\dots,\lambda_N$. The $\lambda_j$ are simple eigenvalues embedded in the continuous spectrum,
-with the orthogonal eigenfunctions $h_j$, $\|h_j\|^2=c_j$. The functions $\psi^\sharp_P$ are solutions of $H^\sharp u=\lambda(P)u$, and
+with the orthogonal eigenfunctions $h_j$, $\|h_j\|^2=c_j$. At finite $P$ the functions $\psi^\sharp_P$ solve $H^\sharp u=\lambda(P)u$, taking the limit of
+$(\lambda-\lambda_j)\psi^\sharp_P$ at $\tau P_j$ in a local holomorphic nonzero frame for $\psi_P$, and
 $G_{H^\sharp}(x,x,\lambda)\,d\lambda=i\,\theta^\sharp(x)$ at the point $P_-(\lambda)$, for $\operatorname{Im}\lambda>0$.
 \item[(ii)] The differential $\theta^\sharp(x)$ is nonnegative on $\mathcal K_\R$, oriented as the boundary of $\mathcal K^+$. It has the same double pole at
 $P_\infty$ as $\theta(x)$, and otherwise at most simple poles at the points $P_j$, $\tau P_j$, with
@@ -1461,7 +1669,7 @@ By \eqref{eq:xpl}, $M_{jl}=\delta_{jl}/c_j+X_l(P_j)$, and therefore
 
 \emph{Step 4: the formulas for $N$ steps, and (i).} Apply Proposition~\ref{prop:insert} $N$ times, at the $n$-th step with $\lambda_n$, $\alpha=1/c_n$ and the function $f_n^\circ$ into which the previous steps
 transform $f_n$. It is not zero, because $u^\sharp=0$ implies that $u$ is a multiple of $f$ and belongs to the energy of $f$ (proof of Theorem~\ref{thm:transform}(ii)). By \eqref{eq:sharp2} it is square integrable near $+\infty$, as $\chi_+^\sharp$ in that proof, and it is not
-near $-\infty$, because the eigenvalues of the operator before this step are $\lambda_1,\dots,\lambda_{n-1}$, by the proposition and the absence of eigenvalues of $H$ at these points. Suppose that after $n-1$ steps the formulas hold with the matrix $M^\circ$ of
+near $-\infty$, because $\lambda_n$ is absent from the point spectrum of $H$ by Step 2 and is distinct from the $n-1$ eigenvalues already inserted. Suppose that after $n-1$ steps the formulas hold with the matrix $M^\circ$ of
 $a=(f_1,\dots,f_{n-1})^T$, and let $M$ be the matrix for $n$, $b^*=(M_{n1},\dots,M_{n,n-1})$ its last row without the last entry. By the formulas, $f_n^\circ=f_n-b^*M^{\circ-1}a$; by \eqref{eq:sharp2}, applied $n-1$ times,
 \[
 \tau=\frac1{c_n}+\int_x^\infty|f_n^\circ|^2=M_{nn}-b^*M^{\circ-1}b=\frac{\det M}{\det M^\circ},
@@ -1496,7 +1704,7 @@ So $\vartheta$ vanishes on $\mathcal K_\R$, hence identically.
 \emph{Step 7: (iii), existence.} Let $\theta_0=\theta^\sharp(x_0)$ and $r_j=|h_j(x_0)|^2/c_j>0$. By \eqref{eq:divsharp} its zeros are $\mathcal D^\flat+\tau\mathcal D^\flat$. (None of them is at a $P_j$ or $\tau P_j$, where $\theta_0$ has poles.) By the theorem of Riemann and
 Roch there is a meromorphic function $v\ne0$ with poles at most at $\mathcal D^\flat$ and zeros at the points $\tau P_1,\dots,\tau P_N$, because $(g+N)-N-g+1=1$. The differential $v\,v^\tau\theta_0$ has no pole except
 possibly a double one at $P_\infty$, and it is nonnegative on $\mathcal K_\R$. If $v(P_\infty)=0$, it is holomorphic, and it vanishes by Step 6; this is impossible. So $v(P_\infty)\ne0$ for each such $v$, and there is exactly one with
-$v(P_\infty)=1$. For this $v$, $v\,v^\tau\theta_0$ has the same double pole as $\theta(x_0)$, so the two differ by a holomorphic differential, and $v\,v^\tau\theta_0=\theta_n$ with $n\in\mathcal P$. Its zeros are $\mathcal D_0^\flat+\tau\mathcal D_0^\flat$ with the effective divisor
+$v(P_\infty)=1$. For this $v$, $v\,v^\tau\theta_0$ has the same double pole as $\theta(x_0)$, so the difference has at most one simple pole, which is removable by the residue theorem. Thus $v\,v^\tau\theta_0=\theta_n$ with $n\in\mathcal P$. Its zeros are $\mathcal D_0^\flat+\tau\mathcal D_0^\flat$ with the effective divisor
 $\mathcal D_0^\flat=(v)+\mathcal D^\flat-\sum_j\tau P_j$. By Proposition~\ref{prop:divisor}(iii), $\mathcal D_0^\flat$ is nonspecial and is the divisor at $x_0$ of a pair in $\mathcal C_m$ with the curve $\mathcal F_Q$. From now on $f_j$, $X_j$, $\psi_P$ belong to this background.
 
 Let $w=1/v$. Its poles are at most at $\mathcal D_0^\flat+\sum_j\tau P_j$. The functions of this kind form a space of dimension $N+1$, since $\mathcal D_0^\flat$ is nonspecial, and $1$, $X_1/\psi_P(x_0),\dots,X_N/\psi_P(x_0)$ is a basis: multiplied by
@@ -1525,7 +1733,7 @@ have these solutions for all $P$; so they are equal.
 
 \emph{(iv)} As in the proof of Proposition~\ref{prop:nsolitons}(iv) the two Green's functions at $x_0$ agree. Let $\mathcal G^\sharp=i\,\theta^\sharp(x_0)/d\lambda$. At $P_\infty$, $\lambda=i\kappa^{-3}$ and $\mathcal G^\sharp=\frac i3\kappa^2(1+o(1))$ with a local parameter $\kappa$, so $\mathcal G^\sharp$ is not a function of $\lambda$; and the field of
 $\mathcal K$ has the prime degree three over $\C(\lambda)$. So $\lambda$ and $\mathcal G^\sharp$ generate it, and there is an isomorphism $\Phi$ of $\mathcal K$ and $\tilde{\mathcal K}$ that takes $\tilde\lambda$, $\tilde{\mathcal G}^\sharp$ to $\lambda$, $\mathcal G^\sharp$. Now the proof of Proposition~\ref{prop:divisor}(v)
-applies without change, for $m=2$ too: the genus and so $m$ is the same, $\mathcal F_{\tilde Q}=\mathcal F_Q$, and $\Phi$ is the identity. So the two differentials at $x_0$ are equal. Their poles other than $P_\infty$ are the points $P_j$, $\tau P_j$, with residues that are not zero; so the sets of the $\lambda_j$ agree. Their zeros agree,
+gives the same genus and hence the same $m$. For $m\ge4$ that proof gives $\mathcal F_{\tilde Q}=\mathcal F_Q$ and $\Phi$ is the identity. For $m=2$ use the coefficient comparison in the proof of Proposition~\ref{prop:genusone}(ii) with the two operators $Q_\gamma$ to get the same conclusion. So the two differentials at $x_0$ are equal. Their poles other than $P_\infty$ are the points $P_j$, $\tau P_j$, with residues that are not zero; so the sets of the $\lambda_j$ agree. Their zeros agree,
 and the statement follows from the uniqueness in (iii).
 \end{proof}
 
@@ -1978,6 +2186,110 @@ Schr\"odinger operators the eigenfunction of an insertion has simple zeros, and 
 Priority of the spectral statement (all subsets, exact point spectrum, one Green matrix, free masses) has not been checked.
 \end{status}
 
+\subsection*{The mass removed by an insertion}
+
+For the insertion of Proposition~\ref{prop:insert} one can measure the loss in the
+old states at a cut $a$ without comparing the two operators by a trace on the whole
+line. Put $S(a)=\int_a^\infty |f|^2$, $f_a=\mathbf1_{[a,\infty)}f$ and let $P_a$
+be multiplication by $\mathbf1_{[a,\infty)}$. The identity
+\[
+ P_a-U^*P_a U=\frac{f_a f_a^*}{\alpha+S(a)}
+\]
+holds as an identity of bounded operators, with $f_a f_a^*$ the unnormalized
+rank-one operator. Indeed integrate the derivative of
+$|\int_x^\infty\bar f g|^2/\tau(x)$ and polarize, as in
+\cite[Lemma 2.1, (2.8)]{GT}, with the ends exchanged. The trace is
+$S(a)/(\alpha+S(a))$, exactly the mass to the right of $a$ of the new normalized
+eigenfunction $\sqrt\alpha f/\tau$.
+
+\begin{proposition}\label{prop:insertionsum}
+Suppose the background in Proposition~\ref{prop:insert} has period one and $f$
+is a Floquet solution with multiplier $\nu$, $|\nu|<1$. At each real energy $E$
+with distinct multipliers let $u$ run over one nonzero Floquet solution for each
+unit multiplier $\mu$. Put $b=B(u,u)$, $X_u(a)=\int_a^\infty\bar f u$, and
+$u^\sharp=u-fX_u/(\alpha+S)$. For any fixed $a$ the excess mass at aligned cuts is
+\[
+ \delta_a(u)=\lim_{N\to\infty}\int_{a-N}^{a+N}
+       (|u^\sharp|^2-|u|^2)\,dx=-\frac{|X_u(a)|^2}{S(a)}
+ \qquad(N\text{ integral}).
+\]
+In particular, for every Borel set $J$,
+\[
+ \frac1{2\pi}\int_J\sum_u\frac{\delta_a(u)}{|b|}\,dE
+       =-\frac{\|\mathbf1_J(H)f_a\|^2}{S(a)} .
+\]
+For $J=\R$ this is $-1$. In the one-channel case there is just one summand
+at almost every energy.
+
+Continue each simple Floquet wave locally to $z=E+i\varepsilon$, writing $u_z$
+for the continuation and $u_z^0=u_z-fX_{u_z}/S$ for its periodic left background
+transform. Then
+\[
+ \left.\frac12\frac d{d\varepsilon}
+ \log\frac{\int_a^{a+1}|u_z^0|^2}{\int_a^{a+1}|u_z|^2}\right|_{\varepsilon=0}
+ =-\frac{\delta_a(u)}{b}.
+\]
+\end{proposition}
+
+\begin{proof}
+The integral defining $X_{u_z}$ converges locally uniformly here since
+$|\bar\nu\mu(z)|<1$. For $z\ne\lambda_0$ it agrees with the expression in
+Theorem~\ref{thm:transform} by the Lagrange identity at infinity. The identities
+\eqref{eq:sharp2} extend by continuity through a regular insertion energy.
+At real energy the integrated mass difference from $a$ to $+\infty$ is
+$-|X_u(a)|^2/(\alpha+S(a))$, since the quotient tends to zero at the right.
+A shift by one multiplies $X_u$ by $\bar\nu\mu$ and $S$ by $|\nu|^2$.
+This proves the aligned limit, which may depend on $a$.
+
+For the last identity take $\alpha=0$ in the local formulas. This gives smooth
+periodic coefficients by the scaling of $S$, and $u_z^0$ has multiplier $\mu(z)$.
+For either solution the flux at $a$ times $|\mu(z)|^2-1$ equals $2\varepsilon$
+times its period mass. By \eqref{eq:sharp2} the transformed flux at $a$ is the
+original one plus $2\varepsilon |X_{u_z}(a)|^2/S(a)$. The flux $b$ is nonzero:
+a simple unit multiplier is orthogonal for $B$ to the other two eigenspaces,
+and $B$ is nondegenerate. Thus the period mass ratio equals the flux ratio
+for nonzero small $\varepsilon$, and differentiation gives the formula.
+At a finite cut the same logarithmic derivative of the flux ratio for $\alpha>0$
+is $|X_u(a)|^2/(b(\alpha+S(a)))$.
+
+For completeness, decompose by the Fourier series in the cell number with
+measure $d\theta/(2\pi)$, using $\sum_l e^{-il\theta}g(x+l)$ for $a\le x<a+1$.
+Parseval gives a unitary transform onto the direct integral of the cells.
+Matching jets give the boundary condition $w(a+1)=e^{i\theta}w(a)$, where $w$
+denotes the jet. The cell operators are self-adjoint by integration by parts and
+have compact resolvent by the Sobolev embedding on a bounded interval.
+The monodromy discriminant is entire and nonzero at $\lambda_0$ since $\nu$,
+$1/\bar\nu$ and the remaining unit multiplier are distinct. Its real zeros
+are discrete and meet only countably many fibre angles.
+
+Along a regular unit branch write $\mu(E)=e^{i\theta(E)}$. The flux identity
+at $E+i\varepsilon$ gives
+$-\theta'(E)b=\int_a^{a+1}|u|^2$, since the derivative of $|\mu|^2$
+in height is $-2\theta'(E)$. In the fibre expansion the squared overlap with
+the normalized wave is $|\int_\R\bar u g|^2/\int_a^{a+1}|u|^2$ for compactly
+supported $g$, and also for $g=f_a$ by exponential decay. Changing variables on
+each local branch, counting each pair of energy and angle once, therefore gives
+the spectral measure of $f_a$ as $\sum_u |X_u(a)|^2\,dE/(2\pi|b|)$.
+This proves the assertion, including absolute convergence.
+\end{proof}
+
+No averaging of the position of the cut is required. In a three-channel band all
+three contributions must be retained. On the free background, for a seed
+$e^{i\kappa x}$ with $\operatorname{Im}\kappa>0$ and $\kappa^3\in\R$, the
+integral in the variable $E=k^3$ reduces to
+$-\int_\R\operatorname{Im}\kappa\,dk/(\pi|k-\kappa|^2)=-1$.
+
+\begin{status}
+Proved above on 19 December 2026. The script \texttt{check\_insertion\_sum.py}
+checks the free and three-branch constant integrals to $10^{-11}$, then compares
+the endpoint overlap with the period sum for two norming constants and the height
+derivative to relative error below $10^{-5}$ at four energies of a nonconstant
+periodic example. Its integral with a fitted tail is within $5\cdot10^{-4}$ of $-1$.
+This last check uses \texttt{explore\_insertion\_offset.py} and does not certify
+the band count. For the half-line identity and the change of background compare
+\cite[(2.8), (3.15)]{GT} and \cite[Remark B.3(i)]{GST}. No priority claim is made.
+\end{status}
+
 \section*{Acknowledgments}
 This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically; the algebraic identities of double commutation used in Section~\ref{sec:dc} were also verified in the Lean proof assistant. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
 
@@ -1991,6 +2303,7 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{PartII} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, II: finite-gap and periodic coefficients}, draft, 2026.
 \bibitem{PartIII} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, III: ergodic coefficients and operators of odd order}, draft, 2026.
 \bibitem{PartIV} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, IV: coefficients that decay: scattering, embedded eigenvalues and sum rules}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, VII: ergodic coefficients of odd order}, draft, 2026.
 \bibitem{DGU2} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{Algebro-geometric solutions of the Boussinesq hierarchy}, Rev. Math. Phys. \textbf{11} (1999), 823--879. arXiv:solv-int/9809004.
 \bibitem{DMC} A. Dimakis, F. M\"uller-Hoissen, and X.-M. Chen, \emph{Matrix Boussinesq solitons and their tropical limit}, arXiv:1805.09711v2 (Section~2 read; the published version was not seen).
 \bibitem{Du81} B. A. Dubrovin, \emph{Theta functions and non-linear equations}, Uspekhi Mat. Nauk \textbf{36} (1981), no.~2, 11--80; English transl.: Russian Math. Surveys \textbf{36} (1981), no.~2, 11--92.
@@ -2002,6 +2315,7 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{GST} F. Gesztesy, B. Simon, and G. Teschl, \emph{Spectral deformations of one-dimensional Schr\"odinger operators}, J. Analyse Math. \textbf{70} (1996), 267--324.
 \bibitem{GT} F. Gesztesy and G. Teschl, \emph{On the double commutation method}, Proc. Amer. Math. Soc. \textbf{124} (1996), 1831--1840.
 \bibitem{GTJ} F. Gesztesy and G. Teschl, \emph{Commutation methods for Jacobi operators}, J. Differential Equations \textbf{128} (1996), 252--299.
+\bibitem{Kadets} B. Kadets, \emph{Sectional monodromy groups of projective curves}, arXiv:1809.07293.
 \bibitem{KM75} E. A. Kuznetsov and A. V. Mikhailov, \emph{Stability of stationary waves in nonlinear weakly dispersive media}, Sov. Phys. JETP \textbf{40} (1975), 855--859; Zh. Eksp. Teor. Fiz. \textbf{67} (1974), 1717--1727.
 \bibitem{Te07} G. Teschl, \emph{Algebro-geometric constraints on solitons with respect to quasi-periodic backgrounds}, Bull. London Math. Soc. \textbf{39} (2007), 677--684.
 \end{thebibliography}

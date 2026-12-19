@@ -15,6 +15,9 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   so that each run is recorded in `notes/check-runs.json`. After editing a paper, run `python tools/ledger.py --update`.
   It marks reviews of changed results STALE and the results that use them CHECK. `python tools/deps.py <label>` shows
   what a result uses and what uses it.
+  `python tools/ledger.py --coverage` (`-v` for the list) shows which results lack a current independent review;
+  `python tools/ledger.py --diff <label>` shows what changed since a STALE review (snapshots from 2026-12-19 on), so a
+  re-review can start from the diff.
 - **Reviews.** Record every review in [notes/review-ledger.md](notes/review-ledger.md), as a referee would: a verdict for
   the proof, statement, check, citations or numerics; numbered issues; originality and value with a confidence; and the
   literature still needed. Rows are keyed by LaTeX label, so they survive renumbering. Never rewrite another model's entries.
@@ -113,45 +116,54 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 - **Paper 0** (called paper 1 until 2026-12-18), `boussinesq_0_curves_green_sigma.tex`, checks in `checks/`: Burchnall-Chaundy curves, Green's functions and
   sigma functions for the Boussinesq hierarchy; Section 10 on real curves and Conjectures 2 and 3 of Bernatska and Skrypnyk
   (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502). Proposition 4.5 (2026-12-17): Theorem 4.4 on singular curves
-  (solitons, rational solutions), checks/check_singular.py. Proposition 7.4 (2026-12-17): for L_p of any order, the row
+  (solitons, rational solutions), checks/check_singular.py. Paper 0, 4.4–5 and 5.1 (19 December) now allow multiple
+  determinant zeros and zeros of the companion function. See notes/review-paper-zero.md and checks/check_green_divisors.py.
+  Proposition 7.4 (2026-12-17): for L_p of any order, the row
   recursion of adj(y - J), the pair (psi_x/psi, psi psi^*) and the coefficients of L_4 from the Green's differential
   (u_{p-2} = p e_2 - p wp_11); no novelty claimed; checks/check_higher_order.py.
-- **Spectral papers**, five parts since 2026-12-17 (split from two parts at RD's request; README, "Spectral papers", has the
-  renumbering table), `boussinesq_spectral_i.tex` to `_v.tex`:
+- **Spectral papers**, Parts I to V since 2026-12-17 (split from two parts at RD's request; README, "Spectral papers", has the
+  renumbering table), `boussinesq_spectral_i.tex` to `_v.tex`, and Part VII, `boussinesq_spectral_vii.tex` (Section 4 of Part III,
+  split off on 2026-12-19 at RD's request: III.4.k = VII.2.k, same labels):
   - **I** Weyl theory, xi-function, trace formulas: self-adjointness, Weyl solutions (2); free operator (3); xi, trace formulas of
-    all orders, high-energy spectrum Theorem 4.5 with C = 4.45, Lemma 4.6 (d_6, d_7, d_8) (4); a.c. spectrum from the Weyl lines,
+    all orders, high-energy spectrum Theorem 4.5 with C = 4.45 including absence of zeros, analytic continuation
+    of the upper kernel on explicit discs and all energy derivatives of the diagonal (4.2, 4.5), Lemma 4.6 (d_6, d_7, d_8), Proposition 4.8 (multiplicity one above 1.405 M_0^3 and no zeros from 1.70 M_0^3, 2026-12-19) (4); a.c. spectrum from the Weyl lines,
     Theorem 5.1 (multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients) (5); Borg-type
-    theorems, local Borg-Marchenko Theorem 6.3, one Weyl function Proposition 6.4 (6).
+    theorems, local Borg-Marchenko Theorem 6.3, first variations in Proposition 6.4 and exact nonuniqueness for any fixed linear combination in Theorem 6.5 (6).
   - **II** finite-gap and periodic: periodic, genus one, commuting operator, convergence, spectral resolution (2); the three
     sheets (3); averages over a period, Proposition 4.1 (4); Lemma 5.1 and Theorem 5.2: zeros of N(., x) = McKean's three-point
     eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant; Theorem 5.3: their
     asymptotics to all orders (x-independent), simplicity, zeros of E_M in pairs near them, product formulas for D, E_M and
     e_3. Proposition 5.4 gives the first-order ellipse for mu_n(x) and a sharp h^(3/2) splitting when one coupling vanishes (5).
     non-self-adjoint (6).
-  - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
+  - **III** ergodic (order three) and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
     {gamma = 0} 2.6, random cells 2.7 (pure a.c., 2026-12-18), zero energy 2.8 (elliptic product criterion), Theorem 2.9 (nu((-h,h))/sqrt h tends to 2K,
     vague limit of the rescaled measures) and Remark 2.10 (resonance heuristic) (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
-    ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
-    Proposition 4.4: the intermediate cases reduced to a rate of the central exponents; Lemma 4.5: the Weyl spaces carry the
-    largest exponents (Re w = T), Gamma/eps is monotone in an analytic (Herglotz) normalization, eps*a is monotone; Proposition 4.6:
-    m = n - 2r follows if the partial sums of log(1 + 2 eps rho_i) over the j = r largest window eigenvalues are nondecreasing in eps up to
-    O(eps) (numerically true; each eigenvalue separately is not monotone: free i d^5 is a counterexample); Lemma 4.7: a subharmonic
-    function falls off the real axis at most linearly at a.e. point; Theorem 4.8 (2026-12-17): multiplicity n - 2r a.e. for every odd
-    order (the counterpart of Kotani-Simon Theorem 7.2), which makes the hypothesis of Proposition 4.6 unnecessary.
-    Alternative boundary proof by an integrated log estimate and Fatou. Corollary 4.9: range of K = zero exponent
-    subspace, signature and rank-one normalization. Theorem 4.10: partial reflectionlessness on Z, density from
-    real-energy solutions via the mean of products and flux. Corollary 4.11 gives the scaled Green function
-    on each half-line. Theorem 4.12 identifies asymptotic velocity on the absolutely continuous subspace
-    with minus the flux eigenvalues relative to the spatial mean. Corollary 4.13 (2026-12-18): density of states from the
-    channel speeds, plus the averaged singular part. Theorem 4.14 constructs a smooth ergodic family where
-    embedded eigenvalues add w(E)/L to the single-channel density. Corollary 4.15 gives the Lyapunov exponent
-    for the example, positive at every nonzero energy. See notes/one-channel-density.md (4).
+    ergodic coefficients of odd order: now Part VII.
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
-  - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
+  - **V** xi at one point, divisors of real bounded coefficients and generic recovery by one slope on a smooth curve (2.5, review #48); double commutation, solitons, solitons on a background of
     positive genus (3); Theorems 3.5 (two observation points) and 3.6 (invisible eigenvalue on a separated set), 2026-12-18;
     Theorem 3.7 (one Green matrix on finitely many sites, point spectrum any subset of finitely many nonzero energies, masses
     free; Codex review #12) and Remark 3.8 (determinant formulas; credits Gesztesy-Teschl Theorem 4.1 and Dimakis-Mueller-Hoissen-Chen
     Section 2). Lean project in lean/ (sharp2, null_jet machine-checked).
+  - **VII** ergodic coefficients of odd order (one results section, 2): Proposition 2.1: 1 <= multiplicity <= n - 2r; Theorem 2.2: multiplicity n where all exponents vanish;
+    Proposition 2.4: the intermediate cases reduced to a rate of the central exponents; Lemma 2.5: the Weyl spaces carry the
+    largest exponents (Re w = T), Gamma/eps is monotone in an analytic (Herglotz) normalization, eps*a is monotone; Proposition 2.6:
+    m = n - 2r follows if the partial sums of log(1 + 2 eps rho_i) over the j = r largest window eigenvalues are nondecreasing in eps up to
+    O(eps) (numerically true; each eigenvalue separately is not monotone: free i d^5 is a counterexample); Lemma 2.7: a subharmonic
+    function falls off the real axis at most linearly at a.e. point; Theorem 2.8 (2026-12-17): multiplicity n - 2r a.e. for every odd
+    order (the counterpart of Kotani-Simon Theorem 7.2), which makes the hypothesis of Proposition 2.6 unnecessary.
+    Alternative boundary proof by an integrated log estimate and Fatou. Corollary 2.9: range of K = zero exponent
+    subspace, signature and rank-one normalization. Theorem 2.10: partial reflectionlessness on Z, density from
+    real-energy solutions via the mean of products and flux. Corollary 2.11 gives the scaled Green function
+    on each half-line. Theorem 2.12 identifies asymptotic velocity on the absolutely continuous subspace
+    with minus the flux eigenvalues relative to the spatial mean. The exact velocity domain is the absolutely continuous part of
+    W^{n-1,2}, by the sharp high-energy estimate (19 December 2026, #49). Corollary 2.13 (2026-12-18): density of states from the
+    channel speeds, plus the averaged singular part. Theorem 2.14 constructs a smooth ergodic family where
+    embedded eigenvalues add w(E)/L to the single-channel density. Corollary 2.15 gives the Lyapunov exponent
+    for the example, positive at every nonzero energy. See notes/one-channel-density.md. Theorem 2.16 and Corollary 2.17: averaged singular
+    measures with bounded logarithmic potential, prescribed discontinuity set of the exponent; Theorem 2.18 (2026-12-19): all three
+    exponents off the axis, middle slope = 1/v, (1/2 pi) Laplacian of gamma_1 = mu/L; Theorem 2.19: slopes against speeds,
+    0 <= sigma_r <= 2 pi rho_ac' (Claude reviewed 2.18–19 as #32). Equations (1)–(4) of VII were (5)–(8) of III.
 - **Velocity note** (file numbered VI since 2026-12-18; its title is unchanged and does not call it a Part) [boussinesq_spectral_vi_ergodic_velocity.tex](boussinesq_spectral_vi_ergodic_velocity.tex), 19 pages, Sections 1, 8 and 9. Fable 5.2 review (fresh context, 2026-12-18): no error; its citation and wording issues fixed; Kachkovskiy 2016 already has |entries| = (1/pi)(dN/dE)^-1 for L^2-reducible quasi-periodic families (credited); Theorem 9.1 gives the a.e.-hull form of DMY24 Open Question 5 (priority unchecked). Section 9 (2026-12-18): ergodic Jacobi
   matrices (Theorem 9.1, Kotani facts from Teschl's book, Ch. 5), Remark 9.2 (three readings of the speed: current/density,
   1/v = d gamma(E+i eps)/d eps at 0, periodic Wronskian identities), Proposition 9.3 (v <= 2 exp(E log a) sin(pi k), Deift-Simon's
@@ -175,8 +187,12 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   4.4, 7.2; the differential with divisor D + D* - 2P_inf itself is Cherednik's dual Baker-Akhiezer construction, FAA 12:3, 1978,
   Proposition 2.2, read 2026-12-18: what is new is that it is the Green's function and the (1,p) entry of adj(y - J)); a proof of Karl Unterkofler's Conjecture 5.6 (Habilitationsschrift, 1999) for the actual Green's function; the
   scalar system for `(f, h)` (Theorem 5.1); explicit curves with g + 1 ovals (existence is known: Harnack curves); curves with s_* = 0 have at most 3n compact ovals, and 3n occur for
-  every n (Propositions 10.6, 10.7; the second by Viro's patchworking; real trigonal literature not searched); the answers
-  to Conjectures 2 and 3 of Bernatska and Skrypnyk, and a certified counterexample to their Conjecture 3. Zixuan He (Zenodo,
+  every n (Propositions 10.6, 10.7, by a critical point count and Viro's patchworking). Theorem 10.9 and Corollary 10.10
+  give a local test and the same sharp bound for ovals mapping onto amoeba hole boundaries in the original coordinates
+  ([review #34](notes/review-oval-bound.md), independent reading and priority pending). Lemma 10.11 and Theorem 10.12
+  give 3n+1 total holes and independent choice of several missing orders at fixed signs
+  ([review #35](notes/amoeba-orders.md), independent reading and priority pending). Also the answers
+  to Conjectures 2 and 3 of Bernatska and Skrypnyk, and a computer-assisted counterexample to their preprint Conjecture 3 (journal 4) for every symplectic basis with purely imaginary a-periods. See [review #33](notes/review-paper-zero-s10.md) for the proof audit and independent reading. Zixuan He (Zenodo,
   2026, doi:10.5281/zenodo.24962521) disproved Conjecture 3 independently: never claim to be first.
 - Paper 0, known and credited: `S_m`, `T_m` (Unterkofler); the three inversion polynomials and the Boussinesq equation for
   `2 wp_11` (Buchstaber, Enolskii and Leykin 2000); sigma as a tau function (Nakayashiki); the N-point
@@ -231,6 +247,9 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 ## Four follow-ups on 2026-12-18
 
 - III.2.5(ii) gives ordered boundary lines almost surely for each fixed energy with positive Lyapunov exponent.
+  Part (iv) gives expansions to every finite order for the diagonal and local interval masses, sample by sample.
+  III.3.2 proves no zeros throughout the strict spectral region in every odd order and continues the upper kernel.
+  III.3.3 gives differentiated asymptotics. See [the referee report](notes/review-odd.md) for #25 and #26.
 - III.2.7 covers an iid amplitude law with a nonzero component bounded by a multiple of a product of
   theta-Hoelder laws, theta > 1/2. The Lie algebra uses all real parameter values. At E = 0.18 both tested
   single bumps have rank seven at zero amplitude and eight at varied amplitudes.
@@ -242,8 +261,11 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   matches. The proof uses real jets at ih and -ih, a mixed Lagrange identity, uniform bounds in disc
   coordinates and a compact moment argument. Remark III.2.10 gives a scaled mean absolute error on the
   imaginary axis. Pointwise zero-energy density asymptotics and resonance poles remain open.
-  III.4.14 answers the general one-channel question negatively in draft. The independent Bernoulli case is open.
-  III.4.16–17 give a bounded logarithmic potential criterion for the averaged singular measure on [1,2] up to scale
+  VII.2.14 answers the general one-channel question negatively in draft. VII.2.18 recovers reciprocal speed and averaged embedded mass separately in this family. VII.2.19 bounds the correction for all odd orders. Claude reviewed both in #32.
+  VII.2.20 proves equality in the correction bound under exponential localization of the sample singular part.
+  General strictness and the independent Bernoulli case are open. V.3.9 proves the periodic insertion sum rule.
+  See notes/insertion-sum.md (#36 and #37) and notes/three-sheets.md for RD's Galois question and the finite jet bound.
+  VII.2.16–17 give a bounded logarithmic potential criterion for the averaged singular measure on [1,2] up to scale
   and prescribe the discontinuity set of the real Lyapunov exponent there. See notes/one-channel-density.md for #20.
   See check_zero_average.py and check_zero_dos.py. The value K = 0.1894 is a numerical estimate for one bump.
 - notes/speed-envelope.md proves the optimal square-root exponent for a two-site change in L² of the ensemble.
@@ -258,13 +280,16 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 
 - From the list of extensions: reflectionless limits in the sense of Remling (to be restated: `H` has no reflection at any
   energy for compact support); isospectral sets for periodic coefficients (Theorem V.3.1 shows they are larger than for
-  Schroedinger). The local Borg-Marchenko theorem is Theorem I.6.3 (2026-12-17); open there: rays other than iR_+, and
-  whether one of m_1, m_2 suffices (to first order no: Proposition I.6.4, 2026-12-17; nonlinear only formal, to order 13).
-- Smaller open questions recorded in the status notes: the best constant `C` of Theorem I.4.5 (between 1.9498 and 4.45; 1.9498 from q_1 = 1, p = -1, and a periodic search found
-  nothing larger);
-  whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
-  gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order, the multiplicity n - 2r a.e. is proved (Theorem III.4.8, 2026-12-17; Lemma III.4.7 gives the rate
-  of the central exponents from the subharmonicity of the partial sums across the axis; tested for n = 5 and n = 7, r = 1, 2); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random operators outside III.2.7; integrable decay without exponential decay (D continues across the axis, eigenvalues accumulate only at 0, are simple zeros of D, and the wave operators are complete, for L^1 coefficients, Proposition IV.3.1, 2026-12-18, (iv) by Codex; Proposition IV.3.3, 2026-12-18: 0 is not an eigenvalue under the moments int(|x||q_1| + x^2|p|) < inf on a half-line (sharp by an Euler example), Z finite under the same moments on both half-lines, including n(0) = 0. IV.3.3(ii)–(iii) now gives the sharp resonant lower bound 1/3 and a phase count, and IV.2.6(iv) allows simultaneous prescription of compatible transfers and point spectrum. These extensions await independent review. Open under L^1 alone are finiteness and the expansion of `log D`);
+  Schroedinger). The local Borg-Marchenko theorem is Theorem I.6.3 (2026-12-17); rays other than iR_+ remain open.
+  I.6.5 answers the single-function question negatively, even with exact data, for smooth bounded pairs.
+  Exact equality for two distinct compactly supported pairs is still open. See [the report](notes/review-borg.md).
+- Smaller open questions recorded in the status notes: the best constant for the splitting rate of Theorem I.4.5(i) (between 1.9498 and 2; 1.9498 from q_1 = 1, p = -1, and a periodic search found
+  nothing larger; for multiplicity one alone Proposition I.4.8 (2026-12-19, rational Lyapunov forms, check_cubic_forms.py)
+  gives 1.405, so that constant is in [1.3849, 1.405]. Here M_0 omits the norm of q_1');
+  the best linear constant in Proposition IV.4.1 (the [19 December revision](notes/review-part-iv.md) gives
+  N <= 2 + 5.15 a M and exact prescription of separated lists near any nonzero energy with a M <= C N.
+  The proof removing the logarithm awaits review #46). Other questions after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order, the multiplicity n - 2r a.e. is proved (Theorem VII.2.8, 2026-12-17; Lemma VII.2.7 gives the rate
+  of the central exponents from the subharmonicity of the partial sums across the axis; tested for n = 5 and n = 7, r = 1, 2). VII.2.7–8 also give finite normal derivatives, strict signs at zero exponents and the density formula VII.(1), checked independently by Claude in #30. Open questions include determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum for independent two-valued cells outside III.2.7 (VII.2.14 has a correlated example); integrable decay without exponential decay (D continues across the axis, eigenvalues accumulate only at 0, are simple zeros of D, and the wave operators are complete, for L^1 coefficients, Proposition IV.3.1, 2026-12-18, (iv) by Codex; Proposition IV.3.3, 2026-12-18: 0 is not an eigenvalue under the moments int(|x||q_1| + x^2|p|) < inf on a half-line (sharp by an Euler example), Z finite under the same moments on both half-lines, including n(0) = 0. IV.3.3(ii)–(iii) now gives the sharp resonant lower bound 1/3 and a phase count, and IV.2.6(iv) allows simultaneous prescription of compatible transfers and point spectrum. These extensions await independent review. Open under L^1 alone are finiteness and the expansion of `log D`);
   the splitting of the pairs of zeros of E_M for fixed coefficients beyond first order (gap lengths. Proposition II.5.4 treats fixed n and small coupling);
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in

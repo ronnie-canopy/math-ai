@@ -1,0 +1,17 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Lemma 3.2 lem:means
+For almost every $E\in Z$ and $\mu$-almost every $\omega$, with $\varphi$ as in Lemma~\ref{lem:weyl}, the limits
+\begin{align*}
+ m(E)&=\lim_{N\to\infty}\frac1N\sum_{n=0}^{N-1}|\varphi(n)|^2=\lim_{N\to\infty}\frac1N\sum_{n=-N}^{-1}|\varphi(n)|^2,\\
+ \nu&=\lim_{N\to\infty}\frac1N\sum_{n=0}^{N-1}\varphi(n)^2=\lim_{N\to\infty}\frac1N\sum_{n=-N}^{-1}\varphi(n)^2
+\end{align*}
+exist, $m(E)=\pi k'(E)\in(0,\infty)$, and $|\varphi(n)|^2/|n|\to0$ as $|n|\to\infty$.
+
+The first limits equal $\E[g_E]$ by Birkhoff's theorem for $T$ and $T^{-1}$, and $|\varphi(n)|^2/|n|\to0$ follows. For
+the second, write $\varphi(n)^2=g_E(T^n\omega)\zeta_n$ with $|\zeta_n|=1$. By the definition of $\psi$,
+$\zeta_{n+1}=c(T^n\omega)\zeta_n$ with the measurable unimodular function $c=(m_+/|m_+|)^2$ evaluated at $E+i0$. The map
+$S(\omega',\zeta)=(T\omega',c(\omega')\zeta)$ of $\Omega\times\{|\zeta|=1\}$ is invertible and preserves $\mu$ times
+normalized arc length, and $F(\omega',\zeta)=g_E(\omega')\zeta$ is integrable. By Birkhoff's theorem for $S$ and
+$S^{-1}$, the forward and backward averages of $F$ along $S$-orbits converge almost everywhere to the same conditional
+expectation. The averages at $(\omega',\zeta)$ are $\zeta$ times those at $(\omega',1)$, so they converge for every
+$\zeta$ once they converge for one; by Fubini this holds for almost every $\omega'$. At $\omega'=\omega$ and
+$\zeta=\zeta_0$ the averages are those of $\varphi(n)^2$.

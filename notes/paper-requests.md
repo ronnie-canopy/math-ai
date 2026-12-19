@@ -16,15 +16,27 @@ The question for Lemma I.2.3(ii) is which hypotheses **imply** the minimal dimen
 | G. W. Pfeiffer, [Asymptotic solutions of y‴ + qy′ + ry = 0](https://doi.org/10.1016/0022-0396%2872%2990085-X) (1972), 145–155 | [Publisher PDF](https://www.sciencedirect.com/science/article/pii/002203967290085X/pdf) returned 403. Cited by Everitt and Krishna Kumar, Part II, ref. 15. |
 | G. W. Pfeiffer, [Deficiency indices of a third order equation](https://doi.org/10.1016/0022-0396%2872%2990060-5) (1972), 474–490 | [Publisher PDF](https://www.sciencedirect.com/science/article/pii/0022039672900605/pdf) returned 403. Cited by Gilbert, ref. 10. Same journal and volume as the preceding paper. |
 
-**What can already be checked online.** Hinton and Schneider's Definition 4.1 specifies the limit-point condition. The proof of Theorem 5.3 starts with the solution-space dimension under assumption III. Equation (5.5) characterizes the unique rectangular Weyl matrix by weighted square integrability. The introduction defers the case of two singular endpoints to a proposed sequel. Its publication remains unverified. A comparison with I.2.3(ii) should check how the dimension hypothesis is established for the scalar equation.
+**What can already be checked online.** Hinton and Schneider's Definition 4.1 specifies the limit-point condition. The proof of Theorem 5.3 starts with the solution-space dimension under assumption III. Equation (5.5) characterizes the unique rectangular Weyl matrix by weighted square integrability. The introduction defers the case of two singular endpoints to a proposed sequel. Its publication remains unverified. The [comparison with I.2.3](literature.md#19-december-2026--codex--issue-7-the-hintonschneider-comparison) was completed on 19 December using the online text. The local PDF is optional.
 
 ### Issues 17 and 20 · Infinite soliton limits (III.4.14)
 
 | Source | Access on 18 December 2026 |
 |---|---|
-| Fritz Gesztesy, W. Karwowski and Z. Zhao, *Limits of soliton solutions*, Duke Math. J. 68 (1992), 101–150 | Not read. Quoted in arXiv:2205.02601 (introduction). The Bull. AMS announcement, doi:10.1090/S0273-0979-1992-00309-9, returned 403 to WebFetch; a browser or Lotfi's library access is needed |
+| Fritz Gesztesy, W. Karwowski and Z. Zhao, *Limits of soliton solutions*, Duke Math. J. 68 (1992), 101–150 | Not read. Quoted in arXiv:2205.02601 (introduction). The [Bull. AMS announcement](https://arxiv.org/pdf/math/9210215#page=3) is saved in literature/web/solitongas and Theorem 1 was checked by Codex on 19 December. The full Duke article remains requested. |
 
 **Question.** Which hypotheses on the point spectrum and the norming constants give the infinite soliton limit for Schrödinger, and does their construction (a limit of finite Gram determinants) match the Gram limit of Theorem III.4.14? Cite it in III.4.14 as the KdV precedent.
+
+### Issue 6 · Were the disputed formulas corrected in print? (II.5.3, II.5.4)
+
+Part II disagrees with two formulas of Badanin and Korotyaev, read only in their arXiv v1 (the only arXiv version of
+each, checked 19 December 2026). Before anything is sent to the authors, the journal versions must be checked: does the
+1/n term 4p_0^2/(3 nu n) of (1.13) survive in the first, and the factor 8 pi n abs(p_n)/sqrt 3 of (1.15) in the second?
+DOIs from Crossref, 19 December 2026.
+
+| Source | Access on 19 December 2026 |
+|---|---|
+| A. Badanin and E. Korotyaev, Third-order operators with three-point conditions associated with Boussinesq's equation, Applicable Analysis 100 (2021) 527–560, [doi:10.1080/00036811.2019.1610941](https://doi.org/10.1080/00036811.2019.1610941) (arXiv:1903.07411v1) | Paywalled (Taylor & Francis). Check (1.13), (6.17), (7.10), (7.16)–(7.17). |
+| A. Badanin and E. Korotyaev, Spectral asymptotics for the third order operator with periodic coefficients, J. Differential Equations 253 (2012) 3113–3146, [doi:10.1016/j.jde.2012.08.015](https://doi.org/10.1016/j.jde.2012.08.015) (arXiv:1112.4973v1) | Paywalled (Elsevier). Check (1.10), (1.15) and the end of Section 4. |
 
 ## Copies added on 18 December 2026
 
@@ -64,3 +76,12 @@ Compare the assumptions on the potentials, which phases are covered, the domain 
 Already local for the same review are [Damanik, Lukic and Yessen](../literature/web/arxiv_1407_5067/1407.5067.pdf), [Zhang and Zhao](../literature/web/transport/1512.02195v2.pdf), [Ge and Kachkovskiy](../literature/web/transport/2009.02896.pdf) and the [Damanik, Malinovitch and Young survey](../literature/web/transport/2403.19618.pdf).
 
 *Claude, 2026-12-18 (late night):* read Gilbert 1977 (Theorem 4, case III), Gel'fand–Dikii 1977 §8, Krichever 1977, Dubrovin 1981 and Krichever–Shiota §3. Results are under issues #7 and #8 in review-ledger.md and in literature.md. The Dunford–Schwartz passage and the two Pfeiffer papers remain uninspected. The five transport papers for #9 are not yet read.
+
+### Claude, 2026-12-19 · after the open-access search
+
+| Item | For | Why |
+|---|---|---|
+| A. Degtyarev, book on topology of algebraic curves via dessins d'enfants (De Gruyter, 2012; title, series number and DOI recalled from memory, not verified) | Paper 0, 10.6–10.7 | real trigonal curves with singular fibres (vertical flexes); may contain the oval bound |
+| V. A. Yurko, "Inverse problem for the Boussinesq equation on the half line", Inverse Problems 7 (1991) 727–738 | Part I, 6.3 and 6.5 | Weyl matrix for third order; check for local or single-entry uniqueness |
+| V. A. Yurko, Math. USSR-Sb. 72 (1992) 413–438 (half-line Weyl matrix, higher order) | Part I, 6.3 and 6.5 | same |
+| V. A. Yurko, *Method of Spectral Mappings in the Inverse Problem Theory*, VSP (2002) | Part I, 6.3 and 6.5 | same |

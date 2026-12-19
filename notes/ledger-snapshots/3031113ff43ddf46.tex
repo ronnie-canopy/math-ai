@@ -1,0 +1,57 @@
+% boussinesq_spectral_vii.tex Lemma 2.7 lem:sublip
+Let $s$ be subharmonic on an open set containing a compact interval $I\subset\R$. Then for almost every $E\in I$ there are $C$ and
+$\varepsilon_0>0$ with $s(E\pm i\varepsilon)\ge s(E)-C\varepsilon$ for $0<\varepsilon<\varepsilon_0$.
+More precisely, if $s$ is not identically $-\infty$ on the component containing $I$, then for almost every
+$E\in I$ the two limits
+\[
+ D_\pm s(E)=\lim_{\varepsilon\downarrow0}
+ \frac{s(E\pm i\varepsilon)-s(E)}{\varepsilon}
+\]
+are finite. Their sum is the density of the absolutely continuous part of
+$(\Delta s)|_{\R}$, the restriction to the real line of the distributional Laplacian in the plane.
+
+Covering $I$ by finitely many intervals, we may assume that $I\times[-2\varepsilon_0,2\varepsilon_0]$ lies in an open disk $D$ whose closure lies in
+the open set, and that $s\not\equiv-\infty$. By the Riesz decomposition \cite[Theorem~45]{Kh11}, $s=p+h$ on $D$, where $h$ is harmonic on $D$ and
+$p(\lambda)=\frac1{2\pi}\int\log|\lambda-\zeta|\,d\mu(\zeta)$ with a finite positive measure $\mu$ on $\overline D$. On the compact set
+$I\times[-\varepsilon_0,\varepsilon_0]$ the function $h$ is Lipschitz, say with constant $L$. We treat $E+i\varepsilon$; $E-i\varepsilon$ is the
+mirror image. For $\zeta=x+i\eta$ and $t=E-x$,
+\[
+\log\frac{|E-\zeta|}{|E+i\varepsilon-\zeta|}=\frac12\log\Bigl(1+\frac{\varepsilon(2\eta-\varepsilon)}{t^2+(\eta-\varepsilon)^2}\Bigr).
+\]
+This is $\le0$ if $\eta\le0$ or $\varepsilon\ge2\eta$. For $\varepsilon\le\eta/2$ it is at most $\varepsilon\eta/(t^2+\eta^2/4)\le4\varepsilon\eta/(t^2+\eta^2)$,
+and for $\eta/2<\varepsilon<2\eta$ it is at most $\frac12\log(1+\eta^2/t^2)\le\frac\varepsilon\eta\log(1+\eta^2/t^2)$. So, for every $\varepsilon>0$,
+\[
+\log\frac{|E-\zeta|}{|E+i\varepsilon-\zeta|}\le\varepsilon K(t,\eta),\qquad K(t,\eta)=\frac{4\eta}{t^2+\eta^2}+\frac1\eta\log\Bigl(1+\frac{\eta^2}{t^2}\Bigr)\quad(\eta>0),
+\]
+and $K=0$ for $\eta\le0$. Since $\int_\R K(t,\eta)\,dt=6\pi$ for every $\eta>0$, the function $M(E)=\frac1{2\pi}\int K(E-\operatorname{Re}\zeta,\operatorname{Im}\zeta)\,d\mu(\zeta)$
+has $\int_\R M\,dE\le3\mu(\overline D)$ by Tonelli's theorem, so $M(E)<\infty$ for almost every $E$. At such an $E$ either $p(E)=-\infty$, and then
+$s(E)=-\infty$ and there is nothing to prove, or
+\[
+p(E+i\varepsilon)-p(E)=\frac1{2\pi}\int\log\frac{|E+i\varepsilon-\zeta|}{|E-\zeta|}\,d\mu(\zeta)\ge-\varepsilon M(E),
+\]
+and $s(E+i\varepsilon)\ge s(E)-(L+M(E))\varepsilon$.
+
+\emph{Normal derivatives.} The logarithmic potential is finite for almost every $E$ by local
+integrability of $\log|t|$ and Fubini. Write $\mu=\Delta s$ locally. The mass on the axis contributes
+to each difference quotient the convolution of $\mu|_\R$ with
+\[
+ L_\varepsilon(t)=\frac1{4\pi\varepsilon}\log(1+\varepsilon^2/t^2)
+ =\frac1{2\varepsilon}\int_0^\varepsilon\frac{u}{\pi(t^2+u^2)}\,du .
+\]
+This tends almost everywhere to half its absolutely continuous density by the boundary theorem
+for Poisson integrals and averaging.
+
+For the mass off the axis consider the upper quotient. At $\eta\ne0$ the logarithmic quotient
+before the factor $1/(2\pi)$ tends to $-\eta/(t^2+\eta^2)$. Its negative part is bounded by $K$
+above. For $\varepsilon\le|\eta|$ its positive part is at most
+$3|\eta|/(2(t^2+\eta^2))$ by $\log(1+u)\le u$. This majorant also has bounded integral in $t$,
+uniformly in $\eta$. Tonelli and dominated convergence apply on this expanding region.
+On $0<|\eta|<\varepsilon$ the negative part contributes $o(1)$ by the same domination.
+For the positive part, including $1/(2\pi)$, use $2L_{2\varepsilon}(t)$, since
+$|\eta-\varepsilon|\le2\varepsilon$. For $\varepsilon<\delta$ its integral is bounded by
+$(2L_{2\varepsilon}*\sigma_\delta)(E)$, where $\sigma_\delta$ is the projection onto the real axis
+of the mass with $0<|\eta|<\delta$. The upper limit is at most the absolutely continuous density
+of $\sigma_\delta$ almost everywhere. For $\delta=1/m$ these densities decrease to zero almost
+everywhere since their total integrals tend to zero. Thus the off-axis mass contributes
+$-(2\pi)^{-1}\int_{\eta\ne0}\eta/(t^2+\eta^2)\,d\mu$ to $D_+s$. Reflection gives the opposite derivative below. These derivatives cancel
+in the sum, as do those of the harmonic part.

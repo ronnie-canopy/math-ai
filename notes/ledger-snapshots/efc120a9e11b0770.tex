@@ -1,0 +1,90 @@
+% boussinesq_spectral_ii.tex Theorem 5.2 thm:threepoint
+Let $q_1$ and $p$ be real, smooth and of period $1$, let $\varepsilon_l$ be the zeros of $\mathcal E_{\mathbf M}$,
+$\nu_j(x)$ those of $\mathcal N(\cdot,x)$ and $\mu_j(x)$ the points of $\mathcal Z(x)$, all with multiplicity, and let
+$d_j$ be the coefficients of Corollary~I.\ref{I-cor:xi}(iv).
+\begin{enumerate}
+\item[(i)] For every $K\ge1$, uniformly in $x\in\R$ and $|\lambda|=R_m$, as $m\to\infty$,
+\begin{gather*}
+\frac{27\lambda^2\,\mathfrak D(\lambda,x)^2}{\mathcal E_{\mathbf M}(\lambda)}=\exp\Bigl(\sum_{n=1}^Kc_n(x)\lambda^{-n}\Bigr)+O(R_m^{-K-1}),\\
+\frac{27\lambda^2\,\mathcal N(\lambda,x)}{\mathcal E_{\mathbf M}(\lambda)}=\exp\Bigl(3\sum_{n=1}^Kd_{3n}(x)\lambda^{-n}\Bigr)+O(R_m^{-K-1}).
+\end{gather*}
+\item[(ii)] There is $m_0$ such that for $m\ge m_0$ and every $x$ the disc $|\lambda|<R_m$ contains exactly $4m+2$ zeros of
+$\mathcal E_{\mathbf M}$, $2m$ points of $\mathcal Z(x)$ and $4m$ zeros of $\mathcal N(\cdot,x)$, and the circle
+$|\lambda|=R_m$ contains none.
+\item[(iii)] For every $n\ge1$, every $x$ and every $K$,
+\begin{gather*}
+\sum_{|\varepsilon_l|<R_m}\varepsilon_l^{\,n}-2\sum_{|\mu_j(x)|<R_m}\mu_j(x)^n=n\,c_n(x)+O(R_m^{\,n-K-1}),\\
+\sum_{|\varepsilon_l|<R_m}\varepsilon_l^{\,n}-\sum_{|\nu_j(x)|<R_m}\nu_j(x)^n=3n\,d_{3n}(x)+O(R_m^{\,n-K-1}).
+\end{gather*}
+\item[(iv)] $\operatorname{Re}c_n=3d_{3n}$ for every $n$, and
+\[
+c_1=-2p-\tfrac i3q_{1,x},\qquad c_2=3d_6+\tfrac i9\bigl(3pq_{1,x}+2p_xq_1+2p_{xxx}\bigr).
+\]
+In particular
+\begin{gather*}
+\lim_{m\to\infty}\Bigl(\sum_{|\mu_j(x)|<R_m}\mu_j(x)-\frac12\sum_{|\varepsilon_l|<R_m}\varepsilon_l\Bigr)=p(x)+\frac i6\,q_{1,x}(x),\\
+\lim_{m\to\infty}\Bigl(\sum_{|\nu_j(x)|<R_m}\nu_j(x)-\sum_{|\varepsilon_l|<R_m}\varepsilon_l\Bigr)=2p(x).
+\end{gather*}
+\end{enumerate}
+
+Let $m\ge m_0$ as in Lemma~\ref{lem:threepoint}(iii), with $N\ge3K+3$, and $|\lambda|=R_m$.
+
+(i) The columns of $DVT\exp\int(\zeta\Omega+\Lambda)$, with the full formal series $T$ and $\Lambda$, are formal solutions
+of the equation in jets \cite[proof of Theorem 6.1]{Dpaper}. The second entry of a jet is the derivative of the first,
+and the logarithmic derivative of a formal solution of $L_3y=zy$ whose exponent begins with $\omega^{k-1}\zeta$ solves the
+Riccati equation above with $\zeta$ replaced by $\omega^{k-1}\zeta$; the recursion shows that the Riccati equation has
+only one formal solution with this leading term. So the $k$-th column of $DVT$, divided by its first entry
+$[VT]_{1k}$, is the formal jet $(1,\chi_k,\chi_k^2+\chi_{k,x})^T$, and $\det(DVT)=\mathcal W_\infty\prod_k[VT]_{1k}$.
+By Lemma~\ref{lem:threepoint}(iii) the same holds for the normalized jets of the Floquet solutions, with $T_N$ in place
+of $T$, up to a relative error $O(\zeta^{-N})$. With Lemma~\ref{lem:threepoint}(ii) this gives
+\[
+\frac{27\lambda^2\,\mathfrak D(\lambda,x)^2}{\mathcal E_{\mathbf M}(\lambda)}=\frac{27\lambda^2}{\mathcal W_\infty^2}\bigl(1+O(\zeta^{-N})\bigr)
+=\Bigl(\frac{v_0\zeta^3}{\mathcal W_\infty}\Bigr)^2\bigl(1+O(\zeta^{-N})\bigr),
+\]
+since $v_0^2\zeta^6=-27z^2=27\lambda^2$; here $\mathcal W_\infty$ stands for the truncation of the formal series, and
+the first formula follows. Write $\Phi_{\mathfrak D}$ and $\Phi$ for the two left sides. Since
+$\mathcal E_{\mathbf M}(\bar\lambda)=\overline{\mathcal E_{\mathbf M}(\lambda)}$ (Proposition~\ref{prop:persheets}(i)),
+Lemma~\ref{lem:threepoint}(i) gives $\Phi(\lambda)^2=\Phi_{\mathfrak D}(\lambda)\overline{\Phi_{\mathfrak D}(\bar\lambda)}$,
+and both factors are close to $1$; so
+$\Phi=\pm\exp(\sum_{n\le K}\operatorname{Re}c_n\,\lambda^{-n})+O(R_m^{-K-1})$, and the expansion that follows shows
+that the sign is $+$. To obtain the second formula with $d_{3n}$,
+use the three sheets instead. By Proposition~\ref{prop:persheets}(ii), $\Phi=27\lambda^2e_3/i$ with
+$e_3=\prod_k\mathcal G(P_k,x)$ and $\mathcal G(P_k,x)=i[\Pi_{P_k}(x)]_{13}$. By Lemma~\ref{lem:threepoint}(iii) and the
+expansion in the proof of Theorem~I.\ref{I-thm:boundary} (the $(1,3)$ entry of $DXD^{-1}$ is $\zeta^{-2}X_{13}$, and the
+$(1,3)$ entry of the $k$-th formal projector is $\frac13\sum_la_l(\omega^{k-1}\zeta)^{-l}$),
+\[
+\mathcal G(P_k,x)=\frac i3\sum_{l=2}^{N}a_l(x)\,(\omega^{k-1}\zeta)^{-l}+O(\zeta^{-N-1}) .
+\]
+Since $\prod_k(\omega^{k-1})^{-2}=1$, $(i/3)^3\zeta^{-6}=-i/(27z^2)=i/(27\lambda^2)$, and $a_2=1$, $a_3=0$,
+\[
+\log\Phi=\sum_{k=1}^3\log\Bigl(1+\sum_{l\ge4}a_l(\omega^{k-1}\zeta)^{2-l}\Bigr)+O(\zeta^{-N})
+=\sum_{k=1}^3\sum_{j\ge2}d_j\bigl(i\omega^{1-k}\zeta^{-1}\bigr)^j+O(\zeta^{-N}),
+\]
+where the series are truncated and the second step is the definition of $d_j$ in Corollary~I.\ref{I-cor:xi}(iv) as an
+identity of formal series ($\kappa=-i\zeta$). The sum over $k$ keeps the terms with $3\mid j$, three times, and
+$(i\zeta^{-1})^{3n}=(-i\cdot i/\lambda)^n=\lambda^{-n}$. This is the second formula.
+
+(ii) By Lemma~\ref{lem:threepoint}(iii), $\rho_j/\rho_k=(\rho^f_j/\rho^f_k)(1+O(\zeta^{-1}))$ for the free multipliers
+$\rho^f_k=e^{\omega^{k-1}\zeta}$, and $|\rho^f_j/\rho^f_k-1|\ge c_0$; as in that proof each factor
+$(\rho_j-\rho_k)/(\rho^f_j-\rho^f_k)$ is $1+O(\zeta^{-1})$, so $\mathcal E_{\mathbf M}/\mathcal E_0=1+O(R_m^{-1/3})$ on
+the circle, where $\mathcal E_0$ is the discriminant for the free operator. Two free multipliers agree exactly when
+$(\omega^{j-1}-\omega^{k-1})\zeta\in2\pi i\mathbb Z$, that is, at $z=0$ and at $z=\pm(2\pi n/\sqrt3)^3$, $n\ge1$, where one pair
+agrees and the difference has a simple zero in $\zeta$; so $\mathcal E_0$ has double zeros at $\lambda=0$ and
+$\lambda=\pm i(2\pi n/\sqrt3)^3$ and no others ($\mathcal E_0=-27z^2(1+O(z))$ at $0$). By Rouch\'e's theorem
+$\mathcal E_{\mathbf M}$ has $2+4m$ zeros in the disc. By (i), $\Phi_{\mathfrak D}$ and $\Phi$ are close to $1$ on
+the circle, so their winding numbers vanish: $2\,\#\mathcal Z+2=4m+2$ and $\#\{\nu_j\}+2=4m+2$.
+
+(iii) The divisor of $\Phi_{\mathfrak D}$ is $2\sum_j[\mu_j]+2[0]-\sum_l[\varepsilon_l]$, allowing cancellations. By (i) it has a continuous logarithm on the circle, so by the argument principle and an integration
+by parts
+\[
+2\sum_{|\mu_j|<R_m}\mu_j^n-\sum_{|\varepsilon_l|<R_m}\varepsilon_l^{\,n}=\frac1{2\pi i}\oint\lambda^n\frac{\Phi_{\mathfrak D}'}{\Phi_{\mathfrak D}}\,d\lambda
+=-\frac n{2\pi i}\oint\lambda^{n-1}\log\Phi_{\mathfrak D}\,d\lambda .
+\]
+By (i), $\log\Phi_{\mathfrak D}=\sum_{k\le K}c_k\lambda^{-k}+O(R_m^{-K-1})$ on the circle; the term $k=n$ gives $-nc_n$,
+the others give zero, and the remainder gives $O(R_m^{n-K-1})$. The same computation with $\Phi$ gives the second
+formula.
+
+(iv) The two expansions of $\log\Phi$ in the proof of (i) hold on all the circles, and the coefficient of
+$\lambda^{-n}$ is $\frac1{2\pi i}\oint\lambda^{n-1}\log\Phi\,d\lambda$ up to $O(R_m^{n-K-1})$; so
+$\operatorname{Re}c_n=3d_{3n}$. The formulas for $c_1$ and $c_2$ come from the recursion: $b_1,\dots,b_{13}$, the
+determinant to order $\zeta^{-9}$, and the logarithm. With $d_3=-\frac23p$ the limits follow from (iii) for $n=1$.

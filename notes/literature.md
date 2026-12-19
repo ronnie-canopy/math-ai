@@ -741,3 +741,163 @@ The preliminary search for self-adjoint cubic threshold scattering and simultane
 - Not found in these searches: a prescribed discontinuity set of the Lyapunov exponent (Gan and Krüger, arXiv:1005.0181,
   give a positive-measure discontinuity set for limit-periodic Jacobi matrices; already cited). Priority for III.4.14–4.17
   stays open.
+
+### 19 December 2026 · Codex, the two Thouless formulas and the KdV limit
+
+- [Walter Craig and Barry Simon, Subharmonicity of the Lyaponov index](https://math.caltech.edu/SimonPapers/155.pdf#page=7). Checked the local PDF in literature/web/cs83. Theorem 4.2 is the discrete statement. The proof following it gives the continuous version with a subtraction, equation (4.2). Theorems 1.1, 1.3, 1.4, 2.1, 2.3, 3.2 and 5.1–2 support the comparisons in III.2.3.
+- [Jairo Bochi, May 2008 notes](https://www.mat.uc.cl/~jairo.bochi/docs/oseledets.pdf) Theorems 1 and 3 and Addendum 4 checked against III.2.2.
+- [Fritz Gesztesy, Witold Karwowski and Zhong Xin Zhao, New types of soliton solutions, Theorem 1](https://arxiv.org/pdf/math/9210215#page=3), Bull. Amer. Math. Soc. 27 (1992), 266–272. Downloaded the seven-page announcement to literature/web/solitongas/Gesztesy-Karwowski-Zhao-1992.pdf. Under summability of the squared weights divided by the spectral parameters they obtain a smooth KdV limit, with prescribed negative eigenvalues included in the point spectrum and absolutely continuous spectrum on the nonnegative half-line. For the general bounded distinct sequence, (10) gives inclusions. Their reference 7 is the full Duke paper, still unread. The spectral distinction in III.4.14 is that the localized states are inside the absolutely continuous spectrum and give a specified contribution to the ergodic density of states.
+
+### 19 December 2026 · Codex, Paper 0, Section 6
+
+Karl Unterkofler, [Habilitationsschrift, Chapter 5](https://itp.tugraz.at/~karl/pdfs/Habilitation_KU.pdf#page=83), printed pp. 75–77, PDF pp. 83–85. Saved the university copy locally as `literature/Habilitation_KU.pdf` (ignored). Checked (5.2), (5.4) and [Conjecture 5.6, (5.12)](https://itp.tugraz.at/~karl/pdfs/Habilitation_KU.pdf#page=85). The cofactor quotient is negative in his convention, and the two residue classes in (5.12) carry the factor −1/3. One must select the sheet and adapt the other two columns. See [the referee report](review-expansion.md).
+
+### 19 December 2026 · Codex, Part I, Section 6
+
+- Fritz Gesztesy and Barry Simon, [On Local Borg–Marchenko Uniqueness Results](https://arxiv.org/pdf/math/9910089). Checked Theorems 1.1 and 2.3 and Remark 2.8 in the preprint. The remark specifies a simple curve to infinity in the stated sector. The cubic proof uses the equal real parts of two exponents on the imaginary ray.
+- Natalia P. Bondarenko, [Third-order differential operators with a second-order distribution coefficient](https://arxiv.org/pdf/2510.19287#page=7), Section 4, Inverse Problem 4.1 and Theorem 4.2. For fixed constants in the expression, the half-line Weyl–Yurko matrix determines the coefficient function in $L^1\cap L^3$ and the boundary matrix. This theorem involves a different coefficient class and the full matrix. It leaves the priority of I.6.5 open. Compare partial Weyl data and transformations of individual entries in the higher-order literature.
+
+### 19 December 2026 · Codex, odd multiplicity, #30
+
+I checked Sections 5–7 of [Kotani and Simon, CMP 119 (1988), 403–429](https://doi.org/10.1007/BF01218080) in the local scan under `literature/web/ks88`. See [the comparison](review-multiplicity.md) for Theorem 5.4, Lemma 6.1 and Theorems 6.5, 6.6 and 7.2. The exterior-power method and the strip multiplicity result are precedents. The full-line rank proof with unequal indices uses integrated scalar observations. Priority of the two normal derivatives and the partial-sum correction remains open.
+
+### 19 December 2026 · Claude, trigonal curves, Bondarenko, Zolotarev, Badanin–Korotyaev
+
+Open-access search at RD's request ("y" to item 1). Copies in `literature/web/trigonal/`, `literature/web/bondarenko/` and
+`literature/web/boussinesq-inverse/` (git-ignored). Text extracted with pypdf under `python -I`.
+
+- **Paper 0, Propositions 10.6–10.7.** Read: Degtyarev, Itenberg and Kharlamov, *On deformation types of real elliptic
+  surfaces* (Amer. J. Math. 130 (2008) 1561–1627, arXiv:math/0610063), Section 3.3 (Weierstrass form of trigonal curves in
+  Sigma_d) and Section 6.2 (real trigonal M-curves by real dessins, for almost generic curves); Nisse, arXiv:2612.06475,
+  Theorem 3.2 and Question 29.1. Our curves are trigonal in Sigma_(n+1) with a vertical flex over z = infinity, so the DIK
+  classification does not apply directly. Nisse: nonsingular Harnack curves have full support. Neither contains 10.6 or 10.7.
+  Not read: Degtyarev's book on trigonal curves via dessins d'enfants (De Gruyter, 2012; details recalled, not verified).
+  Remark after 10.7 rewritten; bibliography entries DIK and Ni added.
+- **Part I, Theorems 6.3 and 6.5.** Read (full texts): Bondarenko, arXiv:2303.13124, 2402.18343, 2606.16718, 2510.19287. They
+  give uniqueness from the whole Weyl–Yurko matrix or from several spectra, stability and solvability; no local Borg–Marchenko
+  theorem and nothing on one ratio or one entry. Their references add Yurko, *Inverse Problems* 7 (1991) 727–738 (the Boussinesq
+  equation on the half line) and Yurko, *Math. USSR-Sb.* 72 (1992) 413–438 (the half-line Weyl matrix): not seen. Status note of
+  I.6.3 updated. Also found, not cited: Bondarenko, arXiv:2606.18757 (three-point inverse problem).
+- **Part IV.** Read (introductions; 2511.01516 Section 2.3 and Lemma 2.3; 2406.07947 Remark 2.5): Zolotarev, J. Differential
+  Equations 379 (2024) 207–257 (arXiv:2306.02274), J. Math. Anal. Appl. 546 (2025) 129331 (arXiv:2406.07947), and arXiv:2511.01516
+  (both coefficients, the operator -H). Inverse scattering on the half line and on the line; bound states are embedded
+  eigenvalues, finitely many, and free parameters. **Embedded eigenvalues are known in this setting.** Credited in the
+  introduction and in the status notes of IV.2.3 and IV.3.2. Proofs not checked.
+- **Part II.** Read (introduction): Badanin and Korotyaev, arXiv:2601.06683 (the three-point spectrum is the projection of the
+  pole divisor; sheets by the sign of the norming constant; inverse problem near zero) and Funct. Anal. Appl. 58 (2024) 340–343
+  (arXiv:2408.01873). They state that their aim is "to lay the foundation for extending the Dickson-Gesztesy-Unterkofler formula
+  to the 'infinite-gap case'". Cited in Part II, Section 5.
+- Also seen, not cited: Aktosun and Unlu, arXiv:2506.09346 (may be the paper already cited as ATU in Part IV; not compared).
+
+### 19 December 2026 · Codex, III.4.18–19
+
+- Alexander Tovbis and Fudong Wang, [arXiv:2203.03566v3, p. 6, (1.14)](https://arxiv.org/pdf/2203.03566#page=6). Checked the displayed complex nonlinear dispersion relation and context. It includes the logarithmic ratio involving a point and its conjugate for focusing nonlinear Schrödinger breather gases. The scalar cubic proof here uses a finite Gram determinant, cell normalization and all three roots. This is a comparison of kernels only.
+- The starting exterior estimate in III.4.19 is modelled on Kotani and Simon Theorem 6.5, checked for #30. The novelty of the directional partial sums and the full soliton measure identity has not been established.
+
+### 19 December 2026 · Codex, Paper 0, Section 10 (#31)
+
+- [Bernatska and Skrypnyk, preprint §6](https://arxiv.org/pdf/2507.19179#page=15) and [journal §VI](https://doi.org/10.1063/5.0320397), local journal PDF. The pole on the solution plane addresses preprint Conjecture 3 and journal Conjecture 4. Journal Conjecture 3 concerns the two counts. The two nonzero coordinate classes of (80) coincide in the quotient.
+- Rechecked [DIK §§3.3 and 6.2](https://arxiv.org/pdf/math/0610063) and [Nisse Theorem 3.2 and Question 29.1](https://arxiv.org/pdf/2612.06475) in the local copies. A smooth vertical flex is outside the almost generic hypothesis. The question about maximal position is more specific than the total compact oval count and no claim of sharpness for maximal position follows.
+- [Viro 1.3.C and 1.7.A](https://arxiv.org/pdf/math/0611382), local text. The trinomial chart and convex patchwork apply to the area-three (normalized) triangle as well. No priority conclusion for the restricted trigonal family.
+
+### 19 December 2026 · Codex · Paper 0, real ovals on amoeba boundaries
+
+[Proof guide and exact scope](review-oval-bound.md). Selected passages read, priority open.
+
+- Mounir Nisse, [Harnack polynomials and Descartes' rule of signs, Question 29.1](https://arxiv.org/pdf/2612.06475#page=53). The question offers ovals mapping onto hole boundaries as one precise count. Theorem 26.1 gives the circuit used in the check. Sections 27.4 and 28.4 use direct gluing in the one-interior-point and width-two settings. Our support has width three, and its missing interior point excludes full Harnack support by Theorem 3.2.
+- Jorge Alberto Olarte, [The Moduli Space of Harnack Curves in Toric Surfaces, Proposition 5.6](https://arxiv.org/pdf/1706.02399#page=27). This glues a Harnack mesh on a full regular subdivision. Our exceptional triangle omits its centroid. The local argument works even when the signs elsewhere are arbitrary.
+- Lionel Lang and Arthur Renaudineau, [Patchworking the Log-critical locus of planar curves, introduction](https://arxiv.org/pdf/2103.02576#page=2). The Log-critical locus is relevant. A critical value can still have another preimage. The phase comparison checks the entire fibre.
+- Alex Degtyarev, Ilia Itenberg and Victor Zvonilov, [Real trigonal curves and real elliptic surfaces of type I, Appendix A](https://arxiv.org/pdf/1102.3414#page=22), and V. I. Zvonilov, [Maximally inflected real trigonal curves on Hirzebruch surfaces, p. 3](https://arxiv.org/pdf/2002.11548#page=3). The appendix allows a deformation through a vertical flex. Its isotopy statement does not impose our double vanishing of the linear coefficient at a fixed flex throughout the deformation. Almost generic curves have simple discriminant zeros. The special fibre in 10.6 has a double discriminant zero.
+
+### 19 December 2026 · Codex · Missing orders, Paper 0, 10.11–10.12
+
+- Mikael Forsberg, Mikael Passare and August Tsikh, [Laurent determinants and arrangements of hyperplane amoebas](https://www.math.u-bordeaux.fr/~ayger/DEA2012/FPT.pdf#page=6), Advances in Mathematics 151 (2000), 45–70. Read Propositions 2.4–2.7, Theorem 2.8, Definition 2.9 and Remark 2.10. The proof of 2.5 gives the comparison used to prevent escape of a putative order. Optimality without prescribed zeros is known.
+- Vitaly A. Krasikov, [An introduction to computational aspects of polynomial amoebas — a survey](https://arxiv.org/pdf/2305.00743#page=6), Example 2.13 and Figure 4, pp. 6–7. Already a missing order. After division by z²w³ the example becomes w³ + w⁻³ + 50Q(z)/z² with Q(z) = 1 + 2iz + 2z³ − z⁴. The script verifies the central winding by a parabola and two others by root separation in Arb.
+- Mounir Nisse, [Solid Amoebas of Maximally Sparse Polynomials](https://arxiv.org/pdf/2603.21116#page=14), introduction and tropical stability statement in §4. The maximally sparse setting has support only at vertices. Our examples retain interior monomials. No priority inference. See [comparison and open search](amoeba-orders.md).
+
+### 19 December 2026 · Codex · Insertion and sheet permutations
+
+- V.3.9. Gesztesy and Teschl, *On the double commutation method*, Proc. Amer. Math. Soc. 124 (1996), 1831–1840, local copy `literature/web/teschl/DComm.pdf`. Read Lemma 2.1, (2.8), for the integrated norm identity with the opposite choice of end, and (3.15) for the transformed solution. Gesztesy, Simon and Teschl, *Spectral deformations of one-dimensional Schrödinger operators*, J. Analyse Math. 70 (1996), 267–324, local `literature/web/teschl/Deform.pdf`, Remark B.3(i), for the limiting background. These are precedents for the transformation. The Floquet measure formula in V.3.9 has a separate proof. Levinson and spectral shift priority remains unchecked.
+- [Keith Conrad, Galois Groups of Cubics and Quartics](https://mate.dm.uba.ar/~aldoc9/Clases/2014/Algebra3/Notas/Conrad.pdf), introductory discriminant criterion. [Three sheets](three-sheets.md) gives a direct proof by continuation. The field generated by the Green sheet already appears in II.3.1(ii),(v). Check literature on cyclic trigonal real curves, dividing curves, finite-gap self-adjoint operators and reconstruction from finite expansions before claiming originality for the consequences.
+- VII.2.20. The upper bound is VII.2.19. The lower bound is an author-model argument. A targeted priority search on localized eigenvalue counts and real-axis Riesz measures of exterior exponents is still needed.
+
+### 19 December 2026 · Codex · Orders four and five
+
+[Higher sheets](higher-sheets.md) separates elementary covering arguments from the question about recovering a curve from the physical diagonal.
+
+- Ingrid Bauer, Fabrizio Catanese and Fritz Grunewald, [*Chebycheff and Belyi Polynomials, Dessins d'Enfants, Beauville Surfaces and Group Theory*](https://www.mathe8.uni-bayreuth.de/de/team/prof-fabrizio-catanese-old/pdf/099.pdf#page=6). The dihedral monodromy of the Chebyshev polynomial is classical. The quadratic base change is checked directly in the note.
+- Fritz Gesztesy and Helge Holden, [*Dubrovin equations and integrable systems on hyperelliptic curves*](https://arxiv.org/pdf/solv-int/9807006#page=4), (3.7)–(3.10), (5.1a) and §6 KdV trace formula. Compared the polynomial identity and velocities. The note derives the sign of the square before and after multiplying by −i.
+- Dmitri Fomin, [survey of the Moser problem](https://arxiv.org/abs/1709.06046), abstract consulted for the history of the unordered pair-sum problem. The spectral observation gives cyclically ordered sums near infinity. The finite inverse claim for the whole-line diagonal needs a direct priority check, including earlier work on higher-order diagonal resolvents and finite-gap inverse theory.
+
+### 19 December 2026 · Codex · Separate note on recovery
+
+- Igor Krichever, [*Integrable linear equations and the Riemann–Schottky problem*](https://www.math.columbia.edu/department/krichever/Igor60/pdfs/2005-2009/2006-ILEATRP.pdf#page=14), remark after (3.21). Local coefficients of the commuting generators and finitely many derivatives specify the curve and sheaf. The input in the [separate draft](spectral-recovery.pdf) is one scalar physical diagonal expansion.
+- Fritz Gesztesy, R. Ratnaseelan and Gerald Teschl, [*The KdV hierarchy and associated trace formulas*](https://www.mat.univie.ac.at/~gerald/ftp/articles/KdV.pdf#page=9), (3.31)–(3.36), including the Schrödinger diagonal in (3.35). The draft observes the order-five member. See also the earlier entry on orders four and five. The initial search does not establish priority.
+
+### 19 December 2026 · Codex · Issue 7, the Hinton–Schneider comparison
+
+Read the relevant sections in [Don Hinton and Albert Schneider's author-uploaded text](https://www.researchgate.net/publication/290792485_Titchmarsh-Weyl_coefficients_for_odd_order_linear_Hamiltonian_systems). The bibliographic details J. Spectral Mathematics 1 (2006), 1–36 agree with Mogilevskii, arXiv:1307.6741, reference 17. The comparison uses the online author text, not a comparison of the typeset journal version.
+
+- Introduction, final paragraph, and §2. One end is regular. Assumption III imposes limit point at the other end. They expressly reserve the two-singular-end problem for later work. A search for that follow-up did not establish its publication.
+- Definition 4.1 and Corollary 4.3. Their excess dimensions vanish and the boundary pairing at the singular end vanishes. Theorem 5.3, (5.5), constructs the rectangular Weyl coefficient assuming these dimensions. Theorem 5.10, (5.11), gives the integrated pairing, and Theorem 6.20 gives holomorphy. The half-line inhomogeneous formulas in Theorems 6.3 and 6.22 use data at the regular end. Section 8 constructs a Nevanlinna matrix by doubling. These statements do not furnish the two-ended kernel formula in I.2.3(iii) or the full-line absolutely continuous multiplicity conclusions I.5.1 and III.3.4.
+
+**Sign check.** Put $q=q_1$, $Y=(u,u',i(u''+qu/2))^t$ on the right, and let $A=\mathrm{diag}(1,0,0)$. For their (1.2) with $t=k=1$ and our $Hu=\lambda u$,
+
+$$
+ J=\begin{pmatrix}0&0&-1\\0&i&0\\1&0&0\end{pmatrix},\quad
+ K=\begin{pmatrix}-p&iq/2&0\\-iq/2&0&1\\0&1&0\end{pmatrix},\qquad
+ JY'-KY=-\lambda AY,\qquad Y^*JY=-iB(u,u).
+$$
+
+The weight is $|u|^2$. A zero-weight solution is zero. With $Y=T(u,u',u'')^t$ and $U$ the scalar companion matrix, SymPy verified $J(T'+TU)=(K-\lambda A)T$, $T^*JT=-iB$ and $T^*AT=A$ identically. Thus their lower half plane gives the two right solutions for our upper half plane. Once the limit-point input is known, (4.4) gives $B(u,u)(x)=-2\operatorname{Im}\lambda\int_x^\infty |u|^2$ on the right. On the left the endpoint orientation reverses the sign. The manuscript now credits this mechanism and confines the deficiency-index assertion to the stated class. No claim of priority for the flux sign.
+
+### 19 December 2026 · Claude · Issue #7 closed; what stays unchecked
+
+#7 is closed in the review ledger on Codex's reading of Hinton–Schneider (2006) (section above); Claude has not read that paper.
+Still unread and not to be cited for content: Unsworth, Quart. J. Math. (2) 24 (1973) 177–188; Pfeiffer, J. Differential
+Equations 11 (1972) 145–155; Kogan and Rofe-Beketov, Proc. Roy. Soc. Edinburgh A 72 (1973/74) 281–298; Dunford–Schwartz II,
+XIII.10.E.II(5). The priority of the whole-line statements I.2.3(iii), I.5.1 and III.3.4 remains open.
+
+### 19 December 2026 · Codex · Paper 0, Sections 3, 7 and 8
+
+- [DGU (2.24)](https://arxiv.org/pdf/solv-int/9809004#page=7) gives the polynomial used for the separate determinant check. [Bernatska and Leykin, Theorem 2](https://arxiv.org/pdf/2212.14492#page=9) give the general inversion argument. The manuscript now specifies the second-kind periods and derives the needed coefficients.
+- [Krichever (1977), p. 188](../literature/web/duality/Krichever1977.pdf) motivates the construction with one marked point. For analytic dependence see Gui's [semicontinuity theorem](https://binguimath.github.io/Files/2022_CAG.pdf#page=247) and [base change corollary](https://binguimath.github.io/Files/2022_CAG.pdf#page=254). The argument excluding an exceptional fixed time is in [the revised proof](../boussinesq_0_curves_green_sigma.pdf#page=25). Its priority and the full comparison of sigma conventions remain open. [Referee report](review-paper-zero-sigma.md).
+
+## 19 December 2026 · Claude · Priority search for the velocity note (#9): works citing DMY24
+
+OpenAlex lists 21 works citing Damanik, Malinovitch and Young, "What is ballistic transport?", J. Spectral Theory 16 (2026),
+doi:10.4171/jst/532 (arXiv:2403.19618), OpenAlex W4403771344, queried 19 December 2026 (Semantic Scholar was rate-limited).
+Read: titles, venues and authors of all 21; the abstracts of the two closest (below, from OpenAlex; Zenodo itself returned 403).
+- Zixuan He, "Position domains and the spectral meaning of strong ballistic limits", Zenodo 2026-12-10,
+  doi:10.5281/zenodo.25032391 (abstract only). Two continuum examples for DMY24 Open Questions 2 and 3: a smooth bounded
+  potential with pure point spectrum whose evolved 2p-th moments are infinite for some compactly supported state in H^2 (p > 2),
+  and V = f''/f with f = (1+x^2)^(-1/4)/log(e+x^2), purely a.c. positive spectrum, where t^(-p) e^(itH)|X|^p e^(-itH)u tends to
+  W_+|2P|^p W_+^* u on H^p ∩ D(|X|^p). Domain questions and one decaying-type example; nothing on ergodic operators or on the
+  velocity 1/(pi k') on the a.c. subspace. No overlap with the velocity note's Theorems 1.1, 6.1, 8.1, 9.1.
+- Zixuan He, "A smooth positive-hopping crystal with singular mass and strong ballistic motion", Zenodo 2026-12-10,
+  doi:10.5281/zenodo.25058562 (abstract only; 25058563 in our earlier notes is presumably a version of it). One periodic
+  long-range operator on Z with singular continuous weight 1/4 at delta_0 and strong signed velocity F^-1(h'/2pi); answers
+  Kerner-Post-Sabri-Taeufer (CMP 406, Problem 9.7) and DMY24 Open Question 9. Periodic, so no overlap.
+- The other 19: Damanik-Fillman-Young (periodic dispersion, FMS 2026), Black-Damanik-Malinovitch and Black-Damanik-Kuchment
+  (directional transport, partially periodic and waveguides), Black-Damanik-Fillman and Gomez Solis (limit-periodic),
+  Liu-Powell-Wang (skew-shift, upper bounds), Damanik-Zhao (decaying potentials, multi-dimensional), Kerner-Post-Sabri
+  (non-locally finite crystals), quantum-walk papers (Abdul-Rahman et al.; Cedzich-Fillman-Velazquez), Leclerc; Leclerc-Sabri-
+  Sahlsten; Sagiv-Kassem-Weinstein; Zhang; two physics papers. From titles and venues none treats general ergodic operators;
+  their full texts were not read.
+Conclusion: among works citing DMY24 (as indexed on 19 December 2026), nothing contains the strong velocity limit ±1/(pi k') on
+the a.c. subspace for general bounded ergodic Schroedinger or Jacobi operators. Priority remains unestablished (MathSciNet and
+the Damanik-Fillman books not searched), but this closes the "papers citing DMY24" item of #9.
+
+### 19 December 2026 · Codex · Part IV, quantitative prescription
+
+For [IV.4.1](../boussinesq_spectral_iv.pdf#page=31), checked [Korotyaev, §6.1](https://arxiv.org/pdf/1605.01842#page=21), where the Jensen count is for a fixed operator as the radius grows. The proposed argument centers a disc at a positive multiple of the coefficient size and uses the circular mean. [Zolotarev, §2.3](https://arxiv.org/pdf/2511.01516#page=16) treats finiteness. For IV.2.1, checked the hypothesis and conclusion of [Östensson and Yafaev, Theorem 6.4](https://arxiv.org/pdf/1104.5439#page=26). The targeted search on third-order compact perturbations and prescription of embedded eigenvalues did not resolve priority. Look next for quantitative inverse scattering, estimates on the cost of transfer interpolation and higher order analogues of bounds on bound states. See [five review questions](review-part-iv.md).
+
+## Part V, 19 December 2026 · V.2.5
+
+Borys Kadets, [Sectional monodromy groups of projective curves, Proposition 1.1](https://arxiv.org/pdf/1809.07293#page=1). Checked the characteristic-zero statement and setup on p. 1. An integral nondegenerate projective curve of degree $d$ has full symmetric sectional monodromy in this setting. V.2.5 uses the projective image defined by the numerator monomials and $d=2g$. The family contains the affine coordinates and has a section of exact pole order $2g$. The theorem applies to the image even if the image is singular at infinity.
+
+The [Boussinesq trace formulas of Dickson, Gesztesy and Unterkofler](https://arxiv.org/pdf/solv-int/9809004#page=14) are relevant background. The limited comparison does not establish priority of recovery from a one-point spectral shift and a single derivative. Check prior work on recovering sheet signs from potential derivatives, also for finite-gap Schrödinger and Jacobi operators.
+
+## VII.2.12 · Domain comparison, 19 December 2026
+
+Rechecked [Asch and Knauf, Motion in periodic potentials, Theorem 2.3](https://arxiv.org/pdf/cond-mat/9710169#page=5). The theorem takes finite momentum and position norms and identifies the position limit through derivatives of Bloch energies for periodic Schrödinger operators. This is the second-order comparison already credited in Part VII. The limited search did not establish priority for the exact domain or the high-energy velocity remainder for odd-order ergodic operators. The graph-norm step itself is elementary interpolation.

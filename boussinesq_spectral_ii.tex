@@ -36,11 +36,12 @@
 \begin{abstract}
 Let $H=iL_3$, where $L_3=\partial^3+q_1\partial+\frac12q_{1,x}+q_0$ is the Lax operator of the Boussinesq hierarchy,
 with $q_1$ real and $q_0=ip$ purely imaginary, and let $\xi$ be its $\xi$-function in the sense of Gesztesy and Simon,
-as in Part I. When a symmetric operator commutes with $H$, and for all smooth periodic coefficients, we give the spectral
-resolution of $H$ at all energies: off a finite set the spectrum is purely absolutely continuous, of multiplicity one or
+as in Part I. We give the spectral resolution for smooth periodic coefficients and whenever a symmetric
+commuting differential operator has three distinct eigenvalues on $\ker(H-\lambda)$ for some $\lambda$.
+Off a finite set the spectrum is purely absolutely continuous, of multiplicity one or
 three, and $\xi=\frac12$ on the spectrum of multiplicity three. For finite-gap coefficients the expansion of $\xi$ at
 infinity converges. The values of the diagonal Green's function on the three sheets of the curve add up to zero, and their
-product locates the analogues of the Dirichlet eigenvalues. For periodic coefficients these are the eigenvalues of the
+product, with its numerator taken before cancellation, locates the analogues of the Dirichlet eigenvalues. For periodic coefficients these are the eigenvalues of the
 three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean and of Badanin and Korotyaev, and their conjugates; they satisfy trace
 formulas of every order against the zeros of the discriminant of the monodromy matrix, the first of which is the absolute
 form of a formula of Badanin and Korotyaev; for large $|n|$ the eigenvalues are simple, have an expansion to all orders
@@ -69,25 +70,27 @@ Derivatives with respect to $x$ are written as subscripts, as in Part I.
 \noindent\textbf{Results.}
 \begin{enumerate}
 \item The spectrum of multiplicity three (Propositions~\ref{prop:per} and~\ref{prop:Q}): $\xi=\frac12$ wherever the
-three Floquet multipliers of a periodic operator lie on the unit circle, and, for algebro-geometric coefficients of any
-genus, wherever the three points of the curve over $\lambda$ are real. For finite-gap coefficients the expansion of
+three distinct Floquet multipliers of a periodic operator lie on the unit circle, and, for algebro-geometric coefficients of any
+genus, wherever the three points of the curve over $\lambda$ are distinct and real. For finite-gap coefficients the expansion of
 $\xi$ at infinity converges (Proposition~\ref{prop:conv}). Coefficients of genus one are worked out explicitly
 (Proposition~\ref{prop:g1}).
-\item The spectral resolution at all energies, when a symmetric operator commutes with $H$
+\item The spectral resolution at all energies, when a symmetric commuting operator has generically simple spectrum on $\ker(H-\lambda)$
 (Proposition~\ref{prop:res}): off a finite set the spectrum is purely absolutely continuous, of multiplicity one or
 three, with an eigenfunction expansion in terms of the eigenfunctions of the commuting operator and the form $B$.
 The same holds for all smooth periodic coefficients, with the Floquet solutions in place of those
 eigenfunctions, and then $H$ has no eigenvalues (Proposition~\ref{prop:perres}).
-\item The three sheets (Proposition~\ref{prop:sheets}), when a symmetric operator commutes with $H$: the values of
+\item The three sheets (Proposition~\ref{prop:sheets}), under the same simplicity hypothesis: the values of
 the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
-function of $\lambda$ whose zeros $\mu_j(x)$ take the place of the Dirichlet eigenvalues; the power sums of the
-$\mu_j(x)$ are the regularized moments of $\xi$; at the two ends of each band of multiplicity three $\xi$ tends to $1$
-and to $0$; and $\xi(\cdot,x_0)$ at one point determines the curve and the divisor of zeros. The formulas for the
-three sheets and the behavior of $\xi$ at the ends of the bands hold for all smooth periodic coefficients, with the
+function of $\lambda$. The roots $\mu_j(x)$ of its numerator before cancellation take the place of the
+Dirichlet eigenvalues. Their power sums are given by regularized moments of $\xi$ and the discriminant roots.
+The function $\xi(\cdot,x_0)$ determines the curve up to birational equivalence and, in the smooth
+algebro-geometric case, the zero divisor of the Green differential. At simple band edges with nonvanishing
+numerator the exterior limits of $\xi$ are $0$ on the left and $1$ on the right.
+The sheet formulas and this edge statement also hold for smooth periodic coefficients on the
 curve of Floquet multipliers (Proposition~\ref{prop:persheets}).
 \item Periodic coefficients (Proposition~\ref{prop:avg}): the average of the diagonal Green's function over a period
 is minus the derivative of the Floquet exponent; this gives the density of states, a Lyapunov exponent that vanishes
-exactly on the spectrum of multiplicity three, and an expansion at infinity whose coefficients are the averages of
+exactly on the spectrum of multiplicity three away from multiplier collisions, and an expansion at infinity whose coefficients are the averages of
 the $a_k$.
 \item Three-point eigenvalues (Lemma~\ref{lem:threepoint}, Theorems~\ref{thm:threepoint} and~\ref{thm:threepointasym}): for periodic coefficients the
 zeros of the numerator $\mathcal N$ of the product of the three sheets, before cancellation, are the eigenvalues of the three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean
@@ -108,8 +111,8 @@ periodic coefficients it is, at high energy, a curve whose imaginary part tends 
 
 \noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas, the
 absolutely continuous spectrum and theorems of Borg type; Part III \cite{PartIII} ergodic coefficients and operators of any
-odd order; Part IV \cite{PartIV} coefficients that decay; and Part V \cite{PartV} what $\xi$ at one point determines, double
-commutation and solitons.
+odd order; Part IV \cite{PartIV} coefficients that decay; Part V \cite{PartV} what $\xi$ at one point determines, double
+commutation and solitons; and Part VII \cite{PartVII} ergodic coefficients of odd order.
 
 \medskip
 \noindent\textbf{What is known, and what was not checked.} Badanin and Korotyaev \cite{BK1,BK3} studied this operator
@@ -126,7 +129,8 @@ operator and for periodic coefficients; Section~\ref{sec:avg} averages over a pe
 three-point eigenvalues and their trace formulas; and Section~\ref{sec:nsa} the non-self-adjoint case.
 
 \section{Finite-gap and periodic coefficients}\label{sec:fg}
-For algebro-geometric coefficients the companion paper gives the contribution of one sheet,
+For algebro-geometric coefficients, take $\operatorname{Im}\lambda>0$ and $z=-i\lambda$ on a simple
+fibre. The companion paper gives the contribution of one sheet,
 \[
 f=\frac{F_m(z,x)\,y+\alpha_m(z,x)}{\partial\mathcal F/\partial y},
 \]
@@ -134,7 +138,7 @@ and the diagonal Green's function of $L_3-z$ is the sum of $f$ over the sheets o
 decays at $+\infty$ \cite[Theorem 4.1]{Dpaper}. Since $\sum y^k/\mathcal F_y=0$ over the three sheets for $k=0,1$,
 this sum is $-f(z,y_+)$, where $y_+$ belongs to the one sheet on which the solution grows at $+\infty$. Here, as
 everywhere in this paper, the spectral parameter is the last argument of a Green's function; \cite{Dpaper} writes
-$G(z,x,x)$ for $G_{L_3}(x,x,z)$. For $H=iL_3$ and $z=-i\lambda$,
+$G(z,x,x)$ for $G_{L_3}(x,x,z)$. For $H=iL_3$ this gives
 \begin{equation}\label{eq:GH}
 G_H(x,x,\lambda)=-i\,G_{L_3}(x,x,z)=i\,\frac{F_m(z,x)\,y_++\alpha_m(z,x)}{\mathcal F_y(z,y_+)} .
 \end{equation}
@@ -146,7 +150,7 @@ Let $q_1$ and $p$ be real, smooth and of period $1$. A Floquet solution of $H\ps
 $\psi(x+1)=\rho\,\psi(x)$; the multipliers $\rho$ are the eigenvalues of the monodromy matrix $\mathbf M(\lambda)$. Badanin
 and Korotyaev \cite{BK3} show that the spectrum of $H$ is $\R$, with multiplicity one or three. Let
 $\mathfrak S_3\subset\R$ be the open set of all $\lambda$ at which the three multipliers are distinct and of modulus
-one. Proposition~\ref{prop:g1}(ii) is a case of part (iii) of the following statement.
+one. Limits of solution lines below use local continuous choices of nonzero jets at a fixed base point.
 
 \begin{proposition}\label{prop:per}
 \begin{enumerate}
@@ -157,7 +161,7 @@ outside the unit circle, and $\chi_+$ the Floquet solution at $\bar\lambda$ whos
 \[
 G_H(x,x',\lambda)=\frac{i\,\psi_-(x)\,\overline{\chi_+(x')}}{B(\psi_-,\chi_+)},\qquad x\le x' .
 \]
-\item[(iii)] Let $\lambda\in\mathfrak S_3$. Exactly one Floquet solution $\psi$ at $\lambda$ has $B(\psi,\psi)>0$.
+\item[(iii)] Let $\lambda\in\mathfrak S_3$. Up to a scalar, exactly one Floquet solution $\psi$ at $\lambda$ has $B(\psi,\psi)>0$.
 It has no zeros, and for every $x$
 \[
 G_H(x,x,\lambda+i0)=\frac{i\,|\psi(x)|^2}{B(\psi,\psi)},\qquad \xi(\lambda,x)=\tfrac12 .
@@ -178,18 +182,17 @@ $e^{ik}$ with $k^3=\lambda$, and exactly one $k$ has negative imaginary part.
 $i\,B(g,v)'=\overline{v(x')}\,\delta_{x'}$. For $x>x'$ both $g$ and $v$ decay, so $B(g,v)=0$ there, and
 $B(g,v)=i\,\overline{v(x')}$ for $x<x'$. For $x<x'$ the function $g$ decays at $-\infty$, so by (i) it is a multiple
 $c\,\psi_-$ of $\psi_-$, and $c\,B(\psi_-,\chi_+)=i\,\overline{\chi_+(x')}$.
+The pairing is nonzero by Lemma~I.\ref{I-lem:weyl}(iii).
 
 (iii) The Floquet solutions $\psi_1,\psi_2,\psi_3$ at $\lambda$ satisfy $B(\psi_j,\psi_k)(x+1)=\rho_j\bar\rho_k
 B(\psi_j,\psi_k)(x)$, and $\rho_j\bar\rho_k=\rho_j/\rho_k\ne1$ for $j\ne k$. So they are orthogonal for $B$, and
 by the signature of $B$ exactly one of the numbers $B(\psi_j,\psi_j)$ is positive and two are negative. As
 $\lambda'\to\lambda$ from the upper half plane, the multiplier of $\psi_-(\cdot,\lambda')$ tends to some $\rho_j$, and
 by (i) that of $\chi_+(\cdot,\bar\lambda')$ tends to $1/\bar\rho_j=\rho_j$. The multipliers are simple, so both
-solutions tend to multiples of $\psi_j$, and (ii) gives $G_H(x,x,\lambda+i0)=i|\psi_j(x)|^2/B(\psi_j,\psi_j)$. This is
-analytic in $\lambda\in\mathfrak S_3$ and purely imaginary, and $\operatorname{Im}G_H\ge0$, so
-$B(\psi_j,\psi_j)>0$. If $\psi_j(x)$ vanished at some $\lambda_0\in\mathfrak S_3$, then $h=-iG_H(x,x,\cdot+i0)\ge0$
-would have a zero of even order there. But $-1/G_H$ is a Herglotz function with boundary values $i/h$, and the
-density $1/(\pi h)$ of its measure must be locally integrable. So $\psi_j(x)\ne0$, and
-$\xi=\frac1\pi\arg G_H=\frac12$.
+solution lines tend to the line of $\psi_j$. By Lemma~I.\ref{I-lem:weyl}(i),
+$B(\psi_-,\psi_-)>0$, so $B(\psi_j,\psi_j)\ge0$ by continuity and hence it is positive.
+At a zero of any solution $u$ we have $B(u,u)=-|u'|^2\le0$. Thus $\psi_j$ never vanishes,
+and (ii) gives the stated positive imaginary boundary value and $\xi=\tfrac12$.
 \end{proof}
 
 On $\mathfrak S_3$ the spectral measure of $G_H(x,x,\cdot)$ has the density $|\psi(x)|^2/(\pi B(\psi,\psi))$. For
@@ -202,9 +205,11 @@ as $k^3-ck-d$, and
 \[
 G_H(\lambda)=\frac1{2\pi}\int_\R\frac{dk}{k^3-ck-d-\lambda}=i\sum_{j}\frac1{3k_j^2-c},
 \]
-summed over the roots of $k^3-ck=d+\lambda$ in the upper half plane; for $\lambda+i0$ a real root counts if and only
-if $3k^2>c$. If $c>0$, then $\mathfrak S_3=\bigl(-d-2(c/3)^{3/2},-d+2(c/3)^{3/2}\bigr)$, where $\xi=\frac12$ as
-Proposition~\ref{prop:per}(iii) requires; if $c\le0$, the spectrum has multiplicity one everywhere.
+summed over the roots of $k^3-ck=d+\lambda$ in the upper half plane; at a real energy with simple roots a real root counts for $\lambda+i0$
+if and only if $3k^2>c$. If $c>0$, the open band of multiplicity three is
+$(-d-2(c/3)^{3/2},-d+2(c/3)^{3/2})$. Here $\xi=\frac12$ by the residue formula.
+For $\mathfrak S_3$ one must also exclude collisions $k_j-k_l\in2\pi\mathbb Z$ for $j\ne l$,
+since the multipliers are $e^{ik_j}$. If $c\le0$, the spectrum has multiplicity one almost everywhere.
 Theorem~I.\ref{I-thm:trace} gives the limits $\frac23d$ and $\frac14c$.
 
 \begin{status}
@@ -252,48 +257,41 @@ real; for $|\lambda|>\lambda_c$ one root is real and two are complex conjugate.
 In this situation, for every $x\in\R$:
 \begin{enumerate}
 \item[(i)] $G_H(x,x,\lambda)=i\,(y_+-W(x))/(3y_+^2-\frac{g_2}4)$ for $\operatorname{Im}\lambda>0$.
-\item[(ii)] $\xi(\lambda,x)=\frac12$ for $0<|\lambda|<\lambda_c$.
-\item[(iii)] $\xi(-\lambda,x)=1-\xi(\lambda,x)$.
+\item[(ii)] $\xi(\lambda,x)=\frac12$ for $|\lambda|<\lambda_c$.
+\item[(iii)] $\xi(-\lambda,x)=1-\xi(\lambda,x)$ almost everywhere.
 \item[(iv)] As $\lambda\to+\infty$, $\xi(\lambda,x)=\frac56+\frac{\sqrt3}{6\pi}\,q_1(x)\,\lambda^{-2/3}+o(\lambda^{-2/3})$.
-\item[(v)] The band $(-\lambda_c,\lambda_c)$ is the part of the spectrum of multiplicity three in the sense of Badanin and Korotyaev \cite{BK3}: there all three Floquet multipliers have modulus one, outside it exactly one.
+\item[(v)] The band $(-\lambda_c,\lambda_c)$ is the part of the spectrum of multiplicity three in the sense of Badanin and Korotyaev \cite{BK3}: all three Floquet multipliers have modulus one for $|\lambda|\le\lambda_c$, and exactly one does for $|\lambda|>\lambda_c$, counting algebraic multiplicity.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-(i) is \eqref{eq:GH}. (ii) For real $\lambda$ with $0<|\lambda|<\lambda_c$ all three $y$ are real, so the
-boundary value of the right side of (i) is purely imaginary. It is not zero: $y_+=W(x)$ would give
-$-4\lambda^2=R(W)=W'^2\ge0$. Since $G_H$ is a Herglotz function, $\operatorname{Im}G_H\ge0$, so $G_H(x,x,\lambda+i0)\in
-i(0,\infty)$ and $\xi=\frac12$. (iii) Since $q_0=0$, $L_3$ has real coefficients, so $\overline{G_{L_3}(z)}=G_{L_3}(\bar
-z)$; with $z=-i\lambda$ this gives $G_H(-\bar\lambda)=-\overline{G_H(\lambda)}$.
-(iv) By \cite[Theorem 6.3]{Dpaper}, $G_H(x,x,i\tau)/G_0(i\tau)\to1$ as $\tau\to+\infty$, and
-$G_0(i\tau)=\frac i3\tau^{-2/3}$. By (i), $G_H=\frac i{3y_+}(1+O(y_+^{-1}))$, so at $\lambda=i\tau$ the root $y_+$ is
-the positive one. For large $|\lambda|$ the three roots of $R(y)=-4\lambda^2$ are distinct, and $y_+$ depends
-continuously on $\lambda$ in the closed upper half plane, because exactly one Floquet solution grows at $+\infty$
-(Proposition~\ref{prop:per}(i)). Hence $y_+=(-i\lambda)^{2/3}(1+O(\lambda^{-4/3}))$ with the principal branch, which
-is $\lambda^{2/3}e^{-i\pi/3}(1+O(\lambda^{-4/3}))$ for $\lambda\to+\infty$. Then (i) gives
-\[
-\pi\xi=\arg G_H=\frac\pi2-\arg y_+-\operatorname{Im}\frac{W}{y_+}+O(\lambda^{-4/3})
-=\frac{5\pi}6-\frac{\sqrt3}2\,W\lambda^{-2/3}+O(\lambda^{-4/3}),
-\]
-and $W=-\frac13q_1$. So the remainder in (iv) is $O(\lambda^{-4/3})$. The constant $\frac{\sqrt3}{6\pi}$ is also
-the first-order term in $c$ of $\frac1\pi\arg\frac1{2\pi}\int_\R\frac{dk}{k^3-ck-\lambda}$, the case of a constant
-$q_1=c$.
+(i) This is \eqref{eq:GH} on simple fibres. For $\lambda=i\tau$, $\tau>0$, the selected root
+is the largest real root, lying above $e_1$. Indeed, for large $\tau$ the asymptotic
+$G_H\sim i\tau^{-2/3}/3$ selects $y_+\sim\tau^{2/3}$, and this root stays simple down to
+$\tau=0$ since $R$ is strictly increasing on $[e_1,\infty)$. The only multiple fibre in the
+open upper half-plane comes from the local maximum of $R$, where the other two roots meet.
+The formula thus extends there by continuity.
 
-(v) The Floquet solution of $L_3\psi=z\psi$ on the sheet $y$ satisfies $P_2\psi=y\psi$ with $P_2=\partial^2-2W$, that
-is, the Lam\'e equation $-\psi_{xx}+2W\psi=-y\psi$. Its multiplier has modulus one exactly when $-y$ lies in the
-spectrum of the Hill operator $-\partial^2+2\wp(x+\omega_3)$, which is $[-e_1,-e_2]\cup[-e_3,\infty)$, the band
-edges $-e_j$ belonging to the periodic or antiperiodic eigenfunctions $(W-e_j)^{1/2}$ \cite{MW}. So the
-multiplier of the sheet $y$ has modulus one exactly when $y$ is real and $P(y)=4(y-e_1)(y-e_2)(y-e_3)\le0$. For
-real $\lambda$ every real root of $P(y)=-4\lambda^2$ has this property, and a root that is not real does not. When
-the three roots are distinct, the three sheets give three independent solutions. So the number of multipliers of
-modulus one is the number of real roots: three for $|\lambda|<\lambda_c$ and one for $|\lambda|>\lambda_c$.
+(ii) For $|\lambda|<\lambda_c$ the root continuing from $y_+(0)=e_1$ is the largest of
+the three distinct real roots. It lies strictly above $e_2\ge W(x)$, and $R'(y_+)>0$.
+Thus (i) gives a positive imaginary boundary value, including at zero.
+(iii) Real coefficients of $L_3$ give $G_H(-\bar\lambda)=-\overline{G_H(\lambda)}$.
+(iv) This follows from Corollary~I.\ref{I-cor:xi}(ii), with error $O(\lambda^{-4/3})$.
+
+(v) For distinct roots, translation by $2\omega_1$ preserves each eigenline of the commuting
+operator $P_2=\partial^2-2W$. On a line with real $y$, $B$ is nondegenerate by
+Lemma~\ref{lem:Q}(ii) below, since it pairs that line orthogonally with the other two.
+Translation preserves $B$, so the multiplier has modulus one. Conversely, if the multiplier
+has modulus one, integrating $-\psi''+2W\psi=-y\psi$ against $\bar\psi$ over a period cancels
+the boundary term and gives $y\in\R$. The root count proves the assertion away from
+$\pm\lambda_c$. Continuity of the multiset of multipliers from inside the band gives the endpoint claim.
 \end{proof}
 
 So $\xi$ is \emph{not} piecewise constant, unlike the $\xi$-function of a finite-gap Schr\"odinger operator. It equals
 $\frac12$ on the band $(-\lambda_c,\lambda_c)$, where the three $y$ are real, jumps at its ends to
 the values $0$ (on the left) and $1$ (on the right; Proposition~\ref{prop:sheets}(iv)), and outside the band it is
-real analytic in $\lambda$, depends on $x$, and tends to the free values. The Dirichlet divisor plays no role on the real axis: its points $y=W(x)$ lie over
-$\lambda=\pm\frac i2W'(x)$.
+real analytic in $\lambda$, depends on $x$, and tends to the free values. The points with $y=W(x)$ lie over $\lambda=\pm\frac i2W'(x)$.
+When $W'(x)=0$ they project to zero but lie off the selected sheet.
 
 \begin{status}
 (i)--(iii) proved above; (i)--(iv) tested by \texttt{spectral/checks/check\_xi\_m2.py}: the Green's function from
@@ -304,10 +302,11 @@ values of $x$, approaching it as $\lambda$ grows. The sign of the projector form
 which checks the Lam\'e bands at 93 values of $E$ and, at eight values of $\lambda$, compares the moduli of the three
 multipliers of $L_3$ with those of the Hill multipliers at $E=-y_j$: all equal to one on the band; outside it, one
 equal to one and the other two equal to the Hill multipliers of the two non-real $y_j$ (for example $0.3013$ and
-$3.3189$ at $\lambda=1.5$). The proof of (iv) uses Theorem 6.3 of \cite{Dpaper} on the positive imaginary axis, and
-the proof of (v) the classical spectrum of the Lam\'e operator \cite{MW}. Part (iv) is now a case of Corollary~I.\ref{I-cor:xi}, which holds for all smooth bounded
-$q_1,q_0$ and gives the remainder $O(\lambda^{-4/3})$ with its coefficient; part (ii) is the case $m=2$ of
-Proposition~\ref{prop:Q}, which holds in any genus.
+$3.3189$ at $\lambda=1.5$). The first script also tests the selected sheet at both turning points
+using $\lambda=10^{-5}i$ and the moduli of all multipliers at both band edges (tolerance $10^{-5}$).
+For the classical Hill operator see \cite{MW}.
+The proof of (v) uses the conserved form and integration by parts. Part (ii) is also the case
+$m=2$ of Proposition~\ref{prop:Q}.
 \end{status}
 
 \subsection*{A commuting operator: any genus}
@@ -343,13 +342,15 @@ $Qu$ and $v$: $iB(Qu,v)=\int\bigl((H-\lambda)(\theta Qu)\bigr)\bar v\,dx$. The d
 $\int\bigl((H-\lambda)h\bigr)\bar v\,dx$ with $h=Q(\theta u)-\theta Qu$, which has compact support, and this integral is
 $\int h\,\overline{(H-\bar\lambda)v}\,dx=0$. (ii) follows from (i). (iii) $B$ is a nondegenerate pairing of
 $\ker(H-\lambda)$ with $\ker(H-\bar\lambda)$, and by (i) the two restrictions of $Q$ are adjoint to each other for it.
-(iv) If $u$ is a solution that is square integrable near $-\infty$, so are its derivatives, by the estimate in the proof
-of Lemma~I.\ref{I-lem:weyl} applied to the differentiated equation; so $Q$ maps $N_-(\lambda)$ to itself, and likewise
+(iv) For $u\in N_-(\lambda)$ the estimate in Lemma~I.\ref{I-lem:weyl} gives square integrability
+of the first three derivatives near $-\infty$. Differentiating the equation expresses each higher
+derivative in terms of lower ones with bounded coefficients. Thus $Q$ preserves $N_-(\lambda)$ and likewise
 $N_+(\bar\lambda)$. Both have dimension one, and $B(\psi_-,\chi_+)\ne0$. Now use (ii).
 \end{proof}
 
-Let $\mathfrak S_3^Q$ be the set of real $\lambda$ at which the three eigenvalues $\eta$ are real and distinct. It is
-bounded by real roots of the discriminant of the curve, so it is a finite union of open intervals.
+Let $\mathfrak S_3^Q$ be the set of real $\lambda$ at which the three eigenvalues $\eta$ are real and distinct. It is a finite
+union of open intervals, since it is the positivity set of a polynomial discriminant. If that
+discriminant vanishes identically the set is empty.
 
 \begin{proposition}\label{prop:Q}
 Let $\lambda\in\mathfrak S_3^Q$, and let $\psi_1,\psi_2,\psi_3$ be the eigenfunctions of $Q$ in $\ker(H-\lambda)$.
@@ -371,9 +372,8 @@ Lemma~I.\ref{I-lem:weyl}(iv), and it spans $N_-(\lambda')$ by the proof of Lemma
 $\mathcal J(x,\lambda')$; by continuity its eigenvalue is $\eta_j(\lambda')$ with the same $j$ in a half disc around
 $\lambda$, and $\chi_+$ has the eigenvalue $\eta_j(\bar\lambda')$. The eigenvalues are simple, so as $\lambda'\to\lambda$
 both Weyl solutions tend to multiples of $\psi_j$, and Lemma~I.\ref{I-lem:weyl}(iii) gives
-$G_H(x,x,\lambda+i0)=i|\psi_j(x)|^2/B(\psi_j,\psi_j)$. The rest is as in the proof of
-Proposition~\ref{prop:per}(iii): the imaginary part is nonnegative, so $B(\psi_j,\psi_j)>0$, and a zero of $\psi_j(x)$
-would contradict the Herglotz property of $-1/G_H$.
+$G_H(x,x,\lambda+i0)=i|\psi_j(x)|^2/B(\psi_j,\psi_j)$. As in Proposition~\ref{prop:per}(iii), the limit line is
+nonnegative for $B$, hence positive by (i). At a zero one would have $B(\psi_j,\psi_j)=-|\psi_j'|^2\le0$.
 \end{proof}
 
 With \eqref{eq:GH}: on $\mathfrak S_3^Q$ the sheet $y_+$ is the one whose eigenfunction is positive for $B$, and
@@ -420,8 +420,8 @@ $\{|\lambda|>R_1,\ \operatorname{Im}\lambda>0\}$ is simply connected, and on it 
 series at infinity in powers of $\lambda^{-1/n}$ for some $n$, which converges for $|\lambda|>R_1$ up to the real axis.
 Along $\lambda=iy$ the same function has the asymptotic expansion of Theorem~I.\ref{I-thm:boundary}(iv) in powers of
 $\zeta_+^{-1}$, and asymptotic expansions are unique; so the Puiseux series is that expansion, and $G_H/G_0$ is a
-convergent series in $\kappa^{-1}$ with leading term $1$. Take $R\ge R_1$ with $|G_H/G_0-1|<\frac12$ for
-$|\lambda|\ge R$. Then $\log(G_H/G_0)$ is a convergent series in $\kappa^{-1}$, and its coefficients are the $d_j$.
+convergent series in $\kappa^{-1}$ with leading term $1$. Take $R\ge R_1$ large enough that this power series differs from $1$ by
+less than $\frac12$ on the full disc $|\kappa^{-1}|\le R^{-1/3}$. Then $\log(G_H/G_0)$ is a convergent series in $\kappa^{-1}$, and its coefficients are the $d_j$.
 On the real axis its imaginary part is $\pi(\xi-\xi_0)$: both are continuous on the closed region by
 Corollary~I.\ref{I-cor:xi}(ii), they differ by a constant multiple of $2\pi$, and both are small for large $|\lambda|$.
 \end{proof}
@@ -478,8 +478,8 @@ and
 =\frac1{2\pi}\sum_{k=1}^3\frac{\psi_k(x)\overline{\psi_k(x')}}{|B(\psi_k,\psi_k)|} .
 \]
 \item[(iii)] On each interval of $\R\setminus\Lambda$ choose the eigenfunctions of (i) and (ii) continuous in
-$\lambda$, with $|B|=1$: on $\mathfrak S_1^Q$ let $\psi_1=\varphi$ and $n(\lambda)=1$, on $\mathfrak S_3^Q$ let
-$n(\lambda)=3$. For $f\in L^2(\R)$ with compact support let $\hat f_k(\lambda)=\int_\R\overline{\psi_k(x,\lambda)}f(x)\,dx$,
+$\lambda$, using $\psi_1=\varphi$ and $n(\lambda)=1$ on $\mathfrak S_1^Q$, and $n(\lambda)=3$ on
+$\mathfrak S_3^Q$. Normalize just these $n(\lambda)$ functions by $|B(\psi_k,\psi_k)|=1$. For $f\in L^2(\R)$ with compact support let $\hat f_k(\lambda)=\int_\R\overline{\psi_k(x,\lambda)}f(x)\,dx$,
 $k\le n(\lambda)$. Then for such $f$, $g$ and every Borel set $\Delta\subset\R\setminus\Lambda$,
 \[
 \langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\sum_{k=1}^{n(\lambda)}\overline{\hat f_k(\lambda)}\,\hat
@@ -625,7 +625,7 @@ and, for the roots $\mu_1(x),\dots,\mu_{d-2}(x)$ of $\mathcal M$, with multiplic
 A point $\mu$ with $\mathcal E(\mu)\ne0$ is a root of $\mathcal M(\cdot,x)$ if and only if an eigenfunction of $Q$ in $\ker(H-\mu)$ or
 in $\ker(H-\bar\mu)$ vanishes at $x$.
 \item[(iii)] Let $\lambda\in\mathfrak S_3^Q$. Then $\mathcal G(P_k,x)=i\,|\psi_k(x)|^2/B(\psi_k,\psi_k)$ for the three
-eigenfunctions of Proposition~\ref{prop:Q}: one value in $i[0,\infty)$, which is $G_H(x,x,\lambda+i0)$, and two in
+eigenfunctions of Proposition~\ref{prop:Q}: one value in $i(0,\infty)$, which is $G_H(x,x,\lambda+i0)$, and two in
 $-i[0,\infty)$. Let $\lambda\in\mathfrak S_1^Q$ and $G=G_H(x,x,\lambda+i0)$. Then the values of $\mathcal G$ on the
 sheets of $\psi$, $\chi$ and $\varphi$ of Proposition~\ref{prop:res}(i) are
 \[
@@ -721,11 +721,12 @@ fields are $\C(\lambda,\mathcal G)$.
 
 So the picture for coefficients with a commuting operator is this. On the spectrum of multiplicity three,
 $\xi=\frac12$. At the right end of each of its bands $\xi$ jumps to $1$, and at the left end to $0$, under the
-conditions of (iv), as it does for a finite-gap Schr\"odinger operator. On a bounded interval of multiplicity one
-between two bands, $\xi$ then goes continuously from $1$ to $0$, and it does not take these values inside the
-interval unless the bounded solution vanishes at $x$ (Proposition~\ref{prop:res}(i)): the jump of the Schr\"odinger
-case at the Dirichlet eigenvalue is replaced by a continuous transition. On the two unbounded intervals, to the
-right and to the left of all the bands, $\xi$ goes from $1$ to $\frac56$ and from $\frac16$ to $0$. The points
+conditions of (iv), as it does for a finite-gap Schr\"odinger operator. On a component of $\mathfrak S_1^Q$ between two such bands,
+$\xi$ therefore goes continuously from $1$ to $0$ provided $G_H(x,x,\lambda+i0)$ does not vanish
+in the component. Indeed its argument is then continuous in $[0,\pi]$. It lies in $(0,\pi)$ wherever
+$\varphi(x)\ne0$ by Proposition~\ref{prop:res}(i). At a zero of the boundary value this reasoning
+does not give continuity. On the unbounded components the limits at infinity are the free values.
+The points
 $\mu_j(x)$, the counterparts of the Dirichlet eigenvalues, are in general not real; by
 (ii) and Theorem~I.\ref{I-thm:higher} their power sums are the regularized moments of $\xi$,
 \[
@@ -744,13 +745,18 @@ In the companion paper, for $Q=i^mP_m$ and a nonsingular curve, the product of $
 $\Delta\Delta^*$ up to a sign, where the roots of the polynomials $\Delta$ and $\Delta^*$ in $z$ are the projections of the
 divisors $\mathcal D(x)$ of zeros of $\psi_P(x)$ and $\mathcal D^*(x)$ of zeros of the dual eigenfunction
 \cite[Proposition 4.3, Theorem 4.4]{Dpaper}; and the sum of the three values is zero \cite[Theorem 4.1]{Dpaper}. What
-(i) adds for the self-adjoint case is that $\mathcal D^*(x)=\tau\mathcal D(x)$: the zeros of $\mathcal G(\cdot,x)$
-are the $g$ points of $\mathcal D(x)$ and their images under $\tau$, and the $\mu_j(x)$ are their projections. In the
+(i) gives in the self-adjoint case extends across ramification. For a local nonvanishing holomorphic
+right frame $w(P)$, the row $w(\tau P)^*\mathbf B(x)$ is a nonvanishing holomorphic left frame
+by Lemma~\ref{lem:Q}(i). Its last coordinate is $\overline{w_1(\tau P)}$, so
+$\mathcal D^*(x)=\tau\mathcal D(x)$ with orders. By \cite[Theorem 4.4]{Dpaper} the finite zero
+divisor of $\mathcal G(\cdot,x)\,d\lambda$ is $\mathcal D(x)+\tau\mathcal D(x)$, with projections
+$\mu_j(x)$. The scalar function can have a different order at ramification because $d\lambda$ vanishes. In the
 genus-one example of Proposition~\ref{prop:g1} these are the two points over $\lambda=\pm\frac i2W'(x)$.
 
 Part (v) bears on the question of Proposition~V.\ref{V-prop:onepoint}, what $\xi(\cdot,x_0)$ at one point determines. It
-determines the curve, up to a birational map that preserves $\lambda$, and on it the divisor
-$\mathcal D(x_0)+\tau\mathcal D(x_0)$ as a whole. It does not determine which $g$ of the $2g$ points form
+determines the curve up to a birational map preserving $\lambda$. In the nonsingular setting just
+described, the induced isomorphism of smooth projective models preserves $\mathcal G\,d\lambda$,
+hence its entire zero divisor $\mathcal D(x_0)+\tau\mathcal D(x_0)$. It does not determine which $g$ of the $2g$ points form
 $\mathcal D(x_0)$: the reflection about $x_0$ exchanges $\mathcal D(x_0)$ and $\tau\mathcal D(x_0)$, because
 $u\mapsto\overline{u(2x_0-\cdot)}$ takes $\psi_P$ to the eigenfunction at $\tau P$ of the reflected operators. For
 $Q=i^mP_m$, a nonsingular curve $y^3+S_my-T_m=0$ and a nonspecial divisor $\mathcal D(x_0)$ determine $q_1$ and $p$
@@ -896,7 +902,7 @@ $(\rho_1-\rho_3)(\rho_2-\rho_3)=e^{-i\theta}\bigl(2\cos3\theta-r-\frac1r\bigr)$,
 (ii) Let $u$ be a Floquet solution at $\lambda$ with the multiplier $\rho$, and $v$ one at $\bar\lambda$ with the
 multiplier $\rho'$. By (I.\ref{I-eq:lagrange}), $B(u,v)$ is constant, and $B(u,v)(x+1)=\rho\bar\rho'B(u,v)(x)$; so
 $B(u,v)=0$ unless $\rho'=1/\bar\rho$. This is the statement of Lemma~\ref{lem:Q}(ii) with multipliers in place of the
-eigenvalues of $Q$, and the first paragraph of the proof of Proposition~\ref{prop:sheets}(i) applies word for word:
+eigenvalues of $Q$, and the projection argument in Proposition~\ref{prop:sheets}(i) applies:
 $u\mapsto\psi_P\,B(u,\psi_{\tau P})/B(\psi_P,\psi_{\tau P})$ is the eigenprojection, which gives the third formula, then
 the second, and the first from $\sum_k\Pi_{P_k}=1$. For $\operatorname{Im}\lambda>0$ the only multiplier at $\bar\lambda$
 inside the unit circle is $1/\bar\rho_-$, so $\chi_+=\psi_{\tau P_-}$, and Proposition~\ref{prop:per}(ii) with $x'=x$
@@ -931,7 +937,8 @@ and up to the real axis except at $e$, by (iii).
 
 So the picture of $\xi$ described after Proposition~\ref{prop:sheets} holds for every smooth periodic pair $q_1$, $p$:
 $\xi=\frac12$ on the bands of multiplicity three, with the limits $1$ and $0$ outside their right and left ends
-(under the conditions of (iv)), and a continuous transition in between. What is different is that
+(under the conditions of (iv)), and a continuous transition on any intervening component of
+$\mathfrak S_1$ where the boundary Green's function stays nonzero. What is different is that
 $\mathcal F_{\mathbf M}$ is not a polynomial in $\lambda$, and that $\mathcal N(\cdot,x)$, whose zeros are the
 counterparts of the points $\mu_j(x)$, is an entire function and not a polynomial of known degree. Its zeros are the eigenvalues of a three-point problem
 and their conjugates; how many lie in the discs $|\lambda|<R_m$, and their power sums, are given in
@@ -1023,7 +1030,7 @@ Proposition~\ref{prop:res}(ii), word for word.
 
 (iii) By (i) and (ii), $G_H(x,x',\cdot)$ extends continuously to $\{\operatorname{Im}\lambda\ge0\}$ near every compact
 subset of $\R\setminus\Lambda$, locally uniformly in $(x,x')$, and the difference of the extension and its adjoint
-is $\frac1{2\pi}\sum_{k\le n(\lambda)}\psi_k(x)\overline{\psi_k(x')}$ in the normalization $|B(\psi_k,\psi_k)|=1$.
+divided by $2\pi i$ is $\frac1{2\pi}\sum_{k\le n(\lambda)}\psi_k(x)\overline{\psi_k(x')}$ in the normalization $|B(\psi_k,\psi_k)|=1$.
 From here the proofs of Theorem~I.\ref{I-thm:ac}(vi) and of Proposition~\ref{prop:res}(iii) apply without change; they
 use nothing else. This gives the formula for $E(\Delta)$, the unitary map on the range of $E(\R\setminus\Lambda)$, and
 the fact that the singular part of $E$ lives on the finite set $\Lambda$, so that it consists of eigenvalues. But
@@ -1091,10 +1098,10 @@ in the Herglotz representation of $\langle G_H(\cdot,\cdot,\lambda)\rangle$.
 \]
 \item[(ii)] For real $\lambda_1<\lambda_2$,
 $\nu\bigl((\lambda_1,\lambda_2)\bigr)=-\frac1\pi\lim_{\varepsilon\downarrow0}\operatorname{Im}\bigl(w(\lambda_2+i\varepsilon)-w(\lambda_1+i\varepsilon)\bigr)$.
-\item[(iii)] Let $\Lambda$ be the discrete set of real $\lambda$ at which two multipliers coincide. Off $\Lambda$,
+\item[(iii)] Let $\Lambda$ be the finite set of real $\lambda$ at which two multipliers coincide. Off $\Lambda$,
 $w$ extends continuously to the real axis, and the Lyapunov exponent $\gamma(\lambda)=\operatorname{Re}w(\lambda+i0)$
 is zero where the three multipliers have modulus one and positive where only one has: then $e^\gamma$ is the
-largest modulus of a multiplier. So the spectrum of multiplicity three is the set where $\gamma$ vanishes.
+largest modulus of a multiplier. Thus off $\Lambda$ the spectrum of multiplicity three is the set where $\gamma$ vanishes.
 \item[(iv)] The branch of $w$ can be chosen so that, for every $N\ge4$, as $|\lambda|\to\infty$ with
 $\operatorname{Im}\lambda\ge0$,
 \[
@@ -1128,9 +1135,15 @@ By Lemma~I.\ref{I-lem:weyl}(iii), $\int_0^1G_H(x,x,\lambda)\,dx=i\int_0^1\psi\ba
 $[\lambda_1,\lambda_2]+i\varepsilon$ gives $\frac1\pi\int_{\lambda_1}^{\lambda_2}\operatorname{Im}\langle
 G_H(\lambda+i\varepsilon)\rangle\,d\lambda=-\frac1\pi\operatorname{Im}\bigl(w(\lambda_2+i\varepsilon)-w(\lambda_1+i\varepsilon)\bigr)$,
 and by the Stieltjes inversion formula the left side tends to
-$\nu((\lambda_1,\lambda_2))+\frac12\nu(\{\lambda_1\})+\frac12\nu(\{\lambda_2\})$. The measure $\nu$ has no atoms: an
-atom would be an atom of the spectral measure of $G_H(x,x,\cdot)$ for some $x$, hence an eigenvalue of $H$, and a
-periodic $H$ has none (the remark after Proposition~\ref{prop:res}, and Proposition~\ref{prop:perres}(iii)).
+$\nu((\lambda_1,\lambda_2))+\frac12\nu(\{\lambda_1\})+\frac12\nu(\{\lambda_2\})$. To see directly that $\nu$ has no atoms,
+fix $a\in\R$. Even at a collision $\rho_-$ has a nonzero limit from above. Indeed the roots
+near $a$ lie in arbitrarily small disjoint discs about the distinct roots at $a$, all nonzero,
+and the continuous branch stays in one disc on a connected upper half-disc.
+Thus $w$ has a finite limit, using a local logarithm. Cauchy's estimate on the circle of radius
+$\varepsilon/2$ about $a+i\varepsilon$, after subtraction of this limit, gives
+$\varepsilon w'(a+i\varepsilon)=o(1)$. By (i) the atom
+$\nu(\{a\})=\lim_{\varepsilon\downarrow0}\varepsilon\operatorname{Im}\langle G_H(a+i\varepsilon)\rangle$
+therefore vanishes.
 
 (iii) Near a real $\lambda\notin\Lambda$ the multipliers are distinct analytic functions in a whole disc, and $\rho_-$
 is one of them on the half disc, so it extends analytically across the real axis and $|\rho_-(\lambda+i0)|\ge1$. If
@@ -1143,7 +1156,8 @@ solution, so $\rho_-(\lambda+i0)$ is the multiplier of modulus greater than one.
 \frac{dw}{d\zeta}=-3i\zeta^2\langle G_H\rangle=\sum_{k=2}^N\langle a_k\rangle\zeta^{2-k}+O(\zeta^{1-N}),
 \]
 uniformly for $\operatorname{Im}\lambda\ge0$; here $a_2=1$ and $a_3=0$. Integrating along rays gives the expansion up
-to a constant $c$. To see that $e^c=1$, use the proof of Theorem~I.\ref{I-thm:boundary}: write the jet of $\psi_-$ as $DVT_Nv$; then $v$ lies in the kernel of the projector $E_A+O(\zeta^{-N-1})$, so $v=v_1(e_1+O(\zeta^{-N-1}))$, and the
+to a constant $c$. It is the same on all rays since $d(w-\zeta)/d\zeta=O(|\zeta|^{-2})$
+and the joining arcs have length $O(|\zeta|)$. To see that $e^c=1$, use the proof of Theorem~I.\ref{I-thm:boundary}: write the jet of $\psi_-$ as $DVT_Nv$; then $v$ lies in the kernel of the projector $E_A+O(\zeta^{-N-1})$, so $v=v_1(e_1+O(\zeta^{-N-1}))$, and the
 first row of the equation gives $(\log v_1)'=\zeta+(\Lambda_N)_{11}+O(\zeta^{-N})$ with $(\Lambda_N)_{11}=O(\zeta^{-1})$.
 The matrix $DVT_N$ has period one, so $v(x+1)=\rho_-v(x)$, and
 $\log\rho_-=\zeta+\int_0^1(\Lambda_N)_{11}dx+O(\zeta^{-N})=\zeta+O(\zeta^{-1})$ modulo $2\pi i$. In the special case,
@@ -1155,8 +1169,8 @@ $-\frac5{81}\langle q_1^3\rangle-\frac59\langle p^2\rangle+\frac5{108}\langle q_
 
 For the free operator $w=\zeta_+$, and for $\lambda>0$ part (ii) gives $\nu((0,\lambda))=\lambda^{1/3}/(2\pi)$, the
 number of $k\in(0,\lambda^{1/3})$ per unit length and per $2\pi$. The coefficients $\langle a_k\rangle$ in (iv) are
-constant along every flow of the hierarchy that keeps the coefficients periodic, because such a flow is isospectral
-and so does not change the multipliers. Proposition~\ref{prop:avg} concerns the average of $G_H$; the average of
+constant along every flow of the hierarchy that keeps the coefficients periodic, because the periodic time evolution of the jets conjugates
+the monodromy matrices and hence preserves the multipliers. Proposition~\ref{prop:avg} concerns the average of $G_H$; the average of
 $\xi$ is a different quantity, since $\xi$ comes from $\log G_H$, and it is not treated here. The Lyapunov function
 of Badanin and Korotyaev \cite{BK3} is built from the monodromy matrix; it was not compared with $w$.
 
@@ -1643,7 +1657,10 @@ $s^2=t_n^2-4q_1/3$. Taking $s/t_n\to1$ selects the zero near $it_n^3$. Thus
 The quadratic terms in $q_1/t_n^2$ cancel, explaining the absence of a $t_n^{-1}$ term. In (ii) we have
 $\langle b_1\rangle\langle b_2\rangle+\langle b_4\rangle=0$, and $-i\mu_n=t_n^3-q_1t_n+q_0-\frac2{27}q_1^3t_n^{-3}+O(t_n^{-4})$;
 \texttt{check\_threepoint\_asym.py} confirms this with 50 digits from the exact equation. For estimates of both the three-point spectrum and the associated norming constants for small coefficients,
-see Badanin and Korotyaev \cite{BKdiv}. In their earlier paper, Badanin and Korotyaev
+see Badanin and Korotyaev \cite{BKdiv}. In a sequel \cite{BKinv} (abstract and introduction read on 2026-12-19) they identify the
+three-point spectrum with the projection of the pole divisor of the Floquet solutions, as McKean did, with the sheet of each pole
+given by the sign of its norming constant for small coefficients, and they solve the inverse three-point problem near zero
+coefficients; the periodic inverse problem near zero is outlined in \cite{BKcirc}. In their earlier paper, Badanin and Korotyaev
 \cite[Theorem 1.1]{BK2} prove, for the operator $\partial^3+p\partial+\partial p+q$ with real $p,q\in L^1$ (so $q_1=2p$,
 $q_0=q$, and their spectral parameter is $z$), that the eigenvalues $\mu_n$ with large $|n|$ are real and simple, and
 their (1.12), $\mu_n=\mu^0_n-2t_np_0+q_0+(\text{Fourier coefficients})+O(n^{-1/2})$ with $p_0=\langle p\rangle$, agrees
@@ -1865,7 +1882,7 @@ $q_0$ real, $H=iL_3=H_0+iq_0$, where $H_0$ is the operator of Lemma~I.\ref{I-lem
 \begin{proposition}\label{prop:nsa}
 Let $q_1$ and $q_0$ be real, smooth and bounded with all derivatives, and $H=iL_3$ on $W^{3,2}(\R)$.
 \begin{enumerate}
-\item[(i)] $H$ is closed, its spectrum lies in the strip $\inf q_0\le\operatorname{Im}\lambda\le\sup q_0$, and
+\item[(i)] $H$ is closed, its spectrum lies in the strip $\inf q_0\le\operatorname{Im}\lambda\le\sup q_0$, and outside this strip
 $\|(H-\lambda)^{-1}\|\le1/d(\lambda)$, where $d(\lambda)$ is the distance of $\operatorname{Im}\lambda$ from
 $[\inf q_0,\sup q_0]$.
 \item[(ii)] The spectrum is symmetric under $\lambda\mapsto-\bar\lambda$.
@@ -1882,7 +1899,7 @@ with a real $c_3$. So $\operatorname{Im}\lambda\to\langle q_0\rangle$ at high en
 
 \begin{proof}
 (i) $iq_0$ is bounded, so $H$ is closed on the domain of $H_0$, and $H^*=H_0-iq_0$. For $f\in W^{3,2}$,
-$\operatorname{Im}\langle(H-\lambda)f,f\rangle=\langle(q_0-\operatorname{Im}\lambda)f,f\rangle$, whose modulus is at
+$\operatorname{Im}\langle f,(H-\lambda)f\rangle=\langle f,(q_0-\operatorname{Im}\lambda)f\rangle$, whose modulus is at
 least $d(\lambda)\|f\|^2$; so $\|(H-\lambda)f\|\ge d(\lambda)\|f\|$, and the same holds for $H^*-\bar\lambda$. If
 $d(\lambda)>0$, $H-\lambda$ is injective with closed range, and the range is dense because $\ker(H^*-\bar\lambda)=0$.
 
@@ -1895,22 +1912,58 @@ Lemma~I.\ref{I-lem:weyl}. If $\rho$ is a multiplier with $|\rho|=1$, the Floquet
 derivatives, and $u_L(x)=\theta(x/L)u(x)$ with a fixed cut-off $\theta\in C_c^\infty$ satisfies
 $\|(H-\lambda)u_L\|/\|u_L\|=O(L^{-1})$, so $\lambda\in\sigma(H)$.
 
-For $|\operatorname{Re}\lambda|$ large and $|\operatorname{Im}\lambda|\le\sup|q_0|+1$, the proof of
-Theorem~I.\ref{I-thm:ac}(i) applies without change, since it uses only bounds on the coefficients: the solutions split into
-three lines, and the jets of two of them grow or decay by a factor $e^{\pm c|\lambda|^{1/3}}$ over a period, so only
-the multiplier $\rho_c$ of the central line can have modulus one. As in the proof of
-Proposition~\ref{prop:avg}(iv), $\log\rho_c=\zeta_c+\int_0^1(\Lambda_N)_{cc}\,dx+O(\zeta_c^{-N})$, where $\zeta_c$ is the
-cube root of $z=-i\lambda$ near the imaginary axis. Here $(\Lambda_N)_{cc}$ is the partial sum of the diagonal entry of
+Write $\lambda=i\zeta^3$ with $|\operatorname{Re}\zeta|<1$ and $|\operatorname{Im}\zeta|$ large.
+This covers both tails of the strip in (i), since there the root near the imaginary axis has
+$\operatorname{Re}\zeta=O(|\lambda|^{-2/3})$. In the periodic coordinates $DVT_N$ of the proof of
+Theorem~I.\ref{I-thm:boundary}, with this root first, the equation is
+\[
+ v'=(A+R_N)v,\qquad A=\zeta\Omega+\Lambda_N,\qquad
+ \Lambda_N=O(|\zeta|^{-1})\ \text{diagonal},\quad R_N=O(|\zeta|^{-N}).
+\]
+These finite algebraic changes of variables are holomorphic here for large $|\zeta|$ and use no reality
+condition. The real parts of the three diagonal entries are separated by at least $\delta|\zeta|$ for some $\delta>0$, uniformly in $x$.
+
+For each $j$ seek a line $v=v_j(e_j+h)$ with $h_j=0$ and $h$ periodic. For $k\ne j$ its equation is
+\[
+ (\partial_x-A_{kk}+A_{jj})h_k=(R_N(e_j+h))_k-h_k(R_N(e_j+h))_j .
+\]
+The inverse on periodic functions integrates from $-\infty$ if $\operatorname{Re}(A_{kk}-A_{jj})<0$
+and from $+\infty$ otherwise, with kernel $\exp\int_t^x(A_{kk}-A_{jj})$ and norm at most
+$1/(\delta|\zeta|)$ in the supremum norm. Thus the integral equation contracts the unit ball for large
+$|\zeta|$. Its iterates from zero converge locally uniformly to a holomorphic periodic graph
+$h=O(|\zeta|^{-N-1})$. The three lines are independent. Integrating
+$v_j'/v_j=A_{jj}+(R_N(e_j+h))_j$ over a period gives logarithms of their multipliers.
+Two have real parts of opposite signs and magnitude at least $\delta'|\zeta|$ for some $\delta'>0$. Only the central multiplier
+can have modulus one. Its logarithm is
+$w(\zeta)=\zeta+\int_0^1(\Lambda_N)_{cc}\,dx+O(|\zeta|^{-N})$, where $c=1$ indexes the central root $\zeta_c=\zeta$.
+Here $(\Lambda_N)_{cc}$ is the partial sum of the diagonal entry of
 $\Lambda$ that belongs to $\zeta_c$, and it is one series for all three roots: in the notation of \cite{Dpaper},
 $\zeta\mapsto\omega\zeta$ changes $\zeta\Omega+B$ into $P^{-1}(\zeta\Omega+B)P$, where $P=V^{-1}\Omega V$ is a cyclic
 permutation, and $T$, $\Lambda$ are unique, so $\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$. Hence the diagonal entry
 for the root $\omega^{j-1}\zeta$ is $\ell(\omega^{j-1}\zeta)$, where $\ell(\zeta)=\sum_k\ell_k\zeta^{-k}$ is the
 $(1,1)$ entry. The $\ell_k$ are differential polynomials in $q_0$ and $q_1$, with no reality condition, and
 $\ell_1=-\frac13q_1$, $\ell_2=-\frac13q_0-\frac16q_{1,x}$, $\ell_3=0$, $\ell_4=-\frac19q_0q_1-\frac5{54}q_1q_{1,x}$.
-Averaging over a period gives
+Taking $N\ge6$ and averaging over a period gives
 $w=\log\rho_c=\zeta_c-\frac{\langle q_1\rangle}{3\zeta_c}-\frac{\langle q_0\rangle}{3\zeta_c^2}-\frac{\langle
-q_0q_1\rangle}{9\zeta_c^4}+\frac{\langle\ell_5\rangle}{\zeta_c^5}+O(\zeta_c^{-6})$, with $\langle\ell_5\rangle=\frac1{324}\langle4q_1^3-36q_0^2-3q_{1,x}^2\rangle$ real. (For $q_0=ip$ this is the series of Proposition~\ref{prop:avg}(iv).) The spectrum is where $w=is$ with real $s$;
-inverting the series and $\lambda=i\zeta_c^3$ gives the expansion.
+q_0q_1\rangle}{9\zeta_c^4}+\frac{\langle\ell_5\rangle}{\zeta_c^5}+O(\zeta_c^{-6})$, with $\langle\ell_5\rangle=\frac1{324}\langle4q_1^3-36q_0^2-3q_{1,x}^2\rangle$ real. For $q_0=ip$ the averaged coefficients are those
+of Proposition~\ref{prop:avg}(iv), by the same periodic change of coordinates on the growing line there.
+This also gives the displayed averages for real $q_0$: replace $q_0$ by $tq_0$ in the formal coefficients
+and use polynomial identity in $t$, first for purely imaginary $t$ and then at $t=1$.
+
+For $|\operatorname{Re}\zeta|\le1/2$, Cauchy's estimate gives $w'(\zeta)=1+O(|\zeta|^{-1})$.
+For large real $|s|$, Rouch\'e's theorem on $|\zeta-is|=1/4$ gives exactly one solution
+$\zeta(s)$ of $w(\zeta)=is$, since $w-\zeta=O(|\zeta|^{-1})$. Every spectral point in the tails
+comes from such a solution by (i) and the same estimate. Conversely each solution gives a unimodular
+multiplier. The inverse is analytic, with $\zeta(s)=is+O(|s|^{-1})$ and
+$\zeta'(s)=i+O(|s|^{-1})$. Thus $\operatorname{Re}(i\zeta(s)^3)$ is strictly increasing on each tail.
+Complex conjugation of the $L_3$ equation at $\zeta^3$ gives
+$w(\bar\zeta)=\overline{w(\zeta)}$ since the normalization $w-\zeta=o(1)$ fixes the logarithm.
+Hence $\lambda(-s)=-\overline{\lambda(s)}$, and we can take $R=\operatorname{Re}\lambda(s_0)$
+for any sufficiently large $s_0$.
+
+Reverting the displayed series through $s^{-5}$ gives an approximate root with residual $O(|s|^{-6})$.
+Since $w'-1=o(1)$ throughout the disc, the root error is also $O(|s|^{-6})$.
+Substitution in $\lambda=i\zeta^3$ gives the stated expansion with error $O(|s|^{-4})$.
 \end{proof}
 
 For constant coefficients the curve is exactly $\lambda=s^3-q_1s+iq_0$, so the term in $s^{-2}$ measures the
@@ -1921,8 +1974,9 @@ q_0\rangle$, but never the strip of (i).
 (i)--(iii) added on 2026-12-16. (i), (ii) and the first statement of (iii) are proved above. The expansion in (iii)
 was first proved only in outline; on 2026-12-16 the missing step (the three diagonal entries of the formal
 diagonalization of \cite{Dpaper} are one series at the three roots) was proved by the symmetry
-$\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$, and $\ell_1,\dots,\ell_5$ were computed directly, so the detour
-through imaginary $q_0$ is no longer used. Both are checked exactly (part D of the script below, for $k\le5$). Tested by the script
+$\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$, and $\ell_1,\dots,\ell_5$ were computed directly. Part D of the script below checks the symmetry
+and the averaged coefficients through order five, and the pointwise entries through order four.
+The periodic graph construction and the analytic inversion above were added on 2026-12-19. Tested by the script
 \texttt{check\_nonselfadjoint.py} in \texttt{spectral/checks} for $q_1=2+3\cos2\pi x+\sin4\pi x$,
 $q_0=\frac12+2\cos2\pi x+\frac7{10}\sin4\pi x$ ($\langle q_0q_1\rangle-\langle q_0\rangle\langle q_1\rangle=3.35$):
 (C) exactly, the inversion of the series; (A) independent of the Floquet theory, the 355 eigenvalues with
@@ -1946,6 +2000,8 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
 \bibitem{BKdiv} A. Badanin and E. L. Korotyaev, \emph{Asymptotics of the divisor for the good Boussinesq equation}, arXiv:2409.10988v2 (2024).
+\bibitem{BKinv} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the divisor of the good Boussinesq equation}, preprint, 2026. arXiv:2601.06683.
+\bibitem{BKcirc} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the $L$-operator in the Lax pair of the Boussinesq equation on the circle}, Funct. Anal. Appl. \textbf{58} (2024), no.~3, 340--343. arXiv:2408.01873.
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
@@ -1954,6 +2010,7 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{PartIII} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, III: ergodic coefficients and operators of odd order}, draft, 2026.
 \bibitem{PartIV} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, IV: coefficients that decay: scattering, embedded eigenvalues and sum rules}, draft, 2026.
 \bibitem{PartV} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, V: the $\xi$-function at one point, double commutation and solitons}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, VII: ergodic coefficients of odd order}, draft, 2026.
 \bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.

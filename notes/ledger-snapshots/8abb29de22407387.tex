@@ -1,0 +1,31 @@
+% boussinesq_0_curves_green_sigma.tex Lemma 10.11 lem:pentagon
+Let $P$ have vertices $(-1,3),(0,0),(1,0),(2,1),(1,2)$ in that order.
+With $e=b=1/16$, the Laurent polynomial
+\[
+ p(r,u)=(1+4er)(u^2-1)+e(u^3/r-ru)-be^2r^2u
+\]
+is optimal for $P$, although its coefficient at $X=(0,1)$ vanishes.
+
+All five edge vectors are primitive, so the vertices exhaust the boundary lattice points.
+The interior lattice points are $X$, $(0,2)$ and $(1,1)$, as one sees row by row.
+At $|r|=1$, $|u|=2$ the term $u^2$
+dominates since $1+20e+10e+2be^2<4$. At $|r|=64$, $|u|=1$ divide by $eru$.
+The quotient differs from $4(u-u^{-1})-1$ by at most
+$2/(64e)+64^{-2}+64be<1$. Its real part is negative, giving order $(1,1)$ for $p$.
+
+For $X$ we prove that $p/u$ misses the nonnegative real axis on $|r|=|u|=1$.
+Write $u=c+is$, $r=d+iq$ with real coordinates. Then
+\[
+ \begin{split}
+ \tfrac12\operatorname{Im}(p/u)&=s(1+e(4+c)d)-e q(c^2+be d),\\
+ \re(p/u)&=-2e s\big((4-c)q+sd\big)-be^2(1-2q^2).
+ \end{split}
+\]
+If the imaginary part vanishes, $s=e A q$ with
+$A=(c^2+be d)/(1+e(4+c)d)$. First $|A|\le(1+be)/(1-5e)<2$,
+so $c^2\ge1-4e^2$ and hence $A\ge(1-4e^2-be)/(1+5e)>1/2$.
+Thus
+\[
+ -\re(p/u)/e^2=b+\big(2A(4-c+eAd)-2b\big)q^2\ge b .
+\]
+The quotient has zero winding in both variables, as required.

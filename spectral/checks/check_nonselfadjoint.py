@@ -2,10 +2,11 @@
 
 H = i L_3 = H_0 + i q_0 with H_0 = i (d^3 + q_1 d + q_1'/2) self-adjoint. Claims:
  (i)   the spectrum lies in the strip  inf q_0 <= Im lam <= sup q_0;
- (ii)  for periodic coefficients, at high energy the spectrum is one curve,
+ (ii)  the symmetry lam -> -conj(lam);
+ (iii) for periodic coefficients, at high energy the spectrum is one curve,
            lam(s) = s^3 - <q_1> s + i <q_0> - (i/3) cov(q_0, q_1) s^-2 + c_3 s^-3 + O(s^-4),   s real, |s| large,
        cov(q_0, q_1) = <q_0 q_1> - <q_0><q_1>, c_3 real; so Im lam = <q_0> - cov(q_0, q_1) / (3 s^2) + O(s^-4).
-This comes from inverting w(zeta) = i s, with the expansion of the Floquet exponent of Proposition 5.7(iv),
+This comes from inverting w(zeta) = i s, with the expansion of the Floquet exponent as in Proposition II.4.1(iv),
 w = zeta - <q_1>/(3 zeta) - <q_0>/(3 zeta^2) - <q_0 q_1>/(9 zeta^4) + ..., for the central root zeta.
 
 Example: q_1 = 2 + 3 cos 2 pi x + sin 4 pi x, q_0 = 0.5 + 2 cos 2 pi x + 0.7 sin 4 pi x; cov = 3.35.
@@ -20,7 +21,7 @@ Example: q_1 = 2 + 3 cos 2 pi x + sin 4 pi x, q_0 = 0.5 + 2 cos 2 pi x + 0.7 sin
     Lambda_k is omega^(-(j-1) k) lambda_k with lambda_k = (Lambda_k)_11 (tested for k <= 5). The lambda_k are
     differential polynomials in q_0, q_1 (q_0 complex), and modulo derivatives (Euler operator)
     lambda_1 = -q_1/3, lambda_2 = -q_0/3, lambda_3 = 0, lambda_4 = -q_0 q_1/9, lambda_5 = (4 q_1^3 - 36 q_0^2 - 3 q_1'^2)/324;
-    for q_0 = i p, lambda_5 agrees with -<a_8>/5 of Proposition 5.7(iv).
+    for q_0 = i p, lambda_5 agrees with -<a_8>/5 of Proposition II.4.1(iv).
 """
 
 import numpy as np
@@ -195,6 +196,9 @@ def part_d() -> None:
         4: -q0f * q1f / 9,
         5: (4 * q1f**3 - 36 * q0f**2 - 3 * sp.diff(q1f, x) ** 2) / 324,
     }
+    # Check the pointwise diagonal entries before quotienting by total derivatives.
+    for k, correction in {1: 0, 2: -sp.diff(q1f, x) / 6, 3: 0, 4: -5 * q1f * sp.diff(q1f, x) / 54}.items():
+        assert sp.expand(lam[k][0, 0] - expected[k] - correction) == 0, (k, lam[k][0, 0])
     for k, e in expected.items():
         diff = sp.expand(lam[k][0, 0] - e)
         eqs = euler_equations(diff, [q0f, q1f], x) if diff != 0 else []

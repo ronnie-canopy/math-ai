@@ -1,0 +1,33 @@
+% boussinesq_0_curves_green_sigma.tex Proposition 7.4 prop:higher
+Let $[L_p,P_m]=0$ with $p\ge2$ and $u_{p-1}=0$, let $(a_{ij})=\adj(y-J)$, and let $\psi$ be the eigenfunction and $r=\psi_x/\psi$.
+\begin{enumerate}
+\item[(i)] On a simple sheet, where $\psi\ne0$, $a_{i+1,k}=B_i(r)\,a_{1k}$, so $r=a_{2k}/a_{1k}$ whenever $a_{1k}\ne0$, and the entries $M_j=a_{1,p-j}$ of the first row satisfy
+\[
+M_{j+1}=(r-\partial_x)M_j+u_{p-j-1}M_0,\qquad j=0,\dots,p-2 .
+\]
+\item[(ii)] Let $\gcd(p,m)=1$ and let the curve be nonsingular. With $f=a_{1p}/\cF_y$ and $\zeta^p=z$ at $P_\infty$, the pair $(r,f)$ satisfies
+\[
+R(r)=z,\qquad Q_r^*f=\sum_{k=1}^p(-\partial_x)^{k-1}(b_kf)=1,
+\]
+and it is the only pair of formal series $r=\zeta+O(1)$, $f=\frac{1}{p\zeta^{p-1}}\bigl(1+\sum_{s\ge1}K_s\zeta^{-s}\bigr)$ that does. The coefficients $K_s$ are differential polynomials in the $u_j$, homogeneous of weight $s$, and $K_1=0$, $K_2=u_{p-2}/p$. For $p=4$,
+\[
+u_2=4K_2,\qquad u_1=u_{2,x}+2K_3,\qquad u_0=\tfrac43K_4+\tfrac18u_2^2-\tfrac1{12}u_{2,xx}+\tfrac12u_{1,x}.
+\]
+\item[(iii)] Under the assumptions of Proposition~\ref{prop:anyp}, define $c_{k,l}$ and $e_j$ by the expansions $\varphi_{2g}\,dz/\cF_y=\sum_{j\ge0}e_j\zeta^{-j}\,d\zeta$ and $\varphi_k\,dz/\cF_y=\sum_{l\ge k}c_{k,l}\zeta^{-l-1}\,d\zeta$ at $P_\infty$ (for $p=3$ these are the constants of \eqref{eq:expand} in Section~\ref{sec:hier}, with $\kappa=\zeta^{-1}$). Then $c_{k,k}=1$, $e_0=1$, $e_1=0$, and
+\[
+K_s=e_s-\sum_kc_{k,s-1}\,\wp_{1k}(u(x)).
+\]
+In particular $u_{p-2}=pe_2-p\,\wp_{11}(u(x))$, and for $p=4$ the coefficients $u_2,u_1,u_0$ are polynomials in the $\wp_{1k}(u(x))$ and their $x$-derivatives, with coefficients determined by the curve.
+\end{enumerate}
+
+(i) Where $y$ is a simple eigenvalue of $J$, $\adj(y-J)=\cF_y\,w\,v$, where $w$ is the jet of $\psi$ and $v$ is the row of $\bW^{-1}$ dual to $\psi$ in a basis completed
+by the complementary generalized eigenspaces. Thus $vw=1$, $v'=-vU$, and the last entry of $v$ is $\psi^*$. Hence $a_{i+1,k}=\cF_y\psi^{(i)}v_k=B_i(r)a_{1k}$. The entries $k\ge2$ of $v'=-vU$ read $v_{k,x}=-v_{k-1}+u_{k-1}v_p$. Multiplied by $\cF_y\psi$, with $k=p-j$, this is $M_{j+1}=rM_j-M_{j,x}+u_{p-j-1}M_0$. These identities extend meromorphically on each component with a generically simple eigenvalue.
+For a repeated characteristic factor there need be no simple sheet at all, as $P_m=L_p$ illustrates.
+
+(ii) $R(r)=z$ is $L_p\psi=z\psi$ divided by $\psi$, so $\psi^{-1}(L_p-z)\psi=Q_r\partial$. For a smooth $u$ with jet $w_u$ we have $w_u'=Uw_u+((L_p-z)u)\,e_p$, so $(vw_u)'=\psi^*(L_p-z)u$. Take $u=\psi h$ and write $vw_{\psi h}=\sum_{i=0}^{p-1}c_ih^{(i)}$, with $c_0=vw=1$. Then
+\[
+\sum_{i\ge1}(c_{i-1}+c_{i,x})\,h^{(i)}=\psi^*(L_p-z)(\psi h)=f\sum_{i\ge1}b_ih^{(i)}
+\]
+for every $h$, where $f=\psi\psi^*=a_{1p}/\cF_y$ by Theorem~\ref{thm:green}. So $fb_i=c_{i-1}+c_{i,x}$, with $c_p=0$, and the sum $Q_r^*f=\sum_i(-\partial_x)^{i-1}(c_{i-1}+c_{i,x})$ telescopes to $c_0=1$. At $P_\infty$, $r=\zeta(1+O(\zeta^{-1}))$ by the lemma in the proof of Theorem~\ref{thm:sigma}, and $f$ has the stated form by Theorem~\ref{thm:diff}(i). In $R(r)$ the coefficient $r_k$ of $\zeta^{-k}$ in $r$ ($k\ge0$) first appears in the term $\zeta^{p-1-k}$, with the factor $p$, since $u_{p-1}=0$ and each $x$-derivative lowers the order. So $r_0=0$, and $r_k$ is determined by $r_0,\dots,r_{k-1}$. In the same way $b_1=p\zeta^{p-1}+O(\zeta^{p-2})$ and $b_kf=O(\zeta^{1-k})$, so the coefficient of $\zeta^{-s}$ in $Q_r^*f-1$ is $K_s$ plus terms in $K_1,\dots,K_{s-1}$. This proves uniqueness and the weights. The first coefficients are $r_1=-u_{p-2}/p$, $b_1=p\zeta^{p-1}-u_{p-2}\zeta^{p-3}+O(\zeta^{p-4})$ and $(-\partial_x)^{k-1}(b_kf)=O(\zeta^{-3})$ for $k\ge2$ (because $r_0=0$), which give $K_1=0$ and $K_2=u_{p-2}/p$. For $p=4$ the recursion gives $K_3=\tfrac12(u_1-u_{2,x})$ and $K_4=\tfrac34u_0-\tfrac3{32}u_2^2+\tfrac1{16}u_{2,xx}-\tfrac38u_{1,x}$, which are solved as stated.
+
+(iii) Divide \eqref{eq:anyp} by $\cF_y$ and expand at $P_\infty$ in $\kappa=\zeta^{-1}$. As in the proof of Theorem~\ref{thm:diff}(i), the leading term at $P_\infty$ is that of zero potentials, for which $y^p=z^m$ and $\cF_y=py^{p-1}$; since $\varphi_k$ has weight $2g-1-k$, this gives $\varphi_k\,dz/\cF_y=\zeta^{-k-1}(1+O(\zeta^{-1}))\,d\zeta$, that is, $du_k=\kappa^{k-1}(1+O(\kappa))\,d\kappa$ as in \eqref{eq:du}, and $c_{k,k}=1$; in the same way $e_0=1$. The coefficient of $\zeta^{-s}$ is the formula for $K_s$, and $K_1=0$ gives $e_1=0$. For $s=2$ only $k=1$ contributes, so $K_2=e_2-\wp_{11}$, and (ii) gives $u_{p-2}$. For $p=4$ use (ii), with $\wp_{1k,x}=\wp_{11k}$ by the shift in the proof of Theorem~\ref{thm:sigma}, which does not depend on $p$.

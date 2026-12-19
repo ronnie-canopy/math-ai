@@ -1,0 +1,127 @@
+% boussinesq_spectral_v.tex Proposition 3.3 prop:nsolitons
+\begin{enumerate}
+\item[(i)] The pairs in $\mathcal S_N$ are real, smooth and bounded with all derivatives, and $H\psi=\Lambda(k)\psi$ for $k\notin\{\bar k_1,\ldots,\bar k_N\}$. $H$
+is unitarily equivalent to the orthogonal sum of $i\partial^3+ic\,\partial-p_\infty$ and the diagonal matrix with the entries
+$\Lambda(k_1),\dots,\Lambda(k_N)$. These are $N$ different simple eigenvalues, embedded in the continuous spectrum, with
+the orthogonal eigenfunctions $h_j=c_j\,\psi(\cdot,k_j)$, $\|h_j\|^2=c_j$.
+\item[(ii)] For $\operatorname{Im}\lambda>0$, $G_H(x,x,\lambda)=\mathcal G(k(\lambda),x)$ with the root $k(\lambda)$ of
+$\Lambda(k)=\lambda$ in the lower half plane and
+\[
+\mathcal G(k,x)=-\frac i{\Lambda'(k)}\,\frac{n(x;k)}{\prod_j(k-k_j)(k-\bar k_j)},\qquad n(x;k)=P(x;k)\,\overline{P(x;\bar k)},
+\]
+where $P(x;k)=e^{-ikx}\psi(x,k)\prod_j(k-\bar k_j)$ is a monic polynomial in $k$ of degree $N$. The polynomial $n$ is real, monic
+of degree $2N$, and nonnegative for real $k$.
+\item[(iii)] Let $x_0\in\R$, and let a pair in $\mathcal S_N$ be given with $h_j(x_0)\ne0$ for all $j$. Let $P^\sharp$ be
+a monic polynomial of degree $N$ with $P^\sharp(k)\,\overline{P^\sharp(\bar k)}=n(x_0;k)$. Then there is exactly one pair in $\mathcal S_N$ with
+the same $c$, $p_\infty$, $k_1,\dots,k_N$ for which $P(x_0;\cdot)=P^\sharp$; it has the constants
+\[
+c_j^\sharp=c_j\,\frac{|P(x_0;k_j)|^2}{|P^\sharp(k_j)|^2}
+\]
+and the same $\xi(\cdot,x_0)$. If the zeros of $n(x_0;\cdot)$ are distinct, these are $2^N$ different pairs, and the
+choice $P^\sharp(k)=\overline{P(x_0;\bar k)}$ is the reflection about $x_0$.
+\item[(iv)] Let $(q_1,p)\in\mathcal S_N$ and $(\tilde q_1,\tilde p)\in\mathcal S_{\tilde N}$ have the same
+$\xi(\cdot,x_0)$ at a point $x_0$ at which none of their eigenfunctions $h_j$, $\tilde h_j$ vanishes. Then $\tilde N=N$,
+and $(\tilde q_1,\tilde p)$ is one of the pairs of (iii).
+\end{enumerate}
+
+(i) We give the matrix calculation behind the induction. The case $N=0$
+is the constant operator. For the last insertion write
+\[
+ M=\begin{pmatrix}A&b\\ b^*&d\end{pmatrix},\qquad
+ e=\binom{a}{e_N},\qquad h^\circ=A^{-1}a,\qquad f=e_N-b^*h^\circ.
+\]
+Here $a$ collects the first $N-1$ exponentials, the circle denotes the preceding system, and empty blocks contribute
+zero. By the formula for the preceding wave, $f=\psi^\circ(x,k_N)$.
+It is asymptotic to $e_N$ at $+\infty$ since $A^{-1}$ is bounded there
+and $b_j=O(|e_j e_N|)$. Its energy $\lambda_0=\Lambda(k_N)$ differs from
+all preceding energies, since the real cubic equation has at most one
+root in the upper half-plane. The constant operator has no eigenvalues
+by Fourier transformation. By induction $f$ cannot be square integrable
+also at $-\infty$.
+
+Since $M'=-ee^*$, we have $(b^*A^{-1})'=-f a^*A^{-1}$.
+Hence the Schur complement $d-b^*A^{-1}b$ has derivative $-|f|^2$
+and tends to $1/c_N$ at $+\infty$. It is exactly $\tau$ in
+Proposition~\ref{prop:insert}. Block elimination gives
+\[
+ \det M=\tau\det A,\qquad h_N=f/\tau,\qquad
+ (h_1,\ldots,h_{N-1})^T=h^\circ-A^{-1}b h_N .
+\]
+This proves the change in $q_1$. For $p$ use
+$\operatorname{Re}\sum_j\bar k_j\bar e_jh_j=\operatorname{Im}(h^*e')$.
+Indeed
+\[
+ h^*e'-(h^\circ)^*a'=\frac{\bar f}{\tau}(e_N'-b^*A^{-1}a')
+ =\frac{\bar f f'}\tau-\frac{|f|^2}\tau a^*A^{-1}a .
+\]
+The last term is real. This gives precisely the second coefficient
+in \eqref{eq:tau}. The unitary equivalence and regularity follow by
+Proposition~\ref{prop:insert}. Since any index can be taken last,
+$h_j$ is an eigenfunction with squared norm $c_j$.
+
+For real $k$ let $R_j=i e^{ikx}\bar e_j/(k-\bar k_j)$, so
+$R_j'=-e^{ikx}\bar e_j$, and put $R^\circ=(R_1,\ldots,R_{N-1})$.
+The same block elimination gives
+\[
+ \psi=\psi^\circ-\frac f\tau X,\qquad
+ X=R_N-R^\circ A^{-1}b,\qquad X'=-\bar f\psi^\circ .
+\]
+Indeed $(A^{-1}b)'=-A^{-1}a\bar f$. Both $X$ and $B(\psi^\circ,f)$
+tend to zero at $+\infty$ since the exponential remainders and their
+first two derivatives decay there. Thus by the Lagrange identity
+$X=-i B(\psi^\circ,f)/(\Lambda(k)-\lambda_0)$ whenever the denominator
+is nonzero, with the form of the preceding operator. Both sides continue
+meromorphically in $k$. Thus this is the transformed wave, and its
+differential equation extends to all regular $k$.
+
+Finally the $j$-th row of $Mh=e$ reads $\psi(x,k_j)=h_j/c_j$.
+The wave formula therefore gives
+\begin{equation}\label{eq:residues}
+\psi(x,k)=e^{ikx}\Bigl(1+\sum_{j=1}^N\frac{r_j(x)}{k-\bar k_j}\Bigr),\qquad
+\operatorname{Res}_{k=\bar k_j}\psi(x,\cdot)=-i\,c_j\,\psi(x,k_j)\quad(1\le j\le N).
+\end{equation}
+Conversely these residue conditions give $r_j=-ih_j\bar e_j$ with
+$h_j=c_j\psi(x,k_j)$, hence $Mh=e$, which has a unique solution.
+
+(ii) For the root $k=k(\lambda)$ in the lower half plane $\psi(\cdot,k)$ spans $N_-(\lambda)$ and $\psi(\cdot,\bar k)$ spans $N_+(\bar\lambda)$, by the
+real insertions of Proposition~\ref{prop:insert}, starting from $e^{ikx}$ and $e^{i\bar kx}$. The form $B$ of the two does not change in the
+steps, and for $e^{ikx}$, $e^{i\bar kx}$ it is $-3k^2+c=-\Lambda'(k)$. Lemma~I.\ref{I-lem:weyl}(iii) gives the formula, and
+$n(x;k)=|P(x;k)|^2$ for real $k$.
+
+(iii) By \eqref{eq:residues} a monic polynomial $P$ of degree $N$ is $P(x_0;\cdot)$ for the constants $c_j$ if and only if
+\[
+\frac{P(\bar k_j)\,e^{i\bar k_jx_0}}{\prod_{l\ne j}(\bar k_j-\bar k_l)}=-i\,c_j\,\frac{P(k_j)\,e^{ik_jx_0}}{\prod_l(k_j-\bar k_l)}
+\qquad(1\le j\le N):
+\]
+the linear system for the $r_j(x_0)$ has only one solution. Since $h_j(x_0)\ne0$, $P(x_0;k_j)\ne0$, then also $P(x_0;\bar k_j)\ne0$, and
+$n(x_0;k_j)=P(x_0;k_j)\overline{P(x_0;\bar k_j)}\ne0$. So $P^\sharp(k_j)\ne0$, and
+\[
+\frac{P^\sharp(\bar k_j)}{P^\sharp(k_j)}=\frac{\overline{n(x_0;k_j)}}{|P^\sharp(k_j)|^2}
+=\frac{P(x_0;\bar k_j)}{P(x_0;k_j)}\cdot\frac{|P(x_0;k_j)|^2}{|P^\sharp(k_j)|^2} .
+\]
+Hence $P^\sharp$ satisfies the conditions with the constants $c_j^\sharp$, which are positive, and with no others. By (ii) the Green's function
+at $x_0$ is the same. Different $P^\sharp$ give different pairs: if two pairs are equal, their functions $\psi(\cdot,k)$ span the
+same space $N_-(\lambda)$ for $\operatorname{Im}\lambda>0$, and since both are $e^{ikx}(1+o(1))$ at $+\infty$ they are equal. There
+are $2^N$ choices when the zeros are simple, since then none can be real and one must be chosen from each conjugate pair. For $P^\sharp(k)=\overline{P(x_0;\bar k)}$ let $u(x)=\overline{\psi(2x_0-x,\bar k)}$, which by the proof of
+Proposition~\ref{prop:onepoint} solves the reflected equation $\hat H u=\Lambda(k)u$. Multiplied by
+$e^{2ikx_0}\prod_j(k-k_j)/(k-\bar k_j)$ it is $e^{ikx}$ times a monic polynomial of degree $N$ divided by $\prod_j(k-\bar k_j)$. By \eqref{eq:residues} its residue at $\bar k_j$ and its value at $k_j$ are both multiples of
+$\overline{h_j(2x_0-x)}$. So it satisfies \eqref{eq:residues} with some constants in place of the $c_j$; at $x_0$ its polynomial is $P^\sharp$, so these are the
+positive constants $c_j^\sharp$. The unique residue solution therefore
+solves both differential equations. Subtract them, divide by $e^{ikx}$
+and compare first the coefficient of $k$ and then the constant term at
+infinity. The two pairs of coefficients agree.
+
+(iv) By (ii) and Lemma~I.\ref{I-lem:exp}, $\mathcal G(k(\lambda),x_0)=\tilde{\mathcal G}(\tilde k(\lambda),x_0)$ for
+$\operatorname{Im}\lambda>0$ (the positive constant in that lemma is one by Theorem~I.\ref{I-thm:boundary}(iv)). The functions $\Lambda$ and $\mathcal G$ generate the field of rational functions of $k$: its
+subfield $\C(\Lambda)$ has the index three, which is prime, and $\mathcal G=-\frac i3k^{-2}(1+o(1))$ is not a function
+of $\Lambda$. So $\tilde k(\lambda)=\Phi(k(\lambda))$ with a rational map $\Phi$ of degree one,
+$\tilde\Lambda\circ\Phi=\Lambda$, $\tilde{\mathcal G}\circ\Phi=\mathcal G$.
+Indeed, viewed as germs in $\lambda$, both parameters are rational functions
+of the common energy and Green value, so the rational maps between
+them are mutually inverse.
+The cubic identity forces $\Phi$ to be affine with zero constant term and
+slope of cube one. The leading term of $\mathcal G$ forces its square to
+be one as well. Thus $\Phi(k)=k$, $\tilde c=c$,
+$\tilde p_\infty=p_\infty$. By (ii) the quotients $n(x_0;k)/\prod_j(k-k_j)(k-\bar k_j)$ agree. The numerator does
+not vanish at $k_j$, $\bar k_j$, and the denominator has simple zeros. So the sets of the $k_j$ agree, and then the
+polynomials $n(x_0;\cdot)$.

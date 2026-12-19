@@ -1,11 +1,12 @@
-"""The explicit constant in Theorem I.4.5 (thm:ac): C = 4.45, and 23.3 for the absence of zeros of the bounded solution.
+"""The explicit constant in Theorem I.4.5 (thm:ac): C = 4.45 including absence of zeros.
+The former 23.3 threshold is retained for comparison. F checks the new strict cone certificate exactly.
 
 The proof (cones in place of the roughness theorem) needs, after scaling to M = 1, delta < gamma (and delta < 0.3 gamma
 for no zeros), with delta = ||R_1|| <= (|lam|^(-4/3) + |lam|^(-2/3))^(1/2) and gamma = (sqrt3/4) |lam|^(1/3).
  A. The roots of t + 1 = (3/16) t^3 and t + 1 = (27/1600) t^3, t = |lam|^(2/3): |lam| = 4.4440 and 23.293.
  B. ||V^-1 D^-1 Q D V|| equals the length of the third row of D^-1 Q D (V / sqrt3 is unitary), for random data.
  C. The conclusions at |lam| = 4.45 M^3 for periodic coefficients with M = 1 (|q_1| <= 1, |q_1'| + |p| <= 1): exactly one
-    Floquet multiplier of modulus one, B(phi, phi) < 0 for its Floquet solution, and at |lam| = 23.3 the bounded solution
+    Floquet multiplier of modulus one, B(phi, phi) < 0 for its Floquet solution, and at both thresholds the bounded solution
     has no zeros (its minimum modulus over a period, relative to the maximum).
  D. The lower bound: q_1 = 1, p = 1 (M = 1) has three multipliers of modulus one just above lam = -(1 + 2/(3 sqrt3)).
  E. A better lower bound for the theorem as stated (the rate mu in (i)): for q_1 = 1, p = -1 (M = 1) the solutions are
@@ -97,7 +98,7 @@ def part_c() -> None:
             assert bphi.real < 0, (name, lam)
             line = f"   {name}, lam = {lam:+}: |multipliers| = " + ", ".join(f"{m:.3g}" for m in sorted(mods))
             line += f"; B(phi, phi) = {bphi.real:.3f}"
-            if abs(lam) > 20:
+            if abs(lam) >= 4.45:
                 def rhs(x, y, lam=lam, q1=q1, dq1=dq1, p=p):
                     return np.array([[0, 1, 0], [0, 0, 1], [-1j * lam - 1j * p(x) - 0.5 * dq1(x), -q1(x), 0]]) @ y
                 sol = solve_ivp(rhs, (0, per), jet, t_eval=xs, rtol=1e-11, atol=1e-13, method="DOP853")
@@ -148,7 +149,30 @@ def part_e() -> None:
     print("   so no constant below 1.9498 works for the theorem as stated.  PASS")
 
 
+def part_f() -> None:
+    # Order growing, center, decaying. The rank-one perturbation lands in
+    # the Fourier image of e_3 and kills that line. Remove the three phases.
+    proj = sp.ones(3) / 3
+    form = sp.diag(5, -1, -1)
+    coeff = sp.Rational(3, 5)
+    for sign in (1, -1):
+        order = [0, 1, 2] if sign > 0 else [2, 1, 0]
+        a = form.extract(order, order)
+        real = sign * sp.diag(2, 0, -2) - sp.eye(3)
+        cert = 45 * (2 * a * real - coeff * a * proj * a - (sp.eye(3) - proj) / coeff)
+        cert = cert.extract(order, order)
+        assert cert == sp.Matrix([[175, 70, 70], [70, 31, 16], [70, 16, 211]])
+        minors = [cert[:j, :j].det() for j in range(1, 4)]
+        assert minors == [175, 525, 70875]
+        print(f"F. time direction {sign:+}, exact leading minors {minors}")
+    # A possible zero has center = -(growing + decaying). Summing
+    # the two strict cone inequalities would give a negative square.
+    x, y = sp.symbols("x y", real=True)
+    assert sp.expand(4 * (x**2 + y**2) - 2 * (x + y)**2 - 2 * (x - y)**2) == 0
+
+
 def main() -> None:
+    part_f()
     part_a()
     part_b()
     part_c()

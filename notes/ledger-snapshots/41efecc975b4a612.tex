@@ -1,0 +1,80 @@
+% boussinesq_spectral_v.tex Proposition 2.2 prop:genusone
+\begin{enumerate}
+\item[(i)] $\mathcal C_1$ consists of the pairs
+\[
+q_1(x)=-3\,\wp(x-a+\omega_3)+\tfrac34\gamma^2,\qquad p=-\tfrac\gamma2\,q_1+p_0 ,
+\]
+with real $\gamma$, $p_0$, $a$ and real invariants $g_2$, $g_3$ for which $4y^3-g_2y-g_3$ has three distinct real
+roots; $\omega_3$ is the imaginary half-period, as in Proposition~II.\ref{II-prop:g1}. The operator is $Q=\alpha Q_\gamma+c$
+with $Q_\gamma=\partial^2+\frac23q_1+i\gamma\partial$ and real $\alpha\ne0$, $c$, and
+\[
+\mathcal F_{Q_\gamma}=\eta^3+(A-3\gamma\lambda)\,\eta+\lambda^2+b\lambda+C,\qquad
+\begin{aligned}
+A&=-\tfrac14g_2+\tfrac3{16}\gamma^4-3\gamma p_0,\qquad b=\gamma^3+2p_0,\\
+C&=\tfrac3{16}g_2\gamma^2-\tfrac14g_3-\tfrac{11}{64}\gamma^6+\gamma^3p_0+p_0^2 .
+\end{aligned}
+\]
+\item[(ii)] Let $(q_1,p)$ and $(\tilde q_1,\tilde p)$ be in $\mathcal C_1$, and let $x_0,\tilde x_0\in\R$ with
+$\tilde\xi(\lambda,\tilde x_0)=\xi(\lambda,x_0)$ for almost every real $\lambda$. Then either
+$(\tilde q_1,\tilde p)(\tilde x_0+s)=(q_1,p)(x_0+s)$ for all $s$, or
+$(\tilde q_1,\tilde p)(\tilde x_0+s)=(q_1,p)(x_0-s)$ for all $s$. Both cases occur, by
+Proposition~\ref{prop:onepoint}.
+\item[(iii)] Let $(q_1,p)\in\mathcal C_0$ and $(\tilde q_1,\tilde p)\in\mathcal C_0\cup\mathcal C_1$, with
+$\tilde\xi(\lambda,\tilde x_0)=\xi(\lambda,x_0)$ for almost every real $\lambda$. Then $\tilde q_1=q_1$ and
+$\tilde p=p$. In particular, among the coefficients in $\mathcal C_0\cup\mathcal C_1$, $\xi(\cdot,x_0)=\xi_0$ at one
+point $x_0$ only for $q_1=p=0$.
+\end{enumerate}
+
+(i) Let $Q=\alpha\partial^2+b_1\partial+b_0$ commute with $L_3$, with smooth functions $\alpha$, $b_1$, $b_0$. The
+coefficient of $\partial^4$ in $[Q,L_3]$ is $-3\alpha'$; if $\alpha$ is constant, that of $\partial^3$ is $-3b_1'$; and
+if $b_1$ is constant too, that of $\partial^2$ is $2\alpha q_{1,x}-3b_0'$. So $\alpha$ and $b_1$ are constants and
+$b_0=\frac23\alpha q_1+c$. If $Q=Q^*$ has order two, then $\alpha\ne0$ and $c$ are real and $b_1=i\alpha\gamma$ with real
+$\gamma$, so $Q=\alpha Q_\gamma+c$; the curves of $Q$ and of $Q_\gamma$ differ by the map
+$\eta\mapsto\alpha\eta+c$, which preserves singular points. Now $[Q_\gamma,L_3]=0$ is the pair of equations
+\[
+2q_{0,x}+i\gamma q_{1,x}=0,\qquad-\tfrac16q_{1,xxx}-\tfrac23q_1q_{1,x}+i\gamma q_{0,x}=0 .
+\]
+With $q_0=ip$ the first is $p=-\frac\gamma2q_1+p_0$, and with $q_1=-3w+\frac34\gamma^2$ the second becomes
+$w'''=12ww'$, so that $w''=6w^2-\frac12g_2$ and $w'^2=4w^3-g_2w-g_3$ with real constants $g_2$, $g_3$. Computing
+$\det(\eta-\mathcal J)$ with these two equations gives $\mathcal F_{Q_\gamma}$ as stated. In the coordinates
+$\mu=\lambda+\frac12(b-3\gamma\eta)$ and $y=\eta-\frac34\gamma^2$ the curve is
+\[
+\mu^2=-\bigl(y^3-\tfrac14g_2\,y-\tfrac14g_3\bigr),
+\]
+so it has no singular point if and only if $f(y)=4y^3-g_2y-g_3$ has three distinct roots. Let this be so. A constant
+$w$ would be a double root of $f$, because $w'=0$ and $w''=\frac12f'(w)=0$; so $w$ is not constant. A real solution
+of $w'^2=f(w)$ that is bounded and not constant takes its values in a bounded interval between two real roots of $f$
+on which $f\ge0$; so $f$ has three real roots $e_3<e_2<e_1$, and $w$ oscillates between $e_3$ and $e_2$, which means
+$w(x)=\wp(x-a+\omega_3)$ with a real $a$. Conversely, for such $w$ the pair is real, smooth and bounded, and
+$Q_\gamma$ is formally symmetric and commutes with $H$.
+
+(ii) We may take $Q=Q_\gamma$ and $\tilde Q=\tilde Q_{\tilde\gamma}$. Completed by one point at infinity, each of
+the two curves is a compact Riemann surface of genus one, by the form $\mu^2=-(y^3-\dots)$, and $\mu$, $\eta$,
+$\lambda$ have their only poles at the point $P_\infty$, of the orders $3$, $2$, $3$. By
+Proposition~II.\ref{II-prop:sheets}(v) there is a birational map $\Phi$ of the first curve to the second with
+$\tilde\lambda\circ\Phi=\lambda$; it is an isomorphism of the Riemann surfaces, and it takes $P_\infty$ to
+$\tilde P_\infty$. So $\tilde\eta\circ\Phi$ has a double pole at $P_\infty$ and no other pole. By the theorem of Riemann
+and Roch (\cite[Theorem A.12]{DGU2}, \cite[Section III.4]{FK}), on a surface of genus $g$ the functions with at most a pole of order $n>2g-2$ at
+one point form a space of dimension $n-g+1$; for $g=1$ and $n=2$ this is two, and here the space is spanned by $1$
+and $\eta$. Hence $\tilde\eta\circ\Phi=\alpha\eta+\beta$ with constants $\alpha\ne0$, $\beta$,
+and the polynomial $\mathcal F_{\tilde Q}(\lambda,\alpha\eta+\beta)$ vanishes on the curve $\mathcal F_Q=0$. Since
+$\mathcal F_Q$ is irreducible (Proposition~II.\ref{II-prop:sheets}(i)) and both are of degree three in $\eta$,
+\[
+\mathcal F_{\tilde Q}(\lambda,\alpha\eta+\beta)=\alpha^3\,\mathcal F_Q(\lambda,\eta).
+\]
+The coefficients of $\eta^2$, $\lambda^2$ and $\eta\lambda$ give $3\alpha^2\beta=0$, $\alpha^3=1$ and
+$\tilde\gamma=\alpha^2\gamma$. If $\gamma\ne0$, then $\alpha^2$ is real, so $\alpha=1$. If $\gamma=0$, then
+$\tilde\gamma=0$, and the coefficient of $\eta$ gives $\tilde g_2=\alpha^2g_2$; here
+$g_2=2(e_1^2+e_2^2+e_3^2)>0$, so again $\alpha=1$. Then $\mathcal F_{\tilde Q}=\mathcal F_Q$, and the coefficients of
+$\eta\lambda$, $\lambda$, $\eta$ and $1$ give, in this order, $\tilde\gamma=\gamma$, $\tilde p_0=p_0$, $\tilde g_2=g_2$ and
+$\tilde g_3=g_3$. So $q_1(x)=-3W(x-a)+\frac34\gamma^2$ and $\tilde q_1(x)=-3W(x-\tilde a)+\frac34\gamma^2$ with the same
+function $W(s)=\wp(s+\omega_3)$. The function $\xi(\cdot,x_0)$ determines $q_1(x_0)$ (Theorem~I.\ref{I-thm:trace}(iii)), so
+$W(\tilde x_0-\tilde a)=W(x_0-a)$. Now $W$ is even, of period $2\omega_1$, and strictly monotone on $[0,\omega_1]$,
+so $\tilde x_0-\tilde a=\pm(x_0-a)$ modulo the period. This gives $\tilde q_1(\tilde x_0+s)=q_1(x_0\pm s)$, and the
+same for $p=-\frac\gamma2q_1+p_0$.
+
+(iii) The function $\xi(\cdot,x_0)$ determines $q_1(x_0)$ and $p(x_0)$ (Theorem~I.\ref{I-thm:trace}), so two constant
+pairs with the same $\xi$ are equal. For the constant pair $q_1=c$, $p=k$ the operator $Q=-i\partial$ is formally
+symmetric and commutes with $H$, and its curve is $\lambda=\eta^3-c\eta-k$, of genus zero. If a pair in
+$\mathcal C_1$ had the same $\xi$ at one point, its curve, of genus one, would be birationally equivalent to this
+one, by Proposition~II.\ref{II-prop:sheets}(v). The free operator is the pair $(0,0)$.

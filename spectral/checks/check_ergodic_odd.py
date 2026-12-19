@@ -1,4 +1,4 @@
-"""Proposition III.4.1: ergodic coefficients of odd order n = 2k + 1; Lyapunov exponents and a.c. multiplicity.
+"""Proposition VII.2.1: ergodic coefficients of odd order n = 2k + 1; Lyapunov exponents and a.c. multiplicity.
 
 Claims tested, for n = 5 and quasi-periodic coefficients:
   * the Lyapunov exponents at real lam are symmetric, gamma_j = -gamma_{n+1-j}, with gamma_{k+1} = 0 and sum zero;

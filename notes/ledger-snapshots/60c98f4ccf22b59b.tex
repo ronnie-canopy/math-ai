@@ -1,0 +1,59 @@
+% boussinesq_spectral_iv.tex Proposition 2.5 prop:onto
+\begin{enumerate}
+\item[(i)] $\dim V=8N-\nu_N$, where $\nu_N$ is the number of integers $m\le3N-4$, not divisible by $3$, for which there is a differential operator of order
+$m$ on $(b,c)$ that commutes with $L_3$.
+\item[(ii)] If no operator of an order not divisible by $3$ commutes with $L_3$ on $(b,c)$, in particular if $q_1$ and $p$ are not both real analytic on
+$(b,c)$, then $V=\mathfrak g^N$ for all $N$ and all $\lambda_1,\dots,\lambda_N$. If there is such an operator, then $V\ne\mathfrak g^N$ for all large $N$.
+\end{enumerate}
+
+(i) Complexify. Since $\mathfrak g$ is a real form of $\mathfrak{sl}_3(\C)$, the complex dimension of the
+complexified span is $\dim_\R V$. The trace pairing on $\mathfrak{sl}_3(\C)$ is nondegenerate. Thus
+$8N-\dim_\R V$ is the complex dimension of the space of $(Z_j)\in\mathfrak{sl}_3(\C)^N$ with
+$\sum_j\operatorname{tr}(Z_jW_j)=0$ for all $(W_j)\in V$. Put $\Pi_j(x)=\Phi_jZ_j\Phi_j^{-1}$. It is a trace-free complex solution of
+\begin{equation}\label{eq:Pij}
+\Pi_j'=[A_j,\Pi_j],\qquad A_j=\mathsf E-\lambda_j\mathsf Y-\tfrac12q_1\mathsf X-p\,\mathsf Y,
+\end{equation}
+and every such solution arises in this way. The change from the jets $(u,u',u'')$ to those of \eqref{eq:canonical} is
+$1+\frac12q_1e_{31}$ with the matrix unit $e_{31}$, and it does not change the $(1,3)$ entry of a matrix nor the sum of its $(1,2)$ and $(2,3)$ entries. So by the first
+remark after the equations $E_1=E_2=0$ in \cite[Section 3]{Dpaper}, $\Pi_j$ is determined by $F_j=(\Pi_j)_{13}$ and
+$G_j=\frac12\bigl((\Pi_j)_{12}+(\Pi_j)_{23}\bigr)$, and \eqref{eq:Pij} means that $(F_j,G_j)$ satisfies the linear equations $E_1=E_2=0$ at $z_j=-i\lambda_j$. They have
+the form
+\begin{equation}\label{eq:pencil}
+\mathcal K(F,G)=3z\,(F_x,-G_x),
+\end{equation}
+where the linear differential operator $\mathcal K$ does not contain $z$. Since $\operatorname{tr}(\Pi_j\mathsf X)=2G_j$ and $\operatorname{tr}(\Pi_j\mathsf Y)=iF_j$, the condition on $(Z_j)$ is
+\begin{equation}\label{eq:sums}
+\sum_jF_j=0,\qquad\sum_jG_j=0\qquad\text{on }[b,c].
+\end{equation}
+
+\emph{From $N$ energies to all energies.} Given such $(F_j,G_j)$, let
+\begin{equation}\label{eq:Uz}
+U(z)=\sum_{j=1}^N\prod_{l\ne j}(z-z_l)\,(F_j,G_j) .
+\end{equation}
+This is a polynomial in $z$ of degree at most $N-2$, because its coefficient of $z^{N-1}$ is zero by \eqref{eq:sums}. With $J_0(F,G)=3(F_x,-G_x)$,
+\[
+(\mathcal K-zJ_0)\,U(z)=\sum_j\prod_{l\ne j}(z-z_l)\,(z_j-z)\,J_0(F_j,G_j)=-\prod_l(z-z_l)\,J_0\sum_j(F_j,G_j)=0 .
+\]
+So $U(z)$ satisfies $E_1=E_2=0$ for every $z$. Conversely let $U$ be a polynomial solution of \eqref{eq:pencil} for all $z$, of degree at most $N-2$. Then
+$(F_j,G_j)=U(z_j)/\prod_{l\ne j}(z_j-z_l)$ satisfies \eqref{eq:pencil} at $z_j$, and \eqref{eq:sums} holds, since $\sum_jU(z_j)/\prod_{l\ne j}(z_j-z_l)$ is the coefficient of $z^{N-1}$
+in $U$ by Lagrange's interpolation formula. These two maps are inverse to each other.
+
+Thus $8N-\dim_\R V=\dim_\C\mathcal U_N$, where $\mathcal U_N$ is the space of these complex polynomial
+solutions of degree at most $N-2$ (the zero space if $N=1$).
+
+\emph{Commuting operators.} Let $0\ne U=\sum_{i\le d}(F_i,G_i)z^i\in\mathcal U_N$ with $(F_d,G_d)\ne0$. The coefficient of $z^{d+1}$ in \eqref{eq:pencil} shows that $F_d$ and $G_d$
+are constant. Let $\widetilde G_i=G_i-\frac12F_{i,x}$ and $H_i=\frac16F_{i,xx}+\frac23q_1F_i-G_{i,x}$, as in \cite[Section 3]{Dpaper}. The operator
+$P_m=\sum_i(F_i\partial^2+\widetilde G_i\partial+H_i)L_3^i$, where $m$ is its order, maps $\ker(L_3-z)$ to itself for every $z$, so $[P_m,L_3]$ vanishes on all these spaces. It is zero, since on any interval on which its leading coefficient
+were nonzero its kernel would be finite dimensional, whereas eigenfunctions at distinct $z$ are linearly independent.
+Here $m=3d+2$ if $F_d\ne0$ and $m=3d+1$ if $F_d=0$, so $m\le3(N-2)+2=3N-4$ and $m$ is not divisible by $3$. Conversely let $P_m$ have
+the order $m\le3N-4$, not divisible by $3$, and commute with $L_3$. Its leading coefficient is constant. Division by $L_3$ gives
+$P_m=\sum_i(F_i\partial^2+\widetilde G_i\partial+H_i)L_3^i$ with some functions, and the matrix of $P_m$ on the jets of $\ker(L_3-z)$ satisfies the equation $J'=[U,J]$ of \cite[Section 2]{Dpaper}, so its trace is a
+polynomial in $z$ with constant coefficients. We subtract a third of this polynomial at $L_3$ from $P_m$, which does not change $F_i$ and $\widetilde G_i$. Then $J$ has trace zero, and $\sum_i(F_i,G_i)z^i$ is in $\mathcal U_N$ and has the
+order $m$ in the sense above. So the elements of $\mathcal U_N$ have exactly the orders that are counted by $\nu_N$. The differences of two elements of the same order, suitably multiplied, have a lower order or vanish; hence
+$\dim_\C\mathcal U_N=\nu_N$.
+
+(ii) If no such operator exists, all $\nu_N$ are zero. If one exists, of order $m$, then $\nu_N>0$ as soon as $3N-4\ge m$. It can be divided by its leading
+coefficient. In the notation $P_r=(L_3^{r/3})_+$ of Part~I, subtract $P_m$ from the monic operator.
+The remainder still has commutator of order at most one with $L_3$. For a remainder of order $r$ with leading
+coefficient $b$, the coefficient at order $r+2$ of this commutator is $-3b_x$, so $b$ is constant.
+Subtract $bP_r$ and repeat down to $P_0=1$. Thus the monic operator is $P_m+\sum_{r<m}c_rP_r$, and by Lemma~I.\ref{I-lem:analytic}(ii) $q_1$ and $q_0=ip$ are real analytic.

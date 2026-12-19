@@ -1,0 +1,8 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 2.1 thm:wronsk
+Let $\psi_1,\dots,\psi_p$ be a basis of $\ker(L_p-z)$ with Wronskian $W$, and write $\det(y-J)=y^p+\sum_{k=1}^p(-1)^k\sigma_ky^{p-k}$. Then
+\begin{equation}\label{eq:sigma}
+\sigma_k=\frac1W\sum_{|A|=k}W(\psi_1^A,\dots,\psi_p^A),\qquad \psi_j^A=P_m\psi_j\ (j\in A),\quad \psi_j^A=\psi_j\ (j\notin A),
+\end{equation}
+where $A$ runs over the $k$-element subsets of $\{1,\dots,p\}$. The $\sigma_k$ are polynomials in $z$ that do not depend on $x$, and $\cF(z,y)=\det(y-J)$ satisfies $\cF(L_p,P_m)=0$.
+
+Let $\bW$ be the Wronskian matrix of the $\psi_j$. The columns of $J\bW$ are the jets of the functions $P_m\psi_j$, so $W\det(y-J)=\det(y\bW-J\bW)$. Expanding the right side column by column gives \eqref{eq:sigma}. By \eqref{eq:J}, $\tr J^k$ is constant in $x$ for every $k$, and hence so are the $\sigma_k$. By the Cayley--Hamilton theorem $\cF(L_p,P_m)$ annihilates $\ker(L_p-z)$ for every $z$, so it is zero. Indeed, on any interval on which its leading coefficient were nonzero it would have finite-dimensional kernel. The spaces $\ker(L_p-z)$ for distinct $z$ are in direct sum even on that interval, by applying polynomials in $L_p$.

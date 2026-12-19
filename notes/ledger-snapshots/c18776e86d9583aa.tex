@@ -1,0 +1,261 @@
+% boussinesq_spectral_vii.tex Theorem 2.12 thm:velocity
+Under the hypotheses of Theorem~\ref{thm:strip}, for almost every realization choose the
+channels of Theorem~\ref{thm:meanflux} measurably in $E$. In the unitary representation
+of $\mathcal H_{\rm ac}=P_{\rm ac}L^2(\R)$ given for compactly supported $g$ by
+\[
+ (\mathcal F P_{\rm ac}g)_j(E)
+ =\frac{g_j(E)}{\sqrt{2\pi|b_j(E)|}},\qquad
+ g_j(E)=\int_\R\overline{\psi_j(x,E)}g(x)\,dx ,
+\]
+let $\mathcal V$ be multiplication by $-b_j(E)$ on its maximal domain, transported
+back to $\mathcal H_{\rm ac}$. Then $\mathcal V$ is self-adjoint with zero kernel.
+For every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $\varphi$ on $\R$,
+\[
+ \lim_{t\to\pm\infty}U_t^*\varphi(Q/t)U_t f=\varphi(\mathcal V)f
+ \quad\text{in }L^2(\R).
+\]
+Put $\sigma_n=(-1)^{(n+1)/2}$ and $\alpha=(n-1)/n$. Uniformly in the channels,
+for almost every $E$ at high energy,
+\[
+ -b_j(E)=\sigma_n n|E|^\alpha+O\bigl(|E|^{(n-3)/n}\bigr).
+\]
+The remainder order is sharp. The domain is
+$D(\mathcal V)=\mathcal H_{\rm ac}\cap W^{n-1,2}(\R)$,
+with graph norm equivalent to the Sobolev norm. For every $f$ in this domain
+\[
+ \lim_{t\to\pm\infty}\frac1t\int_0^t U_s^* A U_s f\,ds=\mathcal V f,
+ \qquad A=i[H,Q],
+\]
+where $A$ denotes the differential expression of order $n-1$.
+If also $f\in D(Q)$, then $U_t f\in D(Q)$ for every $t$ and
+\[
+ \lim_{t\to\pm\infty}t^{-1}U_t^* Q U_t f=\mathcal V f
+ \quad\text{in }L^2(\R).
+\]
+
+Fix a realization where Theorems~III.\ref{III-thm:acodd} and~\ref{thm:meanflux} and the estimates
+in their proofs hold at almost every energy. The representation follows from
+Theorem~III.\ref{III-thm:acodd}(ii) and the factorization of $\mathcal K$ in Theorem~\ref{thm:meanflux}.
+Indeed the map from the weighted fibre to $\C^d$ has rows $v_j^*/\sqrt{2\pi|b_j|}$,
+so it is isometric modulo the null space and onto by independence. On each multiplicity
+set choose measurable eigenvectors by projecting the coordinate vectors onto the ordered
+eigenspaces and applying Gram--Schmidt, skipping zero remainders. Rotations within a
+repeated eigenspace commute with the velocity. The assertions on self-adjointness and the
+kernel follow since each $b_j$ is real and nonzero.
+
+\emph{A compact source and both signs of time.}
+Fix $\sigma=\pm1$, $\delta>0$, $z=E+i\sigma\delta$, and write $R(z)=(H-z)^{-1}$.
+For compactly supported $g\in L^2$ and $h=\pm1$ we claim, in $L^2(0,\infty;dr)$,
+\[
+ (R(z)g)(hr/\delta)=
+ \sum_{\sigma h b_j<0}\frac{i\sigma g_j(E)}{|b_j|}
+       e^{-r/|b_j|}\psi_j(hr/\delta,E)+o(1)
+ \qquad(\delta\downarrow0).
+\]
+Here and below the fixed-energy assertions hold for almost every $E$.
+To verify the extension of Corollary~\ref{cor:greenprofile}, continue the homogeneous
+solution from each exterior half-line back to zero. Its initial jet is
+\[
+ -ih\,P_{\sigma,h}(\delta)\mathbf B(0)^{-1}
+       \int_\R\Phi(x,\bar z)^*e_1 g(x)\,dx ,
+\]
+where $P_{\sigma,h}(\delta)$ projects onto the solutions decaying at end $h$
+along those decaying at the opposite end. This is the kernel formula in the proof of
+Theorem~III.\ref{III-thm:acodd}(i). For $h=-1$ the projections for $\sigma=1,-1$ are respectively
+$P(E+i\delta)$ and $1-P(E+i\delta)^\dagger$, by the orthogonality of the two spaces
+decaying at the same end at conjugate energies. For $h=1$ take their complements.
+Thus on $Z$ the limit selects $\sigma h b_j<0$ and the coefficient of $v_j$ is
+$-ihg_j/b_j=i\sigma g_j/|b_j|$ there. The remaining component is in $V_0$ on the
+left and $U_0$ on the right. The two identities used in Corollary~\ref{cor:greenprofile}
+now have sign $\sigma h$ in $J a'=\sigma h M a$ and factor $-\sigma h/2$ multiplying
+the initial flux in the squared norm. Hence the same proof gives the claim for the
+continued solutions. On a fixed compact interval containing zero and the support of $g$,
+both $R(z)g$ and the continuations are uniformly bounded as $\delta\downarrow0$ by the
+kernel formula and local transfer bounds. Their difference there has squared scaled norm
+$O(\delta)$, and on the rest of each half-line they agree.
+
+Set $f=P_{\rm ac}g$. The claim remains true with $R(z)f$ on the left and the same
+$g_j$ on the right. Indeed, for the singular spectral measure $\mu$ of $g-f$,
+\[
+ \delta\|R(z)(g-f)\|^2=\int\frac{\delta\,d\mu(\lambda)}
+ {(\lambda-E)^2+\delta^2}\longrightarrow0
+\]
+at every point where $\mu([E-u,E+u])=o(u)$, hence almost everywhere by differentiation
+of measures. For the limit, split at $\delta$ and sum the dyadic annuli up to a small
+fixed radius, then use finiteness of $\mu$ outside it. This step is pointwise in energy.
+In fact the integral over $E$ of the left side is $\pi\|g-f\|^2$ for every $\delta$.
+This is why the next step uses the projected source $f$ before integrating.
+
+\emph{Exponential averages.}
+Fix $a>0$, $T>0$, put $\delta=a/T$, and take $0\le\varphi\le1$ continuous. Write
+\[
+ F_T(s)=\langle U_{\sigma Ts}f,\varphi(Q/(\sigma T))U_{\sigma Ts}f\rangle .
+\]
+Plancherel in time gives
+\[
+ \int_0^\infty e^{-2as}F_T(s)\,ds
+ =\frac1{2\pi T}\int_\R
+ \langle R(E+i\sigma a/T)f,\varphi(Q/(\sigma T))R(E+i\sigma a/T)f\rangle\,dE .
+\]
+Indeed the transform with phase $e^{i\sigma TsE}$ of
+$\mathbf1_{s>0}e^{-as}U_{\sigma Ts}f$ is $-i\sigma R(E+i\sigma a/T)f/T$
+before Fourier normalization. Apply this after multiplication by $\sqrt{\varphi(Q/(\sigma T))}$.
+Compare the lattice formula \cite[(14)]{DT02}.
+
+For each half-line substitute $x=hr/\delta$. By the claim, the integrand including
+$1/(2\pi T)$ converges almost everywhere to
+\[
+ \sum_{h=\pm1}\ \sum_{\sigma h b_j<0}
+ \frac{|g_j|^2}{2\pi a|b_j|^2}
+ \int_0^\infty e^{-2r/|b_j|}\varphi(\sigma h r/a)\,dr
+ =\sum_j |(\mathcal F f)_j|^2
+ \int_0^\infty e^{-2as}\varphi(-s b_j)\,ds .
+\]
+Indeed the means of $\overline{\psi_i}\psi_j$ are $\delta_{ij}$ on either half-line.
+Approximation by step functions on compact intervals and the exponential tail bound
+of Corollary~\ref{cor:greenprofile} allow the continuous weights. The last substitution
+is $r=a|b_j|s$.
+
+Fatou's lemma gives a lower bound for the limit inferior of the energy integral.
+Apply it also to $1-\varphi$. For the constant function one, both the exact integral
+and the integral of the pointwise limit equal $\|f\|^2/(2a)$ by unitarity. Thus
+\[
+ \lim_{T\to\infty}\int_0^\infty e^{-2as}F_T(s)\,ds
+ =\int_0^\infty e^{-2as}\langle f,\varphi(s\mathcal V)f\rangle\,ds .
+\]
+In particular no domination uniform in energy has been assumed. Linearity and density
+of the projected compact sources extend this to bounded continuous $\varphi$ and
+every $f\in\mathcal H_{\rm ac}$, by the uniform quadratic form bounds.
+
+\emph{Individual times.}
+First let $f\in D(H)\cap\mathcal H_{\rm ac}$ and $\varphi\in C_c^\infty(\R)$.
+For $T\ge1$ the functions $F_T$ are uniformly Lipschitz, since
+\[
+ |F_T'(s)|\le T\|f\|\,\|[H,\varphi(Q/(\sigma T))]U_{\sigma Ts}f\|
+ \le C_\varphi\|f\|\,(\|Hf\|+\|f\|).
+\]
+Each commutator term differentiates the multiplier at least once and the state
+at most $n-1$ times. The graph norm of $H$ is equivalent to the $W^{n,2}$ norm by
+Lemma~III.\ref{III-lem:odd}(i) and its proof. Write
+$F(s)=\langle f,\varphi(s\mathcal V)f\rangle$, continuous by dominated convergence.
+To recover time $s=1$, put
+\[
+ p(s)=2^{-s}(1-2^{-s}),\qquad
+ k_m(s)=p(s)^m\bigg/\int_0^\infty p(r)^m\,dr,\quad m=1,2,\ldots .
+\]
+For fixed $m$, $k_m$ is a finite linear combination of the exponential weights already
+treated, so $\int_0^\infty k_m(F_T-F)\,ds\to0$ as $T\to\infty$.
+These probability densities concentrate at $1$, the unique maximum of $p$.
+Indeed outside any neighborhood of $1$ we have $p\le c<1/4$, so the integral
+of $p^m$ there is at most $c^{m-1}\int p$, whereas on some interval around $1$
+we have $p\ge c'>c$. By uniform boundedness and the Lipschitz estimate,
+$\int k_m F_T$ approaches $F_T(1)$ uniformly in $T\ge1$ as $m\to\infty$.
+Likewise $\int k_m F\to F(1)$. Taking $T\to\infty$ first at fixed $m$ and
+then $m\to\infty$ proves $F_T(1)\to F(1)$. Spectral truncation of $f$ extends
+this to all $f\in\mathcal H_{\rm ac}$.
+
+The scaled position distribution and the velocity distribution have equal total mass $\|f\|^2$.
+Smooth cutoffs tending to one therefore give tightness as $T\to\infty$ and extend
+the conclusion to bounded continuous tests. Polarization gives convergence of
+matrix elements between absolutely continuous vectors. Applying the same result
+to $|\varphi|^2$ gives convergence of the full squared norms. Testing against
+$\varphi(\mathcal V)f\in\mathcal H_{\rm ac}$ and expanding the squared difference
+proves strong convergence in the ambient space.
+
+\emph{Removing the position cutoff.}
+Take $f\in D(H)\cap\mathcal H_{\rm ac}$. Fix a smooth compactly supported
+$0\le\chi\le1$ equal to one on $[-1,1]$, and put $Q_L=Q\chi(Q/L)$ and $A_L=i[H,Q_L]$.
+The $A_L$ for $L\ge1$ are uniformly bounded from $W^{n-1,2}$ to $L^2$ and agree with
+$A$ on $|x|<L$. For $t=\sigma T$ and $R\ge1$ put $L=RT$. We have
+\[
+ \lim_{R\to\infty}\limsup_{T\to\infty}
+ \sup_{|s|\le T}\|(A-A_{RT})U_s f\|=0 .
+\]
+In fact take a smooth cutoff $\eta$ vanishing on $[-1/2,1/2]$ and equal to one
+outside $(-1,1)$. Differentiating the expectation of $\eta(Q/L)^2$ as above gives
+\[
+ \sup_{|s|\le T}\|\eta(Q/L)U_s f\|^2
+ \le \|\eta(Q/L)f\|^2+C_f T/L .
+\]
+Write $w=\eta(Q/L)U_s f$. Since $A-A_L$ vanishes on $|x|<L$ and $\eta=1$ for
+$|x|/L\ge1$, interpolation gives
+\[
+ \|(A-A_L)U_s f\|=\|(A-A_L)w\|\le C\|w\|_{W^{n-1,2}}
+ \le C'\|w\|_2^{1/n}\|w\|_{W^{n,2}}^{1-1/n}.
+\]
+The last Sobolev norm is uniformly bounded by the graph norm estimate and the
+product rule. Taking the upper limit in $T$ gives a bound $C_f'R^{-1/(2n)}$
+for the supremum of the error, proving the claim.
+
+For fixed $R$, integrating the commutator with the bounded multiplier $Q_{RT}$ gives
+\[
+ \frac1t\int_0^t U_s^*A_{RT}U_s f\,ds
+ =\frac{U_t^*Q_{RT}U_t f-Q_{RT}f}{t}
+ \longrightarrow \varphi_{R,\sigma}(\mathcal V)f,\qquad
+ \varphi_{R,\sigma}(v)=v\chi(\sigma v/R).
+\]
+The initial term tends to zero by dominated convergence. The left side is bounded
+independently of $R,T\ge1$ by the graph norm estimate. Fatou in the spectral
+representation yields $f\in D(\mathcal V)$, and dominated convergence then gives
+$\varphi_{R,\sigma}(\mathcal V)f\to\mathcal V f$. The cutoff error estimate proves the
+current assertion for $f\in D(H)\cap\mathcal H_{\rm ac}$.
+
+\emph{The high-energy estimate.} Put $D=-i\partial$, so $H_0=i\partial^n=\sigma_n D^n$
+and $A_0=i[H_0,Q]=\sigma_n n D^{n-1}$. Here $H-H_0$ has order at most $n-2$
+and $A-A_0$ order at most $n-3$. For $|e|\ge2$ put $\rho=|e|^{1/n}$ and
+restrict to states $u$ in the absolutely continuous spectral subspace of
+$[e-1,e+1]$. By the graph norm bound and Fourier interpolation,
+$\|D^j u\|\le C\rho^j\|u\|$ for $0\le j\le n$. Hence
+\[
+ \|(H_0-e)u\|\le\|(H-e)u\|+\|(H-H_0)u\|\le C\rho^{n-2}\|u\|.
+\]
+Let $\sigma_n\xi_0^n=e$. Since $n$ is odd,
+\[
+ |\xi^{n-1}-\xi_0^{n-1}|\le C_n\rho^{-1}|\xi^n-\xi_0^n|
+ \qquad(\xi\in\R).
+\]
+Indeed $(x^{n-1}-1)/(x^n-1)$ is bounded on the real line after filling in
+the removable singularity at one. Applying this with $x=\xi/\xi_0$ gives
+\[
+ \|(A-\sigma_n n\rho^{n-1})u\|\le C\rho^{n-3}\|u\|.
+\]
+The same bound holds with $\mathcal V$ in place of $A$, by applying it to
+$U_su$ and taking the current limit already proved. In the spectral representation
+this bounds each velocity almost everywhere on the interval. Take integer centres
+$e$ and replace $e$ by $E$ in the leading term at cost $O(\rho^{-1})$.
+On bounded energy intervals the graph norm bound on $A$ likewise bounds
+$\mathcal V$. This proves the estimate. It has optimal remainder order already for
+$H=\sigma_n D^n+D^{n-2}$, since at large $|\xi|$ the derivative of the symbol
+minus $\sigma_n n|E|^\alpha$, at $E=\sigma_n\xi^n+\xi^{n-2}$, is
+$-|\xi|^{n-3}+O(|\xi|^{n-5})$. Indeed Fourier transformation makes the current multiplication by
+the derivative of the symbol, and the polynomial dispersion has only finitely
+many critical points, so its spectrum is purely absolutely continuous.
+
+\emph{The exact domain.} The estimate gives $1+|b_j(E)|^2$ comparable to
+$(1+E^2)^\alpha$ uniformly in the channels. To see the Sobolev identification
+directly, for $f\in L^2$ integrate
+\[
+ \inf_{u\in D(H)}
+ \bigl(\|f-u\|^2+s^2(\|u\|^2+\|Hu\|^2)\bigr)
+ \quad\text{against}\quad s^{-1-2\alpha}\,ds,\qquad 0<s<\infty .
+\]
+With $L=1+H^2$ the minimizer is $(1+s^2L)^{-1}f$. The minimum has scalar
+multiplier $s^2\ell/(1+s^2\ell)$ at spectral value $\ell$ of $L$.
+Thus the integral equals a finite positive constant times $\|L^{\alpha/2}f\|^2$,
+allowing infinity. Replacing $H$ by $H_0$ changes the integral by bounded
+factors by equivalence of graph norms. Fourier transformation gives precisely
+the norm of $W^{n-1,2}$ up to equivalence, since $n\alpha=n-1$.
+
+Consequently $U_s$ is uniformly bounded and strongly continuous on $W^{n-1,2}$.
+Spectral truncations converge in this norm and preserve the absolutely continuous
+subspace. As $A$ maps this space of Sobolev functions boundedly to $L^2$, the
+current limit extends by approximation to the full velocity domain.
+For fixed $t,L$ the integrated identity for $Q_L$ also extends by approximation
+from $D(H)$ to $W^{n-1,2}$, without a spectral restriction. For $f$ in this
+space and in $D(Q)$, send $L\to\infty$ in
+\[
+ Q_L U_t f=U_t\left(Q_L f+\int_0^t U_s^*A_L U_s f\,ds\right).
+\]
+The right side converges in norm by dominated convergence. The left side agrees
+locally with $Q U_t f$, proving domain invariance and, on the absolutely continuous
+subspace, the last limit.

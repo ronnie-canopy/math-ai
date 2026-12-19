@@ -1,4 +1,4 @@
-"""Theorem III.4.2: Kotani theory for every odd order n = 2k + 1 where all Lyapunov exponents vanish.
+"""Theorem VII.2.2: Kotani theory for every odd order n = 2k + 1 where all Lyapunov exponents vanish.
 
 Claims tested:
   (A) exactly, over Q(i): for a form B of signature (p_+, p_-) and maximal B-positive subspaces V, U of dimension p_+, with

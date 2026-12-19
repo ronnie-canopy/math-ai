@@ -1,0 +1,41 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 7.2 thm:sigma
+Let $u(x)=u(\Dd(x))$, where $\Dd(x)$ is the Dirichlet divisor of Theorem~\ref{thm:diff}. Then $u(x)=u(x_0)+(x-x_0,0,\dots,0)$, and
+\begin{align}
+F_m\,y+\alpha_m&=\varphi_{2g}-\sum_k\wp_{1k}(u(x))\,\varphi_k,\label{eq:main1}\\
+G_m\,y-\beta_m&=\varphi_{2g+1}-\tfrac12\sum_k\wp_{2k}(u(x))\,\varphi_k.\label{eq:main2}
+\end{align}
+Consequently the Green's differential is
+\begin{equation}\label{eq:greendiff}
+\Omega(x)=\frac{\varphi_{2g}\,dz}{\cF_y}+\sum_k\wp_{1k}(u(x))\,du_k ,
+\end{equation}
+and $q_0=-\tfrac32\wp_{12}(u(x))$, $q_1=-3\wp_{11}(u(x))+s$, where $s$ is the coefficient of $z^{2n}$ in $S_m$ if $m=3n+1$, and $s=0$ if $m=3n+2$.
+
+\emph{The shift.} Transport a local eigenvector frame at $x_0$ by the jet equation. Its first-coordinate
+ratio $\psi(P,x)/\psi(P,x_0)$ has finite divisor $\Dd(x)-\Dd(x_0)$, including common points.
+At infinity the logarithmic derivative $\psi_x/\psi$ equals $\zeta+O(1)$ by the jet ratios
+in the lemma below. Integrating in $x$ shows that the ratio is $e^{(x-x_0)\zeta}$ times a holomorphic
+unit there. The expansion is locally uniform along a compact regular $x$-interval by the
+nonzero leading coefficient of the adjugate entry. We apply the residue theorem on the cut surface to the differential
+\[
+\Bigl(\int_{P_\infty}^Pdu_k\Bigr)\,d\log\frac{\psi(P,x)}{\psi(P,x_0)} .
+\]
+Modulo periods, the result is
+\[
+u_k(\Dd(x))-u_k(\Dd(x_0))=(x-x_0)\,\frac{du_k}{d\kappa}(P_\infty),
+\]
+which is $x-x_0$ for $k=1$ and zero otherwise.
+
+\emph{First formula.} By \eqref{eq:alpha} and the degrees of $F$ and $G$, $F_my+\alpha_m-\varphi_{2g}$ is a combination of monomials $z^ay^b$ with $b\le1$ and weight at most $2g-2$. These are the $\varphi_k$. By Theorem~\ref{thm:diff}, $F_my+\alpha_m$ vanishes on $\Dd(x)$, and so does \eqref{eq:R1} with $u=u(x)$. The difference is a combination of the $\varphi_k$ that vanishes on $\Dd(x)$, so it gives a holomorphic differential vanishing on $\Dd(x)$. Since $\Dd(x)$ is nonspecial for every $x$, by the lemma below, the difference is zero.
+
+\emph{Lemma: $\Dd(x)$ has degree $g$, and no nonzero meromorphic function has poles bounded by $\Dd(x)$ and a zero at $P_\infty$. So $\Dd(x)$ is nonspecial and $\sigma(u(\Dd(x)))\ne0$.} Let $w$ be the column of the proof of Theorem~\ref{thm:diff}(ii) at $x$, and $\chi_j=w_{j+1}/w_1$ for $j=0,1,2$, so that $(1,\chi_1,\chi_2)$ is the jet of $\psi(P,\cdot)/\psi(P,x)$ at $x$. Since $w$ has no zeros, $\chi_j$ is meromorphic on the affine curve with poles bounded by the zero divisor $\Dd(x)$ of $w_1$. The columns of $\adj(y-J)$ are multiples of $w$, so $\chi_j=[\adj(y-J)]_{j+1,3}/[\adj(y-J)]_{13}$, and these entries are homogeneous of the weights $2g$, $2g+1$, $2g+2$; as in the proof of Theorem~\ref{thm:diff}(i), $\chi_j=\zeta^j(1+O(\zeta^{-1}))$ at $P_\infty$. So the $k+1$ functions $z^a\chi_j$ with $3a+j\le k$ have different pole orders at $P_\infty$; they are linearly independent elements of $\mathcal L(\Dd(x)+kP_\infty)$, and every nonzero combination of them has a pole or a nonzero value at $P_\infty$. By Theorem~\ref{thm:diff}(iii), $\deg\Dd(x)=g$.
+For $k\ge g-1$ the Riemann--Roch theorem therefore gives dimension $k+1$, so these functions
+are a basis. A function with poles bounded by $\Dd(x)$ and a zero at $P_\infty$ must then vanish.
+Hence $\dim\mathcal L(\Dd(x))\le1$, that is, $\Dd(x)$ is nonspecial. Finally, $\sigma(u)=0$ exactly when $u=u(\Dd'+P_\infty)$ with $\Dd'$ effective of degree $g-1$ (as in the proof of Theorem~\ref{thm:class}(ii)); if $u(\Dd(x))$ were of this form, a function with divisor $\Dd'+P_\infty-\Dd(x)$ would contradict what was just shown. The argument uses only $J$ at the point $x$ and works for $L_p$ of any order, with $\chi_0,\dots,\chi_{p-1}$ and $z^a\chi_j$, $pa+j\le k$. It is the familiar statement that the divisor of the Baker--Akhiezer function of an operator is nonspecial; we did not find this proof in a source read here, so it is given in full. In particular $\sigma(u(x))$ has no zeros at real $x$, as it must: at a zero $\wp_{11}(u(x))=-\partial_x^2\log\sigma(u(x))$ would have a pole, while $F_m$ and $\alpha_m$ are finite.
+
+\emph{Second formula.} By \eqref{eq:beta} and the normalization, $G_my-\beta_m-\varphi_{2g+1}$ is a combination of the $\varphi_k$. Let $(a_{ij})=\adj(y-J)$. Since $\adj(y-J)'=[U,\adj(y-J)]$, we have $a_{13,x}=a_{23}-a_{12}$. On $\Dd(x)$ the first row of $\adj(y-J)$ vanishes, so there
+\[
+2(G_my-\beta_m)=a_{12}+a_{23}=a_{13,x}=-\sum_k\wp_{11k}(u(x))\,\varphi_k
+\]
+by \eqref{eq:main1}. With \eqref{eq:R2} this shows that $2(G_my-\beta_m)-2\varphi_{2g+1}+\sum_k\wp_{2k}\varphi_k$ vanishes on $\Dd(x)$, and we conclude as before.
+
+\emph{The potentials.} Compare coefficients in \eqref{eq:main1} and \eqref{eq:main2}. If $m=3n+1$, the coefficient of $z^{n-1}y$ in \eqref{eq:main1} gives $\tfrac13q_1+c=-\wp_{11}$ and \eqref{eq:S} gives $s=-3c$, where $c$ is the integration constant. The coefficient of $z^{n-1}y$ in \eqref{eq:main2} gives $\tfrac13q_0+d=-\tfrac12\wp_{12}$, and the coefficient $3d$ of $z^{m-1}$ in $T_m$ is zero. If $m=3n+2$, the coefficient of $z^{2n}$ in \eqref{eq:main1} gives $\tfrac13q_1=-\wp_{11}$, and that of $z^{n-1}y$ gives $\tfrac23q_0+c=-\wp_{12}$, where again $3c$ is the coefficient of $z^{m-1}$ in $T_m$ and vanishes.

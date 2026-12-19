@@ -1,0 +1,162 @@
+% boussinesq_spectral_vii.tex Theorem 2.20 thm:localizedslopes
+At almost every real energy,
+\[
+ 2\pi\,\frac{d(\rho_{\rm e})_{\rm ac}}{dE}
+ \ \le\ \sigma_{r(E)}(E)\ \le\ 2\pi\,\frac{d\rho_{\rm ac}}{dE}.
+\]
+Consequently, wherever the absolutely continuous density of $\rho-\rho_{\rm e}$
+vanishes, the two bounds agree almost everywhere. In particular this holds
+on an interval where almost surely the singular spectrum is pure point with
+exponentially decreasing eigenfunctions. On the one-channel part of this set,
+the absolute normal slope of the central exponent equals the reciprocal speed.
+
+The upper bound and the last implication follow from Theorem~\ref{thm:slopebound}
+and its proof. For the lower bound we force zeros into a holomorphic determinant
+by changing its boundary rows. The cost of the change is exponentially small
+relative to the largest exterior growth rate. We count zeros before taking limits.
+
+\emph{Selecting states.} Restrict attention to the interior of a fixed compact
+energy interval $J$. For an eigenvalue $\lambda\in J$ put
+$h_\lambda(x)=\sum_j|u_{\lambda,j}(x)|^2$ in an orthonormal basis of its
+eigenspace. This is the diagonal weight of the atom. Indeed point evaluation
+after the resolvent at $i$ is bounded, and applying the spectral projection
+at $\lambda$ to its representing vector gives this weight divided by
+$1+\lambda^2$. In particular $\sum_{\lambda\in J} h_\lambda(x)\le C_J$
+uniformly by the same resolvent estimate as in Proposition~\ref{prop:ipodd}(iv).
+
+For an integer $m\ge1$ mark $\lambda$ at $x$ if
+\[
+       \int_\R e^{2|y-x|/m}h_\lambda(y)\,dy\le m .
+\]
+Let $\rho_m$ be the expected measure at zero retaining only the marked atoms
+in $J$. The marks are covariant and measurable. For example the mass at
+$\lambda$ of any diagonal measure is jointly measurable by shrinking intervals
+about $\lambda$. Integrate this mass in $y$ for the test and integrate the
+indicator of positive mass and of the test against the diagonal measure at $x$.
+The eigenspaces have dimension at most $n$, so $\rho_m$ increases to
+$\rho_{\rm e}|_J$.
+
+Fix $0<\delta<1/2$ and an integer length $N$. Select all eigenspaces marked
+somewhere in $[\delta N,(1-\delta)N]$. Take their orthonormal eigenfunctions
+$u_l$ with energies $\lambda_l$ repeated according to dimension. Each has
+squared mass outside $[0,N]$ at most $m e^{-2\delta N/m}$. The local jet
+bound gives endpoint jets of size $O(e^{-\delta N/m})$, using adjacent
+unit intervals outside the window. There are $O(N)$ selected functions by
+the integrated diagonal bound on $[0,N]$. For every nonnegative continuous
+$g$ on $J$ almost surely
+\[
+ \liminf_{N\to\infty}\frac1N\sum_l g(\lambda_l)
+ \ge (1-2\delta)\int g\,d\rho_m .
+\]
+Indeed each selected function has mass at most one in the window, and the
+integral over the inner window of the marked diagonal sum weighted by $g$
+counts only selected functions. Apply the flow ergodic theorem, first on a
+countable dense set of tests. This use of the diagonal avoids assigning
+centres to degenerate eigenspaces.
+
+\emph{Exterior bounds.} Fix a real $E$ in the interior of $J$, put $r=r(E)$
+and $G=T_r(E)=\max_{0\le j\le n}T_j(E)$. For any $\eta>0$ there is a disk
+about $E$ on which, almost surely, uniformly for $0\le x\le y\le N$ and
+$0\le j\le n$,
+\[
+ \log\|\wedge^j\Phi(y,x;z)\|\le (G+\eta)(y-x)+o(N).
+\]
+Here $\Phi(y,x;z)$ transfers jets from $x$ to $y$. To see this, choose a
+fixed block length $b$ so the expected log norm at $E$ divided by $b$
+is at most $G+\eta/3$ for each $j$. By uniform continuity on this fixed
+block, taking the supremum over a sufficiently small closed disk costs at
+most $b\eta/3$. Subdivide $[x,y]$ into full blocks and two end pieces,
+averaging the initial offset over $[0,b]$. Submultiplicativity bounds the
+result by $1/b$ times the integral from $x$ to $y$ of the shifted block
+supremum, plus $O_b(1)$ by uniform local bounds, also for inverse transfers.
+Birkhoff gives the assertion since an error $o(t)$ in a primitive has
+supremum $o(N)$ on $[0,N]$.
+
+Consequently the determinant of any $n$ rows of the form
+$e_i^t\Phi(x,0;z)$, with arbitrary observation times in $[0,N]$, is at
+most $\exp((G+\eta)N+o(N))$ in modulus. Order the times and transport the
+last covector backwards to the preceding time by right multiplication,
+wedge with the next row there, and continue. Each intervening interval
+occurs only once, with exterior degree the number of rows already collected.
+
+\emph{A determinant with exact zeros.} Write $Y_z(x)=e_1^t\Phi(x,0;z)$.
+Take $n-r$ coordinate rows at zero and $r$ at $N$ so their determinant
+$D_N$ is up to sign a largest absolute $r$-minor at $E$, with the choice
+then fixed for all $z$. Use the empty minor $1$ if $r=0$. Thus
+$N^{-1}\log|D_N(E)|\to G$ almost surely. Also
+$|D_N(z)|\le\|\wedge^r\Phi(N,0;z)\|$.
+
+Let $A=(\int_0^N\bar u_i u_l)_{il}$. The tail estimate gives
+$\|A-1\|=O(N e^{-2\delta N/m})$. Replace each endpoint observation $R$
+on solutions by
+\[
+       Rw-\sum_{l,i}(Ru_l)(A^{-1})_{li}
+                 \int_0^N\bar u_i(x) w(x)\,dx ,
+\]
+where the scalar solution $w$ is evaluated by $R$ on its jet.
+The resulting determinant $F_N(z)$ on initial jets is entire, since the
+integral rows are integrals of $Y_z$ against fixed functions. At each
+selected energy its kernel contains all the corresponding initial jets.
+Taking a constant basis beginning with those jets shows vanishing to at
+least their multiplicity. No separation of zeros is needed.
+
+Each changed row differs by an integral of $Y_z$ against a weight of
+$L^1$ norm at most a polynomial in $N$ times $e^{-\delta N/m}$.
+Expand by multilinearity and apply the determinant bound inside the
+integrals. Choosing $\eta<\delta/(3m)$ yields, for some $c>0$ on the disk,
+\[
+        |F_N-D_N|\le e^{(G-c)N}
+\]
+for large $N$. Thus $N^{-1}\log|F_N(E)|\to G$. By Fubini and the exterior
+limit at each fixed $z$, almost surely for area-almost every $z$,
+\[
+ \limsup_N N^{-1}\log|F_N(z)|\le\max\{T_r(z),G-c\}.
+\]
+
+\emph{Counting on disks.} Denote the normalized area mean over $|z-E|<s$
+by $A_s$. For $0<t<1$ set $K(t)=\log(1/t)-(1-t^2)/2$, with $K=0$ for
+$t\ge1$ and $K(0)=+\infty$. A logarithm with pole at $\zeta$ contributes
+$K(|\zeta-E|/s)$ to the disk mean minus the central value, by integrating
+the circle means. Jensen's formula for $F_N$, divided by $N$, gives for
+all sufficiently small $s$
+\[
+ (1-2\delta)\int K(|t-E|/s)\,d\rho_m(t)
+ \le A_s\max\{T_r,G-c\}-G .
+\]
+Use continuous truncations of $K$ in the counting estimate, and reverse
+Fatou for the area means using the uniform upper bound.
+
+We detail the small-disk limit since continuity of the exponents is not
+assumed. For each fixed $j$, put $\mu_j=\Delta T_j/(2\pi)$. At almost every
+real $E$ the mass $\mu_j(B(E,s))$ is $O_E(s)$ and its off-axis part is
+$o_E(s)$. Indeed project a finite local restriction onto the real axis and
+differentiate there. For the off-axis part first restrict to strips
+$0<|\operatorname{Im}z|<1/l$. The projected densities decrease to zero
+almost everywhere by finiteness. Hence
+\[
+ \lim_{s\downarrow0}\frac{A_s T_j-T_j(E)}s
+ =\lim_{s\downarrow0}\frac1s\int K(|z-E|/s)\,d\mu_j(z)
+ =\frac43\,\frac{\sigma_j(E)}{2\pi}.
+\]
+The first equality uses local Riesz decomposition as in Lemma~\ref{lem:sublip}.
+For the second integrate the ball masses against $-K'(t)=1/t-t$ on $(0,1)$
+and use differentiation on the line. The same kernel limit holds for
+$\rho_m$ with its own absolutely continuous density.
+
+Finally
+\[
+ \big(A_s|T_j-T_j(E)|^2\big)^{1/2}=O_E(s\log(1/s)).
+\]
+Indeed in the logarithmic potential, a pole at distance $d\le2s$ contributes
+at most $C+|\log(d/s)|$ to this normalized $L^2$ norm by scaling and local
+square integrability of the logarithm. Its integral is $O_E(s)$ by the
+ball bound. For $d>2s$ use $2s/d$ and sum on dyadic annuli. The harmonic
+part costs $O_E(s)$. Thus replacing $T_r$ by $\max(T_r,G-c)$ costs at most
+$A_s|T_r-G|^2/c=o(s)$. These differentiations hold simultaneously for all
+indices before choosing $r(E)$.
+
+Divide the disk inequality by $s$, let $s$ decrease to zero, then take
+$\delta\downarrow0$ along a sequence and $m\to\infty$. The densities of
+the increasing measures converge to that of the absolutely continuous
+part of their limit, by summing the positive increments. Exhausting the
+line by compact intervals proves the result.

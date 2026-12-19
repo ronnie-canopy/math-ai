@@ -217,3 +217,67 @@ For $(H-z)^{-1}$ extract the positive mass at $E$ using $(-i\varepsilon)G(E+i\va
 ## Vanishing spike widths (III.4.17, 18 December 2026)
 
 A uniform mass $m$ on a radius $h=e^{-1/m}$ has logarithmic potential $m(1-\log h)$ at its centre. In floating point the endpoints can coincide long before $h$ underflows. Keep $\log h$ for the centre, and integrate the logarithm analytically after factoring out the distance for remote points. Only the smooth remainder can safely use coincident quadrature nodes.
+
+- (Claude, 2026-12-19) Lyapunov certificates by SDP: A M + M^* A > 0 fixes the inertia of A only through M. A control run on
+  a single vertex of the perturbation set gave a feasible A of inertia (0, 3), not a contradiction. Require 0 in the convex hull
+  of the vertex set (then the unperturbed shifted matrix fixes the inertia), or certify the inertia of A exactly.
+
+- Half-line Weyl transformations (I.6.5). At the left truncation impose the same free jet in both integrations to test convergence independently. Transporting the transformed jet there would test only the finite-interval identity. The shift in $m_1$ involves $m_1-\bar h$, while the preserved combination is $m_2-hm_1$. Test with nonreal $h$ and at the zero of the rational factor.
+
+- (Claude, 2026-12-19) Lifting a Lyapunov splitting to quartic forms. For X = v v^*, X' = N X + X N^*, a common quadratic
+  form on Herm(3) was infeasible even where the ordinary quadratic form exists (I.4.8 at 1.405). The 1-versus-2 splitting of v
+  becomes a 3-versus-6 splitting of X, and the tensor square of an inertia-(1,2) form has inertia (5,4). So the lift is not
+  automatically at least as strong; do not read its infeasibility as evidence about the threshold.
+
+- **Poisson tail near a band edge (Claude, 2026-12-19).** Comparing a boundary density nu'(E) with Im G(E + i eps)/pi:
+  for the periodic third-order test of check_slope_duality.py at E = 0.6, a three-channel band edge near 0.53 made the
+  value at eps = 1e-4 wrong by 0.5% (0.43672 against the limit 0.43460); eps = 1e-7 agrees to six digits. Shrink eps
+  until the value stops moving before suspecting the formula.
+
+### Growing columns in a slope calculation (19 December 2026)
+
+For III.4.18 use a short transfer across the grid change and compare with the normalized columns. A raw long transfer loses the middle column. For III.4.19 scale the growing Floquet columns at the far end before summing the window Gram matrix. Sum inverse powers from that end and scale the flux matrix by the very same congruence. At real energy remove roundoff from the exact zero rows of the radical before comparing the inverse pencil and the Schur complement.
+
+### Exact bounds for patchworked polynomials, 19 December 2026
+
+In `check_amoeba.py`, adding exact dyadics with very large exponents made small cases unexpectedly slow. Replacing $2^{-d}$ by the upper bound $2^{-\min(d,160)}$ in the positive error sum preserves the direction of every inequality. The edge and centre margins use 64 instead. Small absolute phase errors alone cannot certify absence of other preimages near a real zero. Compare to the weighted sum of one minus cosine.
+
+- **Per-insertion offsets of a Lyapunov exponent (2026-12-19, Claude).** After double commutation on a periodic background the
+  operator far to the left is an isospectral but different periodic operator. The "offset" <log|u_left/u_right|> then depends on
+  how the Floquet solutions are normalized (geometric mean against mass): the two differ by 0.1-0.5 per cent, which looked like a
+  discretization error. Only quantities that telescope along a chain of insertions are meaningful (explore_insertion_offset.py).
+
+- **One-channel backgrounds (2026-12-19, Claude).** q_1 = 0.6 + 0.4 cos 2 pi x, p = 0.3 sin 2 pi x - 0.2 has a three-channel band at
+  E = 0.02 to 0.4 (k = E^(1/3) from 0.3 to 0.7); a scan from E = -6 to 8 on a coarse grid missed it. For constant coefficients
+  E = k^3 - c k is monotone only for c <= 0: take q_1 with negative mean when one channel at every energy is needed, and count
+  the unimodular multipliers on a fine k grid before integrating over energy.
+
+### Extra terms in a flat lower face, Paper 0, 19 December 2026
+
+If a face is given zero height, adjoining exterior points with heights proportional to a facet excess plus the squared norm can bury the first new point. This happened at (3,1) above the pentagon in check_amoeba_orders.py. For the chosen coordinates, subtracting 12 from the exterior heights leaves them positive and puts their tangent planes strictly below the whole face. Check the inequality against the core coefficients as well as the other exterior monomials.
+
+### Periodic cuts and finite series, 19 December 2026
+
+- For a periodic insertion, align the two cuts by whole periods. A moving left phase can change the answer. The fit to a high-energy tail tests the example only. Changing to wave number in the constant example counts all branches without dividing by zero at a turning point.
+- For the Green cubic the series of the sheet starts at order two. After truncating at order 12M−2, zero-extend the input before squaring through order 12M. The unknown terms first affect the square at order 12M+1. Rational interpolation can have free parameters when the true denominator is smaller than the degree bound. Compare reduced rational functions.
+
+## Part IV, 19 December 2026
+
+- In the complex-energy test for IV.4.1, obtain the other two roots by multiplying the first by cube roots of unity in the order appropriate to the real interval. Conjugating at a complex energy spoils the contour test. Divide out the free exponential before multiplying the block transfers. Check the ratio of the joined entry to the product on the circles, away from the zeros.
+- NumPy reported a divide-by-zero warning in the determinant calculation in part E of `check_scattering.py` on this Mac. All 18 input matrices and outputs were finite. Repeating with `scipy.linalg.det` gave at most 6.35e-15 absolute difference and the same convergence test. The warning's origin is unresolved.
+
+## Part V, 19 December 2026 · Slopes
+
+- Use the zero divisor of the differential, since $d\lambda$ compensates for the projection at branch points. With $\Phi$ indexed by gaps in rows and points in columns, solve $\Phi r=e_1$ and use $r_j^2$, without conjugating. In genus four the conversion is $F=i\mathcal F_Q$ and $R=-n$ after substitution. The derivative of the original elliptic solution fixes the overall sign.
+- Distinguish the real splitting involution from the extra involution at $t=0$. The latter preserves slopes by reality. Overlapping intervals test consistency with equality. Disjoint balls certify distinct slopes.
+
+- **Smallest Floquet multiplier from the forward monodromy (Claude, 2026-12-19).** With multipliers near 1e10 the eigenvalue
+  solver loses the smallest one to round-off: a K = 4 run of `search_constant_c.py` reported Λ = 4.45 (the top of its grid,
+  equal to the proved constant of Theorem I.4.5) from moduli 6.1e10, 6.6e-6, 1.0, whose product is 4e5 instead of 1.
+  Backward integration (the inverse monodromy) gave both rates 3.95 against μ = 1.98: no failure. Take the decaying rate from
+  the largest eigenvalue of the inverse monodromy, and check that the product of the moduli is 1. Such errors only create
+  false failures, so the earlier results for K ≤ 3 stand.
+
+## VII.2.12 · High-energy current, 19 December 2026
+
+Subtract the free velocity at the **same energy**, including the sign $(-1)^{(n+1)/2}$, from the computed current. Using the momentum of the unperturbed band in this subtraction changes the first correction. For $D^3+D$ the two comparisons give $-1$ in the limit and $+1$ exactly, respectively. Use both signs of momentum and enlarge the Fourier window to check mode selection. A finite Bloch matrix alone cannot establish equality of unbounded operator domains.

@@ -1,6 +1,6 @@
 # Which solutions contribute to the spectrum?
 
-Read pages 38–53 of the [Part III reading copy](../boussinesq_spectral_iii_no_status.pdf). Theorem 4.8 counts the independent channels at an energy. Corollary 4.9 identifies the solutions that supply them.
+Read pages 11–33 of the [Part VII reading copy](../boussinesq_spectral_vii_no_status.pdf). Theorem 2.8 counts the independent channels at an energy. Corollary 2.9 identifies the solutions that supply them.
 
 ## Start with a polynomial
 
@@ -22,10 +22,16 @@ The middle row is the first genuinely intermediate case. A cubic has only the tw
 
 For order n the arithmetic leaves n − 2r zero rates. Zero exponential growth still allows slow growth, and this count alone says nothing about spectral weight. To connect the two, take the initial values of a solution and its first n − 1 derivatives as a single vector, its jet. The imaginary part of the resolvent kernel gives a positive matrix K on these data. K divided by π is the absolutely continuous spectral density in the paper's normalization.
 
-1. **Upper bound.** The local estimate and the weighted integral in Proposition 4.1 put every column of the square root of K in the zero-rate space. Two-sided growth matters. A solution that decays exponentially to the right could otherwise slip through a one-sided test.
-2. **Lower bound.** At one point the equation samples just the first coordinate. Over an interval every nonzero solution is detected, since a solution vanishing throughout an interval has zero initial data. Proposition 4.4 uses this observation to limit how many dimensions can disappear as the imaginary part of the energy goes to zero.
-3. **Why a subsequence suffices.** The short argument after Theorem 4.8 integrates a logarithmic kernel over energy. Its change is bounded in integral by π times the vertical displacement per unit mass. Fatou's lemma gives a good sequence of heights at almost every energy. The same sequence works for all the required partial sums, and the boundary spaces have limits independent of the sequence. This proves the count. The original argument also controls every sufficiently small height.
+1. **Upper bound.** The local estimate and the weighted integral in Proposition 2.1 put every column of the square root of K in the zero-rate space. Two-sided growth matters. A solution that decays exponentially to the right could otherwise slip through a one-sided test.
+2. **Lower bound.** At one point the equation samples just the first coordinate. Over an interval every nonzero solution is detected, since a solution vanishing throughout an interval has zero initial data. Proposition 2.4 uses this observation to limit how many dimensions can disappear as the imaginary part of the energy goes to zero.
+3. **Why a subsequence suffices.** The short argument after Theorem 2.8 integrates a logarithmic kernel over energy. Its change is bounded in integral by π times the vertical displacement per unit mass. Fatou's lemma gives a good sequence of heights at almost every energy. The same sequence works for all the required partial sums, and the boundary spaces have limits independent of the sequence. This proves the count. The original argument also controls every sufficiently small height.
 4. **Identification.** Two nested finite-dimensional spaces of equal dimension coincide. So precisely the initial jets with zero rate at both ends make up the range of K. This last deduction is short once the multiplicity theorem is proved.
+
+## How fast do the zero rates separate?
+
+Move the energy a distance $\varepsilon$ into the upper half-plane. The added argument in [Theorem 2.8](../boussinesq_spectral_vii_no_status.pdf#page=12) says that at almost every real energy each zero exponent becomes $d_i\varepsilon+o(\varepsilon)$ with $d_i\ne0$. In the polynomial example the size of that slope is the reciprocal of the absolute group velocity. The sign records which way the solution grows.
+
+In general the sum of the absolute slopes is bounded above by $2\pi$ times the density of states. Equation (1) identifies the difference using the sum of the $r$ largest exponents. When all exponents vanish the difference is zero. For the [soliton example](one-channel-density.md) the difference equals $2\pi$ times the density from localized states after averaging. The new general bound and its proof are explained in [the slope guide](normal-slopes.md).
 
 ## When only one solution remains
 
@@ -35,13 +41,13 @@ For a nonzero solution ψ spanning that line, the formula is
 
 B is the conserved Lagrange form. Rescaling ψ changes numerator and denominator by the same factor. The factor 2 follows from the trace of K times the matrix of B, which is always +1/2 or −1/2 in this setting. This gives a direct way to read the density from one solution even without a plane-wave formula.
 
-**Limits.** The statements apply to almost every sample and Lebesgue-almost every energy. The channel count alone leaves open boundedness of zero-rate solutions, wave-packet motion and the presence of singular spectrum. Theorem 4.12 addresses motion separately. The numerical tests reproduce all three rows above and repeat them with a periodic perturbation 0.25 cos(2πx + 0.4). They check examples. The general claim rests on the proof.
+**Limits.** The statements apply to almost every sample and Lebesgue-almost every energy. The channel count alone leaves open boundedness of zero-rate solutions, wave-packet motion and the presence of singular spectrum. Theorem 2.12 addresses motion separately. The numerical tests reproduce all three rows above and repeat them with a periodic perturbation 0.25 cos(2πx + 0.4). They check examples. The general claim rests on the proof.
 
 ## Three channels and the question of weights
 
 At E = 2.5 in the example, the root count gives three waves. Their contributions need not be equal. A plane wave has mean squared amplitude one, and its weight in the diagonal density is the reciprocal of 2π times the absolute slope of the dispersion curve at that root. A slow wave gives more density per unit of energy.
 
-Theorem 4.10 proposes the corresponding rule when the coefficients vary. Here is the procedure at an energy where the theorem holds.
+Theorem 2.10 proposes the corresponding rule when the coefficients vary. Here is the procedure at an energy where the theorem holds.
 
 1. Start with any basis of the solutions of zero exponential rate in both directions. Their initial jets are the columns of X.
 2. Compute the matrix J of the conserved flux on this basis. Compute a second matrix M by averaging the products of solutions, conjugating the first factor. Either half-line gives the same limit.
@@ -62,17 +68,17 @@ The order matters. First bring the imaginary offset ε to zero with N fixed. Onl
 
 ## How far does the response to a point source reach?
 
-Corollary 4.11 on pages 44–45 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
+Corollary 2.11 on pages 18–19 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
 
 A channel with positive b contributes to the left, and one with negative b contributes to the right. In the approximation, its real-energy wave is multiplied by an envelope exp(−t/|b|) and a coefficient determined by its value at the source. The squared envelope is exp(−2t/|b|). For example, if |b| = 4, the fraction of that channel’s limiting mass beyond distance 2/ε is exp(−1), about 37%. The waves still oscillate and can interfere at individual points. The result concerns an integrated squared error.
 
-The full contribution of that channel to the scaled mass is |ψ(0)|²/(2|b|). Dividing by π gives exactly its contribution to the spectral density in Theorem 4.10. This also explains why the approximation works all the way to infinity. The flux identity gives the total mass independently, and the predicted waves account for all of it.
+The full contribution of that channel to the scaled mass is |ψ(0)|²/(2|b|). Dividing by π gives exactly its contribution to the spectral density in Theorem 2.10. This also explains why the approximation works all the way to infinity. The flux identity gives the total mass independently, and the predicted waves account for all of it.
 
 Here t measures scaled distance. The next argument connects this calculation to physical time.
 
 ## Which way does the wave packet go?
 
-Theorem 4.12 on pages 45–49 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
+Theorem 2.12 on pages 19–23 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
 
 For the fifth-order polynomial at the beginning of this guide, here are the three possibilities at energy 2.5. Each velocity is the derivative of the polynomial at the indicated root.
 
@@ -86,7 +92,7 @@ A single plane wave extends across the whole line. A localized packet uses a ran
 
 ### Why a spatial decay calculation can reveal a velocity
 
-1. Observe the evolution with an exponentially decreasing weight in time. The Fourier transform in time converts it into the resolvent calculation from Corollary 4.11.
+1. Observe the evolution with an exponentially decreasing weight in time. The Fourier transform in time converts it into the resolvent calculation from Corollary 2.11.
 2. Keep the scale of position fixed at T and vary the rate a of the exponential weight independently. The channel envelope gives exactly the averages predicted by motion at velocity −b.
 3. One weighted average could conceal fluctuations. By combining several exponential weights we can make a positive weight that concentrates near scaled time one. The commutator with a smooth position measurement bounds how rapidly that measurement can vary, uniformly as T increases. This lets us recover the result at the individual time T.
 4. Position is unbounded. For the strong position limit the proof first cuts off large distances, estimates the error using derivatives of the evolving wave, then removes the cutoff.
@@ -112,25 +118,25 @@ Now multiply u by a broad Gaussian of width W. The new calculation uses the diff
 
 These are numerical solutions of the time-dependent equation. The speed also agrees when the evolution is run backwards, with both displacement and time negative. Halving the time step at width 64 changed the forward speed by about 0.000025.
 
-**Why keep the arguments separate?** A theorem that holds at almost every energy may miss zero. This example addresses zero directly. Each row also uses a different initial packet. Theorem 4.12 holds the initial packet fixed and takes time to infinity. The direct check gives independent evidence for the normalization under a different limit.
+**Why keep the arguments separate?** A theorem that holds at almost every energy may miss zero. This example addresses zero directly. Each row also uses a different initial packet. Theorem 2.12 holds the initial packet fixed and takes time to infinity. The direct check gives independent evidence for the normalization under a different limit.
 
 ## Does speed determine the density of states?
 
-For one moving channel a slower wave spends longer in a fixed region. With the normalization in this paper the density contributed by that channel is $1/(2\pi v)$, where $v$ denotes speed. Corollary 4.13 adds these contributions. The one possible additional term comes from singular spectral measures averaged over the samples. To see why this matters, choose one uniformly random point of an interval. A unit mass at that point is singular in each sample. Averaging gives uniform density over the interval.
+For one moving channel a slower wave spends longer in a fixed region. With the normalization in this paper the density contributed by that channel is $1/(2\pi v)$, where $v$ denotes speed. Corollary 2.13 adds these contributions. The one possible additional term comes from singular spectral measures averaged over the samples. To see why this matters, choose one uniformly random point of an interval. A unit mass at that point is singular in each sample. Averaging gives uniform density over the interval.
 
 Theorem 2.7 eliminates this possibility for a concrete smooth random model. Each unit cell carries $m\ge1$ fixed linearly independent smooth profile pairs $(Q_j,P_j)$ with random amplitudes. The amplitudes can be correlated within a cell. The vectors in different cells are independent, with one common compactly supported law that dominates a multiple of a measure bounded by a product of $\theta$-Hölder laws, $\theta>1/2$. One uniform amplitude, or one amplitude with the middle-thirds Cantor law ($\theta=\log2/\log3$), per cell suffices. Even a mixture with atoms works. At almost every energy there is one channel, and its speed determines the full density. For a different ergodic model the answer changes.
 
-**Theorem 4.14 on [pages 49–52](../boussinesq_spectral_iii_no_status.pdf#page=49)** puts one localized eigenstate near each point of a grid of spacing $L$. Their energies form a dense countable set in $[1,2]$ in the simplest example. Each sample has atoms, but averaging their locations in energy spreads one unit of mass per length $L$ uniformly over that interval. The moving channel contributes $1/(2\pi v)$ and the localized states add $1/L$. For a general bounded probability density $w$ the extra contribution is $w/L$. See the [proof guide](one-channel-density.md) for how to keep these states localized as their number grows.
+**Theorem 2.14 on [pages 24–26](../boussinesq_spectral_vii_no_status.pdf#page=24)** puts one localized eigenstate near each point of a grid of spacing $L$. Their energies form a dense countable set in $[1,2]$ in the simplest example. Each sample has atoms, but averaging their locations in energy spreads one unit of mass per length $L$ uniformly over that interval. The moving channel contributes $1/(2\pi v)$ and the localized states add $1/L$. For a general bounded probability density $w$ the extra contribution is $w/L$. See the [proof guide](one-channel-density.md) for how to keep these states localized as their number grows.
 
-[Corollary 4.15](../boussinesq_spectral_iii_no_status.pdf#page=52) checks the channel count a second way. Put the whole averaged density into the Thouless formula, including both the added atoms and the change in the moving waves. For this family the Lyapunov exponent is at least $\sqrt3|E|^{1/3}/4$ for sufficiently large spacing. The moving part has multiplicity one almost everywhere on the entire line. The extra density is supported only where the energies of the localized states are distributed.
+[Corollary 2.15](../boussinesq_spectral_vii_no_status.pdf#page=26) checks the channel count a second way. Put the whole averaged density into the Thouless formula, including both the added atoms and the change in the moving waves. For this family the Lyapunov exponent is at least $\sqrt3|E|^{1/3}/4$ for sufficiently large spacing. The moving part has multiplicity one almost everywhere on the entire line. The extra density is supported only where the energies of the localized states are distributed.
 
-**How concentrated can the extra measure be?** [Theorem 4.16](../boussinesq_spectral_iii_no_status.pdf#page=53) gives a test. For each centre $x$, add up the masses within distance $e^{-s}$ by integrating over all $s>0$. The total must stay bounded independently of $x$. This is equivalent to a bounded logarithmic potential. It allows even a continuous distribution on a Cantor set of Hausdorff dimension zero.
+**How concentrated can the extra measure be?** [Theorem 2.16](../boussinesq_spectral_vii_no_status.pdf#page=27) gives a test. For each centre $x$, add up the masses within distance $e^{-s}$ by integrating over all $s>0$. The total must stay bounded independently of $x$. This is equivalent to a bounded logarithmic potential. It allows even a continuous distribution on a Cantor set of Hausdorff dimension zero.
 
-[Corollary 4.17](../boussinesq_spectral_iii_no_status.pdf#page=54) uses a different example. A small mass $m$ spread over an interval of radius $e^{-1/m}$ changes the logarithmic potential at its centre by $1+m$. Thus arbitrarily little mass can still produce a visible dip in the exponent. Place these intervals near a prescribed closed nowhere dense set and repeat with smaller weights. For example, one can arrange that the exponent is discontinuous exactly at the rational points of $[1,2]$. The density of states measure in this example is absolutely continuous.
+[Corollary 2.17](../boussinesq_spectral_vii_no_status.pdf#page=28) uses a different example. A small mass $m$ spread over an interval of radius $e^{-1/m}$ changes the logarithmic potential at its centre by $1+m$. Thus arbitrarily little mass can still produce a visible dip in the exponent. Place these intervals near a prescribed closed nowhere dense set and repeat with smaller weights. For example, one can arrange that the exponent is discontinuous exactly at the rational points of $[1,2]$. The density of states measure in this example is absolutely continuous.
 
 ## What happens at zero?
 
-Theorem 2.8 on pages 16–19 of the reading copy gives a case where the density becomes unbounded near one specific energy. In each cell set $p=0$ and take $q_1$ to be a smooth nonnegative bump times an independent amplitude uniform on $[-1,1]$. For any compactly supported bounded amplitude density there is a test. Can we choose finitely many allowed cells so the second-order transfer through them has trace strictly between $-2$ and $2$? This is condition (E). It holds in this example. Even when each individual transfer is hyperbolic, a pair can pass the test. It uses an assumption beyond those of Theorem 2.7, so this calculation does not settle the Cantor case.
+Theorem III.2.8 on [pages 17–20 of the Part III reading copy](../boussinesq_spectral_iii_no_status.pdf#page=17) gives a case where the density becomes unbounded near one specific energy. In each cell set $p=0$ and take $q_1$ to be a smooth nonnegative bump times an independent amplitude uniform on $[-1,1]$. For any compactly supported bounded amplitude density there is a test. Can we choose finitely many allowed cells so the second-order transfer through them has trace strictly between $-2$ and $2$? This is condition (E). It holds in this example. Even when each individual transfer is hyperbolic, a pair can pass the test. It uses an assumption beyond those of Theorem 2.7, so this calculation does not settle the Cantor case.
 
 At exactly zero the third-order equation can be solved using products of solutions of $y''+q_1y/4=0$. Choose the solutions decaying at the two ends. Write $m_-$ and $m_+$ for their slopes $y'/y$ at the observation point. Theorem 2.5 now identifies the left and right limits **at each fixed energy with positive exponent**. In this case their Green function is
 
@@ -140,14 +146,20 @@ $$
 
 When the slopes nearly coincide the denominator is very small. To get $|G_*|>s$ their difference must be less than $1/\sqrt{2s}$ in absolute value. Once we fix the position and amplitude of the cell containing the observation point, the other cells on the two sides are independent. The slope difference has a continuous density positive at zero. That is why the chance of this event is asymptotic to a positive constant times $1/\sqrt s$.
 
-The value is finite almost surely but its imaginary part has infinite mean. Rescaling the Green measure around zero and applying Fatou's lemma gives $\nu((-h,h))/(2h)\to\infty$. This is compatible with pure absolute continuity. The mass in the shrinking interval tends to zero, yet its ratio to the interval length grows without bound. By Corollary 4.13 the harmonic mean of the speed there tends to zero. We have no pointwise rate for the speed.
+The value is finite almost surely but its imaginary part has infinite mean. Fix one typical sample. Theorem 2.5(iv) at zero gives
+$$
+\nu_\omega((-h,h))=\frac{2h}{\pi}\operatorname{Im}G_*+O_\omega(h^3).
+$$
+The linear term is the height of the local density times the interval length. Integrating over a symmetric interval cancels odd powers of the energy, leaving only odd powers of $h$ to every finite order. The error estimate depends on the sample.
+
+Averaging the linear coefficient would give infinity. Fatou's lemma applied to the nonnegative mass divided by $2h$ gives $\nu((-h,h))/(2h)\to\infty$. This is compatible with pure absolute continuity. The mass in the shrinking interval tends to zero, yet its ratio to the interval length grows without bound. By Corollary 2.13 the harmonic mean of the speed there tends to zero. We have no pointwise rate for the speed.
 
 
 **If no product passes the test**, the chance of two directions getting within $\varepsilon$ of each other falls faster than every power of $\varepsilon$. Even supports that just touch are allowed. Every positive moment of $|G_*|$ is then finite, and the mass in $(-h,h)$ is asymptotic to $2h\,\mathbb E\operatorname{Im}G_*/\pi$. The harmonic mean speed tends to $1/(2\mathbb E\operatorname{Im}G_*)$.
 
 ## How fast does the mass shrink?
 
-Theorem 2.9 on pages 20–22 of the [reading copy](../boussinesq_spectral_iii_no_status.pdf) gives the rate. Let $h$ denote both the height above the real axis and the half-width of the energy interval. Under condition (E) of Theorem 2.8,
+Theorem III.2.9 on [pages 20–23 of the Part III reading copy](../boussinesq_spectral_iii_no_status.pdf#page=20) gives the rate. Let $h$ denote both the height above the real axis and the half-width of the energy interval. Under condition (E) of Theorem 2.8,
 $$
 \nu((-h,h))\sim 2K\sqrt h,\qquad
 \frac{\nu((-h,h))}{2h}\sim\frac{K}{\sqrt h}.

@@ -1,0 +1,51 @@
+% boussinesq_spectral_vii.tex Corollary 2.15 cor:solitonexponent
+For the family constructed in Theorem~\ref{thm:solitondensity}, take
+$\sqrt3 L>8\log(90e\|w\|_\infty)$. For real $E\ne0$ let $b$ be the root
+of $b^3=E$ in the upper half-plane, and put $b=0$ for $E=0$.
+With $\kappa(t)=e^{2\pi i/3}t^{1/3}$, at every real energy
+\[
+ \gamma(E)=\frac{\sqrt3}{2}|E|^{1/3}
+ -\frac1L\int_1^2\log\frac{|\kappa(t)-\bar b|}{|\kappa(t)-b|}\,w(t)\,dt
+ \ \ge\ \frac{\sqrt3}{4}|E|^{1/3}.
+\]
+Thus $\gamma$ vanishes only at zero. The absolutely continuous multiplicity
+is one almost everywhere on $\R$, and the two density formulas in
+Theorem~\ref{thm:solitondensity} hold almost everywhere on $\R$.
+
+The averaged measure calculation in the preceding proof and the real
+Thouless formula of Proposition~III.\ref{III-prop:thouless}(ii) give the correction
+to the free exponent as the average against $w(t)\,dt/L$ of
+\[
+ \log|t-E|-\int_\R\log|k^3-E|\,
+           \frac{\operatorname{Im}\kappa(t)}{\pi|k-\kappa(t)|^2}\,dk .
+\]
+The logarithmic singularities are locally integrable, $w$ is bounded
+and the Poisson densities are uniformly bounded by $C/(1+k^2)$, so
+Fubini applies. For $z$ in the upper half-plane the Poisson average
+of $\log|k-u|$ at $z$ equals
+$\log\max\{|z-u|,|\bar z-u|\}$. Indeed
+$k=\operatorname{Re}z+\operatorname{Im}z\cot\theta$ gives uniform measure
+on $(0,\pi)$, and
+\[
+ k-u=\frac{(z-u)e^{2i\theta}-(\bar z-u)}{e^{2i\theta}-1}.
+\]
+Use the circular mean of $\log|1-re^{i\phi}|$, zero for $0\le r\le1$
+by the power series and integrable logarithmic domination as $r\uparrow1$.
+Factor both cubics, using $t=\kappa(t)^3$. The real root and $\bar b$
+cancel from the difference, leaving
+$\log|\kappa(t)-b|-\log|\kappa(t)-\bar b|$. At zero all three factors cancel.
+
+For the bound put $a=|E|^{1/3}$, $r=t^{1/3}$, $B=\|w\|_\infty$.
+For $0<a<1/2$ or $a>2$ the logarithm subtracted in the statement is
+at most $\log((r+a)/|r-a|)\le4a$, since $1\le r\le\sqrt[3]2$.
+For $1/2\le a\le2$ we have $|\kappa(t)-\bar b|\le4$ and
+$|t-E|\le9|\kappa(t)-b|$ by factoring the difference of cubes. Thus
+the integral subtracted before division by $L$ is at most
+\[
+ \log36+\int_0^\infty \min(1,2B e^{-s})\,ds
+ =\log(72eB).
+\]
+Here the integral bounds the mean of the positive part of $-\log|t-E|$.
+In both ranges the correction has magnitude at most $\sqrt3 a/4$ by
+the choice of $L$. Corollaries~III.\ref{III-cor:mult3} and~\ref{cor:cubicdos}
+now apply off a null set on the whole line.

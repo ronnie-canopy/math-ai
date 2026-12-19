@@ -1,0 +1,99 @@
+% boussinesq_spectral_ii.tex Proposition 5.4 prop:threepointsmall
+Let $Q$ and $P$ be real, smooth and of period $1$, let $q_1=hQ$ and $p=hP$ with $h$ real, fix $n\ne0$, and put
+\[
+a_n^\pm=\tfrac12t_n\hat Q(\pm n)-i\hat P(\pm n),\qquad \mu^1_n=\mu^0_n-iht_n\langle Q\rangle-h\langle P\rangle .
+\]
+As $h\to0$, uniformly in $x$:
+\begin{enumerate}
+\item[(i)] the zero $\mu_n(x)$ of $\mathfrak D(\cdot,x)$ near $\mu^0_n$ is
+\[
+\mu_n(x)=\mu^1_n+\frac h{\sqrt3}\bigl(\omega\,a_n^+e^{2\pi inx}-\omega^2a_n^-e^{-2\pi inx}\bigr)+O(h^2);
+\]
+\item[(ii)] the two zeros of $\mathcal E_{\mathbf M}$ near $\mu^0_n$ are $\mu^1_n\pm\frac{2ih}{\sqrt3}\sqrt{a_n^+a_n^-}+O(h^2)$
+if $a_n^+a_n^-\ne0$, and $\mu^1_n+O(|h|^{3/2})$ if $a_n^+a_n^-=0$.
+\end{enumerate}
+So, to first order, as $x$ runs through a period, $\mu_n(x)$ runs $|n|$ times around an ellipse whose foci are the two
+zeros of $\mathcal E_{\mathbf M}$. The ellipse is the segment between them exactly when $|a_n^+|=|a_n^-|$, that is,
+when $\operatorname{Im}\bigl(\hat Q(n)\overline{\hat P(n)}\bigr)=0$, for instance when $P$ is constant; then the zeros
+of $\mathcal E_{\mathbf M}$ are the extreme positions of $\mu_n(x)$ to first order. For $a_n^+a_n^-\ne0$
+their distance is $\frac{4|h|}{\sqrt3}|a_n^+a_n^-|^{1/2}+O(h^2)$, with leading term
+$\frac2{\sqrt3}|ht_n\hat Q(n)|$ when $\hat P(n)=0$. The exponent $3/2$ in the degenerate case is sharp.
+For $n=1$, $Q=\cos(2\pi x)+\cos(4\pi x)$ and $P=(t_1/2)\sin(2\pi x)$ the two zeros as $h\downarrow0$ are
+\[
+ \mu^0_1\ \pm\ \frac{i}{\sqrt{54}}h^{3/2}+O(h^2).
+\]
+
+Fix $x$, let $\lambda=\mu^0_n+\delta$ and $k_l=\omega^{l-1}t_n$, so that $k_l^3=-i\mu^0_n$, $k_2-k_3=2\pi in$ and
+$e^{k_2}=e^{k_3}=:\varrho\ne\varrho_1:=e^{k_1}$. Let $U$ be the matrix of the jets at $x$ of $\varphi_l(s)=e^{k_l(s-x)}$; it
+is a Vandermonde matrix in the $k_l$, and the third column of $U^{-1}$ is $\bigl(1/(3k_l^2)\bigr)_l$, since
+$\prod_{m\ne l}(k_l-k_m)=3k_l^2$. The equation is $\psi_{xxx}=(z-hV)\psi$ with $V=Q\partial+\frac12Q_x+iP$ and
+$z=-i\lambda$. Variation of constants gives $U^{-1}\mathbf M_x(\lambda)U=\operatorname{diag}(e^{k_l})(1+\Delta)+O(\delta^2+h^2)$, where
+for $j,l\in\{2,3\}$ (the only entries needed below; for $j\ne l$ the term in $\delta$ vanishes because $k_l-k_j\in2\pi i\mathbb Z$)
+\[
+\Delta_{jl}=\frac1{3k_j^2}\int_x^{x+1}e^{(k_l-k_j)(s-x)}\Bigl(-i\delta\,\delta_{jl}-h\bigl(k_lQ+\tfrac12Q_x+iP\bigr)(s)\Bigr)ds .
+\]
+With $k_3+\pi in=k_2-\pi in=-\frac12t_n$, $k_2^2=\omega^2t_n^2$ and $k_3^2=\omega t_n^2$, this gives
+\[
+\Delta_{33}-\Delta_{22}=-\frac{\lambda-\mu^1_n}{\sqrt3\,t_n^2}+O(\delta^2+h^2),\qquad
+\Delta_{23}=\frac{h\,\omega\,a_n^+}{3t_n^2}e^{2\pi inx},\qquad \Delta_{32}=\frac{h\,\omega^2a_n^-}{3t_n^2}e^{-2\pi inx}.
+\]
+(i) As in the proof of Theorem~\ref{thm:threepointasym}, $\mathfrak D(\lambda,x)\det U$ is the determinant of the rows
+$u$, $uA$, $uA^2$, with $u=(1,1,1)$ and $A=U^{-1}\mathbf M_xU$. At $\delta=h=0$ its last two columns agree. Expanding to
+first order (a polynomial identity, checked by the script) gives
+\[
+\mathfrak D(\lambda,x)\det U=\varrho(\varrho-\varrho_1)^2\bigl(\Delta_{23}+\Delta_{33}-\Delta_{22}-\Delta_{32}\bigr)+O(\delta^2+h^2):
+\]
+the entries $\Delta_{1l}$, $\Delta_{j1}$ that couple to the separated mode drop out. The coefficient of $\delta$ is not zero, and the implicit function theorem gives (i).
+
+(ii) Write $B=\{2,3\}$ and $\epsilon=|\delta|+|h|$. The invariant plane near the last two coordinates
+is the graph of a row $L$ satisfying
+$A_{11}L+A_{1B}=L(A_{BB}+A_{B1}L)$. At the origin the derivative of this equation in $L$ is
+multiplication by $\varrho_1-\varrho\ne0$. The implicit function theorem gives an analytic $L=O(\epsilon)$.
+The restriction on the graph is $A_{BB}+A_{B1}L=\varrho(1+\Delta_{BB}+O(\epsilon^2))$.
+Compute its discriminant directly, since a defective block can amplify errors in individual eigenvalues:
+\[
+ \frac{(\rho_2-\rho_3)^2}{\varrho^2}
+ =(\Delta_{22}-\Delta_{33})^2+4\Delta_{23}\Delta_{32}+O(\epsilon^3)
+ =\frac{(\lambda-\mu^1_n)^2+\frac43h^2a_n^+a_n^-}{3t_n^4}+O(\epsilon^3).
+\]
+The remaining factors of the full discriminant stay nonzero. For $\lambda=\mu^1_n+hs$ divide by
+$h^2/(3t_n^4)$. On bounded $s$-sets this gives $s^2+\frac43a_n^+a_n^-+O(|h|)$.
+Rouch\'e's theorem on a sufficiently large fixed circle gives both zeros there, since the unperturbed
+discriminant has order two. Simple roots move by $O(|h|)$ in $s$, and at a double root $s=O(|h|^{1/2})$.
+
+The ellipse: $Ae^{i\theta}+Be^{-i\theta}$, $\theta\in\R$, with $A=|A|e^{i\alpha}$, $B=|B|e^{i\beta}$, is
+$e^{i(\alpha+\beta)/2}$ times an ellipse with the semi-axes $|A|+|B|$ and $\bigl||A|-|B|\bigr|$ along the coordinate
+axes, so its foci are $\pm2\sqrt{|A||B|}\,e^{i(\alpha+\beta)/2}=\pm2\sqrt{AB}$. Here $A=h\omega a_n^+/\sqrt3$,
+$B=-h\omega^2a_n^-/\sqrt3$, and $2\sqrt{AB}=\pm\frac{2ih}{\sqrt3}\sqrt{a_n^+a_n^-}$. For real $Q$ and $P$,
+$a_n^-=\overline{\frac12t_n\hat Q(n)+i\hat P(n)}$, so $|a_n^+|=|a_n^-|$ if and only if
+$\operatorname{Re}\bigl(\hat Q(n)\overline{i\hat P(n)}\bigr)=0$.
+
+\emph{Sharpness.} For the stated example put $t=t_1$, $\delta=\lambda-it^3$ and
+$r_j=-t/2+(2j-1)\pi i$ for $j\in\mathbb Z$. Seek a solution $e^{(r_0+w)x}u(x)$ with $u$ periodic.
+The equation in the Fourier coefficients of $u$ has diagonal part $(r_j+w)^3-t^3+i\delta$ and perturbation
+$hV(w)$, where
+\[
+ V_{jl}(w)=\bigl((r_j+r_l)/2+w\bigr)\hat Q(j-l)+i\hat P(j-l).
+\]
+Only modes $1,0$ resonate at $w=\delta=h=0$. On the other modes the unperturbed diagonal has a bounded
+inverse from periodic $L^2$ to periodic $H^3$, since its entries grow cubically. The complementary block
+therefore has an analytic inverse nearby by a Neumann series. Eliminate it and order the remaining rows and
+columns as $1,0$. Write $V=V(0)$. The diagonal perturbations of first order vanish, $V_{10}=0$,
+$V_{01}=-t/2$, and the second-order coefficient in the upper right entry at $w=\delta=0$ is
+\[
+ -\sum_{j\in\{-1,2\}}\frac{V_{1j}V_{j0}}{r_j^3-t^3}=-\frac1{36t},
+\]
+since only these two intermediate frequencies contribute.
+
+Set $h=\tau^2$, $w=\tau^3 y$, $\delta=\tau^3 d$. The diagonal entries are
+$\tau^3(3r_j^2 y+i d)+O(\tau^4)$, the upper right is $-\tau^4/(36t)+O(\tau^5)$ and the lower left
+is $-t\tau^2/2+O(\tau^4)$. The reduced determinant divided by $\tau^6$ thus extends analytically to
+\[
+ F(y,d,0)=(3r_1^2 y+i d)(3r_0^2 y+i d)-1/72 .
+\]
+Its discriminant in $y$ is $t^4(27d^2+1/2)$. At either $d=\pm i/\sqrt{54}$ the double root satisfies
+$F_{yy}F_d\ne0$. Thus $F=F_y=0$ has two analytic continuations with $d=\pm i/\sqrt{54}+O(\tau)$.
+Each gives a repeated multiplier: in a fixed small $w$-disc the unscaled determinant has exactly two
+zeros counted with multiplicity by Rouch\'e's theorem at the free double zero. Both nearby multipliers
+have logarithms $r_0+w$ there and yield zeros by the Fourier reduction. At a double zero they must
+therefore coincide. This accounts for both discriminant zeros and proves the expansion.

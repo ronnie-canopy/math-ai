@@ -1,0 +1,117 @@
+% boussinesq_spectral_ii.tex Proposition 3.1 prop:sheets
+\begin{enumerate}
+\item[(i)] The polynomial $\mathcal F_Q$ is irreducible. For $\operatorname{Im}\lambda>0$ and $\mathcal E(\lambda)\ne0$,
+$G_H(x,x,\lambda)=\mathcal G(P_-(\lambda),x)$, where $P_-(\lambda)=(\lambda,\eta_-)$ and $\eta_-$ is the eigenvalue of
+$Q$ on $N_-(\lambda)$. For every $\lambda$ with $\mathcal E(\lambda)\ne0$ and the three points $P_1,P_2,P_3$ over it,
+\[
+\sum_{k=1}^3\mathcal G(P_k,x)=0,\qquad\mathcal G(\tau P,x)=-\overline{\mathcal G(P,x)},\qquad
+\mathcal G(P,x)=\frac{i\,\psi_P(x)\,\overline{\psi_{\tau P}(x)}}{B(\psi_P,\psi_{\tau P})} .
+\]
+So $\mathcal G(P,x)=0$ if and only if $\psi_P(x)=0$ or $\psi_{\tau P}(x)=0$.
+\item[(ii)] There are rational functions $e_2$ and $e_3$ of $\lambda$, depending on $x$, with
+$\mathcal G^3+e_2\,\mathcal G-e_3=0$ on the curve. This cubic is irreducible over $\C(\lambda)$, so $\lambda$ and
+$\mathcal G(\cdot,x)$ generate the field of rational functions on the curve. Moreover
+\[
+e_3=\mathcal G(P_1,x)\,\mathcal G(P_2,x)\,\mathcal G(P_3,x)=\frac i{27}\,\frac{\mathcal M(\lambda,x)}{\mathcal E(\lambda)},
+\]
+where $\mathcal M$ is a monic polynomial in $\lambda$ of degree $d-2$ with real coefficients; for large $|\lambda|$,
+\[
+e_3=\frac i{27\lambda^2}\exp\Bigl(3\sum_{n\ge1}d_{3n}(x)\,\lambda^{-n}\Bigr),
+\]
+and, for the roots $\mu_1(x),\dots,\mu_{d-2}(x)$ of $\mathcal M$, with multiplicity,
+\[
+\sum_{l=1}^{d}\beta_l^{\,n}-\sum_{j=1}^{d-2}\mu_j(x)^n=3n\,d_{3n}(x)\qquad(n\ge1).
+\]
+A point $\mu$ with $\mathcal E(\mu)\ne0$ is a root of $\mathcal M(\cdot,x)$ if and only if an eigenfunction of $Q$ in $\ker(H-\mu)$ or
+in $\ker(H-\bar\mu)$ vanishes at $x$.
+\item[(iii)] Let $\lambda\in\mathfrak S_3^Q$. Then $\mathcal G(P_k,x)=i\,|\psi_k(x)|^2/B(\psi_k,\psi_k)$ for the three
+eigenfunctions of Proposition~\ref{prop:Q}: one value in $i[0,\infty)$, which is $G_H(x,x,\lambda+i0)$, and two in
+$-i[0,\infty)$. Let $\lambda\in\mathfrak S_1^Q$ and $G=G_H(x,x,\lambda+i0)$. Then the values of $\mathcal G$ on the
+sheets of $\psi$, $\chi$ and $\varphi$ of Proposition~\ref{prop:res}(i) are
+\[
+G,\qquad-\overline G,\qquad-2i\operatorname{Im}G ,
+\]
+so $e_2=3(\operatorname{Im}G)^2-(\operatorname{Re}G)^2$ and $e_3=2i\,|G|^2\operatorname{Im}G$; and if $\varphi(x)\ne0$, then
+$s=\sin^2\pi\xi(\lambda,x)$ is the only solution in $(0,1]$ of
+\[
+4s\,e_2^3+(4s-1)^3e_3^2=0 .
+\]
+\item[(iv)] Let $e$ be an end point of an interval of $\mathfrak S_3^Q$ and a simple root of $\mathcal E$, and suppose that
+$N(x;e,\eta_e)\ne0$ for the double eigenvalue $\eta_e$ of $\mathcal J(x,e)$. Then the interval of
+$\R\setminus\Lambda$ on the other side of $e$ belongs to $\mathfrak S_1^Q$, and there is $a>0$ such that on it, as
+$\lambda\to e$,
+\[
+G_H(x,x,\lambda+i0)=\mp\frac a{|\lambda-e|^{1/2}}+O(1),
+\]
+with the upper sign if $\mathfrak S_3^Q$ lies to the left of $e$ and the lower sign if it lies to the right. So
+$\xi(\lambda,x)\to1$ as $\lambda\downarrow e$ at the right end of an interval of $\mathfrak S_3^Q$, and
+$\xi(\lambda,x)\to0$ as $\lambda\uparrow e$ at its left end, in both cases with a difference $O(|\lambda-e|^{1/2})$.
+\item[(v)] Let $\tilde q_1$, $\tilde p$, $\tilde Q$ satisfy the same assumptions, and let $x_0,\tilde x_0\in\R$ with
+$\tilde\xi(\lambda,\tilde x_0)=\xi(\lambda,x_0)$ for almost every real $\lambda$. Then
+$\tilde e_2(\cdot,\tilde x_0)=e_2(\cdot,x_0)$ and $\tilde e_3(\cdot,\tilde x_0)=e_3(\cdot,x_0)$, and there is a
+birational map between the two curves that preserves $\lambda$ and takes $\mathcal G(\cdot,x_0)$ to
+$\tilde{\mathcal G}(\cdot,\tilde x_0)$.
+\end{enumerate}
+
+(i) The coefficients of $\mathcal F_Q$ are polynomials in $\lambda$. If it were reducible, it would have a factor
+$\eta-a(\lambda)$ with a polynomial $a$, by Gauss's lemma. Then for every $\lambda$ some $u\ne0$ in $\ker(H-\lambda)$
+would satisfy $(Q-a(H))u=0$. Solutions of $Hu=\lambda u$ for different $\lambda$ are linearly independent on every
+interval, and a differential operator that is not zero has a kernel of finite dimension on an interval where its
+leading coefficient does not vanish. So $Q=a(H)$, which has only one eigenvalue on $\ker(H-\lambda)$, against the
+assumption of Proposition~\ref{prop:res}.
+
+Let $\mathcal E(\lambda)\ne0$ and $P=(\lambda,\eta)$. By Lemma~\ref{lem:Q}(ii) the eigenfunction $\psi_{\tau P}$ in
+$\ker(H-\bar\lambda)$ is orthogonal for $B$ to the two eigenfunctions in $\ker(H-\lambda)$ other than $\psi_P$, and
+$B(\psi_P,\psi_{\tau P})\ne0$ because $B$ is a nondegenerate pairing of the two kernels. So
+$u\mapsto\psi_P\,B(u,\psi_{\tau P})/B(\psi_P,\psi_{\tau P})$ is the eigenprojection $\Pi_P$. As in the proof of
+Theorem~I.\ref{I-thm:boundary}, $B(u,v)=\overline{v(x)}$ if the jet of $u$ at $x$ is $(0,0,1)^T$; this gives the third
+formula. The second follows from it, since $B(v,u)=\overline{B(u,v)}$, and the first from $\sum_k\Pi_{P_k}=1$
+\cite[Theorem 4.1]{Dpaper}. For $\operatorname{Im}\lambda>0$ the Weyl solutions $\psi_-$ and $\chi_+$ are
+$\psi_P$ and $\psi_{\tau P}$ for $P=P_-(\lambda)$, by Lemma~\ref{lem:Q}(iv), so the right side of the third formula
+at $P_-(\lambda)$ is $G_H(x,x,\lambda)$, by Lemma~I.\ref{I-lem:weyl}(iii).
+
+(ii) The elementary symmetric functions of the three values $iN(x;\lambda,\eta_k)/\partial_\eta\mathcal F_Q(\lambda,\eta_k)$
+are rational in $\lambda$, and the first is zero by (i). The field of rational functions on the curve has degree
+three over $\C(\lambda)$, so if the cubic were reducible, $\mathcal G$ would be a rational function of $\lambda$; its
+three values would be equal, hence zero by (i), but $\mathcal G(P_-)=G_H\ne0$. Since
+$\prod_k\partial_\eta\mathcal F_Q(\lambda,\eta_k)$ is minus the discriminant, $e_3$ is a polynomial in $\lambda$
+divided by the discriminant. By (i), $G_H(x,x,\cdot)$ is a branch of an algebraic function, so
+Proposition~\ref{prop:conv} applies: for large $|\lambda|$ in the upper half plane
+$G_H=G_0(\zeta_+)\exp\bigl(\sum_{j\ge2}b_j\zeta_+^{-j}\bigr)$ with $G_0(\zeta)=\frac i3\zeta^{-2}$, $b_j=i^jd_j$ and a
+convergent series. The cubic, with $\lambda=i\zeta^3$, is satisfied identically by this series in $\zeta^{-1}$, so it
+is also satisfied when $\zeta_+$ is replaced by $\omega\zeta_+$ and by $\omega^2\zeta_+$; the three series are
+different, because $G_0$ is not a function of $\zeta^3$, so they are the three values. Their product is
+$\bigl(\frac i3\bigr)^3\zeta_+^{-6}\exp\bigl(3\sum_nb_{3n}\zeta_+^{-3n}\bigr)$, and $\zeta_+^{-6}=-\lambda^{-2}$,
+$b_{3n}\zeta_+^{-3n}=d_{3n}\lambda^{-n}$. Hence $e_3\sim\frac i{27}\lambda^{-2}$, which gives the degree and the
+leading coefficient of $\mathcal M$; by (i), $e_3(\bar\lambda)=-\overline{e_3(\lambda)}$, so $\mathcal M$ is real. The power sums come
+from $\log\bigl(\lambda^2\mathcal M/\mathcal E\bigr)=\sum_{n\ge1}\bigl(\sum_l\beta_l^n-\sum_j\mu_j^n\bigr)/(n\lambda^n)$. The last statement
+is the last statement of (i), since $\mathcal M(\mu,x)$ is a constant times $\prod_kN(x;\mu,\eta_k)$.
+
+(iii) For $\lambda\in\mathfrak S_3^Q$ the points over $\lambda$ are fixed by $\tau$, and the formula is that of (i);
+the signs are those of Proposition~\ref{prop:Q}. For $\lambda\in\mathfrak S_1^Q$ the eigenprojections are continuous
+at $\lambda$, and $P_-(\lambda')$ tends to the point of $\psi$ as $\lambda'\to\lambda$ from above
+(Proposition~\ref{prop:res}(i)); so the value there is $G$. The point of $\chi$ is its image under $\tau$, with the
+value $-\overline G$, and the three values add up to zero. This gives $e_2$ and $e_3$, and with
+$G=|G|e^{i\pi\xi}$, $e_2=|G|^2(4s-1)$ and $e_3^2=-4|G|^6s$. If $\varphi(x)\ne0$, then $\operatorname{Im}G>0$ and
+$e_3\ne0$, and $s\mapsto(1-4s)^3/(4s)$ is strictly decreasing on $(0,1]$: its derivative is $-(1-4s)^2(1+8s)/(4s^2)$.
+
+(iv) The discriminant changes sign at $e$, so the other side belongs to $\mathfrak S_1^Q$. At $P_e=(e,\eta_e)$ we
+have $\partial_\eta\mathcal F_Q=0$, and $\partial_\eta^2\mathcal F_Q\ne0$, $\partial_\lambda\mathcal F_Q\ne0$, since
+otherwise $e$ would be a multiple root of $\mathcal E$. Let $\sigma=\pm1$ with $\sigma(\lambda-e)>0$ on the side of
+$\mathfrak S_3^Q$. Near $P_e$ the curve has the parametrization $\lambda=e+\sigma t^2$, $\eta=\eta_e+c_1t+O(t^2)$
+with real $c_1\ne0$, and real $t$ give the real points. There
+$\partial_\eta\mathcal F_Q=c_1\partial_\eta^2\mathcal F_Q(P_e)\,t+O(t^2)$, so $\mathcal G(P(t),x)=A/t+O(1)$ with
+$A\ne0$. For small real $t\ne0$ the points $P(t)$ and $P(-t)$ lie over the same $\lambda\in\mathfrak S_3^Q$, and by
+(iii) the values there are purely imaginary; so $A$ is purely imaginary, and exactly one of the two values has a
+positive imaginary part. Change the sign of $t$, if necessary, so that $A=ia$ with $a>0$. Then by (iii),
+$P(t)=P_-(\lambda+i0)$ for $t>0$. For $\operatorname{Im}\lambda>0$ near $e$ the point $P_-(\lambda)$ depends
+continuously on $\lambda$, up to the real axis except at $e$ (Propositions~\ref{prop:Q} and~\ref{prop:res}), so
+$P_-(\lambda)=P(t(\lambda))$ for the branch of $t=(\sigma(\lambda-e))^{1/2}$ that is positive on the side of
+$\mathfrak S_3^Q$. On the other side this branch is $-i|\lambda-e|^{1/2}$ if $\sigma=-1$ and $i|\lambda-e|^{1/2}$ if
+$\sigma=1$, and $G_H=ia/t+O(1)$.
+
+(v) By Lemma~I.\ref{I-lem:exp}, $\xi(\cdot,x_0)$ determines $\log G_H(x_0,x_0,\cdot)$ up to the real constant $c(x_0)$,
+and the constant is determined by $G_H(x_0,x_0,iy)/G_0(iy)\to1$ as $y\to\infty$ (Theorem~I.\ref{I-thm:boundary}(iv)). So
+$G_H(x_0,x_0,\cdot)=G_{\tilde H}(\tilde x_0,\tilde x_0,\cdot)$ on the upper half plane. By (i) and (ii) this
+function is a root of both cubics, which are irreducible over $\C(\lambda)$; so they are the same, and both function
+fields are $\C(\lambda,\mathcal G)$.

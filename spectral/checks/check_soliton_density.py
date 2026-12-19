@@ -1,4 +1,4 @@
-"""III.4.14. Compare finite soliton weights with the Cauchy Gram solve in V.3.3.
+"""VII.2.14. Compare finite soliton weights with the Cauchy Gram solve in V.3.3.
 
 Test the one-soliton closed form, the diagonal resolvent by real quadrature
 and the cubic eigen-equation by finite differences. Subtract the filled

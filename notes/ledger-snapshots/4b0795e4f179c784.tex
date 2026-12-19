@@ -1,0 +1,43 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Proposition 5.1 prop:profile
+Let $\omega$ be as in Section~\ref{sec:representation}, $E\in Z_\omega$, $m=\pi k'(E)$, $g$ supported in $[-K,K]$, and
+$c_+=\langle\varphi,g\rangle$, $c_-=\langle\overline\varphi,g\rangle$. For $\delta>0$ let $u_\delta=(H_\omega-E-i\delta)^{-1}g$.
+Then, as $\delta\downarrow0$,
+\[
+ \delta\sum_{n>K}\bigl|u_\delta(n)-ic_+e^{-m\delta n}\varphi(n)\bigr|^2\to0,\qquad
+ \delta\sum_{n<-K}\bigl|u_\delta(n)-ic_-e^{m\delta n}\overline{\varphi(n)}\bigr|^2\to0 .
+\]
+For $(H_\omega-E+i\delta)^{-1}g$ the same holds with $-ic_-e^{-m\delta n}\overline{\varphi(n)}$ on the right and
+$-ic_+e^{m\delta n}\varphi(n)$ on the left. If $f=P_{\rm ac}g$, all four statements hold for almost every $E\in Z_\omega$ with $f$ in place of $g$ on the
+left sides and the same $c_\pm$.
+
+Right half-line, $\operatorname{Im}z>0$. For $n\ge K+1$, $u_\delta$ satisfies the equation with value $E+i\delta$ and is square
+summable. By Lemma~\ref{lem:weyl}(iii), $u_\delta(n)\to\sum_mG(n,m;E+i0)g(m)=ic_+\varphi(n)$ for $n\ge K$, so in
+Lemma~\ref{lem:frame} with $n_0=K+1$, $a_\delta(K)\to(ic_+,0)$ and
+$\delta\sum_{n>K}|u_\delta|^2=W_K(\overline{u_\delta},u_\delta)/(2i)\to|c_+|^2W(\overline\varphi,\varphi)/(2i)=|c_+|^2/2$.
+By Lemma~\ref{lem:averaging} and Theorem~\ref{thm:means}, $A_\delta(r)\to(ic_+e^{-mr},0)$ uniformly on compact sets. Let
+$F_\delta(n)=ic_+e^{-m\delta(n-K)}\varphi(n)$; since $e^{-m\delta K}\to1$ it suffices to prove the claim for $F_\delta$.
+Expand $|u_\delta-F_\delta|^2$. First, $\delta\sum_{n>K}|u_\delta|^2\to|c_+|^2/2$. Second, by the uniform convergence of the
+primitives of $|\varphi|^2$ and the bound $\delta\sum_{K<n\le K+R/\delta}|\varphi(n)|^2\le C(1+R)$ for $0<\delta\le1$, which
+controls the tail against the exponential,
+$\delta\sum_{n>K}|F_\delta|^2\to|c_+|^2\int_0^\infty me^{-2mr}dr=|c_+|^2/2$. Third, on $K<n\le K+R/\delta$ write
+$\overline{u_\delta(n)}F_\delta(n)=ic_+e^{-m\delta(n-K)}\bigl(\overline{a_{\delta,1}(n)}|\varphi(n)|^2+\overline{a_{\delta,2}(n)}\varphi(n)^2\bigr)$;
+by the uniform convergence of $A_\delta$ and of the primitives, and $\nu=0$, its sum times $\delta$ tends to
+$|c_+|^2\int_0^Rme^{-2mr}dr$. By Cauchy--Schwarz the remaining cross term is bounded in modulus by
+\[
+ \Bigl(\delta\sum_{n>K}|u_\delta(n)|^2\Bigr)^{1/2}
+ \Bigl(\delta\sum_{n>K+R/\delta}|F_\delta(n)|^2\Bigr)^{1/2}.
+\]
+The first factor stays bounded and the second tends to $|c_+|e^{-mR}/\sqrt2$ by the same exponential tail estimate.
+Letting $R\to\infty$ gives $|c_+|^2/2$ for the full mixed term, proving the claim by expansion of the square.
+
+Left half-line: the same argument with the left half of Lemma~\ref{lem:averaging}; now $u_\delta(n)\to ic_-\overline{\varphi(n)}$,
+$a_\delta(-K-1)\to(0,ic_-)$, and Lemma~\ref{lem:frame} summed to $-\infty$ gives
+$\delta\sum_{n<-K}|u_\delta|^2=-W_{-K-1}(\overline{u_\delta},u_\delta)/(2i)\to|c_-|^2/2$. For $\operatorname{Im}z<0$ use
+$(H_\omega-E+i\delta)^{-1}g=\overline{(H_\omega-E-i\delta)^{-1}\overline g}$ and
+$\langle\varphi,\overline g\rangle=\overline{c_-}$, $\langle\overline\varphi,\overline g\rangle=\overline{c_+}$.
+
+Finally, $\delta\|(H_\omega-E\mp i\delta)^{-1}(g-f)\|^2=\int\delta\,d\rho(\lambda)/((\lambda-E)^2+\delta^2)$, where $\rho$ is the
+spectral measure of $g-f$, which is singular. At every $E$ with $\rho([E-s,E+s])=o(s)$, which is almost every $E$, this tends
+to zero: the part $|\lambda-E|\le\delta$ is at most $\rho([E-\delta,E+\delta])/\delta$, the dyadic shells
+$2^{j-1}\delta<|\lambda-E|\le2^j\delta\le s_0$ contribute at most $4\sum_j2^{-j}\sup_{s\le s_0}\rho([E-s,E+s])/s$, and the
+rest at most $4\delta\rho(\R)/s_0^2$, since the last complete shell ends beyond $s_0/2$ for $\delta<s_0/2$.

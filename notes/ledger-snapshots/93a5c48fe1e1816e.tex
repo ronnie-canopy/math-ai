@@ -1,0 +1,195 @@
+% boussinesq_spectral_vii.tex Theorem 2.14 thm:solitondensity
+Let $w$ be any bounded probability density supported on $[1,2]$. For all
+sufficiently large $L$ there are ergodic coefficients as in
+Proposition~III.\ref{III-prop:ergodic} for which the averaged singular part in
+Corollary~\ref{cor:cubicdos} is
+\[
+              \rho(dE)=L^{-1}w(E)\,dE .
+\]
+The averaged measure $\nu$ is absolutely continuous. Almost everywhere on
+$\{w>0\}$ the exponent $\gamma$ is positive, the absolutely continuous
+multiplicity is one and
+\[
+           \frac{d\nu}{dE}=\frac1{2\pi v(E)}+\frac{w(E)}L .
+\]
+For $k=\sqrt[3]{E}$ and $\kappa(t)=e^{2\pi i/3}t^{1/3}$, the moving
+channel contributes on that set
+\[
+ \frac1{2\pi v(E)}
+ =\frac{1}{6\pi k^2}\left(1-\frac1L
+       \int_1^2\frac{2\operatorname{Im}\kappa(t)}{|k-\kappa(t)|^2}w(t)\,dt\right).
+\]
+In particular the reciprocal speed can miss a strictly positive density.
+For $w=\mathbf1_{[1,2]}$ the samples have embedded eigenvalues dense in
+$[1,2]$.
+
+We use the finite solitons of Proposition~V.\ref{V-prop:nsolitons} on the
+free background. There are two issues in passing to infinitely many.
+The norming constants must compensate the cumulative displacement due to
+the other solitons, and spectral mass at the moving eigenvalues must
+survive in the limit.
+
+\emph{Finite identities.}
+For a finite interval $J$ of integer indices take distinct $E_j\in[1,2]$,
+$k_j=e^{2\pi i/3}E_j^{1/3}=u_j+iv_j$, $e_j(x)=e^{ik_jx}$ and $c_j>0$.
+With $M_{ij}=\delta_{ij}/c_i+i e_i\bar e_j/(k_i-\bar k_j)$ and $Mh=e$ put
+\[
+ m_j(x)=|h_j(x)|^2/c_j,\qquad
+ r_{ij}=\left|\frac{k_i-k_j}{k_i-\bar k_j}\right|^2\quad(i\ne j).
+\]
+Thus $m_j$ is the squared modulus of the normalized eigenfunction.
+Expansion by principal minors and the Cauchy determinant give
+\[
+ Z=(\det M)\prod_{j\in J}c_j
+ =\sum_{s\in\{0,1\}^J}
+ \prod_{j\in J}\left(\frac{c_j e^{-2v_jx}}{2v_j}\right)^{s_j}
+ \prod_{i<j}r_{ij}^{s_i s_j}.
+\]
+Denote expectation with these positive weights divided by $Z$ by
+$\langle\cdot\rangle$. Differentiating in $\log c_j$ and then in $x$ gives
+\[
+ \langle s_j\rangle=1-(M^{-1})_{jj}/c_j,\qquad
+ m_j=-\partial_x\langle s_j\rangle ,
+\]
+since $(M^{-1})'=hh^*$. In particular the coefficients are
+\[
+       q_1=6\sum_j v_j m_j,\qquad p=6\sum_j u_jv_j m_j .
+\]
+Indeed $q_1=3\partial_x^2\log Z$. For the second formula replace $e_j$
+by $e^{ik_jx+ik_j^2 t}$ in the Gram matrix (keeping the diagonal constants).
+Then $\partial_t M_{ij}=-(k_i+\bar k_j)e_i\bar e_j$ at $t=0$, so
+$\partial_t\log Z=-2\operatorname{Re}\sum_j\bar k_j\bar e_j h_j$.
+In the sum for $Z$ each occupied index acquires the factor
+$e^{-4u_jv_jt}$. Apply $\tfrac32\partial_x$ to obtain the formula for $p$.
+
+There is also an identity for the full diagonal measure at $x$,
+\begin{equation}\label{eq:gasmeasure}
+ \nu_{J,x}=\sum_j m_j(x)\delta_{E_j}
+   +(k\mapsto k^3)_*\left(R_x(k)\frac{dk}{2\pi}\right),\qquad
+ R_x(k)=1-\sum_j\frac{2v_jm_j(x)}{(k-k_j)(k-\bar k_j)} .
+\end{equation}
+In fact the rational function $\psi(x,k)\overline{\psi(x,\bar k)}$
+of Proposition~V.\ref{V-prop:nsolitons} tends to one and has residue
+$-i c_j|\psi(x,k_j)|^2=-i m_j(x)$ at $\bar k_j$ by the residue identity
+in its proof. The conjugate residues give exactly $R_x$, so $0\le R_x\le1$
+on the real axis. For $\operatorname{Im}z>0$ close the integral of
+$R_x(k)/(k^3-z)$ on the real line in the lower half-plane. With the
+factor $1/(2\pi)$, the unique lower root $\kappa$ of $\kappa^3=z$ contributes
+$-iR_x(\kappa)/(3\kappa^2)$, the diagonal Green function by part (ii)
+of that proposition. Each $\bar k_j$ contributes $-m_j(x)/(E_j-z)$.
+This proves \eqref{eq:gasmeasure} by uniqueness.
+
+\emph{Choice and separation of the energies.}
+Let $Q$ be the quantile of $w\,dE$, with $Q(0)$ the left endpoint of
+the support, and $B=\|w\|_\infty\ge1$. For $0\le\theta<1$ take
+\[
+ \alpha=(\sqrt5-1)/2,\qquad E_j=Q(\{\theta+j\alpha\}),\quad j\in\mathbb Z ,
+\]
+where braces mean fractional part. The bound
+$|Q(t)-Q(s)|\ge |t-s|/B$ follows from the Lipschitz bound on the
+distribution function. Write $\|t\|_{\mathbb T}$ for distance to the nearest
+integer. For $l\ge1$ we have $\|l\alpha\|_{\mathbb T}\ge1/(3l)$ by taking
+the integer norm of $l\alpha$ minus its nearest integer in the quadratic
+field. Indeed the conjugate factor has modulus at most $\sqrt5 l+1/2$.
+Thus the energies are distinct and, for integers $D\ge1$,
+\[
+ \sum_{0<|j-i|\le D}\log r_{ij}^{-1}\le 4D\log(90eB).
+\]
+To see this, $r_{ij}^{-1/2}\le15B/\|(i-j)\alpha\|_{\mathbb T}$ by the
+bounds on $k$ and on the derivative of the cube root. Among $l=1,\ldots,D$
+the $a$-th smallest distance $\|l\alpha\|_{\mathbb T}$ is at least
+$a/(6D)$, by spacing of the points including zero. Sum the logs on each
+side and use $D!\ge(D/e)^D$.
+
+\emph{Choice of the constants and the limit.}
+On each $J$ set
+\[
+ c_j=2v_j e^{2v_j jL}\prod_{\substack{l\in J\\l>j}} r_{jl}^{-1}.
+\]
+The summand in $Z$ becomes
+\[
+ \exp\left(-2\sum_j v_j(x-jL)s_j\right)
+ \prod_{\substack{i<j\\s_i=1,\ s_j=0}} r_{ij}^{-1}.
+\]
+At $nL\le x\le(n+1)L$ divide by the weight of the reference sequence
+$s_j^0=\mathbf1_{\{j>n\}}$. Call an index changed if $s_j\ne s_j^0$.
+Each pair in the product has a changed endpoint farthest from $n$.
+Indeed on the left it is $i$, on the right it is $j$, and across the
+cut both are changed. Charge the pair to that endpoint, breaking ties
+arbitrarily. At distance $d=|j-n|$ the charged pairs span at most $2d$,
+so their total log cost is at most $8d\log(90eB)$. The exponential factor
+relative to the reference costs at most $\exp(-\sqrt3 L(d-1))$ per change,
+using $2v_j\ge\sqrt3$ and a trivial bound at $d=0$.
+Choose $\eta=\sqrt3 L-8\log(90eB)>0$. The relative weight is at most
+\[
+                 \prod_{j\ {\rm changed}} e^{\sqrt3 L-\eta |j-n|}.
+\]
+This is summable over all finite sets of changes, uniformly in $\theta,n$,
+even after multiplying by any fixed power of the number of changes.
+Indeed the sum without powers is bounded by the convergent product
+$\prod_{d\in\mathbb Z}(1+e^{\sqrt3 L-\eta |d|})$, and a constant factor
+per change absorbs powers. Derivatives in $x$ only bring powers of a
+sum over the changes with bounded summands.
+
+For each finite set of changes the relative weight stabilizes as $J$
+exhausts $\mathbb Z$, since all its contributing pairs lie in a finite
+interval. The relative partition sum is at least one. Hence the expectations
+and all derivatives converge locally uniformly in $x$, independently of
+the exhaustion, using either adjacent reference at a grid point.
+More precisely, for every $b\ge0$,
+\[
+ \left|\partial_x^b(\langle s_j\rangle-s_j^0)\right|
+       \le C_b e^{-\eta |j-n|}
+\]
+on each such closed cell with its fixed reference, since the numerator
+requires a change at $j$. The bounds hold also before passage to the limit.
+Consequently the $m_j$ converge with all derivatives to nonnegative functions
+$m_j^\theta$ with the same localization bound, and the coefficient sums
+converge locally smoothly with uniform global bounds on all derivatives.
+For each $j$, the limiting occupation tends to one at $-\infty$ and zero
+at $+\infty$. Therefore $\int_\R m_j^\theta(x)\,dx=1$.
+
+\emph{Spectral and ergodic limits.}
+The measure formula \eqref{eq:gasmeasure} passes to the limit term by term
+at each $x$ by the localization bounds, using $0\le R_x\le1$ for the
+integral of $(k^3-z)^{-1}$. To identify it with the actual diagonal measure,
+let $G(\cdot,x,z)$ be the limiting operator's Green function. It belongs
+to $W^{2,2}$ as recalled before Lemma~I.\ref{I-lem:weyl}. Then
+$(H-H_J)G(\cdot,x,z)\to0$ in $L^2$ by dominated convergence. The resolvents
+of $H_J$ map $L^2$ to $W^{3,2}$ uniformly for fixed nonreal $z$, by the
+uniform coefficient bounds and interpolation. Applying $(H_J-z)^{-1}$
+to the difference of the two Green equations proves convergence on the
+diagonal by Sobolev embedding. This proves the identity for the limit.
+In particular its only singular part consists of the displayed atoms.
+Each $E_j$ is an eigenvalue since some $m_j^\theta(x)>0$ and a diagonal
+atom implies an eigenprojection (apply the spectral theorem to
+$(H-i)^{-1}\delta_x$). The absolutely continuous spectrum is $\R$ by
+Theorem~I.\ref{I-thm:acmult}.
+
+The coefficients are measurable in $\theta$ as limits of finite sums.
+Translation by $L$ reindexes $j$ to $j-1$ and changes $\theta$ to
+$\{\theta+\alpha\}$, by the relative weights. In particular
+$m_j^\theta(x+L)=m_{j-1}^{\{\theta+\alpha\}}(x)$. Use the coefficients at
+$x+s$ with $(\theta,s)$ uniform on $[0,1)\times[0,L)$. Translation adds
+to $s$ and advances the irrational rotation on crossing each cell.
+This flow preserves the product probability and is ergodic, since invariant
+functions are independent of $s$ and then invariant under the rotation.
+
+For every nonnegative bounded Borel function $f$, Tonelli and reindexing give
+\[
+ \begin{split}
+ \int f\,d\rho
+ &=\frac1L\int_0^1\sum_j f(E_j(\theta))\int_0^L m_j^\theta(s)\,ds\,d\theta\\
+ &=\frac1L\int_0^1 f(Q(\theta))\int_\R m_0^\theta(x)\,dx\,d\theta
+ =\frac1L\int f(E)w(E)\,dE .
+ \end{split}
+\]
+In the second line use $\theta\mapsto\{\theta+j\alpha\}$ and $x=s-jL$.
+The remaining averaged measure is absolutely continuous by
+\eqref{eq:gasmeasure}. For fixed real $k$ repeat the preceding calculation
+with $f(t)=2\operatorname{Im}\kappa(t)/|k-\kappa(t)|^2$ on $[1,2]$.
+This gives the averaged $R_x(k)$, and $dk=dE/(3k^2)$ gives the stated
+density of the moving part. Corollary~\ref{cor:cubicdos} forces $\gamma>0$
+almost everywhere on $\{w>0\}$ and gives the asserted formula there,
+with multiplicity one by Corollary~III.\ref{III-cor:mult3}. For uniform $w$
+the orbit energies are dense by irrationality.

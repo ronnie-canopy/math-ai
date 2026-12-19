@@ -1,0 +1,37 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 5.1 thm:nonlin
+Let $f$ and $h$ be smooth on an interval. The following are equivalent:
+\begin{enumerate}
+\item[(i)] $f$ and $h$ are given by \eqref{eq:fh} with a normalized pair $\psi$, $\psi^*$;
+\item[(ii)] with $\alpha$ and $S$ from \eqref{eq:alpha} and \eqref{eq:S},
+\begin{equation}\label{eq:system}
+\alpha[f,h]=\tfrac13f,\qquad S[f,h]=-\tfrac13 ,
+\end{equation}
+and $q_0=z$ on the interior of the zero set of $h$.
+\end{enumerate}
+In this case $(f,h)$ also satisfies the linear equations $E_1=E_2=0$, and $T[f,h]=\tfrac2{27}$.
+
+Assume (i). Let $w$ be the jet of $\psi$, and let $w^*$ be the row with $w^{*\prime}=-w^*U$ and last entry $\psi^*$. Then $\Pi=ww^*$ satisfies $\Pi'=[U,\Pi]$. Computing $w^*$ from its last entry, one finds that $w^*w$ is the constant expression above. So $\Pi$ has trace one and $\Pi^2=\Pi$. The trace-free matrix $M=\Pi-\tfrac13$ also satisfies $M'=[U,M]$, so $M=J(f,h)$ by the first remark after \eqref{eq:E2}, since $\Pi_{13}=\psi\psi^*$, $\Pi_{12}+\Pi_{23}=\psi_x\psi^*-\psi\psi^*_x$. Therefore $E_1=E_2=0$. The eigenvalues of $M$ are $\tfrac23,-\tfrac13,-\tfrac13$, which gives $S=-\tfrac13$ and $T=\tfrac2{27}$. For a trace-free matrix $\adj(y-M)=y^2+yM+M^2+S$, so $\alpha=(M^2)_{13}$. From $M^2=\tfrac13\Pi+\tfrac19$ we get $\alpha=\tfrac13f$.
+On an open interval where $h=0$, the two solutions are locally proportional wherever their product is nonzero. Subtracting their equations there gives $q_0=z$. The product is nonzero on a dense subset by uniqueness for the two linear equations, so the identity extends by continuity.
+
+Assume (ii). The first equation in \eqref{eq:system} gives
+\begin{equation}\label{eq:hsq}
+h^2=\tfrac13f-\tfrac13q_1f^2-\tfrac13ff_{xx}+\tfrac14f_x^2 .
+\end{equation}
+First work locally where $fh\ne0$. The equation expresses $h$ through $f,f_x,f_{xx}$ and a local choice of square root. Substituting in the second equation gives a differential equation of order four for $f$, in which the coefficient of $f_{xxxx}$ is $-\tfrac12f\neq0$. So $(f,h)$ is determined by the values of $f,f_x,f_{xx},f_{xxx}$ at one point $x_0$ and the choice of square root for $h(x_0)$. It is enough to find a normalized pair with the same data at $x_0$, because it satisfies (ii) by the first part. Take $\psi(x_0)=1$ and $\psi^*(x_0)=f$. The values of $\psi_x$ and $\psi^*_x$ follow from $f_x$ and $h$. The second derivatives $a=\psi_{xx}$, $b=\psi^*_{xx}$ have to satisfy two linear equations. The normalization is $fa+b=1+\psi_x\psi^*_x-q_1f$; by \eqref{eq:hsq} it gives the prescribed value of $f_{xx}$. Differentiating $f_{xx}=\psi_{xx}\psi^*+2\psi_x\psi^*_x+\psi\psi^*_{xx}$ and using the two differential equations, the value of $f_{xxx}$ prescribes $\psi^*_xa+\psi_xb$. The determinant of these two equations is $f\psi_x-\psi^*_x=2h\ne0$.
+
+On an open interval with $h=0$ and $f\ne0$ take locally $\psi=\psi^*=\sqrt f$.
+Equation~\eqref{eq:hsq} gives $2\psi\psi_{xx}-\psi_x^2+q_1\psi^2=1$.
+Differentiation and division by $2\psi$ give
+$\psi_{xxx}+q_1\psi_x+\tfrac12q_{1,x}\psi=0$.
+This gives both required equations since $q_0=z$ there.
+
+These two local constructions cover a dense open set. Indeed $f$
+cannot vanish on an interval, since \eqref{eq:hsq} would force $h=0$
+there and then $S=0$. The boundary of the zero set of $h$ has empty
+interior. Put $\Pi=J(f,h)+\tfrac13 I$. On the dense open set the
+forward argument gives $\Pi'=[U,\Pi]$, $\Pi^2=\Pi$ and $\tr\Pi=1$,
+hence these identities hold everywhere. Factor $\Pi$ at one point as
+a column times a row with pairing one. Evolve the column by $w'=Uw$
+and the row by $w^{*\prime}=-w^*U$. Their product is $\Pi$ throughout
+by uniqueness. The first entry of the column and last entry of the row
+give the required normalized pair by \eqref{eq:rowtwo} and \eqref{eq:fh}.

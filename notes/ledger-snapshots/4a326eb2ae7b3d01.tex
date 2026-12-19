@@ -1,0 +1,19 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Theorem 1.1 thm:main
+For $\mu$-almost every $\omega$ there is a bounded self-adjoint operator $\mathcal V$ on $\mathcal H_{\rm ac}$, commuting
+with $H_\omega$, with trivial kernel and spectral representation described in Theorem~\ref{thm:velocity}: on the fibre at
+almost every energy $E\in Z$ it has the eigenvalues
+\[
+ v(E)=\frac1{\pi k'(E)}\qquad\text{and}\qquad -v(E),
+\]
+each with multiplicity one, and $0<v(E)\le2$ for almost every $E\in Z$. For every $f\in\mathcal H_{\rm ac}$ and every
+bounded continuous function $h$ on $\R$,
+\[
+ \lim_{t\to\pm\infty}U_t^*\,h(X/t)\,U_tf=h(\mathcal V)f,\qquad
+ \lim_{t\to\pm\infty}\frac1t\int_0^tU_s^*AU_sf\,ds=\mathcal Vf .
+\]
+If in addition $f\in D(X)$, then $U_tf\in D(X)$ for all $t$ and $t^{-1}U_t^*XU_tf\to\mathcal Vf$. Finally,
+\[
+ \E\,\|\mathcal VP_{\rm ac}\delta_0\|^2=\frac1{\pi^2}\int_Z\frac{dE}{k'(E)} ;
+\]
+if the spectrum of $H_\omega$ is purely absolutely continuous for almost every $\omega$, this is the average over
+$\omega$ of $\lim_{t\to\pm\infty}\|XU_t\delta_0\|^2/t^2$.

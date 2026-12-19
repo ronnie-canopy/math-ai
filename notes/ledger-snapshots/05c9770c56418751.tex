@@ -1,0 +1,83 @@
+% boussinesq_spectral_ii.tex Proposition 6.1 prop:nsa
+Let $q_1$ and $q_0$ be real, smooth and bounded with all derivatives, and $H=iL_3$ on $W^{3,2}(\R)$.
+\begin{enumerate}
+\item[(i)] $H$ is closed, its spectrum lies in the strip $\inf q_0\le\operatorname{Im}\lambda\le\sup q_0$, and outside this strip
+$\|(H-\lambda)^{-1}\|\le1/d(\lambda)$, where $d(\lambda)$ is the distance of $\operatorname{Im}\lambda$ from
+$[\inf q_0,\sup q_0]$.
+\item[(ii)] The spectrum is symmetric under $\lambda\mapsto-\bar\lambda$.
+\item[(iii)] Let the coefficients have period $1$. Then $\lambda\in\sigma(H)$ if and only if the monodromy matrix
+$\mathbf M(\lambda)$ has an eigenvalue of modulus one. There are $R$ and $s_0$ such that $\sigma(H)\cap\{|\operatorname{Re}
+\lambda|>R\}$ is one curve $\{\lambda(s):|s|>s_0\}$, $s$ real, with
+\[
+\lambda(s)=s^3-\langle q_1\rangle s+i\langle q_0\rangle-\frac i3\,\bigl(\langle q_0q_1\rangle-\langle q_0\rangle\langle
+q_1\rangle\bigr)\,s^{-2}+c_3s^{-3}+O(s^{-4}),
+\]
+with a real $c_3$. So $\operatorname{Im}\lambda\to\langle q_0\rangle$ at high energy.
+\end{enumerate}
+
+(i) $iq_0$ is bounded, so $H$ is closed on the domain of $H_0$, and $H^*=H_0-iq_0$. For $f\in W^{3,2}$,
+$\operatorname{Im}\langle f,(H-\lambda)f\rangle=\langle f,(q_0-\operatorname{Im}\lambda)f\rangle$, whose modulus is at
+least $d(\lambda)\|f\|^2$; so $\|(H-\lambda)f\|\ge d(\lambda)\|f\|$, and the same holds for $H^*-\bar\lambda$. If
+$d(\lambda)>0$, $H-\lambda$ is injective with closed range, and the range is dense because $\ker(H^*-\bar\lambda)=0$.
+
+(ii) The coefficients of $L_3$ are real, so complex conjugation $C$ satisfies $CHC=-H$, and $C(H-\lambda)^{-1}C=
+-(H+\bar\lambda)^{-1}$.
+
+(iii) If no multiplier has modulus one, the periodic system has an exponential dichotomy on $\R$ \cite[Ch.~1]{Co},
+and its Green's matrix, which decays exponentially, gives a bounded inverse of $H-\lambda$, as in the proof of
+Lemma~I.\ref{I-lem:weyl}. If $\rho$ is a multiplier with $|\rho|=1$, the Floquet solution $u$ is bounded with its
+derivatives, and $u_L(x)=\theta(x/L)u(x)$ with a fixed cut-off $\theta\in C_c^\infty$ satisfies
+$\|(H-\lambda)u_L\|/\|u_L\|=O(L^{-1})$, so $\lambda\in\sigma(H)$.
+
+Write $\lambda=i\zeta^3$ with $|\operatorname{Re}\zeta|<1$ and $|\operatorname{Im}\zeta|$ large.
+This covers both tails of the strip in (i), since there the root near the imaginary axis has
+$\operatorname{Re}\zeta=O(|\lambda|^{-2/3})$. In the periodic coordinates $DVT_N$ of the proof of
+Theorem~I.\ref{I-thm:boundary}, with this root first, the equation is
+\[
+ v'=(A+R_N)v,\qquad A=\zeta\Omega+\Lambda_N,\qquad
+ \Lambda_N=O(|\zeta|^{-1})\ \text{diagonal},\quad R_N=O(|\zeta|^{-N}).
+\]
+These finite algebraic changes of variables are holomorphic here for large $|\zeta|$ and use no reality
+condition. The real parts of the three diagonal entries are separated by at least $\delta|\zeta|$ for some $\delta>0$, uniformly in $x$.
+
+For each $j$ seek a line $v=v_j(e_j+h)$ with $h_j=0$ and $h$ periodic. For $k\ne j$ its equation is
+\[
+ (\partial_x-A_{kk}+A_{jj})h_k=(R_N(e_j+h))_k-h_k(R_N(e_j+h))_j .
+\]
+The inverse on periodic functions integrates from $-\infty$ if $\operatorname{Re}(A_{kk}-A_{jj})<0$
+and from $+\infty$ otherwise, with kernel $\exp\int_t^x(A_{kk}-A_{jj})$ and norm at most
+$1/(\delta|\zeta|)$ in the supremum norm. Thus the integral equation contracts the unit ball for large
+$|\zeta|$. Its iterates from zero converge locally uniformly to a holomorphic periodic graph
+$h=O(|\zeta|^{-N-1})$. The three lines are independent. Integrating
+$v_j'/v_j=A_{jj}+(R_N(e_j+h))_j$ over a period gives logarithms of their multipliers.
+Two have real parts of opposite signs and magnitude at least $\delta'|\zeta|$ for some $\delta'>0$. Only the central multiplier
+can have modulus one. Its logarithm is
+$w(\zeta)=\zeta+\int_0^1(\Lambda_N)_{cc}\,dx+O(|\zeta|^{-N})$, where $c=1$ indexes the central root $\zeta_c=\zeta$.
+Here $(\Lambda_N)_{cc}$ is the partial sum of the diagonal entry of
+$\Lambda$ that belongs to $\zeta_c$, and it is one series for all three roots: in the notation of \cite{Dpaper},
+$\zeta\mapsto\omega\zeta$ changes $\zeta\Omega+B$ into $P^{-1}(\zeta\Omega+B)P$, where $P=V^{-1}\Omega V$ is a cyclic
+permutation, and $T$, $\Lambda$ are unique, so $\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$. Hence the diagonal entry
+for the root $\omega^{j-1}\zeta$ is $\ell(\omega^{j-1}\zeta)$, where $\ell(\zeta)=\sum_k\ell_k\zeta^{-k}$ is the
+$(1,1)$ entry. The $\ell_k$ are differential polynomials in $q_0$ and $q_1$, with no reality condition, and
+$\ell_1=-\frac13q_1$, $\ell_2=-\frac13q_0-\frac16q_{1,x}$, $\ell_3=0$, $\ell_4=-\frac19q_0q_1-\frac5{54}q_1q_{1,x}$.
+Taking $N\ge6$ and averaging over a period gives
+$w=\log\rho_c=\zeta_c-\frac{\langle q_1\rangle}{3\zeta_c}-\frac{\langle q_0\rangle}{3\zeta_c^2}-\frac{\langle
+q_0q_1\rangle}{9\zeta_c^4}+\frac{\langle\ell_5\rangle}{\zeta_c^5}+O(\zeta_c^{-6})$, with $\langle\ell_5\rangle=\frac1{324}\langle4q_1^3-36q_0^2-3q_{1,x}^2\rangle$ real. For $q_0=ip$ the averaged coefficients are those
+of Proposition~\ref{prop:avg}(iv), by the same periodic change of coordinates on the growing line there.
+This also gives the displayed averages for real $q_0$: replace $q_0$ by $tq_0$ in the formal coefficients
+and use polynomial identity in $t$, first for purely imaginary $t$ and then at $t=1$.
+
+For $|\operatorname{Re}\zeta|\le1/2$, Cauchy's estimate gives $w'(\zeta)=1+O(|\zeta|^{-1})$.
+For large real $|s|$, Rouch\'e's theorem on $|\zeta-is|=1/4$ gives exactly one solution
+$\zeta(s)$ of $w(\zeta)=is$, since $w-\zeta=O(|\zeta|^{-1})$. Every spectral point in the tails
+comes from such a solution by (i) and the same estimate. Conversely each solution gives a unimodular
+multiplier. The inverse is analytic, with $\zeta(s)=is+O(|s|^{-1})$ and
+$\zeta'(s)=i+O(|s|^{-1})$. Thus $\operatorname{Re}(i\zeta(s)^3)$ is strictly increasing on each tail.
+Complex conjugation of the $L_3$ equation at $\zeta^3$ gives
+$w(\bar\zeta)=\overline{w(\zeta)}$ since the normalization $w-\zeta=o(1)$ fixes the logarithm.
+Hence $\lambda(-s)=-\overline{\lambda(s)}$, and we can take $R=\operatorname{Re}\lambda(s_0)$
+for any sufficiently large $s_0$.
+
+Reverting the displayed series through $s^{-5}$ gives an approximate root with residual $O(|s|^{-6})$.
+Since $w'-1=o(1)$ throughout the disc, the root error is also $O(|s|^{-6})$.
+Substitution in $\lambda=i\zeta^3$ gives the stated expansion with error $O(|s|^{-4})$.

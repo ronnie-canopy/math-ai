@@ -1,0 +1,19 @@
+% boussinesq_spectral_v.tex Proposition 2.1 prop:onepoint
+Let $q_1$ and $p$ be as in Theorem~I.\ref{I-thm:boundary}, let $x_0\in\R$, and let $\hat q_1(x)=q_1(2x_0-x)$ and
+$\hat p(x)=p(2x_0-x)$, with the operator $\hat H$.
+\begin{enumerate}
+\item[(i)] $G_{\hat H}(x,x',\lambda)=G_H(2x_0-x',2x_0-x,\lambda)$. In particular
+$G_{\hat H}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot)$ and $\xi_{\hat H}(\cdot,x_0)=\xi_H(\cdot,x_0)$, so $\xi(\cdot,x_0)$ does
+not determine $q_1$ and $p$ unless they are known to be even about $x_0$.
+\item[(ii)] Every $d_j$ of Corollary~I.\ref{I-cor:xi} is even: in each of its monomials in $q_1^{(r)}$ and $p^{(r)}$ the sum
+of the orders $r$ is even.
+\end{enumerate}
+
+(i) Let $(Uf)(x)=\overline{f(2x_0-x)}$, an antiunitary involution. With $R\partial R=-\partial$ for the reflection $R$
+and $C\,i\,C=-i$ for the conjugation $C$, $RHR=-i\partial^3-i\hat q_1\partial-\frac i2\hat q_{1,x}-\hat p$, and
+$U H U=CRHRC=\hat H$. Hence $(\hat H-\lambda)^{-1}=U(H-\bar\lambda)^{-1}U$, whose kernel is
+$\overline{G_H(2x_0-x,2x_0-x',\bar\lambda)}=G_H(2x_0-x',2x_0-x,\lambda)$. (ii) By Corollary~I.\ref{I-cor:xi}(iv) and
+Theorem~I.\ref{I-thm:boundary}(iv), $d_j(x_0)$ is determined by $G_H(x_0,x_0,\cdot)$, so by (i) it is the same for $H$
+and $\hat H$. The jets of $\hat q_1$, $\hat p$ at $x_0$ are those of $q_1$, $p$ with the odd derivatives negated, and
+the jets at a point can be prescribed arbitrarily; so each $d_j$, a polynomial in the jets, is invariant under this
+change of sign.

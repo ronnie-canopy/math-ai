@@ -1,0 +1,36 @@
+% boussinesq_spectral_iii.tex Lemma 3.1 lem:odd
+\begin{enumerate}
+\item[(i)] $H$ is self-adjoint on $W^{n,2}(\R)$.
+\item[(ii)] $(Hf)\bar g-f\,\overline{Hg}=i\,B(f,g)'$ for smooth $f$, $g$, where $B(f,g)=\overline{w_g}^{\,T}\mathbf
+B(x)\,w_f$ and $\mathbf B=\mathbf B_0+\mathbf E$: $\mathbf B_0$ has the entries $(-1)^b$ at the places $(b,a)$ with
+$a+b=n-1$ ($0\le a,b\le n-1$) and zeros elsewhere, and $\mathbf E$, whose entries are bounded functions, vanishes at
+all places with $a+b\ge n-2$. So $\det\mathbf B=\det\mathbf B_0=\pm1$, and $\mathbf B$ has the signature $(p_+,p_-)$.
+\item[(iii)] Let $\operatorname{Im}\lambda>0$. Then $B(u,u)>0$ for $u\ne0$ in $N_-(\lambda)$, $B(u,u)<0$ for $u\ne0$ in
+$N_+(\lambda)$, $\dim N_-(\lambda)=p_+$, $\dim N_+(\lambda)=p_-$, and at every point the jets of $N_-(\lambda)$ and of
+$N_+(\lambda)$ span $\C^n$.
+\item[(iv)] Let $P(x',\lambda)$ be the projector on the jets of $N_+(\lambda)$ along those of $N_-(\lambda)$, at $x'$.
+Then $G_H(x,x',\lambda)$ is the first component of the solution whose jet at $x'$ is $i(1-P)e_n$ if $x<x'$, and
+$-iPe_n$ if $x>x'$.
+\end{enumerate}
+
+(i) As Lemma~I.\ref{I-lem:sa}: by the interpolation inequality \cite[Ch.~5]{AF} the terms of order at most $n-2$ are
+bounded relative to $i\partial^n$ with relative bound zero, and they form a symmetric operator on $W^{n,2}(\R)$.
+(ii) Write $H=\sum_jh_j\partial^j$ with $h_n=i$ and $h_{n-1}=0$, and let $H^+g=\sum_j(-1)^j(\bar h_jg)^{(j)}$ be its formal adjoint. Then
+$(Hf)\bar g-f\,\overline{H^+g}$ is the derivative of $\sum_j\sum_{m<j}(-1)^mf^{(j-1-m)}(h_j\bar g)^{(m)}$, and
+$H^+=H$. Set $B=-i$ times this sum. The term $h_n=i$ gives $\mathbf B_0$; a term with $j\le n-2$ gives products
+$f^{(a)}\bar g^{(b)}$ with $a+b\le j-1\le n-3$. The form is Hermitian since $B(f,g)-\overline{B(g,f)}$ has zero derivative and vanishes off the supports
+for compactly supported test functions, whose jets at a point are arbitrary.
+A matrix with zeros below the antidiagonal and constant antidiagonal
+has a constant determinant, so the signature of $\mathbf B_0+t\mathbf E$ does not depend on $t$. $\mathbf B_0$ is the
+sum of $k$ blocks $\left(\begin{smallmatrix}0&\pm1\\\pm1&0\end{smallmatrix}\right)$ and the middle entry $(-1)^k$.
+(iii) A solution's jet at $x$ is bounded by a constant times its $L^2$ norm on $[x,x+1]$, uniformly in $x$
+for fixed coefficients and energy. Otherwise translate to zero and normalize the initial jets to have norm one.
+A subsequence of the coefficients converges uniformly on the unit interval, and the limiting solution would
+vanish with a unit jet. Thus the jets of square integrable solutions tend to zero at the corresponding end.
+Integrating (ii) gives the signs and the dimension bounds $p_+,p_-$. To see that the spaces span, take any
+solution $u$ and a smooth cutoff $\chi$ equal to zero on the far left and one on the far right.
+Put $v=(H-\lambda)^{-1}[H,\chi]u$ with compactly supported input. Then $\chi u-v$ and
+$(1-\chi)u+v$ solve the homogeneous equation and belong respectively to $N_-$ and $N_+$.
+This gives the dimensions and the direct sum. (iv) As in the proof of
+Theorem~I.\ref{I-thm:ac}(iv): the jets of $G_H(\cdot,x',\lambda)$ from the left and from the right lie in $N_-(\lambda)$
+and $N_+(\lambda)$, and the right one minus the left one is $-ie_n$.

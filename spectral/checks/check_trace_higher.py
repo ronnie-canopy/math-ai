@@ -132,4 +132,28 @@ print("   Richardson:            ", [mp.nstr(v, 10) for v in rich2])
 print(f"   limit {mp.nstr(rich2[-1], 10)}   -d_9 = (36 d^3 + 16 d c^3)/162 = {mp.nstr(target2, 10)}   "
       f"difference {mp.nstr(rich2[-1] - target2, 2)}")
 assert abs(rich2[-1] - target2) < mp.mpf(10) ** -5
-print("PASS")
+# D. Pure translation q1 = 0: G_H(mu) = G_0(mu + p). Check the proof at finite radius
+# before passing to the boundary, then against the exact moment of the step in xi.
+def check_contour(p, j):
+    radius, eps = mp.mpf(2), mp.mpf("0.25")
+
+    def f(z):
+        return -2 * (mp.log(z + p) - mp.log(z)) / 3
+
+    def arc(theta, shift):
+        z = radius * mp.exp(mp.j * theta)
+        return mp.j * z**(j + 1) * f(z + mp.j * shift)
+
+    diameter = mp.quad(lambda t: t**j * f(t + mp.j * eps), sorted([-radius, -p, 0, radius]))
+    shifted_arc = mp.quad(lambda theta: arc(theta, eps), [0, mp.pi])
+    assert abs(diameter + shifted_arc) < mp.mpf("1e-24"), (p, j, "closed contour")
+    # Integral of (2/3) lambda^j from -p to 0, with orientation for either sign of p.
+    moment = -2 * (-p)**(j + 1) / (3 * (j + 1))
+    boundary = -mp.im(mp.quad(lambda theta: arc(theta, 0), [0, mp.pi])) / mp.pi
+    assert abs(boundary - moment) < mp.mpf("1e-24"), (p, j, "boundary moment")
+
+
+for shift_p in (D, -D):
+    for power in (0, 1, 2, 5):
+        check_contour(shift_p, power)
+print("PASS including the shifted logarithm and boundary moments for both signs of p")

@@ -1,0 +1,27 @@
+% boussinesq_0_curves_green_sigma.tex Proposition 10.2 prop:mcurves
+Let $k=2n$ if $m=3n+1$ and $k=2n+1$ if $m=3n+2$, and let $0<t_1<\dots<t_k$.
+\begin{enumerate}
+\item[(i)] There is exactly one pair $\beta$, $\gamma$ as in \eqref{eq:betagamma} such that $Q(t)=\beta(t^3)-t\,\gamma(t^3)$ vanishes at $t_1,\dots,t_k$. The other $n$ roots of $Q$ are real, negative and simple, and $\beta$ and $\gamma$ have no common zero.
+\item[(ii)] For this pair and all sufficiently small $\varepsilon>0$, the curve
+\[
+y^3-3z\beta\gamma\,y=z\beta^3+z^2\gamma^3-\varepsilon\gamma
+\]
+is nonsingular, and its real points form $g+1$ ovals, one of them through $P_\infty$. A shift of $z$ removes the coefficient of $z^{m-1}$ on the right, as Theorem~\ref{thm:real} requires.
+\end{enumerate}
+So for every $m\ge4$ that is not divisible by $3$ the family $y^3+S(z)\,y=T(z)$ contains nonsingular real curves whose real points form $g+1$ ovals. For $m=4$ and $t_k=1,2$ the pair is $\beta=z+6$, $\gamma=7$; for $m=5$ and $t_k=1,2,3$ it is $\beta=\tfrac{25}6z+11$, $\gamma=z+\tfrac{85}6$. In both cases $\varepsilon=\tfrac1{100}$ is small enough.
+
+(i) The monomials $t^{3j}$ and $t^{3j+1}$ that occur in $Q$ form a Chebyshev system on $(0,\infty)$, and $k$ of their coefficients are unknown, so the pair exists and is unique. Let $z_j=t_j^3$ and $\omega(z)=\prod_j(z-z_j)$.
+
+Let $m=3n+1$. Then $\omega(-x)>0$ for $x>0$, and $d\nu=\frac{\sqrt3}{2\pi}\,x^{-1/3}\,dx/\omega(-x)$ is a positive measure on $(0,\infty)$ with finite moments up to order $2n-1$. Let $\xi_1<\dots<\xi_n$ be the nodes and $\Lambda_i>0$ the weights of its Gauss quadrature formula with $n$ nodes, which is exact for polynomials of degree at most $2n-1$ \cite{Ga}. For $\zeta>0$ the function $x\mapsto(\omega(\zeta)-\omega(-x))/(\zeta+x)$ is such a polynomial, and $\zeta^{-1/3}=\frac{\sqrt3}{2\pi}\int_0^\infty x^{-1/3}(\zeta+x)^{-1}dx$. Applying the formula to it gives
+\[
+\zeta^{-1/3}=\omega(\zeta)\Bigl(\int_0^\infty\frac{d\nu(x)}{\zeta+x}-\sum_{i=1}^n\frac{\Lambda_i}{\zeta+\xi_i}\Bigr)+R(\zeta),\qquad R(\zeta)=\sum_{i=1}^n\frac{\Lambda_i\,\omega(-\xi_i)}{\zeta+\xi_i} .
+\]
+So $R(z_j)=1/t_j$, and the pair is $\beta=\prod_i(z+\xi_i)$, $\gamma=\beta R$. The function $R=\gamma/\beta$ has $n$ poles on the negative axis, with positive residues; in particular $\beta$ and $\gamma$ have no common zero. For $t<0$ and $z=t^3$ the equation $Q(t)=0$ is $R(z)=1/t$. On each of the $n-1$ intervals between two neighboring poles $R$ decreases from $+\infty$ to $-\infty$, and to the left of all poles it decreases from $0$ to $-\infty$, with $R(z)=O(1/z)$ and $1/t=-|z|^{-1/3}$ as $z\to-\infty$. So $R(z)-1/t$ changes sign on each of these $n$ intervals. This gives $n$ negative roots, and with $t_1,\dots,t_{2n}$ these are all $3n$ roots of $Q$.
+
+Let $m=3n+2$. Then $\omega(-x)<0$, and we use $d\nu=\frac{\sqrt3}{2\pi}\,x^{-2/3}\,dx/|\omega(-x)|$, which has finite moments up to order $2n$, and its Gauss--Radau formula with the nodes $0<\eta_1<\dots<\eta_n$ and positive weights $\Lambda_0,\dots,\Lambda_n$, exact for polynomials of degree at most $2n$ \cite{Ga}. The same computation gives $R(z_j)=z_j^{-2/3}$ for
+\[
+R(\zeta)=\frac{\Lambda_0\,|\omega(0)|}{\zeta}+\sum_{i=1}^n\frac{\Lambda_i\,|\omega(-\eta_i)|}{\zeta+\eta_i},
+\]
+so the pair is $\gamma=\prod_i(z+\eta_i)$, $\beta=z\gamma R$. The residues of $R=\beta/(z\gamma)$ are positive, so $\beta$ and $\gamma$ have no common zero. For $t<0$ the equation $Q(t)=0$ is $R(z)=t^{-2}$, and $R$ decreases from $+\infty$ to $-\infty$ on each of the $n$ intervals between neighboring poles, the last of which ends at $0$. Again there are $n$ negative roots, and $3n+1$ roots in all.
+
+(ii) Two parameters $s_1\ne s_2$ give the same point of \eqref{eq:ratcurve} exactly when $s_2=\rho s_1$ with a primitive cube root of unity $\rho$ and $\beta(z)=t\,\gamma(z)$ for $t=\rho^2s_1$, that is, when $Q(t)=0$, $t^3=z$. So the double points correspond to the roots of $Q$. By (i) there are $g=\deg Q$ of them, all with real $t\ne0$. The two parameters $\rho t$ and $\rho^2t$ are then complex conjugate, and the point $(z,y)=(t^3,-t^2\gamma(t^3))$ is real. The real parameter $t$ gives the different point with $y=2t^2\gamma(t^3)$. So each double point is a solitary real point. The two branches meet transversely. Indeed the difference between the two values of $y$ at parameters $\rho t,\rho^2t$ is $(\rho-\rho^2)t Q(t)$, with a simple zero, and $dz/dt=3t^2\ne0$. At $s=0$ the derivative of $y$ is $\beta(0)\ne0$, and elsewhere $z$ is a local parameter on the parametrizing line. Thus there are no other affine singularities. At a solitary point $\cF$ has a nondegenerate critical point with a definite Hessian and critical value zero. It is a minimum if $\cF_{yy}=6y>0$, that is if $\gamma(z)<0$, and a maximum if $\gamma(z)>0$. Hence the curve $\cF+\varepsilon\gamma(z)=0$ has a small oval near each solitary point for small $\varepsilon>0$. The image of the real parameters is a smooth arc through $P_\infty$ that stays away from the solitary points, and it persists. The singular points of the curves with $0\le\varepsilon\le1$ lie in a bounded set, because the part of highest weight of $\cF$ is $y^3-z^m$, and near the solitary points the critical values of $\cF+\varepsilon\gamma$ are $\varepsilon\gamma(z)+O(\varepsilon^2)\ne0$. So the curve is nonsingular for small $\varepsilon>0$. It has genus $g$ and at least $g+1$ real components, and by Harnack's inequality \cite[Proposition 3.1]{GHa} it has no more.

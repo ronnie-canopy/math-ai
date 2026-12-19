@@ -1,4 +1,4 @@
-"""III.4.15. Evaluate the real Thouless correction in two ways.
+"""VII.2.15. Evaluate the real Thouless correction in two ways.
 
 Compare the signed mass-minus-wave logarithmic integral with the proposed
 one-dimensional root formula. Integrate the real wave variable directly,

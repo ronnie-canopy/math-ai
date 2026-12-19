@@ -59,14 +59,22 @@ def m_size(q1, dq1, p) -> float:
 
 
 def gap(lam: float, q1, dq1, p) -> float:
-    """min(log|rho_max|, -log|rho_min|) / L - mu; (i) fails where this is negative."""
+    """min(log|rho_max|, -log|rho_min|) / L - mu; (i) fails where this is negative.
+
+    |rho_min| is taken as 1/|largest eigenvalue of the inverse monodromy|, which is obtained by integrating from L back
+    to 0. Taking it from the eigenvalues of the forward monodromy loses it to round-off once the largest multiplier is
+    near 1e10 (2026-12-19: a K = 4 run reported the spurious value 4.45, the top of the grid; forward moduli
+    6.1e10, 6.6e-6, 1.0 with product 4e5 instead of 1, while both rates were 3.95 against mu = 1.98)."""
     def rhs(x, y):
         m = y.reshape(3, 3)
         a = np.array([[0, 1, 0], [0, 0, 1], [-1j * lam - 1j * p(x) - 0.5 * dq1(x), -q1(x), 0]], dtype=complex)
         return (a @ m).ravel()
-    s = solve_ivp(rhs, (0, L), np.eye(3, dtype=complex).ravel(), rtol=1e-10, atol=1e-12, method="DOP853")
-    mods = np.abs(np.linalg.eigvals(s.y[:, -1].reshape(3, 3)))
-    rate = min(np.log(mods.max()), -np.log(mods.min())) / L
+
+    def largest_log_modulus(span) -> float:
+        s = solve_ivp(rhs, span, np.eye(3, dtype=complex).ravel(), rtol=1e-10, atol=1e-12, method="DOP853")
+        return float(np.log(np.abs(np.linalg.eigvals(s.y[:, -1].reshape(3, 3))).max()))
+
+    rate = min(largest_log_modulus((0, L)), largest_log_modulus((L, 0))) / L
     return rate - ROOT3 / 4 * abs(lam) ** (1 / 3)
 
 
@@ -83,6 +91,8 @@ def threshold(theta: np.ndarray, k: int) -> float:
             if t <= best:
                 break
             if gap(sign * t * m**3, q1, dq1, p) < 0:
+                if prev is None:
+                    print(f"  warning: (i) fails already at |lam| = 4.45 M^3 (sign {sign}); theta = {list(theta)}", flush=True)
                 lo, hi = t, (prev if prev is not None else 4.45)
                 for _ in range(20):
                     mid = 0.5 * (lo + hi)

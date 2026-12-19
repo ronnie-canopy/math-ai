@@ -1,0 +1,62 @@
+% boussinesq_spectral_iii.tex Theorem 3.4 thm:acodd
+Let $n=2k+1\ge3$, let $H$ be as in Lemma~\ref{lem:odd}, and let $E(\cdot)$ be its spectral resolution.
+\begin{enumerate}
+\item[(i)] For almost every real $\lambda$ the limits $V=V(\lambda+i0)$ and $U=U(\lambda+i0)$ exist in the Grassmannian of $p_+$-dimensional
+subspaces, $B$ is positive semidefinite on each, and the pairing $B\colon V\times U\to\C$ is nondegenerate. At such $\lambda$,
+$G_H(x,x',\lambda+i\varepsilon)$ converges locally uniformly in $(x,x')$, and
+\[
+\frac1{2i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=e_1^T\,\Phi(x,\lambda)\,\mathcal K(\lambda+i0)\,\Phi(x',\lambda)^*e_1 .
+\]
+\item[(ii)] With $\hat f(\lambda)=\int_\R\Phi(x,\lambda)^*e_1f(x)\,dx\in\C^n$ for $f\in L^2(\R)$ with compact support, $E_{ac}(\R)f\mapsto\hat f$, where $E_{ac}$ is the absolutely continuous part of $E$, extends to a unitary
+map of the absolutely continuous subspace of $H$ onto $L^2\bigl(\R,\C^n;\frac1\pi\mathcal K(\lambda+i0)\,d\lambda\bigr)$ that carries $H$ to the
+multiplication by $\lambda$. So the multiplicity of the absolutely continuous spectrum at almost every $\lambda$ is the rank of $\mathcal K(\lambda+i0)$.
+\item[(iii)] Let $V_0=V\cap V^\perp$ and $U_0=U\cap U^\perp$ be the radicals of $B$ on $V$ and on $U$. Then
+\[
+\ker\bigl(1-P-P^\dagger\bigr)=V_0\oplus U_0,\qquad \operatorname{rank}\mathcal K(\lambda+i0)=n-\dim V_0-\dim U_0\ \ge\ 1 .
+\]
+In particular the absolutely continuous spectrum of $H$ is $\R$, and its multiplicity is $n$ exactly where $B$ is positive definite on
+both limits.
+\end{enumerate}
+
+(i) For $f\in C_c^\infty((0,\infty))$ the function $(H-\lambda)^{-1}f$ is an analytic function of $\lambda$ with values in $W^{n,2}(\R)$,
+by the resolvent identity as in the proof of Lemma~I.\ref{I-lem:weyl}(iv), so its jet at $0$, which lies in $V(\lambda)$, is analytic. By
+Lemma~\ref{lem:odd}(iv) this jet is $i\,P(\lambda)\mathbf B^{-1}\int_0^\infty\Phi(x',\bar\lambda)^*e_1f(x')\,dx'$, with $P(\lambda)$ the projection onto
+$V(\lambda)$ along the jets of $N_+(\lambda)$ (see below), and the integrals span $\C^n$, since a vector $c$ orthogonal to all of them
+gives a solution $e_1^T\Phi(x',\bar\lambda)c$ that vanishes on $(0,\infty)$. So $V(\lambda)$ is spanned by analytic vectors, and in the same
+way $U(\lambda)$ is spanned by antianalytic vectors (take $f$ supported in $(-\infty,0)$ and the resolvent at $\bar\lambda$). Choose a
+basis of $\C^n$ in which $\mathbf B=\operatorname{diag}(1_{p_+},-1_{p_-})$. A subspace of dimension $p_+$ on which $B$ is positive definite is
+the graph $\{(a,Za)\}$ of a $p_-\times p_+$ matrix $Z$ with $\|Z\|<1$, so $V(\lambda)$ and $U(\lambda)$ are given by bounded
+matrix functions $Z_V$, analytic, and $Z_U$, antianalytic. By Fatou's theorem they have limits almost everywhere, of norm at most
+one, which are the graphs of subspaces on which $B\ge0$. The matrix of the pairing in the bases $(e_j,Z_Ve_j)$ and $(e_j,Z_Ue_j)$
+is $S=1-Z_U^*Z_V$, an analytic and bounded matrix function. For $\operatorname{Im}\lambda>0$ the jets of $N_+(\lambda)$ are $U(\lambda)^\perp$
+(for $u\in N_+(\lambda)$ and $w\in N_+(\bar\lambda)$, $B(u,w)$ is constant by Lemma~\ref{lem:odd}(ii) and tends to zero at $+\infty$, and the
+dimensions are $p_-$ and $n-p_+$), and they are complementary to $V(\lambda)$ by Lemma~\ref{lem:odd}(iii); so $\det S\ne0$ there.
+A bounded analytic function on the half plane that is not identically zero has nonzero boundary values almost everywhere, so the
+pairing of the limits is nondegenerate almost everywhere. By Lemma~\ref{lem:odd}(iv), transported from $x'$ to $0$,
+\[
+G_H(x,x',\lambda)=\begin{cases}i\,e_1^T\Phi(x,\lambda)\,P\,\Phi(x',\lambda)^{-1}e_n,&x<x',\\ -i\,e_1^T\Phi(x,\lambda)(1-P)\Phi(x',\lambda)^{-1}e_n,&x>x',\end{cases}
+\]
+with $P=P(\lambda)$, and $\Phi(x',\lambda)^{-1}e_n=\mathbf B^{-1}\Phi(x',\bar\lambda)^*e_1$, because $\Phi(x',\bar\lambda)^*\mathbf B(x')\Phi(x',\lambda)=\mathbf B$
+by Lemma~\ref{lem:odd}(ii) and $\mathbf B(x')e_n=e_1$ by the form of $\mathbf B_0$ and $\mathbf E$. These expressions converge locally uniformly
+where the limits exist and the pairing is nondegenerate, and at real $\lambda$ the left side of (i) is
+$\frac12e_1^T\Phi(x,\lambda)\bigl(P\mathbf B^{-1}+\mathbf B^{-1}P^*-\mathbf B^{-1}\bigr)\Phi(x',\lambda)^*e_1$ for $x<x'$, and the same for $x>x'$ and,
+by continuity, for $x=x'$.
+
+(ii) For clarity, put $Q=1-P$. Expanding the two squares gives
+\[
+ 2\mathbf B\mathcal K\mathbf B=P^*\mathbf BP-Q^*\mathbf BQ .
+\]
+Here $B\ge0$ on $V$ and $B\le0$ on $U^\perp$ by passage to the limit from the positive planes
+and their negative complements. Thus $\mathcal K\ge0$. The proof of
+Theorem~I.\ref{I-thm:acmult}(ii) applies with $\C^n$ in place of $\C^3$.
+Indeed the boundary kernel gives the density $\hat f^*\mathcal K\hat f/\pi$ for compactly supported $f$.
+For surjectivity, a vector field $h$ orthogonal to all $1_\Delta\hat f$ has, almost everywhere,
+$\int_I e_1^T\Phi(x,\lambda)\mathcal K h\,dx=0$ simultaneously for every interval $I$ with rational
+endpoints. This solution vanishes identically, hence $\mathcal K h=0$, which suffices in the weighted space.
+
+(iii) $M=1-P-P^\dagger$. If $w\in V_0$, then $Pw=w$, and $P^\dagger w=0$ because $w\in V^\perp$; so $Mw=0$, and in the same way $MU_0=0$.
+Conversely, let $Mw=0$, $a=Pw\in V$ and $b=P^\dagger w\in U$, so $w=a+b$. Then $b=w-a=(1-P)w\in U^\perp$, so $b\in U_0$, and
+$a=(1-P^\dagger)w\in V^\perp$, so $a\in V_0$. The sum is direct: a vector of $V_0\cap U_0$ lies in $V$ and is $B$-orthogonal to $U$, so
+it is zero by the nondegeneracy of the pairing. So the rank of $M$, which is that of $\mathcal K$, is $n-\dim V_0-\dim U_0$. A subspace on
+which $B$ vanishes has dimension at most $\min(p_+,p_-)=k$, so the rank is at least $n-2k=1$. By (ii) the multiplicity is at least one
+almost everywhere, and the absolutely continuous spectrum is $\R$.

@@ -1,0 +1,25 @@
+% boussinesq_spectral_vii.tex Proposition 2.6 prop:kstransfer
+Suppose that at almost every $E$ with $1\le r(E)\le k-1$ there are $C_1$ and $\varepsilon_0>0$ such that
+\[
+\Lambda_j(\delta)\le\Lambda_j(\varepsilon)+C_1\varepsilon\quad\text{and}\quad\Lambda^U_j(\delta)\le\Lambda^U_j(\varepsilon)+C_1\varepsilon\qquad(0<\delta<\varepsilon<\varepsilon_0),
+\]
+for instance because $\Lambda_j$ and $\Lambda^U_j$ are nondecreasing on $(0,\varepsilon_0)$. Then, for $P$-almost every $\omega$, $m_\omega=n-2r$ almost everywhere.
+
+Fix $E$ with $j=r(E)\in[1,k-1]$ at which the hypothesis holds, the limits $V(E+i0)$, $U(E+i0)$ exist almost surely (Theorem~III.\ref{III-thm:acodd}(i)
+and Fubini's theorem), $\operatorname{Im}\mathbb E[G_{H_\cdot}(0,0,E+i\varepsilon)]$ has a finite limit as $\varepsilon\downarrow0$, and
+$(\gamma_1+\dots+\gamma_j)(E+i\delta)\to(\gamma_1+\dots+\gamma_j)(E)$ as $\delta\downarrow0$; the last holds for almost every $E$ by the argument of
+\cite[Lemma~6.1(b)]{KS88}, because the sum is subharmonic on $\C$ by the dyadic argument in the proof of Theorem~\ref{thm:strip} below. Let $0<\delta<\varepsilon<\varepsilon_0$. By the proof of
+Proposition~\ref{prop:window}(i) and Lemma~\ref{lem:split}(i),
+$\Lambda_j(\varepsilon)+C_1\varepsilon\ge\Lambda_j(\delta)\ge2L(\kappa_1+\dots+\kappa_j)(E+i\delta)=2L(\gamma_1+\dots+\gamma_j)(E+i\delta)$, and as $\delta\downarrow0$,
+$\Lambda_j(\varepsilon)+C_1\varepsilon\ge2L(\gamma_1+\dots+\gamma_j)(E)=2LT(E)$, since $\gamma_i(E)=0$ for $j<i\le p_+$. On the other hand
+$\mathbb E[\sum_i\log(1+2\varepsilon\rho_i)]=2L\operatorname{Re}w(E+i\varepsilon)$ by Proposition~\ref{prop:window}(i), and
+$\partial_\varepsilon\operatorname{Re}w=\operatorname{Im}\mathbb E[G_{H_\cdot}(0,0,E+i\varepsilon)]$ is bounded on $(0,\varepsilon_0)$, so
+$\operatorname{Re}w(E+i\varepsilon)\le\operatorname{Re}w(E+i0)+C\varepsilon$, where $\operatorname{Re}w(E+i0)=\lim_\delta T(E+i\delta)\le T(E)$ by
+Lemma~\ref{lem:split}(i) and the upper semicontinuity of $T$. Subtracting,
+$\mathbb E[\sum_{i>j}\log(1+2\varepsilon\rho_i)]\le(2LC+C_1)\varepsilon$ for $\varepsilon<\varepsilon_0$. This is the bound that the proof of
+Proposition~\ref{prop:window}(ii) draws from its hypothesis, so $\dim V_0\le j$.
+For $U$, the determinant term is again $2L\operatorname{Re}w$ and the top sums are the same:
+the backward transfer at $\bar\lambda$ is, up to uniformly bounded invertible factors, the adjoint
+of the forward transfer at $\lambda$ based at $T_{-x}\omega$. The computation is given explicitly
+in the proof of Theorem~\ref{thm:strip} below and uses only the Lagrange identity and stationarity.
+Thus $\dim U_0\le j$, and Proposition~\ref{prop:ipodd}(iv) gives $m_\omega=n-2j$.

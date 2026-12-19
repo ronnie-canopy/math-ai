@@ -1,0 +1,11 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 4.1 thm:green
+Let $p\ge2$ and $[L_p,P_m]=0$, and let $P_m$ have distinct eigenvalues $y_1,\dots,y_p$ on $\ker(L_p-z)$. Assume that the remainder of $P_m$ modulo $L_p-z$ has bounded coefficients. Let $A$ be the set of $j$ with $\psi_j\in K_+$. Then
+\begin{equation}\label{eq:green}
+G(z,x,x)=\sum_{j\in A}f_j(z,x),\qquad f_j=\psi_j\psi_j^*=\frac{[\adj(y_j-J)]_{1p}}{\partial_y\cF(z,y_j)},\qquad \sum_{j=1}^pf_j=0 .
+\end{equation}
+
+For $u\in K_\pm$ the bounded remainder gives exponential decay of $P_m u$ at the corresponding end. This is again a solution, so its whole jet decays there. Indeed the jet at $x$ is bounded by a uniform constant times the supremum of the solution on $[x,x+1]$. Otherwise translate to zero and take unit initial jets with suprema tending to zero. The derivative bounds give a subsequence of coefficients converging uniformly on $[0,1]$, and the limiting solution would vanish with a unit initial jet. The dichotomy now puts $P_m u$ in $K_\pm$, since a nonzero component in the opposite space grows exponentially there. Thus the projection commutes with $P_m$ and acts by zero or one on each simple eigenline. Let $\Pi_+$ be the projection onto $K_+$ along $K_-$, acting on jets at $x$. Then
+\[
+G(z,x,x')=\begin{cases}\epsilon_1\bW(x)\,\Pi\,\bW(x')^{-1}e_p,&x>x',\\ -\epsilon_1\bW(x)\,(1-\Pi)\,\bW(x')^{-1}e_p,&x<x',\end{cases}
+\]
+where $\Pi=\diag(1_{j\in A})$: this solves the equation off the diagonal and decays, its derivatives of order less than $p-1$ are continuous at $x=x'$, and the derivative of order $p-1$ jumps by $\epsilon_pe_p=1$, where $\epsilon_p$ is the last unit row vector. At $x=x'$ both expressions equal $[\Pi_+]_{1p}$, because $\epsilon_1e_p=0$. Now $\Pi_+=\sum_{j\in A}\Pi_j$ with $\Pi_j=\bW E_{jj}\bW^{-1}$, whose $(1,p)$ entry is $\psi_j\psi_j^*$. Since $\Pi_j$ is the spectral projector of $J$ for the simple eigenvalue $y_j$, it equals $\adj(y_j-J)/\partial_y\cF(z,y_j)$. Finally $\sum_j\Pi_j=1$ has $(1,p)$ entry zero.

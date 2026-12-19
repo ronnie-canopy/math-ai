@@ -1,0 +1,65 @@
+% boussinesq_spectral_vii.tex Corollary 2.11 cor:greenprofile
+Under the hypotheses and almost everywhere qualifications of Theorem~\ref{thm:meanflux},
+put $G_\varepsilon(x)=G_{H_\omega}(x,0,E+i\varepsilon)$. For $h=\pm1$ write
+$I_h=\{j:hb_j<0\}$ and $\alpha_j=i\overline{\psi_j(0)}/|b_j|$. Then
+\[
+ \lim_{\varepsilon\downarrow0}\int_0^\infty
+ \left|G_\varepsilon(ht/\varepsilon)-
+   \sum_{j\in I_h}\alpha_j e^{-t/|b_j|}\psi_j(ht/\varepsilon)\right|^2dt=0 .
+\]
+In particular, for every $T\ge0$,
+\[
+ \lim_{\varepsilon\downarrow0}\varepsilon
+ \int_{hx>T/\varepsilon}|G_\varepsilon(x)|^2\,dx
+ =\sum_{j\in I_h}\frac{|\psi_j(0)|^2}{2|b_j|}\,e^{-2T/|b_j|}.
+\]
+
+Use the one-sided jets at the source. With $P_\varepsilon=P(E+i\varepsilon)$ as in the
+proof of Theorem~III.\ref{III-thm:acodd}(i), these jets are
+\[
+ v_{\varepsilon,-}=iP_\varepsilon e_n,\qquad
+ v_{\varepsilon,+}=-i(1-P_\varepsilon)e_n .
+\]
+Write $v_h$ for their limits. On $Z$ the limiting $P$ is the $B$-orthogonal projection
+onto the positive span, and on $Z^\perp$ it projects onto $V_0$ along $U_0$.
+Since $v_j^*\mathbf B(0)e_n=\overline{\psi_j(0)}$ and $v_j^*\mathbf B(0)v_j=b_j$,
+\[
+ v_h=\sum_{j\in I_h}\alpha_j v_j+q_h,\qquad q_-\in V_0,\quad q_+\in U_0 .
+\]
+The last terms are isotropic and orthogonal to $Z$. Thus the integrated Lagrange identity gives,
+with $g_\varepsilon(t)=G_\varepsilon(ht/\varepsilon)$,
+\[
+ \|g_\varepsilon\|_{L^2(0,\infty)}^2
+ =-\tfrac h2 v_{\varepsilon,h}^*\mathbf B(0)v_{\varepsilon,h}
+ \longrightarrow S_h=\tfrac12\sum_{j\in I_h}|b_j||\alpha_j|^2 .
+\]
+
+To see the local approximation, use the frame $X_0X_0^*=K$ in the proof of
+Theorem~\ref{thm:meanflux}. At $x=ht/\varepsilon$ let $w_\varepsilon$ be the jet of
+$G_\varepsilon$ and $a_\varepsilon=J^{-1}X(x)^*\mathbf B(x)w_\varepsilon$.
+Now $J a_\varepsilon'=h y(x)^* g_\varepsilon$ since the energy is in the upper
+half-plane on both sides. The preceding norm bound gives the same global jet bound and
+local compactness as before. The estimate with $D_N$ applies unchanged, with the two
+translated arguments $t\pm h N\varepsilon$. It only requires the bounds on the jets
+and the projected amplitudes, so the term $q_h$ causes no difficulty. Every subsequential
+limit satisfies
+\[
+ J a'=hMa,\qquad a(0)=\sum_{j\in I_h}\alpha_j c_j.
+\]
+Uniqueness gives local uniform convergence of the whole family to
+$a(t)=\sum_{j\in I_h}\alpha_j e^{-t/|b_j|}c_j$.
+
+Set $F_\varepsilon(t)=y(ht/\varepsilon)a(t)$. On each $[0,L]$ the weighted error estimate
+with $D_N$ and the uniform convergence just proved give
+\[
+ \int_0^L\overline{F_\varepsilon}(g_\varepsilon-F_\varepsilon)\,dt\longrightarrow0,\qquad
+ \int_0^L|F_\varepsilon|^2dt\longrightarrow\int_0^L a^*Ma\,dt .
+\]
+Indeed $|F_\varepsilon|\le C\|y\|$, and the second limit uses convergence of the matrix
+primitives. These limits extend to $L=\infty$. The spatial mean gives
+$\int_0^R\|y(ht/\varepsilon)\|^2dt\le C(R+\varepsilon)$ for all $R>0$.
+Summing over successive unit intervals against the exponential decay of $a$ therefore
+gives uniformly small $L^2$ tails for $F_\varepsilon$ as $L\to\infty$ for $0<\varepsilon\le1$.
+Use Cauchy--Schwarz and the global bound for $g_\varepsilon$ in the mixed term.
+By $M$-orthonormality, $\int_0^\infty a^*Ma\,dt=S_h$. Expanding the squared difference
+now proves the first assertion. Integrating $a^*Ma$ from $T$ to infinity gives the second.

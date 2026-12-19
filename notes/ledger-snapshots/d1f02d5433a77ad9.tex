@@ -1,0 +1,136 @@
+% boussinesq_spectral_v.tex Theorem 3.4 thm:background
+\begin{enumerate}
+\item[(i)] The pairs in $\mathcal B_N$ are real, smooth and bounded with all derivatives. $H^\sharp$ is unitarily equivalent to the orthogonal sum of
+$H$ and the diagonal matrix with the entries $\lambda_1,\dots,\lambda_N$. The $\lambda_j$ are simple eigenvalues embedded in the continuous spectrum,
+with the orthogonal eigenfunctions $h_j$, $\|h_j\|^2=c_j$. At finite $P$ the functions $\psi^\sharp_P$ solve $H^\sharp u=\lambda(P)u$, taking the limit of
+$(\lambda-\lambda_j)\psi^\sharp_P$ at $\tau P_j$ in a local holomorphic nonzero frame for $\psi_P$, and
+$G_{H^\sharp}(x,x,\lambda)\,d\lambda=i\,\theta^\sharp(x)$ at the point $P_-(\lambda)$, for $\operatorname{Im}\lambda>0$.
+\item[(ii)] The differential $\theta^\sharp(x)$ is nonnegative on $\mathcal K_\R$, oriented as the boundary of $\mathcal K^+$. It has the same double pole at
+$P_\infty$ as $\theta(x)$, and otherwise at most simple poles at the points $P_j$, $\tau P_j$, with
+\[
+\operatorname{Res}_{\tau P_j}\theta^\sharp(x)=\frac{i\,|h_j(x)|^2}{c_j}=-\operatorname{Res}_{P_j}\theta^\sharp(x).
+\]
+If no $h_j$ vanishes at $x$, the divisor of its zeros is $\mathcal D^\sharp(x)+\tau\mathcal D^\sharp(x)$, of degree $2(g+N)$.
+\item[(iii)] Let $(q_1^\sharp,p^\sharp)\in\mathcal B_N$ and let $x_0\in\R$ with $h_j(x_0)\ne0$ for all $j$. For every effective divisor
+$\mathcal D^\flat$ with $\mathcal D^\flat+\tau\mathcal D^\flat=\mathcal D^\sharp(x_0)+\tau\mathcal D^\sharp(x_0)$ there is exactly one pair
+$(q_1^\flat,p^\flat)$ in $\mathcal B_N$ for which $\mathcal D^\flat$ is the divisor of zeros at $x_0$, and $\xi^\flat(\cdot,x_0)=\xi^\sharp(\cdot,x_0)$.
+The divisor $\mathcal D_0^\flat$ at $x_0$ of its background is the only effective divisor for which
+\[
+\mathcal D_0^\flat+\sum_j\tau P_j\quad\text{is linearly equivalent to}\quad\mathcal D^\flat .
+\]
+Different $\mathcal D^\flat$ give different pairs; so these are $2^{g+N}$ pairs if the $2(g+N)$ zeros are distinct. The
+choice $\mathcal D^\flat=\tau\mathcal D^\sharp(x_0)$ is the reflection about $x_0$.
+\item[(iv)] Conversely, let a pair in some class of this kind, with any curve and any finite number of eigenvalues $\tilde\lambda_j$, have the
+same $\xi(\cdot,x_0)$ as $(q_1^\sharp,p^\sharp)$, and let none of its eigenfunctions $\tilde h_j$ and none of the $h_j$ vanish at $x_0$. Then it has the same curve and the same
+$\lambda_j$, and it is one of the pairs of (iii).
+\end{enumerate}
+
+\emph{Step 1: order two.} We show that Proposition~\ref{prop:divisor}(i) to (iii) holds for $m=2$. The proofs of (i) and (ii) apply; here $V$ is spanned by $1$, and
+$N(x;\cdot)=\eta-\gamma^2+\frac13q_1(x)$ for $Q=Q_\gamma$. So $\mathcal P$ is a compact interval of numerators $n_s=\eta-\gamma^2+\frac13s$ that contains
+those with $s=q_1(x)$. By Proposition~\ref{prop:genusone}(i), $q_1$ is even about $a$ and about $a+\omega_1$, where it takes its largest and its smallest value. At these $x$ the pair is its own reflection, so
+the one point of $\mathcal D(x)$ is real, and $\theta(x)$ has a double zero there. The differential $d\lambda/\partial_\eta\mathcal F_Q$
+has no zero, so one of the two changes of $s$ makes $\theta_{n_s}$ negative near this point. So these two $x$ give the end points of $\mathcal P$, and every
+$n\in\mathcal P$ is $N(x;\cdot)$ for some $x$. The point $\mathcal D(x)$ and its image under $\tau$ belong to $(q_1,p)$ and to its reflection about $x$. Both are
+translates of $(q_1,p)$, and all pairs with this curve are translates (proof of
+Proposition~\ref{prop:genusone}(ii)). This is (iii) of Proposition~\ref{prop:divisor}.
+
+\emph{Step 2: $f_j$ is square integrable near $+\infty$.} Let $U$ be a small disc around $P_j$ in the complement of $\mathcal K^+\cup\mathcal K_\R$, with $\lambda$ as a coordinate, and let
+$\psi_P$, $P\in U$, be eigenfunctions whose jets at $0$ are holomorphic in $P$ and not zero. By the description of $\mathcal K^+$ in the proof of Proposition~\ref{prop:divisor}(i), a
+point $P\in U$ with $\operatorname{Im}\lambda(P)>0$ is not $P_-(\lambda)$. The space $N_+(\lambda)$ is invariant under $Q$, has dimension two, and $N_-(\lambda)\cap N_+(\lambda)=0$; so it
+is spanned by the two eigenfunctions other than that at $P_-(\lambda)$, and $\psi_P\in N_+(\lambda)$. If $\operatorname{Im}\lambda(P)<0$, then $P=\tau P_-(\bar\lambda)$, and
+$\psi_P\in N_+(\lambda)$ by Lemma~II.\ref{II-lem:Q}(iv). In both cases the proof of Lemma~I.\ref{I-lem:weyl}(i) gives
+\[
+\int_0^\infty|\psi_P|^2dx=\frac{|B(\psi_P,\psi_P)(0)|}{2|\operatorname{Im}\lambda(P)|}\le\frac C{|\operatorname{Im}\lambda(P)|}.
+\]
+Shrink $U$ so the initial jets are bounded there. For $P$ in the concentric half-disc choose a fixed radius $r$ smaller than half the radius of $U$.
+Apply the disc mean value formula to $\psi_P(x)$ in the coordinate $\lambda$ and then Minkowski's integral inequality on $[0,L]$. With $dA$ denoting area in this coordinate,
+\[
+ \|\psi_P\|_{L^2(0,L)}\le\frac{1}{\pi r^2}\int_U\|\psi_Q\|_{L^2(0,L)}\,dA(Q)
+ \le\frac{\sqrt C}{\pi r^2}\int_U|\operatorname{Im}\lambda(Q)|^{-1/2}\,dA(Q).
+\]
+The last integral is finite and independent of $L$. Hence $\int_0^\infty|\psi_P|^2dx$ is bounded near $P_j$, and $f_j\in L^2(0,\infty)$. If $f_j$ were
+square integrable near $-\infty$ too, $\lambda_j$ would be an eigenvalue of $H$; but $\lambda_j\notin\Lambda$ (Proposition~II.\ref{II-prop:res}(iii)).
+
+\emph{Step 3: the functions $X_l$.} $X_l(P)'=-\bar f_l\psi_P$ by the Lagrange identity (Lemma~I.\ref{I-lem:lagrange}). Let $\psi_P$ be normalized near a given point so that its jets are holomorphic in $P$ and not zero.
+Then $X_l(P)$ is holomorphic there except for a simple pole at $\tau P_l$: $B(\psi_P,f_l)$ is zero at $R_l$ and at $P_l$, where the eigenvalue of $Q$ is not the complex conjugate of that of $f_l$
+(Lemma~II.\ref{II-lem:Q}(ii)), and $B(\psi_{\tau P_l},f_l)\ne0$. Moreover
+\begin{equation}\label{eq:xpl}
+X_l(P_j)=\int_x^\infty\bar f_l\,f_j\,dy .
+\end{equation}
+For $j\ne l$ this follows because $f_j$, $f_l$ and their derivatives tend to zero at $+\infty$. For $j=l$ the two sides have the same derivative. For $P$ near $P_l$, not over $\R$, $X_l(P)=\int_x^\infty\bar f_l\psi_P$, so by Step 2
+$|X_l(P)(x)|^2\le C\int_x^\infty|f_l|^2$ for $x\ge0$; by continuity this holds at $P_l$, and $X_l(P_l)\to0$ at $+\infty$.
+
+By \eqref{eq:xpl}, $M_{jl}=\delta_{jl}/c_j+X_l(P_j)$, and therefore
+\begin{equation}\label{eq:glue}
+\psi^\sharp_{P_j}=f_j-\sum_lh_lX_l(P_j)=\frac{h_j}{c_j},\qquad
+\lim_{P\to\tau P_j}(\lambda(P)-\lambda_j)\,\psi^\sharp_P=i\,B(\psi_{\tau P_j},f_j)\,h_j .
+\end{equation}
+
+\emph{Step 4: the formulas for $N$ steps, and (i).} Apply Proposition~\ref{prop:insert} $N$ times, at the $n$-th step with $\lambda_n$, $\alpha=1/c_n$ and the function $f_n^\circ$ into which the previous steps
+transform $f_n$. It is not zero, because $u^\sharp=0$ implies that $u$ is a multiple of $f$ and belongs to the energy of $f$ (proof of Theorem~\ref{thm:transform}(ii)). By \eqref{eq:sharp2} it is square integrable near $+\infty$, as $\chi_+^\sharp$ in that proof, and it is not
+near $-\infty$, because $\lambda_n$ is absent from the point spectrum of $H$ by Step 2 and is distinct from the $n-1$ eigenvalues already inserted. Suppose that after $n-1$ steps the formulas hold with the matrix $M^\circ$ of
+$a=(f_1,\dots,f_{n-1})^T$, and let $M$ be the matrix for $n$, $b^*=(M_{n1},\dots,M_{n,n-1})$ its last row without the last entry. By the formulas, $f_n^\circ=f_n-b^*M^{\circ-1}a$; by \eqref{eq:sharp2}, applied $n-1$ times,
+\[
+\tau=\frac1{c_n}+\int_x^\infty|f_n^\circ|^2=M_{nn}-b^*M^{\circ-1}b=\frac{\det M}{\det M^\circ},
+\]
+and in the same way $X_n(P)$ becomes $X_n(P)-\sum_{j,l<n}X_j(P)(M^{\circ-1})_{jl}M_{ln}$. This gives the formula for $q_1^\sharp$, and by the inverse of a block matrix that for $\psi^\sharp$, with $h_n=f_n^\circ/\tau$. For $p^\sharp$, from $M'=-f\bar f^T$ one finds
+$(b^*M^{\circ-1})'=-f_n^\circ\,\bar a^TM^{\circ-1}$, so
+\[
+\sum_{j\le n}f_j'\bar h_j-\sum_{j<n}f_j'\bar h_j^\circ=\frac{(f_n'-b^*M^{\circ-1}a')\,\overline{f_n^\circ}}\tau
+=\frac{(f_n^\circ)'\,\overline{f_n^\circ}}\tau-\frac{|f_n^\circ|^2}\tau\,\bar a^TM^{\circ-1}a ,
+\]
+and the last term is real. This is the formula for $p^\sharp$. The order of the steps does not matter for the result, so each $h_j$ is the eigenfunction $f/\tau$ of a last step, with $\|h_j\|^2=c_j$. The rest of (i) is
+Proposition~\ref{prop:insert}; for the last statement, each step preserves $B(\psi_P,\psi_{\tau P})$ by \eqref{eq:sharp2}, where $\lambda-\bar\mu=0$.
+
+\emph{Step 5: (ii).} The components of the jet of $\psi_P$ at $x$, divided by $\psi_P(x)$, are meromorphic on $\mathcal K$, with the orders $\zeta$, $\zeta^2$ at $P_\infty$, $\zeta^3=-i\lambda$; so $X_l(P)/\psi_P(x)$ is meromorphic and zero at $P_\infty$, and by Step 3
+its poles are at most $\mathcal D(x)+\tau P_l$. This proves the statements about $w_x$. Let $w^\tau=\overline{w\circ\tau}$. Since $\theta^\sharp(x)=w_xw_x^\tau\,\theta(x)$, it is nonnegative on $\mathcal K_\R$, where $w_xw_x^\tau=|w_x|^2$, its divisor is
+\begin{equation}\label{eq:divsharp}
+\mathcal D^\sharp(x)+\tau\mathcal D^\sharp(x)-\sum_j(P_j+\tau P_j)-2P_\infty ,
+\end{equation}
+and the double pole is that of $\theta(x)$. More generally, for the function $w=1+\sum_ls_lX_l/\psi_P(x)$ with any numbers $s_l$, the residue of $X_l$ in Step 3 gives
+\begin{equation}\label{eq:res}
+\operatorname{Res}_{\tau P_l}\,w\,w^\tau\,\theta(x)=-i\,s_l\,\overline{F_l},\qquad F_l=f_l(x)+\sum_js_jX_j(P_l) .
+\end{equation}
+For $w=w_x$ we have $s_l=-h_l$ and $F_l=h_l/c_l$ by \eqref{eq:glue}. The residue at $P_l$ follows from $\overline{\tau^*\theta^\sharp}=\theta^\sharp$.
+
+\emph{Step 6: positivity.} Let $\vartheta$ be a differential on $\mathcal K$ that is nonnegative on $\mathcal K_\R$ and holomorphic except for simple poles at the $\tau P_j$ and $P_j$, with the residues $i\rho_j$, $\rho_j\ge0$, at
+$\tau P_j$. Then $\vartheta=0$: by the residue theorem on $\mathcal K^+$,
+\begin{equation}\label{eq:stokes2}
+0\le\int_{\mathcal K_\R}\vartheta=2\pi i\sum_ji\rho_j=-2\pi\sum_j\rho_j\le0 .
+\end{equation}
+So $\vartheta$ vanishes on $\mathcal K_\R$, hence identically.
+
+\emph{Step 7: (iii), existence.} Let $\theta_0=\theta^\sharp(x_0)$ and $r_j=|h_j(x_0)|^2/c_j>0$. By \eqref{eq:divsharp} its zeros are $\mathcal D^\flat+\tau\mathcal D^\flat$. (None of them is at a $P_j$ or $\tau P_j$, where $\theta_0$ has poles.) By the theorem of Riemann and
+Roch there is a meromorphic function $v\ne0$ with poles at most at $\mathcal D^\flat$ and zeros at the points $\tau P_1,\dots,\tau P_N$, because $(g+N)-N-g+1=1$. The differential $v\,v^\tau\theta_0$ has no pole except
+possibly a double one at $P_\infty$, and it is nonnegative on $\mathcal K_\R$. If $v(P_\infty)=0$, it is holomorphic, and it vanishes by Step 6; this is impossible. So $v(P_\infty)\ne0$ for each such $v$, and there is exactly one with
+$v(P_\infty)=1$. For this $v$, $v\,v^\tau\theta_0$ has the same double pole as $\theta(x_0)$, so the difference has at most one simple pole, which is removable by the residue theorem. Thus $v\,v^\tau\theta_0=\theta_n$ with $n\in\mathcal P$. Its zeros are $\mathcal D_0^\flat+\tau\mathcal D_0^\flat$ with the effective divisor
+$\mathcal D_0^\flat=(v)+\mathcal D^\flat-\sum_j\tau P_j$. By Proposition~\ref{prop:divisor}(iii), $\mathcal D_0^\flat$ is nonspecial and is the divisor at $x_0$ of a pair in $\mathcal C_m$ with the curve $\mathcal F_Q$. From now on $f_j$, $X_j$, $\psi_P$ belong to this background.
+
+Let $w=1/v$. Its poles are at most at $\mathcal D_0^\flat+\sum_j\tau P_j$. The functions of this kind form a space of dimension $N+1$, since $\mathcal D_0^\flat$ is nonspecial, and $1$, $X_1/\psi_P(x_0),\dots,X_N/\psi_P(x_0)$ is a basis: multiplied by
+$\psi_P(x_0)$, with the normalization of Step 3, only the one with $X_l$ has a pole at $\tau P_l$. As $w(P_\infty)=1$, $w=1+\sum_ls_lX_l/\psi_P(x_0)$. Since $\theta_0=w\,w^\tau\theta_n$, \eqref{eq:res} gives $s_l\overline{F_l}=-r_l$. So $F_l\ne0$, and with
+\[
+c_l^\flat=\frac{r_l}{|F_l|^2}>0,\qquad h_l^\flat=-s_l=c_l^\flat F_l ,
+\]
+the definition of $F_l$ is the equation $M^\flat h^\flat=(f_1,\dots,f_N)^T$ at $x_0$. So $w$ is the function $w_{x_0}$ of the pair in $\mathcal B_N$ with this background and the constants $c_l^\flat$. Its divisor of zeros at $x_0$ is $(w)+\mathcal D_0^\flat+\sum_j\tau P_j=\mathcal D^\flat$, and its
+differential at $x_0$ is $\theta_0$. The points $P_-(\lambda)$ are those of $\mathcal K^+$ over the upper half plane, the same for all pairs with this curve, so by (i) the Green's functions at $x_0$ agree, and so do the functions $\xi$.
+
+\emph{Uniqueness.} Let a pair in $\mathcal B_N$ have the divisor $\mathcal D^\flat$ at $x_0$. By \eqref{eq:divsharp} its differential $\theta$ at $x_0$ is $\theta_0$, and $1/w_{x_0}$ is the function $v$ above. So $v$ determines the divisor of the background, hence the background (Proposition~\ref{prop:divisor}(iii)), then
+the $s_l$, and $c_l=-s_l/F_l$. The statement about linear equivalence says that $v$ is unique up to a factor.
+
+\emph{Different divisors.} Let $u_P(x)=\psi^\sharp_P(x)/\psi^\sharp_P(x_0)$. For $P=P_-(\lambda)$ it is the element of $N_-(\lambda)$, for $H^\sharp$, with the value one at $x_0$; so the pair determines $u_P(x)$ as a meromorphic function of $P\ne P_\infty$. Near any point, in the
+normalization of Step 3 and multiplied by $\lambda-\lambda_j$ at $\tau P_j$, $\psi^\sharp_P$ is holomorphic in $P$ and never the zero function of $x$, by Step 4 and \eqref{eq:glue}. So for all $x$ outside a discrete set the divisor of the poles of $u_P(x)$ is $\mathcal D^\sharp(x_0)$, and the pair determines it.
+
+\emph{The reflection.} By \eqref{eq:glue},
+\begin{equation}\label{eq:identified}
+u_{P_j}(x)=u_{\tau P_j}(x)=\frac{h_j(x)}{h_j(x_0)}\qquad(1\le j\le N),
+\end{equation}
+and $u_P(x)=e^{\zeta(x-x_0)}(1+o(1))$ at $P_\infty$. Let $\hat u_P(x)=\overline{u_{\tau P}(2x_0-x)}$. It is a solution for the reflected operator at $\lambda(P)$ (proof of Proposition~\ref{prop:onepoint}), it satisfies the first equation of \eqref{eq:identified}, it has
+the same behavior at $P_\infty$ because $\zeta\circ\tau=-\bar\zeta$, and its poles are at most $\tau\mathcal D^\sharp(x_0)$. Let $u^\flat_P$ belong to the pair with $\mathcal D^\flat=\tau\mathcal D^\sharp(x_0)$. Fix $x$ at which no $h^\flat_j$ vanishes. Then
+$h=(\hat u_P(x)-u^\flat_P(x))/u_P^\flat(x)$ is meromorphic on $\mathcal K$, with poles at most at the divisor of zeros $\mathcal D^\flat(x)$ of the second pair at $x$, $h(P_\infty)=0$, and $h(P_j)=h(\tau P_j)$. Let $\theta^\flat(x)$ be its differential. Then $h\,h^\tau\theta^\flat(x)$ is holomorphic except for simple poles at $P_j$ and $\tau P_j$, with the residue
+$h(\tau P_j)\,\overline{h(P_j)}\,i|h_j^\flat(x)|^2/c_j^\flat=i\,|h(P_j)|^2|h_j^\flat(x)|^2/c_j^\flat$ at $\tau P_j$, and it is nonnegative on $\mathcal K_\R$. By \eqref{eq:stokes2}, $h=0$. So $\hat u_P(x)=u_P^\flat(x)$ for a dense set of $x$, hence for all $x$, and the reflected operator and that of the pair $(q_1^\flat,p^\flat)$
+have these solutions for all $P$; so they are equal.
+
+\emph{(iv)} As in the proof of Proposition~\ref{prop:nsolitons}(iv) the two Green's functions at $x_0$ agree. Let $\mathcal G^\sharp=i\,\theta^\sharp(x_0)/d\lambda$. At $P_\infty$, $\lambda=i\kappa^{-3}$ and $\mathcal G^\sharp=\frac i3\kappa^2(1+o(1))$ with a local parameter $\kappa$, so $\mathcal G^\sharp$ is not a function of $\lambda$; and the field of
+$\mathcal K$ has the prime degree three over $\C(\lambda)$. So $\lambda$ and $\mathcal G^\sharp$ generate it, and there is an isomorphism $\Phi$ of $\mathcal K$ and $\tilde{\mathcal K}$ that takes $\tilde\lambda$, $\tilde{\mathcal G}^\sharp$ to $\lambda$, $\mathcal G^\sharp$. Now the proof of Proposition~\ref{prop:divisor}(v)
+gives the same genus and hence the same $m$. For $m\ge4$ that proof gives $\mathcal F_{\tilde Q}=\mathcal F_Q$ and $\Phi$ is the identity. For $m=2$ use the coefficient comparison in the proof of Proposition~\ref{prop:genusone}(ii) with the two operators $Q_\gamma$ to get the same conclusion. So the two differentials at $x_0$ are equal. Their poles other than $P_\infty$ are the points $P_j$, $\tau P_j$, with residues that are not zero; so the sets of the $\lambda_j$ agree. Their zeros agree,
+and the statement follows from the uniqueness in (iii).

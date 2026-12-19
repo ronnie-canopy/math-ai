@@ -1,6 +1,7 @@
 """Theorem 3.1: adj(y-J), det(y-J), S' and T' for arbitrary F and G (no assumption that E1 = E2 = 0)."""
 
 import sympy as sp
+from check1 import t_dgu
 from jetlib import dx, jet, jet_matrix, y, z
 
 R = sp.Rational
@@ -38,7 +39,18 @@ is_zero("(i)   a13 = F y + alpha", adj[0, 2] - F * y - alpha)
 is_zero("(i)   (a12 + a23)/2 = G y - beta", (adj[0, 1] + adj[1, 2]) / 2 - G * y + beta)
 
 char: sp.Poly = sp.Poly(sp.expand((y * sp.eye(3) - J).det()), y)
-T: sp.Expr = sp.expand(E1 * alpha / 2 - char.coeff_monomial(1))
+T = t_dgu(F, G)
+is_zero("(ii) constant term from DGU (2.24)", char.coeff_monomial(1) + T - E1 * alpha / 2)
+# The single-entry correction removes the derivative of E1 and preserves the three cofactors.
+e1, e2, e3 = (sp.eye(3)[:, i] for i in range(3))
+U = sp.Matrix([[0, 1, 0], [0, 0, 1], [z - q0 - dx(q1) / 2, -q1, 0]])
+fixed = J + E1 / 2 * e3 * e1.T
+defect = fixed.applyfunc(dx) + fixed * U - U * fixed
+target = E2 * e3 * e1.T - E1 / 2 * (e2 * e1.T + e3 * e2.T)
+assert (defect - target).applyfunc(sp.expand) == sp.zeros(3)
+mat = y * sp.eye(3) - fixed
+assert all(sp.expand(mat.cofactor(j, i) - adj[i, j]) == 0 for i, j in [(0, 2), (0, 1), (1, 2)])
+is_zero("corrected determinant", mat.det() - (y**3 + S * y - T))
 is_zero("(ii)  coefficient of y = S + E1 F/2", char.coeff_monomial(y) - S - E1 * F / 2)
 is_zero("(iii) S' = G E1 - F E2", dx(S) - G * E1 + F * E2)
 is_zero("(iii) T' = beta E1 + alpha E2", dx(T) - beta * E1 - alpha * E2)

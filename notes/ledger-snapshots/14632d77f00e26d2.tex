@@ -1,0 +1,80 @@
+% boussinesq_spectral_v.tex Theorem 3.7 thm:hiddenmany
+Let $D=\{x_1<\dots<x_m\}$ be a finite nonempty set, $d\in D$, and $\Lambda$ a finite set of real numbers other than $0$.
+There is a real pair $(q_1,p)$, smooth with compact support, for which $H$ has no eigenvalue, with the following property.
+For every subset $S\subseteq\Lambda$ and every $r\in(0,1)^S$ there is a real pair $(q_1^{S,r},p^{S,r})$, smooth and bounded
+with all derivatives, whose operator $H^{S,r}$ satisfies:
+\begin{enumerate}
+\item[(i)] $H^{S,r}$ is unitarily equivalent to $H\oplus M_S$, where $(M_Sc)(\lambda)=\lambda c(\lambda)$ on $\ell^2(S)$;
+so its eigenvalues are exactly the elements of $S$, each simple and embedded in the absolutely continuous spectrum $\R$;
+\item[(ii)] $G_{H^{S,r}}(x_j,x_k,z)=G_H(x_j,x_k,z)$ for $j,k=1,\dots,m$ and all non-real $z$;
+\item[(iii)] every eigenfunction of $H^{S,r}$ vanishes at every point of $D$, and the normalized eigenfunction $e_\lambda$ at
+$\lambda\in S$ has $\int_d^\infty|e_\lambda|^2=r_\lambda$.
+\end{enumerate}
+Different $(S,r)$ give different pairs, and operators for different $S$ are not unitarily equivalent.
+
+Write $\Lambda=\{\lambda_1,\dots,\lambda_N\}$; if $N=0$ take $q_1=p=0$. Use the jets $v=(u,u',u''+\frac12q_1u)^T$, the group
+$G$ and the Lagrange form $B_0$ of Part~IV, Section~\ref{IV-sec:cs}. For real $\lambda\ne0$ let $s(\lambda)=-\overline{\zeta_+(\lambda)}$;
+then $\operatorname{Re}s<0$, and $e^{sx}$ is the free solution that decays at $+\infty$. Its jet $e_s(x)$ and
+$e_3=(0,0,1)^T$ are null vectors of $B_0$.
+
+\emph{Zeros of decaying solutions.} Let $u\ne0$ solve $Hu=\lambda u$ with real $\lambda$ and be square integrable near
+$+\infty$. Its jet tends to zero at $+\infty$ by the estimate in the proof of Lemma~I.\ref{I-lem:weyl}(i), so the
+conserved form $B(u,u)$ is $0$. At a zero of $u$ this is $-|u'|^2=0$; so the jet of $u$ at a zero is a nonzero multiple
+of $e_3$. Conversely a solution whose jet at $x$ is a multiple of $e_3$ vanishes at $x$.
+
+\emph{Step 1: the zeros.} Let $I_k=(x_k,x_{k+1})$ for $0<k<m$ and $I_m=(x_m,x_m+1)$. The group $G$ acts transitively on
+the lines spanned by null vectors (proof of Theorem~IV.\ref{IV-thm:control}(ii)). So for each $j$ there is $g_j\in G$
+with $g_je_3\in\C e_{s_j}(x_m+1)$, $s_j=s(\lambda_j)$. By Theorem~IV.\ref{IV-thm:control}(i), translated to each interval,
+there are smooth real pairs with compact support in $I_m$ and in $I_k$ ($0<k<m$) whose transfer matrices across the
+interval at $\lambda_j$ are $g_j$ and the identity, for every $j$. Add a nonzero smooth real pair with compact support in
+$I_0=(x_1-1,x_1)$. Let $f_j$ be the solution with $f_j=e^{s_jx}$ for $x\ge x_m+1$. Its jet at $x_m$ is a multiple of $e_3$,
+and the identity transfers carry this to $x_{m-1},\dots,x_1$, so $f_j$ vanishes on $D$. A change of the pair inside $I_0$
+does not change $f_j$ on $[x_1,\infty)$; all further changes are of this kind.
+
+\emph{Step 2: no eigenvalues.} The transfer matrix from $x_1-1$ to $x_m+1$ at $\lambda$ is $T^+(\lambda)T_0(\lambda)$, where
+$T^+$ does not change and $T_0$ crosses $I_0$. By Theorem~IV.\ref{IV-thm:exact}(i), applied on $I_0$ to the nonzero pair
+there, the derivative of the transfers across $I_0$ at any finite set of different real energies, with respect to the
+pair on $I_0$, is onto; multiplication by the fixed $T^+(\lambda)$ keeps this so for the full transfers. If $n(0)=0$, the
+first step of the proof of Theorem~IV.\ref{IV-thm:exact}(ii), with this surjectivity in place of part (i) of that theorem,
+gives a small change on $I_0$ after which $n(0)\ne0$; fix it. \emph{Now} let $\mu_1,\dots,\mu_r$ be the eigenvalues of this
+pair (finitely many by Proposition~IV.\ref{IV-prop:cs}(ii); they may include elements of $\Lambda$). The second step of that
+proof, again with changes on $I_0$ only and with no energy kept, gives a pair without eigenvalues near any $\mu_l$; and by
+the compactness argument there (the high-energy bound of Theorem~I.\ref{I-thm:ac}(vi), $n(0)\ne0$ near $0$, continuity of $D$
+on the rest), none elsewhere for small changes. Fix this pair. Its operator $H$ has no eigenvalue, and the $f_j$ are as in
+Step 1. In particular no nonzero multiple of $f_j$ is square integrable near $-\infty$. By Proposition~IV.\ref{IV-prop:cs}(iv)
+the spectrum of $H$ is purely absolutely continuous and equals $\R$.
+
+\emph{Step 3: insertion.} We show by induction on $|S|$: for every $S$ and $r$ there is a pair with (i), (ii), the first
+statement of (iii), and for each $\lambda_j\notin S$ a solution $f_j^S\ne0$ of $H^{S,r}f=\lambda_jf$, square integrable
+near $+\infty$, vanishing on $D$, with $\int_a^\infty|f_j^S|^2=\int_a^\infty|f_j|^2$ for every $a\in D$; and for $\lambda\in S$,
+$\int_a^\infty|e_\lambda|^2$ does not depend on the later steps. For $S=\emptyset$ take $H$ and the $f_j$. Let $S$ be given,
+$\lambda_0=\lambda_i\notin S$ and $f=f_i^S$. If $f$ were square integrable near $-\infty$, it would be in $L^2(\R)$, hence
+in the domain of $H^{S,r}$ by the local estimate, and an eigenfunction at $\lambda_0\notin S$, contrary to (i). So
+Proposition~\ref{prop:insert} applies with any $\alpha>0$. It gives a pair unitarily equivalent to $H^{S,r}\oplus\lambda_0$,
+which is (i), with the new normalized eigenfunction $\sqrt\alpha f/\tau$, which vanishes on $D$. The old eigenfunctions
+are mapped by $U$, which does not change values on $D$, since $(Ug)(a)=g(a)-f(a)\tau(a)^{-1}\int_a^\infty\bar fg$. The proof of
+(ii) is the paragraph beginning ``With $P$ the orthogonal projection'' in the proof of Theorem~\ref{thm:hidden}: the resolvent
+of $H^\sharp$ is $URU^*+(\lambda_0-z)^{-1}P$ with the projection $P$ onto $f/\tau$, and $f$ vanishes on $D$.
+
+Let $u$ be $f_j^S$ for some $\lambda_j\notin S\cup\{\lambda_0\}$, or an eigenfunction of $H^{S,r}$, at the energy $\lambda\ne\lambda_0$,
+and let $u^\sharp=u-fX_u/\tau$, $X_u=-iB(u,f)/(\lambda-\lambda_0)$. Then $H^\sharp u^\sharp=\lambda u^\sharp$ by \eqref{eq:sharp},
+$u^\sharp$ vanishes on $D$, and $u^\sharp\ne0$: otherwise $(X_u/\tau)'=-\bar fu^\sharp/\tau=0$ and $u$ would be a multiple of
+$f$, a solution at another energy. The jets of $u$ and $f$ tend to $0$ at $+\infty$, so $B(u,f)\to0$ and
+$X_u(x)=\int_x^\infty\bar fu$ by $X_u'=-\bar fu$; at $a\in D$ both jets are multiples of $e_3$, so $X_u(a)=0$. Integrating the
+first identity of \eqref{eq:sharp2} from $x$ to $y$ and letting $y\to\infty$,
+\[
+\int_x^\infty|u^\sharp|^2=\int_x^\infty|u|^2-\frac{|X_u(x)|^2}{\tau(x)} .
+\]
+So $u^\sharp$ is square integrable near $+\infty$, and the masses to the right of each $a\in D$ are unchanged. Put
+$f_j^{S\cup\{\lambda_0\}}=u^\sharp$; an eigenfunction $u$ of $H^{S,r}$ goes to $u^\sharp=Uu$.
+
+\emph{The masses.} At the insertion of $\lambda_i$ the seed $f$ has $\int_a^\infty|f|^2=I_i(a)$, $I_i(a)=\int_a^\infty|f_i|^2>0$, and
+$\tau=\alpha+\int_x^\infty|f|^2$. From $(1/\tau)'=|f|^2/\tau^2$,
+\[
+\int_a^\infty\Bigl|\frac{\sqrt\alpha f}{\tau}\Bigr|^2=\alpha\Bigl(\frac1\alpha-\frac1{\alpha+I_i(a)}\Bigr)=\frac{I_i(a)}{\alpha+I_i(a)} ,
+\]
+and by the induction this is not changed by the later insertions. Choose $\alpha=I_i(d)(1-r_i)/r_i$. This gives (iii).
+
+\emph{Different pairs.} Operators for different $S$ have different eigenvalues. For fixed $S$, the mass
+$\int_d^\infty|e_\lambda|^2$ of the normalized eigenfunction at the simple eigenvalue $\lambda$ does not depend on its phase,
+so it is determined by the pair; so different $r$ give different pairs.

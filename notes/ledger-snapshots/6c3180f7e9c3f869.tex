@@ -1,0 +1,122 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 10.12 thm:missingorders
+Let $\mathcal T$ be the triangle of Corollary~\ref{cor:ovalholes}, $m=3n+2$, $n\ge1$.
+For $1\le k\le\lceil n/2\rceil$ omit exactly the lattice points
+\[
+ X_i=(2n+1-4i,1),\qquad 0\le i<k .
+\]
+There is a fixed assignment of real signs to the remaining coefficients such that for
+every $I\subset\{0,\ldots,k-1\}$ there is a nonsingular curve with these signs whose orders are
+all the retained points and exactly the $X_i$ with $i\in I$ among the omitted points.
+In particular it has $3n+1-k+|I|$ holes. In these examples none of the holes of
+order $X_i$, $i\in I$, has boundary equal to the logarithmic image of a real oval.
+
+\emph{Placement.} Use $r=1/z$, $u=y/z^{n+1}$, dividing the original polynomial by $z^m$.
+Exponents and orders both transform by
+$(h,j)\mapsto(a,j)=(m-h-(n+1)j,j)$, an integral affine change with determinant $-1$.
+The image triangle has apex $D=(-1,3)$. Put
+\[
+ T_i(a,j)=(a+2i(3-j),j),\qquad E=\operatorname{conv}\{D,(0,0),(1,0)\}.
+\]
+Thus $X_i$ maps to $T_i X$. All the pentagons $T_iP$ lie in the image triangle.
+Indeed on rows $j=0,1,2$ their largest first coordinates are $1+6i,2+4i,1+2i$,
+respectively, at most $m,2n+1,n$ since $2i\le n-1$. The other side requires
+$3a+j\ge0$, which holds at every vertex. Away from $D$ the ratios $(a+1)/(3-j)$
+on $T_iP$ range from $2i+1/3$ to $2i+2$, so the pentagons meet only at $D$.
+
+Assign the coefficients of $p$ to the points of each $T_iP$ by this change of exponents.
+The assignments agree at $D$. Use coefficient $1$ at all remaining points.
+We multiply each nonzero coefficient by $t$ to a suitable height, for small $t>0$.
+We want lower faces $T_i Q_i$ with $Q_i=P$ for $i\in I$ and $Q_i=E$ otherwise,
+and every retained point outside these faces a lower vertex. The only interior
+lattice point of $E$ is $X$, and its edges are primitive.
+
+\emph{Lifting.} Separate the sectors by taking the maximum of the affine functions
+\[
+ \ell_i(a,j)=6i(a+1)-i(6i+7)(3-j),\qquad 0\le i<k.
+\]
+Consecutive functions agree at ratio $2i+13/6$, strictly between the indicated
+ranges. No lattice point other than $D$ lies on a separating ray since $3-j\le3$.
+On sector $i$, where $\ell_i$ is largest, use local coordinates $w=T_i^{-1}(a,j)$.
+Let $\rho_i(w)$ be the maximum of zero and the left sides of integral affine inequalities
+defining $Q_i$, written with right side zero. Set
+\[
+ H(a,j)=M\ell_i(a,j)+
+ \begin{cases}
+ 0 & w\in Q_i,\\
+ 16\rho_i(w)+|w|^2-12 & w\notin Q_i .
+ \end{cases}
+\]
+This agrees at $D$. The added height is positive at every exterior lattice point.
+To expose such a point $w$, take an affine function $L$ attaining $\rho_i(w)$.
+For the added height a strict supporting plane there is
+$16L(v)+2w\cdot v-|w|^2-12$ in the variable $v$. Indeed the squared distance gives
+strict inequality at other exterior points, and on $Q_i$ this plane is at most
+$|v|^2-12\le-2$. Adding $M\ell_i$ makes the support global for all large integers $M$,
+since only finitely many points are involved and $\ell_i$ is strictly below the maximum
+outside its sector. The planes $M\ell_i$ themselves expose the desired faces.
+
+\emph{Orders that occur.} For a lower face with plane $\lambda+s\cdot v$, substitute
+$t^{-s_1}r,t^{-s_2}u$ and divide by $t^\lambda$. The rescaled polynomial converges
+on compact subsets of the torus to the polynomial of that face, with first derivatives.
+Every order witnessed on a zero-free torus for the limit persists, by uniform convergence
+and homotopy. This also works for an exposed vertex. For $i\in I$ the limiting polynomial
+is $p$ with the affine change of exponents $T_i$. Such a change acts on orders by the
+same map, by the winding definition. Lemma~\ref{lem:pentagon} gives every order there.
+For $i\notin I$ the limit is a trinomial giving at least its three vertex orders.
+
+\emph{Orders that cannot occur.} Fix one of the latter faces and rescale as above.
+Write $x$ for a log radius vector and $\alpha(x)$ for its order when defined.
+We use the elementary inequality
+\[
+ (\alpha(x)-\alpha(y))\cdot(x-y)\ge0 .
+\]
+Indeed for $x-y$ a positive multiple of an integral vector, vary the corresponding
+one-parameter subgroup of the torus. The argument principle in the intervening annulus
+gives the inequality. Approximation gives all directions since the orders are locally
+constant. This is the comparison in the proof of \cite[Proposition 2.5]{FPT}.
+
+Suppose the interior order $\beta=T_iX$ occurs along a sequence $t\to0$ at log radii $x_t$.
+Each vertex $v$ of the limiting triangle has a fixed witness $y_v$ for all small $t$.
+Thus $(v-\beta)\cdot x_t\le(v-\beta)\cdot y_v$ for all three vertices. These inequalities
+bound $x_t$ since $\beta$ is strictly interior. Pass to a limit $x_*$ and consider the
+three term moduli there. If they satisfy strict triangle inequalities the limiting trinomial
+has a transverse zero on that torus. Indeed the two relative phases can be varied
+independently since the two exponent differences are linearly independent, and the closing
+triangle is noncollinear. The zero persists for the nearby polynomials on the tori at $x_t$,
+a contradiction.
+
+Otherwise one term has modulus at least the sum of the other two. Even at equality
+only finitely many phase pairs give a zero, since the relative phases are prescribed
+and the phase map has finite kernel. For each coordinate choose a circle varying that
+phase alone and missing those pairs. Along it the winding is that of the largest term,
+by shrinking the other two terms to zero. On both circles the windings persist for
+the sequence, giving the order of a vertex instead of $\beta$. This proves exclusion.
+
+\emph{The real locus over the additional holes.} Rescale at an active pentagon and
+undo $T_i$ by an invertible real monomial substitution and a monomial factor.
+These changes are invertible affine maps in log coordinates. It suffices to treat
+the hole through $(0,0)$ in log coordinates for $p$ and small perturbations of $p$
+on compact sets. On the real torus write
+\[
+ G=p/u=(1+4er)(u-u^{-1})+e(u^2/r-r)-be^2r^2 .
+\]
+At $|r|=|u|=1$ all four real values are negative. They remain negative throughout
+the hole. In the rectangle $1/2\le R=|r|\le2$, $3/4\le U=|u|\le5/4$, each point
+of the perimeter has some positive value. Choose the sign of $u$ to give the
+first term the value $(1+4er)|U-U^{-1}|$. On $R=1/2$ use $r=1/2$, on $R=2$
+use $r=-2$. In both cases the last two terms together are positive.
+On the two other sides use $r=R$, giving $G\ge9/20-2e-4be^2>0$.
+Thus the closure of the hole stays inside this rectangle of moduli. Throughout it
+\[
+ \partial_u G=(1+4er)(1+u^{-2})+2eu/r
+ \ \ge\ (1-8e)(1+16/25)-5e>0 .
+\]
+All these strict bounds persist under small $C^1$ perturbations. A real oval over
+the boundary would have an extremum of $r$, impossible by the implicit function theorem.
+
+All the arguments still work if the nonzero prefactors tend to the specified values.
+We can therefore perturb the original constant term by a relative amount tending to
+zero to ensure nonsingularity. As in Corollary~\ref{cor:ovalholes}, after depressing
+the cubic there are only finitely many critical values to avoid. The point at infinity
+is smooth as in Proposition~\ref{prop:sstar}. The count follows since $\mathcal T$
+has $3n+1$ interior points.

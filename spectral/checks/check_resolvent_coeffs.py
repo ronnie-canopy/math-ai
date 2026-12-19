@@ -9,13 +9,16 @@ Dividing by psi_1 ... psi_n it becomes a rational expression in the chi_j(x) = c
     Lame potential V = 2 wp(x + omega_3) the finite-gap formula G^2 = -(E + wp)^2 / (4 (E + e1)(E + e2)(E + e3)).
  2. n = 3, L_3 = d^3 + q1 d + q1'/2 + q0: the sheet contribution is (1/3) sum_k a_k zeta^(-k); check a_2 = 1,
     a_3 = a_6 = 0, a_4 = q1/3, a_5 = 2 q0/3 (paper 1, Theorems 6.1 and 7.1), and that every a_k is free of omega.
-    Then b_k, the coefficients of log(G_H/G_0) = sum b_k z^(-k/3) used in Theorems 4.4 and 4.6 and Proposition 5.5 of paper 2 (there b_k = i^k d_k), from
-    G/G_0 = sum_k a_k c_k z^(-(k-2)/3), c_k = -2 if 3 | k, else 1.
+    Take the log of G_H/G_0 = sum_k a_k z^(-(k-2)/3). Compare the resulting b_k = i^k d_k through k = 9
+    with the polynomials for Part I, Lemma 4.6 and Theorem 4.7, also tested by the recursion in check_borg.py.
 """
 
 import sys
 
 import sympy as sp
+from check_borg import EXPECTED
+from check_borg import P as P_JETS
+from check_borg import Q as Q_JETS
 
 W = sp.Symbol("w")  # a primitive cube root of unity, reduced with w^2 = -1 - w
 
@@ -148,7 +151,7 @@ lhs = lame_reduce(sp.expand(g_s**2))
 lhs = sum(lhs.coeff(s, k) * s**k for k in range(10))
 rhs = sp.series(-((1 + P * s**2) ** 2) * s**2 / (4 * (1 - g2 * s**4 / 4 + g3 * s**6 / 4)), s, 0, 10).removeO()
 print("1. n = 2: G for -d^2 + V by the sheet formula, against i/(2 sqrt(E - V)) (constant V) and the Lame")
-print("   finite-gap formula through E^(-5):", "agree" if sp.expand(lhs - rhs) == 0 else sp.expand(lhs - rhs))
+print("   finite-gap formula for G^2 through E^(-4):", "agree" if sp.expand(lhs - rhs) == 0 else sp.expand(lhs - rhs))
 assert sp.expand(lhs - rhs) == 0
 print("   G = (i/2 sqrt E)(1 + sum r_k E^(-k)):", [sp.factor(sp.expand(g_s.coeff(s, 2 * k + 1) / (sp.I / 2)))
                                                   for k in range(1, 4)])
@@ -156,7 +159,7 @@ print("   G = (i/2 sqrt E)(1 + sum r_k E^(-k)):", [sp.factor(sp.expand(g_s.coeff
 # ---------------------------------------------------------------- 2. n = 3
 Q1 = [jet("q1", k) for k in range(16)]
 Q0 = [jet("q0", k) for k in range(16)]
-K = int(sys.argv[1]) if len(sys.argv) > 1 else 9  # a_2 .. a_K; run with 11 for b_9 (Theorem 4.6, j = 2)
+K = int(sys.argv[1]) if len(sys.argv) > 1 else 11  # a_2 .. a_K, hence b_1 .. b_(K-2)
 ORDER3 = K + 1
 Ser.TOP = ORDER3
 
@@ -180,7 +183,7 @@ a = {k: sp.factor(3 * f3.c.get(k, 0)) for k in range(2, K + 1)}
 for k in range(2, K + 1):
     assert not a[k].has(W), f"a_{k} depends on omega"
     print(f"   a_{k} = {a[k]}")
-assert a[2] == 1 and a[3] == 0 and a[6] == 0
+assert a[2] == 1 and all(a[k] == 0 for k in range(3, K + 1, 3))
 # benchmark: constant coefficients, where the sheet contribution is exactly 1/(3k^2 + c), k^3 + c k + q0 = zeta^3
 cc, q0c = sp.symbols("c q0c")
 es = sp.symbols(f"e1:{K + 3}")
@@ -198,9 +201,9 @@ for k in range(2, K + 1):
 print(f"   constant coefficients: a_2..a_{K} agree with the exact 1/(3k^2 + c) expansion")
 assert sp.expand(a[4] - Q1[0] / 3) == 0 and sp.expand(a[5] - 2 * Q0[0] / 3) == 0
 
-# b_k: log of G/G_0 = 1 + sum_{k>=4} a_k c_k u^(k-2), u = z^(-1/3)
+# b_k is the coefficient of u^k in log(G_H/G_0), u = z^(-1/3).
 u = sp.Symbol("u")
-ratio = 1 + sum(a[k] * (-2 if k % 3 == 0 else 1) * u ** (k - 2) for k in range(3, K + 1))
+ratio = 1 + sum(a[k] * u ** (k - 2) for k in range(3, K + 1))
 logser = sp.expand(sp.series(sp.log(ratio), u, 0, K - 1).removeO())
 b = {k: sp.factor(logser.coeff(u, k)) for k in range(1, K - 1)}
 print("\n   b_k (coefficient of z^(-k/3) in log(G_H/G_0)):")
@@ -208,4 +211,7 @@ for k, v in b.items():
     print(f"   b_{k} = {v}")
 assert b[1] == 0 and sp.expand(b[2] - Q1[0] / 3) == 0 and sp.expand(b[3] - 2 * Q0[0] / 3) == 0
 assert sp.expand(b[4] + Q1[0] ** 2 / 18) == 0
-print("PASS")
+jets = {Q0[j]: sp.I * p for j, p in enumerate(P_JETS)} | {Q1[j]: q for j, q in enumerate(Q_JETS)}
+for k in range(2, min(K - 2, 9) + 1):
+    assert sp.expand(sp.I**(-k) * b[k].xreplace(jets) - EXPECTED[k]) == 0, f"d_{k} from WKB"
+print(f"PASS: WKB agrees with d_2..d_{min(K - 2, 9)} after q0 = i p and b_k = i^k d_k")

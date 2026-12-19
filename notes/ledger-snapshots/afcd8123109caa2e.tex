@@ -1,0 +1,28 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Lemma 3.4 lem:averaging
+Let $(E,\omega)\in\mathcal G$, $n_0\in\Z$, and for each small $\delta>0$ let $u_\delta$ and $a_\delta$ be as in
+Lemma~\ref{lem:frame}, with $u_\delta$ square summable at $+\infty$, $a_\delta(n_0-1)\to a^0$ and
+$\delta\sum_{n\ge n_0}|u_\delta(n)|^2\le S$. Put $A_\delta(r)=a_\delta(n_0-1+\lfloor r/\delta\rfloor)$ for $r\ge0$. Then
+$A_\delta\to A$ uniformly on compact subsets of $[0,\infty)$, where
+\[
+ A(r)=e^{-rD}a^0,\qquad D=\begin{pmatrix}m&\overline\nu\\-\nu&-m\end{pmatrix},\qquad m=m(E),
+\]
+and $\|A(r)-a^0\|\le\sqrt{2Smr}$ for all $r\ge0$. The same holds on the left half-line, for $u_\delta$ square summable
+at $-\infty$ and satisfying the equation at $n\le n_0$, with $a_\delta(n_0)\to a^0$,
+$\delta\sum_{n\le n_0}|u_\delta(n)|^2\le S$, $A_\delta(r)=a_\delta(n_0-\lfloor r/\delta\rfloor)$ and
+$A(r)=e^{rD}a^0$.
+
+The primitives $\Phi_\delta(r)=\delta\sum_{n_0\le n\le n_0-1+r/\delta}C(n)$ converge to $rD$ for every $r$, by
+Lemma~\ref{lem:means}. The entries with $|\varphi|^2$ are monotone in $r$ with continuous limit, so they converge
+uniformly on compact sets, and the other entries are dominated by them on every interval; hence the convergence is uniform
+on compact sets. By \eqref{eq:frame} and Cauchy--Schwarz,
+\[
+ \|A_\delta(r_2)-A_\delta(r_1)\|\le\sqrt2\,S^{1/2}\Bigl(\delta\sum_{n_0-1+r_1/\delta<n\le n_0-1+r_2/\delta}|\varphi(n)|^2\Bigr)^{1/2}
+ =\sqrt{2S}\bigl(m(r_2-r_1)+o(1)\bigr)^{1/2},
+\]
+uniformly for $0\le r_1\le r_2\le R$. So the $A_\delta$ are bounded on $[0,R]$, and their oscillation on intervals of length
+$h$ is at most $\sqrt{2Smh}+o(1)$. Every sequence $\delta_j\downarrow0$ has a subsequence along which $A_\delta$ converges
+uniformly on compact sets to a continuous $A$ with $\|A(r)-a^0\|\le\sqrt{2Smr}$. Summing \eqref{eq:frame},
+$A_\delta(r)=A_\delta(0)-\int_{(0,r]}d\Phi_\delta(s)\,A_\delta(s)$. Replace $A_\delta$ by a step function close to $A$
+uniformly on $[0,r]$; the total variation of $\Phi_\delta$ on $[0,r]$ is at most $2mr+o(1)$. In the limit
+$A(r)=a^0-\int_0^rDA(s)\,ds$, so $A(r)=e^{-rD}a^0$ independently of the subsequence. On the left half-line
+\eqref{eq:frame} reads $a(n-1)=a(n)+\delta C(n)a(n)$, and the backward means of Lemma~\ref{lem:means} give $e^{rD}$.
