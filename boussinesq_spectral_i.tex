@@ -335,8 +335,21 @@ Lemma~\ref{lem:lagrange} is tested by \texttt{spectral/checks/check\_mult3.py} t
 Proposition~II.\ref{II-prop:per}, and Lemma~\ref{lem:weyl}(iii) by the same script for a periodic potential and by
 \texttt{spectral/checks/check\_boundary\_xi.py} at high energy. To do. (a) On a half-line an operator of odd order
 has unequal deficiency indices, so there is no self-adjoint half-line restriction, and the Weyl--Titchmarsh theory has
-to be set up on $\R$ directly. Check the literature on deficiency indices of third-order operators on a half-line
-before writing this. (b) Lemma~\ref{lem:adj} is proved above, and checked exactly for $r=1,2,4,5,7,8$ by
+to be set up on $\R$ directly. Literature, read on 2026-12-18: Everitt and Krishna Kumar \cite{EK76a,EK76b} set up the
+Titchmarsh--Weyl theory of odd order on a half-line $[0,\infty)$, for smooth coefficients and a positive weight. For order three
+the number of square integrable solutions at $\infty$ is between $1$ and $3$ in one half plane and between $2$ and $3$ in the other,
+and the minimal case $(1,2)$ is characterized by $[fg](\infty)=0$ on the maximal domain \cite[Theorem~3.1]{EK76b}; their only
+worked example is $iy'''=\lambda y$ \cite[Section~6]{EK76b}. They give no condition on the coefficients for the minimal case and
+leave the problem on the line aside (``details are not given'', \cite[Section~1]{EK76b}). Lemma~\ref{lem:weyl}(ii) says that for
+bounded coefficients both ends are in their minimal case; here it is proved from the self-adjointness of $H$ on $\R$ and the
+signature of $B$, not from a half-line theory. On a half-line the minimal case for bounded coefficients is, in substance,
+classical: Gilbert \cite{Gi77} (read on 2026-12-18), for a formally self-adjoint $L$ with leading term $iy'''$ and coefficients $ax^\alpha$, $bx^\beta$, $cx^\gamma$ on $[1,\infty)$, obtains the
+deficiency index $(2,1)$ for $\gamma\le0$, $\alpha\le0$ (Theorem~4, case III) from $n_++n_-=3$, which he quotes from Dunford and Schwartz
+(Linear Operators II, XIII.10.E.II(5); not read here), and from $n_+\ge2$, $n_-\ge1$ (Everitt; Kogan and Rofe-Beketov). His sign
+convention agrees with ours: two square integrable solutions near $+\infty$ for $\operatorname{Im}\lambda>0$. So Lemma~\ref{lem:weyl}(ii) is
+the form on the line of known half-line facts; what it adds is the sign of $B$ on the Weyl solutions and the formula (iii).
+Unsworth (Quart. J. Math. 24 (1973)), Pfeiffer (J. Differential Equations 11 (1972)) and Hinton and Schneider
+(J. Spectral Math. 1 (2006)) were not read. (b) Lemma~\ref{lem:adj} is proved above, and checked exactly for $r=1,2,4,5,7,8$ by
 \texttt{spectral/checks/check\_reality\_flows.py}, which computes $L_3^{1/3}$ as a pseudo-differential series:
 $P_r^*=(-1)^rP_r$, and the flow $q_{1,t_r}$, $q_{0,t_r}$ is (real, imaginary) for odd $r$ and (imaginary, real) for
 even $r$. For example $q_{1,t_2}=2q_{0,x}$, $q_{0,t_2}=-\frac16q_{1,xxx}-\frac23q_1q_{1,x}$. (c) Lemma~\ref{lem:analytic} is
@@ -870,10 +883,11 @@ bounded coefficients, with the threshold $CM^3$ in place of $f$; it does not con
 nothing for $n\ge5$; that case, where there is again one exponent on the imaginary axis, is
 Theorem~III.\ref{III-thm:odd}. Badanin and Korotyaev \cite{BK1,BK3} have the periodic case with coefficients in $L^1$:
 absolutely continuous spectrum, of multiplicity one at high energy. Whether Theorem~\ref{thm:ac} is new was not
-checked beyond this. Behncke and Hinton \cite{BH} was not read; by its abstract (checked on the publisher's page on
-2026-12-16) it finds the asymptotics of the eigenfunctions, the deficiency indices and the spectra of odd-order
-operators on the half-line, extended to the line, for smooth coefficients that decay at infinity, and excludes
-singular continuous spectrum; Theorem~\ref{thm:ac} assumes no decay. Not read: Badanin and Korotyaev,
+checked beyond this. Behncke and Hinton \cite{BH} (read on 2026-12-18) treat odd-order operators whose coefficients combine smoothness and decay, or tend to
+constants, by asymptotic integration. Their Corollary~3.2 gives the deficiency indices $(n,n+1)$ on the half-line for order $2n+1$. On the line,
+their Theorem~6.2 excludes singular continuous spectrum, and gives the absolutely continuous spectrum and its multiplicity, $2n+1$ minus the
+number of square integrable solutions on the two half-lines; their Theorem~6.8 gives multiplicity one outside a bounded interval for bounded
+coefficients that satisfy the conditions of asymptotic integration. Theorem~\ref{thm:ac} assumes no decay and no asymptotic integration. Not read: Badanin and Korotyaev,
 arXiv:1105.3545, on small periodic coefficients.
 \end{status}
 
@@ -1143,8 +1157,10 @@ introduction, Theorem~5.14 and Section~6). For a first-order symmetric system on
 $n_+<n_-$, the spectral function of an exit space self-adjoint extension (with a boundary parameter of the form he calls truncated)
 contains the block $\frac1{2\pi}s\,I$ of dimension $n_--n_+$, whatever the coefficients, so its absolutely continuous spectrum is $\R$
 \cite[(1.11), Theorem~5.14]{Mo15}; his Section~6 applies this to symmetric expressions of odd order, after the Titchmarsh--Weyl theory of
-Everitt and Krishna Kumar (Nieuw Arch. Wisk. (3) 24 (1976), cited there, not read). For order three $n_--n_+=1$, the one channel found
-here. That extension acts in a larger space than $L^2(0,\infty)$; the statement for $H$ itself on $L^2(\R)$ is left there for later work, and
+Everitt and Krishna Kumar \cite{EK76a,EK76b} (read on 2026-12-18). Their theory is on a half-line, for smooth coefficients, and classifies the end by the deficiency indices; for order three the minimal case is their limit $(1,2)$ case, in which the minimal operator has no self-adjoint extension. They treat no problem on the line and do not discuss the absolutely continuous spectrum. For order three $n_--n_+=1$, the one channel found
+here. On the line, for coefficients that tend to constants at $\pm\infty$, the multiplicity is $3$ minus the number of square integrable
+solutions on the two half-lines by Behncke and Hinton \cite[Theorem~6.2, Example~6.3]{BH} (read on 2026-12-18). Theorem~\ref{thm:acmult}(iii) is this count for all bounded coefficients: a limit line on the unit circle is a
+solution that decays on that half-line. That extension acts in a larger space than $L^2(0,\infty)$; the statement for $H$ itself on $L^2(\R)$ is left there for later work, and
 none was found among his arXiv papers up to 2020. Novelty not checked.
 \end{status}
 
@@ -1502,12 +1518,15 @@ third-order operators (Yurko's Weyl matrix) treat a single Weyl function was not
 \bibitem{PartIV} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, IV: coefficients that decay: scattering, embedded eigenvalues and sum rules}, draft, 2026.
 \bibitem{PartV} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, V: the $\xi$-function at one point, double commutation and solitons}, draft, 2026.
 \bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
+\bibitem{EK76a} W. N. Everitt and V. Krishna Kumar, \emph{On the Titchmarsh--Weyl theory of ordinary symmetric differential expressions I: The general theory}, Nieuw Arch. Wisk. (3) \textbf{24} (1976), 1--48.
+\bibitem{EK76b} W. N. Everitt and V. Krishna Kumar, \emph{On the Titchmarsh--Weyl theory of ordinary symmetric differential expressions II: The odd-order case}, Nieuw Arch. Wisk. (3) \textbf{24} (1976), 109--145.
 \bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
 \bibitem{GHSZ} F. Gesztesy, H. Holden, B. Simon, and Z. Zhao, \emph{Higher order trace relations for Schr\"odinger operators}, Rev. Math. Phys. \textbf{7} (1995), 893--922.
 \bibitem{GRUW} F. Gesztesy, D. Race, K. Unterkofler, and R. Weikard, \emph{On Gelfand--Dickey and Drinfeld--Sokolov systems}, Rev. Math. Phys. \textbf{6} (1994), 227--276.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{GS00} F. Gesztesy and B. Simon, \emph{On local Borg--Marchenko uniqueness results}, Comm. Math. Phys. \textbf{211} (2000), 273--287. arXiv:math/9910089.
+\bibitem{Gi77} R. C. Gilbert, \emph{The deficiency index of a third order operator}, Pacific J. Math. \textbf{68} (1977), no.~2, 369--392.
 \bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
 \bibitem{Mo15} V. Mogilevskii, \emph{On eigenfunction expansions of first-order symmetric systems and ordinary differential operators of

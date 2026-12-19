@@ -25,3 +25,6 @@ spectral/checks/xi_grid_*.npy
 
 # Papers by other authors sent by Lotfi Hermi on 2026-12-16 (publishers' copyright), not committed
 literature/
+
+# macOS Finder metadata
+.DS_Store

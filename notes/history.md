@@ -1969,3 +1969,74 @@ Direction 1 of notes/next-directions.md, for the model of Theorem III.2.8 (ampli
 - tools/tex2html.py now renders the conjecture environment (it numbered it already).
 - Trap: a test of the constant from the direct mean at h = 1e-8 is useless (heavy tail); compare sample by sample
   with the model instead, and use h = 1e-6 for the direct mean.
+
+
+## 2026-12-18 · Codex · RD “pick up from claude missing proof details”
+
+Followed Claude's handoff at aae85a8. Replaced Conjecture III.2.9 by Theorem III.2.9 (thm:zerodos), same number. For the law of III.2.8 the mixed Lagrange identity yields $r_h-m=o(\sqrt h)$ and convergence of the half-line norms. Varying one full cell regularizes the match. Compact disc coordinates give uniform conditional bounds, including near slope poles. This avoids a joint-density assumption. The limiting Poisson integrals determine a compact moment problem, giving vague convergence to $(K/2)|t|^{-1/2}dt$ and $\nu((-h,h))\sim2K\sqrt h$. Remark 2.10 now separates the proved integrated error from the resonance heuristic. Removed the unproved bounded remainder at an embedded eigenvalue. The harmonic mean speed after III.4.13 is asymptotic to $\sqrt h/(2\pi K)$.
+
+The conditional test check_zero_average.py passed (1.3 s). The independent second-order prediction was 2.50337016 and direct integration gave 2.50199524 at height 1e-9. check_zero_dos.py passed in 193 s, with the chosen bump giving $K=0.1894\pm0.0021$. The updated pathwise comparison passed separately, with scaled mean absolute error falling from 0.01324 to 0.00090. Other checks were chiral, cubic_dos, random_cell, single_site and zero_tail. Both PDF variants, page review, HTML conversion and lint passed. The handoff lists the remaining proof and priority checks. No claim of a pointwise density asymptotic.
+
+## 2026-12-18 — RD "challenge III 2.9" / "proved now": Claude's review of Codex's proof of Theorem III.2.9
+
+Codex had replaced Conjecture III.2.9 by Theorem III.2.9 (thm:zerodos), with a proof by averaging over the amplitude
+of one cell, plus check_zero_average.py. Claude reviewed it.
+- Proof read line by line, no error found. Checked by hand: the jet (1, 2r, 2r^2 + hn) of the real Weyl solutions
+  at +-ih (left at ih, right at -ih, both lines by the signature (1, 2)), hence the exact identity
+  Im G(0,0,ih) = 1/(2(r_- - r_+)^2 + h(n_- + n_+)); the pairing with f = (y/y(0))^2, giving
+  2(r-m)^2 + hn = h int g f and ||g-f||^2 + 4(r-m)^2/h = ||f||^2 - n, so r = m + o(sqrt h) by Fatou; the identity
+  4B_0(v,u) = |X(v)-X(u)|^2 + (1-|X(v)|^2) + (1-|X(u)|^2) and the deficit >= ch; the uniform conditional bounds;
+  the moment argument for vague convergence (u = 1/(1+t^2) gives the kernel s/(1+(s^2-1)u)); the harmonic mean speed
+  sqrt(h)/(2 pi K).
+- Challenge numerics: new check_zero_laws.py for amplitudes uniform on [-3, 3] and [-0.5, 1.5] (494 s, ALL PASS).
+  Two apparent failures were numerical. (1) [-3, 3]: a 3-sigma excess of the mean on 4e4 samples (heavy tails of
+  N); on 4e5 samples the model mean is 0.288 +- 0.002 against (pi/sqrt 2) K = 0.296. (2) [-0.5, 1.5]: gamma(0) = 0.010
+  and 300 cells were too few (cubic G 0.03 to 0.06 below the model); with 1200 cells the mean difference is 1e-5.
+  Trap recorded in notes/numerical-traps.md. check_zero_average.py passes (1.3 s); check_zero_dos.py passes.
+- Status note of III.2.9 extended (the two laws, Claude's reading). Review by an expert and priority still open.
+
+## 2026-12-18 (evening): helper tools, proof-level referee pass, papers from Lotfi (Claude)
+
+RD: "impliment in such a way that both models are aware", "then resume referee review of each theorem pending", and
+"4 papers download after being provided by Lotfi".
+- **Tools for every model.**
+  - `tools/session_start.py`: run first; read-only.
+  - `tools/claim.py` with notes/in-progress.md: claims of work in progress.
+  - `tools/deps.py`: which results use which.
+  - `tools/ledger.py --update`: hashes of statement and proof; marks reviews STALE when a result changes and CHECK on the
+    results that use it.
+  - `tools/run_checks.py`: records each run in notes/check-runs.json; `--stale`, `--list-stale`.
+  - `notes/templates.md`.
+  - The same session checklist is at the top of CLAUDE.md and in AGENTS.md. `.DS_Store` is git-ignored.
+- **Referee pass, proof level** (verdicts in notes/review-ledger.md):
+  - IV.2.3, II.5.1–5.4 (issue #6): OK. This is a re-derivation by the author model; Codex still has to read them.
+  - All passages of Korotyaev 2019 and Badanin–Korotyaev (arXiv:1903.07411, 1112.4973) that the drafts quote were re-read
+    in the sources and are accurate.
+  - II.5.4: two presentation points (issue #10), fixed. The distance of the zeros of E_M in the segment case is
+    (4|h|/√3)|a⁺a⁻|^{1/2}. The formula (2/√3)|htQ̂| holds only when P̂(n) = 0. The display of Δ_jl is now restricted to
+    j, l ∈ {2, 3}.
+  - III.2.7: OK, an independent reading except the Lie-algebra paragraph. Three compressed steps are listed for an expert.
+  - I.5.1: OK (author model).
+- **Papers from Lotfi Hermi** (notes/literature.md, "Papers from Lotfi Hermi"):
+  - Behncke–Hinton 2008 and Deift–Tomei–Trubowitz 1982 were read for their statements. The MathSciNet export for item
+    1(a) added nothing.
+  - DTT already have the embedded eigenvalue of the decaying soliton (Remark 2, pp. 576–578) and exclude eigenvalues only
+    by their General Assumption (19). Their (17) misprints p (μ² for μ³): check_embedded.py, new part C.
+  - Behncke–Hinton sketch embedded bound states for compact modifications (§6.1). Their Theorem 6.2 is the multiplicity
+    count of I.5.1(iii) and III.3.4 for asymptotically constant coefficients.
+  - Parts I, III, IV and V were updated, with BH added to Part IV's bibliography. IV.2.3 now claims only the explicit
+    construction.
+- **Baseline run of all checks** (`run_checks.py --stale --skip-slow`, started this session). checks/check_nonspecial.py
+  failed. The random values were assigned in set order, which varies with PYTHONHASHSEED. The failing draw had a double
+  zero of Δ carrying two points of D(x) on different sheets, which the test did not allow. Fixed: sorted symbols,
+  square-free factorization, k points over a zero of multiplicity k. Trap recorded.
+- Builds of Parts I–V are clean, tex2html is clean, and pages II.30–31 and IV.12–13 were inspected. Nothing committed.
+
+### 2026-12-18 (late night): velocity note, Section 9 (ergodic Jacobi matrices)
+
+Request (RD): "continue with any tasks in Claude side. This could include weakening any assumptions if possible, addressing clear
+extrapolations of theory etc"; "alternative or more elegant proofs would be welcome also, especially if the proof reveals some new
+insight". Added Theorem 9.1 (thm:jacobi), Remark 9.2 (rem:readings), Proposition 9.3 (prop:dsjacobi) to ergodic_velocity.tex;
+tested by spectral/checks/check_jacobi_velocity.py (17 s). Open: independent reading; literature for 9.3 with variable a.
+Traps: the Weyl solution on a band is the Floquet solution with W(conj psi, psi)/(2i) > 0, not one with abs(multiplier) < 1; the
+resolvent at E + i eps needs second-order Richardson near narrow bands (first order left 4e-5).

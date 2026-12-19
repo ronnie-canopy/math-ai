@@ -107,7 +107,8 @@ decay, with their scattering theory and embedded eigenvalues.
 
 \medskip
 \noindent\textbf{What is known, and what was not checked.} The double commutation method for Sturm--Liouville operators
-and real spectral parameters is due to Gesztesy and Teschl \cite{GT}. For Schr\"odinger operators its limiting case
+and real spectral parameters is due to Gesztesy and Teschl \cite{GT}. For Jacobi operators it is in Gesztesy and Teschl \cite{GTJ} (Theorem~4.4, read on 2026-12-18), whose Remark~4.5(i) notes that a
+parameter in the continuous spectrum gives an eigenvalue embedded in it, whenever a real solution square summable at one end exists there. For Schr\"odinger operators its limiting case
 without the constant $1$ in $\tau$ is the flip of a Dirichlet eigenvalue from one side of a point to the other, an isospectral
 deformation studied by Gesztesy, Simon and Teschl \cite{GST}; it leaves the diagonal Green's function at that point unchanged, and is
 the second-order analogue of Theorem~\ref{thm:transform}(iii). The description of the divisors of real smooth
@@ -623,8 +624,12 @@ whether the divisors of (iii) fill whole connected components of the real part o
 Dubrovin \cite{Du81}, pages 51 and 52 of the English version, read on 2026-12-16 (free on Dubrovin's page at SISSA): the
 sufficient conditions for KP1 (a dividing anti-involution, the point and the local parameter real, and the phase on one
 torus) are stated there without proof (``this can be deduced from [8]'' there), and the Boussinesq reduction is his
-(3.1.39). Not read: Cherednik's paper on the reality of Baker--Akhiezer
-functions (Funct. Anal. Appl. 12, 1978, cited in \cite{DN}). The identification of the normalizations (the paragraph before this note) is checked, for the signs, by
+(3.1.39). Cherednik \cite{Ch78} (cited in \cite{DN}; read on 2026-12-18 in the Russian original) constructs the dual Baker--Akhiezer function
+from a differential with divisor $\mathcal D+\mathcal D_--2\infty$ (Proposition~2.2) and shows that for a real curve, point and local parameter its
+complex conjugate is the dual function (Proposition~2.9), with real solutions when $\mathcal D_-=\bar{\mathcal D}$ (Theorem~3.3(2)). In \cite{Ch80} the
+condition is $\sigma\mathcal D+\mathcal D\sim K+2\infty$ for an anti-involution $\sigma$, and the classes of such divisors form $2^{d-g}$ copies of a real
+$g$-torus, where $2^d$ is the number of $\sigma$-invariant points of order two of the Jacobian (Proposition~1 there). This is the form of the reality
+condition that \cite{DN} use, and the one behind Proposition~\ref{prop:divisor}(i) to (iii). The identification of the normalizations (the paragraph before this note) is checked, for the signs, by
 \texttt{check\_dn\_normalization.py} (exact: $\Omega=-\theta$ for all coefficients; $\theta=-dk$, $\Omega=dk=dp$ and the
 orientations for constant coefficients; $X_-\subset\Gamma^+$). The signs in \cite{DN} were read from a scan in which some
 signs are hard to read; the argument above uses only (3.8), (3.18), (3.22), (3.23) and $\Gamma^+=\{\operatorname{Im}p<0\}$.
@@ -822,8 +827,9 @@ multiplicity three), at four $\lambda$ and three $x$ each: relative difference a
 Solitons of the Boussinesq equation, their eigenfunctions and the absence of reflection are classical. For the decaying case
 $c=p_\infty=0$ the coefficients, the real eigenvalue and the transmission without reflection are in Aktosun, Choque-Rivero, Toledo and Unlu
 \cite[Example 6.1, $N=1$]{ACTU}, for the same self-adjoint operator (read on 2026-12-16). The
-scattering theory of $H$ with decaying coefficients is that of Deift, Tomei and Trubowitz \cite{DTT}, which was not
-read; nothing here is claimed as new. Several solitons are Proposition~\ref{prop:nsolitons}, and all bounded coefficients
+scattering theory of $H$ with decaying coefficients is that of Deift, Tomei and Trubowitz \cite{DTT}. It was read on 2026-12-18 only for its
+assumptions and examples. Its Remark~2 after Theorem~1 (pp.~576--577) already has the decaying one-soliton, with its $L^2$ eigenfunction at a
+real energy (see the remark after Proposition~IV.\ref{IV-prop:embedded}). Nothing here is claimed as new. Several solitons are Proposition~\ref{prop:nsolitons}, and all bounded coefficients
 Theorem~\ref{thm:transform}. Solitons on a background of positive genus are Theorem~\ref{thm:background}.
 \end{status}
 
@@ -1213,8 +1219,9 @@ potential is periodic with the same discriminant (to $6\cdot10^{-13}$), $G(z,x_0
 What part (iii) adds is that for $L_3$ the point $\lambda_0$ is free in the upper half-plane, where for Schr\"odinger operators it is one of the Dirichlet eigenvalues $\mu_j(x_0)$. In soliton
 theory transformations of this form are called binary Darboux transformations; that literature was not searched
 beyond one web search. The decaying $N$-solitons of this self-adjoint operator, $c=p_\infty=0$, and their eigenvalues are in
-Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU} (Section 6 read; it also describes the scattering theory of Deift, Tomei and Trubowitz \cite{DTT}, which assumes transmission coefficients equal to
-one and so excludes these solitons). So Proposition~\ref{prop:nsolitons}(i) is known for $c=p_\infty=0$. We did not find in these papers the case of non-real $\lambda_0$, the
+Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU} (Section 6 read). Deift, Tomei and Trubowitz \cite{DTT} (read on 2026-12-18 for its assumptions and examples) give the one-soliton and its
+eigenvalue in Remark~2 after their Theorem~1. They then exclude eigenvalues by their General Assumption (19), and the solutions of their Section~6
+have transmission coefficient one. So Proposition~\ref{prop:nsolitons}(i) is known for $c=p_\infty=0$. We did not find in these papers the case of non-real $\lambda_0$, the
 example \eqref{eq:example}, or the statements about $\xi$ at one point; the search was short, and nothing is claimed as new.
 The example has $p=0$, so that $L_3=\partial^3+q_1\partial+\frac12q_{1,x}$ is the operator of the Kaup--Kupershmidt equation; its
 periodic solutions were not searched. Open: a description of all bounded coefficients with a commuting operator and a curve of genus zero;
@@ -1430,8 +1437,11 @@ The phase shift has a known counterpart for second-order operators, with the eig
 Teschl \cite{EMT} (Lemma 4.2 and (4.9), (4.10); read on 2026-12-17 in the authors' version) show that one double commutation step at $\lambda_1$ leaves the background
 at one end and shifts its Dirichlet divisor at the other by $2A(\hat\lambda_1)$ in the Jacobian, independently of the constant $\gamma$; on a hyperelliptic curve with a
 branch point as base point $A(\tau P)=-A(P)$, so up to the choice of sheet this is $A(\tau P)-A(P)$, the form of the shift above. They refer for Schr\"odinger operators to
-Gesztesy and Svirsky (Mem. Amer. Math. Soc. 563, 1995), and Teschl \cite{Te07} to Kuznetsov and Mikhailov for the two-gap Weierstrass background of the
-Korteweg--de Vries equation; neither was read. Teschl \cite[Theorem 3.7]{Te07} gives the condition on the eigenvalues and the reflection coefficient under which a short-range
+Gesztesy and Svirsky (Mem. Amer. Math. Soc. 563, 1995, not read), and Teschl \cite{Te07} to Kuznetsov and Mikhailov \cite{KM75} (read on 2026-12-18 in the English
+translation). They treat the Korteweg--de Vries equation on the cnoidal wave $u_0=-2\wp(x+i\omega')+\mathrm{const}$, a Lam\'e potential with one gap
+(``only two allowed bands''). A soliton whose eigenvalue has the uniformizing parameter $a$ is the background at $+\infty$ and $u_0(x+2\operatorname{Re}a)$ at $-\infty$
+\cite[(16), (17)]{KM75}, a shift of $x$ by $2a$ modulo the periods. Their condition that a localized perturbation leave the lattice unshifted,
+$\sum_na_n$ in the period lattice \cite[(19)]{KM75}, which needs at least two dislocations, is the genus-one case of the condition $\sum_j(\tau P_j-P_j)\sim0$ below. Teschl \cite[Theorem 3.7]{Te07} gives the condition on the eigenvalues and the reflection coefficient under which a short-range
 perturbation has the same quasi-periodic background at both ends. Here the pair has the same background at both ends exactly when $\sum_j(\tau P_j-P_j)$ is linearly
 equivalent to zero, because $\mathcal D(x_0)$ is nonspecial, so the only effective divisor in its class, and the divisor at $x_0$ determines the pair (Proposition~\ref{prop:divisor}(iii)). Nothing is claimed as new.
 \end{status}
@@ -1697,6 +1707,8 @@ has simple zeros, and the corresponding question was not examined. Novelty has n
 
 \begin{thebibliography}{99}
 \bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, Stud. Appl. Math. \textbf{154} (2025), no.~6, e70057. arXiv:2412.10971.
+\bibitem{Ch78} I. V. Cherednik, \emph{Differential equations for the Baker--Akhiezer functions of algebraic curves}, Funktsional. Anal. i Prilozhen. \textbf{12} (1978), no.~3, 45--54 (in Russian); English transl. in Funct. Anal. Appl. \textbf{12} (1978), 195--203.
+\bibitem{Ch80} I. V. Cherednik, \emph{Reality conditions in ``finite-zone integration''}, Dokl. Akad. Nauk SSSR \textbf{252} (1980), 1104--1108 (in Russian).
 \bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
 \bibitem{Dpaper} R. Dickson, \emph{Burchnall--Chaundy curves, Green's functions, and sigma functions for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{PartI} R. Dickson, \emph{Spectral theory of the third-order Boussinesq Lax operator, I: Weyl theory, the $\xi$-function and trace formulas}, draft, 2026.
@@ -1712,6 +1724,8 @@ has simple zeros, and the corresponding question was not examined. Novelty has n
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{GST} F. Gesztesy, B. Simon, and G. Teschl, \emph{Spectral deformations of one-dimensional Schr\"odinger operators}, J. Analyse Math. \textbf{70} (1996), 267--324.
 \bibitem{GT} F. Gesztesy and G. Teschl, \emph{On the double commutation method}, Proc. Amer. Math. Soc. \textbf{124} (1996), 1831--1840.
+\bibitem{GTJ} F. Gesztesy and G. Teschl, \emph{Commutation methods for Jacobi operators}, J. Differential Equations \textbf{128} (1996), 252--299.
+\bibitem{KM75} E. A. Kuznetsov and A. V. Mikhailov, \emph{Stability of stationary waves in nonlinear weakly dispersive media}, Sov. Phys. JETP \textbf{40} (1975), 855--859; Zh. Eksp. Teor. Fiz. \textbf{67} (1974), 1717--1727.
 \bibitem{Te07} G. Teschl, \emph{Algebro-geometric constraints on solitons with respect to quasi-periodic backgrounds}, Bull. London Math. Soc. \textbf{39} (2007), 677--684.
 \end{thebibliography}
 

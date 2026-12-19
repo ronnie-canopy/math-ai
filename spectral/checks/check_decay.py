@@ -12,6 +12,13 @@ B. The same soliton at real lam: T = conj(D) / D against the transmission factor
    solution e^(ikx)(k - k_c + i kappa tanh) of Proposition V.2.4, k the real cube root.
 C. Coefficients that decay like x^-2 (integrable, not exponentially): D computed with the Volterra solutions started at
    -L and +L converges as L grows (differences of order 1/L), and |D - 1| |zeta| stays bounded at high energy (part (i)).
+D. Analytic continuation (part (i), added 2026-12-18): for lam off the ray -i[0, infinity), zeta_plus continued (the principal
+   cube root of -i lam, |arg| < pi/3) is strictly the root with the largest real part, so the Volterra series for psi and chi
+   converge for integrable coefficients and D is analytic on C minus that ray. Tested (D1) on the soliton below the real
+   axis against the closed form continued (it is analytic in zeta), and (D2) on the x^-2 coefficients of C below the axis:
+   the values converge as L grows, like 1/L, as above the axis (for each fixed L the function is analytic anyway, so the
+   content is the convergence), and the converged values satisfy Cauchy's formula on a circle around a real lam_0 that
+   crosses the axis. On the cut two roots tie. The bound 1 holds on both lips, with different root choices.
 """
 
 import numpy as np
@@ -133,9 +140,62 @@ def part_c() -> None:
     print("   PASS")
 
 
+def part_d() -> None:
+    kappa, a = 1.0, 0.3
+    kc = kappa / ROOT3
+    k1 = kc + 1j * kappa
+
+    def q1s(x):
+        return 3 * kappa**2 / np.cosh(kappa * (x - a)) ** 2
+
+    def ps(x):
+        return kc * q1s(x)
+
+    print("D1. soliton below the real axis: Volterra D (zeta continued) against (K - conj k_1)/(K - k_1), K = -i zeta")
+    worst = 0.0
+    for lam in [2 - 0.5j, -3 - 0.4j, 1 - 1j, -2 - 1.5j, 0.3 - 0.05j, -0.25 - 0.02j, 0.4 - 2j]:
+        zeta = zeta_plus(lam)
+        assert abs(np.angle(zeta)) < np.pi / 3
+        dn = d_numeric(lam, q1s, ps, 40.0)
+        de = (-1j * zeta - np.conj(k1)) / (-1j * zeta - k1)
+        worst = max(worst, abs(dn - de))
+        print(f"   lam = {complex(lam):.4g}: arg zeta = {np.angle(zeta):+.3f}, D numeric {dn:.10f}, formula {de:.10f}")
+    print(f"   largest difference {worst:.1e}")
+    assert worst < 1e-8
+
+    def q1(x):
+        return 2.0 / (1 + x**2)
+
+    def p(x):
+        return 1.5 / (1 + x**2) + 0.8 * x / (1 + x**2) ** 2
+
+    print("D2. x^-2 coefficients below the real axis: convergence in L")
+    for lam in [3 - 0.5j, -5 - 1j, 2 - 2j]:
+        vals = {length: d_numeric(lam, q1, p, length) for length in (100.0, 200.0, 400.0, 800.0)}
+        diffs = [abs(vals[2 * length] - vals[length]) for length in (100.0, 200.0, 400.0)]
+        print(f"   lam = {complex(lam):.3g}: D(L=800) = {vals[800.0]:.8f}; |D(2L) - D(L)| for L = 100, 200, 400:"
+              f" {diffs[0]:.1e} {diffs[1]:.1e} {diffs[2]:.1e}")
+        assert diffs[2] < 0.7 * diffs[1] < 0.7**2 * diffs[0], "convergence in L below the axis"
+    # Cauchy's formula on a circle around lam_0 = 3 of radius 1, crossing the axis; L = 800 and Richardson in L
+    lam0, rad, n = 3.0, 1.0, 32
+    pts = lam0 + rad * np.exp(2j * np.pi * np.arange(n) / n)
+
+    def d_rich(lam):
+        return 2 * d_numeric(lam, q1, p, 800.0) - d_numeric(lam, q1, p, 400.0)  # error ~ 1/L removed to first order
+
+    vals = np.array([d_rich(z) for z in pts])
+    for target in [lam0, lam0 - 0.4j, lam0 + 0.3 - 0.6j]:
+        cauchy = np.mean(vals * (pts - lam0) / (pts - target))
+        direct = d_rich(target)
+        print(f"   Cauchy integral at {complex(target):.3g}: {cauchy:.8f}, direct {direct:.8f}, difference {abs(cauchy - direct):.1e}")
+        assert abs(cauchy - direct) < 1e-5
+    print("   PASS")
+
+
 def main() -> None:
     part_a_b()
     part_c()
+    part_d()
     print("ALL PASS")
 
 

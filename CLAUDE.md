@@ -2,12 +2,27 @@
 
 Read README.md first. It says what each file is and how to run things.
 
-**Handoff between AI models.** RD works with several AI models in turn (Claude, ChatGPT/Codex and others).
-[notes/next-directions.md](notes/next-directions.md) is the shared handoff file between them (RD, 2026-12-18).
-At the start of a session read it, and its log at the end, before anything else; then check with `git status` and
-`git diff` what the last model changed, and review that work before building on it. At the end of a session, add a dated
-entry to its log: who worked, what was changed (files, theorem numbers), what was checked and how, what is unverified,
-and the recommended next step. Keep the directions at its top current. Do not overwrite another model's entry.
+## Session checklist for every AI model (RD, 2026-12-18; the same list is in AGENTS.md)
+
+RD works with several AI models in turn (Claude, ChatGPT/Codex and others). These files and tools connect them:
+
+- **Start.** Run `python tools/session_start.py`. It shows git state and unpushed commits, the work in progress claimed by
+  another model, the last handoff entry, the ledger report (new, renumbered or changed results; open issues), and stale
+  checks. Then read [notes/next-directions.md](notes/next-directions.md) (directions at the top, log at the end) and
+  review the last model's uncommitted work (`git diff`) before building on it.
+- **During.** Before a long piece of work, claim it: `python tools/claim.py start <Model> "<work>" --files <files>`
+  ([notes/in-progress.md](notes/in-progress.md)). Run checks through `python tools/run_checks.py <words>` (or `--stale`),
+  so that each run is recorded in `notes/check-runs.json`. After editing a paper, run `python tools/ledger.py --update`.
+  It marks reviews of changed results STALE and the results that use them CHECK. `python tools/deps.py <label>` shows
+  what a result uses and what uses it.
+- **Reviews.** Record every review in [notes/review-ledger.md](notes/review-ledger.md), as a referee would: a verdict for
+  the proof, statement, check, citations or numerics; numbered issues; originality and value with a confidence; and the
+  literature still needed. Rows are keyed by LaTeX label, so they survive renumbering. Never rewrite another model's entries.
+- **New results.** Follow `.claude/skills/add-result/SKILL.md`. Templates for check scripts, status notes, ledger entries
+  and handoff entries are in [notes/templates.md](notes/templates.md).
+- **End.** Release claims (`python tools/claim.py done <Model>`). Add a dated entry to the handoff log: who worked, what
+  changed (files, labels and numbers), what was checked and how, what is unverified, the next step. Keep the directions at
+  its top current. Do not overwrite another model's entry. Commit or push only when RD asks.
 
 ## What this is
 
@@ -114,8 +129,8 @@ and the recommended next step. Keep the directions at its top current. Do not ov
     e_3; Proposition 5.4: small coefficients, to first order mu_n(x) runs on an ellipse whose foci are the two zeros of E_M (5);
     non-self-adjoint (6).
   - **III** ergodic and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
-    {gamma = 0} 2.6, random cells 2.7 (pure a.c., 2026-12-18), zero energy 2.8, Conjecture 2.9 (nu((-h,h)) ~ 2K sqrt h; Schroedinger
-    eigenvalues near 0 become resonances of H) (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
+    {gamma = 0} 2.6, random cells 2.7 (pure a.c., 2026-12-18), zero energy 2.8, Theorem 2.9 (nu((-h,h)) ~ 2K sqrt h,
+    vague limit of the rescaled measures) and Remark 2.10 (resonance heuristic) (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
     ergodic odd order, Proposition 4.1: 1 <= multiplicity <= n - 2r; Theorem 4.2: multiplicity n where all exponents vanish;
     Proposition 4.4: the intermediate cases reduced to a rate of the central exponents; Lemma 4.5: the Weyl spaces carry the
     largest exponents (Re w = T), Gamma/eps is monotone in an analytic (Herglotz) normalization, eps*a is monotone; Proposition 4.6:
@@ -132,12 +147,16 @@ and the recommended next step. Keep the directions at its top current. Do not ov
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients (2); double commutation, solitons, solitons on a background of
     positive genus (3); Theorems 3.5 (two observation points) and 3.6 (invisible eigenvalue on a separated set), 2026-12-18.
-- **Velocity note** [ergodic_velocity.tex](ergodic_velocity.tex), 14 pages, Sections 1 and 8. For bounded ergodic discrete
+- **Velocity note** [ergodic_velocity.tex](ergodic_velocity.tex), 19 pages, Sections 1, 8 and 9. Fable 5.2 review (fresh context, 2026-12-18): no error; its citation and wording issues fixed; Kachkovskiy 2016 already has |entries| = (1/pi)(dN/dE)^-1 for L^2-reducible quasi-periodic families (credited); Theorem 9.1 gives the a.e.-hull form of DMY24 Open Question 5 (priority unchecked). Section 9 (2026-12-18): ergodic Jacobi
+  matrices (Theorem 9.1, Kotani facts from Teschl's book, Ch. 5), Remark 9.2 (three readings of the speed: current/density,
+  1/v = d gamma(E+i eps)/d eps at 0, periodic Wronskian identities), Proposition 9.3 (v <= 2 exp(E log a) sin(pi k), Deift-Simon's
+  argument; no novelty claimed); check_jacobi_velocity.py. For bounded ergodic discrete
   and continuum Schrödinger operators, almost every phase, velocities ±1/(π k′) on the absolutely continuous subspace.
   Strong position convergence requires D(X), and in the continuum also finite kinetic energy. Deift and Simon give the
   normalized solutions, Breuer, Ryckman and Simon the discrete channel directions, Avila, Last and Simon the discrete
   vanishing mean of phi squared (Theorem 6.3 and proof of Theorem 5). Section 8 now identifies the continuum density
-  by a Poisson argument. Priority of the strong velocity result remains open. See notes/publication-review.md and the
+  by a Poisson argument. Priority of the strong velocity result remains open; the transport literature for
+  special classes (Asch-Knauf, Fillman, Kachkovskiy 2016/2020, Young, Gomez Solis 2026) was read on 2026-12-18 and has nothing general. See notes/publication-review.md and the
   separate research draft notes/speed-envelope.md for a potential-dependent speed bound and stability estimate.
 - Paper 1, Section 10, after Proposition 10.5. Journal Conjecture 3 of Bernatska and Skrypnyk concerns counting translates.
   Both counts are 2^(r−1), with independent classes of shifts. Boundedness is preprint Conjecture 3, journal Conjecture 4.
@@ -148,7 +167,8 @@ and the recommended next step. Keep the directions at its top current. Do not ov
 ## What is new, and what is known (short form; the full first-paper list is in `notes/literature.md`)
 
 - Paper 1, not found in the literature: the diagonal Green's function of `L_3` as a differential on the curve (Theorems 4.1,
-  4.4, 7.2); a proof of Karl Unterkofler's Conjecture 5.6 (Habilitationsschrift, 1999) for the actual Green's function; the
+  4.4, 7.2; the differential with divisor D + D* - 2P_inf itself is Cherednik's dual Baker-Akhiezer construction, FAA 12:3, 1978,
+  Proposition 2.2, read 2026-12-18: what is new is that it is the Green's function and the (1,p) entry of adj(y - J)); a proof of Karl Unterkofler's Conjecture 5.6 (Habilitationsschrift, 1999) for the actual Green's function; the
   scalar system for `(f, h)` (Theorem 5.1); explicit curves with g + 1 ovals (existence is known: Harnack curves); curves with s_* = 0 have at most 3n compact ovals, and 3n occur for
   every n (Propositions 10.6, 10.7; the second by Viro's patchworking; real trigonal literature not searched); the answers
   to Conjectures 2 and 3 of Bernatska and Skrypnyk, and a certified counterexample to their Conjecture 3. Zixuan He (Zenodo,
@@ -162,13 +182,14 @@ and the recommended next step. Keep the directions at its top current. Do not ov
   Yafaev); Proposition V.2.3(i)-(iii) in substance (Dubrovin and Natanzon); multiplicity 1 or 3 for periodic `H` (Badanin and
   Korotyaev). Theorem III.2.5 (a.c. spectrum R for ergodic H) has an analogue stated without proof for U(N,M) Dirac operators by
   Ludwig, Schulz-Baldes and Stolz (J. Stat. Phys. 152, 2013). Theorem I.5.1 (a.c. spectrum R for all bounded coefficients) has a half-line counterpart: Mogilevskii (IEOT 82, 2015,
-  arXiv:1307.6741, Theorem 5.14, Section 6), a.c. spectrum R for exit space extensions when n_+ < n_-; the whole line was left open there. Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (1981, not read). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
+  arXiv:1307.6741, Theorem 5.14, Section 6), a.c. spectrum R for exit space extensions when n_+ < n_-; the whole line was left open there. Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (CPAM 1981, read 2026-12-18: difference form, orders one and two, for the good Boussinesq operator). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
   where their (1.13) has 4 p_0^2/(3 nu n): constant coefficients settle it; the remark says so politely. The leading splitting of the pairs of zeros of E_M is in
   Badanin-Korotyaev arXiv:1112.4973 (JDE 253, 2012), Theorem 1.1(iii); Proposition II.5.4 adds the ellipse and points out that
   their (1.15) lost a factor 1/sqrt 3 which the last lines of their proof contain. Theorem V.3.1(iii) (same xi at one point) has a Schroedinger analogue: the isospectral Dirichlet flip of Gesztesy, Simon and
   Teschl (J. d'Analyse Math. 70, 1996, Remark B.3(i)), the gamma = infinity limit of double commutation; Part V credits it (2026-12-17). The phase shift of Theorem V.3.5 is the counterpart of Egorova-Michor-Teschl (Math. Nachr.
   282, 2009, Lemma 4.2) for Toda; xi at one point leaving one sign per gap is Gesztesy-Krishna-Teschl (CMP 181, 1996, Theorem 4.3) for Jacobi. Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
-  to 1.3; the draft says so politely.
+  to 1.3; the draft says so politely. Embedded eigenvalues are not new: Deift-Tomei-Trubowitz (1982, Remark 2, p. 578) have the soliton's
+  and exclude them by assumption; Behncke-Hinton (2008, Section 6.1) sketch them for compact modifications. IV.2.3 makes it explicit.
 
 ## Open, for RD
 
@@ -191,10 +212,15 @@ and the recommended next step. Keep the directions at its top current. Do not ov
   example); E. Korotyaev (embedded eigenvalues). Fritz Gesztesy (RD's supervisor) and Gerald Teschl (double commutation;
   Theorem V.3.1 extends Gesztesy-Teschl) can be written to directly. RD is considering asking Karl Unterkofler to be a
   coauthor of paper 1.
-- Papers still to obtain: Behncke and Hinton (PLMS 97, 2008) full text; Deift, Tomei and Trubowitz (CPAM 35, 1982); Beals,
-  Deift and Tomei (book); Cherednik (FAA 12, 1978); Birnir (1986-87); Simon's "Trace Ideals" (theorem numbers); Farkas and Kra (Riemann-Roch theorem number); Gesztesy and Svirsky
-  (Mem. AMS 563, 1995: KdV solitons on quasi-periodic backgrounds, the phase shift); Kuznetsov and Mikhailov (KdV, two-gap Weierstrass); Everitt and
-  Krishna Kumar (Nieuw Arch. Wisk. (3) 24, 1976, Titchmarsh-Weyl theory of odd order); Hinton and Schneider (J. Spectral Math. 1, 2006).
+- See [paper copies and access](notes/literature.md#paper-copies-and-access-18-december-2026) for local PDFs, OCR and outstanding items.
+  Issue #7 now has both 1976 Everitt and Krishna Kumar papers in literature/web/oddorder/ and a link to Don Hinton's
+  full-text upload of Hinton and Schneider (2006). Everitt-Krishna Kumar were read on 2026-12-18 (half-line only; they
+  do not contain I.2.3 on the line, I.5.1 or III.3.4); Gilbert (Pacific J. Math. 68, 1977, Theorem 4 case III) gives the half-line
+  deficiency (2,1) for bounded coefficients, so I.2.3(ii) is its form on the line; Hinton-Schneider is still unread. Cherednik 1978 and 1980,
+  Kuznetsov-Mikhailov, Gesztesy-Teschl (Jacobi) and McKean 1981 were read the same night and are cited in paper 1, Parts II
+  and V (notes/literature.md, last section).
+  Still seeking the full Beals–Deift–Tomei book, the three Birnir papers, Gesztesy and Svirsky, and the books by
+  Simon and Farkas–Kra. The linked list includes DOI and library records. Keep third-party PDFs out of Git.
   Project Euclid PDFs (open access) need a browser: RD downloads them; Johnson and Moser was obtained this way on 2026-12-16.
 
 ## Four follow-ups on 2026-12-18
@@ -204,11 +230,12 @@ and the recommended next step. Keep the directions at its top current. Do not ov
   theta-Hoelder laws, theta > 1/2. The Lie algebra uses all real parameter values. At E = 0.18 both tested
   single bumps have rank seven at zero amplitude and eight at varied amplitudes.
 - III.2.8 gives the inverse square root tail at E = 0 for a nonnegative bump in q_1 alone under the
-  stronger density hypothesis. The symmetric density of states diverges there. By III.4.13 the harmonic
-  mean speed tends to zero. The rate and general one-channel equality remain open.
-- Conjecture III.2.9 (2026-12-18): nu((-h,h)) ~ 2K sqrt(h), K = 0.189 for amplitudes uniform on [-1, 1]; Remark
-  III.2.10 gives the resonance mechanism; check_zero_dos.py. Proof missing: the approximation G = i/(2 Delta^2 - i z N)
-  with an integrable error and a joint density of (Delta, N).
+  stronger density hypothesis. The symmetric density of states diverges there.
+- III.2.9 now has a draft proof of nu((-h,h)) ~ 2K sqrt(h) under III.2.8. One cell amplitude resolves the
+  matches. The proof uses real jets at ih and -ih, a mixed Lagrange identity, uniform bounds in disc
+  coordinates and a compact moment argument. Remark III.2.10 gives a scaled mean absolute error on the
+  imaginary axis. Pointwise density asymptotics, resonance poles and general one-channel equality remain open.
+  See check_zero_average.py and check_zero_dos.py. The value K = 0.1894 is a numerical estimate for one bump.
 - notes/speed-envelope.md proves the optimal square-root exponent for a two-site change in L² of the ensemble.
   notes/strip-velocity.md proposes a proof for real symmetric blocks with identity hopping using Kotani–Simon 7.2;
   Claude audited it on 2026-12-18 (no error found; three compressed steps listed there for an expert).
@@ -227,7 +254,7 @@ and the recommended next step. Keep the directions at its top current. Do not ov
   nothing larger);
   whether the logarithm in Proposition IV.4.1(ii) can be removed (N eigenvalues with a M <= C N log(N + 1) is proved by
   gluing; numerically N is about 0.085 a M at a fixed gap, 2026-12-17); after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order, the multiplicity n - 2r a.e. is proved (Theorem III.4.8, 2026-12-17; Lemma III.4.7 gives the rate
-  of the central exponents from the subharmonicity of the partial sums across the axis; tested for n = 5 and n = 7, r = 1, 2); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random operators outside III.2.7; integrable decay without exponential decay (finiteness of eigenvalues, the expansion of `log D`);
+  of the central exponents from the subharmonicity of the partial sums across the axis; tested for n = 5 and n = 7, r = 1, 2); determinism for odd order (needs a local Borg-Marchenko theorem of order n); point spectrum of random operators outside III.2.7; integrable decay without exponential decay (D continues across the axis, eigenvalues accumulate only at 0, are simple zeros of D, and the wave operators are complete, for L^1 coefficients, Proposition IV.3.1, 2026-12-18, (iv) by Codex; Proposition IV.3.3, 2026-12-18: 0 is not an eigenvalue under the moments int(|x||q_1| + x^2|p|) < inf on a half-line (sharp by an Euler example), Z finite under second moments when n(0) != 0; open: finiteness of eigenvalues when n(0) = 0 or for L^1 alone, the expansion of `log D`);
   the splitting of the pairs of zeros of E_M for fixed coefficients beyond first order (gap lengths; Proposition II.5.4 is first order);
   even order; the integrated trace formulas for variable coefficients of odd order `n >= 7` (n = 7 tested on 2026-12-17 for constant
   coefficients and through the expansion of G_H); a discrete analogue (item 18 of the old list in

@@ -1,4 +1,4 @@
-"""Certified: the even coefficients of part H of check_scattering.py have an eigenvalue (discussion after Proposition IV.2.3).
+"""Certified: the even coefficients of part H of check_scattering.py have an eigenvalue (discussion after Proposition IV.2.2).
 
 q_1 = s beta(x/a), p = 2 beta(x/a), a = 3/2, beta(t) = exp(1 - 1/(1 - t^2)) for |t| < 1 and 0 otherwise. For even coefficients
 D(lam) = 0 if and only if r = Re psi_x(0)/psi(0) = 0 and w = Im psi_xx(0)/psi(0) = 0 (where psi(0) != 0), with psi = e^(zeta x) for
@@ -18,7 +18,6 @@ does not change the ratios).
 """
 
 from math import comb
-from math import e as E_NUM
 
 from flint import acb, arb, ctx
 
@@ -27,7 +26,7 @@ ctx.prec = 212
 A = arb(3) / 2
 DELTA = arb(1) / 64  # dyadic, so that x is exact; delta/a = 1/96, beta < 1e-20 on [-a, -a + delta]
 N_TERMS = 50
-KR = 6.0  # K * R on each step
+KR = 6  # upper bound on K * R
 RHO = 0.25  # h / R
 P_COEF = {"t": arb(2)}  # p = t beta(x/a); t = 2 in the main example, t = 0 in the second
 
@@ -77,9 +76,9 @@ def bound(z: acb | arb) -> float:
     return float(abs(z).upper()) * (1 + 1e-12) + 1e-300
 
 
-def taylor_step(y0: list[acb], x0: arb, hx: arb, radius: float, kbound: float, lam: arb, s: arb) -> list[acb]:
+def taylor_step(y0: list[acb], x0: arb, hx: arb, radius: arb, kbound: arb, lam: arb, s: arb) -> list[acb]:
     """One Taylor step from x0 to x0 + hx (hx an exact ball), with the majorant bound for the tail."""
-    h = float(hx.upper()) * (1 + 1e-15)
+    assert 0 < hx < radius < A - abs(x0) and kbound * radius <= KR
     b = beta_series(x0, N_TERMS)
     ys = [y0]
     for k in range(N_TERMS):
@@ -90,19 +89,15 @@ def taylor_step(y0: list[acb], x0: arb, hx: arb, radius: float, kbound: float, l
     for k in range(N_TERMS, -1, -1):  # Horner
         out = [o * hh + c for o, c in zip(out, ys[k], strict=True)]
     # tail bound from the majorant
-    u0 = max(bound(c) for c in y0)
-    kr, rho = kbound * radius, h / radius
-    term = u0 * comb_real(kr, N_TERMS + 1) * rho ** (N_TERMS + 1)
-    q = (kr + N_TERMS + 1) / (N_TERMS + 2) * rho
-    assert q < 1
-    tail = term / (1 - q) * (1 + 1e-9)
+    # Majorize every coefficient by the integer-exponent series (1-t/R)^(-KR).
+    # The successive ratios decrease, including when the actual K*R is below 1.
+    u0 = max(abs(c).upper() for c in y0)
+    rho = hx / radius
+    term = u0 * comb(KR + N_TERMS, N_TERMS + 1) * rho ** (N_TERMS + 1)
+    ratio = rho * (KR + N_TERMS + 1) / (N_TERMS + 2)
+    assert ratio < 1
+    tail = (term / (1 - ratio)).upper()
     return [c + acb(arb(0, tail), arb(0, tail)) for c in out]
-
-
-def comb_real(x: float, k: int) -> float:
-    """binom(x + k - 1, k) for real x > 0, an upper bound (x rounded up to an integer)."""
-    xi = int(x) + 1
-    return float(comb(xi + k - 1, k))
 
 
 def solve(lam: arb, s: arb, verbose: bool = False) -> list[acb]:
@@ -115,27 +110,27 @@ def solve(lam: arb, s: arb, verbose: bool = False) -> list[acb]:
     dfree = [dz * (DELTA * free[0]), dz * (DELTA * free[1] + ex), dz * (DELTA * free[2] + 2 * ex * zeta)]
     y = free + dfree + [acb(0)] * 3
     # Gronwall on [-a, x1]
-    lam_b, s_b, zb, dzb = bound(lam), bound(s), bound(zeta), bound(dz)
-    tb = bound(P_COEF["t"])
-    kfull = lam_b + s_b * E_NUM / 2 + (tb + 0.5) * E_NUM + 2
+    lam_b, s_b, zb, dzb = (abs(c).upper() for c in (lam, s, zeta, dz))
+    tb = abs(P_COEF["t"]).upper()
+    kfull = (lam_b + (s_b / 2 + tb + 0.5) * arb(1).exp() + 2).upper()
     t1 = x1 / A
-    qbar = (s_b / 2 + tb + 0.5) * bound((1 - 1 / (1 - t1 * t1)).exp())
-    d = float(DELTA.upper())
-    ytil = 2.718281828 ** (zb * d) * (1 + zb + zb**2 + dzb * (d * (1 + zb + zb**2) + 1 + 2 * zb))
-    err = qbar * ytil * d * 2.718281828 ** (kfull * d) * 1.01
+    qbar = ((s_b / 2 + tb + 0.5) * (1 - 1 / (1 - t1 * t1)).exp()).upper()
+    d = DELTA
+    ytil = (zb*d).exp() * (1 + zb + zb**2 + dzb * (d * (1 + zb + zb**2) + 1 + 2 * zb))
+    err = (qbar * ytil * d * (kfull*d).exp()).upper()
     y = [c + acb(arb(0, err), arb(0, err)) for c in y]
     if verbose:
-        print(f"   [-a, -a + delta]: coefficients below {qbar:.1e}, Gronwall error {err:.1e}")
+        print(f"   [-a, -a + delta]: coefficients below {float(qbar):.1e}, Gronwall error {float(err):.1e}")
     x = x1
     steps = 0
     while True:
         dist = float((A + x).lower()) if float(x.mid()) < 0 else float((A - x).lower())
-        radius = min(0.9 * dist, KR / kfull)
+        radius = min(0.9 * dist, (KR - 1e-10) / float(kfull))
         h = RHO * radius
         last = float(x.mid()) + h >= 0
         hx = -x if last else arb(h)  # the last step ends exactly at 0
         assert float(hx.upper()) <= RHO * radius * 1.0001
-        y = taylor_step(y, x, hx, radius, kfull, lam, s)
+        y = taylor_step(y, x, hx, arb(radius), kfull, lam, s)
         steps += 1
         x = x + hx
         if last:
@@ -182,6 +177,7 @@ def certify(lam: arb, s: arb, t: int) -> tuple[arb, arb]:
     ymat = inverse2([[float(c.mid()) for c in row] for row in jac_mid])
     ya = [[arb(c) for c in row] for row in ymat]
     radius_vec = [arb(0, r), arb(0, r)]
+    assert abs(ya[0][0]*ya[1][1] - ya[0][1]*ya[1][0]) > 0
     kraw = []
     for i in range(2):
         term = -(ya[i][0] * f_mid[0] + ya[i][1] * f_mid[1])
@@ -190,10 +186,10 @@ def certify(lam: arb, s: arb, t: int) -> tuple[arb, arb]:
             term += c * radius_vec[j]
         kraw.append(term)  # K(X) - midpoint
     print(f"   psi(0) on the box: |psi(0)| >= {float(abs(u0_box).lower()):.3e} (with psi = e^(zeta (x + a)) for x <= -a)")
-    assert float(abs(u0_box).lower()) > 0
+    assert abs(u0_box) > arb("0.6" if t == 2 else "0.59")
     for name, kk in zip(("lam", "s"), kraw, strict=True):
         print(f"   Krawczyk: K(X) - mid in [{float(kk.lower()):.3e}, {float(kk.upper()):.3e}] for {name}; box radius {r:.0e}")
-        assert float(kk.upper()) < r and float(kk.lower()) > -r
+        assert abs(kk) < arb("5e-15") < arb(r)
     print(f"   CERTIFIED: exactly one (lam, s) with D(lam) = 0 in lam = {lam.mid().str(15)} +- {r:.0e},"
           f" s = {s.mid().str(15)} +- {r:.0e}")
     return lam, s

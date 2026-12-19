@@ -11,6 +11,10 @@ Then q_1 and p are smooth and real with support in [-a, a], H phi = lam_0 phi, a
  B. Numerical, independent of the formulas for phi: for three choices of (lam_0, s, t) with a = 3/2 the function D of
     Proposition 5.8 is computed by integrating H psi = lam psi. D(lam_0) = 0 and alpha(lam_0) = 0; the solution psi is a
     multiple of phi; and the number of eigenvalues from the Levinson-type formula of Proposition 5.12(v).
+ C. Exact: the example of Deift, Tomei and Trubowitz (CPAM 35 (1982), Remark 2 after Theorem 1, (17)) in their convention
+    L = i d^3 - i (2 q d + q') + p (so q = -q_1/2 and their p is -p here). The function e^(-i mu x) / cosh(sqrt3 mu x) is an
+    eigenfunction with eigenvalue 8 mu^3 when q = -9 mu^2 / (2 cosh^2) and p = 9 mu^3 / cosh^2. The printed p = 9 mu^2 / cosh^2
+    fails; this is a misprint. It is the soliton case of A with nu = -mu.
 """
 
 import math
@@ -132,6 +136,29 @@ class Prescribed:
         return np.exp(np.concatenate([[0], np.cumsum(pieces)]))
 
 
+def part_c() -> None:
+    x = sp.Symbol("x", real=True)
+    mu = sp.Symbol("mu", positive=True)
+    c = sp.cosh(sp.sqrt(3) * mu * x)
+    phi = sp.exp(-sp.I * mu * x) / c
+
+    def residual(q, p):
+        lphi = sp.I * sp.diff(phi, x, 3) - sp.I * (2 * q * sp.diff(phi, x) + sp.diff(q, x) * phi) + p * phi
+        return sp.simplify(((lphi - 8 * mu**3 * phi) / phi).rewrite(sp.exp))
+
+    q = -sp.Rational(9, 2) * mu**2 / c**2
+    assert residual(q, 9 * mu**3 / c**2) == 0
+    printed = residual(q, 9 * mu**2 / c**2)
+    assert printed != 0 and abs(complex(printed.subs({x: 0.3, mu: 0.7}).evalf())) > 0.1
+    # Our formulas of Proposition IV.2.3 with nu = -mu, kappa = sqrt3 mu, s = -kappa tanh(kappa x), t = nu.
+    nu, kappa = -mu, sp.sqrt(3) * mu
+    s_ = -kappa * sp.tanh(kappa * x)
+    q1 = kappa**2 - s_**2 - 2 * sp.diff(s_, x)
+    p_ours = nu * (2 * kappa**2 - 2 * s_**2 - sp.diff(s_, x))
+    assert sp.simplify(q1 + 2 * q) == 0 and sp.simplify(p_ours + 9 * mu**3 / c**2) == 0
+    print("C. Deift-Tomei-Trubowitz (17): eigenvalue 8 mu^3 with p = 9 mu^3/cosh^2 (printed mu^2 fails); same as the soliton of A")
+
+
 def part_b() -> None:
     print("\n== B: D(lambda) from the differential equation alone, support [-3/2, 3/2]")
     for lam0, b_s, b_t in ((-8.0, 0.0, 0.0), (3.0, 0.0, 0.0), (-2.0, 0.4, 0.7)):
@@ -159,4 +186,5 @@ def part_b() -> None:
 if __name__ == "__main__":
     part_a()
     part_b()
+    part_c()
     print("\nALL PASS")

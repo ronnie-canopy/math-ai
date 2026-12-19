@@ -1,9 +1,28 @@
 # AGENTS.md
 
-This repository's working rules are in [CLAUDE.md](CLAUDE.md); they apply to every AI model, not only Claude.
-Read it and README.md first.
+This repository's working rules are in [CLAUDE.md](CLAUDE.md). They apply to every AI model, not only Claude.
+Read it and README.md first. Python on RD's Mac: `~/Documents/GitHub/.venv.nosync/bin/python` (or `uv run python`).
 
-RD works with several AI models in turn. The handoff file between them is
-[notes/next-directions.md](notes/next-directions.md): read it (and its log at the end) at the start of a session,
-review the previous model's uncommitted changes (`git status`, `git diff`), and add a dated log entry at the end
-(what changed, what was checked, what is unverified, the next step). Commit or push only when RD asks.
+## Session checklist (RD, 2026-12-18; the same list is at the top of CLAUDE.md)
+
+RD works with several AI models in turn. These files and tools connect them:
+
+- **Start.** Run `python tools/session_start.py`. It shows git state, work claimed by another model, the last
+  handoff entry, the review-ledger report (new, renumbered or changed results; open issues), and stale checks. Then read
+  [notes/next-directions.md](notes/next-directions.md) (directions at the top, log at the end) and review the last
+  model's uncommitted work (`git diff`) before building on it.
+- **During.** Claim long work first: `python tools/claim.py start <Model> "<work>" --files <files>`
+  ([notes/in-progress.md](notes/in-progress.md)). Run checks through `python tools/run_checks.py <words>` (or
+  `--stale`), so that each run is recorded in `notes/check-runs.json`. After editing a paper, run
+  `python tools/ledger.py --update` to mark affected reviews STALE or CHECK. `python tools/deps.py <label>` shows what a
+  result uses and what uses it.
+- **Reviews.** Record every review in [notes/review-ledger.md](notes/review-ledger.md), as a referee would: verdicts,
+  numbered issues, and originality and value with a stated confidence. Rows are keyed by LaTeX label, so they survive
+  renumbering. Never rewrite another model's entries.
+- **New results.** Follow [.claude/skills/add-result/SKILL.md](.claude/skills/add-result/SKILL.md). It is written for
+  Claude but binds every model: check script first, status note, introduction, README, notes, build, pages looked at,
+  lint. Templates are in [notes/templates.md](notes/templates.md).
+- **End.** Release claims (`python tools/claim.py done <Model>`). Add a dated handoff log entry (what changed, what was
+  checked, what is unverified, the next step). Commit or push only when RD asks.
+
+Lint with `ruff check --fix .` and never run `ruff format`. Do not cite from memory. Do not overstate novelty.

@@ -1,14 +1,15 @@
-"""Part III, Conjecture 2.9: the density of states near zero energy for a bump in q_1 (2026-12-18).
+"""Part III, Theorem 2.9 and Remark 2.10, the density of states near zero energy for a bump in q_1.
 
 Model of Theorem 2.8: p = 0, q_1 = a beta on each unit cell, amplitudes independent and uniform on [-1, 1], beta the
 bump of check_cell_stress.py. At zero energy the cubic equation is the symmetric square of y'' + q_1 y / 4 = 0. Let
 y_- and y_+ be the solutions decaying at the left and right ends, m_pm = y_pm'(0)/y_pm(0), Delta = m_- - m_+, and
 N = N_- + N_+ with N_- = int_{-inf}^0 (y_-/y_-(0))^4 and N_+ = int_0^inf (y_+/y_+(0))^4. Theorem 2.8 has
-G(0, 0, 0 + i0) = i / (2 Delta^2). The conjecture is that near zero
+G(0, 0, 0 + i0) = i / (2 Delta^2). The model near zero is
 
-    G(0, 0, z) = i / (2 Delta^2 - i z N)  (1 + small),                          (*)
+    G(0, 0, z) approximately i / (2 Delta^2 - i z N).                           (*)
 
-so that sqrt(h) E Im G(0, 0, i h) -> (pi / sqrt 2) K and nu((-h, h)) ~ 2 K sqrt(h), where K is the density of Delta at
+The proof controls the scaled mean absolute error at z = ih. The real-axis comparison is exploratory.
+We have sqrt(h) E Im G(0, 0, i h) -> (pi / sqrt 2) K and nu((-h, h)) ~ 2 K sqrt(h), where K is the density of Delta at
 0 weighted by N^(-1/2) (cell boundary), or that weight times int_0^1 y^4 (phase average; y(0) = 1).
 Tested:
   1. The residue. If Delta = 0 then y^2 is an L^2 eigenfunction of H at 0, and the spectral theorem gives
@@ -159,12 +160,16 @@ def test_pathwise(cheb: list[np.ndarray]) -> None:
     s = 20000
     left, right = rng.uniform(-1, 1, (2, s, L))
     delta, n = second_order(cheb, left, right)[:2]
+    absolute_errors = []
     for h in (1e-6, 1e-8):
         g = green(taylor(1j * h, "Q"), left, right).imag
         diff = np.sqrt(h) * (g - 1 / (2 * delta ** 2 + h * n))
+        absolute_errors.append(np.mean(np.abs(diff)))
         print(f"   z = i {h:.0e}: sqrt(h) E Im G = {np.sqrt(h) * g.mean():.4f}, mean difference from (*) "
-              f"{diff.mean():+.5f} +- {diff.std() / np.sqrt(s):.5f}")
+              f"{diff.mean():+.5f} +- {diff.std() / np.sqrt(s):.5f}, scaled mean absolute error {absolute_errors[-1]:.5f}")
         assert abs(diff.mean()) < 0.01 * np.sqrt(h) * g.mean() + 3 * diff.std() / np.sqrt(s)
+    # Regression on this fixed sample, with no claimed rate in the theorem.
+    assert absolute_errors[1] < absolute_errors[0]
     for e in (1e-6, 1e-8):
         g = green(taylor(e, "Q"), left, right).imag
         model = 2 * delta ** 2 / (4 * delta ** 4 + e ** 2 * n ** 2)
@@ -191,7 +196,7 @@ def test_constant(cheb: list[np.ndarray]) -> None:
     print(f"   {len(n)} samples, {near.sum()} with |Delta| < {eps}: density of Delta at 0 {near.mean() / (2 * eps):.3f}; "
           f"K = {k0:.4f} +- {se:.4f} at x = 0, {k_mid:.4f} at x = 1/2, {k_avg:.4f} averaged over the cell")
     print(f"   predicted: sqrt(h) E Im G(ih) -> {np.pi / np.sqrt(2) * k0:.4f} (x = 0), {np.pi / np.sqrt(2) * k_mid:.4f} "
-          f"(x = 1/2); nu((-h, h)) ~ {2 * k_avg:.4f} sqrt(h); d nu / dE ~ {k_avg / 2:.4f} |E|^-1/2")
+          f"(x = 1/2); nu((-h, h)) ~ {2 * k_avg:.4f} sqrt(h); limiting rescaled density {k_avg / 2:.4f} |t|^-1/2")
 
     rng = np.random.default_rng(17)
     left, right = rng.uniform(-1, 1, (2, 40000, L))

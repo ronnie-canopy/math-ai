@@ -172,3 +172,31 @@ For the realified 18 by 12 matrix of transfer derivatives the range lies in an e
 ## Free transfer powers and the right Weyl line
 
 In check_cell_stress.py at $E=0.18$ the condition number of $T^{39}$ exceeds $10^{16}$. With 40 conjugates the apparent ranks were four and two. The first eight give rank seven in both examples, with seventh singular values above $0.002$ and eighth below $10^{-12}$. The six distinct off-diagonal eigenvalues and one common diagonal eigenvalue of conjugation give the algebraic ceiling. At nonreal energy use $F(\bar z)^{-1}=B_0F(z)^*B_0$ on the right. Direct backward solves at $\bar z$ check this identity independently. A convergence check as the height tends to zero can miss an error of conjugation.
+
+
+## Conditional averaging near a matching amplitude
+
+In III.2.9 the dominant amplitude window has width of order $\sqrt h$. A fixed grid can miss it entirely. The check in check_zero_average.py uses $a=a_j+\sqrt{hN(a_j)/2}\tan\theta/|\Delta'(a_j)|$ and doubles the quadrature order. The signed mean of the Green approximation error can conceal cancellation. For the integrated estimate use the mean of its absolute value, scaled by $\sqrt h$.
+
+
+## Chain length at weak localization, and heavy tails of N (III.2.9, 2026-12-18)
+
+The cubic Weyl lines in check_cell_stress.weyl_lines are pullbacks with error about $e^{-2\gamma(0)L}$. For
+amplitudes uniform on $[-0.5,1.5]$ the second-order exponent is $\gamma(0)=0.010$. With $L=300$ cells per side
+($2\gamma L=6$) the cubic Green function fell below $1/(2\Delta^2+hN)$ by 0.03 to 0.06 at $h=10^{-8}$, which looked
+like a failure of Theorem III.2.9. With $L=1200$ the mean difference was $10^{-5}\pm2\cdot10^{-4}$. Compute
+$\gamma(0)$ first and take $2\gamma L\ge20$. Separately, $N$ has heavy tails at the matches (99% quantile near
+$5\cdot10^4$ for $[-3,3]$). On $4\cdot10^4$ samples a direct mean at $h=10^{-6}$ came out 3 standard errors above the
+limit, but on $4\cdot10^5$ samples it agreed. At small heights use many samples, or compare sample by sample.
+
+## Random draws in set order, and roots of a polynomial with a repeated factor (2026-12-18)
+
+- `random.seed(...)` does not make a script reproducible if the random values are handed out while iterating over a
+  `set` of sympy symbols. Set order follows string hashes, which change with every process (PYTHONHASHSEED).
+  `checks/check_nonspecial.py` drew different jets on every run for this reason. It passed for weeks and then failed in
+  the baseline run of 2026-12-18. Sort the symbols by name before assigning values.
+- `mp.polyroots` on a polynomial with a double root returns that root with only about half the working digits (≈1e-20
+  at 40 digits). A threshold of 1e-25 then fails. Factor square-free over Q first (`Poly.sqf_list()`) and find the
+  roots of each factor separately.
+- The failing draw was not an error of the lemma. A double zero of the Krylov determinant Δ carried two distinct points
+  of D(x) on different sheets over the same z. The test wrongly assumed one point over each zero.

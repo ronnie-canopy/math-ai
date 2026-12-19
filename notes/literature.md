@@ -4,6 +4,41 @@ The first section was moved here word for word from CLAUDE.md on 2026-12-16. It 
 (`boussinesq_curves_green_sigma.tex`); the literature notes of the spectral papers are in `notes/history.md`, under
 "Second paper", and are summarized in the table at the end of this file.
 
+## Paper copies and access, 18 December 2026
+
+**Review ledger issue #7.** Both 1976 originals are on this Mac. The 2006 author upload is readable online. Compare the assumptions with I.2.3 before deciding overlap. Finding a paper does not settle the review.
+
+### Complete local copies
+
+The links work in the shared workspace. The `literature/` directory is excluded from Git, so the source links in the last column are also provided for other machines. The text files preserve page boundaries. Use the scans to check symbols, names and formulas because the OCR is imperfect.
+
+| Paper | Local files | Source and version |
+|---|---|---|
+| W. N. Everitt and V. Krishna Kumar, *On the Titchmarsh–Weyl theory of ordinary symmetric differential expressions I. The general theory* | [PDF](../literature/web/oddorder/EverittKrishnaKumar1976_I.pdf) · [text](../literature/web/oddorder/EverittKrishnaKumar1976_I.txt) | [Delpher volume](https://resolver.kb.nl/resolve?urn=KBKWG02:022194001:pdf#page=11), *Nieuw Archief voor Wiskunde* (3) **24** (1976), pp. 1–48 |
+| W. N. Everitt and V. Krishna Kumar, *II. The odd-order case* | [PDF](../literature/web/oddorder/EverittKrishnaKumar1976_II.pdf) · [text](../literature/web/oddorder/EverittKrishnaKumar1976_II.txt) | [Delpher volume](https://resolver.kb.nl/resolve?urn=KBKWG02:022194001:pdf#page=121), same volume, pp. 109–145 |
+| I. V. Cherednik, *Differential equations for the Baker–Akhiezer functions of algebraic curves* | [PDF](../literature/web/cherednik/Cherednik1978_faa2004_ru.pdf) · [text](../literature/web/cherednik/Cherednik1978_faa2004_ru.txt) | [Math-Net FAA 2004](https://www.mathnet.ru/eng/faa2004), Russian original, 1978, pp. 45–54. English edition pp. 195–203 |
+| I. V. Cherednik, *Reality conditions in “finite-zone integration”* | [PDF](../literature/web/cherednik/Cherednik1980_dan43672_ru.pdf) · [text](../literature/web/cherednik/Cherednik1980_dan43672_ru.txt) | [Math-Net DAN 43672](https://www.mathnet.ru/eng/dan43672), Russian original, 1980, pp. 1104–1108. Separate work for the reality question in Part V |
+| E. A. Kuznetsov and A. V. Mikhailov, *Stability of stationary waves in nonlinear weakly dispersive media* | [PDF](../literature/web/kdv/KuznetsovMikhailov1975.pdf) · [text](../literature/web/kdv/KuznetsovMikhailov1975.txt) | [JETP English scan](https://www.jetp.ras.ru/cgi-bin/dn/e_040_05_0855.pdf), **40**, pp. 855–859. Russian original 1974, English edition 1975. Relevant to the phase shift in V.3.4 |
+| Fritz Gesztesy and Gerald Teschl, *Commutation methods for Jacobi operators* | [PDF](../literature/web/teschl/CommJac.pdf) · [text](../literature/web/teschl/CommJac.txt) | [Gerald Teschl's copy](https://www.mat.univie.ac.at/~gerald/ftp/articles/CommJac.pdf), 31 PDF pages, for comparison with Part V |
+
+The [University of Amsterdam journal guide](https://staff.fnwi.uva.nl/t.h.koornwinder/dutchmathjournals/NieuwArchief.html) points to Delpher. Its [1976 volume record](https://resolver.kb.nl/resolve?urn=KBKWG02:022194001:00001) is **KBKWG02:022194001**. In the 308-page PDF the two runs are **11–58 and 121–157**, counting from one. The offset changes between the two issues. Both title pages and article ends were checked. All six PDFs passed Ghostscript rendering and page-by-page text extraction. This entry records acquisition and identification only.
+
+### Author uploads found online
+
+- **Don Hinton and Albert Schneider (2006), [Titchmarsh–Weyl coefficients for odd-order linear Hamiltonian systems](https://www.researchgate.net/publication/290792485_Titchmarsh-Weyl_coefficients_for_odd_order_linear_Hamiltonian_systems).** Don Hinton uploaded the full text on 27 January 2016. I checked the title, the abstract and Theorem 5.3 (equation 5.5) in the online text. The theorem characterizes a rectangular coefficient by a square-integrability condition. The abstract uses a regular endpoint and a singular limit-point endpoint. The site returned HTTP 403 for the PDF download. [Local bookmark](../literature/web/oddorder/HintonSchneider2006.webloc).
+- **Shinichi Kotani (1984), [Ljapunov indices determine absolutely continuous spectra of stationary random one-dimensional Schrödinger operators](https://www.researchgate.net/publication/261357212_Ljapunov_Indices_Determine_Absolutely_Continuous_Spectra_of_Stationary_Random_One-dimensional_Schrodinger_Operators).** The page lists a full text uploaded by the author on 4 April 2019. I could verify the listing only. The PDF download returned HTTP 403. [Local bookmark](../literature/web/kotani/Kotani1984.webloc).
+
+### Still seeking complete copies
+
+These are identification and library links. No freely downloadable complete copy was verified in this pass.
+
+- Odd order and transport — [V. Krishna Kumar (1982), direct convergence theorem](https://doi.org/10.1080/16073606.1982.9632261) and [Shinichi Kotani (1997), generalized Floquet theory](https://www.sciencedirect.com/science/article/pii/S0960077997000428).
+- Periodic complex KdV — Björn Birnir, [Complex Hill’s equation (1986)](https://doi.org/10.1002/cpa.3160390102), [Singularities (1986)](https://doi.org/10.1002/cpa.3160390302), [Blow-up and existence beyond it (1987)](https://doi.org/10.1137/0147049). These are the three references named by Gesztesy and Holden in the notes to Appendix F.
+- Part IV, issue #6 — Richard Beals, Percy Deift and Carlos Tomei, [Direct and Inverse Scattering on the Line](https://doi.org/10.1090/surv/028). The local end matter contains no chapters.
+- Part V — Fritz Gesztesy and Roman Svirsky, [(m)KdV solitons on the background of quasi-periodic finite-gap solutions](https://doi.org/10.1090/memo/0563).
+- Theorem numbers in books — Barry Simon, [Trace Ideals and Their Applications, second edition](https://doi.org/10.1090/surv/120) and Hershel M. Farkas and Irwin Kra, [Riemann Surfaces, second edition](https://doi.org/10.1007/978-1-4612-2034-3).
+- Part III, historical comparison — [Freeman Dyson (1953)](https://doi.org/10.1103/PhysRev.92.1331) and [T. P. Eggarter and R. Riedinger (1978)](https://doi.org/10.1103/PhysRevB.18.569). The publisher requested authentication for the PDFs.
+
 ## What is new, and what is known
 
 State of knowledge on 2026-12-15, after reading the papers listed below. The search was not exhaustive.
@@ -452,6 +487,194 @@ Not yet read: Kotani 1984 (Taniguchi Symposium) and Kotani 1997 (equality k_ac =
   (literature/web/arxiv_2107_08518): Section 2 read by Claude on 2026-12-18. It quotes the Dyson form
   rho(E) ~ 1/|E ln^3 |E|| (Eggarter and Riedinger, Phys. Rev. B 18 (1978), not read) with a localization length
   ~ |ln |E||. Cited in Remark III.2.10 only for this contrast: there gamma(0) -> 0, here gamma(0) > 0 and the
-  conjectured rate (Conjecture III.2.9) is the pure power |E|^-1/2. Still not read: Dyson 1953, Eggarter-Riedinger,
+  limiting rescaled measure in III.2.9 has density proportional to |t|^-1/2. Still not read: Dyson 1953, Eggarter-Riedinger,
   any work on density-of-states singularities of random Sturm-Liouville or higher-order equations at special energies.
   A web search on 2026-12-18 for random third-order operators and symmetric squares found nothing relevant.
+
+
+### Part III.2.9 and 2.10, 18 December 2026
+
+The proof of III.2.9 derives the interval asymptotic from the Poisson integrals by pushing a weighted measure to $[0,1]$ and identifying its moments. It is self-contained and removes the unchecked Karamata reference. The comparison with the Dyson law was rechecked in [Akshay Krishna and R. N. Bhatt, Section 2, p. 2](https://arxiv.org/pdf/2107.08518#page=2). The authors there discuss a random hopping chain. This comparison does not establish priority for the cubic result.
+
+## Papers from Lotfi Hermi, 18 December 2026 (read by Claude the same day)
+
+Lotfi Hermi answered the request of 2026-12-18. RD saved the files, and Claude copied them to `literature/lotfi-2026-12-18/`
+(git-ignored), with extracted text alongside. Item 1(b), MathSciNet on one-dimensional random operators with a.c. spectrum,
+returned 197 records; Lotfi skipped it.
+- **MathSciNet export for item 1(a)** (odd or third order with a.c. spectrum or Lyapunov exponents; the exact query is not
+  recorded). `MathSciNet1.pdf` and `MathSciNet2.pdf` hold 14 records, mostly unrelated (circle maps, narrow operators,
+  control). Two are relevant, both already cited:
+  - Badanin–Korotyaev MR3184605 (St. Petersburg Math. J. 25 (2014) 713–734). The review confirms a.c. spectrum ℝ of
+    multiplicity 1 or 3, with σ₃ = {ρ ≤ 0} bounded.
+  - Badanin–Korotyaev MR2968195 (JDE 253 (2012), arXiv:1112.4973).
+  Nothing on ergodic or random odd-order operators.
+- **Behncke and Hinton, PLMS (3) 97 (2008) 425–449** (doi:10.1112/plms/pdn002), read in full for the statements.
+  - The setting is asymptotic integration: coefficients combining smoothness and decay, or tending to constants.
+  - Corollary 3.2: def T = (n, n+1) on the half-line for order 2n+1.
+  - Theorem 6.2: on ℝ, no s.c. spectrum; σ_ac(H, k) = σ_ac(H₀, k), with k = (2n+1) minus the number of L² solutions of
+    L₊u = λu and L₋u = λu.
+  - Example 5.7 and Example 6.3: the step −iy''' + aχ_[0,∞) y has σ_ac(H,1) = ℝ.
+  - Theorem 6.8: for bounded coefficients satisfying the asymptotic-integration conditions, a.c. multiplicity 1 outside a
+    bounded interval.
+  - pp. 446–447, after Example 6.5: piecewise constant coefficients have no bound states, for odd as for even order.
+    "One can create finitely many embedded bound states by modifying the coefficients on finite intervals" (sketch only).
+  - Example 6.7: "There may possibly be eigenvalues embedded in the essential spectrum."
+  - Now cited in I (status of 4.5 and 5.1), III (introduction, status of 3.3 and 3.4) and IV (remark after 2.3, its status).
+- **Deift, Tomei and Trubowitz, CPAM 35 (1982) 567–628**, read for the assumptions and examples (Sections 1–2, pp. 567–579).
+  - The operator is L = i d³ + (1/i)(q d + d q) + p, that is, q = −q₁/2 and their p is −p here. Coefficients are in
+    Schwartz space.
+  - Remark 2 after Theorem 1, (17), pp. 576–577: the soliton. Its eigenfunction e^{−iμx}/cosh(√3μx) has eigenvalue 8μ³.
+    In (17), p should read 9μ³/cosh²; the printed μ² fails (check_embedded.py, part C).
+  - p. 578: in the self-adjoint case, zeros of T₁ on the boundary rays "can occur and do indeed correspond to
+    L²(ℝ)-eigenfunctions".
+  - General Assumption (19), p. 578: T₁ and T₂ have no zeros in the closed sectors minus 0, which "excludes the
+    possibility of L² eigenvalues".
+  - The Remark after Lemma 2: the solutions of their Section 6 have T₁ ≡ 1.
+  - So the statement "purely a.c." that Korotyaev (JMAA 2019) attributes partly to DTT is an assumption of DTT, not a
+    theorem. Now cited in IV (introduction, the notes of 2.2, 2.3 and 3.x) and V (soliton notes).
+- Still not obtained: Everitt and Krishna Kumar (Nieuw Arch. Wisk. 1976); Hinton and Schneider (2006); Beals; Beals–Deift–Tomei;
+  Caudrey; McKean (CPAM 1981).
+- Gesztesy, Holden, Simon and Zhao, "Trace formulae and inverse spectral theory for Schrödinger operators", Bull. Amer.
+  Math. Soc. (N.S.) 29 (1993) 250–255: saved by RD to Downloads on 2026-12-16 and moved on 2026-12-18 to
+  `literature/GesztesyHoldenSimonZhao1993_BullAMS.pdf`. Not yet read or cited.
+
+## Open-access search for the papers still missing (Claude, 2026-12-18)
+
+Web searches found no free full text for any of the six. The citations below were confirmed in several independent
+sources.
+- Everitt and Krishna Kumar, "On the Titchmarsh–Weyl theory of ordinary symmetric differential expressions II: the
+  odd-order case", Nieuw Arch. Wisk. (3) 24 (1976) 109–145, Zbl 0338.34012.
+  - Part I, "The general theory", is the same volume, 1–48.
+  - The follow-up is Krishna Kumar, Quaest. Math. 5 (1982) 165–185.
+  - Some papers misquote this one: one gives vol. 34, and Clark–Gesztesy (math/0312177) swaps Parts I and II.
+- Hinton and Schneider, "Titchmarsh–Weyl coefficients for odd order linear Hamiltonian systems", J. Spectral Math. 1 (2006)
+  1–36. Theorem 5.3 gives the rectangular M-function; Mogilevskii (arXiv:1307.6741) says his m coincides with it.
+- McKean, "Boussinesq's equation on the circle", CPAM 34 (1981), no. 5, 599–691, doi:10.1002/cpa.3160340502. A different
+  paper with the same title is in Physica D 3 (1981) 294–305.
+- Beals, "The inverse problem for ordinary differential operators on the line", Amer. J. Math. 107 (1985) 281–366,
+  doi:10.2307/2374417 (JSTOR).
+- Beals, Deift and Tomei, "Direct and Inverse Scattering on the Line", AMS Math. Surveys Monogr. 28 (1988),
+  doi:10.1090/surv/028. AMS eBook; Internet Archive lends it (borrow only). The review by Sachs, Bull. AMS 22 (1990)
+  349–353, is free.
+- Caudrey, "The inverse problem for the third order equation u_xxx + q(x)u_x + r(x)u = −iζ³u", Phys. Lett. A 79 (1980)
+  264–268, doi:10.1016/0375-9601(80)90343-6 (confirmed via Crossref; 90342-4 is a different paper).
+- DOIs of McKean, Beals and Beals–Deift–Tomei confirmed via Crossref. Everitt–Krishna Kumar (1976) and Hinton–Schneider
+  (2006) have no DOI.
+- McKean (CPAM 1981): RD downloaded it on 2026-12-18; filed as `literature/McKean1981_CPAM.pdf` (93 pages, with text).
+  Not yet read.
+- Beals (Amer. J. Math. 1985) and Caudrey (Phys. Lett. A 1980): RD downloaded both on 2026-12-18. They are filed as
+  `literature/Beals1985_AmerJMath.pdf` and `literature/Caudrey1980_PhysLettA.pdf`, with text. Read for the question in
+  issue #6, whether these sources prove "no eigenvalues" as Korotyaev 2019 says.
+  - Beals works only with "generic" q (Definition 3.6: the normalized eigenfunction extends to the closed sectors, (3.7);
+    simple zeros of minors, (3.9)). These contain a dense open set (Theorem 3.11). Remark 7.56 leaves the self-adjoint
+    case "to a separate paper".
+  - Caudrey treats the general (non-self-adjoint) problem under (15), ∫(|q|+|r|)e^{K|x|} < ∞ for all K, which he says
+    can be weakened. He assumes simple poles in the open sectors and does not discuss the self-adjoint spectrum
+    (pp. 264–266 read).
+  - Neither proves the absence of eigenvalues. Part IV, the remark after Proposition 2.3, now says so; bibitems Be85 and
+    Ca80 were added. Of Korotyaev's four references only Beals–Deift–Tomei (book, 1988) remains unread.
+- Beals–Deift–Tomei (book, 1988), end matter only: RD downloaded on 2026-12-18 the free AMS file
+  `surv028-endmatter.pdf` (front matter, contents, Appendices A and B, references, indices; 30 pages). It is filed as
+  `literature/BealsDeiftTomei1988_endmatter.pdf`, with text. It is **not the book**: none of the chapters is in it. What the
+  contents show, for issue #6: §11 "Generic operators and scattering data"; §16 "Generic selfadjoint operators and
+  scattering data" (with "forbidden regions"); §18, §19 "Genericity at z = 0" and "at z ≠ 0", the latter "ensuring by
+  perturbation in the selfadjoint case that only allowable zeros occur on ∂Ω"; §32 "Selfadjointness of L"; §36
+  "Eigenfunction expansions and classical scattering theory". So the book, like Beals (1985), works with generic operators
+  reached by perturbation; whether it proves that a self-adjoint operator with decaying coefficients has no eigenvalues
+  cannot be decided from the contents. The book itself is still needed; Part IV keeps saying it was not read.
+- **Behncke and Hinton, "Spectral theory of Hamiltonian systems with almost constant coefficients", J. Differential
+  Equations 250 (2011) 1408–1426, doi:10.1016/j.jde.2010.10.014.** RD downloaded it on 2026-12-18 (not one of the papers
+  on the list; it is their reference [4] = BH 2008 that Part I to IV cite). Filed as `literature/BehnckeHinton2011_JDE.pdf`,
+  with text. Read: Sections 1, 2.4, 2.5. Systems J u' = (Az + B)u with A >= 0, coefficients f = f0 + f1 + f2 + f3 as in
+  their (1.7) (f0 constant; (f1')^2, f1'', f2', f3 in L^1; f1, f1', f2 = o(1)), so L^1 perturbations of constants included.
+  - Theorem 2.6(b), odd order on R, with J as in their (2.18) and limits allowed to differ at the two ends: T is
+    essentially self-adjoint, no singular continuous spectrum, the a.c. spectrum is that of the limiting operators, and
+    z is in sigma_ac(H, k) if there are 2n + 1 - k square integrable solutions at the two ends together (the system form
+    of BH 2008 Theorem 6.2). Proof: "the method of proof extends immediately" from the even case (Theorem 2.4).
+  - Theorem 2.7: for asymptotically constant smooth coefficients, eigenvalues accumulate at most at the critical values
+    omega_i (real zeros of the discriminant of the limiting polynomial). The proof is a short sketch (analyticity of the
+    eigenfunctions in z near an accumulation point). They note that the examples of their reference [6] have embedded
+    bound states.
+  - Theorem 2.3: constant coefficients give finitely many eigenvalues.
+  - Relevance: Part IV, Proposition 3.1 (`prop:decay`). Its part (iii) (no singular continuous spectrum, multiplicity one
+    off Z, for integrable coefficients) is covered in substance by Theorem 2.6(b), if H = iL_3 is put into their system
+    form (not verified here). Its part (iv) proves that Z accumulates only at 0 under exponential decay; Theorem 2.7 states
+    this for asymptotically constant coefficients. Part IV does not cite BH 2011 yet.
+- **Everitt and Krishna Kumar 1976, I and II** (copies fetched by Codex from Delpher, `literature/web/oddorder/`): read by
+  Claude on 2026-12-18 for issue #7. Half-line theory of odd order 2k − 1 with smooth coefficients; k − 1 <= N_+ <= 2k − 1,
+  k <= N_- <= 2k − 1 (II, (1.14)); the minimal case (k − 1, k) iff [fg](∞) = 0 on the maximal domain (II, Theorem 3.1);
+  only example i y''' = λy (II, Section 6); the line is set aside (II, Section 1); no a.c. spectrum. Cited in Parts I and
+  III as EK76a, EK76b. Deficiency-index conditions are in their references (Unsworth, QJM (2) 24 (1973) 177–188; Pfeiffer,
+  JDE 11 (1972) 145–155; Kogan and Rofe-Beketov, Proc. Roy. Soc. Edinburgh A 72 (1973/74) 281–298; reference list checked
+  on the page image), none read.
+
+## Papers fetched by Codex, read by Claude on 2026-12-18 (night)
+
+- **Cherednik 1978** (FAA 12:3, 45–54; Russian original, `literature/web/cherednik/`). Proposition 2.2: for a smooth curve, a
+  nonspecial divisor D of degree g off ∞, there is a unique nonspecial D_ and a differential ω with divisor D + D_ − 2∞,
+  normalized at ∞, and the dual Baker–Akhiezer function with poles D_. Then φψ̃ω is regular off ∞ (used in Theorem 2.3,
+  Lemma 2.7 for the coefficients of L_r); the introduction calls this a refinement of Burchnall–Chaundy on adjoint rings.
+  Remark 1.8(3): Gelfand–Dickey (FAA 11:2, 1977, "The resolvent and Hamiltonian systems", not read) express φ'φ^{-1} and φψ
+  through the jets of the diagonal resolvent, for matrix coefficients. Proposition 2.9 and Theorem 3.3(2): reality, D_ = conj D.
+  **Consequence for paper 1:** Theorem 4.4(ii) is in substance Cherednik's construction (issue #8). Paper 1's "What was known"
+  now says so (bibitem Ch78); what remains is the identification with the Green's function on L^2(R) and with the (1,p)
+  entry of adj(y − J) (Theorems 4.1, 4.4(i)), and Theorem 7.2.
+- **Cherednik 1980** (DAN, 1104–1108, Math-Net dan43672; volume not on the scan). Anti-involution σ; condition
+  σD + D ~ K + ∞1 + ∞2 or K + 2∞; Theorem 1 (a divisor S of degree g − 1 with σS + S ~ K); Proposition 1: the classes form
+  2^{d−g} copies of a real g-torus, 2^d = number of σ-invariant points of order two. Cited in Part V (Ch80).
+- **Kuznetsov–Mikhailov 1975** (Sov. Phys. JETP 40, 855–859). KdV on the cnoidal wave u0 = −2℘(x + iω') + const, **one
+  gap** ("only two allowed bands"; the old note "two-gap" was wrong). Soliton (16) → u0(x + 2 Re a) at −∞ (17); collisions
+  pairwise with extra phase −4 Re(ζ(b)a); (19): Σ a_n in the lattice for a localized perturbation, at least two
+  dislocations. Cited in Part V, status of Theorem 3.4 (KM75).
+- **Gesztesy–Teschl, Commutation methods for Jacobi operators** (JDE 128, 1996). Theorem 4.4 double commutation for Jacobi;
+  Remark 4.5(i): λ1 in the continuous spectrum gives an embedded eigenvalue when a real solution square summable at one end
+  exists. Section 7: discrete FIT formula for the isospectral torus. Cited in Part V's introduction (GTJ).
+- **McKean 1981** (CPAM 34). Read Sections 1, 4, 8, 9, 12. Operator −D³ + qD + Dq + p with real q, p (good Boussinesq), not
+  Part II's H. Section 9: auxiliary spectrum f(0) = f(1) = f(2) = 0 (suggested by Nirenberg); poles of the BA function project
+  to it, not conversely. Section 12: Σ[λ(p_n) − λ(q_n)] = −(1/3)[q'(x) − q'(0)] + p(x) − p(0), Σ[λ²(p_n) − λ²(q_n)] = 6∫_0^x c6,
+  c1..c6 listed, difference form only. Section 8: distant roots of the discriminant real, double or simple pairs, expansion
+  in 1/n, splitting decays rapidly (for his reality). No product formula for the three-point determinant. Part II's status
+  notes of 5.2 and 5.3 updated.
+- **Cherednik 1980, volume.** DAN SSSR 252 (1980), 1104–1108, taken from Dubrovin 1981, reference [49]. Part V's bibitem now has it.
+- **Gelfand–Dickey 1977** ("The resolvent and Hamiltonian systems", FAA 11:2; Russian original, `literature/web/duality/`).
+  Section 8, Theorem 6: a closed linear system for the jets of the formal resolvent kernel on the diagonal. For n = 2 the
+  diagonal equation is "most easily" obtained from a product of two solutions; for first-order matrix operators R = ‖φ_i ψ_j‖,
+  ψ an adjoint solution. Formal series only, no L^2 statement. Cited in paper 1 (GD77) as the formal counterpart of Theorem 4.1.
+  The English pages were not seen; the bibitem gives none.
+- **Krichever 1977** (Russian Math. Surveys 32:6, 185–213), **Dubrovin 1981** (Russian Math. Surveys 36:2, 11–92),
+  **Krichever–Shiota** (arXiv:1111.0164, Section 3, credits the dual function to Cherednik 1978). Read for issue #8: none
+  states that the product of the Baker–Akhiezer function and its dual (times the differential) is the Green's function on
+  L^2. Cited in paper 1 (Kr77, Du81, arXiv number in the text).
+- **Gilbert 1977** ("The deficiency index of a third order operator", Pacific J. Math. 68:2, 369–392, `literature/web/oddorder/`).
+  Leading term i y‴, power coefficients a x^α, b x^β, c x^γ on [1, ∞). Theorem 4, case III (γ ≤ 0, α ≤ 0): (2, 1), from
+  n₊ + n₋ = 3 (Dunford–Schwartz II, XIII.10.E.II(5), not read) and n₊ ≥ 2, n₋ ≥ 1 (Everitt; Kogan–Rofe-Beketov). So the
+  minimal case for bounded coefficients on a half-line is classical in substance; Lemma I.2.3(ii) is its form on the line.
+  Cited in Part I, status of 2.1–2.5 (Gi77).
+- **Transport papers for #9** (read 2026-12-18, late night; `literature/web/transport/`). Asch–Knauf (cond-mat/9710169, Nonlinearity 11
+  (1998)): Theorem 2.3, periodic, any dimension, q(t)ψ/t → group velocity of the Bloch bands for (Dψ,Dψ)+(qψ,qψ) < ∞; Corollary 2.4,
+  abs(∇E_n)² ≤ 2(E_n − inf⟨V⟩) for H = D²/2 + V. Fillman (arXiv:1603.01173, CMP 350 (2017)): Theorem 1.1, limit-periodic Jacobi in EC(η0(R)),
+  every operator, ker Q ∩ ℓ¹ = 0; Corollary 2.2 rate t^(−1/5) for periodic. Kachkovskiy (arXiv:2001.01314): Theorem 2.4, a.e. phase, from
+  exponential dynamical localization of the dual (Corollaries 1.1, 1.2: small analytic potentials). Young (arXiv:2109.12096, J. Spectral
+  Theory 13 (2023)): Theorem 1.2, continuum limit-periodic EC(η(R)), ψ ∈ D_s, s > 2. Gomez Solis (arXiv:2611.01303v3, 24 Nov 2026):
+  Theorem 1.2, weaker two-scale condition o(p_{n+1}^(−2) e^(−η p_n)), η > 7√2 R; cites Han–Gomez Solis arXiv:2509.16787 (Jacobi) and gives
+  DMY as J. Spectral Theory 16 (2026), no. 3, 995–1032. Ge–Kachkovskiy §1.1: not aware of such results for general a.c. operators.
+  None treats general ergodic potentials. Cited in the velocity note (Ka20, GS26).
+
+## 2026-12-18 (late night): Teschl's book and Deift-Simon Section 4, for the Jacobi section of the velocity note
+
+- G. Teschl, *Jacobi Operators and Completely Integrable Nonlinear Lattices*, Math. Surveys Monogr. 72, AMS, 2000. Copy in
+  `literature/web/teschlbook/jacop.pdf` (author's site; AMS permission for personal use; git-ignored). Read: Chapter 5 (printed
+  pp. 87-101: (5.1)-(5.4) and Hypothesis H.5.1, Theorem 5.15 (Thouless), (5.69)-(5.73), Lemma 5.16, Theorem 5.17, (5.78)-(5.80),
+  Lemma 5.18 and the sentence after its proof: m~_+(lambda+i0) = -conj(m~_-(lambda+i0)), the bar checked on the page image, printed
+  page 99), Theorem 3.16, (1.99), (2.10)-(2.13). Cited in ergodic_velocity.tex, Section 9, by these numbers. The text layer cannot
+  be searched with grep; use Python str.find.
+- P. Deift and B. Simon, CMP 90 (1983): Sections 1, 2 and 4 re-read for Proposition 9.3 of the velocity note. Their "Jacobi case"
+  is the discrete Schroedinger operator (a = 1); Theorem 1.7 (2 sin(alpha) sinh(gamma) >= Im E) is proved in Section 4 from the
+  Thouless formula alone, so it carries over to variable a with the factor exp(E log a). Not searched: whether this form is in the
+  literature on ergodic Jacobi matrices (Simon's books, Remling, Damanik-Fillman).
+- 2026-12-18 (late night), checked for the fixes after the Fable reviews: Kotani-Simon (CMP 119, 1988), remark after Theorem 6.2C
+  (page image, p. 420): E tr G_E(0,0) = int dk(E')/(E' - E); Korotyaev (JMAA 478, 2019) (1.7) D_+(k) = conj(D_-)(conj k) and
+  Theorem 1.2 (page image, p. 84); McKean (CPAM 1981) Section 9, p. 633 (free three-point determinant as three sines; distant roots
+  real and simple) and Section 10, Step 1, p. 639 (nice circles abs(k) = (2 pi/sqrt 3)(n + 1/2)); Badanin-Korotyaev arXiv:1903.07411v1
+  (6.17), (7.16)-(7.17), Lemma 8.1; Kachkovskiy arXiv:1505.07150 Lemma 5.3, (5.1)-(5.5) and the end of Section 5; Zhang-Zhao
+  arXiv:1512.02195 Theorem 1; Damanik-Malinovitch-Young arXiv:2403.19618 Open Questions 4-6.

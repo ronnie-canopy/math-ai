@@ -1,6 +1,6 @@
 # Which solutions contribute to the spectrum?
 
-Read pages 32–43 of the [Part III reading copy](../boussinesq_spectral_iii_no_status.pdf). Theorem 4.8 counts the independent channels at an energy. Corollary 4.9 identifies the solutions that supply them.
+Read pages 36–46 of the [Part III reading copy](../boussinesq_spectral_iii_no_status.pdf). Theorem 4.8 counts the independent channels at an energy. Corollary 4.9 identifies the solutions that supply them.
 
 ## Start with a polynomial
 
@@ -62,7 +62,7 @@ The order matters. First bring the imaginary offset ε to zero with N fixed. Onl
 
 ## How far does the response to a point source reach?
 
-Corollary 4.11 on pages 38–39 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
+Corollary 4.11 on pages 41–42 gives a second interpretation of the numbers b. Put a source at the origin and look at the Green function at energy E + iε, with ε small and positive. Measure distance in the variable t = ε|x|. That keeps a point at distance 1/ε in view as ε shrinks.
 
 A channel with positive b contributes to the left, and one with negative b contributes to the right. In the approximation, its real-energy wave is multiplied by an envelope exp(−t/|b|) and a coefficient determined by its value at the source. The squared envelope is exp(−2t/|b|). For example, if |b| = 4, the fraction of that channel’s limiting mass beyond distance 2/ε is exp(−1), about 37%. The waves still oscillate and can interfere at individual points. The result concerns an integrated squared error.
 
@@ -72,7 +72,7 @@ Here t measures scaled distance. The next argument connects this calculation to 
 
 ## Which way does the wave packet go?
 
-Theorem 4.12 on pages 39–42 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
+Theorem 4.12 on pages 42–45 uses t for **physical time**. Let the wave evolve by U(t) = exp(−itH). Suppose the initial wave packet is normalized and belongs to the absolutely continuous subspace. Measure position at time t and divide the answer by t. The theorem predicts the limiting distribution of that ratio. In spectral coordinates, give each energy and channel its share of the packet’s squared norm and assign it velocity −b. The minus sign comes from the convention for the Lagrange form.
 
 For the fifth-order polynomial at the beginning of this guide, here are the three possibilities at energy 2.5. Each velocity is the derivative of the polynomial at the indicated root.
 
@@ -95,7 +95,7 @@ The conclusions have different scopes. The distributional prediction applies to 
 
 ## A direct check in a quasiperiodic medium
 
-Pages 42–43 give a second way of finding a speed. Start with the positive function
+Pages 45–46 give a second way of finding a speed. Start with the positive function
 
     u(x) = 1 + 0.28 cos(x + 0.3) + 0.23 cos(√2 x − 0.6).
 
@@ -133,3 +133,24 @@ $$
 When the slopes nearly coincide the denominator is very small. To get $|G_*|>s$ their difference must be less than $1/\sqrt{2s}$ in absolute value. Once we fix the position and amplitude of the cell containing the observation point, the other cells on the two sides are independent. The slope difference has a continuous density positive at zero. That is why the chance of this event is asymptotic to a positive constant times $1/\sqrt s$.
 
 The value is finite almost surely but its imaginary part has infinite mean. Rescaling the Green measure around zero and applying Fatou's lemma gives $\nu((-h,h))/(2h)\to\infty$. This is compatible with pure absolute continuity. The mass in the shrinking interval tends to zero, yet its ratio to the interval length grows without bound. By Corollary 4.13 the harmonic mean of the speed there tends to zero. We have no pointwise rate for the speed.
+
+
+## How fast does the mass shrink?
+
+Theorem 2.9 on pages 17–20 of the [reading copy](../boussinesq_spectral_iii_no_status.pdf) gives the rate. Let $h$ denote both the height above the real axis and the half-width of the energy interval. In the model of Theorem 2.8,
+$$
+\nu((-h,h))\sim 2K\sqrt h,\qquad
+\frac{\nu((-h,h))}{2h}\sim\frac{K}{\sqrt h}.
+$$
+For example, shrinking the interval by a factor of four eventually halves its mass and doubles its average density. The harmonic mean of the speed on that interval is asymptotic to $\sqrt h/(2\pi K)$.
+
+**Why one cell is enough.** Freeze every random choice except the amplitude $a$ in a full cell just to the left of the observation cell. The right decaying solution is fixed. The left direction rotates as $a$ varies. At a matching amplitude $a_j$, the two slopes agree. Write their difference as $\Delta(a)$ and the sum of the fourth-power integrals of the normalized second-order solutions as $N(a)$.
+
+The Lagrange identity controls the true solutions at imaginary energies. It shows that in the narrow region $a=a_j+\sqrt h\,t$,
+$$
+ h\operatorname{Im}G(0,0,ih)\ \longrightarrow\
+ \frac{1}{2\Delta'(a_j)^2t^2+N(a_j)}.
+$$
+A peak of height proportional to $1/h$ and width proportional to $\sqrt h$ contributes an area proportional to $1/\sqrt h$. The difficult part is justifying the average over all the frozen cells. Slopes can become infinite. Encoding the solutions by points of a closed disc gives an integral bound independent of those cells.
+
+The proof then recovers interval masses from the Green function at every rescaled height. The limiting measure has density $(K/2)|t|^{-1/2}$. This leaves open whether the original density has that pointwise asymptotic. For the bump and uniform law in the numerical check, $K$ is estimated at $0.1894\pm0.0021$. Its value depends on the model.

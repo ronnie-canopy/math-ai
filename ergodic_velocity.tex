@@ -37,11 +37,12 @@ On this subspace the Heisenberg position divided by time has the same strong lim
 moment of position. This makes
 quantitative the dynamical reflectionlessness of ergodic Jacobi matrices proved by Breuer, Ryckman and Simon, which
 gives the direction of motion of the two channels. The proof
-uses only Kotani theory and the ergodic theorem: the means along the orbit of the squared modulus and of the square of
+uses only Kotani theory, the ergodic theorem and the eigenfunction expansion by the Weyl solutions (reproved here): the means along the orbit of the squared modulus and of the square of
 the normalized Weyl solution at real energy determine the resolvent at distances of order $1/\delta$ from the source at
 energy $E+i\delta$, and a time-frequency argument with Fatou's lemma turns this into the dynamics without any estimate
-uniform in the energy. For $-d^2/dx^2+V$ on $L^2(\R)$ the same speed formula holds.
-Convergence of the time-averaged velocity then is proved for states of finite kinetic energy.
+uniform in the energy. For $-d^2/dx^2+V$ on $L^2(\R)$ the same speed formula holds, and convergence of the time-averaged velocity is proved for
+states of finite kinetic energy. The theorem extends to ergodic Jacobi matrices, with the speed bounded by $2\bar a\sin(\pi k)$,
+$\bar a$ the geometric mean of the off-diagonal coefficients.
 \end{abstract}
 
 \maketitle
@@ -117,18 +118,39 @@ It acts by multiplication by $\pm1/(\pi k'(E))$ in these two channels.
 
 \medskip
 \noindent\textbf{Earlier results on transport.} Damanik, Malinovitch and Young \cite[Section~4.3]{DMY24} survey what is known for
-one-dimensional operators with absolutely continuous spectrum. As described there, strong ballistic transport was proved
-for periodic Schr\"odinger operators by Asch and Knauf \cite{AK98} and for periodic Jacobi matrices by Damanik, Lukic and
-Yessen \cite{DLY15}, and for limit-periodic Jacobi matrices that are exponentially well approximated by periodic ones by
-Fillman \cite{Fi17}. For quasi-periodic operators, Kachkovskiy \cite[Theorems~3.1 and~3.2]{Ka16} proved convergence of the
+one-dimensional operators with absolutely continuous spectrum. Strong ballistic transport was proved
+for periodic Schr\"odinger operators by Asch and Knauf \cite[Theorem~2.3]{AK98}, for periodic Jacobi matrices by Damanik, Lukic and
+Yessen \cite{DLY15} (as described in the survey), and for limit-periodic Jacobi matrices that are exponentially well approximated by periodic ones by
+Fillman \cite[Theorem~1.1]{Fi17}, for every operator of the class. For quasi-periodic operators, Kachkovskiy \cite[Theorems~3.1 and~3.2]{Ka16} proved convergence of the
 time-averaged velocity along a sequence of times for almost every phase, when the cocycles are $L^2$-reducible, with
 $\|Q(x)\|=\frac1\pi\operatorname{ess\,sup}dE/dN$; Ge and Kachkovskiy \cite[Theorems~2.1 and~2.2]{GK23} proved strong
 ballistic transport for every phase on sets of energies where the cocycles are smoothly reducible, globally under an
 integrability condition on the conjugations; Zhang and Zhao \cite[Theorem~1]{ZZ17} proved ballistic transport in the
-exponent sense for almost every phase for analytic one-frequency potentials with purely absolutely continuous spectrum.
+exponent sense for analytic one-frequency potentials with purely absolutely continuous spectrum (the lower bound for almost
+every phase, the upper bound for every phase);
+Kachkovskiy \cite[Theorem~2.4]{Ka20} proved strong ballistic transport for almost every phase of small analytic quasi-periodic
+potentials from exponential dynamical localization of the dual family. In the continuum, Young \cite[Theorem~1.2]{Yo23} and
+Gomez Solis \cite[Theorem~1.2]{GS26} proved it for limit-periodic potentials approximated exponentially fast by periodic ones,
+for each such operator, on initial states of the class $D_s$, $s>2$ (regular and fast-decaying). Ge and Kachkovskiy write that they are not aware
+of results of this form for general Schr\"odinger operators with absolutely continuous spectrum, apart from decaying potentials
+\cite[Section~1.1 and footnote~1]{GK23}. In each of these classes the velocity operator is built from the structure of the potential
+(Bloch bands, the dual eigenvectors, limits of periodic approximants). Kachkovskiy relates it to the density of states: in the
+proof of his Theorem~3.2 \cite[Lemma~5.3, (5.1)--(5.3) and the end of Section~5]{Ka16}, the limit operator of the dual family is
+diagonal in the dual eigenbasis, with entries of modulus $\frac1\pi(dN/dE)^{-1}$ at the corresponding energies. So for
+$L^2$-reducible quasi-periodic families the speeds $1/(\pi k')$ are already there, along a sequence of times and after averaging
+over phases; he calls the argument fairly standard and refers to Avila, Fayad and Krikorian for analytically reducible cocycles
+(not read here). What Theorem~\ref{thm:main} adds is the generality (every bounded ergodic potential, no duality or reducibility),
+convergence for all times, the fibrewise description for almost every single phase, and the position operator.
 The survey asks whether purely absolutely continuous spectrum implies ballistic transport for every one-dimensional
 Schr\"odinger operator \cite[Open Question~4]{DMY24}. Theorem~\ref{thm:main} does not answer this question, which concerns
-each operator, but gives the ergodic almost-sure version for all bounded potentials, with the velocity identified.
+each operator, but gives the ergodic almost-sure version for all bounded potentials, with the velocity identified. In the
+classes above it is weaker in one respect: the theorems for limit-periodic potentials hold for every operator of the class, not
+for almost every phase, and Fillman's \cite[Corollary~2.2]{Fi17} gives a rate $t^{-1/5}$ in the periodic case, while
+Theorem~\ref{thm:main} gives none. The survey also asks whether strong ballistic transport holds for all states in $D(X)$ for every
+finite-gap Jacobi matrix \cite[Open Question~5]{DMY24}, and for a dense set of states for Jacobi matrices of the Sodin--Yuditskii
+class \cite[Open Question~6]{DMY24}. A finite-gap Jacobi matrix is almost periodic, and its hull with the normalized Haar measure is an ergodic
+family; so Theorem~\ref{thm:jacobi} below gives strong ballistic transport for all states in $D(X)$ for almost every operator of
+the hull of a given finite-gap Jacobi matrix, not for every one. Whether this almost-sure form is known to experts has not been checked.
 
 \medskip
 \noindent\textbf{Method.} The argument adapts the proof of a theorem for ergodic operators of odd order
@@ -147,6 +169,14 @@ concentrate at one time give the dynamics (Section~\ref{sec:proof}).
 unbounded; an estimate of the kinetic energy outside a ball of radius $Rt$ replaces $\|A\|\le2$, and a Poisson integral argument gives the same speed
 $1/(\pi k')$ as on the lattice, bounded above by both $2\pi k$ and $2\sqrt{E+\|V\|_\infty}$.
 
+\medskip
+\noindent\textbf{Jacobi matrices.} Section~\ref{sec:jacobi} extends the theorem to ergodic Jacobi matrices
+(Theorem~\ref{thm:jacobi}), with Kotani theory from Teschl's book \cite{Te00}. The speed is again $1/(\pi k')$, and the
+complex-energy inequality of Deift and Simon gives $v\le2\bar a\sin(\pi k)$, where $\bar a$ is the geometric mean of the
+off-diagonal coefficients (Proposition~\ref{prop:dsjacobi}). Remark~\ref{rem:readings} reads the speed in three ways: current over
+density, the reciprocal of $\partial_\varepsilon\gamma(E+i\varepsilon)$ at $\varepsilon=0$, and, for periodic coefficients, two
+Wronskian identities that give both means of Section~\ref{sec:weyl} in one line each.
+
 \begin{status}
 Written on 2026-12-17 at RD's request, as a separate note adapting the method of Theorem~III.4.12 of the spectral papers
 on the Boussinesq Lax operator. The script \texttt{check\_schrodinger\_velocity.py} in \texttt{spectral/checks}
@@ -160,8 +190,13 @@ reading Deift--Simon and Breuer--Ryckman--Simon, the claims were narrowed: the n
 the expansion and the direction of motion are Breuer--Ryckman--Simon's.
 Avila, Last and Simon \cite[Section~6]{ALS10} already give $\nu=0$ almost everywhere.
 Priority for the resolvent profile and the strong limit with its explicit speed remains to be checked.
-Asch and Knauf, Damanik, Lukic
-and Yessen, and Fillman are cited as described in the survey of Damanik, Malinovitch and Young, not read. MathSciNet not
+Read on 2026-12-18 (copies fetched by Codex): Asch and Knauf (cond-mat/9710169, Section~2), Fillman (arXiv:1603.01173,
+Sections~1 and~2), Kachkovskiy (arXiv:2001.01314, Sections~1 and~2), Young (arXiv:2109.12096, Section~1), Gomez Solis
+(arXiv:2611.01303, November 2026, Section~1 and the references) and Ge and Kachkovskiy, Section~1.1. Each covers one class of
+potentials; none states a theorem for general ergodic potentials, and Gomez Solis, the most recent, cites none. The journal
+reference of the survey of Damanik, Malinovitch and Young is taken from Gomez Solis's list. Damanik, Lukic
+and Yessen is cited as described in the survey, not read; nor were the books of Damanik and Fillman, or Han and Gomez Solis
+(arXiv:2509.16787, limit-periodic Jacobi matrices; abstract only). MathSciNet not
 searched. The statement is not in the survey of Damanik, Malinovitch and Young (2024); whether it is known in another
 form, for example to experts in Kotani theory, has not been checked. Novelty not checked.
 \end{status}
@@ -273,7 +308,7 @@ $y(n)=(\varphi(n),\overline{\varphi(n)})$ and
 \]
 
 \begin{lemma}\label{lem:frame}
-Let $(E,\omega)\in\mathcal G$, $\delta>0$, and let $u$ satisfy the difference equation with value $z=E+i\delta$ at every
+Let $(E,\omega)\in\mathcal G_0$, $\delta>0$, and let $u$ satisfy the difference equation with value $z=E+i\delta$ at every
 site $n\ge n_0$. Put $a_1(n)=-iW_n(\overline\varphi,u)$ and $a_2(n)=iW_n(\varphi,u)$ for $n\ge n_0-1$. Then
 $u(n)=y(n)a(n)$ and $u(n+1)=y(n+1)a(n)$ for $n\ge n_0-1$, and
 \begin{equation}\label{eq:frame}
@@ -325,10 +360,11 @@ $A(r)=a^0-\int_0^rDA(s)\,ds$, so $A(r)=e^{-rD}a^0$ independently of the subseque
 \eqref{eq:frame} reads $a(n-1)=a(n)+\delta C(n)a(n)$, and the backward means of Lemma~\ref{lem:means} give $e^{rD}$.
 \end{proof}
 
-For the almost-everywhere conclusion see Avila, Last and Simon \cite[(5-7), (5-8), (6-16)]{ALS10}.
-The normalization of the Wronskian differs by a factor of two, immaterial for vanishing.
+The next theorem is due to Avila, Last and Simon \cite[Theorem~6.3 and the proof of Theorem~5]{ALS10} (whose
+normalization of the Wronskian differs by a factor of two, immaterial for vanishing); the proof below is different and uses
+the averaging of Lemma~\ref{lem:averaging}.
 
-\begin{theorem}\label{thm:means}
+\begin{theorem}[Avila, Last and Simon; another proof]\label{thm:means}
 For $(E,\omega)\in\mathcal G$ the mean $\nu$ of $\varphi^2$ in Lemma~\ref{lem:means} is zero on both half-lines. Thus
 $D=\operatorname{diag}(m,-m)$ with $m=m(E)=\pi k'(E)$.
 \end{theorem}
@@ -436,7 +472,7 @@ Finally, $\delta\|(H_\omega-E\mp i\delta)^{-1}(g-f)\|^2=\int\delta\,d\rho(\lambd
 spectral measure of $g-f$, which is singular. At every $E$ with $\rho([E-s,E+s])=o(s)$, which is almost every $E$, this tends
 to zero: the part $|\lambda-E|\le\delta$ is at most $\rho([E-\delta,E+\delta])/\delta$, the dyadic shells
 $2^{j-1}\delta<|\lambda-E|\le2^j\delta\le s_0$ contribute at most $4\sum_j2^{-j}\sup_{s\le s_0}\rho([E-s,E+s])/s$, and the
-rest at most $\delta\rho(\R)/s_0^2$.
+rest at most $4\delta\rho(\R)/s_0^2$, since the last complete shell ends beyond $s_0/2$ for $\delta<s_0/2$.
 \end{proof}
 
 \section{Proof of the theorem}\label{sec:proof}
@@ -447,7 +483,8 @@ on $\mathcal H_{\rm ac}$, with $v(E)=1/m(E)=1/(\pi k'(E))$. Then the conclusions
 \end{theorem}
 
 \begin{proof}
-\emph{Exponential averages.} Let $f\in\mathcal H_{\rm ac}$, $a>0$, $T>0$, $\sigma=\pm1$, $\delta=a/T$, $h$ bounded
+\emph{Exponential averages.} Initially take the diagonal multiplier on its maximal domain. Its bounded
+functional calculus is available before the speed bound is proved. Let $f\in\mathcal H_{\rm ac}$, $a>0$, $T>0$, $\sigma=\pm1$, $\delta=a/T$, $h$ bounded
 continuous with $0\le h\le1$, and
 \[
  F_T(s)=\langle U_{\sigma Ts}f,h(X/(\sigma T))U_{\sigma Ts}f\rangle .
@@ -485,8 +522,10 @@ $\int_Z|\hat g|^2dE/(2a)=\|f\|^2/(2a)$ by Proposition~\ref{prop:rep}. Fatou's le
 No bound uniform in $E$ is used. Since both sides are continuous in $f$ uniformly in $T$, and linear in $h$, this holds for
 every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $h$.
 
-\emph{Individual times.} Let $h\in C_c^\infty(\R)$ be real. Since
-$\|[H_\omega,h(X/L)]\|\le2\|h'\|_\infty/L$, $|F_T'(s)|\le2\|h'\|_\infty\|f\|^2$ for all $T$. Let $p(s)=2^{-s}-4^{-s}$ and
+\emph{Individual times.} Let $h\in C_c^\infty(\R)$ be real. Then $|F_T|\le\|h\|_\infty\|f\|^2$, and
+$F(s)=\int_Z\bigl(|\hat f_1|^2h(sv)+|\hat f_2|^2h(-sv)\bigr)dE$ is continuous in $s$ by dominated convergence, also before $v$ is
+known to be bounded. Since
+$\|[H_\omega,h(X/L)]\|\le2\|h'\|_\infty/|L|$, $|F_T'(s)|\le2\|h'\|_\infty\|f\|^2$ for all $T$. Let $p(s)=2^{-s}-4^{-s}$ and
 $k_j=p^j/\int_0^\infty p^j$. Each $p^j$ is a finite combination of the functions $e^{-2as}$ with $a>0$, so
 $\int k_j(F_T-F)\,ds\to0$ as $T\to\infty$ for fixed $j$. The function $p$ has its unique maximum $1/4$ at $s=1$ and tends to
 zero at $0$ and $\infty$, so $\int k_j(s)|s-1|\,ds\to0$; with the uniform Lipschitz bound,
@@ -498,7 +537,7 @@ bounded continuous $h$. Polarization gives the matrix elements between vectors o
  \|U_t^*h(X/t)U_tf-h(\mathcal V)f\|^2=\langle f,U_t^*|h|^2(X/t)U_tf\rangle-2\operatorname{Re}\langle h(\mathcal V)f,U_t^*h(X/t)U_tf\rangle+\|h(\mathcal V)f\|^2\to0 .
 \]
 
-\emph{Current and position.} Let $\chi\in C_c^\infty(\R)$ be even, nonincreasing on $[0,\infty)$, equal to one on $[-1,1]$,
+\emph{Current and position.} Let $\chi\in C_c^\infty(\R)$ be even, with $0\le\chi\le1$, nonincreasing on $[0,\infty)$, equal to one on $[-1,1]$,
 $X_L=X\chi(X/L)$ and $A_L=i[H_\omega,X_L]$. Then $U_t^*X_LU_tf-X_Lf=\int_0^tU_s^*A_LU_sf\,ds$. With $t=\sigma T$ and $L=RT$,
 $X_{RT}/t=h_{R}(X/t)$ for $h_R(x)=x\chi(x/R)$, which is bounded and continuous, and $\|X_{RT}f\|/T\to0$ by dominated
 convergence. So $\frac1t\int_0^tU_s^*A_{RT}U_sf\,ds\to h_R(\mathcal V)f$. The operator $A-A_L$ has the coefficients
@@ -579,8 +618,10 @@ $m_+(z,\omega)=u_+'(0)/u_+(0)$, $m_-(z,\omega)=-u_-'(0)/u_-(0)$; then $m_\pm(z,T
 \begin{enumerate}
 \item[(C1)] For $\varepsilon>0$, $\E\bigl[1/\operatorname{Im}m_\pm(E+i\varepsilon,\cdot)\bigr]=2\gamma(E+i\varepsilon)/\varepsilon$
 \cite[Theorem~6.2C(d)]{KS88}; at almost every $E\in Z$ the right side has a finite limit as $\varepsilon\downarrow0$
-\cite[Lemma~7.1]{KS88}. So for almost every $E\in Z$ the limits $m_\pm(E+i0,\omega)$ exist for $\mu$-almost every $\omega$, and
-$\E\bigl[1/\operatorname{Im}m_\pm(E+i0,\cdot)\bigr]<\infty$ by Fatou's lemma; this is (7.5) of Deift and Simon \cite{DS83}.
+\cite[Lemma~7.1]{KS88}. The boundary values $m_\pm(E+i0,\omega)$ exist for almost every $E$, for each $\omega$, because
+$m_\pm(\cdot,\omega)$ are Herglotz functions; by Fubini, for almost every $E$ they exist for $\mu$-almost every $\omega$. By
+Fatou's lemma, $\E\bigl[1/\operatorname{Im}m_\pm(E+i0,\cdot)\bigr]<\infty$ for almost every $E\in Z$; this is (7.5) of Deift and
+Simon \cite{DS83}.
 \item[(C2)] For almost every $(E,\omega)\in Z\times\Omega$, $m_-(E+i0,\omega)=-\overline{m_+(E+i0,\omega)}$ \cite[Theorem~7.3]{KS88}.
 \item[(C3)] For $\mu$-almost every $\omega$, $P_{\rm ac}\mathbf 1_{\R\setminus Z}(H_\omega)=0$
 \cite[Theorem~5.4 with $\ell=1$]{KS88}, the theorem of Pastur and Ishii.
@@ -606,7 +647,9 @@ The first identity follows by spectral calculus. For the second, integrate the i
 over $0\le y\le1$ and use stationarity. This diagonal resolvent identity follows by integrating
 the Green equation against the conjugate kernel and taking imaginary parts.
 The integrals are finite since the resolvent maps $L^2$ to $H^2$ uniformly in $\omega$ for fixed $z$,
-and evaluation at $y$ is bounded there uniformly in $y$.
+and evaluation at $y$ is bounded there uniformly in $y$. This normalization of $k$ is the one of Kotani and Simon, in which
+$k$ enters the Thouless formula and $\alpha=\pi k$ in Deift and Simon: the remark after Theorem~6.2C of \cite{KS88} states
+$\E\,G_\omega(0,0;z)=\int dk(\lambda)/(\lambda-z)$, which is the identity above again.
 
 By (C2), for almost every phase $F_\omega(\lambda+i0)=i g_\omega(\lambda)$
 with $0<g_\omega(\lambda)<\infty$ for almost every $\lambda\in Z$.
@@ -629,13 +672,10 @@ Both measures $\mathbf 1_Zm\,dE$ and $dk$ integrate $(1+E^2)^{-1}$ by the upper 
 At almost every $E\in Z$, Poisson differentiation now gives $c_\delta\to1$,
 $(P_\delta*(\mathbf 1_Z m))(E)\to m(E)$ and $(P_\delta*dk)(E)\to k'(E)$.
 Thus $m(E)=\pi k'(E)$ without exchanging a boundary limit with expectation.
-Alternatively, by Poltoratski and Remling \cite[Theorem~1.1(a)]{PR}, the singular part of each reflectionless
-representing measure is carried by the set where $Z$ has density zero. On the common set of density-one
-points of $Z$ we can therefore average the absolutely continuous densities directly.
 
 \begin{theorem}\label{thm:continuum}
 For $\mu$-almost every $\omega$ there is a self-adjoint operator $\mathcal V$ on $\mathcal H_{\rm ac}$, commuting with $H_\omega$, with
-trivial kernel, which on the fibre at almost every energy $E\in Z$ of the representation of Proposition~\ref{prop:rep} has the eigenvalues
+trivial kernel, which on the fibre at almost every energy $E\in Z$ of the continuum representation constructed below has the eigenvalues
 $\pm v(E)$, $v(E)=1/m(E)$, and
 \[
  v(E)=\frac1{\pi k'(E)}\le\min\{2\pi k(E),\,2\sqrt{E+M}\}\qquad\text{for almost every }E\in Z .
@@ -650,8 +690,11 @@ $\frac1t\int_0^tU_s^*AU_sf\,ds\to\mathcal Vf$.
 
 So every nonzero $f\in\mathcal H_{\rm ac}\cap H^1(\R)\cap D(X)$ exhibits strong ballistic transport in the sense of
 \cite[Definition~2.1(1)]{DMY24}, for almost every $\omega$. For periodic potentials this is the theorem of Asch and Knauf
-\cite{AK98}, and for limit-periodic potentials of Pastur--Tkachenko class Young \cite{Yo23} proved strong ballistic transport, both
-as described in \cite[Section~4.3]{DMY24}. Since $v=1/(\pi k')$, the inequality
+\cite[Theorem~2.3]{AK98}, whose velocity is the group velocity of the Bloch bands, $1/(\pi k')$ in our normalization, and whose
+domain condition $\|f'\|^2+\|xf\|^2<\infty$ is the one of (iii). For limit-periodic potentials approximated exponentially fast by periodic
+ones, Young \cite[Theorem~1.2]{Yo23} and Gomez Solis \cite[Theorem~1.2]{GS26} proved strong ballistic transport on $D_s$, $s>2$, for each such
+operator. In the periodic case the bound $v\le2\sqrt{E+M}$ of Theorem~\ref{thm:continuum} is Corollary~2.4 of Asch and Knauf \cite{AK98} (for $\frac12D^2+V$ there), in the sharper form
+$v\le2\sqrt{E-\inf V}$. Since $v=1/(\pi k')$, the inequality
 $2\pi^2kk'\ge1$ of Deift and Simon \cite[Theorem~1.2, with $\alpha=\pi k$]{DS83} gives $v(E)\le2\pi k(E)$, the group velocity of
 $-d^2/dx^2$ at the same value of the integrated density of states.
 
@@ -671,8 +714,9 @@ case this was part of the definition of $\mathcal G$. Since $\operatorname{Im}(\
 $\psi'(x)/\psi(x)=m_+(E+i0,T_x\omega)$, $|\varphi(x)|^2=g_E(T_x\omega)$ with $g_E=(2\operatorname{Im}m_+(E+i0,\cdot))^{-1}$, and
 $\E[g_E]=m(E)$. Birkhoff's theorem for the flow gives the means of $|\varphi|^2$ over $[0,L]$ and $[-L,0]$, both $m(E)$. For
 $\varphi^2=g_E(T_x\omega)\zeta(x)$ with $|\zeta|=1$, $\zeta'/\zeta=2i\operatorname{Im}(\psi'/\psi)=i/g_E(T_x\omega)$, so $\zeta$ is
-carried by the skew-product flow $(\omega',\zeta)\mapsto\bigl(T_x\omega',\exp\bigl(i\int_0^xg_E(T_y\omega')^{-1}dy\bigr)\zeta\bigr)$,
-which preserves $\mu$ times arc length, and the proof of Lemma~\ref{lem:means} gives the means $\nu$ of $\varphi^2$.
+carried by the skew-product flow $(\omega',\zeta)\mapsto\bigl(T_x\omega',\exp\bigl(i\int_0^xg_E(T_y\omega')^{-1}dy\bigr)\zeta\bigr)$
+on the invariant full-measure set of phases satisfying the boundary conditions above. There the integrand is
+continuous along each orbit since $\psi$ never vanishes. The flow preserves $\mu$ times arc length, and the proof of Lemma~\ref{lem:means} gives the means $\nu$ of $\varphi^2$.
 
 \emph{The frame and the averaging.} If $-u''+V_\omega u=(E+i\delta)u$ on $(x_0,\infty)$, put $a_1=-iW(\overline\varphi,u)$,
 $a_2=iW(\varphi,u)$. Then $u=a_1\varphi+a_2\overline\varphi$, $u'=a_1\varphi'+a_2\overline\varphi{}'$, and
@@ -695,7 +739,7 @@ to the range, then $F(E)\perp\hat g(E)$ for almost every $E$ and all $g$ in a co
 $\C^2$ because $\varphi$ and $\overline\varphi$ are linearly independent on $(-1,1)$. So $\mathcal U$ is unitary, as in
 Proposition~\ref{prop:rep}.
 
-\emph{The resolvent profile.} Proposition~\ref{prop:profile} holds for $g$ supported in $[-K,K]$, with $\delta\int_{x>K}$ and
+\emph{The resolvent profile.} Proposition~\ref{prop:profile} holds for $g$ supported in $(-K,K)$ (enlarge $K$), with $\delta\int_{x>K}$ and
 $\delta\int_{x<-K}$ in place of the sums: $(u_\delta(K),u_\delta'(K))\to ic_+(\varphi(K),\varphi'(K))$ by the convergence of
 $G_\omega$ and $\partial_xG_\omega$, and the rest of the proof is unchanged.
 
@@ -711,7 +755,10 @@ $A_L=i[H_\omega,X_L]=-i\xi_L''(X)-2i\xi_L'(X)\frac d{dx}$, bounded from $H^1$ to
 $U_t^*X_LU_tf-X_Lf=\int_0^tU_s^*A_LU_sf\,ds$ (differentiate for $f\in H^2$ and extend by continuity). Now
 $A-A_L=-2i(1-\xi_L'(X))\frac d{dx}+i\xi_L''(X)$, where $1-\xi_L'$ vanishes on $[-L,L]$ and is bounded by a constant $c_\chi$, and
 $|\xi_L''|\le c_\chi/L$. Let $\eta$ and $\eta_L=\eta(X/L)$ be as in that proof, $f\in\mathcal H_{\rm ac}\cap D(H_\omega)$, $w_s=U_sf$, and
-$Q(s)=\langle\eta_Lw_s,(H_\omega+M)\eta_Lw_s\rangle$. With $B=i[H_\omega,\eta_L]$, which is symmetric, $Q'(s)=2\operatorname{Re}\langle Bw_s,(H_\omega+M)\eta_Lw_s\rangle$;
+$Q(s)=\langle\eta_Lw_s,(H_\omega+M)\eta_Lw_s\rangle$. To differentiate, write $u_s=\eta_Lw_s$.
+In $Q(s+h)-Q(s)$ put the difference $u_{s+h}-u_s$ in the first slot of one term and, by symmetry, in
+the second slot of the other. This suffices since $u_s$ is differentiable in $L^2$ and continuous in the graph norm.
+With $B=i[H_\omega,\eta_L]$, which is symmetric, $Q'(s)=2\operatorname{Re}\langle Bw_s,(H_\omega+M)\eta_Lw_s\rangle$;
 since $\|Bw\|\le c(\|w'\|+\|w\|)/L$ and $\|(H_\omega+M)\eta_Lw_s\|\le\|(H_\omega+M)f\|+\|Bw_s\|$, $|Q'(s)|\le C\|(H_\omega+M+1)f\|^2/L$ for
 $L\ge1$. Hence, as $1-\xi_L'$ is supported where $\eta_L=1$,
 \[
@@ -765,8 +812,187 @@ $\sum_j|\langle e_j,f\rangle|^2v(E_j)^2=11.8650$, $11.3420$, $10.4649$ (eigenvec
 approximant): agreement to $0.26\%$, while the phases differ by $12\%$. (E) On the Bloch table of the approximant,
 $v\le2\pi k$ and $v\le2\sqrt{E+M}$, with ratio $0.9975$ at most below $E=10$, tending to one at high energy, as for $V=0$. The
 script tests (B)--(D) only through quantities that the theorem predicts; it does not test the domain statements (ii), (iii), nor
-Kotani's equality in the continuum beyond the periodic case and the quasi-periodic example (C). Novelty not checked; the
-continuum literature on transport after Young \cite{Yo23} was not searched.
+Kotani's equality in the continuum beyond the periodic case and the quasi-periodic example (C). Novelty not checked; of the continuum
+literature after Young \cite{Yo23}, Gomez Solis \cite{GS26} was read (2026-12-18), and Asch and Knauf \cite{AK98} for the periodic case.
+\end{status}
+
+\section{Jacobi matrices}\label{sec:jacobi}
+
+Let $(\Omega,\mu,T)$ be as in Section~\ref{sec:intro}, and let $f_1,f_2:\Omega\to\R$ be measurable with $c\le f_1\le C$ and
+$|f_2|\le C$ for constants $0<c\le C$. Put $a(n)=f_1(T^n\omega)$, $b(n)=f_2(T^n\omega)$ and
+\[
+ (J_\omega u)(n)=a(n)u(n+1)+a(n-1)u(n-1)+b(n)u(n)\qquad\text{on }\ell^2(\Z).
+\]
+Let $\gamma$, $k$, $Z$, $X$, $\mathcal H_{\rm ac}$ and $P_{\rm ac}$ be defined for $J_\omega$ as in Section~\ref{sec:intro},
+$U_t=e^{-itJ_\omega}$, $\|a\|_\infty=\sup f_1$, $\bar a=\exp\E[\log f_1]$, and
+\[
+ A=i[J_\omega,X],\qquad (Au)(n)=i\bigl(a(n)u(n+1)-a(n-1)u(n-1)\bigr),\qquad \|A\|\le2\|a\|_\infty .
+\]
+Breuer, Ryckman and Simon \cite{BRS10} and Avila, Last and Simon \cite{ALS10} work in this generality; the operator
+$H_\omega$ of Section~\ref{sec:intro} is the case $f_1=1$.
+
+\begin{theorem}\label{thm:jacobi}
+The conclusions of Theorem~\ref{thm:main} hold for $J_\omega$ in place of $H_\omega$, with the bound $0<v(E)\le2$ replaced by
+\[
+ 0<v(E)=\frac1{\pi k'(E)}\le2\bar a\sin\bigl(\pi k(E)\bigr)\le2\|a\|_\infty\qquad\text{for almost every }E\in Z .
+\]
+In particular $\E\,\|\mathcal VP_{\rm ac}\delta_0\|^2=\pi^{-2}\int_ZdE/k'(E)$, and the Lebesgue measure of $Z$ is at most $4\bar a$.
+\end{theorem}
+
+The inequality $v\le2\bar a\sin(\pi k)$ is Proposition~\ref{prop:dsjacobi} below; the proof of the theorem gives
+$v\le\|A\|\le2\|a\|_\infty$ directly.
+
+\begin{proof}
+We go through Sections~\ref{sec:kotani} to~\ref{sec:proof} and give the changes. The source for Kotani theory is
+Chapter~5 of Teschl's book \cite{Te00}.
+
+\emph{The setting.} Teschl takes $\Omega=\Omega_0^\Z$ with the shift and an ergodic invariant measure, where $\Omega_0$ is a
+bounded Borel subset of $(\R\setminus\{0\})\times\R$ \cite[(5.1)--(5.4), Hypothesis~H.5.1]{Te00}. The map
+$\omega\mapsto\bigl((f_1,f_2)(T^j\omega)\bigr)_{j\in\Z}$ into $([c,C]\times[-C,C])^\Z$ intertwines $T$ with the shift (up to
+its direction), carries $\mu$ to an invariant ergodic measure, and $J_\omega$ is Teschl's operator at the image point. Every
+statement below that holds almost surely there holds for $\mu$-almost every $\omega$.
+
+\emph{Kotani theory.} For $\operatorname{Im}z>0$ let $u_\pm$ be the solutions of $J_\omega u=zu$ that are square summable at
+$\pm\infty$, and $\tilde m_\pm(z,\omega)=\mp u_\pm(1)/(a(0)u_\pm(0))$ \cite[(2.12)]{Te00}. With
+$W_n(f,g)=a(n)\bigl(f(n+1)g(n)-f(n)g(n+1)\bigr)$, the identity \eqref{eq:wronski} holds verbatim, since the left side is
+$g(n)\bigl(a(n)f(n+1)+a(n-1)f(n-1)\bigr)-f(n)\bigl(a(n)g(n+1)+a(n-1)g(n-1)\bigr)$; and for $n\le m$,
+$G_\omega(n,m;z)=u_-(n)u_+(m)/W(u_+,u_-)$ \cite[(1.99)]{Te00}, where Teschl's $W(u_-,u_+)$ is our $W(u_+,u_-)$. The facts
+(K1)--(K4) are replaced by the following. (J1) For almost every $E\in Z$, almost surely the limits $\tilde m_\pm(E+i0,\omega)$
+exist and $\operatorname{Im}\tilde m_\pm(E+i0,\omega)>0$ \cite[(5.79) and the two sentences after it; Theorem~B.8(ii)]{Te00}.
+(J2) For almost every $E\in Z$, almost surely $\tilde m_+(E+i0,\omega)=-\overline{\tilde m_-(E+i0,\omega)}$
+\cite[Lemma~5.18, (5.80), and the sentence after its proof]{Te00}. (J3) $m(E)=\E\operatorname{Im}G_\omega(0,0;E+i0)$ equals
+$\pi k'(E)$ for almost every $E\in Z$: the argument of Section~\ref{sec:continuum} (\emph{identification of the density})
+applies with $F_\omega(z)=G_\omega(0,0;z)$, using $\E F_\omega(z)=\int dk(\lambda)/(\lambda-z)$ \cite[(5.69)]{Te00} in place of
+the Hilbert--Schmidt identity, and (J2), which makes $F_\omega(\lambda+i0)$ purely imaginary. (J4) Almost surely the absolutely
+continuous parts of the spectral measures of the two half-line restrictions are supported by $\{\gamma=0\}$: in
+the proof of \cite[Theorem~3.16]{Te00} the sets $S_{f,\pm}$ are supports of the absolutely continuous parts and $\gamma_\pm=0$ on
+them, and $\gamma_\pm=\gamma$ almost everywhere almost surely by \cite[Lemma~5.16]{Te00}. Since $J_\omega$ differs from the direct
+sum of the half-line restrictions by an operator of rank two, the Kato--Rosenblum theorem gives
+$P_{\rm ac}\mathbf 1_{\R\setminus Z}(J_\omega)=0$, as in (C3).
+
+\emph{The Weyl solution.} For $(E,\omega)$ in the corresponding set $\mathcal G_0$, put $\psi(0)=1$,
+$\psi(n+1)=-a(n)\tilde m_+(E+i0,T^n\omega)\psi(n)$, $\eta=a(0)^2\operatorname{Im}\tilde m_+(E+i0,\omega)$ and
+$\varphi=\psi/\sqrt{2\eta}$. Then $W_0(\overline\psi,\psi)=a(0)\bigl(\overline{\psi(1)}-\psi(1)\bigr)=2i\eta$, so
+$W_n(\overline\varphi,\varphi)=i$ for all $n$. By (J2), $u_-(\cdot,E+i\delta)/u_-(0)\to\overline\psi$, and the Green's function
+converges to $i\,\overline{\varphi(\min(n,m))}\varphi(\max(n,m))$. As in Lemma~\ref{lem:weyl}(iv),
+$|\varphi(n)|^2=g_E(T^n\omega)$ with $g_E=(2f_1^2\operatorname{Im}\tilde m_+(E+i0,\cdot))^{-1}$, and $\E[g_E]=m(E)=\pi k'(E)$ by (J3).
+The phase of $\varphi(n)^2$ is carried by the skew product with $c=(\tilde m_+/|\tilde m_+|)^2$, since $a(n)>0$; so
+Lemma~\ref{lem:means} holds.
+
+\emph{The frame and the averaging.} The vectors $(\varphi(n+1),\varphi(n))$ and $(\overline{\varphi(n+1)},\overline{\varphi(n)})$
+have determinant $W_n(\varphi,\overline\varphi)/a(n)=-i/a(n)\ne0$. With $a_1=-iW_n(\overline\varphi,u)$ and
+$a_2=iW_n(\varphi,u)$, Lemmas~\ref{lem:frame} and~\ref{lem:averaging} and Theorem~\ref{thm:means} hold with the same proofs, the matrix
+$C(n)$ being unchanged. So $\nu=0$.
+
+\emph{Representation, profile and dynamics.} In Proposition~\ref{prop:rep}, every finitely supported $g$ is
+$p(J_\omega)\delta_0+q(J_\omega)\delta_1$ since $a(n)\ne0$, and $\hat\delta_0(E)$, $\hat\delta_1(E)$ span $\C^2$ because
+$\overline{\varphi(0)}\varphi(1)-\varphi(0)\overline{\varphi(1)}=-W_0(\overline\varphi,\varphi)/a(0)=-i/a(0)$.
+Proposition~\ref{prop:profile} is unchanged. In the proof of Theorem~\ref{thm:velocity},
+$\|[J_\omega,h(X/L)]\|\le2\|a\|_\infty\|h'\|_\infty/|L|$, and the coefficients of $A-A_L$ are
+$a(n)\bigl(1-(X_L(n+1)-X_L(n))\bigr)$, bounded by $\|a\|_\infty c_\chi$; the rest is unchanged and gives
+$v\le\|A\|\le2\|a\|_\infty$. Finally $\E\|\mathcal VP_{\rm ac}\delta_0\|^2=\int_Zv^2k'\,dE=\pi^{-2}\int_ZdE/k'$ as before.
+\end{proof}
+
+\begin{status}
+Proved above; added on 2026-12-18 (Claude), as the extension of Theorem~\ref{thm:main} to ergodic Jacobi matrices, the setting
+of Breuer, Ryckman and Simon and of Avila, Last and Simon. Teschl's book \cite{Te00} was read for the facts used: Chapter~5
+(pp.~87--101 of the printed book), Theorem~3.16 and (1.99), (2.12), (2.13); the bar in $\tilde m_+=-\overline{\tilde m_-}$ was
+checked on the page image (printed page~99). The script \texttt{check\_jacobi\_velocity.py} in \texttt{spectral/checks} (17~s)
+tests: (A) the free Jacobi matrix $a=0.7$: $v=2a\sin\theta=1/(\pi k')$ and $\sum_nn^2J_n(2at)^2/t^2=2a^2=\pi^{-2}\int dE/k'$
+to $10^{-10}$; (B) period three, $a=(1,0.55,1.4)$, $b=(0.3,-0.5,0.2)$, two energies in each band: $|W(\overline\varphi,\varphi)-i|\le
+1.8\cdot10^{-15}$, the Green's function against a sparse resolvent on $400\,001$ sites at $E+i\varepsilon$, $\varepsilon=10^{-3},
+5\cdot10^{-4},2.5\cdot10^{-4}$, extrapolated to second order, error $7\cdot10^{-8}$; $|{\rm mean}\,\varphi^2|/{\rm mean}\,|\varphi|^2\le
+5\cdot10^{-4}$ over $3000$ sites; $1/{\rm mean}\,|\varphi|^2$ equals the Bloch group velocity to $1.6\cdot10^{-9}$; (C) for each of
+the three phases, $\frac1\pi\int_Zv^2|\varphi(0,E)|^2dE=0.39769$, $0.78109$, $0.58907$ against direct evolution of $\delta_0$ on
+$8001$ sites at $t=300,600,1200$, Richardson extrapolated: $0.39769$, $0.78108$, $0.58907$; the phases differ by $65\%$, and the mean
+of the three predictions equals $\pi^{-2}\int dE/k'=0.58928292$ to $10^{-8}$; (D) period two with $b=0$, $a=(1,0.4)$: the same, and
+the phase mean equals the closed form $2\min(a_1,a_2)^2=0.32$ (from $E^2=a_1^2+a_2^2+2a_1a_2\cos\theta$ and
+$\int_0^\pi\sin^2\theta\,d\theta/(A+B\cos\theta)=\pi(A-\sqrt{A^2-B^2})/B^2$). Not tested: coefficients that are not periodic.
+Novelty not checked; the extension is routine once Teschl's Chapter~5 is available, and is recorded for completeness.
+\end{status}
+
+\begin{remark}[Three readings of the speed]\label{rem:readings}
+(i) \emph{Current over density.} The Wronskian $W_n(\overline\varphi,\varphi)=-2ia(n)\operatorname{Im}\bigl(\overline{\varphi(n)}\varphi(n+1)\bigr)=i$
+says that $\varphi$ carries the same current through every bond, while its density $|\varphi(n)|^2$ has the mean $\pi k'(E)$.
+The speed $v=1/(\pi k')$ is their ratio. Theorem~\ref{thm:means} adds that the cross density $\varphi^2$ has mean zero, so the
+two channels $\varphi$, $\overline\varphi$ do not interfere on average; heuristically, without it the speed would be
+$(m^2-|\nu|^2)^{-1/2}$, the reciprocal of the exponent $\lambda$ in the proof of Theorem~\ref{thm:means}, and that proof shows
+that this case cannot occur.
+
+(ii) \emph{Cauchy--Riemann.} By \cite[(5.70)]{Te00}, $\partial_\varepsilon\gamma(E+i\varepsilon)=\operatorname{Im}g(E+i\varepsilon)$ with
+$g=\int dk(\lambda)/(\lambda-z)$, so at almost every $E\in Z$,
+\[
+ \frac1{v(E)}=\pi k'(E)=\lim_{\varepsilon\downarrow0}\frac{\gamma(E+i\varepsilon)}\varepsilon .
+\]
+The solutions at $E+i\varepsilon$ decay like $e^{-\gamma(E+i\varepsilon)|n|}\approx e^{-\varepsilon|n|/v}$, which is how a packet that moves
+with speed $v$ and is damped by $e^{-\varepsilon t}$ is distributed in space. Proposition~\ref{prop:profile}, with its profile
+$e^{-m\delta n}$, is the precise form of this. In this reading the speed is the reciprocal of the rate at which the
+Lyapunov exponent grows as the energy leaves the real axis, and any lower bound on $\gamma(E+i\varepsilon)$ is a speed limit.
+Proposition~\ref{prop:dsjacobi} is one.
+
+(iii) \emph{Periodic coefficients: two lines.} If $a$ and $b$ have period $p$, let $\psi_E$ be the Floquet solution with
+$\psi_E(0)=1$ and $\psi_E(n+p)=e^{i\theta(E)}\psi_E(n)$ that is the Weyl solution (the boundary value from the upper half plane
+of the solution square summable at $+\infty$; then $\theta'(E)>0$), and $\dot\psi=\partial_E\psi_E$. Since $(J-E)\dot\psi=\psi$,
+\eqref{eq:wronski} gives $W_n(\dot\psi,g)-W_{n-1}(\dot\psi,g)=\psi(n)g(n)$ for every solution $g$ at energy $E$, while
+$\dot\psi(n+p)=e^{i\theta}\bigl(\dot\psi(n)+i\theta'\psi(n)\bigr)$. With $g=\overline\psi$ and $g=\psi$ this gives
+\[
+ \sum_{n=1}^p|\varphi(n)|^2=\theta'(E),\qquad
+ \sum_{n=1}^{Np}\psi(n)^2=\bigl(e^{2iN\theta}-1\bigr)W_0(\dot\psi,\psi),
+\]
+for $\varphi$ normalized as above. The first is $m=\theta'/p=\pi k'$; the second is bounded in $N$, so $\nu=0$ inside the bands. The difference between the two lines is that $W(\psi,\overline\psi)\ne0$ and $W(\psi,\psi)=0$: the
+derivative in $E$ produces a term that grows linearly against $\overline\psi$, the current, and none against $\psi$. For
+ergodic coefficients $\partial_E\varphi$ is not available, and Section~\ref{sec:weyl} uses the solutions at $E+i\delta$ instead.
+\end{remark}
+
+\begin{status}
+(ii) and (iii) are tested by \texttt{check\_jacobi\_velocity.py}, part F, for both periodic examples: the two identities of (iii)
+with $\dot\psi$ by central differences, and $\gamma(E+i\varepsilon)/\varepsilon=\theta'/p$ at $\varepsilon=10^{-6}$; relative error
+$5.7\cdot10^{-9}$ at most. Reading (i) is the heuristic of Section~\ref{sec:intro}; the formula $(m^2-|\nu|^2)^{-1/2}$ is the
+generalized eigenvalue of the current form $\operatorname{diag}(1,-1)$ against the density form
+$\begin{pmatrix}m&\overline\nu\\\nu&m\end{pmatrix}$, as in Theorem~III.4.12 of the spectral papers, and is not used.
+\end{status}
+
+\begin{proposition}\label{prop:dsjacobi}
+For $J_\omega$ as above and $\operatorname{Im}z>0$,
+\[
+ 2\bar a\,\sin\bigl(\pi\kappa(z)\bigr)\sinh\gamma(z)\ge\operatorname{Im}z,\qquad
+ \pi\kappa(z)=-\int\arg(\lambda-z)\,dk(\lambda)\in(0,\pi),
+\]
+with $\arg(\lambda-z)\in(-\pi,0)$. Consequently $2\bar a\sin(\pi k(E))\,\pi k'(E)\ge1$, that is, $v(E)\le2\bar a\sin(\pi k(E))$,
+for almost every $E\in Z$, and $|Z\cap(c_1,c_2)|\le2\bar a\bigl(\cos\pi k(c_1)-\cos\pi k(c_2)\bigr)\le4\bar a$.
+\end{proposition}
+
+For $f_1=1$ this is Theorem~1.7, Theorem~1.4 and Corollary~1.5 of Deift and Simon \cite{DS83}, and the proof is theirs
+\cite[Section~4]{DS83}, with the Thouless formula for Jacobi matrices. Equality holds for constant coefficients, where
+$v=2a\sin\theta$ and $k=\theta/\pi$. Since $\bar a\le\|a\|_\infty$, with equality only for constant $a$, the bound is sharper than
+$v\le\|A\|$, and it depends on $a$ only through the geometric mean.
+
+\begin{proof}
+Put $\beta(z)=\E[\log f_1]-\int\log(\lambda-z)\,dk(\lambda)$ with the branch of the logarithm used above. By the Thouless formula
+$\gamma(z)=-\E[\log f_1]+\int\log|\lambda-z|\,dk(\lambda)$ \cite[Theorem~5.15]{Te00}, $\beta=-\gamma+i\pi\kappa$. Let
+$F(z)=-2\bar a\cosh\beta(z)$. Then $\operatorname{Im}F=2\bar a\sin(\pi\kappa)\sinh\gamma\ge0$. For $|z|$ large,
+$\int\log(\lambda-z)\,dk=\log(-z)-\E[f_2]/z+O(|z|^{-2})$ by $\int\lambda\,dk=\E[f_2]$ \cite[(5.72)]{Te00}, so
+$\bar ae^{-\beta}=-z+\E[f_2]+O(|z|^{-1})$ and $\bar ae^{\beta}=O(|z|^{-1})$; hence $F(z)=z-\E[f_2]+O(|z|^{-1})$ uniformly in the
+upper half-plane. The function $\operatorname{Im}F(z)-\operatorname{Im}z+\epsilon$ is harmonic on
+$\{|z|<R,\ \operatorname{Im}z>\epsilon\}$, nonnegative on the segment $\operatorname{Im}z=\epsilon$ and at least
+$\epsilon-O(R^{-1})$ on the arc; by the minimum principle and $R\to\infty$, then $\epsilon\downarrow0$, $\operatorname{Im}F\ge\operatorname{Im}z$.
+
+At $z=E+i\varepsilon$ divide by $\varepsilon$. As $\varepsilon\downarrow0$, $\pi\kappa(E+i\varepsilon)\to\pi k(E)$ since $k$ is continuous;
+$\gamma(E+i\varepsilon)$ decreases to $\gamma(E)=0$ for $E\in Z$ by monotone convergence in the Thouless formula, so
+$\sinh\gamma/\gamma\to1$; and $\gamma(E+i\varepsilon)/\varepsilon=\varepsilon^{-1}\int_0^\varepsilon\operatorname{Im}g(E+is)\,ds\to\pi k'(E)$ at
+almost every $E$ by \cite[(5.70)]{Te00} and the boundary values of the Borel transform of $dk$. This gives
+$2\bar a\sin(\pi k)\pi k'\ge1$. Finally $E\mapsto-2\bar a\cos\pi k(E)$ is nondecreasing with derivative $2\bar a\pi\sin(\pi k)k'\ge1$
+almost everywhere on $Z$, and the integral of the derivative of a monotone function is at most its increment.
+\end{proof}
+
+\begin{status}
+Proved above; added on 2026-12-18. Deift and Simon \cite{DS83}, Sections~1, 2 and~4, were read for the argument (their
+``Jacobi case'' is $a\equiv1$); Teschl \cite{Te00} for Theorem~5.15, (5.70) and (5.72). The script
+\texttt{check\_jacobi\_velocity.py}, part E, tests $v\le2\bar a\sin(\pi k)$ on the Bloch tables: the largest ratio is $0.9150$ for the
+period-three example ($\bar a=0.9166$) and $0.9005$ for the period-two example ($\bar a=0.6325$), and $1$ to $2\cdot10^{-6}$ for
+constant $a=0.8$; $|Z|=2.0573\le4\bar a=3.6663$ and $1.6\le2.5298$. Whether the inequality for variable $a$, or $|Z|\le4\bar a$,
+is stated in the literature on ergodic Jacobi matrices was not checked; it follows from Deift and Simon's argument without
+change, so no novelty is claimed.
 \end{status}
 
 \begin{thebibliography}{99}
@@ -787,7 +1013,8 @@ arXiv:math-ph/0605054.
 \bibitem{DLY15} D. Damanik, M. Lukic and W. Yessen, Quantum dynamics of periodic and limit-periodic Jacobi and block
 Jacobi matrices with applications to some quantum many body problems, Comm. Math. Phys. 337 (2015), 1535--1561.
 
-\bibitem{DMY24} D. Damanik, T. Malinovitch and G. Young, What is ballistic transport?, arXiv:2403.19618 (2024).
+\bibitem{DMY24} D. Damanik, T. Malinovitch and G. Young, What is ballistic transport?, J. Spectral Theory \textbf{16} (2026),
+995--1032; arXiv:2403.19618 (2024).
 
 \bibitem{DS83} P. Deift and B. Simon, Almost periodic Schr\"odinger operators. III. The absolutely continuous spectrum in
 one dimension, Comm. Math. Phys. 90 (1983), 389--411.
@@ -801,17 +1028,23 @@ problems, Comm. Math. Phys. 350 (2017), 1275--1297.
 \bibitem{GK23} L. Ge and I. Kachkovskiy, Ballistic transport for one-dimensional quasiperiodic Schr\"odinger operators,
 Comm. Pure Appl. Math. 76 (2023), 2577--2612; arXiv:2009.02896.
 
+\bibitem{GS26} M. Gomez Solis, Two-scale band geometry and ballistic transport for limit-periodic Schr\"odinger operators,
+arXiv:2611.01303 (2026).
+
 \bibitem{Ka16} I. Kachkovskiy, On transport properties of isotropic quasiperiodic $XY$ spin chains, Comm. Math. Phys. 345
 (2016), 659--673; arXiv:1505.07150.
+
+\bibitem{Ka20} I. Kachkovskiy, On the relation between strong ballistic transport and exponential dynamical localization,
+arXiv:2001.01314 (2020).
 
 \bibitem{KS88} S. Kotani and B. Simon, Stochastic Schr\"odinger operators and Jacobi matrices on the strip, Comm. Math.
 Phys. 119 (1988), 403--429.
 
-\bibitem{PR} A. Poltoratski and C. Remling, Reflectionless Herglotz functions and generalized Lyapunov exponents,
-arXiv:0805.4439.
-
 \bibitem{Si83} B. Simon, Kotani theory for one dimensional stochastic Jacobi matrices, Comm. Math. Phys. 89 (1983),
 227--234.
+
+\bibitem{Te00} G. Teschl, Jacobi Operators and Completely Integrable Nonlinear Lattices, Math. Surveys Monogr. 72,
+Amer. Math. Soc., Providence, RI, 2000.
 
 \bibitem{Yo23} G. Young, Ballistic transport for limit-periodic Schr\"odinger operators in one dimension, J. Spectral Theory
 13 (2023), 451--489.

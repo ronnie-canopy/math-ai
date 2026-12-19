@@ -1428,10 +1428,18 @@ zeros of $\mathcal N$ to $4\cdot10^{-12}$. At five $\lambda$ off the circles, (i
 $5\cdot10^{-15}$. Literature: Badanin and Korotyaev \cite{BK2} read on 2026-12-17 (arXiv:1903.07411v1): Theorem 1.1
 (asymptotics of the three-point eigenvalues), Theorem 1.2 (the trace formula in difference form, after McKean),
 Lemma 5.2 (counting, on other contours), Lemma 8.1, and Section 3.3, where the extreme positions of the eigenvalues are
-the branch points of the multiplier curve. McKean \cite{McK} was not read: it treats the three-point problem and the
-multiplier curve for smooth coefficients, and it may contain the absolute form of (iv) or formulas for higher powers.
+the branch points of the multiplier curve. McKean \cite{McK} (read on 2026-12-18: Sections 1, 4, 8, 9 and 12) treats
+$-D^3+qD+Dq+p$ with real periodic $q$, $p$ (the ``good'' Boussinesq equation), not the self-adjoint $H$ of this paper. His auxiliary
+spectrum $f(0)=f(1)=f(2)=0$ (Section 9, suggested by L. Nirenberg) is the three-point problem; the poles of his Baker--Akhiezer function
+project to it, but not conversely. His trace formulae (Section 12) are in difference form, sums over the poles at $0$ minus the roots at $x$
+of the Baker--Akhiezer function: $\sum_n[\lambda(\mathfrak p_n)-\lambda(\mathfrak q_n)]=-\frac13[q'(x)-q'(0)]+p(x)-p(0)$, and for $\lambda^2$ six times
+the integral from $0$ to $x$ of a coefficient $c_6$ of the expansion of $\log e(x,\mathfrak p)$, by integration of $k^3\,d\log e$ and
+$k^6\,d\log e$ over large circles. An absolute form such as (iv) is not stated there, and no orders beyond the second.
 The location of the points of $\mathcal Z(x)$ (the counterpart of \cite[Theorem 1.1]{BK2}), their simplicity for large
-$|\mu|$ and a product formula for $\mathfrak D$ are Theorem~\ref{thm:threepointasym} below. Novelty not checked.
+$|\mu|$ and a product formula for $\mathfrak D$ are Theorem~\ref{thm:threepointasym} below. For McKean's operator the free
+determinant is already a product of three sines, and the distant roots are real and simple \cite[Section~9, p.~633]{McK}; his
+proof counts them on the circles $|k|=\frac{2\pi}{\sqrt3}(n+\frac12)$ \cite[Section~10, Step~1, p.~639]{McK}, which are the circles $R_m$
+here. Novelty not checked.
 \end{status}
 
 The large points of $\mathcal Z(x)$ can be located to every order. Put $t_n=2\pi n/\sqrt3$ for $n\in\mathbb Z\setminus\{0\}$,
@@ -1524,10 +1532,13 @@ $e^{\frac32t_n+O(1)}$ if $n>0$ and smaller by such a factor if $n<0$. Expanding 
 \[
 \mathfrak D(i\zeta^3,x)=c(\zeta)\bigl(e^{\vartheta(\zeta)}-1+O(\zeta^{-N})\bigr),
 \]
-with $c=(\rho^0_1)^2\rho^0_2(1+O(\zeta^{-1}))/(v_0\zeta^3)$ if $n>0$ and $c=(\rho^0_2)^2\rho^0_3(1+O(\zeta^{-1}))/(v_0\zeta^3)$
-if $n<0$.
+with $c=\tilde c\,(1+O(\zeta^{-1}))$, where $\tilde c=(\rho^0_1)^2\rho^0_2/(v_0\zeta^3)$ if $n>0$ and
+$\tilde c=(\rho^0_2)^2\rho^0_3/(v_0\zeta^3)$ if $n<0$. The factor $1+O(\zeta^{-1})$ need not be analytic (the base points of the
+integral equations change with the sign of $\operatorname{Im}\zeta$), so we compare with $\tilde c\,(e^\vartheta-1)$, which is
+analytic and has no zeros other than those of $e^\vartheta-1$: $|\mathfrak D-\tilde c(e^\vartheta-1)|\le|\tilde c|\bigl(C|\zeta|^{-1}|e^\vartheta-1|+C|\zeta|^{-N}\bigr)$.
 Here $\vartheta(\zeta)=-i\sqrt3\zeta+O(\zeta^{-1})=-2\pi in-i\sqrt3(\zeta-t_n)+O(\zeta^{-1})$. On the circle
-$|\zeta-t_n|=1$, $|e^{\vartheta}-1|$ is bounded below, since $|\sqrt3(\zeta-t_n)|=\sqrt3<2\pi$; and $e^\vartheta-1$ has
+$|\zeta-t_n|=1$, $|e^{\vartheta}-1|$ is bounded below, since $|\sqrt3(\zeta-t_n)|=\sqrt3<2\pi$, so the right side of this bound is
+smaller than $|\tilde c(e^\vartheta-1)|$ there for large $|n|$; and $e^\vartheta-1$ has
 exactly one zero in the disc for large $|n|$. By Rouch\'e's theorem $\mathfrak D(i\zeta^3,x)$ has exactly one zero
 $\zeta_*$ in the disc, and it is simple. The map $\zeta\mapsto i\zeta^3$ is injective on the disc with nonzero
 derivative, so $U_n$ contains exactly one point of $\mathcal Z(x)$, a simple zero. For $m\ge m_0+1$ the discs $U_m$ and
@@ -1628,7 +1639,15 @@ with (ii) (for smooth coefficients the Fourier coefficients are $O(n^{-K})$). In
 7.3, have in addition the term $4p_0^2/(3t_n)$, which is $\langle q_1\rangle^2/(3t_n)$ here. For constant coefficients,
 which satisfy their hypotheses, the exact equation has no term in $1/t_n$ (with $q_1=2$, $q_0=0$ and $n=40$,
 $(-i\mu_n-t_n^3+2t_n)\,t_n=-2.8\cdot10^{-5}$, while $\langle q_1\rangle^2/3=1.33$), and the numerical tests below exclude
-it for variable coefficients too; we have not found where the computation in their Section 7 differs from ours. The
+it for variable coefficients too. The term appears to come from their (6.17): with $z=\nu n-p_0/(\sqrt3\pi n)+\delta_n$ the
+identity $e^{\tau z-2p_0\tau^2/(3z)}=(-1)^ne^{-z/2+p_0/(3z)}e^{i\sqrt3\delta_n/2}$ holds only with $p_0/(\nu n)$ in place of $p_0/z$ in the
+phase, and the true phase is $\frac{\sqrt3}2\bigl(\delta_n+4p_0^2/(9\nu^3n^3)+O(n^{-5})\bigr)$. The difference is harmless in their
+Section~6, but (6.17) is used again in the proof of Lemma~7.3, where (7.16), (7.17) claim the accuracy $O(n^{-7/2})$; cubing,
+$3(\nu n)^2\cdot(-4p_0^2/(9\nu^3n^3))=-4p_0^2/(3\nu n)$ cancels the extra term of (7.10) and (1.13). Their own Lemma~8.1, (8.1), gives
+$z+2p_0/(3z)=\nu n+O(n^{-4})$, hence no term in $1/n$ either. (Found by the independent review of 2026-12-18, checked by Claude in
+the arXiv text; the published version, Appl. Anal. 100 (2021), was not seen.) The same review found that the phase $\pi/6$ in their (1.10) appears to have
+the wrong sign (their own (7.10) gives $\int p\cos(2\pi nx-\pi/6)\,dx$, in agreement with Proposition~\ref{prop:threepointsmall}(i)); this
+was not checked here, and we use only amplitudes from their paper. The
 proof of Theorem~\ref{thm:threepointasym}(i) to (iv), and of the formula for $\mathcal E_{\mathbf M}$ in (v), uses the
 reality of $q_1$ and $p$ nowhere (the formula for $e_3$ uses it, through Lemma~\ref{lem:threepoint}(i)), and neither do the parts of
 Lemma~\ref{lem:threepoint}(ii), (iii) and of Theorem~\ref{thm:threepoint}(i), (ii) that it uses (the first formula of (i)
@@ -1675,7 +1694,7 @@ with $|\lambda|\le60$, $\mathfrak D$ from the monodromy over $[x,x+2]$ against t
 $|n|\le14$, then the expansion for $14<|n|\le2\cdot10^5$ and an estimate of the rest: relative difference at most
 $1.8\cdot10^{-11}$. Literature: Badanin and Korotyaev \cite{BK2}, Theorem 1.1, (1.11) to (1.13), Lemma 7.3 and the end of
 its proof, and Section 8, which proves their trace formula through $\mathfrak D(\lambda,t)/\mathfrak D(\lambda,0)$, read
-on 2026-12-17; a search of their text found no product formula. McKean \cite{McK} was not read. The product formula for the Dirichlet characteristic function of
+on 2026-12-17; a search of their text found no product formula. McKean \cite{McK} (read on 2026-12-18) uses Hadamard products only for the discriminant of his multiplier curve (Section 8, Appendix 2); no product formula for the three-point determinant was found there. The product formula for the Dirichlet characteristic function of
 Hill's equation is quoted from general knowledge, not from a source checked here. Part (v) was added later on
 2026-12-17. The splitting of the pairs of zeros of $\mathcal E_{\mathbf M}$ (the counterpart of the gap lengths of
 Hill's equation) is computed to first order in Proposition~\ref{prop:threepointsmall}; for fixed coefficients it is not
@@ -1702,8 +1721,8 @@ if $a_n^+a_n^-\ne0$, and $\mu^1_n+O(|h|^{3/2})$ if $a_n^+a_n^-=0$.
 So, to first order, as $x$ runs through a period, $\mu_n(x)$ runs $|n|$ times around an ellipse whose foci are the two
 zeros of $\mathcal E_{\mathbf M}$. The ellipse is the segment between them exactly when $|a_n^+|=|a_n^-|$, that is,
 when $\operatorname{Im}\bigl(\hat Q(n)\overline{\hat P(n)}\bigr)=0$, for instance when $P$ is constant; then the zeros
-of $\mathcal E_{\mathbf M}$ are the extreme positions of $\mu_n(x)$, and their distance is
-$\frac2{\sqrt3}|ht_n\hat Q(n)|+O(h^2)$.
+of $\mathcal E_{\mathbf M}$ are the extreme positions of $\mu_n(x)$. In every case their distance is
+$\frac{4|h|}{\sqrt3}|a_n^+a_n^-|^{1/2}+O(h^2)$, which is $\frac2{\sqrt3}|ht_n\hat Q(n)|$ when $\hat P(n)=0$.
 \end{proposition}
 
 \begin{proof}
@@ -1711,7 +1730,8 @@ Fix $x$, let $\lambda=\mu^0_n+\delta$ and $k_l=\omega^{l-1}t_n$, so that $k_l^3=
 $e^{k_2}=e^{k_3}=:\varrho\ne\varrho_1:=e^{k_1}$. Let $U$ be the matrix of the jets at $x$ of $\varphi_l(s)=e^{k_l(s-x)}$; it
 is a Vandermonde matrix in the $k_l$, and the third column of $U^{-1}$ is $\bigl(1/(3k_l^2)\bigr)_l$, since
 $\prod_{m\ne l}(k_l-k_m)=3k_l^2$. The equation is $\psi_{xxx}=(z-hV)\psi$ with $V=Q\partial+\frac12Q_x+iP$ and
-$z=-i\lambda$. Variation of constants gives $U^{-1}\mathbf M_x(\lambda)U=\operatorname{diag}(e^{k_l})(1+\Delta)+O(\delta^2+h^2)$,
+$z=-i\lambda$. Variation of constants gives $U^{-1}\mathbf M_x(\lambda)U=\operatorname{diag}(e^{k_l})(1+\Delta)+O(\delta^2+h^2)$, where
+for $j,l\in\{2,3\}$ (the only entries needed below; for $j\ne l$ the term in $\delta$ vanishes because $k_l-k_j\in2\pi i\mathbb Z$)
 \[
 \Delta_{jl}=\frac1{3k_j^2}\int_x^{x+1}e^{(k_l-k_j)(s-x)}\Bigl(-i\delta\,\delta_{jl}-h\bigl(k_lQ+\tfrac12Q_x+iP\bigr)(s)\Bigr)ds .
 \]
@@ -1726,11 +1746,11 @@ first order (a polynomial identity, checked by the script) gives
 \[
 \mathfrak D(\lambda,x)\det U=\varrho(\varrho-\varrho_1)^2\bigl(\Delta_{23}+\Delta_{33}-\Delta_{22}-\Delta_{32}\bigr)+O(\delta^2+h^2):
 \]
-the separated mode drops out. The coefficient of $\delta$ is not zero, and the implicit function theorem gives (i).
+the entries $\Delta_{1l}$, $\Delta_{j1}$ that couple to the separated mode drop out. The coefficient of $\delta$ is not zero, and the implicit function theorem gives (i).
 
 (ii) The multiplier $\varrho_1(1+O(\delta+h))$ is simple; the other two are $\varrho$ times the eigenvalues of
-$1+\Delta_{BB}$, $B=\{2,3\}$, up to $O(\delta^2+h^2)$ (the entries that couple $B$ to the first mode are $O(h)$ and enter
-through a Schur complement as $O(h^2)$). So
+$1+\Delta_{BB}$, $B=\{2,3\}$, up to $O(\delta^2+h^2)$ (the entries that couple $B$ to the first mode are $O(|\delta|+|h|)$ and enter
+through a Schur complement as $O((|\delta|+|h|)^2)$). So
 $(\rho_2-\rho_3)^2/\varrho^2=(\Delta_{22}-\Delta_{33})^2+4\Delta_{23}\Delta_{32}+O(|\delta|+|h|)^3
 =\frac1{3t_n^4}\bigl((\lambda-\mu^1_n)^2+\frac43h^2a_n^+a_n^-\bigr)+O(|\delta|+|h|)^3$, while
 $(\rho_1-\rho_2)^2(\rho_1-\rho_3)^2$ does not vanish. With $\lambda-\mu^1_n=hs$, the zeros satisfy
