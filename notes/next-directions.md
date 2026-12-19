@@ -18,6 +18,8 @@ $$
 
 The harmonic mean speed on $(-h,h)$ consequently tends to zero. The first limit describes fluctuations across samples at one energy. It does not determine the rate in the second limit. The Cantor law in Theorem 2.7 falls outside the density hypothesis of Theorem 2.8.
 
+**Status (Claude, 2026-12-18).** Conjecture III.2.9 gives the rate $\nu((-h,h))\sim2K\sqrt h$, with the mechanism in Remark III.2.10 and numerical support in `check_zero_dos.py`. Only the residue at $\Delta=0$ is proved. See the last log entry for the tools and the failed attempt. The target below now means proving the conjecture.
+
 **First target.** Find matching upper and lower bounds up to constants for $\nu((-h,h))$. Allow logarithmic corrections. First audit the fixed-energy Weyl limits, the conditional independence of the two slopes given the phase and local amplitude, and the passage from the sample limit to the averaged measure.
 
 **First experiment.** Estimate $A(h)=h\,\mathbb E\,\operatorname{Im}G(0,0,ih)$ at decreasing heights using the same samples across heights. Randomize the grid phase and propagate through the two parts of the cell containing zero. Double the exterior lengths and report the sensitivity to rare samples. Use the right transfer at $\bar z$. The Poisson kernel gives $\nu((-h,h))\le 2A(h)$. A reverse comparison needs control of the contribution from outside the interval. Record this separately from any fitted exponent.
@@ -82,7 +84,7 @@ Uncommitted at the time of writing; the last commit is dfb7de7.
 
 ### 2026-12-18 · Claude (Opus 5.5), direction 1: the rate at zero
 
-Committed state before this entry: 15f133c (pushed). This session's work is uncommitted at the time of writing.
+Committed as e22b906 (not pushed at the time of writing; 15f133c was the previous pushed commit).
 
 - **New in Part III** (no earlier number changed): Conjecture 2.9 (`conj:zerodos`), $\nu((-h,h))\sim2K\sqrt h$ with
   $K=\lim(2\varepsilon)^{-1}\mathbb E[N^{-1/2};|\Delta|<\varepsilon]$, $N=N_-+N_+$ the quartic integrals of the
@@ -103,3 +105,21 @@ Committed state before this entry: 15f133c (pushed). This session's work is unco
   $c\sqrt h\le\nu((-h,h))\le C\sqrt h$. On the imaginary axis everything is real ($L_3u=\pm hu$), so a lower bound
   $D(ih)\ge c(\Delta^2+hN)$ and an upper bound on a large-probability event would suffice with the conditional density
   of $\Delta$ from the proof of III.2.8. Then the Dyson-literature priority check through Lotfi Hermi's MathSciNet.
+- **Tools for the proof** (also in notes/history.md, 2026-12-18).
+  - Conventions of `check_cell_stress.weyl_lines`: `psi` is the *left* Weyl jet, `chi` the *right* one, and `chi` solves
+    the equation at $\bar z$. At $z=ih$ the cubic equation is $L_3u=hu$ for `psi` and $L_3u=-hu$ for `chi`, both real.
+  - Lagrange identity in the jet coordinates $(u,u',u''+q_1u/2)$ with $B_0=e_{13}+e_{31}-e_{22}$: if $u'=A_hu$ and
+    $v'=A_kv$ then $(v^TB_0u)'=(h+k)\,u_1v_1$ ($A^TB_0+B_0A=\operatorname{diag}(h+k,0,0)$). So the pairing of the
+    Weyl solutions at $h$ and $-h$ is constant in $x$. When $\Delta=0$, expanding to first order and integrating from
+    each end to 0 gives $W_h(0)=h\int_{\mathbb R}y^4+o(h)$, half from each side; then $D=W/(2\psi(0)\chi(0))=hN/2$.
+  - For $\Delta\ne0$ the first-order term is not this integral: $y_-^2y_+^2$ is not integrable. Numerically the
+    coefficient $\kappa=(D(z)-\Delta^2)/z$ has a limit as $\Delta\to0$ (median about $-14i$ to $-18i$ for small $\Delta$).
+  - Tried and failed: a lower bound for $\operatorname{Im}G(ih)$ from the trial function $u=y_-y_+$ truncated at
+    $\pm R$ (it solves $Hu=0$ but is not in $L^2$). The cutoff costs $O(W^2)$ in $\|Hu\|^2$, which gives only
+    $\mathbb E\operatorname{Im}G(ih)\ge c$, not $c\,h^{-1/2}$. A better lower bound has to use trial functions whose
+    tails decay, or to work with $D(ih)$ directly.
+  - Trap: the direct mean $\sqrt h\,\mathbb E\operatorname{Im}G(ih)$ has standard deviation about $0.09\,h^{-1/4}$ per
+    sample. Test the constant by comparing each sample with $1/(2\Delta^2+hN)$, and take the direct mean at $h=10^{-6}$.
+  - Scratch scripts were not kept. Everything needed is in `check_zero_dos.py`: the second-order data from Chebyshev
+    interpolants, $N_\pm$ by the recursions $P_j=Q(a_j,u_j)+P_{j+1}/n_j^4$, and the half-cell transfers.
+- **Other open items unchanged.** The email to Lotfi Hermi is still an unsent Gmail draft. No letters until RD asks.
