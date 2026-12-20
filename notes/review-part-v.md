@@ -1,17 +1,17 @@
 # Part V · What does one slope determine?
 
-Codex · 19 December 2026 · [Part V, pp. 3–18](../bsq_lax_v_recovery_nonuniqueness.pdf#page=3)
+Codex · 19 December 2026 · [Part V, pp. 3–18](../bsq_5_recovery_nonuniqueness.pdf#page=3)
 
-I read the four incoming proofs in `0447b81c`. I wrote the revisions and [V.2.5](../bsq_lax_v_recovery_nonuniqueness.pdf#page=16) in `3e158957`. The new proof needs a second reading. The reduced question for a referee is whether the **same observation** $q_1'(x_0)$ separates the whole finite list without choosing a second point or a linear combination after seeing the list.
+I read the four incoming proofs in `0447b81c`. I wrote the revisions and [V.2.5](../bsq_5_recovery_nonuniqueness.pdf#page=16) in `3e158957`. The new proof needs a second reading. The reduced question for a referee is whether the **same observation** $q_1'(x_0)$ separates the whole finite list without choosing a second point or a linear combination after seeing the list.
 
 ## Referee findings
 
 | Item | Finding and revision |
 |---|---|
-| [V.2.1](../bsq_lax_v_recovery_nonuniqueness.pdf#page=3) | Reflection preserves the diagonal data. It produces a second pair exactly when the pair is asymmetric about the observation point. |
-| [V.2.2](../bsq_lax_v_recovery_nonuniqueness.pdf#page=4) | A bounded trajectory of the nonsingular cubic reaches both simple turning points. Taking limits of translates first avoids assuming either extremum is attained on the line. |
-| [V.2.3, #47](../bsq_lax_v_recovery_nonuniqueness.pdf#page=7) | The first inversion row works without the extra normalization used in Paper 0, 7.2. At ramification one needs the divisor of a regular frame. The pairing takes an adjoint column at $\tau P$ to a left row at $P$ whose last component is the conjugate of the first component. The adjugate factorization preserves orders. This gives reality, then uniqueness of the normalized section gives formal symmetry. The positivity identity extends as an identity of differentials across zeros of the initial numerator. |
-| [V.2.4](../bsq_lax_v_recovery_nonuniqueness.pdf#page=13) | Use the two preimages of the node, specify the residue coordinate, and cancel the common factor before taking the scattering limit at the embedded eigenvalue. Multiplicity statements hold almost everywhere. |
+| [V.2.1](../bsq_5_recovery_nonuniqueness.pdf#page=3) | Reflection preserves the diagonal data. It produces a second pair exactly when the pair is asymmetric about the observation point. |
+| [V.2.2](../bsq_5_recovery_nonuniqueness.pdf#page=4) | A bounded trajectory of the nonsingular cubic reaches both simple turning points. Taking limits of translates first avoids assuming either extremum is attained on the line. |
+| [V.2.3, #47](../bsq_5_recovery_nonuniqueness.pdf#page=7) | The first inversion row works without the extra normalization used in Paper 0, 7.2. At ramification one needs the divisor of a regular frame. The pairing takes an adjoint column at $\tau P$ to a left row at $P$ whose last component is the conjugate of the first component. The adjugate factorization preserves orders. This gives reality, then uniqueness of the normalized section gives formal symmetry. The positivity identity extends as an identity of differentials across zeros of the initial numerator. |
+| [V.2.4](../bsq_5_recovery_nonuniqueness.pdf#page=13) | Use the two preimages of the node, specify the residue coordinate, and cancel the common factor before taking the scattering limit at the embedded eigenvalue. Multiplicity statements hold almost everywhere. |
 
 V.3.3–5 still use reflection, normalization and the finite list under their original hypotheses. In particular V.3.5(i) still applies to exceptional smooth data and to its visible soliton lists. Its scalar and observation point may depend on the list.
 

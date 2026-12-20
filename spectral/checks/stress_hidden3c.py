@@ -1,4 +1,4 @@
-"""Rerun of the V.3.7 stress test (scratch, Mac mini), 2026-12-19: three energies, three sites, all 8 subsets.
+"""Rerun of the V.4.3 stress test (scratch, Mac mini), 2026-12-19: three energies, three sites, all 8 subsets.
 
 stress_hidden3b.py stopped at its site check: the pieces were fitted to 7e-16, 5e-15 and 1.7e-13, but the composed
 background gave max |f, f'|/|f''| = 2.7e-6 at the sites for lambda = -3 (2.5e-8 for lambda = 2) against 1e-7. Two

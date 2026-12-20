@@ -1,4 +1,4 @@
-"""VII.2.19. Window bounds on slopes for fifth-order Floquet examples.
+"""VII.6.1. Window bounds on slopes for fifth-order Floquet examples.
 
 Compute on one period only. Normalize each growing column at the far end
 and sum the resulting geometric products from that end. Direct powers

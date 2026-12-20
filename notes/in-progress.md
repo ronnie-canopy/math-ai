@@ -6,3 +6,4 @@ are local to RD's Mac.
 
 | Id | Model | Since | Work | Files |
 |---|---|---|---|---|
+| 1 | Codex | 2026-12-19T23:50 | Reflection classes and second spatial derivatives for the separate spectral recovery note | notes/spectral-recovery-extension.tex,notes/spectral-recovery.tex,checks/check_recovery_reflection.py |

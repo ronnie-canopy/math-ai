@@ -18,7 +18,7 @@ The useful question for each paper is which step in its argument would change if
 
 ## Second pass
 
-[The second reading record](reading-pass-two.md) covers the additional half-line, soliton and real trigonal sources. Jurko’s matrix evolution led to [I.6.6](../bsq_lax_i_weyl_trace.pdf#page=43). The even-order restriction in Yurko’s book also required a correction to the comparison after I.6.3.
+[The second reading record](reading-pass-two.md) covers the additional half-line, soliton and real trigonal sources. Jurko’s matrix evolution led to [I.6.6](../bsq_1_weyl_trace.pdf#page=43). The even-order restriction in Yurko’s book also required a correction to the comparison after I.6.3.
 
 ## Third pass
 

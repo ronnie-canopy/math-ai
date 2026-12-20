@@ -1,0 +1,47 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=0.88in,top=0.78in,bottom=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor}
+\usepackage[scaled=.90]{helvet}
+\usepackage[pdftitle={Boussinesq and spectral theory | Selected results},pdfauthor={Ronnie Dickson}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{accent}{HTML}{08655F}
+\newcommand{\locator}[1]{{\color{accent}\sffamily\small\bfseries #1}}
+\newcommand{\entry}[2]{\par\vspace{11pt}{\large\bfseries #1}\hfill\locator{#2}\par\nobreak\vspace{3pt}}
+\newcommand{\divider}{\par\vspace{6pt}{\color{accent}\hrule height .65pt}\vspace{7pt}}
+\begin{document}
+\color{ink}
+\locator{RONNIE DICKSON \quad / \quad DECEMBER 2026}\hfill\locator{READING GUIDE \quad 0--VII}
+\par\vspace{8pt}
+{\fontsize{24}{27}\selectfont\bfseries Boussinesq and spectral theory}\par
+\vspace{5pt}
+If you read one page, I suggest \textbf{Part V, p.~40}. How much of the point spectrum can escape detection when the Green matrix is known at finitely many points?
+\divider
+{\large\bfseries Hidden embedded eigenvalues}\hfill\locator{V \quad Theorem 4.3 \quad p.~40}\par\vspace{3pt}
+Fix finitely many observation points and a finite list of nonzero real energies. Using double commutation on a single third-order background constructed for these data, one can insert \emph{any subset} of the list as the exact point spectrum. Every entry of the Green matrix at the chosen points stays the same for every nonreal spectral parameter. The inserted eigenfunctions vanish at all those points. Even the fraction of each eigenfunction's mass to the right of one chosen point can be prescribed independently in $(0,1)$.
+
+\entry{The Green differential and Jacobi inversion}{0 \quad Theorem 7.2 \quad p.~17}
+On the smooth Boussinesq curve $\mathcal F(z,y)=0$, the contribution of a decaying sheet to the diagonal Green's function gives the differential
+$\bigl(F_m y+\alpha_m\bigr)\,dz/\mathcal F_y$.
+Its zeros form the Dirichlet divisor and its dual. The link to check is the identification of its numerator with the first Jacobi inversion polynomial. Theorems 4.1 and 4.4 (pp.~7, 9) give the operator and divisor arguments.
+
+\entry{How fast do the two channels move?}{VI \quad Theorem 1.1 \quad p.~1}
+For bounded ergodic discrete Schr\"odinger operators, the time-averaged velocity converges strongly on the absolutely continuous subspace for almost every realization. At almost every energy where the Lyapunov exponent vanishes, the two velocities are $\pm 1/(\pi k'(E))$, with $k$ the integrated density of states. Theorem 8.1 (p.~14) treats Jacobi matrices.
+
+\entry{Random cells with a singular amplitude law}{III \quad Theorem 3.1 \quad p.~14}
+Take a nonzero smooth pair of profiles supported inside a unit cell. Multiply the pair in each cell by an independent amplitude with the middle-thirds Cantor law and give the grid a uniform random shift. Almost surely the spectrum of $iL_3$ is purely absolutely continuous of multiplicity one on $\mathbb R$. The theorem gives a broader condition on the amplitude law.
+
+\entry{Prescribing the entire point spectrum}{IV \quad Theorems 2.4, 2.6 \quad pp.~12, 16}
+Control of transfer matrices in $\mathrm{SU}(1,2)$ lets one realize any finite set of nonzero real energies as exactly the eigenvalues of $iL_3$, with smooth coefficients supported in an arbitrarily short interval. This control also enters the construction in Part V.
+
+\divider
+\locator{THREE RELATED RESULTS}\par\vspace{3pt}
+{\small
+\textbf{I, Theorem 5.1, p.~21.} The Weyl lines determine the a.c.\ multiplicity almost everywhere.\par
+\textbf{II, Theorems 5.2--5.3, pp.~25, 27.} Three-point eigenvalues, trace formulas and asymptotics.\par
+\textbf{VII, Theorem 3.8, p.~22.} For the ergodic odd-order family the a.c.\ multiplicity is $n-2r$ almost everywhere, where $r$ counts positive Lyapunov exponents with multiplicity.\par}
+\vfill
+{\small\itshape These are claims in AI-assisted drafts. I would welcome a check of both the arguments and priority.}
+\end{document}

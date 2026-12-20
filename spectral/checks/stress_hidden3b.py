@@ -1,4 +1,4 @@
-"""Overnight stress test of Theorem V.3.7 (scratch, Mac mini): three energies, three sites, all 8 subsets.
+"""Overnight stress test of Theorem V.4.3 (scratch, Mac mini): three energies, three sites, all 8 subsets.
 
 Reuses check_hidden_many.py (imported, not edited): integrate, roots, rhs_factory, insert, green. Background pieces are
 found by a parallel least-squares search (8 bumps per coefficient, rerun 2026-12-18 after the 5-bump search stalled at 1.4e-4 and interval), with Codex's three-coordinate residual.

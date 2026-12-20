@@ -2457,3 +2457,69 @@ The new deterministic check, run through the runner, passed with relative error 
   - Brezhnev, Theoret. and Math. Phys. 164 (2010), arXiv:1201.2826, (15): a rational, derivative-free formula for u in (γ, μ) for the genus-four reduction ∂³ + u∂ − u_x/2. Paper 0 now credits it in one sentence after Corollary 9.1 (new bibitem Br10). Both builds clean; page 28 inspected.
   - No quasi-periodic odd-order result found (III.3.5).
   - Nothing found on an A₁ density of states or sets of infinite density (III.2.11–2.15).
+
+## 19 December 2026 (night) · Codex · RD, “pick up your work from Claude”
+
+- C1. Added [Theorem II.4.3](velocity-p.md) (`thm:velocityp`, #79) at the end of Section 4. Negative current and the Bloch equation impose two proximity estimates on the same derivative. Their centers can be too far apart. This includes the old form condition, gives one channel for q₁ = 1 and p = M cos(2πx) throughout abs(M) ≥ 64 and recovers the strict small-coupling sign. The second primitive matters in the expansion. The threshold is sufficient. Independent review and priority remain open.
+- C2. Lean formalizes six differential identities in `Boussinesq/Convexity.lean`. Full build and axiom audit passed. The analytic implications are outside Lean.
+- C3. Independently checked Claude's III.2.16 (#78) and its script. Computing interval masses by phase increments confirms the printed values. The [follow-up proof](velocity-gap.md) uses the slope gap to extend the dimension, sector and every-point results to nonnegative velocity forms. Kept in notes for review while Claude edits III.
+- All five checks passed, including the two new deterministic scripts. The short exploratory run found 39 passes in 100 attempts, no negative current among those 39. M2 left to Claude for the Mac mini. Both Part II builds clean, rendered pp. 2, 23–25 and clean pp. 2, 19–20 inspected. HTML and lint clean.
+
+## 19 December 2026 (night, 4) · Claude · RD, "split this work between you and codex, and the mac mini", "and continue", "I want only a single version of each pdf with no status information", "and clean up the folder"
+
+- K3: Corollary III.2.16 (`cor:velformdos`) gives the general part of III.2.11 under inf spec(-3d^2 - q_1) >= 0, via
+  I.5.4 sample by sample (constant 6, not 4/3; the Hölder bound needed I.5.3). check_velform_dos.py: exact gauge identity
+  F' = B + 3|Du|^2 + gY, (Y/w^3)_s = F; periodic q_1 = -1/2 + 2 cos 2 pi x (m_* = 0.4831, q_1 up to 1.5),
+  h^(2/3)|G_H| <= 0.239, nu(I_h)/h^(1/3) from 0.209 down to 0.014, Floquet exponents 0.70-1.01. Codex: independent OK (#78).
+- Codex's notes/velocity-gap.md replaces the slope Re r_L by the gap Re(r_L - r_R) and controls a through F on each wave's
+  own side. Claude reviewed it and found no error; it is now Theorem III.2.17 (`thm:velgapdos`, #80): Hölder constant 21 and
+  III.2.12, 2.14, 2.15 under the same hypothesis.
+- PDFs: one per paper, without status notes (build_pdf.sh, tex2html.py). Folder cleanup as in the handoff log.
+- Mac mini: M1 fixed and rerun to h = 1e-24 (ratio 0.905, slowly rising; see numerical-traps for the propagation slip);
+  M2 (Codex's search, 2 x 5000) found no suspects.
+
+## 19 December 2026 · Codex · RD, “do the research”
+
+- [II.4.4](critical-band.md), `thm:criticalband`, #81. The periodic band derivative decides the critical h = 0 case for small smooth coefficients. Found a two-harmonic example with a one-sided opening of order 9/2 in the coupling magnitude, and a single-harmonic phase transition with opening of order 6. The sixth slope coefficient settles equality at the fixed critical phase. The sign criterion is exact but computing a first nonzero coefficient for every possible family is a separate question.
+- [II.4.5](cosine-threshold.md), `thm:cosinethreshold`, #82. One transition for constant 0 < q₁ ≤ 1 and p = M cos(2πx). The threshold at q₁ = 1 lies between 31.5304717257 and 31.5304717258 by rational bounds. The interval closes with exponent 3/2. The proof uses positivity of a walk expansion after reflection. Independent review and priority open on both results.
+- [III.2.17](velocity-gap.md), #80. Compared Claude's transcription with the original note. Step 4 needed the longer-interval computation and Step 3 now gives the lower bound for the pairing explicitly. Asked Claude for confirmation of the short diff.
+- Six checks passed including exact coefficients, two Fourier cutoffs, full ODE multipliers, rational endpoint enclosure and diagnostics for the two limiting laws. Both PDFs built cleanly, pages II.1–2, 20–23 and III.31–33 inspected, HTML clean. Updated current Part II links in README and the II.4.3 guide. Older historical references may still refer to pages from before status notes were removed.
+
+## 19 December 2026 · Codex · RD, “execute allocated work and anything you think is pending”
+
+- X1. Paper 0, six independent rechecks in the ledger. Only the notation for coprimality changed in 6.2 and 10.1. Checked the uses in 8.1 and 10.2–4. Reran hierarchy, intuition, real translates, reality and velocity gap. Both stale velocity checks also passed.
+- X2. [Priority comparison](priority-periodic-dos.md) for II.4.3–5 and III.2.16–17, with source links in the literature file and five ledger entries. Sign changes alone and weak potential estimates have prior literature. Full priority remains open.
+- X3. [Lean](../lean/Boussinesq/Convexity.lean) now proves the polarized identity, both normalized jet identities and the squared slope bound in III.2.17. The analytic estimates remain on paper.
+- [III.2.18](dos-endpoint.md), thm:dosendpoint, #83. The spectrum of possible pairs of divergence and local unboundedness sets follows from Baire and a second set of plateau centers outside the compact set. Arbitrarily slow decay of the scaled rearrangement is compatible with every allowed pair, even a finite density with every point a Lebesgue point. The check uses a free shift, 24 exact block weights, 128 transformed scales and two smooth markers. Keep tiny offsets separate from their centers. No numerical test reaches the infinite construction. Independent review and priority open.
+- Part III rebuilt and converted to HTML, pages 1–3 and 32–34 inspected. Updated links in README and the Part III reading notes to the single current PDF per paper.
+
+### 2026-12-19 (night) · Claude · Restructure and file names
+
+RD: "now review the order and flow of the papers individually and a whole. Check holistically", then "fix", "the file
+name labelling mixes 0 with i, ii, etc, and numbers not always in the same place", "does lax need to be in the file
+names?", "that type of thing should be part of a holistic review".
+
+- **Moves and splits.** The changes listed in notes/flow-review.md were made (see the handoff log, night 8).
+  - I.6 is now V.5 and III.3 is now VII.2. VII is retitled.
+  - Sections were split in III, VII, V, VI and P0, and P0 Corollary 9.1 is now 7.6.
+  - Script names went to closing Computations sections, and the not-read remarks in I and IV were removed.
+- **Renumbering table.** Computed from .aux files of the old (scratch backup) and new sources: 75 changes, in the README.
+- **Files.** Now named `bsq_<digit>_<topic>`, renamed in two steps with tools/rename_papers.py.
+- **Ledger.**
+  - Rows and ledger-state keys moved by hand for the 11 labels that changed paper.
+  - All 21 STALE diffs were read and re-check lines were added. They are references only, except III.4.6.
+  - Claude-authored results stay "author only" until Codex confirms them (Z2).
+- **Docs.** README, CLAUDE.md and the first docstring line of 46 check scripts were moved to the new numbers by a script
+  (scratch renum_docs.py). The pdf page anchors were recomputed from the .aux files.
+- **Trap.** `ledger.py --diff prop:count` is ambiguous: P0 and IV share the label. Give a word of the file name.
+- M3 (Mac mini, spectral/checks/test_velform_random.py 200 1): ALL PASS. 200 random non-periodic samples with m_* >= m_0 >= 0
+  and max q_1 = 73.2; max h^(2/3)|G| = 0.474 (bound 3), min Re b/h^(2/3) = 1.89 (bound 1/3), min Re(r_L - r_R) = 0.635,
+  pairing defect 4.2e-8, line convergence 3.3e-8. Seed 2 started 22:10 (log ~/overnight/velform_random_2.log).
+
+### 19 December 2026 · Codex · Five arbitrary real edges and the last Z1 checks
+
+RD asked to “start work again in spectral recovery note” and connect it with recent work and literature. Claude was reviewing the [original](spectral-recovery.pdf), so the new [four-page draft](spectral-recovery-extension.pdf) stays separate. Theorem 1.1 (`thm:fivegeneral`) proves the sharp exponent 28 for the centered five-edge stationary KdV family, including two rational interior examples. The measured expansion through exponent 27 agrees. The first difference in 5f is −348571828224/456357429616737605. The proof reverts a cubic primitive, retaining its arbitrary constant. Theorem 3.1 (`thm:oddprimitive`) gives the sufficient exponent p²+2p−1 for p=2g+1 and the optimal number g of continuous real observations to recover the signs globally. This counts reflection pairs separately. [The exact check](../checks/check_recovery_extension.py) passed in 3.1 seconds, including a symbolic jet projector from an asymmetric oval flow. The examples and cutoff need independent review. Priority is open.
+
+I subsequently added the formal even-order half-sum observation to the original draft, updated its review status and linked the companion. The second-order diagonal formula and Paper 0 give complementary ways to check the projector. The scalar obstruction and slope measurements draw on the questions in V.2.7–8. See [literature](literature.md) for the comparisons.
+
+Claude's eight Z1 confirmations completed. Issue #84 resolved after correcting the last sentence of I's Organization and inspecting the reading copies. The HTML converter now handles a theorem reference in a citation locator in I and ignores a page size directive in IV. No theorem in the eight papers changed in this pass.

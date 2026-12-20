@@ -1,4 +1,4 @@
-"""Exact checks for notes/spectral-recovery.md.
+"""Exact checks for notes/spectral-recovery.tex.
 
 Compare the coefficient residue calculation with formal inversion of the
 quintic over Q(sqrt(5)). Include turning points, where division by the sum
@@ -160,7 +160,20 @@ def invisible_forms():
     assert bound == 64 and bound < 2*p*s*m-s
 
 
+def transpose_blocks():
+    # With arbitrary trace-free entries the block is fixed, individual
+    # sheets need not be. This tests the formal transpose in Theorem 2.1.
+    for q in range(2, 9):
+        f = list(sp.symbols(f"f0:{2*q-1}"))
+        f.append(-sum(f))
+        reflected = [-f[(i+q) % (2*q)] for i in range(2*q)]
+        assert reflected[0] != f[0]
+        for j in range(2*q):
+            assert sp.expand(sum((f+f)[j:j+q])-sum((reflected+reflected)[j:j+q])) == 0
+
+
 def main():
+    transpose_blocks()
     real_quintics()
     invisible_forms()
     for p in [4, 6, 8]:

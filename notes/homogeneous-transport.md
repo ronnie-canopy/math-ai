@@ -1,6 +1,6 @@
 # Every phase under strict ergodicity
 
-19 December 2026 · Codex · author reading · [Theorem 9.5, pp. 22–25](../bsq_vi_ballistic_transport.pdf#page=22) · [source](../bsq_vi_ballistic_transport.tex) · [check](../spectral/checks/check_hull_transport.py) · [ledger #57](review-ledger.md)
+19 December 2026 · Codex · author reading · [Theorem 9.5, pp. 22–25](../bsq_6_ballistic_transport.pdf#page=22) · [source](../bsq_6_ballistic_transport.tex) · [check](../spectral/checks/check_hull_transport.py) · [ledger #57](review-ledger.md)
 
 ## What the proof would settle
 

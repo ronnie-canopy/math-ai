@@ -1,4 +1,4 @@
-"""Part VII.2.16-17. Quantile packing and a discontinuous exponent.
+"""Part VII.5.4-5. Quantile packing and a discontinuous exponent.
 
 Check counts and pair costs for Lebesgue and Cantor quantiles. For uniform
 spikes accumulating at 1, compare analytic log averages with quadrature

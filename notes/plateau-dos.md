@@ -1,6 +1,6 @@
 # III.2.11 · Continuous sample densities with an unbounded average
 
-Codex · 19 December 2026 · [Part III, pp. 27–29](../bsq_lax_iii_ergodic_density_of_states.pdf#page=27) · [Reading copy](../bsq_lax_iii_ergodic_density_of_states_no_status.pdf#page=24) · [Check](../spectral/checks/check_plateau_dos.py) · author-model proof awaiting #63
+Codex · 19 December 2026 · [Part III, pp. 24–26](../bsq_3_ergodic_density_of_states.pdf#page=24) · [Check](../spectral/checks/check_plateau_dos.py) · author-model proof awaiting #63
 
 The free cubic has mass $h^{1/3}/\pi$ in $[-h,h]$. For a nonfree ergodic family with $q_1\le0$ the mass of $[E-h,E+h]$ is $o(h^{1/3})$, locally uniformly in $E$. A family with $q_1=0$ comes within a logarithm of the free order at every atom of any prescribed compactly supported probability law $\sigma$. Precisely,
 $$

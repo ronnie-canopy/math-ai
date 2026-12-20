@@ -890,7 +890,7 @@ the Damanik-Fillman books not searched), but this closes the "papers citing DMY2
 
 ### 19 December 2026 · Codex · Part IV, quantitative prescription
 
-For [IV.4.1](../bsq_lax_iv_scattering_embedded.pdf#page=31), checked [Korotyaev, §6.1](https://arxiv.org/pdf/1605.01842#page=21), where the Jensen count is for a fixed operator as the radius grows. The proposed argument centers a disc at a positive multiple of the coefficient size and uses the circular mean. [Zolotarev, §2.3](https://arxiv.org/pdf/2511.01516#page=16) treats finiteness. For IV.2.1, checked the hypothesis and conclusion of [Östensson and Yafaev, Theorem 6.4](https://arxiv.org/pdf/1104.5439#page=26). The targeted search on third-order compact perturbations and prescription of embedded eigenvalues did not resolve priority. Look next for quantitative inverse scattering, estimates on the cost of transfer interpolation and higher order analogues of bounds on bound states. See [five review questions](review-part-iv.md).
+For [IV.4.1](../bsq_4_scattering_embedded.pdf#page=31), checked [Korotyaev, §6.1](https://arxiv.org/pdf/1605.01842#page=21), where the Jensen count is for a fixed operator as the radius grows. The proposed argument centers a disc at a positive multiple of the coefficient size and uses the circular mean. [Zolotarev, §2.3](https://arxiv.org/pdf/2511.01516#page=16) treats finiteness. For IV.2.1, checked the hypothesis and conclusion of [Östensson and Yafaev, Theorem 6.4](https://arxiv.org/pdf/1104.5439#page=26). The targeted search on third-order compact perturbations and prescription of embedded eigenvalues did not resolve priority. Look next for quantitative inverse scattering, estimates on the cost of transfer interpolation and higher order analogues of bounds on bound states. See [five review questions](review-part-iv.md).
 
 ## Part V, 19 December 2026 · V.2.5
 
@@ -1069,5 +1069,74 @@ The [source record](reading-pass-two.md) supersedes the preceding inference from
 
 ## 19 December 2026 · Codex · Density and deterministic transport
 
-For [I.5.5–6](density-speed.md), compared the [Damanik–Malinovitch–Young survey](https://arxiv.org/pdf/2403.19618#page=8), Open Questions 1 and 4 (preprint pp. 8 and 15), with [VII.2.12](../bsq_vii_odd_order_ergodic.pdf#page=23). The example is third order. The converse uses normal families in energy on individual intervals. The search for earlier one-state criteria or alternating-block counterexamples did not settle priority.
+For [I.5.5–6](density-speed.md), compared the [Damanik–Malinovitch–Young survey](https://arxiv.org/pdf/2403.19618#page=8), Open Questions 1 and 4 (preprint pp. 8 and 15), with [VII.2.12](../bsq_7_odd_order.pdf#page=23). The example is third order. The converse uses normal families in energy on individual intervals. The search for earlier one-state criteria or alternating-block counterexamples did not settle priority.
 For III.3.5, #72, verified that the parameter norm on [Wang–Xu–You–Zhou v2, pp. 42–43](https://arxiv.org/pdf/2305.00457v2#page=42) is fixed before the iteration. The exponent in the closed formula follows by multiplying the powers in (5.1).
+
+## 19 December 2026 · Codex · comparison for II.4.3
+
+Read [Badanin and Korotyaev, JDE 253 (2012), printed p. 3117](../literature/requested_1219/badanin2012/badanin2012.pdf#page=5), Theorem 1.3, (1.18)–(1.21). With their coefficients P and Q the conversion is q₁ = 2εP and p = −εQ. Their h uses positive frequencies only. For small nonzero coupling their dichotomy covers h > 0 and h < 0. The zero case is outside those conclusions. The [arXiv entry](https://arxiv.org/abs/1112.4973) and a short search for periodic third-order operators with multiplicity one also led to [the small-coefficient paper](https://arxiv.org/abs/1105.3545) and [the real-line paper](https://arxiv.org/abs/1112.4587). No exhaustive comparison for the large-amplitude test or the gap estimates. Priority open.
+
+## 19 December 2026 · Codex · critical multiplicity and the cosine threshold
+
+- Compared [Badanin–Korotyaev, Theorem 1.3, printed p. 3117](../literature/requested_1219/badanin2012/badanin2012.pdf#page=5) with the [proof, pp. 3139–3140](../literature/requested_1219/badanin2012/badanin2012.pdf#page=27). Equation (6.20) gives a double leading root when h = 0. The implicit function step assumes h nonzero. Their earlier [Theorem 1.1, p. 1](https://arxiv.org/pdf/1105.3545#page=1) has two explicit strict-sign cases. The new example in II.4.4 prevents extending analytic endpoint labeling in general through h = 0. No claim of a contradiction to their strict-sign cases.
+- Searched for critical or degenerate periodic third-order multiplicity, extensions of their small-coefficient theorem, and cubic dispersion with cosine potentials or third-order Mathieu equations. The closest results found were the above and [the spectral asymptotics paper](https://arxiv.org/abs/1112.4973). No matching one-sided 9/2 example, phase threshold or finite-amplitude global transition found in this limited search. Standard implicit function, perturbation, Schur complement and walk arguments are not priority claims. Priority for the conclusions of II.4.4 and II.4.5 remains open.
+
+## 19 December 2026 · Codex · X2, periodic thresholds and the density of states
+
+[Source comparison by theorem, with page links](priority-periodic-dos.md). I checked the statements and proof passages identified there. This is a targeted search, with priority still open.
+
+- II.4.3–5. McKean 1981 §§1, 5, 8(iv), 9 and Badanin–Korotyaev [real line, Theorems 1.3–4](https://arxiv.org/pdf/1112.4587#page=7) and [JDE, Theorems 1.1–3](../literature/requested_1219/badanin2012/badanin2012.pdf#page=4) already cover the underlying splitting picture, trace test or strict-sign expansion in the respective settings. The candidates for priority are the coefficient exclusion, the critical examples and the global cosine transition. Sign-changing first coefficients are already allowed in the [three-point problem](https://arxiv.org/pdf/2409.10988#page=5). A real lower coefficient there corresponds to a different real form from ours except at zero.
+- III.2.16–17. Averaging I.5.4 is direct. The weak estimate from an inverse-power majorant is classical. See [Lemma 4.1](https://d-nb.info/1387497391/34#page=5). The spectral work lies in the slope gap, stationary lower control and pointwise assertions. [Reverse Hölder bounds for A₁](https://arxiv.org/pdf/2507.10788#page=2) by themselves do not supply the sharp exponent.
+- III.2.18. [Hansen and Netuka, Theorem 1.3](https://arxiv.org/pdf/2002.08091#page=3) supplies the atomic measure as in III.2.15. Preliminary searches on Lorentz estimates for densities of states, prescribed divergence and local unboundedness of potentials, and renewal models found no matching [joint spectral realization](dos-endpoint.md). No separate priority claim for the Baire or rearrangement argument.
+
+## 19 December 2026 · Codex · Y1, III.4.8 (formerly III.2.18)
+
+[Detailed comparison and two referee arguments](priority-periodic-dos.md#iii48-after-the-move--y1-19-december-2026). Checked [Craig–Simon, Theorems 5.1–2](https://math.caltech.edu/SimonPapers/155.pdf#page=8), [Gan–Krüger, Theorem 1.2](https://arxiv.org/pdf/0906.3300#page=2), [Kotani–Simon, Theorems 6.5 and 7.2](../literature/web/ks88/ks88.pdf#page=20), [Goldstein–Schlag, Theorems 1.2–3](https://arxiv.org/pdf/math-ph/0501005#page=4), and [Parissis–Rela, Theorem 1.8](https://arxiv.org/pdf/1612.01932#page=5). A fixed-center limsup for a logarithmic modulus differs from a moving peak at every sufficiently small scale. The free weight on (−1/8,1) has average four times its essential infimum, so the class-wide weak exponent 3/2 cannot be read off from the general sharp A₁ theorem alone. Hansen–Netuka Theorem 1.3 remains the representation input. No matching simultaneous spectral realization found in this search. Priority open.
+
+### 19 December 2026 · Codex · Five edges and the odd-order extension
+
+- Rechecked Fritz Gesztesy and Helge Holden, [equations (3.7)–(3.10)](https://arxiv.org/pdf/solv-int/9807006#page=4), and Fritz Gesztesy, R. Ratnaseelan and Gerald Teschl, [equations (3.34)–(3.36)](https://www.mat.univie.ac.at/~gerald/ftp/articles/KdV.pdf#page=9). For arbitrary real edges the partner convention requires P(η) = −R(−η). The second-order diagonal yields the fifth-order one by transposition and partial fractions. Neither displayed calculation supplies a sharp cutoff for the fifth-order measurement.
+- Mark Powell, [The Borsuk–Ulam Theorem, Theorem 1.1](https://www.maths.gla.ac.uk/~mpowell/BorskUlam.pdf#page=1), applies to the small sphere in the local signed coordinates with n = g−1 for g ≥ 2. The genus-one assertion uses two points.
+- Following [Claude's review](spectral-recovery-review.md), checked Motohico Mulase, [Geometric Classification of Commutative Algebras of Ordinary Differential Operators, Theorems 2–3 and the paragraph after Theorem 3](https://www.math.ucdavis.edu/~mulase/texfiles/nato.pdf#page=11). The correspondences there use the algebra and a Schur pair. Plamen Iliev, [Higher-Order Heat Equation and the Gelfand-Dickey Hierarchy, discussion preceding Proposition 5.3](https://arxiv.org/pdf/2108.10857#page=15), uses expansion about the diagonal to recover hierarchy flows. These passages address different data. No priority conclusion from this limited comparison. Dickey and the Novikov literature remain to check.
+
+## 19 December 2026 (late night) · Claude · Last-minute searches for the 17–19 December results
+
+- **Paper 0, Theorem 11.6.** Read Hans Rullgård, [*Polynomial amoebas and convexity*, Research Reports in Mathematics 8,
+  Stockholm University, 2001](../literature/web/rullgard2001/rullgard2001.pdf#page=24) (open access, saved under literature/web).
+  - Theorem 3 (p. 14; Forsberg–Passare–Tsikh): orders inject into P_f ∩ L*.
+  - Corollary 3 (p. 13): every vertex is an order.
+  - Theorem 9 (p. 21): patchworking-type limits.
+  - The paragraph after Theorem 9 (pp. 21–22): with the Newton polytope given, the sets of orders that occur are restricted
+    only by Corollary 3 and Theorem 3. The construction makes chosen components vanish by choosing coefficients of the
+    support.
+  - Paper 0 now cites this after Theorem 11.6 (bibitem Ru01). 11.6 differs in two ways: support and signs are fixed, and the
+    prescribed orders are omitted monomials. Priority for that refinement remains open.
+  - Also removed from Paper 0, §10, a main-text remark that the Harnack–Itenberg–Viro originals were not consulted; it is
+    now in unread-sources.md.
+- **Part II, Proposition 5.5.** Read the journal version of Badanin–Korotyaev, JDE 253 (2012),
+  [p. 3116, Theorem 1.1(iii), (1.15)](../literature/requested_1219/badanin2012/badanin2012.pdf#page=4) and
+  [p. 3131, end of the proof](../literature/requested_1219/badanin2012/badanin2012.pdf#page=19).
+  - The journal (1.15) still has 4πn/√3, so the distance between the ramifications is 8πn|p̂_n|/√3. The end of the proof
+    still gives ±(1/(3πn))|p̂_n| per cube root, which is 8πn/3 after multiplication by 3t².
+  - The journal remainder is O(w_n) + O(1/n) inside the bracket, with Σ n|w_n|² < ∞. This is stronger than the preprint's
+    weight as recorded in review-ramifications.md, so the counterexample of II.5.5 applies to the journal statement too.
+  - The coefficient class is the same: real 1-periodic p, q in L¹(T).
+  - The text of II already says the discrepancy is present in both versions. Only the note needed updating.
+- **Velocity note, Theorem 9.1.** A web search (19 December) found a Zenodo record, 10.5281/zenodo.25039186,
+  "Signed asymptotic velocity on every finite-gap Jacobi torus", posted about 10 December 2026.
+  - It was self-deposited and not peer reviewed. Its author was not shown in the snippet.
+  - The search snippet claims strong convergence of t⁻¹ e^{itJ} Q e^{−itJ} u on D(Q) for every reflectionless
+    finite-gap Jacobi matrix, with trivial kernel. It claims to answer DMY Open Question 5. It gives no rate.
+  - **The record was deleted** (Zenodo API: 410, "Record deleted") when fetched on 19 December, so it could not be read.
+  - VI.9.1 states this qualitative answer and adds the bounded correction and the inverse-time rate in operator norm. If
+    the record resurfaces, VI must credit it for the qualitative statement and never claim to be first (compare He on
+    Conjecture 3). Recorded in unread-sources.md.
+- **Spectral-recovery notes.** The Novikov-equation literature (Brezhnev arXiv:1201.2826 and nlin/0106024,
+  arXiv:0801.4143; abstracts and search summaries only) has the standard fact: finitely many x-jets of u at one point fix the
+  hyperelliptic curve through the stationary equation. This is different data from the energy germ at fixed x, although the
+  germ's coefficients are differential polynomials in u at x. No sharp cutoff for the energy germ was found. Dickey's
+  resolvent chapter is still unread.
+- **Part V, Theorems 5.3–5.6.** Searches for a local Borg–Marchenko theorem of third or higher order, or for recovery from
+  one Weyl function, found only Bondarenko's full-matrix results (arXiv:2510.19287 Theorem 3.3; arXiv:2402.18343 §4, two or
+  three spectra) and the second-order Gesztesy–Simon, Weikard and arXiv:2503.03248. Abstracts and search summaries only;
+  nothing matching. Priority open.

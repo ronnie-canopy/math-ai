@@ -1,4 +1,4 @@
-"""VII.2.12. Test the exact velocity domain and high energy remainder.
+"""VII.4.3. Test the exact velocity domain and high energy remainder.
 
 On each Bloch fibre use D=-i d/dx and H=s D^n+{a,D^(n-2)}/2,
 a=1+0.6 cos(x). Compare current expectation to a band derivative.

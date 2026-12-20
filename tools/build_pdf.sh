@@ -1,10 +1,11 @@
 #!/bin/sh
-# Builds the reading copies of the papers (bsq_0_green_jacobi_inversion.pdf, bsq_lax_i_weyl_trace.pdf, ...) from
+# Builds the reading copies of the papers (bsq_0_green_jacobi_inversion.pdf, bsq_1_weyl_trace.pdf, ...) from
 # their .tex sources with LaTeX (on RD's Mac: MacTeX).
-# Run from anywhere:  sh tools/build_pdf.sh [--no-status] [name ...]
+# Run from anywhere:  sh tools/build_pdf.sh [name ...]
 #   No name: builds every .tex file in the repository root. Otherwise builds the papers named (without .tex).
-#   --no-status: leaves out the status notes (papers that support it: the spectral papers) and writes
-#   NAME_no_status.pdf instead, a copy to send; these copies are not committed (.gitignore).
+#   There is one PDF per paper, NAME.pdf, and it never contains the status notes (RD, 2026-12-19): they stay in the
+#   .tex source, where tools/ledger.py reads them, and the review state is tracked in notes/review-ledger.md.
+#   The option --no-status of earlier versions is accepted and ignored.
 # Builds in tools/_build (ignored by git), prints any overfull boxes, undefined references and LaTeX warnings, and
 # copies each PDF to the repository root. Safe to run again: it overwrites its own outputs only.
 # Stops at the first paper that fails to compile.
@@ -15,10 +16,8 @@ set -e
 repo=$(cd "$(dirname "$0")/.." && pwd)
 build="$repo/tools/_build"
 suffix=""
-pretex=""
+pretex='\def\nostatus{}'
 if [ "$1" = "--no-status" ]; then
-  suffix="_no_status"
-  pretex='\def\nostatus{}'
   shift
 fi
 if [ $# -eq 0 ]; then
@@ -31,7 +30,7 @@ for name in "$@"; do
   if grep -q externaldocument "$repo/$name.tex"; then
     for ext in $(sed -n 's/.*\\externaldocument\[[^]]*\]{\([^}]*\)}.*/\1/p' "$repo/$name.tex") "$name"; do
       cp "$repo/$ext.tex" "$build/"
-      (cd "$build" && latexmk -pdf -interaction=nonstopmode "$ext.tex" > "$ext.prepass.out" 2>&1) || true
+      (cd "$build" && latexmk -pdf -interaction=nonstopmode -usepretex="$pretex" "$ext.tex" > "$ext.prepass.out" 2>&1) || true
     done
   fi
 done

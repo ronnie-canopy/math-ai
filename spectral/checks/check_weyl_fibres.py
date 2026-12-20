@@ -1,4 +1,4 @@
-"""I.6.5. Half-line pairs giving the same scalar observation of the Weyl line.
+"""V.5.5. Half-line pairs giving the same scalar observation of the Weyl line.
 
 Check the transformed differential equation with independent formal jets, the two
 endpoint maps, a free closed form and the Taylor factors in I.6.4(ii). Then

@@ -1,4 +1,4 @@
-"""Local Borg-Marchenko theorem for H = i L_3 (Theorem I.6.3): Weyl data at 0 of the half line (-inf, 0].
+"""Local Borg-Marchenko theorem for H = i L_3 (Theorem V.5.3): Weyl data at 0 of the half line (-inf, 0].
 
 Setting: q_1, q_1', p real and bounded; for Im lam > 0, psi spans N_-(lam) (Lemma I.2.3) and the Weyl functions are
 m_1 = psi_x(0) / psi(0), m_2 = psi_xx(0) / psi(0). zeta = zeta_+(lam), and

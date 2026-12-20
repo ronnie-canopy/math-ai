@@ -1,13 +1,13 @@
 {
  "checks/check_amoeba.py": {
   "status": "PASS",
-  "seconds": 19.8,
-  "date": "2026-12-19T03:09",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 15.9,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "777128592c47299d",
-  "pass_date": "2026-12-19T03:09",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_amoeba_independent.py": {
   "status": "PASS",
@@ -21,13 +21,13 @@
  },
  "checks/check_amoeba_orders.py": {
   "status": "PASS",
-  "seconds": 7.0,
-  "date": "2026-12-19T12:09",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 16.7,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "069a9cca78e9a9d4",
-  "pass_date": "2026-12-19T12:09",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_anyp.py": {
   "status": "PASS",
@@ -121,23 +121,23 @@
  },
  "checks/check_hierarchy.py": {
   "status": "PASS",
-  "seconds": 6.4,
-  "date": "2026-12-19T19:22",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 6.6,
+  "date": "2026-12-19T22:58",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "all passed: True",
   "pass_hash": "2154c8b8263e7f28",
-  "pass_date": "2026-12-19T19:22",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T22:58",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_higher_order.py": {
   "status": "PASS",
-  "seconds": 73.1,
-  "date": "2026-12-19T13:58",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 149.9,
+  "date": "2026-12-19T22:58",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "c9884b0f2fc7fa8b",
-  "pass_date": "2026-12-19T13:58",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T22:58",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_higher_sheets.py": {
   "status": "PASS",
@@ -151,13 +151,13 @@
  },
  "checks/check_intuition.py": {
   "status": "PASS",
-  "seconds": 39.2,
-  "date": "2026-12-19T00:15",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 67.6,
+  "date": "2026-12-19T21:42",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "d2d81837122b8b74",
-  "pass_date": "2026-12-19T00:15",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T21:42",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_inversion_fibres.py": {
   "status": "PASS",
@@ -251,23 +251,40 @@
  },
  "checks/check_real_translates.py": {
   "status": "PASS",
-  "seconds": 0.1,
-  "date": "2026-12-19T12:15",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 0.0,
+  "date": "2026-12-19T21:42",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "055968ff953ed2fb",
-  "pass_date": "2026-12-19T12:15",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T21:42",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_reality.py": {
   "status": "PASS",
-  "seconds": 74.1,
-  "date": "2026-12-19T01:33",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 110.5,
+  "date": "2026-12-19T21:42",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "zeros at real (x, t), |x|, |t| < 6.5: []",
   "pass_hash": "781d5b9189f4f8fe",
-  "pass_date": "2026-12-19T01:33",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T21:42",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
+ "checks/check_recovery_extension.py": {
+  "status": "PASS",
+  "seconds": 3.1,
+  "date": "2026-12-19T22:54",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS",
+  "pass_hash": "a527c2a981e87ff4",
+  "pass_date": "2026-12-19T22:54",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
+ "checks/check_recovery_reflection.py": {
+  "status": "FAIL (1)",
+  "seconds": 0.4,
+  "date": "2026-12-19T23:52",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "AssertionError"
  },
  "checks/check_rest.py": {
   "status": "PASS",
@@ -291,13 +308,13 @@
  },
  "checks/check_sigma.py": {
   "status": "PASS",
-  "seconds": 3.0,
-  "date": "2026-12-19T19:22",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 3.4,
+  "date": "2026-12-19T22:58",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "2(G y - beta) = d_x(F y + alpha) on the divisor of psi: [True, True, True, True]",
   "pass_hash": "7c39fc50d3ec293b",
-  "pass_date": "2026-12-19T19:22",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T22:58",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_singular.py": {
   "status": "PASS",
@@ -311,13 +328,23 @@
  },
  "checks/check_spectral_recovery.py": {
   "status": "PASS",
-  "seconds": 2.0,
-  "date": "2026-12-19T03:20",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 1.4,
+  "date": "2026-12-19T22:57",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "9f0f5cfb1ab9cb59",
-  "pass_date": "2026-12-19T03:20",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_hash": "180ee8a8424da38d",
+  "pass_date": "2026-12-19T22:57",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
+ "checks/check_spectral_recovery_independent.py": {
+  "status": "PASS",
+  "seconds": 83.9,
+  "date": "2026-12-19T22:58",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS",
+  "pass_hash": "1ebe125d92bd1ea2",
+  "pass_date": "2026-12-19T22:58",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "checks/check_tau.py": {
   "status": "PASS",
@@ -331,23 +358,23 @@
  },
  "checks/check_theorem31.py": {
   "status": "PASS",
-  "seconds": 0.4,
-  "date": "2026-12-19T13:26",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 0.9,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "(iii) T' = beta E1 + alpha E2: True",
   "pass_hash": "c73b03ad94afed37",
-  "pass_date": "2026-12-19T13:26",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_acmult.py": {
   "status": "PASS",
-  "seconds": 73.9,
-  "date": "2026-12-19T20:18",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 67.0,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "0aec9a652709a63c",
-  "pass_date": "2026-12-19T20:18",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_acmult_odd.py": {
   "status": "PASS",
@@ -371,13 +398,13 @@
  },
  "spectral/checks/check_borg.py": {
   "status": "PASS",
-  "seconds": 9.4,
-  "date": "2026-12-19T05:47",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 6.6,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "96bcc59cdd08a1c7",
-  "pass_date": "2026-12-19T05:47",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_hash": "401387cbefbea6ab",
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_boundary_xi.py": {
   "status": "PASS",
@@ -411,33 +438,33 @@
  },
  "spectral/checks/check_chiral.py": {
   "status": "PASS",
-  "seconds": 17.0,
-  "date": "2026-12-19T00:33",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 34.3,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "cc41b77a534491e1",
-  "pass_date": "2026-12-19T00:33",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_chiral_expansion.py": {
   "status": "PASS",
-  "seconds": 0.7,
-  "date": "2026-12-19T00:56",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 1.2,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "a13cf9e9a1f1a780",
-  "pass_date": "2026-12-19T00:56",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_commutator_mult.py": {
   "status": "PASS",
-  "seconds": 9.8,
-  "date": "2026-12-19T20:18",
-  "commit": "bd4f4b8+uncommitted",
-  "last_line": "ALL PASS (8.2 s)",
+  "seconds": 2.3,
+  "date": "2026-12-19T21:29",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS (1.8 s)",
   "pass_hash": "0261a215b2013c6f",
-  "pass_date": "2026-12-19T20:18",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T21:29",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_commuting.py": {
   "status": "PASS",
@@ -471,13 +498,13 @@
  },
  "spectral/checks/check_continuum_velocity.py": {
   "status": "PASS",
-  "seconds": 584.5,
-  "date": "2026-12-19T19:07",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 292.5,
+  "date": "2026-12-19T21:42",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "df26918168a8bb9c",
-  "pass_date": "2026-12-19T19:07",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_hash": "cd1a197777e4b317",
+  "pass_date": "2026-12-19T21:42",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_control.py": {
   "status": "PASS",
@@ -488,6 +515,26 @@
   "pass_hash": "fa710f6b21f5c243",
   "pass_date": "2026-12-19T13:49",
   "pass_commit": "17ba7b2+uncommitted"
+ },
+ "spectral/checks/check_cosine_threshold.py": {
+  "status": "PASS",
+  "seconds": 0.7,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS",
+  "pass_hash": "a441a5c500e282d5",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
+ "spectral/checks/check_critical_band.py": {
+  "status": "PASS",
+  "seconds": 1.3,
+  "date": "2026-12-19T21:41",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS",
+  "pass_hash": "024f6699e7003d83",
+  "pass_date": "2026-12-19T21:41",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_critical_green.py": {
   "status": "PASS",
@@ -561,13 +608,13 @@
  },
  "spectral/checks/check_decay_moments.py": {
   "status": "PASS",
-  "seconds": 0.9,
-  "date": "2026-12-18T22:36",
-  "commit": "a7be3c8+uncommitted",
+  "seconds": 1.8,
+  "date": "2026-12-19T23:18",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "44f9cb2cb1f3d195",
-  "pass_date": "2026-12-18T22:36",
-  "pass_commit": "a7be3c8+uncommitted"
+  "pass_hash": "86d3cb6519ec2f4c",
+  "pass_date": "2026-12-19T23:18",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_density_center.py": {
   "status": "PASS",
@@ -581,13 +628,13 @@
  },
  "spectral/checks/check_density_speed.py": {
   "status": "PASS",
-  "seconds": 1.0,
-  "date": "2026-12-19T20:32",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 0.6,
+  "date": "2026-12-19T21:09",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS, blocks 1.35e-05, phase 6.43e-11, packet ratio 0.25",
   "pass_hash": "a41387797db371fa",
-  "pass_date": "2026-12-19T20:32",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T21:09",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_dirichlet_trace.py": {
   "status": "PASS",
@@ -641,13 +688,23 @@
  },
  "spectral/checks/check_dos_capacity.py": {
   "status": "PASS",
-  "seconds": 1.3,
-  "date": "2026-12-19T20:23",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 0.8,
+  "date": "2026-12-19T21:46",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS projector 6.1e-11, stopped 0.2655, normalized gaps 0.017633 to 0.3588",
   "pass_hash": "ee19aaac7c6a0943",
-  "pass_date": "2026-12-19T20:23",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T21:46",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
+ "spectral/checks/check_dos_endpoint.py": {
+  "status": "PASS",
+  "seconds": 0.9,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS",
+  "pass_hash": "4469e63b2a109e27",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_eigen_count.py": {
   "status": "PASS",
@@ -741,13 +798,13 @@
  },
  "spectral/checks/check_finite_gap_velocity.py": {
   "status": "PASS",
-  "seconds": 1.9,
-  "date": "2026-12-19T16:57",
-  "commit": "40e8fb2+uncommitted",
+  "seconds": 4.4,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "5459d76b0f81abeb",
-  "pass_date": "2026-12-19T16:57",
-  "pass_commit": "40e8fb2+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_fixed_transfer.py": {
   "status": "PASS",
@@ -801,13 +858,13 @@
  },
  "spectral/checks/check_genus_one_unique.py": {
   "status": "PASS",
-  "seconds": 0.8,
-  "date": "2026-12-19T14:09",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 1.4,
+  "date": "2026-12-19T22:58",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "b5dcb5461e453372",
-  "pass_date": "2026-12-19T14:09",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T22:58",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_green_discs.py": {
   "status": "PASS",
@@ -821,13 +878,13 @@
  },
  "spectral/checks/check_green_jets.py": {
   "status": "PASS",
-  "seconds": 0.8,
-  "date": "2026-12-19T16:18",
-  "commit": "40e8fb2+uncommitted",
+  "seconds": 1.5,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS: 8 choices, 4 pairs, third derivative separates",
   "pass_hash": "156568e5f18c75ce",
-  "pass_date": "2026-12-19T16:18",
-  "pass_commit": "40e8fb2+uncommitted"
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_green_profile.py": {
   "status": "PASS",
@@ -851,23 +908,23 @@
  },
  "spectral/checks/check_hidden_many.py": {
   "status": "PASS",
-  "seconds": 44.3,
-  "date": "2026-12-19T17:58",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 47.0,
+  "date": "2026-12-19T22:58",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS (Green error 3.43e-12, order error 8.15e-10)",
   "pass_hash": "e29364cc270045bb",
-  "pass_date": "2026-12-19T17:58",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T22:58",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_hidden_sites.py": {
   "status": "PASS",
-  "seconds": 3.0,
-  "date": "2026-12-19T00:20",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 6.5,
+  "date": "2026-12-19T22:58",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "04ff67299a295be8",
-  "pass_date": "2026-12-19T00:20",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_date": "2026-12-19T22:58",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_hidden_subsets.py": {
   "status": "PASS",
@@ -881,13 +938,13 @@
  },
  "spectral/checks/check_hidden_weights.py": {
   "status": "PASS",
-  "seconds": 0.7,
-  "date": "2026-12-18T22:24",
-  "commit": "a7be3c8+uncommitted",
+  "seconds": 1.5,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS (max mass error 1.89e-13, relative second derivative error 1.01e-11)",
   "pass_hash": "fafe43a8bf2856ba",
-  "pass_date": "2026-12-18T22:24",
-  "pass_commit": "a7be3c8+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_hill_benchmark.py": {
   "status": "PASS",
@@ -971,13 +1028,13 @@
  },
  "spectral/checks/check_local_bm.py": {
   "status": "PASS",
-  "seconds": 18.7,
-  "date": "2026-12-19T19:32",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 21.5,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "bbdd1357bd4cac5c",
-  "pass_date": "2026-12-19T19:32",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_hash": "95fda158890dac51",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_localized_slopes.py": {
   "status": "PASS",
@@ -1061,13 +1118,13 @@
  },
  "spectral/checks/check_normal_slopes.py": {
   "status": "PASS",
-  "seconds": 1.4,
-  "date": "2026-12-19T01:59",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 0.7,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "3f179291bd56ed2c",
-  "pass_date": "2026-12-19T01:59",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_hash": "3f38abb8f148b240",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_odd_order.py": {
   "status": "PASS",
@@ -1121,23 +1178,23 @@
  },
  "spectral/checks/check_plateau_dos.py": {
   "status": "PASS",
-  "seconds": 1.0,
-  "date": "2026-12-19T20:32",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 0.4,
+  "date": "2026-12-19T21:46",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS factor 0.3446429, weight ratio 0.998381, deep mass ratio 0.999999",
   "pass_hash": "c2d4afe9da50af69",
-  "pass_date": "2026-12-19T20:32",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T21:46",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_plateau_kernel.py": {
   "status": "PASS",
-  "seconds": 0.8,
-  "date": "2026-12-19T20:23",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 0.5,
+  "date": "2026-12-19T21:46",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS mixed 1.14e-14, gaps 0.989221, 0.989221, Cantor 1.000095",
   "pass_hash": "a702c86dab3ff584",
-  "pass_date": "2026-12-19T20:23",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T21:46",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_poisson_velocity.py": {
   "status": "PASS",
@@ -1161,13 +1218,13 @@
  },
  "spectral/checks/check_ramification_scale.py": {
   "status": "PASS",
-  "seconds": 0.9,
-  "date": "2026-12-19T17:21",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 1.7,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "68b697b08ec1e4cc",
-  "pass_date": "2026-12-19T17:21",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_random_cell.py": {
   "status": "PASS",
@@ -1201,13 +1258,13 @@
  },
  "spectral/checks/check_resonant_moments.py": {
   "status": "PASS",
-  "seconds": 1.1,
-  "date": "2026-12-18T22:36",
-  "commit": "a7be3c8+uncommitted",
+  "seconds": 2.7,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS (errors 0.237, 0.0846, 0.0287, 0.00961, cutoff 8e-05)",
   "pass_hash": "34c5319dcb2ebcf6",
-  "pass_date": "2026-12-18T22:36",
-  "pass_commit": "a7be3c8+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_scattering.py": {
   "status": "PASS",
@@ -1231,23 +1288,23 @@
  },
  "spectral/checks/check_schrodinger_velocity.py": {
   "status": "PASS",
-  "seconds": 248.4,
-  "date": "2026-12-19T19:07",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 99.1,
+  "date": "2026-12-19T21:42",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "555422c9a8d24f67",
-  "pass_date": "2026-12-19T19:07",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_hash": "f7be7cd45bd3bee5",
+  "pass_date": "2026-12-19T21:42",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_sharp_threshold.py": {
   "status": "PASS",
-  "seconds": 3.1,
-  "date": "2026-12-19T18:12",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 1.9,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "1ae79a2d41404436",
-  "pass_date": "2026-12-19T18:12",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_sheets.py": {
   "status": "PASS",
@@ -1451,23 +1508,23 @@
  },
  "spectral/checks/check_threepoint_asym.py": {
   "status": "PASS",
-  "seconds": 62.9,
-  "date": "2026-12-19T17:21",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 199.9,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "8850928ed11f765d",
-  "pass_date": "2026-12-19T17:21",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_threepoint_collision.py": {
   "status": "PASS",
-  "seconds": 1.2,
-  "date": "2026-12-19T17:21",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 3.0,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "e5f1997750d5c353",
-  "pass_date": "2026-12-19T17:21",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_trace_higher.py": {
   "status": "PASS",
@@ -1501,13 +1558,13 @@
  },
  "spectral/checks/check_trace_odd7.py": {
   "status": "PASS",
-  "seconds": 33.0,
-  "date": "2026-12-19T01:02",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 30.5,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "85ab0243fb040cd3",
-  "pass_date": "2026-12-19T01:02",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_hash": "b0b665b60cfb1bf1",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_trace_periodic.py": {
   "status": "PASS",
@@ -1549,6 +1606,16 @@
   "pass_date": "2026-12-19T00:20",
   "pass_commit": "17ba7b2+uncommitted"
  },
+ "spectral/checks/check_velform_dos.py": {
+  "status": "PASS",
+  "seconds": 10.8,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS (9.6 s)",
+  "pass_hash": "d75f99e14e6334c8",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
  "spectral/checks/check_velocity.py": {
   "status": "PASS",
   "seconds": 1.1,
@@ -1561,33 +1628,53 @@
  },
  "spectral/checks/check_velocity_audit.py": {
   "status": "PASS",
-  "seconds": 5.3,
-  "date": "2026-12-19T14:15",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 8.2,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "af4b7d0e093bcdad",
-  "pass_date": "2026-12-19T14:15",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_hash": "56c7bb018348af01",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_velocity_domain.py": {
   "status": "PASS",
-  "seconds": 0.3,
-  "date": "2026-12-19T14:36",
-  "commit": "40e8fb2+uncommitted",
+  "seconds": 0.9,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "2e7db3f38a553dc6",
-  "pass_date": "2026-12-19T14:36",
-  "pass_commit": "40e8fb2+uncommitted"
+  "pass_hash": "6601ca523a4b4af2",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_velocity_form.py": {
   "status": "PASS",
-  "seconds": 1.7,
-  "date": "2026-12-19T20:32",
-  "commit": "bd4f4b8+uncommitted",
+  "seconds": 1.3,
+  "date": "2026-12-19T21:26",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS, normalized flux error 9.87e-14, mean slope gap error 7.58e-13",
   "pass_hash": "bcfa4eaa9aeb460b",
-  "pass_date": "2026-12-19T20:32",
-  "pass_commit": "bd4f4b8+uncommitted"
+  "pass_date": "2026-12-19T21:26",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
+ "spectral/checks/check_velocity_gap.py": {
+  "status": "PASS",
+  "seconds": 1.0,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS",
+  "pass_hash": "10e1fc65d9cabeb2",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
+ },
+ "spectral/checks/check_velocity_p.py": {
+  "status": "PASS",
+  "seconds": 0.6,
+  "date": "2026-12-19T23:17",
+  "commit": "5e7c3a3+uncommitted",
+  "last_line": "ALL PASS",
+  "pass_hash": "bbf5d2589e8b9131",
+  "pass_date": "2026-12-19T23:17",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_wave_operators.py": {
   "status": "PASS",
@@ -1651,13 +1738,13 @@
  },
  "spectral/checks/check_window_odd.py": {
   "status": "PASS",
-  "seconds": 106.5,
-  "date": "2026-12-19T01:59",
-  "commit": "17ba7b2+uncommitted",
+  "seconds": 114.5,
+  "date": "2026-12-19T22:34",
+  "commit": "5e7c3a3+uncommitted",
   "last_line": "ALL PASS",
-  "pass_hash": "8f2c243171d2da4c",
-  "pass_date": "2026-12-19T01:59",
-  "pass_commit": "17ba7b2+uncommitted"
+  "pass_hash": "c9ad7fac7565563a",
+  "pass_date": "2026-12-19T22:34",
+  "pass_commit": "5e7c3a3+uncommitted"
  },
  "spectral/checks/check_xi_boundary.py": {
   "status": "PASS",

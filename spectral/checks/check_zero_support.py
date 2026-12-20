@@ -1,4 +1,4 @@
-"""III.2.8-9. Test the elliptic product criterion's examples.
+"""III.3.2-3. Test the elliptic product criterion's examples.
 
 Two point interactions give exact traces. Integrate the smooth bumps on
 their own scale (a cell-wide adaptive step can skip both). Check the

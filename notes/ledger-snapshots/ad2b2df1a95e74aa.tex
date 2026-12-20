@@ -1,0 +1,30 @@
+% bsq_2_floquet_three_point.tex Proposition 2.2 prop:g1
+In this situation, for every $x\in\R$:
+\begin{enumerate}
+\item[(i)] $G_H(x,x,\lambda)=i\,(y_+-W(x))/(3y_+^2-\frac{g_2}4)$ for $\operatorname{Im}\lambda>0$.
+\item[(ii)] $\xi(\lambda,x)=\frac12$ for $|\lambda|<\lambda_c$.
+\item[(iii)] $\xi(-\lambda,x)=1-\xi(\lambda,x)$ almost everywhere.
+\item[(iv)] As $\lambda\to+\infty$, $\xi(\lambda,x)=\frac56+\frac{\sqrt3}{6\pi}\,q_1(x)\,\lambda^{-2/3}+o(\lambda^{-2/3})$.
+\item[(v)] The band $(-\lambda_c,\lambda_c)$ is the part of the spectrum of multiplicity three in the sense of Badanin and Korotyaev \cite{BK3}: all three Floquet multipliers have modulus one for $|\lambda|\le\lambda_c$, and exactly one does for $|\lambda|>\lambda_c$, counting algebraic multiplicity.
+\end{enumerate}
+
+(i) This is \eqref{eq:GH} on simple fibres. For $\lambda=i\tau$, $\tau>0$, the selected root
+is the largest real root, lying above $e_1$. Indeed, for large $\tau$ the asymptotic
+$G_H\sim i\tau^{-2/3}/3$ selects $y_+\sim\tau^{2/3}$, and this root stays simple down to
+$\tau=0$ since $R$ is strictly increasing on $[e_1,\infty)$. The only multiple fibre in the
+open upper half-plane comes from the local maximum of $R$, where the other two roots meet.
+The formula thus extends there by continuity.
+
+(ii) For $|\lambda|<\lambda_c$ the root continuing from $y_+(0)=e_1$ is the largest of
+the three distinct real roots. It lies strictly above $e_2\ge W(x)$, and $R'(y_+)>0$.
+Thus (i) gives a positive imaginary boundary value, including at zero.
+(iii) Real coefficients of $L_3$ give $G_H(-\bar\lambda)=-\overline{G_H(\lambda)}$.
+(iv) This follows from Corollary~I.\ref{I-cor:xi}(ii), with error $O(\lambda^{-4/3})$.
+
+(v) For distinct roots, translation by $2\omega_1$ preserves each eigenline of the commuting
+operator $P_2=\partial^2-2W$. On a line with real $y$, $B$ is nondegenerate by
+Lemma~\ref{lem:Q}(ii) below, since it pairs that line orthogonally with the other two.
+Translation preserves $B$, so the multiplier has modulus one. Conversely, if the multiplier
+has modulus one, integrating $-\psi_{xx}+2W\psi=-y\psi$ against $\bar\psi$ over a period cancels
+the boundary term and gives $y\in\R$. The root count proves the assertion away from
+$\pm\lambda_c$. Continuity of the multiset of multipliers from inside the band gives the endpoint claim.

@@ -2,7 +2,7 @@
 # No LaTeX is installed on this machine, so the route is: .tex -> HTML with MathJax -> PDF by headless Edge.
 # MathJax is loaded from cdn.jsdelivr.net, so the build needs an internet connection.
 # Run from anywhere:  pwsh -NoProfile -File tools\build_pdf.ps1
-#                     pwsh -NoProfile -File tools\build_pdf.ps1 bsq_lax_i_weyl_trace
+#                     pwsh -NoProfile -File tools\build_pdf.ps1 bsq_1_weyl_trace
 # The script is safe to run again: it overwrites its own outputs only.
 
 param([string]$Paper = 'bsq_0_green_jacobi_inversion')

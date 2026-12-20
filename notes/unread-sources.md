@@ -16,3 +16,9 @@ RD (2026-12-19): "Track the not read somewhere, but not in the papers." The main
 | Velocity paper, #9 | J. You, J. Math. Phys. 67 (2026) 062704 | the survey | priority of Theorems 9.4–9.6 |
 
 Older unread items (books by Simon and Farkas–Kra, Gesztesy–Svirsky, Hinton–Schneider) are listed in notes/paper-requests.md and notes/literature.md.
+
+- (Claude, 2026-12-19, late night) Zenodo 10.5281/zenodo.25039186, "Signed asymptotic velocity on every finite-gap Jacobi
+  torus" (about 10 December 2026). Deleted (HTTP 410) when fetched. Its snippet claims the qualitative part of VI.9.1 (DMY
+  Open Question 5). Recheck before anything is posted.
+- (Claude, 2026-12-19) The Harnack–Itenberg–Viro originals on Harnack curves for every lattice polygon. Paper 0 §10 relies on
+  the statement in Mikhalkin–Rullgård, arXiv:math/0010087.

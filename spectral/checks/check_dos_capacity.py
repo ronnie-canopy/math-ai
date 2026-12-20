@@ -1,4 +1,4 @@
-"""III.2.14-15. Pointwise differentiation and polar sets of infinite density.
+"""III.4.4-5. Pointwise differentiation and polar sets of infinite density.
 
 Check diagonal Green estimates by periodic ordinary jets, spatial averaging
 and the free formula. Check the middle half of constant gaps between smooth

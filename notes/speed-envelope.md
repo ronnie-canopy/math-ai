@@ -1,6 +1,6 @@
 # A sharp speed bound from the distribution of a single potential value
 
-Research draft, 18 December 2026. Independent proof and priority checks remain open. The static inequality below uses only Section 3 of [the velocity manuscript](../bsq_vi_ballistic_transport.tex). Its interpretation as a bound on transport uses Theorem 1.1. This distinction permits a separate check of the inequality.
+Research draft, 18 December 2026. Independent proof and priority checks remain open. The static inequality below uses only Section 3 of [the velocity manuscript](../bsq_6_ballistic_transport.tex). Its interpretation as a bound on transport uses Theorem 1.1. This distinction permits a separate check of the inequality.
 
 ## Claim
 

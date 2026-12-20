@@ -13,16 +13,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RENAME = [  # longest old names first, so that no old name is replaced inside a longer one
-    # second step (RD, 2026-12-19: "abbreviate to bsq"); the first step went from boussinesq_spectral_* and
-    # boussinesq_0_curves_green_sigma to the boussinesq_* names on the left
-    ("boussinesq_lax_iii_ergodic_density_of_states", "bsq_lax_iii_ergodic_density_of_states"),
-    ("boussinesq_lax_ii_floquet_three_point", "bsq_lax_ii_floquet_three_point"),
-    ("boussinesq_lax_iv_scattering_embedded", "bsq_lax_iv_scattering_embedded"),
-    ("boussinesq_lax_v_recovery_nonuniqueness", "bsq_lax_v_recovery_nonuniqueness"),
-    ("boussinesq_lax_i_weyl_trace", "bsq_lax_i_weyl_trace"),
-    ("boussinesq_vii_odd_order_ergodic", "bsq_vii_odd_order_ergodic"),
-    ("boussinesq_vi_ballistic_transport", "bsq_vi_ballistic_transport"),
-    ("boussinesq_0_green_jacobi_inversion", "bsq_0_green_jacobi_inversion"),
+    # fourth step (RD, 2026-12-19: "does lax need to be in the file names?"): drop "lax", so every name is
+    # bsq_<digit>_<topic>. Earlier steps: boussinesq_spectral_* -> boussinesq_* -> bsq_lax_i_* -> bsq_1_lax_* (see
+    # notes/history.md and the README).
+    ("bsq_3_lax_ergodic_density_of_states", "bsq_3_ergodic_density_of_states"),
+    ("bsq_2_lax_floquet_three_point", "bsq_2_floquet_three_point"),
+    ("bsq_4_lax_scattering_embedded", "bsq_4_scattering_embedded"),
+    ("bsq_5_lax_recovery_nonuniqueness", "bsq_5_recovery_nonuniqueness"),
+    ("bsq_1_lax_weyl_trace", "bsq_1_weyl_trace"),
 ]
 KEEP = {"notes/history.md", "notes/draft-history.md", "tools/rename_papers.py"}
 SKIP_DIRS = {".git", "literature", "_build", ".lake", "ledger-snapshots", "__pycache__", ".venv"}

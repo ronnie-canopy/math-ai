@@ -1,12 +1,12 @@
 # What one Weyl ratio misses and its variation detects
 
-Codex · 19 December 2026 · [Part I, p. 43](../bsq_lax_i_weyl_trace.pdf#page=43) · [Without status notes, p. 35](../bsq_lax_i_weyl_trace_no_status.pdf#page=35) · [Check](../spectral/checks/check_weyl_response.py) · Review #69 open
+Codex · 19 December 2026 · [Part I, p. 43](../bsq_1_weyl_trace.pdf#page=43) · [Without status notes, p. 35](../bsq_1_weyl_trace_no_status.pdf#page=35) · [Check](../spectral/checks/check_weyl_response.py) · Review #69 open
 
 ## How the two sources fit together
 
 In [Jurko 1991, p. 728](../literature/requested_1219/jurko1991/jurko1991.pdf#page=3), the Weyl matrix is built from a flag of solutions at the right end. [Theorem 2, pp. 730–731](../literature/requested_1219/jurko1991/jurko1991.pdf#page=5) evolves its entries, including a differential law in (24). The first two rows of (20) suggest asking what information the derivative of the first ratio carries. The paper uses a different half line and time convention. The computation in our paper starts from the operator in Part I and needs no identification of the two matrices.
 
-[Yurko 2002, §2.3.7, pp. 190–191](../literature/requested_1219/yurko_book/yurko2002.pdf#page=200) gives an important precedent. On a finite interval leave $M_{12},M_{23}$ fixed and add $\theta/\lambda$ to $M_{13}$ in (2.3.69). Compare our [half-line construction I.6.5(i)](../bsq_lax_i_weyl_trace.pdf#page=41). The first ratio $m_1$ stays fixed and $m_2$ changes by $i/(t(\lambda-\alpha))$. Under the second flow this changes the variation of $m_1$ by $m_1/(t(\lambda-\alpha))$. Thus a family invisible to the first ratio becomes visible before taking a finite time step.
+[Yurko 2002, §2.3.7, pp. 190–191](../literature/requested_1219/yurko_book/yurko2002.pdf#page=200) gives an important precedent. On a finite interval leave $M_{12},M_{23}$ fixed and add $\theta/\lambda$ to $M_{13}$ in (2.3.69). Compare our [half-line construction I.6.5(i)](../bsq_1_weyl_trace.pdf#page=41). The first ratio $m_1$ stays fixed and $m_2$ changes by $i/(t(\lambda-\alpha))$. Under the second flow this changes the variation of $m_1$ by $m_1/(t(\lambda-\alpha))$. Thus a family invisible to the first ratio becomes visible before taking a finite time step.
 
 ## Correction to the comparison after I.6.3
 

@@ -1,0 +1,97 @@
+% bsq_lax_ii_floquet_three_point.tex Theorem 4.4 thm:criticalband
+For all sufficiently small real $\varepsilon$, $\mathfrak S_3$ is
+empty if $v\ge0$. If $v<0$ it is a single interval of length
+\[
+ 4d^3(-v/3)^{3/2}(1+o(1))\qquad(\varepsilon\to0).
+\]
+The function $v$ is real analytic with
+$v=-3h\varepsilon^2/d^2+O(\varepsilon^3)$, where $h$ is as in
+Proposition~\ref{prop:velmult}. In particular the sign test also
+applies when $h=0$. The following examples all have $h=0$.
+
+\begin{enumerate}
+\item[(i)] Take $P/d^2=2(\cos dx+\cos 2dx)$ and
+$Q/d^3=2(\cos dx+2\cos 2dx)/\sqrt3$. Then
+$v=11\varepsilon^3+O(\varepsilon^4)$. The interval opens only for
+negative coupling and has length asymptotic to
+$4d^3(11/3)^{3/2}|\varepsilon|^{9/2}$.
+\item[(ii)] Take $P/d^2=2\cos dx$ and
+$Q/d^3=2\cos(dx+\theta)/\sqrt3$. With $c=\cos\theta$ one has
+\[
+ v=(10-33c^2/2)\varepsilon^4+
+       \tfrac{2}{729}(15396c^2-560)\varepsilon^6+O(\varepsilon^8).
+\]
+For fixed phase and sufficiently small nonzero coupling the interval
+opens precisely when $c^2>20/33$, and then has length of order
+$|\varepsilon|^6$. At equality the sixth coefficient is $21440/891>0$.
+\end{enumerate}
+
+Let $A+iB$ be the monodromy trace at energy $d^3 e$, with $A,B$
+real for real arguments. By the characteristic polynomial in
+Section~\ref{sec:sheets}, the multiplier equation is
+\[
+ \sin(3\pi k)-A(e,\varepsilon)\sin(\pi k)
+             -B(e,\varepsilon)\cos(\pi k)=0 .
+\]
+The trace is real analytic in the parameters by the integral equation
+for the fundamental matrix. At $\varepsilon=0$ the three free
+multipliers give trace $3-id^3 e/2+O(e^2)$. Hence $B_e(0,0)\ne0$
+and the implicit function theorem gives $e(k,\varepsilon)$.
+The partial second derivative in $k$ of the displayed left side
+at $k=0$, $e=e(0,\varepsilon)$ vanishes since $B=0$. Thus
+$e_{kk}(0,\varepsilon)=O(|v|)$, even if $v$ vanishes to high order.
+
+In a fixed small neighborhood $e_{kkk}>0$. The minimum of $e_k$
+there occurs at $k=O(|v|)$ and equals $v+O(v^2)$. For $v\ge0$ the
+band is strictly increasing. For $v<0$ its two turning points are
+$k_\pm=\pm\sqrt{-v/3}\,(1+o(1))$, by Taylor expansion of $e_k$.
+Integrating $-e_k$ between them gives the stated length after
+multiplication by $d^3$.
+
+To see that this local count suffices, any energy in $\mathfrak S_3$
+has a wave of negative mean velocity by Proposition~\ref{prop:velmult}
+and its proof. Write it as $e^{idkx}f$ with $|k|\le1/2$,
+$\|f\|_2=1$. Then $\|(D+dk)f\|_2=O(|\varepsilon|^{1/2})$,
+so $k\to0$ and $|\langle f\rangle|\to1$. Taking the mean in the
+fiber equation as in Theorem~\ref{thm:velocityp} gives $\lambda\to0$.
+All three multipliers then tend to one. Thus every real multiplier
+angle to be counted lies on the local band. Conversely every energy
+strictly between its turning values has three distinct small real
+preimages, as the band has opposite signs at the two fixed ends of
+its neighborhood. At a turning value there are fewer than three.
+
+For the coefficients put $a_n=\widehat P_n/d^2$, $b_n=\widehat Q_n/d^3$.
+The Fourier matrix in these units has diagonal $(n+k)^3$ and
+perturbation $\varepsilon W$ with
+\[
+ W_{mn}=b_{m-n}-(m+n+2k)a_{m-n}.
+\]
+Normalize the constant mode to one. The remaining equations are
+analytically solvable near zero since the free diagonal there on the
+nonconstant modes has bounded inverse from $L^2$ to $H^3$.
+Write the eigenvector as $\sum_{j\ge0}\varepsilon^j f_j$, with
+$f_0$ the unit vector at zero and $(f_j)_0=0$ for $j>0$,
+and $e=k^3+\sum_{j\ge1}\varepsilon^j e_j$. Thus
+\[
+ e_j=(Wf_{j-1})_0,\qquad
+ (f_j)_n=\frac{-(Wf_{j-1})_n+\sum_{l=1}^{j-1}e_l(f_{j-l})_n}
+                  {(n+k)^3-k^3}\quad(n\ne0).
+\]
+Here $e_1=0$. Differentiating $e_2$ at zero and pairing $n,-n$ gives
+$\sum_{n\ne0}(3|b_n|^2/n^4-|a_n|^2/n^2)=-3h/d^2$.
+
+For clarity, the remaining finite calculations can be done modulo
+$k^2$, replacing the reciprocal denominator by $n^{-3}-3kn^{-4}$.
+In (i), $e_3$ sums
+$W_{0m}W_{mn}W_{n0}$ times the two reciprocal denominators for
+$m,n\in\{\pm1,\pm2\}$ with $|m-n|=1,2$. This gives
+$e_3=10\sqrt3/3+11k$ modulo $k^2$.
+In (ii) translation by half a period reverses $\varepsilon$, so only
+even orders occur. Each step changes the mode by one, so paths
+returning by step six stay in $[-3,3]$. With $z=e^{i\theta}$,
+substitution of $a_{\pm1}=1$, $b_{\pm1}=z^{\pm1}/\sqrt3$ gives
+\[
+ 8e_4'(0)=14-33(z^2+z^{-2}),\qquad
+ 729e_6'(0)=2\bigl(7138+3849(z^2+z^{-2})\bigr).
+\]
+These are the asserted coefficients.

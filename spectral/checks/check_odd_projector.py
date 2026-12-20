@@ -1,4 +1,4 @@
-"""III.3.3. Exact cross-check of the fifth-order diagonal coefficients.
+"""VII.2.3. Exact cross-check of the fifth-order diagonal coefficients.
 
 Use the invariant projector in scaled jets directly, independently of the
 formal Fourier diagonalization and integer-relation guesses. Check the

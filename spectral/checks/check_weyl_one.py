@@ -1,4 +1,4 @@
-"""Does one Weyl function suffice in the local Borg-Marchenko theorem (Theorem I.6.3)?  Proposition I.6.4.
+"""Does one Weyl function suffice in the local Borg-Marchenko theorem (Theorem V.5.3)?  Proposition V.5.4.
 
 The Weyl functions of the half line (-infinity, 0] are m_1 = psi_x / psi and m_2 = psi_xx / psi at 0, psi in N_-(lam).
 With sigma = psi_x / psi the equation H psi = lam psi is the Riccati equation

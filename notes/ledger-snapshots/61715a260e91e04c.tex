@@ -1,0 +1,83 @@
+% bsq_3_lax_ergodic_density_of_states.tex Theorem 2.4 thm:kotani
+Keep the setting of Proposition~\ref{prop:ergodic}, and let $A=\{\lambda\in\R:\gamma(\lambda)=0\}$.
+\begin{enumerate}
+\item[(i)] For $P$-almost every $\omega$, $H_\omega$ is reflectionless at almost every $\lambda\in A$.
+\item[(ii)] For $P$-almost every $\omega$, $\operatorname{Im}G_{H_\omega}(0,0,\lambda+i0)>0$ for almost every $\lambda\in A$. So the absolutely continuous spectrum
+of $H_\omega$ contains the essential closure of $A$; with Proposition~\ref{prop:ip}(iv), the absolutely continuous spectrum of multiplicity two
+or three lies in the essential closure of $A$, which lies in the absolutely continuous spectrum.
+\item[(iii)] If $A$ has positive measure, the coefficients are deterministic: there is a set $\Omega_0$ of full measure such that
+two $\omega,\omega'\in\Omega_0$ whose coefficients agree on $(-\infty,0]$ have the same coefficients on $\R$.
+\item[(iv)] If the coefficients are not deterministic, then $\gamma>0$ almost everywhere, and for $P$-almost every $\omega$ the
+absolutely continuous spectrum of $H_\omega$ has multiplicity one. At $|\lambda|\ge CM^3$, $\lambda\ne0$,
+the spectrum is purely absolutely continuous, with $C,M$ as in Theorem~I.\ref{I-thm:ac}.
+\end{enumerate}
+
+Let $\lambda=E+i\varepsilon$, $\varepsilon>0$, and
+\[
+a=\frac{|v_1|^2}{B(v,v)},\qquad b=\frac{|u_1|^2}{B(u,u)},\qquad G=G_{H_\omega}(0,0,\lambda)=\frac{i\,v_1\overline{u_1}}{B(v,u)} ,
+\]
+which do not depend on the normalization of $v$ and $u$ (the last formula is Lemma~I.\ref{I-lem:weyl}).
+
+\emph{Step 1: $\mathbb E[a]=\mathbb E[b]=\gamma(\lambda)/\varepsilon$.} With $a(x)$ defined by the jets at $x$, $a(x,\omega)=a(0,T_x\omega)$ and
+$(\log B(\psi_-,\psi_-))_x=2\varepsilon a(x)$. Since $|w(x)|\le C\|\psi_-\|_{L^2(x-1,x)}$ for the jet $w$ (as in the proof of
+Proposition~\ref{prop:ip}(iv)), $a\le C/\varepsilon$, and $\frac1x\log B(\psi_-,\psi_-)(x)\to2\gamma(\lambda)$ by Proposition~\ref{prop:ergodic}(ii);
+Birkhoff's theorem gives $\mathbb E[a]=\gamma/\varepsilon$. In the same way $(\log B(\chi,\chi))_x=-2\varepsilon b(x)$, and $\chi$ decays at $+\infty$ at the
+rate $T(\bar\lambda)=T(\lambda)=\gamma(\lambda)$ of Proposition~\ref{prop:thouless}(i): at $\bar\lambda$ the exponents are those at $\lambda$ with
+the opposite signs, and $N_+(\bar\lambda)$ is the line of the one negative exponent. So $\mathbb E[b]=\gamma/\varepsilon$.
+
+\emph{Step 2: the inequality.} $B$ has signature $(1,2)$, so for $B(v,v)>0$ it is negative definite on the $B$-orthogonal complement of
+$v$; writing $u=cv+n$ with $n$ in this complement gives $|B(v,u)|^2\ge B(v,v)B(u,u)$, with equality only if $[u]=[v]$. Hence
+\[
+\operatorname{Im}G\le|G|\le\sqrt{ab}\le\tfrac12(a+b),
+\]
+with equality throughout only if $[u]=[v]$.
+
+\emph{Step 3: the deficit.} By Proposition~\ref{prop:ergodic}(iii), $\partial_\varepsilon\gamma(E+i\varepsilon)=\operatorname{Re}(iw')=f(\varepsilon)$ with
+$f(\varepsilon)=\mathbb E[\operatorname{Im}G]$. By Steps~1 and~2 the deficit $d(\varepsilon)=\mathbb E[\frac12(a+b)-\operatorname{Im}G]$ is
+$\gamma/\varepsilon-f=-\varepsilon\,\partial_\varepsilon(\gamma/\varepsilon)\ge0$. Let $E\in A$ be such that the Herglotz function $\mathbb E[G]$ has a finite
+boundary value at $E$ (almost every $E$). Since $\gamma(E+i\varepsilon)\downarrow\gamma(E)=0$ (Proposition~\ref{prop:thouless}(ii)),
+$\gamma(E+i\varepsilon)/\varepsilon=\frac1\varepsilon\int_0^\varepsilon f$ tends to $\operatorname{Im}\mathbb E[G](E+i0)<\infty$. Since $f$ itself tends to that limit,
+$d(\varepsilon)=\gamma/\varepsilon-f(\varepsilon)\to0$. For any sequence
+$\varepsilon_n\downarrow0$ the expectations of both $a$ and $b$ stay bounded.
+
+\emph{Step 4: boundary values.} For fixed $\omega$, $\lambda\mapsto[v(\lambda)]$ is a holomorphic map of the upper half plane into
+$\mathbb D$, and $\lambda\mapsto[u(\lambda)]$ an antiholomorphic one, since $N_+(\bar\lambda)$ is the $B$-orthogonal complement of $N_+(\lambda)$. In
+the chart of $\mathbb D$ both are bounded, so by Fatou's theorem they have limits at almost every real $E$, also along every vertical
+sequence. By Fubini's theorem, for almost every $E$ the limits exist for almost every $\omega$. The limit line is that of the jet of a
+solution at $E$, and by stationarity the probability that its first component vanishes is the same at every $x$; for each $\omega$ it vanishes
+only at isolated $x$, because a solution that vanishes at the points of a convergent sequence vanishes with its first two derivatives at the limit.
+So the first components of the limits are not zero, almost surely. By Fatou's lemma $\mathbb E[\liminf_na(E+i\varepsilon_n)]<\infty$, and since
+$a\to\infty$ at a line on the boundary of $\mathbb D$ with $v_1\ne0$, the limit of $[v]$ lies in $\mathbb D$; so does that of $[u]$. On
+$\mathbb D\times\mathbb D$, with nonzero first components, $\frac12(a+b)-\operatorname{Im}G$ is continuous, so by Fatou's lemma again it
+vanishes at the limits for almost every $\omega$. By Step~2 the limits are equal. This is (i).
+
+(ii) At such $E$ and $\omega$, $\operatorname{Im}G(E+i0)=a(E+i0)>0$. The same holds at every $x$ except isolated points: the
+jets at $x$ are $\Phi(x,\lambda)v$ and $\Phi(x,\lambda)u$, $\Phi$ is continuous up to $\varepsilon=0$, and at real $E$ it preserves $B$, so the
+limit lines at $x$ exist, lie in $\mathbb D$ and are equal; and $G_{H_\omega}(x,x,\lambda)=i\,v_1(x)\overline{u_1(x)}/B(v,u)$ with $B(v,u)$
+independent of $x$. To pass to the spectrum, let $\chi$ be the indicator of $[-1,1]$, $E_\omega(\cdot)$ the spectral projections of
+$H_\omega$, $(e_j)$ an orthonormal basis of $L^2$, and $\nu(\Delta)=\|E_\omega(\Delta)\chi\|_{HS}^2=\sum_j\mu_{\chi e_j}(\Delta)$, with
+$\mu_f$ the spectral measure of $f$. With $R=(H_\omega-\lambda)^{-1}$ and $\operatorname{Im}G_{H_\omega}(x,x,\lambda)=
+\varepsilon\int|G_{H_\omega}(x,y,\lambda)|^2dy$ (the resolvent identity),
+\[
+\int_{-1}^1\operatorname{Im}G_{H_\omega}(x,x,E+i\varepsilon)\,dx=\varepsilon\|\chi R\|_{HS}^2=\sum_j\int\frac{\varepsilon\,d\mu_{\chi e_j}(t)}{|t-\lambda|^2}
+=\int\frac{\varepsilon\,d\nu(t)}{(t-E)^2+\varepsilon^2} .
+\]
+At $\lambda=i$ this shows $\int d\nu/(1+t^2)<\infty$, so the right side is the Poisson integral of $\nu$, which tends to $\pi$ times
+the density of the absolutely continuous part of $\nu$ at almost every $E$. Let $K\subset A$ have positive measure, and let $S$ be a null
+set with $E_\omega(\R\setminus S)$ the absolutely continuous part of $E_\omega$. If $E_\omega(K)$ had no absolutely continuous part,
+then $E_\omega(K\setminus S)=0$, so $\nu(K\setminus S)=0$ and the left side would tend to zero at almost every $E\in K$; but by Fatou's
+lemma its lower limit is at least $\int_{-1}^1\operatorname{Im}G_{H_\omega}(x,x,E+i0)\,dx>0$ at almost every $E\in A$, for almost every
+$\omega$ (Fubini). So the absolutely continuous part of $E_\omega$ charges every subset of $A$ of positive measure.
+
+(iii) Let $\Omega_0$ be the set of $\omega$ for which (i) holds on $A$ minus a null set, and let $\omega,\omega'\in\Omega_0$ have the same
+coefficients on $(-\infty,0]$. Then $[v]$ is the same for both, since $N_-(\lambda)$ depends only on the coefficients on $(-\infty,0]$, and by (i)
+the boundary values of $[u]$ agree on a subset of $A$ of positive measure. Bounded holomorphic functions on a half plane whose boundary values
+agree on a set of positive measure are equal (Privalov's uniqueness theorem); so $[u(\lambda)]$ is the same for all $\operatorname{Im}\lambda>0$. The
+reflection $x\mapsto-x$ takes $H$ to the operator with the coefficients $q_1(-x)$, $-p(-x)$, takes $\lambda$ to $-\lambda$, and takes
+$N_+(\bar\lambda)$ to the space $N_-(-\bar\lambda)$ of the reflected operator, with the jets $(u_1,-u_2,u_3)$. So the Weyl functions of the half line
+$(-\infty,0]$ of the reflected operators agree, and by Theorem~V.\ref{V-thm:localbm} the reflected coefficients agree on $(-\infty,0]$: the
+coefficients agree on $[0,\infty)$.
+
+(iv) By (iii), $A$ is a null set. By Proposition~\ref{prop:ip}(iv) the absolutely continuous spectrum has multiplicity at most one
+almost everywhere, and by Theorem~I.\ref{I-thm:ac}(v), (vi) the spectrum on $|\lambda|\ge CM^3$, $\lambda\ne0$, is absolutely continuous with a spectral
+density of rank one.

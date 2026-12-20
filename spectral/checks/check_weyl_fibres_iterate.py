@@ -1,4 +1,4 @@
-"""Theorem I.6.5 (thm:weylfibres): independent test (Claude, 2026-12-19), including the iteration of (i) and of (ii).
+"""Theorem V.5.5 (thm:weylfibres): independent test (Claude, 2026-12-19), including the iteration of (i) and of (ii).
 
 Background q1 = 0.3 + 0.8 cos(1.3x), p = 0.5 sin(0.7x) - 0.2 cos(2.1x) on (-inf, 0]. Seeds integrated backward from 0 with
 tau as an extra state (dense output); the transformed coefficients are built from the seed jets; Weyl functions from

@@ -1,0 +1,8 @@
+% bsq_0_green_jacobi_inversion.tex Proposition 10.4 prop:conj
+Let $r=g+1$, and choose the homology basis so that $a_i=\Gamma_i$ and complex conjugation maps $b_i$ to $-b_i$. Then $\sigma$ has no zeros on $u[K]+\R^g$. So preprint Conjecture 3 of \cite{BS} holds in this case, and the solution is one of those in Theorem~\ref{thm:real}.
+
+Such a basis exists: the ovals divide the curve into two halves, each of which is a sphere with $g+1$ holes, and $b_i$ is the double of an arc from the oval through $P_\infty$ to $\Gamma_i$. The matrix $\omega$ of the $a$-periods is real and that of the $b$-periods is imaginary, so the Riemann matrix is $iY$ with a real positive definite $Y$. Up to a factor without zeros, $\sigma(s+u[K])$ is $\theta(v)=\sum_{n\in\mathbb{Z}^g}\exp(-\pi n^TYn+2\pi i\,n^Tv)$ with $v=\omega^{-1}s\in\R^g$. By Poisson summation,
+\[
+\theta(v)=(\det Y)^{-1/2}\sum_{n\in\mathbb{Z}^g}\exp\bigl(-\pi(n+v)^TY^{-1}(n+v)\bigr)>0 .
+\]
+Moreover $u[K]$ is the sum of a real and an imaginary half-period, so $u[K]+\R^g$ consists of real points of the Jacobian. By Theorem~\ref{thm:class}(ii) it is the exceptional component.

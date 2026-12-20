@@ -1,0 +1,8 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 6.2 thm:conv
+Let $[P_m,L_3]=0$ with $3\nmid m$, in the normalization \eqref{eq:P}. For each $x$ at which $q_0$ and $q_1$ are finite, the function \eqref{eq:green3} on the sheet $y=\zeta^m(1+o(1))$ is, for large $|z|$, the sum of the convergent series
+\begin{equation}\label{eq:conj}
+f=\frac13\Bigl[z^{-1/3}\sum_{j\ge0}\hat f_j^{(1)}(x)\,z^{-j}+z^{-2/3}\sum_{j\ge0}\hat f_j^{(2)}(x)\,z^{-j}\Bigr],\qquad z^{1/3}=\zeta .
+\end{equation}
+It converges for $|z|>R$, if all zeros of the discriminant of $\cF(z,\cdot)$ lie in $|z|\le R$. The other two sheets are obtained by replacing $\zeta$ by $\omega\zeta$ and $\omega^2\zeta$.
+
+Since $3\nmid m$, the three sheets are permuted cyclically near $z=\infty$, and $f$ is a single-valued analytic function of $\zeta$ for $|\zeta|^3>R$ with at most a pole at $\zeta=\infty$. The same holds for $h=(Gy-\beta)/\cF_y$, by Theorem~\ref{thm:J3}(i). As the entries of a spectral projector, $f$ and $h$ satisfy \eqref{eq:system} identically in $x$. It remains to find the leading terms. If $m=3n+1$, then $G=z^n+\cdots$, $F=O(z^{n-1})$ and $\cF_y=3\zeta^{2m}(1+o(1))$, so $Fy+\alpha\sim z^{2n}$ and $Gy-\beta\sim z^ny$. If $m=3n+2$, then $F=z^n+\cdots$ and $G=O(z^n)$, so $Fy+\alpha\sim z^ny$ and $Gy-\beta\sim z^{2n+1}$. In both cases $3f\sim\zeta^{-2}$ and $3h\sim\zeta^{-1}$. The denominators and the branches $y$ are independent of $x$, so on any circle $|\zeta|^3>R$ the Laurent coefficient integrals may be differentiated in $x$ wherever the potentials are regular. Thus the series may be substituted in \eqref{eq:system}, and Theorem~\ref{thm:formal} applies.

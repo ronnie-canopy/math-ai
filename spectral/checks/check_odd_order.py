@@ -1,4 +1,4 @@
-"""The spectrum at high energy for odd order n = 2k + 1 (Lemma III.3.1 and Theorem III.3.2), tested for n = 5 and
+"""The spectrum at high energy for odd order n = 2k + 1 (Lemma VII.2.1 and Theorem VII.2.2), tested for n = 5 and
 n = 7 and, as a check of the code, for n = 3 against the matrix of Lemma 2.2.
 
 The example for n = 7 (added on 2026-12-16) is built by symmetric_operator from six periodic coefficients; its

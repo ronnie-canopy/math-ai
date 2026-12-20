@@ -66,7 +66,9 @@ bib_keys = re.findall(r"\\bibitem\{(\w+)\}", body)
 labels = set(re.findall(r"\\label\{([^}]+)\}", body)) | set(external)
 for r in re.findall(r"\\(?:eq)?ref\{([^}]+)\}", body):
     assert r in labels, f"undefined ref {r}"
-cited = {k.strip() for c in re.findall(r"\\cite\{([^}]+)\}", body) for k in c.split(",")} | set(re.findall(r"\\citeopt\{[^}]*\}\{(\w+)\}", body))
+# A locator may include a theorem reference, e.g. \cite[Theorem~\ref{VII-thm:velocity}]{PartVII}.
+cite_option = re.compile(r"\\citeopt\{((?:[^{}]|\{[^{}]*\})*)\}\{(\w+)\}")
+cited = {k.strip() for c in re.findall(r"\\cite\{([^}]+)\}", body) for k in c.split(",")} | {key for _, key in cite_option.findall(body)}
 assert cited <= set(bib_keys), cited - set(bib_keys)
 print("uncited:", set(bib_keys) - cited, "| unreferenced labels:", {x for x in labels - set(external) if f"ref{{{x}}}" not in body})
 
@@ -80,6 +82,7 @@ def keep(m: re.Match) -> str:
 
 
 body = re.sub(r"(?<!\\)%.*", "", body)
+body = re.sub(r"\\enlargethispage\{[^{}]*\}", "", body)
 for env in ("equation", "align", "align*", "gather", "gather*", "multline", "multline*"):
     e = re.escape(env)
     body = re.sub(rf"\\begin\{{{e}\}}.*?\\end\{{{e}\}}", keep, body, flags=re.DOTALL)
@@ -117,7 +120,8 @@ body = re.sub(
     structure, body)
 body = re.sub(r"\\end\{(theorem|lemma|proposition|corollary|remark|conjecture)\}", "</div>", body)
 body = body.replace(r"\begin{proof}", '<div class="proof"><i>Proof.</i> ').replace(r"\end{proof}", ' <span class="qed">&#9633;</span></div>')
-body = body.replace(r"\begin{status}", '<div class="status"><b>Status.</b> ').replace(r"\end{status}", "</div>")
+# Status notes are never part of a reading copy (RD, 2026-12-19); they stay in the .tex source and notes/.
+body = re.sub(r"\\begin\{status\}.*?\\end\{status\}", "", body, flags=re.DOTALL)
 body = body.replace(r"\begin{abstract}", '<div class="abs"><b>Abstract.</b> ').replace(r"\end{abstract}", "</div>").replace(r"\maketitle", "")
 
 
@@ -172,7 +176,7 @@ def inline(t: str) -> str:
     t = re.sub(r"\\(?:emph)\{([^{}]*)\}", r"<i>\1</i>", t)
     t = re.sub(r"\\textbf\{([^{}]*)\}", r"<b>\1</b>", t)
     t = re.sub(r"\\texttt\{([^{}]*)\}", r"<code>\1</code>", t)
-    t = re.sub(r"\\citeopt\{([^}]*)\}\{(\w+)\}", lambda m: f"[{num[m.group(2)]}, {m.group(1)}]", t)
+    t = cite_option.sub(lambda m: f"[{num[m.group(2)]}, {m.group(1)}]", t)
     t = re.sub(r"\\cite\{([^}]+)\}", lambda m: "[" + ", ".join(sorted((num[k.strip()] for k in m.group(1).split(",")), key=int)) + "]", t)
     return re.sub(r"(?<!eq)\\ref\{([^}]+)\}", lambda m: refs[m.group(1)], t)
 

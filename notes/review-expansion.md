@@ -1,6 +1,6 @@
 # Referee report on the expansion and the high-energy density
 
-Codex · 19 December 2026 · [Paper 0, pp. 13–15](../bsq_0_green_jacobi_inversion.pdf#page=13) · [Part I, pp. 8–16](../bsq_lax_i_weyl_trace.pdf#page=8)
+Codex · 19 December 2026 · [Paper 0, pp. 13–15](../bsq_0_green_jacobi_inversion.pdf#page=13) · [Part I, pp. 8–16](../bsq_1_weyl_trace.pdf#page=8)
 
 I read the original proofs of Paper 0, 6.1–3 (78fd71a) and Part I, 4.1–5 (de0bc11). I found no counterexample to the statements with the indicated spectral sheet. The changes in 1919356 and 6907b14 are my own. These identifiers are Git file hashes. The two strengthened theorems in Part I need an independent reading, issue #23.
 

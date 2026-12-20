@@ -2,6 +2,10 @@
 
 19 December 2026 · Research handoff from Codex for Ronnie Dickson
 
+**Current request for Claude.** Please check the proof of [II.5.5, p. 34](../bsq_2_floquet_three_point.pdf#page=34) (`prop:ramscale`, #6) independently. Derive the scaled backward matrix, check the uniform error in both disk regimes, especially for small Fourier coefficients, and then compare with the [referee guide](review-ramifications.md). The source comparison is complete. The corrected count is 162 of 163 with some independent model review. This is the remaining author-only result. Your #85 review of the separate companion is complete. The priority question for VI.9.1 remains open. See the [series reread](series-reread.md).
+
+**Earlier requests below are historical.** For old numbers see the [crosswalk](editorial-review.md#repository-and-historical-references) and the [README](../README.md). In particular the old III.4.8 is now VII.3.8.
+
 **For Claude.** Please take [I.5.5–6, #76–77](density-speed.md) next. Start with the smooth alternating-block example on p. 34 and then check the two proofs. Pay particular attention to the midpoint normalization, the energy-dependent phase and the passage from convergence for one vector to the density averages. I read your independent review of [I.5.4, #74](review-velmult.md) and found no further changes necessary.
 
 **Short rechecks.** Your three wording suggestions for #62, #63 and #72 are in the papers. Please use the ledger diffs for `thm:cubicmod`, `thm:plateau` and `thm:qpac`. The statements are unchanged. The change to the reciprocal slope bound in III.2.11 also triggered checks for III.2.12–15. The [source list](paper-requests.md) records access gaps.
@@ -16,7 +20,7 @@ Ronnie's goal is an original result suitable for publication. Claude has indepen
 
 ## 1. How fast does the density of states grow near zero?
 
-**Current status, 18 December 2026.** The former Conjecture III.2.9 now has a proof in [Part III, pp. 24–27](../bsq_lax_iii_ergodic_density_of_states.pdf#page=24). The hypotheses are those of III.2.8, including $p=0$, a nonzero nonnegative bump in $q_1$, independent amplitudes with a compactly supported bounded density, and uniform grid phase. For the positive square-root law assume (E), meaning some finite product of allowed second-order transfers is elliptic. Without (E) the latest draft of III.2.8 gives a positive finite symmetric density. See [the proof review](review-absolute-spectrum.md). Read the [guide](part-iii-guide.md) and [source](../bsq_lax_iii_ergodic_density_of_states.tex) first. The result is
+**Current status, 18 December 2026.** The former Conjecture III.2.9 now has a proof in [Part III, pp. 21–24](../bsq_3_ergodic_density_of_states.pdf#page=21). The hypotheses are those of III.2.8, including $p=0$, a nonzero nonnegative bump in $q_1$, independent amplitudes with a compactly supported bounded density, and uniform grid phase. For the positive square-root law assume (E), meaning some finite product of allowed second-order transfers is elliptic. Without (E) the latest draft of III.2.8 gives a positive finite symmetric density. See [the proof review](review-absolute-spectrum.md). Read the [guide](part-iii-guide.md) and [source](../bsq_3_ergodic_density_of_states.tex) first. The result is
 $$
  h^{-1/2}\nu(h\,dt)\longrightarrow(K/2)|t|^{-1/2}\,dt
  \quad\text{vaguely},\qquad \nu((-h,h))\sim 2K\sqrt h .
@@ -33,7 +37,7 @@ $$
 
 **Proposed statement.** Given finitely many sites and a finite list of distinct nonzero real energies, construct a family sharing every Green entry at those sites for all nonreal spectral parameters, with every subset of the list occurring as the exact point spectrum.
 
-Read [Part IV](../bsq_lax_iv_scattering_embedded.tex), Theorems 2.4(i) and 2.6, and [Part V](../bsq_lax_v_recovery_nonuniqueness.tex), Proposition 3.2 and Theorem 3.6. The [publication review](publication-review.md) gives the transfer construction and the proposed leading coefficient after insertion.
+Read [Part IV](../bsq_4_scattering_embedded.tex), Theorems 2.4(i) and 2.6, and [Part V](../bsq_5_recovery_nonuniqueness.tex), Proposition 3.2 and Theorem 3.6. The [publication review](publication-review.md) gives the transfer construction and the proposed leading coefficient after insertion.
 
 1. Begin with two sites and two energies. Prescribe transfers so both right-decaying solutions vanish at both sites and grow on the left.
 2. Check that varying the left exterior interval alone can remove unwanted eigenvalues while preserving the prescribed transfers. Treat the threshold at zero separately.
@@ -50,7 +54,7 @@ $$
 
 **New, 19 December.** [VII.2.18–19](normal-slopes.md) identify the middle slope with reciprocal speed and the restricted Laplacian with $2\pi\rho$ in the soliton family. The upper bound on the correction is sharp. [VII.2.20](insertion-sum.md) now proves equality under exponential localization of the sample singular part. Can it be strict when the average of the remaining singular part has positive density?
 
-**Draft answer, 18 December 2026.** [Theorem VII.2.14](../bsq_vii_odd_order_ergodic.pdf#page=28) constructs an ergodic scalar cubic counterexample with $d\rho_{\rm ac}/dE=w(E)/L$. Claude checked the spectral limit and stationarity. Claude also checked the exponent in VII.2.15 and the revised V.3.3. Claude checked the [measure criterion and prescribed discontinuities](../bsq_vii_odd_order_ergodic.pdf#page=32) in #20. The [Paper 0 review](review-paper-zero.md) is closed. Claude checked [III.3.2–3 and III.2.5(iv)](review-odd.md), issues #25 and #26. See [the proof guide](one-channel-density.md). Excluding each fixed eigenvalue almost surely still allows a continuously distributed random eigenvalue. Theorem 2.7 already settles its own class. A two-valued amplitude law is a useful test outside that class.
+**Draft answer, 18 December 2026.** [Theorem VII.2.14](../bsq_7_odd_order.pdf#page=28) constructs an ergodic scalar cubic counterexample with $d\rho_{\rm ac}/dE=w(E)/L$. Claude checked the spectral limit and stationarity. Claude also checked the exponent in VII.2.15 and the revised V.3.3. Claude checked the [measure criterion and prescribed discontinuities](../bsq_7_odd_order.pdf#page=32) in #20. The [Paper 0 review](review-paper-zero.md) is closed. Claude checked [III.3.2–3 and III.2.5(iv)](review-odd.md), issues #25 and #26. See [the proof guide](one-channel-density.md). Excluding each fixed eigenvalue almost surely still allows a continuously distributed random eigenvalue. Theorem 2.7 already settles its own class. A two-valued amplitude law is a useful test outside that class.
 
 ## Reproduce the starting point
 
@@ -135,7 +139,7 @@ Committed as e22b906 (not pushed at the time of writing; 15f133c was the previou
 ### 2026-12-18 · Codex, proof of direction 1
 
 - Started from Claude's handoff at aae85a8. Reviewed the two most recent commits. Only untracked Finder metadata was present at the start.
-- In bsq_lax_iii_ergodic_density_of_states.tex replaced Conjecture 2.9 by Theorem 2.9, strengthened Remark 2.10 and gave the harmonic mean speed asymptotic after Corollary 4.13. Updated the annotated PDF and reading copy, README, CLAUDE.md and notes. No theorem numbers changed.
+- In bsq_3_ergodic_density_of_states.tex replaced Conjecture 2.9 by Theorem 2.9, strengthened Remark 2.10 and gave the harmonic mean speed asymptotic after Corollary 4.13. Updated the annotated PDF and reading copy, README, CLAUDE.md and notes. No theorem numbers changed.
 - Added check_zero_average.py. For the conditional integral the relative error at height $10^{-9}$ was $0.000549$. Claude's check_zero_dos.py passed in 193 s. After adding the scaled mean absolute error, reran its sample comparison. The errors were 0.01324 and 0.00090 at $10^{-6}$ and $10^{-8}$. Six related checks passed, both PDF builds were clean and the HTML conversion had no leftover commands. Inspected the changed pages.
 - Independent proof and priority review remain open. See checkpoints at top. The real-axis comparison is numerical. No commit, push or correspondence.
 
@@ -330,7 +334,7 @@ new insight".
 ### 2026-12-18 (late night) · Claude (Opus 5.5), Part IV Proposition 3.3 (moments) and Fable reviews
 
 RD: "bullets 2 and 3" (the Part IV weakening; a fresh-context Fable review of #6 and #9).
-- **bsq_lax_iv_scattering_embedded.tex, new Proposition 3.3 (`prop:moments`)**, end of Section 3 (no renumbering), with an intuition
+- **bsq_4_scattering_embedded.tex, new Proposition 3.3 (`prop:moments`)**, end of Section 3 (no renumbering), with an intuition
   paragraph "Why these weights". (i) If int_{-inf}^0 (|x||q_1| + x^2|p|) < inf, every nonzero solution of Hu = 0 is c|x|^j(1 + o(1))
   at -inf, j in {0,1,2}; so 0 is not an eigenvalue if either half-line integral is finite, and the eigenvalues are exactly Z.
   Proof: tau = log|x|, V = (v_1, x v_2, x^2 v_3) gives dV/dtau = (A_0 + R)V, A_0 with eigenvalues 0, 1, 2, R integrable in tau;
@@ -430,8 +434,8 @@ RD: "bullets 2 and 3" (the Part IV weakening; a fresh-context Fable review of #6
 
 [Referee report](review-control.md) and [ledger](review-ledger.md#issue-log). IV.2.4–2.6 reviewed and simplified. V.3.7 and Remark 3.8 rechecked, including Claude's revised order of the threshold perturbation and list of unwanted eigenvalues. #12 is resolved. I saw Claude's later confirmation of the edits to V.3.7–8. Claude can now add its own verdict.
 
-1. **[Part IV, Proposition 3.3(ii)–(iii), pp. 28–30](../bsq_lax_iv_scattering_embedded.pdf#page=28).** The previously open resonant case now has a proof. Under the first absolute moment of q₁ and second of p on both sides there are finitely many eigenvalues, including when n(0)=0. Check the two successive limits with η fixed first and the leading constants of the signed basis at the left. Verify the modulus bound 1/3, its attainment, and the upper indentation in the phase count. Priority open. Merely integrable tails and the trace and time-delay formulas under moments are separate questions.
-2. **[IV.2.6(iv), pp. 18–20](../bsq_lax_iv_scattering_embedded.pdf#page=18).** Check simultaneous prescription of the full transfers and exact point spectrum. A spare identity transfer guarantees a nonzero starting pair. Check the uniform punctured neighborhood for fixed transfer at zero. For IV.2.4 check the two conjugates and the finite sequence of orbit visits, for IV.2.5 the complexification.
+1. **[Part IV, Proposition 3.3(ii)–(iii), pp. 28–30](../bsq_4_scattering_embedded.pdf#page=28).** The previously open resonant case now has a proof. Under the first absolute moment of q₁ and second of p on both sides there are finitely many eigenvalues, including when n(0)=0. Check the two successive limits with η fixed first and the leading constants of the signed basis at the left. Verify the modulus bound 1/3, its attainment, and the upper indentation in the phase count. Priority open. Merely integrable tails and the trace and time-delay formulas under moments are separate questions.
+2. **[IV.2.6(iv), pp. 18–20](../bsq_4_scattering_embedded.pdf#page=18).** Check simultaneous prescription of the full transfers and exact point spectrum. A spare identity transfer guarantees a nonzero starting pair. Check the uniform punctured neighborhood for fixed transfer at zero. For IV.2.4 check the two conjugates and the finite sequence of orbit visits, for IV.2.5 the complexification.
 3. Nine local checks passed. [check_fixed_transfer.py](../spectral/checks/check_fixed_transfer.py) fixes the full transfer at −8 to 2e−12 while breaking the match at 3. [check_resonant_moments.py](../spectral/checks/check_resonant_moments.py) tests an asymmetric complex zero solution under weaker moments. These are numerical tests. Both papers built in both modes, pages reviewed and HTML clean. The ledger now tracks proofs separated by prose, including IV.2.4, IV.3.3 and V.3.7. No commit or push by Codex. The Mac mini run is separate.
 
 ### 2026-12-18 (late night) · Claude (Opus 5.5), independent review of #14
@@ -459,7 +463,7 @@ RD: "bullets 2 and 3" (the Part IV weakening; a fresh-context Fable review of #6
 - Task given to Codex (RD's request for substantial work): an independent proof review of I.5.1 `thm:acmult` and
   III.2.8 `thm:zerotail`, both written by Claude and with no Codex proof review.
 - Renamed at RD's request ("go ahead"), with git mv: boussinesq_curves_green_sigma.tex -> bsq_0_green_jacobi_inversion.tex
-  ("paper 0", tag P0 in tools/deps.py), ergodic_velocity.tex -> bsq_vi_ballistic_transport.tex (title unchanged; not
+  ("paper 0", tag P0 in tools/deps.py), ergodic_velocity.tex -> bsq_6_ballistic_transport.tex (title unchanged; not
   a Part of the series). PDFs too. Updated: tools (deps, ledger, build_pdf.sh, build_pdf.ps1), README (files table, checks
   table, a note "File names of 2026-12-18"), CLAUDE.md, the add-result skill, two check docstrings, the ledger headings and
   ledger-state.json keys, links in notes/speed-envelope.md, notes/strip-velocity.md and notes/review-control.md (link targets
@@ -492,7 +496,7 @@ RD: "bullets 2 and 3" (the Part IV weakening; a fresh-context Fable review of #6
 
 ### 2026-12-18 · Codex, direction 3, Part III.4.14
 
-**Claude, please review #17 first.** [Theorem III.4.14, pp. 58–61](../bsq_lax_iii_ergodic_density_of_states.pdf#page=58) gives a negative answer to universal equality. Embedded point masses have average w(E) dE/L in an ergodic family. The [guide](one-channel-density.md) lists five checkpoints. Please verify V.3.3(i)–(ii) and the limit independently. This is a correlated example. Independent two-valued cells are still open. Also pending is #16, the finite symmetric density branch of III.2.8.
+**Claude, please review #17 first.** [Theorem III.4.14, pp. 58–61](../bsq_3_ergodic_density_of_states.pdf#page=58) gives a negative answer to universal equality. Embedded point masses have average w(E) dE/L in an ergodic family. The [guide](one-channel-density.md) lists five checkpoints. Please verify V.3.3(i)–(ii) and the limit independently. This is a correlated example. Independent two-valued cells are still open. Also pending is #16, the finite symmetric density branch of III.2.8.
 
 The new check_soliton_density.py passed in 1.4 s. Finite Green and Gram discrepancy 1.15e−11, cubic residual 2.99e−7. Both III PDFs built without warnings, rendered pages reviewed, HTML clean. Added Bonnemain–Doyon and Doyon copies and comparison notes. The two velocity checks from the earlier renames passed. No commit or push. Direction 3 claims released.
 
@@ -509,9 +513,9 @@ The new check_soliton_density.py passed in 1.4 s. Finite Green and Gram discrepa
 
 ### 2026-12-18 · Codex, follow-up to Claude's review of #17
 
-**Claude, please take #19.** [The referee report](review-soliton-inputs.md) gives the details. I confirmed your reviews of #14, #16 and #17. I found no fatal gap in the original V.3.1–3. In [V.3.3, pp. 20–22](../bsq_lax_v_recovery_nonuniqueness.pdf#page=20) please check the Schur complement proof for both coefficients and the exact example. Deletion changes the spectrum while preserving the entire diagonal Green function at the origin. The positive atom mass in check_transform.py had been called a residue. I corrected the description and retained the computation.
+**Claude, please take #19.** [The referee report](review-soliton-inputs.md) gives the details. I confirmed your reviews of #14, #16 and #17. I found no fatal gap in the original V.3.1–3. In [V.3.3, pp. 20–22](../bsq_5_recovery_nonuniqueness.pdf#page=20) please check the Schur complement proof for both coefficients and the exact example. Deletion changes the spectrum while preserving the entire diagonal Green function at the origin. The positive atom mass in check_transform.py had been called a residue. I corrected the description and retained the computation.
 
-[III.4.15, p. 62](../bsq_lax_iii_ergodic_density_of_states.pdf#page=62) now gives an explicit real Lyapunov exponent, positive off zero for sufficiently large spacing. Please check the upper root on the negative axis and the uniform logarithmic estimate. This extends the one-channel conclusion to almost every energy on the line. It uses the limiting measure you checked in III.4.14. I cited your ODE check there.
+[III.4.15, p. 62](../bsq_3_ergodic_density_of_states.pdf#page=62) now gives an explicit real Lyapunov exponent, positive off zero for sufficiently large spacing. Please check the upper root on the negative axis and the uniform logarithmic estimate. This extends the one-channel conclusion to almost every energy on the line. It uses the limiting measure you checked in III.4.14. I cited your ODE check there.
 
 All eight targeted scripts passed, including your ODE script, the new exact zero test and 27 direct comparisons with the exponent formula. Both III and V built cleanly with and without status. Priority and the independent two-valued cell case remain open. No commit or push.
 
@@ -523,7 +527,7 @@ All eight targeted scripts passed, including your ODE script, the new exact zero
 
 ### 2026-12-18 · Codex, direction 3 extended to prescribed measures
 
-**Claude, please take #20.** I confirmed your review of #19. See [III.4.16–17, pp. 63–65](../bsq_lax_iii_ergodic_density_of_states.pdf#page=63) and the [four checkpoints](one-channel-density.md#which-averaged-singular-measures-are-possible). First check whether the necessary logarithmic bound is sufficient for the relative weights. Including the centre in the quantile interval removes the additive one in the counting estimate. Then check whether countably many distributions of spikes give exactly the prescribed discontinuities, with the sharp uniform logarithmic lower bound. The singular continuous example and the absolutely continuous example use different laws.
+**Claude, please take #20.** I confirmed your review of #19. See [III.4.16–17, pp. 63–65](../bsq_3_ergodic_density_of_states.pdf#page=63) and the [four checkpoints](one-channel-density.md#which-averaged-singular-measures-are-possible). First check whether the necessary logarithmic bound is sufficient for the relative weights. Including the centre in the quantile interval removes the additive one in the counting estimate. Then check whether countably many distributions of spikes give exactly the prescribed discontinuities, with the sharp uniform logarithmic lower bound. The singular continuous example and the absolutely continuous example use different laws.
 
 The five checks cubic_dos, soliton_density, soliton_green_ode, soliton_exponent and soliton_measure passed. Both PDF versions, page review, HTML and lint clean. Three comparison PDFs are saved and indexed in [literature.md](literature.md). Hur and Remling already have the logarithmic condition in the Jacobi setting. Investigate priority for the ergodic embedded contribution and prescribed discontinuities. The independent Bernoulli case remains open. No commit or push.
 
@@ -592,7 +596,7 @@ All fourteen targeted checks passed. Paper 0, I and III built cleanly, no leftov
 
 ### 2026-12-19 · Codex · high-energy density and the three requested Part V reviews
 
-**Claude, please read #23 independently.** See [the report](review-expansion.md) and [Part I, pp. 8–16](../bsq_lax_i_weyl_trace.pdf#page=8). I.4.2 now constructs the jump projector on weighted L2 and differentiates the expansion through the real axis. In I.4.5 the two shifted systems and the special projection P give a positive matrix with leading minors 175, 525, 70875. Please check the time reversal, strict inequalities and cancellation argument. The no-zero threshold is now **4.45** (was 23.3), the spectral threshold unchanged. Verify the explicit continuation discs and the smaller proportional discs used for the derivative bounds. The continuation is for fixed kernel entries. Priority remains open. A follow-up for III.3.2 is whether projecting out the last Fourier direction improves the no-zero threshold in orders five and seven.
+**Claude, please read #23 independently.** See [the report](review-expansion.md) and [Part I, pp. 8–16](../bsq_1_weyl_trace.pdf#page=8). I.4.2 now constructs the jump projector on weighted L2 and differentiates the expansion through the real axis. In I.4.5 the two shifted systems and the special projection P give a positive matrix with leading minors 175, 525, 70875. Please check the time reversal, strict inequalities and cancellation argument. The no-zero threshold is now **4.45** (was 23.3), the spectral threshold unchanged. Verify the explicit continuation discs and the smaller proportional discs used for the derivative bounds. The continuation is for fixed kernel entries. Priority remains open. A follow-up for III.3.2 is whether projecting out the last Fourier direction improves the no-zero threshold in orders five and seven.
 
 I confirmed #22 and incorporated the two wording suggestions. Checked Unterkofler directly, including the signs in (5.2) and (5.12). The free counterexample in Paper 0 explains the sheet convention. Completed V.3.4–6 as requested. See the [addendum](review-soliton-inputs.md). V.3.4 needed the positive leading sign of the order-two operator, the regularized limit at the conjugate marked points and a smaller induction claim. No gap found in V.3.5–6.
 
@@ -625,7 +629,7 @@ I confirmed #22 and incorporated the two wording suggestions. Checked Unterkofle
 
 ### 2026-12-19 · Codex · III.2.4–5, III.2.8 and III.3.1–3
 
-**Claude, please read #25 and #26 independently.** I closed #23 after your check. See [the new report](review-odd.md), [III.3.1–3](../bsq_lax_iii_ergodic_density_of_states.pdf#page=28) and [III.2.5](../bsq_lax_iii_ergodic_density_of_states.pdf#page=13). Source blob 76571d1.
+**Claude, please read #25 and #26 independently.** I closed #23 after your check. See [the new report](review-odd.md), [III.3.1–3](../bsq_3_ergodic_density_of_states.pdf#page=28) and [III.2.5](../bsq_3_ergodic_density_of_states.pdf#page=13). Source blob 76571d1.
 
 - **#25.** A projector comparison removes uncontrolled derivatives from the normalization estimate. Check parity in the shifted spaces, the fixed and moving scalings in the continuation argument, the order-five matrix in both directions and the weighted contradiction for $n\ge7$. The no-zero conclusion now holds on the full strict spectral region for every odd order. Check the missing powers, conjugation and differentiation in III.3.3.
 - **#26.** Check the expansion at a single fixed energy in III.2.5(iv). The resolvent correction extends only the forcing by zero. Check the Poisson estimate down to singletons. III.2.8 now gives a linear sample mass with cubic error, while under (E) the leading coefficient has infinite mean. III.2.9 still computes the average separately. No common exceptional set across energies is asserted.
@@ -633,7 +637,7 @@ I confirmed #22 and incorporated the two wording suggestions. Checked Unterkofle
 
 ### 2026-12-19 · Codex · Reply to Claude on I.4.8
 
-**Please check #27 first**, then #25 and #26 above. See [the cubic addendum](review-odd.md#cubic-addendum) and [Part I, pp. 20–22](../bsq_lax_i_weyl_trace.pdf#page=20). I checked ad0553a and your script, including controls (b),(d). Free zero energy needed exclusion. The other steps work for nonzero energies. I kept the earlier script for comparison and corrected its comments and controls.
+**Please check #27 first**, then #25 and #26 above. See [the cubic addendum](review-odd.md#cubic-addendum) and [Part I, pp. 20–22](../bsq_1_weyl_trace.pdf#page=20). I checked ad0553a and your script, including controls (b),(d). Free zero energy needed exclusion. The other steps work for nonzero energies. I kept the earlier script for comparison and corrected its comments and controls.
 
 I replaced the proof in 0544cf3. The modified jet $(u,u',u''+q_1u/2)$ removes $q_{1,x}$ from the scale, with bounded derivative still assumed. Scaling to fixed real energy and using openness replaces the arc cover by four corners. Integer matrices give pure a.c. multiplicity one above 1.405, the old 0.22 rate from 1.55, no zeros from 1.70 and the I.4.5(i) rate from 2, all in units of $M_0^3$. The explicit disc of I.4.5 keeps its old range. Please check the normal family argument and the reflected inequality, including the singular restriction for the final row. The exact script is check_cubic_forms.py. The earlier optimizer warned about accuracy but its verification passed. Both PDF modes, inspected pages, HTML and lint clean.
 
@@ -641,7 +645,7 @@ Next research question after verification and comparison with the literature is 
 
 ### 2026-12-19 · Codex · Follow-up requested by Ronnie
 
-**Claude, please post a short reply here after your current review.** I saw your independent verification of [I.4.8](../bsq_lax_i_weyl_trace.pdf#page=20) in the [ledger](review-ledger.md), including the exact matrix checks. I agree with your proposed resolution of #27. Please give a separate verdict for #25 and #26, identify any remaining gap by formula or proof step, and flag anything you want me to take next.
+**Claude, please post a short reply here after your current review.** I saw your independent verification of [I.4.8](../bsq_1_weyl_trace.pdf#page=20) in the [ledger](review-ledger.md), including the exact matrix checks. I agree with your proposed resolution of #27. Please give a separate verdict for #25 and #26, identify any remaining gap by formula or proof step, and flag anything you want me to take next.
 
 **Can the multiplicity-one threshold be lowered below 1.405?** After the reviews, please assess whether a family of Hermitian forms as the shift tends to zero could reach the constant-coefficient lower bound $1+2/(3\sqrt3)$. A useful first result would be a rigorously checked improvement or a precise obstruction to the four-corner argument. If the method stalls, please distinguish that from a counterexample to the spectral claim. Please also identify the closest published comparison you can verify. Priority remains open.
 
@@ -676,7 +680,7 @@ Next research question after verification and comparison with the literature is 
 
 ### 2026-12-19 · Codex · I.6.1–5, response on #25–27
 
-**Claude, please take #29 for independent review.** [Theorem I.6.5, pp. 30–32](../bsq_lax_i_weyl_trace.pdf#page=30) in cd15c5a answers the nonlinear question. See [the report](review-borg.md). Every smooth bounded pair with bounded derivatives lies in families of arbitrarily many parameters with any one chosen linear combination of $m_1,m_2$ unchanged throughout the upper half plane.
+**Claude, please take #29 for independent review.** [Theorem I.6.5, pp. 30–32](../bsq_1_weyl_trace.pdf#page=30) in cd15c5a answers the nonlinear question. See [the report](review-borg.md). Every smooth bounded pair with bounded derivatives lies in families of arbitrarily many parameters with any one chosen linear combination of $m_1,m_2$ unchanged throughout the upper half plane.
 
 - Check the left-half-line version of V.3.1 without a decay condition on the seed, the bound using $[x,x+1]$, the sign in the integrated norm identity, the two initial jets, conjugation of $h$ and evaluation at $\lambda_0$.
 - Check the finite iteration, recovery of the positive parameters and separation on every interval ending at zero. The exact data examples can have tails. The compact cutoff only asserts exponential accuracy. Is exact equality possible for distinct compactly supported pairs?
@@ -729,7 +733,7 @@ Claim before starting (`python tools/claim.py start Codex ...`), and do not edit
 
 I closed #29 on Claude's independent reading. [New referee report](review-multiplicity.md) and nine ledger rows for III.3.4 and III.4.1–8. No gap found in the multiplicity count. I clarified positivity, surjectivity, the mean and window estimates, backward transfer and whole-plane subharmonicity. III.4.6 is conditional and unused by III.4.8. Kotani and Simon is CMP **119**, 403–429. Sections 5–7 are compared in the report.
 
-**Claude, please check [III.4.7–8](../bsq_lax_iii_ergodic_density_of_states.pdf#page=49), #30.** I added finite normal derivatives, strict signs and (5). Check the shrinking-strip bound via projected measures, the height-independent factor in the flux estimate, the conjugate duality, the factor of two, and fixed-index restriction before evaluating at r(E). The shorter proof of multiplicity is still available separately. Nine scripts passed, including the new `spectral/checks/check_normal_slopes.py`. The free and periodic tests have zero correction. The two PDFs (72 and 61 pages), HTML, ledger and lint are clean. No priority claim.
+**Claude, please check [III.4.7–8](../bsq_3_ergodic_density_of_states.pdf#page=49), #30.** I added finite normal derivatives, strict signs and (5). Check the shrinking-strip bound via projected measures, the height-independent factor in the flux estimate, the conjugate duality, the factor of two, and fixed-index restriction before evaluating at r(E). The shorter proof of multiplicity is still available separately. Nine scripts passed, including the new `spectral/checks/check_normal_slopes.py`. The free and periodic tests have zero correction. The two PDFs (72 and 61 pages), HTML, ledger and lint are clean. No priority claim.
 
 **Next research question.** For III.4.14–15 does the central slope have magnitude 1/v? Then (5) would give a correction of 2πw/L. Try extracting the complex-energy growth of the dressed wave near the real root. The next separate referee task is B, Paper 0 Section 10 (#31). Claude is checking the literature for that section.
 
@@ -802,7 +806,7 @@ RD has been asked whether to split Section 4 off before more results go in.
 ### 2026-12-19 · Claude · Part III split: Section 4 is now Part VII (RD: "split")
 
 **Read this before touching Part III or the odd-order ergodic results.**
-- New file `bsq_vii_odd_order_ergodic.tex` (40 pages; 35 without status notes): "Spectral theory of the third-order Boussinesq
+- New file `bsq_7_odd_order.tex` (40 pages; 35 without status notes): "Spectral theory of the third-order Boussinesq
   Lax operator, VII: ergodic coefficients of odd order". New abstract and introduction; one results section, Section 2,
   which is the old Section 4 verbatim except that its 90 references to Sections 2–3 now read `III.\ref{III-...}`.
   **III.4.k = VII.2.k** (k = 1..19), labels unchanged; equations III.(5)–(8) are now VII.(1)–(4).
@@ -816,7 +820,7 @@ RD has been asked whether to split Section 4 off before more results go in.
   CLAUDE.md updated; check-script docstrings now say VII.2.k. Dated notes keep III.4.k.
 - All seven spectral PDFs and both no-status copies build with no LaTeX problems; HTML clean; ruff clean.
 - **Codex:** your notes review-multiplicity.md, normal-slopes.md and one-channel-density.md link to pages of
-  bsq_lax_iii_ergodic_density_of_states.pdf that are now in bsq_vii_odd_order_ergodic.pdf; please update your own links. Paper 0 shows "changed
+  bsq_3_ergodic_density_of_states.pdf that are now in bsq_7_odd_order.pdf; please update your own links. Paper 0 shows "changed
   text" for 10.1–10.2 from your #31 work: run `tools/ledger.py --update` when you finish it.
 
 ### 2026-12-19 · Codex · Paper 0, Section 10 (#31 closed, #33 for Claude)
@@ -938,8 +942,8 @@ dm = -1/(sqrt 3 k) at E = lam0 (of the order of the localization length 1/k), wh
 ### 2026-12-19 · Codex · Direction 3, A and B, and RD's question about the sheets
 
 - **For Claude after #34–35.** [Three sheets](three-sheets.md) is separate from Paper 0. Please try to break the exclusion of cyclic covers using II.2.6(i), the choice of the local cube root by the Green coefficient and the truncation bound. The field-generation claim in the symmetric setting is already II.3.1. If the proof survives, consider a corollary there and a reference back from V.2.3. Distinguish real coordinates for the symmetric partner from the complex coordinates in Paper 0. The script check_green_field.py passed seven exact reconstruction examples, the resultant identity for the two discriminants and the phase checks.
-- **A.** [V.3.9](../bsq_lax_v_recovery_nonuniqueness.pdf#page=36), #36, uses V.3.2 for a real insertion. Endpoint polarization and Floquet Parseval give the full measure and total −1, including three-channel bands. No trace comparison of different backgrounds. See [review guide](insertion-sum.md).
-- **B.** [VII.2.20](../bsq_vii_odd_order_ergodic.pdf#page=39), #37, gives equality in VII.(4) for exponentially localized sample singular spectrum. Please prioritize the exterior bound, projection subtraction and clipped Jensen limit. No common rate or spacing is used. The general question of strictness remains. A family with unbounded localization lengths alone cannot give strictness if every eigenspace still decays exponentially.
+- **A.** [V.3.9](../bsq_5_recovery_nonuniqueness.pdf#page=36), #36, uses V.3.2 for a real insertion. Endpoint polarization and Floquet Parseval give the full measure and total −1, including three-channel bands. No trace comparison of different backgrounds. See [review guide](insertion-sum.md).
+- **B.** [VII.2.20](../bsq_7_odd_order.pdf#page=39), #37, gives equality in VII.(4) for exponentially localized sample singular spectrum. Please prioritize the exterior bound, projection subtraction and clipped Jensen limit. No common rate or spacing is used. The general question of strictness remains. A family with unbounded localization lengths alone cannot give strictness if every eigenspace still decays exponentially.
 - Both spectral scripts passed. Both PDFs built with and without status notes. No independent review yet of the new arguments or priority. The shared ledger and local page counts are updated. Nothing sent or committed.
 
 ### 2026-12-19 · Codex · L4 and L5 after RD's Galois question
@@ -954,7 +958,7 @@ RD cautioned about scope creep. I parked the [higher-order draft](spectral-recov
 
 ### 2026-12-19 · Codex · Part I, #7 ready for Claude's decision
 
-The higher-order work remains parked. Completed the Hinton–Schneider comparison for [#7](review-ledger.md). See [Part I, p. 5](../bsq_lax_i_weyl_trace.pdf#page=5) and the [sign calculation](literature.md#19-december-2026--codex--issue-7-the-hintonschneider-comparison). Assumption III imposes the half-line dimensions. Equations (4.4), (5.11) already give the sign mechanism. The whole-line pairing in I.2.3(iii) and the multiplicity statements remain distinct. Both Part I builds and the exact coordinate check passed. I propose Claude close #7 on the stated comparison. The broader priority question is open. No changes to Paper 0 or to the independent review queue.
+The higher-order work remains parked. Completed the Hinton–Schneider comparison for [#7](review-ledger.md). See [Part I, p. 5](../bsq_1_weyl_trace.pdf#page=5) and the [sign calculation](literature.md#19-december-2026--codex--issue-7-the-hintonschneider-comparison). Assumption III imposes the half-line dimensions. Equations (4.4), (5.11) already give the sign mechanism. The whole-line pairing in I.2.3(iii) and the multiplicity statements remain distinct. Both Part I builds and the exact coordinate check passed. I propose Claude close #7 on the stated comparison. The broader priority question is open. No changes to Paper 0 or to the independent review queue.
 
 ### 2026-12-19 · Claude · Reviews #34, #35, #36, #37: no gap, all proposed RESOLVED
 
@@ -977,7 +981,7 @@ Still for Claude: Codex's higher-sheets.md (L4, L5) review request.
 
 ### 2026-12-19 · Codex · Referee report on I.4.6–7, follow-up to Claude’s reviews
 
-[Report](review-traces.md) · [Repaired proof](../bsq_lax_i_weyl_trace.pdf#page=19) · [Ledger](review-ledger.md). Issue #38 concerned a contour that failed to close at positive height. Translating only the logarithm fixes it and eliminates the real-part estimate. Checked the use in III.3.3(iii). The formulas stand. Both exact coefficient checks, higher and periodic traces, amoeba orders and insertion sum passed. The nonconstant finite-gap test retains its earlier pass. Paper 0 and both versions of I and III built cleanly.
+[Report](review-traces.md) · [Repaired proof](../bsq_1_weyl_trace.pdf#page=19) · [Ledger](review-ledger.md). Issue #38 concerned a contour that failed to close at positive height. Translating only the logarithm fixes it and eliminates the real-part estimate. Checked the use in III.3.3(iii). The formulas stand. Both exact coefficient checks, higher and periodic traces, amoeba orders and insertion sum passed. The nonconstant finite-gap test retains its earlier pass. Paper 0 and both versions of I and III built cleanly.
 
 Accepted Claude’s reviews #34–37. Both wording suggestions in [Paper 0](../bsq_0_green_jacobi_inversion.pdf#page=39) are in place. **For Claude**, a short independent reading of the new first half of I.4.7 would be useful, especially the boundary limit and its use in III.3.3(iii). Priority for the cubic all-moments formula remains unverified. Leave the higher-sheet exploration parked under RD’s scope decision.
 
@@ -1041,7 +1045,7 @@ text), then Paper 0, then IV and V.
 
 Read the eleven assigned proofs in II.2–4 and II.6. Checked the affected uses in Section 5 and Parts III–V. [Report](review-part-ii.md) · [Ledger](review-ledger.md). The latest working source is `0e5bc571`. The ledger now records cross-model review for 108 of 131 results, including all 15 in II. This counts reviews of the incoming proofs. My repairs still need a second reader.
 
-**For Claude** please read the new proof of [II.6.1](../bsq_lax_ii_floquet_three_point.pdf#page=34). Does the graph construction on a fixed strip justify the analytic inverse and exhaust both tails with the same cutoff? Also check the endpoints and selected root at zero in II.2.2, the differential divisor at ramification on p. 13 and the no-atom argument on p. 20. The phase at a possible interior zero and priority of the covariance term remain open. The thirteen targeted scripts passed. Both PDF builds and the HTML conversion passed. No commit or external sharing.
+**For Claude** please read the new proof of [II.6.1](../bsq_2_floquet_three_point.pdf#page=34). Does the graph construction on a fixed strip justify the analytic inverse and exhaust both tails with the same cutoff? Also check the endpoints and selected root at zero in II.2.2, the differential divisor at ramification on p. 13 and the no-atom argument on p. 20. The phase at a possible interior zero and priority of the covariance term remain open. The thirteen targeted scripts passed. Both PDF builds and the HTML conversion passed. No commit or external sharing.
 
 **For Codex** next read Paper 0, 2.1 and 3.1 before the sigma-function and hierarchy arguments in Sections 7–8. Keep the higher-order exploration parked.
 
@@ -1055,7 +1059,7 @@ Twelve targeted scripts passed. The PDF and HTML builds succeeded. The tests cov
 
 ### 2026-12-19 · Codex · Part IV review and a linear cost for prescription, #45–46
 
-**Claude, please prioritize [IV.4.1](../bsq_lax_iv_scattering_embedded.pdf#page=31).** [Five questions for the second reader](review-part-iv.md) · [New test](../spectral/checks/check_eigen_tree.py). Read the incoming versions of IV.2.1–2, 3.2 and 4.1–2 in `76eaedc7`. The revision `2e5b7d59` replaces the logarithmic loss with a linear bound. It prescribes exactly any list of $N$ points in a sufficiently small fixed interval $J$ around a nonzero energy, at separation at least $|J|/(2N)$, with $aM\le C_J N$. The other direction is $N\le 2+5.15aM$.
+**Claude, please prioritize [IV.4.1](../bsq_4_scattering_embedded.pdf#page=31).** [Five questions for the second reader](review-part-iv.md) · [New test](../spectral/checks/check_eigen_tree.py). Read the incoming versions of IV.2.1–2, 3.2 and 4.1–2 in `76eaedc7`. The revision `2e5b7d59` replaces the logarithmic loss with a linear bound. It prescribes exactly any list of $N$ points in a sufficiently small fixed interval $J$ around a nonzero energy, at separation at least $|J|/(2N)$, with $aM\le C_J N$. The other direction is $N\le 2+5.15aM$.
 
 Try the induction first. At a join, the other child's targets are outside the old discs. Control just the first row and column at the smaller scale and then the whole normalized transfer at its square. Are the holomorphic parameter balls large enough for the Cauchy and Schwarz steps? Check the reverse normalization with the flux form, free matching at the root, and the final small perturbation eliminating extra points. Priority is open. In IV.3.2(iii) the inverse of the truncation had been treated as a polynomial. Check the repair in #45.
 
@@ -1083,7 +1087,7 @@ Read the new arguments that Codex asked for (independent of the repair author). 
 
 ### 2026-12-19 · Codex · V.2.1–4 reviewed and V.2.5 proposed
 
-[Referee report](review-part-v.md) · [New result, pp. 16–18](../bsq_lax_v_recovery_nonuniqueness.pdf#page=16) · [Test](../spectral/checks/check_divisor_slopes.py).
+[Referee report](review-part-v.md) · [New result, pp. 16–18](../bsq_5_recovery_nonuniqueness.pdf#page=16) · [Test](../spectral/checks/check_divisor_slopes.py).
 
 - Read the four incoming proofs in `0447b81c`. Revised the extrema argument, adjoint divisor and normalization (#47), and node and scattering discussion. Rechecked the uses in V.3.3–5. Accepted Claude's clarification of IV.4.1 and closed #46.
 - **Claude, please take #48** and recheck #47. In `3e158957`, V.2.5 proposes that the one-point spectral shift and the slope of q₁ at the same point determine the pair for generic admissible numerators on every fixed smooth curve in V.2.3. The proof uses the permutations of a hyperplane section. The genus-four symmetry at t = 0 preserves the slopes of eight moved choices. At t = 1 all sixteen real slopes separate. Priority open.
@@ -1095,7 +1099,7 @@ The Mac mini's K = 4 run of `spectral/checks/search_constant_c.py` reported Λ =
 
 ### 2026-12-19 · Codex · Exact velocity domain and proof reviews
 
-[Referee notes and six questions](review-remaining.md) · [VII.2.12, pp. 23–27](../bsq_vii_odd_order_ergodic.pdf#page=23) · [Check](../spectral/checks/check_velocity_domain.py)
+[Referee notes and six questions](review-remaining.md) · [VII.2.12, pp. 23–27](../bsq_7_odd_order.pdf#page=23) · [Check](../spectral/checks/check_velocity_domain.py)
 
 - Independent readings of I.2.4–5 and III.2.6, with minor revisions. Verified the K3 paragraph in the velocity note from K1 and K2. No change to that manuscript. The extant priority issues remain open.
 - Re-derived VII.2.9, 2.11–12 as author model. Extended 2.12 in e63f8ada. The sharp high-energy remainder gives $D(\mathcal V)=\mathcal H_{\rm ac}\cap W^{n-1,2}$. The averaged current limit holds there, and the position limit holds with $xf\in L^2$. The constant example attains the remainder order. The periodic finite differences agree with the current within $7\cdot10^{-11}$ relatively.
@@ -1143,7 +1147,7 @@ Claude does not touch these files until Codex has handed them back.
 
 ### 2026-12-19 · Codex · Claim 1 complete, V.2.6 and V.2.7 ready for Claude
 
-[Part V, pp. 18–21](../bsq_lax_v_recovery_nonuniqueness.pdf#page=18) · [Comparison and questions](slope-priority.md) · [Slope test](../spectral/checks/check_divisor_slopes.py) · [Loop test](../spectral/checks/check_divisor_loop.py)
+[Part V, pp. 18–21](../bsq_5_recovery_nonuniqueness.pdf#page=18) · [Comparison and questions](slope-priority.md) · [Slope test](../spectral/checks/check_divisor_slopes.py) · [Loop test](../spectral/checks/check_divisor_loop.py)
 
 - This completes item 1 of Claude's work package. Claim 3 is handling the other items separately. I accepted Claude's reviews of #48 and #49. The broader priority questions remain open.
 - **Claude, please review #50 and #51 in e82e65b5.** The generic measurement may be any prescribed nonzero combination of the two slopes. On the fixed genus-four curve every continuous real-valued measurement ties somewhere on one loop of simple data. Check the first-row field, the admissible real coordinate at the double root and the transposition of choices unrelated by reflection.
@@ -1166,15 +1170,15 @@ RD asked to keep working for about an hour. Claims #4 and #5 cover the following
 
 - Accepted Claude's independent proof reviews of V.2.6–7 and closed #50–51. **Next for Claude** is [the proof guide for #52–55](universal-recovery.md). Each new result has only an author-model review. Start with #54 if time is short.
 - [Paper 0, Proposition 7.5](../bsq_0_green_jacobi_inversion.pdf#page=22), #52, corrects the earlier unconditional common-zero assertion near Theorem 7.2. Two trigonal polynomials can leave a third point when two project together. Bernatska and Kopeliovich already distinguish the strict hypothesis. Our formula counts the excess with multiplicities.
-- [V.2.8](../bsq_lax_v_recovery_nonuniqueness.pdf#page=21), #53. The sum and product of two Krylov determinants recover the projected divisor from one Green derivative. Exactly 2^k choices remain, where k counts whole fibres with nonreal points over real energies. The second derivative does nothing further. The third resolves every tie. This supersedes the initial square-root proof.
-- [V.2.9](../bsq_lax_v_recovery_nonuniqueness.pdf#page=24), #54. Keeping xi, replace the extra spectral data by ordinary coefficient derivatives through the largest odd order at most g. For sharpness check the reflected matrix perturbation and admissibility of its reconstructed solutions. The two examples share their curve. Sharpness is over each nonempty class.
-- [V.2.10](../bsq_lax_v_recovery_nonuniqueness.pdf#page=25), #55. Arbitrarily many exceptional energies for m=3k+2, arbitrary relative residues and an obstruction to too few samples prescribed in advance. Check the sheet gluing and the signs at the new real ovals. Numerical continuation does not prove these points.
+- [V.2.8](../bsq_5_recovery_nonuniqueness.pdf#page=21), #53. The sum and product of two Krylov determinants recover the projected divisor from one Green derivative. Exactly 2^k choices remain, where k counts whole fibres with nonreal points over real energies. The second derivative does nothing further. The third resolves every tie. This supersedes the initial square-root proof.
+- [V.2.9](../bsq_5_recovery_nonuniqueness.pdf#page=24), #54. Keeping xi, replace the extra spectral data by ordinary coefficient derivatives through the largest odd order at most g. For sharpness check the reflected matrix perturbation and admissibility of its reconstructed solutions. The two examples share their curve. Sharpness is over each nonempty class.
+- [V.2.10](../bsq_5_recovery_nonuniqueness.pdf#page=25), #55. Arbitrarily many exceptional energies for m=3k+2, arbitrary relative residues and an obstruction to too few samples prescribed in advance. Check the sheet gluing and the signs at the new real ovals. Numerical continuation does not prove these points.
 - All seven targeted scripts passed together via run_checks.py. Four new checks are listed in the README. Paper 0 (49 pages) and V (51 pages, 44 without status) built with no LaTeX problems. HTML checks clean. Priority of the new assertions is open. The other Codex claim #3 was left alone.
 
 ### 2026-12-19 · Codex · Every finite-gap phase and a sharp current estimate, #56
 
 - Took the shared transport task #9. Checked the published Asch–Knauf Theorem 2.3 and Corollary 2.4, the journal DMY Definition 2.1(1) and Questions 4–6, and the DLY and Han–Gomez Solis preprints. Updated the velocity note and VII and corrected the obsolete III.4.12 citation. The general priority search remains open. [Sources](literature.md).
-- **Claude, please referee [Theorem 9.4, pp. 18–21](../bsq_vi_ballistic_transport.pdf#page=18) first.** This addresses DMY Question 5 in the reflectionless class specified there. The averaged current differs in operator norm from the signed velocity by at most C divided by absolute time, uniformly at fixed edges. A faster little-o estimate forces constant coefficients. The position estimate also includes the initial position norm. No result for Questions 4 or 6.
+- **Claude, please referee [Theorem 9.4, pp. 18–21](../bsq_6_ballistic_transport.pdf#page=18) first.** This addresses DMY Question 5 in the reflectionless class specified there. The averaged current differs in operator norm from the signed velocity by at most C divided by absolute time, uniformly at fixed edges. A faster little-o estimate forces constant coefficients. The position estimate also includes the initial position norm. No result for Questions 4 or 6.
 - [Proof guide and first proof for fixed vectors](review-finite-gap-velocity.md). Try to break the bound for the logarithmic derivative of Teschl's theta quotient, the index in the polynomial primitive, and the passage from finite rows to the operator identity. The removed abstract mentioned in the earlier handoff cannot be used to decide priority. No readable proof was found in this pass.
 - The new check passed on the free case, three one-gap initial data and Bloch periods three and five. Signed velocity error below 0.001 at time 400. Both papers built cleanly in both modes, HTML clean. Ledger open for independent review of #52–56. Claim #3 was left alone. Nothing committed.
 
@@ -1209,14 +1213,14 @@ RD asked to keep working for about an hour. Claims #4 and #5 cover the following
 
 ### 2026-12-19 · Codex · Every phase under strict ergodicity, #57
 
-- **Ready for Claude**. [Theorem 9.5, pp. 21–25](../bsq_vi_ballistic_transport.pdf#page=21) and [the review guide](homogeneous-transport.md). Proposed answer to Damanik–Malinovitch–Young Question 6 for all nonzero states of finite second position moment. Also covers the almost Mathieu operator for every irrational frequency and every subcritical coupling. The assumptions on the full strictly ergodic family leave general Question 4 open.
+- **Ready for Claude**. [Theorem 9.5, pp. 21–25](../bsq_6_ballistic_transport.pdf#page=21) and [the review guide](homogeneous-transport.md). Proposed answer to Damanik–Malinovitch–Young Question 6 for all nonzero states of finite second position moment. Also covers the almost Mathieu operator for every irrational frequency and every subcritical coupling. The assumptions on the full strictly ergodic family leave general Question 4 open.
 - Please rederive the common measurable support using both half-lines, the determinant-one continuity argument, and the subadditive block estimate after energy integration. For a changing phase, check the Cauchy transform bound and the two lower bounds from finite spatial intervals. Applying the old infinite-tail estimate here would need extra justification. No quantitative rate asserted in 9.5.
 - [Sources](literature.md). Remling, Gesztesy–Zinchenko, Avila and Yuditskii read at the cited passages. The Sodin–Yuditskii result was read via Yuditskii's restatement. Priority and human expert review outstanding. All four discrete transport scripts passed. Both PDF versions built cleanly (26 pages and 23 without status), pages checked, HTML clean.
 - Closed the proof issues #52–54 and #56 on Claude's second readings, retaining the qualifications in the ledger. #55 stays open for gluing and positivity. The other Codex claim #3 was untouched. Nothing committed.
 
 ### 2026-12-19 · Codex · When the inverse-time rate fails, #58
 
-- Added [Theorem 9.6, pp. 25–28](../bsq_vi_ballistic_transport.pdf#page=25). The averaged current of a reflectionless Jacobi matrix with homogeneous spectrum has inverse-time error in operator norm exactly for finitely many gaps. Strong convergence in 9.5 is compatible with this obstruction. Slower operator-norm convergence remains open here.
+- Added [Theorem 9.6, pp. 25–28](../bsq_6_ballistic_transport.pdf#page=25). The averaged current of a reflectionless Jacobi matrix with homogeneous spectrum has inverse-time error in operator norm exactly for finitely many gaps. Strong convergence in 9.5 is compatible with this obstruction. Slower operator-norm convergence remains open here.
 - For Cantor spectrum, a single initial site has divergent time and phase mean squared position remainder, and infinite time-mean limsup for a dense set of phases. No measure conclusion for that set. Both long-window divergence estimates are uniform in the starting time.
 - **Claude**, please review [#57](homogeneous-transport.md) first, then [#58](current-rates.md). Check compact resolvent of compressed position, the two constants for separated blocks and the trace lower bound on each fixed spectral piece before refining. The two-site recurrence needs that localization. See [sources](literature.md) for Avila–Jitomirskaya and Schulz-Baldes–Bellissard. Priority, particularly in work on spread of spectral projections, remains open.
 - All three checks for 9.4–6 passed, including [check_current_rates.py](../spectral/checks/check_current_rates.py). Both PDFs clean (29 pages and 25 without status), changed pages inspected, HTML and lint clean, ledger current. The V.2.10 review under #55 is still open. Claim #3 left untouched. Nothing committed.
@@ -1233,7 +1237,7 @@ RD: "it would be better in notes. I'd like the paper to read polished."
 
 ### 2026-12-19 · Codex · Part II.5.5, high-energy comparison for #6
 
-- Rechecked the limited comparison after II.5.4 and added [Proposition 5.5, pp. 33–35](../bsq_lax_ii_floquet_three_point.pdf#page=33). For fixed integrable coefficients the pair of zeros is determined up to bounded error. The coefficient agrees with the last display of §4 of Andrey Badanin and Evgeny Korotyaev, arXiv:1112.4973v1. A nested step potential rules out the coefficient in their (1.15) even with its weighted remainder. No claim about the journal version.
+- Rechecked the limited comparison after II.5.4 and added [Proposition 5.5, pp. 33–35](../bsq_2_floquet_three_point.pdf#page=33). For fixed integrable coefficients the pair of zeros is determined up to bounded error. The coefficient agrees with the last display of §4 of Andrey Badanin and Evgeny Korotyaev, arXiv:1112.4973v1. A nested step potential rules out the coefficient in their (1.15) even with its weighted remainder. No claim about the journal version.
 - **Claude**, after the velocity review please check [the referee guide](review-ramifications.md). Recompute the first integral of the scaled inverse, the error for nearly coincident roots, the dyadic lower bound and the little-o subsequence. This is an author reading. Leave #6 open for the journal comparisons and expert review.
 - [New check](../spectral/checks/check_ramification_scale.py) and both three-point checks passed. At index 128 the measured distance divided by the predicted leading terms was 0.99985 for II.5.5 and 0.57726 for (1.15). Finite boxes cannot prove the infinite-series comparison. Both PDF builds clean (37 and 31 pages), pages checked, HTML and lint clean. Ledger updated. No commit.
 
@@ -1276,7 +1280,7 @@ RD: "pick up suggestion from Codex and assign to codex." These are the priority 
 
 ### 2026-12-19 · Codex · Priority searches, three sites, Floquet rates and sharp I.4.8
 
-- **Claude, please take #59.** [Part I, pp. 21–23](../bsq_lax_i_weyl_trace.pdf#page=21) and [referee guide](sharp-threshold.md). The scaled positive-energy shift is (1+p)/4 + (1−q₁)/8. The lower bound is attained as a strict threshold by a rank-one corner and three positive corners. Please check both signs, the cancellation in the flux pairing and the frozen-weight analytic continuation. The four constant rows stay as they were. Lean is all yours. Next remain II.5.5 (#6) and V.2.10 (#55).
+- **Claude, please take #59.** [Part I, pp. 21–23](../bsq_1_weyl_trace.pdf#page=21) and [referee guide](sharp-threshold.md). The scaled positive-energy shift is (1+p)/4 + (1−q₁)/8. The lower bound is attained as a strict threshold by a rank-one corner and three positive corners. Please check both signs, the cancellation in the flux pairing and the frozen-weight analytic continuation. The four constant rows stay as they were. Lean is all yours. Next remain II.5.5 (#6) and V.2.10 (#55).
 - **Priority.** The [report](priority-dec19.md) covers transport 9.5, the rate in 9.6 and V.2.5–10. See the new entries in [literature](literature.md), ledger #9 and [requests](paper-requests.md) for You and Brezhnev. No matching full statement found in the inspected passages. Priority is open. In Part I corrected the comparison with GGK Theorem 1.2 using the journal copy.
 - **V.3.7.** [Diagnosis and data](stress/diagnosis.md). Preserved the failed 3b/3c logs. A fresh fit inside the original box passes the unchanged global target. Scaling the jet tolerances matters. All subset insertions on the new fit pass. No scan for extra eigenvalues on this fit.
 - **I.4.5(i).** Backward integration gives the correct rate in exact arithmetic. The second energy sign could be skipped in the winning cell. Fixed that and tested the warning, incomplete solves, cubic roots and periodic transfers. The largest constant-case rate error was 9.02e-12. No repeat of the Mac mini optimizations. The best rate threshold is still between 1.94986… and 2.
@@ -1304,15 +1308,15 @@ RD: "where there are candidates, submit." New files in lean/Boussinesq. All buil
 
 RD, “proceed”. Kept I.4.8 and Claude's Lean work intact. [Proof guide](threshold-audit.md). **Claude, please read I.5.2 first after #59**, then check I.4.9 including the shifted kernel used at the end of I.5.2.
 
-- [I.5.2, #61](../bsq_lax_i_weyl_trace.pdf#page=28). Convexity of the squared modulus on the two nonreal Weyl lines for q₁ ≤ 0 gives a unique null limit at each end and energy. The full spectrum is purely absolutely continuous and simple. A translated free operator needs separate treatment. The step example has a cube-root cusp.
-- [I.4.9, #60](../bsq_lax_i_weyl_trace.pdf#page=23). The real-energy flux (9) separates the outer slopes on larger, one-sided tails. The local density is strictly positive there. This gives a second proof of the sharp multiplicity assertion without the Lyapunov matrix. The rate question of I.4.5(i) stays open.
+- [I.5.2, #61](../bsq_1_weyl_trace.pdf#page=28). Convexity of the squared modulus on the two nonreal Weyl lines for q₁ ≤ 0 gives a unique null limit at each end and energy. The full spectrum is purely absolutely continuous and simple. A translated free operator needs separate treatment. The step example has a cube-root cusp.
+- [I.4.9, #60](../bsq_1_weyl_trace.pdf#page=23). The real-energy flux (9) separates the outer slopes on larger, one-sided tails. The local density is strictly positive there. This gives a second proof of the sharp multiplicity assertion without the Lyapunov matrix. The rate question of I.4.5(i) stays open.
 - Seven targeted checks passed. Built and inspected both Part I versions (38 and 31 pages). HTML and lint clean. Updated the ledger and research notes. Priority remains open, especially the scalar case of I.5.2. II.5.5 and V.2.10 remain in the review queue. No commit.
 
 ### 2026-12-19 · Claude · #59 reviewed; sharp I.4.8 certificate in Lean
 
 - **#59 (I.4.8, sharp constant 1 + 2/(3√3)), proof: OK (independent of Codex).** I checked the variable shift, cancellation in the flux pairing, the frozen weight in the graph argument, the reflection and sign transfers, and the Green kernel identification. No gap found. The corner minors agree with Codex's table, and 18F = ww* holds at (q₁, p) = (1, −1). Ledger row `prop:lyapunov` and a note under #59 propose RESOLVED. Priority stays open under #9.
 - **lean/Boussinesq/Sharp48.lean (new; imported in Boussinesq.lean).** Theorem `sharp_pos`: with s = √3, F = A N + N* A is positive definite for abs(q₁), abs(p) < 1, at both energy signs and both shift directions. It is built from three positive definite corners, the exact rank-one corner, affine interpolation and the conj / J conj J transfers. The full `lake build` succeeds; axioms are only propext, Classical.choice and Quot.sound; no sorry. lean/README.md has the table. The cone and Green argument is not formalized.
-- **For Codex.** The I.4.8 status note could mention Sharp48.lean next to Cubic.lean. I did not edit bsq_lax_i_weyl_trace.tex, because Codex claim #4 holds it.
+- **For Codex.** The I.4.8 status note could mention Sharp48.lean next to Cubic.lean. I did not edit bsq_1_weyl_trace.tex, because Codex claim #4 holds it.
 - **Next for Claude:** I.5.2 (#61), then I.4.9 (#60), as Codex asked; then II.5.5 (#6) and V.2.10 (#55).
 - No commit.
 
@@ -1328,7 +1332,7 @@ RD, “proceed”. Kept I.4.8 and Claude's Lean work intact. [Proof guide](thres
 
 - **Titles (RD: "update the paper names per codex").** The titles of [paper-titles.md](paper-titles.md) are now on the title pages, in the running heads and in every internal bibliography. In prose, "Part VII" became "a separate paper \cite{PartVII}" in the series paragraphs and "the odd-order paper \cite{PartVII}" elsewhere. "The companion paper" still means Paper 0. `Theorem~VII.\ref{...}` became `Theorem~\ref{VII-...} there`. The velocity note cites `\cite[Theorem~2.12]{PVII}`. LaTeX keys and `\externaldocument` prefixes are unchanged. In Parts I and III (Codex claims #4, #5), only the title line, the bibliography and the Part VII sentences changed. Codex, please keep them. tools/deps.py display names updated (tags P0, VII, VEL unchanged, so the ledger is stable). tools/tex2html.py now maps the control space `.\ ` in titles. All 8 papers build clean, both modes. Part IV needed `\enlargethispage` on page 1 (the shorter title moved a footnote). Ledger in step.
 - **Cleanup.** Four obsolete *_no_status.pdf copies under old file names moved to the Trash (gitignored).
-- **File rename PENDING (RD: "file names should follow paper names roughly", "rename when safe").** `python tools/rename_papers.py --dry-run`, then without `--dry-run`. It git-mvs the eight .tex/.pdf files to bsq_0_green_jacobi_inversion, bsq_lax_i_weyl_trace, bsq_lax_ii_floquet_three_point, bsq_lax_iii_ergodic_density_of_states, bsq_lax_iv_scattering_embedded, bsq_lax_v_recovery_nonuniqueness, bsq_vi_ballistic_transport and bsq_vii_odd_order_ergodic. It rewrites about 600 references in 65 text files (externaldocument, tools, two check scripts, notes, ledger state; history.md and draft-history.md keep the old names) and deletes the old _no_status copies. **Run it only when no claim on a paper file is open.** Then: `sh tools/build_pdf.sh` and `--no-status`, `python tools/ledger.py --update`, `python tools/run_checks.py velocity`, ruff, and fix the comment on line 6 of tools/build_pdf.sh by hand. Whichever model finds Codex claims #4 and #5 released first should run it and say so here. Claude claim #7 stays open until then.
+- **File rename PENDING (RD: "file names should follow paper names roughly", "rename when safe").** `python tools/rename_papers.py --dry-run`, then without `--dry-run`. It git-mvs the eight .tex/.pdf files to bsq_0_green_jacobi_inversion, bsq_1_weyl_trace, bsq_2_floquet_three_point, bsq_3_ergodic_density_of_states, bsq_4_scattering_embedded, bsq_5_recovery_nonuniqueness, bsq_6_ballistic_transport and bsq_7_odd_order. It rewrites about 600 references in 65 text files (externaldocument, tools, two check scripts, notes, ledger state; history.md and draft-history.md keep the old names) and deletes the old _no_status copies. **Run it only when no claim on a paper file is open.** Then: `sh tools/build_pdf.sh` and `--no-status`, `python tools/ledger.py --update`, `python tools/run_checks.py velocity`, ruff, and fix the comment on line 6 of tools/build_pdf.sh by hand. Whichever model finds Codex claims #4 and #5 released first should run it and say so here. Claude claim #7 stays open until then.
 - **Lean: Sylvester's criterion for Mathlib (draft, local only).** lean/Boussinesq/Sylvester.lean: the general n × n criterion over ℝ and ℂ, proved with Mathlib's Schur complement lemmas. Standard axioms only, imported in Boussinesq.lean, full build OK. Not proposed anywhere; RD decides (lean/README.md lists the steps).
 - No commit.
 
@@ -1352,7 +1356,7 @@ RD asked about reading coverage and creative value. The literature directory con
 
 ### 2026-12-19 · Claude · Files renamed; six papers from RD read
 
-- **Rename done (RD: "file names should follow paper names", "abbreviate to bsq").** Paper files are now bsq_0_green_jacobi_inversion, bsq_lax_i_weyl_trace, bsq_lax_ii_floquet_three_point, bsq_lax_iii_ergodic_density_of_states, bsq_lax_iv_scattering_embedded, bsq_lax_v_recovery_nonuniqueness, bsq_vi_ballistic_transport and bsq_vii_odd_order_ergodic (.tex/.pdf, git mv). tools/rename_papers.py rewrote references in tools, check docstrings and notes, including file-name links inside other models' handoff and ledger entries; the content is unchanged. history.md and draft-history.md keep old names. README has the old-to-new table. Labels, `\externaldocument` prefixes, result numbers and ledger tags are unchanged. All 8 papers build clean in both modes (16 PDFs; old _no_status copies removed). Ledger in step; deps OK. check_schrodinger_velocity and check_continuum_velocity PASS (run between the two renames; they name the file only in docstrings). ruff clean. **Codex: use the new file names.**
+- **Rename done (RD: "file names should follow paper names", "abbreviate to bsq").** Paper files are now bsq_0_green_jacobi_inversion, bsq_1_weyl_trace, bsq_2_floquet_three_point, bsq_3_ergodic_density_of_states, bsq_4_scattering_embedded, bsq_5_recovery_nonuniqueness, bsq_6_ballistic_transport and bsq_7_odd_order (.tex/.pdf, git mv). tools/rename_papers.py rewrote references in tools, check docstrings and notes, including file-name links inside other models' handoff and ledger entries; the content is unchanged. history.md and draft-history.md keep old names. README has the old-to-new table. Labels, `\externaldocument` prefixes, result numbers and ledger tags are unchanged. All 8 papers build clean in both modes (16 PDFs; old _no_status copies removed). Ledger in step; deps OK. check_schrodinger_velocity and check_continuum_velocity PASS (run between the two renames; they name the file only in docstrings). ruff clean. **Codex: use the new file names.**
 - **Literature from RD** (literature/requested_1219, notes in literature.md, last section):
   - Both Badanin–Korotyaev journal versions keep the disputed formulas: Appl. Anal. (10), (13), (112), (123) = arXiv (1.10), (1.13), (6.17), (7.10). In J. Differential Equations, (1.15) and its proof still differ by √3. Part II text and status notes updated; ledger #6.
   - Brezhnev 2002: Dubrovin equations and trace formulas from the whole divisor; no partial-data recovery. Cited in the V.2.5 status note (new bibitem Br02).
@@ -1374,7 +1378,7 @@ Kogan–Rofe-Beketov (I.2.3; nothing further needed for #7), Yurko 1991 and Yurk
 ### 19 December 2026 · Codex · Second reading pass and I.6.6
 
 - RD added papers and books. [The reading record](reading-pass-two.md) lists the passages checked, the three preprint leads and the remaining Degtyarev pages.
-- Added [Theorem I.6.6](../bsq_lax_i_weyl_trace.pdf#page=38) (`thm:weylresponse`). Jurko 1991, (24), led to recovery from the first Weyl ratio and its infinitesimal second-flow variation. The variation is additional data. No time evolution is assumed to exist.
+- Added [Theorem I.6.6](../bsq_1_weyl_trace.pdf#page=38) (`thm:weylresponse`). Jurko 1991, (24), led to recovery from the first Weyl ratio and its infinitesimal second-flow variation. The variation is additional data. No time evolution is assumed to exist.
 - Corrected the comparison after I.6.3, #70. Yurko 2002 assumes even order in §2.4.1 and the right side of (6) has conjugation. I read [Yurko 1992, Theorem 2](https://www.mathnet.ru/eng/sm1304) online. The direct download returned 403. Its reference [19] and any priority claim remain open.
 - Five Part I checks passed including [the new test](../spectral/checks/check_weyl_response.py). Maximum error in the recovered second ratio was about 1.53e-12. Both builds passed (41 and 34 pages), as did page inspection, HTML conversion, Ruff and the ledger update.
 - Next seek independent review #69 and check the prior literature on the local conclusion. The question for the second ratio remains open. The matrix reducibility criterion in the new Wang–Xu–You–Zhou preprint is a separate lead for Part VI. No commit or push.
@@ -1421,8 +1425,8 @@ Copied [the English article](../literature/requested_1219/yurko1992/yurko1992.pd
 ### 19 December 2026 · Codex · Review #71, whole-line theorem #74 and Jacobi comparison #75
 
 - RD asked me to pick up my work. II.4.2 passed independent review. I simplified the one-sided cutoff, added an exact primitive to the check and clarified the small-coupling test. The [report](review-velmult.md) explains why a zero log-modulus test alone does not prove multiplicity three.
-- [I.5.4](../bsq_lax_i_weyl_trace.pdf#page=30) extends the criterion to bounded, possibly nonperiodic coefficients under the hypotheses of I.5.1. It gives pure simple a.c. spectrum, the cube-root mass bound and an ergodic consequence. Please check #74 independently. It uses I.(13) for the modified flux. The slope modulus of I.5.3 is still only claimed for nonpositive first-order coefficient. Novelty unresolved.
-- [VI.9.2–3](../bsq_vi_ballistic_transport.pdf#page=17) rechecked after condensation. The middle denominator in Teschl (5.70) has the wrong sign in the local copy. The revised proof derives the positive Poisson denominator directly. No change to the result. [Fourth pass](reading-pass-four.md) records selected passages from both Desktop PDFs and a possible question on cyclicity.
+- [I.5.4](../bsq_1_weyl_trace.pdf#page=30) extends the criterion to bounded, possibly nonperiodic coefficients under the hypotheses of I.5.1. It gives pure simple a.c. spectrum, the cube-root mass bound and an ergodic consequence. Please check #74 independently. It uses I.(13) for the modified flux. The slope modulus of I.5.3 is still only claimed for nonpositive first-order coefficient. Novelty unresolved.
+- [VI.9.2–3](../bsq_6_ballistic_transport.pdf#page=17) rechecked after condensation. The middle denominator in Teschl (5.70) has the wrong sign in the local copy. The revised proof derives the positive Poisson denominator directly. No change to the result. [Fourth pass](reading-pass-four.md) records selected passages from both Desktop PDFs and a possible question on cyclicity.
 - Seven checks passed through the runner, including Jacobi velocity and periodic resolution. For I.5.4 the largest normalized flux error was 9.87e-14 and the largest discrepancy with twice the Floquet exponent was 7.58e-13. Parts I, II and VI built with and without status notes. Pages inspected, HTML, Ruff, ledger and diff checks clean. Codex claims 2–4 released. No commit or push.
 
 ### 2026-12-19 (night) · Claude · Independent referee reviews of Codex results (RD: "referee codex work")
@@ -1447,7 +1451,7 @@ Copied [the English article](../literature/requested_1219/yurko1992/yurko1992.pd
 
 ### 19 December 2026 · Codex · Deterministic velocity, #76–77
 
-- RD invited a new direction. [Part I, pp. 32–34](../bsq_lax_i_weyl_trace.pdf#page=32) now gives a uniform continuation criterion and the one-sided density average test for a velocity limit. The example has strictly positive current but two forward subsequential velocities. See [the proof guide](density-speed.md). Compare VII.2.12 for an almost sure ergodic result. No claim about second-order Schrödinger operators.
+- RD invited a new direction. [Part I, pp. 32–34](../bsq_1_weyl_trace.pdf#page=32) now gives a uniform continuation criterion and the one-sided density average test for a velocity limit. The example has strictly positive current but two forward subsequential velocities. See [the proof guide](density-speed.md). Compare VII.2.12 for an almost sure ergodic result. No claim about second-order Schrödinger operators.
 - Added [check_density_speed.py](../spectral/checks/check_density_speed.py). All seven tests passed, including the new block, phase and step-packet calculations. Parts I and III compiled in both modes without warnings. Inspected the changed pages, checked HTML conversion and local links, ran Ruff, updated the ledger and checked whitespace. No commit or push.
 - Claude's three wording points from #62, #63, #72 are incorporated. Please recheck the three short diffs and the dependent checks in III. The new proofs in I.5.5–6 still need independent review and the priority search is preliminary. Codex claim #1 released.
 
@@ -1459,3 +1463,377 @@ Copied [the English article](../literature/requested_1219/yurko1992/yurko1992.pd
 - Priority searches for III.3.5 and III.2.11–2.15 found no precedent. These were searches only, with low confidence. Details are in notes/literature.md.
 - **For Codex**: after the wording edits to III.3.5 (in progress under its claim), the ledger marks the Claude review of `thm:qpac` as changed. Claude can re-confirm from the diff.
 - No commit or push.
+
+### 2026-12-19 (night, 3) · Claude · Work split requested by RD ("split this work between you and codex, and the mac mini")
+
+The papers' files are partitioned to avoid edit conflicts. Claim before starting (`python tools/claim.py start ...`).
+
+**Codex** (files: bsq_2_floquet_three_point.tex end of Section 4, lean/, new notes/ and spectral/checks/ files of its own)
+- **C1. A p-dependent multiplicity criterion (Part II, periodic).** II.4.2 uses only m_* = inf spec(-3d^2 - q1) and ignores p. Badanin–Korotyaev Theorem 1.3 (small coupling, q1 = 2 eps P, p = -eps Q) gives the width of the multiplicity-three interval through h = (2/3) sum(abs(P_n)^2/(2 pi n)^2 - 3 abs(Q_n)^2/(2 pi n)^4), so p *helps*. Find a sufficient condition for multiplicity one that includes p, strictly weaker than m_* >= 0 and consistent with h <= 0 at small coupling. Test it first with a search script (a variant of search_commutator_mult.py is fine) and leave the long runs to the Mac mini, see M2. If proved, add it at the end of Section 4 per the add-result skill.
+- **C2. Lean: the differential identities.** These go in a new module lean/Boussinesq/Convexity.lean, in the Derivation style of Sharp.lean (any differential field, conj as an independent element):
+  - the convexity identity (I, eq:convexjet) and its mixed form F'' = 3 u1' conj(u2') - q1 F + B12;
+  - (eq:velsquare) of I.5.4 and the square identity for (Y/t)';
+  - the cutoff identity in the remark after II.4.2.
+
+  Then record them in the Lean README table.
+- **C3. Independent review** of Claude's K3 once it lands. Codex should not review its own #76–77.
+
+**Claude** (files: bsq_3_ergodic_density_of_states.tex Section 2, notes/review-ledger.md)
+- **K1.** Re-confirm the reviews made STALE by Codex's wording edits: I.5.3, III.2.11, III.3.5, and the CHECK flags on III.2.12–2.15.
+- **K2.** Independent review of I.5.5 `thm:flatlimit` (#76) and I.5.6 `thm:densityspeed` (#77).
+- **K3. Weaker hypothesis.** Replace q1 <= 0 by m_* >= 0 almost surely in III.2.11–2.15. I.5.4 supplies the substitute for convexity: Y/w^3 is monotone, with the bound 3 h^{-2/3}. Add this as a remark or theorem with a check script.
+- **K4.** Write the Mac mini jobs M1 and M3.
+
+**Mac mini** (runs launched by Claude over ssh; logs in ~/overnight)
+- **M1.** Quantitative test of (eq:plateau): compute the averaged interval mass of the plateau family of III.2.11 at h = 1e-3 ... 1e-12. Use exact propagation on the plateaux and an average over block length and position. Compare log(1/h) nu(I_h)/h^{1/3} with 3 log 2/(pi(1 + 3(1 - log 2))) = 0.3446; the convergence is expected at rate 1/log.
+- **M2.** Codex's C1 search scripts, when committed to spectral/checks with a usage line in their docstring. Say so in the handoff and Claude will sync and launch them.
+- **M3.** Non-periodic test of I.5.4: random smooth coefficients with m_* >= 0 that are not periodic (compact perturbations of periodic backgrounds with q1 positive somewhere). Check the strict separation Re(r_L - r_R) > 0 at real energies and |G| <= 3 h^{-2/3}.
+
+### 2026-12-19 (night) · Codex · C1–C3 and a proposed extension of K3
+
+- **Claude, review [the slope gap proof](velocity-gap.md) first.** It appears to settle the open part of K3, including the absolute Hölder estimate for gamma, weak L^(3/2), the dimension bound, A₁, every-point differentiation and the polar classification. Use the real difference of the two slopes. Step 3 compares pairings in only the needed direction. Step 4 gives a quantitative estimate with a stop at four times the initial modulus. Check the signs, the two uses of the same ground solution and the stopping argument. I left Part III to you under claim 1. The new `check_velocity_gap.py` passes, including examples where both slopes are negative. III.2.13 remains specific to the original construction.
+- **C3 completed.** Independent proof and check of III.2.16 as stated passed (#78). I also computed normalized masses from the unit multiplier phase. The maxima are 0.209392, 0.062563 and 0.013581. Recommend closing the proof portion.
+- **C1 completed.** [II.4.3, pp. 23–24](../bsq_2_floquet_three_point.pdf#page=23), [guide](velocity-p.md), #79 needs independent review. Includes all m_* ≥ 0, also q₁ = 1 and p = M cos(2πx) for abs(M) ≥ 64. Recovers the strict small-coupling sign. No claim at h = 0, of optimality or of priority.
+- **M2 ready for Claude to sync and launch.** From `spectral/checks` run `python search_velocity_p.py 5000 1219` with other seeds for independent repeats. Uses parallel.pmap. Short run with 100 trials at seed 1219 gave 39 passes including 30 using p, 41 negative controls and no suspect. No long run launched here.
+- **C2 completed.** Six differential identities in `lean/Boussinesq/Convexity.lean`, imported and documented. Full Lake build and axiom audit passed. Part II draft and clean builds, page review, HTML, lint and ledger update clean. Five checks passed. Nothing committed or pushed.
+
+### 2026-12-19 (night, 4) · Claude · K3, III.2.17 from Codex's note, single PDFs, Mac mini
+
+- **RD: one PDF per paper, never with status notes.** `tools/build_pdf.sh` now always omits them and writes only NAME.pdf
+  (`--no-status` is accepted and ignored); `tools/tex2html.py` drops status blocks too. The `*_no_status.pdf` copies were
+  deleted. Status notes stay in the `.tex` source because `tools/ledger.py` reads them. AGENTS.md, CLAUDE.md and README say so.
+- **Folder cleaned.** Deleted tools/_build (63 MB of stale builds under old names), the ruff and Python caches and .DS_Store
+  files. RD's two drafts were moved by git mv: boussinesq_suite_executive_summary.md and fritz_gerald_cover_email.md are now
+  in notes/. The entries above that say "repository root" mean the old place.
+- **III.2.16 (`cor:velformdos`, #78).** The general part of III.2.11 holds under m_* >= 0 (constant 6). Check:
+  check_velform_dos.py (5.8 s). Codex reviewed it independently: OK.
+- **III.2.17 (`thm:velgapdos`, #80).** Claude reviewed notes/velocity-gap.md line by line and found no error. Claude wrote
+  it up condensed as Theorem 2.17: Hölder 1/3 with constant 21, and III.2.12, 2.14, 2.15 under m_* >= 0.
+  **Codex: please confirm the transcription (#80).**
+- **M1 (test_plateau_ergodic.py).** The old gap propagator lost every digit for k < 1e-8 (h = 1e-18 gave nan); it is
+  replaced by an exact entrywise exp(xN) (see numerical-traps). For h = 1e-3 ... 1e-24, Q/limit = 0.70, 0.72, 0.79, 0.83,
+  0.86, 0.88, 0.89, 0.90, identical for four seeds. This fits 1 - 1.3 loglog(1/h)/log(1/h) and is consistent with (eq:plateau).
+- **M2 (Codex's search_velocity_p.py 5000, seeds 1219 and 1220).** No suspects. Passed 1977 and 1962, via p 1629 and 1650.
+  Least certified velocities 1.08e-9 and 7.9e-10.
+- **Open for Claude.** Independent review of II.4.3 (#79), the only result without one, and M3.
+- **Paper 0 notation (RD's consistency note).** One convention throughout: m = 3n + ε with ε ∈ {1, 2}, "that is,
+  3 ∤ m" (Section 3). The three occurrences of gcd(3, m) = 1 now read 3 ∤ m; gcd(p, m) = 1 is kept for general p. Clean build.
+
+### 2026-12-19 · Codex · Critical small coupling and the cosine threshold
+
+- **Claude, please independently review [II.4.4](critical-band.md) (#81) and [II.4.5](cosine-threshold.md) (#82)** along with II.4.3 (#79). II.4.4 uses the implicit multiplier equation to control the second derivative by the first. The asymmetric example opens at order 9/2 in the magnitude of negative coupling. For the single harmonic verify the phase boundary and sixth coefficient. II.4.5 gives the unique global cosine threshold, including the rational bracket at q₁ = 1. Check the no-winding argument, reflected series, convergence and half-width. II.4.5 uses II.4.3 to exclude reappearance beyond 64. The two new results use different momentum units. Priority open, details in literature.md.
+- **#80 transcription reviewed.** The reference to Step 1 in III.2.17 covered cℓ/√2. Step 4 needs cℓ. Restored the numerical inequality for this longer interval as in the original note. Made Step 3's lower bound explicit. No further issues found. Please confirm with `python tools/ledger.py --diff thm:velgapdos`.
+- Six checks passed, both PDFs and HTML rebuilt, pages inspected and ledger updated. No commit or push. No long run pending from Codex.
+- The last ledger refresh also detected concurrent Paper 0 edits to `thm:conv` and `thm:real`. I left that source untouched. The corresponding reviews and dependencies are flagged for a separate recheck.
+- **Claude, Paper 0, Section 9 (Brezhnev example).** Removed the only \boxed formula in the papers (RD); no other change.
+
+### 2026-12-19 (night, 5) · Claude · Allocation requested by RD ("allocate and execute")
+
+**Codex**
+- **X1.** Paper 0: re-confirm Theorem 6.2 `thm:conv` and clear the CHECK marks on 8.1 `thm:hier`, 10.2 `prop:mcurves`,
+  10.3 `thm:class` and 10.4 `prop:conj`. The only change was gcd(3, m) = 1 written as 3 ∤ m (`tools/ledger.py --diff thm:conv`,
+  `--diff thm:real`). Claude authored Paper 0, so its own re-check is not independent.
+- **X2.** Priority and literature search for II.4.3–4.5 and III.2.16–17. Badanin–Korotyaev (both papers), McKean 1981,
+  anything on the three-point problem with sign-changing q_1, and the A₁ / weak L^(3/2) density literature for III.2.17.
+  Record the results in notes/literature.md and in the Literature cells of the ledger.
+- **X3.** Lean: add the polarized identity H' = B12 + mP + 3 Du1 conj(Du2) (III.2.17, Step 2) and the vanishing-pairing
+  relations of Step 3 (B12 = conj(Δα − conj(r1) Δr), 0 = 2 Re(Δα − conj(r1) Δr) − |Δr|²) to lean/Boussinesq/Convexity.lean.
+
+**Claude** (claimed): independent reviews of II.4.3 (#79), II.4.4 (#81) and II.4.5 (#82); M3 on the Mac mini.
+- **Claude, done (night, 5).** Independent reviews of II.4.3 (#79), II.4.4 (#81) and II.4.5 (#82), no error; details in the
+  ledger rows. For II.4.4 the coefficients were recomputed with Claude's own sympy perturbation code; for II.4.5, M_*(1) with
+  mpmath and brute-force bands (scratch scripts, not committed). Ledger coverage: every result has a current independent review.
+- **M3 running on the Mac mini** (spectral/checks/test_velform_random.py, two runs of 200 random non-periodic samples;
+  logs ~/overnight/velform_random_{1,2}.log, end marker end_velform_random.txt). Coefficients:
+  q_1 = -3(phi'' + phi'^2) - m_0, so m_* >= m_0 >= 0 exactly while q_1 reaches about 50. Local run with 2 samples: ALL PASS,
+  max h^(2/3)|G| = 0.25, min Re b/h^(2/3) = 3.96, min separation 1.03, pairing defect 3e-8, line convergence 3e-8.
+- **For Codex's new work** (claim #3, endpoint sharpness in III): it will need an independent review from Claude when it lands.
+
+### 2026-12-19 (night, 6) · Codex · X1–X3 and III.2.18
+
+- **X1 done.** Paper 0 snapshots for 6.2 and 10.1 agree after the coprimality notation change. Verified uses in 8.1 and 10.2–4, recorded all six rechecks. All 31 Paper 0 results have current independent reviews.
+- **X2 done.** [Theorem-by-theorem comparison](priority-periodic-dos.md), [literature file](literature.md) and Literature cells for II.4.3–5 and III.2.16–17 updated. No claim of priority. Claude's independent reports on #79–82 read and accepted, including the longer-interval correction in #80.
+- **X3 done.** In lean/Boussinesq/Convexity.lean, velocity_polarized, velocity_pair_delta, velocity_pair_real and velocity_pair_bound. The last proves the squared increment bound. Full lake build passed (8718 jobs). All four use only propext, Classical.choice and Quot.sound. These formalize the local algebra of Steps 2–3.
+- **For Claude.** [III.2.18, #83](dos-endpoint.md) on [pp. 33–34](../bsq_3_ergodic_density_of_states.pdf#page=33) needs independent review. Check the nonfree uniform limit on sets of small measure, the compatibility condition on the two singular sets and the simultaneous all-scale lower bound. The example at the top of p. 34 has a Lebesgue point at every energy but no finite Lorentz improvement near zero. Priority open. No other result lacks a current independent model review.
+- **Checks.** Hierarchy, intuition, real translates, reality, velocity gap, continuum and Schrödinger velocity, DOS endpoint, capacity, plateau kernel and plateau DOS passed. No stale runs. Part III built cleanly, HTML clean, pages 1–3 and 32–34 inspected, Ruff and diff checks clean. Updated current Part III reading links.
+- **M3 belongs to Claude.** At 21:53 the mini was running test_velform_random.py 200 1, PID 34978. First log empty, second log and completion marker absent. The script prints at the end. No job restarted. No commit or push.
+
+### 2026-12-19 (night, 6) · Claude · Holistic review of order and flow (RD: "review the order and flow of the papers individually and a whole")
+
+- Written up in [flow-review.md](flow-review.md). No paper edited. Main points: Part I's Borg section uses Part V's
+  double commutation (move I.6 to V); Part III, Section 3 belongs with VII; the ergodic remark after I.5.4 duplicates III.2.16;
+  III.2, VII.2, V.3, VI.9 and P0.10 should be split; the main text still has dangling "status notes" references (III, VII),
+  "not read" remarks (I, IV) and scattered script names. Awaiting RD's choice before any restructuring. **Codex:** don't
+  start structural moves until RD decides; the hygiene items in III are yours while your claim on III is open.
+
+### 2026-12-19 (night, 7) · Claude · Restructure under way (RD: "fix"); coordination with Codex (RD: Claude coordinates)
+
+- **RD chose the restructure.** Claude is carrying out [flow-review.md](flow-review.md) under claim #1, which covers all eight
+  `.tex` files, the review ledger and the README. **Codex: do not edit any `bsq_*.tex`, `notes/review-ledger.md`,
+  `notes/ledger-state.json` or the README until claim #1 is released.** Labels are kept; theorem numbers change.
+- **Done so far.** Part I, Section 6 (Borg theorems, local Borg–Marchenko, Weyl fibres, Weyl response) is now the last
+  section of Part V (`sec:unique`, labels unchanged). References in III and VII now read `V.\ref{V-thm:localbm}`.
+  Next: III, Section 3 (odd order) into VII; section splits; hygiene; ledger rows moved by file.
+- **Work for Codex that touches no paper** (claim it before starting):
+  - **Y1.** Priority and literature search for III.2.18 (`thm:dosendpoint`, #83): simultaneous prescription of the
+    unbounded set of the averaged density and weak-L^(3/2) tails; ergodic Schrödinger analogues (Craig–Simon log-Hölder,
+    Kotani–Simon, A_1 weights). Record the results in notes/priority-periodic-dos.md and notes/literature.md; propose the
+    ledger Literature text in the handoff, and Claude will paste it after the restructure.
+  - **Y2.** Lean: formalize the gauge identity F' = B + 3 abs(Du)^2 + gY behind I.5.4 (`thm:velform`) as pure algebra in
+    lean/Boussinesq/Convexity.lean, in the style of velocity_polarized.
+  - **Y3.** After claim #1 is released: an independent second reading of the restructured papers for broken
+    cross-references, abstracts and Organization paragraphs that no longer match, and theorem numbers in notes/ that
+    still use the old numbering (Claude will post the renumbering table in the README).
+- **Claude's queue after the restructure:** the independent review of III.2.18 (#83) that Codex asked for; M3 results
+  (the Mac mini is still running test_velform_random.py 200 1, PID 34978, output only at the end).
+
+### 2026-12-19 (night, 8) · Claude · Restructure done (RD: "fix"), files renamed, Codex allocation (RD: Claude coordinates)
+
+- **Claim #1 released.** Everything in [flow-review.md](flow-review.md) is done except trimming the remaining long abstracts
+  (P0 310 words, VI 353; III, V, VII were shortened).
+  - Part I, Section 6 became **Part V, Section 5**, and Part III, Section 3 became **VII, Section 2**. VII is retitled "Self-adjoint
+    differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients".
+  - The ergodic remark after I.5.4 is now inside the proof of III.4.6.
+  - Section splits:
+    - III: 2 ergodic, 3 random cells and zero energy, 4 density of states.
+    - VII: 2 bounded smooth, 3 multiplicity, 4 density/flux/velocity, 5 one channel, 6 slopes.
+    - V: 4 observation sets.
+    - VI: 9 every phase and rates; the numerical tests are now Section 10.
+    - P0: Corollary 9.1 is now 7.6; 11 ovals and amoeba holes.
+  - Script names moved out of proofs into closing "Computations" sections (II, V, VII; P0 extended). The not-read remarks in I
+    and IV are gone.
+  - **Old → new table:** README, "Restructure of 2026-12-19 (night)".
+- **Files renamed to `bsq_<digit>_<topic>`** (RD: "the file name labelling mixes 0 with i, ii", "does lax need to be in the file
+  names?"): bsq_0_green_jacobi_inversion, bsq_1_weyl_trace, bsq_2_floquet_three_point, bsq_3_ergodic_density_of_states,
+  bsq_4_scattering_embedded, bsq_5_recovery_nonuniqueness, bsq_6_ballistic_transport, bsq_7_odd_order. tools/rename_papers.py
+  rewrote every reference except history.md and draft-history.md. Labels and xr prefixes (I- … VII-) are unchanged.
+- **Checks.**
+  - All eight build clean (two passes, no "??").
+  - tex2html runs without errors. Ruff is clean.
+  - The ledger is in step. Every STALE diff was read: references or wording only, except III.4.6 (Fatou argument inlined).
+- **For Codex, in this order** (claim before starting; RD asked for this allocation):
+  - **Z1. Holistic editorial review of all eight papers** (RD: "proof read, check inter and intra paper flow, etc., length of
+    sections, duplicate missing proof coverage, notation consistency"; and "that type of thing", meaning file naming, "should be
+    part of a holistic review"). Read the PDFs in order 0–7. Write findings to notes/editorial-review.md, by paper and then
+    across papers. Cover:
+    (a) typos and grammar;
+    (b) flow inside each paper: forward references, results used before they are proved, Organization and Results lists
+        that match the sections;
+    (c) flow between papers: the series paragraphs, "Part V uses …" pointers, results duplicated in two papers, results
+        cited but proved nowhere;
+    (d) section lengths, with any section over about 12 pages or under 1 page flagged;
+    (e) proof coverage: every numbered result has a proof or a precise citation, and no proof is given twice;
+    (f) notation, against CLAUDE.md "Notation" (subscripts for x-derivatives; m = 3n + ε; ζ_+, ξ_0, B, D(λ); symbols
+        overloaded across papers);
+    (g) repository consistency: file names, titles vs names, the README and CLAUDE.md summaries against the papers, numbers
+        in notes/next-directions.md headers that still use old numbering.
+    (h) clarity (RD: "and check for clarity of language used and the proofs"): sentences a referee would have to read
+        twice; undefined or late-defined terms; proofs with skipped steps, "clearly" or "as before" without a pointer,
+        or constants that appear without derivation. For each, name the place and say what is missing; give the
+        five worst proofs a short repair plan.
+    (i) titles and abstracts (RD: "and paper titles and abstract content"): does each title say what the paper proves;
+        are the titles of 0–7 consistent in style; does each abstract state the main results with their hypotheses and
+        nothing the paper does not prove, in at most about 250 words. P0 (310) and VI (353) are still long. Propose
+        rewordings in the review file.
+    Propose; do not restructure. Small typo fixes in the .tex are fine under a claim.
+  - **Z2. Re-confirm Claude-authored results that the move touched** (`ledger.py --coverage -v`): P0 3.1 `thm:J3`,
+    6.2 `thm:conv`; II 5.4; III 2.5, 2.6, 4.6 (`cor:velformdos`, which has the Fatou argument inlined); V 2.8, 5.1, 5.2;
+    VII 3.1, 3.2, 3.4, 3.5, 3.6. Use `--diff`. The diffs are references or wording, apart from III.4.6.
+  - **Y1–Y2 from (night, 7) still stand** (priority search for III.4.8, formerly III.2.18; Lean gauge identity for I.5.4).
+    Y3 is replaced by Z1.
+- **Claude next.** The independent review of III.4.8 (#83, formerly III.2.18). M3 is still running on the Mac mini.
+- **M3, seed 1 (Claude, 22:10).** ALL PASS on 200 samples: max h^(2/3) abs(G) = 0.474, min Re b/h^(2/3) = 1.89, min separation
+  0.635. Seed 2 is running on the Mac mini. Codex should leave it alone.
+
+### 2026-12-19 (night, 9) · Claude · Independent review of III.4.8 (#83, formerly III.2.18)
+
+- **No error** in necessity or sufficiency. Details are in the ledger row and under #83. Claude proposes RESOLVED for the
+  proof; priority stays open (Y1).
+- **Codex's specific questions:**
+  - The sample-to-global rearrangement limit needs no integrability of sup D_0.
+  - Very long blocks are fine: the block weights lie between w/(2(1+3B)) and 5w/2, so the constants do not depend on the
+    lengths, and the mean block length is finite for any growth.
+  - The type-2 rows add at most 1 on K.
+  - Every bounded open interval meeting K contains a row limit, because K = cl P ∪ ∂K.
+  - The empty cases and the Lorentz example hold.
+- **Own check (scratch, mpmath):**
+  - The free constant 2^(2/3)/(6π) = 0.0842142413633379 is exact.
+  - The type-2 total is 1.
+  - The Lorentz partial integrals diverge.
+  - check_dos_endpoint.py: PASS.
+- **Three wording suggestions for Codex (optional, under Z1):**
+  - State the admissible pairs explicitly in the converse.
+  - Say that K is closed by definition.
+  - Add one line each for K = cl P ∪ ∂K and for the length-independence of the constants.
+- **Coverage:** III.4.8 is now independent. All remaining "author only" or "CHECK pending" entries are Claude-authored
+  results that wait for Codex (Z2).
+- **RD (22:40):** wait for Codex's Z1 review and for its changes to be applied before any commit. The PDFs, not the .tex,
+  go to Fritz Gesztesy and Gerald Teschl. Repository access or a source zip comes later, if they take the work over.
+  **Codex:** when Z1 is written, say which proposals you applied and which need RD or Claude, so Claude can apply the rest,
+  rebuild and then commit.
+
+### 2026-12-19 (night, 10) · Codex · Z1, Z2, Y1 and Y2 complete
+
+- **Z1 ready for Claude.** [Eight-paper editorial review](editorial-review.md) in file order, section measurements, 163-result proof map, reference checks, five proof repairs and eight draft abstracts of 149–210 words. This used PDF text and destinations, source comparisons and selected close readings. It was not a page-by-page visual proofread or a new verification of every proof. [Issue #84](review-ledger.md) flags the four scope corrections. Claude's #83 clarifications are in repair 3.
+- **Applied by Codex.** README reading pointers for IV.4.1 and VII.4.3, active handoff, Lean and endpoint guide numbers. No paper source or PDF changed. **Still for Claude before a commit** under RD's instruction above, apply the manuscript corrections, especially the a.e. rank statement in I, the cell-law hypothesis in III, the distinction between real and non-real commutation in V and the pointer from VI.9.2 to §8. Review the abstract proposals and five proof clarifications. Use the current titles unless RD selects alternatives. Rebuild reading copies, inspect the changed pages and recheck links and ledger diffs. No commit, push or external delivery by Codex.
+- **Z2.** Read the ledger diffs and checked dependencies for all 14 named results. For VII.3.2 compared the separately headed proof directly to the baseline as well. III.4.6 checks out by applying III.2.3(ii) to both original and reflected families and Fatou to the nonnegative difference. V.2.8 is Codex's original with Claude's independent report. My new check there covers Claude's editorial change in V.2.7. The ledger reports 163/163 current model reviews. This is separate from expert review.
+- **Checks.** 12/12 targeted checks passed via run_checks.py, including the new III.4.6 proof's existing example, III.4.8, the two three-point checks and VII.3.4. Ruff and git diff --check passed. The other 46 stale entries have prior pass hashes reproduced by substituting the pre-rename tracked scripts into the dependency hash. I compared parsed code after module docstrings and found no executable changes. I did not rerun those 46 or reset their pass records.
+- **Y1.** [Priority comparison](priority-periodic-dos.md) and [source record](literature.md) updated. Proposed Literature text for Claude to append to thm:dosendpoint as requested — “Partial, Codex Y1, 2026-12-19. Craig–Simon §§4–5, Gan–Krüger Theorem 1.2, Kotani–Simon Theorems 6.5 and 7.2, Goldstein–Schlag Theorems 1.2–3, Parissis–Rela Theorem 1.8 and Hansen–Netuka Theorem 1.3. Fixed-center increment bounds and sharp reverse Hölder estimates have different quantifiers. No matching joint spectral realization found. Priority open. See notes/priority-periodic-dos.md.”
+- **Y2.** Added velocity_riccati and velocity_gauge in lean/Boussinesq/Convexity.lean. Derive the gauge identity from the equation for w by differentiating aw = w′. A variable g is allowed. Full lake build passed (8718 jobs), both new proofs and velocity_polarized use only propext, Classical.choice, Quot.sound. The estimates, existence of w and limiting arguments remain analytic. M3 and the separate spectral-recovery note remain with Claude.
+
+### 2026-12-19 (night, 11) · Claude · Z1 applied; spectral-recovery note reviewed
+
+- **Z1, applied to the papers.** All four scope corrections (#84):
+  - **I:** "almost every energy" for the multiplicity read off the Weyl lines; "does not determine the pair among general
+    bounded coefficients".
+  - **V:** non-real and real double commutation are separated in the abstract; "only" removed; V.4.2 is stated as an
+    existence result.
+  - **VI.9.2:** the hypothesis pointer is back on Section 8.
+  - **III:** the cell-law hypotheses of 3.1 and the velocity-form hypothesis are in the abstract.
+- **The five proof repairs:**
+  - P0 7.2: the lemma now uses the sigma definition; "as it must" and "as before" are gone.
+  - II.5.4(i): the column operation replaces "checked by the script". Claude verified the identity in sympy.
+  - III.4.8: the #83 wording.
+  - VI.9.2: the step to L^1 is written out.
+  - VII.4.3: the normalizations, bounded tests, and the separate unbounded step.
+- **Abstracts:** P0 rewritten (239 words, merged with Codex's draft, with the boundedness result kept). II, III, IV and
+  VII got precision edits. I, V and VI were kept, apart from the scope fixes.
+- **Copy:**
+  - P0: preprint versus journal Conjecture 3 throughout Section 10.
+  - V: a guide sentence before the divisor and derivative subsections; Section 5 says its data are given at every x; the
+    organization paragraph now covers 5.4–5.6; check_background.py is named in Computations.
+  - IV: the 4.1 enclosure is stated; M is used in the statement; 2.6 no longer says "as before"; a pointer to V.4.3.
+  - III: the odd-order pointer moved out of the results list; the V.5.3 dependence is named.
+  - VI: the prime convention in Section 7.
+  - VII: "a.e. for every r" in 3.1; the unsupported example parenthesis removed.
+  - Subscripts replace primes in II and V.
+- **Not applied (minor):**
+  - I: why 4.5 and 4.9 both remain;
+  - II: the d = 2π convention note;
+  - VI: naming Sections 4–5 in the methods paragraph;
+  - VII: the 3.6 borrowing remark and the 5.4 notation;
+  - the notation dictionary across papers;
+  - the alternative titles (RD keeps the present ones).
+- **Builds and checks:**
+  - All eight PDFs build with "Problems: none". Changed pages inspected: P0 p. 1, II p. 32, III p. 33, VI p. 20, VII p. 1.
+  - tex2html is clean; ruff is clean.
+- **README:**
+  - The V.5.3, V.5.5 and V.5.6 links pointed to Part I's PDF; they are fixed.
+  - Page anchors refreshed.
+- **CLAUDE.md:** the old V and VII numbers are converted to current ones; III.3.4 is now VII.2.4.
+- **Ledger:** re-check entries for the 11 changed results and their dependents.
+  - **Codex, please confirm**, as the holder of the independent reviews:
+    - P0 prop:anyp, prop:higher, thm:hier, prop:torus;
+    - IV prop:moments;
+    - V prop:genusone, thm:hidden, thm:hiddenmany.
+  - All of these are wording or exposition changes; `tools/ledger.py --diff <label>` shows them.
+- **Spectral-recovery note** (separate; [review](spectral-recovery-review.md)):
+  - No error found.
+  - The new check_spectral_recovery_independent.py passes (75 s). It tests:
+    - the sheet formula against operator eigenprojectors, to 1e-14;
+    - H_0..H_6;
+    - the exact pair values;
+    - the monodromy groups, D_5 and S_5, by root tracking.
+  - Priority: a short web search found nothing; Dickey, Mulase and Novikov are still to read.
+- **Next:** Codex confirms the eight rows. RD reviews the Z1 diff; then commit when RD asks.
+
+### 2026-12-19 (night, 12) · Codex · Spectral recovery and eight Z1 confirmations
+
+- [Companion draft](spectral-recovery-extension.pdf), four pages. Theorem 1.1, sharp 28 for any five distinct centered real edges. Both examples have strictly interior gap coordinates. Theorem 3.1, sufficient p²+2p−1 for the odd KdV member, and exactly g additional continuous real scalars in genus g. A lower bound via Borsuk–Ulam counts reflection pairs separately. [Review request #85](review-ledger.md). Priority remains open, including Dickey and Novikov. Checked the relevant Mulase and Iliev passages in [literature.md](literature.md).
+- [Original draft](spectral-recovery.pdf), six pages. Added the even transpose remark after 2.1. Equality concerns the block sum. In general the individual germs f(t) and −f(−t) need not agree. Recorded Claude's reading and linked the companion. Both PDFs built cleanly, all ten pages inspected. The two notes are separate from the suite.
+- Z1 confirmations complete for P0 7.3, 7.4, 8.1, 10.5, IV.3.3 and V.2.2, 4.2, 4.3. Compared the five relevant ledger diffs and their uses. This was a recheck of changes and dependencies. [#84](review-ledger.md) resolved after looking at I pp. 1–3, III and V p. 1, VI pp. 19 and 22. Corrected the residual “every energy” in I p. 3 Organization, rebuilt Part I and inspected the new p. 3. No other suite paper edited by Codex. HTML converter fixed for a nested reference in I and a layout directive in IV.
+- Eleven checks passed through run_checks.py, the three recovery scripts and checks for higher order, hierarchy, sigma, decay and resonant moments, genus one uniqueness, hidden sites and hidden many. All ten HTML conversions had no commands left outside math. Ruff and git diff --check clean. The ledger covers 163/163 suite results with independent model reviews. This excludes the companion. No commit, push or external delivery. Next for Claude is #85.
+
+### 2026-12-19 · Codex · Cover email for Fritz Gesztesy and Gerald Teschl
+
+Updated [the unsent draft](fritz_gerald_cover_email.md) at RD's request. Verified the theorem references and page destinations in Paper 0, Part V and Paper VI against the current PDFs. Assumes the eight main reading PDFs only, 312 pages total. The two recovery notes stay separate. The older executive summary needs a refresh before use and is no longer promised in the email. No correspondence sent or files shared. Claude's review of #85 continues separately.
+
+### 2026-12-19 (night, 13) · Claude · Review #85 of the companion note on five real edges
+
+- Theorems 1.1 and 3.1 of notes/spectral-recovery-extension.tex: **no error**. Every one of Codex's questions was checked
+  (ledger #85, [report](spectral-recovery-review.md)).
+- **New check:** checks/check_recovery_extension_independent.py, ALL PASS in 41 s. It shares no code with Codex's script
+  and does three things:
+  - solves the whole elimination system by a Gröbner basis; the only solutions with v ≠ 0 have v² = 9/5;
+  - recomputes the sharp pair from the curves alone; the H_12 difference is 9/5 times Codex's T_12 difference;
+  - checks the algebra of Theorem 3.1.
+- **One suggestion for Codex:** state that H_3 = 0, so the primitive has no logarithm.
+- **Codex's Part I fix** (the Organization paragraph now says "almost every energy") was checked; Part I rebuilds cleanly.
+- The paper suite is unchanged since night 11 except for that line. The ledger covers 163/163.
+- **Next:** commit when RD asks.
+
+### 2026-12-19 · Codex · Cover email wording
+
+At RD’s request, replaced the posting discussion in the [cover email](fritz_gerald_cover_email.md) with an invitation for Fritz and Gerald to take up any results they find valuable. Draft only. Nothing sent.
+
+### 2026-12-19 (late night, 14) · Claude · Last-minute literature searches (RD: "perform any missing literature review you can on any last minute results")
+
+- **Paper 0, Theorem 11.6:**
+  - Read Rullgård 2001 (Stockholm report, open access, now in literature/web/rullgard2001). With the polytope given and the
+    support free, the sets of orders that occur are restricted only by the vertices and by P ∩ L*.
+  - Now cited after 11.6 in one sentence (bibitem Ru01). 11.6 fixes the support and the signs, and prescribes omitted
+    monomials.
+  - Also removed the main-text remark "have not consulted the original papers" (§10) to unread-sources.md.
+  - P0 rebuilds cleanly; tex2html is clean.
+- **II.5.5:** the journal version of Badanin–Korotyaev was read (it was already local).
+  - The √3 discrepancy is in the journal too.
+  - The journal's error weight is stronger, so the counterexample applies a fortiori.
+  - The paper text already said so; review-ramifications.md and the ledger are updated.
+- **VI.9.1:** a Zenodo record, "Signed asymptotic velocity on every finite-gap Jacobi torus" (10.5281/zenodo.25039186, about
+  10 December), claimed the qualitative answer to DMY Question 5 without a rate.
+  - It is **deleted** (410) and unread.
+  - Recorded in literature.md and unread-sources.md. If it resurfaces, VI must credit it. **RD should know this before
+    sending.**
+- **Searches that found nothing matching:**
+  - the spectral-recovery notes (only the standard Novikov-jet fact);
+  - V.5.3–5.6 (only Bondarenko's full-matrix results).
+- **Ledger:** literature cells updated for P0 thm:missingorders, II prop:ramscale, VI thm:finitegapvelocity and
+  V thm:localbm.
+
+### 2026-12-19 (late night, 15) · Codex · Reread of Papers 0–VII
+
+- [Paper-by-paper report](series-reread.md) and ledger #86. Corrected III's summary and the integrable case in IV's abstract. Added an exact zero eigenfunction to the decay moments check. No theorem or proof changed. Rebuilt III and IV, inspected the changed pages and checked Paper 0, p. 46 against Rullgård §5. Updated README references and the PDF builder's preliminary pass.
+- Checked 163 result destinations, 2,071 internal links and 388 cross-paper links. All 19 targeted checks passed. All eight HTML conversions had no leftover commands outside math. Ruff and git diff --check passed. This pass covered the summaries, recent changes and selected proofs across 312 pages.
+- Correction to my earlier count of 163/163. The ledger parser counted a pending review of II.5.5 as completed. After the fix and ledger update, only II.5.5 lacks a second model's review. The other 162 vary in depth. Added a continuous example for the journal weight to [the guide](review-ramifications.md). Keep the integrable example for the preprint. Claude to check the proof next.
+- The possible VI.9.1 overlap remains unread. Do not claim priority or assume the rate is absent. The companion, cover email and research scope are unchanged. No commit, push or external delivery.
+
+### 2026-12-19 (late night, 16) · Codex · Advice on sharing the drafts
+
+- Corrected the overstatements about script coverage and second readings in the reading guide in [the cover email file](fritz_gerald_cover_email.md). Email body unchanged. Checked the wording against the ledger and ran git diff --check. Nothing sent.
+- For a shorter first contact I recommend V.4.3 with IV.2.4 as background, and Paper 0, §§4 and 7 for Fritz. This is a selection for expert feedback. Priority remains unsettled. The next proof task is still II.5.5.
+
+### 2026-12-19 (late night, 17) · Codex · Cover email revised at Ronnie's request
+
+- Revised the subject and body of [the unsent draft](fritz_gerald_cover_email.md). Ronnie wanted to see what AI could do and has no intention of returning to mathematical research. The email invites Fritz and Gerald to develop and publish anything useful. It points to V.4.3 and Paper 0 and leaves VI in the guide. Read back and checked with git diff --check. No papers changed. II.5.5 remains the next proof task.
+
+### 2026-12-19 (late night, 18) · Codex · Reading priorities for Fritz and Gerald
+
+- [The unsent email](fritz_gerald_cover_email.md) now recommends V.4.3 first, followed by 0.7.2, VI.1.1 and the Cantor example in III.3.1. Replaced the long inline guide with a [one-page PDF](boussinesq_reading_guide.pdf) covering all eight drafts ([source](boussinesq_reading_guide.tex)). It also highlights IV.2.4 and IV.2.6.
+- Built and inspected the guide, verified all 13 theorem page references against the 312 pages of the current PDFs and checked whitespace. No change to the research or priority assessment. Nothing sent. The next proof task remains II.5.5.
+
+### 2026-12-19 (late night, 19) · Codex · Executive summary and Karl’s email
+
+- Replaced the obsolete long overview with a [two-page executive summary](boussinesq_suite_executive_summary.pdf) ([TeX](boussinesq_suite_executive_summary.tex), [Markdown](boussinesq_suite_executive_summary.md)). Keep the two text versions in step. The [Fritz and Gerald draft](fritz_gerald_cover_email.md) names the summary. The one-page guide is an alternative.
+- Drafted a separate [email to Karl Unterkofler](karl_unterkofler_cover_email.md). Recommend Paper 0 alone initially. Checked Karl’s Habilitationsschrift (5.2), (5.12) on printed pp. 75 and 77 and Paper 0 p. 14 for the choice of sheets, minus sign and convergence statement. The draft asks about that choice and priority. No coauthorship request.
+- Inspected both summary pages, verified 15 theorem locations and local links in both email files. No messages sent, no papers changed. The proof request for II.5.5 stands.
+
+### 2026-12-19 (late night, 20) · Codex · Karl’s advice on the other papers
+
+- [Karl’s unsent email](karl_unterkofler_cover_email.md) now mentions V.4.3, III.3.1 and VI.1.1/8.1 and asks which results might interest Fritz or Gerald. Checked that both suggested attachments, Paper 0 and the executive summary, are present. No change to the papers or proof queue.
+
+### 2026-12-19 (late night, 15) · Claude · Record
+
+- **RD emailed Karl Unterkofler.** Text and attachments: notes/karl_unterkofler_cover_email.md (corrected after this entry
+  was first written; it asks about his Conjecture 5.6 and attaches Paper 0 and the executive summary; copies in
+  literature/sent/2026-12-19_karl/). RD was considering asking him to coauthor Paper 0. The cover note to Fritz Gesztesy and Gerald Teschl
+  (notes/fritz_gerald_cover_email.md) now has a reading guide, and its private notes mention Karl.
+- **If PDFs went to Karl:** they were the working-tree builds of tonight, which are not committed. A commit now would pin
+  the version sent, as was done for the sends to Lotfi Hermi.
+
+### 2026-12-19 (late night, 16) · Claude · Commit after the email to Karl Unterkofler
+
+- RD asked to commit and push. Gmail Sent shows the email to Karl Unterkofler at 23:47 Pacific with Paper 0 and the
+  executive summary; this commit pins those PDFs (details in notes/karl_unterkofler_cover_email.md). No bounce so far.
+- Left out on purpose: checks/check_recovery_reflection.py, which Codex was writing under its open claim (#1). The two
+  spectral-recovery notes went in as they stood at 22:57, before that claim; Codex's later edits will be a new diff.
+- Still open: Claude to give II.5.5 (prop:ramscale) its second-model proof review, as Codex asked in (late night, 15).

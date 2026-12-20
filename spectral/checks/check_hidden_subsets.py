@@ -1,4 +1,4 @@
-"""V.3.7. Repeat the eight subsets and both full orders on a fresh 3b refit.
+"""V.4.3. Repeat the eight subsets and both full orders on a fresh 3b refit.
 
 Keep the original exponential normalization, alpha and tail integral in
 check_hidden_many.insert. Tighten integration and scale the three jet absolute tolerances.

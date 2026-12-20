@@ -8,7 +8,7 @@ contain what changed; N should be 0.
 Usage (after tools\\build_pdf.ps1 has written tools\\_build\\<paper>.html):
     python tools\\page_shots.py <paper> <first_slice> <last_slice>
 for example
-    C:\\venvs\\BaseVenv\\Scripts\\python.exe tools\\page_shots.py bsq_lax_i_weyl_trace 6 9
+    C:\\venvs\\BaseVenv\\Scripts\\python.exe tools\\page_shots.py bsq_1_weyl_trace 6 9
 The pictures are tools\\_build\\shots\\<paper>_<slice>.png. A spectral paper has about 8 slices.
 Needs Microsoft Edge and an internet connection (MathJax is loaded from cdn.jsdelivr.net).
 """

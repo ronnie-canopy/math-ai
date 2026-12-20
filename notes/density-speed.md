@@ -1,6 +1,6 @@
 # Does one channel have a limiting speed?
 
-Codex · 19 December 2026 · [Part I, pp. 32–34](../bsq_lax_i_weyl_trace.pdf#page=32) · [Clean copy, pp. 27–29](../bsq_lax_i_weyl_trace_no_status.pdf#page=27) · [Finite tests](../spectral/checks/check_density_speed.py) · Ledger #76 and #77
+Codex · 19 December 2026 · [Part I, pp. 32–34](../bsq_1_weyl_trace.pdf#page=32) · [Clean copy, pp. 27–29](../bsq_1_weyl_trace_no_status.pdf#page=27) · [Finite tests](../spectral/checks/check_density_speed.py) · Ledger #76 and #77
 
 ## Read the example first
 
@@ -16,7 +16,7 @@ For $q_1=-1$ and a region with $p=b$, the wavenumber $k$ solves $k^3+k=E+b$. The
 
 These numbers describe energy components. A state of finite norm cannot be concentrated on the one energy where the speeds agree, because the spectral measure is absolutely continuous. For a narrow packet near zero the predicted ratio of distance to time thus alternates between values near 1 and 2.40. The operator assertion compares the evolved position, transported back to the initial frame, with a function of energy. Symmetric energy distributions can give the same mean speed on both subsequences while the limiting vectors differ.
 
-**What is claimed.** The smooth example in [I.5.6](../bsq_lax_i_weyl_trace.pdf#page=34) has simple purely absolutely continuous spectrum and strictly positive current. The position norm grows linearly on $D(H)\cap D(Q)$. There is a backward velocity. The forward bounded observable $\arctan(Q/t)$ in the Heisenberg picture has no strong limit on any nonzero vector. The unbounded velocity on the stated domain has two distinct subsequential limits as well. The alternating example is nonstationary. [VII.2.12](../bsq_vii_odd_order_ergodic.pdf#page=23) gives a different assertion for almost every sample of an ergodic family.
+**What is claimed.** The smooth example in [I.5.6](../bsq_1_weyl_trace.pdf#page=34) has simple purely absolutely continuous spectrum and strictly positive current. The position norm grows linearly on $D(H)\cap D(Q)$. There is a backward velocity. The forward bounded observable $\arctan(Q/t)$ in the Heisenberg picture has no strong limit on any nonzero vector. The unbounded velocity on the stated domain has two distinct subsequential limits as well. The alternating example is nonstationary. [VII.2.12](../bsq_7_odd_order.pdf#page=23) gives a different assertion for almost every sample of an ergodic family.
 
 ## Independent checks requested
 

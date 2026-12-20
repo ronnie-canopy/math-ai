@@ -1,0 +1,124 @@
+% bsq_lax_ii_floquet_three_point.tex Theorem 4.5 thm:cosinethreshold
+For constant $q_1=\alpha\in(0,1]$ and $p=M\cos 2\pi x$ there is a
+unique threshold $M_*=M_*(\alpha)>0$. For $|M|<M_*$ the set
+$\mathfrak S_3$ is a single interval centered at zero. Its length is
+asymptotic to a positive constant times $(M_*-|M|)^{3/2}$ as
+$|M|\uparrow M_*$. For $|M|\ge M_*$ it is empty. Moreover
+\[
+ M_*(\alpha)\sim (2\pi)^2\sqrt{2\alpha/3}\quad(\alpha\downarrow0),
+ \qquad 31.5304717257<M_*(1)<31.5304717258 .
+\]
+
+It suffices by Theorem~\ref{thm:velocityp} to treat $|M|\le64$,
+since the same bounds as for $q_1=1$ apply for $\alpha\le1$.
+Write $d=2\pi$, $t=|M|/2$, $u=t^2$, $g(x)=x^3-\alpha x$ and use the
+multiplier $e^{ik}$, $|k|\le\pi$. Translation by half a period
+changes the sign of $M$, so we take $M\ge0$. The Fourier matrix
+has diagonal $g(dn+k)$ and off-diagonals $-t$. Reversing $n$ and
+alternating the signs of the components sends the matrix at $k$
+to the negative of that at $-k$. We may take energy $E\ge0$.
+
+First, if $E\in\mathfrak S_3$, take a wave of negative mean velocity
+with normalized Fourier vector $f$. Then
+$\sum_n(dn+k)^2|f_n|^2<\alpha/3$, so $|k|<1/\sqrt3$ and
+\[
+ \eta=\sum_{n\ne0}|f_n|^2<1/(3(d-1/\sqrt3)^2),\qquad
+ |E-g(k)|\le |M|\sqrt{\eta/(2(1-\eta))}<5
+\]
+by the zeroth row. In particular $E<6$.
+
+For $|k|\le\pi$, $|E|\le6$ let $R(k,E)$ denote the first diagonal
+entry of the inverse of the positive-index block minus $E$.
+The part starting at index 2 is bounded below by
+$g(3\pi)-6-64>740$. Eliminating it gives
+\[
+ 0<R(k,E)\le (g(d+k)-E-2)^{-1}
+\]
+since $u/740<2$ and $g(\pi)-6-2>19$. Both tails are thus invertible
+by reflection. Eliminating them leaves exactly
+\[
+ F(k,E)=g(k)-E+u\bigl(R(-k,-E)-R(k,E)\bigr)=0.
+\]
+For $5/2\le k\le\pi$, $|E|\le6$ one has $uR(k,E)<2$,
+so $F(k,E)>0$. By reflection all real roots have $|k|<5/2$.
+For $E>0$, $F(0,E)<0$ since $R$ increases in $E$. Thus there is
+a positive root. If $E\in\mathfrak S_3$, there must also be a negative
+one. Otherwise all three angles are positive and their sum is less
+than $5+1/\sqrt3<2\pi$ by the negative velocity bound on one of them,
+contrary to determinant one.
+
+For the negative angles put
+\[
+ J(s,E)=-F(-s,E)=s^3-\alpha s+E+u\bigl(R(-s,E)-R(s,-E)\bigr).
+\]
+Here $R(-s,E)$ has a convergent power series in $s,E,u$ with
+nonnegative coefficients on $0\le s\le\pi$, $0\le E\le6$,
+$0\le u\le1024$. Indeed expand the inverse in walks from index 1
+back to 1 with steps $\pm1$ on the positive integers. A walk of
+length $2l$ contributes $u^l$ times the product over all its visited
+vertices, including both endpoints, of
+\[
+ (g(dn-s)-E)^{-1}
+ =\sum_{j\ge0}E^j\bigl((dn-s-\sqrt\alpha)(dn-s)(dn-s+\sqrt\alpha)\bigr)^{-j-1}.
+\]
+Each factor has the stated positivity. For convergence, with
+$D$ the positive diagonal of the block minus $E$ and $A$ the
+nearest-neighbor adjacency matrix, $tD^{-1/2}AD^{-1/2}$ is compact
+and its spectrum is symmetric by alternating signs. Its norm is
+strictly less than one by the positive Schur complement above.
+The bounds persist on a slightly larger box, justifying expansion
+and differentiation even at the endpoints.
+
+The difference in $J$ retains twice the terms of odd total degree
+in $s,E$. Thus $J$ is strictly convex in $s\ge0$ on this box and
+$J_E\ge1$. Its minimum on $[0,\pi]$ increases continuously with $E$
+and is positive at $E=6$. For $E>0$ both endpoint values are positive.
+A negative minimum gives two negative angles and hence, with the
+positive one, three distinct multipliers of modulus one. A positive
+minimum rules out $\mathfrak S_3$, and a zero minimum is excluded by
+openness since larger energies have positive minimum.
+
+At $E=0$ the function $F$ is odd in $k$, and $J(0,0)=0$.
+The minimum is negative exactly when
+\[
+ J_s(0,0)=-\alpha+2u\,\partial_s R(-s,0)|_{s=0}<0 .
+\]
+In that case zero itself has three distinct angles. Otherwise it has
+only one. The displayed derivative of $J$ increases strictly from
+$-\alpha$ with $u$ by the positive series. Already the walk of length zero
+gives $J_s(0,0)\ge-1+2u(3d^2-1)/d^6>0$ at $u=1024$.
+This proves the assertion with $M_*$ given by the unique zero.
+
+Put $u_*=M_*^2/4$. Near $(s,E,u)=(0,0,u_*)$ solve $J=0$ for
+$E$. By oddness under simultaneous reversal of $s,E$ this gives
+\[
+ E=A(u)s-C(u)s^3+O(s^5),\qquad
+ A=-J_s/J_E,\qquad C(u_*)=J_{sss}/(6J_E)>0
+\]
+with derivatives at $(0,0)$ and the indicated parameter.
+The zero of $A$ is simple by the length-zero walk. As $u\uparrow u_*$
+the positive maximum occurs at $s\sim\sqrt{A/(3C(u_*))}$ and equals
+$2A^{3/2}/(3\sqrt{3C(u_*)})$ to leading order. Indeed the negative
+values of $J(s,0)$ shrink to $s=0$ by strict convexity at $u_*$,
+and $J_E\ge1$, so this maximum gives the half-width.
+Finally as $\alpha\downarrow0$ the length-zero bound gives
+$u_*=O(\alpha)$, and the tail inverse is analytic near
+$(s,E,u,\alpha)=(0,0,0,0)$ by the same walk expansion.
+Thus $\alpha=2u_*(3/d^4+o(1))$, as claimed.
+
+For the numerical enclosure at $\alpha=1$ let $r_j,b_j$ be the corresponding
+inverse entry and its $s$-derivative at zero for the tail starting
+at $j$. Elimination gives
+\[
+ r_j=(g(dj)-u r_{j+1})^{-1},\qquad
+ b_j=r_j^2(g'(dj)+u b_{j+1}).
+\]
+For $j\ge7$ both are between zero and one, by backward induction on
+finite tails and passage to the limit by the convergent walk series.
+Starting at $j=7$ with both zero or both one and iterating down to
+$j=1$ bounds $2u b_1-1$. At the two stated endpoints the upper bound
+is negative and the lower bound positive, respectively. For
+reproducibility one can enclose $\pi$ by using 18 and 19 terms of
+each alternating series in $16\arctan(1/5)-4\arctan(1/239)$, taking
+the smaller $d$ in $g$ and the larger in $g'$ for the upper bound,
+and conversely for the lower.

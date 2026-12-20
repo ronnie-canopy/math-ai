@@ -4,7 +4,7 @@
 
 ## A candidate for independent review
 
-[Part III, Theorem 3.5, pp. 46–48](../bsq_lax_iii_ergodic_density_of_states.pdf#page=46) · [clean copy, pp. 40–41](../bsq_lax_iii_ergodic_density_of_states_no_status.pdf#page=40) · [finite checks](../spectral/checks/check_quasiperiodic_ac.py)
+[Part III, Theorem 3.5, pp. 42–44](../bsq_3_ergodic_density_of_states.pdf#page=42) · [finite checks](../spectral/checks/check_quasiperiodic_ac.py)
 
 A periodic odd-order operator may have several propagating modes at the same energy. The proposed result allows any smooth periodic background of §3 and a sufficiently small, formally symmetric perturbation analytic in the new phases with Diophantine rotation. It gives pure absolute continuity on the whole line for **every** phase. The whole-line threshold uses III.3.2 on the tails. For a local estimate on an independently chosen compact interval the threshold may depend on the interval.
 
@@ -19,7 +19,7 @@ The script tests a free transfer and nonconstant periodic transfers in orders 3,
 
 ## What the transport sources change
 
-[Part VI, after Theorem 9.5](../bsq_vi_ballistic_transport.pdf#page=25) now separates the arithmetic hypotheses. Write $\beta=\limsup \log(q_{n+1})/q_n$. Ordinary Liouville approximation permits $\beta=0$. For example, after a fixed start choose $a_{n+1}=q_n^n$. Then $q_{n+1}$ exceeds $q_n^{n+1}$ while $(n+1)\log(q_n)/q_n\to0$.
+[Part VI, after Theorem 9.5](../bsq_6_ballistic_transport.pdf#page=25) now separates the arithmetic hypotheses. Write $\beta=\limsup \log(q_{n+1})/q_n$. Ordinary Liouville approximation permits $\beta=0$. For example, after a fixed start choose $a_{n+1}=q_n^n$. Then $q_{n+1}$ exceeds $q_n^{n+1}$ while $(n+1)\log(q_n)/q_n\to0$.
 
 - Leguil–You–Zhao–Zhou [v1, Theorem 1.5(3), p. 5](../literature/requested_1219/proxy/1712.04700v1/1712.04700v1.pdf#page=5) gives homogeneity for $\beta=0$ and $0<\lambda<1$. In the [author revision, Theorem 1.7(3), p. 6](../literature/requested_1219/access/LeguilYouZhaoZhou_author.pdf#page=6) the numbering has changed. Use the original source below for the negative result.
 - Avila–Last–Shamis–Zhou [v2, Theorem 3, pp. 6–7](../literature/web/transport/arxiv_2110.07974.pdf#page=6) gives nonhomogeneity for $e^{-2\beta/3}<\lambda<1$ and failure of Parreau–Widom for $e^{-\beta/3}<\lambda<1$. These are sufficient ranges. The all-phase transport conclusion still applies in both.

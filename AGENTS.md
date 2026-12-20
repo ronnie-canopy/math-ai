@@ -33,3 +33,5 @@ Lint with `ruff check --fix .` and never run `ruff format`. Do not cite from mem
 Writing the papers (RD, 2026-12-19): no verbosity for its own sake. Known arguments get a citation plus the changes they need;
 long literature dictionaries go to status notes or notes/. No dates, process history or "not read" remarks in the main text.
 Unread sources go in [notes/unread-sources.md](notes/unread-sources.md), and removed passages in notes/draft-history.md.
+PDFs (RD, 2026-12-19): one PDF per paper, never with status notes. `sh tools/build_pdf.sh` always omits them (no
+`*_no_status.pdf` copies); status notes stay in the `.tex` source for `tools/ledger.py`, and review state lives in notes/.

@@ -1,4 +1,4 @@
-"""Checks for the note on asymptotic velocity of ergodic discrete Schroedinger operators (bsq_vi_ballistic_transport.tex).
+"""Checks for the note on asymptotic velocity of ergodic discrete Schroedinger operators (bsq_6_ballistic_transport.tex).
 
 H u(n) = u(n+1) + u(n-1) + V(n) u(n) on l^2(Z).  For E in Z = {gamma = 0} the Weyl solution psi (psi(0) = 1,
 psi(n+1) = -m_+(E+i0, T^n omega) psi(n)) is normalized to phi = psi / sqrt(2 Im m_+), so that W(conj phi, phi) = i with

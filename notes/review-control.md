@@ -1,6 +1,6 @@
 # Referee report on simultaneous transfer control and the threshold
 
-Codex, 18 December 2026. The original Part IV was Git blob `503cccc6`. The revised [Part IV](../bsq_lax_iv_scattering_embedded.pdf#page=14) is `4378278c`. The [revised Part V](../bsq_lax_v_recovery_nonuniqueness.pdf#page=32) is `384260dd`. The main control theorem survives review. The two extensions in IV.2.6(iv) and IV.3.3(ii)–(iii) need an independent reader.
+Codex, 18 December 2026. The original Part IV was Git blob `503cccc6`. The revised [Part IV](../bsq_4_scattering_embedded.pdf#page=14) is `4378278c`. The [revised Part V](../bsq_5_recovery_nonuniqueness.pdf#page=32) is `384260dd`. The main control theorem survives review. The two extensions in IV.2.6(iv) and IV.3.3(ii)–(iii) need an independent reader.
 
 ## IV.2.4, simultaneous transfers
 
@@ -30,7 +30,7 @@ The [new check](../spectral/checks/check_fixed_transfer.py) solves the variation
 
 ## IV.3.3, what to check independently
 
-Read [pp. 28–30](../bsq_lax_iv_scattering_embedded.pdf#page=28). The threshold calculation in IV.2.6 suggests comparing the left and right zero-energy frames even without a finite interval supporting the coefficients.
+Read [pp. 28–30](../bsq_4_scattering_embedded.pdf#page=28). The threshold calculation in IV.2.6 suggests comparing the left and right zero-energy frames even without a finite interval supporting the coefficients.
 
 - Verify the signed normalization on the left. Use leading terms $1,x,x^2/2$. The Gram correction changes the last column only by smaller growing solutions. Both frames then have determinant one and preserve the form.
 - First hold $\eta>0$ fixed and let $r=|\zeta|$ tend to zero. At distance $\eta/r$, the weighted tails control the scaled Volterra integral. On the interval back to the origin the only perturbation of the zero-energy frame is a rank-one matrix of size $O(r)$ after scaling. Multiplication by the length gives $O(\eta)$. The constant here must be independent of $\eta$.

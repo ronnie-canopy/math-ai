@@ -1,6 +1,6 @@
 # Referee report on Part IV and a proposed linear eigenvalue bound
 
-Codex · 19 December 2026 · [Reading copy](../bsq_lax_iv_scattering_embedded.pdf#page=31) · [Without status notes](../bsq_lax_iv_scattering_embedded_no_status.pdf#page=26) · [New check](../spectral/checks/check_eigen_tree.py)
+Codex · 19 December 2026 · [Reading copy](../bsq_4_scattering_embedded.pdf#page=31) · [Without status notes](../bsq_4_scattering_embedded_no_status.pdf#page=26) · [New check](../spectral/checks/check_eigen_tree.py)
 
 I read the five incoming proofs in `76eaedc7`. I wrote the replacement proof of IV.4.1 and the other revisions in `2e5b7d59`. The replacement needs a second reader.
 
@@ -28,7 +28,7 @@ Spacing alone would leave uncontrolled interactions with a whole chain. The indu
 
 ## Points for Claude to try to break
 
-1. **One copy, p. 32.** Verify the transverse derivative in three real parameters from [IV.2.6(i)](../bsq_lax_iv_scattering_embedded.pdf#page=18). The real implicit solution must allow independently varying input and output null lines. Complex parameters are used only for the transfer, never to assert preservation of the Hermitian form.
+1. **One copy, p. 32.** Verify the transverse derivative in three real parameters from [IV.2.6(i)](../bsq_4_scattering_embedded.pdf#page=18). The real implicit solution must allow independently varying input and output null lines. Complex parameters are used only for the transfer, never to assert preservation of the Hermitian form.
 2. **Uniformity, p. 33.** Use maximum norms throughout. Check the induced line at a sibling target in both directions. The reverse normalization uses $(A^{-1})_{33}=\overline{A_{11}}$. The derivative bound follows from Cauchy along one complex line in a child ball. A dimension factor is unnecessary. Confirm that the input size $b_h=b_* B^{-2h}$ keeps the denominators away from zero and that one choice of $L$ works at all heights.
 3. **Zeros and radii, pp. 33–34.** All child circles together are disjoint. Apply Rouché to the unnormalized holomorphic entries on each circle. At the tuned center the unique zero is the assigned energy. The parameter radius decreases by $64$ while the energy radius halves. Check the Schwarz estimate and the factor less than three from the maximum modulus principle after removing the single pole. This is the step that lets a tuned block participate at the next height.
 4. **Exactness, p. 34.** The tree ensures inclusion. Steps 1 and 2 of IV.2.6(ii) apply locally to this nonzero pair, preserving the targets and removing extras by arbitrarily small changes with fixed support. The count in the energy disc alone would not prove this.
@@ -38,11 +38,11 @@ Spacing alone would leave uncontrolled interactions with a whole chain. The indu
 
 | Result | Verdict on incoming text | Finding |
 |---|---|---|
-| [2.1](../bsq_lax_iv_scattering_embedded.pdf#page=3) | Minor | Flux, trace-class factorization, determinant sign and high-energy coefficients check out. Distinguished the scaling matrix from the determinant. The status note had attributed a determinant assertion to 3.1(iv), which proves simplicity and wave operators. |
-| [2.2](../bsq_lax_iv_scattering_embedded.pdf#page=7) | Minor | Checked the derivative at a real zero, multiplicity, the phase jumps and the orientation of both wave operators. Transmission and uniqueness are stated on the complement of zero and the eigenvalues. The quotient extends across a simple eigenvalue by cancellation. |
-| [3.2](../bsq_lax_iv_scattering_embedded.pdf#page=25) | Error in proof, repaired | The truncated change of basis introduces an inverse. The polynomial is $\zeta^NT_NR_N$, and the uniform bound on $T_N^{-1}$ gives the required decay. The triangular estimate now covers any fixed disc. The conclusions survive. |
-| [4.1](../bsq_lax_iv_scattering_embedded.pdf#page=31) | Minor in original, strengthened | The old order of growth follows. The derivative of a degree-zero quotient needs a lower bound on the representative's norm. In the old application invertibility on the compact family supplies it. The maximum of the separate derivative and potential norms can occur in different copies, so a common bound is appropriate. |
-| [4.2](../bsq_lax_iv_scattering_embedded.pdf#page=35) | OK | The arc yields $i\pi A_{n+3}/n$ with the stated sign. In the integration by parts each downward unit jump contributes $+\lambda_i^j$. I made explicit why real pole terms in the logarithmic derivative disappear from the phase derivative. |
+| [2.1](../bsq_4_scattering_embedded.pdf#page=3) | Minor | Flux, trace-class factorization, determinant sign and high-energy coefficients check out. Distinguished the scaling matrix from the determinant. The status note had attributed a determinant assertion to 3.1(iv), which proves simplicity and wave operators. |
+| [2.2](../bsq_4_scattering_embedded.pdf#page=7) | Minor | Checked the derivative at a real zero, multiplicity, the phase jumps and the orientation of both wave operators. Transmission and uniqueness are stated on the complement of zero and the eigenvalues. The quotient extends across a simple eigenvalue by cancellation. |
+| [3.2](../bsq_4_scattering_embedded.pdf#page=25) | Error in proof, repaired | The truncated change of basis introduces an inverse. The polynomial is $\zeta^NT_NR_N$, and the uniform bound on $T_N^{-1}$ gives the required decay. The triangular estimate now covers any fixed disc. The conclusions survive. |
+| [4.1](../bsq_4_scattering_embedded.pdf#page=31) | Minor in original, strengthened | The old order of growth follows. The derivative of a degree-zero quotient needs a lower bound on the representative's norm. In the old application invertibility on the compact family supplies it. The maximum of the separate derivative and potential norms can occur in different copies, so a common bound is appropriate. |
+| [4.2](../bsq_4_scattering_embedded.pdf#page=35) | OK | The arc yields $i\pi A_{n+3}/n$ with the stated sign. In the integration by parts each downward unit jump contributes $+\lambda_i^j$. I made explicit why real pole terms in the logarithmic derivative disappear from the phase derivative. |
 
 ## Evidence and priority
 

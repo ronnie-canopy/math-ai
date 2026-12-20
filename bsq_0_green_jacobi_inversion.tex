@@ -30,7 +30,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $L_3$ be the third-order Lax operator of the Boussinesq hierarchy, and let $P_m$ commute with it. We show that the diagonal Green's function of $L_3$, multiplied by $dz$, is the sum, over the sheets selected by decay at $\pm\infty$, of a distinguished differential on the Burchnall--Chaundy curve $\cF(z,y)=0$: the differential $(F_my+\alpha_m)\,dz/\cF_y$, which has one double pole, at infinity, and, on a smooth curve, vanishes exactly at the Dirichlet divisors of $L_3$ and of its adjoint. A similar statement holds for operators of any order. The Green's function and a companion function satisfy a nonlinear differential system that expresses the fact that a spectral projector has rank one. The system determines the high-energy expansion by a recursion without integrations, and yields the expansion conjectured by K.~Unterkofler in 1999 for the selected sheet. For algebro-geometric potentials the expansion converges. The coefficients are second logarithmic derivatives of a tau function. On a nonsingular curve the numerator $F_my+\alpha_m$ is the first of the functions that solve the Jacobi inversion problem, so that $F_m$ and $G_m$ are given by Kleinian $\wp$-functions. This gives the solutions of the whole time-dependent hierarchy in terms of the sigma function, with all constants polynomial in the coefficients of the curve. We write out the formulas for $m=2$, $4$ and $5$. We solve the algebro-geometric initial value problem for complex-valued data. Real curves with the maximal number of ovals give real bounded solutions, and we give such curves for every $m$ by explicit formulas. A conjecture of Bernatska and Skrypnyk says that a certain solution is bounded for every real curve. We prove it for the curves with the maximal number of ovals, in a suitable homology basis. For a general real curve we give sufficient conditions for boundedness and for unboundedness. A computer-assisted proof gives poles on their first example for every symplectic basis with purely imaginary $a$-periods.
+Let $L_3$ be the third-order Lax operator of the Boussinesq hierarchy, and let $P_m$, $3\nmid m$, commute with it. We show that the diagonal Green's function of $L_3$, multiplied by $dz$, is the sum, over the sheets selected by decay at $\pm\infty$, of the differential $(F_my+\alpha_m)\,dz/\cF_y$ on the Burchnall--Chaundy curve $\cF(z,y)=0$. This differential has one double pole, at infinity, and on a smooth curve it vanishes exactly at the Dirichlet divisors of $L_3$ and of its adjoint. A similar statement holds for operators of any order. Since a spectral projector has rank one, the Green's function and a companion function satisfy a nonlinear differential system, which determines the high-energy expansion by a recursion without integrations. This proves the expansion conjectured by K.~Unterkofler for the selected sheet. For algebro-geometric potentials the expansion converges, and its coefficients are second logarithmic derivatives of a tau function. On a nonsingular curve $F_my+\alpha_m$ is the first Jacobi inversion polynomial. This gives the whole time-dependent hierarchy through Kleinian $\wp$-functions, with all constants polynomial in the coefficients of the curve, and solves the algebro-geometric initial value problem for complex data. Real curves with the maximal number of ovals, which we give explicitly for every $m$, yield real bounded solutions; this proves a boundedness conjecture of Bernatska and Skrypnyk for these curves in a suitable homology basis. A computer-assisted proof shows that the conjecture fails on their first example for every symplectic basis with purely imaginary $a$-periods.
 \end{abstract}
 
 \maketitle
@@ -59,7 +59,7 @@ and $f\,dz$ is a differential on the curve with divisor $\Dd(x)+\Dd^*(x)-2P_\inf
 \item The coefficients of the expansion are $\partial_x\partial_{t_m}\log\tau$, and on a nonsingular curve $Fy+\alpha$ is the first Jacobi inversion function, with coefficients $\wp_{1k}$. Every flow of the hierarchy is a straight line on the Jacobian, and the solutions are second logarithmic derivatives of $\sigma$ along explicitly given directions (Theorem~\ref{thm:hier}). For coprime orders on a smooth curve, the common zeros of the first row of $\adj(y-J)$ give the divisor, and the coefficients of $L_p$ are read off from the expansion of the Green's differential at $P_\infty$ through the pair $(\psi_x/\psi,\psi\psi^*)$; for $p=4$ they are polynomials in the $\wp_{1k}$ and their $x$-derivatives (Propositions~\ref{prop:anyp} and~\ref{prop:higher}). Proposition~\ref{prop:invfibre} counts the extra common zeros when the last polynomial in order of increasing weight is omitted.
 \item Corollary~\ref{cor:divisortrace} combines the first inversion polynomial with the sum of the projected divisor coordinates to recover the constant coefficient of $L_3$ without differentiation, including the example of Brezhnev \cite{Br02}.
 \item The algebro-geometric initial value problem for complex-valued initial data has a unique global solution, meromorphic in $x$ and $t$, and for almost all initial divisors its real singular points are isolated double poles (Theorem~\ref{thm:ivp}). This is the continuous counterpart of the result of Gesztesy, Holden and Teschl for the Toda hierarchy \cite{GHT}.
-\item If the real curve has the maximal number $g+1$ of ovals, there are real bounded solutions (Theorem~\ref{thm:real}, which can also be obtained from the theorem of Dubrovin and Natanzon on the KP equation \cite{DN}), and Proposition~\ref{prop:mcurves} gives such curves for every $m$ by explicit formulas (their existence is known); otherwise real solutions with dense orbits are unbounded. This answers a question of Bernatska and Skrypnyk \cite{BS}. Conjecture 3 in the preprint (Conjecture 4 in the journal version), that a certain solution is bounded for every real curve, is true for curves with $g+1$ ovals in a suitable homology basis (Proposition~\ref{prop:conj}); Proposition~\ref{prop:torus} gives two sufficient criteria in terms of a real torus. The conjecture fails on their first example, a curve with one oval, for every symplectic basis with purely imaginary $a$-periods. The last statement has a computer-assisted proof. Z.~He \cite{He} has independently shown that the conjecture fails on another curve (Section~\ref{sec:real}). For the separate counting question in journal Conjecture 3 we obtain $2^{r-1}$ translates in each direction, where $r$ is the number of real ovals (Proposition~\ref{prop:count}). For $m=3n+2\ge5$ the condition $s_*=0$ on the coefficient of $z^{2n+1}$ in $S_m$ precludes maximality. There are then at most $3n$ compact ovals (Proposition~\ref{prop:sstar}), and this number is attained for every $n$, by Viro's patchworking (Proposition~\ref{prop:patch}). A local sign test determines when an oval bounds a hole of the amoeba after taking logarithms. For the same missing coefficient the sharp bound for such ovals is again $3n$ (Theorem~\ref{thm:hole} and Corollary~\ref{cor:ovalholes}). Counting all holes gives a different maximum, $3n+1$. Even with fixed support and signs we can prescribe independently which of several omitted monomials occur as orders of holes (Theorem~\ref{thm:missingorders}).
+\item If the real curve has the maximal number $g+1$ of ovals, there are real bounded solutions (Theorem~\ref{thm:real}, which can also be obtained from the theorem of Dubrovin and Natanzon on the KP equation \cite{DN}), and Proposition~\ref{prop:mcurves} gives such curves for every $m$ by explicit formulas (their existence is known); otherwise real solutions with dense orbits are unbounded. This answers a question of Bernatska and Skrypnyk \cite{BS}. Conjecture 3 in the preprint (Conjecture 4 in the journal version), that a certain solution is bounded for every real curve, is true for curves with $g+1$ ovals in a suitable homology basis (Proposition~\ref{prop:conj}); Proposition~\ref{prop:torus} gives two sufficient criteria in terms of a real torus. The conjecture fails on their first example, a curve with one oval, for every symplectic basis with purely imaginary $a$-periods. The last statement has a computer-assisted proof. Z.~He \cite{He} has independently shown that the conjecture fails on another curve (Section~\ref{sec:real}). For the separate counting question in journal Conjecture 3 we obtain $2^{r-1}$ translates in each direction, where $r$ is the number of real ovals (Proposition~\ref{prop:count}). \item For $m=3n+2\ge5$ the condition $s_*=0$ on the coefficient of $z^{2n+1}$ in $S_m$ precludes maximality. There are then at most $3n$ compact ovals (Proposition~\ref{prop:sstar}), and this number is attained for every $n$, by Viro's patchworking (Proposition~\ref{prop:patch}). A local sign test determines when an oval bounds a hole of the amoeba after taking logarithms. For the same missing coefficient the sharp bound for such ovals is again $3n$ (Theorem~\ref{thm:hole} and Corollary~\ref{cor:ovalholes}). Counting all holes gives a different maximum, $3n+1$. Even with fixed support and signs we can prescribe independently which of several omitted monomials occur as orders of holes (Theorem~\ref{thm:missingorders}).
 \end{enumerate}
 
 \noindent\textbf{What order three shows.} Several features of these formulas are invisible for $L_2$, and short remarks after the theorems explain where they come from. The numerator of the Green's function depends on the sheet, because the adjugate of a $3\times3$ matrix is quadratic in $y$ (after Corollary~\ref{cor:green3}). The zeros of $f\,dz$ form two divisors, those of $\psi$ and of $\psi^*$; for $L_2$ the second is the mirror image of the first, for $L_3$ it is not, although it is still determined by the first (after Theorems~\ref{thm:diff} and~\ref{thm:sigma}). The condition that a projector has rank one is one scalar equation for $L_2$ and two for $L_3$, in the two functions $f$ and $h$ (after Theorem~\ref{thm:nonlin}). The cube roots of unity remove every third coefficient of the expansion, and the two classes that remain are the two Boussinesq sequences, where the signs $\pm\zeta$ leave the one KdV sequence (after Theorem~\ref{thm:formal}).
@@ -79,7 +79,7 @@ and $f\,dz$ is a differential on the curve with divisor $\Dd(x)+\Dd^*(x)-2P_\inf
 We have not found in the literature the identification of the Green's function with the Jacobi inversion function, the scalar system in Theorem~\ref{thm:nonlin}, or a proof of the expansion for the actual Green's function. In Section~\ref{sec:real} we have not found the explicit curves of Proposition~\ref{prop:mcurves}, the treatment of the conjectures of Bernatska and Skrypnyk with the counterexample on their first curve (Z.~He \cite{He} found another one independently), or Propositions~\ref{prop:sstar} and~\ref{prop:patch}. For the last two results we discuss the scope of \cite{DIK,Ni} below. Our search was not exhaustive.
 
 \medskip
-\noindent\textbf{Organization.} Section~\ref{sec:J} treats the matrix $J$ for operators of any order, and Section~\ref{sec:bsq} specializes to $L_3$. Section~\ref{sec:green} identifies the Green's function with a differential on the curve, Section~\ref{sec:nonlin} derives the nonlinear system, and Section~\ref{sec:asym} the expansion for large $|z|$. Section~\ref{sec:tau} relates the coefficients to tau and sigma functions, and Section~\ref{sec:hier} gives the time-dependent hierarchy and the initial value problem. Section~\ref{sec:four} writes out the cases $m=2,4,5$, and Section~\ref{sec:real} treats real solutions and the conjectures of \cite{BS}. Section~\ref{sec:q} lists open questions.
+\noindent\textbf{Organization.} Section~\ref{sec:J} treats the matrix $J$ for operators of any order, and Section~\ref{sec:bsq} specializes to $L_3$. Section~\ref{sec:green} identifies the Green's function with a differential on the curve, Section~\ref{sec:nonlin} derives the nonlinear system, and Section~\ref{sec:asym} the expansion for large $|z|$. Section~\ref{sec:tau} relates the coefficients to tau and sigma functions and recovers the constant coefficient from the divisor, and Section~\ref{sec:hier} gives the time-dependent hierarchy and the initial value problem. Section~\ref{sec:four} writes out the cases $m=2,4,5$. Section~\ref{sec:real} treats real solutions and the conjectures of \cite{BS}, and Section~\ref{sec:ovals} the compact ovals and the holes of the amoeba when a coefficient is missing. Section~\ref{sec:q} lists open questions.
 
 \section{The matrix \texorpdfstring{$J$}{J} and the Wronskian formulas}\label{sec:J}
 
@@ -122,7 +122,7 @@ Indeed, $\epsilon_1J^k\bW$ is the row $(y_j^k\psi_j)_j$, and $\bW^{-1}J^ke_p$ is
 
 \section{The Boussinesq case}\label{sec:bsq}
 
-Let $L_3$ be as in \eqref{eq:L3} and $m=3n+\varepsilon$ with $\varepsilon\in\{1,2\}$.
+Let $L_3$ be as in \eqref{eq:L3} and $m=3n+\varepsilon$ with $\varepsilon\in\{1,2\}$, that is, $3\nmid m$.
 We use the trace-free normalization $P_m\mapsto P_m-\tfrac13(\tr J)(L_3)$.
 Here $\deg_z\tr J\le\lfloor m/3\rfloor$ by reduction of the jets, so the leading term is unchanged. On $\ker(L_3-z)$,
 \begin{equation}\label{eq:P}
@@ -163,7 +163,6 @@ so the three cofactors $A_{13},A_{12},A_{23}$ in (i) are unchanged. Expanding th
 minors gives (i). Since $\tr K=0$, the coefficient of $y$ in $\det(y-K)$ is
 $K_{11}K_{22}-K_{12}K_{21}+K_{11}K_{33}-K_{13}K_{31}+K_{22}K_{33}-K_{23}K_{32}$.
 Substitution of the rows gives $S$, and expansion of $\det K$ gives $T$ of \cite[(2.24)]{DGU2}.
-These polynomial substitutions are also checked in \texttt{check\_theorem31.py}.
 Linearity in entry $(3,1)$ now gives (ii).
 
 For (iii), the row recursion gives
@@ -425,7 +424,7 @@ The first coefficients are $a_4=\tfrac13q_1$, $a_5=\tfrac23q_0$, $b_4=\tfrac13q_
 \emph{Why every third coefficient vanishes.} The proof uses weights; the cube roots of unity give a second reason. The system \eqref{eq:system} contains $\zeta$ only through $z=\zeta^3$, so the uniqueness statement holds for each of the cube roots $\omega^{j-1}\zeta$ in place of $\zeta$. The projector $\Pi_j$ of the existence proof has leading terms $(\Pi_j)_{13}=\tfrac13(\omega^{j-1}\zeta)^{-2}+\cdots$ and $\tfrac12((\Pi_j)_{12}+(\Pi_j)_{23})=\tfrac13(\omega^{j-1}\zeta)^{-1}+\cdots$, so these entries are $f(\omega^{j-1}\zeta)$ and $h(\omega^{j-1}\zeta)$. The three projectors add up to the identity, which has $(1,3)$ entry zero and $(1,2)$, $(2,3)$ entries zero. Hence $\sum_jf(\omega^j\zeta)=\sum_jh(\omega^j\zeta)=0$, and since $\sum_j\omega^{-jk}=0$ unless $3$ divides $k$, $a_{3j}=b_{3j}=0$. For $L_2$ the two roots are $\pm\zeta$, the same argument removes the even powers, and $F/2y$ is $\zeta^{-1}$ times a series in $z^{-1}$: one sequence of coefficients, the KdV hierarchy. For $L_3$ two residue classes survive, $k\equiv1$ and $k\equiv2\pmod3$, and they are the two Boussinesq sequences $\hat f^{(1)}_j$ and $\hat f^{(2)}_j$, which belong to the operators $P_m$ with $m=3n+1$ and $m=3n+2$. For constant coefficients $f=1/(3k^2+q_1)$, where $k^3+q_1k+q_0=z$ and $k=\zeta+O(\zeta^{-1})$, and the expansion can be checked directly.
 
 \begin{theorem}\label{thm:conv}
-Let $[P_m,L_3]=0$ with $\gcd(3,m)=1$, in the normalization \eqref{eq:P}. For each $x$ at which $q_0$ and $q_1$ are finite, the function \eqref{eq:green3} on the sheet $y=\zeta^m(1+o(1))$ is, for large $|z|$, the sum of the convergent series
+Let $[P_m,L_3]=0$ with $3\nmid m$, in the normalization \eqref{eq:P}. For each $x$ at which $q_0$ and $q_1$ are finite, the function \eqref{eq:green3} on the sheet $y=\zeta^m(1+o(1))$ is, for large $|z|$, the sum of the convergent series
 \begin{equation}\label{eq:conj}
 f=\frac13\Bigl[z^{-1/3}\sum_{j\ge0}\hat f_j^{(1)}(x)\,z^{-j}+z^{-2/3}\sum_{j\ge0}\hat f_j^{(2)}(x)\,z^{-j}\Bigr],\qquad z^{1/3}=\zeta .
 \end{equation}
@@ -433,7 +432,7 @@ It converges for $|z|>R$, if all zeros of the discriminant of $\cF(z,\cdot)$ lie
 \end{theorem}
 
 \begin{proof}
-Since $\gcd(3,m)=1$, the three sheets are permuted cyclically near $z=\infty$, and $f$ is a single-valued analytic function of $\zeta$ for $|\zeta|^3>R$ with at most a pole at $\zeta=\infty$. The same holds for $h=(Gy-\beta)/\cF_y$, by Theorem~\ref{thm:J3}(i). As the entries of a spectral projector, $f$ and $h$ satisfy \eqref{eq:system} identically in $x$. It remains to find the leading terms. If $m=3n+1$, then $G=z^n+\cdots$, $F=O(z^{n-1})$ and $\cF_y=3\zeta^{2m}(1+o(1))$, so $Fy+\alpha\sim z^{2n}$ and $Gy-\beta\sim z^ny$. If $m=3n+2$, then $F=z^n+\cdots$ and $G=O(z^n)$, so $Fy+\alpha\sim z^ny$ and $Gy-\beta\sim z^{2n+1}$. In both cases $3f\sim\zeta^{-2}$ and $3h\sim\zeta^{-1}$. The denominators and the branches $y$ are independent of $x$, so on any circle $|\zeta|^3>R$ the Laurent coefficient integrals may be differentiated in $x$ wherever the potentials are regular. Thus the series may be substituted in \eqref{eq:system}, and Theorem~\ref{thm:formal} applies.
+Since $3\nmid m$, the three sheets are permuted cyclically near $z=\infty$, and $f$ is a single-valued analytic function of $\zeta$ for $|\zeta|^3>R$ with at most a pole at $\zeta=\infty$. The same holds for $h=(Gy-\beta)/\cF_y$, by Theorem~\ref{thm:J3}(i). As the entries of a spectral projector, $f$ and $h$ satisfy \eqref{eq:system} identically in $x$. It remains to find the leading terms. If $m=3n+1$, then $G=z^n+\cdots$, $F=O(z^{n-1})$ and $\cF_y=3\zeta^{2m}(1+o(1))$, so $Fy+\alpha\sim z^{2n}$ and $Gy-\beta\sim z^ny$. If $m=3n+2$, then $F=z^n+\cdots$ and $G=O(z^n)$, so $Fy+\alpha\sim z^ny$ and $Gy-\beta\sim z^{2n+1}$. In both cases $3f\sim\zeta^{-2}$ and $3h\sim\zeta^{-1}$. The denominators and the branches $y$ are independent of $x$, so on any circle $|\zeta|^3>R$ the Laurent coefficient integrals may be differentiated in $x$ wherever the potentials are regular. Thus the series may be substituted in \eqref{eq:system}, and Theorem~\ref{thm:formal} applies.
 \end{proof}
 
 The uniqueness in Theorem~\ref{thm:formal} explains why no integration constants of $P_m$ enter the expansion. With $\psi_3$ on the indicated sheet and $\psi_1,\psi_2$ on the other two, the quotient in \cite[(5.2), p.~75]{U} equals $-f$. Thus \eqref{eq:conj} gives Conjecture~5.6 of \cite[(5.12), p.~77]{U} for this choice, with convergence. The choice matters. For $\partial^3$ and $\zeta>0$ take the exponentials with exponents $\omega\zeta,\omega^2\zeta,\zeta$, in that order. Replacing $\psi_3$ by $\psi_3+\psi_1$ leaves the Wronskian denominator unchanged but doubles the quotient at $x=0$. For the whole-line resolvent the decay spaces specify the choice. The next theorem gives its expansion even without a curve.
@@ -606,13 +605,13 @@ which is $x-x_0$ for $k=1$ and zero otherwise.
 \emph{Lemma: $\Dd(x)$ has degree $g$, and no nonzero meromorphic function has poles bounded by $\Dd(x)$ and a zero at $P_\infty$. So $\Dd(x)$ is nonspecial and $\sigma(u(\Dd(x)))\ne0$.} Let $w$ be the column of the proof of Theorem~\ref{thm:diff}(ii) at $x$, and $\chi_j=w_{j+1}/w_1$ for $j=0,1,2$, so that $(1,\chi_1,\chi_2)$ is the jet of $\psi(P,\cdot)/\psi(P,x)$ at $x$. Since $w$ has no zeros, $\chi_j$ is meromorphic on the affine curve with poles bounded by the zero divisor $\Dd(x)$ of $w_1$. The columns of $\adj(y-J)$ are multiples of $w$, so $\chi_j=[\adj(y-J)]_{j+1,3}/[\adj(y-J)]_{13}$, and these entries are homogeneous of the weights $2g$, $2g+1$, $2g+2$; as in the proof of Theorem~\ref{thm:diff}(i), $\chi_j=\zeta^j(1+O(\zeta^{-1}))$ at $P_\infty$. So the $k+1$ functions $z^a\chi_j$ with $3a+j\le k$ have different pole orders at $P_\infty$; they are linearly independent elements of $\mathcal L(\Dd(x)+kP_\infty)$, and every nonzero combination of them has a pole or a nonzero value at $P_\infty$. By Theorem~\ref{thm:diff}(iii), $\deg\Dd(x)=g$.
 For $k\ge g-1$ the Riemann--Roch theorem therefore gives dimension $k+1$, so these functions
 are a basis. A function with poles bounded by $\Dd(x)$ and a zero at $P_\infty$ must then vanish.
-Hence $\dim\mathcal L(\Dd(x))\le1$, that is, $\Dd(x)$ is nonspecial. Finally, $\sigma(u)=0$ exactly when $u=u(\Dd'+P_\infty)$ with $\Dd'$ effective of degree $g-1$ (as in the proof of Theorem~\ref{thm:class}(ii)); if $u(\Dd(x))$ were of this form, a function with divisor $\Dd'+P_\infty-\Dd(x)$ would contradict what was just shown. The argument uses only $J$ at the point $x$ and works for $L_p$ of any order, with $\chi_0,\dots,\chi_{p-1}$ and $z^a\chi_j$, $pa+j\le k$. It is the familiar statement that the divisor of the Baker--Akhiezer function of an operator is nonspecial; we did not find this proof in a source read here, so it is given in full. In particular $\sigma(u(x))$ has no zeros at real $x$, as it must: at a zero $\wp_{11}(u(x))=-\partial_x^2\log\sigma(u(x))$ would have a pole, while $F_m$ and $\alpha_m$ are finite.
+Hence $\dim\mathcal L(\Dd(x))\le1$, that is, $\Dd(x)$ is nonspecial. Finally, $\sigma$ is the theta function translated by the Riemann constant times a nowhere vanishing exponential, and the Abel image of $P_\infty$ is zero, so $\sigma(u)=0$ exactly when $u=u(\Dd'+P_\infty)$ with $\Dd'$ effective of degree $g-1$; if $u(\Dd(x))$ were of this form, a function with divisor $\Dd'+P_\infty-\Dd(x)$ would contradict what was just shown. The argument uses only $J$ at the point $x$ and works for $L_p$ of any order, with $\chi_0,\dots,\chi_{p-1}$ and $z^a\chi_j$, $pa+j\le k$. It is the familiar statement that the divisor of the Baker--Akhiezer function of an operator is nonspecial; we give the short proof in full.
 
 \emph{Second formula.} By \eqref{eq:beta} and the normalization, $G_my-\beta_m-\varphi_{2g+1}$ is a combination of the $\varphi_k$. Let $(a_{ij})=\adj(y-J)$. Since $\adj(y-J)'=[U,\adj(y-J)]$, we have $a_{13,x}=a_{23}-a_{12}$. On $\Dd(x)$ the first row of $\adj(y-J)$ vanishes, so there
 \[
 2(G_my-\beta_m)=a_{12}+a_{23}=a_{13,x}=-\sum_k\wp_{11k}(u(x))\,\varphi_k
 \]
-by \eqref{eq:main1}. With \eqref{eq:R2} this shows that $2(G_my-\beta_m)-2\varphi_{2g+1}+\sum_k\wp_{2k}\varphi_k$ vanishes on $\Dd(x)$, and we conclude as before.
+by \eqref{eq:main1}. With \eqref{eq:R2} this shows that $2(G_my-\beta_m)-2\varphi_{2g+1}+\sum_k\wp_{2k}\varphi_k$ vanishes on $\Dd(x)$. As for the first formula, it is a combination of the $\varphi_k$, so it gives a holomorphic differential vanishing on the nonspecial divisor $\Dd(x)$, and it is zero.
 
 \emph{The potentials.} Compare coefficients in \eqref{eq:main1} and \eqref{eq:main2}. If $m=3n+1$, the coefficient of $z^{n-1}y$ in \eqref{eq:main1} gives $\tfrac13q_1+c=-\wp_{11}$ and \eqref{eq:S} gives $s=-3c$, where $c$ is the integration constant. The coefficient of $z^{n-1}y$ in \eqref{eq:main2} gives $\tfrac13q_0+d=-\tfrac12\wp_{12}$, and the coefficient $3d$ of $z^{m-1}$ in $T_m$ is zero. If $m=3n+2$, the coefficient of $z^{2n}$ in \eqref{eq:main1} gives $\tfrac13q_1=-\wp_{11}$, and that of $z^{n-1}y$ gives $\tfrac23q_0+c=-\wp_{12}$, where again $3c$ is the coefficient of $z^{m-1}$ in $T_m$ and vanishes.
 \end{proof}
@@ -775,6 +774,111 @@ same normalized polynomials $z(z-1)$ and $2zy$ by interpolation.
 Their determinant in $1,y$ is $2z^2(z-1)$, but all three points over zero
 solve both equations. The vanishing on $D$ proved before
 Theorem~\ref{thm:sigma} is all that its proof requires.
+
+\subsection*{A trace formula without spatial derivatives}
+
+In Example~2 of \cite[pp.~1661--1662]{Br02}, Brezhnev asks for a compact
+expression for the constant coefficient $v$ of $\partial^3+u\partial+v$
+in terms of the divisor coordinates alone. Here $u=q_1$ and
+$v=q_0+q_{1,x}/2$. Combining the first inversion polynomial with the first
+trace identity of \cite[Lemma~6.5]{DGU1} gives such an expression.
+For the other coefficient, Brezhnev \cite[(15)]{Br10} gives a rational
+formula for $u$ in the two divisor coordinates without derivatives, for the
+genus-four reduction $\partial^3+u\partial-\frac12u_x$.
+We keep the integration constants since the origin of the $z$-coordinate
+matters.
+
+\begin{corollary}\label{cor:divisortrace}
+Suppose $m=3n+\varepsilon$, $n\ge1$, and the curve is nonsingular.
+Use the trace-free monic normalization of Section~\ref{sec:bsq}.
+Write $M=\sum_{P}\Dd(x)(P)z(P)$ and let $R=F_my+\alpha_m$ be the
+first inversion polynomial. Denote the coefficients of $z^{n-1}$ in
+$F_m,G_m$ by $f_1,g_1$, respectively.
+\begin{enumerate}
+\item[(i)] For $\varepsilon=1$ write $g_1=q_0/3+d_1$ and set
+$B=[z^{2n-1}]R$. Then
+\[
+ v=6B+3M-3d_1.
+\]
+\item[(ii)] For $\varepsilon=2$ write $h=[z^n]G_m$ and
+$f_1=(2q_0+hq_1)/3+c_1$. Set $A=[z^{2n}]R$ and
+$B=[z^{n-1}y]R$. Then
+\[
+ v=6(B-hA)+3M+3h^3+3c_1.
+\]
+\end{enumerate}
+Here $d_1,h,c_1$ are the fixed constants of the recursion in
+\cite[(5.2)--(5.4)]{DGU1}. The formulas include coincident projections
+and ramification, with divisor multiplicities.
+\end{corollary}
+
+\begin{proof}
+The leading monomial of $R$ is $z^{2n}$ in (i) and $z^ny$ in (ii).
+All other terms have weight at most $2g-2$, with $g=m-1$.
+They are determined by requiring $R$ to vanish on $\Dd(x)$ with its
+multiplicities. Indeed the difference of two such polynomials times
+$dz/\cF_y$ would be a holomorphic differential vanishing on the
+nonspecial divisor, as in the proof of Theorem~\ref{thm:sigma}.
+Thus the indicated coefficients require only linear interpolation
+in local parameters.
+
+For clarity the first trace identities \cite[(6.60)--(6.61)]{DGU1} are
+\[
+ M=\tfrac16q_{1,x}-q_0+
+ \begin{cases}
+ -3d_1,&\varepsilon=1,\\
+ h^3-3c_1,&\varepsilon=2 .
+ \end{cases}
+\]
+They continue to hold with multiplicities by Theorem~\ref{thm:diff}(iii).
+Indeed, put $F=F_m$ and $W=G_m-F_x/2$. Then
+$\Delta=W^2J_{23}+WF(J_{33}-J_{22})-F^2J_{32}$ by \eqref{eq:krylov}.
+Its two highest coefficients give the displayed identities by
+$J_{23}=G_m+F_x/2$, $J_{33}-J_{22}=G_{m,x}+F_{xx}/2$ and
+\[
+ J_{32}=(z-q_0-q_{1,x}/6)F-q_1G_m-q_1 F_x/6-F_{xxx}/6-G_{m,xx}.
+\]
+In (i), $G_m$ is monic of degree $n$ and $\deg F_m\le n-1$, so
+\eqref{eq:alpha} gives $B=2g_1$. In (ii), $F_m$ is monic of degree $n$
+and $\deg G_m\le n$, giving $A=h^2+q_1/3$ and $B=f_1$.
+Eliminating $q_{1,x}$ and $q_0$ gives the two assertions.
+\end{proof}
+
+In Brezhnev's example $m=4$ and the commuting bundle is three times
+\eqref{eq:P} with $F=u/3$, $G=z+q_0/3+c/3$. Thus his coordinates are
+$(\gamma_k,\mu_k)=(z_k,3y_k)$. Write
+$R=z^2+Bz+(u/9)\mu+C_0$. When the three projections are distinct,
+interpolate $\mu_k=a\gamma_k^2+b\gamma_k+d$. Then $a=-9/u$,
+$b/a=B$, and
+\[
+ v=6b/a+3(\gamma_1+\gamma_2+\gamma_3)-c.
+\]
+The leading sign agrees with \cite[p.~4]{Br01} and the interpolation
+sum for $9/u$ in \cite[p.~1662]{Br02}. The preceding display for $\mu_k$
+in the latter prints the opposite leading sign. The formula using $B$
+still works at $u=0$, when interpolation of $\mu$ as a function of $z$
+can fail.
+
+The extra sum $M$ cannot in general be dropped, even if the curve is known.
+On $y^3-y=z^4-z$ as in the example after Proposition~\ref{prop:invfibre}, take the two divisors
+\[
+ (0,0)+(0,1)+(1,1),\qquad (1,0)+(1,1)+(0,1).
+\]
+Evaluation of $1,z,y$ is invertible in each case, so both are nonspecial
+and Theorem~\ref{thm:ivp} realizes them. Both give $R=z(z-1)$ by
+interpolation. Here $d_1=0$ since $T_4$ has no cubic term.
+The two sums $M$ are $1$ and $2$, so $v$ is respectively $-3$ and $0$.
+
+Even the pair $(R,M)$ does not determine its own $x$-derivative.
+Take $(0,0)+(0,s)+(1,s)$ for $s=\pm1$. Again both divisors are
+nonspecial, with $R=z(z-1)$ and $M=1$. Thus $F=0$, $G=z-1/2$
+and $F_x=q_{1,x}/3=-1$ by the first trace identity.
+Since $J_{12}=z$, at $z=0$ the omitted eigenvalue is $J_{11}=-s$,
+while at $z=1$ the eigenvector for $s$ has its first two entries zero,
+so $J_{33}=s$. The row recursion gives $J_{11}=F_{xx}/6-G_x$
+and $J_{33}=F_{xx}/6+G_x$, hence $F_{xx}=0$ and $G_x=s$.
+Consequently \eqref{eq:alpha} and the trace identity give
+$R_x=s(2z-1)-y$ and $M_x=-3s$.
 
 \section{The time-dependent hierarchy}\label{sec:hier}
 In \cite{DGU2} the algebro-geometric solutions of the stationary equations and of the time-dependent flows are written with the Riemann theta function. In terms of $\sigma$ the same solutions have a shorter form, in which every constant is a polynomial in the coefficients of the curve. Here $m\ge2$, $3\nmid m$, $T_m$ is monic of degree $m$ with zero coefficient at $z^{m-1}$,
@@ -968,118 +1072,13 @@ F_2\,y+\alpha_2=\wp(v)-\wp(x+c),\qquad \Omega(x)=\bigl(\wp(v)-\wp(x+c)\bigr)\,dv
 \]
 The zeros $v=\pm(x+c)$ are the divisors $\Dd(x)$ and $\Dd^*(x)$. If the cubic $y^3+s_0y-t_0$ has three real roots, the curve has $g+1=2$ ovals. Then $c$ equal to the imaginary half-period puts the point of $\Dd(x)$ on the finite oval, and $q_1$ is real and bounded; for $c=0$ it is real with double poles. This is the case $g=1$ of Theorems~\ref{thm:real} and~\ref{thm:class} below.
 
-\subsection*{A trace formula without spatial derivatives}
-
-In Example~2 of \cite[pp.~1661--1662]{Br02}, Brezhnev asks for a compact
-expression for the constant coefficient $v$ of $\partial^3+u\partial+v$
-in terms of the divisor coordinates alone. Here $u=q_1$ and
-$v=q_0+q_{1,x}/2$. Combining the first inversion polynomial with the first
-trace identity of \cite[Lemma~6.5]{DGU1} gives such an expression.
-For the other coefficient, Brezhnev \cite[(15)]{Br10} gives a rational
-formula for $u$ in the two divisor coordinates without derivatives, for the
-genus-four reduction $\partial^3+u\partial-\frac12u_x$.
-We keep the integration constants since the origin of the $z$-coordinate
-matters.
-
-\begin{corollary}\label{cor:divisortrace}
-Suppose $m=3n+\varepsilon$, $n\ge1$, and the curve is nonsingular.
-Use the trace-free monic normalization of Section~\ref{sec:bsq}.
-Write $M=\sum_{P}\Dd(x)(P)z(P)$ and let $R=F_my+\alpha_m$ be the
-first inversion polynomial. Denote the coefficients of $z^{n-1}$ in
-$F_m,G_m$ by $f_1,g_1$, respectively.
-\begin{enumerate}
-\item[(i)] For $\varepsilon=1$ write $g_1=q_0/3+d_1$ and set
-$B=[z^{2n-1}]R$. Then
-\[
- v=6B+3M-3d_1.
-\]
-\item[(ii)] For $\varepsilon=2$ write $h=[z^n]G_m$ and
-$f_1=(2q_0+hq_1)/3+c_1$. Set $A=[z^{2n}]R$ and
-$B=[z^{n-1}y]R$. Then
-\[
- v=6(B-hA)+3M+3h^3+3c_1.
-\]
-\end{enumerate}
-Here $d_1,h,c_1$ are the fixed constants of the recursion in
-\cite[(5.2)--(5.4)]{DGU1}. The formulas include coincident projections
-and ramification, with divisor multiplicities.
-\end{corollary}
-
-\begin{proof}
-The leading monomial of $R$ is $z^{2n}$ in (i) and $z^ny$ in (ii).
-All other terms have weight at most $2g-2$, with $g=m-1$.
-They are determined by requiring $R$ to vanish on $\Dd(x)$ with its
-multiplicities. Indeed the difference of two such polynomials times
-$dz/\cF_y$ would be a holomorphic differential vanishing on the
-nonspecial divisor, as in the proof of Theorem~\ref{thm:sigma}.
-Thus the indicated coefficients require only linear interpolation
-in local parameters.
-
-For clarity the first trace identities \cite[(6.60)--(6.61)]{DGU1} are
-\[
- M=\tfrac16q_{1,x}-q_0+
- \begin{cases}
- -3d_1,&\varepsilon=1,\\
- h^3-3c_1,&\varepsilon=2 .
- \end{cases}
-\]
-They continue to hold with multiplicities by Theorem~\ref{thm:diff}(iii).
-Indeed, put $F=F_m$ and $W=G_m-F_x/2$. Then
-$\Delta=W^2J_{23}+WF(J_{33}-J_{22})-F^2J_{32}$ by \eqref{eq:krylov}.
-Its two highest coefficients give the displayed identities by
-$J_{23}=G_m+F_x/2$, $J_{33}-J_{22}=G_{m,x}+F_{xx}/2$ and
-\[
- J_{32}=(z-q_0-q_{1,x}/6)F-q_1G_m-q_1 F_x/6-F_{xxx}/6-G_{m,xx}.
-\]
-In (i), $G_m$ is monic of degree $n$ and $\deg F_m\le n-1$, so
-\eqref{eq:alpha} gives $B=2g_1$. In (ii), $F_m$ is monic of degree $n$
-and $\deg G_m\le n$, giving $A=h^2+q_1/3$ and $B=f_1$.
-Eliminating $q_{1,x}$ and $q_0$ gives the two assertions.
-\end{proof}
-
-In Brezhnev's example $m=4$ and the commuting bundle is three times
-\eqref{eq:P} with $F=u/3$, $G=z+q_0/3+c/3$. Thus his coordinates are
-$(\gamma_k,\mu_k)=(z_k,3y_k)$. Write
-$R=z^2+Bz+(u/9)\mu+C_0$. When the three projections are distinct,
-interpolate $\mu_k=a\gamma_k^2+b\gamma_k+d$. Then $a=-9/u$,
-$b/a=B$, and
-\[
- \boxed{\,v=6b/a+3(\gamma_1+\gamma_2+\gamma_3)-c\,}.
-\]
-The leading sign agrees with \cite[p.~4]{Br01} and the interpolation
-sum for $9/u$ in \cite[p.~1662]{Br02}. The preceding display for $\mu_k$
-in the latter prints the opposite leading sign. The formula using $B$
-still works at $u=0$, when interpolation of $\mu$ as a function of $z$
-can fail.
-
-The extra sum $M$ cannot in general be dropped, even if the curve is known.
-On $y^3-y=z^4-z$ as in the example after Proposition~\ref{prop:invfibre}, take the two divisors
-\[
- (0,0)+(0,1)+(1,1),\qquad (1,0)+(1,1)+(0,1).
-\]
-Evaluation of $1,z,y$ is invertible in each case, so both are nonspecial
-and Theorem~\ref{thm:ivp} realizes them. Both give $R=z(z-1)$ by
-interpolation. Here $d_1=0$ since $T_4$ has no cubic term.
-The two sums $M$ are $1$ and $2$, so $v$ is respectively $-3$ and $0$.
-
-Even the pair $(R,M)$ does not determine its own $x$-derivative.
-Take $(0,0)+(0,s)+(1,s)$ for $s=\pm1$. Again both divisors are
-nonspecial, with $R=z(z-1)$ and $M=1$. Thus $F=0$, $G=z-1/2$
-and $F_x=q_{1,x}/3=-1$ by the first trace identity.
-Since $J_{12}=z$, at $z=0$ the omitted eigenvalue is $J_{11}=-s$,
-while at $z=1$ the eigenvector for $s$ has its first two entries zero,
-so $J_{33}=s$. The row recursion gives $J_{11}=F_{xx}/6-G_x$
-and $J_{33}=F_{xx}/6+G_x$, hence $F_{xx}=0$ and $G_x=s$.
-Consequently \eqref{eq:alpha} and the trace identity give
-$R_x=s(2z-1)-y$ and $M_x=-3s$.
-
-\section{Real solutions}\label{sec:real}
+\section{Real solutions and the conjectures of Bernatska and Skrypnyk}\label{sec:real}
 
 \subsection*{Real bounded solutions}
 Equation \eqref{eq:bsq} is the form of the Boussinesq equation studied in \cite{BS}. Bernatska and Skrypnyk report in \cite{BS} that they found only singular solutions among the real ones, and leave the construction of bounded real solutions as an open problem. Real-valued solutions of genus three were given by Matveev and Smirnov \cite{MS} in 1987, for the same equation up to scaling and for the curve $w^4=\prod_{k=1}^4(\lambda-E_k)$ with real $E_k$. For this curve the theta function reduces to one-dimensional ones. They do not discuss whether the solutions are bounded; we return to this after Theorem~\ref{thm:class}. For the KP equation with real $x$, $y$, $t$ (KP-II) the corresponding problem was solved by Dubrovin and Natanzon \cite[the theorem in the introduction, parts 1$^\circ$ to 4$^\circ$, and Section 2]{DN}: the real smooth solutions come from curves with $g+1$ ovals, with a phase that is purely imaginary in a basis whose $a$-cycles are the ovals that do not contain $P_\infty$. Solutions of \eqref{eq:bsq} are solutions of KP-II that do not depend on the third time, so the following theorem can also be obtained from \cite{DN}. The argument is short for our curves, and we give it in full.
 
 \begin{theorem}\label{thm:real}
-Let $\cF(z,y)=y^3+S(z)y-T(z)$ with $m\ge2$ and $\gcd(3,m)=1$ have real coefficients and define a nonsingular curve of genus $g=m-1$, with the coefficient of $z^{m-1}$ in $T$ equal to zero. Suppose that its real points form $g+1$ ovals, one through $P_\infty$ and $g$ others, $\Gamma_1,\dots,\Gamma_g$. Let $\Dd_0=P_1+\dots+P_g$ with $P_i\in\Gamma_i$. Then the solution $q_1(x,t)$, $q_0(x,t)$ of the flow $t=t_2$ with $\Dd(0,0)=\Dd_0$ is real analytic, bounded and quasi-periodic on $\R^2$.
+Let $\cF(z,y)=y^3+S(z)y-T(z)$ with $m\ge2$ and $3\nmid m$ have real coefficients and define a nonsingular curve of genus $g=m-1$, with the coefficient of $z^{m-1}$ in $T$ equal to zero. Suppose that its real points form $g+1$ ovals, one through $P_\infty$ and $g$ others, $\Gamma_1,\dots,\Gamma_g$. Let $\Dd_0=P_1+\dots+P_g$ with $P_i\in\Gamma_i$. Then the solution $q_1(x,t)$, $q_0(x,t)$ of the flow $t=t_2$ with $\Dd(0,0)=\Dd_0$ is real analytic, bounded and quasi-periodic on $\R^2$.
 \end{theorem}
 
 \begin{proof}
@@ -1181,7 +1180,7 @@ $8.99\cdot10^7$, $8.53\cdot10^8$ for $m=4,5,7,8,10,11$, computed from the exact 
 $m=5$ the curves just beyond $\varepsilon_0$ have fewer compact ovals, so there the bound is sharp. As a check, for the roots
 $t_k=k$ and $\varepsilon=\frac1{100}$ we verified in exact arithmetic, for $m=4,5,7,8,10,11$, that $\cF$, $\cF_z$, $\cF_y$ have no common zero and that the real points form $g$ ovals and the branch through $P_\infty$. For the count, an oval lies over an interval on which the discriminant $-4S^3-27T^2$ is positive exactly when the same pair of real roots in $y$ merges at both ends, and this is decided by the sign of $ST$ at the real roots of the discriminant. The same exact certificate was obtained for $m=13,14,16,17,19,20$, with $\varepsilon=10^{-4},10^{-2},10^{-4},10^{-10},10^{-12},10^{-14}$ (chosen by a floating-point pre-screen; for $m=17,19,20$ the bound is $\varepsilon_0=2.6\cdot10^{20}$, $3.4\cdot10^{25}$, $6.2\cdot10^{26}$). Part (i) was tested in the same way for all $m\le20$ and two choices of the $t_k$.
 
-That real curves with the maximal number of ovals exist is not new. According to Mikhalkin and Rullg{\aa}rd \cite{MR}, a theorem of Harnack, Itenberg and Viro states that Harnack curves, which by definition have $g+1$ real components, exist for every convex lattice polygon as Newton polygon; here the polygon is the triangle with vertices $(0,0)$, $(m,0)$, $(0,3)$, and the term in $y^2$ is removed by a shift of $y$. We know this statement only from \cite{MR} and have not consulted the original papers. Proposition~\ref{prop:mcurves} gives such curves by formulas.
+That real curves with the maximal number of ovals exist is not new. According to Mikhalkin and Rullg{\aa}rd \cite{MR}, a theorem of Harnack, Itenberg and Viro states that Harnack curves, which by definition have $g+1$ real components, exist for every convex lattice polygon as Newton polygon; here the polygon is the triangle with vertices $(0,0)$, $(m,0)$, $(0,3)$, and the term in $y^2$ is removed by a shift of $y$. Proposition~\ref{prop:mcurves} gives such curves by formulas.
 
 For $m=3n+2$ the coefficient $s_*$ of $z^{2n+1}$ in $S$ has weight one. In \eqref{eq:ratcurve} it is $-3$ times the coefficient of $z^n$ in $\beta$, which is $\Lambda_0|\omega(0)|+\sum_i\Lambda_i|\omega(-\eta_i)|>0$. So this construction gives $s_*<0$ and never $s_*=0$, and by Proposition~\ref{prop:sstar} below no construction can give $s_*=0$. Theorem~\ref{thm:real} does not need $s_*=0$.
 
@@ -1223,10 +1222,10 @@ Bernatska and Skrypnyk state three conjectures on real curves in Section 6 of th
 \noindent\emph{Conjecture 2.} It states that there are $2^g$ subspaces $\varpi+\R^g$, where $\varpi$ is half of an imaginary period, on which $\wp_{ij}$ and $\wp_{ijl}$ are real and have poles, and that on $i\R^g$ the $\wp_{ij}$ are real and the $\wp_{ijl}$ imaginary. The statements on reality are true. Since the curve is real, $\overline{\sigma(u)}=\sigma(\bar u)$. So for $s\in\R^g$, $\overline{\wp_{ij}(s+\varpi)}=\wp_{ij}(s-\varpi)=\wp_{ij}(s+\varpi)$, because $2\varpi$ is a period, and the same holds for $\wp_{ijl}$. Also $\overline{\wp_{ij}(is)}=\wp_{ij}(-is)=\wp_{ij}(is)$, while $\wp_{ijl}$ is odd. For $r\le g$ every such real translate contains a pole of $\wp_{11}$ by the transverse zero in the proof of Theorem~\ref{thm:class}(iii). For $r=g+1$ there is a pole-free translate. By Theorem~\ref{thm:class} only $2^{r-1}$ of the subspaces are different modulo periods, and exactly one of these has no poles if $r=g+1$. The corresponding solutions are those of Theorem~\ref{thm:real}. Bernatska and Skrypnyk treat two curves of genus three numerically, and all real solutions they found have poles. The number of ovals is $r=1$ for the first curve and $r=2$ for the second, so both examples have zeros on every real component. Theorem~\ref{thm:class} does not by itself force a particular orbit to hit a zero.
 
 \medskip
-\noindent\emph{Conjecture 3.} It states that the solution with $u=(x,t,0,\dots,0)+u[K]$ is bounded, where $u[K]$ is the half-period given by the vector of Riemann constants in a homology basis. The solution need not be real.
+\noindent\emph{Preprint Conjecture 3.} It states that the solution with $u=(x,t,0,\dots,0)+u[K]$ is bounded, where $u[K]$ is the half-period given by the vector of Riemann constants in a homology basis. The solution need not be real.
 
 \begin{proposition}\label{prop:conj}
-Let $r=g+1$, and choose the homology basis so that $a_i=\Gamma_i$ and complex conjugation maps $b_i$ to $-b_i$. Then $\sigma$ has no zeros on $u[K]+\R^g$. So Conjecture 3 of \cite{BS} holds in this case, and the solution is one of those in Theorem~\ref{thm:real}.
+Let $r=g+1$, and choose the homology basis so that $a_i=\Gamma_i$ and complex conjugation maps $b_i$ to $-b_i$. Then $\sigma$ has no zeros on $u[K]+\R^g$. So preprint Conjecture 3 of \cite{BS} holds in this case, and the solution is one of those in Theorem~\ref{thm:real}.
 \end{proposition}
 
 \begin{proof}
@@ -1242,7 +1241,7 @@ Without a condition on the ovals the conjecture fails. Take the first example in
 y^3-(8z+238)\,y=z^4-192z^2-836z+680,
 \]
 with $r=1$. We prove that \emph{for every symplectic basis with purely imaginary
-$a$-periods, the solution in Conjecture 3 has a pole}. This quantifier concerns
+$a$-periods, the solution in preprint Conjecture 3 has a pole}. This quantifier concerns
 the period convention in their Conjecture 1. We first give one basis explicitly.
 
 \emph{The cycles.} From $z_0=1/2+3i$ draw eight paths via $c+2i$ to $c+i/8$, with
@@ -1266,7 +1265,7 @@ Take as $a$-cycles and then $b$-cycles, in order,
   C_4-C_3+C_5,\quad C_4-C_3+C_5+C_6,\quad C_3-C_1 .
 \]
 
-Here is the intersection check in \texttt{check\_conjecture3\_certified.py}.
+The intersection numbers are computed as follows.
 Separate the two sides of each stem slightly. At each lift of $z_0$ the
 counterclockwise order is outgoing then returning for each loop in increasing
 order of $c$. For two cycles let $p_i,q_i$ be their signed outward counts
@@ -1347,70 +1346,21 @@ inside the circle. At $t=t_*$ the function of $x$ is not identically
 zero since this line meets the circle. A zero of order $k\ge1$ therefore
 gives $q_1=-3k(x-x_*)^{-2}+O(1)$ on that line.
 
-Independently, Z.~He \cite{He} has shown that Conjecture 3 of \cite{BS} fails on the curve $w^3-3w=(z^2-A)^2$ for suitable $A>\sqrt2$, which has three ovals, with a homology basis chosen in the construction. There the solution is unbounded without passing through a pole: the closure of the line contains a zero of $\theta$. Both mechanisms are governed by one compact torus. Since the curve is real, the periods in $\R^g$ form a lattice $\Lambda_\R$ of rank $g$, so $T_K=(u[K]+\R^g)/\Lambda_\R$ is a compact real torus, and the solution of Conjecture 3 is $3\,\partial_x^2\log\sigma$ along the plane $u[K]+\R(1,0,\dots,0)+\R(0,1,0,\dots,0)$ in it.
+Independently, Z.~He \cite{He} has shown that preprint Conjecture 3 of \cite{BS} fails on the curve $w^3-3w=(z^2-A)^2$ for suitable $A>\sqrt2$, which has three ovals, with a homology basis chosen in the construction. There the solution is unbounded without passing through a pole: the closure of the line contains a zero of $\theta$. Both mechanisms are governed by one compact torus. Since the curve is real, the periods in $\R^g$ form a lattice $\Lambda_\R$ of rank $g$, so $T_K=(u[K]+\R^g)/\Lambda_\R$ is a compact real torus, and the solution of preprint Conjecture 3 is $3\,\partial_x^2\log\sigma$ along the plane $u[K]+\R(1,0,\dots,0)+\R(0,1,0,\dots,0)$ in it.
 
 \begin{proposition}\label{prop:torus}
-If $\sigma$ has no zeros on $u[K]+\R^g$, the solution of Conjecture 3 is bounded and real analytic on $\R^2$. If $\sigma$ has a zero $w\in u[K]+\R^g$ with $\partial_{u_1}\sigma(w)\ne0$, and the plane is dense in $T_K$, the solution is unbounded on the set where it is finite.
+If $\sigma$ has no zeros on $u[K]+\R^g$, the solution of preprint Conjecture 3 is bounded and real analytic on $\R^2$. If $\sigma$ has a zero $w\in u[K]+\R^g$ with $\partial_{u_1}\sigma(w)\ne0$, and the plane is dense in $T_K$, the solution is unbounded on the set where it is finite.
 \end{proposition}
 
 \begin{proof}
 The functions $\wp_{ij}$ are periodic, so in the first case $\wp_{11}$ is continuous on the compact set $T_K$. In the second case $\wp_{11}(w+s\mathbf e_1)=s^{-2}+O(1)$ for small real $s\ne0$, and by density the plane passes arbitrarily close to each of these points, where $\wp_{11}$ is continuous.
 \end{proof}
 
-The density holds unless an integer linear form on $\Lambda_\R$ vanishes on the plane, which is a countable set of conditions. For the second curve of \cite{BS}, with $r=2$, a numerical search found no zeros on $u[K]+\R^3$. So, as far as that search goes, Conjecture 3 holds for this curve, and the solution is bounded.
+The density holds unless an integer linear form on $\Lambda_\R$ vanishes on the plane, which is a countable set of conditions. For the second curve of \cite{BS}, with $r=2$, a numerical search found no zeros on $u[K]+\R^3$. So, as far as that search goes, preprint Conjecture 3 holds for this curve, and the solution is bounded.
 
-\emph{The journal version.} In the published version of \cite{BS}, Section VI states four conjectures. Conjecture 3 above is Conjecture 4 there, in a stronger form: for $\varpi=u[K]$ neither $\varpi+\R^g$ nor $\varpi+i\R^g$ contains a singular point of $\wp_{ij}$ or $\wp_{ijk}$. The counterexample above contradicts it, since at the zeros of $\theta$ found there $\wp_{11}$ is singular, as shown above. Its Conjecture 2 no longer says that the functions have poles on these subspaces; the statement on singular half-periods is now part of its Conjecture 1. The first example and all its printed numbers are the same in both versions.
+\emph{The journal version.} In the published version of \cite{BS}, Section VI states four conjectures. Preprint Conjecture 3 is Conjecture 4 there, in a stronger form: for $\varpi=u[K]$ neither $\varpi+\R^g$ nor $\varpi+i\R^g$ contains a singular point of $\wp_{ij}$ or $\wp_{ijk}$. The counterexample above contradicts it, since at the zeros of $\theta$ found there $\wp_{11}$ is singular, as shown above. Its Conjecture 2 no longer says that the functions have poles on these subspaces; the statement on singular half-periods is now part of its Conjecture 1. The first example and all its printed numbers are the same in both versions.
 
 The counting question of journal Conjecture 3 is settled in Proposition~\ref{prop:count} at the end of this section.
-
-\subsection*{Curves with $s_*=0$}
-For $m=3n+2$ the construction of Proposition~\ref{prop:mcurves} gives $s_*<0$, and the real symmetry $(z,y)\mapsto(-z,(-1)^my)$ of the family changes the sign of $s_*$, so curves with $g+1$ ovals occur for both signs. They do not occur for $s_*=0$.
-
-\begin{proposition}\label{prop:sstar}
-Let $m=3n+2$ with $n\ge1$, and $s_*=0$, that is, $\deg S\le2n$. Then the real points of a nonsingular curve $y^3+S(z)\,y=T(z)$ of the family form at most $g$ ovals, one of them through $P_\infty$: at most $3n$ of them are compact in the affine plane.
-\end{proposition}
-
-\begin{proof}
-As in the paragraph after the proof of Proposition~\ref{prop:mcurves}, the number of ovals is locally constant on the set of nonsingular curves, and $\deg S\le2n$ is kept by small perturbations. Indeed with $u=1/z$, $Y=u^{n+1}y$ the equation at infinity is
-\[
- Y^3+u^{2n+2}S(1/u)Y-u^{3n+3}T(1/u)=0.
-\]
-At $(u,Y)=(0,0)$ its $u$-derivative is $-1$, and the fibre $u=0$ meets the curve there with multiplicity three throughout this family. Thus no component can be lost at infinity under a small perturbation. We may assume $\deg S=2n$, with simple roots disjoint from those of $T$. Let $D=-4S^3-27T^2$. Over a zero of $D$ the double root of $y^3+Sy-T$ is $y_0=3T/(2S)$, since $\cF(y_0)=-TD/(8S^3)$ and $\cF_y(y_0)=-D/(4S^2)$.
-
-\emph{Ovals and critical points.} All real zeros of $D$ are simple since there $S,T\ne0$ and $D'=54T\cF_z(z,3T/(2S))\ne0$. Where $S\ge0$ we have $D<0$, so the compact ovals lie over $\{S<0\}$. Let $C$ be a component of $\{S<0\}$, and on $C$ let $R=T/|S|^{3/2}$, so that $D>0$ exactly where $|R|<c_0=2/\sqrt{27}$. $R$ tends to $\pm\infty$ at the ends of $C$. By the oval count after Proposition~\ref{prop:mcurves}, a compact oval lies over an interval $J$, a component of $\{|R|<c_0\}$ with closure in $C$, at whose two ends $y_0$ has the same sign; that is, $R=c_0$ at both ends or $R=-c_0$ at both ends. So $R$ has a critical point in $J$. Let $J$, $J'$ belong to two neighboring ovals in $C$, and let $b$ be the right end of $J$ and $a'$ the left end of $J'$. If $R(b)=c_0$, then $R\ge c_0$ just to the right of $b$, and $R(a')=\pm c_0$, so $R$ has an interior maximum on $[b,a']$; the case $R(b)=-c_0$ is the same with a minimum. So if $C$ holds $N$ ovals and $R$ has $k$ critical points on $C$, then $k\ge2N-1$. If $k=2N-1$, each oval contains exactly one critical point, and these critical points and the separating ones alternate; so the critical points in the ovals are all minima or all maxima, $R$ tends to $+\infty$ at both ends of $C$ in the first case and to $-\infty$ in the second, and the ovals lie at the level $+c_0$ in the first case and $-c_0$ in the second.
-
-On $C$, $R'=-W/(2|S|^{5/2})$ with $W=2T'S-3TS'$. If $\deg S=2n$, the leading coefficient of $W$ is four times that of $S$, so $\deg W\le5n+1$ in any case. The set $\{S<0\}$ has at most $n+1$ components, so the number of compact ovals is at most $\frac12(5n+1+n+1)=3n+1$.
-
-\emph{Equality.} Suppose that there are $3n+1$ compact ovals. Then $S$ has $2n$ simple real roots and a negative leading coefficient, $\{S<0\}$ has $n+1$ components, $k=2N-1$ on each of them, and $W$ has $5n+1$ real simple roots, all in $\{S<0\}$. Let $I_1,\dots,I_n$ be the closures of the bounded intervals on which $S>0$, and let $\mathcal O=\mathbb C\setminus(I_1\cup\dots\cup I_n)$. Each $I_j$ contains two roots of $S$, so $(-S)^{1/2}$ has a branch on $\mathcal O$ that is positive to the right of all roots, and $\hat R=T/(-S)^{3/2}$ is analytic on $\mathcal O$, with $\hat R(z)=\ell z^2(1+O(z^{-1}))$, $\ell>0$. On each component of $\{S<0\}$, $\hat R=\pm R$ is real, $|\hat R|=|R|$, and the conclusions of the first step hold for $\hat R$ in place of $R$. On the upper side of $I_j$, $\hat R=iV$ with $V$ real, and on the lower side $\hat R=-iV$, where $V=\pm T/S^{3/2}$ and $V'=\pm W/(2S^{5/2})$. As $W$ has no zero on $I_j$, $V$ is strictly monotone there. Near an end $r$ of $I_j$, $\hat R=A(z-r)^{-3/2}(1+O(z-r))$ with $A\ne0$, so the limit of $V$ at the right end of $I_j$ is $+\infty$ exactly when $\hat R\to+\infty$ on the component to the right of $I_j$, and the limit at the left end is $-\infty$ exactly when $\hat R\to+\infty$ on the component to the left. By monotonicity, $\hat R$ tends to infinity with the same sign on the two components that border $I_j$. As $\hat R\to+\infty$ at $+\infty$, and $\hat R$ has the same limit at both ends of each component, $\hat R\to+\infty$ at every end of every component. So every compact oval lies at the level $\hat R=c_0$, and $\hat R-c_0$ has at least $2(3n+1)$ zeros in $\mathcal O$.
-
-\emph{Counting zeros.} We apply the argument principle to $\hat R-c_0$ on $\mathcal O$, cut off by a large circle and by small circles around the $2n$ roots of $S$. Take the two banks of each slit by a limit from within the domain, first keeping the endpoint circles fixed. On each open bank $\operatorname{Re}(\hat R-c_0)=-c_0<0$. The following argument changes are limits as the endpoint radii shrink and the outer radius grows. Along the upper side of $I_j$, from left to right, $\hat R-c_0=-c_0+iV$ runs up the line $\operatorname{Re}w=-c_0$ from $-i\infty$ to $+i\infty$, and its argument decreases by $\pi$; along the lower side, from right to left, it does the same. On a small circle around a root of $S$, run clockwise, the argument increases by $3\pi$, because $\hat R\sim A(z-r)^{-3/2}$, and on the large circle it increases by $4\pi$. So $\hat R-c_0$ has exactly
-\[
-\tfrac1{2\pi}\bigl(4\pi+2n\cdot3\pi-2n\pi\bigr)=2n+2
-\]
-zeros in $\mathcal O$. Since $2(3n+1)>2n+2$ for $n\ge1$, this is a contradiction. So there are at most $3n$ compact ovals, and with the oval through $P_\infty$ at most $3n+1=g$.
-\end{proof}
-
-The condition $n\ge1$ is needed. For $m=2$ the curve $y^3-3y=z^2$ has $s_*=0$, since $S$ is constant, and it is nonsingular, since $\cF_y=\cF_z=0$ only at $(0,\pm1)$, which are not on it; but it has $g+1=2$ ovals, one of them compact, over $-\sqrt3\le y\le0$.
-
-For $m=3n+1$ the same count gives $\deg W\le5n$ and at most $3n=g$ compact ovals, the number attained in Proposition~\ref{prop:mcurves}, and for $m=3n+2$ with $s_*\ne0$ it gives $3n+1=g$, again attained. So the vanishing of the coefficient of weight one costs exactly one oval: by the next proposition the bound $3n$ is attained for every $n$. In terms of the Newton polygon, $s_*$ is the coefficient of the interior lattice point $(2n+1,1)$ of the triangle with vertices $(0,0)$, $(m,0)$, $(0,3)$, the one closest to the edge from $(m,0)$ to $(0,3)$.
-
-\begin{proposition}\label{prop:patch}
-Let $m=3n+2$ with $n\ge1$. There are nonsingular real curves $y^3+S(z)\,y=T(z)$ of the family with $\deg S\le2n$, that is $s_*=0$, whose real points have exactly $3n$ compact ovals.
-\end{proposition}
-
-\begin{proof}
-We use the patchworking theorem of Viro \cite[Theorems 1.7.A and 1.3.C]{Vi}. Let $\mathcal T$ be the triangle with vertices $(0,0)$, $C=(m,0)$, $D=(0,3)$, and put $E=(m-1,0)$ and $X=(2n+1,1)$. The triangle $DCE$ has twice the area $|\det(C-D,E-D)|=3$, and its sides $C-E=(1,0)$, $C-D=(m,-3)$, $E-D=(m-1,-3)$ are primitive, since $m\equiv2\pmod 3$. By Pick's formula it contains exactly one more lattice point, its centroid $X$. The rest of $\mathcal T$ is the triangle $\mathcal T'$ with vertices $(0,0)$, $E$, $D$. Lift the lattice points of $\mathcal T'$ by a strictly convex function in general position, for example $i^2+j^2$ plus a small generic perturbation, scaled to integer values. Its lower convex hull is a triangulation of $\mathcal T'$ in which every lattice point of $\mathcal T'$ is a vertex; so by Pick's formula all triangles are unimodular and all edges primitive. After adding a constant we may take the heights nonnegative. Give $C$ a value large enough for the lift to stay convex across $DE$, with $\nu(D)+\nu(C)+\nu(E)$ divisible by $3$. This gives a convex piecewise linear function $\nu$ on $\mathcal T$, integer on $\mathcal T\cap\mathbb Z^2$, whose domains of linearity are the triangles of $\mathcal T'$ and $DCE$. All lattice points of $\mathcal T$ except $X$ are vertices, and the $3n$ interior lattice points other than $X$, namely $(i,1)$ with $1\le i\le2n$ and $(i,2)$ with $1\le i\le n$, are interior vertices whose edges are all primitive.
-
-Put $\mathrm{sgn}(i,j)=(-1)^{i+j+ij}$ (Harnack's distribution: $+$ exactly when $i$ and $j$ are even) and $b_t(z,y)=\sum\mathrm{sgn}(i,j)\,t^{\nu(i,j)}z^iy^j$, the sum over all vertices. A trinomial with real coefficients and a Newton polygon with nonempty interior is completely nondegenerate in the sense of \cite[1.7]{Vi}, and its chart consists of the midlines that separate vertices of different signs in the four copies of its triangle, where the copy in the quadrant $\{\epsilon z>0,\ \delta y>0\}$ carries the signs $\mathrm{sgn}(i,j)\epsilon^i\delta^j$ \cite[1.3.C]{Vi}. By \cite[Theorem 1.7.A]{Vi} there is $t_0>0$ such that for $0<t\le t_0$ the polynomial $b_t$ is completely nondegenerate and its chart is obtained by putting these midlines together. Let $v$ be one of the $3n$ interior vertices and $w=v+d$ a neighbour. Since $d$ is primitive, $i+j+ij$ is odd at $d$, so $\mathrm{sgn}(w)\mathrm{sgn}(v)=(-1)^{1+v_2d_1+v_1d_2}$, and in the copy with $(\epsilon,\delta)=((-1)^{v_2},(-1)^{v_1})$ the signs of $v$ and $w$ differ. So all neighbours of $v$ have the sign opposite to that of $v$ in this copy, the midlines around $v$ form a closed polygon in its interior, and $b_t=0$ has a compact oval in the open quadrant $\{\epsilon z>0,\ \delta y>0\}$. Two such vertices in the same copy have identical coordinate parities and thus cannot share a primitive edge. Their polygons share no segment or endpoint, and different open quadrants are disjoint. So $b_t=0$ has at least $3n$ compact ovals.
-
-The coefficients of $y^3$ and $z^m$ in $b_t$ are not zero, and that of $z^{2n+1}y$ is zero, as $X$ is not a vertex. Divide by the coefficient of $y^3$ and replace $y$ by $y-\tfrac13c(z)$, where $c$ is the coefficient of $y^2$. Since $(i,2)\in\mathcal T$ only for $i\le n$, $\deg c\le n$, so this changes the coefficient of $y$ by $-\tfrac13c^2$, of degree at most $2n$, and $T$ by terms of degree less than $m$. The leading coefficient of $T$ has sign $(-1)^m$, since the signs at $D,C$ are $-1,(-1)^m$. Replacing $z$ by $-z$ if necessary, scaling $z$ by a positive factor and translating it, we obtain a curve $y^3+Sy=T$ of the family with $\deg S\le2n$, and these changes of coordinates do not change the number of compact ovals. Finally, a polynomial $G(z,y)$ has only finitely many critical values, so $G+a=0$ is nonsingular for all but finitely many constants $a$; changing the constant term of $T$ by a small amount therefore makes the complex curve nonsingular and keeps the compact ovals, which are smooth closed curves. So there are at least $3n$ compact ovals, and by Proposition~\ref{prop:sstar} exactly $3n$.
-\end{proof}
-
-The construction is a standard application of Viro's method. We have not found Proposition~\ref{prop:sstar} or this proposition in the literature on real trigonal curves and Harnack curves, although our search was not exhaustive. In the Weierstrass form of Degtyarev, Itenberg and Kharlamov \cite[Section~3.3]{DIK}, a curve of the family is a trigonal curve in the Hirzebruch surface $\Sigma_{n+1}$ with a vertical flex over $z=\infty$, where the cubic coefficient $g_3$ has a simple zero; $s_*=0$ means that the linear coefficient $g_2$ vanishes there to order at least two. Their classification of real trigonal M-curves by real dessins \cite[Section~6.2]{DIK} is stated for almost generic curves, which have no vertical flexes, so it does not apply directly. Nisse \cite[Theorem~3.2]{Ni} proves that the polynomial of a nonsingular Harnack curve, in the sense of Mikhalkin, has a nonzero coefficient at every lattice point of its Newton polygon. When the Newton polygon is the full triangle (translate $z$ first if necessary), the missing interior point $(2n+1,1)$ thus excludes a Harnack curve in that sense. Proposition~\ref{prop:sstar} also excludes M-curves. Our sharp count concerns all compact affine ovals. Question~29.1 of \cite{Ni} asks for a bound on ovals in maximal position, for instance those bounding holes after applying the logarithm map. Corollary~\ref{cor:ovalholes} below establishes sharpness for the latter count in the original coordinates of $b_t$. For $n\le10$ the triangulation, the sign condition and the integrality were checked exactly, and for $n=1$ the polynomial $b_t$ in normal form was checked to be nonsingular with exactly three compact ovals for $t=\tfrac18,\tfrac1{10},\tfrac1{20}$, and for $n=2$ to be nonsingular with exactly six for $t=\tfrac18,\tfrac1{12},\tfrac1{20}$ (exact counts). Explicit examples, obtained numerically as perturbations of curves with $3n$ solitary real double points, are
-\[
-y^3-(12z^2+3z+3)\,y=z^5-6z^4-5z^3-14z^2-3z-\tfrac{39}{20}
-\]
-for $m=5$, with three compact ovals, and a similar curve for $m=8$ with six. A random search over $10^5$ curves with $s_*=0$ finds at most two compact ovals for $m=5$ and three for $m=8$.
 
 \subsection*{The count in journal Conjecture 3 of Bernatska and Skrypnyk}
 
@@ -1462,6 +1412,56 @@ $2^{\dim_{\mathbb F_2}\operatorname{span}\{[e_i]:i\in I\}}$.
 Thus the cardinality formulation of \cite[Section VI, Conjecture 3]{BS} requires independence
 for this number to be $2^{|I|}$, and spanning as well for it to give the full count.
 Noncongruence to the origin alone does not suffice.
+
+\section{Ovals and holes of the amoeba}\label{sec:ovals}
+\subsection*{Curves with $s_*=0$}
+For $m=3n+2$ the construction of Proposition~\ref{prop:mcurves} gives $s_*<0$, and the real symmetry $(z,y)\mapsto(-z,(-1)^my)$ of the family changes the sign of $s_*$, so curves with $g+1$ ovals occur for both signs. They do not occur for $s_*=0$.
+
+\begin{proposition}\label{prop:sstar}
+Let $m=3n+2$ with $n\ge1$, and $s_*=0$, that is, $\deg S\le2n$. Then the real points of a nonsingular curve $y^3+S(z)\,y=T(z)$ of the family form at most $g$ ovals, one of them through $P_\infty$: at most $3n$ of them are compact in the affine plane.
+\end{proposition}
+
+\begin{proof}
+As in the paragraph after the proof of Proposition~\ref{prop:mcurves}, the number of ovals is locally constant on the set of nonsingular curves, and $\deg S\le2n$ is kept by small perturbations. Indeed with $u=1/z$, $Y=u^{n+1}y$ the equation at infinity is
+\[
+ Y^3+u^{2n+2}S(1/u)Y-u^{3n+3}T(1/u)=0.
+\]
+At $(u,Y)=(0,0)$ its $u$-derivative is $-1$, and the fibre $u=0$ meets the curve there with multiplicity three throughout this family. Thus no component can be lost at infinity under a small perturbation. We may assume $\deg S=2n$, with simple roots disjoint from those of $T$. Let $D=-4S^3-27T^2$. Over a zero of $D$ the double root of $y^3+Sy-T$ is $y_0=3T/(2S)$, since $\cF(y_0)=-TD/(8S^3)$ and $\cF_y(y_0)=-D/(4S^2)$.
+
+\emph{Ovals and critical points.} All real zeros of $D$ are simple since there $S,T\ne0$ and $D'=54T\cF_z(z,3T/(2S))\ne0$. Where $S\ge0$ we have $D<0$, so the compact ovals lie over $\{S<0\}$. Let $C$ be a component of $\{S<0\}$, and on $C$ let $R=T/|S|^{3/2}$, so that $D>0$ exactly where $|R|<c_0=2/\sqrt{27}$. $R$ tends to $\pm\infty$ at the ends of $C$. By the oval count after Proposition~\ref{prop:mcurves}, a compact oval lies over an interval $J$, a component of $\{|R|<c_0\}$ with closure in $C$, at whose two ends $y_0$ has the same sign; that is, $R=c_0$ at both ends or $R=-c_0$ at both ends. So $R$ has a critical point in $J$. Let $J$, $J'$ belong to two neighboring ovals in $C$, and let $b$ be the right end of $J$ and $a'$ the left end of $J'$. If $R(b)=c_0$, then $R\ge c_0$ just to the right of $b$, and $R(a')=\pm c_0$, so $R$ has an interior maximum on $[b,a']$; the case $R(b)=-c_0$ is the same with a minimum. So if $C$ holds $N$ ovals and $R$ has $k$ critical points on $C$, then $k\ge2N-1$. If $k=2N-1$, each oval contains exactly one critical point, and these critical points and the separating ones alternate; so the critical points in the ovals are all minima or all maxima, $R$ tends to $+\infty$ at both ends of $C$ in the first case and to $-\infty$ in the second, and the ovals lie at the level $+c_0$ in the first case and $-c_0$ in the second.
+
+On $C$, $R'=-W/(2|S|^{5/2})$ with $W=2T'S-3TS'$. If $\deg S=2n$, the leading coefficient of $W$ is four times that of $S$, so $\deg W\le5n+1$ in any case. The set $\{S<0\}$ has at most $n+1$ components, so the number of compact ovals is at most $\frac12(5n+1+n+1)=3n+1$.
+
+\emph{Equality.} Suppose that there are $3n+1$ compact ovals. Then $S$ has $2n$ simple real roots and a negative leading coefficient, $\{S<0\}$ has $n+1$ components, $k=2N-1$ on each of them, and $W$ has $5n+1$ real simple roots, all in $\{S<0\}$. Let $I_1,\dots,I_n$ be the closures of the bounded intervals on which $S>0$, and let $\mathcal O=\mathbb C\setminus(I_1\cup\dots\cup I_n)$. Each $I_j$ contains two roots of $S$, so $(-S)^{1/2}$ has a branch on $\mathcal O$ that is positive to the right of all roots, and $\hat R=T/(-S)^{3/2}$ is analytic on $\mathcal O$, with $\hat R(z)=\ell z^2(1+O(z^{-1}))$, $\ell>0$. On each component of $\{S<0\}$, $\hat R=\pm R$ is real, $|\hat R|=|R|$, and the conclusions of the first step hold for $\hat R$ in place of $R$. On the upper side of $I_j$, $\hat R=iV$ with $V$ real, and on the lower side $\hat R=-iV$, where $V=\pm T/S^{3/2}$ and $V'=\pm W/(2S^{5/2})$. As $W$ has no zero on $I_j$, $V$ is strictly monotone there. Near an end $r$ of $I_j$, $\hat R=A(z-r)^{-3/2}(1+O(z-r))$ with $A\ne0$, so the limit of $V$ at the right end of $I_j$ is $+\infty$ exactly when $\hat R\to+\infty$ on the component to the right of $I_j$, and the limit at the left end is $-\infty$ exactly when $\hat R\to+\infty$ on the component to the left. By monotonicity, $\hat R$ tends to infinity with the same sign on the two components that border $I_j$. As $\hat R\to+\infty$ at $+\infty$, and $\hat R$ has the same limit at both ends of each component, $\hat R\to+\infty$ at every end of every component. So every compact oval lies at the level $\hat R=c_0$, and $\hat R-c_0$ has at least $2(3n+1)$ zeros in $\mathcal O$.
+
+\emph{Counting zeros.} We apply the argument principle to $\hat R-c_0$ on $\mathcal O$, cut off by a large circle and by small circles around the $2n$ roots of $S$. Take the two banks of each slit by a limit from within the domain, first keeping the endpoint circles fixed. On each open bank $\operatorname{Re}(\hat R-c_0)=-c_0<0$. The following argument changes are limits as the endpoint radii shrink and the outer radius grows. Along the upper side of $I_j$, from left to right, $\hat R-c_0=-c_0+iV$ runs up the line $\operatorname{Re}w=-c_0$ from $-i\infty$ to $+i\infty$, and its argument decreases by $\pi$; along the lower side, from right to left, it does the same. On a small circle around a root of $S$, run clockwise, the argument increases by $3\pi$, because $\hat R\sim A(z-r)^{-3/2}$, and on the large circle it increases by $4\pi$. So $\hat R-c_0$ has exactly
+\[
+\tfrac1{2\pi}\bigl(4\pi+2n\cdot3\pi-2n\pi\bigr)=2n+2
+\]
+zeros in $\mathcal O$. Since $2(3n+1)>2n+2$ for $n\ge1$, this is a contradiction. So there are at most $3n$ compact ovals, and with the oval through $P_\infty$ at most $3n+1=g$.
+\end{proof}
+
+The condition $n\ge1$ is needed. For $m=2$ the curve $y^3-3y=z^2$ has $s_*=0$, since $S$ is constant, and it is nonsingular, since $\cF_y=\cF_z=0$ only at $(0,\pm1)$, which are not on it; but it has $g+1=2$ ovals, one of them compact, over $-\sqrt3\le y\le0$.
+
+For $m=3n+1$ the same count gives $\deg W\le5n$ and at most $3n=g$ compact ovals, the number attained in Proposition~\ref{prop:mcurves}, and for $m=3n+2$ with $s_*\ne0$ it gives $3n+1=g$, again attained. So the vanishing of the coefficient of weight one costs exactly one oval: by the next proposition the bound $3n$ is attained for every $n$. In terms of the Newton polygon, $s_*$ is the coefficient of the interior lattice point $(2n+1,1)$ of the triangle with vertices $(0,0)$, $(m,0)$, $(0,3)$, the one closest to the edge from $(m,0)$ to $(0,3)$.
+
+\begin{proposition}\label{prop:patch}
+Let $m=3n+2$ with $n\ge1$. There are nonsingular real curves $y^3+S(z)\,y=T(z)$ of the family with $\deg S\le2n$, that is $s_*=0$, whose real points have exactly $3n$ compact ovals.
+\end{proposition}
+
+\begin{proof}
+We use the patchworking theorem of Viro \cite[Theorems 1.7.A and 1.3.C]{Vi}. Let $\mathcal T$ be the triangle with vertices $(0,0)$, $C=(m,0)$, $D=(0,3)$, and put $E=(m-1,0)$ and $X=(2n+1,1)$. The triangle $DCE$ has twice the area $|\det(C-D,E-D)|=3$, and its sides $C-E=(1,0)$, $C-D=(m,-3)$, $E-D=(m-1,-3)$ are primitive, since $m\equiv2\pmod 3$. By Pick's formula it contains exactly one more lattice point, its centroid $X$. The rest of $\mathcal T$ is the triangle $\mathcal T'$ with vertices $(0,0)$, $E$, $D$. Lift the lattice points of $\mathcal T'$ by a strictly convex function in general position, for example $i^2+j^2$ plus a small generic perturbation, scaled to integer values. Its lower convex hull is a triangulation of $\mathcal T'$ in which every lattice point of $\mathcal T'$ is a vertex; so by Pick's formula all triangles are unimodular and all edges primitive. After adding a constant we may take the heights nonnegative. Give $C$ a value large enough for the lift to stay convex across $DE$, with $\nu(D)+\nu(C)+\nu(E)$ divisible by $3$. This gives a convex piecewise linear function $\nu$ on $\mathcal T$, integer on $\mathcal T\cap\mathbb Z^2$, whose domains of linearity are the triangles of $\mathcal T'$ and $DCE$. All lattice points of $\mathcal T$ except $X$ are vertices, and the $3n$ interior lattice points other than $X$, namely $(i,1)$ with $1\le i\le2n$ and $(i,2)$ with $1\le i\le n$, are interior vertices whose edges are all primitive.
+
+Put $\mathrm{sgn}(i,j)=(-1)^{i+j+ij}$ (Harnack's distribution: $+$ exactly when $i$ and $j$ are even) and $b_t(z,y)=\sum\mathrm{sgn}(i,j)\,t^{\nu(i,j)}z^iy^j$, the sum over all vertices. A trinomial with real coefficients and a Newton polygon with nonempty interior is completely nondegenerate in the sense of \cite[1.7]{Vi}, and its chart consists of the midlines that separate vertices of different signs in the four copies of its triangle, where the copy in the quadrant $\{\epsilon z>0,\ \delta y>0\}$ carries the signs $\mathrm{sgn}(i,j)\epsilon^i\delta^j$ \cite[1.3.C]{Vi}. By \cite[Theorem 1.7.A]{Vi} there is $t_0>0$ such that for $0<t\le t_0$ the polynomial $b_t$ is completely nondegenerate and its chart is obtained by putting these midlines together. Let $v$ be one of the $3n$ interior vertices and $w=v+d$ a neighbour. Since $d$ is primitive, $i+j+ij$ is odd at $d$, so $\mathrm{sgn}(w)\mathrm{sgn}(v)=(-1)^{1+v_2d_1+v_1d_2}$, and in the copy with $(\epsilon,\delta)=((-1)^{v_2},(-1)^{v_1})$ the signs of $v$ and $w$ differ. So all neighbours of $v$ have the sign opposite to that of $v$ in this copy, the midlines around $v$ form a closed polygon in its interior, and $b_t=0$ has a compact oval in the open quadrant $\{\epsilon z>0,\ \delta y>0\}$. Two such vertices in the same copy have identical coordinate parities and thus cannot share a primitive edge. Their polygons share no segment or endpoint, and different open quadrants are disjoint. So $b_t=0$ has at least $3n$ compact ovals.
+
+The coefficients of $y^3$ and $z^m$ in $b_t$ are not zero, and that of $z^{2n+1}y$ is zero, as $X$ is not a vertex. Divide by the coefficient of $y^3$ and replace $y$ by $y-\tfrac13c(z)$, where $c$ is the coefficient of $y^2$. Since $(i,2)\in\mathcal T$ only for $i\le n$, $\deg c\le n$, so this changes the coefficient of $y$ by $-\tfrac13c^2$, of degree at most $2n$, and $T$ by terms of degree less than $m$. The leading coefficient of $T$ has sign $(-1)^m$, since the signs at $D,C$ are $-1,(-1)^m$. Replacing $z$ by $-z$ if necessary, scaling $z$ by a positive factor and translating it, we obtain a curve $y^3+Sy=T$ of the family with $\deg S\le2n$, and these changes of coordinates do not change the number of compact ovals. Finally, a polynomial $G(z,y)$ has only finitely many critical values, so $G+a=0$ is nonsingular for all but finitely many constants $a$; changing the constant term of $T$ by a small amount therefore makes the complex curve nonsingular and keeps the compact ovals, which are smooth closed curves. So there are at least $3n$ compact ovals, and by Proposition~\ref{prop:sstar} exactly $3n$.
+\end{proof}
+
+The construction is a standard application of Viro's method. We have not found Proposition~\ref{prop:sstar} or this proposition in the literature on real trigonal curves and Harnack curves, although our search was not exhaustive. In the Weierstrass form of Degtyarev, Itenberg and Kharlamov \cite[Section~3.3]{DIK}, a curve of the family is a trigonal curve in the Hirzebruch surface $\Sigma_{n+1}$ with a vertical flex over $z=\infty$, where the cubic coefficient $g_3$ has a simple zero; $s_*=0$ means that the linear coefficient $g_2$ vanishes there to order at least two. Their classification of real trigonal M-curves by real dessins \cite[Section~6.2]{DIK} is stated for almost generic curves, which have no vertical flexes, so it does not apply directly. Nisse \cite[Theorem~3.2]{Ni} proves that the polynomial of a nonsingular Harnack curve, in the sense of Mikhalkin, has a nonzero coefficient at every lattice point of its Newton polygon. When the Newton polygon is the full triangle (translate $z$ first if necessary), the missing interior point $(2n+1,1)$ thus excludes a Harnack curve in that sense. Proposition~\ref{prop:sstar} also excludes M-curves. Our sharp count concerns all compact affine ovals. Question~29.1 of \cite{Ni} asks for a bound on ovals in maximal position, for instance those bounding holes after applying the logarithm map. Corollary~\ref{cor:ovalholes} below establishes sharpness for the latter count in the original coordinates of $b_t$. For $n\le10$ the triangulation, the sign condition and the integrality were checked exactly, and for $n=1$ the polynomial $b_t$ in normal form was checked to be nonsingular with exactly three compact ovals for $t=\tfrac18,\tfrac1{10},\tfrac1{20}$, and for $n=2$ to be nonsingular with exactly six for $t=\tfrac18,\tfrac1{12},\tfrac1{20}$ (exact counts). Explicit examples, obtained numerically as perturbations of curves with $3n$ solitary real double points, are
+\[
+y^3-(12z^2+3z+3)\,y=z^5-6z^4-5z^3-14z^2-3z-\tfrac{39}{20}
+\]
+for $m=5$, with three compact ovals, and a similar curve for $m=8$ with six. A random search over $10^5$ curves with $s_*=0$ finds at most two compact ovals for $m=5$ and three for $m=8$.
 
 \subsection*{Which ovals bound holes of the amoeba?}
 
@@ -1789,6 +1789,11 @@ is smooth as in Proposition~\ref{prop:sstar}. The count follows since $\mathcal 
 has $3n+1$ interior points.
 \end{proof}
 
+When only the Newton polygon is fixed and the support may vary, Rullg{\aa}rd \cite[Section 5]{Ru01} shows that the
+sets of orders which occur are restricted only by two facts: every vertex is an order, and every order is a lattice
+point of the polygon. In Theorem~\ref{thm:missingorders} the support
+and the signs are fixed, and the prescribed orders are omitted monomials.
+
 For $k=1$ and $I=\{0\}$ the amoeba has all $3n+1$ holes, whereas at most $3n$
 can have boundary given by a real oval by Corollary~\ref{cor:ovalholes}.
 Our construction locates such a failure at the omitted exponent $(2n+1,1)$.
@@ -1828,7 +1833,7 @@ These exact tests supplement the proof above. The corollary uses known
 trace identities. Independent review and priority for the compact
 expression remain open.
 
-The change of basis after Theorem~\ref{thm:conv} is checked exactly in \texttt{check\_intuition.py}. The algebraic identities in Theorem~\ref{thm:J3} and in the remark after it, Proposition~\ref{prop:norm} (for $p\le5$, on random integer matrices), the identities in the remarks headed ``Why'' (the adjugate for $p=2,3,4$; the free projector for $p\le8$; the projector of trace one and a Jordan block with the same invariants; the vanishing of $a_{3j}$ to order $30$ for constant coefficients) and Section~\ref{sec:four} were checked by computer algebra, as was the recursion of Theorem~\ref{thm:formal} for $j\le3$. Theorem~\ref{thm:sigma} was tested in exact rational arithmetic for $m=4$ and $m=5$, and the lemma in its proof at $40$ digits for $m=4$ and $m=5$ on random jets at one point (the Dirichlet divisor is nonspecial, the functions $\chi_j$ have pole order $j$ at $P_\infty$), and Theorem~\ref{thm:hier}, with the relations for $m=5$, for $m=2,4,5,7,8$ and the flows up to $t_8$ (up to $t_5$ for $m=2,7,8$), including $s_*\ne0$ for $m=2,5$. A curve was put through $g$ random rational points, the points were moved along the flow as power series, $F_m$ and $\alpha_m$ were computed from \eqref{eq:R1}, and the expressions $S_m$ and $T_m$ of \cite{DGU2} were found to reproduce the coefficients of the curve. The expansion of Theorem~\ref{thm:smooth} was compared with a numerical resolvent for a smooth potential that has no curve. The counterexample in Section~\ref{sec:real} was computed in ball arithmetic with rigorous error bounds, as described there. A separate floating-point program, \texttt{check\_conjecture3\_independent.py}, written without the first, recomputes the periods, the symmetry of $\tau$ and all fourteen winding numbers; it does not recompute the intersection matrix. Proposition~\ref{prop:anyp} was tested for $p=4$, $m=5$ (genus $6$): a commuting pair was constructed from random rational initial data by solving $[P_5,L_4]=0$ jet by jet, with $P_5=(L_4^{5/4})_++c_3(L_4^{3/4})_++c_2(L_4^{1/2})_++c_1(L_4^{1/4})_+$; the curve is nonsingular, the entry $(1,4)$ of $\adj(y-J)$ has the form \eqref{eq:anyp}, the first row has exactly $6$ common zeros on the curve, and $x$ moves their Abel image by the unit vector of $u_1$, to $30$ digits in a computation with $50$ digits. Theorem 2 of \cite{BL} itself was not tested. The $N$-point formula of Dubrovin and Zhou quoted after Theorem~\ref{thm:sigma} was tested in exact arithmetic for the projector $\adj(y-J)/\cF_y$ of the genus-one pairs $(L_2,P_3)$ and $(L_3,P_2)$, $N=2,3,4$, as identities modulo $\cF$ at each point; it also fixes the direction of the $x$-flow. Proposition~\ref{prop:higher} was tested in exact arithmetic: (ii) as formal series for $p=3,4,5$ (with $K_{s+1}=\res L_p^{s/p}$ for $s\le4$) and on the rational operators $L_pT=T\partial^p$, $T=\partial-1/x$, for $p=4,5,6$, where $\psi$, $\psi^*$ and $f$ are explicit; (i), (ii) and (iii) on the genus-$6$ pair above, modulo $\cF$ and in the expansion at $P_\infty$ up to $\zeta^{-5}$. Proposition~\ref{prop:singular} was tested in exact arithmetic over $\Q(\sqrt{-3})$ on operators obtained by dressing (one and two solitons, and rational operators, with $m=2,4,5$): $\phi$ computed from $\psi\psi^*$ agrees with $[\adj(y-J)]_{13}$ computed from $P_m$, $\det(y-J)=\cF$, and the orders of $dz/\cF_y$ and of $\Omega(x)$ at the singular preimages are as stated; the nodal limit of the example $m=2$ was checked symbolically. For Proposition~\ref{prop:sstar} the identities for $y_0$ and $W$ were checked symbolically for $n\le4$, the count of zeros of $\hat R-c$ in $\mathcal O$ (in the general form $3n+2-\#\{j:\hat R\to+\infty\text{ at both ends of }I_j\}+\#\{j:\hat R\to-\infty\text{ at both ends}\}$) was compared with the roots of $T^2-c^2(-S)^3$ for $120$ random $S$, $T$, $c$ with $n\le3$, and the examples with two ovals ($m=5$) and with $3n$ ovals ($m=5$ and $m=8$) were verified exactly; a contour plot of the curve with $m=5$ shows the same three ovals. For Proposition~\ref{prop:patch}, see the remark after its proof. For Proposition~\ref{prop:count}, \texttt{check\_real\_translates.py} counts the translates exactly from $2\re\tau$ modulo two, for the two printed examples of \cite{BS}, for split elliptic products and for every symmetric binary matrix through genus four; it evaluates no theta function and integrates no period, and it does not test the reading of their period matrices. For Proposition~\ref{prop:invfibre}, \texttt{check\_inversion\_fibres.py} compares ranks and local expansions exactly for $p=2,3,4,5$. It finds all three choices in the example, excess two at an omitted point for $(p,m)=(3,7)$, and excess one at a triple ramification point occurring twice in $D$. The proofs of Corollary~\ref{cor:ovalholes} and Theorem~\ref{thm:missingorders} use no numerical inference. For the lifts in \texttt{check\_patchwork.py}, $n=1,\ldots,10$, \texttt{check\_amoeba.py} verifies the three error bounds and the two-term comparisons by rational inequalities at $t=2^{-128}$ for $165$ interior vertices and $970$ incident edges, counted at their interior ends. It also checks the signs and a real slice of the circuit in \cite[Theorem 26.1]{Ni}, and the persistence of an oval under two constant perturbations of a singular quintic; it gives no threshold uniform in $n$. The script \texttt{check\_amoeba\_orders.py} checks the phase inequalities with a perturbation margin, the rectangle estimates and the supporting planes for all $124$ subset choices at $k=\lceil n/2\rceil$, $1\le n\le10$. For $k=1$ it certifies optimal examples in these ten degrees by rational inequalities and squarefree discriminants modulo $1009$, and it checks the three interior orders shown in \cite[Example 2.13]{Kra} by a phase identity and ball arithmetic. The programs accompany this paper.
+The polynomial substitutions in the proof of Theorem~\ref{thm:J3} are checked in \texttt{check\_theorem31.py}, and the intersection numbers in Section~\ref{sec:real} in \texttt{check\_conjecture3\_certified.py}. The change of basis after Theorem~\ref{thm:conv} is checked exactly in \texttt{check\_intuition.py}. The algebraic identities in Theorem~\ref{thm:J3} and in the remark after it, Proposition~\ref{prop:norm} (for $p\le5$, on random integer matrices), the identities in the remarks headed ``Why'' (the adjugate for $p=2,3,4$; the free projector for $p\le8$; the projector of trace one and a Jordan block with the same invariants; the vanishing of $a_{3j}$ to order $30$ for constant coefficients) and Section~\ref{sec:four} were checked by computer algebra, as was the recursion of Theorem~\ref{thm:formal} for $j\le3$. Theorem~\ref{thm:sigma} was tested in exact rational arithmetic for $m=4$ and $m=5$, and the lemma in its proof at $40$ digits for $m=4$ and $m=5$ on random jets at one point (the Dirichlet divisor is nonspecial, the functions $\chi_j$ have pole order $j$ at $P_\infty$), and Theorem~\ref{thm:hier}, with the relations for $m=5$, for $m=2,4,5,7,8$ and the flows up to $t_8$ (up to $t_5$ for $m=2,7,8$), including $s_*\ne0$ for $m=2,5$. A curve was put through $g$ random rational points, the points were moved along the flow as power series, $F_m$ and $\alpha_m$ were computed from \eqref{eq:R1}, and the expressions $S_m$ and $T_m$ of \cite{DGU2} were found to reproduce the coefficients of the curve. The expansion of Theorem~\ref{thm:smooth} was compared with a numerical resolvent for a smooth potential that has no curve. The counterexample in Section~\ref{sec:real} was computed in ball arithmetic with rigorous error bounds, as described there. A separate floating-point program, \texttt{check\_conjecture3\_independent.py}, written without the first, recomputes the periods, the symmetry of $\tau$ and all fourteen winding numbers; it does not recompute the intersection matrix. Proposition~\ref{prop:anyp} was tested for $p=4$, $m=5$ (genus $6$): a commuting pair was constructed from random rational initial data by solving $[P_5,L_4]=0$ jet by jet, with $P_5=(L_4^{5/4})_++c_3(L_4^{3/4})_++c_2(L_4^{1/2})_++c_1(L_4^{1/4})_+$; the curve is nonsingular, the entry $(1,4)$ of $\adj(y-J)$ has the form \eqref{eq:anyp}, the first row has exactly $6$ common zeros on the curve, and $x$ moves their Abel image by the unit vector of $u_1$, to $30$ digits in a computation with $50$ digits. Theorem 2 of \cite{BL} itself was not tested. The $N$-point formula of Dubrovin and Zhou quoted after Theorem~\ref{thm:sigma} was tested in exact arithmetic for the projector $\adj(y-J)/\cF_y$ of the genus-one pairs $(L_2,P_3)$ and $(L_3,P_2)$, $N=2,3,4$, as identities modulo $\cF$ at each point; it also fixes the direction of the $x$-flow. Proposition~\ref{prop:higher} was tested in exact arithmetic: (ii) as formal series for $p=3,4,5$ (with $K_{s+1}=\res L_p^{s/p}$ for $s\le4$) and on the rational operators $L_pT=T\partial^p$, $T=\partial-1/x$, for $p=4,5,6$, where $\psi$, $\psi^*$ and $f$ are explicit; (i), (ii) and (iii) on the genus-$6$ pair above, modulo $\cF$ and in the expansion at $P_\infty$ up to $\zeta^{-5}$. Proposition~\ref{prop:singular} was tested in exact arithmetic over $\Q(\sqrt{-3})$ on operators obtained by dressing (one and two solitons, and rational operators, with $m=2,4,5$): $\phi$ computed from $\psi\psi^*$ agrees with $[\adj(y-J)]_{13}$ computed from $P_m$, $\det(y-J)=\cF$, and the orders of $dz/\cF_y$ and of $\Omega(x)$ at the singular preimages are as stated; the nodal limit of the example $m=2$ was checked symbolically. For Proposition~\ref{prop:sstar} the identities for $y_0$ and $W$ were checked symbolically for $n\le4$, the count of zeros of $\hat R-c$ in $\mathcal O$ (in the general form $3n+2-\#\{j:\hat R\to+\infty\text{ at both ends of }I_j\}+\#\{j:\hat R\to-\infty\text{ at both ends}\}$) was compared with the roots of $T^2-c^2(-S)^3$ for $120$ random $S$, $T$, $c$ with $n\le3$, and the examples with two ovals ($m=5$) and with $3n$ ovals ($m=5$ and $m=8$) were verified exactly; a contour plot of the curve with $m=5$ shows the same three ovals. For Proposition~\ref{prop:patch}, see the remark after its proof. For Proposition~\ref{prop:count}, \texttt{check\_real\_translates.py} counts the translates exactly from $2\re\tau$ modulo two, for the two printed examples of \cite{BS}, for split elliptic products and for every symmetric binary matrix through genus four; it evaluates no theta function and integrates no period, and it does not test the reading of their period matrices. For Proposition~\ref{prop:invfibre}, \texttt{check\_inversion\_fibres.py} compares ranks and local expansions exactly for $p=2,3,4,5$. It finds all three choices in the example, excess two at an omitted point for $(p,m)=(3,7)$, and excess one at a triple ramification point occurring twice in $D$. The proofs of Corollary~\ref{cor:ovalholes} and Theorem~\ref{thm:missingorders} use no numerical inference. For the lifts in \texttt{check\_patchwork.py}, $n=1,\ldots,10$, \texttt{check\_amoeba.py} verifies the three error bounds and the two-term comparisons by rational inequalities at $t=2^{-128}$ for $165$ interior vertices and $970$ incident edges, counted at their interior ends. It also checks the signs and a real slice of the circuit in \cite[Theorem 26.1]{Ni}, and the persistence of an oval under two constant perturbations of a singular quintic; it gives no threshold uniform in $n$. The script \texttt{check\_amoeba\_orders.py} checks the phase inequalities with a perturbation margin, the rectangle estimates and the supporting planes for all $124$ subset choices at $k=\lceil n/2\rceil$, $1\le n\le10$. For $k=1$ it certifies optimal examples in these ten degrees by rational inequalities and squarefree discriminants modulo $1009$, and it checks the three interior orders shown in \cite[Example 2.13]{Kra} by a phase identity and ball arithmetic. The programs accompany this paper.
 
 \section*{Acknowledgments}
 This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Section~\ref{sec:asym} answers a question from Unterkofler's Habilitationsschrift. It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. The checks described above use exact, interval and floating-point arithmetic. They test specific identities and examples. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
@@ -1930,6 +1935,9 @@ Section 6.7, \href{https://binguimath.github.io/Files/2022_CAG.pdf}{online notes
 
 \bibitem{Ni} M. Nisse, \emph{Harnack polynomials and Descartes' rule of signs}, preprint, 2026. arXiv:2612.06475.
 \bibitem{RZ} S. L. Rueda and M.-A. Zurro, \emph{Computing defining ideals of space spectral curves for algebro-geometric third order ODOs}, preprint, 2023. arXiv:2311.09988.
+
+\bibitem{Ru01} H. Rullg{\aa}rd, \emph{Polynomial amoebas and convexity}, Research Reports in Mathematics 8, Stockholm
+University, 2001.
 
 \bibitem{U} K. Unterkofler, \emph{A New Approach to the Boussinesq Hierarchy and its Algebro-Geometric Solutions}, Habilitationsschrift, Technische Universit\"at Graz, December 1999.
 

@@ -1,4 +1,4 @@
-"""VII.2.7–8: normal derivatives and multiplicity.
+"""VII.3.7–8: normal derivatives and multiplicity.
 
 The measure in the jump is Delta s (not Delta s / (2*pi)). Test a uniform
 line density plus off-axis sources accumulating at the axis, the free odd

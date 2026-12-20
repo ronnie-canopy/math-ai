@@ -1,4 +1,4 @@
-"""Trace formulas for odd order n (Theorem III.3.3), tested for n = 3 and n = 5.
+"""Trace formulas for odd order n (Theorem VII.2.3), tested for n = 3 and n = 5.
 
 The theorem: log(G_H / G_0)(x, x, lam) ~ sum_m c_m(x) zeta^-m uniformly on Im lam >= 0 (zeta = z^(1/n), z = -i lam), with c_m from
 the formal diagonalization (odd_resolvent.py), and for every R >= R_0

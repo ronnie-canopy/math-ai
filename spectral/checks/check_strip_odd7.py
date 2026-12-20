@@ -1,4 +1,4 @@
-"""Theorem VII.2.8 for n = 7: the central exponents vanish at rate O(eps), at r = 1 and at r = 2.
+"""Theorem VII.3.8 for n = 7: the central exponents vanish at rate O(eps), at r = 1 and at r = 2.
 
 check_strip_odd.py tests the proof of Theorem VII.2.8 for n = 5, where only r = 1 is an intermediate case. For n = 7 (k = 3)
 both r = 1 and r = 2 are intermediate (1 <= r <= k - 1), and r = 2 is the first case with two positive exponents on each

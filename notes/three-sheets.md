@@ -28,7 +28,7 @@ It has eight distinct real zeros, each giving a transposition. Smoothness matter
 
 ## A restriction from the self-adjoint operator
 
-**Candidate corollary to II.2.6(i).** Under the commuting, formally symmetric hypotheses of [Part II](../bsq_lax_ii_floquet_three_point.tex), assume the affine spectral curve is smooth in the real spectral coordinates $(\lambda,\eta)$ and has the coprime degrees above with $m>1$. Then its geometric Galois group is **always** $S_3$. This includes the smooth normalized class of V.2.3. The conclusion concerns a symmetric commuting partner as well as a self-adjoint $H$.
+**Candidate corollary to II.2.6(i).** Under the commuting, formally symmetric hypotheses of [Part II](../bsq_2_floquet_three_point.tex), assume the affine spectral curve is smooth in the real spectral coordinates $(\lambda,\eta)$ and has the coprime degrees above with $m>1$. Then its geometric Galois group is **always** $S_3$. This includes the smooth normalized class of V.2.3. The conclusion concerns a symmetric commuting partner as well as a self-adjoint $H$.
 
 Depress the cubic by a real polynomial translation of $\eta$, which preserves reality on the real axis. If it were cyclic the dichotomy gives
 
@@ -36,7 +36,7 @@ $$
  \eta^3=R(\lambda)
 $$
 
-with $R$ real of degree $m$ and all zeros simple. A nonzero real leading factor makes no difference to the dichotomy. Use the eigenvalue $\eta_-(\lambda)$ of the partner on the one-dimensional left Weyl space in the upper half plane. It is holomorphic there, including at collisions. Indeed the analytic nonvanishing local jet spanning that line gives the scalar by taking the ratio in a nonzero coordinate, as in the opening of the [proof of V.2.3(i)](../bsq_lax_v_recovery_nonuniqueness.tex). A cube of a holomorphic function cannot have a simple zero there. Conjugation now puts **all** zeros of $R$ on the real axis.
+with $R$ real of degree $m$ and all zeros simple. A nonzero real leading factor makes no difference to the dichotomy. Use the eigenvalue $\eta_-(\lambda)$ of the partner on the one-dimensional left Weyl space in the upper half plane. It is holomorphic there, including at collisions. Indeed the analytic nonvanishing local jet spanning that line gives the scalar by taking the ratio in a nonzero coordinate, as in the opening of the [proof of V.2.3(i)](../bsq_5_recovery_nonuniqueness.tex). A cube of a holomorphic function cannot have a simple zero there. Conjugation now puts **all** zeros of $R$ on the real axis.
 
 Off these zeros there is exactly one real root and a conjugate pair. By II.2.6(i) the boundary value of $\eta_-$ from above is one of the **nonreal** roots. The real eigenline has negative flux, whereas the upper half-plane Weyl line has positive flux and its limiting line has nonnegative flux. This argument concerns the partner eigenvalue, not the imaginary part of the diagonal Green function.
 
@@ -93,4 +93,4 @@ Multiply over the three pairs and square. The resultant is nonzero since the Gre
 
 For computation, if brackets discard powers of $t$ not divisible by three, then $A=-3[f^2]/2$, $B=-[f^3]$. Rational interpolation can be done at $1/z=0$ with denominator normalized to constant one and degrees at most $2M$ (both functions vanish at infinity). The [exact check](../checks/check_green_field.py) compares rational reconstruction with the resultant and verifies the discriminant identity for seven cases, counts the eight real roots above and checks the phase condition on all 2,046 lists of multiplicities one or two of lengths one through ten. The test numerators are algebraic models satisfying the degree and leading conditions. No realization by a particular potential is used.
 
-The zeros of $f\,dz$ give the **sum** of the two divisors by Theorem 4.4. In [V.2.3](../bsq_lax_v_recovery_nonuniqueness.tex) the self-adjoint data in general allow $2^g$ splittings, so this cannot imply unique recovery of the operator. The finite bound is sufficient and makes no stability claim for noisy data. A useful next test is to impose the actual divisor relations and look for the shortest sufficient jet for $m=4,5$.
+The zeros of $f\,dz$ give the **sum** of the two divisors by Theorem 4.4. In [V.2.3](../bsq_5_recovery_nonuniqueness.tex) the self-adjoint data in general allow $2^g$ splittings, so this cannot imply unique recovery of the operator. The finite bound is sufficient and makes no stability claim for noisy data. A useful next test is to impose the actual divisor relations and look for the shortest sufficient jet for $m=4,5$.

@@ -1,4 +1,4 @@
-"""Lemma VII.2.5 and Proposition VII.2.6: the Weyl spaces split the cocycle, Re w = T, and the Gramian over epsilon is monotone in a graph normalization.
+"""Lemma VII.3.5 and Proposition VII.3.6: the Weyl spaces split the cocycle, Re w = T, and the Gramian over epsilon is monotone in a graph normalization.
 
 Setting: H = i d^n + sum_{j <= n-2} h_j d^j of odd order n, lam = E + i eps, V = jets at 0 of N_-(lam) (dimension p_+),
 N_+ = jets of N_+(lam) (dimension p_-), B the form of Lemma III.3.1(ii) (entry (b, a) multiplies f^(a) conj(g^(b))).

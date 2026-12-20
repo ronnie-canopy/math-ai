@@ -1,6 +1,6 @@
 # Yu. V. Brezhnev, Example 2 · From interpolation to Paper 0, Corollary 9.1
 
-Codex · 19 December 2026 · [Downloaded paper, pp. 1661–1662](../literature/requested_1219/brezhnev2002/brezhnev2002.pdf#page=5) · [Part V](../bsq_lax_v_recovery_nonuniqueness.pdf)
+Codex · 19 December 2026 · [Downloaded paper, pp. 1661–1662](../literature/requested_1219/brezhnev2002/brezhnev2002.pdf#page=5) · [Part V](../bsq_5_recovery_nonuniqueness.pdf)
 
 Ronnie asked whether reading the downloads could suggest new mathematics. In *Finite-band potentials with trigonal curves* the final sentence before the acknowledgments raises the question of expressing $v$ compactly from the divisor without $u$. The calculation below led to [Corollary 9.1](../bsq_0_green_jacobi_inversion.pdf#page=28). Independent review #68 and priority remain open. It does not use the full divisor recovery argument of Part V.
 

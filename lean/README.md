@@ -22,13 +22,28 @@ To list the axioms a theorem uses, put `#print axioms Boussinesq.sharp2` (or `Bo
 |---|---|
 | `sharp2_algebra`, `sharp2` | Part V, proof of Theorem 3.1, (eq:sharp2), first identity: with tau' = -abs(f)^2, X' = -conj(f) u, Y' = -conj(f) v, the derivative of X conj(Y)/tau is u# conj(v#) - u conj(v). It gives the unitarity of U (Theorem 3.1(i), Proposition 3.2) and is used in Theorem 3.7. Proved for arbitrary differentiable functions. |
 | `left_factor` | The factor (r_j - r_i)/(r_j + conj r_i) of the left asymptotics after one insertion (direction 2 notes, check_hidden_many.py). |
-| `null_jet` | A null vector of B_0 with first entry 0 has second entry 0 (Theorems V.3.6 and V.3.7: zeros of decaying solutions at real energy are double). |
+| `null_jet` | A null vector of B_0 with first entry 0 has second entry 0 (Theorems V.4.2 and V.4.3: zeros of decaying solutions at real energy are double). |
 
 ## `Boussinesq/Sharp.lean` (2026-12-18)
 
 | Lean name | Statement in the papers |
 |---|---|
 | `Lop`, `Bform`, `sharp` | Part V, proof of Theorem 3.1, (eq:sharp): H#(g - fY/tau) = Hg - (f/tau)(conj(lambda_0) Y - i B(g, f)), with q_1# = q_1 + 3(log tau)'' and p# = p - 3(Im(f' conj f)/tau)'. Stated divided by i, for L_3 with q_0 = ip, z_0 = -i lambda_0, so that i does not appear. Proved in any differential field of characteristic zero (Mathlib's `Derivation`), with conj f an independent element. Hypotheses: L_3 f = z_0 f, tau' = -f conj(f), Y' = -conj(f) g, B(f, conj f) = -(z_0 + conj z_0) tau. The conjugate equation for conj f is not needed. The proof expands every derivative by the Leibniz rule and uses the normalization of tau once, with multiplier -fY/tau^2 (found with sympy, scratch script). This is the identity that transforms solutions of H into solutions of H#, used in Theorem 3.1, Proposition 3.2 and the soliton constructions. |
+
+## `Boussinesq/Convexity.lean` (2026-12-19, Codex)
+
+| Lean name | Statement in the papers |
+|---|---|
+| `convexity_mixed`, `convexity_jet` | Part I, eq:convexjet, for two waves and on the diagonal. The second jet represents the conjugate. |
+| `velocity_square`, `velocity_product`, `velocity_quotient` | I.5.4, both equalities of eq:velsquare and the square in the derivative of Y/t. |
+| `velocity_cutoff` | After II.4.2, the cutoff identity with its total derivative displayed. |
+| `velocity_riccati`, `velocity_gauge` | I.5.4, eq:velsquare. Starting with a nonzero real gauge solving −3w″ − qw = gw, derive the Riccati relation and the diagonal identity F′ = B + 3∣Du∣² + gY. No constancy assumption on g is needed for the algebra. |
+| `velocity_polarized` | III.4.7, Step 2, the mixed derivative of the corrected product. The involution commutes with the derivative and fixes the ground-state slope. |
+| `normalizedPair`, `velocity_pair_delta` | III.4.7, Step 3, the mixed pairing for normalized complex jets. With the base energy first this is the conjugate of the corrected second-jet increment. Only the first jet needs to be null. |
+| `velocity_pair_real`, `velocity_pair_bound` | For two null jets twice the real part of that increment is the squared norm of the slope difference, bounded by twice the modulus of the mixed pairing. |
+
+The differential identities use a differential field. The pairing identities use complex numbers.
+Integration, the existence of the limiting jets and the spectral conclusions remain analytic arguments.
 
 ## `Boussinesq/ThreePoint.lean` (2026-12-19, Claude)
 

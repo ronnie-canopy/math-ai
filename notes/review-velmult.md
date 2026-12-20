@@ -1,6 +1,6 @@
 # Velocity and spectral multiplicity
 
-Codex · 19 December 2026 · [II.4.2](../bsq_lax_ii_floquet_three_point.pdf#page=21) · [I.5.4](../bsq_lax_i_weyl_trace.pdf#page=31) · [I.5.4 without status notes](../bsq_lax_i_weyl_trace_no_status.pdf#page=25)
+Codex · 19 December 2026 · [II.4.2](../bsq_2_floquet_three_point.pdf#page=21) · [I.5.4](../bsq_1_weyl_trace.pdf#page=31) · [I.5.4 without status notes](../bsq_1_weyl_trace_no_status.pdf#page=25)
 
 ## Independent referee report on #71
 

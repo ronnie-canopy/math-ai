@@ -1,4 +1,4 @@
-"""Theorem III.3.4: the absolutely continuous spectrum of a self-adjoint operator of odd order n = 2k + 1 from the Weyl spaces.
+"""Theorem VII.2.4: the absolutely continuous spectrum of a self-adjoint operator of odd order n = 2k + 1 from the Weyl spaces.
 
 For Im lam > 0 let V(lam) be the jets at 0 of N_-(lam) and U(lam) those of N_+(conj lam), both of dimension p_+, and let P be the
 projection onto V along the B-orthogonal complement of U, P^dagger = B^{-1} P^* B its B-adjoint, and

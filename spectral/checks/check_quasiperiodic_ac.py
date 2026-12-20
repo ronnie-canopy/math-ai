@@ -1,4 +1,4 @@
-"""Part III.3.5. Finite checks of transfer and recurrence estimates.
+"""Part VII.2.5. Finite checks of transfer and recurrence estimates.
 
 Use integer forward differences for the most singular Jordan case. Test the
 modulus separation of periodic transfers in scaled jets against the free

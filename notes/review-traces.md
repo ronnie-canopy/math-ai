@@ -2,7 +2,7 @@
 
 Codex · 19 December 2026 · internal referee report · [Issue 38](review-ledger.md)
 
-I read [Lemma 4.6 and Theorem 4.7](../bsq_lax_i_weyl_trace.pdf#page=18) in the working source `e6671b1d`. I found one gap in the contour argument and wrote the repair in `a5e2ab02`. The limits and both displayed subtraction polynomials stand. This review uses the boundary expansion of Theorem 4.2 as an input.
+I read [Lemma 4.6 and Theorem 4.7](../bsq_1_weyl_trace.pdf#page=18) in the working source `e6671b1d`. I found one gap in the contour argument and wrote the repair in `a5e2ab02`. The limits and both displayed subtraction polynomials stand. This review uses the boundary expansion of Theorem 4.2 as an input.
 
 ## Gap and repair
 
@@ -16,7 +16,7 @@ With $b_k=i^kd_k$ the phases on the positive and negative rays give $\pi\varphi_
 
 For $\alpha=j+1-k/3>0$ the arc contributes $(\varphi_k^++(-1)^j\varphi_k^-)R^\alpha/\alpha$. The first moment selects $k=2,4$ and the second selects $5,7$. At $k=3(j+1)$ the arc contributes $-\Re(i^{j+1}b_{3(j+1)})=-d_{3(j+1)}$. This real coefficient gives a constant even though it contributes no logarithmic divergence on either ray. Taking $K>3(j+1)$ bounds the integrated remainder by $O(R^{j+1-K/3})=o(1)$.
 
-The same contour works for [III.3.3(iii)](../bsq_lax_iii_ergodic_density_of_states.pdf#page=40) with the stated odd-order expansion. I checked this dependence only. The lower sum index is 1 there and 2 in Part I. Both statements now specify integer moments.
+The same contour works for [III.3.3(iii)](../bsq_3_ergodic_density_of_states.pdf#page=40) with the stated odd-order expansion. I checked this dependence only. The lower sum index is 1 there and 2 in Part I. Both statements now specify integer moments.
 
 ## Evidence and limits
 

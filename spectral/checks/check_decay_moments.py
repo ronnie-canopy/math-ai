@@ -11,6 +11,7 @@ B. Numerical, q_1 = 2/(1+x^2)^2, p = x/(1+x^2)^(5/2) + 0.5/(1+(x-1)^2)^2 (algebr
 C. Sharpness of the weights: for p = b/x^3 (q_1 = 0) on x <= -1, u = abs(x)^s solves H u = 0 exactly when
    s(s-1)(s-2) = -i b, and for b = 10 one root has Re s < -1/2: a solution square integrable at -infinity,
    while int x^2 abs(p) diverges only logarithmically.
+   Separately check a smooth integrable whole-line coefficient with a zero eigenvalue when the moment diverges.
 D. Continuity of n = 3 zeta^2 D at zeta = 0 for the example of B: n(0) = B_0(psi_0, chi_0) from the zero-energy solutions with jets
    tending to e_1 at -infinity and +infinity (extrapolated in the starting point L), and n(zeta) at zeta = zeta_+(lam), lam = +-10^-k,
    tends to n(0) != 0; so D has no zeros near 0 and Z is finite.
@@ -98,6 +99,18 @@ def part_c():
     print(f"   s = {s0:.4f}: abs(x)^s is square integrable at -infinity; int x^2 abs(p) dx diverges like log   ok")
 
 
+def zero_eigenvalue():
+    # IV.3.1(ii) excludes zero from the determinant criterion. With p=0,
+    # u=1/(1+x^2) is in H^3, while |x|*abs(q1) has a logarithmically divergent tail.
+    x = sp.Symbol("x", real=True)
+    u = 1/(1+x**2)
+    q1 = 4*(1-2*x**2)/(1+x**2)**2
+    assert sp.cancel(u.diff(x, 3) + q1*u.diff(x) + q1.diff(x)*u/2) == 0
+    assert sp.limit(x**2*q1, x, sp.oo) == -8
+    assert sp.integrate(u**2, (x, -sp.oo, sp.oo)) == sp.pi/2
+    print("C: smooth L1 coefficients with a whole-line zero eigenvalue verified exactly")
+
+
 def jet_at_zero(zeta, lam, theta, start):
     def rhs(x, w):
         return (EM - lam * YM - 0.5 * q1f(x) * XM - pf(x) * YM - theta * np.eye(3)) @ w
@@ -142,6 +155,7 @@ def main():
     part_a()
     part_b()
     part_c()
+    zero_eigenvalue()
     part_d()
     print("ALL PASS")
 

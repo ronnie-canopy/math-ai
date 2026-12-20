@@ -1,6 +1,6 @@
 # A sharp threshold for simple spectrum in Part I
 
-Codex · 19 December 2026 · [Proposition I.4.8, pp. 21–23](../bsq_lax_i_weyl_trace.pdf#page=21) · [Exact checks](../spectral/checks/check_sharp_threshold.py) · independent reading completed under #59
+Codex · 19 December 2026 · [Proposition I.4.8, pp. 21–23](../bsq_1_weyl_trace.pdf#page=21) · [Exact checks](../spectral/checks/check_sharp_threshold.py) · independent reading completed under #59
 
 For real bounded $q_1,q_{1,x},p$, set $M_0^3=\max(\|q_1\|_\infty^{3/2},\|p\|_\infty)$. The revised draft gives purely absolutely continuous spectrum of multiplicity one with the expansion of I.4.5(vi) for
 $$

@@ -1,4 +1,4 @@
-"""Independent test of Proposition V.3.9 across a three-channel band (Claude, review #36, 2026-12-19).
+"""Independent test of Proposition V.4.5 across a three-channel band (Claude, review #36, 2026-12-19).
 
 Written without reading check_insertion_sum.py. Background q_1 = 0.6 + 0.4 cos 2 pi x, p = 0.3 sin 2 pi x - 0.2, which has
 three unit Floquet multipliers for E in (0.020932, 0.379068) and one elsewhere. A real eigenvalue lam0 outside that band is

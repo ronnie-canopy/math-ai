@@ -1,0 +1,101 @@
+% bsq_5_lax_recovery_nonuniqueness.tex Theorem 5.3 thm:localbm
+Let $(q_1,p)$ and $(\tilde q_1,\tilde p)$ be two pairs as above, with Weyl functions $m_j$ and $\tilde m_j$, and let
+$a>0$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $q_1=\tilde q_1$ and $p=\tilde p$ on $[-a,0]$.
+\item[(ii)] There are $C$ and $R$ such that for $\operatorname{Im}\lambda>0$ and $|\lambda|\ge R$ the Weyl solutions do not
+vanish at $0$ and
+\[
+|m_1(\lambda)-\tilde m_1(\lambda)|\le C|\lambda|^{-1/3}e^{-r(\lambda)a},\qquad|m_2(\lambda)-\tilde m_2(\lambda)|\le Ce^{-r(\lambda)a}.
+\]
+\item[(iii)] For some $N$, as $\kappa\to+\infty$,
+\[
+m_j(i\kappa)-\tilde m_j(i\kappa)=O\bigl(\kappa^Ne^{-\frac32\kappa^{1/3}a}\bigr),\qquad j=1,2.
+\]
+\end{enumerate}
+In particular, if $m_1=\tilde m_1$ and $m_2=\tilde m_2$ on a half line of $i\R_+$, the coefficients agree on
+$(-\infty,0]$.
+
+We use the notation of the proof of Theorem~I.\ref{I-thm:boundary}: $\Omega=\operatorname{diag}(1,\omega,\omega^2)$,
+$D=\operatorname{diag}(1,\zeta,\zeta^2)$, $V=(\omega^{(i-1)(j-1)})$. For the jets $w=(u,u_x,u_{xx})^T=DVv$ the equation
+$Hu=\lambda u$ becomes
+\[
+v_x=(\zeta\Omega+R)v,\qquad R=V^{-1}\begin{pmatrix}0&0&0\\0&0&0\\ \alpha\zeta^{-2}&-q_1\zeta^{-1}&0\end{pmatrix}V,\quad
+\alpha=-ip-\tfrac12q_{1,x},
+\]
+and, since $V/\sqrt3$ is unitary, $|R|\le K|\zeta|^{-1}$ for $|\zeta|\ge1$, with $K$ depending only on the bounds of the
+coefficients. Constants $c$, $C$ below depend only on $K$ and $a$. Write $\rho_k=\operatorname{Re}\omega^{k-1}\zeta$, so that
+$\rho_1-\rho_k\ge r(\lambda)$ for $k=2,3$.
+
+\emph{The cone.} For a solution with $v_1\ne0$ let $t=(v_2/v_1,v_3/v_1)$. Then
+\[
+t_{k,x}=(\omega^{k-1}-1)\zeta\,t_k+R_{k1}+\textstyle\sum_{l\ge2}R_{kl}t_l-t_k\bigl(R_{11}+\sum_{l\ge2}R_{1l}t_l\bigr),\qquad k=2,3.
+\]
+Let $\Gamma=\{|t_2|,|t_3|\le\varepsilon\}$ with $\varepsilon=c|\zeta|^{-2}$, $c$ large. Where $|t_k|=\max(|t_2|,|t_3|)=\varepsilon$,
+the derivative of $|t_k|$ is at most $-r\varepsilon+9K|\zeta|^{-1}<0$, since $r\ge\frac{\sqrt3}2|\zeta|$. So for $|\zeta|$
+large, solutions that start in $\Gamma$ stay in it as $x$ increases. If $t$ and $s$ are two solutions in $\Gamma$ on
+$[x_0,x_1]$, their difference satisfies $\delta_x=\operatorname{diag}((\omega^{k-1}-1)\zeta)\delta+E\delta$ with
+$|E|\le C|\zeta|^{-1}$, so the \emph{contraction estimate}
+\[
+|\delta(x_1)|\le e^{-(r-C|\zeta|^{-1})(x_1-x_0)}|\delta(x_0)|
+\]
+holds.
+Hence the images in $\Gamma$ at $x$ of $\Gamma$ at $x_0$ shrink to one point $t_*(x)$ as $x_0\to-\infty$. Along it
+$(\log|v_1|)_x\ge\rho_1-3K|\zeta|^{-1}>0$, so the corresponding solution decays exponentially at $-\infty$; it lies in
+$N_-(\lambda)$, which has dimension one. So the Weyl line lies in $\Gamma$ at every $x\le0$. In particular
+$\psi(0)=v_1(1+t_2+t_3)\ne0$, and
+\[
+m_1=\zeta\,\frac{1+\omega t_2+\omega^2t_3}{1+t_2+t_3},\qquad m_2=\zeta^2\,\frac{1+\omega^2t_2+\omega t_3}{1+t_2+t_3}
+\]
+at $x=0$. On $\Gamma$ the map $t\mapsto m_1$ is Lipschitz with constant $C|\zeta|$ and $t\mapsto m_2$ with constant
+$C|\zeta|^2$; conversely $t$ is a Lipschitz function of $(m_1/\zeta,m_2/\zeta^2)$, so two Weyl lines in $\Gamma$ differ by at
+most $C(|\Delta m_1|/|\zeta|+|\Delta m_2|/|\zeta|^2)$, where $\Delta m_j$ is the difference of their Weyl functions.
+
+\emph{(i) implies (ii).} On $[-a,0]$ the two Weyl lines satisfy the same equation and lie in $\Gamma$, so their
+Euclidean distance is at most $2\sqrt2\varepsilon$ at $-a$ and, by contraction, at most $2\sqrt2\varepsilon e^{Ca/|\zeta|}e^{-ra}\le
+C|\zeta|^{-2}e^{-ra}$ at $0$. The formulas for $m_1$ and $m_2$ give (ii). (ii) implies (iii) with $N=0$.
+
+\emph{(iii) implies (i).} Let $Y(x,\lambda)$ and $\tilde Y(x,\lambda)$ be the matrix solutions of the two equations in
+jets with $Y(0)=\tilde Y(0)=1$, and $T=Y\tilde Y^{-1}$. For fixed $x$, $T$ is an entire function of $\lambda$ (the
+determinants are $1$, since the traces of the matrices are zero), and by the Gronwall inequality in the coordinates
+$v$, $|T(x,\lambda)|\le e^{C(1+|\lambda|)^{1/3}}$. Fix $0<a'<a$ and $x=-s\in[-a',0]$, and let $\lambda=i\kappa$, so
+$\zeta=\kappa^{1/3}$, $\rho_1=\zeta$ and $\rho_2=\rho_3=-\zeta/2$. Let $T_v=(DV)^{-1}TDV$; it maps the coordinates $v$ of
+a solution of the second equation at $x$ to those of the solution of the first equation with the same data at $0$. We
+show that $|T_v|\le C$ for large $\kappa$. Let $n(x)=(1,t_*(x))$ and $\tilde n(x)=(1,\tilde t_*(x))$ be the Weyl
+directions of the two equations, and $E$ the span of the last two unit vectors. Three estimates hold for large
+$\kappa$:
+(a) going down from $0$ to $x$, every solution grows at most like $e^{(\zeta/2+K/\zeta)s}$, since
+$\operatorname{Re}\langle v,(\zeta\Omega+R)v\rangle\ge(-\zeta/2-K/\zeta)|v|^2$;
+(b) the Weyl solution of either equation, with $v_1=1$ at $0$, has $|v(x)|\le2e^{-(\zeta-C/\zeta)s}$, and the factor by
+which it grows from $x$ to $0$ is at most $e^{(\zeta+C/\zeta)s}$, by the bounds on $(\log|v_1|)_x$ along $\Gamma$;
+(c) if a solution of the second equation is written as $\gamma\tilde n+(0,\beta)$ with $\beta\in E$, then
+$\beta_x=(\zeta\operatorname{diag}(\omega,\omega^2)+\tilde R_{EE}-\tilde t_*\tilde R_{1E})\beta$, whose diagonal principal part has Hermitian part
+$-(\zeta/2)I$. The remaining matrix has norm at most $C/\zeta$. Taking the real part of the inner product with $\beta$
+gives $(|\beta|^2)_x\le(-\zeta+2C/\zeta)|\beta|^2$, whence $|\beta(0)|\le e^{-(\zeta/2-C/\zeta)s}|\beta(x)|$, and
+$\gamma_x=(\zeta+\tilde R_{11}+\tilde R_{1E}\tilde t_*)\gamma+\tilde R_{1E}\beta$ gives $|\gamma(0)|\le Ce^{(\zeta+C/\zeta)s}$ for data of norm one at $x$.
+Now let $|u|=1$ at $x$, and follow the solution of the second equation through $u$ to $0$:
+$u\mapsto\gamma(0)\tilde n(0)+(0,\beta(0))$. Then
+\[
+T_vu=\gamma(0)\,Y_v(x)\tilde n(0)+Y_v(x)(0,\beta(0)),
+\]
+where $Y_v$ is the solution matrix of the first equation in the coordinates $v$. By (a) and (c) the second term is at
+most $Ce^{Cs/\zeta}$. In the first, $\tilde n(0)=n(0)+(\tilde n(0)-n(0))$; $Y_v(x)n(0)$ is the Weyl solution of the first
+equation, of size at most $2e^{-(\zeta-C/\zeta)s}$ by (b), and by (iii) and the remark on the inverse map,
+$|\tilde n(0)-n(0)|\le C\kappa^{N}e^{-\frac32\zeta a}$, which (a) turns into at most
+$C\kappa^Ne^{(\zeta/2+K/\zeta)s-\frac32\zeta a}$. With $|\gamma(0)|\le Ce^{(\zeta+C/\zeta)s}$ the first term is at most
+$C+C\kappa^Ne^{-\frac32\zeta(a-a')+Ca/\zeta}$, which is bounded. So $|T_v|\le C$, and $|T(x,i\kappa)|\le|\zeta|^2|T_v|\le
+C\kappa^{2/3}$.
+
+The function $f(\sigma)=T_{jk}(x,-i\sigma^2)$ is analytic for $\operatorname{Re}\sigma>0$ and continuous up to the
+boundary, it grows at most like $e^{C|\sigma|^{2/3}}$, and on the boundary $\sigma=i\tau$, where $-i\sigma^2=i\tau^2$, it is
+at most $C(1+|\tau|)^{4/3}$. By the Phragm\'en--Lindel\"of principle, applied to $f(\sigma)/(1+\sigma)^{4/3}$, $|f(\sigma)|\le
+C(1+|\sigma|)^{4/3}$ in the half plane. Since $\sigma\mapsto-i\sigma^2$ maps the half plane onto $\C\setminus i\R_+$,
+$|T_{jk}(x,\lambda)|\le C(1+|\lambda|)^{2/3}$ on $\C$, and the entire function $T_{jk}(x,\cdot)$ is constant.
+
+So $Y(x,\lambda)=T(x)\tilde Y(x,\lambda)$ with $T$ independent of $\lambda$, and $AT=T_x+T\tilde A$, where
+$A=\left(\begin{smallmatrix}0&1&0\\0&0&1\\\alpha-i\lambda&-q_1&0\end{smallmatrix}\right)$ and $\tilde A$ are the matrices of the
+equations in jets. The coefficient of $\lambda$ gives $e_3e_1^TT=Te_3e_1^T$, so $T$ has the rows $(\tau,0,0)$,
+$(a_1,b_1,0)$, $(c_1,d_1,\tau)$. The other entries of the equation give, in turn, $b_1=\tau$, $a_1=\tau_x$, $c_1=\tau_{xx}$,
+$d_1=2\tau_x$ and $-3\tau_x=0$. So $\tau=1$, since $T(0)=1$, hence $T=1$, and then the last row gives $q_1=\tilde q_1$ and
+$\alpha=\tilde\alpha$, that is, $p=\tilde p$, on $[-a',0]$. Since $a'<a$ was arbitrary and the coefficients are continuous,
+(i) follows. The last statement is (iii) for every $a$.

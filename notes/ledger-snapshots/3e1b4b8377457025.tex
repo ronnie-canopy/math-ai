@@ -1,0 +1,13 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 10.1 thm:real
+Let $\cF(z,y)=y^3+S(z)y-T(z)$ with $m\ge2$ and $3\nmid m$ have real coefficients and define a nonsingular curve of genus $g=m-1$, with the coefficient of $z^{m-1}$ in $T$ equal to zero. Suppose that its real points form $g+1$ ovals, one through $P_\infty$ and $g$ others, $\Gamma_1,\dots,\Gamma_g$. Let $\Dd_0=P_1+\dots+P_g$ with $P_i\in\Gamma_i$. Then the solution $q_1(x,t)$, $q_0(x,t)$ of the flow $t=t_2$ with $\Dd(0,0)=\Dd_0$ is real analytic, bounded and quasi-periodic on $\R^2$.
+
+For $m=2$ we have $U_2=(s_*/3)U_1$ by Theorem~\ref{thm:hier}(iii).
+This includes the stationary example $s_*=0$ of Section~\ref{sec:four}.
+The following argument applies also to this one-dimensional torus. Let $P_i=(z_i,y_i)\in\Gamma_i$ for all $i$, and let $\Phi=(\varphi_k(P_i))_{k,i}$. We claim $\det\Phi\ne0$. Otherwise there is a real holomorphic differential $\eta=\sum_kc_k\varphi_k\,dz/\cF_y\ne0$ that vanishes at $P_1,\dots,P_g$. On the circle $\Gamma_i$ it is $b(\theta)\,d\theta$ with a real periodic function $b$, so the number of its zeros on $\Gamma_i$, counted with multiplicity, is even. At least one zero was prescribed, so the number is at least two. Then $\eta$ has at least $2g$ zeros, but its degree is $2g-2$.
+
+By Theorem~\ref{thm:hier}(i), the divisor moves linearly under the Abel map, in the direction $U_1$ for $x$ and $U_2$ for $t$. In terms of the points this is
+\[
+\dot z_i=\cF_y(P_i)\,v_i,\qquad \dot y_i=-\cF_z(P_i)\,v_i,\qquad \Phi\,v=-e,
+\]
+where $e$ is the first unit vector for the flow in $x$ and $U_2$ of Theorem~\ref{thm:hier} for the flow in $t$; for $m\ge4$ and $s_*=0$ the latter is the second unit vector, and it is real in every case. This is a real analytic vector field on the compact torus $\Gamma_1\times\dots\times\Gamma_g$, since $\det\Phi\neq0$ there. So its solutions exist for all real $x$ and $t$ and stay on the torus. Each such divisor is nonspecial and avoids $P_\infty$, so its class avoids the sigma divisor. Thus Theorem~\ref{thm:ivp}(i) and the formulas of Theorem~\ref{thm:hier} give real analytic bounded potentials on this compact torus. Reality follows from the first inversion row by solving the real linear system
+with matrix $\Phi^T$ and using the real coefficients of \eqref{eq:expand}. The fields commute since their images under the locally invertible Abel map are constant. Its restriction is injective by uniqueness of the effective representative of a nonspecial class of degree $g$, and its image is open and closed in a real component. Hence the potentials are quasi-periodic.

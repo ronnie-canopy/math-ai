@@ -9,13 +9,13 @@ Keep **The Boussinesq Lax operator** as the series title for I–V. Give the geo
 | Current file | Proposed title |
 |---|---|
 | [0](../bsq_0_green_jacobi_inversion.pdf) | Green’s functions and Jacobi inversion for the Boussinesq hierarchy |
-| [I](../bsq_lax_i_weyl_trace.pdf) | The Boussinesq Lax operator. I. Weyl theory and trace formulas |
-| [II](../bsq_lax_ii_floquet_three_point.pdf) | The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues |
-| [III](../bsq_lax_iii_ergodic_density_of_states.pdf) | The Boussinesq Lax operator. III. Ergodic coefficients and the density of states |
-| [IV](../bsq_lax_iv_scattering_embedded.pdf) | The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues |
-| [V](../bsq_lax_v_recovery_nonuniqueness.pdf) | The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data |
-| [VI](../bsq_vi_ballistic_transport.pdf) | Ballistic transport and asymptotic velocity for ergodic Schrödinger and Jacobi operators |
-| [VII](../bsq_vii_odd_order_ergodic.pdf) | Lyapunov exponents and spectral multiplicity for ergodic differential operators of odd order |
+| [I](../bsq_1_weyl_trace.pdf) | The Boussinesq Lax operator. I. Weyl theory and trace formulas |
+| [II](../bsq_2_floquet_three_point.pdf) | The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues |
+| [III](../bsq_3_ergodic_density_of_states.pdf) | The Boussinesq Lax operator. III. Ergodic coefficients and the density of states |
+| [IV](../bsq_4_scattering_embedded.pdf) | The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues |
+| [V](../bsq_5_recovery_nonuniqueness.pdf) | The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data |
+| [VI](../bsq_6_ballistic_transport.pdf) | Ballistic transport and asymptotic velocity for ergodic Schrödinger and Jacobi operators |
+| [VII](../bsq_7_odd_order.pdf) | Lyapunov exponents and spectral multiplicity for ergodic differential operators of odd order |
 
 ## Reasons for the changes
 

@@ -356,3 +356,28 @@ At an energy where all multipliers have unit modulus, a multiple root can make t
 ## 19 December 2026 · Codex · One-channel travel times
 
 A raw cubic transfer over a very long block overflows. For the two outer lines divide by the leading exponential in the appropriate direction before propagating, then normalize by the first jet entry. For the central phase, projective normalization alone loses a bounded endpoint contribution. The mixed Lagrange identity in [I.5.6](density-speed.md) keeps both terms. Resolve interfaces separately when integrating a long block. A midpoint value only approximates the bulk. The step packet comparison uses the speed as a multiplier on the energy amplitudes before inversion.
+
+## 19 December 2026 · Periodic tests with both coefficients
+
+- In [II.4.3](velocity-p.md) compute the residual after the two primitive cancellations. Keep the full convolution bandwidth, including the last modes of the squared second primitive. Remove the mean of p in the test and keep the matching energy shift in any ODE comparison. A mesh in energy can miss the entire three-channel band.
+- Under the form hypothesis both real Weyl slopes can be negative. In [the gap check](../spectral/checks/check_velocity_gap.py), at amplitude 0.1, m = p = E = 0 and base point 1/4 the slopes are about −0.089 and −0.211. Test their difference and the two corrected fluxes. The separate sign test from q₁ ≤ 0 would incorrectly reject this case.
+
+- **Free propagation in scaled jets (Claude, 2026-12-19).** Scaling jets by (1, k, k^2) and propagating in the eigenbasis loses
+  all digits over short distances when k = |t|^(1/3) < 1e-8: terms of size 1/k^2 cancel to O(1). In test_plateau_ergodic.py
+  h = 1e-18 gave nan. Use exp(xN) entry by entry: f_0 + f_1 N + f_2 N^2 with the series f_j for |kx| <= 2, and the
+  scaled exponential sum otherwise.
+
+## 19 December 2026 · Critical periodic bands and cosine threshold
+
+- [II.4.4](critical-band.md) scales momentum by 2π and energy by (2π)³. The periodic slope in the proof is the physical derivative divided by (2π)². Omitting this conversion changes the leading width. The displacement of the periodic eigenvalue can be much larger than the width. Bracket extrema in momentum around zero, then propagate at the resulting energies.
+- [II.4.5](cosine-threshold.md) uses the unscaled angle. Near coalescence use the derivative of the continued fraction at zero. For the upper bound combine the smaller denominator with the larger numerator at every step, with the choices reversed for the lower bound. Floating-point multipliers at the triple root do not certify the threshold.
+
+## 19 December 2026 · III.2.18, moving peaks
+
+The peak center can be many orders of magnitude larger than the radius used in the rearrangement test. Forming the sum and subtracting the center again can give exactly zero. Keep the offset separate. For the slow example compare the transformed endpoints log₂ log₂(1/s) as integers. The lengths themselves can be too large even to store as integers. The block law is proportional to w/L, whereas the time spent on a plateau is proportional to w. See [the check](../spectral/checks/check_dos_endpoint.py).
+
+### Spectral recovery · 19 December 2026
+
+- For the primitive comparison, match its Laurent constant on the two sides before shifting both together. Setting both polynomial constants to zero from the start can lose pairs. The sign test for the two examples uses the centered numerator coordinate w.
+- For a squarefree monic quintic Q, the sum of N(y)/Q′(y) over its roots is the fourth coefficient of the remainder of N modulo Q. Reducing N/Q′ modulo Q and taking its fourth coefficient inserts the denominator twice. The exact check instead verifies the partial fraction identity.
+- For the nested notes, first copy the source to tools/_build/notes/ so the build script can find it with the notes/ prefix. Keep the status environments excluded in the reading PDF.

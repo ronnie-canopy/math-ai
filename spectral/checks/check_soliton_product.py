@@ -1,4 +1,4 @@
-"""Independent test (Claude, 2026-12-19) of VII.2.18 (thm:solitonslopes), written without check_soliton_slopes.py:
+"""Independent test (Claude, 2026-12-19) of VII.5.6 (thm:solitonslopes), written without check_soliton_slopes.py:
 (1) e^{-iax} psi = det(M - e l)/det M = <prod A(a,E_j)^{s_j}> (principal-minor average), random J = 5;
 (2) sum of the three g over cube roots = 0 and prod A = 1;
 (3) -D_+ gamma_2 = W(k)/(3k^2) by finite differences of g, uniform density on [1,2], L = 6;

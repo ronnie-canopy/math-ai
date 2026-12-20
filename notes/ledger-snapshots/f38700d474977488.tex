@@ -1,0 +1,74 @@
+% bsq_lax_iii_ergodic_density_of_states.tex Theorem 2.18 thm:dosendpoint
+Under the hypotheses of Theorem~\ref{thm:velgapdos} put
+\[
+ P=\{E:d(E)=+\infty\},\qquad
+ K=\{E:d\text{ is essentially unbounded on every neighborhood of }E\}.
+\]
+Then $K$ is compact, $P\subseteq K$ is a polar $G_\delta$ set for
+$|x-y|^{-2/3}$, and $\operatorname{int}K\subseteq\overline P$.
+Unless the family is almost surely a single free translate,
+$s^{2/3}d_{\R}^*(s)\to0$ as $s\downarrow0$.
+
+Conversely, for every such pair $P,K$ and every positive function
+$\eta(s)\to0$ as $s\downarrow0$, there is a smooth ergodic family with
+$q_1=0$, nonconstant $p$, positive Lyapunov exponent everywhere and
+continuous positive sample densities realizing this pair, with
+\[
+ \lim_{s\downarrow0}\frac{s^{2/3}d_I^*(s)}{\eta(s)}=+\infty
+ \quad\text{for every bounded open interval $I$ meeting $K$.}
+\]
+
+Theorem~\ref{thm:dospolar} and Step~2 of Theorem~\ref{thm:velgapdos}
+give polarity and a uniform density bound outside a compact interval.
+Thus $K$ is closed and bounded. By lower semicontinuity, $P\subseteq K$ and each
+$\{d>N\}$ is open and meets every open subinterval of $\operatorname{int}K$.
+Baire's theorem gives the inclusion for the interior.
+
+By ergodicity, free translates either have probability zero or give a
+single translate. In the latter case $d(E)=(6\pi)^{-1}|E-a|^{-2/3}$
+and $s^{2/3}d_{\R}^*(s)=2^{2/3}/(6\pi)$. In the first case $M=\sup_{\R}D_0$ is finite almost surely by the bound at infinity
+and continuity (Theorem~I.\ref{I-thm:velform}), and measurable by taking
+the supremum over rationals. The first bound in \eqref{eq:dosenvelope},
+with the slope gap as in Theorem~\ref{thm:velgapdos}, gives
+$\int_U D_0\le C s^{1/3}$ before averaging, for $|U|=s$. Thus
+\[
+ s^{2/3}d_{\R}^*(s)\le s^{-1/3}\sup_{|U|=s}\nu(U)
+ \le\mathbb E\min(C,s^{2/3}M)\longrightarrow0
+\]
+by dominated convergence.
+
+For the converse, the periodic example of Theorem~\ref{thm:dospolar}
+suffices if $K$ is empty. Otherwise use its block construction with
+bounded labels $a_{jn}$, summable positive weights $w_{jn}$ and lengths
+$L_{jn}\ge2$ that are powers of two. Choose blocks with probabilities
+proportional to $w_{jn}/L_{jn}$. Normalizing the weights only changes
+constants, so \eqref{eq:polarblock} gives on each compact interval
+\[
+ d(E)\asymp\sum_{j,n}w_{jn}\min(L_{jn}^2,|E-a_{jn}|^{-2/3}).
+\]
+We use two kinds of rows, with $n\ge1$ and $w_{jn}L_{jn}^2\ge1$ throughout.
+
+If $P\ne\varnothing$, take the atomic measure of Theorem~\ref{thm:dospolar}
+with potential infinite exactly on $P$. For each atom $b_j$ of mass
+$\mu_j$ use $a_{jn}=b_j$, $w_{jn}=2^{-n}\mu_j$. As in that proof these
+rows give divergence exactly on $P$. The atoms are dense in $P$, since
+the potential is bounded on sets at positive distance from the atoms.
+
+For a countable dense subset $\{z_j\}$ of $\partial K$ add separate rows
+with $a_{jn}\notin K$, $|a_{jn}-z_j|<2^{-j-n}$ and
+\[
+ w_{jn}=2^{-j-n}\operatorname{dist}(a_{jn},K)^{2/3}.
+\]
+Their total contribution to the series on $K$ is at most one. Near each
+point outside $K$ all but finitely many labels stay a positive distance
+away, and the exceptional terms are capped. Thus there is local boundedness
+off $K$ and no change to $P$.
+
+Increase $\eta(s)$ by $s^{1/3}$. In each row choose $1\ge s_{j0}>s_{j1}>\cdots$
+tending to zero with $\eta(s)\le w_{jn}^2$ for $0<s\le s_{j,n-1}$,
+and enlarge $L_{jn}$ so $L_{jn}^{-3}\le s_{jn}$. Every $I$ in the statement
+contains a row limit since $K=\overline P\cup\partial K$. For this row
+and all large $n$, whenever $s_{jn}\le s\le s_{j,n-1}$, the interval of
+radius $s$ about $a_{jn}$ lies in $I$. There $d\ge c_I w_{jn}s^{-2/3}$.
+Its length is $2s$, so $s^{2/3}d_I^*(s)/\eta(s)\ge c_I/w_{jn}\to\infty$.
+Since $\eta(s)\ge s^{1/3}$ this also proves essential unboundedness on $I$.

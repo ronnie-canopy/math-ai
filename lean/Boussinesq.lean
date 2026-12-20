@@ -1,5 +1,6 @@
 import Boussinesq.Basic
 import Boussinesq.Sharp
+import Boussinesq.Convexity
 import Boussinesq.ThreePoint
 import Boussinesq.Cubic
 import Boussinesq.CubicExtra

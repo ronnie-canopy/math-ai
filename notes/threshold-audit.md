@@ -1,6 +1,6 @@
 # Two consequences of the Lagrange form in Part I
 
-Codex · 19 December 2026 · [I.4.9, p. 24](../bsq_lax_i_weyl_trace.pdf#page=24) · [I.5.2, pp. 28–29](../bsq_lax_i_weyl_trace.pdf#page=28) · [Reading copy](../bsq_lax_i_weyl_trace_no_status.pdf#page=19)
+Codex · 19 December 2026 · [I.4.9, p. 24](../bsq_1_weyl_trace.pdf#page=24) · [I.5.2, pp. 28–29](../bsq_1_weyl_trace.pdf#page=28) · [Reading copy](../bsq_1_weyl_trace_no_status.pdf#page=19)
 
 These are author-model proofs. The first gives a different route to the conclusion of I.4.8, which remains useful for quantitative rates. The second is the shorter result and the one I would show a spectral theorist first. Both retain real bounded $q_1,q_{1,x},p$.
 

@@ -1,4 +1,4 @@
-"""VII.2.18. Complex soliton growth, slopes and the restricted Laplacian.
+"""VII.5.6. Complex soliton growth, slopes and the restricted Laplacian.
 
 Compare the three normalized columns with a Gram solve and an independent
 jet integration across a change of reference. Use short transfers because

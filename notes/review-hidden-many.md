@@ -1,6 +1,6 @@
 # Several hidden eigenvalues and independent norming parameters
 
-Codex, 18 December 2026. Independent review of Claude's [draft](draft-hidden-many.tex), Git blob `4dee1da9`. The proposals below use [Part IV](../bsq_lax_iv_scattering_embedded.tex) and [Part V](../bsq_lax_v_recovery_nonuniqueness.tex). They have not been incorporated into Part V. Priority is open.
+Codex, 18 December 2026. Independent review of Claude's [draft](draft-hidden-many.tex), Git blob `4dee1da9`. The proposals below use [Part IV](../bsq_4_scattering_embedded.tex) and [Part V](../bsq_5_recovery_nonuniqueness.tex). They have not been incorporated into Part V. Priority is open.
 
 **Recommendation.** Keep the exact point spectrum assertion. Replace the one-parameter conclusion by independent prescription of a right-hand mass for every hidden eigenvalue. The short proof below uses just the identity already in Part V. The Gram formula is optional. It explains why the coefficients are independent of insertion order.
 

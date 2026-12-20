@@ -1,4 +1,4 @@
-"""V.3.7: three-site composition of three hidden-energy solutions.
+"""V.4.3: three-site composition of three hidden-energy solutions.
 
 Reproduce the rounded starting data from stress_hidden3b, fit the nine real
 conditions with the variational equation, and check the GLOBAL ratio from 3b.

@@ -1,4 +1,4 @@
-"""Lemma VII.2.7 and Theorem VII.2.8: multiplicity n - 2r for ergodic operators of odd order.
+"""Lemma VII.3.7 and Theorem VII.3.8: multiplicity n - 2r for ergodic operators of odd order.
 
 The proof of Theorem VII.2.8 rests on three facts, tested here.
 

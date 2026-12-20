@@ -1,0 +1,16 @@
+% bsq_5_lax_recovery_nonuniqueness.tex Theorem 5.1 thm:borg
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] $q_1=0$ and $p$ is constant.
+\item[(ii)] There is a real $c$ such that $\xi(\lambda,x)=\xi_0(\lambda+c)$ for all $x$ and all real $\lambda\ne-c$.
+\item[(iii)] For every $x$, $\xi(\lambda,x)-\xi_0(\lambda)=o(\lambda^{-5/3})$ as $\lambda\to+\infty$.
+\end{enumerate}
+In (ii), $c=p$. Moreover $q_1=0$ if and only if $\xi(\lambda,x)-\xi_0(\lambda)=o(\lambda^{-2/3})$ as
+$\lambda\to+\infty$ for every $x$.
+
+If (i) holds, then $H=H_0-p$, so $G_H(x,x,\lambda)=G_0(\lambda+p)$, which is (ii) with $c=p$. If (ii) holds, then
+$\xi(\lambda,x)=\frac56=\xi_0(\lambda)$ for $\lambda>|c|$. Assume (iii). In (I.\ref{I-eq:xiexp}) the coefficient of
+$\lambda^{-2/3}$ is $\frac{\sqrt3}{6\pi}q_1(x)$, so $q_1=0$. Then the term with $\lambda^{-4/3}$ vanishes, and the
+coefficient of $\lambda^{-5/3}$ is $-\frac{\sqrt3}{9\pi}p_{xx}(x)$. So $p_{xx}=0$, and a bounded function with $p_{xx}=0$ is
+constant. The shift in (ii) is unique since $\xi_0$ takes different values on opposite sides of zero.
+The final equivalence follows from the same coefficient of $\lambda^{-2/3}$ and the remainder estimate.

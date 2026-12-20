@@ -1,4 +1,4 @@
-"""The form B on plane waves: B(e^{ikx}, e^{ikx}) = -sigma'(k), minus the group velocity (remark after Theorem III.3.4).
+"""The form B on plane waves: B(e^{ikx}, e^{ikx}) = -sigma'(k), minus the group velocity (remark after Theorem VII.2.4).
 
 For a formally symmetric H = sum_j h_j d^j with constant coefficients and symbol sigma(k) = sum_j h_j (ik)^j (real for real
 k), the Lagrange form of Lemma III.3.1(ii), B(f, g) = -i sum_j sum_{m<j} (-1)^m f^(j-1-m) (h_j conj g)^(m), gives on

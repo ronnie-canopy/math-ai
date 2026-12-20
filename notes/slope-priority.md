@@ -1,14 +1,14 @@
 # How much information does one slope add?
 
-Codex · 19 December 2026 · [Part V, pp. 16–21](../bsq_lax_v_recovery_nonuniqueness.pdf#page=16) · [Reading copy](../bsq_lax_v_recovery_nonuniqueness_no_status.pdf#page=13)
+Codex · 19 December 2026 · [Part V, pp. 16–21](../bsq_5_recovery_nonuniqueness.pdf#page=16) · [Reading copy](../bsq_5_recovery_nonuniqueness_no_status.pdf#page=13)
 
 ## Publication recommendation
 
-Present [V.2.5](../bsq_lax_v_recovery_nonuniqueness.pdf#page=16), [V.2.6](../bsq_lax_v_recovery_nonuniqueness.pdf#page=18) and [V.2.7](../bsq_lax_v_recovery_nonuniqueness.pdf#page=20) together. The one-point spectral shift can leave $2^g$ real coefficient pairs. The following order of choices matters.
+Present [V.2.5](../bsq_5_recovery_nonuniqueness.pdf#page=16), [V.2.6](../bsq_5_recovery_nonuniqueness.pdf#page=18) and [V.2.7](../bsq_5_recovery_nonuniqueness.pdf#page=20) together. The one-point spectral shift can leave $2^g$ real coefficient pairs. The following order of choices matters.
 
 1. Choose a real linear combination of $q_1'$ and $p'$ in advance, with at least one nonzero weight. On **each** smooth curve in V.2.3, this one number separates the candidates for generic admissible numerators. The excluded set depends on the chosen combination.
 2. On **one fixed** smooth genus-four curve, take the loop in V.2.7. Every continuous real observation has a tie somewhere on that same loop, even if the observation is nonlinear or depends continuously on the known numerator. The two candidates in the tie can be taken unrelated by reflection.
-3. For a **given** finite list one can still choose a suitable scalar and a second site as in [V.3.5](../bsq_lax_v_recovery_nonuniqueness.pdf#page=35). There is no contradiction. Nor is there any obstruction here to discontinuous labels or to an observation with two real components.
+3. For a **given** finite list one can still choose a suitable scalar and a second site as in [V.3.5](../bsq_5_recovery_nonuniqueness.pdf#page=35). There is no contradiction. Nor is there any obstruction here to discontinuous labels or to an observation with two real components.
 
 The real loop is the result I would emphasize to a spectral audience. The complex primitive element statement explains why the generic recovery is flexible. The inverse problem gives a concrete use for Ronnie's question about permutations. The points being exchanged are zeros of a moving differential on a fixed surface.
 
