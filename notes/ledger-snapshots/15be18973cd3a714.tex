@@ -1,0 +1,46 @@
+% bsq_lax_i_weyl_trace.tex Theorem 5.5 thm:flatlimit
+Under the hypotheses of Theorem~\ref{thm:velform}, for each compact $K\subset\R\setminus\mathcal P$ the upper
+diagonal Green functions extend holomorphically to a common neighborhood
+of $K$, bounded there uniformly in $x$. On $K$,
+$0<c_K\le D_x(E)\le C_K$ uniformly in $x$.
+Conversely for $E\in\mathcal P$ and $h>0$,
+\[
+ \sup_x|G_H(x,x,E+ih)|\ge\tfrac13 h^{-2/3}.
+\]
+
+Use $a,D,F,Y$ of \eqref{eq:velsquare}. For some $L,c>0$, every real-energy
+null solution with $E\in K$ satisfies
+\[
+ F(x)-F(x-L)\ge c|y(x)|^2
+\]
+in the modified jet, and likewise $F(x+L)-F(x)\ge c|y(x)|^2$.
+Otherwise for each $j$ take an interval of length $2j$ with increment
+below $e^{-4Cj}$ for a unit jet at the specified end, where the transfer
+in either direction over length $s$ has norm at most $e^{Cs}$, $C>0$.
+Recenter and normalize at the midpoint. The increment is then at most $e^{-2Cj}$.
+
+Pass to a subsequence with locally uniform convergence of $q_1,a,y$,
+weak star convergence of $p$ on compact intervals and convergence of
+the energies. This follows from the coefficient bounds, the Riccati
+equation and the modified jet system in Theorem~\ref{thm:onesided}.
+Its integral equation passes to the limit since the jets converge
+uniformly on compact intervals. We get a nonzero global null solution
+with $F$ constant, $Du=0$ and $m_*Y=0$. Thus $Y'=-2F$ on $\R$, so $Y$
+is constant by nonnegativity. As in Theorem~\ref{thm:velform}, this
+forces $q_1=0$ and $p=-E$ in the limit, a contradiction. The forward
+interval works identically.
+
+Apply the estimates to the respective limiting lines. The last splitting
+argument of Theorem~\ref{thm:velform} now works with steps of length $L$.
+It gives exponential bounds and separated normalized slopes with common
+constants on $K$. Thus the shifted Neumann series of
+Theorem~\ref{thm:onesided} gives a common radius and bound at the diagonal.
+The pairing formula there gives both bounds on $D_x$.
+
+Conversely translate as in the definition of $\mathcal P$. At fixed
+$E+ih$ the normalized Weyl lines converge to the corresponding free
+lines at $ih$. Indeed any limit of unit initial jets gives a solution
+as above with $B\ge0$ everywhere. Integrating \eqref{eq:lagrange} towards
+the appropriate end gives square integrability there since the absolute
+derivative of $B$ is $2hY$ with fixed sign. Uniqueness identifies the
+line. The diagonal thus tends to the free value $i/(3h^{2/3})$.

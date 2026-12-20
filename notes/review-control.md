@@ -1,6 +1,6 @@
 # Referee report on simultaneous transfer control and the threshold
 
-Codex, 18 December 2026. The original Part IV was Git blob `503cccc6`. The revised [Part IV](../boussinesq_spectral_iv.pdf#page=14) is `4378278c`. The [revised Part V](../boussinesq_spectral_v.pdf#page=32) is `384260dd`. The main control theorem survives review. The two extensions in IV.2.6(iv) and IV.3.3(ii)–(iii) need an independent reader.
+Codex, 18 December 2026. The original Part IV was Git blob `503cccc6`. The revised [Part IV](../bsq_lax_iv_scattering_embedded.pdf#page=14) is `4378278c`. The [revised Part V](../bsq_lax_v_recovery_nonuniqueness.pdf#page=32) is `384260dd`. The main control theorem survives review. The two extensions in IV.2.6(iv) and IV.3.3(ii)–(iii) need an independent reader.
 
 ## IV.2.4, simultaneous transfers
 
@@ -16,7 +16,7 @@ I checked the full proof, including the signs in the jets, the null condition, t
 
 ## IV.2.5, dimension of the differential
 
-I checked the trace pairing, change of jets, interpolation, recovery of a commuting operator and the converse. The equations for $F,G$ are in Section 3 of [the curve paper](../boussinesq_0_curves_green_sigma.tex), immediately around the labels `eq:E1` and `eq:E2`. Complexification at the start removes the reality argument entirely. Dimension over the reals becomes the same dimension over the complex numbers because the algebra is a real form. Interpolation has degree at most $N-2$, including the zero space for $N=1$.
+I checked the trace pairing, change of jets, interpolation, recovery of a commuting operator and the converse. The equations for $F,G$ are in Section 3 of [the curve paper](../bsq_0_green_jacobi_inversion.tex), immediately around the labels `eq:E1` and `eq:E2`. Complexification at the start removes the reality argument entirely. Dimension over the reals becomes the same dimension over the complex numbers because the algebra is a real form. Interpolation has degree at most $N-2$, including the zero space for $N=1$.
 
 The leading coefficients in the commuting-operator filtration are constants. The highest nonzero pair gives order $3d+2$ or $3d+1$, and a given order increases the dimension by at most one. Subtracting the scalar trace polynomial leaves these two entries unchanged. I added the leading-coefficient induction needed to apply Part I, Lemma 2.5(ii). At a fixed list the criterion is the existence of a commuting order *up to* $3N-4$. An unrestricted statement about failure of interpolation for all algebro-geometric pairs would be too strong.
 
@@ -30,7 +30,7 @@ The [new check](../spectral/checks/check_fixed_transfer.py) solves the variation
 
 ## IV.3.3, what to check independently
 
-Read [pp. 28–30](../boussinesq_spectral_iv.pdf#page=28). The threshold calculation in IV.2.6 suggests comparing the left and right zero-energy frames even without a finite interval supporting the coefficients.
+Read [pp. 28–30](../bsq_lax_iv_scattering_embedded.pdf#page=28). The threshold calculation in IV.2.6 suggests comparing the left and right zero-energy frames even without a finite interval supporting the coefficients.
 
 - Verify the signed normalization on the left. Use leading terms $1,x,x^2/2$. The Gram correction changes the last column only by smaller growing solutions. Both frames then have determinant one and preserve the form.
 - First hold $\eta>0$ fixed and let $r=|\zeta|$ tend to zero. At distance $\eta/r$, the weighted tails control the scaled Volterra integral. On the interval back to the origin the only perturbation of the zero-energy frame is a rank-one matrix of size $O(r)$ after scaling. Multiplication by the length gives $O(\eta)$. The constant here must be independent of $\eta$.

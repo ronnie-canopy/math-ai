@@ -1,0 +1,38 @@
+% bsq_lax_ii_floquet_three_point.tex Proposition 4.2 prop:velmult
+Let $q_1$ and $p$ be real, smooth and of period $1$.
+\begin{enumerate}
+\item[(i)] If $H\psi=\lambda\psi$ with $\lambda$ real and $\psi(x+1)=\rho\psi(x)$, $|\rho|=1$, then
+\[
+ B(\psi,\psi)=-\bigl\langle3|\psi_x|^2-q_1|\psi|^2\bigr\rangle\le-m_*(q_1)\,\bigl\langle|\psi|^2\bigr\rangle .
+\]
+\item[(ii)] If $m_*(q_1)\ge0$, then $\mathfrak S_3$ is empty: the spectrum of $H$ is purely absolutely continuous and of
+multiplicity one.
+\item[(iii)] $m_*(q_1)\ge0$ if $q_1\le0$, and more generally if $3w_{xx}+q_1w\le0$ for some positive $w$ of period $1$.
+The condition is not necessary: $\mathfrak S_3$ can be empty when $m_*(q_1)<0$.
+\end{enumerate}
+
+(i) The identity \eqref{I-eq:convexjet} of Part~I,
+$(|\psi|^2)_{xx}=3|\psi_x|^2-q_1|\psi|^2+B(\psi,\psi)$, holds for every smooth $\psi$, with $B(\psi,\psi)$ evaluated
+pointwise. At real energy $B(\psi,\psi)$ is constant by Lemma~I.\ref{I-lem:lagrange}. Since $|\rho|=1$, the function
+$|\psi|^2$ has period $1$, so the integral of its second derivative over a period vanishes. This gives the equality.
+For the inequality let $\chi\in C_c^\infty(\R)$ be real, not identically zero, and $f_N(x)=\chi(x/N)\psi(x)$. The functions $|\psi|^2$,
+$|\psi_x|^2$ and $q_1|\psi|^2$ have period $1$, and $\chi(\cdot/N)$ has derivative $O(1/N)$ on a support of length
+$O(N)$. Hence $\int(3|f_{N,x}|^2-q_1|f_N|^2)=N\|\chi\|^2\langle3|\psi_x|^2-q_1|\psi|^2\rangle+O(1)$ and
+$\|f_N\|^2=N\|\chi\|^2\langle|\psi|^2\rangle+O(1)$. Dividing and letting $N\to\infty$ gives the bound.
+
+(ii) Let $\lambda\in\mathfrak S_3$, with Floquet solutions $\psi_1,\psi_2,\psi_3$ whose multipliers $\rho_j$ have modulus one
+and are distinct. The constant $B(\psi_j,\psi_k)$ is multiplied by $\rho_j\bar\rho_k\ne1$ over a period, so it vanishes for
+$j\ne k$. The jets of $\psi_1,\psi_2,\psi_3$ thus form a basis in which $B$ is diagonal, and by (i) all its diagonal entries
+are at most zero. This contradicts the signature $(1,2)$ of Lemma~I.\ref{I-lem:lagrange}. Hence $\mathfrak S_3=\emptyset$, and
+Proposition~\ref{prop:perres}(iii) gives the spectral assertion.
+
+(iii) For $q_1\le0$ the integrand defining $m_*$ is nonnegative. Given $w$, write $f=wg$ with $g$ of compact support. Integration
+by parts gives $\int(3|f_x|^2-q_1|f|^2)=\int3w^2|g_x|^2-\int(3w_{xx}+q_1w)w|g|^2\ge0$; such $f$ are dense in $W^{1,2}(\R)$.
+For the last assertion take $H_\varepsilon=i\partial^3+\varepsilon(iP\partial+i\partial P+Q)$ with $P$ of mean zero, so
+$q_1=2\varepsilon P$ and $p=-\varepsilon Q$. A nonzero $q_1$ of mean zero has $m_*(q_1)<0$: the trial functions
+$f_N=\chi(\cdot/N)e^{tq_1}$ give $\langle3|f_x|^2-q_1|f|^2\rangle/\langle|f|^2\rangle=-2t\langle q_1^2\rangle+O(t^2)$ in the limit $N\to\infty$.
+Badanin and Korotyaev \cite[Theorem~1.3]{BK1} show that for small $\varepsilon$ the set $\mathfrak S_3$ is an interval when
+\[
+ h=\frac23\sum_{n\ge1}\Bigl(\frac{|\hat P_n|^2}{(2\pi n)^2}-\frac{3|\hat Q_n|^2}{(2\pi n)^4}\Bigr)>0,
+\]
+and is empty when $h<0$. The second case occurs, for example $P=\cos2\pi x$, $Q=6\cos2\pi x$.

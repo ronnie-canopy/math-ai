@@ -1,6 +1,6 @@
 # Ballistic transport on a strip with both zero and nonzero Lyapunov exponents
 
-Research draft, 18 December 2026. This is a proposed extension with a proof for **identity hopping and bounded real symmetric blocks**. Independent review and priority checks remain open. It uses the multiplicity theorem of Kotani and Simon and adapts [Part III, 4.10–4.12](../boussinesq_spectral_iii.tex) and [the scalar velocity manuscript, Section 6](../boussinesq_spectral_vi_ergodic_velocity.tex). The sign of the form below is chosen to give velocity directly.
+Research draft, 18 December 2026. This is a proposed extension with a proof for **identity hopping and bounded real symmetric blocks**. Independent review and priority checks remain open. It uses the multiplicity theorem of Kotani and Simon and adapts [Part III, 4.10–4.12](../bsq_lax_iii_ergodic_density_of_states.tex) and [the scalar velocity manuscript, Section 6](../bsq_vi_ballistic_transport.tex). The sign of the form below is chosen to give velocity directly.
 
 ## Statement
 

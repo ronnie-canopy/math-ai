@@ -6,7 +6,7 @@
 
 ## A. One state removed, V.3.9
 
-[Proof, pp. 48–49](../boussinesq_spectral_v.pdf#page=48) · [Check](../spectral/checks/check_insertion_sum.py) · [Claude's experiment](../spectral/checks/explore_insertion_offset.py)
+[Proof, pp. 48–49](../bsq_lax_v_recovery_nonuniqueness.pdf#page=48) · [Check](../spectral/checks/check_insertion_sum.py) · [Claude's experiment](../spectral/checks/explore_insertion_offset.py)
 
 Use the real insertion of V.3.2. The half-line loss operator is rank one by polarization. Its trace at a finite cut is the mass of the new eigenfunction to the right of that cut. For a propagating wave $u$, the primitive of the excess mass involves $|X_u|^2/(\alpha+S)$ with $X_u(a)=\int_a^\infty\bar f u$ and $S(a)=\int_a^\infty |f|^2$. Shifting the left cut back by whole periods cancels the Floquet growth of numerator and denominator, leaving
 
@@ -25,7 +25,7 @@ The measure with weights $-\delta_a/(2\pi|b|)$ summed over waves is exactly the 
 
 ## B. The lower bound in VII.2.20
 
-[Proof, pp. 40–42](../boussinesq_spectral_vii.pdf#page=40) · [Check](../spectral/checks/check_localized_slopes.py) · [Earlier slope results](normal-slopes.md)
+[Proof, pp. 40–42](../bsq_vii_odd_order_ergodic.pdf#page=40) · [Check](../spectral/checks/check_localized_slopes.py) · [Earlier slope results](normal-slopes.md)
 
 The idea is to modify a determinant of endpoint data so that it has exact zeros at all the selected eigenvalues. This avoids estimating the fraction of the Weyl mass in a shrinking energy window.
 

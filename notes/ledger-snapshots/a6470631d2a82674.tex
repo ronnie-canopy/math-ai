@@ -1,0 +1,157 @@
+% bsq_lax_iii_ergodic_density_of_states.tex Theorem 2.11 thm:plateau
+In the setting of Proposition~\ref{prop:ergodic} suppose $q_1\le0$ almost surely.
+Then $\nu$ is absolutely continuous, $\nu(I_h(E))\le4h^{1/3}/3$, and the
+Lyapunov exponent $\gamma$ is H\"older continuous of order $1/3$.
+Unless the family is almost surely a single translate of the free operator,
+$\gamma(E)>0$ at every real $E$ and
+\[
+ \sup_{E\in J}\nu(I_h(E))=o(h^{1/3})\qquad(h\downarrow0)
+\]
+for each compact interval $J$.
+
+For every compactly supported probability measure $\sigma$ on $\R$ there is
+such a nonconstant ergodic family with $q_1=0$ and smooth $p$ for which,
+at every $E\in\R$,
+\begin{equation}\label{eq:plateau}
+ \lim_{h\downarrow0}\frac{\log(1/h)}{h^{1/3}}\nu(I_h(E))
+ =\frac{3\log 2}{\pi(1+3(1-\log 2))}\,\sigma(\{E\}).
+\end{equation}
+The density is real analytic off $\operatorname{supp}\sigma$.
+In particular any nonempty compact set can be exactly the set of points
+with no neighborhood on which the density is essentially bounded.
+No larger power than $1/3$ holds in general, even at a fixed energy with
+positive Lyapunov exponent.
+
+\emph{The general bounds.}
+Theorems~I.\ref{I-thm:nonpositive} and~I.\ref{I-thm:cubicmod} apply sample by
+sample. Since $\nu=\mathbb E\nu_\omega$, we get absolute continuity and the
+stated bound. The event that $q_1=0$ and $p$ is constant is invariant, and in
+case it has full probability the constant is deterministic by ergodicity.
+Otherwise the sample density is almost surely bounded on the one-neighborhood
+of $J$. Thus the sample supremum divided by $h^{1/3}$ tends to zero and is
+bounded by $4/3$. Taking expectations proves the little-oh estimate.
+
+The left slope $m$ of Proposition~\ref{prop:ergodic} extends to the real axis
+with the absolute cube-root bound of Theorem~I.\ref{I-thm:cubicmod}.
+Comparison with $m(0,i,\omega)$ gives domination on compact sets.
+By Proposition~\ref{prop:thouless}(ii),
+$\gamma(E)=\mathbb E\operatorname{Re}m(0,E,\cdot)$, giving the H\"older bound.
+The integrand is nonnegative by convexity. If $\gamma(E)=0$, stationarity gives
+zero real part almost surely at all rational spatial points simultaneously,
+hence everywhere. The corresponding solution has constant modulus. By the
+convexity identity in Theorem~I.\ref{I-thm:nonpositive}, it is constant and
+$q_1=0$, $p=-E$.
+
+\emph{Construction.}
+Set $A=\sum_{n\ge1}2^{-n}/(n(n+1))=1-\log 2$. Independently for each block
+in a two-sided sequence draw $a$ with law $\sigma$ and, independently of $a$,
+draw $n\ge1$ with probability $2^{-n}/(A n(n+1))$. Take $q_1=0$. In the block,
+let $p$ go from zero to $-a$ in one unit, stay equal to $-a$ for $2^n$ units,
+return to zero in one unit, and then follow a fixed nonconstant smooth bump
+of length one. Use a fixed smooth transition function and make all joins flat.
+The block length is $L_n=2^n+3$. All derivatives are uniformly bounded.
+
+Use the suspension of the shift with these lengths. That is, take the product
+law times Lebesgue measure on $0\le x<L_{n_0}$ in the current block, divided by
+$\mathbb E L_{n_0}=1/A+3$ under the product law, and view the concatenation from
+$x$. Translation preserves this measure by shift invariance at the joins.
+An invariant function is constant almost everywhere along each fibre and the
+resulting function of the sequence is shift invariant, hence constant by
+independence. The flow is therefore ergodic. In particular a portion of length
+$\ell_n$ of the current block has probability weight
+\[
+ \frac{2^{-n}\ell_n}{(1+3A)n(n+1)}
+\]
+for that $n$, with $a$ still distributed according to $\sigma$.
+
+\emph{The short blocks.}
+On any compact energy interval there is a uniform lower bound $\alpha>0$
+on the real part of the left slope upon leaving the fixed bump.
+Indeed normalize the left solution to value one there. On the bump its modulus
+is nondecreasing and at most one. The jets are uniformly bounded by the
+unit-interval estimate of Lemma~I.\ref{I-lem:weyl}. A limit with zero final
+real slope would have constant modulus by convexity, impossible on a nonconstant
+bump. For the right solution the same argument runs backwards.
+
+In fact $|u|$ is convex for these null solutions. For $F=|u|^2>0$ one has
+$F''\ge3|u'|^2$ and $(F')^2\le4F|u'|^2$. Thus the real left slope $\sigma=(|u|)'/|u|$
+stays positive after the bump and $(1/\sigma)'\le1$. At distance $s$
+it is at least $(\alpha^{-1}+s)^{-1}$. Use the preceding block's bump, so
+$s\le L_n$. Since the right slope has nonpositive real part, the pairing
+formula in Theorem~I.\ref{I-thm:nonpositive} gives
+\[
+ D_x(t)\le C L_n^2
+\]
+throughout the current block for energies $t$ in the compact interval.
+Put $m=\lfloor\log_2(h^{-1/3})\rfloor$. At fixed $E$, the contribution of
+$n\le m$ to $\nu(I_h(E))$ is at most
+\[
+ C h\sum_{n\le m}4^n/n^2=O(h4^m/m^2)=O(h^{1/3}/m^2).
+\]
+
+\emph{The long plateaux.}
+For $n>m$ keep only the plateau points at distance at least $R=m h^{-1/3}$
+from both ends. Their total probability is
+\[
+ P_h=\frac{1}{1+3A}\sum_{n>m}
+       \frac{(1-2R/2^n)_+}{n(n+1)}
+     =\frac{1}{1+3A}\left(\frac1m+O\left(\frac{\log m}{m^2}\right)\right).
+\]
+Indeed the first $O(\log m)$ terms may be lost and the remaining correction
+is a geometric tail times $O(m^{-2})$. The total probability for $n>m$
+before trimming is $(1+3A)^{-1}(1/(m+1)+O(2^{-m}))$.
+By the uniform cube-root mass bound, the discarded contribution is
+$o(h^{1/3}/m)$.
+
+At a retained point with plateau value $-a$, compare the two outer jets at
+energy $t$ with those for the constant pair $(0,-a)$. Put $k=|t-a|^{1/3}$.
+The constant slopes have modulus $k$. By the locality estimate in
+Theorem~I.\ref{I-thm:cubicmod}, on either side the first derivatives differ
+by $O(1/R)$ and the second by $O(k/R+1/R^2)$ after normalization to value one.
+Thus the pairing $b$ differs from the constant pairing $b_0$ by
+$O(k/R+1/R^2)$. Since $|b_0|=3k^2$ and the constant density is
+$1/(6\pi k^2)$ for $k>0$, we obtain
+\[
+ D_x(t)=\frac{1}{6\pi k^2}\bigl(1+O((kR)^{-1})\bigr)
+ \qquad(kR\ \text{large}).
+\]
+For $a\ne E$ this gives $h^{-1/3}\int_{I_h(E)}D_x(t)\,dt\to0$.
+For $a=E$ first omit $I_{\epsilon h}(E)$ with $0<\epsilon<1$.
+On the remainder $kR\ge\epsilon^{1/3}m$, and the omitted mass divided by
+$h^{1/3}$ is at most $4\epsilon^{1/3}/3$. Letting $\epsilon$ decrease to zero
+gives the limit $1/\pi$. For each fixed $a$ the estimates are uniform over
+retained positions, lengths and neighboring blocks. The rescaled masses are
+bounded by $4/3$, so conditional averaging and dominated convergence in $a$
+give the contribution
+\[
+ P_h h^{1/3}\bigl(\sigma(\{E\})/\pi+o(1)\bigr).
+\]
+Since $\log(1/h)/m\to3\log 2$, this proves \eqref{eq:plateau}.
+
+\emph{Away from the support.}
+Fix $E\notin\operatorname{supp}\sigma$. In the closure of all translated
+potentials from the construction with labels in $\operatorname{supp}\sigma$,
+the constant $-E$ is absent. Indeed a sequence converging locally uniformly
+to a constant must have its fixed bumps escaping every bounded interval.
+The transitions have bounded length and are adjacent to those bumps.
+Thus the limit value belongs to $-\operatorname{supp}\sigma$.
+The closure is compact in local uniform convergence by the derivative bounds.
+
+We detail why this gives a common complex neighborhood. For a null solution at
+$E$ put $S=\operatorname{Re}(\bar u u')$. Then $2S'=3|u'|^2$.
+There are $L,\kappa>0$ uniform over this closure such that $S(-L)\ge0$
+implies $S(0)\ge\kappa|y(0)|^2$ in the jet $y$. Otherwise take $L\to\infty$,
+normalize $|y(0)|=1$ and take a limit with $S=0$ on the negative half-line.
+Then $u$ is a nonzero constant there, forcing $p=-E$ on that half-line.
+Translating to its interior gives the excluded constant in the closure.
+The reversed estimate follows in the same way. These estimates are exactly
+the uniform growth needed in the proof of Theorem~I.\ref{I-thm:onesided}:
+the two outer solutions have separated real slopes and uniform exponential
+bounds. The shifted kernel there has a common exponential bound, so the
+Neumann series gives a common disc of continuation with uniformly bounded
+diagonal. Averaging gives real analyticity of the density near $E$.
+
+Finally choose $\sigma$ supported on a prescribed nonempty compact set with
+positive atoms on a countable dense subset. By \eqref{eq:plateau} no neighborhood
+of any such atom admits an essential bound on the density. Every neighborhood
+of every point of the set contains such an atom, proving the assertion.

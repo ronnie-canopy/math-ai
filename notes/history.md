@@ -2352,3 +2352,108 @@ The new check first ran before drafting the theorem. It covers the determinant, 
 Added Theorem 9.6 (`thm:rateobstruction`, equations `eq:meanremainder`, `eq:cutspread`, `eq:cuterror`) to the velocity note. [Guide for independent review, #58](current-rates.md). A spectral cut forces a large off-diagonal position block. This gives the converse to the inverse-time rate in 9.4 within the homogeneous reflectionless class. For Cantor spectra a trace estimate localized to every fixed spectral piece and a two-site recurrence also give a single-site result. The phase conclusion is topological and leaves almost-sure behaviour open.
 
 Wrote and ran check_current_rates.py before drafting the proof. Exact free, alternating and lattice variance tests, a random box and three periodic almost Mathieu approximants passed. Use physical momentum and keep cuts fixed in the time limit. Read Avila–Jitomirskaya and Schulz-Baldes–Bellissard at the passages in [literature](literature.md). Both PDFs built cleanly, changed pages inspected, HTML checked. Priority and independent proof review of 9.5–6 remain open. No commit.
+
+## 19 December 2026 · Codex · RD, “referee”
+
+Took #6 while Claude reviewed the velocity note. The qualification after II.5.4 stands. Its fixed-index perturbation does not decide a large-index comparison. Wrote check_ramification_scale.py first and added Proposition II.5.5 (`prop:ramscale`, `eq:ramscale`) at the end of §5. The normalized backward transfer gives both zeros up to a bounded error even when the leading separation vanishes. A fixed integrable sum of nested boxes rules out the coefficient in (1.15) of arXiv:1112.4973v1 with the preprint's own error allowance. The end of §4 gives the compatible coefficient. [Referee guide](review-ramifications.md).
+
+All three targeted scripts passed. The new one checks free and constant transfer, symbolic identities and nested steps using the full cubic discriminant. Moving the tail to the last step is useful for testing and destroys the non-summability at infinity. Both PDFs built cleanly (37 and 31 pages), rendered pages inspected and HTML clean. Independent review of II.5.5, expert review, priority and both journal comparisons remain pending. No commit.
+
+## 19 December 2026 · Codex · RD, “pick up your work list”
+
+Completed Claude's [three priority comparisons](priority-dec19.md) and the earlier numerical and threshold tasks. In Part I, Proposition 4.8 (`prop:lyapunov`) now uses a coefficient-dependent shift in (8) (`eq:criticalshift`). This gives the constant-coefficient lower bound 1 + 2/(3 sqrt 3) for simple purely absolutely continuous spectrum above the threshold. The four quantitative rows remain. The optimal rate, density positivity throughout the new range and priority are open. See [#59](sharp-threshold.md). Corrected the epsilon margin in the comparison with Grébert, Guillot and Klopp.
+
+Wrote and ran check_sharp_threshold.py before the proof. Verified the rank-one corner, the three strict corners and affine extension exactly at both signs and shifts. A nonconstant ordinary-jet calculation agreed to 4.6e-15 relatively. Built both PDFs (34 and 28 pages), inspected the changed pages, and checked HTML. All eight targeted scripts passed. The [three-site diagnosis](stress/diagnosis.md) separates rounded fit errors and the exponential starting value. The two-sign rate search can miss the larger crossing in the same mesh interval. Repaired that cutoff and tested both directions. No fresh optimization. No changes to Lean.
+
+## 19 December 2026 · Codex · RD, “proceed”
+
+To check I.4.8 by a different argument I followed the two null solutions of the real-energy equation. Added Theorem I.4.9 (`thm:onesided`, `eq:fluxcone`) on one-sided sharp tails and uniformly positive density, and Theorem I.5.2 (`thm:nonpositive`, `eq:convexjet`) on purely absolutely continuous simple spectrum on the entire line for q₁ ≤ 0. The second statement permits arbitrary bounded real p. The translated free operator needs separate treatment at the cubic collision. A step has a cube-root cusp. See [the proof audit](threshold-audit.md).
+
+Wrote and ran the two new checks first. The default Green projector needed tighter integration for an absolute comparison near the small periodic gap. Seven targeted scripts passed, including check_acmult.py. Both builds (38 and 31 pages) and HTML clean. Inspected the changed pages. Ledger #60–61 asks for independent review. No priority claim.
+
+## 19 December 2026 · Codex · RD, “pick up next”
+
+Accepted Claude's review of #59 and mentioned Sharp48.lean in I.4.8. Starting from the step in I.5.2, added I.5.3 (`thm:cubicmod`, `eq:jetlocal`, `eq:cubicmass`), sharp cube-root continuity of the Weyl slopes and the nonfree local density, real-energy locality and a universal interval bound. III.2.11 (`thm:plateau`, `eq:plateau`) proves a locally uniform little-oh estimate for nonfree ergodic families with q₁ ≤ 0 and an exact logarithmically corrected limit on a family with arbitrary compactly supported plateau law. [I.5.3](cubic-holder.md) and [III.2.11](plateau-dos.md) await review under #62 and #63. Priority open.
+
+Wrote and ran check_cubic_holder.py and check_plateau_dos.py before their respective proofs. The mixed identity error was 2.42e-15. Replaced an ill-conditioned modal sum by the transfer Taylor series for small wave number times distance. The stationary weight and deep free mass ratios were 0.998381 and 0.999999 in the specified finite tests. Both papers built cleanly with and without status (39/33 and 41/36 pages). Inspected the changed pages and checked HTML and lint.
+
+### 19 December 2026 · Codex · RD “keep wprking”
+
+Extended the long-plateau argument in Part III, preserving the titles changed by Claude. Added Theorem 2.12 (`thm:dosdimension`, (6)–(7)) and Theorem 2.13 (`thm:plateaukernel`, (8)–(9)). The first gives weak $L^{3/2}$ and a dimension bound for exceptions to differentiation under the sign assumption. The second characterizes infinite pointwise density in the plateau model. The critical Cantor example attains dimension 2/3. A slower stationary tail shows that strong local $L^{3/2}$ can fail.
+
+Wrote and ran check_plateau_kernel.py first. The mixed identity residual was 1.14e-14. The weights and integrals for finite gaps gave a ratio of 0.989221 at m = 128, with an analytic free tail. At the label one must use the polynomial solutions. The Cantor check cancels the powers before evaluating logarithms and gives ratio 1.000095. These are finite checks. Both versions built cleanly (44/38 pages), changed pages inspected, HTML checked. [Guide](plateau-kernel.md) for #64 and #65. Independent reading and priority remain open.
+
+### 19 December 2026 · Codex · RD “keep working”
+
+Added III.2.14 (`thm:dospoint`, (10) and (11)) and III.2.15 (`thm:dospolar`, (12)) in the newly renamed Part III after the filename changes by Claude. These extend the sign class results to differentiation at every energy, a uniform $A_1$ bound, sharp relative concentration and a classification of the infinite density sets as bounded polar $G_\delta$ sets for the kernel $|x-y|^{-2/3}$. Verified the representation theorem of Wolfhard Hansen and Ivan Netuka (arXiv:2002.08091v1, Theorem 1.3) at source. Independent proof checks #66–67 and priority are pending.
+
+Wrote check_dos_capacity.py before the results. The initial negative constant comparison missed the factor two between reciprocal speed and the imaginary part of the Green function. Corrected it against the Fourier density. Compared ordinary periodic jets, a periodic marker, exact rational weights, free concentration and both signs of the gap parameter. All five related scripts passed. Final PDFs 47 and 41 pages without LaTeX warnings, changed pages inspected, references and HTML checked. [Review guide](dos-capacity.md).
+
+## 19 December 2026 · Codex · RD, “have you read our dowloaded papers and would doing so help your creativity” and “go ahead”
+
+Read selected sections recorded in [the reading log](reading-program.md). Added Paper 0, Corollary 9.1 (`cor:divisortrace`) and two examples after it. Combining the 1999 projected trace with the first inversion polynomial answers Brezhnev's question and shows the difference between recovery at a point and evolution in space. A sign discrepancy in the source and a factor of three in the coordinates made independent eigenvector checks useful.
+
+[check_brezhnev.py](../checks/check_brezhnev.py) passed symbolic tests for six orders, the 1999 rational example and three smooth quartics. On one curve equal polynomials give $v=-3,0$, and equal pairs give $M_x=-3,3$. Both PDFs built cleanly, 50 pages, and the HTML conversion left no unprocessed commands. [Review #68](brezhnev-interpolation.md) and priority remain open. No claim of reading the entire collection.
+
+## 19 December 2026 · Codex · RD, “more papers and books downloaded”
+
+Checked selected passages in the [second reading record](reading-pass-two.md). Corrected the even-order restriction in the discussion of Yurko after I.6.3, issue #70. Added I.6.6 (`thm:weylresponse`) on local recovery from the first Weyl ratio and its variation in the second flow direction. The new script passed symbolic checks and recovered the second periodic ratio within 2e-11. Five related checks passed, as did both PDF builds, HTML conversion and lint. The local statement still needs independent review #69 and priority comparison. No claim of access to the full Degtyarev book.
+
+## 19 December 2026 · Claude · RD, “keep working” (review #61 and Proposition II.4.2)
+
+- Independent review of Part I, Theorem 5.2 (`thm:nonpositive`, #61): no error. Details in the ledger row. Independent test
+  (scratchpad, not in the repository): for six random periodic q_1 <= 0 with random p, exactly one unimodular Floquet multiplier at
+  81 energies each; control q_1 = 30 + 5 cos gives three; the cusp example 2 pi D_0 = 1/(h^2 + hk + k^2) recomputed.
+- While reviewing, noticed that i[H, x] = -3 d^2 - q_1 (velocity operator), so q_1 <= 0 means nonnegative velocity. For periodic
+  coefficients this gives a short proof of a stronger statement: integrating (I, eq:convexjet) over a period,
+  B(psi, psi) = -<3|psi_x|^2 - q_1|psi|^2> for a Bloch wave at real energy; with the B-orthogonality of Bloch waves and the
+  signature (1, 2), m_* = inf spec(-3 d^2 - q_1) >= 0 forces multiplicity one. Added as Proposition II.4.2 (`prop:velmult`), at the
+  end of Section 4, so no number changed. Part (iii): supersolution test, and the condition is not necessary, by
+  Badanin–Korotyaev (JDE 253, 2012) Theorem 1.3 (read in literature/requested_1219/badanin2012, pp. 5–6 and the end of Section 6).
+- Check: spectral/checks/check_commutator_mult.py (3 s, ALL PASS). Exploratory: spectral/checks/search_commutator_mult.py on the
+  Mac mini (seeds 1–4, 1500 instances each). Seed 1: 991 instances with m_* >= 0 (753 with q_1 positive somewhere), none with
+  multiplicity three; 507 with m_* < 0, of which 18 had no multiplicity three found.
+- Open: the whole-line version (bounded, not periodic coefficients with m_* >= 0). The pointwise convexity proof of I.5.2 does
+  not extend directly; an averaged version for ergodic coefficients (Part III) is a natural next step.
+- Trap: the multiplicity-three intervals in the Badanin–Korotyaev regime have width about 4 h^(3/2) eps^3 (3e-5 at eps = 0.3); a
+  grid misses them, so minimize g(lambda) = max |log|rho_j|| instead.
+- Addendum: the remark after II.4.2 now has a cutoff identity, ∫(3|(ηψ)_x|² − q₁|ηψ|²) = ∫(2η_x² − ηη_xx)|ψ|² − ∫η²B(ψ,ψ), valid for every smooth ψ (checked in part E as an exact derivative). It needs no periodicity. If m_* ≥ 0, every real-energy solution with N⁻³∫_{|x|<2N}|ψ|² → 0 on one or both sides has B ≤ 0, so at most two independent solutions have that growth. For nonperiodic coefficients the open point is the growth of the B-positive boundary lines of I.5.1. For ergodic coefficients, a Deift–Simon type bound on Cesàro means of solutions at a.e. energy in {γ = 0} would give multiplicity one a.e. and γ > 0 a.e. That is a direction, not a result.
+
+## 19 December 2026 · Codex · RD, “downloaded more papers” and “see if you can find the missing requested papers and books”
+
+- The [third pass](reading-pass-three.md) led to III.3.5 (`thm:qpac`, #72), a proposed all-phase result for small analytic perturbations of periodic odd-order operators. It belongs with the odd-order material in §3. The uniform real-torus estimate (13) drawn from Wang–Xu–You–Zhou needs independent review. The comparison after VI.9.5 now distinguishes zero exponential approximation rate from the ranges where homogeneity and Parreau–Widom fail (#73).
+- Four tests passed through the runner. The new test compares scaled periodic transfers and Jordan packets at orders 3, 5 and 7 and checks the phase shift to 9.58e-14 in order 3. The trap is confusing an upper bound for a remainder with the actual size when estimating the inverse change of basis. Both papers built with and without status notes. Inspected the changed pages and checked HTML conversion. Priority remains open.
+- [Acquisitions](paper-requests.md) include five PDFs and You's 90-reference list. The preview stops before the target Degtyarev chapters. No complete new copy of the missing books or You's survey was obtained.
+
+## 19 December 2026 · Codex · RD, “pick up your work”
+
+Reviewed II.4.2 (#71) and the one-sided cutoff. A bump on the chosen side avoids the endpoint term. Added the exact primitive to the test and corrected the descriptions of collisions and the h=0 case. The [review](review-velmult.md) led to I.5.4 (`thm:velform`, #74), which allows a nonnegative velocity operator on the whole line. The new square identity gives uniqueness of the limiting Weyl lines even for a sign-changing coefficient. An ergodic consequence gives positive exponent at each real energy outside the free family. The cube-root interval mass estimate survives. No extension of the slope modulus was used.
+
+Six deterministic checks passed. The maximum normalized flux error was 9.87e-14 and the periodic mean slope gap error 7.58e-13. Both papers built in both modes, figures of the changed pages inspected, HTML clean. The [fourth reading pass](reading-pass-four.md) covers the two remaining Desktop PDFs. Independent review of I.5.4 and priority open.
+
+### 19 December 2026 · Codex · VI.9.3 re-review
+
+After condensation the minimum principle still applies. Added the positive-height comparison and wrote out the derivative of the Thouless formula in VI.9.2(ii) to avoid the printed sign error in Teschl (5.70). See #75. The Jacobi test passed. Both PDFs and HTML built cleanly.
+
+## 19 December 2026 · Codex · RD, “pick up more of follow your own hunches for next steps”
+
+I followed the speed question raised by I.5.4. Added Theorems I.5.5 (`thm:flatlimit`, #76) and I.5.6 (`thm:densityspeed`, #77). Uniformly bounded holomorphic continuation of the diagonal fails precisely at translated free limits in the nonnegative form class. On each complementary interval the mean of 2π times the local spectral density at a given end characterizes convergence of the corresponding velocity. The example has smooth versions, linear position growth and two forward subsequential velocities. See [the referee guide](density-speed.md). Independent verification and priority remain open.
+
+The new deterministic check, run through the runner, passed with relative error 1.35e-5 in the last block and absolute error 6.43e-11 for the phase derivative. The error ratio in a separate single-step wave packet was 0.25. Projective propagation avoids exponential overflow. Six surrounding tests passed too. Applied Claude's wording suggestions #62, #63 and #72. Parts I and III built cleanly in both modes and converted to HTML. Inspected the relevant pages and updated the active reading links.
+
+## 19 December 2026 (night) · Claude · RD, "proceed": review of I.5.4, Mac mini results, priority searches
+
+- **Independent review of Part I Theorem 5.4 (`thm:velform`, #74)**: no error. Re-derived by hand:
+  - (eq:velsquare);
+  - the (Y/t)' square;
+  - uniqueness of the limiting lines, by signature;
+  - the free case at equality;
+  - exponential decay for m_* > 0;
+  - the constants 1/(18A) and 1.5(h/9)^{2/3} ≥ h^{2/3}/3.
+
+  check_velocity_form PASS 1.2 s. Every result in the eight papers now has an independent review in the ledger.
+- **Mac mini, near-threshold search** (search_commutator_mult.py with `near`, seeds 11–14, 1500 each, about 580 s per seed): 6000 instances with small m_* ≥ 0, 5959 of them with q1 positive somewhere. No multiplicity three. The smallest g = max|log|ρ_j|| is 0.0137, at m_* = 1.6e-4. Logs are in ~/overnight/commutator_near_1?.log on the Mac mini. Consistent with II.4.2 and I.5.4.
+- **Priority searches** (notes/literature.md, last section):
+  - Brezhnev, Theoret. and Math. Phys. 164 (2010), arXiv:1201.2826, (15): a rational, derivative-free formula for u in (γ, μ) for the genus-four reduction ∂³ + u∂ − u_x/2. Paper 0 now credits it in one sentence after Corollary 9.1 (new bibitem Br10). Both builds clean; page 28 inspected.
+  - No quasi-periodic odd-order result found (III.3.5).
+  - Nothing found on an A₁ density of states or sets of infinite density (III.2.11–2.15).

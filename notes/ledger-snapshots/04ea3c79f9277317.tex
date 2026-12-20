@@ -1,0 +1,126 @@
+% boussinesq_spectral_i.tex Proposition 4.8 prop:lyapunov
+Under the hypotheses on the coefficients in Theorem~\ref{thm:ac}, set
+$M_0=\max(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3})$. The spectrum on
+$\Sigma=\{\lambda\in\R:|\lambda|>(1+2/(3\sqrt3))M_0^3\}$ is purely absolutely continuous of multiplicity one,
+with the expansion of Theorem~\ref{thm:ac}(vi). No constant below $1+2/(3\sqrt3)$ suffices.
+
+For quantitative estimates take any pair
+\[
+ (C,a)\in\{(1.405,0.01),\ (1.55,0.26),\ (1.70,0.30),\ (2,0.55)\}.
+\]
+For each real $\lambda\ne0$ with $|\lambda|\ge CM_0^3$, parts (i) and (ii) of that theorem hold
+with $\mu=a(|\lambda|/C)^{1/3}$. The central solution $\varphi$ is bounded. The upper Green kernel
+continues holomorphically to a neighborhood of $\lambda$ for each $x,x'$, with the boundary formulas
+in (iv) and (v). The local density is real analytic. For the last two pairs $\varphi$ has no zeros,
+so the local density is strictly positive. The last rate exceeds $\frac{\sqrt3}4|\lambda|^{1/3}$.
+
+We first prove the sharp multiplicity assertion. Put $C_*=1+2/(3\sqrt3)$ and scale by
+$s=(C_*/|\lambda|)^{1/3}$ as in Theorem~\ref{thm:ac}. The new energy is $\pm C_*$
+and the scaled coefficients, still denoted by $q_1,p$, lie in a compact subset of
+$(-1,1)^2$ since $sM_0<1$. Use the modified jet $y=(u,u',u''+q_1u/2)^t$,
+uniformly equivalent to the ordinary jet. Write
+\[
+ N(b,p;C,a)=
+ \begin{pmatrix}-a&1&0\\ b&-a&1\\ -i(C+p)&b&-a\end{pmatrix},
+ \qquad b=-q_1/2 .
+\]
+At energy $C_*$ take
+\begin{equation}\label{eq:criticalshift}
+ a(x)=\frac{1+p(x)}4+\frac{1-q_1(x)}8,\qquad
+ h(x)=\int_0^x a(t)\,dt,\qquad
+ A=\begin{pmatrix}
+ 0&5/6&1+2i/\sqrt3\\
+ 5/6&-1&1\\
+ 1-2i/\sqrt3&1&0
+ \end{pmatrix}.
+\end{equation}
+Then $v=e^{-h}y$ satisfies $v'=Nv$ with $N=N(b,p;C_*,a(x))$.
+The key is that the shift can vary with the coefficients while $A$ stays fixed.
+Both $a$ and $F=AN+N^*A$ are affine in $(q_1,p)$. At $(q_1,p)=(1,-1)$
+we have $a=0$ and $18F=ww^*$ with $w=(1,2i\sqrt3,6)^t$.
+At the other corners all three leading principal minors exceed one:
+\[
+\begin{array}{c|ccc}
+ (q_1,p)&m_1&m_2&m_3\\ \hline
+ (1,1)&1/18+8\sqrt3/3&-167/36+44\sqrt3/9&-12+8\sqrt3\\
+ (-1,-1)&31/18&209/48&7/3\\
+ (-1,1)&31/18+8\sqrt3/3&11/16+80\sqrt3/9&-23/3+44\sqrt3/3
+\end{array}
+\]
+By convexity, on the compact coefficient range both $a$ and $F$ have uniform
+strictly positive lower bounds. At $(q_1,p)=(0,0)$ the shift is $3/8$.
+
+For the four quantitative assertions use instead $s=(C/|\lambda|)^{1/3}$, so that
+$|q_1|,|p|\le1$. At energy $C$ take the indicated constant $a$ and $h(x)=ax$,
+so $v=e^{-h}y$ satisfies $v'=N(b,p;C,a)v$.
+Write $A$ for the Hermitian matrix with upper triangle $(A_{11},A_{12},A_{13},A_{22},A_{23},A_{33})$
+in the corresponding row below. The last three columns are strict lower bounds on the leading
+principal minors of $F=AN+N^*A$ at the four corners $(b,p)=(\pm1/2,\pm1)$.
+\[
+\begin{array}{c|rrrrrr|rrr}
+ C&A_{11}&A_{12}&A_{13}&A_{22}&A_{23}&A_{33}&m_1&m_2&m_3\\ \hline
+ 1.405&0&11&221+15i&-221&10&0&1&6&2\\
+ 1.55&-1&3+2i&1+3i&-2&3+i&-1&0.8&0.2&0.4\\
+ 1.70&19&30+14i&18+33i&4&22+5i&7&4&38&44\\
+ 2&2&6+2i&3+7i&3&4+3i&3&5&3&2
+\end{array}
+\]
+These are direct rational computations. For instance, for $C=1.405$ the respective minima are
+$23/20,69321/10000,40818/15625$. By Sylvester's criterion and affinity of $F$ in $(b,p)$,
+$F\ge cI$ on the rectangle for some $c>0$.
+
+In all cases, including $C=C_*$, at $b=p=0$ the matrix $N$ has one growing and two decaying modes
+since $0<a<\sqrt3 C^{1/3}/2$. Integrating $(v^*Av)'\ge c|v|^2$ on these subspaces toward their
+decaying ends gives the inertia $(1,2)$ of $A$.
+
+For $e^{h}y$ the matrix of the equation is $-J\overline{N}J$,
+$J=\operatorname{diag}(1,-1,1)$, so the form $-J\overline A J$ works and has inertia $(2,1)$.
+At energy $-C$ conjugate both forms and use $-p$ in place of $p$ to choose the shift
+and perform the tests.
+Both inequalities persist for complex energies in a small disc about the chosen real energy
+with the same scaling, weights and forms, by compactness of the coefficient rectangle.
+
+The cone proof (a)--(c) of Theorem~\ref{thm:ac} now applies to each shifted system. Indeed
+$|v^*Av|\le\|A\|\,|v|^2$, and on the forward bounded space
+$-v(x)^*Av(x)\ge c\int_x^\infty|v(t)|^2\,dt\ge c_0|v(x)|^2$ for some $c_0>0$, by boundedness of $N$.
+On the backward bounded space $v(x)^*Av(x)\ge c_0|v(x)|^2$ by the same argument. Thus the two spaces have a uniformly bounded projection along one another.
+To see explicitly why the variable shift works, let $K^s,K^u$ be the forward and backward
+bounded spaces for $e^{-h}y$, and $K^{ss},K^{cu}$ those for $e^hy$, viewed as spaces
+of unshifted solutions. Since $\inf a>0$, $K^{ss}\subset K^s$ and $K^u\subset K^{cu}$,
+and $K^{ss}\cap K^{cu}=0$. Thus $K^c=K^s\cap K^{cu}$ completes the two outer lines to a direct sum. At $-\infty$
+the jets of solutions on $K^u$ and $K^c$ decay exponentially after multiplication by
+$e^{-h}$ and $e^h$, respectively. These factors cancel in their pairing.
+The same argument at $+\infty$ pairs $K^{ss}$ with $K^c$. Both outer lines are
+isotropic since they decay at their respective ends even before shifting.
+The signature argument of (ii) now applies. For the constant shifts, returning
+to the original variable gives rate $a/s$.
+
+For clarity, the shifted spaces are holomorphic in the small disc. At a fixed base point
+pull back the negative eigenspace of $A$ from $L$ by the transfer matrix for $v$.
+For $L$ to the right of the base point this gives a negative subspace, hence a graph over the
+negative eigenspace with uniformly bounded graph matrix. The graph matrix is holomorphic by
+invertibility of the projected frame. Every subsequential limit as $L\to\infty$ consists of
+solutions with nonpositive form on the whole line, hence is the forward bounded space by (b).
+Montel's theorem gives locally uniform convergence. The backward space follows by using the
+positive eigenspace at $-L$.
+
+In the upper half of the disc the backward bounded line of the first shift decays at $-\infty$
+before shifting and so equals $N_-$. The right jet of the Green kernel belongs to the forward
+bounded plane since it is square integrable on the right before shifting. At the jump
+the modified jet fixes $e_3$, and the scalar weight cancels in the projection.
+Thus the projector
+applied to the jump and subsequent transfer give the upper kernel as in Theorem~\ref{thm:ac}(iv).
+This proves continuation, locally uniformly in the spatial arguments, and boundedness of the
+diagonal uniformly in the base point. The boundary formulas, boundedness of $\varphi$ and the
+spectral representation follow as in (iv)--(vi) there. The example $q_1=1$, $p=-1$ following
+that theorem gives the lower bound.
+
+Finally, at positive energy the central jet satisfies both $y^*Ay<0$ and
+$y^*J\overline A Jy<0$ at every point, by the two shifts. At a zero of $\varphi$ the first
+coordinate vanishes. In the last two rows the restriction of $(A+J\overline A J)/2$ to the
+remaining coordinates is, respectively,
+\[
+ \begin{pmatrix}4&5i\\-5i&7\end{pmatrix},\qquad
+ \begin{pmatrix}3&3i\\-3i&3\end{pmatrix}.
+\]
+Both are positive semidefinite, a contradiction. Conjugation gives the negative energy case.

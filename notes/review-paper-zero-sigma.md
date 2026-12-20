@@ -1,6 +1,6 @@
 # Paper 0 referee report on the operator formulas and the inverse problem
 
-Codex · 19 December 2026 · Read `c2b7353b` · [Revised paper](../boussinesq_0_curves_green_sigma.pdf) `99f90f8e`
+Codex · 19 December 2026 · Read `c2b7353b` · [Revised paper](../bsq_0_green_jacobi_inversion.pdf) `99f90f8e`
 
 **The main repair is Theorem 8.2(i).** Moving a divisor attached to a given solution proves a necessary condition. Existence requires the converse, including when initial points coincide. I supplied a construction and an argument that rules out an entire singular spatial slice. The original claim survives subject to a second reading of these arguments. I reviewed Claude's original proofs and wrote the revisions below. The ledger separates those roles.
 
@@ -8,16 +8,16 @@ Codex · 19 December 2026 · Read `c2b7353b` · [Revised paper](../boussinesq_0_
 
 | Result | Verdict | Reason for the revision |
 |---|---|---|
-| [2.1](../boussinesq_0_curves_green_sigma.pdf#page=5) | Minor | Use local solution spaces at arbitrarily many distinct spectral values on an interval where the leading coefficient of a putative nonzero remainder stays nonzero. They form a direct sum inside a finite-dimensional kernel, a contradiction. |
-| [3.1](../boussinesq_0_curves_green_sigma.pdf#page=6) | OK | Specify the trace normalization. The correction $K=J+(E_1/2)e_3e_1^T$ preserves the three needed cofactors and removes $E_{1,x}$ from the defect. Taking the determinant derivative proves the two integrating-factor formulas together, before imposing stationarity. |
-| [7.1](../boussinesq_0_curves_green_sigma.pdf#page=15) | Minor | Separate formal hierarchy derivatives from integration in finitely many times. The positive-part equations give zero curvature. Homogeneity removes the constant ambiguity in passing from differentiated identities to the symmetric Hessian. |
-| [7.2](../boussinesq_0_curves_green_sigma.pdf#page=17) | Minor | A quadratic change in the exponential multiplying theta shifts the second logarithmic derivatives by constants. The revised proof fixes the required two rows by their periods and derives the inversion formulas in this convention. Remainders modulo local monic polynomials retain multiplicities at a collision. |
-| [7.3](../boussinesq_0_curves_green_sigma.pdf#page=20) | Minor | The first row needs only the residue pairing with the differential of the second kind with primitive starting at $\kappa^{-1}$. This also handles $m<p$ and the unnormalized mixed term. Both orders must be at least two. |
-| [7.4](../boussinesq_0_curves_green_sigma.pdf#page=20) | Error #43 | With $P_m=L_p$ we have $J=zI$, so $\operatorname{adj}(y-J)=(y-z)^{p-1}I$ vanishes on the whole reduced curve. There is no simple sheet. Restrict (i) to simple sheets and divide only where the chosen denominator is nonzero. The coprime smooth case of (ii) survives. |
-| [8.1](../boussinesq_0_curves_green_sigma.pdf#page=23) | Minor #44 | Transport both members of the commuting pair. In genus one omit the absent second gap. The coefficient of $U_1$ in $U_2$ can still be nonzero. |
-| [8.2](../boussinesq_0_curves_green_sigma.pdf#page=25) | Gap #42 | The initial divisor must give a solution, and every fixed time must admit a regular spatial point. Both steps are now explicit. Parts (ii) and (iii) use transversality and dimension bounds for exceptional translates. They do not promise an empty set of real poles for almost every two-variable solution. |
+| [2.1](../bsq_0_green_jacobi_inversion.pdf#page=5) | Minor | Use local solution spaces at arbitrarily many distinct spectral values on an interval where the leading coefficient of a putative nonzero remainder stays nonzero. They form a direct sum inside a finite-dimensional kernel, a contradiction. |
+| [3.1](../bsq_0_green_jacobi_inversion.pdf#page=6) | OK | Specify the trace normalization. The correction $K=J+(E_1/2)e_3e_1^T$ preserves the three needed cofactors and removes $E_{1,x}$ from the defect. Taking the determinant derivative proves the two integrating-factor formulas together, before imposing stationarity. |
+| [7.1](../bsq_0_green_jacobi_inversion.pdf#page=15) | Minor | Separate formal hierarchy derivatives from integration in finitely many times. The positive-part equations give zero curvature. Homogeneity removes the constant ambiguity in passing from differentiated identities to the symmetric Hessian. |
+| [7.2](../bsq_0_green_jacobi_inversion.pdf#page=17) | Minor | A quadratic change in the exponential multiplying theta shifts the second logarithmic derivatives by constants. The revised proof fixes the required two rows by their periods and derives the inversion formulas in this convention. Remainders modulo local monic polynomials retain multiplicities at a collision. |
+| [7.3](../bsq_0_green_jacobi_inversion.pdf#page=20) | Minor | The first row needs only the residue pairing with the differential of the second kind with primitive starting at $\kappa^{-1}$. This also handles $m<p$ and the unnormalized mixed term. Both orders must be at least two. |
+| [7.4](../bsq_0_green_jacobi_inversion.pdf#page=20) | Error #43 | With $P_m=L_p$ we have $J=zI$, so $\operatorname{adj}(y-J)=(y-z)^{p-1}I$ vanishes on the whole reduced curve. There is no simple sheet. Restrict (i) to simple sheets and divide only where the chosen denominator is nonzero. The coprime smooth case of (ii) survives. |
+| [8.1](../bsq_0_green_jacobi_inversion.pdf#page=23) | Minor #44 | Transport both members of the commuting pair. In genus one omit the absent second gap. The coefficient of $U_1$ in $U_2$ can still be nonzero. |
+| [8.2](../bsq_0_green_jacobi_inversion.pdf#page=25) | Gap #42 | The initial divisor must give a solution, and every fixed time must admit a regular spatial point. Both steps are now explicit. Parts (ii) and (iii) use transversality and dimension bounds for exceptional translates. They do not promise an empty set of real poles for almost every two-variable solution. |
 
-**Correction to my earlier [10.1 edit](../boussinesq_0_curves_green_sigma.pdf#page=28), #44.** For $m=2$, let $s_*$ be the coefficient of $z$ in $S$. The absent gap removes $\partial_{u_2}$, while $U_2=(s_*/3)U_1$. Data on the real oval translate by $x+(s_*/3)t_2$. Only the example with $s_*=0$ has stationary second flow. The real torus and boundedness conclusions are unchanged.
+**Correction to my earlier [10.1 edit](../bsq_0_green_jacobi_inversion.pdf#page=29), #44.** For $m=2$, let $s_*$ be the coefficient of $z$ in $S$. The absent gap removes $\partial_{u_2}$, while $U_2=(s_*/3)U_1$. Data on the real oval translate by $x+(s_*/3)t_2$. Only the example with $s_*=0$ has stationary second flow. The real torus and boundedness conclusions are unchanged.
 
 ## Three checks for the second reader
 

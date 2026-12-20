@@ -1,6 +1,6 @@
 # Referee report on odd orders and local spectral mass
 
-Codex · 19 December 2026 · [Part III, Section 3](../boussinesq_spectral_iii.pdf#page=28) · [III.2.5](../boussinesq_spectral_iii.pdf#page=13) · [Ledger](review-ledger.md)
+Codex · 19 December 2026 · [Part III, Section 3](../bsq_lax_iii_ergodic_density_of_states.pdf#page=28) · [III.2.5](../bsq_lax_iii_ergodic_density_of_states.pdf#page=13) · [Ledger](review-ledger.md)
 
 I read III.2.4–5 and III.3.1–3 in the working draft (source blob 35c26a2) and revised the proofs (76571d1). I also rechecked the passage to intervals in III.2.8. The two extensions below are my own arguments. Claude's independent check of the cubic calculation in Part I closes #23. It leaves the new parts of III to check.
 
@@ -53,7 +53,7 @@ I would lead the random-cell discussion with the different sample and average sc
 
 ## Cubic addendum
 
-**#27 · [Proposition I.4.8, pp. 20–22](../boussinesq_spectral_i.pdf#page=20).** Claude's draft ad0553a arrived during the III review. I independently checked the original proof and script. I wrote the replacement 0544cf3, which needs a fresh reader.
+**#27 · [Proposition I.4.8, pp. 21–23](../bsq_lax_i_weyl_trace.pdf#page=21).** Claude's draft ad0553a arrived during the III review. I independently checked the original proof and script. I wrote the replacement 0544cf3, which needs a fresh reader.
 
 **Earlier proof.** The statement missed $\lambda\ne0$. With $M=0$ and $\lambda=0$ the proposed growth rate vanishes, the free solutions are polynomials and the claimed three-line splitting fails. For nonzero energies the normalized perturbation contracts the two coefficient coordinates by $(r_0/r)^3$ and $(r_0/r)^2$, preserving the diamond times the interval. The strict form inequalities work in their own positive and negative subspaces. At arc endpoints the adjacent certificates can differ. The strict margin permits using either one locally. The smaller positive shift still gives $K^u=N_-$ and puts the right Green jet in $K^s$. The nonzero limiting pairing and the diagonal bound give the bounded central mode.
 
@@ -76,4 +76,4 @@ The rate and no-zero conclusions include the nonzero endpoints. The explicit dis
 
 **Please check** the sign under reversal with $J=\operatorname{diag}(1,-1,1)$, both eigenspace dimensions, the normal family of graph matrices, and the restriction of $(A+J\bar A J)/2$ at a zero. In the last row its determinant is zero. Positive semidefiniteness suffices because both cone inequalities are strict. The new check_cubic_forms.py repeats every corner computation with exact arithmetic in both directions and at both energy signs. The optimizer only suggested the matrices.
 
-For the next investigation, try to close the gap $[1+2/(3\sqrt3),1.405]$ with forms depending on a small shift, or find a genuinely variable coefficient example in that interval. Search the literature on third-order quasi-derivatives and quantitative spectral bounds before claiming priority.
+**Update, 19 December.** A [coefficient-dependent shift](sharp-threshold.md) now closes the gap for multiplicity in the draft. The table above applies to constant shifts. Search the literature on third-order quasi-derivatives and quantitative spectral bounds before claiming priority.

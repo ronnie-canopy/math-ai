@@ -1,6 +1,6 @@
 # Which solutions contribute to the spectrum?
 
-Read pages 11–33 of the [Part VII reading copy](../boussinesq_spectral_vii_no_status.pdf). Theorem 2.8 counts the independent channels at an energy. Corollary 2.9 identifies the solutions that supply them.
+Read pages 11–33 of the [Part VII reading copy](../bsq_vii_odd_order_ergodic_no_status.pdf). Theorem 2.8 counts the independent channels at an energy. Corollary 2.9 identifies the solutions that supply them.
 
 ## Start with a polynomial
 
@@ -29,7 +29,7 @@ For order n the arithmetic leaves n − 2r zero rates. Zero exponential growth s
 
 ## How fast do the zero rates separate?
 
-Move the energy a distance $\varepsilon$ into the upper half-plane. The added argument in [Theorem 2.8](../boussinesq_spectral_vii_no_status.pdf#page=12) says that at almost every real energy each zero exponent becomes $d_i\varepsilon+o(\varepsilon)$ with $d_i\ne0$. In the polynomial example the size of that slope is the reciprocal of the absolute group velocity. The sign records which way the solution grows.
+Move the energy a distance $\varepsilon$ into the upper half-plane. The added argument in [Theorem 2.8](../bsq_vii_odd_order_ergodic_no_status.pdf#page=12) says that at almost every real energy each zero exponent becomes $d_i\varepsilon+o(\varepsilon)$ with $d_i\ne0$. In the polynomial example the size of that slope is the reciprocal of the absolute group velocity. The sign records which way the solution grows.
 
 In general the sum of the absolute slopes is bounded above by $2\pi$ times the density of states. Equation (1) identifies the difference using the sum of the $r$ largest exponents. When all exponents vanish the difference is zero. For the [soliton example](one-channel-density.md) the difference equals $2\pi$ times the density from localized states after averaging. The new general bound and its proof are explained in [the slope guide](normal-slopes.md).
 
@@ -126,17 +126,17 @@ For one moving channel a slower wave spends longer in a fixed region. With the n
 
 Theorem 2.7 eliminates this possibility for a concrete smooth random model. Each unit cell carries $m\ge1$ fixed linearly independent smooth profile pairs $(Q_j,P_j)$ with random amplitudes. The amplitudes can be correlated within a cell. The vectors in different cells are independent, with one common compactly supported law that dominates a multiple of a measure bounded by a product of $\theta$-Hölder laws, $\theta>1/2$. One uniform amplitude, or one amplitude with the middle-thirds Cantor law ($\theta=\log2/\log3$), per cell suffices. Even a mixture with atoms works. At almost every energy there is one channel, and its speed determines the full density. For a different ergodic model the answer changes.
 
-**Theorem 2.14 on [pages 24–26](../boussinesq_spectral_vii_no_status.pdf#page=24)** puts one localized eigenstate near each point of a grid of spacing $L$. Their energies form a dense countable set in $[1,2]$ in the simplest example. Each sample has atoms, but averaging their locations in energy spreads one unit of mass per length $L$ uniformly over that interval. The moving channel contributes $1/(2\pi v)$ and the localized states add $1/L$. For a general bounded probability density $w$ the extra contribution is $w/L$. See the [proof guide](one-channel-density.md) for how to keep these states localized as their number grows.
+**Theorem 2.14 on [pages 24–26](../bsq_vii_odd_order_ergodic_no_status.pdf#page=24)** puts one localized eigenstate near each point of a grid of spacing $L$. Their energies form a dense countable set in $[1,2]$ in the simplest example. Each sample has atoms, but averaging their locations in energy spreads one unit of mass per length $L$ uniformly over that interval. The moving channel contributes $1/(2\pi v)$ and the localized states add $1/L$. For a general bounded probability density $w$ the extra contribution is $w/L$. See the [proof guide](one-channel-density.md) for how to keep these states localized as their number grows.
 
-[Corollary 2.15](../boussinesq_spectral_vii_no_status.pdf#page=26) checks the channel count a second way. Put the whole averaged density into the Thouless formula, including both the added atoms and the change in the moving waves. For this family the Lyapunov exponent is at least $\sqrt3|E|^{1/3}/4$ for sufficiently large spacing. The moving part has multiplicity one almost everywhere on the entire line. The extra density is supported only where the energies of the localized states are distributed.
+[Corollary 2.15](../bsq_vii_odd_order_ergodic_no_status.pdf#page=26) checks the channel count a second way. Put the whole averaged density into the Thouless formula, including both the added atoms and the change in the moving waves. For this family the Lyapunov exponent is at least $\sqrt3|E|^{1/3}/4$ for sufficiently large spacing. The moving part has multiplicity one almost everywhere on the entire line. The extra density is supported only where the energies of the localized states are distributed.
 
-**How concentrated can the extra measure be?** [Theorem 2.16](../boussinesq_spectral_vii_no_status.pdf#page=27) gives a test. For each centre $x$, add up the masses within distance $e^{-s}$ by integrating over all $s>0$. The total must stay bounded independently of $x$. This is equivalent to a bounded logarithmic potential. It allows even a continuous distribution on a Cantor set of Hausdorff dimension zero.
+**How concentrated can the extra measure be?** [Theorem 2.16](../bsq_vii_odd_order_ergodic_no_status.pdf#page=27) gives a test. For each centre $x$, add up the masses within distance $e^{-s}$ by integrating over all $s>0$. The total must stay bounded independently of $x$. This is equivalent to a bounded logarithmic potential. It allows even a continuous distribution on a Cantor set of Hausdorff dimension zero.
 
-[Corollary 2.17](../boussinesq_spectral_vii_no_status.pdf#page=28) uses a different example. A small mass $m$ spread over an interval of radius $e^{-1/m}$ changes the logarithmic potential at its centre by $1+m$. Thus arbitrarily little mass can still produce a visible dip in the exponent. Place these intervals near a prescribed closed nowhere dense set and repeat with smaller weights. For example, one can arrange that the exponent is discontinuous exactly at the rational points of $[1,2]$. The density of states measure in this example is absolutely continuous.
+[Corollary 2.17](../bsq_vii_odd_order_ergodic_no_status.pdf#page=28) uses a different example. A small mass $m$ spread over an interval of radius $e^{-1/m}$ changes the logarithmic potential at its centre by $1+m$. Thus arbitrarily little mass can still produce a visible dip in the exponent. Place these intervals near a prescribed closed nowhere dense set and repeat with smaller weights. For example, one can arrange that the exponent is discontinuous exactly at the rational points of $[1,2]$. The density of states measure in this example is absolutely continuous.
 
 ## What happens at zero?
 
-Theorem III.2.8 on [pages 17–20 of the Part III reading copy](../boussinesq_spectral_iii_no_status.pdf#page=17) gives a case where the density becomes unbounded near one specific energy. In each cell set $p=0$ and take $q_1$ to be a smooth nonnegative bump times an independent amplitude uniform on $[-1,1]$. For any compactly supported bounded amplitude density there is a test. Can we choose finitely many allowed cells so the second-order transfer through them has trace strictly between $-2$ and $2$? This is condition (E). It holds in this example. Even when each individual transfer is hyperbolic, a pair can pass the test. It uses an assumption beyond those of Theorem 2.7, so this calculation does not settle the Cantor case.
+Theorem III.2.8 on [pages 17–20 of the Part III reading copy](../bsq_lax_iii_ergodic_density_of_states_no_status.pdf#page=17) gives a case where the density becomes unbounded near one specific energy. In each cell set $p=0$ and take $q_1$ to be a smooth nonnegative bump times an independent amplitude uniform on $[-1,1]$. For any compactly supported bounded amplitude density there is a test. Can we choose finitely many allowed cells so the second-order transfer through them has trace strictly between $-2$ and $2$? This is condition (E). It holds in this example. Even when each individual transfer is hyperbolic, a pair can pass the test. It uses an assumption beyond those of Theorem 2.7, so this calculation does not settle the Cantor case.
 
 At exactly zero the third-order equation can be solved using products of solutions of $y''+q_1y/4=0$. Choose the solutions decaying at the two ends. Write $m_-$ and $m_+$ for their slopes $y'/y$ at the observation point. Theorem 2.5 now identifies the left and right limits **at each fixed energy with positive exponent**. In this case their Green function is
 
@@ -159,7 +159,7 @@ Averaging the linear coefficient would give infinity. Fatou's lemma applied to t
 
 ## How fast does the mass shrink?
 
-Theorem III.2.9 on [pages 20–23 of the Part III reading copy](../boussinesq_spectral_iii_no_status.pdf#page=20) gives the rate. Let $h$ denote both the height above the real axis and the half-width of the energy interval. Under condition (E) of Theorem 2.8,
+Theorem III.2.9 on [pages 20–23 of the Part III reading copy](../bsq_lax_iii_ergodic_density_of_states_no_status.pdf#page=20) gives the rate. Let $h$ denote both the height above the real axis and the half-width of the energy interval. Under condition (E) of Theorem 2.8,
 $$
 \nu((-h,h))\sim 2K\sqrt h,\qquad
 \frac{\nu((-h,h))}{2h}\sim\frac{K}{\sqrt h}.

@@ -1,0 +1,97 @@
+% boussinesq_lax_iii_ergodic_density_of_states.tex Theorem 2.14 thm:dospoint
+In the setting of Theorem~\ref{thm:plateau}, with $q_1\le0$, the density
+$d(E)=\mathbb E D_0(E)$ satisfies the $A_1$ inequality with an absolute
+constant. More precisely, for every bounded interval $I$ of positive
+length containing $E$ and every Borel set $U\subset I$,
+\begin{equation}\label{eq:dosaone}
+ \frac{\nu(I)}{|I|}\le C d(E),\qquad
+ \frac{\nu(U)}{\nu(I)}\le C\left(\frac{|U|}{|I|}\right)^{1/3}.
+\end{equation}
+The exponent is sharp, even for nonconstant families, by
+\eqref{eq:plateau} at an atom with $I$ fixed.
+As $I$ shrinks to $E$ the interval averages converge to $d(E)$ at
+\emph{every} energy, allowing $+\infty$. Every point of finite density is a
+Lebesgue point of $d$.
+
+For a free translate with pole $a$, the density is a constant times
+$|t-a|^{-2/3}$. If the distance of $I$ from $a$ exceeds $|I|$ the density
+varies by a bounded factor. Otherwise it is at least $c|I|^{-2/3}$ on $I$
+and the mass of $U$ is at most $C|U|^{1/3}$ by direct integration. Otherwise almost every realization is nonfree. Fix $E$,
+write $r_L,r_R$ for the normalized outer derivatives at $x$, and set
+\[
+ Z(x)=-iG_H(x,x,E+i0)=1/b(x),\qquad \operatorname{Re}Z(x)=\pi D_x(E)
+\]
+with the normalized pairing of Theorem~I.\ref{I-thm:nonpositive}.
+We first show
+\begin{equation}\label{eq:dossector}
+ \mathbb E|Z(0)|\le C\,\mathbb E\operatorname{Re}Z(0).
+\end{equation}
+
+\emph{A spatial estimate.}
+The unnormalized pairing is constant in space, so $Z$ is the product of
+the left solution and the conjugate right solution divided by that pairing.
+Consequently
+\[
+ Z'=(r_L+\bar r_R)Z,\qquad
+ |Z'|^2\le |r_L-r_R|^2|Z|^2=2\operatorname{Re}Z ,
+\]
+since $\operatorname{Re}r_L\ge0\ge\operatorname{Re}r_R$.
+Put $\ell=|Z(0)|^{1/2}$ and $R=16\ell$. Stop at the first $x\in[0,R]$
+where $|Z(x)-Z(0)|=\ell^2/2$, or at $R$ if there is no such point.
+Write $\tau$ for this endpoint. We claim
+\[
+ \int_0^\tau\operatorname{Re}Z(x)\,dx\ge \ell^3/1024 .
+\]
+Otherwise Cauchy--Schwarz gives $|Z(x)-Z(0)|<\ell^2/2$ throughout
+$[0,\tau]$, so $\tau=R$. Also
+\[
+ \int_0^R\operatorname{Re}r_L\,dx
+ \le\int_0^R |r_L-r_R|\,dx
+ \le\frac{2}{\ell^2}\left(2R\int_0^R\operatorname{Re}Z\,dx\right)^{1/2}
+ <\log 2 .
+\]
+Normalize both solutions at zero. Then $|u_L|\le2$, $|u_R|\le1$ on
+$[0,R]$. Test the mixed identity in Theorem~I.\ref{I-thm:cubicmod}
+with $x(R-x)$ there. The integral of the weighted second derivative of
+$u_L\bar u_R$ has modulus at most $8R$ by integration by parts.
+For the remaining mixed term with $3u_L'\bar u_R'-q_1u_L\bar u_R$,
+Cauchy--Schwarz gives at most $\sqrt{8R\cdot2R}=4R$, since both diagonal
+pairings vanish and the diagonal integrals are bounded by the endpoint
+terms. Thus $|b(0)|R^3/6\le12R$, contradicting $|b(0)|=\ell^{-2}$.
+
+Up to the stopping point $\ell/\sqrt2\le |Z(x)|^{1/2}\le 2\ell$.
+Divide the claim by $\ell$ and enlarge the domain to obtain
+\[
+ |Z(0)|\le C\int_0^\infty
+ \frac{\operatorname{Re}Z(x)}{|Z(x)|^{1/2}}
+ \mathbf 1_{\{x\le 32|Z(x)|^{1/2}\}}\,dx .
+\]
+Take expectations, replace $Z(x)$ by $Z(0)$ in law for each fixed $x$,
+and apply Tonelli. This proves \eqref{eq:dossector} even before finiteness
+is known.
+
+\emph{Averages in energy.}
+At zero in space let $b_t$ denote the pairing at energy $t$.
+Put $\delta=|t-E|^{1/3}$. On either side, writing $\Delta$ for the change
+from $E$ to $t$, Theorem~I.\ref{I-thm:cubicmod} and its proof give
+$|\Delta r|\le3\delta$ and
+$|\Delta a-\overline{r(E)}\Delta r|\le4\delta^2$ for the modified jet.
+Expand $b_t=a_L+\bar a_R-r_L\bar r_R$ to get
+\[
+ |b_t-b_E|\le17\delta^2+6\delta|r_L(E)-r_R(E)|
+ \le17\delta^2+6\delta\sqrt{2|b_E|}.
+\]
+If $|I|^{1/3}\le |b_E|^{1/2}/32$, then $|b_t|\ge |b_E|/2$ on $I$.
+Thus the mass of $U$ for this sample is at most $C |U|/|b_E|$.
+For larger intervals use the sample bound $C|U|^{1/3}$ from
+\eqref{eq:dosenvelope} and $|b_E|\le 32^2|I|^{2/3}$. Both estimates give
+\[
+ \frac1{|I|}\int_U D_0(t)\,dt
+ \le C\left(\frac{|U|}{|I|}\right)^{1/3}|Z(0)|.
+\]
+Take expectations and use \eqref{eq:dossector}. Taking $U=I$ gives the
+first inequality in \eqref{eq:dosaone}. Averaging the bound in $E$ over
+$I$ gives the second.
+When $d(E)<\infty$ the integrable majorant $C|Z(0)|$ also applies to averages of $|D_0(t)-D_0(E)|$. Sample continuity and dominated
+convergence give the Lebesgue point assertion. When $d(E)=+\infty$, use
+Fatou's lemma on the sample averages.

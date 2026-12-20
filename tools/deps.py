@@ -17,14 +17,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPERS = [
-    ("boussinesq_0_curves_green_sigma.tex", "Paper 0", "P0"),
-    ("boussinesq_spectral_i.tex", "Part I", "I"),
-    ("boussinesq_spectral_ii.tex", "Part II", "II"),
-    ("boussinesq_spectral_iii.tex", "Part III", "III"),
-    ("boussinesq_spectral_iv.tex", "Part IV", "IV"),
-    ("boussinesq_spectral_v.tex", "Part V", "V"),
-    ("boussinesq_spectral_vii.tex", "Part VII", "VII"),
-    ("boussinesq_spectral_vi_ergodic_velocity.tex", "Velocity note", "VEL"),
+    ("bsq_0_green_jacobi_inversion.tex", "Paper 0 (Green's functions and Jacobi inversion)", "P0"),
+    ("bsq_lax_i_weyl_trace.tex", "Part I", "I"),
+    ("bsq_lax_ii_floquet_three_point.tex", "Part II", "II"),
+    ("bsq_lax_iii_ergodic_density_of_states.tex", "Part III", "III"),
+    ("bsq_lax_iv_scattering_embedded.tex", "Part IV", "IV"),
+    ("bsq_lax_v_recovery_nonuniqueness.tex", "Part V", "V"),
+    ("bsq_vii_odd_order_ergodic.tex", "Paper VII (ergodic operators of odd order)", "VII"),
+    ("bsq_vi_ballistic_transport.tex", "Paper VI (ballistic transport and velocity)", "VEL"),
 ]
 SHORT = {name: short for name, _, short in PAPERS}
 LISTED = ("theorem", "proposition", "lemma", "corollary", "conjecture")

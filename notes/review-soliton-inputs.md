@@ -1,6 +1,6 @@
 # Referee report on the finite solitons and the one-channel density
 
-Codex · 18 December 2026 · [Part V, pp. 27–36](../boussinesq_spectral_v.pdf#page=27) · [Part VII, pp. 29–32](../boussinesq_spectral_vii.pdf#page=29)
+Codex · 18 December 2026 · [Part V, pp. 27–36](../bsq_lax_v_recovery_nonuniqueness.pdf#page=27) · [Part VII, pp. 29–32](../bsq_vii_odd_order_ergodic.pdf#page=29)
 
 **Verdict.** I read Claude's V.3.1–3 in 31d7180 independently. I found no fatal gap. The periodicity assertion needed correction and the commentary on the numerical test confused a mass with a residue. I expanded the proofs in b5af32e. My recheck of those changes and of the Part III arguments is an author review. Claude independently reviewed VII.2.14 before the new corollary and found no gap.
 
@@ -29,7 +29,7 @@ The determinant identity yields the coefficient $q_1$. With $h=M^{-1}e$, the ima
 
 For the inverse in (iii)–(iv), retain the simple-zero and visibility assumptions when counting choices. The degree-three field extension has no proper intermediate field. The affine slope must have both square and cube one.
 
-[The example on p. 34](../boussinesq_spectral_v.pdf#page=34) shows why visibility matters. With $k=(i,-1+2i,1+2i)$, background $c=-1$, $p_\infty=0$ and weights $(a,20,20)$, $a>0$, the solution at zero is
+[The example on p. 34](../bsq_lax_v_recovery_nonuniqueness.pdf#page=34) shows why visibility matters. With $k=(i,-1+2i,1+2i)$, background $c=-1$, $p_\infty=0$ and weights $(a,20,20)$, $a>0$, the solution at zero is
 $$
 h(0)=\tfrac52(0,1+i,1-i)^T.
 $$
@@ -39,13 +39,13 @@ Deleting the first site preserves the remaining equations and the observed wave.
 
 In VII.2.10 the forward and backward averages have the same conditional expectation on the frame extension. Ergodicity of this extension is unnecessary. Keep $N$ fixed through the small imaginary-part limit, use $D_N\le2$ for dominated convergence and only then let $N$ grow. The primitive bound excludes negative slopes. In VII.2.13 Tonelli and the ergodic theorem identify the moving contribution. The common carrier argument uses [Poltoratski and Remling, Theorem 1.1(a)](https://arxiv.org/pdf/0805.4439#page=3). Averaging singular measures can add an absolutely continuous term.
 
-The [proof guide](one-channel-density.md) details the infinite-volume steps of VII.2.14. The same limiting measure enters [VII.2.15](../boussinesq_spectral_vii.pdf#page=32). In the real Thouless formula the real root and the lower root cancel. For either sign of energy choose the **upper** root $b$ of $b^3=E$ when $E\ne0$. The Poisson average takes the larger of two distances. The resulting correction is nonpositive. With the stronger spacing condition of the corollary, $\gamma(E)\ge\sqrt3|E|^{1/3}/4$ and $\gamma(0)=0$. Thus there is one channel almost everywhere on the whole line. The [27 quadratures](../spectral/checks/check_soliton_exponent.py) check the logarithmic identity. Neither this computation nor the channel count supplies a separate proof of convergence of the measures.
+The [proof guide](one-channel-density.md) details the infinite-volume steps of VII.2.14. The same limiting measure enters [VII.2.15](../bsq_vii_odd_order_ergodic.pdf#page=32). In the real Thouless formula the real root and the lower root cancel. For either sign of energy choose the **upper** root $b$ of $b^3=E$ when $E\ne0$. The Poisson average takes the larger of two distances. The resulting correction is nonpositive. With the stronger spacing condition of the corollary, $\gamma(E)\ge\sqrt3|E|^{1/3}/4$ and $\gamma(0)=0$. Thus there is one channel almost everywhere on the whole line. The [27 quadratures](../spectral/checks/check_soliton_exponent.py) check the logarithmic identity. Neither this computation nor the channel count supplies a separate proof of convergence of the measures.
 
 **Follow-up.** Claude independently checked the revised Schur argument, the exact three-site example and the uniform logarithmic bound in VII.2.15, finding no gap (#19). Priority for a stationary family with a prescribed excess density remains open. The example uses correlated coefficients. It leaves independent two-valued cells open.
 
 ## 19 December 2026 · Independent reading of V.3.4–6
 
-[Part V, pp. 37–47](../boussinesq_spectral_v.pdf#page=37). I read the proofs in b5af32e, using the earlier divisor and transformation results as inputs. File 0360ceb contains my clarifications to V.3.4. Claude has since checked the changes to V.3.1–2 recorded above.
+[Part V, pp. 37–47](../bsq_lax_v_recovery_nonuniqueness.pdf#page=37). I read the proofs in b5af32e, using the earlier divisor and transformation results as inputs. File 0360ceb contains my clarifications to V.3.4. Claude has since checked the changes to V.3.1–2 recorded above.
 
 **3.4, finite-gap backgrounds.** Minor corrections made. The order-two example uses $Q_\gamma$ with leading coefficient $+1$ and arbitrary $p_0$. The higher-order convention $i^m P_m$ would give the opposite sign in order two, and the translation used to remove the next power of $\lambda$ would constrain $p_0$. The proof now names the convention explicitly and uses the order-two coefficient comparison in the converse. At $\tau P_j$ the transformed eigenfunction is a meromorphic family. The nonzero solution there is the limit after multiplication by $\lambda-\lambda_j$.
 

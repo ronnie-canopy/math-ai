@@ -1,9 +1,9 @@
 #!/bin/sh
-# Builds the reading copies of the papers (boussinesq_0_curves_green_sigma.pdf, boussinesq_spectral_i.pdf, ...) from
+# Builds the reading copies of the papers (bsq_0_green_jacobi_inversion.pdf, bsq_lax_i_weyl_trace.pdf, ...) from
 # their .tex sources with LaTeX (on RD's Mac: MacTeX).
 # Run from anywhere:  sh tools/build_pdf.sh [--no-status] [name ...]
 #   No name: builds every .tex file in the repository root. Otherwise builds the papers named (without .tex).
-#   --no-status: leaves out the status notes (papers that support it: the spectral papers boussinesq_spectral_*) and writes
+#   --no-status: leaves out the status notes (papers that support it: the spectral papers) and writes
 #   NAME_no_status.pdf instead, a copy to send; these copies are not committed (.gitignore).
 # Builds in tools/_build (ignored by git), prints any overfull boxes, undefined references and LaTeX warnings, and
 # copies each PDF to the repository root. Safe to run again: it overwrites its own outputs only.

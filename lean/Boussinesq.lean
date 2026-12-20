@@ -1,3 +1,10 @@
 import Boussinesq.Basic
 import Boussinesq.Sharp
 import Boussinesq.ThreePoint
+import Boussinesq.Cubic
+import Boussinesq.CubicExtra
+import Boussinesq.PartV
+import Boussinesq.Velocity
+import Boussinesq.InvFibre
+import Boussinesq.Sharp48
+import Boussinesq.Sylvester

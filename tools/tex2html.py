@@ -166,7 +166,7 @@ def lists(t: str) -> str:
 
 
 def inline(t: str) -> str:
-    for a, b in ((r"\&", "&amp;"), (r'\"o', "ö"), (r'\"O', "Ö"), (r"\'e", "é"), (r"\'E", "É"), (r"\^O", "Ô"), (r"\_", "_"), (r"\"a", "ä"), (r"\"u", "ü"), (r"{\aa}", "å"), ("---", "—"), ("--", "–"), ("``", "“"), ("''", "”"), ("~", " "),
+    for a, b in ((r"\&", "&amp;"), (r'\"o', "ö"), (r'\"O', "Ö"), (r"\'e", "é"), (r"\'E", "É"), (r"\^O", "Ô"), (r"\_", "_"), (r"\"a", "ä"), (r"\"u", "ü"), (r"{\aa}", "å"), ("---", "—"), ("--", "–"), ("``", "“"), ("''", "”"), ("~", " "), (".\\ ", ". "),
                  (r"\smallskip", ""), (r"\medskip", ""), (r"\noindent", ""), (r"\centering", "")):
         t = t.replace(a, b)
     t = re.sub(r"\\(?:emph)\{([^{}]*)\}", r"<i>\1</i>", t)
@@ -191,7 +191,7 @@ def restore(t: str) -> str:
 
 
 mj = ",".join(f"{k}:{v!r}" for k, v in macros.items())
-page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title.replace('--', '–')}</title>
+page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{title.replace('--', '–').replace(chr(92) + ' ', ' ')}</title>
 <script>window.MathJax={{tex:{{inlineMath:[['$','$']],tags:'ams',macros:{{{mj}}}}},svg:{{fontCache:'global'}},
 startup:{{pageReady(){{return MathJax.startup.defaultPageReady().then(()=>{{document.body.dataset.err=document.querySelectorAll('[data-mjx-error],mjx-merror').length;}})}}}}}};</script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg-full.js"></script>

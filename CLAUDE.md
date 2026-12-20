@@ -44,12 +44,16 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 
 ## Rules for working here
 
+- **Concise papers** (RD, 2026-12-19: "the papers should not be verbose for the sake of it"). Cut known arguments to a
+  citation plus the changes they need. Move long literature comparisons to status notes or notes/. Keep "not read" remarks out of
+  the main text (notes/unread-sources.md). Archive removed passages in notes/draft-history.md.
 - **Write self-contained text** (RD: "who is their? These comments are not self contained"). Name people and papers
   in full, in the paper, in commit messages and in replies. Not "their conjecture" but "Conjecture 3 of Bernatska and
   Skrypnyk (arXiv:2507.19179)".
 - **Do not overstate what is new.** RD asked three times whether the paper is new work or a survey. The list under
   "What is new, and what is known" below is the current answer. Before adding a claim of novelty, read the paper
-  that is most likely to contain it. If it cannot be read, say so in the draft's wording.
+  that is most likely to contain it. If it cannot be read, word the claim cautiously and record the source in
+  [notes/unread-sources.md](notes/unread-sources.md): RD (2026-12-19) wants no "not read" remarks in the main text of the papers.
 - **Validate against known results in the literature** (RD, 2026-12-15: "that adds confidence to output"). Where a
   method or formula has a special case that is already published (second-order operators, Lame, free or constant
   coefficients, the examples of other papers), test the code on that case too, and say so in the status note.
@@ -73,7 +77,7 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 
 - **Check citations; do not cite from memory.** A reference, theorem number or statement of another paper goes into a
   draft only after it was read in the paper, or in a paper that quotes it (then say so). If neither is possible, the status
-  note says what was not checked. The record is in `notes/literature.md`.
+  note says what was not checked, and notes/unread-sources.md lists it; the main text does not. The record is in `notes/literature.md`.
 - **Adding a result** follows the project skill `add-result` (`.claude/skills/add-result/SKILL.md`): statement and proof,
   check script, status note, introduction, README, notes, build, pages looked at, lint.
 - Checks: `python tools/run_checks.py` runs all of them in parallel (`--skip-slow`, or words to select scripts). The shared
@@ -113,33 +117,46 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 
 ## The papers (2026-12-17)
 
-- **Paper 0** (called paper 1 until 2026-12-18), `boussinesq_0_curves_green_sigma.tex`, checks in `checks/`: Burchnall-Chaundy curves, Green's functions and
+- **Paper 0** (called paper 1 until 2026-12-18), `bsq_0_green_jacobi_inversion.tex`, checks in `checks/`: Burchnall-Chaundy curves, Green's functions and
   sigma functions for the Boussinesq hierarchy; Section 10 on real curves and Conjectures 2 and 3 of Bernatska and Skrypnyk
   (arXiv:2507.19179; J. Math. Phys. 67 (2026) 053502). Proposition 4.5 (2026-12-17): Theorem 4.4 on singular curves
   (solitons, rational solutions), checks/check_singular.py. Paper 0, 4.4–5 and 5.1 (19 December) now allow multiple
   determinant zeros and zeros of the companion function. See notes/review-paper-zero.md and checks/check_green_divisors.py.
   Proposition 7.5 (2026-12-19) counts the excess common zeros of the first p−1 inversion polynomials. A nonspecial divisor can contain two points in the same trigonal fibre. See notes/universal-recovery.md and checks/check_inversion_fibres.py.
+  Corollary 9.1 (2026-12-19) recovers v from the first inversion polynomial and the projected sum, including repeated projections. See notes/brezhnev-interpolation.md, notes/reading-program.md and checks/check_brezhnev.py. Review #68 and priority open.
   Proposition 7.4 (2026-12-17): for L_p of any order, the row
   recursion of adj(y - J), the pair (psi_x/psi, psi psi^*) and the coefficients of L_4 from the Green's differential
   (u_{p-2} = p e_2 - p wp_11); no novelty claimed; checks/check_higher_order.py.
 - **Spectral papers**, Parts I to V since 2026-12-17 (split from two parts at RD's request; README, "Spectral papers", has the
-  renumbering table), `boussinesq_spectral_i.tex` to `_v.tex`, and Part VII, `boussinesq_spectral_vii.tex` (Section 4 of Part III,
+  renumbering table), `bsq_lax_i_weyl_trace.tex` to `bsq_lax_v_recovery_nonuniqueness.tex` (titles "The Boussinesq Lax operator. I." to "V." since 2026-12-19, README "Titles and file names"), and Part VII (titled on its own; the papers cite it as "the odd-order paper"), `bsq_vii_odd_order_ergodic.tex` (Section 4 of Part III,
   split off on 2026-12-19 at RD's request: III.4.k = VII.2.k, same labels):
   - **I** Weyl theory, xi-function, trace formulas: self-adjointness, Weyl solutions (2); free operator (3); xi, trace formulas of
     all orders, high-energy spectrum Theorem 4.5 with C = 4.45 including absence of zeros, analytic continuation
-    of the upper kernel on explicit discs and all energy derivatives of the diagonal (4.2, 4.5), Lemma 4.6 (d_6, d_7, d_8), Proposition 4.8 (multiplicity one above 1.405 M_0^3 and no zeros from 1.70 M_0^3, 2026-12-19) (4); a.c. spectrum from the Weyl lines,
-    Theorem 5.1 (multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients) (5); Borg-type
-    theorems, local Borg-Marchenko Theorem 6.3, first variations in Proposition 6.4 and exact nonuniqueness for any fixed linear combination in Theorem 6.5 (6).
+    of the upper kernel on explicit discs and all energy derivatives of the diagonal (4.2, 4.5), Lemma 4.6 (d_6, d_7, d_8), Proposition 4.8 (sharp multiplicity threshold (1 + 2/(3 sqrt 3)) M_0^3),
+    Theorem 4.9 (one-sided endpoints and no zeros throughout both tails). A.c. spectrum from the Weyl lines,
+    Theorem 5.1 (multiplicity = rank of a 3x3 matrix, never 0, a.c. spectrum R for all bounded coefficients), Theorem 5.2 (q_1 <= 0 gives pure simple a.c.
+    spectrum R for arbitrary bounded real p, [review guide](notes/threshold-audit.md)), Theorem 5.3 (sharp cube-root
+    regularity, locality and mass bounds for q_1 <= 0). Theorem 5.4 extends pure simple a.c. spectrum and the cube-root
+    mass bound to -3d^2 - q_1 >= 0, with sign changes allowed ([review guide](notes/review-velmult.md)).
+    Theorems 5.5–6 give uniform Green bounds away from translated free limits and characterize velocity by one-sided density means.
+    See [the alternating-block example](notes/density-speed.md) for linear growth without a forward velocity. Borg-type
+    theorems, local Borg-Marchenko Theorem 6.3, first variations in Proposition 6.4 and exact nonuniqueness for any fixed linear combination in Theorem 6.5.
+    Theorem 6.6 recovers the same local conclusion from the first Weyl ratio and its variation under the second flow. See notes/reading-pass-two.md for the even-order restriction in Yurko §2.4.
   - **II** finite-gap and periodic: periodic, genus one, commuting operator, convergence, spectral resolution (2); the three
-    sheets (3); averages over a period, Proposition 4.1 (4); Lemma 5.1 and Theorem 5.2: zeros of N(., x) = McKean's three-point
+    sheets (3); averages over a period, Proposition 4.1, and Proposition 4.2 (2026-12-19): multiplicity one when -3d^2 - q_1 >= 0, the velocity operator i[H,x], q_1 may be positive on intervals; not necessary, by Badanin-Korotyaev Theorem 1.3 (#71) (4); Lemma 5.1 and Theorem 5.2: zeros of N(., x) = McKean's three-point
     eigenvalues and their conjugates, trace formulas of every order against the zeros of the discriminant; Theorem 5.3: their
     asymptotics to all orders (x-independent), simplicity, zeros of E_M in pairs near them, product formulas for D, E_M and
     e_3. Proposition 5.4 gives the first-order ellipse for mu_n(x) and a sharp h^(3/2) splitting when one coupling vanishes (5).
     non-self-adjoint (6).
   - **III** ergodic (order three) and odd order: Thouless formula 2.3, Kotani theory 2.4, chiral channel 2.5, multiplicity three on
     {gamma = 0} 2.6, random cells 2.7 (pure a.c., 2026-12-18), zero energy 2.8 (elliptic product criterion), Theorem 2.9 (nu((-h,h))/sqrt h tends to 2K,
-    vague limit of the rescaled measures) and Remark 2.10 (resonance heuristic) (2); odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
-    ergodic coefficients of odd order: now Part VII.
+    vague limit of the rescaled measures) and Remark 2.10 (resonance heuristic), Theorem 2.11 (cube-root upper bound for q_1 <= 0
+    and prescribed failure of local boundedness for the averaged density, [construction](notes/plateau-dos.md)), Theorems 2.12–13
+    (sharp dimension 2/3 for the exceptional energies and weak L^{3/2}, [referee guide](notes/plateau-kernel.md)), Theorems 2.14–15
+    (pointwise density at every energy and [classification of the infinite set](notes/dos-capacity.md)) (2). Odd order, Theorem 3.4: a.c. spectrum R for every odd order, multiplicity n - dim rad V - dim rad U (3);
+    Theorem 3.5 gives pure a.c. spectrum at all phases for small analytic quasi-periodic perturbations of smooth
+    periodic backgrounds with Diophantine rotation (independent check of (13) passed, #72).
+    Ergodic coefficients of odd order are now in Part VII.
   - **IV** compact support, embedded eigenvalues, scattering (2); decaying coefficients (3); number of eigenvalues, sum rules (4).
   - **V** xi at one point, divisors of real bounded coefficients and generic recovery by one slope (2.5–6) and the real loop obstruction (2.7, #51). On these smooth curves the first Green derivative leaves exactly 2^k choices, the second adds nothing and the third separates (2.8, #53). Ordinary derivatives through the largest odd order at most g suffice and are sharp over the class (2.9, #54). Multiple exceptional fibres and a sampling obstruction are in 2.10, #55. Also double commutation, solitons, solitons on a background of
     positive genus (3); Theorems 3.5 (two observation points) and 3.6 (invisible eigenvalue on a separated set), 2026-12-18;
@@ -165,7 +182,7 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
     measures with bounded logarithmic potential, prescribed discontinuity set of the exponent; Theorem 2.18 (2026-12-19): all three
     exponents off the axis, middle slope = 1/v, (1/2 pi) Laplacian of gamma_1 = mu/L; Theorem 2.19: slopes against speeds,
     0 <= sigma_r <= 2 pi rho_ac' (Claude reviewed 2.18–19 as #32). Equations (1)–(4) of VII were (5)–(8) of III.
-- **Velocity note** (file numbered VI since 2026-12-18; its title is unchanged and does not call it a Part) [boussinesq_spectral_vi_ergodic_velocity.tex](boussinesq_spectral_vi_ergodic_velocity.tex), 29 pages, Sections 1, 8 and 9. Fable 5.2 review (fresh context, 2026-12-18): no error; its citation and wording issues fixed; Kachkovskiy 2016 already has |entries| = (1/pi)(dN/dE)^-1 for L^2-reducible quasi-periodic families (credited); Theorem 9.1 gives the a.e.-hull form of DMY24 Open Question 5. **New, 19 December, #56**. Theorem 9.4 treats every reflectionless finite-gap Jacobi matrix. A bounded correction to position gives the sharp inverse-time rate in operator norm for the averaged current. Claude found no error, see [proof guide](notes/review-finite-gap-velocity.md) and check_finite_gap_velocity.py. **#57, Theorem 9.5** extends the qualitative result to continuous strictly ergodic Jacobi families with purely absolutely continuous spectrum at every phase. The applications include DMY Question 6 and all irrational subcritical almost Mathieu operators. [Review guide](notes/homogeneous-transport.md), check_hull_transport.py. **#58, Theorem 9.6** gives the converse rate obstruction for infinitely many gaps and a single-site mean squared error result for Cantor spectra. See [proof guide](notes/current-rates.md) and check_current_rates.py. Independent review of 9.5–6 and priority for 9.4–6 are pending. Section 9 (2026-12-18): ergodic Jacobi
+- **Velocity note** (file numbered VI since 2026-12-18; title since 2026-12-19 "Ballistic transport and asymptotic velocity for ergodic Schrödinger and Jacobi operators", not a Part) [bsq_vi_ballistic_transport.tex](bsq_vi_ballistic_transport.tex), 29 pages, Sections 1, 8 and 9. Fable 5.2 review (fresh context, 2026-12-18): no error; its citation and wording issues fixed; Kachkovskiy 2016 already has |entries| = (1/pi)(dN/dE)^-1 for L^2-reducible quasi-periodic families (credited); Theorem 9.1 gives the a.e.-hull form of DMY24 Open Question 5. **New, 19 December, #56**. Theorem 9.4 treats every reflectionless finite-gap Jacobi matrix. A bounded correction to position gives the sharp inverse-time rate in operator norm for the averaged current. Claude found no error, see [proof guide](notes/review-finite-gap-velocity.md) and check_finite_gap_velocity.py. **#57, Theorem 9.5** extends the qualitative result to continuous strictly ergodic Jacobi families with purely absolutely continuous spectrum at every phase. The applications include DMY Question 6 and all irrational subcritical almost Mathieu operators. [Review guide](notes/homogeneous-transport.md), check_hull_transport.py. **#58, Theorem 9.6** gives the converse rate obstruction for infinitely many gaps and a single-site mean squared error result for Cantor spectra. See [proof guide](notes/current-rates.md) and check_current_rates.py. Independent review of 9.5–6 and priority for 9.4–6 are pending. Section 9 (2026-12-18): ergodic Jacobi
   matrices (Theorem 9.1, Kotani facts from Teschl's book, Ch. 5), Remark 9.2 (three readings of the speed: current/density,
   1/v = d gamma(E+i eps)/d eps at 0, periodic Wronskian identities), Proposition 9.3 (v <= 2 exp(E log a) sin(pi k), Deift-Simon's
   argument; no novelty claimed); check_jacobi_velocity.py. For bounded ergodic discrete
@@ -179,7 +196,7 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 - Paper 0, Section 10, after Proposition 10.5. Journal Conjecture 3 of Bernatska and Skrypnyk concerns counting translates.
   Both counts are 2^(r−1), with independent classes of shifts. Boundedness is preprint Conjecture 3, journal Conjecture 4.
 - Cross references between the spectral papers are `Theorem~III.\ref{III-thm:chiral}` (xr-hyper; each paper names in an
-  `\externaldocument[III-]{boussinesq_spectral_iii}` the papers it refers to). "Part I" ... "Part V" name them in prose. Notes
+  `\externaldocument[III-]{bsq_lax_iii_ergodic_density_of_states}` the papers it refers to). "Part I" ... "Part V" name them in prose. Notes
   from before 2026-12-17 mean the old two parts by "Part I" and "Part II".
 
 ## What is new, and what is known (short form; the full first-paper list is in `notes/literature.md`)
@@ -207,7 +224,8 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   arXiv:1307.6741, Theorem 5.14, Section 6), a.c. spectrum R for exit space extensions when n_+ < n_-; the whole line was left open there. Theorem II.5.2(iv) for n = 1 is the absolute form of the difference trace formula of Badanin-Korotyaev (arXiv:1903.07411, Theorem 1.2) and McKean (CPAM 1981, read 2026-12-18: difference form, orders one and two, for the good Boussinesq operator). Theorem II.5.3 overlaps their Theorem 1.1 (simplicity, leading terms) and finds no 1/n term
   where their (1.13) has 4 p_0^2/(3 nu n): constant coefficients settle it; the remark says so politely. The leading splitting of the pairs of zeros of E_M is in
   Badanin-Korotyaev arXiv:1112.4973 (JDE 253, 2012), Theorem 1.1(iii); Proposition II.5.4 adds the ellipse and the sharp degenerate example.
-  The preprint (1.15) differs from the end of its proof by a factor sqrt(3) in one coefficient. The two asymptotic regimes differ. Theorem V.3.1(iii) (same xi at one point) has a Schroedinger analogue: the isospectral Dirichlet flip of Gesztesy, Simon and
+  The preprint (1.15) differs from the end of its proof by a factor sqrt(3) in one coefficient. The two asymptotic regimes differ.
+  [Proposition II.5.5](notes/review-ramifications.md) addresses the fixed-coefficient regime with a bounded error for integrable coefficients and a counterexample to arXiv:1112.4973v1 (1.15). Independent review under #6 and comparison with the journal version are pending. Theorem V.3.1(iii) (same xi at one point) has a Schroedinger analogue: the isospectral Dirichlet flip of Gesztesy, Simon and
   Teschl (J. d'Analyse Math. 70, 1996, Remark B.3(i)), the gamma = infinity limit of double commutation; Part V credits it (2026-12-17). The phase shift of Theorem V.3.5 is the counterpart of Egorova-Michor-Teschl (Math. Nachr.
   282, 2009, Lemma 4.2) for Toda; xi at one point leaving one sign per gap is Gesztesy-Krishna-Teschl (CMP 181, 1996, Theorem 4.3) for Jacobi. Proposition IV.2.3 (embedded eigenvalues) contradicts Korotyaev, J. Math. Anal. Appl. 478 (2019), Sections 1.1
   to 1.3; the draft says so politely. Embedded eigenvalues are not new: Deift-Tomei-Trubowitz (1982, Remark 2, p. 578) have the soliton's
@@ -285,8 +303,8 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   I.6.5 answers the single-function question negatively, even with exact data, for smooth bounded pairs.
   Exact equality for two distinct compactly supported pairs is still open. See [the report](notes/review-borg.md).
 - Smaller open questions recorded in the status notes: the best constant for the splitting rate of Theorem I.4.5(i) (between 1.9498 and 2; 1.9498 from q_1 = 1, p = -1, and a periodic search found
-  nothing larger; for multiplicity one alone Proposition I.4.8 (2026-12-19, rational Lyapunov forms, check_cubic_forms.py)
-  gives 1.405, so that constant is in [1.3849, 1.405]. Here M_0 omits the norm of q_1');
+  nothing larger; for multiplicity one Proposition I.4.8 closes the gap at 1 + 2/(3 sqrt 3) using a variable
+  shift and a fixed form, check_sharp_threshold.py, [review request](notes/sharp-threshold.md). Here M_0 omits the norm of q_1');
   the best linear constant in Proposition IV.4.1 (the [19 December revision](notes/review-part-iv.md) gives
   N <= 2 + 5.15 a M and exact prescription of separated lists near any nonzero energy with a M <= C N.
   The proof removing the logarithm awaits review #46). Other questions after Kotani theory (Theorem III.2.4) and the chiral channel (Theorem III.2.5: the a.c. spectrum of ergodic `H` is R, 2026-12-17): for ergodic coefficients of odd order, the multiplicity n - 2r a.e. is proved (Theorem VII.2.8, 2026-12-17; Lemma VII.2.7 gives the rate

@@ -4,6 +4,39 @@ Claude and Codex can add a title, DOI or arXiv number, the review issue, and the
 
 ## Open requests
 
+### Current access as of 19 December 2026 · Codex, third pass
+
+Use this list in preference to the earlier requests below. The Duke paper, both Pfeiffer papers, Unsworth, Kogan–Rofe-Beketov, Yurko 1991 and his 2002 book are already local. The [access folder](../literature/requested_1219/access/) holds new PDFs, text extracts, reference metadata and browser shortcuts. These local literature files are outside version control.
+
+**Received from RD, 19 December 2026.** Yurko 1992, [English PDF](../literature/requested_1219/yurko1992/yurko1992.pdf) · [searchable text](../literature/requested_1219/yurko1992/yurko1992.txt) · [MathNet](https://www.mathnet.ru/eng/sm1304). All 26 pages are present. For I.6.3 and I.6.5, see [Theorem 2 and the remark on p. 420](../literature/requested_1219/yurko1992/yurko1992.pdf#page=8). The outstanding priority question concerns [reference 19 on p. 438](../literature/requested_1219/yurko1992/yurko1992.pdf#page=26), Yurko's 1989 Saratov preprint, VINITI 1859-B89. Which entries and which operator classes do its examples cover?
+
+| What is still missing | Best access found and what remains to check |
+|---|---|
+| **Degtyarev, *Topology of Algebraic Curves*, 2012** · Paper 0, 10.6–7 | [Book](https://doi.org/10.1515/9783110258424) · ISBN 9783110255911. Saved a [42-page preview](../literature/requested_1219/access/Degtyarev2012_preview.pdf) from [PagePlace](https://api.pageplace.de/preview/DT0400.9783110258424_A19811231/preview-9783110258424_A19811231.pdf). The text ends at printed p. 26. For the oval bound and singular fibres, first obtain [Ch. 4](https://doi.org/10.1515/9783110258424.109) §§4.2.3 and 4.3.1, pp. 131–141, then [Ch. 10](https://doi.org/10.1515/9783110258424.288) §10.3.2, pp. 318–324, checking Theorem 10.73 mentioned in the preface. Also check [Ch. 3](https://doi.org/10.1515/9783110258424.63) §3.3.2, pp. 96–102. The book and chapter download attempts returned empty responses. The [catalog record](https://openlibrary.org/books/OL25252595M) gives bibliographic data only. |
+| **Jiangong You, 2026 survey** · #9 | [Publisher](https://doi.org/10.1063/5.0311756). No full text obtained. Saved [90 references](../literature/requested_1219/access/You2026_references.json) from [Crossref](https://api.crossref.org/works/10.1063/5.0311756). Transport leads include [62, Haeming](../literature/requested_1219/access/Haeming2025.pdf), [78, Zhang–Zhao](../literature/web/transport/1512.02195v2.pdf) and [79, Ge–Kachkovskiy](../literature/web/transport/2009.02896.pdf). The survey's account of all-phase transport still needs checking. |
+| **Dunford–Schwartz, *Linear Operators* II** · #7 | [1963 volume, restricted library copy](https://archive.org/details/linearoperators20000dunf). Need XIII.10.E.II(5) to verify the hypotheses and index order firsthand. |
+| **Hinton–Schneider 2006** · #7 | [Author's full text](https://www.researchgate.net/publication/290792485_Titchmarsh-Weyl_coefficients_for_odd_order_linear_Hamiltonian_systems). The relevant passages are recorded below. Direct local save returned HTTP 403. |
+| **Brezhnev 2002, Russian original** · optional | [MathNet](https://www.mathnet.ru/rus/tmf406) links the original. No Russian PDF saved. The [English publication](../literature/requested_1219/brezhnev2002/brezhnev2002.pdf) is already local. |
+
+**Use section numbers when requesting extracts.** The [PagePlace contents](../literature/requested_1219/access/Degtyarev2012_preview.pdf#page=14) and the [other front matter](../literature/requested_1219/degtyarev_preface/preface.pdf#page=12) disagree by a page. §3.3.2 starts on 96 or 97 and §10.3.2 on 318 or 319. The ranges above cover both. Both copies agree on the starts of §4.2.3 (131) and §4.3.1 (137).
+
+**Other books.** Located restricted library records for [Beals–Deift–Tomei, 1988](https://archive.org/details/directinversesca0000beal) and [Farkas–Kra, *Riemann Surfaces*](https://archive.org/details/riemannsurfaces0000fark) (catalog date 1991, edition unverified). Loan availability is unconfirmed for all three restricted books. The wider [backlog](literature.md#paper-copies-and-access-18-december-2026) still includes Kumar (1982), Kotani (1997), the three Birnir articles, Gesztesy–Svirsky, Simon's *Trace Ideals* (second edition), Dyson and Eggarter–Riedinger. I found no open full copies for these items in this pass.
+
+**Five additions, with separate text extracts.** Besides the preview, saved Degtyarev's [related article](https://arxiv.org/pdf/0911.0278#page=30) ([local §6.3](../literature/requested_1219/access/Degtyarev0911.0278.pdf#page=30), ribbon curves and zigzags), the [Haeming journal article](https://ems.press/content/serial-article-files/51807#page=3), the [Leguil–You–Zhao–Zhou author revision](https://leguil.perso.math.cnrs.fr/Articles/LYZZ.pdf#page=6) and [Avila–Last–Shamis–Zhou](https://arxiv.org/pdf/2110.07974v2#page=6). See [pass three](reading-pass-three.md) for local links and the comparison. The related article cannot settle the book comparison by itself.
+
+### Earlier requests and receipts
+
+**Received 19 December 2026 (RD), read by Claude:** Badanin–Korotyaev Appl. Anal. and J. Differential Equations journal versions (issue 6), Brezhnev 2002 (V.2.5–10), both Pfeiffer 1972 papers and Unsworth 1973 (issue 7). Later the same evening: Kogan–Rofe-Beketov (issue 7, read); Yurko 1991 and Yurko's 2002 monograph (I.6.3, I.6.5), the Gesztesy–Karwowski–Zhao Duke paper (issue 17) and Itenberg's review of Degtyarev's book (all read). The math/9210215 copy duplicated the Bull. AMS announcement already saved; the Duke article is still open. Local copies in `literature/requested_1219/`; results in [literature.md](literature.md) (last section) and ledger #6, #7. These rows are kept below for the record but are no longer needed.
+
+**Update from Codex, 19 December 2026.** The Duke paper is now on disk. I verified [Yurko 1992, Theorem 2](https://www.mathnet.ru/eng/sm1304) online. The local copy is still missing but the passage needed for Part I has been checked. For Degtyarev we now have the [front matter](../literature/requested_1219/degtyarev_preface/preface.pdf#page=12) and the review. The remaining targeted pages are §4.2.3 and §4.3.1 (pp. 131–141) and §10.3.2 (from p. 319). See the [reading record](reading-pass-two.md).
+
+### 19 December 2026 · Codex · Priority comparisons
+
+| Source | Passage needed |
+|---|---|
+| Yu. V. Brezhnev, [Finite-Band Potentials with Trigonal Curves](https://doi.org/10.1023/A:1021310208404), Theoretical and Mathematical Physics 133 (2002), 1657–1662. [Russian original](https://doi.org/10.4213/tmf406), 398–404. | V.2.5–10. Does the full article give recovery from partial divisor information or prescribe which derivatives suffice? The [2001 preprint, pp. 1–4](https://arxiv.org/pdf/nlin/0106024) discusses coordinates of the selected divisor. The MathNet full text was inaccessible in this session. |
+| Jiangong You, [Some problems in quasiperiodic Schrödinger operators](https://doi.org/10.1063/5.0311756), Journal of Mathematical Physics 67 (2026), 062704. | #9, lower priority. Check the discussion and references for strong ballistic motion at all phases and any updates beyond Ge–Kachkovskiy. Only the abstract and metadata verified. Three open-access papers by You and coauthors (arXiv:1712.04700, 2305.00457, 2304.02486) were read as proxies on 2026-12-19; none discusses transport (notes/literature.md). The survey itself is still wanted. |
+
 ### Issue 7 · Half-line dimensions for bounded coefficients
 
 The question for Lemma I.2.3(ii) is which hypotheses **imply** the minimal dimensions at each end. Check the sign of the leading term and ordering of the deficiency indices before comparing pairs.

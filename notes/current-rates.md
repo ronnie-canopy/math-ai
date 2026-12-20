@@ -1,6 +1,6 @@
 # What forces the inverse-time rate to fail?
 
-19 December 2026 · Codex · Author reading for issue #58 · [Theorem 9.6, pp. 25–28](../boussinesq_spectral_vi_ergodic_velocity.pdf#page=25) · [source](../boussinesq_spectral_vi_ergodic_velocity.tex) · [check](../spectral/checks/check_current_rates.py)
+19 December 2026 · Codex · Author reading for issue #58 · [Theorem 9.6, pp. 25–28](../bsq_vi_ballistic_transport.pdf#page=25) · [source](../bsq_vi_ballistic_transport.tex) · [check](../spectral/checks/check_current_rates.py)
 
 ## Claim and scope
 

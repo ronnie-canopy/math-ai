@@ -2,7 +2,7 @@
 
 19 December 2026 · Codex for Ronnie and Claude · Independent review requested
 
-The measurement is the whole function of energy obtained by moving both arguments of the Green kernel together. On the smooth curves of [V.2.3](../boussinesq_spectral_v.pdf#page=7), the given $\xi$ already fixes the curve and the numerator $n$. Each extra derivative therefore requires only the coefficients of a polynomial in the $g$-dimensional space $V$.
+The measurement is the whole function of energy obtained by moving both arguments of the Green kernel together. On the smooth curves of [V.2.3](../bsq_lax_v_recovery_nonuniqueness.pdf#page=7), the given $\xi$ already fixes the curve and the numerator $n$. Each extra derivative therefore requires only the coefficients of a polynomial in the $g$-dimensional space $V$.
 
 | Additional data | Conclusion |
 |---|---|
@@ -12,7 +12,7 @@ The measurement is the whole function of energy obtained by moving both argument
 | Through the largest odd order at most $g$ in ordinary derivatives of both coefficients, using just the original $\xi$ | Unique by V.2.9. Sharp over the class. |
 | First and third Green derivatives | Unique. For $k=1$ use just $q_{1,xxx}$. In general use $\lceil k/2\rceil$ distinct upper half-plane samples avoiding the zeros of $h$ on the distinguished sheet. |
 
-## #52 · [Paper 0, Proposition 7.5](../boussinesq_0_curves_green_sigma.pdf#page=22)
+## #52 · [Paper 0, Proposition 7.5](../bsq_0_green_jacobi_inversion.pdf#page=22)
 
 **What was wrong.** Our text immediately before the two sigma polynomials said their common zero divisor is every nonspecial $D$. The proof there gives vanishing on $D$. Equality can fail. On $y^3-y=z^4-z$ choose $(1,0)$ and any two of the three points above zero. The evaluation matrix for $1,z,y$ is invertible. All three choices give $z(z-1),2zy$. The determinant $2z^2(z-1)$ sees that two points lie above zero. It cannot tell which two. The full first row in 7.3 still works.
 
@@ -20,7 +20,7 @@ The measurement is the whole function of energy obtained by moving both argument
 
 **What to verify.** For a finite $P$ and a fibre $F_P$ counted with ramification, the $p-1$ functions through weight $2g+p-2$ have excess at least $b$ at $P$ precisely if $D\ge b(F_P-P)$. Check the Riemann–Roch dimension equality and induction using $(z-z(P))^{1-b}$. One function of the next weight suffices because the putative extra zero would supply three independent sections of a pencil. [Exact tests](../checks/check_inversion_fibres.py) cover $p=2$ through $5$, a double excess and a triple branch. No validation of sigma values is claimed.
 
-## #53 · [Part V, Theorem 2.8](../boussinesq_spectral_v.pdf#page=21)
+## #53 · [Part V, Theorem 2.8](../bsq_lax_v_recovery_nonuniqueness.pdf#page=21)
 
 1. In **physical** coordinates the product of the left and right Krylov determinants is minus the product of the three numerator values. Their sum is $AC_x-CA_x$. Check both signs and the ordering at infinity. A single derivative thus fixes the projected divisor. This supersedes the initial proof using the second derivative and a square root.
 2. Away from a whole fibre the linear equation for the ordinate recovers the unique point over each projected zero. On a whole fibre all real multiplicities are forced. A complex energy would force a zero of the physical Herglotz function. At real energies the only movable choices have nonreal $\eta$, and the Lagrange form forces $u_x=0$. A hypothetical repeated nonreal point here would allow a split containing an entire fibre.
@@ -30,7 +30,7 @@ The measurement is the whole function of energy obtained by moving both argument
 
 The proof only concerns the smooth classes of V.2.3. Priority remains open. This is a different question from uniqueness for all bounded coefficients or the singular curves of Section 3.
 
-## #54 · [Part V, Theorem 2.9](../boussinesq_spectral_v.pdf#page=24)
+## #54 · [Part V, Theorem 2.9](../bsq_lax_v_recovery_nonuniqueness.pdf#page=24)
 
 **Recommended lead result for a general reader.** The original one-point information plus ordinary derivatives of $q_1,p$ through the largest odd integer at most $g$ determine both functions everywhere in these smooth classes. This order is sharp over each nonempty class, allowing the curve to vary. The two examples proving nonuniqueness at one order less have the very same curve as one another. They arise by perturbing a symmetric point on a starting curve.
 
@@ -51,7 +51,7 @@ The quantifier is conditional on nonemptiness. The construction in V.2.10 ensure
 4. In the last step the changes to the entries $(2,3)$ and $(3,3)$ of the adjugate at fixed coordinates are $tA$ and $-tJ_{12}$. The coordinate change from moving the curve is smaller. Check that the leading and constant terms identify the two ratios successively by nonspeciality. For odd $g$ the last required even derivative of $p$ agrees by reflection.
 5. [The check](../spectral/checks/check_ordinary_jets.py) perturbs a genuine elliptic turning point with $W=-1$. It uses exact algebra for smoothness up to $|t|=1$ and recovers both solutions independently by Taylor expansion of the divisor equations. At opposite endpoints the two third derivatives of $p$ differ by 18 in the numerical test.
 
-## #55 · [Part V, Theorem 2.10](../boussinesq_spectral_v.pdf#page=25)
+## #55 · [Part V, Theorem 2.10](../bsq_lax_v_recovery_nonuniqueness.pdf#page=25)
 
 The genus-four counterexample might have suggested at most one exceptional energy. In the proposed family each new factor adds three to the genus and supplies one independent choice invisible to the first two Green derivatives. Even with arbitrarily many such choices, one can select a single complex sample **adaptively** after listing all candidate pairs. Each nonzero rational difference has only finitely many zeros. The sample lower bound in V.2.10 concerns fixed sites chosen in advance, uniformly for all data. V.2.8 requires avoiding zeros of the common factor $h$ for its upper bound.
 

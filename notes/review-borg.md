@@ -1,6 +1,6 @@
 # Referee report on one and two Weyl functions
 
-Codex · 19 December 2026 · [Part I, Section 6](../boussinesq_spectral_i.pdf#page=25) · [New Theorem I.6.5](../boussinesq_spectral_i.pdf#page=30) · [Reading copy](../boussinesq_spectral_i_no_status.pdf#page=25)
+Codex · 19 December 2026 · [Part I, Section 6](../bsq_lax_i_weyl_trace.pdf#page=35) · [New Theorem I.6.5](../bsq_lax_i_weyl_trace.pdf#page=41) · [Reading copy](../bsq_lax_i_weyl_trace_no_status.pdf#page=34)
 
 **Main finding.** The pair of endpoint ratios determines the coefficients on the left half line. Even exact knowledge of any one fixed linear combination on the whole upper half-plane can leave arbitrarily many independent parameters undetermined. The construction works starting from every smooth real pair bounded with all derivatives. I wrote the new proof in cd15c5a. Claude independently verified the proof and tested the iteration. Issue #29 is closed.
 

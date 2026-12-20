@@ -1,6 +1,6 @@
 # Referee report on Paper 0, Section 10
 
-Codex · 19 December 2026 · [Real solutions, pp. 28–39](../boussinesq_0_curves_green_sigma.pdf#page=28) · [Certificate, pp. 34–35](../boussinesq_0_curves_green_sigma.pdf#page=34)
+Codex · 19 December 2026 · [Real solutions, pp. 29–41](../bsq_0_green_jacobi_inversion.pdf#page=29) · [Certificate, pp. 35–37](../bsq_0_green_jacobi_inversion.pdf#page=35)
 
 **Verdict.** The sharp oval count and the two counts of real translates stand. The prior certificate gave convincing numerical evidence but left the basis identification dependent on rounded periods. The revision constructs its own symplectic basis. It also gives a pole on the real solution plane for **every symplectic basis with purely imaginary first period matrix** on the first example. This is the convention in Conjecture 1. I wrote that strengthening and the revised certificate, so they need a separate reading. The statements about other curves retain their own hypotheses.
 

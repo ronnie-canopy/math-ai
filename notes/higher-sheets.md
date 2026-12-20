@@ -13,7 +13,7 @@ RD's follow-up to [Three sheets](three-sheets.md) · Codex · 19 December 2026 �
 
 ## 2. A finite inverse statement in every odd order
 
-Use [Paper 0](../boussinesq_0_curves_green_sigma.tex), Theorems 4.1 and 4.4. Work with monic scalar commuting operators of coprime orders $p,m>1$, smooth bounded coefficients with bounded derivatives, trace-free partner and smooth affine relation $P(z,y)=0$. Use $z=\zeta^p$, $y\sim\zeta^m$, $t=1/\zeta$ and $\omega=e^{2\pi i/p}$. In the algebraic proof we only need a monic degree-$p$ relation in $y$ with these asymptotics, a unique point over infinity, and
+Use [Paper 0](../bsq_0_green_jacobi_inversion.tex), Theorems 4.1 and 4.4. Work with monic scalar commuting operators of coprime orders $p,m>1$, smooth bounded coefficients with bounded derivatives, trace-free partner and smooth affine relation $P(z,y)=0$. Use $z=\zeta^p$, $y\sim\zeta^m$, $t=1/\zeta$ and $\omega=e^{2\pi i/p}$. In the algebraic proof we only need a monic degree-$p$ relation in $y$ with these asymptotics, a unique point over infinity, and
 
 $$
  f=N(z,y)/P_y(z,y),\qquad

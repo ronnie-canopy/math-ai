@@ -1,0 +1,82 @@
+% boussinesq_spectral_ii.tex Proposition 5.5 prop:ramscale
+Let $p,q\in L^1(\R/\mathbb Z)$ be real. For
+\[
+ i y'''+i(py)'+ipy'+qy=\lambda y
+\]
+use the monodromy in the variables $(y,y',y''+py)$, and write
+$\hat p_n=\int_0^1p(x)e^{-2\pi inx}\,dx$. Put $t=t_n=2\pi n/\sqrt3$ and
+$\lambda=i\zeta^3$. For all sufficiently large positive $n$ there are exactly
+two zeros of the multiplier discriminant, counted with multiplicities, in
+$|t(\zeta-t)+2\hat p_0/3|<1$. They can be labelled so that
+\begin{equation}\label{eq:ramscale}
+ r_n^\pm=it^3-2it\hat p_0\ \pm\ \frac{2it}{\sqrt3}|\hat p_n|+O(1).
+\end{equation}
+There is a fixed mean-zero $p\in L^1(\R/\mathbb Z)$ for which replacing
+$2it/\sqrt3$ by $2it$ fails even with the error allowed in
+\cite[(1.15)]{BK1}.
+
+Write $u=t(\zeta-t)+2\hat p_0/3$ and take $|u|\le 2$. In the coordinates
+$(y,y'/\zeta,(y''+py)/\zeta^2)^T=Vv$, with $V$ as at the start of this section,
+the first-order equation is
+\[
+ v'=\left(t\Omega+(\zeta-t)\Omega+\frac{p}{\zeta}B+
+ \frac{iq}{\zeta^2}V^{-1}E_{31}V\right)v,\qquad
+ B=-V^{-1}(E_{21}+E_{32})V ,
+\]
+where $E_{jk}$ are matrix units. Indeed $(y''+py)'=(\zeta^3+iq)y-py'$.
+The perturbation of $t\Omega$ has $L^1$ norm $O(t^{-1})$.
+
+Propagate from $1$ to $0$ and multiply the resulting matrix by $(-1)^n e^{-t/2}$.
+This preserves multiplier coincidences and their orders, since the original
+multipliers never vanish. The free matrix after scaling is
+$\operatorname{diag}((-1)^n e^{-3t/2},1,1)$. On any backward segment of length
+$s$ the free propagator has norm $e^{ts/2}$. Thus the terms of order two and
+higher in the iterated integral for the scaled matrix sum to $O(t^{-2})$,
+by the exponential series in the perturbation norm. All bounds are uniform in $u$.
+
+The scaled matrix has an analytic invariant plane near the last two coordinates.
+Indeed its spectral projection around $|w-1|=1/2$ differs by $O(t^{-1})$
+from the free projection by the resolvent identity. Its range is a graph
+over those coordinates with slope $O(t^{-1})$. On that graph, in the last two
+coordinates, the induced matrix $S$ differs from the lower right block by
+$O(t^{-2})$ since the lower left block is $O(t^{-1})$.
+For $d_2=\omega$, $d_3=\omega^2$, the first integral in the lower block gives
+\[
+ S_{jl}=\delta_{jl}-(\zeta-t)d_j\delta_{jl}
+ -\frac{B_{jl}}{t}\int_0^1 e^{t(d_l-d_j)x}p(x)\,dx+O(t^{-2}),
+ \qquad j,l=2,3 .
+\]
+Here $B_{jj}=-2d_j^2/3$, $B_{23}=\omega/3$ and $B_{32}=\omega^2/3$.
+Hence $t(S_{22}-S_{33})=-i\sqrt3\,u+O(t^{-1})$ and, with $a=|\hat p_n|$,
+\[
+ t^2\big((S_{22}-S_{33})^2+4S_{23}S_{32}\big)
+ =-3u^2+\tfrac49a^2+O\big((|u|+a)/t+t^{-2}\big).
+\]
+The third multiplier stays separate. Since $a\to0$, Rouch\'e's theorem gives
+two zeros in $|u|<1$. Put $b=2a/(3\sqrt3)$. If $b>2K/t$, compare with
+$-3(u-b)(u+b)$ on the two circles of radius $K/t$ about $\pm b$.
+There the product in modulus is at least $(K/t)b$, so a sufficiently large
+fixed $K$ gives one zero in each circle. If $b\le 2K/t$, the displayed
+estimate at a zero gives $|u|^2=O(|u|/t+t^{-2})$, hence both zeros are
+$O(t^{-1})$. Cubing $\zeta=t+(u-2\hat p_0/3)/t$ proves \eqref{eq:ramscale}.
+
+For the comparison take $q=0$ and, on $[0,1)$, set
+\[
+ p(x)=-1+\sum_{j\ge1}c_j\,2^j\mathbf1_{[0,2^{-j})}(x),
+ \qquad c_j=j^{-1/2}-(j+1)^{-1/2}.
+\]
+The masses sum to one, so $p$ is integrable with mean zero. If
+$2^k\le n<2^{k+1}$, the terms $j\ge k+3$ contribute at least
+$2/(\pi\sqrt{k+3})$ to $\operatorname{Re}\hat p_n$, since
+$\sin s/s\ge2/\pi$ for $0\le s\le\pi/2$. The earlier terms contribute in
+absolute value at most
+$\sum_{j\le k+2}c_j2^j/(\pi n)=O(k^{-3/2})$ by splitting at $k/2$.
+Consequently $\sum_{n\ge1}|\hat p_n|^2/n=\infty$.
+
+Formula (1.15) of \cite{BK1} would give a discriminant zero
+$r_n^+=it^3+2it|\hat p_n|+O(t|w_n|+1)$ with $\sum |w_n|^2/n<\infty$.
+Along a subsequence $|w_n|+1/n=o(|\hat p_n|)$, since otherwise the weighted
+sum for $\hat p_n$ would converge. There $r_n^+-it^3=o(t)$ by the
+Riemann--Lebesgue lemma, so the cube root near $t$ gives $u=o(1)$.
+By \eqref{eq:ramscale}, $|r_n^+-it^3|/(2t|\hat p_n|)$ must tend to
+$1/\sqrt3$ along this subsequence, whereas (1.15) gives limit one.

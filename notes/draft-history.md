@@ -269,3 +269,75 @@ numbered 4.1 to 4.19 in drafts of Part III before 19 December 2026, when this pa
 ## Note
 
 The two remarks on \cite[Question 29.1]{Ni} and \cite{FPT} from the removed status paragraphs were not reinserted: both are already made in the main text (the remark after Proposition 10.7 and the paragraph before Lemma 10.11).
+
+## bsq_lax_v_recovery_nonuniqueness.tex: normalization dictionary with Dubrovin–Natanzon condensed (after Proposition 2.3)
+
+19 December 2026 · Claude, at RD's request ("the papers should not be verbose for the sake of it"). The paragraph after the proof of Proposition 2.3 kept its first half (what Dubrovin and Natanzon prove, what is different here). The sign-by-sign dictionary of normalizations (about 200 words) was replaced by two sentences. The full text moved to the end of the status note of Proposition 2.3, word for word.
+
+## bsq_vii_odd_order_ergodic.tex: literature paragraphs of Theorem 2.14 condensed and moved after the proof
+
+19 December 2026 · Claude, at RD's request ("the papers should not be verbose for the sake of it"). The two paragraphs between the statement and the proof (Gesztesy–Karwowski–Zhao; Bonnemain–Doyon and Doyon) were condensed from 124 to 62 words and placed after the proof. Removed text:
+
+> An infinite soliton limit for KdV was obtained by Gesztesy, Karwowski
+> and Zhao \cite{GKZ92D}, announced in \cite[Theorem~1]{GKZ92}. For distinct
+> bounded $\kappa_j>0$ with $\sum_j c_j^2/\kappa_j<\infty$ in their
+> notation, the limiting Schr\"odinger operator has all the prescribed
+> $-\kappa_j^2$ as eigenvalues and absolutely continuous spectrum
+> $[0,\infty)$ of multiplicity two \cite[Theorem~5.9]{GKZ92D}; its potential is
+> $-2\,\partial_x^2\log\det(1+C_\infty(x))$ with a Fredholm determinant on
+> $\ell^2$, the limit of the $N$-soliton determinants \cite[(1.27), (3.1)]{GKZ92D}. Here the eigenvalues lie inside the absolutely continuous
+> spectrum. Their contribution per unit length survives ergodic averaging.
+>
+> For comparison, Bonnemain and Doyon \cite[(13)--(16)]{BD24} express
+> finite Boussinesq soliton weights through pairwise phase shifts. Doyon
+> \cite[(2.38)]{Do26} relates KdV soliton coordinates to cumulative phase
+> shifts. Here we need control of the local spectral measures of a stationary
+> third-order operator, including their atoms.
+>
+
+## Not-read remarks removed from the main text (all papers except III and VI, which Codex holds)
+
+19 December 2026 · Claude, at RD's request ("Track the not read somewhere, but not in the papers"). Removed or reworded, with the sources now listed in notes/unread-sources.md:
+- Paper 0: "(1986--87, not read by us)" after Birnir; "; Degtyarev's book on dessins, which treats more general singular fibres, was not read."; "We have not seen (i) or the formulas of (ii) for $u_1$ and $u_0$ in the sources we read, but they are elementary, and we did not search the literature on Gelfand--Dickey hierarchies for them." became "No novelty is claimed for (i) or for the formulas of (ii) for $u_1$ and $u_0$, which are elementary."
+- Part II: "The Lyapunov function of Badanin and Korotyaev \cite{BK3} is built from the monodromy matrix; it was not compared with $w$." (after Proposition 4.1).
+- Part IV: "(we have read only the two abstracts)" after \cite{CL23}; "; we have not checked the proofs" after the Zolotarev citations; "Of the papers cited there we have read Beals \cite{Be85}, Caudrey \cite{Ca80} and Deift, Tomei and Trubowitz \cite{DTT}; the book of Beals, Deift and Tomei was not read."
+- Parts I, II, IV, V, VII: heading "What is known, and what was not checked." became "What is known."
+
+## bsq_vi_ballistic_transport.tex and bsq_lax_iii_ergodic_density_of_states.tex: concision
+
+19 December 2026 · Claude, at RD's request. Velocity paper: "(not read here)" removed after Avila–Fayad–Krikorian; the proof of Proposition 9.3 (Deift–Simon's argument) cut from 160 to 80 words. Part III: heading "What is known, and what was not checked." became "What is known." Removed proof of Proposition 9.3:
+
+> \begin{proof}
+> Put $\beta(z)=\E[\log f_1]-\int\log(\lambda-z)\,dk(\lambda)$ with the branch of the logarithm used above. By the Thouless formula
+> $\gamma(z)=-\E[\log f_1]+\int\log|\lambda-z|\,dk(\lambda)$ \cite[Theorem~5.15]{Te00}, $\beta=-\gamma+i\pi\kappa$. Let
+> $F(z)=-2\bar a\cosh\beta(z)$. Then $\operatorname{Im}F=2\bar a\sin(\pi\kappa)\sinh\gamma\ge0$. For $|z|$ large,
+> $\int\log(\lambda-z)\,dk=\log(-z)-\E[f_2]/z+O(|z|^{-2})$ by $\int\lambda\,dk=\E[f_2]$ \cite[(5.72)]{Te00}, so
+> $\bar ae^{-\beta}=-z+\E[f_2]+O(|z|^{-1})$ and $\bar ae^{\beta}=O(|z|^{-1})$; hence $F(z)=z-\E[f_2]+O(|z|^{-1})$ uniformly in the
+> upper half-plane. The function $\operatorname{Im}F(z)-\operatorname{Im}z+\epsilon$ is harmonic on
+> $\{|z|<R,\ \operatorname{Im}z>\epsilon\}$, nonnegative on the segment $\operatorname{Im}z=\epsilon$ and at least
+> $\epsilon-O(R^{-1})$ on the arc; by the minimum principle and $R\to\infty$, then $\epsilon\downarrow0$, $\operatorname{Im}F\ge\operatorname{Im}z$.
+>
+> At $z=E+i\varepsilon$ divide by $\varepsilon$. As $\varepsilon\downarrow0$, $\pi\kappa(E+i\varepsilon)\to\pi k(E)$ since $k$ is continuous;
+> $\gamma(E+i\varepsilon)$ decreases to $\gamma(E)=0$ for $E\in Z$ by monotone convergence in the Thouless formula, so
+> $\sinh\gamma/\gamma\to1$; and $\gamma(E+i\varepsilon)/\varepsilon=\varepsilon^{-1}\int_0^\varepsilon\operatorname{Im}g(E+is)\,ds\to\pi k'(E)$ at
+> almost every $E$ by \cite[(5.70)]{Te00} and the boundary values of the Borel transform of $dk$. This gives
+> $2\bar a\sin(\pi k)\pi k'\ge1$. Finally $E\mapsto-2\bar a\cos\pi k(E)$ is nondecreasing with derivative $2\bar a\pi\sin(\pi k)k'\ge1$
+> almost everywhere on $Z$, and the integral of the derivative of a monotone function is at most its increment.
+> \end{proof}
+### 19 December 2026 · Codex · Part II.4.2 before I.5.4
+
+```tex
+For periodic coefficients it extends the multiplicity
+statement of Theorem~I.\ref{I-thm:nonpositive}, where $q_1\le0$, to coefficients $q_1$ that are positive on intervals.
+```
+
+#### Earlier cutoff and open question
+
+```tex
+Then $\eta$ is supported in $[-2N,0]$, and the cutoff at $0$ costs $O(1)$, which is negligible against
+$\int\eta^2\ge N$. These solutions form a subspace on which $B\le0$. Since $B$ has signature $(1,2)$, its dimension is at most two.
+Multiplicity three at an energy needs two boundary lines on which $B$ is positive (Theorem~I.\ref{I-thm:acmult}). Whether
+$m_*(q_1)\ge0$ implies multiplicity one for bounded coefficients that are not periodic thus depends on the growth of those
+solutions, which is not controlled in general. Theorem~I.\ref{I-thm:nonpositive} proves it under the pointwise condition
+$q_1\le0$.
+```

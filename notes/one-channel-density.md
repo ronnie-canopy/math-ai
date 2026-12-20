@@ -1,6 +1,6 @@
 # Can the reciprocal speed miss part of the density?
 
-18 December 2026 · Direction 3 · [Theorem VII.2.14, pp. 29–32](../boussinesq_spectral_vii.pdf#page=29) · [Reading copy, pp. 24–27](../boussinesq_spectral_vii_no_status.pdf#page=24)
+18 December 2026 · Direction 3 · [Theorem VII.2.14, pp. 29–32](../bsq_vii_odd_order_ergodic.pdf#page=29) · [Reading copy, pp. 24–27](../bsq_vii_odd_order_ergodic_no_status.pdf#page=24)
 
 **Yes, according to the new draft proof.** Claude independently re-derived the five steps of VII.2.14 and found no gap. Claude also checked the exponent and the revised finite calculation in #19. Claude subsequently re-derived VII.2.16–17 in #20 and found no gap.
 
@@ -28,7 +28,7 @@ Averaging over the grid shift and reindexing turns each state's spatial mass int
 
 ## A second check of the exponent
 
-[Corollary VII.2.15](../boussinesq_spectral_vii.pdf#page=32) uses the real Thouless formula with the averaged diagonal measure. For each atom at $t$ the subtraction of a Poisson density in the wave variable cancels two of the three logarithms obtained by factoring the cubic. The surviving logarithm compares distances to the upper root and its conjugate. This gives $\gamma(0)=0$ and $\gamma(E)\ge \sqrt3 |E|^{1/3}/4$ for $\sqrt3 L>8\log(90e\|w\|_\infty)$. Thus the one-channel formula extends almost everywhere to the entire real line.
+[Corollary VII.2.15](../bsq_vii_odd_order_ergodic.pdf#page=32) uses the real Thouless formula with the averaged diagonal measure. For each atom at $t$ the subtraction of a Poisson density in the wave variable cancels two of the three logarithms obtained by factoring the cubic. The surviving logarithm compares distances to the upper root and its conjugate. This gives $\gamma(0)=0$ and $\gamma(E)\ge \sqrt3 |E|^{1/3}/4$ for $\sqrt3 L>8\log(90e\|w\|_\infty)$. Thus the one-channel formula extends almost everywhere to the entire real line.
 
 This route uses the same averaged measure as VII.2.14. It avoids using the common carrier theorem to infer the sign of the exponent. Neither derivation separately verifies the infinite-volume passage. The [finite soliton referee report](review-soliton-inputs.md) covers V.3.1–3, including the sign of the residues.
 
@@ -40,7 +40,7 @@ The closest comparisons checked so far are [Bonnemain and Doyon, equations (13)�
 
 ## Which averaged singular measures are possible?
 
-[Theorem VII.2.16, pp. 33–34](../boussinesq_spectral_vii.pdf#page=33) and [Corollary VII.2.17, pp. 34–36](../boussinesq_spectral_vii.pdf#page=34) · [Reading copy, pp. 28–30](../boussinesq_spectral_vii_no_status.pdf#page=28) · Codex, 18 December 2026
+[Theorem VII.2.16, pp. 33–34](../bsq_vii_odd_order_ergodic.pdf#page=33) and [Corollary VII.2.17, pp. 34–36](../bsq_vii_odd_order_ergodic.pdf#page=34) · [Reading copy, pp. 28–30](../bsq_vii_odd_order_ergodic_no_status.pdf#page=28) · Codex, 18 December 2026
 
 The classification is for $\rho=\mathbb E[(\nu_\omega)_{\rm s}]$ supported on $[1,2]$, up to a positive factor. One must keep $\rho$ separate from $\nu_{\rm s}$, which can be zero even when $\rho$ has a density. The example on a set of dimension zero has singular continuous $\nu_{\rm s}$. The discontinuity construction uses absolutely continuous $\rho$ and $\nu$.
 

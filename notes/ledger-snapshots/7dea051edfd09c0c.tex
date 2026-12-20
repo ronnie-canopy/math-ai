@@ -1,0 +1,91 @@
+% bsq_lax_i_weyl_trace.tex Theorem 5.6 thm:densityspeed
+Let $J$ be a component of $\R\setminus\mathcal P$ in
+Theorem~\ref{thm:flatlimit}, or either interval in Theorem~\ref{thm:onesided}
+under its hypotheses alone. Fix $\sigma=\pm1$. The following are equivalent:
+\begin{enumerate}
+\item[(i)] For some nonzero $f$ in the spectral subspace of $J$,
+$U_t^*\arctan(Q/t)U_t f$ converges in norm as $t\to\sigma\infty$.
+\item[(ii)] The means
+\[
+ M_{\sigma,R}(E)=\frac{2\pi}R\int_0^R D_{\sigma x}(E)\,dx
+\]
+converge locally uniformly on $J$ as $R\to\infty$.
+\end{enumerate}
+In this case $v_\sigma=1/\lim_R M_{\sigma,R}$ is positive and real analytic.
+For every $f$ in the spectral subspace of $J$ and every bounded continuous
+$g$, one has in norm
+\[
+ U_t^*g(Q/t)U_t f\longrightarrow g(v_\sigma(H))f .
+\]
+For $f$ of compact spectral support in $J$ one also has
+$t^{-1}\int_0^t U_s^* A U_s f\,ds\to v_\sigma(H)f$,
+and if $f\in D(Q)$ then $t^{-1}U_t^*QU_t f\to v_\sigma(H)f$.
+
+Work on compact subintervals of $J$. Use the central solution $\varphi$
+with $B(\varphi,\varphi)=-1$ and $\varphi(0,E)>0$.
+The splitting and the jump give the expansion of Theorem~\ref{thm:ac}(vi)
+as in Theorem~\ref{thm:onesided}. In particular $|\varphi(x,E)|^2=2\pi D_x(E)$.
+Write its modified jet as $e^{i\theta(x,E)}c(x,E)$ with $c_1>0$ and
+$\theta(0,E)=0$. All fixed energy derivatives of $c$ are bounded uniformly
+in $x$. Indeed the bounded shifted projections in the proof of
+Theorem~\ref{thm:onesided} give the left line holomorphically with
+uniform radius and bounds, and the reflected construction gives the
+right line. Both outer lines have first entry bounded away from
+zero on unit jets by the same proof. Use first entry one. Taking the $B$-orthogonal
+complement and normalizing on the negative line are uniformly smooth
+operations here by compactness and the lower bound on $c_1$.
+
+Put $\tau(x,E)=\int_0^x|\varphi(s,E)|^2\,ds$. Differentiating
+\eqref{eq:lagrange} in the first energy at equal real energies gives
+\[
+ \tau(x,E)=\theta_E(x,E)+i\bigl[B(c_E,c)\bigr]_0^x .
+\]
+Thus $\theta_E=\tau+O(1)$ and higher energy derivatives of $\theta$ are
+$O(1+|x|)$. Let $X(t,E)$ solve $\tau(X,E)=t$ and put $V_t(E)=X(t,E)/t$.
+Since $\tau_x$ is bounded above and away from zero, $V_t$ is bounded
+above and away from zero and uniformly Lipschitz in $E$, using
+$|\tau_E|\le C|x|$.
+
+We claim that for bounded continuous $g$ and $f$ in the spectral
+subspace of $J$,
+\[
+ \|g(Q/t)U_t f-U_t g(V_t(H))f\|\longrightarrow0.
+\]
+First let $\hat f$ be smooth with compact support. In the inverse expansion
+the phase is $\theta(x,E)-tE$ and the amplitude $c_1(x,E)\hat f(E)/(2\pi)$ has uniformly bounded energy derivatives. If $x/t$ is at distance at least $\delta>0$
+from $V_t(\operatorname{supp}\hat f)$, its energy derivative has absolute
+value at least $c_\delta(|x|+|t|)$ for large $|t|$, by the bounds on
+$\tau_x$. Two integrations by parts give $O_\delta((|x|+|t|)^{-2})$
+there, also negligible in $L^2$ after multiplication by $x/t$.
+
+For Lipschitz $g$, split $\hat f$ by a smooth partition of bounded overlap
+into $O(\delta^{-1})$ pieces of diameter at most $\delta$. On each piece
+freeze $g(V_t)$ at one energy. On the corresponding $\delta$-neighborhood
+of velocities the error from freezing $g(x/t)$ is also $O(\delta)$.
+Thus each piece costs $O(\delta)$ times its norm plus a term tending to
+zero for fixed $\delta$. Summing by Cauchy--Schwarz costs $O(\sqrt\delta)$
+in the limit. This proves the claim by approximation on compact velocity
+intervals and density. It also proves it for $g(s)=s$ on the smooth packets.
+
+Those packets belong to $D(Q)$ by the same integration by parts at $t=0$.
+On $D(H)\cap D(Q)$,
+$U_t^*QU_t=Q+\int_0^t U_s^* A U_s\,ds$.
+Indeed replace $x$ by $x\chi(x/N)$ with a smooth compact cutoff equal to
+one near zero. The commutators converge strongly from $W^{3,2}$ to $L^2$
+on each vector by dominated convergence, giving the identity and domain
+invariance. The averaged current is uniformly bounded on each compact
+spectral subspace by the graph norm estimate. Thus there it differs from
+$V_t(H)$ by a term tending strongly to zero, by smooth packet approximation
+in a slightly larger interval.
+
+Now $V_t(E)^{-1}=M_{\sigma,|X(t,E)|}(E)$ for $\sigma=\operatorname{sgn}t$.
+Hence (ii) gives all asserted limits. Conversely (i) and the claim imply
+convergence of $\arctan V_t$ in $L^2$ of the spectral measure of $f$.
+By local equicontinuity all locally uniform subsequential limits of $V_t$
+agree on its support inside $J$, a set of positive Lebesgue measure by absolute continuity.
+There $V_t$ therefore converges. Taking $t=\tau(\sigma R,E)$ at each
+such energy gives convergence of the means on this set. The means form
+a normal family on a complex neighborhood of $J$ since $2\pi D_x$ extends
+there as $(G(z)-\overline{G(\bar z)})/i$ with $G$ the uniformly bounded
+continuation of the upper diagonal. The identity theorem
+gives (ii) and real analyticity.

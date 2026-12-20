@@ -1,0 +1,16 @@
+% bsq_vi_ballistic_transport.tex Proposition 9.3 prop:dsjacobi
+For $J_\omega$ as above and $\operatorname{Im}z>0$,
+\[
+ 2\bar a\,\sin\bigl(\pi\kappa(z)\bigr)\sinh\gamma(z)\ge\operatorname{Im}z,\qquad
+ \pi\kappa(z)=-\int\arg(\lambda-z)\,dk(\lambda)\in(0,\pi),
+\]
+with $\arg(\lambda-z)\in(-\pi,0)$. Consequently $2\bar a\sin(\pi k(E))\,\pi k'(E)\ge1$, that is, $v(E)\le2\bar a\sin(\pi k(E))$,
+for almost every $E\in Z$, and $|Z\cap(c_1,c_2)|\le2\bar a\bigl(\cos\pi k(c_1)-\cos\pi k(c_2)\bigr)\le4\bar a$.
+
+Deift and Simon's argument applies with two inputs from \cite{Te00}: the Thouless formula \cite[Theorem~5.15]{Te00} and
+$\int\lambda\,dk=\E[f_2]$ \cite[(5.72)]{Te00}. Put $\beta=-\gamma+i\pi\kappa$, so $e^{-\beta}=e^{-\E[\log f_1]}\exp\int\log(\lambda-z)\,dk$.
+Then $F=-2\bar a\cosh\beta$ has $\operatorname{Im}F=2\bar a\sin(\pi\kappa)\sinh\gamma\ge0$ and $F(z)=z-\E[f_2]+O(|z|^{-1})$ uniformly in
+the upper half-plane. Apply the minimum principle to $\operatorname{Im}(F-z)$ above $\operatorname{Im}z=\delta$ in expanding half-discs, then let $\delta\downarrow0$. At $z=E+i\varepsilon$ divide
+by $\varepsilon$. On $Z$, $\gamma(E+i\varepsilon)\downarrow0$ and $\gamma(E+i\varepsilon)/\varepsilon\to\pi k'(E)$ almost everywhere
+by Remark~\ref{rem:readings}(ii). The bound on $|Z\cap(c_1,c_2)|$ follows because $-2\bar a\cos\pi k$ is nondecreasing, with
+derivative at least one almost everywhere on $Z$.

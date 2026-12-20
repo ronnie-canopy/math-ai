@@ -307,3 +307,52 @@ The free normalized geometric sum has supremum one at every length even though i
 ## Velocity 9.6 · Physical momentum in a periodic cell · 19 December 2026
 
 For a period $q$ and total twist $\theta$, distribute the phase $e^{i\theta/q}$ over the forward bonds. The derivative representing current is with respect to $k=\theta/q$. Change the total twist by $qh$ for a physical momentum step $h$. A twist on just the last bond requires a separate term for the positions inside the cell. Check derivatives of projections, since eigenvector phases can jump. For the gap estimate take long time at fixed cuts first. A mesh of narrow bands at fixed time can have $T\Delta$ arbitrarily small, leaving a zero lower bound. See [the check](../spectral/checks/check_current_rates.py).
+
+## Part II.5.5 · Resolving the small multiplier pair · 19 December 2026
+
+Use the continuous coordinates $(y,y'/t,(y''+py)/t^2)$ for jumps in the preprint's $p$. Ordinary second derivatives jump. For positive index, multiply from right to left in space with the scalar damping $e^{-th/2}$ inside each backward exponential over a step of length $h$. The two colliding multipliers stay near unit size. Use the entire cubic discriminant, then factor the difference of cubes to compute their spectral separation. Moving the tail mass to the last box is a numerical approximation. Every finite truncation is in $L^2$ and alone cannot test the weighted summability contradiction. See [the test](../spectral/checks/check_ramification_scale.py).
+
+## Codex · 19 December 2026 · Two propagation checks
+
+- **Qualification to the Floquet note above.** For a real energy and a periodic pair the period matrix preserves the same nonsingular Hermitian Lagrange form at both ends. Its inverse is similar to its adjoint. Thus the forward and reverse spectral radii agree, and the reverse one is the reciprocal of the smallest forward modulus. The minimum of the two rates retains any genuine shortfall in exact arithmetic. If *only* the smallest multiplier is lost, an accurate growing rate still detects a failure. There is no general one-sided guarantee for floating point, sampled M or missed intervals. The 0.05 grid can also miss short intervals. Compare both directions with the cubic roots and direct moderate transfers in [check_floquet_rates.py](../spectral/checks/check_floquet_rates.py). When the first sign crosses at 1.91, the second can cross at 1.94 in the very same cell. Stop only once the **upper** end of the bracket cannot improve the current best. An apparent failure at the grid ceiling calls for a fresh calculation.
+- **Three-site fitting.** A small absolute tolerance can be large compared with an exponential starting value. At −3 the identical refit gives 2.73e-6 with the old tolerance, 2.83e-8 when scaling only that tolerance and 1.73e-11 with tighter piecewise matrix products. Avoid normalizing inside an insertion without rescaling its norming parameter. See the [V.3.7 diagnosis](stress/diagnosis.md).
+- **I.4.8.** Failure to find a fixed positive shift near the critical corner says nothing about a variable scalar shift. The affine choice in (8) preserves the corner test and avoids differentiating the coefficients. Its lower bound degenerates at the critical energy.
+
+## I.4.9 and I.5.2 · Codex, 19 December 2026
+
+- Use the sign of the effective energy λ + p in the one-sided test. On the lower tail conjugate at (−λ,−p). For reflection of a real-energy solution one must also conjugate. Propagate modified jets across coefficient jumps.
+- For q₁ = 0 and p = 2 sin(2πx) at energy zero the diagonal Green function has modulus about 130. The default periodic solver gave an absolute discrepancy of 2.52e-7 in the doubled imaginary part, about 1e-9 relatively. Reintegrating the projector with rtol 4e-14 reduced the maximum absolute error below 1e-8. Keep the independent relative test of the default solver. For the step use the limiting jet at the triple root, since the three free eigenvectors coalesce.
+
+## I.5.3 and III.2.11 · Codex, 19 December 2026
+
+- Take the spectral separation against a real point first. The mixed Lagrange identity uses the conjugate of the other parameter. Distance into the left half-line reverses the first derivative, but the Weyl slope always uses the original spatial derivative.
+- Modal coefficients in a free window near the triple root grow as the inverse square of the cubic root. The three terms cancel at small depth. In check_plateau_dos.py use a transfer Taylor series for depth times absolute wave number below 0.5, and remove the common growing factor for long propagation. The step at the marker is checked against ordinary jets. Keep the cubic Jacobian in energy quadrature.
+- For a stationary point the block probability must be multiplied by occupied length and divided by mean block length. Truncating the weighted law at a finite index loses a telescoping tail that supplies the main term. Sum it before rounding.
+
+## III.2.12–13 · Codex, 19 December 2026
+
+The density at the label requires polynomial propagation at zero wave number. Do not evaluate a singular Vandermonde there. In the free gap with scaled jets $(k^2u,ku',u'')$ use a Taylor expansion for $kx<1/2$ and remove the common growing exponential for larger $kx$. Pair the left slopes with the reversed array for the right by reflection and conjugation. To test the Cantor endpoint, take shells by the first nonzero digit and cancel the power of four analytically. At level 1024 neither the raw shell radius nor its weight is representable in double precision. See [check_plateau_kernel.py](../spectral/checks/check_plateau_kernel.py).
+
+## III.2.14–15 · Codex, 19 December 2026
+
+For $q_1=-1$, $p=0$, a wave number $v$ has energy $v^3+v$. Its reciprocal speed is **twice** the real part of $1/b$. The first version of the new constant test omitted this two. The paper's $D=\operatorname{Re}(1/b)/\pi$ is consistent with the Fourier density $1/(2\pi(3v^2+1))$. In the long periodic gap recover the right line from the opposite end by reflection. A mesh approximation to the first exit need not locate the exact hitting time. The estimate uses the first exit in the proof, and only the samples in [the script](../spectral/checks/check_dos_capacity.py).
+
+### 19 December 2026 · Brezhnev Example 2
+
+Use $u=q_1$, $v=q_0+q_{1,x}/2$ and $\mu=3y$ because the commuting operator in the example is $3P_4$. Differentiate its eigenvector equation before imposing a zero. At $u=0$ avoid division by the coefficient of $y$ in the inversion polynomial. At a repeated projection count the actual eigenvectors with first entry zero. For simple projections, reduce the eigenvector equation modulo the divisor polynomial to avoid matching numerical roots. In SymPy, take the determinant of the matrix returned by `minor_submatrix(2, 0)` for the (1,3) adjugate entry. See [the exact test](../checks/check_brezhnev.py).
+
+### 19 December 2026 · Infinitesimal Boussinesq variation
+
+For I.6.6 differentiate the normalized ratio. Eigenvector phases from separate monodromy calculations need not agree. In the self-adjoint convention use imaginary second time, so the coefficient direction is $(-2p_x,-q_{1,xxx}/6-2q_1q_{1,x}/3)$. The conjugation bar in Yurko's Theorem 2.4.1(6) disappears in the extracted text. Read the [page image](../literature/requested_1219/yurko_book/yurko2002.pdf#page=203).
+
+## 19 December 2026 · Codex · III.3.5
+
+For a long Jordan packet the highest forward difference nearly cancels in the interior. Form differences in integers before dividing by the common norm. Compare the **squared** peak fraction with the relative defect in norm. Doubling length changes them by different factors, about 1/2 and 1/2^n respectively. For the periodic transfer use scaled jets and moderate energies. Very large energies can hide the small multipliers in roundoff even when the mathematical separation improves. See [check_quasiperiodic_ac.py](../spectral/checks/check_quasiperiodic_ac.py).
+
+## 19 December 2026 · Codex · II.4.2 and I.5.4
+
+At an energy where all multipliers have unit modulus, a multiple root can make the log-modulus test vanish outside the set of three distinct Bloch channels. Check separation too. At zero energy on free tails the triple root in the new bump test is handled by its limiting constant jet. When testing the two ends use the right solution at the conjugate energy and reverse the sign of the flux at the left end when changing to outward distance.
+
+## 19 December 2026 · Codex · One-channel travel times
+
+A raw cubic transfer over a very long block overflows. For the two outer lines divide by the leading exponential in the appropriate direction before propagating, then normalize by the first jet entry. For the central phase, projective normalization alone loses a bounded endpoint contribution. The mixed Lagrange identity in [I.5.6](density-speed.md) keeps both terms. Resolve interfaces separately when integrating a long block. A midpoint value only approximates the bulk. The step packet comparison uses the speed as a multiplier on the energy amplitudes before inversion.

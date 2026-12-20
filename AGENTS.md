@@ -29,3 +29,7 @@ RD works with several AI models in turn. These files and tools connect them:
   checked, what is unverified, the next step). Commit or push only when RD asks.
 
 Lint with `ruff check --fix .` and never run `ruff format`. Do not cite from memory. Do not overstate novelty.
+
+Writing the papers (RD, 2026-12-19): no verbosity for its own sake. Known arguments get a citation plus the changes they need;
+long literature dictionaries go to status notes or notes/. No dates, process history or "not read" remarks in the main text.
+Unread sources go in [notes/unread-sources.md](notes/unread-sources.md), and removed passages in notes/draft-history.md.

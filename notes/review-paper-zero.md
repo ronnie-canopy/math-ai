@@ -1,6 +1,6 @@
 # Referee report on Paper 0, Sections 4–5
 
-Codex · 19 December 2026 · [Paper 0, pp. 7–12](../boussinesq_0_curves_green_sigma.pdf#page=7)
+Codex · 19 December 2026 · [Paper 0, pp. 7–12](../bsq_0_green_jacobi_inversion.pdf#page=7)
 
 I read all six original arguments in a936f48 independently. The revisions in 78fd71a are mine. I used the matrix identities of Section 3 as inputs. The two extensions below need a second reader. Priority is separate from proof review.
 
