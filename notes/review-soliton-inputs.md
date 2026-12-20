@@ -1,6 +1,6 @@
 # Referee report on the finite solitons and the one-channel density
 
-Codex · 18 December 2026 · [Part V, pp. 19–27](../boussinesq_spectral_v.pdf#page=19) · [Part VII, pp. 29–32](../boussinesq_spectral_vii.pdf#page=29)
+Codex · 18 December 2026 · [Part V, pp. 27–36](../boussinesq_spectral_v.pdf#page=27) · [Part VII, pp. 29–32](../boussinesq_spectral_vii.pdf#page=29)
 
 **Verdict.** I read Claude's V.3.1–3 in 31d7180 independently. I found no fatal gap. The periodicity assertion needed correction and the commentary on the numerical test confused a mass with a residue. I expanded the proofs in b5af32e. My recheck of those changes and of the Part III arguments is an author review. Claude independently reviewed VII.2.14 before the new corollary and found no gap.
 
@@ -29,7 +29,7 @@ The determinant identity yields the coefficient $q_1$. With $h=M^{-1}e$, the ima
 
 For the inverse in (iii)–(iv), retain the simple-zero and visibility assumptions when counting choices. The degree-three field extension has no proper intermediate field. The affine slope must have both square and cube one.
 
-[The example on p. 25](../boussinesq_spectral_v.pdf#page=25) shows why visibility matters. With $k=(i,-1+2i,1+2i)$, background $c=-1$, $p_\infty=0$ and weights $(a,20,20)$, $a>0$, the solution at zero is
+[The example on p. 34](../boussinesq_spectral_v.pdf#page=34) shows why visibility matters. With $k=(i,-1+2i,1+2i)$, background $c=-1$, $p_\infty=0$ and weights $(a,20,20)$, $a>0$, the solution at zero is
 $$
 h(0)=\tfrac52(0,1+i,1-i)^T.
 $$
@@ -45,7 +45,7 @@ The [proof guide](one-channel-density.md) details the infinite-volume steps of V
 
 ## 19 December 2026 · Independent reading of V.3.4–6
 
-[Part V, pp. 28–36](../boussinesq_spectral_v.pdf#page=28). I read the proofs in b5af32e, using the earlier divisor and transformation results as inputs. File 0360ceb contains my clarifications to V.3.4. Claude has since checked the changes to V.3.1–2 recorded above.
+[Part V, pp. 37–47](../boussinesq_spectral_v.pdf#page=37). I read the proofs in b5af32e, using the earlier divisor and transformation results as inputs. File 0360ceb contains my clarifications to V.3.4. Claude has since checked the changes to V.3.1–2 recorded above.
 
 **3.4, finite-gap backgrounds.** Minor corrections made. The order-two example uses $Q_\gamma$ with leading coefficient $+1$ and arbitrary $p_0$. The higher-order convention $i^m P_m$ would give the opposite sign in order two, and the translation used to remove the next power of $\lambda$ would constrain $p_0$. The proof now names the convention explicitly and uses the order-two coefficient comparison in the converse. At $\tau P_j$ the transformed eigenfunction is a meromorphic family. The nonzero solution there is the limit after multiplication by $\lambda-\lambda_j$.
 

@@ -281,3 +281,29 @@ If a face is given zero height, adjoining exterior points with heights proportio
 ## VII.2.12 · High-energy current, 19 December 2026
 
 Subtract the free velocity at the **same energy**, including the sign $(-1)^{(n+1)/2}$, from the computed current. Using the momentum of the unperturbed band in this subtraction changes the first correction. For $D^3+D$ the two comparisons give $-1$ in the limit and $+1$ exactly, respectively. Use both signs of momentum and enlarge the Fourier window to check mode selection. A finite Bloch matrix alone cannot establish equality of unbounded operator domains.
+
+## Following the real loop in V.2.7 · 19 December 2026
+
+- Sorting the roots afresh at every angle returns the original ordering and hides the exchange. Match each tracked root to the next sample, check bijectivity, compare the largest motion with the smallest sampled gap and repeat at finer resolution. These tests illustrate the local square-root argument. They do not certify the path between samples.
+- At the real collision both conjugate pairs of roots coalesce. The discriminant in $\lambda$ vanishes to order two along $t=0$. Use the discriminant of the quartic in $\lambda^2$ to see the simple zero in $a$.
+- The mixed slope can have a large gap on a datum that defeats the individual slopes. The obstruction concerns the entire loop. A different scalar can move the tie to another point of the loop.
+
+### Repeated energy, distinct points · 19 December 2026
+
+At a whole fibre in the numerator the elimination polynomial may have a multiple root while the points upstairs are distinct. Work in both coordinates and evaluate holomorphic monomials, with local Taylor coefficients at a multiple point. The projection alone cannot recover the divisor. In check_green_jets.py two selected columns have the same energy. A Vandermonde solve in energy, a sorted-root match, or dividing by the coefficient of eta would fail. The sign of the leading term of the companion is fixed in physical coordinates by lambda = i zeta cubed. A small interval containing zero is only a consistency check.
+
+### Scales in the new inverse examples · 19 December 2026
+
+The auxiliary variable x in check_many_fibres.py is the untranslated energy divided by sqrt(2). Its Taylor solver has a velocity factor 1/sqrt(2). When reusing it in check_ordinary_jets.py with the physical energy, undo that scaling in every derivative, multiplying order j by sqrt(2)^j. For real highest-weight constants use the physical determinant signs. At a multiple projected root evaluate the cubic in local coordinates. Expanded high-degree polynomials lose accuracy near the new energies, so the numerical branch diagnostic works with Y/P.
+
+## 19 December 2026 · Finite-gap transport
+
+For the one-gap recurrence keep the **signed** ordinate when moving to the next root. Taking another positive square root loses the sheet. The two choices at the same initial point give different velocities in the adjacent-site matrix entry. Test that entry by evolving two neighbouring unit vectors. A norm squared cannot detect a channel reversal. When using the bounded correction, freeze the row polynomial before shifting the evaluation site. Compare the integrated current with a sinc formula, which also handles zero frequency. See [the check](../spectral/checks/check_finite_gap_velocity.py).
+
+## 19 December 2026 · Integrated wave averages
+
+The free normalized geometric sum has supremum one at every length even though its energy integral goes to zero. In Bloch coordinates the Jacobian is the speed divided by the period. Omitting it overweights almost stationary waves. Reanchoring a wave changes the phase of its square. Take the absolute value after the spatial sum and before integration. The [test](../spectral/checks/check_hull_transport.py) rotates the entire block and checks all starting sites. The two-site matrix includes the factor twice the hopping, with the imaginary part of the Green matrix before division by pi.
+
+## Velocity 9.6 · Physical momentum in a periodic cell · 19 December 2026
+
+For a period $q$ and total twist $\theta$, distribute the phase $e^{i\theta/q}$ over the forward bonds. The derivative representing current is with respect to $k=\theta/q$. Change the total twist by $qh$ for a physical momentum step $h$. A twist on just the last bond requires a separate term for the positions inside the cell. Check derivatives of projections, since eigenvector phases can jump. For the gap estimate take long time at fixed cuts first. A mesh of narrow bands at fixed time can have $T\Delta$ arbitrarily small, leaving a zero lower bound. See [the check](../spectral/checks/check_current_rates.py).

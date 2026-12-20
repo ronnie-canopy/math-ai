@@ -42,7 +42,15 @@ Up to this reflection it determines coefficients of genus one and a soliton on a
 curve of genus $g\ge3$ it leaves in general $2^g$ choices, all real and bounded, and we characterize the divisors that
 give real bounded coefficients. For each such curve with $g\ge3$, one additional
 number, $q_{1,x}(x_0)$, distinguishes all the choices for generic admissible numerators.
-We give a genus-four example in which this fails for exceptional data. Among all bounded coefficients it does not determine the coefficients, even up to the
+The same holds for any fixed nonzero real linear combination of the two
+coefficient slopes. On one genus-four curve no continuous real scalar
+separates all choices for every datum, even with simple zeros. The first
+spatial derivative of the diagonal Green function suffices for simple
+zeros. The second adds no information. The third always resolves the
+remaining ambiguity in the nonsingular class. Alternatively, the ordinary
+derivatives of both coefficients through the largest odd order at most $g$
+suffice, and this cutoff is sharp. Among all bounded coefficients
+$\xi(\cdot,x_0)$ does not determine the coefficients, even up to the
 reflection, although it determines both coefficient values at $x_0$ by the trace formulas of Part I. A transformation of double
 commutation type with a non-real spectral parameter gives, for every pair of coefficients, infinitely many others with
 the same $\xi$ at $x_0$ and a unitarily equivalent operator. The same transformation inserts embedded eigenvalues and
@@ -88,6 +96,16 @@ bounded coefficients, and gives the exact range of the values of $q_1$ and $p$ f
 For each such curve a generic admissible numerator gives $2^g$ pairs.
 Proposition~\ref{prop:slopes} shows that $q_{1,x}(x_0)$ distinguishes them at the same point.
 It also counts the choices for multiple zeros and gives an example where the derivative fails.
+Theorem~\ref{thm:oddslope} allows any fixed nonzero linear combination of the two
+slopes and gives a criterion for generation of the Jacobian function field.
+Theorem~\ref{thm:realloop} exhibits a loop on which every continuous real
+scalar observation fails somewhere. Theorem~\ref{thm:greenjets} gives
+the exact ambiguity after one spatial derivative of the diagonal Green
+function. The second preserves every tie and the third resolves them all.
+Theorem~\ref{thm:ordinaryjets} gives a sharp cutoff using ordinary derivatives
+of the coefficients instead. Theorem~\ref{thm:manyfibres} constructs
+curves with arbitrarily many exceptional energies and proves a lower
+bound for sampling the third derivative at prescribed energies.
 \item Double commutation (Section~\ref{sec:dc}): among all bounded coefficients $\xi(\cdot,x_0)$ is never enough. For
 every pair $(q_1,p)$ and every $x_0$ there are infinitely many other pairs with the same $\xi(\cdot,x_0)$ and with an
 operator unitarily equivalent to $H$ (Theorem~\ref{thm:transform}). In particular there are explicit periodic
@@ -119,7 +137,7 @@ decay, with their scattering theory and embedded eigenvalues; and Part VII \cite
 
 \medskip
 \noindent\textbf{What is known, and what was not checked.} The double commutation method for Sturm--Liouville operators
-and real spectral parameters is due to Gesztesy and Teschl \cite{GT}. For Jacobi operators it is in Gesztesy and Teschl \cite{GTJ} (Theorem~4.4, read on 2026-12-18), whose Remark~4.5(i) notes that a
+and real spectral parameters is due to Gesztesy and Teschl \cite{GT}. For Jacobi operators it is in Gesztesy and Teschl \cite{GTJ} (Theorem~4.4), whose Remark~4.5(i) notes that a
 parameter in the continuous spectrum gives an eigenvalue embedded in it, whenever a real solution square summable at one end exists there. For Schr\"odinger operators its limiting case
 without the constant $1$ in $\tau$ is the flip of a Dirichlet eigenvalue from one side of a point to the other, an isospectral
 deformation studied by Gesztesy, Simon and Teschl \cite{GST}; it leaves the diagonal Green's function at that point unchanged, and is
@@ -135,7 +153,7 @@ not complete, and no result here should be taken as new before it is finished.
 determines the coefficients up to finitely many choices, and Section~\ref{sec:dc} the transformation that shows that in
 general it does not, and its use to build solitons.
 
-\section{What the $\xi$-function at one point determines}\label{sec:onepoint}
+\section{What the \texorpdfstring{$\xi$}{xi}-function at one point determines}\label{sec:onepoint}
 By the trace formulas of Part I (the remark after Theorem~I.\ref{I-thm:trace}), $\xi$ on $\R\times\R$ determines $q_1$ and $p$. Here we ask what $\xi(\cdot,x_0)$ at one point
 $x_0$ determines, the question that Gesztesy and Simon \cite[Section~6]{GS} studied for Schr\"odinger operators.
 
@@ -1042,11 +1060,741 @@ separated by more than $1.86$. This last check is algebraic only.
 Both generic examples test the opposite signs for complementary subsets.
 The proof for all curves uses the classical sectional monodromy result
 \cite[Proposition 1.1]{Kadets}, checked in the preprint. Priority of the
-one-derivative inverse statement is open. Independent review is needed.
+one-derivative inverse statement is open. A second model read the proof
+on 19 December 2026 and found no gap. Expert review is still needed.
+\end{status}
+
+\subsection*{Which scalar can be used?}
+The freedom in the choice of the slope has a simple explanation on the Jacobian.
+Write $J$ for the Jacobian of $\mathcal K$ with base point $P_\infty$.
+For a generic point $u$ of $J$ use its unique effective representative $D$ of degree
+$g$, so $u=[D-gP_\infty]$. Interpolation as in Proposition~\ref{prop:slopes}
+defines the vector $b=b(u)$ of numerator coefficients.
+
+\begin{theorem}\label{thm:oddslope}
+In the setting of Proposition~\ref{prop:slopes} let $K=\C(b)$.
+\begin{enumerate}
+\item[(i)] $[\C(J):K]=\binom{2g}{g}$. For $f\in\C(J)$ one has
+\[
+ K(f)=\C(J)\quad\Longleftrightarrow\quad f(u)\ne f(-u)
+ \quad\text{as rational functions}.
+\]
+\item[(ii)] For any nonzero complex linear functional $\ell$ on the coefficient
+vectors, $f=\partial_{u_1}\ell(b)$ generates $\C(J)$ over $K$.
+\item[(iii)] Fix real $A,B$ with $(A,B)\ne(0,0)$. For generic admissible
+numerators on the fixed curve the $2^g$ pairs with the same $\xi(\cdot,x_0)$
+are distinguished by the single real number
+\[
+                    A q_{1,x}(x_0)+B p_x(x_0).
+\]
+The exceptional set may depend on $A,B$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The Abel map from the symmetric product of degree $g$ is birational
+by Riemann--Roch, since a nonspecial divisor of that degree is the only
+effective divisor in its class. By the interpolation and rank arguments of
+Proposition~\ref{prop:slopes}, over the generic numerator the representatives
+are exactly the $\binom{2g}{g}$ selections. This gives the degree in
+characteristic zero. Complementation acts by $u\mapsto-u$, since
+$(R)=D+D'-2gP_\infty$. In particular $b$ is even.
+If two distinct selections have the same value of $f$ at the generic point,
+either they are complementary, or the transposition argument in
+Proposition~\ref{prop:slopes} forces equality on every selection.
+In either case $f$ is even, by transitivity on complementary pairs.
+Conversely an even function cannot generate the field since inversion
+fixes $K$ and acts nontrivially on $J$.
+
+(ii) The derivative is odd and rational. Indeed the differentiation formula
+in Proposition~\ref{prop:slopes} gives $\partial_{u_1} b=M_D^{-1}e_1$
+on the generic divisor, a rational expression unchanged by reordering the points.
+To show the scalar derivative is nonzero write $\ell(b)=w^Tb$ and
+$\phi(P)=(\varphi_k(P))_k$. Choose $g-1$ finite points $P_j$ for which the
+columns $\phi(P_j)$ can be completed to a basis both by the first unit vector
+and by $w$. Each condition holds on a nonempty open set since the evaluation
+columns span $\C^g$. These sets meet by irreducibility. There is then a unique
+vector $v$ with $v_1=1$ and $\phi(P_j)^Tv=0$ for $j<g$, and $w^Tv\ne0$.
+The first $g-1$ interpolation equations give $b=b_1v+v_0$, with $v_0$ independent
+of the last point. Sending that point to infinity as in Proposition~\ref{prop:slopes}
+gives
+\[
+ \partial_{u_1}\ell(b)=2(w^Tv)\kappa^{-3}+O(\kappa^{-2}).
+\]
+Indeed the other points have bounded velocities in local coordinates, and
+$v,v_0$ depend holomorphically on them. Part (i) applies.
+
+(iii) In the notation of \cite[Theorem 8.1(ii)]{Dpaper},
+\[
+ q_1=3(e_2+b_1),\qquad ip=\tfrac32(e_3+b_2+c_{1,2}b_1).
+\]
+The two linear parts are independent, and the spatial derivative is
+$\partial_{u_1}$. Thus (ii) gives distinct values on all complex selections
+over the generic point. The real specialization argument of
+Proposition~\ref{prop:slopes} gives the assertion.
+\end{proof}
+
+\emph{Relation to Jacobi inversion.}
+Bernatska and Leykin \cite[Theorems 3 and 4]{BL} give the two inversion
+polynomials whose common zeros recover a generic trigonal divisor.
+For repeated projections see \cite[Definition 2 and Theorem 4]{BKtri}
+and \cite[Proposition 7.5]{Dpaper}. See also \cite[Theorem 5 and (64)]{BS}
+for the Boussinesq hierarchy of type $(3,3N+1)$. For trigonal curves Bernatska
+\cite[(51b) and Conjecture 1]{B25} proposes rational generation by the two
+rows. Her Theorem~6 concerns differential generation by the first row.
+In the normalization of \cite[Section 7]{Dpaper}, $b_k=-\wp_{1k}$ and
+$\partial_{u_1}b_1=-\wp_{111}$. Thus the first row together with just
+$\wp_{111}$ generates the rational function field. Equivalently, one can
+retain just the coefficient $\wp_{111}-\wp_{12}$ from the second row,
+since $\wp_{12}$ occurs in the first. This is a statement about rational
+functions on the Jacobian. It gives no assertion about arbitrary analytic
+functions on the complement of the theta divisor.
+
+\emph{Comparison of inverse data.}
+For matrix Schr\"odinger operators Gesztesy, Kiselev and Makarov
+\cite[Theorem 3.7(i)]{GKM} use the diagonal Green matrix and its spatial
+derivative as functions of energy at a fixed site. For the good Boussinesq
+equation on a circle Badanin and Korotyaev \cite[Theorem 1.3]{BKdiv}
+use a three-point spectrum and norming constants near zero coefficients.
+Here the extra datum is a single real number. The smooth commuting curve
+and the genericity condition are essential to the argument.
+
+\begin{status}
+Added on 19 December 2026. The script \texttt{check\_divisor\_slopes.py}
+also solves for the whole vector $b_x$ and tests complementary signs. In the
+genus-four example at $t=1$, the minimum separations of $p_x$ and
+$q_{1,x}+2p_x$ exceed $0.100$ and $0.800$ among real choices, and $0.100$
+and $0.790$ among all complex choices. On the real list the two individual
+slopes agree with numerical differentiation along the divisor flow to
+$10^{-7}$. At $t=0$ the mixed slope still separates all sixteen choices
+by more than $2.37$. The script does not test arbitrary linear functionals.
+The cited inversion and field statements have been compared. Priority of
+the single-generator criterion is open.
+\end{status}
+
+\subsection*{An obstruction to a single continuous observation}
+Could one choose a more general scalar that works on the whole set of simple
+data? The answer is already negative on the smooth genus-four curve above.
+The obstruction is a permutation along a loop of \emph{real} admissible
+numerators.
+
+\begin{theorem}\label{thm:realloop}
+On the curve of the example after Proposition~\ref{prop:slopes}, there is a
+closed loop in the interior of $\mathcal P$ on which all eight zeros remain
+simple and nonreal. Continuation around it exchanges four pairs of the sixteen
+admissible divisors and fixes the other eight. Each exchanged pair consists
+of noncomplementary divisors.
+
+Consequently, for every continuous real-valued function of the numerator and
+the selected divisor, at some point of the loop two distinct coefficient pairs
+unrelated by reflection have the same $\xi(\cdot,x_0)$ and the same value of
+the function. This includes every continuous real-valued function of finitely
+many coefficient derivatives and values at fixed sites.
+\end{theorem}
+
+\begin{proof}
+Put $C=1920996/625$ and vary the real parameters $a,t$ in
+\[
+ n_{a,t}=\lambda\eta+a\lambda^2+t\lambda-C,\qquad
+ P(\lambda,a,t)=\lambda^3\mathcal F_Q(\lambda,C/\lambda-a\lambda-t).
+\]
+The leading coefficient is one and the constant term $C^3$ never vanishes.
+The substitution identifies zeros with their multiplicities since $\lambda\ne0$.
+At $t=0$ put $P(\lambda,a,0)=Q_a(\lambda^2)$. With
+$L=44g_2$, $M=3136g_2g_3$, $N=208g_3$, $T=3136g_2^3+12544g_3^2$ we have
+\[
+ Q_a(s)=(C-as)^3-(Ls+M)s(C-as)+s^4+Ns^3+Ts^2 .
+\]
+The following counts are over the rationals, using the $g_2,g_3$ of the
+example. At $a=4$ the quartic has two negative roots and no positive root.
+At $a=201/50$ it has no real roots. The polynomial
+$d(a)=\operatorname{disc}_s Q_a$ has opposite nonzero signs at the endpoints
+and exactly one root $a_*$ between them, with $\gcd(d,d')$ having none there.
+These small root counts are reproducible by the script
+\texttt{check\_divisor\_loop.py}.
+
+Thus $Q_{a_*}$ has just one double root and two simple roots. Indeed a higher
+multiplicity or two double roots would give nullity at least two in the
+Sylvester matrix of the quartic and its derivative, forcing $d'(a_*)=0$.
+The two negative roots coalesce, since no root can pass through zero.
+In particular $P$ has a double zero $\lambda_*$ on the positive imaginary
+axis and another at $\bar\lambda_*$, with its four remaining zeros simple
+and nonreal. Along the segment from $(4,0)$ to $(a_*,0)$ there are no real
+zeros. Positivity of the differential therefore persists from the example,
+including at real branch points. Strict positivity and the fixed principal
+part at infinity put a neighbourhood of $(a_*,0)$ in $\mathcal P$.
+
+Near $\lambda_*$ factor $P$ as a unit times
+\[
+                  (\lambda-h(a,t))^2-w(a,t)
+\]
+with analytic coefficients, by separating the two local roots from the
+others and completing the square. The two-root factor is analytic even at
+collision, since its power sums are contour integrals of
+$\lambda^j P_\lambda/P$ divided by $2\pi i$. At the centre $w=0$ and
+$w_a\ne0$. Indeed, on $t=0$ the discriminant of $P$ is a nonzero constant
+times $d(a)^2$ by pairing the square roots of the four roots of $Q_a$
+and using $Q_a(0)=C^3$. The two conjugate quadratic factors contribute
+a nonvanishing factor times $|w(a,0)|^2$ to this discriminant.
+Now $P_a=\lambda P_t$, so at the double root $w_a=\lambda_* w_t$.
+As $\lambda_*$ is nonreal, $w$ is a local real coordinate with values in
+$\C$. Lift a small circle about zero by this coordinate. The square root of
+$w$ changes sign, exchanging the two upper roots. Conjugation exchanges their
+mates, and the other four return individually.
+
+A real choice takes one point from each conjugate pair. The first two choices
+are interchanged, so precisely the eight choices with unlike signs there move.
+The last two signs are unchanged, excluding complementation. Follow any two
+exchanged choices around the loop. The difference of the two scalar observations
+ends at the negative of its starting value, so it vanishes somewhere. The
+claims about the coefficients follow from Proposition~\ref{prop:divisor}.
+Indeed at a fixed site the representative is obtained by translation on the
+Jacobian and local Abel inversion at a nonspecial divisor. The coefficient
+formulas and their spatial derivatives are regular there. Thus these observations
+are continuous, even if the divisor at the other site has multiple points.
+\end{proof}
+
+\begin{status}
+Added on 19 December 2026. The script \texttt{check\_divisor\_loop.py}
+checks the counts, simplicity of the discriminant root and $P_a=\lambda P_t$
+exactly. It gives $a_*\simeq4.013596381538$. Tracking the upper roots along an
+ellipse with semiaxes $0.001$ and $0.027$ in $a,t$ gives the same transposition
+with $128$ and $512$ steps. The smallest sampled separation exceeds $0.054$ and
+the largest step is below $0.00073$. This tracking only illustrates the proof,
+which uses the small circle in the $w$ coordinate. Independent review and a
+priority search for the obstruction are needed.
+\end{status}
+
+\subsection*{Recovery from spatial derivatives}
+Write $G^{[j]}(\lambda)=\partial_x^j[G_H(x,x,\lambda)]_{x=x_0}$ for
+$\operatorname{Im}\lambda>0$. The derivative moves both arguments of the
+kernel together. It is not a one-sided derivative in the first argument.
+
+\begin{theorem}\label{thm:greenjets}
+In Proposition~\ref{prop:divisor} let $\xi(\cdot,x_0)$ be given and write
+$n=N(x_0;\cdot)=A(\lambda)\eta+C(\lambda)$. List the distinct real numbers
+$a_1,\ldots,a_k$ at which $A=C=0$ and the cubic in $\eta$ has a nonreal
+pair. Then the following hold.
+\begin{enumerate}
+\item[(i)] Given also $G^{[1]}$, there are exactly $2^k$ coefficient pairs,
+all with the same $G^{[2]}$.
+The choices consist in exchanging the two nonreal points over any subset
+of the $a_j$. In particular there is uniqueness for simple zeros of $n$.
+One has $k\le\lfloor(m-2)/3\rfloor$.
+\item[(ii)] Adding $G^{[3]}$ gives uniqueness without exception. In fact
+$\lceil k/2\rceil$ values of $G^{[3]}$ at distinct upper half-plane energies
+outside a finite exceptional set suffice. For $k=1$ one can use just
+$q_{1,xxx}(x_0)$ instead.
+\item[(iii)] On the genus-four curve of Theorem~\ref{thm:realloop} there
+are data with $k=1$. Thus order three is sharp among successive spatial
+derivatives of the diagonal Green function.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:divisor} we know the curve and $n$. Knowing
+$G^{[j]}$ is equivalent to knowing $N_{x^j}(x_0;\cdot)$, where $x^j$ denotes
+$j$ differentiations. Indeed $G^{[j]}$ is $iN_{x^j}/\partial_\eta\mathcal F_Q$
+on the distinguished sheet by Proposition~II.\ref{II-prop:sheets}(i).
+This sheet is fixed by the data, as in the proof of
+Proposition~\ref{prop:divisor}(iv). Restriction to an open set determines
+the polynomial since its degree in $\eta$ is at most one.
+
+\emph{The projected divisors from one derivative.}
+At $x_0$ write $J=\mathcal J(x_0,\lambda)$, $K=\operatorname{adj}(\eta-J)$
+and use the two determinants of \cite[Sections 2 and 4]{Dpaper} in the
+physical variables,
+\[
+ d=\det\begin{pmatrix}e_1^t\\e_1^tJ\\e_1^tJ^2\end{pmatrix},\qquad
+ d^*=\det(e_3,Je_3,J^2e_3).
+\]
+They satisfy
+\begin{equation}\label{eq:jetsum}
+ d+d^*=A C_x-C A_x,\qquad
+ dd^*=-\prod_{\mathcal F_Q(\lambda,\eta)=0} n(\lambda,\eta),
+\end{equation}
+with roots counted with multiplicity. Here $A_x,C_x$ are the coefficients
+of $N_x$. For the sum, $K_{13}=J_{13}\eta+(J^2)_{13}$ since $J$ is
+trace free. The companion equation $K_x=[U,K]$ in ordinary jets gives
+$N_x=K_{23}-K_{12}$. Thus
+\[
+ A C_x-C A_x=J_{13}\big((J^2)_{23}-(J^2)_{12}\big)
+             -(J^2)_{13}(J_{23}-J_{12})=d^*+d .
+\]
+The product is \cite[Proposition 4.3]{Dpaper}. The sum and product give
+the unordered pair of polynomials. The leading terms distinguish them.
+By homogeneity as in \cite[Section 2]{Dpaper}, use the free jet matrix
+$J=i^m U_0^m$ with $U_0$ having rows $e_2^t,e_3^t,-i\lambda e_1^t$.
+Then $d$ has leading term $\epsilon i^{2m+1}\lambda^g$ and $d^*$ its
+negative, where $\epsilon=1$ for $m\equiv1$ and $-1$ for $m\equiv2$
+modulo three. Thus $n,N_x$ determine $d$. Its zeros with multiplicities
+are exactly the projections of the selected divisor $D$ by
+\cite[Theorem 4.4(iii)]{Dpaper}. The constant scalings of $J$ and
+$\lambda$ preserve the orders of zeros.
+
+\emph{Which points can still be exchanged?}
+A whole fibre $A=C=0$ is impossible at a nonreal energy. Indeed a
+factor $\lambda-a$ in $n$ would give a zero of the Herglotz function
+$G^{[0]}$ in the upper half-plane, using conjugation if needed.
+The distinguished sheet there is unramified since it is a holomorphic
+section. Away from whole fibres $n$ singles out at most one point above
+each energy. Hence $d$ fixes the multiplicity in $D$ even at ramification.
+At real points the multiplicities are already forced by $D+\tau D$.
+
+Over $a_j$ denote the real point by $T$ and the other two by $P,\tau P$.
+The zero at $T$ is even, so $T$ occurs in every split. The zeros at
+$P,\tau P$ must each be simple. Otherwise there is a split containing
+all three points, contrary to nonspeciality since $1/(\lambda-a_j)$
+would have poles bounded by that split. Thus exactly one of $P,\tau P$
+belongs to $D$. This proves the upper bound $2^k$.
+
+\emph{Why the exchanges preserve both derivatives.}
+For a selected divisor $D$ take a local nonvanishing column of eigenjets
+$(u,u_x,u_{xx})^t$, continued in $x$ by the equation. Put
+\[
+ r=u_x/u,\qquad s=u_{xx}/u,\qquad
+ h=N(r-r^\tau)/2,\qquad f^\tau(P)=\overline{f(\tau P)} .
+\]
+The ratios are meromorphic, independent of the frame. At infinity
+$r=\zeta+O(\zeta^{-1})$, $s=\zeta^2-2q_1/3+O(\zeta^{-1})$,
+where $i\zeta^3=\lambda$, $\eta\sim i^m\zeta^m$. This follows by
+substitution in $r_{xx}+3rr_x+r^3+q_1r+q_{1,x}/2+ip=-i\lambda$
+and $s=r_x+r^2$, using the leading term of \cite[Section 7]{Dpaper}.
+Since $\zeta^\tau=-\zeta$, we have $h/N\sim\zeta$.
+
+The adjugate is locally a column times a row, with the row proportional
+to the conjugate jet at $\tau P$ paired by $\mathbf B$
+(Lemma~II.\ref{II-lem:Q}). Its $(1,3)$ entry is $N$, and its trace is
+$\partial_\eta\mathcal F_Q$. The product formula in the proof of
+Proposition~\ref{prop:divisor}(iii) and this trace give
+\[
+ N_x/N=r+r^\tau,\qquad
+ s+s^\tau-rr^\tau+q_1=\partial_\eta\mathcal F_Q/N .
+\]
+As $N_{xx}/N=s+s^\tau+2rr^\tau$, we obtain
+\begin{equation}\label{eq:jetroot}
+ h^2=\tfrac13N(\partial_\eta\mathcal F_Q-q_1 N-N_{xx})+\tfrac14N_x^2,
+ \qquad r=(h+N_x/2)/N .
+\end{equation}
+These are meromorphic identities, including at ramification.
+For the selected point over $a_j$, Lemma~II.\ref{II-lem:Q}(ii) gives
+$B(u,u)=0$ since $\eta$ is nonreal. As $u=0$, this gives $-|u_x|^2=0$.
+The zero of $u$ is simple on the curve, so $r$ is regular there, and
+also at the unselected point. Consequently the poles of $r$ away from
+infinity are bounded by every divisor $D'$ obtained by the exchanges.
+For the ratio $r'$ belonging to $D'$, $r'-r\in\mathcal L(D')$ and
+$r'-r$ vanishes at infinity. Nonspeciality gives $r'=r$. Thus $N_x$
+and $N_{xx}$ are unchanged by the identities above. All $2^k$ exchanges
+are admissible by Proposition~\ref{prop:divisor}.
+
+The polynomial $A$ cannot vanish identically. Otherwise $n=C$ has a
+root, necessarily real. Some real point of that cubic fibre has odd
+ramification index, so the root has even multiplicity by positivity.
+One could then split the zeros so as to contain the entire fibre,
+again impossible. The weight bound for $N$ now gives the stated bound
+on $k$, since $3\deg A+m\le2g=2m-2$.
+
+\emph{The third derivative.}
+Compare two splits giving the same $n,N_x,N_{xx}$ and use $\delta$ for
+first minus second at $x_0$. For each index $j$ where they differ let
+$P_j=(a_j,\eta_j)$ be the point of the first split. Then
+\begin{equation}\label{eq:jetdiff}
+ \delta s=\sum_{j}\frac{c_j}{\lambda-a_j},\qquad
+ c_j=\frac{\eta_j-\bar\eta_j}{A'(a_j)},\qquad
+ \delta N_{xxx}=-6h\,\delta s ,
+\end{equation}
+where only changed indices occur. Indeed $\delta s$ has poles bounded
+by $D+\sum_j\tau P_j$. At $P_j$ the first $s^\tau$ is regular, as are
+$r,r^\tau$ and the second $s$. By the trace identity the coefficient
+of $(\lambda-a_j)^{-1}$ in $\delta s$ is
+$\partial_\eta\mathcal F_Q(P_j)/n_\lambda(P_j)$. As $n$ has at least a
+double zero at the real point $(a_j,\eta_0)$,
+$n_\lambda(a_j,\eta)=A'(a_j)(\eta-\eta_0)$, with $A'(a_j)\ne0$ by
+simplicity at $P_j$. This gives $c_j$. At $\tau P_j$ the coefficient
+is the same, since $\delta s^\tau=-\delta s$ and $c_j$ is purely imaginary.
+Subtracting the sum in \eqref{eq:jetdiff} leaves poles bounded by $D$
+and a zero at infinity, hence zero. Finally $\delta r_x=\delta s$
+and $\delta h_x=n\,\delta s$. Differentiate \eqref{eq:jetroot}, using
+$\delta q_{1,x}=0$ by Proposition~\ref{prop:divisor}(vi), to get
+the last identity.
+
+For unequal splits the sum in \eqref{eq:jetdiff} is nonzero. After
+multiplication by $i\prod_{j=1}^k(\lambda-a_j)$ it is a real polynomial
+of degree at most $k-1$. Each upper half-plane zero costs two degrees
+by conjugation. Avoiding the finitely many zeros of $h$ on the distinguished
+sheet therefore suffices for the sampling assertion. Finally, in the
+coordinates of the proof of Proposition~\ref{prop:slopes},
+$i^{-2m}h\sim\zeta^{2g+1}$. Comparing the coefficient of $\zeta^{2g-2}$
+in $i^{-2m}\delta N_{xxx}$ gives
+\[
+                  \delta q_{1,xxx}=18i\sum_j c_j ,
+\]
+since $q_1=3(e_2+b_1)$. For a single exchange this is nonzero.
+
+\emph{An exceptional numerator.}
+Use the curve and the strictly admissible $n_0=\lambda\eta+4\lambda^2-1920996/625$
+of Proposition~\ref{prop:slopes}. Let $a$ be the unique real root of
+$\mathcal F_Q(\lambda,-6\lambda-180)$ and put
+\[
+ n=(\lambda-a)(\eta+6\lambda+180).
+\]
+Here are rational root counts sufficient to check admissibility. The
+substituted quintic is square-free and has just one real root, in $(10,11)$.
+The discriminant in $\eta$ has six real roots, one in each of
+$(1,2),(20,21),(24,25)$ and their negatives. It is positive at zero
+and negative at $a$. Thus the only real zero of $n$ is the real point
+over $a$, of order two. Each component of the real locus meets a fibre
+over $0$ or $\pm22$, or contains infinity. Indeed a compact affine
+component projects to an interval bounded by branch values, with at
+least two real points above each interior regular value. The three
+intervals with three real roots contain $0,22,-22$, respectively.
+
+At zero the three roots lie in $(-123,123)$, and at $22$ they lie in
+$(-401,-400)$, $(183,184)$ and $(216,217)$. At $-22$ use the negatives.
+On each of these fibres $n$ and $n_0$ have the same signs pointwise
+by substitution, and $n/n_0\to1$ at infinity. The double zero does
+not change the sign, so $n\in\mathcal P$. There are two further
+nonreal pairs from the line. Thus there are eight splits, grouped
+in four pairs by the first two derivatives. Here $k=1$ and $A'(a)=1$.
+\end{proof}
+
+\begin{status}
+Proved above, added on 19 December 2026.
+The script \texttt{check\_green\_jets.py} checks \eqref{eq:jetsum}
+for a symbolic trace-free matrix, the leading terms for
+$m=4,5,7,8,10,11$, and \eqref{eq:jetroot}
+on the elliptic solution by polynomial reduction and the root counts
+by rational arithmetic. For the new numerator it propagates all eight
+divisors by Taylor expansion of the divisor equations with $320$-bit
+ball arithmetic and compares both determinant identities with the
+projected points. For $a\simeq10.947603512761$ it separates the four
+groups already at order one. Within each group the differences through
+order two enclose zero with absolute bounds below $10^{-40}$, and
+$|\delta q_{1,xxx}|\simeq2328.23491$. Equality uses the proof.
+Multiple exceptional energies and ramification are not tested here.
+Compare \cite[Theorem 3.7(i)]{GKM} for second order and
+\cite[Proposition 7.5]{Dpaper} for the extra common zeros of the two
+inversion polynomials. Priority of this recovery criterion is unchecked.
+\end{status}
+
+\subsection*{A sharp cutoff for ordinary coefficient derivatives}
+
+The measurements in the next theorem, apart from $\xi$, are ordinary
+derivatives at the observation site. No derivatives of spectral data
+are required.
+
+\begin{theorem}\label{thm:ordinaryjets}
+In the setting of Proposition~\ref{prop:divisor}, let $d$ be the largest
+odd integer at most $g$. Then $\xi(\cdot,x_0)$ and the derivatives of
+$q_1,p$ at $x_0$ through order $d$ determine the coefficient pair on
+$\R$. For every $m$ with $\mathcal C_m\ne\varnothing$ the cutoff is sharp
+over that class. There are distinct reflected pairs with the same $\xi$
+at $x_0$ and identical derivatives through order $d-1$.
+\end{theorem}
+
+\begin{proof}
+Use $r,s$ of Theorem~\ref{thm:greenjets}. Write $r=\zeta+\sum_{n\ge1}
+r_n\zeta^{-n}$ and denote the coefficient of $\zeta^{-n}$ in $s$ by $s_n$.
+Write $q=q_1$ and superscripts in parentheses for derivatives.
+Give $q,p$ weights two and three, and differentiation weight one.
+For $n\ge1$ the Riccati equation above gives
+\[
+ r_n=\alpha_n q^{(n-1)}+i\beta_n p^{(n-2)}
+             +\text{terms of degree at least two},
+\quad
+ \begin{pmatrix}\alpha_1&\beta_1\\\alpha_2&\beta_2\end{pmatrix}
+ =\begin{pmatrix}-1/3&0\\1/6&-1/3\end{pmatrix}
+\]
+with the absent derivative omitted. Indeed the coefficient of
+$\zeta^{2-n}$ determines $3r_n$ from earlier terms, of total weight
+$n+1$. Each column obeys $v_{n+2}=-v_{n+1}-v_n/3$ by keeping the
+linear terms. Thus consecutive rows are independent and $v_{n+6}=-v_n/27$.
+Since $s=r_x+r^2$, the two coefficients $r_{n+1},s_n$ determine
+$q^{(n)},p^{(n-1)}$ successively. Their linear rows are row $n+1$
+and row $n$ plus twice row $n+1$. The other terms have weight $n+2$
+and involve only previously determined derivatives.
+
+\emph{Upper bound.} Compare two candidates and write $\delta$ for
+their difference. If $g$ is even we first show that the jets through
+$g-1$ already fix $q^{(g)}$. The functions $n\,\delta r,n\,\delta s$
+are regular at finite points since $n$ contains both selected divisors.
+At infinity their pole orders are at most $g-1,g$, respectively.
+Below $m=g+1$ all pole orders are multiples of three by the monomial
+basis. For $g\equiv0$ modulo six, $g-1$ is absent, so $\delta r_{g+1}=0$
+and $\alpha_{g+1}\ne0$ gives the claim. For $g\equiv4$ modulo six, $g$
+is absent, so $\delta s_g=0$ and $\alpha_g+2\alpha_{g+1}\ne0$ gives it.
+These are the only even cases.
+
+Now the jets agree through order $g$ for $q$ and $g-1$ for $p$. Thus
+$\delta r=O(\zeta^{-g-2})$, $\delta s=O(\zeta^{-g-1})$. For large
+$\lambda$ form the matrix $W$ of the three columns $(1,r,s)^t$ over
+$\lambda$. Then $J=W\operatorname{diag}(\eta_j)W^{-1}$. Dividing the
+second and third rows of $W$ by $\zeta,\zeta^2$ gives a matrix with
+invertible Vandermonde limit and difference $O(\zeta^{-g-3})$.
+As $\eta_j=O(\zeta^{g+1})$, undoing this scaling gives
+$\delta J_{ij}=O(\zeta^{i-j-2})$. The entries are polynomials in
+$\lambda$, so only $J_{31}$ can differ. Equality of $\operatorname{tr}J^2$
+gives $J_{13}\delta J_{31}=0$. We proved $J_{13}=A\not\equiv0$ in
+Theorem~\ref{thm:greenjets}. Thus $J$ is fixed, hence also the divisor
+and the coefficient pair.
+
+\emph{A reflection-invariant starting point.}
+On any curve occurring in $\mathcal C_m$ there is an admissible $D$
+with $D=\tau D$. Here are details. In the Jacobian based at infinity
+the admissible classes $u$ lie in $u+\tau u=0$ by the divisor of $n$.
+They form a closed subset by compactness in the proof of
+Proposition~\ref{prop:divisor}(iii). They are also relatively open.
+Indeed nearby classes have unique nearby nonspecial representatives
+$D'$ by local Abel inversion. The condition on $u$ makes
+$D'+\tau D'-2gP_\infty$ principal. Its function normalized by the
+leading monomial belongs to $\nu+V$ and varies continuously by
+interpolation on $D'$ (use remainders at multiple points). It is real
+by uniqueness. All real zeros are even, so a single nonzero test point
+on each real component preserves the required sign locally.
+Lift $u$ to $v$ in the tangent space, with $\tau$ also denoting the
+induced antilinear involution. The path represented by
+$v-t(v-\tau v)/2$, $0\le t\le1$, stays in the kernel of $1+\tau$ on
+the torus and ends at a fixed class. Uniqueness of the representative
+gives $D=\tau D$.
+
+\emph{A perturbation at one site.}
+For this pair write $J=\mathcal J(x_0,\lambda)$ and put
+\[
+ E=e_2e_1^t-e_3e_2^t,\qquad J_t=J+tE,\qquad t\in\R .
+\]
+With $K=\operatorname{diag}(1,-1,1)$, reflection gives
+$K\overline{J(\bar\lambda)}K=J(\lambda)$ by the reflection and uniqueness
+argument of Proposition~\ref{prop:divisor}(iv). Thus reflection exchanges
+$J_t$ and $J_{-t}$. Both obey the same $\mathbf B$ identity as $J$
+since $\mathbf B E$ is symmetric. In particular the characteristic
+polynomial has real coefficients and is even in $t$. Expansion gives
+\[
+ \det(\eta-J_t)=\mathcal F_Q+t^2 A,\qquad
+ [\operatorname{adj}(\eta-J_t)]_{13}=n .
+\]
+We do not assume that $J_t$ comes from a commuting pair.
+
+For small $t$ the curves stay smooth and dividing. Indeed the affine
+smooth charts persist on compact sets, and the chart at infinity is
+uniform by substituting $\lambda=i\zeta^3$ and solving for
+$\eta/\zeta^m$ near $i^m$. The resulting compact family is locally
+trivial over the real parameter interval by lifting the parameter
+vector field in these charts, using a partition of unity and averaging
+with conjugation before integrating. The added term preserves the
+normalization. On each curve factor the adjugate locally as a nonzero
+column times a nonzero row. This is possible even at ramification
+since rank below two would make the curve singular. The pairing
+$\mathbf B$ identifies the row with the conjugate column at $\tau P$
+times $\mathbf B$, up to a unit. Hence the divisor of $n$ is
+$D_t+\tau D_t$, where $D_t$ counts zeros of the first entry of the
+column. Real zeros are even, so the sign test on each transported
+component again gives admissibility. Proposition~\ref{prop:divisor}
+and the curve criterion following it now produce actual coefficient
+pairs. The signs of $t$ give reflected divisors on the same curve
+with the same numerator.
+
+\emph{Checking the jets of the reconstructed pairs.}
+Put $M_t=\operatorname{adj}(\eta-J_t)$. The column ratios
+$R_t=(M_t)_{23}/n$, $S_t=(M_t)_{33}/n$ have finite poles bounded by
+$D_t$. They have the same expansions through the constant terms at
+infinity as $r,s$ at $t=0$, and $R_t$ agrees also through $\zeta^{-1}$.
+Indeed, at fixed $\lambda,\eta$ the changes of the two numerators
+are $tA$ and $-tJ_{12}$, respectively, by the minors. The change of
+$\eta$ at fixed $\zeta$ is $O(\zeta^{-m-2})$ since $A$ has weight at
+most $m-2$. Substitution into the ratios changes their expansions
+only by $O(\zeta^{j-2m-2})$ for $j=1,2$, respectively, by the weights
+of the adjugate entries \cite[Sections 2 and 4]{Dpaper}.
+Nonspeciality first gives $R_t=r$ for the reconstructed pair, since
+the difference vanishes at infinity. The $\zeta^{-1}$ coefficient fixes
+$q$ there, so the constant term of $s$ is unchanged and likewise $S_t=s$.
+
+Thus between the two signs of $t\ne0$ the differences are
+$2tA/n$ and $-2tJ_{12}/n$. They are $O(\zeta^{-g-1})$ and
+$O(\zeta^{-g})$, respectively, by the weights $m-2,m-1$ of the
+matrix entries. The first is nonzero. The successive recovery above
+gives equality through orders $g-1$ for $q$ and $g-2$ for $p$.
+For odd $g$, order $g-1$ for $p$ also agrees by reflection.
+This proves sharpness.
+\end{proof}
+
+\begin{status}
+Proved above, added on 19 December 2026.
+The script \texttt{check\_ordinary\_jets.py} checks the recurrence for
+$48$ steps and the perturbation at the elliptic turning point $W=-1$
+of the genus-four example. The discriminant stays square-free for
+$-1\le t\le1$ by exact polynomial tests. At $t=\pm1$ the divisor
+equations in $384$-bit balls give differences through order two
+containing zero and bounded by $10^{-30}$, and a third derivative
+difference of magnitude $18$ for $p$. This tests one genus.
+The deformation argument and priority require independent review.
+\end{status}
+
+\subsection*{Several exceptional energies}
+The distinct energies in the sampling bound of
+Theorem~\ref{thm:greenjets} may be chosen after the first derivative
+is known, avoiding zeros of $h$. The following obstruction concerns
+sites in the energy plane prescribed in advance.
+
+\begin{theorem}\label{thm:manyfibres}
+For every $k\ge1$ the bound on the number of exceptional energies in
+Theorem~\ref{thm:greenjets} is attained with $m=3k+2$.
+For every prescribed set of fewer than $\lceil k/2\rceil$ points of
+the upper half-plane, two distinct solutions can have the same
+$\xi(\cdot,x_0)$, the same $G^{[1]},G^{[2]}$ and the same values of
+$G^{[3]}$ at all those points.
+
+Among pairs tied through $G^{[2]}$ with $k$ exceptional energies, the
+largest possible order of the first differing ordinary coefficient
+derivative is $3k$ for odd $k$ and $3k-1$ for even $k$.
+\end{theorem}
+
+\begin{proof}
+For a tied pair let $j$ be the first positive integer for which
+$\sum c_i a_i^{j-1}\ne0$ in \eqref{eq:jetdiff}. Then $j\le k$ by
+Vandermonde inversion and $\delta s$ starts at $\zeta^{-3j}$.
+Since $\delta r=0$, the recurrence of Theorem~\ref{thm:ordinaryjets}
+gives equality through orders $3j-1$ for $q_1$ and $3j-2$ for $p$.
+In row $3j+1$ the first coefficient vanishes for odd $j$, the second
+for even $j$. Thus for odd $j$ the first difference is in
+$q_1^{(3j)}$, and for even $j$ it is in $p^{(3j-1)}$.
+
+\emph{Construction.} We realize residues of arbitrary prescribed
+relative sizes. Use the energy variable $l$ before translation. Fix
+distinct $b_i>\sqrt2$, $1\le i\le k$, and put
+\[
+ P=\prod_i(l-b_i),\quad P_i=P/(l-b_i),\quad
+ R_i^3-3R_i=b_i^2,\quad R_i>2,\quad c_i'=\sqrt{3R_i^2/4-3}.
+\]
+Choose $0<\rho_i<1/2$, $d_i=\sqrt{1+\rho_i^2}$ and
+$\epsilon_i=\epsilon w_i$ with fixed arbitrary $w_i>0$.
+In coordinates $(l,Y)$ take
+\begin{align*}
+ F={}&Y^3-3P^2Y+l^2P^3+v\epsilon^3P\\
+ &+\sum_i\big(\epsilon_i^2P_i^2-2c_i'd_i\epsilon_i PP_i\big)(Y+R_i P),
+ \qquad n=P(Y+P).
+\end{align*}
+Here $0<\epsilon$ is small and $|v|\le1$ is real. In physical coordinates
+set $\sigma=(-1)^{k+1}$, $Y=\sigma\eta$,
+$l=\lambda+3\sum b_i/m$ and $\mathcal F_Q=\sigma F$.
+The translation removes the term of degree $m-1$ in the constant
+coefficient. The leading terms are those of the normalized curve and
+numerator, and $n\in\nu+V$.
+
+One can choose $v$ to give a smooth curve. At each $b_i$ the cubic
+has the distinct roots $0,\pm i\epsilon_i P_i(b_i)$. Elsewhere a
+singularity would give a critical value $v$ of the function
+$-F|_{v=0}/(\epsilon^3P)$ on $F_Y=0$. Indeed both ambient derivatives
+would vanish. On the normalization of each reduced component there are
+only finitely many such values, counting a constant component by its
+one value. Infinity has the usual smooth parameter. The curve is
+irreducible since the three branches at large $l$ are cyclically
+permuted around infinity.
+
+\emph{The distinguished branch.} We construct a holomorphic root over
+the upper half-plane. It is nonreal over real energies with only one
+real root and real over the open intervals with three real roots.
+On these intervals it is the root with positive $n/F_Y$, the other
+real roots having negative ratio. Over the one-real-root intervals
+the real root has negative ratio except at the $b_i$.
+
+Away from the $b_i$, in $w=Y/P$ the limiting equation is
+\[
+                 w^3-3w+l^2=0 .
+\]
+Take the largest root on $(-\sqrt2,\sqrt2)$. It extends over the
+upper half-plane. The only interior branch value is $i\sqrt2$,
+where continuation up the imaginary axis reaches the simple root $2$.
+The boundary branch has negative imaginary part to the right of
+$\sqrt2$, by continuation of the positive square root at the right
+endpoint. The signs follow from $(w+1)/(3w^2-3)$, with the two
+simple branch points treated by limits.
+
+Near $b_i$ set $t=(l-b_i)/\epsilon_i$, $Z=Y/(\epsilon_i P_i)$.
+Divide $F$ by $(\epsilon_i P_i)^3$. Suppressing the index and
+writing $c=c_i'$, the limit on bounded $t$ sets is
+\[
+       (Z+Rt)\big((Z-Rt/2)^2+(ct-d)^2-\rho^2\big).
+\]
+The branch matching the preceding one is
+\[
+ Z=Rt/2-i\sqrt{(ct-d)^2-\rho^2},
+\]
+with the square root asymptotic to $ct$ at infinity in the upper
+half-plane. It avoids the line $Z=-Rt$ there. Indeed intersections
+project to the zeros of
+$(9R^2/4+c^2)t^2-2cdt+1$, a nonreal pair with positive real part.
+The square root has positive imaginary part in the upper half-plane,
+so $\operatorname{Re}(Z-Rt/2)>0$ at the upper projection, whereas
+the line gives a negative real part. Between the real branch values
+$(d\pm\rho)/c$ our branch is the larger root of the quadratic.
+Both quadratic roots have $Z/t>0$ there, since
+$\sqrt{\rho^2-(ct-d)^2}/t\le c\rho<R/2$.
+Thus $t(Z+t)$ is positive on the quadratic oval and negative on the
+line except at zero. Dividing by the derivative of the cubic gives
+precisely the stated signs. The zero on the line is double.
+
+Here are details that justify passing from the two limits to the
+smooth curve. On compact subsets of the closed upper half-plane in
+each chart the selected simple root persists by the implicit function
+theorem, including where the two other roots meet. Near each real
+endpoint the remaining simple root can be separated, and the
+discriminant of the quadratic factor has a simple real zero which
+moves on the real axis. Its square root on the upper side continues
+the chosen branch. The third root stays separated there. In the outer
+chart include infinity by scaling $w$ by $l^{2/3}$ on the upper
+half-plane, where the three limiting scaled roots are distinct.
+For matching, take fixed small $r>0$ and large $M$.
+On $M\epsilon_i\le|l-b_i|\le r$ the coefficients of $F/P^3$ in
+$w$ are within $O(r+M^{-1}+\epsilon)$ of those of
+$w^3-3w+b_i^2$. Its roots are simple. The two local choices lie in
+the same root disc, that of $R_i/2-ic_i'$, since $w=Z/t$.
+Thus they glue. This also excludes additional real branch points.
+The real signs persist by the same separation, including near the
+endpoints where the numerator is nonzero. At $t=0$ the real root
+remains zero with slope tending to $-R$, preserving the double zero.
+
+As in the proof of Proposition~\ref{prop:divisor}(i), take the selected
+section over the upper half-plane, the conjugate of its complement
+over that half-plane, and the selected nonreal boundary values.
+This gives one half of the dividing curve. Its boundary orientation
+is increasing in energy at the selected real points and decreasing
+at the others. Since $\partial_\eta\mathcal F_Q=F_Y$, the sign
+calculation gives $n\in\mathcal P$, also at the endpoints by
+continuity. The curve criterion following Proposition~\ref{prop:divisor}
+applies. The only whole fibres are those over the $b_i$.
+
+\emph{Prescribing cancellations.}
+In the translated energy variable let $a_i$ correspond to $b_i$.
+The residues in \eqref{eq:jetdiff} for exchanging all $k$ points are
+independently $\pm2i\epsilon_i$, since $A'(a_i)=\sigma P_i(b_i)$.
+Given a real polynomial $B$ of degree below $k$ nonzero at all $a_i$,
+take $w_i=|B(a_i)/P_i(b_i)|$ and the corresponding signs. Partial
+fractions give
+\[
+                  \delta s=2i\epsilon B(\lambda)/P(l).
+\]
+Taking $B=1$ gives $j=k$. For the prescribed samples take $B$ to be
+the product of $(\lambda-z)(\lambda-\bar z)$ over those samples $z$.
+It has degree below $k$. Equation~\eqref{eq:jetdiff} gives equality
+of the sampled values.
+\end{proof}
+
+\begin{status}
+Proved above, added on 19 December 2026.
+For $k=1,2,3$, \texttt{check\_many\_fibres.py} checks rational instances
+after scaling energy by $\sqrt2$, using exact discriminants and root
+counts, and propagates the divisors in $800$-bit balls. The first
+differences occur at orders $3,5,9$ with magnitudes approximately
+$0.5091,7.8638,17759.6$. A fourth test misses a difference at
+$\lambda=i$ for $k=3$. Numerical continuation to the band centres
+gives steps below $0.025$ times the sampled separation. This is a
+diagnostic, not a certification of the sheet on a continuum or of
+a particular smallness threshold. Independent review and a priority
+search are needed.
 \end{status}
 
 \section{Double commutation and solitons}\label{sec:dc}
-\subsection*{What $\xi(\cdot,x_0)$ does not see}
+\subsection*{What \texorpdfstring{$\xi(\cdot,x_0)$}{xi at one point} does not see}
 For coefficients with a commuting operator and a nonsingular curve, $\xi$ at one point leaves finitely many choices
 (Proposition~\ref{prop:divisor}). Among all bounded coefficients it leaves infinitely many, for every pair $(q_1,p)$
 and every point $x_0$; and there are coefficients other than $q_1=p=0$ with $\xi(\cdot,x_0)=\xi_0$. The reason is a
@@ -2295,6 +3043,11 @@ This paper is part of a series that continues the joint work of the author with 
 
 \begin{thebibliography}{99}
 \bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, Stud. Appl. Math. \textbf{154} (2025), no.~6, e70057. arXiv:2412.10971.
+\bibitem{BKdiv} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the divisor of the good Boussinesq equation}, arXiv:2601.06683.
+\bibitem{B25} J. Bernatska, \emph{Abelian function fields on Jacobian varieties}, Axioms \textbf{14} (2025), no.~2, 90.
+\bibitem{BKtri} J. Bernatska and Y. Kopeliovich, \emph{Addition via reduction algorithm on trigonal curves}, arXiv:2006.11838.
+\bibitem{BL} J. Bernatska and D. Leykin, \emph{Solution of the Jacobi inversion problem on non-hyperelliptic curves}, Lett. Math. Phys. \textbf{113} (2023), 110. arXiv:2212.14492.
+\bibitem{BS} J. Bernatska and T. Skrypnyk, \emph{Classical $R$-matrices, orbit method and finite-gap integration of the Boussinesq hierarchy}, J. Math. Phys. \textbf{67} (2026), no.~5, 053502.
 \bibitem{Ch78} I. V. Cherednik, \emph{Differential equations for the Baker--Akhiezer functions of algebraic curves}, Funktsional. Anal. i Prilozhen. \textbf{12} (1978), no.~3, 45--54 (in Russian); English transl. in Funct. Anal. Appl. \textbf{12} (1978), 195--203.
 \bibitem{Ch80} I. V. Cherednik, \emph{Reality conditions in ``finite-zone integration''}, Dokl. Akad. Nauk SSSR \textbf{252} (1980), 1104--1108 (in Russian).
 \bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
@@ -2310,6 +3063,7 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili equation}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~2; English transl.: Math. USSR-Izv. \textbf{32} (1989), 269--288.
 \bibitem{EMT} I. Egorova, J. Michor, and G. Teschl, \emph{Soliton solutions of the Toda hierarchy on quasi-periodic backgrounds revisited}, Math. Nachr. \textbf{282} (2009), 526--539.
 \bibitem{FK} H. M. Farkas and I. Kra, \emph{Riemann Surfaces}, 2nd ed., Graduate Texts in Math. \textbf{71}, Springer, New York, 1992.
+\bibitem{GKM} F. Gesztesy, A. Kiselev, and K. A. Makarov, \emph{Uniqueness results for matrix-valued Schr\"odinger, Jacobi, and Dirac-type operators}, arXiv:math/0004120.
 \bibitem{GKT} F. Gesztesy, M. Krishna, and G. Teschl, \emph{On isospectral sets of Jacobi operators}, Comm. Math. Phys. \textbf{181} (1996), 631--645.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{GST} F. Gesztesy, B. Simon, and G. Teschl, \emph{Spectral deformations of one-dimensional Schr\"odinger operators}, J. Analyse Math. \textbf{70} (1996), 267--324.

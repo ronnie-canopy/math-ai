@@ -1,0 +1,41 @@
+A. piece mid1: residual at the logged amplitudes 3.6e-06, after polish 8.2e-12 (1517 s)
+A. piece mid2: residual at the logged amplitudes 1.2e-05, after polish 5.0e-08 (3134 s)
+A. piece right: residual at the logged amplitudes 2.7e-05, after polish 1.6e-07 (4645 s)
+A'. standard tolerance, lambda=2.0: max |f, f'|/|f''| at the sites 5.6e-07
+A'. standard tolerance, lambda=-3.0: max |f, f'|/|f''| at the sites 9.3e-06
+A'. standard tolerance, lambda=5.0: max |f, f'|/|f''| at the sites 1.6e-06
+A'. tight tolerance, lambda=2.0: max |f, f'|/|f''| at the sites 5.6e-07
+A'. tight tolerance, lambda=-3.0: max |f, f'|/|f''| at the sites 6.7e-06
+A'. tight tolerance, lambda=5.0: max |f, f'|/|f''| at the sites 1.2e-06
+   eigenvalue scan on [-40, 40]: min relative non-L2 left part 0.908 (4879 s)
+B. insertions: worst |f|/|f''| at the sites 2.2e-06 (4894 s)
+B. coefficient difference between the two orders of the full set 9.6e-13
+C. z=2j, subset (): max Green difference 0.0e+00 (entries ~0.03)
+C. z=2j, subset (2.0,): max Green difference 1.6e-13 (entries ~0.03)
+C. z=2j, subset (-3.0,): max Green difference 8.6e-14 (entries ~0.03)
+C. z=2j, subset (5.0,): max Green difference 8.5e-14 (entries ~0.03)
+C. z=2j, subset (2.0, -3.0): max Green difference 2.4e-13 (entries ~0.03)
+C. z=2j, subset (2.0, 5.0): max Green difference 3.9e-13 (entries ~0.03)
+C. z=2j, subset (-3.0, 5.0): max Green difference 3.1e-13 (entries ~0.03)
+C. z=2j, subset (2.0, -3.0, 5.0): max Green difference 2.4e-13 (entries ~0.03)
+C. z=2j, subset (5.0, -3.0, 2.0): max Green difference 2.4e-13 (entries ~0.03)
+C. z=(1+0.7j), subset (): max Green difference 0.0e+00 (entries ~0.02)
+C. z=(1+0.7j), subset (2.0,): max Green difference 1.6e-14 (entries ~0.02)
+C. z=(1+0.7j), subset (-3.0,): max Green difference 3.0e-15 (entries ~0.02)
+C. z=(1+0.7j), subset (5.0,): max Green difference 1.0e-14 (entries ~0.02)
+C. z=(1+0.7j), subset (2.0, -3.0): max Green difference 5.9e-15 (entries ~0.02)
+C. z=(1+0.7j), subset (2.0, 5.0): max Green difference 1.9e-13 (entries ~0.02)
+C. z=(1+0.7j), subset (-3.0, 5.0): max Green difference 5.4e-15 (entries ~0.02)
+C. z=(1+0.7j), subset (2.0, -3.0, 5.0): max Green difference 5.4e-15 (entries ~0.02)
+C. z=(1+0.7j), subset (5.0, -3.0, 2.0): max Green difference 6.2e-15 (entries ~0.02)
+C. z=(-2.5+1j), subset (): max Green difference 0.0e+00 (entries ~0.03)
+C. z=(-2.5+1j), subset (2.0,): max Green difference 1.8e-15 (entries ~0.03)
+C. z=(-2.5+1j), subset (-3.0,): max Green difference 7.6e-15 (entries ~0.03)
+C. z=(-2.5+1j), subset (5.0,): max Green difference 1.4e-15 (entries ~0.03)
+C. z=(-2.5+1j), subset (2.0, -3.0): max Green difference 1.3e-15 (entries ~0.03)
+C. z=(-2.5+1j), subset (2.0, 5.0): max Green difference 2.0e-15 (entries ~0.03)
+C. z=(-2.5+1j), subset (-3.0, 5.0): max Green difference 1.3e-15 (entries ~0.03)
+C. z=(-2.5+1j), subset (2.0, -3.0, 5.0): max Green difference 3.4e-15 (entries ~0.03)
+C. z=(-2.5+1j), subset (5.0, -3.0, 2.0): max Green difference 7.5e-15 (entries ~0.03)
+DONE in 4987 s: site ratio 6.7e-06 (standard tol 9.3e-06), Green error 3.89e-13 (entries ~0.03), order error 9.61e-13, scan 0.908
+VERDICT: NOT PASSED (see numbers above)

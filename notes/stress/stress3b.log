@@ -1,0 +1,13 @@
+A. piece mid1: best residual 7.2e-16, amplitudes [21.4465, 14.9901, -25.4136, 39.6501, -26.9478, 18.8086, 33.6772, 21.2081, -1.5323, -3.7536, 1.9015, 0.986, -4.0433, 33.3249, 32.0608, 39.7408]
+A. piece mid2: best residual 5.2e-15, amplitudes [39.9944, -7.3183, -30.4416, 37.7521, -11.3493, 21.6783, -3.28, 36.3026, -2.8582, -8.0688, 27.9509, -3.5734, 4.9173, 39.7953, -13.6865, 12.1873]
+A. piece right: best residual 1.7e-13, amplitudes [39.9373, 24.1622, -39.9999, -38.245, 38.8995, 9.0665, -33.071, 34.7563, 7.8651, -13.7807, 36.6798, 35.7247, 0.5136, -7.5297, 38.7028, -12.1164]
+   lambda=2.0: max |f, f'|/|f''| at the sites 2.5e-08
+   lambda=-3.0: max |f, f'|/|f''| at the sites 2.7e-06
+Traceback (most recent call last):
+  File "/Users/ronniedickson/work/spectral/checks/stress_hidden3b.py", line 131, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ronniedickson/work/spectral/checks/stress_hidden3b.py", line 96, in main
+    assert rel < 1e-7
+           ^^^^^^^^^^
+AssertionError

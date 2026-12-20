@@ -1,0 +1,140 @@
+% boussinesq_spectral_v.tex Theorem 2.10 thm:manyfibres
+For every $k\ge1$ the bound on the number of exceptional energies in
+Theorem~\ref{thm:greenjets} is attained with $m=3k+2$.
+For every prescribed set of fewer than $\lceil k/2\rceil$ points of
+the upper half-plane, two distinct solutions can have the same
+$\xi(\cdot,x_0)$, the same $G^{[1]},G^{[2]}$ and the same values of
+$G^{[3]}$ at all those points.
+
+Among pairs tied through $G^{[2]}$ with $k$ exceptional energies, the
+largest possible order of the first differing ordinary coefficient
+derivative is $3k$ for odd $k$ and $3k-1$ for even $k$.
+
+For a tied pair let $j$ be the first positive integer for which
+$\sum c_i a_i^{j-1}\ne0$ in \eqref{eq:jetdiff}. Then $j\le k$ by
+Vandermonde inversion and $\delta s$ starts at $\zeta^{-3j}$.
+Since $\delta r=0$, the recurrence of Theorem~\ref{thm:ordinaryjets}
+gives equality through orders $3j-1$ for $q_1$ and $3j-2$ for $p$.
+In row $3j+1$ the first coefficient vanishes for odd $j$, the second
+for even $j$. Thus for odd $j$ the first difference is in
+$q_1^{(3j)}$, and for even $j$ it is in $p^{(3j-1)}$.
+
+\emph{Construction.} We realize residues of arbitrary prescribed
+relative sizes. Use the energy variable $l$ before translation. Fix
+distinct $b_i>\sqrt2$, $1\le i\le k$, and put
+\[
+ P=\prod_i(l-b_i),\quad P_i=P/(l-b_i),\quad
+ R_i^3-3R_i=b_i^2,\quad R_i>2,\quad c_i'=\sqrt{3R_i^2/4-3}.
+\]
+Choose $0<\rho_i<1/2$, $d_i=\sqrt{1+\rho_i^2}$ and
+$\epsilon_i=\epsilon w_i$ with fixed arbitrary $w_i>0$.
+In coordinates $(l,Y)$ take
+\begin{align*}
+ F={}&Y^3-3P^2Y+l^2P^3+v\epsilon^3P\\
+ &+\sum_i\big(\epsilon_i^2P_i^2-2c_i'd_i\epsilon_i PP_i\big)(Y+R_i P),
+ \qquad n=P(Y+P).
+\end{align*}
+Here $0<\epsilon$ is small and $|v|\le1$ is real. In physical coordinates
+set $\sigma=(-1)^{k+1}$, $Y=\sigma\eta$,
+$l=\lambda+3\sum b_i/m$ and $\mathcal F_Q=\sigma F$.
+The translation removes the term of degree $m-1$ in the constant
+coefficient. The leading terms are those of the normalized curve and
+numerator, and $n\in\nu+V$.
+
+One can choose $v$ to give a smooth curve. At each $b_i$ the cubic
+has the distinct roots $0,\pm i\epsilon_i P_i(b_i)$. Elsewhere a
+singularity would give a critical value $v$ of the function
+$-F|_{v=0}/(\epsilon^3P)$ on $F_Y=0$. Indeed both ambient derivatives
+would vanish. On the normalization of each reduced component there are
+only finitely many such values, counting a constant component by its
+one value. Infinity has the usual smooth parameter. The curve is
+irreducible since the three branches at large $l$ are cyclically
+permuted around infinity.
+
+\emph{The distinguished branch.} We construct a holomorphic root over
+the upper half-plane. It is nonreal over real energies with only one
+real root and real over the open intervals with three real roots.
+On these intervals it is the root with positive $n/F_Y$, the other
+real roots having negative ratio. Over the one-real-root intervals
+the real root has negative ratio except at the $b_i$.
+
+Away from the $b_i$, in $w=Y/P$ the limiting equation is
+\[
+                 w^3-3w+l^2=0 .
+\]
+Take the largest root on $(-\sqrt2,\sqrt2)$. It extends over the
+upper half-plane. The only interior branch value is $i\sqrt2$,
+where continuation up the imaginary axis reaches the simple root $2$.
+The boundary branch has negative imaginary part to the right of
+$\sqrt2$, by continuation of the positive square root at the right
+endpoint. The signs follow from $(w+1)/(3w^2-3)$, with the two
+simple branch points treated by limits.
+
+Near $b_i$ set $t=(l-b_i)/\epsilon_i$, $Z=Y/(\epsilon_i P_i)$.
+Divide $F$ by $(\epsilon_i P_i)^3$. Suppressing the index and
+writing $c=c_i'$, the limit on bounded $t$ sets is
+\[
+       (Z+Rt)\big((Z-Rt/2)^2+(ct-d)^2-\rho^2\big).
+\]
+The branch matching the preceding one is
+\[
+ Z=Rt/2-i\sqrt{(ct-d)^2-\rho^2},
+\]
+with the square root asymptotic to $ct$ at infinity in the upper
+half-plane. It avoids the line $Z=-Rt$ there. Indeed intersections
+project to the zeros of
+$(9R^2/4+c^2)t^2-2cdt+1$, a nonreal pair with positive real part.
+The square root has positive imaginary part in the upper half-plane,
+so $\operatorname{Re}(Z-Rt/2)>0$ at the upper projection, whereas
+the line gives a negative real part. Between the real branch values
+$(d\pm\rho)/c$ our branch is the larger root of the quadratic.
+Both quadratic roots have $Z/t>0$ there, since
+$\sqrt{\rho^2-(ct-d)^2}/t\le c\rho<R/2$.
+Thus $t(Z+t)$ is positive on the quadratic oval and negative on the
+line except at zero. Dividing by the derivative of the cubic gives
+precisely the stated signs. The zero on the line is double.
+
+Here are details that justify passing from the two limits to the
+smooth curve. On compact subsets of the closed upper half-plane in
+each chart the selected simple root persists by the implicit function
+theorem, including where the two other roots meet. Near each real
+endpoint the remaining simple root can be separated, and the
+discriminant of the quadratic factor has a simple real zero which
+moves on the real axis. Its square root on the upper side continues
+the chosen branch. The third root stays separated there. In the outer
+chart include infinity by scaling $w$ by $l^{2/3}$ on the upper
+half-plane, where the three limiting scaled roots are distinct.
+For matching, take fixed small $r>0$ and large $M$.
+On $M\epsilon_i\le|l-b_i|\le r$ the coefficients of $F/P^3$ in
+$w$ are within $O(r+M^{-1}+\epsilon)$ of those of
+$w^3-3w+b_i^2$. Its roots are simple. The two local choices lie in
+the same root disc, that of $R_i/2-ic_i'$, since $w=Z/t$.
+Thus they glue. This also excludes additional real branch points.
+The real signs persist by the same separation, including near the
+endpoints where the numerator is nonzero. At $t=0$ the real root
+remains zero with slope tending to $-R$, preserving the double zero.
+
+As in the proof of Proposition~\ref{prop:divisor}(i), take the selected
+section over the upper half-plane, the conjugate of its complement
+over that half-plane, and the selected nonreal boundary values.
+This gives one half of the dividing curve. Its boundary orientation
+is increasing in energy at the selected real points and decreasing
+at the others. Since $\partial_\eta\mathcal F_Q=F_Y$, the sign
+calculation gives $n\in\mathcal P$, also at the endpoints by
+continuity. The curve criterion following Proposition~\ref{prop:divisor}
+applies. The only whole fibres are those over the $b_i$.
+
+\emph{Prescribing cancellations.}
+In the translated energy variable let $a_i$ correspond to $b_i$.
+The residues in \eqref{eq:jetdiff} for exchanging all $k$ points are
+independently $\pm2i\epsilon_i$, since $A'(a_i)=\sigma P_i(b_i)$.
+Given a real polynomial $B$ of degree below $k$ nonzero at all $a_i$,
+take $w_i=|B(a_i)/P_i(b_i)|$ and the corresponding signs. Partial
+fractions give
+\[
+                  \delta s=2i\epsilon B(\lambda)/P(l).
+\]
+Taking $B=1$ gives $j=k$. For the prescribed samples take $B$ to be
+the product of $(\lambda-z)(\lambda-\bar z)$ over those samples $z$.
+It has degree below $k$. Equation~\eqref{eq:jetdiff} gives equality
+of the sampled values.

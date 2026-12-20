@@ -1,4 +1,7 @@
-"""V.2.5. Test slope separation, complementary signs and a genuine exceptional fibre.
+"""V.2.5. Test both slopes, their fixed combinations and exceptional data.
+
+At m=5 in this example s_*=0, so p_x=3 b_{2,x}/(2i). Ordinary
+transpose in the inverse interpolation formula is essential.
 
 Work with the polynomial of the differential. At ramification a scalar Green
 function can have different orders. Use ball arithmetic for the roots, for all
@@ -25,24 +28,42 @@ def roots(poly, x):
     return [z for z, _ in out]
 
 
-def slope(points, weights, subset):
+def motion(points, weights, subset):
+    """Vector of b derivatives. Solve Phi^T b_x = diag(Delta) Phi^-1 e_1."""
     g = len(subset)
     mat = acb_mat([[points[j][k] for j in subset] for k in range(g)])
     assert not mat.det().contains(0)
     r = mat.solve(acb_mat([[int(i == 0)] for i in range(g)]))
-    return 3*sum(weights[j]*r[i, 0]**2 for i, j in enumerate(subset))
+    rhs_col = acb_mat([[weights[j]*r[i, 0]] for i, j in enumerate(subset)])
+    v = mat.transpose().solve(rhs_col)
+    assert (v[0, 0]-sum(weights[j]*r[i, 0]**2 for i, j in enumerate(subset))).contains(0)
+    return tuple(v[i, 0] for i in range(g))
+
+
+def gaps(values):
+    rows = list(values)
+    return [min(float(abs(x-y).lower()) for x, y in combinations(column, 2))
+            for column in zip(*rows, strict=True)]
+
+
+def observations(row):
+    qx = 3*row[0]
+    px = -1.5j*row[1]
+    return qx, px, qx+2*px
 
 
 def separate(points, weights):
     g = len(points[0])
     ids = set(range(2*g))
-    slopes = {s: slope(points, weights, s) for s in combinations(range(2*g), g)}
-    assert len(slopes) == comb(2*g, g)
-    for s, d in slopes.items():
-        assert (d+slopes[tuple(sorted(ids.difference(s)))]).contains(0)
-    gap = min(float(abs(x-y).lower()) for x, y in combinations(slopes.values(), 2))
-    assert gap > 1e-10, gap
-    return gap
+    rates = {s: motion(points, weights, s) for s in combinations(range(2*g), g)}
+    assert len(rates) == comb(2*g, g)
+    for s, v in rates.items():
+        other = rates[tuple(sorted(ids.difference(s)))]
+        assert all((x+y).contains(0) for x, y in zip(v, other, strict=True))
+    assert min(gaps(rates.values())) > 1e-10
+    if g == 3:
+        return 3*gaps(rates.values())[0]
+    return gaps(observations(v) for v in rates.values())
 
 
 def genus_three():
@@ -71,7 +92,7 @@ def real_splits(values):
 
 
 def check_motion(values, slopes):
-    """Compare against a symmetric difference of q1 along the old divisor ODE."""
+    """Compare against symmetric differences of q1 and p along the old divisor ODE."""
     curve = Curve()
     lams = np.array([complex(x) for x in values])
     etas = 1920996/625/lams - 4*lams - 1
@@ -84,10 +105,10 @@ def check_motion(values, slopes):
             path = solve_ivp(rhs, (0., time), initial, args=(curve, (), 0., 0.),
                              method="DOP853", rtol=2e-13, atol=1e-14)
             assert path.success
-            return coefficients(path.y[:, -1].reshape(2, 4))[0]
+            return np.array(coefficients(path.y[:, -1].reshape(2, 4)))
 
         approx = (sample(-2*step)-8*sample(-step)+8*sample(step)-sample(2*step))/(12*step)
-        worst = max(worst, abs(approx-complex(exact)))
+        worst = max(worst, *abs(approx-np.array([complex(x) for x in exact[:2]])))
     assert worst < 1e-7, worst
     return worst
 
@@ -121,8 +142,8 @@ def genus_four():
             points.append([-x*x, -1j*y, -1j*x, acb(1)])
             weights.append(1j*(fy*(y+8*x+u)-fx*x))
         splits = real_splits(values)
-        slopes = {s: slope(points, weights, s) for s in splits}
-        assert all(d.imag.contains(0) for d in slopes.values())
+        slopes = {s: observations(motion(points, weights, s)) for s in splits}
+        assert all(d.imag.contains(0) for row in slopes.values() for d in row)
         if u == 0:
             # Recover the actual Dirichlet divisor from the cyclic rows of the jet.
             # The positive wp' branch fixes the sign of q_1' = -24 wp'.
@@ -141,7 +162,8 @@ def genus_four():
                     res += coeff*target**power
                 if res.contains(0):
                     indices.append(i)
-            assert len(indices) == 4 and (slopes[tuple(indices)]+24*target).contains(0)
+            assert len(indices) == 4 and (slopes[tuple(indices)][0]+24*target).contains(0)
+            assert slopes[tuple(indices)][1].contains(0)
             involution = []
             for x in values:
                 k, = [k for k, y in enumerate(values) if y.overlaps(-x.conjugate())]
@@ -149,13 +171,13 @@ def genus_four():
             moved = 0
             for s in splits:
                 image = tuple(sorted(involution[k] for k in s))
-                assert (slopes[image]-slopes[s]).contains(0)
+                assert (slopes[image][0]-slopes[s][0]).contains(0)
+                assert (slopes[image][1]+slopes[s][1]).contains(0)
                 moved += int(s != image)
-            assert moved == 8
+            assert moved == 8 and gaps(slopes.values())[2] > 2.37
         else:
             assert len(slopes) == 16
-            gap = min(float(abs(x-y).lower()) for x, y in combinations(slopes.values(), 2))
-            return separate(points, weights), gap, check_motion(values, slopes)
+            return separate(points, weights), gaps(slopes.values()), check_motion(values, slopes)
     raise AssertionError
 
 
@@ -163,8 +185,11 @@ def main():
     with ctx.workprec(200):
         a = genus_three()
         b, c, err = genus_four()
-        assert a > 1.86 and b > .048 and c > .093
-        print(f"ALL PASS: gaps 20, 70, 16: {a:.6g}, {b:.6g}, {c:.6g}, flow error {err:.2g}")
+        assert a > 1.86 and b[0] > .048 and c[0] > .093
+        assert b[1] > .100 and b[2] > .79 and c[1] > .100 and c[2] > .80
+        for count, row in [(70, b), (16, c)]:
+            print(f"{count} gaps qx {row[0]:.6g}, px {row[1]:.6g}, mixed {row[2]:.6g}")
+        print(f"ALL PASS: qx gap (20) {a:.6g}, mixed gap at t=0 > 2.37, flow error {err:.3g}")
 
 
 if __name__ == "__main__":

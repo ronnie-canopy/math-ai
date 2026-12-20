@@ -1,0 +1,37 @@
+% boussinesq_0_curves_green_sigma.tex Proposition 7.5 prop:invfibre
+Let $z$ have pole divisor $pP_\infty$, $p\ge2$, on a smooth curve of genus $g$
+with canonical divisor $(2g-2)P_\infty$. Let $D$ be an effective nonspecial
+divisor of degree $g$ away from $P_\infty$. Put
+\[
+ W_j=\mathcal L((2g+j)P_\infty-D).
+\]
+Then $W_{p-2}$ has dimension $p-1$. The common finite zero divisor of a
+basis, taking the minimum of the orders at each point, is
+\[
+ D+\sum_{P\ne P_\infty} b_P P,\qquad
+ b_P=\max\{b\in\mathbb Z_{\ge0}: b(F_P-P)\le D\}.
+\]
+Adjoining any element of $W_{p-1}$ of pole order $2g+p-1$ gives common
+zero divisor exactly $D$.
+
+Since $\ell(D)=1$, $\ell(D+jP)=j+1$ for finite $P$ and $j\ge0$ by
+Riemann--Roch. Also $\ell(D-kP_\infty)=0$ for $k>0$. Thus $\dim W_j=j+1$
+for $j\ge0$. For $b\ge1$, Riemann--Roch gives
+\[
+ \ell((2g+p-2)P_\infty-D-bP)=p-1-b+\ell(D+bP-F_P).
+\]
+There are at least $b$ extra zeros at $P$ precisely when
+\[
+ \mathcal L(D+bP-F_P)=\mathcal L(D+(b-1)P),
+\]
+since the left space lies in the right one and the right has dimension $b$.
+If $D+bP\ge bF_P$, the left space contains $(z-z(P))^{-j}$,
+$0\le j<b$, giving equality. Conversely, suppose there are at least $b$
+extra zeros. By induction $D+(b-1)P\ge(b-1)F_P$, trivially for $b=1$.
+Hence $(z-z(P))^{1-b}$ is in the right space and so in the left.
+This gives $D+bP\ge bF_P$.
+
+An extra zero of $W_{p-1}$ at $P$ would similarly give a nonzero
+$h\in\mathcal L(D+P-(p+1)P_\infty)$. Then $1,h,zh$ would be independent
+in $\mathcal L(D+P)$, since the last two vanish at infinity. This
+contradicts $\ell(D+P)=2$.

@@ -1,0 +1,237 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Theorem 9.5 thm:hulltransport
+Suppose the Jacobi family at the start of this section has continuous coefficient functions
+on a compact metric space $\Omega$, and $T$ is a minimal uniquely ergodic homeomorphism.
+Assume $J_\omega$ has purely absolutely continuous spectrum for every $\omega$.
+Let $S$ be the essential support of the spectral measures, common modulo null sets
+as shown below. Then at every phase, with $v=1/(\pi k')$ and
+$\mathcal V_\omega=\mathcal U_\omega^{-1}\operatorname{diag}(v,-v)\mathcal U_\omega$
+in the two-channel representation on $S$,
+\[
+ \frac1t\int_0^t U_s^* A U_s f\,ds\longrightarrow\mathcal V_\omega f
+ \quad(f\in\ell^2(\Z)),\qquad
+ \frac1t U_t^*XU_t f\longrightarrow\mathcal V_\omega f
+ \quad(f\in D(X)).
+\]
+The limits as $t\to\pm\infty$ are in norm, uniformly in $\omega$ for each fixed $f$, and
+$\ker\mathcal V_\omega=\{0\}$. In particular, every two-sided reflectionless Jacobi matrix
+with positive off-diagonals and homogeneous spectrum has strong ballistic transport
+for every nonzero $f\in D(X)$. So does the almost Mathieu operator with $a(n)=1$,
+$b(n)=2\lambda\cos(2\pi(\theta+n\alpha))$ for every $|\lambda|<1$, irrational
+$\alpha$ and every $\theta$, with convergence uniform in $\theta$ for fixed $\alpha,\lambda,f$.
+
+\emph{A common measurable support.}
+Decouple $J_\omega$ across one bond. Let $S_\omega$ be the union of the positivity
+sets of the absolutely continuous densities for the two half-line endpoint vectors.
+These vectors are cyclic on their respective half-lines, and the coupling is finite rank.
+By Kato--Rosenblum, $S_\omega$ represents the absolutely continuous measure class
+of $J_\omega$, modulo null sets. We use the positivity sets, without taking closures.
+
+Fix any two phases $\omega,\omega'$. Minimality and continuity make $J_{\omega'}$
+a right limit of the right half-line at $\omega$. Take $n_j\to+\infty$ with
+$T^{n_j}\omega\to\omega'$. Thus $J_{\omega'}$ is reflectionless on the first
+positivity set by Remling \cite[pp.~129--130, Theorem~1.4]{Re11}.
+Applying the same argument in the negative direction, with the spatial order
+reversed on both operators, gives reflectionlessness on the second set as well.
+Here the reflectionless condition on all diagonal entries is invariant under
+reversal. Hence $S_\omega\subset S_{\omega'}$ modulo null sets by
+\cite[Proposition~4.1(b)]{Re11}, and interchange of the phases gives equality.
+Choose one bounded Borel representative $S$. All phases are reflectionless on
+$S$, and pure absolute continuity ensures that all spectral measures are carried
+by $S$. This is the only use of minimality.
+
+\emph{Boundary data at an individual phase.}
+For each $\omega$, take upper boundary values at almost every $E\in S$.
+All entries exist and are finite by polarization, and $g_n=G(n,n)=i d_n$ with $d_n>0$
+(apply \cite[Theorem~B.8(ii)]{Te00} also to $-1/g_n$).
+Set $h_n=2a(n)G(n,n+1)-1$. The Green kernel and the resolvent equation give
+\[
+ h_n^2=1+4a(n)^2g_ng_{n+1},\qquad
+ h_n+h_{n-1}=2(E-b(n))g_n .
+\]
+Thus $h_n$ is real or purely imaginary. If real and nonzero it forces $h_{n-1}$ real
+and $E=b(n)$, which we may exclude. As in Theorem~\ref{thm:finitegapvelocity},
+the two Weyl ratios are conjugates. For the right solution normalized by
+$\varphi_\omega(0)=\sqrt{d_0}$ we have
+\[
+ W(\overline\varphi,\varphi)=i,\quad |\varphi(n)|^2=d_n,\quad
+ G(n,l)=i\overline{\varphi(n)}\varphi(l)\quad(n\le l).
+\]
+These formulas give the unitary $\mathcal U_\omega$ of Proposition~\ref{prop:rep}
+by its proof, since the diagonal measures are purely absolutely continuous.
+In particular $\int_S d_n\,dE=\pi$. By covariance and averaging,
+$m=\int_\Omega d_0\,d\mu=\pi k'$ is positive and finite almost everywhere on $S$.
+Averaging $d_0+d_1\ge 1/a(0)$ gives $v=1/m\le 2\|a\|_\infty$.
+
+\emph{Continuity in energy integral.}
+The two-site matrix
+\[
+ B_\omega=2a(0)\operatorname{Im}\bigl(G(n,l)\bigr)_{n,l=0,1}
+\]
+is real positive definite of determinant one, by the Wronskian. If $\omega_j\to\omega$,
+then $B_j\,dE\to B\,dE$ weakly on a fixed compact interval containing $S$. Indeed these are spectral matrix measures
+times $2\pi a(0)$, and the operators converge strongly with a common bound.
+Here and below subscripts $j$ denote $\omega_j$ and an omitted phase denotes $\omega$.
+We claim $B_j\to B$ in $L^1(S)$. Write
+\[
+ z=(2,B_{00}-B_{11},2B_{01}),\qquad w=\operatorname{tr}B=|z|,\qquad u=z/w
+\]
+and likewise with subscript $j$. For every continuous vector function $p$ on that interval,
+\[
+ \int_S |u_j-p|^2 w_j\,dE
+ =\int_S\bigl((1+|p|^2)w_j-2p\cdot z_j\bigr)\,dE
+ \longrightarrow \int_S|u-p|^2w\,dE .
+\]
+Approximate $u$ in $L^2(w\,dE)$ by such $p$. Since $w_j,w\ge2$, this gives $u_j\to u$
+in $L^2(dE)$. The first coordinate $2/w$ is strictly positive almost everywhere, so
+$w_j\to w$ in measure. Their integrals converge, hence $w_j\to w$ in $L^1$ by applying
+dominated convergence to $\min(w_j,w)$ along almost everywhere convergent subsequences.
+Now $z_j=w_j u_j\to z$ in $L^1$, proving the claim.
+
+In particular $\varphi_j(0)\to\varphi(0)$ in measure, and so also at site one since
+$\varphi(1)=(B_{01}-i)/(2a(0)\varphi(0))$. The recurrence gives convergence at every
+fixed site. It is in $L^2(S)$ since $|\varphi_j(n)|^2=d_{j,n}$ converges in $L^1$
+by the same argument at $T^n\omega$. Thus $\mathcal U_j\to\mathcal U$ strongly on
+finitely supported vectors and hence everywhere. The adjoints converge strongly too,
+by unitarity. In particular $\mathcal V_j\to\mathcal V$ strongly.
+
+\emph{Two means in $L^1(S)$.}
+For $N\to\infty$ we have, uniformly in $\omega$,
+\begin{equation}\label{eq:hullmeans}
+ \left\|\frac1N\sum_{n=0}^{N-1}d_n-m\right\|_1\longrightarrow0,\qquad
+ \frac{F_N(\omega)}{N}\longrightarrow0,\qquad
+ F_N(\omega)=\int_S\left|\sum_{n=0}^{N-1}\varphi_\omega(n)^2\right|dE .
+\end{equation}
+For the first assertion use unique ergodicity on the continuous $L^1$-valued function
+$d_0$. The scalar uniform ergodic theorem follows by taking weak limits of empirical
+probabilities, which must be invariant. The vector version follows by uniform
+approximation by finite sums of continuous scalar functions times fixed vectors,
+using a partition of unity.
+
+For the second assertion $F_N$ is continuous by the $L^2$ continuity just proved.
+Changing the base site multiplies the translated wave by a unimodular factor, so
+\[
+ F_{N+M}\le F_N+F_M\circ T^N,\qquad F_N\le\pi N .
+\]
+For $\mu$-almost every phase the integrand divided by $N$ tends to zero almost
+everywhere on $S$, by Lemma~\ref{lem:means} and Theorem~\ref{thm:means} in their
+Jacobi form. Indeed their proofs need only the covariant Weyl ratios, the integrable
+diagonal density and the Wronskian identities above. The integrand divided by $N$
+is bounded by the averages of $d_n$, which converge in $L^1$ by the first assertion
+and hence are uniformly integrable for each phase.
+Thus $F_N/N\to0$ almost surely and $\int_\Omega F_N\,d\mu/N\to0$.
+For fixed $l\le N$, decompose into blocks of length $l$ and average over the $l$
+possible starting offsets. Bounding both incomplete blocks gives
+\[
+ F_N(\omega)\le 2\pi l+\frac1l\sum_{n=0}^{N-1} F_l(T^n\omega).
+\]
+Divide by $N$, let $N\to\infty$ by unique ergodicity, then let $l\to\infty$.
+This proves \eqref{eq:hullmeans}. The same bounds apply to blocks with arbitrary
+starting sites, in particular on the negative half-line.
+
+\emph{Resolvents with varying phase.}
+Fix $\omega_j\to\omega$, $T_j\to\infty$, $a>0$, $\delta_j=a/T_j$ and $\sigma=\pm1$.
+At any fixed pair of sites,
+\[
+ G_{\omega_j}(n,l;E+i\sigma\delta_j)\longrightarrow G_\omega(n,l;E+i\sigma0)
+ \quad\text{in measure on } S .
+\]
+Indeed the spectral measures converge in total variation by the $L^2$ convergence
+of the waves and the representation formula. To see why varying heights cause
+no difficulty, for a positive finite measure $\lambda$ write $F(z)=\int(x-z)^{-1}d\lambda(x)$.
+The positive harmonic function $H(z)=\operatorname{Re}\sqrt{-iF(z)}$ dominates
+$|F(z)|^{1/2}/\sqrt2$. For $\delta>0$, $H(z+i\delta)$ is bounded in the upper
+half-plane. Its Poisson formula at $i$ gives
+\[
+ \int_S |F(E+i\delta)|^{1/2}dE\le C_S H(i+i\delta)\le C_S\sqrt{\lambda(\R)} .
+\]
+Apply this to the positive and negative parts of the real measure difference,
+then take the boundary limit for the fixed measure. The lower half-plane follows by
+conjugation.
+
+Take $f$ supported in $[-K,K]$. From any subsequence choose a further subsequence
+on which the preceding convergence and the fixed-site wave convergence hold almost
+everywhere for all sites. By \eqref{eq:hullmeans} and another diagonal selection we
+can require, for almost every $E\in S$ and each rational $r>0$,
+\[
+ \delta_j\sum_{K<n\le K+r/\delta_j} C_j(n)
+ \longrightarrow r\operatorname{diag}(m,-m)
+\]
+and likewise for $-K-r/\delta_j\le n<-K$, where $C_j$ is the matrix of
+Lemma~\ref{lem:frame} formed with $\varphi_j$. Indeed each limit holds in $L^1(S)$
+before selection. The positive first diagonal sums are monotone in $r$, and their
+increments dominate all other increments. Thus both convergences are uniform on
+compact $r$-intervals at each such energy.
+
+For $\sigma=1$ put $u_j=(J_{\omega_j}-E-i\delta_j)^{-1}f$ and
+$c_+=\langle\varphi_\omega,f\rangle$, $c_-=\langle\overline{\varphi_\omega},f\rangle$.
+The initial frame coefficients at $K$ and $-K-1$ tend to $(ic_+,0)$ and $(0,ic_-)$
+by fixed-site convergence. Moreover
+$\delta_j\|u_j\|^2=\operatorname{Im}\langle f,u_j\rangle$ stays bounded
+by convergence on the finite support of $f$.
+The proof of Lemma~\ref{lem:averaging} therefore applies on each bounded interval
+in the scaled coordinate. Its compactness estimate uses the bound just given and
+the increments of the diagonal sums, and the limiting integral equation uses only
+the convergence of the matrix sums, whose total variations on $[0,R]$
+are bounded by twice the diagonal sums there.
+The two limiting frames are $(ic_+e^{-mr},0)$ and $(0,ic_-e^{-mr})$.
+Consequently for any bounded continuous $0\le h\le1$ and $R>0$,
+\[
+ \delta_j\sum_{K<n\le K+R/\delta_j}|u_j(n)|^2 h(n/T_j)
+ \longrightarrow |c_+|^2\int_0^R m e^{-2mr}h(r/a)\,dr .
+\]
+Indeed the uniform frame error multiplies a bounded diagonal sum, and the latter
+converges against continuous weights. On the left use $c_-$ and $h(-r/a)$.
+For $\sigma=-1$ apply conjugation to the formula for $\bar f$ and reverse the sign
+of the scaled position. This exchanges the two half-lines.
+
+\emph{Passage to individual times.}
+Use \eqref{eq:plancherel} with $T_j,\omega_j$ and denote the energy integrand by
+$I_j(h,E)$. Discard all sites outside the two finite sums above, then let $R\to\infty$.
+For either sign, substituting $r=avs$ gives the lower bound
+\[
+ \liminf_j I_j(h,E)\ge
+ \sum_{\tau=\pm1}\frac{|c_\tau|^2}{2\pi}
+    \int_0^\infty e^{-2as}h(\tau sv)\,ds\qquad\text{a.e. on } S .
+\]
+For $h$ and $1-h$ the integrals of the two right sides add to $\|f\|^2/(2a)$
+by unitarity, exactly the sum of the integrals on the left before taking limits.
+Fatou's lemma thus gives convergence of the integrals for $h$, with no tail
+estimate. The limit is independent of the extracted subsequence, so for the original
+sequence we have the exponential averages in the proof of Theorem~\ref{thm:velocity}
+with $\mathcal V_\omega$ at the limiting phase. This holds for each $a>0$
+separately, and extends by density to all $f$.
+
+The remaining steps of that proof are uniform along this sequence. For smooth
+compactly supported $h$, the Lipschitz constant for the functions $F_{T_j}$ there is
+at most $2\|a\|_\infty\|h'\|_\infty\|f\|^2$, with $\|a\|_\infty$ the hopping bound.
+Concentration at $s=1$, polarization and application to $|h|^2$ give the strong
+limit $h(\mathcal V_\omega)$. For the position cutoff at $RT_j$ the limsup of the
+error in the averaged current is at most $C R^{-1/2}\|f\|$, by the same commutator
+estimate depending only on the hopping bound and the cutoff. Letting $R\to\infty$
+gives the current limit $\mathcal V_\omega f$. The position identity adds only
+$Xf/(\sigma T_j)$ on $D(X)$. Strong continuity of $\mathcal V_\omega$ and compactness
+of $\Omega$ now give the asserted uniformity, and $v>0$ almost everywhere gives
+the kernel assertion.
+
+\emph{The homogeneous case.}
+Let $J$ be reflectionless on its homogeneous spectrum $S$. By the theorem of
+Sodin and Yuditskii \cite{SY97}, as stated in \cite[Theorem~1.3 and the paragraph
+following (1.10)]{Yu10}, its coefficients are almost periodic.
+The uniform translation hull is compact and uniquely ergodic: it is the completion
+of the translates, with their translation-invariant distance, hence a compact
+abelian group with a dense cyclic subgroup. Thus the shift is minimal and
+invariance under the generator implies invariance under the group. The spectrum is constant by norm convergence.
+The Wronskian bound $1/a(n)\le d_n+d_{n+1}$ gives $a(n)\ge |S|/(2\pi)$
+by integration, even using only that the absolutely continuous masses are at most one.
+Reflectionlessness passes to the hull. Indeed the bounded harmonic functions
+$\arg g_n(z)$ converge in the upper half-plane along any converging sequence of
+translates. Their boundary functions therefore converge weak-star in $L^\infty$
+by uniqueness of Poisson extension, preserving the value $\pi/2$ on $S$.
+Finally Gesztesy and Zinchenko \cite[Definition~2.2, Hypothesis~2.3 and Theorem~2.4]{GZ08}
+give purely absolutely continuous spectrum for each hull member: $S$ has no isolated
+points and there are no eigenvalues outside $S$. This verifies all the hypotheses.
+
+\emph{The almost Mathieu case.}
+Irrational rotation of the circle is minimal and uniquely ergodic. For
+$0<|\lambda|<1$ Avila \cite[Main Theorem]{Av08} gives purely absolutely continuous
+spectrum at every phase. The case $\lambda=0$ is free.

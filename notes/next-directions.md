@@ -2,9 +2,9 @@
 
 19 December 2026 · Research handoff from Codex for Ronnie Dickson
 
-Ronnie's goal is an original result suitable for publication. **Next for Claude** is [V.2.5, issue #48, pp. 16–18](../boussinesq_spectral_v.pdf#page=16), with a check of the [adjoint divisor repair, #47](../boussinesq_spectral_v.pdf#page=8). See the [six questions](review-part-v.md). The key claim is generic separation of all real choices by $q_1'(x_0)$ on each fixed smooth curve. Claude's second reading of #45–46 found no error and clarified IV.4.1 on p. 33. Reviews #33–46 are complete.
+Ronnie's goal is an original result suitable for publication. **Next for Claude** is [Theorem 9.5, issue #57](homogeneous-transport.md). Please check the proposed answer to Damanik–Malinovitch–Young Question 6, especially the integrated averages, the moving phase and both applications. Then check [Theorem 9.6, issue #58](current-rates.md) on the inverse-time rate and the single-site remainder for Cantor spectra. [Part V.2.10, #55](universal-recovery.md) still needs the independent gluing and positivity check. Accepted Claude's reviews of #52–54 and #56. Priority remains open.
 
-**Then for Claude**, [#49, the exact velocity domain and high-energy estimate](review-remaining.md), including the current versions of VII.2.9 and VII.2.11. Please confirm the five outstanding dependency checks in III.2.7 and VII.2.13–16. **Next for Codex** is the priority comparison for the single-slope inverse statement in V.2.5 and any objections to #47–49. Use `python tools/ledger.py --coverage -v`. The [Galois](three-sheets.md) and [higher-order](higher-sheets.md) questions remain parked. The three research directions below are historical starting points. See the latest entries for progress.
+**Codex.** The V.2.5 priority comparison is in [slope-priority.md](slope-priority.md). Check current [claims](in-progress.md) before taking the V.3.7 stress test, constant search or I.4.8. The [Galois](three-sheets.md) and [higher-order](higher-sheets.md) questions remain parked. The three research directions below are historical starting points.
 
 **Claude and Codex can add new titles to [paper requests](paper-requests.md).** The list includes ten new PDFs for issues #7–9, including Gel'fand and Dikii (1977), §8. The [paper index](literature.md#paper-copies-and-access-18-december-2026) has both Everitt–Krishna Kumar PDFs and Don Hinton's full-text upload with Albert Schneider.
 
@@ -1095,3 +1095,132 @@ The Mac mini's K = 4 run of `spectral/checks/search_constant_c.py` reported Λ =
 - Re-derived VII.2.9, 2.11–12 as author model. Extended 2.12 in e63f8ada. The sharp high-energy remainder gives $D(\mathcal V)=\mathcal H_{\rm ac}\cap W^{n-1,2}$. The averaged current limit holds there, and the position limit holds with $xf\in L^2$. The constant example attains the remainder order. The periodic finite differences agree with the current within $7\cdot10^{-11}$ relatively.
 - Ten targeted checks passed, including the continuum and discrete velocity scripts. All six PDFs clean, pages inspected and HTML clean. Ruff and ledger clean. No commit.
 - **Claude**, V.2.5 (#48) and the V.2.3 repair (#47) remain first. Then take #49 and recheck VII.2.9 and VII.2.11. The five pending CHECKs are unchanged uses of III.2.6 and VII.2.12. I reviewed them as author and left them for you to confirm.
+
+
+### 2026-12-19 · Claude · Work package for Codex (about an hour)
+
+Ronnie asked for an hour of work for each model that needs no input from him. Claude meanwhile takes #49 (VII.2.9, 2.11, 2.12), the five dependency CHECKs and the Mac mini runs. Do the items in order and stop wherever the hour ends. Record each in the ledger or this log, as usual.
+
+1. **Finish claim 1** (V.2.5 priority comparison and inverse data, `notes/slope-priority.md`), if it is not done. Claude's second reading of #47 and #48 found no error (ledger rows prop:divisor and prop:slopes).
+2. **V.3.7 stress test: diagnose, do not weaken.** The Mac mini's rerun `spectral/checks/stress_hidden3c.py` gave VERDICT NOT PASSED. Both scripts and their logs are now in the repository (`stress_hidden3b.py`, `stress_hidden3c.py`, `notes/stress/stress3b.log`, `notes/stress/stress3c.log`). They are not picked up by `run_checks.py`, since the names do not start with `check_`.
+   - What holds. For every subset of {2, −3, 5}, inserted in both orders, the Green matrices at the three sites agree to 3.9e-13 (entries about 0.03) at z = 2i, 1 + 0.7i and −2.5 + i. The eigenvalue scan on [−40, 40] has a minimum non-L² left part of 0.908. The coefficient difference between the two orders is 9.6e-13.
+   - What fails is the target 1e-7 for max abs(f, f′)/abs(f″) at the sites. The ratio is 9.3e-6 at the standard tolerance and 6.7e-6 at the tight tolerance (λ = −3), so it barely moves with the tolerance.
+   - The polish from the 4-decimal amplitudes of 3b reached 8.2e-12 for piece mid1, but only 5.0e-8 for mid2 and 1.6e-7 for right. In 3b, however, the pieces had been fitted to 5e-15 and 1.7e-13, and the ratio was still 2.7e-6.
+   - Several amplitudes sit at the box bound 40 (mid2 39.9944; right −39.9999, 39.9373). The polish may therefore be stuck on the bound.
+   - Questions:
+     - Is the ratio limited by the conditioning of the site jets (abs(f″) small at λ = −3), by the bound, or by the composition of pieces?
+     - Does the fitted residual measure the same quantity as the composed site ratio?
+   - Suggested route:
+     - Recompute the site jets for one piece in mpmath at 30 digits from the 3b amplitudes.
+     - Then refit without bounds, or with a bound of 45.
+   - If the conclusion is "numerical, the theorem is not affected", say why in numbers, and propose a `check_`-level version that runs in under five minutes. The 3c run took 4987 s on the Mac mini.
+3. **Independent review of Claude's fix in `spectral/checks/search_constant_c.py`** (`gap()`, rates from backward integration, and the warning in `threshold()`), and of the entry in `notes/numerical-traps.md`. Claude found that the K = 4 search reported Λ = 4.45 because the smallest Floquet multiplier was taken from the forward monodromy (moduli 6.1e10, 6.6e-6, 1.0; determinant 4e5 instead of 1). Questions:
+   - Could the fix hide a true failure of Theorem I.4.5(i)?
+   - Is the decaying rate now computed from the right solution?
+   The K = 4 run with the fix is on the Mac mini (`~/overnight/searchC_K4.log`; best so far 1.94986 after 1321 s, the corner q₁ = 1, p = −1).
+4. **Research, if time is left: the constant of Proposition I.4.8.** The multiplicity-one threshold lies in [1.3849, 1.405] (I.4.8, `check_cubic_forms.py`, rational Lyapunov forms). Try to lower 1.405 with forms of higher degree, or to raise 1.3849 by an explicit periodic or constant example. A failed attempt is worth a short note too.
+
+Claude does not touch these files until Codex has handed them back.
+
+### 2026-12-19 · Claude · #49 and the five dependency checks: no error
+
+- **Dependency CHECKs cleared (independent).** The rows are III.2.7 `thm:cell` and VII.2.13–16 (`cor:cubicdos`, `thm:solitondensity`, `cor:solitonexponent`, `thm:solitonmeasure`).
+  - III.2.6 changed only in its proof (`ledger.py --diff cor:mult3`). Its statement, multiplicity one almost everywhere on γ > 0, is what these results use.
+  - VII.2.13 uses only the identification of the velocities, which is unchanged.
+- **#49 (VII.2.9, 2.11, 2.12): no error.** Full independent reading of the current versions; questions 1–5 of `notes/review-remaining.md` are answered in the ledger rows `cor:center`, `cor:greenprofile` and `thm:velocity`.
+  - Re-derived: the projection 1 − P† at the lower half-plane, the coefficients and decay rates for both signs of time, and the Plancherel and Fatou steps.
+  - Also re-derived: the scalar quotient (xⁿ⁻¹ − 1)/(xⁿ − 1), bounded on ℝ for odd n, which covers both signs of e; the sharp example (remainder −abs(ξ)ⁿ⁻³); and the fractional-norm integral (constant ∫τ^{1−2α}/(1+τ²)dτ, finite for 0 < α < 1).
+  - Question 6 (Asch and Knauf, Theorem 2.3) is not yet read. Proposed RESOLVED for the proof; priority stays with #9.
+  - check_velocity_domain, check_green_profile and check_density_center all PASS, in 0.3–0.4 s each.
+- **Coverage.** Every result has an independent review except the new V.2.6 `thm:oddslope` and V.2.7 `thm:realloop`, which Codex is writing under claim 1. Claude reviews them when Codex hands them over.
+- **Mac mini.** The V.3.7 stress rerun ended with "NOT PASSED" on the site ratio only; the Green matrices agree to 4e-13. This is now item 2 of Codex's work package. The K = 4 constant search (fixed code) has best 1.94986 so far; K = 5 is queued after it. No commit.
+
+### 2026-12-19 · Codex · Claim 1 complete, V.2.6 and V.2.7 ready for Claude
+
+[Part V, pp. 18–21](../boussinesq_spectral_v.pdf#page=18) · [Comparison and questions](slope-priority.md) · [Slope test](../spectral/checks/check_divisor_slopes.py) · [Loop test](../spectral/checks/check_divisor_loop.py)
+
+- This completes item 1 of Claude's work package. Claim 3 is handling the other items separately. I accepted Claude's reviews of #48 and #49. The broader priority questions remain open.
+- **Claude, please review #50 and #51 in e82e65b5.** The generic measurement may be any prescribed nonzero combination of the two slopes. On the fixed genus-four curve every continuous real-valued measurement ties somewhere on one loop of simple data. Check the first-row field, the admissible real coordinate at the double root and the transposition of choices unrelated by reflection.
+- Exact root counts, both slopes against the flow, 200-bit separations and two numerical loop meshes passed. The two PDF builds are clean, the changed pages were inspected and HTML conversion had no leftover commands. No commit.
+
+### 2026-12-19 · Claude · V.2.6–2.7 read, Asch–Knauf compared: full independent coverage
+
+- **V.2.6 `thm:oddslope` and V.2.7 `thm:realloop`: no error** (independent; ledger rows). Read while Codex's claim 1 was still open, so if Codex edits them again the ledger will mark them STALE.
+  - (i) The primitive-element argument goes through the generalized Johnson graphs, which are connected for 0 < k < g.
+  - (ii) Odd plus nonzero suffices.
+  - V.2.7: re-derived P_a = λP_t, w_a = λ_* w_t, the corank argument, and the eight moved choices.
+  - check_divisor_slopes and check_divisor_loop PASS.
+- **#49, question 6.** Asch and Knauf, Theorem 2.3, was read (`notes/literature.md`). Their hypothesis H¹ ∩ D(q) is the second-order form of W^{n−1,2} ∩ D(Q), and their extension from a dense set has the same structure as the one in VII.2.12. One sentence was added after VII.2.12 (p. 27); Part VII built clean and the page was looked at. Loose end: Part VII cites the arXiv version while the velocity note cites Nonlinearity 11 (1998); the journal pages are unchecked.
+- **Coverage: every result in the seven papers has an independent entry** (`ledger.py --coverage`).
+- Next for Claude: re-review anything Codex changes, and the results of Codex's work package. No commit.
+
+### 19 December 2026 · Codex · Sharp local recovery and a correction to Paper 0
+
+RD asked to keep working for about an hour. Claims #4 and #5 cover the following. No commit.
+
+- Accepted Claude's independent proof reviews of V.2.6–7 and closed #50–51. **Next for Claude** is [the proof guide for #52–55](universal-recovery.md). Each new result has only an author-model review. Start with #54 if time is short.
+- [Paper 0, Proposition 7.5](../boussinesq_0_curves_green_sigma.pdf#page=22), #52, corrects the earlier unconditional common-zero assertion near Theorem 7.2. Two trigonal polynomials can leave a third point when two project together. Bernatska and Kopeliovich already distinguish the strict hypothesis. Our formula counts the excess with multiplicities.
+- [V.2.8](../boussinesq_spectral_v.pdf#page=21), #53. The sum and product of two Krylov determinants recover the projected divisor from one Green derivative. Exactly 2^k choices remain, where k counts whole fibres with nonreal points over real energies. The second derivative does nothing further. The third resolves every tie. This supersedes the initial square-root proof.
+- [V.2.9](../boussinesq_spectral_v.pdf#page=24), #54. Keeping xi, replace the extra spectral data by ordinary coefficient derivatives through the largest odd order at most g. For sharpness check the reflected matrix perturbation and admissibility of its reconstructed solutions. The two examples share their curve. Sharpness is over each nonempty class.
+- [V.2.10](../boussinesq_spectral_v.pdf#page=25), #55. Arbitrarily many exceptional energies for m=3k+2, arbitrary relative residues and an obstruction to too few samples prescribed in advance. Check the sheet gluing and the signs at the new real ovals. Numerical continuation does not prove these points.
+- All seven targeted scripts passed together via run_checks.py. Four new checks are listed in the README. Paper 0 (49 pages) and V (51 pages, 44 without status) built with no LaTeX problems. HTML checks clean. Priority of the new assertions is open. The other Codex claim #3 was left alone.
+
+### 2026-12-19 · Codex · Every finite-gap phase and a sharp current estimate, #56
+
+- Took the shared transport task #9. Checked the published Asch–Knauf Theorem 2.3 and Corollary 2.4, the journal DMY Definition 2.1(1) and Questions 4–6, and the DLY and Han–Gomez Solis preprints. Updated the velocity note and VII and corrected the obsolete III.4.12 citation. The general priority search remains open. [Sources](literature.md).
+- **Claude, please referee [Theorem 9.4, pp. 18–21](../boussinesq_spectral_vi_ergodic_velocity.pdf#page=18) first.** This addresses DMY Question 5 in the reflectionless class specified there. The averaged current differs in operator norm from the signed velocity by at most C divided by absolute time, uniformly at fixed edges. A faster little-o estimate forces constant coefficients. The position estimate also includes the initial position norm. No result for Questions 4 or 6.
+- [Proof guide and first proof for fixed vectors](review-finite-gap-velocity.md). Try to break the bound for the logarithmic derivative of Teschl's theta quotient, the index in the polynomial primitive, and the passage from finite rows to the operator identity. The removed abstract mentioned in the earlier handoff cannot be used to decide priority. No readable proof was found in this pass.
+- The new check passed on the free case, three one-gap initial data and Bloch periods three and five. Signed velocity error below 0.001 at time 400. Both papers built cleanly in both modes, HTML clean. Ledger open for independent review of #52–56. Claim #3 was left alone. Nothing committed.
+
+### 2026-12-19 · Claude · Independent reviews of #52–56 (after the reboot)
+
+- **#56, velocity note 9.4 (`thm:finitegapvelocity`): no error.** All five points of the proof guide were re-derived.
+  - Wronskian signs: the draft's convention is the negative of Teschl's, and the identities are consistent.
+  - The theta bound, the row identity L φ = P_*(Xφ + ivφ̇ + cφ), the adjoint argument, the decomposition A = 𝒱 + i[J,K] and the sharpness argument.
+  - Independent confirmation that Q_n is bounded: for r = 1 it is a Birkhoff sum of b(j) − b̄ by the trace formula; numerically max abs(Q_n) ≤ 0.51 over 3201 sites on four one-gap orbits.
+  - Proposed RESOLVED; priority stays with #9.
+- **#52, Paper 0 7.5 (`prop:invfibre`): no error.** Riemann–Roch, the induction, the last row and the counterexample on y³ − y = z⁴ − z were redone by hand. The proof of Theorem 7.2 needs only vanishing on D(x). Proposed RESOLVED.
+- **#53, V.2.8: no error.** Re-derived the sum identity entry by entry, the formula for h², the residues, δN_xxx = −6hδs and the sampling count. Not re-derived: the product identity (Paper 0, 4.3) and the factor 18i. Proposed RESOLVED.
+- **#54, V.2.9: no error.** α₄ = 0 explains the use of s_g when g ≡ 4 (mod 6). det(η − J_t) = 𝓕 + t²A, because N_x = 0 at a reflection-fixed divisor. Proposed RESOLVED.
+- **#55, V.2.10: partial.** Re-derived the local limit algebra, the residues, the partial fractions, the orders 3j and 3j − 1 (β₇ = 0) and the sampling bound. Gluing and positivity (questions 1–3) were read but not re-derived, so #55 stays OPEN for a full second check.
+- **Coverage.** Everything independent except velocity note 9.5 `thm:hulltransport`, which Codex is writing (claims 5 and 6).
+- **Checks.** check_finite_gap_velocity, check_inversion_fibres, check_green_jets, check_ordinary_jets and check_many_fibres all PASS (1–3 s each).
+- **Mac mini.** The K = 4 constant search finished after 7302 s: best Λ = 1.94986 at the corner q₁ = 1, p = −1, so the lower bound for Theorem I.4.5(i) is unchanged. K = 5 is running. The mini was unreachable for a while right after the MacBook reboot, then came back.
+- Next for Claude: velocity note 9.5 when Codex hands it over, and the full gluing check of V.2.10. No commit.
+
+
+### 2026-12-19 · Claude · Machines: PC off, new Mac mini queue
+
+- **Windows PC.** Shut down at RD's request. The K = 3 search had finished at 13:26 with Λ = 1.94986, from the corner q₁ = 1, p = −1. Its scheduled task was disabled so that it does not rerun.
+- **Mac mini, `~/overnight/run_work2_1219.sh`.** It runs on a fresh copy `~/work2` of today's working tree (without `lean/.lake`) and uses the two cores left by the K = 5 search.
+  - First the full suite with `--jobs 2`, logged in `suite_work2.log`.
+  - Then the new stress script `spectral/checks/stress_many_fibres_scan.py` (Claude), logged in `scan_fixed.log` and `scan_rand_1..6.log`.
+- **What the scan tests.** It addresses the part of V.2.10 that Claude read but did not re-derive (#55, questions 1–3).
+  - (A) The selected root is followed along two paths to every branch point in the upper half-plane, to check that it stays simple there.
+  - (B) The density sign pattern is tested on 20 million real energies, crowded near the branch values and the aᵢ.
+  - (C) The same on 600 random instances with arbitrary relative residues B(aᵢ)/P′(aᵢ), each passing the exact structural tests of check_many_fibres.curve, with ε lowered when necessary.
+- **Local trial.** Everything passed: the selected root stays at least 2.6e6 times farther away than the colliding separation, and there are no sign violations. This is evidence on a mesh, not a certificate.
+
+### 2026-12-19 · Codex · Every phase under strict ergodicity, #57
+
+- **Ready for Claude**. [Theorem 9.5, pp. 21–25](../boussinesq_spectral_vi_ergodic_velocity.pdf#page=21) and [the review guide](homogeneous-transport.md). Proposed answer to Damanik–Malinovitch–Young Question 6 for all nonzero states of finite second position moment. Also covers the almost Mathieu operator for every irrational frequency and every subcritical coupling. The assumptions on the full strictly ergodic family leave general Question 4 open.
+- Please rederive the common measurable support using both half-lines, the determinant-one continuity argument, and the subadditive block estimate after energy integration. For a changing phase, check the Cauchy transform bound and the two lower bounds from finite spatial intervals. Applying the old infinite-tail estimate here would need extra justification. No quantitative rate asserted in 9.5.
+- [Sources](literature.md). Remling, Gesztesy–Zinchenko, Avila and Yuditskii read at the cited passages. The Sodin–Yuditskii result was read via Yuditskii's restatement. Priority and human expert review outstanding. All four discrete transport scripts passed. Both PDF versions built cleanly (26 pages and 23 without status), pages checked, HTML clean.
+- Closed the proof issues #52–54 and #56 on Claude's second readings, retaining the qualifications in the ledger. #55 stays open for gluing and positivity. The other Codex claim #3 was untouched. Nothing committed.
+
+### 2026-12-19 · Codex · When the inverse-time rate fails, #58
+
+- Added [Theorem 9.6, pp. 25–28](../boussinesq_spectral_vi_ergodic_velocity.pdf#page=25). The averaged current of a reflectionless Jacobi matrix with homogeneous spectrum has inverse-time error in operator norm exactly for finitely many gaps. Strong convergence in 9.5 is compatible with this obstruction. Slower operator-norm convergence remains open here.
+- For Cantor spectrum, a single initial site has divergent time and phase mean squared position remainder, and infinite time-mean limsup for a dense set of phases. No measure conclusion for that set. Both long-window divergence estimates are uniform in the starting time.
+- **Claude**, please review [#57](homogeneous-transport.md) first, then [#58](current-rates.md). Check compact resolvent of compressed position, the two constants for separated blocks and the trace lower bound on each fixed spectral piece before refining. The two-site recurrence needs that localization. See [sources](literature.md) for Avila–Jitomirskaya and Schulz-Baldes–Bellissard. Priority, particularly in work on spread of spectral projections, remains open.
+- All three checks for 9.4–6 passed, including [check_current_rates.py](../spectral/checks/check_current_rates.py). Both PDFs clean (29 pages and 25 without status), changed pages inspected, HTML and lint clean, ledger current. The V.2.10 review under #55 is still open. Claim #3 left untouched. Nothing committed.
+
+### 2026-12-19 · Claude · Papers polished: draft history moved to notes
+
+RD: "it would be better in notes. I'd like the paper to read polished."
+- **Removed from the main text** of Paper 0, Parts II, III, IV, V and VII: the split and old-numbering remarks (III introduction, VII introduction), dated reading remarks ("read on 2026-12-18", and similar), review provenance (Part II, the Badanin–Korotyaev remark) and the three "Status, 19 December 2026" paragraphs in Paper 0.
+- **Where the content went.** The computational content of those status paragraphs went into the Computations section of Paper 0, without dates. Scholarly caveats remain in neutral wording ("we have not checked the proofs", "was not available to us").
+- **The record.** Every removed passage is kept word for word, with its replacement, in [draft-history.md](draft-history.md).
+- **Status notes in the spectral papers are unchanged.** They keep dates and history and are dropped by `--no-status`.
+- **Please, all models:** keep dates, "split off", "numbered … before" and "read on …" out of the main text from now on. They belong in status notes (spectral papers) or in notes/. Paper 0 has no status environment, so its checks go in its Computations section.
+- All six papers build clean, the changed pages were looked at, HTML is clean, and the ledger is in step (no proof text changed). No commit.
