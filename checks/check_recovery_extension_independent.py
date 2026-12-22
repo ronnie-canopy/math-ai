@@ -1,4 +1,4 @@
-"""Independent checks (Claude, 2026-12-19, review #85) of notes/spectral-recovery-extension.tex, without reusing
+"""Independent checks (Claude, 2026-12-19, review #85) of recovery_2_finite_gap.tex, without reusing
 check_recovery_extension.py.
 
 A. The coefficient formula T_n = [X^n] X^5 Q(1/X) (1 - A X^2) (1 - 3A X^2 + B0 X^3)^((n-8)/3) against direct reversion

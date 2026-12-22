@@ -1,4 +1,4 @@
-"""Exact tests for notes/spectral-recovery-extension.tex.
+"""Exact tests for recovery_2_finite_gap.tex.
 
 Compute the change of parameter by coefficient extraction, then test the
 elimination including both exceptional cases. Independently revert each

@@ -341,3 +341,56 @@ $m_*(q_1)\ge0$ implies multiplicity one for bounded coefficients that are not pe
 solutions, which is not controlled in general. Theorem~I.\ref{I-thm:nonpositive} proves it under the pointwise condition
 $q_1\le0$.
 ```
+
+## 20 December 2026 · Bernatska–Skrypnyk comment before referee corrections, #94
+
+Archived claims from Claude's draft. The phase component count does not enumerate solutions. The second family needs the separate proof in Paper 0, Proposition 11.1. The unqualified necessity claim exceeded the proof for a single orbit.
+
+```tex
+The last paragraph of \cite{BS} asks for curves on which the Boussinesq equation has more than one real-valued solution.
+By Proposition~\ref{prop:count} this happens exactly when $V$ has a compact oval ($r\ge2$), and there are then
+$2^{r-1}$ real subspaces.
+
+With $h_2$ free the same count gives $3N$ compact ovals, and that is attained for every $N$, by an explicit
+Harnack-type construction we can supply. The same obstruction holds for the $(3,3N+2)$-curves of \cite[Remark 5]{BS} with
+$h_1=0$. There the count above gives $3N+1$, and a further argument-principle step excludes equality; we can send the
+proof.
+
+\begin{corollary}
+With the normalization of \cite[(55)]{BS}, and of \cite[Remark 5]{BS} with $h_1=0$, every real subspace on which the
+$\wp_{i,j}$ are real meets $\Sigma$. This explains why all the real solutions computed in \cite{BS} have singular points.
+Bounded real solutions on nonsingular trigonal curves need $h_2\ne0$, respectively $h_1\ne0$.
+\end{corollary}
+
+```
+
+## 20 December 2026 · Codex · Comment Proposition 3 and Paper 0 attribution
+
+Replaced the single-case sharpness paragraph by a construction for every N. The earlier quartic is still checked by both scripts.
+
+```tex
+For $N=1$ the bound is attained by $w^3=(2-z)w+z^4-3z^2+2$. Here $D$ is squarefree, and Sturm's rule gives
+four real roots, one in each of $(-2,-3/2)$, $(-1/2,0)$, $(1/2,1)$ and $(10/7,3/2)$.
+Since $T=(z^2-1)(z^2-2)$ is positive at all four roots, both three-root intervals give ovals.
+```
+
+Paper 0, previous two paragraphs on the dual divisor and Jacobi inversion. Condensed to make room for the separating determinants and the journal comparison. The citation to He now records the removal of the Zenodo record.
+
+```tex
+\item A differential with divisor $\Dd+\Dd^*-2P_\infty$ defines the dual Baker--Akhiezer function. For a smooth curve of any genus and a nonspecial divisor $\Dd$ of poles, Cherednik \cite[Proposition~2.2]{Ch78} constructs the unique nonspecial divisor $\Dd^*$ and differential $\omega$ with divisor $\Dd+\Dd^*-2P_\infty$, normalized at $P_\infty$, and the dual function with poles $\Dd^*$. The product of the two functions times $\omega$ is then a differential that is holomorphic except at $P_\infty$, and its zeros are those of the two functions; he uses its expansion at $P_\infty$ to compute the coefficients of the operators \cite[Theorem~2.3, Lemma~2.7]{Ch78}, and remarks that this result refines the relation of Burchnall and Chaundy between adjoint commutative rings. So Theorem~\ref{thm:diff}(ii) is, in substance, in \cite{Ch78}. Cherednik also points \cite[Remark~1.8(3)]{Ch78} to Gelfand and Dickey \cite{GD77}, whose Theorem~6 is a closed linear system for the jets of the formal resolvent kernel on the diagonal (the counterpart of $E_1=E_2=0$ here); for second-order operators they note that its equation for the diagonal is most easily obtained by regarding the diagonal as a product of two solutions, and for first-order matrix operators they write it as the matrix of products of a solution and a solution of the adjoint equation \cite[Section~8]{GD77}. This is the formal counterpart of Theorem~\ref{thm:green}. Krichever \cite{Kr77}, Dubrovin \cite{Du81} and Krichever and Shiota (arXiv:1111.0164, Section 3, who credit the dual function to \cite{Ch78}) were read for the same question and contain no statement about the Green's function. The same differential is used in the theory of the Kadomtsev--Petviashvili (KP) equation; see \cite[(3.3) and (3.22)]{DN}. What Theorems~\ref{thm:green} and~\ref{thm:diff} add is that this differential, for bounded coefficients and on the sheets of $A$, is the diagonal Green's function on $L^2(\R)$, and that its numerator is the $(1,p)$ entry of $\adj(y-J)$.
+\item Buchstaber, Enolskii and Leykin \cite{BEL00} treat trigonal curves of both types, $m=3n+1$ and $m=3n+2$ in our notation. From the curve alone, they attach to each point of the Jacobian three polynomials of weights $2g$, $2g+1$ and $2g+2$, whose coefficients are the functions $\wp_{1k}$, $\wp_{2k}$ and their derivatives; the first two solve the Jacobi inversion problem for generic divisors \cite[Theorem 4.1]{BEL00}. They show that $2\wp_{11}$ satisfies the Boussinesq equation \cite[(5.1)]{BEL00}, and state without formulas that the relations of higher weight lead to the Boussinesq hierarchy. So the formulas for $F_m$, $G_m$ and $q_1$ in Theorem~\ref{thm:sigma} are known results, once $Fy+\alpha$ is identified with the first of these polynomials. What we add is this identification, which goes through the Green's function. Later forms of the inversion formulas are in \cite{EEMOP,BEGO,BL}; \cite{BL} also treats plane curves with one point at infinity in general. For curves of type $(3,3N+1)$, Bernatska and Skrypnyk \cite{BS} integrate the Boussinesq hierarchy in terms of these $\wp$-functions.
+```
+
+## 20 December 2026 · Codex · Paper 0 before the arbitrary-order formulas
+
+Replaced in the introduction and Sections 7 and 12 when the first two questions about higher orders were answered.
+
+```tex
+\item The coefficients of the expansion are $\partial_x\partial_{t_m}\log\tau$, and on a nonsingular curve $Fy+\alpha$ is the first Jacobi inversion function, with coefficients $\wp_{1k}$. Every flow of the hierarchy is a straight line on the Jacobian, and the solutions are second logarithmic derivatives of $\sigma$ along explicitly given directions (Theorem~\ref{thm:hier}). For coprime orders on a smooth curve, the common zeros of the first row of $\adj(y-J)$ give the divisor, and the coefficients of $L_p$ are read off from the expansion of the Green's differential at $P_\infty$ through the pair $(\psi_x/\psi,\psi\psi^*)$; for $p=4$ they are polynomials in the $\wp_{1k}$ and their $x$-derivatives (Propositions~\ref{prop:anyp} and~\ref{prop:higher}). Proposition~\ref{prop:invfibre} counts the extra common zeros when the last polynomial in order of increasing weight is omitted.
+
+\emph{Why a closed system for $p\ge4$ is harder.} For $p=3$ the rank-one condition on $\adj(y-J)$ closes on two functions, $f$ and its companion $h$, through quadratic equations (Theorem~\ref{thm:nonlin}). For $p\ge4$ the first row has $p$ entries, and (i) expresses $p-1$ of them through $M_0$, $r$ and their derivatives. The pair $(r,f)$ closes, but $r$ can have poles on $\Dd(x)$, the zeros of $\psi$. Polynomial equations come from the vanishing of the $2\times2$ minors of the rank-one matrix $\adj(y-J)$; there are $\binom p2^2$ of them, and we have not found the counterpart of the reduction to two functions.
+
+\item Two generalizations. For $p\ge4$ Proposition~\ref{prop:higher} gives a closed system for $f=\psi\psi^*$ and $r=\psi_x/\psi$, but $r$ has poles on $\Dd(x)$. Is there a closed polynomial system for $f$ and $p-2$ companions, as in Theorem~\ref{thm:nonlin}, and which combinations of the entries of $\adj(y-J)$ replace $G_my-\beta_m$ in \eqref{eq:main2}? Commuting operators of order three also have spectral curves that are not planar \cite{RZ}, and Komeda, Matsutani and Previato construct sigma functions for Weierstrass curves, to which every compact Riemann surface is birational \cite{KMP}; Theorem~\ref{thm:nonlin} does not refer to a curve, so does it lead to the analogue of \eqref{eq:main1} in that case?
+```
+
+The lead-in to the N-point identity after 7.2 had read `By the theorems of Dubrovin \cite[Main Theorem]{Du20} and Zhou \cite[Theorem 1]{Z},` before the scope check of the matrix hypotheses and the proof in 12.4.

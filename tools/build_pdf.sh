@@ -2,12 +2,13 @@
 # Builds the reading copies of the papers (bsq_0_green_jacobi_inversion.pdf, bsq_1_weyl_trace.pdf, ...) from
 # their .tex sources with LaTeX (on RD's Mac: MacTeX).
 # Run from anywhere:  sh tools/build_pdf.sh [name ...]
-#   No name: builds every .tex file in the repository root. Otherwise builds the papers named (without .tex).
+#   No name: builds every .tex file in the repository root. Otherwise use repository-relative names
+#   (e.g. recovery_2_finite_gap), with or without .tex.
 #   There is one PDF per paper, NAME.pdf, and it never contains the status notes (RD, 2026-12-19): they stay in the
 #   .tex source, where tools/ledger.py reads them, and the review state is tracked in notes/review-ledger.md.
 #   The option --no-status of earlier versions is accepted and ignored.
 # Builds in tools/_build (ignored by git), prints any overfull boxes, undefined references and LaTeX warnings, and
-# copies each PDF to the repository root. Safe to run again: it overwrites its own outputs only.
+# copies each PDF next to its source. Safe to run again: it overwrites its own outputs only.
 # Stops at the first paper that fails to compile.
 # Papers that refer to each other (the six spectral Parts and the velocity note, through \externaldocument of the xr-hyper
 # package) read each other's .aux file: every such paper is first compiled once without its status options, so that
@@ -25,11 +26,16 @@ if [ $# -eq 0 ]; then
 fi
 mkdir -p "$build"
 cp "$repo"/fig_*.png "$build/" 2>/dev/null || true
+# Keep the same path that latexmk reads, including for the separate notes.
+stage_source() {
+  mkdir -p "$build/$(dirname "$1")"
+  cp "$repo/$1.tex" "$build/$1.tex"
+}
 for name in "$@"; do
   name=${name%.tex}
   if grep -q externaldocument "$repo/$name.tex"; then
     for ext in $(sed -n 's/.*\\externaldocument\[[^]]*\]{\([^}]*\)}.*/\1/p' "$repo/$name.tex") "$name"; do
-      cp "$repo/$ext.tex" "$build/"
+      stage_source "$ext"
       (cd "$build" && latexmk -pdf -interaction=nonstopmode -usepretex="$pretex" "$ext.tex" > "$ext.prepass.out" 2>&1) || true
     done
   fi
@@ -38,7 +44,7 @@ for name in "$@"; do
   name=${name%.tex}
   job="$name$suffix"
   echo "== $job"
-  cp "$repo/$name.tex" "$build/"
+  stage_source "$name"
   if [ -n "$pretex" ]; then
     (cd "$build" && latexmk -g -pdf -interaction=nonstopmode -halt-on-error -jobname="$job" -usepretex="$pretex" \
       "$name.tex" > "$job.latexmk.out" 2>&1) || { tail -40 "$build/$job.latexmk.out"; exit 1; }

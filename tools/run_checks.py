@@ -31,7 +31,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = [ROOT / "checks", ROOT / "spectral" / "checks"]
 # Scripts that take more than about five minutes on an M-series Mac (skipped with --skip-slow).
 SLOW = {"check_trace_odd.py", "check_trace_periodic.py", "check_trace_nonconstant.py", "check_divisor.py",
-        "check_background.py", "check_resolvent_coeffs.py", "check_zero_laws.py"}
+        "check_background.py", "check_zero_laws.py",
+        "check_compact_weyl_independent.py"}
 
 
 RECORD = ROOT / "notes" / "check-runs.json"

@@ -1,0 +1,355 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hmargin=0.92in,vmargin=0.86in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\re}{Re}
+
+\title{Remarks on the reality conjectures of Bernatska and Skrypnyk}
+\author{Ronnie Dickson}
+\date{December 2026}
+
+\begin{document}
+\begin{abstract}
+These remarks concern Section~VI of J.~Bernatska and T.~Skrypnyk, \emph{Classical $R$-matrices, orbit method and finite-gap
+integration of the Boussinesq hierarchy}, J.\ Math.\ Phys.\ \textbf{67} (2026), 053502 \cite{BS}. We count the translates in Conjecture~3 and distinguish a
+singularity on a real component of the Jacobian from a pole on a prescribed solution plane.
+For $(3,3N+1)$-curves the normalization $h_2=0$ in \cite[(55)]{BS} permits at most $3N-1$ compact ovals. We attain this bound for every $N$.
+Consequently every real component of the Jacobian meets the sigma divisor. With $h_2\ne0$ we give an example with a pole-free
+component. For a curve with the maximal number of ovals, both translates in Conjecture~4 are zero-free in an
+oval basis. On the first example of \cite{BS}, $V_{8R}$, we certify poles on the prescribed real plane for every
+symplectic basis with purely imaginary $a$-periods. The component count and the zero-free criterion extend to
+$(n,s)$-curves and recover the real-branch-point case of Bernatska's KdV results \cite{Be24}.
+\end{abstract}
+\maketitle
+
+\section*{Setting}
+Let $V$ be a nonsingular real curve $w^3=P(z)\,w+Q(z)$ of the family of \cite{BS}, of genus $g$, with its single point
+$\infty$ at infinity. For the $(3,3N+1)$-curves with $N\ge1$, $Q$ is monic of degree $3N+1$ with no $z^{3N}$ term and $\deg P\le2N$; the
+coefficient of $z^{2N}$ in $P$ is $h_2$, set to zero in \cite[(55)]{BS} and restored through \cite[(74)]{BS}. Let $r$ be the
+number of connected components of the real points of $V$. One of them passes through $\infty$, and the other $r-1$ are
+compact ovals in the affine plane. By Harnack's inequality $r\le g+1$. For $V_{8R}$ and $V_{2R6C}$ of \cite[Section VII]{BS}
+one finds $r=1$ and $r=2$. Write $\Lambda$ for the period lattice, $c$ for complex conjugation and $\Sigma$ for the zero set of
+$\sigma$. We use the real algebraic normalization of the differentials and of $\sigma$, with $u_1$ the coordinate of gap one.
+By Riemann's theorem, $\Sigma$ is the Abel image of the effective divisors of degree $g-1$, with base point
+$\infty$. We use the journal numbering. Journal Conjecture~4 corresponds to Conjecture~3 of arXiv:2507.19179v2.
+We write $u[K]$ for the vector of Riemann constants in Abel coordinates.
+
+\section{The number of real subspaces (Conjecture 3)}
+
+\begin{proposition}\label{prop:count}
+Modulo $\Lambda$ there are exactly $2^{r-1}$ translates $\Omega+\R^g$ on which all $\wp_{i,j}$ and $\wp_{i,j,k}$ are real,
+and exactly $2^{r-1}$ translates $\Omega+i\R^g$ on which all $\wp_{i,j}$ are real and all $\wp_{i,j,k}$ are imaginary. Each
+contains a half-period. The real translates are the connected components of the real part of the Jacobian.
+\end{proposition}
+
+\begin{proof}
+Write $v=\omega^{-1}u$ and $\tau=\omega^{-1}\omega'$ for the normalized argument and period matrix.
+The common periods of the $\wp_{i,j}$ are exactly $\Lambda$: if $d$ is one, the Hessian of $\log(\sigma(u+d)/\sigma(u))$
+vanishes, so $\theta(v+h)=e^{a^Tv+b}\theta(v)$ in normalized coordinates, and the quasi-periodicity of $\theta$ forces $h$
+into the lattice. Indeed the unit periods give $a=2\pi i k$ with $k\in\Z^g$, and the $\tau$-periods give
+$h+\tau k\in\Z^g$. Since $\overline{\sigma(u)}=\sigma(\bar u)$, reality on $d+\R^g$ means $\wp_{i,j}(d+s)=\wp_{i,j}(\bar
+d+s)$, hence $d-\bar d\in\Lambda$. On $d+i\R^g$ evenness gives $d+\bar d\in\Lambda$.
+Both arguments use analytic continuation from an open set of regular points on a totally real plane.
+Conversely these congruences give the stated reality properties by conjugation and parity. So the translates are $\tfrac12\lambda$
+with $\lambda\in\Lambda^-=\{c\lambda=-\lambda\}$, respectively $\Lambda^+$, modulo $\tfrac12(1\mp c)\Lambda$. The maps $1\pm c$
+induce isomorphisms of $\Lambda/(\Lambda^++\Lambda^-)$ onto $(1\pm c)\Lambda/2\Lambda^\pm$, so the two quotients
+$\Lambda^\pm/(1\pm c)\Lambda$ have the same order. The real translates are the components of the real Jacobian, and there are
+$2^{r-1}$ of them \cite[Proposition 3.2]{GHa}.
+\end{proof}
+
+With purely imaginary $a$-periods $\omega$ as in Conjecture~1, $\Lambda^-=\omega\Z^g$ and $(1-c)\omega'=\omega H$ with
+$H=2\re\tau$ integral. The real translates are therefore indexed by $\mathbb F_2^g/H\mathbb F_2^g$, and a set
+$\{\frac12\omega_k:k\in I\}$ of half-periods generates exactly $2^\rho$ of them, where $\rho$ is the $\mathbb F_2$-rank of
+the classes of the $e_k$, $k\in I$. For $V_{2R6C}$, \cite[(80)]{BS} gives the columns $(1,1,1)^T,(1,0,1)^T,(1,1,1)^T$ of $H$
+modulo $2$. The classes of $e_1$ and $e_3$ coincide and are nonzero, so $\rho=1$ and there are two real subspaces, as
+found in \cite{BS}; counting $|I|=2$ would give four. So in Conjecture~3, $|I|$ should be the rank $\rho$. All
+translates arise when $\rho=r-1$.
+
+Thus the answer to the question in the last paragraph of \cite{BS}, interpreted as a count of real phase
+components, is more than one exactly when $V$ has a compact oval. Individual solutions also depend on the
+initial phase within a component.
+
+In what follows a \emph{real component} means a translate of $\R^g$ in Proposition~\ref{prop:count}, modulo periods.
+
+\section{Singular points on the real subspaces}
+
+\begin{theorem}\label{thm:sing}
+\begin{enumerate}
+\item[(i)] If $r\le g$, every real component meets $\Sigma$, at points where
+$\partial_{u_1}\sigma\ne0$. So $\wp_{1,1}$ has a double pole there, and every real solution whose orbit is dense in that
+subspace is unbounded.
+\item[(ii)] If $r=g+1$, exactly one real component is free of $\Sigma$. On it all $\wp_{i,j}$ and $\wp_{i,j,k}$ are real
+analytic and bounded. So is $-3\wp_{1,1}$ along every real plane in it. On the Boussinesq $(u_1,u_2)$-planes, the constant shift in
+\cite[(74)]{BS} gives bounded real analytic solutions of the Boussinesq equation on $\R^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Real points of the Jacobian are Abel images of real effective divisors of degree $g$. Their components
+are distinguished by the parities of the numbers of points on the $r-1$ compact ovals
+\cite[Propositions 2.2 and 3.2 and their proofs]{GHa}.
+Let $s$ be the number of odd parities. If $s\le g-1$, let $\mathcal D'$ consist of one point on each of these ovals and
+$g-1-s$ points on the component through $\infty$. Then $\mathcal D'+\infty$ lies on the component and its class is in
+$\Sigma$. Start with the $(g-1)$-dimensional space of holomorphic differentials vanishing at $\infty$.
+At each step choose a new point on the prescribed oval outside the finite zero set of one nonzero remaining
+differential. Each step lowers the dimension by one. Thus no nonzero differential vanishes on $\mathcal D'+\infty$,
+and exactly one up to scale vanishes on $\mathcal D'$. By Riemann--Roch and the Riemann singularity theorem,
+the class of $\mathcal D'$ is a smooth point of $\Sigma$. Its normal is proportional to the coefficients of the differential that
+vanishes on $\mathcal D'$. That differential does not vanish at $\infty$, and $du_1$ is the only one of the $du_k$ that is
+nonzero there, so $\partial_{u_1}\sigma\ne0$. If $r\le g$ then
+$s\le r-1\le g-1$ always. Near the resulting transverse zero, $\wp_{1,1}$ takes arbitrarily large
+values at regular points. A dense orbit enters every neighbourhood of those points.
+
+If $r=g+1$ and $s=g$, a real effective divisor $\mathcal D$ in the class has an odd number of points on each of the $g$ ovals, hence
+exactly one, and none at $\infty$. It is nonspecial. If a nonzero real holomorphic differential vanished at the $g$ points,
+it would have an even number of zeros on each oval, so at least $2g>2g-2$ in all. So $\mathcal D$ is the only effective
+divisor in its class, and the class is not in $\Sigma$. The component is a compact torus, which gives the
+boundedness in (ii).
+\end{proof}
+
+For the corresponding all-phase regularity criterion for KP-II see Dubrovin and Natanzon \cite{DN}.
+
+\begin{proposition}\label{prop:h2}
+Let $V$ be a $(3,3N+1)$-curve as above with $h_2=0$. Then $V$ has at most $3N-1$ compact ovals, so $r\le g$. Equality is attained for every $N\ge1$.
+\end{proposition}
+
+\begin{proof}
+Put $S=-P$, $T=Q$ and $D=-4S^3-27T^2$. The number of ovals is locally constant among nonsingular curves of the family, as
+$D<0$ uniformly outside a fixed interval for small perturbations. Indeed there is a single real graph on each tail,
+and inside the interval the real curve varies by a proper submersion transverse to the two end fibres.
+Perturb within $h_2=0$ so that $S\ne0$ and $S,T$ are coprime. At any real zero of $D$ we have
+$D'=54T\,\partial_z(w^3+Sw-T)$ at the double root, hence $D'\ne0$ by smoothness. Where $S\ge0$ we have $D<0$, so the compact ovals lie over the set $\{S<0\}$. Let $C$ be a component of it and
+$R=T/|S|^{3/2}$ on $C$. Then $D>0$ exactly where $|R|<c_0=2/\sqrt{27}$, and $|R|\to\infty$ at the ends of $C$. Over a
+root of $D$ the double root in $w$ is $3T/(2S)$. A compact oval needs two points over a regular interior value of its projection and cannot cross a region
+with a single real root. Over a three-root interval, order the three graphs by height. The two graphs
+meeting at the left fold close up precisely when they also meet at the right fold. Thus each oval corresponds to a component $J$ of $\{|R|<c_0\}$ at whose two ends
+the same pair of roots merges, that is $R=c_0$ at both ends or $R=-c_0$ at both. So $R$ has a critical point in $J$, and,
+between two neighbouring such intervals, another one. Indeed after exiting at $c_0$ the function first
+exceeds $c_0$ and returns to a value at most $c_0$ by the next entry, so has an interior maximum.
+At $-c_0$ use a minimum. If $C$ carries $n_C\ge1$ ovals, $R$ has at least $2n_C-1$
+critical points on $C$. They are zeros of $W=2T'S-3TS'$. With $d=\deg S\le2N-1$ the leading coefficient of $W$ is
+$(6N+2-3d)$ times that of $S$, which is nonzero, so $\deg W=3N+d$. The set $\{S<0\}$ has at most $\lfloor d/2\rfloor+1$
+components. Hence the number of compact ovals is at most $\frac12\bigl(3N+d+\lfloor d/2\rfloor+1\bigr)<3N$.
+
+\emph{Sharpness.} First produce $3N-2$ separated double zeros of a discriminant. Define $\beta,\gamma$ by
+\[
+ H(t)=\beta(t^3)-t\gamma(t^3)
+ =\sum_{j=0}^{N-1}\bigl(4^{-(3j)^2}t^{3j}-4^{-(3j+1)^2}t^{3j+1}\bigr).
+\]
+For each exponent $k$ present, at $t=\pm4^{2k}$ the term of degree $k$ dominates, since the sum of the
+other magnitudes divided by its magnitude is at most $2\sum_{l\ge1}4^{-l^2}<1$.
+In increasing order of $k$ the signs alternate on the positive ray and occur in alternating pairs on the
+negative ray. This gives $2N-1$ positive and $N-1$ negative roots, exhausting the degree. Thus all are simple,
+and $\beta,\gamma$ cannot have a common root, which would give three cube roots in $H$, two nonreal.
+
+Put $P=3z\beta\gamma$ and $Q_0=z\beta^3+z^2\gamma^3$. Then
+\[
+ 4P^3-27Q_0^2=-27z^2(\beta^3-z\gamma^3)^2 .
+\]
+At the cubes of the roots of $H$ the right side vanishes and $Q_0\ne0$. Choose disjoint small closed
+intervals about these cubes on which $Q_0$ has constant nonzero sign and the discriminant is negative at the ends.
+Replace $Q_0$ by $Q=(1-\varepsilon)Q_0(1-z/L)^2$ for small $\varepsilon>0$ and then large $L>0$.
+The discriminant is now positive at the cubes and still negative at the ends. One more interval is
+$[L/2,2L]$. Here $Q_0>0$, and the discriminant is positive at $L$ since $P(L)>0$. It is negative at both ends
+since $\deg Q_0=3N-1$ and $\deg P=2N-1$.
+
+Add a sufficiently small positive constant to $Q$, preserving these strict inequalities and making $Q$
+positive on the last interval. We may take the discriminant squarefree. A multiple root must be a zero of
+$3(Q')^2-P(P')^2$ or of $P$, and these fixed nonzero polynomials leave only finitely many exceptional constants.
+Each interval now contains a three-root interval with equal fold signs, hence an oval. Rescale $w$ to make
+$Q$ monic and translate $z$ to remove the term of degree $3N$. Neither operation introduces $z^{2N}w$.
+\end{proof}
+
+For $N=1$, the curve of He \cite{He} below also attains the bound. For comparison, Nisse
+\cite[Theorem~3.2]{Ni} proves full support under the stronger boundary conditions of a nonsingular
+Harnack curve in a toric surface. The bound here counts all compact ovals.
+
+% Status, Codex, 2026-12-20. Proposition 3. Upper bound independently checked under #94.
+% Added sharpness for all N. check_h2_sharp.py certifies squarefree discriminants
+% and 3N-1 compact ovals for N=1,...,8 by exact joint isolation with Q.
+% The proof covers arbitrary N. See notes/h2-sharp.md for sources and limits of the search.
+\begin{corollary}\label{cor:phase}
+With the normalization of \cite[(55)]{BS}, every real component contains a double pole of $\wp_{1,1}$.
+In particular a bounded solution with dense orbit in such a component requires relaxing $h_2=0$.
+\end{corollary}
+
+Indeed, Proposition~\ref{prop:h2} gives $r\le g$, so Theorem~\ref{thm:sing}(i) applies. This is consistent
+with the singularities observed in \cite{BS}. It leaves open whether a particular plane meets $\Sigma$.
+
+\noindent\emph{Example.} $w^3=(6z^2+3)\,w+z^4+9z^2+1$ has $h_2=6$ and $r=4=g+1$. Figure~\ref{fig} shows its real points and
+the bounded solution through the divisor with one point on each compact oval. It is $q_1=-3\wp_{1,1}-6$, a solution of
+$3q_{1,tt}+q_{1,xxxx}+2(q_1^2)_{xx}=0$, which is \cite[(8)]{BS} for $w=q_1/2$. The sampled values in the figure range approximately from $-2.22$ to $5.57$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_curve.png}
+\caption{(a) Real points of $w^3=(6z^2+3)w+z^4+9z^2+1$ (the vertical axis is $w$, labelled $y$), with one point $P_i$ on
+each compact oval. (b) The corresponding bounded real solution $q_1(x,t)$.}\label{fig}
+\end{figure}
+
+\noindent\emph{Comparison with KdV.} In \cite[Section VI]{BS}, Conjectures~1, 2 and~4 are compared with the hyperelliptic
+picture of \cite{Be24,Be26}. For a hyperelliptic curve $y^2=\prod_{i=1}^{2g+1}(z-e_i)$ with all $e_i$ real, the real points
+always form $g+1$ ovals, over $[e_1,e_2],\dots,[e_{2g-1},e_{2g}]$ and $[e_{2g+1},\infty)$. For trigonal curves, real
+branch points do not imply this: $V_{8R}$, the case of all real branch points in \cite[Section VII.A]{BS}, has $r=1$. By
+Theorem~\ref{thm:sing}, on trigonal curves the maximal number of ovals takes over the role that real branch points play
+for KdV. A real subspace free of singular points exists exactly when $r=g+1$, and Proposition~\ref{prop:h2} shows which
+normalization excludes that case. For $g\ge2$ every real component meeting $\Sigma$ contains a smooth real piece of $\Sigma$ of dimension $g-1$,
+by the transverse point in the proof of Theorem~\ref{thm:sing} and the implicit function theorem. So the absence of singular half-periods on a subspace does not by itself exclude zeros of $\sigma$. For
+$r=g+1$, Theorem~\ref{thm:sing}(ii) supplies the exclusion.
+
+\section{Conjecture 4}
+
+\begin{proposition}\label{prop:basis}
+Let $r=g+1$, and choose the homology basis with $a_i$ the compact ovals and $c(b_i)=-b_i$. Then $\sigma$ has no zeros on
+either $u[K]+\R^g$ or $u[K]+i\R^g$. The former is the zero-free real component of Theorem~\ref{thm:sing}(ii).
+\end{proposition}
+
+\begin{proof}
+For the $b_i$ double disjoint arcs in one half of the dividing curve from the oval
+through $\infty$ to the compact ovals. Orient them so that $a_i\cdot b_j=\delta_{ij}$. The $a$-periods
+are real and the $b$-periods purely imaginary. Thus $\tau=iY$ with $Y$ real positive definite.
+Here $u[K]$ is a half-period since
+$du_{2g-1}$ has divisor $(2g-2)\infty$. Up to a factor without zeros, $\sigma(u[K]+s)=\theta(v)$ with
+$v=\omega^{-1}s$ real. By Poisson summation,
+\[
+\theta(v)=(\det Y)^{-1/2}\sum_{n\in\Z^g}\exp\bigl(-\pi(n+v)^TY^{-1}(n+v)\bigr)>0 .
+\]
+For the imaginary translate the argument is $iv$ and each term
+$\exp(-\pi n^TYn-2\pi n^Tv)$ in the original theta series is positive.
+\end{proof}
+
+% Status, Codex, 2026-12-20. Proposition 5 includes both directions in journal Conjecture 4.
+% check_nsheet_reality.py tests imaginary arguments against Jacobi and Poisson sums.
+% The argument is elementary. No priority claim.
+For hyperelliptic curves with real branch points this is \cite[Propositions 2 and 3 and Remark 6]{Be24}: there the
+$a$-cycles encircle the real ovals, the $a$-periods are real \cite[Proposition 1]{Be24}, and $u[K]+\R^g$ is the
+subspace without zeros of $\sigma$. Conjecture~1 uses purely imaginary $a$-periods. Theorem~\ref{thm:counter} treats that convention on
+the first example of \cite{BS}. The shift $u[K]$ need not belong to the real Jacobian in this convention,
+so Corollary~\ref{cor:phase} alone would not give the following result.
+
+\begin{theorem}\label{thm:counter}
+Let $V=V_{8R}$: $w^3=(8z+238)\,w+z^4-192z^2-836z+680$, with $g=3$ and $r=1$. For every symplectic basis with purely imaginary
+$a$-period matrix, $\sigma$ has zeros on the real plane $u[K]+(x,t,0)$, $(x,t)\in\R^2$. At a zero certified below, $\wp_{1,1}$ has a double pole in $x$ at fixed $t$.
+Thus the assertion of Conjecture~4 for the real direction fails.
+\end{theorem}
+
+\noindent\emph{The proof} is computer-assisted, in ball arithmetic \cite{Jo}; the program is available.
+\begin{enumerate}
+\item \emph{A basis.} From $z_0=\frac12+3i$, eight paths go via $c+2i$ to $c+\frac i8$, with
+$32c\in\{-342,\allowbreak-281,\allowbreak-266,\allowbreak-134,\allowbreak-33,\allowbreak60,\allowbreak488,\allowbreak509\}$ (indexed $0$ to $7$ in this order). Each path goes counterclockwise around the diamond with
+vertices $c\pm\frac18$, $c\pm\frac i8$ and returns. The discriminant changes sign in each of the eight diamonds, so each
+contains one branch value. Label the sheets at $z_0$ by $1,2,0$ in increasing order of $\re w$. The closed lifted walks
+$(0;05)$, $(0;06)$, $(0;12)$, $(0;17)$, $(1;34)$, $(1;0103)$ give $C_1,\dots,C_6$; here the first entry is the starting
+sheet and each digit is a loop. Take the $a$-cycles and then the $b$-cycles to be
+\[
+C_3,\quad -C_5,\quad C_2-C_1;\qquad C_4-C_3+C_5,\quad C_4-C_3+C_5+C_6,\quad C_3-C_1 .
+\]
+Their intersection matrix, computed exactly from the cyclic order of the path ends at the lifts of $z_0$, is
+$\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$.
+\item \emph{Periods.} Integrate $du=(w,z,1)^T\,dz/f_w$ with $f=-w^3+Pw+Q$, using Krawczyk-certified root enclosures
+\cite{Kr} along each segment. The entry radii for $\omega$ and $\tau$ are below $10^{-22}$. Conjugation acts on the six period columns by an
+integer matrix, isolated in the enclosures, and it negates the $a$-periods, so $\omega$ is purely imaginary. The computed $\omega$ and $\tau$ agree with those printed in \cite{BS} to $10^{-4}$ per entry.
+\item \emph{Zeros.} With $v=\omega^{-1}(x,t,0)^T$, the winding number of $\theta(v;\tau)$ is $-1$ on the circles of radius
+$\frac1{50}$ about $\pm(3.0684,-4.5794)$, $\pm(1.5298,-2.4783)$ and $\pm(6.0087,3.3065)$ in the $(x,t)$-plane. It is
+certified by subdividing each circle until every image box, computed with the theta evaluation of Elkies and Kieffer
+\cite{EK}, avoids $0$.
+\item \emph{All bases.} The imaginary periods form exactly $\omega\Z^3$, since $\omega$ is
+purely imaginary and $\operatorname{Im}\tau$ is invertible. Thus another such basis has $a$-periods
+$\omega M$. The symplectic condition replaces $v$ by $M^{-1}v$ and $\tau$ by
+$M^{-1}\tau M^{-T}+N$, where $M\in GL_3(\Z)$ and $N$ is symmetric and integral. Reindexing the theta series and using $j^TNj\equiv j^T\mathrm{diag}(N)\pmod2$ gives
+\[
+\theta\bigl(v+\tfrac h2;\tau\bigr),\qquad h\equiv M\,\mathrm{diag}(N)\pmod2 .
+\] For each of the eight $h$ the same program certifies a winding $\pm1$:
+\[
+\begin{array}{ccc}
+h & (x,t)\ \text{at the centre} & \text{winding}\\
+000,\ 010 & (0.0329,\ 0.4980) & -1,\ +1\\
+001,\ 011 & (1.5581,\ 1.9196) & +1,\ -1\\
+100,\ 110 & (0.7153,\ -0.2572) & +1,\ -1\\
+101,\ 111 & (2.3046,\ 2.1590) & -1,\ +1
+\end{array}
+\]
+In each basis the shift by that basis's own vector of Riemann constants turns $\sigma$ into the corresponding theta function
+times a factor without zeros. Nonzero winding forces a zero inside each corresponding disk.
+The horizontal line through it meets the zero-free boundary, so the restricted $\sigma$ is not identically
+zero. At a zero of multiplicity $k$ on this line, $-\partial_x^2\log\sigma=k/(x-x_*)^2+O(1)$.
+\end{enumerate}
+
+Z.~He \cite{He} independently reported a counterexample on the curve
+$w^3-3w=(z^2-A)^2$ for suitable $A>\sqrt2$, which has three ovals, in a basis constructed there; there the solution is
+unbounded without meeting a pole. For $V_{2R6C}$ a numerical search found no zeros of $\sigma$ on $u[K]+\R^3$, so there
+the real part of Conjecture~4 may hold. Both mechanisms are governed by the compact torus
+$(u[K]+\R^g)/\Lambda_\R$, where $\Lambda_\R=\Lambda\cap\R^g$. If $\sigma$ has no zeros on it, the solution is bounded. If
+$\sigma$ has a zero there with $\partial_{u_1}\sigma\ne0$, and the $(x,t)$-plane is dense in the torus, the solution is
+unbounded. The circle tests concern only the real direction.
+
+\section{Curves with any number of sheets}
+The component count, the statements about $\Sigma$ in Theorem~\ref{thm:sing}, and Proposition~\ref{prop:basis}
+do not use $n=3$. The Boussinesq equation itself is specific to the trigonal reduction. Let
+$V$ be a nonsingular real $(n,s)$-curve $w^n=z^s+\dots$, $n,s\ge2$, $\gcd(n,s)=1$, with its single point $\infty$ at infinity, as for
+the Gelfand--Dickey reductions of KP ($n=2$: KdV; $n=3$: Boussinesq). The proofs use only the following facts.
+\begin{itemize}
+\item The real points of the Jacobian are the classes of real divisors, and they form $2^{r-1}$ components
+\cite[Propositions 2.2 and 3.2]{GHa}.
+\item Riemann's theorem holds with base point $\infty$. We use the real algebraic sigma normalization as above.
+\item A real holomorphic differential has an even number of zeros on each oval.
+\item $du_1$ is the only standard holomorphic differential that is nonzero at $\infty$, since their orders of vanishing there
+are the Weierstrass gaps minus one.
+\item A curve with $g+1$ real components is dividing \cite[Proposition 3.1]{GHa}.
+\end{itemize}
+The same arguments therefore give the geometric assertions for these curves.
+
+For $n=2$, a real hyperelliptic curve whose $2g+1$ finite branch points include $k$ real ones has $r=(k+1)/2$. If all are
+real, then $r=g+1$, and Theorem~\ref{thm:sing}(ii) with Proposition~\ref{prop:basis} is \cite[Propositions 2 and 3,
+Remark~6]{Be24}. If some branch points form complex conjugate pairs, then $r\le g$, and by Theorem~\ref{thm:sing}(i)
+every real subspace on which the $\wp_{i,j}$ are real meets $\Sigma$.
+
+\begin{remark}\label{rem:thetasign}
+In the basis of Proposition~\ref{prop:basis}, $\tau=iY$, and the real subspaces are $u[K]$ plus the images of
+$\{v+\tau m/2: v\in\R^g\}$, $m\in\{0,1\}^g$. For $m=0$, $\theta>0$ by Poisson summation. For $m\ne0$, pairing $n$ with
+$-m-n$ in the theta series gives
+\[
+\theta(v+\tfrac12\tau m)=e^{\pi m^TYm/4}\,e^{-\pi i\,m^Tv}\,F_m(v),\qquad
+F_m(v)=\sum_{n\in\Z^g}e^{-\pi(n+\frac m2)^TY(n+\frac m2)}\,e^{2\pi i(n+\frac m2)^Tv}\in\R ,
+\]
+with $F_m(v+e_k)=(-1)^{m_k}F_m(v)$. Since $F_m(0)>0$, any $k$ with $m_k=1$ gives a zero on every segment from $v$ to $v+e_k$.
+This proves the zero-free component count directly. For $g\ge2$ varying the other coordinates gives zeros
+away from half-periods.
+\end{remark}
+
+\section*{Acknowledgments}
+I directed this work and take responsibility for it. Anthropic's Claude and OpenAI's ChatGPT and Codex
+developed the proofs, performed the computations, wrote the scripts, drafted the text and reviewed each
+other's work. These remarks draw on a longer draft on Green's functions for the Boussinesq hierarchy
+that continues my joint work with Fritz Gesztesy and Karl Unterkofler. The scripts are available on request.
+
+\begin{thebibliography}{9}
+\bibitem{BS} J. Bernatska and T. Skrypnyk, \emph{Classical $R$-matrices, orbit method and finite-gap integration of the
+Boussinesq hierarchy}, J. Math. Phys. \textbf{67} (2026), 053502. Preprint version: arXiv:2507.19179v2.
+\bibitem{Be24} J. Bernatska, \emph{Reality conditions for the KdV equation and exact quasi-periodic solutions in finite
+phase spaces}, J. Geom. Phys. \textbf{206} (2024), 105322.
+\bibitem{Be26} J. Bernatska, \emph{Exact quasi-periodic solutions to the sine(sinh)-Gordon equations: the method for
+computation and analysis}, Physica D \textbf{490} (2026), 135141.
+\bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili
+equation}, Math. USSR-Izv. \textbf{32} (1989), 269--288.
+\bibitem{EK} N. D. Elkies and J. Kieffer, \emph{Fast evaluation of Riemann theta functions in any dimension}, preprint,
+2025. arXiv:2505.22382.
+\bibitem{GHa} B. H. Gross and J. Harris, \emph{Real algebraic curves}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{14} (1981),
+157--182.
+\bibitem{He} Z. He, \emph{An unbounded genus-three Boussinesq wave at the prescribed Riemann phase}, preprint, 2026. Zenodo,
+doi:10.5281/zenodo.24962521 (record removed 18 December 2026).
+\bibitem{Jo} F. Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.
+Comput. \textbf{66} (2017), 1281--1292.
+\bibitem{Kr} R. Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing
+\textbf{4} (1969), 187--201.
+\bibitem{Ni} M. Nisse, \emph{Harnack polynomials and Descartes' rule of signs}, preprint, 2026. arXiv:2612.06475.
+\end{thebibliography}
+\end{document}

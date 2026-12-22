@@ -52,7 +52,10 @@ def constant(q1: float = 0.0, p: float = 0.0) -> Potential:
 def rhs(x: float, v: np.ndarray, z: complex, pot: Potential) -> np.ndarray:
     q1, dq1, p, _ = pot
     m = v.reshape(3, -1)
-    return np.vstack([m[1], m[2], (z - 1j * p(x) - 0.5 * dq1(x)) * m[0] - q1(x) * m[1]]).ravel()
+    out = np.empty(m.shape, dtype=complex)  # filled in place: np.vstack dominated the cost of this hot loop
+    out[0], out[1] = m[1], m[2]
+    out[2] = (z - 1j * p(x) - 0.5 * dq1(x)) * m[0] - q1(x) * m[1]
+    return out.ravel()
 
 
 def b_matrix(q1: float) -> np.ndarray:

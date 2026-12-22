@@ -14,6 +14,7 @@ Dividing by psi_1 ... psi_n it becomes a rational expression in the chi_j(x) = c
 """
 
 import sys
+from functools import lru_cache
 
 import sympy as sp
 from check_borg import EXPECTED
@@ -27,6 +28,7 @@ def jet(name: str, k: int) -> sp.Symbol:
     return sp.Symbol(f"{name}_{k}")
 
 
+@lru_cache(maxsize=128)
 def dx(expr: sp.Expr) -> sp.Expr:
     out = sp.Integer(0)
     for s in expr.free_symbols:
@@ -85,14 +87,12 @@ class Ser:
         if inv_lead is None:  # invert a + b w using (a + b w)(a + b w^2) = a^2 - ab + b^2
             a, b = sp.Poly(lead, W).coeff_monomial(1), sp.Poly(lead, W).coeff_monomial(W)
             inv_lead = red((a + b * (-1 - W)) / (a**2 - a * b + b**2))
-        # 1/(t^lo L (1 + u)) with u of positive order
-        u = Ser({k - lo: red(v * inv_lead) for k, v in self.c.items() if k != lo})
-        top = Ser.TOP
-        out, power = Ser({0: sp.Integer(1)}), Ser({0: sp.Integer(1)})
-        for _ in range(top - 2 * lo + 2):
-            power = power * u.scale(-1)
-            out = out + power
-        return Ser({k - lo: red(v * inv_lead) for k, v in out.c.items()})
+        # Solve (t^-lo self) b = 1 by convolution, then shift b back.
+        tail = [(k - lo, v) for k, v in self.c.items() if k > lo]
+        b = [inv_lead]
+        for n in range(1, Ser.TOP + lo + 1):
+            b.append(red(-inv_lead * sum(v * b[n - i] for i, v in tail if i <= n)))
+        return Ser({i - lo: v for i, v in enumerate(b)})
 
 
 def sheet(chi: Ser, j: int) -> Ser:
@@ -171,15 +171,18 @@ def eq3(chi: Ser) -> Ser:  # chi'' + 3 chi chi' + chi^3 + q1 chi + q1'/2 + q0 = 
 
 chi3 = riccati(3, eq3, ORDER3)
 print("\n2. n = 3: chi =", {k: v for k, v in sorted(chi3.c.items()) if k <= 3}, "...")
-Ser.TOP = K + 2  # (chi_3 - chi_2) starts at t^-1 and det at t^-3: keep enough orders for f up to t^K
+# Normalize the jet rows by t and t^2. All products now have nonnegative
+# powers, and the cofactor/determinant quotient acquires a factor t^2.
+Ser.TOP = K - 2
 x1, x2, x3 = sheet(chi3, 0), sheet(chi3, 1), sheet(chi3, 2)
-rows = [[Ser({0: sp.Integer(1)})] * 3, [x1, x2, x3], [x * x + x.d() for x in (x1, x2, x3)]]
+linear = [Ser({k + 1: v for k, v in x.c.items()}) for x in (x1, x2, x3)]
+quadratic = [r * r + Ser({k + 1: v for k, v in r.d().c.items()}) for r in linear]
 det = Ser({})
 for p, sgn in (((0, 1, 2), 1), ((1, 2, 0), 1), ((2, 0, 1), 1), ((0, 2, 1), -1), ((2, 1, 0), -1), ((1, 0, 2), -1)):
-    term = rows[0][p[0]] * rows[1][p[1]] * rows[2][p[2]]
+    term = linear[p[1]] * quadratic[p[2]]
     det = det + (term if sgn == 1 else term.scale(-1))
-f3 = (x3 - x2) * det.inv()  # (P_1)_13 = psi_1 * cofactor / det; cofactor of (3,1) = psi_2 psi_3 (chi_3 - chi_2)
-a = {k: sp.factor(3 * f3.c.get(k, 0)) for k in range(2, K + 1)}
+f3 = (linear[2] - linear[1]) * det.inv()  # (P_1)_13 = psi_1 * cofactor / det; cofactor of (3,1) = psi_2 psi_3 (chi_3 - chi_2)
+a = {k: sp.factor(3 * f3.c.get(k - 2, 0)) for k in range(2, K + 1)}
 for k in range(2, K + 1):
     assert not a[k].has(W), f"a_{k} depends on omega"
     print(f"   a_{k} = {a[k]}")
@@ -192,7 +195,7 @@ kser = 1 / tt + sum(e * tt ** (n + 1) for n, e in enumerate(es))
 sol: dict = {}
 eqk = sp.expand((kser**3 + cc * kser + q0c - 1 / tt**3) * tt**3)
 for n, e in enumerate(es):
-    co = sp.expand(sp.series(eqk.subs(sol), tt, 0, n + 3).removeO()).coeff(tt, n + 2)
+    co = sp.expand(eqk.coeff(tt, n + 2).xreplace(sol))
     sol[e] = sp.solve(co, e)[0]
 fconst = sp.expand(sp.series(1 / (3 * kser.subs(sol) ** 2 + cc), tt, 0, K + 1).removeO())
 const_sub = {Q1[0]: cc, Q0[0]: q0c} | {Q1[j]: 0 for j in range(1, 16)} | {Q0[j]: 0 for j in range(1, 16)}

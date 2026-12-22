@@ -1,0 +1,63 @@
+% bsq_0_green_jacobi_inversion.tex Proposition 12.2 prop:rowinversion
+For $1\le s\le p-1$ there is a unique differential $\eta_s$ obtained
+from $M_{s-1}\,d\lambda$ by subtracting a linear combination of the
+preceding entries $M_j\,d\lambda$, $j<s-1$, so that its polar part at
+infinity is $\zeta^{s-1}d\zeta$. At $u=u(\Dd(x))$ it is
+\begin{equation}\label{eq:rowshift}
+ \eta_s=d\Omega_s+\sum_k H_{sk}\,du_k,\qquad
+ H_{sk}=[\kappa^s]\,\partial_{u_k}\log\sigma(u-A(P)).
+\end{equation}
+Here $d\Omega_s$ has just the prescribed polar part, no other poles,
+and periods equal to the increments of $s^{-1}\partial_{V_s}\log\sigma$.
+In particular, for $p\ge3$ and $p\ge4$, respectively,
+\begin{align*}
+ (a_{1,p-1}+a_{2p})\,d\lambda
+   &=2d\Omega_2+\sum_k\wp_{V_2,k}\,du_k,\\
+ \bigl(a_{1,p-2}+a_{2,p-1}+a_{3p}
+       +(\tfrac3p-1)u_{p-2}a_{1p}\bigr)\,d\lambda
+   &=3d\Omega_3+\sum_k\wp_{V_3,k}\,du_k .
+\end{align*}
+
+At infinity $M_0\,d\lambda=(1+O(\zeta^{-2}))d\zeta$ and
+$r=\zeta+O(\zeta^{-1})$. The recursion of Proposition~\ref{prop:higher}(i)
+now gives $M_j\,d\lambda=(\zeta^j+O(\zeta^{j-1}))d\zeta$.
+There are no finite poles, hence no residue at infinity.
+Successive subtraction therefore gives $\eta_s$ uniquely. In particular,
+using $r_1=-K_2=-u_{p-2}/p$,
+\[
+ \eta_1=M_0\,d\lambda,\qquad \eta_2=M_1\,d\lambda,\qquad
+ \eta_3=\bigl(M_2-(1-1/p)u_{p-2}M_0\bigr)\,d\lambda
+\]
+whenever defined. Each $\eta_s$ vanishes on $\Dd(x)$ with multiplicities,
+which determines it among differentials with the given poles and polar
+parts. Indeed the difference is holomorphic and the divisor is nonspecial.
+
+We apply the residue argument of \cite[Theorem~2, (17)--(18)]{BL}
+with the normalization of Section~\ref{sec:tau}.
+To obtain $d\Omega_s$, first subtract holomorphic differentials from
+$\eta_s$ to kill the $a$-periods. Since
+$\res_{P_\infty} A_k\,\eta_s=-(V_s)_k/s$, the bilinear relations give
+exactly the required $b$-periods for translated theta. Add the
+holomorphic differential prescribed by the quadratic exponential of
+$\sigma$. This also proves uniqueness, even when $V_s=0$.
+
+For a generic divisor vary its points and put
+$h(P)=\delta_u\log\sigma(u-A(P))$ as in Section~\ref{sec:tau}.
+The boundary integral of $\Omega_s\,d_Ph$ vanishes by the same
+isotropy of the increments. At $P_i$ the residue is
+$d\Omega_s(P_i)\,\delta P_i$. At infinity $\Omega_s=\kappa^{-s}/s+O(1)$,
+so the residue is $\sum_k H_{sk}\delta u_k$. Varying one point at a time
+proves that the right side of \eqref{eq:rowshift} vanishes on the divisor.
+The argument with remainders in Section~\ref{sec:tau} gives multiplicities
+by continuity. Uniqueness proves \eqref{eq:rowshift}.
+
+Finally Taylor expansion gives $H_{1k}=\wp_{1k}$ and
+\[
+ 2H_{2k}=\wp_{V_2,k}-\wp_{11k},\qquad
+ 3H_{3k}=\wp_{V_3,k}-\tfrac32\wp_{1,V_2,k}+\tfrac12\wp_{111k}.
+\]
+Since $u_x=e_1$, the higher derivatives cancel in
+$2\eta_2+\partial_x\eta_1$ and
+$3\eta_3+3\partial_x\eta_2+\partial_x^2\eta_1$.
+Substitution of $(a_{ij})_x=[U,(a_{ij})]$ gives the two displayed
+combinations of entries.

@@ -5,7 +5,7 @@ RD (2026-12-19): "Track the not read somewhere, but not in the papers." The main
 | Paper, place | Source | What is unread | Why it matters |
 |---|---|---|---|
 | Paper 0, Section 5 (after Theorem 5.1, Gesztesy–Holden comparison) | B. Birnir, papers of 1986–87 on desingularized Dubrovin equations (cited in the notes to Appendix F of Gesztesy–Holden, Vol. I) | all three papers | whether (ii)–(iii) of the theorem there have a KdV precursor |
-| Paper 0, after Proposition 10.7 | A. Degtyarev, *Topology of Algebraic Curves: An Approach via Dessins d'Enfants* (De Gruyter, 2012), §3.3.2 (pp. 97–102), §4.2.3 (pp. 131–137) | the book (only the preface is free) | priority of Proposition 10.6 (3n compact ovals when s_* = 0); singular fibres beyond almost generic curves |
+| Comment Proposition 3 and Paper 0, §11 | A. Degtyarev, *Topology of Algebraic Curves: An Approach via Dessins d'Enfants* (De Gruyter, 2012), §3.3.2 (pp. 97–102), §4.2.3 (pp. 131–137) | the book (only the preface is free) | Priority for the two separate missing-coefficient problems. For (3,3N+1) check the prescribed cusp in the ruled model. For (3,3n+2) see Proposition 11.1. |
 | Paper 0, after Proposition 7.4 | literature on Gelfand–Dickey hierarchies | not searched | (i) and the formulas for u_1, u_0 (no novelty claimed) |
 | Part II, after Proposition 4.1 | Badanin–Korotyaev, St. Petersburg Math. J. 25 (2014) (BK3), their Lyapunov function | not compared with the Floquet exponent w | relation of Proposition 4.1 to their Lyapunov function |
 | Part IV, Section 1 | Charlier–Lenells sequel (CL23) | abstract only | solitons for the good Boussinesq equation |
@@ -22,3 +22,7 @@ Older unread items (books by Simon and Farkas–Kra, Gesztesy–Svirsky, Hinton�
   Open Question 5). Recheck before anything is posted.
 - (Claude, 2026-12-19) The Harnack–Itenberg–Viro originals on Harnack curves for every lattice polygon. Paper 0 §10 relies on
   the statement in Mikhalkin–Rullgård, arXiv:math/0010087.
+- (Claude, 2026-12-20) For [the discrete analogue](discrete-analogue.md): Wei–Geng–Zeng, TAMS 2018 (Bogoyavlensky lattices,
+  trigonal curves), Geng–Zeng (Belov–Chaltikian lattice) and Proc. R. Soc. A 482 (2026) (modified Bogoyavlensky), abstracts
+  only: is the Green's function of the trigonal difference operator there? Cedzich, Geib, Grünbaum, Stahl, Velázquez, Werner
+  and Werner, Ann. H. Poincaré 19 (2018), Proposition 7.1, known only as quoted by Asch–Bourget–Joye (2020).

@@ -1,0 +1,938 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,comment}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\excludecomment{status}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\adj}{\operatorname{adj}}
+\title[One diagonal on a trigonal lattice]{One diagonal Green function on a trigonal lattice\\and the number of periodic operators}
+\author{Research note for Ronnie Dickson}
+\date{20 December 2026. Research draft by Codex}
+\begin{document}
+\begin{abstract}
+For complex monic difference operators of span $[-2,1]$ and period
+$N\ge2$, a generic diagonal Green function at one marked site has exactly
+$\binom{2g}{g}$ preimages, where $g=\lfloor3(N-1)/2\rfloor$.
+Its germ at infinity determines the marked curve and a differential.
+For $N\ge3$ the diagonal coefficient at the next site separates the
+answers. In period three there are twenty.
+Here the choice is an ordered factorization of a sextic into two monic
+cubics. In a real example, the same return probabilities at zero occur
+for twenty-four continuous-time walks, twelve drifting each way.
+Observing transitions between sites in $3\Z$ selects one group of twelve
+with common drift and asymptotic variance rate. For a smooth irreducible affine
+spectral curve and a bounded commuting partner with nonvanishing coefficient
+at its odd lowest shift, we also identify the physical
+diagonal with one branch of a differential and recover its numerator
+by interpolation on a nonspecial divisor.
+\end{abstract}
+\maketitle
+
+\section{One measurement and twenty answers}
+
+On $\ell^2(\Z)$ let
+\begin{equation}\label{eq:L}
+ (L\psi)_n=\psi_{n+1}+b_n\psi_n+c_n\psi_{n-1}+d_n\psi_{n-2},
+ \qquad G_n(z)=[(L-z)^{-1}]_{nn}.
+\end{equation}
+The coefficients are bounded and complex, with $\inf_n|d_n|>0$.
+The unequal extreme shifts preclude self-adjointness. Our datum is the
+germ of $G_0$ at infinity, equivalently the return moments
+$(L^j)_{00}$ for $j\ge0$. We keep the site and the positive shift fixed.
+
+\begin{theorem}\label{thm:twenty}
+There is a nonempty Zariski open subset of the nine period-three coefficients
+on which each such germ comes from exactly $\binom63=20$ different
+period-three operators of the form \eqref{eq:L}. All twenty have the same
+spectrum and the same $G_0$ throughout their common resolvent set.
+Generically their $b_1$ values are pairwise distinct. For the following example,
+in site order $0,1,2$, all twenty operators are real and twelve have positive
+off-diagonal entries:
+\[
+ b=(-4,-3,2),\qquad c=(5,5,4),\qquad d=(1,3,2).
+\]
+\end{theorem}
+
+Period three means invariant under translation by three. We count coefficient
+tuples, without quotienting by changes of site or transposition. The count is
+over $\C$. It gives no count for real coefficients.
+
+For finite-gap Jacobi matrices the numerator of the diagonal in
+\cite[Theorem 8.17, (8.96)]{T} is a polynomial in the base coordinate.
+Its zeros lift in pairs under the hyperelliptic involution. The projections
+alone need not determine the signed divisor, as explained before
+\cite[(8.12)]{T}. Here the numerator can depend on the sheet. In
+Theorem~\ref{thm:twenty} the six zeros project to six distinct values.
+For three open Toda gaps the corresponding independent sheet choices
+give $2^3$ signed divisors for interior projections. Here one chooses
+an unrestricted triple from the six zeros. These counts concern different
+classes of operators. The proof below must show that all twenty choices
+are realizable and that the germ leaves no other freedom.
+
+Van Moerbeke and Mumford \cite[Theorem 1, Proposition 1]{VM} reconstruct
+periodic band operators from curve and divisor data and relate matrix
+minors to two divisors of degree equal to the genus. Their tridiagonal
+inverse problem on pp.~126--127 uses a spectrum, a product of coefficients
+and a principal submatrix spectrum. Krichever \cite[Section 2, Lemma 2.9
+and Corollary 2.10]{K} describes the dual divisor and the differential with
+two simple poles. Our question is what one scalar resolvent germ determines
+without a given curve or a choice of divisor. Section~\ref{sec:three}
+answers it in period three by elementary algebra. Theorems~\ref{thm:jump}
+and~\ref{thm:div} treat the transfer formula and its divisor, including
+nonperiodic commuting pairs under explicit hypotheses. Theorem~\ref{thm:walks}
+gives the random walk interpretation.
+Section~\ref{sec:general} treats even periods at infinity and proves
+the general count in Theorem~\ref{thm:allperiods}. The main extra
+step after reconstruction is simultaneous regularity of every choice
+of half the zeros, by sectional monodromy.
+
+\begin{status}
+Theorem 1.1, Codex, 20 December 2026. See the check and literature record
+after the proof in Section 3. No priority claim.
+\end{status}
+
+\section{The physical branch}
+Use $\Psi_n=(\psi_n,\psi_{n-1},\psi_{n-2})^t$ and
+\[
+ T_n=\begin{pmatrix}z-b_n&-c_n&-d_n\\1&0&0\\0&1&0\end{pmatrix},
+ \qquad \Psi_{n+1}=T_n\Psi_n .
+\]
+A bounded band operator $P$ commuting with $L$ acts on this solution space
+by $J_n(z)$. The entries are polynomial in $z$ since $\det T_n=-d_n$.
+Intertwining by $T_n$ makes $F(z,y)=\det(yI-J_n)$ independent of $n$.
+
+\begin{theorem}\label{thm:jump}
+For $|z|>\|L\|$ the transfers have an exponential dichotomy with a plane
+decaying to the right and a line decaying to the left. If the eigenvalue
+$y$ of $J_{n+1}$ on the latter line is simple, then, writing $J=J_{n+1}$,
+\begin{equation}\label{eq:G}
+ G_n(z)=-\frac{[\adj(yI-J)]_{21}}{F_y(z,y)}
+       =-\frac{J_{21}y+J_{23}J_{31}-J_{21}J_{33}}{F_y(z,y)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Given $\psi_{n-1},\psi_{n-2}$, solve on $[n,\infty)$ using the inverse of
+the compression of $z-L$ to that half-line, with boundary forcing
+$(c_n\psi_{n-1}+d_n\psi_{n-2})\delta_n+d_{n+1}\psi_{n-1}\delta_{n+1}$.
+Given $\psi_n$, solve on
+$(-\infty,n-1]$ with forcing $\psi_n\delta_{n-1}$.
+Every compression $L_I$ has norm at most $\|L\|$ and
+\[
+ |[(z-L_I)^{-1}]_{jk}|
+ \le \frac{(\|L\|/|z|)^{\lceil |j-k|/2\rceil}}{|z|-\|L\|}.
+\]
+Indeed the powers in the Neumann series have bandwidth at most twice
+their exponent. These graphs give the indicated dimensions and uniform
+exponential estimates. Their intersection vanishes by whole-line
+invertibility. The projections are uniformly bounded as well. Otherwise
+translate almost coincident unit vectors in the two graphs to site zero.
+A subsequence of the translated coefficients converges pointwise, with
+the same bounds. The limit operator has norm at most $\|L\|$ by testing
+on finitely supported vectors. The common limiting jet would generate
+a nonzero solution decaying at both ends, a contradiction.
+
+For $(L-z)\psi=\delta_n$ the jump is $\Psi_{n+1}-T_n\Psi_n=e_1$.
+The first term lies in the right-decaying plane and the second in the
+left-decaying line. Hence $\Psi_{n+1}=(I-\Pi)e_1$, where $\Pi$ projects
+onto the line along the plane. Both spaces are invariant under $P$ by
+boundedness and finite bandwidth. Simplicity makes $\Pi$ the spectral
+projection at $y$. Its negative $(2,1)$ entry gives \eqref{eq:G}.
+\end{proof}
+
+\begin{status}
+Theorem 2.1, Codex, 20 December 2026. The jump is Claude's. The two
+compressed resolvents remove hypothesis (H). The independent script compares
+the formula with both a Bloch minor and finite sections in periods 3 and 5.
+Finite-section errors below $6\cdot10^{-17}$ in a sample run.
+The estimates for general coefficients are analytic. Priority open.
+\end{status}
+
+\section{The period-three inverse}\label{sec:three}
+Take $P=S^3$, where $(S\psi)_n=\psi_{n+1}$. On $\psi_{n+3}=w\psi_n$ the matrix is
+\[
+ L(w)=\begin{pmatrix}
+ b_0&1+d_0/w&c_0/w\\
+ c_1&b_1&1+d_1/w\\
+ w+d_2&c_2&b_2
+ \end{pmatrix}.
+\]
+Expansion of the determinant or multiplication of the three transfers gives
+\begin{align}
+ F(z,w)&=-w^2\det(zI-L(w))=w^3-U(z)w^2+V(z)w+W,\label{eq:F}\\
+ U(z)&=z^3-(b_0+b_1+b_2)z^2+O(z),\qquad
+ \deg V\le1,\qquad W=d_0d_1d_2.\notag
+\end{align}
+The minor obtained by deleting site zero, multiplied by $w$, is
+\[
+ A=w a(z)-k,\qquad a=(z-b_1)(z-b_2)-c_2,\qquad k=d_1 c_2 .
+\]
+Indeed $A=\partial_{b_0}F/w$. It is also the adjugate entry in
+\eqref{eq:G} for $J_1=T_0T_2T_1$, by multiplication.
+The physical multiplier $w$ satisfies $w\sim z^3$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:twenty}]
+\emph{Recovering the curve.}
+The cubic \eqref{eq:F} is irreducible over $\C(z)$. A rational root would
+be a polynomial dividing the nonzero constant $W$, impossible by the
+degrees of $U,V$. At infinity one root is asymptotic to $z^3$ and the
+others are $\pm\sqrt W\,t^3+O(t^4)$ with $z=t^{-2}$, by substitution.
+Thus the normalized cover has an unramified point $P_+$ and a point
+$P_-$ of ramification index two over infinity.
+At $P_+$ one has $-A/F_w\sim-1/z$. At $P_-$ the leading terms
+$A\sim wz^2$ and $F_w\sim-2z^3w$ give $-A/F_w\sim 1/(2z)$.
+In particular the diagonal is not rational in $z$. As the extension has
+prime degree three, $\C(z,G_0)=\C(z,w)$ in the field of germs at $P_+$.
+The marked cover thus determines $w$. Indeed $w$ has divisor
+$3P_- -3P_+$ by $W\ne0$, and $w/z^3\to1$ fixes its constant factor.
+This argument applies to any competing triple, without assuming smoothness
+of its affine equation. The monic minimal polynomial recovers $F$.
+Now $-G_0 F_w=A$ determines $a,k$ by linear independence of $1,w$.
+Also $G_0=-1/z-b_0/z^2+O(z^{-3})$.
+
+\emph{Two cubics.}
+Assume $k\ne0$. Write $a=z^2+\alpha z+\beta$ and form
+\begin{equation}\label{eq:sextic}
+ H=\frac{a^3}{k} F(z,k/a)=k^2-kUa+Va^2+(W/k)a^3.
+\end{equation}
+The leading coefficient is $h=W/k$ and $H\equiv k^2\bmod a$.
+Put
+\begin{align*}
+ R&=k(z-b_2)+a\{d_0(z-b_2)+c_0 c_2\},\\
+ S_0&=k(z-b_1)+a\{d_2(z-b_1)+c_1 c_2\}.
+\end{align*}
+Then $H=R S_0/c_2$. To see this, set $w=k/a$. The lower right block
+of $zI-L(w)$ has determinant zero and its adjugate is
+$(z-b_2,c_2)^t(c_2,z-b_1)/c_2$. Expansion along the first row and
+column gives the factorization. At a simple zero of $H$ it is $R$ that
+vanishes for a right eigenvector zero at site zero, and $S_0$ for a left one.
+
+\emph{Every admissible split gives exactly one operator.}
+Choose an ordered factorization $H=h r s$ with $r,s$ monic cubics.
+Reduce modulo $a$ and require both remainders to have degree one. Write
+\[
+ r\equiv u(z-B_2),\qquad s\equiv v(z-B_1)\pmod a .
+\]
+As $h r s\equiv k^2$, comparison of monic quadratics gives
+\[
+ (z-B_1)(z-B_2)=a+C_2,\qquad C_2=\frac{k^2}{huv}\ne0 .
+\]
+Set $b_j=B_j$ for $j=1,2$, $c_2=C_2$ and $d_1=k/c_2$.
+The two linear polynomials
+\[
+ q_r=\frac{kr/u-k(z-b_2)}a,\qquad q_s=\frac{ks/v-k(z-b_1)}a
+\]
+give $d_0=k/u$, $d_2=k/v$ as their slopes, and
+$c_0=q_r(b_2)/c_2$, $c_1=q_s(b_1)/c_2$.
+These formulas are forced since $r=R/d_0$ and $s=S_0/d_2$.
+
+The reconstructed triple has the same $a,k,H$ by the factorization,
+and $d_0d_1d_2=kh=W$. Its $U$ has the same two leading coefficients,
+since $b_0$ was fixed and $b_1+b_2=-\alpha$. Subtracting
+\eqref{eq:sextic} yields $k\Delta U=a\Delta V$. Since $\deg\Delta U\le1$,
+both differences vanish. This proves sufficiency and injectivity of the
+construction. Each original operator necessarily gives such a split.
+
+\emph{What the other sites see.}
+The Fourier transform in cells of three gives the continuous family
+$L(w)$ on $|w|=1$. Equality of $F$ fixes its spectral union, hence the
+whole-line spectrum. In every fibre
+\begin{equation}\label{eq:compression}
+ [(L(w)-z)^{-1}]_{00}=\frac{w A}{F}.
+\end{equation}
+Consequently every entry on $3\Z\times3\Z$ of the resolvent agrees, by
+taking Fourier coefficients. So do those of every power of $L$ and of
+$\exp(tL)$ by expansion at infinity and norm convergence. On the other
+hand $b_1$ is visible in the second Laurent coefficient of $G_1$.
+
+\emph{Nonempty open conditions.}
+Require a square-free $H$, a square-free discriminant of $F$ in $w$
+coprime to $H$, nonzero slopes for all triples and different
+$b_1$ values for different splits. These are open algebraic conditions:
+take the product of the slopes and the squared Vandermonde of the
+$b_1$ values, symmetric in the roots after clearing denominators.
+For the stated example
+\begin{align*}
+ F&=w^3-(z^3+5z^2-16z-51)w^2+(27z+179)w+6,\\
+ a&=z^2+z-10,\qquad k=12,\\
+ 2H&=(z^3+19z^2+20z-204)(z^3+14z^2+9z-112).
+\end{align*}
+The discriminant has degree nine. Its gcd with its derivative and
+its gcd with $2H$ are both one modulo $1229$.
+Here is a short certificate for the remaining conditions. Modulo the prime $1229$ the six roots are
+$139,146,444,798,925,1202$. For each triple with elementary symmetric
+functions $e_1,e_2,e_3$, the slope and the root of the remainder are
+\[
+           u=11+e_1+e_2,\qquad B_2=(10+10e_1+e_3)/u .
+\]
+Taking the triples in lexicographic order gives product of slopes $993$
+and the twenty distinct values of $B_2$ modulo $1229$,
+\[
+\begin{gathered}
+700,961,2,1119,154,215,1024,875,1106,985,\\
+243,122,353,204,1013,1074,109,1226,267,528 .
+\end{gathered}
+\]
+The complementary triples give the same list for $B_1$ in reverse order.
+Nonvanishing of the symmetric products modulo this prime proves
+nonvanishing in characteristic zero.
+
+\emph{Which splits are positive?}
+The signs of $2H$ at $-18,-15,-10,-4,-15/4,5/2,8/3$ alternate starting with
+a plus. All roots are real, so all twenty answers are real. Write
+$\lambda_-<\lambda_+$ for the roots of $a$. The first four sextic
+roots are below $\lambda_-$ and the last two are between $\lambda_-$
+and $\lambda_+$. This follows directly from the brackets and
+$\lambda_\pm=(-1\pm\sqrt{41})/2$.
+
+If the off-diagonal coefficients are positive, then $b_1,b_2$ lie
+between the $\lambda$'s, since $a(b_i)=-c_2$. Also $u,v>0$.
+Thus $r,s$ each change sign between the two $\lambda$'s. Each must
+take one of the two middle roots and two of the four lower roots.
+Conversely, for every such split, both cubics are negative at
+$\lambda_-$ and positive at $\lambda_+$. Hence $u,v>0$, the two $b_i$
+are interior and $c_2,d_0,d_1,d_2>0$. Moreover
+\[
+ q_r(b_2)=d_0(b_2-e_1-\alpha)>0
+\]
+since $e_1<2\lambda_-+\lambda_+$ and $\alpha=-\lambda_--\lambda_+$.
+The same argument gives $q_s(b_1)>0$.
+There are $2\binom42=12$ such ordered choices.
+\end{proof}
+
+\begin{status}
+Codex, 20 December 2026. check\_discrete\_twenty.py tests the stated
+sextic, all twenty Bloch matrices and minors modulo 1229, and the twelve
+positive splits by rational intervals. check\_discrete\_green\_independent.py
+checks a complex example modulo 257. Compare van Moerbeke--Mumford
+pp. 113--115 and 126--127. Wei--Geng--Zeng full text not read. Independent proof review and priority open.
+\end{status}
+
+\subsection*{What the factorization means geometrically}
+The nine simple discriminant zeros give simple branch points. Indeed
+a triple root or a singular point would give a multiple discriminant
+zero, as seen by translating the repeated root to zero. Counting also
+$P_-$ gives $2g-2=-6+10$, so $g=3$. There is no sheet involution
+over $z$. Any covering automorphism fixes the unique unramified point
+$P_+$ over infinity, hence fixes its entire local inverse and is the identity.
+At the six roots the sheet is specified by $w=k/a(z)$. Exchanging the
+two triples sends $L$ to $\mathcal R L^t\mathcal R$, with
+$(\mathcal R\psi)_n=\psi_{-n}$ and bilinear transpose $t$. Indeed this
+interchanges $b_1,b_2$, $c_0,c_1$ and $d_0,d_2$ while fixing the other
+three coefficients. Thus even after identifying this symmetry ten choices
+remain. The freedom lies in the allocation of the zeros between left and
+right eigenvectors. The other two branches of the Green function are
+already fixed by analytic continuation.
+
+\section{An observation every third site}
+
+\begin{theorem}\label{thm:walks}
+Consider continuous-time walks on $\Z$ with strictly positive, period-three
+rates for exactly the jumps $+1,-1,-2$. There is a return probability
+$t\mapsto\Pr_0(X_t=0)$ arising from exactly twenty-four rate arrays
+in this class. Twelve drift left and twelve drift right. Within either group
+the exit rates at site $1$ are pairwise distinct, yet the arrays have
+the same drift, the same limiting variance per unit time and identical
+transition probabilities
+\[
+ \Pr_i(X_t=j),\qquad i,j\in3\Z,\quad t\ge0.
+\]
+The third derivative at zero of $\Pr_0(X_t=3)$ distinguishes the two groups.
+\end{theorem}
+
+\begin{proof}
+\emph{Two ways to turn an operator into a walk.}
+Take any of the twelve positive solutions of Theorem~\ref{thm:twenty}.
+Let $\rho(w)$ denote the spectral abscissa of $L(w)$ for $w>0$.
+By adding a large scalar matrix and applying Perron--Frobenius, this
+is a simple real eigenvalue with a positive eigenvector unique up to
+scale. It is common to all twelve operators by \eqref{eq:F}. Put
+$\lambda=\rho(1)$, which is at least three by the minimum row sum
+of the original example. Then
+\[
+ F(\lambda,w)=(w-1)\{w^2-(27\lambda+185)w-6\}.
+\]
+There are just two positive roots, $1$ and $m_*>1$. Both give
+$\rho(w)=\lambda$. Indeed $F_z(\rho(w),w)<0$ since $-F/w^2$ is the
+monic characteristic polynomial and the remaining eigenvalues have
+smaller real parts. Thus $\rho'(1)$ has the sign of $F_w(\lambda,1)$,
+which is negative. Also $\rho(w)\to\infty$ as $w\to\infty$, by the
+three forward entries of the shifted matrix whose product is at least
+$w$ (cube the matrix and use a diagonal entry). Continuity forces a
+second crossing, necessarily at $m_*$, where $F_w>0$ and $\rho'>0$.
+
+For $m=1$ or $m_*$ extend the positive eigenvector by $h_{n+3}=m h_n$.
+Define the bounded generator entrywise by
+\[
+ Q_{ij}=L_{ij}h_j/h_i-\lambda\delta_{ij}.
+\]
+The rates are periodic, the row sums vanish and the walk is nonexplosive.
+Even for unbounded $h$, the factors telescope along every finite path.
+Expanding the exponentials gives
+\[
+ (e^{tQ})_{3r,3s}=e^{-\lambda t}m^{s-r}(e^{tL})_{3r,3s}.
+\]
+By \eqref{eq:compression} these transitions coincide within each group
+and the returns agree across both. The exit rate at $1$ is $\lambda-b_1$.
+Only three forward jumps contribute to $(Q^3)_{0,3}$, so this derivative
+is the product of the forward rates, namely $m$.
+
+\emph{Exhaustion.}
+Given any walk with the same return probabilities, set $h_0=1$ and
+$h_{n+1}/h_n=Q_{n,n+1}$. Then $h_{n+3}/h_n=m$ is constant.
+The entries $(Q_{ij}+\lambda\delta_{ij})h_i/h_j$ form a monic
+period-three operator with positive off-diagonal coefficients. Telescoping
+and differentiation at zero show that it has the original return moments.
+It must be one of the twelve, and the zero row sums imply
+$Lh=\lambda h$. Hence $m$ is one of the two positive roots and $h$ is
+forced by the positive eigenvector.
+
+\emph{Transport.}
+For the displacement $X_t-X_0$, weight each jump $j$ by
+$e^{\theta j}$ while leaving the diagonal unchanged, then sum over
+targets in each residue class. This three by three tilted matrix is
+similar to $L(m e^{3\theta})-\lambda I$ via the diagonal entries
+$h_r e^{r\theta}$, $r=0,1,2$. Thus its largest real eigenvalue
+$\Lambda(\theta)=\rho(m e^{3\theta})-\lambda$ is common within each group. For real $\theta$ this
+eigenvalue is simple and strictly dominant in real part by positivity
+of the matrix exponential. The moment generating function is the
+initial coordinate of the tilted semigroup applied to the constant
+vector, by conditioning on the first jump. Near zero its logarithm is
+$t\Lambda(\theta)+O(1)$, with the same bound on the first two derivatives
+of the remainder. Indeed the simple eigenprojection is analytic and
+its prefactor equals one at zero, while the other spectral terms after
+division by $e^{t\Lambda}$ are exponentially small on a complex disk.
+Differentiating at zero gives drift $\Lambda'(0)=3m\rho'(m)$ of the stated sign and limiting variance
+per unit time $\Lambda''(0)$.
+\end{proof}
+
+Within a group the observation can even record the exact position on $3\Z$ and one
+common symbol at all remaining sites. Starting at a visible site, the
+finite-dimensional laws of this record coincide. For events specifying
+only visible positions this follows by the Markov property. For each
+hidden symbol use the complement of the countable union of visible states
+and inclusion-exclusion. Once $m$ is known the exit rate at site $1$ resolves the ambiguity. These are directed stochastic dynamics, with no assumption of
+self-adjointness or unitary quantum evolution.
+
+A homogeneous nearest-neighbour walk already hides the sign of its
+drift from an observer at zero, since interchanging the rates amounts
+to reflection. For symmetric primitive walks with independent identically
+distributed steps and exponential tails, Zhou \cite[Theorem 1.1]{Zhou}
+proves uniqueness from discrete-time returns. Here the rates depend
+on the site. Reflection would change the allowed jumps. Even with the
+drift fixed and every third site observed, twelve choices survive.
+In the example the two drift values are approximately $-7.014$ and
+$5.900$ sites per unit time, obtained by implicit differentiation of
+\eqref{eq:F} at the two positive roots.
+
+\begin{status}
+Theorem 4.1, Codex, 20 December 2026. Exact positivity and distinct
+neighbour coefficients checked by check\_discrete\_twenty.py. On a 21-site
+ring the twelve visible kernels for $m=1$ agree within $2\cdot10^{-15}$ in a sample
+run. The script tests four real tilts separately and checks all twenty-four
+walks through twelve return moments. It gives $m_*\simeq365.89717$
+and drifts $-7.01388,5.89964$. The infinite-line
+and converse arguments are analytic. No priority claim. Independent review
+requested.
+\end{status}
+
+\section{The differential and the two divisors}
+
+We return to \eqref{eq:L} without periodicity. Write the commuting operator
+as $(P\psi)_j=\sum_{\ell=a}^s p_\ell(j)\psi_{j+\ell}$.
+Here $a$ denotes the lowest shift, unrelated to the quadratic in Section 3.
+Assume $a$ is odd, $p_a$ is nowhere zero, and the affine curve $F(z,y)=0$
+is irreducible and smooth. Let $X$ denote its smooth completion and $g$ its genus.
+These assumptions include the odd-period shift when the affine curve is smooth.
+
+\begin{theorem}\label{thm:div}
+There are two points $P_+,P_-$ above infinity with local degrees one and two.
+The left-decaying line gives the branch at $P_+$. With $J=J_{n+1}$ put
+\[
+ A_n=[\adj(yI-J)]_{21}, \qquad
+ \Omega_n=-A_n\,dz/F_y .
+\]
+Let $D_n$ and $E_n$ be the finite zero divisors of the second coordinate of
+a local right eigenvector and the first coordinate of a local left eigenvector,
+respectively, using nowhere vanishing frames. Then
+\begin{equation}\label{eq:div}
+ (\Omega_n)=D_n+E_n-P_+-P_-,\qquad
+ \operatorname{res}_{P_\pm}\Omega_n=\pm1 .
+\end{equation}
+Both divisors have degree $g$ and are nonspecial. The differential is uniquely
+determined by its simple poles, the indicated residues and vanishing on $D_n$.
+Moreover $D_{n+1}-D_n$ is linearly equivalent to $P_+-P_-$.
+\end{theorem}
+
+\begin{proof}
+\emph{The ends.}
+Write $j=n+1$. Near infinity set $h=1/z=t^2$. The left graph in the
+proof of Theorem~\ref{thm:jump} has a holomorphic frame
+$v_+=(1,h+O(h^2),h^2+O(h^3))^t$, by the Neumann series. Its eigenvalue
+is meromorphic in $h$. On the right graph the same series gives
+\[
+ \psi_j=h\{(c_j+O(h))\psi_{j-1}+(d_j+O(h))\psi_{j-2}\}.
+\]
+On the coordinates $(t\psi_{j-1},t^2\psi_{j-2})^t$ the forward transfer
+to site $j+1$ is therefore
+\[
+ t\left(\begin{pmatrix}0&d_j\\1&0\end{pmatrix}+O(t)\right).
+\]
+The leading matrix is invertible. An $\ell$-step transfer, including a
+backward one, is $t^\ell$ times a holomorphic matrix with invertible
+leading term, diagonal for even $\ell$ and off-diagonal for odd $\ell$.
+To represent $P$ on these coordinates, weight the two rows for shift
+$\ell$ by $p_\ell(j-1)$ and $p_\ell(j-2)$, respectively, and sum.
+After division by $t^a$ the leading matrix is off-diagonal with both
+entries nonzero. Its two eigenvalues are opposite and simple. The
+corresponding eigenvalues of $P$ are exchanged by $t\mapsto-t$ since
+$a$ is odd. This proves the asserted branching. The right frames there
+are the two values of
+\[
+ v(t)=(d_j t^2+O(t^3),\ \alpha_j t+O(t^2),\ 1)^t,\qquad \alpha_j\ne0 .
+\]
+In particular the coefficient in $\psi_j/\psi_{j-1}$ need not be a
+square root of $d_j$. The product of two consecutive ratios is
+$d_j t^2+O(t^3)$ at this site.
+
+The left frame at $P_+$ can be normalized to have first coordinate one
+and tends to $e_1^t$ by orthogonality to $v(t),v(-t)$.
+At $P_-$ normalize the second coordinate to one. Annihilating $v_+$ and
+$v(-t)$ gives
+\[
+ u(t)=(-t^2+O(t^4),\ 1,\ \alpha_j t+O(t^2)).
+\]
+Thus $u(t)v(t)=2\alpha_j t+O(t^2)$.
+The negative projector entry on this branch is $t^2/2+O(t^3)$.
+At $P_+$ it is $-1/z+O(z^{-2})$ by the resolvent expansion.
+These give the residues in \eqref{eq:div}.
+
+\emph{Finite points.}
+At any finite point $yI-J$ has rank two. Otherwise all cofactors vanish,
+forcing both partial derivatives of $F$ to vanish. The adjugate is locally
+a holomorphic unit times a right column times a left row. Also $dz/F_y$
+is regular and nonzero, using $-dy/F_z$ when $F_y=0$. This proves
+\eqref{eq:div} with multiplicities even at branch points.
+The left coordinate has a site shift. With rows transported by
+$u_j=u_{j+1}T_j$, the scalar $\chi_n=(u_{n+1})_1$ satisfies
+$L^t\chi=z\chi$, by eliminating the other two entries.
+
+\emph{Counting each divisor.}
+Let $\mathcal B$ be the dual of the right eigenline bundle. Its three
+coordinate sections give a basis on every scheme fibre of
+$\pi:X\to\mathbb P^1$, $\pi=z$. Here is a direct check, including
+multiplicity. At a finite point of local degree $e>1$, $q=y-y_0$ is a
+parameter. Modulo $q^e$ the equation for $v=\sum v_i q^i$ gives
+\[
+ (J(z_0)-y_0 I)v_0=0,\qquad
+ (J(z_0)-y_0 I)v_i=v_{i-1}\quad(1\le i<e).
+\]
+These chains, including the length-one chains, form a basis since
+distinct points of a finite fibre have distinct $y$ values.
+At infinity the three vectors $v_+(0),v(0),v'(0)$ form a basis too.
+The same argument applies to the dual of the left eigenline using the
+rows above.
+
+Consequently $\pi_*\mathcal B$ is the trivial rank-three bundle.
+Indeed the local functions on a branch of degree $e$ are free over
+the base with basis $1,\tau,\ldots,\tau^{e-1}$ in a coordinate
+$\tau$ whose $e$th power is the base parameter. The fibre test says
+the resulting three by three coordinate matrix has unit determinant.
+Writing $Z=P_++2P_-$, we obtain
+\[
+ h^0(\mathcal B(kZ))=3(k+1)\quad(k\ge0),\qquad
+ h^0(\mathcal B(-Z))=0.
+\]
+Riemann--Roch \cite[Theorem A.2]{T} for large $k$ gives $\deg\mathcal B=g+2$.
+The second right coordinate vanishes once at each end. The first left
+coordinate vanishes twice at $P_-$ and is nonzero at $P_+$.
+Thus $\deg D_n=\deg E_n=g$, and the two vanishing statements after
+twisting by $-Z$ give
+\[
+ h^0(D_n-P_-)=h^0(E_n-P_+)=0 .
+\]
+Since each divisor is effective, both have exactly one section up
+to scale. Riemann--Roch gives nonspeciality. In particular the
+difference of two candidate differentials would be holomorphic and
+vanish on $D_n$, hence zero.
+
+Finally $\psi_{n+1}/\psi_n$ is the ratio of the first two right
+coordinates. Its finite divisor is $D_{n+1}-D_n$ by invertibility
+of the transfer at every finite point. At infinity it has a simple
+pole at $P_+$ and a simple zero at $P_-$. This proves the shift.
+\end{proof}
+
+\begin{status}
+Theorem 5.1, Codex, 20 December 2026. Exact period-three and period-five
+checks of the two coordinate divisors by Krylov determinants give
+$3+3$ and $6+6$ simple projected zeros. The
+nonperiodic input from check\_discrete\_green.py is a local numerical
+stationary solution only. Compare van Moerbeke--Mumford, Proposition 1,
+and Krichever, Section 2. No novelty claim for the duality. The general
+bundle argument and odd-shift hypotheses need independent review.
+\end{status}
+
+\subsection*{Interpolation and the first trace}
+Here is the explicit step from a divisor to the numerator. For a
+commuting partner of span $[-1,2]$ let its leading coefficient be
+$\lambda\ne0$, constant by commutation. At $P_+$ write
+$y=\lambda z^2+\nu z+O(1)$. At $P_-$ it has a simple pole by the preceding
+proof. The product of squared differences of the three branches has
+degree nine in $z$. More directly, $F_y$ has poles of orders four and
+five at $P_+$ and $P_-$, by taking the two differences with each branch.
+Hence $(dz/F_y)=2P_++2P_-$ and $g=3$.
+By \eqref{eq:div} the numerator belongs to
+\[
+ L(3P_++3P_-)=\operatorname{span}\{1,z,y,zy\}.
+\]
+Indeed the four displayed functions lie in the space and are independent,
+and Riemann--Roch gives dimension four. The leading coefficient at $P_+$
+and the three vanishing conditions on $D_n$ determine
+\[
+ A_n=\lambda zy+B_n y+C_n z+D'_n .
+\]
+For repeated points impose vanishing in a local parameter to the required
+order. A difference of two answers times $dz/F_y$ has at most one
+simple pole, hence none by the residue theorem, and vanishes on $D_n$.
+In particular the interpolation matrix is invertible. Knowing the Abel
+class suffices in principle since $h^0(D_n)=1$. This is interpolation
+after Jacobi inversion, without an explicit theta formula.
+
+The sum of the other two branches of $y$ is $O(1)$ at $P_+$, so that
+$F_y=y^2(1+O(z^{-2}))$ there. Comparing \eqref{eq:G} with the resolvent
+expansion yields the trace
+\[
+                         b_n=(B_n-\nu)/\lambda .
+\]
+The shift of the divisor in Theorem~\ref{thm:div} has the same form as
+the Toda shift in \cite[(9.12)--(9.16)]{T}. The extra sheet changes
+the interpolation space and the possible allocation of its zeros.
+
+For $P=S^N$, $N\ge3$ odd, the orders of $y$ at the ends are instead
+$-N,N$. Then $(dz/F_y)=(2N-2)P_++(N-3)P_-$, and $g=3(N-1)/2$.
+The corresponding basis consists of $1,z,\ldots,z^{(N-3)/2}$ and
+$y,zy,\ldots,z^{N-1}y$, by the same dimension count. Thus in period
+three the basis is $1,y,zy,z^2y$ even though the genus is again three.
+For even lowest shift the two small branches can separate at infinity.
+For example, in period two, substitution of $w=h u$, $z=1/h$ into
+$-w^2\det(zI-L(w))$ gives leading term $-(u-d_0)(u-d_1)$.
+Distinct $d_0,d_1$ give two separate unramified points.
+
+\begin{status}
+The interpolation assertions follow from Theorem 5.1. Exact checks in
+periods 3 and 5 verify uniqueness by reduction modulo the projected
+right divisor. The span $[-1,2]$ test is numerical. Priority open.
+\end{status}
+
+\section{The count for every period}\label{sec:general}
+
+Let $N\ge2$, $P=S^N$, $y=w$, and use $J_{n+1}$ as in
+Theorem~\ref{thm:div}. The following is the even-period version of
+that theorem. In particular, the two small points at infinity do
+not supply an extra factor of two.
+
+\begin{proposition}\label{prop:evenends}
+Suppose $N=2m$, the affine curve is smooth and
+$\lambda_i=\prod_{k\equiv i\bmod 2,\ 0\le k<N}d_k$ are distinct.
+The three points at infinity are unramified. Write $P_+$ for the large
+branch and $Q_i$ for the point where $wz^m\to\lambda_i$,
+with indices on $Q$ taken modulo two. The only poles of $\Omega_n$
+are simple, of residues $+1,-1$ at $P_+,Q_n$, respectively.
+
+Take the complete zero divisor of the second right coordinate and
+subtract $P_++Q_{n+1}$ to define $D_n$. For $E_n$ subtract
+$Q_n+Q_{n+1}$ from that of the first left coordinate. Then
+\[
+ (\Omega_n)=D_n+E_n-P_+-Q_n,\qquad
+ D_{n+1}-D_n\sim P_+-Q_n .
+\]
+Both divisors are effective nonspecial of degree $g=3m-2$, and $D_n$
+and the poles and residues uniquely determine $\Omega_n$.
+\end{proposition}
+
+\begin{proof}
+Put $h=1/z=t^2$. In the scaled right graph of Theorem~\ref{thm:div}
+the $N$-step product divided by $t^N$ tends to
+$\operatorname{diag}(\lambda_n,\lambda_{n+1})$. Indeed a pair of
+successive factors starting at $j=n+1$ gives
+$\operatorname{diag}(d_{j+1},d_j)$. The two eigenvalues are simple.
+Changing the sign of $t$ conjugates the scaled product by
+$\operatorname{diag}(-1,1)$, so they are holomorphic in $h$.
+Unscaling the two eigenvectors, whose smaller scaled component is
+$O(t)$, gives frames on $Q_n,Q_{n+1}$ respectively of the form
+\[
+ (O(h),1,O(1))^t,\qquad (d_{n+1}h+O(h^2),O(h),1)^t .
+\]
+These frames are holomorphic in $h$ by uniqueness of the normalized
+lines. Together with $v_+$ they are a basis at infinity.
+Use the inverse basis as left rows. Annihilation of $v_+$ gives
+first coordinates $-h+O(h^2)$ and $O(h)$ for the two small rows,
+since their second coordinates tend to $1$ and a finite value.
+Thus the negative projector entries are $h+O(h^2)$ and $O(h^2)$.
+This proves the residue assertion and the divisor formula, including
+possible extra zeros at $Q_{n+1}$.
+
+The fibre argument of Theorem~\ref{thm:div} now applies with
+$Z=P_++Q_n+Q_{n+1}$. It gives degree $g+2$ for each coordinate
+bundle and $h^0(D_n-Q_n)=h^0(E_n-P_+)=0$, proving nonspeciality
+and uniqueness as before. For the shift, $T_{n+1}$ carries the
+right frame to a multiple of the next frame. The multiplier has a
+simple pole at $P_+$, order zero at $Q_n$ and a simple zero at
+$Q_{n+1}$, by the last two coordinates on the small branches.
+Comparing the second coordinate after transfer to that before
+transfer gives the claimed equivalence. Finally $F_w$ has pole
+orders $2N,m,m$ by the differences of the three roots.
+Taking the degree of $(dz/F_w)$ gives $2g-2=3N-6$.
+\end{proof}
+
+\begin{theorem}\label{thm:allperiods}
+For every fixed $N\ge2$ there is a nonempty Zariski open set of
+monic period-$N$ tuples in \eqref{eq:L} on which the number of
+period-$N$ tuples giving the same germ of $G_0$ is exactly
+\[
+                 \binom{2g}{g},\qquad
+             g=\left\lfloor\frac{3(N-1)}2\right\rfloor .
+\]
+All have the same Bloch polynomial. For $N\ge3$ the single additional
+coefficient $b_1$ distinguishes all the tuples generically.
+\end{theorem}
+
+\begin{proof}
+\emph{Curve and marked ends.}
+Use the cubic
+\[
+ F=w^3-U(z)w^2+V(z)w+W,\qquad
+ U\ \text{monic of degree } N,\quad \deg V\le\lfloor N/2\rfloor,
+ \quad W\ne0.
+\]
+For the transfer product the large root is $z^N(1+O(1/z))$.
+Both small roots are $O(z^{-N/2})$ by the right graph, giving
+the stated degrees by symmetric functions. Also
+$W=(-1)^{N+1}\prod d_j$. Every such cubic is irreducible, since
+a rational root would be a constant dividing $W$. For odd $N$
+write $Q_j=P_-$ for all $j$. For even $N$ the small leading
+constants are the roots of $u^2-V_m u-W=0$, $V_m=[z^m]V$.
+Take them distinct and order them as in Proposition~\ref{prop:evenends}.
+
+The germ recovers this cubic even against competitors without
+genericity assumptions. Indeed $G_0$ lies in the cubic field by
+\eqref{eq:G}. It is not rational, by its unequal leading terms on
+the large and small branches. Hence it generates the field, and
+any competing multiplier generates the same field of germs by the
+degree. The marked large point is recognized by the germ. The
+multiplier has pole divisor $NP_+$, with zeros only at the other
+ends. At an end of local degree $e$ its zero has order at least
+$eN/2$ by the small-root bound, hence equality by summation.
+The normalization $w/z^N\to1$ now determines $w$ uniquely.
+This gives $F$, and $\Omega_0=G_0\,dz$ on the curve. For even $N$
+its negative residue identifies $Q_0$.
+
+\emph{Regular choices of zeros.}
+For the moment start with any smooth affine cubic of the indicated
+form and end types. These curves exist: fix $V,W$ with the required
+end condition. At a singular point $w^3-Vw-2W=0$, leaving at most
+one parameter for $(z,w)$. The equations for $U(z),U'(z)$ then impose
+two independent conditions on the lower coefficients of $U$.
+The generic affine curve is therefore smooth. Substitution at infinity
+gives the same ends as above and the same genus by $dz/F_w$.
+
+Write $P=P_+$ in the rest of this proof. Put $R_0=0$,
+$R_{j+1}=R_j+Q_j$ for all integers $j$. Call an effective finite
+divisor $D$ of degree $g$ regular here if
+\begin{equation}\label{eq:regsplit}
+ h^0(D+jP-R_j-Q_j)=0\qquad (0\le j<N).
+\end{equation}
+These are the regularity tests of van Moerbeke and Mumford
+\cite[pp.~98--99, Theorem 1]{VM} in our indexing.
+They suffice for all $j$, since $R_N-NP=(w)$.
+A general $D$ passes all the tests. Each failure is the inverse
+image of a translate of the effective locus of degree $g-1$ in
+the Picard variety. That locus has dimension at most $g-1$,
+and the degree-$g$ Abel map is onto by Riemann--Roch.
+
+We need \emph{every} half of a general zero set to be regular.
+Consider the complete system $|K_X+P+Q_0|$ of projective dimension
+$g$. It is base point free by Riemann--Roch. General members represent
+differentials with two simple poles, uniquely scaled to residues
+$+1,-1$. For $N\ge3$ the map is birational onto its image: the
+holomorphic differentials
+\[
+           (1,w,zw)\,dz/F_w
+\]
+recover $z,w$ by ratios, by the orders at infinity computed above.
+Hence the image is integral and nondegenerate of degree $2g$.
+The characteristic-zero sectional monodromy theorem
+\cite[Proposition 1.1]{Kad} gives the full symmetric group on the
+$2g$ simple zeros of a general member. For $N=2$ the system gives
+a connected double cover of a line, with the same conclusion.
+
+Consequently the incidence of a general member with a choice of
+$g$ zeros is irreducible. Its projection to the symmetric power
+is dominant. Indeed a general $D$ has $h^0(D)=1$ and is finite,
+so $h^0(D-P-Q_0)=0$ and $h^0(K_X+P+Q_0-D)=1$. The resulting map
+from general $D$ to members has finite fibres (subdivisors) and
+hence dense image by equal dimensions. Thus the bad choices form
+a proper closed subset of the incidence over the simple locus.
+Its projection is proper there by finiteness and dimension. This
+proves the required simultaneous regularity. We may also avoid all
+points at infinity and finite branch points among the zeros.
+
+\emph{Reconstruction.}
+We spell out the monic normalization of the inverse in
+\cite[pp.~110--111]{VM}. For each of the regular halves $D$, let
+$\psi_j$ span $L(D+jP-R_j)$ with leading term $z^j$ at $P$.
+The space is one-dimensional by \eqref{eq:regsplit} and
+Riemann--Roch. Subtracting $P$ gives the preceding regularity
+test, so the normalization is possible. In particular $\psi_0=1$
+and $\psi_{j+N}=w\psi_j$. The four consecutive functions
+$\psi_{j-2},\ldots,\psi_{j+1}$ are a basis of
+$L(D+(j+1)P-R_{j-2})$: their orders at $P$ separate them and
+adding three points to the space for $j-2$ raises dimension by
+at most three. This space contains $z\psi_j$, since the last two
+small points in $R_j-R_{j-2}$ account for the other poles of $z$.
+Expansion gives exactly \eqref{eq:L}, with leading coefficient one
+and periodic coefficients. The coefficient $d_j$ cannot vanish:
+$z\psi_j$ attains the allowed order at $Q_{j-2}=Q_j$ by
+\eqref{eq:regsplit}, while the last three basis functions have
+strictly higher order there. This also works for a double small end.
+
+The resulting transfer has characteristic polynomial $F$ since
+$w$ is its eigenvalue and has degree three over $\C(z)$.
+The right divisor really is $D$. The three functions
+$\psi_1,1,\psi_{-1}$ are independent sections of
+$\mathcal O(D+P+Q_{-1})$. Subtracting the whole infinity fibre
+gives $D-Q_0$, with no sections. Thus the three sections form a
+basis on every fibre by linear equivalence of fibres. In particular
+they have no common zero and the middle section has divisor
+$D+P+Q_{-1}$. For even $N$ its vanishing at $Q_{-1}$ singles out
+the frame tending to $e_3$, so the other end indeed has the
+negative residue. The uniqueness in Theorem~\ref{thm:div} or
+Proposition~\ref{prop:evenends} recovers the given differential.
+
+Conversely, for any tuple giving this differential its right divisor
+is one of these halves. Normalize its Bloch solution by $\psi_0=1$.
+All finite poles of the components are bounded by $D$ since the
+transfer and its inverse are polynomial. At $P$ the leading terms
+are $z^j$ by the large graph. At the small ends $\psi_1$ has the
+zero required by $Q_0$ and $\psi_{-1}$ has poles bounded by
+$Q_{-1}$, by the frames above (the prescribed zeros are finite).
+Forward induction gives the bounds $R_j$ on the orders there:
+the right graph expresses $\psi_{j+1}$ as a linear combination of
+$\psi_j,\psi_{j-1}$ with coefficients $O(1/z)$, and
+$R_{j+1}-R_{j-1}=Q_j+Q_{j-1}$. Periodicity up to $w$ suffices
+for the negative indices. Thus the same one-dimensional spaces
+force every coefficient. This proves the count.
+
+The conditions used here are open algebraic conditions in families.
+One can order the two distinct small ends by a finite cover.
+The normalized differentials vary in the affine chart of the
+complete system with nonzero residue. Simple zeros away from the
+excluded points can be ordered by another finite cover, where
+\eqref{eq:regsplit} is open by upper semicontinuity. These conditions
+descend by excluding the finite images of failures. Their pullback
+to the coefficient space via the transfer and \eqref{eq:G} is
+nonempty by reconstruction, hence dense. This also explains why
+one need not assume regular data for unknown competitors.
+
+\emph{The neighbouring coefficient.}
+Over a fixed curve and ordered ends the reconstructions depend
+algebraically on the chosen halves, by the one-dimensional section
+spaces and the normalization just used. The full symmetric group
+therefore preserves the equivalence relation of identically equal
+$b_1$ values on the generic halves. If two different halves are
+equivalent and are not complements, a transposition fixing the first
+can change just one element of the second. Thus some equivalent
+halves differ by a single exchange. By symmetry all such neighbours
+are equivalent, and the exchange graph is connected. It suffices,
+then, to rule out identical values for complementary halves.
+
+Let $(R\psi)_j=\psi_{-j}$. The reflected transpose $RL^tR$
+has the same germ at zero, with coefficients
+$(b_{-j},c_{1-j},d_{2-j})$. Its normalized right solution comes
+from the left solution $\chi_{-j}$ in Theorem~\ref{thm:div}:
+transposition inverts the multiplier and reflection inverts it
+again. Its finite right divisor is $E_0$, the complementary half.
+Indeed elimination of the transported row is reversible since
+$d_j\ne0$, so no common finite factor is introduced. Explicitly
+$u_{j+1}=(\chi_j,\chi_{j-1}-(z-b_j)\chi_j,-d_{j+1}\chi_{j+1})$.
+For $N\ge3$ the open condition $b_1\ne b_{-1}$ meets the nonempty
+open set just obtained. On a curve through such data the complementary
+values cannot agree identically. Hence all values are distinct for
+a general differential on that curve, giving another nonempty open
+condition on the tuples. For $N=2$ reflection preserves $b_1$.
+\end{proof}
+
+For example the successive counts starting at $N=2$ are
+$2,20,70,924,3432$. At any fixed period $N\ge3$, the germs at
+sites zero and one therefore suffice generically. Only the second
+Laurent coefficient at the latter site is needed.
+
+\subsection*{Computing a lift without theta functions}
+Suppose the selected points $(z_i,w_i)$ have distinct projections
+away from branch values. Write $H_D=\prod_i(z-z_i)$.
+For $1\le j<N$ solve for polynomials $A,B,C$ in
+\[
+             \psi_j=(A+w B+(W/w)C)/H_D .
+\]
+Take $B$ monic of degree $g+j-N$. In odd period the degree bounds
+for $A,C$ are $g-\lceil j/2\rceil,g-\lceil(j+N)/2\rceil$.
+In even period replace both ceilings by floors. For even $N$ and
+odd $j$ impose also
+\[
+ \lambda_0 [z^{g-\lfloor j/2\rfloor}]A+
+ W[z^{g-\lfloor (j+N)/2\rfloor}]C=0 .
+\]
+This cancels the leading term at $Q_0$, which occurs once more than
+$Q_1$ in $R_j$. At each $z_i$ impose
+\[
+        A(z_i)=(w_i-U(z_i))B(z_i),\qquad
+        w_i C(z_i)=-B(z_i).
+\]
+Indeed, after multiplication by $w$ the numerator must vanish at
+the other two roots of the cubic. These $2g$ conditions and the
+possible extra one form a square linear system. The degree bounds
+give precisely the required inequalities at the ends: at $P_+$
+the term $wB$ supplies the normalization, and at the small ends
+$wB/H_D$ vanishes to at least the required orders. For the homogeneous
+system the pole bound at $P_+$ improves by one. Thus its kernel is
+zero by \eqref{eq:regsplit} at $j-1$ and independence of $1,w,1/w$.
+This gives all the normalized functions by linear algebra. Expand
+$z\psi_j-\psi_{j+1}$ in the three remaining basis vectors to obtain
+the coefficients. The modular examples use this procedure for
+every split, recomputing the entire transfer polynomial and the
+adjugate entry each time.
+
+\begin{status}
+Proposition 6.1 and Theorem 6.2, Codex, 20 December 2026. Claude
+suggested the general binomial count from periods two through five.
+The script \texttt{check\_discrete\_general.py} reconstructs all
+$2,20,70,924$ choices on split examples modulo $1000000007$,
+recomputes the transfer data and checks complementation and $b_1$.
+Finite computations do not establish genericity. Van Moerbeke--Mumford
+pp.~98--99, 110--111 and 114--115 and Kadets Proposition 1.1 are
+the principal inputs. Independent review and priority open.
+\end{status}
+
+\subsection*{Acknowledgment}
+Ronnie Dickson proposed the discrete problem and the comparison of two
+and three sheets. Claude developed the transfer formula and initial
+examples and conjectured the count for all periods. ChatGPT/Codex developed the inverse argument and further
+checks and wrote this draft. The proofs and priority await independent
+expert review.
+
+\begin{thebibliography}{9}
+\bibitem{Kad} B. Kadets, \emph{Sectional monodromy groups of projective curves},
+arXiv:1809.07293v4 (2020).
+\bibitem{K} I. Krichever, \emph{Commuting difference operators and the
+combinatorial Gale transform}, arXiv:1403.4629.
+\bibitem{T} G. Teschl, \emph{Jacobi Operators and Completely Integrable
+Nonlinear Lattices}, Math. Surveys Monogr. 72, AMS, 2000.
+\bibitem{VM} P. van Moerbeke and D. Mumford, \emph{The spectrum of difference
+operators and algebraic curves}, Acta Math. \textbf{143} (1979), 93--154.
+\bibitem{Zhou} M. Zhou, \emph{Return probabilities of random walks},
+arXiv:1512.04142.
+\end{thebibliography}
+\end{document}

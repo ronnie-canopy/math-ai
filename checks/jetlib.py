@@ -1,6 +1,6 @@
 """Differential-polynomial tools for checking the jet-matrix formulas (p = 3, DGU normalization)."""
 
-from functools import cache
+from functools import cache, lru_cache
 
 import sympy as sp
 
@@ -17,13 +17,19 @@ def jet(name: str, k: int) -> sp.Symbol:
 def dx(expr: sp.Expr, times: int = 1) -> sp.Expr:
     """Total x-derivative on the jet symbols name_k."""
     for _ in range(times):
-        out = sp.Integer(0)
-        for s in expr.free_symbols:
-            if "_" in s.name:
-                name, k = s.name.rsplit("_", 1)
-                out += sp.diff(expr, s) * jet(name, int(k) + 1)
-        expr = sp.expand(out)
+        expr = _derivative(expr)
     return expr
+
+
+@lru_cache(maxsize=512)
+def _derivative(expr: sp.Expr) -> sp.Expr:
+    """Reuse common prefixes of repeated total derivatives of immutable expressions."""
+    out = sp.Integer(0)
+    for s in expr.free_symbols:
+        if "_" in s.name:
+            name, k = s.name.rsplit("_", 1)
+            out += sp.diff(expr, s) * jet(name, int(k) + 1)
+    return sp.expand(out)
 
 
 def jet_matrix(top_row: list[sp.Expr], u: list[sp.Expr]) -> sp.Matrix:

@@ -24,6 +24,7 @@ from functools import cache
 import mpmath as mp
 import sympy as sp
 from jetlib import dx, jet, jet_matrix, y, z
+from operators import PsiDO, product
 
 random.seed(11)
 mp.mp.dps = 50
@@ -33,29 +34,9 @@ GENUS = (P_ORD - 1) * (M_ORD - 1) // 2
 U_NAMES = ("u0", "u1", "u2")
 U_WEIGHT = {"u0": 4, "u1": 3, "u2": 2}
 
-PsiDO = dict[int, sp.Expr]
-
-
-def gbinom(m: int, k: int) -> sp.Rational:
-    out = R(1)
-    for i in range(k):
-        out = out * (m - i) / (i + 1)
-    return out
-
 
 def mul(a: PsiDO, b: PsiDO, cutoff: int) -> PsiDO:
-    """Product of pseudo-differential operators, terms d^j with j < cutoff dropped."""
-    out: PsiDO = {}
-    for m, ca in a.items():
-        for n, cb in b.items():
-            k = 0
-            while m + n - k >= cutoff:
-                if m >= 0 and k > m:
-                    break
-                term = gbinom(m, k) * ca * dx(cb, k)
-                out[m + n - k] = sp.expand(out.get(m + n - k, 0) + term)
-                k += 1
-    return {k: v for k, v in out.items() if v != 0}
+    return product(a, b, cutoff, dx)
 
 
 def plus(a: PsiDO) -> PsiDO:
@@ -81,7 +62,9 @@ def fourth_root() -> PsiDO:
     for k in range(1, -CUT + 1):
         a = sp.Symbol("a")
         trial = {**x_op, -k: a}
-        x4 = mul(mul(trial, trial, CUT), mul(trial, trial, CUT), CUT)
+        # The second square can raise order by at most two.
+        square = mul(trial, trial, 1 - k)
+        x4 = mul(square, square, 3 - k)
         eq = sp.expand(x4.get(3 - k, 0) - L_OP.get(3 - k, 0))
         x_op[-k] = sp.solve(eq, a)[0]
     return x_op
@@ -89,9 +72,9 @@ def fourth_root() -> PsiDO:
 
 def operators(c: dict[int, sp.Rational]) -> PsiDO:
     x1 = fourth_root()
-    x2 = mul(x1, x1, CUT)
-    x3 = mul(x2, x1, CUT)
-    x5 = mul(L_OP, x1, CUT)
+    x2 = mul(x1, x1, -1)
+    x3 = mul(x2, x1, 0)
+    x5 = mul(L_OP, x1, 0)
     return add((1, plus(x5)), (c[3], plus(x3)), (c[2], plus(x2)), (c[1], plus(x1)))
 
 

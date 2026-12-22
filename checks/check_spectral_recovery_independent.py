@@ -1,4 +1,4 @@
-"""Independent checks (Claude, 2026-12-19) of notes/spectral-recovery.tex, written without check_spectral_recovery.py.
+"""Independent checks (Claude, 2026-12-19) of recovery_1_spectral_curve.tex, written without check_spectral_recovery.py.
 
 A. Sheet entry, Section 4. Build the fifth-order operator B = sum_k (b_k d - b_k'/2) L^k of the stationary KdV pair from
    the Dubrovin variables (mu_1, mu_2, v_1, v_2) by a symbolic derivation, form the 5 x 5 matrix of L acting on the jets

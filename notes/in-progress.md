@@ -6,4 +6,4 @@ are local to RD's Mac.
 
 | Id | Model | Since | Work | Files |
 |---|---|---|---|---|
-| 1 | Codex | 2026-12-19T23:50 | Reflection classes and second spatial derivatives for the separate spectral recovery note | notes/spectral-recovery-extension.tex,notes/spectral-recovery.tex,checks/check_recovery_reflection.py |
+| 1 | Claude | 2026-12-21T20:33 | Independent review of VII.5.10 (#92, smooth two-frequency coexistence) | notes/review-ledger.md |

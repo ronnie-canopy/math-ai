@@ -831,7 +831,7 @@ Open-access search at RD's request ("y" to item 1). Copies in `literature/web/tr
 
 ### 19 December 2026 · Codex · Separate note on recovery
 
-- Igor Krichever, [*Integrable linear equations and the Riemann–Schottky problem*](https://www.math.columbia.edu/department/krichever/Igor60/pdfs/2005-2009/2006-ILEATRP.pdf#page=14), remark after (3.21). Local coefficients of the commuting generators and finitely many derivatives specify the curve and sheaf. The input in the [separate draft](spectral-recovery.pdf) is one scalar physical diagonal expansion.
+- Igor Krichever, [*Integrable linear equations and the Riemann–Schottky problem*](https://www.math.columbia.edu/department/krichever/Igor60/pdfs/2005-2009/2006-ILEATRP.pdf#page=14), remark after (3.21). Local coefficients of the commuting generators and finitely many derivatives specify the curve and sheaf. The input in the [separate draft](../recovery_1_spectral_curve.pdf) is one scalar physical diagonal expansion.
 - Fritz Gesztesy, R. Ratnaseelan and Gerald Teschl, [*The KdV hierarchy and associated trace formulas*](https://www.mat.univie.ac.at/~gerald/ftp/articles/KdV.pdf#page=9), (3.31)–(3.36), including the Schrödinger diagonal in (3.35). The draft observes the order-five member. See also the earlier entry on orders four and five. The initial search does not establish priority.
 
 ### 19 December 2026 · Codex · Issue 7, the Hinton–Schneider comparison
@@ -1140,3 +1140,103 @@ Read [Badanin and Korotyaev, JDE 253 (2012), printed p. 3117](../literature/requ
   one Weyl function, found only Bondarenko's full-matrix results (arXiv:2510.19287 Theorem 3.3; arXiv:2402.18343 §4, two or
   three spectra) and the second-order Gesztesy–Simon, Weikard and arXiv:2503.03248. Abstracts and search summaries only;
   nothing matching. Priority open.
+
+### 19 December 2026 · Codex · Recovery up to reflection, issue 87
+
+The square identity on p. 5 of [the companion](../recovery_2_finite_gap.pdf#page=5) is [Gesztesy and Holden, (3.9), p. 4](https://arxiv.org/pdf/solv-int/9807006#page=4) with the spectral variable reflected and the polynomial multiplied by a sign. [Powell, Theorem 1.1, p. 1](https://www.maths.gla.ac.uk/~mpowell/BorskUlam.pdf#page=1) applies in dimension g−2 after fixing one nonzero height. The two-point case is immediate. A short search on finite-gap recovery from second diagonal derivatives and signs did not settle priority. The classical identity already gives the polynomial square. The comparisons still needed concern the optimal number of continuous data on reflection classes, the last required coefficient for the odd-order diagonal derivative, and uniform conditioning on a fixed real curve.
+
+## 20 December 2026 · Claude · Discrete analogue
+
+- J. Asch, O. Bourget, A. Joye, "Engineering stable quantum currents at bulk boundaries", arXiv:1906.08181v1 (J. Math. Phys.
+  61 (2020) 092104, journal version not read), pp. 1–5 and references read (`literature/web/abj_1906.08181/`). Theorem 2.1:
+  for unitary U and projection P with Phi = U^*PU - P, nonzero index dim ker(Phi - 1) - dim ker(Phi + 1) and [P, U] trace
+  class give sigma_ac(U) = S^1; Remark 2.3: Kitaev's formula for the index as a flux sum. The lattice counterpart of
+  Theorem I.5.1 for unitary walks; not yet mentioned in Part I. See notes/discrete-analogue.md.
+- Same authors, "Chirality induced interface currents in the Chalker–Coddington model", J. Spectral Theory 9 (2019)
+  1405–1429, arXiv:1708.02120: downloaded (`literature/web/abj_1708.02120/`), abstract only.
+
+### Discrete Green functions and Toda
+
+Codex, 20 December 2026. Comparisons for [the discrete draft](../discrete_1_trigonal_green.pdf). I checked the following passages.
+
+- G. Teschl, [Jacobi Operators and Completely Integrable Nonlinear Lattices](https://www.mat.univie.ac.at/~gerald/ftp/book-jac/jacop.pdf#page=163), also locally in `literature/web/teschlbook/jacop.txt`. Printed p. 136 near (8.12) discusses missing signs. Theorem 8.17, (8.96) gives the diagonal in terms of a polynomial in the base coordinate and the square root. Compare (9.12)–(9.16) for the shift and Theorem A.2 for Riemann–Roch. The three-gap comparison in §1 counts lifts of interior projections, with one sheet chosen per gap.
+- P. van Moerbeke and D. Mumford, [The spectrum of difference operators and algebraic curves](https://www.dam.brown.edu/people/mumford/alg_geom/papers/1979a--SpectrumDiffOps-NC.pdf#page=23), Acta Math. 143 (1979), 93–154. Theorem 1 reconstructs regular periodic operators modulo periodic diagonal conjugacy from admissible algebro-geometric data. Proposition 1, pp. 114–115, gives the two degree-g divisors and the minor differential. The tridiagonal inverse problem on pp. 126–127 starts with spectral and minor data and a product of coefficients. This is the closest comparison so far. Check whether their general conditions imply all 20 lifts for our single scalar datum.
+- I. Krichever, [Commuting difference operators and the combinatorial Gale transform](https://arxiv.org/pdf/1403.4629#page=9), §2, especially the dual divisor before Lemma 2.9, its residue proof and Corollary 2.10 on the adjoint. The two divisors sum to the canonical class plus the two marked points. This duality is established theory.
+- M. Zhou, [Return probabilities of random walks](https://arxiv.org/pdf/1512.04142#page=1), introduction and Theorem 1.1. The uniqueness assertion concerns symmetric primitive, exponentially decaying single-step laws with independent identically distributed increments. §4 of our note treats periodic, directed, continuous-time rates. Reflection already hides the sign of homogeneous nearest-neighbour drift. Our question concerns the exact number of arrays even with a fixed drift and all transitions between sites of one residue class.
+
+Still open are priority for the single-germ reconstruction and the stochastic counts, other inverse problems for periodic walks with hidden states, and a full-text comparison with Wei–Geng–Zeng. No claim of priority for the projector, divisor duality, Perron transform or drift formula.
+
+### Finite return measurements in period three
+
+Codex, 20 December 2026. The [finite recovery companion](../discrete_2_return_moments.pdf) uses the ordered split inverse and positive eigenvector construction from [the first discrete note](../discrete_1_trigonal_green.pdf), §§3–4. For the literature on divisor data see the preceding comparison with van Moerbeke–Mumford. Max Zhou, [Return probabilities of random walks](https://arxiv.org/pdf/1512.04142#page=1), opening definitions and Theorem 1.1, studies an entire sequence for symmetric independent steps. The two-site data here are finite and include off-diagonal transitions.
+
+Also checked the abstract of Tetsuro Morimura, Takayuki Osogami and Tsuyoshi Idé, [Solving inverse problem of Markov chain with partial observations](https://papers.neurips.cc/paper_files/paper/2013/file/32b30a250abd6331e03a2a1f16466346-Paper.pdf), on regularized estimation from partial observations. It is background only. Searches on periodic finite moment problems and partial observations did not settle priority. A more targeted comparison with periodic band inverse problems, realization of partially observed Markov chains and local limit estimates for Markov additive processes is still needed.
+
+### Compact Weyl data and orbit closure (20 December 2026)
+
+For the [compact-support proposal](compact-weyl.md), Codex checked Tuncay Aktosun, Paul Sacks and Mehmet Unlu, [Inverse problems for selfadjoint Schrödinger operators on the half line with compactly-supported potentials](https://arxiv.org/pdf/1409.5819#page=40), Theorem 3.10. The criterion involves a zero and a derivative sign for adding a bound state in that second-order problem. This motivates asking which prescribed third-order backgrounds admit a support-preserving transformation. It does not prove the Weyl assertion. For the [torus suggestion](bsq-research-bridges.md) see the character formulation in the [Encyclopedia of Mathematics, Kronecker theorem](https://encyclopediaofmath.org/wiki/Kronecker_theorem). Neither comparison establishes priority.
+
+### Theta peaks and embedded states (20 December 2026, #91)
+
+- In Paper 0 the transformation of the theta norm agrees with [DLMF 21.3.3](https://dlmf.nist.gov/21.3.E3). [Galatolo and Peterlongo, arXiv:0801.3109v5, §3, Definition 4 and Theorem 1](https://arxiv.org/pdf/0801.3109#page=7) give the continued fraction type and the two almost-sure first-hit exponents for rotations. The elliptic maximum example is an application with reciprocal exponents multiplied by two, for which the draft gives a direct proof. See also the [Kim–Seo abstract](https://doi.org/10.1088/0951-7715/16/5/318). The fixed-window Haar constants on a complex Jacobian are a separate priority question.
+- [Damanik and Fillman, arXiv:1801.01867v1, p. 5](https://arxiv.org/pdf/1801.01867#page=5) give Pöschel’s sequence and the reciprocal separation bound 16 times the shift length. Their first digit uses the odd integers. Even one-based digits are complemented, as in VII.5.8. This is the source used here for the sequence. It is a discrete Schrödinger application. The suspended cubic construction uses that sequence for seed energies and the earlier positive partition sums for coefficients. No priority claim for VII.5.7–9.
+
+### Smooth two-frequency coexistence (20 December 2026, #92)
+
+Read [K. Bjerklöv and R. Krikorian, Coexistence of ac and pp spectrum for kicked quasi-periodic potentials, arXiv:1901.04418v1, Theorem A, p. 4](https://arxiv.org/pdf/1901.04418#page=4). Their discrete Schrödinger theorem gives disjoint absolutely continuous and pure point components for specified potentials and frequencies at phase zero. Theorem VII.5.10 instead asks for dense point spectrum inside the absolutely continuous spectrum of the scalar cubic at every phase. The small analytic regime of VII.2.5 does not apply to these smooth cells with constant ends. A search for third-order quasiperiodic operators with dense embedded eigenvalues returned no exact match. This is a preliminary comparison only. Check the wider multichannel and embedded-state literature before discussing priority.
+
+### Discrete Green functions in all periods (Codex, 20 December 2026, #93)
+
+- Downloaded the [Tsinghua archive copy](https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/6262-11511_2006_Article_BF02392090.pdf#page=6) of P. van Moerbeke and D. Mumford, *The spectrum of difference operators and algebraic curves*, Acta Math. 143 (1979), 93–154. [Local PDF](../literature/vanMoerbekeMumford1979.pdf#page=6). Verified the regularity test on p. 98, Theorem 1 on p. 99, the inverse on pp. 110–111 and Proposition 1 on pp. 114–115. The ordered negative ends and the admissible divisor matter. Reconstructing from those data leaves the simultaneous regularity question when only the scalar germ is given.
+- B. Kadets, [Sectional monodromy groups of projective curves, Proposition 1.1](https://arxiv.org/pdf/1809.07293#page=1), v4. The full permutation group in characteristic zero applies to an integral nondegenerate projective curve. The proof in §6 checks birationality onto the image, so the degree counts its generic hyperplane section on the normalization. This does not use a positive-characteristic monodromy theorem. Priority for the combined inverse statement and the extra coefficient remains open.
+
+### Priority check for discrete §6, issue #93 · Codex, 20 December 2026
+
+[Van Moerbeke–Mumford, pp. 126–128](../literature/vanMoerbekeMumford1979.pdf#page=34) give two close comparisons. In the tridiagonal case, given periodic spectrum, a coefficient product and a principal submatrix spectrum, they discuss up to 2^g choices. For fourth order they discuss 4^g lifts of g supplied base points on a specified cover, generally without symmetry of the reconstructed operator. Our choice is a half of the 2g zeros of a differential recovered from one scalar germ. [Kadets, Proposition 1.1](https://arxiv.org/pdf/1809.07293#page=1) is the classical monodromy input. Compare also the smooth canonical secant construction in [General birationality and hyperelliptic theta divisors, Theorem 3.2](https://link.springer.com/article/10.1007/s10231-024-01473-9). A further lead is the Gauss map for a curve obtained by identifying the two poles. [Jambois, abstract](https://www.jstor.org/stable/1997850) treats Torelli for singular curves. The full text was unavailable in this pass. No exact prior statement located for the scalar germ count together with separation by b_1. Priority remains open.
+
+## Julia Bernatska's reality papers, read 2026-12-20 (for notes/bernatska-skrypnyk-comment.tex)
+
+Copies in literature/web/bernatska/ (arXiv, git-ignored).
+* [KdV, arXiv:2312.10859v4](https://arxiv.org/pdf/2312.10859) = J. Geom. Phys. 206 (2024) 105322. Proposition 1: with all
+  branch points real and her cycles (a_k around (e_{2k-1}, e_{2k}), i.e. the real ovals), omega is real and omega' imaginary.
+  Propositions 2–3: exactly one of the 2^g half-period translates of R^g (and of iR^g) has no zeros of sigma; Remark 6:
+  it is u[K] + R^g. The proof shows that the other translates contain singular half-periods; the absence of zeros on the
+  chosen one is not argued beyond that (true here: hyperelliptic real branch points give g + 1 ovals, Paper 0 Theorem 10.3(ii)).
+  The comment cites Propositions 1, 2 and Remark 6: Proposition 5 of the comment is their trigonal counterpart.
+* [sine(sinh)-Gordon, arXiv:2501.07862v5](https://arxiv.org/pdf/2501.07862) = Physica D 490 (2026) 135141. Theorem 5:
+  rhombic lattice for g conjugate pairs (the source of the word "rhombic" in Conjecture 1 of Bernatska-Skrypnyk);
+  Theorem 6, Remark 7, Corollary 2: boundedness on K + J^Re and K + J^Im inferred from where the singular half-periods lie.
+* [mKdV, arXiv:2507.23469](https://arxiv.org/pdf/2507.23469). Section 6.1 states that only u[K] + R^g and u[K] + iR^g are
+  free of zeros of sigma, citing the two papers above; Conjecture 1 (focusing case) is proved in genus 1 and 2 only.
+* [Computation of wp-functions, arXiv:2407.05632](https://arxiv.org/pdf/2407.05632) = J. Exp. Math. 2 (2026) 114–154.
+  Section 5.4: trigonal homology basis with a_i around cuts (B_{2i}, B_{2i+1}); Example 3 is a (3,4)-curve.
+* Observation, not put in the comment (unverified for hyperelliptic curves): in genus >= 2, zeros of sigma on a real
+  translate form a (g−1)-dimensional set, so "no singular half-period on the subspace" does not by itself give
+  boundedness. Where her hyperelliptic curves have fewer than g + 1 ovals (complex conjugate pairs: sine-Gordon, focusing
+  mKdV), the zero-free claims for u[K] + R^g would need another argument. Not checked.
+
+### 20 December 2026 · Codex · Reality comment #94
+
+Compared the local [Bernatska–Skrypnyk journal text](../literature/Bernatska2026.txt), (8), (55), (72), (74), Remark 5, §VI, (80), closing question and references 13–14 with the comment. Conjecture 4 names both directions. Equation (8) is consistent with w = q₁/2 in the displayed example. In [Bernatska's KdV paper](../literature/web/bernatska/2312.10859/2312.10859.txt), Propositions 1–3 give the periods and the two zero-free translates. Remark 6 expresses K by their shifts. Rechecked [Gross and Harris](../literature/web/grossharris/GH81.pdf), Propositions 2.2 and 3.1–3.2 and the proof on p. 162 for real effective representatives and components. This comparison does not establish priority for the degree obstruction.
+
+### 20 December 2026 · Codex · Taras Skrypnyk's profile, #8 and #95
+
+[Reading notes, exact dictionary and bibliography](skrypnyk-reading.md). Screened 117 entries, read selected sections from six listed works and followed three references. The [local folder](../literature/web/skrypnyk/) has nine PDF/text pairs. BS is arXiv v2. The journal article remains [here](../literature/Bernatska2026.pdf).
+
+- Paper 0 §§2, 4, 7. Diener–Dubrovin (9)–(11), Dubrovin–Skrypnyk (1.18), Lemma 1.2, Smirnov–Zeitlin §4.1 and Bernatska–Holod after (22) give direct precedents. Bernatska–Skrypnyk (45) in the journal gives the adjugate entries 23 and 13. The second is exactly the Green numerator. The last column selects the dual divisor.
+- The [exact check](../checks/check_bs_lax.py) reproduces two apparent issues in journal (66), (69)–(70). Seek independent review before raising either with the authors. The scalar reality comment does not use the auxiliary field. The two Clebsch papers and two SIGMA papers supply comparisons on separation and Prym inversion, without settling the oval obstruction.
+
+### 20 December 2026 · Codex · Sharpness under h₂ = 0 and Paper 0 attribution
+
+- [Priority review and source passages](h2-sharp.md), issue #96. Compared the journal restrictions (55), (74) with the Harnack existence theorem as quoted by Mikhalkin–Rullgård, Nisse's full-support statement, the Weierstrass data and almost generic hypotheses in Degtyarev–Itenberg–Kharlamov and the deformations in Degtyarev–Itenberg–Zvonilov and Zvonilov. Screened the abstract of Jaramillo Puentes. The model at infinity has a cusp in the ruled surface, with vanishing orders at least 3 and exactly 2. The full book and general priority remain open.
+- [Paper 0, pp. 3–4](../bsq_0_green_jacobi_inversion.pdf#page=4) now cites the five comparisons listed in [the reading notes](skrypnyk-reading.md). Issue #95 resolved. Keep #8 open for broader priority.
+- The [Zenodo record for He](https://doi.org/10.5281/zenodo.24962521) now returns HTTP 410. Its tombstone lists removal by an administrator on 18 December 2026. A title and DOI search found no replacement. Earlier entries describe a previous reading. Retain historical credit and keep the unavailable argument separate from the proofs.
+
+## Paper 0 §12 · 20 December 2026 · Codex
+
+- Gelfand and Dickey (1977), §8, Theorem 6 and the next two special cases, local Russian text pp. 22–23, rechecked. Linear closure of diagonal resolvent jets and products of direct and adjoint solutions are old. The open priority issue is the trace elimination and converse across zeros of an arbitrary smooth normalized product in 12.1.
+- [Eremenko and Gabrielov, Degrees of real Wronski maps](https://arxiv.org/pdf/math/0108133), §1, properties 1–2 after (1). The Wronski map as a linear projection is classical. [Stacks, Tag 0B2R](https://stacks.math.columbia.edu/tag/0B2R), Lemma 33.34.3, gives the projective intersection bound. Applies to arbitrary rows over C.
+- [Bernatska and Leykin](https://arxiv.org/pdf/2212.14492), Theorems 1–2, (14), (17)–(18) and the following change of second-kind basis, pp. 7–9. The residue construction for the inversion functions is theirs. We use a prescribed principal part in the z parameter and identify the normalized functions among the adjugate entries. No use of uniqueness from the short system of common zeros.
+- [Dubrovin](https://arxiv.org/pdf/1807.11258), (1.1), (1.9), Main Theorem and Corollary 1.3. The leading matrix has distinct eigenvalues. [Zejun Zhou](https://arxiv.org/pdf/2603.07636), (4)–(7), Theorem 1, (59)–(63), Proposition 3 and (92)–(95). The cyclic model has second order congruent to 1 modulo p. Neither matrix hypothesis as written covers all our coprime pairs. A direct determinant proof now accompanies the N-point identity. The root sum after (44) is the polynomial derivative version of the expansion in Zhou (61)–(62). Keep track of the reversed differences in (63). We have not inferred an error in either paper.
+- [Eynard and Oukassi, Hirota, Fay and geometry](https://doi.org/10.1007/s11005-025-01978-1), §§4.3.1–2, Propositions 4.2–3, Definition 4.12 and the monodromy argument in Lemma 4.5, pp. 31–33. Used for theta quasi-periodicity, the prime form and diagonal sign. The determinant specialization is proved by induction in §12.
+- No exhaustive priority search for the polynomial differential system or the extraction rule. See [review guide](row-closure.md).

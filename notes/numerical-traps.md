@@ -381,3 +381,46 @@ The peak center can be many orders of magnitude larger than the radius used in t
 - For the primitive comparison, match its Laurent constant on the two sides before shifting both together. Setting both polynomial constants to zero from the start can lose pairs. The sign test for the two examples uses the centered numerator coordinate w.
 - For a squarefree monic quintic Q, the sum of N(y)/Q′(y) over its roots is the fourth coefficient of the remainder of N modulo Q. Reducing N/Q′ modulo Q and taking its fourth coefficient inserts the denominator twice. The exact check instead verifies the partial fraction identity.
 - For the nested notes, first copy the source to tools/_build/notes/ so the build script can find it with the notes/ prefix. Keep the status environments excluded in the reading PDF.
+
+### Discrete diagonal and return probabilities (20 December 2026)
+
+- In the jet at n+1 the scalar site n is row 2. Use adjugate entry (2,1), hence cofactor (1,2), and a bilinear left eigenline. The zero set of the projector entry is easiest to test off the branch locus. On the curve it is the differential that stays regular through ramification.
+- Count regular crossings with signs of velocities. Their magnitudes need not cancel. The symbol sin(t) + sin(2t)/4 gives velocities 3/2 and −1/2 at zero energy.
+- Reduction modulo a prime tests nonvanishing. It says nothing about positivity over the reals. The real example uses rational isolating intervals separately.
+- A positive Bloch solution with multiplier other than one grows at one end. Telescoping is valid on finite paths. A finite ring adds winding paths and can spoil the return comparison between multipliers. Test these moments away from boundaries. Compare kernels on the ring only within the same multiplier group.
+
+### Finite return data (20 December 2026)
+
+- For a cell offset j the gauge factor is B raised to j, which can be negative as an exponent. Python integer powers with negative exponents silently become floats, even for B = 1. Use a SymPy integer before taking the power. Likewise use exact zero in rational shifts. Both conversions caused false failures in check_discrete_moments.py before correction.
+- In the walk reconstruction the transition 3 to 0 is the translated 0 to −3 entry. Retain the holding rates in all powers. Center only for the scalar reconstruction. The fourth-order two-site inverse uses the original generator.
+- The FFT example checks a cyclic law. Follow the moving mean and translate the residue class with it. The uniform estimates on the infinite lattice require a separate proof.
+
+## Paper 0.10.7 and VII.5.7–9 · 20 December 2026
+
+- A spatial maximum on the square lattice saturates after one period. Use circular unions and vary the window length. The grid estimate counts thresholds on finitely many sampled phases, so very large thresholds at fixed resolution eventually give poor relative accuracy.
+- In a collision the interaction factor is quadratic in the gap. At gap 1e−16 even the energies may coincide in machine precision. Form the gap and the Gram matrix at high precision and evaluate in both displaced frames. Fixed-window tests alone lose both normalized states.
+- Reversing unmodified binary digits codes both −2 and 1 as 1/2. Complement the alternating digits and allow closed intervals at the finite truncation. The depth of a test cylinder is independent of the number of soliton sites.
+- For wave packets divide the real wave by one unimodular factor at a common reference cell. Different local factors preserve diagonal densities but can change cross terms between cells.
+
+## VII.5.10 · Quasiperiodic matching, 20 December 2026
+
+- Compare the energy derivative with the norm including both exterior exponential tails. The chart at the output uses an energy-dependent basis. Holding that basis fixed misses the tails.
+- Propagate in both directions one cell at a time, renormalizing the leading coordinate. Inverting the long product loses the decaying line. The ODE check uses the shifted third jet, while the independent monodromy uses the ordinary jet.
+- The inner cut of an added outer interval is still an old cut. It can fail the new cut test. The script checks that failure as well as the old-level exclusion of returns.
+
+## All-period discrete inverse, 20 December 2026
+
+- In the basis 1, w, 1/w the cubic gives W/w² = U − w − V/w. Interchanging U and −V when shifting a solution backwards breaks the recurrence even in period two.
+- At even period the extra cancellation is at the point selected by the residue. In the transfer based on the jet (1, 0, −1) in site indices this is the product of the even d's. Generic modular examples may exhibit accidental coincidences of neighbouring coefficients over small fields. Stored split examples use 1000000007.
+
+### Separated powers and real fold signs, 20 December 2026
+
+For check_h2_sharp.py the roots occupy very different scales. Standard joint isolation of D and Q exceeded 60 seconds in the initial N ≤ 4 run. SymPy intervals([D, Q], fast=True) uses accelerated exact isolation. Ordering the roots jointly lets us track the sign of Q at a fold by its intervening real zeros, including even multiplicities. Check gcd(D,Q) and squarefreeness of D first. A square factor in Q at L is intentional before the final small perturbation. On the negative axis the factor (1−z/L)^2 increases the magnitude. Choose L after epsilon and the shift last. The two degree-seven tests show the difference between a viable small perturbation and one that loses an oval.
+
+## Sampling a two-point kernel near infinity · 20 December 2026
+
+In checks/check_row_kernel.py the elliptic uniformizing variable differs from kappa = z^(-1/2) beyond leading order. Include the Jacobian in the expansion. With 75-digit working precision, radius 0.08 and 80 angles the constant Fourier coefficient had an error about 3.3e−34, consistent with aliasing from the nearby pole. At 144 angles the maximum scaled error was 1.8e−62 with the same tolerance 1e−48. This is a floating-point test, without an interval error bound.
+
+- (Claude, 2026-12-20) Counting ovals from isolating intervals of the discriminant: test the sign of D between the right end of one
+  interval and the left end of the next, never at the average of the two midpoints. Unrefined intervals such as [1, 2] put that
+  point beyond the next root. A wrong count of 1 instead of 2 for an m = 5 curve showed it.

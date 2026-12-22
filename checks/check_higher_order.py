@@ -32,6 +32,7 @@ import random
 import check_anyp as ca
 import sympy as sp
 from jetlib import dx, jet, jet_matrix, y, z
+from operators import product
 
 R = sp.Rational
 x, t, zeta = sp.symbols("x t zeta")
@@ -49,66 +50,64 @@ def coeff(e, k):
     return sp.expand(e).coeff(t, k)
 
 
-def bell(r, n, hi):
-    """B_0, ..., B_n with B_{i+1} = B_i' + r B_i, truncated."""
-    B = [sp.Integer(1)]
-    for _ in range(n):
-        B.append(trunc(sp.diff(B[-1], x) + r * B[-1], hi))
-    return B
-
-
 def rf_series(u, N, M):
-    """t = 1/zeta. r = 1/t + sum r_k t^k from R(r) = t^-N; f = t^(N-1)/N (1 + sum K_s t^s) from Q^t f = 1."""
-    r = 1 / t
-    for k in range(1, M + 1):
-        B = bell(r, N, M)
-        Rr = trunc(sum(u[j] * B[j] for j in range(N + 1)) - t**-N, M)
-        r = r - sp.expand(coeff(Rr, k - N + 1) / N) * t**k
-    B = bell(r, N, M + N)
-    b = [None] + [trunc(sum(sp.binomial(j, k) * u[j] * B[j - k] for j in range(k, N + 1)), M + N) for k in range(1, N + 1)]
-    F = sp.Integer(1)
+    """Solve R(r) = t^-N and Q^t f = 1 coefficientwise, t = 1/zeta."""
+    # B[j][s] is [t^s] t^j B_j. Scaling makes the Bell recursion triangular:
+    # t^(j+1) B_(j+1) = t D(t^j B_j) + (t r) (t^j B_j).
+    B = [[sp.Integer(0)] * (M + 2) for _ in range(N + 1)]
+    for row in B:
+        row[0] = sp.Integer(1)
+    r = [sp.Integer(1), sp.Integer(0)]
+    for s in range(1, M + 2):
+        for j in range(N):
+            B[j + 1][s] = sp.expand(sp.diff(B[j][s - 1], x) + B[j][s]
+                                    + sum(r[i] * B[j][s - i] for i in range(2, s)))
+        # The unknown [t^s] t r contributes j times to this column of row j.
+        residual = sum(u[j] * B[j][s + j - N] for j in range(max(0, N - s), N + 1))
+        if s == 1:
+            assert residual == 0  # monic operator with u[N-1] = 0
+        else:
+            r.append(sp.expand(-residual / N))
+            for j in range(1, N + 1):
+                B[j][s] = sp.expand(B[j][s] + j * r[s])
+
+    # b[k][s] is the coefficient of t^s after scaling b_k by t^(N-1)/N.
+    b = {k: [sum(sp.binomial(j, k) * u[j] * B[j-k][s+j-k-N+1]
+                 for j in range(max(k, N-1+k-s), N+1)) / sp.Integer(N)
+             for s in range(M + 1)] for k in range(1, N + 1)}
+    F = [sp.Integer(1)]
+
+    def adjoint(s):
+        return sp.expand(sum((-1)**(k-1) * sp.diff(
+            sum(row[s-i] * F[i] for i in range(min(s+1, len(F)))), x, k-1)
+            for k, row in b.items()))
+
     for s in range(1, M + 1):
-        f = t ** (N - 1) * F / N
-        E = trunc(sum((-1) ** (k - 1) * sp.diff(b[k] * f, x, k - 1) for k in range(1, N + 1)) - 1, M + 1)
-        F = F - sp.expand(coeff(E, s)) * t**s
-    f = t ** (N - 1) * F / N
-    E = trunc(sum((-1) ** (k - 1) * sp.diff(b[k] * f, x, k - 1) for k in range(1, N + 1)) - 1, M)
-    assert all(coeff(E, s) == 0 for s in range(M + 1)), "Q^t f = 1 not solved"
-    return r, [sp.expand(coeff(F, s)) for s in range(M + 1)]
+        F.append(-adjoint(s))
+    assert all(adjoint(s) == int(s == 0) for s in range(M + 1)), "Q^t f = 1 not solved"
+    return sum(v * t**(i-1) for i, v in enumerate(r)), F
 
 
 def pmul(A, B, lo):
     """product of pseudo-differential operators {power: coefficient}, powers below lo dropped"""
-    C = {}
-    for j, a in A.items():
-        for k, b in B.items():
-            i = 0
-            while j + k - i >= lo:
-                c = sp.binomial(j, i) if j >= 0 else sp.Mul(*[sp.Integer(j - m) for m in range(i)]) / sp.factorial(i)
-                if c != 0:
-                    C[j + k - i] = C.get(j + k - i, 0) + c * a * sp.diff(b, x, i)
-                if j >= 0 and i >= j:
-                    break
-                i += 1
-    return {p: sp.expand(v) for p, v in C.items() if sp.expand(v) != 0}
+    return product(A, B, lo, lambda e: sp.diff(e, x))
 
 
 def residues(u, N, smax):
     """res L^{s/N} for s = 1..smax, with L^{1/N} = d + ... solved from (L^{1/N})^N = L"""
-    lo = -smax - 2
     Q = {1: sp.Integer(1)}
-    for k in range(1, N + smax + 2):
-        if N - 1 - k < lo:
-            break
+    # Each further multiplication by Q raises order by at most one.
+    # Thus Q^s at order -1 needs Q only through order -s.
+    for k in range(1, smax + 1):
         P = {0: sp.Integer(1)}
-        for _ in range(N):
-            P = pmul(P, Q, lo)
+        for j in range(1, N + 1):
+            P = pmul(P, Q, j - 1 - k)
         target = u[N - 1 - k] if 0 <= N - 1 - k else 0
         Q[-k] = sp.expand((target - P.get(N - 1 - k, 0)) / N)
     out = {}
     P = {0: sp.Integer(1)}
     for s in range(1, smax + 1):
-        P = pmul(P, Q, lo)
+        P = pmul(P, Q, s - 1 - smax)
         out[s] = sp.expand(P.get(-1, 0))
     return out
 

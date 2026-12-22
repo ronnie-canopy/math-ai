@@ -2269,7 +2269,7 @@ RD asked “do any of these arguements grow to L_4 and L_5” and noted the poss
 
 ### 2026-12-19 · Codex · Higher-order recovery, separate draft parked
 
-RD asked “keep going”, then cautioned about scope creep. Preserved the [six-page draft](spectral-recovery.pdf) and [source](spectral-recovery.tex) outside the suite. Theorem 2.1 treats the even transpose ambiguity without full monodromy, Proposition 2.2 describes the missing differentials, Proposition 3.1 bounds finite agreement, and Theorem 4.1 gives cutoffs 14 and 16 in the real symmetric five-edge family. The zero of the sum of the gap coordinates requires its own argument. The script check_spectral_recovery.py passed exact tests. The PDF built cleanly and was inspected. Independent proof review and priority remain open. No paper or review assignment added.
+RD asked “keep going”, then cautioned about scope creep. Preserved the [six-page draft](../recovery_1_spectral_curve.pdf) and [source](../recovery_1_spectral_curve.tex) outside the suite. Theorem 2.1 treats the even transpose ambiguity without full monodromy, Proposition 2.2 describes the missing differentials, Proposition 3.1 bounds finite agreement, and Theorem 4.1 gives cutoffs 14 and 16 in the real symmetric five-edge family. The zero of the sum of the gap coordinates requires its own argument. The script check_spectral_recovery.py passed exact tests. The PDF built cleanly and was inspected. Independent proof review and priority remain open. No paper or review assignment added.
 
 ### 2026-12-19 · Codex · Part I, citation review #7
 
@@ -2518,8 +2518,79 @@ names?", "that type of thing should be part of a holistic review".
 
 ### 19 December 2026 · Codex · Five arbitrary real edges and the last Z1 checks
 
-RD asked to “start work again in spectral recovery note” and connect it with recent work and literature. Claude was reviewing the [original](spectral-recovery.pdf), so the new [four-page draft](spectral-recovery-extension.pdf) stays separate. Theorem 1.1 (`thm:fivegeneral`) proves the sharp exponent 28 for the centered five-edge stationary KdV family, including two rational interior examples. The measured expansion through exponent 27 agrees. The first difference in 5f is −348571828224/456357429616737605. The proof reverts a cubic primitive, retaining its arbitrary constant. Theorem 3.1 (`thm:oddprimitive`) gives the sufficient exponent p²+2p−1 for p=2g+1 and the optimal number g of continuous real observations to recover the signs globally. This counts reflection pairs separately. [The exact check](../checks/check_recovery_extension.py) passed in 3.1 seconds, including a symbolic jet projector from an asymmetric oval flow. The examples and cutoff need independent review. Priority is open.
+RD asked to “start work again in spectral recovery note” and connect it with recent work and literature. Claude was reviewing the [original](../recovery_1_spectral_curve.pdf), so the new [four-page draft](../recovery_2_finite_gap.pdf) stays separate. Theorem 1.1 (`thm:fivegeneral`) proves the sharp exponent 28 for the centered five-edge stationary KdV family, including two rational interior examples. The measured expansion through exponent 27 agrees. The first difference in 5f is −348571828224/456357429616737605. The proof reverts a cubic primitive, retaining its arbitrary constant. Theorem 3.1 (`thm:oddprimitive`) gives the sufficient exponent p²+2p−1 for p=2g+1 and the optimal number g of continuous real observations to recover the signs globally. This counts reflection pairs separately. [The exact check](../checks/check_recovery_extension.py) passed in 3.1 seconds, including a symbolic jet projector from an asymmetric oval flow. The examples and cutoff need independent review. Priority is open.
 
 I subsequently added the formal even-order half-sum observation to the original draft, updated its review status and linked the companion. The second-order diagonal formula and Paper 0 give complementary ways to check the projector. The scalar obstruction and slope measurements draw on the questions in V.2.7–8. See [literature](literature.md) for the comparisons.
 
 Claude's eight Z1 confirmations completed. Issue #84 resolved after correcting the last sentence of I's Organization and inspecting the reading copies. The HTML converter now handles a theorem reference in a citation locator in I and ignores a page size directive in IV. No theorem in the eight papers changed in this pass.
+
+### 19 December 2026 · Codex · Reflection in the spectral recovery companion
+
+RD asked to “work on the technical note”. Continued the separate [spectral recovery project](../recovery_1_spectral_curve.pdf) and its [companion](../recovery_2_finite_gap.pdf#page=5). Theorem 3.2 gives the sharp g−1 count for reflection classes and order 4g for the second derivative (g at least two), and the same sharp order for oriented recovery by first derivatives. Corollary 3.3 gives a sharp square-root modulus on a fixed curve. See ledger #87. The exact check uses the oval flow for second derivatives including turning points, reverts the spectral parameter, and verifies a fixed quintic limit. The all-genus proof still needs an independent reader. The PDF builder initially picked up an old copy under tools/_build/notes. Preserving relative paths fixes named builds for notes as well as papers in the root.
+
+### 20 December 2026 · Codex · Trigonal lattice and directed walks
+
+RD asked to “check work for the discrete 3rd order”, “start a new tex/pdf pair”, compare with Toda, and identify geometric or physical consequences. He observed “surely the 20 is just C(6,3)”. Yes. The contribution to evaluate is the bijection from those choices to the complete fibre of one scalar germ. See the [draft](../discrete_1_trigonal_green.pdf), [report](discrete-green-review.md) and ledger #88.
+
+- Theorem 2.1 (`thm:jump`) supplies the dichotomy for Claude's formula. Theorem 5.1 (`thm:div`) gives the two separate degree counts, nonspeciality, interpolation and shift under explicit hypotheses. Tested Bloch minors, full-rank interpolation and transfer identities over Gaussian rationals in periods 3 and 5. An even lowest shift need not give two points at infinity. Local stationary data alone do not establish a bounded nonperiodic pair.
+- Theorem 1.1 (`thm:twenty`) reconstructs every generic monic period-three operator with the given germ. Theorem 4.1 (`thm:walks`) turns the twelve positive solutions of one example into 24 continuous-time walks with the same returns. Observing every third site distinguishes the two directions but leaves twelve possible rate arrays. Checked all splits modulo 1229, positivity by rational intervals, and the drift and first twelve return moments numerically. A finite ring would introduce winding paths for the second multiplier.
+- All four discrete scripts passed in under three seconds each. Inspected all eight PDF pages. Independent proof review and priority open. The divisor duality already has close precedents in van Moerbeke–Mumford and Krichever.
+
+### 20 December 2026 · Codex · Finite recovery on the trigonal lattice
+
+RD asked to “work more on the recovery theory” after the period-three example. Claude was working on the review of #88 and period five. I focused on the number of measurements in period three, in a separate [six-page companion](../discrete_2_return_moments.pdf). See [ledger #89](review-ledger.md) and [checks](../spectral/checks/check_discrete_moments.py).
+
+- Theorem 1.1 (`thm:two`) reconstructs the transition kernel on multiples of three from nine derivatives at zero at sites 0 and 3. The number nine and maximum order four are both minimal. Theorem 5.1 (`thm:stable`) gives a uniform error bound for a single destination over all times for rates bounded above and away from zero. Total variation can behave differently.
+- Theorem 2.1 (`thm:ten`) gives two possible germs from nine consecutive return moments and one from ten, generically for monic operators. Proposition 3.1 (`prop:eleven`) realizes all forty preimages over the reals and gives 48 walks. The exceptional pair first separates at eleven. Proposition 4.1 (`prop:fortythree`) bounds the uniform cutoff by 43. The exact uniform order remains open.
+- Exact matrix path, Laurent, rank, root bracket and resultant checks passed. Numerical contraction and FFT checks are examples only. Two early false failures were due to Python floats in integer powers and division. All six PDF pages inspected. Independent proof and priority review requested.
+
+### 20 December 2026 · Codex · Research bridges in the original series
+
+RD asked “what work do you still want to pursue” and about other disciplines. [Priorities](bsq-research-bridges.md) include a proposed orbit-closure criterion and a two-energy collision test. The [compact Weyl construction](compact-weyl.md) answers the closed-half-line version of the question after V.5.5 subject to independent review. The script checks the symbolic equations and integrates the two Weyl problems separately. The free cubic root for a real seed must have strictly negative real part, as the other nonphysical choice can be purely imaginary. No .tex edits. See #90.
+
+### 20 December 2026 · Codex · Paper 0 and Part VII, #91
+
+RD asked “2 then 3 for me” after the [research suggestions](bsq-research-bridges.md).
+
+1. Paper 0, Theorem 10.7 (`thm:thetapeaks`). Applied the spatial continuation argument at arbitrary phase. Derived the point and fixed-window tails by averaging complex pole counts, with the cutoff at a real spatial period. Added a pole-free quadratic example and the elliptic hitting-time application. check_theta_peaks.py sampled the square lattice (9.436 and 3.477 at height 12000), tested rotation grids, and recovered the rounded genus-three curvature 0.886028400. Proper subtori and priority remain open.
+2. VII.5.7 (`prop:collisionmass`) bounds the joint mass of two nearby states, with a sharp logarithmic length scale. VII.5.8 (`thm:dyadicgas`) uses Pöschel’s binary example for continuous sampling on a disconnected section. VII.5.9 (`cor:gasunitary`) gives the full unitary representation for all three constructions. check_soliton_collision.py tested displaced Gram profiles through gap 1e−16, all 16384 cylinders through shift 256, seven-site sums and three packets (Parseval error 1.53e−12). Beware fixed windows, binary endpoint collisions and changing wave phases between cells. Finite-frequency quasi-periodicity, independent review and priority remain open.
+
+Both PDFs have 52 pages. Checked the changed pages, HTML conversions and six scripts including the earlier density, measure, slope and product checks. No commit.
+
+### 20 December 2026 · Codex · Smooth quasiperiodic coexistence, #92
+
+RD requested “reolve the open case” following VII.5.7–9. Added Theorem VII.5.10 (`thm:qpembedded`, estimate `eq:qpbounds`) to bsq_7_odd_order.tex and updated the PDF. Prescribe the embedded energy on an arc of an irrational section, use three real controls to match the two decaying jets and correct the cells simultaneously at Fibonacci scales. Every phase has a dense set of uniformly exponentially localized states in an interval of the absolutely continuous spectrum. The selected states supply a positive lower bound for the excess density. No assertion that they exhaust the singular spectrum.
+
+Corrected the enlarged-window comparison to use the old cuts. The finite ODE check check_qp_operator.py compared the energy slope with the total mass to 4.6e−10, tested the first four cut scales and corrected eight matches at once on 41 cells to 1.46e−14. Five runner checks passed. LaTeX and HTML clean. Reviewed the introductory pages, 46–52 and references. See [the referee guide](qp-operator.md) and ledger #92. Independent proof review and priority are open. No commit.
+
+### 20 December 2026 · Codex · General discrete counting formula, #93
+
+RD asked “are you working” after Claude assigned the general count and even periods. Downloaded van Moerbeke–Mumford from Tsinghua. Added discrete_1_trigonal_green.tex, §6, Proposition 6.1 (`prop:evenends`) and Theorem 6.2 (`thm:allperiods`). The marked residue fixes the ordering, sectional monodromy makes every half admissible generically, and reflected transposition proves that one neighbouring diagonal coefficient separates the lifts from period three on. Retitled the note for the general count and changed its citation in discrete_2_return_moments.tex. Filenames unchanged.
+
+The exact check check_discrete_general.py uses the basis 1, w, 1/w, with care needed when multiplying by 1/w. All 2, 20, 70 and 924 finite-field lifts passed in 0.5 s. The neighbouring coefficient has 1, 20, 70 and 924 distinct values. Five runner checks passed. Both builds and HTML checks were clean. Inspected the new pages and the companion reference. [Review guide](discrete-general.md). Priority and independent reading of §6 remain open. No commit.
+
+### 20 December 2026 · Codex · Referee pass on the Bernatska–Skrypnyk comment, #94
+
+RD asked “check clauds work”. Reviewed the six-page note and email. Tightened the distinction between a component and a solution plane, verified Proposition 3, completed the imaginary direction of Proposition 5 and corrected the pole order in Theorem 6. Exact brackets now check the printed polynomial independently of the search. The imaginary theta tests compare Jacobi and Poisson evaluations. Both changes and the two existing winding programs passed. The HTML converter now respects continuous numbering and the shared figure when the source is in notes/. See ledger #94 for limits and remaining review.
+
+### 2026-12-20 · Codex · Exact real oval maximum and Paper 0 citations
+
+RD asked to “do 1, 2, 3” (sharpness beyond N=1, priority for the obstruction, Paper 0 attribution). Strengthened the comment's Proposition 3 (`prop:h2`) with a construction attaining 3N−1 compact ovals for every N. Choose the separated coefficients of the degree 3N−1 rational curve, shrink the constant polynomial by a factor just below one, multiply it by a distant squared linear factor and perturb the constant. See [the proof guide](h2-sharp.md). Unlike the distinct 3n+2 case in Paper 0 §11 this needs no patchworking theorem.
+
+Exact check_h2_sharp.py for N=1 through 8 and additional low-degree examples. The initial scales of the alternative degree-seven example gave four ovals, the revised scales give five. See numerical-traps.md. The all-N proof needs independent review under #96. The priority search is inconclusive. Added the separating determinant and dual-divisor citations to Paper 0 pp. 3–4, #95. Updated the draft email for the sharper result and the new location of Figure 1. Retained He attribution, with the removal of the Zenodo record noted in both bibliographies. No correspondence sent.
+
+### 2026-12-20 · Codex · Paper 0 in arbitrary order
+
+RD wrote “I am happy for paper 0 to keeo researching, especially if results can extend to L_n”. Followed the first question of the former §12. The new [§12](../bsq_0_green_jacobi_inversion.pdf#page=49) leaves all earlier theorem numbers intact. Questions moved to §13.
+
+- Theorem 12.1 `thm:rowclosure` gives a polynomial characterization of a normalized product and p−2 companions including common zeros. Proposition 12.2 `prop:rowinversion` identifies the p−1 normalized inversion differentials. Corollary 12.3 `cor:rowrecovery` recovers every lower coefficient in the gauge u_(p−1)=0.
+- Theorem 12.4 `thm:rowkernel` supplies a determinant proof for all the curves in 7.3 with this gauge, closing a gap in the citation after 7.2. The two-point expansion gives the entire sigma Hessian for a fixed normalization. An explicit L₅ formula follows on p. 52.
+- [Proof guide](row-closure.md), [sources](literature.md), [review #97](review-ledger.md). The new check_row_closure, check_row_kernel and check_row_five and the older check_anyp, check_higher_order, check_inversion_fibres, check_npoint passed. The first elliptic run undersampled the pole. The correction is recorded in numerical-traps.md. No higher-genus theta evaluation or priority determination. Nonplanar extensions and a generalization of the cubic oval obstruction remain open.
+
+### 2026-12-20 · Claude · Reviews #96, #97 and Proposition 11.2 from 10.2
+
+RD: "check codex updates", "and extend if possible". Independent reviews of Codex's #96 (comment, Proposition 3 sharpness) and #97
+(Paper 0, Section 12) found no error (details in notes/review-ledger.md). Added after Paper 0, Proposition 11.2: it follows from
+Proposition 10.2 by adding ηz^(3n+2) to the (3, 3n+1) curves, which have deg S = 2n. Exact example for m = 5; check_sstar_explicit.py
+certifies m = 5, 8, 11 (η = 10^-6, 10^-14, 10^-22; η = 10^-3 loses an oval at m = 5). Trap: when counting ovals from isolating
+intervals, test the sign of the discriminant between intervals, not at the average of their midpoints.

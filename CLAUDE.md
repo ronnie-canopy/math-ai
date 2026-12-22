@@ -127,6 +127,7 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   Proposition 7.4 (2026-12-17): for L_p of any order, the row
   recursion of adj(y - J), the pair (psi_x/psi, psi psi^*) and the coefficients of L_4 from the Green's differential
   (u_{p-2} = p e_2 - p wp_11); no novelty claimed; checks/check_higher_order.py.
+  Section 12 (20 December 2026, Codex, #97) answers the two arbitrary-order questions. A single normalized product has a polynomial system through zeros, and on smooth coprime curves the adjugate gives the inversion differentials, triangular coefficient recovery and the full sigma Hessian. See [the guide](notes/row-closure.md) and checks/check_row_*.py. Questions moved to Section 13. Independent review and priority open.
 - **Spectral papers**, Parts I to V since 2026-12-17 (split from two parts at RD's request; README, "Spectral papers", has the
   renumbering table), `bsq_1_weyl_trace.tex` to `bsq_5_recovery_nonuniqueness.tex` (titles "The Boussinesq Lax operator. I." to "V." since 2026-12-19, README "Titles and file names"), and Part VII (titled on its own; the papers cite it as "the odd-order paper"), `bsq_7_odd_order.tex` (Section 4 of Part III,
   split off on 2026-12-19 at RD's request). **Restructure of 2026-12-19 (night, RD: "fix", notes/flow-review.md):** Part I,
@@ -190,7 +191,11 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
     embedded eigenvalues add w(E)/L to the single-channel density. Corollary 5.3 gives the Lyapunov exponent
     for the example, positive at every nonzero energy. See notes/one-channel-density.md. Theorem 5.4 and Corollary 5.5: averaged singular
     measures with bounded logarithmic potential, prescribed discontinuity set of the exponent; Theorem 5.6 (2026-12-19): all three
-    exponents off the axis, middle slope = 1/v, (1/2 pi) Laplacian of gamma_1 = mu/L; Theorem 6.1: slopes against speeds,
+    exponents off the axis, middle slope = 1/v, (1/2 pi) Laplacian of gamma_1 = mu/L. VII.5.7–9 (20 December, #91)
+    give a logarithmic bound on localization of close eigenstates, limit-periodic examples and the full spectral
+    decomposition for every phase. VII.5.10 (#92) gives two smooth frequencies with exponentially localized states
+    dense in an interval at every phase, via simultaneous cell matching. See notes/qp-operator.md. Analytic sampling,
+    the remaining singular measures and priority are open. Theorem 6.1 compares slopes and speeds,
     0 <= sigma_r <= 2 pi rho_ac' (Claude reviewed 5.6 and 6.1 as #32). Equations (2)–(5) of VII were (5)–(8) of III; VII.(1) was III.(13).
 - **Velocity note** (file numbered VI since 2026-12-18; title since 2026-12-19 "Ballistic transport and asymptotic velocity for ergodic Schrödinger and Jacobi operators", not a Part) [bsq_6_ballistic_transport.tex](bsq_6_ballistic_transport.tex), 26 pages, Sections 1–10. Fable 5.2 review (fresh context, 2026-12-18): no error; its citation and wording issues fixed; Kachkovskiy 2016 already has |entries| = (1/pi)(dN/dE)^-1 for L^2-reducible quasi-periodic families (credited); Theorem 8.1 gives the a.e.-hull form of DMY24 Open Question 5. **New, 19 December, #56**. Theorem 9.1 treats every reflectionless finite-gap Jacobi matrix. A bounded correction to position gives the sharp inverse-time rate in operator norm for the averaged current. Claude found no error, see [proof guide](notes/review-finite-gap-velocity.md) and check_finite_gap_velocity.py. **#57, Theorem 9.2** extends the qualitative result to continuous strictly ergodic Jacobi families with purely absolutely continuous spectrum at every phase. The applications include DMY Question 6 and all irrational subcritical almost Mathieu operators. [Review guide](notes/homogeneous-transport.md), check_hull_transport.py. **#58, Theorem 9.3** gives the converse rate obstruction for infinitely many gaps and a single-site mean squared error result for Cantor spectra. See [proof guide](notes/current-rates.md) and check_current_rates.py. Priority for 9.1–3 is pending. Section 8 (2026-12-18): ergodic Jacobi
   matrices (Theorem 8.1, Kotani facts from Teschl's book, Ch. 5), Remark 8.2 (three readings of the speed: current/density,
@@ -205,6 +210,8 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   separate research draft notes/speed-envelope.md for a potential-dependent speed bound and stability estimate.
 - Paper 0, Section 10, after Proposition 10.5. Journal Conjecture 3 of Bernatska and Skrypnyk concerns counting translates.
   Both counts are 2^(r−1), with independent classes of shifts. Boundedness is preprint Conjecture 3, journal Conjecture 4.
+  Theorem 10.7 (20 December, #91) tests the actual orbit closure and computes two tail constants for Haar phase on
+  the full complex Jacobian. Growth on proper real subtori remains open.
 - Cross references between the spectral papers are `Theorem~III.\ref{III-thm:chiral}` (xr-hyper; each paper names in an
   `\externaldocument[III-]{bsq_3_ergodic_density_of_states}` the papers it refers to). "Part I" ... "Part V" name them in prose. Notes
   from before 2026-12-17 mean the old two parts by "Part I" and "Part II".
@@ -215,13 +222,14 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   4.4, 7.2; the differential with divisor D + D* - 2P_inf itself is Cherednik's dual Baker-Akhiezer construction, FAA 12:3, 1978,
   Proposition 2.2, read 2026-12-18: what is new is that it is the Green's function and the (1,p) entry of adj(y - J)); a proof of Karl Unterkofler's Conjecture 5.6 (Habilitationsschrift, 1999) for the actual Green's function; the
   scalar system for `(f, h)` (Theorem 5.1); explicit curves with g + 1 ovals (existence is known: Harnack curves); curves with s_* = 0 have at most 3n compact ovals, and 3n occur for
-  every n (Propositions 11.1, 11.2, by a critical point count and Viro's patchworking). Theorem 11.3 and Corollary 11.4
+  every n (Propositions 11.1, 11.2, by a critical point count and Viro's patchworking; 11.2 also follows from 10.2 by adding a small z^(3n+2), checks/check_sstar_explicit.py). Theorem 11.3 and Corollary 11.4
   give a local test and the same sharp bound for ovals mapping onto amoeba hole boundaries in the original coordinates
   ([review #34](notes/review-oval-bound.md), independent reading and priority pending). Lemma 11.5 and Theorem 11.6
   give 3n+1 total holes and independent choice of several missing orders at fixed signs
   ([review #35](notes/amoeba-orders.md), independent reading and priority pending). Also the answers
   to Conjectures 2 and 3 of Bernatska and Skrypnyk, and a computer-assisted counterexample to their preprint Conjecture 3 (journal 4) for every symplectic basis with purely imaginary a-periods. See [review #33](notes/review-paper-zero-s10.md) for the proof audit and independent reading. Zixuan He (Zenodo,
-  2026, doi:10.5281/zenodo.24962521) disproved Conjecture 3 independently: never claim to be first.
+  2026, doi:10.5281/zenodo.24962521, record removed 18 December) independently reported a counterexample. Preserve credit.
+- [Reality comment](notes/bernatska-skrypnyk-comment.pdf), Proposition 3. In the other trigonal family, m = 3N+1, the maximum under h_2 = 0 is 3N−1 compact ovals for every N. See [proof and sources](notes/h2-sharp.md), #96. Independent review of sharpness is pending.
 - Paper 0, known and credited: `S_m`, `T_m` (Unterkofler); the three inversion polynomials and the Boussinesq equation for
   `2 wp_11` (Buchstaber, Enolskii and Leykin 2000); sigma as a tau function (Nakayashiki); the N-point
   functions of the projector adj(y - J)/F_y as derivatives of log theta (Dubrovin, arXiv:1807.11258; Zhou, Theorem 1), tested

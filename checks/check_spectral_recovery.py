@@ -1,4 +1,4 @@
-"""Exact checks for notes/spectral-recovery.tex.
+"""Exact checks for recovery_1_spectral_curve.tex.
 
 Compare the coefficient residue calculation with formal inversion of the
 quintic over Q(sqrt(5)). Include turning points, where division by the sum

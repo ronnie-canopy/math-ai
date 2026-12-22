@@ -18,9 +18,10 @@ with delta(s) = (s^-2 + s^-4)^(1/2), the bound on the perturbation in the coordi
 """
 
 import numpy as np
+from bump_family import bump_family
 from check_boundary_xi import rhs, zeta_plus
 from check_control import FOUND, family, solve
-from check_scattering import A_SUPPORT, bump, dbump, right_coefficients, unused
+from check_scattering import A_SUPPORT, right_coefficients
 from parallel import pmap
 from scipy.integrate import solve_ivp
 
@@ -83,10 +84,7 @@ def make_pot(which: str, c: np.ndarray):
         return family(c=c)
     # random: three bumps each, amplitudes c[0:3] (q_1) and c[3:6] (p), centers and widths fixed
     centers, widths = (-0.7, 0.1, 0.8), (0.6, 0.5, 0.55)
-    cq, cp = c[:3], c[3:]
-    return (lambda x: sum(w * bump((x - m) / h) for w, m, h in zip(cq, centers, widths, strict=True)),
-            lambda x: sum(w / h * dbump((x - m) / h) for w, m, h in zip(cq, centers, widths, strict=True)),
-            lambda x: sum(w * bump((x - m) / h) for w, m, h in zip(cp, centers, widths, strict=True)), unused)
+    return bump_family(c, centers, widths)
 
 
 def size_m(pot) -> float:

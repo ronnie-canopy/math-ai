@@ -14,6 +14,9 @@ Exact check for r = 1, 2, 4, 5, 7, 8 with differential polynomials in jet variab
 pseudo-differential series d + u_1 d^-1 + u_2 d^-2 + ..., truncated far enough for the positive parts to be exact.
 """
 
+from functools import lru_cache
+from itertools import pairwise
+
 import sympy as sp
 
 DEPTH: int = 30  # number of jet variables
@@ -23,26 +26,31 @@ C = sp.symbols(f"c0:{DEPTH}", real=True)  # p and its derivatives, q_0 = i p
 Series = dict[int, sp.Expr]  # order of d  ->  coefficient
 
 
+NEXT = {v: w for jets in (A, C) for v, w in pairwise(jets)}
+
+
+@lru_cache(maxsize=512)
 def dx(f: sp.Expr) -> sp.Expr:
     out = sp.Integer(0)
-    for jets in (A, C):
-        for k in range(DEPTH - 1):
-            out += sp.diff(f, jets[k]) * jets[k + 1]
+    for v in f.free_symbols:
+        if v in NEXT:
+            out += sp.diff(f, v) * NEXT[v]
     assert not f.has(A[-1]) and not f.has(C[-1]), "increase DEPTH"
     return sp.expand(out)
 
 
-def multiply(a: Series, b: Series) -> Series:
+def multiply(a: Series, b: Series, cutoff: int = -TRUNC) -> Series:
     """Product of two pseudo-differential series: (f d^i)(g d^j) = sum_k binom(i, k) f g^(k) d^(i + j - k)."""
     out: Series = {}
     for i, f in a.items():
         for j, g in b.items():
             der = g
             k = 0
-            while i + j - k >= -TRUNC and (i < 0 or k <= i):
+            while i + j - k >= cutoff and (i < 0 or k <= i) and der != 0:
                 out[i + j - k] = out.get(i + j - k, sp.Integer(0)) + sp.binomial(i, k) * f * der
-                der = dx(der)
                 k += 1
+                if i + j - k >= cutoff and (i < 0 or k <= i):
+                    der = dx(der)
     return {n: sp.expand(c) for n, c in out.items() if sp.expand(c) != 0}
 
 
@@ -71,7 +79,7 @@ def cube_root() -> Series:
     """L_3^(1/3): the coefficient of d^(2 - k) in Lambda^3 is 3 u_k + (terms with u_j, j < k)."""
     root: Series = {1: sp.Integer(1)}
     for k in range(1, TRUNC + 1):
-        cube = multiply(a=multiply(a=root, b=root), b=root)
+        cube = multiply(multiply(root, root, 1 - k), root, 2 - k)
         u_k = sp.expand((L3.get(2 - k, sp.Integer(0)) - cube.get(2 - k, sp.Integer(0))) / 3)
         if u_k != 0:
             root[-k] = u_k
@@ -87,7 +95,8 @@ def main() -> None:
     power: Series = {0: sp.Integer(1)}
     ok = True
     for r in range(1, 9):
-        power = multiply(a=power, b=root)
+        # The remaining 8-r factors can raise the order by at most 8-r.
+        power = multiply(a=power, b=root, cutoff=r - 8)
         if r % 3 == 0:
             continue
         assert r - 1 <= TRUNC - 1

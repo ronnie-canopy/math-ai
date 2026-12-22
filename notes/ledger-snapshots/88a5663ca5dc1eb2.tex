@@ -1,0 +1,57 @@
+% bsq_7_odd_order.tex Proposition 5.7 prop:collisionmass
+For the third-order operator of Part~I, let $f_1,f_2$ be orthonormal
+eigenfunctions with energies in a fixed compact interval at distance
+$\delta\le1$. For every interval $I$ of length $R\ge1$,
+\[
+ \int_I(|f_1|^2+|f_2|^2)\,dx\le 1+C\delta e^{CR}.
+\]
+Here $C$ depends only on the energy interval and upper bounds on
+$\|q_1\|_\infty,\|p\|_\infty$. The logarithmic length scale as
+$\delta\downarrow0$ is attained up to constants by the two-soliton
+construction.
+
+Use the jets $Y_j=(f_j,f_j',f_j''+q_1f_j/2)^t$.
+In these coordinates the Lagrange matrix has eigenvalues $1,-1,-1$.
+The jets vanish at infinity by Sobolev regularity. Integration of
+Lemma~I.\ref{I-lem:lagrange} gives $B(f_j,f_j)=0$ and
+$|B(f_1,f_2)|\le\delta$ by Cauchy--Schwarz. At the left endpoint
+choose $|a_1|^2+|a_2|^2=1$ to cancel the single positive coordinate
+of $Y=a_1Y_1+a_2Y_2$. There
+$\|Y\|^2=-B(Y,Y)\le 2|a_1a_2|\delta\le\delta$.
+The first-order system at the first energy has bounded coefficients
+in these jets. For $Y$ its forcing is in the last coordinate and has
+modulus at most $\delta |f_2|$. Hence
+\[
+ \sup_I\|Y\|\le e^{C_0R}(\sqrt\delta+\delta\sqrt R).
+\]
+Complete the combination to a unitary change of the two functions.
+The other combination has total squared norm one. Integration proves
+the estimate, and also simplicity on letting $R$ increase when $\delta=0$.
+
+Now use the two sites $0,1$ of Theorem~\ref{thm:solitondensity}
+with fixed $L$, energies in $[1,2]$ and $r=r_{01}$.
+Then $r$ is bounded above and below by positive multiples of $\delta^2$.
+Write $A=e^{-2v_0 x}$, $B=e^{-2v_1(x-L)}$. In the order
+$00,10,01,11$ the four occupation weights are
+\[
+                 1,\quad A/r,\quad B,\quad AB .
+\]
+On every fixed compact interval the second term dominates, so both
+mass densities tend locally uniformly to zero. Put
+\[
+ x_0=\frac{\log(1/r)}{2v_0},\qquad
+ x_1=L-\frac{\log(1/r)}{2v_1}.
+\]
+At $x_0+s$ only the first two weights survive after normalization,
+with ratio $(A/r)/1=e^{-2v_0s}$. At $x_1+s$ only the second and
+fourth survive, with ratio $AB/(A/r)=e^{-2v_1s}$.
+The neglected normalized weights and their first derivatives tend
+uniformly to zero for bounded $s$. Consequently for $j=0,1$,
+\[
+ m_j(x_j+s)-\frac{v_j}{2\cosh^2(v_js)}\longrightarrow0
+\]
+locally uniformly and in $L^1(ds)$, since both densities have mass one
+and the comparison profiles have uniformly small tails. Thus an interval
+of length $O(\log(1/\delta))$ captures, for instance, three quarters of
+each mass. The coefficient bounds are uniform since $m_j$ is minus the
+derivative of an occupation mean with four bounded logarithmic slopes.

@@ -18,7 +18,7 @@ the range of the derivative of (q_1, p) -> (transfer matrices at lam_1, ..., lam
 """
 
 from collections.abc import Callable, Sequence
-from fractions import Fraction
+from math import comb
 
 import numpy as np
 import sympy as sp
@@ -37,7 +37,7 @@ from flint import fmpq, fmpq_mat
 from scipy.integrate import solve_ivp
 
 I = sp.I
-Jet = list[tuple[Fraction, Fraction]]  # values of the derivatives of (q_1, p) at one point
+Jet = list[tuple[fmpq, fmpq]]  # values of the derivatives of (q_1, p) at one point
 
 
 # ---------------------------------------------------------------- A
@@ -101,12 +101,12 @@ def derivatives(q: sp.Expr, p: sp.Expr, dx: Callable[[sp.Expr], sp.Expr], at: li
     out: Jet = []
     for _ in range(order):
         values = [sp.Rational(sp.nsimplify(e.subs(at))) for e in (sp.sympify(q), sp.sympify(p))]
-        out.append((Fraction(int(values[0].p), int(values[0].q)), Fraction(int(values[1].p), int(values[1].q))))
+        out.append((fmpq(int(values[0].p), int(values[0].q)), fmpq(int(values[1].p), int(values[1].q))))
         q, p = dx(q), dx(p)
     return out
 
 
-Gauss = tuple[Fraction, Fraction]
+Gauss = tuple[fmpq, fmpq]
 Mat = list[list[Gauss]]
 
 
@@ -114,55 +114,58 @@ def mul(a: Gauss, b: Gauss) -> Gauss:
     return a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]
 
 
-def add(a: Gauss, b: Gauss, s: Fraction = Fraction(1)) -> Gauss:
+def add(a: Gauss, b: Gauss, s: fmpq | int = 1) -> Gauss:
     return a[0] + s * b[0], a[1] + s * b[1]
 
 
 def bracket(a: Mat, b: Mat) -> Mat:
-    zero: Gauss = (Fraction(0), Fraction(0))
+    zero: Gauss = (fmpq(0), fmpq(0))
     out = [[zero] * 3 for _ in range(3)]
     for r in range(3):
         for c in range(3):
             for k in range(3):
-                out[r][c] = add(add(out[r][c], mul(a[r][k], b[k][c])), mul(b[r][k], a[k][c]), Fraction(-1))
+                out[r][c] = add(add(out[r][c], mul(a[r][k], b[k][c])), mul(b[r][k], a[k][c]), fmpq(-1))
     return out
 
 
 def number(m: sp.Matrix) -> Mat:
-    return [[(Fraction(int(sp.re(m[r, c]))), Fraction(int(sp.im(m[r, c])))) for c in range(3)] for r in range(3)]
+    return [[(fmpq(int(sp.re(m[r, c]))), fmpq(int(sp.im(m[r, c])))) for c in range(3)] for r in range(3)]
 
 
-def combine(terms: Sequence[tuple[Fraction, Mat]]) -> Mat:
-    return [[(sum((s * m[r][c][0] for s, m in terms), Fraction(0)), sum((s * m[r][c][1] for s, m in terms), Fraction(0)))
+def combine(terms: Sequence[tuple[fmpq, Mat]]) -> Mat:
+    return [[(sum((s * m[r][c][0] for s, m in terms), fmpq(0)), sum((s * m[r][c][1] for s, m in terms), fmpq(0)))
              for c in range(3)] for r in range(3)]
 
 
 NE, NX, NY = (number(m=m) for m in (E, X, Y))
 
 
-def span_rows(jet: Jet, lam: Fraction, order: int) -> list[list[Fraction]]:
+def span_rows(jet: Jet, lam: fmpq, order: int) -> list[list[fmpq]]:
     """Rows: the derivatives of order 0, ..., order - 1 at the point of Ad(Phi^-1) X and Ad(Phi^-1) Y, 18 real coordinates each.
 
     The derivative of Ad(Phi^-1) M is Ad(Phi^-1)(M' - [A, M]). M is kept as its own Taylor jet at the point."""
-    binom = [[Fraction(int(sp.binomial(n, k))) for k in range(order)] for n in range(order)]
-    gens = [combine(terms=[(Fraction(-1, 2) * q, NX), (-p, NY)] + ([(Fraction(1), NE), (-lam, NY)] if n == 0 else []))
+    binom = [[fmpq(comb(n, k)) for k in range(order)] for n in range(order)]
+    gens = [combine(terms=[(fmpq(-1, 2) * q, NX), (-p, NY)] + ([(fmpq(1), NE), (-lam, NY)] if n == 0 else []))
             for n, (q, p) in enumerate(jet)]
-    rows: list[list[Fraction]] = []
+    active = [i for i, m in enumerate(gens) if any(a or b for row in m for a, b in row)]
+    rows: list[list[fmpq]] = []
     for start in (NX, NY):
-        zero = combine(terms=[(Fraction(0), NX)])
+        zero = combine(terms=[(fmpq(0), NX)])
         taylor = [start] + [zero] * (order - 1)
         for k in range(order):
             rows.append([part for line in taylor[0] for entry in line for part in entry])
             left = order - 1 - k
-            taylor = [combine(terms=[(Fraction(1), taylor[n + 1])]
-                              + [(-binom[n][i], bracket(a=gens[i], b=taylor[n - i])) for i in range(n + 1)]) for n in range(left)]
+            taylor = [combine(terms=[(fmpq(1), taylor[n + 1])]
+                              + [(-binom[n][i], bracket(a=gens[i], b=taylor[n - i])) for i in active if i <= n]) for n in range(left)]
     return rows
 
 
-def exact_rank(jet: Jet, lams: Sequence[int], order: int) -> int:
-    blocks = [span_rows(jet=jet, lam=Fraction(lam), order=order) for lam in lams]
-    rows = [[entry for block in blocks for entry in block[i]] for i in range(len(blocks[0]))]
-    return int(fmpq_mat(len(rows), len(rows[0]), [fmpq(v.numerator, v.denominator) for row in rows for v in row]).rank())
+def exact_rank(blocks: Sequence[list[list[fmpq]]], order: int) -> int:
+    # Each block stacks the X and Y derivatives. Take the same prefix of both.
+    stride = len(blocks[0]) // 2
+    rows = [[entry for block in blocks for entry in block[start + i]]
+            for start in (0, stride) for i in range(order)]
+    return fmpq_mat(rows).rank()
 
 
 def part_b() -> None:
@@ -185,10 +188,13 @@ def part_b() -> None:
         dx = d_elliptic if elliptic else (lambda e: sp.diff(e, x))
         at = point if elliptic else [(x, sp.Rational(1, 3))]
         found, expected = [], []
-        for n in range(1, 7):
+        # Derivative k uses only jets through k, independent of later truncation.
+        depth = 4 * len(energies) + 6
+        jet = derivatives(q=q, p=p, dx=dx, at=at, order=depth)
+        blocks = [span_rows(jet, fmpq(lam), depth) for lam in energies]
+        for n in range(1, len(energies) + 1):
             order = 4 * n + 6
-            jet = derivatives(q=q, p=p, dx=dx, at=at, order=order)
-            found.append(exact_rank(jet=jet, lams=energies[:n], order=order))
+            found.append(exact_rank(blocks[:n], order))
             expected.append(8 * n - sum(1 for m in range(1, 3 * n - 3) if m % 3 and commutes(m)))
         print(f"   {name}: rank {found}, formula {expected}")
         assert found == expected

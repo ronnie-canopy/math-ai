@@ -92,6 +92,7 @@ body = re.sub(r"\$[^$]+\$", keep, body)
 # numbering
 sec = 0
 thm = 0
+continuous_theorems = bool(re.search(r"\\newtheorem\{theorem\}\{Theorem\}\s*$", pre, re.MULTILINE))
 refs: dict[str, str] = dict(external)
 names = {"lemma": "Lemma", "theorem": "Theorem", "proposition": "Proposition", "corollary": "Corollary", "remark": "Remark", "conjecture": "Conjecture"}
 
@@ -102,12 +103,14 @@ def structure(m: re.Match) -> str:
     if s.startswith(r"\section*"):
         return f"<h2>{m.group('st')}</h2>"
     if s.startswith(r"\section"):
-        sec, thm = sec + 1, 0
+        sec += 1
+        if not continuous_theorems:
+            thm = 0
         if m.group("sl"):
             refs[m.group("sl")] = str(sec)
         return f"<h2>{sec}. {m.group('st2')}</h2>"
     thm += 1
-    n = f"{sec}.{thm}"
+    n = str(thm) if continuous_theorems else f"{sec}.{thm}"
     if m.group("tl"):
         refs[m.group("tl")] = n
     note = f" ({m.group('tt')})" if m.group("tt") else ""
@@ -131,7 +134,11 @@ def figure(m: re.Match) -> str:
     cap = re.search(r"\\caption\{(.*)\}\\label\{(.*?)\}", m.group(0), re.DOTALL)
     refs[cap.group(2)] = str(fig)
     img = re.search(r"\\includegraphics\[[^\]]*\]\{(.*?)\}", m.group(0)).group(1)
-    data = base64.b64encode(Path(os.path.dirname(sys.argv[1]), img).read_bytes()).decode()
+    image_path = Path(sys.argv[1]).parent / img
+    # The comments in notes/ share the paper figures staged at the build root.
+    if not image_path.exists() and image_path.parent.name == "notes" and re.fullmatch(r"fig_\w+\.png", img):
+        image_path = image_path.parent.parent / img
+    data = base64.b64encode(image_path.read_bytes()).decode()
     return f'<div class="fig"><img src="data:image/png;base64,{data}"><p class="cap">Figure {fig}. {cap.group(1)}</p></div>'
 
 

@@ -2,7 +2,7 @@
 
 Claude · 19 December 2026 · independent of the author model (Codex)
 
-This reviews [spectral-recovery.tex](spectral-recovery.tex), "Recovery of a spectral curve from a diagonal Green function at
+This reviews [recovery_1_spectral_curve.tex](../recovery_1_spectral_curve.tex), "Recovery of a spectral curve from a diagonal Green function at
 one point". The note is separate from the eight papers. Nothing here changes them.
 
 ## Verdict
@@ -102,7 +102,7 @@ one point". The note is separate from the eight papers. Nothing here changes the
 
 ## Review #85: the companion note on five real edges (Claude, 19 December, independent of Codex)
 
-This reviews [spectral-recovery-extension.tex](spectral-recovery-extension.tex).
+This reviews [recovery_2_finite_gap.tex](../recovery_2_finite_gap.tex).
 
 - **Verdict:** no error found in Theorem 1.1 (`thm:fivegeneral`) or Theorem 3.1 (`thm:oddprimitive`).
 - **Script:** the new [check_recovery_extension_independent.py](../checks/check_recovery_extension_independent.py)

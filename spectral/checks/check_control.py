@@ -22,16 +22,15 @@ import itertools
 
 import numpy as np
 import sympy as sp
+from bump_family import bump_family
 from check_boundary_xi import Potential, zeta_plus
 from check_scattering import (
     A_SUPPORT,
-    bump,
     continuous_variation,
-    dbump,
     jost,
     right_coefficients,
-    unused,
 )
+from flint import fmpq, fmpq_mat
 from scipy.optimize import least_squares
 
 I = sp.I
@@ -63,17 +62,17 @@ def coordinates(a: sp.Matrix) -> list[sp.Expr]:
 
 def generated(controls: list[list[sp.Matrix]], acting: list[list[sp.Matrix]]) -> int:
     """Dimension of the smallest subspace that contains `controls` and is invariant under ad of `acting` (N-tuples)."""
-    basis: list[list[sp.Matrix]] = []
-    rows: list[list[sp.Expr]] = []
+    rows: list[list[fmpq]] = []
     queue = list(controls)
     while queue:
         item = queue.pop(0)
         row = [c for m in item for c in coordinates(a=m)]
-        if sp.Matrix([*rows, row]).rank() > len(rows):
-            rows.append(row)
-            basis.append(item)
+        assert all(c.is_Rational for c in row)
+        candidate = [fmpq(int(c.p), int(c.q)) for c in row]
+        if fmpq_mat([*rows, candidate]).rank() > len(rows):
+            rows.append(candidate)
             queue += [[bracket(a=a, b=b) for a, b in zip(act, item, strict=True)] for act in acting]
-    return len(basis)
+    return len(rows)
 
 
 def part_a() -> None:
@@ -142,10 +141,7 @@ FOUND: dict[tuple[float, ...], list[float]] = {
 
 def family(c: np.ndarray) -> Potential:
     """q_1 and p as sums of nine bumps each, with support in [-3/2, 3/2]."""
-    cq, cp = c[: CENTERS.size], c[CENTERS.size:]
-    return (lambda x: float(sum(w * bump((x - m) / WIDTH) for w, m in zip(cq, CENTERS, strict=True))),
-            lambda x: float(sum(w / WIDTH * dbump((x - m) / WIDTH) for w, m in zip(cq, CENTERS, strict=True))),
-            lambda x: float(sum(w * bump((x - m) / WIDTH) for w, m in zip(cp, CENTERS, strict=True))), unused)
+    return bump_family(c, CENTERS, (WIDTH,) * CENTERS.size)
 
 
 def solve(lams: tuple[float, ...], targets: tuple[complex | None, ...], start: np.ndarray) -> np.ndarray:
