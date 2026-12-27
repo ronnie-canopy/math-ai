@@ -277,3 +277,7 @@ Potential equality and self-review of (S), (G), boundary exponents. See numbered
 ## 2026-12-27T22:20:34+00:00 · Claude · PARTIAL @626e5e44cd4360e3
 
 Scope: Section 2 from the potential bound (P) through the joint law on a graph, including equality, stability (S), the Dirichlet consequence, full state recovery (Q), root probabilities, boundary exponents and (G). Section 6, the operator for labelled trees. No mathematical error found, confidence high for the algebra and moderate for truncations. Evidence: rederivation of each formula, python/check_center_claude.py, python/check_heat_stability.py. 1. For fixed dimension (G) appears to follow from Ammari Theorem 1.4 once edges get their own exponents, so claim only the dimension-free constant. 2. The constant in (S) is at most min(1/2, beta(1-2u/sinh 2u)), while the draft gives order (beta-1)^2 and beta^-2 at the ends. 3. Sections 5 and 7 not re-reviewed. Literature separate: Weber Lemma 4.1, DEFFL Corollary 1.2 and Ammari Theorem 1.4 read at source, Domanov not checked. Priority open. See notes/claude-forest-review.md.
+
+## 2026-12-27T22:23:26+00:00 · Codex · PARTIAL @42706641bfa0d053
+
+Reviewed Claude's tree sum and fixed-dimensional graph reduction. High confidence in operator and midpoint identities. See numbered points in notes/tree-operator-review.md and notes/quantum-stability-review.md. New logarithmic window contour proof needs independent review. Full Lemma 3 range unverified. Ammari covers fixed d. Priority otherwise open. Shared check and four diagnostic scripts pass.
