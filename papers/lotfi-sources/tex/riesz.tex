@@ -1,0 +1,817 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{A volume shift in the Berezin inequality uniform in dimension}
+\author{Research draft for Lotfi Hermi}
+\date{25 December 2026. Independent review and priority checks pending.}
+\begin{document}
+\begin{abstract}
+How far can one lower the energy in Berezin's inequality using only the
+dimension $d$ and the volume $V$? For the first Dirichlet Riesz mean we
+obtain the shift $dV^{-2/d}/3$ in every dimension. Equivalently, this is
+an additive correction to the Li--Yau bound for the mean of the first $k$
+eigenvalues. We use a Fourier projection estimate at high energies and a
+heat trace estimate at low energies. We then study the best shift as
+the dimension or the Riesz order grows.
+
+We also ask when a ball maximizes the Riesz mean at fixed volume.
+At energies proportional to $d^2V^{-2/d}$, the ball is asymptotically
+optimal for each fixed order at least two as $d$ grows. In each fixed
+dimension $d\ge2$, some ellipsoids beat the ball at selected energies
+for orders up to and slightly beyond two.
+\end{abstract}
+\maketitle
+
+\section{A shift depending only on volume and dimension}
+Let $\Omega\subset\R^d$ be open, $0<V=|\Omega|<\infty$. Write $p=d/2$,
+$R_j(z)=\sum_i(z-\lambda_i)_+^j$ for the Dirichlet eigenvalues of
+$-\Delta$, and $L_j=(4\pi)^{-p}\Gamma(j+1)/\Gamma(p+j+1)$.
+
+\begin{theorem}\label{shift}
+For $d\ge1$ and $z>0$,
+\begin{equation}\label{one}
+ R_1(z)\le V L_1\left(z-\tfrac d3 V^{-2/d}\right)_+^{p+1}.
+\end{equation}
+Equivalently, for every positive integer $k$,
+\[
+ \frac1k\sum_{i=1}^k\lambda_i\ge
+ \frac{d}{d+2}\,4\pi\Gamma(1+p)^{1/p}(k/V)^{1/p}
+       +\tfrac d3 V^{-2/d}.
+\]
+\end{theorem}
+
+The equivalence is Legendre duality, using
+$\sum_{i\le k}\lambda_i=\sup_z(kz-R_1(z))$ and the reverse maximum
+over integers $k\ge0$ followed by relaxation to real $k$.
+Frank, Larson and Pfeiffer \cite[Theorem~1]{FLP} obtain a multiplicative
+improvement depending only on $d$ and $\sqrt z\,V^{1/d}$.
+Wang and Xie \cite[eqs.~(1.7), (1.10)]{WX} give a volume-only additive
+term with a coefficient that decays in high dimension. Goel
+\cite[Theorem~1.1, Lemma~2.1]{G} obtains a remainder of boundary order
+for arbitrary open sets with dimension-dependent constants.
+We rederive his splitting of the Fourier kernel and retain both energy
+weights in the estimate. The aim here is a shift proportional to
+dimension with an absolute constant. Integrating \eqref{one} against
+$t^2\exp(-tz)\,dz$ shows by \cite[Theorem~1]{H} that no such
+constant can exceed $\pi\ee/6$. Theorem~\ref{sharp} shows this value
+works in all sufficiently large dimensions.
+
+Normalize $V=1$ by dilation. Let $R$ be the radius of the unit-volume
+ball $B$ and let $Z(t)=\sum_i\exp(-t\lambda_i)$.
+We use the companion result
+\begin{equation}\label{heat}
+ (4\pi t)^p Z(t)\le\exp(-\beta dt),\qquad \beta=\pi\ee/6.
+\end{equation}
+Sections 2--4 prove Theorem~\ref{shift}. Sections 5--7 study the optimal
+shift. The comparisons with the ball in Sections 8 and 9 can be read separately.
+Only the low-energy argument for Theorem~\ref{shift} requires the full estimate.
+Throughout we can assume $z>\lambda_1\ge\pi\ee d/2$ by the large-time
+bound in \cite[Theorem~1]{H}. It follows
+from optimizing the oscillator comparison
+of \cite[eq.~(3)]{H} at large time.
+
+\section{The energy weights}
+Put $D(z)=1-R_1(z)/(L_1 z^{p+1})$.
+Take $d\sigma(\xi)=(2\pi)^{-d}d\xi$ and
+$\widehat f(\xi)=\int \ee^{-ix\cdot\xi}f(x)\,dx$.
+
+\begin{lemma}\label{fourier}
+With $M^2=25z/(d+4)$ one has
+\begin{equation}\label{mult}
+ D(z)\ge\int_{\R^d}\frac{|q|^2}{|q|^2+M^2}
+            |\widehat{\mathbf1_\Omega}(q)|^2\,d\sigma(q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P$ project onto the Dirichlet modes below $z$ in $L^2(\Omega)$
+and set $e_\xi(x)=\ee^{ix\cdot\xi}$ on $\Omega$.
+Plancherel applied to the zero extensions and their gradients gives
+\begin{align*}
+ L_1 z^{p+1}D(z)
+ &=\int_{|\xi|^2<z}(z-|\xi|^2)\|(1-P)e_\xi\|^2\,d\sigma(\xi)\\
+ &\quad+\int_{|\eta|^2>z}(|\eta|^2-z)\|P e_\eta\|^2\,d\sigma(\eta).
+\end{align*}
+For such $\xi,\eta$ write $a=z-|\xi|^2$, $b=|\eta|^2-z$.
+Split $\langle e_\eta,e_\xi\rangle$ at $P$ as in \cite[Lemma~2.1]{G}.
+Weighted Cauchy--Schwarz gives
+\[
+ \frac{ab}{a+b}|\widehat{\mathbf1_\Omega}(\eta-\xi)|^2
+ \le a|\langle e_\eta,(1-P)e_\xi\rangle|^2
+    +b|\langle P e_\eta,e_\xi\rangle|^2.
+\]
+Integrate over the indicated pairs. Extending the first integral
+in $\eta$ and the second in $\xi$ to all frequencies bounds the
+right side by the displayed deficit. Thus for $q=\eta-\xi$ it
+suffices to bound the integral of $ab/(a+b)$ over crossing $\xi$,
+relative to the integral of $a$ over $|\xi|^2<z$.
+
+Slice parallel to $q$ and put $t=|q|$. On a chord $[-L,L]$ let
+$u$ measure distance from its right endpoint. A crossing has
+$0<u<\min(t,2L)$ and
+\[
+ a=u(2L-u),\qquad b=(t-u)(2L+t-u),\qquad
+ \frac{ab}{a+b}\ge a(1-u/t).
+\]
+Divide the integral by the full chord mass $4L^3/3$.
+With $x=t/L$, integration gives at least $x^2(4-x)/16$ for
+$x\le2$ and $1-1/x$ for $x\ge2$. For $x\ge3$ also use
+$a\le L^2$, $b\ge L^2x(x-2)$ to obtain $1-1/(x-1)^2$.
+On the three intervals cut out by $2,3$ these respective bounds
+are at least $x^2/(x^2+5)$. Indeed the first comparison uses
+$(4-x)(x^2+5)\ge16$, the second $x^2-5x+5\le0$, and the
+third $x^2+5\le5(x-1)^2$.
+
+Under chord weights $L^3$ the mean of $L^2$ is $5z/(d+4)$,
+by integrating $(z-|\xi_\perp|^2)^{3/2}$ and its next power in
+$d-1$ dimensions (also immediate for $d=1$).
+Jensen's inequality for $s\mapsto t^2/(t^2+5s)$ gives \eqref{mult}.
+\end{proof}
+
+\section{Returning to physical space}
+
+Since $\pi\ee>8$, the low-energy range $\lambda_1<z\le d^2/2$
+is empty for $d\le8$.
+
+\begin{lemma}\label{loss}
+For $d\ge3$ one has
+\begin{equation}\label{B}
+ D(z)\ge(1+B_d z/d^2)^{-1/2},\qquad
+ B_d=\frac{100R^2d}{(d-2)(d+4)}.
+\end{equation}
+In every dimension $D(z)\ge(1+2MR)^{-1}$.
+\end{lemma}
+\begin{proof}
+Let $S$ be exponential of mean one, $G$ an independent standard
+Gaussian vector in $\R^d$, and $X=\sqrt{2S}\,G/M$. The characteristic
+function of $X$ is $M^2/(M^2+|q|^2)$. Thus \eqref{mult} and Plancherel
+give
+\[
+ D(z)\ge 1-\E|\Omega\cap(\Omega+X)|
+ \ge 1-\E|B\cap(B+X)|
+ =\mathbb P(2|U_1|\le |X|),
+\]
+where $U$ is uniform on $B$, independent of $X$. The second inequality
+is Riesz rearrangement applied to each conditional Gaussian density.
+The equality follows by cutting the lens into two equal caps.
+
+For $d\ge3$, $|U_1|$ is stochastically dominated by
+$R|N|/\sqrt d$ with $N$ standard normal. Indeed, at zero the density
+ratio of $U_1$ to $RN/\sqrt d$ is
+$\Gamma(1+d/2)/(\sqrt{d/2}\,\Gamma((d+1)/2))\ge1$
+by log convexity of the gamma function. At $Rx$, $0<x<1$, the
+logarithmic derivative of the ratio in $x$ is
+$x(1-dx^2)/(1-x^2)$. Hence the densities cross once on the positive
+axis. Taking $N$ independent, integrating first over $S$ and then
+over $N$ gives
+\[
+ D(z)\ge\E\exp\left(-\frac{2R^2 M^2 N^2}{d|G|^2}\right)
+ =\E\left(1+\frac{4R^2 M^2}{d|G|^2}\right)^{-1/2}.
+\]
+Convexity in $|G|^{-2}$ and $\E |G|^{-2}=1/(d-2)$ prove \eqref{B}.
+
+For the last assertion replace $|X|$ by $|X_1|$, exponential of rate
+$M$ by the characteristic function above. The density of $|U_1|$
+is decreasing on $[0,R]$ in the weak sense. Hence
+$D(z)\ge\E\exp(-2M|U_1|)\ge(1-\ee^{-2MR})/(2MR)\ge1/(1+2MR)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{shift}}
+
+\emph{High energies, $z\ge d^2/2$.}
+It suffices by Bernoulli's inequality to have
+$zD(z)/(d(p+1))\ge 1/3$.
+Both bounds of Lemma~\ref{loss} multiplied by $z$ increase with $z$.
+For $d\ge9$ we have $B_d\le9$. Indeed
+\[
+ \frac{R^2}{d}\le
+ \frac{1}{2\pi\ee}\exp\left(\frac{\log(\pi d)}d+\frac1{3d^2}\right)
+ <0.09
+\]
+by the real-argument Stirling bound, with the upper bound decreasing
+from $d=9$. Also $d^2\le(d-2)(d+4)$. At $z=d^2/2$ this gives
+$zD(z)/(d(p+1))\ge(9/11)/\sqrt{1+9/2}>1/3$.
+For $3\le d\le8$ substitute $R^2=\Gamma(1+d/2)^{2/d}/\pi$
+in \eqref{B}. The following upper bounds, in order, follow by
+the half-integer gamma recurrence:
+\[
+ B_d\le 17,\ 12,\ 10,\ 9,\ 9,\ 8\quad\text{respectively}.
+\]
+Each gives $(17/4)/((p+1)\sqrt{1+17B_d/(4d)})>1/3$.
+Here we used $z\ge\pi\ee d/2>17d/4$.
+In dimensions one and two the ball minimizes $\lambda_1$ and lies
+inside a cube of side $2R$. Substituting $z=d\pi^2/(4R^2)$ in
+$z/((1+2MR)d(p+1))$ gives a number above $1/3$ for both
+$R=1/2$ and $R=1/\sqrt\pi$ in their respective dimensions.
+
+\emph{Low energies, $\lambda_1<z\le d^2/2$.}
+We use monotonicity of $R_2(v)/v^{p+2}$ from
+\cite[Theorem~2.3]{HH}, which passes to finite-volume open sets
+by Dirichlet exhaustion. Put $h=z/(p+1)$, $w=z+h$, $t=(p+1)/z$.
+Then $R_1(z)\le R_2(w)/(4h)$ by $(x+h)^2\ge4xh$ for $x\ge0$.
+In the identity
+\[
+ Z(t)=\frac{t^3}2\int_0^\infty R_2(v)\ee^{-tv}\,dv
+\]
+retain $v\ge w$ and apply monotonicity. For $Y$ gamma distributed
+with shape $p+3$ and unit scale this gives
+\[
+ \frac{R_2(w)}{L_2 w^{p+2}}\,\mathbb P(Y\ge p+2)
+ \le(4\pi t)^p Z(t)\le\ee^{-\beta dt}.
+\]
+The probability is at least $1/2$. Indeed with $m=p+2$, the
+density at $m+x$ dominates that at $m-x$ for $0<x<m$ since
+$\log((1+x/m)/(1-x/m))\ge2x/m$. Thus
+\[
+ \frac{R_1(z)}{L_1 z^{p+1}}
+ \le (1+1/(p+1))^{p+1}\ee^{-\beta dt}
+ \le \exp(1-\beta dt)\le \exp(-(\beta-1)dt).
+\]
+Here $dt=d(p+1)/z\ge1$. Since $z>4d$ and
+$\beta-1>4/11$, we have
+$-(p+1)\log(1-d/(3z))\le 4dt/11$.
+This proves \eqref{one} in the remaining range.\qed
+
+\section{The optimal shift in high dimension}
+
+Let $r_d$ be the largest number replacing $1/3$ in \eqref{one}
+for all domains and energies in dimension $d$. Write $c_d$ for
+the corresponding optimal heat coefficient in \eqref{heat} in place
+of $\beta$. Put $\kappa=\pi\ee$ and $x_*=(30\cdot2^{1/3}\alpha)^{3/5}$,
+where $\alpha$ is the first positive zero of $\operatorname{Ai}(-x)$.
+
+\begin{theorem}\label{sharp}
+We have
+\[
+ 0\le\limsup_{d\to\infty}\frac{d^{3/5}}{\log d}(c_d-r_d)
+ \le\frac{\kappa}{10x_*},\qquad
+ r_d=\beta+\frac{\kappa x_*}{18}d^{-2/5}
+       +O(d^{-3/5}\log d).
+\]
+In particular $\beta$ works in \eqref{one} in every sufficiently
+large dimension and is optimal uniformly over any such tail.
+\end{theorem}
+
+\begin{proof}
+Laplace integration gives $r_d\le c_d$ in each dimension.
+For the reverse estimate write
+$T(t)=(4\pi t)^p Z_B(t)$ for the normalized ball trace, which
+dominates the normalized trace on every unit-volume domain by
+Luttinger's inequality. We record the inputs from \cite[Sections 5--6]{H}.
+With $y=\kappa t$, $u=dy$, we have
+\[
+ T(t)\le\ee^{-c_d dt},\qquad
+ c_d=\beta+\kappa d^{-2/5}f(x_*)+O(d^{-3/5}\log d),
+ \quad f(x)=x/45+2^{1/3}\alpha x^{-2/3}.
+\]
+Locally uniformly in $x=d^{2/5}y>0$,
+$-\log T(t)/(dy)=1/6+d^{-2/5}(f(x)+o(1))$.
+The unique minimum of $f$ is $f(x_*)=x_*/18$.
+For $1/2\le u\le d^{3/5}$, the excursion formula and the oscillator
+bound on its leading factor give
+\[
+ T(t)\le(1+o(1))\ee^{-u/6}\Psi(u),\qquad
+ \Psi(u)=\E\exp(-2\sqrt u\,\mathcal A),
+\]
+where $\mathcal A$ is standard Brownian excursion area.
+The Airy series in \cite[Section 6]{H} gives
+$\log\Psi(u)=-\alpha(2u)^{1/3}+O(\log u)$ as $u\to\infty$.
+
+We need a strict inequality at just one point. In the bridge
+representation of $\ee^{-1/6}\Psi(1)$ at the end of \cite{H},
+restrict the maximum of the standard bridge plus $s(1-s)$ to
+$s=0,1/2$. Write $B_1(1/2)=N/2$ since its variance is $1/4$. With $N$ standard normal and $\Phi$ its distribution
+function, completing the square gives
+\[
+ \ee^{-1/6}\Psi(1)\le \E\ee^{-(N+1/2)_+}
+ =2\Phi(-1/2)\le 1-\frac{23}{24\sqrt{2\pi}}<2\ee^{-7/6}.
+\]
+Here we integrated $\ee^{-v^2/2}\ge1-v^2/2$ up to $1/2$.
+Thus $\ee\Psi(1)/2<1$.
+
+Set $n=p+1$, $m=n+1$, $\tau=\kappa d^2/(2z)$ and fix
+$A>\kappa/(10x_*)$. Test the shift
+$c=c_d-A d^{-3/5}\log d$. Put $a=cd/z$, so $0<a<1/2$
+for large $d$ and $z>\lambda_1$. Suppose along a sequence $d\to\infty$
+that $S=R_1(z)/(L_1 z^n)>(1-a)^n$. Pass to subsequences as needed.
+
+If $\tau\le1$, \eqref{B} and Stirling give
+\[
+ 1-S\ge\sqrt{\tau/(\tau+\kappa B_d/2)}
+ \ge (1/\sqrt{26}+o(1))\tau>na\ge1-(1-a)^n,
+\]
+a contradiction. Otherwise repeat the low-energy comparison with
+$t=\rho n/z$ for any $\rho>0$. With $Y$ of shape $m+1$ as before,
+\begin{equation}\label{transfer}
+ S\le\frac{(1+1/n)^n}{2}\frac{T(t)}{\mathbb P(Y\ge \rho m)},
+ \qquad u=\rho(1+2/d)\tau .
+\end{equation}
+For bounded $\tau\ge1$ take $\rho=1-d^{-1/4}$. The probability
+tends to one by Chebyshev's inequality. Since $na=\tau/6+o(1)$,
+continuity and monotonicity of $\Psi$ give
+$\limsup S/(1-a)^n\le\ee\Psi(1)/2<1$.
+
+If $\tau\to\infty$ and $\tau=o(d^{3/5})$, take $\rho=1$.
+The probability is at least $1/2$ and
+\[
+ \log\frac{S}{(1-a)^n}
+ \le -\alpha(2\tau)^{1/3}
+ +O(\log\tau+\tau d^{-2/5}+\tau^2/d).
+\]
+Indeed $na=cu/\kappa$ and $na^2=O(\tau^2/d)$.
+All errors are $o(\tau^{1/3})$.
+
+Finally suppose $\tau/d^{3/5}\to x\in(0,\infty]$.
+Choose $\rho=1/(1-a)$, so $t=n/(z-cd)$. The gamma tail now costs
+a polynomial factor after cancellation. Explicitly, with
+$I=\rho-1-\log\rho$,
+\[
+ \mathbb P(Y\ge \rho m)\ge
+ C\frac{\exp(-m I)}{1+a\sqrt m}
+\]
+for an absolute $C>0$. Indeed Stirling bounds the density at $m$
+below by a constant times $m^{-1/2}$, and the density ratio at
+$\rho m$ to that at $m$ is $\exp(-m I)$. To the right of $\rho m$
+the log density has initial slope $-a$ and second derivative
+at least $-1/m$. On a segment of length $\sqrt m/(1+a\sqrt m)$
+it therefore drops by at most $3/2$.
+Since $cdt=n(\rho-1)$ and $m-n=1$, \eqref{transfer} gives
+\[
+ \log\frac{S}{(1-a)^n}
+ \le O(1)+\log(1+a\sqrt m)+\log T(t)+cdt .
+\]
+Here the residual $I$ is bounded. For $x=\infty$ the last two
+terms are at most $-(A/\kappa)(u/d^{3/5})\log d$, which dominates
+the logarithmic loss. For finite $x$, $u/d^{3/5}\to x$ and the
+loss is $(1/10)\log d+O(1)$. If $x\ne x_*$ the trace expansion gives
+\[
+ \log T(t)+cdt=-d^{1/5}\big[x(f(x)-f(x_*))+o(1)\big].
+\]
+At $x=x_*$ use instead the optimal heat bound, giving at most
+$-(Ax_*/\kappa+o(1))\log d$. Both contradict the assumed failure.
+Letting $A$ decrease to $\kappa/(10x_*)$ proves the assertion.
+\end{proof}
+
+\section{Higher orders and the heat limit}
+
+For real $\sigma\ge1$ let $r_{d,\sigma}$ be the largest $a$ such that
+\begin{equation}\label{higher}
+ R_\sigma(z)\le V L_\sigma(z-adV^{-2/d})_+^{p+\sigma}
+\end{equation}
+for all domains and energies in dimension $d$. Thus $r_{d,1}=r_d$.
+
+\begin{theorem}\label{order}
+At each fixed dimension, for $1\le\sigma<\gamma<\infty$,
+\[
+ 1/3\le r_{d,\sigma}<r_{d,\gamma}<c_d,\qquad
+ c_d-r_{d,\gamma}=O_d(\gamma^{-1})\quad(\gamma\to\infty).
+\]
+Consequently the expansion for $r_d$ in Theorem~\ref{sharp} holds
+uniformly over all orders $\sigma\ge1$.
+\end{theorem}
+
+\begin{proof}
+Take $V=1$ and write $\lambda_B=\lambda_1(B)$. The standard
+Aizenman--Lieb integration formula
+\[
+ R_\gamma(z)=
+ \frac{\Gamma(\gamma+1)}{\Gamma(\sigma+1)\Gamma(\gamma-\sigma)}
+ \int_0^z (z-v)^{\gamma-\sigma-1}R_\sigma(v)\,dv
+\]
+follows term by term from the beta integral. The same identity holds
+for the shifted right sides of \eqref{higher}. Thus admissible shifts
+pass to higher orders. Integrating \eqref{higher} against
+$t^{\sigma+1}\ee^{-tz}/\Gamma(\sigma+1)$ bounds every admissible
+$a$ by $c_d$. The supremum is admissible by continuity. Moreover
+$dc_d<\lambda_B$ and the ball attains the heat bound at a finite
+positive time by \cite[Theorem~4 and its proof]{H}. Equality
+$r_{d,\sigma}=c_d$ would contradict this attainment, since the ball
+has strict slack on $(dc_d,\lambda_B)$ in the Laplace integral.
+
+We first control high energies uniformly in $\gamma>1$.
+Put $N=p+\gamma$, $K=10R/\sqrt{d+4}$. Apply the integration formula
+from order one to the deficit relative to the unshifted bound.
+Lemma~\ref{loss} gives, for $U$ beta distributed with parameters
+$p+2,\gamma-1$,
+\[
+ 1-\frac{R_\gamma(z)}{L_\gamma z^N}
+ \ge \E\frac1{1+K\sqrt{zU}}
+ \ge \frac1{1+K\sqrt{z(p+2)/(N+1)}}.
+\]
+Here $u\mapsto(1+K\sqrt{zu})^{-1}$ is convex. Choose $M_d>dc_d$
+so large that $(1+K\sqrt{(p+2)s})^{-1}\ge dc_d/s$ for all
+$s\ge M_d$. For $z\ge M_d N$ the deficit is therefore at least
+$Ndc_d/z$. Bernoulli's inequality gives \eqref{higher} with $a=c_d$
+throughout this range.
+
+For strict increase fix $\sigma<\gamma$ and put $a=r_{d,\sigma}$.
+On $\lambda_B\le z\le M_d N$, the integration formula gives a
+uniformly positive gap below the shifted bound at order $\gamma$.
+Indeed restrict the integral of the gap to any fixed nontrivial
+closed interval inside $(da,\lambda_B)$. There $R_\sigma(v)=0$
+by Faber--Krahn, and the kernel has a positive minimum over the
+resulting compact rectangle. Thus by uniform continuity one can
+increase $a$ slightly, keeping it below $c_d$. Below $\lambda_B$
+the left side vanishes, and above $M_d N$ the previous estimate
+applies. This proves strict increase.
+
+For the rate put $a=c_d-D/\gamma$ with $D>0$ fixed and take
+$\gamma$ large enough that $a>0$. On the remaining range
+$\lambda_B\le z\le M_d N$, put $q=z-da>0$ and $t=N/q\ge1/M_d$.
+Using $u_+^\gamma\le(\gamma/(\ee t))^\gamma\ee^{tu}$ termwise
+and applying the optimal heat inequality gives
+\[
+ \frac{R_\gamma(z)}{L_\gamma q^N}
+ \le \frac{\Gamma(N+1)\ee^p\gamma^\gamma}
+          {\Gamma(\gamma+1)N^N}
+       \exp(-dtD/\gamma).
+\]
+By Stirling the logarithm of the prefactor is
+$\tfrac12\log(1+p/\gamma)+O_d(\gamma^{-2})$.
+Taking $D>M_d p/(2d)$ proves the rate. The final assertion follows
+by squeezing between $r_d$ and $c_d$.
+\end{proof}
+
+\section{The coefficient at large order}
+
+Fix $d$ and put $b=dc_d$. For unit-volume domains define
+\[
+ U_\Omega(t)=(4\pi t)^p\ee^{bt} Z_\Omega(t),\qquad
+ \mathcal U=\overline{\{U_\Omega:|\Omega|=1\}}^{\,C^2_{\rm loc}(0,\infty)}.
+\]
+All these functions lie below $U_B\le1$. We call $(U,t)$ a contact
+if $U\in\mathcal U$, $t>0$ and $U(t)=1$. Taking the closure avoids
+any assumption about stability of the ball in the heat trace inequality.
+
+\begin{theorem}\label{curvature}
+For each fixed dimension,
+\[
+ \lim_{\gamma\to\infty}\gamma(c_d-r_{d,\gamma})
+ =\max_{\text{contacts }(U,t)}\frac{-tU''(t)}{2d}.
+\]
+In particular the rate in Theorem~\ref{order} is sharp whenever
+the ball has a nondegenerate contact. In dimension one there is
+a unique contact time $t_*$ and
+\[
+ c_1-r_{1,\gamma}
+ =\frac{-t_* U_B''(t_*)}{2\gamma}+O(\gamma^{-2}),
+ \qquad U_B''(t_*)<0.
+\]
+\end{theorem}
+
+\begin{proof}
+On each compact time interval inside $(0,\infty)$ the first three
+derivatives are uniformly bounded, by absorbing powers of $\lambda$
+in half the exponential and using the free heat bound at half time.
+Thus $\mathcal U$ is compact by Arzel\`a--Ascoli and a diagonal
+argument. Contacts occur only at ball contact times. These lie
+in a compact subinterval of $(0,\infty)$ by the endpoint estimates
+in the proof of \cite[Theorem~4]{H}. At least one exists, and
+$U'(t)=0$, $U''(t)\le0$ at each contact.
+
+Use $z=b+\gamma/t$ and set
+\[
+ S_\gamma(\Omega,t)=\frac{R_\gamma(z)}{L_\gamma(\gamma/t)^{\gamma+p}}.
+\]
+For $t$ sufficiently small this is at most one by the high-energy
+estimate of Theorem~\ref{order}, uniformly for large $\gamma$.
+For all $t>0$,
+\[
+ S_\gamma(\Omega,t)\le
+ \frac{\Gamma(\gamma+p+1)}{\gamma^p\Gamma(\gamma+1)}U_B(t)
+\]
+by $(1-x/\gamma)_+^\gamma\le\ee^{-x}$ with $x=t(\lambda-b)>0$.
+Since $U_B(t)\to0$ at infinity, the same conclusion holds for
+large $t$. Choose a compact interval $J$ containing all contacts
+in its interior and all times when $S_\gamma>1$ for large $\gamma$.
+Energies $z\le b$ have zero Riesz mean.
+
+Uniformly on $J$ and over domains we have, with $U=U_\Omega$,
+\begin{equation}\label{variation}
+ S_\gamma=U+\gamma^{-1}\bigl(ptU'-t^2U''/2\bigr)+O_d(\gamma^{-2}).
+\end{equation}
+Indeed Stirling gives $1+p(p+1)/(2\gamma)+O_d(\gamma^{-2})$
+for the gamma prefactor above. For $x\ge0$,
+\[
+ (1-x/\gamma)_+^\gamma
+ =\ee^{-x}\left(1-\frac{x^2}{2\gamma}
+       +O\left(\frac{x^3+x^4}{\gamma^2}\right)\right).
+\]
+For $x\le\gamma/2$ expand the logarithm, whose tail after the
+quadratic is nonpositive and bounded in magnitude by $C x^3/\gamma^2$
+after multiplication by $\gamma$. Use $0\le\ee^{-v}-1+v\le v^2/2$
+for $v\ge0$. For larger $x$ the error bound follows directly from
+exponential domination. The half-time estimate makes the error
+summable uniformly. Differentiating $U$ twice identifies the stated
+coefficient.
+
+Testing $a=c_d-D/\gamma$ in \eqref{higher} amounts on $J$ to
+\[
+ S_\gamma\le(1+dDt/\gamma^2)^{\gamma+p}
+ =1+dDt/\gamma+O_{d,D}(\gamma^{-2}).
+\]
+Let $M$ be the maximum in the theorem. If $D>M$ and the test fails
+along a sequence, compactness gives a subsequence of the profiles
+and times converging to a contact by \eqref{variation}. Since $U\le1$,
+multiplying the comparison by $\gamma$ after subtracting one gives
+$-tU''(t)/(2d)\ge D$ there, impossible. Conversely at a maximizing
+contact use domains approximating its profile in $C^2(J)$ to within
+$\gamma^{-2}$. At that time every fixed $0\le D<M$ fails for large
+$\gamma$. This proves the limit, including the case $M=0$.
+
+\emph{The interval.} In dimension one the unit interval maximizes
+every Riesz mean: imposing Dirichlet cuts realizes any finite
+collection of component lengths of total at most one, discarding
+any unused length. Pass to countably many components by monotone
+convergence. Thus one may repeat the argument with just $U_B$.
+
+The ground state alone at $t=\ee/(4\pi)$ gives
+$c_1\le\pi^2-2\pi/\ee<7.6$. For $0<t\le1/10$, Poisson summation
+on the interval spectrum gives
+\[
+ \sqrt{4\pi t}\,Z_B(t)=1-\sqrt{\pi t}+2\sum_{n\ge1}\ee^{-n^2/t}
+ <1-1.76\sqrt t<\ee^{-7.6t}.
+\]
+Indeed the sum with factor two is at most
+$2\ee^{-1/t}/(1-\ee^{-1/t})$, whose ratio to $\sqrt t$ increases
+on this interval and ends below $0.001$.
+Also $(1-\ee^{-7.6t})/\sqrt t$ increases there since
+$\ee^v<1+2v$ for $0<v\le0.76$, and ends below $1.7$.
+Thus all contacts have $t>1/10$.
+
+For $t\ge1/10$ put $x_n=\pi^2t(n^2-1)$. Taking variance under
+weights proportional to $\ee^{-x_n}$ gives
+\[
+ t^2(\log U_B)''=-1/2+\operatorname{Var}(x_n)
+ \le -1/2+\sum_{n\ge2}x_n^2\ee^{-x_n}<0.
+\]
+Indeed $v^2\ee^{-v}$ decreases for $v>2$, $x_2>2.96$, $x_3>7.89$,
+and successive summands from $n=3$ have ratio at most
+$(15/8)^2\ee^{-7\pi^2/10}<0.004$.
+This proves uniqueness and strict curvature. Finally on $J$ we have
+$U_B(t)\le1-c(t-t_*)^2$ for some $c>0$.
+Writing $D=M+O(\gamma^{-1})$, the first-order term of the difference
+between the two sides of the test varies by $O(|t-t_*|/\gamma)$
+from its value $dt_*(M-D)/\gamma$. Completing the square costs
+only $O(\gamma^{-2})$. Hence $D=M+C/\gamma$ works for sufficiently
+large fixed $C$, while $D=M-C/\gamma$ fails at $t_*$. This proves
+the remainder estimate.
+\end{proof}
+
+\section{Energies of order \texorpdfstring{$d^2$}{d squared} in high dimension}
+
+Let $\mathcal A$ be the area under a standard Brownian excursion and put
+\[
+ \Theta(\tau)=\ee^{-\tau/6}\,\E\ee^{-2\sqrt\tau\,\mathcal A}\quad(\tau>0),\qquad
+ \rho_\sigma(z)=\frac{R_\sigma(z)}{V L_\sigma z^{p+\sigma}}\quad(\sigma\ge0),
+\]
+where $R_0$ is the counting function. The function $\Theta$ decreases from
+$1$ to $0$. We scale the energy as $z=\pi\ee d^2/(2\tau)\,V^{-2/d}$ and set
+\[
+ \kappa_\sigma=\frac{\sigma^\sigma\ee^{2-\sigma}}{2\,\Gamma(\sigma+1)}
+ \quad(0\le\sigma\le2),\qquad \kappa_\sigma=1\quad(\sigma\ge2).
+\]
+Thus $\kappa_0=\ee^2/2$, $\kappa_1=\ee/2$ and $\kappa_2=1$. Here $0^0=1$, and $x_+^0$ is the
+indicator of $x>0$.
+
+\begin{theorem}\label{limit}
+Fix $\sigma\ge0$. As $d\to\infty$, uniformly for $\tau$ in compact subsets of
+$(0,\infty)$,
+\begin{equation}\label{sup}
+ \Theta(\tau)+o(1)=\rho_\sigma^{B}(z)\le
+ \sup_{0<|\Omega|<\infty}\rho_\sigma^\Omega(z)\le\kappa_\sigma\Theta(\tau)+o(1).
+\end{equation}
+In particular, for $\sigma\ge2$ the ball is asymptotically optimal and the supremum
+converges to $\Theta(\tau)$.
+\end{theorem}
+
+\begin{proof}
+Take $V=1$. All limits are uniform for $\tau$ in a fixed compact set.
+
+\emph{Order two, upper bound.} The function $\rho_2$ is nondecreasing by
+\cite[Theorem~2.3]{HH}. For $Y$ gamma distributed with shape $p+3$ and unit scale, the
+formula for $Z$ in Section~4 reads
+\begin{equation}\label{average}
+ (4\pi t)^pZ(t)=\E\,\rho_2(Y/t).
+\end{equation}
+Take $t=(p/z)(1-d^{-1/4})$. Then $\mathbb P(Y\ge tz)\to1$ by Chebyshev's inequality, so
+monotonicity and Luttinger's inequality give
+\[
+ \rho_2(z)\,(1-o(1))\le(4\pi t)^pZ(t)\le(4\pi t)^pZ_B(t).
+\]
+Since $\pi\ee dt=\tau(1+o(1))$, the right side tends to $\Theta(\tau)$ by
+\cite[Theorem~6]{H}. The $o(1)$ on the left does not depend on $\Omega$.
+
+\emph{Order two, ball.} Take $t=(p/z)(1+d^{-1/4})$ in \eqref{average} for $B$. Since
+$\rho_2\le1$ by Berezin's inequality,
+\[
+ \Theta(\tau)+o(1)=\E\,\rho^B_2(Y/t)\le\rho^B_2(z)+\mathbb P(Y>tz)=\rho_2^B(z)+o(1).
+\]
+
+\emph{Orders above two.} The Aizenman--Lieb formula gives
+$\rho_\sigma(z)=\E\,\rho_2(zU)$ with $U$ beta distributed with parameters $p+3$ and
+$\sigma-2$. So $\rho_\sigma(z)\le\rho_2(z)$. Since $\E(1-U)=O_\sigma(1/d)$, we have
+$\mathbb P(U\ge1-d^{-1/2})\to1$ and
+$\rho^B_\sigma(z)\ge(1-o(1))\,\rho_2^B(z(1-d^{-1/2}))$, which tends to $\Theta(\tau)$.
+
+\emph{Orders below two, upper bound.} For $h>0$ and real $x$ we have
+$x_+^\sigma\le\frac14\sigma^\sigma(2-\sigma)^{2-\sigma}h^{\sigma-2}(x+h)_+^2$, by maximizing
+$x^\sigma(x+h)^{-2}$ at $x=\sigma h/(2-\sigma)$. Take $h=(2-\sigma)z/p$ and sum over
+eigenvalues. This gives
+\[
+ \rho_\sigma(z)\le\frac{\sigma^\sigma}4\,p^{2-\sigma}\,\frac{L_2}{L_\sigma}
+ \Bigl(1+\frac{2-\sigma}p\Bigr)^{p+2}\rho_2(z+h).
+\]
+Here $L_2/L_\sigma=2p^{\sigma-2}(1+O_\sigma(1/p))/\Gamma(\sigma+1)$, and the bracket tends to
+$\ee^{2-\sigma}$. The scaled energy of $z+h$ is $\tau(1+O(1/d))$, so the bound for order two
+applies.
+
+\emph{Orders below two, ball.} For $v$ in a compact interval put
+$f_d(v)=R_2^B(z(1+v/p))/(L_2z^{p+2})$. By the result for order two,
+$f_d(v)\to\Theta(\tau)\ee^v$ locally uniformly. The functions $f_d$ are convex, so their
+derivatives converge as well. Since $R_2'=2R_1$ and $2L_1=(p+2)L_2$, this says that
+$R_1^B(z(1+v/p))/(L_1z^{p+1})\to\Theta(\tau)\ee^v$. These functions are convex too, and
+$R_1'=R_0$ off the eigenvalues, $L_0=(p+1)L_1$. Monotonicity of $R_0$ takes care of the
+eigenvalues, and $\rho_0^B(z)\to\Theta(\tau)$. For $0<\sigma<2$ write
+$\rho_\sigma^B(z)=\E\,\rho_0^B(zU)$ with $U$ beta distributed with parameters $p+1$ and
+$\sigma$. Here $U\to1$ in probability, and $\rho^B_0$ is bounded by Berezin's inequality for
+$R_1$ at $z(1+1/p)$, uniformly in $d$.
+Hence $\rho_\sigma^B(z)\to\Theta(\tau)$. Uniformity in $\tau$ follows by passing to
+convergent subsequences of $\tau$.
+\end{proof}
+
+Berezin's inequality states $\rho_\sigma\le1$ for $\sigma\ge1$. At these energies it exceeds
+the truth by the factor $1/\Theta(\tau)$ when $\sigma\ge2$, and by at least
+$2/(\ee\,\Theta(\tau))$ when $\sigma=1$. The ball is not the only asymptotic maximizer.
+A disjoint union of $m$ equal balls has the normalized mean of one ball at
+$\tau m^{2/d}$. So it has the same limit whenever $\log m=o(d)$, and the limit
+$\Theta(\tau\ee^{2a})$ if $\log m/d\to a$.
+
+For single eigenvalues the case $\sigma=0$ determines the minimum up to a bounded multiple of
+$d\,V^{-2/d}$. Let $P_k=4\pi\Gamma(1+p)^{1/p}(k/V)^{1/p}$ be the bound conjectured by P\'olya.
+
+\begin{proposition}\label{window}
+Fix $C>0$ and let $k=\lfloor(Cd)^{d/2}\rfloor$ and $\tau=\ee^2/(4C)$. As $d\to\infty$,
+\[
+ \log\frac1{\Theta(\tau)}-(2-\log2)+o(1)\ \le\
+ \frac{\ee\,V^{2/d}}{4\pi Cd}\Bigl(\inf_\Omega\lambda_k(\Omega)-P_k\Bigr)\ \le\
+ \log\frac1{\Theta(\tau)}+o(1),
+\]
+where the infimum is over open sets of volume $V$. The upper bound is attained by the ball.
+\end{proposition}
+\begin{proof}
+Take $V=1$ and $z=P_k(1+v/p)$ with $v$ fixed. By Stirling's formula
+$P_k=2\pi\ee^{-1}Cd^2(1+o(1))$, so the scaled energy of $z$ tends to $\ee^2/(4C)$. Also
+$L_0z^p=k\,\ee^v(1+o(1))$. Theorem~\ref{limit} with $\sigma=0$ gives
+$R_0(z)\le(\frac{\ee^2}2\Theta(\tau)+o(1))\ee^vk$ on every $\Omega$ and
+$R_0^B(z)=(\Theta(\tau)+o(1))\ee^vk$ on the ball. If
+$v<\log\frac1{\Theta(\tau)}-\log\frac{\ee^2}2$ the first is less than $k$ for large $d$, so
+$\lambda_k\ge z$. If $v>\log\frac1{\Theta(\tau)}$ the second exceeds $k$ and
+$\lambda_k(B)\le z$. If $v<\log\frac1{\Theta(\tau)}$ it is less than $k$. Finally
+$P_k/p=4\pi\ee^{-1}Cd(1+o(1))$.
+\end{proof}
+
+For fixed $d$ and energies tending to infinity, Frank and Larson \cite{FL} prove that
+optimizers among convex sets converge to a ball for a range of orders, and they state
+the question for general open sets as open. Theorem~\ref{limit} concerns a different
+regime and allows all open sets.
+
+The left side in Proposition~\ref{window} is positive exactly when $\Theta(\tau)<2\ee^{-2}$. We do not know whether the
+ball is asymptotically optimal for orders below two. For $\sigma=0$ this would give P\'olya's
+inequality for all $k\le(Cd)^{d/2}$, for every fixed $C$ and all large $d$.
+
+\section{The ball is not an exact maximizer at orders up to two}
+
+The restriction to large $d$ in Theorem~\ref{limit} cannot be dropped, even among
+ellipsoids.
+
+\begin{theorem}\label{ellipsoid}
+For every $d\ge2$ there is $\sigma_d>2$ such that for each $0\le\sigma\le\sigma_d$ the ball
+does not maximize $R_\sigma(z)$ at all energies $z$ among ellipsoids of the same volume.
+\end{theorem}
+
+At order one the failure is known. Baur \cite{Ba} shows that the ball is not a critical shape for
+$\lambda_1+\dots+\lambda_n$ when $\lambda_n=\lambda_{n+1}$ on the ball, in every dimension, and
+that the disc is a saddle point for infinitely many other $n$. His results refute the comparison
+for convex sets claimed in \cite[Theorem~1.1]{Al}. By duality and the Aizenman--Lieb formula they
+give the failure of $R_\sigma$ for $\sigma\le1$. The point here is that it persists up to and
+slightly beyond order two.
+
+\begin{proof}
+Let $B$ be the unit ball and write $\lambda_1<\lambda_2$ for its first two distinct eigenvalues.
+They are the squares of the first zeros of $J_{d/2-1}$ and $J_{d/2}$, and $\lambda_2$ has
+multiplicity $d$ with eigenfunctions $f(r)x_i$. If the ball maximized $R_\sigma$ at all
+energies for some $\sigma$, the Aizenman--Lieb formula would give the same for all higher
+orders. So it suffices to find $\sigma_d>2$ at which it fails.
+
+Let $a\in\R^d$ be nonzero with $\sum a_i=0$ and let $\Omega_\varepsilon$ be the image of $B$ under
+$x_i\mapsto\ee^{\varepsilon a_i}x_i$, which preserves volume. Its eigenvalues are those of the
+analytic family of forms $\sum_i\ee^{-2\varepsilon a_i}\|\partial_iu\|^2$ on $H^1_0(B)$.
+Reflections in the coordinate hyperplanes preserve this family and separate the functions
+$f(r)x_i$. We claim that for small $\varepsilon$ the first $d+1$ eigenvalues are
+\begin{equation}\label{split}
+ \lambda_1+\Lambda\varepsilon^2+O(\varepsilon^3),\qquad
+ \lambda_2-\frac{4\lambda_2a_i}{d+2}\,\varepsilon+O(\varepsilon^2),\qquad
+ \Lambda=\frac{4\lambda_1(\lambda_1-d)}{d^2(d+2)}\,|a|^2 .
+\end{equation}
+
+\emph{First variation.} At $f(r)x_i$ the derivative of the form is
+$-2\sum_ja_j\|\partial_j(fx_i)\|^2$. Averages of $x_i^2$, $x_i^4$ and $x_i^2x_j^2$ over spheres
+and an integration by parts give
+\[
+ \|\partial_i(fx_i)\|^2-\|\partial_j(fx_i)\|^2=\frac2{d(d+2)}\int_Br^2f'^2,\qquad
+ \|\nabla(fx_i)\|^2=\frac1d\int_Br^2f'^2 .
+\]
+Since $\|\nabla(fx_i)\|^2=\lambda_2\|fx_i\|^2$, the first variation is as stated.
+
+\emph{Second variation.} At $\lambda_1$ the first variation is zero by symmetry. The boundary of
+$\Omega_\varepsilon$ is $r=1+\varepsilon Y+\varepsilon^2S+O(\varepsilon^3)$ on the unit sphere,
+where $Y=\sum a_ix_i^2$ is a spherical harmonic of degree two. Denote spherical averages by
+$\langle\cdot\rangle$. Then $\langle Y^2\rangle=2|a|^2/(d(d+2))$, and constancy of the volume gives
+$\langle S\rangle=-\frac{d-1}2\langle Y^2\rangle$. Expand the ground state as
+$\varphi(r)+\varepsilon v_1+\varepsilon^2v_2$ and put $k=\sqrt{\lambda_1}$, $\mu=\frac d2-1$. The
+condition at the boundary gives $v_1=-\varphi'(1)g(r)Y(\omega)$, up to a multiple of $\varphi$, with
+$g(r)=r^{-\mu}J_{\mu+2}(kr)/J_{\mu+2}(k)$. Since $J_\mu(k)=0$, the recurrences for Bessel functions
+give $g'(1)=k^2/d-d$. At second order, with $\varphi''(1)=-(d-1)\varphi'(1)$,
+\[
+ \langle v_2\rangle(1)=-\langle Y\partial_rv_1\rangle-\varphi'(1)\langle S\rangle
+ -\tfrac12\varphi''(1)\langle Y^2\rangle
+ =\varphi'(1)\,\langle Y^2\rangle\bigl(g'(1)+d-1\bigr).
+\]
+Pair $(\Delta+k^2)v_2=-\Lambda\varphi$ with $\varphi$ and use Green's formula and Rellich's identity
+$2k^2\int_B\varphi^2=|\partial B|\,\varphi'(1)^2$. This gives
+$\Lambda=2k^2\langle Y^2\rangle(g'(1)+d-1)$, which is \eqref{split}.
+
+\emph{Order two.} Let $z=\lambda_2+\delta$ with small $\delta>0$. As $\varepsilon\to0$ with $\delta$ fixed,
+the linear terms cancel because $\sum a_i=0$, and by \eqref{split}
+\[
+ R_2^{\Omega_\varepsilon}(z)-R_2^B(z)=\varepsilon^2\Bigl(\frac{16\lambda_2^2}{(d+2)^2}|a|^2
+ -2(\lambda_2-\lambda_1)\Lambda+O(\delta)\Bigr)+O_\delta(\varepsilon^3).
+\]
+The limit of the bracket as $\delta\to0$ is positive if and only if
+\begin{equation}\label{zeros}
+ 2d^2\lambda_2^2>(d+2)(\lambda_2-\lambda_1)\lambda_1(\lambda_1-d).
+\end{equation}
+Granting this, fix $\delta$ and then $\varepsilon$ such that the difference is positive. It is
+continuous in $\sigma$ at $\sigma=2$, so it stays positive at some $\sigma_d>2$.
+
+\emph{Proof of \eqref{zeros}.} Put $u=(\lambda_2-\lambda_1)/\lambda_1$. Dividing by $\lambda_2^2$
+turns \eqref{zeros} into
+\[
+ 2d^2>(d+2)(\lambda_1-d)\,\frac u{(1+u)^2}.
+\]
+The trial function $(1-r^2)^2$ gives $\lambda_1-d\le d(d+5)/3$. For $d\ge4$ the inequality
+$\lambda_2-\lambda_1\le4\lambda_1/d$ of Payne, P\'olya, Weinberger and Thompson \cite{A} gives
+$0<u\le4/d\le1$. Since $u/(1+u)^2$ is increasing on $[0,1]$, it is at most $4d/(d+4)^2$, and it
+suffices that $3(d+4)^2>2(d+2)(d+5)$. The difference of the two sides is $d^2+10d+28$. For $d=2,3$
+use $u/(1+u)^2\le1/4$. It then suffices that $24d>(d+2)(d+5)$, which holds.
+\end{proof}
+
+For $0\le\sigma<2$, with the strict count $\#\{\lambda_j<z\}$ at $\sigma=0$, the first-order argument in
+\cite{Ba} applies directly, at every eigenvalue $z$ of the ball with a nonradial eigenfunction. A suitable
+volume-preserving perturbation splits this eigenspace to first order and yields a gain of order at
+least $\varepsilon^\sigma$. The complete eigenspaces below $z$ have zero total first variation and cost
+only $O(\varepsilon^2)$. For the heat trace, which corresponds to $\sigma\to\infty$, the ball is
+optimal at all times by Luttinger's inequality. We do not know whether it maximizes $R_\sigma$ at
+all energies for any finite $\sigma$. In the plane, numerical values for ellipses exceed those of
+the disc at some energies for orders up to about $2.3$.
+
+\begin{thebibliography}{99}
+\bibitem{Al} A. Alexa,
+\href{https://arxiv.org/abs/2512.08966v4}{A dynamical approach to the Berezin--Li--Yau
+inequality}, arXiv:2512.08966v4, Theorem~1.1.
+\bibitem{A} M. S. Ashbaugh, Isoperimetric and universal inequalities for eigenvalues, in
+\emph{Spectral Theory and Geometry}, London Math. Soc. Lecture Note Ser. \textbf{273},
+Cambridge Univ. Press, 1999, pp.~95--139.
+\bibitem{Ba} M. Baur,
+\href{https://arxiv.org/abs/2610.13256}{Sums of Dirichlet eigenvalues in proximity of the disk and
+the ball}, arXiv:2610.13256, Theorems~1.1--1.3 and footnote~1.
+\bibitem{FL} R. L. Frank and S. Larson,
+\href{https://arxiv.org/abs/2604.18262}{An asymptotic shape optimization problem for Riesz
+means of Laplace eigenvalues}, arXiv:2604.18262, Theorems~1.1 and 1.2.
+\bibitem{FLP} R. L. Frank, S. Larson and P. Pfeiffer,
+\href{https://arxiv.org/pdf/2502.02388}{Improved semiclassical eigenvalue
+estimates for the Laplacian and the Landau Hamiltonian},
+arXiv:2502.02388, Theorem~1.
+\bibitem{G} D. Goel,
+\href{https://hexagonmath.org/pdf/2612.07153v1}{Fixed-volume shapes
+minimizing the sum of the first $N$ Dirichlet eigenvalues converge to
+a ball as $N$ grows}, Hexagon 2612.07153, 24 December 2026, pp.~2--4.
+\bibitem{HH} E. M. Harrell II and L. Hermi,
+\href{https://arxiv.org/pdf/0712.4088}{On Riesz means of eigenvalues},
+arXiv:0712.4088, Theorem~2.3.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures
+of Harrell and Hermi}, companion research draft, 2026.
+\bibitem{WX} Y. Wang and H. Xie,
+\href{https://arxiv.org/pdf/2611.01741}{Improved Berezin--Li--Yau
+bounds for Dirichlet eigenvalues via Fourier coupling and frequency
+concentration}, arXiv:2611.01741, pp.~3--4.
+\end{thebibliography}
+\end{document}

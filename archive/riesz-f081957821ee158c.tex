@@ -1,0 +1,241 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{A volume shift in the Berezin inequality uniform in dimension}
+\author{Research draft for Lotfi Hermi}
+\date{25 December 2026. Independent review and priority checks pending.}
+\begin{document}
+\begin{abstract}
+For the first Dirichlet Riesz mean on an open set of finite volume $V$
+we obtain the semiclassical upper bound with the energy lowered by
+$d V^{-2/d}/3$. At high energies we quantify a Fourier projection
+argument by a one-dimensional integral and rearrange its multiplier
+in physical space. At low energies we use the heat trace estimate
+of the companion paper and monotonicity of the second Riesz mean.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $\Omega\subset\R^d$ be open, $0<V=|\Omega|<\infty$. Write $p=d/2$,
+$R_j(z)=\sum_i(z-\lambda_i)_+^j$ for the Dirichlet eigenvalues of
+$-\Delta$, and $L_j=(4\pi)^{-p}\Gamma(j+1)/\Gamma(p+j+1)$.
+
+\begin{theorem}\label{shift}
+For $d\ge1$ and $z>0$,
+\begin{equation}\label{one}
+ R_1(z)\le V L_1\left(z-\tfrac d3 V^{-2/d}\right)_+^{p+1}.
+\end{equation}
+Equivalently, for every positive integer $k$,
+\[
+ \frac1k\sum_{i=1}^k\lambda_i\ge
+ \frac{d}{d+2}\,4\pi\Gamma(1+p)^{1/p}(k/V)^{1/p}
+       +\tfrac d3 V^{-2/d}.
+\]
+\end{theorem}
+
+The equivalence is Legendre duality, using
+$\sum_{i\le k}\lambda_i=\sup_z(kz-R_1(z))$ and the reverse maximum
+over integers $k\ge0$ followed by relaxation to real $k$.
+Wang and Xie \cite[eqs.~(1.7), (1.10)]{WX} give a volume-only additive
+term with a coefficient that decays in high dimension. Goel
+\cite[Theorem~1.1, Lemma~2.1]{G} obtains a remainder of boundary order
+for arbitrary open sets with dimension-dependent constants.
+We use his splitting of the Fourier kernel and retain both energy
+weights in the estimate. The aim here is a shift proportional to
+dimension with an absolute constant. Integrating \eqref{one} against
+$t^2\exp(-tz)\,dz$ shows by \cite[Theorem~1]{H} that no such
+constant can exceed $\pi\ee/6$.
+
+Normalize $V=1$ by dilation. Let $R$ be the radius of the unit-volume
+ball $B$ and let $Z(t)=\sum_i\exp(-t\lambda_i)$.
+We use the companion result
+\begin{equation}\label{heat}
+ (4\pi t)^p Z(t)\le\exp(-\beta dt),\qquad \beta=\pi\ee/6.
+\end{equation}
+Only the low-energy argument requires the full estimate.
+Throughout we can assume $z>\lambda_1\ge\pi\ee d/2$ by the large-time
+bound in \cite[Theorem~1]{H}. It follows
+from optimizing the oscillator comparison
+of \cite[eq.~(3)]{H} at large time.
+
+\section{The energy weights}
+Put $D(z)=1-R_1(z)/(L_1 z^{p+1})$.
+Take $d\sigma(\xi)=(2\pi)^{-d}d\xi$ and
+$\widehat f(\xi)=\int \ee^{-ix\cdot\xi}f(x)\,dx$.
+
+\begin{lemma}\label{fourier}
+With $M^2=25z/(d+4)$ one has
+\begin{equation}\label{mult}
+ D(z)\ge\int_{\R^d}\frac{|q|^2}{|q|^2+M^2}
+            |\widehat{\mathbf1_\Omega}(q)|^2\,d\sigma(q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P$ project onto the Dirichlet modes below $z$ in $L^2(\Omega)$
+and set $e_\xi(x)=\ee^{ix\cdot\xi}$ on $\Omega$.
+Plancherel applied to the zero extensions and their gradients gives
+\begin{align*}
+ L_1 z^{p+1}D(z)
+ &=\int_{|\xi|^2<z}(z-|\xi|^2)\|(1-P)e_\xi\|^2\,d\sigma(\xi)\\
+ &\quad+\int_{|\eta|^2>z}(|\eta|^2-z)\|P e_\eta\|^2\,d\sigma(\eta).
+\end{align*}
+For such $\xi,\eta$ write $a=z-|\xi|^2$, $b=|\eta|^2-z$.
+Split $\langle e_\eta,e_\xi\rangle$ at $P$ as in \cite[Lemma~2.1]{G}.
+Weighted Cauchy--Schwarz gives
+\[
+ \frac{ab}{a+b}|\widehat{\mathbf1_\Omega}(\eta-\xi)|^2
+ \le a|\langle e_\eta,(1-P)e_\xi\rangle|^2
+    +b|\langle P e_\eta,e_\xi\rangle|^2.
+\]
+Integrate over the indicated pairs. Extending the first integral
+in $\eta$ and the second in $\xi$ to all frequencies bounds the
+right side by the displayed deficit. Thus for $q=\eta-\xi$ it
+suffices to bound the integral of $ab/(a+b)$ over crossing $\xi$,
+relative to the integral of $a$ over $|\xi|^2<z$.
+
+Slice parallel to $q$ and put $t=|q|$. On a chord $[-L,L]$ let
+$u$ measure distance from its right endpoint. A crossing has
+$0<u<\min(t,2L)$ and
+\[
+ a=u(2L-u),\qquad b=(t-u)(2L+t-u),\qquad
+ \frac{ab}{a+b}\ge a(1-u/t).
+\]
+Divide the integral by the full chord mass $4L^3/3$.
+With $x=t/L$, integration gives at least $x^2(4-x)/16$ for
+$x\le2$ and $1-1/x$ for $x\ge2$. For $x\ge3$ also use
+$a\le L^2$, $b\ge L^2x(x-2)$ to obtain $1-1/(x-1)^2$.
+On the three intervals cut out by $2,3$ these respective bounds
+are at least $x^2/(x^2+5)$. Indeed the first comparison uses
+$(4-x)(x^2+5)\ge16$, the second $x^2-5x+5\le0$, and the
+third $x^2+5\le5(x-1)^2$.
+
+Under chord weights $L^3$ the mean of $L^2$ is $5z/(d+4)$,
+by integrating $(z-|\xi_\perp|^2)^{3/2}$ and its next power in
+$d-1$ dimensions (also immediate for $d=1$).
+Jensen's inequality for $s\mapsto t^2/(t^2+5s)$ gives \eqref{mult}.
+\end{proof}
+
+\section{Returning to physical space}
+
+\begin{lemma}\label{loss}
+For $d\ge3$ one has
+\begin{equation}\label{B}
+ D(z)\ge(1+B_d z/d^2)^{-1/2},\qquad
+ B_d=\frac{100R^2d}{(d-2)(d+4)}.
+\end{equation}
+In every dimension $D(z)\ge(1+2MR)^{-1}$.
+\end{lemma}
+\begin{proof}
+Let $S$ be exponential of mean one, $G$ an independent standard
+Gaussian vector in $\R^d$, and $X=\sqrt{2S}\,G/M$. The characteristic
+function of $X$ is $M^2/(M^2+|q|^2)$. Thus \eqref{mult} and Plancherel
+give
+\[
+ D(z)\ge 1-\E|\Omega\cap(\Omega+X)|
+ \ge 1-\E|B\cap(B+X)|
+ =\mathbb P(2|U_1|\le |X|),
+\]
+where $U$ is uniform on $B$, independent of $X$. The second inequality
+is Riesz rearrangement applied to each conditional Gaussian density.
+The equality follows by cutting the lens into two equal caps.
+
+For $d\ge3$, $|U_1|$ is stochastically dominated by
+$R|N|/\sqrt d$ with $N$ standard normal. Indeed, at zero the density
+ratio of $U_1$ to $RN/\sqrt d$ is
+$\Gamma(1+d/2)/(\sqrt{d/2}\,\Gamma((d+1)/2))\ge1$
+by log convexity of the gamma function. At $Rx$, $0<x<1$, the
+logarithmic derivative of the ratio in $x$ is
+$x(1-dx^2)/(1-x^2)$. Hence the densities cross once on the positive
+axis. Taking $N$ independent, integrating first over $S$ and then
+over $N$ gives
+\[
+ D(z)\ge\E\exp\left(-\frac{2R^2 M^2 N^2}{d|G|^2}\right)
+ =\E\left(1+\frac{4R^2 M^2}{d|G|^2}\right)^{-1/2}.
+\]
+Convexity in $|G|^{-2}$ and $\E |G|^{-2}=1/(d-2)$ prove \eqref{B}.
+
+For the last assertion replace $|X|$ by $|X_1|$, exponential of rate
+$M$ by the characteristic function above. The density of $|U_1|$
+is decreasing on $[0,R]$ in the weak sense. Hence
+$D(z)\ge\E\exp(-2M|U_1|)\ge(1-\ee^{-2MR})/(2MR)\ge1/(1+2MR)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{shift}}
+
+\emph{High energies, $z\ge d^2/2$.}
+It suffices by Bernoulli's inequality to have
+$zD(z)/(d(p+1))\ge 1/3$.
+Both bounds of Lemma~\ref{loss} multiplied by $z$ increase with $z$.
+For $d\ge9$ we have $B_d\le9$. Indeed
+\[
+ \frac{R^2}{d}\le
+ \frac{1}{2\pi\ee}\exp\left(\frac{\log(\pi d)}d+\frac1{3d^2}\right)
+ <0.09
+\]
+by the real-argument Stirling bound, with the upper bound decreasing
+from $d=9$. Also $d^2\le(d-2)(d+4)$. At $z=d^2/2$ this gives
+$zD(z)/(d(p+1))\ge(9/11)/\sqrt{1+9/2}>1/3$.
+For $3\le d\le8$ substitute $R^2=\Gamma(1+d/2)^{2/d}/\pi$
+in \eqref{B}. The following upper bounds, in order, follow by
+the half-integer gamma recurrence:
+\[
+ B_d\le 17,\ 12,\ 10,\ 9,\ 9,\ 8\quad\text{respectively}.
+\]
+Each gives $(17/4)/((p+1)\sqrt{1+17B_d/(4d)})>1/3$.
+Here we used $z\ge\pi\ee d/2>17d/4$.
+In dimensions one and two the ball minimizes $\lambda_1$ and lies
+inside a cube of side $2R$. Substituting $z=d\pi^2/(4R^2)$ in
+$z/((1+2MR)d(p+1))$ gives a number above $1/3$ for both
+$R=1/2$ and $R=1/\sqrt\pi$ in their respective dimensions.
+
+\emph{Low energies, $\lambda_1<z\le d^2/2$.}
+We use monotonicity of $R_2(v)/v^{p+2}$ from
+\cite[Theorem~2.3]{HH}, which passes to finite-volume open sets
+by Dirichlet exhaustion. Put $h=z/(p+1)$, $w=z+h$, $t=(p+1)/z$.
+Then $R_1(z)\le R_2(w)/(4h)$ by $(x+h)^2\ge4xh$ for $x\ge0$.
+In the identity
+\[
+ Z(t)=\frac{t^3}2\int_0^\infty R_2(v)\ee^{-tv}\,dv
+\]
+retain $v\ge w$ and apply monotonicity. For $Y$ gamma distributed
+with shape $p+3$ and unit scale this gives
+\[
+ \frac{R_2(w)}{L_2 w^{p+2}}\,\mathbb P(Y\ge p+2)
+ \le(4\pi t)^p Z(t)\le\ee^{-\beta dt}.
+\]
+The probability is at least $1/2$. Indeed with $m=p+2$, the
+density at $m+x$ dominates that at $m-x$ for $0<x<m$ since
+$\log((1+x/m)/(1-x/m))\ge2x/m$. Thus
+\[
+ \frac{R_1(z)}{L_1 z^{p+1}}
+ \le (1+1/(p+1))^{p+1}\ee^{-\beta dt}
+ \le \exp(1-\beta dt)\le \exp(-(\beta-1)dt).
+\]
+Here $dt=d(p+1)/z\ge1$. Since $z>4d$ and
+$\beta-1>4/11$, we have
+$-(p+1)\log(1-d/(3z))\le 4dt/11$.
+This proves \eqref{one} in the remaining range.\qed
+
+\begin{thebibliography}{9}
+\bibitem{G} D. Goel,
+\href{https://hexagonmath.org/pdf/2612.07153v1}{Fixed-volume shapes
+minimizing the sum of the first $N$ Dirichlet eigenvalues converge to
+a ball as $N$ grows}, preprint, 24 December 2026, pp.~2--4.
+\bibitem{HH} E. M. Harrell II and L. Hermi,
+\href{https://arxiv.org/pdf/0712.4088}{On Riesz means of eigenvalues},
+arXiv:0712.4088, Theorem~2.3.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures
+of Harrell and Hermi}, companion draft, heat.tex, Theorem~1.
+\bibitem{WX} Y. Wang and H. Xie,
+\href{https://arxiv.org/pdf/2611.01741}{Improved Berezin--Li--Yau
+bounds for Dirichlet eigenvalues via Fourier coupling and frequency
+concentration}, arXiv:2611.01741, pp.~3--4.
+\end{thebibliography}
+\end{document}

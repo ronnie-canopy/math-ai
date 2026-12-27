@@ -1,0 +1,513 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}
+\author{Research draft for Lotfi Hermi}
+\date{25 December 2026. Independent verification and priority review pending.}
+\begin{document}
+\begin{abstract}
+Taking Cartesian powers before applying Luttinger's rearrangement
+allows a comparison with a harmonic oscillator at an adjustable frequency.
+This gives a proposed proof of the exponential correction to Kac's
+inequality conjectured by Harrell and Hermi, with the exponent multiplied
+by $\pi\ee d/6$. A single angular momentum sector on high-dimensional balls
+recovers the optimized bound on the logarithmic scale. We derive
+a correction of order $d^{-2/5}$ to the best rate per dimension,
+with a coefficient given by the first Airy zero. The Laplace
+transform of Brownian excursion area describes the relative heat
+trace in a joint limit and supplies the next logarithmic correction.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+Let $\Omega\subset\R^d$ be open with $0<V=|\Omega|<\infty$, and let
+$Z_\Omega(t)=\sum_j\exp(-t\lambda_j)$ for the eigenvalues of the
+positive Dirichlet Laplacian, counted with multiplicity.
+Harrell and Hermi \cite[eq.~(4.8)]{HH} conjectured the usual Kac bound
+with an extra factor $\exp(-tV^{-2/d})$. Geisinger and Weidl
+\cite[p.~19]{GW} report a numerical comparison through dimension 633.
+Their equation (43) gives a volume-dependent exponential shift,
+and (42) addresses the boundary correction at short times.
+Here we focus on a pure exponential valid at all times.
+
+\begin{theorem}\label{main}
+Put $s=tV^{-2/d}$ and $y=\pi\ee s$. For $t>0$ let $u>0$ be the unique
+solution of $u\tanh u=y$. Then
+\begin{equation}\label{bound}
+ Z_\Omega(t)^{1/d}\le
+ H(s):=\frac{\exp(\tfrac12 u\coth u)}{2\sinh u}
+ <\frac{\exp(-\pi\ee s/6)}{\sqrt{4\pi s}}.
+\end{equation}
+For every fixed $s>0$, the supremum of the left side over all dimensions
+and all unit-volume domains at time $s$ equals $H(s)$.
+In particular the largest constant $c$ independent of dimension in
+\[
+ Z_\Omega(t)\le\frac{V}{(4\pi t)^{d/2}}
+                    \exp(-c d t V^{-2/d})
+\]
+is $\pi\ee/6$. This last assertion concerns a single constant across
+dimensions. Theorem~\ref{rate} treats the best rate at fixed dimension
+and its approach to this limit.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bounds]
+By dilation take $V=1$ and $t=s$. For a positive integer $m$, put
+$D=md$ and let $B_D$ be the unit-volume ball in $\R^D$ of radius $R_D$.
+Separation of variables and Luttinger's heat trace inequality \cite{L}, as stated in \cite[eq.~(7)]{GW} give
+\begin{equation}\label{power}
+ Z_\Omega(s)^m=Z_{\Omega^m}(s)\le Z_{B_D}(s).
+\end{equation}
+The product identity also follows by taking tensor products of the
+Dirichlet eigenbases. Finite sums of tensor products of smooth compactly
+supported functions form a form core on the product by local approximation
+on boxes.
+
+For $\omega>0$ consider $K=-\Delta+\omega^2|x|^2$ on $\R^D$.
+Zero extension of the first $j$ Dirichlet modes of the ball gives a
+trial space for $K$. Thus
+$\lambda_j(K)\le\lambda_j(B_D)+\omega^2R_D^2$.
+Summing and using the one-dimensional oscillator levels $(2k+1)\omega$,
+$k\ge0$, gives
+\[
+ Z_{B_D}(s)\le \ee^{s\omega^2R_D^2}\Tr\ee^{-sK}
+ =\ee^{s\omega^2R_D^2}(2\sinh(s\omega))^{-D}.
+\]
+Take the $D$th root and let $m\to\infty$. Stirling's formula gives
+$R_D^2/D=\Gamma(1+D/2)^{2/D}/(\pi D)\to 1/(2\pi\ee)$.
+Consequently for every $v=s\omega>0$,
+\begin{equation}\label{osc}
+ \frac{1}{d}\log Z_\Omega(s)\le
+ \frac{v^2}{2y}-\log(2\sinh v).
+\end{equation}
+The minimum occurs at $v=u$ because $v\tanh v$ increases from zero
+to infinity. This proves the first inequality in \eqref{bound}.
+
+Set $L(y)=\log(H(s)\sqrt{4\pi s})$. Then $L(0+)=0$. At the minimum
+the derivative in $v$ vanishes, so
+\[
+ L'(y)=\frac{1-u\coth u}{2y}<-\frac16.
+\]
+Indeed $3(u\coth u-1)>u\tanh u$ is equivalent to
+$u(2+\cosh 2u)-\tfrac32\sinh 2u>0$. This expression vanishes at
+zero and has derivative $4\sinh u\,(u\cosh u-\sinh u)>0$.
+Integration proves the second inequality. Also $L'(0+)=-1/6$
+by Taylor expansion.
+\end{proof}
+
+\section{Sharpness across dimensions}
+
+\begin{proof}[Proof of the sharpness assertions]
+Fix $s>0$. We show that $Z_{B_D}(s)^{1/D}\to H(s)$ as $D\to\infty$.
+For $a>0$ choose spherical harmonics of degree $\ell=\lfloor aD\rfloor$.
+For $D\ge3$ their dimension is
+\[
+ M_{D,\ell}=\binom{D+\ell-1}{\ell}-\binom{D+\ell-3}{\ell-2}
+ =\frac{2\ell+D-2}{D-2}\binom{\ell+D-3}{\ell}.
+\]
+The first difference follows by removing the homogeneous polynomials
+divisible by $|x|^2$ in the harmonic decomposition. Hence
+$D^{-1}\log M_{D,\ell}\to h(a)=(1+a)\log(1+a)-a\log a$.
+
+Put $\eta=D^{-1/3}$. For every harmonic in this space use the same
+radial factor $r^{-(D-1)/2}f(r)$, where $f$ is the first Dirichlet
+sine on $((1-\eta)R_D,R_D)$ extended by zero. In the radial form the
+conjugation replaces the angular potential by
+$((\ell+(D-2)/2)^2-1/4)/r^2$. Every nonzero vector in this trial space
+therefore has Rayleigh quotient at most
+\[
+ E_D=\frac{1}{R_D^2}\left(\frac{\pi^2}{\eta^2}
+ +\frac{(\ell+(D-2)/2)^2-1/4}{(1-\eta)^2}\right),
+ \qquad \frac{E_D}{D}\longrightarrow 2\pi\ee(a+1/2)^2 .
+\]
+By min--max, $Z_{B_D}(s)\ge M_{D,\ell}\exp(-sE_D)$. Thus
+\[
+ \liminf_{D\to\infty}\frac1D\log Z_{B_D}(s)
+ \ge h(a)-2y(a+1/2)^2.
+\]
+Choose $a=(\ee^{2u}-1)^{-1}$. Then $2a+1=\coth u$ and
+$h(a)=u\coth u-\log(2\sinh u)$. The right side is exactly $\log H(s)$.
+The upper bound supplies the reverse inequality. Finally, any admissible
+$c$ must satisfy $c\le-L(\pi\ee s)/s$ for every $s>0$.
+Taking $s\downarrow0$ after the dimension limit gives $c\le\pi\ee/6$.
+\end{proof}
+
+\newpage
+\section{The transform conjectures}
+\begin{corollary}
+Let $b_d=\pi\ee d/6$. For $\rho>d/2$,
+\[
+ \sum_j\lambda_j^{-\rho}\le
+ \frac{\Gamma(\rho-d/2)}{(4\pi)^{d/2}\Gamma(\rho)}
+ V^{2\rho/d}\,b_d^{\,d/2-\rho}.
+\]
+More generally, if $F(x)=\int_0^\infty\ee^{-tx}\,d\mu(t)$ with
+$\mu$ a nonnegative measure on $(0,\infty)$ and
+$G(x)=\int_0^\infty\ee^{-tx}t^{-d/2}\,d\mu(t)$, then
+\[
+ \sum_j F(\lambda_j)\le\frac{V}{(4\pi)^{d/2}}G(b_d V^{-2/d})
+\]
+whenever the right side is finite.
+\end{corollary}
+\begin{proof}
+Integrate the exponential estimate against $d\mu$ using Tonelli's
+theorem. For the zeta estimate use $d\mu=t^{\rho-1}dt/\Gamma(\rho)$.
+\end{proof}
+Since $b_d>1$, this implies Conjecture 4.2 and (4.6) of \cite{HH}
+with the latter's choice $d\mu=f(t)dt/t$. The sharpness assertion adjoining (4.6) cannot hold for the
+shift $1$, which can be increased. The prefactor in the heat estimate is still forced by
+the leading small-time term, already on a cube.
+
+\section{A counting consequence}
+
+The same angular sector gives a sharp envelope for the number of
+eigenvalues below a threshold proportional to dimension.
+Write $N_\Omega(E)=\#\{j:\lambda_j\le E\}$. As above,
+$h(a)=(1+a)\log(1+a)-a\log a$.
+
+\begin{corollary}
+For $a>0$ set $E(a)=2\pi\ee(a+1/2)^2$. Then
+\[
+ N_\Omega\bigl(d V^{-2/d}E(a)\bigr)^{1/d}\le\exp h(a).
+\]
+For unit-volume balls the left side tends to the right side as
+$d\to\infty$.
+\end{corollary}
+\begin{proof}
+Normalize $V=1$. Solve $a=(\ee^{2u}-1)^{-1}$ for $u$ and take
+$s=u\tanh u/(\pi\ee)$. By Theorem~\ref{main},
+\[
+ N_\Omega(d E(a))^{1/d}\le \ee^{sE(a)}Z_\Omega(s)^{1/d}
+ \le \ee^{sE(a)}H(s)=\exp h(a),
+\]
+where the last equality is the identity used in the sharpness proof.
+For the reverse limit use that proof's trial space with $0<b<a$
+in place of $a$. Its Rayleigh quotients are at most
+$d(E(b)+o(1))<d E(a)$ for all sufficiently large $d$.
+Hence the lower limit is at least $\exp h(b)$.
+Let $b\uparrow a$.
+\end{proof}
+
+\newpage
+\section{The best rate at a fixed dimension}
+
+Let $c_d$ be the largest coefficient that can replace $c$ in
+Theorem~\ref{main} when the dimension is fixed. Write
+$\kappa=\pi\ee$, $y=\kappa s$ and
+\[
+ F_d(y)=-\frac{\log Z_{B_d}(s)+(d/2)\log(4\pi s)}{dy}.
+\]
+Let $\alpha$ be the lowest Dirichlet eigenvalue of $-\partial_x^2+x$
+on the positive half-line, equivalently the smallest positive zero of
+$\operatorname{Ai}(-x)$. Define $x_*=(30\cdot 2^{1/3}\alpha)^{3/5}$.
+
+\begin{theorem}\label{rate}
+For every $d$, $c_d=\kappa\min_{y>0}F_d(y)>\kappa/6$.
+As $d\to\infty$, every minimizing $y_d$ satisfies
+\[
+ d^{2/5}y_d\longrightarrow x_*,
+ \qquad
+ c_d=\kappa\left(\frac16+\frac{x_*}{18}d^{-2/5}
+                       +o(d^{-2/5})\right).
+\]
+\end{theorem}
+
+We first isolate the contribution of the radial Dirichlet condition.
+The argument below uses a linear potential at the boundary and sums
+the angular multiplicities before estimating the error.
+
+\begin{lemma}\label{joint}
+As $d\to\infty$, $y\to0$ with $\log d=o((dy)^{1/3})$,
+\[
+ \log Z_{B_d}(s)=d\log H(s)-\alpha(2dy)^{1/3}
+                            +o((dy)^{1/3}).
+\]
+\end{lemma}
+
+\begin{proof}
+Use radius one in the radial equation, writing
+$b=s/R_d^2=(2y/d)(1+O((\log d)/d))$.
+In angular degree $\ell$ put $\nu=\ell+(d-2)/2$ and $A=\nu^2-1/4$.
+For $d\ge4$ the conjugated radial form is that of
+$-\partial_r^2+A/r^2$ on $(0,1)$ with zero endpoint values.
+Its lowest eigenvalue $\lambda_{\nu,1}$ satisfies
+\begin{equation}\label{airy}
+ \lambda_{\nu,1}=A+(2A)^{2/3}(\alpha+o(1))
+                    \qquad (\nu\to\infty).
+\end{equation}
+This is the classical first Bessel zero asymptotic
+\cite[\S 10.21(vii)]{DLMF}. We give a variational argument here.
+Indeed $r^{-2}\ge1+2(1-r)$, so extending by zero in the variable
+$x=(2A)^{1/3}(1-r)$ gives the lower bound with no error.
+Conversely any fixed smooth compactly supported half-line trial function
+gives, after subtracting $A$ and dividing by $(2A)^{2/3}$, its Airy
+Rayleigh quotient in the limit by Taylor expansion. Taking the infimum
+gives \eqref{airy}.
+
+The $j$th radial eigenvalue is also at least $A+\pi^2j^2$.
+Taking a convex combination with weights $1-1/d$ on the Airy lower
+bound and $1/d$ on this latter bound shows that the radial heat sum
+is at most
+\[
+ C\sqrt{d/b}\exp\{-bA-b(1-1/d)\alpha(2A)^{2/3}\}.
+\]
+Here we bounded the decreasing Gaussian sum by its integral.
+Write $\gamma=2^{2/3}\alpha$. Since $\nu\ge(d-2)/2$, we may replace
+$(1-1/d)\alpha(2A)^{2/3}$ by $\gamma_d\nu^{4/3}$ in this upper
+bound with $\gamma_d=\gamma(1-O(1/d))$ chosen from below.
+
+For $u\tanh u=y$ the angular multiplicities have the exact sum
+\[
+ \sum_{\ell\ge0}M_{d,\ell}\ee^{-2u\nu}
+   =\frac{2\sinh(2u)}{(2\sinh u)^d},
+\]
+by the binomial difference in Section~2. Put $v=u/b$. Completing
+the square and using the tangent to $\nu^{4/3}$ at $v$ gives
+\[
+ 2u\nu-b\nu^2-b\gamma_d\nu^{4/3}
+ \le u^2/b-b\gamma_d v^{4/3}+O(bv^{2/3}).
+\]
+Multiplying the angular sum by the resulting uniform bound on the
+remaining factor yields
+\[
+ \log Z_{B_d}(s)\le -d\log(2\sinh u)+u^2/b
+              -b\gamma_d v^{4/3}+O(\log d+bv^{2/3}).
+\]
+Indeed $1/d<y<1$ eventually, so all prefactors cost $O(\log d)$
+on the logarithmic scale. Since $u\sim\sqrt y$, we have
+$u^2/b=du^2/(2y)+O(\log d)$, $bv^{2/3}=o(1)$ and
+$b\gamma_d v^{4/3}\sim\alpha(2dy)^{1/3}$.
+
+For the reverse bound keep only the first radial mode at
+$\ell=\lfloor da\rfloor$ with $a=(\ee^{2u}-1)^{-1}$.
+Here $a\to\infty$ and $a=O(\sqrt d)$, so Stirling's formula in the
+multiplicity gives $\log M_{d,\ell}=d h(a)+O(\log d)$.
+Also $\nu=d(a+1/2)+O(1)\sim v$, whence
+$bA=2dy(a+1/2)^2+O(\log d)$.
+Now \eqref{airy} and the entropy identity of Section~2 give the
+matching lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rate}]
+Dilation and Luttinger's inequality reduce the best rate to the
+infimum of $\kappa F_d$. At very short times comparison with a
+supporting half-space at a nearest boundary point gives
+\[
+ (4\pi s)^{d/2}Z_{B_d}(s)
+ \le 1-\ee^{-1}\left[1-(1-\sqrt{s}/R_d)_+^d\right].
+\]
+Indeed the reflected heat kernel subtracts a fraction
+$\exp(-\operatorname{dist}(x,\partial B_d)^2/s)$ on the diagonal.
+Since $R_d\asymp\sqrt d$, this implies $F_d(y)\to\infty$ whenever
+$dy\to0$. For fixed $d$ as $s\to\infty$, the first eigenvalue
+dominates and $F_d$ approaches $\lambda_1(B_d)/(d\kappa)$ from below,
+due to the logarithmic prefactor. Hence the minimum is attained,
+and Theorem~\ref{main} makes it strictly greater than $1/6$ in
+these units.
+
+Recall $L$ from Section~1. Expanding its derivative at zero gives
+$-L(y)/y=1/6+y/45+O(y^2)$. Under the hypotheses of Lemma~\ref{joint},
+\begin{equation}\label{balance}
+ F_d(y)=\frac16+\frac{y}{45}+O(y^2)
+       +(2^{1/3}\alpha+o(1))(dy)^{-2/3}.
+\end{equation}
+In particular testing $y=d^{-2/5}$ gives a minimum at most
+$1/6+O(d^{-2/5})$. Since $F_d(y)\ge-L(y)/y>1/6$ and
+$-L(y)/y\to1/2$ at infinity, every minimizing sequence satisfies
+$y_d\to0$, with $dy_d$ bounded away from zero.
+
+To exclude a shorter time scale, suppose $dy_d<d^{1/3}$ along a
+subsequence. Choose the smallest multiple $D$ of $d$ with
+$Dy_d\ge d^{1/3}$. Then $Dy_d<2d^{1/3}$ and $D=O(d^{4/3})$.
+By \eqref{power}, $F_d(y_d)\ge F_D(y_d)$. Formula \eqref{balance}
+applies in dimension $D$ and gives a lower bound
+$1/6+C d^{-2/9}$ for some $C>0$, a contradiction.
+Thus \eqref{balance} applies to the original minimizing sequence too.
+
+Both correction terms are eventually positive, so $d^{2/5}y_d$
+stays in a compact subinterval of $(0,\infty)$. On such intervals
+the rescaled excess $d^{2/5}(F_d(xd^{-2/5})-1/6)$ converges uniformly to
+\[
+                  x/45+2^{1/3}\alpha x^{-2/3}.
+\]
+This function has a unique minimum at $x_*$, of value $x_*/18$.
+Comparison with that test point proves both limits.
+\end{proof}
+
+\newpage
+\section{Excursion area and the next term}
+
+Let $\alpha_j$ denote the increasing Dirichlet eigenvalues of
+$-\partial_x^2+x$ on the positive half-line, with $\alpha_1=\alpha$.
+Write $Q(w)=\sum_{j\ge1}\ee^{-w\alpha_j}$.
+For the area $\mathcal A$ under a standard Brownian excursion of
+duration one, the formula of Darling and Louchard
+\cite[eq.~(80)]{J} reads
+\[
+ \Psi(\tau):=\mathbb E\exp(-2\sqrt\tau\,\mathcal A)
+       =\sqrt{8\pi\tau}\,Q((2\tau)^{1/3}).
+\]
+The occurrence of this transform in the ball comes from two factors.
+The radial spectrum gives $Q$, while the angular sum and the ball
+volume supply its normalization.
+
+\begin{theorem}\label{exc}
+For any fixed $\delta,C>0$, uniformly for
+$\delta\le\tau=dy\le C d^{3/5}$ as $d\to\infty$,
+\begin{equation}\label{relative}
+ Z_{B_d}(s)=H(s)^d\Psi(\tau)(1+o(1)),\qquad s=\tau/(\kappa d).
+\end{equation}
+In particular at fixed $\tau>0$,
+$(4\pi s)^{d/2}Z_{B_d}(s)\to\ee^{-\tau/6}\Psi(\tau)$.
+\end{theorem}
+
+\begin{proof}
+Keep the notation $b,\nu,A,v$ from Lemma~\ref{joint}. Define
+$Q_\nu(b)=\sum_{j\ge1}\exp[-b(\lambda_{\nu,j}-A)]$ using the
+unit-radius radial eigenvalues. The linear comparison in that lemma
+applies by min--max at every level, so
+\[
+ Q_\nu(b)\le Q(w_\nu),\qquad w_\nu=b(2A)^{2/3}.
+\]
+For each fixed $j$ the Bessel zero expansion
+\cite[eq.~(10.21.32)]{DLMF} gives
+$\lambda_{\nu,j}=A+(2A)^{2/3}\alpha_j+O_j(\nu^{2/3})$.
+Indeed the radial eigenvalues are the squared positive zeros of
+$J_\nu$, and the leading Airy coefficient also follows by using
+$j$ compactly supported trial functions in the proof of \eqref{airy}.
+The series for $Q$ converges for positive arguments, for instance by
+Neumann bracketing on successive unit intervals, replacing the potential
+on each by its minimum.
+
+Give $\ell$ probability proportional to $M_{d,\ell}\ee^{-2u\nu}$ and
+put $X=\sqrt b(\nu-v)$. Completing the square gives the exact identity
+\[
+ Z_{B_d}(s)=\frac{2\sinh(2u)}{(2\sinh u)^d}
+    \exp(u^2/b+b/4)\,\mathbb E[\ee^{-X^2}Q_\nu(b)].
+\]
+With $p=\ee^{-2u}$, the probability generating function of $\ell$ is
+\[
+ \frac{1+pz}{1+p}\left(\frac{1-p}{1-pz}\right)^{d-1}.
+\]
+Thus $\ell$ is a sum of $d-1$ independent geometric variables on
+$\{0,1,\dots\}$ and an independent Bernoulli variable. Each geometric
+variable has variance $1/(4\sinh^2u)$ and bounded standardized third
+absolute moment as $p\to1$. Since
+$\mathbb E\nu=(d/2)\coth u+O(1/u)$ and
+$v=(d/2)\coth u\,(1+O((\log d)/d))$, the scaled centering error
+is $O((\log d)/\sqrt d)$. Hence by the Lyapunov central limit theorem
+$X$ converges in law to a centered normal of variance $1/2$ and
+$\mathbb E\ee^{-X^2}\to1/\sqrt2$.
+
+Put $w=b(2v^2)^{2/3}$. On $|X|\le d^{1/8}$ we have
+$\nu/v=1+O(d^{-3/8})$, $b\nu^{2/3}=o(1)$, and
+$w_\nu-w=O(wd^{-3/8})=o(1)$ since
+$w\asymp\tau^{1/3}=O(d^{1/5})$. Here $w$ is bounded away from zero.
+Consequently $Q_\nu(b)/Q(w)\to1$ uniformly on this window.
+To see relative convergence, multiply both sums by $\ee^{\alpha w}$.
+The fixed-level differences tend to zero by the radial expansion,
+and the linear comparison bounds the tails by a constant times
+$\sum_{j>J}\exp[-c(\alpha_j-\alpha)]$ for some $c>0$.
+The scaled denominator is at least one.
+Outside the window $Q_\nu(b)\le\sum_{j\ge1}\ee^{-b\pi^2j^2}
+=O(b^{-1/2})$ by the interval bound. Thus $\ee^{-d^{1/4}}$
+makes that contribution negligible even relative to
+$Q(w)\ge\ee^{-\alpha w}$. We obtain
+\begin{equation}\label{refined}
+ Z_{B_d}(s)=\frac{2\sinh(2u)}{(2\sinh u)^d}
+              \exp(u^2/b)\frac{Q(w)}{\sqrt2}(1+o(1)).
+\end{equation}
+
+Finally Stirling's formula gives
+$2\kappa R_d^2=d+\log(\pi d)+O((\log d)^2/d)$.
+Since $u^2/y=1+O(y)$, this yields
+\[
+ u^2/b=du^2/(2y)+\tfrac12\log(\pi d)+o(1),\qquad
+ w=(2\tau)^{1/3}\bigl(1+O(y+(\log d)/d)\bigr).
+\]
+The error in $w$ is $o(1)$ in absolute terms. The same scaled-series
+argument permits the replacement in $Q$. Using $2\sinh(2u)\sim4\sqrt y$
+now gives \eqref{relative}. At fixed $\tau$, $dL(\tau/d)\to-\tau/6$.
+\end{proof}
+
+\begin{corollary}\label{next}
+The next correction to Theorem~\ref{rate} is
+\[
+ \frac{c_d}{\kappa}=\frac16+\frac{x_*}{18}d^{-2/5}
+ -\frac{\log(8\pi x_* d^{3/5})}{2x_*d^{3/5}}+o(d^{-3/5}).
+\]
+\end{corollary}
+\begin{proof}
+For $y=xd^{-2/5}$ uniformly on compact positive $x$-intervals,
+$Q((2dy)^{1/3})=\exp[-\alpha(2dy)^{1/3}](1+o(1))$.
+Hence \eqref{relative} gives
+\[
+ F_d(y)=\frac16+d^{-2/5}f(x)
+ -d^{-3/5}\frac{\log(8\pi x d^{3/5})}{2x}+o(d^{-3/5}),
+ \qquad f(x)=x/45+2^{1/3}\alpha x^{-2/3}.
+\]
+By Theorem~\ref{rate} it suffices to minimize near $x_*$. There
+$f(x)-f(x_*)\ge c(x-x_*)^2$ for some $c>0$, while the logarithmic
+term varies by at most $O(d^{-3/5}\log d)|x-x_*|$. Completing the
+square bounds the possible gain by $O(d^{-4/5}\log^2d)+o(d^{-3/5})$.
+\end{proof}
+
+\subsection*{A Brownian bridge proof of the fixed-parameter limit}
+There is a direct way to see the excursion. The Dirichlet heat kernel
+divided on the diagonal by the free kernel is the probability that a
+Brownian bridge stays in the ball, by conditioning killed Brownian
+motion on its endpoint. Average over a uniform starting point. By
+rotation we may use $R_d\ee^{-E/d}e_1$ with $E$ an independent
+mean-one exponential. Add $\sqrt{2s}\,(B_1(t),\ldots,B_d(t))$ for
+independent standard bridges on $[0,1]$. Subtract $R_d^2$ from the
+squared radius and multiply by $d/(2R_d^2)$. The resulting process
+converges uniformly in probability to
+\[
+ -E+2\sqrt\tau B_1(t)+2\tau t(1-t).
+\]
+Indeed $d^{-1}\sum_i B_i^2$ converges uniformly to $t(1-t)$ by the law
+of large numbers on finite grids and the integrable modulus of continuity
+of $B_1^2$ (its supremum has finite mean). The limiting maximum has
+no atom at zero by independence of $E$. Integrating out $E$ gives the
+limit of the normalized trace as
+$\mathbb E\exp[-2\sqrt\tau\max_t(B_1(t)+\sqrt\tau t(1-t))]$.
+
+Write $I=\int_0^1 B_1(t)\,dt$. Since
+$\operatorname{Cov}(B_1(t),I)=t(1-t)/2$ and
+$\operatorname{Var} I=1/12$, tilting the Gaussian law by
+$\exp(2\sqrt\tau I-\tau/6)$ adds exactly this parabolic drift.
+Thus the limit equals
+\[
+ \ee^{-\tau/6}\mathbb E\exp[-2\sqrt\tau(\max B_1-I)].
+\]
+The random variable $\max B_1-I$ has the excursion area law
+\cite[eq.~(18)]{J}. This proves the fixed-$\tau$ limit without
+summing the radial spectrum.
+
+\begin{thebibliography}{9}
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/10.21}{\S 10.21(vii), large-order expansions
+for Bessel zeros}, equations (10.21.32) and (10.21.40a).
+\bibitem{GW} L. Geisinger and T. Weidl,
+\href{https://arxiv.org/pdf/0909.1266}{Universal bounds for traces of the
+Dirichlet Laplace operator}, arXiv:0909.1266, eqs.~(6)--(7) and p.~19.
+\bibitem{HH} E. M. Harrell II and L. Hermi,
+\href{https://doi.org/10.1080/03605302.2011.595865}{On Riesz means of
+eigenvalues}, Comm. Partial Differential Equations \textbf{36} (2011),
+1521--1543, p.~1538, eqs.~(4.6)--(4.8).
+\bibitem{J} S. Janson,
+\href{https://arxiv.org/pdf/0704.2289}{Brownian excursion area,
+Wright's constants in graph enumeration, and other Brownian areas},
+arXiv:0704.2289, pp.~7, 15, eqs.~(18), (80).
+\bibitem{L} J. M. Luttinger,
+\href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
+J. Math. Phys. \textbf{14} (1973), 586--593.
+\end{thebibliography}
+\end{document}

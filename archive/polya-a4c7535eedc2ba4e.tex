@@ -1,0 +1,255 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{P\'olya's inequality for low eigenvalues in high dimension}
+\author{Research draft for Lotfi Hermi}
+\date{25 December 2026. Independent verification and priority review pending.}
+\begin{document}
+\begin{abstract}
+A dimension-uniform heat trace bound gives a lower bound for every
+Dirichlet eigenvalue of every open set of finite volume $V$ in $\R^d$, namely
+$\lambda_k\ge V^{-2/d}\bigl(\tfrac{2\pi d}{\ee}k^{2/d}+\tfrac{\pi\ee d}{6}\bigr)$.
+Both constants are optimal among constants independent of dimension.
+It follows that P\'olya's conjectured inequality holds
+on every such set for all $k\le(d/(2\log\pi d))^{d/2}$ when $d\ge10$.
+The Faber--Krahn inequality alone gives a range of size $(\ee/2)^{d(1+o(1))}$.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $\Omega\subset\R^d$ be open with $0<V=|\Omega|<\infty$, let
+$\lambda_1\le\lambda_2\le\cdots$ be its Dirichlet eigenvalues with
+multiplicity, and set $Z_\Omega(t)=\sum_j\ee^{-t\lambda_j}$. Put
+\[
+ h(a)=(1+a)\log(1+a)-a\log a,\qquad h(0)=0,\qquad
+ \Phi(\kappa)=2\pi\ee\bigl(h^{-1}(\log\kappa)+\tfrac12\bigr)^2
+ \quad(\kappa\ge1).
+\]
+The function $h$ increases from $0$ to $\infty$, so $\Phi$ is well defined.
+
+\begin{theorem}\label{eig}
+For every $d\ge1$, every $\Omega$ as above and every $k\ge1$,
+\begin{equation}\label{eigbound}
+ \lambda_k\ \ge\ \frac{d}{V^{2/d}}\,\Phi(k^{1/d})
+ \ >\ \frac{1}{V^{2/d}}\Bigl(\frac{2\pi d}{\ee}\,k^{2/d}
+ +\frac{\pi\ee d}{6}\Bigr).
+\end{equation}
+The first bound is optimal on the scale $k=\kappa^d$. For each $\kappa>1$, the
+unit-volume balls satisfy $\lambda_{\lceil\kappa^d\rceil}/d\to\Phi(\kappa)$
+as $d\to\infty$. In the second bound, among constants independent of $d$, the factor
+$2\pi/\ee$ of $d\,k^{2/d}$ cannot be increased, and once it is fixed the factor
+$\pi\ee/6$ of $d$ cannot be increased either.
+\end{theorem}
+
+P\'olya's conjecture states that
+\begin{equation}\label{polya}
+ \lambda_k\ge P_k:=4\pi\,\Gamma(1+\tfrac d2)^{2/d}\Bigl(\frac kV\Bigr)^{2/d}
+ =\frac{2\pi d}{\ee}\,G_d\,\Bigl(\frac kV\Bigr)^{2/d},\qquad
+ G_d:=\frac{2\ee}{d}\,\Gamma(1+\tfrac d2)^{2/d}.
+\end{equation}
+Stirling's formula with Robbins' remainder gives
+\begin{equation}\label{G}
+ (\pi d)^{1/d}<G_d<(\pi d)^{1/d}\exp\frac1{3d^2}.
+\end{equation}
+
+\begin{theorem}\label{main}
+Inequality \eqref{polya} holds for every open $\Omega\subset\R^d$ of finite
+volume in each of the following ranges.
+\begin{enumerate}
+\item[(a)] $d\ge1$ and $k^{2/d}\le\dfrac{\ee^2}{12\,(G_d-1)}$.
+\item[(b)] $d\ge5$ and $k\le\exp(d\,h(a_d))$, where $a_d>0$ is the unique
+solution of $(a+\tfrac12)^2\ee^{2-2h(a)}=G_d$. This range contains the one in (a).
+\item[(c)] $d\ge10$ and $k\le\Bigl(\dfrac{d}{2\log(\pi d)}\Bigr)^{d/2}$.
+\end{enumerate}
+The largest $k$ allowed in (a), call it $K_d$, satisfies
+$\log K_d=\frac d2\bigl(\log d-\log\log d+2-\log12+o(1)\bigr)$.
+\end{theorem}
+
+The conjecture is known for all $k$ on tiling domains and on balls \cite{FLPS}.
+For arbitrary sets, Freitas \cite{F} used the Faber--Krahn inequality to
+obtain a range that grows exponentially with $d$. Indeed
+$\lambda_k\ge\lambda_1\ge\lambda_1(B)$ gives \eqref{polya} for
+\[
+ k\le F_d:=\frac{j_{d/2-1,1}^{\,d}}{2^d\,\Gamma(1+d/2)^2}
+ =(\ee/2)^{d(1+o(1))},
+\]
+and the Krahn--Szeg\H o inequality for $\lambda_2$ doubles this to $2F_d$.
+The range in Theorem~\ref{main} grows faster than any exponential.
+Additive corrections to the Li--Yau inequality of the type introduced by
+Melas, for example in \cite{GJL}, involve the moment of inertia of $\Omega$ and
+give no range that is uniform over sets of given volume.
+
+\begin{table}[h]
+\begin{tabular}{rrrr}
+\toprule
+$d$ & $2F_d$ & range (a) & range (b)\\
+\midrule
+5 & 10 & -- & 1 \\
+10 & 85 & 7 & 15 \\
+15 & 656 & 250 & 580 \\
+16 & 977 & 561 & 1\,314 \\
+20 & 4\,713 & 18\,083 & 43\,839 \\
+50 & $3.2\cdot10^{8}$ & $1.1\cdot10^{19}$ & $3.1\cdot10^{19}$ \\
+100 & $1.2\cdot10^{16}$ & $7.0\cdot10^{50}$ & $2.2\cdot10^{51}$ \\
+1000 & $8.5\cdot10^{141}$ & $7.1\cdot10^{940}$ & $3.5\cdot10^{941}$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Upper ends of the ranges of $k$ in which \eqref{polya} is known on
+every open set of finite volume. Range (b) exceeds $2F_d$ from $d=16$ on in
+the computed dimensions. Entries are rounded down.}
+\end{table}
+
+\section{The heat trace bound}
+We recall the estimate from the companion draft \cite{H}, with its short proof.
+
+\begin{proposition}\label{heat}
+Let $V=1$, $s>0$ and $y=\pi\ee s$, and let $u>0$ solve $u\tanh u=y$. Then
+\[
+ Z_\Omega(s)^{1/d}\le H(s):=\frac{\exp(\frac12u\coth u)}{2\sinh u}
+ <\frac{\ee^{-\pi\ee s/6}}{\sqrt{4\pi s}} .
+\]
+Moreover $\log H(s)=\max_{a\ge0}\bigl(h(a)-2y(a+\tfrac12)^2\bigr)$, attained at
+$a=(\ee^{2u}-1)^{-1}$.
+\end{proposition}
+\begin{proof}
+Let $D=md$ and let $B_D$ be the ball of unit volume in $\R^D$, of radius $R_D$.
+Separation of variables and Luttinger's inequality \cite{L} give
+$Z_\Omega(s)^m=Z_{\Omega^m}(s)\le Z_{B_D}(s)$. Extending ball modes by zero in
+the form of $-\Delta+\omega^2|x|^2$ on $\R^D$, whose heat trace is
+$(2\sinh s\omega)^{-D}$, gives
+$Z_{B_D}(s)\le\ee^{s\omega^2R_D^2}(2\sinh s\omega)^{-D}$ by min--max. Take $D$th
+roots and let $m\to\infty$, using $R_D^2/D\to1/(2\pi\ee)$. With $v=s\omega$ this
+reads $\log Z_\Omega(s)^{1/d}\le v^2/(2y)-\log(2\sinh v)$, which is smallest at
+$v=u$. For $L=\log(H\sqrt{4\pi s})$ as a function of $y$ one finds $L(0+)=0$
+and $L'(y)=(1-u\coth u)/(2y)<-1/6$, because
+$u(2+\cosh2u)-\frac32\sinh2u$ vanishes at $u=0$ and has derivative
+$4\sinh u(u\cosh u-\sinh u)>0$.
+
+Since $h$ is concave, the last expression is strictly concave in $a$. Its
+critical point satisfies $\log(1+1/a)=4y(a+\frac12)$. For
+$a=(\ee^{2u}-1)^{-1}$ the left side is $2u$ and $a+\frac12=\frac12\coth u$, so
+the equation is $u\tanh u=y$. There $h(a)=u\coth u-\log(2\sinh u)$, and the
+value is $\log H(s)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{eig}}
+Take $V=1$ and write $E(a)=2\pi\ee(a+\frac12)^2$, so that
+$2y(a+\frac12)^2=sE(a)$.
+
+\emph{First bound.} Let $k\ge2$ and choose $a>0$ with $h(a)=\frac1d\log k$.
+Take the $s$ for which this $a$ is the maximizer in Proposition~\ref{heat}.
+Such an $s$ exists since $u\mapsto(\ee^{2u}-1)^{-1}$ maps $(0,\infty)$ onto itself. Then
+\[
+ k\le\ee^{s\lambda_k}Z_\Omega(s)\le\ee^{s\lambda_k}H(s)^d
+ =\exp\bigl(s\lambda_k+d\,h(a)-sd\,E(a)\bigr),
+\]
+so $\lambda_k\ge dE(a)=d\,\Phi(k^{1/d})$. For $k=1$ use
+$\ee^{-s\lambda_1}\le H(s)^d$. As $s\to\infty$ we have $u-y\to0$ and
+$\log H(s)=-u/2+o(1)$, which gives $\lambda_1\ge\pi\ee d/2=d\,\Phi(1)$.
+
+\emph{Second bound.} Let $a\ge0$ and $E=E(a)\ge\pi\ee/2$. By
+Proposition~\ref{heat}, for every $s>0$,
+\[
+ h(a)\le sE+\log H(s)<s\Bigl(E-\frac{\pi\ee}6\Bigr)-\frac12\log(4\pi s).
+\]
+At $s=\frac12(E-\pi\ee/6)^{-1}$ this says
+$2h(a)<1+\log\frac{E-\pi\ee/6}{2\pi}$, that is
+$E(a)>\frac{2\pi}\ee\ee^{2h(a)}+\frac{\pi\ee}6$. Put $\ee^{h(a)}=k^{1/d}$.
+
+\emph{Optimality.} Fix $\kappa>1$, let $h(a)=\log\kappa$ and take $a'>b>a$.
+On the unit-volume ball in $\R^d$ consider functions
+$r^{-(d-1)/2}f(r)Y$, where $Y$ runs over spherical harmonics of degree
+$\ell=\lfloor bd\rfloor$ and $f$ is the first Dirichlet sine on
+$((1-\eta)R_d,R_d)$ with $\eta=d^{-1/3}$. These span a space of dimension
+$\exp(d(h(b)+o(1)))$, on which the Rayleigh quotient is at most
+\[
+ \frac1{R_d^2}\Bigl(\frac{\pi^2}{\eta^2}
+ +\frac{(\ell+\frac{d-2}2)^2-\frac14}{(1-\eta)^2}\Bigr)
+ =d\,(E(b)+o(1)).
+\]
+The dimension exceeds $\lceil\kappa^d\rceil$ for large $d$, so
+$\lambda_{\lceil\kappa^d\rceil}\le dE(a')$ for large $d$. Let $a'\downarrow a$
+and combine with the first bound. This proves the limit. If
+$\lambda_k\ge d(c_1k^{2/d}+c_2)$ held for unit volume and all $d$ and $k$, the limit
+would give $\Phi(\kappa)\ge c_1\kappa^2+c_2$ for every $\kappa>1$. As
+$a\to\infty$,
+\[
+ h(a)=1+\log(a+\tfrac12)-\frac1{24(a+\frac12)^2}+O(a^{-4}),
+\]
+hence $\Phi(\kappa)=\frac{2\pi}{\ee}\kappa^2+\frac{\pi\ee}6+o(1)$ as
+$\kappa\to\infty$. So $c_1\le2\pi/\ee$, and $c_2\le\pi\ee/6$ when
+$c_1=2\pi/\ee$.\qed
+
+\section{Proof of Theorem \ref{main}}
+The equality in \eqref{polya} is $4\pi^2\omega_d^{-2/d}=4\pi\Gamma(1+\frac d2)^{2/d}$
+with $\omega_d=\pi^{d/2}/\Gamma(1+\frac d2)$. In \eqref{G} apply
+$1<\Gamma(1+x)/(\sqrt{2\pi x}\,(x/\ee)^x)<\ee^{1/(12x)}$ with $x=d/2$.
+In particular $G_d>1$.
+
+(a) By \eqref{eigbound} it suffices that
+$\frac{2\pi d}{\ee}(G_d-1)k^{2/d}\le\frac{\pi\ee d}6$.
+
+(b) By \eqref{eigbound} it suffices that $\Phi(k^{1/d})\ge\frac{2\pi}\ee G_dk^{2/d}$.
+With $k^{1/d}=\ee^{h(a)}$ this is $q(a):=(a+\frac12)^2\ee^{2-2h(a)}\ge G_d$. Here
+\[
+ (\log q)'(a)=2\Bigl(\frac1{a+1/2}-\int_a^{a+1}\frac{dx}x\Bigr)<0
+\]
+by strict convexity of $1/x$, while $q(0)=\ee^2/4$ and $q(\infty)=1$. The
+upper bound in \eqref{G} decreases for $d\ge1$. At $d=5$ it is below
+$1.76<\ee^2/4$. So $a_d$ exists and is unique for $d\ge5$, and
+the condition is $a\le a_d$. If $k$ satisfies the condition in (a), the
+second inequality in \eqref{eigbound} shows that it satisfies the condition here.
+
+(c) Let $x_0=\frac1d\log(\pi d)$ and $x=x_0+\frac1{3d^2}$. By \eqref{G},
+\[
+ \frac{G_d-1}{x_0}<\frac{\ee^x-1}x\cdot\Bigl(1+\frac1{3d\log(\pi d)}\Bigr).
+\]
+Both factors decrease in $d\ge1$, and at $d=10$ the product is less than
+$1.21<\ee^2/6$. Hence $\frac1{2x_0}<\frac{\ee^2}{12(G_d-1)}$ and (a) applies.
+The asymptotic formula follows from $G_d-1=\frac{\log(\pi d)}d(1+o(1))$.\qed
+
+\begin{remark}
+For fixed $d$ and $k\to\infty$ the coefficient in \eqref{eigbound} is
+$P_k/G_d$. This is weaker than the Li--Yau coefficient $\frac d{d+2}$ when
+$d\ge2$, so Theorem~\ref{eig} is useful for $k^{2/d}$ up to order $d/\log d$ and does
+not approach the full conjecture. The factor $G_d$ is the cost of the
+exponential Chebyshev inequality $k\le\ee^{t\lambda_k}Z_\Omega(t)$.
+A Riesz mean estimate with a volume-only shift would avoid it. Suppose that
+for some $c>0$ independent of $d$
+\begin{equation}\label{Q}
+ \sum_j(z-\lambda_j)_+\le \frac{V}{(4\pi)^{d/2}\Gamma(2+d/2)}
+ \bigl(z-c\,d\,V^{-2/d}\bigr)_+^{1+d/2}.
+\end{equation}
+The Legendre transform gives $\lambda_k\ge\frac d{d+2}P_k+c\,d\,V^{-2/d}$, and
+\eqref{polya} would follow for $k^{2/d}\le c\,\ee(d+2)/(4\pi G_d)$. The Laplace
+transform of \eqref{Q} is the heat trace bound with rate $cd$, so necessarily
+$c\le\pi\ee/6$. We do not know whether \eqref{Q} holds for any $c>0$.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{F} P. Freitas,
+\href{https://doi.org/10.1007/s00013-018-1258-x}{A remark on P\'olya's
+conjecture at low frequencies}, Arch. Math. (Basel) \textbf{112} (2019),
+305--311.
+\bibitem{FLPS} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\href{https://arxiv.org/abs/2203.07696}{P\'olya's conjecture for Euclidean
+balls}, Invent. Math. \textbf{234} (2023), 129--169.
+\bibitem{GJL} Z. Gan, R. Jiang and F. Lin,
+\href{https://arxiv.org/abs/2507.20330}{Improved Berezin--Li--Yau inequality
+and Kr\"oger inequality and consequences}, arXiv:2507.20330.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of
+Harrell and Hermi}, research draft, file \texttt{heat.tex}, 2026.
+\bibitem{L} J. M. Luttinger, Generalized isoperimetric inequalities,
+J. Math. Phys. \textbf{14} (1973), 586--593.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,201 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}
+\author{Research draft for Lotfi Hermi}
+\date{25 December 2026. Independent verification and priority review pending.}
+\begin{document}
+\begin{abstract}
+Taking Cartesian powers before applying Luttinger's rearrangement
+allows a comparison with a harmonic oscillator at an adjustable frequency.
+This gives a proposed proof of the exponential correction to Kac's
+inequality conjectured by Harrell and Hermi, with the exponent multiplied
+by $\pi\ee d/6$. A single angular momentum sector on high-dimensional balls
+recovers the optimized bound on the logarithmic scale.
+\end{abstract}
+\maketitle
+
+\section{The bound}
+Let $\Omega\subset\R^d$ be open with $0<V=|\Omega|<\infty$, and let
+$Z_\Omega(t)=\sum_j\exp(-t\lambda_j)$ for the eigenvalues of the
+positive Dirichlet Laplacian, counted with multiplicity.
+Harrell and Hermi \cite[eq.~(4.8)]{HH} conjectured the usual Kac bound
+with an extra factor $\exp(-tV^{-2/d})$. Geisinger and Weidl
+\cite[p.~19]{GW} report a numerical comparison through dimension 633.
+Their estimate also addresses the boundary correction at short times.
+Here we focus on a pure exponential valid at all times.
+
+\begin{theorem}\label{main}
+Put $s=tV^{-2/d}$ and $y=\pi\ee s$. For $t>0$ let $u>0$ be the unique
+solution of $u\tanh u=y$. Then
+\begin{equation}\label{bound}
+ Z_\Omega(t)^{1/d}\le
+ H(s):=\frac{\exp(\tfrac12 u\coth u)}{2\sinh u}
+ <\frac{\exp(-\pi\ee s/6)}{\sqrt{4\pi s}}.
+\end{equation}
+For every fixed $s>0$, the supremum of the left side over all dimensions
+and all unit-volume domains at time $s$ equals $H(s)$.
+In particular the largest constant $c$ independent of dimension in
+\[
+ Z_\Omega(t)\le\frac{V}{(4\pi t)^{d/2}}
+                    \exp(-c d t V^{-2/d})
+\]
+is $\pi\ee/6$. This last assertion concerns a single constant across
+dimensions. It leaves the optimal rate at fixed dimension open.
+\end{theorem}
+
+\begin{proof}[Proof of the upper bounds]
+By dilation take $V=1$ and $t=s$. For a positive integer $m$, put
+$D=md$ and let $B_D$ be the unit-volume ball in $\R^D$ of radius $R_D$.
+Separation of variables and Luttinger's heat trace inequality
+\cite[eq.~(7)]{GW} give
+\begin{equation}\label{power}
+ Z_\Omega(s)^m=Z_{\Omega^m}(s)\le Z_{B_D}(s).
+\end{equation}
+The product identity also follows by taking tensor products of the
+Dirichlet eigenbases. Finite sums of tensor products of smooth compactly
+supported functions form a form core on the product by local approximation
+on boxes.
+
+For $\omega>0$ consider $K=-\Delta+\omega^2|x|^2$ on $\R^D$.
+Zero extension of the first $j$ Dirichlet modes of the ball gives a
+trial space for $K$. Thus
+$\lambda_j(K)\le\lambda_j(B_D)+\omega^2R_D^2$.
+Summing and using the one-dimensional oscillator levels $(2k+1)\omega$,
+$k\ge0$, gives
+\[
+ Z_{B_D}(s)\le \ee^{s\omega^2R_D^2}\Tr\ee^{-sK}
+ =\ee^{s\omega^2R_D^2}(2\sinh(s\omega))^{-D}.
+\]
+Take the $D$th root and let $m\to\infty$. Stirling's formula gives
+$R_D^2/D=\Gamma(1+D/2)^{2/D}/(\pi D)\to 1/(2\pi\ee)$.
+Consequently for every $v=s\omega>0$,
+\begin{equation}\label{osc}
+ \frac{1}{d}\log Z_\Omega(s)\le
+ \frac{v^2}{2y}-\log(2\sinh v).
+\end{equation}
+The minimum occurs at $v=u$ because $v\tanh v$ increases from zero
+to infinity. This proves the first inequality in \eqref{bound}.
+
+Set $L(y)=\log(H(s)\sqrt{4\pi s})$. Then $L(0+)=0$. At the minimum
+the derivative in $v$ vanishes, so
+\[
+ L'(y)=\frac{1-u\coth u}{2y}<-\frac16.
+\]
+Indeed $3(u\coth u-1)>u\tanh u$ is equivalent to
+$u(2+\cosh 2u)-\tfrac32\sinh 2u>0$. This expression vanishes at
+zero and has derivative $4\sinh u\,(u\cosh u-\sinh u)>0$.
+Integration proves the second inequality. Also $L'(0+)=-1/6$
+by Taylor expansion.
+\end{proof}
+
+\section{Sharpness across dimensions}
+
+\begin{proof}[Proof of the sharpness assertions]
+Fix $s>0$. We show that $Z_{B_D}(s)^{1/D}\to H(s)$ as $D\to\infty$.
+For $a>0$ choose spherical harmonics of degree $\ell=\lfloor aD\rfloor$.
+For $D\ge3$ their dimension is
+\[
+ M_{D,\ell}=\binom{D+\ell-1}{\ell}-\binom{D+\ell-3}{\ell-2}
+ =\frac{2\ell+D-2}{D-2}\binom{\ell+D-3}{\ell}.
+\]
+The first difference follows by removing the homogeneous polynomials
+divisible by $|x|^2$ in the harmonic decomposition. Hence
+$D^{-1}\log M_{D,\ell}\to h(a)=(1+a)\log(1+a)-a\log a$.
+
+Put $\eta=D^{-1/3}$. For every harmonic in this space use the same
+radial factor $r^{-(D-1)/2}f(r)$, where $f$ is the first Dirichlet
+sine on $((1-\eta)R_D,R_D)$ extended by zero. In the radial form the
+conjugation replaces the angular potential by
+$((\ell+(D-2)/2)^2-1/4)/r^2$. Every nonzero vector in this trial space
+therefore has Rayleigh quotient at most
+\[
+ E_D=\frac{1}{R_D^2}\left(\frac{\pi^2}{\eta^2}
+ +\frac{(\ell+(D-2)/2)^2-1/4}{(1-\eta)^2}\right),
+ \qquad \frac{E_D}{D}\longrightarrow 2\pi\ee(a+1/2)^2 .
+\]
+By min--max, $Z_{B_D}(s)\ge M_{D,\ell}\exp(-sE_D)$. Thus
+\[
+ \liminf_{D\to\infty}\frac1D\log Z_{B_D}(s)
+ \ge h(a)-2y(a+1/2)^2.
+\]
+Choose $a=(\ee^{2u}-1)^{-1}$. Then $2a+1=\coth u$ and
+$h(a)=u\coth u-\log(2\sinh u)$. The right side is exactly $\log H(s)$.
+The upper bound supplies the reverse inequality. Finally, any admissible
+$c$ must satisfy $c\le-L(\pi\ee s)/s$ for every $s>0$.
+Taking $s\downarrow0$ after the dimension limit gives $c\le\pi\ee/6$.
+\end{proof}
+
+\newpage
+\section{The transform conjectures}
+\begin{corollary}
+Let $b_d=\pi\ee d/6$. For $\rho>d/2$,
+\[
+ \sum_j\lambda_j^{-\rho}\le
+ \frac{\Gamma(\rho-d/2)}{(4\pi)^{d/2}\Gamma(\rho)}
+ V^{2\rho/d}\,b_d^{\,d/2-\rho}.
+\]
+More generally, if $F(x)=\int_0^\infty\ee^{-tx}\,d\mu(t)$ with
+$\mu$ a nonnegative measure on $(0,\infty)$ and
+$G(x)=\int_0^\infty\ee^{-tx}t^{-d/2}\,d\mu(t)$, then
+\[
+ \sum_j F(\lambda_j)\le\frac{V}{(4\pi)^{d/2}}G(b_d V^{-2/d})
+\]
+whenever the right side is finite.
+\end{corollary}
+\begin{proof}
+Integrate the exponential estimate against $d\mu$ using Tonelli's
+theorem. For the zeta estimate use $d\mu=t^{\rho-1}dt/\Gamma(\rho)$.
+\end{proof}
+Since $b_d>1$, this implies Conjecture 4.2 and (4.6) of \cite{HH}
+with the latter's choice $d\mu=f(t)dt/t$. The shift $1$ can therefore
+be increased. The prefactor in the heat estimate is still forced by
+the leading small-time term, already on a cube.
+
+\section{A counting consequence}
+
+The same angular sector gives a sharp envelope for the number of
+eigenvalues below a threshold proportional to dimension.
+Write $N_\Omega(E)=\#\{j:\lambda_j\le E\}$. As above,
+$h(a)=(1+a)\log(1+a)-a\log a$.
+
+\begin{corollary}
+For $a>0$ set $E(a)=2\pi\ee(a+1/2)^2$. Then
+\[
+ N_\Omega\bigl(d V^{-2/d}E(a)\bigr)^{1/d}\le\exp h(a).
+\]
+For unit-volume balls the left side tends to the right side as
+$d\to\infty$.
+\end{corollary}
+\begin{proof}
+Normalize $V=1$. Solve $a=(\ee^{2u}-1)^{-1}$ for $u$ and take
+$s=u\tanh u/(\pi\ee)$. By Theorem~\ref{main},
+\[
+ N_\Omega(d E(a))^{1/d}\le \ee^{sE(a)}Z_\Omega(s)^{1/d}
+ \le \ee^{sE(a)}H(s)=\exp h(a),
+\]
+where the last equality is the identity used in the sharpness proof.
+For the reverse limit use that proof's trial space with $0<b<a$
+in place of $a$. Its Rayleigh quotients are at most
+$d(E(b)+o(1))<d E(a)$ for all sufficiently large $d$.
+Hence the lower limit is at least $\exp h(b)$.
+Let $b\uparrow a$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{GW} L. Geisinger and T. Weidl,
+\href{https://arxiv.org/pdf/0909.1266}{Universal bounds for traces of the
+Dirichlet Laplace operator}, arXiv:0909.1266, eqs.~(6)--(7) and p.~19.
+\bibitem{HH} E. M. Harrell II and L. Hermi,
+\href{https://doi.org/10.1080/03605302.2011.595865}{On Riesz means of
+eigenvalues}, Comm. Partial Differential Equations \textbf{36} (2011),
+1521--1543, p.~1538, eqs.~(4.6)--(4.8).
+\end{thebibliography}
+\end{document}

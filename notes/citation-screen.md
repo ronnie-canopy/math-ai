@@ -1,0 +1,41 @@
+# Citation screen, 25 December 2026
+
+OpenAlex records citing the journal works of Harrell–Hermi (HH) and Geisinger–Weidl (GW). Grouped by DOI where available. Titles are bibliographic metadata. Inclusion records a title screen only. See [review](literature.md) for the sources inspected more closely.
+
+- 2026 HH [Area gaps for minimal surfaces in spheres](https://doi.org/10.48550/arxiv.2610.28317)
+- 2026 HH [Spectral asymptotics, inequalities and shape optimization for magnetic Hamiltonians](https://doi.org/10.18419/opus-18816)
+- 2026 GW [Regularized Dirichlet traces: stability of the ball and boundary corrections](https://doi.org/10.48550/arxiv.2612.05982)
+- 2026 GW [Uniform Boundary-Order Separation for Clamped Buckling on Convex Bodies and a Thin-Body Obstruction for No-Slip Stokes](https://doi.org/10.5281/zenodo.25329454)
+- 2025 HH [Estimates for Eigenvalues of the Dirichlet Laplacian on Riemannian Manifolds](https://doi.org/10.1007/s11401-025-0066-4)
+- 2024 HH [Universal lower bounds for Dirichlet eigenvalues](https://doi.org/10.48550/arxiv.2405.16354)
+- 2024 HH [Weyl asymptotics for functional difference operators with power to quadratic exponential potential](https://doi.org/10.1090/proc/16765)
+- 2023 HH [Geometric bounds for the magnetic Neumann eigenvalues in the plane](https://doi.org/10.1016/j.matpur.2023.09.014)
+- 2023 HH [Semiclassical Estimates for Eigenvalue Means of Laplacians on Spheres](https://doi.org/10.1007/s12220-023-01326-6)
+- 2021 HH [Estimates the upper bounds of Dirichlet eigenvalues for fractional Laplacian](https://doi.org/10.3934/dcds.2021117)
+- 2019 HH [Eigenvalue bounds of mixed Steklov problems](https://doi.org/10.1142/s0219199719500081)
+- 2019 GW [Two-term spectral asymptotics for the Dirichlet Laplacian in a Lipschitz domain](https://doi.org/10.1515/crelle-2019-0019)
+- 2016 HH [A bound for the eigenvalue counting function for Krein–von Neumann and Friedrichs extensions](https://doi.org/10.1016/j.aim.2016.09.011)
+- 2016 HH [On the Placement of an Obstacle So As to Optimize the Dirichlet Heat Trace](https://doi.org/10.1137/140957275)
+- 2016 HH A bound for the eigenvalue counting function for Krein-von Neumann and Friedrichs
+- 2016 GW [On the remainder term of the Berezin inequality on a convex domain](https://doi.org/10.1090/proc/13386)
+- 2016 GW Multimodal Route Planning : Its Modeling and Computational Concerns
+- 2014 HH [Eigenvalue bounds for the poly-harmonic operators](https://doi.org/10.1215/ijm/1441790392)
+- 2014 HH [Sharper estimates on the eigenvalues of Dirichlet fractional Laplacian](https://doi.org/10.3934/dcds.2015.35.2209)
+- 2014 HH [A bound for the eigenvalue counting function for higher-order Krein Laplacians on open sets](https://doi.org/10.1142/9789814618144_0001)
+- 2013 HH [Spectral properties of the Dirichlet operator $\sum _{i=1}^{d}(-\partial _i^2)^{s}$∑i=1d(−∂i2)s on domains in d-dimensional Euclidean space](https://doi.org/10.1063/1.4823481)
+- 2013 HH [Riesz Means of Dirichlet Eigenvalues for the Sub-Laplace Operator on the Engel Group](https://doi.org/10.4236/apm.2013.39a2001)
+- 2012 HH [BOUNDS FOR THE EIGENVALUES OF THE FRACTIONAL LAPLACIAN](https://doi.org/10.1142/s0129055x12500031)
+- 2012 HH [Spectral theory of quantum graphs](https://doi.org/10.18419/opus-5073)
+- 2012 GW [Isoperimetric inequalities for eigenvalues of the Laplacian and the Schrödinger operator](https://doi.org/10.1007/s13373-011-0017-0)
+- 2011 HH [Isoperimetric inequalities for eigenvalues of the Laplacian](https://doi.org/10.1090/conm/552/10909)
+- 2011 HH [Shape Recognition Based on Eigenvalues of the Laplacian](https://doi.org/10.1016/b978-0-12-385985-3.00003-1)
+- 2011 HH/GW [On the semiclassical limit of the Dirichlet Laplace operator : two-term spectral asymptotics and sharp spectral estimates](https://doi.org/10.18419/opus-5061)
+- 2011 HH/GW [SEMICLASSICAL SPECTRAL BOUNDS AND BEYOND](https://doi.org/10.1142/9789814350365_0009)
+- 2011 GW [Geometrical Versions of improved Berezin–Li–Yau Inequalities](https://doi.org/10.4171/jst/4)
+- 2011 GW [SHARP SPECTRAL ESTIMATES IN DOMAINS OF INFINITE VOLUME](https://doi.org/10.1142/s0129055x11004394)
+- 2011 GW [Growth of heat trace and heat content asymptotic coefficients](https://doi.org/10.1016/j.jfa.2011.06.008)
+- 2010 HH [Universal bounds for traces of the Dirichlet Laplace operator](https://doi.org/10.1112/jlms/jdq033)
+- 2010 HH [ON SEMICLASSICAL AND UNIVERSAL INEQUALITIES FOR EIGENVALUES OF QUANTUM GRAPHS](https://doi.org/10.1142/s0129055x10003965)
+- 2010 GW [Comparison Theorems for Eigenvalues of Elliptic Operators and the Generalized Pólya Conjecture](https://doi.org/10.1007/s11040-010-9077-8)
+- 2009 HH Eigenvalue inequalities for relativistic Hamiltonians and fractional Laplacian
+- 2008 HH [Differential inequalities for Riesz means and Weyl-type bounds for eigenvalues](https://doi.org/10.1016/j.jfa.2008.02.016)

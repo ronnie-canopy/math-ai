@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reply to Lotfi</title>
+<style>
+body{margin:0;background:#fff;color:#222}
+#bar{padding:12px 24px;background:#eef3f3;border-bottom:1px solid #cdd9d9;font:14px Arial,sans-serif;user-select:none;-webkit-user-select:none}
+#bar button{font:bold 14px Arial,sans-serif;padding:7px 14px;margin-right:12px;cursor:pointer}
+#wrap{max-width:660px;padding:24px}
+sup,sub{line-height:0}
+</style></head><body>
+<div id="bar"><button id="copy">Copy email</button><span id="msg" role="status">Then paste into Gmail with Cmd+V.</span></div>
+<div id="wrap"><div id="email" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5">
+<p>Dear Lotfi,</p>
+<p>I can see why it was a shock. I went back through the log to see where the formulas came from, and I think I was wrong about the spying.</p>
+<p>On Christmas morning I asked Codex, which is OpenAI's program and not Claude, to look for open conjectures of yours or Mark's. It searched the web and found your paper with Evans and the one by Geisinger and Weidl. So the first formula looks like yours because it is yours: (4.8) in your 2011 paper, with a larger constant in the exponent. The 633 is on pages 5 and 19 of Geisinger and Weidl. Our draft should have said plainly that they get your conjecture for <i>d</i> ≤ 633, using a numerical comparison. I'll fix that.</p>
+<p>You said the constant looked weird, with π and e together. It comes from Stirling's formula. The ball of volume 1 in <b>R</b><sup><i>D</i></sup> has</p>
+<p style="margin-left:40px"><i>R</i><sup>2</sup> = Γ(<i>D</i>/2 + 1)<sup>2/<i>D</i></sup> / π.</p>
+<p>Stirling says Γ(<i>D</i>/2 + 1) ≈ √(π<i>D</i>) · (<i>D</i>/(2e))<sup><i>D</i>/2</sup>. Raise that to the power 2/<i>D</i>. The square root factor tends to 1, which leaves <i>D</i>/(2e), so</p>
+<p style="margin-left:40px"><i>R</i><sup>2</sup> ≈ <i>D</i>/(2πe).</p>
+<p>That is the only place the e comes from. The π is from the volume of the ball.</p>
+<p>The powers of <i>Z</i>(<i>t</i>) are there to make <i>D</i> large. <i>Z</i>(<i>t</i>)<sup><i>m</i></sup> is the heat trace of the product of <i>m</i> copies of Ω, which lives in dimension <i>D</i> = <i>md</i>. Luttinger compares it with the ball of the same volume. Then we compare the ball with the harmonic oscillator −Δ + ω<sup>2</sup>|<i>x</i>|<sup>2</sup>, take the <i>D</i>-th root and let <i>m</i> go to infinity. For volume 1, and with <i>v</i> = ω<i>t</i>, this gives</p>
+<p style="margin-left:40px">(1/<i>d</i>) log <i>Z</i>(<i>t</i>) ≤ <i>v</i><sup>2</sup>/(2πe<i>t</i>) − log(2 sinh <i>v</i>) &nbsp; for every <i>v</i> &gt; 0.</p>
+<p>For small <i>t</i>, use log(sinh <i>v</i>) ≈ log <i>v</i> + <i>v</i><sup>2</sup>/6. The best choice is about <i>v</i><sup>2</sup> = πe<i>t</i>, and the right side becomes</p>
+<p style="margin-left:40px">−(1/2) log(4π<i>t</i>) − πe<i>t</i>/6.</p>
+<p>The first term is Kac's bound and the second is the new exponent. The e cancels in the first term and survives in the second. The draft shows that the resulting bound holds for all <i>t</i> &gt; 0, not only small <i>t</i>.</p>
+<p>So the powers have no physical meaning for Ω itself. They are only a trick to reach high dimension, where the ball becomes simple.</p>
+<p>No mathematician has checked this yet, so please be as hard on it as you like. The first two pages of the heat paper are the place to start. And if you have been working on something close to this, I'd like to hear about it, so we can compare and give your work proper credit.</p>
+<p>Happy New Year to you and your family,<br>Ronnie</p>
+</div></div>
+<script>
+document.getElementById('copy').onclick=function(){
+  var r=document.createRange(),s=getSelection();r.selectNodeContents(document.getElementById('email'));
+  s.removeAllRanges();s.addRange(r);
+  document.getElementById('msg').textContent=document.execCommand('copy')?'Copied. Paste into Gmail with Cmd+V.':'The email is selected. Press Cmd+C to copy.';
+};
+</script></body></html>

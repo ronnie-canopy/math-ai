@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{126762}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} SPECTRAL THEORY \quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\sffamily\small 25 December 2026}
+\fancyfoot[L]{\small Prepared for Lotfi Hermi \quad\textit{Independent review pending}}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} Quadratic trace bounds for integer zeta values\par}\medskip
+Every $\zeta(n)$ for integer $n\ge2$ admits both a maximum and a minimum
+over domains of one fixed volume in either dimension two or three.
+The proposed objectives use only products involving the second trace.
+Two finite rational certificates start an induction valid at every order.
+We also investigate the original linear formulas. They sometimes fail
+even on connected sets. The final section gives a new local argument
+for two planar cases where global optimality is still unknown.
+
+\textbf{Review status.} An independent AI calculation reproduced the
+quadratic base checks. The proofs await mathematical review. The
+last section is a new candidate proof. Priority remains open.
+
+\section{The trace triangle}
+For the unit ball in dimension $d=2,3,4$ write $Z_d(s)=T_s(B)$ for the
+trace of the inverse $s$th power of the positive Dirichlet Laplacian,
+$s>d/2$ integral. The spectrum consists of $j_{\nu,k}^2$ with
+$\nu=l+d/2-1$, $l\ge0$, and multiplicity $m(\nu)=2,2\nu,\nu^2$
+respectively. At $\nu=0$ in the disc count one copy. The Bessel product
+and its logarithmic derivative give the Rayleigh recurrence
+\[
+ \sigma_s(\nu)=\sum_k j_{\nu,k}^{-2s},\qquad
+ \sigma_1=\frac1{4(\nu+1)},\qquad
+ (\nu+s)\sigma_s=\sum_{i=1}^{s-1}\sigma_i\sigma_{s-i}\quad(s\ge2).
+\]
+In $4^s\sigma_s$, the pole at $-1$ has order $s$ and top coefficient
+one, by induction. All other poles are at $-k$ with order at most
+$\lfloor s/k\rfloor$ by the same recurrence. Since
+$m(\nu)\sigma_s(\nu)=O(\nu^{d-1-2s})$, the simple residues sum to zero.
+Summing the partial fractions over orders gives
+\[
+ 4^s Z_d(s)=a_{s0}+\sum_{j=2}^s A_{sj}h_j\zeta(j),\qquad
+ h_j=\begin{cases}2^j-1&d=3,\\1&d=2,4.\end{cases}
+\]
+Indeed the simple poles telescope and higher powers sum on an integer
+or half-integer lattice, with rational endpoint corrections.
+All coefficients are rational and $A_{ss}=m(-1)\ne0$.
+The inverse is formal and requires no independence hypothesis.
+In dimension four the value at order two stays in the constant.
+For classical background see the \href{https://dlmf.nist.gov/10.21}{DLMF, Sec.~10.21},
+\href{https://bib-pubdb1.desy.de/record/580113/files/8606231.pdf}{Steiner, DESY 86-048}
+and \href{https://arxiv.org/abs/1812.00459}{Ashbaugh et al.} on spectral representations.
+
+For $d=2,3$ let $F_n$ be the resulting affine formula for $\zeta(n)$
+evaluated at the trace vector of $D$. For example on the disc
+$F_3=5/12+12T_2+32T_3$. Our question is whether one can prescribe
+the direction of the inequality while retaining the value at the ball.
+\clearpage
+
+
+\section{A common bound for all trace deficits}
+
+Fix $d=2$ or $3$, the unit ball $B$, and bounded open $D$ with $|D|=|B|$. Write $T_s(D)=\operatorname{Tr}(-\Delta_D)^{-s}$ for the Dirichlet Laplacian and $\delta_s=T_s(B)-T_s(D)$. Put $N=12$ for $d=2$ and $N=20$ for $d=3$.
+
+\textbf{Theorem.} For each even $M\ge N$ there is a polynomial
+\[
+ E_M=A_M+T_2 B_M,\qquad A_M,B_M\text{ rational affine in }T_2,\ldots,T_M,
+\]
+such that
+\[
+ E_M(B)=0,\qquad E_M(D)\ \ge\ \sum_{s=2}^M\delta_s\ \ge\ 0.
+\]
+In particular, the right-hand error estimate uses only traces of $D$ to bound its distance in trace coordinates from $B$.
+
+\textbf{Application.} Let $F_n$ be the rational affine expression for $\zeta(n)$ from Section 1, evaluated on the traces of $D$. For $2\le n\le M$ set $K_n=\max_s|[T_s]F_n|$. Then
+\[
+ F_n(D)-K_n E_M(D)\ \le\ \zeta(n)\ \le\ F_n(D)+K_n E_M(D).
+\]
+Indeed the difference of the affine evaluations is bounded by $K_n\sum\delta_s$. Both endpoints are attained at $B$. Thus every integer zeta value from order two up is both a maximum and a minimum of a rational quadratic expression in the traces of \textbf{one} domain, in either dimension. The highest trace needed is at most $\max(N,2\lceil n/2\rceil)$. Only products involving $T_2$ occur. The argument also works for any rational affine target. No optimality claim for the degree or the cutoff is made. 
+
+\section{Induction in steps of two}
+
+Let $z=\zeta(2)$, $p_k=24^k|B_{2k}|/(2(2k)!)$ with Bernoulli numbers, $Y_k=F_{2k}/p_k$, and $Z=Y_1=F_2$. Euler's even values give $Y_k(B)=z^k$. Write $\epsilon=1$ in the plane and $-1$ in space. By triangularity $\epsilon Y_k$ has positive leading trace coefficient.
+
+Set $m=M+2=2k$. Multiply $\epsilon(ZY_{k-1}-Y_k)$ by a positive rational so the coefficient of $T_m$ is $-2$. Call the result $V$. It vanishes on the ball. For some integer $L\ge1$,
+\[
+ V(D)\ge 2\delta_m-L\sum_{s=2}^{m-1}\delta_s.
+\]
+Indeed $V+2T_m$ involves only lower traces. Bound its first partial derivatives on $0\le T_s\le T_s(B)$ and use the line segment between the trace vectors. One may use the forward triangle with $1<\zeta(j)<2$ to get rational upper bounds for the box and then bound derivatives termwise.
+
+By \href{https://www.math.wustl.edu/talklist/abstracts/wallace.pdf}{Luttinger's heat inequality}, the difference $H(t)$ of ball and domain heat traces is nonnegative. Hence $(s-1)!\delta_s=\int_0^\infty t^{s-1}H(t)\,dt$ is a moment sequence. Cauchy–Schwarz gives
+\[
+ \delta_{m-1}^2\le\frac{m-1}{m-2}\delta_m\delta_{m-2}\le 2\delta_m\delta_{m-2}.
+\]
+Consequently $(L+1)\delta_{m-1}\le\delta_m+(L+1)^2\delta_{m-2}$. Take
+\[
+ E_m=V+\big(L+1+(L+1)^2\big)E_{m-2}.
+\]
+Substitution proves the claimed bound and preserves the required form. All higher orders now follow from a single base case per dimension.
+
+\section{Two base cases}
+
+Take
+\[
+ E_N=\epsilon\sum_{k=2}^{N/2}c_k(Y_k-ZY_{k-1}).
+\]
+The signs here are for a nonnegative error on $D$. Choose the following integers, indexed from $k=2$.
+
+\begin{center}\small\begin{tabular}{@{}llll@{}}\toprule
+ $d$  &  $c_k$ in increasing order  &  $C$  &  range $I$ for $Z(D)$ \\\midrule
+2 &  $(-7,7,-10,6,-2)$  & 138 &  $[5/4,329/200]$ \\
+3 &  $(-4349,7197,-9787,10000,-7771,4440,-1786,455,-57)$  & 6650 &  $[411/250,16/9]$ \\
+\bottomrule\end{tabular}\end{center}
+
+We have $Z=5/4+8T_2$ or $16/9-(8/3)T_2$, respectively. Thus $Z(D)\in I$ by $0\le T_2(D)\le T_2(B)$ and $z\in J=[411/250,329/200]$ (sum 200 terms and use integral bounds on the tail). Put $b=|[T_2]Z|$ and
+\[
+ P_k(t)=\sum_{s=2}^{2k}[T_s](\epsilon Y_k)\frac{t^{s-2}}{(s-1)!},
+ \qquad S_N(t)=\sum_{s=2}^N\frac{t^{s-2}}{(s-1)!}.
+\]
+In particular $P_1=b$. The essential identity, with $u=Z(D)$, is
+\[
+ z^k-uY_{k-1}(D)=u\big(Y_{k-1}(B)-Y_{k-1}(D)\big)+z^{k-1}(z-u).
+\]
+Since $z-u=\epsilon b\delta_2$, subtraction at the ball gives
+\[
+ E_N(D)=\int_0^\infty tH(t)
+ \sum_k c_k\big(uP_{k-1}(t)-P_k(t)+b z^{k-1}\big)\,dt .
+\]
+It suffices to check
+\[
+ C+b\sum_k c_k x^{k-1}>0\quad(x\in J),\qquad
+ \sum_k c_k(uP_{k-1}-P_k)-C-S_N>0\quad(t\ge0)
+\]
+for the two endpoints of $I$, because the second expression is affine in $u$. This proves the unit coefficient on \textbf{every} deficit.
+
+\section{Finite rational verification}
+
+The checker verifies the inverse coefficients against the separate Rayleigh recurrence. Run \path{python3 python/check_zeta_quadratic.py} with python-flint. A numerical search suggested the integers. The proof uses exact rational comparisons only.
+
+For a polynomial $q$ of degree $r$ on $[a,b']$ all coefficients of $(1+y)^r q((a+b'y)/(1+y))$ are positive rationals on the following pieces. The right endpoint follows from the leading coefficient. Use one piece for $J$. For the heat test use consecutive entries below, followed by the ray from the last entry $e$, where $q(e+y)$ has positive coefficients.
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+ dimension  &  endpoint of $I$  &  subdivision \\\midrule
+2 &  left  &  $0,1,2$ \\
+2 &  right  &  $0,1/2,1,2$ \\
+3 &  left  &  $0,1,2,4,8$ \\
+3 &  right  &  $0,1,3/2,2,3,4,6,8$ \\
+\bottomrule\end{tabular}\end{center}
+
+This is a computer-assisted finite certificate. Independent review and literature priority are pending.
+\clearpage
+
+
+\section{Failure of the original linear extrema}
+
+The two-component test replaces $T_s(B)$ by $2^{1-2s/d}T_s(B)$.
+Here $F_n$ denotes the original affine inversion, with the lower value
+$\zeta(2)$ retained in dimension four. Two equal half-volume balls disprove the original linear minimum in dimension three at $n=67,71,81,85,89,95$ and the linear maximum in dimension four at $n=135$. The same failures occur for connected open sets. These conclusions concern the specific formal inverse. They do not exclude every possible linear representation. 
+
+For the remaining rows we can replace the two-ball grid with a theorem. The predicted extremum (a planar maximum or spatial minimum) holds against \textbf{every disjoint union of balls} for planar 31 and 35 and spatial 75. Other shapes remain open in those cases.
+
+\section{Enclosures without numerical summation of the spectrum}
+
+Use the exact rational inverse coefficients of Section 1. For $s\le10$ compute $T_s(B)$ by Rayleigh partial fractions and Arb enclosures of the zeta values at 192 bits. Above 10, log convexity and monotonicity of sequence norms give
+\[
+ T_{10}(T_{10}/T_9)^{s-10}\le T_s\le T_{10}^{s/10}.
+\]
+Indeed the successive ratios increase by Cauchy–Schwarz, and the $\ell^s$ norm of the reciprocal eigenvalues decreases. Thus the checker encloses the entire tail without eigenvalue cutoffs. In the difference $F_n(D)-F_n(B)$ each ball trace acquires the factor $2^{1-2s/d}-1$ for two equal components. At $(3,67)$ the enclosure lies between $-4.72\,10^{-22}$ and $-4.70\,10^{-22}$, and at $(4,135)$ between 5.237 and 5.239. The file \path{python/check_zeta_split.py} checks all seven signs.
+
+\section{Connected examples}
+
+Place the closed balls a positive distance apart and join their centers by a segment. Adjoin its open $\eta$-neighborhood to the two open balls. These connected sets decrease as $\eta\downarrow0$ and lie in a fixed box. Each Dirichlet eigenvalue increases to the corresponding eigenvalue of the disconnected pair.
+
+For the last statement, inclusion gives the upper bound. Extend the first $j$ orthonormal eigenfunctions by zero to the box. Their energies are uniformly bounded. Along a subsequence they converge weakly in $H^1_0$ and strongly in $L^2$ to an orthonormal family supported almost everywhere in the two balls, since the segment and boundaries have measure zero. The union has Lipschitz boundary, so these limits belong to its $H^1_0$ by the zero extension characterization. Weak lower semicontinuity for each linear combination and min–max give the reverse bound. Box eigenvalues dominate the inverse-power series by a summable majorant for $s>d/2$. Thus traces converge, also after rescaling to the exact volume since the scale tends to one. Strict signs persist.
+
+\section{A test for all partitions}
+
+Orient the affine formula as a proposed maximum, negating a proposed minimum. Let $a_s$ denote the oriented coefficient times $T_s(B)$. For component volume fractions $p_i$ summing to one the ball deficit is
+\[
+ \sum_s a_s w_s,\qquad w_s=1-\sum_i p_i^{2s/d}.
+\]
+These weights are nonnegative and increasing. By summation by parts, it suffices that \textbf{every suffix sum} $\sum_{s\ge j}a_s$ be nonnegative. The checker certifies strict positivity of all these sums for $(2,31),(2,35),(3,75)$. The argument includes countably many components and yields strict inequality for every nontrivial split.
+
+If the only negative terms form an initial block, this criterion is also necessary. The total sum being nonnegative then implies every suffix sum is nonnegative. Conversely, splitting into $r$ equal pieces and letting $r$ tend to infinity sends every weight to one. A negative total therefore forces a finite counterexample. This gives an exact characterization in that sign regime.
+
+\section{How much nonlinearity is necessary?}
+In the formal algebra using Euler's even-value identities alone,
+write $x$ for $\zeta(2)$ and use one independent symbol for each
+odd value. The linear span of the ball traces has the triangular
+basis $1,x,x^2,\ldots$ together with the odd symbols. Consequently
+the only rational affine trace expression evaluating formally to
+$\zeta(n)$ is $F_n$, even if one allows arbitrarily high trace
+orders. In either dimension, $F_2$ is a nonconstant affine function
+of $T_2$. It cannot realize both extrema at the ball since splitting
+the ball strictly decreases $T_2$. Thus degree two is optimal for the
+two-sided theorem within this formal algebra.
+
+An unconditional obstruction with a trace-order restriction follows
+already at order two. A rational affine expression in $T_2$ alone
+attaining $\zeta(2)$ at the ball is unique by irrationality of $\pi^2$.
+When arbitrary higher traces are allowed, an alternative affine
+representation would give a rational linear relation among 1 and the
+integer zeta values. Such relations among the odd values and powers
+of $\pi^2$ cannot simply be excluded. This is the limit of the
+optimality argument.
+
+\paragraph{Checking the arithmetic by hand.}
+For a degree $r$ polynomial $q$ on $[a,b]$, the transformed coefficient
+at index $j$ divided by $\binom rj$ is
+\[
+ \sum_{i=0}^j \frac{\binom ji}{\binom ri}
+ (b-a)^i\,\frac{q^{(i)}(a)}{i!}.
+\]
+The floors of the smallest such coefficients on successive finite
+heat intervals in Section 5 are $(33,1108)$ and $(60,95,849)$ for
+the disc. In space they are $(196,75,3061,289782)$ and
+$(183,46,1041,3467,2483,253092,3852265)$. The displayed formula
+allows the rational checks to be reproduced without a root finder.
+The large base computations remain computer-assisted.
+
+\clearpage
+\section{Local stability on the disc}
+
+ At orders 31 and 35 the uncorrected affine formula $F_n=\mathrm{const}+\sum c_s T_s$ has a strict local maximum at the area-$\pi$ disc modulo rigid motions, in the topology of conformal maps with derivative uniformly close to 1. This gives no global comparison for arbitrary shapes.
+
+\section{A bound on the entire spectral tail}
+
+Use the mode $f(z)=(z+\varepsilon z^{l+1})/\sqrt{1+(l+1)\varepsilon^2}$, $l\ge2$. Put $p=l+1$, let $G$ be the disc Green operator, $\mu_i=1/\lambda_i$, and $\delta_s$ the coefficient of $\varepsilon^2$ in the trace deficit. Pull the Laplacian back to the disc with density $|f^\prime|^2$. Expanding $\operatorname{Tr}[(G|f^\prime|^2)^s]$ by cyclicity gives
+\[
+ \delta_s=spT_s-s\operatorname{Tr}(G^s p^2 r^{2l})
+ -\frac s2\sum_{i,j}\sum_{a=1}^{s-1}\mu_i^a\mu_j^{s-a}
+ |\langle i|\phi|j\rangle|^2,\quad
+ \phi=2p r^l\cos(l\theta).
+\]
+In particular $0\le\delta_s\le spT_s$ by Luttinger and positivity of the subtracted terms.
+
+A useful elementary bound is
+\[
+ G^2(x,x)=\frac{(1-r^2)^2}{8\pi}\sum_{j\ge0}\frac{r^{2j}}{j+1}
+ \le \frac{1-r^2}{8\pi},\qquad r=|x|.
+\]
+Indeed use the disc automorphism taking $x$ to zero in the squared Green integral. The Jacobian is $(1-r^2)^2/|1+\bar x w|^4$, and angular integration of its series followed by $\int_0^1 t^{2j+1}\log^2 t\,dt=2/(2j+2)^3$ gives the formula.
+
+Restrict both subtractions to indices at least 2. Weighted AM–GM bounds the inner powers, after summing in $a$, by $(s-1)(\mu_i^s+\mu_j^s)/2$. Bessel's inequality then bounds the mixed term by $s(s-1)/2$ times the integral of $\phi^2$ against the tail diagonal of $G^s$. Angular averaging gives $2p^2r^{2l}$ since the whole tail is rotation invariant. Bounding that diagonal by $\mu_2^{s-2}G^2(x,x)$ bounds \textbf{both} tail subtractions together by
+\[
+ s^2\mu_2^{s-2}\frac{p^2}{8p(p+1)}<s^2\mu_2^{s-2}/8 .
+\]
+The same argument for the entire spectrum with $\mu_1$ proves the high-mode estimate $\delta_s=spT_s+O_s(1)$.
+
+\section{One eigenvalue pays for the negative terms}
+
+Let $D_l$ be the second-order relative increase in $\lambda_1$. The contribution from the first index to the positive term and the diagonal subtraction, together with \textbf{all} mixed pairs involving index 1, is bounded below by $s\mu_1^s D_l$. Indeed $\phi_{11}=0$ and
+\[
+ \sum_{a=1}^{s-1}\mu_1^a\mu_j^{s-a}
+ \le\mu_1^s\frac{\mu_j}{\mu_1-\mu_j}.
+\]
+The right side gives exactly the mixing term from simple eigenvalue perturbation of $G^{1/2}|f'|^2G^{1/2}$ at $\mu_1$. The first derivative vanishes. Dropping the remaining positive term yields
+\[
+ \delta_s\ge s\mu_1^s D_l-s^2\mu_2^{s-2}/8 .
+\]
+
+Write $j=j_{0,1}$. We have
+\[
+ D_l=1+jJ_l'(j)/J_l(j)=p-jJ_{l+1}(j)/J_l(j)>p/3 .
+\]
+For the equality the polar boundary is $1+\varepsilon\cos(l\theta)+\varepsilon^2 h(\theta)+O(\varepsilon^3)$ with mean $h=-1/4$ by area. Use wave number $j(1+D_l\varepsilon^2/2)$ in the regular Bessel expansion. The zeroth mode starts at $J_0$ and the first correction is $-jJ_0'(j)J_l(jr)\cos(l\theta)/J_l(j)$. The constant boundary term at order two divided by $jJ_0'(j)$ is $D_l/2-1/4-1/4-jJ_l'(j)/(2J_l(j))$, using the Bessel equation. The remaining finitely many harmonics can be cancelled by regular second-order terms. This expansion is justified also by extending the residual boundary values harmonically, of sup norm $O(\varepsilon^3)$ by the maximum principle, and applying the spectral residual bound to the corrected trial eigenfunction. The first eigenvalue stays isolated by disc inclusions.
+
+The ratio $jJ_{l+1}(j)/J_l(j)=\sum_k 2j^2/(j_{l,k}^2-j^2)$ decreases with $l$ by radial min–max. Its value at 2 is $4-j^2/2<2$. Here $4<j^2<6$ follows by square inclusion and the trial $1-r^2$. Also $\lambda_2\ge2\lambda_1$ by Faber–Krahn on the smaller nodal domain of a second eigenfunction.
+
+At $n=31,35$ take respectively $s=24,27$. The checker \path{python/check_zeta_modes.py} verifies $s c_s>6^s$ and $36s\,2^{2-s}/8<.001$. Hence that one positive term contributes more than $(p/3-.001)$ to the deficit. The only negative coefficients occur at 2 and possibly 16, of magnitudes below 1.1 and 258 respectively. Since $T_2=\pi^2/48-5/32<1/20$ and $T_{16}\le4^{-14}T_2$, their combined loss is below $.111p$. Thus \textbf{each mode contributes at least $.2p$}.
+
+\section{From modes to a neighborhood}
+
+For a univalent map smooth on the closed disc with derivative sufficiently uniformly close to 1, precompose by a disc automorphism to set $f''(0)=0$. Indeed maximize $(1-|a|^2)|f'(a)|$. Its maximizer is interior and tends to zero as the derivative tends uniformly to 1. Moving it to zero makes the gradient of the log conformal radius vanish there. Translate and rotate the image to normalize the constant term and phase. The normalized derivative has the form
+\[
+ f'=(1+g)/\sqrt{1+A},\qquad g=\sum_{l\ge2}g_l z^l,\qquad
+ A=\pi^{-1}\int |g|^2=\sum_{l\ge2}|g_l|^2/(l+1),
+\]
+with $\eta=\|g\|_\infty$ small. The area constraint sets the denominator. Rotation invariance diagonalizes the quadratic form. Since the mode above has $g_l=p\varepsilon$, the quadratic deficit is at least $.2 A$.
+
+For completeness the remainder is $O_n(\eta A)$ uniformly over such maps. Write $h=|f'|^2-1$. Its linear and quadratic parts are $2\Re g$ and $|g|^2-A$. The remaining $L^1$ norm is $O(\eta A)$ by the exact denominator. Also $\|h\|_2=O(\sqrt A)$, $\|h-2\Re g\|_2=O(\eta\sqrt A)$ and $\|h\|_\infty=O(\eta)$. Expand the finite trace product $\operatorname{Tr}[(G(1+h))^s]$. A single insertion uses the bounded diagonal of $G^s$. Two insertions use $\|Gh\|_{\rm HS}^2=\int G^2(x,x)|h(x)|^2dx$ and the trace ideal inequality. Additional insertions cost $O(\eta)$ in operator norm. These same estimates give continuity of the quadratic form for the Fourier truncations. Taking $\eta$ small proves strictness unless $g=0$.
+\end{document}

@@ -1,0 +1,757 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{126762}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} SPECTRAL THEORY \quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\sffamily\small 25 December 2026}
+\fancyfoot[L]{\small Prepared for Lotfi Hermi \quad\textit{Independent review pending}}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} Sign changes in inverse ball trace formulas\par}\medskip
+The lowest column of the inverse trace triangle takes both signs
+infinitely often in dimensions two, three and four. We give a candidate
+computer-assisted proof. Two complex roots in the Bessel order variable
+collide. A cancellation at that collision would be necessary for a large
+Taylor radius. Three auxiliary evaluations rule it out. Positivity of
+the top Jacobi eigenvector then leads to a sign criterion.
+
+\textbf{Scope.} We locate the nearest singularities and treat both parities. Section 14 uses their phases to disprove the all-order dilation criterion for local optimality on the disc. Section 15 gives an explicit order, and Section 16 explains two further singularities on the real axis. Mathematical review and priority assessment are pending.
+
+\section{The trace triangle}
+For the unit ball in dimension $d=2,3,4$ write $Z_d(s)=T_s(B)$ for the
+trace of the inverse $s$th power of the positive Dirichlet Laplacian,
+$s>d/2$ integral. The spectrum consists of $j_{\nu,k}^2$ with
+$\nu=l+d/2-1$, $l\ge0$, and multiplicity $m(\nu)=2,2\nu,\nu^2$
+respectively. At $\nu=0$ in the disc count one copy. The Bessel product
+and its logarithmic derivative give the Rayleigh recurrence
+\[
+ \sigma_s(\nu)=\sum_k j_{\nu,k}^{-2s},\qquad
+ \sigma_1=\frac1{4(\nu+1)},\qquad
+ (\nu+s)\sigma_s=\sum_{i=1}^{s-1}\sigma_i\sigma_{s-i}\quad(s\ge2).
+\]
+In $4^s\sigma_s$, the pole at $-1$ has order $s$ and top coefficient
+one, by induction. All other poles are at $-k$ with order at most
+$\lfloor s/k\rfloor$ by the same recurrence. Since
+$m(\nu)\sigma_s(\nu)=O(\nu^{d-1-2s})$, the simple residues sum to zero.
+Summing the partial fractions over orders gives
+\[
+ 4^s Z_d(s)=a_{s0}+\sum_{j=2}^s A_{sj}h_j\zeta(j),\qquad
+ h_j=\begin{cases}2^j-1&d=3,\\1&d=2,4.\end{cases}
+\]
+Indeed the simple poles telescope and higher powers sum on an integer
+or half-integer lattice, with rational endpoint corrections.
+All coefficients are rational and $A_{ss}=m(-1)\ne0$.
+The inverse is formal and requires no independence hypothesis.
+In dimension four the value at order two stays in the constant.
+For classical background see the \href{https://dlmf.nist.gov/10.21}{DLMF, Sec.~10.21},
+\href{https://bib-pubdb1.desy.de/record/580113/files/8606231.pdf}{Steiner, DESY 86-048}
+and \href{https://arxiv.org/abs/1812.00459}{Ashbaugh et al.} on spectral representations.
+\section{One formula for all columns}
+
+Set $Y_j=\zeta(j)$ for even dimension and $Y_j=(2^j-1)\zeta(j)$ for odd dimension. Write $A_{sj}$ for the formal coefficient of $Y_j$ in $4^s Z_d(s)$ and $m$ for the multiplicity polynomial in Section 1. The exceptional disc mode affects only the constant. Put
+\[
+ F_k(e,w)=(1-k+e)_k\,{}_0F_1(;1-k+e;-w).
+\]
+Cancel common factors termwise before setting $e=0$. At $w=0$ the linear coefficient in $e$ is $(-1)^{k-1}(k-1)!$. Hence a unique formal root $e=E_k(w)$ passes through zero. At $e=0$ the first surviving term is $(-w)^k/k!$, so
+\[
+ E_k(w)=\frac{w^k}{k!(k-1)!}+O(w^{k+1}).
+\]
+For $s>d/2$, $j\ge2$ we obtain
+\[
+ A_{sj}=[w^s]\sum_{k\le s/j} w E_k'(w)\,m(E_k(w)-k)\, E_k(w)^{j-1}.
+\]
+Indeed $-w\partial_w\log F_k$ generates $4^s\sigma_s(e-k)$ by the Bessel product, equivalently by the Rayleigh recurrence. Factor $F_k=(e-E_k)U$ with $U$ a formal unit. Its unit factor contributes no negative powers of $e$. The remaining term is $w E_k'/(e-E_k)$. After multiplying by $m(e-k)$, polynomial division permits replacing the numerator's multiplicity by $m(E_k-k)$ modulo regular terms. Expand first in $w$, then extract $e^{-j}$, and sum over poles as in Section 1. This includes the lower half of the table.
+
+For each column $s$ write $B_{ns}=(A^{-1})_{ns}$ using only the
+square block indexed by integers strictly above $d/2$. The central
+question is how the signs vary as $n$ grows at fixed $s$.
+\section{The collision (computer-assisted)}
+
+Define
+\[
+ F(v,w)=\sum_{j\ge0}\frac{(-w)^j}{j!\Gamma(v+j+1)}.
+\]
+Let $v_k(w)=-k+E_k(w)$ be the root of $F$ issuing from $-k$. These are the shifts in Section 2. The following rounded numbers locate a solution of $F(a,b)=F_v(a,b)=F(u-1,b)=0$:
+\[
+\begin{aligned} a&=-2.699228273870283-0.054177265982485i,\\ b&=-0.5810024023070445+0.8099128141052345i,\\ u&=-0.1777546927431875+0.9107360057591117i .\end{aligned}
+\]
+Along $w=tb$, $0\le t\le1$, the first branch remains simple and ends at $u-1$. The second and third branches remain simple until their common endpoint $a$. There $F_{vv}F_w\ne0$. In particular the collision is a square-root branch point in the \textbf{order} variable. Simplicity of nonzero Bessel zeros in the argument variable does not exclude it. The endpoint satisfies
+\[
+ \big||u|-0.92792068787062\big|<10^{-14},\qquad
+ |\arg(u)/\pi-0.56135542664517|<10^{-14}.
+\]
+
+\textbf{Verification.} Run \path{python/check_zeta_collision.py} with python-flint. It uses $G=\Gamma(v+5)F$, evaluated by starting at orders $v+4,v+5$ and applying $F(v)=(v+1)F(v+1)-wF(v+2)$ four times. All order boxes lie in $\Re v>-5$. The identity $F_w=-F(v+1)$ supplies the transverse derivatives. The series arithmetic retains coefficients through degree two in the order increment.
+
+\par\noindent$\bullet$\enspace For the three equations with $G$ in place of $F$, use the inverse central Jacobian as a fixed Newton preconditioner. In the complex sup norm the residual after preconditioning is below $2\cdot10^{-17}$ and the derivative norm below $3\cdot10^{-12}$ on the polydisc of radius $2^{-47}$ at the decimal centers in the checker. Thus a contraction gives the solution. At the first root both partial derivatives are nonzero.
+\par\noindent$\bullet$\enspace Each path segment uses the same contraction test in one variable. At a center $c$ and initial parameter $t$, freeze $V=G_v(c,tb)$. On radius $r$ and parameter step $h$, the derivative bound for $v-G(v,w)/V$ is $(r\sup|G_{vv}|+h|b|\sup|G_{vw}|)/|V|$. The residual at the center plus this bound times $r$ is below $r$ throughout. The previous root enclosure is inside the new disc. Newton iterates merely select centers, with the endpoint error bounded by the residual divided by one minus the contraction bound.
+\par\noindent$\bullet$\enspace For the last $2^{-32}$ of the path, the circle $|v-a|=2^{-13}$ encloses two zeros counting multiplicity. Taylor's formula bounds the difference from $G_{vv}(a,b)(v-a)^2/2$ by $2.6\cdot10^{-9}$ on the circle, against a modulus above $3.5\cdot10^{-8}$. Apply Rouché. Both tracked branches enter this disc. The checker also bounds the derivative of the preconditioned fixed point map for $(G,G_v)$ by less than one on the convex product box, excluding another double root there.
+
+\section{A real-axis lemma}
+
+For $d=2,3,4$, fix an inverse column $s>d/2$ and write $P(z)=\sum_{n\ge s} B_{ns}z^n$ in the notation of Section 2. Then \textbf{$P$ is analytic near zero and continues along the real interval $0<z<1$}. Consequently if its Taylor radius is less than one, its coefficients have infinitely many positive and infinitely many negative terms.
+
+Here is the argument. Set $Q=P/z$, let $m$ be the multiplicity polynomial and put $z=E_1(w)$. The forward triangle applied to its inverse column gives
+\[
+ w^{s-1}=\sum_{k\ge1}v_k'(w)m(v_k(w))Q(E_k(w)). \tag{1}
+\]
+Near zero this is initially formal. For bounded $|w|\le W$ and large $k$, on $|e|=1/4$ compare $F(-k+e,w)$ with $1/\Gamma(1-k+e)$. Their ratio differs from one by $O_W(1/k)$ since the first denominator factor in the hypergeometric expansion has modulus at least $k-5/4$ and the remaining factors have modulus at least $1/4$. Thus one root is inside. Multiplying the ratio by $e$ at that root, terms with $j<k$ give $e(1+O_W(1/k))$ and those with $j\ge k$ give $O_W((4|w|)^k/k!)$ by cancellation of the factor $e$. This also holds at $e=0$ by continuation. Hence the shifts and their derivatives have factorially small tails on smaller compact sets by Cauchy's estimate.
+
+Since $E_1'(0)=1$, substitute the local inverse $w=X(z)$ and solve (1) for $Q(z)$. On a small closed disc of radius $\rho$, all other arguments are $O(\rho^2)$ and the sum of absolute multiplier bounds of the other terms is $O(\rho)$, using $E_k=O(w^k)$ and the tail estimate. The resulting affine map contracts in the supremum norm on continuous functions holomorphic inside. Its Taylor coefficients agree by triangular uniqueness.
+
+For $w>0$ use the half-line Jacobi matrix with diagonal $-1,-2,\ldots$ and off-diagonals $\sqrt w$. It has compact resolvent. The square-summable solution at infinity has components $w^{j/2}F(v+j,w)$ for $j\ge1$ by the recurrence and factorial decay. The boundary equation is $F(v,w)=0$. The solution is nonzero by the large-positive-order series and is unique up to scale by the constant discrete Wronskian. Eigenvalues are simple by the first-row recurrence and real analytic locally in $w>0$ by simple eigenvalue perturbation. The ordered eigenvalues are therefore the branches $v_k$. Deleting the first coordinate gives the same operator shifted down by one. Strict interlacing yields
+\[
+ v_{k+1}<v_k-1,\qquad E_{k+1}<E_k .
+\]
+Indeed equality would give a common eigenvalue with the compression, impossible by the boundary recurrence (two consecutive entries of the decaying solution would vanish). The large-$k$ roots above keep their indexing by continuation from zero uniformly on bounded real intervals. Thus $E_k\downarrow0$. The top eigenvector can be taken strictly positive by the Rayleigh principle and irreducibility. Differentiation gives $E_1'>0$, and the first two coordinates alone show $E_1\to\infty$ as $w\to\infty$. Hence for each $0<z<1$ the other arguments in (1) lie in $[0,E_2(X(z))]$ strictly below $z$, and $m(z-1)\ne0$. At any first obstruction below 1, these arguments stay in a compact portion already covered. The factorial tail gives normal convergence there. Solving (1) continues $Q$ past the obstruction.
+
+Finally, eventual one-sidedness after changing sign and subtracting a polynomial would force a positive-real singularity at any finite Taylor radius by Pringsheim's theorem. This proves the sign implication for the full column. It does not isolate the odd subsequence.
+
+\section{Noncancellation and the sign theorem}
+
+\textbf{Claim.} For $(d,s)=(2,2),(3,2),(4,3)$, the full column $B_{ns}$ in the formal inverse has infinitely many positive and infinitely many negative entries. In fact $\limsup_n |B_{ns}|^{1/n}\ge100/93$. This concerns the normalized columns, with both even and odd indices included. The final sections sharpen this preliminary result.
+
+\section{Why the two roots cannot cancel}
+
+Use the notation of Sections 3 and 4. Assume for contradiction that $P(z)=\sum B_{ns}z^n$ has radius greater than $0.93$. Then $Q=P/z$ is analytic throughout the closed disc of that radius. In
+\[
+ w^{s-1}=\sum_{k\ge1}v_k'(w)m(v_k(w))Q(v_k(w)+k) \tag{1}
+\]
+continue along the segment from zero to the certified $b$. Here $m(v)=2,2v,v^2$ respectively. The interval checks below keep every argument inside the disc. The terms from $k\ge4$ converge normally near the segment. The first root stays simple. At $b$ the second and third roots meet at $a$, with opposite nonzero square-root coefficients. Multiply by $\sqrt{w-b}$ and take the limit along the segment. Since $m(a)\ne0$, (1) requires
+\[
+ Q(a+2)=Q(a+3).
+\]
+We show that the imaginary parts differ by more than $1/10$. This contradiction bounds the radius by $0.93$. The real-axis lemma in Sections 3 and 4 and Pringsheim's theorem now give the claim.
+
+\section{Bounds for the infinite sum}
+
+Let $e=v+k$. Multiply the series for $F(v,w)$ by $e\Gamma(1-k+e)$ with the removable singularity filled in. For $|e|\le1/10$, $|w|\le W$, terms before index $k$ give $e(1+R)$ and the remaining terms give $S$. Put
+\[
+ t_0=1,\quad t_j=t_{j-1}\frac W{j(k-j-1/10)}\quad(1\le j<k),\]
+\[
+ L_k=\sum_{j=1}^{k-1}t_j,\quad
+ \beta_k=\frac{t_{k-1}W/k}{(1-W/(0.9(k+1)))(1-L_k)}.
+\]
+Then $|R|\le L_k$ and $|S|\le(1-L_k)\beta_k$ by cancelling the factor $e$ and bounding the tail geometrically. When $L_k<1$ and $\beta_k<0.1$, Rouché gives one simple root with $|E_k|\le\beta_k$. The $L_k$ decrease in $k$ in the ranges below. Indeed the first $k-1$ terms shrink by at least the factor $(k-1.1)/(k-.1)$, and the new last term is bounded by $t_{k-1}\,W/[k(k-.1)]$. Thus $\beta_{k+1}/\beta_k\le W/((k+1)(k-.1))$.
+
+\begin{center}\small\begin{tabular}{@{}llll@{}}\toprule
+ $W$  &  initial $k$  &  upper bound on $\beta_k$  &  upper bound on subsequent ratio \\\midrule
+1.01 & 4 & .022 & .052\\
+.5 & 4 & .001 & .026\\
+.2 & 2 & .032 & .075\\
+.2 & 3 & .001 & .018\\
+\bottomrule\end{tabular}\end{center}
+
+The first line handles the collision path using Cauchy's derivative estimate on $|w|\le1$. In all lines $E_k$ vanishes to order at least $k$, so also $|E_k(w)|\le\beta_k(|w|/W)^k$.
+
+\section{A local bound that does not assume knowledge of the coefficients}
+
+Write $w=X(z)$ for the inverse of $E_1$ at zero. On $|z|\le.13$, $|w|\le.16$ the equation for the first root is
+\[
+ z-w+\sum_{j\ge2}\frac{(-w)^j}{j!(1+z)_{j-1}}=0.
+\]
+The sum is bounded by $.16^2/(2\cdot.87)/(1-.16/(3\cdot1.87))<.016$. Rouché gives a unique $X$ with $|X-z|<.016$. Hence $|X|<.12$, $|X'|<1.54$ on $|z|\le.1$. Use (1) after substitution and multiplication by $X'$ as a germ identity, then continue on that small disc using the last two rows of the table.
+
+Let $M=\sup_{|z|\le.1}|Q(z)|$. By Schwarz, $|Q(e)|\le10M|e|$ there. Since $|m(z-1)|\ge.81$ and $|m(v_k)|\le(k+.1)^2$ for $k\ge2$, Cauchy at distance $.08$ gives
+\[
+ M\le\frac{1.54}{.81}\left(.12+\frac{10M}{.08}
+ \sum_{k\ge2}(k+.1)^2\beta_k^2(.6)^k\right)<.23+.40M.
+\]
+For the last sum use $.032$ at 2 and $.001(.018)^{k-3}$ thereafter. Thus $M<1$. For $|z|\le.05$, truncating $Q$ after $z^{25}$ costs at most $2^{-25}$ by Cauchy. At $|w|\le.41$ the entire error from dropping $k\ge4$ in (1) is bounded by
+\[
+ \frac{10}{.09}\sum_{k\ge4}(k+.1)^2\big(.001(.026)^{k-4}\big)^2<.003.
+\]
+
+\section{Interval evaluation of the jump}
+
+Run \path{python3 python/check_zeta_jump.py} with python-flint. It repeats the collision enclosure and Rouché pair test. The path tracker now requires $|v_k+k|<.93$ on every segment for $k=1,2,3$, up to the final pair disc for $k=2,3$. There $|a+k|+2^{-13}<.93$ by the collision enclosure. The checker uses the same contraction argument as in Sections 3 and 4.
+
+To evaluate $Q(z)$ solve $F(z-1,w)=0$ for $w$ by interval contraction. Track the first three roots along the straight segment to this $w$. Identify the first with $z-1$ by checking that both lie in a disc of radius $10^{-6}$ whose complex derivative enclosure excludes zero. Convexity of the derivative enclosure gives injectivity there by integration along line segments. Solve (1) for $Q(z)$, using implicit derivatives $v'_k=-F_w/F_v$ and the error bounds above. Only the first evaluation needs a recursive call.
+
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+ target  &  approximate $w$  &  second argument \\\midrule
+ $a+2$  &  $-.405696-.00001446i$  &  $z_* \simeq .300566+.054164i$ \\
+ $z_*$  &  $.342499+.069454i$  &  modulus below $.05$ \\
+ $a+3$  &  $.342762-.069482i$  &  modulus below $.05$ \\
+\bottomrule\end{tabular}\end{center}
+
+All third arguments have modulus below $.05$. The checker obtains the following outward rounded enclosures for $\Im(Q(a+2)-Q(a+3))$ under the radius assumption.
+
+\begin{center}\small\begin{tabular}{@{}ll@{}}\toprule
+ dimension  &  enclosure \\\midrule
+2 &  $[.15,.17]$ \\
+3 &  $[-.23,-.17]$ \\
+4 &  $[.23,.37]$ \\
+\bottomrule\end{tabular}\end{center}
+
+This proves the contradiction without assuming the Padé estimates are accurate or that this collision is the nearest singularity. The proof depends on the real-axis argument and finite interval verification. Independent review is pending.
+
+\section{Signs along fixed diagonals}
+The grid of inverse coefficients exhibits two different limits. For
+a fixed distance $r$ below the leading trace, the sign eventually agrees
+with that of the leading coefficient. For the first available trace the
+sign changes infinitely often. Here is a direct proof of the first statement.
+
+Let $X$ be the local compositional inverse of $E_1$. In the identity
+(1) for column $s$, $Q$ starts at degree $s-1$. Every term with
+$k\ge2$ starts at degree at least $2s-1$. Substituting $w=X(z)$ gives,
+for $0\le r<s$,
+\[
+ B_{s+r,s}=[z^r]\left(\frac{X(z)}z\right)^s
+ \frac{zX'(z)}{X(z)m(z-1)}.
+\]
+Since $X(z)=z+z^2/2+O(z^3)$, the right side is a polynomial
+in $s$ with leading term $s^r/(2^r r!m(-1))$. Thus a sequence of
+wrong signs at increasing orders must move arbitrarily far from the
+leading trace.
+
+The preliminary radius bound alone does not give the nearest pair or separate parities. The experiment
+in \path{python/check_zeta_order_branch.py} compares the pair's predicted
+oscillations with independent later coefficients. It is separate from
+the interval proof.
+
+\paragraph{Literature.}
+For the Jacobi operator see
+\href{https://arxiv.org/pdf/1201.1743\#page=28}{\v Stampach and \v S\v tov\'i\v cek, Sec.~4.3}.
+For the positive-axis singularity theorem see
+\href{https://algo.inria.fr/flajolet/Teach/fascII.pdf}{Flajolet, Sec.~IV.3}.
+\clearpage
+\section{The nearest pair and the two parities}
+
+\textbf{Proposed theorem.} In each case of Section 5, $P$ has radius
+$r=|u|\approx0.92792068787062$. Its only singularities on this circle
+are $u,\bar u$. For a nonzero constant $A$ specified below,
+\[
+ B_{ns}=2\Re(Au^{-n})\,4^{-n}\binom{2n}{n}
+             +O(r^{-n}n^{-3/2}).
+\]
+Within the odd indices and separately within the even indices, each sign has lower relative density at least $1/4$. The new global certificate is
+\path{python/check_zeta_radius.py}. We use the earlier collision and
+jump checks as well.
+
+\subsection*{Two identities replace the tracking of two roots}
+For $v_k=-k+E_k(w)$ we have as germs
+\[
+ \sum E_k=w,\qquad \sum (v_k^2-k^2)=-2w.
+\]
+Indeed truncate $\;{}_0F_1(;v+1;-w)$ at degree $M$ in $w$ and multiply
+by $(1+v)_M$. The monic polynomial has roots $v_k$ modulo $w^{M+1}$
+for $k\le M$, by simple-root lifting. Divide back and take the formal
+logarithm. Its coefficients of $v^{-1},v^{-2}$ at infinity are $-w,w$
+for $M\ge2$, by direct expansion. The logarithm of the quotient of
+products gives the two sums with factors $-1,-1/2$. This proves the
+identities coefficientwise. Section 7 gives normal convergence near zero.
+
+Put $w=X(z)$, so $v_1=z-1$, and abbreviate $e_k=E_k(X(z))$. Set
+\begin{align*}
+ L(z)&=w-z-\sum_{k\ge4}e_k,\\
+ D(z)&=1+6(w-z)-2z^2-L(z)^2
+        +\sum_{k\ge4}\big((4k-10)e_k-2e_k^2\big).
+\end{align*}
+The identities give $v_2+v_3=-5+L$ and $(v_2-v_3)^2=D$.
+With the square root equal to one at zero,
+\[
+ e_2=(L+\sqrt D-1)/2,\qquad e_3=(L-\sqrt D+1)/2 .
+\]
+These formulas continue the germs even through a meeting of the first
+and second roots in the original variable.
+
+\subsection*{Bounds for the higher roots}
+For $|w|\le1.36$ the majorants in Section 7 give bounds $.005,.00018,
+.0000052$ at $k=5,6,7$ and successive ratios below $.025$ from 7 on.
+Thus truncating the two sums after 6 costs less than $.000006$ and
+$.00012$, respectively.
+
+For $k=4$, compare $1+R$ from Section 7 with
+$1+w/3+w^2/12+w^3/36$. The absolute difference is below $.045$
+by summing the differences of the majorants $t_j$ at $|e|=.1$ and
+at zero for $j=1,2,3$ (the reciprocal factors have nonnegative Taylor
+coefficients in $e$). Completing the square in $\Re w$ bounds
+$\Re(1+w/3+w^2/12)$ below by $1-1/6-1.36^2/12$.
+Thus $\Re(1+R)>.56$, while $|S|<.042$. Rouché on $|e|=.1$
+gives one simple root. All the required higher roots are analytic.
+
+\section{Certifying the inverse and discriminant}
+
+Let $R_0=.94$, $\eta=.00004$ and $X_0$ be the degree-128 truncation
+of the formal inverse of $E_1$. Write $G(v,w)=\Gamma(v+5)F(v,w)$.
+We verify for $|z|\le R_0,\ |h|\le\eta$
+\[
+ |X_0|+\eta<1.36,\quad
+ \Re G_w(z-1,X_0(z)+h)<-1/2,\quad
+ |G(z-1,X_0(z))|<.000012 .
+\]
+The equation $G(z-1,w)=0$ has exactly one solution in
+$|w-X_0(z)|<\eta$. Indeed its difference from the central value,
+divided by $w-X_0(z)$, has real part below $-1/2$ by integration
+along a segment. Apply Rouché and the implicit function theorem.
+The solution is the germ $X$ at zero. The check $|X_0(u)-b|<\eta$
+gives $X(u)=b$.
+
+The first two bounds extend from the boundary by the maximum principle
+for each fixed $h$. For the residual, truncate the series for
+$G(z-1,X_0)$ through $j=18$ and multiply by
+$\prod_{j=4}^{17}(1+z/j)$ to obtain a polynomial. The sum of absolute
+coefficients weighted by $R_0^i$, divided by
+$\prod_{j=4}^{17}(1-R_0/j)$, is below $.000011$. The omitted tail
+is below $10^{-8}$ even by summing $1.36^j/j!$ for $j\ge19$,
+since the remaining denominator contains $\prod_{i=4}^{j-1}(z+i)$.
+
+Continue the two root sums in $w$ along the segment of Section 3 to
+$b$. There $v_1=u-1$ and $v_2=v_3=a$. Hence $D(u)=0$ and
+$L(u)=2a+5$. Conjugation gives the other zero.
+Put $q(z)=(1-z/u)(1-z/\bar u)$. The quotient $D/q$ is analytic,
+including at those points. The boundary tests are
+\begin{align*}
+ |L|<.69,\quad |D/q-1|<.85 &\qquad (|z|=.94),\\
+ |D|<.2\quad\text{or}\quad |\sqrt D-1|<1.12 &\qquad (|z|=r).
+\end{align*}
+The first two inequalities extend to the whole disc. Thus $D$
+has exactly two simple zeros there and $|\arg(D/q)|\le\arcsin(.85)$.
+For $|z|<r$, $|\arg q|\le\max(\arg u,\pi-\arg u)$.
+Indeed on $z=r e^{it}$ one has $q=2e^{it}(\cos t-\cos(\arg u))$.
+Add the arguments of its two linear factors, each with positive real
+part inside, and apply the harmonic maximum principle. The limiting
+arguments at the zeros lie between their one-sided boundary limits.
+The two bounds sum to less than $\pi$, so the principal square root
+continues the desired germ. When $|D|<.2$,
+$|\sqrt D-1|^2\le1+|D|<1.2$. In particular $|e_2|,|e_3|<.905$
+on the radius-$r$ circle.
+
+\subsection*{Interval details}
+The checker covers upper semicircles by arcs with midpoint $c$ and
+half arc length $h$. Reflection covers the rest. It encloses $X$ by
+the disc about $X_0(c)$ of radius
+$\eta+h(|X_0'(c)|+25h)$, using the verified coefficient bound
+$\sum_i |[z^i]X_0''|R_0^i<25$.
+For $k=4,5,6$ start with the root bounds above. With
+$t_0=1$, $t_j=t_{j-1}w/(j(k-j-e))$ for $j<k$, substitute the current
+enclosure into the right side of the exact identity
+\[
+ e=\frac{wt_{k-1}}{k\sum_{j=0}^{k-1}t_j}
+ {}_1F_2(1;k+1,1+e;-w).
+\]
+This is the cleared root equation. Each substitution encloses the same
+root. No convergence assumption for the iteration is needed.
+The certificate used 1024 arcs for the inverse, 697 for the quotient
+and 512 for the inner circle. All comparisons use outward enclosures.
+
+\section{From the discriminant to the coefficients}
+
+By the maximum principle and Schwarz's lemma the arguments $e_k(z)$
+for $k\ge2$ satisfy $|e_k(z)|\le(.905/r)|z|$ inside $|z|<r$.
+Substitute $w=X(z)$ into (1) and multiply by $X'(z)$ to get
+\[
+ m(z-1)Q(z)=X^{s-1}X'-\sum_{k\ge2}e_k'(z)m(e_k-k)Q(e_k(z)).
+\]
+This germ identity avoids division by $X'$. Since $m(z-1)$ has no
+zero in the disc, it extends $Q$ to $|z|<r$ by increasing radii
+geometrically. The factorial tail converges normally on compact sets
+by Cauchy estimates. The same equation gives continuation to a slightly
+larger disc cut radially outwards at $u,\bar u$. Indeed the arguments
+stay strictly inside the original disc by continuity on both banks
+near each branch point and compactness elsewhere.
+
+The jump evaluation of Section 9 now applies unconditionally. Only
+the three auxiliary paths are needed for it, and their arguments
+are certified below $.85<r$. Let $\gamma$ be the coefficient of
+$\sqrt{1-z/u}$ in the expansion of $e_2$ at $u$ on this sheet.
+It is nonzero since $D$ has a simple zero. The coefficient for $e_3$
+is $-\gamma$. Therefore the coefficient of $(1-z/u)^{-1/2}$ in $P$
+is
+\[
+ A=\frac{\gamma m(a)}{2m(u-1)}
+       \big(Q(a+2)-Q(a+3)\big)\ne0 .
+\]
+Conjugation supplies the other amplitude. There are no other
+singularities on the circle. The convergent local expansions in the
+square root, followed by the transfer theorem for finitely many
+singularities (Flajolet and Sedgewick, \emph{Analytic Combinatorics},
+Theorem VI.5), give the asserted formula. After the inverse square
+root, the next nonanalytic exponent is at least $1/2$.
+
+Finally let $\theta=\arg u$. On each progression $n=n_0+hj$ with
+$e^{2ih\theta}\ne1$, the cosines $\cos(\arg A-n\theta)$ have limiting
+mean zero and mean square $1/2$ by geometric summation. The mean
+absolute value is at least the mean square, so the positive and negative
+parts each have lower limiting mean at least $1/4$. Thus each sign
+recurs infinitely often bounded away from zero. The error is smaller
+by a factor $O(1/n)$ on these subsequences. The certified angle works
+for $h=2$, proving both parity assertions without any irrationality
+assumption. More precisely, normalize the coefficients by the positive
+factor $2|A|r^{-n}4^{-n}\binom{2n}{n}$. The result is the cosine plus
+$O(1/n)$. For any $\delta>0$ the positive part of the cosine is at most
+$\delta$ plus the indicator that it exceeds $\delta$. Except for finitely
+many indices that indicator forces a positive coefficient. The lower
+relative density is thus at least $1/4-\delta$. Let $\delta$ decrease
+to zero and apply the same argument to the negative part.
+
+\paragraph{Verification status.}
+The global argument is a new computer-assisted draft. The earlier
+real-axis and local collision arguments have been cross-checked
+separately. Independent review of the global enclosures and transfer
+step is still needed.
+\clearpage
+\section{The dilation test eventually fails}
+
+On the unit disc let $T_s$ be the inverse Dirichlet traces and
+$F_n$ the affine formula with coefficients $4^s B_{ns}$.
+Consider the two signed quantities
+\[
+ D_n=\sum_{s=2}^n 4^s B_{ns}sT_s,\qquad
+ W_{n,p}=\sum_{s=2}^n 4^s B_{ns}\delta_s(p-1)/p .
+\]
+Here $\delta_s(p-1)$ is the coefficient of $\varepsilon^2$ in the
+trace deficit for the area-preserving conformal deformation
+$(z+\varepsilon z^p)/\sqrt{1+p\varepsilon^2}$.
+Moving a small area fraction $x$ into a separate disc gives deficit
+$xD_n+O_n(x^2)$, by scaling. The smooth perturbation gives deficit
+$p\varepsilon^2 W_{n,p}+O_{n,p}(\varepsilon^3)$.
+
+\textbf{Proposed theorem (computer-assisted).}
+Among odd orders, a set of lower relative density at least $2\cdot10^{-12}$
+satisfies simultaneously
+\[
+ D_n>0,\qquad W_{n,p}<0\quad(100\le p\le1000).
+\]
+Thus the disc beats a split into two sufficiently unequal discs but loses to
+arbitrarily small smooth perturbations in each of 901 modes.
+This disproves the proposed all-order extension of the equivalence
+through order 125 in Section 17 of the companion paper
+\emph{Quadratic trace bounds for integer zeta values}.
+The argument does not locate the first failure.
+
+\subsection*{A common asymptotic for weighted columns}
+Write $Q_s=P_s/z$ for column $s$ in dimension two and
+$J_s=Q_s(a+2)-Q_s(a+3)$. For real $|y_s|\le4^ssT_s$ define
+$J(y)=\sum_{s\ge2} y_s J_s$.
+Then Section 13 gives
+\[
+ \sum_{s=2}^n B_{ns}y_s
+ =2\Re\big(K J(y)u^{-n}\big)4^{-n}\binom{2n}{n}
+       +O_y(r^{-n}n^{-3/2}),\qquad K=\gamma/2\ne0 .
+\]
+Indeed replace $w^{s-1}$ in (1) by $\sum y_s w^{s-1}$.
+This sum is analytic past $|w|=1.36$ since
+$T_s\le T_2(5.78)^{2-s}$ by the first disc eigenvalue bound.
+The germ contraction and continuation of Section 13 apply with this
+right side, including on the slit extension where $|X|<1.36$.
+The local solutions sum normally by the bounded inverse of the
+contraction, and the same holds on each compact set reached by
+finitely many continuations using the strict contraction of the
+arguments. Equivalently one may evaluate the linear combination
+on the three paths of Section 9 using the summable bounds below.
+The square-root coefficient is common apart from the jump because
+$m=2$ is constant. This argument uses no uniform summation of
+asymptotic error terms.
+
+\subsection*{Why one trace controls the phase}
+Put $J_D=J((4^ssT_s)_s)$ and $Z_s=J_s/J_D$.
+The numerical inequalities proved below are
+\[
+ |J_D|>.37,\quad |Z_2|<.5,\quad 8\Im Z_2>.0002,
+ \quad \sum_{s\ge3}s^24^sT_{s-1}|\Im Z_s|<.00130 .
+\]
+The last sum with $|Z_s|$ instead is below 9.
+The following bounds come from Sections 12 and 16 of the companion
+paper. Put $A_s=p^2\operatorname{Tr}(G^s r^{2p-2})$ for the disc
+Green operator $G$, using $r$ here for radial distance. Then
+\[
+ sA_s\le L_s:=spT_s-\delta_s(p-1)\le s^2 A_s,\qquad
+ A_2=\frac{p(H_{p+1}-3/2)}{4(p^2-1)}.
+\]
+Here $H_j$ denotes a harmonic number. The two bounds retain or bound
+the mixed subtraction by weighted arithmetic--geometric means.
+For $s\ge3$ the radial estimate $|rR'|\le\sqrt{2\lambda}$ holds
+all the way to the origin by the turning point argument there.
+Thus $|R(r)|\le\sqrt{2\lambda}\log(1/r)$, whence
+\[
+ A_s\le 2p^2 T_{s-1}\int_0^1 r^{2p-1}\log^2(1/r)\,dr
+       =T_{s-1}/(2p).
+\]
+Luttinger's inequality gives $\delta_s\ge0$, so both choices of
+weights satisfy the required growth bound.
+The ratio of the amplitude for $W_{n,p}$ to that for $D_n$ is
+$R_p=1-\sum_{s\ge2}4^s L_s Z_s/p$.
+Since $H_{101}>5.18$, for $100\le p\le1000$ we get
+\[
+ -\Im R_p>
+ \frac{.0002(5.18-1.5)}{p^2-1}-\frac{.00130}{2p^2}
+ >8.6\cdot10^{-11}.
+\]
+Also $|R_p|\le1+16(2T_2)|Z_2|+9/(2p^2)<2$.
+This fixed sign comes from the logarithmic boundary correction to
+the second trace, even though the two amplitudes are nearly parallel.
+
+\subsection*{Rotation without an irrationality assumption}
+Take $t_n=\arg(KJ_D)-n\arg u$ modulo $2\pi$. On the closed arc
+\[
+ t_n=-\pi/2+x,\qquad 10^{-11}\le x\le3\cdot10^{-11},
+\]
+we have $\cos t_n>0$ and
+$\Re(R_pe^{it_n})=\Re R_p\sin x+\Im R_p\cos x<0$
+with uniform margins. The asymptotic errors are negligible for all
+sufficiently large $n$ since there are only finitely many modes.
+On odd indices the rotation number up to sign is $\alpha=\arg u/\pi$.
+If irrational, equidistribution gives the relative frequency
+$2\cdot10^{-11}/(2\pi)$. If rational with reduced denominator $q$,
+the equally spaced orbit gives at least this frequency minus $1/q$.
+In fact $q>10^{12}$: the checker verifies for the reduced fraction
+\[
+ A/B=489840637806778937/872603371333222850
+ \qquad\text{that}\qquad |B\alpha-A|<10^{-12}.
+\]
+A different rational of denominator at most $10^{12}$ would violate
+this by integer separation. This proves the density bound.
+
+\clearpage
+\subsection*{Reproducing the enclosures}
+The key comparison is small, so we give intermediate bounds.
+The tests below use the full sums including the tails.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Quantity & Outward bounds used in the proof\\\midrule
+$J_D$ & $(-.02570,-.02568)+i(.37576,.37579)$\\
+$8\Im Z_2$ & $(.00020,.00022)$\\
+Weighted absolute imaginary sum from $s=3$ & below $.00130$\\
+Weighted absolute sum from $s=3$ & below $9$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \path{python/check_zeta_phase.py} in addition to the checks above.
+The Section 8 bound for column $s$ improves to
+$\sup_{|z|\le.1}|Q_s(z)|\le.12^{s-2}$ by scaling the inhomogeneous
+term. At arguments of modulus below $.05$ truncate after $z^{39}$,
+with error $\le2^{-39}(.12)^{s-2}$.
+Track the fourth root too on each auxiliary path. For $k\ge5$
+use Section 7 with $\beta_k\le.001(.026)^{k-4}$ at $W=.5$.
+By Schwarz and Cauchy the discarded part of (1) is bounded by
+\[
+ (.12)^{s-2}\frac{20}{.09}
+ \sum_{k\ge5}\beta_k^2(.82)^k<10^{-7}(.12)^{s-2}.
+\]
+On the middle and right paths $|v_1'|>.75$, $|v_2'|<.25$ at the
+evaluation points. On the left the respective bounds are $>7,<8$.
+Throughout these three endpoint evaluations $|v_3'|<.1$,
+$|v_4'|<.01$. Thus substituting in (1) bounds each of the middle and
+right values by $.41^{s-2}$, then the left by $2(.41)^{s-2}$.
+In particular $|J_s|\le10(.41)^{s-2}$.
+
+Compute through $s=40$ with the angular trace bounds of Section 17
+of the companion paper. For the unnormalized sums, all tails are
+bounded by summing $10s^2 4^s(.05)(5.78)^{3-s}(.41)^{s-2}$
+from 41 on. Twice the first term suffices and is below $10^{-14}$.
+Finally refine the Section 3 contraction at 512 bits inside its original
+uniqueness box, using radius $2^{-390}$ after four Newton steps.
+The preconditioned residual is below half this radius and the derivative
+norm below one half. Independent review of the estimates and analytic
+continuation remains pending.
+\clearpage
+\section{An explicit odd order}
+
+\textbf{Proposed example.} The simultaneous inequalities of Section 14 hold at
+\[
+ \boxed{n=10^{32}+528944866096479009.}
+\]
+The size is deliberate. It allows a short uniform error estimate
+without calculating any large inverse matrix. We make no minimality claim.
+
+\subsection*{Selecting the phase}
+Use the refined collision of Section 14. Subscripts on $G$ denote partial
+derivatives. Expanding the root equation twice at the double root gives
+\[
+ K=\frac12\sqrt{\frac{2u X'(u) G_w(a,b)}{G_{vv}(a,b)}},
+ \qquad X'(u)=-\frac{G_v(u-1,b)}{G_w(u-1,b)} .
+\]
+The principal sign follows by taking $z$ radially up to $u$ in the
+principal square root of Section 12. The argument bound there stays
+strictly below $\pi$. Write $A_D=KJ_D$. The interval check gives
+\[
+ .14<|A_D|<.15,\qquad
+ 1.9\cdot10^{-11}<\arg A_D+\pi/2-n\arg u\bmod 2\pi<2.1\cdot10^{-11},
+\]
+where the entire angle is reduced modulo $2\pi$.
+For the search, start at $10^{32}+1$ and add $2j$.
+Using the rational approximation $A/B$ of Section 14, inversion of
+$A$ modulo $B$ selects a grid point near the target rotation.
+Only the final direct angle enclosure is used in the proof.
+
+\paragraph{Arithmetic details.}
+Run \path{python/check_zeta_witness.py}. To sharpen $J_D$ evaluate
+the combined forcing through $s=54$. For $s>10$ use angular orders
+0 through 19. The omitted trace is at most $19^{2-2s}/(4(s-1))$
+by $\sigma_1(l)=1/(4(l+1))$, angular energy and integral comparison.
+For $|w|\le.41$ the forcing tail is below $10^{-25}$ since
+$|y_s|\le .8s(4/5.78)^{s-2}$.
+On $|z|\le.1$ the combined $Q$ is bounded by
+$\sum |y_s|(.12)^{s-2}<4$, so at $|z|<.05$ the error through
+$z^{53}$ is at most $2^{3-54}$.
+Retain roots through 6 in the three endpoint evaluations.
+For 5 and 6 the checker uses $\Gamma(v+8)F$ and a contraction
+of radius $10^{-18}$ inside the uniqueness disc of Section 7.
+Starting the tail in Section 14 at 7 gives less than $2\cdot10^{-14}$
+per unit local bound. Thus $2\cdot10^{-13}$ covers the combined
+forcing and root tails in (1).
+
+\subsection*{A finite coefficient bound}
+Here $P=zQ$ denotes either weighted series in Section 14, and
+$A$ denotes its leading amplitude, $A_D$ or $A_DR_p$.
+We show at the displayed order that
+\[
+ \left|r^n[z^n]P-2\Re(Ae^{-in\arg u})4^{-n}\binom{2n}n\right|
+ \le 10^{18}n^{-3/2}.
+\]
+Write $Y(w)=\sum y_sw^{s-1}$. We have $|Y|<1000$ on $|w|\le1.36$
+by the preceding geometric bound. The continuation equation is
+\[
+ Q(z)=X'(z)Y(X(z))/2-\sum_{k\ge2} e_k'(z)Q(e_k(z)).
+\]
+Inside $|z|\le r$ all arguments are bounded by $1.052|z|^2$
+by Schwarz with a double zero, since $.905/r^2<1.052$.
+The sum of their individual suprema is below 2 by Section 11.
+Writing $M(b)=\sup_{|z|\le b}|Q(z)|$, Cauchy's estimate gives
+\[
+ M(b)\le\frac{680+2M(1.052b^2)}{r-b}.
+\]
+Thus $M(.72)<10^8$ by stepping down through $.55,.32,.11,.02$
+from $.72$, starting with $M(.1)<4$.
+Likewise $M(.91)<10^{45}$: use $1.052b^2\le.96b$ for $b\le.91$
+until below $.72$ (at most six steps), with denominator above $.017$.
+
+Continue to $R=r(1+10^{-10})$ with the two radial cuts.
+On $|z|\le.929$ the bounds on $L,D/q$ in Section 12 give
+$|D|<8$, $|D'|<800$, $|L'|<70$ by Cauchy.
+Along each added radial segment $D$ varies by less than $8\cdot10^{-8}$.
+A continuous square root then changes by less than $.002$:
+if the starting modulus of $D$ is at most twice this variation bound,
+use the triangle inequality, otherwise integrate its derivative.
+Consequently the arguments remain below $.91$ on both banks.
+On the outer circle $|D|>.15\cdot10^{-20}$ from the factorization
+$D=q(D/q)$. The formula for $e_2,e_3$ and Cauchy for the other
+arguments therefore give $|P|<10^{62}$ there.
+
+Near $u$ put $z=u(1-t^2)$ and $H(t)=tP(z)$. This is analytic
+for $|t|\le.01$. Indeed $|\sqrt D|\le .02$ there by the factorization,
+$|L(z)-L(u)|<.007$, and $|a+2|<.702$, $|a+3|<.31$.
+Thus both sheet arguments have modulus below $.72$.
+Moreover $|D/t^2|>.15$ there, so $|te_2'|,|te_3'|<1000$.
+For $k\ge4$ the sum of derivative bounds is below 11 by Section 11
+and Cauchy at distance $.01$. Hence $|H|<10^{12}$ by the continuation
+equation, with $H(0)=A$. The conjugate chart has the same bounds.
+
+Subtract the two leading inverse square roots from $P$.
+At $z=u(1+x)$ on the cut the remaining jump has modulus at most
+$4\cdot10^{16}\sqrt{x}$: the two values have $t=\pm i\sqrt{x}$,
+the constant term after subtraction cancels, and the Taylor series
+of $H$ is bounded by Cauchy at $.01$.
+Deform the coefficient contour to the outer circle and the two cuts.
+The small circles at their tips vanish because the remainder is bounded.
+After multiplication by $r^n$ the outer cost is below
+$10^{63}(1+10^{-10})^{-n}$, and the two cuts cost at most
+\[
+ \frac{4\cdot10^{16}}{\pi}\int_0^{10^{-10}}
+ \sqrt{x}(1+x)^{-n-1}\,dx
+ \le\frac{4\cdot10^{16}}{\pi}\Gamma(3/2)(2/n)^{3/2}.
+\]
+This proves the asserted error. By the phase bounds and Section 14
+both real projections have magnitude above $10^{-12}$ with opposite
+signs. Since $4^{-n}\binom{2n}n\ge1/(2\sqrt n)$, the error is smaller
+than either main term. This proves the example.
+
+
+\clearpage
+\section{Two real endpoints and a root exchange}
+
+We now return to the first columns of Section 5. A numerical model
+suggested by Claude adds real endpoint terms to the dominant pair.
+We can justify the local terms without assuming that a contour can
+be pushed past the entire unit circle.
+
+\paragraph{The positive endpoint.}
+Let $R_d$ denote the value at $z=1$ of
+\[
+ Y_d(z)=X^{s-1}X'-\sum_{k\ge2}e_k'm(e_k-k)Q(e_k).
+\]
+This is analytic there by Section 4 since $0<e_k(1)<1$ for $k\ge2$.
+The check below gives $R_d>1$ in all three cases. Since
+$m(z-1)Q(z)=Y_d(z)$, the singularity of $P$ at 1 is removable in
+dimension two with value $R_2/2$, a simple pole in dimension three
+and a double pole in dimension four.
+
+\paragraph{Which root reaches the negative endpoint?}
+For $-1<z<0$ set $w=-t$. The order equation for $v=z-1$ becomes
+\[
+ f(z,t)=z+t+\sum_{j\ge2}\frac{t^j}{j!(1+z)_{j-1}}=0.
+\]
+For each $z$ there is exactly one $t=t(z)>0$ by strict monotonicity.
+It is real analytic and tends to zero at both ends. Indeed, writing
+$x=1+z$, we have $1\ge x+t+t^2/(2x)\ge(1+\sqrt2)t$.
+At fixed $t>0$ the function is strictly convex in $z$, since each
+reciprocal product has positive second derivative. It is positive at
+both ends. Therefore $t(z)$ has a unique maximum, with
+$t''=-f_{zz}/f_t<0$ there: two distinct maxima would give a negative
+value of $f$ between them at the maximal height.
+
+For each height below the maximum there are exactly two points.
+Write $\sigma(z)$ for the other point, fixing the maximum.
+This decreasing involution is analytic even at the maximum by using
+the signed square root of the height loss as local coordinate.
+At $z=0$ the first order root is $z-1$ and the other tends to $-2$.
+Hence along the entire interval
+\[
+ X(z)=-t(z),\qquad e_2(z)=1+\sigma(z).
+\]
+This continues the labelled arguments through the exchange.
+For $k\ge3$ the Section 7 bounds at $W=.42$ give
+$\beta_3<.012$ with successive ratios below $.037$.
+Since $0<e_2<1$, the continued equation for $Q$ now holds along
+the entire negative interval, including the turning point.
+
+\paragraph{The singular coefficients.}
+As $z\to-1$ put $\tau=\sqrt{2(1+z)}$. The equation for $f$ gives
+$t=\tau+O(\tau^2)$ analytically in $\tau$: substitute $t=\tau h$
+and the equation at $\tau=0$ is $h^2-1=0$. On the other branch
+$\sigma=-t+O(t^2)$. Thus $e_2=1-\tau+O(\tau^2)$ and
+$e_2'=-1/\tau+O(1)$. The forcing term is bounded since $s\ge2$,
+and the higher shifts vanish to order at least three in $\tau$.
+Consequently $P(z)\sim -m(-1)Q(1-\tau)/(\tau m(-2))$, giving
+\[
+ P(z)\sim
+ \begin{cases}
+ -R_2/(2\tau),&d=2,\\
+ R_3/(4\tau^2),&d=3,\\
+ -R_4/(4\tau^3),&d=4.
+ \end{cases}
+\]
+These are local expansions on the continuations from the real interval.
+They do not rule out further singularities beyond the dominant pair.
+
+\paragraph{Checking nonvanishing.}
+Run \path{python/check_zeta_endpoints.py}. At $z=1$ use
+$w=j_{0,1}^2/4<1.45$. The checker brackets the order shifts
+$e_2,\ldots,e_5$ by Bessel signs in $(0,1)$, using the strict
+interlacing of Section 4 to identify the unique root in each interval.
+Use $v_k'=-G_w/G_v$ in (1), dividing the residual after the higher
+terms by $v_1'$. At $W=1.5$ the Section 7 bounds give
+$\beta_5<.0095$ and subsequent ratios below $.052$.
+Thus the discarded part before division is bounded by
+\[
+ \frac{10}{.05}\sum_{k\ge6}(k+.1)^2
+ (.0095\cdot .052^{k-5})^2<.002 .
+\]
+Only $e_2$ requires a recursive call. There $z\simeq.34428$,
+$w<.41$ by a sign bracket (the series for $F(z,w)$ is positive
+for $0<w<.5$ by alternation, so $F(z-1,w)$ decreases).
+Retain through root 3 with error $.003$ as in Section 8.
+All remaining evaluations use $|z|<.09$ and the degree-59 polynomial
+of $Q$, with error $(10|z|)^{60}/(1-10|z|)$.
+The resulting bounds are $2.36<R_2<2.38$, $1.88<R_3<1.92$ and
+$3.07<R_4<3.13$.
+
+\end{document}
