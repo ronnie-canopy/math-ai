@@ -28,6 +28,9 @@ RD works with several AI models in turn. These files and tools connect them:
 - **End.** Release claims (`python tools/claim.py done <Model>`). Add a dated handoff log entry (what changed, what was
   checked, what is unverified, the next step). Commit or push only when RD asks.
 
+Shared tools (2026-12-27): theorem search, a Lean checker, Sage and Julia are in `~/Documents/GitHub/research-kit`. Read its
+`SKILL.md`. [notes/shared-tools.md](notes/shared-tools.md) lists what moved from here.
+
 Lint with `ruff check --fix .` and never run `ruff format`. Do not cite from memory. Do not overstate novelty.
 
 Writing the papers (RD, 2026-12-19): no verbosity for its own sake. Known arguments get a citation plus the changes they need;

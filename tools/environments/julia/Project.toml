@@ -1,5 +1,0 @@
-[deps]
-Arblib = "fb37089c-8514-4489-9461-98f9c8763369"
-IntervalArithmetic = "d1acc4aa-44c8-5952-acd4-ba5d80a2a253"
-Nemo = "2edaba10-b0f1-5616-af89-8c11ac63239a"
-TaylorModels = "314ce334-5f6e-57ae-acf6-00b6e903104a"

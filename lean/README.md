@@ -4,6 +4,8 @@ A Lean 4 project with Mathlib, set up on 2026-12-18. Lean v4.33.0 and Mathlib ta
 savarin/lean-spectral-theory (Palomar registry entry PALOMAR-2026-09-01-000004, Ezzeri Esa: the spectral theorem for
 unbounded self-adjoint operators and Stone's theorem), so that library can be added as a dependency later.
 
+A second project with the same versions, for other work, is in `~/Documents/GitHub/research-kit/lean`. Upgrade both together.
+
 ## Build
 
 Install elan (`brew install elan-init`), then from this folder:

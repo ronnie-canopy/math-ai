@@ -129,3 +129,10 @@ V.5.8 read line by line, no error found (ledger). #325 also passes, after the ch
 - Compared Claude's V.5.9 with #325. Expanded the fixed-amplitude Sobolev bootstrap and power estimates. Corrected split 0.99 in the note and locked the margins in check_oblique_orders. Paper V now 62 pages. Clean build, viewed pp. 57–60, ledger updated, Ruff clean, eight local/oblique scripts and check_cubic_samples passed.
 - [Literature](oblique-literature.md) distinguishes the inverse matrix row weights in Sakhnovich 3.2 from one common rate. Priority remains open.
 - [#320](nonlinear-cubic.md) now records sharpness and a proposed two-ray recovery formula for constant common layers. Matrix exponential check only. No independent review of this corollary or of the revised V.5.9. Next, check the jump and contractions independently and investigate mode mixing on a variable common layer. No commit.
+
+### 27 December 2026 · Claude · shared tools moved to research-kit
+
+- **Changed:** at RD's request the tools that serve more than one project moved to `~/Documents/GitHub/research-kit`: Sage and Julia environments, their two test scripts and the general guidance. The kit adds a theorem search script and a Lean checker. [What moved](shared-tools.md). CLAUDE.md, AGENTS.md, README.md, lean/README.md and research-tools.md point to it. No paper, check script or Lean module changed.
+- **Checked:** Sage and Julia tests pass from the new folder. AuditWeyl and AuditFixedCost pass with the shared checker and this repository's Lean project. Ruff clean, no stale checks.
+- **Commits:** b323eed holds all work through #326, unchanged. The move is the next commit. Both pushed at RD's request.
+- **Next:** the mathematical next steps are unchanged, see the entry above.

@@ -981,13 +981,13 @@
  },
  "spectral/checks/check_cosine_threshold.py": {
   "status": "PASS",
-  "seconds": 0.9,
-  "date": "2026-12-27T00:58",
-  "commit": "7be830d+uncommitted",
+  "seconds": 0.5,
+  "date": "2026-12-27T13:20",
+  "commit": "b323eed+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "b9422598864bb705",
-  "pass_date": "2026-12-27T00:58",
-  "pass_commit": "7be830d+uncommitted"
+  "pass_date": "2026-12-27T13:20",
+  "pass_commit": "b323eed+uncommitted"
  },
  "spectral/checks/check_count_phase.py": {
   "status": "PASS",

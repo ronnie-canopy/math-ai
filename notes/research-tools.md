@@ -1,5 +1,7 @@
 # Research tools tested on the transport problem
 
+**Moved on 27 December 2026.** The general guidance and the theorem search script are now in the shared `~/Documents/GitHub/research-kit` ([what moved](shared-tools.md)). This note stays as the record of the tests made here.
+
 27 December 2026 · Codex
 
 ## Finding a theorem
@@ -33,4 +35,4 @@ The practical recommendation is reproducibility. The repository already has uv.l
 
 ## Installed on the Air
 
-[Environment files and replacement instructions](../tools/environments/README.md) preserve the optional tools without relying on the M4 mini. SageMath 10.10 computed a genus-three Riemann matrix with symmetry defect below 4e-24. Julia 1.13.5 loaded Nemo, Arblib, TaylorModels and IntervalArithmetic. The transfer test at unit time matched the exact solution. The direct interval series has an explicit tail bound. TaylorModels returned NG on all three components, so do not cite that comparison as a certificate. The private verification supplement remains Python only.
+Environment files and replacement instructions (now in `research-kit/environments`) preserve the optional tools without relying on the M4 mini. SageMath 10.10 computed a genus-three Riemann matrix with symmetry defect below 4e-24. Julia 1.13.5 loaded Nemo, Arblib, TaylorModels and IntervalArithmetic. The transfer test at unit time matched the exact solution. The direct interval series has an explicit tail bound. TaylorModels returned NG on all three components, so do not cite that comparison as a certificate. The private verification supplement remains Python only.

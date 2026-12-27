@@ -82,6 +82,7 @@ If the folder is synchronized by iCloud, first set `export UV_PROJECT_ENVIRONMEN
 | `tools/ledger.py` | keeps the review ledger in step with the papers (`--update`, `--coverage`, `--diff LABEL`) |
 | `tools/deps.py` | what a result uses and what uses it |
 | `tools/page_links.py` | corrects page numbers in links to the papers after a build |
+| `~/Documents/GitHub/research-kit` | theorem search, Lean checker, Sage and Julia, shared with other projects ([what moved](notes/shared-tools.md)) |
 | `tools/tex2html.py`, `tools/page_shots.py`, `tools/ps_text.py` | HTML versions, page images on Windows, text from PostScript |
 
 Papers by other authors are kept in `literature/` on the main Mac and are not in the repository.

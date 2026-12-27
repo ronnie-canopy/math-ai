@@ -66,6 +66,8 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 - RD's Mac has LaTeX (TeX Live 2026); the `.tex` compiles cleanly with `latexmk` (first done 2026-12-15). Keep the
   HTML converter in `tools/` working too: it understands only the commands the paper uses, and prints any command it
   did not understand.
+- **Shared tools (2026-12-27).** Theorem search, a Lean checker, Sage, Julia and the guidance for them are in
+  `~/Documents/GitHub/research-kit`. Read its `SKILL.md`. [notes/shared-tools.md](notes/shared-tools.md) lists what moved.
 - Python: on Windows `C:\venvs\BaseVenv\Scripts\python.exe`; on RD's Mac the uv base environment
   `~/Documents/GitHub/.venv.nosync/bin/python` (it has python-flint for the certified checks). Lint with
   `ruff check --fix`. Never run `ruff format`. For others, `pyproject.toml` and `uv.lock` (2026-12-17) fix the versions:
