@@ -1,0 +1,12 @@
+name = "research"
+version = "0.1.0"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Shared Lean and Mathlib for the projects in this folder. Keep the version equal to boussinesq/lean.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.0"
