@@ -2,6 +2,18 @@
 
 25 December 2026 · Local working folder for Lotfi Hermi, separate from the Boussinesq papers.
 
+**Private reading draft for Lotfi, 27 December** · [Heat trace and entropy](papers/heat.pdf) · [Source](tex/heat.tex)
+
+[Potential bounds and equality](papers/heat.pdf#page=8) · [Rooted forests and entropy](papers/heat.pdf#page=13) · [Review and priority caveats](notes/codex-forest-review.md) · [Exact graph checks](python/check_forest_general.py)
+
+[Proposed trap stability](papers/heat.pdf#page=10) · [A common Gaussian center on a graph](papers/heat.pdf#page=14) · [Referee notes and open questions](notes/heat-stability-review.md) · [Stability checks](python/check_heat_stability.py)
+
+[Full quantum state](papers/heat.pdf#page=12) · [Joint law on a graph](papers/heat.pdf#page=16) · [Quantum review](notes/quantum-stability-review.md) · [Claude’s review of the earlier draft](notes/claude-forest-review.md)
+
+[Tree operator and cube volume](papers/heat.pdf#page=26) · [Proposed first correction](papers/heat.pdf#page=28) · [Claude’s original calculation](notes/tree-zeta.md) · [Referee report on the operator and rate](notes/tree-operator-review.md)
+
+Sections 1–2 pair the angular and thermal arguments and derive a mean eigenvalue bound from entropy. Sections 3–4 discuss gas statistics, Gaussian field fluctuations and two proofs of the counting limit. Section 6 gives the [random tree, Tutte polynomial, parking and sandpile formulas](papers/heat.pdf#page=24). See the [exact enumeration checks](python/check_heat_graph.py) and [referee notes on the graph limit and proposed mixed-state inequality](notes/heat-referee-dec27.md). The [direct Gaussian proof](notes/gaussian-proof.md), [ball asymptotics and logarithmic refinement](notes/ball-airy-referee.md) and the tree convergence estimates on pp. 27–29 await independent review. [Rotation and finite-size checks](python/check_graph_rate.py) · [Claude’s review of the preceding version](notes/claude-shell-review.md). Section 8 now uses [interval arithmetic](python/check_heat_23.py) only between 0.001 and 0.15. The sent packet is unchanged.
+
 **Current working drafts** · [Quadratic bounds, local maxima and fragmentation](papers/zeta-extrema.pdf) · [Nearest singularities and the failure of the dilation test](papers/zeta-oscillations.pdf) · [Heat comparison through dimension three](papers/heat.pdf)
 
 [Spectral irrationality proof at three and its limits](notes/zeta-legendre.md) · [Odd zeta values and sharp degree](notes/zeta-independence.md) · [Explicit odd counterexample](notes/zeta-witness.md) · [Real endpoint proof](notes/zeta-endpoints.md)
@@ -56,9 +68,9 @@ The files are local. Both tools must open the same folder to see updates. New en
 
 ## Research status
 
-The main target is a conjecture of **Evans M. Harrell II and Lotfi Hermi**. The draft gives an all-dimensional proof candidate for the heat trace inequality, then the spectral zeta and positive transform inequalities. The rate in the exponent increases from 1 to πed/6. The argument also yields optimal dimension-uniform envelopes for the heat trace and counting function after taking dth roots. Optimality here concerns the supremum over dimensions. [Theorem 4 and Lemma 5](papers/heat.pdf#page=4) characterize the best fixed-dimensional rate by a minimum on the ball and derive the first correction as dimension grows. See [review questions and spectral experiments](notes/fixed-dimension.md). [Claude’s referee report](notes/claude-heat-review.md) found no mathematical error through Section 5 at version ca21fdf52fd8d3b1. Priority remains open.
+The main target is a conjecture of **Evans M. Harrell II and Lotfi Hermi**. The draft gives an all-dimensional proof candidate for the heat trace inequality, then the spectral zeta and positive transform inequalities. The rate in the exponent increases from 1 to πed/6. The argument also yields optimal dimension-uniform envelopes for the heat trace and counting function after taking dth roots. Optimality here concerns the supremum over dimensions. [Theorem 4 and Lemma 5](papers/heat.pdf#page=20) characterize the best fixed-dimensional rate by a minimum on the ball and derive the first correction as dimension grows. See [review questions and spectral experiments](notes/fixed-dimension.md). [Claude’s referee report](notes/claude-heat-review.md) found no mathematical error through Section 5 at version ca21fdf52fd8d3b1. Priority remains open.
 
-[Theorem 6 and Corollary 7](papers/heat.pdf#page=6) connect the ball heat trace with Brownian excursion area and give the next logarithmic correction. See the [derivations and numerical comparisons](notes/airy-trace.md). Claude recorded an OK review for Section 6 at f78df5c5aff06d01 in the [ledger](notes/review-ledger.md).
+[Theorem 6 and Corollary 7](papers/heat.pdf#page=21) connect the ball heat trace with Brownian excursion area and give the next logarithmic correction. See the [derivations and numerical comparisons](notes/airy-trace.md). Claude recorded an OK review for Section 6 at f78df5c5aff06d01 in the [ledger](notes/review-ledger.md).
 
 **Lean and certificates, 27 December.** [Heat.lean](lean/Heat.lean) checks Theorem 1, assuming Luttinger's inequality and two min–max comparisons. [certify_gw.py](python/certify_gw.py) makes the Geisinger–Weidl comparison rigorous for every dimension from 2 to 633 and every time. [Scope and assumptions](notes/lean-heat.md) · [Tools used](notes/tools-used.md)
 
@@ -104,7 +116,7 @@ Earlier steps are recorded in the [Fourier obstruction](notes/cluster-gap.md), [
 
 The new draft proposes a volume-only correction of d V^(−2/d)/3 to the mean of the first k Dirichlet eigenvalues, uniformly in the dimension and index. It extends a projection estimate in Goel’s December 24 preprint. [Claude’s review](notes/claude-riesz-review.md) found no mathematical error at version f081957821ee158c and requested a citation, now included. Priority remains open. Run `python3 python/check_riesz.py` with mpmath.
 
-Theorem 4 proposes that the optimal Riesz shift per dimension matches the heat shift through the first Airy correction, πe/6 + 6.98183… d^(−2/5) up to an error of order d^(−3/5) log d. This would give πe/6 in all sufficiently large dimensions. The threshold and the all-dimension question remain open. [Claude reviewed Theorem 4](notes/claude-riesz-review.md) · [SciPy diagnostics](python/check_riesz_sharp.py)
+Theorem 4 proposes that the optimal Riesz shift per dimension matches the heat shift through the first Airy correction, πe/6 + 6.98183… d^(−2/5) up to an error of order d^(−3/5) log d. This would give πe/6 in all sufficiently large dimensions. The final section of the [working Riesz draft](tex/riesz.tex) gives a proposed computer-assisted proof in all dimensions, pending independent review. [Claude reviewed Theorem 4](notes/claude-riesz-review.md) · [SciPy diagnostics](python/check_riesz_sharp.py)
 
 Theorem 5 of the Riesz draft proposes that at each fixed dimension the optimal shifts increase strictly with order γ ≥ 1 and approach the optimal heat shift with error O_d(1/γ). [Review questions](notes/gemini-2.md) · [Claude’s Theorem 5 review](notes/claude-riesz-review.md).
 

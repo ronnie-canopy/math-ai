@@ -10,23 +10,45 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\Tr}{\operatorname{Tr}}
 \title{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}
-\author{Research draft for Lotfi Hermi}
-\date{25 December 2026. Independent verification and priority review pending.}
+\author{Private working notes prepared for Lotfi Hermi}
+\date{27 December 2026. For discussion. Independent review pending.}
 \begin{document}
 \begin{abstract}
 Harrell and Hermi conjectured an exponential correction to Kac's upper
 bound for the Dirichlet heat trace. We propose a proof in every dimension
 and obtain the larger shift $(\pi\mathrm e/6)d\,V^{-2/d}$ for a domain of
 volume $V$. The coefficient $\pi\mathrm e/6$ is sharp across dimensions.
-The proof takes Cartesian powers of the domain, applies Luttinger's
-inequality and compares the resulting ball with a harmonic oscillator.
-A single angular momentum sector on a high-dimensional ball gives the
-matching lower bound on the logarithmic scale. We also study the optimal
-shift at fixed dimension and its approach to the uniform bound. The first
-two corrections involve an Airy zero and the area under a Brownian excursion.
-Under the boundary scaling we compare the interval, disc and three-ball at every positive time. The last comparison uses interval arithmetic.
+One proof takes Cartesian powers and compares a ball with an oscillator.
+A second proof places Gaussian variables on a cycle graph. It avoids
+powers of the trace and gives a family of bounds for confining potentials.
+The exponent is the limiting mean number of trees in a rooted forest.
+We propose quantitative bounds for near equality in both settings.
+We give two proofs of sharpness. The first counts angular modes.
+The second localizes thermal oscillator states near the boundary.
+The same entropy appears in both proofs and determines the limiting
+eigenvalue count. We also study the best shift at fixed dimension,
+its Airy and Brownian excursion corrections, and a separate comparison
+of the interval, disc and three-ball.
 \end{abstract}
 \maketitle
+
+\noindent\textbf{Reading guide for Lotfi.}
+The two questions behind these notes are why one may raise the trace to
+a power and where the coefficient $\pi\ee/6$ comes from.
+To bypass powers of the trace, start with the
+\hyperlink{cycle.2}{cycle argument} after reading Theorem~1.
+Section~1 gives the product argument and two ways to compare with the
+oscillator. Section~2 gives the \hyperlink{angular.2}{angular} and
+\hyperlink{thermal.2}{thermal} proofs of sharpness. For the physical
+interpretation, follow the oscillator into Section~4, where its entropy
+counts states in the ball. The argument for Theorem~1 is analytic.
+Section~3 connects the traces to \hyperlink{gas.2}{quantum gases} and
+\hyperlink{field.2}{fluctuations of a Gaussian field}. Section~6 gives a
+\hyperlink{trees.2}{random tree formula} for the full boundary correction.
+The \hyperlink{mixed.2}{mixed-state inequality (M)} leads to
+\hyperlink{potential.2}{confining potentials}, \hyperlink{stability.2}{stability} and
+\hyperlink{quantum.2}{quantum states}, then to \hyperlink{forest.2}{rooted forests}.
+The interval computation in Section~8 concerns a different question.
 
 \section{The bound}
 Let $\Omega\subset\R^d$ be open with $0<V=|\Omega|<\infty$, and let
@@ -37,7 +59,10 @@ with an extra factor $\exp(-tV^{-2/d})$. Geisinger and Weidl
 \cite[pp.~5, 19]{GW} report that their bound (42) implies this conjecture
 for $2\le d\le633$, based on a numerical comparison for all $t>0$.
 For $d>633$ their comparison fails at some times, leaving the conjecture
-undecided by that method.
+undecided by that method. The accompanying interval certificate
+\path{python/certify_gw.py} verifies the comparison for all positive
+times in dimensions 2 through 633 and gives a failure at $d=634$,
+$t=0.0924177$ at unit volume. This is a failure of the comparison only.
 Their equation (43) gives a volume-dependent exponential shift,
 and (42) addresses the boundary correction at short times.
 Here we focus on a pure exponential valid at all times.
@@ -71,8 +96,13 @@ Separation of variables and Luttinger's heat trace inequality \cite{L}, as state
 \begin{equation}\label{power}
  Z_\Omega(s)^m=Z_{\Omega^m}(s)\le Z_{B_D}(s).
 \end{equation}
-The factors represent distinguishable, independent copies. The product
-identity follows by taking tensor products of the
+In units $\hbar^2/(2m_{\rm particle})=k_B=1$, $s$ is inverse temperature
+for the rescaled system. Two independent distinguishable copies have
+energies $\lambda_i+\lambda_j$. Summing their Boltzmann weights over
+ordered pairs gives $Z_\Omega(s)^2$. There is no symmetrization or
+exclusion rule. We use this auxiliary system because its dimension grows
+while the $D$th root of its partition function stays exactly
+$Z_\Omega(s)^{1/d}$. The product identity follows by taking tensor products of the
 Dirichlet eigenbases. Finite sums of tensor products of smooth compactly
 supported functions form a form core on the product by local approximation
 on boxes.
@@ -87,6 +117,20 @@ $k\ge0$, gives
  Z_{B_D}(s)\le \ee^{s\omega^2R_D^2}\Tr\ee^{-sK}
  =\ee^{s\omega^2R_D^2}(2\sinh(s\omega))^{-D}.
 \]
+
+\smallskip\noindent\textit{An alternative to min--max.}
+Let $\psi_j$ be the normalized ball eigenfunctions extended by zero.
+Spectral Jensen applied to $K$ gives
+\[
+ \ee^{-s(\lambda_j(B_D)+\omega^2R_D^2)}
+ \le \ee^{-s\|K^{1/2}\psi_j\|^2}
+ \le \langle\psi_j,\ee^{-sK}\psi_j\rangle .
+\]
+Summing over this orthonormal family gives the same upper bound.
+Only the quadratic form is needed at the wall. In Section~2 we will
+reverse the roles and cut off oscillator states inside the ball.
+
+\smallskip\noindent\textit{Where the constant enters.}
 Take the $D$th root and let $m\to\infty$. Stirling's formula gives
 $R_D^2/D=\Gamma(1+D/2)^{2/D}/(\pi D)\to 1/(2\pi\ee)$.
 Consequently for every $v=s\omega>0$,
@@ -106,12 +150,14 @@ Indeed $3(u\coth u-1)>u\tanh u$ is equivalent to
 $u(2+\cosh 2u)-\tfrac32\sinh 2u>0$. This expression vanishes at
 zero and has derivative $4\sinh u\,(u\cosh u-\sinh u)>0$.
 Integration proves the second inequality. Also $L'(0+)=-1/6$
-by Taylor expansion.
+since $u\coth u-1\sim u^2/3$ and $y\sim u^2$. Thus $\pi\ee$ comes
+from the volume of the ball and $1/6$ from the initial slope.
 \end{proof}
 
 \section{Sharpness across dimensions}
 
-\begin{proof}[Proof of the sharpness assertions]
+\pdfbookmark[2]{First proof. Angular multiplicities}{angular}
+\begin{proof}[First proof of sharpness. Angular multiplicities]
 Fix $s>0$. We show that $Z_{B_D}(s)^{1/D}\to H(s)$ as $D\to\infty$.
 For $a>0$ choose spherical harmonics of degree $\ell=\lfloor aD\rfloor$.
 For $D\ge3$ their dimension is
@@ -146,7 +192,1094 @@ $c$ must satisfy $c\le-L(\pi\ee s)/s$ for every $s>0$.
 Taking $s\downarrow0$ after the dimension limit gives $c\le\pi\ee/6$.
 \end{proof}
 
+
+\pdfbookmark[2]{Second proof of sharpness. Thermal localization}{thermal}
+\subsection*{Second proof of sharpness. Thermal localization}
+The first proof keeps a large family of states at a single angular
+momentum. Here we keep the entire oscillator spectrum and restrict
+its states in position. The boundary cutoff is related to the averaged
+variational method of Harrell, Provenzano and Stubbe \cite{HPS}.
+
+\begin{proof}[Proof of the two-sided comparison and sharpness]
+Keep the unit-volume ball of radius $R=R_D$ and the time $s>0$. Put $K=-\Delta+\omega^2|x|^2$
+on the whole space, $u=s\omega$, $\mathcal Z=(2\sinh u)^{-D}$. Let $\mu$ be the centered Gaussian with
+coordinate variance $1/(2\omega\tanh u)$. For any real smooth cutoff $\chi$ compactly
+supported in the ball with $|\chi|\le1$ and $A=\int\chi^2d\mu>0$, set
+\[
+\mathcal L=\frac{\int (|\nabla\chi|^2+\omega^2(R^2-|x|^2)\chi^2)\,d\mu}{A}.
+\]
+Then
+\[
+ A e^{-s\mathcal L}\le \frac{Z_{B_D}(s)}{\mathcal Z e^{s\omega^2 R^2}}\le1.
+\]
+In this proof $\mathcal L$ measures the cost of cutting off the states.
+The upper bound is the oscillator comparison in Section 1. For the lower bound let
+$\phi_j,E_j$ be an orthonormal oscillator eigenbasis and its energies. Put $f_j=\chi\phi_j$,
+$a_j=\|f_j\|^2$. Parseval applied to each Dirichlet eigenfunction gives
+$Z_{B_D}\ge\sum_j\langle f_j,e^{s\Delta_B}f_j\rangle$.
+Spectral Jensen bounds each nonzero term below by $a_j\exp(-s\|\nabla f_j\|^2/a_j)$.
+Integration by parts gives
+\[
+\|\nabla f_j\|^2=(E_j-\omega^2 R^2)a_j+
+\int (|\nabla\chi|^2+\omega^2(R^2-|x|^2)\chi^2)|\phi_j|^2dx.
+\]
+The normalized diagonal $\mathcal Z^{-1}\sum_j e^{-sE_j}|\phi_j|^2dx$ equals $d\mu$ by Mehler's
+formula. Indeed the one-dimensional diagonal is
+\[
+ \left(\frac{\omega}{2\pi\sinh(2u)}\right)^{1/2}
+ \exp(-\omega x^2\tanh u).
+\]
+Taking the product and dividing by $\mathcal Z$ gives the stated Gaussian. Thus the weights
+$e^{-sE_j}a_j/(\mathcal Z\,A)$ sum to one. Denote the integral in the integration-by-parts identity by $b_j$.
+With $w_j=e^{-sE_j}a_j/(\mathcal Z\,A)$, the two Jensen steps now read
+\[
+ \frac{Z_{B_D}(s)}{\mathcal Z\,A\,e^{s\omega^2R^2}}
+ \ge\sum_{a_j>0}w_j e^{-sb_j/a_j}
+ \ge \exp\left(-s\sum_{a_j>0}w_j b_j/a_j\right)\ge e^{-s\mathcal L}.
+\]
+The last inequality follows by summing the nonnegative integrands
+against the Gaussian diagonal, including all indices.
+
+Write $c_0=1/(2\pi e)$ and choose $u\tanh u=\pi e s$. Then $\mu$ has variance $c_0$ in each
+coordinate. In particular $\mathbb E_\mu|X|^2=c_0D$ and $R^2=c_0D+O(\log D)$ by Stirling. The
+optimal frequency therefore makes the thermal radius agree with the wall to leading order.
+
+Let $B_*=(2\omega^2R)^{1/3}$ and $\chi(x)=f(B_*(R-|x|))$ for a fixed nonzero $f\in
+C_c^\infty(0,\infty)$ with $|f|\le1$. Work either at fixed $s$ or as $s\downarrow0$ with $\log
+D=o((Ds)^{1/3})$. In both cases $B_*\to\infty$, $\log B_*=O(\log D)$. The radial density
+\[
+p_D(r)=\frac{2r^{D-1}e^{-r^2/(2c_0)}}{(2c_0)^{D/2}\Gamma(D/2)}
+\]
+satisfies $p_D(\sqrt{c_0D})\to1/\sqrt{\pi c_0}$ by Stirling. Its log derivative $(D-1)/r-r/c_0$
+tends uniformly to zero within $o(1)$ of that radius. Since $R-\sqrt{c_0D}=O(\log D/\sqrt D)$,
+the density is asymptotically constant throughout the support. Changing variables to
+$z=B_*(R-r)$ gives
+\[
+A\sim\frac{\int f^2}{B_*\sqrt{\pi c_0}},\qquad
+\frac{\mathcal L}{B_*^2}\longrightarrow
+\frac{\int_0^\infty(|f'|^2+zf^2)\,dz}{\int_0^\infty f^2\,dz}.
+\]
+Indeed the scaled potential is exactly $z-z^2/(2B_*R)$. Also
+$\log \mathcal Z+s\omega^2R^2=D\log H(s)+O(\log D)$ since $s\omega^2$ stays bounded.
+
+At fixed time the two-sided estimate proves $D^{-1}\log Z_{B_D}\to\log H(s)$ directly, without
+angular multiplicities. Together with the slope at zero this gives sharpness of $\pi e/6$.
+More precisely, taking the limit superior first for each fixed trial function and then the
+infimum gives
+\[
+\limsup\frac{D\log H(s)-\log Z_{B_D}(s)}{s B_*^2}\le\alpha_1,
+\]
+where $\alpha_1$ is the half-line Dirichlet ground energy of $-\partial_z^2+z$. Here $s B_*^2$
+grows like a positive multiple of $D^{1/3}$ at fixed time. In the joint small-time regime,
+$\omega^2\sim\pi e/s$ gives $s B_*^2\sim(2D\pi e s)^{1/3}$. This recovers the lower bound on the
+trace in the joint lemma of Section 5. Section~6 supplies the matching estimate.
+\end{proof}
+
+\pdfbookmark[2]{Why the same entropy appears twice}{entropy}
+\subsection*{Why the same entropy appears twice}
+The oscillator in one coordinate has levels $(2n+1)\omega$. Set
+$q=\ee^{-2u}$. The probability of level $n$ is $p_n=(1-q)q^n$.
+Its mean occupation is $a=q/(1-q)$ and its entropy in natural units is
+\[
+ -\sum_{n\ge0}p_n\log p_n
+ =-\log(1-q)-a\log q
+ =(1+a)\log(1+a)-a\log a=h(a).
+\]
+There is a direct counting explanation. Distributing $\ell$ quanta
+among $D$ coordinates gives $\binom{D+\ell-1}{\ell}$ ordered
+occupation vectors. Passing to spherical harmonics removes the fraction
+$\ell(\ell-1)/[(D+\ell-1)(D+\ell-2)]$ for $\ell\ge2$.
+When $\ell/D\to a>0$ this fraction tends to $(a/(1+a))^2<1$.
+Thus the removal changes the count by a bounded factor and leaves its
+entropy per dimension unchanged. The oscillator occupations refer to
+coordinates of the auxiliary system, independently of particle statistics.
+
+\pdfbookmark[2]{An entropy bound for any distribution on the spectrum}{distribution}
+\subsection*{An entropy bound for any distribution on the spectrum}
+One can turn the interpretation into an inequality. Normalize $V=1$.
+Give the individual eigenstates probabilities $p_j$ of finite mean
+energy $D E=\sum_jp_j\lambda_j$ in dimension $D$. Write
+$S(p)=-\sum_jp_j\log p_j$, with $0\log0=0$. For the thermal weights
+$g_j=e^{-s\lambda_j}/Z_\Omega(s)$, nonnegativity of relative entropy gives
+\[
+ S(p)=sDE+\log Z_\Omega(s)-\sum_jp_j\log(p_j/g_j)
+ \le D\bigl(sE+\log H(s)\bigr).
+\]
+For countably many states first condition on the first $N$ states and
+pass to the limit. The bound makes the entropy finite, so the identity
+also holds in the limit. Set $E(a)=2\pi e(a+1/2)^2$.
+If $E=E(a)$ with $a>0$, take $u=\frac12\log(1+1/a)$ and
+$s=u\tanh u/(\pi e)$. The identity in the first sharpness proof yields
+\[
+ S(p)/D\le h(a).
+\]
+There are two distinct sources of lost entropy. At the chosen $s$,
+\[
+ D h(a)-S(p)=
+ \underbrace{D\log H(s)-\log Z_\Omega(s)}_{\text{deficit in the trace bound}}
+ +\underbrace{\sum_jp_j\log(p_j/g_j)}_{\text{relative entropy}} .
+\]
+Both are nonnegative. The first term depends on the container at this
+temperature. The second vanishes exactly for the thermal distribution.
+For $E=\pi e/2$ the entropy bound follows by sending $s$ to infinity,
+and smaller energies are impossible. In particular, equal probabilities
+on the first $k$ states give, after restoring volume,
+\[
+ \frac1k\sum_{j=1}^k\lambda_j\ \ge\
+ D V^{-2/D}E\bigl(h^{-1}((\log k)/D)\bigr).
+\]
+Thus the counting argument in Section~4 can even bound the
+\emph{mean} of the first $k$ levels at the same threshold. For example,
+when $k=4^D$ we have $h(1)=\log4$, so the lower bound is
+$(9\pi e/2)D V^{-2/D}$. The companion Riesz estimates address a
+different issue, retaining the exact semiclassical coefficient at fixed
+dimension.
+
+
+\pdfbookmark[2]{A mixed-state uncertainty inequality}{mixed}
+\subsection*{A further question. Can position entropy replace volume?}
+Here is a proposed extension for discussion. A uniform distribution
+on a set of volume $V$ has differential entropy $\log V$. We can use
+the actual position density in place of that uniform distribution.
+This also gives a use for the product construction outside the
+Dirichlet problem.
+
+Let a quantum state on $\R^d$ have orthonormal modes $\psi_j\in H^1$
+with probabilities $p_j>0$. Write
+\[
+ \rho=\sum_jp_j|\psi_j|^2,\quad
+ H_x=-\int\rho\log\rho,\quad S=-\sum_jp_j\log p_j,\quad
+ K=\sum_jp_j\|\nabla\psi_j\|_2^2 .
+\]
+Assume $\rho\log\rho$ absolutely integrable and $S,K$ finite.
+For $a=h^{-1}(S/d)$ the proposed inequality is
+\[
+ \frac Kd\,e^{2H_x/d}\ \ge\
+       2\pi e(a+1/2)^2 .\tag{M}
+\]
+For a pure state this is the sharp Euclidean logarithmic Sobolev
+inequality in entropy form. For a state supported in $\Omega$,
+$H_x\le\log V$ recovers the volume bound. The entropy $S$ here is the
+von Neumann entropy, so the modes need not be energy eigenfunctions.
+
+\begin{proof}[Product proof of (M)]
+Start with finitely many modes supported in a common compact subset of
+an open cube $U$. Choose a strictly positive smooth density $q$ on
+$\overline U$ of integral one, set $f=-\log q$ and $c=\int_U\rho f$.
+For $m$ copies put $F=m^{-1}\sum_{i=1}^m f(x_i)$. The open set
+$G=\{x\in U^m:F<c+\epsilon\}$ has volume at most
+$e^{m(c+\epsilon)}$, since $\prod_i q(x_i)\ge e^{-m(c+\epsilon)}$
+there. This converts a probability statement into a volume bound.
+
+Choose a smooth cutoff $0\le\chi\le1$ depending on $F$, equal to one
+below $c+\epsilon/3$ and zero above $c+2\epsilon/3$. Its squared
+gradient is $O_{q,\epsilon}(1/m)$. For a tuple $J$ let $\psi_J,p_J$
+be the products of the respective modes and probabilities, and set
+$v_J=\chi\psi_J\in H^1_0(G)$, $a_J=\|v_J\|_2^2$. The law of large numbers
+under $\rho^{\otimes m}$ gives $A=\sum_Jp_Ja_J\to1$. Furthermore
+\[
+ B=\sum_Jp_J\|\nabla v_J\|_2^2
+ \le\bigl(\sqrt{mK}+O_{q,\epsilon}(m^{-1/2})\bigr)^2,
+ \qquad
+ C=\sum_J p_Ja_J\log(1/p_J)=mS+o(m).
+\]
+The first estimate is the triangle inequality in the weighted sum of
+gradient spaces. For the second the loss is at most
+$m(1-A)\max_j\log(1/p_j)$.
+
+The cutoff products satisfy Bessel's inequality since multiplication
+by $\chi$ is a contraction. As in the thermal proof, spectral Jensen
+followed by Jensen with weights $p_Ja_J/A$ yields, for each $t>0$,
+\[
+ Z_G(t)\ge\sum_{a_J>0}a_J e^{-t\|\nabla v_J\|^2/a_J}
+       \ge A\exp((C-tB)/A).
+\]
+Apply Theorem~1 in dimension $md$. The function $H$ decreases
+by the minimized formula in Section~1. Taking logarithms, dividing by
+$m$ and passing to the limit gives
+\[
+ S-tK\le d\log H\bigl(t e^{-2(c+\epsilon)/d}\bigr).
+\]
+We can take $c$ arbitrarily close to $H_x$. Indeed truncate $\rho$
+between $1/N$ and $N$, smooth on the cube by convolution after bounded
+extension, then normalize. For fixed $N$ dominated convergence applies
+to the log against $\rho$. As $N\to\infty$ use integrability of
+$\rho|\log\rho|$ and convergence of the normalizing integrals to one.
+Let $\epsilon\downarrow0$. Taking $t=e^{2H_x/d}s$ and using the entropy
+optimization above proves (M), including $S=0$ by $s\to\infty$.
+
+For arbitrary finite families multiply every mode by the same smooth
+spatial cutoff $\eta_R$, one on the ball of radius $R$, zero outside
+radius $2R$, with $0\le\eta_R\le1$ and gradient $O(1/R)$.
+Normalize the resulting positive operator
+$\sum_jp_j|\eta_R\psi_j\rangle\langle\eta_R\psi_j|$ to trace one and
+diagonalize. Its nonzero eigenvalues are those of the normalized Gram
+matrix of $\sqrt{p_j}\eta_R\psi_j$, which converges to
+$\operatorname{diag}(p_j)$. Thus the entropies converge. Kinetic energy
+converges by $H^1$ approximation and invariance of the form trace under
+diagonalization. The position density before normalization is
+$\eta_R^2\rho$. Its entropy converges by dominated convergence, using
+$|x\log x|\le1/e$ on $[0,1]$ for the cutoff factor.
+Finally truncate the original mixture to its first $N$ modes and
+normalize. The unnormalized density is $\theta_N\rho$ with
+$0\le\theta_N\uparrow1$ wherever $\rho>0$, so the same argument works.
+The other two quantities converge by their defining sums.
+\end{proof}
+
+\noindent\textit{Equality and comparison with the literature.}
+The thermal oscillator has mean occupation $a$ in each coordinate,
+position variance $(a+1/2)/\omega$ and kinetic energy per coordinate
+$\omega(a+1/2)$ by the oscillator virial identity. Its entropy is
+$dh(a)$. The Gaussian entropy formula therefore gives equality for
+every $a>0$, as does the ground state for $a=0$.
+
+The closest direct comparison is the mixed-state logarithmic Sobolev
+inequality of Dolbeault, Felmer, Loss and Paturel
+\cite[Corollary~18]{DFLP}. At total mass one their scaled inequality is
+\[
+ \frac Kd e^{2H_x/d}\ge\frac{2\pi}{e}e^{2S/d}.
+\]
+The coefficient is optimal for a bound of this form. Indeed at large
+occupation $h(a)=1+\log a+o(1)$, so the ratio of the right side
+of (M) to $e^{2S/d}$ tends to $2\pi/e$.
+
+Frank and Lieb \cite[Theorem~2.1]{FL} bound the sum of the position
+and Fourier entropies below by $S$ in the $2\pi$ Fourier convention.
+Bounding the Fourier entropy by that of a Gaussian with the given
+second moment gives $(K/d)e^{2H_x/d}\ge(2\pi/e)e^{2S/d}$ when their
+hypotheses apply. The exponential part of Theorem~1 in
+the product proof gives
+\[
+ \frac Kd e^{2H_x/d}\ge \frac{2\pi}{e}e^{2S/d}+\frac{\pi e}{6}
+\]
+by optimizing at $s=e^{1-2S/d}/(4\pi)$. This comparison concerns the
+energy consequence only. We do not bound the sum of the two entropies
+more sharply here. Priority for (M) remains open.
+
+
+\pdfbookmark[2]{A direct proof on a cycle graph}{cycle}
+\subsection*{A second proof of (M) and the heat bound on a cycle graph}
+There is a different way to use many copies. Instead of increasing the
+dimension of a ball, divide the time interval into $m$ steps and close
+them into a cycle. The constant eigenvector of the cycle Laplacian
+selects the exponent in a Gaussian inequality. This proof uses neither
+Luttinger's comparison nor the sharpness argument.
+
+\smallskip\noindent\textit{The finite cycle.}
+Fix $u,t>0$ and an integer $m\ge3$. Put $v=u/m$, $r=t/m$,
+$\gamma=\sinh^2(v)/r$. Write $g_r(x)=(4\pi r)^{-d/2}e^{-|x|^2/(4r)}$.
+With $x_{m+1}=x_1$ use the Gaussian weight
+\[
+ \prod_{i=1}^m g_r(x_i-x_{i+1})e^{-\gamma|x_i|^2}\,dx_i .
+\]
+Its mass is $(2\sinh u)^{-d}$. Indeed in each coordinate the precision
+matrix is $(L_m+4\sinh^2(v)I)/(2r)$, where $L_m$ is the cycle Laplacian.
+Its determinant calculation reduces to
+\[
+ \prod_{j=0}^{m-1}(2\cosh(2v)-2\cos(2\pi j/m))
+ =e^{2mv}(1-e^{-2mv})^2=4\sinh^2u,
+\]
+by factoring over the roots of unity. Differentiating the log mass
+with respect to $\gamma$ at fixed $r,m$ gives the common coordinate
+variance $\sigma_m^2=r\coth u/\sinh(2v)$. The largest covariance
+eigenvalue is $1/(2\gamma)$, coming from the constant vector.
+Put
+\[
+ p_m=(2\gamma\sigma_m^2)^{-1},\qquad
+ \beta_m=m/p_m=m\tanh(v)\coth u .
+\]
+Thus the covariance is bounded above by $p_m$ times its block diagonal.
+
+For a bounded compactly supported probability density $q$ define
+$A_m=q^{1/(2p_m)}e^{r\Delta}q^{1/(2p_m)}$ on the whole space.
+Its kernel is Hilbert--Schmidt and nonnegative, and the operator is
+positive. Writing the trace of its $m$th power as a cyclic integral
+and applying the Gaussian H\"older inequality
+\cite[Theorem~1(i)]{CDP} to the normalized Gaussian above gives
+\[
+ \Tr A_m^m\le (2\sinh u)^{-d}(2\pi\sigma_m^2)^{-d\beta_m/2}.
+\]
+Indeed each factor is $q(x_i)^{1/p_m}e^{\gamma|x_i|^2}$.
+Its $p_m$th power cancels the Gaussian density's exponential exactly,
+leaving the integral of $q$ times the normalizing constant.
+
+\smallskip\noindent\textit{Dirichlet consequence.}
+Choose $q={\bf1}_\Omega/V$. For unbounded $\Omega$ of finite volume
+use monotone convergence in the cyclic integral, truncating the set and
+passing to the limit in its volume. The kernel killed at the boundary
+is bounded by the free kernel. The semigroup law therefore gives
+$V^{-\beta_m}Z_\Omega(t)\le\Tr A_m^m$.
+Now $\beta_m\to\beta=u\coth u$ and $\sigma_m^2\to t\coth u/(2u)$.
+Choose $u\tanh u=\pi e t V^{-2/d}$. Then
+$2\pi\sigma_m^2\to V^{2/d}/e$, so
+\[
+ Z_\Omega(t)\le(2\sinh u)^{-d}e^{d\beta/2}=H(tV^{-2/d})^d.
+\]
+The elementary slope calculation of Section~1 supplies the exponential
+bound. This route does not need convergence of discrete killing to
+continuous killing, only domination at every step.
+
+\smallskip\noindent\textit{Mixed-state consequence.}
+For the finite compactly supported family in the first proof, take $q$
+smooth and positive on the cube, extended by zero outside. For each
+mode the quadratic form limit of the free heat semigroup gives
+\[
+ m(\langle\psi_j,A_m\psi_j\rangle-1)
+ \longrightarrow \beta\int|\psi_j|^2\log q-t\|\nabla\psi_j\|_2^2 .
+\]
+Indeed on the common support the multipliers have the expansion
+$1+(\beta/2m)\log q+o(1/m)$ uniformly. Use strong continuity for the
+cross terms and the form limit for the unweighted term.
+Convexity of $x^m$ on $[0,\infty)$ bounds $\Tr A_m^m$ below by
+$\sum_j\langle\psi_j,A_m\psi_j\rangle^m$. Pass to the limit and use
+the log-sum inequality with weights $p_j$ to get
+\[
+ S-tK+\beta\int\rho\log q
+ \le-d\log(2\sinh u)-\tfrac{d\beta}{2}\log(\pi t\coth u/u).
+\]
+Approximate $\rho$ by $q$ as before. Choose $t=e^{2H_x/d}u\tanh u/(\pi e)$.
+The terms involving $H_x$ cancel. Thus $S-tK\le d\log H(t e^{-2H_x/d})$.
+The same optimization and truncation finish the proof of (M).
+
+
+\pdfbookmark[2]{Confining potentials and the two endpoints}{potential}
+\subsection*{What the cycle gives for a confining potential}
+Fix $t>0$ and $\beta>1$, and choose $u>0$ by $\beta=u\coth u$.
+For a real continuous $W$ bounded below on $\R^d$, put
+$I_\beta=\int_{\R^d}e^{-tW/\beta}<\infty$ and $H_W=-\Delta+W$.
+The proposed sharp inequality is
+\[
+ \Tr e^{-tH_W}\le C_\beta(t)^d I_\beta^\beta,\qquad
+ C_\beta(t)=\frac1{2\sinh u}
+       \left(\frac{u^2}{\pi\beta t}\right)^{\beta/2}. \tag{P}
+\]
+For $W(x)=(u/t)^2|x-x_0|^2+c$ the two sides equal
+$e^{-tc}(2\sinh u)^{-d}$. A proof of necessity is given below.
+
+\begin{proof}[From the discrete cycle to (P)]
+A constant shift lets us suppose $W\ge0$. In the cycle calculation take
+$q$ proportional to $e^{-tW/\beta_m}$, using compact truncations if
+needed. Undoing the normalization gives
+\[
+ \int\prod_{i=1}^m g_r(x_i-x_{i+1})e^{-rW(x_i)}\,dx_i
+ \le (2\sinh u)^{-d}(2\pi\sigma_m^2)^{-d\beta_m/2}
+           \left(\int e^{-tW/\beta_m}\right)^{\beta_m}.
+\]
+The right side converges by domination since $\beta_m\le\beta$.
+For every $m$ the left side uses the same underlying measure, namely
+$g_t(0)\,dx$ times the probability law of a bridge from $x$ to $x$
+of duration $t$ with generator $\Delta$. On continuous paths the sampled
+potential sums converge to the time integral. Fatou's lemma and the
+Feynman--Kac formula give the trace as a lower bound on the liminf.
+The diagonal integral equals the trace by the semigroup identity at
+$t/2$ and the Hilbert--Schmidt norm squared, allowing infinity first.
+\end{proof}
+
+\noindent\textit{The endpoints.}
+At $\beta=1$ Jensen's inequality in bridge time gives the
+Golden--Thompson bound $(4\pi t)^{-d/2}I_1$ by translation invariance
+of $dx$. When $I_{1+\eta}<\infty$ for some $\eta>0$, taking
+$\beta=1+\epsilon$ improves this bound for small $\epsilon>0$.
+Indeed $u^2\sim3\epsilon$ and
+$\log C_{1+\epsilon}(t)-\log C_1(t)=\frac12\epsilon\log\epsilon+O(\epsilon)$,
+while the log of the integral factor changes by $O(\epsilon)$.
+At the other end, fix $\tau>0$, take $t=\beta\tau$ and suppose
+$\int e^{-\tau W}<\infty$. Use $e^{-t\inf\operatorname{spec}H_W}\le
+\Tr e^{-tH_W}$ and $u/\beta\to1$. Dividing logs by $t$ and passing
+to the limit gives Frank's inequality \cite[eq.~(1)]{Frank},
+\[
+ \inf\operatorname{spec}H_W\ge
+ \frac d\tau\bigl(1+\tfrac12\log(\pi\tau)\bigr)
+ -\frac1\tau\log\int e^{-\tau W}.
+\]
+Here the time grows with $\beta$. For arbitrary open sets we retain
+the direct killed-kernel proof above. A potential barrier defined only up to sets of measure zero can miss
+a slit of zero volume and positive capacity.
+
+\smallskip\noindent\textit{Why the whole family is equivalent to (M).}
+For the compact family of modes in the first proof of (M), choose a
+smooth positive probability density $q$ with Gaussian tails and take
+$W=-(\beta/t)\log q$. Spectral Jensen on these modes and the log-sum
+inequality give $S-tK+\beta\int\rho\log q\le d\log C_\beta(t)$.
+As before one can approximate $\rho$ in cross entropy. For example,
+convolve the bounded truncations on a cube containing the supports in
+its interior, extending by zero outside, then add a vanishing Gaussian
+before normalization. Take the smoothing limit at fixed truncation and
+fixed positive Gaussian weight first. The preceding optimization and
+finite-rank approximation prove (M).
+
+Conversely write $z=S/d$, $a=h^{-1}(z)$ and $E(z)=2\pi e(a+1/2)^2$
+in this paragraph only. By (M), $K/d\ge E(z)e^{-2H_x/d}$. Maximizing
+$S-tK-\beta H_x$ first over $H_x$ therefore gives at most
+\[
+ d\left[z-\frac{\beta}{2}
+             \left(1+\log\frac{2tE(z)}{\beta}\right)\right].
+\]
+Its derivative divided by $d$ is $1-\beta/(v\coth v)$ with
+$v=\frac12\log(1+1/a)$. As $z$ increases, $v$ decreases from infinity
+to zero, so the maximum occurs at $v=u$ and equals $d\log C_\beta(t)$.
+Relative entropy against $e^{-tW/\beta}/I_\beta$ gives
+$\beta H_x\le t\int W\rho+\beta\log I_\beta$.
+On each bounded cube apply the result to finite mixtures of its
+Dirichlet eigenfunctions for $H_W$, extended by zero, with weights
+proportional to $e^{-t\lambda_j}$. These have finite position entropy
+by Sobolev embedding. This bounds every partial trace by the right side
+of (P). Exhaust space by cubes and use the increasing killed bridge
+integrals to obtain (P). No entropy assumption on the full Gibbs state
+is required.
+
+\pdfbookmark[2]{When can the potential bound be an equality?}{equality}
+\subsection*{When can the potential bound be an equality?}
+Here is a proposed argument for the nonmagnetic case of (P).
+A strict inequality on each finite cycle alone would not establish
+strictness in the limit. We keep the loss in Gaussian H\"older's
+inequality.
+
+Weight the free bridge measure above by
+$\exp(-(u/t)^2\int_0^t |X_s|^2\,ds)$ and normalize. Its mass before
+normalization is $(2\sinh u)^{-d}$. In time coordinates rescaled to
+$[0,1]$ this gives a continuous stationary centered Gaussian loop with
+independent coordinates and scalar covariance
+\[
+ C(a,b)=\sigma^2\frac{\cosh(u(1-2|a-b|))}{\cosh u},
+ \qquad \sigma^2=\frac{t\coth u}{2u}.
+\]
+Indeed the finite-dimensional densities are cyclic products of
+oscillator kernels by Feynman--Kac. Mehler's formula makes these
+Gaussian, and multiplication of the two kernels at times $t|a-b|$
+and $t(1-|a-b|)$ gives this covariance.
+Write $\mu$ for the one-point law, $g$ for its density and set
+$f=e^{-tW/\beta}/(I_\beta g)$. Since $\beta/(2\sigma^2)=u^2/t$,
+the ratio of the left and right sides of (P) is exactly
+\[
+ J(f)=\mathbb E\exp\left(\beta\int_0^1\log f(X_a)\,da\right),
+ \qquad \int f\,d\mu=1 .
+\]
+
+There is substantial prior work here. In one spatial dimension the
+bound $J(f)\le(\int f\,d\mu)^\beta$ for bounded positive $f$ with bounded
+logarithm is precisely the periodic Gaussian decoupling inequality
+of Klein, Landau and Shucker as stated by Weber
+\cite[Lemma~4.1]{Weber}. Indeed its parameter for this process is
+$\int_0^1 C(0,a)/\sigma^2\,da=\tanh u/u=1/\beta$.
+Apply it to $\beta\log f$ on the whole circle. Independent coordinates
+give the vector version by iteration, integrating one coordinate at a
+time. Truncation extends it to the present $f$. This gives another
+derivation of (P). We retain the following argument to track equality.
+
+Let $P_l$ be the Ornstein--Uhlenbeck semigroup with generator
+$\sigma^2\Delta-x\cdot\nabla$. First take a continuous function $f$
+bounded above and bounded away from zero, allowing arbitrary mass.
+Set $F_l=\log P_l f$ and $D_l=\nabla F_l$.
+At $m$ equally spaced times $a_i=i/m$, the row sums of the sampled
+covariance are $\sigma^2\tanh u\,\coth(u/m)=m\sigma^2/\beta_m$.
+With $U_l=(\beta_m/m)\sum_i F_l(X_{a_i})$, Gaussian integration by
+parts gives for $l>0$
+\[
+ \frac{d}{dl}\mathbb E e^{U_l}
+ =\frac{\beta_m^2}{2m^2}\mathbb E\left[e^{U_l}
+ \sum_{i,j}C(a_i,a_j)|D_l(X_{a_i})-D_l(X_{a_j})|^2\right].
+\]
+Indeed $\partial_l F_l=(\sigma^2\Delta-x\cdot\nabla)F_l+
+\sigma^2|\nabla F_l|^2$. Integration of the linear generator term
+produces the negative covariance quadratic form, and the row sums
+complete the squares.
+
+Integrate from zero to infinity, taking endpoint limits by bounded
+convergence. Pass to $m\to\infty$ by path continuity and Fatou, with
+$U_l^\infty=\beta\int_0^1 F_l(X_a)\,da$. This gives
+\[
+ \left(\int f\,d\mu\right)^\beta-J(f)\ge
+ \frac{\beta^2}{2}\int_0^\infty\!\mathbb E\left[
+ e^{U_l^\infty}\int_0^1\!\!\int_0^1
+ C(a,b)|D_l(X_a)-D_l(X_b)|^2\,da\,db\right]dl .
+\]
+For the actual $f$, truncate above at $N$ and below at $\epsilon$.
+First send $\epsilon$ to zero at fixed $N$ by bounded convergence,
+then $N$ to infinity by monotone convergence on the left.
+On the right use Fatou at both steps. For each $l>0$ the Mehler
+kernel of $P_l$ relative to $\mu$ and its first derivatives in the
+starting point are bounded uniformly in the endpoint for starting
+points in a compact set. Thus smoothing and its gradient converge
+locally uniformly under these $L^1(\mu)$ approximations. Positivity
+permits logarithms on each compact path.
+
+If equality holds, for almost every $l>0$ the difference of gradients
+vanishes almost surely for almost every pair of times. The covariance
+is strictly positive and the two-point Gaussian has full support at
+distinct times in $(0,1)$. Continuity forces $D_l$ to be constant
+in space. Let such $l$ decrease to zero. The functions $P_l f$ converge
+locally uniformly to $f$ by continuity and the Gaussian kernel
+(the tail outside a larger ball tends uniformly to zero against
+$f\,d\mu$). Hence $\log f$ is affine. Completing the square gives
+precisely $W(x)=(u/t)^2|x-x_0|^2+c$. We next seek a quantitative estimate.
+
+
+\pdfbookmark[2]{Stability at fixed beta}{stability}
+\subsection*{A quantitative question. How close is a nearly optimal trap?}
+The preceding equality proof does not give a distance to the optimizer.
+Here is a proposed dimension-independent estimate for each fixed
+$\beta>1$. Write $g_b(x)=g(x-b)$ for the translates of the Gaussian
+density with variance $\sigma^2=t\coth u/(2u)$ per coordinate. Then
+\[
+ 1-\frac{\Tr e^{-tH_W}}{C_\beta(t)^d I_\beta^\beta}
+ \ \ge\ c_\beta\inf_b\int_{\R^d}
+ \left(\sqrt{e^{-tW/\beta}/I_\beta}-\sqrt{g_b}\right)^2\,dx . \tag{S}
+\]
+The distance compares normalized Boltzmann densities. It does not
+control the pointwise size of $W$ in regions of low probability.
+The constant below can deteriorate at either endpoint in $\beta$.
+
+\smallskip\noindent\textit{First step. Keep part of the constant mode.}
+Rescale the loop to unit marginal variance. Write $\gamma$ for standard
+Gaussian measure, $f$ for the rescaled density ratio from the equality
+proof, and $P_s$ for the standard Ornstein--Uhlenbeck semigroup
+with correlation $e^{-s}$. At $m$ equally spaced times the covariance
+has largest eigenvalue $\lambda_0=m/\beta_m$ in the constant direction.
+Its second largest eigenvalue satisfies
+\[
+ 1-\lambda_1/\lambda_0=
+ \frac{\sin^2(\pi/m)}{\sin^2(\pi/m)+\sinh^2(u/m)}=:2y_m.
+\]
+Indeed the discrete Fourier transform of the sampled covariance is
+proportional to $(\sinh^2(u/m)+\sin^2(\pi j/m))^{-1}$, by summing the
+two geometric series in the hyperbolic cosine.
+
+Set $a_m=y_m/\beta_m$. Each sampled vector can be written jointly as
+$\sqrt{a_m}Z+Y_i$, with $Z$ standard Gaussian independent of the residual
+vectors. Subtraction of $a_m$ from every covariance entry removes
+$y_m\lambda_0$ from the constant eigenvalue only. Hence the largest
+remaining eigenvalue is $(1-y_m)\lambda_0$ and each marginal variance
+is $1-a_m$. Conditional on $Z$, apply Gaussian H\"older to the residual
+vectors with exponent $(1-y_m)m/(\beta_m(1-a_m))$. For bounded continuous
+$f$ separated from zero this gives, with $q_m=(1-y_m)/(1-a_m)$,
+\[
+ \mathbb E\prod_i f(\sqrt{a_m}Z+Y_i)^{\beta_m/m}
+ \le\int\left(P_{-\frac12\log a_m} f^{q_m}\right)^{\beta_m/q_m}d\gamma .
+\]
+Let $m\to\infty$ using path continuity on the left and bounded
+convergence on the right. Write
+\[
+ y=\frac{\pi^2}{2(\pi^2+u^2)},\quad a=y/\beta,\quad
+ q=\frac{1-y}{1-a},\quad p=1/q,\quad T=-\tfrac12\log a,\quad R=\beta p .
+\]
+Then $1<p<R=1+(p-1)e^{2T}$ and
+\[
+ J(f)\le \|P_T f^{1/p}\|_R^R .
+\]
+As before remove the lower cutoff at fixed upper cutoff, then let the
+upper cutoff increase. The resulting norms are finite by Gaussian
+hypercontractivity. Thus the problem reduces to stability of a single
+Gaussian smoothing step with exponents independent of dimension.
+
+\smallskip\noindent\textit{Second step. An overlap that survives smoothing.}
+For a probability density $F$ relative to $\gamma$, define
+\[
+ B_\theta(F)=\sup_{b\in\R^d}\int F^\theta G_b^{1-\theta}\,d\gamma,
+ \qquad G_b(x)=e^{b\cdot x-|b|^2/2},\quad 0<\theta<1.
+\]
+These are overlaps with all translated standard Gaussians. For fixed
+$b$ the integral is convex in $\theta$ with endpoint values one
+for positive $F$. Comparing its chords through $1/2$ gives
+\[
+ 2\min(\theta,1-\theta)(1-B_{1/2}(F))
+ \le1-B_\theta(F)\le 2(1-B_{1/2}(F)).
+\]
+The same bounds follow by approximation if $F$ vanishes.
+
+Let $h=f^{1/p}$, $\|h\|_p=1$, and put
+$r=1+(p-1)e^{2s}$, $N(s)=\|P_s h\|_r$,
+$F_s=(P_s h/N(s))^r$. The crucial identity is
+\[
+ N(s) B_{1/r}(F_s)=B_{1/p}(f)=:B.
+\]
+Indeed self-adjointness moves $P_s$ to $G_b^{1-1/r}$.
+The Gaussian integral gives exactly $G_{b'}^{1-1/p}$ where
+$b'=e^{-s}(1-1/r)b/(1-1/p)$. The constant terms agree because
+$r-1=(p-1)e^{2s}$, and the map on translations is onto.
+In particular $N(s)\ge B$.
+
+\smallskip\noindent\textit{Third step. Integrate the logarithmic Sobolev deficit.}
+For $F$ of integral one set
+$\mathcal D(F)=2\int|\nabla\sqrt F|^2d\gamma-\int F\log F\,d\gamma$.
+After scaling to unit covariance, Dolbeault, Esteban, Figalli, Frank
+and Loss \cite[Corollary~1.2]{DEFFL} give an absolute $c_*>0$ with
+\[
+ \mathcal D(F)\ge c_*(1-B_{1/2}(F)^2).
+\]
+Indeed minimizing their squared distance over the scalar multiple of
+each exponential gives the squared projection error on its span.
+Differentiation and Gaussian integration by parts give
+\[
+ -N'(s)=\frac{r'}{r^2}N(s)\mathcal D(F_s)
+ \ge\frac{c_*r'}{2r^2}(N(s)-B).
+\]
+For this calculation take $h$ bounded above and away from zero first
+and differentiate at $s>0$. Integrating from zero to $T$ yields
+\[
+ 1-N(T)\ge\left(1-e^{-(c_*/2)(1/p-1/R)}\right)(1-B).
+\]
+Truncation and normalization extend this to all nonnegative $h$ in
+the unit sphere of $L^p$. Hypercontractivity gives convergence of
+the terminal norms. The supremum defining $B$ changes by at most the
+$L^p$ distance of the inputs by H\"older's inequality.
+
+Finally $1-J(f)\ge1-N(T)^R\ge1-N(T)$ and the squared distance in
+(S) is $2(1-B_{1/2}(f))$. Thus one may take
+\[
+ c_\beta=\min(q,1-q)\left(1-e^{-(c_*/2)(1/p-1/R)}\right)>0.
+\]
+There is room to choose the split. In the preceding argument replace
+$y_m$ by $\eta_m/(2-\eta_m)$ where $\eta_m$ is the full relative gap
+$2y_m$ in the Fourier formula. This is at most $\eta_m$, so the constant
+direction still dominates. Now $y=\pi^2/(\pi^2+2u^2)$ and as
+$\beta\downarrow1$, $q\to6/(6+\pi^2)$ since $\beta-1\sim u^2/3$.
+Thus $1/p-1/R=q(1-1/\beta)$ gives a lower bound for the best
+$c_\beta$ of order $\beta-1$. This order is necessary. Take the
+normalized Boltzmann density to be centered Gaussian with variance
+$4\sigma^2$ in one dimension. The trace ratio is
+$2^{-\beta}\sinh u/\sinh(u/2)=1-O(\beta-1)$ while the squared
+distance to the closest translate is $2(1-\sqrt{4/5})$.
+
+\smallskip\noindent\textit{Consequence for mixed states.}
+The spectral Jensen argument after (P), now using
+$\log(1-z)\le-z$, gives
+\[
+ tK+\beta H_x+d\log C_\beta(t)-S
+ \ \ge\ c_\beta\inf_b\int_{\R^d}(\sqrt\rho-\sqrt{g_b})^2\,dx .
+\]
+Use the same smooth approximations $q$ to $\rho$ as before. They also
+converge in $L^1$, hence their square roots converge in $L^2$.
+The finite-family cutoffs and rank truncations in the first proof of
+(M) have the same property.
 \newpage
+\pdfbookmark[2]{From position measurements to the full state}{quantum}
+\subsection*{Can position measurements tell us about the full state?}
+Two wave functions can have the same position density and different
+phases. For example, multiplying a real normalized wave function by
+$e^{ik\cdot x}$ preserves that density and adds $|k|^2$ to the kinetic
+energy. The energy term in our deficit lets us recover information
+about the full density operator.
+
+Write $\Gamma$ for a state satisfying the hypotheses of (M) and set
+\[
+ \mathcal E(\Gamma)=tK+\beta H_x+d\log C_\beta(t)-S.
+\]
+Let $\Lambda_b$ be the trace-one Gibbs state at inverse temperature
+$t$ of $-\Delta+(u/t)^2|x-b|^2$. Its position density is $g_b$ and
+$\mathcal E(\Lambda_b)=0$ by the oscillator formulas. We propose
+\[
+ \inf_b\|\Gamma-\Lambda_b\|_1^2
+ \le (8+16\beta/c_\beta)\mathcal E(\Gamma), \tag{Q}
+\]
+where $\|\cdot\|_1$ denotes the trace norm. In particular the bound
+is independent of the number of spatial coordinates at fixed $\beta$.
+
+\begin{proof}
+Mix two states $A,B$ in equal proportions. Write $J_Q(A,B)$ for
+the entropy of their average minus their average entropy, and $J_X$
+for the same difference using position densities $p,q$. These are
+the quantum and classical Jensen--Shannon divergences
+\cite{BH}. Linearity of kinetic energy gives
+\[
+ J_Q(A,B)+\mathcal E((A+B)/2)
+ =\tfrac12(\mathcal E(A)+\mathcal E(B))+\beta J_X(p,q).
+\]
+We first work in the finite span of two finite-rank states. With
+$M=(A+B)/2$, $J_Q$ averages $D(A\Vert M)$ and $D(B\Vert M)$.
+For eigenpairs $(a_i,e_i)$ of $A$ and $(m_j,v_j)$ of $M$ on the
+support of $M$, the scalar inequality
+$x\log(x/y)-x+y\ge(\sqrt x-\sqrt y)^2$ summed with weights
+$|\langle e_i,v_j\rangle|^2$ gives
+\[
+ D(A\Vert M)\ge\|\sqrt A-\sqrt M\|_2^2
+ \ge\tfrac14\|A-M\|_1^2 .
+\]
+The second inequality follows by expanding $A-M$ as
+$\sqrt A(\sqrt A-\sqrt M)+(\sqrt A-\sqrt M)\sqrt M$
+and using Hilbert--Schmidt Cauchy--Schwarz. Thus
+$J_Q\ge\|A-B\|_1^2/16$. In the other direction, $\log x\le x-1$
+applied to the two classical relative entropies gives
+\[
+ J_X(p,q)\le\int\frac{(p-q)^2}{2(p+q)}\le D_H(p,q)^2 ,
+\]
+with zero integrand at common zeros. Drop the nonnegative midpoint
+deficit. Truncate both states separately as in (M) and pass to the
+limit in the resulting inequality. The states converge in trace norm,
+their individual deficits converge, and their position densities
+converge in $L^1$. No continuity of entropy in trace norm is assumed.
+Take $A=\Gamma$, $B=\Lambda_b$, then minimize over $b$ and use the
+position estimate above.
+\end{proof}
+
+For $S>0$ take $a=h^{-1}(S/d)$, $u=\tfrac12\log(1+1/a)$,
+$\beta=u\coth u$ and $t=e^{2H_x/d}u\tanh u/(\pi e)$. Then
+\[
+ \mathcal E(\Gamma)=\frac{\beta d}{2}
+ \left(\frac{(K/d)e^{2H_x/d}}{2\pi e(a+1/2)^2}-1\right).
+\]
+Thus equality in (M) at positive entropy forces a translated thermal
+oscillator. Indeed trace norm convergence implies convergence of
+position densities in $L^1$ by testing against bounded multiplication
+operators. Escaping centers would contradict tightness, and translations
+are continuous in trace norm by finite-rank approximation.
+
+\smallskip\noindent\textit{A consequence for the trap itself.}
+Put $Z=\Tr e^{-tH_W}$ and $\Gamma_W=e^{-tH_W}/Z$. Then
+\[
+ \log(C_\beta(t)^d I_\beta^\beta/Z)
+ =\mathcal E(\Gamma_W)+\beta D(\rho_W\Vert e^{-tW/\beta}/I_\beta),
+\]
+where $\rho_W$ is the position density. Hence (Q) also bounds the
+trace distance squared by a multiple of the log deficit in (P).
+To justify finiteness, shift $W$ to be nonnegative. Golden--Thompson
+at time $t/\beta<t$ gives a finite trace there, hence finite mean
+energy and entropy at $t$. The positive part of $\rho_W\log\rho_W$
+is integrable by Sobolev embedding applied to the modes and the
+triangle inequality in some $L^{1+\epsilon}$ for their weighted
+squared moduli. The negative part is controlled by
+$-x\log x\le (tW/\beta)x+e^{-1-tW/\beta}$.
+
+\smallskip\noindent\textit{Back to the Dirichlet problem.}
+For densities $P,Q$ let $D_H(P,Q)=\|\sqrt P-\sqrt Q\|_2$.
+Take $s=tV^{-2/d}$, $u\tanh u=\pi e s$, $\beta=u\coth u$
+and $U={\bf1}_\Omega/V$. Then $\sigma^2=V^{2/d}/(2\pi e)$.
+Use the first $N$ Dirichlet modes, extended by zero, with probabilities
+proportional to $e^{-t\lambda_j}$. If their position density is $\rho_N$
+and their partial trace is $Z_N$, then $S-tK=\log Z_N$.
+The position entropy is finite by Sobolev embedding and finite volume.
+Since $C_\beta(t)^d V^\beta=H(s)^d$, the preceding inequality gives
+\[
+ d\log H(s)-\log Z_N
+ \ge \beta D_H(\rho_N,U)^2+c_\beta\inf_b D_H(\rho_N,g_b)^2 .
+\]
+Here $\log V-H_x=D(\rho_N\Vert U)\ge D_H(\rho_N,U)^2$ by Jensen.
+By the triangle inequality, followed by $N\to\infty$,
+\[
+ d\log H(s)-\log Z_\Omega(t)\ge
+ \frac{\beta c_\beta}{\beta+c_\beta}\inf_b D_H(U,g_b)^2 .
+\]
+In fact the distance squared tends to its maximum of two uniformly
+over domains. Radial monotonicity maximizes the overlap
+$\int\sqrt{Ug_b}$ on the volume-$V$ ball centered at $b$.
+For its radius $R$ put $k=R^2/\sigma^2=d+\log(\pi d)+o(1)$ by Stirling.
+In radial coordinates write the radius as $Re^{-z/d}$. Then
+\[
+ \sup_{|\Omega|=V,\,b}\int\sqrt{Ug_b}
+ =e^{(d-k)/4}\int_0^\infty e^{-z+k(1-e^{-2z/d})/4}\,dz
+ \sim 2(\pi d)^{-1/4}.
+\]
+Indeed the integrand tends to $e^{-z/2}$ and is bounded by $e^{-z/4}$
+for large $d$. In each finite dimension the ball overlap is strictly
+less than one since the Gaussian has positive mass outside the ball.
+Thus at fixed $s$ the log deficit is bounded below uniformly in $d$.
+Dividing it by $d$ remains consistent with sharpness in Section~2.
+The Airy calculation in Section~6 gives a stronger large-$d$ estimate.
+
+\pdfbookmark[2]{Root probabilities as sharp graph exponents}{forest}
+\subsection*{Root probabilities as sharp graph exponents}
+On the cycle, the exponent has a concrete meaning. In fact take any
+finite connected undirected graph with $m\ge2$ vertices, edge weights
+$w_{ij}>0$ and weighted Laplacian $L$. Give each tree in a spanning
+forest one distinguished vertex, its root. Weight the forest by the
+product of its edge weights and a factor $x_i>0$ for each root $i$.
+With $X=\operatorname{diag}(x_i)$ the normalizing sum and root
+probabilities are
+\[
+ Z_F=\det(L+X),\qquad
+ \theta_i=x_i\partial_{x_i}\log Z_F=x_i[(L+X)^{-1}]_{ii}.
+\]
+Indeed join each vertex to a new vertex by an edge of weight $x_i$
+and apply the matrix-tree theorem. Deleting the new vertex leaves
+exactly a rooted forest. See also \cite[Theorems~1, 3]{ACGM} for
+the common-weight formulation. The sum of the $\theta_i$ is the
+expected number of components.
+
+Put $p_i=1/\theta_i$ and $\sigma_i^2=2r\theta_i/x_i$. For nonnegative
+functions $f_i$ on $\R^d$ and $r>0$ the sharp bound is
+\[
+ \int e^{-\sum_{ij\in E}w_{ij}|z_i-z_j|^2/(4r)}
+       \prod_i f_i(z_i)\,dz_1\cdots dz_m
+ \le \frac{(4\pi r)^{md/2}}{Z_F^{d/2}}
+       \prod_i\left[(2\pi\sigma_i^2)^{-d\theta_i/2}\|f_i\|_{p_i}\right].
+\]
+To prove it, insert the Gaussian weight
+$e^{-\sum_i x_i|z_i|^2/(4r)}$ and compensate in the functions.
+Per coordinate the covariance is $2r(L+X)^{-1}\le 2r X^{-1}$,
+whose upper bound has entries $p_i\sigma_i^2$ on the diagonal.
+The same Gaussian H\"older inequality applies. Each compensating
+factor raised to $p_i$ cancels its marginal Gaussian exponential.
+Equality holds for $f_i(z)=e^{-x_i|z-z_0|^2/(4r)}$ by translation.
+For the three-vertex path with unit weights and $x_i=1$, the eight
+rooted forests give root probabilities $(5,4,5)/8$. Thus the end
+vertices take exponent $8/5$ and the central vertex takes exponent $2$.
+
+\smallskip\noindent\textit{Which exponents can occur?}
+Every vector $0<\theta_i<1$ with $\sum_i\theta_i>1$ occurs uniquely
+for fixed edge weights. Indeed put $x_i=e^{b_i}$ and minimize
+$\log Z_F-\theta\cdot b$. All nonempty root sets occur, by growing
+a forest outwards simultaneously from the specified roots.
+Their indicator vectors have convex hull
+$[0,1]^m\cap\{\sum_i y_i\ge1\}$, as seen by checking its vertices.
+The Hessian is their covariance, positive definite since they
+affinely span $\R^m$. The objective tends to infinity at least
+linearly in $|b|$, since a small ball about $\theta$ lies in this
+convex hull. The unique minimum gives the requested probabilities.
+
+
+\smallskip\noindent\textit{The boundary exponents and the best constant.}
+Allow $0\le\theta_i=1/p_i\le1$ with $1/0=\infty$. Write
+$\Phi(b)=\log\det(L+\operatorname{diag}(e^{b_i}))$.
+The graph integral divided by $\prod_i\|f_i\|_{p_i}$ has finite
+supremum $K_\theta$ exactly when $\sum_i\theta_i\ge1$. On this
+closed region, with $0\log0=0$,
+\[
+ \frac2d\log K_\theta
+ =(m-\textstyle\sum_i\theta_i)\log(4\pi r)
+  -\sum_i\theta_i\log\theta_i+
+    \sup_b\{\theta\cdot b-\Phi(b)\}.
+\]
+Indeed Gaussian tests with $x_i=e^{b_i}$ give the right side as a
+lower bound, even for $p_i=\infty$. When $\sum_i\theta_i<1$, sending
+all $b_i$ to $-\infty$ together makes it infinite, since every forest
+has at least one root. On the root polytope it is finite by the
+finite exponential sum for the determinant. For interior points
+equality follows from the preceding choice of root weights.
+Approach a boundary point along a line segment from an interior point.
+The supremum of affine functions is convex and lower semicontinuous,
+so its finite values converge along this segment by the chord bound.
+For bounded functions of bounded support the norms converge, including
+at infinity. Pass to general inputs by increasing truncations.
+This proves sharpness as a supremum without asserting attainment
+at the boundary.
+
+For example, if $\sum_i\theta_i=1$, the terms of the determinant
+from single trees are $\mathcal T\sum_i e^{b_i}$, where $\mathcal T$
+is the total weight of spanning trees. These terms alone give the
+supremum since a common negative shift suppresses every other term.
+Maximizing over the relative weights gives
+$K_\theta=((4\pi r)^{m-1}/\mathcal T)^{d/2}$.
+
+There is a direct second proof on this face. Write $z_i=z_1+h_i$,
+$h_1=0$. For each fixed set of displacements, ordinary H\"older
+in $z_1$ gives the product of the norms. Integrating the remaining
+Gaussian in the displacements gives the stated constant since its
+Laplacian minor has determinant $\mathcal T$ by the matrix-tree theorem.
+For sharpness take all inputs equal to the indicator of the same
+expanding ball. The relative volume of the intersection of any fixed
+translates tends to one, so dominated convergence gives the bound
+in the limit.
+
+\smallskip\noindent\textit{What does it cost to prescribe the marginals?}
+Let $G$ denote the normalized joint Gaussian used in the graph proof
+and $G_i$ its one-vertex marginals. For any joint law $P$ with marginals
+$P_i$, relative entropy satisfies
+\[
+ D(P\Vert G)\ge\sum_i\theta_i D(P_i\Vert G_i).
+\]
+Indeed, for bounded test functions $h_i$, Gaussian H\"older gives
+$\log\mathbb E_G e^{\sum_i\theta_i h_i}
+ \le\sum_i\theta_i\log\mathbb E_{G_i}e^{h_i}$.
+Subtract from $\sum_i\theta_i\mathbb E_{P_i}h_i$ and optimize each
+test independently. This is the entropy duality of Carlen and
+Cordero-Erausquin \cite[Theorem~2.1]{CCE}. Minimizing the left side
+over couplings with fixed marginals is a multimarginal Schr\"odinger
+problem on the graph. If all prescribed marginals are translated by
+the same vector $b$ from $G_i$, translating the entire joint Gaussian
+attains the lower bound. Both sides equal $|b|^2\sum_i x_i/(4r)$
+because $L$ annihilates constants.
+
+
+\pdfbookmark[2]{Do near optimizers have a common center?}{commoncenter}
+\subsection*{Do near optimizers have a common center?}
+For fixed positive root and edge weights the preceding method gives a
+proposed stability estimate. Normalize $\|f_i\|_{p_i}=1$ and let
+$\delta$ be one minus the graph integral divided by its sharp bound.
+If $g_{i,b}$ is the density of $N(b,\sigma_i^2 I)$, then
+\[
+ \inf_{b\in\R^d}\sum_i D_H(f_i^{p_i},g_{i,b})^2\le C\delta . \tag{G}
+\]
+Here $C$ may depend on the weighted graph, including root weights,
+but is independent of the spatial dimension $d$. We make no uniform
+claim as the reciprocal exponents approach a face of the polytope.
+
+\smallskip\noindent\textit{A fixed-dimensional proof through spanning trees.}
+For each fixed $d$, (G) follows from Ammari
+\cite[Theorem~1.4 and Corollary~1.5]{Ammari}. See also Ammari and
+Figalli \cite{AF} for data without optimizers. We spell out the
+reduction because it gives a second graph interpretation.
+Include the extra root vertex $o$, pinned at zero. Choose one orientation per edge. For each
+edge $e$ write $l_e$ for its incidence column with row $o$ deleted,
+and $w_e$ for its weight, including $w_{io}=x_i$. Set
+\[
+ D=L+X,\qquad \pi_e=w_e l_e^\top D^{-1}l_e,\qquad
+ u_e=\sqrt{w_e/\pi_e}\,D^{-1/2}l_e .
+\]
+By logarithmic differentiation of the tree sum, $\pi_e$ is the
+probability that $e$ belongs to the weighted spanning tree.
+The $u_e$ are unit vectors with $\sum_e\pi_e u_eu_e^\top=I$.
+Thus the maps $C_e=u_e^\top\otimes I_d$ give geometric
+Brascamp--Lieb data. Changing variables $z=(D^{-1/2}\otimes I_d)y$
+and rescaling each output by $\sqrt{\pi_e/w_e}$ shows that
+\[
+ \int\prod_e h_e(l_e^\top z)^{\pi_e}\,dz
+ \le\left(\frac{\prod_e(w_e/\pi_e)^{\pi_e}}{\det D}\right)^{d/2}
+ \qquad\left(\int h_e=1,\ h_e\ge0\right).
+\]
+In fact the log of the parenthesis is
+$-\sum_e\pi_e\log\pi_e$ minus the entropy of the random spanning
+tree, by taking the expected log of its probability.
+Use $h_{io}=f_i^{p_i}$ with root edges oriented toward $o$, and fix
+ordinary edge densities to be centered Gaussians of covariance
+$2r(\pi_e/w_e)I_d$. This gives exactly the normalized ratio in (G).
+
+Here are details about extremizers. The root directions form a basis
+with pairwise nonzero inner products since $D^{-1}$ is entrywise
+positive by connectedness (expand the inverse in a Neumann series
+after scaling by the diagonal). Consequently no nonzero vector can
+lie in the range or kernel of every projection $C_e^\top C_e$,
+choosing one alternative per edge. Such a vector would have to lie in
+one root range and could belong to neither alternative for another
+root. Hence there is no independent subspace and the cited corollary
+forces Gaussian extremizers.
+
+In geometric coordinates their precisions $P_e$ have a common value.
+Indeed put $B=\sum_e\pi_e C_e^\top P_e C_e$. Equality requires
+$\log\det B=\sum_e\pi_e\log\det P_e$ and compatible means $C_e y_0$
+by completing squares. To verify the determinant assertion, apply
+scalar log concavity in each unit eigenvector $v$ of $B$, with
+weights $\pi_e|\langle C_e v,w\rangle|^2$ over eigenvectors $w$ of
+$P_e$, then sum over $v$. Equality requires $P_e C_e=C_e B$.
+Thus $P_e C_e C_f^\top=C_e C_f^\top P_f$. Nonorthogonal directions
+have equal precisions, and every direction meets some root direction.
+
+Returning to the original variables, the approximating extremizers
+given by Ammari have means $b_i-b_j$ with $b_o=0$ and covariances
+$(\pi_e/w_e)Q$ for a single positive matrix $Q$. The fixed ordinary
+edges therefore give $\|Q-2rI\|_{\rm HS}+|b_i-b_j|=O(\sqrt\delta)$
+for small $\delta$. Indeed after rescaling the target to $N(0,I)$,
+the Gaussian overlap for mean $v$ and covariance $R$ is
+\[
+ e^{-v^\top(I+R)^{-1}v/4}
+ \prod_{\lambda\in\operatorname{spec}R}
+ \left(\frac{2\sqrt\lambda}{1+\lambda}\right)^{1/2}.
+\]
+Each factor must be near one and its loss is quadratic at the maximum.
+Following paths gives a common center to the same accuracy.
+The triangle inequality on the root edges proves (G) for fixed $d$.
+For larger deficits the left side is bounded by $2m$.
+The cited theorem allows dependence on the full datum, including $d$.
+The next proof keeps the constant independent of $d$.
+
+\begin{proof}[Dimension-independent proof of (G)]
+Let $Z$ have law $G$ and define $F_i$ relative to standard Gaussian
+measure by $F_i(z)=f_i(\sigma_i z)^{p_i}/g_{i,0}(\sigma_i z)$.
+Then $1-\delta=\mathbb E\prod_i F_i(Z_i/\sigma_i)^{\theta_i}$
+by cancellation of the inserted Gaussian. Put $M=\sum_i x_i$ and
+$\lambda_i=x_i/M$ in this proof. The matrix
+$A=X^{1/2}(L+X)^{-1}X^{1/2}$ has simple top eigenvalue one, with
+unit eigenvector $v_i=\sqrt{\lambda_i}$. Indeed it is the inverse of
+$I+X^{-1/2}LX^{-1/2}$. Its diagonal satisfies
+$\theta_i=A_{ii}>\lambda_i$ since all other eigenvalues are positive
+and $m\ge2$.
+
+Choose $0<y<1-\lambda_2(A)$, with eigenvalues ordered decreasingly.
+Split off a common independent standard Gaussian vector $Z_0$ by writing
+$Z_i=\sqrt{\tau}Z_0+Y_i$, $\tau=2ry/M$.
+Per coordinate the covariance of $Y$ is
+$2r X^{-1/2}(A-yvv^\top)X^{-1/2}\le2r(1-y)X^{-1}$.
+Set
+\[
+ a_i=\tau/\sigma_i^2=y\lambda_i/\theta_i,\quad
+ q_i=(1-y)/(1-a_i),\quad s_i=-\tfrac12\log a_i,\quad
+ R_i=\frac{\theta_i}{q_i\lambda_i}
+    =1+\frac{1/q_i-1}{a_i}.
+\]
+All $q_i$ lie strictly between zero and one. Apply Gaussian H\"older
+conditionally to $Y$ with exponents $q_i/\theta_i$. They are at least
+one by the diagonal covariance comparison. Writing
+$V_i=P_{s_i}F_i^{q_i}$, $N_i=\|V_i\|_{R_i}\le1$ and
+$B_i=(V_i/N_i)^{R_i}$, we get
+\[
+ 1-\delta\le\prod_i N_i^{\theta_i/q_i}
+               \int\prod_i B_i^{\lambda_i}\,d\gamma\le1 .
+\]
+Each $1-N_i$ is therefore $O(\delta)$, and the integral is at least
+$1-\delta$. By the weighted arithmetic-geometric mean applied to
+$\sqrt{B_i}$,
+\[
+ \sum_{i<j}\lambda_i\lambda_j
+       \|\sqrt{B_i}-\sqrt{B_j}\|_2^2
+ =1-\int\left(\sum_i\lambda_i\sqrt{B_i}\right)^2d\gamma\le\delta .
+\]
+
+To align centers, the integrated norm estimate in the proof of (S)
+gives $1-B_{q_1}(F_1)=O(\delta)$, using the overlap notation there.
+For any $\epsilon>0$ choose a translation within $\epsilon$ of the
+supremum. The overlap identity before taking suprema reads
+\[
+ N_i\int B_i^{1/R_i}G_z^{1-1/R_i}d\gamma
+ =\int F_i^{q_i}G_{\sqrt{\tau}z/(y\sigma_i)}^{1-q_i}d\gamma .
+\]
+Indeed the dilation on translations is
+$e^{-s_i}(1-1/R_i)/(1-q_i)=\sqrt{a_i}/y$.
+Choose $z$ to give the selected translation for vertex one.
+By the chord bounds for that fixed translation,
+$\|\sqrt{B_1}-\sqrt{G_z}\|_2^2=O(\delta+\epsilon)$.
+The pairwise bound gives the same conclusion for every $B_i$.
+Pulling the overlaps back through the identity and using the chord
+bounds again gives the claimed distances with a single physical
+center $b=\sqrt{\tau}z/y$. Send $\epsilon$ to zero.
+\end{proof}
+
+\pdfbookmark[2]{Recovering the joint law on a graph}{joint}
+\subsection*{Can the marginals determine the coupling near equality?}
+There is a classical counterpart of (Q). Let $G^b$ be $G$ translated
+by $b$ at every vertex. For $D(P\Vert G)<\infty$ put
+\[
+ E(P)=D(P\Vert G)-\sum_i\theta_iD(P_i\Vert G_i).
+\]
+Then (G) implies
+\[
+ \inf_b D_H(P,G^b)^2\le (2+4C) E(P).
+\]
+Here $D_H$ uses densities in the full product space. In particular
+the estimate detects changes in dependence even with fixed marginals.
+
+To see this, set $F_i=dP_i/dG_i$ and
+$Z=\mathbb E_G\prod_i F_i^{\theta_i}$. This is the normalized graph
+integral for $f_i$ equal to the Lebesgue density of $P_i$ raised to
+$\theta_i$. It is positive since the product is positive $P$-almost
+surely and $P\ll G$. Relative entropy against the probability law
+$Z^{-1}\prod_i F_i^{\theta_i}\,dG$ is $E(P)+\log Z$. Hence
+$1-Z\le-\log Z\le E(P)$ and (G) controls the sum of the marginal
+distances squared. Now mix $P$ and $G^b$ equally. Expanding relative
+entropies as in (Q), using $E(G^b)=0$ and discarding the nonnegative
+midpoint deficit, gives
+\[
+ J_X(P,G^b)\le E(P)/2+\sum_i\theta_i J_X(P_i,G_i^b).
+\]
+The scalar square-root bound in (Q) and the triangle inequality give
+$J_X(P,G^b)\ge D_H(P,G^b)^2/4$. Use the upper bound on each marginal
+divergence and minimize over $b$. This argument requires no lower
+bound on the densities.
+
+\smallskip\noindent\textit{Returning to the cycle.}
+For the unweighted cycle take $x_i=x=4\sinh^2(u/m)$. The determinant
+is $4\sinh^2u$. Logarithmic differentiation gives mean component
+count $\beta_m=m\tanh(u/m)\coth u$, exactly the exponent on the
+integral in the cycle proof. If $N_m$ counts trees, its probability
+generating function at $0\le z\le1$ satisfies
+\[
+ \mathbb E z^{N_m}=\frac{\det(L_m+zxI)}{\det(L_m+xI)}
+ =\frac{\sinh^2(m\operatorname{arsinh}(\sqrt z\sinh(u/m)))}{\sinh^2u}
+ \longrightarrow\frac{\cosh(2u\sqrt z)-1}{\cosh(2u)-1}.
+\]
+The limit is the law of half a Poisson variable of mean $2u$
+conditioned to be positive and even. Its mean is $\beta$.
+This forest on a cycle explains a trace exponent. The uniform tree
+on a complete graph in Section~6 explains a boundary correction.
+
 \section{The transform conjectures}
 \begin{corollary}
 Let $b_d=\pi\ee d/6$. For $\rho>d/2$,
@@ -172,6 +1305,98 @@ with the latter's choice $d\mu=f(t)dt/t$. This distinguishes two possible meanin
 The shift $1$ can be increased. The prefactor in the heat estimate is still forced by
 the leading small-time term, already on a cube.
 
+\pdfbookmark[2]{Which partition function does a power represent?}{gas}
+\subsection*{Which partition function does a power represent?}
+For two copies the distinction can be seen without any limiting argument.
+With $w_i=e^{-t\lambda_i}$, the full tensor product counts ordered pairs.
+For identical spinless particles the symmetric space counts $i\le j$
+and the antisymmetric space counts $i<j$. Hence
+\[
+ Z_{\rm dist}=Z(t)^2,\qquad
+ Z_{\rm Bose}=\tfrac12[Z(t)^2+Z(2t)],\qquad
+ Z_{\rm Fermi}=\tfrac12[Z(t)^2-Z(2t)] .
+\]
+The diagonal sum $\sum_i w_i^2=Z(2t)$ supplies the entire difference
+between the last two. Section~1 uses the first space.
+
+\smallskip\noindent\textit{A Bose gas.}
+For fugacity $z>0$ and $\delta=b_d V^{-2/d}$ assume
+$z e^{-t\delta}<1$. Expanding the logarithm of the grand partition
+function and using Theorem~1 term by term gives
+\[
+ \log\Xi_{\rm Bose}
+ =-\sum_j\log(1-ze^{-t\lambda_j})
+ =\sum_{m\ge1}\frac{z^m}{m}Z_\Omega(mt)
+ \le \frac{V}{(4\pi t)^{d/2}}
+       \sum_{m\ge1}\frac{(ze^{-t\delta})^m}{m^{1+d/2}} .
+\]
+Here $\lambda_1\ge\delta$ follows from the large-time bound.
+In the permutation description \cite[Section~V]{MF} a cycle of length
+$m$ contributes a trace at time $mt$, whereas $m$ independent copies
+give the power at time $t$. Positivity allows the heat bound to pass
+through the Bose series. For fermions the series alternates, which
+explains the usefulness of the next transform.
+
+\smallskip
+\noindent\textit{A Fermi gas.}
+For a spinless ideal Fermi gas the ground energy at fixed particle count $k$ is $\sum_{i\le
+k}\lambda_i$. At chemical potential $\mu$ the negative grand potential at zero temperature is
+$R_1(\mu)$. Indeed each occupied level contributes $\lambda_i-\mu$ to the grand potential, so
+the minimizing occupation fills the levels below $\mu$. Write $R_1(z)=\sum_i(z-\lambda_i)_+$,
+$p=d/2$ and $L_1=(4\pi)^{-p}/\Gamma(p+2)$. If $R_1(z)\le VL_1(z-\delta)_+^{p+1}$, then for
+$T>0$
+\[
+T\sum_j\log(1+e^{(\mu-\lambda_j)/T})
+\le VL_1\int_\delta^\infty
+\frac{(z-\delta)^{p+1}}{4T\cosh^2((z-\mu)/(2T))}\,dz.
+\]
+Indeed integrate the second derivative of $T\log(1+e^{(\mu-x)/T})$ twice from infinity and
+apply Tonelli. The companion draft on Riesz means gives the analytic shift
+$\delta=dV^{-2/d}/3$. This transfer preserves any stronger proven shift.
+
+\smallskip\noindent\textit{A determinant interpretation.} The spectral trace
+$T_n=\sum_j\lambda_j^{-n}$ is a negative energy moment. For integers $n>d/2$ it also equals
+$(-1)^{n-1}/(n-1)!$ times the $n$th derivative at zero of the sum of $\log(1+z/\lambda_j)$
+with its Taylor terms through degree $\lfloor d/2\rfloor$ subtracted termwise. Local uniform
+convergence follows by comparison with $\sum\lambda_j^{-\lfloor d/2\rfloor-1}$. This connects
+the traces with the regularized Fredholm determinant of order
+$\lfloor d/2\rfloor+1$. The relation to zeta regularization requires
+additional hypotheses, as discussed in \cite[Section~4]{HL}.
+
+\pdfbookmark[2]{What the zeta traces measure in a random field}{field}
+\subsection*{What the zeta traces measure in a random field}
+In dimensions two and three let $\xi_j$ be independent standard real
+Gaussians. With $\phi_j$ real orthonormal Dirichlet eigenfunctions put
+\[
+ X_N=\sum_{j\le N}\frac{\xi_j}{\sqrt{\lambda_j}}\phi_j,\qquad
+ W_N=\int_\Omega(X_N^2-\mathbb E X_N^2)
+     =\sum_{j\le N}\frac{\xi_j^2-1}{\lambda_j}.
+\]
+Although the uncentered mean can diverge, the fluctuations converge in
+$L^2$ to $W$, since $\operatorname{Var}(W_N)=2\sum_{j\le N}\lambda_j^{-2}$
+and $T_2<\infty$. This is the integrated Wick square. For the related
+manifold setting see Dang \cite[pp.~11--12]{Dang}.
+For $|z|<\lambda_1/2$, the elementary Gaussian integral gives
+\[
+ \log\mathbb E e^{zW}
+ =\sum_j\left[-\frac z{\lambda_j}
+       -\frac12\log(1-2z/\lambda_j)\right]
+ =\sum_{n\ge2}\frac{2^{n-1}}{n}\,T_n z^n.
+\]
+For real $z$ take $r>1$ with $r|z|<\lambda_1/2$. The same convergent
+series at $rz$ bounds the $r$th moments of $e^{zW_N}$ uniformly,
+justifying passage to the limit. The Taylor coefficients give the
+cumulants $\operatorname{cum}_n(W)=2^{n-1}(n-1)!\,T_n$ for $n\ge2$.
+In particular the preceding transform corollary bounds a fluctuation,
+\[
+ \operatorname{Var}(W)\le
+ \frac{2\Gamma(2-d/2)}{(4\pi)^{d/2}}V^{4/d} b_d^{\,d/2-2}.
+\]
+This also explains products $T_2T_n$ in the companion zeta notes as
+products of a variance and a cumulant, up to the displayed constants.
+These are spectral zeta values of the domain. An identification with
+a Riemann zeta value needs a separate spectral identity.
+
 \section{A counting consequence}
 
 The same angular sector gives a sharp envelope for the number of
@@ -194,8 +1419,8 @@ $s=u\tanh u/(\pi\ee)$. By Theorem~\ref{main},
  N_\Omega(d E(a))^{1/d}\le \ee^{sE(a)}Z_\Omega(s)^{1/d}
  \le \ee^{sE(a)}H(s)=\exp h(a),
 \]
-where the last equality is the identity used in the sharpness proof.
-For the reverse limit use that proof's trial space with $0<b<a$
+where the last equality is the identity in the first sharpness proof.
+For the reverse limit use the first proof's trial space with $0<b<a$
 in place of $a$. Its Rayleigh quotients are at most
 $d(E(b)+o(1))<d E(a)$ for all sufficiently large $d$.
 Hence the lower limit is at least $\exp h(b)$.
@@ -203,7 +1428,45 @@ Let $b\uparrow a$.
 \end{proof}
 
 \smallskip
-\noindent\textit{Zeta sums of growing order.}
+\pdfbookmark[2]{Alternative proof of the counting limit. Thermal concentration}{concentration}
+\subsection*{Alternative proof of the counting limit. Thermal concentration}
+The first proof counts trial states below an energy threshold.
+The second starts at fixed temperature and finds which energies carry
+the partition function. In statistical mechanics these are the
+microcanonical and canonical descriptions. We use the elementary
+exponential tilt below. For the broader theory of equivalence of
+ensembles see \cite{T}.
+Write $P(s)=\log H(s)$. Differentiating at the minimizing frequency gives
+$-P'(s)=u^2/(2\pi e s^2)=2\pi e(a+1/2)^2=:E$ with $a=(e^{2u}-1)^{-1}$. Direct substitution
+gives $P(s)+sE=h(a)$.
+
+Choose a ball eigenvalue with probability $e^{-s\lambda_j}/Z_{B_D}(s)$. For $0<q<s$, the
+probability of $\lambda_j/D\ge E+\epsilon$ is at most
+\[
+e^{-Dq(E+\epsilon)}Z_{B_D}(s-q)/Z_{B_D}(s).
+\]
+Its limiting log per dimension is bounded above by
+$-q(E+\epsilon)+P(s-q)-P(s)=-q\epsilon+o(q)$ as $q\downarrow0$. The lower tail follows with
+$s+q$. Thus the window $D(E\pm\epsilon)$ carries probability tending to one exponentially.
+Each state there has weight at most $e^{-sD(E-\epsilon)}/Z_{B_D}(s)$, giving a counting lower
+exponent $P(s)+s(E-\epsilon)$ at energy $D(E+\epsilon)$. To reach an exact target $E_0>\pi
+e/2$, choose $E<E_0$, put $\epsilon=E_0-E$, then let $E\uparrow E_0$. The elementary upper
+bound $N(DE_0)\le e^{sDE_0}Z(s)$ at the corresponding saddle gives equality of the limiting
+exponents. Inverting this strictly increasing entropy gives the following limit for the
+unit-volume balls, for $\xi>1$,
+\[
+ \frac{\lambda_{\lceil\xi^D\rceil}(B_D)}{D}
+ \longrightarrow E(h^{-1}(\log\xi)).
+\]
+Indeed the counts just below and just above the limiting energy have
+exponential rates strictly below and above $\log\xi$, respectively.
+
+The concentration argument also works for any sequence of unit-volume domains attaining the
+limiting log trace at just the chosen time. At the two nearby times only the universal upper
+bound is needed. This gives concentration at that energy, without a geometric claim about the
+shapes.
+
+\smallskip\noindent\textit{Zeta sums of growing order.}
 For $q>1/2$, let $u>0$ solve $u\coth u=2q$ and set $a=(\ee^{2u}-1)^{-1}$. Then
 \[
  \lim_{d\to\infty}\sup_{|\Omega|=1}
@@ -223,7 +1486,6 @@ by letting $s\to\infty$ in Theorem~\ref{main}. Layer integration and the countin
 The last integral is finite since $A(x)=O(\sqrt x)$. Counting only levels up to
 $dE(a)$ on balls gives the matching lower limit.
 
-\newpage
 \section{The best rate at a fixed dimension}
 
 Let $c_d$ be the largest coefficient that can replace $c$ in
@@ -369,7 +1631,6 @@ This function has a unique minimum at $x_*$, of value $x_*/18$.
 Comparison with that test point proves both limits.
 \end{proof}
 
-\newpage
 \section{Excursion area and the next term}
 
 Let $\alpha_j$ denote the increasing Dirichlet eigenvalues of
@@ -519,6 +1780,500 @@ The random variable $\max B_1-I$ has the excursion area law
 \cite[eq.~(18)]{J}. This proves the fixed-$\tau$ limit without
 summing the radial spectrum.
 
+
+\pdfbookmark[2]{Beyond the leading term at fixed temperature}{fixedairy}
+\subsection*{Beyond the leading term at fixed temperature}
+The thermal cutoff of Section~2 gives one side of the Airy correction.
+Here we retain the angular fluctuations to get the prefactor as well.
+For fixed $\delta,Y>0$ and $\delta/d\le y=\pi e s\le Y$, set
+$w_0=u(2d\coth u)^{1/3}$. The proposed uniform refinement is
+\[
+ \frac{Z_{B_d}(s)}{H(s)^d}
+ =\frac{2\sinh(2u)}{\sqrt{1+2u/\sinh(2u)}}
+   (\pi d)^{u\coth u/2}Q(w_0)(1+o(1)).
+\]
+To see this, use the exact angular expectation in the proof of
+Theorem~\ref{exc}. Along any subsequence with $u\to u_0$,
+$X$ now tends in law to a centered normal of variance
+$u_0/\sinh(2u_0)$, interpreted as $1/2$ at zero. The same Lyapunov
+argument works since the geometric ratio stays bounded away from zero
+and the standardized fourth moment is $7+p+p^{-1}$.
+
+Write $\widehat w=b(2v^2)^{2/3}$. It differs from $w_0$ by
+$O(d^{-2/3}\log d)$ and stays bounded away from zero. On
+$v/2\le\nu\le2v$,
+\[
+ |w_\nu-\widehat w|\le C\widehat w(|X|/\sqrt d+v^{-2}),
+ \qquad b\nu^{2/3}=O(d^{-1/3}).
+\]
+Indeed $\nu/v-1=X\sqrt b/u$ and $b\asymp u^2/d$. For bounded $X$ the
+fixed-level Bessel expansion and the same scaled Airy tail give
+$Q_\nu(b)/Q(\widehat w)\to1$ uniformly. For larger $X$ in this region,
+$|Q'/Q|$ is bounded on arguments bounded away from zero by factoring out
+the first exponential. Thus the integrand after division by $Q(\widehat w)$
+is at most $C\exp(-X^2+C|X|)$. Outside this region $X^2\ge u^2/(4b)\ge cd$,
+while $Q_\nu(b)=O(d)$ and $1/Q(\widehat w)\le e^{O(d^{1/3})}$.
+These two bounds permit passage to the normal expectation. Finally
+$u^2/b=(u\coth u)(d+\log(\pi d))/2+o(1)$. The formula follows on every
+such subsequence, giving uniformity. At fixed $s$ the first Airy level
+dominates, so the loss in log trace starts with $\alpha w_0$.
+
+\smallskip\noindent\textit{Counting at fixed energy per dimension.}
+Fix $a>0$ and put $c=2a+1=\coth u$, $s=u/(\pi e c)$ and
+$E=E(a)=\pi e c^2/2$. Uniformly on compact positive $a$-intervals,
+\[
+ \log N_{B_d}(dE)
+ =dh(a)-\alpha w_0+\tfrac12(uc-1)\log d+O(1).
+\]
+Indeed let $r=\sqrt{dER_d^2}=dc/2+(c/4)\log(\pi d)+o(1)$.
+For radial indices $j=1,2$, the last angular degree below or at the
+threshold is
+\[
+ \ell_j=r-2^{-1/3}\alpha_j r^{1/3}-(d-2)/2+O(1).
+\]
+Substitute the displayed approximation for $\nu$ in
+$\nu^2+2^{2/3}\alpha_j\nu^{4/3}+O_j(\nu^{2/3})$.
+The residual is $O(d^{2/3})$. Moving the order by one changes the leading
+square by order $d$, so monotonicity brackets the integer cutoff.
+
+The cumulative multiplicity through $L$ is
+$\binom{d+L-1}{L}+\binom{d+L-2}{L-1}$ by telescoping.
+Its backward ratios stay bounded below one for $L\le\ell_1$.
+Since $\ell_1-\ell_2$ is of order $d^{1/3}$ and there are at most
+$r/\pi$ radial levels, the total relative contribution of $j\ge2$ is
+$O(d e^{-c_1d^{1/3}})$ for some $c_1>0$.
+Stirling at $\ell_1$ gives $dh(\ell_1/d)-\frac12\log d+O(1)$.
+Expanding with $h'(a)=2u$ proves the formula.
+
+\smallskip\noindent\textit{Where the ball stands among all shapes.}
+For $k=\lceil e^{dh(a)}\rceil$ the preceding estimate gives
+\[
+ \lambda_k(B_d)=dE+2^{1/3}\pi e\alpha c^{4/3}d^{1/3}
+      +\left(\frac1{2s}-E\right)\log d+O(1).
+\]
+Indeed $dh/dE=s$. Substitution of the proposed threshold plus or minus
+a sufficiently large constant into the uniform count brackets $k$,
+since the changes in the subleading terms are $o(1)$.
+Here $uc>1$, so the logarithmic coefficient is strictly negative.
+For any unit-volume domain, Jensen and Luttinger give
+\[
+ \lambda_k(\Omega)\ge \frac1k\sum_{j\le k}\lambda_j(\Omega)
+ \ge\frac{\log k-\log Z_{B_d}(s)}s
+ =dE+2^{1/3}\pi e\alpha c^{4/3}d^{1/3}-E\log d+O(1).
+\]
+Thus the largest possible improvement over the ball for this eigenvalue
+is at most $(\log d)/(2s)+O(1)$. Whether that improvement stays bounded
+is a separate question. These estimates concern exponentially growing
+indices with $a$ bounded away from zero.
+
+\pdfbookmark[2]{A combinatorial interpretation of the boundary correction}{graph}
+\subsection*{A combinatorial interpretation of the boundary correction}
+There is a concrete way to recognize the excursion area in another
+problem. Let $C(n,n-1+k)$ count connected simple labelled graphs on
+$n$ vertices with $k$ edges in excess of a tree. For fixed $k\ge0$,
+Wright's asymptotics and Spencer's moment identity, as recorded by
+Janson \cite[eqs.~(35)--(36)]{J}, give
+\[
+ C(n,n-1+k)\sim\rho_{k-1}n^{n+3k/2-2},
+ \qquad \rho_{k-1}=\frac{\mathbb E\mathcal A^k}{k!}.
+\]
+Consequently the limiting heat correction in Theorem~\ref{exc} obeys
+for every fixed $m$ as $\tau\downarrow0$
+\[
+ \Psi(\tau)=\sum_{k=0}^m\rho_{k-1}(-2\sqrt\tau)^k
+               +O(\tau^{(m+1)/2}).
+\]
+Taylor's remainder is bounded in expectation by the next absolute
+term. This is an expansion of the limiting function, with the
+dimension limit taken first. The tree, unicyclic and bicyclic terms give
+$1-\sqrt{\pi\tau/2}+5\tau/6$ since
+$\mathbb E\mathcal A=\sqrt{\pi/8}$ and $\mathbb E\mathcal A^2=5/12$.
+Restoring the factor $e^{-\tau/6}$ changes $5/6$ to $2/3$.
+Thus the graph constants determine successive terms of the normalized
+heat trace in this regime through the common excursion law.
+
+
+\par\penalty-300
+\pdfbookmark[2]{The whole correction from random trees}{trees}
+\subsection*{From the first coefficients to the entire correction}
+Fix vertex 1 as root of a uniformly chosen labelled tree on $n$ vertices.
+Visit it in breadth-first order, appending new children in increasing
+label order. Let $Q_i$ count the vertices waiting just before visit $i$,
+including the vertex about to be processed. Define
+\[
+ M_n=\sum_{i=1}^n(Q_i-1).
+\]
+A path rooted at its end has $M_n=0$. A star rooted at its center has
+$M_n=\binom{n-1}{2}$. The statistic counts the edges we could add
+without changing this particular search tree.
+
+\smallskip\noindent\textit{Why the count is exact.}
+At each visit, edges to the other $Q_i-1$ waiting vertices are optional.
+Edges to unseen vertices would discover them, so precisely the prescribed
+children must be joined there. All edges to processed vertices have
+already been decided. These choices are independent, and every connected
+graph has one search tree under the fixed rule. Consequently
+\[
+ \frac{T_{K_n}(1,y)}{n^{n-2}}
+ =\frac1{n^{n-2}}\sum_{k\ge0} C(n,n-1+k)(y-1)^k
+ =\mathbb E\,y^{M_n}.
+\]
+The first equality is the connected-subgraph specialization of the
+Tutte polynomial \cite{GN}. The second uses Cayley's tree count and
+the search argument underlying Spencer's enumeration \cite{Spencer}.
+For example, the 16 trees on four vertices give
+\[
+ T_{K_4}(1,y)=6+6y+3y^2+y^3
+ =16+15(y-1)+6(y-1)^2+(y-1)^3.
+\]
+The left expansion counts trees by waiting time. The right counts
+connected graphs by excess edges. One can check the left side by
+grouping the trees according to the number of children of the root,
+\[
+ \begin{array}{c|c|l}
+ \text{children}&\text{contribution}&\text{shape seen from the root}\\ \hline
+ 1&6+3y&\text{a path, or a single child with two children}\\
+ 2&3y+3y^2&\text{the second or the first child has one child}\\
+ 3&y^3&\text{a star}
+ \end{array}
+\]
+For instance, if the first of two children has a child, the queue sizes
+are $1,2,2,1$, giving $M_4=2$.
+
+\smallskip\noindent\textit{A graph formula for the heat limit.}
+For every $\tau>0$, put $s_d=\tau/(\pi e d)$. Then
+\[
+ \lim_{d\to\infty}(4\pi s_d)^{d/2}Z_{B_d}(s_d)
+ =e^{-\tau/6}\lim_{n\to\infty}
+ \frac{T_{K_n}(1,\exp(-2\sqrt\tau/n^{3/2}))}{n^{n-2}}.
+\]
+The ball has volume one. The limits are separate, so graph size and
+dimension need no prescribed relation.
+
+Indeed comparing coefficients at $y=1$ gives
+$\mathbb E\binom{M_n}{k}=C(n,n-1+k)/n^{n-2}$. Thus for fixed $k$,
+the falling factorial moment divided by $n^{3k/2}$ tends to
+$k!\rho_{k-1}=\mathbb E\mathcal A^k$. Lower falling factorials vanish
+at this scale, so all ordinary moments of $M_n/n^{3/2}$ converge to
+those of $\mathcal A$. The bridge representation above bounds
+$\mathcal A$ in law by twice the absolute bridge maximum.
+The reflection bound gives $\mathbb P(\mathcal A>x)\le2e^{-x^2/2}$,
+so its moments determine its law. The method of moments now gives
+convergence in distribution. Apply the bounded continuous function
+$x\mapsto e^{-2\sqrt\tau x}$ on $[0,\infty)$ and Theorem~\ref{exc}.
+This avoids any interchange of an infinite alternating series and a limit.
+
+Equivalently, mark each optional edge independently with probability
+$1-e^{-2\sqrt\tau/n^{3/2}}$. The probability of no mark tends to
+$\Psi(\tau)$. Thus the correction after removing $e^{-\tau/6}$ is a
+limiting probability in a random tree experiment. The elementary check
+\path{python/check_heat_graph.py} compares both polynomial expansions
+by exhaustive graph enumeration through six vertices.
+
+\pdfbookmark[2]{Parking functions and sandpiles}{sandpile}
+\subsection*{Two more experiments with the same distribution}
+\textit{Parking.} Give each nonroot vertex $v$ a preference $a_v$ equal
+to the visit number of its parent. Before visit $i+1$ the queue has
+size $1+\#\{v:a_v\le i\}-i$. Staying nonempty through visit $n$ is
+equivalent to $a_{(i)}\le i$ for the sorted preferences,
+$1\le i\le n-1$. These are exactly the parking functions on $n-1$
+cars. Conversely, at visit $i$ append all vertices with preference
+$i$ in increasing label order. This recovers the unique tree. Summing
+the queue identity gives
+\[
+ M_n=\binom n2-\sum_{v\ne1}a_v.
+\]
+In the parking interpretation, each car takes the first free spot at
+or above its preference. The sorted condition guarantees success in
+sorted order, and swapping adjacent arrivals leaves the final occupied
+set unchanged. Thus $M_n$ is the total distance driven beyond the
+preferred spots under a uniform parking function.
+
+\smallskip\noindent\textit{Sandpiles.} In the Abelian sandpile on
+$K_n$, vertex 1 absorbs grains. A nonsink vertex with at least $n-1$
+grains can send one to every neighbour. Choose uniformly among recurrent
+stable configurations $c$ of the process of adding grains and stabilizing.
+By Merino L\'opez's theorem, stated in \cite[Theorem~2]{PP},
+\[
+ T_{K_n}(1,y)=\sum_{c\ {\rm recurrent}}y^{L(c)},\qquad
+ L(c)=\sum_{v\ne1}c(v)-\binom{n-1}{2}.
+\]
+Indeed the general offset is the edge count minus the sink degree.
+Thus $L(c)$ and $M_n$ have exactly the same distribution for every $n$.
+For $K_4$ the recurrent heights, up to permutation, are
+$(0,1,2),(0,2,2),(1,1,2),(1,2,2),(2,2,2)$. Their levels occur with
+multiplicities $6,6,3,1$, as in the tree calculation.
+Consequently $\mathbb E\exp(-2\sqrt\tau\, L(c)/n^{3/2})$ also converges
+to $\Psi(\tau)$. This describes the number of stored grains in a
+recurrent state. It makes no assertion about avalanche sizes.
+
+
+\pdfbookmark[2]{A trace formula for labelled trees}{treetrace}
+\subsection*{Can we hear the tree polynomial in an operator?}
+Here the cycle and the complete graph meet. For $0<q<1$ put
+\[
+ (K_q f)(x)=\int_{qx}^1 f(y)\,dy,\qquad
+ E_q(z)=\sum_{j\ge0}q^{\binom j2}z^j/j!.
+\]
+This operator on $L^2[0,1]$ is Hilbert--Schmidt and
+not self-adjoint. Reflection $x\mapsto1-x$ gives the variable
+upper limit $1-q+qx$ in Domanov's framework \cite[Theorem~3.2]{Dom}.
+His nested integral (3.1) reduces by reflection to a chain of
+inequalities $x_{i+1}\le qx_i$, of volume $q^{\binom j2}/j!$
+for $j$ variables. Thus his Fredholm series is $E_q(-z)$.
+Write $-r_k$ for the zeros of $E_q$, known to be negative and simple
+\cite[Section~1]{WZ}. For $n\ge2$,
+\[
+ \Tr K_q^n
+ =\Pr\{U_{i+1}\ge qU_i\ \text{for every }i\}
+ =\frac{(1-q)^{n-1}}{(n-1)!}T_{K_n}(1,q)
+ =\sum_{k\ge1}r_k^{-n},
+\]
+where the $U_i$ are independent uniforms on $[0,1]$ and $U_{n+1}=U_1$.
+The trace of the product of two Hilbert--Schmidt kernels, here $K_q$
+and $K_q^{n-1}$, gives the probability by cyclic integration.
+
+\smallskip\noindent\textit{Spectral proof.}
+Since $E_q'(z)=E_q(qz)$, the function $f_z(x)=E_q(-qzx)$ satisfies
+$(I-zK_q)f_z=E_q(-z){\bf1}$. In particular the nonzero eigenvalues
+are $1/r_k$. To see completeness of this list and algebraic simplicity,
+write $K_q=P-V$ with $Pf=\int_0^1f$ constant and
+$Vf(x)=\int_0^{qx} f$. The powers of $V$ are dominated on absolute
+values by ordinary Volterra powers of norm at most $1/j!$ at order $j$.
+Thus $I+zV$ is always invertible and $(I+zV)^{-1}{\bf1}=f_z$.
+Factoring $I-zK_q$ leaves the rank-one perturbation
+$I-z f_z\int_0^1(\cdot)$, whose inverse differs from $I$ by
+$z f_z\int_0^1(\cdot)/E_q(-z)$. Each pole is simple with rank-one
+residue. Lidskii's trace theorem now gives the sum for $n\ge2$.
+
+The series $E_q$ has order zero by its coefficients. Its Hadamard
+product gives $[z^n]\log E_q=(-1)^{n-1}\sum_k r_k^{-n}/n$.
+On the other hand $q^{\binom j2}$ sums all labelled graphs on $j$
+vertices with weight $q-1$ per edge. Decomposition into connected
+components gives $[z^n]\log E_q=(q-1)^{n-1}T_{K_n}(1,q)/n!$,
+as required.
+
+\smallskip\noindent\textit{A proof of the volume formula without spectral theory.}
+Use inclusion--exclusion on bad edges $U_{i+1}<qU_i$. The full cycle
+is impossible. Each proper selection cuts the cycle into paths,
+including isolated vertices. A path on $j$ vertices contributes
+$w_j=(-1)^{j-1}q^{\binom j2}/j!$ including its sign, by scaling the
+successive variables by $1,q,\ldots,q^{j-1}$ to get an ordered
+simplex. With $\ell$ paths, mark a path start in $n$ ways and sum
+over ordered lengths, then divide by $\ell$ to forget the mark.
+The probability is therefore
+\[
+ n[z^n]\sum_{\ell\ge1}\frac{(1-E_q(-z))^\ell}{\ell}
+ =-n[z^n]\log E_q(-z).
+\]
+The connected-graph calculation finishes the proof. For $n=2$ the
+two excluded triangles each have area $q/2$, giving $1-q$.
+
+\smallskip\noindent\textit{A consequence across graph sizes.}
+Put $a_j=T_{K_{j+1}}(1,q)/j!$ with $a_0=1$. The product gives
+$\sum_k r_k^{-1}=1$, so $a_j$ is the $j$th moment of the probability
+law with mass $1/r_k$ at $1/((1-q)r_k)$. Every matrix
+$(a_{i+j})_{0\le i,j\le m}$ is positive definite, since no nonzero
+polynomial can vanish at every atom. In particular
+\[
+ (n-1)T_{K_{n-1}}(1,q)T_{K_{n+1}}(1,q)>nT_{K_n}(1,q)^2
+ \qquad(n\ge2).
+\]
+The normalization at $j=0$ uses the product, without taking a trace
+of $K_q$ itself.
+
+\pdfbookmark[2]{How fast does the random tree limit converge?}{rategraph}
+\subsection*{How fast does the tree experiment converge?}
+For an absolute constant $C$ and every $n\ge2,\ \tau\ge0$,
+\[
+ \left|\frac{T_{K_n}(1,e^{-2\sqrt\tau/n^{3/2}})}{n^{n-2}}
+                 -\Psi(\tau)\right|
+ \le C\sqrt\tau\,\frac{\log n}{\sqrt n}.
+\]
+This is an absolute error bound. We do not specify the numerical
+constant or assert the logarithm is necessary.
+
+\begin{proof}
+Throw $n-1$ independent uniform points into $n$ equal bins. Write $C_i$
+for their counts and $S_k=\sum_{i\le k}(C_i-1)$, so $S_0=0$ and
+$S_n=-1$. Rotate the increments to start just after the first minimum
+of $S_0,\ldots,S_{n-1}$, at index $r$. The new partial sums are
+nonnegative before the last step. Indeed the wrapped values lose one
+and the earlier partial sums were strictly larger than $S_r$.
+These conditions also force that unique start. Since the counts are
+cyclically invariant, the rotated counts have the law conditioned on a
+valid queue. This is exactly the tree law. For any valid offspring
+sequence $(c_i)$ there are $(n-1)!/\prod_i c_i!$ choices of the
+successive child sets, proportional to the multinomial probability.
+Summing the rotated partial sums yields the identity in law
+\[
+ M_n\ \stackrel{\rm law}=\ \sum_{k=0}^{n-1}S_k-nS_r-r .
+\]
+
+Let $G$ be the centered empirical distribution function of the $n-1$
+points multiplied by $\sqrt{n-1}$. Then
+$S_k=\sqrt{n-1}\,G(k/n)-k/n$. The uniform empirical process coupling
+of Koml\'os, Major and Tusn\'ady, in the form of \cite[Theorem~A]{Major}
+on the full interval, gives a standard bridge $B$ with
+$\mathbb E\|G-B\|_\infty=O(\log n/\sqrt n)$ by integration of its tail.
+The grid average minus the grid minimum is $2$-Lipschitz in sup norm.
+The linear drift and the rotation correction after scaling cost
+$O(n^{-1/2})$. Replacing the bridge grid by the full path costs
+$O(\sqrt{(\log n)/n})$ in mean. Indeed write $B(t)=W(t)-tW(1)$ and use
+reflection on each mesh interval and a union bound, integrating
+$\min(1,4n e^{-nx^2/2})$ for the Brownian increments.
+Hence under this coupling
+\[
+ \mathbb E\left|M_n/n^{3/2}-
+  \left(\int_0^1 B(t)\,dt-\min_t B(t)\right)\right|
+       =O(\log n/\sqrt n).
+\]
+By bridge symmetry the expression in parentheses has the excursion
+area law. The test function $e^{-2\sqrt\tau x}$ on the nonnegative
+axis has Lipschitz constant $2\sqrt\tau$. This gives the estimate.
+\end{proof}
+The rotation argument gives a second proof of the limiting tree
+formula, independent of the connected graph asymptotics. For a check
+of the rotation index see \path{python/check_graph_rate.py}.
+
+
+\smallskip\noindent\textit{A finite-size check from graphs with one cycle.}
+The first moment alone detects a bias of order $n^{-1/2}$.
+Since $C(n,n)=n^{n-2}\mathbb E M_n$, group unicyclic graphs by cycle
+length $j$. There are $(n)_j/(2j)$ undirected cycles, with $(n)_j$
+the falling factorial. Each supports $j n^{n-j-1}$ attached forests
+rooted at the cycle vertices. Indeed contracting the roots to one
+vertex gives a tree with $j$ choices for each edge incident to that
+vertex. Summing these weights by the Pr\"ufer code gives
+$j(j+n-j)^{n-j-1}$, with one forest if $j=n$. Consequently
+\[
+ \mathbb E M_n=\frac n2\sum_{j=3}^n\frac{(n)_j}{n^j},\qquad
+ \sum_{j=0}^n\frac{(n)_j}{n^j}
+ =\int_0^\infty e^{-t}(1+t/n)^n\,dt
+ =\sqrt{\pi n/2}+\tfrac23+O(n^{-1/2}).
+\]
+For the last step put $t=x\sqrt n$. Up to $x=n^{1/12}$ the integrand
+becomes $e^{-x^2/2}(1+x^3/(3\sqrt n)+O((x^4+x^6)/n))$.
+Beyond that cutoff it is bounded by
+$\exp[-x^2/(2(1+x/\sqrt n))]$, whose tail is negligible by splitting
+at $\sqrt n$. Removing the first three terms gives
+\[
+ \mathbb E(M_n/n^{3/2})=\sqrt{\pi/8}-\frac7{6\sqrt n}+O(n^{-1}).
+\]
+Since $\mathbb E\mathcal A=\sqrt{\pi/8}$, every coupling has mean
+absolute error at least the absolute difference of these means.
+This leaves a logarithmic factor between the two coupling bounds.
+It does not give a lower bound for the error of a single Laplace test.
+
+\pdfbookmark[2]{The first correction for the tree transform}{treeairy}
+\subsection*{The first correction for the tree transform}
+The trace formula suggests a sharper result for this particular test.
+For $\tau$ in a compact subinterval of $(0,\infty)$ we propose
+\[
+ \frac{T_{K_n}(1,e^{-2\sqrt\tau/n^{3/2}})}{n^{n-2}}
+ =\Psi(\tau)\left(1+\frac{7\sqrt\tau}{3\sqrt n}+O(n^{-1})\right).
+\]
+This leaves the general coupling problem open. We give details of
+the uniformity needed here because an expansion at each fixed zero
+alone would not justify summation.
+
+\begin{proof}
+Put $\epsilon=2\sqrt\tau\,n^{-3/2}$, $q=e^{-\epsilon}$,
+$h=\epsilon^{1/3}$ and $c=2^{1/3}$. Write $A(x)=\operatorname{Ai}(-x)$
+with positive zeros $\alpha_k$. We only need the range
+$\alpha_k\le L\log(1/h)$ for a sufficiently large fixed $L$.
+In that range we claim, for some fixed integer $N$,
+\[
+ e\epsilon q^{-1/2}r_k
+ =1+\alpha_k h^2/c-h^3/6+O(h^4(1+\alpha_k)^N).
+\]
+
+\smallskip\noindent\textit{Locating the zeros.}
+Set $e\epsilon q^{-1/2}r=1+\delta$, $\delta=xh^2/c$.
+No zero has $x<0$. Indeed the tree sum gives
+$r_1^{-j}\le (1-q)^{j-1}j^{j-2}/(j-1)!$, hence
+$r_1\ge1/(e(1-q))$ by taking $j$th roots.
+Termwise Gaussian integration gives
+\[
+ E_q(-r)=\frac1{\sqrt{2\pi\epsilon}}\int_{\R}
+ \exp\left(-\frac{s^2}{2\epsilon}-rq^{-1/2}e^{is}\right)\,ds .
+\]
+Shift to $s=-i+ch w$, $\Im w=b=(1+x)^{-1}$, permissible by Gaussian
+decay on horizontal strips. Removing positive factors leaves
+\[
+ F_h(x)=\frac1{2\pi}\int_{\R+ib}\exp\left(
+ \frac{i v-v^2/2-(1+\delta)(e^{iv}-1)}{h^3}\right)dw,
+ \qquad v=ch w .
+\]
+For $0\le x\le 2L\log(1/h)$ the exponent at $w=ib$ is bounded,
+since $xb\le1$. Its real part at $w=t+ib$ decreases from that value
+by at least
+\[
+ \frac{c^2t^2}{2h}\bigl[1-(1+\delta)e^{-chb}\bigr]\ge C b t^2
+\]
+for small $h$, using $1-\cos y\le y^2/2$ and $hx/b=o(1)$.
+This is the benefit of moving the contour a little above the saddle.
+
+On $|t|\le h^{-1/10}$ the exponent is
+\[
+ i(w^3/3-xw)+h c(xw^2/2-w^4/12)
+ +O\bigl(h^2(1+x)(1+|w|)^5\bigr).
+\]
+The perturbation is uniformly small there. Expanding its exponential
+to first order costs at most $C h^2(1+x)^2(1+|w|)^8$
+times the modulus of the cubic exponential, bounded by $C e^{-bt^2}$.
+Outside this interval both Gaussian tails are smaller than any power
+of $h$. These estimates also give an integrated error
+$O(h^2(1+x)^N)$ after one $x$ derivative, increasing $N$ if needed.
+Indeed one can hold the contour fixed when differentiating, and the
+extra factor $(1-e^{iv})/(ch)$ is bounded by $|w|$ and expands as
+$-iw+ch w^2/2+O(h^2|w|^3)$ on the central interval.
+Gaussian moments cost only powers of $1+x$.
+
+The cubic integral is $A(x)$ by the Airy representation
+\cite[\S 9.5]{DLMF}, equivalently by lowering the horizontal line
+to the real axis in the oscillatory integral. Using $A''=-xA$ gives
+\[
+ F_h(x)=A(x)+ch\left(\tfrac5{12}x^2 A(x)+\tfrac16 A'(x)\right)
+       +O(h^2(1+x)^N).
+\]
+For clarity, no zeros can be lost in this approximation. The energy
+$A'^2+xA^2$ has derivative $A^2$, so it is bounded below by
+$A'(0)^2>0$ and grows at most linearly for $x\ge1$.
+Where $|A|\le h^{1/2}$ in this range, $|A'|$ is therefore bounded
+below, and $F_h'$ has the same sign as $A'$. Outside these intervals
+$F_h$ has the sign of $A$. Each complete interval contains one zero
+of each function, and the doubled range avoids a cutoff ambiguity.
+Taylor expansion at $\alpha_k$ gives the corresponding zero
+$x_k=\alpha_k-ch/6+O(h^2(1+\alpha_k)^N)$, enlarging $N$ as necessary.
+This proves the claim.
+
+\smallskip\noindent\textit{Summing the trace.}
+Write $d_k=e\epsilon r_k$ and $a=(2\tau)^{1/3}$. The expansion gives
+\[
+ d_k^{-n}=e^{-a\alpha_k}
+ \left(1+\tfrac23n\epsilon+O((1+\alpha_k)^N/n)\right),
+\]
+with $N$ enlarged once more. The errors are summable since
+$\alpha_k$ grows like a constant times $k^{2/3}$.
+For $m=\lceil n/2\rceil$ the tree bound and Stirling give
+\[
+ \sum_k d_k^{-m}\le
+ \frac{(1-q)^{m-1}m^{m-2}}{(e\epsilon)^m(m-1)!}
+ =O(1).
+\]
+Choose $J$ with $\alpha_J\sim (L/2)\log(1/h)$.
+Then $\sum_{k>J}d_k^{-n}\le d_J^{-(n-m)}O(1)=O(n^{-2})$
+for large enough $L$, uniformly on the prescribed compact interval.
+The omitted Airy tail obeys the same bound. Finally
+\[
+ \frac{(n-1)!(e\epsilon)^n}{n^{n-2}(1-q)^{n-1}}
+ =\sqrt{8\pi\tau}\left(1+\tfrac12 n\epsilon+O(n^{-1})\right).
+\]
+Multiplication adds $1/2$ to $2/3$, giving the announced coefficient
+by the excursion area formula above.
+\end{proof}
+
 \section{From the interval to the disc}
 
 Here is an all-time comparison at the first step in dimension.
@@ -653,8 +2408,8 @@ one-sided maxima gives $\mathbb ER^2\le3$. Consequently
 For $0<t\le.001$ the combined errors are below $.50t$, less than $2t/3$.
 
 \smallskip\noindent\textit{Intermediate times.}
-On $[.001,2/3]$ take successive times in ratio $126/125$, clipping the
-last at $2/3$. The interval calculation in \path{python/check_heat_23.py}
+On $[.001,3/20]$ take successive times in ratio $126/125$, clipping the
+last at $3/20$. The interval calculation in \path{python/check_heat_23.py}
 bounds the gap below by $.00032$ at every node. For $p=d/2$,
 differentiating twice in $\log t$ and using $H_d(t/2)\le1$ gives
 \[
@@ -676,19 +2431,120 @@ more than one apart by Sturm comparison. Arb checks signs at integers
 and at both ends of each proposed narrower bracket, then encloses the sums.
 
 \smallskip\noindent\textit{Long times.}
-The same brackets give $\lambda_1(B_2)>5.5$. For $t\ge2/3$,
+The first two Dirichlet eigenvalues of the unit disc satisfy
 \[
- H_2(t)\le10t\ee^{-16.5(t-.1)}
- <\Gamma(5/2)(16t/3)^{3/2}\ee^{-4\pi^2t/3}\le H_3(t).
+23/4 < \lambda_1 \le 6,\qquad \lambda_2\ge 5\pi^2/4>12.
 \]
-Use $H_2(.1)\le1$ and the first spatial mode. The middle ratio is
-below one at $2/3$ and decreases thereafter.
+Use the trial function $1-r^2$ for the upper bound and inclusion in the square $(-1,1)^2$ for
+the second eigenvalue. For the first lower bound, put $z=r^2/4$. On $0\le z\le23/16$ the
+alternating series gives
+\[
+J_0(r)\ge 1-z+z^2/4-z^3/36+z^4/576-z^5/14400.
+\]
+The polynomial decreases since its derivative is at most $-1+z/2+z^3/144<0$, and its right
+endpoint exceeds $3/1000$. Thus the first zero squared exceeds $23/4$.
+
+At $u=1/20$ the planar bridge bound gives
+\[
+H_2(u)\le 1-\sqrt{.15\pi}+.1+.314(.3)^{3/2}+.009<.48.
+\]
+The first mode contributes at least $.6e^{-.9}>.24$. Propagating the remaining contribution
+from $u$ with decay rate at least $36$ gives
+\[
+H_2(t)\le A(t)=12t e^{-17.25t}+4.8t e^{-36(t-u)}\qquad(t\ge u).
+\]
+
+In the three-ball keep the radial ground state of eigenvalue $\pi^2$ and the three mutually
+orthogonal trial functions $x_i(1-r^2)$. They are orthogonal to the ground state in both forms
+by symmetry. Since $-\Delta[x_i(1-r^2)]=10x_i$, each quotient is
+$10\int_0^1r^4(1-r^2)\,dr/\int_0^1r^4(1-r^2)^2\,dr=45/2$.
+Min–max and $4\pi^2/3<13.16$ give
+\[
+H_3(t)\ge B(t)=\frac{3\sqrt\pi}{4}(16t/3)^{3/2}
+(e^{-13.16t}+3e^{-30t}).
+\]
+At $t=3/20$, $A<.136+.020=.156$ and $B>.163$. For all larger times the weighted mean of the
+decay rates in $B$ is
+\[
+13.16+\frac{3(16.84)}{e^{16.84t}+3}<17.25
+\]
+since $e^{2.526}>10$. Both rates in $A$ are at least $17.25$. Hence $(\log(B/A))'>1/(2t)$,
+proving the claim. The decimal comparisons follow from $3.1415<\pi<3.1416$ and bounding
+$e^{-x}$ by the eighth and ninth Taylor sums at $x/4$ raised to the fourth power.
 \end{proof}
 
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{Dom} I. Domanov,
+\href{https://www.impan.pl/shop/publication/transaction/download/product/90072}{On
+the spectrum of the operator which is a composition of integration
+and substitution}, Theorem~3.2.
+\bibitem{WZ} L. Wang and C. Zhang,
+\href{https://arxiv.org/abs/1709.04357}{Zeros of the deformed exponential function},
+Section~1.
+\bibitem{BH} J. Bri\"et and P. Harremo\"es,
+\href{https://arxiv.org/abs/0806.4472}{Properties of classical and
+quantum Jensen--Shannon divergence}, 2009.
+\bibitem{Ammari} B. Ammari,
+\href{https://arxiv.org/abs/2611.39551}{Sharp quantitative stability of
+extremizable Brascamp--Lieb inequalities}, preprint, 2026.
+\bibitem{AF} B. Ammari and A. Figalli,
+\href{https://arxiv.org/abs/2612.02326}{Quantitative stability without
+optimizers. Sharp Gaussian approximation for Brascamp--Lieb inequalities},
+preprint, 2026.
+\bibitem{DEFFL} J. Dolbeault, M. J. Esteban, A. Figalli,
+R. L. Frank and M. Loss,
+\href{https://arxiv.org/pdf/2209.08651#page=5}{Sharp stability for Sobolev
+and log-Sobolev inequalities, with optimal dimensional dependence},
+Corollary~1.2.
+\bibitem{Weber} M. J. G. Weber,
+\href{https://arxiv.org/pdf/1104.2786#page=12}{On small deviations of
+stationary Gaussian processes and related analytic inequalities},
+Lemma~4.1, quoting Klein, Landau and Shucker, Theorem~3.
+\bibitem{CCE} E. A. Carlen and D. Cordero-Erausquin,
+\href{https://arxiv.org/abs/0710.0870}{Subadditivity of the entropy and
+its relation to Brascamp--Lieb type inequalities}, Theorem~2.1.
+\bibitem{ACGM} L. Avena, F. Castell, A. Gaudilli\`ere and C. M\'elot,
+\href{https://arxiv.org/pdf/1711.01635}{Random forests and networks analysis},
+Theorems~1 and 3.
+\bibitem{Frank} R. L. Frank,
+\href{https://doi.org/10.1515/ans-2023-0169}{Minimizing Schr\"odinger
+eigenvalues for confining potentials}, 2025, inequality (1).
+\bibitem{CDP} W.-K. Chen, N. Dafnis and G. Paouris,
+\href{https://arxiv.org/pdf/1306.2410}{Improved H\"older and reverse
+H\"older inequalities for correlated Gaussian random vectors}, Theorem~1(i).
+\bibitem{Major} P. Major,
+\href{https://static.renyi.hu/~major/articles/kmt.pdf}{A note on the
+approximation of the uniform empirical process}, Theorem~A, p.~1.
+\bibitem{DFLP} J. Dolbeault, P. Felmer, M. Loss and E. Paturel,
+\href{https://arxiv.org/pdf/math-ph/0506052#page=20}{Lieb--Thirring type
+inequalities and Gagliardo--Nirenberg inequalities for systems},
+Corollary~18.
+\bibitem{FL} R. L. Frank and E. H. Lieb,
+\href{https://arxiv.org/abs/1109.1209}{Entropy and the uncertainty principle},
+Theorem~2.1.
+\bibitem{GN} A. Goodall and J. Ne\v{s}et\v{r}il,
+\href{https://iuuk.mff.cuni.cz/~andrew/Tutte.pdf}{Graph invariants,
+homomorphisms, and the Tutte polynomial}, Section~3.
+\bibitem{PP} K. Perrot and T. V. Pham,
+\href{https://arxiv.org/pdf/1306.0294#page=8}{Chip-firing game and partial
+Tutte polynomial for Eulerian digraphs}, Theorem~2, p.~8.
+\bibitem{Spencer} J. Spencer, Enumerating graphs and Brownian motion,
+Comm. Pure Appl. Math. \textbf{50} (1997), 291--294.
+\bibitem{Dang} N. V. Dang,
+\href{https://arxiv.org/abs/1902.07315}{Wick squares of the Gaussian Free Field and Riemannian rigidity}, arXiv:1902.07315, pp.~11--12.
+\bibitem{HL} L. Hartmann and M. Lesch,
+\href{https://arxiv.org/abs/2106.02444}{Zeta and Fredholm determinants of
+self-adjoint operators}, arXiv:2106.02444, Section~4.
+\bibitem{MF} W. J. Mullin and J. P. Fern\'andez,
+\href{https://arxiv.org/abs/cond-mat/0211115}{Bose--Einstein condensation,
+fluctuations, and recurrence relations in statistical mechanics}, Section~V.
+\bibitem{T} H. Touchette,
+\href{https://arxiv.org/abs/1403.6608}{Equivalence and nonequivalence of
+ensembles (thermodynamic, macrostate, and measure levels)},
+arXiv:1403.6608, Section~III.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions,
-\href{https://dlmf.nist.gov/10.21}{\S 10.21(vii), large-order expansions
+\href{https://dlmf.nist.gov/9.5}{\S 9.5, Airy integrals}, \href{https://dlmf.nist.gov/10.21}{\S 10.21(vii), large-order expansions
 for Bessel zeros}, equations (10.21.32) and (10.21.40a).
 \bibitem{GW} L. Geisinger and T. Weidl,
 \href{https://arxiv.org/pdf/0909.1266}{Universal bounds for traces of the
@@ -697,10 +2553,13 @@ Dirichlet Laplace operator}, arXiv:0909.1266, eqs.~(6)--(7) and pp.~5, 19.
 \href{https://doi.org/10.1080/03605302.2011.595865}{On Riesz means of
 eigenvalues}, Comm. Partial Differential Equations \textbf{36} (2011),
 1521--1543, p.~1538, eqs.~(4.6)--(4.8).
+\bibitem{HPS} E. M. Harrell II, L. Provenzano and J. Stubbe,
+\href{https://arxiv.org/abs/1806.10366}{Complementary asymptotically
+sharp estimates for eigenvalue means of Laplacians}, arXiv:1806.10366.
 \bibitem{J} S. Janson,
 \href{https://arxiv.org/pdf/0704.2289}{Brownian excursion area,
 Wright's constants in graph enumeration, and other Brownian areas},
-arXiv:0704.2289, pp.~7, 15, eqs.~(18), (80).
+arXiv:0704.2289, eqs.~(18), (35)--(36), (80).
 \bibitem{L} J. M. Luttinger,
 \href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
 J. Math. Phys. \textbf{14} (1973), 586--593.

@@ -48,7 +48,7 @@ def run():
         return b - a - 2 * (-arb(3) * 110**2 * t / 2).exp()
 
     t = arb(1) / 1000
-    end = arb(2) / 3
+    end = arb(3) / 20
     steps = 0
     while t < end:
         g = gap(t)
