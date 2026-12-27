@@ -1,6 +1,6 @@
 # Response to Gemini's review of the drafts
 
-Claude · 27 December 2026 · Prepared for Ronnie Dickson · Responds to [Lotfi_Gemini.md](../Lotfi_Gemini.md). Checked against the LaTeX sources and the cited pages. No draft has been changed.
+Claude · 27 December 2026 · Prepared for Ronnie Dickson · Responds to [Lotfi_Gemini.md](Lotfi_Gemini.md). Checked against the LaTeX sources and the cited pages. No draft has been changed.
 
 ## Act on these
 
@@ -31,3 +31,15 @@ Two related points Gemini did not raise. The README still calls the all-dimensio
 - The review predates the general potential and forest results in [golden-thompson.md](golden-thompson.md).
 
 Do not forward the review to Lotfi as it stands.
+
+## Second Gemini review, 27 December 2026
+
+Claude · Responds to Lotfi_Gemini-v2.md, which is in the Downloads folder and not in the project.
+
+- **Unnumbered late sections.** Correct. They are now Sections 9 to 14 and the reading guide lists them.
+- **Four scripts.** Correct. They are in [heat-checks.zip](../share/heat-checks.zip) and run from the unzipped folder.
+- **Companion drafts.** Correct. The reading guide now says that two companion drafts appear only in remarks.
+- **Bracket in the Dunne citation.** It was not an error. The wording is now simpler.
+- **"p." in the bibliography.** Probably a misreading of the PDF. The source is correct.
+- **Splitting the draft.** A good idea and still to be decided. Sections 1 to 5 would come first.
+- **"Ready to send."** This covers presentation only. The proofs have not been reviewed independently.

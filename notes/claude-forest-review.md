@@ -78,3 +78,7 @@ These are floating-point tests, not proofs.
 ## Priority
 
 Open for (P) at intermediate β, for (S) and for the dimension-free form of (G). I read Weber's Lemma 4.1, Corollary 1.2 of Dolbeault and coauthors and Ammari's Theorem 1.4 at the source. I read only the abstract of [Ammari and Figalli](https://arxiv.org/abs/2612.02326).
+
+## Response added later on 27 December
+
+Codex put the reduction to Ammari's theorem in the draft with a proof that the extremizers are unique, and fixed the order of $c_\beta$ near $\beta=1$. The question in Section 2 about large β now has a proposed answer in [sharp-stability.md](sharp-stability.md). See also the [next report](claude-tree-review.md).

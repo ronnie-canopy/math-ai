@@ -11,7 +11,7 @@
 \newcommand{\tr}{\operatorname{Tr}}
 \title{A volume shift in the Berezin inequality uniform in dimension}
 \author{Research draft for Lotfi Hermi}
-\date{25 December 2026. Independent review and priority checks pending.}
+\date{27 December 2026. Independent review and priority checks pending.}
 \begin{document}
 \begin{abstract}
 How far can one lower the energy in Berezin's inequality using only the
@@ -958,7 +958,97 @@ the two ranges overlap at $1360$ and $1361$. These fixed-dimensional
 claims await independent review and are not used in the proof of the
 dimension-uniform constant above.
 
+\section{Free fermions and the entropy of their density}
+What part of the shift survives without a container? For spinless
+noninteracting fermions at zero temperature the chemical potential
+$z$ selects the levels below $z$. The grand potential is
+\[
+ \inf_{0\le n_i\le1}\sum_i(\lambda_i-z)n_i=-R_1(z).
+\]
+Each level is filled or empty according to the sign of its coefficient.
+The restriction to one particle per state is the Pauli principle.
+At fixed particle number the same rule fills the lowest levels,
+which explains the two formulations of Theorem~\ref{all}.
+
+\smallskip\noindent\textit{Replacing the container by a density.}
+On $\R^d$ let $0\le\gamma\le I$ be a one-particle density matrix
+with $\tr\gamma=N\ge1$, kinetic energy $K=\tr(-\Delta\gamma)$
+in the form sense, and position density $\rho$ of integral $N$.
+Write $P=\rho/N$ and $H=-\int P\log P$. Assume finite kinetic energy
+and absolute integrability of $P\log P$. The effective volume $e^H$
+equals $V$ for the uniform density on a set of volume $V$.
+For $h(a)=(1+a)\log(1+a)-a\log a$, $h(0)=0$, the mixed-state
+inequality (M) in the companion draft \cite{H} gives the proposed bound
+\[
+ \frac{K}{dN}e^{2H/d}\ge
+ 2\pi e\left(h^{-1}\left(\frac{\log N}d\right)+\frac12\right)^2
+ \ge\frac{2\pi}e N^{2/d}+\frac{\pi e}6 . \tag{E}
+\]
+This argument is analytic and independent of the interval calculations
+in Theorem~\ref{all}. Indeed every eigenvalue of $\gamma/N$ is at
+most $1/N$, so its entropy is at least $\log N$. For infinite rank,
+truncate $\gamma$ in its eigenbasis, replacing $N$ by the partial
+trace before normalizing. The position entropies converge since the
+unnormalized partial densities divided by $N$ have the form
+$\theta P$ with $0\le\theta\uparrow1$ on $\{P>0\}$ and
+$|\theta\log\theta|\le1/e$. This also avoids assuming finite
+von Neumann entropy. The second inequality follows from the exponential
+heat estimate in the entropy optimization of \cite{H}, at
+$s=e^{1-2h(a)}/(4\pi)$ with $a=h^{-1}((\log N)/d)$.
+
+The leading term alone also follows from Rumin
+\cite[Corollary~1.7]{Rumin}. With Fourier kernel $e^{-2\pi i x\cdot\xi}$,
+the momentum entropy of the normalized state is at least $\log N-H$
+and at most $(d/2)\log(eK/(2\pi dN))$ by Gaussian comparison.
+Finite kinetic energy controls the positive entropy part in momentum
+space by comparison with a Gaussian.
+
+\smallskip\noindent\textit{Sharpness by filling oscillator shells.}
+Fix $a>0$. Occupy once each product Hermite state of
+$-\Delta+|x|^2$ with total excitation at most $m=\lfloor ad\rfloor$.
+Counting weak compositions and using Stirling gives
+\[
+ N=\binom{m+d}{d},\qquad \frac{\log N}{d}\longrightarrow h(a).
+\]
+For a mode of excitation $j$, kinetic and potential energies both
+equal $j+d/2$ by the virial identity. Hence
+\[
+ \frac{K}{dN}=\frac1d\int |x|^2P(x)\,dx\le m/d+1/2 .
+\]
+The Gaussian maximizes entropy at fixed second moment, so
+$e^{2H/d}\le2\pi e(m/d+1/2)$. The resulting upper bound for the
+left side of (E) tends to $2\pi e(a+1/2)^2$, matching the first
+lower bound. The ground state gives $a=0$. Thus the first curve is
+attained in the limit at every prescribed value of $\lim(\log N)/d$.
+
+Now let $a\to\infty$ \emph{after} the dimension limit. With $b=a+1/2$,
+integrating $1+\log x$ over $[b-1/2,b+1/2]$ gives
+$h(a)=1+\log b-1/(24b^2)+O(b^{-4})$. Consequently
+\[
+ 2\pi e b^2-\frac{2\pi}e e^{2h(a)}
+ \longrightarrow\frac{\pi e}6 .
+\]
+This proves sharpness of the additive constant for the indicated
+leading coefficient across all dimensions, even using only orthogonal
+projections. The ratio of the first curve to $N^{2/d}$ tends to $2\pi/e$, so the leading coefficient cannot increase.
+
+\smallskip\noindent\textit{Where the volume analogy fails.}
+Simply putting $V=e^H$ in the eigenvalue sum of Theorem~\ref{all}
+would replace $2\pi/e$ in (E) by
+$4\pi\Gamma(1+d/2)^{2/d}/(d+2)$. For $N=1$ a normalized Gaussian
+has left side $\pi e/2$. Thus the substitution fails whenever
+\[
+ \frac{4\Gamma(1+d/2)^{2/d}}{d+2}>\frac e3 .
+\]
+This holds for $1\le d\le6$ by the half-integer gamma formulas,
+using $\pi>3.14$ and $e<2.719$ and raising to the power $d$.
+In the closest case $d=6$ it reduces to $6>(2e/3)^3$.
+This test leaves open what happens in higher dimensions.
+
 \begin{thebibliography}{99}
+\bibitem{Rumin} M. Rumin,
+\href{https://arxiv.org/pdf/1008.1674#page=6}{Balanced distribution-energy
+inequalities and related entropy bounds}, Corollary~1.7.
 \bibitem{Al} A. Alexa,
 \href{https://arxiv.org/abs/2512.08966v4}{A dynamical approach to the Berezin--Li--Yau
 inequality}, arXiv:2512.08966v4, Theorem~1.1.

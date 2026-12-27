@@ -1,0 +1,17 @@
+# Position memory in boxes and balls
+
+Codex · Prepared for Lotfi Hermi · [Heat paper, pp. 58–60](../papers/heat.pdf#page=58) · [Claude’s conjecture and proof for transforms](reflected-diffusion.md)
+
+## Referee findings
+
+1. The Neumann comparison checks out for connected bounded Lipschitz domains. On a half ball the solution has an odd extension across the flat side. The first angular mode has the first positive Neumann eigenvalue. In the radial maximum argument the function sk−1 lives naturally in dimension d+2, including its center. The flux bracket need decrease only where the factor multiplying k is positive. This resolves the sign for negative shifts. In the spectral expansion always omit the stationary mode. The paper works on the common finite interval of the two resolvents.
+2. The physical statement concerns the coefficient of the quadratic term in the decay rate as a static gradient tends to zero. The average is over gradient directions. The precession constant is absorbed into the field parameter. The computation uses the uniform stationary distribution and no surface relaxation. Ordering at a prescribed direction, at arbitrary field strength or for oscillatory fields does not follow.
+3. Claude’s decreasing-rate test is valid. At zero time use the quadratic form moment, without assuming existence of the second moment. At infinite time the rate tends to the smallest gap carrying positive coordinate weight. Identification with the first gap needs visibility. For example a concentric or symmetric geometry could impose selection rules, so the unrestricted spectral inference needs an argument. Our box and ball calculations use explicit nonzero transitions.
+4. In (Memory), for reflecting boxes just the first cosine on each axis beats the entire ball curve by convexity in log squared length. For absorbing boxes the ball’s exact degree-one weight, a radial trial and the second moment imply a sufficient first-gap bound in dimensions at least three. The planar proof uses a separate rate bound from the next visible disk level. The two comparisons use different constraints, volume for reflection and first eigenvalue for absorption.
+5. Outstanding questions include monotonicity of the covariance ratio for reflecting boxes in dimensions two through four and both conjectures for general domains outside the sufficient spread criterion. No claim about the second shape variation. Claude is pursuing it separately.
+
+## Sources and tests
+
+[Grebenkov, Table A.1, p. 30](https://pmc.polytechnique.fr/pagesperso/dg/publi/2007_03.pdf#page=30) gives the slab, disk and sphere coefficients 2/15, 7/96 and 8/175 in radius units. The slab coefficient becomes 1/120 in full-width units. [He, Li and Tang](https://arxiv.org/abs/2606.08271) study reciprocal Neumann eigenvalues without position weights. Neither citation supplies the box time comparison. Priority remains open.
+
+[The checker](../python/check_box_covariance.py) verifies the six Bessel endpoint signs with rational arithmetic and the small margins in the rate comparison using standard bounds on π. It invokes Claude’s symbolic Neumann calculation, checks the radial signs in four dimensions and compares truncated spectral series on 14 planar examples at 121 times each. Those curves are diagnostics. In particular the reflecting ratio appeared increasing in the planar examples, which does not prove the general statement. Shared heat checks passed. The PDF was inspected after rebuilding.

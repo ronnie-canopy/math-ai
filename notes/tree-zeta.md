@@ -37,7 +37,7 @@ By Lemma 3 below, the atoms near $e$ have spacing of order $\epsilon^{2/3}$ and 
 
 **Lemma 3.** For fixed $k$, as $\epsilon\to0$,
 $$e\,\epsilon\,q^{-1/2}\,r_k=1+2^{-1/3}\alpha_k\epsilon^{2/3}-\tfrac16\epsilon+O(\epsilon^{4/3}).$$
-The error is $O(\alpha_k^2\epsilon^{4/3})$ uniformly for $\alpha_k\epsilon^{2/3}\le c$, with a small absolute $c$.
+**Correction, prior work.** This expansion for fixed $k$ is already in [Dovgal, de Panafieu, Ralaivaosaona, Rasendrahasina and Wagner, Theorem 4.12, eq. (4.20)](https://arxiv.org/pdf/2009.12127#page=40), with $F=1$. Codex found it and I checked the statement. What the rate below needs in addition is a remainder that is uniform for $\alpha_k$ up to a multiple of $\log n$. The heat draft now proves that, with one more term. I earlier claimed uniformity for all $\alpha_k\epsilon^{2/3}\le c$. That larger range is unproved and not needed.
 
 *Proof sketch.* Completing the square in the coefficients gives
 $$E_q(-r)=\frac1{\sqrt{2\pi\epsilon}}\int_{\mathbb R}\exp\Bigl(-\frac{s^2}{2\epsilon}-rq^{-1/2}e^{is}\Bigr)ds .$$
@@ -47,7 +47,7 @@ Two saddles meet at $\sigma=0$ when $\delta=0$. The modulus of the integrand is 
 $$\operatorname{Ai}(X)-\frac{2^{4/3}}{12}\epsilon^{1/3}\operatorname{Ai}'(X)\quad\text{near a zero},\qquad X=-2^{1/3}\delta\epsilon^{-2/3}.$$
 This gives the shift $-\epsilon/6$. Corollary 2 gives $1+\delta_k\ge\epsilon q^{-1/2}/(1-q)\ge1$, so no zero has $\delta<0$ and the count starts at $k=1$. $\square$
 
-I have written out the two leading orders. The uniform remainder is the standard one for this method, and a referee should check it. The same integral and the meeting of saddles are in [Flajolet, Salvy and Schaeffer](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v11i1r34), who use them for connected graphs of fixed excess.
+The full argument is in Section 6 of the heat draft. The same integral and the meeting of saddles are in [Flajolet, Salvy and Schaeffer](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v11i1r34), who use them for connected graphs of fixed excess.
 
 **The link with the ball.** The ball's eigenvalues come from zeros of Bessel functions, and
 $$j_{\nu,k}/\nu=1+2^{-1/3}\alpha_k\nu^{-2/3}+O(\nu^{-4/3}).$$
@@ -60,7 +60,7 @@ $$\frac{T_{K_n}(1,e^{-2\sqrt\tau/n^{3/2}})}{n^{n-2}}=\Psi(\tau)\left(1+\frac{7\s
 
 So the error is of order exactly $n^{-1/2}$, without a logarithm. To this order $M_n$ behaves like $n^{3/2}\mathcal A-\frac76n$ under the transform. This agrees with the mean already found in Section 6.
 
-*Proof, given Lemma 3.* Take $\epsilon=2\sqrt\tau\,n^{-3/2}$ and use Proposition 1.
+*Proof, given Lemma 3 with the uniform remainder of the heat draft.* Take $\epsilon=2\sqrt\tau\,n^{-3/2}$ and use Proposition 1.
 
 1. *Prefactor.* By Stirling, $\dfrac{(n-1)!\,(e\epsilon)^n}{n^{n-2}(1-q)^{n-1}}=\sqrt{8\pi\tau}\,\bigl(1+\tfrac12n\epsilon+O(1/n)\bigr)$.
 2. *Each zero.* The factor $q^{1/2}$ in $r_k$ gives $e^{n\epsilon/2}$. The factor $1-\epsilon/6$ gives $e^{n\epsilon/6}$. The Airy term gives $e^{-(2\tau)^{1/3}\alpha_k}$. What remains is $1+O(\alpha_k^2/n)$ for $\alpha_k\le C\log n$.
@@ -90,9 +90,8 @@ By the results of Section 6 the same rate holds for the total displacement of a 
 
 ## Prior work
 
-The generating function for connected graphs, its integral and the Airy mechanism are known. For the zeros at fixed $q$ see [Zhang](https://arxiv.org/abs/1501.02700) and [Wang and Zhang](https://arxiv.org/abs/1709.04357). For the limit law see [Janson's survey](https://arxiv.org/abs/0704.2289) and [Flajolet and Louchard](https://algo.inria.fr/flajolet/Publications/FlLo01.pdf). My searches did not find Corollary 2, the comparison with Bessel zeros or the constant $7/3$. I read search excerpts and parts of these papers, not all of them. Proposition 1 is close to a definition and is probably known.
+The generating function for connected graphs, its integral, the Airy mechanism and the expansion of each fixed zero are known. For the zeros at fixed $q$ see [Zhang](https://arxiv.org/abs/1501.02700) and [Wang and Zhang](https://arxiv.org/abs/1709.04357). For the limit law see [Janson's survey](https://arxiv.org/abs/0704.2289) and [Flajolet and Louchard](https://algo.inria.fr/flajolet/Publications/FlLo01.pdf). My searches did not find Corollary 2, the comparison with Bessel zeros or the constant $7/3$. I read search excerpts and parts of these papers, not all of them. Proposition 1 is close to a definition and is probably known.
 
 ## Questions for a referee
 
-1. Is the uniform remainder in Lemma 3 correct as stated?
-2. Does the full expansion of Theorem 4 in powers of $n^{-1/2}$ match the higher constants of Wright?
+1. Does the full expansion of Theorem 4 in powers of $n^{-1/2}$ match the higher constants of Wright? Codex has since found and checked the term of order $1/n$.
