@@ -1,0 +1,83 @@
+% bsq_10_removing_singular_spectrum.tex Theorem 4.1 thm:purejoin
+Let $q_1,p$ be real, smooth and bounded with all derivatives. In any nonempty open interval of the $x$-axis there is an arbitrarily small
+$C_c^\infty$ perturbation of $p$ alone, of either prescribed sign, for which the spectrum is purely absolutely continuous, with the same absolutely continuous multiplicity almost everywhere.
+The diagonal spectral measures of the perturbed operator have densities in $L^s_{\rm loc}$ for every $1<s<2$.
+In particular both prescriptions of Theorem~XI.\ref{XI-thm:infiniteintervals} can be realized with purely absolutely continuous spectrum for arbitrary compact sets.
+
+\emph{Scalar variations.} Choose $[b,c]$ inside the given interval. In the modified jets of Part~IV the equation at energy $E$ has matrix
+\[
+ A=N-\tfrac12q_1N^T-(p+E)Y,\qquad N=e_{12}+e_{23},\quad Y=i e_{31},
+\]
+where $e_{ij}$ are matrix units. As in the variation formula before Proposition~IV.\ref{IV-prop:onto}, the derivative of the transfer under variations of $p$, translated to the identity, has range
+the real span of $T^{-1}YT$ on $[b,c]$, where $T'=AT$. We may base $T$ at any interior point $s$ since this only conjugates the span.
+
+Put $D V=V'+VA-AV$. At $s$ with $T(s)=1$ the derivatives of $T^{-1}YT$ of orders zero through seven are
+$D^jY(s)$, $0\le j\le7$. Use these as columns, reading the entries by rows and omitting the last entry.
+The determinant is a polynomial in the coefficient jets and $E$, cubic in $p'(s)$ with leading coefficient $-108864i$.
+Indeed give $q_1$ weight two, $p+E$ weight three and each derivative weight one.
+Entry $(a,b)$ of $D^jY$ has weight $j-2+a-b$, by induction. The determinant has weight twelve.
+Thus the cubic coefficient is constant. To compute it set $s=0$, $q_1=E=0$, $p(x)=x$.
+In column order the recursion gives
+\[
+ Y,\quad i(e_{32}-e_{21}),\quad i(e_{11}-2e_{22}+e_{33}),\quad
+ 3i(e_{12}-e_{23}),\quad 6i e_{13},\quad -3N^T,\quad
+ 12(e_{11}-e_{33}),\quad 21N .
+\]
+These give the stated determinant.
+
+Make small changes of $p$ at two distinct points in $(b,c)$. First choose the slope at one point so that the determinant at $E=0$ is nonzero.
+Its polynomial in $E$ then has only finitely many real zeros. At the other point choose the slope so that the determinant is nonzero at all those energies.
+Both choices are possible in arbitrarily small open intervals, keeping the remaining jets fixed, by adding cutoffs of linear functions.
+Thus at every real energy the span contains eight independent elements, since it is closed and contains the derivatives at each base point up to conjugation.
+This is the whole Lie algebra of the transfer group, isomorphic to $\mathfrak{su}(1,2)$.
+
+\emph{Randomization.} To prescribe the sign, first add a small smooth bump of that sign supported in the given interval and constant and nonzero on $[b,c]$.
+Perform the two slope changes on this background and then add $\sum_{j\ge1}t_j f_j$ to $p$, where the $t_j$ are independent uniform variables on $[-1,1]$.
+Take real $f_j\in C_c^\infty((b,c))$ supported away from the two points, with span dense in $L^1(b,c)$.
+By rescaling separately make $\sum_j\|f_j\|_{C^m}$ finite for every $m$ and arbitrarily small for any prescribed finite list of $m$.
+Keep both the slope corrections and the series smaller in sup norm than a third of the absolute plateau height.
+The series depends continuously on the compact parameter cube in every $C^m$ norm and leaves both jets fixed.
+The real-energy transport argument at the end of Theorem~XI.\ref{XI-thm:infiniteintervals} shows that the absolutely continuous multiplicity is unchanged for each realization.
+
+Use the modified jets of Part~IV in a fixed basis with form $\operatorname{diag}(1,-1,-1)$.
+For $z=E+iy$, $y>0$, write the left Weyl line at $b$ and the right line for $\bar z$ at $c$ as $[1:w]$ and $[1:u]$ with $w,u$ in the open unit ball of $\C^2$.
+These data are independent of the parameters. Write $[1:v]$ for the transport of $[1:w]$ to $c$ at $z$.
+For all input $w$ in the closed ball and $y\ge0$ this is defined and $|v|\le1$, since the flux increases to the right for $y>0$ and is constant for $y=0$.
+
+\emph{A probability bound.} Uniformly for $E$ in a compact interval, $0\le y\le1$ and arbitrary $w,u$ in the closed ball, we claim
+\[
+ \mathbb P\{|1-u^*v|<h\}\le C h^2,\qquad 0<h<1/2 .
+\]
+Equality $u^*v=1$ requires $u=v$ on the unit sphere and $y=0$, by strict flux increase for nonzero solutions.
+At any such configuration the derivative of the transfer in finitely many parameters is onto the tangent space of $SU(1,2)$.
+Indeed the scalar span above applies to every realization.
+The variation formula is continuous in the $L^1$ directions, so the chosen span suffices.
+
+Near this configuration rotate coordinates smoothly in $u$ so that $u=(r,0)$ with $r=|u|$.
+At equality $v=(1,0)$ and the three real coordinates
+\[
+ (\operatorname{Im} v_1,\operatorname{Re} v_2,\operatorname{Im} v_2)
+\]
+have an invertible derivative in three parameters. Indeed the subgroup $SU(2)$ rotating the last two entries of the jet acts transitively on the unit sphere in $\C^2$.
+On a small product neighbourhood the change of these three parameters to the displayed coordinates is one-to-one with Jacobian bounded away from zero, uniformly in the other variables.
+To see this, keep the derivative close to its invertible value at the centre on a convex parameter box, using continuous dependence in the variation formula.
+On the event in question $r>1-h$, so $|\operatorname{Im}v_1|\le2h$ and $|v_2|^2\le 1-(1-h)^2\le2h$.
+Thus the volume in these coordinates is $O(h^2)$. Condition on all other parameters and use a finite cover of the compact equality set.
+On the complement of the neighbourhoods the denominator is bounded away from zero. This proves the claim.
+
+\emph{Spectral measures.} For $1<s<2$ the bound gives $\mathbb E|1-u^*v|^{-s}\le C_s$ by integration.
+By Lemma~I.\ref{I-lem:weyl}(iii) based at $c$,
+\[
+ |G_H(x,x,z)|\le C |1-u^*v|^{-1}
+\]
+for the perturbed operator, uniformly for $x,E$ in compact intervals and $0<y\le1$.
+Indeed both normalized jets at $c$ are bounded and their transfers to $x$ are uniformly bounded.
+Write $D(z)=1-u^*v$. For a compact energy interval $I$, Fatou's lemma gives almost surely
+\[
+ \liminf_{n\to\infty}\int_I |D(E+i/n)|^{-s}\,dE<\infty .
+\]
+
+Along a bounded subsequence the imaginary parts of the diagonal resolvents are therefore bounded in $L^s(I)$ for every fixed $x$.
+By weak compactness and Stieltjes inversion the diagonal measures have $L^s$ densities in the interior of $I$.
+Take a countable exhaustion and exponents increasing to two.
+The total family of resolvent vectors used in Theorem~XI.\ref{XI-thm:infiniteintervals} now gives pure absolute continuity.

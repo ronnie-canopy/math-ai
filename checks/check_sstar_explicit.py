@@ -1,12 +1,12 @@
-"""Paper 0, the remark after Proposition 11.2: 3n compact ovals with s_* = 0 from Proposition 10.2.
+"""Paper 0R, the remark after Proposition 4.2: 3n compact ovals with s_* = 0 from Proposition 3.2.
 
-For m' = 3n + 1 the curve of Proposition 10.2, y^3 - 3 z beta gamma y = z beta^3 + z^2 gamma^3 - eps gamma, has
+For m' = 3n + 1 the curve of Proposition 3.2, y^3 - 3 z beta gamma y = z beta^3 + z^2 gamma^3 - eps gamma, has
 beta monic of degree n and deg gamma <= n - 1, so deg S = 2n, and 3n compact ovals. Adding eta z^(3n+2) gives a
 curve of the family m = 3n + 2 with deg S = 2n, that is s_* = 0. For small eta its compact ovals persist, and
-Proposition 11.1 allows no more.
+Proposition 4.1 allows no more.
 
 Tested, exactly (sympy, rational arithmetic):
-A. m = 5, 8, 11 (n = 1, 2, 3) with the pairs of Proposition 10.2 for t_k = k (from check_m_curves.py) and
+A. m = 5, 8, 11 (n = 1, 2, 3) with the pairs of Proposition 3.2 for t_k = k (from check_m_curves.py) and
    eps = 1/100 as there: for the listed eta, the curve is nonsingular (resultants) and has exactly 3n compact ovals.
 B. The example y^3 - 21 z (z+6) y = z^5/10^6 + z (z+6)^3 + 343 z^2 - 7/100 (beta = z + 6, gamma = 7).
 C. The shift of z that makes the monic T free of z^(m-1) keeps deg S = 2n.

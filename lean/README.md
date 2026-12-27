@@ -38,8 +38,8 @@ To list the axioms a theorem uses, put `#print axioms Boussinesq.sharp2` (or `Bo
 | `velocity_square`, `velocity_product`, `velocity_quotient` | I.5.4, both equalities of eq:velsquare and the square in the derivative of Y/t. |
 | `velocity_cutoff` | After II.4.2, the cutoff identity with its total derivative displayed. |
 | `velocity_riccati`, `velocity_gauge` | I.5.4, eq:velsquare. Starting with a nonzero real gauge solving −3w″ − qw = gw, derive the Riccati relation and the diagonal identity F′ = B + 3∣Du∣² + gY. No constancy assumption on g is needed for the algebra. |
-| `velocity_polarized` | III.4.7, Step 2, the mixed derivative of the corrected product. The involution commutes with the derivative and fixes the ground-state slope. |
-| `normalizedPair`, `velocity_pair_delta` | III.4.7, Step 3, the mixed pairing for normalized complex jets. With the base energy first this is the conjugate of the corrected second-jet increment. Only the first jet needs to be null. |
+| `velocity_polarized` | III.3.7, Step 2, the mixed derivative of the corrected product. The involution commutes with the derivative and fixes the ground-state slope. |
+| `normalizedPair`, `velocity_pair_delta` | III.3.7, Step 3, the mixed pairing for normalized complex jets. With the base energy first this is the conjugate of the corrected second-jet increment. Only the first jet needs to be null. |
 | `velocity_pair_real`, `velocity_pair_bound` | For two null jets twice the real part of that increment is the squared norm of the slope difference, bounded by twice the modulus of the mixed pairing. |
 
 The differential identities use a differential field. The pairing identities use complex numbers.
@@ -137,11 +137,11 @@ Not formalized: the Riccati expansion that produces the recurrence (re-derived b
 
 | Lean name | Statement in the papers |
 |---|---|
-| `h_sq`, `h_sum` | Velocity note, proof of Theorem 9.5: `hₙ² = 1 + 4a(n)²gₙg_{n+1}` and `hₙ + h_{n-1} = 2(z - b(n))gₙ`, with `hₙ = 2a(n)G(n,n+1) - 1`. |
+| `h_sq`, `h_sum` | Velocity note, proof of Lemma 9.3: `hₙ² = 1 + 4a(n)²gₙg_{n+1}` and `hₙ + h_{n-1} = 2(z - b(n))gₙ`, with `hₙ = 2a(n)G(n,n+1) - 1`. |
 | `detB_one`, `trace_norm` | The two-site matrix `B` has determinant one under the Wronskian normalization, so `abs(z) = tr B`. |
 | `speed_bound` | `4a²d₀d₁ ≥ 1` gives `d₀ + d₁ ≥ 1/a`, the source of `v ≤ 2‖a‖∞`. |
 
-Candidates not yet done: the lattice variance bound `(α⁻² - 1)/12` of Theorem 9.6, Codex's sharp-constant certificate for I.4.8 (with `√3`, once Codex releases claim #3), and the counterexample of Paper 0, Proposition 7.5.
+Candidates not yet done: the lattice variance bound `(α⁻² - 1)/12` of Theorem 9.8, Codex's sharp-constant certificate for I.4.8 (with `√3`, once Codex releases claim #3), and the counterexample of Paper 0, Proposition 7.5.
 
 ## `Boussinesq/InvFibre.lean` (2026-12-19, Claude)
 
@@ -152,3 +152,183 @@ Candidates not yet done: the lattice variance bound `(α⁻² - 1)/12` of Theore
 | `W1_eq`, `extra_zero`, `det_1y` | `L(7P∞ - D) = span{z² - z, zy}` for all three choices; both vanish at all three points over `z = 0`; the determinant in `1, y` is `2z²(z-1)`. |
 
 Not formalized: Riemann–Roch and the monomial basis of `L(nP∞)` (Weierstrass gaps of the `(3,4)` curve).
+
+## Weyl projections and flux (Part VII)
+
+[Mathematical guide and verification instructions](WeylRank.md) · [Formal statements](Boussinesq/WeylRank.lean) · [Worked example](Boussinesq/WeylExample.lean) · [Axiom audit](AuditWeyl.lean)
+
+- VII.2.4(iii) and VII.3.6 use the adjoint projections P and Q onto V and U. The Lean statements take the form linear in its first variable. Switching the order of the Hermitian pairing preserves the adjoint relation and radicals. The kernel of the negative of the map used in Lean is the same kernel. Use the inverse boundary matrix for the equivalence and one half for the scalar in density_rank.
+- VII.3.2 uses flux_rank after replacing the opposite end. In the notation of the paper take A to be the Euclidean pairing, L the positive square root of the modified density and C the pulled-back flux. The equal dimensions of the two Weyl spaces, triviality of the opposite radical and the range equality for L are hypotheses. The proof deduces the radical of the image. The singular-value estimate and passage to limiting spectral measures remain outside Lean.
+- The example treats a rational hyperbolic plane with noncommuting adjoint projections and distinct density and flux ranks.
+
+The review archive contains only these two modules, a two-import root, the audit, a mathematical guide, and the pinned build files. No manuscript is included.
+
+## Mathlib candidates
+
+[Standalone project and validation](upstream/README.md) · [Review archive](LinearAlgebra-review.zip)
+
+The nested project targets the pinned Mathlib development snapshot with Lean 4.38.0-rc2. It leaves this project's 4.33.0 dependencies unchanged. The four theorems generalize the projection and adjoint lemmas and the earlier Sylvester proof. The three patches are for human review. No upstream submission has been made.
+
+## Part IV, Theorem 5.1
+
+[PointSpectrum.lean](Boussinesq/PointSpectrum.lean) uses namespace `Boussinesq.PointSpectrum`.
+Run `lake build` and then `lake env lean AuditPointSpectrum.lean` from this folder.
+
+| Theorem | Scope |
+|---|---|
+| `square_jet` | Proves all three real modified jet equations at a point from the two derivative hypotheses for the square root. |
+| `half_pulse`, `full_pulse` | Solves the normalized midpoint equations uniquely and proves that the full pulse maps the incoming jet to its conjugate reflection. Normalization assumes the first coordinate is nonzero. |
+| `saving` | Given the two core cost bounds at length $2/x-2.35$, proves both dilated costs are below $4x^3-0.9x^4$ on $0<x\le1/2$. Here $x=|E|^{1/6}$. |
+| `oscillation_gap` | Proves the strict contradiction in the local test from the rescaled inequalities on energy, length and the two masses. |
+| `weighted_cost` | Derives the bound $5200W$ from the integrated flux inequality and the mass estimate. |
+| `reserve` | For summable allowances with total at most one, one strict index suffices to leave a common positive reserve for two dominated nonnegative series. |
+
+[The SymPy check](../spectral/checks/check_spectral_algebra.py) starts from the scalar third-order equation and the pulse generator. It computes the matrix exponential and determinant independently and factors the two cost differences. Run `python tools/run_checks.py spectral_algebra one_level common_scale` from the repository root.
+
+The estimates on the differential equation, the interval enclosures for the pulse parameters, smooth continuation, and joining of spectral blocks remain outside Lean. The proofs here verify individual implications in the paper.
+
+### Part IV, Theorem 5.3
+
+[GreenCost](Boussinesq/GreenCost.lean) bounds the Dirichlet Green kernel. Given the normalized integral inequality at a maximum on an interval of length $L$, `sharp` proves $L\nu\ge16$ and concentration at the midpoint in the equality case. `flat_constant` turns quadratic flatness of a complex-valued ratio into constancy on an open connected set. The flux inequality, compactness, phase and limiting profiles still require analytic proofs. Run `lake env lean AuditGreenCost.lean` after `lake build`.
+
+### Part VII, Theorem 2.18
+
+[OddControl](Boussinesq/OddControl.lean) derives both low polynomial coefficients for arbitrary order, gives explicit witnesses for the two signs of the odd quadratic form and proves that they fill a real grade when the cone contains the trace kernel. The functional in `odd_grade` is the trace divided by the signed normalization in the proof. The correlation identity relating the matrix brackets to polynomials, the kernel inclusion, periodic reversal and the analytic construction are outside these theorems. [The symbolic check](../spectral/checks/check_odd_multiplicity.py) tests actual matrices in selected orders. Use `lake env lean AuditOddControl.lean` after `lake build`.
+
+### Part IV, Theorem 5.6
+
+[CriticalCost](Boussinesq/CriticalCost.lean) proves four scalar steps for critical clusters. Given the spectral bounds on the first mode and its complement, Bessel's inequality makes the two-state trace nonnegative. The other lemmas give the unweighted and transformed trace estimates from their energy inequalities. See [the certificate notes](../notes/critical-lower.md) for the analytic inputs outside Lean. Run `lake env lean AuditCriticalCost.lean` after `lake build`.
+
+### Part VII, Theorem 2.20
+
+[RegularPiece](Boussinesq/RegularPiece.lean) proves that an analytic length coefficient which is nonzero as a germ dominates a continuous remainder multiplied by $e^{-1/x}$ as $x$ tends to zero from the right. It then proves nonvanishing of the determinant for every sufficiently short length, given the expansion in amplitude through its first nonzero coefficient. Construction of that expansion, the flag theorem, and simultaneous spectral prescription remain outside Lean. Run the audit file AuditRegularPiece.lean with Lake.
+
+### Part VII, Theorem 4.9
+
+[ObservedWindow](Boussinesq/ObservedWindow.lean) proves the uniform bound on shrinking height intervals from compactness, continuity, monotonicity, observation and divergence at height zero. [The proof notes](../notes/weighted-center.md) give the correspondence with the weighted differential system. The axiom audit is AuditObservedWindow.lean.
+
+### IX.6.2 · ScalarCone
+
+Run `lake build Boussinesq.ScalarCone` and `lake env lean AuditScalarCone.lean`. The theorem `displacement` combines two Cauchy bounds at a balanced split. The theorem `strict` proves the last strict polynomial inequality for normalized null jets. The differential equation, integration, matrix identities and closure argument are outside Lean.
+
+### IX.6.3 · ScalarPhase
+
+Run `lake build Boussinesq.ScalarPhase` and `lake env lean AuditScalarPhase.lean`. The three lemmas verify the speed identity, the nullity and imaginary forcing for affine arcs, and the interpolation budget given a Cauchy estimate. Compactness, gluing and membership remain paper arguments.
+
+### PhaseGround · #211
+
+Run `lake build Boussinesq.PhaseGround` and `lake env lean AuditPhaseGround.lean`. The module verifies the polynomial solution identity, square expansion and reciprocal-weight algebra in the [Simon note](../notes/simon-phase.md). Analysis and endpoint realization are external.
+
+### PhaseFrontier · #213
+
+Run `lake build Boussinesq.PhaseFrontier` and `lake env lean AuditPhaseFrontier.lean`. The module checks the product inequality, quartic expansion algebra and scalar completion of the square in [#213](../notes/phase-quartic.md). It does not verify the integration, minimization or Arb certificate.
+
+### PhaseContact · #215
+
+Run `lake build Boussinesq.PhaseContact` and `lake env lean AuditPhaseContact.lean`. Given the contact equations in [the draft](../notes/phase-all.md), Lean checks the sign before contact in the t coordinate, the angular coefficient and uniqueness of the outgoing length. The analytic derivation remains external.
+
+### PhaseImpulse · #217
+
+Run `lake build Boussinesq.PhaseImpulse` and `lake env lean AuditPhaseImpulse.lean`. The [length criterion](../notes/phase-impulse.md) uses this equivalence to eliminate two positive lengths. The folding and classification arguments are external.
+
+### RightLimit · #220
+
+Run `lake build Boussinesq.RightLimit` and `lake env lean AuditRightLimit.lean`. The two lemmas check scalar growth and the diameter estimate in [the referee note](../notes/right-limits-referee.md), given the flux inequalities. The boundary convergence and inverse theorem are external.
+
+### SolitonThreshold · #222
+
+Run `lake build Boussinesq.SolitonThreshold` and `lake env lean AuditSolitonThreshold.lean`. The module checks the denominator lower bound, a finite sum estimate and the scalar conclusion in [the soliton note](../notes/odd-referee.md). Residues, kernel positivity, resolvent convergence and the spectral theorem remain external.
+
+### ChannelSquare · #223
+
+Run `lake build Boussinesq.ChannelSquare` and `lake env lean AuditChannelSquare.lean`. These identities check the squared norm of a traceless Hermitian two-by-two matrix and the mixed square in [the crossing note](../notes/channel-crossing.md). The dynamics and exceptional-set argument remain external.
+
+### MeanMultiplicity · #227
+
+Run `lake build Boussinesq.MeanMultiplicity` and `lake env lean AuditMeanMultiplicity.lean`. The scalar limit forces the mixed pairing to vanish given the flux estimate, convergence of the pairings and a bounded mean. The differential equation and spectral assertions in [the note](../notes/mean-multiplicity.md) remain external.
+
+The same audit covers \`projection\`, the three-term scalar estimate in (2) of #227. The mixed flux inequality and the matrix decomposition enter as hypotheses.
+
+### OddMixedCost · #230
+
+Run `lake build Boussinesq.OddMixedCost` and `lake env lean AuditOddMixedCost.lean`. The lemmas check the high frequency comparison and absorption in [the cost proof](../notes/odd-mixed-cost.md), conditional on the analytic estimates.
+
+### UpperExponent · #233–234
+
+Run `lake build Boussinesq.UpperExponent` and `lake env lean AuditUpperExponent.lean`. The lemmas cover the tail comparison for the Poisson kernel, a scalar mass estimate and iteration for the direct means followed by two endpoint comparisons for the inverse bound in [#233](../notes/mean-determinant.md). The finite range estimate `windowTail` also checks absorption of the tail in (6). For (7), `weightedPowers` checks the recurrence for weighted resolvent norms and `filteredMass` checks the deduction from the pairing estimate. For (13)–(15), `criticalPenalty`, `criticalDifference` and `separatedChannels` cover absorption of the variational error, subtraction of two scales and the induction step for separated powers. For (16)–(17), the indicator error and reciprocal bound control passage from the Poisson integral to mass. These scalar lemmas assume the analytic inputs.
+
+### Disorder
+
+Run `lake build Boussinesq.Disorder` and `lake env lean AuditDisorder.lean`. The [matched-word argument](../notes/zero-law-review.md) uses three scalar estimates for the stationary entrance probability, contracted coordinates and the spectral tail. The formalization assumes the transfer and spectral inputs.
+
+For [#237](../notes/dyson-comparison.md) the same audit checks the sign of the centered update and the scalar absorption yielding a quadratic error in the inverse logarithm. The stationarity and variance estimates are analytic inputs.
+
+For [correlated cells](../notes/dyson-markov.md), correctedEdge and resetBounds check the signed increment and the two bounds on expected confirmations. The moment identities and overshoot estimates are hypotheses.
+
+For [XII.5.2](../notes/dyson-parity.md), parityMarginal sums over one unseen bit and parityVariance computes the centered increment and its second moment per unit length. The stationary path model and the passage to spectral measures are outside these lemmas.
+
+[One fixed probe](../notes/dyson-probe.md) uses probeDetects for injectivity of the weighted Vandermonde observations and probeLower for scalar error absorption. The operator estimates are analytic inputs.
+
+For [XII.6.3](../notes/prescribed-threshold.md) intervalEvaluation checks the Dirichlet evaluation bound from the two one-sided Cauchy inequalities. For [the slope formula](../notes/zero-slope.md) slopeSqueeze checks the scalar count error after rescaling. These statements assume the analytic estimates.
+
+For [XII.7.2](../notes/zero-slope-expansion.md), splitWeight checks positivity of the paired integrand, gapContraction checks uniqueness from two norm estimates and windowReciprocal deduces the reciprocal integral bound from Cauchy–Schwarz. The kernel estimates and spectral conclusions remain analytic proofs.
+
+For [the curvature bound](../notes/slope-cycles.md), triangleCycle and triangleNumerator verify the oriented product and the rational Fourier identity. sineCoefficients proves nonnegativity given the Taylor recurrence. The Fourier inversion, generating identity and stationary limit remain analytic proofs.
+
+For [linear mass without a slope](../notes/slope-borderline.md), isolatedDrops checks the loss from requiring fast isolated drops and middleScale compares the two terms in the upper estimate. They take the probability and scale estimates as hypotheses.
+
+For [finite energy prescription](../notes/local-dimensions-finite.md), distinctGaps checks separation for two branches moving in opposite directions. For [matching observations](../notes/slope-hidden.md), signMoment and momentMixture verify the scalar exponential moment inequality and the interpolation at a prescribed root. The spectral and probability limit arguments are outside these lemmas.
+
+For [local dimensions and flux](../notes/local-dimensions-flux.md), halfPowers checks the two maxima for asymmetric growth, splitCost verifies scalar completion of squares, gapWeight proves submultiplicativity of the exponential weights, and neutralCount checks the dimension arithmetic. The matrix and spectral arguments are separate.
+
+For [the local dimension argument](../notes/local-dimensions-index.md), radicalEven proves that a finite-dimensional complex vector space carrying an operator with real trace and square −I/4 has even dimension. The proof takes the trace of the projection I/2 + iA. The analytic construction of the operator remains a separate argument.
+
+For the [signature extension](../notes/local-dimensions-signature.md), signatureExcess checks the positive excess count and noRealRadicalEigenvector excludes real eigenvectors where the square is −I/4. The limiting spectral projections and realization argument remain on paper.
+
+### Two-pole elliptic operator
+
+Run 'lake build Boussinesq.TwoPole' and 'lake env lean AuditTwoPole.lean'. For [the two-pole example](../notes/two-pole-energy.md), energy and scalarIntegral check the residue and the constant scalar integral after the elliptic substitutions. The Laurent expansions, commutator and multiplier arguments are separate.
+
+### Lamé cusp orders
+
+Run `lake build Boussinesq.LameFourier` and `lake env lean AuditLameFourier.lean`. For [the Fourier proof](../notes/lame-fourier.md), modeBound checks the path estimate, zeroMode cancels the apparent pole at the trivial character, and obstruction proves the degree contradiction from the prescribed top coefficient. The analytic Fourier estimates and the identification of that coefficient are inputs.
+
+### Halphen resonances
+
+Run `lake build Boussinesq.Halphen` and `lake env lean AuditHalphen.lean`. For [the resonance rule](../notes/halphen-resonance.md), resonance checks the indicial difference, scalarBlock the discriminant square factor, and productJet and pairedSum the finite product comparison. The endpoint expansion and analytic continuation are inputs.
+
+### Two-pole collisions
+
+Run `lake build Boussinesq.CollisionCount` and `lake env lean AuditCollisionCount.lean`. For [the collision count](../notes/collision-asymptotic.md), the proofs cover the radial error identity, quantization in turns, one derivative step and the finite-set overcount. Analytic continuation, uniform bounds and asymptotics remain outside Lean.
+
+### Reflection of the interval data
+
+Run `lake build Boussinesq.IntervalReflection` and `lake env lean AuditIntervalReflection.lean`. For [XI.3.2](../notes/interval-reflection.md) the proofs cover reconstruction of a binary word from its changes, complemented reversal, the middle-index obstruction and the count of free choices. The surface and operator construction remains on paper.
+
+### Primitive periods
+
+Run `lake build Boussinesq.PrimitivePeriods` and `lake env lean AuditPrimitivePeriods.lean`. In [#261](../notes/primitive-periods.md), the formal proofs concern minimality from an integral linear combination of winding numbers, shortening by a common divisor, and the nonzero branch coefficient implication. The period criterion, rank argument and lattice estimates are outside Lean.
+
+### Weyl flux bounds
+
+Run `lake build Boussinesq.WeylGap` and `lake env lean AuditWeylGap.lean` for [#265](../notes/weyl-gap.md). Lean checks the scalar gain and iteration with variable factors. Observation, interlacing and the Lyapunov limit remain analytic arguments.
+
+### Interval limits
+
+Run `lake build Boussinesq.IntervalLimit` and `lake env lean AuditIntervalLimit.lean`. For [XI.4.1](../notes/interval-cauchy.md), Lean proves the two boundary inequalities and factorization from the vanishing minors and a nonzero linear normalization. The analytic passage to the limit remains on paper.
+
+### Local removal of singular spectrum
+
+Run `lake build Boussinesq.PureJoin` and `lake env lean AuditPureJoin.lean`. For [X.4.1](../notes/pure-join.md) the proof bounds the three real coordinates in the small-denominator event. The transfer derivative, probability estimate and spectral arguments are outside Lean.
+
+### Choosing the two slopes
+
+Run `lake build Boussinesq.ScalarRemoval` and `lake env lean AuditScalarRemoval.lean` for [X.4.1](../notes/scalar-removal.md). The proof uses finiteness of polynomial root sets to select both slopes. The determinant calculation and analytic argument are external.
+
+For [X.5.1(ii)](../notes/first-coefficient-removal.md) run `lake build Boussinesq.FirstOrderEscape` and `lake env lean AuditFirstOrderEscape.lean`. The flux dimension identity and the bounds on the exterior dimensions imply scalar evaluation cannot be injective at a positive intersection. The variation and ODE arguments are external.
+
+For [X.5.1(i)](../notes/first-coefficient-removal.md) run `lake build Boussinesq.PolynomialEscape` and `lake env lean AuditPolynomialEscape.lean`. The sum of multiplicities is bounded by the dimension of the polynomial space given the local eigenspace lower bounds. The analytic construction of those eigenspaces is external.
+
+For [X.5.2–3](../notes/odd-parity-criterion.md) run `lake build Boussinesq.ParityCriterion` and `lake env lean AuditParityCriterion.lean`. The module checks the dimension and parity inferences, including the last exterior dimension count. Wronskian rank, transfer and spectral arguments are on paper.
+
+For [X.5.2](../notes/smooth-parity.md) run `lake build Boussinesq.FluxQuotient` and `lake env lean AuditFluxQuotient.lean`. The two lemmas derive equality in the isotropic dimension bounds after quotienting and the rank lower bound for avoiding polynomial jets. The geometric hypotheses and parameter argument remain external.

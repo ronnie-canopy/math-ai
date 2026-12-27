@@ -1,4 +1,4 @@
-"""Checks for Proposition 10.3 of the first paper (prop:sstar): for m = 3n + 2 and s_* = 0 no curve has g + 1 ovals.
+"""Checks for Paper 0R, Proposition 4.1 (prop:sstar): for m = 3n + 2 and s_* = 0 no curve has g + 1 ovals.
 
 Run from inside checks/. The proof uses four facts, tested here:
 

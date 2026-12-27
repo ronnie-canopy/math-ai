@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Exact identities in the proof of Theorem 9.5 of the velocity note (`thm:hulltransport`)
+# Exact identities in the proof of Lemma 9.3 of the velocity note (`lem:hullwaves`)
 
 For a Jacobi matrix `a(n)δ_{n+1} + a(n-1)δ_{n-1} + b(n)δ_n`, Green's function
 `G(n,l) = u₋(n)u₊(l)/W` (`n ≤ l`) with `W = a(n)(u₋(n)u₊(n+1) - u₋(n+1)u₊(n))`, and

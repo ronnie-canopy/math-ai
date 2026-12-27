@@ -1,4 +1,4 @@
-"""III.4.1. Long plateaux, local mass and length bias.
+"""III.3.1. Long plateaux, local mass and length bias.
 
 Use two smooth identical markers separated by a free interval and free
 exteriors, and compare the central density with the free limit on the

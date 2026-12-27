@@ -1,4 +1,4 @@
-"""III.4.8. Finite checks for simultaneous singular sets and weak tails.
+"""III.3.8. Finite checks for simultaneous singular sets and weak tails.
 
 A single cluster outside K tests the difference between d = infinity
 and failure of local boundedness. Use rational arithmetic for stationary

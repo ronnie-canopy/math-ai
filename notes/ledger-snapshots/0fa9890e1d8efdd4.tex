@@ -1,0 +1,57 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 3.7 thm:zerolaws
+\begin{enumerate}
+\item[(i)] In the setting of Proposition~\ref{prop:ergodic}, $\displaystyle\int_0^1\nu((-t,t))\,\frac{dt}t<\infty$.
+\item[(ii)] Let $g:(0,1]\to(0,\infty)$ be nondecreasing with $\int_0^1g(t)\,dt/t<\infty$, and suppose that $g(h)h^{\eta-1}$ is nonincreasing for some $\eta\in(0,1)$. Then there are an ergodic family with $p=0$ and $q_1$ smooth and bounded with all its derivatives, and $c,C>0$, such that
+\[
+ c\,g(h)\le\nu((-h,h))\le C\,g(h)\qquad(0<h\le1).
+\]
+Moreover $-4\partial^2-q_1\ge0$ and $\gamma(0)>0$.
+\end{enumerate}
+
+(i) The integral is $\int_{|t|<1}\log(1/|t|)\,d\nu(t)$, which is finite by Proposition~\ref{prop:thouless}(ii).
+
+(ii) \emph{The family.} For integers $n\ge2$ let $\ell_n\ge0$ be smooth on $[0,2n]$ and symmetric about $n$, with $\ell_n=0$ on $[0,\frac14]$, $\ell_n(x)=x$ on $[1,n-1]$, $\ell_n=n$ on $[n-\frac14,n]$ and $\ell_n'\ge0$ on $[0,n]$, the two transitions being independent of $n$ up to translation and constants. Let
+$0\le V_0\in C_c^\infty(-\frac14,\frac14)$, $V_0\ne0$. Choose $n$ independently for each block, with $\mathbb P(n\ge k)=g(e^{-4(k-2)})/g(1)$ for $k\ge2$. The integral condition says $\mathbb En<\infty$. Concatenate the blocks $[0,2n]$, with the suspension as in the proof of Theorem~\ref{thm:plateau}. Let $\Psi=e^{\ell}$, let $V$ be the sum of the translates of $V_0$ to
+the ends of the blocks (the \emph{seams}), and
+\[
+ q_1=-4\Bigl(\frac{\Psi_{xx}}\Psi+V\Bigr),\qquad S=-\partial^2-\tfrac14q_1 .
+\]
+Since $\langle Su,u\rangle=\int\Psi^2|(u/\Psi)_x|^2+V|u|^2$, we have $S\ge0$. A solution of $Su=0$ is $u=\Psi v$ with
+\begin{equation}\label{eq:lawsflux}
+ \Psi^2v_x=F,\qquad F_x=\Psi^2Vv=Vv .
+\end{equation}
+The integral of $\Psi^{-2}$ over a block lies between two positive constants. So if $v\ge0$ and $F\ge0$ at one point, not both zero, then to the right of it $v$ and $F$ do not decrease, $F\ge cv$ after the next seam, and from there on $v$ grows at least by a factor $1+c$ on each block. If $c\le F/v\le C$ at the start, this holds with other constants everywhere to the right. By reflection
+there are the same statements to the left. In particular $\gamma(0)>0$.
+
+\emph{Local traces.} Let $y_1,y_2\ge0$ be solutions of $Su=0$ on an interval $I$ with Wronskian $\pm1$, and $w_0=y_1y_2$. The solution of $L_3u=f$ with zero data at $\alpha$ is the integral of $\frac12(y_1(x)y_2(t)-y_2(x)y_1(t))^2f(t)$ from $\alpha$ to $x$. Expand the square. As $y_1/y_2$ is monotone, we may add multiples of $y_1^2$ and $y_2^2$ so
+that $y_1(x)^2y_2(t)^2$ and $y_2(x)^2y_1(t)^2$ occur only where they are at most $w_0(x)w_0(t)$. So every solution of $L_3u=f$ on $I$ is a combination of $y_1^2,y_1y_2,y_2^2$ plus an integral operator applied to $f$ whose kernel is at most $2w_0(x)w_0(t)$. With $\Pi_h=\mathbf 1_{(-h,h)}(H)$ and the projection off the three
+solutions this gives
+\begin{equation}\label{eq:lawstrace}
+ \operatorname{tr}(\mathbf 1_I\Pi_h\mathbf 1_I)\le3+4h^2\Bigl(\int_Iw_0^2\,dx\Bigr)^2 .
+\end{equation}
+
+\emph{Upper bound.} Cut the line at the points $\frac14$ to the right of the seams. Call a block good if $he^{4n}\le1$. On a union $I$ of consecutive blocks let $y_1=\Psi v_1$ with $v_1=F_1=1$ at the left end and $y_2=\Psi v_2$ with $v_2=-F_2=1$ at the right end. The Wronskian has the modulus $v_1v_2(F_1/v_1-F_2/v_2)$, which is comparable to $v_1v_2$. After
+normalization $w_0$ is comparable to $\Psi^2$, and $\int_Iw_0^2\le C\sum_Ie^{4n}$. Group consecutive good blocks into intervals with $h\sum e^{4n}\le2$. Between two bad blocks at most $1+h\sum e^{4n}$ of them are needed. By \eqref{eq:lawstrace} each contributes $O(1)$ to the trace.
+
+A bad block consists of an interval of length $\frac12$ around a seam and two halves on which $V=0$. On the left half take $y_1=\Psi$ and $y_2(x)=\Psi(x)\int_x\Psi^{-2}dt$, with the integral up to the middle of the block. Then $w_0\le C$. Cut the half into at most $1+hn$ intervals of length at most $1/h$. Each contributes $O(1)$ by \eqref{eq:lawstrace}. The right half
+is the same. By the law of large numbers for the blocks
+\[
+ \nu((-h,h))\le C\bigl(\mathbb P(he^{4n}>1)+h\,\mathbb E[e^{4n};\,he^{4n}\le1]+h\,\mathbb En\bigr).
+\]
+By the hypothesis on $g$, $\mathbb P(n\ge k)\le Cg(e^{-4k})$, and $g(t)\le(t/h)^{1-\eta}g(h)$ for $t\ge h$. So the first term is at most $Cg(h)$, the second at most
+$Ch\sum_{e^{4k}\le1/h}e^{4k}g(e^{-4k})\le Cg(h)$, and $h\le Cg(h)$.
+
+\emph{Lower bound.} Let $e^{-4n}\le h$ for a block, and let $x$ be within $\frac14$ of its middle, where $\Psi=e^n$. Let $g_-$ be the left solution at $ih$ and $X_-$ its matrix, as in the proof of Theorem~\ref{thm:zerodisorder}(ii). It satisfies $X_{-,x}=AX_-+X_-A^T+\frac h2g_-e_2e_2^T$, where $A$ is the matrix of $Su=0$ for $(u,u_x)$. So
+$X_-(x)$ is a superposition with positive weights of matrices $(u,u_x)^T(u,u_x)$, where $u$ runs through the solutions $u_t$, $t<x$, of $Su=0$ with $u_t(t)=0$, $u_{t,x}(t)=1$, with the weights $\frac h2g_-(t)\,dt$, and possibly the solution that decays on the left. All of them have $v,F\ge0$.
+
+The solutions grow by \eqref{eq:lawsflux}, so $g_-(x)\ge(\Psi(x)/\Psi(t))^2(1+c)^{2k-2}g_-(t)$ if there are $k$ seams between $t<x$. If $n_0=n,n_1,n_2,\dots$ are the numbers of this block and of those before it, then
+\[
+ n_-:=\int_{-\infty}^x\frac{g_-(t)^2}{g_-(x)^2}\,dt\le C\sum_{k\ge0}e^{4(n_k-n)}(1+c)^{-4k}.
+\]
+Next, $\Psi_x=0$ at $x$, so $u_x/u=\Psi^{-2}F/v$ there. For the solutions $u_t$ with $t$ before the end of the last bump $V_0$, and for the decaying one, $v(x)\ge cF(x)$ and this quotient is at most $Ce^{-2n}$. For the later $t$ we have $F=\Psi(t)$ and $u_tu_{t,x}(x)=\Psi(t)^2\int_t^x\Psi^{-2}\le C$; as $g_-(t)\le(\Psi(t)/\Psi(x))^2g_-(x)$, they contribute at most
+$Chg_-(x)$ to $X_{-,12}$. Therefore $0\le X_{-,12}/X_{-,11}\le C(e^{-2n}+h)\le C\sqrt h$. By reflection the same bounds hold on the right, with the opposite sign for $X_{+,12}$. By \eqref{eq:zeroh}
+\[
+ h\operatorname{Im}G_{H_\omega}(x,x,ih)\ge\frac h{Ch+h(n_-+n_+)}.
+\]
+The blocks other than the given one are independent of it, and $\sum_{k\ge1}\mathbb P(n_k\ge n+c'k)\to0$ as $n\to\infty$ for $c'>0$, since $\mathbb En<\infty$. So $n_-+n_+\le C$ with probability at least $\frac12$ if $n$ is large. Hence for small $h$ the mean of $h\operatorname{Im}G_{H_\omega}(x,x,ih)$ is at least $c\,\mathbb P(e^{-4n}\le h)\ge c'g(h)$. The last step in the proof of
+Theorem~\ref{thm:zerodisorder}(ii) gives $\nu((-Dh,Dh))\ge c\,g(h)$ with a constant $D$, and $g(h)\ge D^{\eta-1}g(Dh)$. For $h$ bounded below the claim is clear by monotonicity.

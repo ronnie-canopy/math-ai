@@ -1240,3 +1240,501 @@ Compared the local [Bernatska–Skrypnyk journal text](../literature/Bernatska20
 - [Dubrovin](https://arxiv.org/pdf/1807.11258), (1.1), (1.9), Main Theorem and Corollary 1.3. The leading matrix has distinct eigenvalues. [Zejun Zhou](https://arxiv.org/pdf/2603.07636), (4)–(7), Theorem 1, (59)–(63), Proposition 3 and (92)–(95). The cyclic model has second order congruent to 1 modulo p. Neither matrix hypothesis as written covers all our coprime pairs. A direct determinant proof now accompanies the N-point identity. The root sum after (44) is the polynomial derivative version of the expansion in Zhou (61)–(62). Keep track of the reversed differences in (63). We have not inferred an error in either paper.
 - [Eynard and Oukassi, Hirota, Fay and geometry](https://doi.org/10.1007/s11005-025-01978-1), §§4.3.1–2, Propositions 4.2–3, Definition 4.12 and the monodromy argument in Lemma 4.5, pp. 31–33. Used for theta quasi-periodicity, the prime form and diagonal sign. The determinant specialization is proved by induction in §12.
 - No exhaustive priority search for the polynomial differential system or the extraction rule. See [review guide](row-closure.md).
+
+## Paper 0 §12.1 and the generalized Gel'fand–Dikii equation
+
+Codex, 2026-12-21, issues #8 and #97. Clifford V. Johnson, [On Integrable c<1 Open–Closed String Theory, §3, printed pp. 15–18](https://arxiv.org/pdf/hep-th/9301112#page=16), especially [equation (3.13)](https://arxiv.org/pdf/hep-th/9301112#page=19). In (3.4)–(3.6) Johnson uses combinations of resolvent jets with a prescribed expansion. Contracting the linear system with the jet vector and integrating gives one scalar identity. For order three (3.13) is an explicit nonlinear identity in two fields. This is an earlier use of two fields even at the nonlinear level.
+
+**What the scalar identity alone allows.** Set $u_2=2$, $u_3=0$ in Johnson's notation. Then $Q=\partial^3+3\partial$ by p. 17. For constant fields $X=\widehat R_2$, $Y=\widehat R_3$, (3.13) reduces to $X^2-Y^2=9$. Every nonzero $t$ gives a solution $X=3(t+t^{-1})/2$, $Y=3(t-t^{-1})/2$.
+
+In contrast, fix any spectral value with three simple characteristic roots. Constant $b_2,b_3$ in Theorem 12.1 give constant $b_1$ by the trace formula. The row is nonzero and $bU$ must be proportional to $b$. Each left eigenline permits at most one normalization. For instance at $z=0$ the three rows are $(1,0,1/3)$ and $(0,\pm i\sqrt{3}/6,-1/6)$. Hence even a change of variables bijective on constant data cannot identify the solutions of (3.13) alone with the normalized rows at fixed energy. The example tests the displayed identity as a differential equation. It makes no claim about which solutions satisfy the formal expansion in (3.4). Johnson does not claim this converse in the passages checked.
+
+Exact SymPy substitution checked the parametrization and the three trace-one projectors at zero. Priority remains open for the converse through zeros. A closer comparison would require additional constraints selecting a single sheet from the jet system.
+
+## Paper 0 §12.5 · 21 December 2026 · Codex
+
+[Michael A. Forbes and Amir Shpilka, On Identity Testing of Tensors, Low-rank Recovery and Compressed Sensing, Theorem 5.1](https://arxiv.org/pdf/1111.0663#page=19). Checked the statement and opening proof. A polynomial whose coefficient matrix has rank at most r is tested on r lines with slopes in geometric progression under the indicated field order hypothesis. The related idea of detecting low rank using restrictions of a bivariate polynomial is established. Paper 0 uses derivatives on a single diagonal of a smooth kernel, with a common cutoff and two sharp examples within the companion system. No priority conclusion for this specialization. The comparison with Clifford V. Johnson above concerns the information supplied by scalar first integrals.
+
+## Paper 0, Question 1 · 21 December 2026 · Codex
+
+- [Matsutani and Komeda, Sigma Functions for a Space Curve of Type (3, 4, 5)](https://emis.de/ft/44484#page=12), JGSP 30 (2013), 75–91. Curve on pp. 79–80. Checked Definition 19 and Theorem 20 on pp. 86–87, also [arXiv:1112.4137, Definition 4.6 and Theorem 4.7](https://arxiv.org/pdf/1112.4137#page=10), by page images. Exact internal inconsistency under direct substitution, [examples](paper0-frontiers.md). No verdict on the sigma values individually.
+- [Komeda, Matsutani and Previato, The sigma function for trigonal cyclic curves](https://arxiv.org/pdf/1712.00694#page=20), Theorem 5.7 statement checked. Compare shifted conventions before importing any individual coefficient.
+- [Rueda and Zurro, Computing defining ideals of space spectral curves for algebro-geometric third order ODOs](https://arxiv.org/pdf/2311.09988#page=19), §7, (47)–(48) and the displayed operators. Checked the parametrization and reproduced the eigenvalues after reversing the parameter in [check_space_345.py](../checks/check_space_345.py). Priority of a smoothing and general trace formula remains open.
+
+## Isospectral set of i∂³ (Claude, 2026-12-21, #100)
+
+- H. P. McKean (1981), [local copy](../literature/McKean1981_CPAM.pdf), text of pp. 599–607, 618–619, 642–643 and 648–650. Good Boussinesq equation, small smooth coefficients:
+  genus zero only for constants, and the spectral class is a compact torus. He calls the theory of the bad equation "still in its infancy" (p. 600).
+- Badanin and Korotyaev, [arXiv:2408.01873](https://arxiv.org/abs/2408.01873), pp. 1–3. Non-self-adjoint operator, coefficients in the space used in the note. An analytic one-to-one
+  spectral map near zero from ramifications and three-point eigenvalues.
+- Three web searches (Borg theorem of third order, homoclinic solutions of the bad equation, inverse problems) found no statement of Theorem 1.1. Extracts only.
+
+## Conjecture 1 on abelian function fields · Codex · 21 December 2026
+
+- [Julia Bernatska, Axioms 14 (2025), 90](https://doi.org/10.3390/axioms14020090), publisher PDF pp. 4, 6–11, 13–15, relevant displays (7), (18), (20), (25), (30), (36), (45), (51b), Conjecture 1. [Preprint](https://arxiv.org/pdf/2412.05455#page=15) numbers the basis (52b). The journal specifies the trigonal basis and phrases the conjecture for nonhyperelliptic curves. The positive result in the draft concerns ordinary abelian functions.
+- [C. Kalla and D. Korotkin, (2.10)–(2.12)](https://arxiv.org/pdf/1307.0481#page=8) and [(2.26)](https://arxiv.org/pdf/1307.0481#page=9) for the bundles and Fay product, and [B. Kadets, Proposition 1.1](https://arxiv.org/pdf/1809.07293#page=1) for hyperplane monodromy. Fay cited through Kalla and Korotkin. Searches by conjecture, basis, rational generation, theta Hessian and Kummer map found no later proof of this precise statement. Priority remains open. Check earlier work on projections of Kummer varieties.
+
+## Free Floquet curve · 21 December 2026 · Codex
+
+- [Badanin and Korotyaev, Theorem 1.3](https://arxiv.org/pdf/1112.4973#page=5), also journal pp. 3117–3118, (1.19)–(1.21) and following remark in the local journal text. The first mode is included, so the cosine example in Corollary 1.4 works.
+- [Laurent Amour, Isospectral Flows of Third Order Operators](https://epubs.siam.org/doi/10.1137/S0036141098347249), abstract. The endpoint values vanish and the derivatives satisfy a phase relation. That boundary problem differs from prescribing the whole Floquet characteristic polynomial.
+- [Dai, Huang, Jiang and Wang, Homoclinic orbits and periodic solitons for Boussinesq equation with even constraint](https://ideas.repec.org/a/eee/chsofr/v26y2005i4p1189-1194.html), abstract. Earlier explicit homoclinic solutions under even symmetry. No priority determination for the graph classification or the high-energy coefficient at rough regularity from these abstracts.
+
+## Hessian projections · Codex · 21 December 2026
+
+[David Ben-Zvi and Indranil Biswas, Opers and Theta Functions](https://arxiv.org/pdf/math/0204301#page=18), Theorem 3.1.7 and opening of its proof, [§4.2 and Corollary 4.3.1](https://arxiv.org/pdf/math/0204301#page=21), [§4.4 and Corollary 4.4.1](https://arxiv.org/pdf/math/0204301#page=23). The product of the two kernels and finiteness onto the image for the full logarithmic Hessian are prior results. Their full matrix retains both variables on the curve. In the field note one variable is fixed, followed by a single extra observation. The new draft claims generic separation up to inversion under that restriction. It does not establish properness for the restricted map. Searches for Klein and Wirtinger maps, Kummer projections, Gauss maps on singular curves, and rational generation after Bernatska did not locate this precise refinement. No exhaustive priority claim.
+
+## Singular KP conjectures · Codex · 21 December 2026
+
+[Fevola and Mandelshtam](https://doi.org/10.1016/j.jsc.2023.102239), [author version pp. 3, 5–10](https://arxiv.org/pdf/2203.00203#page=3), (7)–(9), Theorems 2–3, Example 4, Conjectures 6–7, Lemma 9. [Little](https://doi.org/10.1137/24M1686644), [author version pp. 13–14](https://arxiv.org/pdf/2404.15200#page=13), Conjecture 1. Journal abstracts and relevant author text checked. Searches by title, nodal Schottky problem and cuspidal multilumps found no later resolution of these precise questions. Priority remains open. See [candidate guide](kp-candidates.md).
+
+## Little’s conjecture · 21 December 2026
+
+[Little, pp. 6–9 and 13–14](https://arxiv.org/pdf/2404.15200#page=6) for degree, times, phase conventions and Conjecture 1. [Wronskian KP identity](https://arxiv.org/pdf/solv-int/9607002#page=5). [Yang and Yang (2022)](https://site.uvm.edu/jxyang/files/2022/05/JNonSci2022KP.pdf), abstract on large-time patterns. The [draft](little.md) derives the profile directly. No priority determination.
+
+## Little’s rows · 22 December 2026
+
+[Clarkson, Definition 2.1](https://arxiv.org/pdf/0901.0139#page=3) for the Wronskian scale and [Roffelsen, pp. 1–2](https://arxiv.org/pdf/1208.2337#page=1) for recurrence and Theorems 2 and 3 on real roots. [Row note](little-rows.md) uses these exact finite-order facts. The three simultaneous strip tests are our own definitions.
+
+## Triangular mesh · 22 December 2026
+
+[Bertola, Chavez-Heredia and Grava, §5.3, (5.19)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11231017/). Leading-order quantization for the Yablonskii–Vorob’ev roots with three integer labels of sum n−1. This is motivation for [#107](little-transport.md). The proof there does not assume uniform asymptotic estimates.
+
+## Corner counts and Gram identification · 22 December 2026
+
+[Buckingham and Miller, pp. 1, 41–42](https://arxiv.org/pdf/1406.0826#page=41), (1-1), Theorem 3 and discussion of pole pairs. Their exclusion of poles from the approximation set is why [#108](little-angles.md) uses a contour. [Roffelsen, Theorem 1](https://arxiv.org/pdf/1208.2337#page=1) fixes the signs. [Chakravarty](https://arxiv.org/pdf/2204.07872#page=4), Gram construction and positivity, with the staircase case in §4.1.1. See [#109](little-semigroup.md) for the reflected phase and the basis determinant. Priority open for the extensions.
+
+### 2026-12-24 · Spectral methods supplement, #111
+
+Hur and Remling, [Ergodic Jacobi matrices and conformal maps, p. 4, part (c)](https://arxiv.org/pdf/1108.5370#page=4), real boundary Thouless formula checked. Used in the proposed extension of VI after common scaling. Badanin and Korotyaev, [Third order operator with periodic coefficients on the real line](https://arxiv.org/abs/1112.4587), abstract compared for the Floquet setting. The proof of irreducibility in the note is self-contained. No exhaustive priority search.
+
+### 2026-12-24 · Claude · Paper 0, 12.6–12.7 (#112)
+
+- Bhargava, Shankar and Tsimerman, arXiv:1005.0672v3, §2, pp. 4–6, read: Theorem 9 (Delone–Faddeev, refined by Gan–Gross–Savin), the normal basis
+  table (10)–(11), the wedge description r ∧ r² = f(x,y) ω ∧ θ, Proposition 10 (discriminants), and the remark that the proofs are identical over
+  other base rings. arXiv lists no journal reference, so the preprint is cited.
+- Komeda, Matsutani and Previato, Complementary modules of Weierstrass canonical forms, SIGMA 18 (2022) 098, arXiv:2207.01905: §2.1 (standard trace,
+  dual basis) and (4.1) (complementary module) read. Cited for the name of the C[z]-span of the dual basis.
+- Rueda and Zurro, arXiv:2311.09988: (1) on p. 4, the centralizer free of rank three over C[L] by Theorem A.7 (from Goodearl), and (47)–(48) used.
+- For 12.8 (#116), read 24 December: Komeda, Matsutani and Previato, arXiv:2207.02690, Definition 4.8 (sigma of a Weierstrass curve, normalization of
+  du_k) and Theorem 4.9(3), (5) (zeros of sigma(u − A(P)) give a nonspecial divisor; leading Schur term s_Λ, Λ_i = N^c(g−i) − g + i). Nakayashiki,
+  arXiv:0904.0846, Theorems 4–6 (sigma as a tau function, Schur expansion). Krichever 1977, Theorem 2.2, p. 194 (a commutative ring with two operators
+  of coprime order is A(X, P_0) with a divisor of degree g). Bhargava, HCL III (Annals 159, 2004), introduction and Theorem 1 (quartic rings with
+  cubic resolvent = pairs of ternary quadratic forms): background for the quartic question only, not cited.
+
+
+### 2026-12-24 (night) · Claude · Unread sources for 12.8 and the cores bridge; three author groups (RD's lists)
+
+RD: "read the papers you did not read but cite or remember", then asked for the literature of Poltoratski, Korotyaev, Yurko, and of
+Jitomirskaya, Avila, Damanik, You, Kachkovskiy, Shamis, Fillman, Liu. Copies in literature/web/bridges/dl/ and literature/web/authors/ (git-ignored).
+"Read" below means the statements named; "abstract" means only the arXiv abstract.
+
+*Cited or remembered in Paper 0 and the bridge.*
+- [Okounkov, arXiv:math/9907127](https://arxiv.org/pdf/math/9907127#page=5), (2.3), p. 5, read: s_λ = Σ_ρ χ^λ_ρ Π t_k^{r_k}/r_k!, t_k = p_k/k. Now cited in Paper 0 for Frobenius' formula. Correlation kernel (Theorem 1) not read.
+- [Keith and Nath, arXiv:1011.1945](https://arxiv.org/pdf/1011.1945#page=5), §2 and Theorem 4, read: hookset of the partition of a numerical set S = complement of its atom monoid A(S). Hence a semigroup partition is an h-core for every h ∈ H. Credited in the status note of the remark after 12.8. Also quotes Anderson (finiteness) and Olsson–Stanton (largest (s,t)-core has size (s²−1)(t²−1)/24).
+- [Armstrong, Hanusa and Jones, arXiv:1308.0572](https://arxiv.org/pdf/1308.0572#page=4), Theorem 2.1 (Anderson 2002): number of (a,b)-cores = C(a+b,a)/(a+b). Read as quoted.
+- [Gorsky and Mazin I, arXiv:1105.1151](https://arxiv.org/pdf/1105.1151#page=5), Theorem 2.8 (Piontkowski): the Jacobi factor of a singularity with one Puiseux pair (p,q) has affine cells C_Δ indexed by 0-normalized Γ_{p,q}-semimodules Δ, of dimension dim Δ (Definition 2.7). [Part II, arXiv:1204.5448](https://arxiv.org/pdf/1204.5448), §2.4, proof of Theorem 2.19: P(Δ) is an (m,n)-core iff Δ is a Γ_{m,n}-semimodule. **So the bridge (b) of the 24 December handoff is known**: the monomial rank-one modules of C[∂^s,∂^t] are Piontkowski's cell centres. Only the Green's-function reading is ours.
+- Still unread: Goodearl (Project Euclid, browser needed), Delone–Faddeev, Gan–Gross–Savin (Duke 115 (2002), paywalled; Pollack's survey arXiv:1807.03884 describes it), Piontkowski's original, Anderson's original, Simon's "Absence of ballistic motion".
+
+*Poltoratski, Korotyaev, Yurko.* arXiv lists 30, 100, about 20 (spectral) papers. New to the repository and relevant:
+- [Badanin and Korotyaev, McKean's transformation for 3rd order operators, arXiv:2406.09668](https://arxiv.org/pdf/2406.09668#page=5), Theorems 1.2, 1.4, 1.5 read. For L y = (y″+py)′+py′+qy (good Boussinesq, non-self-adjoint), McKean's map E = (3/4)λ^{2/3} sends ramifications to 2-periodic eigenvalues of a Hill operator with energy-dependent potential (1.37) and 3-point Dirichlet eigenvalues to Dirichlet eigenvalues (1.42). For small real coefficients the r_n^± and μ_n are real and μ_n ∈ [r_n^−, r_n^+] (1.44). The interlacing for small smooth coefficients is McKean's. **Lead, Part II §5**: compare 5.2–5.4 (three-point eigenvalues as zeros of N, asymptotics, ellipse) with 1.4–1.5; II cites BK1, BK2, BKdiv, BKinv, BKcirc but not this paper.
+- [Makarov and Poltoratski, Two-spectra theorem with uncertainty, arXiv:1612.05165](https://arxiv.org/pdf/1612.05165#page=24), Theorem 7 read: the exact size of uncertainty in Borg's theorem via Beurling–Malliavin density and Σ log⁻ε_n/(1+n²). [Makarov, Poltoratski and Zhang, arXiv:2603.13586](https://arxiv.org/pdf/2603.13586#page=51), Lemma 8.2 and Problems 9.9–9.11 read. **Lead, Part V**: Lemma 8.2 (q = q̃ on (0,aπ) iff μ−μ̃ has a spectral gap) is a local Borg–Marchenko statement; V.5.3 is its third-order counterpart. A mixed-data theorem for L_3 (coefficients on part of an interval plus a fraction of a three-point spectrum) would be a third-order Hochstadt–Lieberman/Gesztesy–Simon theorem. Not posed anywhere in the papers.
+- [Yurko, arXiv:2204.07505](https://arxiv.org/pdf/2204.07505#page=4), Theorem 1.1 read: Birkhoff-type fundamental systems for n-th order equations in sectors, with first correction β₁ = −(1/n)∫p_{n−2}. Possible citation for the sector asymptotics in I.4 and VII.2.
+- Abstracts only: Korotyaev, isomorphic inverse problems (arXiv:2010.03181, 2612.20530; second order); Yurko arXiv:2402.05697 (second order, complex weights); Poltoratski, NLFT (arXiv:2103.13349, 2608.24606), lecture notes arXiv:2608.28801, Etudes I–II (canonical systems). No third-order content.
+
+*Jitomirskaya, Avila, Damanik, You, Kachkovskiy, Shamis, Fillman, Liu.* About 400 spectral papers listed; 23 already in the repository (Kachkovskiy's ballistic transport, the You group's ten martini and Kotani papers, Avila on the almost Mathieu operator, and others). New and relevant:
+- [Liu and Ong, J. Anal. Math. 141 (2020), arXiv:1805.01569](https://arxiv.org/pdf/1805.01569#page=4), Theorems 2.1–2.4 read. For −u″+(V₀+V)u, V₀ periodic: V = o(1/x) gives no embedded eigenvalues in bands; V = O(1/x) allows any finite non-resonant set; |V| ≤ h(x)/x, h → ∞, allows countably many. **Lead, Part IV (#113, #115)**: second order needs non-integrable decay. Third order has embedded eigenvalues already for compact support (IV.2.3) and, by IV.5.1, countably many for integrable coefficients. That contrast is worth one sentence in IV, crediting Liu–Ong as the second-order precedent.
+- [Cedzich, Fillman and Velázquez, arXiv:2603.03114](https://arxiv.org/pdf/2603.03114#page=2), Theorems 1.1–1.2 read: pure point spectrum with eigenvectors in D(X) precludes ballistic motion for banded unitaries (for Schrödinger operators due to Simon, their [44]), and almost-ballistic motion with pure point spectrum is possible. **Lead, VI and VII.4.3–5.10**: the velocity is zero on the point spectral subspace (Simon). Does the dense localized family of VII.5.10 have almost-ballistic transport?
+- [Avila and Damanik, arXiv:2506.14259](https://arxiv.org/pdf/2506.14259#page=3), Theorem 1.1 read: for every non-atomic ergodic base, a dense set of sampling functions gives finitely many gaps, C^∞ IDS and a C^∞ positive Lyapunov exponent. **Question, III and VII**: third-order analogue (top exponent positive and smooth, IDS smooth), compatible with a.c. spectrum R of III.2.5 by the protected channel.
+- Badanin and Korotyaev, [arXiv:2409.10988](https://arxiv.org/pdf/2409.10988#page=5) Theorems 1.1–1.2 and [arXiv:2601.06683](https://arxiv.org/pdf/2601.06683#page=2) introduction and Theorems 1.1–1.3, read the same night for Part II (#121): reality and simplicity of the three-point eigenvalues for small real mean-zero pairs, norming constants, local analytic inversion; the second paper's stated aim is to extend the Dickson–Gesztesy–Unterkofler formula to the infinite-gap case (already recorded above for Part II). Neither states that μ_n(x) attains the branch points.
+- Abstracts only, leads: Ge, Jitomirskaya, You and Zhou, multiplicative Jensen formula (arXiv:2306.16387), for Codex's Jensen step in #114; Jitomirskaya and Liu, transport bounds without transfer matrices (arXiv:2104.13145), usable for 3×3 transfers in VII; Liu and Wang, sharp logarithmic quantum dynamics (arXiv:2608.29339), compare VII.5.7; Lu and You (arXiv:2308.15340) and Wang, You and Zhou (arXiv:2206.02400), non-Hermitian periodic and almost-periodic operators, compare II §6; Pastur and Shamis, Markov potentials (arXiv:2612.35773), compare III.3.1; Liu, embedded eigenvalues near band edges (arXiv:1809.04699).
+
+### 2026-12-24 · OpenAI mathematics manuscripts, #113 and #114
+
+[Source links and exact scope](openai-math-methods.md). Read Family 262 scalar Theorems 1.1 and 2.1 and proof strategy, equality paper §§2–3 in part, matrix overview, Lean scope statement, Read–Schulz Theorem 1. Family 261 weak-disorder manuscript §§1.3 and 2.1 in part. No transfer of its higher-dimensional randomness estimates claimed. For [the countable embedded spectrum construction](threshold-train.md) compared the second-order abstracts of [Gesztesy, Karwowski and Zhao](https://arxiv.org/abs/math/9210215) and [Hryniv, Melnyk and Mykytyuk](https://arxiv.org/abs/2006.12782). Priority for the cubic result open.
+
+### 24 December 2026 · Codex · Ergodic spectral methods, #120
+
+[Reading record with theorem links, scope and proposed applications](ergodic-reading.md). In particular AJS 1306.1605, Theorems 1.2–1.5 concern complexifying the phase. For VI.9.3 use Avila–Jitomirskaya 0912.3246, Theorem 1.1 and Ge–You–Zhou 2407.05490, Theorem 1.1. Jitomirskaya–Liu 2612.23167, Theorem 1.1 and Remark 1.2 give strict arithmetic regimes for the almost Mathieu model. Full external proofs and priority not audited.
+
+## Bondarenko, three-point inverse problem · 24 December 2026 (Claude)
+
+N. P. Bondarenko, *Third-order inverse spectral problem with the three-point boundary conditions*, arXiv:2606.18757v2 (25 August 2026); local copy literature/web/bondarenko/dl2606/. Read: abstract, (1.1)–(1.9), Theorems 1.2–1.3 (pp. 1–2). Equation y‴ + (py)′ + py′ + iqy = λy on (0, 2) with real 1-periodic p ∈ L¹, q ∈ W⁻¹₁. Spectra of y(0) = y′(0) = y(1) = 0 and of y(0) = y(1) = y(2) = 0. Theorem 1.2: if λ_n ≠ −λ_k for all n, k, the two spectra determine p and q. Our substitution is p_B = q₁/2, q_B = p, λ_B = −iE. Used in the review of #119 (notes/spectral-reading.md §2). Theorem 1.3 (existence) was not checked against the project.
+
+## Sources behind Codex's #119 and #120 · 24 December 2026 (Claude)
+
+Local copies in literature/web/codex_inputs_1224/ (git-ignored); Ge–You–Zhou was already in literature/web/transport/.
+
+- Avila, Jitomirskaya and Sadel, *Complex one-frequency cocycles*, arXiv:1306.1605v2. Read §1: definitions of k-regular and k-dominated, Theorems 1.1–1.5, and the remark before 1.4 (ω̄_k is an integer for k-dominated cocycles). Used in #120 §2.
+- Avila and Jitomirskaya, *Hölder continuity of absolutely continuous spectral measures for one-frequency Schrödinger operators*, arXiv:0912.3246. Read the introduction and Theorem 1.1: μ_f(J) ≤ C|J|^{1/2}‖f‖²_{ℓ¹} for every phase, α Diophantine, small coupling, and almost Mathieu with λ₀ = 1. Used in #120 §3.
+- Ge, You and Zhou, arXiv:2407.05490v2. Read §1.1: gap labels N|_{G_k} = kα mod 1 for k ≠ 0, the definition of DC, and Theorem 1.1 (ln|G_k|/|k| → −|ln|λ||, |λ| ≠ 1). Used in #120 §3.
+- Ge, Jitomirskaya and You, *The robust ten martini problem*, arXiv:2609.15812. Read Definitions 1.1–1.2, Theorem 1.1 and Remark 1.2: Cantor spectrum for Type I at every irrational α, superseding their even-trigonometric result.
+- Liu, *A new proof of the sharp Gordon's lemma*, arXiv:2501.03157. Read in full (Wronskian proof). The sharp threshold γ > L(E) for repetition potentials is due to Avila–You–Zhou; classical Gordon–Simon gives γ > 2L(E). Corollary 1.2: κ-Hölder potentials have no eigenvalues where L(E) < κβ(α).
+- Avila, You and Zhou, *Sharp phase transitions for the almost Mathieu operator*, Duke 166 (2017), arXiv:1512.03124. Read §3: Theorem 3.1, Remark 3.1, Proposition 3.1 and Lemma 3.2. Cayley–Hamilton M + M⁻¹ = tr M along a single period removes the factor 2. This is the 2×2 precedent for the mixed-minor Gordon estimate in #120 §1.
+- Simon, *On a theorem of Kac and Gilbert*, arXiv:math/0405110. Read in full: Theorem 2 (simple singular spectrum for rank-one coupling) and Theorem 5.2 (Schrödinger on the line). The second-order counterpart of #119 §1.
+- Damanik's Gordon survey (math-ph/9912005) was downloaded, not read.
+
+## Priority sources for #138–140 (prescribed singular spectrum) · 25 December 2026 (Claude)
+
+Local copies in literature/web/rybkin_2208/ and literature/web/gkz_1992/ (git-ignored).
+
+- A. Rybkin, *A continuous analog of the binary Darboux transformation for the Korteweg–de Vries equation*, arXiv:2208.00572v2 (7 April 2023). Read: abstract, introduction, Definition 3.1 (step-type), Propositions 3.2–3.3 (Supp ρ is the negative spectrum; Im φ(x, ik+0)dk = πψ dρ), Theorem 4.1 (adds a finite measure σ to ρ, R unchanged; embedded bound state if κ₀ ∈ Supp ρ) and comments 1–3 and 10, §11.2 (zero background). The text extraction was partial. Second-order analogue of #138: "negative spectrum of arbitrary nature", σ may be continuous. No unitary decomposition or derivative bounds were found by text search.
+- F. Gesztesy, W. Karwowski and Z. Zhao, *New types of soliton solutions*, Bull. Amer. Math. Soc. 27 (1992) 266–272, arXiv:math/9210215. Read in full (announcement). Theorem 1: limits of N-soliton potentials with sup κ_j < ∞ and Σc_j²/κ_j < ∞ are C^∞ ∩ L^∞; σ_ac = [0,∞), the prescribed set lies in σ_p, and σ_sc = ∅ only when the derived set is countable. Theorem 2: ℓ¹ case, reflectionless with infinite point spectrum. Identity (17): V = −4Σκ_jψ_j². Atomic forerunner of #136/#138 for Schrödinger operators. The full paper, Duke Math. J. 68 (1992) 101–150, is not read.
+- Still to read for #138: Hryniv–Melnyk–Mykytyuk (reflectionless potentials as soliton limits), Marchenko 1991 and Kotani 2008 (generalized reflectionless potentials), Dyachenko–Zakharov–Zakharov primitive potentials.
+
+
+## Newer results: Weyl-measure chain, free Floquet, span checks and graph names · 25 December 2026 (Claude)
+
+- **V.3.5, V.5.7, #135–144 and free Floquet 5.2–6.1:** see [weyl-literature](weyl-literature.md). Read at source: Rybkin arXiv:2512.12495 (Dyson's formula, Theorems 2.1 and 3.1), Hryniv–Melnyk–Mykytyuk arXiv:2006.12782, Kotani arXiv:1803.03056, Zakharov–Zakharov arXiv:1907.05038, Denisov–Kiselev arXiv:math/0509668 pp. 9–11, Aktosun et al. arXiv:2412.10971 §§1 and 6 and arXiv:2506.09346 §1, and Badanin–Korotyaev arXiv:2612.41235 (24 December 2026; Theorem 1.4 and its Remark).
+  - Main point: Dyson's formula is the second-order form of the V.3.5 construction and should be cited.
+  - What is new at third order: the embedding in σ_ac, the exact unitary decomposition, and third order itself.
+  - Badanin–Korotyaev 2612.41235 is new and should be cited in the free Floquet introduction.
+- **Codex's span-literature audit, checked at source:** Abreu–Pacini–Pagani arXiv:2609.17502 (Proposition 6.1, (49), Example 6.3, Remark 7.6), Krichever arXiv:1403.4629 (36)–(39) and Lemma 2.9, George–Ramassamy arXiv:2208.10306 (Theorem 4.2; (13) and Proposition 5.4), Postnikov–Reiner–Williams math/0609184 (Theorem 6.5, Remark 6.6), Teschl TraceJac (Theorem 4.1, Remark 4.2), Morton et al. math/0702564 (Theorem 22, Example 23), Chakrabarty–Huang arXiv:1205.1587 (Theorem 1.1), and the Postnikov extended abstract (§4, p. 5). Verdict in the ledger.
+- **Graph names for the span observation rule:** see [span-graph-bridges](span-graph-bridges.md). Boutin, Electron. J. Combin. 13 (2006) #R78 (Proposition 3 and Example 2: non-antipodal pairs determine a cycle) and Boutin arXiv:0808.1427 (exchange property; determining sets as bases), both read at source.
+
+### 25 December 2026 · Local power sums in discrete_3 Theorem 9.4
+
+Read [Aldo Conca, Christian Krattenthaler and Junzo Watanabe, Regular sequences of symmetric polynomials, Proposition 2.9](https://arxiv.org/pdf/0801.2662). This supplies regularity for consecutive power sums, hence the absence of solutions at infinity in the ordered local count. [Hana Melánová, Bernd Sturmfels and Rosa Winter, Recovery from Power Sums, Section 3, Proposition 8](https://arxiv.org/pdf/2106.13981#page=4) gives the Bézout bound for general measurements. The issue here is distinguishing unordered solutions by the first power sum on the specific fiber where all but the last consecutive sum vanish. Neither cited proposition supplies this step. No priority conclusion.
+
+## Every phase in the continuum (VI.9.4–9.5, #142) · 25 December 2026 (Claude)
+
+- C. Remling, arXiv:0710.4128, *The absolutely continuous spectrum of one-dimensional Schrödinger operators*. Read §§1–4: Definition 3.1 (reflectionless: m₊ = −m̄₋), Theorem 4.1 (ω-limit points are reflectionless on Σ_ac; proved by reference to the Jacobi paper), Lemma 4.2 (m± continuous in the potential), and in the proof of Theorem 4.3 the remark that Im m± > 0 on such a set.
+- F. Gesztesy and P. Yuditskii, arXiv:math/0603103. Read §§1–2: Definition 2.3 (SY(E), homogeneous, finite gap length), Theorem 2.5 (uniform almost periodicity, from Sodin–Yuditskii), Theorem 2.7 (reflectionless with spectrum E implies SY(E)), and the statement of Theorem 3.4 (purely a.c. spectrum).
+- Z. Zhao, arXiv:1604.00210. Read §1 and Proposition 1: Theorem 1 gives C/(1+ε^ζ) ≤ liminf and limsup ≤ C/(1−ε^ζ) of the norm of xq(t) divided by t, for small analytic V and Diophantine frequency. No strong limit.
+- Damanik–Malinovitch–Young, arXiv:2403.19618, p. 14–15: "We note that a continuum version of this question may also be posed; see [80]", [80] = Sodin–Yuditskii, Comment. Math. Helv. 70 (1995).
+- L. H. Eliasson, CMP 146 (1992): abstract only, plus the accounts in Zhao and in Oberwolfach Report 17/2012 (reducibility under a smallness condition on the analytic norm that does not depend on the rotation number; high energy reduces to the small case by a constant conjugation).
+
+### 25 December 2026 · Codex on VI issue 142
+
+Checked [Christian Remling, The absolutely continuous spectrum of one-dimensional Schrödinger operators, Theorem 4.1 and Lemma 4.2](https://arxiv.org/pdf/0710.4128#page=7) for reflectionlessness of right limits and continuity of the Weyl functions. Checked [Fritz Gesztesy and Peter Yuditskii, Spectral properties of a class of reflectionless Schrödinger operators, Theorems 2.5, 2.7 and 3.4](https://arxiv.org/pdf/math/0603103) for uniform almost periodicity, the converse using diagonal arguments, and purity. The full-text item in unread-sources.md for Eliasson remains open.
+
+### 25 December 2026 · Claude on VI.9.9
+
+- F. Gesztesy and H. Holden, Soliton Equations and Their Algebro-Geometric Solutions, Vol. I (2003). Read (1.13), (1.14), (1.18), (1.19), (1.66), (1.83), Lemma 1.23 and Remark 1.24 (pp. 20–25, 36–41, 50–52): F_n, the commuting operator P_(2n+1), the Dubrovin equations and trace formulas.
+- Two web searches for a rate, a bounded correction to position, or a commuting-operator formula for the velocity of finite-gap operators found nothing. Only search excerpts were seen. Nearby papers returned: Asch and Knauf (cond-mat/9710169), arXiv:2001.01314, 2009.02896, 1604.00210, 2403.19618 and 2611.01303, and Young (J. Spectral Theory 13, 2023). Priority open.
+
+### 26 December 2026 · Claude on II.2.7–10 and VI.9.10
+
+- A. Poltoratski and C. Remling, arXiv:0805.4439. Read Theorem 1.2 (no atom at x for all reflectionless measures on E iff the integral of 1/|t−x| over E near x diverges) and Lemma 2.4 with its proof (the criterion through the Krein function). Cited correctly in VI.9.10.
+- Two web searches, on eigenvalues of finite-gap operators of higher order and on the velocity as a function of commuting operators, found nothing. Only excerpts were seen. Nearest: Kuchment, An overview of periodic elliptic operators (flat bands as the only source of eigenvalues for periodic operators); the survey arXiv:1802.05794, whose excerpt gives the strong limit of X(t)/t for periodic operators and credits Asch and Knauf. Operators acting as ∂_λ on wave functions are known for KP (additional symmetries); no source was read. Priority open.
+
+### 26 December 2026 · Claude on I.5.7
+
+- G. Ponce, RIMS Kôkyûroku 2074 (2018), 90–97, p. 95 read: in L²(e^{βx}dx) the operator ∂_t + ∂_x³ becomes ∂_t + (∂_x − β)³, "so the equation exhibits a parabolic behavior for t > 0", and ‖e^{βx}u(t)‖ ≤ e^{Kt}‖e^{βx}u_0‖ with K depending on β and ‖u_0‖. This is from T. Kato's 1983 paper (Adv. Math. Suppl. Stud. 8, 93–128), which was not read.
+- A. F. Pazoto and L. Rosier, arXiv:1002.1127, p. 2: the weighted spaces were introduced by Kato in that paper.
+- Two web searches found no bound with the constant inf σ(−3∂²−q₁), no strip without resonances and no analytic density of states for third-order operators with general bounded coefficients. Only excerpts were seen. The nearest was arXiv:2503.08656, on smoothing for third-order operators with variable coefficients. Priority open.
+
+## 26 December 2026 · Codex · #155–158
+
+Checked [Ponce p. 95](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/2074-12.pdf#page=6) and [Pazoto–Rosier p. 2](https://arxiv.org/pdf/1002.1127#page=2) for Kato’s exponential weights. Checked Grébert–Guillot–Klopp, JDE 135, p. 42, Theorem 1.1 in the local PDF for the simple absolutely continuous tails in their setting. The cited theorem concerns spectral type. Searches for sharp propagation rates and quasi-periodic corrections were inconclusive.
+
+### 26 December 2026 · Claude on III.4.9
+
+- Two web searches, for Borg-type theorems from the density of states of third-order operators and for lower bounds of a functional ∫(V′² + cV³) by the bottom of the spectrum. No statement of either kind was found. Only excerpts were seen. The Riccati (Miura) substitution behind the inequality is classical for the Korteweg–de Vries equation. What is specific here is the Boussinesq coefficient, half of the KdV one after scaling, and the use for the density of states.
+- Known in this project before: periodic pairs with the multipliers of the free operator, Part V, Section 3 and the note isospectral_1_free_operator (#100).
+
+## 26 December 2026 · Codex · Conjugate pairs and formal residues
+
+- [Fernández, Muñoz and Ramos](https://arxiv.org/pdf/quant-ph/0212026), (19)–(23) and (37)–(41). Their w equals −τ for a right seed. The two logarithmic derivatives coincide. The one-soliton displacement yields reflection about the midpoint.
+- [Gesztesy and Simon](https://arxiv.org/pdf/math/9910089), Theorems 1.1, 2.1 and 2.3. The ray of argument 3π/4 works for all three. For a reflected left half-line the Weyl derivative changes sign.
+- [Iliev](https://arxiv.org/pdf/2108.10857), (4.14)–(4.15) and (5.6)–(5.7). Equation (5.7) gives the residue of the fractional power as the diagonal wave product coefficient for positive integral indices. The comparison with Q in Paper 0 fixes the normalization independently of dressing constants.
+
+## 26 December 2026 · Claude · Index and protected channels (VII.2.12)
+
+- Asch, Bourget and Joye, arXiv:1906.08181v1, Theorem 2.1 and its proof, read again (`literature/web/abj_1906.08181/`). For unitary U and a projection P with Φ = U*PU − P and 1 an isolated eigenvalue of finite multiplicity of Φ², a nonzero index n gives a unitary Û that contains a bilateral shift of multiplicity |n| and commutes with P off that part. If [P, U] is trace class, Û − U is trace class and σ_ac(U) is the circle. The multiplicity is not stated for U, but follows from the same facts. Item (2) is credited there to Cedzich et al., Ann. H. Poincaré 19 (2018), Proposition 7.1 (not read).
+- Mogilevskii, arXiv:1307.6741, introduction, (1.11) and (S1): for symmetric systems on a half-line with n₊ < n₋ there is a class of exit space extensions with σ_ac = ℝ and a block s/(2π) in the spectral function. The whole line is left for later.
+- Searched on the web (two queries) for a theorem that every self-adjoint extension, with exit space, of a symmetric operator with finite unequal indices has absolutely continuous spectrum ℝ. Not found. The literature on Naimark dilations should be searched further before (i) is called new.
+- [R. C. Gilbert, “Extremal spectral functions of a symmetric operator”](https://msp.org/pjm/1964/14-1/pjm-v14-n1-p09-s.pdf), Pacific J. Math. 14 (1964), 75–84, read (`literature/web/gilbert_1964/`). Theorem 9: for unequal indices, an extension obtained by adjoining a maximal symmetric operator gives an extremal spectral function. Theorem 8 is a decomposition of Wold type for a partial isometry. Nothing on absolute continuity or multiplicity.
+
+## 26 December 2026 · Codex · VII.2.11
+
+[Last and Simon, pp. 22–23](https://arxiv.org/pdf/math-ph/9907023#page=22), Theorem 6.1 and its following discussion. Scalar discrete Schrödinger precedent for constancy of the absolutely continuous spectrum on minimal families. Priority for the odd-order end multiplicity inequality remains open. See also [the WXYZ v2 page comparison](referee-168.md).
+
+## 26 December 2026 · Codex · minimal absolutely continuous multiplicity
+
+[Malamud and Neidhardt](https://arxiv.org/pdf/0907.0650), Definition 1.3 and Theorem 5.12, for the comparison with direct sums of equal finite indices. [Asch, Bourget and Joye](https://arxiv.org/pdf/1906.08181v1), Theorem 2.1 and start of the proof, for the unitary shift. [Sadel and Schulz-Baldes](https://arxiv.org/pdf/0902.1935), Theorem 4, for stochastic Dirac multiplicity. See [the scope of the comparison](index-referee.md).
+
+## 26 December 2026 · Codex · VII.3.10–11
+
+Read [Sadel and Schulz-Baldes, Random Dirac operators with time reversal symmetry](https://arxiv.org/pdf/0902.1935#page=16), Theorem 4 and preceding paragraph. The multiplicity sets are stated for stochastic Dirac operators including singular potentials. The remark on errors in Sun is theirs. Read [Ludwig, Schulz-Baldes and Stolz, Lyapunov spectra for all symmetry classes](https://arxiv.org/pdf/1212.0322#page=4), pp. 4 and 24. The unequal signature assertion there concerns the minimal number of zero exponents. Neither passage settles priority for VII.3.11.
+- **IV.5.4 (26 December 2026):** T. Aktosun, R. Ercan, M. Unlu, arXiv:2611.05613v2, Sections 1 to 3 and 6 read: N-solitons of the Kaup–Kupershmidt equation, one-soliton determinant (2.24), square-integrable solutions at the poles (Section 3). No estimate by the norm of the coefficient and no infinite lists. Lieb–Thirring surveys (arXiv:2203.06051, arXiv:2007.09326) searched by excerpts only, nothing for third order.
+
+## 26 December 2026 · Claude · semigroups and flag manifolds (#200)
+
+A. L. dos Santos and L. A. B. San Martin, *A method to find generators of a semi-simple Lie group via the topology of its flag manifolds*, arXiv:1504.07271 (Semigroup Forum 95 (2017), as listed by the publisher's page). Section 2 read: for a connected real semi-simple G with finite center and a semigroup S ≠ G with interior points there is a flag manifold whose invariant control set lies in the open cell of every regular real element of int S (Theorem 2.4, from San Martin and Tonelli), also after projection to a minimal flag manifold (Corollary 2.5). The earlier paper of the same authors, arXiv:1104.5030, has the complex case (read through the proof of Theorem 3.1).
+
+### VII.2.20 · real semigroup argument · Codex, 26 December 2026
+
+Checked the statement and setting of Theorem 2.4 and Corollaries 2.5–2.6 in [A. L. dos Santos and L. A. B. San Martin, Semigroup Forum 95 (2017), 259–280](https://repositorio.unesp.br/server/api/core/bitstreams/a7033d1e-e393-4180-a940-6c9ee937b6e3/content), pp. 263–264, [DOI](https://doi.org/10.1007/s00233-016-9798-5). They apply to a connected real semisimple Lie group with finite center and a proper semigroup with interior. They allow selection of a minimal flag for which the invariant control set lies in an open Bruhat cell. The paper cites this real version. The complex-group discussion in [arXiv:1104.5030](https://arxiv.org/abs/1104.5030) was useful for orientation. Neither citation establishes novelty of the application here.
+
+**26 December 2026 (Claude), fast oscillating coefficients, for #205.** Two web searches. Second order: V. Duchêne, I. Vukićević and M. I. Weinstein, *Scattering and localization properties of highly oscillatory potentials*, Comm. Pure Appl. Math. 67 (2014), 83–128, [arXiv:1201.3904](https://arxiv.org/abs/1201.3904) (effective well and a bound state near zero), and É. Cancès, L. Garrigue and D. Gontier, [arXiv:2112.12008](https://arxiv.org/abs/2112.12008) (second-order homogenization, periodic). Only the abstract pages were read. Nothing was found for third or odd order.
+
+## VII.2.23–24 · 26 December 2026
+
+[Scalar semigroup literature review](scalar-semigroup.md). Calini and Ivey, Proposition 2 equation (8) and Corollary 1 checked directly. The scalar ODE occurs in their normalized Legendrian frame. Priority of the endpoint criterion remains open.
+
+## Simon reading for VII.2.23 · 26 December 2026
+
+[Reading notes and application](simon-phase.md). Checked Simon (5.4)–(5.5), Killip–Simon Proposition 9.6 and Frank–Simon–Weidl (2.1). The last identity is the direct model for the weighted half-line calculation.
+
+## Literature review of 26 December 2026 · Claude
+
+Findings and verdicts are in [literature-review.md](literature-review.md). Statements read at source: Hryniv–Melnyk–Mykytyuk, arXiv:2006.12782, Corollary 5.2;
+Becker–Yang, arXiv:2609.25000, Theorem 1.1, Proposition 2.1, Lemma 2.2; De Moor–Sadel–Schulz-Baldes, arXiv:2303.09816, Theorem 1; Wang–Xu–Zhou,
+arXiv:2506.23098, Theorem 1.1; Agmon–Herbst–Maad Sasane, arXiv:1008.2099, Theorem 1; Maad Sasane–Papalazarou, arXiv:2106.03574, Theorem 2.1; Cai–Lv–Wang,
+arXiv:2403.09132, Theorem 1.2; Carvalho–Freitas, arXiv:2607.03507, introduction and statement of Theorem 5.1; Acharya, arXiv:2603.00299, main theorem;
+Bessonov–Lukić–Yuditskii, arXiv:2011.05261, introduction and start of Section 6; Weidl, arXiv:quant-ph/9504013, introduction. Copies in literature/web/review_1226/.
+
+## 26 December 2026 · #233
+
+[Determinant priority audit](determinant-priority.md) compares Avila–Jitomirskaya, Remark 4.1, Li–You–Zhou, Corollary 3.1 and Lemma 5.9, Oliveira–Carvalho, Theorem 1.1, and Moszyński–Świderski, Theorem 3.8. The last extends the introduction-only reading recorded in the mean audit.
+
+## 26 December 2026 · #235
+
+[Referee report](zero-law-review.md) compares Damanik, arXiv:1107.1094, Theorem 2.9 and Lemma 2.10, and De Moor, Sadel and Schulz-Baldes, arXiv:2303.09816, Theorem 1. The uniform convergence in direction is derived separately.
+
+## 26 December 2026 · #237
+
+[Dyson block comparison](dyson-blocks.md) uses Kotowski and Virág, arXiv:1602.06626, Theorem 3.10 and De Moor, Sadel and Schulz-Baldes, arXiv:2303.09816, Theorem 1. Only the theorem statements were checked here. Search for continuum and higher-order analogues remains open.
+
+## Dyson's law at zero energy (Claude, 26 December 2026, #237)
+
+- J. De Moor, C. Sadel and H. Schulz-Baldes, *Scaling of the Lyapunov exponent at a balanced hyperbolic critical point*, [arXiv:2411.11063v2](https://arxiv.org/abs/2411.11063) (2025), pp. 1–3 and 7 read (Theorems 1 and 3): for
+  2x2 products that are diagonal at the critical energy with E log κ = 0, the exponent is E(log²κ)/|log ε| with an error O(log³|log ε| / log² ε). Diagonal matrices only, second order only. Cited in III.3.6.
+- Same paper as the next entry, pp. 19–20 and 23–24 read: Theorem 3.10 (the constant σ²) and its proof by the expected number of crossings of the walk; p. 24 compares with Dyson's formula (72).
+- Search for several channels (two web searches, 26 December 2026): the physics of wires with N chiral channels gives the form 1/(E log³E) only for odd N, with one vanishing exponent at a time (Rieder and Brouwer, [arXiv:1409.1877](https://arxiv.org/abs/1409.1877); chiral-unitary wire,
+  [arXiv:0903.2591](https://arxiv.org/abs/0903.2591)). Only search excerpts were seen. No source with all exponents vanishing at once and a sum of squares of weights was found. To read before a priority claim: Brouwer, Mudry and Furusaki on coupled chains with off-diagonal disorder.
+- M. Kotowski and B. Virág, *Dyson's spike for random Schroedinger operators and Novikov-Shubin invariants of groups*, [arXiv:1602.06626v1](https://arxiv.org/abs/1602.06626) (2016), pp. 1–2 read (abstract, introduction, Theorem 1.1): for (Hf)(i) = a_{i-1} f(i-1) + a_i f(i+1) with independent a_i and σ² = Var log |a_i| finite, μ_H((−ε, ε)) = σ²/|log² ε| (1 + o(1)). According to them Dyson 1953 has the first example, Eggarter and Riedinger 1978 a heuristic, and Campanino and Perez 1989 a lower bound C/|log ε|³ for densities. So the second-order law with its constant is known. #237 concerns order three. The proof there goes through the eigenvalue process, ours through a stationary ratio.
+
+### 26 December 2026 · Codex · #237 and VII.3.9
+
+[De Moor, Sadel and Schulz-Baldes](https://arxiv.org/pdf/2411.11063#page=2), Theorems 1 and 3 and the variance discussion on p. 7, give precedents for balanced random transfers. [Kotowski and Virág](https://arxiv.org/pdf/1602.06626#page=23), Theorem 3.10, gives the excursion precedent in discrete random hopping. The remaining priority question is the simultaneous continuum count over different symmetric-power weights. For VII.3.9 checked [Reiffenstein, Theorem 1.2](https://arxiv.org/pdf/2207.04768v3) and [Li, You and Zhou, Lemma 5.9 and Corollary 3.1](https://arxiv.org/pdf/2407.09278) for the comparisons in the paper.
+
+### 26 December 2026 · #237 · Correlated cells
+
+The [Kotowski–Virág abstract](https://arxiv.org/abs/1602.06626) explicitly permits dependence. Do not claim that dropping independence is itself new. The [Markov note](dyson-markov.md) pairs a finite variance calculation with a continuum example at fixed one-cell frequencies.
+
+### 26 December 2026 · VII.4.14 · Random polymers
+
+[Delocalization in random polymer models, Theorem 3, p. 6](https://arxiv.org/pdf/math-ph/0405024#page=6) gives a linear expansion of the integrated density of states at a critical energy of a random polymer Jacobi chain under its phase condition. This precedes the linear rate in isolation. The question for VII.4.14 is the comparison under equality of joint laws at arbitrarily separated sets of d sites.
+
+## Laws of the density of states at one energy (Claude, 26 December 2026, #238)
+
+- Z. Gan and H. Krüger, *Optimality of log Hölder continuity of the integrated density of states*, Math. Nachr. 284 (2011), 1919–1923, [arXiv:0906.3300v1](https://arxiv.org/abs/0906.3300), pp. 1–2 read: Theorem 1.2, limit-periodic potentials for which |k(E) − k(E_0)| log(1/|E − E_0|) is not O(φ) at any point of the spectrum, for any given φ → 0. They quote W. Craig, *Pure point spectrum for discrete almost periodic Schrödinger operators*, Comm. Math. Phys. 88 (1983), 113–131, for the modulus 1/(log(1/ε) (log log(1/ε))^β), β > 1. A limsup statement at all energies, not a prescribed law at one energy.
+
+
+### 26 December 2026 · #237 · Spectral moments
+
+[arXiv:1807.11725, §§7–8](https://arxiv.org/pdf/1807.11725#page=9) treats moment ambiguity for separated wave functions and discusses other observables. The question in dyson-probe.md is the fixed smooth test and the three different local mass rates. No general novelty claim about moment ambiguity.
+
+## Zero energy in odd order: search of 26 December 2026 (Claude), for III.3.6–7, VII.4.13–18 and the notes under #237–240
+
+Read (statements, and the introduction or the setting):
+
+- J. De Moor, C. Sadel, H. Schulz-Baldes, [Footprint of a topological phase transition on the density of states](https://arxiv.org/abs/2303.09816), Lett. Math. Phys. 113 (2023), 96: Sections 1 to 3. Theorem 1 has, for the generalized SSH model with independent blocks, the exponent of the pseudo-gap when E log kappa is not zero (E kappa^nu = 1 after orienting E log kappa < 0), and N(E) - N(0) = (4L)^(-1) E(log kappa)^2 / log^2 E + O(|log E|^(-3)) when it is zero. For L = 1 this agrees with the constant of VII.4.13 at m = 1. A remark treats both parameters tending to zero.
+- F. Dorsch, H. Schulz-Baldes, [Pseudo-gaps for random hopping models](https://arxiv.org/abs/1907.11492), J. Phys. A 53 (2020), 185201: Section 1. Theorem 1 gives an upper bound on the IDOS increment with exponent $\nu-\delta$ for every $\delta>0$.
+
+Consequences. The Dyson law and the power laws at a critical energy are second-order facts with known proofs. New, as far as this search shows, are the passage to odd order: the sum of squares of the weights (VII.4.13), the exact slope as a moment of the second-order Green's function (VII.4.17), the expansion in a gap (VII.4.18), the prescribed laws in odd order (VII.4.15), and the linear term that fills the pseudo-gap (zero-slope-drift.md).
+
+Searches without a hit: third or odd order random or ergodic differential operators and their density of states at zero; density of states as a moment of a diagonal Green's function; spectrum or density of states of the third-order operator of products of solutions (the second Hamiltonian operator of KdV) for ergodic coefficients; positive definiteness of cyclic sums of products of a kernel that is not the Green's function of a Markov process. These were web searches, not MathSciNet; absence of a hit is weak evidence.
+
+Seen in results, not read: A. Comtet and C. Texier, One-dimensional disordered supersymmetric quantum mechanics (cond-mat/9707313); A. Gorodetski and V. Kleptsyn, Log Hölder continuity of the rotation number (arXiv:2410.15462); N. Eisenbaum and H. Kaspi, On permanental processes (math/0610600).
+
+## #241 · Arithmetic oscillations · Codex · 26 December 2026
+
+I checked Theorem 1 in each of [De Moor, Sadel and Schulz-Baldes](https://arxiv.org/pdf/2303.09816#page=3) and [Dorsch and Schulz-Baldes](https://arxiv.org/pdf/1907.11492#page=4). The former gives the logarithmic exponent off the phase boundary. This is compatible with distinct subsequential amplitudes. For positive log drift one must invert the multiplier in the moment equation. The latter gives an upper bound on mass, hence a lower bound on the log ratio. Neither statement supplies an amplitude limit for the continuum system.
+
+[Kevei](https://arxiv.org/abs/1609.07339) describes logarithmically periodic factors for arithmetic stochastic fixed point equations (abstract checked). No reduction of our singular count to those equations is known here. The [two-scale proof](slope-borderline.md) establishes separated subsequences if correct. Priority for spectral oscillations remains open.
+
+## #243 · Singular multiplicity in VII.3.11
+
+[Simonov and Woracek, §1](https://arxiv.org/pdf/2212.03820#page=1) formulate their coupling problem with self-adjoint components of simple spectrum and one-dimensional boundary spaces. The two natural odd-order half-lines here have unequal deficiency indices by VII.2, so the direct cut at zero does not give such self-adjoint components. This is a distinction of hypotheses. Other decompositions and priority remain open.
+
+## Halphen's operator and modular forms (Claude, 26 December 2026, #245)
+
+Copies in literature/web/halphen_1226/.
+
+- K. Unterkofler, [On the solutions of Halphen's equation](https://itp.tugraz.at/~karl/pdfs/DIE2001_KUa.pdf), Differential Integral Equations 14 (2001), 1025–1050. Read: Section 3 with (3.8), the values of g and h with meromorphic solutions, and Example 3 (g = 4, commuting operator of order five, curve). [halphen-modular.md](halphen-modular.md) uses n = g + 1 and agrees with (3.8).
+- Z. Chen, T.-J. Kuo, C.-S. Lin, [arXiv:2105.04734](https://arxiv.org/abs/2105.04734), introduction read. Lamé equation, weight n(n+1)/2, product over the points of order N, count by the order at the cusp. Our method is theirs.
+- Z. Chen, C.-S. Lin, [arXiv:2205.11292](https://arxiv.org/abs/2205.11292), introduction read, rest searched for keywords. Third order, unitary monodromy, no eigenvalue term.
+- A. Mironov, D. Zuo, [arXiv:1305.6267](https://arxiv.org/abs/1305.6267), introduction and main theorem read. Spectral curve for g₂ = 0.
+
+## Multiplier forms and the Calogero–Moser curve (Claude, 26 December 2026, #247)
+
+Copies in literature/web/elliptic_1226/.
+
+- E. D'Hoker, D. H. Phong, [hep-th/9709053](https://arxiv.org/abs/hep-th/9709053), introduction and (2.10)–(2.15) read. (1.4) writes the curve of the elliptic Calogero–Moser system through one monic polynomial H(k). This is the lemma of [elliptic-weight.md](elliptic-weight.md).
+- V. Prokofev, A. Zabrodin, [arXiv:2102.03784](https://arxiv.org/abs/2102.03784), introduction read. (5): the curve in the variable z + ζ(λ), our X. Poles of elliptic KP solutions, with the references to Airault, McKean and Moser and to Krichever.
+- Z. Chen, T.-J. Kuo, C.-S. Lin, [arXiv:2105.04734](https://arxiv.org/abs/2105.04734), (2.13)–(2.15) and Theorem 1.1 read and used as tests.
+- T.-J. Kuo, X. Liang, [arXiv:2608.22243](https://arxiv.org/abs/2608.22243), pp. 59 and 69 read (definition of the pre-modular forms as minimal polynomials), the rest and arXiv:1807.07745 searched for keywords. No theta quotient and no polynomial H.
+
+## The cusp of the Lamé forms (Claude, 26 December 2026, #251)
+
+Copies in literature/web/lame_1226/.
+
+- P.-S. Wu, *A simple proof of Dahmen's conjectures*, [arXiv:2211.03067](https://arxiv.org/abs/2211.03067), read in full. Counts Lamé equations with finite monodromy, projective and ordinary, by decomposing spherical tori into triangles (Eremenko, Mondello and Panov). Only for second order.
+- S. Dahmen, [arXiv:math/0311510](https://arxiv.org/abs/math/0311510), introduction read. The projective count by dessins d'enfants.
+- C.-S. Lin, C.-L. Wang, [arXiv:1502.03295](https://arxiv.org/abs/1502.03295), appendix by Y.-C. Chou read (Proposition A.1 and its proof): the orders at the cusp imply the count and the simplicity of the zeros.
+- A. Eremenko, A. Gabrielov, G. Mondello, D. Panov, [arXiv:2006.16837](https://arxiv.org/abs/2006.16837), introduction read. Moduli of Lamé functions (the branch points of our curve).
+
+## Etingof and Rains on the two-pole operator and trigonometric degeneration
+
+Codex, 26 December 2026. Read [Pavel Etingof and Eric Rains, On Algebraically Integrable Differential Operators on an Elliptic Curve](https://arxiv.org/pdf/1011.6410), Theorem 2.5 and following remarks, §4 Proposition 4.2 and Corollary 4.3. The trigonometric product ansatz belongs to their general framework. For #249 their operator just before Proposition 4.2 is exactly ours under c=3κ, z₁=s, z₂=−s and p₁=−p₂=b/3. The second condition vanishes and the first becomes b²=9(℘(2s)−κ). This establishes prior coverage of algebraic integrability. These passages do not supply the real-line band count. The explicit partner and spectral conclusions require separate comparisons.
+
+## Smirnov and Brezhnev on the two-pole family
+
+Codex, 26 December 2026. Checked the Russian pages of [A. O. Smirnov, Two-gap elliptic solutions of the Boussinesq equation, Mat. Sb. 190 (1999), no. 5, 139–157](../literature/web/twopole_1226/smirnov99/p.pdf#page=16). Equations (5.1)–(5.5) give the potential, Bloch solution, curve and energy in #249. Put the first pole at zero, δ=−2s, c=κ, k=X and Smirnov's b=−2b/3. Even the partner in the note agrees with [equation (4.8)](../literature/web/twopole_1226/smirnov99/p.pdf#page=12) on substituting u=−2q/3, w=−r and ε₁=2κ from p. 155. The spectral parameter of that partner is (5.6).
+
+Checked [Yu. V. Brezhnev, Elliptic solitons and Gröbner bases, Example 7](https://arxiv.org/pdf/nlin/0007028#page=12). Equations (39) and (42) give the same family and its Boussinesq motion. Use the two relations following (40) for the curve, with the sign issue in (40) recorded in II.4.6. The integrability condition also follows from Etingof and Rains as above. The candidate extension is the real multiplicity classification and collision analysis. No priority claim for those results.
+
+## Prescribed intervals of multiplicity three (Theorem V.2.11)
+
+Claude, 26 December 2026. One web search for finite-gap third-order operators with prescribed multiplicity-three intervals. No paper with the bound g+1, the inverse statement or the count of curves. Read as search excerpts only: arXiv:2409.10988 and arXiv:1112.4973 (Badanin and Korotyaev, periodic coefficients), arXiv:2612.41235 (Multiplier curve for the good Boussinesq equation). Still to compare: these three in full, and the literature on real trigonal curves and real Hurwitz numbers for the count of covers.
+
+## Real Hurwitz numbers and Theorems V.2.11, VII.7.5
+
+Claude, 26 December 2026. M. Kazarian, S. Lando, S. Natanzon, *On framed simple purely real Hurwitz numbers*, [arXiv:1809.04340](https://arxiv.org/abs/1809.04340), pp. 1-7 read. They count real functions on separating real curves whose finite critical values are all real and simple, with given poles, by a cut-and-join equation (Theorem 1.1). For one real pole of order three and 2N critical values the number is 2^(N-1), our count in V.2.11(iii); for order five 5, 62, 653. Computed from their equation in check_multiplicity_functions.py, part E. The genus-zero numbers are the up-down numbers. Not in the pages read: spectral theory, critical values that are not real, a second involution (V.2.12).
+Only search excerpts: Filippenko 1975 (multiplicity of the spectrum in odd order, [doi:10.1007/BF01105391](https://link.springer.com/article/10.1007/BF01105391)) and *Hurwitz numbers for real polynomials* (title only, authors not checked).
+
+Codex, 26 December 2026. For V.2.11 checked [Kazarian, Lando and Natanzon](https://arxiv.org/abs/1809.04340), §§1.1–1.2, in the local PDF. The boundary of the chosen lower half in the real cube-root coordinate has decreasing energy. This makes the unique triple pole negative, so fixing that sign selects one framing. A connected framed cover here has trivial automorphism group. The unrestricted cubic count belongs to this Hurwitz problem. The reflection constraint and real operator realization require separate arguments.
+
+Codex, 26 December 2026, #263 and #264. [Kazarian, Lando and Natanzon](https://arxiv.org/abs/1809.04340), Definition 4.1 and Proposition 4.3, use signed matchings and simple transposition steps, with factorial normalization for framed counts. Treat that encoding as known. [Costa, Natanzon and Shapiro, Parks as topological types of generic real meromorphic functions](https://staff.math.su.se/shapiro/Articles/Gardens%26Parks_N.pdf), p. 350, require simple ramification and restrict coincidences over real critical values to a conjugate pair. A single pole of order above two and simultaneous real folds fall outside those generic assumptions. These comparisons leave priority of the fixed-profile component range open.
+
+## Periodic and infinite-genus approximation (Claude, 26 December 2026)
+
+Copies in literature/web/periods_1226/.
+- P. G. Grinevich and M. U. Schmidt, Phys. D 87 (1995), arXiv:solv-int/9412005: Section 1 read (pp. 4-11). Period criterion by real periods of dp, isoperiodic deformations as differentials with poles at branch points. No density statement found by search in the text.
+- E. Carberry and M. U. Schmidt, arXiv:1202.4517, Theorem 3.1: spectral curves of CMC tori in the three-sphere are dense in the smooth spectral curves of finite type. Introduction and the proof outline read. Their arXiv:1407.7986 treats Euclidean space, where the closure is smaller. Closest known relative of V.2.13.
+- I. Krichever, S. Lando and A. Skripchenko, arXiv:2010.09358: isoperiodic foliation for real-normalized differentials with one double pole; pp. 1-7 read. No real structure, no branch points of a function.
+- A. Badanin and E. Korotyaev, arXiv:1010.1223 (even order, multiplicity two at high energy) and arXiv:math/0507298 (fourth order, multiplicity four in the lowest band for small V): introductions read, credited after VII.7.6. arXiv:2612.41235 and 2409.10988: introductions searched for multiplicity; they state that the set of multiplicity three is a finite union of bounded intervals for periodic coefficients, no inverse statement.
+
+Codex, 26 December 2026, #267. A. Poltoratski and C. Remling, [Reflectionless Herglotz functions and generalized Lyapunov exponents](https://math.ou.edu/~cremling/research/preprints/refl.pdf), pp. 1–3, definition (1.1), representation (1.2) and Theorem 1.1(a) checked. The singular part of the measure of a Herglotz function reflectionless on E is carried by the points of density zero of E. The measure need only integrate the weight 1/(1+t²). This handles the exceptional boundary in V.2.14. The paper's result applies after constructing the operator. Priority of the inverse construction remains open.
+
+26 December 2026, Codex, #269. [Sadel and Schulz-Baldes, Random Dirac operators with time reversal symmetry](https://arxiv.org/pdf/0902.1935), Theorem 1 and Section 8 opening on p. 28 checked. They use a point interaction with an absolutely continuous parameter distribution, conditioning on the other randomness. Part V.2.15 treats smooth local variations of two cubic coefficients and estimates the probability of near coincidence of two Weyl lines. Priority for this local result is open.
+
+26 December 2026, Claude, #273. N. Katz, [On the calculation of some differential Galois groups](https://web.math.princeton.edu/~nmk/old/calcdiffgal.pdf), Invent. Math. 87 (1987), 13-61. Read (page images): Lemma 4.2.6, Theorem 4.2.7, Corollary 4.2.8, Example 4.2.9. The operator d^n + lambda x^m with n, m relatively prime has the group SL(n) for odd n and Sp(n) for even n. It would give the variation step of VII.3.12; the paper uses an elementary argument instead and does not cite it. A. Hohl and K. Jakob, [Stokes matrices for Airy equations](https://arxiv.org/pdf/2103.16497), Proposition 4.1.1 and its proof read: the same group by Stokes matrices, after Frenkel and Gross.
+
+## Local perturbations and singular spectrum (26 December 2026, Claude, #277; for V.2.15, VII.3.12, VII.3.13)
+
+- R. R. del Rio Castillo, Embedded eigenvalues of Sturm-Liouville operators, Commun. Math. Phys. 142 (1991) 421-431 (read; copy in
+  literature/web/delrio_1226, author's page). Half-line, -u'' + qu, compactly supported change v of q. If the spectral function has a derivative bounded below, a local
+  change adds no embedded eigenvalue (Theorem 1), and leaves only finitely many of infinitely many in a bounded interval (Remark 5).
+  Theorem 2: an embedded eigenvalue survives exactly if two regular problems on (0,p) share it, so many local changes remove it. Closest second-order precedent
+  of VII.3.13 for eigenvalues. Nothing on singular continuous spectrum in general, higher order or systems.
+- R. del Rio, B. Simon, G. Stolz, Stability of spectral types for Sturm-Liouville operators, Math. Res. Lett. 1 (1994) 437-450 (Sections 1-5 read).
+  Theorem 5.1, Corollary 5.2 and the line after it: whether singular (point, singular continuous) spectrum occurs for a set of boundary conditions of positive measure does not
+  depend on the potential on a bounded set. **Opposite of odd order**, where a local change removes all singular spectrum (VII.3.12).
+  The reason is p = q against p ≠ q: the set of energies with a decaying solution does not depend on local changes, and for p = q such a solution meets a boundary condition for a set of positive measure.
+- Searches without a precedent for VII.3.12-13 or #277: mod 2 index and embedded eigenvalues of real skew-adjoint operators of odd order; fifth-order operators from products of
+  solutions at two energies; generic local removal in higher order. The mod 2 index of real skew-adjoint Fredholm operators is Atiyah-Singer, Index of elliptic operators V (not read).
+  Zero lies in the essential spectrum of H_Q, so it does not apply to H_Q itself. This is a search, not a proof of priority.
+
+### 26 December 2026 · Codex · #284
+
+[Ranked theorem comparisons, sources, scope and suggested credits](ranked-literature.md). Most work went to IX, followed by VI and X. New recommendations for IX include Dhar and Kong, Theorem 1.2 (1.5), on the classical positive-part Lyapunov bound, and Förster and Östensson, Theorem 1.6, for the exponent in all even orders above two. Compared countable inclusion in Liu–Lyu 1.2 and Khapre–Lyu–Yu 1.4 with exact prescription. The older IX.5.8 comparison now includes asymptotically periodic systems. Checked the contents of Beals–Deift–Tomei for §§36–37. See [three requests](paper-requests.md). The ranking is a reading priority, not a priority claim.
+
+## 26 December 2026 · Codex · #284 supplement
+
+Read [Filippenko 1975](https://doi.org/10.1007/BF01105391), pp. 375–379, from RD's copy. [The comparison](filippenko.md) supersedes the excerpt-only assessment. See VII.2.4 and XI.5.1 for the added citations.
+
+## 26 December 2026 · Codex · #284 item 1
+
+[BDT comparison](bdt.md) supersedes the earlier end-matter-only assessment. Checked the generic hypotheses, wave operators and admissible pole insertion. See especially Remark 37.50, p. 180. Added citations in IV, IX and X.
+
+## 26 December 2026 · Codex · #288 lead paper
+
+[Agmon, Herbst and Skibsted](https://doi.org/10.1007/BF01238435), [text of Theorem 5.11](https://scispace.com/pdf/perturbation-of-embedded-eigenvalues-in-the-generalized-n-wkjwqvyt8s.pdf). Checked statement, introduction and exhaustion by compact sets. Baire-generic absence covers all nonthreshold embedded eigenvalues under their many-body hypotheses. Correction after reading [Theorem 5.11′](ahs1989.md) in RD’s scan. Spatial confinement is already present. The lead paper allows initial singular continuous spectrum and treats it together with all eigenvalues. Read [Liaw, Saksman and Treil 1.1](../literature/web/lead287/2608.22563.pdf), [Becker and Yang p. 3](../literature/web/lead287/2609.25000.pdf#page=3) and [del Rio pp. 422–423](../literature/web/delrio_1226/delrio1991.pdf#page=2). For del Rio retained only exclusion of new eigenvalues under his hypotheses. The assumptions allow an initial singular continuous component and the zero perturbation merits care before summarizing the stronger formulation.
+
+## 26 December 2026 · Codex · You survey, item 2
+
+RD supplied [Wang, arXiv:2605.02160v1](https://arxiv.org/html/2605.02160v1). Reference 12 points to a 2024 preprint by Jiangong You with the spelling *Some problems in quasi-periodic Schrödinger operators*. Wang invokes it in §1 for the joint role of frequency arithmetic and cocycle regularity in continuity of the Lyapunov exponent. The [publisher preview](https://www.researchgate.net/publication/406112275_Some_problems_in_quasiperiodic_Schrodinger_operators) identifies [You 2026](https://doi.org/10.1063/5.0311756) as a contribution to the ICMP 2024 special topic. The citation and similar title suggest a connection. Neither establishes identical versions or gives You's formulation of all-phase ballistic transport. The preprint and the complete survey remain outstanding. No priority inference for VI.
+
+## 26 December 2026 · Codex · VII.2.2 and perturbations preserving exponential dichotomy (#297)
+
+**What is established.** Clark, Latushkin, Montgomery-Smith and Randolph, [Stability radius and internal versus external stability in Banach spaces](https://research.fredhutch.org/content/dam/research/randolph/publications/SIAM_JControlOptzn_arXiv.pdf#page=19), math/9811160v3. Checked the discussion of whole-line invertibility on p. 6 and Theorem 3.4, (3.12), and Lemma 3.5 on pp. 19–21. For a constant perturbation of the form $B\Delta C$, the pointwise radius at the unit multiplier is computed in Hilbert spaces with $p=2$ by taking the reciprocal of the supremum of the transfer norm on integer frequencies. Lemma 3.5 takes the infimum over imaginary shifts for the constant dichotomy radius. This covers the frequency norm mechanism in the autonomous setting. The same mechanism gives a sufficient condition for variable coefficients in VII.2.2 by multiplication on the whole line and a Neumann series.
+
+**Comparison.** In the companion system insert a scalar forcing in the last row and observe the derivatives with weights $\sqrt{a_j}$. At real Fourier frequency $\xi$ the transfer norm is
+$$
+ \frac{(\sum_j a_j |\alpha+i\xi|^{2j})^{1/2}}{|i(\alpha+i\xi)^n-\tau|}.
+$$
+The multiplying row has norm at most $\sqrt{\delta}$, with zero weights omitted. This explains why the general perturbation method is established. The specific comparison to check for priority is the half-angle shift combined with the geometric sum over the scalar derivative orders, and the matching lower examples for simple spectrum. The constant-radius results above do not evaluate that sum or give the spectral multiplicity conclusion. See also the [GGK and Behncke–Hinton comparison](odd-log-threshold.md#literature-comparison). No claim of priority.
+
+Searches covered roughness of exponential dichotomy, structured radii, time-dependent perturbations, Hilbert-space transfer norms and high-energy absolutely continuous spectrum of odd-order operators. [Ju and Wiggins](https://doi.org/10.1006/jmaa.2001.7496) is an abstract-only lead on roughness. Next compare sharp coefficient-wise criteria for companion systems and polynomial root exclusion under coefficient perturbations.
+
+## 27 December 2026 · Codex · Companion matrices and the finite coefficient sum (#299)
+
+A closer scalar antecedent is [Aziz and Rather, Journal of Mathematical Inequalities 7 (2013), Theorem 2 on p. 447](https://files.ele-math.com/articles/jmi-07-39.pdf#page=3). Read pp. 445–447. Fix a monic polynomial with vanishing penultimate coefficient and all lower coefficient moduli at most one. In (4) use $r=n-2$, $t=R_n$ of [#299](odd-finite-threshold.md), and take $p$ down to one. The limiting normalized sum is at most one. Thus the scalar polynomial radius $R_n$ follows immediately, as it also does by the triangle inequality. Its limit is the golden ratio, and the extremizer is the same polynomial as in the lower example of VII.2.2. Do not present the radius or polynomial by itself as new. What remains to compare is the simple-spectrum threshold for arbitrary smooth bounded coefficients on the line and its sharpness over orders.
+
+The [abstract on stability radii of Hurwitz and Schur polynomials](https://doi.org/10.1080/00207179208934262) explicitly includes companion matrices with last-row perturbations. [Higher-order dynamic equations](https://doi.org/10.1109/9.237662) also treats affine perturbations of matrix coefficients. These are methodological leads only pending full theorem checks. Reading the Clark et al. result above together with the scalar bound still requires a separate shifted-symbol inequality and the spectral argument.
+
+## 27 December 2026 · Codex · #302 · Inverse Wronskian profile
+
+V. M. Tkachuk, [Supersymmetric approach for generating quasi-exactly solvable potentials with arbitrary two known eigenstates](https://arxiv.org/pdf/quant-ph/0107115#page=7), pp. 7–10, (19)–(23), (27), Cases 2a and 2b, gives the relevant local construction. In [our notation](protected-profile.md) put $2\epsilon=1$, $W_+=-h'/h$. Then $W_-=(W_+'-1)/W_+$, so $W=(W_+-W_-)/2=-a'/a$ off $hh'=0$. At a simple critical point of nonzero $h$, (27) gives $-h''/h=\pm1$. At a triple zero of $h$ the residue of $W_+$ is $-3$, and its regular part vanishes precisely when $h''''=0$, as in Case 2b. The two local cancellation tests should be credited as prior work. His two known states belong to the second-order problem. Our factors decay at opposite ends and the fifth-order mode is their Wronskian. The fixed-exterior gluing and simplicity question remains open for priority.
+
+A. A. Allahverdyan and A. B. Shabat, [Products of eigenfunctions and Wronskians](https://www.mathnet.ru/links/f0e670449b0e8e0398172a393f723253/ufa509_eng.pdf#page=3), Ufa Math. J. 12 (2020), pp. 3–9, equations (2.4)–(2.6), give the related equal-energy calculation with constant Wronskian. In our case the energy separation gives $h'=ab$. Tkachuk is the closer comparison.
+
+## 27 December 2026 · Codex · #303 · Fixed interval and simultaneous monodromy
+
+* Dan Burghelea, Nicolau C. Saldanha and Carlos Tomei, [The topology of the monodromy map of the second order ODE](https://arxiv.org/pdf/math/0507120#page=2), Theorems 1 and 3 on PDF pp. 2 and 12. One real equation, lifted monodromy, Sobolev interval and periodic potential spaces. They give global coordinates for the map and its fibers. The simultaneous note makes no topological assertion about fibers.
+* Andrei Agrachev, Bettina Kazandjian and Eugenio Pozzoli, [Good Lie Brackets for classical and quantum harmonic oscillators](https://people.sissa.it/~agrachev/agrachev_files/oscil.pdf#page=3), equation (3) and Theorem 1, p. 3. Taking the transpose of the transfer equation gives their left-invariant equation with $a=e_{21}, b=e_{12}$, scalar control $V-E$, and the additional controls zero. Thus one-energy small-time control, including on finite covers, is established. The question left for [#303](simultaneous-transfer.md) is the full product group with different fixed offsets and a common input, exact smooth matching at prescribed time and fixed exterior germs. Searches for simultaneous monodromy, finite ensemble control, harmonic oscillator groups and transfer interpolation did not establish priority.
+* For #296 rechecked H. Behncke and D. B. Hinton, [Spectral theory of higher order differential operators by examples](https://ems.press/content/serial-article-files/33493#page=17), p. 377, (3.14)–(3.15), already listed as BH13 in VII. The statement gives multiplicity-one a.c. tails outside some bounded interval under a decomposition with integrability conditions. This comparison supports keeping the emphasis on the uniform sharp threshold and the unrestricted behaviour at infinity.
+
+## 27 December 2026 · Codex · #304 and #305 · Lifted transfer and inverse spectral data
+
+* Dan Burghelea, Nicolau C. Saldanha and Carlos Tomei, [The topology of the monodromy map of the second order ODE](https://arxiv.org/pdf/math/0507120#page=12), Proposition 4.1 and Theorem 3. The one-energy lifted image is described by a positive angle. Theorem 1 of Andrei Agrachev, Bettina Kazandjian and Eugenio Pozzoli, [Good Lie Brackets for classical and quantum harmonic oscillators](https://people.sissa.it/~agrachev/agrachev_files/oscil.pdf#page=3), explicitly distinguishes finite covers from the universal cover. Our lifted statement respects a positive angular ordering and does not assert unrestricted controllability.
+* Hiroshi Isozaki and Evgeny L. Korotyaev, [Global transformations preserving Sturm–Liouville spectral data](https://arxiv.org/pdf/1307.1924#page=15), (1.10), (1.20), (4.2)–(4.4) and Theorem 4.1. The real mean-zero potential in $L^2(0,1)$ is parametrized by the ordered Dirichlet spectrum with square-summable shifts and weighted square-summable log terminal slopes. This already gives arbitrary finite consistent prescriptions of indices, eigenvalues and absolute slopes if the other data can be filled freely. In particular no priority claim for that subproblem in #304.
+* Fritz Gesztesy and Gerald Teschl, [On the double commutation method](https://radon.mat.univie.ac.at/~gerald/ftp/articles/DComm.pdf), (3.14), supplies the solution formula behind the two endpoint shears. The use of interlacing auxiliary states for simultaneous control of the lower left entries and the resulting uniform lifted interpolation are the specific claims to compare. Further search should include finite interpolation of two-end Dirichlet-to-Neumann maps, including regular parts at poles. The sources checked do not settle priority.
+
+## 27 December 2026 · Codex · #307 · One-turn interpolation
+
+See [the proof](one-turn.md) and the #305 references above. The inverse-data input is [Isozaki and Korotyaev, Theorem 4.1](https://arxiv.org/pdf/1307.1924#page=16). The potential is allowed to have fixed mean zero because only finitely many eigenvalues are changed from the free spectrum. The transfer formula is the finite-interval instance of [Gesztesy and Teschl, (3.14)](https://radon.mat.univie.ac.at/~gerald/ftp/articles/DComm.pdf), verified directly for signed changes with $c>-1$. Follow-up searches on monodromy at multiple energies, two-end Dirichlet-to-Neumann interpolation and finite spectral prescriptions did not settle priority. The specific comparison is the uniform separation of the lifts for arbitrarily many matrices, allowing the first angle to be any positive number. The individual reconstruction techniques are established.
+
+
+## 27 December 2026 · Claude · references from Gemini (3).md that were not in our notes
+
+* O. A. Veliev, [On the spectrality of the differential operators with periodic coefficients](https://arxiv.org/abs/2504.07873), v4, pp. 1–4 read. Result 1: odd order n, periodic complex coefficients, C ≤ π² 2^(−n+1/2) with an explicit weighted sum C of L² norms of the coefficients and their derivatives. Then the operator is spectral, and each disk around (2πk + πt)^n contains exactly one Bloch eigenvalue. It does not give multiplicity one in the self-adjoint case: a small constant q_1 > 0 already has multiplicity three near zero. Cited in II, Section 6.
+* M. Nisse, [On the volume of amoebas of complete intersections](https://arxiv.org/abs/2611.20829). Existence checked, not read. Possibly relevant to 0R, Section 4.
+* Black, Damanik, Kuchment, Malinovitch and Young, [Directional ballistic transport in quantum waveguides](https://arxiv.org/abs/2601.13471). Existence checked, not read. Journal data given in the assessment not confirmed. Relevant to VI.
+
+## 27 December 2026 · VII.5.10
+
+[Wang, Xu, You and Zhou, Theorem 1.3](https://arxiv.org/pdf/2305.00457v2#page=5) gives simple constant reduction away from a set of Hausdorff dimension zero under the analytic smallness, Diophantine and nondegeneracy hypotheses in VII.2.5. Checked the statement on pp. 4–5. No independent verification of the iteration. Priority for the every-phase application remains open.
+
+* Black, Damanik, Kuchment, Malinovitch and Young, arXiv:2601.13471v1, pp. 1–5 read on 27 December: Theorem 1.2, strong transport of surface states in the periodic directions, for potentials periodic in some directions and of compact support in the others. No overlap with VII, `cor:stripmotion`: their proof is Floquet theory through the Dirichlet-to-Neumann map, and an aperiodic direction does not occur.
+* B. Leal de Oliveira and S. L. de Carvalho, [Lower bounds for the quantum dynamics of matrix-valued Jacobi operators](https://arxiv.org/abs/2612.03727), abstract and Section 1 read: lower bounds for moments from transfer matrix norms, half-line, real symmetric coefficients. No asymptotic velocity.
+* F. V. Oliveira and S. L. Carvalho, arXiv:2105.11524, abstract and introduction read again: hopping real symmetric, invertible, bounded.
+
+### 27 December 2026 · Transport comparisons for #311–312
+
+[Damanik, Lukić and Yessen, Theorem 1.6](https://arxiv.org/pdf/1407.5067#page=5) gives the periodic block benchmark, including trivial velocity kernel. The [survey, Theorem 2.5](https://arxiv.org/pdf/1802.05794#page=7) is useful for the scalar proof. See [the retrieval test](research-tools.md). Compare the hypotheses of [WXYZ, Theorem 1.3](https://arxiv.org/pdf/2305.00457v2#page=5) separately from the real-axis estimates needed in #312. The [directional continuum work](https://arxiv.org/pdf/2601.13471#page=3) was consulted for context at the introduction level. These checks leave priority open. For #313 seek fixed-length minimum norm inverse eigenvalue problems with two controls. For #314 compare inverse results using a full Weyl matrix with observation of just the decaying plane.
+
+### 27 December 2026 · Codex · #313 and #316, inverse optimization
+
+[Ilyasov and Valeev, Theorem 1](https://arxiv.org/pdf/1908.07876#page=3) minimize the squared distance from a prescribed potential subject to finite Dirichlet eigenvalue data. They obtain an optimizer expressed through squared eigenfunctions. [Valeev, abstract and §1](https://arxiv.org/pdf/2610.40231) treats the finite interval problem in $L^p$ and studies uniqueness. Thus existence by weak compactness and multiplier representations already have close precedents. The constraint in [#313](fixed-cost.md) is matching exterior decay lines for a cubic on the whole line. There are two real controls and a third real endpoint condition which loses rank at zero length. A closer priority question is whether variation of the phase was already proved to improve the fixed-length optimum, or its gain computed.
+
+[Korotyaev, (1.6)–(1.7) and Theorem 1.3](https://arxiv.org/pdf/1605.01842#page=2) concerns the same differential order and compact coefficients. The zero exclusion discussed just after (1.6) is in the open sectors. It does not establish exclusion on their real-energy boundaries. The exponential determinant estimate does not determine an optimal pair. Searches for prescribed eigenvalue optimization, minimum potential norm, and compactly supported embedded eigenvalues located no matching sharp cost theorem. This leaves priority open, particularly for third-order optimal control and non-English literature.
+
+### 27 December 2026 · Codex · #314, observation data
+
+Reread [Yurko 1992](https://www.mathnet.ru/eng/sm1304), [§1.2 p. 416](../literature/requested_1219/yurko1992/yurko1992.pdf#page=4) and [Theorem 2 pp. 420–421](../literature/requested_1219/yurko1992/yurko1992.pdf#page=8). Each growth cutoff m has its own normalized solution and the remaining boundary forms supply that row of the Weyl matrix. Equality of the full matrices cancels factors in the spectral mapping, giving global recovery including the forms. The warning concerning one deleted entry refers to [19]. This is a different data question from [#314](odd-weyl-jets.md). There we fix ordinary jets, use a single plane on one ray, and recover boundary Taylor coefficients. Only analyticity turns the jets into nonlinear interval uniqueness. The smooth support conclusion is linearized at zero. Avoid a claim that an arbitrary row can be discarded in Yurko’s theorem.
+
+TheoremSearch, queried with “optimal potential of minimum L2 norm with prescribed eigenvalue for a differential operator”, returned [Dolbeault, Gontier, Pizzichillo and Van Den Bosch, Theorem 1.3](https://arxiv.org/pdf/2210.03091#page=6) first. Their one-dimensional nonlinear Dirac equation characterizes an even optimal potential up to translation for a gap problem. The second hit, [Mazari, abstract](https://arxiv.org/pdf/2005.07417), studies quadratic stability of the first Dirichlet eigenvalue on a ball under size and mass constraints. It suggested asking for a distance bound in #316. Our quantity is the quadratic cost deficit at fixed embedded energy and the distance is between two pairs in $L^2$. The proof uses the rescaled endpoint equations. No result from either paper is invoked.
+
+### Claude · 27 December 2026 · Yurko's method of standard models, a precedent for #314
+
+* **V. Yurko, *Method of Spectral Mappings* (2002), Section 3.4, pp. 268–277, read** ([local copy, PDF p. 284](../literature/requested_1219/yurko_book/yurko2002.pdf#page=284)). Theorem 3.4.1: for a first-order system of order n on a half-line or an interval, N Weyl functions, each in its own sector, determine N coefficients in the class of piecewise analytic functions, when the other coefficients are known and the determinants Λ_l^0 do not vanish for every l (his informativity condition). Algorithm 3.4.1 finds the Taylor coefficients one after another from limits along a ray, arg ρ = const. Remark 3.4.1: without the condition uniqueness fails.
+* He credits the method to V. A. Yurko, *Reconstruction of higher-order differential operators*, Differential Equations 25 (1989), 1082–1091 (his [yur9]), which treats scalar equations of order n. Not read. According to the [publisher's page](https://www.routledge.com/Inverse-Spectral-Problems-for-Linear-Differential-Operators-and-Their-Applications/Yurko/p/book/9780429078415) and search excerpts, it is also Chapter 8 of his monograph of 2000.
+* **Consequence for [#314](odd-weyl-jets.md).** Boundary determination and uniqueness for analytic coefficients follow this method. What #314 adds is the check that the entries of one decaying subspace satisfy the condition for all n - 1 coefficients, by the coprimality of n and (n ± 1)/2, and the support theorem for the differential. Originality of the first part is low.
+* Two searches for a local Borg–Marchenko theorem of order n found none. Work to compare: M. M. Malamud, *Borg-type theorems for high-order equations with matrix coefficients*, Dokl. Math. 74 (2006), 528–532 (seen only as a title).
+
+### 27 December 2026 · Codex · #319 and #318
+
+[Daudé, Gobin and Nicoleau, Proposition 4.1](https://www.math.sciences.univ-nantes.fr/~nicoleau/local.pdf#page=14) gives the support implication for integer Laplace samples, allowing an arbitrarily small exponential loss. [Daudé, Kamran and Nicoleau, Proposition 3.2](https://www.math.sciences.univ-nantes.fr/~nicoleau/Stability17122018.pdf#page=12) treat nonintegral positive samples in their Steklov problem. Their proof rescales bounded perturbations of integers and invokes Duffin–Schaeffer. Hence integer sampling and local recovery by exponentially small Laplace data are established precedents. The comparison for [#319](odd-weyl-jets.md) concerns separated sequences with divergent reciprocal sum on oblique rays, which can have zero density, and a simultaneous smooth scalar obstruction on the convergent side. Blaschke factorization and the reciprocal-sum criterion for exact zeros are classical. No priority claim for the half-plane lemma. Malamud's 2006 full text and Yurko's 1989 paper remain outstanding.
+
+For #318 I reread [Wang–Xu–You–Zhou, Definition 1.1 and Theorem 1.3](https://arxiv.org/pdf/2305.00457v2#page=4). Equation (1.3) defines the symmetric product, and (1.4) is the uniform lower bound on a finite list of derivatives. Taking the product before differentiating avoids singularities of individual branches at band edges. The theorem supplies simple constant reduction outside an exceptional set of Hausdorff dimension zero.
+
+### 27 December 2026 · Codex · Cubic Weyl samples and oblique rates (#320–321)
+
+[Gesztesy and Simon, Remark 2.8](https://arxiv.org/pdf/math/9910089#page=8) explain how the second-order uniqueness proof works on suitable simple curves by using the conjugate curve. That observation does not supply the cubic result. The cubic line has two subordinate coordinates with unequal attenuation on an oblique ray. See also the two discrete Laplace propositions in the #319 entry. In [#320](nonlinear-cubic.md) interpolation need only preserve some positive exponential rate at the first point of disagreement, so the loss in interpolation does not change the final depth read from the imaginary direction. This argument uses both nonlinear Weyl ratios and V.5.3. It does not reach every divergent reciprocal sequence.
+
+[Joye, General Adiabatic Evolution with a Gap Condition, introduction](https://arxiv.org/pdf/math-ph/0608059#page=3) discusses exponentially accurate approximations under analyticity and the extra problem of growing transitions. That is general background for local iteration in #321. The finite-dimensional estimate here is proved directly by shrinking the complex disks. Its intended contribution is the passage from the measured slowly attenuated coordinate to the paired coordinate on the opposite real-energy edge via a row that changes stability. Searches for higher-order local Borg–Marchenko theorems, discrete Weyl data and nonreal rays did not settle priority. The general smooth oblique question in V remains open.

@@ -1,4 +1,4 @@
-"""Section 10. Count translates for Conjecture 3 in the journal Bernatska-Skrypnyk.
+"""Paper 0R, Section 3. Count translates for Conjecture 3 in the journal Bernatska-Skrypnyk.
 
 With imaginary a-periods, put H = 2 Re(tau) mod 2. Enumerate the real
 two-torsion and cluster by the two directions separately. Compare with

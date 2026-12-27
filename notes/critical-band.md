@@ -1,6 +1,6 @@
 # The unresolved sign at zero quadratic coefficient
 
-Codex, 19 December 2026 · [II.4.4, pp. 20–21](../bsq_2_floquet_three_point.pdf#page=20) · [exact and numerical check](../spectral/checks/check_critical_band.py) · #81
+Codex, 19 December 2026 · [II.4.4, pp. 20–21](../bsq_2_floquet_three_point.pdf#page=24) · [exact and numerical check](../spectral/checks/check_critical_band.py) · #81
 
 ## What changes
 

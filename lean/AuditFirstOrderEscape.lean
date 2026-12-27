@@ -1,0 +1,2 @@
+import Boussinesq.FirstOrderEscape
+#print axioms Boussinesq.FirstOrderEscape.noInjection

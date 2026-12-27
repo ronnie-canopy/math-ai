@@ -424,3 +424,44 @@ In checks/check_row_kernel.py the elliptic uniformizing variable differs from ka
 - (Claude, 2026-12-20) Counting ovals from isolating intervals of the discriminant: test the sign of D between the right end of one
   interval and the left end of the next, never at the average of the two midpoints. Unrefined intervals such as [1, 2] put that
   point beyond the next root. A wrong count of 1 instead of 2 for an m = 5 curve showed it.
+
+- (Claude, 2026-12-25) Testing a strong limit that has no rate (VI.9.4): a fixed tolerance at the last time is arbitrary. Test that the error decreases over
+  doubled times and add a control with the wrong limit (here the free speed 2 sqrt(E)), whose error must level off.
+
+### 26 December 2026 · Radical of a whole Weyl space
+
+When p is smaller than q, the limiting restriction of J to a p-plane can vanish identically. A relative rank threshold based on its own largest singular value can then classify a vanishing matrix as full rank at small imaginary energy. In check_index_channels.py the frame is orthonormal and J has norm one, so the absolute tolerance refers to that fixed scale.
+
+## Narrow triangular coefficients
+
+In check_invariant_cost.py an adaptive integrator could step over an entire narrow peak despite a cap based on the length of the full interval. Split at the start, peak and end of each triangle, including overlaps, and use a step cap on each piece. Sampling the resulting trajectory still gives only a numerical test of a supremum.
+
+## Odd-order matching and interval proofs · 26 December 2026
+
+* A normalized interior frame may contain a row of size exponentially small in the width. Store the prescribed identity rows exactly after a change of coordinates. A rounding error from multiplying a matrix by its inverse is amplified by the growing modes. In VII.2.19 the reflected growing coefficient also needs the phase relative to the middle oscillatory mode.
+* At the order-five double level fix the three redundant parameters only after the floating-point rank-five Newton solve. Freezing them at the earlier search seed changed the square Newton problem enough to lose convergence.
+* Do not take a Python maximum of overlapping real balls as an interval upper bound. Check each row separately or sum nonnegative bounds. The double-level certificate uses sums. In the weighted two-state shooting test, enclose the whole position cell at a common spectral parameter for both signs.
+
+## Lead paper 2.1 · locally integrable potentials · 26 December 2026
+
+For R(x)=x^(−3/4)C+xB use x=t⁴. Form R dx/dt directly as 4C+4t⁷B even at zero. For general Hermitian J the zero-energy transfer U preserves J, not necessarily the Euclidean norm. The transformed equation uses U*U, so replacing it by the identity can pass a commuting test and fail with mixing. Part E of check_dirac_wire.py uses unequal weights and a noncommuting regular term.
+
+## 27 December 2026 · Odd density and cubic endpoint
+
+In #297 the weight sum from m=2 through n is 1/2−2^(−n). Verify it against the finite sum. Bound the symbol on the whole frequency cell before forming the quotient. For #300 an interval determinant containing zero cannot prove semidefiniteness. Use the exact kernel vector and complementary minor. Use the refined root for monodromy, since the broad isolating interval is enough only for the signs of the other minors. For q=1−a(1+cos(2πx)) the derivative has positive sine sign.
+
+## 27 December 2026 · Simultaneous transfer shooting (#303)
+
+At energies −1, 0, 2 a frozen finite-difference Jacobian stalled at a full relative matrix residual of 2.44e−6. Updating the first variation with only nine directions still left a poorly conditioned square system (condition number about 5.7e7 at the failed iterate). Use 21 directions, integrate the conjugated variation with the solution and solve by least squares at each step. Retest the original target by integrating again without variations. The original 1e−7 tolerance is unchanged. These are shooting diagnostics, not a proof of reachability.
+
+## 27 December 2026 · #305 · Interlacing
+
+The implicit solution is guaranteed only for a sufficiently large positive multiple of the kernel vector. A trial starting with multiplier 6 failed the check. Multiplier 150 passed with the original target and accuracy requirements. Check the transfer by integrating the Gram determinant potential independently, including off the Dirichlet spectrum. The upper right entry stays invariant at every energy.
+
+## 27 December 2026 · #307 · Small factors of the characteristic function
+
+In the three-sample test the high spectral blocks beginning at 18 and 55 were insufficient to place the roots in the required gaps. Keeping the same data, moving the second block to 125–250 passed. Compute the small displacement as an independent factor, since adding it to an energy and subtracting the energy may round to zero. The product test checks the scaled algebra. The separate integration uses a moderate finite change of four norming constants.
+
+## 27 December 2026 · VII.5.10
+
+Unit multipliers may be distinct while their quotient cancels a spatial Fourier mode. Keep the off-diagonal entries of the mean Gram matrix. In check_odd_phase_velocity.py the weight has a harmonic at the distance between adjacent roots. Replacing the mean by the identity changes the scaled propagator by more than 0.06.

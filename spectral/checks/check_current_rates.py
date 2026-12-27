@@ -1,4 +1,4 @@
-"""Velocity note 9.6. Test the obstruction to an inverse-time rate.
+"""Velocity note, Theorem 9.8. Test the obstruction to an inverse-time rate.
 
 Exact free and period-two checks, the sharp lattice variance constant,
 then compressed position and the spectral-cut argument in a random box.

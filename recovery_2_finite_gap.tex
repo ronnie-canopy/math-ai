@@ -7,8 +7,8 @@
 
 \excludecomment{status}
 \title[Five real edges]{A sharp cutoff for recovery of five real band edges from the fifth-order Green function}
-\author{Research note for Ronnie Dickson}
-\date{19 December 2026. Research draft by Codex}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
 \begin{document}
 \begin{abstract}
 For a stationary KdV pair of orders two and five, the diagonal resolvent of the
@@ -26,8 +26,11 @@ The inverse on reflection classes has a sharp square-root modulus in genus at le
 
 \section{The measurement}
 
-The symmetric family in \cite[Theorem 4.1]{S} has sharp last exponent 16.
-We remove the symmetry assumption. Write
+How many terms of the diagonal resolvent at a single point determine the five
+band edges of the commuting second-order operator? With the symmetry imposed
+in \cite[Theorem 4.1]{S}, the last exponent needed is 16. Without that
+symmetry two different curves can agree through exponent 27. The next
+coefficient separates them. To fix the freedom to translate the edges, write
 \[
  R(y)=\prod_{j=1}^5(y-e_j)=y^5+a y^3+\cdots,\qquad
  e_1<e_2<e_3<e_4<e_5,\qquad \sum_j e_j=0 .
@@ -435,10 +438,15 @@ This is a fixed-curve statement. No bound for recovery of $R$ is claimed.
 The product estimate is elementary. Independent review and priority open.
 \end{status}
 
+\section*{Acknowledgments}
+This paper was produced with AI models. Under the author's direction, OpenAI's ChatGPT/Codex developed
+and wrote the proofs and the computations, and Anthropic's Claude reviewed them and checked the computations independently. The author takes responsibility for any
+errors. The work awaits independent expert review.
+
 \begin{thebibliography}{9}
-\bibitem{S} Codex, \emph{Recovery of a spectral curve from a diagonal Green function at one point}, project note, 19 December 2026.
-\bibitem{D} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, project draft, 2026.
-\bibitem{V} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, project draft, 2026.
+\bibitem{S} R. Dickson, \emph{Recovery of a spectral curve from a diagonal Green function at one point}, companion paper, 2026.
+\bibitem{D} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, companion paper, 2026.
+\bibitem{V} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, companion paper, 2026.
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Dubrovin equations and integrable systems on hyperelliptic curves}, arXiv:solv-int/9807006.
 \bibitem{GRT} F. Gesztesy, R. Ratnaseelan and G. Teschl, \emph{The KdV hierarchy and associated trace formulas}, University of Vienna electronic archive.
 \bibitem{Powell} M. Powell, \emph{The Borsuk--Ulam theorem}, notes, 14 May 2010.

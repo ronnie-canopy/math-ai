@@ -1,0 +1,96 @@
+% bsq_7_odd_order.tex Proposition 3.11 prop:localdims
+Let $n=2k+1$, $0<r\le1$, and let $\mu_1\ge\dots\ge\mu_n$ be the eigenvalues of $M(r)$ in Theorem~\ref{thm:localmass}.
+\begin{enumerate}
+\item[(i)] At every real $E$
+\[
+ \mu_1\ge cr,\qquad \mu_j\mu_{n+1-j}\le Cr^2\quad(1\le j\le n),
+\]
+so $\mu_{k+1}\le Cr$. The singular spectrum of $H$ has multiplicity at most $k$.
+\item[(ii)] If $\det A_L$ stays bounded, then also $\mu_j\mu_{n+1-j}\ge cr^2$. If $\det A_L=L^{o(1)}$ this holds up to a factor $r^{o(1)}$.
+\item[(iii)] Let $\mathcal E\subset\R$ be finite, and for each $E\in\mathcal E$ let $0\le d_1\le\dots\le d_n\le2$ be numbers with $d_j+d_{n+1-j}\ge2$ for all $j$, at least one of them equal to one. There is one operator as in Lemma~\ref{lem:odd}, with coefficients tending to constants, and at each $E\in\mathcal E$ a basis for which
+$M(r)\asymp\operatorname{diag}(r^{d_1},\dots,r^{d_n})$ up to factors $r^{\pm o(1)}$. Where $0<d_1$ and $d_n<2$ no such factors are needed.
+\item[(iv)] If at some real $E$ the limits $d_j=\lim_{r\to0}\log(\mu_j(r)+r^2)/\log r$ exist, one of them is one. So the lists of (iii) are the only ones.
+\end{enumerate}
+
+(i) Write $T=H-E$. For $g$ in the range of $\Pi_r$ let $Jg\in\C^n$ be the coefficients of its jet at zero in the basis $u_j$. Integrate Lemma~\ref{lem:odd}(ii) for $g$ against $\frac12\operatorname{sgn}x$. The jets vanish at infinity, so
+\[
+ |(Jg)^*B_*Jg|\le\|Tg\|\,\|g\|\le r\|g\|^2 .
+\]
+Put $Cg=(\langle f_i,g\rangle)_i$. By variation of constants $g$ differs from the solution with the coefficients $Jg$ by $O(r\|g\|)$ on the supports, so $\|C-J\|=O(r)$ and $\|C^*B_*C\|\le C'r$. As $M=CC^*$, the polar decomposition gives $\|M^{1/2}B_*M^{1/2}\|\le C'r$.
+
+Let $X$, $Y$ be spanned by the eigenvectors of $\mu_1,\dots,\mu_j$ and of $\mu_1,\dots,\mu_{n+1-j}$, and let $\mu_j\mu_{n+1-j}>0$. By dimension $X$ contains a unit vector $x=B_*y$ with $y\in Y$. Write $x=M^{1/2}\xi$, $y=M^{1/2}\eta$ with $\xi\in X$, $\eta\in Y$. Then
+\[
+ 1=x^*B_*y\le C'r\,\|\xi\|\,\|\eta\|\le C'r\,\|B_*^{-1}\|\,(\mu_j\mu_{n+1-j})^{-1/2}.
+\]
+
+For the lower bound take jets at zero as coordinates. By the formula for $\mathcal K$ in the proof of Theorem~\ref{thm:acodd}(i)
+\[
+ \operatorname{tr}\bigl(\mathbf B\mathcal K(\lambda+i0)\bigr)=\tfrac12\operatorname{tr}\bigl(P+\mathbf B^{-1}P^*\mathbf B-1\bigr)=p_+-\tfrac n2=\pm\tfrac12
+\]
+for almost every $\lambda$. So $\operatorname{tr}\mathcal K$ is bounded below. The absolutely continuous part of $M(r)$ is $\frac1\pi\int\hat f_i^*\mathcal K\hat f_j\,d\lambda$ over the interval, and the matrix with columns $\hat f_i(\lambda)$ is continuous and invertible at $E$. This gives $\operatorname{tr}M(r)\ge cr$ for small $r$.
+For the other $r\le1$ use that $M$ increases.
+
+\emph{Singular spectrum.} Take any $N$ functions in $C_c^\infty(\R)$, with the matrix $M'(r)$. In the same way $M'=C_1C_1^*$ with $C_1=F_1J+O(r)$ and a bounded matrix $F_1$. The $(k+1)$st singular value of $J$ is $O(\sqrt r)$ by the argument above, so the $(k+1)$st eigenvalue of $M'(r)$ is $O(r)$, locally uniformly in $E$.
+At almost every $E$ for the singular part of the trace measure, $\operatorname{tr}M'(r)/r\to\infty$ and $M'(r)/\operatorname{tr}M'(r)$ tends to the density matrix of the measure. So its rank is at most $k$ there. As $N$ and the functions are arbitrary, the multiplicity is at most $k$.
+
+(ii) By Theorem~\ref{thm:localmass} $\det M(1/L)\ge cL^{-n}$, with the factor $L^{-o(1)}$ in the second case. The square of this determinant is the product of all $\mu_j\mu_{n+1-j}$, and each factor is at most $CL^{-2}$.
+
+(iii) \emph{Exponents.} As $d_{k+1}\ge1$, one entry equal to one has an index at most $k+1$. Remove it, and pair the smallest remaining entry with the largest, and so on. The sums are still at least two, because no larger partner has changed. Write the pairs as $(1+v_l,1+w_l)$, $l=1,\dots,k$. Then $|v_l|,|w_l|\le1$ and $v_l+w_l\ge0$. We construct a basis of solutions, two for each $l$ and one more, whose squared jets are bounded by the powers of $|x|$ with the exponents
+\[
+ v_l,\,-v_l\ \text{ and }\ 0\quad(x\to+\infty),\qquad\qquad -w_l,\,w_l\ \text{ and }\ 0\quad(x\to-\infty).
+\]
+
+\emph{Frequencies.} Let $\xi_1<\dots<\xi_n$ be the powers $2,4,\dots,2^n$ minus their mean, $p_1(\xi)=(-1)^{k+1}\prod_j(\xi-\xi_j)$ and $p(\xi)=T^np_1(\xi/T)$ with $T$ large. Then $p(\xi)=E$ has simple real roots $\xi_1(E)<\dots<\xi_n(E)$ for $E\in\mathcal E$. The differences of two of the powers are all different,
+so after scaling the differences of different pairs of roots stay in disjoint intervals. For neighbours the difference is strictly monotone in $E$, because $\xi_j'(E)=1/p'(\xi_j(E))$ changes sign between them. So each number $\delta_{E,l}=\xi_{2l}(E)-\xi_{2l-1}(E)$ occurs only once among the positive differences at all energies in $\mathcal E$.
+
+\emph{The tails.} At each end let $x$ be the coordinate up to a translation chosen later, and put there
+\[
+ H=p(-i\partial)+\frac1{|x|}\sum_{E,l}c_{E,l}\cos(\delta_{E,l}x),\qquad c_{E,l}=2s_l\,|p'(\xi_{2l-1})\,p'(\xi_{2l})|^{1/2}\quad\text{at }E,
+\]
+with $s_l=\frac12|v_l|$ at $+\infty$ and $s_l=\frac12|w_l|$ at $-\infty$. Fix $E\in\mathcal E$ and omit it from the notation. Write the jets of a solution of $Hu=Eu$ as $\sum_ja_j(x)$ times those of $e^{i\xi_jx}$. Variation of constants gives $a_j'=-iv e^{-i\xi_jx}u/p'(\xi_j)$, where $v$ is the sum above with its factor. For $x>0$ the terms without oscillation are $x^{-1}Na$, where $N$ couples only $a_{2l-1}$ and $a_{2l}$. On this pair
+\[
+ N=-\frac{ic_l}2\begin{pmatrix}0&1/p'(\xi_{2l-1})\\1/p'(\xi_{2l})&0\end{pmatrix},\qquad N^2=s_l^2,
+\]
+because $p'$ changes sign between neighbouring roots. The other terms are $x^{-1}$ times exponentials of nonzero frequency. A substitution $a\mapsto(1+O(x^{-1}))a$ removes them up to $O(x^{-2})$. In the variable $\log x$ this is an exponentially small perturbation of a constant system. So there is a basis
+of solutions with jets $O(x^{s})$, $s=\pm s_l,0$, that remain uniformly independent after division by these powers. For $x<0$ the same holds with $-N$, which has the same eigenvalues.
+
+\emph{Joining the ends.} At either end and for each $\sigma>0$ the solutions that are $O(|x|^{-\sigma})$ form an isotropic space, since their flux is constant and tends to zero. The solutions that are $O(|x|^s)$, $s\ge0$, are the flux complement of those that are $o(|x|^{-s})$: the flux vanishes, and the dimensions agree.
+Take a basis $e_1,\dots,e_k$ of a maximal isotropic space adapted to these nested spaces, and partners $e_i'$ with $B(e_i',e_j)=\delta_{ij}$. Subtract combinations of the $e_j$ so that the partners span an isotropic space, and add a vector orthogonal to all of these. By the complement property $e_i'$ grows at most at the inverse rate of $e_i$, and the last vector is bounded.
+So at each end there is a basis with the required growth, in which the flux has the same normal form. Exchanging $e_i$ and $e_i'$ does not change this form, so the decaying vector of each pair can be put in the place that the exponents require.
+
+After multiplication by a phase, an element of the group $G$ of Theorem~IX.\ref{IX-thm:oddtransfer} takes one basis to the other. Between the tails lead the coefficients smoothly to zero. By part (ii) of that theorem compactly supported coefficients give the transfers needed at all $E\in\mathcal E$ together. The length of their interval is not prescribed, and the tails are translated to its ends.
+
+At each end the exponents have sum zero and the jet equation has trace zero, so the jet matrix with columns divided by the square roots of the powers is uniformly invertible. As for \eqref{eq:criticalgram}, $LA_{\pm,L}$ is comparable to the diagonal matrix with entries $\int_1^Lx^\omega dx$, where $\omega$ runs through the exponents at that end. So $\det A_{\pm,L}$ is bounded, or at most $C\log^kL$ if an exponent is $-1$. In the sum $LA_L$ the larger exponent dominates in each place. It is $v_l$, $w_l$ or $0$, since $v_l+w_l\ge0$. Theorem~\ref{thm:localmass} gives the claim.
+
+(iv) \emph{Fixed axes.} The matrix $N(r)=M(r)+r^2$ increases with $r$ and has eigenvalues $r^{d_j+o(1)}$. For $r=2^{-l}$ we have $N(r/2)\le N(r)$, and the quotient of the determinants is $2^{o(l)}$, so $N(r)\le2^{o(l)}N(r/2)$. Hence unit eigenvectors of $N(r)$ and $N(r/2)$ that belong to different exponents $a$, $b$ have a scalar product of size at most $2^{-l|a-b|/2+o(l)}$. So the projections onto the eigenvectors of each exponent converge.
+Fix $0<\varepsilon<1/2$ and a starting scale $l$. Use the maximum over block rows of the sum of block norms weighted by $2^{l(1/2-\varepsilon)|a-b|}$. This norm is submultiplicative by the triangle inequality for $|a-b|$. For a transition from scale $j$ to $j+1$, $j\ge l$, the diagonal blocks have norm at most one and the weighted off-diagonal bounds are $O(2^{-c_\varepsilon j})$, since the distinct powers have a positive minimum separation. The products are therefore uniformly bounded. Thus the block $(a,b)$ between the axes at scale $l$ and the limiting ones is $O(2^{-l(1/2-\varepsilon)|a-b|})$. In the limiting axes, a unitary change of the basis $u_j$ that we now make, this gives
+$N(r)\le r^{-o(1)}\operatorname{diag}(r^{d_i})$, and the determinant gives the reverse. Monotonicity fills the dyadic gaps. Put $w_i=1-d_i$.
+
+\emph{The resolvent.} Let $z=E+i\eta$, let $P=P(z)$ be the projection of Theorem~\ref{thm:acodd}(i) in the coordinates $u_j$, and
+\[
+ \mathcal G=i\bigl(P-\tfrac12\bigr)B_*^{-1}=D+iK,\qquad D=D^*,\quad K=K^*.
+\]
+Then $(\mathcal GB_*)^2=-\frac14$ and $2B_*KB_*=P^*B_*P-(1-P)^*B_*(1-P)>0$. By the formula for $G_H$ the solution of energy $z$ with the coefficients $iPB_*^{-1}v$ on the left of zero and $-i(1-P)B_*^{-1}v$ on the right is $(J(H-\bar z)^{-1})^*v$. By Lemma~\ref{lem:odd}(ii) its squared norm is $v^*Kv/\eta$, and by the unit interval estimate it is at least $c|v|^2$.
+Variation of constants gives $\|(C-J)(H-\bar z)^{-1}\|\le C$ since $\|T(H-\bar z)^{-1}\|\le1$. Hence by the triangle inequality for the adjoints $K$ is comparable to
+\[
+ \eta\,C(H-\bar z)^{-1}\bigl(C(H-\bar z)^{-1}\bigr)^*=\int\frac{\eta\,dM_E(\lambda)}{(\lambda-E)^2+\eta^2},\qquad M_E(\cdot)=\bigl(\langle f_i,\mathbf 1_{(\cdot)}(H)f_j\rangle\bigr).
+\]
+Indeed both forms dominate $c\eta I$, for the integral by independence of the probes after projection onto a sufficiently large fixed spectral interval. Restriction to $[E-\eta,E+\eta]$ also gives the bound $cM(\eta)/\eta$, hence together $cN(\eta)/\eta$. Its diagonal entries are $O(\eta^{-w_i-o(1)})$ by a sum over dyadic distances from $E$, since $d_i\le2$. With $S=\operatorname{diag}(\eta^{w_i/2})$ and
+\[
+ K'=SKS,\qquad D'=SDS,\qquad B'=S^{-1}B_*S^{-1}
+\]
+it follows that $K'$ and $K'^{-1}$ are $O(\eta^{-o(1)})$.
+
+\emph{Bounded products.} The real and imaginary parts of $\mathcal GB_*\mathcal G=-\frac14B_*^{-1}$ give $(D'B')^2-(K'B')^2=-\frac14$ and $D'B'K'=-K'B'D'$. So $X=K'^{1/2}B'K'^{1/2}$ is Hermitian, $Y=K'^{-1/2}D'B'K'^{1/2}$ is skew-Hermitian, and $X^2+Y^*Y=\frac14$. Therefore $K'B'$, $D'B'$ and $B'$ are $O(\eta^{-o(1)})$. The entries of $B'$ are $\eta^{-(w_i+w_j)/2}(B_*)_{ij}$, so $(B_*)_{ij}=0$ if $w_i+w_j>0$, and for some $c>0$
+\[
+ B'=B_0+O(\eta^c),\qquad (B_0)_{ij}=(B_*)_{ij}\ \text{if }w_i+w_j=0,\quad(B_0)_{ij}=0\ \text{otherwise}.
+\]
+
+\emph{The real part.} The function $v^*\mathcal Gv$ is analytic with positive imaginary part, so its derivative is at most $v^*Kv/\eta$. By polarization
+$|\partial_\eta D_{ij}|\le C\eta^{-1}(K_{ii}K_{jj})^{1/2}\le\eta^{-1-(w_i+w_j)/2-o(1)}$. If $w_i+w_j<0$, then $D_{ij}$ has a limit. Let $D_0=D_0^*$ have these limits as entries, and zeros elsewhere. By integration $D'=SD_0S+O(\eta^{-o(1)})$. So
+\[
+ A_\eta=SD_0B_*S^{-1}=D'B'+O(\eta^{-o(1)})=O(\eta^{-o(1)}).
+\]
+Its entries are $\eta^{(w_i-w_j)/2}(D_0B_*)_{ij}$, so $A_\eta=A+O(\eta^c)$ with a constant matrix $A$. The matrix $B'A_\eta=S^{-1}B_*D_0B_*S^{-1}$ is Hermitian, so $B_0A=A^*B_0$, and $\operatorname{tr}A=\operatorname{tr}(D_0B_*)$ is real.
+
+\emph{Parity.} Thus $A$ maps $W=\ker B_0$ into itself. On $W$ we have $K'B'=O(\eta^{c-o(1)})$ and $D'B'=A+O(\eta^{c-o(1)})$, so $A^2=-\frac14$ on $W$ by squaring, since both full products have subpower norm and $AW\subset W$. On $\C^n/W$ the map induced by $A$ is symmetric for the nondegenerate form $B_0$, so its trace is real. Then the trace of $A$ on $W$ is real too, its eigenvalues $\pm\frac i2$ have the same multiplicity, and $\dim W$ is even. So the rank of $B_0$ is odd. The indices with $w_i\ne0$ contribute to it an even number, because $B_0$ couples $w$ only with $-w$. Hence some $w_i=0$.

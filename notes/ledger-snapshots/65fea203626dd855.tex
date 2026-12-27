@@ -1,0 +1,87 @@
+% bsq_7_odd_order.tex Theorem 2.15 thm:oddeigen
+Let $r_m,g_m$ be smooth, bounded with all derivatives, and integrable.
+\begin{enumerate}
+\item[(i)] There are $\varepsilon_n,C_n>0$ such that $\int W\le\varepsilon_n$ implies $|E|<1$ for all eigenvalues of $H$ and
+\[
+ \sum_{E}|E|^{(n-2)/(n-1)}\le C_n\int W ,
+\]
+where $E$ runs through the nonzero eigenvalues with their multiplicities. The sum is finite for all integrable $r_m,g_m$.
+\item[(ii)] For every real $E$ with $0<|E|\le1$ there are $r_0,g_0\in C_c^\infty(\R)$, and $r_m=g_m=0$ for $m\ge1$, such that $E$ is an eigenvalue of $H$ and $\int W\le C_n'|E|^{(n-2)/(n-1)}$.
+\end{enumerate}
+
+$C$ denotes constants that depend only on $n$.
+
+\emph{(i) First-order system.} The dilation $x\mapsto x/s$ multiplies the $L^1$ norms of $r_m$, $g_m$ by $s^{n-1-2m}$, $s^{n-2-2m}$, all with exponents at least one, and energies by $s^n$. Hence the last sentence follows from the first with $s$ small. Let $y$ be the jet of quasi-derivatives of $u$ for \eqref{eq:divform}, so $y_j=u^{(j)}$ for $j\le k$. The equation $Hu=Eu$ is $y'=(N_E+Q)y$ with $N_E$ the constant matrix of the free equation and $\|Q\|\le CW$; no products or derivatives of the coefficients occur.
+
+Let $E\ne0$ and diagonalize $N_E$, with $k$ exponents of positive real part, $k$ of negative real part and one imaginary. Scale the $j$th entry of the jet by $|E|^{-j/n}$. The perturbation then has norm at most $CW$ if $|E|\ge1$. The jet of an eigenfunction tends to zero at both ends. So each component is the integral of the perturbation term against its exponential from an end at which the exponential does not grow, and the supremum of $\|y\|$ is at most $C\int W$ times itself. For small $\varepsilon_n$ this excludes $|E|\ge1$. The same integral equations on a half-line where $\int W$ is small are contractions both on bounded functions tending to zero and in an exponentially weighted norm, for given components of negative real part at the endpoint. So every eigenfunction with $E\ne0$ decays exponentially with its jet at both ends.
+
+From now on $0<|E|<1$. On an interval $U$ of length at least one,
+\begin{equation}\label{eq:localjet}
+ \sup_U|u^{(j)}|\le C\sup_U|u|\qquad(0\le j\le k).
+\end{equation}
+It suffices to take length one. There $y$ differs from the free solution with the same initial jet by at most $C\varepsilon_n$ times the norm of that jet, and for free solutions with $|E|\le1$ the supremum of the first entry controls the jet by compactness.
+
+\emph{The length.} Let $W\not\equiv0$ and define $l(x)>0$ by $l(x)^{n-2}\int_{x-l(x)}^{x+l(x)}W=1$. As in the proof of Theorem~IV.\ref{IV-thm:pointspectrum}, $l$ is well defined, has Lipschitz constant one, and the selection of disjoint intervals used there gives
+\begin{equation}\label{eq:oddcover}
+ \int l^{-(n-1)}\le\Bigl(4+\frac2{n-2}\Bigr)\int W .
+\end{equation}
+Indeed a center removed by $(x_i,l_i)$ has $l(x)\ge\max(l_i,|x-x_i|-l_i)$, and $l_i^{-(n-2)}=\int_{x_i-l_i}^{x_i+l_i}W$. For small $\varepsilon_n$ we have $l\ge9$.
+Divide the line into intervals $I$ by steps of length $l(x)/8$ from the endpoint $x$. Then $l/9\le|I|\le l/7$ on $I$, so $|I|\ge1$, and $\int_IW\le C\min_Il^{-(n-2)}$. A partition of unity subordinate to the doubled intervals gives a smooth $\lambda$ with $C^{-1}l\le\lambda\le Cl$ and $|\lambda^{(j)}|\le Cl^{1-j}$.
+
+\emph{Flux.} Take finitely many orthonormal eigenfunctions $u_i$ with energies $0<|E_i|<1$. Put $\rho=\sum_i|u_i|^2$ and
+\[
+ A=\sum_i\int l|u_i^{(k)}|^2,\qquad B=\int l^{-(n-2)}\rho ,
+\]
+both finite. Let $\phi'=\lambda$. For each $u=u_i$ we have $\langle u,(H\phi-\phi H)u\rangle=0$, by the exponential decay. In the commutator of $i\partial^n$ with $\phi$ integration by parts gives real constants $c_j$ with $c_0=(-1)^kn$ and
+\[
+ \langle u,(\partial^n\phi-\phi\,\partial^n)u\rangle=\sum_{j=0}^kc_j\int\phi^{(2j+1)}|u^{(k-j)}|^2 ,
+\]
+since the commutator is real, symmetric, of order $2k$ and linear in $\phi$. The terms with $j\ge1$ are at most $C\int l^{1-2j}|u^{(k-j)}|^2$. In the terms with $r_m,g_m$ the function $\phi$ itself cancels, and what remains contains $r_m$ or $g_m$ without derivatives, one of $\lambda,\lambda',\dots$, and two factors $u^{(a)}$, $\bar u^{(b)}$ with $a,b\le k$. By \eqref{eq:localjet} their sum is at most
+\[
+ C\sum_I\sup_Il\int_IW\,\sup_I|u|^2\le C\sum_I|I|^{-(n-3)}\sup_I|u|^2 .
+\]
+The interpolation inequality on $I$ gives, for each $\delta>0$ and $1\le j\le k$,
+\[
+ |I|^{1-2j}\int_I|u^{(k-j)}|^2+|I|^{-(n-3)}\sup_I|u|^2\le\delta\,|I|\int_I|u^{(k)}|^2+C_\delta|I|^{-(n-2)}\int_I|u|^2 .
+\]
+With $\delta$ small, summation over $I$ and $i$ gives $A\le CB$.
+
+\emph{Counting.} Let $0<\eta\le\frac18$ and divide the line anew by steps of length $\eta l(x)$. On each interval $I$ let $\Pi_I$ be the orthogonal projection onto the polynomials of degree less than $k$ in $L^2(I)$. By Bessel's inequality $\sum_i\|\Pi_Iu_i\|^2\le k$, and $\|u-\Pi_Iu\|_I\le C|I|^k\|u^{(k)}\|_I$. Hence
+\[
+ B\le C\sum_I\sup_Il^{-(n-2)}+C\eta^{2k}A\le C\eta^{-1}\int l^{-(n-1)}+C\eta^{2k}A .
+\]
+Since $A\le CB$ with a constant that does not depend on $\eta$, a small $\eta$ and \eqref{eq:oddcover} give $A+B\le C\int W$.
+
+\emph{Oscillation.} Return to the first partition. Let $G\ge1$. If $|E|^{1/(n-1)}|I|<G$, then $|E|^{(n-2)/(n-1)}\le C_Gl^{-(n-2)}$ on $I$. Otherwise divide $I$ into equal intervals $J$ of length $h$ with $G\le|E|^{1/(n-1)}h<2G$. Then $h\ge1$. We claim that for $G$ large and some $c>0$, both depending only on $n$,
+\begin{equation}\label{eq:oddoscillate}
+ h^{2k}\int_J|u^{(k)}|^2\ge c\int_J|u|^2 .
+\end{equation}
+Suppose not, and put $M^2=h^{-1}\int_J|u|^2$. Then $\sup_J|u|\le CM$, and $|u^{(j)}|\le CM$ on $J$ for $j\le k$ by \eqref{eq:localjet}. Let $q=\Pi_Ju$ and $b=\chi q$, where $\chi(x)=(s(1-s))^{n}$ and $s\in[0,1]$ is the scaled position in $J$. For small $c$ we have $|\int_Ju\bar b|\ge C^{-1}hM^2$, by equivalence of norms on polynomials. Also $|b^{(j)}|\le CMh^{-j}$ for $j\le n$, and $b$ vanishes at the ends to order $n$. Test $Hu=Eu$ with $b$ and move $k+1$ derivatives of the leading term to $b$:
+\[
+ |E|\,hM^2\le C\|u^{(k)}\|_J\|b^{(k+1)}\|_J+C\int_JW\,M^2\le C\bigl(h^{-2k}+l^{-(n-2)}\bigr)M^2\le Ch^{-(n-2)}M^2 .
+\]
+Thus $G^{n-1}\le|E|h^{n-1}\le C$, which is false for large $G$. This proves \eqref{eq:oddoscillate}. Since $|E|^{(n-2)/(n-1)}h^{2k}\le(2G)^{n-2}h\le Cl$, summing over $J$ gives $|E|^{(n-2)/(n-1)}\int_I|u|^2\le C\int_Il|u^{(k)}|^2$ on such $I$. Sum over $I$ and $i$, where the choice between the two cases may depend on $i$. The result is $\sum_i|E_i|^{(n-2)/(n-1)}\le C(A+B)\le C\int W$. The bound does not depend on the number of eigenfunctions.
+
+\emph{(ii) The left side.} Let $\sigma=\operatorname{sgn}E$, $\kappa=|E|^{1/n}$ and $L=|E|^{-1/(n-1)}$. Then $\kappa L=|E|^{-1/(n(n-1))}$ tends to infinity as $E\to0$. Choose $\zeta$ with $i\zeta^n=\sigma$ and $\operatorname{Re}\zeta>0$. Let $\beta\ge0$ be a smooth function equal to one on $(-\infty,0]$ and to zero on $[w,\infty)$, with values in $[0,1]$. Let $U$ be the solution of
+\[
+ iU^{(n)}=\sigma\beta U,\qquad U(y)=e^{\zeta y}\quad(y\le0).
+\]
+For $y\ge w$ it is a polynomial of degree at most $2k$. Its coefficient of $y^{2k}$ is not zero if $w$ is small, since $U^{(2k)}(w)\to\zeta^{2k}$ as $w\to0$. Fix such a $w$, and let $u(x)=\text{const}\cdot U(\kappa x)$ with the constant chosen so that
+\[
+ u(x)=x^{2k}+O(x^{2k-1}/\kappa)\qquad(x\ge w/\kappa),
+\]
+also for the derivatives. With $r_0=E(1-\beta(\kappa x))$ and $g_0=0$ this function solves the equation for $x\le L$ and decays on the left.
+
+\emph{The turn.} On $L\le x\le3L$ continue $u$ smoothly by $L^{2k}f_E(x/L)$, with $f_E$ passing on $[1,2]$ from $u(L\,\cdot)/L^{2k}$ to $y^{2k}$, and on $[2,3]$ from $y^{2k}$ to a positive function independent of $E$ and even about $y=3$. For small $E$ there are no zeros on $[1,3]$, and all $f_E$ are bounded in every $C^j$ and bounded away from zero. For $x\ge3L$ put $u(x)=\overline{u(6L-x)}$. Where $u\ne0$ the equation $iu^{(n)}+r_0u+i(2g_0u'+g_0'u)=Eu$, multiplied by $\bar u$, is solved by the real functions
+\[
+ g_0=-\frac{F(u)}{|u|^2},\qquad
+ r_0=E+\frac{\operatorname{Im}(u^{(n)}\bar u)+2g_0\operatorname{Im}(u'\bar u)}{|u|^2},
+\]
+\[
+ F(u)=\operatorname{Re}\sum_{j=0}^{k-1}(-1)^j\bar u^{(j)}u^{(2k-j)}+\frac{(-1)^k}2|u^{(k)}|^2 ,
+\]
+because $F(u)'=\operatorname{Re}(\bar uu^{(n)})$. For $x\le L$ the function $F(u)$ is constant, as $iu^{(n)}$ is a real multiple of $u$, and it is zero on the left. So the definitions agree there. $H$ commutes with $u(x)\mapsto\overline{u(6L-x)}$ if $r_0,g_0$ are even about $3L$. Hence $u$ is an eigenfunction, and $r_0,g_0$ are smooth and supported in $[0,6L]$. On $[L,3L]$ we have $|g_0|\le CL^{-(n-1)}$ and $|r_0|\le|E|+CL^{-n}\le C|E|$, and on $[0,L]$ $|r_0|\le|E|$. Thus
+\[
+ \int W\le C\bigl(L^{-(n-2)}+|E|L\bigr)=2C|E|^{(n-2)/(n-1)} .
+\]
+This holds for $0<|E|\le E_0$. For $E_0\le|E|\le1$ dilate the example at energy $\pm E_0$.

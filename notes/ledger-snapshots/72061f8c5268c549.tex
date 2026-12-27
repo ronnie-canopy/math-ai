@@ -1,0 +1,48 @@
+% bsq_7_odd_order.tex Theorem 2.9 thm:oddcount
+Keep $\sigma,\lambda=i\sigma r^n$ and the ordered roots of Theorem~\ref{thm:oddextra}.
+Now allow $x_1\le\cdots\le x_{k+1}$, with a run of $d$ equal sites denoting the first $d$
+evaluations $f,f',\ldots,f^{(d-1)}$ there. Put
+\[
+ S=\sum_{j:\,a_j=a_{j+1}}\operatorname{Im}\alpha_{j+1}\,(x_{j+1}-x_j).
+\]
+For sufficiently large fixed $H_0$ and sufficiently large $R_0$ depending on $H_0$, the number of
+parameters in $R_0<\operatorname{Re}r<T$, $|\operatorname{Im}r|<H_0$ admitting a nonzero right
+square integrable seed annihilated by these evaluations is
+\[
+ ST/\pi+O(1)
+\]
+with multiplicities of the evaluation determinant in a holomorphic basis.
+If $S=0$ there are no such parameters for large real part in any fixed horizontal strip.
+If $S>0$ the conclusion of Theorem~\ref{thm:oddcommute} holds for these $k+1$ evaluations.
+
+Work in any fixed strip, using $e^{-(H_0+2)x}$ in the integral equations on a slightly larger strip.
+The scaled jets in the preceding proof have the same estimates, with the leading exponential in row $i$
+multiplied by $\alpha_j^{l_i}$ for derivative order $l_i$ and column $j$.
+Scaling that row by $r^{-l_i}$ and removing the optimal exponential as before gives
+\[
+ D(r)=F(r)+O(1/|r|),\qquad
+ F(r)=\sum_{\pi}\operatorname{sgn}(\pi)
+ \prod_i\alpha_{\pi(i)}^{l_i}\exp\!\left(ir\sum_i x_i\operatorname{Im}\alpha_{\pi(i)}\right),
+\]
+where the sum includes precisely the permutations maximizing $\sum_i x_i a_{\pi(i)}$.
+These assign the sorted real parts to successive runs, with arbitrary permutations inside each run
+and either allocation of a conjugate pair split between runs. The extreme frequencies are $S$ and $-S$:
+for the maximum put the positive imaginary part at the later site of each split pair, and reverse for the minimum.
+Each extreme thus fixes the root set at every site. Summing over internal permutations gives, up to sign,
+a product of Vandermonde determinants on distinct roots, hence a nonzero coefficient.
+This includes $S=0$, when $F$ is a nonzero constant.
+
+For $S>0$ take $H_0$ large enough that on each horizontal edge the corresponding extreme term
+dominates the sum of the absolute values of the others by a factor of two.
+For all sufficiently large real parts the argument of $D$ there differs by a bounded amount
+from that of this term, using continuous arguments. There is a vertical cut in each interval
+$[T,T+1]$ on which $|F|$ is bounded below uniformly for $|\operatorname{Im}r|\le H_0$.
+Otherwise take a convergent subsequence of all the translated coefficient phases.
+The limiting sum retains its extreme coefficients in modulus and has only finitely many zeros
+on the compact rectangle, so some vertical segment misses them, a contradiction.
+On such cuts $D$ is bounded away from zero and its derivative is bounded by Cauchy's estimate.
+Thus the argument changes by $O(1)$ there. From a fixed good left edge to a good right edge
+the two horizontal contributions total $2ST+O(1)$ counterclockwise.
+The argument principle gives the formula, with arbitrary right edges squeezed between neighboring good cuts.
+Changing holomorphic bases multiplies the determinant by a unit. Iteration at large roots as before
+proves the last assertion.

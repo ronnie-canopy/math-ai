@@ -1,0 +1,23 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 2.12 thm:intervalreflection
+Let $J$ be as in Theorem~\ref{thm:intervals}(ii). It occurs with $p=0$ if and only if $J=-J$.
+The least genus with this restriction is $2\lfloor N/2\rfloor$. Write $m=\lfloor N/2\rfloor$.
+At this genus the following list counts the normalized curves with their energy map.
+\begin{enumerate}
+\item[(i)] For $N=2m+1$ there are $2^m$ curves, exactly those with symmetric $Z$ in Theorem~\ref{thm:intervals}(iii).
+\item[(ii)] For $N=2m$ there are $2^m$ curves for each $c\ge0$. Besides the simple ramification at the ends of $J$ and the triple pole at infinity, they have simple ramification at $\pm ic$ if $c>0$, and a point of index three over zero if $c=0$.
+\end{enumerate}
+
+For $p=0$ conjugation gives $J=-J$ and the lift $\rho$ of $\lambda\mapsto-\bar\lambda$ preserving the upper half-plane section $P_-$, as in Theorem~\ref{thm:intervals}(iv). It commutes with $\tau$, since their commutator is a deck transformation and the monodromy contains a three-cycle and a transposition. The lower bound follows from (i) and (iv) of that theorem.
+
+Suppose the bound is attained. Each endpoint has simple ramification, since a real point of index three has one real inverse on each side. For odd $N$ these endpoints exhaust the finite ramification. For even $N$ there are two units left. A simple real branch value would be another endpoint. A point of index three must therefore lie over zero by both symmetries, and two simple values must be $\pm ic$, $c>0$. In the latter case cut the upper half plane along $i[c,\infty)$ and the lower along its conjugate. On each cut the permutation is $\pi=(2\,3)$, since the section $1=P_-$ is single valued above and we label the lower sheets by conjugation. In the case $c=0$ split the middle gap at zero.
+
+As before the gluing across each gap, or half gap, is $(1\,b)$ with $b=2$ or $3$. Read the letters $b$ from left to right. The lift $\rho$ acts by a constant permutation fixing $1$ on the upper domain and by the same permutation below. Thus reversal of the word either preserves it or exchanges the two letters throughout.
+\begin{itemize}
+\item Without cuts the outer letters differ by the monodromy at infinity, so reversal exchanges the letters. For odd $N$ this is equivalent to symmetry of $Z$, since the initial letter and the changes determine the word. For even $N$ the two middle letters differ, giving a three-cycle over zero.
+\item With cuts the middle gap is fixed, so reversal preserves the letters. The outer letters agree. A large circle crosses both cuts, giving the product of the left transposition and the right one conjugated by $\pi$, a three-cycle.
+\end{itemize}
+In either case fixing the first letter to be $2$ leaves $m$ free letters. This counts isomorphism classes. Without cuts sheet $1$ is the only one moved by every gap transposition, and with cuts it is the only one fixed by the upper branch permutation.
+
+Conversely take any of these words and glue as specified, using identity across $J$. The local permutations just computed give the indicated ramification and genus. The surface is connected by the three-cycle at infinity. The upper sheet $1$ and lower sheets $2,3$, joined across the nonreal seams, form one half $\mathcal K^+$ as before. Both lower sheets are reached because either both letters occur or a cut joins them. The other half is its conjugate. Reflection with the indicated permutation preserves the gluing, including the cuts, and extends across the branch points to an antiholomorphic involution $\rho$ preserving $\mathcal K^+$.
+
+In the construction of Theorem~\ref{thm:intervals} we have $\kappa\circ\rho=-\bar\kappa$ near infinity by reality on the real arc. Hence $u\circ\rho=u$ by uniqueness of the harmonic function with the prescribed singular part. Choose $\mathcal D$ to consist of all zeros of $\theta_*$ in $\mathcal K^+$, with multiplicities. It is invariant under $\rho$, since $\overline{\rho^*\theta_*}=-\theta_*$. For real $x$ the function $\overline{\psi(x,\rho P)}$ has the same allowed poles and normalized expansion as $\psi(x,P)$, hence equals it. Conjugating $L_3\psi=-i\lambda\psi$ at $\rho P$ now gives $\overline{L_3}\psi=-i\lambda\psi$. Since $q_1$ is real and $q_0=ip$, this forces $p=0$.

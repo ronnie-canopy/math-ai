@@ -33,3 +33,15 @@ The count is sharp for linear tests on minors of an arbitrary pair of rows over 
 ## Where to stop
 
 The determinant and triangularity are closely related to established theory. The best candidate for a separate contribution is the converse through zeros, followed by the explicit adjugate formulas. Check priority before making a stronger claim. For a decisive additional test, compute the change of the genus-six Hessian in two ways, by evaluating theta at two known phases and by (44). Keep the same curve and coordinates so the quadratic correction cancels. Nonplanar curves and the missing-coefficient oval bound beyond order three remain separate questions.
+
+## Theorem 12.5
+
+[Statement and proof](../bsq_0_green_jacobi_inversion.pdf#page=53) · [Exact checks](../checks/check_row_defect.py)
+
+First integrals from the characteristic polynomial cannot distinguish a projector from the same diagonal with a nontrivial Jordan block at zero. Even a continuous conjugation invariant misses the block, since diagonal rescaling shrinks the off-diagonal of a Jordan block to zero. This observation concerns invariants of the matrix alone. The companion basis supplies extra information.
+
+In order three, given the linear equations and both characteristic invariants, test α−f/3 and its first four derivatives at a single point. In particular a zero of order four still permits a spurious solution. The last example in the proof gives x⁴/4. No continuation of a quotient is involved. Theorem 5.1 uses different hypotheses. Theorem 12.1 starts without the linear system.
+
+For the general proof, the smallest total degree d exists even for smooth coefficients because the leading p by p Taylor block has full **defect rank**. No analytic continuation is needed. At degree d, differentiation in the second variable k times leaves diagonal degree d−k. When d exceeds p+1, omit the first d−p−1 values of k. The available exponents then start at d−p+1, so dividing by the lowest retained binomial coefficient loses no column. The conclusion applies to a prescribed terminal segment with a common derivative cutoff. Testing the full matrix for idempotence at one point is always possible when all its entries are available.
+
+This does not identify arbitrary solutions of Clifford V. Johnson's scalar (3.13) with solutions of the companion system. That identification would require extra hypotheses. See the [source comparison](literature.md#paper-0-121-and-the-generalized-gelfanddikii-equation).

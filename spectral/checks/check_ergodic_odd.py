@@ -1,10 +1,10 @@
-"""Proposition VII.3.1: ergodic coefficients of odd order n = 2k + 1; Lyapunov exponents and a.c. multiplicity.
+"""Proposition VII.4.1: ergodic coefficients of odd order n = 2k + 1; Lyapunov exponents and a.c. multiplicity.
 
 Claims tested, for n = 5 and quasi-periodic coefficients:
   * the Lyapunov exponents at real lam are symmetric, gamma_j = -gamma_{n+1-j}, with gamma_{k+1} = 0 and sum zero;
-  * the Lagrange form of Lemma III.3.1(ii), with the derivatives of the coefficients, is conserved: B(f, g) constant for
+  * the Lagrange form of Lemma VII.2.1(ii), with the derivatives of the coefficients, is conserved: B(f, g) constant for
     H f = lam f, H g = conj(lam) g (a test of the variable-coefficient matrix B(x) used below);
-  * with r = #{j <= k: gamma_j > 0}, the rank of K(lam + i0) (Theorem III.3.4) satisfies 1 <= rank <= n - 2r; the rank is
+  * with r = #{j <= k: gamma_j > 0}, the rank of K(lam + i0) (Theorem VII.2.4) satisfies 1 <= rank <= n - 2r; the rank is
     read off from the eigenvalues of K(lam + i eps), eps = 0.16, 0.04, 0.01: those that stay are counted, those that fall
     like eps (ratio 1/16) are not.
 
@@ -53,7 +53,7 @@ def family(kind: str):
 
 
 def Bmat(coeffs, x: float) -> np.ndarray:
-    """Lemma III.3.1(ii): B(f, g) = -i sum_j sum_{m<j} (-1)^m f^{(j-1-m)} (h_j conj g)^{(m)}; entry (b, a) multiplies
+    """Lemma VII.2.1(ii): B(f, g) = -i sum_j sum_{m<j} (-1)^m f^{(j-1-m)} (h_j conj g)^{(m)}; entry (b, a) multiplies
     f^{(a)} conj(g^{(b)})."""
     h, dh = coeffs(x)
     Bm = np.zeros((N, N), complex)

@@ -4,7 +4,7 @@ Curves w^3 = P(z) w + Q(z), that is y^3 + S y = T with S = -P, T = Q (Paper 0 no
 Bernatska and Skrypnyk (J. Math. Phys. 67 (2026) 053502, (55)) take the coefficient h_2 of z^(2N) w to be zero.
 
 A. (exact) Oval counts: their first curve V_8R (r = 1), their second curve V_2R6C (r = 2), and the example
-   w^3 = (6z^2 + 3) w + z^4 + 9z^2 + 1 of Paper 0, Section 10 (h_2 = 6, r = 4 = g + 1). r = compact ovals + 1.
+   w^3 = (6z^2 + 3) w + z^4 + 9z^2 + 1 of Paper 0R, Section 3 (h_2 = 6, r = 4 = g + 1). r = compact ovals + 1.
 B. (exact, symbolic) The counting step of Proposition 3 of the comment: for deg S = d and T monic of degree 3N + 1,
    W = 2 T' S - 3 T S' has degree 3N + d with leading coefficient (6N + 2 - 3d) s_d != 0; the bound
    floor((3N + d + floor(d/2) + 1) / 2) on compact ovals is <= 3N - 1 for d <= 2N - 1 (h_2 = 0) and equals 3N for

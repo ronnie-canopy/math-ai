@@ -1,0 +1,29 @@
+% bsq_6_ballistic_transport.tex Theorem 6.1 thm:velocity
+Let $\omega$ be as in Section~\ref{sec:representation} and let $\mathcal V=\mathcal U^{-1}\operatorname{diag}(v,-v)\,\mathcal U$
+on $\mathcal H_{\rm ac}$, with $v(E)=1/m(E)=1/(\pi k'(E))$. Then the conclusions of Theorem~\ref{thm:main} hold.
+
+We check the hypotheses of Lemma~\ref{lem:motion} with $H=H_\omega$, $\mathcal U$ from Proposition~\ref{prop:rep}, $(v_1,v_2)=(v,-v)$ and $\mathcal D=\mathcal H_{\rm ac}$.
+
+\emph{(a).} Let $f=P_{\rm ac}g$ with $g$ supported in $[-K,K]$, so that $\hat f=\hat g=(2\pi)^{-1/2}(c_+,c_-)$. The sites $|n|\le K$ contribute $o(1)$, since $(H_\omega-E\mp i\delta)^{-1}g$ converges
+there and $\delta\|(H_\omega-E\mp i\delta)^{-1}(g-f)\|^2\to0$. On the half-lines replace $u_\delta$ by the profiles of Proposition~\ref{prop:profile}; the error tends to zero by Cauchy--Schwarz. For $\sigma=1$ the
+right half-line gives, since the mean of $|\varphi|^2$ is $m=1/v$,
+\[
+ |c_+|^2\int_0^\infty me^{-2mr}k(r)\,dr=2\pi|\hat f_1|^2\int_0^\infty e^{-2s}k(sv)\,ds ,
+\]
+and the left one $2\pi|\hat f_2|^2\int_0^\infty e^{-2s}k(-sv)\,ds$. For $\sigma=-1$ the two half-lines exchange the channels. This is (a).
+
+\emph{(b).} The commutator $[H_\omega,\theta(X/L)]$ has norm at most $2\|\theta'\|_\infty/L$.
+
+\emph{(c).} Let $A_L=i[H_\omega,X_L]$, a bounded operator. The integral formula follows by differentiation. The operator $A-A_L$ has the coefficients
+$1-(X_L(n+1)-X_L(n))$, bounded by a constant $c_\chi$ and zero unless $n$ or $n+1$ lies outside $[-2L,2L]$. Then both have modulus at least $L$. So
+$\|(A-A_L)u\|\le2c_\chi\|\eta(X/L)u\|$, and $\kappa=1$.
+
+The lemma gives the limits in Theorem~\ref{thm:main}, and $\|\mathcal Vf\|\le\|A\|\|f\|\le2\|f\|$ for all $f\in\mathcal H_{\rm ac}$, that is, $v\le2$ almost everywhere on $Z$.
+
+\emph{The remaining assertions.} $\mathcal V$ is bounded, self-adjoint, commutes with $H_\omega$ by
+Proposition~\ref{prop:rep}, and has trivial kernel because $v>0$ almost everywhere on $Z$ (Lemma~\ref{lem:weyl}(iv)).
+For $f=P_{\rm ac}\delta_0$, $\hat f=(\overline{\varphi(0)},\varphi(0))/\sqrt{2\pi}$, so
+$\|\mathcal Vf\|^2=\frac1\pi\int_Zv^2|\varphi(0,E)|^2dE$. By Lemma~\ref{lem:weyl}(iv) and Tonelli,
+$\E\|\mathcal VP_{\rm ac}\delta_0\|^2=\int_Zv^2k'\,dE=\frac1{\pi^2}\int_ZdE/k'(E)$. If the spectrum is purely
+absolutely continuous, $P_{\rm ac}\delta_0=\delta_0\in D(X)$ and the position limit gives
+$\|XU_t\delta_0\|^2/t^2\to\|\mathcal V\delta_0\|^2$.

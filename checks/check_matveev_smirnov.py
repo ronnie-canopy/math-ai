@@ -46,7 +46,7 @@ for r in ((-1.7, -0.4, 2.1), (-2.0, 0.9, 1.1), (-1.1, -0.9, 2.0), (-1.0, 0.0, 1.
 
 # 3. A/B is not constant. It is invariant under y -> a y + b with a > 0, so it depends only on lam = (r2 - r1)/(r3 - r1).
 #    With r1 = 0, r3 = 1: as lam -> 0, sqrt(lam) A -> B(1/4, 1/4) and B -> int_1^inf y^(-3/2) (y - 1)^(-3/4) dy = B(5/4, 1/4),
-#    so A/B -> infinity like lam^(-1/2). (Used in the draft after Theorem 10.3: A/B is rational for at most countably many lam.)
+#    so A/B -> infinity like lam^(-1/2). (Used in Paper 0R after Theorem 3.3: A/B is rational for at most countably many lam.)
 ratio = [integral(roots=r, which=0) / integral(roots=r, which=2) for r in ((-1.7, -0.4, 2.1), (3.0 * -1.7 + 5, 3.0 * -0.4 + 5, 3.0 * 2.1 + 5))]
 print(f"affine invariance of A/B: {ratio[0]:.10f} {ratio[1]:.10f}")
 assert abs(ratio[0] - ratio[1]) < 1e-8

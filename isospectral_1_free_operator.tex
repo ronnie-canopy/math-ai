@@ -1,0 +1,664 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,comment}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\excludecomment{status}
+\title[The spectrum of the free operator]{Rough periodic coefficients with the Floquet spectrum of the free third-order operator}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+\begin{document}
+\begin{abstract}
+We consider the self-adjoint operator $H=i\partial^3+ip\partial+i\partial p+q$ with real coefficients of period one.
+For every real mean-zero $p$ with $\|p'\|_{L^2}<3\sqrt3\,\pi^2/8$ we construct a real $q$ such that $H$ has the
+Floquet multipliers of $i\partial^3$ at every energy. Thus the multiplier curve of the free operator belongs to an
+infinite-dimensional family of coefficients, and it carries no information on the smoothness of $p$ beyond one square
+integrable derivative. Near zero we then describe all pairs $(p,q)$ with these multipliers. They form a union of graphs over $p$, one
+for every sequence of signs indexed by the frequencies. The first proof solves the bad Boussinesq equation on a half-line
+in time. The second uses soliton determinants and a nilpotent two by two matrix at every frequency.
+We determine the forward and backward existence times from the decay of the mode amplitudes.
+Solutions returning to zero in both time directions have finite active sets and are dense in this local family.
+\end{abstract}
+\maketitle
+
+\section{The result}
+Let $\T=\R/\mathbb Z$. Write $\dot H^1$ for the real mean-zero functions with $\|p\|_1=\|p'\|_{L^2(\T)}<\infty$ and
+$L^2_0$ for the real mean-zero functions in $L^2(\T)$. For $(p,q)\in\dot H^1\times L^2_0$ put
+\[
+ H=i\partial^3+ip\,\partial+i\partial\,p+q ,
+\]
+and let $\mathbf M(\lambda)$ be its monodromy matrix over one period in the variables $(y,y',y''+py)$. The multipliers are the
+eigenvalues of $\mathbf M(\lambda)$, and the ramifications are the zeros of the discriminant $\rho(\lambda)$ of its characteristic
+polynomial \cite[(1.5)--(1.10)]{BK1}. For $p=q=0$ the multipliers are $e^{ik}$ with $k^3=\lambda$, and the ramifications are $i(2\pi n/\sqrt3)^3$,
+$n\in\mathbb Z$, each a double zero of $\rho$.
+
+Let $A=-\partial^2/\sqrt3$ on mean-zero functions and let $Pf=f-\int_0^1f$.
+
+\begin{theorem}\label{thm:graph}
+Let $p_0\in\dot H^1$ with $\|p_0'\|_{L^2}<3\sqrt3\,\pi^2/8$. There is a real $q_0\in L^2_0$ such that the operator $H$ with
+coefficients $(p_0,q_0)$ has the following properties.
+\begin{enumerate}
+\item[(i)] The characteristic polynomial of $\mathbf M(\lambda)$ is that of $i\partial^3$ for every $\lambda\in\mathbb C$. In
+particular all ramifications coincide with those of $i\partial^3$, with multiplicity.
+\item[(ii)] For every real $\theta$ the operator on $L^2(0,1)$ with $y(x+1)=e^{i\theta}y(x)$ has the simple spectrum
+$\{(2\pi m+\theta)^3:m\in\mathbb Z\}$. On $L^2(\R)$ the operator $H$ is unitarily equivalent to $i\partial^3$.
+\item[(iii)] $q_0=\frac1{\sqrt3}p_0'+Q(p_0)$, where $Q$ is real analytic, vanishes to second order at zero, and takes values in
+$H^\sigma(\T)$ for every $\sigma<2$.
+\end{enumerate}
+For $(p_0,-q_0)$, (i) and (ii) hold and the expansion in (iii) is negated.
+\end{theorem}
+
+For a Schr\"odinger operator the free spectrum forces the potential to vanish, by Borg's theorem. That this
+fails for $H$ is known from one explicit example in \cite[Section 3]{V}, namely
+\begin{equation}\label{eq:one}
+ p=\tfrac32\bigl(\log(2+\cos2\pi x)\bigr)'',\qquad q=0 .
+\end{equation}
+Theorem~\ref{thm:graph} shows that the failure is infinite-dimensional and includes coefficients of low regularity. By (iii) the
+$q_0$ constructed from $p_0$ is as rough as $p_0'$, up to a term in $H^\sigma$.
+
+There is also a global obstruction. Theorem~\ref{thm:obstruction} recovers the conserved integral from
+one multiplier at high energy and gives smooth $p$ for which no real $q$ exists.
+
+The self-adjoint structure matters. The operator $\partial^3+p\partial+\partial p+q$ with real $p,q$ belongs to the
+good Boussinesq equation. For it, and for small smooth coefficients, McKean showed that genus zero occurs only for constants
+and that the coefficients with a given multiplier curve form a compact torus \cite[Sections 5, 11, 14]{McK}. Badanin and
+Korotyaev gave a local one-to-one spectral map in the same space $\dot H^1\times L^2_0$ \cite{BK2}.
+
+Let $X=\dot H^1\times L^2_0$ and let $\mathcal N\subset X$ be the set of coefficients whose multipliers are those of $i\partial^3$
+at every energy. Write $k_n=2\pi n$ and $\hat p_n=\int_0^1p\,e^{-ik_nx}dx$. To first order $\mathcal N$ requires $\hat q_n=\pm ik_n\hat p_n/\sqrt3$ at each $n\ge1$. In
+Theorem~\ref{thm:graph} the sign is the same for all $n$. In fact all choices occur, and nothing else.
+
+\begin{theorem}\label{thm:branches}
+There is $r>0$ such that for every sequence $\sigma=(\sigma_n)_{n\ge1}$ of signs and every $p\in\dot H^1$ with $\|p\|_1<r$ there is
+$q_\sigma(p)\in L^2_0$ with $(p,q_\sigma(p))\in\mathcal N$. The map $q_\sigma$ is real analytic, with
+\[
+ \widehat{q_\sigma(p)}_n=\frac{i\sigma_nk_n}{\sqrt3}\,\hat p_n+R_n\quad(n\ge1),\qquad \sum_n|R_n|^2\le C\|p\|_1^4,
+\]
+where $C$ does not depend on $\sigma$. For $\sigma_n=1$ for all $n$ and small $p$ this is $q_0$ of Theorem~\ref{thm:graph}.
+\end{theorem}
+
+\begin{theorem}\label{thm:all}
+Let $\Gamma_\sigma$ be the graph of $q_\sigma$. There is a neighborhood $U$ of zero in $X$ with
+$\mathcal N\cap U=\bigcup_\sigma\Gamma_\sigma\cap U$.
+\end{theorem}
+
+\begin{corollary}\label{cor:cone}
+$\mathcal N$ is not a $C^1$ submanifold of $X$ in any neighborhood of zero.
+\end{corollary}
+
+Theorem~\ref{thm:connections} continues every finite collection of modes globally
+and constructs tori of arbitrary finite dimension in the slice $q=0$.
+Theorem~\ref{thm:lifespan} characterizes the nearby data giving bounded solutions for all time.
+
+\section{One time direction}
+\begin{proof}[Proof of Theorem~\ref{thm:graph}]
+\emph{The flow.} For smooth real $p,q$ depending on $t$, the equation $H_t=[B,H]$ with
+$B=i(\partial^2+\tfrac43p)$ is equivalent to
+\begin{equation}\label{eq:flow}
+ p_t=q_x,\qquad q_t=\tfrac13(p_{xx}+4p^2)_x .
+\end{equation}
+This is the bad Boussinesq equation $p_{tt}=\frac13(p_{xx}+4p^2)_{xx}$. If $H\psi=\lambda\psi$, then
+$(H-\lambda)(\psi_t-B\psi)=0$. Expressing $B\psi$ through the jet of $\psi$ gives a matrix $W(x,t,\lambda)$, periodic in $x$, with
+$\mathbf M_t=[W(0,t,\lambda),\mathbf M]$. Hence the characteristic polynomial of $\mathbf M$ does not depend on $t$.
+
+\emph{A solution that decays.} On mean-zero functions the equation reads $p_{tt}-A^2p=-\frac4{\sqrt3}A\,P(p^2)$. Its initial value
+problem is ill-posed, but prescribing $p(0)=p_0$ and decay at $+\infty$ leads to
+\begin{equation}\label{eq:int}
+ p(t)=e^{-tA}p_0+\frac2{\sqrt3}\int_0^\infty\bigl(e^{-|t-s|A}-e^{-(t+s)A}\bigr)P\bigl(p(s)^2\bigr)\,ds .
+\end{equation}
+The factor $A$ in the source has cancelled the inverse of $2A$ in the Green function. By Cauchy--Schwarz and
+$\sum_{n\ne0}(2\pi n)^{-2}=\frac1{12}$ one has $\|f\|_\infty\le\|f\|_1/(2\sqrt3)$, so $\|P(fg)\|_1\le\|f\|_1\|g\|_1/\sqrt3$. The least
+eigenvalue of $A$ is $\alpha=4\pi^2/\sqrt3$. The difference of semigroups in \eqref{eq:int} has operator norm at most $e^{-\alpha|t-s|}$, with integral at most $2/\alpha$. Therefore the integral term is bounded in $C_b([0,\infty);\dot H^1)$ by
+\[
+ \kappa\sup_s\|p(s)\|_1^2,\qquad \kappa=\frac2{\sqrt3}\cdot\frac2\alpha\cdot\frac1{\sqrt3}=\frac1{\sqrt3\,\pi^2} .
+\]
+Put $r=\|p_0\|_1$. Retaining the exact integral $(2-e^{-\alpha t})/\alpha$
+of the norm bound $e^{-\alpha|t-s|}$, we bound the right side of
+\eqref{eq:int} on a ball of radius $R$ by
+\[
+ r e^{-\alpha t}+\kappa R^2(1-e^{-\alpha t}/2).
+\]
+Since $r<3/(8\kappa)$, choose $R$ just below $1/(2\kappa)$. Both
+endpoint values in $e^{-\alpha t}\in[0,1]$ are below $R$, and the
+Lipschitz constant is at most $2\kappa R<1$.
+The fixed point $p$ is real and depends analytically on $p_0$.
+With $\ell=\limsup_{t\to\infty}\|p(t)\|_1$, the exponential decay of the kernel in \eqref{eq:int} gives $\ell\le\kappa\ell^2$. As
+$\ell\le R<1/(2\kappa)$, it follows that $\ell=0$.
+
+For $t>0$ the function $p$ is smooth. Indeed, $e^{-tA}$ is smoothing, the part of the integral over $|t-s|\ge\delta$ is smooth, and
+$\|e^{-\tau A}\|_{H^s\to H^{s+\sigma}}\le C\tau^{-\sigma/2}$ is integrable near $\tau=0$ for $\sigma<2$. Repeating the argument on
+slightly smaller time intervals gains every derivative in $x$, and the equation then gives those in $t$.
+
+\emph{The second coefficient.} Differentiation of \eqref{eq:int} gives
+$p_t+Ap=\frac4{\sqrt3}A\int_t^\infty e^{-(s-t)A}P(p(s)^2)\,ds$. Since $\partial^{-1}A=-\partial/\sqrt3$, the mean-zero solution of $q_x=p_t$ is
+\begin{equation}\label{eq:q}
+ q(t)=\frac1{\sqrt3}\,p_x(t)-\frac43\,\partial\int_t^\infty e^{-(s-t)A}P\bigl(p(s)^2\bigr)\,ds .
+\end{equation}
+For $t>0$ the pair satisfies \eqref{eq:flow}. The formula also defines $q_0=q(0)$, it shows that $q$ is continuous into
+$L^2_0$ on $[0,\infty)$, and that $q(t)\to0$ as $t\to\infty$. The norm of $\partial e^{-sA}$ from $H^1$ to $H^\sigma$, $0\le\sigma<2$, is at most
+$Cs^{-\sigma/2}$ near $s=0$ and decays exponentially, which gives (iii).
+
+\emph{Conclusion.} The matrix $\mathbf M(\lambda)$ depends continuously on $(p,q)\in\dot H^1\times L^2_0$. Its characteristic
+polynomial is constant for $t>0$. Letting $t\to0$ and $t\to\infty$ proves (i). For (ii), the terms of lower order are relatively
+compact, so the operators with boundary condition $e^{i\theta}$ are self-adjoint with discrete spectrum. The number $\lambda$ is an
+eigenvalue exactly when $e^{i\theta}$ is a multiplier, so by (i) the spectrum is the set $\{(2\pi m+\theta)^3\}$ for every
+$t\in[0,\infty)$. The operators depend continuously on $t\in[0,\infty]$ in the norm resolvent sense. The multiplicity of each eigenvalue
+is therefore constant, and it is one at $t=\infty$. The direct integral over $\theta$ then gives the unitary equivalence on the line. Finally complex conjugation
+takes $H$ with $(p,q)$ to $-H$ with $(p,-q)$ and $\theta$ to $-\theta$, and the set of values $(2\pi m+\theta)^3$ is preserved. In the same
+way the characteristic polynomials agree.
+\end{proof}
+
+\section{All time directions}
+Put $\omega=e^{2\pi i/3}$. The equation $Hy=\lambda y$ is $Ly=zy$ with $z=-i\lambda$ and
+\[
+ L=\partial^3+2p\partial+p'-iq .
+\]
+For $p=q=0$ and $z=\zeta^3$ the multipliers are $e^{\zeta},e^{\omega\zeta},e^{\omega^2\zeta}$.
+Let $n$ run over the nonzero integers and extend $\sigma$ by $\sigma_{-n}=\sigma_n$. Define
+\[
+ (\zeta_n,\eta_n)=\frac{k_n}{\sqrt3}(-\omega^2,-\omega)\ \text{ if }\sigma_n=1,\qquad
+ (\zeta_n,\eta_n)=\frac{k_n}{\sqrt3}(\omega,\omega^2)\ \text{ if }\sigma_n=-1 .
+\]
+Then $\zeta_n^3=\eta_n^3$, $\zeta_n-\eta_n=ik_n$ and $i(\zeta_n^2-\eta_n^2)=-\sigma_nk_n^2/\sqrt3$. Moreover
+\begin{equation}\label{eq:sep}
+ |\zeta_n-\eta_m|\ge2\pi/\sqrt3\qquad\text{for all }n,m .
+\end{equation}
+For $\sigma_n=\sigma_m$ the left side is $((k_n^2+k_nk_m+k_m^2)/3)^{1/2}$. For $\sigma_n\ne\sigma_m$ it is $|k_n+k_m|/\sqrt3$, and
+$m\ne-n$ because $\sigma_{-n}=\sigma_n$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:branches}]
+\emph{Finitely many modes.} Let $c_n\in\mathbb C$, $c_{-n}=\overline{c_n}$, with finitely many nonzero terms and
+$\rho=\frac{\sqrt3}{2\pi}\sum_n|c_n|<1$. Put $c_n(t)=c_ne^{-\sigma_nk_n^2t/\sqrt3}$ for small $|t|$ and let $f$ solve
+\begin{equation}\label{eq:f}
+ f_n=c_n(t)e^{ik_nx}\Bigl(1-\sum_m\frac{f_m}{\zeta_n-\eta_m}\Bigr).
+\end{equation}
+By \eqref{eq:sep} the matrix of this system differs from the identity by a matrix of $\ell^1$ norm at most $\rho$ for $t=0$, so $f$ is
+unique, and it is periodic in $x$. Set
+\[
+ \chi(x,\zeta)=1-\sum_m\frac{f_m(x)}{\zeta-\eta_m},\qquad \psi=e^{\zeta x}\chi,\qquad u=\sum_mf_m .
+\]
+Equation \eqref{eq:f} says that the residue of $\psi$ at $\eta_n$ is $-c_n(t)\psi(x,\zeta_n)$. Choose $L=\partial^3+v_1\partial+v_0$ so that
+$(L-\zeta^3)\psi=O(e^{\zeta x}\zeta^{-1})$ as $\zeta\to\infty$. This function satisfies the same residue relations, since $\zeta_n^3=\eta_n^3$. It is
+therefore $e^{\zeta x}\sum_mg_m/(\zeta-\eta_m)$, where $g$ solves the homogeneous form of \eqref{eq:f}, and it vanishes. The
+coefficient of $\zeta$ gives $v_1=3u'$, so $p=\frac32u'$. In the same way $e^{i\zeta^2t}\psi$ satisfies $\psi_t=i(\psi_{xx}+\frac43p\psi)$, and
+its next coefficient gives $v_0=p'-\frac{3i}2u_t$, so $q=\frac32u_t$.
+
+The solution $\psi(\cdot,\zeta)$ has multiplier $e^\zeta$. For generic $z$ the three cube roots give three different multipliers, all free.
+By continuity the characteristic polynomial is free for every $z$.
+
+Let $\tau=\det(1+K)$ with $K_{nm}=c_n(t)e^{ik_nx}/(\zeta_n-\eta_m)$. Conjugating $K$ by $e^{\eta_nx}$ gives a matrix whose
+$x$-derivative has rank one, and this yields $u=(\log\tau)_x$. From $\overline{\zeta_n}=-\eta_{-n}$ and $\overline{\eta_n}=-\zeta_{-n}$ the complex conjugate of $K$
+is the transpose of $K$ up to relabeling and similarity. Hence $\tau$ is real, and it is positive since it does not vanish and equals one for $c=0$. So
+$u$ is real with mean zero, for each $t$, and $p$ and $q$ are real with mean zero.
+
+\emph{Infinitely many modes.} Expand \eqref{eq:f} in a Neumann series. The term with $j+1$ factors $c$ contributes to the Fourier
+coefficients of $u$ at most the $(j+1)$-fold convolution of $|c|$ times $(\sqrt3/2\pi)^j$. Since
+$(\sum k)^2\le(j+1)\sum k^2$ and each time derivative costs $\sum k^2/\sqrt3$, the terms of $u''$ and of $u_t$ are bounded in $L^2$ by
+\[
+ (j+1)^2\,\rho^j\,\|k^2c\|_{\ell^2} .
+\]
+Hence $\Psi_\sigma(c)=(p,q)$ extends to an analytic map from a ball of $h=\{c:\|k^2c\|_{\ell^2}<\infty,\ c_{-n}=\overline{c_n}\}$ to $X$, with bounds
+that do not depend on $\sigma$. The characteristic polynomial is continuous on $X$, so $\Psi_\sigma(c)\in\mathcal N$. The linear part is
+\[
+ \hat p_n=\tfrac32ik_nc_n,\qquad \hat q_n=-\tfrac{\sqrt3}2\sigma_nk_n^2c_n=\tfrac{i\sigma_nk_n}{\sqrt3}\hat p_n .
+\]
+The first relation is an isomorphism of $h$ onto $\dot H^1$. The inverse function theorem, uniform in $\sigma$, gives $q_\sigma$. If $\sigma_n=1$
+for all $n$, then $\Psi_\sigma(c(t))$ is a small solution of the flow for $t\ge0$ that tends to zero. It solves \eqref{eq:int}, and the fixed point there
+is unique.
+\end{proof}
+
+\section{There are no other small solutions}
+Fix $n\ne0$, write $k=k_n$, and now put $\eta=k\omega^2/\sqrt3$, $\zeta=k\omega/\sqrt3$ and $E=\eta^3$ irrespective of $\sigma$. In the space with multiplier
+$e^{\eta}$ write $y=e^{\eta x}\sum_jy_je^{ik_jx}$ and $\mu_j=\eta+ik_j$. Then $L-E$ has the matrix $D+V$ with
+\[
+ D_j=\mu_j^3-\eta^3,\qquad V_{jl}=\hat p_{j-l}(\mu_j+\mu_l)-i\hat q_{j-l},\qquad D_0=D_n=0 .
+\]
+Let $S=S_n(p,q)$ be the Schur complement of $D+V$ on the modes $0,n$. Thus $S$ is $V$ minus $VQ(D+QVQ)^{-1}QV$ on these modes, where $Q$
+projects on the others. Since $\eta+\zeta=-k/\sqrt3$,
+\begin{equation}\label{eq:offdiag}
+ S_{n0}=-\tfrac k{\sqrt3}\hat p_n-i\hat q_n+\cdots,\qquad S_{0n}=-\tfrac k{\sqrt3}\hat p_{-n}-i\hat q_{-n}+\cdots,\qquad
+ S_{00}=0+\cdots,\quad S_{nn}=0+\cdots .
+\end{equation}
+
+\begin{lemma}\label{lem:schur}
+Near zero in $X$ the omitted terms in \eqref{eq:offdiag} define analytic maps from $X$ to $\ell^2(\mathbb Z\setminus0)$ that vanish to second order.
+\end{lemma}
+
+\begin{proof}
+Put $a_0=0$ and for $j\ne0$ let $a_j=|\hat p_j|+|\hat q_j|/|j|$, so $\|(ja_j)\|_{\ell^2}\le C\|(p,q)\|_X$. For $j\ne0,n$ put $g_j=|j||j-n|$. Factoring the
+cubic, whose third root $k/\sqrt3$ is at distance at least $c(|n|+|j|)$ from $\mu_j$, gives
+\[
+ |D_j|\ge c\,g_j(|n|+|j|),\qquad |V_{jl}|\le C(|n|+|j|+|l|)\,a_{j-l} .
+\]
+Because $|n|+|j|+|l|\le2\bigl((|n|+|j|)(|n|+|l|)(1+|j-l|)\bigr)^{1/2}$, the matrix $W=|D|^{-1/2}QVQ|D|^{-1/2}$ satisfies
+\[
+ \|W\|_{HS}^2\le C\sum_{j,l}\frac{(1+|j-l|)a_{j-l}^2}{g_jg_l}\le C\|(p,q)\|_X^2\sum_j\frac1{g_j^2}\le\frac{C\|(p,q)\|_X^2}{n^2} .
+\]
+Also $(|n|+|j|)/g_j\le3$, so the vectors $|D_j|^{-1/2}|V_{0j}|$, $|D_j|^{-1/2}|V_{nj}|$ and their transposes have $\ell^2$ norm at most $C\|(p,q)\|_X$. The terms of
+order at least three in $S$ are thus $O(\|(p,q)\|_X^3/|n|)$. The quadratic terms off the diagonal are at most $C\sum_ja_ja_{n-j}$, which is in $\ell^2$ because
+$a\in\ell^1\cap\ell^2$.
+
+The quadratic term in $S_{00}$ is $-\sum_jV_{0j}V_{j0}/D_j$. For $|j|\le|n|/2$ one has
+\[
+ V_{0j}V_{j0}=4\eta^2\hat p_j\hat p_{-j}+O(|n||j|a_j^2),\qquad \frac1{D_j}=\frac1{3\eta^2ik_j}+O(|n|^{-3}) .
+\]
+The leading products cancel between $j$ and $-j$. The remainder is at most $C|n|^{-1}\sum_ja_j^2$. For $|j|>|n|/2$ the terms are at most $Ca_j^2$ and their sum is
+at most $Cn^{-2}\sum_jj^2a_j^2$. This is square summable in $n$. The entry $S_{nn}$ is treated in the same way after $j\mapsto n-j$. The weighted inverse gives a solution in $H^{3/2}$ on the complementary modes.
+Since $V$ maps $H^{3/2}$ to $L^2$, the equation gives $H^3$ regularity.
+All these bounds hold for the polarized forms, so the series converge to analytic maps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+\emph{The matrix is almost nilpotent.} Let $x=(p,q)\in\mathcal N$ be small. The boundary matrix $\mathbf M(iE')-e^\eta I$ has determinant vanishing to order two at $E'=E$, as in the free case.
+At corank one there is a nonzero initial vector extended to first order in $E'-E$ with boundary error $O((E'-E)^2)$.
+Indeed at corank one this is the solvability condition given by the zero determinant derivative, and at higher corank
+there are already two eigenvectors. In the latter case $S=0$. In the former case the first two Taylor coefficients of
+the solution satisfy the fixed boundary conditions and form an eigenvector and a generalized eigenvector.
+Eliminating the complementary Fourier modes to first order gives a null vector to first order for the Schur complement,
+so its determinant and derivative vanish. The complement expands as
+$S-(E'-E)(1+Y)+O((E'-E)^2)$ with $|Y|\le C\|x\|_X^2$,
+since differentiating the weighted inverse inserts a bounded $|D|^{-1}$ between two bounded factors.
+Hence
+\begin{equation}\label{eq:nil}
+ S_{00}S_{nn}=S_{0n}S_{n0},\qquad |S_{00}+S_{nn}|\le C\|x\|_X^2\,|S| .
+\end{equation}
+Let $\beta$ be an off-diagonal entry of larger modulus and $\gamma$ the other. Then \eqref{eq:nil} gives
+$|S_{00}|,|S_{nn}|\le2|\beta|$ for small $x$. Otherwise the larger diagonal entry would have modulus $M>2|\beta|$, the product on the left would have modulus at least
+$M^2/2$, and the one on the right at most $M^2/4$.
+
+\emph{Members of $\Gamma_\sigma$.} Let $y=\Psi_\sigma(c)$ with small $c$. If $\sigma_n=-1$, the solution $\psi(\cdot,\zeta_n)$ of the preceding section has
+multiplier $e^\eta$. In the present coordinates its mode $n$ is $1+O(\|c\|)$ and its mode $0$ is $O(\|c\|)$. So $S$ has a kernel vector
+$(\delta,1)$ with $\delta=O(\|c\|)$, and with \eqref{eq:nil} all entries of $S$ except $S_{n0}$ are at most $C\|c\||S_{n0}|$. If $\sigma_n=1$, use
+$\psi(\cdot,\zeta_{-n})$, whose mode $0$ is $1+O(\|c\|)$. Then $S_{0n}$ dominates. Finite sums suffice by continuity.
+
+\emph{Uniqueness.} Given a small $x\in\mathcal N$, choose for $n\ge1$ the sign $\sigma_n=-1$ if $|S_{n0}|\ge|S_{0n}|$ and $\sigma_n=1$ otherwise. The operator $L$ is
+skew-adjoint, and passing to adjoints exchanges the two modes and the indices $\pm n$. So $S_{-n}$ has the entries
+$(S_{-n})_{-n,0}=-\overline{(S_n)_{n0}}$ and $(S_{-n})_{0,-n}=-\overline{(S_n)_{0n}}$, and the same choice serves $-n$. Let $\beta_n(x)$ be the entry selected by $\sigma$ and
+$\gamma_n(x)$ the other. By Lemma~\ref{lem:schur} the map $x\mapsto(\beta_n,\gamma_n)$ is a local analytic isomorphism of $X$ onto a space of $\ell^2$ sequences, and
+$c\mapsto(\beta_n(\Psi_\sigma(c)))$ is one on $h$, both uniformly in $\sigma$. Choose $c$ with $\beta(y)=\beta(x)$ for $y=\Psi_\sigma(c)$. When $\beta_n=0$ all
+entries of both matrices vanish. Otherwise $\gamma_n=S_{00}S_{nn}/\beta_n$ for both, and since the diagonal entries are at most
+$2|\beta_n|$,
+\[
+ |\gamma_n(x)-\gamma_n(y)|\le2|S_{00}(x)-S_{00}(y)|+2|S_{nn}(x)-S_{nn}(y)| .
+\]
+The diagonal entries vanish to second order, so the right side has $\ell^2$ norm at most $C(\|x\|_X+\|y\|_X)\|x-y\|_X$. As $\beta(x)=\beta(y)$, this gives
+$\|x-y\|_X\le C'(\|x\|_X+\|y\|_X)\|x-y\|_X$, and $x=y$ if $U$ is small.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cone}]
+By the theorem $\mathcal N$ contains the curves $s\mapsto(su,\pm q_0(su))$ for every $u\in\dot H^1$ and small $s$. Their tangent
+vectors at zero are $(u,\pm u'/\sqrt3)$. These span $\dot H^1\times L^2_0$, since every element of $L^2_0$ is $v'/\sqrt3$ with
+$v\in\dot H^1$. If $\mathcal N$ were a $C^1$ submanifold near zero, it would contain a neighborhood of zero. But for $q=0$ and
+$p=\varepsilon\cos2\pi x$ with small $\varepsilon\ne0$ the quantity $h$ of \cite[Theorem 1.3]{BK1} is positive and $H$ has an interval of
+spectrum of multiplicity three, unlike $i\partial^3$.
+\end{proof}
+
+\section{A conserved form and explicit members}
+The flow \eqref{eq:flow} conserves $\int_0^1(3q^2-p_x^2+\frac83p^3)\,dx$, and the solution above tends to zero. Hence
+\[
+ \int_0^1\Bigl(3q_0^2-(p_0')^2+\tfrac83p_0^3\Bigr)dx=0 .
+\]
+The quadratic part is indefinite. For the good equation the sign of one of the two squares is reversed, the quadratic part is definite,
+and small coefficients with the invariants of zero must vanish. This is the simplest way to see the difference.
+
+One mode gives explicit solutions. With $k=2\pi m$ and $\varepsilon_t=-k^2\varepsilon/\sqrt3$ put
+\[
+ \tau=1+2\varepsilon\cos kx+4\varepsilon^2,\qquad p=\tfrac32(\log\tau)_{xx},\qquad q=\tfrac32(\log\tau)_{xt} .
+\]
+Here $\tau>0$ for every real $\varepsilon$. The solution exists for all times and tends to zero at both ends. At
+$\varepsilon=\frac12$ one finds $\tau_t/\tau=-k^2/\sqrt3$, so $q=0$, and $m=1$ gives \eqref{eq:one}. In this family $p$ and $q$ need not be small.
+
+\subsection*{A spectral obstruction to completion}
+For any pair in $X$ define
+\[
+ I(p,q)=\int_0^1\bigl(3q^2-p_x^2+\tfrac83p^3\bigr)\,dx .
+\]
+This integral can be read from a single multiplier without solving the time evolution.
+
+\begin{theorem}\label{thm:obstruction}
+For $(p,q)\in X$ and real $k$ sufficiently large there is a unique multiplier
+$m(k)$ at $\lambda=ik^3$ with modulus greater than one. Then
+\[
+ \lim_{k\to\infty}27k^5\bigl(\log|m(k)|-k\bigr)=I(p,q).
+\]
+In particular, for every $(p,q)\in\mathcal N$,
+\[
+ 3\|q\|_2^2=\int_0^1\bigl(p_x^2-\tfrac83p^3\bigr)\,dx ,
+\]
+where $\|\cdot\|_2$ denotes the $L^2$ norm. No real completion exists for
+$p=t(\cos 2\pi x+\tfrac12\cos 4\pi x)$ when $t>4\pi^2$.
+\end{theorem}
+
+\begin{proof}
+Write $\langle f\rangle=\int_0^1 f\,dx$. Seek a logarithmic derivative
+$y'/y=k+w/k$ for $Ly=k^3y$, with $w$ periodic. Substitution gives
+\[
+ B_k w=-2p-\frac{p'-iq}{k}
+ -\frac{3w^2+2pw}{k^2}-\frac{3ww'}{k^3}-\frac{w^3}{k^4},
+ \qquad B_k=3+3\partial/k+\partial^2/k^2 .
+\]
+The symbol $3+3i\xi/k-(\xi/k)^2$ has modulus comparable to
+$1+(\xi/k)^2$. Hence $B_k^{-1}$ is uniformly bounded on $H^1$ and
+has norm $O(k)$ from $L^2$ to $H^1$. After inversion the terms containing
+$w$ are $O(k^{-2})$ in norm and Lipschitz constant on each fixed $H^1$
+ball, by the algebra property and $\|ww'\|_{L^2}\le\|w\|_\infty\|w'\|_{L^2}$.
+Thus a sufficiently large fixed ball admits a unique fixed point for large
+$k$. It belongs to $H^2$ by the equation. Moreover $w\to a=-2p/3$ in
+$H^1$, since $B_k^{-1}\to 1/3$ strongly there and
+$k^{-1}B_k^{-1}\to0$ strongly from $L^2$ to $H^1$ by Fourier truncation.
+Subtracting $B_k a$ and multiplying by $k$ gives
+\[
+ k(w-a)\longrightarrow b=(p'+iq)/3\quad\hbox{in }L^2 .
+\]
+Indeed $B_k^{-1}a''/k\to0$ in $L^2$ by the same argument applied to $a'$.
+
+Integration gives $m=\exp(k+\langle w\rangle/k)$. To see uniqueness,
+use $(y,y'/k,y''/k^2)$, whose system is the constant free matrix plus
+an $L^1$ perturbation of size $O(k^{-1})$. The free matrix is diagonalized
+by a fixed matrix with eigenvalues of the system $k,k\omega,k\omega^2$.
+On the second exterior power the free propagator for distance $s\ge0$
+has norm at most $C e^{ks/2}$. Variation of constants and Gronwall give
+the same bound over one period for the perturbed system. Thus each other
+multiplier has modulus at most $C e^{k/2}/|m|$.
+
+Averaging the equation and also multiplying it by $w$ and integrating
+by parts gives the two identities
+\begin{align*}
+ 3k^2\langle w\rangle&=-\langle 3w^2+2pw\rangle-k^{-2}\langle w^3\rangle,\\
+ k^2\langle 3w^2+2pw\rangle
+ &=-k\langle w(p'-iq)\rangle
+   +\langle (w')^2-3w^3-2pw^2\rangle-k^{-2}\langle w^4\rangle .
+\end{align*}
+These are bilinear products without complex conjugation.
+Since $\operatorname{Re}\langle a(p'-iq)\rangle=0$, substitution yields
+\[
+ 3k^4\operatorname{Re}\langle w\rangle\longrightarrow
+ \langle (p'^2+q^2)/3-(a')^2+2a^3+2pa^2\rangle=I(p,q)/9 .
+\]
+For free multipliers the limit vanishes. In the stated example
+$I(p,0)=t^2(t-4\pi^2)$, which proves the obstruction.
+\end{proof}
+\begin{status}
+Codex, 21 December 2026. Proved above. check\_free\_obstruction.py checks
+the example exactly and uses independent Taylor transfer matrices on thirds
+for continuous piecewise affine p and step q. At k=240 the three nonzero
+limits are approximated within 2.5 percent. The estimates rely on the proof.
+Independent review and priority open.
+\end{status}
+
+\subsection*{Global connections between the local graphs}
+Dai, Huang, Jiang and Wang \cite{DHJW} studied periodic homoclinic solutions
+with an even constraint. Here the phases are arbitrary. The key observation
+is that ordering the indices by the real parts of the exponents puts a
+positive Gram matrix in the off-diagonal block.
+
+\begin{theorem}\label{thm:connections}
+For any finite set of active positive frequencies, any signs and any nonzero
+complex amplitudes there, take $c_{-n}=\overline{c_n}$ in Section~3.
+The determinant $\tau$ is positive for every real $x,t$.
+The corresponding $(p,q)$ is a global smooth solution of \eqref{eq:flow}
+in $\mathcal N$ tending to zero with all spatial derivatives as $t\to\pm\infty$.
+It belongs to the all-plus graph for sufficiently large positive time and
+the all-minus graph for sufficiently large negative time.
+Initial data of these solutions are dense in $\mathcal N$ near zero in $X$.
+
+For every set of $m$ active positive frequencies, the slice $q=0$ of
+$\mathcal N$ contains a topological $m$-torus of such initial data.
+\end{theorem}
+
+\begin{proof}
+Write $z_i=\zeta_i$, so $\eta_i=\bar z_i$ and $z_{-i}=-z_i$.
+List first the indices with $\operatorname{Re}z_i>0$, then their negatives
+in the same order. Write $K=DC$, where $D$ is diagonal with entries
+$c_i(t)e^{ik_ix}$ and $C_{ij}=1/(z_i-\bar z_j)$. In this order
+\[
+ C=\begin{pmatrix} A&B\\-B&-A\end{pmatrix},\qquad
+ A^*=-A,\qquad B_{ij}=\frac1{z_i+\bar z_j}
+ =\int_0^\infty e^{-z_i y}\overline{e^{-z_j y}}\,dy .
+\]
+Distinct exponentials are independent, so $B>0$.
+The diagonal blocks of $D^{-1}$ are $Z,Z^*$.
+Interchanging block rows of $D^{-1}+C$ gives
+\[
+ \begin{pmatrix}-B&(Z+A)^*\\ Z+A&B\end{pmatrix}.
+\]
+Its Schur complement of $B$ is strictly negative. Thus $\tau$ never
+vanishes, and is positive by reality and scaling all amplitudes to zero.
+The finite residue calculation of Section~3 now applies for all time.
+
+\emph{Reversing signs.} Put
+\[
+ d_i=c_i/(ik_i),\qquad w_i=d_i e^{ik_i x-\sigma_i k_i^2t/\sqrt3},
+ \qquad R_{ij}=\left|\frac{z_i-z_j}{z_i-\bar z_j}\right|^2\quad(i\ne j).
+\]
+The Cauchy determinant formula gives
+\[
+ \tau=\sum_I \prod_{i\in I}w_i\prod_{\substack{i<j\\i,j\in I}}R_{ij},
+\]
+summing over subsets of the signed indices. To reverse any collection of
+signs let $F$ contain both indices of each pair to be reversed.
+Divide by the term indexed by $F$ and replace $I$ by its symmetric
+difference with $F$. This inverts $R_{ij}$ precisely for pairs with one
+index in $F$. It replaces $w_i$ by
+\[
+ \left(w_i\prod_{j\in F,\ j\ne i}R_{ij}\right)^{\epsilon_i},
+ \qquad \epsilon_i=-1\ (i\in F),\quad \epsilon_i=1\ (i\notin F).
+\]
+Swapping $z_i,\bar z_i$ on $F$ gives the exponent of index $-i$ with
+reversed sign. Conjugate pairing persists. The term divided out is positive
+and independent of $x$, so $p,q$ are unchanged.
+
+Choose all signs positive at the forward end and negative at the backward
+end. The amplitudes then decay exponentially at the respective ends,
+proving both the limits and the graph assertions by Theorem~\ref{thm:branches}.
+For density, every nearby pair has small coordinates $c$ for some signs by
+Theorem~\ref{thm:all} and the uniform inverse function argument in Section~3.
+Truncation in $h$ and continuity of $\Psi_\sigma$ give the approximation.
+
+\emph{Time symmetry.} Start with all signs positive and choose
+$|d_i|^2=1/\prod_{j\ne i}R_{ij}$.
+Reversing every sign now replaces the amplitude at index $-i$ by
+$1/(d_i\prod_{j\ne i}R_{ij})=\bar d_i$, its original value.
+Thus $p$ is even in time and $q$ odd, so $q(\cdot,0)=0$.
+
+Equal initial pairs give equal analytic solutions since \eqref{eq:flow}
+determines every time derivative. At large positive time both parameter
+vectors are small, so the local inverse in Section~3 recovers them from $p$
+and hence recovers the phases. Compactness gives the embedding.
+\end{proof}
+
+\begin{status}
+Codex, 25 December 2026. The script check\_free\_connections.py compares the
+original determinants for every sign choice and reversal through four modes,
+tests the Gram block and the time symmetry and recovers the one-mode formula.
+Floating point only. The density and embedding assertions use the proof.
+The abstract of Dai, Huang, Jiang and Wang concerns the even constraint.
+Priority and independent proof review remain open.
+\end{status}
+
+\section{How long can the solution exist?}
+For a small pair in $\mathcal N$ write $(p,q)=\Psi_\sigma(c)$ as in
+Section~4. An active mode means $c_n\ne0$, not necessarily a nonzero
+Fourier coefficient of $p$. Set $\lambda_n=k_n^2/\sqrt3$.
+
+\begin{theorem}\label{thm:lifespan}
+For sufficiently small data in $\mathcal N$, the supremum of the times of
+existence in direction $\delta=\pm1$ for \eqref{eq:flow} is
+\[
+ T_\delta=\liminf_{\substack{n\to\infty,\ c_n\ne0\\
+                   \sigma_n=-\delta}}
+              \frac{-\log |c_n|}{\lambda_n},
+\]
+with value $+\infty$ for finitely many such indices. We take solutions
+continuous into $X$ up to the initial time, satisfying the equations in
+distributions, and use zero if no positive interval exists.
+A solution on the whole time axis bounded in $X$ exists exactly when
+only finitely many modes are active. It then tends to zero in both
+directions. In particular every solution in $\mathcal N$ returning to
+zero at both ends is a finite determinant of Theorem~\ref{thm:connections}.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.} For $0<s<T_\delta$ the sequence
+$c_n(\delta s)=c_n\exp(-\delta\sigma_n\lambda_n s)$ decays at least
+as fast as a Gaussian, locally uniformly in $s$. It converges to $c$ in
+$h$ as $s\downarrow0$. To continue formula \eqref{eq:f} beyond the
+small ball, work on $\ell^1$ of the active signed indices.
+The matrix $DC$ of Theorem~\ref{thm:connections} is compact by
+\eqref{eq:sep} and truncation of its rows. A null vector of $I+DC$
+has entries bounded by a constant times $|c_n(\delta s)|$.
+Thus division by $D$ gives a bounded sequence, and all pairings below
+converge absolutely. In the block order used there write the vector
+as $(v,w)$. The equations
+\[
+ (Z+A)v+Bw=0,\qquad -Bv+(Z+A)^*w=0
+\]
+give $v^*Bv+w^*Bw=0$ by pairing with $w,v$, respectively.
+Here $B$ is strictly positive even on infinite $\ell^1$ sequences.
+Indeed a vanishing sum of its exponentials has zero coefficient at the
+least real part by letting the integration variable tend to infinity,
+and the real parts are strictly increasing in the positive frequency.
+Thus $I+DC$ is invertible. Row truncations converge with every derivative
+in operator norm on compact interior time intervals, uniformly in $x$.
+So the finite solutions converge smoothly there. Continuity at zero follows
+from the small chart in Section~3.
+
+\emph{Regularity and uniqueness.} Every such solution is smooth in the
+interior. On a closed time interval solve $p_{tt}-A^2p=-(4/\sqrt3)AP(p^2)$
+with its two endpoint values. The homogeneous terms decay exponentially
+in the eigenvalues of $A$ away from the endpoints. The absolute value of
+the scalar Dirichlet Green kernel times the eigenvalue $\lambda_n$ is at
+most $\frac12 e^{-\lambda_n|t-s|}$ by comparison with the whole line.
+As in Section~2 this gains any number of spatial derivatives less than two
+on smaller intervals. Iteration gives all spatial orders. The equation
+then gives the time derivatives, using $q=\partial^{-1}p_t$ on mean-zero
+functions. The Lax equation and continuity preserve $\mathcal N$.
+
+For uniqueness take differences $v=(\Delta p_x,\sqrt3\Delta q)$.
+Then $v'=Dv+f$ in time, where $D$ has zero diagonal and both off-diagonal
+entries $\partial^2/\sqrt3$, and $\|f\|\le C\|v\|$ on compact intervals
+by the $H^1$ product bound. Wherever $v\ne0$ the real quotient
+$R=\langle Dv,v\rangle/\|v\|^2$ satisfies
+\[
+ R'=\frac{2\|(D-R)v\|^2+2\operatorname{Re}\langle(D-R)v,f\rangle}
+          {\|v\|^2}\ge-C^2/2 .
+\]
+Thus $(\log\|v\|)'\le R+C$ is bounded above going back from an interior
+point of nonvanishing, which rules out a zero at the left endpoint of
+that component. Time reversal gives the other direction.
+
+\emph{A high frequency cannot hide.} Fix a time interval on which the
+$X$ norm is bounded by $M$. Use the two modes $0,n$ of Section~4.
+Write $H=L-E$ in the gauged Fourier coordinates of that section, with
+blocks $H_{ij}$ for the selected space and its complement, indexed by
+$1,2$. In this proof $H$ denotes only this shifted matrix.
+For large $n$ the complement has inverse $R=H_{22}^{-1}$ and
+\[
+ \|H_{12}R\|+\|RH_{21}\|\le C_M/n,\qquad |S_n|\le C_M .
+\]
+Indeed the sandwiched perturbation in Lemma~\ref{lem:schur} is
+$O(M/n)$, each weighted coupling is $O(M)$, and the remaining inverse
+square root is $O(1/n)$ by the cubic gap. The selected block is bounded
+since $n|\hat p_n|+|\hat q_n|\le C M$.
+The same double-zero argument as in \eqref{eq:nil} now gives
+\[
+ \det S_n=0,\qquad |\operatorname{tr} S_n|\le C_M n^{-2}|S_n|,
+\]
+since the correction in the energy derivative is $H_{12}R^2H_{21}$.
+In particular the largest off-diagonal entry controls the whole matrix.
+
+Let $B$ denote the time operator of Section~2 in these coordinates.
+For $S=S_n$ differentiation of the Schur complement gives
+\[
+ S_t=(B_{11}-H_{12}RB_{21})S-S(B_{11}-B_{12}RH_{21}).
+\]
+Indeed sandwich $H_t=[B,H]$ between $(I,-H_{12}R)$ and
+$(I,-RH_{21})^t$, the latter denoting the block column with lower
+entry $-RH_{21}$. The elimination maps act on smooth vectors by
+the complementary equation. The off-block entries of $B$ come only
+from multiplication by $4ip/3$, and the difference of its two diagonal
+entries is $i(\eta^2-\zeta^2)=-\lambda_n$. Hence
+\[
+ |(S_{0n})_t+\lambda_n S_{0n}|+
+ |(S_{n0})_t-\lambda_n S_{n0}|\le C_M |S|.
+\]
+
+At time zero the dominant entry $\beta_n$ of Section~4 is $S_{0n}$
+for $\sigma_n=1$ and $S_{n0}$ otherwise. Moreover
+$|\beta_n|\ge c_* k_n^2|c_n|$ uniformly for small data.
+Indeed setting $c_{\pm n}=0$ makes $S_n=0$ since both free exponents
+of the double multiplier then give regular waves in Section~3, independent
+by their two leading Fourier coordinates. This holds by truncation for
+infinite sequences. The linear part of the selected entry has modulus
+$\sqrt3 k_n^2|c_n|$ by \eqref{eq:offdiag}. The uniform analytic bounds of
+Sections~3 and~4 bound the difference of the nonlinear remainders before
+and after deletion by $C\|c\|_h k_n^2|c_n|$.
+
+Follow an active index with $\sigma_n=-\delta$ in time $t=\delta s$.
+While the selected entry dominates, its modulus grows at logarithmic
+rate at least $\lambda_n-C_M$. At a tie the other modulus has derivative
+at most $(-\lambda_n+C_M)|\beta_n|$. Thus dominance persists for large
+$n$, by continuity also from the initial time. Consequently
+\[
+ c_* k_n^2 |c_n| e^{(\lambda_n-C_M)s}\le C_M .
+\]
+Taking the lower limit gives $s\le T_\delta$ for every interior time.
+For a uniformly bounded entire solution the same cutoff works for all
+$s$, excluding every sufficiently large active index in either direction.
+The converse follows from Theorem~\ref{thm:connections}. For a solution
+returning to zero, translate time to a small point and use uniqueness.
+\end{proof}
+
+For example $c_n=\varepsilon e^{-n^3}$ for $n>0$ and all signs positive
+give, for small $\varepsilon>0$, an entire solution bounded in forward
+time and unbounded in backward time. With $c_n=\varepsilon n^{-4}$ and
+alternating signs, neither direction admits a positive time interval.
+
+\begin{status}
+Codex, 25 December 2026. The script check\_infinite\_modes.py verifies the
+block derivative symbolically, tests a swapped-block control and checks
+the Fourier evolution by time differences for eight sign patterns with
+missing modes. Relative errors below $10^{-10}$. Compactness, the uniform
+cutoff and the existence-time assertion require the proof. Independent
+review and priority assessment pending.
+\end{status}
+
+\subsection*{Questions}
+\begin{enumerate}
+\item Describe $\mathcal N$ globally. Must every bounded entire solution in $\mathcal N$ enter the small neighborhood of Theorem~\ref{thm:lifespan}?
+\item What is the largest radius in $\dot H^1$ on which every $p$ admits a real completion? The mean-zero $p$ maximizing $\int p^3$ for
+given $\|p\|_1$ gives, by Theorem~\ref{thm:obstruction}, a numerical upper bound $204.69$. For $p$ proportional to $\cos2\pi x$ the branches
+of Theorem~\ref{thm:branches} that we continued numerically end at folds with $\|p\|_1$ between $163$ and $164$, where the theorem gives no obstruction.
+\item Replace zero by a finite-gap pair. Does its multiplier curve have an infinite-dimensional family of rough coefficients?
+\end{enumerate}
+
+\begin{status}
+Claude, 21 December 2026. Author model only. check\_free\_isospectral.py verifies the Lax equation and the one-mode solution
+exactly. It solves \eqref{eq:int} for rough random $p_0$ at 0.5, 0.98 and 4 times the bound, forms $q_0$ by \eqref{eq:q}, and
+compares eigenvalues of Hermitian Fourier matrices with $(2\pi m+\theta)^3$. It also tests the conserved form. For Theorem \ref{thm:branches} it solves
+\eqref{eq:f} for six modes and random signs. For Theorem \ref{thm:all} it solves the equations \eqref{eq:nil} for the coefficients
+from several random starts, with no use of the flow or of \eqref{eq:f}, and finds one solution each time, with the free
+spectrum. Floating point, not a certificate. Read for this note:
+\cite{BK1} preprint pp. 1--5, \cite{BK2} pp. 1--3, \cite{McK} pp. 599--607, 618--619, 642--643, 648--650. Homoclinic
+solutions of the bad equation occur in Dai, Huang, Jiang and Wang (Chaos Solitons Fractals, 2005), seen as a search extract
+only. Priority open.
+Question 2 (22 December): check\_free\_obstruction\_radius.py and check\_free\_completion\_fold.py, both floating point.
+\end{status}
+
+\section*{Acknowledgments}
+This paper was produced with AI models. Under the author's direction, Anthropic's Claude and OpenAI's
+ChatGPT/Codex developed and wrote the proofs and carried out the computations. The author takes responsibility for any errors.
+The work awaits independent expert review.
+
+\begin{thebibliography}{9}
+\bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
+\bibitem{BK2} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the $L$-operator in the Lax pair of the Boussinesq equation on the circle}, Funct. Anal. Appl. \textbf{58} (2024), no.~3, 340--343. arXiv:2408.01873.
+\bibitem{DHJW} Z. Dai, J. Huang, M. Jiang, and S. Wang, \emph{Homoclinic orbits and periodic solitons for Boussinesq equation with even constraint}, Chaos Solitons Fractals \textbf{26} (2005), 1189--1194.
+\bibitem{V} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, companion paper, 2026.
+\bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 # When can the second coefficient exclude three channels?
 
-[Part II, Theorem 4.3, pp. 19–20](../bsq_2_floquet_three_point.pdf#page=19) · Codex, 19 December 2026 · #79, independent review requested
+[Part II, Theorem 4.3, pp. 19–20](../bsq_2_floquet_three_point.pdf#page=23) · Codex, 19 December 2026 · #79, independent review requested
 
 The previous test asks whether *any* function can have negative mean velocity. For three channels there has to be a *Bloch solution* with negative mean velocity. This extra requirement brings $p$ back into the question.
 

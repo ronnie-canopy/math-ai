@@ -1,0 +1,45 @@
+% bsq_7_odd_order.tex Theorem 2.12 thm:indexchannels
+\begin{enumerate}
+\item[(i)] Let $S$ be a closed, densely defined symmetric operator in a Hilbert space $\mathcal H_1$ with deficiency indices $n_+\ne n_-$, one of which may be infinite. Let $\mathcal H$ be
+a Hilbert space containing $\mathcal H_1$. Every self-adjoint extension of $S$ in $\mathcal H$ has absolutely continuous spectrum $\R$, with multiplicity at least
+$|n_+-n_-|$ almost everywhere.
+\item[(ii)] Let $J$ be an invertible Hermitian matrix of signature $(p,q)$ and $R(x)$, $x\in\R$, Hermitian matrices with locally integrable entries. Then
+$Dy=iJy'-Ry$, on its maximal domain in $L^2(\R;\C^{p+q})$, is self-adjoint. If $p\ne q$, its absolutely continuous spectrum is $\R$ with multiplicity at
+least $|p-q|$ almost everywhere.
+\item[(iii)] Let $H=i\partial^n+\sum_{j\le n-2}h_j\partial^j$ be formally symmetric with $n$ odd and smooth coefficients, with no bound on their growth.
+Suppose that the closure of $H$ on $C_c^\infty((c,\infty))$ has unequal deficiency indices for some $c$. Then every self-adjoint realization of $H$ on
+the line has absolutely continuous spectrum $\R$. So has every self-adjoint operator that extends this closure in a larger space.
+\end{enumerate}
+
+(i) Let $\widetilde S$ be the extension and $U=(\widetilde S-i)(\widetilde S+i)^{-1}$. Here $n_\pm$ is the codimension of $\operatorname{ran}(S\pm i)$ in
+$\mathcal H_1$, and $U$ maps $\operatorname{ran}(S+i)$ onto $\operatorname{ran}(S-i)$. Replacing $\widetilde S$ by $-\widetilde S$ if necessary, let $n_+<n_-$. Then $n_+$ is finite, and
+the restriction of $U$ to $\operatorname{ran}(S+i)$ extends to an isometry $V$ of $\mathcal H_1$ into itself whose range has codimension $m=n_--n_+$.
+
+\emph{A unitary extension of $V$ close to $U$.} Let $\mathcal C=\mathcal H_1\ominus\operatorname{ran}(S+i)$, of dimension $n_+$. Then $V\mathcal C$ is orthogonal to
+$\operatorname{ran}(S-i)$, so $\mathcal C$ and $U^{-1}V\mathcal C$ are both orthogonal to $\operatorname{ran}(S+i)$. Let $\mathcal F$ be their sum. The isometry $U^{-1}V$ from $\mathcal C$ to
+$U^{-1}V\mathcal C$ extends to a unitary operator of the finite-dimensional space $\mathcal F$. Continue it by the identity on $\mathcal F^\perp$ to a unitary $R$ on $\mathcal H$. Then
+$\widehat U=UR$ extends $V$, and $\widehat U-U$ has finite rank.
+
+\emph{The shift.} Let $\mathcal L=\mathcal H_1\ominus V\mathcal H_1$, of dimension $m$. For $j\ge1$ the space $\widehat U^j\mathcal L=V^j\mathcal L$ lies in $V\mathcal H_1$ and is orthogonal to $\mathcal L$. As
+$\widehat U$ is unitary, all the spaces $\widehat U^j\mathcal L$, $j\in\mathbb Z$, are mutually orthogonal. Their sum reduces $\widehat U$ to a bilateral shift of multiplicity
+$m$, which has Lebesgue spectrum on the circle. By the theorem of Birman and Krein the absolutely continuous parts of $U$ and $\widehat U$ are unitarily
+equivalent \cite{BK62}. The Cayley transform carries Lebesgue null sets of the line to those of the circle.
+
+(ii) Let $T$ solve $iJT'=RT$, $T(0)=1$. Locally $T,T^{-1}$ are bounded,
+$T^*JT=J$, and $D(Th)=iJT h'$. Thus the maximal domain consists of
+$Th$ with $h\in H^1_{\rm loc}$ and $Th,JT h'\in L^2$.
+The adjoint of the restriction to $T C_c^\infty$ is this maximal operator:
+testing against $Th$ gives the distributional derivative of $T^*J y=JT^{-1}y$
+for an adjoint vector $y$. These tests are dense by local invertibility.
+
+Solutions of $Dy=zy$ satisfy $(y^*Jy)'=2\operatorname{Im}z\,|y|^2$. If $y$ is square integrable near an end, then $y^*Jy$ is integrable there and has a limit, which is
+zero. So there is no nonzero solution in $L^2(\R)$ for $\operatorname{Im}z\ne0$, and $D$, the adjoint of its restriction to compactly supported functions, is
+self-adjoint. For $\operatorname{Im}z>0$ the form $y^*Jy$ is negative at $0$ on the solutions that are square integrable on $(0,\infty)$, and positive on those square integrable on
+$(-\infty,0)$. Their dimensions are therefore at most $q$ and $p$. As in the proof of Lemma~\ref{lem:odd}(iii) the two spaces span $\C^{p+q}$, so the
+dimensions are $q$ and $p$. For $\operatorname{Im}z<0$ the first is $p$. On the half-line the same adjoint test gives the maximal domain.
+The boundary pairing at infinity vanishes since its derivative and the pairing itself
+are integrable. At zero all traces occur by cutoff, so the adjoint of the maximal
+operator imposes exactly zero trace. Hence the restriction of $D$ to $(0,\infty)$ with $y(0)=0$ has the deficiency indices $q$ and $p$, and (i)
+applies with $\mathcal H_1=L^2((0,\infty);\C^{p+q})$.
+
+(iii) A self-adjoint realization on the line extends the closure in question, whose Hilbert space is $L^2((c,\infty))$.

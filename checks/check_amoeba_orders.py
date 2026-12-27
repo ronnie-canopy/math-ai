@@ -127,7 +127,7 @@ def example(n):
             break
     else:
         raise AssertionError("could not certify smoothness")
-    # With the same signs use the triangulation from Proposition 10.7.
+    # With the same signs use the triangulation from Paper 0R, Proposition 4.2.
     pts = lattice(n)
     faces = lower_faces(pts, heights(n))
     assert len(set(faces)) == len(faces) and sum(area2(*face) for face in faces) == 3*m

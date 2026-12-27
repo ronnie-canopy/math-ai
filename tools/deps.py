@@ -18,12 +18,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAPERS = [
     ("bsq_0_green_jacobi_inversion.tex", "Paper 0 (Green's functions and Jacobi inversion)", "P0"),
+    ("bsq_0r_real_curves.tex", "Paper 0R (real solutions, Bernatska-Skrypnyk, ovals; split from Paper 0)", "P0R"),
     ("bsq_1_weyl_trace.tex", "Part I", "I"),
     ("bsq_2_floquet_three_point.tex", "Part II", "II"),
     ("bsq_3_ergodic_density_of_states.tex", "Part III", "III"),
     ("bsq_4_scattering_embedded.tex", "Part IV", "IV"),
     ("bsq_5_recovery_nonuniqueness.tex", "Part V", "V"),
     ("bsq_7_odd_order.tex", "Paper VII (operators of odd order)", "VII"),
+    ("bsq_8_one_channel.tex", "Paper VIII (one channel at third order)", "VIII"),
+    ("bsq_9_point_spectra.tex", "Paper IX (point spectra for integrable coefficients)", "IX"),
+    ("bsq_10_removing_singular_spectrum.tex", "Paper X (singular spectrum in odd order)", "X"),
+    ("bsq_11_prescribed_multiplicity.tex", "Paper XI (prescribed multiplicity)", "XI"),
+    ("bsq_12_cells_zero_energy.tex", "Paper XII (random cells and zero energy)", "XII"),
+    ("lead_1_unequal_channels.tex", "Lead paper 1 (unequal channels, self-contained)", "L1"),
     ("bsq_6_ballistic_transport.tex", "Paper VI (ballistic transport and velocity)", "VEL"),
 ]
 SHORT = {name: short for name, _, short in PAPERS}

@@ -1,7 +1,7 @@
 """The form B on plane waves: B(e^{ikx}, e^{ikx}) = -sigma'(k), minus the group velocity (remark after Theorem VII.2.4).
 
 For a formally symmetric H = sum_j h_j d^j with constant coefficients and symbol sigma(k) = sum_j h_j (ik)^j (real for real
-k), the Lagrange form of Lemma III.3.1(ii), B(f, g) = -i sum_j sum_{m<j} (-1)^m f^(j-1-m) (h_j conj g)^(m), gives on
+k), the Lagrange form of Lemma VII.2.1(ii), B(f, g) = -i sum_j sum_{m<j} (-1)^m f^(j-1-m) (h_j conj g)^(m), gives on
 plane waves B(e^{ikx}, e^{ik'x}) = -(sigma(k) - sigma(k'))/(k - k') e^{i(k-k')x}. So, at a real energy E with simple real
 roots k_1, ..., k_m of sigma = E, the plane waves are B-orthogonal, B(e^{ik_j x}, e^{ik_j x}) = -sigma'(k_j), and the
 other n - m solutions come in pairs e^{zeta x}, e^{-conj(zeta) x} (non-real roots k, conj k of sigma = E) that span planes
@@ -29,7 +29,7 @@ random.seed(3)
 
 
 def b_form(f, g, h):
-    """Lemma III.3.1(ii) with constant coefficients h[j]; g is conjugated (g has real exponent symbols here)."""
+    """Lemma VII.2.1(ii) with constant coefficients h[j]; g is conjugated (g has real exponent symbols here)."""
     gb = sp.conjugate(g)
     out = 0
     for j, hj in enumerate(h):

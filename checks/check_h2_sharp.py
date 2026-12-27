@@ -62,7 +62,7 @@ def main():
     assert count(sp.Poly(2-z, z), sp.Poly(z**4-3*z**2+2, z)) == 2
     # A = 2 in the quartic discussed in the comment. This checks only its ovals.
     assert count(sp.Poly(3, z), sp.Poly((z**2 - 2)**2, z)) == 2
-    # A smaller N=2 witness from the degree-five pair in Paper 0, Proposition 10.2.
+    # A smaller N=2 witness from the degree-five pair in Paper 0R, Proposition 3.2.
     b, c = 25*z + 66, 6*z + 85
     small_p = sp.Poly(3*z*b*c, z)
     base = z*b**3 + z**2*c**3

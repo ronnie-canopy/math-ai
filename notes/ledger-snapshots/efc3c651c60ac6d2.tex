@@ -1,0 +1,163 @@
+% bsq_7_odd_order.tex Theorem 5.8 thm:channelbeats
+There are real analytic cubic samplings with frequencies $\alpha=2\pi(1,\sqrt2)$,
+arbitrarily close to constants on a fixed strip, with purely absolutely continuous
+spectrum at every phase, for which the following holds. For every bounded open interval
+$I$ containing zero, put $P_I=\mathbf1_I(H)$. At every phase the operators
+\[
+ B_I(t)=P_I\left(\frac1t\int_0^t U_s^* A U_s\,ds\right)P_I
+\]
+stay at distance at least $c_0>0$ from the bounded operators commuting with the evolution,
+uniformly in $t>0$, phase and $I$. In particular they fail to converge in norm.
+At every phase they converge strongly
+and the spectrum has multiplicity three on a set of positive measure in every such $I$.
+In particular a bounded correction of position as in Theorem~\ref{thm:chiralcorrection}
+need not exist on the whole spectrum even at Diophantine frequencies.
+
+\emph{Choice of frequencies.} Put $\omega_l=l\cdot\alpha$.
+Choose $h_j\in\mathbb Z^2$ with $N_j=|h_j|_1$ increasing, $N_{j+1}>2N_j$, and
+\[
+ 5/2<\omega_{h_j}\uparrow\beta<27/10,\qquad
+ 0<\beta-\omega_{h_j}<e^{-N_j^2}.
+\]
+Indeed start inside the interval and add successively arbitrarily small positive
+elements of the dense frequency group, with increments decreasing at least geometrically
+and less than $e^{-N_j^2}/4$. The quadratic irrational gives
+$|\omega_l|\ge c/|l|_1$ for $l\ne0$, by multiplying by the conjugate.
+Also $|\omega_l-\pi|\ge c/(1+|l|_1)$ by doubling.
+
+Let $P(k)=k^3-ck+d$ have roots $a<b<e$ with sum zero and spacings
+$b-a=\beta$, $e-b=\pi$. Their three derivatives $P'$ are nonzero and distinct.
+For small $\varepsilon>0$ take
+\[
+ w(\theta)=C\left(1+2\sum_j t_j\cos(h_j\cdot\theta)\right),\qquad
+ t_j=\varepsilon e^{-N_j},\qquad \langle w^{1/3}\rangle=1 ,
+\]
+with $C>0$ the normalizing constant and brackets denoting torus mean.
+In the coordinate $s$ consider $w^{-1}P(D_s)$ on $L^2(w\,ds)$, where
+$w=w(\theta+\alpha s)$ and $D_s=-i\partial_s$.
+
+\emph{Return to the cubic operator.} Set $x'(s)=w^{1/3}$, $u(x(s))=x'(s)$.
+We can take $x=s+g(\theta+\alpha s)$ with $g$ analytic and small on a fixed strip,
+by division of the nonconstant modes by $i\omega_l$. The torus map
+$\theta\mapsto\theta+\alpha g(\theta)$ has an analytic inverse on a smaller fixed strip
+by contraction. Thus $u$ in the $x$ coordinate is sampled at $\theta+\alpha x$
+and tends to one in analytic norm. The unitary map $F\mapsto u(x)F(s(x))$ takes
+the weighted operator to $H$ with
+\[
+ q_1=(c+u_x^2-2uu_{xx})/u^2,\qquad p=-d/u^3,
+\]
+by the same differentiation as in the zero energy calculation above.
+Theorem~\ref{thm:qpac} applies with the first angle absorbed into the periodic
+variable, giving pure absolute continuity at every phase. Theorem~\ref{thm:oddphase}
+gives the asserted strong convergence, also after a spatial translation to restore the first angle. In the weighted space position differs
+from $s$ by the bounded smooth multiplier $g$. Thus the current is
+$w^{-1}P'(D_s)+i[w^{-1}P(D_s),g]$.
+
+\emph{Two approximate energies.} Write $h=h_j$, $N=N_j$, $t_j=\tau$.
+By the implicit function theorem choose $k$ near $a$ with
+\[
+ P(k)=P(k+\omega_h)=\lambda,\qquad
+ 0<|\lambda|\asymp\beta-\omega_h .
+\]
+Indeed the derivative of the difference in $k$ tends to $P'(a)-P'(b)$,
+and neither slope vanishes. Write $e_l(s)=e^{i l\cdot(\theta+\alpha s)}$.
+After removing the common carrier $e^{iks}$, the two modes $1,e_h$ have
+weight matrix $C\left(\begin{smallmatrix}1&\tau\\\tau&1\end{smallmatrix}\right)$
+in spatial mean. Put
+\[
+ v_\pm=1\pm e_h,\qquad E_\pm=\lambda/(C(1\pm\tau)),\qquad
+ \Delta=|E_+-E_-|\asymp|\lambda|\tau .
+\]
+For $|l|_1\le2N$, $l\ne0,h$, one has $|P(k+\omega_l)|\ge c_1/N$.
+Indeed the three root distances reduce, up to $O(e^{-N^2})$, to
+$|\omega_l|,|\omega_{l-h}|,|\omega_{l-h}-\pi|$, and at most one can be small.
+
+Let $w_j$ truncate $w$ after term $j$, retaining $C$. Add to $v_\pm$ the polynomial
+$z_\pm$ whose coefficients off $0,h$ are
+$E_\pm(w_jv_\pm)_l/P(k+\omega_l)$, with zero coefficients at $0,h$.
+Its Fourier $\ell^1$ norm is $O(N|\lambda|)$. In
+$(P(k+D_s)-E_\pm w)(v_\pm+z_\pm)$ only
+$-E_\pm((w-w_j)v_\pm+wz_\pm)$ remains. Its sup norm is
+$O(|\lambda|(t_{j+1}+N|\lambda|))=o(\Delta)$.
+Also $z_\pm$ tends to zero with its first three derivatives.
+
+Multiply the resulting waves by $L^{-1/2}\chi(s/L)$ with
+$\chi\in C_c^\infty$, $\|\chi\|_2=1$, and normalize in the weighted space.
+For each $j$ take $L$ sufficiently large that the cutoff residual is at most
+$\Delta/j$ and the norms and current pairings differ from their spatial means
+by at most $1/j$ before normalization. This is possible by trigonometric
+approximation. The unit vectors $f_\pm$ thus have residuals $o(\Delta)$ at $E_\pm$,
+while
+\[
+ (f_+,w^{-1}P'(D_s)f_-)_{L^2(w\,ds)}
+ \longrightarrow (P'(a)-P'(b))/(2C)\ne0 .
+\]
+Project onto the disjoint intervals of radii $\Delta/4$ around $E_\pm$, eventually
+inside $I$. The respective projections change the vectors by $o(1)$ in graph norm:
+the norm loss is bounded by the residual divided by $\Delta/4$, and applying the
+operator to the discarded part costs at most the residual plus $|E_\pm|$ times this loss.
+The extra commutator with $g$ contributes $O(\Delta)$ between the projected vectors.
+For fixed $t$ their evolutions differ from the vectors by $o(1)$ uniformly up to time $t$.
+Since the compressed current is bounded, the same nonzero limit therefore holds for
+$B_I(t)$. Every operator commuting with the evolution has zero matrix element between
+these disjoint spectral intervals. This proves the distance bound with
+$c_0=|P'(a)-P'(b)|/(2C)$. Any norm limit would commute with the evolution by
+translation of the averaging interval.
+
+\emph{Multiplicity near zero.} We give the small-divisor argument since the
+required measure estimate must hold on arbitrarily small intervals.
+For $E=\rho t$, $1\le t\le2$, $0<\rho\ll1$, the equation is
+$P(D_s)F=EwF$. In the free jet basis at $P(k)=E$ it has system matrix
+$D+R$, with $D=i\operatorname{diag}(k_1,k_2,k_3)$ and
+$R=O(\varepsilon\rho)$ in analytic norm including one $t$ derivative.
+Both matrices preserve infinitesimally the same constant diagonal signature
+form. Indeed the boundary form divided by $i$ is independent of the real
+multiplication term, the three free waves are orthogonal for it by distinct
+momenta, and their diagonal values are nonzero by nondegeneracy.
+Normalize their absolute values to one. The differences $k_i-k_j$ have
+$t$ derivatives of fixed sign and magnitude comparable to $\rho$, since
+the reciprocal slopes at zero are distinct.
+
+Here are details of the iteration. Use the sum of Fourier coefficient norms
+weighted by $e^{b|l|_1}$ at strip width $b$, including Lipschitz seminorms
+in $t$ on the retained set. At step $j\ge0$ write the diagonal entries as
+$i\kappa_i$, the remainder norm as $\rho u_j$. Exclude for $i\ne i'$ the sets
+\[
+ |\omega_l-\kappa_i+\kappa_{i'}|<
+ \rho\gamma 2^{-j}(1+|l|_1)^{-4}.
+\]
+As long as the total diagonal change has Lipschitz seminorm sufficiently
+small compared with $\rho$, the initial lower difference quotients persist.
+For each pair and mode the excluded set has diameter at most
+$C\gamma 2^{-j}(1+|l|_1)^{-4}$ by applying this bound to any two excluded points.
+Thus the removed length is at most $C\gamma 2^{-j}$, even on a closed
+retained set. Fix $\gamma$ small so the sum is below one.
+
+Write $R_0$ for the diagonal part of the mean. Solve
+$\partial_s X-[D,X]=R-R_0$ by Fourier division with zero mean diagonal.
+The solution is in the same Lie algebra by uniqueness and the symmetry
+of the divisors. For diagonal nonconstant modes use $|\omega_l|\ge c/|l|_1$.
+For the others the Lipschitz norm of the reciprocal divisor is bounded by
+$C4^j(1+|l|_1)^8/(\rho\gamma^2)$ since each $\kappa_i$ has Lipschitz
+seminorm $O(\rho)$. Losing strip width $b_0 2^{-j-2}$ from initial width
+$b_0$ therefore gives $\|X\|\le C_\gamma B^j u_j$ with $B=2^{10}$,
+since $\sup_{a\ge0}(1+a)^8 e^{-\delta a}=O(\delta^{-8})$ for $0<\delta\le1$.
+After the change by $e^X$, the coefficient is exactly
+\[
+ D+e^{-X}Re^X-\int_0^1 e^{-vX}(R-R_0)e^{vX}\,dv ,
+\]
+by differentiating $e^{-vX}(\partial_s-D)e^{vX}$ in $v$.
+In the weighted algebra each conjugation of $Y$ changes it by at most
+$(e^{2\|X\|}-1)\|Y\|$. Thus the remainder after subtracting $D+R_0$ satisfies
+$u_{j+1}\le C_\gamma B^j u_j^2$ while $\|X\|\le1$.
+Diagonal increments are imaginary by the signature symmetry and have Lipschitz
+seminorm at most $\rho u_j$. Increasing $C_\gamma$ if needed,
+$v_j=C_\gamma B^{j+1}u_j$ satisfies $v_{j+1}\le v_j^2$.
+For sufficiently small $\varepsilon$, $v_0$ is arbitrarily small uniformly in $\rho$.
+This closes both smallness assumptions and makes $\sum B^j u_j$ small.
+The products and inverses converge on width $b_0/2$ on the retained intersection
+of positive measure, with convergence of derivatives on smaller strips by Cauchy's estimate.
+The limiting constant system has imaginary diagonal, hence
+all transfers are bounded there. The bounded coordinate and jet changes
+preserve zero exponents. Taking a countable sequence $\rho\downarrow0$,
+Theorem~\ref{thm:strip} gives the claimed multiplicity.

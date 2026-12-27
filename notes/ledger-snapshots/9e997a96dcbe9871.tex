@@ -1,0 +1,51 @@
+% bsq_6_ballistic_transport.tex Lemma 9.3 lem:hullwaves
+At every phase and almost every $E\in Z$ the boundary values of the Weyl functions satisfy (J2), respectively (C2), and have positive
+imaginary parts, and the absolutely continuous part of $H_\omega$ is carried by $Z$. So the wave $\varphi_\omega(x)=\varphi_\omega(x,E)$ with
+$\varphi_\omega(0)>0$ is defined, with
+\[
+ W(\overline{\varphi_\omega},\varphi_\omega)=i,\qquad
+ G_\omega(x,y;E+i0)=i\,\overline{\varphi_\omega(\min(x,y))}\,\varphi_\omega(\max(x,y)) .
+\]
+Let $\omega_j\to\omega$, $\delta_j\ge0$, $\delta_j\to0$ and let $K\subset Z$ have finite measure. For all $x,y\in\Lambda$
+\[
+ \varphi_{\omega_j}(x)\to\varphi_\omega(x),\qquad G_{\omega_j}(x,y;E\pm i\delta_j)\to G_\omega(x,y;E\pm i0)\qquad\text{in measure on }K .
+\]
+On the line the convergence is uniform for $x,y$ in bounded sets, and it holds also for the derivatives $\varphi_{\omega_j}'$ and the one-sided derivatives of $G_{\omega_j}$ in $x$.
+
+\emph{The common support.} Write $m_\pm$ for the Weyl functions, $\tilde m_\pm$ in Section~\ref{sec:jacobi}. Let $S_\omega$ be the union of the sets
+$\{\operatorname{Im}m_+(E+i0,\omega)>0\}$ and $\{\operatorname{Im}m_-(E+i0,\omega)>0\}$. It carries the absolutely continuous part of $H_\omega$, and no set smaller by
+more than a null set does. By minimality any phase $\omega'$ is a limit of $T_{x_j}\omega$ with $x_j\to+\infty$, and the coefficients then converge
+locally uniformly. So $m_+(E+i0,\omega')=-\overline{m_-(E+i0,\omega')}$ for almost every $E$ in the first set, by Remling
+\cite[Theorem~1.4]{Re11}, \cite[Theorem~4.1]{Re07}, and by reflection also in the second. The function $m_++m_-$ has nonzero boundary values almost
+everywhere, so $\operatorname{Im}m_\pm(E+i0,\omega')>0$ for almost every $E\in S_\omega$. Hence $S_\omega\subset S_{\omega'}$ up to null sets, and by symmetry the two agree. For almost
+every phase $S_\omega=Z$ up to a null set, by (J1), (J2) and (J4), respectively (C1)--(C3). This proves the first assertion. The formulas for $\varphi_\omega$ follow as in
+Sections~\ref{sec:continuum} and~\ref{sec:jacobi}, where only this relation was used.
+
+\emph{Convergence.} For fixed $x$ the functions $G_{\omega_j}(x,x;z)$ converge locally uniformly in the upper half-plane, on the line because $m_\pm$
+do \cite[Lemma~4.2]{Re07}. Their boundary values on $Z$ are $i|\varphi_{\omega_j}(x)|^2$, and $\varphi_{\omega_j}(x)\ne0$ by the Wronskian. So
+Lemma~\ref{lem:herglotzlimit} applies, and it remains to recover the other quantities from the diagonal.
+
+On the lattice put $g_n=G(n,n;z)$ and $h_n=2a(n)G(n,n+1;z)-1$. The formula for $G$ in terms of $u_\pm$ and the resolvent equation at $n$ give
+\[
+ h_n^2=1+4a(n)^2g_ng_{n+1},\qquad h_n+h_{n-1}=2(z-b(n))g_n .
+\]
+At $\omega_j$ and $z=E+i\delta_j$ the squares $h_n^2$, $h_{n-1}^2$ and the sum $h_n+h_{n-1}$ converge in measure. The limit of the sum is not zero for $E\ne b(n)$, so the difference
+$h_n-h_{n-1}=(h_n^2-h_{n-1}^2)/(h_n+h_{n-1})$ converges too, and with it $h_n$. The difference equation then gives all $G(x,y)$, and
+$\varphi(0)=(\operatorname{Im}g_0)^{1/2}$, $\varphi(1)=-iG(0,1)/\varphi(0)$ at height zero give the waves.
+
+On the line let $c,s$ be the solutions with $(c,c')(0)=(1,0)$, $(s,s')(0)=(0,1)$. By \eqref{eq:greenc}
+\[
+ G(x,x;z)=c(x)^2\mathcal M_{11}+2c(x)s(x)\mathcal M_{12}+s(x)^2\mathcal M_{22},
+\]
+where $\mathcal M$ is the Weyl--Titchmarsh matrix
+\[
+ \mathcal M=\frac{-1}{m_++m_-}\begin{pmatrix}1&\frac12(m_+-m_-)\\\frac12(m_+-m_-)&-m_+m_-\end{pmatrix}.
+\]
+The values at $x=0,1,2$ determine $\mathcal M$: the determinant of this linear system is
+\[
+ 2s(1)s(2)\bigl(c(1)s(2)-s(1)c(2)\bigr) .
+\]
+This is an analytic function of $z$ that
+vanishes only at the Dirichlet eigenvalues of $H_\omega$ on $(0,1)$, $(0,2)$ and $(1,2)$. The functions $c,s$ converge with their derivatives, uniformly for $x$ and $z$ in compact sets. So
+$\mathcal M_{\omega_j}(E+i\delta_j)$ converges in measure, and so does $m_\pm(E+i\delta_j,\omega_j)$ since the limit of $\mathcal M_{11}$ is not zero. This gives the kernels, and at height zero
+$\varphi(0)=(\operatorname{Im}\mathcal M_{11})^{1/2}$, $\varphi'(0)=m_+\varphi(0)$ give the waves. Heights below the axis follow by conjugation.

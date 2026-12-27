@@ -1,0 +1,37 @@
+% bsq_2_floquet_three_point.tex Theorem 2.10 thm:perposition
+Let $q_1$ and $p$ be real, smooth and of period $1$. There is a bounded self-adjoint operator $K$ such that the linear motion, the two
+bounds and the last statement of Theorem~\ref{thm:pairvelocity} hold, where $\mathcal V$ acts on a Bloch wave as the multiplication by its group velocity $dE/dk$.
+
+Put $\hat f(k,x)=\sum_nf(x+n)e^{-ik(x+n)}$ and $\varkappa=k-i\partial$ on $L^2(\R/\mathbb Z)$. Then $X$ becomes $i\partial_k$, and $H$ and $A$ become
+\[
+ H_k=\varkappa^3+T_k,\quad T_k=-\tfrac12(q_1\varkappa+\varkappa q_1)-p,\qquad A_k=\partial_kH_k=3\varkappa^2-q_1 .
+\]
+Locally take analytic orthonormal eigenvectors $u_j(k)$ with eigenvalues $E_j(k)$.
+For a finite cluster use an analytic frame of the contour projection. Subtract the scalar trace average
+from the matrix in this frame and divide by the first nonvanishing power of $k-k_0$ to split the cluster
+at $k_0$, then iterate. No band is constant since a fixed energy admits at most three multipliers.
+Thus no two bands agree identically, as repeated multipliers occur at only finitely many real energies
+(Proposition~\ref{prop:persheets}(i)). For $j\ne l$ put
+\[
+ K_{lj}=-i\langle u_l,\partial_ku_j\rangle=\frac{-i\langle u_l,A_ku_j\rangle}{E_j-E_l},\qquad K_{jj}=0 .
+\]
+Use only the first expression at crossings. Differentiating orthonormality gives Hermiticity.
+The quotient follows by differentiating the eigenvalue equation away from crossings, where the
+operator is independent of phases and labels. In analytic frames the entries extend continuously.
+Thus $i[H_k,K]=\mathcal V-A_k$ in matrix elements, with $\mathcal V$ diagonal of entries
+$E_j'=\langle u_j,A_ku_j\rangle$.
+
+For $|n|$ large there is one eigenvalue $E=\varkappa_n^3+O(|\varkappa_n|)$ with $\varkappa_n=k+2\pi n$, and the finitely many others are bounded. Label the
+eigenvalues accordingly. Indeed on circles of radius $\delta |n|^2$ about $\varkappa_n^3$ with small fixed $\delta$,
+$\|T_k(\varkappa^3-z)^{-1}\|\le C\sup_l (1+|l|)/|\varkappa_l^3-z|=O(|n|^{-1})$ uniformly in $k$.
+Homotopy gives rank one and the same estimate excludes large real energies outside intervals
+of radius $C'(1+|n|)$ for large $C'$. Put $w_j=1+\varkappa_j^2$ for the first kind and $w_j=1$ for the others. If one of $j\ne l$ is large, then $|E_j-E_l|\ge c\,(w_j+w_l)$. Moreover
+$\|\varkappa^2u_j\|\le Cw_j$, and $[\varkappa^2,H_k]=[\varkappa^2,T_k]$ has order two. So
+\[
+ |\langle u_l,\varkappa^2u_j\rangle|=\frac{|\langle u_l,[\varkappa^2,T_k]u_j\rangle|}{|E_j-E_l|}\le\frac{Cw_j}{|E_j-E_l|}\le C',\qquad
+ |K_{lj}|\le\frac{C''}{w_j+w_l} .
+\]
+These entries are square summable, uniformly in $k$. For the finitely many remaining pairs $\langle u_l,\partial_ku_j\rangle$ is continuous in $k$, also where $E_j=E_l$.
+A finite cover of the momentum interval gives uniform bounds. By elliptic interpolation
+$|E_j'|\le C(1+|E_j|)^{2/3}$, so spectral truncation gives the commutator identity as a form on
+$D(H)$. Integrate and apply the argument from \eqref{eq:pairint} on.

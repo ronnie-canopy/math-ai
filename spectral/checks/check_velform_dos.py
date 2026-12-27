@@ -1,4 +1,4 @@
-"""III.4.6 (cor:velformdos). Density of states under a nonnegative velocity form.
+"""III.3.6 (cor:velformdos). Density of states under a nonnegative velocity form.
 
 Tests:
 1. Exact (sympy, jets): with w > 0, a = w'/w, g = -3w''/w - q_1, Y = |u|^2,

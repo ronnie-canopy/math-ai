@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which site would you read first?</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.5 system-ui;color:#123641;background:#f6f4ed;margin:5vh auto;padding:0 5%;max-width:940px}
+h1{font:normal clamp(30px,5vw,50px)/1.1 Georgia;margin:15px 0}small{letter-spacing:.13em;color:#13675d;font-weight:bold}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #98b2ad;border-radius:8px;padding:.35em .65em;cursor:pointer}
+nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#path{display:flex;justify-content:space-between;position:relative;margin:28px 0}
+#path:before{content:"";position:absolute;left:4%;right:4%;height:3px;background:#9eb6ae;top:50%;z-index:-1}
+#path button{width:min(10%,66px);padding:0;aspect-ratio:1;border-radius:50%;font-weight:bold}
+#path button:disabled{color:white;background:#13675d;cursor:default}
+article{background:#123641;color:white;padding:20px;border-radius:14px}strong{color:#f2ca86;font-size:30px}
+#bars{display:grid;gap:6px;margin:15px 0}.bar{background:#d6e4de;border-left:5px solid #13675d;white-space:nowrap;padding:3px 8px;min-width:1px}
+footer{border-top:1px solid #abc2be;padding:12px 0;font-size:14px}a{color:#13675d}
+</style>
+<small>INVERSE SPECTRAL THEORY · PATH MODEL</small>
+<h1>Which site would you read first?</h1>
+<p>Fix the marked Green function and one half of its zeros. Each white site is a possible diagonal reading. Select sites to see how many boundary orders remain.</p>
+<nav><label>Positions <select id="size"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<button id="undo">Undo</button><button id="reset">Reset</button><button id="demo">Try the greedy trap</button></nav>
+<div id="path"></div>
+<article aria-live="polite"><strong id="left"></strong> orders remain <div id="info"></div><div id="sequence"></div></article>
+<h3>Information gained at each site</h3><div id="bars"></div>
+<p id="tip"></p>
+<footer>This illustrates the proposed generic path rule. The product of factorials of the white run lengths counts surviving orders. The bars measure bits under a uniform prior. <a href="span-entropy.md">Read the proof draft</a></footer>
+<script>
+const el=id=>document.getElementById(id), fact=n=>n<2?1:n*fact(n-1)
+let order=[]
+function remaining(n,seen){let p=1,g=0;for(let i=1;i<=n;i++){if(seen.includes(i)){p*=fact(g);g=0}else g++}return p*fact(g)}
+function draw(){
+ const n=+el('size').value, gains=Array(n).fill(0), total=fact(n), seen=[]
+ let count=total
+ for(const i of order){seen.push(i);let next=remaining(n,seen);gains[i-1]=Math.log2(count/next);count=next}
+ el('path').replaceChildren();el('bars').replaceChildren()
+ for(let i=1;i<=n;i++){
+ const b=document.createElement('button');b.textContent=i;b.disabled=seen.includes(i);b.onclick=()=>{order.push(i);draw()};el('path').append(b)
+ const row=document.createElement('div');row.className='bar';row.style.width=(100*gains[i-1]/Math.log2(total))+'%'
+ row.textContent='Site '+i+' · '+(b.disabled?gains[i-1].toFixed(3)+' bits':'unread');el('bars').append(row)}
+ el('left').textContent=count
+ el('info').textContent=Math.log2(total/count).toFixed(3)+' bits gained out of '+Math.log2(total).toFixed(3)
+ el('sequence').textContent=seen.length?'Reading order  '+seen.join(' → '):'No sites read yet'
+ el('tip').textContent=n===5?'Try 3 first. No second site will finish the job. Reset and try 2 then 4.':'There are '+total+' possible reading orders and '+fact(2*n)/fact(n)/fact(n+1)+' distinct final gain vectors. Read every site to complete one vector.'
+}
+el('reset').onclick=el('size').onchange=()=>{order=[];draw()}
+el('undo').onclick=()=>{order.pop();draw()}
+el('demo').onclick=()=>{el('size').value='5';order=[3];draw()}
+draw()
+</script></html>

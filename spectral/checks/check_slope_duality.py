@@ -1,4 +1,4 @@
-"""Independent test (Claude, 2026-12-19, review #30) of Theorem VII.3.8 (thm:strip), slope part, for a periodic
+"""Independent test (Claude, 2026-12-19, review #30) of Theorem VII.4.8 (thm:strip), slope part, for a periodic
 third-order H of period 1 (q_1 = 0.7 + 0.5 cos 2 pi x, p = 0.4 sin 2 pi x - 0.3; no closed form).
 
 Tests: the conjugate duality T_j(conj lam) = T_{3-j}(lam) of the partial sums of exponents at lam = E + 0.03i; and

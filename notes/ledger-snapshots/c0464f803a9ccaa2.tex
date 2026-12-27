@@ -1,0 +1,38 @@
+% bsq_7_odd_order.tex Theorem 7.6 thm:multeven
+\begin{enumerate}
+\item[(i)] For almost every $\lambda$ the multiplicity of the spectrum at $\lambda$ is $m_H(\lambda)$. Up to finitely many points $m_H$ is a step function with even values between $0$ and $n$. It is $0$ near $-\infty$
+and $2$ near $+\infty$, and
+\[
+ \operatorname{Var}m_H\le4g+2(n-1),\qquad G(m_H)\le g .
+\]
+\item[(ii)] Let $m$ be any step function with finitely many jumps, even values between $0$ and $n$, the value $0$ near $-\infty$ and $2$ near $+\infty$. There is an $H$ with $m_H=m$ outside a finite set, of genus
+\[
+ \max\Bigl(G(m),\ \tfrac14\operatorname{Var}m-\tfrac{n-1}2\Bigr).
+\]
+By (i) this is the least possible genus.
+\end{enumerate}
+
+(i) The proofs of Lemma~\ref{lem:odd} and Theorem~\ref{thm:acodd} hold for $n=2k$ with $p_+=p_-=k$, except that the rank $n-\dim V_0-\dim U_0$ can now be zero. So the proof of
+Theorem~\ref{thm:multfunction}(i) gives the multiplicity and the bound for the variation. Near $P_\infty$ we have $\kappa^n=\lambda$ with $\kappa\circ\tau=\bar\kappa$, so there are no real points over large negative $\lambda$ and two over
+large positive $\lambda$. Every arc of $\mathcal K_\R$ has points over a set of positive measure, so there are no points of $\mathcal K_\R$ over the open intervals on which $m_H=0$. The $G$ bounded ones
+separate $G+1$ bands, and over each band there are points of $\mathcal K_\R$. Hence $\mathcal K_\R$ has at least $G+1$ components, and by Harnack's inequality at most $g+1$.
+
+(ii) Only the gluing is different from the proof of Theorem~\ref{thm:multfunction}(ii). Let $m=n-2r_j$ on the intervals of constancy $I_0,\dots,I_M$, so $r_0=k$ and $r_M=k-1$. The intervals
+with $r_j=k$ are $I_0$ and the $G$ gaps. After each of them comes a band, a maximal block of intervals with $r_j<k$. Let $D_i$ be the total decrease of $r$ from the gap before the $i$th band
+to the end of this band, for $i=1,\dots,G+1$, and $D=\sum D_i$. The total increase is $D-1$. So $\operatorname{Var}m=4D-2$, and the genus to be reached is $\max(G,D-k)$.
+
+If $D<k+G$, then $r>0$ everywhere, since a band with $r=0$ would have $D_i\ge k$, and the others have $D_i\ge1$. In this case choose $k+G-D$ points in $I_1$, regard each as an interval with $r=r_1-1$, and include them in
+the list. This raises $D$ to $k+G$ and does not change $m$. In every case we now have $\sum(D_i-1)\ge k-1$, and we choose integers $0\le s_i\le D_i-1$ with $\sum s_i=k-1$.
+
+We glue $n$ copies $a_1,\dots,a_k,b_1,\dots,b_k$ of the closed upper half plane to $n$ copies of the lower one, with $r_j$ disjoint pairs $\{a,b\}$ over $I_j$. Over $I_0$ the pairs are $\{a_i,b_i\}$. If the pairs
+before a band are $\{a_i,b_{\pi(i)}\}$, we choose a cycle $c$ of $s+1$ indices, where $s=s_i$ belongs to the band, and arrange that the pairs after it are $\{a_i,b_{\pi(c(i))}\}$, with one of them missing after the last band. Let the cycle be
+$x_0\mapsto x_1\mapsto\dots\mapsto x_s\mapsto x_0$. When $r$ decreases, dissolve first the old pairs of $a_{x_s},a_{x_{s-1}},\dots,a_{x_0}$, in this order, and when they are all gone, any pairs. The band has $D_i\ge s+1$
+dissolutions, so this happens. When $r$ increases, form new pairs $\{a_i,b_{\pi(c(i))}\}$ whose members are free, first those with the $a_i$ freed last. There are enough of them: when the old pairs of $a_{x_t},\dots,a_{x_s}$ are gone and others remain, the new
+pairs of $a_{x_t},\dots,a_{x_{s-1}}$ can be formed, and inside the band one pair is always missing. When all old pairs of the cycle are gone, there is no restriction. For $s=0$ the pairs are formed again as they were.
+
+Each step gives as many simple ramification points as pairs change. If points were added, then $\sum(D_i-1)=k-1$ and $s_i=D_i-1$, so every dissolution removes an old pair of a cycle. At an added point this is the pair of $a_{x_t}$ with some $t<s$, because
+$a_{x_s}$ was freed at the beginning of the band, and the new pair of $a_{x_t}$ is formed at once. The two pairs have one member in common, which gives one point of index three. So the total ramification over $\C$ is $2D-1$. Choose the cycles so that each has exactly one index
+in common with the union of the earlier ones. Then their product is a cycle of all $k$ indices. So the pairs over $I_0$ together with those over $I_M$ and the missing one form a closed path through all $n$ copies, and without the missing one
+a path. As before the monodromy at infinity is an $n$-cycle, and by the formula of Riemann and Hurwitz the genus is $\frac12(2D-1-(n-1))=D-k$. This is the number in (ii).
+
+The rest of the proof of Theorem~\ref{thm:multfunction}(ii) applies. The sign of $\kappa$ is chosen so that $\mathcal K^+$ is the side $\operatorname{Im}\kappa<0$.

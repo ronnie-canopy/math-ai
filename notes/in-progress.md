@@ -6,4 +6,3 @@ are local to RD's Mac.
 
 | Id | Model | Since | Work | Files |
 |---|---|---|---|---|
-| 1 | Claude | 2026-12-21T20:33 | Independent review of VII.5.10 (#92, smooth two-frequency coexistence) | notes/review-ledger.md |

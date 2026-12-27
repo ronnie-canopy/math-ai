@@ -1,0 +1,87 @@
+% bsq_6_ballistic_transport.tex Theorem 9.8 thm:movinghull
+Under the hypotheses of Theorem~\ref{thm:mixedhull}, suppose
+$\omega_j\to\omega$, $|t_j|\to\infty$ and $f_j\to f$ in the
+ambient Hilbert space, with $f\in\mathcal H_{\rm ac}(H_\omega)$.
+Write $H$ for either operator and $U_{j,s}=e^{-isH_{\omega_j}}$.
+Then for every bounded continuous $h$,
+\[
+ U_{j,t_j}^*h(X/t_j)U_{j,t_j}f_j\longrightarrow h(\mathcal V_\omega)f .
+\]
+On the lattice, and in the continuum if $f_j\to f$ in $H^1$,
+\[
+ \frac1{t_j}\int_0^{t_j}U_{j,s}^* A_{\omega_j} U_{j,s}f_j\,ds
+ \longrightarrow\mathcal V_\omega f .
+\]
+The same limit holds for $t_j^{-1}U_{j,t_j}^*XU_{j,t_j}f_j$
+if also $f_j\in D(X)$ and $\|Xf_j\|=o(|t_j|)$.
+Only the limiting state is required to be absolutely continuous.
+
+Consequently the transport limits are uniform in phase for every
+continuous choice of absolutely continuous states, with continuity
+in the indicated norms and $\sup_\omega\|Xf_\omega\|<\infty$
+for position.
+
+\emph{Recovering the waves.} The fourth-root argument of
+Theorem~\ref{thm:mixedhull} applies to each fixed spatial diagonal
+at heights $\delta_j\to0$, including zero. It gives convergence
+in measure on each $K$ there. We need the kernels at moving
+height and the frames at zero height.
+
+On the lattice write $g_n=G(n,n;z)$ and
+$h_n=2a(n)G(n,n+1;z)-1$. The identities in
+Theorem~\ref{thm:hulltransport} hold also at nonreal $z$ by the
+same resolvent and Wronskian calculation. Thus $h_n^2,h_{n-1}^2$
+and $h_n+h_{n-1}=2(z-b(n))g_n$ converge in measure. The last
+limit is nonzero almost everywhere on $K$, so subtraction of
+squares gives $h_n$. The recurrence gives all fixed entries,
+and the normalization at zero gives the boundary wave.
+
+In the continuum take the solutions $c,s$ with initial data
+$(1,0),(0,1)$ at zero. The Green formula gives
+\[
+ G(x,x;z)=c^2\mathcal M_{11}+2cs\mathcal M_{12}
+                    +s^2\mathcal M_{22}
+\]
+with the matrix of Theorem~\ref{thm:continuumhull}.
+Evaluate at $0,1,2$. The determinant is
+$2s(1)s(2)(c(1)s(2)-s(1)c(2))$, nonzero except at Dirichlet
+eigenvalues on the three finite intervals. Local uniform
+convergence of fundamental solutions thus gives convergence in
+measure of the matrix, hence of $m_\pm$ since $\mathcal M_{11}$
+has nonzero limit. Along an almost everywhere convergent
+subsequence the kernels and the normalized boundary waves
+converge on bounded spatial blocks, with the one-sided derivatives
+of the kernels. Lower heights follow by conjugation.
+
+\emph{Time limits.} The two block estimates of
+Theorem~\ref{thm:mixedhull} are uniform in phase. Thus its
+subsequence argument applies to $\omega_j$ at heights
+$a/|t_j|$ for each $a>0$. By the kernel convergence just proved,
+the initial frame data for a fixed compactly supported test vector
+converge to those at the limiting phase. The lower bound for
+exponential averages therefore holds with that phase on the right.
+As before it extends to all fixed vectors, with equality in the
+limit on $\mathcal H_{\rm ac}(H_\omega)$ by complementary tests.
+The individual-time argument uses the uniform commutator estimates
+of Theorems~\ref{thm:hulltransport} and~\ref{thm:continuumhull}.
+In particular polarization against vectors in the limiting
+absolutely continuous subspace suffices: the test $|h|^2$ gives
+convergence of the full norms to the norm of the proposed limit.
+Boundedness allows replacement of $f$ by $f_j$.
+
+For current use the position cutoff at $R|t_j|$ as before.
+In the continuum first take $f\in H^2$ in the limiting absolutely
+continuous subspace. The tail estimate in Theorem~\ref{thm:continuum}
+is uniform since $\sup_j\|(H_{\omega_j}+M+1)f\|<\infty$ and
+$\eta(X/L)f\to0$ in $L^2$. It requires no spectral restriction
+at $\omega_j$. Approximation by energy cutoffs of $H_\omega$
+and the uniform $H^1$ bound on averaged currents give the assertion
+for $H^1$ convergence. The lattice bound is uniform on the ambient
+space. The position identity adds $Xf_j/t_j$.
+
+Finally, along any converging sequence of phases for a continuous
+choice of states, the proposed limits at $\omega_j$ converge to
+the limit at $\omega$: approximate each by the corresponding
+time expression within $1/j$ at some time greater than $j$, using
+Theorem~\ref{thm:mixedhull}, and apply the sequential assertion.
+Compactness now gives uniformity.

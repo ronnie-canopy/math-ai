@@ -15,7 +15,9 @@
 # all .aux files exist, and then compiled again in full.
 set -e
 repo=$(cd "$(dirname "$0")/.." && pwd)
-build="$repo/tools/_build"
+# Two builds at the same time must not share a folder (one reads the .aux files the other is rewriting):
+#   BSQ_BUILD=/some/empty/folder sh tools/build_pdf.sh NAME
+build="${BSQ_BUILD:-$repo/tools/_build}"
 suffix=""
 pretex='\def\nostatus{}'
 if [ "$1" = "--no-status" ]; then

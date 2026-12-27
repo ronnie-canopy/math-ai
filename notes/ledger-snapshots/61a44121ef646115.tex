@@ -1,0 +1,59 @@
+% bsq_7_odd_order.tex Theorem 2.19 thm:oddbudgets
+Let $H=i\partial^n+r_0+i(g_0\partial+\partial g_0)$, $n=2k+1\ge3$, with $r_0,g_0$ real, smooth, bounded with all derivatives, and integrable. Put $Q=\|g_0\|_1$, $P=\|r_0\|_1$, and $\kappa_E=|E|^{1/n}$.
+\begin{enumerate}
+\item[(i)] There is a constant $C_n$ such that for the nonzero eigenvalues, with their multiplicities,
+\begin{equation}\label{eq:oddbudgets}
+ \sum_E\min\Bigl\{\frac{\kappa_E^{\,n-2}}Q,\ \frac{|E|^{(n-2)/(n-1)}}{Q^{1/(n-1)}P^{(n-2)/(n-1)}}\Bigr\}\le C_n .
+\end{equation}
+If $P=0$, omit the second entry. If $Q=0$, there are no eigenvalues.
+\item[(ii)] Let $Q,P>0$. There is a constant $c_n>0$ such that every set $\mathcal S\subset\R$ with multiplicities from $1$ to $k$, for which $\kappa_E\le P/Q$ for all $E\in\mathcal S$ and the sum in \eqref{eq:oddbudgets} is at most $c_n$, is the point spectrum of $H$ with these multiplicities for some $r_0,g_0$ with $\|g_0\|_1\le Q$, $\|r_0\|_1\le P$.
+\item[(iii)] The condition $\kappa_E\le P/Q$ can be omitted, if the multiplicity one is prescribed where it fails. For every odd $n$ a smooth compactly supported even $g_0$ alone can produce simple eigenvalues $\pm1$.
+\end{enumerate}
+
+(i) Suppose first $Q=0$. Then the flux identity below, with $\lambda=1$, gives $\int|u^{(k)}|^2=0$. Let $Q>0$ and $W=|g_0|+|r_0|$. We show, without a smallness condition,
+\begin{equation}\label{eq:oddonescale}
+ \sum_{|E|\ge1}\kappa_E^{\,n-2}+\sum_{|E|<1}|E|^{(n-2)/(n-1)}\le C\int W .
+\end{equation}
+By dilation, for each $s>0$ the same sums with $\kappa_E/s$ for $\kappa_E$, divided at $\kappa_E=s$, are at most $C(Qs^{-(n-2)}+Ps^{-(n-1)})$. Take $s=P/Q$ and multiply by $P^{n-2}/Q^{n-1}$. For $P=0$ multiply by $s^{n-2}$ and let $s\to0$.
+
+For $n=3$, \eqref{eq:oddonescale} is \eqref{IV-eq:costbound} of Part~IV up to the constant. Let $n\ge5$, and define $l$, $\lambda$, $\phi$, $A$, $B$ and the partitions as in the proof of Theorem~\ref{thm:oddeigen}. Now $l$ can be small. Smallness of $\int W$ was used there only for $|E|<1$, $l\ge9$ and \eqref{eq:localjet}. Exponential decay for $E\ne0$ holds without it. In the flux identity the commutator of $\phi$ with the coefficients is $2ig_0\lambda$, up to the sign. So instead of the terms estimated by \eqref{eq:localjet} we have
+\[
+ 2\int\lambda|g_0||u|^2\le C\sum_I|I|^{-(n-3)}\sup_I|u|^2 .
+\]
+The estimates $A\le CB$ and $A+B\le C\int W$ follow as before.
+
+Put $\varrho=\min(|E|^{1/n},|E|^{1/(n-1)})$, so that the terms of \eqref{eq:oddonescale} are $\varrho^{\,n-2}$. If $\varrho|I|<G$, then $\varrho^{\,n-2}\le C_Gl^{-(n-2)}$ on $I$. Otherwise divide $I$ into equal intervals $J$ of length $h$ with $G\le\varrho h<2G$, and dilate $J$ to $[0,1]$. The energy there and the $L^1$ norms $q$ of $g_0$ and $p$ of $r_0$ satisfy
+\[
+ e=|E|h^n\ge G^{n-1}\max(1,h),\qquad q=h^{n-2}\int_J|g_0|\le C,\qquad p=h^{n-1}\int_J|r_0|\le Ch,
+\]
+because $h\le l$ and $\int_JW\le Cl^{-(n-2)}$. Suppose $\|u^{(k)}\|\le c\|u\|$ on $[0,1]$ with small $c$. Then $|u|,|u'|\le C\|u\|$ by interpolation, since $k\ge2$. Testing the equation with $b$ as before gives $e\le C(1+q+p)\le C'\max(1,h)$, which is false for large $G$. So \eqref{eq:oddoscillate} holds, and $\varrho^{\,n-2}\int_I|u|^2\le C\int_Il|u^{(k)}|^2$, as $\varrho^{\,n-2}h^{2k}=(\varrho h)^{n-2}h\le Cl$. Summation gives \eqref{eq:oddonescale}.
+
+(ii) Put $s=P/Q$ and let $\theta$ be the term of $E\ne0$ in \eqref{eq:oddbudgets}. In the small blocks of Theorem~\ref{thm:oddmultiplicity}(ii) any length $L\ge C/\kappa_E$ can take the place of $|E|^{-1/(n-1)}$. The costs are at most $CL^{-(n-2)}$ in $g_0$ and $C(|E|L+L^{-(n-1)})\le C|E|L$ in $r_0$. Choose $L$ with $L^{-(n-2)}=\theta Q$. Then $|E|L=\theta P$ and $\kappa_EL=(s/\kappa_E)^{1/(n-1)}$. Use transition widths $1/s$ in $x$ instead of one. In $y=x/L$ these widths are $(\kappa_E L)^{-n}$, so in layer coordinates the drift tends to zero and the energy term stays bounded with a fixed shape, just as in the small blocks above. For fixed budgets the widths in $x$ are independent of $E$. This is admissible for $\kappa_E\le cs$ with $c$ small. For $cs<\kappa_E\le s$ dilate fixed blocks at the energies $\pm1$, one for each multiplicity. Their costs are at most $C\kappa_E^{\,n-2}\le C\theta Q$ and $C\kappa_E^{\,n-1}\le C\theta P$. A start with an eigenvalue at zero can be dilated to have small norms. All changes in the joining proofs can be made as small as we like, so for small $c_n$ they fit into the budgets.
+
+(iii) It remains to produce a simple eigenvalue at $1$ with $r_0=0$ and $g_0$ even and compactly supported. Conjugation then gives $-1$. Put $D=-i\partial$, $\sigma=(-1)^{k+1}$ and $g_0=\sigma A/2$. Thus
+\[
+ \sigma H=D^n-(DA+AD)/2.
+\]
+Consider $\sigma Hu=u$. Take $A=R^{n-1}$ on $[-L,L]$ and zero outside. Use the jet of powers of $D$ through $n-1$, subtracting $Au/2$ from its last entry, so the jet is continuous at each jump. The interior momenta solve $q^n-Aq=1$. For large $R$ there are three real roots $q_1<q_2<q_3$ and $k-1$ conjugate pairs. Indeed $q/R$ solves $z^n-z=R^{-n}$ and the limiting roots are simple. In particular $q_2\sim-1/A$, and $q_1,q_3$ are asymptotic to $-R,R$.
+
+\emph{The left interface.} For the $k$ exterior momenta $p^n=1$, $\operatorname{Im}p<0$, expand their jets at $-L$ in the interior basis. The coefficient in row $q$ and column $p$ is
+\[
+             \frac{A(q+p)}{2(q-p)(nq^{n-1}-A)} .
+\]
+Indeed the dual row before normalization is
+$(q^{n-1}-A/2,q^{n-2},\ldots,q,1)$ by the geometric sum. Every $k$ rows are independent. Otherwise
+$\sum_p a_p(z+p)/(z-p)$ vanishes at the selected roots for some nonzero vector $a$. Its numerator over $\prod_p(z-p)$ is nonzero by residues, of degree at most $k$, with leading coefficient $\sum a_p$ in degree $k$ and constant term $-(\sum a_p)\prod(-p)$. Thus the product of the selected roots has modulus one. But this modulus tends to infinity if $q_2$ is absent and to zero otherwise.
+
+\emph{Matching at the center.} A real center jet gives the desired continuation by $\overline{u(-x)}$. Write $c_q$ for the coefficients at $-L$. Choose as coordinates the $k-1$ growing coefficients ($\operatorname{Im}q<0$) and $c_{q_2}$. Set $c_{q_2}=1$, allowing an overall phase $e^{-iq_2 L}$. The conditions on the nonreal pairs are
+\[
+ c_q=e^{-2i(q-q_2)L}\overline{c_{\bar q}},\qquad \operatorname{Im}q<0 .
+\]
+The right side is real affine in the growing coefficients with exponentially small norm and constant term. Thus they are uniquely determined and exponentially small, also with first derivatives in $L,R$ on compact subintervals of the large $R$ range. The remaining two conditions are
+\[
+ (q_j-q_2)L+\arg c_{q_j}\in\pi\mathbb Z,\qquad j=1,3.
+\]
+Here $c_{q_j}$ tend with first derivatives to smooth nonzero functions of $R$, by independence of the rows with $q_j$ in place of $q_2$. Take local smooth arguments.
+
+Write $\omega=(q_1-q_2,q_3-q_2)$. Choose $R_0$ large with $\omega,\omega'$ independent there. Their component ratio tends to $-1$ but is never $-1$ for large $R$, since $q_1>-R$, $q_3>R$ and $q_2<0$. Set $L=T+s$, $R=R_0+t/T$. After subtracting $T\omega(R_0)$ the two phases converge in $C^1$ on bounded sets to an affine map with columns $\omega(R_0),\omega'(R_0)$. Along a sequence $T\to\infty$ the nearest lattice point of $\pi\mathbb Z^2$ minus $T\omega(R_0)$ converges. Inverting the limiting map and using persistence of a simple zero gives exact matches with invertible derivative. The eigenvalue is simple: among solutions fixed by conjugate reflection the real middle amplitude determines all the others by the same contraction. These solutions span the eigenspace over $\C$ by taking real and imaginary parts with respect to this involution.
+
+Smooth both jumps symmetrically in layers of width tending to zero. In layer coordinates the modified jet has bounded generator times the width, also after differentiation in $R$, and the intervening lengths vary smoothly in $L$. The matching therefore persists in $C^1$. We can likewise insert an arbitrarily small regular $r_0$ of Theorem~\ref{thm:oddtransfer}(i) on a free interval to the left and its reflection on the right, with a further adjustment of $L,R$. Dilation to $E$ costs $C\kappa_E^{n-2}=C\theta Q$ in $g_0$ and arbitrarily little in $r_0$. Remove other levels while fixing the transfer at $E$, as before. Only finitely many levels have $\kappa_E>s$.

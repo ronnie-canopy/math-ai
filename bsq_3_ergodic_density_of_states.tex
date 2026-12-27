@@ -10,6 +10,7 @@
 \externaldocument[IV-]{bsq_4_scattering_embedded}
 \externaldocument[V-]{bsq_5_recovery_nonuniqueness}
 \externaldocument[VII-]{bsq_7_odd_order}
+\externaldocument[XII-]{bsq_12_cells_zero_energy}
 \setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -37,124 +38,71 @@
 \begin{document}
 
 \begin{abstract}
-Let $H=iL_3$, where $L_3=\partial^3+q_1\partial+\frac12q_{1,x}+q_0$ is the Lax operator of the Boussinesq hierarchy,
-with $q_1$ real and $q_0=ip$ purely imaginary. For ergodic coefficients we prove a Thouless formula at every real energy,
-with Lyapunov exponents $\gamma$, $0$, $-\gamma$. The operator is reflectionless almost everywhere on
-$\{\gamma=0\}$. If this set has positive measure the coefficients are deterministic. The absolutely continuous
-spectrum is $\R$, of multiplicity three almost everywhere on $\{\gamma=0\}$ and one almost everywhere on $\{\gamma>0\}$.
-At each fixed energy with $\gamma>0$ the local spectral mass of shrinking intervals almost surely
-has an expansion to every order.
-For independent cells with linearly independent smooth compactly supported profiles we prove almost sure pure absolute continuity when
-the common compactly supported amplitude law has a positive component dominated by a product of measures giving intervals of length $h$ mass
-$O(h^\theta)$, $\theta>1/2$. One amplitude per cell with the middle-thirds Cantor law suffices.
-For $p=0$ and a nonzero nonnegative profile in $q_1$ with a bounded, compactly supported
-amplitude density, we characterize when the boundary Green function at zero
-has an inverse square root tail and the density of states measure satisfies
-$\nu((-h,h))\sim 2K\sqrt h$ with $K>0$. Both hold exactly when some finite
-product of allowed second-order cell transfers is elliptic. Otherwise
-the symmetric density of states at zero is finite and positive.
-If $-3\partial^2-q_1\ge0$, in particular if $q_1\le0$, the density of states measure of any interval of length $2h$ is $O(h^{1/3})$.
-With $q_1=0$ we construct smooth ergodic examples with positive Lyapunov exponent
-everywhere and mass asymptotic to a positive multiple of $h^{1/3}/\log(1/h)$
-at prescribed energies. Whenever $-3\partial^2-q_1\ge0$ the averaged density satisfies an $A_1$
-inequality and exists at every energy, allowing infinity. The possible sets
-of infinite density are exactly the bounded $G_\delta$ sets polar for
-$|x-y|^{-2/3}$. Their sharp Hausdorff dimension bound is $2/3$.
-We characterize which sets of local unboundedness can accompany each of them.
-Operators of odd order, with deterministic and with ergodic coefficients, are the subject of a separate paper.
+For the ergodic Boussinesq operator $H=i(\partial^3+q_1\partial+\tfrac12q_{1,x})-p$
+with real coefficients $q_1,p$, the Lyapunov exponents are $\gamma,0,-\gamma$.
+The absolutely continuous spectrum fills the real line. Its multiplicity is one almost
+everywhere on $\{\gamma>0\}$ and three almost everywhere on $\{\gamma=0\}$.
+We prove a Thouless formula at every real energy and a reflectionless identity almost
+everywhere on the zero set of $\gamma$.
+
+If $-3\partial^2-q_1\ge0$, the density of states measure of an interval of length $2h$
+is $O(h^{1/3})$. The averaged density satisfies an $A_1$ inequality and exists at every
+energy, allowing infinity. Its possible sets of infinite values are precisely the bounded
+$G_\delta$ sets polar for $|x-y|^{-2/3}$. The Hausdorff dimension bound $2/3$ is sharp.
+Under a strictly positive lower bound on $-3\partial^2-q_1$ the density is analytic.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-This paper continues Parts I and II \cite{PartI,PartII}, which treat the self-adjoint operator $H=iL_3$ on $L^2(\R)$, with
+For a one-dimensional ergodic Schr\"odinger operator a positive Lyapunov exponent
+excludes absolutely continuous spectrum at almost every such energy. What changes
+for the self-adjoint third-order operator
 \[
-L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad q_1\ \text{real},\quad q_0=ip,\ p\ \text{real},
+ H=iL_3,\qquad L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad
+ q_0=ip,\qquad q_1,p\ \text{real}?
 \]
-through its $\xi$-function \cite{GS}. A reference such as Theorem~I.4.5 is to Part I, and we use its notation: the Lagrange
-form $B$ of signature $(1,2)$ (Lemma~I.\ref{I-lem:lagrange}); the spaces $N_\pm(\lambda)$ of solutions that are square
-integrable near $\pm\infty$ (Lemma~I.\ref{I-lem:weyl}); the free $\xi$-function $\xi_0$ of $i\partial^3$; the root
-$\zeta_+(\lambda)$ of $\zeta^3=-i\lambda$ with the largest real part, and the coefficients $a_k$ and $d_j$ of the expansions
-of $G_H$ and $\xi$ at infinity (Theorem~I.\ref{I-thm:boundary} and Corollary~I.\ref{I-cor:xi}); the description of the
-spectrum at high energy (Theorem~I.\ref{I-thm:ac}); and the multiplicity of the absolutely continuous spectrum from the
-lines of the Weyl solutions (Theorem~I.\ref{I-thm:acmult}). For periodic coefficients we use the averages of Part II
-(Proposition~II.\ref{II-prop:avg}). Derivatives with respect to $x$ are written as subscripts.
+The conserved Lagrange form $B$ has signature $(1,2)$. The Lyapunov exponents
+are $\gamma,0,-\gamma$. When $\gamma>0$, the growing and decaying directions
+account for a positive and a negative square of $B$ between them. The remaining
+direction carries nonzero flux. It gives an absolutely continuous channel even
+where the largest exponent is positive (Theorem~\ref{thm:chiral}).
+
+Where $\gamma=0$, the two limiting Weyl lines agree almost everywhere. This
+reflectionless identity gives multiplicity three there, and a set of positive
+measure on which $\gamma=0$ forces determinism (Theorem~\ref{thm:kotani}).
+Thus the absolutely continuous multiplicity is one or three according as
+$\gamma$ is positive or zero, up to null sets (Corollary~\ref{cor:mult3}).
+The proof of determinism uses the local uniqueness theorem of
+\cite[Theorem~\ref{V-thm:localbm}]{PartV}.
+
+The averaged diagonal Green function relates this count to the density of states.
+The periodic average of \cite{PartII} becomes an expectation, giving a Thouless
+formula relative to the free operator $i\partial^3$ (Proposition~\ref{prop:thouless}).
+Averaging can produce singularities even when the individual densities are
+continuous. In our examples long intervals of nearly free motion at different
+energy levels determine where these singularities occur.
+
+Under the form inequality $-3\partial^2-q_1\ge0$ the density exists at every
+energy if infinity is allowed. The sets on which it is infinite are exactly the
+bounded $G_\delta$ sets polar for the kernel $|x-y|^{-2/3}$
+(Theorems~\ref{thm:dospoint} and~\ref{thm:dospolar}). The dimension bound
+$2/3$ is attained. Local unboundedness is a different question, since high peaks
+can accumulate at a point of finite density (Theorem~\ref{thm:dosendpoint}).
+
+We use the Weyl theory of \cite{PartI}. The spaces $N_\pm(\lambda)$ consist of
+solutions square integrable near $\pm\infty$. We denote by $\xi_0$ the
+$\xi$-function of Gesztesy and Simon \cite{GS} for $i\partial^3$, by
+$\zeta_+(\lambda)$ the root of $\zeta^3=-i\lambda$ of largest real part, and
+by $a_k,d_j$ the expansion coefficients of $G_H,\xi$ at infinity.
 
 \medskip
-\noindent\textbf{Results.}
-\begin{enumerate}
-\item Ergodic coefficients (Propositions~\ref{prop:ergodic}, \ref{prop:ip} and~\ref{prop:thouless}): the results of
-Part II on averages over a period hold with the expectation in place of the average. The expectation of the diagonal Green's
-function is minus the derivative of the expectation $w$ of the logarithmic derivative of the Weyl solution; $w$ has a
-representation of Thouless type by the density of states relative to that of $i\partial^3$. At real energies the Lyapunov
-exponents are $\gamma$, $0$, $-\gamma$, and where $\gamma>0$ the absolutely continuous spectrum has multiplicity at most
-one. It need not be empty there: the theorem of Ishii and Pastur in its form for Schr\"odinger operators does not hold for
-$H$. The Thouless formula holds at every real energy, $\gamma(\lambda)=\lim_{\varepsilon\downarrow0}\operatorname{Re}
-w(\lambda+i\varepsilon)$, the density of states is log-H\"older continuous, and almost surely no solution at any real
-$\lambda$ grows or decays faster than $e^{\gamma(\lambda)|x|}$ (Proposition~\ref{prop:thouless}, by the method of Craig and
-Simon).
-\item Kotani theory (Theorem~\ref{thm:kotani}, after Simon's account of Kotani's theory for Jacobi matrices): with the Weyl
-functions replaced by lines in the ball of $B$-positive lines, $H$ is reflectionless almost everywhere on $\{\gamma=0\}$,
-its absolutely continuous spectrum contains the essential closure of that set, and if it has positive measure the
-coefficients are deterministic; this last step uses the local Borg--Marchenko theorem of Part V (Theorem~V.\ref{V-thm:localbm}). Non-deterministic coefficients give absolutely continuous spectrum of multiplicity one,
-which is never empty.
-\item The chiral channel (Theorem~\ref{thm:chiral}): the absolutely continuous spectrum of $H$ is $\R$ for all ergodic
-coefficients. At each fixed $E$ with $\gamma(E)>0$ the two Weyl lines converge almost surely
-to the solutions decaying at their respective ends. The diagonal Green function has an expansion
-to all orders even for approaches with $\operatorname{Im}z\ge |z-E|^L$ for any fixed $L\ge1$.
-This gives expansions for the local spectral masses of arbitrary intervals in $[E-h,E+h]$,
-with errors uniform over these intervals for each realization in a set of full measure. The
-solution of exponent $0$ is negative for $B$, and $\operatorname{Im}G_H(x,x,\lambda+i0)=|\psi_0(x)|^2/(2|B(\psi_0,\psi_0)|)$ away from the zeros of $\psi_0$;
-no randomness localizes the channel of $i\partial^3$, all of whose waves move to the right, as for the chiral channels of
-Ludwig, Schulz-Baldes and Stolz. At almost every energy the multiplicity is three if $\gamma=0$ and one if $\gamma>0$
-(Corollary~\ref{cor:mult3}).
-\item Under the cell and amplitude hypotheses of Theorem~\ref{thm:cell}, singular spectrum is almost surely absent.
-The proof uses transfers across at most 36 cells and allows a singular amplitude law.
-Theorem~\ref{thm:zerotail} gives a criterion for a positive tail constant at zero
-energy in terms of finite products. Individual cells can all be hyperbolic.
-When the criterion fails the boundary value has moments of every order.
-Theorem~\ref{thm:zerodos} gives the limit of $\nu((-h,h))/\sqrt h$ by averaging
-over the amplitude of one cell. Remark~\ref{rem:zerodos} discusses the resonance heuristic.
-The density of states of these cells in terms of the chiral speed, and an ergodic family with dense embedded
-eigenvalues, are in the odd-order paper \cite{PartVII} (Corollary~\ref{VII-cor:cubicdos} and Theorem~\ref{VII-thm:solitondensity} there).
-\item For $q_1\le0$ Theorem~\ref{thm:plateau} gives a sharp cube-root bound.
-In a family with long constant intervals the sample densities are continuous, yet
-the averaged density can fail to be locally bounded precisely on any prescribed
-nonempty compact set. We compute the leading mass at each atom of the distribution
-of plateau energies. Theorem~\ref{thm:dosdimension} bounds the density in
-weak $L^{3/2}$ and gives a Hausdorff dimension bound of $2/3$ on the exceptional
-set for differentiation. Theorem~\ref{thm:plateaukernel} gives a criterion
-for infinite density and attains the dimension bound on a Cantor set.
-A change of the block probabilities shows why weak $L^{3/2}$ is needed.
-Theorem~\ref{thm:dospoint} uses stationarity to prove the $A_1$ estimate and
-differentiation at every point in the extended sense. Theorem~\ref{thm:dospolar}
-classifies all possible sets of infinite density using the countable
-representation of polar $G_\delta$ sets in \cite{HNpolar}.
-Corollary~\ref{cor:velformdos} and Theorem~\ref{thm:velgapdos} extend these
-results to $-3\partial^2-q_1\ge0$, so $q_1$ may be positive on intervals.
-Theorem~\ref{thm:dosendpoint} prescribes the sets of infinite density and
-failure of local boundedness simultaneously. Even a density finite everywhere
-can fail every finite Lorentz refinement of weak $L^{3/2}$ near one energy.
-\end{enumerate}
-Operators of any odd order $n$ are treated in the odd-order paper \cite{PartVII}. There the absolutely continuous
-spectrum is $\R$ for all bounded smooth coefficients (Theorem~\ref{VII-thm:acodd} there), and for ergodic coefficients its
-multiplicity is $n-2r$ almost everywhere, where $r$ is the number of positive Lyapunov exponents (Theorem~\ref{VII-thm:strip} there).
 
-\noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas and the absolutely continuous spectrum; Part II \cite{PartII} finite-gap and periodic coefficients; Part IV \cite{PartIV} coefficients that decay, with their scattering theory and embedded eigenvalues; Part V \cite{PartV} what $\xi$ at one point determines, double commutation, solitons and theorems of Borg type; and a separate paper \cite{PartVII} operators of odd order, with deterministic and with ergodic coefficients.
-
-\medskip
-\noindent\textbf{What is known.} For Schr\"odinger operators and Jacobi matrices the counterparts of
+\noindent\textbf{Ergodic spectral theory.} For Schr\"odinger operators and Jacobi matrices the counterparts of
 the results of Section~\ref{sec:ergodic} are in the papers of Thouless \cite{Th72}, Avron and Simon \cite{AS83}, Craig and
 Simon \cite{CS83}, Ishii \cite{Is73}, Pastur \cite{Pa80}, Kotani \cite{Ko84} and Simon \cite{Si83}, and Kotani and Simon
 \cite{KS88} treat strips; the text says which of them we follow. Ludwig, Schulz-Baldes and Stolz \cite{LSS13} state, for Dirac operators
-of class $U(N,M)$, the analogue of Theorem~\ref{thm:chiral}, without proof. The search of the literature for this
-paper is not complete, and no result here should be taken as new before it is finished.
-
-\medskip
-\noindent\textbf{Organization.} Section~\ref{sec:ergodic} treats ergodic coefficients of order three: the Thouless
-formula, Kotani theory and the chiral channel (items 1--3). Section~\ref{sec:cells} treats smooth random cells and the
-density of states at zero energy (item 4), and Section~\ref{sec:dos} bounds and singularities of the density of states
-(item 5).
+of class $U(N,M)$, the analogue of Theorem~\ref{thm:chiral}, without proof.
 
 \section{Ergodic coefficients}\label{sec:ergodic}
 \subsection*{The Lyapunov exponent, the density of states and a Thouless formula}
@@ -401,10 +349,7 @@ Thus the rank, which is the absolutely continuous multiplicity, is at most one t
 \end{proof}
 
 For coefficients of period one this is contained in Proposition~II.\ref{II-prop:avg}(iii) and Proposition~II.\ref{II-prop:perres}: the
-spectrum of multiplicity three is the set where all three multipliers have modulus one. The converse of (iv), the
-counterpart of Kotani's theorem, is Theorem~\ref{thm:kotani} below: the absolutely continuous spectrum contains the essential
-closure of $\{\gamma=0\}$, and $\gamma=0$ on a set of positive measure forces the coefficients to be deterministic. By Corollary~\ref{cor:mult3}
-the multiplicity there is three. The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
+spectrum of multiplicity three is the set where all three multipliers have modulus one. Conversely, the multiplicity is three almost everywhere on $\{\gamma=0\}$ (Theorem~\ref{thm:kotani}). The relation between $\gamma(\lambda)$ and the limit of $\operatorname{Re}w(\lambda+i\varepsilon)$ of
 Proposition~\ref{prop:ergodic} is Proposition~\ref{prop:thouless} below: they are equal at every real $\lambda$. The difference from the Schr\"odinger case is the exponent $0$. At each fixed real $\lambda$ the splitting
 almost surely gives a solution of zero rate at both ends, whatever $\gamma(\lambda)$ is, and the absolutely continuous spectrum of multiplicity one is not excluded by $\gamma>0$; at high
 energy it occurs (Theorem~I.\ref{I-thm:ac}).
@@ -588,14 +533,11 @@ Schr\"odinger operators the same definition, with the Wronskian in place of $B$,
 Keep the setting of Proposition~\ref{prop:ergodic}, and let $A=\{\lambda\in\R:\gamma(\lambda)=0\}$.
 \begin{enumerate}
 \item[(i)] For $P$-almost every $\omega$, $H_\omega$ is reflectionless at almost every $\lambda\in A$.
-\item[(ii)] For $P$-almost every $\omega$, $\operatorname{Im}G_{H_\omega}(0,0,\lambda+i0)>0$ for almost every $\lambda\in A$. So the absolutely continuous spectrum
-of $H_\omega$ contains the essential closure of $A$; with Proposition~\ref{prop:ip}(iv), the absolutely continuous spectrum of multiplicity two
-or three lies in the essential closure of $A$, which lies in the absolutely continuous spectrum.
+\item[(ii)] For $P$-almost every $\omega$ the absolutely continuous spectrum of $H_\omega$ has multiplicity three at almost every $\lambda\in A$.
 \item[(iii)] If $A$ has positive measure, the coefficients are deterministic: there is a set $\Omega_0$ of full measure such that
 two $\omega,\omega'\in\Omega_0$ whose coefficients agree on $(-\infty,0]$ have the same coefficients on $\R$.
 \item[(iv)] If the coefficients are not deterministic, then $\gamma>0$ almost everywhere, and for $P$-almost every $\omega$ the
-absolutely continuous spectrum of $H_\omega$ has multiplicity one. At $|\lambda|\ge CM^3$, $\lambda\ne0$,
-the spectrum is purely absolutely continuous, with $C,M$ as in Theorem~I.\ref{I-thm:ac}.
+absolutely continuous spectrum of $H_\omega$ has multiplicity one almost everywhere.
 \end{enumerate}
 \end{theorem}
 
@@ -639,23 +581,7 @@ $a\to\infty$ at a line on the boundary of $\mathbb D$ with $v_1\ne0$, the limit 
 $\mathbb D\times\mathbb D$, with nonzero first components, $\frac12(a+b)-\operatorname{Im}G$ is continuous, so by Fatou's lemma again it
 vanishes at the limits for almost every $\omega$. By Step~2 the limits are equal. This is (i).
 
-(ii) At such $E$ and $\omega$, $\operatorname{Im}G(E+i0)=a(E+i0)>0$. The same holds at every $x$ except isolated points: the
-jets at $x$ are $\Phi(x,\lambda)v$ and $\Phi(x,\lambda)u$, $\Phi$ is continuous up to $\varepsilon=0$, and at real $E$ it preserves $B$, so the
-limit lines at $x$ exist, lie in $\mathbb D$ and are equal; and $G_{H_\omega}(x,x,\lambda)=i\,v_1(x)\overline{u_1(x)}/B(v,u)$ with $B(v,u)$
-independent of $x$. To pass to the spectrum, let $\chi$ be the indicator of $[-1,1]$, $E_\omega(\cdot)$ the spectral projections of
-$H_\omega$, $(e_j)$ an orthonormal basis of $L^2$, and $\nu(\Delta)=\|E_\omega(\Delta)\chi\|_{HS}^2=\sum_j\mu_{\chi e_j}(\Delta)$, with
-$\mu_f$ the spectral measure of $f$. With $R=(H_\omega-\lambda)^{-1}$ and $\operatorname{Im}G_{H_\omega}(x,x,\lambda)=
-\varepsilon\int|G_{H_\omega}(x,y,\lambda)|^2dy$ (the resolvent identity),
-\[
-\int_{-1}^1\operatorname{Im}G_{H_\omega}(x,x,E+i\varepsilon)\,dx=\varepsilon\|\chi R\|_{HS}^2=\sum_j\int\frac{\varepsilon\,d\mu_{\chi e_j}(t)}{|t-\lambda|^2}
-=\int\frac{\varepsilon\,d\nu(t)}{(t-E)^2+\varepsilon^2} .
-\]
-At $\lambda=i$ this shows $\int d\nu/(1+t^2)<\infty$, so the right side is the Poisson integral of $\nu$, which tends to $\pi$ times
-the density of the absolutely continuous part of $\nu$ at almost every $E$. Let $K\subset A$ have positive measure, and let $S$ be a null
-set with $E_\omega(\R\setminus S)$ the absolutely continuous part of $E_\omega$. If $E_\omega(K)$ had no absolutely continuous part,
-then $E_\omega(K\setminus S)=0$, so $\nu(K\setminus S)=0$ and the left side would tend to zero at almost every $E\in K$; but by Fatou's
-lemma its lower limit is at least $\int_{-1}^1\operatorname{Im}G_{H_\omega}(x,x,E+i0)\,dx>0$ at almost every $E\in A$, for almost every
-$\omega$ (Fubini). So the absolutely continuous part of $E_\omega$ charges every subset of $A$ of positive measure.
+(ii) By Fubini, for almost every $\omega$ the limit lines are positive and equal at almost every $E\in A$, so $B(v,u)\ne0$ there. By Theorem~I.\ref{I-thm:acmult}(ii), (iii) the multiplicity at almost every such $E$ is $1+1+1=3$.
 
 (iii) Let $\Omega_0$ be the set of $\omega$ for which (i) holds on $A$ minus a null set, and let $\omega,\omega'\in\Omega_0$ have the same
 coefficients on $(-\infty,0]$. Then $[v]$ is the same for both, since $N_-(\lambda)$ depends only on the coefficients on $(-\infty,0]$, and by (i)
@@ -666,17 +592,11 @@ $N_+(\bar\lambda)$ to the space $N_-(-\bar\lambda)$ of the reflected operator, w
 $(-\infty,0]$ of the reflected operators agree, and by Theorem~V.\ref{V-thm:localbm} the reflected coefficients agree on $(-\infty,0]$: the
 coefficients agree on $[0,\infty)$.
 
-(iv) By (iii), $A$ is a null set. By Proposition~\ref{prop:ip}(iv) the absolutely continuous spectrum has multiplicity at most one
-almost everywhere, and by Theorem~I.\ref{I-thm:ac}(v), (vi) the spectrum on $|\lambda|\ge CM^3$, $\lambda\ne0$, is absolutely continuous with a spectral
-density of rank one.
+(iv) By (iii), $A$ is a null set. Off $A$ the multiplicity is almost everywhere at most one by Proposition~\ref{prop:ip}(iv) and at least one by Theorem~I.\ref{I-thm:acmult}(iii).
 \end{proof}
 
 For Schr\"odinger operators (iv) would say that the absolutely continuous spectrum is empty \cite[Theorems~0 and~3]{Si83}. For
-$H$ it never is: the one oscillating solution of $i\partial^3$ at each real energy carries absolutely continuous spectrum of
-multiplicity one at high energy whatever the coefficients are, and randomness can only remove the multiplicity that comes from
-$\gamma=0$; by Theorem~\ref{thm:chiral} below the absolutely continuous spectrum is in fact $\R$. Whether $H$ with non-deterministic
-coefficients has any point spectrum in general is left open; the count of conditions after Proposition~IV.\ref{IV-prop:cs} (an eigenvalue costs two real
-conditions on the coefficients of compact support) suggests that eigenvalues are rare. The multiplicity on $A$ is three: Corollary~\ref{cor:mult3} below.
+$H$ randomness can only remove the multiplicity that comes from $\gamma=0$. One channel remains, and Theorem~\ref{thm:chiral} describes it.
 
 \begin{status}
 Proved above; added on 2026-12-17. Simon \cite{Si83} was read on 2026-12-17 (Simon's page, paper 168): the identities (1.2)
@@ -705,6 +625,12 @@ state that Kotani theory then gives absolutely continuous spectrum of multiplici
 elementary \cite[Section~1]{SSB10}. For $H$ the transfer matrices at real $\lambda$ preserve $B$, of signature $(1,2)$, and the forced
 exponent is the $0$ of Proposition~\ref{prop:ip}(i). The following theorem shows that this channel survives every ergodic
 perturbation.
+
+\emph{Why the channel cannot close.} At real energy the flux $B(\psi,\psi)$ of a solution does not depend on $x$. A solution that decays at one end has
+flux zero, and so has every combination of solutions that decay at the same end. In a space with a form of signature $(1,2)$ the subspaces without flux are at most lines. So
+one line of solutions can decay to the left and one to the right, but the space of solutions has dimension three. The solution that is left over is orthogonal to both
+lines, carries flux, and cannot decay at either end. For a Schr\"odinger operator the signature is $(1,1)$, two lines exhaust the space, and localization is possible. The count uses
+only the signature. This is why neither the size of the coefficients nor their randomness matters. The proof turns the count into a statement on spectral measures.
 
 \begin{theorem}\label{thm:chiral}
 Keep the setting of Proposition~\ref{prop:ergodic}, and let $\lambda=E$ be real with $\gamma(E)>0$. Let $L_-$ and $L_+$ be the
@@ -779,10 +705,8 @@ $K_{33}=B(\psi_0,\psi_0)$, $\beta=B(\ell_-,\ell_+)$, and the others zero. Then $
 \]
 is zero: $\ell_{-,1}\overline{\ell_{+,1}}/\beta+\ell_{+,1}\overline{\ell_{-,1}}/\overline\beta+|\psi_{0,1}|^2/B(\psi_0,\psi_0)=0$. This is the formula.
 
-(iii) By (ii), Theorem~\ref{thm:kotani}(ii) and Fubini, for almost every $\omega$, $\operatorname{Im}G_{H_\omega}(x,x,E+i0)>0$ for almost
-every $E\in\R$ and all $x$ outside a discrete set. The argument of the proof of Theorem~\ref{thm:kotani}(ii), with $K$ any set of positive
-measure, shows that the absolutely continuous part of the spectral measure charges $K$. The multiplicity is at most one on $\{\gamma>0\}$ by
-Proposition~\ref{prop:ip}(iv).
+(iii) By Theorem~I.\ref{I-thm:acmult}(iii), which holds for every realization, the absolutely continuous spectrum is $\R$ and its
+multiplicity is at least one almost everywhere. It is at most one on $\{\gamma>0\}$ by Proposition~\ref{prop:ip}(iv).
 
 \emph{(iv). Half-line solutions to arbitrary order.} Use only the splitting at the single energy $E$.
 On either half-line put $t=|x|$ and use the original $x$-jets. Let $Y(t)$ be a fundamental matrix at $E$
@@ -834,8 +758,8 @@ energy. The splitting of (i) and the formula of (ii) are those of Theorem~I.\ref
 spanning $K^c$), there for every nonzero $|\lambda|\ge CM^3$ and bounded coefficients, here almost surely at each fixed energy with $\gamma>0$ and ergodic
 coefficients. For Schr\"odinger operators the same computation, with the Wronskian in place of $B$ and no third line, gives
 $\operatorname{Im}G=0$ where $\gamma>0$, in agreement with the theorem of Ishii and Pastur. The exceptional null set of realizations in (ii) may depend on the energy.
-Theorem~\ref{thm:kotani}(iv) is contained in (iii) except at high energy, where Theorem~I.\ref{I-thm:ac} gives more: the spectrum there is
-purely absolutely continuous, with an explicit eigenfunction expansion. Whether $H_\omega$ has point spectrum, embedded in the absolutely continuous spectrum, is open in general. Theorem~\ref{thm:cell} below gives a class without singular spectrum. By
+At high energy Theorem~I.\ref{I-thm:ac} gives more: the spectrum there is
+purely absolutely continuous, with an explicit eigenfunction expansion. Whether $H_\omega$ has point spectrum, embedded in the absolutely continuous spectrum, is open in general. Theorem~XII.\ref{XII-thm:cell} gives a class without singular spectrum. By
 Proposition~\ref{prop:ip}(ii) no fixed energy is an eigenvalue, almost surely.
 
 \begin{status}
@@ -869,12 +793,7 @@ multiplicity three at almost every $\lambda$ with $\gamma(\lambda)=0$, and multi
 \end{corollary}
 
 \begin{proof}
-Fix a realization in the full-measure sets of Theorems~\ref{thm:kotani}(i)
-and~\ref{thm:chiral}(iii). The latter already gives multiplicity one almost
-everywhere on $\{\gamma>0\}$. Almost everywhere on $\{\gamma=0\}$ the two
-limit lines coincide by reflectionlessness. Their pairing is nonzero by
-Theorem~I.\ref{I-thm:acmult}(i), so the common line in the closed ball is
-positive. Hence the rank is $1+1+1=3$ by parts (ii) and (iii) of that theorem.
+These are Theorems~\ref{thm:kotani}(ii) and~\ref{thm:chiral}(iii).
 \end{proof}
 
 So the counterpart of Kotani's theorem holds for $H$ in its complete form: the absolutely continuous spectrum of multiplicity three
@@ -888,767 +807,6 @@ Proved above; added on 2026-12-17. Tested by \texttt{check\_acmult.py}, part D: 
 Theorem~\ref{thm:kotani}, the three eigenvalues of $\mathcal K(5+i\varepsilon)$ are $0.0364$, $0.517$, $6.65$ for $\varepsilon=0.1$, $0.03$, $0.01$ (rank three),
 and at $\lambda=25$ two of them fall like $\varepsilon$ (to $1.8\cdot10^{-5}$ and $5.0\cdot10^{-4}$ at $\varepsilon=0.01$) while the third stays at $4.18$ (rank one).
 Novelty not checked.
-\end{status}
-
-\section{Smooth random cells and zero energy}\label{sec:cells}
-\subsection*{A smooth random model with purely absolutely continuous spectrum}
-
-In the following result $\nu_\omega$ is the representing measure of
-$G_{H_\omega}(0,0,\cdot)$ and $\nu$ is the density of states of Proposition~\ref{prop:ergodic}.
-By uniqueness in the Herglotz representation $\nu=\mathbb E\nu_\omega$,
-using the uniform bound at $i$ to integrate the representations.
-
-\begin{theorem}\label{thm:cell}
-Fix $m\ge1$ linearly independent pairs $(Q_j,P_j)\in C_c^\infty((0,1),\R^2)$.
-In each unit cell with local coordinate $s$ take
-\[
-        (q_1,p)(s)=\sum_{j=1}^m\alpha_j(Q_j,P_j)(s).
-\]
-Translate the grid by an independent uniform phase in $[0,1)$. The cell vectors are
-independent with common compactly supported law $\rho$ on $\R^m$. Suppose that for
-some probability measures $\eta$ on $\R^m$ and $\mu_j$ on $\R$,
-\[
- \rho\ge c\eta,\qquad \eta\le C\bigotimes_{j=1}^m\mu_j,\qquad
- \mu_j(I)\le C |I|^\theta\quad\text{for every interval }I,
- \qquad c>0,\quad 1/2<\theta\le1 .
-\]
-Then almost surely the spectrum is purely absolutely continuous of multiplicity one
-on $\R$. The diagonal measure $\nu_\omega$ is almost surely absolutely continuous,
-and thus so is $\nu$. Off a fixed discrete set the sample density $d\nu_\omega/dE$
-belongs almost surely to $L^l_{\rm loc}$ for every $1<l<2\theta$.
-\end{theorem}
-
-Any nonzero absolutely continuous component suffices with $\theta=1$, by restricting
-its density to a bounded level set of positive mass and taking uniform measures on a box.
-Even one scalar multiplying any nonzero pair suffices with the middle-thirds Cantor law.
-Indeed an interval of length between $3^{-n-1}$ and $3^{-n}$ meets at most two
-level-$n$ intervals of mass $2^{-n}$, giving $\theta=\log 2/\log 3$. In either case
-the rest of the law can have atoms.
-
-The exceptional set $S$ of the proof can be nonempty. If every $P_j$ vanishes, the equation at
-$E=0$ is $u_{xxx}+q_1u_x+\frac12q_{1,x}u=0$. Its solutions are spanned by the products of two
-solutions of $y_{xx}+\frac14q_1y=0$, so every cell transfer at $E=0$ lies in a three-dimensional
-subgroup, the symmetric square of $SL(2,\R)$. Then $0\in S$ for every parameter law, and at
-this energy Proposition~\ref{prop:ip}(ii) excludes an eigenvalue. Theorem~\ref{thm:zerotail}
-below describes the boundary value for a particular class of laws.
-
-\begin{proof}
-\emph{A regular block.} Use jets $(u,u',u''+q_1u/2)$ and
-write $A=e_{12}+e_{23}$, $X=A^T$, $Y=i e_{31}$, with $e_{jk}$ the matrix units.
-The coefficient matrix is $A-zY-q_1X/2-pY$ and the form is
-$B_0(v,u)=u^*(e_{13}+e_{31}-e_{22})v$. At real energy $E$ the cell transfer $F(E,\alpha)$
-preserves $B_0$ and has determinant one. The group is a copy of $SU(1,2)$, of real dimension eight.
-All transfers depend real analytically on energy and parameters by the iterated integral series.
-We first allow arbitrary real parameter values, including values outside the support of the law.
-
-Fix $E$. For a product $W$ of cells with separate variables, at given parameter values,
-let $L(W)$ be the real span of the columns $W^{-1}\partial_j W$. Let $S_n$ be the span of
-all $L(W)$ over products of length at most $n$ \emph{and over all real parameter values},
-and $S_\infty=\bigcup_n S_n$. Since
-\[
-          L(WG)=L(G)+G^{-1}L(W)G ,
-\]
-$S_\infty$ is invariant under conjugation by $G^{-1}$ for every product $G$ at any parameter
-values, and hence by $G$, by finite dimensionality. For a product $G(t)$ whose parameters
-vary along a curve, $S_\infty$ is therefore invariant under conjugation by $G(0)^{-1}G(t)$,
-and differentiating at $t=0$ gives $[G(0)^{-1}G'(0),S_\infty]\subset S_\infty$. These
-elements span $S_\infty$, so $S_\infty$ is a Lie algebra. The span over all parameter values
-is essential. When $m=1$, at zero amplitude the directions are conjugates of
-one matrix by powers of the free transfer. At small nonzero energy their span has
-dimension at most seven, since conjugation fixes both diagonal directions in the
-eigenbasis below and the orbit contributes only one diagonal component.
-
-For all sufficiently small $E>0$ this algebra has dimension eight. To see this,
-put $T=F(E,0)=\exp(A-EY)$ and use the eigenbasis $(1,\lambda_j,\lambda_j^2)^T$
-of $A-EY$, where the three roots of $\lambda^3=-iE$ are in cyclic order.
-In this basis the $j,k$ entry of $T^{-1}\partial_{\alpha_1}F(E,0)$ is
-\[
- -\frac{(\lambda_j+\lambda_k)\widehat Q_1(d)/2+i\widehat P_1(d)}{3\lambda_j^2},
- \qquad d=\lambda_k-\lambda_j,\qquad
- \widehat g(d)=\int_0^1 e^{ds}g(s)\,ds .
-\]
-Indeed the dual rows are $(\lambda_j^2,\lambda_j,1)/(3\lambda_j^2)$ and the variation
-integrates the conjugates of $-Q_1 X/2-P_1 Y$ by $\exp(-s(A-EY))$.
-For $j\ne k$, $(\lambda_j+\lambda_k)/d$ equals $i/\sqrt3$ on one directed
-three-cycle and $-i/\sqrt3$ on its reverse. The entire functions
-$\widehat P_1(d)\pm d\widehat Q_1(d)/(2\sqrt3)$ cannot both vanish identically,
-by uniqueness of the Fourier transform. One therefore has no zeros in a punctured
-disc about zero. All three entries of the corresponding cycle are nonzero for small $E>0$.
-
-The six differences are distinct and nonzero, so for such $E$ their exponentials
-are distinct and different from one. They are the off-diagonal eigenvalues of
-$M\mapsto T^{-1}MT$. Polynomial interpolation in this map isolates the three
-matrix units of the cycle in the complex span of $S_\infty$. Their brackets
-give the reverse units, then all traceless diagonals. This proves the dimension claim.
-
-Fix such an $E_*$ and work at this energy. If $S_{n+1}=S_n$, the product formula
-gives invariance under conjugation by every inverse cell transfer, hence $S_n=S_\infty$.
-Thus $\dim S_n\ge\min(n,8)$. Starting with the empty product $G$, whenever
-$\dim L(G)=r<8$, some $W$ of length at most $r+1$, at suitable parameter values, gives $\dim L(WG)>r$,
-since $\dim G^{-1}S_{r+1}G>r$. We obtain a block of $N\le36$ cells of full rank.
-Write $M(E,a)$ for its transfer, $a\in\R^{mN}$ for the block parameters and
-$D(E,a)$ for a fixed eight-rowed minor of the columns $M^{-1}\partial_j M$
-in a real Lie algebra basis with $D(E_*,a_*)\ne0$ at the chosen values.
-
-\emph{A conditional estimate.} Fix the grid and the coefficients outside one such block.
-Put $\sigma=\eta^{\otimes N}$. On a compact product $I\times K$ of an energy interval
-and a parameter box on which $D\ne0$, we claim, for $1<l<2\theta$ and every bounded
-spatial interval $J$, that
-\[
- \sup_{x\in J,\ E\in I,\ 0<\delta<\delta_0}
- \int_K |G_H(x,x,E+i\delta)|^l\,d\sigma(a)<\infty .
-\]
-Use linear coordinates in which $B_0$ has matrix $\operatorname{diag}(1,-1,-1)$.
-The left Weyl jet at the left endpoint for $z=E+i\delta$ and the right Weyl jet
-at the right endpoint for $\bar z$ are independent of $a$. They have positive form
-and can be written $(1,w),(1,u)$ with $|w|,|u|<1$ as in Theorem~\ref{thm:kotani}.
-Write $M(z,a)(1,w)=c(1,\zeta)$. The form increases along this forward transfer by
-the Lagrange identity, so $|\zeta|\le1$ also for $|w|\le1$ and $\delta\ge0$.
-The transfer and its inverse are uniformly bounded on the compact parameter ranges,
-so $|c|$ is bounded below. The mixed pairing is constant along the line.
-Transporting both jets to $x$ and using Lemma~I.\ref{I-lem:weyl}(iii) therefore gives
-\[
-              |G_H(x,x,z)|\le C_J |1-u^*\zeta|^{-1}.
-\]
-Here the numerator is bounded by finite-interval transfer estimates, also inside the varied block.
-
-We show that the $\sigma$-measure in $K$ where $|1-u^*\zeta|\le t$ is at most $Ct^{2\theta}$ for $0<t<1/2$,
-uniformly for $u,w$ in the closed ball. At a zero for $\delta=0$ we have $u=\zeta$ on the
-unit sphere and $|w|=1$. The differential of $a\mapsto\zeta$ spans the tangent space
-of that sphere, by $D\ne0$ and transitivity. Indeed even the subgroup
-$\operatorname{diag}(1,U)$, $U\in SU(2)$, acts transitively and freely on the unit sphere in $\C^2$.
-In coordinates near such a zero put $\xi=u/|u|$ and choose a smooth unit vector $e$ orthogonal
-to $\xi$. The three functions
-\[
-             \operatorname{Im}(\xi^*\zeta),\quad
-             \operatorname{Re}(e^*\zeta),\quad \operatorname{Im}(e^*\zeta)
-\]
-have an invertible minor in three of the parameters. Order the three so the first
-derivative of the first function in these variables is nonzero. On smaller product
-charts this derivative stays bounded away from zero, and for fixed remaining
-parameters the triple has a uniformly Lipschitz inverse on its image, also for
-small $\delta\ge0$. Indeed on a convex box the derivative can be kept arbitrarily
-close to its invertible value at the centre.
-
-On the sublevel set $|u|\ge1-t$, $|\operatorname{Im}(\xi^*\zeta)|\le2t$,
-and $|e^*\zeta|\le\sqrt{2t}$ since $\operatorname{Re}(\xi^*\zeta)\ge1-t$.
-Thus for fixed remaining parameters the three selected coordinates have joint
-diameter at most $C\sqrt t$. Once the second and third are fixed, the first
-ranges over a set of diameter at most $Ct$ by the derivative bound. Integrate
-in this order against the dominating product measure. The bound is
-$C t^\theta(\sqrt t)^{2\theta}=Ct^{2\theta}$. Finitely many charts suffice by compactness
-of the zero set with $E,a,w,u$ all included. Off their union the denominator stays
-bounded away from zero for sufficiently small $\delta$. Summing over dyadic $t$ proves the claim.
-
-\emph{From the estimate to the spectrum.} For a bounded $J$, the integral over $J$ of
-$\operatorname{Im}G_H(x,x,E+i\delta)$ is the Poisson integral, times $\pi$, of the local
-trace measure $\sum_j\mu_{\mathbf1_J e_j}$ for an orthonormal basis $(e_j)$, as in Step 4 of
-Theorem~\ref{thm:kotani}. By H\"older and the claim its $L^l(I)$ norm to the power $l$ is
-bounded after integration over $K$. Fatou along $\delta=1/n$ gives a subsequence of bounded
-norm for almost every $a\in K$ with respect to $\sigma$. Weak compactness in $L^l(I)$ and Poisson convergence
-against compactly supported continuous tests give an $L^l$ density in the interior of $I$.
-Take $J=[-m,m]$ for all positive integers $m$. The vectors $\mathbf1_J e_j$ together span
-a dense subspace, so the spectral projections there are absolutely continuous.
-The same proof without the spatial integral applies to the diagonal measure at zero.
-Take a countable cover by interiors of regular products and a sequence $l\uparrow 2\theta$.
-For $\sigma$-almost every $a$ both conclusions hold on the open set $\{E:D(E,a)\ne0\}$.
-
-\emph{Removing exceptional energies.} Write $\rho=c\eta+(1-c)\rho_0$ and use
-independent labels for this mixture. Partition the cells to the right of the origin
-into disjoint blocks of length $N$. Each has probability $c^N$ of using $\eta$
-throughout. Almost surely there are at least two such blocks. Conditional on the
-labels select the first two. For each, condition on all other blocks and apply
-the preceding conclusion, then use Fubini.
-
-A nontrivial real analytic function of $a$ has a $\sigma$-null zero set. Indeed the
-dominating factors have no atoms. Fix one coordinate at a value giving a nontrivial
-slice in the others. Outside the null zero set of this slice, by induction, the
-one-variable function has only countably many zeros. Fubini gives the assertion.
-Consequently the first block almost surely has $D(E_*,a)\ne0$ and thus a discrete
-exceptional set. Conditional on its parameters, at each of these countably many
-energies outside the fixed discrete set $S=\{E:D(E,a_*)=0\}$, the second block
-is regular almost surely. Hence singular spectrum can remain only on $S$ and
-the asserted local integrability holds on its complement.
-
-The suspension of the independent shift with constant roof one is ergodic: an invariant event
-is independent of the phase modulo null sets by translation within cells and is shift invariant
-on the sequence. All coefficient derivatives are uniformly bounded. Proposition~\ref{prop:ip}(ii)
-excludes eigenvalues on $S$ almost surely. The diagonal measure also has no atoms there:
-its average $\nu$ has no atoms by Proposition~\ref{prop:thouless}. This proves the assertion about $\nu_\omega$.
-Finally the coefficients are nondeterministic, since fixing the phase and all cells meeting
-the past leaves an independent future cell whose parameters are recovered from the profiles by linear independence.
-Theorem~\ref{thm:kotani}(iv) and Corollary~\ref{cor:mult3} give multiplicity one.
-\end{proof}
-
-\begin{status}
-Proved above, extended on 2026-12-18. The script \texttt{check\_single\_site.py}
-checks the free eigenbasis and brackets exactly. For $E=0.18$ it integrates eight scalar
-variations, with least singular value above $0.00016$ for a bump in either coefficient
-and for a pair cancelling one cycle to $8\cdot10^{-14}$ at zero amplitude.
-The earlier \texttt{check\_random\_cell.py} checks eight directions in one cell
-and compares the Green formula with free-tail matching. Neither tests almost-sure
-spectral type. Sadel and Schulz-Baldes \cite[Theorem~1 and introduction]{SSB10}
-treat a random Dirac model with time reversal symmetry and random point interactions.
-At $E=0.18$ the script \texttt{check\_cell\_stress.py} finds rank seven at
-zero amplitude and eight at random amplitudes for both single bumps. At zero
-energy twelve varied cells give ranks three and eight for the $q_1$ and $p$ bumps
-respectively. At nonreal energy the mixed transfer agrees with separate solves
-at $z$ and $\bar z$ to $5\cdot10^{-14}$. In eight cells at $E=0.18$ the fitted
-sublevel slopes range from $1.8$ to $2.3$ for uniform and Cantor laws.
-These slopes establish no optimal exponent. The estimate on regular boxes gives
-no uniform bound on the tail over the whole parameter law.
-Independent proof review and a priority search remain open.
-\end{status}
-
-\subsection*{The exceptional energy in the symmetric square}
-
-\begin{theorem}\label{thm:zerotail}
-In Theorem~\ref{thm:cell} take $p=0$, $q_1=a\beta$ on each cell, with
-$0\le\beta\in C_c^\infty(0,1)$ nonzero. Suppose the compactly supported amplitude
-law has a bounded density $w$ and write $A$ for its closed support. Let
-$T(a)$ be the transfer of $y''+a\beta y/4=0$ in $(y,y')$ over one cell.
-Consider the condition
-\[
- \text{(E)}\qquad
- \big|\operatorname{tr}(T(a_n)\cdots T(a_1))\big|<2
- \quad\text{for some }n\ge1,\quad a_1,\ldots,a_n\in A .
-\]
-Then $\gamma(0)>0$ and almost surely $G_*=G_{H_\omega}(0,0,0+i0)$ exists
-nontangentially and is finite. Moreover
-\[
- \lim_{s\to\infty}\sqrt{s}\,P\{|G_*|>s\}=C_*\in[0,\infty),
- \qquad C_*>0\ \Longleftrightarrow\ \text{(E)}.
-\]
-If (E) holds, then
-\[
- \lim_{\delta\downarrow0}\operatorname{Im}\mathbb E G_{H_\omega}(0,0,i\delta)
- =\lim_{h\downarrow0}\frac{\nu((-h,h))}{2h}=+\infty .
-\]
-Otherwise $\mathbb E|G_*|^p<\infty$ for every $p>0$ and
-\[
- \lim_{h\downarrow0}\frac{\nu((-h,h))}{2h}
- =\frac1\pi\lim_{h\downarrow0}\operatorname{Im}\mathbb E G_{H_\omega}(0,0,ih)
- =\frac1\pi\mathbb E\operatorname{Im}G_*\in(0,\infty).
-\]
-\end{theorem}
-
-\begin{proof}
-\emph{The exponent and the two angular laws.}
-For unit initial data the outgoing angle $\vartheta=\arg(y(1)+iy'(1))$ satisfies
-\[
- \partial_a\vartheta
-   =-\frac{\int_0^1\beta(x)y(x)^2\,dx}{4(y(1)^2+y'(1)^2)}
-\]
-by differentiating the Wronskian. Its magnitude is bounded above and away
-from zero on the interval spanning $A$, uniformly in the incoming angle, by
-compactness and uniqueness. The same bounds hold with other constants for
-the inverse action by implicit differentiation. Thus no finite nonempty set
-of directions is invariant under all $T(a)$, $a\in A$. Indeed each target
-has only finitely many preimages in the amplitude interval for a fixed input.
-
-The closed group generated by these matrices is noncompact. Otherwise averaging
-the Euclidean form over the group gives a positive definite form preserved by
-$T(a)$ for $a\in A$. By real analyticity in $a$ (the integral equation) and
-the existence of a limit point in $A$, this holds also for the free shear
-$T(0)$, whose powers are unbounded.
-The log moment is finite by compactness. F\"urstenberg's theorem
-\cite[Theorem~2.9]{Da11} gives a positive top exponent. At zero energy
-the cubic transfer is the symmetric square, since the jet of $y^2$ is
-$(y^2,2yy',2(y')^2)$ in the coordinates of Theorem~\ref{thm:cell}.
-The cubic exponent is twice the positive exponent, unchanged by bounded
-partial cells.
-
-Let $y_-$ and $y_+$ be real solutions of the second-order equation decaying
-at the left and right ends respectively, supplied by the multiplicative ergodic
-theorem. At a cell boundary their lines are determined by the cells strictly
-to the left and to the right respectively, by uniqueness of the decaying
-directions. The two angular laws on $\R/\pi\mathbb Z$ are stationary under
-random $T(a)$ and $T(a)^{-1}$ respectively.
-
-For either angular action $S_a$, one step from any direction gives a uniformly
-bounded density by the derivative bounds and a uniform bound on the number of
-turns. A second step gives a continuous density. Indeed on angular densities
-the averaging operator is
-\[
- Lf(t)=\int w(a)f(S_a^{-1}t)\,|(S_a^{-1})'(t)|\,da .
-\]
-It preserves continuity and satisfies $\|Lf\|_\infty\le C\|f\|_1$ by the same
-bounds applied to the inverse action, since the angular Jacobians are uniformly
-bounded. Approximation in $L^1$ proves the assertion. In particular the two
-stationary densities $f_-,f_+$ are continuous. By this formula a zero of
-either propagates under every corresponding inverse action with $a\in A$,
-since the integrand apart from $w$ is continuous and nonnegative.
-
-\emph{The tail constant.}
-Condition on the phase and the amplitude of the cell containing zero, denoting
-this information by $\mathcal F$. Transport the left and right directions from
-the respective ends of that cell to zero. They remain conditionally independent,
-with uniformly bounded continuous angular densities since the partial transfers and their
-inverses are uniformly bounded. Thus the slopes $m_\pm=y_\pm'(0)/y_\pm(0)$
-are finite almost surely and have conditional densities $h_\pm(t)$ bounded
-by $C/(1+t^2)$. Their squares as solutions, $y_\pm^2$, span the cubic
-decaying lines. The pairing of their jets is twice the squared Wronskian.
-The nontangential line limits of Theorem~\ref{thm:chiral}(ii) at zero and
-Lemma~I.\ref{I-lem:weyl}(iii) give the first formula below, and the second
-is the tail constant
-\[
- G_*=\frac{i}{2(m_--m_+)^2},\qquad
- C_*=\sqrt2\,\mathbb E\int_\R h_-(t)h_+(t)\,dt .
-\]
-Indeed the conditional density of the difference is continuous by translation
-continuity in $L^1$ and boundedness of the other factor. Integrate it on
-$|t|<(2s)^{-1/2}$ and use dominated convergence.
-
-We have $C_*>0$ exactly when $f_-$ and $f_+$ are simultaneously positive
-somewhere. To see this, first transport the right line back to the left
-endpoint of the observation cell. Conditional on its amplitude $a$, the
-two endpoint densities there are $f_-$ and
-$g_a(t)=f_+(T(a)t)|T(a)'(t)|$, writing $T(a)$ also for its angular action.
-Transporting both by the same partial transfer and passing to slopes preserves
-the existence of an open interval of simultaneous positivity, even if a
-vertical direction is lost. Thus the conditional integral above is positive
-exactly when $\int f_-g_a>0$. Now $\int w(a)g_a\,da=f_+$ by stationarity.
-
-\emph{The product criterion.}
-Under (E) we may choose a supported product conjugate to an
-irrational rotation in units of $\pi$. Indeed the trace is real analytic in
-the $n$ amplitudes and nonconstant, being $2$ at the origin and strictly
-between $-2$ and $2$ at the given tuple. Each level set has Lebesgue measure
-zero by the one-variable identity theorem and induction using Fubini.
-The elliptic condition has positive product probability by openness, and
-the rational angles exclude only countably many levels. A zero of either
-stationary density would therefore propagate along a dense orbit. Both
-densities are everywhere positive.
-
-Conversely, suppose their positive sets overlap. From any fixed direction the
-closure of the forward orbit under supported products contains the support
-of $f_-$. Indeed, compare this direction with an independent direction of
-law $f_-$ under the same future products. Almost surely neither is the stable
-line, which has the continuous density $f_+$. Both vector norms therefore
-grow exponentially. Their determinant is constant, so the projective distance
-tends to zero. The second direction retains its law, proving the assertion
-by testing against continuous functions. The inverse orbit likewise contains
-the support of $f_+$ in its closure. Thus a zero of $f_+$, propagating forward,
-or a zero of $f_-$, propagating backward, contradicts overlap. In particular
-every forward and inverse orbit is dense.
-
-In fact a supported product takes any prescribed direction to any other.
-The set reached from the first in two steps is compact and contains an open
-interval by the continuous two-step density. The inverse orbit of the second
-meets that interval. To finish, there is a hyperbolic supported product $D$.
-Indeed the positive exponent gives products of unbounded norm. Divide by
-their norms and pass to a rank-one limit $R$. If $\operatorname{tr}R=0$,
-multiply on the left by a supported matrix moving $\operatorname{im}R$
-off $\ker R$. The resulting normalized traces have nonzero limit, so the
-original products with this extra factor have unbounded absolute trace.
-The same conclusion holds directly if $\operatorname{tr}R\ne0$.
-Choose a product $F$ taking the expanding line of $D$ to its contracting
-line. In the corresponding eigenbasis $F_{11}=0$, hence
-$\operatorname{tr}(FD^k)\to0$. This proves (E).
-
-\emph{Passage to intervals.}
-Under (E) the tail gives $\mathbb E\operatorname{Im}G_*=+\infty$,
-so Fatou's lemma gives divergence on the imaginary axis. Since $\gamma(0)>0$, Theorem~\ref{thm:chiral}(iv) with $N=1$ gives almost surely
-\[
- \nu_\omega((-h,h))=\frac{2h}{\pi}\operatorname{Im}G_*+O_\omega(h^3).
-\]
-The linear term of the integrand cancels by symmetry, and higher truncations likewise give only odd powers of $h$.
-The estimate is for individual realizations. Under (E) Fatou's lemma again, using $\nu=\mathbb E\nu_\omega$, gives
-divergence of the symmetric density.
-
-\emph{Separation when (E) fails.}
-Write $S_\pm=\operatorname{supp}f_\pm$. Stationarity and continuity give
-$T(a)S_-\subset S_-$ and $T(a)^{-1}S_+\subset S_+$ for every $a\in A$.
-Use angular distance $d$. For a random forward two-step product $P$ put
-\[
- q(t)=\sup_{x\in S_-}\mathbb P\{d(Px,S_+)\le t\}.
-\]
-Then $q(t)\to0$ as $t\downarrow0$. For each $x$ the continuous two-step
-density is supported on $S_-$, so it vanishes on $\{f_+>0\}$, an open set
-disjoint from $S_-$ by failure of overlap. By continuity it vanishes on
-$S_+$. Uniformity follows by taking a convergent subsequence of inputs
-and using the uniform Lipschitz bound on $P$. For $X$ of law $f_-$ independent
-of $P$ put $p(t)=\mathbb P\{d(X,S_+)\le t\}$. Since $P^{-1}S_+\subset S_+$,
-the event $d(PX,S_+)\le t$ requires $d(X,S_+)\le Lt$ for a fixed $L>1$.
-Conditioning on $X$ and using stationarity gives
-\[
- p(t)\le q(t)p(Lt).
-\]
-For any $r>0$ iterate where $q(t)\le L^{-r}$ to get $p(t)=O_r(t^r)$.
-The same holds with signs and actions reversed. Thus both inverse distances
-have moments of all orders. For the angular separation $\alpha$ of the two
-actual lines at zero, $1/\alpha$ has the same property, by transporting
-both lines from the same cell boundary.
-
-\emph{Half-line norms.}
-For the forward product $P_n$ of $n$ independent cells,
-$\mathbb E\|P_n\|^{-r}\le C_r e^{-c_r n}$ for every $r>0$. Indeed the first
-step gives a direction of uniformly bounded density and a vector of length
-bounded below for every unit input $v$. For the remaining product $M$,
-bound the output norm below by $\|M\|$ times the absolute projection onto
-a top right singular direction. Integrability of $\log|\cos t|$ gives
-\[
- \inf_{\|v\|=1}\mathbb E\log\|P_n v\|\ge\mathbb E\log\|M\|-C .
-\]
-The right side grows linearly by the positive exponent and bounded one-step
-log norms. Fix a block length making the infimum positive. Boundedness of
-the block log norms and Taylor expansion give
-$\sup_{\|v\|=1}\mathbb E\|P_n v\|^{-s}<1$ at that length for some small
-$s>0$. Conditioning successive independent blocks proves exponential decay
-for this $s$, absorbing the bounded remainder. Jensen's inequality for
-smaller powers and $\|P_n\|\ge1$ for larger ones give the claim.
-
-For a unit input $v$ of direction $x$ and a supported forward product $P_n$,
-\[
- \|P_n v\|\ge c\|P_n\|d(x,S_+).
-\]
-Indeed choose from two fixed independent unit representatives in $S_+$ a
-vector $u$ with $\|P_n^{-1}u\|\ge c\|P_n^{-1}\|=c\|P_n\|$. Compare the
-absolute determinants of $(P_n v,u)$ and $(v,P_n^{-1}u)$, using
-$[P_n^{-1}u]\in S_+$. Normalize the left decaying second-order solution
-to have unit jet at a cell boundary. Its jet norm $n$ cells to the left is
-$1/\|P_n v\|$ for the unit incoming direction there, of law $f_-$ independent
-of the intervening cells. Thus every positive moment of this norm decays
-exponentially. The inverse products give the same conclusion on the right.
-Bounded partial transfers and summation over cells show that the half-line
-$L^2$ norms of the squared solutions, normalized using unit second-order
-jets at zero, have all moments. Indeed apply Minkowski's inequality to
-the sum of fourth powers of the jet norms.
-
-\emph{A majorant at positive height.}
-Use fixed real coordinates with $B_0=\operatorname{diag}(1,-1,-1)$ and
-normalize each cubic jet to $(1,X)$. On either side let $X_0,X_h$ denote
-the limiting and Weyl coordinates at zero and at height $h$ (energy $ih$
-on the left, $-ih$ on the right). The jets are real since $p=0$, with
-$|X_0|=1$, $|X_h|<1$. Write $F,g_h$ for the corresponding solutions.
-The normalization changes the preceding squared solutions by bounded
-factors, by compactness of the set of unit second-order jets. The mixed
-identity used in Theorem~\ref{thm:chiral}(ii) gives
-\[
- 2h\|g_h\|_2^2+|X_h-X_0|^2=2(1-X_h\cdot X_0)
- \le 2h\|g_h\|_2\|F\|_2 .
-\]
-Consequently $|X_h-X_0|\le C\sqrt h\|F\|_2$. Moreover $\|g_h\|_2\ge c>0$
-for $0<h\le1$ by compactness on a unit interval and uniqueness for a
-nonzero jet. Put $R=1+\|F_-\|_2+\|F_+\|_2$ for the two sides.
-The distance between the two limiting disc coordinates is comparable to
-$\alpha$ by the squared Wronskian formula. If $C\sqrt h R$ is smaller
-than half this distance, the two Weyl coordinates remain separated by
-at least $c\alpha$. Their pairing is at least half their squared distance.
-In all cases it is at least $ch$ by the two deficits
-$1-|X_h|^2=2h\|g_h\|_2^2$. Since the normalized jets are bounded, the
-Green formula gives in the two cases respectively
-\[
- |G_{H_\omega}(0,0,ih)|\le C\alpha^{-2}
- \quad\text{or}\quad
- |G_{H_\omega}(0,0,ih)|\le C/h\le C R^2\alpha^{-2}.
-\]
-This majorant has all moments by H\"older's inequality. It also dominates
-$\nu_\omega((-h,h))/(2h)$ by the Poisson kernel. Dominated convergence
-now gives both finite limits, positive by the slope formula.
-\end{proof}
-
-\emph{Examples.}
-Small positive amplitudes suffice since
-$\operatorname{tr}T(a)=2-(a/4)\int_0^1\beta+O(a^2)$ by inserting the
-lower-left variation $-\beta/4$ between free transfers. Thus any law as
-above with positive amplitudes accumulating at zero satisfies (E).
-For $A\subset(-\infty,0]$ all entries are nonnegative by the integral
-equation. Every product has determinant one and trace at least two.
-
-Even if every individual cell is hyperbolic, two can suffice for (E).
-Take two smooth nonnegative bumps of masses $8,16$ shrinking to $1/4,3/4$
-respectively, and let $\beta$ be their sum. In coordinates $(y,y'/2)$ put
-\[
- L=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
- D(t)=\begin{pmatrix}1&0\\-t&1\end{pmatrix}.
-\]
-The limiting transfers are simultaneously conjugate to
-$M(a)=D(2a)LD(a)L$, by moving the origin to just after the second bump.
-Indeed the transfer across each shrinking support stays bounded by the
-integrated coefficient norm via Gronwall, so $y$ varies by $o(1)$ there.
-Integration of the second equation gives the two jumps $D(a),D(2a)$.
-For $a=11/10$ and $b=31/10$ the traces of $M(a),M(b),M(b)M(a)$ are
-$-109/50,131/50,721/2500$ respectively. The strict inequalities persist
-for sufficiently narrow fixed bumps. Take the amplitude law uniform on
-the union of two sufficiently short intervals centred at $a,b$.
-
-\begin{status}
-Added on 2026-12-18 after \texttt{check\_cell\_stress.py}.
-The sample interval expansion was added on 2026-12-19. The script \texttt{check\_chiral\_expansion.py}
-checks the odd powers through $h^5$ for the constant example $q_1=-1$, $p=0$ against the real root
-of $k^3+k=h$. It does not test the sample error for random cells.
-The product criterion and examples were added the same day.
-The script \texttt{check\_zero\_support.py} checks the three traces exactly
-and to within $0.00017$ for smooth bumps of width $10^{-5}$. It tests
-angular transversality in both directions at four amplitudes. These finite
-calculations do not test stationarity or the necessity of (E). For 512
-samples with amplitudes uniform on $[-1,0]$, at a cell boundary with
-128 cells per side the relative error against the slope formula at
-height $10^{-8}$ stays below $4\cdot10^{-7}$. This tests no moment bound.
-The script \texttt{check\_zero\_tail.py}
-checks the pairing exactly and compares the square with a direct cubic transfer
-to $2\cdot10^{-14}$. For 160 random cells on each side the relative Green error
-against the slope formula is below $9\cdot10^{-8}$ at height $10^{-9}$.
-Independent Cauchy slopes check the normalization only. The computations
-do not establish the infinite-volume limit. The positivity criterion in
-\cite[Theorem~2.9]{Da11} was checked. Priority remains open.
-\end{status}
-
-Under (E), Theorem~\ref{thm:zerotail} gives divergence of $\nu((-h,h))/(2h)$.
-The next statement gives a rate and a constant. In the notation of the proof put
-$\Delta=m_--m_+$ and
-\[
- N=N_-+N_+,\qquad
- N_-=\int_{-\infty}^0\Big(\frac{y_-}{y_-(0)}\Big)^4dx,\qquad
- N_+=\int_0^\infty\Big(\frac{y_+}{y_+(0)}\Big)^4dx .
-\]
-
-\begin{theorem}\label{thm:zerodos}
-In the model of Theorem~\ref{thm:zerotail}, the limit
-\[
- K=\lim_{\varepsilon\downarrow0}\frac{1}{2\varepsilon}
-    \mathbb E\big[N^{-1/2}\mathbf1_{\{|\Delta|<\varepsilon\}}\big]
-\]
-exists, $0\le K<\infty$, with $K>0$ exactly under (E), and
-\[
- \lim_{h\downarrow0}\sqrt h\,\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ih)=\frac{\pi}{\sqrt2}\,K,
- \qquad
- \lim_{h\downarrow0}\frac{\nu((-h,h))}{\sqrt h}=2K .
-\]
-More precisely, the measures $A\mapsto h^{-1/2}\nu(hA)$ converge vaguely to
-$(K/2)|t|^{-1/2}\,dt$.
-\end{theorem}
-
-\begin{proof}
-We average over one full cell to the left of the observation point. At a match of
-the two real decaying directions, the peak of the Green function has height of
-order $h^{-1}$ and width of order $\sqrt h$ in that cell's amplitude. The main
-issue is a bound on its integrated mass independent of the two exterior media.
-
-\emph{The half-line identity.}
-Take $h>0$. The left Weyl solution at $ih$ and the right one at $-ih$ can be
-chosen real since $p=0$ and the Weyl spaces are lines. Their jets at zero are
-positive for $B_0$ and thus have nonzero first component. For either solution
-$g_h$ normalize $g_h(0)=1$ and write $r_h=g_h'(0)/2$, $n_h=\|g_h\|_2^2$ on
-its own half-line. In the coordinates of Theorem~\ref{thm:cell} the jet is
-\[
- v_h=(1,2r_h,2r_h^2+hn_h)^T ,
-\]
-since $B_0(v_h,v_h)=2hn_h$. With subscripts $-$ and $+$ for the two sides,
-the Green formula gives the exact identity
-\begin{equation}\label{eq:zeroh}
- \operatorname{Im}G_{H_\omega}(0,0,ih)
- =\frac{1}{2(r_{-,h}-r_{+,h})^2+h(n_{-,h}+n_{+,h})}.
-\end{equation}
-
-On a side where the real decaying solution $y$ satisfies $y(0)\ne0$, put
-$f=(y/y(0))^2$, $m=y'(0)/y(0)$. Its jet is $(1,2m,2m^2)^T$.
-Pair $g_h$ with $f$ and integrate the mixed Lagrange identity from the
-decaying end. On the right the reversal of integration cancels the change
-of sign of $h$. Thus on either side
-\[
- 2(r_h-m)^2+hn_h=h\int g_h f,\qquad
- \|g_h-f\|_2^2+\frac4h(r_h-m)^2=\|f\|_2^2-n_h .
-\]
-In particular $n_h\le\|f\|_2^2$, $r_h\to m$ and the initial jets converge.
-Local convergence of the solutions and Fatou give $\liminf n_h\ge\|f\|_2^2$.
-Consequently
-\begin{equation}\label{eq:zerohalf}
-       r_h=m+o(\sqrt h),\qquad n_h\to\|f\|_2^2 .
-\end{equation}
-This calculation is deterministic and applies even when the two sides match.
-
-\emph{Varying one amplitude.}
-Fix the phase and all amplitudes except $a$ in the last full cell before
-the cell containing zero. Its density $w$ is bounded and supported in the
-interior of a compact interval $I$. For almost every choice of the fixed
-data the decaying second-order lines exist at the outer endpoints, and
-the right slope $m_+$ at zero is finite. Varying $a$ transports the left
-line through the full cell and then a fixed part of the next cell. Write
-$m_-(a)$ for the resulting slope. The angle of this line has derivative
-bounded away from zero in absolute value, uniformly on $I$ and in the
-fixed data, by the angle formula in Theorem~\ref{thm:zerotail} and bounded
-partial transfers with bounded inverses. Its derivative is also bounded above.
-Hence there are finitely many matches $a_j$ in $I$ at which
-$\Delta(a_j)=m_-(a_j)-m_+=0$, and $\Delta'(a_j)\ne0$.
-
-Almost surely all matches are interior Lebesgue points of $w$. Indeed, given
-the phase, the observation cell and the left exterior, the right angle has
-a density by Theorem~\ref{thm:zerotail}. The image under the left angle map
-of the endpoints and non-Lebesgue points has length zero. We use the
-Lebesgue values of $w$ at the matches.
-
-On any closed interval avoiding poles of $m_-(a)$, \eqref{eq:zerohalf} holds
-uniformly in $a$. To see this, normalize first at the entrance of the varied
-cell, where the exterior zero-energy slope is finite almost surely. There
-\eqref{eq:zerohalf} gives convergence of the exterior jets and half-line norms.
-Transport to zero depends smoothly on $a,h$ and the entering jet, and the
-normalizing divisor stays away from zero on the chosen interval. Thus $n_{-,h}$
-converges uniformly to $N_-$ by adding the finite-interval integral to the
-exterior integral before renormalization. The slope error is $o(\sqrt h)$
-because the entering jet has that error and varying $h$ on this finite
-interval costs $O(h)$. In particular $N$ is continuous near each match.
-
-\emph{Uniform bounds for the conditional averages.}
-We use compact coordinates to include poles of the slopes. Represent each real
-nonnegative line by a jet $v$ with $v_1+v_3=1$, and put
-$X(v)=(v_1-v_3,\sqrt2\,v_2)$. Then $|X|\le1$ and
-\[
- 4B_0(v,u)=|X(v)-X(u)|^2+1-|X(v)|^2+1-|X(u)|^2 .
-\]
-Write $X_h(a),Y_h$ for the resulting left and right points at zero, with
-$h=0$ denoting the squared decaying solutions. For $h>0$ each deficit
-$1-|X|^2=2B_0(v,v)$ is at least $ch$. Indeed the Lagrange identity bounds
-it below by $4h$ times the squared solution norm on the adjoining unit
-interval. That norm has a positive minimum by compactness of the phases,
-amplitudes, $0\le h\le1$ and normalized jets, and uniqueness of the initial
-value problem. The numerator of the Green formula is bounded in this normalization.
-
-For clarity, the map from the entering closed disc to $X_h(a)$ is smooth
-in the entering point, $a$ and $h$ down to zero, with uniform bounds.
-Forward transfer preserves the nonnegative cone by the Lagrange identity,
-so the normalizing divisor never vanishes. At $h=0$ a boundary input gives
-the squared second-order line. The map from the second-order projective
-circle to the boundary is a diffeomorphism, since in slope coordinates it is
-\[
-       m\longmapsto \frac{(1-2m^2,2\sqrt2\,m)}{1+2m^2}.
-\]
-Thus $\partial_a X_0$ is uniformly nonzero for every boundary input.
-Conversely a boundary output at $h=0$ requires a boundary input by
-conservation of the form.
-
-By compactness, for small fixed $\eta>0$ and small $h\ge0$, whenever
-$1-|X_h(a)|^2<\eta$, some component of $\partial_a X_h(a)$ has magnitude
-bounded below by a fixed positive number. A uniform second derivative bound
-allows a partition of $I$ into a bounded number of short intervals so that,
-on each meeting this region, one component has derivative bounded away from
-zero throughout the interval. On the remaining intervals the deficit itself
-bounds the denominator below. Hence for $G_h=G_{H_\omega}(0,0,ih)$,
-\begin{equation}\label{eq:zeroavg}
- \sqrt h\int_I\operatorname{Im}G_h\,w(a)\,da\le C,\qquad
- \int_I\mathbf1_{\{|\Delta|<\varepsilon\}} w(a)\,da\le C\varepsilon .
-\end{equation}
-Indeed for the first inequality integrate $C\sqrt h/(h+t^2)$ using the
-chosen component of $X_h-Y_h$ as $t$. For the second, $|\Delta|<\varepsilon$
-implies $|X_0-Y_0|\le C\varepsilon$ by the displayed slope map. The same
-estimate holds with the weight $N^{-1/2}$ since $N\ge c>0$ by the unit
-interval estimate for the normalized squared solutions.
-
-\emph{Resolving the peaks.}
-For the fixed exterior data, $X_h,Y_h$ tend uniformly on $I$ to $X_0,Y_0$ by
-convergence at the entering endpoints and finite transfer. Thus away from
-small disjoint neighbourhoods of the matches, the two points are separated
-and the scaled integral tends to zero. In the same region $|\Delta|$ is
-bounded below wherever defined. In each neighbourhood put $a=a_j+\sqrt h\,t$.
-By \eqref{eq:zeroh} and \eqref{eq:zerohalf},
-\[
- h\operatorname{Im}G_h(a_j+\sqrt h\,t)
- \longrightarrow \frac{1}{2\Delta'(a_j)^2t^2+N(a_j)}
-\]
-uniformly on bounded $t$ intervals. Throughout the rescaled neighbourhood the
-left side is bounded by $C/(1+t^2)$, now with a constant allowed to depend
-on the exterior data. Indeed $|\Delta(a)|\ge c|a-a_j|$, the slope error is
-uniformly $o(\sqrt h)$ and $n_{-,h}+n_{+,h}$ is bounded below.
-The factors $w(a_j+\sqrt h\,t)$ converge in local $L^1(dt)$ to $w(a_j)$
-by Lebesgue differentiation. Consequently
-\[
- \begin{split}
- \lim_{h\downarrow0}\sqrt h\int_I\operatorname{Im}G_h(a)w(a)\,da
-   &=\frac{\pi}{\sqrt2}\,K_{\rm ext},\\
- K_{\rm ext}
-   &=\sum_j\frac{w(a_j)}{|\Delta'(a_j)|\sqrt{N(a_j)}}\\
-   &=\lim_{\varepsilon\downarrow0}
-     \frac1{2\varepsilon}\int_{\{a\in I:\,|\Delta(a)|<\varepsilon\}}
-                          \frac{w(a)}{\sqrt{N(a)}}\,da .
- \end{split}
-\]
-The last equality follows by changing variable to $\Delta$ near each match.
-The uniform bounds \eqref{eq:zeroavg} permit averaging both limits over the
-fixed data. Hence $K=\mathbb E K_{\rm ext}<\infty$ and the Green limit follows.
-Without $N^{-1/2}$ the same change of variable and bound give the expectation
-of $\sum_j w(a_j)/|\Delta'(a_j)|$. This equals $C_*/\sqrt2$ by
-Theorem~\ref{thm:zerotail} and $|G_*|=1/(2\Delta^2)$. Since $N(a_j)$ is finite
-and positive at every match, $K>0$ if and only if $C_*>0$.
-
-\emph{From heights to intervals.}
-The measure $\nu$ is even because complex conjugation takes $H$ to $-H$
-when $p=0$, so the diagonal Green functions at $z$ and $-\bar z$ are
-negative conjugates. Set $\sigma_h(A)=h^{-1/2}\nu(hA)$. For each $s>0$,
-\[
- \int_\R \frac{s}{t^2+s^2}\,d\sigma_h(t)
- =\sqrt h\,\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ish)+O(sh^{3/2})
- \longrightarrow\frac{\pi K}{\sqrt{2s}} .
-\]
-The error allows for the linear Herglotz term. The limit is the same integral
-against $\sigma(dt)=(K/2)|t|^{-1/2}dt$, by $t=sx^2$ on the positive half-line
-and $\int_0^\infty 2\,dx/(1+x^4)=\pi/\sqrt2$.
-
-To see uniqueness directly, push $(1+t^2)^{-1}d\sigma_h$ to $[0,1]$ by
-$u=(1+t^2)^{-1}$. Its mass stays bounded by the case $s=1$. Every weak
-subsequential limit integrates $s/(1+(s^2-1)u)$ as does the corresponding
-pushforward for $\sigma$, for every $s>0$. Dividing by $s$ and expanding
-at $s^2-1=0$ gives all moments, which determine a finite measure on $[0,1]$
-by polynomial approximation. Evenness therefore gives vague convergence on
-$\R$, since a continuous compactly supported even test multiplied by $1+t^2$
-is a continuous function of $u$ vanishing near $u=0$. The limit has no mass
-at $\pm1$, so $\sigma_h((-1,1))\to\sigma((-1,1))=2K$.
-\end{proof}
-
-\begin{remark}\label{rem:zerodos}
-The power law for the density in Theorem~\ref{thm:zerodos} is a statement about
-rescaled measures. A pointwise asymptotic for $d\nu/dE$ would require further work.
-The exact identity \eqref{eq:zeroh} also gives an integrated error estimate,
-\begin{equation}\label{eq:zerolorentz}
- \lim_{h\downarrow0}\sqrt h\,\mathbb E
- \left|\operatorname{Im}G_{H_\omega}(0,0,ih)-\frac{1}{2\Delta^2+hN}\right|=0 .
-\end{equation}
-Indeed the two terms have the same rescaled limit at each match and the same
-integrable majorant there. The conditional integral of the second term times
-$\sqrt h$ is bounded uniformly by \eqref{eq:zeroavg} and $N\ge c$, splitting
-at $|\Delta|=\sqrt h$ and summing over dyadic annuli. This proves the assertion
-by dominated convergence. At a match, $y_-^2$ is an eigenfunction and
-$h\operatorname{Im}G_h\to1/N$ directly by \eqref{eq:zerohalf}.
-
-The model expression $i/(2\Delta^2-izN)$ in \eqref{eq:zerolorentz} at $z=ih$
-suggests a resonance interpretation.
-For $S=-\partial^2-q_1/4$, formally replacing $\Delta$ by
-$\varepsilon/\varphi(0)^2$ near an eigenvalue $\varepsilon$ of $S$ with normalized
-eigenfunction $\varphi$, and $N$ by $\|\varphi\|_4^4/\varphi(0)^4$, places the
-pole of the model at $-2i\varepsilon^2/\|\varphi\|_4^4$. This is a heuristic.
-The proof establishes neither a meromorphic continuation nor real-axis error bounds.
-
-The Dyson singularity of random hopping chains has the different form $1/|E\ln^3|E||$.
-It goes with a localization length that diverges like $|\ln|E||$ at the band centre,
-as quoted by Krishna and Bhatt \cite[Section~2]{KB21}. Here $\gamma(0)>0$.
-\end{remark}
-
-\begin{status}
-Proved above on 2026-12-18. The extension to $K=0$ uses the same
-estimates. Without (E) Theorem~\ref{thm:zerotail} gives the sharper
-linear asymptotic for the interval mass. The script
-\texttt{check\_zero\_average.py} checks the pairing, the constant-tail
-normalization and the Poisson integral exactly. For smooth transitions to
-constant exteriors it integrates over one full amplitude with the observation
-inside the next cell. At $h=10^{-9}$ the scaled integral is $2.5020$ against
-$2.5034$ from the independent second-order equations, a relative error below
-$0.0006$. This checks one conditional integral. The script
-\texttt{check\_zero\_dos.py} tests the uniform law on $[-1,1]$ and the particular
-bump specified there, with 300 cells on each side. Four tuned samples give
-the residue to relative error $2\cdot10^{-5}$. The estimate of $K$ from
-$2\cdot10^5$ samples is $0.189\pm0.002$ with the cell average. Thus the
-predicted interval mass is about $0.38\sqrt h$. The script
-\texttt{check\_zero\_laws.py} repeats the test for amplitudes uniform on $[-3,3]$
-and on $[-0.5,1.5]$. There $\pi K/\sqrt2$ is $0.296$ and $0.141$. The means of
-$\sqrt h/(2\Delta^2+hN)$ are $0.288\pm0.002$ at $h=10^{-4}$ and $0.142\pm0.005$ at
-$h=10^{-6}$. Sample by sample at $h=10^{-8}$ the scaled mean absolute errors of
-\eqref{eq:zerolorentz} are $3\cdot10^{-4}$ and $7\cdot10^{-4}$. For the second law
-$\gamma(0)=0.010$, and 1200 cells on each side were needed. The finite samples establish
-neither the limit nor the resonance heuristic. The comparison in \cite{KB21}
-was checked in Section~2. Claude read the proof line by line on 2026-12-18 and found
-no error. It checked the identities \eqref{eq:zeroh} and \eqref{eq:zerohalf}, the
-identity for $4B_0(v,u)$ and the moment argument by hand. Review by an expert and a
-priority search remain open.
 \end{status}
 
 \section{Bounds and singularities of the density of states}\label{sec:dos}
@@ -1948,7 +1106,10 @@ all sufficiently small $h$, with uniform constants.
 \end{theorem}
 
 \begin{proof}
-Fix the current label $a$ and average the sample density at $t$ over
+\emph{Idea.} A sample near energy $a$ on a plateau with label $a$ looks like the free operator at distance $k^3=|t-a|$ from its zero energy, with density of order $k^{-2}$, as soon as the plateau is longer than
+$1/k$. The plateaus of length at least $1/k$ have total weight of order $1/\log(1/k)$. The product of the two is the kernel $K$.
+
+\emph{The averaged density for one label.} Fix the current label $a$ and average the sample density at $t$ over
 everything else, including the position and length of the current block.
 Denote the result by $W(t,a)$, using the product and length weights in
 Theorem~\ref{thm:plateau}. Then $d(t)=\int W(t,a)\,d\sigma(a)$.
@@ -1958,7 +1119,7 @@ We prove, uniformly in $a$ in the compact support,
  \qquad(0<|t-a|\to0),\qquad A=1-\log 2.
 \end{equation}
 
-Work on a compact energy interval and put $k=|t-a|^{1/3}$.
+\emph{Two bounds.} Work on a compact energy interval and put $k=|t-a|^{1/3}$.
 The short-block bound $D_x(t)\le C L_n^2$ holds throughout each block.
 For $k>0$ we also have
 \[
@@ -1976,7 +1137,7 @@ $c k/(1+2c k)$, comparable to $k$ on our compact interval. When $k2^n$ is
 bounded the short-block bound suffices. Thus $W(t,a)$ is continuous in $t$
 off $a$ by dominated convergence.
 
-Put $m=\lfloor\log_2(1/k)\rfloor$ for small $k$. The contribution of $n\le m$
+\emph{The asymptotics.} Put $m=\lfloor\log_2(1/k)\rfloor$ for small $k$. The contribution of $n\le m$
 is $O(k^{-2}/m^2)$ by summing the short-block bound.
 For $n>m$ retain the points at distance at least $m/k$ from both plateau
 ends as in Theorem~\ref{thm:plateau} with $h=k^3$. The discarded weight
@@ -1985,7 +1146,7 @@ On the retained part, of weight asymptotic to $1/((1+3A)m)$, the relative
 error from the free density $1/(6\pi k^2)$ is $O(1/m)$.
 This proves \eqref{eq:plateaukernel} since $\log(1/k^3)\sim3m\log 2$.
 
-At $t=a$, on the middle half of the plateau, locality against the constant
+\emph{The value at the label.} At $t=a$, on the middle half of the plateau, locality against the constant
 solution gives first derivatives $O(2^{-n})$ and second derivatives
 $O(4^{-n})$ for the normalized jets. Thus the pairing $b$ has modulus
 at most $C4^{-n}$. The lower rate from the preceding bump gives
@@ -1993,7 +1154,7 @@ $\operatorname{Re}b\ge c4^{-n}$, so $D_x(a)\ge c'4^n$ there.
 The weights of these middle halves are $1/(2(1+3A)n(n+1))$.
 Consequently $W(a,a)=+\infty$.
 
-These bounds prove the equivalence in \eqref{eq:plateaucriterion}.
+\emph{The criterion and the limits.} These bounds prove the equivalence in \eqref{eq:plateaucriterion}.
 When $d(E)$ is infinite, Fatou's lemma for the continuous sample densities
 gives both one-sided limits. Otherwise use
 \[
@@ -2005,14 +1166,14 @@ $\int_0^r K(u)\,du\le 3r K(r)$. Split at $|E-a|=2h$.
 Dominated convergence in $a$ now applies to both one-sided averages
 of $W$, since $\sigma(\{E\})=0$.
 
-Finally take the law of $\sum_{j\ge1} b_j8^{-j}$ for independent digits
+\emph{The Cantor set.} Finally take the law of $\sum_{j\ge1} b_j8^{-j}$ for independent digits
 uniform on $\{0,2,4,7\}$. Each level $j$ consists of $4^j$ separated
 intervals of length $8^{-j}$ and mass $4^{-j}$. Hence on the support
 $\sigma(I_r(E))$ is between fixed positive multiples of $r^{2/3}$ for
 $0<r<1$, by taking $8^{-j}\le r<8^{1-j}$. The level covers and the upper
 mass bound applied to arbitrary interval covers give dimension $2/3$.
 
-For a fixed small $r_0>0$, the average of $K(|t-a|)$ over $I_h(E)$ is
+\emph{The growth on the Cantor set.} For a fixed small $r_0>0$, the average of $K(|t-a|)$ over $I_h(E)$ is
 between constant multiples of $K(\max(h,|E-a|))$, by the same splitting
 and monotonicity. Use \eqref{eq:plateaukernel} for $|E-a|<r_0$ and
 $h<r_0/2$. The remaining labels contribute a bounded amount.
@@ -2195,7 +1356,10 @@ Lyapunov exponent everywhere and continuous positive sample densities.
 \end{theorem}
 
 \begin{proof}
-By Theorem~\ref{thm:dospoint}, $P=\{d=+\infty\}$. The sample density is
+\emph{Idea.} For blocks with labels $a_j$ and weights $w_j$ the density of states is comparable to the potential $\sum_jw_j|E-a_j|^{-2/3}$, cut off at heights that tend to infinity with the plateau lengths.
+So the question becomes on which sets such a potential can be infinite, and these are the polar sets.
+
+\emph{Necessity.} By Theorem~\ref{thm:dospoint}, $P=\{d=+\infty\}$. The sample density is
 lower semicontinuous, including at the pole of a free translate. Fatou's
 lemma gives the same for $d$, so $P$ is a countable intersection of open
 sets. The real part $s(0)$ of the left slope at energy zero in the proof
@@ -2207,7 +1371,7 @@ The pairing bound then gives boundedness of $P$.
 Apply \eqref{eq:dosenvelope} on a compact interval containing $P$ to
 obtain polarity.
 
-Conversely let $P$ be a nonempty bounded polar $G_\delta$ set.
+\emph{From the polar set to a potential.} Conversely let $P$ be a nonempty bounded polar $G_\delta$ set.
 By Hansen and Netuka \cite[Theorem~1.3, (i) and (iii)]{HNpolar} there
 is a probability measure carried by a countable subset of $P$ whose
 potential is infinite \emph{exactly} on $P$. Indeed take a countable
@@ -2218,7 +1382,7 @@ enumerate the pieces as $(a_j,w_j)$ with $\sum_jw_j=1$. Thus
 \[
  P=\left\{E:\sum_j w_j |E-a_j|^{-2/3}=+\infty\right\}.
 \]
-Choose powers of two $L_j\ge2$ with $w_j L_j^2\ge1$.
+\emph{The family.} Choose powers of two $L_j\ge2$ with $w_j L_j^2\ge1$.
 Use the smooth blocks of Theorem~\ref{thm:plateau}, with label $a_j$ and
 plateau length $L_j$. Draw the indices independently from block to block,
 with probabilities $w_j/(L_j B)$, where $B=\sum_j w_j/L_j$.
@@ -2229,7 +1393,7 @@ uniform bounds on every derivative. The fixed bumps exclude constant
 samples, so Theorems~I.\ref{I-thm:nonpositive} and~\ref{thm:plateau}
 give the asserted sample properties and positive exponent.
 
-On each compact energy interval put $k=|E-a_j|^{1/3}$. Uniformly in
+\emph{The density in one block.} On each compact energy interval put $k=|E-a_j|^{1/3}$. Uniformly in
 the neighboring blocks we have
 \begin{equation}\label{eq:polarblock}
  \begin{split}
@@ -2247,7 +1411,7 @@ $|b|\le C L_j^{-2}$, while the preceding bump gives
 $\operatorname{Re}b\ge c L_j^{-2}$ as in Theorem~\ref{thm:plateaukernel}.
 The formula $\pi D_x=\operatorname{Re}b/|b|^2$ proves the bound.
 
-It follows that $d(E)$ is bounded above and below by positive multiples of
+\emph{Conclusion.} It follows that $d(E)$ is bounded above and below by positive multiples of
 \[
  \sum_j w_j\min(L_j^2,|E-a_j|^{-2/3}).
 \]
@@ -2288,7 +1452,8 @@ $\inf\sigma(-3\partial^2-q_1)\ge0$ almost surely. Then $\nu$ is absolutely
 continuous and $\nu(I_h(E))\le6h^{1/3}$ for all $E$ and $h>0$. Unless the
 family is almost surely a single translate of the free operator,
 $\gamma(E)>0$ at every real $E$ and
-$\sup_{E\in J}\nu(I_h(E))=o(h^{1/3})$ for each compact interval $J$.
+$\sup_{E\in J}\nu(I_h(E))=o(h^{1/3})$ for each compact interval $J$. If the infimum is $m_*>0$, then $\nu$ has a real
+analytic density, which is holomorphic in $|\operatorname{Im}E|<2(m_*/3)^{3/2}$.
 \end{corollary}
 
 \begin{proof}
@@ -2305,12 +1470,14 @@ tends to $\gamma(E)$ by Proposition~\ref{prop:thouless}(ii). The same holds for
 $-\operatorname{Re}r_R(E+ih)$ by reflection and conjugation, which preserve the
 real top exponent by Proposition~\ref{prop:ip}(i). Fatou's lemma applied to the
 nonnegative difference gives $2\gamma(E)\ge\mathbb E\operatorname{Re}(r_L(E)-r_R(E))>0$
-by strict separation and ergodicity.
+by strict separation and ergodicity. If $m_*>0$, Theorem~I.\ref{I-thm:onesidedcone}(iii) continues the upper Green's function
+on the diagonal to $\operatorname{Im}z>-2(m_*/3)^{3/2}$ with locally uniform bounds that do not depend on the sample, and averaging
+gives the last assertion.
 \end{proof}
 
 \begin{status}
 Proved above, added on 2026-12-19, as a consequence of
-Theorem~I.\ref{I-thm:velform}.
+Theorem~I.\ref{I-thm:velform}. The last assertion was added on 2026-12-26 by Claude; it has no separate test.
 The script \texttt{check\_velform\_dos.py} takes
 $q_1=-\frac12+2\cos2\pi x$, positive on intervals, with $m_*=0.4831$, and a
 nonconstant periodic $p$. At $E=-1,0,0.7$ and $h=0.3,0.03,0.003$ it finds
@@ -2456,13 +1623,16 @@ continuous positive sample densities realizing this pair, with
 \end{theorem}
 
 \begin{proof}
-Theorem~\ref{thm:dospolar} and Step~2 of Theorem~\ref{thm:velgapdos}
+\emph{Idea.} The construction superposes two kinds of blocks. Those with labels in $P$ make the density infinite exactly on $P$. Those with labels outside $K$, close to its boundary, make it unbounded near
+$\partial K$ but have weights so small that they add only a bounded amount on $K$. The plateau lengths are chosen last, and so long that the weak tail is as large as required.
+
+\emph{Necessity.} Theorem~\ref{thm:dospolar} and Step~2 of Theorem~\ref{thm:velgapdos}
 give polarity and a uniform density bound outside a compact interval.
 The complement of $K$ is open by definition, so $K$ is closed, and it is bounded. By lower semicontinuity, $P\subseteq K$ and each
 $\{d>N\}$ is open and meets every open subinterval of $\operatorname{int}K$.
 Baire's theorem gives the inclusion for the interior.
 
-By ergodicity, free translates either have probability zero or give a
+\emph{The weak tail.} By ergodicity, free translates either have probability zero or give a
 single translate. In the latter case $d(E)=(6\pi)^{-1}|E-a|^{-2/3}$
 and $s^{2/3}d_{\R}^*(s)=2^{2/3}/(6\pi)$. In the first case $M=\sup_{\R}D_0$ is finite almost surely by the bound at infinity
 and continuity (Theorem~I.\ref{I-thm:velform}), and measurable by taking
@@ -2475,7 +1645,7 @@ $\int_U D_0\le C s^{1/3}$ before averaging, for $|U|=s$. Thus
 \]
 by dominated convergence.
 
-For the converse, the periodic example of Theorem~\ref{thm:dospolar}
+\emph{The converse: blocks of any length.} For the converse, the periodic example of Theorem~\ref{thm:dospolar}
 suffices if $K$ is empty. Otherwise use its block construction with
 bounded labels $a_{jn}$, summable positive weights $w_{jn}$ and lengths
 $L_{jn}\ge2$ that are powers of two. Choose blocks with probabilities
@@ -2488,13 +1658,13 @@ estimates of Theorem~\ref{thm:dospolar} are uniform in the neighbouring blocks. 
 \]
 We use two kinds of rows, with $n\ge1$ and $w_{jn}L_{jn}^2\ge1$ throughout.
 
-If $P\ne\varnothing$, take the atomic measure of Theorem~\ref{thm:dospolar}
+\emph{Rows for $P$.} If $P\ne\varnothing$, take the atomic measure of Theorem~\ref{thm:dospolar}
 with potential infinite exactly on $P$. For each atom $b_j$ of mass
 $\mu_j$ use $a_{jn}=b_j$, $w_{jn}=2^{-n}\mu_j$. As in that proof these
 rows give divergence exactly on $P$. The atoms are dense in $P$, since
 the potential is bounded on sets at positive distance from the atoms.
 
-For a countable dense subset $\{z_j\}$ of $\partial K$ add separate rows
+\emph{Rows for the boundary of $K$.} For a countable dense subset $\{z_j\}$ of $\partial K$ add separate rows
 with $a_{jn}\notin K$, $|a_{jn}-z_j|<2^{-j-n}$ and
 \[
  w_{jn}=2^{-j-n}\operatorname{dist}(a_{jn},K)^{2/3}.
@@ -2504,7 +1674,7 @@ point outside $K$ all but finitely many labels stay a positive distance
 away, and the exceptional terms are capped. Thus there is local boundedness
 off $K$ and no change to $P$.
 
-Increase $\eta(s)$ by $s^{1/3}$; this makes the final bound also give essential unboundedness. In each row choose $1\ge s_{j0}>s_{j1}>\cdots$
+\emph{The lengths.} Increase $\eta(s)$ by $s^{1/3}$; this makes the final bound also give essential unboundedness. In each row choose $1\ge s_{j0}>s_{j1}>\cdots$
 tending to zero with $\eta(s)\le w_{jn}^2$ for $0<s\le s_{j,n-1}$,
 and enlarge $L_{jn}$ so $L_{jn}^{-3}\le s_{jn}$. Every $I$ in the statement
 contains a row limit: since $K$ is closed, $K=\operatorname{int}K\cup\partial K\subseteq\overline P\cup\partial K$,
@@ -2532,35 +1702,184 @@ used in Theorem~\ref{thm:dospolar}. Priority for the joint realization
 and rates remains open (notes/priority-periodic-dos.md).
 \end{status}
 
+\subsection*{What one interval of energies determines}
+
+For a Schr\"odinger operator the density of states of a constant potential forces the potential to be constant, because
+the first invariant after the mean contains its variance. For $H$ the corresponding invariant contains the variances of $p$ and of $q_1$ with
+opposite signs, so the two can balance. The next theorem gives the sign of the part in $q_1$ and shows that the balance occurs.
+
+\begin{theorem}\label{thm:dosinterval}
+In the setting of Proposition~\ref{prop:ergodic} let $m_*=\inf\sigma(-3\partial^2-q_1)$, which is almost surely constant, and
+\[
+ J=\mathbb E\bigl[\tfrac34q_{1,x}^2-q_1^3\bigr]+(\mathbb Eq_1)^3 .
+\]
+\begin{enumerate}
+\item[(i)] $J\ge3m_*\operatorname{Var}q_1+\tfrac9{28}\mathbb E q_{1,x}^2$, for $m_*$ of either sign. The constant $3$ is best possible.
+\item[(ii)] If $m_*>0$, the restriction of $\nu$ to any nonempty open interval determines $\nu$, hence $\gamma$ and the numbers
+$\mathbb Eq_1$, $\mathbb Ep$, $\operatorname{Cov}(q_1,p)$ and $9\operatorname{Var}p-J$.
+\item[(iii)] Let $m_*>0$, and suppose that $\nu$ agrees on a nonempty open interval with the density of states of a constant pair $(c,b)$. Then $c<0$,
+$\mathbb Eq_1=c$, $\mathbb Ep=b$, and
+\[
+ \operatorname{Var}p=\tfrac19J\ge\tfrac13m_*\operatorname{Var}q_1+\tfrac1{28}\mathbb E q_{1,x}^2 .
+\]
+In particular $q_1$ is constant if and only if $p$ is constant.
+\item[(iv)] For every $c<0$, $b\in\R$ and $\eta>0$ there are nonconstant real analytic $q_1,p$ of period one with
+$m_*>|c|-\eta$ that have the density of states of the constant pair $(c,b)$ on all of $\R$.
+Among these pairs $\operatorname{Var}p/\operatorname{Var}q_1$ is unbounded.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Let $m<m_*$. The solution of $-3\psi''-q_1\psi=m\psi$ that is square integrable at $-\infty$ is unique up to a factor and has no zeros.
+Indeed, with value one at a fixed endpoint it minimizes the shifted quadratic form on the left half-line by coercivity on zero-trace variations.
+A zero would give a zero-energy state for the shifted form by extension by zero. Finite left Dirichlet truncations converge by density in the form norm
+and locally in $C^1$ by the equation, giving measurability. Thus $a=\psi'/\psi$ is stationary.
+Comparison in $a_x=-(m+q_1)/3-a^2$ gives $|a|\le((|m|+\|q_1\|_\infty)/3)^{1/2}$, since larger absolute values force blowup in one time direction.
+Differentiation bounds all derivatives. With $b=3a^2+m\ge m$ this equation is
+$-q_1=3a_x+b$. Means of $x$-derivatives of bounded stationary functions vanish. Hence $\mathbb E\,a_xg(a)=0$ for smooth $g$,
+$\mathbb Ea_x^3=-2\,\mathbb E\,aa_xa_{xx}$ and, with $\beta=\mathbb Eb=-\mathbb Eq_1$,
+\[
+ \operatorname{Var}q_1=9\,\mathbb Ea_x^2+\operatorname{Var}b,\qquad
+ J=27\,\mathbb E\bigl[(\tfrac12a_{xx}-aa_x)^2+3a^2a_x^2+ma_x^2\bigr]+\mathbb E(b-\beta)^2(b+2\beta).
+\]
+For $X=a_{xx}$ and $Y=aa_x$,
+\[
+ (X/2-Y)^2+3Y^2=(X-5Y)^2/7+3(X+2Y)^2/28,\qquad q_{1,x}=-3(X+2Y).
+\]
+Use $b+2\beta\ge3m$ and let $m\uparrow m_*$ in the resulting bound. For $q_1=-1+\varepsilon\cos\kappa x$ with random phase the quotient
+$J/(m_*\operatorname{Var}q_1)$ tends to $3+\frac34\kappa^2$ as $\varepsilon\to0$, so $3$ is best possible.
+
+(ii) By Corollary~\ref{cor:velformdos} $\nu$ has a real analytic density on $\R$, which one interval determines.
+By Proposition~\ref{prop:ergodic}(iv), $\nu$ determines $w$. The expansion of $w$ in Proposition~II.\ref{II-prop:avg}(iv)
+holds with $\mathbb E$ in place of the average over a period, by integrating $w'=-\mathbb EG_H$ with $w-\zeta_+\to0$ at $i\infty$.
+The remainder in Theorem~I.\ref{I-thm:boundary}(iv) is uniform and total derivatives have zero mean.
+Its coefficients give $\mathbb Eq_1$, $\mathbb Ep$, $\mathbb E\,q_1p$ and $9\,\mathbb Ep^2-\mathbb E[\frac34q_{1,x}^2-q_1^3]$.
+
+(iii) The constant pair has the density $\frac1{2\pi}\sum1/|3k^2-c|$, summed over the real $k$ with $k^3-ck-b=E$. For $c=0$ it diverges at $-b$.
+For $c>0$ start on a subinterval avoiding the two critical values. Between them the positive sum diverges at either endpoint.
+Outside them the sole real branch continues analytically through the nearer critical value, where the other two roots meet,
+and its contribution diverges at the farther one. In each case analytic continuation contradicts local boundedness of the density of $\nu$.
+Thus $c<0$ and (ii) applies to both pairs. For the constant pair the last two numbers in (ii) vanish.
+This gives the displayed relation, with (i). If one of the two variances is zero, so is the other.
+
+(iv) Let $t=N\pi$, $N=1,2,\ldots$, $\alpha=((t^2-c)/3)^{1/2}$ and $f=e^{i(i\alpha-t)x}+\varepsilon e^{i(i\alpha+t)x}$, $\varepsilon>0$. For the constant pair, $Hf=\lambda_0f$ with
+$\lambda_0=-b+2i\alpha(\alpha^2+t^2)$, and $f$ is a Floquet solution in $N_+(\lambda_0)$. By
+Theorem~V.\ref{V-thm:transform}(iv) the transformed pair has period one and the multipliers of the constant pair, hence the same $w$ and $\nu$.
+Here $q_1=c+3(\log\tau)_{xx}$ with $\tau=\int_x^\infty|f|^2$, and $e^{2\alpha x}\tau$ is periodic and not constant, so $q_1$ is not constant. As
+$\varepsilon\to0$, $q_1\to c$ uniformly and $m_*\to-c$.
+The period $1/N$ of $q_1$ gives $\mathbb E q_{1,x}^2\ge4\pi^2N^2\operatorname{Var}q_1$ by Fourier expansion.
+Thus (iii) gives a ratio at least $m_*/3+\pi^2N^2/7$ for sufficiently small $\varepsilon$.
+\end{proof}
+
+\begin{status}
+Proved above, added on 2026-12-26 by Claude. The substitution in (i) is Miura's for the Korteweg--de Vries equation. The script \texttt{check\_dos\_rigidity.py} verifies
+the means of the expansion coefficients and the identity in (i) exactly. It tests (i) on $400$ random periodic $q_1$ with $m_*$ of either sign, and finds
+the quotient $J/(m_*\operatorname{Var}q_1)=3.011$ for a long wave. It reads the invariant in (ii) from one multiplier at high energy
+(relative error $10^{-3}$ after extrapolation). For four pairs as in (iv), one of them with $c>0$, the traces of the monodromy matrix and its inverse agree with those of
+the constant pair, and $\operatorname{Var}p=J/9$ to $10^{-9}$. For $c=0$ such pairs are in Part V, Section 3.
+Two searches found no statement of this kind. Codex reviewed the original proof on 2026-12-26 and added the derivative term
+and the unbounded ratio. See \texttt{check\_dos\_gradient.py} for the square identity and periodic tests. Sharpness of the derivative coefficient,
+independent review of the additions and priority are open.
+\end{status}
+
+\begin{theorem}\label{thm:doshull}
+Fix $c<0$, $b\in\R$, $h>0$ and a finite or countably infinite rationally independent family of positive frequencies $\omega_j$.
+There are real analytic Bohr almost periodic pairs with $m_*>0$ and the density of states of $(c,b)$,
+arbitrarily close to $(c,b)$ uniformly on $|\operatorname{Im}x|\le h$, for which every $\omega_j$ occurs in $q_1$.
+The phase distribution is Haar measure on the product of circles.
+\end{theorem}
+
+\begin{proof}
+\emph{Idea.} Double commutation at a nonreal energy inserts a seed that changes the coefficients but not the Floquet multipliers, hence not the density of states. Each seed brings in one
+frequency $\omega_j=2t_j$. Infinitely many frequencies are adjoined one at a time, by changes so small that every frequency already present survives.
+
+\emph{Finitely many frequencies.} First take finitely many distinct frequencies. Write $t_j=\omega_j/2$, $\alpha_j=((t_j^2-c)/3)^{1/2}$ and
+\[
+ r_j^\pm=-\alpha_j\pm it_j,\qquad f_j=e^{r_j^-x}+A_je^{i\theta_j}e^{r_j^+x},\qquad
+ M=\int_x^\infty f(y)f(y)^*\,dy
+\]
+with $f$ a column and $A_j$ complex. As in Theorem~\ref{thm:dosinterval}(iv) the energies
+$-b+2i\alpha_j(\alpha_j^2+t_j^2)$ are in the upper half-plane and distinct. Successive applications of
+Theorem~V.\ref{V-thm:transform} give in any order
+\[
+ q_1=c+3(\log\det M)'',\qquad p=b-3\partial_x\operatorname{Im}(f^*M^{-1}f').
+\]
+Indeed $M=D G(\theta+\omega x)D^*$ with $D_{jj}=e^{r_j^-x}$ diagonal and $G$ the Gram matrix at zero,
+uniformly positive on the torus by independence of distinct exponentials. With $R$ the remaining indices,
+$\tau=M_{11}$ and $v=M_{R1}/\tau$, the remaining solutions become $F=f_R-vf_1$ by right decay.
+Their Gram matrix is the Schur complement, by differentiation and decay. Factoring out $D$ at each step shows that right decay persists
+and that the coefficients are analytic functions of the phases. The determinant formula follows by multiplication of the pivots.
+Block inversion splits $f^*M^{-1}f'$ into $\bar f_1 f_1'/\tau$ and the pairing of $F$ with $f_R'-vf_1'$ through the inverse Schur complement.
+Replacing the latter vector by $F'$ changes only the real part since $v'=-F\bar f_1/\tau$.
+
+\emph{The density of states.} For rational multiples of $2\pi$ all seeds are Floquet solutions for a common period and the subtraction above preserves their multipliers.
+Part (iv) of the same transformation theorem (rescale the period to one) preserves the background multipliers.
+Hence for each starting phase the period mean of the diagonal resolvent is the background value by Proposition~II.\ref{II-prop:avg}.
+Averaging in phase gives the same identity by translation invariance. Approximate arbitrary finite lists by such lists of distinct frequencies.
+The coefficients converge locally with all derivatives and are uniformly bounded with their derivatives by compactness and positivity of $G$.
+At fixed nonreal energy the resolvents converge strongly on $L^2$ by the common core $C_c^\infty$.
+Their uniform $L^2\to H^3$ bound by the equation and interpolation of lower derivatives gives,
+by duality and interpolation, a uniform $H^{-1}\to H^2$ bound. Approximating $\delta_0$ in $H^{-1}$ thus gives convergence
+of diagonal values and dominated convergence of their averages. This proves equality of the densities of states and applies also to the limit below.
+
+\emph{Adjoining a frequency.} To adjoin one frequency, first give it amplitude zero and apply its transformation first.
+Its pure exponential $e^{rx}$ leaves the constants fixed and multiplies every remaining exponential $e^{zx}$ by
+$d_r(z)=(z-r)/(z+\bar r)$ by direct integration. Thus replacing each old $A_j$ by
+$A_jd_r(r_j^-)/d_r(r_j^+)$ recovers the previous pair exactly, since constant rescalings of seeds cancel.
+The new $\det G$ is the previous one times a positive constant by the pivot formula, also upon analytic continuation in the phases.
+
+\emph{Keeping every mode.} Starting from the empty list, keep $\det G$ zero-free on $|\operatorname{Im}\theta_j|\le h\omega_j$.
+After each such adjunction perturb the amplitudes slightly. Compactness preserves this condition and permits arbitrarily small changes of both
+coefficients there. Each first Fourier coefficient of $q_1$ in a coordinate direction is real analytic in the amplitudes on the entire
+finite complex parameter space by positivity on real phases. None vanishes identically. Indeed, take all other seeds pure and apply them first.
+For the one remaining seed the linear term at frequency $\omega_j$ in the normalized pivot is
+$-A_j/(r_j^++\overline{r_j^-})$ up to a nonzero factor, and two derivatives preserve nonvanishing.
+Thus a dense open set of perturbations keeps all these modes nonzero.
+
+\emph{The limit.} At step $n$ take the uniform change smaller than $2^{-n}$ times the minimum of the desired tolerance and all previously retained mode
+moduli at step $n-1$. Each mode then survives the uniform limit on the product torus.
+Cauchy's estimates give convergence of all spatial derivatives on the real axis.
+Translation by $\omega x$ is ergodic by rational independence, and uniform trigonometric approximation identifies the torus coefficients
+with the Bohr coefficients for every starting phase, up to phase factors. Taking the tolerance below $|c|$ ensures $m_*>0$.
+\end{proof}
+
+\begin{status}
+Proved above by Codex on 2026-12-26. The finite Gram formula iterates Part V. The point here is preservation of prescribed modes in the limit.
+The script \texttt{check\_dos\_hull.py} compares all six orders for three seeds at twelve phases, checks compensation and samples the three modes.
+It does not test the infinite limit. Independent review and priority are open.
+\end{status}
+
 \section*{Acknowledgments}
-This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
 
 \begin{thebibliography}{99}
 \bibitem{AS83} J. Avron and B. Simon, \emph{Almost periodic Schr\"odinger operators, II. The integrated density of states}, Duke Math. J. \textbf{50} (1983), 369--391.
-\bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
 \bibitem{BK3} A. Badanin and E. Korotyaev, \emph{A third order operator with periodic coefficients on the real line}, St. Petersburg Math. J. \textbf{25} (2014), 713--734. arXiv:1112.4587 (in Russian).
-\bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{Bo08} J. Bochi, \emph{The multiplicative ergodic theorem of Oseledets}, lecture notes, May 27, 2008.
-\bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
 \bibitem{CS83} W. Craig and B. Simon, \emph{Subharmonicity of the Lyaponov index}, Duke Math. J. \textbf{50} (1983), 551--560.
-\bibitem{Da11} D. Damanik, \emph{A short course on one-dimensional random Schr\"odinger operators}, arXiv:1107.1094.
-\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
 \bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
 \bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
 \bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
 \bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
 \bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
-\bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
+\bibitem{PartVIII} R. Dickson, \emph{One channel at third order: averaged embedded spectra, Lyapunov exponents and localized states in the absolutely continuous spectrum}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{PartX} R. Dickson, \emph{Singular spectrum of differential operators of odd order: its size and its removal}, draft, 2026.
+\bibitem{PartXI} R. Dickson, \emph{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}, draft, 2026.
+\bibitem{PartXII} R. Dickson, \emph{Random cells and the spectrum near zero energy for differential operators of odd order}, draft, 2026.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
-\bibitem{GGK} B. Gr\'ebert, J.-C. Guillot, and F. Klopp, \emph{On the spectrum of odd order self-adjoint ordinary differential operators on the real line with quasi-periodic coefficients}, J. Differential Equations \textbf{135} (1997), 41--65. Preprint: mp\_arc 97-9.
 \bibitem{HNpolar} W. Hansen and I. Netuka, \emph{On Evans' and Choquet's theorems for polar sets}, arXiv:2002.08091v1 (2020).
 \bibitem{Is73} K. Ishii, \emph{Localization of eigenstates and transport phenomena in the one-dimensional disordered system}, Progr. Theoret. Phys. Suppl. \textbf{53} (1973), 77--138.
 \bibitem{JM} R. Johnson and J. Moser, \emph{The rotation number for almost periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), 403--438; Erratum, ibid. \textbf{90} (1983), 317--318.
-\bibitem{KB21} A. Krishna and R. N. Bhatt, \emph{Beyond the universal Dyson singularity for 1-D chains with hopping disorder}, arXiv:2107.08518.
 \bibitem{Ko84} S. Kotani, \emph{Ljaponov indices determine absolutely continuous spectra of stationary random one-dimensional Schr\"odinger operators}, in: Stochastic Analysis (K. It\^o, ed.), North-Holland, Amsterdam, 1984, 225--248.
 \bibitem{KS88} S. Kotani and B. Simon, \emph{Stochastic Schr\"odinger operators and Jacobi matrices on the strip}, Comm. Math. Phys. \textbf{119} (1988), 403--429.
 \bibitem{LSS13} A. W. W. Ludwig, H. Schulz-Baldes, and M. Stolz, \emph{Lyapunov spectra for all ten symmetry classes of quasi-one-dimensional disordered systems of non-interacting Fermions}, J. Stat. Phys. \textbf{152} (2013), 275--304. arXiv:1212.0322.
-\bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
 \bibitem{Pa80} L. A. Pastur, \emph{Spectral properties of disordered systems in the one-body approximation}, Comm. Math. Phys. \textbf{75} (1980), 179--196.
 \bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
 \bibitem{Si83} B. Simon, \emph{Kotani theory for one dimensional stochastic Jacobi matrices}, Comm. Math. Phys. \textbf{89} (1983), 227--234.

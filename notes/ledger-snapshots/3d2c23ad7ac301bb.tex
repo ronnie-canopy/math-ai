@@ -1,0 +1,116 @@
+% bsq_6_ballistic_transport.tex Corollary 9.5 cor:continuumhull
+For the following operators $t^{-1}U_t^*XU_tf$ converges in norm to a nonzero limit as $t\to\pm\infty$, for every
+nonzero $f\in H^1(\R)\cap D(X)$, in the last case with $f=\mathbf 1_{(E_0,\infty)}(H)f$.
+\begin{enumerate}
+\item[(a)] $-d^2/dx^2+V$ with $V$ in the class $SY(\mathfrak E)$ of Sodin and Yuditskii: $V$ is reflectionless and the spectrum is a
+homogeneous set $\mathfrak E$ of finite gap length \cite[Definition~2.3]{GY06}. This includes all bounded finite-gap potentials.
+\item[(b)] $-d^2/dx^2+V(\theta+\alpha x)$ with $\alpha\in\R^d$ Diophantine and $V$ real analytic on $\T^d$ and small,
+depending on $\alpha$ and the width of analyticity, for every $\theta$.
+\item[(c)] The operators in (b) without the smallness of $V$, for every $\theta$, with $E_0$ depending on $V$ and $\alpha$ but not on $\theta$.
+\end{enumerate}
+[Proof of Theorem~\ref{thm:continuumhull}]
+We follow the proof of Theorem~\ref{thm:hulltransport} and give the changes. They concern the unbounded energy
+range, the localization, and the derivative, which replaces the second site.
+
+\emph{A common support.} Let $S_\omega=\{\operatorname{Im}m_+(E+i0,\omega)>0\}\cup\{\operatorname{Im}m_-(E+i0,\omega)>0\}$. By minimality every
+$\omega'$ is a limit of $T_{x_j}\omega$ with $x_j\to+\infty$, and the potentials then converge locally uniformly. So
+$m_+(E+i0,\omega')=-\overline{m_-(E+i0,\omega')}$ for almost every $E$ in the first set, by Remling \cite[Theorem~4.1]{Re07}, and
+by reflection also in the second. Where this holds, $\operatorname{Im}m_\pm(E+i0,\omega')>0$ almost everywhere, since the Herglotz
+function $m_++m_-$ has nonzero boundary values. Hence $S_\omega\subset S_{\omega'}$ modulo null sets, and by symmetry the
+two sets agree. For almost every phase this set is $Z$ modulo null sets, by (C1)--(C3).
+
+Thus, at every phase and almost every $E\in Z$, the relation (C2) and the solution $\varphi=\varphi_\omega$ of Section~\ref{sec:continuum}
+are available, with $W(\overline\varphi,\varphi)=i$ and $G_\omega(x,y;E+i0)=i\,\overline{\varphi(\min(x,y))}\,\varphi(\max(x,y))$. The spectral measures in
+$I$ are absolutely continuous and carried by $Z$. The representation in Section~\ref{sec:continuum} therefore gives the unitary map
+$\mathcal U_\omega$. As before $m=\int_\Omega|\varphi_\omega(0)|^2d\mu=\pi k'$ and $v=1/m$, with the bounds of Theorem~\ref{thm:continuum}.
+
+\emph{Continuity in energy integral.} Let
+\[
+ \mathcal M_\omega(z)=\frac{-1}{m_++m_-}\begin{pmatrix}1&\frac12(m_+-m_-)\\\frac12(m_+-m_-)&-m_+m_-\end{pmatrix}
+\]
+be the Weyl--Titchmarsh matrix at $x=0$, a matrix Herglotz function. Its measure represents $H_\omega$ in terms of the initial data
+at $0$, so in $I$ it is absolutely continuous and carried by $Z$. On $Z$
+\[
+ B_\omega=2\operatorname{Im}\mathcal M_\omega(E+i0)=2\begin{pmatrix}|\varphi|^2&\operatorname{Re}\overline\varphi\varphi'\\
+ \operatorname{Re}\overline\varphi\varphi'&|\varphi'|^2\end{pmatrix}(0),\qquad
+ \det B_\omega=4(\operatorname{Im}\overline\varphi\varphi')^2=1 .
+\]
+Let $\omega_j\to\omega$; a subscript $j$ refers to $\omega_j$. The functions $m_\pm$ converge locally uniformly in the upper half-plane
+\cite[Lemma~4.2]{Re07}, and so does $\mathcal M_j$. Hence the measures converge vaguely, and on every compact interval
+$\Delta\subset I$ weakly, since the limit has no atoms. The direction argument in the proof of Theorem~\ref{thm:hulltransport} used only
+the weak convergence on a compact interval and the determinant, so $B_j\to B$ in $L^1(Z\cap\Delta)$. As
+$\varphi(0)>0$ and $\operatorname{Im}\varphi(0)\varphi'(0)=\frac12$, the initial data of $\varphi_j$ converge in $L^2(Z\cap\Delta)$. The fundamental
+solutions converge uniformly for $x$ in compact sets and $E\in\Delta$, so $\varphi_j(x)\to\varphi(x)$ and $\varphi_j'(x)\to\varphi'(x)$ in
+$L^2(Z\cap\Delta)$, uniformly for $x$ in compact sets.
+
+It follows that $\hat g_j\to\hat g$ in $L^2(Z\cap\Delta)$ for $g$ of compact support, and by density for every $g\in L^2(\R)$. The maps
+$\mathcal U_j^{-1}$ are isometric, so $\mathcal U_j^{-1}c\to\mathcal U_\omega^{-1}c$ strongly for every $c\in L^2(Z\cap I;\C^2)$:
+convergence is weak when $c$ is supported in some $\Delta$, and the norms are equal.
+
+\emph{The means.} Fix $\Delta$. The function $\omega\mapsto|\varphi_\omega(0)|^2\in L^1(Z\cap\Delta)$ is continuous. Put
+$F_L(\omega)=\int_{Z\cap\Delta}|\int_0^L\varphi_\omega(x)^2dx|\,dE$. This is continuous in $\omega$, $F_{L+M}\le F_L+F_M\circ T_L$, and
+$F_L\le C_\Delta L$. For almost every phase $F_L/L\to0$, by the pointwise limits of Section~\ref{sec:continuum} and the uniform
+integrability that the first limit below provides. Unique ergodicity and the averaged inequality
+\[
+ F_L(\omega)\le 2C_\Delta l+\frac1l\int_0^LF_l(T_x\omega)\,dx\qquad(0<l\le L)
+\]
+now give, as for \eqref{eq:hullmeans}, uniformly in $\omega$,
+\[
+ \Bigl\|\frac1L\int_0^L|\varphi_\omega(x)|^2dx-m\Bigr\|_{L^1(Z\cap\Delta)}\longrightarrow0,\qquad\frac{F_L(\omega)}L\longrightarrow0,
+\]
+and the same on the left half-line.
+
+\emph{Resolvents with varying phase.} Let $\tau_j\to\infty$, $a>0$, $\delta_j=a/\tau_j$. We claim
+$\mathcal M_j(E+i\delta_j)\to\mathcal M_\omega(E+i0)$ in measure on $Z\cap\Delta$. Choose a compact interval $\Delta'\subset I$ containing $\Delta$ in its
+interior and split the measures at the ends of $\Delta'$. The parts in $\Delta'$ converge in total variation, and the
+$L^{1/2}$ estimate for Cauchy transforms in the proof of Theorem~\ref{thm:hulltransport} applies to their differences. The
+remaining parts of $\mathcal M_j$ are analytic near $\Delta$ and bounded there uniformly in $j$, since $\mathcal M_j(i)$ is bounded. They
+converge in the upper half-plane, hence uniformly near $\Delta$ by Montel's theorem. This proves the claim. The entries of $\mathcal M_\omega$
+determine $m_\pm$ where the first one is nonzero, so $m_\pm(E+i\delta_j,\omega_j)\to m_\pm(E+i0,\omega)$ in measure as well.
+
+Let $g$ be supported in $(-K,K)$ and $u_j=(H_{\omega_j}-E-i\delta_j)^{-1}g$. By \eqref{eq:greenc} and the convergence of the fundamental solutions, after
+passing to a subsequence the values and derivatives of $u_j$ at $\pm K$ converge for almost every $E\in Z\cap\Delta$, with the
+limits in Section~\ref{sec:continuum}. Also $\delta_j\|u_j\|^2=\operatorname{Im}\langle g,u_j\rangle$ stays bounded. A
+further subsequence gives, for almost every $E\in Z\cap\Delta$, the convergence of
+$\delta_j\int_K^{K+r/\delta_j}C_j(x)\,dx$ to $r\operatorname{diag}(m,-m)$, uniformly for $r$ in compact sets, and its counterpart on the left. The equation
+$a'=-\delta_jC_ja$ for the frame then gives, as before, for bounded continuous $h\ge0$ and $R>0$,
+\[
+ \delta_j\int_K^{K+R/\delta_j}|u_j(x)|^2h(x/\tau_j)\,dx\longrightarrow|c_+|^2\int_0^Rme^{-2mr}h(r/a)\,dr ,
+\]
+with $c_-$ and $h(-r/a)$ on the left; for $E-i\delta_j$ exchange the half-lines by conjugation.
+
+\emph{Localization.} Consider finite sums
+\begin{equation}\label{eq:admissible}
+ f_\omega=\sum_kF_k(H_\omega)g_k,\qquad g_k\in H^2(\R)\text{ of compact support},\quad F_k\in C_c^1(I),
+\end{equation}
+where for $I=\R$ we also allow $F_k=1$. Since
+\[
+ \delta\,\bigl\|(F(H_\omega)-F(E))(H_\omega-E\mp i\delta)^{-1}g\bigr\|^2\le\delta\,\|F'\|_\infty^2\|g\|^2 ,
+\]
+the preceding limits hold for $f_{\omega_j}$ in place of $g$, with $\sum_kF_k(E)\hat g_k(E)=\hat f_\omega(E)$ in the place of $\hat g(E)$.
+Exhaust $I$ by intervals $\Delta$ and pass to a diagonal subsequence. For almost every $E\in Z\cap I$ the lower limit of the Plancherel
+integrand in \eqref{eq:plancherel}, with $T=\tau_j$ and $\omega=\omega_j$, is then at least the expected density for both $h$ and
+$1-h$, when $0\le h\le1$. The sum of the two integrals over $\R$ is $\|f_{\omega_j}\|^2/(2a)$. It tends to
+$\|f_\omega\|^2/(2a)$ by strong resolvent convergence, and this is the integral of the two densities over $Z\cap I$. Fatou's lemma gives convergence for
+$h$. No bound at high energy or at the ends of $I$ is needed.
+
+\emph{Passage to individual times.} Steps 2 to 4 of the proof of Lemma~\ref{lem:motion}, with (b) and (c) as in the proof of Theorem~\ref{thm:continuum}, apply along the
+sequence $\omega_j$. Indeed all constants there depend only on $M$, on $\|(H_{\omega_j}+M+1)f_{\omega_j}\|$, which is bounded, and on
+$\eta(X/L)f_{\omega_j}$. The $f_{\omega_j}$ converge in $L^2$, so $\eta(X/L)f_{\omega_j}\to0$ in $L^2$ as $L\to\infty$ uniformly in $j$. They are bounded in $H^2$, so they converge in $H^1$. Hence, for $\sigma=\pm1$ and $t_j=\sigma\tau_j$,
+\[
+ U_{t_j}^*h(X/t_j)U_{t_j}f_{\omega_j}\to h(\mathcal V_\omega)f_\omega,\qquad
+ \frac1{t_j}\int_0^{t_j}U_s^*AU_sf_{\omega_j}\,ds\to\mathcal V_\omega f_\omega ,
+\]
+where $U_s=e^{-isH_{\omega_j}}$. For $\omega_j=\omega$ this proves (i) and (ii) on the vectors \eqref{eq:admissible}. They are dense in
+$P_\omega L^2(\R)$, and dense in $P_\omega L^2(\R)\cap H^1(\R)$ in the norm of $H^1$: approximate $f$ by $F(H_\omega)f$ with $F\in C_c^1(I)$, and
+$f$ inside by functions $g$ of compact support in $H^2$, using that $F(H_\omega)$ is bounded from $L^2$ to $H^2$. The bounds
+$\|h\|_\infty\|f\|$ and $2\|(H_\omega+M)^{1/2}f\|$ extend (i) and (ii), and (iii) follows from (ii) as in Theorem~\ref{thm:continuum}.
+
+If $I=\R$, take $F_k=1$. Suppose uniformity fails for some $f$ in (i) or (ii). By the same bounds we may assume that $f\in H^2$ has
+compact support, and we find $\omega_j\to\omega$ and $|t_j|\to\infty$ along which the difference from the limit at $\omega_j$ stays away from zero.
+The displayed limits exclude this, because $h(\mathcal V_j)f\to h(\mathcal V_\omega)f$ and $\mathcal V_jf\to\mathcal V_\omega f$. The second
+convergence holds since $v$ is bounded on bounded sets of energies, and
+\[
+ \int_{E>R}v^2|\hat f_j|^2dE\le4\int_{E>R}(E+M)|\hat f_j|^2dE\le\frac{4\,\|(H_{\omega_j}+M)f\|^2}{R+M} .
+\]
+In (iii) the additional term is $Xf/t$. Finally $v>0$ gives the kernel.

@@ -1,0 +1,33 @@
+% bsq_7_odd_order.tex Theorem 2.19 thm:oddbudgets
+Let $H=i\partial^n+r_0+i(g_0\partial+\partial g_0)$, $n=2k+1\ge3$, with $r_0,g_0$ real, smooth, bounded with all derivatives, and integrable. Put $Q=\|g_0\|_1$, $P=\|r_0\|_1$, and $\kappa_E=|E|^{1/n}$.
+\begin{enumerate}
+\item[(i)] There is a constant $C_n$ such that for the nonzero eigenvalues, with their multiplicities,
+\begin{equation}\label{eq:oddbudgets}
+ \sum_E\min\Bigl\{\frac{\kappa_E^{\,n-2}}Q,\ \frac{|E|^{(n-2)/(n-1)}}{Q^{1/(n-1)}P^{(n-2)/(n-1)}}\Bigr\}\le C_n .
+\end{equation}
+If $P=0$, omit the second entry. If $Q=0$, there are no eigenvalues.
+\item[(ii)] Let $Q,P>0$. There is a constant $c_n>0$ such that every set $\mathcal S\subset\R$ with multiplicities from $1$ to $k$, for which $\kappa_E\le P/Q$ for all $E\in\mathcal S$ and the sum in \eqref{eq:oddbudgets} is at most $c_n$, is the point spectrum of $H$ with these multiplicities for some $r_0,g_0$ with $\|g_0\|_1\le Q$, $\|r_0\|_1\le P$.
+\item[(iii)] For $n=3,5,7,9$ the condition $\kappa_E\le P/Q$ can be omitted, if the multiplicity one is prescribed where it fails.
+\end{enumerate}
+
+(i) Suppose first $Q=0$. Then the flux identity below, with $\lambda=1$, gives $\int|u^{(k)}|^2=0$. Let $Q>0$ and $W=|g_0|+|r_0|$. We show, without a smallness condition,
+\begin{equation}\label{eq:oddonescale}
+ \sum_{|E|\ge1}\kappa_E^{\,n-2}+\sum_{|E|<1}|E|^{(n-2)/(n-1)}\le C\int W .
+\end{equation}
+By dilation, for each $s>0$ the same sums with $\kappa_E/s$ for $\kappa_E$, divided at $\kappa_E=s$, are at most $C(Qs^{-(n-2)}+Ps^{-(n-1)})$. Take $s=P/Q$ and multiply by $P^{n-2}/Q^{n-1}$. For $P=0$ multiply by $s^{n-2}$ and let $s\to0$.
+
+For $n=3$, \eqref{eq:oddonescale} is \eqref{IV-eq:costbound} of Part~IV up to the constant. Let $n\ge5$, and define $l$, $\lambda$, $\phi$, $A$, $B$ and the partitions as in the proof of Theorem~\ref{thm:oddeigen}. Now $l$ can be small. Smallness of $\int W$ was used there only for $|E|<1$, $l\ge9$ and \eqref{eq:localjet}. Exponential decay for $E\ne0$ holds without it. In the flux identity the commutator of $\phi$ with the coefficients is $2ig_0\lambda$, up to the sign. So instead of the terms estimated by \eqref{eq:localjet} we have
+\[
+ 2\int\lambda|g_0||u|^2\le C\sum_I|I|^{-(n-3)}\sup_I|u|^2 .
+\]
+The estimates $A\le CB$ and $A+B\le C\int W$ follow as before.
+
+Put $\varrho=\min(|E|^{1/n},|E|^{1/(n-1)})$, so that the terms of \eqref{eq:oddonescale} are $\varrho^{\,n-2}$. If $\varrho|I|<G$, then $\varrho^{\,n-2}\le C_Gl^{-(n-2)}$ on $I$. Otherwise divide $I$ into equal intervals $J$ of length $h$ with $G\le\varrho h<2G$, and dilate $J$ to $[0,1]$. The energy there and the $L^1$ norms $q$ of $g_0$ and $p$ of $r_0$ satisfy
+\[
+ e=|E|h^n\ge G^{n-1}\max(1,h),\qquad q=h^{n-2}\int_J|g_0|\le C,\qquad p=h^{n-1}\int_J|r_0|\le Ch,
+\]
+because $h\le l$ and $\int_JW\le Cl^{-(n-2)}$. Suppose $\|u^{(k)}\|\le c\|u\|$ on $[0,1]$ with small $c$. Then $|u|,|u'|\le C\|u\|$ by interpolation, since $k\ge2$. Testing the equation with $b$ as before gives $e\le C(1+q+p)\le C'\max(1,h)$, which is false for large $G$. So \eqref{eq:oddoscillate} holds, and $\varrho^{\,n-2}\int_I|u|^2\le C\int_Il|u^{(k)}|^2$, as $\varrho^{\,n-2}h^{2k}=(\varrho h)^{n-2}h\le Cl$. Summation gives \eqref{eq:oddonescale}.
+
+(ii) Put $s=P/Q$ and let $\theta$ be the term of $E\ne0$ in \eqref{eq:oddbudgets}. In the small blocks of Theorem~\ref{thm:oddmultiplicity}(ii) any length $L\ge C/\kappa_E$ can take the place of $|E|^{-1/(n-1)}$. The costs are at most $CL^{-(n-2)}$ in $g_0$ and $C(|E|L+L^{-(n-1)})\le C|E|L$ in $r_0$. Choose $L$ with $L^{-(n-2)}=\theta Q$. Then $|E|L=\theta P$ and $\kappa_EL=(s/\kappa_E)^{1/(n-1)}$. This is admissible for $\kappa_E\le cs$. For $cs<\kappa_E\le s$ dilate fixed blocks at the energies $\pm1$, one for each multiplicity. Their costs are at most $C\kappa_E^{\,n-2}\le C\theta Q$ and $C\kappa_E^{\,n-1}\le C\theta P$. A start with an eigenvalue at zero can be dilated to have small norms. All changes in the joining proofs can be made as small as we like, so for small $c_n$ they fit into the budgets.
+
+(iii) For $\kappa_E>s$ it is enough to have, for each sign, one block at energy $\pm1$ with $r_0=0$. Its dilations cost $C\kappa_E^{\,n-2}=C\theta Q$ in $g_0$ and nothing in $r_0$, up to the small changes that make the eigenvalue simple and remove others. If $r_0=0$, complex conjugation shows that the point spectrum is symmetric, so one sign suffices. For $n=3$ use Theorem~IV.\ref{IV-thm:pzero}. For $n=5,7,9$ look for an even $g_0$. A solution that decays on the left continues to one that decays on the right if the jet at the center, multiplied by a phase, has real entries of even order and imaginary entries of odd order: continue it by $\overline{u(-x)}$. With one real normalization the $k$ complex coefficients of the decaying solution and two parameters of $g_0$ are $n$ real unknowns in $n$ real equations. For the constants in Table~\ref{tab:oneg} a Krawczyk test in ball arithmetic gives an exact zero with an invertible derivative. By the implicit function theorem it persists for a smooth even $g_0$ with compact support that is close in $L^1$.

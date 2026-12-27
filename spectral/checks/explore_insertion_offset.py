@@ -1,7 +1,7 @@
 """Direction 3 (notes/next-directions.md): one inserted eigenvalue on a one-channel periodic background.
 
 Exploration, not a check of a statement in a paper (Claude, 2026-12-19). Question behind it: can the strict
-inequality sigma_r < 2 pi rho_ac' in Theorem VII.2.19 (equation VII.(4)) occur, i.e. |d_2| > 1/v in one channel
+inequality sigma_r < 2 pi rho_ac' in Theorem VII.6.1 (equation VII.(6)) occur, i.e. |d_2| > 1/v in one channel
 (n = 3, r = 1)? The dilute gas of inserted eigenvalues is built from single insertions, so the per-insertion
 contributions to the two sides are compared.
 
@@ -23,7 +23,7 @@ Result (printed numbers in notes/history.md, 2026-12-19):
     c(H) = <log|u|> - (1/2) log <|u|^2> for the central Floquet solution of H; H_1 is the isospectral periodic
     operator met far to the left (q_1 + 3 (log S)''), which equals H_0 only when S is a pure exponential;
   * control, free background: H_1 = H_0, and F'(0) = M'(0) = dm / |b| = -2 Im kappa / (|k - kappa|^2 3 k^2),
-    k = E^(1/3), kappa = e^(2 pi i/3) lam0^(1/3), to 1e-8 (the closed form used in VII.2.18).
+    k = E^(1/3), kappa = e^(2 pi i/3) lam0^(1/3), to 1e-8 (the closed form used in VIII.3.3).
 So a single insertion contributes equally to |d_2| and to 1/v up to a normalization term that cancels along a chain
 of insertions (a coboundary): no strict inequality from dilute single insertions.
 Proof of M'(0) = dm/|b| (Claude, 2026-12-19, any finite number of insertions, any periodic background): with u# the

@@ -1,0 +1,28 @@
+% bsq_7_odd_order.tex Theorem 2.25 thm:rightlimits
+Let $H$ be as in Lemma~\ref{lem:odd}.
+\begin{enumerate}
+\item[(i)] For every bounded measurable $A\subset\Sigma_+$, $\int_A\bigl(Z_V(x,E+i0)-Z_U(x,E+i0)\bigr)\,dE\to0$ as $x\to+\infty$.
+\item[(ii)] Let the coefficients translated by $x_j\to+\infty$ converge with all derivatives locally uniformly to those of $H^+$. Then for almost every $E\in\Sigma_+$ the boundary spaces of $H^+$ are equal, $V^+=U^+$, and $H^+$ has multiplicity $n$ at $E$.
+\end{enumerate}
+The same holds at $-\infty$ with $V$ and $U$ exchanged.
+
+Let $M$ be a transfer matrix from $0$ to $x$ in endpoint coordinates, $[w]=w^*Jw$, and $M\cdot Z$ the graph matrix of the image of the graph of $Z$.
+
+\emph{Complex energies.} Fix a compact subset of the upper half-plane. By Lemma~\ref{lem:odd}(ii) and compactness of the coefficients, a step of length one satisfies $[Mw]\ge[w]+c\|w\|^2$ with a uniform $c>0$. Hence $[Mw]\ge b\|w\|^2$ if $[w]\ge0$ and $x\ge1$, with $b=b(x)\to\infty$. Let $\|Z\|,\|W\|\le1$ and $\|a\|=1$, and lift the vectors $(a,(M\cdot Z)a)$, $(a,(M\cdot W)a)$ to $w$, $v$ on the initial graphs. Their images have $[\,\cdot\,]\le1$, so $\|w\|,\|v\|\le b^{-1/2}$, and
+\[
+ -\bigl\|\bigl(M\cdot Z-M\cdot W\bigr)a\bigr\|^2=[M(w-v)]\ge[w-v]\ge-4/b .
+\]
+So $\|M\cdot Z-M\cdot W\|\le2b^{-1/2}$, uniformly in $Z$, $W$. In particular $M\cdot Z-Z_V(x,\lambda)\to0$ locally uniformly for every fixed $Z$ with $\|Z\|<1$.
+
+\emph{Real energies.} Now $M^*JM=J$. Let $Z'=M\cdot Z$, $W'=M\cdot W$, $\|Z\|,\|W\|<1$, and define $X,Y$ by
+\[
+ M\binom1Z=\binom1{Z'}X,\qquad M\binom{W^*}1=\binom{W'^*}1Y .
+\]
+The form gives $X^*X\ge1-Z^*Z$, $Y^*Y\ge1-WW^*$ and $Y^*(W'-Z')X=W-Z$. Therefore
+\[
+ \|W'-Z'\|\le\frac{\|W-Z\|}{\sqrt{(1-\|W\|^2)(1-\|Z\|^2)}} .
+\]
+
+(i) Let $\varepsilon>0$. Outside a subset of $A$ of measure $\varepsilon$, $\|Z_U(0,E)\|$ is bounded away from one, and there are finitely many $Z_j$ and disjoint $A_j$ covering the rest with $\|Z_U(x,E)-M\cdot Z_j\|\le\varepsilon$ for $E\in A_j$ and all $x>0$. The function $M\cdot Z_j-Z_V(x,\lambda)$ is analytic in the upper half-plane, bounded by two and tends to zero locally uniformly. Its boundary values tend to zero weakly-$*$ in $L^\infty$, since translated Poisson kernels span a dense subspace of $L^1$. For the first term they are the values at real energy, as the action is continuous there. Integrate over the $A_j$ and add.
+
+(ii) The estimate at complex energies shows that $Z_V(x_j,\lambda)$ is determined up to an error tending to zero with $m\to\infty$, uniformly in $j$, by the coefficients on $[x_j-m,x_j]$. After passing to a subsequence of frames, $Z_V(x_j,\cdot)$ converges locally uniformly to the graph of $V^+$. The same argument for the negative spaces $U^\perp$, run backwards, gives the convergence of $Z_U(x_j,\cdot)$. The boundary values converge weakly-$*$. By (i) the limits have equal integrals over every bounded $A\subset\Sigma_+$, so $V^+=U^+$ almost everywhere on $\Sigma_+$. Their pairing is nondegenerate almost everywhere by Theorem~\ref{thm:acodd}(i). So $B$ is definite on both, and the multiplicity is $n$ by Theorem~\ref{thm:acodd}(iii). Reversing $x$ and $J$ gives the assertion at $-\infty$.

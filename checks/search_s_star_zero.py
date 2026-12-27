@@ -1,6 +1,6 @@
 """Search for curves y^3 + S(z) y = T(z) of weight (3, m), m = 3n + 2, with s_* = 0 (deg S <= 2n, T monic of degree m)
 that have 3n solitary real double points. A small perturbation T -> T + eps g, with g(z_i) of the sign of y_i at the double
-points (z_i, y_i), opens each of them into a compact oval, so the bound 3n of Proposition 10.6 of the first paper is
+points (z_i, y_i), opens each of them into a compact oval, so the bound 3n of Paper 0R, Proposition 4.1, is
 attained (Question 3 there). Floating point only: a hit is certified exactly in check_s_star_zero.py (part E).
 
 F = y^3 + S y - T is linear in the coefficients c = (s_0, ..., s_{2n}, t_0, ..., t_{m-1}). A double point (z, y) gives the

@@ -1,5 +1,5 @@
-"""Curves with s_* = 0 and 3n compact ovals for every m = 3n + 2, by Viro's patchworking (first paper, the proposition
-after Proposition 10.6, prop:patch).
+"""Curves with s_* = 0 and 3n compact ovals for every m = 3n + 2, by Viro's patchworking (Paper 0R, Proposition 4.2,
+prop:patch).
 
 Newton triangle T with vertices (0, 0), (m, 0), (0, 3); s_* = 0 removes the lattice point X = (2n + 1, 1). The triangle
 D = (0, 3), C = (m, 0), E = (m - 1, 0) has area 3/2, primitive sides and X as its only other lattice point. The rest of T is

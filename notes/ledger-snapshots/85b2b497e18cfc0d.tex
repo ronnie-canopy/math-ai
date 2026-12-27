@@ -1,0 +1,20 @@
+% lead_1_unequal_channels.tex Lemma 5.1 lead:span
+For every nonempty open interval $O'$ and every $\eps'>0$ and $m$ there is a real $g_0\in C_c^\infty(O')$ with $\|g_0\|_{C^m}<\eps'$ such that for $H+g_0$ and for every real energy the matrices $Y(s)$, $s\in O'$, span $\mathfrak g_0$ over $\R$.
+
+It is enough that they span the matrices of trace zero over $\C$. The derivatives of $Y(s)$ at $s=s_0$ are $\Delta^lY$, where $\Delta V=V'+VA-AV$. They are polynomials in the energy $E$ and in the derivatives at $s_0$ of the coefficients $h_j$ and of $g_0$. Choose $n^2-1$ orders $l$ and let $\mathcal D$ be the determinant of the corresponding $\Delta^lY$, in linear coordinates on the matrices of trace zero.
+
+\emph{Homogeneity.} Give $h_j$ the weight $n-j$, give $g_0$ and $E$ the weight $n$, and let each derivative add one. The entry $(\alpha,\beta)$ of $A$, $1\le\alpha,\beta\le n$, has the weight $\alpha-\beta+1$, and by induction that of $\Delta^lY$ has the weight $l+1-n+\alpha-\beta$. We use the entries of the matrices as coordinates, omitting the last diagonal entry. Then $\mathcal D$ is homogeneous.
+Let $\mathcal D_0$ be its value for $h_j=0$ and $E=0$, a polynomial in the derivatives of $g_0$. All other terms of $\mathcal D$ contain a factor $E$ or a derivative of some $h_j$, so in the derivatives of $g_0$ they have smaller weight than $\mathcal D_0$. Hence, if $\mathcal D_0$ is not the zero polynomial, then for all values of $E$ and of the derivatives of the $h_j$ the determinant is a nonzero polynomial in
+the derivatives of $g_0$.
+
+\emph{A model.} We show that $\mathcal D_0\ne0$ for suitable orders $l$. Otherwise the matrices $Y(s)$ for $i\partial^n+g$ at zero energy span a space of dimension less than $n^2-1$ for every real polynomial $g$, by analyticity. They depend continuously on $g$ in $L^1$ on bounded intervals, so this is then true for all real locally integrable $g$. Let $g=\alpha$ on $(-\infty,0)$ and $g=\beta$ on $(0,\infty)$ with
+real numbers $\alpha\ne\beta$ different from zero, and $s_0=0$. Let $B$ have trace zero and $\operatorname{tr}(BY(s))=0$ for all $s$. For $s<0$ we have $T(s,0)=e^{sA_\alpha}$. The eigenvalues $\zeta_1,\dots,\zeta_n$ of $A_\alpha$ are the roots of $\zeta^n=i\alpha$, with the eigenvectors $(1,\zeta_a,\dots,\zeta_a^{n-1})^T$. In this basis
+$Y$ has the entries $Y_{ab}=i\prod_{c\ne a}(\zeta_a-\zeta_c)^{-1}\ne0$, and
+\[
+ 0=\operatorname{tr}(BY(s))=\sum_{a,b}B_{ba}Y_{ab}\,e^{(\zeta_b-\zeta_a)s} .
+\]
+The differences $\zeta_b-\zeta_a$ with $a\ne b$ are distinct and not zero: two different chords of a circle that are equal as vectors are exchanged by the reflection in the center, and a regular polygon with an odd number of vertices has no opposite vertices. So $B_{ba}=0$ for $a\ne b$, and $B$ commutes with $A_\alpha$. In the same way it commutes with $A_\beta$. Therefore it commutes with $A_\alpha-A_\beta=(\alpha-\beta)Y$
+and with the shift matrix $A_0$. The matrices that commute with $A_0$ are the polynomials in $A_0$, and among them only the multiples of the unit matrix commute with $e_ne_1^T$. So $B=0$, a contradiction.
+
+\emph{Two points.} Let $s_1\ne s_2$ be points of $O'$. Choose small real values of the derivatives of $g_0$ at $s_1$ up to the largest order in $\mathcal D$ such that $\mathcal D\ne0$ at $s_1$ for $E=0$. Then at $s_1$ $\mathcal D$ is a nonzero polynomial in $E$ and has finitely many real zeros. Choose small real values of the derivatives at $s_2$ such that there $\mathcal D\neq0$ at all these energies.
+There is a small $g_0\in C_c^\infty(O')$ with these derivatives. At every real energy the derivatives of $Y(s)$ at one of the two points, and hence the matrices $Y(s)$ near it, span the matrices of trace zero. The choice of $s_0$ changes $Y(s)$ only by a conjugation.

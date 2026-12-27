@@ -1,64 +1,18 @@
-"""IV.4.1. Check the averaged Jensen estimate and binary gluing.
+"""IV.4.1(ii). Check the binary gluing.
 
-Compare the angular means with quadrature and n with the free solution and a bump.
 Retune small trees by a global Newton solve, independently of the proof's nested
 contractions. Verify by DOP853 from both ends. On circles use analytic roots,
 never conjugate zeta at complex energy. Count zeros of each block via its 11
 entry, normalizing by free propagation to prevent overflow. These numerical
 tests do not certify absence of other real zeros or the uniform induction.
 """
-from math import acos, hypot, log, pi, sqrt
+from math import pi
 
 import numpy as np
-from check_eigen_count import A_SUPPORT, make_pot, n_of_zeta, size_m
 from check_eigen_gluing import B_HALF, LAM0, S0, bump, dbump, roots
-from flint import arb, ctx
 from lax3 import rhs, zeta_plus
 from scipy.integrate import solve_ivp
 from scipy.optimize import least_squares
-
-
-def enclose_slope() -> None:
-    """Use only rational inputs for the cone and the final coefficient."""
-    with ctx.workprec(128):
-        k, r, rho = arb(7)/5, arb(7)/2, arb(11)/20
-        delta = (k**-2 + k**-4).sqrt()
-        assert delta*(1+rho**2) < 3*k*rho/2
-        assert (arb(3).sqrt()*k)**3 > arb(445)/100
-        alpha = (arb(3).sqrt()*k/(2*r)).acos()
-        avg = (arb(3).sqrt()*r*(arb(1)/2 + alpha.sin()) - 3*k*(arb.pi()/6 + alpha)/2)/arb.pi()
-        rms = (1/(r*r-k*k) + (r*r+k*k)/(r*r-k*k)**3).sqrt()
-        coeff = (2*avg + rms + 2*delta*((1+rho**2)/3).sqrt())/(r/k).log()
-        assert arb("5.1421317796") < coeff < arb("5.1421317797")
-        print("enclosure", coeff)
-
-
-def jensen() -> float:
-    k, r, rho = 1.4, 3.5, 0.55
-    d = hypot(1 / k, 1 / k**2)
-    assert d * (1 + rho**2) < 1.5 * k * rho and 4.45**(1 / 3) < sqrt(3) * k
-    low = d * sqrt((1 + rho**2) / 3)
-    angle = acos(sqrt(3) * k / (2 * r))
-    mu = (sqrt(3) * r * (0.5 + np.sin(angle)) - 1.5 * k * (pi / 6 + angle)) / pi
-    rms = sqrt(1 / (r*r - k*k) + (r*r + k*k) / (r*r - k*k)**3)
-    slope = (2 * mu + rms + 2 * low) / log(r / k)
-    assert 5.14213 < slope < 5.14214
-    omega = np.exp(2j * pi * np.arange(3) / 3)
-    z = k + r * np.exp(2j * pi * np.arange(131072) / 131072)
-    excess = ((omega[:, None] - 1) * z).real.max(axis=0)
-    assert abs(excess.mean() - mu) < 2e-9
-    assert abs(np.mean(abs(z)**-2 + abs(z)**-4) - rms**2) < 1e-14
-    assert abs(np.log(abs(z)).mean() - log(r)) < 1e-14
-    for c in [np.zeros(6), np.array([3., -2., 1.5, 1., -2.5, .7])]:
-        m = max(1., size_m(make_pot("random", c)))
-        center = n_of_zeta((k*m, "random", c))
-        assert abs(center) >= 3*(m*k)**2 * np.exp(-2*A_SUPPORT*m*low)
-        for w, delta in zip(z[::4096], excess[::4096], strict=True):
-            val = n_of_zeta((w*m, "random", c))
-            if not c.any():
-                assert abs(val / (3*w**2*m**2) - 1) < 1e-6
-            assert abs(val) <= 3*abs(w*m)**2 * np.exp(2*A_SUPPORT*m*(delta + .5*hypot(1/abs(w), 1/abs(w)**2)))
-    return slope
 
 
 def layout(ids: list[int], height: int) -> tuple[list[int], list[int]]:
@@ -201,9 +155,6 @@ def circles(lams, params, gaps):
 
 
 def main():
-    enclose_slope()
-    slope = jensen()
-    print(f"Jensen slope {slope:.10f}", flush=True)
     for n in range(2, 1025):
         h = (n-1).bit_length()
         order, levels = layout(list(range(n)), h)
@@ -221,7 +172,7 @@ def main():
         print(f"N={n}, gaps {gaps}, DOP853 {error:.2e}", flush=True)
         if n <= 4:
             print("winding numbers", circles(lams, params, gaps), flush=True)
-    print(f"ALL PASS: slope {slope:.7f}, N=3,4,8 max error {worst:.3g}")
+    print(f"ALL PASS: N=3,4,8 max error {worst:.3g}")
 
 
 if __name__ == "__main__":

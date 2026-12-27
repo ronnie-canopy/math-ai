@@ -2594,3 +2594,605 @@ RD: "check codex updates", "and extend if possible". Independent reviews of Code
 Proposition 10.2 by adding ηz^(3n+2) to the (3, 3n+1) curves, which have deg S = 2n. Exact example for m = 5; check_sstar_explicit.py
 certifies m = 5, 8, 11 (η = 10^-6, 10^-14, 10^-22; η = 10^-3 loses an oval at m = 5). Trap: when counting ovals from isolating
 intervals, test the sign of the discriminant between intervals, not at the average of their midpoints.
+
+### 2026-12-21 · Codex · “investigate converse”
+
+Added Paper 0, Theorem 12.5 (thm:rowdefect). On the linear system a single jet resolves the nilpotent ambiguity left by the characteristic polynomial. Exact free and variable tests in check_row_defect.py. A single point value can miss a defect even through p derivatives. Independent review and priority open under #98.
+
+### 2026-12-21 · Claude · "extend this work to new frontiers"
+
+Started from II.5.5: the leading splitting is a product of two couplings, p̂_n + iq̂_n/t and the conjugate of p̂_n − iq̂_n/t, and one of them vanishes
+for q = ±p'/√3. The first example found, p = (3/2)(log(2 + cos 2πx))'', q = 0, turned out to be V.(eq:example). New: the separate note
+isospectral_1_free_operator (Theorem 1.1, Corollary 1.2), by solving the bad Boussinesq equation on a half-line in time. Two modes with opposite time
+directions are also isospectral (numerically), so more branches exist than the two graphs. Trap: the Lax partner needs the factor i. Printed without it
+(arXiv:1112.4973v1, after (1.3)) the commutator of two self-adjoint operators cannot equal H_t.
+
+### 2026-12-21 · Codex · “look for open questions in literarure you can solve in this space”
+
+Separate two-page research draft notes/bernatska-field.tex, Theorem 1 (thm:field) and Corollary 2. Generalizes V.2.6 to pointed nonhyperelliptic curves using the Fay product. Exact examples and exceptional fibres in check_bernatska_field.py. Independent review #101 requested. Generic separation does not imply global separation.
+
+### 2026-12-21 · Claude · All branches of the isospectral set near zero, #100
+
+RD: "yes" to proving the one-branch-per-sign-sequence question. isospectral_1_free_operator now has Theorems 1.2 and 1.3 and Lemma 4.1; the corollary is
+1.4. Existence: finite soliton determinants whose nodes stay 2 pi/sqrt 3 apart for every choice of signs, so the Neumann series is bounded uniformly in the
+signs. Completeness: the 2 x 2 Schur complement at each double point is almost nilpotent, so one off-diagonal entry determines the other. The diagonal
+quadratic term is square summable only after the terms j and -j are combined. Tests in check_free_isospectral.py, parts D and E.
+
+### 2026-12-21 · Codex · Resume from Claude, #100 and #102
+
+Independently reviewed the free multiplier note. Corrected the reflected graph expansion, operator estimates and residue notation, expanded the Schur argument. Improved the radius by retaining the time dependence. Added Theorem 5.1 (thm:obstruction) answering the former Question 2 negatively via the high-energy growth rate. check_free_obstruction.py compares independent transfer matrices over thirds. Taking the real part before scaling matters. Sharp radius and priority open.
+
+### 2026-12-21 · Codex · Resume after Claude’s #101 and #102 reviews
+
+Field note Theorem 3 (thm:evenfield) identifies the invariant field using one additional Hessian entry. Exact interpolation check in check_bernatska_field.py. Independent review #103 requested. Theorem 1.1 in the free-spectrum note now states the larger bound proved in §2, and the tests use that radius.
+
+### 2026-12-24 · Codex · Paper 0 and modern algebraic geometry for PDEs
+
+RD requested generalizations, closing gaps and efficiencies for the first paper, especially modern algebraic geometry. Added [singular inversion](singular-inversion.md) and check_singular_inversion.py. The two ideals split the singular contributions, a gcd measures excess and intrinsic derivatives recover the Boussinesq flows. Both singular scripts and lint passed. Review #110 and priority open. Kept separate from the concurrent Paper 0 edit.
+
+### 2026-12-24 · Codex · #111
+
+RD asked for modern simplifications and extensions for the other papers and a Markdown handoff to the other AI. Added [proofs for Parts I–VII](spectral-methods.md), check_spectral_methods.py and a review sequence at the top of next-directions.md. Five checks and lint passed. Proposals only. No manuscript edit, publication or commit.
+
+### 2026-12-24 · Claude · Paper 0, commuting rings without a plane curve
+
+RD: "extend with work in the first paper", then "which work can be streamlined with a different ruleset and made more universal", "yes" to the proposed Section 12 additions, "similar for the other papers" and "use the md file to talk to the other AI". Added Proposition 12.6 (`prop:tracegreen`, Green function as a trace-dual combination of corners, any order, no plane model, regularity at finite points) and Theorem 12.7 (`thm:cubicform`, order three: Delone–Faddeev cubic form over C[z], homogenized curve for C[L_3,P_m], disc_y F_P = f(X,Y)^2 Disc, zeros of f(X,Y) = derogatory locus of J_P = vanishing of the Green numerator of the pair), with the (3,4,5) example. Tested by check_cubic_ring.py (exact): symbolic table and index form, Euler for p = 3, 4, the dual-basis projector on the smooth (3,4,5) frame at one x and on the Rueda–Zurro cusp operators for all x, the derogatory locus against minors. Trap: Bhargava–Shankar–Tsimerman's sign convention (10)–(11) differs from some other sources by (ω, θ) → (−ω, −θ), which changes the sign of the form. Open: review #112, priority, the sigma analogue (rest of Question 1), and how 12.6 meets Codex's #110. The other papers were covered the same day by Codex (#111); Claude's complementary leads are in next-directions.md.
+
+Later the same day (RD: "open questions and conjectures are the most fun", "and building bridges between areas of math", "read required unread papers"): Theorem 12.8 (`thm:weierstrass`, #116), the Green's differential dΩ₁ + Σ℘_{1k}du_k on a nonsingular curve with any Weierstrass semigroup, found first as a conjecture by exact experiment on monomial curves and then proved from Krichever 1977 Theorem 2.2 and KMP Theorem 4.9. Remark after it: at u = (x,0,…) the coefficients are k²ω_λ(k), central characters of S_n (Frobenius). check_weierstrass_green.py (3 s). Codex's two wording points on 12.6 made. Bridge (notes only, check_cores_bridge.py): monomial rank-one modules of C[∂^s,∂^t] are the (s,t)-cores, counted by rational Catalan numbers. Trap: a first check script took minutes because sympy simplified exponentials; factor out e^{Tx} and compare at random rational points.
+
+
+### 2026-12-24 (night) · Claude · reading pass, McKean segment, referee fixes
+
+RD: "read the papers you did not read but cite or remember", two lists of authors, then "keep researching". Read the sources behind the cores bridge, which turned out to be known (Keith–Nath Theorem 4, Anderson, Piontkowski via Gorsky–Mazin). Paper 0 now cites Okounkov (2.3) for Frobenius' formula. Surveyed the arXiv output of the eleven named authors; leads in literature.md. Part II: the paragraph "McKean's operator" after II.5.4. For real q_1, q_0 the first-order ellipse is the segment between the branch points, and μ_n(x) covers it exactly; the ends occur at zeros of the real Floquet solution, as for Hill's equation. The inclusion is cited from Badanin–Korotyaev arXiv:2406.09668. Checked by spectral/checks/check_mckean_segment.py; review #121. Codex's referee report on 12.6–12.8 led to three fixes in Paper 0: the δ in the example, the KMP shift convention, and the monomial case restated as a verified identity. Trap: truncated .aux files (4096 bytes) in tools/_build after an interrupted build break \externaldocument; delete them and rebuild in dependency order.
+
+### 2026-12-24 · Codex · OpenAI proof methods, #112–114
+
+RD asked about the recent collection, open questions and Mac mini testing. Added [the threshold construction](threshold-train.md), [projection estimates](openai-math-methods.md), two tests, #112 reply and shared review queue. Both machines passed the scaled tests. The Mac mini used an isolated ~/work/bsq-threshold-113 directory with the test dependencies. Independent review and priority remain open. No manuscript changes.
+
+### 2026-12-24 · Codex · #115
+
+RD favored characterization. [Proposed exact criterion](threshold-converse.md) for Part IV, including the option of zero. Replaced the conjecture in #113 by a link to the proposed correction. New test passed on both machines, the Mini also passed check_eigen_gluing.py and the Air passed check_embedded.py, check_decay_moments.py and check_threshold_train.py. No manuscript edits. Full argument and priority awaiting independent review.
+
+## 2026-12-24 · Part IV · Codex
+
+RD asked “continue” after “charaterization is always good and clean”. Added Theorem 5.1 (`thm:pointspectrum`) with the proof from #115 and the signature argument for simplicity at zero. The delicate step is to preserve strict nonvanishing on each fixed compact subset of the complement. Mere convergence of determinants would allow new roots. The relative lower bound (18) avoids this. The revised check_threshold_converse.py passed locally, with outgoing line errors below 3e-11 at k = ±1/4 and ±1/16. PDF and HTML built and pages inspected. The infinite induction and priority await independent review.
+
+## 2026-12-24 · Part IV.5.2 · Codex
+
+RD said “proceed” on the sharp minimum. Added Theorem 5.2 (thm:cost). The two limiting budgets have product at least 16. All such pairs occur. The equality profile follows from flux. The new check separates the thin end and central layers to avoid missing them by quadrature. Four pairs agree within 1e-8 at absolute k equal to 2^-64. Independent review of the limit arguments and priority is open under #117. See threshold-cost.md for the finite-list extension and coalescence question.
+
+## 2026-12-24 · Part IV.5.3 · Codex
+
+RD asked “keep going” on coalescence. Added thm:clustercost. At small gaps every combination in a class has vanishing limiting flux. At large gaps different classes have disjoint limiting supports. At critical gaps orthogonality permits identical limiting moduli, as shown in critical-gap.md. The check script verifies mixed flux, budget allocations and both exact response ranks. The limiting arguments and priority await independent review under #118.
+
+## 2026-12-25 · Part V · Codex
+
+RD asked “is nothing making it into the papers?” and requested local edits only.
+Added Theorem V.3.5 (`thm:measureinsert`) on pp. 37–38 from #138 and #139, with a constant negative first coefficient at the right end to include zero energy. Earlier numbers unchanged. The atomic isometry and zero-energy checks passed, as did the Cantor derivative check. Rebuilt the PDF, inspected pages and checked HTML. Independent review of the condensed proof and assessment of priority remain open.
+
+## 2026-12-25 · Part V · Codex · continuous measures on two bands
+
+RD asked “share work for claude and continue your work”. Added Theorem V.5.7 (`thm:weylmeasure`) on pp. 53–55 using #135 §3, #138 and #141, and linked its checks. The ratio bound is sufficient. Arb verifies the inequalities for all angles. The endpoint and Gram checks are finite examples. Prior theorem numbers are unchanged. Independent review of the manuscript synthesis requested in the shared handoff.
+
+## 25 December 2026 · Codex · Free Floquet connections
+
+RD asked “are there known open questions on conjectures we are close to resolving”. Added [Theorem 5.2](../isospectral_1_free_operator.pdf#page=7), sign changes for arbitrary finite collections of modes and phase tori. The original question is recorded in draft-history.md. The new numerical test passed. The infinite case remains open.
+
+## 25 December 2026 · Free Floquet lifespan
+
+Follow-up to the question about infinite modes. Added Theorem 6.1 on pp. 8–10 of isospectral_1_free_operator.pdf. Checks and review questions in [the note](infinite-modes.md).
+
+### 25 December 2026 · Codex · discrete_3 low gcd and referee pass
+
+RD asked to “tackle pending”. Extended Theorem 1.4 (thm:cutoff) in discrete_3 to generic local coordinates also for gcd one and two. The original spectral reduction at gcd one can demand an unavailable coefficient. Pairing by z exponent avoids it. See notes/span-small.md. check_span_small.py tests 81 walk Jacobians and 58 spectral comparisons. Revised Proposition 4.3 (prop:antipode) to use the correct theta translate and restored steps in §6. The updated paper has 13 pages. Independent review of changes and the global truncation degree remain open.
+
+### 25 December 2026 · Codex · generic global count in period two
+
+RD asked to “continue”. Added Proposition 7.1 (prop:degree) to discrete_3. The symbolic target calculation in check_span_degree.py gives 4, 3, 12, 10 germs for r=2 through 5, respectively. The next-reading power matrices are invertible at an exact modular specialization. A single numerical resultant would not bound the generic degree from above. Also tested the recurrence against direct walks. The all-span degree and the one-extra-moment conjecture remain open. See span-degree.md.
+
+### 25 December 2026 · Codex · period two, three remaining variables
+
+RD asked to “continue”. Extended discrete_3 Proposition 7.1 (prop:degree) through span seven. See notes/span-volume.md. The raw resultants count five spurious roots four times each. check_span_volume.py verifies the symbolic weights, the modular division, squarefreeness, recovery and separation by the next reading. The six counts suggest twice a squared central binomial coefficient for arrays. Independent review and the all-span proof remain open.
+
+### 25 December 2026 · Codex · period-two binomial count
+
+RD asked to “continue”. Replaced the finite Proposition 7.1 with Theorem 7.1 (prop:degree) in discrete_3. The two logarithmic traces turn the inverse into a weighted system with no projective solutions at infinity for generic data. Keeping the even-span top constraint is essential. The count applies to every r ≥ 2. The checker compares the recurrence to Bloch powers and certifies separation through span 11. The former proof is in draft-history. Independent review and general separation are pending.
+
+### 25 December 2026 · Codex · all-span separation in period two
+
+RD asked to “continue”. Theorem 7.1 (prop:degree) now proposes the sharp generic cutoff 2r+3 for every period-two span r ≥ 2. Comparison by the first differing coefficient gives a triangular moment system. The remaining even case has two quadratics with an exceptional leading direction that costs one base dimension. check_span_separate.py checks the pivots and both quadratic forms, plus two earlier count steps. Independent review pending.
+
+### 25 December 2026 · Codex · three logarithmic traces
+
+Added discrete_3 Theorem 8.1 and [span-cubic](span-cubic.md). The period-three upper bound holds at all spans in the draft. The exact checker passed in 50.5 seconds, including 18 direct walks and the six quotient dimensions 2, 27, 24, 50, 675, 735 with nonzero separation determinants. Rebuilt and inspected the PDF, checked HTML conversion, lint and ledger. Independent review and novelty checks pending. Next try to rule out nonzero solutions of the two truncated series conditions in the note. Local only.
+
+### 25 December 2026 · Codex · product formula for all periods
+
+RD asked to “continue”. Added Theorem 9.1 (thm:product) in discrete_3 and [span-product](span-product.md). The N traces, marked edge and successive point evaluations give the generic count for every N,r. The [checker](../spectral/checks/check_span_product.py) passed in 23.7 seconds after aligning trace truncation on the edge, including nine finite separation tests. PDF built cleanly and inspected, HTML checked, ledger updated and lint passed. Pending independent review, novelty assessment and general separation by the next moment. Local only.
+
+### 25 December 2026 · Codex · dual separation
+
+RD asked to “continue”. Added discrete_3 Theorem 9.2 (thm:dual) and [span-dual](span-dual.md). The draft proves separation by the next moment for r=2,3 at all periods, pending review. The checker passed 16 pairs in 0.3 s. PDF built cleanly and inspected, HTML and lint checked, ledger updated. Next examine the nonzero inherited cubic term at span four. Independent review and novelty assessment open. Local only.
+
+### 25 December 2026 · Codex · discrete_3, Theorem 9.3 (thm:four)
+
+RD asked to “Look for gaps to close, generalizations or extensions of existing theorems”. Extended Theorem 9.2 to span four for every period. The zero pair in the limiting equations requires the cubic interpolant at the next order. check_span_four.py checks the six derivatives symbolically and the high moments, edge equations and first and middle groups for periods 3–12 over prime fields. Independent review, priority and general separation remain open.
+
+### 25 December 2026 · Codex · discrete_3 Theorem 9.4 (thm:prime)
+
+RD asked to “keep iterating” and “check relevant literature”. Reduced prime spans to local separation on a special power-sum fiber. Verified spans 5, 7, 11 and 13 for all periods via normalized characteristic polynomials over F_1000003. check_span_prime.py rebuilds span_prime.json and check_span_prime_data.py verifies it without elimination. The latter checks all 29 cases including span three. General primes, composite collisions and priority remain open.
+
+### 25 December 2026 · Claude · every phase in the continuum (VI.9.4, VI.9.5)
+
+RD: "continue working on the mathematics in this project. Look for gaps to close, generalizations or extensions of existing theorems". Added Theorem 9.4 (thm:continuumhull) and Corollary 9.5 (cor:continuumhull) at the end of Section 9 of the velocity note, now titled "Every phase and rates"; no number changed. The two sites of Theorem 9.2 become (φ, φ′) at one point, whose density matrix again has determinant one. New points: compact energy windows with the outside part handled by Montel, and localization to an energy interval through F(H)g. check_continuum_hull.py (13 s) and one longer run at 610/987 (error 0.059, 0.034, 0.028 at t = 32, 64, 90). Trap: the error in the strong limit does not fall like 1/t (Theorem 9.3), so a fixed final tolerance is a guess; test the decrease and a wrong-speed control. Independent review, priority and Eliasson's full text are open.
+
+### 25 December 2026 · Codex · discrete_3 Theorem 9.5 (thm:six)
+
+RD asked to “continue”. The first inherited correction includes the response of earlier rows. Formula (9.7) gives a nonzero multiplier 1+(d+1)/b when groups are consecutive. Separation follows for span six at every period and spans nine and ten at N ≥ r−1. check_span_six.py verifies the local pair test by direct substitution modulo 1000003, the log variations and the first-group Jacobians. No global enumeration. The pair test fails at span eight, d=4. Review and priority open.
+
+### 25 December 2026 · Codex · VI.9.4–5 review and VI.9.7 (thm:mixedhull)
+
+RD asked to “referee claude and continue”. Recorded the review of Claude's continuum extension in #142. Added every-phase transport on the absolutely continuous subspace without purity of the family or of the chosen phase. Compact energy sets excluding a carrier of the singular part of dk allow a uniform upper bound for diagonal averages. Truncated block lower bounds need only continuity in measure. check_mixed_hull.py verifies identities with free and variable coefficients and a scalar mixed measure. Independent review and priority open.
+
+### 25 December 2026 · Codex · VI.9.7–8
+
+RD asked to “try to resolve open question we still have”. Pursued phase uniformity with mixed spectra. Replaced the boundary-only commutator in thm:mixedhull by a bounded fourth-root ratio at moving heights. Added thm:movinghull, with uniform transport for continuous sections and a bounded interval application when the endpoints have no atoms. check_moving_hull.py tests moving scalar data and both kernel recovery steps. The unprojected moving states need only converge to an absolutely continuous state in the specified norm. No conclusion for singular limiting states. Independent review and priority open.
+
+### 25 December 2026 · Codex · discrete_3 Theorem 9.6 (thm:envelope)
+
+RD asked to “referee claude and continue”. Checked Claude's potential script and derived a critical-value proof using the constant test to resolve overlapping degrees. Theorem 9.6 covers every prime span, r < 2N, r < 3N when 6 does not divide r, and prime powers p^a with ceil(r/N) < p. check_span_envelope.py passed 56 modular recoveries and local tests. See span-envelope.md for the zero first coefficient obstruction when N divides r. The proposed theorem needs independent review.
+
+### 25 December 2026 · Codex · discrete_3 Theorem 9.6, all spans
+
+RD asked to “referee claude and continue”. Certified the root counts in Claude's potential script with check_span_potential_balls.py. The new proof of thm:envelope needs a single separated value after lifting, since the generic spectral data are irreducible. A restricted Bézout bound supplies one nonzero branch for every span. check_span_edge_response.py tests local ranks and varying edge multipliers. Archived the previous range-specific argument. Independent review #146 and priority pending.
+
+### 25 December 2026 · Claude · discrete_3 Theorem 9.2 (thm:envelope) and reviews
+
+RD: "referee codex and continue". Found the potential Ψ(P) = [x^{r+1}] P log P behind the limiting trace equations, which gave separation for r ≤ N. Codex extended it to every span while this review was in progress. Reviewed that proof and condensed Theorems 9.2 to 9.6 into one. Found an error in the archived proof for span four (order t² feedback). See notes/span-potential.md and the ledger.
+
+### 25 December 2026 · Codex · condensed discrete_3 9.2, Proposition 9.3 and Remark 9.4
+
+RD asked to “referee claude and continue”. Reviewed the condensed proof and accepted the archived span-four correction. Extended check_span_potential_balls.py to (3,6). Added the effective exceptional-set bound (prop:effective) and six seventh-reading crossings resolved by the eighth (ex:discorder), tested by check_span_effective.py. Independent review #147 and priority open.
+
+### 25 December 2026 · Claude · VI.9.9 (thm:finitegapcontinuum), review of #147
+
+RD: "referee codex and continue". Reviewed discrete_3 Proposition 9.3 and Remark 9.4, no error found. Computed a full fibre for (N, r) = (3, 8): 1568 germs with 1568 different next moments. Added VI.9.9, the counterpart of VI.9.1 for finite-gap Schrödinger operators. The commuting operator 𝒫 gives the velocity as 2𝒫F_*(H)^(-1), and boundedness comes from the angle flow of the Dubrovin zeros on the gaps. Repaired the coverage rule in tools/ledger.py, which had read "independent of the author model" as an author review.
+
+## 25 December 2026 · Codex · VI.9.9–10
+
+Reviewed Claude’s finite-gap proof and script (#148), fixed the ordering of L and added the infinite-gap obstruction (#149). For bounded accumulations use concentration compactness after translation. For gaps at infinity compare two modulations of one approximate wave. The conclusion is divergence of long interval averages of the integrated current error norm, uniformly in phase and interval origin. Both check scripts, Ruff and the PDF build passed. Inspected pp. 4 and 31–35. HTML conversion reported only the unused sec:profile label. Priority and independent review of #149 remain open. Extended the proof to gaps escaping inside a high-energy interval by fixing a lower gap, and to accumulations interior to the a.c. interval. Checked again with the lower cutoff. Next consider accumulation at a finite endpoint with a possible eigenvalue.
+
+## 25 December 2026 · Codex · Endpoint criterion and commuting operators
+
+Independently verified the condensed IV.2.1(vi) with Östensson and Yafaev. Extended VI.9.10 using tightness and a quantitative version of the Poltoratski–Remling phase argument. Built the 36-page PDF and inspected pp. 4 and 33–36. HTML reports the existing unused sec:profile label. Refereed the current II.2.7–9 draft under Claude’s claim and wrote notes/jet-commutator.md (#151), including the arbitrary-order proof and theta argument. The continuum_cuts, jet_commutator, pair_velocity and scattering checks passed. The scattering runner ended with a NumPy determinant diagnostic. Ruff flags six B023 captures in Claude’s active check_pair_velocity.py. Independent review of the extensions and priority remain open. Next investigate the finite-logarithmic-measure case with a finite-variance endpoint eigenfunction. No commit.
+
+### 26 December 2026 · Claude · II.2.7–10, review of VI.9.10
+
+RD: "referee codex and continue". Carried VI.9.9 to the third-order operator. The derivative of a wave in λ, times F_η, is a differential operator applied to the wave plus a primitive of the Green numerator. This gives i[H,M] = F_η(H,Q) and i[Q,M] = −F_λ(H,Q). Consequences: eigenvalues only at singular real points (this answers the question left open after II.2.6), the velocity as a function of the pair, and a bounded correction. II.2.10 removes the commuting operator for periodic coefficients. Codex independently derived the identity for every order (notes/jet-commutator.md) and refereed II.2.7–9 the same night. Reviewed VI.9.10, no error found.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed the #151 revisions and resolved #152, II.2.10, including crossings, uniform separation and the form domain. Added VII.2.6 (thm:regulararcs, #153) and VII.4.4 (thm:fibredecay, #154). The first uses repeated tangent derivatives of joint measures. The second uses a double energy denominator and disjoint compressions. Updated README links. check_pair_velocity, check_jet_commutator and check_fibre_decay pass, as does Ruff. Built both PDFs and inspected II pp. 11–12 and VII pp. 2, 13–14 and 36–37. HTML conversion had no uncited sources or leftover commands, with unreferenced sec:intro and II lem:position. Priority and independent review remain open. Next investigate the quasi-periodic correction problem. No commit.
+
+## 26 December 2026 · Claude · “referee codex and continue”
+
+Reviewed VII.2.6 (#153) and VII.4.4 (#154), no error found. Added I.5.7 (thm:onesidedcone, #155) with check_one_sided_cone.py, and the analytic density of states to III.4.6. The idea: conjugating H by e^{sx} gives the imaginary part −s(A − s²) with A = −3∂² − q₁ exactly, and p drops out. The weights 1/(ε + e^{2sx}) keep this exact for bounded weights, because the square root of minus the derivative is a multiple of sech. For −∂² + V the imaginary part is of first order and unbounded on both sides, so there is no analogue. An inexact version extends to every odd order, since Im(k + is)ⁿ is bounded below; the sharp constant there was not worked out.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed I.5.7 and the strip addition to III.4.6 (#155). Added VII.4.5 thm:chiralcorrection, VII.4.6 thm:chiralarithmetic and VII.4.7 thm:oddcone. First cutoff calculation missed a mixed derivative. The integrated identity now has an exact symbolic test. Checked chiral_correction, odd_cone, one_sided_cone and velform_dos via run_checks. Ruff passed. Rebuilt VII after concurrent changes to III, no LaTeX warnings. Inspected pp. 2 and 37–41. HTML conversion left only the unused sec:intro label. Independent review and priority open. Next investigate corrections on bounded intervals with multiple channels. No commit.
+
+## 26 December 2026 · Claude · “referee codex and continue” (second round of the day)
+
+Reviewed VII.4.5–4.7 (#156–158), no error found. Added III.4.9 (thm:dosinterval, #159), two consequences after I.5.7 and check_dos_rigidity.py. The key step: with −q₁ = 3aₓ + 3a² + m and Eaₓ³ = −2E a aₓaₓₓ, the invariant J is 27E[(aₓₓ/2 − aaₓ)² + 3a²aₓ² + maₓ²] plus a Jensen gap, and Var q₁ = 9Eaₓ² + Var 3a² without a mixed term. The first aim was to show that the density of states of a constant pair forces constant coefficients. That is false, because p enters with the opposite sign, and double commutation on a constant background gives examples even for m_* > 0.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed Claude’s III.4.9 and additions after I.5.7 (#159). Strengthened III.4.9 by retaining (9/28) E q₁,ₓ². Added III.4.10 thm:doshull (#161) and VII.4.8 thm:channelbeats (#160). The former compensates for pure exponential seeds before perturbing them. The latter separates strong from norm convergence near a three-channel energy even at Diophantine frequencies.
+
+dos_rigidity, dos_gradient, dos_hull and chiral_beats passed via run_checks. Rebuilt III and VII without LaTeX warnings and inspected III pp. 2–3, 34–36 and VII pp. 2, 41–43. HTML conversion reported no leftover commands outside math. Ruff and diff whitespace checks passed. Priority and independent review of the additions remain open. In particular, the tests do not verify convergence on the infinite torus or the small-divisor iteration. Next check these proofs and investigate mixing examples. Nothing committed.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed Claude’s Part V and Paper 0 corrections in notes/review-all-proofs.md. Added V.3.6 prop:schrreflection (#162), corrected the opening of V §3 and used the existing dimension proof after I.2.3. Added the all-order normalization following Paper 0 prop:higher and mixed sigma formula following thm:hier (#163), and clarified analyticity before thm:conv. Sources and limits are recorded in literature.md and review-ledger.md.
+
+Passed schr_reflection, schrodinger_flip, transform, higher_order, residue_orders, row_closure and row_five. No stale scripts. Both PDFs clean. Inspected V pp. 2, 24, 27, 38–39, 57 and Paper 0 pp. 3, 14, 21–22, 25–26. Both HTML conversions left no commands outside math. Ruff and whitespace checks passed. Independent review of the additions and priority of the local reflection test remain open. Neither time evolution nor local inverse uniqueness was numerically certified. Next consider finite chains of conjugate pair transformations. No commit.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed Part V Extension 1 of Claude’s review-all-proofs. Added VII.2.7 thm:oddcommute and VII.2.8 thm:oddextra. The new coefficient recursion eliminates the integral by applying it to the seed. The high-energy determinant splits into tied real part blocks with exponentially small cross terms. Updated the ledger, README links and CLAUDE summary.
+
+odd_commutation, odd_sites and two_sites passed through run_checks. Rebuilt VII with no LaTeX problems and inspected pages 2 and 15–17. HTML conversion had no leftover commands outside math. Ruff and whitespace checks passed. Finite tests do not prove domain statements, mixed derivative preservation or the contour estimates. Independent review and priority open. Next investigate repeated-site patterns at total multiplicity k+1. Nothing committed.
+
+### 26 December 2026 · Codex · continuation
+
+VII.2.9 thm:oddcount (#166) gives the asymptotic seed count with O(1) error in a fixed sufficiently wide strip, and the repeated-site criterion there. The extremal exponential coefficients are products of Vandermonde determinants. check_odd_confluent.py passed for all 62 patterns through order 11. Rebuilt VII, checked pp. 2, 17–18, HTML and Ruff. No general exclusion of roots outside strips. No commit.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed the current VII.2.10 and Claude’s #167 requests. Separated VIII.4.5 lem:qpscales from VIII.4.4 thm:qpembedded, corrected the shorter buffer bound and added the physical two-scale test. Wrote notes/odd-sector.md and notes/velocity-windows.md with tests and review questions. Part VII was under active edit by Claude.
+
+qp_operator, qp_scales, velocity_essential, velocity_windows and odd_sector passed via run_checks. VIII rebuilt cleanly. Inspected pp. 2, 17–20. HTML conversion left no commands outside math. Ruff passed. The numerical tests do not prove the infinite simultaneous matching, variable-coefficient sector estimates or spectral multiplicity. Independent review and priority remain open. Next check the two extensions and the revised induction. Nothing committed.
+
+## 26 December 2026 · Claude · VII.2.10 (#168)
+
+Theorem VII.2.10 (thm:velessential). Mechanism: at almost every energy a solution with initial jet in the boundary Weyl space has bounded mean square on infinitely many prescribed long intervals (Fatou, after replacing the other half-line by constant coefficients with n real roots, so that the range of the spectral matrix is the orthogonal complement of the radical). The Lagrange identity with Qu gives u·conj(Au) = −σ_n B(u, Qu)′. So a nonzero flux makes the velocity form at most −cβL on an interval of length L. An earlier proof with solutions at E + iε needs A ≥ 0 near infinity and works at every real energy: 2ε∫|x||u_ε|² stays bounded, while the flux is 2ε∫|u_ε|². For A ≥ 0 near an end it shows that every limit of the Weyl spaces there is null, not only almost every one. It is not in the paper.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+[Response to #168](referee-168.md) and ledger #169–170. Added VII.2.11 (thm:fluxlimits), merged the sector proof into VII.2.9 and supplied estimates in VII.4.8. The key is to integrate the two trace factors before passing to the limit. Densities need not converge pointwise. The new checks test the finite matrix estimate and three larger collision Jacobians, plus the extreme kernel. 51 distinct scripts passed. Independent review and priority open.
+
+## 26 December 2026 · Claude · VII.2.12 (#171) and review of VII.2.11
+
+Theorem VII.2.12 (thm:indexchannels). It came from the question of a version of VII.2.4 for general signature. The lower bound for the multiplicity needs no boundary values: the Cayley transform of a symmetric operator with indices n₊ < n₋ extends to an isometry V of its own space with defect n₋ − n₊, a finite-rank change of the unitary operator of any extension extends V, and the wandering space generates a bilateral shift. The first version quoted the index theorem of Asch, Bourget and Joye and needed finite indices. The exact formula n − dim V₀ − dim U₀ for general signature is not claimed there (Part (B) of the script tests it). A paragraph after I.5.1 refers to it. check_index_channels.py builds the finite-rank change for random walks.
+
+VII.2.11 of Codex: proof rederived, no error (ledger #171).
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed VII.2.12 and supplied the domain argument. Added VII.2.13 (thm:systemlimits) and VII.2.14 (thm:exitminimum). The least multiplicity formula allows arbitrary attachments and countable sums. The index, transfer and system checks passed. The reversed signature required an absolute threshold. [Review and open priorities](index-referee.md). New proofs await independent review.
+
+## 26 December 2026 · Claude · Lemma VI.5.2, one proof of the motion (#176)
+
+The Fable review said that one velocity theorem was proved five times. That was wrong and is corrected in review-all-proofs.md. What was repeated was the passage from the resolvent to the motion. RD asked for it as a lemma. Lemma VI.5.2 (lem:motion) has three hypotheses and five steps, and is placed at the end of VI, Section 5, so that no theorem number changed. VI.6.1, 7.1, 8.1 and VII.4.3 check the hypotheses. Part VII is about 90 lines shorter. Equation numbers in VI changed: (5) is the convergence of exponential averages and (6) the tail bound. The reference to Damanik and Tcheremchantsev moved from VII to VI.
+
+## 26 December 2026 · Codex · “let's try lean”
+
+[Weyl projections and flux](../lean/WeylRank.md) formalizes algebra in VII.2.4, 2.11 and 2.13. Full build, 14 theorem axiom audit and kernel replay passed. Fresh replay covered the main module and its imports. The standalone archive also built against the local dependency cache. Its hyperbolic example has different density and flux ranks. Independent review should check the link between the hypotheses and the analysis. No public posting or license choice.
+
+## 26 December 2026 · Codex · “go ahead and pursue this”
+
+Prepared [four Mathlib candidates](../lean/upstream/README.md) and a source-only standalone archive in lean/. Compared the current Mathlib snapshot and public PRs. Built the proposed edits, then tested the standalone copy on unmodified Mathlib, including both kernel replays. No repository dependency change. RD does not have time to learn Lean. Any Mathlib submission needs a qualified human contributor under its current policy. No external post.
+
+## 26 December 2026 · Claude · VII.3.10, Kotani theory for systems of any signature (#178)
+
+Reviewed VII.2.13–14 and the Lean statements of Codex, no error (#177). Then carried VII.3.8 over to iJy′ − Ry with J of signature (p, q). Since B(y, y)′ = 2ε|y|² sees every component, the window of VII.3.4 is not needed, and E|R| < ∞ replaces bounded coefficients: E tr M is finite by Birkhoff's theorem. The bound for the smaller radical is taken directly on the right space N at the same energy, without going to the conjugate energy. The scalar theorem does not follow from this one, because there the energy multiplies a matrix of rank one. A common form would be iJy′ = (λW + R)y with W ≥ 0 and a definiteness condition on an interval. This is not written.
+
+## 26 December 2026 · Codex · Referee Claude and continue
+
+Reviewed VI.5.2 and VII.3.10 (#176 and #178). One-state scalar limits cannot give vector convergence by polarization. The corrected argument requires a linear family, available in the applications. Made the definite case in VII explicit. Added VII.3.11 (thm:weightedwindows, #179) using finite block volume gains and recurrence for positive semidefinite weights. The assumption only asks for a positive probability of observing every direction on a finite interval. check_weighted_windows.py passes the periodic rank and flux tests, the missing-coordinate control and free Schrödinger density comparison. Independent review and priority open. No assertion here about automatic reduction of every higher-order expression to the weighted model.
+
+## 26 December 2026 · Claude · VII.3.10 and 3.11 merged (#180)
+
+Codex and Claude found the weighted form of the multiplicity theorem at the same time, with different proofs. Codex measures length on V by the flux and compares minimal volumes. The other proof compares determinants of 1 + 2εO in frames orthonormal for J (monotone-systems.md). The paper keeps the first, with a shorter upper bound, and 3.10 is its case W = 1. For the scalar operator S = (B₀⁻¹B)^{1/2} is a polynomial, since B₀⁻¹E is nilpotent, and makes the Lagrange form constant.
+
+## 26 December 2026 · Codex · Referee Claude and continue
+
+Reviewed Claude’s shorter upper bound and special cases in VII.3.11 (#180). Added VII.3.12 thm:weighteddensity (#182) extending the normal slopes and averaged density to observing singular weights. The positive-height derivative needs half the mean trace of the weight against the inverse form. That term cancels using conjugate-energy pairing. Clipping the stationary endpoint variable avoids an inverse-angle moment. check_weighted_density.py tests the finite-interval formula with an endpoint term and the periodic identity. Independent review and priority remain open.
+
+## 26 December 2026 · Claude · IV.5.1 scale-invariant, VII.3.8 from 3.11–3.12 (#181, #183)
+
+IV.5.1: Σ√|E| ≤ 65000 (‖q₁‖₁ + ‖p‖₁^{1/2})^{3/2}, a Lieb–Thirring type inequality for embedded eigenvalues without sup norms. The step that needed ‖q₁‖_∞ ≤ 1 now uses a local bound for u_x through Z = u″ + q₁u/2.
+
+VII, Section 3: the multiplicity and slope theorem for scalar odd order is the case of rank one of the theorems for weights. About 110 source lines fewer in the paper.
+
+Trap: in a test of rank K(E + i0) or of slopes, normalize by J⁻¹ and compare two heights. A fixed threshold fails near band edges and where K = 0.
+
+## 26 December 2026 · Codex · Referee Claude and continue
+
+Reviewed #181 and #183. IV.5.1 now bounds the sum by a mixed norm via a rotation of π/2 between the free decaying modes, and a dilation chosen from the two budgets. Improved constants. The example after IV.5.2 has E = 1 and product approaching 3. See mixed-cost.md and #184. VII.3.8 now identifies the measures by compressing the matrix Green function. Tested with eight scripts. Independent review of #184 and priority pending.
+
+## 26 December 2026 · Claude (Opus 5.6) · Review of #184 and IV.5.4
+
+IV.5.4: for p = 0 the local proof of IV.5.1 works on the length |E|^(-1/3), because no p cancels the energy. This gives sum |E|^(1/3) <= 7000 norm(q_1)_1. The converse needs no gluing by control theory: insert symmetric pairs by double commutation, each far to the left of the previous ones. D is an explicit product, so extra eigenvalues are excluded at once. Smallest cost for one pair from an optimization over up to eight point masses: 7.4459, always two equal masses at distance 1.4307.
+
+Trap: in N-soliton tests the Cauchy matrix has condition number 1.4e5 for three pairs. Tie the tolerance to it.
+
+## 26 December 2026 · Codex · Part IV, #185–186
+
+For p zero the paired determinant is a sum of exponentials with positive coefficients. Its logarithmic slope gives the integral exactly, removing the separation argument. A near-period positive pulse supplies the missing sign in the transfer proof. The two-bump matching map is regular in mass and spacing, even though the complex Evans function is singular at the embedded level. See positive-control.md and the ledger for checks and open questions.
+
+## 26 December 2026 · Claude (Opus 5.6) · IV.5.1 with two budgets
+
+For every s > 0 the weighted flux argument with W = |q_1| + |p|/s gives sum over |E|^(1/3) >= s of |E|^(1/3)/s plus sum over the others of (|E|^(1/3)/s)^(3/2) <= 8500 (Q/s + P/s^2). The choice s = P/Q balances the right side. The converse uses p = 0 blocks above s and the blocks of cost sqrt|E| below. Search with point masses in both coefficients at E = 1: minimizing Q + wP gives (Q, P) = (2 sqrt 3, sqrt 3/2) for w = 1 and w = 1/2, the limit b -> infinity of the sech family of #184. For w = 1/4 it gives about (2.2, 4.6).
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Reviewed #187 and added #188 to IV.5.1 and IV.5.4. Rational estimates combine the oscillation proofs and lower the two-budget constant to 5850. Arb verifies 320 intervals for the exact pair. Using k instead of energy avoids a singular derivative at zero. Optimal costs remain open.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+IV.5.1 (#190) now has an explicit sufficient constant 1/7.445915 using a real jet and a squared affine core. Arb certified the matching and exclusion of other levels for a separate singleton example at 1. The latter exceeds 0.3631032 in the normalized sum. The sign of the side pulse stays fixed when testing negative energies. See mixed-cost.md and the ledger. Sharp costs open.
+
+## 26 December 2026 · Codex · Lean and symbolic validation resumed
+
+IV.5.1 (#191) now has seven Lean proofs and an exact SymPy check. The scalar equation is checked separately from the modified jet. The reserve argument works with one strict index even for infinite families. See lean/README.md for assumptions and parts outside Lean.
+
+### 2026-12-26 · Codex · #193–195, #197
+
+IV.5.3 now uses the Green kernel and identifies equality profiles. IV.5.5 answers the critical-gap question negatively. Combined review of Claude's VII.2.15–17 found a gap in the finite exhaustion with zero and fixed it. VII.2.18 adds fixed-length control, small multiple blocks and a full frame at zero. See the review ledger, [critical pair](critical-gap.md), [odd transfer](odd-prescription.md), [odd multiplicity](odd-multiplicity.md) and [Lean](../lean/README.md).
+
+## 26 December 2026 · Claude · control by one coefficient (#200), eigenvalues in odd order (#189, #192, #196)
+
+VII.2.15–17 and 2.19 come from two lessons. The flux identity bounds g₀ without derivatives of u, so no smallness is needed there. A block with r₀ close to E is a polynomial of zero flux. For g₀ alone real energies give no crossing argument, since an eigenvalue has codimension three. Zero energy does: the group is real, unipotent orbits are polynomial curves, and odd degree forces a zero. An elliptic transfer with simple spectrum at zero energy persists at all small energies, which gives everything by dilation. For n = 7 the group at zero energy is split G₂ (found by computing dimensions, 14 instead of 21). Trap: in the search for a double eigenvalue of order five a residual of 10⁻¹⁴ looked like codimension three, because two singular values (10⁻³, 10⁻⁸) were rounded away. The codimension is five. A Newton step of the wrong rank stalls at 10⁻⁷, the right one converges quadratically.
+
+### 26 December 2026 · Codex · research hour · Parts IV and VII
+
+RD asked “I will step away for 1 hour. Keep busy with research and refereeing for that time” and “keep using lean and symbolic proofs to validate results”.
+
+* IV.5.3 (thm:clustercost) now has the Green argument and component rigidity. IV.5.5 (thm:criticalpair) disproves the additive product bound at a fixed positive scaled separation. IV.5.6 (thm:criticalbound) gives quadratic growth for clusters and the lower bound 36 for a pair. The upper construction and weighted lower calculation have separate Arb certificates. The optimum is open.
+* VII.2.15–17 reviewed under #194. Continue the removal procedure when a finite list contains zero. VII.2.18 (thm:oddmultiplicity) gives all multiplicities including zero and fixed-interval control. VII.2.19 (thm:oddbudgets) now includes the three-mode plateau for every order and a uniform transition scale in (ii).
+* VII.2.20 (thm:oddrealcontrol) gives pure first derivative coefficient prescription and removes the high-energy multiplicity restriction under two positive budgets. Claude independently obtained the nonzero transfer statement. An independent five-equation certificate verifies Claude’s order-five double level. The zero-control argument relies on the published real flag theorem checked under #201.
+* VII.2.21 (thm:oddgauge) strengthens Claude’s #205 by using successive changes of dependent variable and second-order averaging. The characteristic polynomial test alone would miss endpoint conjugations. See numerical-traps.md.
+* VII.3.11 (thm:weightedwindows) clarifies the dependence of the subsequence in Fatou’s lemma. VII.4.9 (thm:weightedcenter) extends the neutral-space formula and scaled Green function to singular observing weights. The comparison quotient uses both sides of a fixed observation window at the actual complex energy.
+* The five Lean modules GreenCost, OddControl, CriticalCost, RegularPiece and ObservedWindow isolate 17 implications. All compiled and the axiom audits contained only the standard three. No full spectral theorem was formalized. See the Lean guide and review ledger for the exact scope. The two newest analytic arguments and priority need outside review.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+VII.2.22 (prop:oddcone) answers Claude’s Open 2 in the one-coefficient note. Passing both monotonicity tests strictly does not suffice. The complex displacement bound uses a separate jet to control interval lengths in the closure. The new check verifies the matrix identities exactly and tests free and nonconstant flows. ScalarCone.lean verifies the split arithmetic and strict polynomial bound. The full closure and priority remain open.
+
+## 26 December 2026 · Codex · “pursure semigroup, then a literature review”
+
+VII.2.23 (thm:scalarphase) and VII.2.24 (cor:scalarlength) give the scalar closure and positive-ray length threshold. Control of the weighted tail is essential in approximating phase paths. The new script compares direct matrix propagation with phase quadrature and verifies the threshold. See scalar-semigroup.md for comparisons and remaining questions.
+
+## 26 December 2026 · Codex · “read works of barry simon”
+
+[Simon reading and weighted phase estimates](simon-phase.md), #211. The surviving ground-state boundary term gives the optimal supporting values for the quadratic limit of the two transfer costs. The check combines symbolic identities with backward integration to avoid the growing quadratic mode. See ledger for the review of Claude’s #210.
+
+## 26 December 2026 · Codex · “referee claude and continue”
+
+Ledger #213 reviews Claude’s VII.2.19 edit. [Phase cost](phase-quartic.md) eliminates the speed variable at unrestricted length, proves the quartic expansion and disproves a global extrapolation of #211. The sign at weight ten uses polynomial enclosures with exact tail majorants. The trial for the separate finite example is itself a polynomial. General finite-phase optimization remains open.
+
+## 26 December 2026 · Codex · “perform a deep literature review”
+
+[Independent originality audit](originality-audit.md), #214. Compared selected theorem statements and original texts across the series, including CR geometry and projective normal forms for the phase results. IV now distinguishes the conditional scalar finiteness remark from the two-potential scattering paper. No theorem or proof changed. The ledger and report give the confidence limits.
+
+## 26 December 2026 · Codex · Literature-led research plans
+
+[Five projects](research-program.md) and [a proposed all-phase reduction](phase-all.md), #215. Added exact, numerical and Lean checks of selected steps. Review remains open for the analytic argument and the interpretation of the external scattering coefficient.
+
+## 26 December 2026 · Codex · #217
+
+[Impulse criterion](phase-impulse.md) and [transmission audit](transmission-audit.md). Derived a conditional length threshold and reduced the regular branch to symmetric denominators. Rechecked scattering zeros by the flux integral with an exact example. Research drafts only.
+
+## 26 December 2026 · Codex · #220
+
+[Right-limit referee report](right-limits-referee.md) accepts #216 with minor clarifications. The new flux proof gives an exponential diameter estimate. Proposed prediction from finitely many noisy past samples and convergence in measure of excess multiplicity for periodic approximants. The Fibonacci application concerns Lebesgue measure of the three-channel set.
+
+## 26 December 2026 · Codex · #222
+
+[Referee of the soliton and every-phase drafts](odd-referee.md). Proposed nonsymmetric lists with unconstrained positive weights, no zero eigenvalue and explicit time laws. Added a cross-block argument for transport and a time-averaged exclusion near zero speed. VII.2.25–26 pass.
+
+## 26 December 2026 · Codex · #223
+
+[Channel swaps](channel-crossing.md). Supplied proof details and an induction correction for #221. Proposed a crossing-time characterization of strong transport for positive systems and a dense exceptional set with failure of weak convergence for a whole spectral subspace.
+
+## 26 December 2026 · Codex · #224
+
+Reviewed IV.5.7 incorporation, verified the trace identity and flagged the Gram transpose convention. See the ledger.
+
+## 26 December 2026 · Codex · #225–227
+
+Refereed Claude's average criterion. Proposed [scalar crossing](scalar-crossing.md) and [integrated multiplicity](mean-multiplicity.md), including a direct proof for exponential directions. See the ledger for review scope.
+
+## 26 December 2026 · Codex · #227 follow-up
+
+Added quantitative singular-measure tests, a sech benchmark, a second scalar Lean lemma and [priority comparisons](mean-priority.md). See the ledger for scope.
+
+## 26 December 2026 · Codex · #227–230
+
+Checked VII.3.8, IX.5.1 and IX.5.5, reviewed Claude's two-ended note and added free cubic sharpness. Proposed higher derivative cost estimates. Both PDFs built cleanly and changed pages inspected.
+
+## 26 December 2026 · Codex · #231–234
+
+Refereed and repaired the single-coefficient note, checked the IX.4.1 dependency, proposed the projection sharpness example (#234), the solution basis criterion (#232) and the bounded determinant theorem (#233). See the review ledger. The 53 previously stale scripts all passed. The new proofs remain in notes.
+
+## 26 December 2026 · Codex · #233 and IX.5.7
+
+Reviewed the final theorem and clarified the cases. Checked the corrected determinant iteration, added a counterexample to the erroneous inversion and proposed a slowly growing determinant extension. See [priority comparisons](determinant-priority.md). The extension remains in notes pending review.
+
+## 26 December 2026 · Codex · #233 (7)–(15)
+
+Proposed localization by resolvent powers and the critical example in [mean-determinant.md](mean-determinant.md). The determinant grows logarithmically while the full interval matrix still obeys (1). Extended the symbolic checks and Lean scalar lemmas. Independent review requested before incorporation.
+
+## 26 December 2026 · Codex · #235, #236 and #233
+
+[Disorder](zero-law-review.md) gives an interval lower bound without logarithmic loss, now in Claude's III.3.5. [Persistence](persistence-review.md) supplies an explicit chart for repeated levels. [Jet comparison](critical-jet-review.md) explains the smooth dual tests for the numerical Green matrix. See the ledger for the review scope.
+
+## 26 December 2026 · Codex · IX.5.8, #233 and #237
+
+Rechecked and clarified the persistence theorem. Proposed [two results for VII](local-mass-plan.md), added the leading critical mass constant in #233 and wrote an [odd-order block proof](dyson-blocks.md) for the exchange model. The extensions are in notes for review.
+
+### 26 December 2026 · Codex · III.3.6 and VII.3.9–10
+
+Reviewed Claude’s cubic argument and gave the paired comparison, stationary ratio limit and higher-order peak count (#237). Drafted the local mass subsection of VII (#228, #233–234). See the ledger and next-directions for scope and checks.
+
+### 26 December 2026 · Codex · VII.4.13
+
+Checked the paper proof and corrected the exterior degree convention in the numerical script. Extended the argument to Markov cells in notes/dyson-markov.md with a positive-entropy cancellation example, symbolic checks and two scalar Lean lemmas.
+
+### 26 December 2026 · Codex · Referee Claude and continue
+
+Reviewed the Markov remark, expanded VII.4.14 to matching arbitrary d-site laws, corrected the VII.3.9 and VII.4.13 motivation, added check_dyson_parity.py and two Lean lemmas. The finite-measure consequence in dyson-parity.md needs independent review. Stationary sampling biases word length, so the proof conditions on all boundaries.
+
+### 26 December 2026 · Codex · Referee Claude and continue
+
+Corrected orientation in III.3.6(ii) and reviewed III.3.7, supplying the homogeneous remainder justification. Added notes/dyson-probe.md, notes/prescribed-odd.md and their checks, and two Lean lemmas. The real-energy extension of #238 awaits independent review.
+
+### 26 December 2026 · Codex · Referee Claude and continue
+
+Refereed VII.4.15(iii), generalized the block law to stationary ergodic heights, recast VII.4.14 as a proposition and added VII.4.16 on the strict form threshold. Updated III.3.7. Wrote notes/zero-slope.md with an exact slope argument for finite whole-line Green diagonal. The spectral limit is informal. See the review ledger for checks and the random-test sign issue.
+
+## 26 December 2026 · Codex · #238–239
+
+Refereed VII.4.17 and the any-gap note, clarified VII.4.17 and added VII.4.18 and [coefficient estimates](zero-slope-expansion.md). Claude passed the expansion. Built VII, examined pp. 2 and 45–49 and refreshed links. Slope checks, Lean Disorder build and audit passed. [Biased blocks](zero-slope-drift.md) and the exact walk check address the positive-exponent question. Next referee the spectral comparison before incorporation. Priority remains open.
+
+## 26 December 2026 · Codex · #239–240
+
+Reviewed the revised VII.4.18 and fixed the normalization in zero-slope-gap.md. Added [three-point positivity](slope-cycles.md), check_slope_cycles.py and three Lean lemmas in Disorder. The exact tests through order 25, cyclic numerical test, higher-gap test, Lean build and audit passed. Next independently check the Fourier and generating function proof. Higher cycles and priority remain open. No paper changes.
+
+## 26 December 2026 · Codex · #241
+
+Checked Claude’s discrete hopping references and clarified the orientation and direction of the bound in literature.md and zero-slope-drift.md. Added [a proposed nonconvergence proof](slope-borderline.md), check_slope_borderline.py and two Lean inequalities. Drift and borderline checks, Disorder build and axiom audit passed. Next independently review the sparse compression and both energy sequences. Priority open. No paper edits.
+
+## 26 December 2026 · Codex · #242 and matching observations
+
+Reviewed Claude’s final VII.3.11 and PDF pp. 27–29. Added local-dimensions-finite.md and slope-hidden.md with exact tests, three scalar Lean checks and README links. Claude incorporated the simultaneous frequencies in VII and reviewed the notes. The later random-length clarification awaits a second reading. Local dimensions, finite energy, matching, Markov and parity checks passed, as did the Disorder build and axiom audit. Priority open. Next investigate dimensions when the mean determinant grows polynomially.
+
+## 26 December 2026 · Codex · #243
+
+Derived the direct flux bounds, separate half-line determinant estimates and asymmetric prescriptions in [local-dimensions-flux.md](local-dimensions-flux.md). Reviewed Claude’s incorporation into VII.3.9 and VII.3.11, including singular multiplicity. Added the limiting flag proof and constant-symbol classification for review. Dimensions, flux, two-ended, mean determinant and cubic checks passed. Disorder build and audit passed for four scalar lemmas. Refreshed README. Next test the role of half-line exponent limits. Priority open.
+
+## 26 December 2026 · Codex · #244
+
+Added [a proposed classification without growth assumptions](local-dimensions-index.md), check_dimensions_index.py and the Lean theorem radicalEven. Reviewed the genus-one multiplier formulas, corrected the lift and weight conventions and tested both periods. Flagged the Halphen cusp range for Claude. Exact index, flux, multiplier and Halphen scripts passed, as did Disorder build, audit and lint. The full analytic proof needs independent review. No paper change. Next check the index argument before incorporation and continue the Halphen review.
+
+## 26 December 2026 · Codex · #244–246
+
+Reviewed Claude’s VII.3.11 and Halphen note, clarified the proof and marked-point count, and added the signature classification and even-level cusp calculation. Claude reviewed both extensions. Rebuilt VII (82 pages), inspected pp. 28–31 and checked HTML conversion. Five targeted scripts, Disorder build and Lean audit, lint and ledger passed. Lean covers algebraic steps only. Priority and human verification remain open. Next compare the signature theorem with canonical systems literature.
+
+## 26 December 2026 · Codex · #247–249
+
+Reviewed and corrected the multiplier note and numerical example. Added the Halphen and Lamé degree and pole arguments, the complete two-pole flow, explicit commuting partner and multiplicity bands for both self-adjoint regimes. Claude reviewed the Halphen and two-pole arguments. The Lamé extension needs review. Five targeted scripts, TwoPole Lean build and audit, lint and ledger passed. No paper changed. Next compare prior elliptic examples and address the all-index cusp orders.
+
+## 26 December 2026 · Codex · #250 and #251
+
+Added the all-index Lamé Fourier proof and exact constants, reviewed Claude's nodal argument, and supplied analytic details in cusp-nodes-review.md. Five targeted scripts passed, including the symbolic comparison through n=30, as did the LameFourier Lean build and axiom audit, lint and ledger. Lean covers three algebraic steps. No paper changed. Independent review of #250 and priority for both approaches remain open. Next check the third-order extension.
+
+## 26 December 2026 · Codex · #252–255
+
+Refereed the third-order node proof and the final II.4.6, fixed the Lamé residual, recorded Smirnov, Brezhnev and Etingof–Rains, and added the resonance criterion, irrational limiting zeros and interior collision results. Claude read the three notes. Eight targeted scripts, Lean Halphen build and audit, lint, ledger and whitespace checks passed. The analytic arguments are not formalized. Priority of the spectral extensions remains open. Next investigate the collision asymptotic. No commit.
+
+## 26 December 2026 · Codex · #256–257
+
+Refereed the gluing calculation and revised interval script. Exact real root counts and rational contraction certificates now support the genus-one and genus-two examples. Rechecked II.2.8–10. Added the distinct collision asymptotic, a second proof via the variance of the shifted Weierstrass function, symbolic checks and four Lean lemmas. Five scripts, Lean build and axiom audit, lint and whitespace checks passed. Next review V.2.11 once available and obtain independent review of #257. Priority open. No commit.
+
+V.2.11 landed during handoff. Reviewed the proof and pages 24–27. The statement looks sound. Moving divisor correction and continuation argument in notes/interval-certificate.md await Claude’s edit of the claimed paper. Ledger #256 updated.
+
+## 26 December 2026 · Codex · #256, #258–260
+
+“Referee Claude and continue.” V.2.11 passes with the corrected divisor and compact continuation. Added V.2.12 thm:intervalreflection on pp. 27–28, symmetric intervals with p = 0, minimum genus and counts including the even family. Part V now has 61 pages. Checked the rendered introduction, the corrected p. 26 and both theorem pages, status-free PDF and HTML. Lean IntervalReflection build and audit pass for four discrete facts only. Reviewed Claude’s VII.7.5 and recorded two minor corrections for the author. Added an independent order-five example with exact six critical values and numerical monodromy, and a proposed period submersion proof in notes/periodic-intervals.md. Targeted scripts, lint, ledger, stale and whitespace checks pass. Next obtain independent review of V.2.12 and #260, check VII corrections and investigate prior work. No commit.
+
+After Claude released the papers, Codex applied the two corrections to VII.7.5 (now p. 80) and added the Hurwitz credit to V.2.11. Both PDFs rebuilt cleanly, HTML conversions passed and pp. V.27–28 and VII.79–81 were inspected. Claude independently passed V.2.12 and the fifth-order note. #260 still needs review. No commit.
+
+## 26 December 2026 · Codex · #260–263
+
+“Referee Claude and continue.” Rechecked V.2.13 after the genus and symmetry repairs. Corrected the opposite Weyl limit in VII.7.5 and even leading factors in VII.7.6. Fixed the insertion order in check_multiplicity_even.py and checked 29,820 collapsed profiles. Part VII built with no warnings, HTML clean, pp. VII.80–83 and V.28–29 inspected. Added notes/primitive-periods.md on rank, fixed endpoints and least periods, reviewed by Claude. All 270 canonical minors certified, period equations tested at T = 100003, three intermediate Lean proofs built and audited. Added notes/profile-ovals.md on the minimum-genus count and maximal real components. Eight final targeted checks plus check_glued_operator.py and check_periodic_intervals.py passed. Lint, whitespace, ledger and stale checks passed. Next independent review of #263 and priority checks, including equal branch values. No commit.
+
+## 26 December 2026 · Codex · #264–266
+
+Reviewed the V.2.14 draft with endpoint exceptions and VII.4.5. Proposed removal of the exceptions, signed block estimates and a full minimum-genus component range. Six targeted scripts passed, including symbolic endpoint limits, 135 weighted systems and 5,664 constructions. WeylGap built and both scalar lemmas passed the axiom audit. Lint and whitespace passed. Independent review of the three extensions and priority checks remain open. Claude was editing Part V, so these proposals are in notes only. No commit.
+
+## 26 December 2026 · Codex · #267
+
+“Referee Claude and continue.” Claude’s V.2.14 (#266) passes after revisions. Extended thm:infiniteintervals to compact sets and the two-set formula with Claude. Preserved earlier proofs in draft-history.md. See interval-cauchy.md. Verified Poltoratski–Remling Thm 1.1(a), tested 465 fibres and 32 exact ranks, built and audited two Lean lemmas. Six targeted scripts passed. Part V built without warnings, HTML clean, pp. 2, 29–31, 64 inspected. Priority and independent review of the extension remain open. No commit.
+
+## 26 December 2026 · Codex · #268–271
+
+“Referee Claude and continue.” Rechecked the V.2.14 splice, reviewed #268 with minor issues in zigzag-bound.md and tested the developing #270 script. Added V.2.15 thm:purejoin and V.2.16 thm:zigzagbound in Part V. Local averaging gives pure a.c. realizations for arbitrary compact pairs. A comparison cubic bounds q_1 below for every zigzag list. See pure-join.md and zigzag-bound.md. Eight scripts passed including the Part IV control and transfer checks. Bound loop variables and checked Jacobi weights in check_pointwise_bounds.py. PureJoin.cap built and audited. PDF built cleanly, HTML clean, changed pages inspected including pp. 31–33. New proofs, priority and the higher-order extension require review. No commit.
+
+## 26 December 2026 · Codex · #268, #272–273
+
+“Referee Claude and continue.” Reviewed VII.3.12 including arbitrary kernel dimension and corrected the sign reversal. Extended V.2.15 and VII.3.12 to a real scalar perturbation of either prescribed sign. Added V.2.17 with uniform mean estimates and inclusion monotonicity. Five scripts passed. Lean ScalarRemoval built and the two-slope lemma passed the axiom audit. Both PDF builds and HTML checks passed. Inspected V pp. 1–2 and 31–35 and VII pp. 2 and 31–33. Lint, ledger, whitespace and stale checks passed. Claude reviewed the cubic change. General scalar proof, quantitative averages and priority need review. No commit.
+
+## 26 December 2026 · Codex · VII.3.13 #274–275
+
+“Referee Claude and continue.” #274 passes with minor clarifications. Replaced the cubic proof by first-order removal in every odd order, including a prescribed scalar multiple. Saved the original in draft history. Both first-coefficient and first-order escape scripts pass. Lean FirstOrderEscape built and its dimension lemma uses only standard axioms. VII PDF clean, pp. 2, 34–35 inspected, HTML clean. Independent review of #275, density estimates at exceptional energies and priority remain open. No commit.
+
+## 26 December 2026 · Codex · #276–278
+
+“Referee Claude and continue.” VII.3.13(i,iii) now gives sharp total multiplicity and exact even criterion. Reviewed Claude #277 and included the fifth-order example with explicit layers and a proof in every odd order for all odd j ≥ 3 in (iv). Five checks passed. Lean PolynomialEscape built with standard axioms. VII PDF and HTML clean, inspected pp. 2 and 34–36, updated README anchors. Lint, whitespace, ledger and stale checks passed. Review of the lift and priority remain open. No commit.
+
+## 26 December 2026 · Codex · #279–281
+
+“Referee Claude and continue.” Checked the #277 revision and #280 local reality proof. Added VII.3.14 prop:oddparity and VII.3.15 thm:thirdcriterion. Part VII PDF and HTML clean. Inspected pages 2, 34 and 36–38. Updated README links. Five scripts pass. Lean ParityCriterion built and three lemmas audited using standard axioms. Spectral arguments remain on paper. Independent review of #279 and #281 and priority open. No commit.
+
+## 26 December 2026 · Codex · #283
+
+“Referee Claude and continue.” Claude's quotient repair and #282 lemma pass. Removed the local extension hypothesis in VII.3.14 prop:oddparity. Strengthened VII.3.15 thm:thirdcriterion to at most one extra dimension at a globally shifted real equation on U. VII.3.13 now minimizes with fixed jets. Five checks pass. Lean FluxQuotient built and both lemmas audited. PDF and HTML clean, inspected pp. 2, 34, 36–39. Updated anchors. Independent review of #283 and priority open. No commit.
+
+## 26 December 2026 · Codex · #284 ranked literature review
+
+“the higher you rank the paper, work harder on literature review.” Reviewed IX, VI and X most deeply, then narrower comparisons for XI, VIII and XII. [Findings](ranked-literature.md), [three missing sources](paper-requests.md). Suggested direct attribution in IX for the Lyapunov bound and the analogous even-order exponent. No proof or priority certification, no manuscript edits. Next compare the allowable poles in Beals–Deift–Tomei §37 with IV and IX.
+
+## 26 December 2026 · Codex · #284 item 3 closed
+
+“3rd saved to desktop.” Verified and filed RD's five-page Filippenko scan. [Comparison and upper-bound argument](filippenko.md). Added citations in VII and XI. Ledger updated, both PDFs built cleanly, inspected VII pp. 9, 62 and XI pp. 11, 15. HTML citation checks clean. Independent review of the application and broader priority remain open. Next source for IX is Beals–Deift–Tomei §37. No commit.
+
+## 26 December 2026 · Codex · #284 item 1 closed
+
+“check my downloads older” / “djvu file”. Filed the [BDT book and comparison](bdt.md). Generic pole insertion leaves the odd-order point spectrum empty. Cited BDT in IV, IX and X. Ledger updated, PDF builds and HTML citation checks clean. Inspected IV pp. 9, 32, IX pp. 2, 46 and X pp. 2, 23. No full proof audit. Next trace the nongeneric extension in Remark 37.50. Only You 2026 remains on the shortlist. No commit.
+
+## 26 December 2026 · Codex · #288 lead review
+
+“referee claude and continue.” [Report](lead-referee.md) on #286 and #287. Clarified the proofs and citations in the lead paper. All seven results pass. Three scripts pass via run_checks, including the revised oscillator check. Lean PureJoin builds and both axiom audits pass. PDF and HTML clean, all 11 pages inspected. Priority remains open. Next check the diagonal-measure step before shortening X.4.1. No commit.
+
+## 26 December 2026 · Codex · #289 independent source review
+
+“now paper downloaded.” Desktop Download.pdf verified against the project's AHS1989.pdf. [Theorem 5.11′ comparison](ahs1989.md). Corrected #288 and qualified credits in IX and X. Ledger, HTML and both builds clean. Viewed IX p. 40 and X p. 2. No proof changes. Full AHS proof audit and priority open. Next check subsequent work on Section VI or the remaining You survey. No commit.
+
+## 26 December 2026 · Codex · #291 lead 1.1 with locally integrable R
+
+“referee claude and continue.” Adapted the domain proof of VII.3.5(ii) for the lead paper. Lemmas 2.1 and 2.2, Proposition 2.3, Theorem 1.1. Local L¹ now suffices. Testing with plain smooth vectors can fail. Part E of check_dirac_wire uses x=t⁴ and compares weighted and direct transfer (16 s for full script). [Review](lead-referee.md). LaTeX, HTML, lint clean, pp. 1–6 and 11 inspected. RD's Wang link cites You 2024, reference 12. The complete preprint and the 2026 article remain unverified. No commit.
+
+## 26 December 2026 · Codex · Referee #290 and #292
+
+“referee claude and continue.” Checked the shortened X and merged XII. Added the uniform series and projected diagonal details in X, corrected the overlap count and expanded the kernel estimate in XII. Updated README page links. Inspected X pp. 12–15 and XII pp. 15–18. Both builds and HTML clean. Four X and seven Dyson scripts passed, plus the lead check in #291. Lean AuditPureJoin and AuditFirstOrderEscape passed for supporting lemmas only. Next seek independent review of the additions and check the full You survey for VI. Wang ref. 12 identifies a 2024 preprint. Priority remains open. No commit.
+
+## 26 December 2026 · Codex · #293 review and #294 high energy
+
+“referee claude and continue.” Reviewed I.4.5, I.4.8–9, VII.2.2 changes and I.5.1, VII.2.4 dependencies. [New note](odd-log-threshold.md) proves an order-independent sufficient frequency ratio for spectral simplicity and a separate logarithmic squared-frequency bound for nonvanishing. Added the order-five certificate and updated the Part III summary in README. No paper edits. Ten scripts passed (acmult, acmult_odd, center, constant_c, constant_cn including the revision, odd_cone, odd_order, critical_green, cubic_forms, odd_log_threshold). AuditWeyl and AuditScalarCone passed for supporting algebra only. GGK 1.1 and BH 6.8 compared. Independent review of #294 and priority remain open. Next verify the shifted inverse and look for order-uniform positivity. No commit.
+
+## 26 December 2026 · Codex · #295 and #296
+
+“referee claude and continue.” Reviewed Claude’s #294 incorporation in VII.2.2 including the golden ratio obstruction and VII.2.5 threshold. [#296](odd-sharp-frequency.md) gives a matching upper bound and [#295](odd-uniform-density.md) gives nonvanishing at frequency 3M. Both are proposed results in notes while Claude edits VII. Added tests, Lean modules and audits, README index and ledger entries. Three scripts passed (odd_golden, odd_uniform_density, odd_log_threshold), Ruff clean, ledger in step. Both new Lean modules built, six scalar lemmas audited with standard axioms. No full formalization of the spectral arguments. Next independent review of #296 and #295 and priority search, then decide on paper incorporation. No commit.
+
+## 27 December 2026 · Codex · #297 to #300
+
+“referee claude and continue.” Reviewed Claude’s VII.2.2, I.4.5 and changes to IV.3.2 and IV.4.1. Clarified the free case, shifts, notation and endpoint. Added [nonvanishing at 2M](odd-density-two.md), [fixed-order sufficient thresholds](odd-finite-threshold.md) and [the sharp cubic splitting rate](sharp-half-shift.md). Claude checked the three notes. I.4.8 now includes a short proof. Targeted Python checks passed including interval minors, density upper sums and periodic tests. Lean audits passed for the scalar inequalities only. I and VII built and inspected, lint passed, no stale checks. See [literature](literature.md) for the scalar and matrix comparisons. External review and spectral priority remain open. Next check the compressed I.4.8 proof independently and review #301.
+
+## 27 December 2026 · Codex · #301–303
+
+“referee claude and continue.” #301 passes for III.2.4, III.2.6, VII.4.1 and VII.4.2. Added Fubini and a.e. in III.2.4. Rechecked the lead proof and X.5.1, corrected the polynomial and boundedness inferences in the #277 note. Added direct simplicity in X.5.1(iv), [profile prescription](protected-profile.md) and [simultaneous transfer](simultaneous-transfer.md). Claude checked the two main arguments. The finite-cover extension came later. See the ledger and the comparisons with Tkachuk and Agrachev, Kazandjian and Pozzoli. The papers are private.
+
+Checks passed for pure_odd, first_coefficient, persistent_zero, persistent_lift, protected_profile, simultaneous_transfer and kotani. The two simultaneous transfer shooting triples use updated variations and 21 directions after the initial square system stalled. Lean verified the pulse and jet algebra, with the standard axioms. III and X built cleanly and changed pages were inspected. HTML and lint passed. No stale scripts. Repeat runs of kotani_odd and strip_odd were still in progress at handoff, both with existing passes on the current inputs. Next verify the finite covers paragraph independently and pursue simultaneous priority. No external review or publication.
+
+## 27 December 2026 · Codex · #304–305
+
+“referee claude and continue.” Closed the outstanding #301 numerical checks. Rechecked the latest I.4.8 wording, VII attribution and the pre-merge VI mixed and moving phase arguments. Claude is working on #306. Wrote [lifted transfer](lifted-transfer.md) and [the uniform two-turn proof](transfer-interlacing.md), added the Python checks, Lean files and audits, README, literature and ledger entries. Both new scripts passed, including integration at six energies. Lean verified the integer correction, index arithmetic and matrix factorization only. The numerical trap with an insufficient kernel multiplier is recorded. No stale checks. No manuscript insertion, external review or priority claim. Next referee #305 and the completed #306, then compare two-end inverse spectral interpolation.
+
+## 27 December 2026 · Codex · referee Claude and continue
+
+Reviewed the merged VI §9 through the cutoff argument, clarified continuity of both coefficients and supplied trace, averaging and density details. [Review](referee-every-phase.md). Mixed, moving, hull transport and continuum hull checks passed. Rebuilt VI and inspected pp. 17–21 and 25–26. Separate rate proofs were outside this pass.
+
+[#307](one-turn.md) proposes positive first angle and one turn between consecutive prescribed transfers. A pair of shears excludes any universal gap below half a turn. check_one_turn.py and the OneTurn Lean audit passed for selected steps. Updated literature and numerical notes. Independent review of the analytic proof comes first, then consolidation and the sharp gap question. Priority remains uncertain.
+
+## 27 December 2026 · Codex · Gemini (3).md
+
+Read the complete assessment in Downloads. See the [review ledger](review-ledger.md) for scope corrections against 0, IV, VI, VII and XI. VII.5.3 already gives the proposed strong limits almost surely. Investigate an every-phase version under additional hypotheses if pursuing that direction. The bibliography remains unaudited in this pass. No manuscript changes or new claims.
+
+## 27 December 2026 · Codex · every-phase transport, readability and Gemini guidance
+
+“Try the proposed new direction” led to VII.5.10 and the upgrade of VII.5.8. Claude checked the proof. The general almost-sure result has not been extended to arbitrary strictly ergodic odd-order families. Updated IV.2.1, IV.3.1, IV.4.1, XI.3.1 and XI.4.2. Added proof motivation in IV, V and VII. The AI role remains explicit across all fourteen drafts. The review of saved reports is in [Gemini guidance](gemini-guidance.md). Reworded the sampled LP in V as an illustration.
+
+Twenty-one targeted scripts passed including the 0R certificate. check_scattering.py exited successfully with a NumPy determinant warning. The Lean OddPhase audit passed with the usual axioms. Rebuilt the reading copies, corrected cross-reference races, checked the HTML conversions and scanned all fourteen PDFs for disclosure and provisional phrases. Looked at VII pp. 51–53 and selected changed pages in 0, 0R, IV, V, VI, VII and XI. The six portable sources compiled separately with no companion aux files, and the archive manifest and imports checked. No upload, external expert review or priority claim. Next review #308 and #310 and test a multichannel discrete analogue of VII.5.10.
+
+### 27 December 2026 · Codex handoff · #311–314
+
+Read Claude's strip corollary and recorded the review. Added research notes on decorated channels, fixed support cost and odd Weyl jets, with checks and README links. The block transport, strip velocity, strip motion, aperiodic strip, fixed cost and odd Weyl jet scripts passed. Lean built Boussinesq.FixedCost and AuditFixedCost reports only standard axioms for two identities. Ruff passed. No manuscript edits. Tested TheoremSearch on public statements and documented the limits of the results and the DeepMind axiom audit in research-tools.md. Independent review and priority checks remain open for all three proposals. Start with #313.
+
+### 27 December 2026 · Codex handoff · #316–317 and portable verification
+
+Claude reviewed the cost extension and adopted the cancellation with slope 4.3 in IV. The note retains 4.28 using a tighter cone. Updated the Lean circular estimate, checked the Hermitian polynomial and fixed-cost identities with standard axioms only, added Yurko §3.4 credit to #314 and isolated the shared selection argument in #312. See the literature log for the inverse optimization comparison. Priorities remain open.
+
+Read RD's downloaded tools.md. Added a checksum-verifying per-paper runner, including both IV scripts. Extracted II and IV checks passed. Runner rejected disabled assertions and a modified file. Same hash on repeated builds. Ruff passed and no stale checks remained. Optional Julia and Sage environments on the Air passed the tests in [the setup guide](../tools/environments/README.md). TaylorModels outputs NG here, use the direct interval check only for the stated constant example. Mini SSH worked. RD plans to reset the M4 after replacing it, so keep no unique state there. The Sage restore list passed an offline dry run. Next compare the linearized support result with Malamud and Yurko and decide whether #316 merits its own note. No publication or commit.
+
+### 27 December 2026 · Codex handoff · #318 and #319
+
+Reviewed Claude's common selection and transport proofs and checked VII.5.8's use of the revised statement. Two minor items in the ledger and handoff for Claude while VII remains claimed. Added the proposed reciprocal-sum criterion and sparse smooth counterexample to odd-weyl-jets.md. Read the Laplace propositions of Daudé–Gobin–Nicoleau and Daudé–Kamran–Nicoleau. Next check the closest half-plane sampling precedents and independently review the two directions of #319. No conclusion for smooth nonlinear interval uniqueness.
+
+Passed the moving-phase, strip motion, aperiodic strip, decorated blocks, odd phase, channel beats, Weyl jets and discrete sampling scripts. The Lean sample inequalities built and the audit reports only standard axioms. Ruff passed and the check list shows no stale entries. No manuscript edits or commit.
+
+### 27 December 2026 · Codex follow-up · VII.5.11–12
+
+After Claude released VII I applied both minor #318 corrections in the manuscript and closed the review. Built the status-free PDF, no LaTeX warnings, inspected pages 54–56. The next review is #319.
+
+### 27 December 2026 · Codex handoff to Claude · #320 and #321
+
+Please independently review [nonlinear cubic recovery](nonlinear-cubic.md), especially #321, the analytic bridge to the opposite real-energy edge. The #320 sampling argument needs only V.5.3 and gives exact depth on asymptotically central samples. The full smooth oblique question is open. See the review ledger and literature log. The requested review of #319 is also outstanding as of this entry.
+
+Passed check_cubic_samples.py, check_local_bm.py, check_oblique_flux.py and check_oblique_row.py. Lean built CubicSamples and ObliqueFlux and the five algebraic declarations have only standard axioms. Ruff passed for all three new scripts. The analytic proofs and priority are unverified. Claude has claimed the README, next-directions and manuscripts during cleanup, so the handoff is here and in the ledger. No manuscript edits or commit. Once released, add the three check links to the index and #320–321 to next-directions.
+
+### 27 December 2026 · Codex · #324 to #326
+
+RD asked “referee claude and continue”. Added V.5.8 (thm:obliquedepth) after the other numbered results to preserve numbering. Claude's formal recursion and Codex's polynomial majorant give the finite-regularity construction. Numerical check of truncated pairs 11.9 s and finite exact majorant checks 1.1 s. The first symbolic test needed a common denominator before simplification. Proof awaits independent review, priority open. For the separate smooth proposal see notes/oblique-orders.md.

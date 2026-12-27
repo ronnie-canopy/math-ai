@@ -3,13 +3,11 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
-% References such as II.\ref{II-thm:transform} are to Part II of this series, read from its .aux file
+% References such as I.\ref{I-thm:ac} are to Part I of this series, read from its .aux file
 % (sh tools/build_pdf.sh builds the papers it needs first).
 \externaldocument[I-]{bsq_1_weyl_trace}
-\externaldocument[II-]{bsq_2_floquet_three_point}
-\externaldocument[III-]{bsq_3_ergodic_density_of_states}
 \externaldocument[V-]{bsq_5_recovery_nonuniqueness}
-\externaldocument[VII-]{bsq_7_odd_order}
+\externaldocument[IX-]{bsq_9_point_spectra}
 \setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -37,110 +35,103 @@
 \begin{document}
 
 \begin{abstract}
-Let $H=iL_3$, where $L_3=\partial^3+q_1\partial+\frac12q_{1,x}+q_0$ is the Lax operator of the Boussinesq hierarchy,
-with $q_1$ real and $q_0=ip$ purely imaginary, and let $\xi$ be its $\xi$-function in the sense of Gesztesy and Simon,
-as in Part I. For coefficients of compact support, one analytic function $D(\lambda)$, the perturbation determinant,
-describes the scattering: the bounded solution is transmitted without reflection at every nonzero real energy that is not an
-eigenvalue, $\frac1\pi\arg D(\lambda+i0)$ is the spectral shift function, and a formula of Levinson type counts the
-eigenvalues. The eigenvalues are exactly the nonzero real zeros of $D$, simple and embedded in the continuous spectrum. They do occur: we give
-explicit coefficients with an eigenvalue at any prescribed nonzero energy, and, by control theory on $SU(1,2)$, show
-that every finite set of nonzero real numbers is exactly the set of eigenvalues for coefficients supported in any
-given interval, even with compatible transfers prescribed at finitely many energies. Their number is at most of the order of the size of the support times the size of the coefficients, and
-this order is attained by prescribing separated energies in a fixed interval away from zero. For exponentially decaying coefficients the eigenvalues are finite in number and the determinant, the spectral shift
-function and the count of eigenvalues carry over. For integrable coefficients $D$ continues across every nonzero real
-energy. Its nonzero real zeros are exactly the nonzero eigenvalues, which can accumulate only at $0$. The moments $\int_\R(|x||q_1|+x^2|p|)\,dx<\infty$ ensure finiteness even at a zero-energy resonance. Sum rules tie the moments of $\log D$ on the real axis to the constants of motion of the Boussinesq
-flows and to the eigenvalues.
+Every finite subset of $\R\setminus\{0\}$ occurs as the entire point spectrum of the self-adjoint
+Boussinesq operator $H=i(\partial^3+q_1\partial+\tfrac12q_{1,x})-p$ on the line, with smooth real
+coefficients supported in an arbitrarily short interval. The eigenvalues are simple and embedded
+in the continuous spectrum. We prescribe them by controlling the transfer matrices in $SU(1,2)$
+at several energies simultaneously. For support in $[-a,a]$ the number of eigenvalues is at most
+$2+4.3\,a\max(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3})$, and the order of this bound is sharp.
+
+The nonzero real zeros of the perturbation determinant detect the eigenvalues, and its phase gives
+a counting formula of Levinson type. For integrable coefficients the nonzero eigenvalues can accumulate
+only at zero. We give moment conditions that ensure finiteness even in the presence of a resonance there.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-\enlargethispage{\baselineskip}
-This paper continues Part I \cite{PartI}, which treats the self-adjoint operator $H=iL_3$ on $L^2(\R)$, with
+Outside the support of a compactly supported potential, a solution of the Schr\"odinger equation at
+positive energy is a sum of two oscillating waves. Square integrability forces both coefficients to
+vanish, so the solution is zero everywhere. For the free third-order equation $iu'''=\lambda u$ at
+a nonzero real energy, only one of the three waves oscillates. Of the other two, one decays at the
+left end of the line and the other at the right. Can a perturbation confined to a short interval
+join these two decaying solutions?
+
+Consider the self-adjoint operator on $L^2(\R)$
 \[
-L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad q_1\ \text{real},\quad q_0=ip,\ p\ \text{real},
+ H=iL_3,\qquad L_3=\partial^3+q_1\partial+\tfrac12 q_{1,x}+q_0,\qquad q_0=ip,
 \]
-through its $\xi$-function: the function with values in $[0,1]$ in the exponential Herglotz representation of the
-diagonal Green's function $G_H(x,x,\lambda)$ \cite{GS}. A reference such as Theorem~I.4.5 is to Part I, and we use its
-notation: the Lagrange form $B$ of signature $(1,2)$ (Lemma~I.\ref{I-lem:lagrange}); the spaces $N_\pm(\lambda)$ of
-solutions that are square integrable near $\pm\infty$ (Lemma~I.\ref{I-lem:weyl}); the free $\xi$-function $\xi_0$ of
-$i\partial^3$; the root $\zeta_+(\lambda)$ of $\zeta^3=-i\lambda$ with the largest real part, and the coefficients $a_k$ and
-$d_j$ of the expansions of $G_H$ and $\xi$ at infinity (Theorem~I.\ref{I-thm:boundary} and Corollary~I.\ref{I-cor:xi}); and the
-description of the spectrum at high energy, with one bounded solution $\varphi$ on which $B$ is negative
-(Theorem~I.\ref{I-thm:ac}). Derivatives with respect to $x$ are written as subscripts, as in Part I.
+with $q_1$ and $p$ real. Given any open interval and any finite set of nonzero real energies,
+we can choose smooth coefficients $q_1,p$ supported in the interval so that these energies
+are exactly the eigenvalues of $H$ (Theorem~\ref{thm:exact}). All are embedded in the
+continuous spectrum. At zero the free solutions are polynomials, so the same construction
+is impossible.
 
-\medskip
-\noindent\textbf{Results.}
-\begin{enumerate}
-\item Coefficients of compact support (Proposition~\ref{prop:scat}): there is one scattering function $D(\lambda)$,
-analytic and without zeros in the upper half plane. The integral over the line of the difference of the diagonal
-Green's functions is $-D'/D$; the bounded solution is transmitted without reflection, with the factor
-$\overline D/D$ of modulus one; the coefficients of $\log D$ at infinity are the integrals of the $a_k$, which
-are constants of motion of the Boussinesq flows; and $D$ is the perturbation determinant
-$\det(1+(H-H_0)(H_0-\lambda)^{-1})$.
-\item Every real energy (Proposition~\ref{prop:cs}): the real zeros of $D$ are the eigenvalues of $H$, finitely many
-and simple, embedded in the continuous spectrum. At every other nonzero energy there is one bounded solution up to scale and no reflection.
-$\frac1\pi\arg D(\lambda+i0)$ is the spectral shift function of Krein, and the total time delay counts the
-eigenvalues, as in Levinson's theorem. The wave operators exist and are complete, and the scattering operator is
-$T(H_0)$.
-\item Eigenvalues occur: for every real $\lambda_0\ne0$ there are explicit coefficients of compact support with the
-eigenvalue $\lambda_0$ (Proposition~\ref{prop:embedded}), and every finite set of real numbers other than $0$ is
-exactly the set of eigenvalues of $H$ for suitable smooth coefficients with support in any given interval
-(Theorems~\ref{thm:control} and~\ref{thm:exact}). The proof is by control theory: the transfer matrices at finitely
-many real energies can be prescribed together with the exact point spectrum, subject only to the eigenvalues
-forced or excluded by those matrices (Theorem~\ref{thm:exact}(iv)). The transfers vary independently of each other unless an operator of an
-order not divisible by $3$ commutes with $L_3$ (Proposition~\ref{prop:onto}). For most coefficients there is no
-eigenvalue: an eigenvalue costs two real conditions.
-\item Coefficients that decay (Proposition~\ref{prop:decay}): for integrable coefficients $D$ is defined by Jost
-solutions. It continues analytically across every nonzero real energy. Its nonzero real zeros are simple and
-are exactly the nonzero eigenvalues, which can accumulate only at $0$. There is no singular continuous spectrum.
-The wave operators are complete and the scattering operator is $T(H_0)$. For exponentially decaying coefficients
-there are finitely many eigenvalues, $0$ is not one, and the trace formula, the time delay, the
-expansion of $\log D$, the spectral shift function and the count of eigenvalues of the compact case hold
-(Proposition~\ref{prop:expdecay}). With the moments $\int(|x||q_1|+x^2|p|)<\infty$ on one half-line, $0$ is not an eigenvalue; with these moments
-on both half-lines there are finitely many eigenvalues, even when $n(0)=0$. The phase of $D$ counts them
-with a correction determined by the existence of a bounded solution at zero (Proposition~\ref{prop:moments}).
-\item How many eigenvalues (Proposition~\ref{prop:count}): for support in $[-a,a]$ their number is at most
-$2+5.15\,aM$, where $M$ is the size of the coefficients in Theorem~I.\ref{I-thm:ac}.
-Near each nonzero energy there is a fixed interval $J$ in which any $N$ points at mutual distances
-at least $|J|/(2N)$ can be prescribed as the entire point spectrum with $aM\le CN$.
-The construction uses alternating sublists of energies and free intervals of bounded average length.
-\item Sum rules (Proposition~\ref{prop:sumrules}): Cauchy's theorem ties the moments of $\log D$ on the real axis, against
-the weights $\zeta_+^n/\lambda$, to the constants of motion $A_{n+3}$, and the power sums of the eigenvalues to regularized
-moments of the time delay.
-\end{enumerate}
+For a single energy we give explicit coefficients (Proposition~\ref{prop:embedded}).
+For several energies the difficulty is that the same two functions have to join all the
+prescribed pairs of solutions. The conserved Lagrange form has signature $(1,2)$.
+A decaying solution has zero flux, so its initial data span a null line. In suitable
+coordinates the transfer matrix belongs to $SU(1,2)$, which acts transitively on these lines.
+We show that by varying $q_1$ and $p$ we can prescribe the transfers independently at finitely
+many energies (Theorem~\ref{thm:control}). This matches the required lines. A further variation
+keeps the matches and removes unwanted eigenvalues.
 
-\noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas and the absolutely continuous spectrum; Part II \cite{PartII} finite-gap and periodic coefficients; Part III \cite{PartIII} ergodic coefficients of order three and the density of states; Part V \cite{PartV} what $\xi$ at one point determines, double commutation, solitons and theorems of Borg type; and a separate paper \cite{PartVII} operators of odd order, with deterministic and with ergodic coefficients. Part V uses the eigenvalues of this paper: the soliton on a constant background
+There is a cost to fitting many eigenvalues into a short interval. For support in $[-a,a]$ put
+$M=\max(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3})$. Proposition~\ref{prop:count} bounds the
+number of eigenvalues by $2+4.3\,aM$. Near each nonzero energy there is an interval $J$ in
+which any $N$ points separated by at least $|J|/(2N)$ can be realized with $aM\le CN$.
+
+The same free solutions also give a way to count the eigenvalues. Continue the solution
+decaying on the left across the support and call the coefficient of the growing exponential
+on the right $D(\lambda)$. If this coefficient vanishes, conservation of flux forces the
+oscillating coefficient to vanish as well. Thus a single complex equation detects an
+eigenvalue. With the normalization of Section~\ref{sec:cs}, $D$ is the perturbation
+determinant and the transmission factor is $\overline D/D$ at nonzero real energies away
+from its zeros (Propositions~\ref{prop:scat} and~\ref{prop:cs}).
+
+For integrable coefficients the nonzero real zeros of $D$ still give exactly the nonzero
+eigenvalues. They can accumulate only at zero. The condition
+$\int_\R (|x||q_1|+x^2|p|)\,dx<\infty$ ensures finiteness even at a zero-energy resonance
+(Proposition~\ref{prop:moments}). The possible point spectra under integrability alone
+are characterized in Theorem~IX.\ref{IX-thm:pointspectrum} of \cite{PartIX}.
+
+The same eigenvalues appear in inverse problems. In \cite{PartV} the soliton on a constant background
 has one eigenvalue inside the continuous spectrum, double commutation inserts eigenvalues at prescribed real energies,
 and the hidden eigenvalues of Theorem~V.\ref{V-thm:hiddenmany} use the independent transfers of Theorem~\ref{thm:control}.
 
 \medskip
-\noindent\textbf{What is known.} The scattering theory of $H$ with decaying coefficients is
+\noindent\textbf{Scattering and bound states.} The scattering theory of $H$ with decaying coefficients is
 due to Deift, Tomei and Trubowitz \cite{DTT}. Their
 General Assumption (19) excludes $L^2$ eigenvalues; on p.~578 they note that such eigenvalues do occur, with an example
 (the remark after Proposition~\ref{prop:embedded}). Aktosun, Choque-Rivero, Toledo and Unlu
 \cite{ACTU} construct decaying solitons for the same operator by inverse scattering, and Aktosun, Toledo and Unlu
 \cite{ATU} solve the inverse scattering problem for $\psi_{xxx}+Q\psi_x+P\psi=k^3\psi$ with Schwartz coefficients when
-the secondary reflection coefficients vanish. Zolotarev solves inverse scattering problems for $i\partial^3$ plus a
-real potential on the half line \cite{Zo24} and on the line \cite{Zo25}, and for the operator with both coefficients on the line
-\cite{Zo25b}, which is $-H$ in other notation, for coefficients that decay exponentially; his bound states are eigenvalues of $H$,
-so they lie in the continuous spectrum. He shows that they are finitely many and enter the inverse problem as free parameters
-(\cite[Section~2.3]{Zo25b}, \cite[Remark~2.5]{Zo25}). For coefficients of compact support,
+the secondary reflection coefficients vanish. Zolotarev studies scalar potentials on the half-line \cite{Zo24} and on the line \cite{Zo25}.
+The conditional finiteness statement in \cite[Remark~2.5]{Zo25} is consistent with an empty list:
+in the scalar case $q_1=0$ of Theorem~IX.\ref{IX-thm:pointspectrum} there are no eigenvalues.
+For two exponentially decaying coefficients, Zolotarev \cite[Section~2.3, Lemma~2.3]{Zo25b}
+gives a finiteness result for the zeros associated with bound states of $-H$ in his notation.
+For coefficients of compact support,
 the perturbation determinant, the trace of the difference of the resolvents and the scattering matrix are known
 (\"Ostensson and Yafaev \cite{OY}, for any order; Korotyaev \cite{Ko}, who studies the resonances of $H$); see the remark
 after Proposition~\ref{prop:scat}. Korotyaev writes that $H$ then has no eigenvalues; Proposition~\ref{prop:embedded} shows
 that it can have them. Charlier and Lenells \cite{CL} set up inverse scattering, with two reflection coefficients, for the
 ``good'' Boussinesq equation, whose Lax operator has real coefficients and is not of the form of $H$, and in a sequel
 \cite{CL23} they include solitons. For Schr\"odinger operators, Gesztesy and Holden
-\cite{GH94} have Levinson-type theorems of higher order. The search of the literature for this paper is not complete, and no
-result here should be taken as new before it is finished.
+\cite{GH94} have Levinson-type theorems of higher order.
 
-\medskip
-\noindent\textbf{Organization.} Section~\ref{sec:cs} treats coefficients of compact support and their eigenvalues,
+Section~\ref{sec:cs} treats coefficients of compact support and their eigenvalues,
 Section~\ref{sec:decay} coefficients that decay, and Section~\ref{sec:count} the number of eigenvalues and the sum rules.
 
 \section{Coefficients with compact support}\label{sec:cs}
 \subsection*{The scattering function at high energy}
+We use the notation of \cite{PartI}. The spaces $N_\pm(\lambda)$ consist of solutions square
+integrable near $\pm\infty$, and $B$ denotes the Lagrange form. We write $\xi$ for the
+$\xi$-function of Gesztesy and Simon \cite{GS}, $\xi_0$ for its free counterpart, and
+$a_k,d_j$ for the coefficients in the expansions of the diagonal Green function and of $\xi$
+(Theorem~I.\ref{I-thm:boundary} and Corollary~I.\ref{I-cor:xi}).
+The root of $\zeta^3=-i\lambda$ with largest real part is denoted by $\zeta_+(\lambda)$.
+
 Let $q_1$ and $p$ be real and smooth, with support in $[-a,a]$. For $\operatorname{Im}\lambda\ge0$, $\lambda\ne0$, let
 $\zeta=\zeta_+(\lambda)$, and let $\psi=\psi(\cdot,\lambda)$ be the solution of $H\psi=\lambda\psi$ with
 $\psi(x)=e^{\zeta x}$ for $x\le-a$. It decays at $-\infty$, because $\operatorname{Re}\zeta>0$. For $x\ge a$ it is a
@@ -150,6 +141,21 @@ combination of the three exponential solutions of the free equation,
 \]
 and this defines $D(\lambda)$. It plays the part of the reciprocal of a transmission coefficient. Let
 $A_k=\int_\R a_k\,dx$ for $k\ge4$, with the $a_k$ of Theorem~I.\ref{I-thm:boundary}.
+
+For clarity we state the high-energy input from Theorem~I.\ref{I-thm:ac}.
+It applies to nonzero real $\lambda$ with
+\[
+ |\lambda|\ge 2\sqrt2\max\{\|q_1\|_\infty^{3/2},\|p\|_\infty\}.
+\]
+In this range the two lines decaying at opposite ends have nonzero flux
+pairing. Their common orthogonal complement is spanned by a bounded solution
+$\varphi$ with negative flux. The upper Green kernel continues through
+$\lambda$. With $B(\varphi,\varphi)=-1$ its diagonal satisfies
+$\operatorname{Im}G_H(x,x,\lambda+i0)=|\varphi(x)|^2/2$.
+For the normalization in which the incoming amplitude is one, the flux is
+instead $-3k^2$, where $k$ is the real cube root of $\lambda$. Indeed, at
+$-\infty$ the decaying exponential and its derivatives tend to zero, and
+substituting $e^{ikx}$ in $B$ gives three terms equal to $-k^2$.
 
 \begin{proposition}\label{prop:scat}
 \begin{enumerate}
@@ -196,19 +202,28 @@ D(\lambda)=\det\bigl(1+V(H_0-\lambda)^{-1}\bigr) .
 \end{proposition}
 
 \begin{proof}
-(i) For $x\ge a$ the coefficients vanish and $\bar\chi=e^{-\zeta x}$, so for every function $f$
+(i) The flux
+$B(f,g)=f''\bar g-f'\bar g'+f\bar g''+q_1f\bar g$
+satisfies $iB(f,g)'=(Hf)\bar g-f\,\overline{Hg}$ by differentiation.
+For $x\ge a$ the coefficients vanish and $\bar\chi=e^{-\zeta x}$, so for every function $f$
 \begin{equation}\label{eq:Bright}
 B(f,\chi)=(f''+\zeta f'+\zeta^2f)\,e^{-\zeta x},\qquad x\ge a .
 \end{equation}
 For $f=e^{\theta x}$ this is $(\theta^2+\zeta\theta+\zeta^2)e^{(\theta-\zeta)x}$, which is $3\zeta^2$ for $\theta=\zeta$ and
-zero for $\theta=\omega\zeta,\omega^2\zeta$. So $B(\psi,\chi)=3\zeta^2D$, a constant by the Lagrange identity (Lemma~I.\ref{I-lem:lagrange}). The jet of
+zero for $\theta=\omega\zeta,\omega^2\zeta$. So $B(\psi,\chi)=3\zeta^2D$, a constant by this identity. The jet of
 $\psi$ at $a$ is an entire function of $\zeta$, so \eqref{eq:Bright} at $x=a$ shows that $D$ is analytic in
 $\zeta\ne0$. For $\operatorname{Im}\lambda>0$ the functions $\psi$ and $\chi$ are square integrable at $-\infty$ and at
-$+\infty$, and $B(\psi,\chi)\ne0$ by Lemma~I.\ref{I-lem:weyl}.
+$+\infty$, respectively. Counting free exponents shows that each spans
+the corresponding space. At energy $\lambda$ the two-dimensional space
+decaying at $+\infty$ is precisely the kernel of $B(\cdot,\chi)$, by
+conservation and dimension. Thus $B(\psi,\chi)\ne0$, since otherwise
+$\lambda$ would be a nonreal eigenvalue. The jet of the Green kernel
+jumps by $(0,0,-i)^T$ at the source $x'$. Pairing with $\chi$ gives
+$G_H(x,x',\lambda)=i\psi(x)\overline{\chi(x')}/B(\psi,\chi)$ for $x\le x'$.
 
 (ii) Let $\dot\psi=\partial_\lambda\psi$ and $\dot\zeta=\partial_\lambda\zeta=-i/(3\zeta^2)$; note that $G_0=-\dot\zeta$.
-As in the proof of Proposition~II.\ref{II-prop:avg}(i), $(H-\lambda)\dot\psi=\psi$ and $\psi\bar\chi=iB(\dot\psi,\chi)'$, so
-by Lemma~I.\ref{I-lem:weyl}(iii), for $b>a$,
+Since $(H-\lambda)\dot\psi=\psi$, we have $\psi\bar\chi=iB(\dot\psi,\chi)'$.
+Thus for $b>a$,
 \[
 \int_{-b}^bG_H(x,x,\lambda)\,dx=-\frac{B(\dot\psi,\chi)(b)-B(\dot\psi,\chi)(-b)}{3\zeta^2D}.
 \]
@@ -219,77 +234,40 @@ $\operatorname{Re}(\omega^j-1)\zeta<0$. So $B(\dot\psi,\chi)(b)=3\zeta^2D'+D\dot
 $x\le-a$, $\psi=e^{\zeta x}$ and $\dot\psi=\dot\zeta xe^{\zeta x}$, and $\bar\chi$ is a combination of $e^{-\eta x}$
 with $\eta^3=z$; the coefficient of $e^{-\zeta x}$ is $D$, because $B(e^{\zeta x},\chi)=3\zeta^2D$. In the same way
 $B(\dot\psi,\chi)(-b)=D\dot\zeta(3\zeta-3\zeta^2b)+o(1)$. Hence
-$\int_{-b}^bG_H\,dx=-D'/D-2b\dot\zeta+o(1)$, and $-2b\dot\zeta=\int_{-b}^bG_0\,dx$. For $x\ge a$,
-Lemma~I.\ref{I-lem:weyl}(iii) gives
+$\int_{-b}^bG_H\,dx=-D'/D-2b\dot\zeta+o(1)$, and $-2b\dot\zeta=\int_{-b}^bG_0\,dx$. For $x\ge a$ the diagonal formula gives
 \[
 G_H(x,x,\lambda)-G_0(\lambda)=\frac{i}{3\zeta^2D}\bigl(c_1e^{(\omega-1)\zeta x}+c_2e^{(\omega^2-1)\zeta x}\bigr),
 \]
 with $\operatorname{Re}(\omega^j-1)\zeta\le-\frac{\sqrt3}2|\zeta|$, and there is a similar formula for $x\le-a$. So the
-integral converges absolutely, uniformly on compact sets of the closed upper half plane on which $D\ne0$. At the
-real $\lambda$ of Theorem~I.\ref{I-thm:ac}, $\psi$ spans $K^u$ and $\chi$ spans $K^{ss}$, so $D\ne0$ by
-Theorem~I.\ref{I-thm:ac}(ii), and both sides are continuous up to the real axis by Theorem~I.\ref{I-thm:ac}(iv).
+integral converges absolutely, uniformly on compact sets of the closed upper half plane on which $D\ne0$. In the high-energy range above, the nonzero pairing and (i) give $D\ne0$.
+The integral identity thus passes to the boundary by dominated convergence.
 
-(iii) For real $\lambda$ the cube roots of $z$ are $\zeta$, $ik$ and $-\bar\zeta$. For $x\le-a$ the bounded solution
-has no term $e^{-\bar\zeta x}$, which grows at $-\infty$ faster than $e^{\mu|x|}$, and its coefficient of $e^{ikx}$ is
-not zero, since otherwise $\varphi\in K^u$. For $x\ge a$ it has no term $e^{\zeta x}$. This gives the two forms. For
-$x\le-a$ the coefficient of $e^{-\bar\zeta x}$ in $\chi$ is $\bar D$, by the proof of (ii). The equation has no term in
-$u''$, so the Wronskian determinant of $\psi,\varphi,\chi$ is constant. In terms of the Wronskian $W_0$ of
-$e^{\zeta x}$, $e^{ikx}$, $e^{-\bar\zeta x}$, which is constant because the exponents add up to zero, it is
-$\bar D\,W_0$ for $x\le-a$ and $D\,T\,W_0$ for $x\ge a$, since the matrices of coefficients are triangular.
+(iii) This is Proposition~\ref{prop:decay}(ii), whose proof does not use this proposition: outside $[-a,a]$ a bounded solution is a combination of the two exponentials
+that are bounded there, and its asymptotic form gives the coefficient of $e^{ikx}$.
 
-(iv) By Theorem~I.\ref{I-thm:ac}(v), $\operatorname{Im}G_H(x,x,\lambda+i0)=\frac12|\varphi|^2$, and
+(iv) With the unit flux normalization, $\operatorname{Im}G_H(x,x,\lambda+i0)=\frac12|\varphi|^2$, and
 $\operatorname{Im}G_0=\frac16|\lambda|^{-2/3}$. The imaginary part of (ii) on the real axis is
 $-\frac{d}{d\lambda}\arg D$, and $\arg T=-2\arg D$ by (iii).
 
-(v) As in the proof of Proposition~II.\ref{II-prop:avg}(iv), write the jet of $\psi$ as $\Delta VT_Nv$, with $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$
-and the matrices of the proof of Theorem~I.\ref{I-thm:boundary}. Here $\Delta$ denotes the scaling matrix called $D$ there, to distinguish it from the scattering function. Then $(\log v_1)'=\zeta+(\Lambda_N)_{11}+O(\zeta^{-N})$. Outside $[-a,a]$ the
-coefficients vanish, $T_N=1$ and $\Lambda_N=0$, so $v_1=e^{\zeta x}$ for $x\le-a$ and $v_1=D\,e^{\zeta x}$ for
-$x\ge a$. Hence $\log D=\int_{-a}^a(\Lambda_N)_{11}\,dx+O(\zeta^{-N})$. Here
-$(\Lambda_N)_{11}=\sum_{j\ge1}\ell_j\zeta^{-j}$ with differential polynomials $\ell_j$ in $q_1$, $p$ without constant
-term. By Proposition~II.\ref{II-prop:avg}(iv) and its proof, $\langle\ell_j\rangle=-\langle a_{j+3}\rangle/j$ for all smooth
-coefficients of period one, and by scaling for every period. Apply this to the periodic continuation of $q_1$, $p$
-with a period greater than $2a$: the integrals over a period are the integrals over $\R$.
+(v) We can integrate the diagonal expansion of Theorem~I.\ref{I-thm:boundary}(iv)
+term by term. Indeed on the right the two exponentials in (ii), based at $a$,
+have coefficients $O(|\zeta|^{-m})$ for every $m$. Evaluate the difference
+at $a$ and $a+1/|\zeta|$, where all local coefficients agree with the free
+ones. The resulting two by two system is uniformly invertible: the exponents
+at the second point differ by $i\sqrt3\,\zeta/|\zeta|$, never in $2\pi i\mathbb Z$.
+The same argument works on the left. The exponential bounds in (ii) therefore
+make both integrated tails smaller than any power of $|\zeta|^{-1}$.
 
-(vi) Write $R_0=(H_0-\lambda)^{-1}$ and $R=(H-\lambda)^{-1}$. On functions of $k$, the Fourier variable, $-i\partial$
-is the multiplication by $k$ and $R_0$ that by $(k^3-\lambda)^{-1}$. Let $\tau>0$. The operator
-$(-i\partial+i\tau)^{-1}$ has the kernel $-ie^{\tau(x-y)}$ for $y>x$ and $0$ for $y<x$, and its norm is $1/\tau$. Let
-$f$ be bounded with support in $[-a,a]$, and $\vartheta$ the indicator function of $[-a-1,a+1]$. Then
-\[
-f\,(-i\partial+i\tau)^{-2}=\bigl[f\,(-i\partial+i\tau)^{-1}\bigr]\bigl[\vartheta\,(-i\partial+i\tau)^{-1}\bigr]
-+\bigl[f\,(-i\partial+i\tau)^{-1}(1-\vartheta)\bigr](-i\partial+i\tau)^{-1} .
-\]
-The first two brackets have square integrable kernels, with Hilbert--Schmidt norms $\|f\|_2(2\tau)^{-1/2}$ and
-$\|\vartheta\|_2(2\tau)^{-1/2}$. The third has the kernel $-if(x)e^{\tau x}\cdot e^{-\tau y}$ for $y>a+1$ and $0$
-otherwise, so it has rank one and norm at most $\|f\|_2e^{-\tau}(2\tau)^{-1/2}$. Hence $f\,(-i\partial+i\tau)^{-2}$ is of
-trace class, with trace norm $O(1/\tau)$. Now
-\[
-VR_0=-q_1\,(-i\partial+i\tau)^{-2}\,m_1(-i\partial)+\bigl(\tfrac i2q_{1,x}-p\bigr)(-i\partial+i\tau)^{-2}\,m_0(-i\partial),
-\]
-where
-\[
-m_1(k)=\frac{k(k+i\tau)^2}{k^3-\lambda},\quad m_0(k)=\frac{(k+i\tau)^2}{k^3-\lambda},
-\]
-and $m_1$, $m_0$ are bounded, and analytic in $\lambda$ for the supremum norm. So $VR_0$ is of trace class and analytic
-in $\lambda$ in the trace norm. For $\lambda=i\tau^3$ we have $m_1(\tau s)=s(s+i)^2/(s^3-i)$ and
-$m_0(\tau s)=\tau^{-1}(s+i)^2/(s^3-i)$, bounded uniformly in $\tau\ge1$; so the trace norm of $VR_0(i\tau^3)$ is
-$O(1/\tau)$, and $\det(1+VR_0(i\tau^3))\to1$ as $\tau\to\infty$.
+To fix the integration constant, use the jet $(\psi,\psi'/\zeta,\psi''/\zeta^2)$
+multiplied by $e^{-\zeta x}$. In the free eigenbasis its generator is
+$\zeta\operatorname{diag}(0,\omega-1,\omega^2-1)+O(|\zeta|^{-1})$.
+The free forward evolution has norm at most one. Variation of constants
+on $[-a,a]$ gives $D=1+O(|\zeta|^{-1})$ from the first coordinate.
+Now $d\lambda=3i\zeta^2\,d\zeta$, so (ii) gives
+$d\log D/d\zeta=\sum_{k=4}^N A_k\zeta^{2-k}+O(|\zeta|^{1-N})$.
+Integrate from infinity along the ray.
 
-Since $H-\lambda=(1+VR_0)(H_0-\lambda)$, and $H-\lambda$ and $H_0-\lambda$ are bijections of $W^{3,2}(\R)$ onto
-$L^2(\R)$, the operator $1+VR_0$ is invertible, $R=R_0(1+VR_0)^{-1}$, and $R-R_0=-RVR_0$ is of trace class. By the
-properties of the determinant \cite{Si}, $\det(1+VR_0)$ is analytic without zeros, and since
-$\partial_\lambda(VR_0)=VR_0^2$,
-\[
-\frac{d}{d\lambda}\log\det(1+VR_0)=\operatorname{tr}\bigl((1+VR_0)^{-1}VR_0^2\bigr)
-=\operatorname{tr}\bigl(R_0(1+VR_0)^{-1}VR_0\bigr)=-\operatorname{tr}(R-R_0) .
-\]
-To compute this trace, write $R-R_0=-(R\vartheta)(VR_0)$, which holds because $V=\vartheta V$. The kernel
-$V_yG_0(y,x',\lambda)$ of $VR_0$ vanishes for $|y|>a$ and decays exponentially in $|y-x'|$, so $VR_0$ is a
-Hilbert--Schmidt operator. So is $\vartheta R_0(\bar\lambda)$, hence
-$\vartheta R(\bar\lambda)=\vartheta R_0(\bar\lambda)(1+VR_0(\bar\lambda))^{-1}$, and its adjoint $R\vartheta$. The trace of
-a product of two Hilbert--Schmidt operators is the integral over the diagonal of the composition of their kernels,
-which here is the continuous function $-(G_H-G_0)(x,x',\lambda)$. This gives the formula for the trace, and with
-(ii), $(\log\det(1+VR_0))'=D'/D$ in the upper half plane. Both $\det(1+VR_0)$ and $D$ tend to $1$ as
-$\lambda=i\tau^3\to\infty$, the second by (v). So they are equal.
+(vi) This is \"Ostensson and Yafaev \cite[Proposition 4.4, Theorem 6.4 and (1.17)]{OY} for $N=3$. In their notation $H$ is the operator (1.4) with $v_3=0$, $v_2=iq_1$ and $v_1=\frac i2q_{1,x}-p$, of compact support, and $\zeta_1=\zeta$. So $VR_0$, with $R_0=(H_0-\lambda)^{-1}$, is of trace class for $\operatorname{Im}\lambda>0$, $\operatorname{tr}\bigl((H-\lambda)^{-1}-R_0\bigr)=-\Delta'/\Delta$, and $\Delta=\det(1+VR_0)$. Here $\Delta$ is their normalized Wronskian of $u_1=\psi$ and the solutions equal to $e^{\omega\zeta x}$ and $e^{\omega^2\zeta x}$ for $x\ge a$. The terms $c_je^{\omega^j\zeta x}$ of $\psi$ drop out of this Wronskian, so $\Delta=D$. Then (ii) gives the formula for the trace, and $(H-\lambda)^{-1}-R_0=-(H-\lambda)^{-1}VR_0$ is of trace class.
 \end{proof}
 
 So at high energy a perturbation with compact support causes no reflection, only the phase shift $T$: there is no
@@ -299,23 +277,19 @@ resolvents is of trace class. Then $\frac1\pi\arg D(\lambda+i0)$ is Krein's spec
 the form of the formula of Birman and Krein; Proposition~\ref{prop:cs} below says in which sense, and treats the
 real energies that are not covered by Theorem~I.\ref{I-thm:ac}. The
 $A_k$ are constants of motion of the hierarchy, in the sense that the time derivative of $a_k$ along
-each flow is a total derivative: this holds for periodic coefficients by the remark after
-Proposition~II.\ref{II-prop:avg}, and so it is an identity between differential polynomials. The first that is not
+each flow is a total derivative: indeed $a_{m+3}$ is the residue of $L_3^{m/3}$ and its
+flow derivative is the residue of a commutator \cite[Proposition 7.1]{Dpaper}. The first that is not
 linear or bilinear is $-5A_8=\int\bigl(\frac{25}{81}q_1^3+\frac{25}9p^2-\frac{25}{108}q_{1,x}^2\bigr)dx$, a multiple of
 the Hamiltonian of the Boussinesq equation. These are the coefficients of $G_H$, not of $\log G_H$: the
 $\xi$-function tends to $\xi_0$ exponentially fast as $|x|\to\infty$, but the trace formulas of
 Theorem~I.\ref{I-thm:higher}, integrated over $x$, give $\int d_{3j+3}\,dx$, and $\int d_6\,dx$ is not a constant of
 motion.
 
-Parts (ii) and (vi) are known. For operators $i^{-N}\partial^N+V$ of any order $N$ with coefficients of compact
-support, or of short range, \"Ostensson and Yafaev \cite[Theorems 4.3, 6.3 and 6.4]{OY} prove that the integral of
-$G_H(x,x,\lambda)-G_0(x,x,\lambda)$ over $\R$ is $-\Delta'/\Delta$, where $\Delta$ is the Wronskian of solutions normalized at
-$-\infty$ and at $+\infty$ divided by its free value, and that $\Delta$ is the perturbation determinant when there is no term
-of order $N-1$; for $H$, $\Delta$ is $D$, since the terms of $\psi$ in $e^{\omega\zeta x}$ and $e^{\omega^2\zeta x}$ for $x\ge a$ drop out of the Wronskian. For $H$ with coefficients of compact support,
+Parts (ii) and (vi) are known: \"Ostensson and Yafaev \cite[Theorems 4.3, 6.3 and 6.4]{OY} prove them for operators $i^{-N}\partial^N+V$ of any order with coefficients of compact support or of short range, with the normalized Wronskian in place of $D$ (see the proof of (vi)). For $H$ with coefficients of compact support,
 Korotyaev \cite{Ko} studies the same determinant as a function of $k=\lambda^{1/3}$: its continuation to the whole
 $k$-plane, the first terms of its expansion at infinity, a trace formula, and the scattering matrix as a quotient of
 the values of the determinant on two sheets \cite[Theorems 1.1 and 1.2]{Ko}, which corresponds to (iii); his subject
-is the resonances, the zeros of the determinant on the other sheets. What is added here is the direct proof through
+is the resonances, the zeros of the determinant on the other sheets. What is added here is the direct proof of (ii) through
 the Lagrange form, the transmission without reflection of the bounded solution, the time delay (iv), and the
 expansion (v) with its constants of motion.
 
@@ -338,11 +312,7 @@ density of $A_8$ are total derivatives, and that of $d_6$ is not. (E) Part (vi),
 determinant of $1+V(H_0-\lambda)^{-1}$, computed on $L^2(-a,a)$ from the kernel $V_xG_0(x,y)$ by the trapezoidal rule
 with $400$, $800$ and $1600$ intervals (observed order $2.00$) and one extrapolation, agrees with $D(\lambda)$ from
 the differential equation to $4\cdot10^{-11}$ at six $\lambda$ in the upper half plane, among them $2+i$ and
-$-300+30i$. The proof of (vi) uses the standard properties of determinants of trace class perturbations of the
-identity (analyticity, the formula for the logarithmic derivative, and the trace of a product of two
-Hilbert--Schmidt operators), from Simon's book \cite{Si}, without theorem numbers: the book was not at hand, and a search on 2026-12-16 found
-only that the multiplicativity of the determinant is its Theorem~3.5 and Lidskii's theorem its Theorem~3.7 (as cited by
-Bornemann, arXiv:0804.2543). Coefficients that decay without
+$-300+30i$. The proof of (vi) is now a citation of \cite[Proposition 4.4, Theorem 6.4, (1.17)]{OY} (arXiv version read 2026-12-24 for the hypotheses: order $N$, no term of order $N-1$, coefficients satisfying their (1.12)); the earlier direct proof is in notes/draft-history.md. Coefficients that decay without
 compact support: Proposition~\ref{prop:decay} carries over (i) and (iii), at every real energy; (ii) and (vi) are in
 \cite{OY} for short-range coefficients; (ii), (iv) and (v) are proved under exponential decay in
 Proposition~\ref{prop:expdecay}, while Proposition~\ref{prop:decay}(iv) concerns simple zeros and wave operators. Not treated: a formula for $\int(\xi-\xi_0)\,dx$. The zeros of $D$ on the real axis and the eigenvalues of $H$
@@ -404,8 +374,9 @@ On $\Sigma'$,
 T(\lambda)=e^{-2\pi i\,\xi_K(\lambda)},\qquad
 \xi_K'(\lambda)=-\frac1{2\pi}\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx .
 \]
-$\xi_K$ jumps by $-1$ at each eigenvalue $\lambda_j$ and by $\frac{2-m}3$ at $0$, where $m\ge0$ is the order of the
-zero of $n$ at $\zeta=0$ (so by $\frac23$ if $\psi_{0,xx}(a)\ne0$), and
+$\xi_K$ jumps by $-1$ at each eigenvalue $\lambda_j$ and by $\frac{2-m}3$ at $0$, where $m$ is the order of the
+zero of $n$ at $\zeta=0$. It is $0$ if $\psi_{0,xx}(a)\ne0$ and $2$ otherwise (Proposition~\ref{prop:moments}(ii)),
+so the jump at $0$ is $\frac23$ or $0$. Moreover,
 \[
 \xi_K(t)=\mp\frac{\int q_1}{6\pi}\,|t|^{-1/3}-\frac{\int p}{6\pi}\,|t|^{-2/3}+O\bigl(|t|^{-4/3}\bigr),\qquad t\to\pm\infty .
 \]
@@ -424,6 +395,9 @@ $S=W_+^*W_-$ is $T(H_0)$: in terms of the Fourier transform $(\mathcal F_0f)(k)=
 \end{proposition}
 
 \begin{proof}
+What does not depend on the compact support is proved for all integrable coefficients in Proposition~\ref{prop:decay}, whose proof uses only \eqref{eq:Bfree} from here. Here are
+the rest and the exact forms.
+
 (i) By \eqref{eq:Bright} at $x=a$, $n(\zeta)=(\psi_{xx}+\zeta\psi_x+\zeta^2\psi)(a)\,e^{-\zeta a}$. The jet of $\psi$ at $a$
 is the solution at $a$ of an equation whose coefficients are polynomials in $\zeta$ (through $z=\zeta^3$), with the
 jet $(1,\zeta,\zeta^2)e^{-\zeta a}$ at $-a$; so it is entire in $\zeta$, and at $\zeta=0$ it is the jet of $\psi_0$.
@@ -442,57 +416,20 @@ the Lagrange identity (Lemma~I.\ref{I-lem:lagrange}) and zero for $x\le-a$. For 
 $3\zeta^2D\bar\beta+3\bar\zeta^2\beta\bar D-3k^2|\alpha|^2$ by \eqref{eq:Bfree}.
 
 (ii) For $x\le-a$ a solution of $Hu=0$ is a polynomial of degree at most two; if it is square integrable it vanishes
-there, and then everywhere. Let $\lambda\ne0$ be real and $u$ an eigenfunction. For $x\le-a$ it is a combination of
-the three exponentials, and square integrable only if it is a multiple of $e^{\zeta x}$; so $u$ is a multiple of
-$\psi$, and in the same way of $\chi$. Then $\psi=c\,\chi$ with $c\ne0$, and
-$3\zeta^2D=B(\psi,\chi)=c\,B(\chi,\chi)=0$, because $B(\chi,\chi)$ is constant and tends to zero at $+\infty$.
-Conversely, if $D(\lambda)=0$, then $\alpha=0$ by (i), so $\psi=\beta e^{-\bar\zeta x}=\beta\chi$ for $x\ge a$, hence
-everywhere; $\beta\ne0$ because $\psi\ne0$; and $\psi$ is square integrable.
+there, and then everywhere. For real $\lambda\ne0$ the criterion, the eigenspace, the simplicity of the zeros and the formula for $D'(\lambda_j)$ are
+Proposition~\ref{prop:decay}(ii), (iv). By (i) also $\alpha=0$ where $D=0$, so $\psi=\beta e^{-\bar\zeta x}=\beta\chi$ for $x\ge a$.
 
 The entire function $n$ is not identically zero, and $D\to1$ at infinity in the closed upper half plane
 (Proposition~\ref{prop:scat}(v)). So $n$ has finitely many zeros in the closed sector, and $D$ finitely many real
 zeros.
 
-Let $D(\lambda_j)=0$. Near $\lambda_j$ the jets of $\psi$ and the coefficients $D$, $\alpha$, $\beta$ are analytic in
-$\lambda$, as functions of $\zeta$. As in the proof of Proposition~\ref{prop:scat}(ii),
-$\psi\bar\chi=iB(\dot\psi,\chi)'$, so $\int_{-b}^b\psi\bar\chi\,dx=i\bigl[B(\dot\psi,\chi)\bigr]_{-b}^{b}$. At
-$\lambda_j$, for $x\ge a$,
-\[
-\dot\psi=D'e^{\zeta x}+\alpha'e^{ikx}+\bigl(\beta'-\beta\,\dot{\bar\zeta}\,x\bigr)e^{-\bar\zeta x} ,
-\]
-because $D=\alpha=0$. By \eqref{eq:Bright} the first term contributes $3\zeta^2D'$ to $B(\dot\psi,\chi)$, the second
-and the term with $\beta'$ nothing, and the last $-\beta\dot{\bar\zeta}(\zeta-2\bar\zeta)e^{-(\zeta+\bar\zeta)x}$, which tends
-to zero as $x\to+\infty$. For $x\le-a$ both $\dot\psi=\dot\zeta xe^{\zeta x}$ and $\chi=\psi/\beta$ decay
-exponentially with their derivatives. So $\int_\R\psi\bar\chi\,dx=3i\zeta^2D'(\lambda_j)$, and the left side is
-$\beta\int|\chi|^2dx\ne0$.
-
-(iii) The solutions that are bounded on $(-\infty,-a]$ are the combinations of $e^{\zeta x}$ and $e^{ikx}$ there; they
-form a plane $U_-$, which contains $\psi$. Those bounded on $[a,\infty)$ form the plane $U_+$ of combinations of
-$e^{ikx}$ and $e^{-\bar\zeta x}$ there, and $\psi\notin U_+$ because $D\ne0$. So $U_-\cap U_+$ is a line; let
-$\varphi$ span it. It is not a multiple of $\psi$, so its coefficient of $e^{ikx}$ for $x\le-a$ is not zero, and we
-make it $1$. This gives the two forms, with some $T$. By \eqref{eq:Bfree}, evaluated for $x\le-a$ or for $x\ge a$,
-\[
-B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\varphi,\varphi)=-3k^2=-3k^2|T|^2,
-\]
-and $B(\psi,\chi)=3\zeta^2D\ne0$. In particular $|T|=1$, and $\psi$, $\varphi$, $\chi$ are a basis of the solutions.
-The Wronskian argument in the proof of Proposition~\ref{prop:scat}(iii) gives $T=\bar D/D$; it used only the two
-forms and $D\ne0$.
-
-For $\operatorname{Im}\lambda'>0$ the Green's function is $i\psi(x,\lambda')\overline{\chi(x',\lambda')}/(3\zeta^2D(\lambda'))$
-for $x\le x'$, with the $\psi$ and $\chi$ of Proposition~\ref{prop:scat}(i). The jets of $\psi$ and $\chi$ and $D$ are
-continuous in $\lambda'$ up to the real axis away from $0$, so this extends continuously to our $\lambda$, locally
-uniformly in $(x,x')$. The formula for $x\ge x'$ and the formula for the difference follow from the pattern of $B$,
-as in the proof of Proposition~II.\ref{II-prop:perres}(i). This is Theorem~I.\ref{I-thm:ac}(iv), (v), for $\varphi/(\sqrt3|k|)$.
+(iii) Except for the last statement this is Proposition~\ref{prop:decay}(ii).
 The proof of Proposition~\ref{prop:scat}(ii) shows that its integral converges uniformly near every point of the
 closed upper half plane where $\lambda\ne0$ and $D\ne0$, so (ii) there extends to these $\lambda$ by continuity; and
 the proof of Proposition~\ref{prop:scat}(iv) used only this, part (iii) and Theorem~I.\ref{I-thm:ac}(v).
 
-(iv) The coefficient $c$ is continuous on $\Sigma'$: $e^{ikx}+c\,e^{\zeta x}$, continued to $x\ge a$, must have no term
-$e^{\zeta x}$, and $c$ is minus the coefficient of $e^{\zeta x}$ in the continuation of $e^{ikx}$, divided by $D$. So
-$\varphi(x,\lambda)$ is continuous on $\R\times\Sigma'$. With (iii), the proof of Theorem~I.\ref{I-thm:ac}(vi) applies to
-$\Sigma'$ in place of $\Sigma$ without change. It gives the formula for $E(\Delta)$ and the unitary map on the range
-of $E(\Sigma')$, and it shows that the singular part of $E$ lives on the finite set $\R\setminus\Sigma'$. So the
-singular part is a sum of eigenprojections, which are described in (ii).
+(iv) This is Proposition~\ref{prop:decay}(iii), with $\R\setminus\Sigma'$ finite. The singular part of the spectral measure lives on this set, so it is a sum of the
+eigenprojections described in (ii).
 
 (v) $D$ has no zeros in the open upper half plane, so $\log D$ is analytic there, and it is continuous up to
 $\Sigma'$. Near $\lambda_j$, $D$ is analytic with a simple zero. Near $0$, $D=c\,\zeta^{m-2}(1+O(\zeta))$ with
@@ -514,33 +451,7 @@ of Proposition~\ref{prop:scat}(v): for $t\to\pm\infty$, $\zeta_+^{-1}=|t|^{-1/3}
 zero at both ends of the line, so the sum of its changes over the intervals of $\Sigma'$ is minus the sum of its
 jumps, $N-\frac{2-m}3$; multiply by $-2\pi$.
 
-(vi) We use the variable $k=\lambda^{1/3}\in\R$. Let $K_0$ be the finite set of $k$ with $k=0$ or $k^3=\lambda_j$ for
-some $j$. For $k\notin K_0$ let $\varphi_-(x,k)=\sqrt3|k|\,\varphi(x,k^3)$, so that $\varphi_-=e^{ikx}+c\,e^{\zeta x}$ for
-$x\le-a$ and $\varphi_-=T\,e^{ikx}+c'e^{-\bar\zeta x}$ for $x\ge a$, by (iii); and let $\varphi_+=\varphi_-/T$, which is
-$e^{ikx}+(c'/T)\,e^{-\bar\zeta x}$ for $x\ge a$. These functions depend smoothly on $k\notin K_0$, since $D$ is real
-analytic and not zero there and the solutions of the equation depend analytically on $\lambda$. Let
-$(\mathcal F_\pm f)(k)=\int_\R\overline{\varphi_\pm(x,k)}f(x)\,dx$. Since $d\lambda=3k^2dk$, (iv) says that $\mathcal F_-$
-is a unitary map of the orthogonal complement of the eigenfunctions onto $L^2(\R,\frac{dk}{2\pi})$ that carries $H$ to
-the multiplication by $k^3$; and $\mathcal F_+=T(k^3)\,\mathcal F_-$, because $|T|=1$, so $\mathcal F_+$ has the same
-properties.
-
-Let $g\in L^2(\R)$ with $\hat g=\mathcal F_0g$ smooth and of compact support in $\R\setminus K_0$; these $g$ are dense.
-By (iv) and the spectral theorem,
-\[
-\bigl(e^{-itH}\mathcal F_-^*\hat g-e^{-itH_0}g\bigr)(x)=\frac1{2\pi}\int_\R\hat g(k)\,e^{-ik^3t}\bigl(\varphi_-(x,k)-e^{ikx}\bigr)dk .
-\]
-For $x\le-a$ the bracket is $c(k)e^{\zeta x}$, and $\operatorname{Re}\zeta\ge\delta>0$ on the support of $\hat g$; for
-$|x|\le a$ it is bounded; for $x\ge a$ it is $(T-1)e^{ikx}+c'e^{-\bar\zeta x}$. All the terms except the one with $T-1$ are
-bounded by $Ce^{-\delta|x|}$, uniformly in $t$, and tend to zero for every $x$ as $|t|\to\infty$, by the lemma of Riemann
-and Lebesgue in the variable $k^3$; so their norm in $L^2(\R)$ tends to zero. In the remaining term, for $x\ge a$ and
-$t<0$, the derivative of the phase $kx-k^3t$ is $x+3k^2|t|\ge a+3k_0^2|t|$, where $k_0>0$ is the distance of the support of
-$\hat g$ from $0$; integration by parts $n$ times bounds the term by $C_n(x+|t|)^{-n}$, so its norm in $L^2(a,\infty)$ tends
-to zero as $t\to-\infty$. Hence $e^{itH}e^{-itH_0}g\to\mathcal F_-^*\mathcal F_0g$ as $t\to-\infty$. The operators
-$e^{itH}e^{-itH_0}$ are unitary, so $W_-$ exists and equals $\mathcal F_-^*\mathcal F_0$. In the same way, with
-$\varphi_+$ and $t\to+\infty$ (now the term with $1/T-1$ lives on $x\le-a$, where the derivative of the phase is at most
-$-a-3k_0^2t$), $W_+=\mathcal F_+^*\mathcal F_0$. Both are isometries onto the range of $\mathcal F_\mp^*$, which is the
-orthogonal complement of the eigenfunctions. Finally
-$S=W_+^*W_-=\mathcal F_0^*\mathcal F_+\mathcal F_-^*\mathcal F_0=\mathcal F_0^*\,T(k^3)\,\mathcal F_0$.
+(vi) This is Proposition~\ref{prop:decay}(iv).
 \end{proof}
 
 Thus scattering has no reflected wave on $\Sigma'$. At a simple eigenvalue
@@ -577,16 +488,16 @@ explicit example with coefficients that decay exponentially.
 determinant. The second formula of (v) is Krein's trace formula
 $\operatorname{tr}(f(H)-f(H_0))=\int f'(t)\,\xi_K(t)\,dt$ for $f(t)=(t-z)^{-1}$, and $\xi_K=\frac1\pi\arg D(\cdot+i0)$ is
 the usual definition of the spectral shift function; a bounded function with this property for all $z$ is unique up
-to a constant. So $\xi_K$ is the spectral shift function of the pair $H$, $H_0$. We have not looked up for which
-class of functions $f$ the general theory then gives the trace formula. The formula $T=e^{-2\pi i\xi_K}$ has the form
+to a constant. So $\xi_K$ is the spectral shift function of the pair $H$, $H_0$. The formula $T=e^{-2\pi i\xi_K}$ has the form
 of the formula of Birman and Krein for the determinant of the scattering matrix. The solutions
 $e^{i(kx-\lambda t)}$, $\lambda=k^3$, of $iu_t=H_0u$ all travel to the right, with the group velocity $3k^2$, so a
 wave comes in from the left and leaves to the right, and by (vi) $T$ is the scattering matrix. With (v),
 $T=e^{-2\pi i\xi_K}$ is then the formula of Birman and Krein for the pair $H_0$, $H$. That the wave operators exist and are
 unitary is stated by Korotyaev \cite[Section 1.3]{Ko}, with references to Deift, Tomei and Trubowitz \cite{DTT}, to Beals,
-and to Beals, Deift and Tomei; there the eigenvalues found below are not taken into account. Deift, Tomei and Trubowitz exclude them by an
-assumption \cite[General Assumption (19), p.~578]{DTT}. Part (vi) gives a short
-direct proof for coefficients of compact support, and the scattering operator in closed form.
+and to Beals, Deift and Tomei. The latter prove unitarity for generic self-adjoint operators
+\cite[Definition~16.1 and Theorems~36.6, 36.14]{BDT}, a hypothesis that excludes the embedded eigenvalues below. Deift, Tomei and Trubowitz exclude them by an
+assumption \cite[General Assumption (19), p.~578]{DTT}. Proposition~\ref{prop:decay}(iv) gives a direct proof for
+integrable coefficients, and the scattering operator in closed form.
 
 \begin{status}
 Proved above (except what the last three paragraphs mark as a count, or as not proved; the eigenvalue of the
@@ -622,8 +533,8 @@ with its derivatives in $\lambda$ and $s$, is solved in ball arithmetic from $-a
 the coefficients are below $10^{-19}$, by a Gronwall bound around the free solution, and then by $82$ Taylor steps for $p=2\beta$ and $75$ for $p=0$,
 each through degree $50$, whose tails are bounded by Cauchy's estimate and a majorant, because $|\beta(t)|\le e$ on the strip
 $|\operatorname{Re}t|<1$ (there $\operatorname{Re}\frac1{1-t^2}>0$). The Krawczyk test for $(r,w)$ on the box of radius
-$10^{-12}$ maps it into a box of radius $5\cdot10^{-15}$ about its center, with $|\psi(0)|\ge0.60$ for $p=2\beta$ and $|\psi(0)|\ge0.59$ for $p=0$
-when $\psi(-a)=1$. The enclosures agree with the floating-point solver to $9\cdot10^{-13}$. That $N=1$ (no other eigenvalue) for these coefficients is still only
+$10^{-12}$ about the displayed decimal center maps it into a box of radius $10^{-13}$ about that center, with $|\psi(0)|\ge0.60$ for $p=2\beta$ and $|\psi(0)|\ge0.59$ for $p=0$
+when $\psi(-a)=1$. The enclosures agree with the floating-point solver to $9\cdot10^{-13}$. That $N=1$ (no other eigenvalue) for $p=2\beta$ is still only
 numerical. Not done: for coefficients that decay without compact support, Proposition~\ref{prop:decay} carries over
 the nonzero-energy conclusions of (ii), (iii), (iv) and (vi) for integrable coefficients.
 Parts (i) and (v) are proved under exponential decay in Proposition~\ref{prop:expdecay}, where the
@@ -729,8 +640,7 @@ continuous spectrum is the idea of von Neumann and Wigner \cite{vNW} for Schr\"o
 decaying soliton is in Deift, Tomei and Trubowitz \cite[pp.~576--578]{DTT}. In their (17) the coefficient $p$ should read
 $9\mu^3/\cosh^2\sqrt3\mu x$: with $\mu^3$ the eigenfunction satisfies their equation, and with the printed $\mu^2$ it does not (part C of
 \texttt{check\_embedded.py}, which also checks that it is the soliton above with $\nu=-\mu$). Behncke and Hinton \cite{BH} (read on 2026-12-18) sketch embedded bound states from coefficients
-modified on finite intervals. Zolotarev \cite{Zo25,Zo25b} (read on 2026-12-19, as stated in the introduction) treats such
-eigenvalues, for exponentially decaying coefficients, as data of the inverse scattering problem. Nothing here is claimed as new.
+modified on finite intervals. For the two-coefficient problem see also Zolotarev \cite[Section~2.3]{Zo25b} on the zeros associated with bound states. Nothing here is claimed as new.
 \end{status}
 
 \subsection*{Any finite set of eigenvalues, on any interval}
@@ -750,6 +660,13 @@ without derivatives of $q_1$, and the Lagrange form is $B_0(v,w)=v_3\bar w_1-v_2
 in the Lie algebra $\mathfrak g$ of the group $G$ of the complex matrices of determinant one that preserve $B_0$; $G$ is
 isomorphic to $SU(1,2)$, connected, with simple Lie algebra $\mathfrak g$ (its centre, the cube roots of unity, is finite), and $\dim\mathfrak g=8$. So for real $\lambda$ the transfer matrix of \eqref{eq:canonical} between two points is in $G$. Outside the support of
 $q_1$ the jets are the usual ones.
+
+At a nonzero real energy the free equation has one decaying line at each
+end. Both lines have zero flux, since the flux is constant and the jets tend
+to zero. An eigenvalue occurs exactly when the transfer carries the left
+line to the right one. The group $G$ acts transitively on null lines.
+The difficulty is to realize the required motions at several energies
+with the same two coefficient functions.
 
 \begin{theorem}\label{thm:control}
 Let $\lambda_1,\dots,\lambda_N$ be different real numbers, and let $a>0$.
@@ -1064,14 +981,15 @@ proved, the high-energy bound and compactness exclude all others.
 \end{proof}
 
 So the count of conditions after Proposition~\ref{prop:cs} is now a theorem: for coefficients of compact support an embedded eigenvalue persists only under the small
-changes of the coefficients that satisfy two real conditions. Step 2 of the proof of Theorem~\ref{thm:control} also follows from Proposition~\ref{prop:onto}, for every
+changes of the coefficients that satisfy two real conditions. For real operators Agmon, Herbst and Maad Sasane \cite[Theorem~1]{AHM11} proved, under
+abstract assumptions, that the perturbations which keep a simple embedded eigenvalue form a manifold whose codimension is the multiplicity of the continuous spectrum. Theorem~IX.\ref{IX-thm:persist} counts the conditions for integrable coefficients in every odd order and for multiple eigenvalues. Step 2 of the proof of Theorem~\ref{thm:control} also follows from Proposition~\ref{prop:onto}, for every
 $w\ne0$ in $C_c^\infty$; we have kept the elementary argument. The same proposition applies to the monodromy matrices of periodic coefficients at finitely many real energies: if no operator of an order not divisible by $3$ commutes with $H$, they can be varied independently of each
 other.
 
 \begin{status}
 Proved above; added on 2026-12-16. It answers the question left open by Theorem~\ref{thm:control}, and it replaces a count of conditions by a theorem. Tested by the script \texttt{check\_exact.py} in
 \texttt{spectral/checks}. Exact: $E_1=E_2=0$ implies \eqref{eq:Pij}, the traces with $\mathsf X$ and $\mathsf Y$, and the identity for \eqref{eq:Uz} with $N=3$. Exact ranks of the sampled derivatives over the rationals for $N=1,\dots,6$, with energies $\lambda$ and $-\lambda$ and $0$
-among them, agree with Proposition~\ref{prop:onto}(i) in all cases: $8,14,20,26,32,38$ for zero and for constant coefficients; $8,15,21,27,33,39$ for the genus-one example of Proposition~II.\ref{II-prop:Q} (commuting operators of
+among them, agree with Proposition~\ref{prop:onto}(i) in all cases: $8,14,20,26,32,38$ for zero and for constant coefficients; $8,15,21,27,33,39$ for the genus-one example of Proposition II.2.4 (commuting operators of
 orders $2,4,5,7,\dots$); $8,16,23,30,36,42$ for the genus-four example (orders $5,8,10,11,\dots$); and $8N$ for two pairs of polynomials (so no operator of an order up to $14$, not divisible by $3$, commutes with $L_3$ there). Numerical, from the differential equation: for the pair of bumps of the note after Proposition~\ref{prop:scat} the rank is $16$ for the energies $\pm4$ and $24$ for $\pm4$ and $0$ (the smallest singular values that are not
 zero are small, $8\cdot10^{-7}$ and $2\cdot10^{-9}$ of the largest, against $10^{-15}$ for the next). Step 2 of the proof of the theorem: the pair with the three eigenvalues $-8$, $3$, $20$ from the note after Theorem~\ref{thm:control} is changed, by at most $0.22$ in each of
 its $18$ coefficients. In the local basis anchored at $a$, the targets $\gamma(-8)=\gamma(3)=0$ and
@@ -1085,6 +1003,44 @@ The relations \eqref{eq:sums} are linear relations between products of solutions
 known in some form. Priority of the dimension formula and the simultaneous prescription has not been established.
 \end{status}
 
+
+\subsection*{One nonnegative coefficient}
+
+Set $p=0$. Complex conjugation changes $H$ to $-H$, so the point spectrum is symmetric even when $q_1$ is not even. Put $G_{\R}=(G\cap SL(3,\R))^\circ$, the identity component.
+
+\begin{theorem}\label{thm:positivecontrol}
+With $p=0$ and $0\le q_1\in C_c^\infty((-a,a))$, $a>0$, the possible point spectra are exactly the finite symmetric subsets of $\R\setminus\{0\}$. One can simultaneously prescribe transfers in $G$ at any finite set of positive energies subject only to the condition of Theorem~\ref{thm:exact}(iv), and an arbitrary transfer in $G_{\R}$ at zero.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from Proposition~\ref{prop:cs} and the real transfer path at zero. Include all positive targets in the prescribed list, choosing compatible matrices as in Theorem~\ref{thm:control}(ii), and include zero. Use the notation of that theorem with the product of the positive-energy factors and $G_{\R}$ at zero.
+
+\emph{Reversing the pulse.} In Step 1 of that proof restrict the controls to $q_1\ge0$, $p=0$. Then $-\hat{\mathsf X}\in L$. To get its opposite let $c=2\pi^2$, $D=\operatorname{diag}(\delta,1,\delta^{-1})$, and take $q_1=2c/\delta^2$ for time $\delta-s\delta^2/c$, $s>0$ fixed. The endpoint at $\lambda$ is
+\[
+ D\exp\bigl((1-s\delta/c)(\mathsf E-c\mathsf X-\delta^3\lambda\mathsf Y)\bigr)D^{-1}.
+\]
+Omitting the last term costs $O(\delta)$ after conjugation. Since $\mathsf E-c\mathsf X$ has eigenvalues $0,\pm2\pi i$, the remaining expression is $\exp(s\mathsf X-s\delta^2\mathsf E/c)$. Thus $\hat{\mathsf X}\in\mathfrak l$.
+
+The argument using \eqref{eq:limit} now gives $\hat{\mathsf H},\hat{\mathsf E}\in\mathfrak l$ and $-\Lambda\mathsf Y\in L$ exactly as before. For large $d$ the element $\hat{\mathsf E}-d\hat{\mathsf X}-\Lambda\mathsf Y$ of $L$ has distinct imaginary eigenvalues in each factor, since $k^3-2dk=\lambda$ has three distinct real roots. Its exponential group has compact closure. Recurrence as in Step 1 puts its negative in $L$, giving $\Lambda\mathsf Y\in\mathfrak l$.
+
+\emph{Separating the energies.} Write $Y_j=(\operatorname{ad}\mathsf E)^j\mathsf Y$. Since $[Y_0,Y_3]=3\mathsf X$, we get $\Lambda^2\mathsf X$ and then $\Lambda^2\mathsf H$ by bracketing with $\hat{\mathsf E}$. Bracketing repeatedly with $\Lambda^2\mathsf H$ gives all even powers on $\mathsf X$ and odd powers on $\mathsf Y$. Brackets with $\hat{\mathsf E}$ supply the real triple and the five $Y_j$ of fact (1). Interpolation in $\lambda^2$ separates the factors, giving the full algebra at positive energies and the real triple at zero, the entire Lie algebra of $G_{\R}$. This proves Step 1.
+
+Steps 2 and 3 apply using only $\hat{\mathsf X}$, since the real factor also has simple Lie algebra. In Step 2 approximate by smooth nonnegative controls strictly positive near the finitely many interior times giving the basis, shifting those times slightly if necessary. Use variations supported there so that both signs of small variations are allowed. In Step 3 use nonnegative smooth approximation. Thus the prescribed transfers are attained with an onto derivative on variations supported where $q_1>0$.
+
+\emph{Removing extra pairs.} Reserve a free interval at the right end by absorbing its known transfer into the target matrices. Variations in the positive region provide a fixed linear right inverse to the derivative at the prescribed list. Hence any smooth variation in the free interval can be compensated there by the implicit function theorem to keep that list fixed. The derivative of the compensation depends linearly only on the first variations of the prescribed transfers.
+
+For an unwanted positive eigenvalue $\mu$ put $k=\mu^{1/3}$, $d=-\bar\zeta$ at $\mu$. The incoming solution on the free interval is a multiple of $e^{dx}$. The first variation of $\alpha/\beta$ there in direction $h$, before compensation, is a nonzero multiple of
+\[
+ \int h(x)e^{(d-ik)x}\,dx .
+\]
+Indeed the $e(ik)$ coefficient of $\mathsf X e(d)$ is $(ik+d)/(3(ik)^2)\ne0$. The prescribed transfer variations involve only moments against polynomials at zero and exponentials of differences of free roots at the other energies, by the derivative formula of Step 2. All nonzero differences at $\lambda>0$ have modulus $\sqrt3\,\lambda^{1/3}$. Thus neither $d-ik$ nor its conjugate occurs on that list. Independence of exponential polynomials implies that even on the kernel of those moments the displayed integral ranges over $\C$ for real signed $h$.
+
+Consequently the compensated derivative of $\gamma(\mu)$ has rank at least two. For each extra positive eigenvalue the directions mapping into the line of $\partial_\lambda\gamma(\mu)$ form a proper subspace. One nonnegative $h$ avoids all these finitely many subspaces: nonnegative test functions span the test space, so take a positive combination of finitely many witnesses outside the respective subspaces, avoiding the resulting proper linear conditions. Use only positive perturbation parameters. The compensation preserves nonnegativity by its compact support in the positive region. Step 2 of Theorem~\ref{thm:exact}(ii) and the fixed threshold argument of (iv) now exclude all extra positive eigenvalues. Conjugation handles the negative ones.
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026. Proposed one-control extension. \texttt{check\_positive\_control.py} checks the brackets and interpolation, pulse convergence, free frequencies and rank 19 at energies 0, 1, 3 using 48 point variations. The example following Proposition~\ref{prop:cs} gives a certified pair. The tests do not establish global reachability or exclusion of every extra eigenvalue. Independent review and priority open.
+\end{status}
 
 \section{Coefficients that decay}\label{sec:decay}
 Propositions~\ref{prop:scat} and~\ref{prop:cs} use the compact support mainly through the exponential solutions outside
@@ -1216,13 +1172,18 @@ value for which the coefficient of $u_+$ vanishes; and $\varphi=T\varphi_++c'\ch
 $B(\varphi,\psi)=B(\varphi,\chi)=0$ and $-3k^2=B(\varphi,\varphi)=-3k^2|T|^2$. The trace of $\mathsf A+\mathsf Q$ is zero, so the Wronskian
 determinant $W$ of the jets of $\psi$, $\varphi$, $\chi$ is constant. As $x\to-\infty$ it is that of $\psi$, $\varphi_-$, $\bar Du_-$,
 which tends to $\bar D\,W_0$, $W_0=\det(e(\zeta),e(ik),e(-\bar\zeta))$, because $\zeta+ik-\bar\zeta=0$; as $x\to+\infty$ it is that of
-$Du_+$, $T\varphi_+$, $\chi$, which tends to $DT\,W_0$. So $T=\bar D/D$. The rest is the proof of Proposition~\ref{prop:cs}(iii),
-which uses only these relations and the continuity of the jets of $\psi$, $\chi$ and of $D$ up to the real axis.
+$Du_+$, $T\varphi_+$, $\chi$, which tends to $DT\,W_0$. So $T=\bar D/D$. In particular $\psi$, $\varphi$, $\chi$ are a basis of the solutions with the stated pattern of $B$.
+For $\operatorname{Im}\lambda'>0$ the Green's function is $i\psi(x,\lambda')\overline{\chi(x',\lambda')}/(3\zeta^2D(\lambda'))$
+for $x\le x'$ by the jump argument of Proposition~\ref{prop:scat}(i). By (i) this extends continuously to $\lambda$, locally
+uniformly in $(x,x')$. For $x\ge x'$ subtract $i(0,0,1)^T$ from the left jet at the source
+and propagate. Pairing with $\chi$ cancels the $\psi$ coefficient.
+The $\chi$ term is the conjugate of the transposed left kernel, and
+the $\varphi$ term is $i\varphi(x)\overline{\varphi(x')}/(3k^2)$. This is Theorem~I.\ref{I-thm:ac}(iv), (v), for $\varphi/(\sqrt3|k|)$.
 
 (iii) $Z$ is bounded by (i). By (i) $D$ is analytic on a neighborhood of $\R\setminus\{0\}$, and it is not identically zero,
 since $D\ne0$ in the upper half plane; so its real zeros are isolated in $\R\setminus\{0\}$, and $Z$ can accumulate only at $0$. The solutions $\varphi_-$
-of the construction above depend continuously on $\lambda$, and so do $c$ and $\varphi$ on $\Sigma'$, which is open. As in
-the proof of Proposition~\ref{prop:cs}(iv), the proof of Theorem~I.\ref{I-thm:ac}(vi) then applies to $\Sigma'$: the spectral
+of the construction above depend continuously on $\lambda$, and so do $c$ and $\varphi$ on $\Sigma'$, which is open. With (ii), the
+proof of Theorem~I.\ref{I-thm:ac}(vi) then applies to $\Sigma'$: the spectral
 measure is absolutely continuous on $\Sigma'$, of multiplicity one, with the eigenfunction expansion, and $\Sigma'$ is dense,
 so the spectrum is $\R$. The rest of the spectral measure lives on the countable set $Z\cup\{0\}$, so it is a sum of
 eigenprojections, and by (ii) the eigenvalues in $Z$ are exactly the points of $Z$.
@@ -1245,7 +1206,10 @@ respective ends and add. Since $D(\lambda_j)=0$,
  =-i\int_\R\psi\bar\chi\,dx=-i\beta\|\chi\|_2^2\ne0 .
 \]
 
-For the wave operators fix a compact interval $I$ of $k$ with $k^3\in\Sigma'$. We show that synthesis on
+For the wave operators let $(\mathcal F_-f)(k)=\int_\R\overline{\varphi(x,k^3)}f(x)\,dx$, with $\varphi$ asymptotic to $e^{ikx}$ at $-\infty$ as in (ii), and
+$\mathcal F_+=T(k^3)\mathcal F_-$, whose kernel $\varphi/T$ is asymptotic to $e^{ikx}$ at $+\infty$. Since $d\lambda=3k^2dk$ and $|T|=1$, by (iii) both are unitary
+from the orthogonal complement of the eigenfunctions onto $L^2(\R,\frac{dk}{2\pi})$ and carry $H$ to the multiplication by $k^3$.
+Fix a compact interval $I$ of $k$ with $k^3\in\Sigma'$. We show that synthesis on
 $I$ with kernel
 \[
  \varphi(x,k^3)-e^{ikx}\bigl(\mathbf1_{x<0}+T(k^3)\mathbf1_{x\ge0}\bigr)
@@ -1270,13 +1234,16 @@ $L^2$ norm at most $\sqrt{2\pi}\,g(y)\|f\|_2$ by Plancherel. The tail operator t
 $\sqrt{2\pi}\int_R^\infty g$. On $x<0$ integrate from $-\infty$ to $x$ and subtract $e^{ikx}$ instead.
 This proves compactness without any moment condition on $g$.
 
-In the proof of Proposition~\ref{prop:cs}(vi) use $\varphi$ here as the incoming kernel and $\varphi/T$
-as the outgoing one. The compact remainders tend to zero in norm on $e^{-itk^3}\hat g(k)$ supported in $I$,
-since these vectors tend weakly to zero by the Riemann--Lebesgue lemma in $k^3$. The remaining plane waves
-on the opposite half-lines tend to zero there by the same integration by parts as in that proof
-($T$ is smooth on $I$ by (i)). Smooth packets supported inside such intervals span a dense subspace
-since the excluded set is countable and closed. The unitary expansion in (iii) now gives completeness
-and $S=T(H_0)$ as before.
+Let $g\in L^2(\R)$ with $\hat g=\mathcal F_0g$ smooth and supported inside such an interval $I$. Then
+\[
+\bigl(e^{-itH}\mathcal F_-^*\hat g-e^{-itH_0}g\bigr)(x)=\frac1{2\pi}\int_I\hat g(k)\,e^{-ik^3t}\bigl(\varphi(x,k^3)-e^{ikx}\bigr)dk .
+\]
+The vectors $e^{-itk^3}\hat g(k)$ tend weakly to zero as $|t|\to\infty$ by the Riemann--Lebesgue lemma in $k^3$, so the compact part of the synthesis tends to zero in norm. The term
+$(T-1)e^{ikx}$ on $x\ge0$ remains. For $t<0$ the derivative of its phase $kx-k^3t$ is at least $x+3k_0^2|t|$, where $k_0>0$ is the distance of $I$ from $0$, and $T$ is smooth on $I$ by (i).
+Integration by parts $n$ times bounds the term by $C_n(x+|t|)^{-n}$, so its norm in $L^2(0,\infty)$ tends to zero as $t\to-\infty$. Hence
+$e^{itH}e^{-itH_0}g\to\mathcal F_-^*\mathcal F_0g$. These $g$ span a dense subspace, since the excluded set of $k$ is countable and closed. So $W_-=\mathcal F_-^*\mathcal F_0$.
+In the same way, with $\varphi/T$ and the term $(T^{-1}-1)e^{ikx}$ on $x\le0$, $W_+=\mathcal F_+^*\mathcal F_0$. Both map onto the orthogonal complement of the
+eigenfunctions, and $S=W_+^*W_-=\mathcal F_0^*\mathcal F_+\mathcal F_-^*\mathcal F_0=\mathcal F_0^*\,T(k^3)\,\mathcal F_0$.
 \end{proof}
 
 For the decaying soliton of Proposition~V.\ref{V-prop:soliton}, that is $c=0$ and $p_\infty=0$, so $k_c=\kappa/\sqrt3$,
@@ -1297,7 +1264,7 @@ keeps it everywhere off the ray $\{-it:t\ge0\}$. So the Volterra kernel stays bo
 Differentiating the two decaying solutions at their respective ends also avoids differentiating
 the oscillating solution. For the wave operators the oscillating term requires a separate Fourier estimate.
 The zeros of the continuation in the
-lower half plane are candidates for resonances; they were not studied.
+lower half plane are candidates for resonances, which we do not study.
 
 \begin{status}
 Proved above; added on 2026-12-16; the continuation in (i) and with it (iii) for integrable coefficients added on 2026-12-18 (before, (iii) said only countable and the accumulation statement assumed exponential decay); (iv) for integrable coefficients the same day (before, it assumed exponential decay): $D'(\lambda_j)$ by Cauchy's estimate on the analytic jets of (i), the wave operators by the Hilbert--Schmidt and Plancherel bounds in the proof. Levinson's theorem is used in the form recalled in the proof, with its construction;
@@ -1355,7 +1322,7 @@ Proposition~\ref{prop:scat} holds: for every $N\ge4$, as $|\lambda|\to\infty$ wi
 \log D(\lambda)=-\sum_{k=4}^N\frac{A_k}{k-3}\,\zeta_+^{3-k}+O\bigl(|\lambda|^{-(N-2)/3}\bigr),\qquad A_k=\int_\R a_k\,dx .
 \]
 \item[(iv)] Part (v) of Proposition~\ref{prop:cs} holds, with $\lambda_1,\dots,\lambda_N$ the points of $Z$ and $m$ the
-order of the zero of $n$ at $\zeta=0$, and with the trace of the difference of the resolvents replaced by
+order of the zero of $n$ at $\zeta=0$, again $0$ or $2$, and with the trace of the difference of the resolvents replaced by
 $\int_\R(G_H-G_0)\,dx$; the expansion of $\xi_K$ at infinity needs the hypothesis of (iii). In particular
 \[
 \int_\R\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx\,d\lambda=2\pi\Bigl(\frac{2-m}3-N\Bigr) .
@@ -1423,9 +1390,10 @@ Proposition~\ref{prop:decay}(i).
 $v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NT_NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are
 differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $\Delta V$ itself;
 so they are $O(e^{-c|x|})$ for $|\zeta|\ge1$. For large $|\zeta|$ the inverse of $T_N=1+O(|\zeta|^{-1})$
-is uniformly bounded, giving $R_N=O(|\zeta|^{-N}e^{-c|x|})$. Shift by $\mu$ as in the proof of Theorem~I.\ref{I-thm:ac}(i), with
-$\Theta=\zeta\Omega-\mu$, $R=\Lambda_N+R_N$, $\delta=C|\zeta|^{-1}$, $\gamma=\frac{\sqrt3}4|\zeta|$ and $\rho=2\delta/\gamma$. For large
-$|\lambda|$ part (d) of the splittings by cones in that proof applies, and $\psi$, which decays at $-\infty$, satisfies
+is uniformly bounded, giving $R_N=O(|\zeta|^{-N}e^{-c|x|})$. Shift by $\mu=\frac{\sqrt3}4|\zeta|$ as there, with
+$\Theta=\zeta\Omega-\mu$ and the perturbation $\Lambda_N+R_N=O(|\zeta|^{-1})$. For large
+$|\lambda|$ the projector onto the solutions bounded at $+\infty$ along those bounded at $-\infty$ differs by $\rho=O(|\zeta|^{-2})$ from its free value, the projector on the second and third components. It annihilates the jets of $\psi$, which decays at $-\infty$, so
+$|(v_2,v_3)|\le\rho|v|$ and
 $|v_2|+|v_3|\le2\rho|v_1|$ on $\R$. So $v_1$ has no zeros, and the first row of the equation gives
 \[
 (\log v_1)'=\zeta+(\Lambda_N)_{11}+O\bigl(|\zeta|^{-N}e^{-c|x|}\bigr).
@@ -1453,8 +1421,7 @@ as for the free operator, and $\xi_K$ does not jump at $0$; with the one eigenva
 $-2\pi$. For coefficients of compact support $m=0$ unless $\psi_{0,xx}(a)=0$. By (iii) the constants of motion $A_k$ of the
 remark after Proposition~\ref{prop:scat} are the coefficients of $\log D$ for all coefficients that decay exponentially
 with their derivatives. Under the two-sided moments below, $0$ is not an eigenvalue and $Z$ is finite
-(Proposition~\ref{prop:moments}); for coefficients that are only integrable we do not know whether $Z$ can be infinite or
-$0$ an eigenvalue. That $\int(G_H-G_0)\,dx$ is the trace of the difference of the resolvents is proved, for short-range
+(Proposition~\ref{prop:moments}). Under integrability alone $Z$ can be infinite and $0$ can be an eigenvalue (Theorem~IX.\ref{IX-thm:pointspectrum}). That $\int(G_H-G_0)\,dx$ is the trace of the difference of the resolvents is proved, for short-range
 coefficients, by \"Ostensson and Yafaev \cite[Theorem 6.3]{OY}; with it the second formula of
 Proposition~\ref{prop:cs}(v) is Krein's trace formula here as well.
 
@@ -1631,15 +1598,15 @@ classical.
 \section{The number of eigenvalues, and sum rules}\label{sec:count}
 \subsection*{How many eigenvalues}
 Theorems~\ref{thm:control} and \ref{thm:exact} give any finite number of eigenvalues on any interval, so the support alone
-bounds nothing. With the size of the coefficients it does. Let $M$ be as in Theorem~I.\ref{I-thm:ac},
-$M=\max\bigl(\|q_1\|_\infty^{1/2},(\|q_{1,x}\|_\infty+\|p\|_\infty)^{1/3}\bigr)$; the product $aM$ does not change under the
+bounds nothing. With the size of the coefficients it does. Put
+$M=\max\bigl(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3}\bigr)$, as in Theorem~I.\ref{I-thm:ac}; the product $aM$ does not change under the
 scaling $q_1\mapsto s^2q_1(s\,\cdot)$, $p\mapsto s^3p(s\,\cdot)$, $a\mapsto a/s$.
 
 \begin{proposition}\label{prop:count}
 \begin{enumerate}
 \item[(i)] For real smooth $q_1,p$ supported in $[-a,a]$, with $M$ as above, the number $N$ of eigenvalues of $H$ satisfies
 \[
- N\le 2+5.15\,aM .
+ N\le 2+4.3\,aM .
 \]
 \item[(ii)] Each real $\lambda_0\ne0$ has a compact interval neighborhood $J$ avoiding zero and a constant $C$
 with the following property. Given $N\ge1$ points in $J$ with mutual distances at least $|J|/(2N)$,
@@ -1654,57 +1621,57 @@ children, so the spacing requirement improves as we descend the tree. Only the f
 the root need long free intervals.
 
 \begin{proof}
-(i) The free case is immediate. Otherwise scale to $M=1$. Put
-$K=1.4$, $R=3.5$, $\rho=0.55$ and $\delta(s)=(s^{-2}+s^{-4})^{1/2}$.
-By Theorem~I.\ref{I-thm:ac} every eigenvalue has $|\lambda_j|\le4.45$.
-Thus $\zeta_j=\zeta_+(\lambda_j)=|\lambda_j|^{1/3}e^{\mp i\pi/6}$ has
-$|\zeta_j|\le4.45^{1/3}<\sqrt3 K$, so $|\zeta_j-K|\le K$.
-By Proposition~\ref{prop:cs}(ii) these are distinct zeros of $n=3\zeta^2D$.
+(i) The free case is immediate. Otherwise scale to $M=1$. Put $K=\frac54$, $R=3$ and $\rho=\frac7{20}$. By
+Theorem~I.\ref{I-thm:ac} every eigenvalue has $|\lambda_j|<2\sqrt2$. Thus $\zeta_j=\zeta_+(\lambda_j)=|\lambda_j|^{1/3}e^{\mp i\pi/6}$ has
+$|\zeta_j|<\sqrt2<\sqrt3K$, so $|\zeta_j-K|\le K$. By Proposition~\ref{prop:cs}(ii) these are distinct zeros of $n=3\zeta^2D$. We bound
+$n$ from below at $K$ and from above on the circle of radius $R$ about $K$, and count by Jensen's formula.
 
-\emph{The entire function.} For complex $\zeta$ let $\psi(\cdot,\zeta)$ solve $L_3\psi=\zeta^3\psi$ with $\psi=e^{\zeta x}$
-for $x\le-a$, and $w$ its jet. With $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ (written $D$ in the proof of
-Theorem~\ref{VII-thm:odd} of \cite{PartVII}) and $V=(\omega^{ab})$, $v=V^{-1}\Delta^{-1}w$ satisfies $v'=(\zeta\Omega+R_1)v$, where $\|R_1\|$ is the length of the
-vector $(-(\frac12q_{1,x}+ip)\zeta^{-2},-q_1\zeta^{-1},0)$, so $\|R_1\|\le\delta(|\zeta|)$. Here $v=e^{\zeta x}e_0$ for
-$x\le-a$, and for $x\ge a$ and $\zeta$ in the sector $|\arg\zeta|\le\frac\pi6$, $v_0=De^{\zeta x}$. Since the first row
-of $V^{-1}$ is $\frac13(1,1,1)$,
+\emph{The entire function.} For complex $\zeta\ne0$ let $\psi(\cdot,\zeta)$ solve $L_3\psi=\zeta^3\psi$ with $\psi=e^{\zeta x}$
+for $x\le-a$. The modified jet $w=(\psi,\psi_x,\psi_{xx}+\frac12q_1\psi)$ satisfies an equation without $q_{1,x}$. With
+$\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ and $V=(\omega^{ab})$, $v=V^{-1}\Delta^{-1}w$ satisfies
+\[
+ v'=(\zeta\Omega+F)v,\qquad F=V^{-1}EV,\qquad
+ E=\begin{pmatrix}0&0&0\\ \sigma&0&0\\ \tau&\sigma&0\end{pmatrix},\qquad \sigma=-\frac{q_1}{2\zeta},\qquad\tau=-\frac{ip}{\zeta^2}.
+\]
+Here $v=e^{\zeta x}e_0$ for $x\le-a$, and for $x\ge a$ and $|\arg\zeta|\le\frac\pi6$, $v_0=De^{\zeta x}$. Since the first row of $V^{-1}$ is $\frac13(1,1,1)$ and $q_1(a)=0$,
 \[
 n(\zeta)=3\zeta^2e^{-\zeta a}v_0(a)=e^{-\zeta a}\bigl(\zeta^2\psi+\zeta\psi_x+\psi_{xx}\bigr)(a),
 \]
 which is entire, and is the function of Proposition~\ref{prop:cs}(i).
 
-\emph{A lower bound at $K$.} Set $\zeta=K$, $f=|v_0|$, $g=|(v_1,v_2)|$.
-The unperturbed rates are $K,-K/2,-K/2$. On $g=\rho f$ the contribution of $R_1v$ to
-$g'-\rho f'$ is at most $\sqrt{1+\rho^2}\,\|R_1v\|$ by Cauchy--Schwarz. Since
-$\delta(K)(1+\rho^2)<\tfrac32 K\rho$, the cone $g\le\rho f$ is invariant and contains
-$v(-a)$. The three entries of $R_1v$ have equal moduli, since its range is spanned by the
-last column of $V^{-1}$. Thus $f'\ge(K-\nu)f$ with
-$\nu=\delta(K)\sqrt{(1+\rho^2)/3}$, and $|n(K)|\ge3K^2e^{-2a\nu}$.
+\emph{The Hermitian part.} Let $B=\frac12(E+E^*)$. Its diagonal is zero, and $\det B=\frac14\operatorname{Re}(\sigma^2\bar\tau)=0$ for every complex $\zeta$, because
+$\sigma^2\bar\tau=\frac i4q_1^2p\,|\zeta|^{-4}$ is imaginary. So the eigenvalues of $B$ are $0$ and $\pm\frac12(2|\sigma|^2+|\tau|^2)^{1/2}$, and
+\[
+ \|B\|\le\eta(|\zeta|^{-2}),\qquad\eta(s)=\tfrac12\bigl(s^2+\tfrac12s\bigr)^{1/2}.
+\]
+Since $V/\sqrt3$ is unitary, the Hermitian part of $F$ has the same norm.
 
-\emph{The circular mean.} For $\zeta=K+Re^{i\theta}$ put
-$m(\theta)=\max_j\operatorname{Re}((\omega^j-1)\zeta)$.
-The Hermitian part of $R_1$ has norm at most $\delta(|\zeta|)/2$.
-Indeed before conjugation by the unitary Fourier matrix $V/\sqrt3$ only the last
-row is nonzero and its last entry is zero. Integrating the resulting norm inequality gives
+\emph{The lower bound at $K$.} Set $\zeta=K$, $f=|v_0|$, $g=|(v_1,v_2)|$. The unperturbed rates are $K,-K/2,-K/2$. The first entry of $F$ is $\frac13(2\sigma+\tau)$, with real part at least
+$-\frac1{3K}=-\frac4{15}$. The rest of the first row and the rest of the first column both have the norm
+$\frac{\sqrt2}3(|\sigma|^2+|\tau|^2)^{1/2}\le c_0=\frac{\sqrt2}3\bigl(\frac1{4K^2}+\frac1{K^4}\bigr)^{1/2}<0.3558$, because $\sigma$ is real and $\tau$ is imaginary. So
 \[
- \log|n(\zeta)|\le\log(3|\zeta|^2)+2a\,m(\theta)+a\,\delta(|\zeta|).
+ f'\ge\bigl(K-\tfrac4{15}\bigr)f-c_0g,\qquad g'\le\bigl(-\tfrac12K+\eta(K^{-2})\bigr)g+c_0f ,
 \]
-Write $\langle\cdot\rangle$ for the angular mean and
-$\alpha=\arccos(\sqrt3K/(2R))$. On $[0,\pi]$, $m$ is the positive part of
-$\sqrt3R\cos(\theta-5\pi/6)-3K/2$, and it is even. Thus
+where $\eta(K^{-2})<0.4272$. On $g=\rho f$ this gives $g'-\rho f'\le\bigl(c_0(1+\rho^2)-\rho(\frac32K-\frac4{15}-\eta(K^{-2}))\bigr)f<0$, for the two terms are below $0.3995$ and above $0.4133$. Hence $g\le\rho f$ from
+$-a$ on, $f'\ge(K-\nu)f$ with $\nu=\frac4{15}+\rho c_0<0.3913$, and $|n(K)|\ge3K^2e^{-2a\nu}$.
+
+\emph{The circular mean.} For $\zeta=K+Re^{i\theta}$ put $m(\theta)=\max_j\operatorname{Re}((\omega^j-1)\zeta)$.
+The bound for the Hermitian part of $F$ and integration give
 \[
- \langle m\rangle=\frac{\sqrt3 R(1/2+\sin\alpha)-(3K/2)(\pi/6+\alpha)}{\pi},
- \qquad
- \langle\delta^2\rangle=\frac1{R^2-K^2}+\frac{R^2+K^2}{(R^2-K^2)^3}.
+ \log|n(\zeta)|\le\log(3|\zeta|^2)+2a\,m(\theta)+2a\,\eta(|\zeta|^{-2}).
 \]
-The latter follows by squaring the moduli of the geometric series for $\zeta^{-1}$ and
-its derivative and averaging. Since $\langle\log|\zeta|\rangle=\log R$, Jensen's formula gives
+Write $\langle\cdot\rangle$ for the angular mean. The function $\eta$ is concave and $\langle|\zeta|^{-2}\rangle=1/(R^2-K^2)=\frac{16}{119}$, so
+$\langle\eta\rangle\le\eta(\frac{16}{119})<0.1461$. On $[0,\pi]$, $m$ is the positive part of $\sqrt3R\cos(\theta-5\pi/6)-3K/2$, and it is even. With
+$\alpha=\arccos(\sqrt3K/(2R))$, so that $\cos\alpha=\frac{5\sqrt3}{24}$,
+\[
+ \langle m\rangle=\frac{\sqrt3 R(\frac12+\sin\alpha)-\frac32K(\frac\pi6+\alpha)}{\pi}<1.34 .
+\]
+Since $\langle\log|\zeta|\rangle=\log R$ and $\log\frac{12}5>0.8754$, Jensen's formula gives
 \[
  N\le\frac{\langle\log|n|\rangle-\log|n(K)|}{\log(R/K)}
- \le 2+a\,\frac{2\langle m\rangle+\sqrt{\langle\delta^2\rangle}+2\nu}{\log(R/K)} .
+ \le 2+2a\,\frac{\langle m\rangle+\langle\eta\rangle+\nu}{\log(R/K)}<2+4.3\,a .
 \]
-With $K=7/5$, $R=7/2$ and $\rho=11/20$ the coefficient lies in $(5.1421317796,5.1421317797)$ by interval arithmetic
-(\texttt{check\_eigen\_tree.py}), so it is less than $5.15$. A zero on the outer circle causes no difficulty by
-taking radii increasing to $R$.
+A zero on the outer circle causes no difficulty by taking radii increasing to $R$.
 
 (ii) Fix $\lambda_0$ and work in a small closed complex disc $U$ about it.
 All three roots extend holomorphically from the real interval to this disc.
@@ -1853,7 +1820,7 @@ with unchanged center, using its preceding ball and bounds. This closes the indu
 $2^{H_*-h}$ joins of height $h$, so the total gap length is at most
 $L2^{H_*}\sum_{h\ge1}h2^{-h}\le4LN$. The copies add $2bN$.
 Along a branch the changes of parameters are bounded by the summable radii $r_h$.
-The disjoint copies thus have a common bound on all three norms defining $M$,
+The disjoint copies thus have common bounds for $q_1$, $q_{1,x}$ and $p$,
 so $M$ stays bounded independently of $N$. Translate the support into a centered
 interval with a little room at the ends. Finally Steps 1 and 2 in the proof of
 Theorem~\ref{thm:exact}(ii) apply to this very pair. They remove any extra eigenvalues
@@ -1862,7 +1829,7 @@ inside the same interval. Hence $aM\le CN$ also for the exact prescription.
 \end{proof}
 
 For the pairs of Theorem~\ref{thm:control} with support in $[-\frac32,\frac32]$ and the eigenvalues
-$\{-8,3\}$ and $\{-8,3,20\}$, the approximate values $aM=5.9$ and $6.4$ give bounds about $32$ and $35$.
+$\{-8,3\}$ and $\{-8,3,20\}$, the approximate values $aM=5.6$ and $6.3$ give bounds about $26$ and $29$.
 The optimal asymptotic constant is open. For comparison, Korotyaev \cite[Section~6.1]{Ko} applies
 Jensen's formula to a count of determinant zeros as the radius grows for a fixed operator.
 Here the disc follows the size of the coefficients and we seek a bound uniform in the operator.
@@ -1875,7 +1842,7 @@ $b=\frac32$, which has the proved eigenvalue $\lambda_0=-19.5957\ldots$ at $s=36
 eigenvalues $\lambda_0+3(\{j\phi\}-\frac12)$, $j=0,\dots,N-1$, with the golden ratio $\phi$, so that neighbouring copies
 have eigenvalues far apart, and the fixed gap $\ell=1$. Then Newton's method in the $3N$ parameters $(s,t,u)$ of the
 copies converges in three or four steps for $N=2,4,8,16,32,64$, changes the parameters by at most $0.34$, and gives
-$M\le6.037$ and $N/(aM)$ between $0.095$ and $0.083$, compared with the slope $5.15$ in (i). With the gap $\ell=\frac12$ and
+$M\le6.037$ and $N/(aM)$ between $0.095$ and $0.083$, compared with the slope $4.3$ in (i). With the gap $\ell=\frac12$ and
 $N=16$, $32$, $N/(aM)=0.096$ and $0.095$. For Schr\"odinger operators the counterparts are the bounds of Bargmann \cite{Ba52} and
 Calogero \cite{Ca65} on the number of bound states; here the eigenvalues are embedded, and each costs two real conditions.
 
@@ -1883,10 +1850,9 @@ Calogero \cite{Ca65} on the number of bound states; here the eigenvalues are emb
 Proved above. The original estimates of 16--17 December 2026 were $2.80+14.3\,aM$ and
 $aM\le CN\log(N+1)$. The angular mean, the binary construction and the exact prescription
 with $aM\le CN$ were added on 19 December. These revisions need independent review.
-The script \texttt{check\_eigen\_tree.py} in \texttt{spectral/checks} checks the three
-angular means by quadrature and the bounds for the free equation and smooth bumps.
-At $128$ bits, ball arithmetic verifies the cone inequality and encloses the slope
-between $5.1421317796$ and $5.1421317797$. It checks the arrangement for
+On 27 December (\#315) the modified jet removed $q_{1,x}$ from $M$ and lowered the slope from $5.15$ to $4.5$ (the earlier proof is in notes/draft-history.md), and the vanishing determinant of the Hermitian part (Codex, \#317) lowered it to $4.3$. The best choice of $K,R,\rho$ in this argument gives about $4.28$.
+The script \texttt{check\_eigen\_count.py} in \texttt{spectral/checks} encloses the constants by ball arithmetic, tests the entries of $F$ on random matrices, and tests both bounds for $n$ and
+the number of its zeros on examples, two of them with rapidly oscillating $q_1$. The script \texttt{check\_eigen\_tree.py} concerns (ii). It checks the arrangement for
 $2\le N\le1024$. For $N=3,4,8$ equally spaced energies in
 $[-19.5957893-0.6,-19.5957893+0.6]$ it uses the alternating split, free lengths $1.25h$
 and simultaneous Newton iteration on all copies. Integrating again from both ends by
@@ -1896,9 +1862,7 @@ outer circle and one around each target. At each join the relative error from th
 product of child entries with the free factor is below one on these samples.
 This tests the arrangement and matching,
 not the uniform constants in the induction, the absence of extra eigenvalues or
-their removal. The script \texttt{check\_eigen\_count.py} tests the earlier, weaker
-maximum estimate and counts zeros on examples, including the two pairs from
-\texttt{check\_control.py}. Priority for the two bounds and the prescription is open.
+their removal. Priority for the two bounds and the prescription is open.
 
 The fixed-gap experiments of 17 December use \texttt{check\_eigen\_gluing.py}
 in \texttt{spectral/checks}, with the copies of the paragraph after the proof. (A) At the certified $\lambda_0$, $|D/\beta|=4.5\cdot10^{-9}$ and
@@ -2018,29 +1982,36 @@ operators with $V\in L^2$); their content is as stated in the papers that cite t
 \end{status}
 
 \section*{Acknowledgments}
-This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
 
 \begin{thebibliography}{99}
+\bibitem{AHM11} S. Agmon, I. Herbst, and S. Maad Sasane, \emph{Persistence of embedded eigenvalues}, arXiv:1008.2099v2 (2011).
 \bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, Stud. Appl. Math. \textbf{154} (2025), no.~6, e70057. arXiv:2412.10971.
 \bibitem{ATU} T. Aktosun, I. Toledo, and M. Unlu, \emph{Inverse scattering problem for the third-order equation on the line}, Inverse Problems \textbf{41} (2025), 125008. arXiv:2506.09346.
 \bibitem{Ba52} V. Bargmann, \emph{On the number of bound states in a central field of force}, Proc. Nat. Acad. Sci. U.S.A. \textbf{38} (1952), 961--966.
+\bibitem{BDT} R. Beals, P. Deift and C. Tomei, \emph{Direct and Inverse Scattering on the Line}, Mathematical Surveys and Monographs \textbf{28}, American Mathematical Society, 1988.
 \bibitem{Be85} R. Beals, \emph{The inverse problem for ordinary differential operators on the line}, Amer. J. Math. \textbf{107} (1985), 281--366. doi:10.2307/2374417.
 \bibitem{BH} H. Behncke and D. B. Hinton, \emph{Eigenfunctions, deficiency indices and spectra of odd-order differential operators}, Proc. London Math. Soc. (3) \textbf{97} (2008), no.~2, 425--449. doi:10.1112/plms/pdn002.
 \bibitem{BH11} H. Behncke and D. Hinton, \emph{Spectral theory of Hamiltonian systems with almost constant coefficients}, J. Differential Equations \textbf{250} (2011), 1408--1426. doi:10.1016/j.jde.2010.10.014.
 \bibitem{BK62} M. Sh. Birman and M. G. Krein, \emph{On the theory of wave operators and scattering operators}, Dokl. Akad. Nauk SSSR \textbf{144} (1962), 475--478; English transl.: Soviet Math. Dokl. \textbf{3} (1962), 740--744.
 \bibitem{BF60} V. S. Buslaev and L. D. Faddeev, \emph{Formulas for traces for a singular Sturm--Liouville differential operator}, Dokl. Akad. Nauk SSSR \textbf{132} (1960), 13--16; English transl.: Soviet Math. Dokl. \textbf{1} (1960), 451--454.
 \bibitem{Ca65} F. Calogero, \emph{Upper and lower limits for the number of bound states in a given central potential}, Comm. Math. Phys. \textbf{1} (1965), 80--88.
-\bibitem{Ca80} P. J. Caudrey, \emph{The inverse problem for the third order equation $u_{xxx}+q(x)u_x+r(x)u=-i\zeta^3u$}, Phys. Lett. A \textbf{79} (1980), 264--268. doi:10.1016/0375-9601(80)90343-6.
 \bibitem{CL} C. Charlier and J. Lenells, \emph{The ``good'' Boussinesq equation: a Riemann--Hilbert approach}, preprint, 2020. arXiv:2003.02777.
 \bibitem{CL23} C. Charlier and J. Lenells, \emph{Direct and inverse scattering for the Boussinesq equation with solitons}, preprint, 2023. arXiv:2302.14593.
 \bibitem{CL55} E. A. Coddington and N. Levinson, \emph{Theory of Ordinary Differential Equations}, McGraw-Hill, New York, 1955.
-\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
-\bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
 \bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
-\bibitem{PartIII} R. Dickson, \emph{The Boussinesq Lax operator. III. Ergodic coefficients and the density of states}, draft, 2026.
 \bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
 \bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
+\bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{GH94} F. Gesztesy and H. Holden, \emph{Trace formulas and conservation laws for nonlinear evolution equations}, Rev. Math. Phys. \textbf{6} (1994), 51--95; Errata, ibid. 673.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{JK} V. Jurdjevic and I. Kupka, \emph{Control systems on semi-simple Lie groups and their homogeneous spaces}, Ann. Inst. Fourier (Grenoble) \textbf{31} (1981), no. 4, 151--179.
@@ -2052,11 +2023,10 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{vNW} J. von Neumann and E. Wigner, \emph{\"Uber merkw\"urdige diskrete Eigenwerte}, Phys. Z. \textbf{30} (1929), 465--467.
 \bibitem{OY} J. \"Ostensson and D. R. Yafaev, \emph{A trace formula for differential operators of arbitrary order}, in: A Panorama of Modern Operator Theory and Related Topics, Oper. Theory Adv. Appl. \textbf{218}, Birkh\"auser, Basel, 2012, 541--570. arXiv:1104.5439.
 \bibitem{Pa} V. G. Papanicolaou, \emph{Examples of fourth-order scattering-type operators with embedded eigenvalues in their continuous spectra}, preprint, 2021. arXiv:2110.00739.
-\bibitem{Si} B. Simon, \emph{Trace Ideals and Their Applications}, 2nd ed., Math. Surveys Monogr. \textbf{120}, Amer. Math. Soc., Providence, 2005.
 \bibitem{ZF71} V. E. Zakharov and L. D. Faddeev, \emph{Korteweg--de Vries equation: a completely integrable Hamiltonian system}, Funct. Anal. Appl. \textbf{5} (1971), 280--287.
 \bibitem{Zo24} V. A. Zolotarev, \emph{Inverse scattering problem for a third-order operator with local potential}, J. Differential Equations \textbf{379} (2024), 207--257. arXiv:2306.02274.
 \bibitem{Zo25} V. A. Zolotarev, \emph{Inverse scattering problem for third order differential operators on the whole axis}, J. Math. Anal. Appl. \textbf{546} (2025), no.~2, 129331. arXiv:2406.07947.
-\bibitem{Zo25b} V. A. Zolotarev, \emph{Inverse scattering problem for a third-order differential operator with double potential}, preprint, 2025. arXiv:2511.01516.
+\bibitem{Zo25b} V. A. Zolotarev, \emph{Inverse scattering problem for a third-order differential operator with double potential}, J. Differential Equations \textbf{477} (2026), 114571. Numbering as in arXiv:2511.01516v1.
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,50 @@
+% bsq_7_odd_order.tex Theorem 4.17 thm:zeroslope
+Let $m=2r\ge2$ and $H=iL_{m+1}$ as in \eqref{eq:sympower}, for any smooth ergodic $Q$ with the uniform bounds of this section and $S=-\partial^2-Q\ge0$. Let $G(x)\in(0,\infty]$ be the diagonal of the Green's function of $S$ at zero energy, the increasing limit of the diagonals for Dirichlet conditions on expanding intervals. Then
+\[
+ \lim_{h\downarrow0}\frac{\nu((-h,h))}{2h}=\frac{\mathbb E\,G(0)^m}{2\pi(r!)^2}\in(0,\infty].
+\]
+If the Lyapunov exponent $\gamma_S$ of $S$ at zero is positive, the limit is at least $\bigl(2\pi(r!)^2(2\gamma_S)^m\bigr)^{-1}$, with equality if and only if $Q$ is constant.
+
+Let $N=m+1$, and let $n(X,s)$ be the number of singular values of $X$ above $s$. Constants $C$ depend only on $m$ and the bounds for $Q$.
+
+\emph{Step 1. Finite intervals.} On an interval $I$ of length $L$ let $B_I$ be the solution operator of $L_Nu=f$ with zero jet at the left end, and let $X$ differ from $B_I$ by an operator into the zero solutions. We claim
+\begin{equation}\label{eq:slopecount}
+ |L\nu((-h,h))-\mathbb E\,n(X,1/h)|\le C .
+\end{equation}
+The rank of $X-B_I$ is at most $N$, so take $X=B_I$. Let $H_I$ be the realization of $H$ whose functions have zero jets of orders below $r$ at both ends and equal derivatives of order $r$ there. By Lemma~\ref{lem:odd}(ii) it is self-adjoint. Both the number of eigenvalues of $H_I$ in $(-h,h)$ and $n(B_I,1/h)$ are the largest dimension of a space of functions
+in the respective domain with $\|L_Nu\|<h\|u\|$ for $u\ne0$. Each domain contains the functions with zero jets at both ends with codimension $N$. So the two numbers differ by at most $N$. Cut $[0,kL]$ into $k$ translates of $I$. The operator $B$ on $[0,kL]$ differs from the sum of those on the pieces by rank at most $kN$. Hence the expected counts are
+additive up to $CkN$. Finally the resolvent of $H_{[0,kL]}$ and the compressed resolvent of $H$ at a nonreal point $\zeta$ differ by rank at most $N$ and norm at most $2/|\operatorname{Im}\zeta|$. So the expected eigenvalue counts per unit length tend to $\nu$, which has no atoms by Theorem~\ref{thm:prescribed}(iii). Divide by $k$ and let $k\to\infty$.
+
+\emph{Step 2. The rescaled kernel.} Let $G$ be finite. The left and right Dirichlet solutions normalized to one at the origin have initial slopes decreasing and increasing respectively under exhaustion, by Wronskian comparison. Their limiting difference is $1/G(0)>0$. After constant rescaling they converge to positive solutions $y_\pm$ on the line with Wronskian of modulus one, $G=y_+y_-$, and $(\log z)_x=1/G$ for $z=y_+/y_-$. The derivation of \eqref{eq:prescribedkernel} holds with $W^2=F=G^m$, and
+$|E(x,t)|\le C\exp(-|\int_t^xG^{-1}|)$. The kernel $K_I$ there is an admissible $X$ in \eqref{eq:slopecount}. For $0<M\le\infty$ multiply $K_I$ on both sides by $(\min(F,M)/F)^{1/2}$. The singular values do not increase. In the variable $s$ with $ds=\min(F,M)\,dx$, and with $T=\int_I\min(F,M)\,dx$, the result is unitarily equivalent to
+\[
+ a_rV_T+R,\qquad V_Tu(s)=\int_0^su\,dt\ \text{ on }L^2(0,T),\qquad |a_r|=(r!)^{-2},
+\]
+where $R$ is the part from $E$. The singular values of $V_T$ are $T/(\pi(j-\frac12))$, $j\ge1$. Put $L=A/h$ with $A$ fixed. If $h\|R\|_{\mathrm{HS}}$ is small, then $n(a_rV_T+R,1/h)$ is $|a_r|hT/\pi$ up to a factor close to one and an error of at most one.
+
+\emph{Step 3. Upper bound.} Let $\mu=\mathbb E\,G(0)^m<\infty$ and $M=\infty$. Then $T/L\to\mu$ almost surely. Cut $I$ into $k$ equal windows. By the ergodic theorem each has $F$-mass $(\mu+o(1))L/k$ and $\int G^{-1}\to\infty$. Pairs in equal or adjacent windows contribute at most $CL^2/k$ to $\|R\|^2_{\mathrm{HS}}$, the others $o(L^2)$. So $h\|R\|_{\mathrm{HS}}\to0$ almost surely.
+To pass to expectations, cut $I$ into at most $1+hT/c$ pieces of $F$-mass at most $c/h$. For small $c$ the diagonal pieces of $K_I$ have norm below $1/h$, and the rest has rank at most $N$ for each piece. So $n(K_I,1/h)\le N(1+hT/c)$, and the averages $T/L$ are uniformly integrable. By \eqref{eq:slopecount}
+\[
+ \limsup_{h\downarrow0}\frac{\nu((-h,h))}{2h}\le\frac{|a_r|\mu}{2\pi}+\frac CA ,
+\]
+and $A$ is arbitrary.
+
+\emph{Step 4. Lower bound, for every $S\ge0$.} Fix $\varepsilon\in(0,1)$, put $\kappa=\varepsilon h$, and mark by $\kappa$ the objects for $Q-\kappa$, that is for $S+\kappa$. First,
+\begin{equation}\label{eq:slopeshift}
+ \nu\bigl((-(1+C\varepsilon)h,(1+C\varepsilon)h)\bigr)\ge\nu_\kappa((-h,h))\qquad(0<h\le1).
+\end{equation}
+Indeed $H_I$ and $H_{I,\kappa}$ have the same domain. Their difference is a differential operator of order at most $m-1$ with coefficients $O(\kappa)$. On the spectral subspace of $H_{I,\kappa}$ for $(-h,h)$ these derivatives are bounded in norm by $C\|u\|$, uniformly for $L\ge1$. Indeed partition into pieces of lengths in $[1,2]$, apply Sobolev interpolation on each, and absorb the lower derivatives into the leading one using the equation. So $\|H_Iu\|\le(1+C\varepsilon)h\|u\|$ there. Compare dimensions, enlarge $C$ and let $L\to\infty$.
+
+Second, $\mathbb E\,G_\kappa(0)=o(1/\kappa)$ as $\kappa\downarrow0$. For this mean is $\int(t+\kappa)^{-1}d\nu_S(t)$ with the density of states $\nu_S$ of $S$, and $\nu_S$ has no atom at zero: the projection onto $\ker S$ has rank at most one, and by stationarity its diagonal has mean zero.
+
+Now use Step~2 for $S+\kappa$, $M<\infty$, $L=A/h$ and $k$ equal windows. Pairs in equal or adjacent windows contribute at most $CM^2L^2/k$ to $\|R\|^2_{\mathrm{HS}}$. Put $b_\kappa=(\kappa\mathbb EG_\kappa(0))^{1/2}$. By Markov's inequality $\int_I G_\kappa dx\le L b_\kappa/\kappa$ except on an event of probability at most $b_\kappa$. Then every window $w$ has
+\[
+ \int_w\frac{dx}{G_\kappa}\ge\frac{(L/k)^2}{\int_wG_\kappa dx}\ge\frac{L\kappa}{k^2 b_\kappa}=\frac{A\varepsilon}{k^2 b_\kappa}\longrightarrow\infty .
+\]
+Thus $h\|R\|_{\mathrm{HS}}\to0$ in probability by taking $h\downarrow0$ at fixed $k$ and then $k\to\infty$. For $\kappa\le\kappa_0$ we have $G_\kappa\ge G_{\kappa_0}$, so $T\ge\int_I\min(G_{\kappa_0}^m,M)\,dx$. The latter average after division by $L$ converges almost surely and is bounded by $M$, so discarding the exceptional events costs $o(1)$ in its expectation. Step~2, \eqref{eq:slopecount} and \eqref{eq:slopeshift} now give
+\[
+ (1+C\varepsilon)\liminf_{h\downarrow0}\frac{\nu((-h,h))}{2h}\ge\frac{|a_r|}{2\pi}\,\mathbb E\min(G_{\kappa_0}(0)^m,M)-\frac CA .
+\]
+Let $A\to\infty$, $\varepsilon\to0$, $\kappa_0\to0$ and $M\to\infty$. Since $G_{\kappa_0}\uparrow G$, this is the lower bound, finite or not.
+
+\emph{The exponent.} If $G=\infty$ there is nothing to prove. Otherwise the logarithmic derivatives of the positive solutions are bounded by comparison with $y''=\|Q\|_\infty y$. Thus $(\log G)'$ is bounded and stationary. By the ergodic theorem $x^{-1}\log G(x)$ has an almost sure limit, zero since stationarity of $\log G$ gives convergence in probability to zero. Now $y_\pm=(Gz^{\pm1})^{1/2}$ have the rates $\pm\frac12\mathbb E\,G^{-1}$. Hence $2\gamma_S=\mathbb E\,G(0)^{-1}$. Jensen's inequality for $t^{-m}$ gives the bound, with equality only if $G$ is constant. Then $S y_\pm=0$ gives $Q=-1/(4G^2)$.

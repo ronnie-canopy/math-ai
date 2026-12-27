@@ -1,0 +1,67 @@
+% bsq_7_odd_order.tex Theorem 3.11 thm:weightedwindows
+Suppose $\mathbb P\{G_{[0,b]}(0)>0\}>0$ for some $b>0$. Almost surely the pairs form a self-adjoint relation.
+For almost every real $E$ its operator part has absolutely continuous multiplicity $n-2r(E)$, where $r$ counts the positive Lyapunov exponents of this transfer.
+Both boundary radicals have dimension $r(E)$.
+
+Call an interval observing if $G_I(0)>0$. This is equivalent to $G_I(z)>0$ for any $z$, since a solution annihilated by $W_\omega$ solves the same equation for all $z$.
+By ergodicity, observing intervals of length $b$ occur arbitrarily far in both directions. We can require on these intervals a uniform lower bound for the Gramian based at the left endpoint at zero energy and an upper bound for $\int_I(\|R_\omega\|+\|W_\omega\|)$, by restricting to an event of positive probability.
+
+\emph{The relation.} On each such interval $[a,a+b]$, variation of constants at zero gives
+\[
+ |y(a)|\le C(\|y\|_{W,I}+\|f\|_{W,I}).
+\]
+Indeed the inhomogeneous term is bounded in supremum norm by $C\int_I|W_\omega f|\le C'\|f\|_{W,I}$ and the homogeneous term controls the initial data.
+This gives uniqueness of the representative for a pair and closedness by local uniform convergence of representatives of graph Cauchy sequences.
+Integration by parts between these endpoints gives symmetry, since both boundary terms tend to zero.
+
+For $z=E+i\varepsilon$, $\varepsilon>0$, the flux $B(y,y)=y^*Jy$ has derivative $2\varepsilon y^*W_\omega y$ on solutions.
+The left and right square integrable spaces $V,N$ are strictly positive and negative by the endpoint estimate and observation.
+They have dimensions $p,q$: transport a positive $p$-plane from $-L$ to zero and take a subsequential limit. On each fixed left interval ending at zero the weighted mass of a solution in the limit is at most $B(y(0),y(0))/(2\varepsilon)$.
+Use a negative plane from $L$ for the other end. Below the axis the signs interchange.
+Thus for compactly supported forcing the Green kernel of Theorem~\ref{thm:systemlimits}, integrated against $W_\omega f$, gives a solution square integrable at both ends.
+Symmetry gives the inverse bound $1/|\operatorname{Im}z|$, so closedness gives surjectivity of the shifted relation in both half-planes and hence self-adjointness.
+Indeed a pair in the adjoint can be matched at one shift, and the difference vanishes by surjectivity at the conjugate shift.
+Splitting off the closed space of $f$ paired with zero gives a self-adjoint operator on its orthogonal complement, with the resolvent extended by zero on the multivalued space.
+
+The transported planes above converge since every limit is the same. In graph coordinates for the positive and negative parts of $J$ they are bounded holomorphic contractions, so the limits are holomorphic by normal families. The right space below the axis is $N^{\perp_J}$ by the constant pairing.
+The boundary determinant argument of Theorem~\ref{thm:systemlimits} therefore applies, with $U=N^{\perp_J}$.
+The same density calculation gives
+\[
+ N_{\rm ac}=\operatorname{rank}\mathcal K=n-\dim V_0-\dim U_0 .
+\]
+Coordinate tests on bounded intervals are total. Their transforms $\int\Phi(x,E)^*W_\omega f\,dx$ span $\C^n$ by observation. The extended resolvent automatically projects the tests onto the operator part.
+
+\emph{Growth on blocks.} The integrable bound for the log norms of the transfer and its inverse on a unit interval is now
+$\|J^{-1}\|\int_0^1(\|R_\omega\|+|z|\|W_\omega\|)$. Thus the Lyapunov exponents exist by Kingman's theorem, and their partial sums are $T_j(z)=\lim_{x\to\infty}\frac1x\mathbb E\log\|\wedge^j\Phi(x,z)\|$.
+At a fixed length the expectation is subharmonic by analyticity, and at lengths $2^m$ the normalized expectations decrease by submultiplicativity and stationarity. So $T_j$ is subharmonic on the
+whole plane, including the axis, as in Proposition~III.\ref{III-prop:thouless}(i) and \cite[Lemma~6.1]{KS88}. Its lower bound is
+$T_j\ge\frac jnT_n=\frac jn\operatorname{Im}z\,\mathbb E\operatorname{tr}(J^{-1}W)$.
+At real energy $\Phi^*J\Phi=J$, so $\Phi^{-1}=J^{-1}\Phi^*J$ and $\gamma_j=-\gamma_{n+1-j}$. The $r$-dimensional space of solutions decaying exponentially at $-\infty$
+is isotropic, since $B$ is constant on it. So $r\le\min(p,q)$ and $T_r=T_p=T_{n-r}$.
+Fix $z$ above the axis. On a positive probability set $G_{[0,b]}(z)\ge cI_n$ for some $c>0$.
+Along a typical orbit disjoint such intervals occur with positive lower frequency by the ergodic theorem (select one start in each occupied alternate block of length $b$, taking the more numerous parity).
+Each multiplies positive flux by at least $1+2\varepsilon c/\|J\|$, and flux never decreases. For negative flux moving backward use the reversed intervals and a lower bound for the backward Gramian.
+Thus all vectors in $V$ grow exponentially forward and all in $N$ grow exponentially backward. The two-sided Oseledets splitting has at least $p$ positive and $q$ negative exponents by dimension.
+Its negative space lies in $N$ by exponential decay and subexponential growth of the unit integrals of $\|W_\omega\|$ by integrability. Likewise its positive space is $V$.
+
+Fix a block length $m>0$. On $V$ measure length by positive flux to the power $1/2$. Let $a$ be the logarithm of the product of the smallest $p-r$ singular values of transfer over $[0,m]$ in these norms, $r=r(E)$.
+Then $a\ge0$ and
+\[
+ \mathbb E a\le m(T_p(z)-T_r(z)).
+\]
+Indeed the minimum volume gains multiply as a lower bound under composition. At integer multiples of $m$ the terminal flux norm is bounded above by a constant times Euclidean length. The minimum Euclidean volume growth rate on $V$ per unit time is $T_p-T_r$ by the splitting.
+Apply Birkhoff to truncations of $a$ for the time-$m$ map and integrate the resulting bound. This needs neither ergodicity of that map nor an integrable inverse flux norm.
+On $N$ use negative flux in absolute value and the backward block $[-m,0]$. For the smallest $q-r$ singular values the bound is $m(T_p-T_{n-r})$.
+
+By Lemma~\ref{lem:sublip} both bounds are $O_E(m\varepsilon)$ almost everywhere. For each positive integer $m$, Fatou along $\varepsilon=1/k$ thus gives a subsequence with $a=O(\varepsilon)$ almost surely, and likewise on the right.
+Choose $m$ large enough that both blocks observe. For $p>r$, in a flux orthonormal frame $Y$ of $V$ the squared singular values are the eigenvalues of
+\[
+ I_p+2\varepsilon Y^*G_{[0,m]}(z)Y .
+\]
+Since the Gramian stays bounded below at $E$, $Y$ is uniformly bounded on the span of the first $p-r$ eigenvectors in increasing order along the subsequence. So $B(v,v)\ge c'|v|^2$ on a $(p-r)$-dimensional subspace of $V$, with $c'>0$ fixed.
+A limit of these subspaces meets $V_0$ only in zero, which gives $\dim V_0\le r$. The backward calculation gives $\dim U_0\le r$ since $N$ and $N^{\perp_J}$ have the same radical. Bounds with $p=r$ or $q=r$ are automatic.
+
+\emph{Upper bound.} At almost every real $E$ the boundary density of the translate $T_x\omega$ is $\Phi(x,E)\mathcal K\Phi(x,E)^*$, and
+$\operatorname{tr}\mathcal K$ is finite almost surely. So it is at most some constant $C$ with positive probability, and by the ergodic theorem
+$\|\Phi(x,E)\mathcal K^{1/2}\|^2\le C$ at arbitrarily large $x$ in both directions. The exponents at both ends exist, hence are at most zero on the range of
+$\mathcal K$. That range lies in the space of dimension $n-2r$ where both vanish, giving equality and both radical dimensions.

@@ -1,4 +1,4 @@
-"""Paper 0, Theorem 10.9 and Corollary 10.10. Real boundaries of amoeba holes.
+"""Paper 0R (bsq_0r_real_curves), Theorem 4.3 and Corollary 4.4. Real boundaries of amoeba holes.
 
 Exact checks of the phase and Hessian bounds and of the two-monomial comparisons
 at every interior vertex of the patchwork, n=1,...,10, t=2^(-128). Qhull only

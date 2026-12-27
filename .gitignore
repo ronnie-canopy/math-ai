@@ -18,6 +18,7 @@ tools/_build/
 
 # Dickson, Gesztesy, Unterkofler, Math. Nachr. 198 (1999), from Karl Unterkofler's homepage (Wiley copyright)
 MN1999_DGUb.pdf
+Green Function for Periodic Band Operators.pdf
 spectral/checks/xi_grid_*.npy
 
 # old copies without status notes (no longer made: every PDF omits them since 2026-12-19)
@@ -31,3 +32,4 @@ literature/
 
 # Lean build products and Mathlib cache
 lean/.lake/
+lean/upstream/.lake/

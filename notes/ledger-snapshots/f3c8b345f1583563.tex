@@ -1,0 +1,26 @@
+% bsq_4_scattering_embedded.tex Theorem 2.7 thm:positivecontrol
+With $p=0$ and $0\le q_1\in C_c^\infty((-a,a))$, $a>0$, the possible point spectra are exactly the finite symmetric subsets of $\R\setminus\{0\}$. One can simultaneously prescribe transfers in $G$ at any finite set of positive energies subject only to the condition of Theorem~\ref{thm:exact}(iv), and an arbitrary transfer in $G_{\R}$ at zero.
+
+Necessity follows from Proposition~\ref{prop:cs} and the real transfer path at zero. Include all positive targets in the prescribed list, choosing compatible matrices as in Theorem~\ref{thm:control}(ii), and include zero. Use the notation of that theorem with the product of the positive-energy factors and $G_{\R}$ at zero.
+
+\emph{Reversing the pulse.} In Step 1 of that proof restrict the controls to $q_1\ge0$, $p=0$. Then $-\hat{\mathsf X}\in L$. To get its opposite let $c=2\pi^2$, $D=\operatorname{diag}(\delta,1,\delta^{-1})$, and take $q_1=2c/\delta^2$ for time $\delta-s\delta^2/c$, $s>0$ fixed. The endpoint at $\lambda$ is
+\[
+ D\exp\bigl((1-s\delta/c)(\mathsf E-c\mathsf X-\delta^3\lambda\mathsf Y)\bigr)D^{-1}.
+\]
+Omitting the last term costs $O(\delta)$ after conjugation. Since $\mathsf E-c\mathsf X$ has eigenvalues $0,\pm2\pi i$, the remaining expression is $\exp(s\mathsf X-s\delta^2\mathsf E/c)$. Thus $\hat{\mathsf X}\in\mathfrak l$.
+
+The argument using \eqref{eq:limit} now gives $\hat{\mathsf H},\hat{\mathsf E}\in\mathfrak l$ and $-\Lambda\mathsf Y\in L$ exactly as before. For large $d$ the element $\hat{\mathsf E}-d\hat{\mathsf X}-\Lambda\mathsf Y$ of $L$ has distinct imaginary eigenvalues in each factor, since $k^3-2dk=\lambda$ has three distinct real roots. Its exponential group has compact closure. Recurrence as in Step 1 puts its negative in $L$, giving $\Lambda\mathsf Y\in\mathfrak l$.
+
+\emph{Separating the energies.} Write $Y_j=(\operatorname{ad}\mathsf E)^j\mathsf Y$. Since $[Y_0,Y_3]=3\mathsf X$, we get $\Lambda^2\mathsf X$ and then $\Lambda^2\mathsf H$ by bracketing with $\hat{\mathsf E}$. Bracketing repeatedly with $\Lambda^2\mathsf H$ gives all even powers on $\mathsf X$ and odd powers on $\mathsf Y$. Brackets with $\hat{\mathsf E}$ supply the real triple and the five $Y_j$ of fact (1). Interpolation in $\lambda^2$ separates the factors, giving the full algebra at positive energies and the real triple at zero, the entire Lie algebra of $G_{\R}$. This proves Step 1.
+
+Steps 2 and 3 apply using only $\hat{\mathsf X}$, since the real factor also has simple Lie algebra. In Step 2 approximate by smooth nonnegative controls strictly positive near the finitely many interior times giving the basis, shifting those times slightly if necessary. Use variations supported there so that both signs of small variations are allowed. In Step 3 use nonnegative smooth approximation. Thus the prescribed transfers are attained with an onto derivative on variations supported where $q_1>0$.
+
+\emph{Removing extra pairs.} Reserve a free interval at the right end by absorbing its known transfer into the target matrices. Variations in the positive region provide a fixed linear right inverse to the derivative at the prescribed list. Hence any smooth variation in the free interval can be compensated there by the implicit function theorem to keep that list fixed. The derivative of the compensation depends linearly only on the first variations of the prescribed transfers.
+
+For an unwanted positive eigenvalue $\mu$ put $k=\mu^{1/3}$, $d=-\bar\zeta$ at $\mu$. The incoming solution on the free interval is a multiple of $e^{dx}$. The first variation of $\alpha/\beta$ there in direction $h$, before compensation, is a nonzero multiple of
+\[
+ \int h(x)e^{(d-ik)x}\,dx .
+\]
+Indeed the $e(ik)$ coefficient of $\mathsf X e(d)$ is $(ik+d)/(3(ik)^2)\ne0$. The prescribed transfer variations involve only moments against polynomials at zero and exponentials of differences of free roots at the other energies, by the derivative formula of Step 2. All nonzero differences at $\lambda>0$ have modulus $\sqrt3\,\lambda^{1/3}$. Thus neither $d-ik$ nor its conjugate occurs on that list. Independence of exponential polynomials implies that even on the kernel of those moments the displayed integral ranges over $\C$ for real signed $h$.
+
+Consequently the compensated derivative of $\gamma(\mu)$ has rank at least two. For each extra positive eigenvalue the directions mapping into the line of $\partial_\lambda\gamma(\mu)$ form a proper subspace. One nonnegative $h$ avoids all these finitely many subspaces: nonnegative test functions span the test space, so take a positive combination of finitely many witnesses outside the respective subspaces, avoiding the resulting proper linear conditions. Use only positive perturbation parameters. The compensation preserves nonnegativity by its compact support in the positive region. Step 2 of Theorem~\ref{thm:exact}(ii) and the fixed threshold argument of (iv) now exclude all extra positive eigenvalues. Conjugation handles the negative ones.

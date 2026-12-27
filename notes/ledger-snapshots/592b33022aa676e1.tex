@@ -1,0 +1,36 @@
+% bsq_0_green_jacobi_inversion.tex Proposition 12.6 prop:tracegreen
+\begin{enumerate}
+\item[(i)] For every $A\in\mathcal A$, $(J_A)_{1p}=\sum_jA(P_j)f_j$.
+If $A$ takes one value $c$ at the points over $z$ other than $P_j$, then
+$(J_A)_{1p}=(A(P_j)-c)f_j$.
+\item[(ii)] $f_j=\sum_i(J_{h_i})_{1p}\,h_i^\vee(P_j)$.
+\item[(iii)] If $\mathcal A=\C[L_p,P_m]$ and $h_i=P_m^{i-1}$, then
+$h_{i+1}^\vee=b_i(y)/\cF_y$, where $\cF(z,Y)-\cF(z,y)=(Y-y)\sum_ib_i(y)Y^i$,
+and (ii) is \eqref{eq:green}.
+\item[(iv)] If the affine curve with coordinate ring $\mathcal A$ is
+nonsingular, the differential equal to $f_j\,dz$ on the sheet of $P_j$ is
+regular at every finite point.
+\end{enumerate}
+
+(i) $J_A=\sum_jA(P_j)\Pi_j$ with the projectors of the proof of
+Theorem~\ref{thm:green}, whose $(1,p)$ entries are $f_j$ and add up to zero.
+(ii) If $\sum_ic_ih_i$, $c_i\in\C(z)$, had $J=0$, it would annihilate
+$\ker(L_p-z)$ for all $z$, hence vanish, as in the proof of
+Theorem~\ref{thm:wronsk}. So $\mathcal A\otimes\overline{\C(z)}$ is a
+$p$-dimensional algebra of commuting matrices, diagonal in the joint
+eigenbasis, hence the algebra of all diagonal matrices. Its characters are
+the $P_j$, and $\operatorname{Tr}B=\sum_jB(P_j)$. Let $\phi$ be the element
+with $\phi(P_j)=f_j$. By (i), $\operatorname{Tr}(h_k\phi)=(J_{h_k})_{1p}$,
+and $\phi=\sum_i\operatorname{Tr}(h_i\phi)h_i^\vee$.
+(iii) By Lagrange interpolation
+$Y^k=\sum_jy_j^k\cF(z,Y)/((Y-y_j)\cF_y(z,y_j))$ for $k<p$; the coefficient of
+$Y^i$ gives $\operatorname{Tr}(y^kb_i(y)/\cF_y)=\delta_{ik}$. Put $Y=J$:
+since $\cF(z,J)=0$, $\sum_ib_i(y)J^i=\adj(y-J)$.
+(iv) Suppose $f\,dz$ has a pole of order $k\ge1$ at a finite point $Q$
+over $z_0$. The coordinate ring of a nonsingular affine curve is a Dedekind
+domain, so some $B\in\mathcal A$ vanishes to order $k-1$ at $Q$ and to high
+order at the other points over $z_0$. Then $Bf\,dz$ has a simple pole at $Q$
+and is regular at the other points over $z_0$. Its trace
+$\sum_jB(P_j)f_j\,dz=(J_B)_{1p}\,dz$ is polynomial in $z$ by (i), but has
+residue at $z_0$ equal to the sum of the residues over $z_0$, which is not
+zero.

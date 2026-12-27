@@ -1,0 +1,57 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 2.14 thm:infiniteintervals
+Let $J_1,J_2,\dots$ be infinitely many bounded open intervals with disjoint closures, and $D_k=\sup_{t\in J_k}\operatorname{dist}(t,J_1)$. Suppose that
+\[
+ \sum_{k\ge2}D_k^{1/2}\log\bigl(e+|J_k|^{-1}\bigr)<\infty .
+\]
+There is a real pair $(q_1,p)$, smooth and bounded with all derivatives, for which the spectrum of $H$ has multiplicity three almost everywhere on $J=\bigcup J_k$ and one almost everywhere outside. It is purely absolutely
+continuous.
+
+\emph{The curves.} Let $\mathcal K_N$ be the curve of Theorem~\ref{thm:intervals} for $J_1\cup\dots\cup J_N$ whose only zigzag lies over $J_1$. For $N=1$ it is $\lambda=w^3-cw+d$ with real $c>0$ and $d$, and $\mathcal K_1^+=\{\operatorname{Im}w<0\}$. By the
+gluing rule the sheet $1$ is glued to the sheet $2$ over all gaps on the left of $J_1$ and to the sheet $3$ over those on the right. So $\mathcal K_N^+$ is the lower half plane without $N-1$ closed arcs (slits), one over each of $J_2,\dots,J_N$, on which $\lambda$ is real. Let
+$\mathcal K_\infty$ be the closed lower half plane without all slits and without the two critical points $w_\pm$ of $\lambda$, which lie over the ends of $J_1$ and are the only points where slits accumulate. Let $P_0\in\mathcal K_\infty$ be the point over $i$ on the sheet~$1$.
+
+\emph{Harmonic measure.} For $P\in\mathcal K_N^+$ let $h_P$ be the density with respect to $|d\lambda|$ of the harmonic measure of $\mathcal K_N^+$ on its boundary, on each side of a slit separately. We claim that
+\begin{equation}\label{eq:entropy}
+ \int h_P\,\log\bigl((1+\lambda^2)h_P\bigr)\,|d\lambda|\le C+\log^+\frac1{|\operatorname{Im}w(P)|},
+\end{equation}
+where $C$ depends on a compact subset of $\mathcal K_\infty$ that contains $P$, but not on $N$. The Green function $g_N$ of $\mathcal K_N^+$ with pole $P$ is at most that of the half plane, and $h_P$ is its normal derivative divided by $2\pi$. On the real $w$-axis this
+bounds the harmonic measure by the Poisson kernel, whose contribution to \eqref{eq:entropy} is of the claimed size, because $|d\lambda/dw|$ grows like $w^2$ and vanishes to first order at $w_\pm$. Away from the pole the Green function of the half plane is
+$O(|\operatorname{Im}w|)$, and near the ends of $J_1$ this is $O(\operatorname{dist}(\lambda,J_1)^{1/2})$. Let $k\ge2$, and let $B$ be the disc of radius $|J_k|$ about the centre of $J_k$. The sheets that meet along the slit over $J_k$ form a plane domain over $B$ without the $\overline{J_j}$, $j\le N$. There $g_N$,
+continued by zero over the $J_j$ with $j\ne k$, is subharmonic in $B\setminus\overline{J_k}$ and at most $CD_k^{1/2}$, since $|J_k|\le D_k$. This holds if $P$ is not over $B$ and $B$ does not reach beyond $J_1$, hence for all but finitely many $k$, because $D_k\to0$. Comparison with the harmonic function in $B\setminus\overline{J_k}$ that is $1$ on
+$\partial B$ and $0$ on $J_k=(a_k,b_k)$ gives $h_P\le CD_k^{1/2}\bigl((t-a_k)(b_k-t)\bigr)^{-1/2}$ on both sides of the slit. So its contribution to \eqref{eq:entropy} is at most $CD_k^{1/2}\log(e+|J_k|^{-1})$. For the finitely many other slits a smaller neighbourhood without $P$ gives a bounded contribution. This proves the claim.
+
+\emph{A bound independent of $N$.} Let $\mathcal P_N$ be the set $\mathcal P$ for $\mathcal K_N$, let $\theta\in\mathcal P_N$ and $\omega=\theta/d\lambda$, and write $\omega_1(\lambda)$ for $\omega$ on the sheet $1$ over $\C_+$. The sum of $\omega$ over a fibre is an entire function of $\lambda$ that is $O(\kappa^{-2})$, so it
+is zero. By the orientation of $\mathcal K_\R$ the values of $\omega$ at the real points over $J_1\cup\dots\cup J_N$ are $\ge0$ on the sheet $1$ and $\le0$ on the others, and over a gap $\omega\le0$ at the real point, while the values at the other two points are conjugate. Hence almost everywhere on $\R$ the sum of $|\omega|$ over the
+real points of the fibre is $2\operatorname{Re}\omega_1$. The singularities of $\omega_1$ on $\R$ are integrable, and $\omega_1\to0$ at infinity. So $\operatorname{Re}\omega_1$ is the Poisson integral of its boundary values, it is positive, and
+\[
+ \int_{\mathcal K_{N,\R}}\frac{|\theta|}{1+\lambda^2}=2\pi\operatorname{Re}\omega(P_0).
+\]
+Since $d\lambda$ has no zeros in $\mathcal K_N^+$, the function $\log|\omega|$ is subharmonic there. It has logarithmic singularities at boundary points and tends to $-\infty$ at $P_\infty$, so it is at most the integral of its boundary values. By Jensen's inequality for the harmonic measure,
+\[
+ \log|\omega(P)|\le\int h_P\log\frac{|\omega|}{(1+\lambda^2)h_P}\,|d\lambda|+\int h_P\log\bigl((1+\lambda^2)h_P\bigr)|d\lambda| .
+\]
+The first integral is at most $\log(2\pi\operatorname{Re}\omega(P_0))$, and the second is bounded by \eqref{eq:entropy}.
+Near a real point of $\mathcal K_\infty$ the function $\omega$ continues by reflection. An analytic function bounded by $C/|\operatorname{Im}w|$ in a disc is bounded by a multiple of $C$ in a smaller one, by the mean value inequality for its absolute value to the power $\frac12$. So on each compact subset of $\mathcal K_\infty$ we have $|\omega|\le C\operatorname{Re}\omega(P_0)$ with $C$ independent of $N$ and $\theta$.
+
+The numbers $\operatorname{Re}\omega(P_0)$ are bounded. Otherwise take $\theta_j\in\mathcal P_{N_j}$ for which they tend to infinity, and divide by them. By the bound, and by the maximum principle for $\kappa^2\omega$ outside a large circle, a subsequence converges locally uniformly on $\mathcal K_\infty$ and near $P_\infty$, where $\omega=-\frac13\kappa^{-2}(1+O(\kappa^{-2}))$ before the division. The limit
+satisfies $\omega=O(\kappa^{-4})$, hence $\omega_1(iT)=O(T^{-4/3})$. But the limit of $\operatorname{Re}\omega_1$ is a nonnegative harmonic function on $\C_+$ with the value $1$ at $i$, and such a function is at least $c/T$ at $iT$ for $T\ge1$, by its Poisson representation. This is a contradiction. So $|\omega|\le C$ on compact subsets of $\mathcal K_\infty$ and near $P_\infty$, for all $N$ and all $\theta\in\mathcal P_N$.
+
+\emph{The coefficients.} For each $N$ take a pair from Theorem~\ref{thm:intervals} and put $\theta_N(x)=\psi\psi^\tau\theta_*\in\mathcal P_N$. The coefficients of $\theta_N(x)$ at $P_\infty$ are bounded, so by \eqref{eq:thetacoef} $|q_1|,|p|\le C$ for all $N$ and $x$. Let $u$ be a nonzero solution of $L_3u=-i\lambda u$ and $v$ one of the
+equation for $\psi^\tau$, with $\lambda$ in a compact set, and let $\hat u$ be the vector $(u,u_x,u_{xx}+\frac12q_1u)$, similarly $\hat v$. Then
+$\max_{[x,x+1]}|uv|\ge c\,|\hat u(x)|\,|\hat v(x)|$ with $c>0$ independent of $x$ and $N$. This follows by compactness, because these vectors satisfy first-order systems whose coefficients
+contain only $q_1$ and $p$, and because the zeros of nonzero solutions contain no interval. So on a circle $|\kappa|=\rho$ all products of components of these vectors for $\psi$ and $\psi^\tau$, times $\theta_*/d\lambda$, are bounded, uniformly in $x$ and $N$. The $x$-derivative of $\psi\psi^\tau$ is a sum of such products. By Cauchy's formula $q_{1,x}$ and $p_x$
+are bounded. Differentiating the systems, we obtain by induction uniform bounds for all derivatives.
+
+\emph{The limit.} A subsequence of the pairs converges with all derivatives, locally uniformly, to a real pair $(q_1,p)$ that is bounded with all derivatives, and $H_N\to H$ in the strong resolvent sense. We use the notation of Theorem~I.\ref{I-thm:acmult}.
+
+Let $I'$ be a compact interval in one of the $J_k$. For $\operatorname{Im}\lambda>0$ the lines $[v_N(\lambda)]$ and $[u_N(\lambda)]$ there, on which $B$ is positive, are given in a fixed basis by vectors $Z_{v,N}$ and $Z_{u,N}$ in the unit ball of $\C^2$, which are analytic and antianalytic. For $N\ge k$ and almost all $\lambda\in I'$ both limits are the line of the only eigenfunction of
+$Q_N$ with $B>0$. So $Z_{v,N}(\lambda)$ and $Z_{u,N}(\bar\lambda)$ form one analytic function near $I'$, of norm less than one off the real axis. By Montel's theorem the same holds for $H$, with norm at most one. If the norm were one at a point of $I'$, it would be one in a neighbourhood by the maximum principle, but off the real axis it is less than one.
+So $[v]=[u]$ on $I'$, and $B$ is positive on this line. By Theorem~I.\ref{I-thm:acmult} the spectrum on $I'$ is absolutely continuous of multiplicity three.
+
+Let $I'$ be a compact interval in an open gap, that is, in a component of the complement of $\overline J$. For large $N$ the spectral kernel of $H_N$ has rank one on $I'$, and its density is $\psi(x,P)\,\overline{\psi(x',P)}\,|\theta_*/d\lambda|/2\pi$ with the real point $P$ over $\lambda$, since the diagonal is $\frac1\pi\operatorname{Im}G=\frac1\pi\operatorname{Re}\omega_1=\frac1{2\pi}|\omega(P)|$.
+The points $P$ over $I'$ form a compact subset of $\mathcal K_\infty$. So by the bound for the products of the jets, transported from $x$ to $x'$ by the first-order systems, these densities are bounded in a complex neighbourhood of $I'$, locally uniformly in $x,x'$, and a subsequence converges. The spectral measures converge weakly. Hence the spectrum of $H$ on $I'$ is absolutely continuous, its density is the limit, and the rank is at most one,
+because the minors of order two vanish. By Theorem~I.\ref{I-thm:acmult} it is at least one.
+
+\emph{No eigenvalues.} The remaining set, the ends of the $J_k$, is countable and closed. So it is enough to exclude an eigenvalue at an end $a$ of $J_k=(a,b)$, and the other end is similar. The function $F(z)=-iG_H(x,x,z)$ is the limit of the functions $\omega_1$ for $\theta_N(x)$. By the continuation of $Z_v$, $Z_u$
+it is analytic across $J_k$ and real there. So it continues to $\C\setminus(\R\setminus J_k)$ with positive real part. The map $\zeta=\bigl((z-a)/(b-z)\bigr)^{1/2}$ takes this domain to the right half plane, and $z=a+iy$ to points with $|\zeta|\ge c\sqrt y$ and argument near $\pi/4$. By Harnack's inequality
+$\operatorname{Im}G_H(x,x,a+iy)=\operatorname{Re}F(a+iy)\le C/\sqrt y$ as $y\downarrow0$. An eigenfunction $f$ of norm one at $a$ would give $\operatorname{Im}G_H(x,x,a+iy)\ge|f(x)|^2/y$. So $f(x)=0$, and $x$ was arbitrary.

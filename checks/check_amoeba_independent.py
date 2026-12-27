@@ -1,4 +1,4 @@
-"""Independent floating-point test of Paper 0, Theorem 10.9, Corollary 10.10, Lemma 10.11 (Claude, review #34/#35, 2026-12-19).
+"""Independent floating-point test of Paper 0R (bsq_0r_real_curves), Theorem 4.3, Corollary 4.4, Lemma 4.5 (Claude, review #34/#35, 2026-12-19).
 
 Written without reading check_amoeba.py or check_amoeba_orders.py. Codex's scripts certify the local inequalities of the
 proofs at t = 2^-128; this script tests the conclusions directly at a moderate t, with its own lift.
@@ -25,7 +25,7 @@ Traps: near a balance of two bottom-row terms a root runs off along a tentacle w
 sampling shows false gaps (they even return the order X). Gaps are accepted only if they survive 8192-point sampling,
 keep their order, and persist in a neighbouring slice. At t = 1/2 the lift is not yet in the patchworking regime.
 Real roots of other quadrants come within 1e-6 of the gap ends but lie outside the gap (amoeba points exponentially close
-to the boundary, at the phase theta = pi), which is consistent with the single preimage of Theorem 10.9.
+to the boundary, at the phase theta = pi), which is consistent with the single preimage of Theorem 4.3.
 Run time about 3 minutes (n = 2 dominates).
 """
 import numpy as np

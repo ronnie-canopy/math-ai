@@ -1,0 +1,47 @@
+% bsq_5_recovery_nonuniqueness.tex Proposition 3.6 prop:schrreflection
+Let $V$ be real, smooth and bounded with all derivatives, $f$ a nonzero right Weyl solution of
+$-f''+Vf=(\mu+i\nu)f$, $\nu>0$. Put
+\[
+ \tau=\int_x^\infty|f|^2,\quad a=-(\log\tau)',\qquad V^\sharp=V+2a'.
+\]
+Write $G,G^\sharp$ for the diagonal resolvents at zero of the two Schr\"odinger operators.
+For each $L>0$ the following are equivalent:
+\begin{enumerate}
+\item[(i)] $G^\sharp(z)-G(z)=O(|z|^{-3/2}e^{-2L\operatorname{Im}\sqrt z})$ along $\arg z=3\pi/4$ as $|z|\to\infty$.
+\item[(ii)] $V^\sharp(x)=V(-x)$ for $|x|\le L$.
+\item[(iii)] $a$ is even on $[-L,L]$.
+\end{enumerate}
+Thus $G^\sharp=G$ identically exactly for global reflection. Equality at two distinct observation points forces
+$V$ to have twice their separation as a period.
+
+The identity $\operatorname{Im}(\bar f f')=\nu\tau$ excludes zeros. Thus
+\[
+ m=f'/f=(a'/a-a)/2+i\nu/a,\qquad
+ V=\mu+a^2/4-a'+a''/(2a)-(a')^2/(4a^2)-\nu^2/a^2 .
+\]
+Indeed $|f(x)|^2+|f'(x)|^2\le C\int_x^{x+1}|f|^2$ by the equation and the interval $H^2$ estimate,
+so $\operatorname{Im}m\ge(\nu/C)(1+|m|^2)$. Hence $a,1/a$ and all derivatives are bounded by the Riccati equation.
+The formula for $V$ gives (iii) $\Rightarrow$ (ii). Conversely even (ii) on $[0,L]$ gives $a'(0)=0$.
+There $a(x)$ and $a(-x)$ solve the same second-order initial value problem
+given by the formula for $V^\sharp(x)=V(-x)$, with $+a'$ in place of $-a'$. This proves (iii).
+
+For a solution $y$ at $z$ put $Y=Ay+ay'$, $A=\mu-z+(a^2-a')/2$.
+Differentiation gives $-Y''+V^\sharp Y=zY$ and
+\[
+ \binom{Y}{Y'}=T\binom{y}{y'},\qquad
+ T=\begin{pmatrix} A&a\\ A'+a(V-z)&A+a'\end{pmatrix},\qquad \det T=(z-\mu)^2+\nu^2 .
+\]
+Off the two exceptional energies this bounded matrix takes the Weyl lines to their respective partners.
+Let $m_\pm$ be the right and left logarithmic derivatives at zero, both in the increasing direction.
+Using $G=1/(m_--m_+)$ and the fractional linear action above gives, at zero,
+\[
+ m_+^\sharp+m_- - a'/a=\frac{A+a m_-}{a}\left(1-\frac{G}{G^\sharp}\right).
+\]
+On the stated ray $m_\pm=\pm i\sqrt z+o(1)$ and likewise for the partner
+\cite[Theorem 2.1]{GS00}. Thus (i) forces $a'(0)=0$, and with this condition (i) is equivalent to
+$m_+^\sharp+m_-=O(e^{-2L\operatorname{Im}\sqrt z})$, since
+$|A+a m_-|\asymp |z|$ and $|G^\sharp|\asymp |z|^{-1/2}$.
+The right Weyl function for $V(-x)$ is $-m_-$. By the local Borg--Marchenko theorem
+\cite[Theorems 1.1 and 2.3]{GS00} the estimate is equivalent to reflection on $[0,L]$,
+which already implies (iii). Global reflection preserves the diagonal by unitarity.
+Composing two reflections gives the period.

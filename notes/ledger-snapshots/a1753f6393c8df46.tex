@@ -1,0 +1,67 @@
+% bsq_9_point_spectra.tex Theorem 3.3 thm:clustercost
+Let $r\downarrow0$ and prescribe $N$ distinct energies $E_j(r)$ with
+$E_j(r)/r^2\to\lambda_j\ne0$. The $\lambda_j$ may repeat. Suppose for each pair
+\[
+          |E_i(r)-E_j(r)|/r^3\longrightarrow 0\quad\text{or}\quad\infty .
+\]
+For the coefficients of Theorem~\ref{thm:pointspectrum} realizing these eigenvalues, the possible finite limits
+$(Q,P)$ of $(\|q_1\|_1,\|p\|_1)/r$ are exactly the positive pairs with
+\[
+           QP\ge16T^2,\qquad T=\sum_{j=1}^N\sqrt{|\lambda_j|}.
+\]
+The same holds for compact support and exactly the prescribed point spectrum. The infimum of the combined norm is $(8T+o(1))r$.
+
+At equality $QP=16T^2$, group indices with gaps $o(r^3)$ into classes. Normalize eigenfunctions in $L^2(dy)$ for $y=rx$. After extraction and finitely many translations separating to infinity in $y$, the limits on the corresponding copies of the line have the following form. A class of size $m$ at $\lambda$ has $m$ intervals of length $4\sqrt{P/(Q|\lambda|)}$, disjoint in their interiors across all classes. Its limits are a unitary mixture of the $L^2$-normalized squares of the symmetric tents on those intervals, extended by zero. No norm is lost.
+
+\emph{The scaled states.} Write $y=rx$, $V=q_1/r^2$, $W=-p/r^2$ and $\ell_j=E_j/r^2$. Work along any sequence giving finite limiting costs. Normalize the eigenfunctions $U_j$ in $L^2(dy)$, so they are orthonormal. Both $\|U_j'\|_2$ and $\|U_j\|_\infty$ are uniformly bounded, since
+\[
+ 3\|U_j'\|_2^2\le\|V\|_1\|U_j\|_\infty^2,\qquad
+ \|U_j\|_\infty^2\le2\|U_j'\|_2 .
+\]
+Here and below primes denote $y$ derivatives. With $Z_j=U_j''+VU_j/2$,
+\[
+ Z_j'=-i(\ell_j-W)U_j/r-VU_j'/2,\qquad \|U_j'\|_\infty=O(r^{-1/2})
+\]
+by the unit interval estimate of Theorem~\ref{thm:cost}. Thus in any translated coordinates where $W\,dy$ converges vaguely to $\mu$ and the $U_j$ locally uniformly to $u_j$, we have $u_j(\lambda_j\,dy-d\mu)=0$.
+
+Group indices into classes by $|E_i-E_j|=o(r^3)$, and denote the common limit of $\ell_j$ in a class by $\lambda$. We first show that no unit combination $U=\sum c_jU_j$ in one class can have $\|U\|_\infty\to0$. Take $g$ to be the convolution of $U$ with a fixed smooth nonnegative mollifier of integral one and sufficiently small support. The uniform derivative bound in $L^2$ gives $\|U-g\|_2\le1/2$, while $\|g'''\|_2$ and $\|g'\|_\infty$ are bounded. Pair the equations for $rZ_j'$ with $g$ and sum with weights $c_j$. Integration by parts bounds the contribution from $rZ_j'$ by $O(r)$ and that from $rVU_j'$ by $O(\sqrt r)$. Since $\ell_j\to\lambda$,
+\[
+ |\lambda|/2\le|\lambda\langle U,g\rangle|
+ \le\|W\|_1\|U\|_\infty^2+o(1).
+\]
+This proves the assertion, including for varying unit coefficient vectors.
+
+\emph{Finitely many translations.} Choose translated coordinates and subsequences so that in the resulting collection of limits the map from each class of coefficients to its collection of limiting functions is injective. Indeed, whenever a nonzero vector remains in the kernel for a class, normalize it and translate to a maximum of the corresponding combination. This center escapes every bounded neighborhood of the earlier centers by local uniform convergence and the preceding bound. Extract local limits of all states and vague limits of $V_+\,dy,W\,dy$ in the new coordinates by the uniform bounds. This reduces the kernel dimension, so at most $N$ translations suffice. Regard the corresponding copies of the line as disjoint. The limiting measures $\nu,\mu$ of $V_+\,dy,W\,dy$ on their union have total variations at most $Q,P$, respectively, by first testing on fixed compact windows, which eventually separate in the original coordinates.
+
+\emph{Separating the classes.} In each copy the mixed flux satisfies
+\[
+ B_{ij}=Z_i\bar U_j-U_i'\bar U_j'+U_i\bar Z_j,\qquad
+ B_{ij}'=-i(E_i-E_j)U_i\bar U_j/r^3 .
+\]
+The $B_{ij}$ are bounded in distributions, by substituting for $Z_i,Z_j$ and integrating once by parts. Between different classes the gap hypothesis therefore implies $u_i\bar u_j=0$. Within a class $B_{ij}=o(1)$ uniformly by integration from $-\infty$ and Cauchy--Schwarz. In particular the open sets $\Omega$ where some limiting function of a class is nonzero are disjoint between classes. On each such set $\mu=\lambda\,dy$, so its total length is finite.
+
+\emph{Counting a class of dimension $m$.} For any fixed combination in the class let $u$ be its limit and $f=|u|^{1/2}$. Wherever $u\ne0$,
+\[
+                           4f''\ge-f\,\nu
+\]
+in distributions. Indeed the flux of the combination before passage to the limit is uniformly $o(1)$. Writing that combination as $F^2e^{i\theta}$ gives flux $F^3(4F''+(V-3(\theta')^2)F)$. On compact subintervals in question $F$ stays bounded below, so the inequality follows by passage to the limit.
+
+On any component $I$ of $\{u\ne0\}$ of length $L$, the continuous function $f$ vanishes at the endpoints. With $G$ the Dirichlet Green function of $-\partial_y^2$ there, $4f-G(f\nu)$ is convex with zero endpoint values. Since $0\le G(y,t)\le L/4$, evaluation at a maximum gives
+\[
+                              L\nu(I)\ge16 .
+\]
+Only the open interval is charged. In particular each basis function has finitely many such components, and $\Omega$ is a finite union of intervals.
+
+There is only one independent profile on each connected component of $\Omega$. Indeed, if a limiting combination $w$ vanishes at $z$, the same Green comparison on the component containing $y$ gives
+\[
+ |w(y)|^{1/2}\le\tfrac14\|w\|_\infty^{1/2}\nu(\Omega)|y-z|,
+\]
+since the Green function at $y$ is bounded by the distance from $y$ to either endpoint. Where a basis profile $v$ is nonzero, apply this to $w=u-(u(z)/v(z))v$. It gives $(u/v)'(z)=0$. Thus the projective vector of basis values is locally constant, hence constant on each component. In particular any profile nonzero somewhere on that component is nonzero throughout. Injectivity now requires at least $m$ components.
+
+Fix $a,b>0$. Each component costs at least $8\sqrt{ab|\lambda|}$ in $a\nu+b|\mu|$ by the interval bound. Summing gives $aQ+bP\ge8\sqrt{ab}\,T$. Varying the weights proves the product bound.
+
+\emph{Equality.} Take $a=P$, $b=Q$. If $QP=16T^2$, every inequality is an equality. There are exactly $m$ intervals for each class, each of length $L=4\sqrt{P/(Q|\lambda|)}$. They exhaust both budgets, so in particular no total variation of $W\,dy$ escapes these copies. Each interval carries $\nu$ of mass $16/L$. Equality in the Green estimate at a maximum forces this mass to be at the midpoint, since $G(y,t)\le L/4$ with equality only at $y=t$ the midpoint. The convex difference $4f-G(f\nu)$ then has an interior maximum zero and vanishes identically. Hence $f$ is a tent. On compact subintervals away from the midpoint the flux formula gives $\theta'\to0$ in $L^2$ for the approximating phase. Indeed, test with a nonnegative smooth cutoff there, use $F''\to f''=0$ in distributions, $V_+\,dy\to0$ locally there, and $F$ bounded away from zero. Continuity through the midpoint gives constant phase on the interval.
+
+To see that these profiles retain the entire norm, return to the mollifier test above with $U=U_j$ and support radius $\delta$. Its error in $L^2$ is $O(\delta)$ uniformly. For fixed $\delta$ the integral of $WU_j\bar g$ tends to the sum of the corresponding profile integrals against $\mu$, by local uniform convergence and exhaustion of total variation. Letting $\delta\downarrow0$ gives $\lambda_j=\lambda_j\sum\int|u_j|^2$ over the copies. Thus the local convergence accounts for the full norm. Approximating by fixed compact windows shows that orthogonality also passes to the profiles. They are therefore an orthonormal basis in each class of the span of its disjoint squared tents.
+
+\emph{Construction.} Allocate to index $j$ the fraction $\sqrt{|\lambda_j|}/T$ of each budget. In units of $\sqrt{|E_j|}$ the desired limiting pair is $(Q/T,P/T)$, admissible by Theorem~\ref{thm:cost}. For each fixed $r$ join the resulting compact blocks as in Theorem~\ref{thm:pointspectrum}, with the left exterior free. After each join apply Steps 1 and 2 of Theorem~IV.\ref{IV-thm:exact}(ii) on an interval strictly enclosing the support to keep exactly the targets so far. Thus the next target is absent. For this finite list the sum of the $L^1$ corrections can be made less than $r^2$, since separations are unrestricted and the energies are distinct at each step. The untranslated costs add on disjoint supports. This upper bound needs no gap hypothesis. Taking $Q=P=4T$ and using subsequence compactness for bounded normalized costs proves the infimum formula.

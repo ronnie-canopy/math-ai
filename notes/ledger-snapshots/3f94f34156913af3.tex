@@ -1,0 +1,44 @@
+% bsq_7_odd_order.tex Theorem 5.11 thm:hullchannels
+Let $E$ be real, and suppose that at $E$ the following holds.
+\begin{enumerate}
+\item[(a)] $\C^n=\mathcal S_\omega\oplus Z_\omega\oplus\mathcal U_\omega$ with subspaces that are continuous in $\omega$ and invariant under the transfers. For constants $C,c>0$, $\|\Phi(x)v\|\le Ce^{-c|x|}\|v\|$ for $v\in\mathcal S_\omega$, $x\ge0$, and for
+$v\in\mathcal U_\omega$, $x\le0$, and $\|\Phi(x)v\|\le C\|v\|$ for $v\in Z_\omega$ and all $x$.
+\item[(b)] For a local continuous frame $X_0$ of $Z_\omega$ and $y=W^{1/2}\Phi X_0$, the means of $y^*y$ over $[0,L]$ and over $[-L,0]$ converge uniformly in $\omega$ to the same matrix $M(\omega)$.
+\end{enumerate}
+Then $M(\omega)>0$. Define $b_j$, $c_j$, $v_j=X_0c_j$ from $M$ and $X_0^*JX_0$ as in Theorem~\ref{thm:weightedcenter}. For every $\omega$,
+$\mathcal K_\omega(E+i0)=\frac12\sum_jv_jv_j^*/|b_j|$. Let $\omega_k\to\omega$, $\delta_k\downarrow0$, $\sigma,h\in\{1,-1\}$ and $\xi\in\C^n$. With $x=ht/\delta_k$, the solution frame $y_k$ of the member $\omega_k$, and $b_j,c_j,v_j$ of the member $\omega$,
+\[
+ \lim_{k\to\infty}\int_0^\infty\Bigl\|W^{1/2}_{\omega_k}(x)G_{\omega_k}(x,0;E+i\sigma\delta_k)\xi
+ -\sum_{\sigma hb_j<0}\frac{i\sigma\,v_j^*\xi}{|b_j|}\,e^{-t/|b_j|}\,y_k(x)c_j\Bigr\|^2dt=0 .
+\]
+
+\emph{Uniform bounds.} By compactness the integrals of $\|R\|+\|W\|$ over cells and the transfers over bounded distances are bounded uniformly in $\omega$, and some fixed number of cells $\ell$ observes for every $\omega$ with a uniform bound: the Gramian of a window is
+continuous in $\omega$, and an open condition that holds at each point for some window holds for one window. So for $z$ near $E$ every solution satisfies
+\begin{equation}\label{eq:hullobserve}
+ \|w(x)\|^2\le C\int_{I}\|W^{1/2}w\|^2\,ds
+\end{equation}
+for each interval $I$ of length $\ell+1$ that ends or begins at $x$. With the bounded inverse of the central transfers this gives $M>0$. By conservation of the flux and decay, $\mathcal S_\omega$ and $\mathcal U_\omega$ are isotropic and orthogonal to $Z_\omega$ for $J$. So they pair
+nondegenerately, have the same dimension $r$, and $B=X_0^*JX_0$ is nonsingular of signature $(p-r,q-r)$.
+
+\emph{Selection.} Let $w_k$ be a solution of the member $\omega_k$ at $E+i\sigma\delta_k$, square integrable towards the end $h$, with $\|w_k(0)\|=1$. The flux $w^*Jw$ has the derivative $2\sigma\delta_kw^*Ww$ and no jumps, so
+$\delta_k\int\|W^{1/2}w_k\|^2dx\le\frac12\|J\|$ on that side, and \eqref{eq:hullobserve} bounds $\delta_k\int\|w_k\|^2dx$. Compared with the equation at $E$ there is the forcing $\sigma\delta_kJ^{-1}Ww_k$. Solve for the component of $w_k$ that grows towards $h$ by
+integration from infinity, where the boundary term vanishes along a sequence, and for the decaying one from $0$. By the Cauchy--Schwarz inequality the forced parts satisfy
+\[
+ \|n_k(x)\|^2\le C\delta_k^2\int e^{-c|x-s|}\|W^{1/2}w_k(s)\|^2ds .
+\]
+So they are $O(\delta_k^{1/2})$ at $x=0$, and $\delta_k\int\|W^{1/2}n_k\|^2dx=O(\delta_k^2)$. The free part of the decaying component has the observed norm $O(\delta_k^{1/2})$ in the variable $t$. Hence every limit of the $w_k(0)$ has no component growing towards $h$, and
+off the center $w_k$ is negligible in the norm of the theorem.
+
+Let $X_k$ be the central solution frame and $a_k(t)=B^{-1}X_k(x)^*Jw_k(x)$, the central coordinates of $w_k$. They are bounded in $L^2(0,\infty)$, and
+\[
+ Ba_k'=\sigma h\,y_k^*W^{1/2}w_k=\sigma h\,y_k^*y_k\,a_k+o(1)\quad\text{in }L^1_{\rm loc},
+\]
+since $\int_0^T\|y_k\|^2dt$ is bounded. By the first equality and the Cauchy--Schwarz inequality $a_k$ has the modulus of continuity $C(s+\delta_k)^{1/2}$ on intervals of length $s$. So a subsequence converges locally uniformly. The primitives of $y_k^*y_k$ in $t$ converge locally uniformly to
+$tM(\omega)$ by (b). The limit satisfies $Ba'=\sigma hMa$ and is square integrable, so only the channels with $\sigma hb_j<0$ occur in it.
+
+The solutions square integrable towards $h$ form a space of dimension $p$ if $\sigma h=-1$ and $q$ if $\sigma h=1$, by Theorem~\ref{thm:weightedwindows}, whose proof uses only observation here. This is $r$ plus the number of channels with $\sigma hb_j<0$. So for orthonormal bases of these spaces every limit
+is the sum of the outward decaying space and the span of these $v_j$. The limits for $h=1$ and $h=-1$ are complementary. Hence the spaces, and the projections along each other, converge. For $\omega_k=\omega$ this gives the formula for $\mathcal K$, as in Theorem~\ref{thm:meanflux}.
+
+\emph{The source.} The jet of $G_{\omega_k}(\cdot,0)\xi$ on the side $h$ at $0$ is $-ihP_kJ^{-1}\xi$ with the projection $P_k$ onto the solutions square integrable towards $h$ along those at the other end. In the limit its coordinate for $v_j$ is $-ihv_j^*\xi/b_j=i\sigma v_j^*\xi/|b_j|$ if
+$\sigma hb_j<0$, and zero otherwise. By the preceding step the difference in the theorem tends to zero in $L^2$ on bounded intervals of $t$. The square of the norm of $W^{1/2}G\xi$ on the half-line is half the modulus of the initial flux, which tends to $\frac12\sum|v_j^*\xi|^2/|b_j|$ over the selected channels.
+By (b) this is also the limit for the sum. So the tails are uniformly small, and the limit holds on $(0,\infty)$.

@@ -1,0 +1,109 @@
+% bsq_4_scattering_embedded.tex Proposition 2.1 prop:scat
+\begin{enumerate}
+\item[(i)] $D$ is analytic for $\operatorname{Im}\lambda>0$ and continuous for $\operatorname{Im}\lambda\ge0$,
+$\lambda\ne0$. For $\operatorname{Im}\lambda>0$, $\psi$ spans $N_-(\lambda)$; the solution $\chi$ of
+$H\chi=\bar\lambda\chi$ with $\chi(x)=e^{-\bar\zeta x}$ for $x\ge a$ spans $N_+(\bar\lambda)$; and
+$B(\psi,\chi)=3\zeta^2D(\lambda)$. So $D$ has no zeros in the upper half plane.
+\item[(ii)] For $\operatorname{Im}\lambda>0$,
+\[
+\int_\R\bigl(G_H(x,x,\lambda)-G_0(\lambda)\bigr)\,dx=-\frac{D'(\lambda)}{D(\lambda)},
+\]
+and the integral converges absolutely. The same holds for $G_H(x,x,\lambda+i0)$ and $D(\lambda)$ at the real
+$\lambda$ of Theorem~I.\ref{I-thm:ac}, where $D(\lambda)\ne0$.
+\item[(iii)] Let $\lambda$ be real, as in Theorem~I.\ref{I-thm:ac}, and $k=\lambda^{1/3}\in\R$. The bounded solution
+$\varphi$ of Theorem~I.\ref{I-thm:ac} can be normalized so that
+\[
+\varphi(x)=e^{ikx}+c\,e^{\zeta x}\quad(x\le-a),\qquad\varphi(x)=T(\lambda)\,e^{ikx}+c'\,e^{-\bar\zeta x}\quad(x\ge a),
+\]
+and then
+\[
+T(\lambda)=\frac{\overline{D(\lambda)}}{D(\lambda)},\qquad|T(\lambda)|=1 .
+\]
+\item[(iv)] For these $\lambda$, with $\varphi$ normalized by $B(\varphi,\varphi)=-1$ instead,
+\[
+\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)\,dx=\frac{d}{d\lambda}\arg T(\lambda).
+\]
+\item[(v)] For every $N\ge4$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+\log D(\lambda)=-\sum_{k=4}^N\frac{A_k}{k-3}\,\zeta_+^{3-k}+O\bigl(|\lambda|^{-(N-2)/3}\bigr),
+\]
+with the logarithm that tends to zero. In particular
+\[
+\log D=-\frac{\int q_1}{3\zeta_+}-\frac{i\int p}{3\zeta_+^2}-\frac{i\int q_1p}{9\zeta_+^4}
++\Bigl(\frac{\int q_1^3}{81}+\frac{\int p^2}9-\frac{\int q_{1,x}^2}{108}\Bigr)\zeta_+^{-5}+O(\zeta_+^{-6}).
+\]
+\item[(vi)] Let $H_0=i\partial^3$ and $V=H-H_0=iq_1\partial+\frac i2q_{1,x}-p$. For $\operatorname{Im}\lambda>0$ the
+operators $V(H_0-\lambda)^{-1}$ and $(H-\lambda)^{-1}-(H_0-\lambda)^{-1}$ are of trace class on $L^2(\R)$,
+\[
+\operatorname{tr}\bigl((H-\lambda)^{-1}-(H_0-\lambda)^{-1}\bigr)=\int_\R\bigl(G_H(x,x,\lambda)-G_0(\lambda)\bigr)\,dx,
+\qquad
+D(\lambda)=\det\bigl(1+V(H_0-\lambda)^{-1}\bigr) .
+\]
+\end{enumerate}
+
+(i) The flux
+$B(f,g)=f''\bar g-f'\bar g'+f\bar g''+q_1f\bar g$
+satisfies $iB(f,g)'=(Hf)\bar g-f\,\overline{Hg}$ by differentiation.
+For $x\ge a$ the coefficients vanish and $\bar\chi=e^{-\zeta x}$, so for every function $f$
+\begin{equation}\label{eq:Bright}
+B(f,\chi)=(f''+\zeta f'+\zeta^2f)\,e^{-\zeta x},\qquad x\ge a .
+\end{equation}
+For $f=e^{\theta x}$ this is $(\theta^2+\zeta\theta+\zeta^2)e^{(\theta-\zeta)x}$, which is $3\zeta^2$ for $\theta=\zeta$ and
+zero for $\theta=\omega\zeta,\omega^2\zeta$. So $B(\psi,\chi)=3\zeta^2D$, a constant by this identity. The jet of
+$\psi$ at $a$ is an entire function of $\zeta$, so \eqref{eq:Bright} at $x=a$ shows that $D$ is analytic in
+$\zeta\ne0$. For $\operatorname{Im}\lambda>0$ the functions $\psi$ and $\chi$ are square integrable at $-\infty$ and at
+$+\infty$, respectively. Counting free exponents shows that each spans
+the corresponding space. At energy $\lambda$ the two-dimensional space
+decaying at $+\infty$ is precisely the kernel of $B(\cdot,\chi)$, by
+conservation and dimension. Thus $B(\psi,\chi)\ne0$, since otherwise
+$\lambda$ would be a nonreal eigenvalue. The jet of the Green kernel
+jumps by $(0,0,-i)^T$ at the source $x'$. Pairing with $\chi$ gives
+$G_H(x,x',\lambda)=i\psi(x)\overline{\chi(x')}/B(\psi,\chi)$ for $x\le x'$.
+
+(ii) Let $\dot\psi=\partial_\lambda\psi$ and $\dot\zeta=\partial_\lambda\zeta=-i/(3\zeta^2)$; note that $G_0=-\dot\zeta$.
+Since $(H-\lambda)\dot\psi=\psi$, we have $\psi\bar\chi=iB(\dot\psi,\chi)'$.
+Thus for $b>a$,
+\[
+\int_{-b}^bG_H(x,x,\lambda)\,dx=-\frac{B(\dot\psi,\chi)(b)-B(\dot\psi,\chi)(-b)}{3\zeta^2D}.
+\]
+At $x=b$, $\dot\psi=(D'+D\dot\zeta x)e^{\zeta x}+\sum_{j=1,2}(c_j'+c_j\omega^j\dot\zeta x)e^{\omega^j\zeta x}$. By
+\eqref{eq:Bright}, $B(xe^{\theta x},\chi)=\bigl(2\theta+\zeta+x(\theta^2+\zeta\theta+\zeta^2)\bigr)e^{(\theta-\zeta)x}$,
+which is $3\zeta+3\zeta^2x$ for $\theta=\zeta$ and tends to zero as $x\to+\infty$ for $\theta=\omega^j\zeta$, since
+$\operatorname{Re}(\omega^j-1)\zeta<0$. So $B(\dot\psi,\chi)(b)=3\zeta^2D'+D\dot\zeta(3\zeta+3\zeta^2b)+o(1)$. For
+$x\le-a$, $\psi=e^{\zeta x}$ and $\dot\psi=\dot\zeta xe^{\zeta x}$, and $\bar\chi$ is a combination of $e^{-\eta x}$
+with $\eta^3=z$; the coefficient of $e^{-\zeta x}$ is $D$, because $B(e^{\zeta x},\chi)=3\zeta^2D$. In the same way
+$B(\dot\psi,\chi)(-b)=D\dot\zeta(3\zeta-3\zeta^2b)+o(1)$. Hence
+$\int_{-b}^bG_H\,dx=-D'/D-2b\dot\zeta+o(1)$, and $-2b\dot\zeta=\int_{-b}^bG_0\,dx$. For $x\ge a$ the diagonal formula gives
+\[
+G_H(x,x,\lambda)-G_0(\lambda)=\frac{i}{3\zeta^2D}\bigl(c_1e^{(\omega-1)\zeta x}+c_2e^{(\omega^2-1)\zeta x}\bigr),
+\]
+with $\operatorname{Re}(\omega^j-1)\zeta\le-\frac{\sqrt3}2|\zeta|$, and there is a similar formula for $x\le-a$. So the
+integral converges absolutely, uniformly on compact sets of the closed upper half plane on which $D\ne0$. In the high-energy range above, the nonzero pairing and (i) give $D\ne0$.
+The integral identity thus passes to the boundary by dominated convergence.
+
+(iii) This is Proposition~\ref{prop:decay}(ii), whose proof does not use this proposition: outside $[-a,a]$ a bounded solution is a combination of the two exponentials
+that are bounded there, and its asymptotic form gives the coefficient of $e^{ikx}$.
+
+(iv) With the unit flux normalization, $\operatorname{Im}G_H(x,x,\lambda+i0)=\frac12|\varphi|^2$, and
+$\operatorname{Im}G_0=\frac16|\lambda|^{-2/3}$. The imaginary part of (ii) on the real axis is
+$-\frac{d}{d\lambda}\arg D$, and $\arg T=-2\arg D$ by (iii).
+
+(v) We can integrate the diagonal expansion of Theorem~I.\ref{I-thm:boundary}(iv)
+term by term. Indeed on the right the two exponentials in (ii), based at $a$,
+have coefficients $O(|\zeta|^{-m})$ for every $m$. Evaluate the difference
+at $a$ and $a+1/|\zeta|$, where all local coefficients agree with the free
+ones. The resulting two by two system is uniformly invertible: the exponents
+at the second point differ by $i\sqrt3\,\zeta/|\zeta|$, never in $2\pi i\mathbb Z$.
+The same argument works on the left. The exponential bounds in (ii) therefore
+make both integrated tails smaller than any power of $|\zeta|^{-1}$.
+
+To fix the integration constant, use the jet $(\psi,\psi'/\zeta,\psi''/\zeta^2)$
+multiplied by $e^{-\zeta x}$. In the free eigenbasis its generator is
+$\zeta\operatorname{diag}(0,\omega-1,\omega^2-1)+O(|\zeta|^{-1})$.
+The free forward evolution has norm at most one. Variation of constants
+on $[-a,a]$ gives $D=1+O(|\zeta|^{-1})$ from the first coordinate.
+Now $d\lambda=3i\zeta^2\,d\zeta$, so (ii) gives
+$d\log D/d\zeta=\sum_{k=4}^N A_k\zeta^{2-k}+O(|\zeta|^{1-N})$.
+Integrate from infinity along the ray.
+
+(vi) This is \"Ostensson and Yafaev \cite[Proposition 4.4, Theorem 6.4 and (1.17)]{OY} for $N=3$. In their notation $H$ is the operator (1.4) with $v_3=0$, $v_2=iq_1$ and $v_1=\frac i2q_{1,x}-p$, of compact support, and $\zeta_1=\zeta$. So $VR_0$, with $R_0=(H_0-\lambda)^{-1}$, is of trace class for $\operatorname{Im}\lambda>0$, $\operatorname{tr}\bigl((H-\lambda)^{-1}-R_0\bigr)=-\Delta'/\Delta$, and $\Delta=\det(1+VR_0)$. Here $\Delta$ is their normalized Wronskian of $u_1=\psi$ and the solutions equal to $e^{\omega\zeta x}$ and $e^{\omega^2\zeta x}$ for $x\ge a$. The terms $c_je^{\omega^j\zeta x}$ of $\psi$ drop out of this Wronskian, so $\Delta=D$. Then (ii) gives the formula for the trace, and $(H-\lambda)^{-1}-R_0=-(H-\lambda)^{-1}VR_0$ is of trace class.

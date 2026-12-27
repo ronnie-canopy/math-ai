@@ -35,7 +35,7 @@ Construction (Harnack's method of small perturbation of solitary points), with n
      such an interval exactly when the same pair of sheets (lower or upper) merges at both ends. At a simple real
      root of D the double root of the cubic is 3T/(2S) and the simple one -3T/S, so the lower pair merges if and
      only if T S < 0 there. Real roots of D are isolated exactly (sympy, Sturm sequences).
-  5. How small eps must be (paper 1, after Proposition 10.2): the curve is nonsingular where
+  5. How small eps must be (Paper 0R, after Proposition 3.2): the curve is nonsingular where
          Delta(eps) = Res_z(-4 S^3 - 27 T^2, 3 T'^2 + S S'^2) != 0,
      and the number of ovals cannot change on an interval of nonsingular curves. So the conclusion holds for
      0 < eps < eps_0, the smallest positive root of Delta. eps_0 is computed exactly (python-flint), and for m = 4, 5
@@ -43,7 +43,7 @@ Construction (Harnack's method of small perturbation of solitary points), with n
 
 For m = 3n + 2 the coefficient s_* of z^(2n+1) in S is -3 times the coefficient of z^n in beta. If it is zero,
 f has no monomials t^(3n) and t^(3n-1), and a polynomial with two consecutive zero coefficients and nonzero roots
-does not have only real roots. So this construction cannot give s_* = 0. Theorem 10.1 does not need s_* = 0.
+does not have only real roots. So this construction cannot give s_* = 0. Theorem 3.1 of Paper 0R does not need s_* = 0.
 
 Usage: python check_m_curves.py [m ...]    (default 4 5 7 8 10 11)
 Run time on a laptop: about 5 s in all, with the bounds eps_0 and the sharpness test (m = 11 takes most of it).
@@ -192,7 +192,7 @@ def certify(m: int, s_poly: sp.Poly, t_poly: sp.Poly) -> bool:
 
 
 def epsilon_bound(s0: sp.Poly, t0: sp.Poly, gamma: sp.Poly) -> tuple[int, int, flint.arb]:
-    """The bound eps_0 after Proposition 10.2: the smallest positive root of
+    """The bound eps_0 after Paper 0R, Proposition 3.2: the smallest positive root of
         Delta(eps) = Res_z(-4 S^3 - 27 T^2, 3 T'^2 + S S'^2),   T = T_0 - eps gamma.
     The two polynomials are Res_y(F, F_y) and Res_y(F_y, F_z) up to constants, so the curve is nonsingular where
     Delta(eps) != 0. Exact resultant over Z (python-flint); the real roots are isolated in ball arithmetic, with the

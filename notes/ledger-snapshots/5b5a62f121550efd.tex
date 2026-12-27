@@ -1,0 +1,135 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 3.1 thm:transform
+\begin{enumerate}
+\item[(i)] $q_1^\sharp$ and $p^\sharp$ are real, smooth and bounded with all derivatives. The operator
+\[
+(Ug)(x)=g(x)-\frac{f(x)}{\tau(x)}\int_x^\infty\bar f\,g\,dy
+\]
+is unitary on $L^2(\R)$, and $H^\sharp=UHU^{-1}$.
+\item[(ii)] If $Hu=\lambda u$ and $\lambda\ne\bar\lambda_0$, then $H^\sharp u^\sharp=\lambda u^\sharp$. For $\operatorname{Im}\lambda>0$, with
+$\psi_-$, $\chi_+$ as in Lemma~I.\ref{I-lem:weyl}(iii),
+\[
+G_{H^\sharp}(x,x,\lambda)=\frac{i\,\psi_-^\sharp(x)\,\overline{\chi_+^\sharp(x)}}{B(\psi_-,\chi_+)}
+=G_H(x,x,\lambda)+\frac{i}{B(\psi_-,\chi_+)}\,\frac d{dx}\,\frac{X_{\psi_-}\overline{X_{\chi_+}}}{\tau}
+\qquad(\lambda\ne\lambda_0).
+\]
+\item[(iii)] Let $x_0\in\R$. For every $\lambda_0$ with $\nu>0$ there is, up to a constant factor, exactly one
+$f\ne0$ in $N_+(\lambda_0)$ with $f(x_0)=0$. For this $f$
+\[
+G_{H^\sharp}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot),\qquad\xi_{H^\sharp}(\cdot,x_0)=\xi_H(\cdot,x_0),
+\]
+while $q_1^\sharp(x_0)=q_1(x_0)$, $p^\sharp(x_0)=p(x_0)$ and
+\[
+q_{1,x}^\sharp(x_0)=q_{1,x}(x_0)-12\nu .
+\]
+So for every pair $(q_1,p)$ and every $x_0$ there are infinitely many pairs of the same kind with the same
+$\xi(\cdot,x_0)$.
+\item[(iv)] If $q_1$ and $p$ have the period one and $f$ is a Floquet solution, then $q_1^\sharp$ and $p^\sharp$ have the
+period one, and for every $\lambda\in\C$ the monodromy matrices of $H$ and $H^\sharp$ have the same characteristic
+polynomial.
+\end{enumerate}
+
+\emph{Identities.} By definition $\tau'=-|f|^2$. Let $g$ be a smooth function and $Y$ a function with $Y'=-\bar f\,g$. Then
+\begin{equation}\label{eq:sharp}
+H^\sharp\Bigl(g-\frac{f\,Y}\tau\Bigr)=Hg-\frac f\tau\bigl(\bar\lambda_0Y-i\,B(g,f)\bigr) .
+\end{equation}
+Here is a calculation that also applies to the real insertion below.
+Write $a=Y/\tau$, $t=g-af$, $b=\bar f/\tau$, $r=bf$ and $\sigma=bf'$.
+Then $a'=-bt$. Subtract $a$ times the jet of $f$ from the jet of $g$,
+keeping $a$ fixed in the subtraction. The resulting entries satisfy
+\[
+ J_j=g^{(j)}-af^{(j)},\quad J_{j+1}=J_j'-bt f^{(j)},\quad
+ (J_0,J_1,J_2)=(t,t'-rt,t''-rt'-(r'+\sigma)t).
+\]
+On the right of \eqref{eq:sharp} the terms in $af$ cancel because
+$\lambda_0-\bar\lambda_0+i B(f,f)/\tau=0$. What remains is
+\[
+ i\left[J_3+rJ_2+(q_1-\bar\sigma)J_1+
+ \left(\overline{bf''}+q_1r+\tfrac12 q_{1,x}\right)t\right]-pt .
+\]
+Substitute $J_3=J_2'-bt f''$ and use
+$r'=\sigma+\bar\sigma+r^2$ and
+$\sigma'=bf''+|f'|^2/\tau+r\sigma$. Relative to $Ht$ the change is
+$-3ir't'-\tfrac32 ir''t+3(\operatorname{Im}\sigma)'t$,
+exactly the change in $H^\sharp t$.
+
+For $Hu=\lambda u$ with $\lambda\ne\bar\lambda_0$ we have
+$X_u'=-\bar f u$ by Lemma~I.\ref{I-lem:lagrange} and
+$\bar\lambda_0 X_u-i B(u,f)=\lambda X_u$. Thus \eqref{eq:sharp}
+transforms solutions. For $Hv=\mu v$ with $\mu\ne\bar\lambda_0$ we also have
+\begin{equation}\label{eq:sharp2}
+u^\sharp\,\overline{v^\sharp}=u\bar v+\left(\frac{X_u\overline{X_v}}\tau\right)',\qquad
+B^\sharp(u^\sharp,v^\sharp)=B(u,v)-i(\lambda-\bar\mu)\,\frac{X_u\overline{X_v}}\tau .
+\end{equation}
+The first identity follows by differentiation. For the second, let
+$J(u)$ denote the three entries above with $g=u$, $a=X_u/\tau$.
+In $B(J(u),J(v))$ the first derivative cross terms cancel and the
+coefficient of $u^\sharp\overline{v^\sharp}$ is
+$q_1-2r'-\sigma-\bar\sigma-r^2=q_1-3r'$. Thus this form is
+$B^\sharp(u^\sharp,v^\sharp)$. Expanding the same form by sesquilinearity
+and using $B(u,f)=i(\lambda-\bar\lambda_0)X_u$ and $B(f,f)=-2\nu\tau$
+gives the right side.
+
+(i) The functions are real by definition. By the estimate in the proof of Lemma~I.\ref{I-lem:weyl}(i) on the interval
+$[x,x+1]$, $|f(x)|^2+|f'(x)|^2+|f''(x)|^2\le C\int_x^{x+1}|f|^2\le C\,\tau(x)$ with $C$ independent of $x$, and by the
+equation the same holds for all derivatives of $f$. The derivatives of $|f|^2/\tau$ and of
+$\operatorname{Im}(f'\bar f)/\tau$ are polynomials in the quotients $f^{(j)}\overline{f^{(k)}}/\tau$, because $\tau'=-|f|^2$. So
+they are bounded.
+
+$\tau(x)\to\infty$ as $x\to-\infty$: otherwise $f\in L^2(\R)$ would be an eigenfunction of the self-adjoint operator
+$H$ at a non-real $\lambda_0$. Let $g\in L^2(\R)$ and $\phi=\int_x^\infty\bar fg\,dy$. As in \eqref{eq:sharp2},
+$|Ug|^2=|g|^2+(|\phi|^2/\tau)'$. By the Cauchy--Schwarz inequality $|\phi|^2/\tau\le\int_x^\infty|g|^2$, which tends to
+zero at $+\infty$; and at $-\infty$, for every $y$,
+\[
+\frac{|\phi(x)|^2}{\tau(x)}\le\frac{2|\phi(y)|^2}{\tau(x)}+2\int_{-\infty}^y|g|^2\qquad(x<y),
+\]
+so $|\phi|^2/\tau\to0$ there too. Hence $\|Ug\|=\|g\|$. With $h=Ug$ we have $(\phi/\tau)'=-\bar fh/\tau$ and
+$\phi/\tau\to0$ at $-\infty$, so $g=h-f\int_{-\infty}^x\bar f\,h\,\tau^{-1}dy$. Conversely let $h\in L^2(\R)$ have
+compact support, let $\omega=-\int_{-\infty}^x\bar fh\,\tau^{-1}dy$ and $g=h+f\omega$. Then $g$ vanishes to the left of the support,
+is a multiple of $f$ to the right of it, so $g\in L^2(\R)$, and $(\tau\omega)'=-\bar fg$ with $\tau\omega\to0$ at
+$+\infty$. So $\phi=\tau\omega$ and $Ug=h$. The range of the isometry $U$ is closed and contains a dense set, so $U$ is unitary.
+
+Let $g$ be smooth with compact support. The Lagrange identity gives
+$\int_x^\infty\bar f\,Hg\,dy=\bar\lambda_0\phi-i\,B(g,f)$ with $\phi=\int_x^\infty\bar fg\,dy$, so \eqref{eq:sharp} with $Y=\phi$ is
+$H^\sharp Ug=UHg$. Here $Ug$ is smooth, vanishes to the right of the support of $g$, and is a multiple of $f/\tau$ to the left of it; and $f/\tau$ is
+square integrable near $-\infty$ with all its derivatives. Indeed, by the estimate above in its local form,
+$|f^{(j)}(y)|^2\le C\int_y^{y+1}|f|^2$, and since $\tau$ decreases, $\int_y^{y+1}|f|^2\tau(y)^{-2}\le\int_y^{y+1}|f|^2\tau^{-2}$; by Fubini's theorem
+$\int_{-\infty}^x|f^{(j)}|^2\tau^{-2}\le C\int_{-\infty}^{x+1}|f|^2\tau^{-2}=C/\tau(x+1)$. The derivatives of $f/\tau$ are sums of the
+$f^{(j)}/\tau$ times polynomials in the bounded quotients $f^{(a)}\overline{f^{(b)}}/\tau$. So
+$Ug\in W^{3,2}(\R)$. The operators $UHU^{-1}$ and $H^\sharp$ are self-adjoint (Lemma~I.\ref{I-lem:sa}) and agree on the image under $U$ of the
+functions of compact support, which are a core of $H$. So $H^\sharp\supseteq UHU^{-1}$, and self-adjoint operators that extend
+each other are equal.
+
+(ii) The first statement was shown above. Let $\operatorname{Im}\lambda>0$ and $\lambda\ne\lambda_0$. By
+\eqref{eq:sharp2} with $v=u=\psi_-$, for $y<x$
+\[
+\int_y^x|\psi_-^\sharp|^2=\int_y^x|\psi_-|^2+\frac{|X_{\psi_-}|^2}\tau(x)-\frac{|X_{\psi_-}|^2}\tau(y)
+\le\int_{-\infty}^x|\psi_-|^2+\frac{|X_{\psi_-}|^2}\tau(x),
+\]
+so $\psi_-^\sharp$ is square integrable near $-\infty$. For $\chi_+$, at $\bar\lambda$, $B(\chi_+,f)\to0$ at $+\infty$,
+so $X_{\chi_+}=\int_x^\infty\bar f\chi_+$, $|X_{\chi_+}|^2/\tau\le\int_x^\infty|\chi_+|^2$, and $\chi_+^\sharp$ is square
+integrable near $+\infty$. If $u^\sharp=0$, then $(X_u/\tau)'=-\bar fu^\sharp/\tau=0$ and $u$ is a multiple of $f$, so
+$\lambda=\lambda_0$, which is excluded for both functions. So they span $N_-(\lambda)$ and
+$N_+(\bar\lambda)$ for $H^\sharp$. By \eqref{eq:sharp2}, where now $\mu=\bar\lambda$, $B^\sharp(\psi_-^\sharp,\chi_+^\sharp)=B(\psi_-,\chi_+)$, and
+Lemma~I.\ref{I-lem:weyl}(iii) and \eqref{eq:sharp2} give the formula.
+
+(iii) By the decomposition after Lemma~I.\ref{I-lem:weyl}, $\dim N_+(\lambda_0)=2$.
+So there is $f\ne0$ in $N_+(\lambda_0)$ with $f(x_0)=0$. For every such $f$, $2\nu\tau(x_0)=-B(f,f)(x_0)=|f'(x_0)|^2$, so $f'(x_0)\ne0$; two
+independent functions of this kind would have a combination with $f(x_0)=f'(x_0)=0$, so $f$ is unique up to a factor.
+Since $f(x_0)=0$, $\psi_-^\sharp(x_0)=\psi_-(x_0)$ and $\chi_+^\sharp(x_0)=\chi_+(x_0)$, and (ii) gives the equality of
+the Green's functions, at $\lambda_0$ by continuity. With $(\log\tau)'=-|f|^2/\tau$,
+\[
+(\log\tau)''=-\frac{(|f|^2)'}\tau-\frac{|f|^4}{\tau^2},\qquad
+(\log\tau)'''(x_0)=-\frac{2|f'(x_0)|^2}{\tau(x_0)}=-4\nu ,
+\]
+and $(\log\tau)''(x_0)=0$. The derivative of $\operatorname{Im}(f'\bar f)/\tau$ is
+$\operatorname{Im}(f''\bar f)/\tau+\operatorname{Im}(f'\bar f)|f|^2/\tau^2$, which vanishes at $x_0$. Different $\nu$
+give different values of $q_{1,x}^\sharp(x_0)$.
+
+(iv) Let $f(x+1)=\rho f(x)$. Since $f\in N_+(\lambda_0)$, $0<|\rho|<1$ and $\tau(x+1)=|\rho|^2\tau(x)$, so $q_1^\sharp,p^\sharp$ are periodic.
+For $\lambda\ne\lambda_0,\bar\lambda_0$ the transformation is an
+isomorphism of the three-dimensional solution spaces by injectivity
+as in (ii). For the shift $Su(x)=u(x+1)$ one has
+$X_u(x+1)=\bar\rho X_{Su}(x)$, hence $S(u^\sharp)=(Su)^\sharp$.
+Thus the monodromies are conjugate, including at repeated multipliers.
+Their characteristic polynomials agree also at the two omitted energies
+by entire dependence on $\lambda$.

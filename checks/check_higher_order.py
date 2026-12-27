@@ -23,7 +23,7 @@ when R(r) = sum_j u_j B_j = z. f = psi psi^* = (1 / (p zeta^(p-1))) (1 + sum_s K
         phi_{2g} dz / F_y = sum_j e_j zeta^-j d zeta, phi_k dz / F_y = sum_r c_{k,r} zeta^(-r-1) d zeta; the wp_{1k} are read
         off from a_{14} by Proposition 7.3. Checked: c_{k,r} = 0 for r < k, c_{k,k} = 1 (k = 1, 2, 3, 6), e_1 = 0, hence
         u_2 = 4 e_2 - 4 wp_11.
-Not tested: the residue formula K_{s+1} = res L_p^{s/p} beyond p = 5, s = 4 (it is not proved in the paper for p >= 4).
+Not tested: the residue formula K_{s+1} = res L_p^{s/p} beyond p = 5, s = 4 (see check_residue_orders.py for further tests).
 Run time: about 75 seconds.
 """
 

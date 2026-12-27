@@ -1,0 +1,96 @@
+% bsq_6_ballistic_transport.tex Theorem 9.9 thm:finitegapcontinuum
+There are a monic polynomial $F_*$ of degree $r$, depending only on the band edges and with one zero in each open gap, a formally
+symmetric differential operator $\mathcal P$ of order $2r+1$ with bounded coefficients, and a bounded self-adjoint operator $K$ on
+$L^2(\R)$ such that
+\[
+ [\mathcal P,H]=0,\qquad \mathcal P^2=R(H),\qquad \mathcal V=2\mathcal P\,F_*(H)^{-1},
+\]
+\[
+ U_t^*(X+K)U_t=X+K+t\mathcal V\qquad\text{on }H^1(\R)\cap D(X),\ t\in\R .
+\]
+Consequently, with $C$ depending only on the band edges, for $t\ne0$
+\[
+ \left\|\frac1t\int_0^tU_s^*AU_sf\,ds-\mathcal Vf\right\|\le\frac{C\|f\|}{|t|},\qquad
+ \left\|\frac1tU_t^*XU_tf-\mathcal Vf\right\|\le\frac{\|Xf\|+C\|f\|}{|t|}
+\]
+for $f\in H^1(\R)$ and $f\in H^1(\R)\cap D(X)$, respectively. The constant $C$ in the first estimate can be replaced by a function
+of $t$ tending to zero only if $q$ is constant.
+
+\emph{The zeros.} The diagonal Green's function is $iF/(2w)$ with $w^2=R$ and
+$F(z,x)=\prod_{j=1}^r(z-\mu_j(x))$, $\mu_j(x)\in[E_{2j-1},E_{2j}]$, where
+\begin{equation}\label{eq:fgriccati}
+ \tfrac12FF_{xx}-\tfrac14F_x^2-(q-z)F^2=R,\qquad q=\sum_iE_i-2\sum_j\mu_j .
+\end{equation}
+The $\mu_j$ move on circles that cover the gaps twice \cite[(1.13), (1.66), (1.83) and Remark~1.24]{GH03}. Write
+$\mu_j=\frac12(E_{2j-1}+E_{2j})+\frac12(E_{2j}-E_{2j-1})\cos\alpha_j$. By \eqref{eq:fgriccati} at $z=\mu_j$ the Dubrovin equations
+are, after a choice of orientation of each circle,
+\begin{equation}\label{eq:fgangles}
+ \alpha_j'=\frac{2\sqrt{m_j(\mu_j)}}{\prod_{k\ne j}|\mu_j-\mu_k|},\qquad
+ m_j(\mu)=\prod_{i\ne2j-1,2j}|\mu-E_i| .
+\end{equation}
+This is a smooth vector field on a torus, with components bounded above and below by positive constants depending only on the edges.
+Hence $q$, the coefficients of $F$ and all their $x$-derivatives have such bounds.
+
+\emph{Bounded primitives.} Let $f$ be holomorphic near the closed gaps. The sign of $\prod_{k\ne j}(\mu_j-\mu_k)$ is fixed, so
+by \eqref{eq:fgangles}
+\[
+ \sum_{j=1}^r\frac{f(\mu_j)}{\prod_{k\ne j}(\mu_j-\mu_k)}=\frac{d}{dx}\sum_{j=1}^r\Phi_j(\alpha_j),\qquad
+ \Phi_j(\alpha)=\pm\int_0^\alpha\frac{f(\mu_j(\beta))}{2\sqrt{m_j(\mu_j(\beta))}}\,d\beta ,
+\]
+and $\Phi_j(\alpha)-c_j(f)\alpha$ is periodic. For $f=\mu^i$, $0\le i<r$, the left side is $1$ if $i=r-1$ and zero otherwise.
+The matrix $(c_j(\mu^i))$ is invertible: a real polynomial of degree less than $r$ in its kernel would have mean zero against a positive
+weight over each of the $r$ gaps, hence $r$ zeros. Thus $\alpha_j(x)=\alpha_j(0)+\kappa_jx+O(1)$ with $\kappa_j$ depending only on the edges.
+For $f=1/(z-\mu)$ the left side is $1/F(z,x)$ by partial fractions. Therefore
+\begin{equation}\label{eq:fgphase}
+ \int_0^x\frac{dy}{F(z,y)}=\Lambda(z)x+O(1)
+\end{equation}
+uniformly for $z$ in compact sets away from the closed gaps, and by Cauchy's estimate the same holds after differentiation in $z$.
+
+\emph{Derivative of the waves.} On the interior of a band take $w$ real with the sign of $F$, and put
+\[
+ d=\frac{F}{2w}>0,\qquad \varphi=\sqrt d\,\exp\Bigl(iw\int_0^x\frac{dy}F\Bigr),\qquad
+ \rho=\frac{\varphi_x}{\varphi}=\frac{F_x/2+iw}{F} .
+\]
+By \eqref{eq:fgriccati} these solve $H\varphi=E\varphi$, with $\overline\varphi\varphi_x-\overline\varphi_x\varphi=i$. They are the
+waves of Theorem~\ref{thm:continuum}. A dot denotes $\partial_E$. Since $(H-E)\dot\varphi=\varphi$, the Wronskian
+$\overline\varphi\dot\varphi_x-\dot\varphi\overline\varphi_x=d\dot\rho+i\dot\varphi/\varphi$ has derivative $-d$. Hence
+\begin{equation}\label{eq:fgdot}
+ \frac{\dot\varphi}{\varphi}=\frac i{2w}\int_0^xF\,dy+i\,d\dot\rho+c_1(E) .
+\end{equation}
+By \eqref{eq:fgphase} the left side is $i\,\partial_E(w\Lambda)\,x+O(1)$, and $d\dot\rho$ is bounded. So
+$\int_0^xF(E,y)\,dy=2w\,\partial_E(w\Lambda)\,x+O(1)$ at each interior energy. Interpolation in $E$ gives a monic polynomial
+$F_*$ of degree $r$ depending only on the edges, and a polynomial $Q(x,\cdot)$ of degree at most $r-1$ with
+\[
+ \int_0^xF(z,y)\,dy=xF_*(z)+Q(x,z),
+\]
+whose coefficients are bounded in $x$ in terms of the edges. At the two ends of a gap $F$ has weakly opposite signs, and its means there are
+not zero because \eqref{eq:fgangles} keeps $\alpha_j$ moving. So $F_*$ has a zero in each open gap, and $v=2w/F_*>0$ on the
+open bands. This is the speed $1/(\pi k')$, since $\pi k'$ is the mean of $d$.
+
+\emph{The correction.} Differentiate $\rho F=F_x/2+iw$ in $E$ and multiply \eqref{eq:fgdot} by $-ivF_*\varphi$. With the
+coefficients to the left of the powers of $H$, put
+\[
+ L=Q(x,H)+\tfrac12F_{zx}(x,H)-F_z(x,H)\frac d{dx},\qquad M=XF_*(H)+L .
+\]
+Then $M\varphi=F_*(E)\bigl(-iv\dot\varphi+c(E)\varphi\bigr)$ with a scalar $c(E)$. Applying $H-E$ gives
+\begin{equation}\label{eq:fgcommutator}
+ 2\mathcal P\varphi=2w\varphi,\qquad 2\mathcal P:=i[H,M]=AF_*(H)+i[H,L] .
+\end{equation}
+The order of $L$ is at most $2r-1$, so $\mathcal P$ has order $2r+1$. Its coefficients are bounded and purely imaginary, hence
+$\mathcal P\overline\varphi=-w\overline\varphi$. The differential operators $[\mathcal P,H]$ and $\mathcal P^2-R(H)$ annihilate
+$\varphi(\cdot,E)$ for all $E$ in a band and therefore vanish. Pairing the formal adjoint $\mathcal P^\dagger$ on
+$C_c^\infty(\R)$ with the waves shows that it is multiplication by $\pm w$ in the representation $\mathcal U$. So it is symmetric, and
+$\mathcal P^\dagger=\mathcal P$. Thus $2\mathcal P=\mathcal VF_*(H)$ on $H^{2r+1}(\R)$.
+
+By the location of its zeros $F_*(H)$ has a bounded inverse from $L^2$ to $H^{2r}$, with norm controlled by the edges. So
+$\widetilde K=LF_*(H)^{-1}$ is bounded on $L^2$ with such a bound and maps $H^2$ to $H^3$, and \eqref{eq:fgcommutator} gives
+$A+i[H,\widetilde K]=\mathcal V$ on $H^2(\R)$. Let $K=\frac12(\widetilde K+\widetilde K^*)$. As $A$ and $\mathcal V$ are symmetric,
+$i[H,K]=\mathcal V-A$ as a form on $H^2(\R)$. Integration along the evolution gives
+\[
+ \int_0^tU_s^*AU_sf\,ds=t\mathcal Vf-\bigl(U_t^*KU_t-K\bigr)f ,
+\]
+first for $f\in H^2(\R)$ and then for $f\in H^1(\R)$, where $A$ and $\mathcal V$ are bounded into $L^2$ and $U_s$ is uniformly bounded.
+The position identity on $H^1(\R)\cap D(X)$ in the proof of Theorem~\ref{thm:continuum} gives the rest, with $C=2\|K\|$.
+
+\emph{Sharpness.} If $Y(t)=U_t^*KU_t-K$ tends to zero in norm along $t\to+\infty$ or $t\to-\infty$, then $Y\equiv0$ as in Theorem~\ref{thm:finitegapvelocity}.
+Hence $A=\mathcal V$ on $H^2(\R)$ and $0=[H,A]=2iq'$.

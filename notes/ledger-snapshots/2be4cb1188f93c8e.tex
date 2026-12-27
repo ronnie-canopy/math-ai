@@ -1,0 +1,25 @@
+% bsq_2_floquet_three_point.tex Lemma 2.7 lem:position
+Let $\mathcal R u$ be the first component of $-i\,\bigl(\partial_\eta\operatorname{adj}(\eta-\mathcal J)\bigr)\,\partial_\lambda\mathcal J\,(u,u',u'')^T$, and
+\[
+ M=\int_0^xg(s,H,Q)\,ds+\mathcal R .
+\]
+Then $M$ is a differential operator with coefficients $O(1+|x|)$, and
+\begin{equation}\label{eq:pairflow}
+ i[H,M]=\mathcal F_\eta(H,Q),\qquad i[Q,M]=-\mathcal F_\lambda(H,Q).
+\end{equation}
+
+At a point of the curve where the eigenvalue is simple let $\Psi(x,\lambda)$ be the jet of an eigenfunction, analytic in $\lambda$, and write
+$\mathcal K=\operatorname{adj}(\eta-\mathcal J)$. Differentiating $\mathcal K(\eta-\mathcal J)=\mathcal F$ in $\eta$ gives
+\begin{equation}\label{eq:adjprime}
+ \mathcal K_\eta(\eta-\mathcal J)+\mathcal K=\mathcal F_\eta .
+\end{equation}
+Since $(\eta-\mathcal J)\Psi_\lambda=(\mathcal J_\lambda-\eta_\lambda)\Psi$, and since $\mathcal K$ and, by \eqref{eq:adjprime}, $\mathcal K_\eta$ on $\Psi$ take values in
+$\C\Psi$, we get $\mathcal F_\eta\Psi_\lambda=\mathcal K_\eta\mathcal J_\lambda\Psi+s\Psi$ with a scalar $s(x)$. Now $\Psi_x=\mathcal A\Psi$ and $\mathcal J_x=[\mathcal A,\mathcal J]$ with
+$\mathcal A_\lambda=-iE_{31}$. Differentiating in $x$ and using \eqref{eq:adjprime} once more,
+\[
+ s_x\Psi=\mathcal F_\eta\mathcal A_\lambda\Psi-\mathcal K_\eta(\eta-\mathcal J)\mathcal A_\lambda\Psi=\mathcal K\mathcal A_\lambda\Psi=ig\,\Psi ,
+\]
+because $\mathcal K$ has values in $\C\Psi$. So $M\psi=-i(\mathcal F_\eta\psi_\lambda-c\,\psi)$ with $c$ independent of $x$. The derivative is taken along the
+curve, where $H$ and $Q$ act on $\psi$ as $\lambda$ and $\eta$. Hence $[H,M]\psi=-i\mathcal F_\eta\psi$ and
+$[Q,M]\psi=-i\mathcal F_\eta\eta_\lambda\psi=i\mathcal F_\lambda\psi$. The two sides of \eqref{eq:pairflow} agree on $\ker(H-\lambda)$ for all but
+finitely many $\lambda$, hence as differential operators. The coefficients of $g$ and $\mathcal R$ are bounded.

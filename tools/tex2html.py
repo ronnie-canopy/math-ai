@@ -36,7 +36,7 @@ def theorem_numbers(text: str) -> dict[str, str]:
     out: dict[str, str] = {}
     n_sec = n_thm = 0
     pat = (r"\\section\*|\\section\{(?:[^{}]|\{[^{}]*\})*\}(?:\\label\{(?P<sl>[^}]*)\})?"
-           r"|\\begin\{(?:theorem|lemma|proposition|corollary|remark|conjecture)\}(?:\[[^\]]*\])?(?:\\label\{(?P<tl>[^}]*)\})?")
+           r"|\\begin\{(?:theorem|citedtheorem|lemma|proposition|corollary|remark|conjecture)\}(?:\[[^\]]*\])?(?:\\label\{(?P<tl>[^}]*)\})?")
     for mm in re.finditer(pat, re.sub(r"(?<!\\)%.*", "", text)):
         if mm.group(0) == r"\section*":
             continue
@@ -94,7 +94,7 @@ sec = 0
 thm = 0
 continuous_theorems = bool(re.search(r"\\newtheorem\{theorem\}\{Theorem\}\s*$", pre, re.MULTILINE))
 refs: dict[str, str] = dict(external)
-names = {"lemma": "Lemma", "theorem": "Theorem", "proposition": "Proposition", "corollary": "Corollary", "remark": "Remark", "conjecture": "Conjecture"}
+names = {"lemma": "Lemma", "theorem": "Theorem", "citedtheorem": "Theorem", "proposition": "Proposition", "corollary": "Corollary", "remark": "Remark", "conjecture": "Conjecture"}
 
 
 def structure(m: re.Match) -> str:
@@ -119,9 +119,9 @@ def structure(m: re.Match) -> str:
 
 body = re.sub(
     r"\\section\*\{(?P<st>[^}]*)\}|\\section\{(?P<st2>(?:[^{}]|\{[^{}]*\})*)\}(?:\\label\{(?P<sl>[^}]*)\})?"
-    r"|\\begin\{(?P<env>theorem|lemma|proposition|corollary|remark|conjecture)\}(?:\[(?P<tt>[^\]]*)\])?(?:\\label\{(?P<tl>[^}]*)\})?",
+    r"|\\begin\{(?P<env>theorem|citedtheorem|lemma|proposition|corollary|remark|conjecture)\}(?:\[(?P<tt>[^\]]*)\])?(?:\\label\{(?P<tl>[^}]*)\})?",
     structure, body)
-body = re.sub(r"\\end\{(theorem|lemma|proposition|corollary|remark|conjecture)\}", "</div>", body)
+body = re.sub(r"\\end\{(theorem|citedtheorem|lemma|proposition|corollary|remark|conjecture)\}", "</div>", body)
 body = body.replace(r"\begin{proof}", '<div class="proof"><i>Proof.</i> ').replace(r"\end{proof}", ' <span class="qed">&#9633;</span></div>')
 # Status notes are never part of a reading copy (RD, 2026-12-19); they stay in the .tex source and notes/.
 body = re.sub(r"\\begin\{status\}.*?\\end\{status\}", "", body, flags=re.DOTALL)
@@ -178,7 +178,7 @@ def lists(t: str) -> str:
 
 def inline(t: str) -> str:
     for a, b in ((r"\&", "&amp;"), (r'\"o', "ö"), (r'\"O', "Ö"), (r"\'e", "é"), (r"\'E", "É"), (r"\^O", "Ô"), (r"\_", "_"), (r"\"a", "ä"), (r"\"u", "ü"), (r"{\aa}", "å"), ("---", "—"), ("--", "–"), ("``", "“"), ("''", "”"), ("~", " "), (".\\ ", ". "),
-                 (r"\smallskip", ""), (r"\medskip", ""), (r"\noindent", ""), (r"\centering", "")):
+                 (r"\newpage", ""), (r"\smallskip", ""), (r"\medskip", ""), (r"\noindent", ""), (r"\centering", "")):
         t = t.replace(a, b)
     t = re.sub(r"\\(?:emph)\{([^{}]*)\}", r"<i>\1</i>", t)
     t = re.sub(r"\\textbf\{([^{}]*)\}", r"<b>\1</b>", t)

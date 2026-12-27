@@ -1,4 +1,4 @@
-"""Independent floating-point test (Claude, 2026-12-19, review #33) of the counterexample after Paper 0, Proposition 10.4
+"""Independent floating-point test (Claude, 2026-12-19, review #33) of the counterexample after Paper 0R, Proposition 3.4
 (Conjecture 3 of Bernatska and Skrypnyk, arXiv:2507.19179; first example of their Section 7).
 
 Written without check_conjecture3_certified.py: own root continuation (Newton with a nearest-root separation guard), own

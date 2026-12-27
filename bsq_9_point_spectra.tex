@@ -1,0 +1,1559 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+% References such as II.\ref{II-thm:transform} are to Part II of this series, read from its .aux file
+% (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[I-]{bsq_1_weyl_trace}
+\externaldocument[IV-]{bsq_4_scattering_embedded}
+\externaldocument[V-]{bsq_5_recovery_nonuniqueness}
+\externaldocument[VII-]{bsq_7_odd_order}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
+% copy to send, build with  sh tools/build_pdf.sh --no-status bsq_9_point_spectra
+\usepackage{comment}
+\newif\ifdraftnotes\draftnotestrue
+\ifdefined\nostatus\draftnotesfalse\fi
+\ifdraftnotes\newtheorem*{status}{Status}\else\excludecomment{status}\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[Point spectra in odd order]{Point spectra of differential operators of odd order with integrable coefficients}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Let $H=i\partial^n+\cdots$ be a self-adjoint differential operator of odd order $n=2k+1\ge3$ on the line whose coefficients in divergence form are
+smooth, bounded with all derivatives, and integrable. Its absolutely continuous spectrum is $\R$, so every eigenvalue is embedded. We determine which sets
+occur as point spectra. They are exactly the sets $S\subset\R$ with $\sum_{E\in S}|E|^{(n-2)/(n-1)}<\infty$, with any multiplicities from $1$ to $k$.
+Zero may be included or omitted.
+For $n=3$, the Lax operator $H=i(\partial^3+q_1\partial+\frac12q_{1,x})-p$ of the Boussinesq hierarchy, the condition is
+$\sum\sqrt{|E|}<\infty$. Here the two integrals $\int|q_1|$ and $\int|p|$ decide, up to absolute constants, which lists
+are possible, and for one eigenvalue tending to zero the limiting pairs of the two integrals, on the scale $\sqrt{|E|}$, are determined exactly. If $p=0$ the nonzero eigenvalues form precisely the symmetric sets
+with $\sum|E|^{1/3}<\infty$. For every set with this sum finite, symmetric or not, and arbitrary positive norming constants there is a system of infinitely many embedded solitons. We also describe what the scalar potential alone can do: it produces no
+eigenvalues, and in order three a phase integral characterizes its transfer matrices at one energy.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+A Schr\"odinger operator on the line with an integrable potential has no positive eigenvalues, and its negative eigenvalues satisfy $\sum\sqrt{|E|}<\infty$ (Weidl \cite{We96}).
+In odd order there is no region below the continuous spectrum. The absolutely continuous spectrum is the whole line (Theorem~VII.\ref{VII-thm:acodd}), and eigenvalues can
+occur at every real energy. Part IV \cite{PartIV} constructs them in order three, one at a time and in finite sets. This paper asks which sets occur if the coefficients are integrable, and what they cost.
+
+The reason for a summability condition is the conserved flux. An eigenfunction carries no flux. In odd order the flux is a
+quadratic form of even order $2k$ in the solution, and it does not contain the energy. So an eigenfunction satisfies the energy balance of an operator of order $n-1$ at energy
+zero, with the coefficient of $\partial$ as its potential. The energy enters only through the length on which the eigenfunction must oscillate. This leads to the exponent
+$\frac{n-2}{n-1}$, which is the critical Lieb--Thirring exponent in order $n-1$.
+
+\medskip
+In order three the condition is $\sum\sqrt{|E|}<\infty$. It is also sufficient.
+The construction joins compactly supported pairs at successively greater distances.
+With separate budgets $Q,P>0$ for the $L^1$ norms of $q_1,p$, the quantity that must
+be bounded, up to absolute constants, is
+\[
+ \sum_E \min\bigl\{|E|^{1/3}/Q,\ |E|^{1/2}/\sqrt{QP}\bigr\}
+\]
+(Theorem~\ref{thm:pointspectrum}). If $p$ vanishes identically, symmetry forces
+the nonzero eigenvalues to occur in opposite pairs, and the summability exponent
+changes to $1/3$ (Theorem~\ref{thm:pzero}).
+
+How much can one save by producing several eigenvalues with the same coefficients?
+The least sum of the two norms for a single small eigenvalue is asymptotic to
+$8\sqrt{|E|}$ (Theorem~\ref{thm:cost}). For finitely many energies of order $r^2$,
+the leading costs add if every gap divided by $r^3$ tends to zero or infinity.
+At the intervening scale a pair can cost strictly less than the sum of the two
+individual costs (Theorems~\ref{thm:clustercost} and~\ref{thm:criticalpair}).
+
+In order $n=2k+1$ the condition $\sum |E|^{(n-2)/(n-1)}<\infty$ is again sufficient.
+The two lowest coefficients suffice, and one can prescribe multiplicities from
+$1$ to $k$ (Section~\ref{sec:oddpoint}). The choice of coefficient matters.
+Section~\ref{sec:scalar} explains the restriction on transfers when only the scalar
+potential is available.
+
+\medskip
+
+\noindent\textbf{Summability of eigenvalues.} For Schr\"odinger operators Hryniv, Melnyk and Mykytyuk \cite{HMM20} showed that every infinite list of negative eigenvalues with $\sum\sqrt{|E|}<\infty$ occurs for a reflectionless integrable potential, with free norming constants.
+Theorem~\ref{thm:infsolitons} is the counterpart for embedded eigenvalues in order three. The solitons of the third-order operator go back to Deift, Tomei and Trubowitz \cite{DTT}. For finitely many levels see also
+Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU}, and Aktosun, Ercan and Unlu \cite{AEU} for the Kaup--Kupershmidt equation. Beals, Deift and Tomei \cite[Theorems~36.6, 37.19 and Remark~37.50]{BDT} insert poles within the generic self-adjoint class.
+In odd order this class has purely absolutely continuous spectrum. They explicitly exclude the standard Boussinesq solitons from this construction.
+Theorem~\ref{thm:oddeigen} has the exponent of the critical Lieb--Thirring inequality for $(-\partial^2)^k-V$ on the line, which is due to F\"orster and \"Ostensson \cite[Theorem~1.6]{FO04} for $k\ge2$. See also Ekholm and Enblom \cite{EE08}. The constant in Theorem~\ref{thm:cost} is that of Lyapunov's inequality.
+The proof for the symmetric lists in higher order uses a theorem of dos Santos and San Martin \cite{DS17} on flag manifolds.
+
+\medskip
+\noindent\textbf{Notation and inputs.} References such as Theorem~IV.\ref{IV-thm:exact} are to Part IV \cite{PartIV}, similarly for Part V \cite{PartV} and the odd-order paper \cite{PartVII}. In order three
+$q_1$ and $p$ are real, smooth, bounded with all derivatives, and integrable unless stated otherwise. The modified jet $v=(u,u_x,u_{xx}+\frac12q_1u)^T$ of a solution of $Hu=\lambda u$ satisfies
+\[
+ v'=\bigl(\mathsf E-\lambda\mathsf Y-\tfrac12q_1\mathsf X-p\,\mathsf Y\bigr)v,\quad
+ \mathsf E=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\
+ \mathsf X=\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix},\
+ \mathsf Y=\begin{pmatrix}0&0&0\\0&0&0\\i&0&0\end{pmatrix}.
+\]
+This is IV.\eqref{IV-eq:canonical}. For real $\lambda$ it conserves the form $B_0(v,w)=v_3\bar w_1-v_2\bar w_2+v_1\bar w_3$ of signature $(1,2)$, the flux. We write $\mathsf A=\mathsf E-\lambda\mathsf Y$ and $\mathsf Q=-\frac12q_1\mathsf X-p\,\mathsf Y$.
+The eigenvalues of $\mathsf A$ are the roots $\theta_1=\zeta$, $\theta_2$, $\theta_3$ of $\theta^3=-i\lambda$, where $\zeta=\zeta_+(\lambda)$ has the largest real part. Their eigenvectors are $e(\theta)=(1,\theta,\theta^2)^T$. For real $\lambda\ne0$ the roots are
+$\zeta$, $ik$ and $-\bar\zeta$, with $k=\lambda^{1/3}$ real. Put $\Theta=\operatorname{diag}(\theta_l)$ and $\mathsf P=(e(\theta_1),e(\theta_2),e(\theta_3))=\operatorname{diag}(1,\zeta,\zeta^2)\mathsf V$, with a fixed Vandermonde matrix $\mathsf V$ of cube roots of unity.
+
+The solution asymptotic to $e^{\zeta x}$ at $-\infty$ comes from the Volterra equation IV.\eqref{IV-eq:volterra}. Its coefficient of $e^{\zeta x}$ at $+\infty$ is the determinant $D(\lambda)$. The nonzero eigenvalues are the real zeros of $D$, all simple (Proposition~IV.\ref{IV-prop:decay}).
+For compact support an eigenfunction decays in both directions as a pure exponential, and Theorem~IV.\ref{IV-thm:exact} prescribes any finite point spectrum avoiding zero together with compatible transfer matrices at finitely many energies.
+In order $n=2k+1$ the free flux matrix is $\mathbf B_0$, with the entries $(-1)^b$ at the places $(b,a)$, $a+b=n-1$, $0\le a,b\le n-1$, and zeros elsewhere (Lemma~VII.\ref{VII-lem:odd}). In the quasi-derivatives of Section~\ref{sec:oddpoint} the same form is conserved at real energies.
+
+
+\section{Which sets occur in order three}\label{sec:pointspectrum}
+
+\begin{theorem}\label{thm:pointspectrum}
+For real integrable $q_1,p$, smooth and bounded with all their derivatives, the possible point spectra of $H$ are exactly the sets $S\subset\R$ satisfying
+\[
+                         \sum_{E\in S}\sqrt{|E|}<\infty .
+\]
+The sum is the supremum of the finite subsums. Zero may be included or omitted, and every eigenvalue is simple.
+Put $Q=\|q_1\|_1$ and $P=\|p\|_1$. For every $E\in S$,
+\begin{equation}\label{eq:invariantcost}
+ \pi |E|^{2/3}\le Q|E|^{1/3}+2P,\qquad
+ \sum_{E'\in S}\min\Bigl\{\frac{|E'|^{1/3}}Q,\frac{|E'|^{1/2}}{\sqrt{QP}}\Bigr\}\le5850 .
+\end{equation}
+If $P=0$, omit the second entry, and $5200$ suffices on the right. If $Q=0$, then $S=\varnothing$. Conversely, for all $Q,P>0$ every $S\subset\R$ for which the sum in \eqref{eq:invariantcost} is at most $1/7.445915$ is the point spectrum of $H$ for some such pair with $\|q_1\|_1\le Q$ and $\|p\|_1\le P$.
+\end{theorem}
+
+So up to absolute constants the two integrals decide which lists are possible. An eigenvalue has two ways to exist. Its state may oscillate on the length $|E|^{-1/3}$, where the free operator already balances $E$. This costs $|E|^{1/3}$ in $\|q_1\|_1$ alone. Or $p$ cancels $E$ over a longer interval, of length $1/\ell$. This costs about $|E|/\ell$ in $\|p\|_1$ and $\ell$ in $\|q_1\|_1$. The two ways cost the same at $|E|^{1/3}=P/Q$, and all levels share the two budgets.
+
+The bound has the form of a Lieb--Thirring inequality, for eigenvalues inside the absolutely continuous spectrum. For Schr\"odinger operators on the line
+Weidl \cite{We96} proved that $\sum|E|^{1/2}$ over the negative eigenvalues is bounded by the integral of the potential, and Hryniv, Melnyk and Mykytyuk
+\cite[Corollary~5.2]{HMM20} proved that every infinite list with this sum finite occurs, for exactly one integrable reflectionless potential for each choice of positive norming
+constants. Our bound is unchanged under
+$q_1\mapsto s^2q_1(s\,\cdot)$, $p\mapsto s^3p(s\,\cdot)$, $E\mapsto s^3E$, and no other norm of the coefficients enters. For levels with $|E|^{1/3}\ge P/Q$ the first inequality gives $|E|^{1/3}\le3Q/\pi$. Hence
+\begin{equation}\label{eq:rootsum}
+ \sum_{E\in S}\sqrt{|E|}\le5850\bigl(Q^{3/2}+\sqrt{QP}\bigr).
+\end{equation}
+The constants are far from optimal. For instance the energies $j^{-3}$, $j=1,2,\ldots$, can be prescribed even though their cube roots are not summable.
+
+\begin{proof}
+\emph{Simplicity.} At any real energy, including zero, the jets of eigenfunctions tend to zero at infinity since the eigenfunctions belong to $H^3(\R)$. Thus the conserved form $B_0$ of IV.\eqref{IV-eq:canonical} vanishes on every pair of such jets. A totally isotropic subspace for a form of signature $(1,2)$ has dimension at most one, and evaluation of the jet is injective by uniqueness.
+
+\emph{Energy cutoff.} For a nonzero eigenvalue put $\kappa=|E|^{1/3}$ and write the modified jet in the coordinates $z=\mathsf P^{-1}v$ of IV.\eqref{IV-eq:volterra}. Then
+\[
+ z'=(\Theta+D)z,\qquad D=\mathsf P^{-1}\mathsf Q\mathsf P,\qquad
+ \|D\|\le |q_1|/(2\kappa)+|p|/\kappa^2
+\]
+since $\mathsf V/\sqrt3$ is unitary. Write $f=|z_1|$, $g=(|z_2|^2+|z_3|^2)^{1/2}$ and let $\theta$ be the angle of $(f,g)$ from the first axis.
+By Proposition~IV.\ref{IV-prop:decay} the eigenfunction is proportional to both decaying solutions, so $\theta$ tends to zero on the left and $\pi/2$ on the right, since the two free modes are distinct columns of $\mathsf P$.
+The jet never vanishes. Where $fg>0$, the diagonal term contributes at most zero to $\theta'=(fg'-gf')/(f^2+g^2)$ since $\operatorname{Re}\theta_1$ is maximal. The other term contributes at most $\|Dz\|/\|z\|$ by Cauchy--Schwarz. The locally absolutely continuous angle has derivative zero almost everywhere on the two axis sets. Integration proves the first inequality in \eqref{eq:invariantcost}.
+
+\emph{Two ranges of energy.} If $Q=0$, the zero flux identity \eqref{eq:densityflux} below for any single eigenfunction, also at zero energy, gives $3\int|u_x|^2=0$ since $u,u_x$ vanish at both ends. Hence assume $Q>0$. We prove
+\begin{equation}\label{eq:costbound}
+ \sum_{|E|\ge1}|E|^{1/3}+\sum_{|E|<1}\sqrt{|E|}\le5200\int W,\qquad W=|q_1|+|p|/8 .
+\end{equation}
+Dilation by $1/s$ then gives, for every $s>0$ and $\kappa=|E|^{1/3}$,
+\[
+ \sum_{\kappa\ge s}\frac\kappa s+\sum_{\kappa<s}\Bigl(\frac\kappa s\Bigr)^{3/2}\le5200\Bigl(\frac Qs+\frac P{8s^2}\Bigr).
+\]
+For $P>0$ take $s=P/Q$ and multiply by $P/Q^2$. For $P=0$ multiply by $s$ and let $s\downarrow0$. This proves \eqref{eq:invariantcost}.
+
+\emph{Flux.} Use an arbitrary finite orthonormal family of eigenfunctions $u_j$ at nonzero eigenvalues. They and their jets decay exponentially at both ends by Proposition~IV.\ref{IV-prop:decay}. Write $\rho=\sum|u_j|^2$, $\tau=\sum|u_{j,x}|^2$. The conserved flux of each state is zero, so
+\begin{equation}\label{eq:densityflux}
+                          3\tau=\rho''+q_1\rho.
+\end{equation}
+No positivity hypothesis on $q_1$ enters.
+
+\emph{The length.} Exclude the free case. Choose $l(x)>0$ by
+\[
+                l(x)\int_{x-l(x)}^{x+l(x)}W=1.
+\]
+Existence and uniqueness follow by continuity and strict increase once the integral is positive. Interval inclusion gives $|l(x)-l(y)|\le|x-y|$. It is bounded below by $1/\|W\|_1$ and grows at most linearly. We need
+\begin{equation}\label{eq:coverlength}
+                       \int l^{-2}\le6\int W.
+\end{equation}
+On a compact set of centers choose a smallest radius, remove centers whose open intervals intersect that selected interval, and repeat. The remaining centers are compact, and disjointness and the lower bound on radii give finite termination. A center removed by $(x_i,l_i)$ has $l(x)\ge l_i$ and $|x-x_i|\le l_i+l(x)$. Within distance $2l_i$ the contribution to $\int l^{-2}$ is at most $4/l_i$. Outside, integrate $(|x-x_i|-l_i)^{-2}$ for another $2/l_i$. Sum over the disjoint intervals and exhaust the line.
+
+\emph{Spatial averages.} Partition the line by stepping right and left from zero, taking steps of length $t=l(x)/8$ from the current endpoint $x$. On every resulting interval $I$,
+\[
+      7t\le l\le9t,\qquad \int_I W\le1/(8t).
+\]
+Put $A=\int l\tau$, $B=\int\rho/l$, finite for our finite family. Averaging $\rho$ and using $|\rho'|\le2\sqrt{\rho\tau}$ gives $\sup_I\rho\le t^{-1}\int_I\rho+2\int_I\sqrt{\rho\tau}$. Hence
+\[
+ \int l|q_1|\rho\le(81/8)B+(9/4)\sqrt{AB}.
+\]
+The term $-\int l'\rho'$ costs at most $2\sqrt{AB}$, so \eqref{eq:densityflux} gives $3A\le(81/8)B+(17/4)\sqrt{AB}$ and $A\le(15/2)B$.
+
+Bessel's inequality for the normalized indicator of $I$ bounds the summed constant modes by one. For the deviations use
+\[
+ \int_I|u-u_I|^2=\frac1{2t}\int_{I^2}|u(x)-u(y)|^2\,dx\,dy
+ \le\frac{t^2}6\int_I|u_x|^2 ,
+\]
+where $u_I$ is the mean and $\int_{I^2}|x-y|\,dx\,dy=t^3/3$. Thus by \eqref{eq:coverlength}
+\begin{equation}\label{eq:weightedmass}
+ B\le\sum_I\frac1{7t}+\frac{A}{294}
+ \le\frac{81}7\int l^{-2}+\frac{A}{294},
+ \qquad B\le72\int W .
+\end{equation}
+
+\emph{Oscillation on a common scale.} For one nonzero eigenvalue put $r=\min(|E|^{1/3},|E|^{1/2})$. If $rt<4.1$, then $r\le36.9/l$ on $I$. Otherwise divide $I$ into $\lfloor rt/4.1\rfloor$ equal pieces $J$ of length $h$, so $4.1\le g=rh<8.2$. We claim
+\begin{equation}\label{eq:oscillate}
+ h\|u_x\|_{2,J}>\tfrac12\|u\|_{2,J}.
+\end{equation}
+Dilate $J$ to $[0,1]$. The new absolute energy $e$ and coefficient norms $m,n$ there satisfy
+\[
+ e=|E|h^3\ge g^3,\qquad e/h\ge g^2,\qquad
+ m=h\int_J|q_1|,\quad n=h^2\int_J|p|,\qquad 8m+n/h\le1.
+\]
+Thus for $z=8m$ we have $n\le(1-z)e/g^2$. This uses both powers in the definition of $r$.
+
+In the new units write $M=\|u\|_2$ on the piece. If \eqref{eq:oscillate} fails, the oscillation of $u$ is at most $M/2$. Taking the phase at a point of maximum modulus gives $\operatorname{Re}u\ge M/2$ and comparison with a point of modulus at most $M$ gives $|u|\le\mu=3M/2$.
+Put $\sigma=\sup|u_x|$ and $Z=u_{xx}+q_1u/2$, so $Z_x=-i(E+p)u-q_1u_x/2$ in these units. Average $Z$ against $2\sin^2(\pi x)$, whose second derivative has $L^1$ norm $8\pi$, and add its variation. Similarly use the mean and variation of $u_x$. Then
+\[
+ \sup|Z|\le(8\pi+m+e+n)\mu+\tfrac12m\sigma,\qquad
+ \sigma\le2\mu+\sup|Z|+\tfrac12m\mu ,
+\]
+so $\sigma\le(29.2+1.07(e+n))\mu$. Test the equation with $b=\sin^2(\pi x)$. Both $b,b'$ vanish at the ends, so
+\[
+ E\int bu=i\int b''u_x+\tfrac i2\int q_1(bu_x-b'u)-\int pbu .
+\]
+Using $\|u_x\|_2\le M/2$ gives
+\[
+ \frac{eM}4\le\frac{\pi^2}{\sqrt2}M+\frac{m\sigma}2+\frac{\pi m\mu}2+n\mu
+ \le (10.1+0.101ze+1.61n)M\le(10.1+0.101e)M ,
+\]
+since $1.61/g^2<0.101$. This contradicts $e\ge4.1^3$.
+
+As $4rh^2\le32.8t$ and $7t\le l$, summing \eqref{eq:oscillate} gives $r\int_I|u|^2\le4.7\int_I l|u_x|^2$ on long intervals. The split into short and long intervals may depend on the state. Summing over intervals and states and using \eqref{eq:weightedmass} gives $36.9B+4.7A\le5200\int W$ as an upper bound in \eqref{eq:costbound}.
+
+\emph{One energy.} For every sufficiently small $E\ne0$ there is a smooth compact pair with this eigenvalue and
+\begin{equation}\label{eq:blockcost}
+              \|q_1\|_1+\|p\|_1\le C\sqrt{|E|},
+\end{equation}
+with all fixed-order sup norms uniformly bounded and tending to zero. Use Proposition~IV.\ref{IV-prop:embedded}. Let $k=\sqrt[3]E$, $\kappa=\sqrt3|k|/2$, $r=\sqrt{|E|}\le\kappa$. Fix a smooth decreasing cutoff $b$ equal to one on $(-\infty,0]$ and zero on $[1,\infty)$, and define
+\[
+ F(y)=\tfrac12\int_0^y(1-b(v)^2)\,dv,\qquad a(x)=\kappa/(1+F(\kappa x)).
+\]
+On the left half $x\le3/r$ set
+\[
+ s=b(rx-1)a(x),\qquad t=-\operatorname{sgn}(k)b(\kappa x)a(x)/\sqrt3 .
+\]
+Extend $s$ oddly and $t$ evenly about $3/r$. Both vanish near this center. On the exteriors $s=\pm\kappa$ and $t=-k/2$. Set
+\[
+ q_1=3t^2-s^2-2s',\qquad p=-E-2s^2t-2t^3-3st'-s't-t'' .
+\]
+On $x\le1/r$, $2a'=-(1-b(\kappa x)^2)a^2$, hence $q_1=0$. For $1/r\le x\le2/r$, $a=O(r)$ and $a'=O(r^2)$, so $q_1=O(r^2)$. The function $p$ is $O(|E|)$ throughout and equals $-E$ from $1/\kappa$ to the center. Reflection gives \eqref{eq:blockcost}. Derivative bounds follow by the same scaling. On the right half the sign of $s$ and of $t'$ reverses, so both coefficients are even about the center. The wave $\exp\int(s+it)$ is the required eigenfunction.
+
+By the two perturbation steps of Theorem~IV.\ref{IV-thm:exact}(ii), a block can be made to have exactly its one eigenvalue and nonzero zero-energy transfer entry $(3,1)$, with arbitrarily small changes in $L^1$ and any finite number of smooth norms. The perturbations are in finitely many compactly supported smooth directions. For the finitely many larger energies use the same result without a uniform cost.
+
+\emph{Sufficiency.} We must preserve each prescribed eigenvalue in the limit and exclude new ones. Use modified jets $(u,u_x,u_{xx}+q_1u/2)$ and the constant flux form of IV.\eqref{IV-eq:canonical}. A null line has three real coordinates.
+
+\emph{Anchor and exterior.} If zero is unwanted, start with any nonzero compact smooth pair and keep the left exterior free forever. If zero is wanted, start instead with a positive smooth $f$ equal to $|x|^{-2}$ outside a compact interval and equal to one near zero. Put $s=f_x/f$, $q_1=-s^2-2s'$, $p=0$. Thus $Hf=0$ and $q_1=-8/x^2$ on both tails. At every finite stage outside a compact set keep these same tails. At zero the exterior solutions are $|x|^{-2},|x|,|x|^4$ on either end, with only the first square integrable. Normalize the zero solution by its fixed left tail.
+
+Choose a bounded control interval, called the anchor, containing a subinterval near its left endpoint on which both coefficients vanish, and an interior point where they do not both vanish. For the zero seed take the left endpoint inside the flat part and extend the interval into the right tail. Compact variations inside this interval leave some free subinterval at every finite stage. Keep the total perturbation there small enough in sup norm that the chosen nonzero value stays nonzero. Put every new block strictly to the right. The pair cannot be real analytic on the control interval at any finite stage.
+
+By Proposition~IV.\ref{IV-prop:onto}(ii), variations inside that interval prescribe all transfer differentials at any finite list of distinct energies independently. Hence the matching conditions between the incoming and outgoing null lines at those energies have jointly onto differential where matched. This includes zero with the specified algebraic tails. Indeed the transfer group acts transitively on null lines, as in Theorem~IV.\ref{IV-thm:exact}. Choose finitely many directions giving an invertible derivative in local coordinates. These assertions also apply to the new compact block on an interval strictly containing its support by Theorem~IV.\ref{IV-thm:exact}(i).
+
+\emph{Removing unwanted roots on a compact set.} With finitely many matched energies fixed, take a compact subset of the punctured real line disjoint from them. By Proposition~IV.\ref{IV-prop:decay}, there are finitely many unwanted roots there, all simple. Apply the same transfer argument at those roots and the fixed energies together. Keep the transfers at the fixed energies unchanged and give the unwanted line mismatches first variations transverse to their respective energy derivatives. Those derivatives are nonzero by simplicity of $D$ (it is a smooth nonvanishing factor times the pairing of the two lines in local frames). The lines are smooth in energy off zero by IV.\eqref{IV-eq:volterra}. In the exponential normalization the undamped diagonal factor is constant and the others decay exponentially in distance locally uniformly in these energies, even after energy differentiation with a smaller rate. The first order estimate in Step 2 of Theorem~IV.\ref{IV-thm:exact} removes each of these roots in a neighborhood, and compactness excludes others on the rest of the compact set. In detail, at an unwanted root $a$ choose the perturbation parameter $s$ so that the two linear terms of the three real mismatch coordinates, $(E-a)v+sw$, have independent vectors $v,w$. Their norm bounds $|E-a|+|s|$ from below up to a positive factor. The first-order remainder cannot offset that bound. The perturbation can be arbitrarily small. With zero included, its normalized wave is unchanged outside the anchor and varies continuously in $L^2$.
+
+\emph{Joining one block.} Suppose the existing pair matches the preceding list, with the required convention at zero. Ensure first that the next target $E$ is absent by the compact-set removal just proved. Put the new compact block on $[R,R+b]$ by translation, adding it to the existing coefficients there. Here $b$ is fixed during this step, however large. Use the anchor parameters to match the old targets, and three parameters on the block for its own target. At each fixed step the resulting matching equations converge in $C^1$ in these parameters as $R\to\infty$ to the uncoupled equations, in local line coordinates. We verify this next.
+
+At an old nonzero energy, compare the right decaying line at the anchor with and without the new block. At the new energy compare the left decaying line at $R$ with the free incoming line, and the right line at $R+b$ with the free outgoing line. In each comparison the distant piece has nonzero transmission determinant at the energy in question. To justify the limits, first truncate the fixed pair far beyond the anchor. For two compact pieces separated by a free length $L$, the exponential-coordinate gap matrix divided by $e^{\zeta L}$ is
+\[
+ \operatorname{diag}(1,e^{(ik-\zeta)L},e^{(-\bar\zeta-\zeta)L})
+       \longrightarrow \operatorname{diag}(1,0,0).
+\]
+Here $k$ is the real cube root of the energy being tested and $\operatorname{Re}\zeta>0$. Backwards the corresponding dominant coordinate is the last. In our normalization the forward surviving coefficient is $D$ of the distant left piece. For the backwards propagation, in the exponential basis $e(\zeta),e(ik),e(-\bar\zeta)$, the inverse transfer has last diagonal entry equal to the conjugate of the first diagonal entry of the transfer, by preservation of $B_0$. Thus the surviving coefficient is nonzero in each line comparison. This proves convergence of the normalized Jost vectors to nonzero multiples of the desired vectors, and thus convergence of lines. It also gives
+\begin{equation}\label{eq:joindet}
+ D_{\mathrm{joined}}(\lambda)\longrightarrow D_{\mathrm{old}}(\lambda)D_{\mathrm{block}}(\lambda)
+\end{equation}
+uniformly on each compact real set avoiding zero, including zeros of the factors. For \eqref{eq:joindet} take the first entry of the product, including both endpoint normalizations as in Proposition~IV.\ref{IV-prop:count}.
+
+For the untruncated old pair use IV.\eqref{IV-eq:volterra}, and its backwards analogue. The kernels for the exponential-normalized vectors have uniform bounds on these energy sets. The series of iterated integrals is bounded by $\exp(C\|W\|_1)$ independently of separation. Telescoping one factor gives a Lipschitz bound in the $L^1$ difference on bounded balls. Differentiating in a coefficient direction inserts that direction once, and the same estimate holds for the derivative with fixed directions of bounded $L^1$ norm. Thus the error in truncation tends to zero uniformly in the gap and locally in parameters, also for the first derivatives. Use vectors at the anchor for old targets and vectors at the new block for the new target, each normalized at its own evaluation point by the free exponential. At the block itself the old tail tends to zero on its fixed length. Nonzero surviving coefficients persist in sufficiently small parameter neighborhoods. This proves the claimed $C^1$ limits for the nonzero energies.
+
+\emph{Matching at zero when requested.} On the right of the inserted block normalize the decaying tail to value one at $R+b$. Its modified jet is $(1,-2/(R+b),2/(R+b)^2)$. Transport back across the block. The resulting modified jet $w$ at $R$ converges to the inverse free-background block transfer applied to $e_1$. Its third coordinate stays bounded away from zero by the nonzero $(3,1)$ entry arranged above. Indeed $(g^{-1})_{31}=\overline{g_{31}}$ for $g\in G$ by preservation of $B_0$. These limits hold in $C^1$ in the block parameters by finite-interval ODE dependence.
+
+On the old tail before the insertion, write the solution as $A x^{-2}+B x+C x^4$. At $R$,
+\[
+ \begin{pmatrix}1&1&1\\-2&1&4\\6&0&12\end{pmatrix}
+ \begin{pmatrix}A/R^2\\BR\\CR^4\end{pmatrix}
+ =\begin{pmatrix}w_1\\Rw_2\\R^2w_3+4w_1\end{pmatrix}.
+\]
+Thus $A=R^4(w_3/18+O(R^{-1}))$, $B/A=O(R^{-3})$, $C/A=O(R^{-6})$, with the same bounds for parameter derivatives of the ratios. Dividing by $A$ gives convergence of the right line on the fixed old core to the previous one. Moreover the squared $L^2$ error on the gap is $O(R^{-3})$, by integrating the squares of $x/R^3$ and $x^4/R^6$. The inserted block and its outgoing tail after division have squared norm $O(R^{-8})$ and $O(R^{-7})$ respectively. Normalize finally by the unchanged left tail once the lines match. The scalar relating the two normalizations tends to the old matching scalar by continuity on the fixed core. Thus the normalized zero state converges in $L^2$ to the old one as the gap grows and the changes on the old core go to zero.
+
+The limiting matching derivative is now block diagonal and invertible. Stability of a simple zero under $C^1$ perturbations gives exact matches at all targets with changes in the chosen parameters tending to zero. Indeed, for matching map $F_R$ and limiting derivative $T$ at the origin, $v\mapsto v-T^{-1}F_R(v)$ contracts a small closed ball into itself for large $R$. No uniform lower bound on this derivative over the infinitely many steps is needed.
+
+\emph{Protecting the complement.} Enumerate the nonzero list, which is finite or tends to zero by hypothesis, and put
+\[
+ K_n=\{\lambda:1/n\le|\lambda|\le n,\quad
+      \operatorname{dist}(\lambda,S\cup\{0\})\ge1/n\}.
+\]
+They increase and exhaust the unwanted nonzero energies. Prepare each block $B_n$ with exactly its one nonzero eigenvalue, using \eqref{eq:blockcost} and perturbations summable in $L^1$ and every fixed smooth norm. Write $D_n$ for the determinant after step $n$. If the first target is already present, remove it by varying the coefficients on the control interval. At step $n$ join the prescribed block, then remove unwanted roots on $K_n$ and at the next target if there is one. On $K_{n-1}$ the previous determinant and the new block determinant are already nonzero. By \eqref{eq:joindet}, the smallness of the matching changes and the arbitrary smallness of the removal perturbation, arrange
+\begin{equation}\label{eq:protect}
+ |D_n|\ge(1-2^{-n}) |D_{n-1}|\,|D_{B_n}|\quad\text{on }K_{n-1}
+\end{equation}
+with $K_0$ empty. At the same time make all joining and removal corrections together smaller than $2^{-n}$ in $L^1$ and $C^n$, and the change of the normalized zero state smaller than $2^{-n}$ in $L^2$ if applicable. For a finite list continue with removal steps only, using the factor one for absent blocks. The same procedure with only removal steps handles $S=\{0\}$. The empty set is free.
+
+The coefficients converge in $L^1$ and all fixed smooth norms. Indeed the translated blocks have disjoint supports, their fixed-order sup norms tend to zero, and their $L^1$ norms are summable by hypothesis. The corrections converge absolutely. The Volterra estimate gives convergence of $D_n$ on each $K_j$ and at each prescribed nonzero energy. On $K_j$, $\sum_{n>j}\|D_{B_n}-1\|_\infty<\infty$ by Proposition~IV.\ref{IV-prop:decay}(i). Every factor is nonvanishing there. Thus \eqref{eq:protect} gives a strictly positive lower bound on $K_j$ in the limit. Every prescribed nonzero root persists and no others appear. If zero was omitted, the free left tail excludes it. If included, the normalized zero states converge in $L^2$ to a nonzero function $u$ by their fixed left normalization. Passing to the limit in distributions gives $Hu=0$. Indeed the equation first gives $u_{xxx}\in H^{-1}$, hence $u\in H^2$, and then $u_{xxx}\in L^2$. The left tail permits only one square-integrable solution.
+
+\emph{A block with a long central interval.} First work at energy $1$. In the modified jet let
+\[
+ J(a,d)=(u,v,w)^T=e^{d(\mathsf E-\mathsf Y)}e^{a\mathsf Y}e(e^{-i\pi/6}).
+\]
+This is the left decaying mode after a pulse of $p$ of mass $-a$ and a free interval of length $d$. There is a simple zero of $(\operatorname{Im}(v/u),\operatorname{Im}(w/u))$ within $10^{-10}$ in maximum norm of
+$(1.827070854312288,0.736834689489643)$. Indeed on this box ball arithmetic gives $u\ne0$, $0.68<\operatorname{Re}(v/u)<0.69$, and the Newton map with fixed approximate inverse at the center has derivative norm below $10^{-6}$ and image within $10^{-12}$ of the center.
+Replace the pulse by a smooth negative bump and follow the free interval by a smooth transition from $p=0$ to $p=-1$. Keep $q_1=0$ there. The parameters $a,d$ can be adjusted to preserve this real line at the end of the transition. Indeed in a stretched coordinate on a pulse of width $\delta$ the generator is $\delta(\mathsf E-\mathsf Y)+a b\mathsf Y$ for a fixed smooth nonnegative bump $b$ of integral one, and on the transition it is $O(\delta)$. Thus the jet depends smoothly on the widths through zero. Fix small positive widths so the cost on this side is below $1.84$ and $t=v/u\in(0.68,0.69)$. Nullity gives $w/u=t^2/2$.
+
+On $[-L,L]$, $L\ge0.1$, put $p=-1$ and let $f$ be $1+t(L-|x|)/2$ convolved with a smooth even nonnegative mollifier of radius $0.01$. Set $q_1=-4f''/f$. Then $f^2$ solves the equation and its left jet is $(1,t,t^2/2)$. Reflect the left coefficients on the right. Conjugate reflection of the matched solution supplies the decaying right tail. Thus
+\[
+ \|q_1\|_1\le\frac8{L+2/t-0.01}<\frac8{L+2.88},\qquad \|p\|_1<2L+3.68 .
+\]
+Indeed $-f''$ has mass $t$ and is supported within $0.01$ of the center. All fixed-order coefficient norms in the supremum metric are uniformly bounded as $L$ grows.
+
+\emph{The two budgets.} Put $s=P/Q$ and $\kappa=|E|^{1/3}$. We prove the stronger sufficient condition
+\begin{equation}\label{eq:twolists}
+ 7.445915\sum_{\kappa\ge s}\frac\kappa Q+4\sum_{0<\kappa<s}\frac{\kappa^{3/2}}{\sqrt{QP}}\le1.
+\end{equation}
+For $0<\kappa<s$ take $x=\sqrt{\kappa/s}$ and $L=2/x-1.9$. The two costs above are strictly below $4x,4/x$. For negative energy change the sign of $p$ and conjugate. Dilation by $\kappa$ gives costs below $4\kappa^{3/2}/\sqrt s$ and $4\kappa^{3/2}\sqrt s$, with every fixed-order sup norm tending to zero as $\kappa\to0$.
+For the finitely many $\kappa\ge s$, dilate the two bumps after Theorem~\ref{thm:pzero}, whose construction uses only the necessary angular bound here. This costs strictly less than $7.445915\kappa$ in the first norm and zero in the second.
+As above, the perturbations of Theorem~IV.\ref{IV-thm:exact}(ii) retain just the chosen level in each block and make the zero transfer entry $(3,1)$ nonzero. By \eqref{eq:twolists} both total costs have strict slack, so these perturbations, the initial anchor and the joining corrections fit inside the budgets. If zero is prescribed, dilate its seed by a small factor.
+\end{proof}
+
+\emph{One level.} For $0<|E|\le1/64$, set $x=|E|^{1/6}\le1/2$ and use $L=2/x-2.35$ instead. After dilation by $x^2$ both norms are strictly below
+\[
+                  4\sqrt{|E|}-0.9|E|^{2/3},
+\]
+since $4x^3/(1+0.265x)$ and $4x^3-x^4$ bound the respective costs. The strict inequalities survive removal of all other levels.
+
+At $E=1$ both norms can be made less than $2.7540377$ with point spectrum exactly $\{1\}$, even with $q_1\ge0$, $p\le0$. Take $a=0.9052176$, $d=1.253672$ in $J$ above. Place the left pulse at $-d$, its reflection at $d$ and central pulses of masses $m,c$ in $q_1,p$ respectively. For energy $\epsilon k^3$, $\epsilon=\pm1$, $k\ge0$, use the same formula for $J$ with free generator $\mathsf E-\epsilon k^3\mathsf Y$ and initial exponent $ke^{-i\epsilon\pi/6}$. After half the central pulse the matching tests following Proposition~IV.\ref{IV-prop:cs} become
+\[
+ G_\epsilon=\operatorname{Re}((v-mu/4)\bar u),\qquad
+ H_\epsilon=\operatorname{Im}((w-mv/4-icu/2)\bar u).
+\]
+They must vanish even at a node. At $\epsilon=k=1$ we have $u\ne0$, so choose $m=4\operatorname{Re}(v/u)$ and $c=\operatorname{Im}(2w/u-mv/(2u))$. The derivative in $(m,c)$ is triangular with nonzero diagonal. Ball arithmetic gives $c<0$, $2.7540375<m<2a-c<2.7540377$. On $[0,2]$ it gives $H_->0.8$, and on the successive intervals cut at $7/8,9/8$ it gives $-G_+,G_+',G_+>0.18$, respectively. These bounds use intervals of length $1/32$ and the differentiated jet as in the two-bump calculation below.
+Smooth the pulses with even bumps of small common width. The central half transfer tends smoothly to $\exp(-m\mathsf X/4-c\mathsf Y/2)$. Adjust $m,c$ by the implicit function theorem to keep the level at $1$. The strict signs persist uniformly, and \eqref{eq:invariantcost} excludes $k\ge2$. Zero is impossible by compact support. Thus the single summand in \eqref{eq:invariantcost} can exceed $0.3631032$.
+
+\begin{status}
+Draft of 24 December 2026, independent review and priority check pending.
+Claude removed the height bound on $q_1$. Codex added the angle estimate and revised constants. Claude added the high range, the form \eqref{eq:invariantcost} with two budgets and its converse (26 December 2026).
+Codex, 26 December 2026, issue 188. \texttt{check\_common\_scale.py} verifies the new rational estimates for both ranges, including the margin $0.169229$ and the bound $5194.8$ before rounding.
+The script \texttt{check\_two\_budgets.py} checks the earlier high range, the dilation and the two block costs, and evaluates the sum on explicit families. It does not test the joining argument.
+Codex, 26 December 2026. \texttt{check\_one\_level.py} uses Arb at 128 bits for the real jet contraction, cost bounds and both signs on 128 intervals. Smooth continuation, gluing and spectral exclusion after smoothing are analytic. Optimality and priority open.
+The scripts \texttt{check\_invariant\_cost.py} and \texttt{check\_mixed\_cost.py} test rational constants, concentrated coefficients, 1500 explicit shapes, angular speeds, an exact profile at both signs and the dilation identities. These finite tests do not verify the infinite sum. Independent review of the improvements and priority open.
+The script \texttt{check\_threshold\_converse.py} checks the constants of the spatial averages, seed identity, cancellation and tail powers symbolically.
+For both signs it integrates the modified jet at $|k|=1/4,1/16$ (outgoing line errors below $3\cdot10^{-11}$)
+and measures the costs down to $|k|=2^{-32}$. It tests the zero line with a fixed transfer.
+The compact gluing tests in \texttt{check\_eigen\_gluing.py} concern finite lists. Neither check verifies the limiting argument.
+\end{status}
+
+\section{Sharp costs in order three}\label{sec:costs}
+How large must the two integrals be for eigenvalues of small energy? For one level, and for levels that are not too close to each other, the answer is exact.
+
+\begin{theorem}\label{thm:cost}
+Under the hypotheses of Theorem~\ref{thm:pointspectrum}, let the coefficients vary with a nonzero eigenvalue $E$ tending to zero. Put $r=\sqrt{|E|}$. The finite limits
+\[
+             (Q,P)=\lim_{E\to0}r^{-1}(\|q_1\|_1,\|p\|_1)
+\]
+are exactly the positive pairs with $QP\ge16$. The same limits are possible with compact support and point spectrum exactly $\{E\}$. In particular for any $\alpha,\beta>0$,
+\[
+ \inf_{E\text{ an eigenvalue}}(\alpha\|q_1\|_1+\beta\|p\|_1)
+     =(8\sqrt{\alpha\beta}+o(1))\sqrt{|E|},
+\]
+where the infimum is over the coefficients for fixed $E$.
+
+If $QP=16$, center an eigenfunction at any maximum of its modulus and normalize it to one there. In the variable $y=r(x-x_{\max})$ its modulus converges locally uniformly to
+\[
+                   (1-2|y|/P)_+^2 .
+\]
+In this variable the measures $r^{-2}q_1(x)\,dy$ and $-p(x)\,dy/E$ converge weakly to $Q\delta_0$ and Lebesgue measure restricted to $[-P/2,P/2]$, respectively.
+\end{theorem}
+
+\emph{Why $16$.} This is the constant of Lyapunov's inequality: if a nontrivial solution of $f''+vf=0$ vanishes at both ends of an interval of length $P$, then $P\int v_+>4$, and $4$ is the best constant (see Dhar and Kong \cite[(1.3) and Theorem~1.2]{DK16}). The square root $f$ of the modulus of an eigenfunction satisfies $4f''\ge-Vf$ with $V=q_1/r^2$ in the variable $y$,
+and in the limit $E\to0$ it is nonzero only on a length at most $P$. With $v=V/4$ this suggests $QP\ge16$. The functions before the limit need not have zeros, so the proof uses a convexity bound instead of the inequality itself.
+
+\begin{proof}
+\emph{A limit equation.} Take a sequence with finite limits, use the stated normalization and write $U(y)$ for the eigenfunction, $V=q_1/r^2$, $W=-p/E$. Primes here denote $y$ derivatives. The norms $\|V\|_1,\|W\|_1$ tend to $Q,P$. The integrated flux identity \eqref{eq:densityflux} gives
+\[
+       3\|U'\|_2^2=\int V|U|^2\le\|V\|_1 .
+\]
+Thus after extraction $U\to U_0$ locally uniformly, $U_0(0)=1$, and $W\,dy\to\mu$ against continuous functions vanishing at infinity, with $\|\mu\|\le P$.
+
+We claim that $U_0(dy-d\mu)=0$. The issue is that $V$ may concentrate. Write $Z=U''+VU/2$ and $M=\|U'\|_\infty$, finite for each member. By IV.\eqref{IV-eq:canonical},
+\[
+       Z'=-i(E/r^3)(1-W)U-VU'/2 .
+\]
+On any unit interval the variation of $Z$ is at most $C(r^{-1}+M)$ for $r\le1$. Its average against a translate of a fixed smooth nonnegative bump of integral one supported in that interval is bounded independently of $r$, by integrating $U''$ twice against the bump. Hence $\|Z\|_\infty\le C(r^{-1}+M)$. Averaging $U'$ on intervals of length $h=\sqrt r$ gives
+\[
+ M\le 2/h+h\|Z\|_\infty+\|V\|_1/2 ,
+\]
+so $M=O(r^{-1/2})$ by absorption. Now $rZ'\to0$ in distributions by the definition of $Z$, and $rVU'\to0$ in $L^1$. This proves the claim since $|E|=r^2$. In particular $\mu$ equals Lebesgue measure on $\{U_0\ne0\}$, whose length is therefore at most $P$. No uniform bound on the heights of the coefficients was used.
+
+\emph{The length forced by the flux.} Put $f=|U|^{1/2}$. On the component of $\{U\ne0\}$ containing zero, write $U=f^2e^{i\theta}$. The pointwise flux identity gives
+\[
+           4f''=(3(\theta')^2-V)f,\qquad f(0)=1,\quad f'(0)=0 .
+\]
+As $0<f\le1$, for $y\ge0$ we obtain
+\[
+ f(y)\ge 1-\tfrac14\int_0^y(y-z)V_+(z)\,dz
+       \ge 1-\tfrac y4\int_0^\infty V_+ .
+\]
+These bounds apply up to the first zero, which cannot occur while the last expression is positive. Use the reflected bound on the left. Extract limits $m_-,m_+$ of the two half-line masses of $V_+$, so $m_-+m_+\le Q$. Thus $f_0=|U_0|^{1/2}$ is positive throughout $(-4/m_-,4/m_+)$, with an infinite endpoint for a zero mass. Consequently both masses are positive and
+\[
+                 P\ge4/m_-+4/m_+\ge16/(m_-+m_+)\ge16/Q .
+\]
+
+If $QP=16$, all inequalities are equalities. Both masses equal $Q/2$, the negative part of $V$ tends to zero in $L^1$, and $\mu$ is already exhausted on $(-P/2,P/2)$. Continuity gives $f_0(\pm P/2)=0$ and $f_0=0$ outside. For $0<y<P/2$ the first bound on $f$ improves the second by
+$\frac14\int_0^\infty\min(y,z)V_+(z)\,dz$.
+Taking the upper limit of this improvement and then letting $y$ increase to $P/2$ shows that the mass on $[\delta,\infty)$ tends to zero for each $\delta>0$. Reflection gives $V\,dy\to Q\delta_0$. On each open half of the interval $f_0$ is convex, by $4f''\ge-V_+$ in distributions on compact subintervals for all sufficiently late members. Its chord is the lower bound already proved, hence $f_0$ is linear there. The limits are unique, and convergence of the total variation norms to those of the limits gives tightness, proving the asserted convergence without extraction.
+
+\emph{Realizing the pairs.} Choose $a,c>0$. We construct a block on $[-a/r,c/r]$ with
+\[
+                    Q=4(1/a+1/c),\qquad P=a+c .
+\]
+These values fill the stated region by varying $a$ between zero and $P$ with $c=P-a$. Use the end profiles of the proof of Theorem~\ref{thm:pointspectrum}, measuring distance inwards from each end and reversing the sign of $s$ at the right end. Omit the cutoff $b(rx-1)$ there, retaining the factor $b(\kappa x)$ in $t$ in the inward coordinate. Each end layer of length $1/\kappa$ has $q_1=0$ and $p=O(|E|)$. Beyond the layers $t=0$, so $p=-E$. The two continuations of $s/r$ in the coordinate $y=rx$ are
+\[
+ L(y)=\frac{2}{a+y+d},\qquad R(y)=\frac{-2}{c-y+d},
+ \qquad d=(1+2F(1))r/\kappa .
+\]
+Indeed $F(v)=F(1)+(v-1)/2$ for $v\ge1$. Use $L$ to the left of $-\eta$ and $R$ to the right of $\eta$ in the interior, where $\eta=r/\kappa\to0$. Between them put $s/r=B L+(1-B)R$ with $B=b((y+\eta)/(2\eta))$. Then
+\[
+ V=B(1-B)(L-R)^2-2B'(L-R)\ge0
+\]
+there and $V=0$ elsewhere. The first term has integral $O(\eta)$ and the second has integral tending to $4(1/a+1/c)$. The end layers contribute $O(r/\kappa)$ to $\|p\|_1/r$. Proposition~IV.\ref{IV-prop:embedded} gives the eigenvalue, and the perturbation steps of Theorem~IV.\ref{IV-thm:exact}(ii) remove all others at cost $o(r)$ in $L^1$.
+
+Finally $\alpha Q+\beta P\ge8\sqrt{\alpha\beta}$ with equality for $a=c=2\sqrt{\alpha/\beta}$. Any competing sequence of bounded normalized cost has a subsequence with finite limiting budgets. This proves the infimum formula.
+\end{proof}
+
+\begin{status}
+Proof added 24 December 2026. Independent review and priority check pending.
+The script \texttt{check\_threshold\_cost.py} checks the flux and interpolation identities symbolically, then integrates the layers separately for both signs of the end profile. At $|k|=2^{-64}$ it finds $(4,4)$, $(16/3,4)$, $(16,1)$ and $(2,8)$ to within $10^{-8}$. The compactness and rigidity arguments are analytic only.
+\end{status}
+
+\emph{Why the limit matters.} No inequality $c\,|E|\le\|q_1\|_1\|p\|_1$ with $c>0$ holds for individual eigenvalues. Indeed $p$ can vanish, as in the example after Proposition~IV.\ref{IV-prop:cs} and in Theorem~\ref{thm:pzero}. Dilation makes the energy arbitrarily small, but then $\|q_1\|_1/\sqrt{|E|}$ diverges.
+
+\subsection*{Separate coefficient budgets}
+
+For $Q>0$, $P\ge0$, let $M(Q,P)$ and $T(Q,P)$ be the suprema of $\sqrt{|E|}$ for one eigenvalue and of $\sum_E\sqrt{|E|}$ for all eigenvalues, respectively, over smooth compactly supported real pairs with $\|q_1\|_1\le Q$, $\|p\|_1\le P$. The support interval is unrestricted.
+
+\begin{corollary}\label{cor:budgets}
+There are absolute constants $c,C>0$ such that
+\[
+ c\sqrt{Q^3+QP}\le M(Q,P)\le T(Q,P)\le C\sqrt{Q^3+QP}.
+\]
+Moreover $M(Q,P)/\sqrt{QP}\to1/4$ as $P/Q^2\to\infty$.
+\end{corollary}
+
+\begin{proof}
+The upper bound follows from \eqref{eq:rootsum}. For the limit use dilation by $s=Q/P$, which sends the budgets to $x=Q^2/P$ each and multiplies the objective by $s^{3/2}$. Thus the ratio is $M(x,x)/x$.
+Every admissible energy tends uniformly to zero as $x\downarrow0$ by the upper bound. Theorem~\ref{thm:cost} with equal prices gives $2x\ge(8+o(1))\sqrt{|E|}$. Conversely for fixed $0<\delta<1$ take $\sqrt{|E|}=(1-\delta)x/4$ and use the compact examples there with both costs asymptotic to $4\sqrt{|E|}$. This proves the limit and gives the lower bound for large $P/Q^2$.
+For bounded $P/Q^2$, dilate one fixed example from Theorem~IV.\ref{IV-thm:positivecontrol} with eigenvalue $1$ and $p=0$ to spend exactly $Q$ on $q_1$. This gives a fixed positive multiple of $Q^{3/2}$.
+\end{proof}
+
+Even if both coefficients are nonnegative and nonzero, $\|q_1\|_1\|p\|_1$ has no lower bound $c\,|E|$ with $c>0$. Take the regular realization in the proof of Theorem~IV.\ref{IV-thm:positivecontrol} at energy $1$ and add $p=\varepsilon h$ for a nonzero nonnegative smooth bump $h$. Keep the transfer at $1$ fixed by the implicit function theorem using variations supported where $q_1>0$. The first norm stays bounded and the second tends to zero.
+
+\begin{status}
+Codex, 26 December 2026. Consequence of Theorems~IV.\ref{IV-thm:positivecontrol}, \ref{thm:pointspectrum} and \ref{thm:cost}. The script \texttt{check\_positive\_control.py} checks the scaling algebra and first-order compensation at two positive energies. It does not test the supremum or certify the implicit function argument. Independent review and priority open.
+\end{status}
+
+\subsection*{Several eigenvalues}
+
+\begin{theorem}\label{thm:clustercost}
+Let $r\downarrow0$ and prescribe $N$ distinct energies $E_j(r)$ with
+$E_j(r)/r^2\to\lambda_j\ne0$. The $\lambda_j$ may repeat. Suppose for each pair
+\[
+          |E_i(r)-E_j(r)|/r^3\longrightarrow 0\quad\text{or}\quad\infty .
+\]
+For the coefficients of Theorem~\ref{thm:pointspectrum} realizing these eigenvalues, the possible finite limits
+$(Q,P)$ of $(\|q_1\|_1,\|p\|_1)/r$ are exactly the positive pairs with
+\[
+           QP\ge16T^2,\qquad T=\sum_{j=1}^N\sqrt{|\lambda_j|}.
+\]
+The same holds for compact support and exactly the prescribed point spectrum. The infimum of the combined norm is $(8T+o(1))r$.
+
+At equality $QP=16T^2$, group indices with gaps $o(r^3)$ into classes. Normalize eigenfunctions in $L^2(dy)$ for $y=rx$. After extraction and finitely many translations separating to infinity in $y$, the limits on the corresponding copies of the line have the following form. A class of size $m$ at $\lambda$ has $m$ intervals of length $4\sqrt{P/(Q|\lambda|)}$, disjoint in their interiors across all classes. Its limits are a unitary mixture of the $L^2$-normalized squares of the symmetric tents on those intervals, extended by zero. No norm is lost.
+\end{theorem}
+
+\begin{proof}
+\emph{The scaled states.} Write $y=rx$, $V=q_1/r^2$, $W=-p/r^2$ and $\ell_j=E_j/r^2$. Work along any sequence giving finite limiting costs. Normalize the eigenfunctions $U_j$ in $L^2(dy)$, so they are orthonormal. Both $\|U_j'\|_2$ and $\|U_j\|_\infty$ are uniformly bounded, since
+\[
+ 3\|U_j'\|_2^2\le\|V\|_1\|U_j\|_\infty^2,\qquad
+ \|U_j\|_\infty^2\le2\|U_j'\|_2 .
+\]
+Here and below primes denote $y$ derivatives. With $Z_j=U_j''+VU_j/2$,
+\[
+ Z_j'=-i(\ell_j-W)U_j/r-VU_j'/2,\qquad \|U_j'\|_\infty=O(r^{-1/2})
+\]
+by the unit interval estimate of Theorem~\ref{thm:cost}. Thus in any translated coordinates where $W\,dy$ converges vaguely to $\mu$ and the $U_j$ locally uniformly to $u_j$, we have $u_j(\lambda_j\,dy-d\mu)=0$.
+
+Group indices into classes by $|E_i-E_j|=o(r^3)$, and denote the common limit of $\ell_j$ in a class by $\lambda$. We first show that no unit combination $U=\sum c_jU_j$ in one class can have $\|U\|_\infty\to0$. Take $g$ to be the convolution of $U$ with a fixed smooth nonnegative mollifier of integral one and sufficiently small support. The uniform derivative bound in $L^2$ gives $\|U-g\|_2\le1/2$, while $\|g'''\|_2$ and $\|g'\|_\infty$ are bounded. Pair the equations for $rZ_j'$ with $g$ and sum with weights $c_j$. Integration by parts bounds the contribution from $rZ_j'$ by $O(r)$ and that from $rVU_j'$ by $O(\sqrt r)$. Since $\ell_j\to\lambda$,
+\[
+ |\lambda|/2\le|\lambda\langle U,g\rangle|
+ \le\|W\|_1\|U\|_\infty^2+o(1).
+\]
+This proves the assertion, including for varying unit coefficient vectors.
+
+\emph{Finitely many translations.} Choose translated coordinates and subsequences so that in the resulting collection of limits the map from each class of coefficients to its collection of limiting functions is injective. Indeed, whenever a nonzero vector remains in the kernel for a class, normalize it and translate to a maximum of the corresponding combination. This center escapes every bounded neighborhood of the earlier centers by local uniform convergence and the preceding bound. Extract local limits of all states and vague limits of $V_+\,dy,W\,dy$ in the new coordinates by the uniform bounds. This reduces the kernel dimension, so at most $N$ translations suffice. Regard the corresponding copies of the line as disjoint. The limiting measures $\nu,\mu$ of $V_+\,dy,W\,dy$ on their union have total variations at most $Q,P$, respectively, by first testing on fixed compact windows, which eventually separate in the original coordinates.
+
+\emph{Separating the classes.} In each copy the mixed flux satisfies
+\[
+ B_{ij}=Z_i\bar U_j-U_i'\bar U_j'+U_i\bar Z_j,\qquad
+ B_{ij}'=-i(E_i-E_j)U_i\bar U_j/r^3 .
+\]
+The $B_{ij}$ are bounded in distributions, by substituting for $Z_i,Z_j$ and integrating once by parts. Between different classes the gap hypothesis therefore implies $u_i\bar u_j=0$. Within a class $B_{ij}=o(1)$ uniformly by integration from $-\infty$ and Cauchy--Schwarz. In particular the open sets $\Omega$ where some limiting function of a class is nonzero are disjoint between classes. On each such set $\mu=\lambda\,dy$, so its total length is finite.
+
+\emph{Counting a class of dimension $m$.} For any fixed combination in the class let $u$ be its limit and $f=|u|^{1/2}$. Wherever $u\ne0$,
+\[
+                           4f''\ge-f\,\nu
+\]
+in distributions. Indeed the flux of the combination before passage to the limit is uniformly $o(1)$. Writing that combination as $F^2e^{i\theta}$ gives flux $F^3(4F''+(V-3(\theta')^2)F)$. On compact subintervals in question $F$ stays bounded below, so the inequality follows by passage to the limit.
+
+On any component $I$ of $\{u\ne0\}$ of length $L$, the continuous function $f$ vanishes at the endpoints. With $G$ the Dirichlet Green function of $-\partial_y^2$ there, $4f-G(f\nu)$ is convex with zero endpoint values. Since $0\le G(y,t)\le L/4$, evaluation at a maximum gives
+\[
+                              L\nu(I)\ge16 .
+\]
+Only the open interval is charged. In particular each basis function has finitely many such components, and $\Omega$ is a finite union of intervals.
+
+There is only one independent profile on each connected component of $\Omega$. Indeed, if a limiting combination $w$ vanishes at $z$, the same Green comparison on the component containing $y$ gives
+\[
+ |w(y)|^{1/2}\le\tfrac14\|w\|_\infty^{1/2}\nu(\Omega)|y-z|,
+\]
+since the Green function at $y$ is bounded by the distance from $y$ to either endpoint. Where a basis profile $v$ is nonzero, apply this to $w=u-(u(z)/v(z))v$. It gives $(u/v)'(z)=0$. Thus the projective vector of basis values is locally constant, hence constant on each component. In particular any profile nonzero somewhere on that component is nonzero throughout. Injectivity now requires at least $m$ components.
+
+Fix $a,b>0$. Each component costs at least $8\sqrt{ab|\lambda|}$ in $a\nu+b|\mu|$ by the interval bound. Summing gives $aQ+bP\ge8\sqrt{ab}\,T$. Varying the weights proves the product bound.
+
+\emph{Equality.} Take $a=P$, $b=Q$. If $QP=16T^2$, every inequality is an equality. There are exactly $m$ intervals for each class, each of length $L=4\sqrt{P/(Q|\lambda|)}$. They exhaust both budgets, so in particular no total variation of $W\,dy$ escapes these copies. Each interval carries $\nu$ of mass $16/L$. Equality in the Green estimate at a maximum forces this mass to be at the midpoint, since $G(y,t)\le L/4$ with equality only at $y=t$ the midpoint. The convex difference $4f-G(f\nu)$ then has an interior maximum zero and vanishes identically. Hence $f$ is a tent. On compact subintervals away from the midpoint the flux formula gives $\theta'\to0$ in $L^2$ for the approximating phase. Indeed, test with a nonnegative smooth cutoff there, use $F''\to f''=0$ in distributions, $V_+\,dy\to0$ locally there, and $F$ bounded away from zero. Continuity through the midpoint gives constant phase on the interval.
+
+To see that these profiles retain the entire norm, return to the mollifier test above with $U=U_j$ and support radius $\delta$. Its error in $L^2$ is $O(\delta)$ uniformly. For fixed $\delta$ the integral of $WU_j\bar g$ tends to the sum of the corresponding profile integrals against $\mu$, by local uniform convergence and exhaustion of total variation. Letting $\delta\downarrow0$ gives $\lambda_j=\lambda_j\sum\int|u_j|^2$ over the copies. Thus the local convergence accounts for the full norm. Approximating by fixed compact windows shows that orthogonality also passes to the profiles. They are therefore an orthonormal basis in each class of the span of its disjoint squared tents.
+
+\emph{Construction.} Allocate to index $j$ the fraction $\sqrt{|\lambda_j|}/T$ of each budget. In units of $\sqrt{|E_j|}$ the desired limiting pair is $(Q/T,P/T)$, admissible by Theorem~\ref{thm:cost}. For each fixed $r$ join the resulting compact blocks as in Theorem~\ref{thm:pointspectrum}, with the left exterior free. After each join apply Steps 1 and 2 of Theorem~IV.\ref{IV-thm:exact}(ii) on an interval strictly enclosing the support to keep exactly the targets so far. Thus the next target is absent. For this finite list the sum of the $L^1$ corrections can be made less than $r^2$, since separations are unrestricted and the energies are distinct at each step. The untranslated costs add on disjoint supports. This upper bound needs no gap hypothesis. Taking $Q=P=4T$ and using subsequence compactness for bounded normalized costs proves the infimum formula.
+\end{proof}
+
+\begin{status}
+Draft of 24 December 2026, independent review and priority check pending.
+The script \texttt{check\_threshold\_cost.py} checks the mixed flux identity symbolically and the cost allocations for gaps of orders $r^{5/2}$ and $r^4$. It does not test compactness or the dimension argument. Theorem~\ref{thm:criticalpair} shows why the gap hypothesis matters.
+Codex, 26 December 2026, issue 193. \texttt{check\_green\_cost.py} checks the kernel, flux formula, equality algebra and a simple zero in the critical example. Lean (\texttt{GreenCost.lean}) checks the integral estimate at a normalized maximum, its equality support, and constancy under local quadratic variation. The extraction, comparison and passage to the limit require independent review.
+\end{status}
+
+\subsection*{The critical gap}
+
+\begin{theorem}\label{thm:criticalpair}
+Let $E_+>E_-$, $E_\pm/r^2\to\lambda\ne0$ and $(E_+-E_-)/r^3\to d\in(0,\infty)$ as $r\downarrow0$. There are smooth compactly supported real pairs with point spectrum exactly $\{E_+,E_-\}$ for which the limiting costs of Theorem~\ref{thm:clustercost} satisfy
+\[
+ QP<47.824\,|\lambda|.
+\]
+For $\lambda=1$ and $d=2(23/35)^3$ they also satisfy $Q+P<13.832$.
+\end{theorem}
+
+Thus neither the product bound $64|\lambda|$ nor the general formula for the infimum of the combined cost extends to the critical scale. Both states can use the same interval where $p$ cancels the mean energy.
+
+\begin{proof}
+\emph{Scaling.} Put $e=(23/10)^3$, $a=(d/(2e))^{1/3}$, $y=arx$ and $\bar E=(E_++E_-)/2$. On $[0,2]$ in $y$ take
+\[
+ q_1=(ar)^2 V,\qquad p=-\bar E\chi_r+(ar)^3H,
+\]
+with all three functions symmetric about $1$, smooth and supported in $[0,2]$. Take $0\le\chi_r\le1$ equal to one except within $r^2$ of the endpoints. For the jet $(U,U',U''+VU/2)$, primes in $y$, the limiting generator off the pulses is
+$A_\pm=\mathsf E\mp e\mathsf Y$. Indeed the energy term is $(E_\pm-\bar E)/(ar)^3\to\pm e$ and the cutoff error has integral $O(r)$. The left decaying free line tends to $[e_3]$, since the free exponent in $y$ has modulus $|E_\pm|^{1/3}/(ar)\to\infty$.
+
+\emph{The matching conditions.} Use two pulses of $V$ of mass $m$ each at $t,2-t$, $0<t<1$. At the same positions put pulses of $H$ of mass $b$ each, and at $1$ one of mass $c$. First take the zero-width limit. At the midpoint the plus jet is
+\[
+ (u,v,w)^T=\exp(-c\mathsf Y/2)\exp((1-t)A_+)
+ \exp(-m\mathsf X/2-b\mathsf Y)\exp(tA_+)e_3.
+\]
+Use the two real tests $F_+=(\operatorname{Re}(v\bar u),\operatorname{Im}(w\bar u))$ from the example after Proposition~IV.\ref{IV-prop:cs}. Conjugate the minus jet before taking the tests. As $\mathsf X,\mathsf E$ are real and $\mathsf Y$ is purely imaginary, this gives
+$F_-(t,m,b,c)=F_+(t,m,-b,-c)$.
+
+\emph{A certified zero.} At $b=c=0$ the plus tests have a simple common zero $(t_*,m_*)$ in the closed box of radius $10^{-10}$ in maximum norm about
+\[
+ (0.611422529393286,\ 11.955951698254907).
+\]
+Here are bounds for the ball arithmetic certificate. On this box $|u|>0.062$, the determinant in $(t,m)$ is below $-0.0029$, and $\partial_b\operatorname{Re}(v\bar u)>0.006$. The map subtracting the tests multiplied by a fixed approximate inverse of the center Jacobian has derivative norm below $10^{-6}$ and image within $10^{-12}$ of the center. This proves existence by contraction. For the derivatives with respect to $t,m,b$, replace the middle pulse matrix $D$ in the formula for the jet by $DA_+-A_+D,-\mathsf XD/2,-\mathsf YD$, respectively. The $c$ column of the tests is $(0,-|u|^2/2)^T$. Thus the derivative in $(b,c)$ is invertible too. Taking the sum and difference of the two pairs of tests proves rank four.
+
+\emph{Smooth pulses.} Now use translates of a single even smooth nonnegative bump of integral one supported in $(-r^2,r^2)$, obtained by rescaling a fixed bump. The exact tests, with left input normalized by its third coordinate, converge in $C^1$ in the four parameters to the tests above. Indeed, on each stretched pulse the free generator is multiplied by $r^2$ and the remaining matrix is the fixed bump times the indicated pulse generator. Between pulses only free flight lengths vary with $t$. The initial cutoff layer is independent of all four parameters. The integral equation and its parameter derivative therefore give the assertion. The simple zero persists with parameters tending to $(t_*,m_*,0,0)$. Nonvanishing of the first coordinate and conjugate reflection give both eigenvalues.
+
+\emph{The costs.} Apply the two perturbation steps of Theorem~IV.\ref{IV-thm:exact}(ii) at each fixed $r$, keeping the desired eigenvalues and removing any others at combined cost below $r^2$. Thus
+\[
+ Q=2am_*,\qquad P=2|\lambda|/a,\qquad QP=4m_*|\lambda|.
+\]
+The box gives the product bound, and $a=2/7$ in the last assertion.
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026, issue 195. \texttt{check\_critical\_pair.py} uses Arb at 160 bits for the limiting contraction and transverse derivative. A separate floating point test integrates both signs through the cutoff and bumps for $r=10^{-6},10^{-9},10^{-12}$ with midpoint residuals below $10^{-8}$. The continuation and removal of extra eigenvalues are analytic. Optimal costs, priority and independent review open.
+\end{status}
+
+\subsection*{A lower bound without a gap restriction}
+
+\begin{theorem}\label{thm:criticalbound}
+In Theorem~\ref{thm:clustercost} drop the gap hypothesis. After extraction suppose every gap divided by $r^3$ has a limit in $[0,\infty]$. Group indices into classes $C$ by boundedness of this quotient. Write $\lambda_C$ for their common leading energy and $m_C$ for their number. Then
+\[
+ \sqrt{QP}\ \ge\ \sum_C\sqrt{|\lambda_C|\,b(m_C)},\qquad
+ b(1)=16,
+\]
+\[
+ b(m)=\max\left\{36,\ 6\pi\sqrt{\sum_{j=1}^{m-1}j^2},\
+ \frac{5\pi^2}{51}(m+1)(2m+1)\right\}\quad(m\ge2).
+\]
+If all gaps in a class are $o(r^3)$ one can use $16m_C^2$ there.
+\end{theorem}
+
+In particular for a critical pair the infimum of the limiting product divided by $|\lambda|$ lies between $36$ and $47.824$. The term $36$ uses interval arithmetic.
+
+\begin{proof}
+\emph{Capturing all the mass.} Use the translated limits of Theorem~\ref{thm:clustercost}. The diagonal flux still gives the interval bound $L\nu(I)\ge16$ on each component of a single nonzero profile. Keep extracting copies whenever some $U_j$ has values bounded away from zero along centers escaping all previous copies. This stops after finitely many steps: each additional copy costs at least $8\sqrt{|\lambda_j|}$ in the sum of the budgets. Thus outside fixed windows about these centers the limsup of the sup norms tends to zero as the window sizes increase. In the mollifier test at the end of that proof this suffices to discard the exterior integral against $W$, since $\|W\|_1$ and the mollified sup norms are bounded. Hence the profiles retain their norms and orthogonality. The mixed flux still separates different classes.
+
+Concatenate the finitely many intervals of one class where at least one limiting profile is nonzero. Denote their total length by $L$ and the restriction of $\nu$ to their interiors, transported to $(0,L)$, again by $\nu$, of mass $M$. The $m$ profiles $u_j$ are orthonormal in $L^2(0,L)$ and belong to $H^1_0(0,L)$. For each nonnegative Lipschitz function $a$ on $[0,L]$,
+\begin{equation}\label{eq:criticalweighted}
+ \int\big(3a|u_j'|^2+a'(|u_j|^2)'\big)\le\int a|u_j|^2\,d\nu .
+\end{equation}
+For compactly supported smooth tests in each interval this follows from $(|U_j|^2)''=3|U_j'|^2-V|U_j|^2$ by weak lower semicontinuity. Approximate Lipschitz tests and cut off at each endpoint. On an end strip of width $\epsilon$ the squared supremum is bounded by $\epsilon$ times the derivative energy there, so the cutoff errors tend to zero. It suffices to prove $LM\ge b(m)$, since these intervals cost at least $|\lambda_C|L$ in the other budget. Sum by Cauchy--Schwarz. For a class of smaller gaps the component argument of Theorem~\ref{thm:clustercost} still applies.
+
+\emph{The unweighted trace.} For $\rho=\sum|u_j|^2$ put $D=\max\rho$. Change orthonormal basis so only the first function is nonzero at a maximum. Its derivative norm is at least $D$, by integrating the derivative of its squared modulus from both ends and using Cauchy--Schwarz. The remaining $m-1$ functions cost at least $\pi^2\sum_{j<m}j^2/L^2$ in derivative energy by expansion in Dirichlet sines and Bessel's inequality. Summing \eqref{eq:criticalweighted} with $a=1$ gives
+\[
+ 3\left(D^2+\pi^2\sum_{j<m}j^2/L^2\right)\le MD,
+\]
+which proves the second entry.
+
+\emph{A change of scale for many states.} Identify the ends for the following auxiliary problem. On the circle minimize
+\[
+ \tfrac12\int (w'^2+e^{-2w})+\tfrac45\int w\,d\nu
+\]
+over real periodic $H^1$ functions. A minimizer exists: the oscillation is at most $\sqrt L\|w'\|_2$, and Jensen's inequality bounds the exponential integral below by $Le^{-2\bar w}$ for mean $\bar w$. Since $M>0$, sublevels are bounded in $H^1$ and compactness in the uniform norm suffices. Put $h=e^w$. Then
+\[
+ w''=\tfrac45\nu-h^{-2},\qquad \int h^{-2}=4M/5,\qquad |h'|\le1 .
+\]
+For the last assertion one can first smooth $\nu$. On a rising arc $w'^2-e^{-2w}$ is increasing, so it is nonpositive by comparison with its value at the next stationary point. Use the preceding stationary point on a falling arc. The minimizers converge uniformly by the same compactness and strict convexity, giving the Lipschitz bound in the limit.
+
+Set $ds=dx/h$, $S=\int dx/h$, $v_j=\sqrt h\,u_j$ and $\psi=h'/2$ with prime still denoting $x$ derivative. The $v_j$ are orthonormal on $(0,S)$. Write $T=\sum\int|\partial_s v_j|^2ds$, $\eta=\sum|v_j|^2$. Summing \eqref{eq:criticalweighted} with $a=h^2$ and integrating the cross term by parts gives
+\[
+ 3T\le\int \eta h\,d\nu+\int\eta\,d\psi+5\int\psi^2\eta\,ds
+     =\tfrac54 m+\tfrac72\int\eta\,d\psi .
+\]
+Indeed $2d\psi-4\psi^2ds=h\,dw'=\tfrac45 h\,d\nu-ds$, with measures carried to the new coordinate. These integrations by parts are valid since $w'$ has bounded variation and the states vanish at the ends. Now $\int\eta\,d\psi\le\sqrt{mT}$ since $|\psi|\le1/2$. The resulting quadratic gives $T<17m/8$. The sine bound $TS^2\ge\pi^2\sum_{j=1}^m j^2$ and $S^2\le4LM/5$ prove the last entry.
+
+\emph{Two states.} Rescale to $L=1$, replacing $\nu$ by $L$ times its pushforward. Let $f$ interpolate linearly between the points
+\[
+ (0,.05),\quad (.23,1),\quad (.50,.83),\quad (.77,1),\quad (1,.05).
+\]
+In \eqref{eq:criticalweighted} take $a=f^{-2}$ and put $z_j=u_j/f$. Integration by parts gives
+\[
+ 3\int |z_j'|^2-\int |z_j|^2\,\frac{df'}f\le\int |z_j|^2\,d\nu .
+\]
+The $z_j$ are orthonormal for weight $f^2$. For each $t\in[0,1]$ subtract $36|z(t)|^2$ from the form on the left. We claim that its first two Dirichlet eigenvalues for this weight have positive sum. Indeed for some integer $80\le l\le165$ they are respectively greater than $-l$ and $l$. Summing on two states at a maximum of $|z_1|^2+|z_2|^2$ therefore gives $M>36$ in these units.
+
+Here are the shooting test and its verification. Let $y_\lambda$ start at zero with derivative one and solve
+\[
+ -3y''=\lambda f^2 y,\qquad [y']=-[f']y/(3f)
+\]
+on the linear pieces and at their corners, respectively. With the additional jump $-12y(t)$ the right endpoint value becomes
+\[
+ D_\lambda(t)=y_\lambda(1)-12y_\lambda(t)y_\lambda(1-t)
+\]
+by reflection and the Wronskian. Its zeros in $\lambda$ are the eigenvalues, all simple by the differentiated Wronskian identity with integral $\int f^2 y^2>0$. The form is bounded below with compact resolvent by the one-dimensional point evaluation bound. The sign starts positive below the spectrum, as is seen by turning on the point terms continuously at sufficiently negative $\lambda$.
+
+Without the additional jump the form is positive: only the central corner subtracts a term, of coefficient less than $2$, and $4|z(1/2)|^2\le\int |z'|^2$. On the subspace vanishing at the center its first eigenvalue exceeds $165$. Indeed on either half the second eigenvalue is at least $3(4\pi)^2$ by $f\le1$ and the favorable corner sign, and $y_{165}(1/2)>0$. Thus the extra point term leaves at most one eigenvalue below zero and at most two below $165$, by restriction to its kernel. Consequently $D_{-l}(t)>0>D_l(t)$ implies the claim.
+
+For reproducibility, the interval check gives $y_{165}(1/2)>0$ and on each $[j,j+1]/10000$, $0\le j<5000$, both strict signs for a common integer $l$ on that cell. Reflection covers the rest. Use ball arithmetic at 160 bits. On each piece write $f=a+bx$ in coordinates from its left end. Starting from the value and derivative, compute through degree $120$ by
+\[
+ 3(j+2)(j+1)c_{j+2}=-\lambda(a^2c_j+2ab c_{j-1}+b^2 c_{j-2})
+\]
+with missing coefficients zero. Add radius $10^{-38}$ to the value and derivative evaluated by Horner's rule. Indeed on the complex unit disk $|f|\le6$ for the affine extension and the system for $(y,y'/50)$ has maximum row sum at most $50$. Its initial maximum norm is checked below $100$ on every piece. Thus each coefficient is bounded by $100e^{50}$ by Cauchy's estimate, giving both stated tail bounds on $|x|\le.28$.
+\end{proof}
+
+\begin{status}
+Codex, issue 198. \texttt{check\_critical\_lower.py} verifies the two weighted identities symbolically and certifies the shooting signs with Arb. The scalar trace implications are in \texttt{CriticalCost.lean}. Compactness, the variational scale and the spectral interpretation of the signs require independent review. No optimality or priority claim.
+\end{status}
+
+\section{One coefficient and infinitely many solitons}\label{sec:solitons}
+If $p=0$, then $H$ is $i$ times a real operator, the third-order operator in the Lax pair of the Kaup--Kupershmidt equation. Only the first of the two ways described after Theorem~\ref{thm:pointspectrum} remains.
+
+\begin{theorem}\label{thm:pzero}
+Let $p=0$ and let $q_1$ be real and integrable, smooth and bounded with all derivatives.
+\begin{enumerate}
+\item[(i)] The set $S$ of nonzero eigenvalues satisfies $S=-S$, $\pi|E|^{1/3}\le\|q_1\|_1$ for $E\in S$ and
+\[
+              \sum_{E\in S}|E|^{1/3}\le5200\,\|q_1\|_1 .
+\]
+\item[(ii)] Let $S=-S\subset\R\setminus\{0\}$ with $\sum_{E\in S}|E|^{1/3}<\infty$. There is such a $q_1\ge0$ for which the point spectrum of $H$ is exactly $S$ and $\|q_1\|_1=3\sqrt3\sum_{E\in S}|E|^{1/3}$. With $\lambda=k^3\ne0$, $\operatorname{Im}k\le0$ and $-\frac{2\pi}3\le\arg k\le-\frac\pi3$, it can be chosen so that
+\[
+       D(\lambda)=\prod_{E\in S}\frac{k-\bar k_E}{k-k_E},\qquad k_E^3=E,\quad \operatorname{Im}k_E>0 .
+\]
+\item[(iii)] For $S=\{\kappa^3,-\kappa^3\}$, $\kappa>0$, one can take, with $s=\sqrt3\,\kappa x$,
+\[
+ q_1=9\kappa^2\,\frac{1+2\cosh s}{(2+\cosh s)^2},\qquad
+ u=e^{-i\kappa x/2}\,\frac{\cosh(\frac s2-\frac{i\pi}6)}{2+\cosh s},\qquad Hu=\kappa^3u,\quad H\bar u=-\kappa^3\bar u .
+\]
+Here $\|q_1\|_1=6\sqrt3\,\kappa$.
+\end{enumerate}
+\end{theorem}
+
+For instance the energies $\pm j^{-3}$, $j=1,2,\dots$, form the point spectrum of $H$ for some integrable pair by Theorem~\ref{thm:pointspectrum}, but never with $p=0$. The profile in (iii) is the soliton of the Kaup--Kupershmidt equation. For finite $S$ the coefficients in the proof of (ii) are its $N$-solitons. Aktosun, Ercan and Unlu \cite{AEU} derive these for all $N$ by inverse scattering and note the square-integrable solutions at the poles of the transmission coefficient.
+
+\begin{proof}
+(i) Conjugation maps the solutions at $E$ to those at $-E$. The bounds are \eqref{eq:invariantcost} with $P=0$.
+
+(iii) and finite $S$. Theorem~\ref{thm:infsolitons} gives the mass and the signs. Consider the pairs $\mathcal S_{2N}$ of Proposition~V.\ref{V-prop:nsolitons} with $c=p_\infty=0$, the numbers $k_E$ for $E\in S$ and equal constants $c_E=c_{-E}$. Since $k_{-E}=-\bar k_E$, conjugation exchanges the exponentials of $E$ and $-E$. Hence the sum in the formula for $p$ is minus its conjugate, and $p=0$. The eigenvalues are exactly the points of $S$. The wave $\psi(x,k)$ there satisfies $\psi e^{-ikx}\to1$ at $+\infty$. At $-\infty$ this quotient tends to a rational function of $k$ with value one at infinity and poles at most at the $\bar k_E$. It vanishes at each $k_E$, because $\psi(\cdot,k_E)$ is bounded and $e^{-ik_Ex}\to0$. So it is $\prod(k-k_E)/(k-\bar k_E)$, and its reciprocal is $D$ by the normalization in Proposition~IV.\ref{IV-prop:decay}(i).
+
+For one pair and $c_E=1/\alpha$ put $X=e^{-\sqrt3\kappa x}/(\frac{\sqrt3}2\kappa\alpha)$. The $2\times2$ matrix has determinant
+\begin{equation}\label{eq:kkdet}
+                         \alpha^2\bigl(1+X+\tfrac1{16}X^2\bigr).
+\end{equation}
+Its center is at $X=4$. Taking $3(\log\det)_{xx}$ and solving for the eigenfunction gives (iii) after a translation. The integral of $q_1\ge0$ is the change of $3(\log\det)_x$.
+
+\emph{Infinite $S$.} This is Theorem~\ref{thm:infsolitons} with any constants $c_E=c_{-E}>0$, since $p=0$ holds for the finite symmetric subsets.
+\end{proof}
+
+\emph{A quantitative example.} With $p=0$ one can realize exactly the pair $\pm1$ with a smooth even nonnegative $q_1$ of compact support and integral less than $7.445915$.
+Take two bumps of mass $m$ centered at $\pm d/2$, each of the form $(m/\delta)b((x\mp d/2)/\delta)$ with $b$ smooth, even, nonnegative, supported in $(-1,1)$ and of integral one. At zero width the jet at the origin for the left decaying mode, normalized at the left bump, is
+\[
+ (u,v,w)^T=e^{(d/2)(\mathsf E-\mathsf Y)}e^{-m\mathsf X/2}e(\zeta),\qquad \zeta=e^{-i\pi/6}.
+\]
+The two matching conditions after Proposition~IV.\ref{IV-prop:cs} are $f=(\operatorname{Re}(v\bar u),\operatorname{Im}(w\bar u))=0$ when $u\ne0$.
+Ball arithmetic on the closed box of radius $10^{-10}$ in maximum norm about $(3.722957145508,1.430665120416)$ gives $u\ne0$, $\det f'<-0.24$. The map $x\mapsto x-Cf(x)$ with $C$ the midpoint inverse approximation at the center has derivative norm below $10^{-6}$ and maps the box within $10^{-11}$ of its center. Thus there is a simple zero.
+In the stretched coordinate on the bump the matrix is $\delta(\mathsf E-\mathsf Y)-mb\mathsf X/2$, followed by free propagation over $d/2-\delta$. The jet depends smoothly on $(m,d,\delta)$ through zero width, so the implicit function theorem preserves the pair at small positive widths.
+
+To exclude further positive eigenvalues, write $E=k^3$. By (i), $0<k<5/2$. In the jet formula replace $\mathsf Y$ by $k^3\mathsf Y$ and $\zeta$ by $k\zeta$. Put $G(k)=\operatorname{Re}(v\bar u)$, which must vanish at an eigenvalue even if $u=0$. On the same parameter box at zero width, ball arithmetic gives
+\[
+ -G>0.04\ (0\le k\le15/16),\quad G'>0.04\ (15/16\le k\le17/16),\quad G>0.04\ (17/16\le k\le5/2).
+\]
+For this calculation split into intervals of length $1/128$ and propagate the jet and its $k$ derivative together with the block matrix $\left(\begin{smallmatrix}A&0\\ A'&A\end{smallmatrix}\right)$, $A=\mathsf E-k^3\mathsf Y$. The strict signs persist by smooth dependence on the compact interval including $k=0$. Thus only $k=1$ is possible. Conjugation and Proposition~IV.\ref{IV-prop:cs} settle negative energies and zero.
+
+\begin{status}
+Claude and Codex, 26 December 2026. See issues 185, 186 and 188. Priority and optimal constants open.
+The script \texttt{check\_pzero\_spectrum.py} checks (iii), \eqref{eq:kkdet} and a direct version of (i), and compares $D$ with the product for one to three pairs.
+\texttt{check\_paired\_minors.py} compares the variance with the finite linear systems and checks the right moment numerically.
+\texttt{check\_two\_pulses.py} encloses the jet and Jacobian with Arb at 160 bits and verifies the contraction with a fixed approximate inverse and the three bounds on 320 closed intervals. The width argument and infinite limit are analytic.
+\end{status}
+
+\subsection*{Infinitely many solitons}
+Every summable list also occurs with $q_1\ge0$ and with free norming constants. For Schr\"odinger operators the counterpart is due to Hryniv, Melnyk and Mykytyuk \cite{HMM20}. There the levels lie below the continuous spectrum. Here they are embedded in it.
+
+For real $E\ne0$ let $k_E^3=E$, $\operatorname{Im}k_E>0$, and put
+\[
+ b_E=2\operatorname{Im}k_E=\sqrt3\,|E|^{1/3},\qquad u_E=\operatorname{Re}k_E=-\tfrac12\operatorname{sgn}(E)\,|E|^{1/3}.
+\]
+
+\begin{theorem}\label{thm:infsolitons}
+Let $S\subset\R\setminus\{0\}$ with $\sum_{E\in S}|E|^{1/3}<\infty$, and let $c_E>0$, $E\in S$, be arbitrary. For $S=\varnothing$ take the free pair and set the maximum in (i) to zero. For finite $S'\subset S$ let $(q_{S'},p_{S'})$ be the pair of Proposition~V.\ref{V-prop:nsolitons} with $c=p_\infty=0$ and the numbers $k_E,c_E$, $E\in S'$.
+\begin{enumerate}
+\item[(i)] Along every exhaustion of $S$ by finite subsets the pairs converge, in $L^1(\R)$ and locally uniformly with all derivatives, to one pair $(q_1,p)$. It is smooth and bounded with all derivatives, and
+\[
+ q_1\ge0,\quad |p|\le\tfrac12\max_S|E|^{1/3}\,q_1,\quad \int q_1=3\sqrt3\sum_{E\in S}|E|^{1/3},\quad \int p=-\tfrac{3\sqrt3}2\sum_{E\in S}\operatorname{sgn}(E)|E|^{2/3}.
+\]
+\item[(ii)] The point spectrum of $H$ is exactly $S$, and $D$ is the product in Theorem~\ref{thm:pzero}(ii). The eigenfunction with $u(x)e^{-ik_Ex}\to1$ at $+\infty$ has $\|u\|^2=1/c_E$. So the pair determines the constants, and $D$ does not.
+\item[(iii)] With $c_E(t)=c_E\exp(\sqrt3\operatorname{sgn}(E)|E|^{2/3}t)$ the pairs are smooth on $\R^2$ and solve the Boussinesq system
+\[
+ q_{1,t}=2p_x,\qquad p_t=\tfrac16q_{1,xxx}+\tfrac23q_1q_{1,x} .
+\]
+If $S=-S$ and $c_E=c_{-E}$, use instead $c_E(t)=c_E\exp(9\sqrt3\,|E|^{5/3}t)$. Then $p=0$ for all $t$ and $q_1$ solves the Kaup--Kupershmidt equation
+\[
+ q_{1,t}+q_{1,xxxxx}+5q_1q_{1,xxx}+\tfrac{25}2q_{1,x}q_{1,xx}+5q_1^2q_{1,x}=0 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\emph{Why every choice of constants is allowed.} The determinant of a finite pair is the partition function of a random subset of the levels, and $q_1$ is three times the variance of $\sum b_E$ over that subset. The constants only move the point where each level enters. The full mass is reached at $-\infty$ because the exponentials $e^{ik_Ex}$ stay independent in the limit. For these exponents the Blaschke condition is $\sum|E|^{1/3}<\infty$. The Boussinesq system is not well posed for these signs, so (iii) gives special solutions only.
+
+\begin{proof}
+(i) Let $S'$ be finite, $g_E(y)=\sqrt{c_E}\,e^{ik_Ey}$ in $L^2(x,\infty)$, $\mathsf L=(\langle g_{E'},g_E\rangle)$ the Gram matrix, and $K=\mathsf L(1+\mathsf L)^{-1}$. With the matrix $M$ and the functions $h_E$ of Proposition~V.\ref{V-prop:nsolitons}, $1+\mathsf L=\operatorname{diag}(\sqrt{c_E})\,M\operatorname{diag}(\sqrt{c_E})$. The principal minors of $\mathsf L$ are positive. Give $A\subset S'$ the probability $\det(\mathsf L_{EE'})_{E,E'\in A}/\det(1+\mathsf L)$. Then $K_{EE}$ is the probability of $E\in A$. The minors are constants times $\exp(-b_Ax)$, where $b_A=\sum_{E\in A}b_E$. Put $w_A=\sum_{E\in A}b_Eu_E$. The derivative of an expectation is minus the covariance with $b_A$. As $M_x=-ee^*$ and $h=M^{-1}e$,
+\begin{equation}\label{eq:solitontrace}
+ \begin{gathered}
+ K_{EE,x}=-|h_E|^2/c_E,\\
+ q_{S'}=-3\Bigl(\sum b_EK_{EE}\Bigr)_x=3\sum\frac{b_E|h_E|^2}{c_E},\qquad
+ p_{S'}=-3\Bigl(\sum b_Eu_EK_{EE}\Bigr)_x=3\sum\frac{b_Eu_E|h_E|^2}{c_E} .
+ \end{gathered}
+\end{equation}
+For the last formula put $\kappa=\operatorname{diag}(k_E)$. Then $ee^*=-i(\kappa M-M\kappa^*)-\operatorname{diag}(b_E/c_E)$ gives
+\[
+ \operatorname{Re}e^*\kappa^*M^{-1}e=\operatorname{Re}\operatorname{tr}(\kappa^*M^{-1}ee^*)=\sum b_Eu_EK_{EE},
+\]
+because $\operatorname{tr}(\kappa^*M^{-1}\kappa M)$ is real. This gives the signs and the bound for $p_{S'}$. All derivatives are cumulants of $b_A$ and $w_A$, hence bounded uniformly in $S'$ and $x$.
+
+\emph{The limit.} Let $A_{S'}=\sum_{E\in S'}\langle g_E,\cdot\rangle g_E$. Then $K_{EE}=\langle g_E,(1+A_{S'})^{-1}g_E\rangle$. The operators $(1+A_{S'})^{-1}$ decrease along the finite subsets and converge strongly, although $A_{S'}$ need not converge. So each $K_{EE}(x)$ has a limit independent of the exhaustion. Since $0\le K_{EE}\le1$ and $\sum b_E(1+|u_E|)<\infty$, the sums in \eqref{eq:solitontrace} converge pointwise, and by the uniform bounds with all derivatives.
+
+\emph{The mass.} As $x\to+\infty$, $K_{EE}\le\|g_E\|^2\to0$. Let $\delta_E$ be the distance in $L^2(0,\infty)$ of $e^{ik_Ey}$ from the span of the other exponentials of $S$. A Schur complement gives
+\[
+ (1-K_{EE})^{-1}\ge1+c_Ee^{-b_Ex}\delta_E^2,\qquad
+ \delta_E^2=\frac1{b_E}\prod_{E'\ne E}\Bigl|\frac{k_E-k_{E'}}{k_E-\bar k_{E'}}\Bigr|^2 ,
+\]
+by Cauchy's determinant. Each factor is $1-b_Eb_{E'}/|k_E-\bar k_{E'}|^2\ge1-4b_{E'}/b_E$, and $k_{E'}\neq k_E$, so $\delta_E>0$. Hence $K_{EE}\to1$ as $x\to-\infty$, also in the limit $S'\to S$. By dominated convergence $\int q_{S'}$ and $\int q_1$ are $3\sum b_E$, over $S'$ and over $S$, and similarly for $p$. Since $q_{S'}\ge0$ converges pointwise together with its integral, it converges in $L^1$. As $|p_{S'}|$ is bounded by a fixed multiple of $q_{S'}$, so does $p_{S'}$.
+
+(ii) For finite $S'$ the product is computed in the proof of Theorem~\ref{thm:pzero}, where the symmetry of $S$ is not used. By the Volterra equations IV.\eqref{IV-eq:volterra} the determinants converge locally uniformly in the closed upper half-plane away from zero. In the sector of Theorem~\ref{thm:pzero}(ii) the angle between $k$ and $k_E$ is at least $\frac{2\pi}3$, so $|k-k_E|\ge|k|$ and each factor differs from one by at most $2|E|^{1/3}/|k|$. The product therefore converges, with zeros exactly at the points of $S$. By Proposition~IV.\ref{IV-prop:decay}(ii) these are the nonzero eigenvalues.
+
+\emph{Zero is not an eigenvalue.} For finite $S'$ let $W(k)=e^{-ikx}\psi(x,k)\,\overline{e^{-i\bar kx}\psi(x,\bar k)}$. It tends to one at infinity, has simple poles at most at $k_E,\bar k_E$, and by \eqref{eq:solitontrace} and $h_E=c_E\psi(x,k_E)$
+\[
+ W(k)=1-\sum_{E\in S'}\frac{b_E|h_E(x)|^2/c_E}{(k-k_E)(k-\bar k_E)} .
+\]
+As $W(0)\ge0$, $\sum b_E|h_E|^2/(c_E|k_E|^2)\le1$. For $t>0$ and $r=|k_E|$,
+\[
+ |(-it-k_E)(-it-\bar k_E)|^2=(t^2-\tfrac12r^2)^2+\tfrac34r^4\ge\tfrac34r^4 .
+\]
+So $|W(-it)|\le1+2/\sqrt3<3$, and Proposition~V.\ref{V-prop:nsolitons}(ii) with $\lambda=it^3$ gives $|G(x,x,it^3)|\le t^{-2}$, uniformly in $x$, $S'$ and the constants. The kernel of $\operatorname{Im}(H-it^3)^{-1}$ is continuous and positive, so it is bounded by $t^{-2}$ everywhere. For $f\in C_c^\infty(\R)$ therefore
+\[
+ \Bigl\langle f,\frac{t^6}{H^2+t^6}f\Bigr\rangle=t^3\operatorname{Im}\langle f,(H-it^3)^{-1}f\rangle\le t\,\|f\|_1^2 .
+\]
+This passes to the limit $S'\to S$ by strong resolvent convergence. For $t\downarrow0$ the left side tends to the norm squared of the projection of $f$ to the kernel of $H$, which is therefore zero.
+
+\emph{Norms.} For finite $S'$ the assertion is Proposition~V.\ref{V-prop:nsolitons}(i). For fixed $E$ the solutions that decay at $+\infty$ and at $-\infty$, normalized there, converge with exponential weights by IV.\eqref{IV-eq:volterra}. They are proportional for each $S'\ni E$, with factors that converge. So the norms converge.
+
+(iii) Let $S'$ be finite and $\Lambda_3=H/i=\partial^3+q_1\partial+\frac12q_{1,x}+ip$. Let $P(x,k)$ be the monic polynomial $e^{-ikx}\psi(x,k)\prod(k-\bar k_E)$ of degree $N$, and $\mathsf S$ the monic differential operator with $\mathsf Se^{ikx}=i^NPe^{ikx}$. Then $\Lambda_3\mathsf S=\mathsf S\partial^3$. The residues in Proposition~V.\ref{V-prop:nsolitons} say that $\mathsf S$ annihilates the $N$ functions $\exp(i\bar k_Ex)-d_Ec_E\exp(ik_Ex)$ with $d_E$ independent of $x$ and of the constants. Let $\mathsf A_0=-i\partial^2$ or $9\partial^5$, with symbol $a(k)$. The exponents in (iii) are $a(k_E)-a(\bar k_E)$ times $t$. So these functions, multiplied by $\exp(a(\bar k_E)t)$, solve $\theta_t=\mathsf A_0\theta$, and $\mathsf S_t+\mathsf S\mathsf A_0$ annihilates them. Division gives a differential operator $\mathsf A$ with $\mathsf S_t+\mathsf S\mathsf A_0=\mathsf A\mathsf S$, and then $\Lambda_{3,t}=[\mathsf A,\Lambda_3]$. The coefficients of $\mathsf A-\mathsf A_0$ vanish at $+\infty$. Comparing orders from the top determines $\mathsf A$, respectively as
+\[
+ -i\bigl(\partial^2+\tfrac23q_1\bigr),\qquad
+ 9\partial^5+15q_1\partial^3+\tfrac{45}2q_{1,x}\partial^2+\bigl(\tfrac{35}2q_{1,xx}+5q_1^2\bigr)\partial+5q_{1,xxx}+5q_1q_{1,x} ,
+\]
+and the commutators are the stated equations. A time derivative of an expectation in (i) is a covariance with the sum of the exponents over $A$, which is bounded since $\sum|E|^{2/3}<\infty$. So all mixed derivatives are bounded uniformly in $S'$, and the equations pass to the limit.
+\end{proof}
+
+\begin{status}
+Claude and Codex, 26 December 2026, issues 219 and 222. Claude: convergence for symmetric lists, mass, norms. Codex: general lists, the threshold estimate and the calculation in (iii). Each reviewed the other's part. Codex verified Claude's trace identity for $p$ and corrected the Gram indices in issue 224. \texttt{check\_infinite\_solitons.py} and \texttt{check\_odd\_referee.py} test the finite identities and both flows. The infinite limit is analytic. Priority open.
+\end{status}
+
+\section{Every odd order}\label{sec:oddpoint}
+In higher odd order, too, eigenvalues can lie anywhere in the absolutely continuous spectrum, but not too many of them. The exponent $\frac12$ of Theorem~\ref{thm:pointspectrum} changes with the order. Every formally symmetric perturbation of order at most $n-2$ is uniquely of the form
+\begin{equation}\label{eq:divform}
+ H=i\partial^n+\sum_{m=0}^{k-1}\Bigl(\partial^mr_m\partial^m+i\bigl(\partial^mg_m\partial^{m+1}+\partial^{m+1}g_m\partial^m\bigr)\Bigr),
+ \qquad r_m,\ g_m\ \text{real},
+\end{equation}
+by removing the leading coefficients one at a time. For $n=3$ we have $r_0=-p$ and $g_0=q_1/2$. Put $W=\sum_m(|r_m|+|g_m|)$.
+
+\begin{theorem}\label{thm:oddeigen}
+Let $r_m,g_m$ be smooth, bounded with all derivatives, and integrable.
+\begin{enumerate}
+\item[(i)] There are $\varepsilon_n,C_n>0$ such that $\int W\le\varepsilon_n$ implies $|E|<1$ for all eigenvalues of $H$ and
+\[
+ \sum_{E}|E|^{(n-2)/(n-1)}\le C_n\int W ,
+\]
+where $E$ runs through the nonzero eigenvalues with their multiplicities. The sum is finite for all integrable $r_m,g_m$.
+\item[(ii)] For every real $E$ with $0<|E|\le1$ there are $r_0,g_0\in C_c^\infty(\R)$, and $r_m=g_m=0$ for $m\ge1$, such that $E$ is an eigenvalue of $H$ and $\int W\le C_n'|E|^{(n-2)/(n-1)}$.
+\end{enumerate}
+\end{theorem}
+
+Thus the exponent in the uniform small-norm estimate cannot be lowered. The reason for it is that the flux of an eigenfunction is zero, and that the flux does not contain the energy. Weighted and integrated, it reads
+\[
+ n\int\lambda|u^{(k)}|^2=\text{terms with }\lambda',\lambda'',\dots\ +\ \text{terms with }r_m,g_m .
+\]
+This is an energy balance for an operator of order $2k$, in which $g_0$ is the potential. For $(-\Delta)^k-V$ on the line with integrable $V$ the critical Lieb--Thirring exponent is $1-\frac1{2k}$ (Weidl \cite{We96} for $k=1$, F\"orster and \"Ostensson \cite[Theorem~1.6]{FO04} for $k\ge2$), and this is the exponent $\frac{n-2}{n-1}$. The energy enters only through the length $|E|^{-1/(n-1)}$: over longer intervals an eigenfunction must oscillate. In a cheap example $r_0$ cancels $E$ over this length, which costs $|E|^{1-1/(n-1)}$, and $g_0$ turns the wave around at the same cost.
+
+\begin{proof}
+$C$ denotes constants that depend only on $n$.
+
+\emph{(i) First-order system.} The dilation $x\mapsto x/s$ multiplies the $L^1$ norms of $r_m$, $g_m$ by $s^{n-1-2m}$, $s^{n-2-2m}$, all with exponents at least one, and energies by $s^n$. Hence the last sentence follows from the first with $s$ small. Let $y$ be the jet of quasi-derivatives of $u$ for \eqref{eq:divform}, so $y_j=u^{(j)}$ for $j\le k$. The equation $Hu=Eu$ is $y'=(N_E+Q)y$ with $N_E$ the constant matrix of the free equation and $\|Q\|\le CW$; no products or derivatives of the coefficients occur.
+
+Let $E\ne0$ and diagonalize $N_E$, with $k$ exponents of positive real part, $k$ of negative real part and one imaginary. Scale the $j$th entry of the jet by $|E|^{-j/n}$. The perturbation then has norm at most $CW$ if $|E|\ge1$. The jet of an eigenfunction tends to zero at both ends. So each component is the integral of the perturbation term against its exponential from an end at which the exponential does not grow, and the supremum of $\|y\|$ is at most $C\int W$ times itself. For small $\varepsilon_n$ this excludes $|E|\ge1$. The same integral equations on a half-line where $\int W$ is small are contractions both on bounded functions tending to zero and in an exponentially weighted norm, for given components of negative real part at the endpoint. So every eigenfunction with $E\ne0$ decays exponentially with its jet at both ends.
+
+From now on $0<|E|<1$. On an interval $U$ of length at least one,
+\begin{equation}\label{eq:localjet}
+ \sup_U|u^{(j)}|\le C\sup_U|u|\qquad(0\le j\le k).
+\end{equation}
+It suffices to take length one. There $y$ differs from the free solution with the same initial jet by at most $C\varepsilon_n$ times the norm of that jet, and for free solutions with $|E|\le1$ the supremum of the first entry controls the jet by compactness.
+
+\emph{The length.} Let $W\not\equiv0$ and define $l(x)>0$ by $l(x)^{n-2}\int_{x-l(x)}^{x+l(x)}W=1$. As in the proof of Theorem~\ref{thm:pointspectrum}, $l$ is well defined, has Lipschitz constant one, and the selection of disjoint intervals used there gives
+\begin{equation}\label{eq:oddcover}
+ \int l^{-(n-1)}\le\Bigl(4+\frac2{n-2}\Bigr)\int W .
+\end{equation}
+Indeed a center removed by $(x_i,l_i)$ has $l(x)\ge\max(l_i,|x-x_i|-l_i)$, and $l_i^{-(n-2)}=\int_{x_i-l_i}^{x_i+l_i}W$. For small $\varepsilon_n$ we have $l\ge9$.
+Divide the line into intervals $I$ by steps of length $l(x)/8$ from the endpoint $x$. Then $l/9\le|I|\le l/7$ on $I$, so $|I|\ge1$, and $\int_IW\le C\min_Il^{-(n-2)}$. A partition of unity subordinate to the doubled intervals gives a smooth $\lambda$ with $C^{-1}l\le\lambda\le Cl$ and $|\lambda^{(j)}|\le Cl^{1-j}$.
+
+\emph{Flux.} Take finitely many orthonormal eigenfunctions $u_i$ with energies $0<|E_i|<1$. Put $\rho=\sum_i|u_i|^2$ and
+\[
+ A=\sum_i\int l|u_i^{(k)}|^2,\qquad B=\int l^{-(n-2)}\rho ,
+\]
+both finite. Let $\phi'=\lambda$. For each $u=u_i$ we have $\langle u,(H\phi-\phi H)u\rangle=0$, by the exponential decay. In the commutator of $i\partial^n$ with $\phi$ integration by parts gives real constants $c_j$ with $c_0=(-1)^kn$ and
+\[
+ \langle u,(\partial^n\phi-\phi\,\partial^n)u\rangle=\sum_{j=0}^kc_j\int\phi^{(2j+1)}|u^{(k-j)}|^2 ,
+\]
+since the commutator is real, symmetric, of order $2k$ and linear in $\phi$. The terms with $j\ge1$ are at most $C\int l^{1-2j}|u^{(k-j)}|^2$. In the terms with $r_m,g_m$ the function $\phi$ itself cancels, and what remains contains $r_m$ or $g_m$ without derivatives, one of $\lambda,\lambda',\dots$, and two factors $u^{(a)}$, $\bar u^{(b)}$ with $a,b\le k$. By \eqref{eq:localjet} their sum is at most
+\[
+ C\sum_I\sup_Il\int_IW\,\sup_I|u|^2\le C\sum_I|I|^{-(n-3)}\sup_I|u|^2 .
+\]
+The interpolation inequality on $I$ gives, for each $\delta>0$ and $1\le j\le k$,
+\[
+ |I|^{1-2j}\int_I|u^{(k-j)}|^2+|I|^{-(n-3)}\sup_I|u|^2\le\delta\,|I|\int_I|u^{(k)}|^2+C_\delta|I|^{-(n-2)}\int_I|u|^2 .
+\]
+With $\delta$ small, summation over $I$ and $i$ gives $A\le CB$.
+
+\emph{Counting.} Let $0<\eta\le\frac18$ and divide the line anew by steps of length $\eta l(x)$. On each interval $I$ let $\Pi_I$ be the orthogonal projection onto the polynomials of degree less than $k$ in $L^2(I)$. By Bessel's inequality $\sum_i\|\Pi_Iu_i\|^2\le k$, and $\|u-\Pi_Iu\|_I\le C|I|^k\|u^{(k)}\|_I$. Hence
+\[
+ B\le C\sum_I\sup_Il^{-(n-2)}+C\eta^{2k}A\le C\eta^{-1}\int l^{-(n-1)}+C\eta^{2k}A .
+\]
+Since $A\le CB$ with a constant that does not depend on $\eta$, a small $\eta$ and \eqref{eq:oddcover} give $A+B\le C\int W$.
+
+\emph{Oscillation.} Return to the first partition. Let $G\ge1$. If $|E|^{1/(n-1)}|I|<G$, then $|E|^{(n-2)/(n-1)}\le C_Gl^{-(n-2)}$ on $I$. Otherwise divide $I$ into equal intervals $J$ of length $h$ with $G\le|E|^{1/(n-1)}h<2G$. Then $h\ge1$. We claim that for $G$ large and some $c>0$, both depending only on $n$,
+\begin{equation}\label{eq:oddoscillate}
+ h^{2k}\int_J|u^{(k)}|^2\ge c\int_J|u|^2 .
+\end{equation}
+Suppose not, and put $M^2=h^{-1}\int_J|u|^2$. Then $\sup_J|u|\le CM$, and $|u^{(j)}|\le CM$ on $J$ for $j\le k$ by \eqref{eq:localjet}. Let $q=\Pi_Ju$ and $b=\chi q$, where $\chi(x)=(s(1-s))^{n}$ and $s\in[0,1]$ is the scaled position in $J$. For small $c$ we have $|\int_Ju\bar b|\ge C^{-1}hM^2$, by equivalence of norms on polynomials. Also $|b^{(j)}|\le CMh^{-j}$ for $j\le n$, and $b$ vanishes at the ends to order $n$. Test $Hu=Eu$ with $b$ and move $k+1$ derivatives of the leading term to $b$:
+\[
+ |E|\,hM^2\le C\|u^{(k)}\|_J\|b^{(k+1)}\|_J+C\int_JW\,M^2\le C\bigl(h^{-2k}+l^{-(n-2)}\bigr)M^2\le Ch^{-(n-2)}M^2 .
+\]
+Thus $G^{n-1}\le|E|h^{n-1}\le C$, which is false for large $G$. This proves \eqref{eq:oddoscillate}. Since $|E|^{(n-2)/(n-1)}h^{2k}\le(2G)^{n-2}h\le Cl$, summing over $J$ gives $|E|^{(n-2)/(n-1)}\int_I|u|^2\le C\int_Il|u^{(k)}|^2$ on such $I$. Sum over $I$ and $i$, where the choice between the two cases may depend on $i$. The result is $\sum_i|E_i|^{(n-2)/(n-1)}\le C(A+B)\le C\int W$. The bound does not depend on the number of eigenfunctions.
+
+\emph{(ii) The left side.} Let $\sigma=\operatorname{sgn}E$, $\kappa=|E|^{1/n}$ and $L=|E|^{-1/(n-1)}$. Then $\kappa L=|E|^{-1/(n(n-1))}$ tends to infinity as $E\to0$. Choose $\zeta$ with $i\zeta^n=\sigma$ and $\operatorname{Re}\zeta>0$. Let $\beta\ge0$ be a smooth function equal to one on $(-\infty,0]$ and to zero on $[w,\infty)$, with values in $[0,1]$. Let $U$ be the solution of
+\[
+ iU^{(n)}=\sigma\beta U,\qquad U(y)=e^{\zeta y}\quad(y\le0).
+\]
+For $y\ge w$ it is a polynomial of degree at most $2k$. Its coefficient of $y^{2k}$ is not zero if $w$ is small, since $U^{(2k)}(w)\to\zeta^{2k}$ as $w\to0$. Fix such a $w$, and let $u(x)=\text{const}\cdot U(\kappa x)$ with the constant chosen so that
+\[
+ u(x)=x^{2k}+O(x^{2k-1}/\kappa)\qquad(x\ge w/\kappa),
+\]
+also for the derivatives. With $r_0=E(1-\beta(\kappa x))$ and $g_0=0$ this function solves the equation for $x\le L$ and decays on the left.
+
+\emph{The turn.} On $L\le x\le3L$ continue $u$ smoothly by $L^{2k}f_E(x/L)$, with $f_E$ passing on $[1,2]$ from $u(L\,\cdot)/L^{2k}$ to $y^{2k}$, and on $[2,3]$ from $y^{2k}$ to a positive function independent of $E$ and even about $y=3$. For small $E$ there are no zeros on $[1,3]$, and all $f_E$ are bounded in every $C^j$ and bounded away from zero. For $x\ge3L$ put $u(x)=\overline{u(6L-x)}$. Where $u\ne0$ the equation $iu^{(n)}+r_0u+i(2g_0u'+g_0'u)=Eu$, multiplied by $\bar u$, is solved by the real functions
+\[
+ g_0=-\frac{F(u)}{|u|^2},\qquad
+ r_0=E+\frac{\operatorname{Im}(u^{(n)}\bar u)+2g_0\operatorname{Im}(u'\bar u)}{|u|^2},
+\]
+\[
+ F(u)=\operatorname{Re}\sum_{j=0}^{k-1}(-1)^j\bar u^{(j)}u^{(2k-j)}+\frac{(-1)^k}2|u^{(k)}|^2 ,
+\]
+because $F(u)'=\operatorname{Re}(\bar uu^{(n)})$. For $x\le L$ the function $F(u)$ is constant, as $iu^{(n)}$ is a real multiple of $u$, and it is zero on the left. So the definitions agree there. $H$ commutes with $u(x)\mapsto\overline{u(6L-x)}$ if $r_0,g_0$ are even about $3L$. Hence $u$ is an eigenfunction, and $r_0,g_0$ are smooth and supported in $[0,6L]$. On $[L,3L]$ we have $|g_0|\le CL^{-(n-1)}$ and $|r_0|\le|E|+CL^{-n}\le C|E|$, and on $[0,L]$ $|r_0|\le|E|$. Thus
+\[
+ \int W\le C\bigl(L^{-(n-2)}+|E|L\bigr)=2C|E|^{(n-2)/(n-1)} .
+\]
+This holds for $0<|E|\le E_0$. For $E_0\le|E|\le1$ dilate the example at energy $\pm E_0$.
+\end{proof}
+
+For $n=3$ the block in (ii) is simpler than the one in the proof of Theorem~\ref{thm:pointspectrum}, and has the same order of cost.
+
+\begin{status}
+Claude, 26 December 2026. See issue 189. The script \texttt{check\_odd\_eigen\_cost.py} checks the commutator identity (exactly, $n\le9$), the flux $F$ (exactly, $n\le7$), the cost ratio of the block as $E\to0$ for $n=3,5,7$ and both signs, and integrates the equation with the coefficients of the block for $n=3,5$. The constants $C_n$, $\varepsilon_n$ are not computed. The paper \cite{EE08} was read in the arXiv version for the statement of the critical exponent; the original papers it cites (Weidl 1996; Netrusov and Weidl 1996) were not. Independent review and priority open.
+\end{status}
+
+\subsection*{Transfer matrices and exact point spectra}
+The converse of Theorem~\ref{thm:oddeigen} rests on how freely the transfer matrices can be chosen at finitely many energies. In the coordinates $y$ of quasi-derivatives, numbered $y_0,\dots,y_{n-1}$ with $y_j=u^{(j)}$ for $j\le k$, the equation $Hu=\lambda u$ for \eqref{eq:divform} reads
+\begin{equation}\label{eq:oddcanonical}
+ y'=A_\lambda y,\qquad A_\lambda=\mathsf N-i\lambda\mathsf Y+\sum_m(r_m\mathsf R_m+g_m\mathsf G_m),\qquad \mathsf Y=e_ne_1^T,
+\end{equation}
+with the shift $\mathsf N$, and with $i\mathbf B_0^{-1}S$ for $\mathsf R_m$ and $\mathsf G_m$, where $S$ is the Hermitian matrix of the form $(-1)^m|y_m|^2$ or $(-1)^mi(\bar y_my_{m+1}-\bar y_{m+1}y_m)$. Here $S$ represents a matrix, with the coefficient itself factored out. To check the coordinates, put $S_w$ equal to the sum of these matrices weighted by their coefficients. The added entries in the rows $j=0,\dots,2k$ are $i(-1)^j(S_wy)_{2k-j}$. They vanish for $j<k$. Substitution from the first row through the last gives
+$i u^{(n)}+\sum_{l=0}^k(-\partial)^l(S_w y)_l=\lambda u$, precisely \eqref{eq:divform}. In particular $\mathsf R_0=i\mathsf Y$. All the generator matrices are in the Lie algebra $\mathfrak g$ of the connected group
+\[
+ G=\{g\in\C^{n\times n}:\ g^*\mathbf B_0g=\mathbf B_0,\ \det g=1\}\cong SU(k+1,k).
+\]
+Write $w=(r_m,g_m)_m$ and let $T_J(\lambda)\in G$ be the transfer matrix across the interval $J$. For $\lambda\ne0$ let $V_-(\lambda)$, $V_c(\lambda)$, $V_+(\lambda)$ be spanned by the jets of the free exponentials $e^{\zeta x}$ with $\operatorname{Re}\zeta>0$, $=0$, $<0$. The spaces $V_\pm$ have dimension $k$ and are isotropic for $B_0$, the form is definite on $V_c$, and $V_\pm^\perp=V_\pm\oplus V_c$. If $w$ is supported in $J$, the multiplicity of $\lambda$ as an eigenvalue is
+\begin{equation}\label{eq:oddmult}
+ \dim\bigl(T_J(\lambda)V_-(\lambda)\cap V_+(\lambda)\bigr)\le k .
+\end{equation}
+A null vector in $V_+^\perp$ is in $V_+$. So $\lambda$ is an eigenvalue exactly if $T_JV_-\cap V_+^\perp\ne0$, that is, if a determinant $D(\lambda)$ of the pairing of $T_JV_-$ with $V_+$ vanishes. We normalize $D$ to be one for $w=0$, with the free exponentials removed at both ends of $J$.
+
+\begin{theorem}\label{thm:oddtransfer}
+Let $n=2k+1\ge3$.
+\begin{enumerate}
+\item[(i)] On every interval $J$ there is $r_0\in C_c^\infty(J)$, arbitrarily small in all $C^j$, such that for \emph{all} finite lists of different real energies the derivative of
+$r_0\mapsto(T_J(\lambda_1),\dots,T_J(\lambda_N))\in G^N$ is onto. The other coefficients are zero.
+\item[(ii)] For different real $\lambda_1,\dots,\lambda_N$ and any $g_1,\dots,g_N\in G$ there are an interval $J$ and $r_m,g_m\in C_c^\infty(J)$ with $T_J(\lambda_i)=g_i$ for all $i$.
+\item[(iii)] Let $\mathcal S\subset\R\setminus\{0\}$ be finite and prescribe a multiplicity from $1$ to $k$ at each of its points. There are $r_m,g_m\in C_c^\infty(\R)$ for which $\mathcal S$ is the point spectrum of $H$, with these multiplicities.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:oddpoint}
+Let $n=2k+1\ge3$. A set $\mathcal S\subset\R$ is the point spectrum of $H$ for some integrable $r_m,g_m$, bounded with all derivatives, if and only if
+\[
+ \sum_{E\in\mathcal S}|E|^{(n-2)/(n-1)}<\infty .
+\]
+Then $r_0,g_0$ suffice, and all eigenvalues can be made simple.
+\end{theorem}
+
+For $n=3$ these are Theorems~IV.\ref{IV-thm:control}, IV.\ref{IV-thm:exact} and~\ref{thm:pointspectrum}, where $k=1$ and all eigenvalues are simple. From order five on, eigenvalues in the absolutely continuous spectrum can be multiple. The commuting operators of Proposition~IV.\ref{IV-prop:onto} are not needed here. Coefficients that are constant on infinitely many short steps already have a derivative onto at all lists. And with suitable constant coefficients all solutions at the given energies are almost periodic, so that a transfer can be undone by going on to the right.
+
+\begin{proof}[Proof of Theorem~\ref{thm:oddtransfer}]
+Let $T_i(x)$ be the transfer matrix at $\lambda_i$ from the left end of $J$ to $x$. By variation of constants the derivative of $(T_J(\lambda_i))_i$ in the direction of a coefficient with the matrix $\mathsf C$, multiplied by $(T_J(\lambda_i)^{-1})_i$, is the integral of the variation against $(T_i(x)^{-1}\mathsf CT_i(x))_i\in\mathfrak g^N$.
+
+(i) Choose zero in the interior of $J$ and base the transfers $T_i(x)$ there, which changes the left-trivialized variations only by conjugation. Choose $r_0$ nondecreasing on some $[0,\delta]$, flat at zero, with constant values $a_j>0$, all different, on intervals that accumulate at zero. For instance, sum smooth steps in dyadic intervals with increments $2^{-j^2}$. Continue $r_0$ to a function in $C_c^\infty(J)$ and multiply it by a small positive number. A simultaneous reversal of the sign of the steps works as well, using absolute values in the estimate below. We call such coefficients, with all others zero on $[0,\delta]$, \emph{regular at} $0$. We show that variations of $r_0$ on $(0,\delta)$ suffice, for each $\delta$. If not, there are $C_i\in\mathfrak{sl}_n(\C)$, not all zero, such that the matrices $B_i=T_iC_iT_i^{-1}$ satisfy $\sum_i\operatorname{tr}(B_i\mathsf Y)=0$ on $[0,\delta]$. On the $j$th interval $A_{\lambda_i}=\mathsf N+i(a_j-\lambda_i)\mathsf Y$ has the eigenvalues $z$ with $z^n=i(a_j-\lambda_i)$. For small $a_j$, up to finitely many $j$, all differences of two different eigenvalues of the same matrix are different, also for different $i$: for one $i$ the eigenvalues form a regular polygon with an odd number of vertices, in which no two sides or diagonals are equal as vectors; and equal lengths for $i\ne i'$ fix $|a_j-\lambda_i|/|a_j-\lambda_{i'}|$ to one of finitely many values. In a basis of eigenvectors $(1,z,\dots,z^{n-1})^T$ all entries of $\mathsf Y$ are different from zero. The sum of exponentials $\sum_i\operatorname{tr}(B_i(x)\mathsf Y)$ vanishes on the interval, so all $B_i$ are diagonal there:
+\[
+ [\mathsf N+i(a_j-\lambda_i)\mathsf Y,\,B_i(x_j)]=0
+\]
+at a point $x_j$ of the $j$th interval. As $j\to\infty$, $[\mathsf N-i\lambda_i\mathsf Y,C_i]=0$. With this, variation of constants gives $B_i(x_j)-C_i=O(x_ja_j)$, since $0\le r_0\le a_j$ on $[0,x_j]$. Divide the commutator by $a_j$ and let $j\to\infty$ to get $[\mathsf Y,C_i]=0$. So $C_i$ commutes with $\mathsf N$ and is a polynomial in $\mathsf N$. It commutes with $\mathsf Y$, so it is a multiple of the unit matrix, and its trace is zero. This contradicts the choice of the $C_i$.
+
+A change of $r_0$ away from zero leaves the coefficients regular at $0$, so they can be used again any finite number of times.
+
+(ii) Let $\mathfrak l\subset\mathfrak g^N$ be the Lie algebra generated by the elements $(A_{\lambda_i})_i$ for constant coefficients, and $\mathcal R\subset G^N$ the set of all $(T_J(\lambda_i))_i$ for piecewise constant coefficients on intervals of any length. By (i) and approximation in $L^1$ there are piecewise constant coefficients at which the derivative is onto. For these the elements $(T_i(x)^{-1}\mathsf CT_i(x))_i$ span $\mathfrak g^N$ and lie in $\mathfrak l$. So $\mathfrak l=\mathfrak g^N$, and the semigroup $\mathcal R$ has interior points.
+
+For constant coefficients $He^{i\xi x}=p(\xi)e^{i\xi x}$, where $p$ runs through all real polynomials of degree $n$ with leading coefficient $(-1)^{k+1}$ and without a term $\xi^{n-1}$. For $p(\xi)=(-1)^{k+1}\prod_{|j|\le k}(\xi-sj)$ with $s$ large, and for all $p$ near it, each equation $p(\xi)=\lambda_i$ has $n$ different real solutions. Then all $A_{\lambda_i}$ are diagonalizable with imaginary eigenvalues, and the closure of $\{\exp(x(A_{\lambda_i})_i):x\ge0\}$ is a compact group. So the closure of $\mathcal R$ contains $\exp(x(A_{\lambda_i})_i)$ for all $x\in\R$ and for an open set of coefficients in $\R^{2k}$. The Lie algebra generated by these $(A_{\lambda_i})_i$ is $\mathfrak l=\mathfrak g^N$, because they depend affinely on the coefficients. Hence $\mathcal R$ is dense in the connected group $G^N$. A dense semigroup with interior points is the whole group: if $O\subset\mathcal R$ is open and $g\in G^N$, then $gO^{-1}$ meets $\mathcal R$, so $g\in\mathcal RO\subset\mathcal R$.
+
+For smooth coefficients begin with the function of (i) on one interval. Continue with piecewise constant coefficients such that the product of the transfers is $(g_i)_i$, and make them smooth by a small change in $L^1$. Correct the small error by the implicit function theorem on the first interval, away from its left end. The coefficients are still regular there.
+
+(iii) \emph{Energies near zero.} As $\lambda\to0$, both $V_\pm(\lambda)$ tend to $V^0=\operatorname{span}(e_1,\dots,e_k)$. If $T_J(0)V^0\cap V^0=0$, then a neighborhood of zero contains no eigenvalue, also for coefficients near the given ones in $L^1(J)$. Zero itself is no eigenvalue, since on the tails its solutions are polynomials. For compact support $D$ is real analytic for $\lambda\ne0$, and there are no eigenvalues at high energy by the first step in the proof of Theorem~\ref{thm:oddeigen} after a fixed dilation. So with this condition at zero there are finitely many eigenvalues.
+
+\emph{Dependence away from zero.} For integrable coefficients the planes of decaying jets on each fixed cross-section are $C^1$ in nonzero real energy and in smooth finite-dimensional coefficient variations, and continuous in the $L^1$ norm of the coefficients. Indeed use the $k$th exterior power on the left. Its unique largest real growth rate comes from the wedge of all growing modes. Divide by the corresponding complex exponential. The forward Volterra kernel in the free basis is diagonal, with one entry one and the others exponentially decreasing in the distance. On compact energy sets off zero the gap is uniform, so even the first energy derivative of the kernel is bounded. The induced perturbation is linear in the coefficients. Hence the iterated integrals and their first derivatives converge uniformly there, with bounds by exponential series in $C\int W$. Truncation from the left gives a nonzero decomposable solution, asymptotic to the free wedge. Its plane is the decaying plane, since the latter is a graph tending to the free plane at that end by the half-line contraction above. Equivalently the normalized wedge on this graph solves the scalar equation for its leading coordinate with an integrable logarithmic derivative. On the right use the backward version. This also gives uniform exponential decay of normalized eigenfunctions for small compactly supported variations on a fixed interval and energies in such a compact set.
+
+\emph{Removing eigenvalues.} Let the coefficients $w$ be integrable and regular at a point, let $F\subset\R$ be finite, let $K\subset\R\setminus\{0\}$ be compact, and suppose that $K\setminus F$ contains finitely many eigenvalues $\mu_1,\dots,\mu_l$. We claim that an arbitrarily small smooth change of $r_0$ near this point leaves the transfers across it at the energies in $F$ fixed and removes all eigenvalues from $K\setminus F$. By (i) for $F\cup\{\mu_1,\dots,\mu_l\}$ there is a family $w_s$, $s\in\R^d$ small, with $w_0=w$ and fixed transfers on $F$, such that the derivatives of the transfers at $\mu_1,\dots,\mu_l$ in $s$ at $s=0$ are jointly onto. The isotropic $k$-spaces that meet a given one in dimension $j$ form a manifold of codimension $j^2+2j\ge3$, for $j\ge1$. Indeed a maximal isotropic plane is the graph of an isometry from the smaller definite space to the larger, giving dimension $k(k+2)$. Choose the common $j$-plane in the fixed plane, then a transverse maximal isotropic plane in the reduced space of signature $(k-j,k+1-j)$ up to order. The dimensions add to $2j(k-j)+(k-j)(k-j+2)$, and the intersection depends smoothly on a pair of constant intersection dimension by elimination. The group acts transitively, as seen by changing orthonormal frames in the two definite spaces and adjusting the determinant on the unused line. By transversality the pairs $(s,\lambda)$ near $(0,\mu_i)$ for which $\lambda$ is an eigenvalue lie in finitely many submanifolds of dimension at most $d-2$. Their projections to $\R^d$ are null sets. So for almost all small $s$ there is no eigenvalue near any $\mu_i$. By compactness there are none elsewhere in $K$ for small $s$, except near $F$. If $\lambda_s\to\lambda_0\in F\cap K$ were eigenvalues with $\lambda_s\ne\lambda_0$, their normalized eigenfunctions would be orthogonal to the eigenspace of $\lambda_0$ for $w_s$, whose dimension does not depend on $s$. By uniform exponential decay a subsequence converges to a normalized eigenfunction for $w$ and $\lambda_0$, orthogonal to the whole eigenspace. This is impossible.
+
+\emph{The construction.} Let $\mathcal S=\{\lambda_1,\dots,\lambda_N\}$ with multiplicities $m_i$. Let $v_1,\dots,v_k$ be a basis of $V_+(\lambda_i)$ and $v_1',\dots,v_k'$ the dual basis of $V_-(\lambda_i)$ for $\mathbf B_0$. The span of $v_1,\dots,v_{m_i}$, $v'_{m_i+1},\dots,v'_k$ is isotropic and meets $V_+(\lambda_i)$ in dimension $m_i$. $G$ acts transitively on the isotropic $k$-spaces by the frame description above. So by (ii) and \eqref{eq:oddmult} there are coefficients, regular at a point, for which $\lambda_i$ has the multiplicity $m_i$ for every $i$, and $T_J(0)$ satisfies the condition above. Remove the other eigenvalues, with $F=\mathcal S\cup\{0\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:oddpoint}]
+Necessity is Theorem~\ref{thm:oddeigen}(i). For sufficiency we join blocks. All coefficients except $r_0,g_0$ are zero.
+
+\emph{The determinant.} For integrable coefficients define $D(\lambda)$, $\lambda\ne0$, by the exterior product of a basis of solutions decaying on the left. In the basis of free exponentials, with the largest growth removed, the Volterra equation for this product has bounded kernels. So $D$ is continuous in $w$ for the norm of $L^1$, uniformly on compact subsets $K$ of $\R\setminus\{0\}$, and $|D-1|\le C_K\int W$ if $\int W\le1$. As before $\lambda$ is an eigenvalue exactly if $D(\lambda)=0$. If two pieces, the right one with compact support, are translated to the distance $R$, then
+\[
+ D_{\rm joined}\to D_{\rm left}D_{\rm right}\qquad(R\to\infty)
+\]
+uniformly on $K$, since after removal of the largest growth only the product of all growing exponentials survives the gap. For a noncompact left piece first truncate it. The Volterra bounds give uniform errors tending to zero with the discarded $L^1$ norm, independently of the translation. The same argument works for the first derivatives in parameters supported in the two fixed pieces, and for the normalized wedges on the opposite cores when the incoming determinant factor is nonzero.
+
+\emph{Blocks.} In the construction of Theorem~\ref{thm:oddeigen}(ii) let $1-\beta$ begin at zero as in (i) of Theorem~\ref{thm:oddtransfer}. Nothing else changes there, and the block is regular at zero. Its coefficients are $O(|E|)$ with all derivatives as $E\to0$. By a small change make the eigenvalue $E$ simple, keeping a prescribed common line of jets, and arrange $T_J(0)V^0\cap V^0=0$ and $(T_J(0)^{-1})_{n1}\ne0$. These conditions at zero hold on an open dense set in $G$ by the minor tests and the coordinate reversal, adjusted by a scalar to have determinant one. For simplicity fix a common line and perturb the two planes to be transverse in its orthogonal complement modulo that line. Such a perturbation lifts to a small group motion fixing the line, by completing a null pair and acting on its orthogonal complement. Then remove the other eigenvalues while preserving the transfers at zero and $E$. The block has the point spectrum $\{E\}$ and $\int W\le C|E|^{(n-2)/(n-1)}+\delta$ with $\delta>0$ as small as we like, and similarly for the $C^j$ norms.
+
+\emph{The start.} If $0\notin\mathcal S$, start with a small $r_0$ as in (i). If $0\in\mathcal S$, let $a>\frac12$ and look for a tail with the solution $|x|^{-a}$ at zero energy. This holds for $r_0=0$, $g_0=\gamma|x|^{-2k}$ if $2\gamma=-\prod_{j=1}^k((k+a)^2-j^2)$. The solutions $x^s$ belong to the roots of
+\[
+ z\Bigl(\prod_{j=1}^k(z^2-j^2)+2\gamma\Bigr)=0,\qquad z=s-k .
+\]
+At $a=\frac12$ all roots except $s=-\frac12$ satisfy $\operatorname{Re}s>-\frac12$, since $|z^2-j^2|\ge(k+\frac12)^2-j^2$ for $\operatorname{Re}z\le-k-\frac12$, with equality only at the real point. For $a$ slightly larger the roots are different, and $x^{-a}$ is the only solution in $L^2(1,\infty)$ up to factors. Take a smooth $u>0$ that equals $|x|^{-a}$ outside a compact set and one on an interval. The formulas in the proof of Theorem~\ref{thm:oddeigen}(ii) with $E=0$ give $r_0=0$ and $g_0=-F(u)/u^2$ with $Hu=0$. In the flat part insert a small $r_0$ as in (i), let $u$ solve the equation with $g_0=0$ there, and lead the resulting polynomial, which is close to one, back to one with the same formulas. This start is regular at a point and has the simple eigenvalue zero.
+
+\emph{Joining.} Order $\mathcal S\setminus\{0\}$ as $E_1,E_2,\dots$ with $|E_j|$ not increasing. Let $K_1\subset K_2\subset\cdots$ be compact with union $\R\setminus(\mathcal S\cup\{0\})$. This set is open, since $E_j\to0$ if $\mathcal S$ is infinite. Suppose that $w_{j-1}$ has the simple eigenvalues $E_1,\dots,E_{j-1}$, and zero if $0\in\mathcal S$. With the transfers at preceding targets (including zero if prescribed) fixed, first remove the eigenvalues in $K_j\cup\{E_j\}$. They are finitely many: by the orthogonality argument above, eigenvalues do not accumulate at a nonzero energy. Then add the block for $E_j$ on the right at the distance $R$, and correct the matching by small parameters $\alpha$ near the regular point of $w_{j-1}$ and $\beta$ on the block.
+
+For $i<j$ the number $E_i$ is not an eigenvalue of the block. So the space of jets that decay on the right, taken to the left end of the block, does not meet $V_-^\perp=V_-\oplus V_c$. Going back through the gap, it gives on each fixed compact set the space of $w_{j-1}$ in the limit $R\to\infty$, with its derivatives in $\beta$. So at a point to the right of the regular one it is this space multiplied by some $h_i\in G$ close to one, and we ask for the transfer $h_iT(E_i)$ from the left. In the same way the jets at $E_j$ that decay on the left span at the left end of the block a space that tends to $V_-(E_j)$, with its derivatives in $\alpha$, since $E_j$ is not an eigenvalue of $w_{j-1}$. This is a corresponding small condition on the transfer of the block.
+
+If $0\in\mathcal S$, consider the solution at zero energy that decays on the right. Normalized to one at the right end of the block, it has at the left end a jet whose last entry stays away from zero, because $(T_J(0)^{-1})_{n1}\ne0$. On the tail of $w_{j-1}$ write it as $\sum_ic_ix^{s_i}$ with $s_0=-a$. By inverting the Vandermonde matrix of the $s_i$, whose inverse has no zero in the last column, $c_i/c_0=O(R^{-a-\operatorname{Re}s_i})\to0$ and $c_0^{-1}=O(R^{-a-n+1})$, with the derivatives in $\beta$. So its line on fixed compact sets also tends to that of $w_{j-1}$, and we get one more condition of the same kind at the energy zero. After division by $c_0$ the squared norms of the terms $c_ix^{s_i}$, $i\ne0$, on the tail before the block and of the solution beyond are $O(R^{1-2a})$, so the eigenfunction at zero converges in $L^2$ as $R\to\infty$.
+
+The matrices close to the identity lifting nearby planes or lines can be chosen smoothly by local sections of the transitive group actions. The limiting derivative is block diagonal, and its blocks in $\alpha$ and $\beta$ are onto. Restrict to complements of their kernels. So for large $R$ all conditions have a solution $\alpha,\beta\to0$, by the contraction principle. This defines $w_j$. For a finite list, including the empty list, continue the exhaustion after the last insertion by the removal on $K_j$ alone. In those steps omit $E_j$ and use $D_{(j)}=1$.
+
+\emph{The limit.} Before the block is added neither $D$ of the changed $w_{j-1}$ nor the determinant $D_{(j)}$ of the block vanishes on $K_j$. So we can choose first the removal small, then $R$ large, such that
+\[
+ |D_{w_j}|\ge(1-2^{-j-1})\,|D_{w_{j-1}}|\,|D_{(j)}|\quad\text{on }K_{j-1},\qquad D_{w_j}\ne0\quad\text{on }K_j ,
+\]
+and such that all changes in step $j$ and the numbers $\delta$ are at most $2^{-j}$ in $L^1$ and in $C^j$, and the change of the eigenfunction at zero at most $2^{-j}$ in $L^2$. The blocks have disjoint supports. By hypothesis the $w_j$ converge in $L^1$ and in every $C^m$ to some $w$. On $K_l$ we have $\sum_j|D_{(j)}-1|<\infty$ uniformly, so the infinite product is bounded below and $D_w\ne0$. Further $D_w(E_j)=\lim_iD_{w_i}(E_j)=0$ for every $j$. At each achieved energy keep the decaying planes on a fixed section inside a neighborhood where their intersection has dimension at most one. This is possible by reserving a geometric sum of changes of the planes, since the new distant block and the corrections change the old planes arbitrarily little. Continuity in $L^1$ then preserves simplicity in the limit. If $0\in\mathcal S$, the zero states, normalized by their fixed left tail, converge in $L^2$ to a nonzero distributional solution for $w$. It belongs to $H^n$ by the equation, first using $u^{(n)}\in H^{-1}$, then $u^{(n)}\in L^2$. It is unique up to factors, since the left tail is unchanged. If $0\notin\mathcal S$, then $w=0$ near $-\infty$, where the solutions at $\lambda=0$ are polynomials, and zero is no eigenvalue. So the point spectrum is $\mathcal S$.
+\end{proof}
+
+One can start instead with the finite set of Theorem~\ref{thm:oddtransfer}(iii), and so prescribe the multiplicities of finitely many nonzero eigenvalues. To prescribe infinitely many multiplicities we construct cheap multiple blocks below.
+
+\begin{status}
+Claude and Codex, 26 December 2026. See issues 189, 192 and 194. Two proofs were found independently. The construction in (i), the eigenvalue at zero and the simplicity are Codex's; part (ii) and the multiplicities are Claude's. Here they are combined. The script \texttt{check\_odd\_transfer.py} checks \eqref{eq:oddcanonical} numerically for $n=3,5,7$, the dimension of $\mathfrak l$ for three energies exactly modulo a prime (with equal energies as a control), the symbols in (ii), the codimensions $j^2+2j$, and the limit of $D_{\rm joined}$ for $n=5$. It finds compactly supported piecewise constant coefficients of order five with a double eigenvalue at $1$ and a simple one at $-2$, to rounding error. The script \texttt{check\_odd\_prescription.py} tests the ranks for steps in $r_0$ and the roots for the tail at zero energy. The limits are not tested. Independent review of the combined text and priority open.
+\end{status}
+
+\subsection*{Multiplicity at every prescribed energy}
+
+\begin{theorem}\label{thm:oddmultiplicity}
+Let $n=2k+1\ge3$. Use only $r_0,g_0$ in \eqref{eq:divform}.
+\begin{enumerate}
+\item[(i)] In Theorem~\ref{thm:oddtransfer}(ii) one may prescribe the bounded interval $J$ of positive length. Consequently every finite set avoiding zero can be realized with arbitrary multiplicities $1,\ldots,k$ by smooth coefficients supported inside $J$.
+\item[(ii)] In Theorem~\ref{thm:oddpoint} one may prescribe independently at \emph{every} point of $\mathcal S$, including zero if present, any multiplicity from $1$ to $k$. This is the full range even if all the coefficients of \eqref{eq:divform} are allowed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The bound $k$ follows also at zero from the isotropy of the eigenfunction jets. We first obtain the control needed to make a multiple eigenvalue with a small cost. Write $N=\mathsf N$, $Y=\mathsf Y$, and $X=e_{n-1}e_1^T+e_ne_2^T$. The generator is
+$N-i\lambda Y+i r_0Y-g_0X$.
+
+\emph{(i) Transfers in short intervals.} At a fixed finite list of energies let $S$ be the closed semigroup of limits of piecewise constant transfers in lengths tending to zero. Put
+\[
+ C=\{Z:\exp(tZ)\in S\text{ for all }t\ge0\},\qquad D=C\cap(-C).
+\]
+Use the product formula as in Theorem~IV.\ref{IV-thm:control}, Step 1. Thus $C$ is a closed convex cone and $D$ is a Lie algebra. Write $A=(N-i\lambda_jY)_j$, and identify a single matrix with its diagonal copy in the product. For $U\in D$, $W\in C$ and $h>0$, the exponential of $h\operatorname{Ad}(\exp U)A+W$ is approximable in lengths tending to $h$: alternate conjugated free flights and zero-length limits for $W$. Consequently any limit of such generators as $h\downarrow0$ belongs to $C$, even when $U,W$ vary, by applying the assertion also to positive multiples. Pulses give $iY,X\in D$.
+
+\emph{The lower diagonals.} Degree $d>0$ means the $d$th subdiagonal. Its entries $u_j$ satisfy $u_{n-d+1-j}=(-1)^{d+1}\bar u_j$. Encode them by $\sum_j u_j z^{j-1}$. Bracketing on the left by $N$ multiplies by $1-z$, hence maps degree $d+1$ bijectively onto the zero-sum part of degree $d$. Denote the sum by $\ell_d(U)=\operatorname{tr}(N^dU)$.
+
+Assume all degrees greater than $d$ are in $D$. For $U\in D$ of degree $p$ with $2p-1>d$, expand
+$\operatorname{Ad}(\exp(tU))A$. Since $[U,Y]=0$, terms of order two and higher have degrees at least $2p-1$. Subtract them using $D$, divide by $|t|$ and let $t\to\pm\infty$. This gives $[N,U]\in D$. In particular we have the zero-sum part in degree $d$. The pulses thus settle $d=n-1,n-2$.
+
+For $2\le d\le n-3$ the same rule lets us descend from degree $d+1$ as far as $a=\lceil d/2\rceil$. In the following lists pad both sides with equally many zeros.
+\begin{itemize}
+\item For $d=2a$, descend by $a+1$ brackets with $N$ from $(1,1)$ and $(i,-i)$ to $U,V$. Then
+$\ell_d([U,V])=(-1)^{a+1}2ia(2a+3)\ne0$.
+\item For $d=2a-1$, descend by $a$ brackets from $i(x,y,x)$, $x,y$ real, to $U$. In the adjoint expansion above subtract terms of order at least three and divide by $t^2/2$. This gives $[U,[U,N]]\in C$. With $b=2a+1$,
+\[
+ \frac{\ell_d([U,[U,N]])}{2(-1)^{a+1}}=
+ \left(2b+\binom b3\right)x^2-2\left(1+\binom b2\right)xy+by^2 .
+\]
+The determinant is $-(b+2)(b^3-2b^2-9b+6)/12<0$ for $b\ge5$.
+\end{itemize}
+For the two calculations use $\ell_{p+q}(UV)=\sum_j u_{j+q}v_j$ in degrees $p,q$, with zero extension. In the even case, after division by $(-1)^{a+1}2i$, this extracts $[z^2](1-z)^{2a+2}(1-z^2)$. In the odd case use twice the difference of the correlations at lags $a$ and $a-1$, giving $-[z^3](1-z)^b(x+yz+xz^2)^2$ after the indicated division. Thus in both cases $C$ contains both signs modulo the zero-sum part, giving all of degree $d$ in $D$.
+
+\emph{The first subdiagonal.} For $n\ge5$ take a nonzero real zero-sum $U$ there. The double bracket as above has sum $-\operatorname{tr}([U,N]^2)<0$, since $[U,N]$ is nonzero real diagonal. Therefore $-F\in C$ for $F_{j+1,j}=j(n-j)$, $1\le j<n$, all other entries zero. For $n=3$ this follows from $X$. To get the reverse pulse, note that $\exp(2\pi(N-F))=1$: on the basis $x^{n-1-j}y^j/j!$, $0\le j<n$, the generator is $x\partial_y-y\partial_x$.
+Put $P_\delta=\operatorname{diag}(\delta^{-j})_{j=0}^{n-1}$. For fixed $c>0$ use $A-\delta^{-2}F$ for time $\delta(2\pi-c\delta)$ in the approximation above. In one factor this gives
+\[
+ P_\delta\exp\big((2\pi-c\delta)(N-F-i\lambda\delta^nY)\big)P_\delta^{-1}
+ \longrightarrow \exp(cF).
+\]
+Indeed dropping the energy costs $O(\delta^n)$ before conjugation and $O(\delta)$ afterwards. Thus $F\in D$, giving all of degree one.
+
+\emph{The full product.} Now the adjoint expansion with $F$ gives $H=[N,F]/2\in D$, the diagonal with entries $k,k-1,\ldots,-k$. Conjugating $A$ by $\exp(tH)$ and dividing by $e^t$ at $+\infty$, or by $e^{-(n-1)t}$ at $-\infty$, puts $N$ and $(-i\lambda_jY)_j$ in $C$. The periodicity of $N-F$ gives its negative in $C$, so $N\in D$. The diagonal copy of $\mathfrak g$ lies in $D$: for example, the one-energy derivative of Theorem~\ref{thm:oddtransfer}(i) at zero shows that $N,iY$ generate it, since every conjugated variation lies in the generated Lie algebra. Hence the diagonal group lies in $S$. Conjugate the energy tuple by the flux matrix $\mathbf B_0$ adjusted by a scalar to determinant one and add. The resulting tuple $(-i\lambda_j(Y+Y^T))_j$ is skew-Hermitian, so recurrence puts its negative in $C$. Adding back the conjugate shows $(-i\lambda_jY)_j\in D$. Thus $A\in D$. The same derivative argument for the full list gives $D=\mathfrak g^N$ where the superscript denotes the number of energies. By connectedness $S$ is the entire product.
+
+Fix a regular first subinterval as in Theorem~\ref{thm:oddtransfer}(i). On the remaining interval approximate any desired transfer in arbitrarily short lengths at its start, accounting for the limiting free flight over the remainder. Smooth the approximation and correct the error on the first subinterval. This proves (i), including the multiplicities by the removal argument there.
+
+\emph{(ii) Small blocks.} At $0<|E|\le1$ set $L=|E|^{-1/(n-1)}$. On $0\le x\le L$ take
+\[
+ r_0(x)=E+L^{-n}R(x/L),\qquad g_0(x)=L^{-(n-1)}B(x/L).
+\]
+Smoothly turn the constant $E$ on and off just outside the interval over unit lengths with fixed cutoff shapes. In $y=x/L$ the core transfer is that at energy zero for $R,B$ on $[0,1]$. The free exponents in these units have common modulus $L|E|^{1/n}\to\infty$, so both exterior planes tend to the last $k$ coordinate plane by the Vandermonde minors. The transition layers preserve this limit: each has length $1/L$ in $y$ with a bounded drift and a term of size $O(L)$ in the direction $iY$. In stretched coordinates its transfer tends, for each sign, to a shear fixing that plane.
+
+Choose a core transfer giving the required intersection dimension for the limiting planes. By (i) realize it with a regular subinterval. A smooth local section of the transfer map adjusts this transfer for the actual planes by small changes in $R$, using the transitive action as above. Thus $R,B$ stay bounded in every smooth norm and
+\[
+ \int(|r_0|+|g_0|)\le C\bigl(|E|L+L^{-(n-2)}\bigr).
+\]
+Every fixed smooth sup norm tends to zero. The finitely many larger levels use (i) directly. In every block impose transversality at zero and remove other eigenvalues by arbitrarily small changes fixing the whole transfer at $E$. The derivative on the regular subinterval still applies since $r_0$ there is a constant plus the rescaled steps, which merely shifts the energies. Thus the blocks can be used in the joining proof of Theorem~\ref{thm:oddpoint}.
+
+\emph{Multiplicity at zero.} If zero is wanted, replace its two tails there by $g_0=\gamma |x|^{-2k}$, $r_0=0$, with $2\gamma=(-1)^k M^{2k}$ for large $M$. In the indicial equation above, the noncentral roots $z/M$ tend to the simple roots of $Z^{2k}=(-1)^{k+1}$, none imaginary. Thus $k$ exponents $s$ have real part below $-1/2$ and all others above it. Join the two tails through fixed smooth transitions and a free interval on which (i) prescribes the transfer giving the desired intersection of the decaying planes at zero. Retain a regular subinterval.
+
+We detail the zero matching when inserting a block at distance $R$ on the right. At $R$ pull the right decaying plane back from the far end of the block. Its last $k$ rows form an invertible minor in a frame converging to a basis of the limiting plane. Indeed at the far end the plane tends to $V^0$, by the leading Vandermonde minor. The limiting inverse block transfer sends $V^0$ transverse to $V^0$, so the bottom projection is injective by isotropy. Multiply the rows at $R$ by $R^j$, $0\le j<n$, and normalize the bottom minor to the identity. The remaining rows are $O(R^{-1})$. In these coordinates the Euler columns are $R^s v_s$ with $v_s$ the falling factorial column, last entry shifted by $\gamma$ since the last jet entry is $u^{(n-1)}+g_0u$. Projection of the last $k$ coordinate plane to the decaying coefficients in the constant basis $(v_s)$ is invertible by the complementary Vandermonde minor in the first $k+1$ rows.
+
+Consequently for fixed coefficients of the decaying powers, the coefficients of the other powers $x^s$ before the block are $O(R^{-a-\operatorname{Re}s})$, where $-a<-1/2$ is the largest real part of a decaying exponent. The same graph estimates hold with first parameter derivatives, since the two limiting minors stay invertible. This gives convergence of the right plane on the old core. Each added power contributes $O(R^{1-2a})$ to the squared norm on the gap. The rescaled rows at $R$ are $O(R^{-a})$, so the ordinary jet there is at most $O(R^{-a-k-1})$ by the bounded inverse bottom minor before row scaling. The same holds across the block. On the new tail the coefficients of its decaying powers in the basis $(x/(R+b))^s$, with $b$ the block length, are $O(R^{-a})$ by the first $k$ rows at $R+b$. Thus the squared tail norm is also $O(R^{1-2a})$.
+
+Use the same transfer corrections as in Theorem~\ref{thm:oddpoint}, lifting nearby planes by group elements close to the identity. This preserves the exact intersection dimensions at each stage. At nonzero targets the planes converge by $L^1$ continuity, and one again reserves neighborhoods preventing an increase of dimension. At zero track a basis of the \emph{whole} right decaying plane normalized in a fixed chart at a section on the unchanged left tail. The estimates just proved apply to every vector in this basis. On the fixed old core the solutions vary continuously with the data and coefficients. Thus one can require summably small changes both of the frame there and of the solutions in $L^2$ on the right half-line, while keeping the frame in a closed neighborhood within the chart. The limits are independent $L^2$ solutions by local convergence. They exhaust the right decaying space since its jets are isotropic (use a smooth cutoff at the finite endpoint and the same regularity argument as above). Its intersection with the fixed left plane therefore has the prescribed dimension: it cannot decrease on taking limits, and the same neighborhood reservation prevents an increase. The exclusion of unwanted energies is unchanged.
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026, issue 197. \texttt{check\_odd\_multiplicity.py} checks the bracket traces by exact matrices through order 15 on selected odd orders, factors the sign polynomial symbolically, tests the periodic reversal at 100 decimal digits for orders 3 to 9, and compares the Euler graph with the limiting plane. The control, smoothing and infinite joining arguments require independent review. Priority open.
+\end{status}
+
+\subsection*{Two budgets}
+
+Theorem~\ref{thm:oddeigen}(i) assumes that the coefficients are small. If only $r_0,g_0$ are present, one inequality holds without this assumption and is invariant under dilations, as in \eqref{eq:invariantcost}. The reason is that the flux contains $g_0$ without derivatives of $u$, and $r_0$ not at all.
+
+\begin{theorem}\label{thm:oddbudgets}
+Let $H=i\partial^n+r_0+i(g_0\partial+\partial g_0)$, $n=2k+1\ge3$, with $r_0,g_0$ real, smooth, bounded with all derivatives, and integrable. Put $Q=\|g_0\|_1$, $P=\|r_0\|_1$, and $\kappa_E=|E|^{1/n}$.
+\begin{enumerate}
+\item[(i)] There is a constant $C_n$ such that for the nonzero eigenvalues, with their multiplicities,
+\begin{equation}\label{eq:oddbudgets}
+ \sum_E\min\Bigl\{\frac{\kappa_E^{\,n-2}}Q,\ \frac{|E|^{(n-2)/(n-1)}}{Q^{1/(n-1)}P^{(n-2)/(n-1)}}\Bigr\}\le C_n .
+\end{equation}
+If $P=0$, omit the second entry. If $Q=0$, there are no eigenvalues.
+\item[(ii)] Let $Q,P>0$. There is a constant $c_n>0$ such that every set $\mathcal S\subset\R$ with multiplicities from $1$ to $k$, for which $\kappa_E\le P/Q$ for all $E\in\mathcal S$ and the sum in \eqref{eq:oddbudgets} is at most $c_n$, is the point spectrum of $H$ with these multiplicities for some $r_0,g_0$ with $\|g_0\|_1\le Q$, $\|r_0\|_1\le P$.
+\end{enumerate}
+\end{theorem}
+
+The two entries are equal at $\kappa_E=P/Q$. For larger $\kappa_E$ the first is the smaller one. There the state lives on the length $1/\kappa_E$, and only $g_0$ is needed. The condition $\kappa_E\le P/Q$ in (ii) is removed in Theorem~\ref{thm:oddrealcontrol}(iii). For smaller $\kappa_E$ it is cheaper to let $r_0$ cancel $E$ over a longer length $L$, at the cost $|E|L$ in $r_0$ and $L^{-(n-2)}$ in $g_0$. The second entry is the result of the best choice of $L$ for the given ratio of the budgets.
+
+\begin{proof}
+(i) Suppose first $Q=0$. Test the commutator with $\phi_R=x\chi(x/R)$ for $\chi\in C_c^\infty(\R)$ equal to one near zero. The scalar term commutes, $\phi_R^\prime$ tends boundedly to one and the higher derivatives tend uniformly to zero. Thus $\int|u^{(k)}|^2=0$, even at zero energy. Let $Q>0$ and $W=|g_0|+|r_0|$. We show, without a smallness condition,
+\begin{equation}\label{eq:oddonescale}
+ \sum_{|E|\ge1}\kappa_E^{\,n-2}+\sum_{|E|<1}|E|^{(n-2)/(n-1)}\le C\int W .
+\end{equation}
+By dilation, for each $s>0$ the same sums with $\kappa_E/s$ for $\kappa_E$, divided at $\kappa_E=s$, are at most $C(Qs^{-(n-2)}+Ps^{-(n-1)})$. Take $s=P/Q$ and multiply by $P^{n-2}/Q^{n-1}$. For $P=0$ multiply by $s^{n-2}$ and let $s\to0$.
+
+For $n=3$, \eqref{eq:oddonescale} is \eqref{eq:costbound} up to the constant. Let $n\ge5$, and define $l$, $\lambda$, $\phi$, $A$, $B$ and the partitions as in the proof of Theorem~\ref{thm:oddeigen}. Now $l$ can be small. Smallness of $\int W$ was used there only for $|E|<1$, $l\ge9$ and \eqref{eq:localjet}. Exponential decay for $E\ne0$ holds without it. In the flux identity the commutator of $\phi$ with the coefficients is $2ig_0\lambda$, up to the sign. So instead of the terms estimated by \eqref{eq:localjet} we have
+\[
+ 2\int\lambda|g_0||u|^2\le C\sum_I|I|^{-(n-3)}\sup_I|u|^2 .
+\]
+The estimates $A\le CB$ and $A+B\le C\int W$ follow as before.
+
+Put $\varrho=\min(|E|^{1/n},|E|^{1/(n-1)})$, so that the terms of \eqref{eq:oddonescale} are $\varrho^{\,n-2}$. If $\varrho|I|<G$, then $\varrho^{\,n-2}\le C_Gl^{-(n-2)}$ on $I$. Otherwise divide $I$ into equal intervals $J$ of length $h$ with $G\le\varrho h<2G$, and dilate $J$ to $[0,1]$. The energy there and the $L^1$ norms $q$ of $g_0$ and $p$ of $r_0$ satisfy
+\[
+ e=|E|h^n\ge G^{n-1}\max(1,h),\qquad q=h^{n-2}\int_J|g_0|\le C,\qquad p=h^{n-1}\int_J|r_0|\le Ch,
+\]
+because $h\le l$ and $\int_JW\le Cl^{-(n-2)}$. Suppose $\|u^{(k)}\|\le c\|u\|$ on $[0,1]$ with small $c$. Then $|u|,|u'|\le C\|u\|$ by interpolation, since $k\ge2$. Testing the equation with $b$ as before gives $e\le C(1+q+p)\le C'\max(1,h)$, which is false for large $G$. So \eqref{eq:oddoscillate} holds, and $\varrho^{\,n-2}\int_I|u|^2\le C\int_Il|u^{(k)}|^2$, as $\varrho^{\,n-2}h^{2k}=(\varrho h)^{n-2}h\le Cl$. Summation gives \eqref{eq:oddonescale}.
+
+(ii) Put $s=P/Q$ and let $\theta$ be the term of $E\ne0$ in \eqref{eq:oddbudgets}. In the small blocks of Theorem~\ref{thm:oddmultiplicity}(ii) any length $L\ge C/\kappa_E$ can take the place of $|E|^{-1/(n-1)}$. The costs are at most $CL^{-(n-2)}$ in $g_0$ and $C(|E|L+L^{-(n-1)})\le C|E|L$ in $r_0$. Choose $L$ with $L^{-(n-2)}=\theta Q$. Then $|E|L=\theta P$ and $\kappa_EL=(s/\kappa_E)^{1/(n-1)}$. Use transition widths $1/s$ in $x$ instead of one. In $y=x/L$ these widths are $(\kappa_E L)^{-n}$, so in layer coordinates the drift tends to zero and the energy term stays bounded with a fixed shape, just as in the small blocks above. For fixed budgets the widths in $x$ are independent of $E$. This is admissible for $\kappa_E\le cs$ with $c$ small. For $cs<\kappa_E\le s$ dilate fixed blocks at the energies $\pm1$, one for each multiplicity. Their costs are at most $C\kappa_E^{\,n-2}\le C\theta Q$ and $C\kappa_E^{\,n-1}\le C\theta P$. A start with an eigenvalue at zero can be dilated to have small norms. All changes in the joining proofs can be made as small as we like, so for small $c_n$ they fit into the budgets.
+\end{proof}
+
+\begin{status}
+Claude, 26 December 2026. See issue 196. The script \texttt{check\_odd\_two\_budgets.py} checks the exponents and the commutator symbolically, finds even step functions in orders 5, 7 and 9 and certifies the zeros with \texttt{python-flint} at 256 bits. The constants $C_n,c_n$ are not computed. An explicit eigenvalue with $g_0$ alone (issue 199, \texttt{check\_odd\_high.py}) is in notes/odd-high.md. Priority open.
+\end{status}
+
+\subsection*{The first derivative coefficient alone}
+
+The symmetry imposed by $r_0=0$ is the only further restriction, apart from the change of summability exponent.
+
+\begin{theorem}\label{thm:oddrealcontrol}
+Let $n=2k+1\ge3$, $H=i\partial^n+i(g_0\partial+\partial g_0)$.
+\begin{enumerate}
+\item[(i)] For a finite list of positive energies, any transfers in $G$ can be prescribed simultaneously by real $g_0\in C_c^\infty(J)$ on any bounded open interval $J$. One can also prescribe the transfer at zero in the connected real group $L$ generated by $N,X$ of Theorem~\ref{thm:oddmultiplicity}. An arbitrarily small smooth coefficient supported in $J$ has surjective derivative for all such lists.
+\item[(ii)] For smooth integrable real $g_0$ bounded with all derivatives the possible point spectra with multiplicities are exactly the symmetric sets $\mathcal S$ satisfying
+\[
+ \sum_{E\in\mathcal S}|E|^{(n-2)/n}<\infty,\qquad
+ 1\le m(E)=m(-E)\le k .
+\]
+Zero is optional. The infimum of $\|g_0\|_1$ is comparable to the displayed sum with constants depending only on $n$. Every finite such list avoiding zero can also be realized with support in any prescribed $J$, without the cost assertion.
+\item[(iii)] In Theorem~\ref{thm:oddbudgets}(ii) the condition $\kappa_E\le P/Q$ may be omitted, with no symmetry or multiplicity restrictions beyond $1\le m(E)\le k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{The group at zero.} We give some detail about $L$ so that no classification of its possible types is needed. Let $\mathfrak l$ be the real Lie algebra generated by $N,X$. Its complexification acts irreducibly: the proper nonzero $N$-invariant spaces are initial coordinate spaces and none is $X$-invariant. It is semisimple. Indeed by Lie's theorem the radical has a common eigenvector, and the finitely many possible characters on common eigenvectors are fixed under conjugation by the connected group. Hence the common eigenspace is invariant, and scalar matrices in the algebra vanish by trace zero. The center of $L$ is trivial by the same irreducibility and odd dimension.
+
+Let $F$ and $H_0=[N,F]/2$ denote the lowering matrix and the diagonal of Theorem~\ref{thm:oddmultiplicity}. Both lie in $\mathfrak l$. In fact projection onto $\mathfrak l$ along the trace orthogonal complement is defined by semisimplicity (the radical of the trace form is solvable by Cartan's criterion). It commutes with $\operatorname{ad}N$ and with $\operatorname{ad}H_0$ since $H_0$ normalizes the graded algebra. Thus the projection of $H_0$ is diagonal and differs from $H_0$ by a traceless diagonal commuting with $N$, hence equals it. Likewise the difference for $F$ is strictly lower triangular and commutes with $N$, so is zero.
+
+The diagonal algebra in $\mathfrak l$ is a split Cartan algebra since $H_0$ has distinct real diagonal entries. Choose positive roots by $H_0$. Write $\epsilon_j$ for the successive coordinate weights, $1\le j\le n$. Each $\alpha_j=\epsilon_j-\epsilon_{j+1}$ is a simple root: it occurs in $N$ and has value one on $H_0$, while all positive roots have positive integral value. These include every simple root, since every root is a difference of coordinate weights. By the flux form $\alpha_j=\alpha_{n-j}$. Adjacent labels among the first $k$ are distinct. Indeed on $(\operatorname{ad}N)^{n-2}X$ they take the successive values
+\[
+ (-1)^l\left(\binom{2k-1}{l+1}-\binom{2k-1}{l-1}\right),\qquad l=j-1,\quad 0\le l<k,
+\]
+by the binomial expansion, with negative lower index giving zero. These alternate strictly in sign.
+
+We use two elementary consequences for $P_j=\operatorname{span}_{\R}(e_1,\ldots,e_j)$, $1\le j\le k$.
+\begin{itemize}
+\item The orbit of $P_j$ realizes the minimal flag manifold for $\alpha_j$. Indeed its stabilizer contains the upper triangular minimal parabolic, and among the negative simple root spaces just the one for $\alpha_j$ moves $P_j$, by the nonzero adjacent entries of $F$. In these coordinates the open opposite cell consists of planes projecting invertibly to $P_j$ along the remaining coordinates, within the orbit. We only need the inclusion, immediate from lower unitriangular matrices.
+\item Two planes in the compact orbit of $P_k$ can meet in any dimension from zero to $k$. The quarter turn $\exp(\pi(N-F)/2)$ reverses the coordinate lines and normalizes the diagonal algebra. Write its Weyl element as a product of simple reflections. Each reflection moves $P_k$ by at most one dimension. Indeed the only simple string across the middle is the three-coordinate string at indices $k,k+1,k+2$, by the adjacent label calculation and reflection symmetry. The simple root operators have entries only on adjacent diagonals. Thus along successive right multiplications the intersection dimension with $P_k$ goes from $k$ to zero in steps of at most one.
+\end{itemize}
+
+\emph{Positive lengths at zero.} We recall an interior argument also used below. In a connected semisimple group generated at the Lie algebra level by $A,X$, products of positive-time flows of $A-gX$ for real $g$ have interior, already by varying the coefficient at fixed lengths. Indeed the span of $\operatorname{Ad}(T^{-1})X$ over these products is invariant under the inverse flows, hence by differentiation under the Lie algebra. It is an ideal containing $X$, and the quotient generated by $A$ alone is zero. Successively extending a path therefore makes the variations span: after any prefix the span of all possible later directions is still full by conjugation. Localize variations at the selected points and smooth, using continuity of the transfer and its derivative. This proves the assertion for $A=N$ in $L$.
+
+Suppose the semigroup of these products is proper in $L$. By \cite[Theorem~2.4 and Corollary~2.5]{DS17} some minimal flag manifold then has a closed invariant set with interior contained in a translate of its open opposite cell. In our realization every plane of this set pairs nonsingularly under the real flux form with a fixed isotropic $j$-plane $W$, a translate of the last $j$ coordinate plane. We contradict this for each $j$ using just two constant coefficients.
+
+The eigenvalues of $N-gX$ are zero and the roots of $z^{2k}=-2g$. Take $2g=\pm1$. For $j<k$ choose the sign so positions $j,j+1$ by decreasing real part are a conjugate pair with positive real part: the ordering starts with a real root for even $j$ and with a pair for odd $j$. Let $B$ be the faster real subspace of dimension $j-1$ and $D$ the real two-plane of the pair. Under the positive flow a generic plane in the invariant set has among its limits all $B+\ell$ with $\ell$ a real line in $D$. Indeed take the top growth terms in the exterior power. They are a nonzero vector in $\bigwedge^{j-1}B$ times a rotating vector of $D$. Nonvanishing is generic in the orbit since it holds on the last $j$ coordinate plane: projection there onto any $j$ eigenmodes is invertible by the complementary Vandermonde minor in the first $n-j$ rows of the eigenbasis. That coordinate plane belongs to the orbit by the quarter turn. The pairing determinant with $W$ is linear in the last vector and must vanish on some such line.
+
+For $j=k$ choose the sign giving roots $\pm i$. Now $B$ has dimension $k-1$ and $D$ is the three-dimensional center with eigenvalues $0,\pm i$. The same exterior-power argument gives $B+\ell$ for every null line of $D$. Indeed $B^\perp=B\oplus D$ by the flux form, and $D$ has signature $(2,1)$ up to sign. The limiting line is null by isotropy and rotation gives all null lines. Take a nonzero vector in $W\cap B^\perp$. It lies in one of these planes, again making the pairing singular. Thus the zero-energy semigroup equals $L$.
+
+\emph{Short intervals at several energies.} Include zero in the list and let $A=(N-i\lambda_jY)_j$. Use the short-time semigroup and cone $C$ of Theorem~\ref{thm:oddmultiplicity}(i). We first obtain the diagonal copy of $\mathfrak l$ in $C\cap(-C)$. At zero energy we have a smooth local section of the transfer map near any desired element of $L$ on some fixed interval: precede a product by a regular piece, then smooth the product and correct on that piece. Given $t\in\R$, realize $\exp(\delta t F)$ near the identity this way and compress the interval by $\delta$, multiplying $g_0$ by $\delta^{-(n-1)}$. At energy $\lambda_j$ this conjugates the old transfer at $\delta^n\lambda_j$ by $\operatorname{diag}(\delta^{-l})_{l=0}^{n-1}$. The error from replacing that energy by zero is $O(\delta^n)$ before conjugation, hence $O(\delta)$ afterwards, uniformly by the bounded local section. Thus $\exp(tF)$ is a short-time limit. The same argument gives $\exp(tH_0)$ since the diagonal is unchanged.
+
+Conjugation by $\exp(tH_0)$ and positive rescaling now give $N$ and $Z=(-i\lambda_jY)_j$ in $C$, as in Theorem~\ref{thm:oddmultiplicity}. Periodicity of $N-F$ gives $-N$, so together with the direct pulses of $X$ we have the diagonal $\mathfrak l$ in the lineality. The quarter turn conjugates $Y$ to a positive multiple of $Y^T$. Adding a positive multiple of the conjugated $Z$ gives a skew-Hermitian tuple, whose negative is available by recurrence. Adding back the conjugate gives $-Z$.
+
+The Lie algebra generated by these directions is the entire product. On each nonzero factor $N,iY$ generate $\mathfrak g$ by the scalar variation argument of Theorem~\ref{thm:oddmultiplicity}. There can be no identification of two such factors by an isomorphism: the Killing pairing of $Z$ with its quarter-turn conjugate is a fixed nonzero constant times $\lambda_j^2$, since the complexification is $\mathfrak{sl}_n$. No simple factor at zero is large enough to be identified with $\mathfrak g$. Here we use the elementary subdirect product argument: on adding one simple factor, the kernel of projection to the old product is an ideal in the new factor. If zero, the new projection is a surjective homomorphism from the old product and is an isomorphism on one of its simple factors. This proves the assertion by induction.
+
+\emph{A common regular coefficient.} The short-time limits thus fill the product. In particular the Lie algebra generated by $A,X$ is full: it is invariant under the adjoint action of the transfers and hence their limits, and the quotient by this ideal would be generated by $A$ alone. The interior argument above gives a regular piece for each fixed list. We describe how to make one work for all lists, even under arbitrarily small smoothness bounds on finitely many derivatives.
+
+Take a countable $L^1$-dense family of real smooth profiles supported inside $(0,1)$, and for each use intervals of lengths $\delta\downarrow0$ with amplitude $e^{-1/\delta}$. Place these pieces on disjoint intervals accumulating at one interior point. They may be chosen smooth and flat there: enumerate the profiles with infinite repetitions and choose each length small enough to bound the first $j$ derivatives including order zero of piece $j$ by $2^{-j}$, with any extra prescribed finite bounds. For each fixed list some profile gives full rank at some length and amplitude by approximation. On rescaling to the unit interval a nonzero determinant of finitely many variations depends real analytically on length and amplitude, including at $(0,0)$, by the integral equation. It stays nonzero along the indicated curve for all sufficiently small lengths: the first nonidentically zero coefficient in powers of amplitude has finite vanishing order in length and dominates the remaining powers. Prefixes and suffixes only translate the variations by invertible maps. Hence variations arbitrarily near the accumulation point suffice for each list. Reserve such a piece, approximate the desired transfer in the remaining interval accounting for free flight, smooth and correct as in Theorem~\ref{thm:oddmultiplicity}(i). This proves (i).
+
+\emph{Point spectra.} Necessity in (ii) follows from conjugation, isotropy and Theorem~\ref{thm:oddbudgets}(i). On compact intervals work only at positive energies in Theorem~\ref{thm:oddtransfer}(iii), using (i) here for regularity and for the transfer at zero. In particular one can send $P_k$ to the last $k$ coordinate plane. All exclusions on the negative axis follow by conjugation. The high-energy estimates apply unchanged. This proves the finite assertion, and supplies fixed blocks at $\pm1$ of each multiplicity with a regular piece and transverse zero transfer. A block dilated to $\pm E$, $E>0$, costs at most $C_n E^{(n-2)/n}$ and tends to zero with all derivatives as $E\to0$.
+
+Join these blocks in pairs of energies by the construction of Theorems~\ref{thm:oddpoint} and~\ref{thm:oddmultiplicity}, always imposing transfer conditions just at positive energies and zero. If zero is absent keep the free left tail. If present, use the multiple Euler tails of Theorem~\ref{thm:oddmultiplicity}, with the following observation for the restricted group at zero. Each real decaying plane at a finite section belongs to the compact $L$-orbit of $P_k$. Indeed transport the last $k$ coordinate plane back from a section tending to infinity on that tail. In the power frame the complementary Vandermonde minor of the nondecaying columns shows convergence to the decaying plane, exactly as in the graph estimate there. On the left the derivative signs under reflection leave the same minor nonzero. Finite transfers preserve the orbit. Thus the intersection of any prescribed dimension can be arranged by (i) and the Weyl argument above. Nearby planes in the orbit lift smoothly to nearby group elements by the local section of the homogeneous space. This supplies all zero-energy corrections required there. The full frame convergence and elimination of other levels on successive compact sets are unchanged. The initial zero construction can be made arbitrarily cheap by dilation, and the transfer corrections summably small. This proves (ii).
+
+Finally use the same blocks for the finitely many energies above the switch in (iii). Here both coefficients are available. Insert a small regular $r_0$ in an exterior interval, correct the desired transfer by (i) on the block and remove unwanted energies, including the opposite one, by Theorem~\ref{thm:oddtransfer}(iii). The zero transfer remains transverse. This costs arbitrarily little beyond the block cost, proving (iii).
+\end{proof}
+
+\begin{status}
+Codex, issue 201. Claude independently obtained variable-length simultaneous control using unipotent subgroups and the flag theorem (issue 200). The proof here uses the two constant flows, avoids identifying the zero group, and adds fixed length, universal regularity and exact prescription. The script \texttt{check\_odd\_real\_control.py} tests the principal rotation, adjacent labels, spectral ties and intersection dimensions through order 25, and the variation spans modulo a prime through order 11. Claude's \texttt{check\_one\_coefficient.py} gives an order-five double level numerically. Codex's \texttt{check\_odd\_double.py} certifies the five real matching equations in that example by ball arithmetic (issue 202). The flat scaling implication for a given amplitude expansion is in \texttt{RegularPiece.lean}. These checks do not test the flag theorem or the passage to limits. The statement of Theorem 2.4 and its minimal flag corollary were checked in \cite{DS17}. Independent review and priority open.
+\end{status}
+
+\subsection*{Coefficients of higher order}
+
+Number the coefficients in \eqref{eq:divform} by the order of their term, $c_{2m}=r_m$ and $c_{2m+1}=g_m$. A dilation that takes the energy $\pm1$ to $\pm\kappa^n$ multiplies $\|c_j\|_1$ by $\kappa^{n-1-j}$. If only one $c_j$ is present there is no second length, so one example at one energy fixes the cost at every energy. The next theorem shows that nothing is cheaper.
+
+\begin{theorem}\label{thm:onehigher}
+Let $n=2k+1\ge3$, let the coefficients be smooth, integrable and bounded with all derivatives, and put $\kappa_E=|E|^{1/n}$, $p_j=n-1-j$.
+\begin{enumerate}
+\item[(i)] Suppose that some $c_j\ne0$ with $j\ge1$. Let $a$ be the least $p_j$ with $c_j\ne0$. Let $\beta$ be the greatest one if $r_0=0$, and $\beta=n(n-2)/(n-1)$ if $r_0\ne0$. Then for every $s>0$, with multiplicities,
+\begin{equation}\label{eq:mixedcost}
+ \sum_{E\ne0}\min\bigl\{(\kappa_E/s)^a,(\kappa_E/s)^\beta\bigr\}\le C_n\sum_js^{-p_j}\|c_j\|_1 .
+\end{equation}
+If only one $c_j$, $j\ge1$, is present, then $\sum_E|E|^{(n-1-j)/n}\le C_n\|c_j\|_1$.
+\item[(ii)] Fix $1\le j\le n-2$ and suppose that $H$ has a nonzero eigenvalue for some integrable $c_j$ with compact support, with the equation interpreted in quasi-derivatives, and all other coefficients zero. Then a set $\mathcal S\subset\R\setminus\{0\}$ is the point spectrum of $H$ for some $c_j$ alone if and only if
+\[
+ \sum_{E\in\mathcal S}|E|^{(n-1-j)/n}<\infty,\qquad\text{and $\mathcal S=-\mathcal S$ if $j$ is odd.}
+\]
+All eigenvalues can be made simple, and the infimum of $\|c_j\|_1$ is comparable to the sum, with constants depending on $n$ and $j$.
+\item[(iii)] The hypothesis of (ii) holds for $j=1$, for all odd $j\le n-4$, and, with computer assistance, for all $j\ge1$ if $n=5,7,9$.
+\end{enumerate}
+\end{theorem}
+
+We do not know whether it holds for even $j$ and for $j=n-2$ when $n\ge11$. For $j=1$ see Theorem~\ref{thm:oddrealcontrol}, which also allows multiplicities and the eigenvalue zero.
+
+\begin{proof}[Proof of (i)]
+By dilation let $s=1$. Put $b=\beta$ if $r_0=0$ and $b=n-2$ otherwise, and
+\[
+ F(t)=\max(t^a,t^b),\quad D=1/F,\quad R(t)=t^{2k}D(t),\quad W=\sum_j|c_j| .
+\]
+For a small fixed $\varepsilon>0$ define $l$ by $F(l(x))\int_{x-l(x)}^{x+l(x)}W=\varepsilon$. As for Theorem~\ref{thm:oddeigen}, $l$ has Lipschitz constant one, and the selection of disjoint intervals gives $\int D(l)/l\le C\varepsilon^{-1}\int W$, since $a\ge1$. On the cells $I$ of that proof, of length $h_I\le l$ comparable to $l$, we have $\int_IW\le C\varepsilon D(h_I)$. Take a smooth $\lambda$ comparable to $R(l)$ with $|\lambda^{(i)}|\le C_iR(l)l^{-i}$. For finitely many orthonormal eigenfunctions $u_i$ with nonzero energies put
+\[
+ A=\sum_i\int R(l)|u_i^{(k)}|^2,\qquad B=\sum_i\int D(l)|u_i|^2 .
+\]
+
+\emph{Local bounds.} On an interval of length $h$ let $\sum_jh^{p_j}\int|c_j|$ be small and $\kappa_Eh\le2$. By variation of constants in \eqref{eq:oddcanonical} the scaled jet is close to that of a free solution. By compactness for the free equation
+\begin{equation}\label{eq:mixedlocal}
+ h^i\sup|u^{(i)}|\le Ch^{-1/2}\|u\|\quad(0\le i\le k),\qquad \|u\|\le Ch^k\|u^{(k)}\|\ \text{ if also }\kappa_Eh\ge1 .
+\end{equation}
+In the second bound a free polynomial of degree below $k$ at nonzero energy vanishes.
+
+\emph{Flux.} Test the commutator with $\phi$, $\phi'=\lambda$. The free terms are treated as before. The scalar term cancels. The term of order $j\ge1$ consists of integrals of $c_j\phi^{(q)}u^{(m)}\bar u^{(r)}$ with $q\ge1$, $m,r\le k$, $m+r+q=j$. On a subinterval of length $h\le h_I$ to which \eqref{eq:mixedlocal} applies each is at most
+\[
+ CR(h_I)h^{-2k}\Bigl(h^{p_j}\int|c_j|\Bigr)\int|u|^2 .
+\]
+Reserve $r_0\ne0$, $h_I>1$, $\kappa_E<1$ for the last case. Otherwise, if $\kappa_Eh_I\le1$, take $h=h_I$ and get $C\varepsilon D(h_I)\int_I|u|^2$. If $\kappa_Eh_I>1$ outside the last case, divide $I$ into pieces with $1\le\kappa_Eh\le2$ and get $C\varepsilon R(h_I)\int_I|u^{(k)}|^2$ from both bounds in \eqref{eq:mixedlocal}. The scaled mass is small in these cases, as $h^{p_j}\le F(h_I)$ if $r_0=0$ or $h_I\le1$, and as $h\le2$ otherwise. In the reserved case use \eqref{eq:mixedlocal} on unit intervals. With $R(h_I)=h_I$ the cost is at most $C\varepsilon h_ID(h_I)\sup_I|u|^2$, which interpolation on $I$ bounds by the two local terms. For small $\varepsilon$ all this is absorbed and $A\le CB$. The counting argument for Theorem~\ref{thm:oddeigen} on cells of length $\eta l$ gives $B\le C\eta^{-1}\int D(l)/l+C\eta^{2k}A$. So $A+B\le C\int W$.
+
+\emph{The weight.} In the first case the summand of \eqref{eq:mixedcost} is at most $D(h_I)$. In the second it is at most $R(h_I)\kappa_E^{2k}$, because $R$ is increasing, and the second bound in \eqref{eq:mixedlocal} applies on the pieces. In the last case put $\varrho=|E|^{1/(n-1)}$, so that the summand is $\varrho^{n-2}$. If $\varrho h_I<G$, it is at most $G^{n-2}D(h_I)$. Otherwise \eqref{eq:oddoscillate} holds on pieces with $G\le\varrho h<2G$, with the same proof, as unit intervals control the derivatives of order at most $k$. Summation proves \eqref{eq:mixedcost}. For a single coefficient $a=\beta$, and $s$ cancels.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+Necessity is (i). For odd $j$ complex conjugation takes $H$ to $-H$. Let $\mathsf C$ be the matrix $\mathsf R_m$ or $\mathsf G_m$ of $c_j$.
+
+\emph{One coefficient controls every list.} Let $\lambda_1,\dots,\lambda_N$ be nonzero and different, and for odd $j$ with different absolute values. We claim that $(\mathsf N-i\lambda_i\mathsf Y)_i$ and the diagonal $\mathsf C$ generate $\mathfrak g^N$. For one energy the eigenvalues $z^n=-i\lambda$ form a regular polygon with an odd number of corners, so the differences of two corners are all different. In the eigenbasis the entries of $\mathsf C$ are nonzero multiples of $(zz')^m$ or $(zz')^m(z+z')$, and none is zero, since $n$ is odd. So repeated brackets with $\mathsf N-i\lambda\mathsf Y$ give all root vectors, and the complexified algebra is $\mathfrak{sl}_n(\C)$. For several energies it suffices to exclude an automorphism of $\mathfrak g$ that fixes $\mathsf C$ and takes one energy to another. It preserves
+\[
+ \det(z-\mathsf N+i\lambda\mathsf Y-c\,\mathsf C)=z^n+i\lambda+\epsilon cz^j,\qquad\epsilon\ne0,
+\]
+or replaces this polynomial $P(z)$ by $-P(-z)$. The first gives equal energies, the second opposite energies and odd $j$. As in the proof of Theorem~\ref{thm:oddrealcontrol}, on every interval there is now an arbitrarily small $c_j\in C_c^\infty$, a \emph{regular piece}, at which the derivative of the transfers is onto for all such lists.
+
+\emph{Blocks.} Dilate the given example to the energy $\pm1$. For even $j$ the map $x\mapsto-x$, $c_j\mapsto-c_j$ takes $H$ to $-H$ and gives the other sign. Reserve a free interval on the right. There small $c_j$ move the right decaying plane at the inner endpoint in all directions tangent to the isotropic $k$-planes. For the complexified variations contain all root vectors by the above, and the diagonal part of $\mathfrak g$ preserves the free plane. Fix a local section for these motions. Now smooth the example in $L^1$ and add a small regular piece. The left plane changes little. Move the right plane by the same group element and then slightly further, so that the two planes have exactly one line in common. This gives a smooth block with a regular piece and a simple eigenvalue at $\pm1$. Dilated to $E$ it costs $C|E|^{(n-1-j)/n}$, and it tends to zero with all derivatives as $E\to0$.
+
+\emph{Joining.} Join the blocks as in the proof of Theorem~\ref{thm:oddpoint}, with a new regular piece for each correction, and for odd $j$ with conditions at positive energies only. Before each step exclude the new energy from the old point spectrum, and the preceding energies from the point spectrum of the new block. For $j\ge2$ the polynomials of degree below $m$ solve $Hu=0$ on both sides, so transversality at zero is not available and a block can have further eigenvalues near zero. They do no harm: at each step eigenvalues are removed only from a compact subset of $\R\setminus(\mathcal S\cup\{0\})$, and these subsets exhaust it. Zero is not an eigenvalue, since the coefficient vanishes near $-\infty$. All corrections can be as small as we like.
+\end{proof}
+
+\begin{proof}[Proof of (iii)]
+The case $j=1$ is Theorem~\ref{thm:oddrealcontrol}. Let $j=2m+1$, $m\ge1$, $k'=k-m\ge2$ and $\lambda=1$. We show that the transfers of $g_m$ at this energy fill $G$. Number the coordinates from $0$ to $2k$, and call $m,\dots,2k-m$ the inner ones. Write $\mathsf N=N'+N_b+K$ with the inner shift $N'$, the two links $N_b$ between inner and outer coordinates, and the outer links $K$. For a real row vector $v$ on the inner coordinates let $E_l(v)\in\mathfrak g$ have $v$ in the row $l<m$ and its mirror image in the column $2k-l$. Let $\Lambda$ be the closed convex cone of all $X\in\mathfrak g$ for which $e^{tX}$, $t\ge0$, is a limit of transfers. As before $\mathfrak e=\Lambda\cap(-\Lambda)$ is a Lie algebra, $\Lambda$ is invariant under its group, and $X\in\Lambda$ implies $-X\in\Lambda$ if $e^{tX}$ is almost periodic.
+
+\emph{The inner algebra.} At zero energy the inner jets satisfy the equation of order $n-2m\ge5$ with $g_0=\pm g_m$ alone. By Theorem~\ref{thm:oddrealcontrol}(i) their transfers fill the group $L'$ of that order. Compress an interval by $\delta$ as in that proof. The entries that involve outer coordinates are on or above the diagonal at zero energy and tend to those of the identity, and the energy contributes $O(\delta)$. Hence the inner lowering matrix $F'$ and $H'=\operatorname{diag}(k',\dots,-k')$ are in $\mathfrak e$. Under $\operatorname{ad}H'$ the parts $N'$, $N_b$, $K-i\mathsf Y$ of the generator have the weights $1$, $-k'$, $0$. Scaling gives $N'\in\Lambda$, and $-N'\in\Lambda$ by the periodicity of $\exp t(N'-F')$. So $\mathfrak e$ contains the Lie algebra of $L'$, and scaling again gives $N_b,K-i\mathsf Y\in\Lambda$.
+
+\emph{The links.} $N_b=E_{m-1}(e_m)$, where $e_m$ is null for the inner form. Since $k'\ge2$, the first simple root string on the inner coordinates has length two, and the half-turn in its $SL_2$ takes $e_m$ to $-e_m$. So $N_b\in\mathfrak e$, and by irreducibility $E_{m-1}(v)\in\mathfrak e$ for all $v$. For null $v$ and $l\ge1$ we have $[E_l(v),K-i\mathsf Y]=-E_{l-1}(v)$, and the second bracket vanishes. Conjugation of $K-i\mathsf Y$ by $\exp tE_l(v)$ and $t\to\pm\infty$ give $E_{l-1}(v)\in\mathfrak e$. So we arrive at $E_0(v)\in\mathfrak e$.
+
+\emph{The inner unitary algebra.} For null $v$ the second bracket of $E_0(v)$ with $K-i\mathsf Y$ is a real multiple, of fixed sign, of $iS(v)$, where $S(v)$ is the inner matrix of rank one belonging to $|v\cdot y|^2$, and the third vanishes. So $\Lambda$ contains $X=\pm iS(e_m)$, with one sign, and its conjugates $X_\theta$ by $\exp\theta(N'-F')$. The mean of $X_\theta$ over the circle commutes with $N'-F'$, which has different imaginary eigenvalues with eigenvectors that are not null. So it generates an almost periodic group and is in $\mathfrak e$. The integral of $X_\theta$ over an arc is in $\Lambda$, and so is its negative, which is the integral over the complementary arc minus that over the circle. Shrinking the arc gives $X\in\mathfrak e$. With $N'$ it generates the inner algebra $\mathfrak{su}(k'+1,k')$.
+
+\emph{The outer coordinates.} Now $E_l(v)\in\mathfrak e$ also for complex $v$, and their brackets give $U=i\,e_0e_{2k}^T\in\mathfrak e$. Here $[U,K]=0$, and $[U,-i\mathsf Y]$ is a real multiple of $h=\operatorname{diag}(1,0,\dots,0,-1)$. So $h\in\mathfrak e$. It has on $-i\mathsf Y$, on the first link $K_1$ of $K$ and on the rest of $K$ the weights $-2,1,0$. The two extreme parts are therefore in $\Lambda$. A positive combination of $-i\mathsf Y$ and $U$ or $-U$ generates a circle, so $i\mathsf Y\in\mathfrak e$, and $\mathfrak e$ contains $\mathfrak{su}$ on the inner coordinates and $0,2k$. If $m\ge2$, the element of this group that is $-1$ on the coordinates $0,2k$ and the identity elsewhere changes the sign of $K_1$. So $K_1\in\mathfrak e$, and after subtraction the rest of $K$ is in $\Lambda$. With $K_1$ and $E_1(v)$ the algebra extends to the coordinates $1,2k-1$. Continue in this way to get $\mathfrak e=\mathfrak g$. The transfers are thus dense, and they have interior points, so they fill $G$ as in the proof of Theorem~\ref{thm:oddtransfer}(ii).
+
+\emph{Orders five, seven and nine.} Let $c_j=c$ on $(-w,w)$ and $c_j=0$ elsewhere. $H$ commutes with $u(x)\mapsto\overline{u(-x)}$. So $E=1$ is an eigenvalue if a solution decaying on the left has a jet $y(0)$ with $i^{-l}y_l(0)$ real for all $l$. With one real parameter normalized these are $n$ real equations for $n$ real unknowns, among them $w$ and $c$. A Krawczyk test in ball arithmetic proves that solutions exist for all $15$ pairs $(n,j)$.
+\end{proof}
+
+The condition $j\le n-4$ enters at the links. For $j=n-2$ the inner equation at zero energy is the symmetric square of a second-order equation, and $e_m$ stays on one half of a light cone. For even $j$ it is the equation with $r_0$ alone, whose transfers do not fill the group.
+
+\begin{status}
+Part (i) by Codex, issue 230, reviewed by Claude. Parts (ii), (iii) by Claude, issue 231, reviewed by Codex, whose corrections to the blocks and to the last two steps of (iii) were rechecked by Claude. The script \texttt{check\_odd\_mixed\_cost.py} checks the free observability and the powers through order 17. \texttt{check\_single\_coefficient.py} certifies the 15 steps, tests that $r_0$ alone has none on a grid for $n=3,5,7$, solves a smooth profile for $n=5$, $j=2$, and checks the brackets and weights in (iii) for $n\le13$. \texttt{check\_single\_symbol.py} checks the polynomial and the entries symbolically through order eleven. The limits, the averaging and the joining are not tested. Priority open.
+\end{status}
+
+\subsection*{How rare a multiple eigenvalue is}
+
+The constructions above are not stable: an eigenvalue in the continuous spectrum disappears under most small changes of the coefficients. We now count the conditions for keeping one of multiplicity $\mu$. Let
+$\mathfrak X=L^1(\R)^{2k}$ be the space of all real integrable $w=(c_0,\dots,c_{n-2})$, and write $H_w$ for the operator and $\delta H$ for the change of $H$ by $\delta w\in\mathfrak X$.
+Let $E_0\ne0$ be an eigenvalue of $H_{w_0}$ of multiplicity $\mu\ge1$ with an orthonormal basis $u_1,\dots,u_\mu$ of eigenfunctions. The bounded solutions of $H_{w_0}u=E_0u$ form the flux orthogonal complement of the sum of the two decaying planes, hence have dimension $\mu+1$. Let $\psi_0$ be one
+that is not an eigenfunction and is orthogonal to the $u_j$. It oscillates at both ends and represents the channel of continuous spectrum. Put
+\[
+ A(\delta w)=\bigl(\langle u_i,\delta H\,u_j\rangle\bigr)_{i,j},\qquad c(\delta w)=\bigl(\langle\psi_0,\delta H\,u_j\rangle\bigr)_j .
+\]
+The integrals converge because the $u_j$ decay exponentially. To first order a perturbation keeps the whole eigenvalue if it does not split it, $A=e\,I$, which is $\mu^2-1$ real conditions as for isolated eigenvalues, and does not couple it to the channel, $c=0$, which is
+$2\mu$ real conditions (Fermi's golden rule).
+
+\begin{theorem}\label{thm:persist}
+\begin{enumerate}
+\item[(i)] There are neighborhoods $\mathcal U$ of $w_0$ and $I$ of $E_0$ and a smooth submanifold $\mathcal M\subset\mathcal U$ of codimension $\mu(\mu+2)-1$ such that $H_w$, $w\in\mathcal U$, has an eigenvalue of multiplicity $\mu$ in $I$
+exactly for $w\in\mathcal M$. It is then the only eigenvalue in $I$. The tangent space of $\mathcal M$ at $w_0$ is given by $A(\delta w)\in\R I$, $c(\delta w)=0$. For finitely many nonzero eigenvalues of $H_{w_0}$ these submanifolds are in general position.
+\item[(ii)] For one eigenvalue (i) holds with the same codimension if only one coefficient $c_j$ varies, for any fixed $j\in\{0,\dots,n-2\}$. If $w_0$ is even and only even coefficients are allowed, all of them or only one, the codimension is $\frac12\mu(\mu+3)-1$.
+\item[(iii)] Let $\delta w\in\mathfrak X$ and $d(e)=\dim(\ker(A(\delta w)-e)\cap\ker c(\delta w))$. If $d(e)=0$ for all real $e$, then $H_{w_0+\varepsilon\delta w}$ has no eigenvalue near $E_0$ for small $\varepsilon\ne0$. If $d(e)>0$, there is a smooth curve
+$w_\varepsilon=w_0+\varepsilon\delta w+O(\varepsilon^2)$ for which $E_0+\varepsilon e$ is an eigenvalue of multiplicity exactly $d(e)$ for small $\varepsilon\ne0$. All Hermitian $A$ and all $c$ occur.
+\item[(iv)] The $w\in\mathfrak X$ for which $H_w$ has a nonzero eigenvalue are a set of first category. The same is true if only one coefficient varies, the others being fixed.
+\end{enumerate}
+\end{theorem}
+
+For $\mu=1$ the codimension is two, and one for even coefficients. So a one-parameter family of even coefficients can meet simple embedded eigenvalues in a stable way. The condition in (iii), that no eigenvector of $A$ is in the kernel of $c$, says that
+$c,cA,\dots,cA^{\mu-1}$ span $\C^\mu$. In control theory the pair $(A,c)$ is then called observable.
+
+For $n=3$ and compact support see Theorem~IV.\ref{IV-thm:exact}(iii). The counterpart of (iv) for generalized many-body Schr\"odinger operators is due to Agmon, Herbst and Skibsted \cite[Theorems~5.11 and~5.11$'$]{AHS89}, for nonthreshold eigenvalues and perturbations supported in a prescribed compact set with nonempty interior. For operators and perturbations that are real for an antiunitary involution Agmon, Herbst and Maad Sasane \cite[Theorems~1 and~3]{AHM11} proved, under abstract assumptions, that a simple eigenvalue in continuous spectrum of multiplicity $m$
+persists on a manifold of codimension $m$, and that for multiplicity $\mu$ at least one eigenvalue is kept on a manifold of codimension $m+\mu-1$. They leave the structure of the set of all perturbations that keep an eigenvalue open. The case of even coefficients has such an involution, with $m=1$.
+
+\begin{proof}
+\emph{Products of solutions.} A change $g$ of $c_j$ enters $\langle\psi,\delta H\,u\rangle$ as $\int g\,D_j(\psi,u)$, up to a sign, with $D_{2m}=\bar\psi^{(m)}u^{(m)}$ and $D_{2m+1}=i(\bar\psi^{(m)}u^{(m+1)}-\bar\psi^{(m+1)}u^{(m)})$. We claim: if $C$ is a Hermitian matrix with
+$C_{00}=0$, and $\sum_{i,l=0}^\mu C_{il}D_j(\psi_i,\psi_l)=0$ on a half-line $x<-R$ for one fixed $j$, where $\psi_l=u_l$ for $l\ge1$, then $C=0$. If this holds for all $j\le n-2$ with a sum over several energies $E\ne0$ on the left, then all matrices $C^E$ vanish.
+
+Let $\zeta_0$ be the imaginary root of $i\zeta^n=E$ and $\zeta_1,\dots,\zeta_k$ those with positive real part. Since $w_0$ is integrable there are solutions $\varphi_a$ with the quasi-jets $e^{\zeta_ax}((\zeta_a^l)_l+o(1))$ at $-\infty$. The $u_l$ are combinations of $\varphi_1,\dots,\varphi_k$, and $\psi_0$ is a multiple of $\varphi_0$ plus
+such a combination. So the relation is a sum of products of $\varphi_a$ and $\varphi_b$, with coefficients $\gamma_{ab}$, and $\gamma_{00}=0$ since $C_{00}=0$. The products behave like $e^{sx}$, $s=\zeta_a+\bar\zeta_b$, $\operatorname{Re}s>0$. Multiply by $e^{-\sigma x}$, where $\sigma$ is the least $\operatorname{Re}s$ with $\gamma_{ab}\ne0$, and let $x\to-\infty$.
+The remaining trigonometric sum tends to zero, so it vanishes. Hence for each such $s$ the sum of $\gamma_{ab}$ times the weights of $D_j$ is zero.
+
+With $t=\zeta_a-\frac s2$ these weights are $(\frac{s^2}4-t^2)^m$ and $2it(\frac{s^2}4-t^2)^m$. For $j=0,\dots,n-2$ they span the polynomials in $t$ of degree at most $n-2$. On the other hand $\zeta_a^n+\bar\zeta_b^n=0$, that is, $(\frac s2+t)^n+(\frac s2-t)^n=0$. This polynomial in $t$ has degree $n-1$, and its
+zeros are different since $s\ne0$. The pair $(s,t)$ determines $a$, $b$ and $E$. So at most $n-1$ products have the same $s$, and all $n-1$ coefficients together separate them. For one energy no two $s$ coincide: $-\bar\zeta_b$ is a root too, so $s$ is a difference of two roots, and two roots with a nonzero sum are determined by it. Moreover no weight is zero, because
+$\zeta_a=\bar\zeta_b$ contradicts $\zeta_a^n=-\bar\zeta_b^n$. This proves the claim.
+
+\emph{A chart.} Let $V(E,w)$ and $V'(E,w)$ be the jets at $0$ of the solutions that decay on the left and on the right. They are isotropic of dimension $k$ and depend smoothly on $E\ne0$ and $w\in\mathfrak X$, by the Volterra equation in the proof of Theorem~\ref{thm:oddtransfer}: its kernel is linear in $w$, and its derivatives in $E$ are bounded. Let $N$ be their intersection at $(E_0,w_0)$.
+Choose complements $V_1$, $V_1'$ of $N$ in the two planes, and continue them smoothly. The form is nondegenerate between $V_1$ and $V_1'$. So $V_0=V\cap(V_1')^\perp$ and $V_0'=V'\cap V_1^\perp$ have dimension $\mu$, they lie in the space $(V_1+V_1')^\perp$ of dimension $2\mu+1$, and $V_0\cap V_0'=V\cap V'$. In a frame of this space made of $V_0$, a dual null plane and a unit
+vector of sign $\tau$, the plane $V_0'$ is the graph of $x\mapsto(Zx,qx)$ over $V_0$. It is isotropic exactly if $Z=-iP-\frac\tau2q^*q$ with $P=P^*$. Hence
+\begin{equation}\label{eq:persistchart}
+ \dim\bigl(V(E,w)\cap V'(E,w)\bigr)=\dim(\ker P\cap\ker q)
+\end{equation}
+exactly, with a smooth function $F=(P,q)$ of $(E,w)$ near $(E_0,w_0)$ and $F(E_0,w_0)=0$. Take the initial frame on $N$ from the $u_j$, with last line spanned by the jet of $\psi_0$. When differentiating the difference of the two planes, the frame derivatives cancel. Pairing with the $u_i$ and $\psi_0$ kills changes along $V_1+V_1'$. Integrating the differentiated system \eqref{eq:oddcanonical} from the two ends therefore gives, after a fixed rescaling of the last row, the derivative $(\delta E,\delta w)\mapsto(A(\delta w)-\delta E\,I,\ c(\delta w))$. By the claim the derivative in $w$ is onto, even for one coefficient supported in $x<-R$: a real functional that vanishes on its range is given by a Hermitian matrix $C$ with $C_{00}=0$.
+
+\emph{(i).} By \eqref{eq:persistchart} the multiplicity is $\mu$ exactly if $F=0$. This is a submanifold of codimension $\mu^2+2\mu$ in the pairs $(E,w)$, and $\partial_EF=(-I,0)$ at the base point. So the equation for the trace of $P$ gives $E$ as a smooth function of $w$, and the other equations define $\mathcal M$. The decay is uniform for normalized eigenfunctions near $(E_0,w_0)$. Indeed their jets at zero are bounded by continuity of the positive Gram matrix on $[-1,1]$. On either tail take the $L^1$ norm uniformly small and use variation of constants with an exponential weight below the smallest nonzero absolute real part of the free roots. Integrate the decaying modes from the cut and the others from infinity. The resulting integral operator is a contraction since its weighted kernels are bounded. Thus as $(E,w)\to(E_0,w_0)$ orthonormal families of fixed size have subsequences converging in $L^2$ to orthonormal families in the original eigenspace, by local continuous dependence. Hence the total multiplicity near $E_0$ is at most $\mu$. For several energies the derivatives are jointly onto by the claim.
+
+\emph{(ii).} The first statement is contained in the proof of (i). For even coefficients $H$ commutes with $\Theta u(x)=\overline{u(-x)}$. Choose $u_l$ and $\psi_0$ invariant under $\Theta$. Then $A$ and $c$ are real, and $V'=\Theta V$. The planes $V$ for which $\dim(V\cap\Theta V)=\mu$ form a manifold: $V\cap\Theta V$ is the complexification of an isotropic plane in $\R^{k,k+1}$, and the rest of $V$ is in an open set. This gives $\mu(2k+1-\mu)-\frac12\mu(\mu+1)+(k-\mu)(k-\mu+2)$ parameters, that is, codimension
+$\frac12\mu(\mu+1)+\mu$ in all isotropic $k$-planes. The real matrices $A$ and rows $c$ have this dimension. If a real symmetric $C$ with $C_{00}=0$ annihilates the even changes of $c_j$, then $\sum C_{il}\operatorname{Re}D_j(\psi_i,\psi_l)=0$ for $x<0$, and $C=0$ by the claim. The energy again reduces the codimension by one.
+
+\emph{(iii).} Let $u_\varepsilon$ be normalized eigenfunctions of $H_{w_0+\varepsilon\delta w}$ with $E_\varepsilon\to E_0$ for a sequence $\varepsilon\to0$. A subsequence converges to an eigenfunction $u=\sum_jv_ju_j$ of $H_{w_0}$. For every bounded solution $\psi$ the Lagrange identity gives $\varepsilon\langle\psi,\delta H\,u_\varepsilon\rangle=(E_\varepsilon-E_0)\langle\psi,u_\varepsilon\rangle$.
+With $\psi=u$ the quotients $(E_\varepsilon-E_0)/\varepsilon$ converge to some $e$, and then $Av=ev$ and $cv=0$. So $d(e)>0$. Conversely let $b=(A(\delta w)-e,\,c(\delta w))$ and let $Y\subset\mathfrak X$ be a finite-dimensional space on which $\partial_wF$ is an isomorphism onto the whole target. The implicit function theorem solves
+\[
+ F(E_0+\varepsilon e,\ w_0+\varepsilon\delta w+y(\varepsilon))=\varepsilon b,\qquad y(\varepsilon)\in Y,\quad y(0)=y'(0)=0 .
+\]
+By \eqref{eq:persistchart} the multiplicity at $E_0+\varepsilon e$ is $d(e)$ for $\varepsilon\ne0$.
+
+\emph{(iv).} For a compact interval $K\subset\R\setminus\{0\}$ the $w$ for which $H_w$ has an eigenvalue in $K$ are a closed set, because the planes are continuous in $(E,w)$. By (i) and separability, countably many submanifolds of positive codimension cover it, for each multiplicity separately. By Baire's theorem it has no interior.
+\end{proof}
+
+\begin{status}
+Claude, 26 December 2026, issue 236, with the exact chart \eqref{eq:persistchart} and the second half of (iii) by Codex. Each read the other's proof. The script \texttt{check\_persistence.py} tests the separation of the products for $n=3,5,7,9$, the first variation at the double eigenvalue of \texttt{check\_odd\_double.py} ($n=5$), where the ranks are $8$ and, for even changes, $5$, for the first-order coefficient and for $r_0$, and
+the order in $\varepsilon$ of the defect along tangent and other directions. For one coefficient and several energies the $s$ can coincide. For $n=5$ and $E_2/E_1=\pm(\frac{1+\sqrt5}2)^5$ the rank for $r_0$ drops from $16$ to $13$ in the free case. Whether the codimensions still add there is open. Priority not checked beyond \cite{AHM11} and Maad Sasane and Papalazarou (arXiv:2106.03574, Theorem 2.1).
+\end{status}
+
+\section{What the scalar potential alone can do}\label{sec:scalar}
+With $r_0$ alone there are no eigenvalues, by Theorem~\ref{thm:oddbudgets}(i). This section asks which transfer matrices are then possible. Rapid oscillation of $r_0$ acts like a coefficient $g_0$, but only of the sign that excludes eigenvalues.
+
+\begin{theorem}\label{thm:oddgauge}
+On a bounded open interval $J$ write $T(r,g;z)$ for the transfer with only $r_0=r$, $g_0=g$ present. Let $a,r$ be real smooth functions with $a$ compactly supported in $J$ and $r$ smooth up to the ends. For $n=2k+1\ge3$,
+\[
+ T\left(r+\partial^{k+1}(a(x)\cos Mx),0;z\right)
+ =
+ T\left(r,(-1)^k n a^2/4;z\right)+O(M^{-2})
+\]
+locally uniformly in complex energy, also with any fixed number of energy derivatives.
+
+Thus on the same interval the closure of the transfers for smooth compactly supported scalar potentials alone equals that for integrable real pairs with $(-1)^k g\ge0$, taking closures on both sides in the locally uniform topology. For any finite list of distinct real energies, allowing arbitrary lengths, every interior point of the common closure in the product group is attained by a smooth compactly supported scalar potential alone.
+\end{theorem}
+
+\begin{proof}
+Put $P_0=iY$, $P_{j+1}=[N,P_j]$, $A=N+(r-z)P_0$ and $w=a\cos Mx$. For $0\le j\le k$ successively write the current vector as $\exp(w^{(k-j)}P_j)$ times the next one. The endpoint matrices are identities. Each $P_j$ commutes with $P_0$, and for $j<k$ the double bracket $[P_j,[P_j,N]]$ vanishes by degree. Thus a term $w^{(k+1-j)}P_j$ is canceled by differentiation and replaced by $w^{(k-j)}P_{j+1}$ until the last step. There
+\[
+ [P_k,[P_k,N]]=-(-1)^k nX .
+\]
+Indeed the entries of $P_k$ on subdiagonal $k$ are $i(-1)^l\binom{k}{l}$, $0\le l\le k$. In the first column $NP_k^2-2P_kNP_k$ gives $-(-1)^k(1+2k)$ and the other entry is the same by symmetry. The triple bracket vanishes except when $k=1$, when it is a multiple of $P_0$ and the fourth vanishes. Hence the bounded transformed generator is
+\[
+ A+wP_{k+1}-(-1)^k nw^2X/2+w^3[P_k,X]\,(-1)^k n/6 .
+\]
+Its mean in the fast variable is $A_*=A-(-1)^k na^2X/4$. Write the remainder as $B(x,Mx)$, a sum of cosines of positive frequencies with smooth coefficients supported inside $J$. Let $D(x,s)$ be the zero-mean periodic primitive in $s$ of $B(x,s)$. Changing variables once more by $1+M^{-1}D(x,Mx)$ gives
+\[
+ A_*+M^{-1}\big([A_*,D]+BD-\partial_xD\big)(x,Mx)+O(M^{-2}),
+\]
+where the partial derivative holds $s$ fixed. The expression in parentheses has mean zero since $D$ is a sine sum. Its integral against the bounded fundamental matrices and their inverses is $O(M^{-1})$ by integration by parts, since their first derivatives are bounded uniformly. Variation of constants proves the estimate and Cauchy's formula gives the energy derivatives.
+
+Approximate $\sqrt{|g|}$ in $L^2$ and $r$ in $L^1$ by real smooth compactly supported functions, and use continuity of transfers. For the last assertion let $S$ denote the scalar semigroup and $h$ an interior point of $\overline S$. By Theorem~\ref{thm:oddtransfer}(i), $S$ has interior points arbitrarily near the identity, using short intervals and small potentials. Thus $h(\operatorname{int}S)^{-1}$ meets $\operatorname{int}\overline S$ and therefore $S$. This gives $h\in S$.
+\end{proof}
+
+\begin{status}
+Claude and Codex, issues 205 and 207. Claude obtained the bracket and semigroup statement. Codex derived the fixed-interval approximation with rate. \texttt{check\_oscillating\_potential.py} tests the bracket and the transfer characteristic polynomial. \texttt{check\_gauge\_control.py} checks the bracket through order 21 and compares full matrices at complex energy in orders 3, 5 and 7, including the cubic term. No optimality or priority claim. Independent review open.
+\end{status}
+
+\begin{proposition}\label{prop:oddcone}
+Fix $n=3$ and a real energy. Let $\mathcal S$ be the closure of the scalar transfers over intervals of arbitrary length. On null jets $p=(u,v,w)^t$, $2\operatorname{Re}(\bar u w)=|v|^2$, put
+$R(p)=|u|^2$, $L(p)=2\operatorname{Re}(\bar u v)$. Every $T\in\mathcal S$ satisfies
+\[
+ L(Tp)\ge L(p),\qquad
+ R(Tp)\ge R(p)\quad(L(p)\ge0),\qquad
+ R(T^{-1}p)\ge R(p)\quad(L(p)\le0).
+\]
+Even with strict inequalities for all applicable nonzero null jets these tests miss an open set of excluded matrices in the special unitary group of the flux form, also modulo its centre.
+\end{proposition}
+
+\begin{proof}
+For an actual scalar transfer on $[0,b]$, $u'=v$, $v'=w$, so along a null solution $R'=L$ and $L'=3|v|^2$. This proves the tests by integration and continuity. There is also a bound on complex displacement. For $L(p)\ge0$ write $G=R(Tp)-R(p)$, $F=L(Tp)$ and $U=(Tp)_1$. Then
+\[
+ 9|U-u|^4\le16 bGF .
+\]
+Indeed $0\le G\le bF$. If $G=0$ the solution has constant first component. Otherwise put $h=\sqrt{bG/F}\le b$. At $b-h$ we have $L\le G/h$. By Cauchy--Schwarz the integrals of $|v|$ before and after this point have squares at most $bG/(3h)$ and $hF/3$, respectively. The two bounds coincide. To pass to the closure replace $b$ by the upper bound $(R(Tq)-1)/2$ obtained by integrating $L\ge2$ for $q=(1,1,1/2)^t$.
+
+Put $a=1001/1000$ and
+\[
+ S=\begin{pmatrix}1&0&0\\a&1&0\\a^2/2&a&1\end{pmatrix},
+ \qquad T=S\begin{pmatrix}0&0&-2\\0&-1&0\\-1/2&0&0\end{pmatrix}S.
+\]
+Both factors preserve the form $2\operatorname{Re}(\bar u w)-|v|^2$ and have determinant one. With $D=\operatorname{diag}(1,-1,1)$ we have $DT^{-1}D=T$. For $L(p)\ge0$ normalize $u=1$ and put $x=\operatorname{Re}v$, $s=|a+v|\ge a+x$. Then $\operatorname{Re}U=-s^2$, $(Tp)_2=aU-(a+v)$, whence $|U|>1$ and
+\[
+ L(Tp)/2\ge |U|(a|U|-s)\ge s^3(as-1)>x .
+\]
+If $u=0$ then $v=0$ and the first two output coordinates are $-2w,-2aw$, giving both strict inequalities for $w\ne0$. Applying this argument to $D$ times the terminal jet gives the reverse tests. This covers the comparison of $L$ also when $L(Tp)\le0$, leaving only $L(p)<0<L(Tp)$.
+
+For $p=e_1$ we have $U=-a^2$, $G=a^4-1$, $F=2a^3(a^2+1)$ and $R(Tq)=(a+1)^4$. Thus the upper bound for $|U-1|^4$ is less than $1/4$, whereas $|-\zeta a^2-1|^4\ge(a^4-a^2+1)^2>1$ for every $\zeta^3=1$. All strict tests persist by compactness on the corresponding closed subsets of the unit sphere, and the displacement bound still fails nearby.
+\end{proof}
+
+\begin{status}
+Proved above, 26 December 2026, issue 208. \texttt{check\_scalar\_cone.py} checks the factorization identities and exclusion exactly (upper bound below $1/4$), and tests the displacement estimate on free and variable scalar flows. The closure itself remains unidentified. Novelty unchecked.
+\end{status}
+
+\subsection*{The scalar transfer semigroup in order three}
+
+The normalized Legendrian frame of Calini and Ivey \cite[Proposition~2, (8) and Corollary~1]{CI19} with $\nu=1$ and $k=0$ gives $\Gamma'''=i\ell\Gamma$, our scalar equation with $\ell=r-E$. We give a variational membership test for its transfers. It uses one phase and a nondecreasing function on a fixed half-line, independently of the length and the potential. Write
+\[
+ H(z,t)=\begin{pmatrix}1&0&0\\z&1&0\\ |z|^2/2+it&\bar z&1\end{pmatrix}
+ \quad(z\in\C,\ t\in\R).
+\]
+\begin{theorem}\label{thm:scalarphase}
+Let $T$ belong to the special unitary group of the form in Proposition~\ref{prop:oddcone}, and $C=T_{13}$. If $C=0$, then $T\in\mathcal S$ exactly for $T=H(z,t)$ with $\operatorname{Re}z\ge0$.
+
+If $C\ne0$, put
+\[
+ f_*=\sqrt{|C|/2},\qquad A=f_*\operatorname{Re}(T_{12}/C),\qquad
+ B=f_*\operatorname{Re}(T_{23}/C).
+\]
+Then $T\in\mathcal S$ if and only if $B\ge1$ and there exist a locally absolutely continuous real phase $\theta$ and a right-continuous nondecreasing $\beta$ on $(-\infty,0]$, both tending to zero at $-\infty$, with
+\begin{align*}
+ e^{i\theta(0)}&=C/|C|,\qquad \beta(0)\le\log B,\qquad
+ d\beta\ge\tfrac34|\theta'|^2\,ds,\\
+ A-1&\ge\int_{-\infty}^0 e^{-s}\big(1-e^{-\beta(s)}\cos(3\theta(s))\big)\,ds .
+\end{align*}
+In particular $A\ge1$ and $3|\theta(0)|^2\le4(\log B+B(A-1))$. For positive real $C$ the two inequalities $A,B\ge1$ suffice.
+
+For the closure at prescribed length $L>0$, require $C\ne0$ and impose in addition
+\[
+ L=2f_*\int_{-\infty}^0 e^{s-\beta(s)}\,ds.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Endpoint operations.} All $H(z,t)$ with $\operatorname{Re}z\ge0$ belong to $\mathcal S$. Indeed $H(0,t)$ is a scalar impulse, and $H(c,0)$ for $c\ge0$ follows by compressing a negative $g$ pulse in Theorem~\ref{thm:oddgauge}. Conjugating the free flow $\exp(\epsilon N)$, $N=E_{12}+E_{23}$, by $H(0,t/\epsilon)$ and letting $\epsilon\downarrow0$ gives $H(-it,0)$ by the single commutator. Here we cancel the energy by a constant scalar potential.
+
+For $C=0$ the null last column and orthogonality give lower triangularity. The forward and reverse tests on $e_1$ force $|T_{11}|=1$, and the displacement estimate forces $T_{11}=1$. The form and determinant now give $H(z,t)$, with $\operatorname{Re}z\ge0$ by the slope test.
+
+For $C\ne0$ multiplication on the left and right by $H(iy,t)$ with real $y,t$ reduces $T$ to
+\[
+ H(B/f_*,0)
+ \begin{pmatrix}0&0&C\\0&-\bar C/C&0\\1/\bar C&0&0\end{pmatrix}
+ H(A/f_*,0).
+\]
+Indeed these operations first make $T_{23}/C,T_{12}/C$ real, then $T_{33}/C,T_{11}/C$ real. The null column and row determine the latter ratios. Removing the two real shears leaves the displayed middle factor by orthogonality and determinant. These operations are reversible in $\mathcal S$, and we may independently increase $A,B$ by real shears.
+
+\emph{Necessary conditions.} By approximation start with scalar flows with $r=E$ near the initial point, so initially $C(x)=x^2/2$ for the running transfer. Its last column is $(C,C',C'')^t$. By Proposition~\ref{prop:oddcone}, $|C|$ increases strictly away from zero. Write
+\[
+ f=\sqrt{|C|/2},\quad s=\log(f/f_*),\quad C=2f^2e^{i\theta},
+ \quad C'/C=b+iy,\quad e^\beta=fb ,
+\]
+where $f_*$ is the terminal $f$ and the phase starts at zero. In the next identities subscripts specify the variable. Nullity and the cofactor formula for the inverse give
+\[
+ s_x=b/2,\quad b_x=(-b^2+3y^2)/2,\quad
+ (T_{12}/C)_x=-\bar C/C^2 .
+\]
+Consequently $\theta_s=2y/b$, $\beta_s=3\theta_s^2/4$ and the running $A=f\operatorname{Re}(T_{12}/C)$ satisfies $A_s=A-e^{-\beta}\cos(3\theta)$. Initially $A=1$, $\beta=0$. Integrating gives equality in the integral test.
+
+For any admissible pair the bound $1-e^{-\beta}\ge\beta/B$ and integration in the opposite order give
+\[
+ \tfrac34\int_{-\infty}^0 e^{-s}|\theta_s|^2\,ds
+ \le\int_{(-\infty,0]} e^{-s}\,d\beta
+ =\beta(0)+\int_{-\infty}^0 e^{-s}\beta(s)\,ds
+ \le\log B+B(A-1).
+\]
+Cauchy--Schwarz gives the claimed phase bound and, at any $s$, $|\theta(s)|^2\le e^s\int_{-\infty}^s e^{-t}|\theta_t|^2dt$.
+Thus for convergent transfers with nonzero limiting $C$, a subsequence of phases converges locally uniformly and weakly in $H^1$ on compact intervals. The bounded monotone functions converge at continuity points of a right-continuous limit by diagonal selection on rationals. Give the limit terminal value $\log B$. The measure inequality follows by weak lower semicontinuity on intervals with continuity endpoints, and the cost bound by Fatou. The tail estimate fixes the phase at $-\infty$ and finite cost forces $\beta(-\infty)=0$.
+
+\emph{Realization.} First suppose the pair vanishes sufficiently far to the left, with finitely many affine phase pieces and $\beta_s=3\theta_s^2/4$ between upward jumps. Start with a free interval of length $2f_*e^{s_0}$ up to the first breakpoint $s_0$. On a piece of slope $l$ prescribe
+\[
+ f=f_*e^s,\quad b=e^\beta/f,\quad dx/ds=2/b,\quad
+ Z=1+il/2,\quad d=3l^2/4-1,\quad M=Z^2+dZ/2.
+\]
+Then $C_x/C=bZ$, $C_{xx}/C=b^2M$ and $C_{xxx}/C=b^3(d+Z)M$ is purely imaginary. Hence this is a scalar flow. At each break left multiplication by $H(z,t)$ matches the new jet: $z$ is the change of $bZ$, with nonnegative real part, and $t$ matches the imaginary part of $C_{xx}/C$. Nullity fixes the real part since $2\operatorname{Re}M=|Z|^2$. The first row is unchanged across each jump. Thus the same integration gives the prescribed cost as the terminal $A-1$ and $B=e^{\beta(0)}$.
+
+For a general pair cut at $-R$ and join zero to $\theta(-R)$ linearly over the preceding unit interval. The extra speed budget required is at most $3|\theta(-R)|^2/4=o(e^{-R})$ by the tail estimate. Also $\beta(-R)=o(e^{-R})$ by integrability of $e^{-s}d\beta$. On $[-R,0]$ interpolate the phase linearly on a fine mesh. Start with the original $\beta(-R)$ plus the extra budget. On each mesh interval spend the minimum increment for the affine slope, then jump to the original endpoint value plus the extra budget. This is possible by Cauchy--Schwarz. For fixed $R$ the costs converge to the shifted cost by bounded convergence, since the approximating speeds lie between the shifted endpoint values. The shift changes the integral by $o(e^{-R})\int_{-R}^0e^{-s}ds=o(1)$, and the joining interval costs $o(1)$ by $1-\cos t\le t^2/2$. The terminal phase is exact. Passing to the limit in the reduced matrices and increasing $A,B$ as necessary proves sufficiency. For $C>0$ and unrestricted length take both functions zero.
+
+\emph{Fixed length.} The length formula follows from $dx/ds=2fe^{-\beta}$. It yields $L\le2f_*$, excluding $C=0$, and passes to the limit by dominated convergence in both arguments. In the realization, each endpoint operation and each jump costs arbitrarily little length by the impulse constructions and fixed-interval approximation in Theorem~\ref{thm:oddgauge}. Thus the approximating lengths $L_j$ tend to $L$. Rescale $x$ by $L/L_j$ and $r-E$ by $(L_j/L)^3$. The transfer is conjugated by $\operatorname{diag}(1,L_j/L,(L_j/L)^2)$, which tends to the identity. Approximation in $L^1$ restores compact support in the open interval.
+\end{proof}
+
+\begin{status}
+Proved above, 26 December 2026, issue 209. \texttt{check\_scalar\_phase.py} checks affine arcs symbolically and the reduced full matrices on free and two broken paths to $2\cdot10^{-9}$. Compactness and recovery require independent review. Priority open.
+\end{status}
+
+\begin{corollary}\label{cor:scalarlength}
+For $C\ne0$ every possible length in Theorem~\ref{thm:scalarphase} satisfies
+\[
+ \frac{A+B-2}{AB-1}\le\frac{L}{2f_*}\le1 ,
+\]
+with the left endpoint understood as $1$ if $A=B=1$. If $C>0$ and $A,B\ge1$, the entire interval occurs in the closure.
+\end{corollary}
+
+\begin{proof}
+Put $t=e^s$, $m=1-1/B$ and $u(t)=1-e^{-\beta(\log t)}$. Then $0\le u\le m$ and
+\[
+ 1-L/(2f_*)=\int_0^1 u\,dt,\qquad A-1\ge\int_0^1 t^{-2}u\,dt.
+\]
+If $m=0$ the conclusion is immediate. Otherwise replace $u$ by $v=m\mathbf1_{[\tau,1]}$ of equal integral. This decreases the second integral since $(t^{-2}-\tau^{-2})(u-v)\ge0$ and finite cost implies $\tau>0$. Thus $m(1/\tau-1)\le A-1$, or $\tau\ge(B-1)/(AB-1)$, giving the bound. For $C>0$ take $\theta=0$ and $u=v$ for any such $\tau\le1$.
+\end{proof}
+
+\begin{status}
+Proved above, 26 December 2026, issue 209. \texttt{check\_scalar\_phase.py} verifies the threshold algebra and free segments with a single impulse including the endpoint cases. Elementary rearrangement. Independent review open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{AHS89} S. Agmon, I. Herbst, and E. Skibsted, \emph{Perturbation of embedded eigenvalues in the generalized $N$-body problem}, Comm. Math. Phys. 122 (1989), 411--438.
+\bibitem{AHM11} S. Agmon, I. Herbst, and S. Maad Sasane, \emph{Persistence of embedded eigenvalues}, arXiv:1008.2099v2 (2011).
+\bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, Stud. Appl. Math. \textbf{154} (2025), no.~6, e70057. arXiv:2412.10971.
+\bibitem{AEU} T. Aktosun, R. Ercan, and M. Unlu, \emph{The $N$-soliton solution formula for the Kaup--Kupershmidt equation}, preprint, 2026. arXiv:2611.05613.
+\bibitem{BDT} R. Beals, P. Deift and C. Tomei, \emph{Direct and Inverse Scattering on the Line}, Mathematical Surveys and Monographs \textbf{28}, American Mathematical Society, 1988.
+\bibitem{CI19} A. Calini and T. Ivey, \emph{Integrable geometric flows for curves in pseudoconformal $S^3$}, arXiv:1908.02722, 2019.
+\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
+\bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
+\bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{DK16} S. Dhar and Q. Kong, \emph{Lyapunov-type inequalities for third-order linear differential equations}, Math. Inequal. Appl. \textbf{19} (2016), 297--312.
+\bibitem{EE08} T. Ekholm and A. Enblom, \emph{Lieb--Thirring inequalities for fourth-order operators in low dimensions}, preprint, 2008. arXiv:0811.0189.
+\bibitem{FO04} C. F\"orster and J. \"Ostensson, \emph{Lieb--Thirring inequalities for higher order differential operators}, arXiv:math-ph/0412054 (2004).
+\bibitem{HMM20} R. Hryniv, B. Melnyk, and Ya. Mykytyuk, \emph{Inverse scattering for reflectionless Schr\"odinger operators with integrable potentials and generalized soliton solutions for the KdV equation}, arXiv:2006.12782v1 (2020).
+\bibitem{DS17} A. L. dos Santos and L. A. B. San Martin, \emph{A method to find generators of a semi-simple Lie group via the topology of its flag manifolds}, Semigroup Forum \textbf{95} (2017), 259--280. DOI 10.1007/s00233-016-9798-5.
+\bibitem{We96} T. Weidl, \emph{On the Lieb--Thirring constants $L_{\gamma,1}$ for $\gamma\ge1/2$}, arXiv:quant-ph/9504013 (1995).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+% bsq_7_odd_order.tex Corollary 2.24 cor:scalarlength
+For $C\ne0$ every possible length in Theorem~\ref{thm:scalarphase} satisfies
+\[
+ \frac{A+B-2}{AB-1}\le\frac{L}{2f_*}\le1 ,
+\]
+with the left endpoint understood as $1$ if $A=B=1$. If $C>0$ and $A,B\ge1$, the entire interval occurs in the closure.
+
+Put $t=e^s$, $m=1-1/B$ and $u(t)=1-e^{-\beta(\log t)}$. Then $0\le u\le m$ and
+\[
+ 1-L/(2f_*)=\int_0^1 u\,dt,\qquad A-1\ge\int_0^1 t^{-2}u\,dt.
+\]
+If $m=0$ the conclusion is immediate. Otherwise replace $u$ by $v=m\mathbf1_{[\tau,1]}$ of equal integral. This decreases the second integral since $(t^{-2}-\tau^{-2})(u-v)\ge0$ and finite cost implies $\tau>0$. Thus $m(1/\tau-1)\le A-1$, or $\tau\ge(B-1)/(AB-1)$, giving the bound. For $C>0$ take $\theta=0$ and $u=v$ for any such $\tau\le1$.

@@ -3,10 +3,14 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
-% References such as II.\ref{II-thm:transform} are to Part II of this series, read from its .aux file
+% References such as \ref{thm:transform} are to Part II of this series, read from its .aux file
 % (sh tools/build_pdf.sh builds the papers it needs first).
 \externaldocument[I-]{bsq_1_weyl_trace}
 \externaldocument[V-]{bsq_5_recovery_nonuniqueness}
+\externaldocument[VII-]{bsq_7_odd_order}
+\externaldocument[XI-]{bsq_11_prescribed_multiplicity}
+\externaldocument[VI-]{bsq_6_ballistic_transport}
+\externaldocument[R-]{bsq_0r_real_curves}
 \setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -34,110 +38,84 @@
 \begin{document}
 
 \begin{abstract}
-Let $H=iL_3$, where $L_3=\partial^3+q_1\partial+\frac12q_{1,x}+q_0$ is the Lax operator of the Boussinesq hierarchy,
-with $q_1$ real and $q_0=ip$ purely imaginary, and let $\xi$ be its $\xi$-function in the sense of Gesztesy and Simon,
-as in Part I. We give the spectral resolution for smooth periodic coefficients and whenever a symmetric
-commuting differential operator has three distinct eigenvalues on $\ker(H-\lambda)$ for some $\lambda$.
-Off a finite set the spectrum is purely absolutely continuous, of multiplicity one or
-three, and $\xi=\frac12$ on the spectrum of multiplicity three. For finite-gap coefficients the expansion of $\xi$ at
-infinity converges. The values of the diagonal Green's function on the three sheets of the curve add up to zero, and their
-product, with its numerator taken before cancellation, locates the analogues of the Dirichlet eigenvalues. For periodic coefficients these are the eigenvalues of the
-three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean and of Badanin and Korotyaev, and their conjugates. They satisfy trace
-formulas of every order against the zeros of the discriminant of the monodromy matrix; the first is the absolute
-form of a formula of Badanin and Korotyaev. For large $|n|$ the eigenvalues are simple and have an expansion to all orders
-that does not depend on $x$, and the entire characteristic function of the three-point problem is a normalized product
-over them. The average of the diagonal Green's function over a period is minus the
-derivative of the Floquet exponent. When the quadratic coefficient in the small coupling test of Badanin and Korotyaev vanishes, the interval of
-multiplicity three can open on just one side with length of order $|\varepsilon|^{9/2}$.
-For constant $0<q_1\le1$, $p=M\cos 2\pi x$ we determine the unique transition to multiplicity one.
-We also treat the non-self-adjoint case.
+For the self-adjoint Boussinesq operator $H=i(\partial^3+q_1\partial+\tfrac12q_{1,x})-p$
+we give the spectral resolution for smooth periodic coefficients and for operators admitting a
+symmetric commuting differential operator with generically simple spectrum on $\ker(H-\lambda)$.
+Off a finite set the spectrum is purely absolutely continuous of multiplicity one or three.
+On a nonsingular spectral curve there are no eigenvalues.
+
+The three values of the diagonal Green function on the sheets of the curve sum to zero.
+For periodic coefficients the numerator of their product, before cancellation, locates
+the eigenvalues of the three-point problem $u(x)=u(x+1)=u(x+2)=0$ and their conjugates.
+We obtain trace formulas of every order against the zeros of the Floquet discriminant.
+The first gives an absolute form of the difference formula of Badanin and Korotyaev.
+We also determine the transition to multiplicity one for constant $0<q_1\le1$ and
+$p=M\cos 2\pi x$.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-This paper continues Part I \cite{PartI}, which treats the self-adjoint operator $H=iL_3$ on $L^2(\R)$, with
+A periodic Schr\"odinger operator has bands separated by gaps. For the self-adjoint
+Boussinesq operator on the line,
 \[
-L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad q_1\ \text{real},\quad q_0=ip,\ p\ \text{real},
+ H=iL_3,\qquad L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad
+ q_0=ip,\qquad q_1,p\ \text{real},
 \]
-through its $\xi$-function: the function with values in $[0,1]$ in the exponential Herglotz representation of the
-diagonal Green's function $G_H(x,x,\lambda)$ \cite{GS}. A reference such as Theorem~I.4.5 is to Part I, and we use its
-notation: the Lagrange form $B$ of signature $(1,2)$ (Lemma~I.\ref{I-lem:lagrange}); the spaces $N_\pm(\lambda)$ of
-solutions that are square integrable near $\pm\infty$ (Lemma~I.\ref{I-lem:weyl}); the free $\xi$-function $\xi_0$ of
-$i\partial^3$; the root $\zeta_+(\lambda)$ of $\zeta^3=-i\lambda$ with the largest real part, and the coefficients $a_k$ and
-$d_j$ of the expansions of $G_H$ and $\xi$ at infinity (Theorem~I.\ref{I-thm:boundary} and Corollary~I.\ref{I-cor:xi}); and
-the description of the spectrum at high energy, with one bounded solution on which $B$ is negative
-(Theorem~I.\ref{I-thm:ac}). The companion paper \cite{Dpaper} on Burchnall--Chaundy curves supplies the algebraic side.
-Derivatives with respect to $x$ are written as subscripts, as in Part I.
+the spectrum fills the real axis. What changes at a band edge is the number of
+propagating waves. Away from collisions either one Floquet multiplier lies on the unit
+circle or all three do. In the latter case the diagonal Green function has purely
+imaginary boundary values and the $\xi$-function of Gesztesy and Simon \cite{GS}
+equals $\tfrac12$ (Proposition~\ref{prop:per}).
+
+A commuting differential operator gives another way to count the waves. Its action on
+the solutions of $Hu=\lambda u$ defines a three-sheeted curve. At regular energies
+the number of real points over $\lambda$ gives the multiplicity under the simplicity
+hypothesis of Proposition~\ref{prop:res}. An eigenvalue requires a singular point
+of the curve (Theorem~\ref{thm:noeigen}). On a nonsingular curve a bounded correction
+to the position makes its evolution exactly linear in time. Periodicity alone also
+suffices for such a correction (Theorems~\ref{thm:pairvelocity} and~\ref{thm:perposition}).
+
+The three values of the Green function on the sheets add to zero. Their product
+retains information that is hard to read from any one value. In the periodic problem
+its numerator, before cancellation, records the eigenvalues of
+\[
+ u(x)=u(x+1)=u(x+2)=0
+\]
+and their conjugates. These three-point eigenvalues play the role of the Dirichlet
+eigenvalues in second order. Comparing them with the zeros of the Floquet discriminant
+gives trace formulas of every order (Theorem~\ref{thm:threepoint}). The high-energy
+expansion of the eigenvalues is independent of $x$ to every algebraic order
+(Theorem~\ref{thm:threepointasym}). In particular there is no term of order $1/n$,
+in contrast to \cite[(13)]{BK2}. The constant-coefficient calculation already
+distinguishes the two expansions.
+
+The flux of a Bloch wave gives a direct test for the disappearance of the interval
+of multiplicity three. It is the negative of the period average of the velocity
+form for $-3\partial^2-q_1$. Nonnegativity of this operator suffices for multiplicity
+one (Proposition~\ref{prop:velmult}). The scalar potential $p$ can also close the
+interval. For $q_1=1$ and $p=M\cos 2\pi x$ the transition occurs at
+$|M|=31.53047\ldots$ (Theorem~\ref{thm:cosinethreshold}).
+
+We use the curve formulas of \cite{Dpaper} and the notation of \cite{PartI}.
+The Lagrange form $B$ has signature $(1,2)$, $N_\pm(\lambda)$ are the spaces of solutions
+square integrable near $\pm\infty$, and $\zeta_+(\lambda)$ is the root of $\zeta^3=-i\lambda$
+of largest real part. We write $\xi_0$ for the free $\xi$-function and $a_k,d_j$ for the
+coefficients of the expansions of $G_H,\xi$ at infinity
+(Theorem~I.\ref{I-thm:boundary} and Corollary~I.\ref{I-cor:xi}).
 
 \medskip
-\noindent\textbf{Results.}
-\begin{enumerate}
-\item The spectrum of multiplicity three (Propositions~\ref{prop:per} and~\ref{prop:Q}): $\xi=\frac12$ wherever the
-three distinct Floquet multipliers of a periodic operator lie on the unit circle, and, for algebro-geometric coefficients of any
-genus, wherever the three points of the curve over $\lambda$ are distinct and real. For finite-gap coefficients the expansion of
-$\xi$ at infinity converges (Proposition~\ref{prop:conv}). Coefficients of genus one are worked out explicitly
-(Proposition~\ref{prop:g1}).
-\item The spectral resolution at all energies, when a symmetric commuting operator has generically simple spectrum on $\ker(H-\lambda)$
-(Proposition~\ref{prop:res}): off a finite set the spectrum is purely absolutely continuous, of multiplicity one or
-three, with an eigenfunction expansion in terms of the eigenfunctions of the commuting operator and the form $B$.
-The same holds for all smooth periodic coefficients, with the Floquet solutions in place of those
-eigenfunctions, and then $H$ has no eigenvalues (Proposition~\ref{prop:perres}).
-\item The three sheets (Proposition~\ref{prop:sheets}), under the same simplicity hypothesis: the values of
-the diagonal Green's function on the three sheets of the curve add up to zero, and their product is a rational
-function of $\lambda$. The roots $\mu_j(x)$ of its numerator before cancellation take the place of the
-Dirichlet eigenvalues. Their power sums are given by regularized moments of $\xi$ and the discriminant roots.
-The function $\xi(\cdot,x_0)$ determines the curve up to birational equivalence and, in the smooth
-algebro-geometric case, the zero divisor of the Green differential. At simple band edges with nonvanishing
-numerator the exterior limits of $\xi$ are $0$ on the left and $1$ on the right.
-The sheet formulas and this edge statement also hold for smooth periodic coefficients on the
-curve of Floquet multipliers (Proposition~\ref{prop:persheets}).
-\item Periodic coefficients (Proposition~\ref{prop:avg}): the average of the diagonal Green's function over a period
-is minus the derivative of the Floquet exponent; this gives the density of states, a Lyapunov exponent that vanishes
-exactly on the spectrum of multiplicity three away from multiplier collisions, and an expansion at infinity whose coefficients are the averages of
-the $a_k$. For a Bloch wave, $B$ is minus the period average of the velocity operator $i[H,x]=-3\partial^2-q_1$. Hence the spectrum
-has multiplicity one whenever $-3\partial^2-q_1\ge0$, even if $q_1$ is positive on intervals (Proposition~\ref{prop:velmult}).
-Theorem~\ref{thm:velocityp} extends this test using $p$. It applies even to $q_1=1$ with
-$p=M\cos 2\pi x$ for $|M|\ge64$ and recovers the small coupling sign of Badanin and Korotyaev.
-When their quadratic coefficient vanishes, the slope at the periodic eigenvalue still decides
-multiplicity (Theorem~\ref{thm:criticalband}). Examples give interval lengths of orders
-$|\varepsilon|^{9/2}$ and $|\varepsilon|^6$. Theorem~\ref{thm:cosinethreshold}
-gives the exact transition for constant $0<q_1\le1$ and $p=M\cos 2\pi x$.
-For $q_1=1$ the threshold is $|M|=31.53047\ldots$.
-\item Three-point eigenvalues (Lemma~\ref{lem:threepoint}, Theorems~\ref{thm:threepoint} and~\ref{thm:threepointasym}): for periodic coefficients the
-zeros of the numerator $\mathcal N$ of the product of the three sheets, before cancellation, are the eigenvalues of the three-point problem $u(x)=u(x+1)=u(x+2)=0$ of McKean
-and of Badanin and Korotyaev, and their conjugates, and they satisfy trace formulas of every order against the zeros of
-the discriminant of the monodromy matrix, summed over the discs $|\lambda|<(2\pi/\sqrt3)^3(m+\frac12)^3$; the first is
-$\lim_m(\sum\mu_j(x)-\frac12\sum\varepsilon_l)=p(x)+\frac i6q_{1,x}(x)$, the absolute form of their formula, which compares two
-points $x$. For large $|n|$ the eigenvalue $\mu_n(x)$ near $i(2\pi n/\sqrt3)^3$ is simple, it has an asymptotic expansion to
-every order whose coefficients are averages over a period and do not depend on $x$, two zeros of the discriminant lie
-within $O(n^{-K})$ of it, and the characteristic function is a product over the $\mu_n(x)$; so are the
-discriminant and the product of the three sheets, as for finite-gap coefficients. The expansion has no term in
-$1/n$, while (13) of Badanin and Korotyaev \cite{BK2} ((1.13) in arXiv:1903.07411v1) has one. For constant coefficients the exact eigenvalues have
-none. For small coefficients (Proposition~\ref{prop:threepointsmall}), to first order, $\mu_n(x)$ runs around an ellipse
-whose foci are the two zeros of the discriminant near it. When the ellipse is a circle its foci agree
-to first order. We give a trigonometric example where the separation is of order $h^{3/2}$.
-For fixed integrable coefficients, Proposition~\ref{prop:ramscale} locates the two discriminant zeros
-up to a bounded error at high energy. An example distinguishes two coefficients in \cite{BK1}.
-\item The non-self-adjoint case $q_0$ real (Proposition~\ref{prop:nsa}): the spectrum lies in a strip, and for
-periodic coefficients it is, at high energy, a curve whose imaginary part tends to the mean of $q_0$.
-\end{enumerate}
 
-\noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas and the absolutely continuous spectrum; Part III \cite{PartIII} ergodic coefficients of order three and the density of states; Part IV \cite{PartIV} coefficients that decay, with their scattering theory and embedded eigenvalues; Part V \cite{PartV} what $\xi$ at one point determines, double commutation, solitons and theorems of Borg type; and a separate paper \cite{PartVII} operators of odd order, with deterministic and with ergodic coefficients.
-
-\medskip
-\noindent\textbf{What is known.} Badanin and Korotyaev \cite{BK1,BK3} studied this operator
+\noindent\textbf{Periodic third-order operators.} Badanin and Korotyaev \cite{BK1,BK3} studied this operator
 with periodic coefficients: the spectrum is $\R$, of multiplicity one or three, and they introduced a Lyapunov function.
 In \cite{BK2} they studied the three-point problem, after McKean \cite{McK}, and proved a trace formula in difference form;
 see the remark after Theorem~\ref{thm:threepoint}. The book of Gesztesy and Holden \cite{GH} solves the algebro-geometric
-initial value problems locally and leaves the Boussinesq hierarchy to a later volume. The search of the literature for
-this paper is not complete, and no result here should be taken as new before it is finished.
+initial value problems locally and leaves the Boussinesq hierarchy to a later volume.
 
-\medskip
-\noindent\textbf{Organization.} Section~\ref{sec:fg} treats periodic coefficients, genus one, a commuting operator of any
-genus and the spectral resolution at all energies; Section~\ref{sec:sheets} the three sheets of the curve, for a commuting
+Section~\ref{sec:fg} treats periodic coefficients, genus one, a commuting operator of any
+genus, the spectral resolution at all energies, and the motion of the position; Section~\ref{sec:sheets} the three sheets of the curve, for a commuting
 operator and for periodic coefficients; Section~\ref{sec:avg} averages over a period, conditions for multiplicity one, and the opening and closing of the
-multiplicity-three interval; Section~\ref{sec:threepoint} the
+multiplicity-three interval, with an example of genus two; Section~\ref{sec:threepoint} the
 three-point eigenvalues and their trace formulas; and Section~\ref{sec:nsa} the non-self-adjoint case.
 
 \section{Finite-gap and periodic coefficients}\label{sec:fg}
@@ -583,9 +561,212 @@ Gaussian windows centered at $-0.825$ (width $0.465$, inside the spectrum of mul
 $-17.9$ (width $2$), agrees with $\frac1{2\pi}\int w\sum_k|\hat f_k|^2/|B(\psi_k,\psi_k)|\,d\lambda$ to $10^{-8}$,
 $8\cdot10^{-10}$ and $2\cdot10^{-10}$. All of this is at $|\lambda|\le40$, far below the range of
 Theorem~I.\ref{I-thm:ac} for this potential. Not tested: a window that contains an end point of the spectrum of
-multiplicity three, quasi-periodic coefficients, and the points of $\Lambda$. Whether $H$ can have an eigenvalue at a point of
-$\Lambda$ for quasi-periodic coefficients is open; for a soliton on a constant background it has one
+multiplicity three, quasi-periodic coefficients, and the points of $\Lambda$. Eigenvalues at points of $\Lambda$ are excluded by
+Theorem~\ref{thm:noeigen} if no real point of the curve is singular; for a soliton on a constant background there is one
 (Proposition~V.\ref{V-prop:soliton}(iii)). Novelty not checked beyond Badanin and Korotyaev \cite{BK3}.
+\end{status}
+
+\subsection*{Position, eigenvalues and the commuting pair}
+Let $q_1$, $p$ and $Q$ be as in Proposition~\ref{prop:res}, and $\mathcal F(\lambda,\eta)=\det(\eta-\mathcal J(x,\lambda))$. A \emph{real point} of the curve is a zero of
+$\mathcal F$ in $\R^2$. It is \emph{singular} if also $\mathcal F_\lambda=\mathcal F_\eta=0$ there. Let
+\[
+ g(x,\lambda,\eta)=-\bigl[\operatorname{adj}(\eta-\mathcal J(x,\lambda))\bigr]_{13},
+\]
+the numerator of the Green's function: $G_H(x,x,\lambda)=-ig/\mathcal F_\eta$ for $\operatorname{Im}\lambda>0$ at the eigenvalue $\eta$ of $\psi_-$. The
+polynomial $g(x,\cdot,\cdot)$ is real, by Lemma~\ref{lem:Q}(i).
+
+The next lemma says that $\mathcal F_\eta\,\partial_\lambda$ acts on eigenfunctions as a differential operator, whose coefficients are bounded except for
+a primitive of $g$. In a polynomial in
+$\lambda$, $\eta$ with coefficients depending on $x$, we replace $\lambda^a\eta^b$ by $H^aQ^b$ to the right of the coefficients and of $\partial$.
+
+\begin{lemma}\label{lem:position}
+Let $\mathcal R u$ be the first component of $-i\,\bigl(\partial_\eta\operatorname{adj}(\eta-\mathcal J)\bigr)\,\partial_\lambda\mathcal J\,(u,u',u'')^T$, and
+\[
+ M=\int_0^xg(s,H,Q)\,ds+\mathcal R .
+\]
+Then $M$ is a differential operator with coefficients $O(1+|x|)$, and
+\begin{equation}\label{eq:pairflow}
+ i[H,M]=\mathcal F_\eta(H,Q),\qquad i[Q,M]=-\mathcal F_\lambda(H,Q).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At a point of the curve where the eigenvalue is simple let $\Psi(x,\lambda)$ be the jet of an eigenfunction, analytic in $\lambda$, and write
+$\mathcal K=\operatorname{adj}(\eta-\mathcal J)$. Differentiating $\mathcal K(\eta-\mathcal J)=\mathcal F$ in $\eta$ gives
+\begin{equation}\label{eq:adjprime}
+ \mathcal K_\eta(\eta-\mathcal J)+\mathcal K=\mathcal F_\eta .
+\end{equation}
+Since $(\eta-\mathcal J)\Psi_\lambda=(\mathcal J_\lambda-\eta_\lambda)\Psi$, and since $\mathcal K$ and, by \eqref{eq:adjprime}, $\mathcal K_\eta$ on $\Psi$ take values in
+$\C\Psi$, we get $\mathcal F_\eta\Psi_\lambda=\mathcal K_\eta\mathcal J_\lambda\Psi+s\Psi$ with a scalar $s(x)$. Now $\Psi_x=\mathcal A\Psi$ and $\mathcal J_x=[\mathcal A,\mathcal J]$ with
+$\mathcal A_\lambda=-iE_{31}$. Differentiating in $x$ and using \eqref{eq:adjprime} once more,
+\[
+ s_x\Psi=\mathcal F_\eta\mathcal A_\lambda\Psi-\mathcal K_\eta(\eta-\mathcal J)\mathcal A_\lambda\Psi=\mathcal K\mathcal A_\lambda\Psi=ig\,\Psi ,
+\]
+because $\mathcal K$ has values in $\C\Psi$. So $M\psi=-i(\mathcal F_\eta\psi_\lambda-c\,\psi)$ with $c$ independent of $x$. The derivative is taken along the
+curve, where $H$ and $Q$ act on $\psi$ as $\lambda$ and $\eta$. Hence $[H,M]\psi=-i\mathcal F_\eta\psi$ and
+$[Q,M]\psi=-i\mathcal F_\eta\eta_\lambda\psi=i\mathcal F_\lambda\psi$. The two sides of \eqref{eq:pairflow} agree on $\ker(H-\lambda)$ for all but
+finitely many $\lambda$, hence as differential operators. The coefficients of $g$ and $\mathcal R$ are bounded.
+\end{proof}
+
+\begin{theorem}\label{thm:noeigen}
+If $\lambda$ is an eigenvalue of $H$, then the curve has a singular real point $(\lambda,\eta)$. In
+particular, if no real point is singular, the spectrum of $H$ is purely absolutely continuous.
+\end{theorem}
+
+\begin{proof}
+The eigenspace has finite dimension, its elements have square integrable derivatives of all orders, and the symmetric operator $Q$ maps it to
+itself. So it contains $\psi\ne0$ with $Q\psi=\eta\psi$, $\eta\in\R$. Let $\chi_R(x)=\chi(x/R)$ with $\chi\in C_c^\infty(-2,2)$, $\chi=1$ on
+$[-1,1]$. By \eqref{eq:pairflow},
+\[
+ -i\mathcal F_\eta(\lambda,\eta)\int\chi_R|\psi|^2=\langle(H-\lambda)M\psi,\chi_R\psi\rangle=\langle M\psi,[H,\chi_R]\psi\rangle
+\]
+with the inner product linear in the first entry. The coefficients of $[H,\chi_R]$ are $O(1/R)$ and live on $R\le|x|\le2R$, where those of $M$ are $O(R)$. So
+the right side is bounded by integrals over $|x|\ge R$ of squares of derivatives of $\psi$, and tends to zero. Hence $\mathcal F_\eta(\lambda,\eta)=0$. The second identity
+gives $\mathcal F_\lambda(\lambda,\eta)=0$ in the same way. The last statement follows from Proposition~\ref{prop:res}(iii).
+\end{proof}
+
+The one eigenvalue of the soliton in Proposition~V.\ref{V-prop:soliton}(iii) lies over the node of its curve. The theorem says that a singular point
+is the only possible place for one. It covers quasi-periodic coefficients and the band edges in $\Lambda$, where the expansion of
+Proposition~\ref{prop:res} gives no information.
+
+Now let $Q=i^mP_m$ with $m$ not divisible by $3$ and suppose that no real point is singular and that $g$ has a mean with bounded remainder: there is a
+polynomial $g_*(\lambda,\eta)$ with
+\begin{equation}\label{eq:meang}
+ \int_0^xg(s,\lambda,\eta)\,ds=x\,g_*(\lambda,\eta)+O(1)\qquad(x\to\pm\infty),\ \text{coefficient by coefficient}.
+\end{equation}
+This holds for periodic coefficients. It also holds whenever the curve is nonsingular in $\C^2$, by \cite[Theorem~7.2]{Dpaper}. There the coefficients of $g$
+are affine in $\wp_{1k}(u_0+xU)=-\partial_x\partial_{u_k}\log\sigma$, and $q_1=3\partial_x^2\log\sigma+\text{const}$. Let $T$ be the closure of the orbit $u_0+xU$ in the Jacobian. If $\sigma$ had a
+zero $v\in T$, the function $h(t)=\sigma(v+tU)$ would not vanish identically, because the orbit of $v$ is dense in $T$. So
+$(\log h)''=-d/t^2+O(1)$ with $d\ge1$. For small real $t\ne0$ this is a limit of values of $\frac13q_1+\text{const}$, which are bounded. Hence $\sigma$ has no zero on $T$. By its
+quasi-periodicity, $\partial_{u_k}\log\sigma$ is on the orbit a linear function of $x$ plus the values of a continuous function on the compact set $T$.
+
+Let $X$ be the multiplication by $x$, $U_t=e^{-itH}$, and let $A=i[H,X]=-3\partial^2-q_1$ be the velocity operator.
+
+\begin{theorem}\label{thm:pairvelocity}
+The operator $g_*(H,Q)$ has a bounded inverse, and with
+\[
+ \mathcal V=\mathcal F_\eta(H,Q)\,g_*(H,Q)^{-1}
+\]
+there is a bounded self-adjoint operator $K$ on $L^2(\R)$ such that for all real $t$
+\[
+ U_t^*(X+K)U_t=X+K+t\,\mathcal V\qquad\text{on }W^{2,2}(\R)\cap D(X).
+\]
+Consequently, for $f\in W^{2,2}(\R)$ and for $f\in W^{2,2}(\R)\cap D(X)$, respectively, and $t\ne0$,
+\[
+ \Bigl\|\frac1t\int_0^tU_s^*AU_sf\,ds-\mathcal Vf\Bigr\|\le\frac{2\|K\|\,\|f\|}{|t|},\qquad
+ \Bigl\|\frac1tU_t^*XU_tf-\mathcal Vf\Bigr\|\le\frac{\|Xf\|+2\|K\|\,\|f\|}{|t|}.
+\]
+The first bound cannot be improved to $o(1/|t|)\|f\|$ unless $q_1$ and $p$ are constant.
+\end{theorem}
+
+On a wave $\psi$ with $H\psi=\lambda\psi$ and $Q\psi=\eta\psi$ the operator $\mathcal V$ is the number $\mathcal F_\eta/g_*$. The mean of the Green's function
+\eqref{eq:GH} is the reciprocal of a group velocity, and $\mathcal V$ collects these velocities over the three sheets in one function of the commuting
+pair. In genus one (Proposition~\ref{prop:g1}, $\langle W\rangle$ the mean of $W$)
+\[
+ \mathcal V=-\bigl(3P_2^2-\tfrac{g_2}4\bigr)\bigl(P_2-\langle W\rangle\bigr)^{-1},\qquad P_2=\partial^2-2W ,
+\]
+and $\langle W\rangle\in(e_3,e_2)$ lies in the gap of $P_2$. By \eqref{eq:pairflow}, the same operator $X+K$ moves linearly under $e^{-itQ}$, with the velocity
+$-\mathcal F_\lambda(H,Q)\,g_*(H,Q)^{-1}$. So one bounded correction of the position serves the whole commuting pair, and \eqref{eq:pairflow} has the form of
+Hamilton's equations with the curve $\mathcal F$ as Hamiltonian.
+
+\begin{proof}
+\emph{$g_*$ has no real zero on the curve.} Let $(\lambda,\eta)$ be a real point and $\psi$ its eigenfunction. Here $\mathcal K\ne0$. Otherwise
+$\eta$ has geometric multiplicity at least two, and $\det(\eta'-\mathcal J(x,\lambda'))$ vanishes to second order at the point. So $\mathcal K$ has rank one and range
+$\C\Psi$. By Lemma~\ref{lem:Q}(i) it is symmetric for $B$, so $\mathcal K=\kappa\,B(\cdot,\psi)\,\psi$ on $\ker(H-\lambda)$ with a real constant $\kappa\ne0$. The
+solution with the jet $(0,0,1)$ at $x$ has $B$-product $\overline{\psi(x)}$ with $\psi$, hence
+\[
+ g(x,\lambda,\eta)=-\kappa\,|\psi(x)|^2 .
+\]
+If $g_*(\lambda,\eta)=0$, then $\int_0^x|\psi|^2$ is bounded by \eqref{eq:meang}, so $\psi\in L^2(\R)$. Then $\lambda$ is an eigenvalue, and by the proof of
+Theorem~\ref{thm:noeigen} the point $(\lambda,\eta)$ is singular, a contradiction.
+
+\emph{The inverse.} Give $\lambda$, $\eta$ and $\partial$ the weights $3$, $m$ and $1$, and a differential polynomial in the coefficients its positive weight. Then $g$ has
+weight $2m-2$. Its terms of highest order form one monomial with constant coefficient, equal to $k^{2m-2}$ at $\lambda=k^3$, $\eta=(-1)^mk^m$. So $N=g_*(H,Q)$ is symmetric and elliptic of order $2m-2$, hence self-adjoint on $W^{2m-2,2}(\R)$ with the core $C_c^\infty(\R)$. For large $|\lambda|$ there is one real point over
+$\lambda$, and there $g_*\sim|\lambda|^{(2m-2)/3}$. As the real points form a closed set on which $g_*\ne0$, $|g_*|\ge c>0$ on it. By
+Theorem~\ref{thm:noeigen} the transform of Proposition~\ref{prop:res}(iii) is unitary on all of $L^2(\R)$. It carries $H$ and $Q$ to the
+multiplications by $\lambda$ and $\eta_k(\lambda)$. So $N^{-1}$ is bounded on $L^2(\R)$, and by elliptic regularity from $W^{j,2}$ to $W^{j+2m-2,2}$.
+
+\emph{The correction.} Write $M=XN+L$. By \eqref{eq:meang} the coefficients of $L$ are bounded. The entry $\mathcal J_{ij}$ has
+weight at most $m+i-j$, so the $j$th entry of the row in $\mathcal R$ has weight at most $2m-2-j$ and stands before $\partial^{j-1}$. Hence $\mathcal R$ has order at most $2m-3$, and
+the order of $L$ is less than $2m-2$. So $\widetilde K=LN^{-1}$ is
+bounded on $L^2(\R)$ and on $W^{3,2}(\R)$. Multiplying \eqref{eq:pairflow} by $N^{-1}$ from the right gives $A+i[H,\widetilde K]=\mathcal V$ on $W^{3,2}(\R)$. Let
+$K=\frac12(\widetilde K+\widetilde K^*)$. Since $A$ and $\mathcal V$ are symmetric, $i[H,K]=\mathcal V-A$ as a form on $W^{3,2}(\R)$, and
+\begin{equation}\label{eq:pairint}
+ \int_0^tU_s^*AU_sf\,ds=t\,\mathcal Vf-(U_t^*KU_t-K)f
+\end{equation}
+for $f\in W^{3,2}(\R)$. Both $A$ and $\mathcal V$ map $W^{2,2}$ to $L^2$. The $U_s$ are uniformly bounded on $W^{2,2}$ by interpolation between $L^2$ and
+$D(H)=W^{3,2}$, so \eqref{eq:pairint} holds on $W^{2,2}(\R)$. For $f\in W^{2,2}\cap D(X)$ apply $\frac{d}{ds}U_s^*h_\varepsilon U_sf=U_s^*i[H,h_\varepsilon]U_sf$ with
+the bounded functions $h_\varepsilon=x(1+\varepsilon x^2)^{-1/2}$. As $\varepsilon\to0$ the commutators converge to $A$ strongly from $W^{2,2}$ to $L^2$ with uniform
+bounds. So $U_tf\in D(X)$ and $U_t^*XU_tf=Xf+\int_0^tU_s^*AU_sf\,ds$, which with \eqref{eq:pairint} gives the remaining claims.
+
+\emph{Sharpness.} If $Y(t)=U_t^*KU_t-K$ tends to zero in norm as $t\to\infty$ or $t\to-\infty$, then $Y(t+s)-U_s^*Y(t)U_s=Y(s)$ gives $Y\equiv0$. So $A=\mathcal V$
+commutes with $H$, that is $[L_3,3\partial^2+q_1]=0$. The coefficient of $\partial^2$ is $-3q_{1,x}$. So $q_1$ is constant, and then the coefficient of
+$\partial$ gives $p_x=0$.
+\end{proof}
+
+For periodic coefficients the bounded correction needs no commuting operator.
+
+\begin{theorem}\label{thm:perposition}
+Let $q_1$ and $p$ be real, smooth and of period $1$. There is a bounded self-adjoint operator $K$ such that the linear motion, the two
+bounds and the last statement of Theorem~\ref{thm:pairvelocity} hold, where $\mathcal V$ acts on a Bloch wave as the multiplication by its group velocity $dE/dk$.
+\end{theorem}
+
+This fails for Schr\"odinger operators. For $-\partial^2+q$ with $q$ of period $1$ a bounded correction exists exactly when there are finitely many
+gaps \cite[Theorems~\ref{VI-thm:finitegapcontinuum} and~\ref{VI-thm:continuumcuts}]{Dvel}. The correction is the part of $X$ that couples different bands at the same quasimomentum. Its entries
+are matrix elements of the velocity divided by differences of energies. At high energy the waves $e^{\pm i\kappa x}$ of a Schr\"odinger operator have
+nearly the same energy, and the entries grow like $\kappa$ over the length of the gap. For $H$ the energies $\kappa^3$ and $-\kappa^3$ of these waves are far
+apart: there is no wave into which to reflect.
+
+\begin{proof}
+Put $\hat f(k,x)=\sum_nf(x+n)e^{-ik(x+n)}$ and $\varkappa=k-i\partial$ on $L^2(\R/\mathbb Z)$. Then $X$ becomes $i\partial_k$, and $H$ and $A$ become
+\[
+ H_k=\varkappa^3+T_k,\quad T_k=-\tfrac12(q_1\varkappa+\varkappa q_1)-p,\qquad A_k=\partial_kH_k=3\varkappa^2-q_1 .
+\]
+Locally take analytic orthonormal eigenvectors $u_j(k)$ with eigenvalues $E_j(k)$.
+For a finite cluster use an analytic frame of the contour projection. Subtract the scalar trace average
+from the matrix in this frame and divide by the first nonvanishing power of $k-k_0$ to split the cluster
+at $k_0$, then iterate. No band is constant since a fixed energy admits at most three multipliers.
+Thus no two bands agree identically, as repeated multipliers occur at only finitely many real energies
+(Proposition~\ref{prop:persheets}(i)). For $j\ne l$ put
+\[
+ K_{lj}=-i\langle u_l,\partial_ku_j\rangle=\frac{-i\langle u_l,A_ku_j\rangle}{E_j-E_l},\qquad K_{jj}=0 .
+\]
+Use only the first expression at crossings. Differentiating orthonormality gives Hermiticity.
+The quotient follows by differentiating the eigenvalue equation away from crossings, where the
+operator is independent of phases and labels. In analytic frames the entries extend continuously.
+Thus $i[H_k,K]=\mathcal V-A_k$ in matrix elements, with $\mathcal V$ diagonal of entries
+$E_j'=\langle u_j,A_ku_j\rangle$.
+
+For $|n|$ large there is one eigenvalue $E=\varkappa_n^3+O(|\varkappa_n|)$ with $\varkappa_n=k+2\pi n$, and the finitely many others are bounded. Label the
+eigenvalues accordingly. Indeed on circles of radius $\delta |n|^2$ about $\varkappa_n^3$ with small fixed $\delta$,
+$\|T_k(\varkappa^3-z)^{-1}\|\le C\sup_l (1+|l|)/|\varkappa_l^3-z|=O(|n|^{-1})$ uniformly in $k$.
+Homotopy gives rank one and the same estimate excludes large real energies outside intervals
+of radius $C'(1+|n|)$ for large $C'$. Put $w_j=1+\varkappa_j^2$ for the first kind and $w_j=1$ for the others. If one of $j\ne l$ is large, then $|E_j-E_l|\ge c\,(w_j+w_l)$. Moreover
+$\|\varkappa^2u_j\|\le Cw_j$, and $[\varkappa^2,H_k]=[\varkappa^2,T_k]$ has order two. So
+\[
+ |\langle u_l,\varkappa^2u_j\rangle|=\frac{|\langle u_l,[\varkappa^2,T_k]u_j\rangle|}{|E_j-E_l|}\le\frac{Cw_j}{|E_j-E_l|}\le C',\qquad
+ |K_{lj}|\le\frac{C''}{w_j+w_l} .
+\]
+These entries are square summable, uniformly in $k$. For the finitely many remaining pairs $\langle u_l,\partial_ku_j\rangle$ is continuous in $k$, also where $E_j=E_l$.
+A finite cover of the momentum interval gives uniform bounds. By elliptic interpolation
+$|E_j'|\le C(1+|E_j|)^{2/3}$, so spectral truncation gives the commutator identity as a form on
+$D(H)$. Integrate and apply the argument from \eqref{eq:pairint} on.
+\end{proof}
+
+For all odd orders in Part~VII the correction has a sharp singular value estimate on each fibre
+\cite[Section~\ref{VII-sec:flux}]{PartVII}.
+
+\begin{status}
+Proved above. \texttt{spectral/checks/check\_pair\_velocity.py} (3~s): (A) \eqref{eq:pairflow} exactly for the genus-one pair with nonconstant $q_0$ and for
+the genus-four pair of order five of Proposition~\ref{prop:Q}, where $M$ has order eight. (B) On two Bloch fibres of each real example the identity
+$A+i[H,K]=\mathcal V$ holds to $5\cdot10^{-11}$ on the lowest bands, and fails without $\mathcal R$. The eigenvalues of $\mathcal V$ are the band slopes. At the real points over a grid in $|\lambda|\le60$ the values of
+$|g_*|$ are bounded below as in the proof. (C) The genus-one formula. (D) For $q_1=\frac32+12\cos2\pi x+4\cos4\pi x+2\sin4\pi x$ and a $p$ with modes one and three, the maximum compressed norm of $K$ over $83$ sampled momenta
+rounds to $0.123$ for Fourier cutoffs $12$, $24$ and $48$. For $-\partial^2+q_1$ the entry at the $n$th gap grows from $0.56$ to $1.2\cdot10^5$ for
+$n\le6$. The linear motion holds in one fibre to $10^{-9}$ with $\partial_k$ by differences. A Gr\"obner basis shows that the two real test curves are nonsingular. The interpolation, domain
+and quasi-periodic arguments are not tested. Codex derived \eqref{eq:pairflow} independently, for every order and without assumptions on the coefficients, checked the proofs of Theorems~\ref{thm:noeigen} and~\ref{thm:pairvelocity}, and supplied the
+argument that bounded $q_1$ excludes zeros of $\sigma$ on $T$ (notes/jet-commutator.md).
+Operators that act as $\partial_\lambda$ on eigenfunctions are standard for the KP hierarchy; the literature was not searched for Theorems~\ref{thm:noeigen},
+\ref{thm:pairvelocity} and~\ref{thm:perposition}. Codex reviewed Theorem~\ref{thm:perposition} and clarified crossings and high-energy separation.
 \end{status}
 
 \section{The three sheets, and the zeros of the Green's function}\label{sec:sheets}
@@ -1562,7 +1743,11 @@ $|M|\uparrow M_*$. For $|M|\ge M_*$ it is empty. Moreover
 \end{theorem}
 
 \begin{proof}
-It suffices by Theorem~\ref{thm:velocityp} to treat $|M|\le64$,
+\emph{Idea.} The set $\mathfrak S_3$ consists of the energies with two waves of negative angle besides the positive one. Eliminating all Fourier components except the zeroth turns the
+equation for the angle into one scalar equation $J(s,E)=0$, and an expansion with nonnegative coefficients shows that $J$ is convex in $s$. So there are two negative angles or none,
+and the two merge when the minimum of $J$ reaches zero. As $|M|$ grows this happens last at $E=0$, where oddness reduces it to the sign of one derivative.
+
+\emph{Reductions.} It suffices by Theorem~\ref{thm:velocityp} to treat $|M|\le64$,
 since the same bounds as for $q_1=1$ apply for $\alpha\le1$.
 Write $d=2\pi$, $t=|M|/2$, $u=t^2$, $g(x)=x^3-\alpha x$ and use the
 multiplier $e^{ik}$, $|k|\le\pi$. Translation by half a period
@@ -1571,7 +1756,7 @@ has diagonal $g(dn+k)$ and off-diagonals $-t$. Reversing $n$ and
 alternating the signs of the components sends the matrix at $k$
 to the negative of that at $-k$. We may take energy $E\ge0$.
 
-First, if $E\in\mathfrak S_3$, take a wave of negative mean velocity
+\emph{A bound for the energy.} First, if $E\in\mathfrak S_3$, take a wave of negative mean velocity
 with normalized Fourier vector $f$. Then
 $\sum_n(dn+k)^2|f_n|^2<\alpha/3$, so $|k|<1/\sqrt3$ and
 \[
@@ -1580,7 +1765,7 @@ $\sum_n(dn+k)^2|f_n|^2<\alpha/3$, so $|k|<1/\sqrt3$ and
 \]
 by the zeroth row. In particular $E<6$.
 
-For $|k|\le\pi$, $|E|\le6$ let $R(k,E)$ denote the first diagonal
+\emph{One scalar equation.} For $|k|\le\pi$, $|E|\le6$ let $R(k,E)$ denote the first diagonal
 entry of the inverse of the positive-index block minus $E$.
 The part starting at index 2 is bounded below by
 $g(3\pi)-6-64>740$. Eliminating it gives
@@ -1600,7 +1785,7 @@ one. Otherwise all three angles are positive and their sum is less
 than $5+1/\sqrt3<2\pi$ by the negative velocity bound on one of them,
 contrary to determinant one.
 
-For the negative angles put
+\emph{A positive expansion.} For the negative angles put
 \[
  J(s,E)=-F(-s,E)=s^3-\alpha s+E+u\bigl(R(-s,E)-R(s,-E)\bigr).
 \]
@@ -1622,7 +1807,7 @@ strictly less than one by the positive Schur complement above.
 The bounds persist on a slightly larger box, justifying expansion
 and differentiation even at the endpoints.
 
-The difference in $J$ retains twice the terms of odd total degree
+\emph{Convexity and the interval.} The difference in $J$ retains twice the terms of odd total degree
 in $s,E$. Thus $J$ is strictly convex in $s\ge0$ on this box and
 $J_E\ge1$. Its minimum on $[0,\pi]$ increases continuously with $E$
 and is positive at $E=6$. For $E>0$ both endpoint values are positive.
@@ -1631,7 +1816,7 @@ positive one, three distinct multipliers of modulus one. A positive
 minimum rules out $\mathfrak S_3$, and a zero minimum is excluded by
 openness since larger energies have positive minimum.
 
-At $E=0$ the function $F$ is odd in $k$, and $J(0,0)=0$.
+\emph{The threshold.} At $E=0$ the function $F$ is odd in $k$, and $J(0,0)=0$.
 The minimum is negative exactly when
 \[
  J_s(0,0)=-\alpha+2u\,\partial_s R(-s,0)|_{s=0}<0 .
@@ -1642,7 +1827,7 @@ $-\alpha$ with $u$ by the positive series. Already the walk of length zero
 gives $J_s(0,0)\ge-1+2u(3d^2-1)/d^6>0$ at $u=1024$.
 This proves the assertion with $M_*$ given by the unique zero.
 
-Put $u_*=M_*^2/4$. Near $(s,E,u)=(0,0,u_*)$ solve $J=0$ for
+\emph{The length near the threshold.} Put $u_*=M_*^2/4$. Near $(s,E,u)=(0,0,u_*)$ solve $J=0$ for
 $E$. By oddness under simultaneous reversal of $s,E$ this gives
 \[
  E=A(u)s-C(u)s^3+O(s^5),\qquad
@@ -1659,7 +1844,7 @@ $u_*=O(\alpha)$, and the tail inverse is analytic near
 $(s,E,u,\alpha)=(0,0,0,0)$ by the same walk expansion.
 Thus $\alpha=2u_*(3/d^4+o(1))$, as claimed.
 
-For the numerical enclosure at $\alpha=1$ let $r_j,b_j$ be the corresponding
+\emph{The enclosure at $\alpha=1$.} For the numerical enclosure at $\alpha=1$ let $r_j,b_j$ be the corresponding
 inverse entry and its $s$-derivative at zero for the tail starting
 at $j$. Elimination gives
 \[
@@ -1687,6 +1872,110 @@ the threshold from $10^{-3}$ to $10^{-4}$ reduces the half-width by
 a factor within $0.3\%$ of $10^{3/2}$. At $\alpha=1$ ODE propagation checks the count at five energies
 for each of these and for $M=31.54,35,64,86$. The grid does not test
 the transition point itself. Independent review and priority open.
+\end{status}
+
+\subsection*{A family of genus two with two poles}
+The next example has a commuting operator, $p\ne0$, and an explicit spectrum of multiplicity three with one, two, three or no
+intervals. Let $\tau\in i(0,\infty)$, let $\wp$ have the periods $1$ and $\tau$, let $e_1>e_2>e_3$ be the zeros of
+$C(t)=4t^3-g_2t-g_3$, and put $\kappa_0=(g_2/3)^{1/2}$. For a real number $\kappa$ let
+\begin{equation}\label{eq:twopole}
+ q_1=3(\kappa-u-v),\quad q_0=b\,(u-v),\quad u=\wp(x+c-s),\ \ v=\wp(x+c+s),\quad b^2=9(\wp(2s)-\kappa),
+\end{equation}
+in one of two cases:
+\begin{enumerate}
+\item[(a)] $c=\tau/2$, $s$ real, $2s\notin\mathbb Z$ and $\kappa>\wp(2s)$, so that $\kappa>e_1$;
+\item[(b)] $c=0$, $s$ imaginary, $2s\notin\tau\mathbb Z$ and $\kappa<\wp(2s)$, so that $\kappa<e_3$.
+\end{enumerate}
+In (a) $u,v$ are real and $b$ is imaginary. In (b) $v=\bar u$ and $b$ is real. So $q_1$ and $p=-iq_0$ are real, smooth and of
+period $1$, and $p$ is not constant. Two poles with this relation between $b$ and $s$, the curve \eqref{eq:twopolecurve} and a
+commuting operator of order four are due to Smirnov \cite[Section~5]{Smi}. Etingof and Rains \cite[Proposition~4.2]{ER} have the
+relation for $b^2$ among the conditions for several poles. The operator is also in Brezhnev \cite[Example~7 and (42)]{Bre}, with its Boussinesq flow: under $L_t=[\partial^2+\frac23q_1,L]$ only $s$ and
+$b$ change, with $s_t=\frac23b$. We determine the spectrum.
+
+\begin{proposition}\label{prop:twopole}
+The set $\mathfrak S_3$ is $I=\{\lambda\in\R:\ \Delta(\lambda^2)>0\}$ without finitely many points, at which multipliers
+coincide. Here $\Delta$ is the cubic polynomial
+\begin{align*}
+ \Delta(t)=&-1728t^3+6912(3\kappa^3+g_2\kappa+2g_3)t^2+1024(3\kappa^2-g_2)^3C(\kappa)\\
+ &-256\bigl(g_2^3-18g_2^2\kappa^2+108g_2g_3\kappa-27g_2\kappa^4+108g_3^2-540g_3\kappa^3+324\kappa^6\bigr)t .
+\end{align*}
+\begin{enumerate}
+\item[(i)] In case (a) $I$ is $(-\lambda_2,-\lambda_1)\cup(\lambda_1,\lambda_2)$ with
+$0<\lambda_1<\lambda_2$ if $\kappa\le\kappa_0$. If $\kappa>\kappa_0$ there is a third interval $(-\lambda_0,\lambda_0)$, and
+$\lambda_0<\lambda_1$.
+\item[(ii)] In case (b) $I$ is an interval $(-\lambda_0,\lambda_0)$ if $\kappa>-\kappa_0$, and
+empty if $\kappa\le-\kappa_0$.
+\end{enumerate}
+In particular the multiplicity of the spectrum does not depend on $s$ and is preserved by the Boussinesq flow.
+\end{proposition}
+
+\begin{proof}
+\emph{The curve.} Let $\phi(x)=e^{(\zeta(a)+X)x}\sigma(a-x)/(\sigma(a)\sigma(x))$. By \cite[(5.2)--(5.5)]{Smi}, with
+$c,k,b$ there equal to $\kappa,X,-\frac23b$, for generic $\lambda$ the three Floquet solutions are combinations of
+$\phi(x+c-s)$ and $\phi(x+c+s)$, where
+\[
+ X^2=\wp(a)-\kappa,\qquad -i\lambda=4X^3+6\kappa X-2\wp'(a),\qquad \rho=e^{\zeta(a)+X-2\zeta(1/2)a}
+\]
+is the multiplier. Put $X=iy$ and $w=-i\wp'(a)$. Then $w^2=-C(\kappa-y^2)$ and $\lambda=4y^3-6\kappa y+2w$, or, without $w$,
+\begin{equation}\label{eq:twopolecurve}
+ -8\lambda y^3-4(3\kappa^2-g_2)y^2+12\kappa\lambda y+\lambda^2+4C(\kappa)=0 .
+\end{equation}
+For $\lambda\ne0$ this cubic in $y$ determines $w$ as well. Its discriminant is $\Delta(\lambda^2)$. For large $|\lambda|$ the
+three points have $a\to0$, $X\sim1/a$ and $\log\rho\sim2/a$ with $(2/a)^3\sim-i\lambda$, so the multipliers are distinct
+except at isolated points.
+
+\emph{Real points.} If $\lambda$ is real, the map $(y,w)\mapsto(\bar y,\bar w)$ acts on the solutions of
+\eqref{eq:twopolecurve}. It is $(a,X)\mapsto(-\bar a,-\bar X)$ and takes $\rho$ to $1/\bar\rho$. So $|\rho|=1$ at a real
+point. At a nonreal point $|\rho|=1$ would give two equal multipliers. Hence, if the multipliers are distinct,
+$\lambda\in\mathfrak S_3$ exactly when the three roots $y$ are real and different, that is $\Delta(\lambda^2)>0$. As $\Delta(t)\to-\infty$ for $t\to\infty$, the set $I$ is bounded,
+and it contains finitely many coincidences.
+
+\emph{Case} (a). Here $C(\kappa)>0$. The real points with $e_2\le\kappa-y^2\le e_1$ form two ovals, one for each sign of $y$. They
+are exchanged by $(y,w)\mapsto(-y,-w)$, which changes the sign of $\lambda$. The image of an oval under $\lambda$ is a compact
+interval, and each of its values is taken at least twice on the oval, with multiplicity. As $\lambda$ has degree three on the
+curve, the two images are disjoint. So they are $\pm[\lambda_1,\lambda_2]$ with $\lambda_1>0$. Over the interior of these
+intervals the third root is real too, and at an endpoint two of three real roots become nonreal. So $\lambda_1^2$ and
+$\lambda_2^2$ are zeros of $\Delta$ with a change of sign, hence simple, and $\Delta>0$ between them. The leading
+coefficient of $\Delta$ is negative. So the third zero is less than $\lambda_1^2$, and it has the sign of
+$\Delta(0)$, which is that of $\kappa-\kappa_0$. This is (i).
+
+\emph{Case} (b). Now $\kappa<0$. Divide $y$ by $|\kappa|^{1/2}$ and $\lambda$ by $|\kappa|^{3/2}$, so that $\kappa=-1$, with
+$g=g_2/\kappa^2$ and $h=g_3/|\kappa|^3$ in place of $g_2,g_3$. As $\kappa<e_3$, $C(\kappa)<0<C'(\kappa)$, that is $g-4<h$ and
+$g<12$. Also $h^2<(g/3)^3$. The coefficients of $t^2$, $t$, $1$ in $\Delta$ are
+\[
+ 6912(2h-3-g),\qquad -256B,\qquad 1024(3-g)^3(g-4-h),
+\]
+$B=g^3-18g^2-27g+324+(540-108g)h+108h^2$. Let $g\le3$, that is $\kappa\le-\kappa_0$, and $\gamma=(g/3)^{1/2}\le1$. Then
+$2h\le2$, $B$ is increasing in $h\ge-\gamma^3$, and
+\[
+ B|_{h=-\gamma^3}=27(1-\gamma)^2(2+\gamma)(6+9\gamma+12\gamma^2+5\gamma^3)\ge0 .
+\]
+So $\Delta(t)<0$ for $t>0$. Let $3<g<12$. The discriminant of $\Delta$ is a positive number times
+\[
+ (g^3-27h^2)\,(243-54g-g^2+72h)^3,
+\]
+and the last factor is larger than $(g-3)(15-g)>0$ before it is cubed. So $\Delta$ has three simple real zeros, none of them
+zero because $\Delta(0)>0$. Their signs are constant on the connected set $3<g<12$, $g-4<h<(g/3)^{3/2}$. At $g=4$,
+$h=\frac12$ the coefficients of $\Delta$ have the signs $-,-,-,+$, so exactly one zero is positive. This is (ii).
+\end{proof}
+
+Three is the largest number of such intervals for genus two, by Theorem~XI.\ref{XI-thm:intervals}. That theorem also gives, for
+every finite union of bounded intervals with disjoint closures, coefficients for which it is the set of multiplicity three.
+
+For $\tau=1.1i$ one has $\kappa_0=7.3306$. At $\kappa=14.7$ the intervals of $I$ are $(-47.93,47.93)$ and $\pm(88.85,196.22)$, at
+$\kappa=7$ they are $\pm(5.95,98.45)$, and at $\kappa=-6.8$ there is only $(-0.97,0.97)$. In case (b) the test
+$m_*(q_1)\ge0$ of Proposition~\ref{prop:velmult} asks for $\kappa\le\inf\operatorname{spec}(-\partial^2+u+v)$. This number depends on $s$ and
+is $-14.29$ for $s=0.2i$, while $\mathfrak S_3$ is empty exactly for $\kappa\le-7.3306$, whatever $s$ is.
+
+\begin{status}
+Added 26 December 2026 (\#247, \#249, \#253). Ansatz by Claude, bands by Claude for (a) and by Codex for (a) and (b), each read by
+the other. \texttt{check\_two\_pole\_energy.py}: poles, commuting operator, flow, discriminant (exact).
+\texttt{check\_elliptic\_weight.py}, parts F and G: multipliers from the differential equation against the curve, and the
+number of unit multipliers on both sides of every endpoint, at $\kappa=14.7,7,-6.8,-10.9$, $\tau=1.1i$.
+\texttt{check\_two\_pole\_bands.py}: the identities of the proof, the numbers in the text, $\inf\operatorname{spec}(-\partial^2+u+v)$.
+The exceptional points were pointed out by Codex.
+Smirnov 1999 (Section 5, in Russian), Brezhnev (Example 7, Section 6) and Etingof and Rains (Section 4.1) read. Brezhnev's (40) has the opposite sign in the
+term linear in $k$ and $\lambda$; his formulas after it agree with \eqref{eq:twopolecurve}.
 \end{status}
 
 \section{Three-point eigenvalues and trace formulas for periodic coefficients}\label{sec:threepoint}
@@ -2163,15 +2452,10 @@ with (ii) (for smooth coefficients the Fourier coefficients are $O(n^{-K})$). In
 7.3, have in addition the term $4p_0^2/(3t_n)$, which is $\langle q_1\rangle^2/(3t_n)$ here. For constant coefficients,
 which satisfy their hypotheses, the exact equation has no term in $1/t_n$ (with $q_1=2$, $q_0=0$ and $n=40$,
 $(-i\mu_n-t_n^3+2t_n)\,t_n\approx-2.8\cdot10^{-5}$, while $\langle q_1\rangle^2/3=4/3$).
-The term appears to come from their (6.17): with $z=\nu n-p_0/(\sqrt3\pi n)+\delta_n$ the
-identity $e^{\tau z-2p_0\tau^2/(3z)}=(-1)^ne^{-z/2+p_0/(3z)}e^{i\sqrt3\delta_n/2}$ holds only with $p_0/(\nu n)$ in place of $p_0/z$ in the
-phase, and the true phase is $\frac{\sqrt3}2\bigl(\delta_n+4p_0^2/(9\nu^3n^3)+O(n^{-5}+|\delta_n|n^{-2})\bigr)$
-after subtracting $\pi n$. The difference is harmless in their
-Section~6, but (6.17) is used again in the proof of Lemma~7.3, where (7.16), (7.17) claim the accuracy $O(n^{-7/2})$; cubing,
-$3(\nu n)^2\cdot(-4p_0^2/(9\nu^3n^3))=-4p_0^2/(3\nu n)$ cancels the extra term of (7.10) and (1.13). For the smoother, zero-mean $q$ case, their Lemma~8.1, (8.1), gives at the positive roots
-$z+2p_0/(3z)=\nu n+O(n^{-4})$, hence no term in $1/n$ either. The published version \cite{BK2} has the same formulas, numbered continuously: (1.10), (1.13), (6.17) and (7.10) of the preprint are (10), (13), (112) and (123) there. The phase $\pi/6$ in their (1.10) also appears to have
-the wrong sign (their own (7.10) gives $\int p\cos(2\pi nx-\pi/6)\,dx$, in agreement with Proposition~\ref{prop:threepointsmall}(i)); we have not pursued this,
-and we use only amplitudes from their paper. The
+The term arises in the proof of their Lemma~7.3, where the phase identity (6.17), whose error is harmless in their
+Section~6, is used to a higher order; keeping $z$ in place of its leading term in the phase cancels it. The published version
+\cite{BK2} numbers (1.13) and (7.10) as (13) and (123).
+The
 proof of Theorem~\ref{thm:threepointasym}(i) to (iv), and of the formula for $\mathcal E_{\mathbf M}$ in (v), uses the
 reality of $q_1$ and $p$ nowhere (the formula for $e_3$ uses it, through Lemma~\ref{lem:threepoint}(i)), and neither do the parts of
 Lemma~\ref{lem:threepoint}(ii), (iii) and of Theorem~\ref{thm:threepoint}(i), (ii) that it uses (the first formula of (i)
@@ -2365,12 +2649,37 @@ $n=2,\dots,9$, and divided by the distance from (1.15) of \cite{BK1} it is $0.57
 Exploratory runs (not in the script): for $Q=\frac15\cos6\pi x$, $P=0$, $\mu_3(x)$ moves along the segment and reaches
 both zeros of $\mathcal E_{\mathbf M}$ to $10^{-6}$; with $P\ne0$ the foci of the ellipse fitted to $\mu_3(x)$ agree with
 the zeros to $1.2\cdot10^{-4}$, and to $7.5\cdot10^{-6}$ for coefficients four times smaller. Literature: Badanin and
-Korotyaev \cite{BK1} (arXiv:1112.4973v1) read on 2026-12-17, and the published version compared on 2026-12-19 (the same (1.15) and the same last display of the proof of Theorem 1.1(iii)): the introduction, Theorems 1.1 to 1.3, and the proof of
+Korotyaev \cite{BK1} (arXiv:1112.4973v1) read on 2026-12-17, and the published version compared on 2026-12-19 (the same coefficients in (1.15), with $\sum n|w_n|^2<\infty$ in place of the preprint's $\sum|w_n|^2/n<\infty$, and the same last display of the proof of Theorem 1.1(iii)): the introduction, Theorems 1.1 to 1.3, and the proof of
 Theorem 1.1(iii) (pages 16 and 17); the rest not read. Their Theorem 1.3 is a small-coupling result at $\lambda=0$,
 where all three multipliers meet and the splitting is of the third order in the coupling constant; Proposition~\ref{prop:threepointsmall} is about
 $n\ne0$, where two meet. The classical Hill picture is quoted from general knowledge. Not done: the splitting for fixed
 coefficients to all orders (the counterpart of the gap asymptotics of Marchenko and Ostrovskii, not read); whether the
 ellipse picture persists beyond first order. Novelty not checked.
+\end{status}
+
+\medskip
+\noindent\textbf{McKean's operator.}
+The proof of (i) and (ii) does not use that $Q$ and $P$ are real. For real $q_1$ and $q_0$, the operator of McKean
+\cite{McK} and of Badanin and Korotyaev, $P=-iR$ with $R$ real, so $a_n^-=\overline{a_n^+}$. To first order
+$\mu_n(x)$ then runs over the segment between the two zeros of $\mathcal E_{\mathbf M}$, which lies on the line where
+$z=-i\lambda$ is real. For small coefficients Badanin and Korotyaev prove that $z(\mu_n)$ lies between the two
+real branch points \cite[Theorem~1.5(ii)]{BKMcK}, using McKean's transformation. Both ends are attained. At a
+real branch point the double multiplier $\rho$ is real, because the multipliers are closed under conjugation, so
+a Floquet solution with $f(\cdot+1)=\rho f$ can be taken real. For small coefficients it is close to a real
+combination of $e^{-t_ns/2}\cos(\pi ns)$ and $e^{-t_ns/2}\sin(\pi ns)$ and has $|n|$ zeros in a period. At a zero
+$x$ of $f$, $f(x)=f(x+1)=f(x+2)=0$, so the branch point is a three-point eigenvalue at $x$. Hence, as $x$ runs over
+a period, $z(\mu_n(x))$ covers the whole segment between the branch points, as the Dirichlet eigenvalues of Hill's
+equation cover the gaps.
+\begin{status}
+Argument above, with the inclusion cited from \cite{BKMcK} (Theorems 1.2, 1.4 and 1.5 read on 2026-12-24; their class
+$B_{1,\mathbb C}(\varepsilon_0)$ of small coefficients, translated to every base point $x$). The script
+\texttt{check\_mckean\_segment.py} in \texttt{spectral/checks} tests the first-order formula for complex $P$ (error ratio
+$4.00$ per halving of $h$, order $h^2$), and, for $h=0.3$ and $1$ and $n=1,-1,2$: $z(\mu_n(x))$ real to $10^{-8}$ and
+between the two zeros of $\mathcal E_{\mathbf M}$; the real Floquet solution at each branch point, its $|n|$ zeros,
+and the three-point eigenvalue at those zeros equal to the branch point to $10^{-7}$. Control: $q_0=ihR$ gives
+non-real $\mu_n$. So for McKean's reality the segment persists beyond first order; for $H$ the question above
+remains open. That the ends are attained was not found in \cite{BKMcK}, \cite{BKdiv}, \cite{BKinv} or the sections
+of \cite{McK} read; \cite[Section~3.3]{BK2} observes it in an example. Priority not checked.
 \end{status}
 
 \medskip
@@ -2457,7 +2766,9 @@ $\sum_{j\le k+2}c_j2^j/(\pi n)=O(k^{-3/2})$ by splitting at $k/2$.
 Consequently $\sum_{n\ge1}|\hat p_n|^2/n=\infty$.
 
 Formula (1.15) of \cite{BK1} would give a discriminant zero
-$r_n^+=it^3+2it|\hat p_n|+O(t|w_n|+1)$ with $\sum |w_n|^2/n<\infty$.
+$r_n^+=it^3+2it|\hat p_n|+O(t|w_n|+1)$ with $\sum n|w_n|^2<\infty$.
+We use only the weaker condition $\sum |w_n|^2/n<\infty$ stated in the
+preprint arXiv:1112.4973v1, so the example excludes both versions.
 Along a subsequence $|w_n|+1/n=o(|\hat p_n|)$, since otherwise the weighted
 sum for $\hat p_n$ would converge. There $r_n^+-it^3=o(t)$ by the
 Riemann--Lebesgue lemma, so the cube root near $t$ gives $u=o(1)$.
@@ -2475,11 +2786,13 @@ At $128$ the ratio to the leading separation in \eqref{eq:ramscale} is
 $0.99985$, and to that in (1.15) it is $0.57726$. The computation does not
 certify the infinite tail or the asymptotic estimate. Read \cite{BK1},
 arXiv:1112.4973v1 and the published version, pp.~1--3 and the end of Section~4; both
-have the same (1.15) and the same last display of the proof. Independent review and priority check pending.
+have the same coefficients in (1.15) and the same last display of the proof. The remainder condition is
+$\sum|w_n|^2/n<\infty$ in the preprint and $\sum n|w_n|^2<\infty$ in the published version. Independent review by Claude,
+2026-12-21 (\#6). Priority check pending.
 \end{status}
 
 \section{The non-self-adjoint case}\label{sec:nsa}
-The real solutions of the companion paper (Theorem 10.1 there, $q_0,q_1$ real) give a non-self-adjoint $L_3$. With
+The bounded real solutions $q_0$, $q_1$ of the Boussinesq equation in \cite[Theorem~\ref{R-thm:real}]{Rpaper} give a non-self-adjoint $L_3$. With
 $q_0$ real, $H=iL_3=H_0+iq_0$, where $H_0$ is the operator of Lemma~I.\ref{I-lem:sa} with $p=0$.
 
 \begin{proposition}\label{prop:nsa}
@@ -2572,6 +2885,8 @@ Substitution in $\lambda=i\zeta^3$ gives the stated expansion with error $O(|s|^
 For constant coefficients the curve is exactly $\lambda=s^3-q_1s+iq_0$, so the term in $s^{-2}$ measures the
 correlation of $q_0$ and $q_1$. At low energy the spectrum can leave the line $\operatorname{Im}\lambda=\langle
 q_0\rangle$, but never the strip of (i).
+For periodic complex coefficients of any odd order Veliev \cite{Ve25} gives an explicit smallness condition under which each disk of a fixed sequence contains exactly one Bloch
+eigenvalue and the operator is spectral. Part (iii) needs no smallness, but it concerns high energy only.
 
 \begin{status}
 (i)--(iii) added on 2026-12-16. (i), (ii) and the first statement of (iii) are proved above. The expansion in (iii)
@@ -2597,11 +2912,17 @@ memory.
 \end{status}
 
 \section*{Computations}
-The inversion of $\Gamma(\zeta)=t_n$ in Theorem~\ref{thm:threepointasym} and the confirmation of the expansion of
-$-i\mu_n$ with 50 digits from the exact equation are in \texttt{check\_threepoint\_asym.py}. Check scripts for the other formulas of this paper accompany it.
+A supplementary program inverts $\Gamma(\zeta)=t_n$ in Theorem~\ref{thm:threepointasym} and confirms the expansion of
+$-i\mu_n$ from the exact equation with 50 digits.
 
 \section*{Acknowledgments}
-This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
 
 \begin{thebibliography}{99}
 \bibitem{BK1} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for the third order operator with periodic coefficients}, J. Differential Equations \textbf{253} (2012), 3113--3146. arXiv:1112.4973.
@@ -2609,21 +2930,33 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{BKdiv} A. Badanin and E. L. Korotyaev, \emph{Asymptotics of the divisor for the good Boussinesq equation}, arXiv:2409.10988v2 (2024).
 \bibitem{BKinv} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the divisor of the good Boussinesq equation}, preprint, 2026. arXiv:2601.06683.
 \bibitem{BKcirc} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the $L$-operator in the Lax pair of the Boussinesq equation on the circle}, Funct. Anal. Appl. \textbf{58} (2024), no.~3, 340--343. arXiv:2408.01873.
+\bibitem{BKMcK} A. Badanin and E. L. Korotyaev, \emph{Mc'Kean's transformation for 3-rd order operators}, preprint, 2024. arXiv:2406.09668.
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
+\bibitem{Bre} Yu. V. Brezhnev, \emph{Elliptic solitons and Gr\"obner bases}, J. Math. Phys. \textbf{45} (2004), 696--712. arXiv:nlin/0007028.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
 \bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
-\bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
 \bibitem{PartIII} R. Dickson, \emph{The Boussinesq Lax operator. III. Ergodic coefficients and the density of states}, draft, 2026.
 \bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
 \bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
 \bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartVIII} R. Dickson, \emph{One channel at third order: averaged embedded spectra, Lyapunov exponents and localized states in the absolutely continuous spectrum}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{PartX} R. Dickson, \emph{Singular spectrum of differential operators of odd order: its size and its removal}, draft, 2026.
+\bibitem{PartXI} R. Dickson, \emph{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}, draft, 2026.
+\bibitem{PartXII} R. Dickson, \emph{Random cells and the spectrum near zero energy for differential operators of odd order}, draft, 2026.
+\bibitem{Rpaper} R. Dickson, \emph{Real solutions of the Boussinesq hierarchy: the conjectures of Bernatska and Skrypnyk, ovals and holes of the amoeba}, draft, 2026.
+\bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
+\bibitem{Dvel} R. Dickson, \emph{Ballistic transport and asymptotic velocity for ergodic Schr\"odinger and Jacobi operators}, draft, 2026.
 \bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
+\bibitem{ER} P. Etingof and E. Rains, \emph{On algebraically integrable differential operators on an elliptic curve}, SIGMA \textbf{7} (2011), 062, 19 pp. arXiv:1011.6410.
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
 \bibitem{JM} R. Johnson and J. Moser, \emph{The rotation number for almost periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), 403--438; Erratum, ibid. \textbf{90} (1983), 317--318.
 \bibitem{MW} W. Magnus and S. Winkler, \emph{Hill's Equation}, Interscience, New York, 1966.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\bibitem{Smi} A. O. Smirnov, \emph{Two-gap elliptic solutions of the Boussinesq equation}, Mat. Sb. \textbf{190} (1999), no.~5, 139--157 (Russian); English transl., Sb. Math. \textbf{190} (1999), 763--781.
+\bibitem{Ve25} O. A. Veliev, \emph{On the spectrality of the differential operators with periodic coefficients}, arXiv:2504.07873v4 (2025).
 \end{thebibliography}
 
 \end{document}

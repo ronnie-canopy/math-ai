@@ -1,0 +1,79 @@
+% bsq_12_cells_zero_energy.tex Theorem 5.1 thm:odddyson
+Let $h\downarrow0$ and $\lambda=\log(1/h)$.
+\begin{enumerate}
+\item[(i)] For every even $m\ge2$
+\[
+ \nu((-h,h))=\frac{m(m+1)(m+2)}6\,\frac v{\lambda^2}+O\Bigl(\frac{\log\lambda}{\lambda^3}\Bigr),
+\]
+and all Lyapunov exponents of $H$ at zero vanish. For $m=1$ the same formula holds for $\nu_S$.
+\item[(ii)] In order three, that is $m=2$,
+\[
+ \nu((-h,h))\sim\frac{4v}{\lambda^2}\sim\nu_S((-\sqrt h,\sqrt h)),\qquad \operatorname{Re}w(ih)=\frac{4v}\lambda+O\Bigl(\frac{\log\lambda}{\lambda^2}\Bigr).
+\]
+\item[(iii)] If $\beta(1-s)=\beta(s)$, there are $a<0<b$ such that $T(a)$ is hyperbolic with eigenvalues $e^{\pm\kappa}$, $\kappa>0$, and $T(b)$ exchanges its eigenlines. For the laws
+$P\delta_a+(1-P)\delta_b$, $0<P<1$, one has $v=\kappa^2P/(1-P)$.
+\end{enumerate}
+
+(i) We write the proof for $H$. For $m=1$ use $S=-L_2$ with columns $y_1,y_2$ and weights $1,-1$. There is no zero weight, and the leading coefficient has modulus one as before.
+
+\emph{The walk.} Put the origin at the start of a cell and let $y_1,y_2$ be the solutions of $y_{xx}+Qy=0$ whose jets at zero are the two basis vectors. Follow the line of $y_1$: let $s_i=\pm1$ tell whether it is the first or the second line after $i$ cells, $s_0=1$, and let $X_i$ be the logarithm of the amplitude, $X_0=0$. Then $s_i=(-1)^{F_i}s_{i-1}$ and
+$X_i=X_{i-1}+s_{i-1}Y_i$. For $Z_i=X_i+\frac12\bar Y(s_i-1)$ this gives
+\[
+ Z_i-Z_{i-1}=s_{i-1}(Y_i-F_i\bar Y).
+\]
+So $Z$ is a martingale with bounded steps whose conditional variance is $v$, and $Z-X$ is bounded. On cell $i$ the jets of $y_1$ and $y_2$ are $O(e^{Z_i})$ and $O(e^{-Z_i})$, as the determinant is one. Index the products $u_p=y_1^{(m+p)/2}y_2^{(m-p)/2}$ by $p=m,m-2,\dots,-m$ and let $V$ be the matrix with the jets of the $u_p$ as columns. By the jet change after \eqref{eq:sympower}
+$V$ is on cell $i$ the product of a matrix that is bounded with its inverse and $\operatorname{diag}(e^{pZ_i})$. By observability on unit intervals
+\begin{equation}\label{eq:dysonobs}
+ \int_i^{i+1}\Bigl|\sum_pb_pu_p\Bigr|^2dx\ge c\sum_p|b_p|^2e^{2pZ_i} .
+\end{equation}
+As $Z_i/i\to0$ almost surely, all exponents at zero vanish. Let $N=\lceil\lambda^3\rceil$ and $\Pi_h=\mathbf 1_{(-h,h)}(H)$. By invariance under shifts by cells
+$\mathbb E\operatorname{tr}\bigl(\mathbf 1_{[0,N]}\Pi_h\mathbf 1_{[0,N]}\bigr)=N\nu((-h,h))$.
+
+\emph{Counting peaks.} Let $a\ge1$. Wait until $Z$ has risen by at least $a$ above its running minimum, then until it has fallen by at least $a$ below its maximum since that time, and so on in turn. Let $K$ be the number of these times up to $N$. We claim
+\begin{equation}\label{eq:dysoncount}
+ \mathbb EK=\frac{vN}{a^2}+O\Bigl(\frac N{a^3}+1\Bigr).
+\end{equation}
+Let $D\ge0$ be the current rise or fall, starting with $0$, and let $U$ be its value after the next step before any correction. If $U<0$ the extremum moves, and if $U\ge a$ the search turns; in both cases $D$ restarts at $0$. Let $R_1$, $R_2$ be the sums of $|U|$, $U^2$ over the steps up to $N$ with $U<0$ and $T_1$, $T_2$ those over the steps with $U\ge a$. The signs
+of the steps are predictable, so
+\[
+ \mathbb ER_1=\mathbb E(D_N+T_1),\qquad Nv=\mathbb E(D_N^2+R_2+T_2).
+\]
+Since $R_2\le CR_1$, $T_1\le(a+C)K$ and $a^2K\le T_2\le(a+C)^2K$, \eqref{eq:dysoncount} follows.
+
+Record the minimum before each time of the first kind and the maximum before each time of the second kind. They alternate. Call the interval between two successive recorded minima a \emph{basin} and the recorded maximum in it its \emph{peak}. The peak lies at least $a$ above both ends. From left to right, $Z$ falls by less than $a$ between any two points to the left of the peak, and
+rises by less than $a$ between any two points to its right. Indeed before the rise is noticed $Z$ stays within $a$ above the left end, and from then to the peak it stays within $a$ below its running maximum; the right side is similar. The basins cover $[0,N]$ up to two pieces at the ends. On the first piece $Z$ rises by less than $a$ between any two points, and
+the last one becomes part of a basin if $Z$ is continued after $N$ by the values $M,-M,M$ with $M$ large. Take $0$ as the peak of the first piece and $N$ as that of the last one if its peak lies beyond $N$. So $[0,N]$ is covered by $\frac12K+O(1)$ pieces, and $\frac12K+O(1)$ complete basins lie in it.
+
+\emph{Upper bound.} For $p\ne0$ divide $[0,N]$ in this way for the walk $\operatorname{sgn}(p)Z$ and the height $a_p=(\lambda-6\log\lambda)/|p|$, separately for each $p$. Let $g$ be in the range of $\Pi_h$ and $f=Hg$. Write the jet of $g$ on $[0,N]$ as $Vc$. Then $|c_p'|\le Ce^{-pZ}|f|$. On each piece for $p$ integrate $c_p$ from the
+peak, and integrate $c_0$ from $0$. So $g=g_0+\mathcal Kf$ on $[0,N]$, where $g_0$ is a combination of the $u_p$ restricted to the pieces for $p$. If $t$ lies between the peak and $x$, then $p(Z(x)-Z(t))<|p|a_p$ by the two properties of a basin, with $Z(x)=Z_i$ on cell $i$. So the kernel of $\mathcal K$ is at most
+$Ce^{\lambda-6\log\lambda}=Ch^{-1}\lambda^{-6}$. Let $P$ project $L^2(0,N)$ onto the span of the restricted columns. Then
+\[
+ \operatorname{tr}\bigl(\mathbf 1_{[0,N]}\Pi_h\mathbf 1_{[0,N]}\bigr)=\|\mathbf 1_{[0,N]}\Pi_h\|_{HS}^2\le\operatorname{rank}P+\|(1-P)\mathcal K\,\mathbf 1_{[0,N]}H\Pi_h\|_{HS}^2\le\operatorname{rank}P+CN^2\lambda^{-12}.
+\]
+The rank is at most the number of pieces for all $p\neq0$, plus one. Taking the expectation, dividing by $N$ and using \eqref{eq:dysoncount} we get
+\[
+ \nu((-h,h))\le\sum_{p\ne0}\frac v{2a_p^2}+O(\lambda^{-3})=\frac v{\lambda^2}\sum_{p>0}p^2+O\Bigl(\frac{\log\lambda}{\lambda^3}\Bigr).
+\]
+
+\emph{Lower bound.} Now take $a_p=(\lambda+6\log\lambda)/|p|$ for $p\ne0$ and only the complete basins. For a basin $[l,r]$ for $p$ with peak $i$ let $w=e^{-pZ_i}u_p\mathbf 1_{[l,r]}$. For a combination $g=\sum_kb_kw_k$ of all these functions, for all $p$, \eqref{eq:dysonobs} on each cell gives $\|g\|^2\ge c\sum|b_k|^2$: basins for the same $p$ do not overlap, and each function is counted
+with the factor one on the cell next to its peak. Now smooth the cutoffs within the first and the last cell of each basin. There the jets of $w$ are $O(e^{-|p|a_p})=O(h\lambda^{-6})$. So the change of $g$ and, after smoothing, $Hg$ are bounded in norm by $Ch\lambda^{-6}(\sum|b_k|^2)^{1/2}$, since at most one basin per nonzero weight contributes at a point, hence at most $m+1$ functions. Hence the smoothed functions are independent and
+$\|Hg\|\le Ch\lambda^{-6}\|g\|$ on their span, which lies in $L^2(0,N)$. By the spectral theorem $\|(1-\Pi_h)g\|\le C\lambda^{-6}\|g\|$ there. So an orthonormal basis of the span shows that the trace is at least $(1-C\lambda^{-12})$ times the number of basins. Expectation, division by $N$ and \eqref{eq:dysoncount} give the lower bound.
+
+(ii) Let $m=2$ and $N(t)=\nu((-t,t))$. As $\gamma(0)=0$, Proposition~III.\ref{III-prop:thouless} gives
+\[
+ \operatorname{Re}w(ih)=\frac12\int_\R\log\Bigl(1+\frac{h^2}{t^2}\Bigr)d\nu(t)=\int_0^\infty\frac{h^2}{t^2+h^2}\,N(t)\,\frac{dt}t .
+\]
+By (i) $N(t)=O(\log^{-2}(1/t))$ for small $t$, and the integrand differs from $\mathbf 1_{(0,h)}(t)N(t)/t$ by at most $N(t)\min(t^2/h^2,h^2/t^2)/t$. Up to $\sqrt h$ the error integrates to $O(\lambda^{-2})$ since $N(t)\le N(\sqrt h)=O(\lambda^{-2})$ and the minimum has bounded integral against $dt/t$. From $\sqrt h$ to $1$ the error is $O(h)$ after integration, and above $1$ it is $O(h^2)$ by finiteness of the integral at $h=1$. Thus
+\[
+ \operatorname{Re}w(ih)=\int_\lambda^\infty N(e^{-x})\,dx+O(\lambda^{-2})
+ =\frac{4v}{\lambda}+O\Bigl(\frac{\log\lambda}{\lambda^2}\Bigr).
+\]
+For $\nu_S$ at radius $\sqrt h$, (i) gives $v/(\lambda/2)^2$ to leading order.
+
+(iii) Let $[s_0,1-s_0]$ be the smallest interval that contains the support of $\beta$. By symmetry $T(c)_{11}=T(c)_{22}$ for all $c$.
+
+Let $b$ be the first positive amplitude with $T(b)_{11}=0$, and let $\theta$ and $-t$ be the diagonal and the lower left entry of the transfer over $[s_0,1-s_0]$ for the amplitude $b$, so that $T(b)_{11}=\theta-s_0t$. The solution with data $(1,0)$ at $s_0$ is concave while it is
+positive, and by Sturm comparison it has a zero at $1-s_0$ for some amplitude, where $T_{11}<0$. So $b$ exists, $0<\theta<1$, and $0<t=\theta/s_0<1/s_0$. Since $T(b)$ has trace zero and $\det T(b)=1$, $T(b)_{21}=-t$ and $T(b)_{12}=1/t$, so $T(b)$ exchanges the lines of $(1,t)$ and $(1,-t)$.
+
+For $a<0$ the eigenlines of $T(a)$ are spanned by $(1,\pm \mu(a))$, $\mu(a)=(T(a)_{21}/T(a)_{12})^{1/2}$, a continuous function that tends to $0$ as $a\uparrow0$. As $a\to-\infty$ comparison on intervals close to $1-s_0$ where $\beta$ is bounded below shows that the logarithmic derivative of the expanding
+solution at $1-s_0$ tends to infinity. After the free piece of length $s_0$ this gives $\mu(a)\to1/s_0$. So $\mu(a)=t$ for some $a<0$. With $e_1=(1,t)^t/\sqrt{2t}$ and $e_2=-T(b)e_1$ the determinant is one and $Y=\kappa$ for $a$ and $Y=0$ for $b$, which gives $v$. Another scaling of the basis adds a constant multiple of $F$ to $Y$ and does not change $v$.

@@ -6,6 +6,8 @@ I read the five incoming proofs in `76eaedc7`. I wrote the replacement proof of 
 
 ## What the new estimate says
 
+*27 December 2026: the first estimate is now $N\le2+4.3\,aM$ with $M=\max(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3})$ (#315, #317). The text below describes the version of 19 December.*
+
 Write $2a$ for the support length and $M=\max(\|q_1\|_\infty^{1/2},(\|q_{1,x}\|_\infty+\|p\|_\infty)^{1/3})$. The old estimate was $N\le2.80+14.3\,aM$. The construction cost $aM\le CN\log(N+1)$ for at least $N$ eigenvalues. The proposed revision gives
 
 $$

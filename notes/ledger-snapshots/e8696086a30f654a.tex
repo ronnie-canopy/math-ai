@@ -1,0 +1,78 @@
+% bsq_6_ballistic_transport.tex Theorem 9.9 thm:continuumcuts
+Let $H_\omega$ be a line family as in Theorem~\ref{thm:hulltransport} with purely absolutely continuous spectrum in an open interval $I$ at every phase, and
+$P_\omega=\mathbf 1_I(H_\omega)$. Suppose the common spectrum has open gaps accumulating inside $I$ or
+escaping to $+\infty$ in $I$. This includes any infinite family of gaps when $I=\R$.
+Accumulation from within $I$ at a finite endpoint $e$ also suffices if no phase has an eigenfunction
+in $D(X)$ at $e$, or if $\int_{Z\cap(e-1,e+1)}|E-e|^{-1}\,dE=\infty$.
+On $\mathcal D_\omega=H^1\cap P_\omega L^2$ with the $H^1$ norm put $Y_\omega(t)=\int_0^t U_s^*AU_s\,ds-t\mathcal V_\omega$. Then
+\[
+ \lim_{T\to\infty}\inf_{\omega\in\Omega,\ s\in\R}
+ \frac1T\int_s^{s+T}\|Y_\omega(t)\|_{\mathcal D_\omega\to L^2}\,dt=+\infty .
+\]
+
+Let $J$ be a nonempty bounded spectral piece in $I$ cut out by gaps, $\Delta$ its distance to the rest,
+$P=\mathbf1_J(H)$ and $B=(1+\sup_\omega\|V_\omega\|_\infty+\sup J)^{1/2}$. Then $\|Pf\|_{H^1}\le B\|f\|$ by the energy form.
+Conjugating $H$ by $e^{iuX}$ shifts momentum by a constant, giving a polynomial from $H^2$ to $L^2$.
+Hence the conjugated Riesz projection is norm differentiable by the resolvent formula. In particular $P$ preserves $D(X)$
+(by differentiating on that domain) and $C=(1-P)XP$ extends boundedly with $\|C\|=\|[X,P]\|$.
+
+The position identity on $PD(X)$ and commutation of $\mathcal V$ with $P$ give \eqref{eq:cuterror} also here.
+Indeed the upper block integral there still converges by the gap, and testing against vectors in the domain of
+the upper restriction justifies both differentiations in the weak sense. Thus
+\[
+ B\left\langle\|Y(t)\|_{\mathcal D_\omega\to L^2}\right\rangle_{s,T}
+ \ge \left(1-\frac{2\sqrt2}{T\Delta}\right)\|C\|.
+\]
+It suffices to make $\|C\|/B$ arbitrarily large uniformly in phase, fixing the cut before taking $T$ large.
+
+\emph{Gaps accumulating at finite energy $e$.}
+Take nonempty pieces $J\subset I$ between pairs of these gaps with $J\subset[e-r,e+r]$, $r\downarrow0$.
+The self-adjoint operator $X-C-C^*$ on $D(X)$ reduces $P$. Thus there are unit vectors
+$f\in PD(X)$ with $\|(X-b)f\|\le\|C\|+\epsilon$ for some real $b$, by taking approximate eigenvectors
+of its restriction at any spectral point $b$.
+
+If $\|C\|$ stays bounded along a sequence of cuts and phases, translate such vectors by their centers $b$
+and pass to convergent translated phases. The vectors are bounded in $H^2$ by the energy cutoff and tight
+by their second moments. Local compactness gives a subsequence converging strongly in $L^2$ to a unit vector
+in $D(X)$. Since $\|(H-e)f\|\le r$ before translation and the translated potentials converge locally uniformly,
+the limit is an eigenfunction at $e$. This is impossible inside $I$ and also under the stated endpoint exclusion.
+
+For a quantitative estimate let $g(z)=G_\omega(x,x;z)$ and $M_e=\sup_{\omega,x}|g(e+i)|<\infty$
+by phase continuity at nonreal energy and translation. Write $a_J$ for the supremum of $|f(x)|^2$ over phases,
+points and unit vectors in $\operatorname{ran}P$. For $0<r<1$,
+\[
+ \frac{1}{\sqrt{12}\,\|C\|}\le a_J\le 2M_e\exp\left(-\frac12\int_{Z-e}
+ |u|\left(\frac1{u^2+r^2}-\frac1{u^2+1}\right)\,du\right).
+\]
+Indeed the least second moment about $b$ for a probability density bounded by $a_J$ is $1/(12a_J^2)$,
+by filling the centered interval of length $1/a_J$. Apply this to the approximate eigenvectors above.
+For the other bound the squared norm of point evaluation on $\operatorname{ran}P$ is the diagonal spectral
+mass of $J$, at most $2r\operatorname{Im}g(e+ir)$ by the Poisson kernel.
+As in the atom criterion of Poltoratski and Remling \cite[Theorem~1.2 and Lemma~2.4]{PR08},
+$\xi=\arg g(\cdot+i0)/\pi$ lies in $[0,1]$ and equals $1/2$ almost everywhere on $Z$ by reflectionlessness.
+The exponential Herglotz representation gives
+\[
+ \log\frac{|g(e+ir)|}{|g(e+i)|}
+ =\int_\R \xi(e+u)\,u\left(\frac1{u^2+r^2}-\frac1{u^2+1}\right)\,du .
+\]
+The maximum without the constraint on $Z$ is $\log(1/r)$, attained for $\xi(e+u)=\mathbf1_{u>0}$.
+Fixing $\xi=1/2$ on $Z$ costs half the absolute kernel integral there, as claimed.
+Thus the logarithmic divergence in the statement suffices by monotone convergence.
+
+\emph{Gaps escaping to infinity.}
+Fix $a$ in a gap in $I$ and cut out the spectrum between $a$ and a higher gap point $k^2\in I$. Fix $\eta>0$.
+Approximate $V_\omega$ within $\eta/16$ uniformly by real smooth $p$ with $p,p'$ bounded uniformly in phase
+by mollification, using uniform continuity of the sampling along the compact flow.
+For a unit $\chi\in C_c^\infty(\R)$ take $L=k^2$ and $f_\pm(x)=L^{-1/2}\chi(x/L)e^{i\theta_\pm(x)}$
+with $\theta_\pm(0)=0$ and $\theta_\pm'=k+(\pm\eta-p)/(2k)$. For large $k$,
+\[
+ \|(H-k^2\mp\eta)f_\pm\|
+ \le\frac{\eta}{16}+\frac{(\eta+\|p\|_\infty)^2}{4k^2}
+ +\frac{\|p'\|_\infty}{2k}+O_\chi(k/L+L^{-2})\le\frac\eta4 .
+\]
+Since $k^2-\eta-a>\eta$ eventually, $\|Pf_+\|,\|(1-P)f_-\|\le1/4$. Since $f_+=e^{i\eta X/k}f_-$,
+\[
+ \frac78\le\|Pf_-\|^2-\|Pf_+\|^2
+ \le\|P-e^{-i\eta X/k}Pe^{i\eta X/k}\|\le\frac\eta k\|C\|.
+\]
+Now $B\le k+O(k^{-1})$ and $\eta$ was arbitrary.

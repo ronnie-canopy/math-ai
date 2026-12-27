@@ -1,0 +1,70 @@
+% bsq_12_cells_zero_energy.tex Theorem 5.1 thm:dyson
+Let $p=0$ and $q_1=a\beta$ on each cell as in Theorem~\ref{thm:zerotail}, with any compactly supported law of the independent amplitudes. Suppose that every $T(a)$,
+$a$ in the support of the law, permutes two fixed lines. Choose a basis of determinant one along them. Let $F=1$ if $T(a)$ exchanges the lines and $F=0$ otherwise, and let
+$e^{Y}$ be the modulus of the nonzero entry in the first column of $T(a)$. Suppose
+\[
+ \mathbf p=\mathbb P(F=1)>0,\qquad \bar Y=\mathbb EY/\mathbf p,\qquad v=\mathbb E(Y-F\,\bar Y)^2>0 .
+\]
+\begin{enumerate}
+\item[(i)] As $h\downarrow0$, with $\lambda=\log(1/h)$,
+\[
+ \nu((-h,h))=\frac{4v}{\lambda^2}+O(\lambda^{-5/2}),\qquad \nu_S((-h,h))=\frac{v}{\lambda^2}+O(\lambda^{-5/2}),\qquad \operatorname{Re}w(ih)=\frac{4v}\lambda+O(\lambda^{-2}).
+\]
+In particular $\gamma(0)=0$ and $\nu((-h,h))\sim\nu_S((-\sqrt h,\sqrt h))$.
+\item[(ii)] If $\beta(1-s)=\beta(s)$, there are $a<0<b$ such that $T(a)$ is hyperbolic with eigenvalues $e^{\pm\kappa}$, $\kappa>0$, and $T(b)$ exchanges its eigenlines. For the laws
+$P\delta_a+(1-P)\delta_b$, $0<P<1$, one has $v=\kappa^2P/(1-P)$.
+\end{enumerate}
+
+(i) Put $j=1$ for $S$ and $j=2$ for $H$. All constants are uniform over the cells.
+
+\emph{Two coordinates that only grow.} Let $x=0$ be the start of a cell and let $(u_1,u_2)$ be the solutions of $S_\omega u=0$ whose data at $0$ are the basis vectors. Let $U$ be their
+fundamental matrix and $\varpi=U^{-1}(0,1)^T=(-u_2,u_1)^T$.
+
+For $j=1$ let $y$ be the solution of $(S_\omega+ih)y=0$ that decays on the left, and $(y,y_x)^T=Uz$. Then $z_x=ihy\varpi$. With $\mathcal J=\operatorname{Im}(\bar yy_x)=\operatorname{Im}(\bar z_1z_2)=h\int_{-\infty}^x|y|^2>0$ this gives
+\[
+ (|z_1|^2)_x=2hu_2^2\mathcal J,\qquad(|z_2|^2)_x=2hu_1^2\mathcal J .
+\]
+For $j=2$ let $g$ be the left solution of $L_3g=hg$ with the matrix $X=UZU^T$ from the proof of Theorem~\ref{thm:zerodisorder}(ii). Then $Z_x=\frac h2g\,\varpi\varpi^T$. Put $D_i=|z_i|$ or $D_i=Z_{ii}$. In both cases $D_1$ and $D_2$ do not decrease on
+the cell, and they increase by at most $Ch\max(D_1,D_2)$.
+The bound $\sigma\ge c\sqrt h(1+r^2+\sigma^2)$ in the proof of Theorem~\ref{thm:zerodisorder}(i) says $\det Z\ge ch(\operatorname{tr}Z)^2$, and in the same way $\mathcal J\ge ch|z|^2$. So $\min(D_1,D_2)\ge ch\max(D_1,D_2)$.
+
+\emph{The walk.} At the start of the cell let $R=\log(D_1/D_2)$. Let $l_i\ge0$ be the increase of $\log D_i$ on the cell in these coordinates, $s=l_1+l_2$ and $e=l_1-l_2$. The larger coordinate
+contributes $O(h)$ to $s$. Hence
+\begin{equation}\label{eq:dysonsteps}
+ |R|\le\lambda+C,\qquad 0\le s\le Ce^{|R|-\lambda},\qquad |e|\le s,\qquad Re=-|R|s+O(\lambda h).
+\end{equation}
+At the end of the cell $T(a)$ acts on the two coordinates. It multiplies them by $e^{jY}$ and $e^{-jY}$, and exchanges them if $F=1$. So the next value of $R$ is $R'=(-1)^F(R+2jY+e)$. For $W=R+j\bar Y$ and $\xi=2j(Y-F\bar Y)$ this is
+\[
+ W'=(-1)^F(W+\xi+e),\qquad\mathbb E\xi=0,\qquad\mathbb E\xi^2=4j^2v .
+\]
+The variable $\xi$ is independent of $W$, which depends only on the cells to the left, and the law of $W$ at the starts of cells is stationary. So $\mathbb EW'^2=\mathbb EW^2$, and by \eqref{eq:dysonsteps}
+\begin{equation}\label{eq:dysonsquare}
+ 2\,\mathbb E(|R|s)=4j^2v+O(\mathbb Es+\lambda h).
+\end{equation}
+
+\emph{The logarithm.} Let $0<\alpha<1$ and $f(w)=e^{-\alpha\lambda}\cosh(\alpha w)$. By strict convexity $\mathbb Ee^{\pm\alpha\xi}\ge1+\eta$ with $\eta>0$, so $\mathbb Ef(W+\xi)\ge(1+\eta)\mathbb Ef(W)$. Since $f$ is even with bounded derivative for $|w|\le\lambda+C$,
+stationarity gives $\eta\,\mathbb Ef(W)\le C\,\mathbb Es$. Hence $\mathbb Ee^{\alpha(|R|-\lambda)}\le C\,\mathbb Es$. By \eqref{eq:dysonsteps} this bounds $\mathbb E\bigl|\lambda-|R|\bigr|s$ and $\lambda h=O(e^{-\alpha\lambda})$. So \eqref{eq:dysonsquare} becomes
+$\lambda\,\mathbb Es=2j^2v+O(\mathbb Es)$, and
+\[
+ \mathbb Es=\frac{2j^2v}\lambda+O(\lambda^{-2}).
+\]
+The action of $T(a)$ preserves $D_1D_2$. For fixed $h$ the function $\frac12\log(D_1D_2)$ differs from $\log|y|$ or $\log g$ by a bounded stationary function. So $\frac12\mathbb Es$ is the growth rate $G_j(h)$ per unit length, $G_1(h)=\Gamma[h]$ and $G_2(h)=\operatorname{Re}w(ih)$, in the notation of the proof of
+Theorem~\ref{thm:zerodisorder}(i). This is the last formula in (i). Since $G_1\to0$, $\Gamma_0=0$, and since $G_2\to0$, $\gamma(0)=0$ by Proposition~III.\ref{III-prop:thouless}.
+
+\emph{From the rate to the mass.} Let $N_1(t)=\nu_S((-t,t))$ and $N_2(t)=\nu((-t,t))$. By the two formulas with logarithms in the same proof
+\[
+ G_j(h)=\int_0^\infty\frac{h^2}{t^2+h^2}\,N_j(t)\,\frac{dt}t .
+\]
+The part over $[h^2,h]$ is at least $\frac12\lambda N_j(h^2)$, so $N_j(t)=O(\log^{-2}(1/t))$. The integrand differs from $\mathbf 1_{(0,h)}(t)N_j(t)/t$ by at most $N_j(t)\min(t^2/h^2,h^2/t^2)/t$, so
+\[
+ M(\lambda)=\int_\lambda^\infty N_j(e^{-x})\,dx=\frac{j^2v}\lambda+O(\lambda^{-2}).
+\]
+As $N_j$ is increasing, $N_j(e^{-\lambda})$ lies between $(M(\lambda)-M(\lambda+\tau))/\tau$ and $(M(\lambda-\tau)-M(\lambda))/\tau$. With $\tau=\sqrt\lambda$ both are $j^2v\lambda^{-2}+O(\lambda^{-5/2})$.
+
+(ii) Let $[s_0,1-s_0]$ be the smallest interval that contains the support of $\beta$. By symmetry $T(c)_{11}=T(c)_{22}$ for all $c$.
+
+Let $b$ be the first positive amplitude with $T(b)_{11}=0$, and let $\theta$ and $-t$ be the diagonal and the lower left entry of the transfer over $[s_0,1-s_0]$ for the amplitude $b$, so that $T(b)_{11}=\theta-s_0t$. The solution with data $(1,0)$ at $s_0$ is concave while it is
+positive, and by Sturm comparison it has a zero at $1-s_0$ for some amplitude, where $T_{11}<0$. So $b$ exists, $0<\theta<1$, and $0<t=\theta/s_0<1/s_0$. Since $T(b)$ has trace zero and $\det T(b)=1$, $T(b)_{21}=-t$ and $T(b)_{12}=1/t$, so $T(b)$ exchanges the lines of $(1,t)$ and $(1,-t)$.
+
+For $a<0$ the eigenlines of $T(a)$ are spanned by $(1,\pm m(a))$, $m(a)=(T(a)_{21}/T(a)_{12})^{1/2}$, a continuous function that tends to $0$ as $a\uparrow0$. As $a\to-\infty$ comparison on intervals close to $1-s_0$ where $\beta$ is bounded below shows that the logarithmic derivative of the expanding
+solution at $1-s_0$ tends to infinity. After the free piece of length $s_0$ this gives $m(a)\to1/s_0$. So $m(a)=t$ for some $a<0$. With $e_1=(1,t)^t/\sqrt{2t}$ and $e_2=-T(b)e_1$ the determinant is one and $Y=\kappa$ for $a$ and $Y=0$ for $b$, which gives $v$. Another scaling of the basis adds a constant multiple of $F$ to $Y$ and does not change $v$.

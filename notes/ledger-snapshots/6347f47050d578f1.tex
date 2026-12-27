@@ -1,0 +1,73 @@
+% bsq_8_one_channel.tex Corollary 4.3 cor:gasunitary
+For every phase and grid shift of the families constructed in
+Theorems~\ref{thm:solitondensity}, \ref{thm:solitonmeasure}
+and~\ref{thm:dyadicgas}, one has the unitary equivalence
+\[
+ H\simeq i\partial^3\ \oplus\ \operatorname{diag}(E_j)_{j\in\mathbb Z}
+ \quad\text{on } L^2(\R)\oplus\ell^2(\mathbb Z).
+\]
+The absolutely continuous spectrum is simple on $\R$, the listed simple
+eigenvalues exhaust the point spectrum, and there is no singular
+continuous spectrum, even when the averaged measure has such a part.
+
+For finitely many inserted eigenvalues double commutation gives the equivalence explicitly. In the limit no mass is lost, since the eigenfunctions have uniform exponential tails. Nothing is missing from the
+range either, since the wave at a nonzero energy carries flux and cannot vanish.
+
+\emph{Finitely many eigenvalues.} It suffices to take grid shift zero. We pass to the limit in the spectral
+measures of arbitrary compactly supported $g\in L^2$, retaining the
+phase of the wave across different cells. For a finite interval $J$ put
+$\phi_{J,j}=h_j/\sqrt{c_j}$ and
+$\Psi_J(x,k)=\psi_J(x,k)/R_{J,0}(k)$ for real $k$, with the reference
+product of the proof of Theorem~\ref{thm:solitonslopes}. The spectral
+measure of $g$ is
+\[
+ (k\mapsto k^3)_*\left(
+ \left|\int_\R\overline{\Psi_J(x,k)}g(x)\,dx\right|^2\frac{dk}{2\pi}
+ \right)
+ +\sum_{j\in J}\left|\int_\R\overline{\phi_{J,j}(x)}g(x)\,dx\right|^2
+ \delta_{E_j}.
+\]
+Indeed, Propositions~V.\ref{V-prop:insert} and~V.\ref{V-prop:nsolitons}
+insert one normalized eigenfunction at a time. At each insertion
+the wave transforms by the same isometry as a Fourier packet, since
+$X(x)=\int_x^\infty\bar f(t)\psi^\circ(t,k)\,dt$ in the latter proof.
+For a smooth compactly supported packet in $k$ the interchange of
+integrals follows from exponential decay of the finite seed at
+$+\infty$ and $|\psi^\circ|\le1$ by \eqref{eq:gasmeasure}.
+This identifies the continuous transform by duality. The reference
+is unimodular and independent of $x$.
+
+\emph{The limit.} As $J$ exhausts the integers, $\Psi_J$ converges locally smoothly in
+$x$ for each real $k$ to a wave $\Psi$. Indeed on cell $n$ the ratio
+$R_{J,n}/R_{J,0}$ stabilizes and the normalized columns converge as in
+Theorem~\ref{thm:solitonslopes}. In particular $|\Psi_J|\le1$ and the
+limiting flux is $-3k^2$. For each fixed $j$ the eigenfunctions are
+bounded in $W^{3,2}$ by the equation and interpolation, and their
+squared moduli have uniformly summable exponential tails in cell
+distance from $j$. Compactness on bounded intervals and diagonal
+extraction therefore give a common subsequence with strong $L^2$
+limits $\phi_j$ of norm one. For $g$ supported in a compact interval
+$I$ the squared overlaps are bounded by
+$\|g\|^2\int_I m_j(x)\,dx$, summable uniformly by the same cell estimate.
+
+Local convergence of the coefficients gives strong resolvent convergence
+by testing on the common core $C_c^\infty(\R)$. Testing the measures
+against continuous functions of compact support now gives the displayed
+formula for $H$ with $\Psi,\phi_j$ and all integer indices, by dominated
+convergence. Taking total masses, the two transforms together extend to
+an isometry into $L^2(dk/(2\pi))\oplus\ell^2(\mathbb Z)$.
+
+\emph{The transform is onto.} This isometry is onto. For each Borel set the measure
+identity and polarization give the spectral projection of $H$ as the
+compression of the corresponding multiplication projection. Since the
+compression is a projection, the projected vectors are already in the
+range, by equality of norms. Thus the range reduces all these projections.
+As $k\mapsto k^3$ is one-to-one and the distinct atoms lie in a null
+set for the continuous measure, these include all indicator multipliers
+up to null sets. Hence the range is the space supported on a measurable
+subset (apply its orthogonal projection to indicators of increasing
+sets of finite measure). Every atomic coordinate occurs since
+$\|\phi_j\|=1$. On the omitted continuous set all pairings with a
+countable dense family of tests on each $[-n,n]$ would vanish almost
+everywhere. This would force $\Psi(\cdot,k)=0$ there, impossible for
+$k\ne0$ by the flux. Fourier inversion finishes the proof.

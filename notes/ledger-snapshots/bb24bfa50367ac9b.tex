@@ -1,0 +1,53 @@
+% bsq_7_odd_order.tex Corollary 5.10 cor:stripmotion
+Let $T$ be an invertible ergodic transformation, and let $A_n=A(T^n\omega)$ be invertible and $B_n=B(T^n\omega)$ Hermitian complex $d\times d$ matrices, measurable, with
+$\mathbb E(\|B\|+|\log\|A\||+|\log\|A^{-1}\||)<\infty$. Almost surely
+\[
+ (Hu)_n=A_nu_{n+1}+A_{n-1}^*u_{n-1}+B_nu_n
+\]
+is self-adjoint on its maximal domain in $\ell^2(\Z;\C^d)$, and its absolutely continuous multiplicity is $2d-2r(E)$ for almost every $E$, where $r(E)$ is the number of positive Lyapunov exponents.
+
+Suppose that $A$ and $B$ are bounded. For almost every realization and almost every $E$ the solutions $\psi$ of $H\psi=E\psi$ with exponent zero in both directions have a basis $\psi_1,\dots,\psi_{2d-2r}$ with
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N\psi_i(\pm n)^*\psi_j(\pm n)=\delta_{ij},\qquad
+ i\bigl(\psi_i(n)^*A_n\psi_j(n+1)-\psi_i(n+1)^*A_n^*\psi_j(n)\bigr)=-b_i\delta_{ij}
+\]
+for all $n$, where the $b_i$ are not zero and half of them are positive. Let $\mathcal V$ be multiplication by $-b_j(E)$ in the spectral representation of $\mathcal H_{\rm ac}$ given by the $\psi_j$. Then $\|\mathcal V\|\le2\|A\|_\infty$, $\ker\mathcal V=0$, and as $t\to\pm\infty$
+\[
+ U_t^*\varphi(X/t)U_tf\to\varphi(\mathcal V)f,\qquad \frac1t\int_0^tU_s^*\,i[H,X]\,U_sf\,ds\to\mathcal Vf,\qquad \frac1tU_t^*XU_tf\to\mathcal Vf
+\]
+for all $f\in\mathcal H_{\rm ac}$ and bounded continuous $\varphi$, in the last limit for $f\in\mathcal H_{\rm ac}\cap D(X)$.
+
+The same holds for $-u''+Qu$ in $L^2(\R;\C^d)$ with a bounded ergodic Hermitian matrix $Q$, with means over intervals, $i(\psi_i'^*\psi_j-\psi_i^*\psi_j')=-b_i\delta_{ij}$ in place of the second relation,
+and $f\in H^1$ in addition in the last two limits. There $\mathcal V$ is self-adjoint and may be unbounded.
+
+\emph{The reduction.} Put $J=i\left(\begin{smallmatrix}0&-I\\I&0\end{smallmatrix}\right)$ and $y_n=(u_n,-A_{n-1}^*u_{n-1})$. The equation $Hu=zu$ is
+\[
+ y_{n+1}=\begin{pmatrix}0&A_n^{-1}\\-A_n^*&0\end{pmatrix}\begin{pmatrix}I&0\\z-B_n&I\end{pmatrix}y_n .
+\]
+Write $A_n^{-1}=e^{iK}e^{L}$ with Hermitian $K$, $L$, $\|K\|\le\pi$, by the polar decomposition and the functional calculus, which keep measurability. Then $A_n^*=e^{iK}e^{-L}$, and the first factor is
+\[
+ \operatorname{diag}(e^{iK},e^{iK})\,\operatorname{diag}(e^{L},e^{-L})\,\exp\Bigl(\tfrac\pi2\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)\Bigr).
+\]
+On the cell $[n,n+1)$ let $y$ follow the shear and then these three exponentials from right to left, each for the time $\frac14$. Each generator is $-iJ^{-1}(R+zW)$ with $R$ Hermitian: $R=4\operatorname{diag}(-B_n,0)$ and
+$W=4\operatorname{diag}(I,0)$ for the shear, and $W=0$ and
+\[
+ R=-2\pi I,\qquad R=-4\begin{pmatrix}0&L\\L&0\end{pmatrix},\qquad R=4\begin{pmatrix}0&iK\\-iK&0\end{pmatrix}
+\]
+for the others. This is a system as in Theorem~\ref{thm:weightedwindows} for the suspension of $T$ with roof one, which is ergodic. Here $\|L\|\le|\log\|A\||+|\log\|A^{-1}\||$, so $R$ is integrable. The first component is constant on the shear part, and
+$W^{1/2}y=0$ on $[0,2]$ gives $u_0=u_1=0$, hence $y=0$. So all intervals of length two observe.
+The logarithm of the norm of the transfer inside one cell, and of its inverse, has an integrable bound, so divided by $n$ it tends to zero, and partial cells change no exponent.
+
+For a pair $(y,f)$ of the relation, $W^{1/2}y$ is $2u_n$ on the shear part of the cell $n$, with $\int|W^{1/2}y|^2=\sum|u_n|^2$, and the recurrence is $(Hu)_n=4\int f$ over that part. The multivalued part consists of the $f$ with these means zero. So the operator
+part is $H$ on its maximal domain. Theorem~\ref{thm:weightedwindows} gives the first assertion.
+
+\emph{The channels.} Take the basis $v_j$ of Theorem~\ref{thm:weightedcenter} and let $\psi_j$ be the first components of the solutions. The means are those of that theorem. The constant pairing $y_i^*Jy_j=b_j\delta_{ij}$ is the second relation. The signature is
+$(d-r,d-r)$. The source may be placed at almost every point of a cell, by Fubini, and moved to the end point by the transfer.
+
+\emph{The resolvent.} Let $g$ have compact support. Beyond its support on the side $h=\pm1$ the kernel formula gives $(H-z)^{-1}g$ as the first component of $G(x,0;z)\xi(z)$, where $\xi(z)$ is the integral of $\Phi(y,\bar z)^*W$ against $g$. It is
+continuous, and $v_j^*\xi(E)=\sum_n\psi_j(n)^*g_n=:g_j$. So by Theorem~\ref{thm:weightedcenter} the resolvent at $E+i\varepsilon$ is asymptotic, in the scaled norm there, to
+$\sum_{hb_j<0}i|b_j|^{-1}g_j\,e^{-\varepsilon|n|/|b_j|}\psi_j(n)$. At $E-i\varepsilon$ take complex conjugates of the equation: $J$ becomes $-\bar J$, $b_j$ changes sign, and the channels with $hb_j>0$ occur. These are the asymptotics used in the proof of
+Theorem~\ref{thm:velocity}. The computation there gives hypothesis (a) of Lemma~VI.\ref{VI-lem:motion} for $P_{\rm ac}g$, with the representation $g_j/\sqrt{2\pi|b_j|}$. It uses only these asymptotics, the means and the formula for $\mathcal K$.
+
+\emph{The motion.} That lemma and its proof hold for functions with values in $\C^d$. On the lattice $\|[H,\theta(X/L)]\|\le2\|A\|_\infty\|\theta'\|_\infty/L$, which is (b). The operators $A_L=i[H,X_L]$ are bounded uniformly in $L$ and agree with $i[H,X]$
+on functions supported in $|n|\le L$, which gives (c) with $\kappa=1$. The lemma gives the limits and the bound for $\mathcal V$. On the line Theorem~\ref{thm:weightedcenter} applies with the weight given after Theorem~\ref{thm:weightedwindows}, and (b), (c) and the extension to $H^1$ are proved as in
+Theorem~VI.\ref{VI-thm:continuum}, since multiplication by a function of $x$ commutes with $Q$.

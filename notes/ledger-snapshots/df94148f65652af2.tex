@@ -1,0 +1,49 @@
+% bsq_7_odd_order.tex Theorem 3.12 thm:weighteddensity
+Under the hypotheses of Theorem~\ref{thm:weightedwindows}, for $z=E+i\varepsilon$, $\varepsilon>0$,
+\[
+ \partial_\varepsilon T_p(z)-\tfrac12\tau
+ =\mathbb E\operatorname{tr}(W\mathcal K(z))
+ =\int_\R\frac{\varepsilon\,d\nu(t)}{(t-E)^2+\varepsilon^2}<\infty .
+\]
+For almost every $E$ all the one-sided normal derivatives exist and are finite. With $r=r(E)$,
+\[
+ d_i>0\quad(r<i\le p),\qquad d_i<0\quad(p<i\le n-r),\qquad
+ 2\pi\frac{d\nu_{\rm ac}}{dE}=\sum_{i=r+1}^{n-r}|d_i|+\sigma_r .
+\]
+
+\emph{The expanding graph.} In fixed coordinates diagonalizing $J$ with the positive part first, let $F$ be the frame of $V$ with top block $I_p$. It is holomorphic and uniformly bounded by positivity. Write $P=FL$ for the projection onto $V$ along $N$, so $LF=I_p$. Subscripts $x$ denote translation by $T_x$. Write
+$\Phi(x,z)F=F_x C(x,z)$.
+Then $C$ is invertible and $\log|\det C(1,z)|$ is harmonic. On compact subsets its absolute value is bounded by a constant times
+$1+\int_0^1(\|R_\omega\|+\|W_\omega\|)$, by the transfer and inverse bounds and the fixed top block.
+By multiplicativity and the splitting in Theorem~\ref{thm:weightedwindows},
+\[
+ T_p(z)=\mathbb E\log|\det C(1,z)|.
+\]
+Indeed the normalized log determinants at integer times converge almost surely to $T_p$ and their expectations are constant by stationarity. Birkhoff's theorem gives the same identity without ergodicity of $T_1$. Interior harmonic estimates allow differentiation under expectation.
+
+\emph{Endpoint terms.} Denote $\partial_\varepsilon$ by a dot and put $b=\operatorname{Re}\operatorname{tr}(L\dot F)$. Differentiate the frame equation at $x=1$, multiply on the left by $L_1$ and on the right by $C(1,z)^{-1}$, and take real traces. Using $L_x\Phi(x,z)=C(x,z)L$ and variation of constants gives
+\[
+ \partial_\varepsilon\log|\det C(1,z)|+b_1-b
+ =\int_0^1\operatorname{Re}\operatorname{tr}(P_xJ^{-1}W_\omega(x))\,dx
+ =\int_0^1\operatorname{tr}(W_\omega(x)\mathcal K_x)\,dx
+ +\tfrac12\int_0^1\operatorname{tr}(J^{-1}W_\omega(x))\,dx .
+\]
+In fact the derivative of the differential equation matrix is $J^{-1}W_\omega$.
+For $J^{-1}\xi=v+w$ in $V\oplus N$,
+$\xi^*\mathcal K\xi=(v^*Jv-w^*Jw)/2\ge0$.
+Thus the negative part of $b_1-b$ is integrable. Clipping both $b_1$ and $b$ to $[-M,M]$ gives a difference of mean zero whose positive and negative parts increase to those of the original difference. Hence $\mathbb E(b_1-b)=0$ even without a moment bound on $b$. Stationarity and Tonelli give the first equality.
+
+\emph{The local trace.} Let $G$ be the resolvent kernel relative to $W_\omega\,dx$. For a source $\xi$ at zero its two initial data are $iv$ on the left and $-iw$ on the right. Integrating the flux derivative on the two half-lines, with the vanishing endpoint sequences of Theorem~\ref{thm:weightedwindows}, gives
+\[
+ \varepsilon\int_\R G(x,0;z)^*W_\omega(x)G(x,0;z)\,dx=\mathcal K(z).
+\]
+Translate to a source at $y$ and integrate against $W_\omega(y)$ in trace over $[0,1]$. The left side is $\varepsilon$ times the squared Hilbert--Schmidt norm of the resolvent followed on the right by $\chi$: multiplication by $W_\omega^{1/2}$ identifies the weighted space with the pointwise ranges, and the kernel with square roots on both sides vanishes on the orthogonal complement. Take expectation and apply the spectral theorem to obtain the Poisson integral.
+
+\emph{Boundary values.} Lemma~\ref{lem:sublip} gives all derivatives. In the block argument of Theorem~\ref{thm:weightedwindows} the lower Gramian bound $c$ on a set of positive probability can be chosen for all sufficiently small heights at fixed $E$, by continuity and restriction to a smaller event. The same holds backward. Thus a positive frequency of disjoint blocks gives $\gamma_p\ge c_E\varepsilon$ and $\gamma_{p+1}\le-c_E\varepsilon$ for small heights, omitting missing indices. This proves the signs.
+
+The conserved pairing at conjugate energies gives
+$T_r(\bar z)=T_{n-r}(z)-T_n(z)$, with $T_n(z)=\varepsilon\tau$. Thus
+$\sigma_r=D_+T_r+D_+T_{n-r}-\tau$.
+The Poisson limit and vertical continuity at the points of differentiability give
+$D_+T_p-\tau/2=\pi\,d\nu_{\rm ac}/dE$.
+Subtracting the two outer partial sums from twice the middle one proves the formula.

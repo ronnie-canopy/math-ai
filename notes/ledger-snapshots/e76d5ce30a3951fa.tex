@@ -1,0 +1,50 @@
+% bsq_7_odd_order.tex Theorem 4.18 thm:gaptaylor
+Let $m=2r\ge2$ and $H=iL_{m+1}$ as in \eqref{eq:sympower}, for any smooth ergodic $Q$ with the uniform bounds of this section, and suppose that $0$ is almost surely not in the spectrum of $S=-\partial^2-Q$. Near zero $H$ has purely absolutely continuous spectrum almost surely. There are real numbers $C_j$, $j\ge0$, with $C_0=\mathbb E\,G(0)^m/(2(r!)^2)>0$, such that
+\[
+ \operatorname{Im}\mathbb E\,G_H(0,0,ih)=\sum_{j\ge0}(-1)^j C_j h^j,\qquad
+ \pi\,\frac{d\nu}{dE}(E)=\sum_{j\ge0}(-1)^j C_{2j} E^{2j}
+\]
+for small $h>0$ and small real $E$, with convergent series, and
+\[
+ \nu((-h,h))=\frac{2C_0}{\pi}h-\frac{2C_2}{3\pi}h^3+O(h^5).
+\]
+If $S\ge\delta$ for some $\delta>0$, then all $C_j$ are positive, and the density has a strict local maximum at zero.
+
+Put $s=(-1)^r$ and $c=(r!)^{-2}$, and let $a_j$ be as in Theorem~\ref{thm:prescribed}, so that $a_r=sc$.
+
+\emph{Solutions.} Let $y_+$ and $y_-$ solve $Sy=0$ and decay at $-\infty$ and $+\infty$, with $y_+'y_--y_+y_-'=1$. Then $G(x,t)=y_+(x)y_-(t)$ for $x\le t$. The gap and the bounds for $Q$ give $C,\rho>0$, the same for almost all samples, such that $G(x,t)$, its two first derivatives and its mixed second derivative (for $x\ne t$) are at most $Ce^{-\rho|x-t|}$ in modulus. Let $Y_\pm=(y_\pm,y_\pm')$ and $A=|Y_+|/|Y_-|$. Then
+\begin{equation}\label{eq:gapangle}
+ 1\le|Y_+||Y_-|\le C,\qquad \frac{A(x)}{A(t)}=\frac{(|Y_+(x)||Y_-(t)|)^2}{(|Y_+||Y_-|)(x)\,(|Y_+||Y_-|)(t)}\le Ce^{-2\rho(t-x)}\quad(x<t).
+\end{equation}
+
+\emph{The kernel.} For $-r\le p\le r$ put $v_p=y_+^{r+p}y_-^{r-p}$, so that $v_0=G^r$. The jets of the functions $v_p$ form the symmetric power of the matrix $(Y_+,Y_-)$. If the $p$-th column is multiplied by $A^{-p}$, this matrix and its inverse are bounded by \eqref{eq:gapangle}. In the corresponding coordinates $b_p=A^p\eta_p$ the equation $L_{m+1}u=f$ reads
+\begin{equation}\label{eq:gapcoordinates}
+ \eta_p'=a_{r+p}\,v_{-p}\,f,\qquad u=\sum_p\eta_pv_p ,
+\end{equation}
+by the expansion of the causal kernel in Theorem~\ref{thm:prescribed}. Use the norm $\|e^{s\beta x}u\|_2$ with small $\beta>0$, and integrate from $-\infty$ for $p<0$, from $+\infty$ for $p>0$, and from $s\infty$ for $p=0$. By \eqref{eq:gapangle} this gives the inverse of $L_{m+1}$ in this space. For $x\le t$ and $p\ge0$ we have $v_p(x)v_{-p}(t)=G(x,t)^{2p}(G(x)G(t))^{r-p}$, since $G(x,t)\,y_-(x)y_+(t)=G(x)G(t)$. So the inverse is $-K$ with
+\begin{equation}\label{eq:gapkernel}
+ K(x,t)=c\begin{cases}
+ B(x,t),&s(x-t)\ge0,\\
+ (G(x)G(t))^r-B(x,t),&s(x-t)<0,
+ \end{cases}
+\end{equation}
+\[
+ B(x,t)=-\sum_{p=1}^r\frac{a_{r+p}}{a_r}\,G(x,t)^{2p}(G(x)G(t))^{r-p},
+\]
+and $e^{s\beta(x-t)}|K(x,t)|\le Ce^{-\beta|x-t|}$. The coefficients in $B$ sum to $\frac12$, because $\sum_ja_j=0$ and $a_{r+p}=a_{r-p}$. Hence $K(x,x)=\frac c2G(x)^m$.
+
+\emph{Choice of boundary value.} For small $h>0$ the weighted inverse of $L_{m+1}-h$ agrees on compactly supported data with the ordinary inverse. To see this, replace $f$ in \eqref{eq:gapcoordinates} by $f+hu$. The central equation becomes
+\[
+ b_0'-hsc\,G^mb_0=sc\,G^rf+hsc\,G^r\sum_{p\ne0}b_pA^{-p}v_p .
+\]
+Its integrating factor decays, since $\int_x^{x+1}G^m$ is bounded below: outside a subset of $[x,x+1]$ of measure $\frac12$ both $|y_\pm|/|Y_\pm|$ are bounded below, by compactness of the coefficients. So in both norms its scalar inverse integrates from $s\infty$ and has norm at most $C/h$. The other scalar inverses have norm at most $C$ in both norms by \eqref{eq:gapangle}. Hence, after
+substitution for $b_0$, the equations for the remaining coordinates give a contraction with constant $Ch$ in the sum of the two norms. The solution belongs to both spaces, and the jet equations give the required domain regularity. This proves the agreement.
+
+\emph{Expansion.} Since $(H-ih)^{-1}=-i(L_{m+1}-h)^{-1}$, the resolvent at $ih$ has the kernel $i\sum_{j\ge0}(-h)^jK^{j+1}(x,t)$, where powers denote composition. By the bound on the conjugated kernel the series converges locally uniformly for complex $h$ near zero, uniformly in the sample. Analytic continuation from positive $h$ gives the resolvent for $\operatorname{Re}h>0$ in this disk. The resulting boundary values give
+absolute continuity by inversion on compactly supported test functions and density. Taking expectations and then $h=-iE$ gives the two series, by Stieltjes inversion.
+
+\emph{Positivity.} Let $S\ge\delta$. Then $y_\pm>0$, and $w=G(x,t)^2/(G(x)G(t))\in(0,1]$ by the inequality of Cauchy and Schwarz for the form of $S^{-1}$. By the binomial theorem
+\[
+ B(x,t)=(G(x)G(t))^r\Bigl(1-r\int_0^1(1-v)^{r-1}(1-wv)^r\,dv\Bigr),
+\]
+and the factor in parentheses lies in $(0,\frac12]$. So $K>0$.

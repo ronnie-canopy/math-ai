@@ -1,0 +1,52 @@
+% bsq_7_odd_order.tex Theorem 2.8 thm:oddextra
+For any $k+1$ distinct points there are infinitely many distinct operators as in
+Theorem~\ref{thm:oddcommute} preserving the full Green matrix at those points.
+The construction uses a sequence of nonreal seed energies tending to infinity.
+
+Translate the points to $0=x_1<\cdots<x_{k+1}$. Put $\sigma=(-1)^{k+1}$ and $\lambda=i\sigma r^n$,
+where $|\operatorname{Im}r|\le1$ and $\operatorname{Re}r$ is large.
+Order the $k+1$ roots $\alpha_j$ of $\alpha^n=\sigma$ in the left half-plane
+by increasing real part $a_j$, breaking ties by increasing imaginary part.
+They form conjugate pairs, preceded by $-1$ when $k$ is even.
+
+As in Theorem~V.\ref{V-thm:two}(ii), use the scaled jet $(r^{-l}f^{(l)})_{0\le l<n}$.
+In the basis $(1,\alpha,\ldots,\alpha^{n-1})^T$ over \emph{all} the roots, the system is
+$w'=r\operatorname{diag}(\alpha)w+C_rw$, with $\|C_r\|_\infty=O(|r|^{-1})$
+since $h_{n-1}=0$. For each left root $\alpha_j$, factor out $e^{r a_j x}$.
+For the remaining vector use the free term $e^{ir\operatorname{Im}\alpha_j x}e_j$
+and integrate the perturbation by variation of constants in each coordinate $\alpha$
+with kernel $e^{r(\alpha-a_j)(x-y)}$. Integrate from $0$ to $x$ if
+$\operatorname{Re}\alpha\le a_j$ and from $+\infty$ to $x$ otherwise.
+In the norm $\sup_{x\ge0}e^{-2x}|w(x)|$ for the remaining vector,
+the forward kernels have integral bound at most one and the backward kernels have bound
+$O(1/\operatorname{Re}r)$ by the strict real part gap.
+The Neumann series therefore gives holomorphic solutions in the open strip, square integrable
+after restoring the factor, and uniformly on $[0,x_{k+1}]$ their first components in the original jet basis are
+\[
+ f_j(x)=e^{r a_j x}\bigl(e^{ir\operatorname{Im}\alpha_j x}+O(|r|^{-1})\bigr).
+\]
+At zero the scaled jets are small perturbations of independent vectors.
+
+Multiply $\det(f_j(x_i))$ by $\exp(-r\sum_i a_i x_i)$.
+By strict ordering of the sites, every permutation moving an index between distinct real part blocks
+loses a fixed positive amount in the exponent by rearrangement. Thus the normalized determinant equals
+the product of the diagonal block determinants of $(e^{-r a_j x_i}f_j(x_i))$, up to
+$O(e^{-c\operatorname{Re}r})$ for some $c>0$. The singleton contributes $1+O(|r|^{-1})$.
+Each pair $j,j+1$ contributes
+\[
+ 2i\sin(b_j r)+O(|r|^{-1}),\qquad b_j=(x_{j+1}-x_j)\operatorname{Im}\alpha_{j+1}>0 .
+\]
+
+Fix any one pair and take $R$ through the positive zeros of its sine.
+For fixed large $K$ choose a radius between $K/R$ and $(2k+3)K/R$
+so that the circle about $R$ stays at distance at least $K/R$ from every sine zero.
+Indeed for large $R$ each lattice forbids at most one interval of radii of length $2K/R$.
+On this circle each sine has modulus at least $c'K/R$ with $c'>0$ independent of $K,R$.
+Thus each block has the same zero count inside as its leading term by Rouch\'e's theorem.
+The product has modulus bounded below by a fixed multiple of $R^{-\lfloor(k+1)/2\rfloor}$ on the circle,
+so a second application gives the same count for the full determinant. Keeping the blocks intact before this
+last comparison allows simultaneous zeros of several sines.
+
+At a determinant zero $r=R+O(R^{-1})$ a nonzero combination vanishes at all the sites.
+Apply the preceding construction with this seed. At each iteration choose a new sufficiently large $R$.
+All seeds use the right end, so the same first nonzero derivative argument gives distinct operators.

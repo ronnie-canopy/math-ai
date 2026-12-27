@@ -1,0 +1,46 @@
+% bsq_7_odd_order.tex Theorem 4.9 thm:weightedcenter
+In the setting of Theorem~\ref{thm:weightedwindows}, almost surely for almost every real $E$, write $Z$ for the zero exponent space and let $X_0$ be a frame of $Z$. Put $X(x)=\Phi(x,E)X_0$, $y(x)=W_\omega(x)^{1/2}X(x)$ and $B=X_0^*JX_0$. Then $\operatorname{ran}\mathcal K(E+i0)=Z$. The two means of $y^*y$ in Theorem~\ref{thm:meanflux} exist, agree and are positive definite. Write their common value as $M$, choose $Bc_j=b_jMc_j$, $c_i^*Mc_j=\delta_{ij}$, and put $v_j=X_0c_j$. Then
+\[
+ V\cap Z=U\cap Z=\operatorname{span}\{v_j:b_j>0\},\qquad
+ \mathcal K(E+i0)=\tfrac12\sum_j v_jv_j^*/|b_j|.
+\]
+Here $B$ has signature $(p-r,q-r)$, and the formulas allow an empty center.
+
+For the Green matrix of Theorem~\ref{thm:weighteddensity}, either $h=\pm1$ and every source $\xi\in\C^n$, set $x=ht/\varepsilon$. Then
+\[
+ \lim_{\varepsilon\downarrow0}\int_0^\infty
+ \left\|W_\omega(x)^{1/2}G(x,0;E+i\varepsilon)\xi-
+ \sum_{hb_j<0}\frac{i v_j^*\xi}{|b_j|}e^{-t/|b_j|}y(x)c_j\right\|^2dt=0 .
+\]
+
+The upper bound and the rank equality of Theorem~\ref{thm:weightedwindows} give the range statement. The signature follows by pairing the growing and decaying spaces as in Corollary~\ref{cor:center}. Put $K=\mathcal K(E+i0)$ and first take $X_0X_0^*=K$. For almost every $E$,
+\[
+ f=\operatorname{tr}(WK),\qquad \mathbb E f\le\pi\,d\nu_{\rm ac}/dE<\infty
+\]
+by Fatou and Theorem~\ref{thm:weighteddensity}. Thus $\|y(x)\|_{\rm HS}^2=f(T_x\omega)$ is integrable over the base. The unitary extension in the proof of Theorem~\ref{thm:meanflux} gives equal means. To check positivity, let $A_m=\int_0^m y^*y$ for integers $m>0$. The conditional mean of $Q^*A_mQ$ in that extension is $mQ^*MQ$, by summing the unit blocks. Consequently $M$ dominates the conditional mean of $\lambda_{\min}(A_m)/m$ times the identity for every $m$. Almost surely some $A_m$ is positive definite by observation, so these lower bounds cannot all vanish on an invariant set of positive measure. This proves positivity for nonempty center.
+
+\emph{The projected equation.} Use the half-line selection of Theorem~\ref{thm:meanflux}, with $x=-\sigma t/\varepsilon$, $w_\varepsilon(t)$ the solution vector at $E+i\sigma\varepsilon$ and $a_\varepsilon=B^{-1}X(x)^*Jw_\varepsilon$. Write $C(x)=W_\omega(x)^{1/2}$. The flux bound and mixed identity now give
+\[
+ \int_0^\infty\|C(x)w_\varepsilon(t)\|^2dt=O(1),\qquad
+ B a_\varepsilon'=-y(x)^* C(x)w_\varepsilon .
+\]
+These suffice for the same compactness and $O(1+\sqrt t)$ bound for limits of $a_\varepsilon$.
+
+We justify discarding the component off $Z$. Write $\Pi$ for the $J$-orthogonal projection onto $Z$ at the origin. For an integer $N\ge1$ take the supremum $D_N$ over $|\eta|\le1/N$, $v\in\C^n$, of
+\[
+ \frac{\|C(0)(1-\Pi)v\|^2}
+ {\|C(0)v\|^2+\|C(0)\Pi v\|^2+
+ \displaystyle\int_{-N}^N\frac{\|C(s)\Phi(s,E+i\eta)v\|^2}{(1+|s|)^2}\,ds}.
+\]
+Set $0/0=0$. This is measurable by taking countable dense sets wherever the denominator is positive, and $D_N\le2$. Almost surely $D_N\to0$. Otherwise normalize denominators to one along a subsequence with numerator bounded away from zero. A fixed observing window inside $[-N,N]$ bounds the vectors by continuity of the Gramian near $E$. A limit vector has finite weighted integral over the entire line at $\eta=0$, by passage on compact intervals. It belongs to $Z$: exponential growth in either direction would contradict this integral on disjoint observing windows with Gramian bounded below at $E$, occurring arbitrarily far out by ergodicity. This contradicts the numerator bound.
+
+Translate this quotient to $x$, set $\eta=\sigma\varepsilon$, $v=w_\varepsilon(t)$ and integrate its denominator over $N\varepsilon\le t\le T$. The first term is bounded by the flux estimate, the second by $\int_0^T\|y(x)a_\varepsilon(t)\|^2dt$, bounded by the means. The integral term is bounded by twice the flux estimate by Fubini, since the solution at offset $s$ is $w_\varepsilon(t-\sigma\varepsilon s)$ and the kernel has integral two. There is no dependence on $N$ in these bounds. By Cauchy--Schwarz and the ergodic theorem,
+\[
+ \limsup_{\varepsilon\downarrow0}
+ \left(\int_0^T\|y(x)\|_{\rm HS}
+ \|C(x)w_\varepsilon(t)-y(x)a_\varepsilon(t)\|\,dt\right)^2
+ \le C_T T\,\mathbb E(fD_N).
+\]
+The initial strip $t<N\varepsilon$ contributes $o(1)$ for fixed $N$ by local integrability of $\|y\|_{\rm HS}^2$ in $x$ and the flux bound. Let $N\to\infty$ by dominated convergence. The limiting equation is therefore $Ba'=-Ma$. The growth bound excludes the negative signs. The projections and radical dimensions in Theorem~\ref{thm:weightedwindows} give equality of the two selected spaces with the positive span and the formula for $K$ by the dimension and normalization argument of Theorem~\ref{thm:meanflux}.
+
+\emph{The source.} Use the left and right initial data of Theorem~\ref{thm:weighteddensity}. In the limit their center coordinates are $\alpha_j=i v_j^*\xi/|b_j|$ on $hb_j<0$ and zero otherwise, by the two complementary projections. Their remaining parts are in the radicals. The squared observed norms on the scaled half-lines thus tend by flux to $\tfrac12\sum_{hb_j<0}|b_j||\alpha_j|^2$. The preceding quotient applies also here with $\eta=\varepsilon$ and offset $t+h\varepsilon s$. It gives $Ba'=hMa$ and the vanishing mixed error on each compact interval as in Corollary~\ref{cor:greenprofile}. The predicted sum has the same limiting squared norm by $M$-orthonormality, with uniformly small tails by the linear growth of the integrated $\|y\|_{\rm HS}^2$ against exponential decay. Expanding the squared difference proves the limit, also for empty center by the flux bound alone.

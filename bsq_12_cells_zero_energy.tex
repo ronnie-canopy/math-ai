@@ -1,0 +1,1421 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+% References such as VII.\ref{VII-thm:acodd} are to the paper with that number, read from its .aux file
+% (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[I-]{bsq_1_weyl_trace}
+\externaldocument[III-]{bsq_3_ergodic_density_of_states}
+\externaldocument[VII-]{bsq_7_odd_order}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
+% copy to send, build with  sh tools/build_pdf.sh --no-status bsq_12_cells_zero_energy
+\usepackage{comment}
+\newif\ifdraftnotes\draftnotestrue
+\ifdefined\nostatus\draftnotesfalse\fi
+\ifdraftnotes\newtheorem*{status}{Status}\else\excludecomment{status}\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[Random cells and zero energy]{Random cells and the spectrum near zero energy for differential operators of odd order}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Let $H=i(\partial^3+q_1\partial+\frac12q_{1,x})-p$ with real coefficients made of independent random cells. If the profiles are smooth, compactly supported and linearly independent, and the
+common compactly supported amplitude law has a positive component dominated by a product of measures giving intervals of length $h$ mass
+$O(h^\theta)$, $\theta>1/2$, then the spectrum is almost surely purely absolutely continuous and simple. One amplitude per cell with the middle-thirds Cantor law suffices.
+For $p=0$ the solutions at energy zero are products of solutions of a second-order equation, and this energy is exceptional. For a nonnegative profile in $q_1$ with a bounded amplitude density
+the density of states satisfies $\nu((-h,h))\sim2K\sqrt h$ with $K>0$ if some finite product of allowed second-order transfers is elliptic, and otherwise has a finite positive symmetric density at zero.
+If all cells permute the same two lines there is a Dyson singularity, $\nu((-h,h))\sim4v/\log^2(1/h)$, with a counterpart in every odd order. In every odd order $m+1$ we treat the symmetric powers $H$ of an operator $S=-\partial^2-Q$. We show that every regular law
+with $\int_0^1\nu((-t,t))\,dt/t<\infty$ occurs at zero, and that this condition is necessary. If $S\ge0$, the slope of $\nu$ at zero is given by the $m$-th moment of the Green's function of $S$, and if zero is in a gap of $S$, the density has a convergent expansion there.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+In one dimension independent disorder typically localizes all states of a Schr\"odinger operator. For ergodic operators of odd order this is impossible: one channel always remains, and the absolutely continuous spectrum is $\R$ (Theorem~III.\ref{III-thm:chiral}, Theorem~VII.\ref{VII-thm:acodd}).
+This paper studies what independent random cells do to the rest. For a large class of laws there is no singular spectrum at all. What remains visible of the disorder is the behavior of the density of states $\nu$ near an exceptional energy.
+
+That energy is zero when $H$ is a symmetric power. The solutions of $Hu=0$ are then products of solutions of a second-order equation $Sy=0$, and the disorder of $S$ is seen by $H$ on the scale $h\leftrightarrow\sqrt h$ in order three. Resonances of $S$ near zero, Dyson's singularity and long
+barriers each leave a different law for $\nu((-h,h))$.
+
+\medskip
+The absence of singular spectrum and the size of the mass near zero require
+different information about the random cells. For the first question, transfers
+across at most 36 cells suffice under the hypotheses of Theorem~\ref{thm:cell}.
+Even a singular amplitude distribution is allowed.
+
+For the second question, the behavior of individual cells can be misleading.
+Even when each cell is hyperbolic, finite products can give a positive tail
+constant for the Green function at zero. When the criterion of
+Theorem~\ref{thm:zerotail} fails, the boundary value has moments of every order.
+For two-valued amplitudes the power of $h$ in the mass near zero can be
+arbitrarily small (Theorem~\ref{thm:zerodisorder}).
+
+A logarithmic law arises when the cells permute the same two lines.
+In order three the mass is then asymptotic to $4v/\log^2(1/h)$ with an explicit
+constant $v$. In higher odd order each pair of channels contributes the square
+of its weight (Theorem~\ref{thm:odddyson}). For any fixed $d$ one can keep
+the joint distributions at all sets of $d$ sites unchanged and still lose the
+singularity (Proposition~\ref{prop:markovcells}).
+
+Section~\ref{sec:laws} asks which rates of decay of the mass can occur.
+When $S$ is nonnegative, a moment of its Green function determines the slope
+at zero, including the possibility of an infinite slope. A gap of $S$ about
+zero gives a convergent expansion of the density there
+(Theorems~\ref{thm:zeroslope} and~\ref{thm:gaptaylor}).
+
+\medskip
+
+\noindent\textbf{Random operators.} For random Schr\"odinger operators see the survey of Damanik \cite{Da11}. Sadel and Schulz-Baldes \cite{SSB10} exclude singular spectrum for random Dirac operators. For random hopping chains Kotowski and Vir\'ag \cite{KV16} prove Dyson's law by counting excursions of a random walk,
+and De Moor, Sadel and Schulz-Baldes \cite{DSS23,DSS24} give sharp asymptotics at such critical energies; see also Krishna and Bhatt \cite{KB21}. The optimality of the logarithmic modulus of continuity for discrete Schr\"odinger operators is in Gan and Kr\"uger \cite{GK09}.
+
+
+\section{Setting}\label{sec:setting}
+\emph{Ergodic coefficients.} The coefficients are functions $f(T_x\omega)$ on a probability space with an ergodic measurable flow $T_x$, smooth in $x$, with every derivative bounded uniformly in $x$ and $\omega$. In order three these are the hypotheses of Proposition~III.\ref{III-prop:ergodic}, and in odd
+order those of Proposition~VII.\ref{VII-prop:ipodd}. The density of states $\nu$ is the measure in the Herglotz representation of $\mathbb E[G_{H_\omega}(0,0,\cdot)]$. In order three the Lyapunov exponents at real energies are $\gamma$, $0$, $-\gamma$.
+In Section~\ref{sec:cells} the forms, Weyl solutions and lines are those of Part I \cite{PartI}.
+
+\emph{Symmetric powers.} Let $m\ge1$ and let $Q$ be real and smooth, with all derivatives bounded. Put $L_0=1$, $L_1=\partial$ and
+\begin{equation}\label{eq:sympower}
+ L_{j+1}=\partial L_j+j(m-j+1)Q L_{j-1}\quad(1\le j\le m),\qquad H=iL_{m+1}.
+\end{equation}
+The solutions of $L_{m+1}u=0$ are spanned by the products of $m$ solutions of $y_{xx}+Qy=0$. Indeed for a solution $w$ of the latter induction gives $L_j(w^m)=m!\,w^{m-j}w_x^j/(m-j)!$ for $j\le m$ and $L_{m+1}(w^m)=0$, and one polarizes in $w$. The change from the jet of $u$ to $(L_0u,\dots,L_mu)$ is triangular with constant nonzero diagonal.
+For even $m$ the expansion of $L_{m+1}$ into single derivatives and adjacent pairs of weight $j(m-j+1)Q$ is invariant under reversal of the factors, and each term has an odd number of derivatives. So $H$ is formally self-adjoint of odd order $m+1$, and Section~VII.\ref{VII-sec:odd} applies. For $m=2$ this is
+$L_3=\partial^3+4Q\partial+2Q_x$, the operator of order three with $q_1=4Q$ and $p=0$.
+
+\section{Smooth random cells}\label{sec:cells}
+
+In the following result $\nu_\omega$ is the representing measure of
+$G_{H_\omega}(0,0,\cdot)$ and $\nu$ is the density of states of Proposition~III.\ref{III-prop:ergodic}.
+By uniqueness in the Herglotz representation $\nu=\mathbb E\nu_\omega$,
+using the uniform bound at $i$ to integrate the representations.
+
+\begin{theorem}\label{thm:cell}
+Fix $m\ge1$ linearly independent pairs $(Q_j,P_j)\in C_c^\infty((0,1),\R^2)$.
+In each unit cell with local coordinate $s$ take
+\[
+        (q_1,p)(s)=\sum_{j=1}^m\alpha_j(Q_j,P_j)(s).
+\]
+Translate the grid by an independent uniform phase in $[0,1)$. The cell vectors are
+independent with common compactly supported law $\rho$ on $\R^m$. Suppose that for
+some probability measures $\eta$ on $\R^m$ and $\mu_j$ on $\R$,
+\[
+ \rho\ge c\eta,\qquad \eta\le C\bigotimes_{j=1}^m\mu_j,\qquad
+ \mu_j(I)\le C |I|^\theta\quad\text{for every interval }I,
+ \qquad c>0,\quad 1/2<\theta\le1 .
+\]
+Then almost surely the spectrum is purely absolutely continuous of multiplicity one
+on $\R$. The diagonal measure $\nu_\omega$ is almost surely absolutely continuous,
+and thus so is $\nu$. Off a fixed discrete set the sample density $d\nu_\omega/dE$
+belongs almost surely to $L^l_{\rm loc}$ for every $1<l<2\theta$.
+\end{theorem}
+
+Any nonzero absolutely continuous component suffices with $\theta=1$, by restricting
+its density to a bounded level set of positive mass and taking uniform measures on a box.
+Even one scalar multiplying any nonzero pair suffices with the middle-thirds Cantor law.
+Indeed an interval of length between $3^{-n-1}$ and $3^{-n}$ meets at most two
+level-$n$ intervals of mass $2^{-n}$, giving $\theta=\log 2/\log 3$. In either case
+the rest of the law can have atoms.
+
+The exceptional set $S$ of the proof can be nonempty. If every $P_j$ vanishes, the equation at
+$E=0$ is $u_{xxx}+q_1u_x+\frac12q_{1,x}u=0$. Its solutions are spanned by the products of two
+solutions of $y_{xx}+\frac14q_1y=0$, so every cell transfer at $E=0$ lies in a three-dimensional
+subgroup, the symmetric square of $SL(2,\R)$. Then $0\in S$ for every parameter law, and at
+this energy Proposition~III.\ref{III-prop:ip}(ii) excludes an eigenvalue. Theorem~\ref{thm:zerotail}
+below describes the boundary value for a particular class of laws.
+
+\begin{proof}
+\emph{A regular block.} Use jets $(u,u',u''+q_1u/2)$ and
+write $A=e_{12}+e_{23}$, $X=A^T$, $Y=i e_{31}$, with $e_{jk}$ the matrix units.
+The coefficient matrix is $A-zY-q_1X/2-pY$ and the form is
+$B_0(v,u)=u^*(e_{13}+e_{31}-e_{22})v$. At real energy $E$ the cell transfer $F(E,\alpha)$
+preserves $B_0$ and has determinant one. The group is a copy of $SU(1,2)$, of real dimension eight.
+All transfers depend real analytically on energy and parameters by the iterated integral series.
+We first allow arbitrary real parameter values, including values outside the support of the law.
+
+Fix $E$. For a product $W$ of cells with separate variables, at given parameter values,
+let $L(W)$ be the real span of the columns $W^{-1}\partial_j W$. Let $S_n$ be the span of
+all $L(W)$ over products of length at most $n$ \emph{and over all real parameter values},
+and $S_\infty=\bigcup_n S_n$. Since
+\[
+          L(WG)=L(G)+G^{-1}L(W)G ,
+\]
+$S_\infty$ is invariant under conjugation by $G^{-1}$ for every product $G$ at any parameter
+values, and hence by $G$, by finite dimensionality. For a product $G(t)$ whose parameters
+vary along a curve, $S_\infty$ is therefore invariant under conjugation by $G(0)^{-1}G(t)$,
+and differentiating at $t=0$ gives $[G(0)^{-1}G'(0),S_\infty]\subset S_\infty$. These
+elements span $S_\infty$, so $S_\infty$ is a Lie algebra. The span over all parameter values
+is essential. When $m=1$, at zero amplitude the directions are conjugates of
+one matrix by powers of the free transfer. At small nonzero energy their span has
+dimension at most seven, since conjugation fixes both diagonal directions in the
+eigenbasis below and the orbit contributes only one diagonal component.
+
+For all sufficiently small $E>0$ this algebra has dimension eight. To see this,
+put $T=F(E,0)=\exp(A-EY)$ and use the eigenbasis $(1,\lambda_j,\lambda_j^2)^T$
+of $A-EY$, where the three roots of $\lambda^3=-iE$ are in cyclic order.
+In this basis the $j,k$ entry of $T^{-1}\partial_{\alpha_1}F(E,0)$ is
+\[
+ -\frac{(\lambda_j+\lambda_k)\widehat Q_1(d)/2+i\widehat P_1(d)}{3\lambda_j^2},
+ \qquad d=\lambda_k-\lambda_j,\qquad
+ \widehat g(d)=\int_0^1 e^{ds}g(s)\,ds .
+\]
+Indeed the dual rows are $(\lambda_j^2,\lambda_j,1)/(3\lambda_j^2)$ and the variation
+integrates the conjugates of $-Q_1 X/2-P_1 Y$ by $\exp(-s(A-EY))$.
+For $j\ne k$, $(\lambda_j+\lambda_k)/d$ equals $i/\sqrt3$ on one directed
+three-cycle and $-i/\sqrt3$ on its reverse. The entire functions
+$\widehat P_1(d)\pm d\widehat Q_1(d)/(2\sqrt3)$ cannot both vanish identically,
+by uniqueness of the Fourier transform. One therefore has no zeros in a punctured
+disc about zero. All three entries of the corresponding cycle are nonzero for small $E>0$.
+
+The six differences are distinct and nonzero, so for such $E$ their exponentials
+are distinct and different from one. They are the off-diagonal eigenvalues of
+$M\mapsto T^{-1}MT$. Polynomial interpolation in this map isolates the three
+matrix units of the cycle in the complex span of $S_\infty$. Their brackets
+give the reverse units, then all traceless diagonals. This proves the dimension claim.
+
+Fix such an $E_*$ and work at this energy. If $S_{n+1}=S_n$, the product formula
+gives invariance under conjugation by every inverse cell transfer, hence $S_n=S_\infty$.
+Thus $\dim S_n\ge\min(n,8)$. Starting with the empty product $G$, whenever
+$\dim L(G)=r<8$, some $W$ of length at most $r+1$, at suitable parameter values, gives $\dim L(WG)>r$,
+since $\dim G^{-1}S_{r+1}G>r$. We obtain a block of $N\le36$ cells of full rank.
+Write $M(E,a)$ for its transfer, $a\in\R^{mN}$ for the block parameters and
+$D(E,a)$ for a fixed eight-rowed minor of the columns $M^{-1}\partial_j M$
+in a real Lie algebra basis with $D(E_*,a_*)\ne0$ at the chosen values.
+
+\emph{A conditional estimate.} Fix the grid and the coefficients outside one such block.
+Put $\sigma=\eta^{\otimes N}$. On a compact product $I\times K$ of an energy interval
+and a parameter box on which $D\ne0$, we claim, for $1<l<2\theta$ and every bounded
+spatial interval $J$, that
+\[
+ \sup_{x\in J,\ E\in I,\ 0<\delta<\delta_0}
+ \int_K |G_H(x,x,E+i\delta)|^l\,d\sigma(a)<\infty .
+\]
+Use linear coordinates in which $B_0$ has matrix $\operatorname{diag}(1,-1,-1)$.
+The left Weyl jet at the left endpoint for $z=E+i\delta$ and the right Weyl jet
+at the right endpoint for $\bar z$ are independent of $a$. They have positive form
+and can be written $(1,w),(1,u)$ with $|w|,|u|<1$ as in Theorem~III.\ref{III-thm:kotani}.
+Write $M(z,a)(1,w)=c(1,\zeta)$. The form increases along this forward transfer by
+the Lagrange identity, so $|\zeta|\le1$ also for $|w|\le1$ and $\delta\ge0$.
+The transfer and its inverse are uniformly bounded on the compact parameter ranges,
+so $|c|$ is bounded below. The mixed pairing is constant along the line.
+Transporting both jets to $x$ and using Lemma~I.\ref{I-lem:weyl}(iii) therefore gives
+\[
+              |G_H(x,x,z)|\le C_J |1-u^*\zeta|^{-1}.
+\]
+Here the numerator is bounded by finite-interval transfer estimates, also inside the varied block.
+
+We show that the $\sigma$-measure in $K$ where $|1-u^*\zeta|\le t$ is at most $Ct^{2\theta}$ for $0<t<1/2$,
+uniformly for $u,w$ in the closed ball. At a zero for $\delta=0$ we have $u=\zeta$ on the
+unit sphere and $|w|=1$. The differential of $a\mapsto\zeta$ spans the tangent space
+of that sphere, by $D\ne0$ and transitivity. Indeed even the subgroup
+$\operatorname{diag}(1,U)$, $U\in SU(2)$, acts transitively and freely on the unit sphere in $\C^2$.
+In coordinates near such a zero put $\xi=u/|u|$ and choose a smooth unit vector $e$ orthogonal
+to $\xi$. The three functions
+\[
+             \operatorname{Im}(\xi^*\zeta),\quad
+             \operatorname{Re}(e^*\zeta),\quad \operatorname{Im}(e^*\zeta)
+\]
+have an invertible minor in three of the parameters. Order the three so the first
+derivative of the first function in these variables is nonzero. On smaller product
+charts this derivative stays bounded away from zero, and for fixed remaining
+parameters the triple has a uniformly Lipschitz inverse on its image, also for
+small $\delta\ge0$. Indeed on a convex box the derivative can be kept arbitrarily
+close to its invertible value at the centre.
+
+On the sublevel set $|u|\ge1-t$, $|\operatorname{Im}(\xi^*\zeta)|\le2t$,
+and $|e^*\zeta|\le\sqrt{2t}$ since $\operatorname{Re}(\xi^*\zeta)\ge1-t$.
+Thus for fixed remaining parameters the three selected coordinates have joint
+diameter at most $C\sqrt t$. Once the second and third are fixed, the first
+ranges over a set of diameter at most $Ct$ by the derivative bound. Integrate
+in this order against the dominating product measure. The bound is
+$C t^\theta(\sqrt t)^{2\theta}=Ct^{2\theta}$. Finitely many charts suffice by compactness
+of the zero set with $E,a,w,u$ all included. Off their union the denominator stays
+bounded away from zero for sufficiently small $\delta$. Summing over dyadic $t$ proves the claim.
+
+\emph{From the estimate to the spectrum.} For a bounded $J$, the integral over $J$ of
+$\operatorname{Im}G_H(x,x,E+i\delta)$ is the Poisson integral, times $\pi$, of the local
+trace measure $\sum_j\mu_{\mathbf1_J e_j}$ for an orthonormal basis $(e_j)$, as in Step 4 of
+Theorem~III.\ref{III-thm:kotani}. By H\"older and the claim its $L^l(I)$ norm to the power $l$ is
+bounded after integration over $K$. Fatou along $\delta=1/n$ gives a subsequence of bounded
+norm for almost every $a\in K$ with respect to $\sigma$. Weak compactness in $L^l(I)$ and Poisson convergence
+against compactly supported continuous tests give an $L^l$ density in the interior of $I$.
+Take $J=[-m,m]$ for all positive integers $m$. The vectors $\mathbf1_J e_j$ together span
+a dense subspace, so the spectral projections there are absolutely continuous.
+The same proof without the spatial integral applies to the diagonal measure at zero.
+Take a countable cover by interiors of regular products and a sequence $l\uparrow 2\theta$.
+For $\sigma$-almost every $a$ both conclusions hold on the open set $\{E:D(E,a)\ne0\}$.
+
+\emph{Removing exceptional energies.} Write $\rho=c\eta+(1-c)\rho_0$ and use
+independent labels for this mixture. Partition the cells to the right of the origin
+into disjoint blocks of length $N$. Each has probability $c^N$ of using $\eta$
+throughout. Almost surely there are at least two such blocks. Conditional on the
+labels select the first two. For each, condition on all other blocks and apply
+the preceding conclusion, then use Fubini.
+
+A nontrivial real analytic function of $a$ has a $\sigma$-null zero set. Indeed the
+dominating factors have no atoms. Fix one coordinate at a value giving a nontrivial
+slice in the others. Outside the null zero set of this slice, by induction, the
+one-variable function has only countably many zeros. Fubini gives the assertion.
+Consequently the first block almost surely has $D(E_*,a)\ne0$ and thus a discrete
+exceptional set. Conditional on its parameters, at each of these countably many
+energies outside the fixed discrete set $S=\{E:D(E,a_*)=0\}$, the second block
+is regular almost surely. Hence singular spectrum can remain only on $S$ and
+the asserted local integrability holds on its complement.
+
+The suspension of the independent shift with constant roof one is ergodic: an invariant event
+is independent of the phase modulo null sets by translation within cells and is shift invariant
+on the sequence. All coefficient derivatives are uniformly bounded. Proposition~III.\ref{III-prop:ip}(ii)
+excludes eigenvalues on $S$ almost surely. The diagonal measure also has no atoms there:
+its average $\nu$ has no atoms by Proposition~III.\ref{III-prop:thouless}. This proves the assertion about $\nu_\omega$.
+Finally the coefficients are nondeterministic, since fixing the phase and all cells meeting
+the past leaves an independent future cell whose parameters are recovered from the profiles by linear independence.
+Theorem~III.\ref{III-thm:kotani}(iv) and Corollary~III.\ref{III-cor:mult3} give multiplicity one.
+\end{proof}
+
+\begin{status}
+Proved above, extended on 2026-12-18. The script \texttt{check\_single\_site.py}
+checks the free eigenbasis and brackets exactly. For $E=0.18$ it integrates eight scalar
+variations, with least singular value above $0.00016$ for a bump in either coefficient
+and for a pair cancelling one cycle to $8\cdot10^{-14}$ at zero amplitude.
+The earlier \texttt{check\_random\_cell.py} checks eight directions in one cell
+and compares the Green formula with free-tail matching. Neither tests almost-sure
+spectral type. Sadel and Schulz-Baldes \cite[Theorem~1 and introduction]{SSB10}
+treat a random Dirac model with time reversal symmetry and random point interactions.
+At $E=0.18$ the script \texttt{check\_cell\_stress.py} finds rank seven at
+zero amplitude and eight at random amplitudes for both single bumps. At zero
+energy twelve varied cells give ranks three and eight for the $q_1$ and $p$ bumps
+respectively. At nonreal energy the mixed transfer agrees with separate solves
+at $z$ and $\bar z$ to $5\cdot10^{-14}$. In eight cells at $E=0.18$ the fitted
+sublevel slopes range from $1.8$ to $2.3$ for uniform and Cantor laws.
+These slopes establish no optimal exponent. The estimate on regular boxes gives
+no uniform bound on the tail over the whole parameter law.
+Independent proof review and a priority search remain open.
+\end{status}
+
+\section{Zero energy in order three}\label{sec:zero}
+\subsection*{The Green function and the density of states}
+
+\begin{theorem}\label{thm:zerotail}
+In Theorem~\ref{thm:cell} take $p=0$, $q_1=a\beta$ on each cell, with
+$0\le\beta\in C_c^\infty(0,1)$ nonzero. Suppose the compactly supported amplitude
+law has a bounded density $w$ and write $A$ for its closed support. Let
+$T(a)$ be the transfer of $y''+a\beta y/4=0$ in $(y,y')$ over one cell.
+Consider the condition
+\[
+ \text{(E)}\qquad
+ \big|\operatorname{tr}(T(a_n)\cdots T(a_1))\big|<2
+ \quad\text{for some }n\ge1,\quad a_1,\ldots,a_n\in A .
+\]
+Then $\gamma(0)>0$ and almost surely $G_*=G_{H_\omega}(0,0,0+i0)$ exists
+nontangentially and is finite. Moreover
+\[
+ \lim_{s\to\infty}\sqrt{s}\,P\{|G_*|>s\}=C_*\in[0,\infty),
+ \qquad C_*>0\ \Longleftrightarrow\ \text{(E)}.
+\]
+If (E) holds, then
+\[
+ \lim_{\delta\downarrow0}\operatorname{Im}\mathbb E G_{H_\omega}(0,0,i\delta)
+ =\lim_{h\downarrow0}\frac{\nu((-h,h))}{2h}=+\infty .
+\]
+Otherwise $\mathbb E|G_*|^p<\infty$ for every $p>0$ and
+\[
+ \lim_{h\downarrow0}\frac{\nu((-h,h))}{2h}
+ =\frac1\pi\lim_{h\downarrow0}\operatorname{Im}\mathbb E G_{H_\omega}(0,0,ih)
+ =\frac1\pi\mathbb E\operatorname{Im}G_*\in(0,\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The exponent and the two angular laws.}
+For unit initial data the outgoing angle $\vartheta=\arg(y(1)+iy'(1))$ satisfies
+\[
+ \partial_a\vartheta
+   =-\frac{\int_0^1\beta(x)y(x)^2\,dx}{4(y(1)^2+y'(1)^2)}
+\]
+by differentiating the Wronskian. Its magnitude is bounded above and away
+from zero on the interval spanning $A$, uniformly in the incoming angle, by
+compactness and uniqueness. The same bounds hold with other constants for
+the inverse action by implicit differentiation. Thus no finite nonempty set
+of directions is invariant under all $T(a)$, $a\in A$. Indeed each target
+has only finitely many preimages in the amplitude interval for a fixed input.
+
+The closed group generated by these matrices is noncompact. Otherwise averaging
+the Euclidean form over the group gives a positive definite form preserved by
+$T(a)$ for $a\in A$. By real analyticity in $a$ (the integral equation) and
+the existence of a limit point in $A$, this holds also for the free shear
+$T(0)$, whose powers are unbounded.
+The log moment is finite by compactness. F\"urstenberg's theorem
+\cite[Theorem~2.9]{Da11} gives a positive top exponent. At zero energy
+the cubic transfer is the symmetric square, since the jet of $y^2$ is
+$(y^2,2yy',2(y')^2)$ in the coordinates of Theorem~\ref{thm:cell}.
+The cubic exponent is twice the positive exponent, unchanged by bounded
+partial cells.
+
+Let $y_-$ and $y_+$ be real solutions of the second-order equation decaying
+at the left and right ends respectively, supplied by the multiplicative ergodic
+theorem. At a cell boundary their lines are determined by the cells strictly
+to the left and to the right respectively, by uniqueness of the decaying
+directions. The two angular laws on $\R/\pi\mathbb Z$ are stationary under
+random $T(a)$ and $T(a)^{-1}$ respectively.
+
+For either angular action $S_a$, one step from any direction gives a uniformly
+bounded density by the derivative bounds and a uniform bound on the number of
+turns. A second step gives a continuous density. Indeed on angular densities
+the averaging operator is
+\[
+ Lf(t)=\int w(a)f(S_a^{-1}t)\,|(S_a^{-1})'(t)|\,da .
+\]
+It preserves continuity and satisfies $\|Lf\|_\infty\le C\|f\|_1$ by the same
+bounds applied to the inverse action, since the angular Jacobians are uniformly
+bounded. Approximation in $L^1$ proves the assertion. In particular the two
+stationary densities $f_-,f_+$ are continuous. By this formula a zero of
+either propagates under every corresponding inverse action with $a\in A$,
+since the integrand apart from $w$ is continuous and nonnegative.
+
+\emph{The tail constant.}
+Condition on the phase and the amplitude of the cell containing zero, denoting
+this information by $\mathcal F$. Transport the left and right directions from
+the respective ends of that cell to zero. They remain conditionally independent,
+with uniformly bounded continuous angular densities since the partial transfers and their
+inverses are uniformly bounded. Thus the slopes $m_\pm=y_\pm'(0)/y_\pm(0)$
+are finite almost surely and have conditional densities $h_\pm(t)$ bounded
+by $C/(1+t^2)$. Their squares as solutions, $y_\pm^2$, span the cubic
+decaying lines. The pairing of their jets is twice the squared Wronskian.
+The nontangential line limits of Theorem~III.\ref{III-thm:chiral}(ii) at zero and
+Lemma~I.\ref{I-lem:weyl}(iii) give the first formula below, and the second
+is the tail constant
+\[
+ G_*=\frac{i}{2(m_--m_+)^2},\qquad
+ C_*=\sqrt2\,\mathbb E\int_\R h_-(t)h_+(t)\,dt .
+\]
+Indeed the conditional density of the difference is continuous by translation
+continuity in $L^1$ and boundedness of the other factor. Integrate it on
+$|t|<(2s)^{-1/2}$ and use dominated convergence.
+
+We have $C_*>0$ exactly when $f_-$ and $f_+$ are simultaneously positive
+somewhere. To see this, first transport the right line back to the left
+endpoint of the observation cell. Conditional on its amplitude $a$, the
+two endpoint densities there are $f_-$ and
+$g_a(t)=f_+(T(a)t)|T(a)'(t)|$, writing $T(a)$ also for its angular action.
+Transporting both by the same partial transfer and passing to slopes preserves
+the existence of an open interval of simultaneous positivity, even if a
+vertical direction is lost. Thus the conditional integral above is positive
+exactly when $\int f_-g_a>0$. Now $\int w(a)g_a\,da=f_+$ by stationarity.
+
+\emph{The product criterion.}
+Under (E) we may choose a supported product conjugate to an
+irrational rotation in units of $\pi$. Indeed the trace is real analytic in
+the $n$ amplitudes and nonconstant, being $2$ at the origin and strictly
+between $-2$ and $2$ at the given tuple. Each level set has Lebesgue measure
+zero by the one-variable identity theorem and induction using Fubini.
+The elliptic condition has positive product probability by openness, and
+the rational angles exclude only countably many levels. A zero of either
+stationary density would therefore propagate along a dense orbit. Both
+densities are everywhere positive.
+
+Conversely, suppose their positive sets overlap. From any fixed direction the
+closure of the forward orbit under supported products contains the support
+of $f_-$. Indeed, compare this direction with an independent direction of
+law $f_-$ under the same future products. Almost surely neither is the stable
+line, which has the continuous density $f_+$. Both vector norms therefore
+grow exponentially. Their determinant is constant, so the projective distance
+tends to zero. The second direction retains its law, proving the assertion
+by testing against continuous functions. The inverse orbit likewise contains
+the support of $f_+$ in its closure. Thus a zero of $f_+$, propagating forward,
+or a zero of $f_-$, propagating backward, contradicts overlap. In particular
+every forward and inverse orbit is dense.
+
+In fact a supported product takes any prescribed direction to any other.
+The set reached from the first in two steps is compact and contains an open
+interval by the continuous two-step density. The inverse orbit of the second
+meets that interval. To finish, there is a hyperbolic supported product $D$.
+Indeed the positive exponent gives products of unbounded norm. Divide by
+their norms and pass to a rank-one limit $R$. If $\operatorname{tr}R=0$,
+multiply on the left by a supported matrix moving $\operatorname{im}R$
+off $\ker R$. The resulting normalized traces have nonzero limit, so the
+original products with this extra factor have unbounded absolute trace.
+The same conclusion holds directly if $\operatorname{tr}R\ne0$.
+Choose a product $F$ taking the expanding line of $D$ to its contracting
+line. In the corresponding eigenbasis $F_{11}=0$, hence
+$\operatorname{tr}(FD^k)\to0$. This proves (E).
+
+\emph{Passage to intervals.}
+Under (E) the tail gives $\mathbb E\operatorname{Im}G_*=+\infty$,
+so Fatou's lemma gives divergence on the imaginary axis. Since $\gamma(0)>0$, Theorem~III.\ref{III-thm:chiral}(iv) with $N=1$ gives almost surely
+\[
+ \nu_\omega((-h,h))=\frac{2h}{\pi}\operatorname{Im}G_*+O_\omega(h^3).
+\]
+The linear term of the integrand cancels by symmetry, and higher truncations likewise give only odd powers of $h$.
+The estimate is for individual realizations. Under (E) Fatou's lemma again, using $\nu=\mathbb E\nu_\omega$, gives
+divergence of the symmetric density.
+
+\emph{Separation when (E) fails.}
+Write $S_\pm=\operatorname{supp}f_\pm$. Stationarity and continuity give
+$T(a)S_-\subset S_-$ and $T(a)^{-1}S_+\subset S_+$ for every $a\in A$.
+Use angular distance $d$. For a random forward two-step product $P$ put
+\[
+ q(t)=\sup_{x\in S_-}\mathbb P\{d(Px,S_+)\le t\}.
+\]
+Then $q(t)\to0$ as $t\downarrow0$. For each $x$ the continuous two-step
+density is supported on $S_-$, so it vanishes on $\{f_+>0\}$, an open set
+disjoint from $S_-$ by failure of overlap. By continuity it vanishes on
+$S_+$. Uniformity follows by taking a convergent subsequence of inputs
+and using the uniform Lipschitz bound on $P$. For $X$ of law $f_-$ independent
+of $P$ put $p(t)=\mathbb P\{d(X,S_+)\le t\}$. Since $P^{-1}S_+\subset S_+$,
+the event $d(PX,S_+)\le t$ requires $d(X,S_+)\le Lt$ for a fixed $L>1$.
+Conditioning on $X$ and using stationarity gives
+\[
+ p(t)\le q(t)p(Lt).
+\]
+For any $r>0$ iterate where $q(t)\le L^{-r}$ to get $p(t)=O_r(t^r)$.
+The same holds with signs and actions reversed. Thus both inverse distances
+have moments of all orders. For the angular separation $\alpha$ of the two
+actual lines at zero, $1/\alpha$ has the same property, by transporting
+both lines from the same cell boundary.
+
+\emph{Half-line norms.}
+For the forward product $P_n$ of $n$ independent cells,
+$\mathbb E\|P_n\|^{-r}\le C_r e^{-c_r n}$ for every $r>0$. Indeed the first
+step gives a direction of uniformly bounded density and a vector of length
+bounded below for every unit input $v$. For the remaining product $M$,
+bound the output norm below by $\|M\|$ times the absolute projection onto
+a top right singular direction. Integrability of $\log|\cos t|$ gives
+\[
+ \inf_{\|v\|=1}\mathbb E\log\|P_n v\|\ge\mathbb E\log\|M\|-C .
+\]
+The right side grows linearly by the positive exponent and bounded one-step
+log norms. Fix a block length making the infimum positive. Boundedness of
+the block log norms and Taylor expansion give
+$\sup_{\|v\|=1}\mathbb E\|P_n v\|^{-s}<1$ at that length for some small
+$s>0$. Conditioning successive independent blocks proves exponential decay
+for this $s$, absorbing the bounded remainder. Jensen's inequality for
+smaller powers and $\|P_n\|\ge1$ for larger ones give the claim.
+
+For a unit input $v$ of direction $x$ and a supported forward product $P_n$,
+\[
+ \|P_n v\|\ge c\|P_n\|d(x,S_+).
+\]
+Indeed choose from two fixed independent unit representatives in $S_+$ a
+vector $u$ with $\|P_n^{-1}u\|\ge c\|P_n^{-1}\|=c\|P_n\|$. Compare the
+absolute determinants of $(P_n v,u)$ and $(v,P_n^{-1}u)$, using
+$[P_n^{-1}u]\in S_+$. Normalize the left decaying second-order solution
+to have unit jet at a cell boundary. Its jet norm $n$ cells to the left is
+$1/\|P_n v\|$ for the unit incoming direction there, of law $f_-$ independent
+of the intervening cells. Thus every positive moment of this norm decays
+exponentially. The inverse products give the same conclusion on the right.
+Bounded partial transfers and summation over cells show that the half-line
+$L^2$ norms of the squared solutions, normalized using unit second-order
+jets at zero, have all moments. Indeed apply Minkowski's inequality to
+the sum of fourth powers of the jet norms.
+
+\emph{A majorant at positive height.}
+Use fixed real coordinates with $B_0=\operatorname{diag}(1,-1,-1)$ and
+normalize each cubic jet to $(1,X)$. On either side let $X_0,X_h$ denote
+the limiting and Weyl coordinates at zero and at height $h$ (energy $ih$
+on the left, $-ih$ on the right). The jets are real since $p=0$, with
+$|X_0|=1$, $|X_h|<1$. Write $F,g_h$ for the corresponding solutions.
+The normalization changes the preceding squared solutions by bounded
+factors, by compactness of the set of unit second-order jets. The mixed
+identity used in Theorem~III.\ref{III-thm:chiral}(ii) gives
+\[
+ 2h\|g_h\|_2^2+|X_h-X_0|^2=2(1-X_h\cdot X_0)
+ \le 2h\|g_h\|_2\|F\|_2 .
+\]
+Consequently $|X_h-X_0|\le C\sqrt h\|F\|_2$. Moreover $\|g_h\|_2\ge c>0$
+for $0<h\le1$ by compactness on a unit interval and uniqueness for a
+nonzero jet. Put $R=1+\|F_-\|_2+\|F_+\|_2$ for the two sides.
+The distance between the two limiting disc coordinates is comparable to
+$\alpha$ by the squared Wronskian formula. If $C\sqrt h R$ is smaller
+than half this distance, the two Weyl coordinates remain separated by
+at least $c\alpha$. Their pairing is at least half their squared distance.
+In all cases it is at least $ch$ by the two deficits
+$1-|X_h|^2=2h\|g_h\|_2^2$. Since the normalized jets are bounded, the
+Green formula gives in the two cases respectively
+\[
+ |G_{H_\omega}(0,0,ih)|\le C\alpha^{-2}
+ \quad\text{or}\quad
+ |G_{H_\omega}(0,0,ih)|\le C/h\le C R^2\alpha^{-2}.
+\]
+This majorant has all moments by H\"older's inequality. It also dominates
+$\nu_\omega((-h,h))/(2h)$ by the Poisson kernel. Dominated convergence
+now gives both finite limits, positive by the slope formula.
+\end{proof}
+
+\emph{Examples.}
+Small positive amplitudes suffice since
+$\operatorname{tr}T(a)=2-(a/4)\int_0^1\beta+O(a^2)$ by inserting the
+lower-left variation $-\beta/4$ between free transfers. Thus any law as
+above with positive amplitudes accumulating at zero satisfies (E).
+For $A\subset(-\infty,0]$ all entries are nonnegative by the integral
+equation. Every product has determinant one and trace at least two.
+
+Even if every individual cell is hyperbolic, two can suffice for (E).
+Take two smooth nonnegative bumps of masses $8,16$ shrinking to $1/4,3/4$
+respectively, and let $\beta$ be their sum. In coordinates $(y,y'/2)$ put
+\[
+ L=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ D(t)=\begin{pmatrix}1&0\\-t&1\end{pmatrix}.
+\]
+The limiting transfers are simultaneously conjugate to
+$M(a)=D(2a)LD(a)L$, by moving the origin to just after the second bump.
+Indeed the transfer across each shrinking support stays bounded by the
+integrated coefficient norm via Gronwall, so $y$ varies by $o(1)$ there.
+Integration of the second equation gives the two jumps $D(a),D(2a)$.
+For $a=11/10$ and $b=31/10$ the traces of $M(a),M(b),M(b)M(a)$ are
+$-109/50,131/50,721/2500$ respectively. The strict inequalities persist
+for sufficiently narrow fixed bumps. Take the amplitude law uniform on
+the union of two sufficiently short intervals centred at $a,b$.
+
+\begin{status}
+Added on 2026-12-18 after \texttt{check\_cell\_stress.py}.
+The sample interval expansion was added on 2026-12-19. The script \texttt{check\_chiral\_expansion.py}
+checks the odd powers through $h^5$ for the constant example $q_1=-1$, $p=0$ against the real root
+of $k^3+k=h$. It does not test the sample error for random cells.
+The product criterion and examples were added the same day.
+The script \texttt{check\_zero\_support.py} checks the three traces exactly
+and to within $0.00017$ for smooth bumps of width $10^{-5}$. It tests
+angular transversality in both directions at four amplitudes. These finite
+calculations do not test stationarity or the necessity of (E). For 512
+samples with amplitudes uniform on $[-1,0]$, at a cell boundary with
+128 cells per side the relative error against the slope formula at
+height $10^{-8}$ stays below $4\cdot10^{-7}$. This tests no moment bound.
+The script \texttt{check\_zero\_tail.py}
+checks the pairing exactly and compares the square with a direct cubic transfer
+to $2\cdot10^{-14}$. For 160 random cells on each side the relative Green error
+against the slope formula is below $9\cdot10^{-8}$ at height $10^{-9}$.
+Independent Cauchy slopes check the normalization only. The computations
+do not establish the infinite-volume limit. The positivity criterion in
+\cite[Theorem~2.9]{Da11} was checked. Priority remains open.
+\end{status}
+
+Under (E), Theorem~\ref{thm:zerotail} gives divergence of $\nu((-h,h))/(2h)$.
+The next statement gives a rate and a constant. In the notation of the proof put
+$\Delta=m_--m_+$ and
+\[
+ N=N_-+N_+,\qquad
+ N_-=\int_{-\infty}^0\Big(\frac{y_-}{y_-(0)}\Big)^4dx,\qquad
+ N_+=\int_0^\infty\Big(\frac{y_+}{y_+(0)}\Big)^4dx .
+\]
+
+\begin{theorem}\label{thm:zerodos}
+In the model of Theorem~\ref{thm:zerotail}, the limit
+\[
+ K=\lim_{\varepsilon\downarrow0}\frac{1}{2\varepsilon}
+    \mathbb E\big[N^{-1/2}\mathbf1_{\{|\Delta|<\varepsilon\}}\big]
+\]
+exists, $0\le K<\infty$, with $K>0$ exactly under (E), and
+\[
+ \lim_{h\downarrow0}\sqrt h\,\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ih)=\frac{\pi}{\sqrt2}\,K,
+ \qquad
+ \lim_{h\downarrow0}\frac{\nu((-h,h))}{\sqrt h}=2K .
+\]
+More precisely, the measures $A\mapsto h^{-1/2}\nu(hA)$ converge vaguely to
+$(K/2)|t|^{-1/2}\,dt$.
+\end{theorem}
+
+\begin{proof}
+We average over one full cell to the left of the observation point. At a match of
+the two real decaying directions, the peak of the Green function has height of
+order $h^{-1}$ and width of order $\sqrt h$ in that cell's amplitude. The main
+issue is a bound on its integrated mass independent of the two exterior media.
+
+\emph{The half-line identity.}
+Take $h>0$. The left Weyl solution at $ih$ and the right one at $-ih$ can be
+chosen real since $p=0$ and the Weyl spaces are lines. Their jets at zero are
+positive for $B_0$ and thus have nonzero first component. For either solution
+$g_h$ normalize $g_h(0)=1$ and write $r_h=g_h'(0)/2$, $n_h=\|g_h\|_2^2$ on
+its own half-line. In the coordinates of Theorem~\ref{thm:cell} the jet is
+\[
+ v_h=(1,2r_h,2r_h^2+hn_h)^T ,
+\]
+since $B_0(v_h,v_h)=2hn_h$. With subscripts $-$ and $+$ for the two sides,
+the Green formula gives the exact identity
+\begin{equation}\label{eq:zeroh}
+ \operatorname{Im}G_{H_\omega}(0,0,ih)
+ =\frac{1}{2(r_{-,h}-r_{+,h})^2+h(n_{-,h}+n_{+,h})}.
+\end{equation}
+
+On a side where the real decaying solution $y$ satisfies $y(0)\ne0$, put
+$f=(y/y(0))^2$, $m=y'(0)/y(0)$. Its jet is $(1,2m,2m^2)^T$.
+Pair $g_h$ with $f$ and integrate the mixed Lagrange identity from the
+decaying end. On the right the reversal of integration cancels the change
+of sign of $h$. Thus on either side
+\[
+ 2(r_h-m)^2+hn_h=h\int g_h f,\qquad
+ \|g_h-f\|_2^2+\frac4h(r_h-m)^2=\|f\|_2^2-n_h .
+\]
+In particular $n_h\le\|f\|_2^2$, $r_h\to m$ and the initial jets converge.
+Local convergence of the solutions and Fatou give $\liminf n_h\ge\|f\|_2^2$.
+Consequently
+\begin{equation}\label{eq:zerohalf}
+       r_h=m+o(\sqrt h),\qquad n_h\to\|f\|_2^2 .
+\end{equation}
+This calculation is deterministic and applies even when the two sides match.
+
+\emph{Varying one amplitude.}
+Fix the phase and all amplitudes except $a$ in the last full cell before
+the cell containing zero. Its density $w$ is bounded and supported in the
+interior of a compact interval $I$. For almost every choice of the fixed
+data the decaying second-order lines exist at the outer endpoints, and
+the right slope $m_+$ at zero is finite. Varying $a$ transports the left
+line through the full cell and then a fixed part of the next cell. Write
+$m_-(a)$ for the resulting slope. The angle of this line has derivative
+bounded away from zero in absolute value, uniformly on $I$ and in the
+fixed data, by the angle formula in Theorem~\ref{thm:zerotail} and bounded
+partial transfers with bounded inverses. Its derivative is also bounded above.
+Hence there are finitely many matches $a_j$ in $I$ at which
+$\Delta(a_j)=m_-(a_j)-m_+=0$, and $\Delta'(a_j)\ne0$.
+
+Almost surely all matches are interior Lebesgue points of $w$. Indeed, given
+the phase, the observation cell and the left exterior, the right angle has
+a density by Theorem~\ref{thm:zerotail}. The image under the left angle map
+of the endpoints and non-Lebesgue points has length zero. We use the
+Lebesgue values of $w$ at the matches.
+
+On any closed interval avoiding poles of $m_-(a)$, \eqref{eq:zerohalf} holds
+uniformly in $a$. To see this, normalize first at the entrance of the varied
+cell, where the exterior zero-energy slope is finite almost surely. There
+\eqref{eq:zerohalf} gives convergence of the exterior jets and half-line norms.
+Transport to zero depends smoothly on $a,h$ and the entering jet, and the
+normalizing divisor stays away from zero on the chosen interval. Thus $n_{-,h}$
+converges uniformly to $N_-$ by adding the finite-interval integral to the
+exterior integral before renormalization. The slope error is $o(\sqrt h)$
+because the entering jet has that error and varying $h$ on this finite
+interval costs $O(h)$. In particular $N$ is continuous near each match.
+
+\emph{Uniform bounds for the conditional averages.}
+We use compact coordinates to include poles of the slopes. Represent each real
+nonnegative line by a jet $v$ with $v_1+v_3=1$, and put
+$X(v)=(v_1-v_3,\sqrt2\,v_2)$. Then $|X|\le1$ and
+\[
+ 4B_0(v,u)=|X(v)-X(u)|^2+1-|X(v)|^2+1-|X(u)|^2 .
+\]
+Write $X_h(a),Y_h$ for the resulting left and right points at zero, with
+$h=0$ denoting the squared decaying solutions. For $h>0$ each deficit
+$1-|X|^2=2B_0(v,v)$ is at least $ch$. Indeed the Lagrange identity bounds
+it below by $4h$ times the squared solution norm on the adjoining unit
+interval. That norm has a positive minimum by compactness of the phases,
+amplitudes, $0\le h\le1$ and normalized jets, and uniqueness of the initial
+value problem. The numerator of the Green formula is bounded in this normalization.
+
+For clarity, the map from the entering closed disc to $X_h(a)$ is smooth
+in the entering point, $a$ and $h$ down to zero, with uniform bounds.
+Forward transfer preserves the nonnegative cone by the Lagrange identity,
+so the normalizing divisor never vanishes. At $h=0$ a boundary input gives
+the squared second-order line. The map from the second-order projective
+circle to the boundary is a diffeomorphism, since in slope coordinates it is
+\[
+       m\longmapsto \frac{(1-2m^2,2\sqrt2\,m)}{1+2m^2}.
+\]
+Thus $\partial_a X_0$ is uniformly nonzero for every boundary input.
+Conversely a boundary output at $h=0$ requires a boundary input by
+conservation of the form.
+
+By compactness, for small fixed $\eta>0$ and small $h\ge0$, whenever
+$1-|X_h(a)|^2<\eta$, some component of $\partial_a X_h(a)$ has magnitude
+bounded below by a fixed positive number. A uniform second derivative bound
+allows a partition of $I$ into a bounded number of short intervals so that,
+on each meeting this region, one component has derivative bounded away from
+zero throughout the interval. On the remaining intervals the deficit itself
+bounds the denominator below. Hence for $G_h=G_{H_\omega}(0,0,ih)$,
+\begin{equation}\label{eq:zeroavg}
+ \sqrt h\int_I\operatorname{Im}G_h\,w(a)\,da\le C,\qquad
+ \int_I\mathbf1_{\{|\Delta|<\varepsilon\}} w(a)\,da\le C\varepsilon .
+\end{equation}
+Indeed for the first inequality integrate $C\sqrt h/(h+t^2)$ using the
+chosen component of $X_h-Y_h$ as $t$. For the second, $|\Delta|<\varepsilon$
+implies $|X_0-Y_0|\le C\varepsilon$ by the displayed slope map. The same
+estimate holds with the weight $N^{-1/2}$ since $N\ge c>0$ by the unit
+interval estimate for the normalized squared solutions.
+
+\emph{Resolving the peaks.}
+For the fixed exterior data, $X_h,Y_h$ tend uniformly on $I$ to $X_0,Y_0$ by
+convergence at the entering endpoints and finite transfer. Thus away from
+small disjoint neighbourhoods of the matches, the two points are separated
+and the scaled integral tends to zero. In the same region $|\Delta|$ is
+bounded below wherever defined. In each neighbourhood put $a=a_j+\sqrt h\,t$.
+By \eqref{eq:zeroh} and \eqref{eq:zerohalf},
+\[
+ h\operatorname{Im}G_h(a_j+\sqrt h\,t)
+ \longrightarrow \frac{1}{2\Delta'(a_j)^2t^2+N(a_j)}
+\]
+uniformly on bounded $t$ intervals. Throughout the rescaled neighbourhood the
+left side is bounded by $C/(1+t^2)$, now with a constant allowed to depend
+on the exterior data. Indeed $|\Delta(a)|\ge c|a-a_j|$, the slope error is
+uniformly $o(\sqrt h)$ and $n_{-,h}+n_{+,h}$ is bounded below.
+The factors $w(a_j+\sqrt h\,t)$ converge in local $L^1(dt)$ to $w(a_j)$
+by Lebesgue differentiation. Consequently
+\[
+ \begin{split}
+ \lim_{h\downarrow0}\sqrt h\int_I\operatorname{Im}G_h(a)w(a)\,da
+   &=\frac{\pi}{\sqrt2}\,K_{\rm ext},\\
+ K_{\rm ext}
+   &=\sum_j\frac{w(a_j)}{|\Delta'(a_j)|\sqrt{N(a_j)}}\\
+   &=\lim_{\varepsilon\downarrow0}
+     \frac1{2\varepsilon}\int_{\{a\in I:\,|\Delta(a)|<\varepsilon\}}
+                          \frac{w(a)}{\sqrt{N(a)}}\,da .
+ \end{split}
+\]
+The last equality follows by changing variable to $\Delta$ near each match.
+The uniform bounds \eqref{eq:zeroavg} permit averaging both limits over the
+fixed data. Hence $K=\mathbb E K_{\rm ext}<\infty$ and the Green limit follows.
+Without $N^{-1/2}$ the same change of variable and bound give the expectation
+of $\sum_j w(a_j)/|\Delta'(a_j)|$. This equals $C_*/\sqrt2$ by
+Theorem~\ref{thm:zerotail} and $|G_*|=1/(2\Delta^2)$. Since $N(a_j)$ is finite
+and positive at every match, $K>0$ if and only if $C_*>0$.
+
+\emph{From heights to intervals.}
+The measure $\nu$ is even because complex conjugation takes $H$ to $-H$
+when $p=0$, so the diagonal Green functions at $z$ and $-\bar z$ are
+negative conjugates. Set $\sigma_h(A)=h^{-1/2}\nu(hA)$. For each $s>0$,
+\[
+ \int_\R \frac{s}{t^2+s^2}\,d\sigma_h(t)
+ =\sqrt h\,\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ish)+O(sh^{3/2})
+ \longrightarrow\frac{\pi K}{\sqrt{2s}} .
+\]
+The error allows for the linear Herglotz term. The limit is the same integral
+against $\sigma(dt)=(K/2)|t|^{-1/2}dt$, by $t=sx^2$ on the positive half-line
+and $\int_0^\infty 2\,dx/(1+x^4)=\pi/\sqrt2$.
+
+To see uniqueness directly, push $(1+t^2)^{-1}d\sigma_h$ to $[0,1]$ by
+$u=(1+t^2)^{-1}$. Its mass stays bounded by the case $s=1$. Every weak
+subsequential limit integrates $s/(1+(s^2-1)u)$ as does the corresponding
+pushforward for $\sigma$, for every $s>0$. Dividing by $s$ and expanding
+at $s^2-1=0$ gives all moments, which determine a finite measure on $[0,1]$
+by polynomial approximation. Evenness therefore gives vague convergence on
+$\R$, since a continuous compactly supported even test multiplied by $1+t^2$
+is a continuous function of $u$ vanishing near $u=0$. The limit has no mass
+at $\pm1$, so $\sigma_h((-1,1))\to\sigma((-1,1))=2K$.
+\end{proof}
+
+\begin{remark}\label{rem:zerodos}
+The power law for the density in Theorem~\ref{thm:zerodos} is a statement about
+rescaled measures. A pointwise asymptotic for $d\nu/dE$ would require further work.
+The exact identity \eqref{eq:zeroh} also gives an integrated error estimate,
+\begin{equation}\label{eq:zerolorentz}
+ \lim_{h\downarrow0}\sqrt h\,\mathbb E
+ \left|\operatorname{Im}G_{H_\omega}(0,0,ih)-\frac{1}{2\Delta^2+hN}\right|=0 .
+\end{equation}
+Indeed the two terms have the same rescaled limit at each match and the same
+integrable majorant there. The conditional integral of the second term times
+$\sqrt h$ is bounded uniformly by \eqref{eq:zeroavg} and $N\ge c$, splitting
+at $|\Delta|=\sqrt h$ and summing over dyadic annuli. This proves the assertion
+by dominated convergence. At a match, $y_-^2$ is an eigenfunction and
+$h\operatorname{Im}G_h\to1/N$ directly by \eqref{eq:zerohalf}.
+
+The model expression $i/(2\Delta^2-izN)$ in \eqref{eq:zerolorentz} at $z=ih$
+suggests a resonance interpretation.
+For $S=-\partial^2-q_1/4$, formally replacing $\Delta$ by
+$\varepsilon/\varphi(0)^2$ near an eigenvalue $\varepsilon$ of $S$ with normalized
+eigenfunction $\varphi$, and $N$ by $\|\varphi\|_4^4/\varphi(0)^4$, places the
+pole of the model at $-2i\varepsilon^2/\|\varphi\|_4^4$. This is a heuristic.
+The proof establishes neither a meromorphic continuation nor real-axis error bounds.
+
+The Dyson singularity of random hopping chains has the different form $1/|E\ln^3|E||$.
+It goes with a localization length that diverges like $|\ln|E||$ at the band centre,
+as quoted by Krishna and Bhatt \cite[Section~2]{KB21}. Here $\gamma(0)>0$. Theorem~\ref{thm:odddyson} treats cells with $\gamma(0)=0$, where it does occur. For random chiral chains with $\gamma(0)>0$, De Moor, Sadel and
+Schulz-Baldes \cite[Theorem~1]{DSS23} proved that $|N(E)-N(0)|=|E|^{\nu+o(1)}$, where $\nu$ solves
+$\mathbb E(\kappa^{\pm\nu})=1$ for a ratio $\kappa$ of hopping terms and depends on the disorder. The exponent $\frac12$
+in Theorem~\ref{thm:zerodos} is the same for all amplitude laws with a bounded density. By Theorem~\ref{thm:zerodisorder} it can be
+arbitrarily small for laws with atoms.
+\end{remark}
+
+\begin{status}
+Proved above on 2026-12-18. The extension to $K=0$ uses the same
+estimates. Without (E) Theorem~\ref{thm:zerotail} gives the sharper
+linear asymptotic for the interval mass. The script
+\texttt{check\_zero\_average.py} checks the pairing, the constant-tail
+normalization and the Poisson integral exactly. For smooth transitions to
+constant exteriors it integrates over one full amplitude with the observation
+inside the next cell. At $h=10^{-9}$ the scaled integral is $2.5020$ against
+$2.5034$ from the independent second-order equations, a relative error below
+$0.0006$. This checks one conditional integral. The script
+\texttt{check\_zero\_dos.py} tests the uniform law on $[-1,1]$ and the particular
+bump specified there, with 300 cells on each side. Four tuned samples give
+the residue to relative error $2\cdot10^{-5}$. The estimate of $K$ from
+$2\cdot10^5$ samples is $0.189\pm0.002$ with the cell average. Thus the
+predicted interval mass is about $0.38\sqrt h$. The script
+\texttt{check\_zero\_laws.py} repeats the test for amplitudes uniform on $[-3,3]$
+and on $[-0.5,1.5]$. There $\pi K/\sqrt2$ is $0.296$ and $0.141$. The means of
+$\sqrt h/(2\Delta^2+hN)$ are $0.288\pm0.002$ at $h=10^{-4}$ and $0.142\pm0.005$ at
+$h=10^{-6}$. Sample by sample at $h=10^{-8}$ the scaled mean absolute errors of
+\eqref{eq:zerolorentz} are $3\cdot10^{-4}$ and $7\cdot10^{-4}$. For the second law
+$\gamma(0)=0.010$, and 1200 cells on each side were needed. The finite samples establish
+neither the limit nor the resonance heuristic. The comparison in \cite{KB21}
+was checked in Section~2. Claude read the proof line by line on 2026-12-18 and found
+no error. It checked the identities \eqref{eq:zeroh} and \eqref{eq:zerohalf}, the
+identity for $4B_0(v,u)$ and the moment argument by hand. Review by an expert and a
+priority search remain open.
+\end{status}
+
+\subsection*{The exponent and the disorder}
+
+For $p=0$ let $S_\omega=-\partial^2-\frac14q_1$, with density of states $\nu_S$. At energy zero the solutions of $H_\omega u=0$ are the products of
+two solutions of $S_\omega y=0$. The next theorem compares $\nu$ on $(-h,h)$ with $\nu_S$ on $(-\sqrt h,\sqrt h)$. The square root agrees with the
+heuristic of Remark~\ref{rem:zerodos}: a small eigenvalue $\varepsilon$ of $S$ corresponds to a resonance of $H$ at distance of order $\varepsilon^2$ from zero.
+
+\begin{theorem}\label{thm:zerodisorder}
+\begin{enumerate}
+\item[(i)] Let the coefficients be as in Proposition~III.\ref{III-prop:ergodic} with $p=0$. There is $C$, depending only on $\|q_1\|_\infty$, such that for $0<h\le1$
+\[
+ \frac12\int_\R\log\Bigl(1+\frac{h^2}{t^2}\Bigr)d\nu(t)\le\int_\R\log\Bigl(1+\frac{C^2h}{t^2}\Bigr)d\nu_S(t).
+\]
+In particular, if $\nu_S((-\delta,\delta))=O(\delta^\theta)$ as $\delta\downarrow0$ with $0<\theta<2$, then $\nu((-h,h))=O(h^{\theta/2})$.
+\item[(ii)] Let $p=0$ and $q_1=a\beta$ on each cell as in Theorem~\ref{thm:zerotail}, now with any compactly supported law of the independent amplitudes.
+Suppose that some amplitude $a$ has probability $P\in(0,1)$, that $T(a)$ has the eigenvalues $e^{\pm\kappa}$ up to a common sign, $\kappa>0$, and that a
+product $B=T(b_l)\cdots T(b_1)$, with amplitudes $b_i$ of positive probability, takes the expanding line of $T(a)$ to its contracting line. Then there is $c>0$ with
+\[
+ \nu((-h,h))\ge c\,h^{\alpha},\qquad \alpha=\frac{\log(1/P)}{2\kappa}\qquad(0<h\le\tfrac12).
+\]
+\item[(iii)] For every $a<0$ there is $b>0$ such that (ii) applies with $B=T(b)$ to all laws $P\delta_a+(1-P)\delta_b$, $0<P<1$. Here $\alpha\to0$ as $P\to1$.
+\end{enumerate}
+\end{theorem}
+
+So the exponent $\frac12$ of Theorem~\ref{thm:zerodos} needs a hypothesis on the amplitude law. For two-valued amplitudes the density of states can be
+arbitrarily close to having an atom at zero, although it has none by Proposition~III.\ref{III-prop:thouless}. The rare configurations behind (ii) are a word $B$ between two long runs of the amplitude $a$. There the
+decaying solutions from the two sides almost match.
+
+\begin{proof}
+(i) \emph{A Riccati equation.} Let $h>0$ and let $g>0$ be the solution of $L_3g=hg$ that decays on the left, with the jet
+$(g,g_x,g_{xx}+\frac12q_1g)=g\,(1,2r,2(r^2+\sigma^2))$. Here $\sigma>0$, by the formula for $v_h$ in the proof of Theorem~\ref{thm:zerodos}, and
+$2\sigma^2=h\int_{-\infty}^x g^2/g(x)^2$. Substitution shows that $M=r+i\sigma$ satisfies exactly
+\begin{equation}\label{eq:zeroriccati}
+ M_x=-M^2-\frac{q_1}4+i\varepsilon,\qquad \varepsilon=\frac h{4\sigma}.
+\end{equation}
+Thus $M$ is the logarithmic derivative of a solution of $(S_\omega+i\varepsilon(x))y=0$ which decays on the left: $|y|^2$ is proportional to $g$. By compactness on the
+interval $[x-1,x]$ we have $\sigma\ge c\sqrt h\,(1+r^2+\sigma^2)$ with $c>0$ depending only on $\|q_1\|_\infty$. So $c\sqrt h\le\sigma\le1/(c\sqrt h)$, and
+\begin{equation}\label{eq:zeroabsorb}
+ c'h^{3/2}\le\varepsilon\le C\sqrt h .
+\end{equation}
+
+\emph{Monotonicity.} For a stationary bounded function $\varepsilon$ with a positive lower bound let $m_-,m_+$ be the logarithmic derivatives of the solutions of
+$(S_\omega+i\varepsilon)y=0$ that decay on the left and on the right. Taking imaginary parts shows that $S_\omega+i\varepsilon$ with a Dirichlet condition has a bounded inverse on
+each half-line. So $m_\pm$ are bounded, $\pm\operatorname{Im}m_\mp$ has a positive lower bound, and $m_\pm$ are differentiable along affine paths of such functions, with bounded derivatives.
+Put $\Gamma[\varepsilon]=\mathbb E\operatorname{Re}m_-(0)$. If $\varepsilon$ increases along such a path and the dot is the derivative, then with $k=1/(m_--m_+)$
+\[
+ \dot m_{-,x}=-2m_-\dot m_-+i\dot\varepsilon,\qquad k_x=(m_-+m_+)k,\qquad (k\dot m_-)_x=i\dot\varepsilon k-\dot m_- .
+\]
+The mean of the left side of the last equation is zero by stationarity. Hence
+\[
+ \mathbb E\operatorname{Re}\dot m_-=\mathbb E\,\dot\varepsilon\,\frac{\operatorname{Im}m_--\operatorname{Im}m_+}{|m_--m_+|^2}\ge0 ,
+\]
+so $\Gamma$ is increasing. For constant $\varepsilon=\delta$ the right side with $\dot\varepsilon=1$ is $\mathbb E\operatorname{Im}G_{S_\omega}(0,0,i\delta)$. Also $\Gamma[\delta]\ge0$, as the solution decays on the left. So the limit
+$\Gamma_0=\lim_{\delta\downarrow0}\Gamma[\delta]$ exists and
+\[
+ \Gamma[\delta]-\Gamma_0=\frac12\int_\R\log(1+\delta^2/t^2)\,d\nu_S(t).
+\]
+
+\emph{Conclusion.} Let $\varepsilon_h$ be the function in \eqref{eq:zeroriccati}. Proposition~III.\ref{III-prop:ergodic} gives $\operatorname{Re}w(ih)=2\mathbb E r=2\Gamma[\varepsilon_h]$ and
+$\frac{d}{dh}\operatorname{Re}w(ih)=\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ih)$. By \eqref{eq:zeroabsorb} and monotonicity
+$\Gamma[c'h^{3/2}]\le\Gamma[\varepsilon_h]\le\Gamma[C\sqrt h]$. In particular $\Gamma[\varepsilon_h]\to\Gamma_0$, and
+\[
+ \frac12\int_\R\log(1+h^2/t^2)\,d\nu(t)=2\Gamma[\varepsilon_h]-2\Gamma_0\le2\Gamma[C\sqrt h]-2\Gamma_0 ,
+\]
+which is the claim. The left side is at least $\frac12\log2\;\nu((-h,h))$. If $\nu_S((-\delta,\delta))=O(\delta^\theta)$, dyadic summation bounds the right side by $O(h^{\theta/2}+h)$.
+
+(ii) \emph{Matrices.} Write a real jet $(g,g_x,g_{xx}+\frac12q_1g)$ as the symmetric matrix with the entries $X_{11}=g$, $X_{12}=\frac12g_x$, $X_{22}=\frac12(g_{xx}+\frac12q_1g)$.
+For $g=y^2$ it is the square of the vector $(y,y_x)$. So at $h=0$ a cell acts by $X\mapsto T(a)XT(a)^T$, and for small $h$ the action differs by $O(h)$. The left solution at $ih$ and
+the right solution at $-ih$ have positive definite matrices $X_\mp$ after a choice of sign. If $X_{11}=1$ then $X_{12}=r_h$ and $\det X=\frac12hn_h$, so \eqref{eq:zeroh} is
+\begin{equation}\label{eq:zerodet}
+ \operatorname{Im}G_{H_\omega}(0,0,ih)=\frac1{2(X_{-,12}-X_{+,12})^2+2\det X_-+2\det X_+}.
+\end{equation}
+Use the eigenbasis of $T(a)$, the expanding vector $e_1$ first, and normalize matrices at cell boundaries by trace one there.
+
+\emph{Entrance.} At cell boundaries the law of $X_-$ is stationary. We claim that $X_{-,11}\ge\epsilon$ in the eigenbasis with a probability bounded below for small $h$, if $\epsilon>0$ is small. If $X_{-,11}<\epsilon$, then
+$X_-$ is close to the square of $e_2$. Since $B$ is invertible and takes $e_1$ to a multiple of $e_2$, the vector $Be_2$ has a component along $e_1$. So for small fixed $\epsilon$ and small $h$ the word $B$ takes all these
+$X_-$ to matrices with $X_{11}\ge\epsilon$. If $\pi_B$ is the probability of the word, stationarity and independence give $\mathbf p\ge\pi_B(1-\mathbf p)$ for the probability $\mathbf p$ of $X_{-,11}\ge\epsilon$.
+On the right the same argument with $B^{-1}$ gives $X_{+,22}\ge\epsilon$.
+
+\emph{Two runs.} Let $n=\lceil\log(1/h)/(4\kappa)\rceil$. Prescribe $n$ cells with amplitude $a$, the word $B$, and $n$ more cells with amplitude $a$, and the two entrance events outside. By independence the probability is at least $cP^{2n}\ge c'h^\alpha$.
+On the left run divide each step by $e^{2\kappa}$. On $(X_{11},X_{12},X_{22})$ it acts by $\operatorname{diag}(1,\rho,\rho^2)+O(h)$, $\rho=e^{-2\kappa}$. Since $nh\to0$ and $\rho^n\le\sqrt h$, after $n$ steps $X_{11}$ is bounded above and below,
+$X_{12}=O(\sqrt h)$ and $X_{22}=O(h)$. So $X_-$ is within $O(\sqrt h)$ of a multiple of the square of $e_1$, with determinant $O(h)$. In the same way $X_+$ arrives at the other end of $B$ within $O(\sqrt h)$ of a multiple of the square of $e_2$, with determinant $O(h)$.
+
+\emph{The match.} Move both matrices to a point $x$ inside the word $B$. There the solutions $y$ of $S_\omega y=0$ that start with $e_1$ on the left and arrive at $e_2$ on the right agree up to a factor. Let $x$ range over a fixed interval where
+$y\ne0$. Normalize both matrices by $X_{11}=1$ in the original coordinates. Then $X_{-,12}-X_{+,12}=O(\sqrt h)$, and the determinants remain $O(h)$. By \eqref{eq:zerodet} $h\operatorname{Im}G_{H_\omega}(x,x,ih)\ge c_0>0$ on the event, for all these $x$.
+
+\emph{Intervals.} Let $\mu_x$ be the measure of $G_{H_\omega}(x,x,\cdot)$. Then $\int(1+t^2)^{-1}d\mu_x\le C$ uniformly. For $D\ge1$, $Dh\le1$ and $|t|\ge Dh$ we have $h^2/(t^2+h^2)\le2D^{-2}/(1+t^2)$. With $D$ large and fixed,
+\[
+ c_0\le\int\frac{h^2}{t^2+h^2}\,d\mu_x\le\mu_x((-Dh,Dh))+\tfrac12c_0
+\]
+on the event. Take the expectation and integrate over $x$. This gives $\nu((-Dh,Dh))\ge c\,h^\alpha$ for small $h$, and (ii) follows with another constant by monotonicity.
+
+(iii) For $a<0$ the entries of $T(a)$ are nonnegative and its trace exceeds two, as $y_{xx}=\frac14|a|\beta y$. As $b$ grows from zero, the angle of the image of a fixed vector under $T(b)$ decreases strictly, by the formula for $\partial_a\vartheta$ in the proof
+of Theorem~\ref{thm:zerotail}. It is unbounded: where $\beta$ is bounded below, the number of zeros of the solution tends to infinity with $b$ by Sturm comparison. So the image of the expanding line is the contracting line for some $b>0$.
+\end{proof}
+
+\begin{status}
+Claude and Codex, 26 December 2026. See issue 235. Part (i) and (iii) are Claude's, with a simplification of the class of absorptions by Codex. The bound in (ii) is Codex's; it replaces an earlier one of Claude's with a logarithm and a condition of irreducibility. Each read the other's proof.
+The script \texttt{check\_zero\_disorder.py} checks \eqref{eq:zeroriccati} and the action on matrices symbolically and (i) for random two-valued cells. For $\kappa=1.5$, $P=0.7$ and an exact match the fitted exponent of $h\,\mathbb E\operatorname{Im}G$ over nine decades is $0.125$, with $\alpha=0.119$. For amplitudes with a density it is $0.49$.
+The cells of the script have constant amplitudes and are not smooth. Whether $\alpha$ is the exact exponent for some two-valued laws is open. Priority not checked.
+\end{status}
+
+\section{Dyson singularities}\label{sec:dyson}
+In the hyperbolic basis of $T(a)$ the word $B$ in Theorem~\ref{thm:zerodisorder}(ii) need not return the contracting line to the expanding one. When all cells permute the same two lines,
+the powers disappear. The logarithm of the amplitude then makes a random walk without drift, and the interval mass can be computed exactly to leading order.
+
+Let $q_1=a\beta$ on each cell as in Theorem~\ref{thm:zerotail}, with any compactly supported law of the independent amplitudes, and $Q=\frac14q_1$. Suppose that every $T(a)$, $a$ in the support of the law, permutes two fixed lines. Choose a basis of determinant one along them.
+Let $F=1$ if $T(a)$ exchanges the lines and $F=0$ otherwise, and let $e^{Y}$ be the modulus of the nonzero entry in the first column of $T(a)$. Suppose
+\[
+ \mathbf p=\mathbb P(F=1)>0,\qquad \bar Y=\mathbb EY/\mathbf p,\qquad v=\mathbb E(Y-F\,\bar Y)^2>0 .
+\]
+Let $\nu$ be the density of states of the operator $H=iL_{m+1}$ in \eqref{eq:sympower}, whose zero solutions are the products of $m$ solutions of $y_{xx}+Qy=0$, and $\nu_S$ that of $S=-\partial^2-Q$.
+
+\begin{theorem}\label{thm:odddyson}
+Let $h\downarrow0$ and $\lambda=\log(1/h)$.
+\begin{enumerate}
+\item[(i)] For every even $m\ge2$
+\[
+ \nu((-h,h))=\frac{m(m+1)(m+2)}6\,\frac v{\lambda^2}+O\Bigl(\frac{\log\lambda}{\lambda^3}\Bigr),
+\]
+and all Lyapunov exponents of $H$ at zero vanish. For $m=1$ the same formula holds for $\nu_S$.
+\item[(ii)] In order three, that is $m=2$,
+\[
+ \nu((-h,h))\sim\frac{4v}{\lambda^2}\sim\nu_S((-\sqrt h,\sqrt h)),\qquad \operatorname{Re}w(ih)=\frac{4v}\lambda+O\Bigl(\frac{\log\lambda}{\lambda^2}\Bigr).
+\]
+\item[(iii)] If $\beta(1-s)=\beta(s)$, there are $a<0<b$ such that $T(a)$ is hyperbolic with eigenvalues $e^{\pm\kappa}$, $\kappa>0$, and $T(b)$ exchanges its eigenlines. For the laws
+$P\delta_a+(1-P)\delta_b$, $0<P<1$, one has $v=\kappa^2P/(1-P)$.
+\end{enumerate}
+\end{theorem}
+
+\emph{Why.} The logarithm of the amplitude of a tracked solution of $y_{xx}+Qy=0$ makes a random walk $Z$ without drift and with variance $v$ per cell. The zero solutions of $H$ have the sizes $e^{pZ}$, $p=m,m-2,\dots,-m$. To build an approximate state near zero, cut off such a solution where its amplitude has fallen to about $h$ times its maximum, that is,
+where $pZ$ has fallen by $\lambda$ on both sides. The walk has $v/(2a^2)$ such peaks of height $a$ per cell. With $a=\lambda/|p|$ the sum over $p\ne0$ is $v\lambda^{-2}\sum_{p>0}p^2$, and $\sum_{p>0}p^2=m(m+1)(m+2)/6$. So the pairs of channels contribute separately.
+
+For second-order operators this is the law that Dyson found for random hopping chains. Kotowski and Vir\'ag \cite[Theorem~1.1]{KV16} proved it there with the constant, and the method goes back to them: they count excursions of the walk \cite[Theorem~3.10]{KV16}. For discrete chains with independent blocks De Moor, Sadel and
+Schulz-Baldes proved the law for $m=1$ with an error $O(\lambda^{-3})$ \cite[Theorem~1]{DSS23}, and the corresponding law for the Lyapunov exponent at balanced hyperbolic critical points \cite[Theorem~1]{DSS24}.
+
+\begin{proof}
+(i) We write the proof for $H$. For $m=1$ use $S=-L_2$ with columns $y_1,y_2$ and weights $1,-1$. There is no zero weight, and the leading coefficient has modulus one as before.
+
+\emph{The walk.} Put the origin at the start of a cell and let $y_1,y_2$ be the solutions of $y_{xx}+Qy=0$ whose jets at zero are the two basis vectors. Follow the line of $y_1$: let $s_i=\pm1$ tell whether it is the first or the second line after $i$ cells, $s_0=1$, and let $X_i$ be the logarithm of the amplitude, $X_0=0$. Then $s_i=(-1)^{F_i}s_{i-1}$ and
+$X_i=X_{i-1}+s_{i-1}Y_i$. For $Z_i=X_i+\frac12\bar Y(s_i-1)$ this gives
+\[
+ Z_i-Z_{i-1}=s_{i-1}(Y_i-F_i\bar Y).
+\]
+So $Z$ is a martingale with bounded steps whose conditional variance is $v$, and $Z-X$ is bounded. On cell $i$ the jets of $y_1$ and $y_2$ are $O(e^{Z_i})$ and $O(e^{-Z_i})$, as the determinant is one. Index the products $u_p=y_1^{(m+p)/2}y_2^{(m-p)/2}$ by $p=m,m-2,\dots,-m$ and let $V$ be the matrix with the jets of the $u_p$ as columns. By the jet change after \eqref{eq:sympower}
+$V$ is on cell $i$ the product of a matrix that is bounded with its inverse and $\operatorname{diag}(e^{pZ_i})$. By observability on unit intervals
+\begin{equation}\label{eq:dysonobs}
+ \int_i^{i+1}\Bigl|\sum_pb_pu_p\Bigr|^2dx\ge c\sum_p|b_p|^2e^{2pZ_i} .
+\end{equation}
+As $Z_i/i\to0$ almost surely, all exponents at zero vanish. Let $N=\lceil\lambda^3\rceil$ and $\Pi_h=\mathbf 1_{(-h,h)}(H)$. By invariance under shifts by cells
+$\mathbb E\operatorname{tr}\bigl(\mathbf 1_{[0,N]}\Pi_h\mathbf 1_{[0,N]}\bigr)=N\nu((-h,h))$.
+
+\emph{Counting peaks.} Let $a\ge1$. Wait until $Z$ has risen by at least $a$ above its running minimum, then until it has fallen by at least $a$ below its maximum since that time, and so on in turn. Let $K$ be the number of these times up to $N$. We claim
+\begin{equation}\label{eq:dysoncount}
+ \mathbb EK=\frac{vN}{a^2}+O\Bigl(\frac N{a^3}+1\Bigr).
+\end{equation}
+Let $D\ge0$ be the current rise or fall, starting with $0$, and let $U$ be its value after the next step before any correction. If $U<0$ the extremum moves, and if $U\ge a$ the search turns; in both cases $D$ restarts at $0$. Let $R_1$, $R_2$ be the sums of $|U|$, $U^2$ over the steps up to $N$ with $U<0$ and $T_1$, $T_2$ those over the steps with $U\ge a$. The signs
+of the steps are predictable, so
+\[
+ \mathbb ER_1=\mathbb E(D_N+T_1),\qquad Nv=\mathbb E(D_N^2+R_2+T_2).
+\]
+Since $R_2\le CR_1$, $T_1\le(a+C)K$ and $a^2K\le T_2\le(a+C)^2K$, \eqref{eq:dysoncount} follows.
+
+Record the minimum before each time of the first kind and the maximum before each time of the second kind. They alternate. Call the interval between two successive recorded minima a \emph{basin} and the recorded maximum in it its \emph{peak}. The peak lies at least $a$ above both ends. From left to right, $Z$ falls by less than $a$ between any two points to the left of the peak, and
+rises by less than $a$ between any two points to its right. Indeed before the rise is noticed $Z$ stays within $a$ above the left end, and from then to the peak it stays within $a$ below its running maximum; the right side is similar. The basins cover $[0,N]$ up to two pieces at the ends. On the first piece $Z$ rises by less than $a$ between any two points, and
+the last one becomes part of a basin if $Z$ is continued after $N$ by the values $M,-M,M$ with $M$ large. Take $0$ as the peak of the first piece and $N$ as that of the last one if its peak lies beyond $N$. So $[0,N]$ is covered by $\frac12K+O(1)$ pieces, and $\frac12K+O(1)$ complete basins lie in it.
+
+\emph{Upper bound.} For $p\ne0$ divide $[0,N]$ in this way for the walk $\operatorname{sgn}(p)Z$ and the height $a_p=(\lambda-6\log\lambda)/|p|$, separately for each $p$. Let $g$ be in the range of $\Pi_h$ and $f=Hg$. Write the jet of $g$ on $[0,N]$ as $Vc$. Then $|c_p'|\le Ce^{-pZ}|f|$. On each piece for $p$ integrate $c_p$ from the
+peak, and integrate $c_0$ from $0$. So $g=g_0+\mathcal Kf$ on $[0,N]$, where $g_0$ is a combination of the $u_p$ restricted to the pieces for $p$. If $t$ lies between the peak and $x$, then $p(Z(x)-Z(t))<|p|a_p$ by the two properties of a basin, with $Z(x)=Z_i$ on cell $i$. So the kernel of $\mathcal K$ is at most
+$Ce^{\lambda-6\log\lambda}=Ch^{-1}\lambda^{-6}$. Let $P$ project $L^2(0,N)$ onto the span of the restricted columns. Then
+\[
+ \operatorname{tr}\bigl(\mathbf 1_{[0,N]}\Pi_h\mathbf 1_{[0,N]}\bigr)=\|\mathbf 1_{[0,N]}\Pi_h\|_{HS}^2\le\operatorname{rank}P+\|(1-P)\mathcal K\,\mathbf 1_{[0,N]}H\Pi_h\|_{HS}^2\le\operatorname{rank}P+CN^2\lambda^{-12}.
+\]
+The rank is at most the number of pieces for all $p\neq0$, plus one. Taking the expectation, dividing by $N$ and using \eqref{eq:dysoncount} we get
+\[
+ \nu((-h,h))\le\sum_{p\ne0}\frac v{2a_p^2}+O(\lambda^{-3})=\frac v{\lambda^2}\sum_{p>0}p^2+O\Bigl(\frac{\log\lambda}{\lambda^3}\Bigr).
+\]
+
+\emph{Lower bound.} Now take $a_p=(\lambda+6\log\lambda)/|p|$ for $p\ne0$ and only the complete basins. For a basin $[l,r]$ for $p$ with peak $i$ let $w=e^{-pZ_i}u_p\mathbf 1_{[l,r]}$. For a combination $g=\sum_kb_kw_k$ of all these functions, for all $p$, \eqref{eq:dysonobs} on each cell gives $\|g\|^2\ge c\sum|b_k|^2$: basins for the same $p$ do not overlap, and each function is counted
+with the factor one on the cell next to its peak. Now smooth the cutoffs within the first and the last cell of each basin. There the jets of $w$ are $O(e^{-|p|a_p})=O(h\lambda^{-6})$. So the change of $g$ and, after smoothing, $Hg$ are bounded in norm by $Ch\lambda^{-6}(\sum|b_k|^2)^{1/2}$, since at most one basin per nonzero weight contributes at a point, hence at most $m+1$ functions. Hence the smoothed functions are independent and
+$\|Hg\|\le Ch\lambda^{-6}\|g\|$ on their span, which lies in $L^2(0,N)$. By the spectral theorem $\|(1-\Pi_h)g\|\le C\lambda^{-6}\|g\|$ there. So an orthonormal basis of the span shows that the trace is at least $(1-C\lambda^{-12})$ times the number of basins. Expectation, division by $N$ and \eqref{eq:dysoncount} give the lower bound.
+
+(ii) Let $m=2$ and $N(t)=\nu((-t,t))$. As $\gamma(0)=0$, Proposition~III.\ref{III-prop:thouless} gives
+\[
+ \operatorname{Re}w(ih)=\frac12\int_\R\log\Bigl(1+\frac{h^2}{t^2}\Bigr)d\nu(t)=\int_0^\infty\frac{h^2}{t^2+h^2}\,N(t)\,\frac{dt}t .
+\]
+By (i) $N(t)=O(\log^{-2}(1/t))$ for small $t$, and the integrand differs from $\mathbf 1_{(0,h)}(t)N(t)/t$ by at most $N(t)\min(t^2/h^2,h^2/t^2)/t$. Up to $\sqrt h$ the error integrates to $O(\lambda^{-2})$ since $N(t)\le N(\sqrt h)=O(\lambda^{-2})$ and the minimum has bounded integral against $dt/t$. From $\sqrt h$ to $1$ the error is $O(h)$ after integration, and above $1$ it is $O(h^2)$ by finiteness of the integral at $h=1$. Thus
+\[
+ \operatorname{Re}w(ih)=\int_\lambda^\infty N(e^{-x})\,dx+O(\lambda^{-2})
+ =\frac{4v}{\lambda}+O\Bigl(\frac{\log\lambda}{\lambda^2}\Bigr).
+\]
+For $\nu_S$ at radius $\sqrt h$, (i) gives $v/(\lambda/2)^2$ to leading order.
+
+(iii) Let $[s_0,1-s_0]$ be the smallest interval that contains the support of $\beta$. By symmetry $T(c)_{11}=T(c)_{22}$ for all $c$.
+
+Let $b$ be the first positive amplitude with $T(b)_{11}=0$, and let $\theta$ and $-t$ be the diagonal and the lower left entry of the transfer over $[s_0,1-s_0]$ for the amplitude $b$, so that $T(b)_{11}=\theta-s_0t$. The solution with data $(1,0)$ at $s_0$ is concave while it is
+positive, and by Sturm comparison it has a zero at $1-s_0$ for some amplitude, where $T_{11}<0$. So $b$ exists, $0<\theta<1$, and $0<t=\theta/s_0<1/s_0$. Since $T(b)$ has trace zero and $\det T(b)=1$, $T(b)_{21}=-t$ and $T(b)_{12}=1/t$, so $T(b)$ exchanges the lines of $(1,t)$ and $(1,-t)$.
+
+For $a<0$ the eigenlines of $T(a)$ are spanned by $(1,\pm \mu(a))$, $\mu(a)=(T(a)_{21}/T(a)_{12})^{1/2}$, a continuous function that tends to $0$ as $a\uparrow0$. As $a\to-\infty$ comparison on intervals close to $1-s_0$ where $\beta$ is bounded below shows that the logarithmic derivative of the expanding
+solution at $1-s_0$ tends to infinity. After the free piece of length $s_0$ this gives $\mu(a)\to1/s_0$. So $\mu(a)=t$ for some $a<0$. With $e_1=(1,t)^t/\sqrt{2t}$ and $e_2=-T(b)e_1$ the determinant is one and $Y=\kappa$ for $a$ and $Y=0$ for $b$, which gives $v$. Another scaling of the basis adds a constant multiple of $F$ to $Y$ and does not change $v$.
+\end{proof}
+
+\begin{status}
+The proof of (i) is Codex's (26 December 2026, issue 237, notes/dyson-peaks.md), after a law for order three by Claude and a proof of the order $\lambda^{-2}$ by Codex (notes/dyson-blocks.md). Claude checked it and wrote this text; Codex checked the text of the peak proof. The script \texttt{check\_dyson\_peaks.py} checks the counting identities and the basins for all $3^8$ walks at four heights.
+The script \texttt{check\_dyson\_orders.py} computes the sum of the positive exponents of the symmetric powers at $h=10^{-30}$ to $10^{-100}$ for two-valued cells: the constants are $4.03$, $20.03$ and $56.05$ for $m=2,4,6$, predicted $4$, $20$ and $56$.
+Part (iii) is Claude's, checked by Codex. An earlier separate proof for order three, by two monotone coordinates and a random walk, gave (ii) with the error $O(\lambda^{-2})$; it is in notes/draft-history.md and is an independent check. \texttt{check\_dyson\_blocks.py} tests its identities.
+The script \texttt{check\_dyson\_cubic.py} takes the profile that is constant on the cell, $a=-\pi^2$, $b=\pi^2$, $\kappa=\pi/2$. A linear fit of $1/\operatorname{Re}w(ih)$ in $\lambda$ down to $h=10^{-120}$ gives $4v$ to $2$ percent for $P=\frac12$ and to $0.5$ percent for $P=0.8$.
+For a smooth symmetric bump it finds $b=59.373$, $a=-182.680$ with the lines exchanged to $10^{-11}$. In the papers cited for second order Theorem~1.1 of \cite{KV16}, Theorem~1 of \cite{DSS23} and Theorems~1 and~3 of \cite{DSS24} were read.
+In the literature found for wires with several chiral channels only one exponent vanishes at a time. Priority for the sum over the channels is open.
+\end{status}
+
+\begin{proposition}\label{prop:markovcells}
+\emph{Correlated cells.} Place smooth unit cells, zero near the ends, whose transfers permute the same two lines, on the edges of a stationary irreducible finite Markov chain with transition probabilities $P_{ij}$ and stationary law $\pi$. Write $Y_{ij}$ for the logarithmic stretch and $\sigma_{ij}=(-1)^{F_{ij}}$. Suppose the first equation below has a solution and define $v$ by the second:
+\[
+ c_i=\sum_j P_{ij}(Y_{ij}+\sigma_{ij}c_j),\qquad
+ v=\sum_{i,j}\pi_iP_{ij}(Y_{ij}+\sigma_{ij}c_j-c_i)^2.
+\]
+\begin{enumerate}
+\item[(i)] A cycle with an odd number of exchanges suffices for solvability. For $v>0$ the conclusions of Theorem~\ref{thm:odddyson}(i) hold with this $v$.
+\item[(ii)] For $v=0$ the transfers at zero are uniformly bounded and $\nu((-h,h))\asymp h$.
+\item[(iii)] For each fixed $d\ge1$ there are such chains with identical joint laws at any $d$ cell sites, realizing all $v\ge0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) A nonzero homogeneous solution would propagate its maximum modulus along every edge, with signs prescribed by $\sigma_{ij}$, contradicting that cycle. For the state $I_k$ after $k$ cells,
+$Z_k=X_k+s_kc_{I_k}-c_{I_0}$ is a bounded-step martingale. By stationarity $\mathbb EZ_k^2=kv$, so $v=\lim_k\mathbb EX_k^2/k$. In \eqref{eq:dysoncount} the predictable signs preserve squared increments and the mixed terms still have mean zero. Thus Theorem~\ref{thm:odddyson}(i) holds for $v>0$.
+
+(ii) For $v=0$ every corrected increment vanishes, so the transfers and their inverses are uniformly bounded at zero. Then $\nu((-h,h))\asymp h$. Indeed on $N=\lceil A/h\rceil$ cells the upper trace bound with one anchor per column is $m+1+Ch^2N^2$. A solution with unit initial jet times a smooth cutoff in $x/N$ supported in $(0,1)$ and equal to one on the middle third has norm at least $c\sqrt N$ by observability and residual norm at most $C/\sqrt N$. For fixed large $A$ its normalization contributes at least $3/4$ to the trace.
+
+(iii) Fix $d\ge1$. Use the stretching and exchanging cells $A,B$ of Theorem~\ref{thm:odddyson}(iii), rescaling the basis so $Y_B=0$. A third smooth cell $C$ consists of two copies of $B$ compressed to half length with $Q$ multiplied by four. Its transfer is conjugate to $T_B^2=-I$.
+
+Concatenate independent words starting with $A$ followed by $r$ letters from $\{B,C\}$, where $r=d+1,d+2$ with equal probability. Choose odd parity of the number of $B$'s with probability $q\in(0,1]$, even otherwise, then choose uniformly within that parity. Use the stationary chain of paths from a common vertex back to itself, one path per word with separate internal vertices. The two consecutive lengths make it aperiodic. Conditional on the word boundaries, each set of at most $d$ tail letters per word consists of independent fair choices, since at least one letter remains to enforce parity. Thus the joint laws at any $d$ cell sites are independent of $q$, even at arbitrary separations.
+
+At the common vertex put $c=\kappa/(2q)$, with $\kappa$ the log stretch of $A$. Solve backwards along the tails, so only the first edge of each word contributes a corrected increment, up to sign $\kappa-2c$ for odd parity and $\kappa$ for even. The mean is zero. Since the stationary frequency of the vertex is the reciprocal mean word length,
+\[
+ v=\frac{\kappa^2(1-q)}{q\,\mathbb E(1+r)} .
+\]
+Hence the same observations allow every positive leading constant in the Dyson law and also the linear order at $q=1$.
+\end{proof}
+
+\begin{status}
+Proposition~\ref{prop:markovcells} is Codex's (notes/dyson-markov.md), checked by Claude; the script \texttt{check\_dyson\_markov.py} tests the centering and the variance exactly. The matching construction extends the example in the note. The script \texttt{check\_dyson\_parity.py} tests all marginals of size $d$ in a tail for $1\le d\le5$, four probabilities, the stationary variance and the compressed transfer by numerical integration to tolerance $10^{-9}$. Claude checked the matching construction. Priority open.
+\end{status}
+
+\section{Prescribing the mass at zero}\label{sec:laws}
+For integers $n\ge2$ let $\ell_n\ge0$ be smooth on $[0,2n]$ and symmetric about $n$, with $\ell_n=0$ on $[0,\frac14]$, $\ell_n(x)=x$ on $[1,n-1]$, $\ell_n=n$ on $[n-\frac14,n]$ and $\ell_n'\ge0$ on $[0,n]$, the two transitions being independent of $n$ up to translation and constants. Let
+$0\le V_0\in C_c^\infty(-\frac14,\frac14)$, $V_0\ne0$. Concatenate blocks $[0,2n]$ with heights from a stationary ergodic sequence of finite mean, and make the line stationary by the suspension of the shift. Let $\Psi=e^{\ell}$, let $V$ be the sum of the translates of $V_0$ to the ends of the blocks (the \emph{seams}), and
+\[
+ Q=-\frac{\Psi_{xx}}\Psi-V,\qquad S=-\partial^2-Q ,\qquad H=iL_{m+1}
+\]
+with $L_{m+1}$ from \eqref{eq:sympower}. All derivatives of $Q$ are bounded, and $S\ge0$, since $\langle Su,u\rangle=\int\Psi^2|(u/\Psi)_x|^2+V|u|^2$.
+
+\begin{theorem}\label{thm:prescribed}
+Let $m\ge2$ be even and let $\nu$ be the density of states of $H$.
+\begin{enumerate}
+\item[(i)] There are $c,C>0$, depending on the law of $n$, with
+\[
+ c\,\mathbb E\min(1,he^{2mn})\le\nu((-h,h))\le C\,\mathbb E\min(1,he^{2mn})\qquad(0<h\le1).
+\]
+\item[(ii)] Let $g:(0,1]\to(0,\infty)$ be nondecreasing, let $g(h)/h$ be nonincreasing, and let $\int_0^1g(t)\,dt/t<\infty$. Then for some law of $n$ the ratio $\nu((-h,h))/g(h)$ lies between two positive constants for $0<h\le1$.
+\item[(iii)] The integral condition is necessary. Let $\nu$ be the density of states of any family as in Proposition~VII.\ref{VII-prop:ipodd}, of odd order $n$. For every real $E$, with $w$ from Theorem~VII.\ref{VII-thm:kotaniodd}(i),
+\[
+ \int_0^1\nu((E-t,E+t))\,\frac{dt}t\le\operatorname{Re}w(E+i)<\infty ,
+\]
+so $\nu((E-\delta,E+\delta))\le\operatorname{Re}w(E+i)/\log(1/\delta)$ for $0<\delta<1$, and $\nu$ is log-H\"older continuous, locally uniformly.
+\end{enumerate}
+\end{theorem}
+
+Examples are $h^\theta$, $0<\theta\le1$, and $\log^{-s}(1/h)$, $s>1$, for small $h$. For $n=3$ part~(iii) is contained in the Thouless formula, Proposition~III.\ref{III-prop:thouless}(ii), (iii). Here the exponents need not be positive.
+
+\emph{Why.} The squared norm of $\Psi^m$ in a block is comparable to $e^{2mn}$. The kernel below has a term that integrates against a weight comparable to $\Psi^m$ and multiplies by the same weight. Blocks are grouped until their combined squared norm reaches order $1/h$. Each sufficiently large block can supply a group by itself. Alternating groups of sources and observations then give a lower bound even after imposing the $m+1$ conditions that cancel the solution outside the chosen interval.
+
+\begin{proof}
+\emph{Zero solutions.} A solution of $Su=0$ is $u=\Psi v$ with $\Psi^2v_x=F$ and $F_x=\Psi^2Vv=Vv$. The integral of $\Psi^{-2}$ over a block lies between two positive constants, and it increases $v/F$ where $V=0$. A full bump maps the nonzero closed positive quadrant into its interior. Start with $v=F=1$ on the left and $v=-F=1$ on the right, and propagate inwards. The ratios after each full bump are uniformly controlled by compactness of the normalized quadrant, and the intervening integrals of $\Psi^{-2}$ are uniformly bounded. So on every finite string of blocks there are solutions $y_\pm=\Psi v_\pm>0$ with Wronskian of modulus
+one for which $F_+/v_+$ and $-F_-/v_-$ lie between positive constants. Let $r=m/2$, $W=(y_+y_-)^r$ and $z=y_+/y_-$. The Wronskian is $v_+v_-(F_+/v_+-F_-/v_-)$ up to sign. Hence $W$ is comparable to $\Psi^m$, $z$ is increasing, and $\log z$ increases by at least a positive constant on each block.
+
+\emph{The kernel.} The solution of $L_{m+1}u=f$ that vanishes to the left of the support of $f$ has the kernel
+\[
+ \mathbf1_{x>t}\frac{(y_+(x)y_-(t)-y_-(x)y_+(t))^m}{m!}=W(x)W(t)\,\mathbf1_{x>t}\sum_{j=0}^ma_j\Bigl(\frac{z(x)}{z(t)}\Bigr)^{j-r},\qquad a_j=\frac{(-1)^j}{m!}\binom mj .
+\]
+Indeed the jet of the left side at $x=t+0$ is $(0,\dots,0,1)$. Subtract the terms with $j>r$ without the indicator. As functions of $x$ they are zero solutions of $H$. What remains is
+\begin{equation}\label{eq:prescribedkernel}
+ K(x,t)=W(x)W(t)\bigl(a_r\mathbf1_{x>t}+E(x,t)\bigr),\qquad|E(x,t)|\le C\min\Bigl(\frac{z(x)}{z(t)},\frac{z(t)}{z(x)}\Bigr).
+\end{equation}
+Let $\Pi_h=\mathbf1_{(-h,h)}(H)$. On an interval $I$ project off the $m+1$ zero solutions and use $\|H\Pi_h\|\le h$. This gives
+\begin{equation}\label{eq:prescribedtrace}
+ \operatorname{tr}(\mathbf1_I\Pi_h\mathbf1_I)\le m+1+Ch^2\Bigl(\int_IW^2dx\Bigr)^2 .
+\end{equation}
+The same holds with $W=(y_1y_2)^r$ for any two solutions $y_1,y_2\ge0$ of $Su=0$ on $I$ with Wronskian $\pm1$, since $y_1/y_2$ is monotone.
+
+\emph{Upper bound.} Cut the line at the points $\frac14$ to the right of the seams. Call a block good if $he^{2mn}\le1$. Group consecutive good blocks until the sum of $he^{2mn}$ reaches one. Then the sum in a group is at most two, and there is at most one incomplete group between two bad blocks. By \eqref{eq:prescribedtrace} each group contributes $O(1)$ to the trace. A bad block consists of an interval of length $\frac12$ around
+a seam and two halves with $V=0$. On the left half take $y_1=\Psi$ and $y_2=\Psi\int_x\Psi^{-2}dt$, with the integral up to the middle of the block. Their product is bounded. Cut the half into at most $1+hn$ intervals of length at most $1/h$; each contributes $O(1)$ by \eqref{eq:prescribedtrace}. The right half is the same. Divide by the length and apply the ergodic theorem to the block sequence. The upper bound in (i) follows, since $h\,\mathbb En\le C\,\mathbb E\min(1,he^{2mn})$.
+
+\emph{Sources and observations.} Let $b=m+2$ and $\epsilon=|a_r|/(4b)$. By \eqref{eq:prescribedkernel} there is an integer $D$ such that $|E(x,t)|\le\epsilon$ if $x$ and $t$ lie in the middle parts of two blocks whose numbers differ by at least $D$. The middle part $J_i$ of block $i$ is the interval of length $\frac12$ on which $\Psi=e^{n_i}$. Put
+\[
+ t_i=\min(1/h,e^{2mn_i}),\qquad\phi_i=\sqrt{t_i}\,\frac{\mathbf1_{J_i}W}{\int_{J_i}W^2dx}.
+\]
+Then $\int W\phi_i=\sqrt{t_i}$ and $\|\phi_i\|\le C$. In each finite string select the residue class of indices modulo $D$ with largest sum of $t_i$, hence at least $1/D$ of the total. Group the selected blocks consecutively until the sum $T$ of the $t_i$ reaches $A/h$, with a large constant $A$. So $A/h\le T\le(A+1)/h$. The function $\phi=\sum\sqrt{t_i/T}\,\phi_i$ of the group has $\int W\phi=\sqrt T$ and $\|\phi\|\le C$. Let $2b$ successive groups form a \emph{package}. Name their functions alternately
+$f_1,g_1,\dots,f_b,g_b$, with the sums $T_1,T_1',\dots,T_b,T_b'$. By \eqref{eq:prescribedkernel}
+\[
+ \langle g_i,Kf_j\rangle=\sqrt{T_i'T_j}\,\bigl(a_r\mathbf1_{i\ge j}+E_{ij}\bigr),\qquad|E_{ij}|\le\epsilon .
+\]
+The inverse of the matrix $(\mathbf1_{i\ge j})$ is a first difference and has norm at most two, and $\|(E_{ij})\|\le b\epsilon=|a_r|/4$. So the least singular value of $(\langle g_i,Kf_j\rangle)$ is at least $|a_r|A/(4h)$.
+
+\emph{Lower bound.} There is $\alpha\in\R^b$, $|\alpha|=1$, for which $f=\sum\alpha_jf_j$ is orthogonal to the $m+1$ functions $Wz^{r-j}$, which span the zero solutions of $H$. The solution $u$ of $L_{m+1}u=f$ that vanishes on the left then vanishes also to the right of the support of $f$, so it belongs to the domain of $H$, and $u=Kf$. The $g_i$ have disjoint supports. Hence
+\[
+ C\|u\|\ge\Bigl(\sum_i|\langle g_i,Kf\rangle|^2\Bigr)^{1/2}\ge\frac{|a_r|A}{4h},\qquad\|Hu\|=\|f\|\le C .
+\]
+If $A$ is large, $\|Hu\|\le\frac h2\|u\|$, and the normalized function contributes at least $\frac34$ to the trace. The functions of different packages have disjoint supports. On a long interval there are at least $ch\sum t_i-1$ packages, with the sum over the selected blocks. Apply the ergodic theorem to the full sequence, since $ht_i=\min(1,he^{2mn_i})$. For $h$ bounded below it follows by monotonicity.
+
+(ii) The least concave majorant of $g$ is at most $2g$. For if $h=\sum\lambda_ix_i$ is a convex combination, then the $x_i\le h$ contribute at most $g(h)$ to $\sum\lambda_ig(x_i)$, and so do the others, as $g(x_i)\le x_ig(h)/h$ there. So let $g$ be concave, and $g(0)=0$. Let $s_j=e^{-2mj}$, and replace $g$ by its linear interpolation at the points $s_j$, $j\ge2$, and by a constant
+to the right of $s_2$. The loss is bounded by $e^{4m}$ since $g(h)/h$ is nonincreasing and adjacent knots have ratio $e^{2m}$. If $d_j$ is the slope between $s_{j+1}$ and $s_j$, and $d_1=0$, then the interpolation is
+\[
+ \sum_{j\ge2}s_j(d_j-d_{j-1})\min(1,h/s_j),
+\]
+by telescoping the slopes. The weights are nonnegative and their sum through $j=k$ is $g(s_2)-g(s_{k+1})+s_{k+1}d_k$, tending to $g(s_2)$ since $0\le s_{k+1}d_k\le g(s_{k+1})$. Normalize them to probabilities of $n=j$ and take independent heights in (i). The mean is finite, since $\int_0^1\min(1,h/s_j)\,dh/h=1+2mj$.
+
+(iii) By Theorem~VII.\ref{VII-thm:kotaniodd}(i), $\operatorname{Re}w\ge0$ and
+\[
+ \partial_\varepsilon\operatorname{Re}w(E+i\varepsilon)=\operatorname{Im}\mathbb E\,G_H(0,0,E+i\varepsilon)=\int_\R\frac{\varepsilon\,d\nu(t)}{(t-E)^2+\varepsilon^2}\qquad(\varepsilon>0).
+\]
+Integrate over $0<\varepsilon<1$. By Tonelli's theorem
+\[
+ \operatorname{Re}w(E+i)\ge\int_\R\tfrac12\log\Bigl(1+\frac1{(t-E)^2}\Bigr)d\nu(t)\ge\int_{|t-E|<1}\log\frac1{|t-E|}\,d\nu(t),
+\]
+and the last integral is the one in the statement. The integrand there is at least $\nu((E-\delta,E+\delta))/t$ for $t>\delta$.
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026, issue 238, notes/prescribed-odd.md, after Corollary~\ref{thm:zerolaws} and its first proof by Claude (resolvent at $ih$, order three; notes/draft-history.md). Claude checked the proof and wrote the text. Codex checked the text including (iii) and extended (i) to stationary ergodic heights by selecting a residue class. That extension awaits independent review. The script \texttt{check\_prescribed\_odd.py} checks the kernel splitting, the jet on the diagonal, the cancellation at the ends and an observation matrix through order nine exactly. Part (iii) is Claude's; \texttt{check\_zero\_laws\_prescribed.py} tests the integrated identity for constant coefficients of orders 3 to 9.
+The script \texttt{check\_zero\_laws\_prescribed.py} computes $h\,\mathbb E\operatorname{Im}G_H(ih)$ for $m=2$ and idealized cells with corners: exponents $0.146$, $0.394$, $0.691$ for $g=h^{0.15}$, $h^{0.4}$, $h^{0.7}$. Priority open.
+\end{status}
+
+In order three Theorem~\ref{thm:prescribed} takes the following form.
+
+\begin{corollary}\label{thm:zerolaws}
+\begin{enumerate}
+\item[(i)] In the setting of Proposition~III.\ref{III-prop:ergodic}, $\displaystyle\int_0^1\nu((-t,t))\,\frac{dt}t<\infty$.
+\item[(ii)] Let $g:(0,1]\to(0,\infty)$ be nondecreasing with $\int_0^1g(t)\,dt/t<\infty$, and let $g(h)/h$ be nonincreasing. Then there are an ergodic family with $p=0$ and $q_1$ smooth and bounded with all its derivatives, and $c,C>0$, such that
+\[
+ c\,g(h)\le\nu((-h,h))\le C\,g(h)\qquad(0<h\le1).
+\]
+Moreover $-4\partial^2-q_1\ge0$ and $\gamma(0)>0$.
+\end{enumerate}
+\end{corollary}
+
+Examples are $h^\theta$ for $0<\theta\le1$, and $\log^{-s}(1/h)$ for $s>1$ and small $h$. For $p=0$, Corollary~\ref{cor:formthreshold} below gives $\nu((-h,h))=O(h^{1/3})$ if $-c\partial^2-q_1\ge0$ for some $0<c<4$. Part (ii) shows that this fails in general at $c=4$. For $c=3$ Corollary~III.\ref{III-cor:velformdos} gives the bound at every energy.
+For discrete Schr\"odinger operators Craig, and Gan and Kr\"uger \cite[Theorem~1.2]{GK09}, showed by almost periodic examples that the logarithmic modulus of continuity cannot be improved.
+
+\emph{Why.} Each block contains a well between two barriers of length $n$. Theorem~\ref{thm:prescribed}(i) gives the mass up to constant factors as
+\[
+ \mathbb P(e^{-4n}\le h)+h\,\mathbb E[e^{4n}\,;\ e^{-4n}>h].
+\]
+Both terms matter. For bounded $n$ the first vanishes at small $h$ and the second gives linear growth.
+
+\begin{proof}
+(i) This is Theorem~\ref{thm:prescribed}(iii) for $n=3$ and $E=0$.
+
+(ii) This is Theorem~\ref{thm:prescribed}(ii) for $m=2$, with $q_1=4Q$ and $-4\partial^2-q_1=4S$. The forward solution $y_+=\Psi v_+$ there grows at least by a fixed factor between successive seams since $F_+/v_+$ is bounded below and $\int\Psi^{-2}$ is bounded below per block. The mean length is finite and $y_+^2$ solves the third-order equation at zero. So $\gamma(0)>0$.
+\end{proof}
+
+\begin{status}
+Claude, 26 December 2026, issue 238. The first proof of (ii), by the resolvent at $ih$, was reviewed by Codex and is in notes/draft-history.md. It was replaced by Codex's proof for every odd order. The script \texttt{check\_zero\_laws\_prescribed.py} tests the exponents numerically. Gan and Kr\"uger was read (Theorem~1.2 and the introduction, which quotes Craig, Comm. Math. Phys. 88, 1983); Craig's paper was not read. Priority of (ii) not checked.
+\end{status}
+
+\begin{corollary}\label{cor:formthreshold}
+Let $N=m+1$ with $m\ge2$ even. Take $H=iL_N$ as in \eqref{eq:sympower} for any smooth ergodic $Q$ with the uniform bounds of Section~\ref{sec:setting}. If $S=-\partial^2-Q\ge\delta(-\partial^2)$ in quadratic forms for some $\delta>0$, then
+\[
+ \nu((-h,h))\le C_m\delta^{-m/N}h^{1/N}.
+\]
+Unless $Q=0$ almost surely, $\nu((-h,h))=o(h^{1/N})$. For $N=3$, $p=0$ and $q_1=4Q$, the bound thus holds at zero whenever $-c\partial^2-q_1\ge0$ for some $0<c<4$. It can fail at $c=4$.
+\end{corollary}
+
+\begin{proof}
+On an interval $I=(a,b)$ of length $L$ let $G_I(x)$ be the diagonal of the inverse of $S$ with Dirichlet conditions. This is the product of the positive solutions vanishing at opposite ends, normalized to Wronskian of modulus one. Indeed neither solution can have another zero by the strict form bound. The squared norm of evaluation in the Dirichlet form gives
+\[
+ G_I(x)=\sup_{0\ne u\in H^1_0(I)}\frac{|u(x)|^2}{\langle Su,u\rangle}
+ \le\frac{(x-a)(b-x)}{\delta L}\le\frac L{4\delta}.
+\]
+Thus \eqref{eq:prescribedtrace} applies with $W^2=G_I^m$. Taking expectations gives $L\nu((-h,h))\le N+C_m h^2 L^{2N}\delta^{-2m}$. Set $L=(\delta^m/h)^{1/N}$.
+
+For a nonzero potential the same supremum over compactly supported functions on the line is finite at every point. Otherwise there would be functions equal to one at that point with form tending to zero. Their derivatives tend to zero in $L^2$, so they converge locally uniformly to one. Pairing in the form with each compactly supported smooth test by Cauchy--Schwarz gives $S1=0$, a contradiction. By ergodicity this argument applies almost surely outside the free case. Denote the whole-line supremum by $G(x)$. By stationarity and dominated convergence,
+\[
+ \mathbb E\left(L^{-N}\int_I G_I^m\right)^2
+ \le \mathbb E\min\{G(0)/L,1/(4\delta)\}^{2m}\longrightarrow0 .
+\]
+In the trace estimate now take $L=A h^{-1/N}$, first letting $h\downarrow0$ and then $A\to\infty$. This proves the little-oh assertion. The free symbol gives mass $h^{1/N}/\pi$. In order three take $\delta=1-c/4$, and at the endpoint use Theorem~\ref{thm:prescribed} with $g(h)=h^\theta$, $0<\theta<1/3$.
+\end{proof}
+
+\begin{status}
+Proved above, Codex, 26 December 2026, issue 238. The script \texttt{check\_prescribed\_threshold.py} checks the free diagonal moments through order nine, the ground state identity and a periodic example outside the hypothesis of Corollary~III.\ref{III-cor:velformdos} by integration with tolerance $10^{-9}$. Lean checks the scalar evaluation inequality. Independent review and priority open. The conclusion is at zero only. No absolute continuity assertion.
+\end{status}
+
+\section{Slope and expansion at zero energy}\label{sec:slope}
+\subsection*{The exact slope at zero}
+The $m$-th moment of the Green's function $G$ of $S$ decides whether the mass of $(-h,h)$ is of order $h$, and gives the constant.
+
+\begin{theorem}\label{thm:zeroslope}
+Let $m=2r\ge2$ and $H=iL_{m+1}$ as in \eqref{eq:sympower}, for any smooth ergodic $Q$ with the uniform bounds of Section~\ref{sec:setting} and $S=-\partial^2-Q\ge0$. Let $G(x)\in(0,\infty]$ be the diagonal of the Green's function of $S$ at zero energy, the increasing limit of the diagonals for Dirichlet conditions on expanding intervals. Then
+\[
+ \lim_{h\downarrow0}\frac{\nu((-h,h))}{2h}=\frac{\mathbb E\,G(0)^m}{2\pi(r!)^2}\in(0,\infty].
+\]
+If the Lyapunov exponent $\gamma_S$ of $S$ at zero is positive, the limit is at least $\bigl(2\pi(r!)^2(2\gamma_S)^m\bigr)^{-1}$, with equality if and only if $Q$ is constant.
+\end{theorem}
+
+For $m=2$ and $p=0$ the slope is $\mathbb E\,G(0)^2/2\pi$ with $S=-\partial^2-\frac14q_1$. For constant $Q=-\kappa^2$ we have $G=1/2\kappa$, and $iL_{m+1}$ has the symbol $\pm k\prod_{j=1}^r(k^2+4j^2\kappa^2)$, whose derivative at $k=0$ gives the same value.
+
+\emph{Why.} If $G$ is finite, $G^r$ solves $Hu=0$. It is the one zero solution that neither grows nor decays exponentially, and near zero energy $H$ acts on its slow modulations as a first-order operator. In the variable $\int G^m\,dx$ this operator is $\pm i(r!)^2\,d/ds$, whose eigenvalues on an interval are equally spaced. So one counts the
+length of the interval in this variable.
+
+\begin{proof}
+Let $N=m+1$, and let $n(X,s)$ be the number of singular values of $X$ above $s$. Constants $C$ depend only on $m$ and the bounds for $Q$.
+
+\emph{Step 1. Finite intervals.} On an interval $I$ of length $L$ let $B_I$ be the solution operator of $L_Nu=f$ with zero jet at the left end, and let $X$ differ from $B_I$ by an operator into the zero solutions. We claim
+\begin{equation}\label{eq:slopecount}
+ |L\nu((-h,h))-\mathbb E\,n(X,1/h)|\le C .
+\end{equation}
+The rank of $X-B_I$ is at most $N$, so take $X=B_I$. Let $H_I$ be the realization of $H$ whose functions have zero jets of orders below $r$ at both ends and equal derivatives of order $r$ there. By Lemma~VII.\ref{VII-lem:odd}(ii) it is self-adjoint. Both the number of eigenvalues of $H_I$ in $(-h,h)$ and $n(B_I,1/h)$ are the largest dimension of a space of functions
+in the respective domain with $\|L_Nu\|<h\|u\|$ for $u\ne0$. Each domain contains the functions with zero jets at both ends with codimension $N$. So the two numbers differ by at most $N$. Cut $[0,kL]$ into $k$ translates of $I$. The operator $B$ on $[0,kL]$ differs from the sum of those on the pieces by rank at most $kN$. Hence the expected counts are
+additive up to $CkN$. Finally the resolvent of $H_{[0,kL]}$ and the compressed resolvent of $H$ at a nonreal point $\zeta$ differ by rank at most $N$ and norm at most $2/|\operatorname{Im}\zeta|$. So the expected eigenvalue counts per unit length tend to $\nu$, which has no atoms by Theorem~\ref{thm:prescribed}(iii). Divide by $k$ and let $k\to\infty$.
+
+\emph{Step 2. The rescaled kernel.} Let $G$ be finite. The left and right Dirichlet solutions normalized to one at the origin have initial slopes decreasing and increasing respectively under exhaustion, by Wronskian comparison. Their limiting difference is $1/G(0)>0$. After constant rescaling they converge to positive solutions $y_\pm$ on the line with Wronskian of modulus one, $G=y_+y_-$, and $(\log z)_x=1/G$ for $z=y_+/y_-$. The derivation of \eqref{eq:prescribedkernel} holds with $W^2=F=G^m$, and
+$|E(x,t)|\le C\exp(-|\int_t^xG^{-1}|)$. The kernel $K_I$ there is an admissible $X$ in \eqref{eq:slopecount}. For $0<M\le\infty$ multiply $K_I$ on both sides by $(\min(F,M)/F)^{1/2}$. The singular values do not increase. In the variable $s$ with $ds=\min(F,M)\,dx$, and with $T=\int_I\min(F,M)\,dx$, the result is unitarily equivalent to
+\[
+ a_rV_T+R,\qquad V_Tu(s)=\int_0^su\,dt\ \text{ on }L^2(0,T),\qquad |a_r|=(r!)^{-2},
+\]
+where $R$ is the part from $E$. The singular values of $V_T$ are $T/(\pi(j-\frac12))$, $j\ge1$. Put $L=A/h$ with $A$ fixed. If $h\|R\|_{\mathrm{HS}}$ is small, then $n(a_rV_T+R,1/h)$ is $|a_r|hT/\pi$ up to a factor close to one and an error of at most one.
+
+\emph{Step 3. Upper bound.} Let $\mu=\mathbb E\,G(0)^m<\infty$ and $M=\infty$. Then $T/L\to\mu$ almost surely. Cut $I$ into $k$ equal windows. By the ergodic theorem each has $F$-mass $(\mu+o(1))L/k$ and $\int G^{-1}\to\infty$. Pairs in equal or adjacent windows contribute at most $CL^2/k$ to $\|R\|^2_{\mathrm{HS}}$, the others $o(L^2)$. So $h\|R\|_{\mathrm{HS}}\to0$ almost surely.
+To pass to expectations, cut $I$ into at most $1+hT/c$ pieces of $F$-mass at most $c/h$. For small $c$ the diagonal pieces of $K_I$ have norm below $1/h$, and the rest has rank at most $N$ for each piece. So $n(K_I,1/h)\le N(1+hT/c)$, and the averages $T/L$ are uniformly integrable. By \eqref{eq:slopecount}
+\[
+ \limsup_{h\downarrow0}\frac{\nu((-h,h))}{2h}\le\frac{|a_r|\mu}{2\pi}+\frac CA ,
+\]
+and $A$ is arbitrary.
+
+\emph{Step 4. Lower bound, for every $S\ge0$.} Fix $\varepsilon\in(0,1)$, put $\kappa=\varepsilon h$, and mark by $\kappa$ the objects for $Q-\kappa$, that is for $S+\kappa$. First,
+\begin{equation}\label{eq:slopeshift}
+ \nu\bigl((-(1+C\varepsilon)h,(1+C\varepsilon)h)\bigr)\ge\nu_\kappa((-h,h))\qquad(0<h\le1).
+\end{equation}
+Indeed $H_I$ and $H_{I,\kappa}$ have the same domain. Their difference is a differential operator of order at most $m-1$ with coefficients $O(\kappa)$. On the spectral subspace of $H_{I,\kappa}$ for $(-h,h)$ these derivatives are bounded in norm by $C\|u\|$, uniformly for $L\ge1$. Indeed partition into pieces of lengths in $[1,2]$, apply Sobolev interpolation on each, and absorb the lower derivatives into the leading one using the equation. So $\|H_Iu\|\le(1+C\varepsilon)h\|u\|$ there. Compare dimensions, enlarge $C$ and let $L\to\infty$.
+
+Second, $\mathbb E\,G_\kappa(0)=o(1/\kappa)$ as $\kappa\downarrow0$. For this mean is $\int(t+\kappa)^{-1}d\nu_S(t)$ with the density of states $\nu_S$ of $S$, and $\nu_S$ has no atom at zero: the projection onto $\ker S$ has rank at most one, and by stationarity its diagonal has mean zero.
+
+Now use Step~2 for $S+\kappa$, $M<\infty$, $L=A/h$ and $k$ equal windows. Pairs in equal or adjacent windows contribute at most $CM^2L^2/k$ to $\|R\|^2_{\mathrm{HS}}$. Put $b_\kappa=(\kappa\mathbb EG_\kappa(0))^{1/2}$. By Markov's inequality $\int_I G_\kappa dx\le L b_\kappa/\kappa$ except on an event of probability at most $b_\kappa$. Then every window $w$ has
+\[
+ \int_w\frac{dx}{G_\kappa}\ge\frac{(L/k)^2}{\int_wG_\kappa dx}\ge\frac{L\kappa}{k^2 b_\kappa}=\frac{A\varepsilon}{k^2 b_\kappa}\longrightarrow\infty .
+\]
+Thus $h\|R\|_{\mathrm{HS}}\to0$ in probability by taking $h\downarrow0$ at fixed $k$ and then $k\to\infty$. For $\kappa\le\kappa_0$ we have $G_\kappa\ge G_{\kappa_0}$, so $T\ge\int_I\min(G_{\kappa_0}^m,M)\,dx$. The latter average after division by $L$ converges almost surely and is bounded by $M$, so discarding the exceptional events costs $o(1)$ in its expectation. Step~2, \eqref{eq:slopecount} and \eqref{eq:slopeshift} now give
+\[
+ (1+C\varepsilon)\liminf_{h\downarrow0}\frac{\nu((-h,h))}{2h}\ge\frac{|a_r|}{2\pi}\,\mathbb E\min(G_{\kappa_0}(0)^m,M)-\frac CA .
+\]
+Let $A\to\infty$, $\varepsilon\to0$, $\kappa_0\to0$ and $M\to\infty$. Since $G_{\kappa_0}\uparrow G$, this is the lower bound, finite or not.
+
+\emph{The exponent.} If $G=\infty$ there is nothing to prove. Otherwise the logarithmic derivatives of the positive solutions are bounded by comparison with $y''=\|Q\|_\infty y$. Thus $(\log G)'$ is bounded and stationary. By the ergodic theorem $x^{-1}\log G(x)$ has an almost sure limit, zero since stationarity of $\log G$ gives convergence in probability to zero. Now $y_\pm=(Gz^{\pm1})^{1/2}$ have the rates $\pm\frac12\mathbb E\,G^{-1}$. Hence $2\gamma_S=\mathbb E\,G(0)^{-1}$. Jensen's inequality for $t^{-m}$ gives the bound, with equality only if $G$ is constant. Then $S y_\pm=0$ gives $Q=-1/(4G^2)$.
+\end{proof}
+
+\begin{status}
+Codex and Claude, 26 December 2026, issue 238. Codex found the formula and proved it for finite $G$ (notes/zero-slope.md); Claude checked that proof. The lower bound by the shift $\kappa=\varepsilon h$, which includes $G=\infty$, and the bound by the exponent are Claude's and were checked by Codex. The script \texttt{check\_zero\_slope.py} checks constant symbols through order 15 and periodic coefficients.
+The script \texttt{check\_zero\_slope\_random.py} compares $\operatorname{Im}\mathbb E\,G_H(0,0,ih)$ with $\mathbb E\,G^m/2(r!)^2$ for random piecewise constant $Q$ in orders 3, 5, 7: the ratios are $0.9999$ to $1.0000$ at $h=10^{-4}$. It also tests $2\gamma_S=\mathbb E\,G^{-1}$ and $\kappa\,\mathbb E\,G_\kappa\to0$ in a critical example. Priority open.
+\end{status}
+
+\subsection*{Expansion when zero is in a gap of the second-order operator}
+
+If zero is in a gap of $S$, the slope formula does not need $S\ge0$, and all further terms are explicit. Let $G(x,t)$ be the Green's function of $S$ at zero energy, and $G(x)=G(x,x)$, which may change sign.
+
+\begin{theorem}\label{thm:gaptaylor}
+Let $m=2r\ge2$ and $H=iL_{m+1}$ as in \eqref{eq:sympower}, for any smooth ergodic $Q$ with the uniform bounds of Section~\ref{sec:setting}, and suppose that $0$ is almost surely not in the spectrum of $S=-\partial^2-Q$. Near zero $H$ has purely absolutely continuous spectrum almost surely. There are real numbers $C_j$, $j\ge0$, with $C_0=\mathbb E\,G(0)^m/(2(r!)^2)>0$, such that
+\[
+ \operatorname{Im}\mathbb E\,G_H(0,0,ih)=\sum_{j\ge0}(-1)^j C_j h^j,\qquad
+ \pi\,\frac{d\nu}{dE}(E)=\sum_{j\ge0}(-1)^j C_{2j} E^{2j}
+\]
+for small $h>0$ and small real $E$, with convergent series, and
+\[
+ \nu((-h,h))=\frac{2C_0}{\pi}h-\frac{2C_2}{3\pi}h^3+O(h^5).
+\]
+If $S\ge\delta$ for some $\delta>0$, then all $C_j$ are positive, and the density has a strict local maximum at zero.
+\end{theorem}
+
+The numbers are $C_j=\mathbb E\,K^{j+1}(0,0)$ for the kernel $K$ in \eqref{eq:gapkernel}. Without $S\ge\delta$ its sign is not fixed.
+
+\begin{proof}
+Put $s=(-1)^r$ and $c=(r!)^{-2}$, and let $a_j$ be as in Theorem~\ref{thm:prescribed}, so that $a_r=sc$.
+
+\emph{Solutions.} Let $y_+$ and $y_-$ solve $Sy=0$ and decay at $-\infty$ and $+\infty$, with $y_+'y_--y_+y_-'=1$. Then $G(x,t)=y_+(x)y_-(t)$ for $x\le t$. The gap and the bounds for $Q$ give $C,\rho>0$, the same for almost all samples, such that $G(x,t)$, its two first derivatives and its mixed second derivative (for $x\ne t$) are at most $Ce^{-\rho|x-t|}$ in modulus. Let $Y_\pm=(y_\pm,y_\pm')$ and $A=|Y_+|/|Y_-|$. Then
+\begin{equation}\label{eq:gapangle}
+ 1\le|Y_+||Y_-|\le C,\qquad \frac{A(x)}{A(t)}=\frac{(|Y_+(x)||Y_-(t)|)^2}{(|Y_+||Y_-|)(x)\,(|Y_+||Y_-|)(t)}\le Ce^{-2\rho(t-x)}\quad(x<t).
+\end{equation}
+
+\emph{The kernel.} For $-r\le p\le r$ put $v_p=y_+^{r+p}y_-^{r-p}$, so that $v_0=G^r$. The jets of the functions $v_p$ form the symmetric power of the matrix $(Y_+,Y_-)$. If the $p$-th column is multiplied by $A^{-p}$, this matrix and its inverse are bounded by \eqref{eq:gapangle}. In the corresponding coordinates $b_p=A^p\eta_p$ the equation $L_{m+1}u=f$ reads
+\begin{equation}\label{eq:gapcoordinates}
+ \eta_p'=a_{r+p}\,v_{-p}\,f,\qquad u=\sum_p\eta_pv_p ,
+\end{equation}
+by the expansion of the causal kernel in Theorem~\ref{thm:prescribed}. Use the norm $\|e^{s\beta x}u\|_2$ with small $\beta>0$, and integrate from $-\infty$ for $p<0$, from $+\infty$ for $p>0$, and from $s\infty$ for $p=0$. By \eqref{eq:gapangle} this gives the inverse of $L_{m+1}$ in this space. For $x\le t$ and $p\ge0$ we have $v_p(x)v_{-p}(t)=G(x,t)^{2p}(G(x)G(t))^{r-p}$, since $G(x,t)\,y_-(x)y_+(t)=G(x)G(t)$. So the inverse is $-K$ with
+\begin{equation}\label{eq:gapkernel}
+ K(x,t)=c\begin{cases}
+ B(x,t),&s(x-t)\ge0,\\
+ (G(x)G(t))^r-B(x,t),&s(x-t)<0,
+ \end{cases}
+\end{equation}
+\[
+ B(x,t)=-\sum_{p=1}^r\frac{a_{r+p}}{a_r}\,G(x,t)^{2p}(G(x)G(t))^{r-p},
+\]
+and $e^{s\beta(x-t)}|K(x,t)|\le Ce^{-\beta|x-t|}$. The coefficients in $B$ sum to $\frac12$, because $\sum_ja_j=0$ and $a_{r+p}=a_{r-p}$. Hence $K(x,x)=\frac c2G(x)^m$.
+
+\emph{Choice of boundary value.} For small $h>0$ the weighted inverse of $L_{m+1}-h$ agrees on compactly supported data with the ordinary inverse. To see this, replace $f$ in \eqref{eq:gapcoordinates} by $f+hu$. The central equation becomes
+\[
+ b_0'-hsc\,G^mb_0=sc\,G^rf+hsc\,G^r\sum_{p\ne0}b_pA^{-p}v_p .
+\]
+Its integrating factor decays, since $\int_x^{x+1}G^m$ is bounded below: outside a subset of $[x,x+1]$ of measure $\frac12$ both $|y_\pm|/|Y_\pm|$ are bounded below, by compactness of the coefficients. So in both norms its scalar inverse integrates from $s\infty$ and has norm at most $C/h$. The other scalar inverses have norm at most $C$ in both norms by \eqref{eq:gapangle}. Hence, after
+substitution for $b_0$, the equations for the remaining coordinates give a contraction with constant $Ch$ in the sum of the two norms. The solution belongs to both spaces, and the jet equations give the required domain regularity. This proves the agreement.
+
+\emph{Expansion.} Since $(H-ih)^{-1}=-i(L_{m+1}-h)^{-1}$, the resolvent at $ih$ has the kernel $i\sum_{j\ge0}(-h)^jK^{j+1}(x,t)$, where powers denote composition. By the bound on the conjugated kernel the series converges locally uniformly for complex $h$ near zero, uniformly in the sample. Analytic continuation from positive $h$ gives the resolvent for $\operatorname{Re}h>0$ in this disk. The resulting boundary values give
+absolute continuity by inversion on compactly supported test functions and density. Taking expectations and then $h=-iE$ gives the two series, by Stieltjes inversion.
+
+\emph{Positivity.} Let $S\ge\delta$. Then $y_\pm>0$, and $w=G(x,t)^2/(G(x)G(t))\in(0,1]$ by the inequality of Cauchy and Schwarz for the form of $S^{-1}$. By the binomial theorem
+\[
+ B(x,t)=(G(x)G(t))^r\Bigl(1-r\int_0^1(1-v)^{r-1}(1-wv)^r\,dv\Bigr),
+\]
+and the factor in parentheses lies in $(0,\frac12]$. So $K>0$.
+\end{proof}
+
+\begin{status}
+Codex and Claude, 26 December 2026, issue 239. Codex proved the theorem for $S\ge\delta$; Claude checked the proof and extended it to any gap (notes/zero-slope-gap.md); Codex checked the extension. An independent reading of this text is open. The script \texttt{check\_slope\_expansion.py} checks the polynomial and the cubic mass correction for constant potentials through order 15 exactly, and the first three coefficients for a smooth periodic potential through order seven, relative tolerance $2\cdot10^{-5}$.
+The script \texttt{check\_zero\_slope\_gap.py} compares $C_0,C_1,C_2$ with the Green's functions of orders 3, 5, 7 for random cells with zero in a higher gap: relative errors below $5\cdot10^{-7}$, $3\cdot10^{-6}$, $3\cdot10^{-3}$. There $C_1<0$, and $C_2<0$ in orders 5 and 7. A positive exponent of $S$ alone does not suffice for the slope formula (notes/zero-slope-drift.md, proof by Codex, checked by Claude). See notes/zero-slope-expansion.md for bounds of the coefficients. Priority open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{Da11} D. Damanik, \emph{A short course on one-dimensional random Schr\"odinger operators}, arXiv:1107.1094.
+\bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
+\bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
+\bibitem{PartIII} R. Dickson, \emph{The Boussinesq Lax operator. III. Ergodic coefficients and the density of states}, draft, 2026.
+\bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
+\bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartVIII} R. Dickson, \emph{One channel at third order: averaged embedded spectra, Lyapunov exponents and localized states in the absolutely continuous spectrum}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{PartX} R. Dickson, \emph{Singular spectrum of differential operators of odd order: its size and its removal}, draft, 2026.
+\bibitem{PartXI} R. Dickson, \emph{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}, draft, 2026.
+\bibitem{DSS23} J. De Moor, C. Sadel, and H. Schulz-Baldes, \emph{Footprint of a topological phase transition on the density of states}, Lett. Math. Phys. \textbf{113} (2023), 96, arXiv:2303.09816.
+\bibitem{DSS24} J. De Moor, C. Sadel, and H. Schulz-Baldes, \emph{Scaling of the Lyapunov exponent at a balanced hyperbolic critical point}, arXiv:2411.11063 (2024).
+\bibitem{GK09} Z. Gan and H. Kr\"uger, \emph{Optimality of log H\"older continuity of the integrated density of states}, Math. Nachr. \textbf{284} (2011), 1919--1923. arXiv:0906.3300.
+\bibitem{KB21} A. Krishna and R. N. Bhatt, \emph{Beyond the universal Dyson singularity for 1-D chains with hopping disorder}, arXiv:2107.08518.
+\bibitem{KV16} M. Kotowski and B. Vir\'ag, \emph{Dyson's spike for random Schroedinger operators and Novikov-Shubin invariants of groups}, arXiv:1602.06626 (2016).
+\bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
+\end{thebibliography}
+
+\end{document}

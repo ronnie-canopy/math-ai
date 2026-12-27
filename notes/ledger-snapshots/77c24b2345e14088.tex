@@ -1,0 +1,58 @@
+% bsq_7_odd_order.tex Theorem 2.23 thm:scalarphase
+Let $T$ belong to the special unitary group of the form in Proposition~\ref{prop:oddcone}, and $C=T_{13}$. If $C=0$, then $T\in\mathcal S$ exactly for $T=H(z,t)$ with $\operatorname{Re}z\ge0$.
+
+If $C\ne0$, put
+\[
+ f_*=\sqrt{|C|/2},\qquad A=f_*\operatorname{Re}(T_{12}/C),\qquad
+ B=f_*\operatorname{Re}(T_{23}/C).
+\]
+Then $T\in\mathcal S$ if and only if $B\ge1$ and there exist a locally absolutely continuous real phase $\theta$ and a right-continuous nondecreasing $\beta$ on $(-\infty,0]$, both tending to zero at $-\infty$, with
+\begin{align*}
+ e^{i\theta(0)}&=C/|C|,\qquad \beta(0)\le\log B,\qquad
+ d\beta\ge\tfrac34|\theta'|^2\,ds,\\
+ A-1&\ge\int_{-\infty}^0 e^{-s}\big(1-e^{-\beta(s)}\cos(3\theta(s))\big)\,ds .
+\end{align*}
+In particular $A\ge1$ and $3|\theta(0)|^2\le4(\log B+B(A-1))$. For positive real $C$ the two inequalities $A,B\ge1$ suffice.
+
+\emph{Endpoint operations.} All $H(z,t)$ with $\operatorname{Re}z\ge0$ belong to $\mathcal S$. Indeed $H(0,t)$ is a scalar impulse, and $H(c,0)$ for $c\ge0$ follows by compressing a negative $g$ pulse in Theorem~\ref{thm:oddgauge}. Conjugating the free flow $\exp(\epsilon N)$, $N=E_{12}+E_{23}$, by $H(0,t/\epsilon)$ and letting $\epsilon\downarrow0$ gives $H(-it,0)$ by the single commutator. Here we cancel the energy by a constant scalar potential.
+
+For $C=0$ the null last column and orthogonality give lower triangularity. The forward and reverse tests on $e_1$ force $|T_{11}|=1$, and the displacement estimate forces $T_{11}=1$. The form and determinant now give $H(z,t)$, with $\operatorname{Re}z\ge0$ by the slope test.
+
+For $C\ne0$ multiplication on the left and right by $H(iy,t)$ with real $y,t$ reduces $T$ to
+\[
+ H(B/f_*,0)
+ \begin{pmatrix}0&0&C\\0&-\bar C/C&0\\1/\bar C&0&0\end{pmatrix}
+ H(A/f_*,0).
+\]
+Indeed these operations first make $T_{23}/C,T_{12}/C$ real, then $T_{33}/C,T_{11}/C$ real. The null column and row determine the latter ratios. Removing the two real shears leaves the displayed middle factor by orthogonality and determinant. These operations are reversible in $\mathcal S$, and we may independently increase $A,B$ by real shears.
+
+\emph{Necessary conditions.} By approximation start with scalar flows free near the initial point, so initially $C(x)=x^2/2$ for the running transfer. Its last column is $(C,C',C'')^t$. By Proposition~\ref{prop:oddcone}, $|C|$ increases strictly away from zero. Write
+\[
+ f=\sqrt{|C|/2},\quad s=\log(f/f_*),\quad C=2f^2e^{i\theta},
+ \quad C'/C=b+iy,\quad e^\beta=fb ,
+\]
+where $f_*$ is the terminal $f$ and the phase starts at zero. In the next identities subscripts specify the variable. Nullity and the cofactor formula for the inverse give
+\[
+ s_x=b/2,\quad b_x=(-b^2+3y^2)/2,\quad
+ (T_{12}/C)_x=-\bar C/C^2 .
+\]
+Consequently $\theta_s=2y/b$, $\beta_s=3\theta_s^2/4$ and the running $A=f\operatorname{Re}(T_{12}/C)$ satisfies $A_s=A-e^{-\beta}\cos(3\theta)$. Initially $A=1$, $\beta=0$. Integrating gives equality in the integral test.
+
+For any admissible pair the bound $1-e^{-\beta}\ge\beta/B$ and integration in the opposite order give
+\[
+ \tfrac34\int_{-\infty}^0 e^{-s}|\theta_s|^2\,ds
+ \le\int_{(-\infty,0]} e^{-s}\,d\beta
+ =\beta(0)+\int_{-\infty}^0 e^{-s}\beta(s)\,ds
+ \le\log B+B(A-1).
+\]
+Cauchy--Schwarz gives the claimed phase bound and, at any $s$, $|\theta(s)|^2\le e^s\int_{-\infty}^s e^{-t}|\theta_t|^2dt$.
+Thus for convergent transfers with nonzero limiting $C$, a subsequence of phases converges locally uniformly and weakly in $H^1$ on compact intervals. The bounded monotone functions converge at continuity points of a right-continuous limit by diagonal selection on rationals. Give the limit terminal value $\log B$. The measure inequality follows by weak lower semicontinuity on intervals with continuity endpoints, and the cost bound by Fatou. The tail estimate fixes the phase at $-\infty$ and finite cost forces $\beta(-\infty)=0$.
+
+\emph{Realization.} First suppose the pair vanishes sufficiently far to the left, with finitely many affine phase pieces and $\beta_s=3\theta_s^2/4$ between upward jumps. Start with a free interval of length $2f_*e^{s_0}$ up to the first breakpoint $s_0$. On a piece of slope $l$ prescribe
+\[
+ f=f_*e^s,\quad b=e^\beta/f,\quad dx/ds=2/b,\quad
+ Z=1+il/2,\quad d=3l^2/4-1,\quad M=Z^2+dZ/2.
+\]
+Then $C_x/C=bZ$, $C_{xx}/C=b^2M$ and $C_{xxx}/C=b^3(d+Z)M$ is purely imaginary. Hence this is a scalar flow. At each break left multiplication by $H(z,t)$ matches the new jet: $z$ is the change of $bZ$, with nonnegative real part, and $t$ matches the imaginary part of $C_{xx}/C$. Nullity fixes the real part since $2\operatorname{Re}M=|Z|^2$. The first row is unchanged across each jump. Thus the same integration gives the prescribed cost as the terminal $A-1$ and $B=e^{\beta(0)}$.
+
+For a general pair cut at $-R$ and join zero to $\theta(-R)$ linearly over the preceding unit interval. The extra speed budget required is at most $3|\theta(-R)|^2/4=o(e^{-R})$ by the tail estimate. Also $\beta(-R)=o(e^{-R})$ by integrability of $e^{-s}d\beta$. On $[-R,0]$ interpolate the phase linearly on a fine mesh. Start with the original $\beta(-R)$ plus the extra budget. On each mesh interval spend the minimum increment for the affine slope, then jump to the original endpoint value plus the extra budget. This is possible by Cauchy--Schwarz. For fixed $R$ the costs converge to the shifted cost by bounded convergence, since the approximating speeds lie between the shifted endpoint values. The shift changes the integral by $o(e^{-R})\int_{-R}^0e^{-s}ds=o(1)$, and the joining interval costs $o(1)$ by $1-\cos t\le t^2/2$. The terminal phase is exact. Passing to the limit in the reduced matrices and increasing $A,B$ as necessary proves sufficiency. For $C>0$ take both functions zero.

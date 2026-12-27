@@ -1,0 +1,37 @@
+% bsq_5_recovery_nonuniqueness.tex Proposition 2.17 prop:intervalmean
+For the pairs constructed in Theorem~\ref{thm:intervals} the averages of $q_1,p$ over intervals of length $T$ converge as $T\to\infty$, uniformly in the starting point, and depend only on the curve with its energy map.
+If $J\subsetneq J'$ and the gluing transpositions agree outside $\overline{J'}$ after labelling, then
+$\langle q_1\rangle<\langle q_1'\rangle$, where the prime denotes the second pair.
+In particular, for $L=\sup J-\inf J$,
+\[
+ 0<\langle q_1\rangle\le 3(L/4)^{2/3},
+\]
+with equality on the right exactly for one interval.
+
+We show that $\theta(x)$ has average $\theta_*$. By compactness of $\mathcal P$, along a subsequence of any intervals $[a,b]$ with $b-a\to\infty$ the averages and the two endpoint differentials converge.
+Choose cycles generating the homology of $\mathcal K$ away from infinity, branch points, zeros of $\theta_*$ and zeros of the two endpoint limits.
+Write $U$ for the jet of $\psi(x,P)$ and $V$ for that of $\psi(x,\tau P)$.
+Differentiating in $P$ and applying the Lagrange identity as in Part~II for the periodic average gives
+\[
+ \int_a^b\theta(x)\,dx
+ =i\left[\frac{B(dU,V)}{B(U,V)}\right]_a^b ,
+\]
+since $B(U,V)$ is independent of $x$ and $d\lambda/B(U,V)=\theta_*$ by the proof of Theorem~\ref{thm:infiniteintervals}.
+
+At either endpoint divide $U,V$ by their respective first components.
+The normalized jets and their spectral derivatives are uniformly bounded on these cycles.
+Indeed the products $UV^*\theta_*/d\lambda$ are locally bounded there by the jet estimate of Theorem~\ref{thm:infiniteintervals}.
+Their first entry $\theta(x)/d\lambda$ is bounded away from zero on a neighbourhood of the cycles, so take ratios and apply Cauchy's estimate.
+The pairing of the normalized jets is $d\lambda/\theta(x)$.
+Consequently the quotient inside the brackets equals $d\log\psi(x,P)$ plus a bounded differential.
+The periods of $i\,d\log\psi$ are real. After division by $b-a$ every period of the limiting average is therefore real.
+It has the same principal part as $\theta_*$, so their difference is holomorphic with real periods and vanishes by the maximum principle for the imaginary part of its primitive.
+This proves uniform convergence and gives the two coefficient averages by \eqref{eq:thetacoef}.
+
+Write $\theta_*=-(1+c\kappa^{-2}+\cdots)\,d\kappa$. Then $\langle q_1\rangle=-3c$ and
+$u=-\operatorname{Im}\kappa+c\operatorname{Im}(1/\kappa)+O(|\kappa|^{-2})$.
+For the larger set the half surface is obtained by cutting the first along the additional real bands, since the remaining gluings agree.
+Thus $u-u'$ is harmonic on the smaller domain, nonnegative on its boundary and positive on an open part of the new cuts.
+It vanishes at infinity, so Hopf's lemma in the coordinate $1/\kappa$ gives $c>c'$.
+Take $J'=(\inf J,\sup J)$ when $J$ has more than one component.
+The one-interval pair is constant, and the lower bound follows from Theorem~\ref{thm:zigzagbound}.

@@ -1,0 +1,729 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+% References such as VII.\ref{VII-thm:acodd} are to the paper with that number, read from its .aux file
+% (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[I-]{bsq_1_weyl_trace}
+\externaldocument[II-]{bsq_2_floquet_three_point}
+\externaldocument[VII-]{bsq_7_odd_order}
+\externaldocument[X-]{bsq_10_removing_singular_spectrum}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
+% copy to send, build with  sh tools/build_pdf.sh --no-status bsq_11_prescribed_multiplicity
+\usepackage{comment}
+\newif\ifdraftnotes\draftnotestrue
+\ifdefined\nostatus\draftnotesfalse\fi
+\ifdraftnotes\newtheorem*{status}{Status}\else\excludecomment{status}\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[Prescribed multiplicity]{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+For self-adjoint differential operators of odd order on the line with bounded smooth coefficients the spectrum is $\R$, and what can be prescribed is its multiplicity. In order three let
+$H=i(\partial^3+q_1\partial+\frac12q_{1,x})-p$. Every union of $N$ bounded open intervals with disjoint closures is the set of multiplicity three of an operator with a commuting partner whose spectral curve has genus $N-1$. This genus is the least possible, and exactly $2^{N-1}$ curves
+belong to the given intervals. For $p=0$ the possible sets are the symmetric ones. Arbitrarily small motions of the end points give periodic coefficients of any large prescribed period. In the limit of infinitely many intervals
+we realize the absolutely continuous multiplicity $1+\mathbf1_{K_1}+\mathbf1_{K_2}$ for any two compact sets $K_1,K_2\subset\R$. In odd order $n$ every step function with odd values between $1$ and $n$ that equals $1$ near $\pm\infty$ is the multiplicity of an operator
+with a commuting partner, and its total variation determines the least genus. In even order the number of gaps enters as well.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+The spectrum of a finite-gap Schr\"odinger operator is prescribed by the end points of its gaps. For an operator of odd order there are no gaps: the absolutely continuous spectrum is always $\R$ (Theorem~VII.\ref{VII-thm:acodd}). What remains to prescribe is how many channels
+are open at each energy. This paper solves that inverse problem for operators with a commuting partner, and uses the solutions with many intervals to reach general compact sets.
+
+The construction is geometric. The energy $\lambda$ is a function on the spectral curve, of degree $n$, and the multiplicity at a real $\lambda$ is the number of real points above it. So one glues $n$ copies of each half plane along the real axis with the prescribed pattern of real sheets. The least genus comes from the
+formula of Riemann and Hurwitz. A positive harmonic function on one half of the glued curve then gives an operator with real, smooth and bounded coefficients.
+
+\medskip
+In order three, prescribe multiplicity three on $N$ bounded open intervals
+with disjoint closures and multiplicity one elsewhere, up to null sets.
+The least genus is $N-1$, and there are $2^{N-1}$ curves of that genus
+(Theorem~\ref{thm:intervals}). If $p=0$ the intervals must be symmetric
+about zero. This condition suffices, but for even $N$ the least genus
+increases by one (Theorem~\ref{thm:intervalreflection}).
+
+Approximating a compact set $K$ by finite unions of intervals forces us to
+control the coefficients as the genus grows. The estimate in
+Section~\ref{sec:compact} allows us to pass to a limit with multiplicity
+$1+2\mathbf1_K$. Using different compact sets at the two ends of the line
+gives $1+\mathbf1_{K_1}+\mathbf1_{K_2}$ (Theorem~\ref{thm:infiniteintervals}).
+A small local change of $p$ then removes any singular spectrum
+\cite[Theorem~\ref{X-thm:pureodd}]{PartX}.
+
+In higher odd order the total variation of the prescribed step function
+determines the least genus. In even order the number of gaps enters as well
+(Section~\ref{sec:multany}). We use the spectral theory of \cite{PartI,PartII,PartVII}.
+
+\medskip
+
+\noindent\textbf{Real coverings and multiplicity.} The curves are counted by Kazarian, Lando and Natanzon \cite{KLN}, whose real Hurwitz numbers include our $2^{N-1}$. Smooth real solutions on curves of dividing type are due to Dubrovin and Natanzon \cite{DN}. Moving branch points to obtain periodic coefficients is the method of
+Grinevich and Schmidt \cite{GrS} and of Carberry and Schmidt \cite{CaS}. For periodic operators of even order Badanin and Korotyaev \cite{BK05,BK10} determined the multiplicity at high energy and, for small perturbations of $\partial^4$, in the lowest band. The proof for compact sets uses a theorem of Poltoratski and Remling \cite{PR} on reflectionless functions.
+
+
+\section{Setting}\label{sec:setting}
+In Sections~\ref{sec:intervals} and~\ref{sec:compact}
+\[
+ H=iL_3,\qquad L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad q_0=ip,
+\]
+with real $q_1$, $p$, smooth and bounded with all derivatives. Let $Q$ be a formally symmetric operator with bounded coefficients and of order $m$ not divisible by $3$ that commutes with $H$. On the solutions of $Hu=\lambda u$ it acts as a $3\times3$ matrix whose characteristic polynomial
+$\mathcal F_Q(\lambda,\eta)$ is irreducible, has real coefficients and does not depend on $x$ (Proposition~II.\ref{II-prop:sheets}). The curve $\mathcal F_Q=0$ has one point $P_\infty$ at infinity and the antiholomorphic involution $\tau(\lambda,\eta)=(\bar\lambda,\bar\eta)$. Its real points are the fixed points of $\tau$. Let $\mathfrak S_3^Q$ be the set of the real $\lambda$, outside
+a finite exceptional set, over which it has three different real points. On $\mathfrak S_3^Q$ the operator $H$ has multiplicity three, and on the rest of the axis, up to finitely many points, multiplicity one (Proposition~II.\ref{II-prop:res}).
+
+For $\operatorname{Im}\lambda>0$ there is one solution, up to a factor, that is square integrable near $-\infty$. It is an eigenfunction of $Q$, and $P_-(\lambda)$ is the point of the curve with its eigenvalue $\eta$. Write $N_\pm(z)$ for the solutions square integrable near $\pm\infty$.
+
+For the limit in Section~\ref{sec:compact} we need a test for multiplicity
+that makes no reference to a commuting operator. At $x=0$ use the modified jet
+$(f,f',f''+\tfrac12q_1 f)^T$. The conserved form on jets is
+\[
+ B(v,u)=u^*\mathbf B v=v_3\bar u_1-v_2\bar u_2+v_1\bar u_3.
+\]
+We write $\mathbf B$ for the matrix in the jet coordinates in use. In ordinary jets
+the formula for $B$ has the additional term $q_1(0)v_1\bar u_1$.
+For $\operatorname{Im}z>0$ let $v,u$ span the lines of initial data for
+$N_-(z),N_+(\bar z)$, respectively (Lemma~I.\ref{I-lem:weyl}).
+Both lines are positive. Indeed, integrating the flux identity gives
+$B(v,v)=2\operatorname{Im}z\int_{-\infty}^0|f|^2$ for the solution with jet $v$,
+and the same formula over the right half-line for $u$. Since $B$ has signature
+$(1,2)$, the orthogonal complement of a positive line is negative definite.
+In particular $B(v,u)\ne0$.
+
+In a basis with matrix $\operatorname{diag}(1,-1,-1)$, normalize the first
+coordinate to one. The remaining two coordinates lie in the unit ball.
+At almost every real energy the limiting lines exist, their pairing is
+nonzero, and the absolutely continuous multiplicity is
+\[
+  1+\mathbf1_{\{B(v,v)>0\}}+\mathbf1_{\{B(u,u)>0\}}
+\]
+by Theorem~I.\ref{I-thm:acmult}. Two isotropic lines therefore give multiplicity
+one. If the lines agree, their nonzero pairing forces the common line to be
+positive, giving multiplicity three.
+
+\section{Order three: finitely many intervals}\label{sec:intervals}
+Let $\mathcal K$ be the normalization of the curve $\mathcal F_Q=0$, which may be singular. Its genus $g$ is called the genus of the pair $(q_1,p)$, and $\mathcal K_\R$ is the set of the fixed points of $\tau$ on $\mathcal K$. Let $J(H)$ be the interior of the closure of
+$\mathfrak S_3^Q$. It is a bounded open set and differs from $\mathfrak S_3^Q$ by finitely many points, and $H$ has
+multiplicity three almost everywhere on $J(H)$ and one almost everywhere outside (Proposition~II.\ref{II-prop:res}(iii)).
+
+\begin{theorem}\label{thm:intervals}
+\begin{enumerate}
+\item[(i)] For a pair of genus $g$ the set $J(H)$ has at most $g+1$ components.
+\item[(ii)] Let $J$ be the union of $N\ge1$ bounded open intervals $J_1<\dots<J_N$ with disjoint closures. There are real pairs
+$(q_1,p)$ of genus $N-1$, smooth and bounded with all derivatives, with $J(H)=J$. By (i) no smaller genus is possible.
+\item[(iii)] The curves with the function $\lambda$ that belong to the pairs in (ii) are, up to isomorphism, in
+one-to-one correspondence with the subsets $Z\subset\{1,\dots,N\}$ with an odd number of elements. So there are
+$2^{N-1}$ of them. Over $J_k$ with $k\notin Z$ lies a real oval, and the other real points form one more closed
+curve, through $P_\infty$. The curve has $N+1-|Z|$ real components.
+\item[(iv)] If $p=0$ in (ii), then $J=-J$ and $Z$ is invariant under $k\mapsto N+1-k$. So $N$ is odd, and $0\in J$.
+\end{enumerate}
+\end{theorem}
+
+The picture for (iii): over $J_k$ there are three real sheets, and outside $J$ there is one. The sheet that arrives from
+the left either passes over $J_k$ below or above an oval, or it turns back twice and crosses $J_k$ in a zigzag. The set $Z$
+lists the zigzags. For constant $q_1>0$ the curve is $\lambda=\eta^3-q_1\eta-p$, with one zigzag. In genus one there is exactly
+one zigzag and one oval, so two disjoint intervals belong to two curves, and by (iv) $p\ne0$. The operator with two
+poles of Proposition~II.\ref{II-prop:twopole} has genus two. When it has three intervals, its curve
+$w^2=-C(\kappa-y^2)$ has three real components, so $|Z|=1$, and $(y,w)\mapsto(-y,-w)$ maps $\lambda$ to $-\lambda$. Hence $Z=\{2\}$: ovals over the outer
+intervals and a zigzag over the central one.
+
+\begin{proof}
+\emph{The gluing.} Let $\mathcal K$ belong to a pair of genus $g$. The function $\lambda$ has degree three and its only pole
+is $P_\infty$, so by the formula of Riemann and Hurwitz its ramification over $\C$ has total order
+$(2g-2)+6-2=2g+2$. Let $e$ be an end of a component of $J(H)$. On one side of $e$ the three sheets are real, and on the
+other $\tau$ exchanges two of them. If $\mathcal K$ were unramified over $e$, the three local inverses $s$ of $\lambda$ would satisfy
+$\tau s(\bar\lambda)=s(\lambda)$ on one side, hence near $e$. So there is ramification over $e$. The ends of the
+components are distinct, because $J(H)$ is the interior of its closure. This proves (i). If there are $N=g+1$
+components, the ramification is simple over their $2N$ ends and there is no other over $\C$.
+
+Consider this case. Let $J_1<\dots<J_N$ be the components, and $I_0,\dots,I_N$ the components of $\R\setminus\overline J$, from
+left to right. Over the upper half plane $\C_+$ there are three inverses $s_1,s_2,s_3$ of $\lambda$, and over the lower one the inverses
+$\tau s_i(\bar\lambda)$. Across $J_k$ each $s_i$ continues to $\tau s_i(\bar\lambda)$. Across $I_k$ it continues to $\tau s_{\sigma_k(i)}(\bar\lambda)$, where
+$\sigma_k$ is a transposition. One of the inverses, say $s_1$, is the sheet $P_-$ of
+Proposition~II.\ref{II-prop:sheets}(i). By Proposition~II.\ref{II-prop:res}(i), at one regular energy in each $I_k$, its limits there are not real. So $\sigma_k=(1\,b_k)$ with $b_k\in\{2,3\}$. The monodromy around $P_\infty$ is
+$\sigma_0\sigma_N$ up to inversion. It is a three-cycle, so $b_0\ne b_N$.
+
+Conversely, let $b_0,\dots,b_N\in\{2,3\}$ with $b_0\ne b_N$. Glue three copies of $\C_+$ and three of the lower half plane by
+these rules. At the ends of the $J_k$ this gives simple ramification, and at infinity one point $P_\infty$ with a triple pole
+of $\lambda$. The result is a compact connected surface $\mathcal K$ of genus $N-1$ with the antiholomorphic involution
+$\tau$ that exchanges the copies with the same number. An isomorphism of two such surfaces that preserves $\lambda$
+and $\tau$ renumbers the sheets over $\C_+$ and fixes the number $1$, the only one moved by all $\sigma_k$. So the
+surfaces correspond to the sequences $(b_k)$ up to the exchange of $2$ and $3$, hence to the sets
+$Z=\{k:b_{k-1}\ne b_k\}$, and $b_0\ne b_N$ means that $|Z|$ is odd. Over $I_k$ the sheet $s_i$ with $i\ne1,b_k$ is real. At the left end of
+$J_k$ the real sheets $1$ and $b_{k-1}$ meet, at its right end the sheets $1$ and $b_k$. If $b_{k-1}=b_k$, they form an oval, and the third sheet
+continues to both sides. If $b_{k-1}\ne b_k$, the real sheet over $I_{k-1}$ is $b_k$. It runs to the right end of $J_k$, back
+on the sheet $1$, and forward on the sheet $b_{k-1}$, which is real over $I_k$. This proves the statements on the curves in (iii), once
+each of them is shown to belong to a pair.
+
+\emph{A positive differential.} In $\mathcal K$ let $\mathcal K^+$ consist of the open sheet $1$ over $\C_+$, the open sheets $2$ and $3$ over the lower
+half plane, and the points over the $I_k$ between them. By the form of $\sigma_k$, the set $\mathcal K\setminus\mathcal K_\R$ is the
+disjoint union of the open sets $\mathcal K^+$ and $\tau\mathcal K^+$, and the local reflection coordinates along the fixed curves show that $\mathcal K^+$ is
+the interior of a compact surface with the boundary $\mathcal K_\R$, which we orient as this boundary. Near $P_\infty$ let $\kappa$ be the cube root of
+$\lambda$ with $\kappa\circ\tau=\bar\kappa$. For large $|\lambda|$ the real points belong to the sheets $2$ and $3$, so $\mathcal K^+$ is the
+side $\operatorname{Im}\kappa<0$.
+
+Let $u$ be the harmonic function on $\mathcal K^+$ with boundary values zero on $\mathcal K_\R\setminus\{P_\infty\}$ for which
+$u+\operatorname{Im}\kappa$ is bounded near $P_\infty$; it exists: cut $-\operatorname{Im}\kappa$ off near $P_\infty$ and solve the Dirichlet problem for the smooth error. By the maximum principle $u>0$.
+By reflection, $u\circ\tau=-u$, it extends to a harmonic function on $\mathcal K\setminus\{P_\infty\}$. The differential $\theta_*=2i\,\partial u$
+is holomorphic there, and $\theta_*=-(1+O(\kappa^{-2}))\,d\kappa$ at $P_\infty$, because $u+\operatorname{Im}\kappa$ is harmonic there after reflection. It satisfies
+$\overline{\tau^*\theta_*}=\theta_*$. In a local coordinate $s+it$ with $\mathcal K^+=\{t>0\}$ one has $\theta_*=u_t\,ds$ on
+$\mathcal K_\R$, and $u_t>0$ by Hopf's lemma. So $\theta_*$ is positive on $\mathcal K_\R\setminus\{P_\infty\}$.
+
+Let $\mathcal P$ be the set of the differentials $\theta=-(1+O(\kappa^{-2}))\,d\kappa$, holomorphic on $\mathcal K\setminus\{P_\infty\}$, with $\overline{\tau^*\theta}=\theta$ and
+$\theta\ge0$ on $\mathcal K_\R$. The set is closed and convex in the translate by $\theta_*$ of the real holomorphic differentials.
+A holomorphic differential nonnegative on the oriented boundary must vanish:
+its integral there is zero by Stokes' theorem. Thus $\mathcal P$ is compact,
+since otherwise normalizing an unbounded sequence of differences $\theta-\theta_*$
+and passing to a limit would give a nonzero such differential.
+
+If $\theta\in\mathcal P$ has zero divisor $\mathcal D+\tau\mathcal D$, then
+$\mathcal D$ is nonspecial. Indeed, if a holomorphic differential $\eta$ vanishes
+on $\mathcal D$, then $h=\eta/\theta$ has poles bounded by $\tau\mathcal D$.
+Hence $\overline{h\circ\tau}\,\eta$ is holomorphic and equals $|h|^2\theta$
+on the boundary away from the zeros. By the same argument it vanishes, so $\eta=0$.
+The zeros of $\theta_*$ are not real, so there is such a $\mathcal D$ for $\theta_*$.
+
+\emph{The pair.} Let $\psi(x,\cdot)$ be the Baker--Akhiezer function with poles at most at $\mathcal D$ and
+$\psi=e^{i\kappa x}(1+O(\kappa^{-1}))$ at $P_\infty$. For $x$ near $0$ it exists and is unique, and
+$L_3\psi=-i\lambda\psi$ with analytic coefficients $q_1$, $q_0$ \cite{Du81}. Put
+$\psi^\tau=\overline{\psi\circ\tau}$. For real $x$ the differentials $(\partial_x^j\psi)\,\psi^\tau\,\theta_*$ have no pole outside $P_\infty$, so
+their residues at $P_\infty$ vanish. Write $\psi=e^{i\kappa x}(1+a_1\kappa^{-1}+a_2\kappa^{-2}+\dots)$,
+$\theta_*=-(1+c\,\kappa^{-2}+\dots)\,d\kappa$, with real $c$. The residues for $j=0,1$ give
+\[
+\operatorname{Re}a_1=0,\qquad 2\operatorname{Re}a_2=-|a_1|^2+ia_{1,x}-c .
+\]
+In $L_3\psi=-i\lambda\psi$ the terms with $\kappa^1$ and $\kappa^0$ give $q_1=-3ia_{1,x}$, which is real, and
+$q_0=3a_{2,x}-3ia_{1,xx}-iq_1a_1-\frac12q_{1,x}$, whose real part vanishes by the second relation. So $q_0=ip$ with real $p$. With the residue for $j=2$,
+\begin{equation}\label{eq:thetacoef}
+\psi\,\psi^\tau\,\theta_*=-\bigl(1+e_2\kappa^{-2}+e_3\kappa^{-3}+\dots\bigr)\,d\kappa,\qquad q_1=-3e_2,\qquad p=-\tfrac32e_3 .
+\end{equation}
+
+Let $I$ be the largest interval around $0$ on which this construction of $\psi$ is regular. On $\mathcal K_\R$ the differential
+$\theta(x)=\psi\psi^\tau\theta_*$ equals $|\psi|^2\theta_*\ge0$, so $\theta(x)\in\mathcal P$ for $x\in I$. Let $\mathcal D(x)$ be the sum of $\mathcal D$ and
+the divisor of $\psi(x,\cdot)$ outside $P_\infty$. It is effective, $\mathcal D(0)=\mathcal D$, and $\mathcal D(x)+\tau\mathcal D(x)$ is the divisor of zeros of
+$\theta(x)$. The function $\psi(x+t,\cdot)/\psi(x,\cdot)$ is the Baker--Akhiezer function for $\mathcal D(x)$, so the pair translated by $x$ is the pair of $\mathcal D(x)$.
+The divisors that split the zeros of elements of $\mathcal P$ form a compact set $\mathcal S$, because $\mathcal P$ is compact, and all of them are
+nonspecial. Suppose that $I$ has a finite end $x_1$. As $x\to x_1$ a subsequence of $\mathcal D(x)$ converges to a
+$\mathcal D_1\in\mathcal S$. The class of $\mathcal D(x)$ in the Jacobian is an affine function of $x$, so $\mathcal D_1$ has the class for $x_1$, and since it is nonspecial, the construction is
+regular near $x_1$, a contradiction. So $I=\R$. The derivatives of $q_1$ and $p$ at $x$ are continuous functions of $\mathcal D(x)\in\mathcal S$, so all of them are bounded.
+
+For large $m$ not divisible by $3$ there is a function $\eta$ on $\mathcal K$ with $\eta\circ\tau=\bar\eta$ whose only pole is $P_\infty$, of
+order $m$, and an operator $Q$ of the hierarchy with $Q\psi=\eta\psi$. Its coefficients are differential polynomials in
+those of $L_3$. If $\eta=\kappa^m+\sum_{r<m}c_r\kappa^r$ at $P_\infty$, then the $c_r$ are real, and $Q$ is formally symmetric (Lemma~I.\ref{I-lem:adj}).
+The pole orders $3$ and $m$ are relatively prime, so $\lambda$ and $\eta$ generate the functions on $\mathcal K$, and
+$\eta$ takes three different values over all but finitely many $\lambda$. Hence $\mathcal K$ is the normalization of the curve
+of $Q$, the genus is $N-1$, and $\mathfrak S_3^Q$ is $J$ without finitely many points. This proves (ii) and (iii).
+
+(iv) If $p=0$, then $L_3$ and the operators $P_r$ are real. If $\psi$ is a common eigenfunction of $H$ and $Q$ with energy $\lambda$, then $\bar\psi$ is one of $H$
+and $\overline Q$ with energy $-\bar\lambda$, and $\overline Q$ lies in the commutative ring of the operators of the hierarchy that commute with $H$. So $\mathcal K$ has an antiholomorphic involution over $\lambda\mapsto-\bar\lambda$. It takes the sheet of
+$P_-$ to itself, because it preserves the decay at $-\infty$, and it takes $I_k$ to $I_{N-k}$. So $b_{N-k}=\pi(b_k)$ with a permutation $\pi$ of $\{2,3\}$,
+which gives the symmetry of $Z$. A symmetric set with an odd number of elements contains a $k$ with $k=N+1-k$; then $N$ is odd
+and $J_k=-J_k$.
+\end{proof}
+
+By \cite{DN} the divisors $\mathcal D$ that occur for one curve in (iii) fill a real torus of dimension $N-1$. The construction of the
+curves is the existence theorem of Riemann, and the smooth real solutions on curves of dividing type are treated in \cite{DN}. The count $2^{N-1}$ is a framed simple purely real Hurwitz number of Kazarian, Lando and Natanzon \cite[Section~1.2]{KLN}.
+There are $2N$ finite critical values and one pole of order three. Requiring the pole to be negative selects the framing $\mathcal K^+$.
+
+\begin{status}
+Proved above, added on 26 December 2026 (Claude, \#256). \texttt{check\_interval\_curves.py}: the gluing count for $N\le6$ (exact);
+\eqref{eq:thetacoef} (exact); genus one, where for two sets of four end points the discriminant equation has $27$ complex and three
+real solutions, two of them dividing, and for these the monodromy matrix has three unimodular multipliers on the prescribed intervals
+to $10^{-11}$ and not at the sampled energies outside; genus two, nine real covers for six end points, one in each class of the count, four dividing.
+Codex certified the nine covers in rational arithmetic (\texttt{check\_interval\_certificate.py}), read the proof, and corrected the moving divisor and the
+continuation in $x$. An operator of genus two built from such a curve is tested after Theorem~\ref{thm:periodicintervals}. A priority search is needed.
+\end{status}
+
+\subsection*{Prescribed intervals with $p=0$}
+
+\begin{theorem}\label{thm:intervalreflection}
+Let $J$ be as in Theorem~\ref{thm:intervals}(ii). It occurs with $p=0$ if and only if $J=-J$.
+The least genus with this restriction is $2\lfloor N/2\rfloor$. Write $m=\lfloor N/2\rfloor$.
+At this genus the following list counts the normalized curves with their energy map.
+\begin{enumerate}
+\item[(i)] For $N=2m+1$ there are $2^m$ curves, exactly those with symmetric $Z$ in Theorem~\ref{thm:intervals}(iii).
+\item[(ii)] For $N=2m$ there are $2^m$ curves for each $c\ge0$. Besides the simple ramification at the ends of $J$ and the triple pole at infinity, they have simple ramification at $\pm ic$ if $c>0$, and a point of index three over zero if $c=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $p=0$ complex conjugation gives the curve a second symmetry, which covers $\lambda\mapsto-\bar\lambda$. The curves of Theorem~\ref{thm:intervals} are described by words in two letters, with one letter for each gap,
+and the new symmetry reads the word backwards. So we count the words that reversal preserves, or changes only by exchanging the two letters.
+
+\emph{The second symmetry.} For $p=0$ conjugation gives $J=-J$ and the lift $\rho$ of $\lambda\mapsto-\bar\lambda$ preserving the upper half-plane section $P_-$, as in Theorem~\ref{thm:intervals}(iv). It commutes with $\tau$, since their commutator is a deck transformation and the monodromy contains a three-cycle and a transposition. The lower bound follows from (i) and (iv) of that theorem.
+
+\emph{The ramification.} Suppose the bound is attained. Each endpoint has simple ramification, since a real point of index three has one real inverse on each side. For odd $N$ these endpoints exhaust the finite ramification. For even $N$ there are two units left. A simple real branch value would be another endpoint. A point of index three must therefore lie over zero by both symmetries, and two simple values must be $\pm ic$, $c>0$. In the latter case cut the upper half plane along $i[c,\infty)$ and the lower along its conjugate. On each cut the permutation is $\pi=(2\,3)$, since the section $1=P_-$ is single valued above and we label the lower sheets by conjugation. In the case $c=0$ split the middle gap at zero.
+
+\emph{The words.} As before the gluing across each gap, or half gap, is $(1\,b)$ with $b=2$ or $3$. Read the letters $b$ from left to right. The lift $\rho$ acts by a constant permutation fixing $1$ on the upper domain and by the same permutation below. Thus reversal of the word either preserves it or exchanges the two letters throughout.
+\begin{itemize}
+\item Without cuts the outer letters differ by the monodromy at infinity, so reversal exchanges the letters. For odd $N$ this is equivalent to symmetry of $Z$, since the initial letter and the changes determine the word. For even $N$ the two middle letters differ, giving a three-cycle over zero.
+\item With cuts the middle gap is fixed, so reversal preserves the letters. The outer letters agree. A large circle crosses both cuts, giving the product of the left transposition and the right one conjugated by $\pi$, a three-cycle.
+\end{itemize}
+In either case fixing the first letter to be $2$ leaves $m$ free letters. This counts isomorphism classes. Without cuts sheet $1$ is the only one moved by every gap transposition, and with cuts it is the only one fixed by the upper branch permutation.
+
+\emph{The construction.} Conversely take any of these words and glue as specified, using identity across $J$. The local permutations just computed give the indicated ramification and genus. The surface is connected by the three-cycle at infinity. The upper sheet $1$ and lower sheets $2,3$, joined across the nonreal seams, form one half $\mathcal K^+$ as before. Both lower sheets are reached because either both letters occur or a cut joins them. The other half is its conjugate. Reflection with the indicated permutation preserves the gluing, including the cuts, and extends across the branch points to an antiholomorphic involution $\rho$ preserving $\mathcal K^+$.
+
+In the construction of Theorem~\ref{thm:intervals} we have $\kappa\circ\rho=-\bar\kappa$ near infinity by reality on the real arc. Hence $u\circ\rho=u$ by uniqueness of the harmonic function with the prescribed singular part. Choose $\mathcal D$ to consist of all zeros of $\theta_*$ in $\mathcal K^+$, with multiplicities. It is invariant under $\rho$, since $\overline{\rho^*\theta_*}=-\theta_*$. For real $x$ the function $\overline{\psi(x,\rho P)}$ has the same allowed poles and normalized expansion as $\psi(x,P)$, hence equals it. Conjugating $L_3\psi=-i\lambda\psi$ at $\rho P$ now gives $\overline{L_3}\psi=-i\lambda\psi$. Since $q_1$ is real and $q_0=ip$, this forces $p=0$.
+\end{proof}
+
+\begin{status}
+Proved above (Codex, 26 December 2026, \#258). \texttt{check\_interval\_reflection.py} enumerates the reflection and monodromy conditions and tests connected halves through $N=12$. It checks the constant cubic, four genus-two discriminants covering $c=0$ and $c>0$ and the coefficient reality calculation exactly. The analytic construction uses Theorem~\ref{thm:intervals} and is not tested. Priority open.
+\end{status}
+
+\subsection*{Periodic coefficients}
+
+\begin{theorem}\label{thm:periodicintervals}
+\begin{enumerate}
+\item[(i)] Let $J$ and $Z$ be as in Theorem~\ref{thm:intervals}, and fix at most three of the end points of $J$. There are $C$ and $T_0$ such that for every
+$T\ge T_0$ there is a pair of period $T$ and genus $N-1$ with the same $Z$, for which $J(H)$ consists of $N$ intervals whose end points differ from those of $J$ by at most $C/T$
+and agree with the fixed ones. For a suitable choice even $N+1$ end points can be fixed.
+\item[(ii)] Let $J=-J$ and let a curve of Theorem~\ref{thm:intervalreflection} be given, of genus $g$. For every large $T$ there is a pair of period $T$ and genus $g$ with $p=0$, the same $c$ and the same gluing,
+for which $J(H)=-J(H)$ consists of $N$ intervals whose end points differ from those of $J$ by at most $C/T$.
+\end{enumerate}
+\end{theorem}
+
+So the periodic pairs are dense in this sense among the pairs of least genus. The period $T$ need not be the least one. The method is known for other equations. Grinevich and Schmidt \cite[Section~1]{GrS} give the
+criterion for a period by the periods of the quasimomentum differential and study the deformations of the curve that keep them. Carberry and Schmidt \cite[Theorem~3.1]{CaS} prove in this way that the spectral
+curves of the constant mean curvature tori in the three-sphere are dense in the smooth spectral curves of finite type for the sinh-Gordon equation. Here the curves have three sheets, and the gluing and some of the end points are fixed.
+
+\begin{proof}
+\emph{The periods.} Since $\operatorname{Im}\theta_*=du$ and $u$ is single valued, all periods of $\theta_*$ are real. They form a vector $\Pi$ in the space $E$ of the
+classes in $H^1(\mathcal K,\R)$ fixed by $\tau^*$. This space has dimension $g$, and the integral classes in it form a lattice of full rank. If
+$T\,\Pi\in2\pi H^1(\mathcal K,\mathbb Z)$, let $F$ be a primitive of $\theta_*$ with $F=-\kappa+O(\kappa^{-1})$ at $P_\infty$. Then $e^{-iTF}$ is single
+valued, and $e^{-iTF}\psi(x,\cdot)$ and $\psi(x+T,\cdot)$ have the same allowed poles and the same normalization. So they are equal, and the
+coefficients have the period $T$.
+
+\emph{Moving the end points.} Let $d>2g-2$ of the end points move, with the gluing fixed. Then $\Pi$, with respect to fixed cycles away from the branch points, is a smooth
+function of them, because the Dirichlet problem for $u$ depends smoothly on the surface. We show that its derivative is onto $E$. Near the branch point over $e$ let $z^2=\lambda-e$ and $\theta_*=f(z)\,dz$. The
+derivative at fixed $\lambda$ for the velocity $\dot e$ is
+\[
+\dot\theta=\Bigl(\dot f(z)-\partial_z\frac{\dot e f(z)}{2z}\Bigr)dz=\Bigl(\frac{\dot e f(0)}{2z^2}+O(1)\Bigr)dz ,\qquad f(0)\ne0,
+\]
+and $\dot\theta$ has no other poles. If the periods of $\dot\theta$ vanish, then $\dot\theta=dh$ with a real function $h$ that has at most simple poles, at the $d$ branch points. Their
+principal parts determine all $\dot e$. By the theorem of Riemann and Roch these $h$ form, modulo constants, a real space of dimension $d-g$. So the rank of the derivative is
+at least $g$.
+
+(i) There are $2g+2$ end points, so $d\ge2g-1$ of them can move. Round $T\,\Pi/2\pi$ to a lattice point of $E$. This changes $\Pi$ by $O(1/T)$, and by the rank the change is that of
+end points moved by $O(1/T)$. When all end points move, some $g$ of them already give the full rank, and the other $g+2=N+1$ can be fixed. Theorem~\ref{thm:intervals} gives the pair.
+
+(ii) For even $N$ there are $2g$ end points, which is enough. Let $s$ reflect the list of end points. The lift $\rho$ of the reflection gives $\Pi(s(e))=-\rho^*\Pi(e)$, because $\kappa\circ\rho=-\bar\kappa$. So for symmetric end points $\Pi$ lies in the subspace of $E$ fixed by $-\rho^*$, which
+also has a lattice of full rank. The derivative of $\Pi$ satisfies the same relation. So if it maps a motion to a vector of this subspace, it maps the average of the motion and its reflection to the same vector, and symmetric motions map onto the subspace. Take the divisor of
+Theorem~\ref{thm:intervalreflection}.
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026 (\#260, \texttt{notes/periodic-intervals.md}). Read and written here by Claude, corrected after Codex's reading. The least period and the exact rank are treated in \texttt{notes/primitive-periods.md} (\#261). \texttt{check\_periodic\_intervals.py}: the local derivative and the dimensions (exact).
+\texttt{check\_glued\_operator.py} (Claude) tests the construction of Theorem~\ref{thm:intervals} and this theorem for $N=3$, $Z=\{2\}$: the periods of $\theta_*$ over the two
+ovals, rank two for each choice of three moving end points, the period $T=3$ after a motion of all six end points by at most $0.6$, and for all four divisors over the zeros of $\theta_*$ real coefficients of period $3$, $p$ not
+constant, whose period matrix has three unimodular multipliers inside the three intervals, to $10^{-12}$, and one at the sampled energies outside. A priority search among isoperiodic deformations is needed.
+\end{status}
+
+\subsection*{A pointwise bound from the zigzags}
+
+\begin{theorem}\label{thm:zigzagbound}
+In Theorem~\ref{thm:intervals}(ii) let $\ell$ be the shortest length among the zigzag intervals. Then for every $x$
+\[
+ q_1(x)\ge 3(\ell/4)^{2/3},
+\]
+strictly if $N>1$. If there is just one zigzag $(a,b)$ and $N>1$, put $m=(a+b)/2$ and $r=(\ell/4)^{1/3}$. Then
+\[
+ \frac{p(x)+m}{q_1(x)-3r^2}
+\]
+lies in the closed convex hull of $-\eta(t)/2$ for $t\in J\setminus(a,b)$, where $\eta(t)$ is the real root of $\eta^3-3r^2\eta=t-m$.
+\end{theorem}
+
+\begin{proof}
+In increasing order let $t_1,\ldots,t_{2k+1}$ be the centres of the zigzag intervals $I_1,\ldots,I_{2k+1}$. Set
+\[
+ R(z)=\frac{\prod_{j\ {\rm odd}}(z-t_j)}{\prod_{j\ {\rm even}}(z-t_j)}
+     =z+c-\sum_{j\ {\rm even}}\frac{a_j}{z-t_j},\qquad
+ 2r^3=\min_{j,\,t\in\partial I_j}|R(t)|.
+\]
+Interlacing gives $a_j>0$, so $R$ preserves both half planes and $R'\ge1$ on the real axis away from its poles.
+Between consecutive poles, including the two exterior pieces, $R$ has one zero. The two ends of the zigzag containing that zero have $|R|\ge\ell/2$.
+On either side of a pole the adjacent zigzag ends are even farther from zero in $R$-value.
+Thus $2r^3\ge\ell/2$. On every gap $|R|>2r^3$, and the sign changes precisely at the zigzags.
+
+On $\mathcal K^+$ choose the roots with negative imaginary part of
+\[
+ f^3-3r^2 f=R(\lambda).
+\]
+This defines one holomorphic function. Indeed over $\C_+$ there is one such root on sheet $1$.
+Over the lower half plane there are two, with opposite real parts since a purely negative imaginary root gives a value in $\C_+$.
+On a gap the nonreal lower root has real part of sign opposite to $R$, since it is minus half the real root.
+Hence after labelling sheets $2,3$ at the leftmost gap these branches glue on every gap by the zigzag rule.
+At infinity $f=\kappa+r^2/\kappa+c/(3\kappa^2)+O(\kappa^{-3})$, since the branch on sheet $1$ is asymptotic to $\kappa$.
+
+Fix $x$ and use the oriented positive differential $\theta=\theta(x)$ of Theorem~\ref{thm:intervals}.
+Integrate $f\theta$ and $f^2\theta$ around the boundary of $\mathcal K^+$ truncated at $|\kappa|=T$.
+Small indentations at the finitely many exceptional boundary points contribute zero in the limit, since the roots are bounded except over the simple poles of $R$ inside bands, where $f=O(|\lambda-t_j|^{-1/3})$.
+The outer semicircle runs from $-T$ to $T$ in the lower half plane. Taking imaginary parts and using \eqref{eq:thetacoef} gives
+\[
+ q_1(x)-3r^2=\frac3\pi\int_{\mathcal K_\R}(-\operatorname{Im}f)\,\theta,\qquad
+ p(x)-c=\frac3\pi\int_{\mathcal K_\R}(\operatorname{Re}f)(-\operatorname{Im}f)\,\theta .
+\]
+Indeed the coefficients of $d\kappa/\kappa$ in the two products are $-e_2-r^2$ and $-e_3-2c/3$.
+The first integral is nonnegative. It is positive if there is an even-indexed zigzag, by the pole in it, or a band without a zigzag, since there $|R|>2r^3$ on sheet $1$ and $f$ is nonreal.
+For a single zigzag $R(z)=z-m$. Only the other bands contribute and there $\operatorname{Re}f=-\eta/2$ wherever $\operatorname{Im}f<0$. Division gives the assertion.
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026, \#271, extending Claude's single-zigzag estimate (\#268).
+\texttt{check\_zigzag\_bound.py} checks both Laurent coefficients, 210 rational configurations and 1680 numerical gap gluings.
+\texttt{check\_slit\_moments.py} checks the single-zigzag coefficients by the slit method.
+The contour argument needs independent review. Priority open.
+\end{status}
+
+\section{Order three: compact sets and averages}\label{sec:compact}
+
+\begin{theorem}\label{thm:infiniteintervals}
+For any compact $K\subset\R$ there is a real pair $(q_1,p)$, smooth and bounded with all derivatives, for which
+the absolutely continuous multiplicity of $H$ is $1+2\mathbf1_K$ almost everywhere.
+The singular part of every spectral measure is carried by the points $t\in K$ at which
+\[
+ \lim_{h\downarrow0}\frac{|K\cap(t-h,t+h)|}{2h}=0 .
+\]
+In particular the spectrum is purely absolutely continuous if $K$ has positive upper density at every point of $K$.
+
+For any two compact sets $K_1,K_2\subset\R$ there is a pair with the same smoothness and bounds and absolutely continuous multiplicity
+$1+\mathbf1_{K_1}+\mathbf1_{K_2}$ almost everywhere.
+\end{theorem}
+
+For example, start with $[0,1]$ and at stage $j\ge1$ remove the open middle fraction $2^{-j-1}$ of each remaining interval.
+The resulting Cantor set has positive measure and empty interior. Each construction interval retains at least the fraction
+$\prod_{j\ge1}(1-2^{-j-1})>0$ of its length. Taking radii equal to the lengths of successive intervals containing a given point proves the upper density condition there.
+
+\begin{proof}
+For $K=\varnothing$ take the free operator. Otherwise let $J^{(N)}$ be the open $\delta_N$-neighbourhood of $K$ with $\delta_N\downarrow0$.
+Each is a finite union of bounded intervals, and we avoid half the lengths of the bounded complementary intervals of $K$ so that their closures are disjoint.
+Use any of the curves $\mathcal K_N$ constructed in Theorem~\ref{thm:intervals} for $J^{(N)}$, with any admissible choice of zigzags.
+
+\emph{A bound independent of the genus.} Let $\theta$ be a real differential nonnegative on the oriented real locus, holomorphic except at infinity, where
+$\theta=-(1+O(\kappa^{-2}))\,d\kappa$. Put $\omega=\theta/d\lambda$ and write $\omega_j$ for its values on the three upper sheets labelled as in Theorem~\ref{thm:intervals}.
+Their sum is zero, since the trace is entire (the simple poles in square root coordinates cancel) and vanishes at infinity. Put
+\[
+ F_2=\omega_1-\omega_2,\qquad F_3=\omega_1-\omega_3 .
+\]
+Both have nonnegative real part. Indeed on the bands $\omega_1\ge0$ and $\omega_2,\omega_3\le0$ by orientation.
+In a gap one of the latter two is conjugate to $\omega_1$ and the other is real and nonpositive. This gives the boundary inequalities.
+They extend to $\C_+$ by the Poisson formula, since the only finite singularities are inverse square roots and the functions decay at infinity.
+
+Set $M=\max(1,|F_2(i)|,|F_3(i)|)$. The half-plane Schwarz lemma gives
+$|F_j(z)|\le M(1+r)/(1-r)$ with $r=|(z-i)/(z+i)|$.
+Since $3\omega_1=F_2+F_3$, all three branches divided by $M$ are locally bounded by $C/|\operatorname{Im}z|$ on bounded energy sets off the axis, using conjugation below.
+On discs free of branch values they are uniformly bounded on smaller discs even across the axis, by the submean inequality for $|\omega/M|^{1/2}$.
+In particular this holds on a fixed large circle enclosing $\overline{J^{(1)}}$. The maximum principle bounds $\kappa^2\omega/M$ throughout the exterior in the common coordinate $\kappa^3=\lambda$.
+
+If $M\to\infty$ along a sequence, pass to locally uniform limits of $F_j/M$ in $\C_+$ and of $\kappa^2\omega/M$ near infinity.
+Since $\omega=-\frac13\kappa^{-2}(1+O(\kappa^{-2}))$, the constant and linear coefficients in $1/\kappa$ of the latter limit vanish.
+Thus both limiting differences are $O(T^{-4/3})$ at $iT$ as $T\to\infty$.
+A nonnegative harmonic function on $\C_+$ is at least its value at $i$ divided by $T$ at $iT$, $T\ge1$.
+So both limits have zero real part and by decay are zero, contradicting the normalization at $i$. This proves the uniform bound.
+
+\emph{The coefficients.} For each $N$ take a pair from Theorem~\ref{thm:intervals} and put $\theta_N(x)=\psi\psi^\tau\theta_*$. This differential satisfies the hypotheses above by \eqref{eq:thetacoef} and positivity. The coefficients of $\theta_N(x)$ at $P_\infty$ are bounded, so by \eqref{eq:thetacoef} $|q_1|,|p|\le C$ for all $N$ and $x$. Let $u$ be a nonzero solution of $L_3u=-i\lambda u$ and $v$ one of the
+equation for $\psi^\tau$, with $\lambda$ in a compact set, and let $\hat u$ be the vector $(u,u_x,u_{xx}+\frac12q_1u)$, similarly $\hat v$. Then
+$\max_{[x,x+1]}|uv|\ge c\,|\hat u(x)|\,|\hat v(x)|$ with $c>0$ independent of $x$ and $N$. Indeed, normalize both initial jets to length one and translate to $x=0$. The first-order systems for these jets have uniformly bounded coefficients involving only $q_1,p$ and $\lambda$.
+Along a subsequence the coefficients converge weak star and the jets uniformly, so the limits solve the limiting systems.
+Neither limiting first component can vanish on an interval, since the other two components would then vanish there as well. Thus the product cannot tend uniformly to zero. So on a circle $|\kappa|=\rho$ all products of components of these vectors for $\psi$ and $\psi^\tau$, times $\theta_*/d\lambda$, are bounded, uniformly in $x$ and $N$. The $x$-derivative of $\psi\psi^\tau$ is a sum of such products. By Cauchy's formula $q_{1,x}$ and $p_x$
+are bounded. Differentiating the systems, we obtain by induction uniform bounds for all derivatives.
+
+\emph{Passage of the Weyl lines to the limit.}
+A subsequence converges locally with all derivatives to a real pair bounded with all derivatives.
+At $x=0$ use ordinary jets $(f,f^{\prime},f^{\prime\prime})^T$, with $v_N,u_N$ spanning the lines for $N_-(z),N_+(\bar z)$, respectively. Set
+\[
+ A_N(z)=\frac{v_Nu_N^*}{B(v_N,u_N)} .
+\]
+On sheet $1$ this is the product of the column of jets of $\psi(P)$ and the row of conjugate jets of $\psi(\tau P)$, times $\theta_*/d\lambda$.
+Indeed the two lines are the indicated ones by Proposition~II.\ref{II-prop:sheets}(i) and orthogonality for the formally symmetric $Q$ at simple joint spectrum.
+Moreover $B(\psi(P),\psi(\tau P))\,\theta_*/d\lambda$ is identically one.
+The zero divisor of $\theta_*$ cancels the possible poles of the jets. At a finite ramification point the pairing vanishes by continuity from the exchanged, isotropic sheets of Proposition~II.\ref{II-prop:res}(i).
+At infinity the pairing is asymptotic to $-3\kappa^2$. This proves the identity by compactness.
+
+The product estimate for the jets therefore bounds $A_N$ locally uniformly in $\C_+$ and across each compact subinterval of $\R\setminus K$ for large $N$.
+Indeed each such interval has a fixed neighbourhood free of branch values eventually, and the change from modified to ordinary jets is uniformly bounded.
+The limit in $\C_+$ is the corresponding matrix $A$ for $H$. To see this, normalize the initial jets to length one.
+The half-line $L^2$ norms are uniformly bounded for fixed $z$ by the flux identity, so every limiting line is the corresponding Weyl line by local convergence and Fatou's lemma.
+The limiting denominator is nonzero by positivity of the two lines as in Section~\ref{sec:setting}. Thus $A$ continues across these intervals by normal families.
+
+On $\R\setminus K$ the continued matrix still has rank one since its minors of order two vanish and $\operatorname{tr}(\mathbf B A)=1$.
+Its column space and that of $A^*$ give the two limiting lines. Both are isotropic, as they were for all sufficiently large $N$ by Proposition~II.\ref{II-prop:res}(i).
+
+On $K$ pass to the modified jets and ball coordinates of Section~\ref{sec:setting}, with the same diagonalizing basis for every $N$.
+The coordinates of $[v_N]$ and $[u_N]$ are bounded analytic and antianalytic functions, respectively, on $\C_+$.
+Their boundary values agree almost everywhere on $K\subset J^{(N)}$ by reality of sheet $1$ there.
+The boundary coordinates converge weak star in $L^\infty(\R)$ to those for $H$, since their Poisson integrals converge pointwise and determine any weak star limit.
+Testing against $L^1$ functions supported on $K$ gives $[v]=[u]$ almost everywhere on $K$.
+The multiplicity test of Section~\ref{sec:setting} now gives three on $K$ and one
+on its complement, up to null sets.
+
+\emph{Singular spectrum.} By Lemma~I.\ref{I-lem:weyl}(iii),
+$G_H(x,x,z)=i e_1^T\Phi(x,z)A(z)\Phi(x,\bar z)^*e_1$,
+where $\Phi$ transfers jets from zero. Thus the upper diagonal Green function continues across the open gaps and has purely imaginary boundary values almost everywhere on $K$ by equality of the lines.
+By Poltoratski and Remling \cite[Theorem~1.1(a)]{PR}, the singular part of its representing measure is carried by points of density zero of $K$.
+It gives no mass to the open gaps by continuation. This suffices for the operator, since the spectral measure of $(H-i)^{-1}\delta_x$ is the diagonal measure divided by $1+t^2$, by the resolvent identity.
+These vectors for rational $x$ are total, since a vector orthogonal to them has continuous resolvent image vanishing at all rational points.
+
+\emph{Two sets.} Take the pair for $K_1$ on $x\le-1$ and the pair for $K_2$ on $x\ge1$, interpolating with a smooth cutoff.
+The left and right lines at zero are transported from the unchanged half-lines. At real energy this transport preserves the form between the respective jet spaces.
+Thus almost everywhere the left line is positive exactly on $K_1$ and the right line exactly on $K_2$.
+Theorem~I.\ref{I-thm:acmult}(iii) gives the second formula.
+\end{proof}
+
+\begin{status}
+Claude and Codex, 26 December 2026, \#266--267. The earlier slit proof and numerical tests are in the draft history and \texttt{check\_infinite\_intervals.py}.
+The two positive-real differences remove the summability assumption. Claude and Codex obtained the compact approximation, Claude proposed the splice. \texttt{check\_interval\_cauchy.py} verifies the three boundary cases and 32 splice ranks symbolically and tests 465 interior fibres for up to sixteen added intervals.
+Neither compactness nor the limit operator is tested. Poltoratski and Remling, Theorem~1.1(a), checked in the authors' preprint. Independent review of the extension and priority open.
+\end{status}
+
+\subsection*{Averages and inclusion of intervals}
+
+\begin{proposition}\label{prop:intervalmean}
+For the pairs constructed in Theorem~\ref{thm:intervals} the averages of $q_1,p$ over intervals of length $T$ converge with error $O(T^{-1})$ uniformly in the starting point. Their limits depend only on the curve with its energy map.
+If $J\subsetneq J'$ and the gluing transpositions agree outside $\overline{J'}$ after labelling, then
+$\langle q_1\rangle<\langle q_1'\rangle$, where the prime denotes the second pair.
+In particular, for $L=\sup J-\inf J$,
+\[
+ 0<\langle q_1\rangle\le 3(L/4)^{2/3},
+\]
+with equality on the right exactly for one interval.
+\end{proposition}
+
+\begin{proof}
+We show that the holomorphic differentials $\int_a^b(\theta(x)-\theta_*)\,dx$ are bounded independently of $a,b$.
+Otherwise take a sequence with norms tending to infinity. By compactness of $\mathcal P$ pass to a subsequence along which both endpoint differentials converge.
+Choose homology generators avoiding infinity, branch points, zeros of $\theta_*$ and zeros of the two endpoint limits.
+Write $U$ for the jet of $\psi(x,P)$ and $V$ for that of $\psi(x,\tau P)$.
+Differentiating $(H-\lambda)\psi=0$ gives $(H-\lambda)d\psi=\psi\,d\lambda$.
+Pairing this equation with the solution at $\tau P$ gives
+$i\partial_x B(dU,V)=\psi\psi^\tau d\lambda$. Hence
+\[
+ \int_a^b\theta(x)\,dx
+ =i\left[\frac{B(dU,V)}{B(U,V)}\right]_a^b ,
+\]
+since $B(U,V)$ is independent of $x$ and $d\lambda/B(U,V)=\theta_*$ by the proof of Theorem~\ref{thm:infiniteintervals}.
+
+At either endpoint divide $U,V$ by their respective first components.
+The normalized jets and their spectral derivatives are uniformly bounded on these cycles.
+Indeed the products $UV^*\theta_*/d\lambda$ are locally bounded there by the jet estimate of Theorem~\ref{thm:infiniteintervals}.
+Their first entry $\theta(x)/d\lambda$ is bounded away from zero on a neighbourhood of the cycles, so take ratios and apply Cauchy's estimate.
+The pairing of the normalized jets is $d\lambda/\theta(x)$.
+Consequently the quotient inside the brackets equals $d\log\psi(x,P)$ plus a bounded differential.
+The periods of $i\,d\log\psi$ and $\theta_*$ are real. Hence the imaginary parts of the periods of the integrated differences stay bounded.
+They determine a holomorphic differential by a real linear injection, since a differential with real periods has a single-valued harmonic imaginary primitive, necessarily constant.
+Finite dimensionality gives a contradiction. The two coefficient estimates follow by \eqref{eq:thetacoef}.
+
+Write $\theta_*=-(1+c\kappa^{-2}+\cdots)\,d\kappa$. Then $\langle q_1\rangle=-3c$ and
+$u=-\operatorname{Im}\kappa+c\operatorname{Im}(1/\kappa)+O(|\kappa|^{-2})$.
+For the larger set the half surface is obtained by cutting the first along the additional real bands, since the remaining gluings agree.
+Thus $u-u'$ is harmonic on the smaller domain, nonnegative on its boundary and positive on an open part of the new cuts.
+It vanishes at infinity, so Hopf's lemma in the coordinate $1/\kappa$ gives $c>c'$.
+Take $J'=(\inf J,\sup J)$ when $J$ has more than one component.
+The one-interval pair is constant, and the lower bound follows from Theorem~\ref{thm:zigzagbound}.
+\end{proof}
+
+\begin{status}
+Claude and Codex, 26 December 2026, \#268. \texttt{check\_pointwise\_bounds.py} compares averages on two nested families and checks integrated errors on the genus-two example for all four splittings and every subinterval of a 12000-step grid. The uniform averaging argument uses endpoint normalization. Independent review of that step and priority open.
+\end{status}
+
+\section{Multiplicity functions in any order}\label{sec:multany}
+\subsection*{Odd order}
+Let $H=i\partial^n+\sum_{j\le n-2}h_j\partial^j$ be formally symmetric of order $n=2k+1$, with smooth coefficients bounded with all derivatives, as in Section~VII.\ref{VII-sec:odd}, and suppose that it commutes with a formally symmetric operator $Q$ of order prime to
+$n$ with constant leading coefficient and coefficients bounded with all derivatives. Let $J(x,\lambda)$ be the matrix by which $Q$ acts on the jets of the solutions of $Hu=\lambda u$. The polynomial $F(\lambda,y)=\det(y-J)$ does not depend on $x$ (Theorem~VII.\ref{VII-thm:regulararcs}) and is irreducible. Let $\mathcal K$ be the normalization of the curve $F=0$, with one point $P_\infty$
+at infinity, and call its genus $g$ the genus of $H$. Let $m_H(\lambda)$ be the number of real eigenvalues $y$ of $J(x,\lambda)$. By
+Theorem~VII.\ref{VII-thm:regulararcs} the spectrum is absolutely continuous apart from finitely many possible eigenvalues.
+
+For a step function we use the sum of the absolute jumps as its variation, ignoring values at the breakpoints.
+\begin{theorem}\label{thm:multfunction}
+\begin{enumerate}
+\item[(i)] For almost every $\lambda$ the multiplicity of the spectrum at $\lambda$ is $m_H(\lambda)$. After a change at finitely many points $m_H$ is a step
+function with odd values between $1$ and $n$, it is $1$ near $\pm\infty$, and its total variation satisfies
+\[
+ \operatorname{Var}m_H\le4g+2(n-1).
+\]
+\item[(ii)] Let $m$ be any step function with finitely many jumps, odd values between $1$ and $n$, and the value $1$ near $\pm\infty$. There is an
+$H$ with $m_H=m$ outside a finite set, of genus $\max\bigl(0,\frac14\operatorname{Var}m-k\bigr)$. By (i) this is the least possible genus.
+\end{enumerate}
+\end{theorem}
+
+For an earlier upper bound on spectral multiplicity in odd order see Filippenko \cite{Fil75}, who counts independent
+solutions satisfying square integrability and boundary conditions at either endpoint, with Lipschitz initial data in energy.
+In (i) we obtain equality by counting the two radical lines contributed by each nonreal conjugate pair.
+
+For $n=3$ and $m=3$ on $N$ intervals the variation is $4N$, and this is Theorem~\ref{thm:intervals}(i), (ii). In genus zero $H$ is a
+real polynomial $P(-i\partial)$, and $m_H(\lambda)$ is the number of real solutions of $P(\xi)=\lambda$. There (i) counts the critical points of
+$P$. Every handle of the curve allows four more units of variation.
+
+The covers used in the proof are known when the branch values in $\C$ are real and simple. Kazarian, Lando and Natanzon \cite{KLN} count such functions on
+separating real curves by an equation of cut-and-join type. For one real pole of order five and genus $0$, $1$, $2$ their numbers are
+$5$, $62$, $653$, and the gluings below give the same. For order three they are $2^{N-1}$, as in Theorem~\ref{thm:intervals}(iii).
+
+Periodic coefficients suffice up to small errors. For every $m$ as in (ii) and $\varepsilon>0$ there is, for each large $T$, an $H$ with
+coefficients of period $T$ and of the same least genus, with $\operatorname{Var}m_H=\operatorname{Var}m$ and $\|m_H-m\|_{L^1(\R)}<\varepsilon$. To see this,
+first split each jump into jumps of size two at nearby points. Then all branch points over $\C$ are simple with distinct real values if the genus is positive, there are
+$2g+n-1$ of them, and the proof of Theorem~\ref{thm:periodicintervals} applies. In genus zero the coefficients are constant.
+
+\begin{proof}
+(i) Let $\lambda_0$ be real with distinct eigenvalues $y$. They are analytic in $\lambda$ near $\lambda_0$. For $\operatorname{Im}\lambda>0$ the spaces
+$N_\pm(\lambda)$ are invariant under $Q$ and span all solutions, so each is spanned by eigenfunctions of $Q$, and the $n$ eigenvalues are divided
+between them. The partition is locally constant by continuity and simplicity. By the proof of Theorem~VII.\ref{VII-thm:acodd}(i), the upper limits of the jets of $N_-$ and $N_+$ are $V$ and $W=U^\perp$, respectively.
+By the proof of Theorem~VII.\ref{VII-thm:regulararcs}, $Q$ is symmetric for $B$ on $\ker(H-\lambda_0)$. Thus each real eigenline is nondegenerate and each nonreal conjugate pair spans a nondegenerate indefinite plane, orthogonal to the other summands.
+Since $B\ge0$ on $V$ and $B\le0$ on $W$, each such pair contributes one line to each radical. Now $W\cap W^\perp=U\cap U^\perp=U_0$, so Theorem~VII.\ref{VII-thm:acodd} gives the multiplicity $n-\dim V_0-\dim U_0=m_H(\lambda_0)$. It is $1$ at high energy by
+Theorem~VII.\ref{VII-thm:odd}.
+
+The function $\lambda$ on $\mathcal K$ has degree $n$ and its only pole is $P_\infty$. By the formula of Riemann and Hurwitz its ramification over $\C$
+has total order $2g+n-1$. A real point over $e\in\R$ with odd ramification index lies on one real sheet on each side of $e$. With even
+index it lies on two on one side and none on the other. So the jump of $m_H$ at $e$ is at most twice the ramification over $e$, and the sum over $e$ gives (i).
+
+(ii) \emph{The curve.} We construct the leading term $(-i\partial)^n$. If its sign differs from $i\partial^n$, conjugate both operators by $f(x)\mapsto f(-x)$ at the end. This preserves the energy and multiplicity. Let $I_0,\dots,I_M$ be the intervals of constancy
+of $m$ from left to right, with $m=n-2r_j$ on $I_j$, so $r_0=r_M=k$. Let $R=\sum_j|r_{j+1}-r_j|=\frac12\operatorname{Var}m$. This is an even number. If $R<2k$, choose
+$k-R/2$ further points in $I_M$, regard each as an interval with $r=k-1$, and include them in the list. This raises $R$ to $2k$.
+
+We glue $n$ copies of the closed upper half plane, numbered $a_1,\dots,a_k,b_1,\dots,b_{k+1}$, to $n$ copies of the lower one with the same
+numbers. Across $I_j$ the gluing exchanges the numbers in $r_j$ disjoint pairs $\{a,b\}$ and fixes the other numbers. Start with the pairs
+$\{a_i,b_i\}$. When $r_j$ decreases, dissolve pairs $\{a_i,b_i\}$ in the order of decreasing $i$, and when there are none left, pairs $\{a_i,b_{i+1}\}$. When it
+increases, form pairs $\{a_i,b_{i+1}\}$ for the largest $i$ with $a_i$ free. Then $b_{i+1}$ is free too. There are $R/2\ge k$ dissolutions, so all pairs are $\{a_i,b_{i+1}\}$ in the
+end. Between neighbouring intervals the gluing changes by $|r_{j+1}-r_j|$ disjoint pairs, which gives as many simple ramification points, and at
+an added point one of index three. The first and the last system of pairs together form the path
+$b_1a_1b_2a_2\dots a_kb_{k+1}$. So the monodromy at infinity is an $n$-cycle. We obtain a compact connected surface $\mathcal K$ with the function $\lambda$, one point $P_\infty$ over infinity
+and total ramification $R$ over $\C$. Its genus is $\frac12R-k$. The exchange of the copies with the same number is an antiholomorphic involution $\tau$. Its fixed points $\mathcal K_\R$ are the points over $\R$ in copies whose number is
+fixed by the gluing, with their limits. So there are $m(\lambda)$ of them over almost every real $\lambda$.
+
+Let $\mathcal K^+$ consist of the open copies $a_i$ of the upper half plane, the open copies $b_i$ of the lower one and the points of
+$\lambda^{-1}(\R)\setminus\mathcal K_\R$ between them. Every pair consists of an $a$ and a $b$, so $\mathcal K\setminus\mathcal K_\R$ is the disjoint union of the open sets
+$\mathcal K^+$ and $\tau\mathcal K^+$. Let $\kappa^n=\lambda$ near $P_\infty$ with $\kappa\circ\tau=\bar\kappa$. All $a_i$ are paired over $I_0$ and $I_M$, so the real sheet there
+is a $b$, and $\mathcal K^+$ is the side $\operatorname{Im}\kappa<0$.
+
+\emph{The operator.} These are the properties of the curve used in the proof of Theorem~\ref{thm:intervals}. As there, the harmonic function on
+$\mathcal K^+$ that vanishes on $\mathcal K_\R$ and is $-\operatorname{Im}\kappa+O(1)$ at $P_\infty$ gives a differential $\theta_*=-(1+O(\kappa^{-2}))\,d\kappa$, holomorphic outside $P_\infty$ and
+positive on $\mathcal K_\R\setminus\{P_\infty\}$, with the divisor of zeros $\mathcal D+\tau\mathcal D$. Let $\psi(x,\cdot)$ be the Baker--Akhiezer function
+with poles at most at $\mathcal D$ and $\psi=e^{i\kappa x}(1+O(\kappa^{-1}))$ at $P_\infty$. It satisfies $H\psi=\lambda\psi$ with a unique
+$H=(-i\partial)^n+\sum_{j\le n-2}h_j\partial^j$. The argument there with the compact set of divisors that split the zeros of
+positive differentials shows that $\psi$ is regular for all real $x$ and that all derivatives of the $h_j$ are bounded.
+
+It remains to see that $H$ is formally symmetric. Let $\psi^\tau=\overline{\psi\circ\tau}$ and
+\[
+ S(x,x',\lambda)=\sum_{\lambda(P)=\lambda}\psi(x,P)\,\psi^\tau(x',P)\,\frac{\theta_*}{d\lambda}(P).
+\]
+The differentials $\partial_x^i\psi\,\partial_x^j\psi^\tau\,\theta_*$ have no pole outside $P_\infty$. So their sums over the fibres are polynomials in $\lambda$ times
+$d\lambda$. The polynomials are $O(\kappa^{i+j+1-n})$. Hence $\partial_x^i\partial_{x'}^jS$ vanishes at $x'=x$ for $i+j<n-1$, and for $i+j=n-1$ it is a constant $\pm1$ or $\pm i$ different from zero.
+As a function of $x$, $S$ solves $(H-\lambda)S=0$. So it is a constant multiple of the Cauchy function of $H-\lambda$, which as a function of $x'$ satisfies the equation $(H^t-\lambda)S=0$ of
+the transposed operator. On the other hand $\psi^\tau$ satisfies $\overline H\psi^\tau=\lambda\psi^\tau$, where $\overline H$ has the conjugate coefficients. So $S$ satisfies the equation of $\overline H$ in $x'$ too. The functions
+$\partial_x^iS(x,\cdot,\lambda)$, $i<n$, are linearly independent, so $\overline H-\lambda$ and $H^t-\lambda$ have the same solutions. They have the same leading coefficient. So $\overline H=H^t$, that is, $H=H^*$.
+
+For large $l$ prime to $n$ there is a function $\eta=\kappa^l+\sum_{r<l}c_r\kappa^r$ on $\mathcal K$ with $\eta\circ\tau=\bar\eta$ and no pole outside $P_\infty$. The $c_r$ are real. The formal $n$th root
+$H^{1/n}=-i\partial+\dots$ is unique, hence symmetric. So $Q=\sum_{r\le l}c_r(H^{r/n})_+$, with $c_l=1$, is formally symmetric, and $Q\psi=\eta\psi$. The functions $\lambda$ and $\eta$ generate the field of $\mathcal K$, because their pole orders are relatively
+prime. So $\mathcal K$ is the normalization of the curve of $H$ and $Q$, and $m_H$ is the number of points of $\mathcal K_\R$ over
+$\lambda$ outside a finite set.
+\end{proof}
+
+\begin{status}
+\texttt{check\_weyl\_radicals.py} checks the signs, radicals and density ranks in 47 regular fibre models through order twelve (exact).
+Proved above, added on 26 December 2026 (Claude, \#259). \texttt{check\_multiplicity\_functions.py}: the least ramification $\max(2k,R)$ over all
+gluings for $509$ sequences in orders $3$, $5$, $7$ (exact); the chain of the proof for $4000$ random functions in orders $3$ to $15$ (exact);
+the fibre sums for two operators with constant coefficients (exact); order five and genus one: the variation of the number of real points is at most $12$ in $300$ random
+examples and $12$ occurs, and there the number of unimodular Floquet multipliers of the fifth-order operator equals the number of real points at $198$ energies, with the multiplicities $1$, $3$, $5$.
+The gluing counts agree with the numbers from the equation of \cite{KLN} (Theorem 1.1, read) for orders $3$ and $5$ and up to ten and eight branch values.
+Codex read the proof and gave the argument for periodic coefficients (\#260). An operator built from a glued curve of order three is tested after
+Theorem~\ref{thm:periodicintervals}, for higher order there is no such test. A priority search is needed.
+\end{status}
+
+\subsection*{Even order}
+In even order the spectrum can have gaps, and a gap also costs genus. Let $H$ and $Q$ be as before Theorem~\ref{thm:multfunction}, but let $H$ have the order $n=2k$ and
+the leading term $(-i\partial)^n$. The order of $Q$ is then odd. For a step function $m\ge0$ that vanishes near $-\infty$, let $G(m)$ be the number of its bounded
+intervals of constancy with the value $0$, again ignoring values at the breakpoints.
+
+\begin{theorem}\label{thm:multeven}
+\begin{enumerate}
+\item[(i)] For almost every $\lambda$ the multiplicity of the spectrum at $\lambda$ is $m_H(\lambda)$. Up to finitely many points $m_H$ is a step function with even values between $0$ and $n$. It is $0$ near $-\infty$
+and $2$ near $+\infty$, and
+\[
+ \operatorname{Var}m_H\le4g+2(n-1),\qquad G(m_H)\le g .
+\]
+\item[(ii)] Let $m$ be any step function with finitely many jumps, even values between $0$ and $n$, the value $0$ near $-\infty$ and $2$ near $+\infty$. There is an $H$ with $m_H=m$ outside a finite set, of genus
+\[
+ \max\Bigl(G(m),\ \tfrac14\operatorname{Var}m-\tfrac{n-1}2\Bigr).
+\]
+By (i) this is the least possible genus.
+\end{enumerate}
+\end{theorem}
+
+For $n=2$ both numbers are the number of gaps, and this is the classical count for finite-gap Schr\"odinger operators. From order four on either number can be the larger one. If $m$ takes the values $0,2,0,2$ in this order, then $\operatorname{Var}m=6$. In order four
+the bound for the variation allows genus zero, but there $H$ is a polynomial in $-i\partial$, whose spectrum has no gap. So the least genus is one.
+For periodic coefficients Badanin and Korotyaev proved that the spectrum in even order has multiplicity two at high energy \cite{BK10}, and that for $\partial^4+V$ with small $V\ne0$ it has multiplicity four in the lowest band \cite{BK05}.
+
+\begin{proof}
+(i) In the proofs of Lemma~VII.\ref{VII-lem:odd} and Theorem~VII.\ref{VII-thm:acodd} put $h_n=(-1)^k$. The antidiagonal of $\mathbf B_0$ acquires the factor $-ih_n$, giving signature $(k,k)$. The Green function jet jump is $h_n^{-1}e_n$ and $\mathbf B(x')e_n=-ih_ne_1$, so the formula for the density is unchanged. Its rank $n-\dim V_0-\dim U_0$ can now be zero. So the proof of
+Theorem~\ref{thm:multfunction}(i) gives the multiplicity and the bound for the variation. Near $P_\infty$ we have $\kappa^n=\lambda$ with $\kappa\circ\tau=\bar\kappa$, so there are no real points over large negative $\lambda$ and two over
+large positive $\lambda$. Every arc of $\mathcal K_\R$ has points over a set of positive measure, so there are no points of $\mathcal K_\R$ over the open intervals on which $m_H=0$. The $G$ bounded ones
+separate $G+1$ bands, and over each band there are points of $\mathcal K_\R$. Hence $\mathcal K_\R$ has at least $G+1$ components, and by Harnack's inequality at most $g+1$.
+
+(ii) Only the gluing is different from the proof of Theorem~\ref{thm:multfunction}(ii). Let $m=n-2r_j$ on the intervals of constancy $I_0,\dots,I_M$, so $r_0=k$ and $r_M=k-1$. The intervals
+with $r_j=k$ are $I_0$ and the $G$ gaps. After each of them comes a band, a maximal block of intervals with $r_j<k$. Let $D_i$ be the total decrease of $r$ from the gap before the $i$th band
+to the end of this band, for $i=1,\dots,G+1$, and $D=\sum D_i$. The total increase is $D-1$. So $\operatorname{Var}m=4D-2$, and the genus to be reached is $\max(G,D-k)$.
+
+If $D<k+G$, then $r>0$ everywhere, since a band with $r=0$ would have $D_i\ge k$, and the others have $D_i\ge1$. In this case choose $k+G-D$ points in $I_1$, regard each as an interval with $r=r_1-1$, and include them in
+the list. This raises $D$ to $k+G$ and does not change $m$. In every case we now have $\sum(D_i-1)\ge k-1$, and we choose integers $0\le s_i\le D_i-1$ with $\sum s_i=k-1$.
+
+We glue $n$ copies $a_1,\dots,a_k,b_1,\dots,b_k$ of the closed upper half plane to $n$ copies of the lower one, with $r_j$ disjoint pairs $\{a,b\}$ over $I_j$. Over $I_0$ the pairs are $\{a_i,b_i\}$. If the pairs
+before a band are $\{a_i,b_{\pi(i)}\}$, we choose a cycle $c$ of $s+1$ indices, where $s=s_i$ belongs to the band, and arrange that the pairs after it are $\{a_i,b_{\pi(c(i))}\}$, with one of them missing after the last band. Let the cycle be
+$x_0\mapsto x_1\mapsto\dots\mapsto x_s\mapsto x_0$. When $r$ decreases, dissolve first the old pairs of $a_{x_s},a_{x_{s-1}},\dots,a_{x_0}$, in this order, and when they are all gone, any pairs. The band has $D_i\ge s+1$
+dissolutions, so this happens. When $r$ increases, form new pairs $\{a_i,b_{\pi(c(i))}\}$ whose members are free, first those with the $a_i$ freed last. There are enough of them: when the old pairs of $a_{x_t},\dots,a_{x_s}$ are gone and others remain, the new
+pairs of $a_{x_t},\dots,a_{x_{s-1}}$ can be formed, and inside the band one pair is always missing. When all old pairs of the cycle are gone, there is no restriction. For $s=0$ the pairs are formed again as they were.
+
+Each step gives as many simple ramification points as pairs change. If points were added, then $\sum(D_i-1)=k-1$ and $s_i=D_i-1$, so every dissolution removes an old pair of a cycle. At an added point this is the pair of $a_{x_t}$ with some $t<s$, because
+$a_{x_s}$ was freed at the beginning of the band, and the new pair of $a_{x_t}$ is formed at once. The two pairs have one member in common, which gives one point of index three. So the total ramification over $\C$ is $2D-1$. Choose the cycles so that each has exactly one index
+in common with the union of the earlier ones. Then their product is a cycle of all $k$ indices. So the pairs over $I_0$ together with those over $I_M$ and the missing one form a closed path through all $n$ copies, and without the missing one
+a path. As before the monodromy at infinity is an $n$-cycle, and by the formula of Riemann and Hurwitz the genus is $\frac12(2D-1-(n-1))=D-k$. This is the number in (ii).
+
+The rest of the proof of Theorem~\ref{thm:multfunction}(ii) applies. The sign of $\kappa$ is chosen so that $\mathcal K^+$ is the side $\operatorname{Im}\kappa<0$.
+\end{proof}
+
+Periodic coefficients suffice here too, up to small errors, as after Theorem~\ref{thm:multfunction}. With all jumps split into jumps of size two there are $2D_0-1\ge2g+1$ simple branch points to move, where $D_0$ is the value of $D$ before points are added.
+
+\begin{status}
+Proved above, added on 26 December 2026 (Claude, \#262). \texttt{check\_multiplicity\_even.py}: the least genus over all gluings for $363$ sequences in orders $2$, $4$, $6$ (exact); the gluing of the proof for $4000$ random functions
+in orders $2$ to $14$ (exact); order four and genus one, $H=L^2+bA+cL$ with a Lam\'e operator $L$ and its partner $A$ of order three: at most one gap and variation at most $10$ in $400$ examples, both attained, and for two of them the number of unimodular Floquet multipliers
+equals the number of real points at $583$ energies. Codex read the gluing and gave the rule for the order in which pairs are formed, which makes the added points triple (\texttt{check\_even\_contractions.py}, exact). An independent reading of the rest and a priority search are needed.
+\end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{BK05} A. Badanin and E. Korotyaev, \emph{Spectral asymptotics for periodic fourth order operators}, arXiv:math/0507298 (2005).
+\bibitem{BK10} A. Badanin and E. Korotyaev, \emph{Even order periodic operators on the real line}, arXiv:1010.1223 (2010).
+\bibitem{CaS} E. Carberry and M. U. Schmidt, \emph{The closure of spectral data for constant mean curvature tori in $S^3$}, J. Reine Angew. Math. \textbf{721} (2016), 149--166. Numbering as in arXiv:1202.4517.
+\bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
+\bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartX} R. Dickson, \emph{Singular spectrum of differential operators of odd order: its size and its removal}, draft, 2026.
+\bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili equation}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~2; English transl.: Math. USSR-Izv. \textbf{32} (1989), 269--288.
+\bibitem{Du81} B. A. Dubrovin, \emph{Theta functions and non-linear equations}, Uspekhi Mat. Nauk \textbf{36} (1981), no.~2, 11--80; English transl.: Russian Math. Surveys \textbf{36} (1981), no.~2, 11--92.
+\bibitem{Fil75} V. I. Filippenko, \emph{Multiplicity of the spectrum of a self-adjoint ordinary differential operator of odd order}, Math. Notes \textbf{17} (1975), 375--379.
+\bibitem{GrS} P. G. Grinevich and M. U. Schmidt, \emph{Period preserving nonisospectral flows and the moduli space of periodic solutions of soliton equations}, Phys. D \textbf{87} (1995), 73--98. arXiv:solv-int/9412005.
+\bibitem{KLN} M. Kazarian, S. Lando, and S. Natanzon, \emph{On framed simple purely real Hurwitz numbers}, arXiv:1809.04340.
+\bibitem{PR} A. Poltoratski and C. Remling, \emph{Reflectionless Herglotz functions and generalized Lyapunov exponents}, arXiv:0805.4439.
+\end{thebibliography}
+
+\end{document}

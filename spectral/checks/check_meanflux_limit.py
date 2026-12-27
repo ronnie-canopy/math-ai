@@ -1,4 +1,4 @@
-"""Stress tests for the limiting equation in Theorem VII.4.1.
+"""Stress tests for the limiting equation in Theorem VII.5.1.
 
 Exact flux-orthogonal projections with arbitrarily large Euclidean norm check
 the extra denominator term. For order five with one expanding pair, compute

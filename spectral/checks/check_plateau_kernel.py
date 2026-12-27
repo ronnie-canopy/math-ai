@@ -1,4 +1,4 @@
-"""III.4.2 and III.4.3. Two-energy separation, plateau density and critical Cantor law.
+"""III.3.2 and III.3.3. Two-energy separation, plateau density and critical Cantor law.
 
 Compare the tested Lagrange identity to independent periodic jets and
 the free coefficient to lax3. For a finite test of length bias replace

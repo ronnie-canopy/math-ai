@@ -1,0 +1,49 @@
+% lead_1_unequal_channels.tex Proposition 3.1 lead:prob
+Let $\mathcal Z$ be a compact metric space, let $\mathcal T=[-1,1]^N$, and for $\zeta\in\mathcal Z$ and $t$ in a neighborhood of $\mathcal T$ let $g(\zeta,t)$ be invertible matrices that are continuously differentiable in $t$, with $g$ and $\partial_tg$ continuous in $(\zeta,t)$. Suppose that for $t\in\mathcal T$ they satisfy \eqref{lead:expand} and that $\mathcal Z=\mathcal Z_0\cup\mathcal Z_1$, where
+\begin{enumerate}
+\item[(a)] for $\zeta\in\mathcal Z_0$ and $t\in\mathcal T$ one has $g(\zeta,t)\in G$, and the real span of $\partial_{t_j}g(\zeta,t)\,g(\zeta,t)^{-1}$, $1\le j\le N$, contains $\mathfrak g_0$;
+\item[(b)] for $\zeta\in\mathcal Z_1$ the inequality on the right of \eqref{lead:expand} is strict.
+\end{enumerate}
+Then there is a constant $C$ such that for uniformly distributed $t\in\mathcal T$, for all $\zeta\in\mathcal Z$, $X_0,Y\in\mathcal B$ and $0<h<1$,
+\[
+ \mathbb P\bigl\{\|S^{-1}\|>1/h\bigr\}\le C\,h^{1+d},\qquad S=1-Y^*X,\quad X=g(\zeta,t)\cdot X_0 .
+\]
+Here $\|S^{-1}\|=\infty$ if $S$ is not invertible.
+
+We add to the data $\zeta,X_0,Y$ a subspace $\Pi\subset\C^q$ of dimension $p$ that contains the range of $Y$. The set of all $(\zeta,X_0,Y,\Pi,t)$ with this property is compact. Off any neighborhood of the closed set where $S$ is singular $\|S^{-1}\|$ is bounded. So it is enough to find for each point of this set a neighborhood in which the estimate holds, with $t$ restricted to a small box. In the proof
+$C$ denotes constants that do not depend on the point in the neighborhood or on $h$, and we may assume that $h$ is small.
+
+\emph{Singular points.} Fix a point with singular $S$, and let $\mathcal N=\ker S$, $\mu=\dim\mathcal N\ge1$. If $a\in\mathcal N$, then $a=Y^*Xa$, so $|a|\le|Xa|\le|a|$, and equality in the Cauchy--Schwarz inequality for $|a|^2=\langle Xa,Ya\rangle$ gives $Xa=Ya$, $|Ya|=|a|$. This excludes $\zeta\in\mathcal Z_1$, where $\|X\|<1$. So $\zeta\in\mathcal Z_0$. Further
+$Y^*Ya=a$, so $X^*Ya=X^*Xa=a$, since $\|X\|\le1$ and $|Xa|=|a|$. Thus $S^*a=0$, and in the decomposition $\C^p=\mathcal N\oplus\mathcal N^\perp$ the matrix of $S$ at this point is $0\oplus S_{22}$ with invertible $S_{22}$.
+
+\emph{Reduction to $\mathcal N$.} At points nearby write $S=(S_{ij})$ in the same decomposition, and for $a\in\mathcal N$ put
+\[
+ \tilde a=a-S_{22}^{-1}S_{21}a,\qquad Ma=S\tilde a=(S_{11}-S_{12}S_{22}^{-1}S_{21})a\in\mathcal N .
+\]
+If $\|S^{-1}\|>1/h$, there is a vector $e$ of length one with $|Se|<h$. Its component $a$ in $\mathcal N$ satisfies $|e-\tilde a|\le Ch$ by the second row, hence $|Ma|\le Ch$ and $|a|\ge\frac12$. So
+\begin{equation}\label{lead:event}
+ |Ma|\le Ch\quad\text{for some }a\in\mathcal N\text{ with }|a|=1 .
+\end{equation}
+
+\emph{One vector.} Let $a\in\mathcal N$, $|a|=1$, complete it to an orthonormal basis $a,a_2,\dots,a_\mu$ of $\mathcal N$, and let $e_1,\dots,e_d$ be an orthonormal basis of $\Pi^\perp$. We include these bases in the compact data. Suppose that $|Ma|\le Ch$. Since $\langle X\tilde a,Y\tilde a\rangle=|\tilde a|^2-\langle S\tilde a,\tilde a\rangle$,
+\[
+ |X\tilde a-Y\tilde a|^2\le2|\tilde a|^2-2\operatorname{Re}\langle X\tilde a,Y\tilde a\rangle\le Ch .
+\]
+As $e_i$ is orthogonal to the range of $Y$, this gives
+\begin{equation}\label{lead:coords}
+ |\langle X\tilde a,e_i\rangle|\le Ch^{1/2},\qquad|\operatorname{Im}\langle Ma,a\rangle|\le Ch,\qquad|\langle Ma,a_l\rangle|\le Ch
+\end{equation}
+for $1\le i\le d$ and $2\le l\le\mu$. These are conditions on $2d+1+2(\mu-1)$ real functions of $t$. We claim that the derivative of these functions with respect to $t$ has full rank at the singular point.
+
+By (a) the derivatives of $X$ in suitable directions in the $t$-space include $\delta X=WX$ for all skew-Hermitian $W$ of trace zero. As $q\ge2$, the vector $\delta X\,a=WXa$ takes every value $v$ with $\operatorname{Re}\langle v,Xa\rangle=0$. Take
+\[
+ v=i\alpha\,Ya+\sum_{l\ge2}\beta_lYa_l+\sum_i\gamma_ie_i,\qquad\alpha\in\R,\ \beta_l,\gamma_i\in\C .
+\]
+This is possible because $Xa=Ya$ and the vectors $Ya$, $Ya_l$, $e_i$ are orthonormal. Then $Y^*v=i\alpha a+\sum\beta_la_l\in\mathcal N$. At the singular point $S_{21}=0$ and $\delta S\,a=-Y^*v\in\mathcal N$, so $\delta\tilde a=0$ and $\delta(Ma)=-Y^*v$. The functions in \eqref{lead:coords} therefore have the derivatives $\gamma_i$, $-\alpha$, $-\beta_l$, up to complex conjugation. This proves the claim.
+
+By continuity we may choose $2d+2\mu-1$ of the parameters $t_j$ such that, with the others fixed, the functions in \eqref{lead:coords} are coordinates in a small box, with a Jacobian bounded from below. The neighborhood and the bound can be chosen uniformly for all $a$ and all bases, by compactness. So for one vector $a$ the event $|Ma|\le Ch$ has at most the probability
+\[
+ C\,(h^{1/2})^{2d}\,h^{2\mu-1}=C\,h^{d+2\mu-1} .
+\]
+
+\emph{All vectors.} $|Ma|$ does not change if $a$ is multiplied by a phase, and it is Lipschitz continuous in $a$. The unit vectors in $\mathcal N$ up to phases form a compact manifold of dimension $2\mu-2$, which has a net of mesh $h$ with at most $Ch^{-(2\mu-2)}$ points. If \eqref{lead:event} holds, then it holds at a point of the net with a larger constant. The sum of the probabilities is at most $Ch^{-(2\mu-2)}h^{d+2\mu-1}=Ch^{1+d}$.

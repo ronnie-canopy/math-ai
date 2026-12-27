@@ -1,0 +1,185 @@
+% bsq_1_weyl_trace.tex Theorem 4.5 thm:ac
+Let $q_1$ and $p$ be real, with $q_1$, $q_{1,x}$ and $p$ bounded, and let $C=4.45$. The following holds for every
+real $\lambda\ne0$ with $|\lambda|\ge CM^3$. Let $\mu=\frac{\sqrt3}4|\lambda|^{1/3}$, and
+write $w_u=(u,u',u'')$ for the jet of a solution.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is the sum of three lines,
+$K^u(\lambda)\oplus K^c(\lambda)\oplus K^{ss}(\lambda)$: $K^u$ is the line of Theorem~\ref{thm:boundary}(i), on which
+$e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ is bounded on $[0,\infty)$; and on $K^c$,
+$e^{-\mu|x|}w_u$ is bounded on $\R$. The space $K^s$ of Theorem~\ref{thm:boundary}(i) is $K^c\oplus K^{ss}$.
+\item[(ii)] Let $\psi$, $\varphi$, $\chi$ span $K^u$, $K^c$, $K^{ss}$. Then
+\[
+B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 .
+\]
+\item[(iii)] $\varphi$ is bounded. There are absolute constants $C_1\ge C$ and $C_2$ such that, if
+$|\lambda|\ge C_1M^3$ and $B(\varphi,\varphi)=-1$, then for all $x\in\R$
+\[
+\Bigl|\,3|\lambda|^{2/3}|\varphi(x)|^2-1\Bigr|\le C_2M^2|\lambda|^{-2/3}.
+\]
+In the full range $|\lambda|\ge CM^3$, $\lambda\ne0$, $\varphi$ has no zeros.
+\item[(iv)] Put $r=|\lambda|^{1/3}$. For all $x,x'$ the upper Green kernel $G_H(x,x',\cdot)$ continues
+holomorphically, locally uniformly in $(x,x')$, to the disc
+\[
+ |\nu-\lambda|<r^2\left(\tfrac{\sqrt3}4 r-\sqrt{M^4/r^2+M^6/r^4}\right).
+\]
+With $B(\varphi,\varphi)=-1$ the extension is
+\[
+G_H(x,x',\lambda+i0)=\begin{cases}
+\dfrac{i\,\psi(x)\overline{\chi(x')}}{B(\psi,\chi)},&x\le x',\\[2ex]
+i\,\varphi(x)\overline{\varphi(x')}-\dfrac{i\,\chi(x)\overline{\psi(x')}}{B(\chi,\psi)},&x\ge x'.
+\end{cases}
+\]
+\item[(v)] For all $x,x'$,
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=\frac1{2\pi}\,\varphi(x)\overline{\varphi(x')} .
+\]
+In particular the local density $D_x(\lambda)=|\varphi(x)|^2/(2\pi)$ is strictly positive and real
+analytic. For every fixed integer $j\ge0$, uniformly in $x$ as $|\lambda|\to\infty$,
+\[
+ D_x^{(j)}(\lambda)=\frac1{6\pi}\frac{d^j}{d\lambda^j}|\lambda|^{-2/3}
+ + O_j(M^2|\lambda|^{-4/3-j}).
+\]
+Thus on either tail the density eventually decreases strictly with $|\lambda|$.
+\item[(vi)] Let $\Sigma=\{\lambda\in\R:\ |\lambda|>CM^3\}$, let $E$ be the spectral resolution of $H$, and choose
+$\varphi(\cdot,\lambda)$ with $B(\varphi,\varphi)=-1$, continuous in $\lambda$ on each of the two intervals of $\Sigma$
+(the line $K^c(\lambda)$ is continuous in $\lambda$; another such choice changes $\hat f$ below by a factor of modulus one). For $f\in L^2(\R)$ with compact
+support let $\hat f(\lambda)=\int_\R\overline{\varphi(x,\lambda)}f(x)\,dx$. Then for such $f$, $g$ and every Borel
+set $\Delta\subset\Sigma$,
+\[
+\langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\overline{\hat f(\lambda)}\,\hat g(\lambda)\,d\lambda ,
+\]
+and $f\mapsto\hat f$ extends to a unitary map of the range of $E(\Sigma)$ onto $L^2(\Sigma,\frac{d\lambda}{2\pi})$
+that carries $H$ to the multiplication by $\lambda$. So $\Sigma$ belongs to the spectrum of $H$, and in $\Sigma$ the
+spectrum is purely absolutely continuous and of multiplicity one.
+\end{enumerate}
+
+\emph{Scaling.} For $s>0$ let $\tilde q_1(x)=s^2q_1(sx)$, $\tilde p(x)=s^3p(sx)$ and $\tilde u(x)=u(sx)$. Then
+$\tilde H\tilde u=s^3(Hu)(s\,\cdot)$, the form $B$ is multiplied by $s^2$, and $\tilde M=sM$. All statements are
+invariant under this change, with $\lambda$ replaced by $s^3\lambda$. With $s=1/M$ it is enough to prove them for
+$\|q_1\|_\infty\le1$, $\|q_{1,x}\|_\infty+\|p\|_\infty\le1$ (that is, $M\le1$) and $|\lambda|\ge C$. If $M=0$, $H$ is the free operator and
+everything below holds for all $\lambda\ne0$.
+
+\emph{Splittings by cones.} We give a Lyapunov argument that also controls the directions of the solutions.
+Let $\tilde v'=(\Theta+R(x))\tilde v$ on $\C^3$, with $\Theta$ constant and diagonal and $R$ measurable with
+$\|R(x)\|\le\delta$ for all $x$. Let the indices split into $I_+\ne\emptyset$ and $I_-\ne\emptyset$ with
+$\operatorname{Re}\Theta_{jj}\ge\gamma$ on $I_+$ and $\le-\gamma$ on $I_-$, write $\tilde v=v_++v_-$ accordingly, and let
+$\delta<\gamma$. Then $V=|v_+|^2-|v_-|^2$ satisfies, along solutions,
+\[
+V'\ge2\gamma|\tilde v|^2-2\bigl(|v_+|\,|(R\tilde v)_+|+|v_-|\,|(R\tilde v)_-|\bigr)\ge2(\gamma-\delta)|\tilde v|^2 .
+\]
+(a) If $V(x_0)>0$, then $V'\ge2(\gamma-\delta)V$ as long as $V\ge0$, so $V$ grows exponentially and the solution is
+unbounded on $[x_0,\infty)$; if $V(x_0)<0$, it is unbounded on $(-\infty,x_0]$. (b) So a solution that is bounded on
+$[0,\infty)$ has $V\le0$ on $\R$; then $\int_x^\infty|\tilde v|^2\le|V(x)|/(2(\gamma-\delta))\le|\tilde v(x)|^2/(2(\gamma-\delta))$,
+so this integral, and with it $\tilde v$ (whose derivative is at most a constant times $|\tilde v|$), decays
+exponentially. The solutions with $v_+(L)=0$ form a subspace of dimension $|I_-|$ with $V\le0$ on $(-\infty,L]$, by (a);
+a limit point as $L\to\infty$ in the Grassmannian is a subspace of dimension $|I_-|$ with $V\le0$ on $\R$. In the same way
+there is a subspace of dimension $|I_+|$ with $V\ge0$ on $\R$, and the two meet only in $0$, because $V\equiv0$ forces
+$\tilde v=0$. Hence the solutions bounded on $[0,\infty)$ form a subspace $S$ of dimension $|I_-|$, those bounded on
+$(-\infty,0]$ a subspace $U$ of dimension $|I_+|$, they decay exponentially there, and $S\oplus U$ is the whole space.
+(c) If $\Theta$ and $R$ depend continuously on a parameter, uniformly in $x$, with the same $\gamma$ and $\delta$, then
+$S$ and $U$ (as subspaces of initial values at $0$) depend continuously on it: a limit of the subspaces $S$ consists of
+solutions with $V\le0$ on $\R$ for the limit parameter, and has the right dimension. (d) If moreover
+$\delta<\gamma\rho/(1+\rho^2)$ with $0<\rho\le1$, then $|v_+|\le\rho|v_-|$ on $S$ and $|v_-|\le\rho|v_+|$ on $U$: where
+$V_\rho=|v_+|^2-\rho^2|v_-|^2\ge0$, the estimates $|\tilde v|\le|v_+|(1+\rho^{-2})^{1/2}$ and
+$(|v_+|^2+\rho^4|v_-|^2)^{1/2}\le|v_+|(1+\rho^2)^{1/2}$ give
+$V_\rho'\ge2\bigl(\gamma-\delta(1+\rho^2)/\rho\bigr)|v_+|^2$, and (a) applies to $V_\rho$; $U$ is symmetric.
+
+\emph{(i).} We use the proof of Theorem~\ref{thm:boundary} with $T_N=1$: for $w=DVv$ the equation is
+$v'=(\zeta\Omega+R_1)v$, where $R_1=V^{-1}D^{-1}\hat QDV$ and $\hat Q$ has the only nonzero row
+$(-ip-\frac12q_{1,x},\,-q_1,\,0)$, the third. Since $V/\sqrt3$ is unitary, $\|R_1\|$ is the length of the third row of
+$D^{-1}\hat QD$, that is $\bigl(|p+\frac i2q_{1,x}|^2|\zeta|^{-4}+|q_1|^2|\zeta|^{-2}\bigr)^{1/2}\le\bigl(|\lambda|^{-4/3}+|\lambda|^{-2/3}\bigr)^{1/2}=:\delta$,
+because $|q_1|\le1$ and $|p|+|q_{1,x}|\le1$. For $M=0$ take $\delta=0$. The exponents $\omega^j\zeta$ have the real parts $\frac{\sqrt3}2|\zeta|$, $0$ and $-\frac{\sqrt3}2|\zeta|$,
+in an order that depends on the sign of $\lambda$; let $e_c$ and $e_{ss}$ be the unit vectors that belong to the
+second and the third. After the shift $v=e^{\mu x}\tilde v$ the real parts are $\ge\gamma$ for the first index and
+$\le-\gamma$ for the others, $\gamma=\frac{\sqrt3}4|\zeta|$, also for $\operatorname{Im}\lambda>0$; after the shift
+$v=e^{-\mu x}\tilde v$ they are $\le-\gamma$ for $e_{ss}$ and $\ge\gamma$ for the others. The condition $\delta<\gamma$ reads
+$t+1<\frac3{16}t^3$ with $t=|\lambda|^{2/3}$, and it holds for $|\lambda|\ge4.45$ (the root is $t=2.7030\ldots$,
+$t^{3/2}=4.4440\ldots$). So the cones apply. The first shift gives the plane $K^s$ and the line $K^u$ of
+Theorem~\ref{thm:boundary}(i), continuous in $\lambda$ on $\operatorname{Im}\lambda\ge0$, $|\lambda|\ge4.45$, by (c). The
+second gives a line $K^{ss}$, on which $e^{\mu x}w_u$ is bounded on $[0,\infty)$, and a plane $K^{cu}$, on which
+$e^{\mu x}w_u$ is bounded on $(-\infty,0]$. By (b), with some $a>0$ and $C$ depending on $\lambda$,
+\begin{equation}\label{eq:rates2}
+\begin{aligned}
+|w_u(x)|&\le Ce^{-(\mu+a)(x-x')}|w_u(x')|&&(x\ge x',\ u\in K^{ss}),\\
+|w_u(x)|&\le Ce^{(\mu-a)(x'-x)}|w_u(x')|&&(x\le x',\ u\in K^{cu}).
+\end{aligned}
+\end{equation}
+Clearly $K^{ss}\subset K^s$ and $K^u\subset K^{cu}$, and $K^{ss}\cap K^{cu}=0$. So the planes $K^s$ and $K^{cu}$ are
+different, $K^c=K^s\cap K^{cu}$ is a line, it consists of the solutions with $e^{-\mu|x|}w_u$ bounded,
+$K^s=K^c\oplus K^{ss}$, and the three lines span the space.
+
+\emph{(ii).} All six numbers are constants. By \eqref{eq:rates} the jet of $\psi$ tends to zero at $-\infty$, so
+$B(\psi,\psi)=0$, and by \eqref{eq:rates2} $B(\chi,\chi)=0$. For $x\le0$ we have $|w_\psi(x)|\le Ce^{(\mu+a)x}$ and
+$|w_\varphi(x)|\le Ce^{-(\mu-a)x}$, so $B(\varphi,\psi)=0$; in the same way $B(\varphi,\chi)=0$ from $x\ge0$. On the
+space of solutions $B$ is nondegenerate with signature $(1,2)$, by Lemma~\ref{lem:lagrange}. Its matrix in the basis
+$\psi,\varphi,\chi$ has only the entries $B(\psi,\chi)$, its conjugate and $B(\varphi,\varphi)$. So both are
+different from zero; the form on the span of $\psi$ and $\chi$ has signature $(1,1)$, and therefore
+$B(\varphi,\varphi)<0$.
+
+\emph{(iii).} First, $\varphi$ is bounded. In the setting of the cones, a solution in $S$ has
+$-V(x)\ge2(\gamma-\delta)\int_x^\infty|\tilde v|^2\ge c_0|\tilde v(x)|^2$ with a constant $c_0>0$, by (b) and because
+$|\tilde v|$ changes at a bounded rate; likewise $V\ge c_0|\tilde v|^2$ on $U$. So at every $x$ the two subspaces lie in
+the cones $|v_+|\le\theta|v_-|$ and $|v_-|\le\theta|v_+|$ with a fixed $\theta<1$, and the projector onto $S$ along $U$ is
+bounded uniformly in $x$. Hence $\Pi^s(x,\lambda)$ is bounded in $x$, and by (iv) and (v), whose proofs do not use
+(iii), $|\varphi(x)|^2=2\operatorname{Im}G_H(x,x,\lambda+i0)=-2\operatorname{Re}[\Pi^s(x,\lambda)]_{13}$ for
+$B(\varphi,\varphi)=-1$. The free case follows directly from the plane wave below. For $M>0$ let $\rho=2\delta/\gamma$, which is $O(|\lambda|^{-2/3})$, and let $C_1$ be such
+that $\rho\le\frac12$ for $|\lambda|\ge C_1$; then $\delta<\gamma\rho/(1+\rho^2)$. Write $v=e^{\mu x}\tilde v$ for the jet of $\varphi$ in the coordinates of the first shift. By (d),
+$|v_1|\le\rho(|v_c|+|v_{ss}|)$ on $K^s\ni\varphi$, and, from the second shift, $|v_{ss}|\le\rho(|v_1|+|v_c|)$ on
+$K^{cu}\ni\varphi$, where $v_1$, $v_c$, $v_{ss}$ are the components (the shifts multiply all of them by the same factor). Together
+$|v_1|,|v_{ss}|\le\frac\rho{1-\rho}|v_c|$. So the jet of $\varphi$ at $x$ is
+$c(x)\,DV(e_c+O(\zeta^{-2}))$ with a scalar $c(x)=v_c(x)$, uniformly in $x$. Now $DVe_c=(1,ik,-k^2)^T$, where $ik$ is the purely imaginary
+cube root of $z$, so that $k$ is the real cube root of $\lambda$; and $DV$ maps a vector of size $O(\zeta^{-2})$ to
+$(O(k^{-2}),O(k^{-1}),O(1))^T$. So $w_\varphi=c(x)\,(1+O(k^{-2}),\ ik+O(k^{-1}),\ -k^2+O(1))^T$, and by the matrix of
+$B$,
+\[
+B(\varphi,\varphi)=|c(x)|^2\bigl(-3k^2+O(1)\bigr),\qquad|\varphi(x)|^2=|c(x)|^2\bigl(1+O(k^{-2})\bigr).
+\]
+For the free operator $\varphi=e^{ikx}$ and $B(\varphi,\varphi)=-3k^2$.
+That $\varphi$ has no zeros in the full range is proved in Theorem~\ref{thm:onesided}, which uses only (iv)--(vi).
+
+\emph{(iv).} Fix the real center $\lambda$ and keep $D,V$ and the first shift fixed. Replacing
+$\lambda$ by $\nu$ adds only $-i(\nu-\lambda)$ to the bottom left entry of the jet matrix.
+In the transformed system this costs $|\nu-\lambda|/r^2$ in operator norm. Hence throughout the
+stated disc the perturbation is strictly smaller than $\gamma$. The jump construction in the proof
+of Theorem~\ref{thm:boundary}, with $d=\gamma$, gives a holomorphic projector $\Pi^s(x',\nu)$
+in jet coordinates. For $\operatorname{Im}\nu>0$ the same argument there identifies the right
+and left jets of $G_H(\cdot,x',\nu)$ at $x'$ as
+\[
+ w_R=-i\,\Pi^s(x',\nu)e_3,\qquad w_L=i\,(1-\Pi^s(x',\nu))e_3 .
+\]
+Propagating these jets by the transfer matrix gives the continuation, locally uniformly in $(x,x')$,
+since the transfer is entire in $\nu$ on finite intervals and the bounds for the projector are uniform in $x'$.
+On the real axis, by (ii),
+\[
+(1-\Pi^s)u=\psi\,\frac{B(u,\chi)}{B(\psi,\chi)},\qquad
+\Pi^su=\varphi\,\frac{B(u,\varphi)}{B(\varphi,\varphi)}+\chi\,\frac{B(u,\psi)}{B(\chi,\psi)} ,
+\]
+because the right sides have the correct values on $\psi$, $\varphi$ and $\chi$. If the jet of $u$ at $x'$ is $e_3$,
+then $B(u,v)=\overline{v(x')}$ by the matrix of $B$. This gives the two formulas.
+
+\emph{(v).} Let $b=B(\psi,\chi)$ and $x\le x'$. By (iv), $G_H(x,x',\lambda+i0)=i\psi(x)\overline{\chi(x')}/b$ and
+$\overline{G_H(x',x,\lambda+i0)}=-i\varphi(x)\overline{\varphi(x')}+i\psi(x)\overline{\chi(x')}/b$. The difference is
+$i\varphi(x)\overline{\varphi(x')}$. The left side of (v) is Hermitian in $(x,x')$, and so is the right side; so the
+formula holds for $x\ge x'$ as well. On the diagonal $D_x=\pi^{-1}\operatorname{Im}G_H(x,x,\lambda+i0)$.
+For the derivative estimate take $|\nu-\lambda|\le c|\lambda|$ with a sufficiently small absolute $c$
+and $r$ large compared to $M$. Use $D(\nu)$ with the continued root, keeping the shift fixed as in
+Theorem~\ref{thm:boundary}(vi). The diagonal gap is at least $\gamma/2$ and the transformed perturbation
+is $O(M^2/r)$. Hence the projector changes from the free one by $O(M^2/r^2)$ in these coordinates,
+so the continued diagonal differs from $G_0(\nu)$ by $O(M^2/r^4)$ throughout the smaller disc.
+Apply Cauchy's formula and take imaginary parts on the real axis.
+
+\emph{(vi).} The line of jets of $K^c(\lambda)$ at $0$ is the range of a projector that is continuous in
+$\lambda$, so a continuous choice of $\varphi$ exists, and then $\varphi(x,\lambda)$ is continuous in $(x,\lambda)$. Let $f\in L^2(\R)$ have compact support. By (iv)
+the Herglotz function $\langle f,(H-\lambda)^{-1}f\rangle=\iint\overline{f(x)}\,G_H(x,x',\lambda)f(x')\,dx\,dx'$
+extends continuously to $\Sigma$. So its measure $\langle f,E(\cdot)f\rangle$ is absolutely continuous on $\Sigma$,
+with the density $\frac1\pi$ times the imaginary part of the extension. Written as $\frac1{2\pi i}$ times the
+difference of the extension and its complex conjugate, this density is the integral of $\overline{f(x)}f(x')$
+against the left side of (v), which is $\frac1{2\pi}|\hat f(\lambda)|^2$. The formula for
+$\langle f,E(\Delta)g\rangle$ follows by polarization. On the linear span of the vectors $E(\Delta)f$ define
+$U\sum_jE(\Delta_j)f_j=\sum_j1_{\Delta_j}\hat f_j$. By the formula, $U$ preserves the norm, so it is well defined and
+extends to an isometry of the range of $E(\Sigma)$ into $L^2(\Sigma,\frac{d\lambda}{2\pi})$, with
+$UE(\Delta)=1_\Delta U$. If $h$ is orthogonal to its range, then $\int_\Delta\bar h\hat f\,d\lambda=0$ for all
+$\Delta$, so $\bar h\hat f=0$ almost everywhere, for every $f$. For every $\lambda$ there is an interval with
+rational end points on which the integral of $\overline{\varphi(\cdot,\lambda)}$ is not zero. So $h=0$ almost
+everywhere, and $U$ is unitary. The absolutely continuous subspace of $H$ is closed and contains every $E(\Delta)f$,
+so it contains the range of $E(\Sigma)$.

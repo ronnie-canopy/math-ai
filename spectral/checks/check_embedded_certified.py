@@ -169,10 +169,14 @@ def certify(lam: arb, s: arb, t: int) -> tuple[arb, arb]:
         ds = y[1][0] * float(f[0].mid()) + y[1][1] * float(f[1].mid())
         lam, s = arb((lam - arb(dl)).mid()), arb((s - arb(ds)).mid())
         print(f"   {it}: |F| = {max(bound(c) for c in f):.1e}, lam = {lam.mid().str(16)}, s = {s.mid().str(16)}")
-    # Krawczyk test on the box X = [lam +- r] x [s +- r]: K(X) in the interior of X proves one zero in X
-    r = 1e-12
+    # The displayed decimal centers in IV.2.2 define the exact boxes.
+    # The Newton iterates locate them but are not used as proof centers.
+    center = {2: ("-19.5957892927443", "36.0844744517989"),
+              0: ("-17.7844363743995", "35.6870660321345")}[t]
+    lam, s = map(arb, center)
+    r = arb("1e-12")
     f_mid, jac_mid, _ = conditions(solve(lam, s, verbose=True), s)
-    box_l, box_s = arb(lam.mid(), r), arb(s.mid(), r)
+    box_l, box_s = lam + arb(0, r), s + arb(0, r)
     _, jac_box, u0_box = conditions(solve(box_l, box_s), box_s)
     ymat = inverse2([[float(c.mid()) for c in row] for row in jac_mid])
     ya = [[arb(c) for c in row] for row in ymat]
@@ -188,10 +192,10 @@ def certify(lam: arb, s: arb, t: int) -> tuple[arb, arb]:
     print(f"   psi(0) on the box: |psi(0)| >= {float(abs(u0_box).lower()):.3e} (with psi = e^(zeta (x + a)) for x <= -a)")
     assert abs(u0_box) > arb("0.6" if t == 2 else "0.59")
     for name, kk in zip(("lam", "s"), kraw, strict=True):
-        print(f"   Krawczyk: K(X) - mid in [{float(kk.lower()):.3e}, {float(kk.upper()):.3e}] for {name}; box radius {r:.0e}")
-        assert abs(kk) < arb("5e-15") < arb(r)
-    print(f"   CERTIFIED: exactly one (lam, s) with D(lam) = 0 in lam = {lam.mid().str(15)} +- {r:.0e},"
-          f" s = {s.mid().str(15)} +- {r:.0e}")
+        print(f"   Krawczyk: K(X) - mid in [{float(kk.lower()):.3e}, {float(kk.upper()):.3e}] for {name}; box radius {float(r):.0e}")
+        assert abs(kk) < arb("1e-13") < r
+    print(f"   CERTIFIED: exactly one (lam, s) with D(lam) = 0 in lam = {center[0]} +- {float(r):.0e},"
+          f" s = {center[1]} +- {float(r):.0e}")
     return lam, s
 
 

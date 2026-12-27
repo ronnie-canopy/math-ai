@@ -1,4 +1,4 @@
-"""VII.5.2, eq:gasmeasure, and V.3.3(ii), tested against the operator itself (Claude, 2026-12-18).
+"""VIII.2.2, eq:gasmeasure, and V.3.3(ii), tested against the operator itself (Claude, 2026-12-18).
 
 Two solitons on the free background (energies 1.3, 1.8; norming constants 1, 40) from the Gram matrix
 M = diag(1/c) + i e e*/(k_i - conj k_j). The coefficients q_1 = 6 sum v_j m_j, p = 6 sum u_j v_j m_j (m_j = |h_j|^2/c_j)

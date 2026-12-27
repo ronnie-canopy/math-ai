@@ -1,4 +1,4 @@
-"""Stress tests for Theorem VII.4.3.
+"""Stress tests for Theorem VII.5.3.
 
 Check the positive exponential weights used to recover a single time, and
 compare them with a narrowing spike. Propagate broad wave packets

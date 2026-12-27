@@ -213,7 +213,7 @@ def _c_subspace(lam: float, start: float, end: float, take: str) -> np.ndarray:
 
 
 def _c_xi_high(lam: float) -> float:
-    """xi from the projector onto K^ss along K^u + K^c (Theorem III.3.2(iv), k = 2 even)."""
+    """xi from the projector onto K^ss along K^u + K^c (Theorem VII.2.2(iv), k = 2 even)."""
     length = 110 / abs(lam) ** 0.2
     ws = _c_subspace(lam, C_X0 + length, C_X0, "stable")
     wu = _c_subspace(lam, C_X0 - length, C_X0, "rest")

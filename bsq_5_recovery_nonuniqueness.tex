@@ -5,9 +5,11 @@
 \usepackage[hidelinks]{hyperref}
 % References such as II.\ref{II-thm:transform} are to Part II of this series, read from its .aux file
 % (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[R-]{bsq_0r_real_curves}
 \externaldocument[I-]{bsq_1_weyl_trace}
 \externaldocument[II-]{bsq_2_floquet_three_point}
 \externaldocument[IV-]{bsq_4_scattering_embedded}
+\externaldocument[VII-]{bsq_7_odd_order}
 \setlength{\emergencystretch}{2em}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -35,112 +37,73 @@
 \begin{document}
 
 \begin{abstract}
-Let $H=iL_3$, where $L_3=\partial^3+q_1\partial+\frac12q_{1,x}+q_0$ is the Lax operator of the Boussinesq hierarchy,
-with $q_1$ real and $q_0=ip$ purely imaginary, and let $\xi$ be its $\xi$-function in the sense of Gesztesy and Simon.
-We ask what $\xi(\cdot,x_0)$ at one point determines. It never sees the reflection about $x_0$. Up to this reflection it
-determines coefficients of genus one and a soliton on a constant background. For a nonsingular curve of genus $g\ge3$
-it leaves in general $2^g$ real bounded choices, and we characterize the divisors of real bounded coefficients. The slope
-$q_{1,x}(x_0)$, or any fixed nonzero real combination of the two slopes, separates the choices for generic data, while
-on one genus-four curve no continuous real scalar does so for every datum. One spatial derivative of the diagonal Green
-function suffices for simple zeros, the second adds nothing and the third resolves every remaining tie; ordinary
-derivatives of the coefficients through the largest odd order at most $g$ also suffice, and this cutoff is sharp.
-Among general smooth bounded coefficients $\xi(\cdot,x_0)$ does not determine the pair: a transformation of
-double commutation type with a non-real spectral parameter gives infinitely many pairs with the same $\xi$ at $x_0$ and a
-unitarily equivalent operator. With a real parameter the same transformation inserts embedded eigenvalues and gives $N$ solitons on any background of finite genus,
-with $2^{g+N}$ choices when the inserted eigenvalues are visible and the zeros are simple. Under
-nonvanishing hypotheses a second nearby observation separates the finite lists, but for general smooth bounded
-coefficients even the full Green matrix at two points does not, and some operator has an embedded eigenvalue invisible on an
-observation set exactly when the set is uniformly separated. Finally, $\xi$ is the free $\xi$-function up to a shift only for $q_1=0$ and constant $p$,
-and is independent of $x$ only for constant coefficients, both already from finitely many terms at large positive energy.
-The two Weyl functions of a half line determine the coefficients locally, while any single fixed linear combination of
-them leaves families with arbitrarily many parameters.
+What can the diagonal Green function at a single point tell us about the two real coefficients of the
+Boussinesq operator $H=i(\partial^3+q_1\partial+\tfrac12q_{1,x})-p$?
+Reflection about the observation point leaves the data unchanged. On a nonsingular spectral curve of genus
+$g\ge3$, generic admissible data give $2^g$ real bounded pairs. We identify the choices with splittings of a
+divisor and show that the slope of $q_1$ generically distinguishes them. One spatial derivative of the
+diagonal Green function suffices for simple zeros. The second derivative resolves no further ambiguity,
+whereas the third resolves every remaining one.
+
+For general smooth bounded coefficients even the full Green matrix at two prescribed points can be shared
+by distinct pairs. We construct such pairs by double commutation and characterize the observation sets on
+which an embedded eigenvalue can escape detection. On a half-line the two Weyl functions determine the
+coefficients locally, but any single fixed linear combination leaves families of arbitrarily large dimension.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
-This paper continues Parts I, II and IV \cite{PartI,PartII,PartIV}, which treat the self-adjoint operator $H=iL_3$ on
-$L^2(\R)$, with
+Suppose we know the diagonal Green function $G_H(x_0,x_0,z)$ at one point $x_0$ for every $z$ in the upper
+half-plane. Can we recover the coefficients of the self-adjoint operator
 \[
-L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad q_1\ \text{real},\quad q_0=ip,\ p\ \text{real},
+ H=iL_3,\qquad L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0,\qquad q_0=ip
 \]
-through its $\xi$-function: the function with values in $[0,1]$ in the exponential Herglotz representation of the
-diagonal Green's function $G_H(x,x,\lambda)$ \cite{GS}. A reference such as Theorem~I.4.5 is to Part I, and we use its
-notation: the Lagrange form $B$ of signature $(1,2)$ (Lemma~I.\ref{I-lem:lagrange}); the spaces $N_\pm(\lambda)$ of
-solutions that are square integrable near $\pm\infty$ (Lemma~I.\ref{I-lem:weyl}); the free $\xi$-function $\xi_0$ of
-$i\partial^3$; the root $\zeta_+(\lambda)$ of $\zeta^3=-i\lambda$ with the largest real part, and the coefficients $a_k$ and
-$d_j$ of the expansions of $G_H$ and $\xi$ at infinity (Theorem~I.\ref{I-thm:boundary} and Corollary~I.\ref{I-cor:xi}); the
-description of the spectrum at high energy, with one bounded solution $\varphi$ on which $B$ is negative
-(Theorem~I.\ref{I-thm:ac}); and, from Part II \cite{PartII}, when a symmetric operator $Q$ commutes with $H$, its curve, the
-sets $\mathfrak S_1$, $\mathfrak S_3$ of the spectrum of multiplicity one and three, the finite exceptional set $\Lambda$, and
-the values of the Green's function on the three sheets (Propositions~II.\ref{II-prop:Q}, II.\ref{II-prop:res} and
-II.\ref{II-prop:sheets}). The companion paper \cite{Dpaper} on Burchnall--Chaundy curves supplies the algebraic side.
-Derivatives with respect to $x$ are written as subscripts, as in Part I.
+on $L^2(\R)$, where $q_1$ and $p$ are real? We use the boundary argument of the Green function divided
+by $\pi$, the $\xi$-function of Gesztesy and Simon \cite{GS}. If we can move the observation point,
+the trace formulas of \cite{PartI} recover both coefficients. At a fixed point even the distinction
+between left and right is lost. Reflecting both coefficients about $x_0$ leaves the diagonal Green
+function unchanged (Proposition~\ref{prop:onepoint}).
+
+For coefficients of genus one this reflection accounts for the entire ambiguity. To see what changes in
+higher genus, suppose that $H$ has a commuting partner and that the spectral curve is nonsingular.
+The Green differential records the zeros of two conjugate divisors together. Recovering the coefficients
+requires assigning the zeros to the two divisors. For generic admissible data of genus $g\ge3$ there are
+$g$ conjugate pairs of zeros. Each pair gives a binary choice, and every one of the $2^g$ splittings
+gives real bounded coefficients (Proposition~\ref{prop:divisor}).
+
+How much extra information selects the right splitting? A single slope $q_{1,x}(x_0)$ generally suffices
+(Proposition~\ref{prop:slopes}). There is a topological obstruction to making such a test work everywhere.
+On a curve of genus four we construct a loop along which every continuous real scalar observation fails
+to distinguish some pair (Theorem~\ref{thm:realloop}). If instead we can differentiate the Green function
+with respect to position, the first derivative works for simple zeros. When it leaves a tie, the second
+derivative preserves it and the third breaks it (Theorem~\ref{thm:greenjets}).
+
+For general smooth bounded coefficients the ambiguity is infinite. In Section~\ref{sec:dc} we use double
+commutation at a nonreal energy to change the coefficients while preserving both the datum at $x_0$ and
+the unitary equivalence class of $H$. At a real energy the same construction can insert an embedded
+eigenvalue. On a background of genus $g$, inserting $N$ visible eigenvalues gives $2^{g+N}$ choices
+under the simple-zero and converse hypotheses of Theorem~\ref{thm:background}. Even the background
+can change with the choice. On a constant background we can insert an arbitrary compactly supported
+finite positive measure (Theorem~\ref{thm:measureinsert}).
+
+Moving the observation point a little separates a finite list under the hypotheses of
+Theorem~\ref{thm:two}. For general smooth coefficients even the Green matrix at two points can miss a
+change in the operator. Section~\ref{sec:observe} asks which sets can miss an eigenvalue altogether.
+Such an example exists precisely when the observation set is uniformly separated (Theorem~\ref{thm:hidden}).
+
+Section~\ref{sec:unique} returns to data that determine the coefficients. Independence of $\xi$ from
+$x$ forces constant coefficients. On a half-line the rate at which the two Weyl functions of one operator
+approach those of another along the imaginary axis determines the length of the interval of agreement
+(Theorem~\ref{thm:localbm}). The direction matters. On an oblique ray two pairs, even smooth ones,
+can give the decay rate of a longer common interval
+(Theorems~\ref{thm:obliquedepth} and~\ref{thm:obliquesmooth}). A fixed linear combination of the two functions loses this information.
+The first Weyl function together with its response to the second flow recovers it
+(Theorems~\ref{thm:weylfibres} and~\ref{thm:weylresponse}).
 
 \medskip
-\noindent\textbf{Results.}
-\begin{enumerate}
-\item One point (Section~\ref{sec:onepoint}): $\xi(\cdot,x_0)$ never sees the reflection about $x_0$
-(Proposition~\ref{prop:onepoint}). Up to this reflection it determines coefficients of genus one
-(Proposition~\ref{prop:genusone}) and a soliton on a constant background, for which $H$ has one explicit eigenvalue
-inside its continuous spectrum (Proposition~\ref{prop:soliton}). For a commuting operator of order $m\ge4$ and a
-nonsingular curve, of genus $g=m-1$, it determines the coefficients up to a splitting of the $2g$ zeros of the
-Green differential into conjugate divisors. Every such splitting gives real bounded coefficients
-(Proposition~\ref{prop:divisor}). That proposition also says which divisors on a curve belong to real, smooth and
-bounded coefficients, and gives the exact range of the values of $q_1$ and $p$ for a given curve.
-For each such curve a generic admissible numerator gives $2^g$ pairs.
-Proposition~\ref{prop:slopes} shows that $q_{1,x}(x_0)$ distinguishes them at the same point.
-It also counts the choices for multiple zeros and gives an example where the derivative fails.
-Theorem~\ref{thm:oddslope} allows any fixed nonzero linear combination of the two
-slopes and gives a criterion for generation of the Jacobian function field.
-Theorem~\ref{thm:realloop} exhibits a loop on which every continuous real
-scalar observation fails somewhere. Theorem~\ref{thm:greenjets} gives
-the exact ambiguity after one spatial derivative of the diagonal Green
-function. The second preserves every tie and the third resolves them all.
-Theorem~\ref{thm:ordinaryjets} gives a sharp cutoff using ordinary derivatives
-of the coefficients instead. Theorem~\ref{thm:manyfibres} constructs
-curves with arbitrarily many exceptional energies and proves a lower
-bound for sampling the third derivative at prescribed energies.
-\item Double commutation (Section~\ref{sec:dc}): among all bounded coefficients $\xi(\cdot,x_0)$ is never enough. For
-every pair $(q_1,p)$ and every $x_0$ there are infinitely many other pairs with the same $\xi(\cdot,x_0)$ and with an
-operator unitarily equivalent to $H$ (Theorem~\ref{thm:transform}). In particular there are explicit periodic
-coefficients, not constant, with $\xi(\cdot,0)=\xi_0$, with the spectrum of $i\partial^3$ and with its Floquet
-multipliers, so a Borg theorem in terms of the spectrum alone does not hold for $H$. The same transformation adds an
-eigenvalue at a prescribed real energy (Proposition~\ref{prop:insert}). For $N$ solitons there are in general $2^N$
-choices with the same $\xi(\cdot,x_0)$ (Proposition~\ref{prop:nsolitons}), and for $N$ solitons on a background with a
-nonsingular curve of genus $g$ there are $2^{g+N}$; there a choice changes the background as well as the solitons
-(Theorem~\ref{thm:background}). The example after Proposition~\ref{prop:nsolitons}
-gives two and three solitons with the same diagonal Green function at zero.
-\item Two observations (Theorem~\ref{thm:two}). One additional scalar observation separates the finite list
-at every sufficiently close second point. Among general smooth bounded pairs a single transformation
-can preserve the full matrix of Green values at two prescribed points.
-\item Theorem~\ref{thm:hidden}: some pair has an invisible eigenvalue on a set of sites exactly when the set is uniformly
-separated; this is a statement about existence, not about every pair. For finitely many prescribed sites and nonzero energy the construction gives
-real analytic exponentially decreasing coefficients.
-\item Theorem~\ref{thm:hiddenmany}: for finitely many sites and finitely many nonzero energies, one Green matrix on the
-sites belongs to operators whose point spectrum is any prescribed subset of the energies, and inside each class the mass of
-each eigenfunction to the right of a chosen site can be prescribed independently.
-\item Proposition~\ref{prop:insertionsum} gives a sum rule on a periodic background.
-One insertion removes one state in total from the propagating modes. The distribution
-of this loss in energy is the spectral measure of a normalized half-line restriction of the seed.
-\item Theorems of Borg type (Section~\ref{sec:unique}): $\xi$ is the $\xi$-function of $i\partial^3$, up to a shift
-of $\lambda$, only for $q_1=0$ and constant $p$ (Theorem~\ref{thm:borg}), and $\xi(\lambda,x)$ does not depend on $x$ only for
-constant coefficients (Theorem~\ref{thm:const}). In both it is enough to know $\xi$ for large positive $\lambda$ to a
-finite order, and the order in Theorem~\ref{thm:const} is sharp. A local Borg--Marchenko theorem
-(Theorem~\ref{thm:localbm}): the coefficients agree on $[-a,0]$ if and only if the two Weyl functions of the half line
-$(-\infty,0]$ agree up to $O(\kappa^Ne^{-\frac32\kappa^{1/3}a})$ along $\lambda=i\kappa$.
-The joint data on the imaginary ray determine the maximal length of agreement.
-At zero coefficients either Weyl function alone detects every compactly supported first variation
-(Proposition~\ref{prop:oneweyl}). For the nonlinear problem we construct distinct pairs with any
-one prescribed linear combination of the Weyl functions unchanged throughout the upper half plane
-(Theorem~\ref{thm:weylfibres}). The first Weyl ratio together with its variation in the
-direction of the second flow recovers the full local conclusion (Theorem~\ref{thm:weylresponse}).
-\end{enumerate}
 
-\noindent\textbf{The series.} Part I \cite{PartI} treats the basic theory, the $\xi$-function, the trace formulas and the absolutely continuous spectrum; Part II \cite{PartII} finite-gap and periodic coefficients; Part III \cite{PartIII} ergodic coefficients of order three and the density of states; Part IV \cite{PartIV} coefficients that decay, with their scattering theory and embedded eigenvalues; and a separate paper \cite{PartVII} operators of odd order, with deterministic and with ergodic coefficients.
-
-\medskip
-\noindent\textbf{What is known.} The double commutation method for Sturm--Liouville operators
+\noindent\textbf{Commutation and inverse data.} The double commutation method for Sturm--Liouville operators
 and real spectral parameters is due to Gesztesy and Teschl \cite{GT}. For Jacobi operators it is in Gesztesy and Teschl \cite{GTJ} (Theorem~4.4), whose Remark~4.5(i) notes that a
 parameter in the continuous spectrum gives an eigenvalue embedded in it, whenever a real solution square summable at one end exists there. For Schr\"odinger operators its limiting case
 without the constant $1$ in $\tau$ is the flip of a Dirichlet eigenvalue from one side of a point to the other, an isospectral
@@ -149,16 +112,17 @@ the second-order analogue of Theorem~\ref{thm:transform}(iii). The description o
 coefficients in Proposition~\ref{prop:divisor}(i) to (iii) is, in substance, the case of $L_3$ of the theorem of Dubrovin and
 Natanzon \cite{DN} on real solutions of the Kadomtsev--Petviashvili equation of type KP1; what is added there is a proof
 through the Lagrange form and the consequences for $\xi(\cdot,x_0)$. Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU}
-construct decaying solitons for the same operator by inverse scattering. The search of the literature for this paper is
-not complete, and no result here should be taken as new before it is finished.
+construct decaying solitons for the same operator by inverse scattering.
 
 \medskip
-\noindent\textbf{Organization.} Section~\ref{sec:onepoint} treats the classes of coefficients in which $\xi(\cdot,x_0)$
-determines the coefficients up to finitely many choices, and Section~\ref{sec:dc} the transformation that shows that in
-general it does not, and its use to build solitons. Section~\ref{sec:observe} treats a second observation point,
-observation sets that miss eigenvalues and a sum rule for insertions. Section~\ref{sec:unique} proves the theorems of Borg type
-and the local Borg--Marchenko theorem, shows that a single fixed linear combination of the two Weyl functions does not
-determine the coefficients, and recovers them from one Weyl function and its response to the second flow.
+\noindent\textbf{Notation.} We follow \cite{PartI,PartII,PartIV}. The Lagrange form $B$ has signature
+$(1,2)$, and $N_\pm(\lambda)$ consists of solutions square integrable near $\pm\infty$.
+We write $\xi_0$ for the $\xi$-function of $i\partial^3$, $\zeta_+(\lambda)$ for the root of
+$\zeta^3=-i\lambda$ of largest real part, and $a_k,d_j$ for the expansion coefficients of $G_H,\xi$
+(Theorem~I.\ref{I-thm:boundary} and Corollary~I.\ref{I-cor:xi}). For a symmetric commuting operator $Q$
+we use the curve of \cite{Dpaper,PartII}, the multiplicity sets $\mathfrak S_1,\mathfrak S_3$ and the
+finite exceptional set $\Lambda$ of Propositions~II.\ref{II-prop:Q}, II.\ref{II-prop:res}
+and~II.\ref{II-prop:sheets}.
 
 \section{What the \texorpdfstring{$\xi$}{xi}-function at one point determines}\label{sec:onepoint}
 By the trace formulas of Part I (the remark after Theorem~I.\ref{I-thm:trace}), $\xi$ on $\R\times\R$ determines $q_1$ and $p$. Here we ask what $\xi(\cdot,x_0)$ at one point
@@ -620,9 +584,11 @@ In the example of genus four of Proposition~II.\ref{II-prop:Q}, $q_1=-24W$ and $
 $N(x_0;\cdot)$ at $x_0=0.37$ are distinct, so there are $16$ pairs with the same $\xi(\cdot,x_0)$. They were computed
 by moving the four points of the divisor: all are real, bounded and of the same period, any two differ, and eight of
 them have a function $p$ that is not constant, with values between $-27.8$ and $27.8$. These are coefficients of
-genus four with $q_0$ not constant; they are not given by formulas. For all coefficients in $\mathcal C_5$ with this
-curve, a sampled linear program for (vi) gives approximate outer bounds
-$-24.14\lesssim q_1\lesssim72.81$ and $|p|\lesssim30.92$. The rounding is not certified.
+genus four with $q_0$ not constant; they are not given by formulas. To compare these sixteen pairs with the full family,
+we imposed the positivity condition in (vi) at finitely many real points of the curve.
+The resulting linear program gave numerical extrema of approximately $-24.14$ and
+$72.81$ for $q_1$, and $-30.92$ and $30.92$ for $p$. These values describe the
+sampled problem. The proof of compactness above uses positivity on the entire real locus.
 
 \begin{status}
 Proved above; added on 2026-12-16. It answers two questions that the notes after Propositions~II.\ref{II-prop:sheets}
@@ -638,7 +604,7 @@ $-2.6\cdot10^{-15}$ with the boundary orientation, against $0.5946$ and $0.00039
 $\lambda$ (for the differentials with $\eta$ and $\lambda$ in the numerator both integrals vanish by the symmetry
 $(\lambda,\eta)\mapsto(-\lambda,-\eta)$ of this curve, so they test nothing). Parts (iii) and (iv): for each of the
 $16$ divisors the four points were moved over one period by the equations of Dubrovin type of
-\cite[Theorem 10.1]{Dpaper}, with $q_1^\sharp$ and $p^\sharp$ rebuilt from the points; where two points of the divisor
+the proof of \cite[Theorem~\ref{R-thm:real}]{Rpaper}, with $q_1^\sharp$ and $p^\sharp$ rebuilt from the points; where two points of the divisor
 collide (this happens for four of the divisors) the path goes around the collision in the complex plane. In all cases
 no point goes to infinity; the imaginary parts of $q_1^\sharp$, $p^\sharp$ are at most $2\cdot10^{-5}$ (at most
 $10^{-9}$ for the eight divisors whose points stay apart); the divisor returns to itself after the period of $W$, to
@@ -890,6 +856,18 @@ The ambiguity in Proposition~\ref{prop:divisor} can usually be resolved at the s
 point. Here genericity is in the numerator, with the smooth spectral curve fixed.
 The permutation group used below acts on the zeros of a differential as the numerator
 varies. The three sheets over the energy variable play a different role.
+
+The rest of this section adds data to $\xi(\cdot,x_0)$ step by step.
+\begin{enumerate}
+\item[(a)] Nothing: $2^g$ pairs for generic numerators (Proposition~\ref{prop:slopes}).
+\item[(b)] One real number $Aq_{1,x}(x_0)+Bp_x(x_0)$: one pair for generic numerators (Theorem~\ref{thm:oddslope}).
+\item[(c)] Any one continuous real function of the numerator and the divisor: not always one pair, even up to reflection
+(Theorem~\ref{thm:realloop}).
+\item[(d)] The first $x$-derivative of the diagonal Green's function: $2^k$ pairs, where $k$ counts exceptional energies. The second derivative adds
+nothing and the third leaves one pair (Theorem~\ref{thm:greenjets}). Every $k$ occurs (Theorem~\ref{thm:manyfibres}).
+\item[(e)] The derivatives of $q_1$, $p$ through the largest odd order at most $g$: always one pair, and no lower order suffices on the whole class
+(Theorem~\ref{thm:ordinaryjets}).
+\end{enumerate}
 
 \begin{proposition}\label{prop:slopes}
 Fix $x_0$ and the curve of a pair in $\mathcal C_m$ as in
@@ -1209,7 +1187,10 @@ many coefficient derivatives and values at fixed sites.
 \end{theorem}
 
 \begin{proof}
-Put $C=1920996/625$ and vary the real parameters $a,t$ in
+We look for a numerator at which two zeros in the upper half plane collide while the others stay apart. Around such a point the two zeros behave like the two square roots of a complex number that goes
+around zero, and a small loop exchanges them. The two values of a continuous real observation are then also exchanged, so they agree somewhere on the loop.
+
+\emph{A collision of two zeros.} Put $C=1920996/625$ and vary the real parameters $a,t$ in
 \[
  n_{a,t}=\lambda\eta+a\lambda^2+t\lambda-C,\qquad
  P(\lambda,a,t)=\lambda^3\mathcal F_Q(\lambda,C/\lambda-a\lambda-t).
@@ -1239,7 +1220,7 @@ zeros. Positivity of the differential therefore persists from the example,
 including at real branch points. Strict positivity and the fixed principal
 part at infinity put a neighbourhood of $(a_*,0)$ in $\mathcal P$.
 
-Near $\lambda_*$ factor $P$ as a unit times
+\emph{The square root.} Near $\lambda_*$ factor $P$ as a unit times
 \[
                   (\lambda-h(a,t))^2-w(a,t)
 \]
@@ -1257,7 +1238,7 @@ $\C$. Lift a small circle about zero by this coordinate. The square root of
 $w$ changes sign, exchanging the two upper roots. Conjugation exchanges their
 mates, and the other four return individually.
 
-A real choice takes one point from each conjugate pair. The first two choices
+\emph{The exchange.} A real choice takes one point from each conjugate pair. The first two choices
 are interchanged, so precisely the eight choices with unlike signs there move.
 The last two signs are unchanged, excluding complementation. Follow any two
 exchanged choices around the loop. The difference of the two scalar observations
@@ -1815,7 +1796,9 @@ For coefficients with a commuting operator and a nonsingular curve, $\xi$ at one
 and every point $x_0$; and there are coefficients other than $q_1=p=0$ with $\xi(\cdot,x_0)=\xi_0$. The reason is a
 transformation of $H$ that is built from one solution $f$ of $Hf=\lambda_0f$ with a non-real $\lambda_0$ and that
 preserves the diagonal Green function at a zero of $f$. For Sturm--Liouville operators and real $\lambda_0$ this is the double commutation
-method of Gesztesy and Teschl \cite{GT}. There $\lambda_0$ has to be real to give a real potential. Here the Lagrange form $B$ makes non-real $\lambda_0$ possible.
+method of Gesztesy and Teschl \cite{GT}. For Schr\"odinger operators a conjugate pair of nonreal parameters also gives a real potential
+\cite{FMR}, but the right Weyl solution is unique up to scale and has no zeros. For $H$ the right solution
+space has dimension two, allowing a prescribed zero. See Proposition~\ref{prop:schrreflection} for the second-order comparison.
 The form of $\tau$ below, an integral to $+\infty$ with no constant added, is the limiting case $\gamma=\infty$ of their
 construction \cite[Remarks 3.3(v), 3.6(ii)]{GT}. For Schr\"odinger operators this limit, taken with a solution $\psi(\mu,\cdot)$
 that vanishes at $x_0$, flips the Dirichlet eigenvalue $\mu$ from one side of $x_0$ to the other and leaves the spectrum unchanged
@@ -1951,13 +1934,7 @@ $\lambda=\lambda_0$, which is excluded for both functions. So they span $N_-(\la
 $N_+(\bar\lambda)$ for $H^\sharp$. By \eqref{eq:sharp2}, where now $\mu=\bar\lambda$, $B^\sharp(\psi_-^\sharp,\chi_+^\sharp)=B(\psi_-,\chi_+)$, and
 Lemma~I.\ref{I-lem:weyl}(iii) and \eqref{eq:sharp2} give the formula.
 
-(iii) \emph{$\dim N_+(\lambda_0)=2$.} By Lemma~I.\ref{I-lem:weyl}(i) and the signature of $B$ it is at most two. Let $w$ be
-a solution of $Hw=\lambda_0w$, $\theta$ a smooth function with $\theta=0$ for $x<-1$ and $\theta=1$ for $x>0$, and
-$g=(H-\lambda_0)^{-1}(H-\lambda_0)(\theta w)$, where $(H-\lambda_0)(\theta w)$ is smooth with compact support. Then
-$s=\theta w-g$ is a solution, $s=-g$ for $x<-1$, so $s\in N_-(\lambda_0)$, and $w-s=g$ for $x>0$, so
-$w-s\in N_+(\lambda_0)$. So every solution is a sum of elements of $N_-(\lambda_0)$ and $N_+(\lambda_0)$, and
-$\dim N_+(\lambda_0)\ge3-1$.
-
+(iii) By the decomposition after Lemma~I.\ref{I-lem:weyl}, $\dim N_+(\lambda_0)=2$.
 So there is $f\ne0$ in $N_+(\lambda_0)$ with $f(x_0)=0$. For every such $f$, $2\nu\tau(x_0)=-B(f,f)(x_0)=|f'(x_0)|^2$, so $f'(x_0)\ne0$; two
 independent functions of this kind would have a combination with $f(x_0)=f'(x_0)=0$, so $f$ is unique up to a factor.
 Since $f(x_0)=0$, $\psi_-^\sharp(x_0)=\psi_-(x_0)$ and $\chi_+^\sharp(x_0)=\chi_+(x_0)$, and (ii) gives the equality of
@@ -2313,7 +2290,7 @@ eigenvalue (Remark B.3(i), Remark 4.6(iii); the flip goes back to McKean and van
 operator at $x_0$ when they are discrete (Remark 4.9), so the flips are the freedom left by the diagonal Green's function at one point. When $\psi(\mu,x_0)=0$, (3.14) and (3.16) of \cite{GT} give
 $G(z,x_0,x_0)$ unchanged by the same computation as in the proof of (iii); \texttt{check\_schrodinger\_flip.py} tests this for the Mathieu potential $6\cos(2\pi x)$, $x_0=0.17$, in the first two gaps: the flipped
 potential is periodic with the same discriminant (to $6\cdot10^{-13}$), $G(z,x_0,x_0)$ is unchanged to $2\cdot10^{-12}$ at four $z$, and $G(z,x_0+0.3,x_0+0.3)$ changes by $0.7\%$ to $140\%$.
-What part (iii) adds is that for $L_3$ the point $\lambda_0$ is free in the upper half-plane, where for Schr\"odinger operators it is one of the Dirichlet eigenvalues $\mu_j(x_0)$. In soliton
+What part (iii) adds is that for $L_3$ the point $\lambda_0$ is free in the upper half-plane, whereas the real Dirichlet flip for Schr\"odinger operators uses one of the Dirichlet eigenvalues $\mu_j(x_0)$. In soliton
 theory transformations of this form are called binary Darboux transformations; that literature was not searched
 beyond one web search. The decaying $N$-solitons of this self-adjoint operator, $c=p_\infty=0$, and their eigenvalues are in
 Aktosun, Choque-Rivero, Toledo and Unlu \cite{ACTU} (Section 6 read). Deift, Tomei and Trubowitz \cite{DTT} (read on 2026-12-18 for its assumptions and examples) give the one-soliton and its
@@ -2507,11 +2484,14 @@ differentials that are nonnegative on the real points, those with the residues $
 \emph{The background is not determined.} $\mathcal D_0^\flat$ depends on the choice of all $g+N$ zeros. Already for $g=N=1$ there are four pairs with the same $\xi(\cdot,x_0)$: the given one, its reflection, and two more. In genus one all backgrounds with the same curve are translates of each other,
 so $\xi(\cdot,x_0)$ leaves finitely many positions of the background relative to $x_0$, each with its own constants $c_j$. The eigenvalues are determined, if no eigenfunction vanishes at $x_0$.
 
-\emph{Example.} In the setting of Proposition~\ref{prop:genusone} let $e_j=1.2,-0.2,-1$, $\gamma=0.8$, $p_0=0.3$, with two solitons at the energies $-3$ and $4$, and $x_0=0.37$. The background of the given pair is translated to $a=0.150$; those of the seven other pairs, in the order computed by \texttt{check\_background.py}, to
+\emph{Example.} In the setting of Proposition~\ref{prop:genusone} let $e_j=1.2,-0.2,-1$, $\gamma=0.8$, $p_0=0.3$, with two solitons at the energies $-3$ and $4$, and $x_0=0.37$. Modulo the period $2\omega_1\simeq2.364$, the eight background translations are approximately
 \[
-a=0.040,\ -1.172,\ 1.082,\ -0.410,\ -0.520,\ 0.632,\ 0.522
+ -1.172,\quad -0.520,\quad -0.410,\quad 0.040,\quad
+ 0.150,\quad 0.522,\quad 0.632,\quad 1.082.
 \]
-modulo the period $2\omega_1=2.364$. The last one is the reflection. Its background is not the reflection of the given background, which would be translated to $2x_0-0.150=0.590$. The reason is the phase shift.
+The original pair has translation $0.150$ and the reflected pair has translation $0.522$.
+Reflecting the background alone would give $2x_0-0.150=0.590$.
+The difference comes from the phase shift across the two solitons.
 
 \emph{The phase shift.} As $x\to+\infty$, $f_j\to0$ and $M\to\operatorname{diag}(1/c_j)$, so the pair tends to its background $(q_1,p)$. As $x\to-\infty$ it tends to another pair in $\mathcal C_m$ with the same curve, whose divisor at $x_0$ is the effective divisor
 linearly equivalent to
@@ -2543,7 +2523,216 @@ perturbation has the same quasi-periodic background at both ends. Here the pair 
 equivalent to zero, because $\mathcal D(x_0)$ is nonspecial, so the only effective divisor in its class, and the divisor at $x_0$ determines the pair (Proposition~\ref{prop:divisor}(iii)). Nothing is claimed as new.
 \end{status}
 
+\subsection*{Inserting a spectral measure}
+In Proposition~\ref{prop:nsolitons}(i) the extra summand is a diagonal matrix.
+Replacing it by multiplication on a measure space allows, for example, a singular continuous
+summand supported on a Cantor set inside the absolutely continuous spectrum.
+For second-order precedents see Gesztesy, Karwowski and Zhao \cite{GKZ}
+on limits of solitons and Rybkin \cite[Theorem 4.1]{Rybkin} on continuous binary
+Darboux transformations.
+
+\begin{theorem}\label{thm:measureinsert}
+Let $\mu$ be a finite positive measure of compact support on $\R$ and let $a>0$.
+There are real smooth $q_1,p$, bounded with all derivatives, with
+$(q_1,p)\to(-a^2,0)$ at $+\infty$, such that
+\[
+ H\simeq H_0\oplus M_E,\qquad H_0=i\partial^3-ia^2\partial,\qquad
+ (M_E\xi)(E)=E\xi(E)\quad\text{on }L^2(\mu).
+\]
+For even $\mu$ one can take $p=0$. The first summand is unitarily equivalent to
+$i\partial^3$.
+\end{theorem}
+
+\begin{proof}
+The dispersion $P(r)=r^3+a^2r$ is strictly increasing. Like $r^3$ it takes
+Lebesgue measure to an equivalent measure, proving the last assertion by Fourier
+transformation. For $P(r)=E$, the upper root of $P(k)=E$ is
+\[
+ k=u+iv=-r/2+i\sqrt{a^2+3r^2/4}.
+\]
+Even at $E=0$ the exponential decays on the right. We may assume $\mu\ne0$.
+
+\emph{Construction.} On $\mathcal H=L^2(\mu)$ use the row
+$g(x)\xi=\int e^{ikx}\xi(E)\,d\mu(E)$, and put
+\[
+ T=I+\int_x^\infty g^*g,\quad K=T^{-1},\quad b=gK,\quad A=bg^*,\quad B=g'Kg^*.
+\]
+Set
+\[
+ q_1=-a^2-3A',\qquad p=-3(\operatorname{Im}B)' .
+\]
+These formulas give the asserted right limits since $v\ge a$. Conjugation under
+$E\mapsto-E$ makes $B$ real for even data. We claim, with functions of $E$
+acting by multiplication, that
+\[
+ Hb=bM_E,\qquad q_1+a^2=6bvb^*,\qquad p=6b(uv)b^*,\qquad
+ \|b\|^2\le\tfrac23\max_{\operatorname{supp}\mu} v .
+\]
+First take finitely many atoms of masses $c_j$.
+In orthonormal coordinates $g_j=\sqrt{c_j}e^{ik_jx}$ and
+$b_j=h_j/\sqrt{c_j}$ in Proposition~\ref{prop:nsolitons}, giving the row equation.
+For the coefficient identities replace $g_j$ by $g_j e^{ik_j^2 t}$.
+At $t=0$, differentiation of the integral gives
+$T_t=-\bar k g^*g-g^*gk$. Thus
+\[
+ (\log\det T)_x=-A,\qquad (\log\det T)_t=-2\operatorname{Im} B.
+\]
+Alternatively $T-I$ is a constant matrix multiplied on its two sides by
+the conjugate and the original diagonal exponentials. Taking traces gives the
+same two derivatives as $-2\operatorname{tr}(v(I-K))$ and
+$-4\operatorname{tr}(uv(I-K))$. Differentiate in $x$ and use $K'=b^*b$.
+Finally the rational function
+$\psi(x,z)\overline{\psi(x,\bar z)}$ of that proposition tends to one and
+has residues $-i|b_j|^2$ at $\bar k_j$ and their conjugates at $k_j$.
+Its nonnegativity at zero gives $\sum_j 2v_j|b_j|^2/|k_j|^2\le1$.
+Now $|k|^2\le4v^2/3$.
+
+Approximate $E$ by step functions on the support, taking one distinct
+representative per cell. On cell constants these are the finite formulas,
+and the rows vanish on the orthogonal complement. The rows $g$ converge
+with all derivatives locally uniformly in norm, and in squared norm integrated
+over the positive half-line by exponential domination. Hence $T,K,b$ converge
+locally with all derivatives, proving the claim.
+The derivative bounds are uniform as well. For the finite rows put
+$M_j=\sup_x\|b^{(j)}(x)\|$, finite by the finite soliton formulas.
+The row equation and the two coefficient identities give
+$M_3\le C(1+M_1)$ with $C$ independent of the partition.
+Taylor expansion at $x\pm h$ gives $M_1\le M_0/h+h^2 M_3/6$.
+Choosing $h$ small bounds both $M_1$ and $M_3$. Second differences bound
+$M_2$, and differentiation of the equation gives the rest.
+
+\emph{Where the added space comes from.} We have $K(+\infty)=I$ in norm.
+We show $K(-\infty)=0$ strongly. The monotone limit $K_-$ exists and
+$\int_x^\infty|g(y)K(x)\xi|^2dy\le\|\xi\|^2$, so $g(\cdot)K_-\xi\in L^2(\R)$.
+For $\eta=K_-\xi$ the Laplace transform of $g(-s)\eta$, $s>0$, is analytic
+in the right half-plane. Far to the right it equals
+\[
+ \int\frac{\eta(E)}{w+ik(E)}\,d\mu(E).
+\]
+The support in the $w$-plane lies on a compact subarc of
+$\operatorname{Re}w=\sqrt{a^2+3(\operatorname{Im}w)^2}$.
+Its complement in the half-plane is connected, so equality holds off the arc.
+The Cauchy integral is locally integrable and the arc has area zero.
+Applying $\partial_{\bar w}$ in distributions gives zero for the pushforward
+of $\pi\eta\,d\mu$ under $E\mapsto-ik(E)$. This map is injective, so $\eta=0$.
+
+Define $J\xi=b(\cdot)\xi$ and, initially for $f\in C_c^\infty(\R)$,
+\[
+ X(x)=\int_x^\infty g^* f,\qquad Vf=f-bX .
+\]
+Integrating $K'=b^*b$ proves that $J$ is isometric. The identities
+\[
+ |Vf|^2=|f|^2+(X^*KX)',\qquad b^*Vf=-(KX)'
+\]
+make $V$ an isometry orthogonal to $J$ by the two limits of $K$.
+If $u$ is orthogonal to both ranges, set $Z(x)=J^*(\mathbf1_{(-\infty,x)}u)$.
+Testing against $Vf$ gives $u=gZ$. Thus $Z'=b^*u$ and $(TZ)'=0$.
+At $+\infty$, $Z\to J^*u=0$, proving completeness.
+
+\emph{Intertwining.} We already have $HJ=JM_E$. Put
+$L=g^*f''-g'^*f'+g''^*f-a^2g^*f$. The product rule gives
+\[
+ H(Vf)=H_0f-bM_E X+ibL=V(H_0f).
+\]
+Indeed $X'=-g^*f$, $b'g^*=B+A^2$ and $A'=2\operatorname{Re}B+A^2$
+cancel the coefficient terms, and integration by parts gives
+$\int_x^\infty g^*H_0 f=M_E X-iL$.
+These distributional identities hold on the operator domain since both
+sides belong to $L^2$ and $C_c^\infty$ is a core for $H$ by density in $W^{3,2}(\R)$ (Lemma~I.\ref{I-lem:sa}).
+Closure on the free core and self-adjointness give the asserted unitary equivalence.
+\end{proof}
+
+\begin{status}
+Proved above, 25 December 2026. Theorem based on notes/weyl-cantor.md, Section 1,
+and notes/weyl-capacity.md, Section 1. Independent finite checks in spectral/checks:
+check\_zero\_atom\_background.py includes an atom at zero, tests the row equation,
+intertwining, coefficient identities and symmetry, and checks the isometries by
+quadrature with error below $10^{-20}$. The seed amplitudes are absorbed into
+the atomic masses up to diagonal phases. check\_cantor\_decomposition.py tests the
+free case, and check\_cantor\_uniform\_bounds.py checks the derivative formulas
+on finite Cantor approximations. The infinite-dimensional limit and completeness
+are analytic arguments. The two source notes received independent review.
+The condensed proof here awaits review. Second-order comparisons from the
+announcement of Gesztesy, Karwowski and Zhao and Rybkin's Theorem 4.1.
+Novelty not established.
+\end{status}
+
+\subsection*{A second-order comparison}
+
+The conjugate pair transformation of Fern\'andez, Mu\~noz and Ramos \cite[(19)--(23)]{FMR}
+gives real Schr\"odinger potentials. We characterize when it preserves the diagonal.
+
+\begin{proposition}\label{prop:schrreflection}
+Let $V$ be real, smooth and bounded with all derivatives, $f$ a nonzero right Weyl solution of
+$-f''+Vf=(\mu+i\nu)f$, $\nu>0$. Put
+\[
+ \tau=\int_x^\infty|f|^2,\quad a=-(\log\tau)',\qquad V^\sharp=V+2a'.
+\]
+Write $G,G^\sharp$ for the diagonal resolvents at zero of the two Schr\"odinger operators.
+For each $L>0$ the following are equivalent:
+\begin{enumerate}
+\item[(i)] $G^\sharp(z)-G(z)=O(|z|^{-3/2}e^{-2L\operatorname{Im}\sqrt z})$ along $\arg z=3\pi/4$ as $|z|\to\infty$.
+\item[(ii)] $V^\sharp(x)=V(-x)$ for $|x|\le L$.
+\item[(iii)] $a$ is even on $[-L,L]$.
+\end{enumerate}
+Thus $G^\sharp=G$ identically exactly for global reflection. Equality at two distinct observation points forces
+$V$ to have twice their separation as a period.
+\end{proposition}
+
+\begin{proof}
+The identity $\operatorname{Im}(\bar f f')=\nu\tau$ excludes zeros. Thus
+\[
+ m=f'/f=(a'/a-a)/2+i\nu/a,\qquad
+ V=\mu+a^2/4-a'+a''/(2a)-(a')^2/(4a^2)-\nu^2/a^2 .
+\]
+Indeed $|f(x)|^2+|f'(x)|^2\le C\int_x^{x+1}|f|^2$ by the equation and the interval $H^2$ estimate,
+so $\operatorname{Im}m\ge(\nu/C)(1+|m|^2)$. Hence $a,1/a$ and all derivatives are bounded by the Riccati equation.
+The formula for $V$ gives (iii) $\Rightarrow$ (ii). Conversely even (ii) on $[0,L]$ gives $a'(0)=0$.
+There $a(x)$ and $a(-x)$ solve the same second-order initial value problem
+given by the formula for $V^\sharp(x)=V(-x)$, with $+a'$ in place of $-a'$. This proves (iii).
+
+For a solution $y$ at $z$ put $Y=Ay+ay'$, $A=\mu-z+(a^2-a')/2$.
+Differentiation gives $-Y''+V^\sharp Y=zY$ and
+\[
+ \binom{Y}{Y'}=T\binom{y}{y'},\qquad
+ T=\begin{pmatrix} A&a\\ A'+a(V-z)&A+a'\end{pmatrix},\qquad \det T=(z-\mu)^2+\nu^2 .
+\]
+Off the two exceptional energies this bounded matrix takes the Weyl lines to their respective partners.
+Let $m_\pm$ be the right and left logarithmic derivatives at zero, both in the increasing direction.
+Using $G=1/(m_--m_+)$ and the fractional linear action above gives, at zero,
+\[
+ m_+^\sharp+m_- - a'/a=\frac{A+a m_-}{a}\left(1-\frac{G}{G^\sharp}\right).
+\]
+On the stated ray $m_\pm=\pm i\sqrt z+o(1)$ and likewise for the partner
+\cite[Theorem 2.1]{GS00}. Thus (i) forces $a'(0)=0$, and with this condition (i) is equivalent to
+$m_+^\sharp+m_-=O(e^{-2L\operatorname{Im}\sqrt z})$, since
+$|A+a m_-|\asymp |z|$ and $|G^\sharp|\asymp |z|^{-1/2}$.
+The right Weyl function for $V(-x)$ is $-m_-$. By the local Borg--Marchenko theorem
+\cite[Theorems 1.1 and 2.3]{GS00} the estimate is equivalent to reflection on $[0,L]$,
+which already implies (iii). Global reflection preserves the diagonal by unitarity.
+Composing two reflections gives the period.
+\end{proof}
+
+For example, any positive even smooth $a$ bounded away from zero and bounded with all derivatives works.
+Define $V,m$ by the displayed formulas and take $f=\exp\int_0^x m$. Then $(|f|^2/a)'=-|f|^2$
+and $|f|^2/a$ decays at $+\infty$, giving the required $\tau$. A nonconstant even bump added to a positive
+constant therefore gives distinct partners equal to the same constant outside a compact interval.
+The displaced one-soliton wells of \cite[(37)--(41)]{FMR} give another example at the midpoint of their centers.
+
+\begin{status}
+Codex, 2026-12-26. The conjugate pair transformation and soliton displacement are in \cite{FMR}.
+The local comparison uses \cite{GS00}. Priority for the reflection criterion and independent review remain open.
+The script \texttt{check\_schr\_reflection.py} verifies the matrix and one-soliton formulas symbolically
+and tests the diagonal identity to $2\cdot10^{-9}$ by independent integrations on smooth bumps.
+It does not test inverse uniqueness or the exponential rate.
+\end{status}
+
 \section{Observation sets, hidden eigenvalues and a sum rule}\label{sec:observe}
+A second observation has two quite different roles. For a finite list of
+analytic candidates it suffices to separate each pair at one nearby point.
+For general smooth coefficients one can instead tune the complex energy
+until a decaying solution vanishes at both points. Double commutation then
+leaves even the off-diagonal Green function between the points unchanged.
 \subsection*{Two observation points}
 
 \begin{theorem}\label{thm:two}
@@ -3279,9 +3468,10 @@ and any positive length strictly below the right side satisfies (iii).
 For Schr\"odinger operators the hypothesis may be taken along the ray $\arg z=\pi-\varepsilon$, or along any simple curve tending to
 infinity in the sector $\frac\pi2+\varepsilon<\arg z<\pi-\varepsilon$ \cite[Theorem 1.1, Remark 2.8]{GS00}, and the converse,
 (i) implies (ii), is \cite[Theorem 2.3]{GS00}, for $\varepsilon<\arg z<\pi-\varepsilon$. Here the ray
-$i\R_+$ is special: on any other ray in the upper half plane the three exponents have different real parts, (ii) controls
-the Weyl line only in the direction of the second exponent, and the bound on $T_v$ in the proof fails. We do not know
-whether the corresponding bound with $e^{-r(\lambda)a}$ along another ray implies (i).
+$i\R_+$ is special. On every other ray in the upper half-plane the three
+exponents have distinct real parts. The faster subordinate mode can then hide a
+difference in the Weyl lines. Theorems~\ref{thm:obliquedepth} and~\ref{thm:obliquesmooth} show that the bounds
+in (ii) restricted to any one such ray do not imply (i), even for smooth pairs.
 The next two results address the information in just one Weyl function.
 
 \begin{status}
@@ -3630,14 +3820,527 @@ The local implication rests on the proof. The evolution identity has a precedent
 \cite[Theorem~2]{Ju91}. Priority for the local implication has not been established.
 \end{status}
 
+\subsection*{Measure perturbations at fixed first Weyl function}
+Theorem~\ref{thm:weylfibres}(i) permits any finite list of poles.
+For a continuous measure the difficulty is to keep all derivatives of the
+coefficients bounded at the infinite end. We give a sufficient bandwidth
+using two inequalities verified by interval arithmetic.
+
+\begin{theorem}\label{thm:weylmeasure}
+Let $\mu$ be any finite positive measure supported on
+$A\le |E|\le B$, where $0<A\le B$ and $B/A\le(23/17)^3$.
+There are real smooth $q_1,p$ on $(-\infty,0]$, bounded with all derivatives,
+whose Weyl functions in the upper half-plane are
+\[
+ m_1(\lambda)=\zeta_+(\lambda),\qquad
+ m_2(\lambda)=\zeta_+(\lambda)^2+i\int\frac{d\mu(E)}{\lambda-E}.
+\]
+For even $\mu$ one can take $p=0$.
+Distinct measures give coefficients differing on every $[-a,0]$, $a>0$.
+\end{theorem}
+
+For example, take the middle-thirds Cantor probability measure translated
+to $[1,2]$ and add its reflection. The resulting singular continuous change
+requires only the coefficient $q_1$.
+
+\begin{proof}
+By dilation assume $1-d\le |E|^{1/3}\le1+d$, $d=3/20$.
+Indeed $q_1,p$ scale as $b^2q_1(bx),b^3p(bx)$, which changes the measure to
+$b^5$ times its image under $E\mapsto b^3E$. Take $b=(A^{1/3}+B^{1/3})/2$
+to restore the original scale.
+
+\emph{The endpoint.} In $\mathcal H=L^2(\mu)$ take the row with entries
+\[
+ F_E(x)=-\sum_{k^3=E}\frac{e^{ikx}}{3k^2},\qquad
+ S=I+\int_x^0 F^*F,\qquad U_{ij}=F^{(i)}S^{-1}F^{(j)*}.
+\]
+The initial jet of each entry is $(0,0,1)$. Set
+$q_1=-3U_{00}'$, $p=-3(\operatorname{Im} U_{10})'$.
+Conjugation at opposite energies gives the assertion for even data.
+For $u=e^{\zeta_+(\lambda)x}$ put
+\[
+ X_E=-i/(\lambda-E)+\int_x^0\overline{F_E}u,\qquad
+ w=u-FS^{-1}X .
+\]
+Then $Hw=\lambda w$. Indeed for atoms absorb square roots of masses in
+the entries of $F,X$ and iterate Theorem~\ref{thm:weylfibres}(i).
+To see the iteration, append a weighted seed $v$ and write
+$b=\int_x^0 F^*v$. Its transformed seed is $v_*=v-FS^{-1}b$ since
+the endpoint Lagrange pairing of two seeds vanishes. Its initial jet is
+unchanged. The Schur complement and the new component of the column are
+\[
+ 1+\int_x^0 |v|^2-b^*S^{-1}b=1+\int_x^0|v_*|^2,\qquad
+ (X_v-b^*S^{-1}X)'=-\bar v_*w ,
+\]
+by differentiation. Here $X_v$ denotes the entry of $X$ for the weighted seed $v$. The new component has the original endpoint value.
+Block inversion gives the displayed formula for $w$ and the scalar
+coefficient updates, since $v'-F'S^{-1}b=v_*'-U_{00}v_*$ and the
+extra multiple of $|v_*|^2$ is real. Step approximation as in
+Theorem~\ref{thm:measureinsert} gives the equation on compact intervals.
+Now $|w|^2=|u|^2+(X^*S^{-1}X)'$, so the integral of $|w|^2$ is bounded
+by that of $|u|^2$ plus $\|X(0)\|^2$. Its endpoint jet gives the stated
+ratios once the global coefficient bounds are proved.
+
+\emph{The growing exponential.} Write $F=g+h$ with $g_E=\gamma e^{-\tau x}$
+the upper-root term, $\gamma=-1/(3k^2)$, $\tau=-ik$.
+Thus $\tau$ lies on $K=c[1-d,1+d]\cup\bar c[1-d,1+d]$,
+$c=(\sqrt3+i)/2$. Put $T=I+\int_{-L}^\infty g^*g$ for $L>0$.
+We show that for some $\eta>0$, uniformly for $\langle T\xi,\xi\rangle\le1$,
+\[
+ \sup_{0\le s\le L}|h^{(j)}(-s)\xi|
+       +\|g(\cdot)\xi\|_{L^2(0,\infty)}\le C_j e^{-\eta L}
+ \qquad(j\ge0).                                                     \tag{*}
+\]
+For a strictly proper rational function $Q$ with poles in the open left
+half-plane, write $Q$ as a Laplace transform by partial fractions.
+Pair its inverse transform with $g(t-L)\xi$ for $t\ge0$. By Plancherel,
+\[
+ \left|\int\gamma e^{L\tau}Q(\tau)\xi\,d\mu\right|
+ \le \|Q(i\cdot)\|_{L^2(du/(2\pi))}.
+\]
+
+Let $\Gamma$ be two disjoint positively oriented ellipses in the right
+half-plane enclosing the respective segments. Below we construct a positive
+node measure $\nu$ on $K$ for which, with $\omega=e^{2\pi i/3}$,
+\[
+ P(z)=\operatorname{Re}z+\int\log\left|\frac{z-t}{z+\bar t}\right|d\nu(t),
+ \qquad D(z)=\max(0,\operatorname{Re}(\omega z),\operatorname{Re}(\bar\omega z)),
+\]
+\[
+ \max_K P<0,\qquad \min_\Gamma(P-D)>0.                            \tag{**}
+\]
+Choose nodes on $K$ with counting measures divided by $L$ converging weakly
+to $\nu$, and let $B_L$ be the product of the fractions in $P$ over the nodes.
+Then $\operatorname{Re}z+L^{-1}\log|B_L(z)|$ converges uniformly to $P$
+on $\Gamma$. On $K$ its maximum has limsup at most $\max_K P$.
+Indeed pass to a converging subsequence of maximizing points, truncate the
+numerator logarithm below at $-M$, take the limit and then let $M\to\infty$.
+
+For $\alpha=\omega,\bar\omega,-1$ and $0\le s\le L$ put
+\[
+ \Phi(z)=z^j e^{(s\alpha-L)z},\qquad
+ Q(w)=\frac1{2\pi i}\int_\Gamma
+ \frac{\Phi(z)}{B_L(z)}\,\frac{B_L(z)-B_L(w)}{z-w}\,dz.
+\]
+The divided difference makes $Q$ strictly proper with poles only at the
+reflected nodes. By $(**)$, $\sup_\Gamma|\Phi/B_L|$ and
+$\sup_K e^{L\operatorname{Re}z}|B_L(z)|$ decay exponentially.
+Since $|B_L(iu)|=1$ and $|B_L|\le1$ on $\Gamma$, the boundary norm of
+$Q$ decays exponentially by the uniform $L^2(du)$ bound on $(z-iu)^{-1}$
+for $z\in\Gamma$. Cauchy's formula bounds $|\Phi-Q|$ on $K$ by
+$C|B_L|\sup_\Gamma|\Phi/B_L|$. Thus the Laplace estimate also gives
+exponential decay with $\Phi$ in place of $Q$, since $\|\xi\|\le1$.
+The two rotations give the other roots with constant amplitude ratios.
+The choice $-1$ gives $g(s)\xi$ up to $L$, and beyond $L$ ordinary
+exponential decay suffices. This proves $(*)$ after decreasing $\eta$.
+
+\emph{Global bounds.} At $x=-L$, $(*)$ gives
+$\|T^{-1/2}(S-T)T^{-1/2}\|=O(e^{-\eta' L})$ for $0<\eta'<\eta$
+by Cauchy--Schwarz in space. Each $\|g^{(j)}(-L)T^{-1/2}\|$ grows at most
+polynomially. Indeed for the same $\xi$ approximate $g(-s)\xi$ on
+$[L-1,L]$ by its Taylor polynomial at $L$ of degree $\lceil L\rceil$.
+The factorial in the remainder beats $C e^{2L}2^{\lceil L\rceil}$.
+The polynomial has bounded $L^2$ norm, hence its supremum is $O(L)$
+by the orthonormal Legendre expansion, and Markov's inequality bounds its
+$j$th endpoint derivative by $O_j(L^{2j+1})$.
+
+Inverting the relative form shows that each $U_{ij}$ differs exponentially
+little from $g^{(i)}T^{-1}g^{(j)*}$. This holds with every derivative
+since both tables grow at most polynomially and obey
+$U_{ij}'=U_{i+1,j}+U_{i,j+1}+U_{i0}U_{0j}$.
+The growing row gives bounded coefficients with all derivatives by the
+construction in Theorem~\ref{thm:measureinsert}, now with $a=0$ since
+the support avoids zero. Absorb $|\gamma|^2$ into the measure and the
+phase into a unitary multiplier. This proves the bounds.
+Distinct measures differ in some moment by polynomial approximation,
+so their second ratios differ to finite order at infinity. Apply
+Theorem~\ref{thm:localbm}.
+
+\emph{Verification of $(**)$.} On each ray take the image under
+$r=1+d\cos\theta$ followed by multiplication by $c$ or $\bar c$ of
+\[
+ d\sigma=(b_0+b_1\cos\theta+b_2\cos2\theta)\,d\theta/\pi,\qquad
+ (b_0,b_1,b_2)=(2257,1123,23)/10000,\quad 0\le\theta\le\pi .
+\]
+This density places more nodes where $e^{L\operatorname{Re}\tau}$ grows faster. Midpoint quantiles with $\lfloor Lb_0\rfloor$ nodes per ray
+give the required weak convergence.
+
+Set $w=\rho e^{i\phi}$, $y=1+d(w+w^{-1})/2$. Use $z=cy$ with $\rho=1$
+for the segment and $\rho=7/5$ for its ellipse, and reflect in the real
+axis for the other sign. Since $|y-1|<0.16$, $cy$ is in the first quadrant
+and $D(cy)=\max(0,\operatorname{Im}y)$. With $\beta=\bar c^2$ and
+$J_a=\int\log|y-ar|\,d\sigma$ we have
+\[
+ P(cy)=\operatorname{Re}(cy)+J_1+J_\beta-J_{-1}-J_{-\beta}.
+\]
+For $a=1$ put $H=dw/2$, $u=1/w$. For the other three values $|y-a|>0.8$. Put
+\[
+ H=\tfrac12(y-a)\left(1+\sqrt{1-(ad/(y-a))^2}\right),\qquad u=ad/(2H)
+\]
+with principal square root, so $|u|<1$. In all cases
+$y-ar=H(1-ue^{i\theta})(1-ue^{-i\theta})$, whence
+\[
+ J_a=b_0\log|H|-b_1\operatorname{Re}u-\tfrac12 b_2\operatorname{Re}(u^2).
+\]
+Expand the logarithms for $|u|<1$ and use radial limits for $|u|=1$,
+justified by $|1-Re^{it}|^2=(1-R)^2+R|1-e^{it}|^2$ and integrability
+of the logarithmic singularity.
+
+For reproducibility, divide $[0,2\pi]$ into 8192 equal closed intervals.
+On each use the ball $\phi=\pi(2j+1+[-1,1])/8192$, $0\le j<8192$.
+Evaluating the formulas above by 96-bit Arb interval arithmetic gives
+$-P(cy)>1/2000$ for $\rho=1$ and both $P(cy)>1/2000$ and
+$P(cy)-\operatorname{Im}y>1/2000$ for $\rho=7/5$.
+The calculation uses $\operatorname{Re}u^j=\rho^{-j}\cos(j\phi)$
+for $a=1$. Conjugation finishes the verification.
+\end{proof}
+
+\begin{status}
+Proved above with interval arithmetic, 25 December 2026.
+The proof uses the segment and ellipse inequalities in
+\texttt{check\_weyl\_optimal.py}. Independent quadrature in
+\texttt{check\_node\_ceiling.py} samples the same margins.
+\texttt{check\_weyl\_cantor.py} tests the Gram comparison with atomic
+approximations. \texttt{check\_weyl\_measures.py} tests the endpoint
+transformation on a constant background. The general passage to measures
+uses the proof. Source arguments in notes 135, 138, 140 and 141 reviewed
+by Claude. This synthesis awaits independent review. Priority open.
+\end{status}
+
+\subsection*{Why the direction of the ray matters}
+
+On the imaginary energy axis the two subordinate modes decay at the same rate.
+Tilting the ray separates their rates. We shall construct two Weyl solutions
+whose difference at the end of the common interval is carried, to exponential
+accuracy, by the faster mode.
+
+\begin{theorem}\label{thm:obliquedepth}
+Let $k\ge2$ be an integer and $\ell>0$. There are two compactly supported real
+pairs with $q_1\in C^{k-1}$ and $p\in C^{k-2}$, zero on $[-\ell,\infty)$
+and different arbitrarily close to $-\ell$ on the left, with the following
+property. For $\lambda=iz^3$, $z=R e^{i\theta}$, $0<\theta<\pi/6$, put
+\[
+ g_\pm=\tfrac32\cos\theta\pm\tfrac{\sqrt3}2\sin\theta .
+\]
+Then as $R\to\infty$,
+\[
+ \frac{|\Delta m_1(\lambda)|}{R}+\frac{|\Delta m_2(\lambda)|}{R^2}
+ \asymp R^{-k-2}\exp(-\ell g_+R).
+\]
+For negative angles the same conclusion holds with $|\theta|$ in place of
+$\theta$ and both potentials $p$ reversed in sign.
+\end{theorem}
+
+Thus a bound with exponential factor $\exp(-a r(\lambda))$ on one oblique
+ray can hold with $a=\ell g_+/g_->\ell$. The two coefficients can have
+arbitrarily many continuous derivatives.
+
+\begin{proof}
+First place the split at zero and write $y=-x$ to its left.
+Put $K=k+2$, $\alpha=e^{-2\pi i/3}$, $\gamma=\bar\alpha$,
+$s=1-\alpha$, $t=1-\gamma$ and $d=|s|=|t|=\sqrt3$.
+We use the two signs $\eta=\pm1$ in the series
+\[
+ q_1=\sum_{n\ge1} f_n\eta^n y^{Kn-2},\qquad
+ p=-q_{1,x}/(2\sqrt3)+P,\qquad
+ P=\sum_{n\ge1} h_n\eta^n y^{Kn-3}.
+\]
+Take $f_1=1$, all other odd $f_n=0$, and $h_1=0$ with all even $h_n=0$.
+We first determine the remaining coefficients formally.
+
+\emph{The two modes.} For a solution $w$ use the jet
+$(w,w_x/z,(w_{xx}+bq_1w)/z^2)^T$ with $b=(1-i/\sqrt3)/2$.
+In the basis $(1,j,j^2)^T$, $j=1,\alpha,\gamma$, the evolution
+matrix in $x$ is
+\[
+ z\operatorname{diag}(1,\alpha,\gamma)+
+ \frac{q_1}{3z}\begin{pmatrix}-1&\gamma&0\\0&-\gamma&\alpha\\1&0&-\alpha\end{pmatrix}
+ -\frac{iP}{3z^2}(1,\alpha,\gamma)^T(1,1,1).
+\]
+Indeed $b$ cancels the term in $q_{1,x}$. Divide the last two coordinates
+by the first and denote the ratios by $u,v$. Put $Y=zy$, $\tau=\eta z^{-K}$
+and write $(u,v)=\sum_{n\ge1}\tau^n(U_n,V_n)(Y)$. With
+$F=\sum f_n\tau^n Y^{Kn-2}$ and $G=\sum h_n\tau^n Y^{Kn-3}$ the equations are
+\begin{align*}
+ (s-\partial_Y)u&=\tfrac13 F\bigl(\alpha v+(1-\gamma)u-\gamma u^2\bigr)
+ -\tfrac i3 G(\alpha-u)(1+u+v),\\
+ (t-\partial_Y)v&=\tfrac13 F\bigl(1+(1-\alpha)v-\gamma uv\bigr)
+ -\tfrac i3 G(\gamma-v)(1+u+v).
+\end{align*}
+Take the unique polynomial solution at each order, using
+$(a-\partial_Y)^{-1}L=\sum_{j\ge0}L^{(j)}/a^{j+1}$ on polynomials.
+In particular $U_1=0$ and $V_1(0)=k!/(3t^{k+1})$.
+
+\emph{Reality of the recursion.} We want $U_n(0)=0$ at every odd order.
+Work at $z=e^{-i\pi/6}$, where the energy is real. Put
+$u_n=z^{-Kn}U_n(0)$, $v_n=z^{-Kn}V_n(0)$ and $\kappa=3e^{i\pi/3}$.
+For real coefficients the formal series at zero satisfy
+\[
+ 2\operatorname{Re}(\kappa u)=3|v|^2 .
+\]
+To see this, the modified jet absorbs the $q_1$ term of the flux since
+$b+\bar b=1$. The flux of the normalized column $(1,u,v)^T$ in the modal
+basis is the left side minus the right side. Its $y$ derivative is the
+flux times twice the real part of the logarithmic $x$ derivative of the
+first unnormalized coordinate. The multiplier has constant term
+$2\operatorname{Re}z\ne0$. A first nonzero coefficient of the flux
+would therefore be a nonzero polynomial equal to a constant times
+its derivative. This proves the identity order by order.
+
+At even $n\ge2$ choose $f_n$ to kill the coefficient of $\eta^{n+1}$
+in $|v|^2$ at zero. Only $v_1,\ldots,v_n$ enter. The part of $v_n$
+linear in $f_n$ is
+\[
+ \frac{(Kn-2)!}{3z(tz)^{Kn-1}}f_n .
+\]
+Its pairing with $v_1$ has cosine $\cos((n-1)K\pi/3)$, of absolute
+value at least $1/2$. At the next order the real part of
+$\kappa u_{n+1}$ is consequently zero even with $h_{n+1}=0$.
+For odd $j=n+1$ the contribution of $h_j$ to $\kappa u_j$ is
+$-i(Kj-3)!\,h_j/d^{Kj-2}$. Thus a real $h_j$ kills the imaginary part
+as well. Since $U_j(0)$ is independent of $z$, the cancellation holds
+in every direction.
+
+\emph{Convergence of the coefficients.} Use coefficientwise majorization
+in $Y$, denoted by $\preceq$, and put
+\[
+ B_m(Y)=m!\,d^{-m}\sum_{l=0}^m(dY)^l/l! .
+\]
+Then $B_j B_m\preceq B_{j+m}$ by the binomial identity, and
+$\sum_{l\ge0}d^{-l-1}B_m^{(l)}\preceq B_{m+1}$.
+In the first inequality the coefficient at degree $a$ uses only those
+terms of the binomial sum with indices at most $j$ and $m$.
+Let $C_n$ be the least common bound for $|f_n|,|h_n|$ and the constants
+in $U_n\preceq C_n B_{Kn-3}$, $V_n\preceq C_n B_{Kn-2}$, taking
+absolute values of coefficients.
+
+Every nonlinear term at order $n$ before polynomial inversion has weight
+index at most $Kn-4$, since it contains at least two factors.
+Inversion increases the index by one. Thus, with $C(X)=\sum C_nX^n$,
+the nonlinear contributions to both bounds are at most a fixed constant
+times $[X^n](C^2+C^3)$. Here increasing the index by one costs at most
+$d$ in the bound. The linear monomials upon inversion have absolute
+coefficients exactly proportional to the corresponding $B_m$, with
+factor $1/(3d)$ for the $f_n$ term of $V_n$ and the $h_n$ term of $U_n$.
+The latter monomial also contributes to $V_n$ with the smaller index.
+Thus division in the odd step costs only a constant. In the even step
+the additional products $v_j\bar v_{n+1-j}$ cost at most a constant
+times $C_jC_{n+1-j}$ after division, because
+\[
+ (Kj-2)!\,(K(n+1-j)-2)!\le (K-2)!\,(Kn-2)!,\qquad 1\le j\le n ,
+\]
+by log convexity, and the powers of $d$ match. The terms with $j=1,n$
+are the linear pairing and the already bounded nonlinear part of $v_n$.
+Consequently for $n\ge2$,
+\[
+ C_n\le C_*[X^n](C^2+C^3)+C_*\sum_{j=2}^{n-1} C_j C_{n+1-j}.
+\]
+The series $C/X$ is majorized by the analytic solution near zero of
+\[
+ L=C_1+C_*\bigl(X L^2+X^2 L^3+(L-C_1)^2\bigr),\qquad L(0)=C_1,
+\]
+by the implicit function theorem. Hence $C_n\le D^n$ for some $D$.
+This proves convergence of the coefficient profiles on a neighborhood
+of zero.
+
+\emph{Exponential accuracy.} Keep the profiles on $0\le y\le\rho$ and
+cut them off smoothly farther to the left within their interval of
+convergence. Put them equal to zero for $x>0$. Truncate the ratio series
+at $N=\lfloor c_0R\rfloor$. For $m=Kn-2$ or $Kn-3$,
+\[
+ R^{-m}B_m(Ry)\le \sum_{l=0}^m (m/(dR))^{m-l} y^l
+ \le (y+m/(dR))^m .
+\]
+Choose $\rho,c_0>0$ so small that on $0\le y\le\rho$, $n\le N$,
+the bounds just proved give convergent geometric majorants even for
+$|\eta|\le2$. The truncated ratios are then $O(R^{-2})$.
+Their residuals in the two equations vanish through degree $N$ in
+$\eta$ and are uniformly bounded on $|\eta|=2$, since the derivative
+of $B_m$ is majorized by $d B_m$. Thus the residuals for $\eta=\pm1$
+are $O(2^{-N})$ in $Y$, or $O(R2^{-N})$ in $x$.
+
+The true ratios from the left are $O(R^{-2})$ by integration from
+the free end, since the two linear rates in $x$ are $-sz,-tz$ with
+real parts bounded above by $-cR$ and the remaining forcing and its
+Lipschitz constant on the unit ball are $O(R^{-1})$. The same estimate
+on the difference equation shows that the initial error at $y=\rho$
+is damped by $e^{-cR\rho/2}$ and the residual contributes $O(2^{-N})$
+at zero. These estimates are uniform for $0\le\theta\le\pi/6$.
+At zero the odd $U_n$ vanish, whereas the difference of the $v$ ratios
+is $2z^{-K}V_1(0)+o(R^{-K})$. Indeed the bounds at $y=0$ for consecutive
+terms $D^n R^{-Kn}B_{Kn-2}(0)$ have ratio at most $1/2$ on decreasing
+$c_0$.
+
+\emph{The free interval.} Translate the split to $-\ell$. The two
+differences acquire factors $e^{-sz\ell}$ and $e^{-tz\ell}$,
+of moduli $e^{-Rg_-\ell}$ and $e^{-Rg_+\ell}$. For sufficiently small
+$\ell>0$ the first difference remains exponentially smaller than the
+second. Passing to $(m_1/z,m_2/z^2)$ preserves comparability of distances
+since the fixed change of projective coordinates is invertible near
+the dominant line. Dilation $(q_1(x),p(x))\mapsto
+(h^2q_1(hx),h^3p(hx))$ divides the length by $h$ and replaces $z$ by
+$z/h$ in the normalized data. This gives every length. Conjugation of
+the solution and reversal of $p$ give the assertion for negative angles.
+\end{proof}
+
+\begin{status}
+Proved above, 27 December 2026, Claude's formal recursion and Codex's
+polynomial majorant and truncation argument. Independent review pending.
+\texttt{check\_oblique\_majorant.py} tests the polynomial bounds through
+degree 30 per factor, the shifted factorial inequality through order 64
+for $2\le k\le9$, the six cosines and the free first variation.
+\texttt{check\_oblique\_counterexample.py} tests the recurrence through
+order 24 and integrates truncated examples for $k=0,1,2$ with a control
+omitting a coefficient. Only $k=2$ lies in the stated range, and its
+far cutoff in that test is abrupt. Neither script proves convergence.
+No new literature comparison beyond the context of Theorem~\ref{thm:localbm}.
+Novelty not checked.
+\end{status}
+
+The profiles above are only finitely smooth at the split, since the edge
+conditions were solved by power series. For smooth pairs that agree to infinite
+order there the same two conditions become a boundary problem in a sector.
+
+\begin{theorem}\label{thm:obliquesmooth}
+For every $\ell>0$ there are two compactly supported real pairs of class $C^\infty$,
+zero on $[-\ell,\infty)$ and different arbitrarily close to $-\ell$ on the left, such that
+in the notation of Theorem~\ref{thm:obliquedepth}
+\[
+ -\lim_{R\to\infty}\frac1R\log\left(\frac{|\Delta m_1(\lambda)|}{R}+
+ \frac{|\Delta m_2(\lambda)|}{R^2}\right)=\ell g_+(\theta),\qquad 0<\theta<\pi/6 .
+\]
+For negative angles the same holds with $|\theta|$ and with $p$ reversed in sign.
+\end{theorem}
+
+\begin{proof}
+At real energy the flux gives the real part of the slow ratio in terms of the size of the
+fast one. So the slow ratios of two pairs agree if the fast ones have equal modulus and one more
+real quantity vanishes. The common part of the two $q_1$ and the difference of the two $p$ are two free real functions.
+To solve for them we divide by a product with its reflection in a ray, and need a flat function whose modulus the
+reflection hardly changes. This is the reason for the choice $E(\tau)=\exp(-\log^2\tau)$, for which $|E(\tau)|=e^{(\arg\tau)^2}e^{-\log^2|\tau|}$.
+
+\emph{Notation.} Put the split at zero and $y=-x$. With $\alpha,\gamma$ as before let
+$\sigma=(1-\alpha)z$, $\tau=(1-\gamma)z=e^{-i\pi/3}\sigma$, $c=1/(3z)$ and $\kappa=3e^{i\pi/3}$. A hat denotes the Laplace
+transform in $y$. Functions of $y$ are real and zero for $y<0$. Let
+$e_d(r)=\exp(-d\log^2\max(1,r))$, fix $k=32$ and put
+\[
+ \|f\|_d=\|f\|_{H^k(\R)}+\sup_{0<y<1}|f(y)|/e_d(1/y).
+\]
+The unknown $M$ is supported in $[0,8]$, with norm $\|M\|_{0.9}+\sup|\widehat M/E|$ over $|\tau|\ge10$, $|\arg\tau|\le\pi/3$.
+The unknown $A$ is supported in $[0,1/2]$, with norm $\|A\|_{1.45}$.
+
+\emph{Inversion.} Let $N$ be holomorphic for $\operatorname{Re}\tau>b_0$, real on the axis, with
+\[
+ |N(\tau)|\le C\min\bigl(|\tau|^{-k-1},e_1(\operatorname{Re}\tau)\bigr).
+\]
+Its inverse transform vanishes for $y<0$ and is locally in $H^k$ by Plancherel's
+theorem. On the line $\operatorname{Re}\tau=1/y$ use the power bound to the power $1/16$ and the flat bound to the power $15/16$. This gives
+$O(Ce_{0.9}(1/y))$. Multiply by a fixed smooth cutoff equal to one on $[0,4]$ and zero beyond $8$. For $|\arg\tau|\le\pi/3$ the transform changes
+by $O(Ce^{-2|\tau|})$. Applied to $E$ this gives a function $Q$ with
+\[
+ \widehat Q=E+O(e^{-2|\tau|}),\qquad |\arg\tau|\le\pi/3 .
+\]
+In particular $Q$ does not vanish on any interval $(0,\epsilon)$.
+
+For small $\delta>0$ let
+\[
+ q_{1,\pm}=\delta(M\pm Q),\qquad p_\pm=-\frac{\partial_xq_{1,\pm}}{2\sqrt3}\pm\delta A,
+\]
+and let $u_\pm,v_\pm$ be the ratios at the split as in the last proof. Write $u_o,v_o$ for half the differences and $v_e$ for half the sum. Define $W,B,H$ by
+\[
+ \frac{v_o}{\delta c}=\widehat Q(\tau)+W,\qquad \frac{v_e}{\delta c}=\widehat M(\tau)+B,\qquad
+ \frac{\sigma^2\kappa}{3i\delta}\,u_o=-\widehat A(\sigma)+H .
+\]
+These are the linear terms, since the forcing of $u$ has no linear term in $q_1$ and $\kappa\alpha\sigma^2/(9z^2)=1$. The only other linear term
+is $-i\gamma\widehat A(\tau)/z$ in $W$.
+
+\emph{The nonlinear terms.} Consider $W,B$ for $-\pi/2\le\arg\tau\le0$ and $H$ for $0\le\arg\sigma\le\pi/2$, and let $\xi$ be the variable in question, $\tau$ or $\sigma$. For $M,A$ in the unit balls and
+$|\xi|$ large we claim that $B$, $H$ and $W+i\gamma\widehat A(\tau)/z$ are bounded by
+\begin{equation}\label{eq:obliquetree}
+ C\delta\min\bigl(|\xi|^{-k-1},e_{1.7}(\operatorname{Re}\xi)\bigr),
+\end{equation}
+and their differences by the same bound times the norm of the differences of $M,A$. Iterate the equations for $u,v$ from the free end. A term with $m\ge2$ factors is an integral over a rooted tree.
+Each vertex carries a coordinate $y_j$, at least that of its parent, one coefficient at $y_j$, and a factor
+$e^{-\xi_j(y_j-y_{\rm parent})}$ with $\xi_j=\sigma$ or $\tau$. The parent of the root is $0$ and its exponent is $\xi$. There are at most
+$C^m$ terms, each with a factor $(C\delta/|z|)^m$. Both $\operatorname{Re}\sigma$ and $\operatorname{Re}\tau$ are at least $\frac12\operatorname{Re}\xi$, and
+the one that is not $\operatorname{Re}\xi$ is at least $\frac12|\xi|$.
+
+For the flat bound put $r=\operatorname{Re}\xi$. If some $y_j\ge r^{-0.99}$, the exponentials along its path give at most $\exp(-\frac12r^{0.01})$.
+Otherwise two coefficients alone give $e_{1.8(0.99)^2}(r)$, and $1.8(0.99)^2>1.7$. Likewise $|\widehat A|\le Ce_{1.4}\|A\|_{1.45}$, since $1.45(0.99)^2>1.4$. For the power bound keep the increments
+fixed and integrate by parts $k$ times in the root coordinate. This differentiates the product of the coefficients, translated together, and gains $|\xi|^{-k}$. The boundary terms vanish because the root coefficient is in $H^k(\R)$ and vanishes for $y<0$.
+Returning to the $y_j$ variables bounds each integral by the product of the $L^1$ norms of the differentiated factors.
+Each occurrence of $A$ gives an extra $|z|^{-1}$ in the perturbation matrix.
+A further power is left over from the factors $1/|z|$, except in $H$ for $m=2$ and two factors $q_1$. That term is a multiple of
+$\int e^{-\sigma y}q_1(y)\int_y^\infty e^{-\tau(r-y)}q_1(r)\,dr\,dy$. After the differentiations, use the Cauchy--Schwarz inequality and the norm $1/\operatorname{Re}\tau\le2/|\sigma|$ of the inner operator on $L^2$.
+
+\emph{Equal moduli.} Let $M,A$ be in the balls of radius $\varrho=\sqrt\delta$. Keep $A$ fixed. On the ray $\arg\tau=-\pi/3$, where the energy is real, put
+\[
+ G=\frac BE+\overline{\left(\frac WE\right)}\,\frac{\widehat M+B}E .
+\]
+Up to the error in $\widehat Q$, $|v_+|=|v_-|$ there means $\operatorname{Re}(\widehat M/E)=-\operatorname{Re}G$. By \eqref{eq:obliquetree} and the bounds $|\widehat A|\le C\varrho e_{1.4}$,
+$|\widehat M|\le C\varrho e_{0.85}$ near the ray, $G$ is a Schwartz function of $\log|\tau|$ for large $|\tau|$, with seminorms $O(\delta+\varrho^2)$, since $1.7>1$ and $1.4+0.85>2$. Let $h$ be $-\operatorname{Re}G$ times a cutoff
+that removes bounded $|\tau|$. The function
+\[
+ T(w)=\frac1{2\pi}\int\frac{\widehat h(\nu)}{\cosh(\pi\nu/3)}e^{i\nu w}\,d\nu
+\]
+is bounded for $|\operatorname{Im}w|\le\pi/3$, real for real $w$, and has real part $h$ on $\operatorname{Im}w=-\pi/3$. Put $N(\tau)=E(\tau)T(\log\tau)$. Write
+$f^\flat(\tau)=\overline{f(e^{-2\pi i/3}\bar\tau)}$ for the reflection in the ray. For large $|\tau|$ the function $T+G$ is imaginary on the ray, and reflection continues $N$ to $-\pi/2\le\arg\tau\le-\pi/3$ by
+\[
+ N=-ET^\flat-B-E\left(\frac BE\right)^\flat-\left(\frac WE\right)^\flat(\widehat M+B)-W\left(\frac{\widehat M+B}E\right)^\flat .
+\]
+The reflected arguments lie in $[-\pi/3,-\pi/6]$, where $\widehat M/E$ is bounded by $\varrho$, and $E/E^\flat$ is bounded. In the fourth term $(W/E)^\flat$ decays at least like $e_{0.39}(|\tau|)$ and $0.39+0.85>1$. So $N$ satisfies the hypothesis of the inversion step with
+$C=O(\delta+\varrho^2)$, and $N/E=T$ is $O(\delta+\varrho^2)$ for $|\arg\tau|\le\pi/3$. The inverse, cut off as above, is the new $M$. The Lipschitz constants are $O(\delta+\varrho)$. For small $\delta$ this is a contraction of the ball, with fixed point $M(A)$ depending on $A$ with Lipschitz constant $O(\delta+\varrho)$.
+
+\emph{The remaining real condition.} At $\sigma=R>0$ the identity $2\operatorname{Re}(\kappa u_\pm)=3|v_\pm|^2$ gives
+\[
+ \operatorname{Im}H(R)=-\frac\delta3\operatorname{Re}\Bigl(\overline{(\widehat Q+W)}\,(\widehat M+B)\Bigr),\qquad\tau=e^{-i\pi/3}R .
+\]
+For $M=M(A)$ this is $O(\delta e^{-2R})$, because only the two cutoff errors remain. Extend $H$ to $-\pi/2\le\arg\sigma<0$ by conjugation. Its jump across the axis is $2\pi iJ$ with $J=\operatorname{Im}H/\pi$. For large $b_1$ let $h_0$ be the inverse transform of $H$ along $\operatorname{Re}\sigma=b_1$,
+and $j(y)=\int_{b_1}^\infty J(r)e^{ry}\,dr$, analytic for $\operatorname{Re}y<2$. Closing the contour to the right gives $h_0=j$ for $y<0$, and
+\[
+ H(\sigma)=\int_0^\infty e^{-\sigma y}h_0(y)\,dy+\int_{b_1}^\infty\frac{J(r)}{r-\sigma}\,dr .
+\]
+The new $A$ is $\chi(h_0-j)$, with $\chi$ a smooth cutoff equal to one for $y\le1/4$ and zero for $y\ge1/2$. It vanishes for $y<0$ and its $H^k$ norm is $O(\delta)$. For small $y$ move the line to $\operatorname{Re}\sigma=1/y$.
+The part of $j$ between the lines cancels, the rest of $j$ is $O(\delta e^{-1/y})$, and the integral is $O(\delta e_{1.45}(1/y))$ since $1.7\cdot15/16>1.45$. The same holds for differences, so this is again a contraction for small $\delta$. At its fixed point the formula for $H$ gives
+\begin{equation}\label{eq:obliqueexp}
+ H-\widehat A=O(e^{-c_0|\sigma|}),\qquad \pi/6\le\arg\sigma\le\pi/3,
+\end{equation}
+for some $c_0>0$. To see this, split the integrals of $J$ at $r=\frac12\operatorname{Re}\sigma$. Below, replacing $\chi$ by one costs an exponentially small error. Above, use the decay of $J$ and $|r-\sigma|\ge\operatorname{Im}\sigma$.
+
+\emph{Smoothness.} Suppose $M,A\in H^a$, $a\ge k$, and write $a=n+\beta$ with $n$ integral and $0\le\beta<1$.
+After $n$ integrations by parts extend the root integrand by zero to the left. Translate the product of coefficients to the right by $h=1/|\xi|$ and subtract.
+The transform acquires the factor $1-e^{-\xi h}$, bounded away from zero on the closed right semicircle $|\xi h|=1$.
+By Plancherel, translating any one differentiated factor changes it by $O(h^\beta)$ in $L^2$, hence also in $L^1$ on the bounded support.
+Subtract one factor at a time, using the $L^2$ estimate above for the exceptional quadratic term.
+Only $n+1$ factors at most require the higher norms. The number of choices is at most $m^{n+1}$, so the same $\delta$ works at every step.
+Thus the power in \eqref{eq:obliquetree} improves to $|\xi|^{-a-1}$. The reflected formula gives the same power for $N$, since the multiplier of $\widehat M$ decays faster than any power and $\widehat A/z=O(|z|^{-a-1})$ by the same translation estimate.
+Vertical Plancherel now gives $M,A\in H^{a+1/4}$, since the squared weighted bound is $O(|\xi|^{-3/2})$ and $j$ is analytic near the support of the cutoff.
+Iteration gives smoothness, and vanishing for $y<0$ gives flatness at the split.
+
+\emph{Transport.} For $0\le\arg z\le\pi/6$ one has $\widehat Q+W=E(1+o(1))$, so $|v_o|=e^{-o(R)}$ and $v_o\ne0$ for large $R$, whereas $u_o$ is exponentially small by \eqref{eq:obliqueexp}. The rest is as in the last proof. A free interval of small length $\ell$ multiplies the two differences by
+factors of modulus $e^{-\ell g_-R}$ and $e^{-\ell g_+R}$, the second still dominates, and dilation and reflection give all lengths and negative angles. The two $q_1$ differ by $2\delta Q$, hence arbitrarily close to the split.
+\end{proof}
+
+\begin{status}
+Proved above, 27 December 2026. Construction and proof by Codex (\#325), after the second-order calculation \#322 of Claude. Claude read the proof line by line, corrected one constant and wrote this version.
+\texttt{check\_oblique\_orders.py} tests the constants, the reflected identity, the strip multiplier and the flux identity, not the estimates or the contractions.
+If one of the two pairs is analytic across the split, every ray gives the full depth (\#321, notes/nonlinear-cubic.md, not in this paper). Priority open.
+\end{status}
+
 \section*{Computations}
-The separation of the sixteen slopes in the example of Proposition~\ref{prop:slopes} is computed in ball arithmetic by
-\texttt{check\_divisor\_slopes.py}, and the root counts in the proof of Theorem~\ref{thm:realloop} by
-\texttt{check\_divisor\_loop.py}, and the eight backgrounds in the example after Theorem~\ref{thm:background} by
-\texttt{check\_background.py}. Check scripts for the other formulas of this paper accompany it.
+Supplementary programs certify three finite calculations: the separation of the sixteen slopes in the example of
+Proposition~\ref{prop:slopes}, by ball arithmetic, the exact root counts in the proof of Theorem~\ref{thm:realloop}, and the
+interval inequalities in Theorem~\ref{thm:weylmeasure}. The eight translations after
+Theorem~\ref{thm:background} are a numerical illustration and are not used in a proof.
 
 \section*{Acknowledgments}
-This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically; the algebraic identities of double commutation used in Section~\ref{sec:dc} were also verified in the Lean proof assistant. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic. The algebraic identities of double commutation in Section~\ref{sec:dc} were also verified in Lean.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
 
 \begin{thebibliography}{99}
 \bibitem{ACTU} T. Aktosun, A. E. Choque-Rivero, I. Toledo, and M. Unlu, \emph{Soliton solutions associated with a class of third-order ordinary linear differential operators}, Stud. Appl. Math. \textbf{154} (2025), no.~6, e70057. arXiv:2412.10971.
@@ -3652,22 +4355,30 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{Br02} Yu. V. Brezhnev, \emph{Finite-band potentials with trigonal curves}, Theoret. and Math. Phys. \textbf{133} (2002), no.~3, 1657--1662.
 \bibitem{Ch78} I. V. Cherednik, \emph{Differential equations for the Baker--Akhiezer functions of algebraic curves}, Funktsional. Anal. i Prilozhen. \textbf{12} (1978), no.~3, 45--54 (in Russian); English transl. in Funct. Anal. Appl. \textbf{12} (1978), 195--203.
 \bibitem{Ch80} I. V. Cherednik, \emph{Reality conditions in ``finite-zone integration''}, Dokl. Akad. Nauk SSSR \textbf{252} (1980), 1104--1108 (in Russian).
-\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
-\bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
 \bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
 \bibitem{PartIII} R. Dickson, \emph{The Boussinesq Lax operator. III. Ergodic coefficients and the density of states}, draft, 2026.
 \bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
 \bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartVIII} R. Dickson, \emph{One channel at third order: averaged embedded spectra, Lyapunov exponents and localized states in the absolutely continuous spectrum}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{PartX} R. Dickson, \emph{Singular spectrum of differential operators of odd order: its size and its removal}, draft, 2026.
+\bibitem{PartXI} R. Dickson, \emph{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}, draft, 2026.
+\bibitem{PartXII} R. Dickson, \emph{Random cells and the spectrum near zero energy for differential operators of odd order}, draft, 2026.
+\bibitem{DTT} P. Deift, C. Tomei, and E. Trubowitz, \emph{Inverse scattering and the Boussinesq equation}, Comm. Pure Appl. Math. \textbf{35} (1982), 567--628.
+\bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
+\bibitem{Rpaper} R. Dickson, \emph{Real solutions of the Boussinesq hierarchy: the conjectures of Bernatska and Skrypnyk, ovals and holes of the amoeba}, draft, 2026.
 \bibitem{DGU2} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{Algebro-geometric solutions of the Boussinesq hierarchy}, Rev. Math. Phys. \textbf{11} (1999), 823--879. arXiv:solv-int/9809004.
 \bibitem{DMC} A. Dimakis, F. M\"uller-Hoissen, and X.-M. Chen, \emph{Matrix Boussinesq solitons and their tropical limit}, arXiv:1805.09711v2 (Section~2 read; the published version was not seen).
 \bibitem{Du81} B. A. Dubrovin, \emph{Theta functions and non-linear equations}, Uspekhi Mat. Nauk \textbf{36} (1981), no.~2, 11--80; English transl.: Russian Math. Surveys \textbf{36} (1981), no.~2, 11--92.
 \bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili equation}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~2; English transl.: Math. USSR-Izv. \textbf{32} (1989), 269--288.
 \bibitem{EMT} I. Egorova, J. Michor, and G. Teschl, \emph{Soliton solutions of the Toda hierarchy on quasi-periodic backgrounds revisited}, Math. Nachr. \textbf{282} (2009), 526--539.
 \bibitem{FK} H. M. Farkas and I. Kra, \emph{Riemann Surfaces}, 2nd ed., Graduate Texts in Math. \textbf{71}, Springer, New York, 1992.
+\bibitem{GKZ} F. Gesztesy, W. Karwowski, and Z. Zhao, \emph{New types of soliton solutions}, Bull. Amer. Math. Soc. \textbf{27} (1992), 266--272.
 \bibitem{GKM} F. Gesztesy, A. Kiselev, and K. A. Makarov, \emph{Uniqueness results for matrix-valued Schr\"odinger, Jacobi, and Dirac-type operators}, arXiv:math/0004120.
 \bibitem{GKT} F. Gesztesy, M. Krishna, and G. Teschl, \emph{On isospectral sets of Jacobi operators}, Comm. Math. Phys. \textbf{181} (1996), 631--645.
 \bibitem{GS} F. Gesztesy and B. Simon, \emph{The xi function}, Acta Math. \textbf{176} (1996), 49--71.
+\bibitem{FMR} D. J. Fern\'andez C., R. Mu\~noz and A. Ramos, \emph{Second order SUSY transformations with \lq complex energies\rq}, arXiv:quant-ph/0212026.
 \bibitem{GS00} F. Gesztesy and B. Simon, \emph{On local Borg--Marchenko uniqueness results}, Comm. Math. Phys. \textbf{211} (2000), 273--287. arXiv:math/9910089.
 \bibitem{GST} F. Gesztesy, B. Simon, and G. Teschl, \emph{Spectral deformations of one-dimensional Schr\"odinger operators}, J. Analyse Math. \textbf{70} (1996), 267--324.
 \bibitem{GT} F. Gesztesy and G. Teschl, \emph{On the double commutation method}, Proc. Amer. Math. Soc. \textbf{124} (1996), 1831--1840.
@@ -3675,6 +4386,7 @@ This paper is part of a series that continues the joint work of the author with 
 \bibitem{Ju91} V. A. Jurko, \emph{Solution of the Boussinesq equation on the half-line by the inverse problem method}, Inverse Problems \textbf{7} (1991), 727--738.
 \bibitem{Kadets} B. Kadets, \emph{Sectional monodromy groups of projective curves}, arXiv:1809.07293.
 \bibitem{KM75} E. A. Kuznetsov and A. V. Mikhailov, \emph{Stability of stationary waves in nonlinear weakly dispersive media}, Sov. Phys. JETP \textbf{40} (1975), 855--859; Zh. Eksp. Teor. Fiz. \textbf{67} (1974), 1717--1727.
+\bibitem{Rybkin} A. Rybkin, \emph{A continuous analog of the binary Darboux transformation for the Korteweg--de Vries equation}, arXiv:2208.00572v2.
 \bibitem{Te07} G. Teschl, \emph{Algebro-geometric constraints on solitons with respect to quasi-periodic backgrounds}, Bull. London Math. Soc. \textbf{39} (2007), 677--684.
 \bibitem{Yu92} V. A. Yurko, \emph{Recovery of nonselfadjoint differential operators on the half-line from the Weyl matrix}, Math. USSR-Sb. \textbf{72} (1992), 413--438.
 \bibitem{Yu02} V. Yurko, \emph{Method of Spectral Mappings in the Inverse Problem Theory}, Inverse and Ill-posed Problems Series, VSP, Utrecht, 2002.

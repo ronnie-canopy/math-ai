@@ -1,0 +1,26 @@
+% bsq_7_odd_order.tex Theorem 2.21 thm:oddgauge
+On a bounded open interval $J$ write $T(r,g;z)$ for the transfer with only $r_0=r$, $g_0=g$ present. Let $a,r$ be real smooth functions with $a$ compactly supported in $J$ and $r$ smooth up to the ends. For $n=2k+1\ge3$,
+\[
+ T\left(r+\partial^{k+1}(a(x)\cos Mx),0;z\right)
+ =
+ T\left(r,(-1)^k n a^2/4;z\right)+O(M^{-2})
+\]
+locally uniformly in complex energy, also with any fixed number of energy derivatives.
+
+Thus on the same interval the closure of the transfers for smooth compactly supported scalar potentials alone equals that for integrable real pairs with $(-1)^k g\ge0$, taking closures on both sides in the locally uniform topology. For any finite list of distinct real energies, allowing arbitrary lengths, every interior point of the common closure in the product group is attained by a smooth compactly supported scalar potential alone.
+
+Put $P_0=iY$, $P_{j+1}=[N,P_j]$, $A=N+(r-z)P_0$ and $w=a\cos Mx$. For $0\le j\le k$ successively write the current vector as $\exp(w^{(k-j)}P_j)$ times the next one. The endpoint matrices are identities. Each $P_j$ commutes with $P_0$, and for $j<k$ the double bracket $[P_j,[P_j,N]]$ vanishes by degree. Thus a term $w^{(k+1-j)}P_j$ is canceled by differentiation and replaced by $w^{(k-j)}P_{j+1}$ until the last step. There
+\[
+ [P_k,[P_k,N]]=-(-1)^k nX .
+\]
+Indeed the entries of $P_k$ on subdiagonal $k$ are $i(-1)^l\binom{k}{l}$, $0\le l\le k$. In the first column $NP_k^2-2P_kNP_k$ gives $-(-1)^k(1+2k)$ and the other entry is the same by symmetry. The triple bracket vanishes except when $k=1$, when it is a multiple of $P_0$ and the fourth vanishes. Hence the bounded transformed generator is
+\[
+ A+wP_{k+1}-(-1)^k nw^2X/2+w^3[P_k,X]\,(-1)^k n/6 .
+\]
+Its mean in the fast variable is $A_*=A-(-1)^k na^2X/4$. Write the remainder as $B(x,Mx)$, a sum of cosines of positive frequencies with smooth coefficients supported inside $J$. Let $D(x,s)$ be the zero-mean periodic primitive in $s$ of $B(x,s)$. Changing variables once more by $1+M^{-1}D(x,Mx)$ gives
+\[
+ A_*+M^{-1}\big([A_*,D]+BD-\partial_xD\big)(x,Mx)+O(M^{-2}),
+\]
+where the partial derivative holds $s$ fixed. The expression in parentheses has mean zero since $D$ is a sine sum. Its integral against the bounded fundamental matrices and their inverses is $O(M^{-1})$ by integration by parts, since their first derivatives are bounded uniformly. Variation of constants proves the estimate and Cauchy's formula gives the energy derivatives.
+
+Approximate $\sqrt{|g|}$ in $L^2$ and $r$ in $L^1$ by real smooth compactly supported functions, and use continuity of transfers. For the last assertion let $S$ denote the scalar semigroup and $h$ an interior point of $\overline S$. By Theorem~\ref{thm:oddtransfer}(i), $S$ has interior points arbitrarily near the identity, using short intervals and small potentials. Thus $h(\operatorname{int}S)^{-1}$ meets $\operatorname{int}\overline S$ and therefore $S$. This gives $h\in S$.

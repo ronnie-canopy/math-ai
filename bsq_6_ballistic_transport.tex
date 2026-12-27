@@ -1,6 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
 
@@ -20,6 +21,7 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
 \newcommand{\E}{\mathbb{E}}
 
 \title[Ballistic transport for ergodic Schr\"odinger and Jacobi operators]{Ballistic transport and asymptotic velocity for ergodic Schr\"odinger and Jacobi operators}
@@ -29,30 +31,18 @@
 \begin{document}
 
 \begin{abstract}
-Let $H_\omega$ be an ergodic family of discrete Schr\"odinger operators on $\ell^2(\Z)$ with bounded potential.
-For almost every $\omega$ the time-averaged velocity converges strongly on the absolutely continuous subspace
-to a bounded self-adjoint operator with trivial kernel. For almost every energy $E$ where the Lyapunov exponent
-vanishes, the fibre eigenvalues are $\pm1/(\pi k'(E))$, where $k$ is the integrated density of states.
-On this subspace the Heisenberg position divided by time has the same strong limit on states with finite second
-moment of position. This makes
-quantitative the dynamical reflectionlessness of ergodic Jacobi matrices proved by Breuer, Ryckman and Simon, which
-gives the direction of motion of the two channels. The ergodic proof
-uses only Kotani theory, the ergodic theorem and the eigenfunction expansion by the Weyl solutions (reproved here): the means along the orbit of the squared modulus and of the square of
-the normalized Weyl solution at real energy determine the resolvent at distances of order $1/\delta$ from the source at
-energy $E+i\delta$, and a time-frequency argument with Fatou's lemma turns this into the dynamics without any estimate
-uniform in the energy. For $-d^2/dx^2+V$ on $L^2(\R)$ the same speed formula holds, and convergence of the time-averaged velocity is proved for
-states of finite kinetic energy. The theorem extends to ergodic Jacobi matrices, with the speed bounded by $2\bar a\sin(\pi k)$,
-$\bar a$ the geometric mean of the off-diagonal coefficients. For a reflectionless finite-gap Jacobi matrix
-a bounded correction to position gives convergence of the averaged current in operator norm
-at rate $O(1/|t|)$ for every phase, with a constant depending only on the band edges.
-This rate is sharp unless the coefficients are constant. For continuous strictly ergodic
-Jacobi families with purely absolutely continuous spectrum at every phase, we prove strong
-ballistic transport at every phase for every nonzero state of finite second position moment.
-Examples include reflectionless Jacobi matrices with homogeneous spectrum and the
-subcritical almost Mathieu operator at every irrational frequency.
-Infinitely many gaps preclude the inverse-time rate in operator norm.
-For Cantor spectrum even the squared error in linear motion from a single site
-has divergent time and phase average.
+For an ergodic discrete Schr\"odinger operator with bounded potential, the density of states determines
+the speed of propagation. For almost every realization the time-averaged velocity converges strongly on
+the absolutely continuous subspace to a bounded self-adjoint operator with trivial kernel. At almost
+every energy $E$ where the Lyapunov exponent vanishes, the two velocities are $\pm1/(\pi k'(E))$,
+where $k$ is the integrated density of states. This gives the speeds in the two directions of motion
+identified by Breuer, Ryckman and Simon.
+
+The proof uses spatial averages of Weyl solutions at individual energies and requires no estimate
+uniform in energy. For continuous strictly ergodic lattice families the convergence holds at every
+phase on the absolutely continuous subspace, even in the presence of singular spectrum.
+We also treat ergodic Jacobi matrices and continuum Schr\"odinger operators. In the continuum the
+same speed formula holds, with convergence on absolutely continuous states of finite kinetic energy.
 \end{abstract}
 
 \maketitle
@@ -128,74 +118,59 @@ It acts by multiplication by $\pm1/(\pi k'(E))$ in these two channels.
 
 \medskip
 \noindent\textbf{Earlier results on transport.} Damanik, Malinovitch and Young \cite[Section~4.3]{DMY24} survey what is known for
-one-dimensional operators with absolutely continuous spectrum. Strong ballistic transport was proved
-for periodic Schr\"odinger operators by Asch and Knauf \cite[Theorem~2.3]{AK98}, and for periodic block Jacobi matrices
-by Damanik, Lukic and Yessen \cite[Theorem~1.6(a)]{DLY15}. For limit-periodic Jacobi matrices
-Fillman \cite[Theorem~1.1]{Fi17} and Han and Gomez Solis \cite[Definition~1.2 and Theorem~1.1]{HG25}
-give sufficient rates of periodic approximation. For nested periods $q_n$ the latter use
-$q_{n+1}^3 e^{\eta q_n}\|J-J_{q_n}\|\to0$ in place of $e^{\eta q_{n+1}}\|J-J_{q_n}\|\to0$,
-with $\eta$ sufficiently large for the coefficient bounds. Both exclude nonzero kernel vectors in
-$\ell^1$, which contains $D(X)$ by Cauchy--Schwarz. For quasi-periodic operators, Kachkovskiy \cite[Theorems~3.1 and~3.2]{Ka16} proved convergence of the
-time-averaged velocity along a sequence of times for almost every phase, when the cocycles are $L^2$-reducible, with
-$\|Q(x)\|=\frac1\pi\operatorname{ess\,sup}dE/dN$; Ge and Kachkovskiy \cite[Theorems~2.1 and~2.2]{GK23} proved strong
-ballistic transport for every phase on sets of energies where the cocycles are smoothly reducible, globally under an
-integrability condition on the conjugations; Zhang and Zhao \cite[Theorem~1]{ZZ17} proved ballistic transport in the
-exponent sense for analytic one-frequency potentials with purely absolutely continuous spectrum (the lower bound for almost
-every phase, the upper bound for every phase);
-Kachkovskiy \cite[Theorem~2.4]{Ka20} proved strong ballistic transport for almost every phase of small analytic quasi-periodic
-potentials from exponential dynamical localization of the dual family. In the continuum, Young \cite[Theorem~1.2]{Yo23} and
-Gomez Solis \cite[Theorem~1.2]{GS26} proved it for limit-periodic potentials approximated exponentially fast by periodic ones,
-for each such operator, on initial states of the class $D_s$, $s>2$ (regular and fast-decaying). Ge and Kachkovskiy write that they are not aware
-of results of this form for general Schr\"odinger operators with absolutely continuous spectrum, apart from decaying potentials
-\cite[Section~1.1 and footnote~1]{GK23}. In each of these classes the velocity operator is built from the structure of the potential
-(Bloch bands, the dual eigenvectors, limits of periodic approximants). Kachkovskiy relates it to the density of states: in the
-proof of his Theorem~3.2 \cite[Lemma~5.3, (5.1)--(5.3) and the end of Section~5]{Ka16}, the limit operator of the dual family is
-diagonal in the dual eigenbasis, with entries of modulus $\frac1\pi(dN/dE)^{-1}$ at the corresponding energies. So for
-$L^2$-reducible quasi-periodic families the speeds $1/(\pi k')$ are already there, along a sequence of times and after averaging
-over phases; he calls the argument fairly standard and refers to Avila, Fayad and Krikorian for analytically reducible cocycles.
-What Theorem~\ref{thm:main} adds is the generality (every bounded ergodic potential, no duality or reducibility),
-convergence for all times, the fibrewise description for almost every single phase, and the position operator.
-The survey asks whether purely absolutely continuous spectrum implies ballistic transport for every one-dimensional
-Schr\"odinger operator \cite[Open Question~4]{DMY24}. Theorem~\ref{thm:main} does not answer this question, which concerns
-each operator, but gives the ergodic almost-sure version for all bounded potentials, with the velocity identified. In the
-classes above it is weaker in one respect: the theorems for limit-periodic potentials hold for every operator of the class, not
-for almost every phase, and Fillman's \cite[Corollary~2.2]{Fi17} gives a rate $t^{-1/5}$ in the periodic case, while
-Theorem~\ref{thm:main} gives none. The survey also asks whether strong ballistic transport holds for all states in $D(X)$ for every
-finite-gap Jacobi matrix \cite[Open Question~5]{DMY24}, and for a dense set of states for Jacobi matrices of the Sodin--Yuditskii
-class \cite[Open Question~6]{DMY24}. Theorem~\ref{thm:finitegapvelocity} gives an affirmative answer to
-Question~5 in the reflectionless setting of the survey. In fact a bounded correction $K$ gives
-$U_t^*(X-K)U_t=X-K+t\mathcal V$ on $D(X)$. We obtain $K$ from the energy derivative
-of the wave and the finite-gap formula of Teschl \cite[Theorem~9.2]{Te00}.
-Theorem~\ref{thm:hulltransport} answers Question~6 for all nonzero states in $D(X)$
-and gives a special case of Question~4 for discrete operators in continuous strictly ergodic
-families with purely absolutely continuous spectrum at every phase. It uses the fixed determinant of the two-site spectral density to obtain continuity in
-$L^1$ of energy, then averages blocks of the squared wave to remove the exceptional phases.
-We obtain no rate in this generality. For the almost Mathieu operator we only need
-absolute continuity from Avila \cite[Main Theorem]{Av08}. For comparison, Ge and Kachkovskiy
-\cite[Section~2.4 of the preprint]{GK23} obtain local ballistic transport for this model
-when $\log|\lambda|<-\beta(\alpha)$, where $\beta(\alpha)=\limsup_j(\log q_{j+1})/q_j$
-for the continued fraction denominators of the frequency. Their Corollary~2.3, with
-application~(2) after it, gives strong ballistic transport on all of $\ell^2(\Z)$ when
-$\beta(\alpha)<\infty$ and $|\lambda|$ is small depending on $\beta(\alpha)$.
-Theorem~\ref{thm:hulltransport} removes the smallness and the condition on $\beta(\alpha)$.
+one-dimensional operators with absolutely continuous spectrum. In each class treated so far the velocity operator is built from the
+structure of the potential.
 
-Theorem~\ref{thm:rateobstruction} shows that the inverse-time estimate for the averaged
-current characterizes finite-gap spectra within the homogeneous reflectionless class.
-For Cantor spectrum the remainder after subtracting the linear motion of $\delta_0$
-has unbounded time mean square on a dense $G_\delta$ set of phases.
-Thus convergence after division by time is consistent with an unbounded remainder.
-We assert no almost-sure divergence.
+\emph{Periodic and limit-periodic operators.} Bloch bands give strong ballistic transport for periodic Schr\"odinger operators (Asch and Knauf
+\cite[Theorem~2.3]{AK98}) and periodic block Jacobi matrices (Damanik, Lukic and Yessen \cite[Theorem~1.6(a)]{DLY15}). Sufficiently fast periodic approximation gives it for
+limit-periodic Jacobi matrices (Fillman \cite[Theorem~1.1]{Fi17}; Han and Gomez Solis \cite[Theorem~1.1]{HG25}) and for limit-periodic
+potentials on the line (Young \cite[Theorem~1.2]{Yo23}; Gomez Solis \cite[Theorem~1.2]{GS26}). These theorems hold for every operator of the class, and
+Fillman \cite[Corollary~2.2]{Fi17} has the rate $t^{-1/5}$ in the periodic case.
+
+\emph{Quasi-periodic operators.} Here the tool is reducibility or duality. Kachkovskiy \cite[Theorems~3.1 and~3.2]{Ka16} proved convergence of the time-averaged
+velocity along a sequence of times for almost every phase when the cocycles are $L^2$-reducible. Ge and Kachkovskiy \cite[Theorems~2.1 and~2.2]{GK23} proved strong
+ballistic transport at every phase where they are smoothly reducible, and Cai, Lv and Wang \cite[Theorem~1.2]{CLW24} verified their hypotheses for small $C^k$ potentials.
+Kachkovskiy \cite[Theorem~2.4]{Ka20} treated small analytic potentials through localization of the dual family, and Zhang and Zhao \cite[Theorem~1]{ZZ17} proved
+transport in the sense of exponents for analytic one-frequency potentials with purely absolutely continuous spectrum. On the line, Zhao \cite[Theorem~1]{Zh17} proved linear upper and
+lower bounds for small potentials.
+
+\emph{The speed.} The numbers $1/(\pi k')$ appear in the proof of \cite[Theorem~3.2]{Ka16} (see Lemma~5.3 and (5.1)--(5.3) there): in the
+$L^2$-reducible case the limit operator of the dual family is diagonal, with entries of modulus $\frac1\pi(dN/dE)^{-1}$.
 
 \medskip
-\noindent\textbf{Method.} The argument adapts the proof of a theorem for ergodic operators of odd order
-\cite[Theorem~4.3]{PVII}, where it is complicated by growing and decaying solutions at energies with
-partially vanishing Lyapunov exponents. Here, on $Z$ all exponents vanish and the argument is short. Its parts are:
+\noindent\textbf{What is added here.} Theorem~\ref{thm:main} holds for every bounded ergodic potential, without duality or reducibility. The limit is
+over all times, it is described fibre by fibre for almost every single phase, and it includes the position operator. In return it gives no rate, and it leaves a null set of phases.
+Section~\ref{sec:everyphase} removes the null set for continuous strictly ergodic families. This bears on three questions of the survey \cite{DMY24}.
+\begin{itemize}
+\item \emph{Open Question~4} asks whether purely absolutely continuous spectrum implies ballistic transport for each one-dimensional Schr\"odinger
+operator. Theorem~\ref{thm:main} is the almost-sure version for ergodic families, and Theorem~\ref{thm:hulltransport} gives every operator of a continuous strictly ergodic family. For a single operator
+without such a family the question is not settled here.
+\item \emph{Open Question~5} asks for strong ballistic transport of all states in $D(X)$ for every finite-gap Jacobi matrix.
+Theorem~\ref{thm:finitegapvelocity} proves it in the reflectionless setting of the survey, in the stronger form
+$U_t^*(X-K)U_t=X-K+t\mathcal V$ on $D(X)$ with a bounded operator $K$, which comes from the energy derivative of the wave and the finite-gap formula of Teschl \cite[Theorem~9.2]{Te00}.
+\item \emph{Open Question~6} asks for a dense set of such states for Jacobi matrices of the Sodin--Yuditskii class. Corollary~\ref{cor:continuumhull}(a) proves
+it for all nonzero states in $D(X)$, and part (c) gives the counterpart on the line, for all nonzero states in $H^1(\R)\cap D(X)$.
+\end{itemize}
+For the almost Mathieu operator, Ge and Kachkovskiy \cite[Section~2.4 of the preprint]{GK23} need a bound on $|\lambda|$ in terms of the continued fraction of the frequency.
+Corollary~\ref{cor:continuumhull}(b) covers the whole subcritical region at every irrational frequency; its only input on the spectrum is the absolute continuity proved by Avila \cite[Main Theorem]{Av08}. For analytic
+quasi-periodic potentials with Diophantine frequencies on the line, strong ballistic transport holds at high energy without a smallness condition.
+
+\medskip
+\noindent\textbf{Rates.} The number of gaps decides whether the averaged current converges like $1/|t|$. With finitely many gaps it does, with a constant that depends only on the band
+edges (Theorems~\ref{thm:finitegapvelocity} and~\ref{thm:finitegapcontinuum}). With infinitely many gaps it does not (Theorems~\ref{thm:rateobstruction} and~\ref{thm:continuumcuts}). The
+reason is an uncertainty principle. Cut the spectrum in its gaps into narrow pieces. A state in a narrow piece is spread over many sites, so the position operator has a large
+block between this piece and the rest of the spectrum. The gap makes the averages of this block under the motion vanish, so the block itself, taken at time zero, stays in the
+remainder. With infinitely many gaps the pieces can be taken as narrow as one likes. For Cantor spectrum the remainder after subtracting the linear motion of $\delta_0$ has unbounded mean square in time on a
+dense $G_\delta$ set of phases.
+
+\medskip
+\noindent\textbf{Method.} On $Z$ no solution grows or decays exponentially, and all information is in the oscillating Weyl solutions. The proof has three parts:
 (i) the means of $|\varphi|^2$ and $\varphi^2$ along the orbit, where $\varphi$ is the Weyl solution at $E+i0$
 normalized by its Wronskian (Section~\ref{sec:weyl}); the second mean is zero (Theorem~\ref{thm:means}), which follows from
 an averaging argument for the solution at $E+i\delta$ over distances $1/\delta$; (ii) the same averaging gives the
 resolvent $(H_\omega-E-i\delta)^{-1}g$ at distances of order $1/\delta$ (Proposition~\ref{prop:profile}); (iii) Plancherel in
 time, Fatou's lemma applied to a test function and to its complement, and nonnegative kernels built from exponentials that
-concentrate at one time give the dynamics (Section~\ref{sec:proof}).
+concentrate at one time give the dynamics. Part (iii) does not depend on the class of operators and is Lemma~\ref{lem:motion}.
 
 \medskip
 \noindent\textbf{The continuum.} Section~\ref{sec:continuum} proves the same for $-d^2/dx^2+V_\omega$ on $L^2(\R)$
@@ -210,13 +185,13 @@ complex-energy inequality of Deift and Simon gives $v\le2\bar a\sin(\pi k)$, whe
 off-diagonal coefficients (Proposition~\ref{prop:dsjacobi}). Remark~\ref{rem:readings} reads the speed in three ways: current over
 density, the reciprocal of $\partial_\varepsilon\gamma(E+i\varepsilon)$ at $\varepsilon=0$, and, for periodic coefficients, two
 Wronskian identities that give both means of Section~\ref{sec:weyl} in one line each.
-Section~\ref{sec:everyphase} passes from almost every phase to every phase for reflectionless finite-gap Jacobi
-matrices and for strictly ergodic hulls with purely absolutely continuous spectrum
-(Theorems~\ref{thm:finitegapvelocity} and~\ref{thm:hulltransport}), and shows that infinitely many gaps exclude the
-inverse-time rate (Theorem~\ref{thm:rateobstruction}). Section~\ref{sec:tests} describes the numerical tests.
+Section~\ref{sec:everyphase} passes from almost every phase to every phase for continuous strictly ergodic families, on the lattice and on the line
+(Theorem~\ref{thm:hulltransport}). It then gives the rate $1/t$ for finitely many gaps (Theorems~\ref{thm:finitegapvelocity} and~\ref{thm:finitegapcontinuum}) and shows that
+infinitely many gaps exclude it (Theorems~\ref{thm:rateobstruction} and~\ref{thm:continuumcuts}).
+Section~\ref{sec:tests} describes the numerical tests.
 
 \begin{status}
-Written on 2026-12-17 at RD's request, as a separate note adapting the method of \cite[Theorem~4.3]{PVII}. The script \texttt{check\_schrodinger\_velocity.py} in \texttt{spectral/checks}
+Written on 2026-12-17 at RD's request, as a separate note adapting the method of Theorem 5.3 of Paper VII. The script \texttt{check\_schrodinger\_velocity.py} in \texttt{spectral/checks}
 (64~s) tests the free operator symbolically, a period-three potential for each of its three phases, and the almost Mathieu
 operator with coupling $0.5$ along single orbits; see Section~\ref{sec:tests}. Literature read: the survey of
 Damanik, Malinovitch and Young (arXiv:2403.19618), Sections~2 and~4; Damanik's survey of Kotani theory
@@ -522,6 +497,106 @@ $2^{j-1}\delta<|\lambda-E|\le2^j\delta\le s_0$ contribute at most $4\sum_j2^{-j}
 rest at most $4\delta\rho(\R)/s_0^2$, since the last complete shell ends beyond $s_0/2$ for $\delta<s_0/2$.
 \end{proof}
 
+\subsection*{From the resolvent to the motion}
+The next lemma contains the whole passage from the resolvent to the time evolution. It is used for every class of operators below. For each class only its hypotheses have to be checked.
+
+Let $\Lambda$ be $\Z$ or $\R$, $X$ the multiplication by $x$ in $L^2(\Lambda)$, $H$ a self-adjoint operator there and $U_t=e^{-itH}$. Let $\mathcal H_{\rm ac}$ be the absolutely
+continuous subspace of $H$ and $\mathcal U$ a unitary map from $\mathcal H_{\rm ac}$ onto a direct integral $\int_Z^\oplus\C^{d(E)}dE$ that carries $H$ to multiplication
+by $E$. Write $\hat f=\mathcal Uf$. Let $v_1(E),\dots,v_{d(E)}(E)$ be real and measurable, and $\mathcal V=\mathcal U^{-1}\operatorname{diag}(v_j)\,\mathcal U$ on its maximal domain.
+Fix smooth cutoffs: $\chi$ even with compact support, $0\le\chi\le1$, nonincreasing on $[0,\infty)$ and equal to one on $[-2,2]$; $0\le\eta\le1$, zero on $[-\frac12,\frac12]$ and one
+outside $(-1,1)$. Put $X_L=X\chi(X/L)$.
+
+\begin{lemma}\label{lem:motion}
+\begin{enumerate}
+\item[(i)] Suppose that:
+\begin{enumerate}
+\item[(a)] for $f$ in a dense subset of $\mathcal H_{\rm ac}$, $\sigma=\pm1$ and continuous $k:\R\to[0,1]$, the function $u_\delta=(H-E-i\sigma\delta)^{-1}f$ satisfies, for almost every $E\in Z$,
+\[
+ \lim_{\delta\downarrow0}\delta\,\langle u_\delta,k(\delta X)u_\delta\rangle
+ =2\pi\sum_j|\hat f_j(E)|^2\int_0^\infty e^{-2s}k\bigl(\sigma s\,v_j(E)\bigr)\,ds ;
+\]
+\item[(b)] for $f$ in a dense subset $\mathcal D$ of $\mathcal H_{\rm ac}$ and real $\theta\in C^\infty(\R)$ with $\theta'$ of compact support, the function
+$s\mapsto\langle U_sf,\theta(X/L)U_sf\rangle$ has the Lipschitz constant $C_{f,\theta}/L$ for all $L\ge1$.
+\end{enumerate}
+Then $U_t^*h(X/t)U_tf\to h(\mathcal V)f$ as $t\to\pm\infty$, for every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $h$.
+\item[(ii)] Suppose in addition that $f\in\mathcal D$ and that $A$ and $A_L$, $L\ge1$, are linear operators defined on all $U_sf$, such that $AU_sf$ and $A_LU_sf$ are continuous in $s$,
+$AU_sf$ is bounded, and
+\begin{enumerate}
+\item[(c)] $\displaystyle U_t^*X_LU_tf-X_Lf=\int_0^tU_s^*A_LU_sf\,ds$ and $\|(A-A_L)U_sf\|\le C_f\,\|\eta(X/L)U_sf\|^\kappa$, with $C_f$ and $\kappa>0$ independent of $s\in\R$, $L\ge1$.
+\end{enumerate}
+Then $f\in D(\mathcal V)$, $\|\mathcal Vf\|\le\sup_s\|AU_sf\|$, and $\frac1t\int_0^tU_s^*AU_sf\,ds\to\mathcal Vf$ as $t\to\pm\infty$.
+If also $f\in D(X)$, then $U_tf\in D(X)$ for all $t$,
+\[
+ U_t^*XU_tf=Xf+\int_0^tU_s^*AU_sf\,ds\qquad\text{and}\qquad t^{-1}U_t^*XU_tf\to\mathcal Vf .
+\]
+\end{enumerate}
+\end{lemma}
+
+\emph{Reading (a).} In the time $1/\delta$ a channel of velocity $v_j$ covers the distance $|v_j|/\delta$. Hypothesis (a) says that the squared modulus of the resolvent
+is spread over this distance with an exponential law, on the side to which the channel moves. For $k=1$ it is $\delta\|u_\delta\|^2\to\pi|\hat f(E)|^2$.
+
+\begin{proof}
+\emph{Step 1. Exponential averages.} Let $f$ be as in (a), $h:\R\to[0,1]$ continuous, $a>0$, $T>0$, $\sigma=\pm1$, $\delta=a/T$, and
+\[
+ F_T(s)=\langle U_{\sigma Ts}f,h(X/(\sigma T))U_{\sigma Ts}f\rangle,\qquad F(s)=\langle f,h(s\mathcal V)f\rangle .
+\]
+Put $R=(H-E-i\sigma\delta)^{-1}$. The Fourier transform in $s$, with frequency $\sigma TE$, of the function
+$\mathbf1_{s>0}e^{-as}h(X/(\sigma T))^{1/2}U_{\sigma Ts}f$ is $-(i\sigma/T)\,h(X/(\sigma T))^{1/2}Rf$, so Plancherel gives
+\begin{equation}\label{eq:plancherel}
+ \int_0^\infty e^{-2as}F_T(s)\,ds=\int_\R I_T(E)\,dE,\qquad
+ I_T(E)=\frac1{2\pi T}\bigl\langle R f,h(X/(\sigma T))Rf\bigr\rangle .
+\end{equation}
+For the lattice compare \cite[(14)]{DT02}. Here $1/T=\delta/a$ and $h(X/(\sigma T))=k(\delta X)$ with $k(y)=h(\sigma y/a)$. By (a), and $s\to as$ in the integral,
+\[
+ I_T(E)\longrightarrow L_h(E)=\sum_j|\hat f_j(E)|^2\int_0^\infty e^{-2as}h(sv_j(E))\,ds\qquad\text{for almost every }E\in Z .
+\]
+Put $L_h=0$ off $Z$, and apply this to $h$ and to $1-h$. In both cases $I_T\ge0$. The two integrals of $I_T$ add to $\|f\|^2/(2a)$ by \eqref{eq:plancherel}, and so do
+those of $L_h$ and $L_{1-h}$, since $\mathcal U$ is unitary. By Fatou's lemma for $h$ and for $1-h$,
+\begin{equation}\label{eq:expav}
+ \lim_{T\to\infty}\int_0^\infty e^{-2as}F_T(s)\,ds=\int_0^\infty e^{-2as}F(s)\,ds .
+\end{equation}
+No bound uniform in $E$ is used. Both sides are quadratic forms in $f$ bounded by $\|h\|_\infty\|f\|^2/(2a)$ for all $T$, and linear in $h$. So \eqref{eq:expav} holds for
+every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $h$.
+
+\emph{Step 2. Individual times.} Let $f\in\mathcal D$ and $h\in C_c^\infty(\R)$ be real. By (b) with $\theta(x)=h(\sigma x)$ and $L=T$, the functions $F_T$, $T\ge1$, have a common
+Lipschitz constant. They are bounded by $\|h\|_\infty\|f\|^2$, and $F$ is continuous by dominated convergence. Let $p(s)=2^{-s}-4^{-s}$ and
+$k_j=p^j/\int_0^\infty p^j$. Each $p^j$ is a finite combination of functions $e^{-2as}$ with $a>0$, so
+$\int k_j(F_T-F)\,ds\to0$ as $T\to\infty$ for fixed $j$. The function $p$ has its unique maximum $1/4$ at $s=1$ and tends to
+zero at $0$ and $\infty$, so $\int k_j(s)|s-1|\,ds\to0$. Hence
+$\int k_jF_T\to F_T(1)$ as $j\to\infty$, uniformly in $T\ge1$, and $\int k_jF\to F(1)$. So $F_T(1)\to F(1)$, that is,
+$\langle U_tf,h(X/t)U_tf\rangle\to\langle f,h(\mathcal V)f\rangle$ as $t=\sigma T\to\pm\infty$. By density this holds for $f\in\mathcal H_{\rm ac}$, and by uniform approximation
+for $h\in C_c(\R)$.
+
+\emph{Step 3. Strong convergence.} Functions $h_R\in C_c(\R)$ with $0\le h_R\le1$, equal to one on $[-R,R]$, show that no mass escapes. This gives all
+bounded continuous $h$. Polarization gives the matrix elements between vectors of $\mathcal H_{\rm ac}$, and
+\[
+ \|U_t^*h(X/t)U_tf-h(\mathcal V)f\|^2=\langle f,U_t^*|h|^2(X/t)U_tf\rangle-2\operatorname{Re}\langle h(\mathcal V)f,U_t^*h(X/t)U_tf\rangle+\|h(\mathcal V)f\|^2\to0 .
+\]
+This is (i).
+
+\emph{Step 4. The current.} Let $f$ be as in (ii). By (b) with $\theta=\eta^2$, $\|\eta(X/L)U_sf\|^2\le\|\eta(X/L)f\|^2+C|s|/L$. So (c) gives
+\begin{equation}\label{eq:tail}
+ \sup_{|s|\le T}\|(A-A_L)U_sf\|\le C_f\bigl(\|\eta(X/L)f\|^2+CT/L\bigr)^{\kappa/2} .
+\end{equation}
+Let $R\ge1$, $h_R(x)=x\chi(x/R)$ and $t=\sigma T$. Then $X_{RT}/t=h_R(X/t)$, and $\|X_{RT}f\|/T\to0$ as $T\to\infty$ by dominated convergence. By (c) and (i),
+$\frac1t\int_0^tU_s^*A_{RT}U_sf\,ds\to h_R(\mathcal V)f$. By \eqref{eq:tail} with $L=RT$, replacing $A_{RT}$ by $A$ changes the left side by at most $C'R^{-\kappa/2}$ in the limit
+$T\to\infty$. Hence $\|h_R(\mathcal V)f\|\le\sup_s\|AU_sf\|+C'R^{-\kappa/2}$. As $R\to\infty$, $|h_R(v)|$ increases to $|v|$, so monotone convergence gives $f\in D(\mathcal V)$ and the bound for
+$\|\mathcal Vf\|$. Then $h_R(\mathcal V)f\to\mathcal Vf$, and the limit of the current follows.
+
+\emph{Step 5. The position.} Let $f\in D(X)$ and fix $t$. By (c), $X_LU_tf=U_t\bigl(X_Lf+\int_0^tU_s^*A_LU_sf\,ds\bigr)$. As $L\to\infty$ the right side converges in norm to
+$U_t\bigl(Xf+\int_0^tU_s^*AU_sf\,ds\bigr)$ by \eqref{eq:tail}, and the left side converges pointwise to $XU_tf$. So $U_tf\in D(X)$, the identity holds, and division by $t$ gives the last limit.
+\end{proof}
+
+\emph{Varying operators.} Let $H_j$ vary along $T_j\to\infty$. Suppose the sequences $f_j\to f$ form a linear family with limits dense in the space of the fixed $\mathcal V$.
+Assume \eqref{eq:expav} for each such sequence with $f$ on the right and (b) uniformly in $j$. Step 2 applies, and Step 3 polarizes against the other sequences, replacing their initial vectors by their limits at cost $o(1)$ by boundedness.
+Step 4 then applies to any member with uniform (c) and bounded $\sup_{j,s}\|A_jU_{j,s}f_j\|$, since $f_j\to f$ makes the initial cutoff errors uniform.
+
+\begin{status}
+Carved out of the proof of Theorem~\ref{thm:velocity} on 26 December 2026 (Claude), at RD's request. The same argument stood in Theorem 5.3 of Paper VII, and with changes in
+Theorems~\ref{thm:continuum} and~\ref{thm:jacobi}. New is only the form of the hypotheses. The script \texttt{check\_motion\_lemma.py} checks (a) for the free operators on $\Z$ and $\R$ and for $i\,d^3/dx^3$,
+the substitution in Step 1, and the kernels $k_j$. Part (F) tests the need for polarization in the varying case.
+\end{status}
+
 \section{Proof of the theorem}\label{sec:proof}
 
 \begin{theorem}\label{thm:velocity}
@@ -530,74 +605,23 @@ on $\mathcal H_{\rm ac}$, with $v(E)=1/m(E)=1/(\pi k'(E))$. Then the conclusions
 \end{theorem}
 
 \begin{proof}
-\emph{Exponential averages.} Initially take the diagonal multiplier on its maximal domain. Its bounded
-functional calculus is available before the speed bound is proved. Let $f\in\mathcal H_{\rm ac}$, $a>0$, $T>0$, $\sigma=\pm1$, $\delta=a/T$, $h$ bounded
-continuous with $0\le h\le1$, and
-\[
- F_T(s)=\langle U_{\sigma Ts}f,h(X/(\sigma T))U_{\sigma Ts}f\rangle .
-\]
-Put $R=(H_\omega-E-i\sigma\delta)^{-1}$. The Fourier transform in $s$, with frequency $\sigma TE$, of the function
-$\mathbf1_{s>0}e^{-as}h(X/(\sigma T))^{1/2}U_{\sigma Ts}f$ is $-(i\sigma/T)\,h(X/(\sigma T))^{1/2}Rf$, so Plancherel gives
-\begin{equation}\label{eq:plancherel}
- \int_0^\infty e^{-2as}F_T(s)\,ds=\int_\R I_T(E)\,dE,\qquad
- I_T(E)=\frac1{2\pi T}\bigl\langle R f,h(X/(\sigma T))Rf\bigr\rangle .
-\end{equation}
-Let first $f=P_{\rm ac}g$ with $g$ finitely supported. For almost every $E\in Z_\omega$ we have
-\[
- I_T(E)=\frac1{2\pi a}\,\delta\sum_n|Rf(n)|^2h(\sigma\delta n/a).
-\]
-The sites $|n|\le K$ contribute $o(1)$, since $Rg(n)$ converges and $\delta\|R(g-f)\|^2\to0$. On the half-lines replace
-$Rf$ by the profiles of Proposition~\ref{prop:profile}; the error tends to zero by Cauchy--Schwarz. For $\sigma=1$ the right
-half-line gives
-\[
- \frac1{2\pi a}|c_+|^2\int_0^\infty me^{-2mr}h(r/a)\,dr=|\hat g_1|^2\int_0^\infty e^{-2as}h(sv)\,ds
-\]
-after the substitution $r=avs$, and the left
-half-line gives $|\hat g_2|^2\int_0^\infty e^{-2as}h(-sv)\,ds$; for $\sigma=-1$ the two half-lines exchange the channels and
-the result is the same. Thus
-\[
- I_T(E)\longrightarrow L(E)=|\hat g_1(E)|^2\int_0^\infty e^{-2as}h(sv(E))\,ds
-   +|\hat g_2(E)|^2\int_0^\infty e^{-2as}h(-sv(E))\,ds
-\]
-for almost every $E\in Z$. Put $L=0$ off $Z$. Apply this to $h$ and to $1-h$. Both $I_T$ are nonnegative, their sum
-integrates to $\|f\|^2/(2a)$ by \eqref{eq:plancherel}, and the sum of the limits integrates to
-$\int_Z|\hat g|^2dE/(2a)=\|f\|^2/(2a)$ by Proposition~\ref{prop:rep}. Fatou's lemma for $h$ and for $1-h$ then forces
-\[
- \lim_{T\to\infty}\int_0^\infty e^{-2as}F_T(s)\,ds=\int_ZL(E)\,dE=\int_0^\infty e^{-2as}F(s)\,ds,\qquad
- F(s)=\langle f,h(s\mathcal V)f\rangle .
-\]
-No bound uniform in $E$ is used. Since both sides are continuous in $f$ uniformly in $T$, and linear in $h$, this holds for
-every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $h$.
+We check the hypotheses of Lemma~\ref{lem:motion} with $H=H_\omega$, $\mathcal U$ from Proposition~\ref{prop:rep}, $(v_1,v_2)=(v,-v)$ and $\mathcal D=\mathcal H_{\rm ac}$.
 
-\emph{Individual times.} Let $h\in C_c^\infty(\R)$ be real. Then $|F_T|\le\|h\|_\infty\|f\|^2$, and
-$F(s)=\int_Z\bigl(|\hat f_1|^2h(sv)+|\hat f_2|^2h(-sv)\bigr)dE$ is continuous in $s$ by dominated convergence, also before $v$ is
-known to be bounded. Since
-$\|[H_\omega,h(X/L)]\|\le2\|h'\|_\infty/|L|$, $|F_T'(s)|\le2\|h'\|_\infty\|f\|^2$ for all $T$. Let $p(s)=2^{-s}-4^{-s}$ and
-$k_j=p^j/\int_0^\infty p^j$. Each $p^j$ is a finite combination of the functions $e^{-2as}$ with $a>0$, so
-$\int k_j(F_T-F)\,ds\to0$ as $T\to\infty$ for fixed $j$. The function $p$ has its unique maximum $1/4$ at $s=1$ and tends to
-zero at $0$ and $\infty$, so $\int k_j(s)|s-1|\,ds\to0$; with the uniform Lipschitz bound,
-$\int k_jF_T\to F_T(1)$ uniformly in $T$, and $\int k_jF\to F(1)$ by continuity. Hence $F_T(1)\to F(1)$:
-$\langle U_tf,h(X/t)U_tf\rangle\to\langle f,h(\mathcal V)f\rangle$ as $t=\sigma T\to\pm\infty$. Uniform approximation gives
-$h\in C_c(\R)$; functions $h_R\in C_c$ with $0\le h_R\le1$ equal to one on $[-R,R]$ show tightness, which gives all
-bounded continuous $h$. Polarization gives the matrix elements between vectors of $\mathcal H_{\rm ac}$, and
+\emph{(a).} Let $f=P_{\rm ac}g$ with $g$ supported in $[-K,K]$, so that $\hat f=\hat g=(2\pi)^{-1/2}(c_+,c_-)$. The sites $|n|\le K$ contribute $o(1)$, since $(H_\omega-E\mp i\delta)^{-1}g$ converges
+there and $\delta\|(H_\omega-E\mp i\delta)^{-1}(g-f)\|^2\to0$. On the half-lines replace $u_\delta$ by the profiles of Proposition~\ref{prop:profile}; the error tends to zero by Cauchy--Schwarz. For $\sigma=1$ the
+right half-line gives, since the mean of $|\varphi|^2$ is $m=1/v$,
 \[
- \|U_t^*h(X/t)U_tf-h(\mathcal V)f\|^2=\langle f,U_t^*|h|^2(X/t)U_tf\rangle-2\operatorname{Re}\langle h(\mathcal V)f,U_t^*h(X/t)U_tf\rangle+\|h(\mathcal V)f\|^2\to0 .
+ |c_+|^2\int_0^\infty me^{-2mr}k(r)\,dr=2\pi|\hat f_1|^2\int_0^\infty e^{-2s}k(sv)\,ds ,
 \]
+and the left one $2\pi|\hat f_2|^2\int_0^\infty e^{-2s}k(-sv)\,ds$. For $\sigma=-1$ the two half-lines exchange the channels. This is (a).
 
-\emph{Current and position.} Let $\chi\in C_c^\infty(\R)$ be even, with $0\le\chi\le1$, nonincreasing on $[0,\infty)$, equal to one on $[-1,1]$,
-$X_L=X\chi(X/L)$ and $A_L=i[H_\omega,X_L]$. Then $U_t^*X_LU_tf-X_Lf=\int_0^tU_s^*A_LU_sf\,ds$. With $t=\sigma T$ and $L=RT$,
-$X_{RT}/t=h_{R}(X/t)$ for $h_R(x)=x\chi(x/R)$, which is bounded and continuous, and $\|X_{RT}f\|/T\to0$ by dominated
-convergence. So $\frac1t\int_0^tU_s^*A_{RT}U_sf\,ds\to h_R(\mathcal V)f$. The operator $A-A_L$ has the coefficients
-$1-(X_L(n+1)-X_L(n))$, which vanish unless $n$ or $n+1$ lies outside $[-L,L]$, and are bounded by a constant $c_\chi$. Let
-$\eta$ be smooth, $0\le\eta\le1$, zero on $[-\frac14,\frac14]$ and one outside $(-\frac12,\frac12)$. For $L\ge4$,
-$\|(A-A_L)U_sf\|\le2c_\chi\|\eta(X/L)U_sf\|$, and differentiating $\langle U_sf,\eta(X/L)^2U_sf\rangle$ gives
-$\|\eta(X/L)U_sf\|^2\le\|\eta(X/L)f\|^2+C|s|\|f\|^2/L$. Hence
-$\limsup_{T\to\infty}\sup_{|s|\le T}\|(A-A_{RT})U_sf\|\le C'R^{-1/2}\|f\|$. Consequently
-$\|h_R(\mathcal V)f\|\le\|A\|\|f\|+C'R^{-1/2}\|f\|$; letting $R\to\infty$, monotone convergence gives $\|\mathcal Vf\|\le2\|f\|$
-for all $f$, that is, $v\le2$ almost everywhere on $Z$. Then $h_R(\mathcal V)f\to\mathcal Vf$, and the three estimates give
-$\frac1t\int_0^tU_s^*AU_sf\,ds\to\mathcal Vf$. For $f\in D(X)$, $X_LU_tf=U_t\bigl(X_Lf+\int_0^tU_s^*A_LU_sf\,ds\bigr)$ converges in
-norm as $L\to\infty$, because $A_L\to A$ strongly with $\|A_L\|$ bounded; it converges pointwise to $XU_tf$, so
-$U_tf\in D(X)$ and $U_t^*XU_tf=Xf+\int_0^tU_s^*AU_sf\,ds$, and $t^{-1}U_t^*XU_tf\to\mathcal Vf$.
+\emph{(b).} The commutator $[H_\omega,\theta(X/L)]$ has norm at most $2\|\theta'\|_\infty/L$.
+
+\emph{(c).} Let $A_L=i[H_\omega,X_L]$, a bounded operator. The integral formula follows by differentiation. The operator $A-A_L$ has the coefficients
+$1-(X_L(n+1)-X_L(n))$, bounded by a constant $c_\chi$ and zero unless $n$ or $n+1$ lies outside $[-2L,2L]$. Then both have modulus at least $L$. So
+$\|(A-A_L)u\|\le2c_\chi\|\eta(X/L)u\|$, and $\kappa=1$.
+
+The lemma gives the limits in Theorem~\ref{thm:main}, and $\|\mathcal Vf\|\le\|A\|\|f\|\le2\|f\|$ for all $f\in\mathcal H_{\rm ac}$, that is, $v\le2$ almost everywhere on $Z$.
 
 \emph{The remaining assertions.} $\mathcal V$ is bounded, self-adjoint, commutes with $H_\omega$ by
 Proposition~\ref{prop:rep}, and has trivial kernel because $v>0$ almost everywhere on $Z$ (Lemma~\ref{lem:weyl}(iv)).
@@ -738,7 +762,7 @@ $2\pi^2kk'\ge1$ of Deift and Simon \cite[Theorem~1.2, with $\alpha=\pi k$]{DS83}
 $-d^2/dx^2$ at the same value of the integrated density of states.
 
 \begin{proof}
-We go through Sections~\ref{sec:weyl} to~\ref{sec:proof} and give the changes.
+We go through Sections~\ref{sec:weyl} to~\ref{sec:profile} and give the changes, and then apply Lemma~\ref{lem:motion}.
 
 \emph{The Weyl solution.} Let $(E,\omega)$ be such that $E$ lies in the full-measure subset of $Z$ given by (C1), the limits
 $m_\pm(E+i0,\omega)$ exist with $\eta=\operatorname{Im}m_+(E+i0,\omega)>0$, (C2) holds at $\omega$, and the limits of the means
@@ -782,42 +806,20 @@ Proposition~\ref{prop:rep}.
 $\delta\int_{x<-K}$ in place of the sums: $(u_\delta(K),u_\delta'(K))\to ic_+(\varphi(K),\varphi'(K))$ by the convergence of
 $G_\omega$ and $\partial_xG_\omega$, and the rest of the proof is unchanged.
 
-\emph{Exponential averages and individual times.} \eqref{eq:plancherel} and the first step of the proof of
-Theorem~\ref{thm:velocity} are unchanged, with $I_T(E)=\frac1{2\pi a}\delta\int|Rf(x)|^2h(\sigma\delta x/a)\,dx$. For the second step, if
-$\theta$ is smooth with bounded derivatives, $i[H_\omega,\theta(X)]=-i\theta''(X)-2i\theta'(X)\frac d{dx}$ on $H^1$; for $\theta=h(\cdot/(\sigma T))$
-and $f\in\mathcal H_{\rm ac}\cap H^1(\R)$ this gives $|F_T'(s)|\le2\|h'\|_\infty\|(H_\omega+M)^{1/2}f\|\|f\|+\|h''\|_\infty\|f\|^2/T$, a bound
-uniform in $T\ge1$. So $F_T(1)\to F(1)$ for these $f$, which are dense in $\mathcal H_{\rm ac}$ (they include $(H_\omega+M+1)^{-1}\mathcal H_{\rm ac}$);
-both sides are continuous in $f$ uniformly in $T$, which gives (i).
+\emph{Dynamics.} Apply Lemma~\ref{lem:motion} with $\mathcal D=\mathcal H_{\rm ac}\cap D(H_\omega)$. Hypothesis (a) follows from the profile as in the proof of Theorem~\ref{thm:velocity}.
+For (b) use $i[H_\omega,\theta(X/L)]=-iL^{-2}\theta''(X/L)-2iL^{-1}\theta'(X/L)\frac d{dx}$ on $H^1$, which gives
+$C_{f,\theta}=2\|\theta'\|_\infty\|(H_\omega+M)^{1/2}f\|\|f\|+\|\theta''\|_\infty\|f\|^2$. This proves (i).
 
-\emph{Current and position.} Let $X_L=\xi_L(X)$ with $\xi_L(x)=x\chi(x/L)$, $\chi$ as in the proof of Theorem~\ref{thm:velocity}, and
-$A_L=i[H_\omega,X_L]=-i\xi_L''(X)-2i\xi_L'(X)\frac d{dx}$, bounded from $H^1$ to $L^2$. For $f\in H^1$,
-$U_t^*X_LU_tf-X_Lf=\int_0^tU_s^*A_LU_sf\,ds$ (differentiate for $f\in H^2$ and extend by continuity). Now
-$A-A_L=-2i(1-\xi_L'(X))\frac d{dx}+i\xi_L''(X)$, where $1-\xi_L'$ vanishes on $[-L,L]$ and is bounded by a constant $c_\chi$, and
-$|\xi_L''|\le c_\chi/L$. Let $\eta$ and $\eta_L=\eta(X/L)$ be as in that proof, $f\in\mathcal H_{\rm ac}\cap D(H_\omega)$, $w_s=U_sf$, and
-$Q(s)=\langle\eta_Lw_s,(H_\omega+M)\eta_Lw_s\rangle$. To differentiate, write $u_s=\eta_Lw_s$.
-In $Q(s+h)-Q(s)$ put the difference $u_{s+h}-u_s$ in the first slot of one term and, by symmetry, in
-the second slot of the other. This suffices since $u_s$ is differentiable in $L^2$ and continuous in the graph norm.
-With $B=i[H_\omega,\eta_L]$, which is symmetric, $Q'(s)=2\operatorname{Re}\langle Bw_s,(H_\omega+M)\eta_Lw_s\rangle$;
-since $\|Bw\|\le c(\|w'\|+\|w\|)/L$ and $\|(H_\omega+M)\eta_Lw_s\|\le\|(H_\omega+M)f\|+\|Bw_s\|$, $|Q'(s)|\le C\|(H_\omega+M+1)f\|^2/L$ for
-$L\ge1$. Hence, as $1-\xi_L'$ is supported where $\eta_L=1$,
+For (c) let $\xi_L(x)=x\chi(x/L)$ and $A_L=i[H_\omega,X_L]=-i\xi_L''(X)-2i\xi_L'(X)\frac d{dx}$, bounded from $H^1$ to $L^2$ uniformly in $L\ge1$. The integral formula follows by differentiation. The coefficients of
+$A-A_L=-2i(1-\xi_L'(X))\frac d{dx}+i\xi_L''(X)$ are bounded and vanish on $[-2L,2L]$, so $(A-A_L)U_sf=(A-A_L)w$ with $w=\eta(X/L)U_sf$, and
 \[
- \|(A-A_L)w_s\|\le2c_\chi\bigl(Q(0)+C|s|\,\|(H_\omega+M+1)f\|^2/L\bigr)^{1/2}+C'\|f\|/L,
+ \|(A-A_L)w\|\le C\|w\|_{H^1}\le C'\|w\|^{1/2}\|w\|_{H^2}^{1/2}\le C''\|w\|^{1/2}\bigl(\|H_\omega f\|+\|f\|\bigr)^{1/2} .
 \]
-and $Q(0)\to0$ as $L\to\infty$ because $\eta_Lf\to0$ in $H^1$. With $L=RT$ this gives
-\[
- \limsup_{T\to\infty}\sup_{|s|\le T}\|(A-A_{RT})U_sf\|\le C''R^{-1/2}\|(H_\omega+M+1)f\|,
-\]
-the counterpart of the bound in the discrete proof.
-As there, $\frac1t\int_0^tU_s^*A_{RT}U_sf\,ds\to h_R(\mathcal V)f$, so
-\[
- \|h_R(\mathcal V)f\|\le2\|(H_\omega+M)^{1/2}f\|+C''R^{-1/2}\|(H_\omega+M+1)f\|,
-\]
-and $R\to\infty$ gives $\|\mathcal Vf\|\le2\|(H_\omega+M)^{1/2}f\|$. Applied to $f=\mathcal U^{-1}(\mathbf 1_Se)$ with $S\subset Z$ bounded and
-$e\in\C^2$, which lie in $D(H_\omega)$, this is $v(E)\le2\sqrt{E+M}$ almost everywhere on $Z$, so the bound holds on $\mathcal H_{\rm ac}\cap H^1$. The
-convergence of the current follows for $f\in\mathcal H_{\rm ac}\cap D(H_\omega)$ as in the discrete proof, and extends to
-$\mathcal H_{\rm ac}\cap H^1$ because $(1+\epsilon(H_\omega+M))^{-1}f\to f$ in $H^1$ as $\epsilon\downarrow0$, and both
-$\|\frac1t\int_0^tU_s^*AU_sf\,ds\|$ and $\|\mathcal Vf\|$ are at most $2\|(H_\omega+M)^{1/2}f\|$. This is (ii). For (iii), let
-$L\to\infty$ in $X_LU_tf=U_t\bigl(X_Lf+\int_0^tU_s^*A_LU_sf\,ds\bigr)$: $X_Lf\to Xf$, and $A_Lw\to Aw$ for $w\in H^1$ with
+So $\kappa=\frac12$. Since $\|AU_sf\|\le2\|(H_\omega+M)^{1/2}f\|$, the lemma gives (ii) for $f\in\mathcal D$, with $\|\mathcal Vf\|\le2\|(H_\omega+M)^{1/2}f\|$.
+Applied to $f=\mathcal U^{-1}(\mathbf 1_Se)$ with $S\subset Z$ bounded and $e\in\C^2$, this is $v(E)\le2\sqrt{E+M}$ almost everywhere on $Z$, so the bound holds on
+$\mathcal H_{\rm ac}\cap H^1$. The limit of the current extends to $\mathcal H_{\rm ac}\cap H^1$ because $(1+\epsilon(H_\omega+M))^{-1}f\to f$ in $H^1$ as $\epsilon\downarrow0$, and both
+$\|\frac1t\int_0^tU_s^*AU_sf\,ds\|$ and $\|\mathcal Vf\|$ are at most $2\|(H_\omega+M)^{1/2}f\|$. This is (ii). For (iii), the integral formula in (c) extends to $f\in H^1$ in the same way. In
+$X_LU_tf=U_t\bigl(X_Lf+\int_0^tU_s^*A_LU_sf\,ds\bigr)$ let $L\to\infty$: $X_Lf\to Xf$, and $A_Lw\to Aw$ for $w\in H^1$ with
 $\|A_Lw\|\le C\|w\|_{H^1}$, so the right side converges in $L^2$ by dominated convergence, and the left side converges pointwise to $XU_tf$.
 
 \emph{The remaining assertions.} $\mathcal V=\mathcal U^{-1}\operatorname{diag}(v,-v)\,\mathcal U$ is self-adjoint and commutes with
@@ -928,10 +930,9 @@ $C(n)$ being unchanged. So $\nu=0$.
 \emph{Representation, profile and dynamics.} In Proposition~\ref{prop:rep}, every finitely supported $g$ is
 $p(J_\omega)\delta_0+q(J_\omega)\delta_1$ since $a(n)\ne0$, and $\hat\delta_0(E)$, $\hat\delta_1(E)$ span $\C^2$ because
 $\overline{\varphi(0)}\varphi(1)-\varphi(0)\overline{\varphi(1)}=-W_0(\overline\varphi,\varphi)/a(0)=-i/a(0)$.
-Proposition~\ref{prop:profile} is unchanged. In the proof of Theorem~\ref{thm:velocity},
-$\|[J_\omega,h(X/L)]\|\le2\|a\|_\infty\|h'\|_\infty/|L|$, and the coefficients of $A-A_L$ are
-$a(n)\bigl(1-(X_L(n+1)-X_L(n))\bigr)$, bounded by $\|a\|_\infty c_\chi$; the rest is unchanged and gives
-$v\le\|A\|\le2\|a\|_\infty$. Finally $\E\|\mathcal VP_{\rm ac}\delta_0\|^2=\int_Zv^2k'\,dE=\pi^{-2}\int_ZdE/k'$ as before.
+Proposition~\ref{prop:profile} is unchanged. The hypotheses of Lemma~\ref{lem:motion} are checked as in the proof of Theorem~\ref{thm:velocity}: in (b),
+$\|[J_\omega,\theta(X/L)]\|\le2\|a\|_\infty\|\theta'\|_\infty/L$, and in (c) the coefficients of $A-A_L$ are
+$a(n)\bigl(1-(X_L(n+1)-X_L(n))\bigr)$, bounded by $\|a\|_\infty c_\chi$. The lemma gives $v\le\|A\|\le2\|a\|_\infty$. Finally $\E\|\mathcal VP_{\rm ac}\delta_0\|^2=\int_Zv^2k'\,dE=\pi^{-2}\int_ZdE/k'$ as before.
 \end{proof}
 
 \begin{status}
@@ -995,7 +996,7 @@ ergodic coefficients $\partial_E\varphi$ is not available, and Section~\ref{sec:
 with $\dot\psi$ by central differences, and $\gamma(E+i\varepsilon)/\varepsilon=\theta'/p$ at $\varepsilon=10^{-6}$; relative error
 $5.7\cdot10^{-9}$ at most. Reading (i) is the heuristic of Section~\ref{sec:intro}; the formula $(m^2-|\nu|^2)^{-1/2}$ is the
 generalized eigenvalue of the current form $\operatorname{diag}(1,-1)$ against the density form
-$\begin{pmatrix}m&\overline\nu\\\nu&m\end{pmatrix}$, as in \cite[Theorem~4.3]{PVII}, and is not used.
+$\begin{pmatrix}m&\overline\nu\\\nu&m\end{pmatrix}$, as in Theorem 5.3 of Paper VII, and is not used.
 \end{status}
 
 \begin{proposition}\label{prop:dsjacobi}
@@ -1035,8 +1036,299 @@ is stated in the literature on ergodic Jacobi matrices was not checked; it follo
 change, so no novelty is claimed.
 \end{status}
 
-\section{Every phase and rates for Jacobi matrices}\label{sec:everyphase}
-\subsection*{The finite-gap case}
+\section{Every phase and rates}\label{sec:everyphase}
+Theorems~\ref{thm:main}, \ref{thm:continuum} and~\ref{thm:jacobi} hold at almost every phase and give no rate. This section treats both points.
+For continuous strictly ergodic families, on the lattice and on the line, Theorem~\ref{thm:hulltransport} gives the limits at every phase,
+also along convergent phases and states. Corollary~\ref{cor:continuumhull} lists applications. With finitely many gaps a bounded correction to the
+position gives the rate $1/t$ (Theorem~\ref{thm:finitegapvelocity} on the lattice, Theorem~\ref{thm:finitegapcontinuum} on the line). With
+infinitely many gaps that rate fails in norm (Theorem~\ref{thm:rateobstruction} on the lattice, Theorem~\ref{thm:continuumcuts} on the line, with
+its conditions on where the gaps accumulate). The rates can be read independently of the first part.
+
+Call a Jacobi matrix $J$ \emph{reflectionless} on a set $S$ if $G(n,n;E+i0)$ is purely imaginary for almost every $E\in S$ at every site
+$n$, and a Schr\"odinger operator on the line if the same holds for $G(x,x;E+i0)$ at every $x$. Without a set we mean the spectrum.
+
+\subsection*{Every phase}
+Let $\Omega$ be a compact metric space. We consider two kinds of families.
+\begin{itemize}
+\item \emph{Lattice.} $H_\omega=J_\omega$ as in Section~\ref{sec:jacobi}, with both $f_1,f_2$ continuous, $f_1>0$, and $T$ a minimal uniquely ergodic
+homeomorphism. Put $\Lambda=\Z$, $A_\omega=i[J_\omega,X]$ and $\mathfrak Q=\ell^2(\Z)$.
+\item \emph{Line.} $H_\omega=-d^2/dx^2+V_\omega$ as in Section~\ref{sec:continuum}, with a continuous sampling function and a continuous,
+minimal and uniquely ergodic flow. Put $\Lambda=\R$, $A_\omega=-2i\,d/dx$ and $\mathfrak Q=H^1(\R)$.
+\end{itemize}
+Write $U_{\omega,t}=e^{-itH_\omega}$, and $\mathcal H_{\rm ac}(\omega)$ for the absolutely continuous subspace of $H_\omega$. As before $Z$ is
+the set of zeros of the Lyapunov exponent, $m=\pi k'$ and $v=1/m$ on $Z$.
+
+\begin{theorem}\label{thm:hulltransport}
+\begin{enumerate}
+\item[(i)] At every phase $\omega$ the map $P_{\rm ac}g\mapsto\hat g$ of Sections~\ref{sec:representation} and~\ref{sec:continuum} is defined and
+extends to a unitary operator $\mathcal U_\omega$ from $\mathcal H_{\rm ac}(\omega)$ onto $L^2(Z;\C^2)$. The operator
+$\mathcal V_\omega=\mathcal U_\omega^{-1}\operatorname{diag}(v,-v)\,\mathcal U_\omega$ has trivial kernel.
+\item[(ii)] Let $\omega_j\to\omega$, $|t_j|\to\infty$ and $f_j\to f$ in $L^2(\Lambda)$ with $f\in\mathcal H_{\rm ac}(\omega)$. Put
+$U_{j,s}=U_{\omega_j,s}$. Then for every bounded continuous $h$
+\[
+ U_{j,t_j}^*\,h(X/t_j)\,U_{j,t_j}f_j\longrightarrow h(\mathcal V_\omega)f .
+\]
+If $f_j\to f$ in $\mathfrak Q$, then
+\[
+ \frac1{t_j}\int_0^{t_j}U_{j,s}^*A_{\omega_j}U_{j,s}f_j\,ds\longrightarrow\mathcal V_\omega f ,
+\]
+and if also $f_j\in D(X)$ and $\|Xf_j\|=o(|t_j|)$, then $t_j^{-1}U_{j,t_j}^*XU_{j,t_j}f_j\to\mathcal V_\omega f$.
+\item[(iii)] Let $\omega\mapsto f_\omega\in\mathcal H_{\rm ac}(\omega)$ be continuous in $L^2(\Lambda)$. Then $\omega\mapsto h(\mathcal V_\omega)f_\omega$
+is continuous, and $U_{\omega,t}^*h(X/t)U_{\omega,t}f_\omega\to h(\mathcal V_\omega)f_\omega$ uniformly in $\omega$ as $t\to\pm\infty$. If
+$\omega\mapsto f_\omega$ is continuous in $\mathfrak Q$, the same holds for the averaged current and $\mathcal V_\omega f_\omega$, and, if
+also $\sup_\omega\|Xf_\omega\|<\infty$, for $t^{-1}U_{\omega,t}^*XU_{\omega,t}f_\omega$.
+\end{enumerate}
+\end{theorem}
+
+With $\omega_j=\omega$ and $f_j=f$ part (ii) gives the conclusions of Theorems~\ref{thm:jacobi} and~\ref{thm:continuum} at every phase. Only
+the limiting state has to be absolutely continuous. If the spectrum is purely absolutely continuous at every phase, a fixed $f$ is allowed
+in (iii), so the limits are uniform in the phase. If it is so in an open interval $I$ at every phase, the
+limits hold on the range of $\mathbf 1_I(H_\omega)$, which lies in $\mathcal H_{\rm ac}(\omega)$.
+
+\emph{The idea.} The exceptional phases of Theorems~\ref{thm:jacobi} and~\ref{thm:continuum} come from the ergodic theorem, used at fixed energy for
+the discontinuous functions $|\varphi|^2$ and $\varphi^2$ of the phase. Integrated over energy, these functions become continuous in the phase, in the
+sense of convergence in measure, and unique ergodicity then gives their means at every phase. For $\varphi^2$ there is the additional phase of
+$\varphi$ itself. We avoid it with $\int|\varphi|^2-|\int\varphi^2|$, which is superadditive in the interval of integration and bounded by
+$\int|\varphi|^2$. The three lemmas below carry this out: the convergence in measure, for the waves and for the resolvent
+at small heights, and the means.
+
+\begin{lemma}\label{lem:herglotzlimit}
+Let $F_j$, $F$ be analytic maps of the upper half-plane into itself, $F_j\to F$ locally uniformly, and let $K\subset\R$ have finite measure. Suppose
+the boundary values $F_j(E+i0)$, $F(E+i0)$ lie in $i(0,\infty)$ for almost every $E\in K$. If $\delta_j\ge0$ and $\delta_j\to0$, then
+$F_j(E+i\delta_j)\to F(E+i0)$ in measure on $K$.
+\end{lemma}
+
+\begin{proof}
+With principal powers put $q_j=(F_j^{1/4}-F^{1/4})/(F_j^{1/4}+F^{1/4})$. The quotient $F_j^{1/4}/F^{1/4}$ has its argument in $(-\pi/4,\pi/4)$, so
+$|q_j|<1$. On $K$ both powers have the argument $\pi/8$ in the limit, so $q_j$ has real boundary values there. Hence, with the
+Poisson kernel $P_\delta$, $|\operatorname{Im}q_j(E+i\delta_j)|\le(P_{\delta_j}*\mathbf 1_{\R\setminus K})(E)$ for $\delta_j>0$, which tends to zero at the points of
+density of $K$, and the left side is zero for $\delta_j=0$. The Poisson integral of $q_j(\cdot+i\delta_j)^2$ at $z$ is
+$q_j(z+i\delta_j)^2\to0$. So every weak-star limit of these functions in $L^\infty(\R)$ vanishes, and
+\[
+ \int_K|q_j(E+i\delta_j)|^2dE=\operatorname{Re}\int_Kq_j(E+i\delta_j)^2dE+2\int_K\bigl(\operatorname{Im}q_j(E+i\delta_j)\bigr)^2dE\longrightarrow0 .
+\]
+Finally $F_j^{1/4}=F^{1/4}(1+q_j)/(1-q_j)$ at $E+i\delta_j$, and $F(E+i\delta_j)\to F(E+i0)$ almost everywhere.
+\end{proof}
+
+\begin{lemma}\label{lem:hullwaves}
+At every phase and almost every $E\in Z$ the boundary values of the Weyl functions satisfy (J2), respectively (C2), and have positive
+imaginary parts, and the absolutely continuous part of $H_\omega$ is carried by $Z$. So the wave $\varphi_\omega(x)=\varphi_\omega(x,E)$ with
+$\varphi_\omega(0)>0$ is defined, with
+\[
+ W(\overline{\varphi_\omega},\varphi_\omega)=i,\qquad
+ G_\omega(x,y;E+i0)=i\,\overline{\varphi_\omega(\min(x,y))}\,\varphi_\omega(\max(x,y)) .
+\]
+Let $\omega_j\to\omega$, $\delta_j\ge0$, $\delta_j\to0$ and let $K\subset Z$ have finite measure. For all $x,y\in\Lambda$
+\[
+ \varphi_{\omega_j}(x)\to\varphi_\omega(x),\qquad G_{\omega_j}(x,y;E\pm i\delta_j)\to G_\omega(x,y;E\pm i0)\qquad\text{in measure on }K .
+\]
+On the line the convergence is uniform for $x,y$ in bounded sets, and it holds also for the derivatives $\varphi_{\omega_j}'$ and the one-sided derivatives of $G_{\omega_j}$ in $x$.
+\end{lemma}
+
+\begin{proof}
+\emph{The common support.} Write $m_\pm$ for the Weyl functions, $\tilde m_\pm$ in Section~\ref{sec:jacobi}. Let $S_\omega$ be the union of the sets
+$\{\operatorname{Im}m_+(E+i0,\omega)>0\}$ and $\{\operatorname{Im}m_-(E+i0,\omega)>0\}$. It carries the absolutely continuous part of $H_\omega$, and no set smaller by
+more than a null set does. By minimality any phase $\omega'$ is a limit of $T_{x_j}\omega$ with $x_j\to+\infty$, and the coefficients then converge
+locally uniformly. So $m_+(E+i0,\omega')=-\overline{m_-(E+i0,\omega')}$ for almost every $E$ in the first set, by Remling
+\cite[Theorem~1.4]{Re11}, \cite[Theorem~4.1]{Re07}, and by reflection also in the second. The function $m_++m_-$ has nonzero boundary values almost
+everywhere, so $\operatorname{Im}m_\pm(E+i0,\omega')>0$ for almost every $E\in S_\omega$. Hence $S_\omega\subset S_{\omega'}$ up to null sets, and by symmetry the two agree. For almost
+every phase $S_\omega=Z$ up to a null set, by (J1), (J2) and (J4), respectively (C1)--(C3). This proves the first assertion. The formulas for $\varphi_\omega$ follow as in
+Sections~\ref{sec:continuum} and~\ref{sec:jacobi}, where only this relation was used.
+
+\emph{Convergence.} For fixed $x$ the functions $G_{\omega_j}(x,x;z)$ converge locally uniformly in the upper half-plane, on the line because $m_\pm$
+do \cite[Lemma~4.2]{Re07}. Their boundary values on $Z$ are $i|\varphi_{\omega_j}(x)|^2$, and $\varphi_{\omega_j}(x)\ne0$ by the Wronskian. So
+Lemma~\ref{lem:herglotzlimit} applies, and it remains to recover the other quantities from the diagonal.
+
+On the lattice put $g_n=G(n,n;z)$ and $h_n=2a(n)G(n,n+1;z)-1$. The formula for $G$ in terms of $u_\pm$ and the resolvent equation at $n$ give
+\[
+ h_n^2=1+4a(n)^2g_ng_{n+1},\qquad h_n+h_{n-1}=2(z-b(n))g_n .
+\]
+At $\omega_j$ and $z=E+i\delta_j$ the squares $h_n^2$, $h_{n-1}^2$ and the sum $h_n+h_{n-1}$ converge in measure. The limit of the sum is not zero for $E\ne b(n)$, so the difference
+$h_n-h_{n-1}=(h_n^2-h_{n-1}^2)/(h_n+h_{n-1})$ converges too, and with it $h_n$. The difference equation then gives all $G(x,y)$, and
+$\varphi(0)=(\operatorname{Im}g_0)^{1/2}$, $\varphi(1)=-iG(0,1)/\varphi(0)$ at height zero give the waves.
+
+On the line let $c,s$ be the solutions with $(c,c')(0)=(1,0)$, $(s,s')(0)=(0,1)$. By \eqref{eq:greenc}
+\[
+ G(x,x;z)=c(x)^2\mathcal M_{11}+2c(x)s(x)\mathcal M_{12}+s(x)^2\mathcal M_{22},
+\]
+where $\mathcal M$ is the Weyl--Titchmarsh matrix
+\[
+ \mathcal M=\frac{-1}{m_++m_-}\begin{pmatrix}1&\frac12(m_+-m_-)\\\frac12(m_+-m_-)&-m_+m_-\end{pmatrix}.
+\]
+The values at $x=0,1,2$ determine $\mathcal M$: the determinant of this linear system is
+\[
+ 2s(1)s(2)\bigl(c(1)s(2)-s(1)c(2)\bigr) .
+\]
+This is an analytic function of $z$ that
+vanishes only at the Dirichlet eigenvalues of $H_\omega$ on $(0,1)$, $(0,2)$ and $(1,2)$. The functions $c,s$ converge with their derivatives, uniformly for $x$ and $z$ in compact sets. So
+$\mathcal M_{\omega_j}(E+i\delta_j)$ converges in measure, and so does $m_\pm(E+i\delta_j,\omega_j)$ since the limit of $\mathcal M_{11}$ is not zero. This gives the kernels, and at height zero
+$\varphi(0)=(\operatorname{Im}\mathcal M_{11})^{1/2}$, $\varphi'(0)=m_+\varphi(0)$ give the waves. Heights below the axis follow by conjugation.
+\end{proof}
+
+For the means let integrals over subsets of $\Lambda=\Z$ be sums, with integer end points, and for $L>0$ put
+\[
+ D_L(\omega)=\int_{[0,L)}|\varphi_\omega(x)|^2dx,\qquad B_L(\omega)=\Bigl|\int_{[0,L)}\varphi_\omega(x)^2dx\Bigr| .
+\]
+
+\begin{lemma}\label{lem:hullmeans}
+Let $K\subset Z$ be compact and disjoint from a null set that carries the singular part of $dk$. Then, uniformly in $\omega$, as $L\to\infty$
+\begin{equation}\label{eq:hullmeans}
+ \int_K\Bigl|\frac{D_L(\omega)}L-m\Bigr|\,dE\longrightarrow0,\qquad\int_K\frac{B_L(\omega)}L\,dE\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+An increasing sequence of such sets covers $Z$ up to a null set. By covariance the lemma holds for blocks with any starting point, on both half-lines.
+
+\begin{proof}
+\emph{Upper bound.} Let $\rho_\omega(\chi)=\operatorname{Tr}\mathbf 1_{[0,1)}(X)\chi(H_\omega)\mathbf 1_{[0,1)}(X)$ for $\chi\in C_c(\R)$. This is a positive measure, continuous in $\omega$, with
+$\int\rho_\omega\,d\mu=dk$, and its absolutely continuous part has the density $D_1(\omega)/\pi$ on $Z$. On the line, vague continuity follows by Herglotz inversion from locally uniform convergence of the diagonal resolvent integrated over $[0,1)$.
+Take $\chi\ge\mathbf 1_K$. Integrating unit blocks with starting points in $[0,L)$ counts each point of $[1,L)$ with weight one, and the initial unit contributes a uniformly bounded error. Thus $\int_KD_L\,dE\le\pi\int\rho_{T_x\omega}(\chi)\,dx+O(1)$ over $x\in[0,L)$, uniformly in $\omega$, and unique ergodicity gives
+\[
+ \limsup_{L\to\infty}\sup_\omega\int_K\frac{D_L(\omega)}L\,dE\le\pi\int\chi\,dk .
+\]
+The infimum over $\chi$ is $\pi k(K)=\int_Km\,dE$, because $K$ avoids the singular part.
+
+\emph{Lower bound.} Let $Y_L=D_L-B_L\ge0$. Since $\varphi_{T_x\omega}$ is $\varphi_\omega(x+\cdot)$ up to a factor of modulus one,
+$Y_{L+M}(\omega)\ge Y_L(\omega)+Y_M(T_L\omega)$. Divide $[0,L)$ into blocks of length $l$ and average over the position of the first one: for every $R>0$
+\[
+ \frac{Y_L(\omega)}L\ge\frac1{lL}\int_{[0,L-l)}\min\bigl(Y_l(T_x\omega),R\bigr)\,dx .
+\]
+By Lemma~\ref{lem:hullwaves} the map $\omega\mapsto\min(Y_l(\omega),R)\in L^1(K)$ is continuous. Averages of a continuous function along orbits converge uniformly to its
+mean by unique ergodicity, also for values in $L^1(K)$, by approximation with finite sums of scalar functions times fixed vectors. So the right side converges
+in $L^1(K)$, uniformly in $\omega$, to $c_{l,R}=\E\min(Y_l,R)/l\le\E D_l/l=m$. By Theorem~\ref{thm:means} in the settings of Sections~\ref{sec:continuum} and~\ref{sec:jacobi},
+$Y_l/l\to m$ for almost every phase and energy, and Fatou's lemma gives $c_{l,R}\to m$ in $L^1(K)$ if first $R\to\infty$ and then $l\to\infty$.
+Hence the negative part of $Y_L/L-m$ tends to zero in $L^1(K)$, uniformly in $\omega$.
+
+Since $Y_L\le D_L$, the upper bound shows that the positive parts of $Y_L/L-m$ and $D_L/L-m$ tend to zero as well. So both quotients converge
+to $m$, and $B_L=D_L-Y_L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hulltransport}]
+\emph{(i)} By Lemma~\ref{lem:hullwaves} the construction of the representation in Sections~\ref{sec:continuum} and~\ref{sec:jacobi} applies at every phase. The bound $v\le2\|a\|_\infty$,
+respectively $v\le2\sqrt{E+M}$, and $v>0$ hold almost everywhere on $Z$ and do not depend on the phase.
+
+\emph{Exponential averages.} Let $\omega_j\to\omega$, $T_j\to\infty$, $\sigma=\pm1$, $a>0$, and let $h:\R\to[0,1]$ be continuous. We claim that for every $g\in L^2(\Lambda)$
+\begin{equation}\label{eq:hullexp}
+ \liminf_{j\to\infty}\int_0^\infty e^{-2as}\bigl\langle U_{j,\sigma T_js}g,\,h(X/(\sigma T_j))U_{j,\sigma T_js}g\bigr\rangle\,ds
+ \ge\int_0^\infty e^{-2as}\langle P_{\rm ac}g,h(s\mathcal V_\omega)P_{\rm ac}g\rangle\,ds ,
+\end{equation}
+where $P_{\rm ac}$ is the projection onto $\mathcal H_{\rm ac}(\omega)$. Both sides are quadratic forms bounded by $\|g\|^2/(2a)$, so we may assume that $g$ is supported in
+the open interval $(-N,N)$. Put $\delta_j=a/T_j$. By Lemmas~\ref{lem:hullwaves} and~\ref{lem:hullmeans} every subsequence has a further one along which, for almost every $E\in Z$: the waves
+$\varphi_{\omega_j}$ and the kernels $G_{\omega_j}(\cdot,\cdot\,;E+i\sigma\delta_j)$ converge as in Lemma~\ref{lem:hullwaves}, and with the matrix $C_j$ of Lemma~\ref{lem:frame}, formed with $\varphi_{\omega_j}$,
+\[
+ \delta_j\int_{[N,N+r/\delta_j)}C_j(x)\,dx\longrightarrow r\operatorname{diag}(m,-m)
+\]
+for all rational $r>0$, and likewise to the left of $-N$. The diagonal entries are monotone in $r$ and dominate the increments of the others, so the convergence is
+uniform for $r$ in bounded sets.
+
+Let $\sigma=1$ and $u_j=(H_{\omega_j}-E-i\delta_j)^{-1}g$. With $c_+=\langle\varphi_\omega,g\rangle$, $c_-=\langle\overline{\varphi_\omega},g\rangle$, the frame coefficients of $u_j$ converge to $(ic_+,0)$ at $N$ and to $(0,ic_-)$ at $-N$,
+and $\delta_j\|u_j\|^2=\operatorname{Im}\langle g,u_j\rangle$ is bounded. The proof of Lemma~\ref{lem:averaging} uses only this bound and the convergence of the primitives of $C_j$. So the frame coefficients at distance
+$r/\delta_j$ converge to $(ic_+e^{-mr},0)$ on the right and to $(0,ic_-e^{-mr})$ on the left, uniformly for $r\le R$. Hence for continuous $k:\R\to[0,1]$
+\[
+ \liminf_{j\to\infty}\delta_j\langle u_j,k(\delta_jX)u_j\rangle\ge\int_0^Rme^{-2mr}\bigl(|c_+|^2k(r)+|c_-|^2k(-r)\bigr)\,dr ,
+\]
+and we let $R\to\infty$. With $r=vs$ and $|c_\pm|^2=2\pi|\hat g_\pm|^2$ this is the right side of hypothesis (a) of Lemma~\ref{lem:motion} at the phase $\omega$. For $\sigma=-1$ use
+conjugation as in Proposition~\ref{prop:profile}. By \eqref{eq:plancherel} for $H_{\omega_j}$ and Fatou's lemma on $Z$, \eqref{eq:hullexp} holds along the subsequence, and
+therefore along the whole sequence.
+
+\emph{(ii)} Let $g\in\mathcal H_{\rm ac}(\omega)$. The left sides of \eqref{eq:hullexp} for $h$ and $1-h$ add to $\|g\|^2/(2a)$ before the limit, and so do the right sides. So \eqref{eq:hullexp} is an
+equality with a limit on the left. This is \eqref{eq:expav} for the operators $H_{\omega_j}$ and the velocity $\mathcal V_\omega$. We apply the
+extension of Lemma~\ref{lem:motion} to varying operators, stated after its proof, to the constant sequences $g\in\mathcal H_{\rm ac}(\omega)\cap D(H_\omega)$. Hypotheses (b) and (c) were checked in
+the proofs of Theorems~\ref{thm:jacobi} and~\ref{thm:continuum}, with constants depending only on $\|g\|$, $\|H_{\omega_j}g\|$ and the bounds of the coefficients. So the first two limits hold for these $g$.
+They extend to $f_j\to f$: the operators $U_{j,t}^*h(X/t)U_{j,t}$ are bounded by $\|h\|_\infty$, the averaged currents and $\mathcal V_\omega$ are bounded from $\mathfrak Q$, respectively $\mathfrak Q\cap\mathcal H_{\rm ac}(\omega)$, to
+$L^2(\Lambda)$ uniformly in $j$ and $t$, and $\mathcal H_{\rm ac}(\omega)\cap D(H_\omega)$ is dense in $\mathcal H_{\rm ac}(\omega)\cap\mathfrak Q$ by spectral cutoffs of $H_\omega$ in the form norm, equivalent on the line to the $H^1$ norm. For the position,
+$U_{j,t}^*XU_{j,t}f_j=Xf_j+\int_0^tU_{j,s}^*A_{\omega_j}U_{j,s}f_j\,ds$ on $\mathfrak Q\cap D(X)$, as in the same proofs.
+
+\emph{(iii)} Let $\omega_j\to\omega$. For each $j$ the limit in (ii) at the fixed phase $\omega_j$ gives $t_j>j$ with
+$\|U_{j,t_j}^*h(X/t_j)U_{j,t_j}f_{\omega_j}-h(\mathcal V_{\omega_j})f_{\omega_j}\|<1/j$. By (ii) the first term converges to $h(\mathcal V_\omega)f_\omega$, and so does the second. This is the continuity.
+If the convergence were not uniform, there would be phases $\omega_j\to\omega$ and times $|t_j|\to\infty$ with differences bounded away from zero, against (ii) and the continuity. The current and the position are treated in the same way.
+\end{proof}
+
+\emph{Spectral cutoffs.} A continuous choice of states in (iii) need not come from purely absolutely continuous spectrum. Suppose that the spectrum is purely absolutely continuous in a bounded
+open interval $I$ at every phase, and that no end point of $I$ is an eigenvalue at any phase. Then for fixed $g$ the states $f_\omega=\mathbf 1_I(H_\omega)g$ depend continuously on $\omega$, by strong resolvent
+convergence and approximation of $\mathbf 1_I$ by continuous functions, and on the line also in $H^1(\R)$, since they are bounded in $H^2(\R)$.
+
+\begin{corollary}\label{cor:continuumhull}
+In the following cases $t^{-1}U_t^*XU_tf$ converges in norm to a nonzero limit as $t\to\pm\infty$, for every nonzero $f\in D(X)$ on the lattice and every nonzero
+$f\in H^1(\R)\cap D(X)$ on the line, in case (e) with $f=\mathbf 1_{(E_0,\infty)}(H)f$.
+\begin{enumerate}
+\item[(a)] Reflectionless Jacobi matrices on $\Z$ with positive off-diagonal coefficients and homogeneous spectrum $S$: for some $c_S>0$,
+$|S\cap(E-r,E+r)|\ge c_Sr$ for $E\in S$ and $0<r<\operatorname{diam}S$.
+\item[(b)] The almost Mathieu operator $a(n)=1$, $b(n)=2\lambda\cos(2\pi(\theta+n\alpha))$ for every irrational $\alpha$, $|\lambda|<1$ and every $\theta$,
+uniformly in $\theta$ for fixed $\alpha$, $\lambda$ and $f$.
+\item[(c)] $-d^2/dx^2+V$ with $V$ in the class $SY(\mathfrak E)$ of Sodin and Yuditskii: $V$ is reflectionless and the spectrum is a
+homogeneous set $\mathfrak E$ of finite gap length \cite[Definition~2.3]{GY06}. This includes all bounded finite-gap potentials.
+\item[(d)] $-d^2/dx^2+V(\theta+\alpha x)$ with $\alpha\in\R^d$ Diophantine and $V$ real analytic on $\T^d$ and small,
+depending on $\alpha$ and the width of analyticity, for every $\theta$.
+\item[(e)] The operators in (d) without the smallness of $V$, for every $\theta$, with $E_0$ depending on $V$ and $\alpha$ but not on $\theta$.
+\end{enumerate}
+\end{corollary}
+
+For (d) Zhao \cite[Theorem~1]{Zh17} proved that $\|XU_tf\|/t$ stays between two positive constants. The corollary gives
+its limit $\|\mathcal V_\omega f\|$ and the strong limit of the position operator.
+
+\begin{proof}
+In each case we give a family as in Theorem~\ref{thm:hulltransport} with purely absolutely continuous spectrum at every phase, in (e) in $(E_0,\infty)$.
+
+(a) By the theorem of
+Sodin and Yuditskii \cite{SY97}, as stated in \cite[Theorem~1.3 and the paragraph
+following (1.10)]{Yu10}, the coefficients are almost periodic. The closure of the translates in the uniform norm is a compact
+abelian group on which the shift is translation by the generator of a dense subgroup, hence minimal and uniquely ergodic. The spectrum is constant by norm convergence.
+On $S$ we have $G(n,n;E+i0)=id_n(E)$ with $1/a(n)\le d_n+d_{n+1}$ by the Wronskian and $\int_Sd_n\,dE\le\pi$, so $a(n)\ge|S|/(2\pi)$. Reflectionlessness passes to the hull: the
+bounded harmonic functions $\arg G(n,n;z)$ converge in the upper half-plane along converging translates, so their boundary functions converge weak-star in
+$L^\infty$ and keep the value $\pi/2$ on $S$.
+Finally Gesztesy and Zinchenko \cite[Definition~2.2, Hypothesis~2.3 and Theorem~2.4]{GZ08}
+give purely absolutely continuous spectrum for each member of the hull, since $S$ has no isolated
+points and there are no eigenvalues outside $S$.
+
+(b) Irrational rotation of the circle is minimal and uniquely ergodic. For
+$0<|\lambda|<1$ Avila \cite[Main Theorem]{Av08} gives purely absolutely continuous
+spectrum at every phase. The case $\lambda=0$ is free.
+
+(c) By \cite[Theorem~2.5]{GY06}, which rests on \cite{SY95}, $V$ is uniformly almost periodic, and as in (a) the closure of its translates in the
+uniform norm carries a minimal uniquely ergodic flow, with evaluation at $0$ continuous. Each
+$W$ in the closure has the spectrum $\mathfrak E$ and is reflectionless, by the argument in (a) for $G(x,x;z)$. Thus $W\in SY(\mathfrak E)$ by \cite[Theorem~2.7]{GY06}, and its spectrum is purely absolutely
+continuous by \cite[Theorem~3.4]{GY06}.
+
+(d), (e) The flow $\theta\mapsto\theta+\alpha x$ on $\T^d$ is minimal and uniquely ergodic. Eliasson \cite{El92} proved that the spectrum is purely
+absolutely continuous if $V$ is small, and in $(E_0,\infty)$ in general. The smallness and $E_0$ depend on
+$V$ through its norm on a complex strip, which is the same for all translates.
+\end{proof}
+
+Case (b) extends beyond homogeneous spectra. Put
+$\beta(\alpha)=\limsup_n q_n^{-1}\log q_{n+1}$ for the continued fraction
+denominators $q_n$. For $0<\lambda<1$ the spectrum is homogeneous if
+$\beta(\alpha)=0$ by \cite[Theorem~1.5(3)]{LYZZ17}. In contrast, for
+$e^{-2\beta(\alpha)/3}<\lambda<1$ it is not homogeneous, and for
+$e^{-\beta(\alpha)/3}<\lambda<1$ it even fails the Parreau--Widom condition
+\cite[Theorem~3]{ALSZ23}. The uniform transport conclusion holds throughout
+both ranges.
+
+\begin{status}
+\#306, 27 December 2026 (Claude): one theorem and one proof in place of four, namely the lattice with purely absolutely continuous spectrum
+(Codex, 19 December), the line localized to an energy interval (Claude, 25 December), mixed spectrum, and moving phases and states (both Codex, 25 December).
+The fourth-root argument, the superadditive block bound and the moving states are Codex's. Proved above. The earlier proofs, by continuity in $L^1$ from the determinant of the two-site
+density and by $L^{1/2}$ bounds for Cauchy transforms, are in notes/draft-history.md. Independent review of this version and priority open.
+The script \texttt{check\_mixed\_hull.py} tests
+the block identity and the triangle inequality behind the superadditivity for free and variable coefficients
+in both settings, and Lemma~\ref{lem:herglotzlimit} for a scalar function with one atom. \texttt{check\_moving\_hull.py}
+tests it with moving atom weight and height, the lattice
+recovery of Lemma~\ref{lem:hullwaves} against direct inversion and the formula for $\mathcal M$ on the line against
+solutions integrated from free tails. The means \eqref{eq:hullmeans}: \texttt{check\_hull\_transport.py} (free, periods 5, 13, 34, almost Mathieu $\alpha=21/34$, $\lambda=\frac12$: the largest
+$\int B_N/(\pi N)$ over shifts at $N=32q+3$ is $0.06360$, $0.04484$, $0.02215$ and $0.02768$) and \texttt{check\_continuum\_hull.py} (free, and
+$V=0.5(\cos2\pi x+\cos2\pi(\alpha x+s))$, $\alpha=8/13$: worst value over eight phases $0.221$, $0.080$, $0.027$ at $L=26,104,416$). For
+$\alpha=233/377$ and energies in $[0.5,6]$ the worst relative error of $t^{-1}XU_tf$ against $U_t\mathcal Vf$ over eight phases is
+$0.469$, $0.211$, $0.119$, $0.070$ at $t=4,8,16,32$. For $\alpha=610/987$ and two phases it is $0.059$, $0.034$, $0.028$ at $t=32,64,90$.
+No script tests a mixed strictly ergodic family, infinitely many gaps or the joint limit in time and phase.
+Read: \cite[p.~1014]{DMY24}, \cite[Theorem~1.4 and Proposition~4.1]{Re11}, \cite{Re07}, Sections~1 to~4 (Theorem~4.1 is proved there by reference to \cite{Re11}),
+\cite[Theorem~1.3]{Yu10}, \cite[Theorem~2.4]{GZ08}, \cite{GY06}, Sections~1 and~2 and the statement of Theorem~3.4, \cite{Zh17}, Section~1 and Proposition~1.
+Not read: \cite{SY97} (used through \cite{Yu10}), \cite{SY95} (through \cite{GY06}), \cite{El92}, of which only the
+abstract and the accounts in \cite{Zh17} and in Oberwolfach Report 17/2012 were read. That the threshold is the same for all translates is
+inferred from the form of the smallness condition quoted there. Searches on 2026-12-25 found no strong limit for quasi-periodic
+operators in the continuum.
+\end{status}
+
+\subsection*{Finitely many gaps}
 Here finite-gap means a two-sided reflectionless Jacobi matrix with $a(n)>0$ and spectrum
 $\mathfrak e=\bigcup_{j=0}^r[E_{2j},E_{2j+1}]$, $E_0<\cdots<E_{2r+1}$.
 Write $\Omega$ for the closure of its translates in the uniform norm on the two coefficient sequences.
@@ -1196,7 +1488,7 @@ Since $\mathcal V_\omega$ commutes with $J$, integration gives
  \int_0^t U_s^* A U_s\,ds=t\mathcal V_\omega+U_t^*K_\omega U_t-K_\omega .
 \]
 This proves the estimates with $C=2\sup_\omega\|K_\omega\|$, by the position identity
-on $D(X)$ in the proof of Theorem~\ref{thm:velocity}. The bounds used for this supremum
+on $D(X)$ in Lemma~\ref{lem:motion}(ii). The bounds used for this supremum
 apply to every initial divisor for the given edges. To see the exponential decay, take
 $M>\max_{\mathfrak e}P_*^2$ and expand
 \[
@@ -1233,291 +1525,132 @@ Read the finite-gap formulas in \cite[Chapters~8 and~9]{Te00} and
 \end{status}
 
 \medskip
-\noindent\textbf{Strict ergodicity and homogeneous spectra.}
-For the qualitative conclusion the number of gaps can be arbitrary.
-Call $J$ reflectionless on $S$ if $G(n,n;E+i0)$ is purely imaginary for almost every
-$E\in S$ at every site. A compact set $S$ of positive diameter is homogeneous if
-$|S\cap(E-r,E+r)|\ge c_S r$ for $E\in S$, $0<r<\operatorname{diam}S$, with $c_S>0$.
+\noindent\textbf{The line.}
+Now let $H=-d^2/dx^2+q$ on $L^2(\R)$ with $q$ a real bounded algebro-geometric potential
+\cite[Remark~1.24]{GH03} and $\sigma(H)=\bigcup_{j=0}^{r-1}[E_{2j},E_{2j+1}]\cup[E_{2r},\infty)$, $E_0<\cdots<E_{2r}$. Put $R(z)=\prod_{i=0}^{2r}(z-E_i)$ and
+$A=-2i\,d/dx$. By Corollary~\ref{cor:continuumhull}(c) the conclusions of Theorem~\ref{thm:continuum} hold for every such $q$.
+Here the error is explicit, and the velocity is an algebraic function of two commuting differential operators.
 
-\begin{theorem}\label{thm:hulltransport}
-Suppose the Jacobi family of Section~\ref{sec:jacobi}, with $0<c\le f_1\le C$ and $|f_2|\le C$, has continuous coefficient functions
-on a compact metric space $\Omega$, and $T$ is a minimal uniquely ergodic homeomorphism.
-Assume $J_\omega$ has purely absolutely continuous spectrum for every $\omega$.
-Let $S$ be the essential support of the spectral measures, common modulo null sets
-as shown below. Then at every phase, with $v=1/(\pi k')$ and
-$\mathcal V_\omega=\mathcal U_\omega^{-1}\operatorname{diag}(v,-v)\mathcal U_\omega$
-in the two-channel representation on $S$,
+\begin{theorem}\label{thm:finitegapcontinuum}
+There are a monic polynomial $F_*$ of degree $r$, depending only on the band edges and with one zero in each open gap, a formally
+symmetric differential operator $\mathcal P$ of order $2r+1$ with bounded coefficients, and a bounded self-adjoint operator $K$ on
+$L^2(\R)$ such that
 \[
- \frac1t\int_0^t U_s^* A U_s f\,ds\longrightarrow\mathcal V_\omega f
- \quad(f\in\ell^2(\Z)),\qquad
- \frac1t U_t^*XU_t f\longrightarrow\mathcal V_\omega f
- \quad(f\in D(X)).
+ [\mathcal P,H]=0,\qquad \mathcal P^2=R(H),\qquad \mathcal V=2\mathcal P\,F_*(H)^{-1},
 \]
-The limits as $t\to\pm\infty$ are in norm, uniformly in $\omega$ for each fixed $f$, and
-$\ker\mathcal V_\omega=\{0\}$. In particular, every two-sided reflectionless Jacobi matrix
-with positive off-diagonals and homogeneous spectrum has strong ballistic transport
-for every nonzero $f\in D(X)$. So does the almost Mathieu operator with $a(n)=1$,
-$b(n)=2\lambda\cos(2\pi(\theta+n\alpha))$ for every $|\lambda|<1$, irrational
-$\alpha$ and every $\theta$, with convergence uniform in $\theta$ for fixed $\alpha,\lambda,f$.
+\[
+ U_t^*(X+K)U_t=X+K+t\mathcal V\qquad\text{on }H^1(\R)\cap D(X),\ t\in\R .
+\]
+Consequently, with $C$ depending only on the band edges, for $t\ne0$
+\[
+ \left\|\frac1t\int_0^tU_s^*AU_sf\,ds-\mathcal Vf\right\|\le\frac{C\|f\|}{|t|},\qquad
+ \left\|\frac1tU_t^*XU_tf-\mathcal Vf\right\|\le\frac{\|Xf\|+C\|f\|}{|t|}
+\]
+for $f\in H^1(\R)$ and $f\in H^1(\R)\cap D(X)$, respectively. The constant $C$ in the first estimate can be replaced by a function
+of $t$ tending to zero only if $q$ is constant.
 \end{theorem}
 
+For one gap $K$ is the real part of $\bigl(\int_0^x(\mu_*-\mu)\,dy-d/dx\bigr)(H-\mu_*)^{-1}$, where $\mu(x)$ is the zero of the
+diagonal Green's function in the gap and $\mu_*$ its mean. The reason for the bounded correction is that $X+K$ acts on the waves as
+$-iv\,\partial_E$ up to a scalar, the generator of translations in quasimomentum. The position $X$ itself differs from this only by
+the motion of the zeros $\mu_j$, which go around the gaps with fixed mean frequencies.
+
 \begin{proof}
-\emph{A common measurable support.}
-Decouple $J_\omega$ across one bond. Let $S_\omega$ be the union of the positivity
-sets of the absolutely continuous densities for the two half-line endpoint vectors.
-These vectors are cyclic on their respective half-lines, and the coupling is finite rank.
-By Kato--Rosenblum, $S_\omega$ represents the absolutely continuous measure class
-of $J_\omega$, modulo null sets. We use the positivity sets, without taking closures.
-
-Fix any two phases $\omega,\omega'$. Minimality and continuity make $J_{\omega'}$
-a right limit of the right half-line at $\omega$. Take $n_j\to+\infty$ with
-$T^{n_j}\omega\to\omega'$. Thus $J_{\omega'}$ is reflectionless on the first
-positivity set by Remling \cite[pp.~129--130, Theorem~1.4]{Re11}.
-Applying the same argument in the negative direction, with the spatial order
-reversed on both operators, gives reflectionlessness on the second set as well.
-Here the reflectionless condition on all diagonal entries is invariant under
-reversal. Hence $S_\omega\subset S_{\omega'}$ modulo null sets by
-\cite[Proposition~4.1(b)]{Re11}, and interchange of the phases gives equality.
-Choose one bounded Borel representative $S$. All phases are reflectionless on
-$S$, and pure absolute continuity ensures that all spectral measures are carried
-by $S$. This is the only use of minimality.
-
-\emph{Boundary data at an individual phase.}
-For each $\omega$, take upper boundary values at almost every $E\in S$.
-All entries exist and are finite by polarization, and $g_n=G(n,n)=i d_n$ with $d_n>0$
-(apply \cite[Theorem~B.8(ii)]{Te00} also to $-1/g_n$).
-Set $h_n=2a(n)G(n,n+1)-1$. The Green kernel and the resolvent equation give
-\[
- h_n^2=1+4a(n)^2g_ng_{n+1},\qquad
- h_n+h_{n-1}=2(E-b(n))g_n .
-\]
-Thus $h_n$ is real or purely imaginary. If real and nonzero it forces $h_{n-1}$ real
-and $E=b(n)$, which we may exclude. As in Theorem~\ref{thm:finitegapvelocity},
-the two Weyl ratios are conjugates. For the right solution normalized by
-$\varphi_\omega(0)=\sqrt{d_0}$ we have
-\[
- W(\overline\varphi,\varphi)=i,\quad |\varphi(n)|^2=d_n,\quad
- G(n,l)=i\overline{\varphi(n)}\varphi(l)\quad(n\le l).
-\]
-These formulas give the unitary $\mathcal U_\omega$ of Proposition~\ref{prop:rep}
-by its proof, since the diagonal measures are purely absolutely continuous.
-In particular $\int_S d_n\,dE=\pi$. By covariance and averaging,
-$m=\int_\Omega d_0\,d\mu=\pi k'$ is positive and finite almost everywhere on $S$.
-Averaging $d_0+d_1\ge 1/a(0)$ gives $v=1/m\le 2\|a\|_\infty$.
-
-\emph{Continuity in energy integral.}
-The two-site matrix
-\[
- B_\omega=2a(0)\operatorname{Im}\bigl(G(n,l)\bigr)_{n,l=0,1}
-\]
-is real positive definite of determinant one, by the Wronskian. If $\omega_j\to\omega$,
-then $B_j\,dE\to B\,dE$ weakly on a fixed compact interval containing $S$. Indeed these are spectral matrix measures
-times $2\pi a(0)$, and the operators converge strongly with a common bound.
-Here and below subscripts $j$ denote $\omega_j$ and an omitted phase denotes $\omega$.
-We claim $B_j\to B$ in $L^1(S)$. Write
-\[
- z=(2,B_{00}-B_{11},2B_{01}),\qquad w=\operatorname{tr}B=|z|,\qquad u=z/w
-\]
-and likewise with subscript $j$; here $|z|^2=(\operatorname{tr}B)^2-4\det B+4$, so $w=|z|$ uses $\det B=1$, and $|u|=1$.
-For every continuous vector function $p$ on that interval,
-\[
- \int_S |u_j-p|^2 w_j\,dE
- =\int_S\bigl((1+|p|^2)w_j-2p\cdot z_j\bigr)\,dE
- \longrightarrow \int_S|u-p|^2w\,dE ,
-\]
-since the middle integrand is linear in the entries of $B_j$. Since $w_j,w\ge2$,
-\[
- \|u_j-u\|_{L^2(S)}\le2^{-1/2}\Bigl(\Bigl(\int_S|u_j-p|^2w_j\,dE\Bigr)^{1/2}+\Bigl(\int_S|u-p|^2w\,dE\Bigr)^{1/2}\Bigr),
-\]
-and approximating $u$ in $L^2(w\,dE)$ by such $p$ gives $u_j\to u$ in $L^2(dE)$. The first coordinate of $u$ is $2/w$,
-strictly positive almost everywhere, so $w_j\to w$ in measure. Testing the weak convergence with the constant
-function gives $\int_Sw_j\,dE\to\int_Sw\,dE$. Along almost everywhere convergent subsequences dominated convergence gives
-$\int_S\min(w_j,w)\,dE\to\int_Sw\,dE$, so
-\[
- \int_S|w_j-w|\,dE=\int_Sw_j\,dE+\int_Sw\,dE-2\int_S\min(w_j,w)\,dE\longrightarrow0 ;
-\]
-no uniform pointwise bound on $w_j$ is needed. Now $z_j=w_j u_j\to z$ in $L^1$, proving the claim.
-
-In particular $\varphi_j(0)\to\varphi(0)$ in measure, and so also at site one since
-$\varphi(1)=(B_{01}-i)/(2a(0)\varphi(0))$. The recurrence gives convergence at every
-fixed site. It is in $L^2(S)$ since $|\varphi_j(n)|^2=d_{j,n}$ converges in $L^1$
-by the same argument at $T^n\omega$. Thus $\mathcal U_j\to\mathcal U$ strongly on
-finitely supported vectors and hence everywhere. The adjoints converge strongly too,
-by unitarity. In particular $\mathcal V_j\to\mathcal V$ strongly.
-
-\emph{Two means in $L^1(S)$.}
-For $N\to\infty$ we have, uniformly in $\omega$,
-\begin{equation}\label{eq:hullmeans}
- \left\|\frac1N\sum_{n=0}^{N-1}d_n-m\right\|_1\longrightarrow0,\qquad
- \frac{F_N(\omega)}{N}\longrightarrow0,\qquad
- F_N(\omega)=\int_S\left|\sum_{n=0}^{N-1}\varphi_\omega(n)^2\right|dE .
+\emph{The zeros.} For $r=0$ take $F_*=1$, $\mathcal P=A/2$ and $K=0$ since $q=E_0$. Suppose $r\ge1$. The diagonal Green's function is $iF/(2w)$ with $w^2=R$ and
+$F(z,x)=\prod_{j=1}^r(z-\mu_j(x))$, $\mu_j(x)\in[E_{2j-1},E_{2j}]$, where
+\begin{equation}\label{eq:fgriccati}
+ \tfrac12FF_{xx}-\tfrac14F_x^2-(q-z)F^2=R,\qquad q=\sum_iE_i-2\sum_j\mu_j .
 \end{equation}
-For the first assertion use unique ergodicity on the continuous $L^1$-valued function
-$d_0$. The scalar uniform ergodic theorem follows by taking weak limits of empirical
-probabilities, which must be invariant. The vector version follows by uniform
-approximation by finite sums of continuous scalar functions times fixed vectors,
-using a partition of unity.
+The $\mu_j$ move on circles that cover the gaps twice \cite[(1.13), (1.66), (1.83) and Remark~1.24]{GH03}. Write
+$\mu_j=\frac12(E_{2j-1}+E_{2j})+\frac12(E_{2j}-E_{2j-1})\cos\alpha_j$. By \eqref{eq:fgriccati} at $z=\mu_j$ the Dubrovin equations
+are, after a choice of orientation of each circle,
+\begin{equation}\label{eq:fgangles}
+ \alpha_j'=\frac{2\sqrt{m_j(\mu_j)}}{\prod_{k\ne j}|\mu_j-\mu_k|},\qquad
+ m_j(\mu)=\prod_{i\ne2j-1,2j}|\mu-E_i| .
+\end{equation}
+This is a smooth vector field on a torus, with components bounded above and below by positive constants depending only on the edges.
+Hence $q$, the coefficients of $F$ and all their $x$-derivatives are bounded in absolute value in terms of the edges.
 
-For the second assertion $F_N$ is continuous by the $L^2$ continuity just proved.
-Changing the base site multiplies the translated wave by a unimodular factor, so
+\emph{Bounded primitives.} Let $f$ be holomorphic near the closed gaps. The sign of $\prod_{k\ne j}(\mu_j-\mu_k)$ is fixed, so
+by \eqref{eq:fgangles}
 \[
- F_{N+M}\le F_N+F_M\circ T^N,\qquad F_N\le\pi N .
+ \sum_{j=1}^r\frac{f(\mu_j)}{\prod_{k\ne j}(\mu_j-\mu_k)}=\frac{d}{dx}\sum_{j=1}^r\Phi_j(\alpha_j),\qquad
+ \Phi_j(\alpha)=\pm\int_0^\alpha\frac{f(\mu_j(\beta))}{2\sqrt{m_j(\mu_j(\beta))}}\,d\beta ,
 \]
-For $\mu$-almost every phase the integrand divided by $N$ tends to zero almost
-everywhere on $S$, by Lemma~\ref{lem:means} and Theorem~\ref{thm:means} in their
-Jacobi form. Indeed their proofs need only the covariant Weyl ratios, the integrable
-diagonal density and the Wronskian identities above. The integrand divided by $N$
-is bounded by the averages of $d_n$, which converge in $L^1$ by the first assertion
-and hence are uniformly integrable for each phase.
-Thus $F_N/N\to0$ almost surely and $\int_\Omega F_N\,d\mu/N\to0$.
-For fixed $l\le N$, decompose into blocks of length $l$ and average over the $l$
-possible starting offsets. Bounding both incomplete blocks gives
+and $\Phi_j(\alpha)-c_j(f)\alpha$ is periodic. For $f=\mu^i$, $0\le i<r$, the left side is $1$ if $i=r-1$ and zero otherwise.
+The matrix $(c_j(\mu^i))$ is invertible: a real polynomial of degree less than $r$ in its left kernel would have mean zero against a positive
+weight over each of the $r$ gaps, hence $r$ zeros. Thus $\alpha_j(x)=\alpha_j(0)+\kappa_jx+O(1)$ with $\kappa_j$ depending only on the edges.
+For $f=1/(z-\mu)$ the left side is $1/F(z,x)$ by partial fractions. Therefore
+\begin{equation}\label{eq:fgphase}
+ \int_0^x\frac{dy}{F(z,y)}=\Lambda(z)x+O(1)
+\end{equation}
+uniformly for $z$ in compact sets away from the closed gaps, and by Cauchy's estimate the same holds after differentiation in $z$.
+
+\emph{Derivative of the waves.} On the interior of a band take $w$ real with the sign of $F$, and put
 \[
- F_N(\omega)\le 2\pi l+\frac1l\sum_{n=0}^{N-1} F_l(T^n\omega).
+ d=\frac{F}{2w}>0,\qquad \varphi=\sqrt d\,\exp\Bigl(iw\int_0^x\frac{dy}F\Bigr),\qquad
+ \rho=\frac{\varphi_x}{\varphi}=\frac{F_x/2+iw}{F} .
 \]
-Divide by $N$, let $N\to\infty$ by unique ergodicity, then let $l\to\infty$.
-This proves \eqref{eq:hullmeans}. The same bounds apply to blocks with arbitrary
-starting sites, in particular on the negative half-line.
-
-\emph{Resolvents with varying phase.}
-Fix $\omega_j\to\omega$, $T_j\to\infty$, $a>0$, $\delta_j=a/T_j$ and $\sigma=\pm1$.
-At any fixed pair of sites,
+By \eqref{eq:fgriccati} these solve $H\varphi=E\varphi$, with $\overline\varphi\varphi_x-\overline\varphi_x\varphi=i$. They are the
+waves of Theorem~\ref{thm:continuum}. A dot denotes $\partial_E$. Since $(H-E)\dot\varphi=\varphi$, the Wronskian
+$\overline\varphi\dot\varphi_x-\dot\varphi\overline\varphi_x=d\dot\rho+i\dot\varphi/\varphi$ has derivative $-d$. Hence
+\begin{equation}\label{eq:fgdot}
+ \frac{\dot\varphi}{\varphi}=\frac i{2w}\int_0^xF\,dy+i\,d\dot\rho+c_1(E) .
+\end{equation}
+By \eqref{eq:fgphase} the left side is $i\,\partial_E(w\Lambda)\,x+O(1)$, and $d\dot\rho$ is bounded. So
+$\int_0^xF(E,y)\,dy=2w\,\partial_E(w\Lambda)\,x+O(1)$ at each interior energy. Interpolation in $E$ gives a monic polynomial
+$F_*$ of degree $r$ depending only on the edges, and a polynomial $Q(x,\cdot)$ of degree at most $r-1$ with
 \[
- G_{\omega_j}(n,l;E+i\sigma\delta_j)\longrightarrow G_\omega(n,l;E+i\sigma0)
- \quad\text{in measure on } S .
+ \int_0^xF(z,y)\,dy=xF_*(z)+Q(x,z),
 \]
-Indeed the spectral measures converge in total variation by the $L^2$ convergence
-of the waves and the representation formula. To see why varying heights cause
-no difficulty, for a positive finite measure $\lambda$ write $F(z)=\int(x-z)^{-1}d\lambda(x)$.
-The positive harmonic function $H(z)=\operatorname{Re}\sqrt{-iF(z)}$ dominates
-$|F(z)|^{1/2}/\sqrt2$. For $\delta>0$, $H(z+i\delta)$ is bounded in the upper
-half-plane. Its Poisson formula at $i$ gives
+whose coefficients are bounded in $x$ in terms of the edges. At the two ends of a gap $F$ has weakly opposite signs, and its means there are
+not zero because \eqref{eq:fgangles} keeps $\alpha_j$ moving. So $F_*$ has a zero in each open gap, and $v=2w/F_*>0$ on the
+open bands. This is the speed $1/(\pi k')$, since $\pi k'$ is the mean of $d$.
+
+\emph{The correction.} Differentiate $\rho F=F_x/2+iw$ in $E$ and multiply \eqref{eq:fgdot} by $-ivF_*\varphi$. Writing $F(z,x)=\sum_{j=0}^r f_j(x)z^j$ and placing powers of $H$ on the right, put
 \[
- \int_S |F(E+i\delta)|^{1/2}dE\le C_S H(i+i\delta)\le C_S\sqrt{\lambda(\R)} .
+ L=Q(x,H)+\sum_{j=1}^r j\left(\tfrac12 f_j'(x)-f_j(x)\frac d{dx}\right)H^{j-1},\qquad M=XF_*(H)+L .
 \]
-Apply this to the positive and negative parts of the real measure difference,
-then take the boundary limit for the fixed measure. The lower half-plane follows by
-conjugation.
+Then $M\varphi=F_*(E)\bigl(-iv\dot\varphi+c(E)\varphi\bigr)$ with a scalar $c(E)$. Applying $H-E$ gives
+\begin{equation}\label{eq:fgcommutator}
+ 2\mathcal P\varphi=2w\varphi,\qquad 2\mathcal P:=i[H,M]=AF_*(H)+i[H,L] .
+\end{equation}
+The order of $L$ is at most $2r-1$, so $\mathcal P$ has order $2r+1$. Its coefficients are bounded and purely imaginary, hence
+$\mathcal P\overline\varphi=-w\overline\varphi$. The differential operators $[\mathcal P,H]$ and $\mathcal P^2-R(H)$ annihilate
+$\varphi(\cdot,E)$ for all $E$ in a band and therefore vanish. Pairing the formal adjoint $\mathcal P^\dagger$ on
+$C_c^\infty(\R)$ with the waves shows that it is multiplication by $\pm w$ in the representation $\mathcal U$. So it is symmetric, and
+$\mathcal P^\dagger=\mathcal P$. Thus $2\mathcal P=\mathcal VF_*(H)$ on $H^{2r+1}(\R)$.
 
-Take $f$ supported in $[-K,K]$. From any subsequence choose a further subsequence
-on which the preceding convergence and the fixed-site wave convergence hold almost
-everywhere for all sites. By \eqref{eq:hullmeans} and another diagonal selection we
-can require, for almost every $E\in S$ and each rational $r>0$,
+By the location of its zeros $F_*(H)$ has a bounded inverse from $L^2$ to $H^{2r}$, with norm controlled by the edges. So
+$\widetilde K=LF_*(H)^{-1}$ is bounded on $L^2$ with such a bound and maps $H^2$ to $H^3$, and \eqref{eq:fgcommutator} gives
+$A+i[H,\widetilde K]=\mathcal V$ on $H^2(\R)$. Let $K=\frac12(\widetilde K+\widetilde K^*)$. As $A$ and $\mathcal V$ are symmetric,
+$i[H,K]=\mathcal V-A$ as a form on $H^2(\R)$. Integration along the evolution gives
 \[
- \delta_j\sum_{K<n\le K+r/\delta_j} C_j(n)
- \longrightarrow r\operatorname{diag}(m,-m)
+ \int_0^tU_s^*AU_sf\,ds=t\mathcal Vf-\bigl(U_t^*KU_t-K\bigr)f ,
 \]
-and likewise for $-K-r/\delta_j\le n<-K$, where $C_j$ is the matrix of
-Lemma~\ref{lem:frame} formed with $\varphi_j$. Indeed each limit holds in $L^1(S)$
-before selection. The positive first diagonal sums are monotone in $r$, and their
-increments dominate all other increments. Thus both convergences are uniform on
-compact $r$-intervals at each such energy.
+first for $f\in H^2(\R)$ and then for $f\in H^1(\R)$, where $A$ and $\mathcal V$ are bounded into $L^2$ and $U_s$ is uniformly bounded.
+The position identity on $H^1(\R)\cap D(X)$ in the proof of Theorem~\ref{thm:continuum} gives the rest, with $C=2\|K\|$.
 
-For $\sigma=1$ put $u_j=(J_{\omega_j}-E-i\delta_j)^{-1}f$ and
-$c_+=\langle\varphi_\omega,f\rangle$, $c_-=\langle\overline{\varphi_\omega},f\rangle$.
-The initial frame coefficients at $K$ and $-K-1$ tend to $(ic_+,0)$ and $(0,ic_-)$
-by fixed-site convergence. Moreover
-$\delta_j\|u_j\|^2=\operatorname{Im}\langle f,u_j\rangle$ stays bounded
-by convergence on the finite support of $f$.
-The proof of Lemma~\ref{lem:averaging} therefore applies on each bounded interval
-in the scaled coordinate. Its compactness estimate uses the bound just given and
-the increments of the diagonal sums, and the limiting integral equation uses only
-the convergence of the matrix sums, whose total variations on $[0,R]$
-are bounded by twice the diagonal sums there.
-The two limiting frames are $(ic_+e^{-mr},0)$ and $(0,ic_-e^{-mr})$.
-Consequently for any bounded continuous $0\le h\le1$ and $R>0$,
-\[
- \delta_j\sum_{K<n\le K+R/\delta_j}|u_j(n)|^2 h(n/T_j)
- \longrightarrow |c_+|^2\int_0^R m e^{-2mr}h(r/a)\,dr .
-\]
-Indeed the uniform frame error multiplies a bounded diagonal sum, and the latter
-converges against continuous weights. On the left use $c_-$ and $h(-r/a)$.
-For $\sigma=-1$ apply conjugation to the formula for $\bar f$ and reverse the sign
-of the scaled position. This exchanges the two half-lines.
-
-\emph{Passage to individual times.}
-Use \eqref{eq:plancherel} with $T_j,\omega_j$ and denote the energy integrand by
-$I_j(h,E)$. Discard all sites outside the two finite sums above, then let $R\to\infty$.
-For either sign, substituting $r=avs$ gives the lower bound
-\[
- \liminf_j I_j(h,E)\ge
- \sum_{\tau=\pm1}\frac{|c_\tau|^2}{2\pi}
-    \int_0^\infty e^{-2as}h(\tau sv)\,ds\qquad\text{a.e. on } S .
-\]
-For $h$ and $1-h$ the integrals of the two right sides add to $\|f\|^2/(2a)$
-by unitarity, exactly the sum of the integrals on the left before taking limits.
-Fatou's lemma thus gives convergence of the integrals for $h$, with no tail
-estimate. The limit is independent of the extracted subsequence, so for the original
-sequence we have the exponential averages in the proof of Theorem~\ref{thm:velocity}
-with $\mathcal V_\omega$ at the limiting phase. This holds for each $a>0$
-separately, and extends by density to all $f$.
-
-The remaining steps of that proof are uniform along this sequence. For smooth
-compactly supported $h$, the Lipschitz constant for the functions $F_{T_j}$ there is
-at most $2\|a\|_\infty\|h'\|_\infty\|f\|^2$, with $\|a\|_\infty$ the hopping bound.
-Concentration at $s=1$, polarization and application to $|h|^2$ give the strong
-limit $h(\mathcal V_\omega)$. For the position cutoff at $RT_j$ the limsup of the
-error in the averaged current is at most $C R^{-1/2}\|f\|$, by the same commutator
-estimate depending only on the hopping bound and the cutoff. Letting $R\to\infty$
-gives the current limit $\mathcal V_\omega f$. The position identity adds only
-$Xf/(\sigma T_j)$ on $D(X)$. Strong continuity of $\mathcal V_\omega$ and compactness
-of $\Omega$ now give the asserted uniformity, and $v>0$ almost everywhere gives
-the kernel assertion.
-
-\emph{The homogeneous case.}
-Let $J$ be reflectionless on its homogeneous spectrum $S$. By the theorem of
-Sodin and Yuditskii \cite{SY97}, as stated in \cite[Theorem~1.3 and the paragraph
-following (1.10)]{Yu10}, its coefficients are almost periodic.
-The uniform translation hull is compact and uniquely ergodic: it is the completion
-of the translates, with their translation-invariant distance, hence a compact
-abelian group with a dense cyclic subgroup. Thus the shift is minimal and
-invariance under the generator implies invariance under the group. The spectrum is constant by norm convergence.
-The Wronskian bound $1/a(n)\le d_n+d_{n+1}$ gives $a(n)\ge |S|/(2\pi)$
-by integration, even using only that the absolutely continuous masses are at most one.
-Reflectionlessness passes to the hull. Indeed the bounded harmonic functions
-$\arg g_n(z)$ converge in the upper half-plane along any converging sequence of
-translates. Their boundary functions therefore converge weak-star in $L^\infty$
-by uniqueness of Poisson extension, preserving the value $\pi/2$ on $S$.
-Finally Gesztesy and Zinchenko \cite[Definition~2.2, Hypothesis~2.3 and Theorem~2.4]{GZ08}
-give purely absolutely continuous spectrum for each hull member: $S$ has no isolated
-points and there are no eigenvalues outside $S$. This verifies all the hypotheses.
-
-\emph{The almost Mathieu case.}
-Irrational rotation of the circle is minimal and uniquely ergodic. For
-$0<|\lambda|<1$ Avila \cite[Main Theorem]{Av08} gives purely absolutely continuous
-spectrum at every phase. The case $\lambda=0$ is free.
+\emph{Sharpness.} If $Y(t)=K-U_t^*KU_t$ tends to zero in norm along $t\to+\infty$ or $t\to-\infty$, then $Y\equiv0$ as in Theorem~\ref{thm:finitegapvelocity}.
+Hence $A=\mathcal V$ on $H^2(\R)$ and $0=[H,A]=2iq'$.
 \end{proof}
 
+By \cite[(1.18)]{GH03} and \eqref{eq:fgcommutator}, $i\mathcal P$ is the operator $P_{2r+1}$ of the Lax pair of the stationary KdV
+hierarchy. The same is true on the lattice: in Theorem~\ref{thm:finitegapvelocity} the operator $\mathcal V_\omega P_*(J_\omega)$ is a finite difference operator that
+commutes with $J_\omega$, and its square is $-R(J_\omega)$. In both cases the asymptotic velocity is a commuting
+operator of the hierarchy divided by a polynomial in the Hamiltonian, whose zeros are the critical points of the quasimomentum in the gaps.
+
 \begin{status}
-Proved above, added on 2026-12-19. Independent review and priority check pending.
-The script \texttt{check\_hull\_transport.py} (1.3~s) checks the determinant and the
-weighted direction identity symbolically. For the free operator $F_N/(\pi N)$ falls
-from $0.22905$ at $N=8$ to $0.00687$ at $512$ although the normalized geometric sum
-has supremum one. For rational rotations of periods $5,13,34$ it checks the block
-inequality at every starting site, reattaches the half-lines by a Schur complement,
-and checks the spectral matrix against a separate
-finite-interval resolvent at $0.19+0.31i$ to $10^{-11}$.
-At $N=32q+3$, $q$ the period, the largest $F_N/(\pi N)$ over shifts is
-$0.06360,0.04484,0.02215$ respectively with $512$ angular nodes.
-For the almost Mathieu approximant $\alpha=21/34$, $\lambda=1/2$ the same figure is
-$0.02768$. See Section~\ref{sec:tests} for direct evolution.
-Finite approximants cannot verify an infinite-gap assertion.
-Read \cite[p.~1014]{DMY24}, \cite[Theorem~1.4 and Proposition~4.1]{Re11},
-\cite[Theorem~1.3]{Yu10} and \cite[Theorem~2.4]{GZ08}.
-The result of \cite{SY97} was checked through Yuditskii's restatement.
+Proved above, added by Claude on 25 December 2026. check\_finite\_gap\_schrodinger.py (5~s): (A) for one and two gaps, exactly,
+$i[H,M]$ has order three and five, does not contain $F_*$ or $Q$, and commutes with $H$ by the stationary equation. (B) Lam\'e
+potentials with one and two gaps in Bloch fibres: $A+i[H,K]=\mathcal V$ on the first nine bands to $10^{-11}$, and the integrated identity at $t=-17,1,200$.
+(C) Two gaps with distinct frequencies: the angles and all primitives stay within $1.61$ of linear functions on $[0,600]$ and do not grow; the zeros of $F_*$ lie in
+the gaps; the means agree for two initial divisors to $10^{-9}$. (D) The scalar $c(E)$ is constant in $x$ to $2\cdot10^{-8}$ at one energy in each
+band, against variations of $0.4$ to $2.2$ without $L$. Read: \cite{GH03}, pp.~19--26 and 49--52. For periodic potentials the qualitative
+statement is in \cite{AK98}. Priority open. Codex checked the proof and made the order of factors in $L$ explicit.
 \end{status}
 
-The almost Mathieu application extends beyond homogeneous spectra. Put
-$\beta(\alpha)=\limsup_n q_n^{-1}\log q_{n+1}$ for the continued fraction
-denominators $q_n$. For $0<\lambda<1$ the spectrum is homogeneous if
-$\beta(\alpha)=0$ by \cite[Theorem~1.5(3)]{LYZZ17}. In contrast, for
-$e^{-2\beta(\alpha)/3}<\lambda<1$ it is not homogeneous, and for
-$e^{-\beta(\alpha)/3}<\lambda<1$ it even fails the Parreau--Widom condition
-\cite[Theorem~3]{ALSZ23}. The uniform transport conclusion holds throughout
-both ranges.
-
-\medskip
-\noindent\textbf{When is the error bounded after multiplication by time?}
+\subsection*{Infinitely many gaps}
 Write
 \[
  Y_\omega(t)=\int_0^t U_s^* A U_s\,ds-t\mathcal V_\omega .
@@ -1527,8 +1660,8 @@ on $D(X)$. For the initial state $\delta_0$ it measures the entire error in the
 linear approximation to the Heisenberg position.
 
 \begin{theorem}\label{thm:rateobstruction}
-Under the hypotheses of Theorem~\ref{thm:hulltransport}, let $\Sigma$ be the common
-closed spectrum. If $\Sigma$ has infinitely many gaps, then at every phase
+Let $J_\omega$ be a lattice family as in Theorem~\ref{thm:hulltransport} with purely absolutely continuous spectrum
+at every phase, and let $\Sigma$ be the common closed spectrum. If $\Sigma$ has infinitely many gaps, then at every phase
 \[
  \lim_{T\to\infty}\frac1T\int_0^T\|Y_\omega(t)\|\,dt=+\infty .
 \]
@@ -1683,7 +1816,7 @@ by covariance, contradicting the divergence just proved for $Q$.
 Consequently the closed sets $\{\sup_{T\ge1}M_T\le L\}$ have empty interior.
 Baire's theorem and boundedness on bounded time intervals prove the assertion.
 
-Finally, in the stated almost Mathieu case, Theorem~\ref{thm:hulltransport}
+Finally, in the stated almost Mathieu case Corollary~\ref{cor:continuumhull}(b)
 applies and the spectrum is a Cantor set by Avila and Jitomirskaya
 \cite[Main Theorem]{AJ09}.
 \end{proof}
@@ -1703,18 +1836,111 @@ No finite computation tests divergence on a Cantor spectrum or the category
 assertion. Read \cite[Main Theorem]{AJ09} and \cite[Section~2.7]{SB97}.
 \end{status}
 
+\medskip
+\noindent\textbf{The line.}
+\begin{theorem}\label{thm:continuumcuts}
+Let $H_\omega$ be a line family as in Theorem~\ref{thm:hulltransport} with purely absolutely continuous spectrum in an open interval $I$ at every phase, and
+$P_\omega=\mathbf 1_I(H_\omega)$. Suppose the common spectrum has open gaps accumulating inside $I$ or
+escaping to $+\infty$ in $I$. This includes any infinite family of gaps when $I=\R$.
+Accumulation from within $I$ at a finite endpoint $e$ also suffices if no phase has an eigenfunction
+in $D(X)$ at $e$, or if $\int_{Z\cap(e-1,e+1)}|E-e|^{-1}\,dE=\infty$.
+On $\mathcal D_\omega=H^1\cap P_\omega L^2$ with the $H^1$ norm put $Y_\omega(t)=\int_0^t U_s^*AU_s\,ds-t\mathcal V_\omega$. Then
+\[
+ \lim_{T\to\infty}\inf_{\omega\in\Omega,\ s\in\R}
+ \frac1T\int_s^{s+T}\|Y_\omega(t)\|_{\mathcal D_\omega\to L^2}\,dt=+\infty .
+\]
+\end{theorem}
+
+\begin{proof}
+Let $J$ be a nonempty bounded spectral piece in $I$ cut out by gaps, $\Delta$ its distance to the rest,
+$P=\mathbf1_J(H)$ and $B=(1+\sup_\omega\|V_\omega\|_\infty+\sup J)^{1/2}$. Then $\|Pf\|_{H^1}\le B\|f\|$ by the energy form.
+Conjugating $H$ by $e^{iuX}$ shifts momentum by a constant, giving a polynomial from $H^2$ to $L^2$.
+Hence the conjugated Riesz projection is norm differentiable by the resolvent formula. In particular $P$ preserves $D(X)$
+(by differentiating on that domain) and $C=(1-P)XP$ extends boundedly with $\|C\|=\|[X,P]\|$.
+
+The position identity on $PD(X)$ and commutation of $\mathcal V$ with $P$ give \eqref{eq:cuterror} also here.
+Indeed the upper block integral there still converges by the gap, and testing against vectors in the domain of
+the upper restriction justifies both differentiations in the weak sense. Thus
+\[
+ B\left\langle\|Y(t)\|_{\mathcal D_\omega\to L^2}\right\rangle_{s,T}
+ \ge \left(1-\frac{2\sqrt2}{T\Delta}\right)\|C\|.
+\]
+It suffices to make $\|C\|/B$ arbitrarily large uniformly in phase, fixing the cut before taking $T$ large.
+
+\emph{Gaps accumulating at finite energy $e$.}
+Take nonempty pieces $J\subset I$ between pairs of these gaps with $J\subset[e-r,e+r]$, $r\downarrow0$.
+The self-adjoint operator $X-C-C^*$ on $D(X)$ reduces $P$. Thus there are unit vectors
+$f\in PD(X)$ with $\|(X-b)f\|\le\|C\|+\epsilon$ for some real $b$, by taking approximate eigenvectors
+of its restriction at any spectral point $b$.
+
+If $\|C\|$ stays bounded along a sequence of cuts and phases, translate such vectors by their centers $b$
+and pass to convergent translated phases. The vectors are bounded in $H^2$ by the energy cutoff and tight
+by their second moments. Local compactness gives a subsequence converging strongly in $L^2$ to a unit vector
+in $D(X)$. Since $\|(H-e)f\|\le r$ before translation and the translated potentials converge locally uniformly,
+the limit is an eigenfunction at $e$. This is impossible inside $I$ and also under the stated endpoint exclusion.
+
+For a quantitative estimate let $g(z)=G_\omega(x,x;z)$ and $M_e=\sup_{\omega,x}|g(e+i)|<\infty$
+by phase continuity at nonreal energy and translation. Write $a_J$ for the supremum of $|f(x)|^2$ over phases,
+points and unit vectors in $\operatorname{ran}P$. For $0<r<1$,
+\[
+ \frac{1}{\sqrt{12}\,\|C\|}\le a_J\le 2M_e\exp\left(-\frac12\int_{Z-e}
+ |u|\left(\frac1{u^2+r^2}-\frac1{u^2+1}\right)\,du\right).
+\]
+Indeed the least second moment about $b$ for a probability density bounded by $a_J$ is $1/(12a_J^2)$,
+by filling the centered interval of length $1/a_J$. Apply this to the approximate eigenvectors above.
+For the other bound the squared norm of point evaluation on $\operatorname{ran}P$ is the diagonal spectral
+mass of $J$, at most $2r\operatorname{Im}g(e+ir)$ by the Poisson kernel.
+As in the atom criterion of Poltoratski and Remling \cite[Theorem~1.2 and Lemma~2.4]{PR08},
+$\xi=\arg g(\cdot+i0)/\pi$ lies in $[0,1]$ and equals $1/2$ almost everywhere on $Z$ by reflectionlessness.
+The exponential Herglotz representation gives
+\[
+ \log\frac{|g(e+ir)|}{|g(e+i)|}
+ =\int_\R \xi(e+u)\,u\left(\frac1{u^2+r^2}-\frac1{u^2+1}\right)\,du .
+\]
+The maximum without the constraint on $Z$ is $\log(1/r)$, attained for $\xi(e+u)=\mathbf1_{u>0}$.
+Fixing $\xi=1/2$ on $Z$ costs half the absolute kernel integral there, as claimed.
+Thus the logarithmic divergence in the statement suffices by monotone convergence.
+
+\emph{Gaps escaping to infinity.}
+Fix $a$ in a gap in $I$ and cut out the spectrum between $a$ and a higher gap point $k^2\in I$. Fix $\eta>0$.
+Approximate $V_\omega$ within $\eta/16$ uniformly by real smooth $p$ with $p,p'$ bounded uniformly in phase
+by mollification, using uniform continuity of the sampling along the compact flow.
+For a unit $\chi\in C_c^\infty(\R)$ take $L=k^2$ and $f_\pm(x)=L^{-1/2}\chi(x/L)e^{i\theta_\pm(x)}$
+with $\theta_\pm(0)=0$ and $\theta_\pm'=k+(\pm\eta-p)/(2k)$. For large $k$,
+\[
+ \|(H-k^2\mp\eta)f_\pm\|
+ \le\frac{\eta}{16}+\frac{(\eta+\|p\|_\infty)^2}{4k^2}
+ +\frac{\|p'\|_\infty}{2k}+O_\chi(k/L+L^{-2})\le\frac\eta4 .
+\]
+Since $k^2-\eta-a>\eta$ eventually, $\|Pf_+\|,\|(1-P)f_-\|\le1/4$. Since $f_+=e^{i\eta X/k}f_-$,
+\[
+ \frac78\le\|Pf_-\|^2-\|Pf_+\|^2
+ \le\|P-e^{-i\eta X/k}Pe^{i\eta X/k}\|\le\frac\eta k\|C\|.
+\]
+Now $B\le k+O(k^{-1})$ and $\eta$ was arbitrary.
+\end{proof}
+
+\begin{status}
+Codex, 25 December 2026. check\_continuum\_cuts.py tests the logarithmic bound (step phases and the free edge), the density constant, separated block averages
+and modulated waves with a fixed lower cutoff on free and variable periodic Fourier fibres. These tests do not establish infinite-volume gaps.
+The proof extends the discrete cut argument to high energies. No divergence at every individual time is asserted.
+Priority and independent review open.
+\end{status}
+
 \section{Numerical tests}\label{sec:tests}
-The script \texttt{spectral/checks/check\_schrodinger\_velocity.py} tests Lemma~\ref{lem:weyl}, Theorem~\ref{thm:means} and
-Theorem~\ref{thm:main} on three examples. The free operator is a closed form. A period-three potential is the case where
-the theorem holds for every phase, and where the asymptotic velocity is known from Bloch theory \cite{AK98,DLY15}; the test
-compares the prediction phase by phase with direct evolution. The almost Mathieu operator with coupling $\lambda=0.5$ is the
-subcritical example in Theorem~\ref{thm:hulltransport}. Here the
-test is pathwise, for single phases, with the velocity taken from periodic approximants. Two numerical traps: the spacing of the
-eigenvalues of a truncated chain is a biased estimator of $k'$ (boundary states sit in the gaps), and phases must be sampled
-over $[0,1)$, not over $[0,1/p)$, when averaging an approximant of period $p$.
+No proof in this paper uses a computation. As an independent test, Lemma~\ref{lem:weyl}, Theorem~\ref{thm:means} and
+Theorem~\ref{thm:main} were compared with direct evolution on three examples. The free operator is a closed form. For a potential of period three
+the theorem holds at every phase and the velocity is known from Bloch theory \cite{AK98,DLY15}. The almost Mathieu operator with coupling $\lambda=0.5$ is the
+subcritical example in Corollary~\ref{cor:continuumhull}(b); here single phases were tested, with the velocity taken from periodic approximants.
 
 \section*{Acknowledgments}
-This note was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex did the literature search, the computations and the check scripts, found and wrote the proofs, and drafted the text; they also reviewed each other's work. Each result was checked by computer, by exact or interval arithmetic where possible and otherwise numerically. The author directed the work and takes responsibility for any errors, but does not claim the expertise of a working research mathematician; independent expert review has not yet taken place.
+This paper was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
 
 \begin{thebibliography}{99}
 
@@ -1735,6 +1961,7 @@ with absolutely continuous spectrum, Anal. PDE 3 (2010), 81--108.
 \bibitem{BRS10} J. Breuer, E. Ryckman and B. Simon, Equality of the spectral and dynamical definitions of reflection,
 Comm. Math. Phys. 295 (2010), 531--550; arXiv:0905.3724.
 
+\bibitem{DT02} D. Damanik and S. Tcheremchantsev, \emph{Power-law bounds on transfer matrices and quantum dynamics in one dimension}, arXiv:math-ph/0206025.
 \bibitem{Da07} D. Damanik, Lyapunov exponents and spectral analysis of ergodic Schr\"odinger operators: a survey of
 Kotani theory and its applications, in: Spectral Theory and Mathematical Physics: a Festschrift in Honor of Barry Simon's
 60th Birthday, Proc. Sympos. Pure Math. 76, Part 2, Amer. Math. Soc., Providence, RI, 2007, 539--563;
@@ -1749,13 +1976,22 @@ Jacobi matrices with applications to some quantum many body problems, Comm. Math
 \bibitem{DS83} P. Deift and B. Simon, Almost periodic Schr\"odinger operators. III. The absolutely continuous spectrum in
 one dimension, Comm. Math. Phys. 90 (1983), 389--411.
 
-\bibitem{PVII} R. Dickson, Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients, draft, 2026.
+\bibitem{El92} L. H. Eliasson, Floquet solutions for the 1-dimensional quasi-periodic Schr\"odinger equation, Comm. Math. Phys. 146
+(1992), 447--482.
+
+\bibitem{CLW24} A. Cai, H. Lv and Z. Wang, Quantitative reducibility of $C^k$ quasi-periodic cocycles, arXiv:2403.09132 (2024).
 
 \bibitem{Fi17} J. Fillman, Ballistic transport for limit-periodic Jacobi matrices with applications to quantum many-body
 problems, Comm. Math. Phys. 350 (2017), 1275--1297.
 
 \bibitem{GK23} L. Ge and I. Kachkovskiy, Ballistic transport for one-dimensional quasiperiodic Schr\"odinger operators,
 Comm. Pure Appl. Math. 76 (2023), 2577--2612; arXiv:2009.02896.
+
+\bibitem{GH03} F. Gesztesy and H. Holden, Soliton Equations and Their Algebro-Geometric Solutions. Vol. I: $(1+1)$-Dimensional
+Continuous Models, Cambridge Stud. Adv. Math. 79, Cambridge Univ. Press, 2003.
+
+\bibitem{GY06} F. Gesztesy and P. Yuditskii, Spectral properties of a class of reflectionless Schr\"odinger operators,
+arXiv:math/0603103 (2006).
 
 \bibitem{GZ08} F. Gesztesy and M. Zinchenko, Local spectral properties of reflectionless Jacobi, CMV,
 and Schr\"odinger operators, arXiv:0803.3177 (2008).
@@ -1778,6 +2014,12 @@ Phys. 119 (1988), 403--429.
 \bibitem{LYZZ17} M. Leguil, J. You, Z. Zhao and Q. Zhou, Asymptotics of spectral gaps of
 quasi-periodic Schr\"odinger operators, arXiv:1712.04700v1 (2017).
 
+\bibitem{PR08} A. Poltoratski and C. Remling, Reflectionless Herglotz functions and generalized Lyapunov exponents,
+arXiv:0805.4439.
+
+\bibitem{Re07} C. Remling, The absolutely continuous spectrum of one-dimensional Schr\"odinger operators,
+arXiv:0710.4128 (2007).
+
 \bibitem{Re11} C. Remling, The absolutely continuous spectrum of Jacobi matrices,
 Ann. of Math. 174 (2011), 125--171.
 
@@ -1786,6 +2028,9 @@ arXiv:cond-mat/9706239 (1997).
 
 \bibitem{Si83} B. Simon, Kotani theory for one dimensional stochastic Jacobi matrices, Comm. Math. Phys. 89 (1983),
 227--234.
+
+\bibitem{SY95} M. Sodin and P. Yuditskii, Almost periodic Sturm--Liouville operators with Cantor homogeneous spectrum,
+Comment. Math. Helv. 70 (1995), 639--658.
 
 \bibitem{SY97} M. Sodin and P. Yuditskii, Almost periodic Jacobi matrices with homogeneous spectrum,
 infinite-dimensional Jacobi inversion, and Hardy spaces of character-automorphic functions,
@@ -1802,6 +2047,9 @@ examples, arXiv:1007.4901 (2010).
 
 \bibitem{ZZ17} Z. Zhang and Z. Zhao, Ballistic transport and absolute continuity of one-frequency Schr\"odinger
 operators, Comm. Math. Phys. 351 (2017), 877--921; arXiv:1512.02195.
+
+\bibitem{Zh17} Z. Zhao, Ballistic transport in one-dimensional quasi-periodic continuous Schr\"odinger equation, J. Differential
+Equations 262 (2017), 4523--4566; arXiv:1604.00210.
 
 \end{thebibliography}
 

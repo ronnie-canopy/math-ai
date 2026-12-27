@@ -1,0 +1,68 @@
+% bsq_4_scattering_embedded.tex Theorem 5.6 thm:criticalbound
+In Theorem~\ref{thm:clustercost} drop the gap hypothesis. After extraction suppose every gap divided by $r^3$ has a limit in $[0,\infty]$. Group indices into classes $C$ by boundedness of this quotient. Write $\lambda_C$ for their common leading energy and $m_C$ for their number. Then
+\[
+ \sqrt{QP}\ \ge\ \sum_C\sqrt{|\lambda_C|\,b(m_C)},\qquad
+ b(1)=16,\qquad
+ b(m)=\max\left\{36,\ 6\pi\sqrt{\sum_{j=1}^{m-1}j^2},\
+ \frac{5\pi^2}{51}(m+1)(2m+1)\right\}\quad(m\ge2).
+\]
+If all gaps in a class are $o(r^3)$ one can use $16m_C^2$ there.
+
+\emph{Capturing all the mass.} Use the translated limits of Theorem~\ref{thm:clustercost}. The diagonal flux still gives the interval bound $L\nu(I)\ge16$ on each component of a single nonzero profile. Keep extracting copies whenever some $U_j$ has values bounded away from zero along centers escaping all previous copies. This stops after finitely many steps: each additional copy costs at least $8\sqrt{|\lambda_j|}$ in the sum of the budgets. Thus outside fixed windows about these centers the limsup of the sup norms tends to zero as the window sizes increase. In the mollifier test at the end of that proof this suffices to discard the exterior integral against $W$, since $\|W\|_1$ and the mollified sup norms are bounded. Hence the profiles retain their norms and orthogonality. The mixed flux still separates different classes.
+
+Concatenate the finitely many intervals of one class where at least one limiting profile is nonzero. Denote their total length by $L$ and the restriction of $\nu$ to their interiors, transported to $(0,L)$, again by $\nu$, of mass $M$. The $m$ profiles $u_j$ are orthonormal in $L^2(0,L)$ and belong to $H^1_0(0,L)$. For each nonnegative Lipschitz function $a$ on $[0,L]$,
+\begin{equation}\label{eq:criticalweighted}
+ \int\big(3a|u_j'|^2+a'(|u_j|^2)'\big)\le\int a|u_j|^2\,d\nu .
+\end{equation}
+For compactly supported smooth tests in each interval this follows from $(|U_j|^2)''=3|U_j'|^2-V|U_j|^2$ by weak lower semicontinuity. Approximate Lipschitz tests and cut off at each endpoint. On an end strip of width $\epsilon$ the squared supremum is bounded by $\epsilon$ times the derivative energy there, so the cutoff errors tend to zero. It suffices to prove $LM\ge b(m)$, since these intervals cost at least $|\lambda_C|L$ in the other budget. Sum by Cauchy--Schwarz. For a class of smaller gaps the component argument of Theorem~\ref{thm:clustercost} still applies.
+
+\emph{The unweighted trace.} For $\rho=\sum|u_j|^2$ put $D=\max\rho$. Change orthonormal basis so only the first function is nonzero at a maximum. Its derivative norm is at least $D$, by integrating the derivative of its squared modulus from both ends and using Cauchy--Schwarz. The remaining $m-1$ functions cost at least $\pi^2\sum_{j<m}j^2/L^2$ in derivative energy by expansion in Dirichlet sines and Bessel's inequality. Summing \eqref{eq:criticalweighted} with $a=1$ gives
+\[
+ 3\left(D^2+\pi^2\sum_{j<m}j^2/L^2\right)\le MD,
+\]
+which proves the second entry.
+
+\emph{A change of scale for many states.} Identify the ends for the following auxiliary problem. On the circle minimize
+\[
+ \tfrac12\int (w'^2+e^{-2w})+\tfrac45\int w\,d\nu
+\]
+over real periodic $H^1$ functions. A minimizer exists: the oscillation is at most $\sqrt L\|w'\|_2$, and Jensen's inequality bounds the exponential integral below by $Le^{-2\bar w}$ for mean $\bar w$. Since $M>0$, sublevels are bounded in $H^1$ and compactness in the uniform norm suffices. Put $h=e^w$. Then
+\[
+ w''=\tfrac45\nu-h^{-2},\qquad \int h^{-2}=4M/5,\qquad |h'|\le1 .
+\]
+For the last assertion one can first smooth $\nu$. On a rising arc $w'^2-e^{-2w}$ is increasing, so it is nonpositive by comparison with its value at the next stationary point. Use the preceding stationary point on a falling arc. The minimizers converge uniformly by the same compactness and strict convexity, giving the Lipschitz bound in the limit.
+
+Set $ds=dx/h$, $S=\int dx/h$, $v_j=\sqrt h\,u_j$ and $\psi=h'/2$ with prime still denoting $x$ derivative. The $v_j$ are orthonormal on $(0,S)$. Write $T=\sum\int|\partial_s v_j|^2ds$, $\eta=\sum|v_j|^2$. Summing \eqref{eq:criticalweighted} with $a=h^2$ and integrating the cross term by parts gives
+\[
+ 3T\le\int \eta h\,d\nu+\int\eta\,d\psi+5\int\psi^2\eta\,ds
+     =\tfrac54 m+\tfrac72\int\eta\,d\psi .
+\]
+Indeed $2d\psi-4\psi^2ds=h\,dw'=\tfrac45 h\,d\nu-ds$, with measures carried to the new coordinate. These integrations by parts are valid since $w'$ has bounded variation and the states vanish at the ends. Now $\int\eta\,d\psi\le\sqrt{mT}$ since $|\psi|\le1/2$. The resulting quadratic gives $T<17m/8$. The sine bound $TS^2\ge\pi^2\sum_{j=1}^m j^2$ and $S^2\le4LM/5$ prove the last entry.
+
+\emph{Two states.} Rescale to $L=1$, replacing $\nu$ by $L$ times its pushforward. Let $f$ interpolate linearly between the points
+\[
+ (0,.05),\quad (.23,1),\quad (.50,.83),\quad (.77,1),\quad (1,.05).
+\]
+In \eqref{eq:criticalweighted} take $a=f^{-2}$ and put $z_j=u_j/f$. Integration by parts gives
+\[
+ 3\int |z_j'|^2-\int |z_j|^2\,\frac{df'}f\le\int |z_j|^2\,d\nu .
+\]
+The $z_j$ are orthonormal for weight $f^2$. For each $t\in[0,1]$ subtract $36|z(t)|^2$ from the form on the left. We claim that its first two Dirichlet eigenvalues for this weight have positive sum. Indeed for some integer $80\le l\le165$ they are respectively greater than $-l$ and $l$. Summing on two states at a maximum of $|z_1|^2+|z_2|^2$ therefore gives $M>36$ in these units.
+
+Here are the shooting test and its verification. Let $y_\lambda$ start at zero with derivative one and solve
+\[
+ -3y''=\lambda f^2 y,\qquad [y']=-[f']y/(3f)
+\]
+on the linear pieces and at their corners, respectively. With the additional jump $-12y(t)$ the right endpoint value becomes
+\[
+ D_\lambda(t)=y_\lambda(1)-12y_\lambda(t)y_\lambda(1-t)
+\]
+by reflection and the Wronskian. Its zeros in $\lambda$ are the eigenvalues, all simple by the differentiated Wronskian identity with integral $\int f^2 y^2>0$. The form is bounded below with compact resolvent by the one-dimensional point evaluation bound. The sign starts positive below the spectrum, as is seen by turning on the point terms continuously at sufficiently negative $\lambda$.
+
+Without the additional jump the form is positive: only the central corner subtracts a term, of coefficient less than $2$, and $4|z(1/2)|^2\le\int |z'|^2$. On the subspace vanishing at the center its first eigenvalue exceeds $165$. Indeed on either half the second eigenvalue is at least $3(4\pi)^2$ by $f\le1$ and the favorable corner sign, and $y_{165}(1/2)>0$. Thus the extra point term leaves at most one eigenvalue below zero and at most two below $165$, by restriction to its kernel. Consequently $D_{-l}(t)>0>D_l(t)$ implies the claim.
+
+For reproducibility, the interval check gives $y_{165}(1/2)>0$ and on each $[j,j+1]/10000$, $0\le j<5000$, both strict signs for a common integer $l$ on that cell. Reflection covers the rest. Use ball arithmetic at 160 bits. On each piece write $f=a+bx$ in coordinates from its left end. Starting from the value and derivative, compute through degree $120$ by
+\[
+ 3(j+2)(j+1)c_{j+2}=-\lambda(a^2c_j+2ab c_{j-1}+b^2 c_{j-2})
+\]
+with missing coefficients zero. Add radius $10^{-38}$ to the value and derivative evaluated by Horner's rule. Indeed on the complex unit disk $|f|\le6$ for the affine extension and the system for $(y,y'/50)$ has maximum row sum at most $50$. Its initial maximum norm is checked below $100$ on every piece. Thus each coefficient is bounded by $100e^{50}$ by Cauchy's estimate, giving both stated tail bounds on $|x|\le.28$.

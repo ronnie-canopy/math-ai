@@ -1,0 +1,24 @@
+% bsq_7_odd_order.tex Theorem 3.8 thm:strip
+In the setting of Proposition~\ref{prop:ipodd}, for $P$-almost every $\omega$ the multiplicity of the absolutely continuous spectrum of $H_\omega$
+is $m_\omega(\lambda)=n-2r(\lambda)$ for almost every $\lambda\in\R$. So for $j=0,\dots,k$ the set $\{\lambda:r(\lambda)=j\}$ is, up to null sets, the
+set where the absolutely continuous spectrum has multiplicity $n-2j$. There is no absolutely continuous spectrum of even multiplicity.
+
+Furthermore, for almost every real $E$ all ordered Lyapunov exponents have finite one-sided normal
+derivatives. Put $d_i=D_+\gamma_i(E)$ and $r=r(E)$. Then
+\[
+ d_i>0\quad(r<i\le p_+),\qquad d_i<0\quad(p_+<i\le n-r).
+\]
+Let $T_j=\gamma_1+\cdots+\gamma_j$, $T_0=0$, and let $\sigma_j$ be the density of the absolutely
+continuous part of $(\Delta T_j)|_\R$, with the convention of Lemma~\ref{lem:sublip}.
+For the representing measure $\nu$ of the averaged diagonal Green function,
+\begin{equation}\label{eq:normalsum}
+ 2\pi\frac{d\nu_{\rm ac}}{dE}(E)
+ =\sum_{i=r+1}^{n-r}|d_i|+\sigma_r(E).
+\end{equation}
+Here one takes the Laplacian at each fixed index $j$ before selecting $j=r(E)$.
+
+This is the case of rank one of Theorems~\ref{thm:weightedwindows} and~\ref{thm:weighteddensity} below, whose proofs do not use the present theorem.
+By the reduction after Theorem~\ref{thm:weightedwindows} the jets satisfy a first-order system with a constant form $J=\mathbf B_0$ of signature
+$(p_+,p_-)$ and a weight of rank one. The change of variables and its inverse are bounded, so the exponents are the same, and by the remark after Theorem~\ref{thm:weighteddensity} the
+operator of the system is unitarily equivalent to $H_\omega$ by a map that preserves spatial cutoffs. So the multiplicity is $n-2r$, which is odd. Moreover $\tau=0$ there, and the measure $\nu$ there is
+the present one, since the diagonal density is stationary. This gives the signs and \eqref{eq:normalsum}.

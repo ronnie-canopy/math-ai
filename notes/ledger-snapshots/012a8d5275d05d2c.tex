@@ -1,0 +1,48 @@
+% bsq_7_odd_order.tex Theorem 2.11 thm:fluxlimits
+Under the assumptions of Lemma~\ref{lem:odd}, suppose the coefficients translated by $x_j\to-\infty$
+converge with all derivatives locally uniformly to those of $H^-$. Then almost everywhere
+\[
+ n-2\dim V_0(E)\le N_{H^-}(E).
+\]
+For a limit $H^+$ at $+\infty$ the same holds with $U_0$. Thus for any fixed pair of limits
+$2N_H\le N_{H^-}+N_{H^+}$ almost everywhere.
+
+Near any $E_0$ make the replacement on the right in the proof of Theorem~\ref{thm:velessential}.
+Write $K=\widetilde{\mathcal K}(E+i0)$. By \eqref{eq:rangeV} the range of $K^{1/2}$ is
+$V_0^\perp$, with radical $V_0$. Consequently
+\[
+ C=K^{1/2}\mathbf B K^{1/2}\quad\text{has rank}\quad d=n-2\dim V_0 .
+\]
+Write $c(E)>0$ for its $d$th singular value in decreasing order.
+
+Let $H_j$ be the translates of the modified operator, with jet transfers $\Phi_j$ from zero.
+They converge in strong resolvent sense to $H^-$ by convergence on the common core $C_c^\infty$.
+Choose $n$ tests $g_l\in C_c^\infty$ for which the matrix $F_-$ of columns
+$\int\Phi_-(x,E)^*e_1g_l(x)\,dx$ for the limit is invertible at $E_0$.
+Indeed a vector orthogonal to all such columns gives an identically zero solution.
+On a smaller bounded interval $I$ about $E_0$, the analogous $F_j$ and their inverses
+are uniformly bounded for large $j$ by continuous dependence on the coefficients.
+
+The matrix spectral measures $M_j$ of these tests converge vaguely to $M_-$.
+By Theorem~\ref{thm:acodd} applied before translation, the absolutely continuous densities satisfy
+\[
+ \pi D_j=Z_jZ_j^*,\qquad Z_j=F_j^*\widetilde\Phi(x_j,E)K^{1/2},
+ \qquad \pi D_-=F_-^*\mathcal K_-(E+i0)F_- .
+\]
+Flux conservation gives $C=Z_j^*G_jZ_j$ with
+$G_j=F_j^{-1}\widetilde{\mathbf B}(x_j)(F_j^*)^{-1}$ uniformly bounded.
+Thus $c\le\|Z_j\|\|G_j\|s_d(Z_j)$ by the singular value product inequality.
+On each stratum $S_a=\{d=a\}$ and for every orthogonal projection $Q$ of rank $n-a+1$,
+$\operatorname{tr}(QD_j)$ dominates the $a$th largest eigenvalue of $D_j$.
+Hence for $0\le h\in C_c(I)$, Cauchy--Schwarz and positivity of the singular parts give
+\[
+ \left(\int_{S_a} h c\,dE\right)^2
+ \le C_I\operatorname{tr} M_j(h)\,\operatorname{tr}(Q M_j(h)).
+\]
+Pass to the limit and differentiate the measures using continuous approximate identities,
+first for a countable dense family of projections and then by continuity for all of them.
+Almost everywhere on $S_a$ this gives
+$c^2\le C_I\operatorname{tr} D_-\,\operatorname{tr}(QD_-)$.
+No such projection can have range in the kernel, so $\operatorname{rank}D_-\ge a$.
+A countable cover proves the assertion. Replacing on the left instead gives the other end,
+and Theorem~\ref{thm:acodd}(iii) gives the sum.

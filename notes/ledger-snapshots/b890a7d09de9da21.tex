@@ -1,0 +1,106 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 5.9 thm:obliquesmooth
+For every $\ell>0$ there are two compactly supported real pairs of class $C^\infty$,
+zero on $[-\ell,\infty)$ and different arbitrarily close to $-\ell$ on the left, such that
+in the notation of Theorem~\ref{thm:obliquedepth}
+\[
+ -\lim_{R\to\infty}\frac1R\log\left(\frac{|\Delta m_1(\lambda)|}{R}+
+ \frac{|\Delta m_2(\lambda)|}{R^2}\right)=\ell g_+(\theta),\qquad 0<\theta<\pi/6 .
+\]
+For negative angles the same holds with $|\theta|$ and with $p$ reversed in sign.
+
+At real energy the flux gives the real part of the slow ratio in terms of the size of the
+fast one. So the slow ratios of two pairs agree if the fast ones have equal modulus and one more
+real quantity vanishes. The common part of the two $q_1$ and the difference of the two $p$ are two free real functions.
+To solve for them we divide by a product with its reflection in a ray, and need a flat function whose modulus the
+reflection hardly changes. This is the reason for the choice $E(\tau)=\exp(-\log^2\tau)$, for which $|E(\tau)|=e^{(\arg\tau)^2}e^{-\log^2|\tau|}$.
+
+\emph{Notation.} Put the split at zero and $y=-x$. With $\alpha,\gamma$ as before let
+$\sigma=(1-\alpha)z$, $\tau=(1-\gamma)z=e^{-i\pi/3}\sigma$, $c=1/(3z)$ and $\kappa=3e^{i\pi/3}$. A hat denotes the Laplace
+transform in $y$. Functions of $y$ are real and zero for $y<0$. Let
+$e_d(r)=\exp(-d\log^2\max(1,r))$, fix $k=32$ and put
+\[
+ \|f\|_d=\|f\|_{H^k(\R)}+\sup_{0<y<1}|f(y)|/e_d(1/y).
+\]
+The unknown $M$ is supported in $[0,8]$, with norm $\|M\|_{0.9}+\sup|\widehat M/E|$ over $|\tau|\ge10$, $|\arg\tau|\le\pi/3$.
+The unknown $A$ is supported in $[0,1/2]$, with norm $\|A\|_{1.45}$.
+
+\emph{Inversion.} Let $N$ be holomorphic for $\operatorname{Re}\tau>b_0$, real on the axis, with
+\[
+ |N(\tau)|\le C\min\bigl(|\tau|^{-k-1},e_1(\operatorname{Re}\tau)\bigr).
+\]
+Its inverse transform vanishes for $y<0$ and is locally in $H^k$ by Plancherel's
+theorem. On the line $\operatorname{Re}\tau=1/y$ use the power bound to the power $1/16$ and the flat bound to the power $15/16$. This gives
+$O(Ce_{0.9}(1/y))$. Multiply by a fixed smooth cutoff equal to one on $[0,4]$ and zero beyond $8$. For $|\arg\tau|\le\pi/3$ the transform changes
+by $O(Ce^{-2|\tau|})$. Applied to $E$ this gives a function $Q$ with
+\[
+ \widehat Q=E+O(e^{-2|\tau|}),\qquad |\arg\tau|\le\pi/3 .
+\]
+In particular $Q$ does not vanish on any interval $(0,\epsilon)$.
+
+For small $\delta>0$ let
+\[
+ q_{1,\pm}=\delta(M\pm Q),\qquad p_\pm=-\frac{\partial_xq_{1,\pm}}{2\sqrt3}\pm\delta A,
+\]
+and let $u_\pm,v_\pm$ be the ratios at the split as in the last proof. Write $u_o,v_o$ for half the differences and $v_e$ for half the sum. Define $W,B,H$ by
+\[
+ \frac{v_o}{\delta c}=\widehat Q(\tau)+W,\qquad \frac{v_e}{\delta c}=\widehat M(\tau)+B,\qquad
+ \frac{\sigma^2\kappa}{3i\delta}\,u_o=-\widehat A(\sigma)+H .
+\]
+These are the linear terms, since the forcing of $u$ has no linear term in $q_1$ and $\kappa\alpha\sigma^2/(9z^2)=1$. The only other linear term
+is $-i\gamma\widehat A(\tau)/z$ in $W$.
+
+\emph{The nonlinear terms.} Consider $W,B$ for $-\pi/2\le\arg\tau\le0$ and $H$ for $0\le\arg\sigma\le\pi/2$, and let $\xi$ be the variable in question, $\tau$ or $\sigma$. For $M,A$ in the unit balls and
+$|\xi|$ large we claim that $B$, $H$ and $W+i\gamma\widehat A(\tau)/z$ are bounded by
+\begin{equation}\label{eq:obliquetree}
+ C\delta\min\bigl(|\xi|^{-k-1},e_{1.7}(\operatorname{Re}\xi)\bigr),
+\end{equation}
+and their differences by the same bound times the norm of the differences of $M,A$. Iterate the equations for $u,v$ from the free end. A term with $m\ge2$ factors is an integral over a rooted tree.
+Each vertex carries a coordinate $y_j$, at least that of its parent, one coefficient at $y_j$, and a factor
+$e^{-\xi_j(y_j-y_{\rm parent})}$ with $\xi_j=\sigma$ or $\tau$. The parent of the root is $0$ and its exponent is $\xi$. There are at most
+$C^m$ terms, each with a factor $(C\delta/|z|)^m$. Both $\operatorname{Re}\sigma$ and $\operatorname{Re}\tau$ are at least $\frac12\operatorname{Re}\xi$, and
+the one that is not $\operatorname{Re}\xi$ is at least $\frac12|\xi|$.
+
+For the flat bound put $r=\operatorname{Re}\xi$. If some $y_j\ge r^{-0.99}$, the exponentials along its path give at most $\exp(-\frac12r^{0.01})$.
+Otherwise two coefficients alone give $e_{1.8(0.99)^2}(r)$, and $1.8(0.99)^2>1.7$. Likewise $|\widehat A|\le Ce_{1.4}\|A\|_{1.45}$, since $1.45(0.99)^2>1.4$. For the power bound keep the increments
+fixed and integrate by parts $k$ times in the root coordinate. This differentiates the product of the coefficients, translated together, and gains $|\xi|^{-k}$. The boundary terms vanish because the root coefficient is in $H^k(\R)$ and vanishes for $y<0$.
+A further power is left over from the factors $1/|z|$, except in $H$ for $m=2$ and two factors $q_1$. That term is a multiple of
+$\int e^{-\sigma y}q_1(y)\int_y^\infty e^{-\tau(r-y)}q_1(r)\,dr\,dy$. After the differentiations, use the Cauchy--Schwarz inequality and the norm $1/\operatorname{Re}\tau\le2/|\sigma|$ of the inner operator on $L^2$.
+
+\emph{Equal moduli.} Let $M,A$ be in the balls of radius $\varrho=\sqrt\delta$. Keep $A$ fixed. On the ray $\arg\tau=-\pi/3$, where the energy is real, put
+\[
+ G=\frac BE+\overline{\left(\frac WE\right)}\,\frac{\widehat M+B}E .
+\]
+Up to the error in $\widehat Q$, $|v_+|=|v_-|$ there means $\operatorname{Re}(\widehat M/E)=-\operatorname{Re}G$. By \eqref{eq:obliquetree} and the bounds $|\widehat A|\le C\varrho e_{1.4}$,
+$|\widehat M|\le C\varrho e_{0.85}$ near the ray, $G$ is a Schwartz function of $\log|\tau|$ for large $|\tau|$, with seminorms $O(\delta+\varrho^2)$, since $1.7>1$ and $1.4+0.85>2$. Let $h$ be $-\operatorname{Re}G$ times a cutoff
+that removes bounded $|\tau|$. The function
+\[
+ T(w)=\frac1{2\pi}\int\frac{\widehat h(\nu)}{\cosh(\pi\nu/3)}e^{i\nu w}\,d\nu
+\]
+is bounded for $|\operatorname{Im}w|\le\pi/3$, real for real $w$, and has real part $h$ on $\operatorname{Im}w=-\pi/3$. Put $N(\tau)=E(\tau)T(\log\tau)$. Write
+$f^\flat(\tau)=\overline{f(e^{-2\pi i/3}\bar\tau)}$ for the reflection in the ray. For large $|\tau|$ the function $T+G$ is imaginary on the ray, and reflection continues $N$ to $-\pi/2\le\arg\tau\le-\pi/3$ by
+\[
+ N=-ET^\flat-B-E\left(\frac BE\right)^\flat-\left(\frac WE\right)^\flat(\widehat M+B)-W\left(\frac{\widehat M+B}E\right)^\flat .
+\]
+The reflected arguments lie in $[-\pi/3,-\pi/6]$, where $\widehat M/E$ is bounded by $\varrho$, and $E/E^\flat$ is bounded. In the fourth term $(W/E)^\flat$ decays at least like $e_{0.39}(|\tau|)$ and $0.39+0.85>1$. So $N$ satisfies the hypothesis of the inversion step with
+$C=O(\delta+\varrho^2)$, and $N/E=T$ is $O(\delta+\varrho^2)$ for $|\arg\tau|\le\pi/3$. The inverse, cut off as above, is the new $M$. The Lipschitz constants are $O(\delta+\varrho)$. For small $\delta$ this is a contraction of the ball, with fixed point $M(A)$ depending on $A$ with Lipschitz constant $O(\delta+\varrho)$.
+
+\emph{The remaining real condition.} At $\sigma=R>0$ the identity $2\operatorname{Re}(\kappa u_\pm)=3|v_\pm|^2$ gives
+\[
+ \operatorname{Im}H(R)=-\frac\delta3\operatorname{Re}\Bigl(\overline{(\widehat Q+W)}\,(\widehat M+B)\Bigr),\qquad\tau=e^{-i\pi/3}R .
+\]
+For $M=M(A)$ this is $O(\delta e^{-2R})$, because only the two cutoff errors remain. Extend $H$ to $-\pi/2\le\arg\sigma<0$ by conjugation. Its jump across the axis is $2\pi iJ$ with $J=\operatorname{Im}H/\pi$. For large $b_1$ let $h_0$ be the inverse transform of $H$ along $\operatorname{Re}\sigma=b_1$,
+and $j(y)=\int_{b_1}^\infty J(r)e^{ry}\,dr$, analytic for $\operatorname{Re}y<2$. Closing the contour to the right gives $h_0=j$ for $y<0$, and
+\[
+ H(\sigma)=\int_0^\infty e^{-\sigma y}h_0(y)\,dy+\int_{b_1}^\infty\frac{J(r)}{r-\sigma}\,dr .
+\]
+The new $A$ is $\chi(h_0-j)$, with $\chi$ a smooth cutoff equal to one for $y\le1/4$ and zero for $y\ge1/2$. It vanishes for $y<0$ and its $H^k$ norm is $O(\delta)$. For small $y$ move the line to $\operatorname{Re}\sigma=1/y$.
+The part of $j$ between the lines cancels, the rest of $j$ is $O(\delta e^{-1/y})$, and the integral is $O(\delta e_{1.45}(1/y))$ since $1.7\cdot15/16>1.45$. The same holds for differences, so this is again a contraction for small $\delta$. At its fixed point the formula for $H$ gives
+\begin{equation}\label{eq:obliqueexp}
+ H-\widehat A=O(e^{-c_0|\sigma|}),\qquad \pi/6\le\arg\sigma\le\pi/3,
+\end{equation}
+for some $c_0>0$. To see this, split the integrals of $J$ at $r=\frac12\operatorname{Re}\sigma$. Below, replacing $\chi$ by one costs an exponentially small error. Above, use the decay of $J$ and $|r-\sigma|\ge\operatorname{Im}\sigma$.
+
+\emph{Smoothness.} If $M,A\in H^a$ with $a\ge k$, the power in \eqref{eq:obliquetree} improves to $|\xi|^{-a-1}$. For the fractional part of $a$, translate the product by $1/|\xi|$ and subtract. The two fixed point equations then put $M,A$ in $H^{a+1/4}$, and by iteration they are smooth. Being zero for $y<0$, they are flat at the split.
+
+\emph{Transport.} For $0\le\arg z\le\pi/6$ one has $\widehat Q+W=E(1+o(1))$, so $|v_o|=e^{-o(R)}$ and $v_o\ne0$ for large $R$, whereas $u_o$ is exponentially small by \eqref{eq:obliqueexp}. The rest is as in the last proof. A free interval of small length $\ell$ multiplies the two differences by
+factors of modulus $e^{-\ell g_-R}$ and $e^{-\ell g_+R}$, the second still dominates, and dilation and reflection give all lengths and negative angles. The two $q_1$ differ by $2\delta Q$, hence arbitrarily close to the split.

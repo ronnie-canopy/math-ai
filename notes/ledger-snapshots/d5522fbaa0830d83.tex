@@ -1,0 +1,20 @@
+% bsq_6_ballistic_transport.tex Theorem 9.1 thm:hulltransport
+\begin{enumerate}
+\item[(i)] At every phase $\omega$ the map $P_{\rm ac}g\mapsto\hat g$ of Sections~\ref{sec:representation} and~\ref{sec:continuum} is defined and
+extends to a unitary operator $\mathcal U_\omega$ from $\mathcal H_{\rm ac}(\omega)$ onto $L^2(Z;\C^2)$. The operator
+$\mathcal V_\omega=\mathcal U_\omega^{-1}\operatorname{diag}(v,-v)\,\mathcal U_\omega$ has trivial kernel.
+\item[(ii)] Let $\omega_j\to\omega$, $|t_j|\to\infty$ and $f_j\to f$ in $L^2(\Lambda)$ with $f\in\mathcal H_{\rm ac}(\omega)$. Put
+$U_{j,s}=U_{\omega_j,s}$. Then for every bounded continuous $h$
+\[
+ U_{j,t_j}^*\,h(X/t_j)\,U_{j,t_j}f_j\longrightarrow h(\mathcal V_\omega)f .
+\]
+If $f_j\to f$ in $\mathfrak Q$, then
+\[
+ \frac1{t_j}\int_0^{t_j}U_{j,s}^*A_{\omega_j}U_{j,s}f_j\,ds\longrightarrow\mathcal V_\omega f ,
+\]
+and if also $f_j\in D(X)$ and $\|Xf_j\|=o(|t_j|)$, then $t_j^{-1}U_{j,t_j}^*XU_{j,t_j}f_j\to\mathcal V_\omega f$.
+\item[(iii)] Let $\omega\mapsto f_\omega\in\mathcal H_{\rm ac}(\omega)$ be continuous in $L^2(\Lambda)$. Then $\omega\mapsto h(\mathcal V_\omega)f_\omega$
+is continuous, and $U_{\omega,t}^*h(X/t)U_{\omega,t}f_\omega\to h(\mathcal V_\omega)f_\omega$ uniformly in $\omega$ as $t\to\pm\infty$. If
+$\omega\mapsto f_\omega$ is continuous in $\mathfrak Q$, the same holds for the averaged current and $\mathcal V_\omega f_\omega$, and, if
+also $\sup_\omega\|Xf_\omega\|<\infty$, for $t^{-1}U_{\omega,t}^*XU_{\omega,t}f_\omega$.
+\end{enumerate}

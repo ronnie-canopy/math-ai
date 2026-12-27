@@ -1,0 +1,113 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 2.5 thm:chiral
+Keep the setting of Proposition~\ref{prop:ergodic}, and let $\lambda=E$ be real with $\gamma(E)>0$. Let $L_-$ and $L_+$ be the
+lines of jets of the solutions that decay exponentially at $-\infty$ and at $+\infty$ (Proposition~\ref{prop:ip}(iii) and its
+proof), defined almost surely at each fixed $E$, and $\psi_0$ a nonzero solution whose jets are $B$-orthogonal to $L_-$ and $L_+$.
+\begin{enumerate}
+\item[(i)] $B$ vanishes on $L_-$ and on $L_+$, $B(L_-,L_+)\ne0$, $B(\psi_0,\psi_0)<0$, and $\psi_0$ has exponent $0$ at $\pm\infty$.
+\item[(ii)] For each fixed such $E$ and $P$-almost every $\omega$, the nontangential limits $[v(E+i0)]$ and $[u(E+i0)]$ of the lines of
+Theorem~\ref{thm:kotani} are $L_-$ and $L_+$ respectively, and for every $x$
+\[
+\operatorname{Im}G_{H_\omega}(x,x,E+i0)=\frac{|\psi_0(x)|^2}{2\,|B(\psi_0,\psi_0)|} .
+\]
+\item[(iii)] For $P$-almost every $\omega$, the absolutely continuous part of the spectral measure of $H_\omega$ charges every subset of
+$\R$ of positive measure: the absolutely continuous spectrum is $\R$. Its multiplicity is one almost everywhere on
+$\{\gamma>0\}$, and at least one on $\{\gamma=0\}$.
+\item[(iv)] Fix $E$ as in (ii). Almost surely, at every $x$ there are coefficients $g_j=g_j(E,x,\omega)$
+with $g_0=G_{H_\omega}(x,x,E+i0)$ such that for integers $N\ge0$, $L\ge1$, as $h\downarrow0$,
+\[
+ G_{H_\omega}(x,x,z)=\sum_{j=0}^N g_j(z-E)^j+O(h^{N+1}),
+ \qquad |z-E|\le2h,\quad \operatorname{Im}z\ge h^L .
+\]
+For the representing measure $\nu_{\omega,x}$ of this diagonal entry, uniformly over all intervals
+$I\subset[E-h,E+h]$ with any endpoint convention,
+\[
+ \nu_{\omega,x}(I)=\frac1\pi\sum_{j=0}^N\operatorname{Im}g_j
+       \int_I(t-E)^j\,dt+O(h^{N+2}).
+\]
+Both estimates are locally uniform in $x$. Their constants may depend on the realization and on $E$.
+\end{enumerate}
+
+(i) At real $E$ the form $B$ of two solutions does not depend on $x$ (Lemma~I.\ref{I-lem:lagrange}). For $\ell\in L_+$ the jets of $\ell$
+tend to zero at $+\infty$, so $B(\ell,\ell)=0$; and $B(\psi_0,\ell)=0$ for every solution $\psi_0$ that grows subexponentially at $+\infty$; the same at
+$-\infty$ for $L_-$. A form of signature $(1,2)$ has no isotropic plane, so $B(L_-,L_+)\ne0$ and $B$ has signature $(1,1)$ on
+$L_-+L_+$; its $B$-orthogonal complement is a line on which $B$ is negative. The solutions with jets in $\mathcal V^+\cap\mathcal V^-$ of the
+proof of Proposition~\ref{prop:ip}(iii) are $B$-orthogonal to $L_+$ and $L_-$, so they span this line.
+
+(ii) Fix $E$ and a realization with the splitting in (i). Take a left Weyl solution
+$g$ at $z=E+i\delta$, $\delta>0$, with initial jet $v$ of Euclidean norm one,
+and let $f$ have initial jet $b$ spanning $L_-$. The Lagrange identities on
+$(-\infty,0)$ give
+\[
+ B(v,v)=2\delta\|g\|_2^2,\qquad
+ |B(v,b)|\le\delta\|g\|_2\|f\|_2 .
+\]
+Here and below the norms are on the indicated half-line. The mixed identity
+has no term at infinity since both jets decay there. Complete $b$ to a basis
+$b,c,d$ with $c$ null, $B(c,b)=1$ and $d$ orthogonal to both with $B(d,d)=-1$.
+For $v=r b+s c+t d$ we have $s=B(v,b)$ and
+\[
+ 2\delta\|g\|_2^2+|t|^2=2\operatorname{Re}(r\bar s)
+          \le C\delta\|g\|_2 .
+\]
+Thus $\|g\|_2$ stays bounded, $s=O(\delta)$ and $t=O(\sqrt\delta)$.
+This proves convergence to $L_-$. The same argument on $(0,\infty)$ at
+$\bar z$ gives convergence to $L_+$. The constants may depend on $E$ and the realization.
+The argument also works for nontangential approach since $|z-E|=O(\delta)$.
+
+Finite-interval transfer gives convergence of the lines at every $x$.
+The denominator in Lemma~I.\ref{I-lem:weyl}(iii) is nonzero in the limit by (i).
+In particular, for real-energy solutions with jets $\ell_\pm$ spanning $L_\pm$,
+\[
+ G_{H_\omega}(x,x,E+i0)
+   =i\,\ell_{-,1}(x)\overline{\ell_{+,1}(x)}/B(\ell_-,\ell_+).
+\]
+Now let $W(x)$ be the matrix with the jets of $\ell_-$, $\ell_+$, $\psi_0$ at $x$ as columns, $\mathbf B(x)$ the matrix of $B$ on jets
+(Lemma~I.\ref{I-lem:lagrange}), and $K=W^*\mathbf BW$, which by (i) is constant with entries $K_{12}=\overline\beta$, $K_{21}=\beta$,
+$K_{33}=B(\psi_0,\psi_0)$, $\beta=B(\ell_-,\ell_+)$, and the others zero. Then $\mathbf B^{-1}=WK^{-1}W^*$, and the $(1,1)$ entry of
+\[
+\mathbf B(x)^{-1}=\begin{pmatrix}0&0&1\\0&-1&0\\1&0&-q_1(x)\end{pmatrix}
+\]
+is zero: $\ell_{-,1}\overline{\ell_{+,1}}/\beta+\ell_{+,1}\overline{\ell_{-,1}}/\overline\beta+|\psi_{0,1}|^2/B(\psi_0,\psi_0)=0$. This is the formula.
+
+(iii) By Theorem~I.\ref{I-thm:acmult}(iii), which holds for every realization, the absolutely continuous spectrum is $\R$ and its
+multiplicity is at least one almost everywhere. It is at most one on $\{\gamma>0\}$ by Proposition~\ref{prop:ip}(iv).
+
+\emph{(iv). Half-line solutions to arbitrary order.} Use only the splitting at the single energy $E$.
+On either half-line put $t=|x|$ and use the original $x$-jets. Let $Y(t)$ be a fundamental matrix at $E$
+with column rates $-\gamma,0,\gamma$ as $t\to\infty$. Its determinant is constant and nonzero, so by cofactors
+each inverse row for a rate $\alpha$ is $O_\epsilon(e^{(-\alpha+\epsilon)t})$ for every $\epsilon>0$.
+Let $f_0$ be the decaying solution. Recursively solve
+\[
+ (H_\omega-E)f_j=f_{j-1},\qquad j\ge1,
+\]
+with jets of size $O_\epsilon(e^{(-\gamma+\epsilon)t})$ for every $\epsilon>0$.
+Indeed, in variation of constants the forcing is $\mp i e_3 f_{j-1}$ on the right and left, respectively.
+For the first inverse row integrate from zero to $t$, and for the other two from infinity to $t$.
+The first integral is $O_\epsilon(e^{2\epsilon t})$ and the other two are
+$O_\epsilon(e^{(-\gamma-\alpha+2\epsilon)t})$ for small $\epsilon$.
+Multiplication by the columns and a change of $\epsilon$ prove the induction.
+
+For a parameter $w$ take $F_m=\sum_{j=0}^m(w-E)^j f_j$ on this half-line. It has residual
+$-(w-E)^{m+1}f_m$. Extend only $f_m$ by zero to the opposite half-line, calling the extension $\tilde f_m$.
+Then
+\[
+ F_m+(w-E)^{m+1}(H_\omega-w)^{-1}\tilde f_m
+\]
+restricted to the given half-line is an exact square integrable solution. The correction has $W^{3,2}$
+norm $O_m(|w-E|^{m+1}/|\operatorname{Im}w|)$ by self-adjointness and the graph norm estimate,
+so this also bounds its initial jet. Take $w=z$ on the left and $w=\bar z$ on the right, and $m=N+L$.
+The jets tend to the nonzero jets of $f_0$, hence span the desired Weyl lines for small $h$.
+Transport over compact intervals by the entire transfer matrix. In Lemma~I.\ref{I-lem:weyl}(iii) the
+right solution is conjugated and the limiting denominator is nonzero. Formal division therefore
+gives the first expansion, with the same coefficients at each truncation.
+
+\emph{Interval masses.} Set $\eta=h^{2N+5}$ and $b=h^{N+2}$. Integrate the first expansion over
+$t\in I$ at $z=t+i\eta$. Taking the imaginary part and dividing by $\pi$ gives the stated
+polynomial integrals up to $O(h^{N+2})$. In the representing measure this integration replaces $1_I$ by
+its convolution with the normalized Poisson kernel of height $\eta$ (a possible linear term contributes
+$O(h\eta)$). The $b$-neighborhood of either endpoint $a$ has mass $O(b)$ by the first expansion
+at $a+ib$, since the unnormalized kernel there is at least $1/(2b)$ on this neighborhood.
+Elsewhere in $[E-1,E+1]$ the pointwise difference is $O(\eta/b)$ by the Poisson tail bound.
+Outside that fixed interval the convolution is $O_E(h\eta/(1+t^2))$.
+The weighted mass is bounded locally uniformly in $x$ by the diagonal at $i$. These errors are
+$O(h^{N+2})$ in total, also for intervals shorter than $b$.

@@ -1,0 +1,56 @@
+% bsq_6_ballistic_transport.tex Theorem 8.1 thm:jacobi
+The conclusions of Theorem~\ref{thm:main} hold for $J_\omega$ in place of $H_\omega$, with the bound $0<v(E)\le2$ replaced by
+\[
+ 0<v(E)=\frac1{\pi k'(E)}\le2\bar a\sin\bigl(\pi k(E)\bigr)\le2\|a\|_\infty\qquad\text{for almost every }E\in Z .
+\]
+In particular $\E\,\|\mathcal VP_{\rm ac}\delta_0\|^2=\pi^{-2}\int_ZdE/k'(E)$, and the Lebesgue measure of $Z$ is at most $4\bar a$.
+
+We go through Sections~\ref{sec:kotani} to~\ref{sec:proof} and give the changes. The source for Kotani theory is
+Chapter~5 of Teschl's book \cite{Te00}.
+
+\emph{The setting.} Teschl takes $\Omega=\Omega_0^\Z$ with the shift and an ergodic invariant measure, where $\Omega_0$ is a
+bounded Borel subset of $(\R\setminus\{0\})\times\R$ \cite[(5.1)--(5.4), Hypothesis~H.5.1]{Te00}. The map
+$\omega\mapsto\bigl((f_1,f_2)(T^j\omega)\bigr)_{j\in\Z}$ into $([c,C]\times[-C,C])^\Z$ intertwines $T$ with the shift (up to
+its direction), carries $\mu$ to an invariant ergodic measure, and $J_\omega$ is Teschl's operator at the image point. Every
+statement below that holds almost surely there holds for $\mu$-almost every $\omega$.
+
+\emph{Kotani theory.} For $\operatorname{Im}z>0$ let $u_\pm$ be the solutions of $J_\omega u=zu$ that are square summable at
+$\pm\infty$, and $\tilde m_\pm(z,\omega)=\mp u_\pm(1)/(a(0)u_\pm(0))$ \cite[(2.12)]{Te00}.
+By (2.13) there, passage from the half-line $m_-$ to $\tilde m_-$ scales the boundary imaginary part
+by $a(-1)^2/a(0)^2>0$, and $\tilde m_+=m_+$. With
+$W_n(f,g)=a(n)\bigl(f(n+1)g(n)-f(n)g(n+1)\bigr)$, the identity \eqref{eq:wronski} holds verbatim, since the left side is
+$g(n)\bigl(a(n)f(n+1)+a(n-1)f(n-1)\bigr)-f(n)\bigl(a(n)g(n+1)+a(n-1)g(n-1)\bigr)$; and for $n\le m$,
+$G_\omega(n,m;z)=u_-(n)u_+(m)/W(u_+,u_-)$ \cite[(1.99)]{Te00}, where Teschl's $W(u_-,u_+)$ is our $W(u_+,u_-)$. The facts
+(K1)--(K4) are replaced by the following. (J1) For almost every $E\in Z$, almost surely the limits $\tilde m_\pm(E+i0,\omega)$
+exist and $\operatorname{Im}\tilde m_\pm(E+i0,\omega)>0$ \cite[(5.79) and the two sentences after it; Theorem~B.8(ii)]{Te00}.
+(J2) For almost every $E\in Z$, almost surely $\tilde m_+(E+i0,\omega)=-\overline{\tilde m_-(E+i0,\omega)}$
+\cite[Lemma~5.18, (5.80), and the sentence after its proof]{Te00}. (J3) $m(E)=\E\operatorname{Im}G_\omega(0,0;E+i0)$ equals
+$\pi k'(E)$ for almost every $E\in Z$: the argument of Section~\ref{sec:continuum} (\emph{identification of the density})
+applies with $F_\omega(z)=G_\omega(0,0;z)$, using $\E F_\omega(z)=\int dk(\lambda)/(\lambda-z)$ \cite[(5.69)]{Te00} in place of
+the Hilbert--Schmidt identity, and (J2), which makes $F_\omega(\lambda+i0)$ purely imaginary. (J4) Almost surely the absolutely
+continuous parts of the spectral measures of the two half-line restrictions are supported by $\{\gamma=0\}$: in
+the proof of \cite[Theorem~3.16]{Te00} the intersections $B_{f,\pm}$ of the two boundary-condition supports carry the absolutely
+continuous parts, and $\gamma_\pm=0$ there for $f(n)=(1+|n|)^{-1}$, and $\gamma_\pm=\gamma$ almost everywhere almost surely by \cite[Lemma~5.16]{Te00}. Since $J_\omega$ differs from the direct
+sum of the half-line restrictions by an operator of rank two, the Kato--Rosenblum theorem gives
+$P_{\rm ac}\mathbf 1_{\R\setminus Z}(J_\omega)=0$, as in (C3).
+
+\emph{The Weyl solution.} For $(E,\omega)$ in the corresponding set $\mathcal G_0$, put $\psi(0)=1$,
+$\psi(n+1)=-a(n)\tilde m_+(E+i0,T^n\omega)\psi(n)$, $\eta=a(0)^2\operatorname{Im}\tilde m_+(E+i0,\omega)$ and
+$\varphi=\psi/\sqrt{2\eta}$. Then $W_0(\overline\psi,\psi)=a(0)\bigl(\overline{\psi(1)}-\psi(1)\bigr)=2i\eta$, so
+$W_n(\overline\varphi,\varphi)=i$ for all $n$. By (J2), $u_-(\cdot,E+i\delta)/u_-(0)\to\overline\psi$, and the Green's function
+converges to $i\,\overline{\varphi(\min(n,m))}\varphi(\max(n,m))$. As in Lemma~\ref{lem:weyl}(iv),
+$|\varphi(n)|^2=g_E(T^n\omega)$ with $g_E=(2f_1^2\operatorname{Im}\tilde m_+(E+i0,\cdot))^{-1}$, and $\E[g_E]=m(E)=\pi k'(E)$ by (J3).
+The phase of $\varphi(n)^2$ is carried by the skew product with $c=(\tilde m_+/|\tilde m_+|)^2$, since $a(n)>0$; so
+Lemma~\ref{lem:means} holds.
+
+\emph{The frame and the averaging.} The vectors $(\varphi(n+1),\varphi(n))$ and $(\overline{\varphi(n+1)},\overline{\varphi(n)})$
+have determinant $W_n(\varphi,\overline\varphi)/a(n)=-i/a(n)\ne0$. With $a_1=-iW_n(\overline\varphi,u)$ and
+$a_2=iW_n(\varphi,u)$, Lemmas~\ref{lem:frame} and~\ref{lem:averaging} and Theorem~\ref{thm:means} hold with the same proofs, the matrix
+$C(n)$ being unchanged. So $\nu=0$.
+
+\emph{Representation, profile and dynamics.} In Proposition~\ref{prop:rep}, every finitely supported $g$ is
+$p(J_\omega)\delta_0+q(J_\omega)\delta_1$ since $a(n)\ne0$, and $\hat\delta_0(E)$, $\hat\delta_1(E)$ span $\C^2$ because
+$\overline{\varphi(0)}\varphi(1)-\varphi(0)\overline{\varphi(1)}=-W_0(\overline\varphi,\varphi)/a(0)=-i/a(0)$.
+Proposition~\ref{prop:profile} is unchanged. The hypotheses of Lemma~\ref{lem:motion} are checked as in the proof of Theorem~\ref{thm:velocity}: in (b),
+$\|[J_\omega,\theta(X/L)]\|\le2\|a\|_\infty\|\theta'\|_\infty/L$, and in (c) the coefficients of $A-A_L$ are
+$a(n)\bigl(1-(X_L(n+1)-X_L(n))\bigr)$, bounded by $\|a\|_\infty c_\chi$. The lemma gives $v\le\|A\|\le2\|a\|_\infty$. Finally $\E\|\mathcal VP_{\rm ac}\delta_0\|^2=\int_Zv^2k'\,dE=\pi^{-2}\int_ZdE/k'$ as before.

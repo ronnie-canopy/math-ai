@@ -1,0 +1,20 @@
+% bsq_7_odd_order.tex Corollary 4.16 cor:formthreshold
+Let $N=m+1$ with $m\ge2$ even. Take $H=iL_N$ as in \eqref{eq:sympower} for any smooth ergodic $Q$ with the uniform bounds of this section. If $S=-\partial^2-Q\ge\delta(-\partial^2)$ in quadratic forms for some $\delta>0$, then
+\[
+ \nu((-h,h))\le C_m\delta^{-m/N}h^{1/N}.
+\]
+Unless $Q=0$ almost surely, $\nu((-h,h))=o(h^{1/N})$. For $N=3$, $p=0$ and $q_1=4Q$, the bound thus holds at zero whenever $-c\partial^2-q_1\ge0$ for some $0<c<4$. It can fail at $c=4$.
+
+On an interval $I=(a,b)$ of length $L$ let $G_I(x)$ be the diagonal of the inverse of $S$ with Dirichlet conditions. This is the product of the positive solutions vanishing at opposite ends, normalized to Wronskian of modulus one. Indeed neither solution can have another zero by the strict form bound. The squared norm of evaluation in the Dirichlet form gives
+\[
+ G_I(x)=\sup_{0\ne u\in H^1_0(I)}\frac{|u(x)|^2}{\langle Su,u\rangle}
+ \le\frac{(x-a)(b-x)}{\delta L}\le\frac L{4\delta}.
+\]
+Thus \eqref{eq:prescribedtrace} applies with $W^2=G_I^m$. Taking expectations gives $L\nu((-h,h))\le N+C_m h^2 L^{2N}\delta^{-2m}$. Set $L=(\delta^m/h)^{1/N}$.
+
+For a nonzero potential the same supremum over compactly supported functions on the line is finite at every point. Otherwise there would be functions equal to one at that point with form tending to zero. Their derivatives tend to zero in $L^2$, so they converge locally uniformly to one. Pairing in the form with each compactly supported smooth test by Cauchy--Schwarz gives $S1=0$, a contradiction. By ergodicity this argument applies almost surely outside the free case. Denote the whole-line supremum by $G(x)$. By stationarity and dominated convergence,
+\[
+ \mathbb E\left(L^{-N}\int_I G_I^m\right)^2
+ \le \mathbb E\min\{G(0)/L,1/(4\delta)\}^{2m}\longrightarrow0 .
+\]
+In the trace estimate now take $L=A h^{-1/N}$, first letting $h\downarrow0$ and then $A\to\infty$. This proves the little-oh assertion. The free symbol gives mass $h^{1/N}/\pi$. In order three take $\delta=1-c/4$, and at the endpoint use Theorem~\ref{thm:prescribed} with $g(h)=h^\theta$, $0<\theta<1/3$.

@@ -1,0 +1,107 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 3.5 thm:measureinsert
+Let $\mu$ be a finite positive measure of compact support on $\R$ and let $a>0$.
+There are real smooth $q_1,p$, bounded with all derivatives, with
+$(q_1,p)\to(-a^2,0)$ at $+\infty$, such that
+\[
+ H\simeq H_0\oplus M_E,\qquad H_0=i\partial^3-ia^2\partial,\qquad
+ (M_E\xi)(E)=E\xi(E)\quad\text{on }L^2(\mu).
+\]
+For even $\mu$ one can take $p=0$. The first summand is unitarily equivalent to
+$i\partial^3$.
+
+The dispersion $P(r)=r^3+a^2r$ is strictly increasing. Like $r^3$ it takes
+Lebesgue measure to an equivalent measure, proving the last assertion by Fourier
+transformation. For $P(r)=E$, the upper root of $P(k)=E$ is
+\[
+ k=u+iv=-r/2+i\sqrt{a^2+3r^2/4}.
+\]
+Even at $E=0$ the exponential decays on the right. We may assume $\mu\ne0$.
+
+\emph{Construction.} On $\mathcal H=L^2(\mu)$ use the row
+$g(x)\xi=\int e^{ikx}\xi(E)\,d\mu(E)$, and put
+\[
+ T=I+\int_x^\infty g^*g,\quad K=T^{-1},\quad b=gK,\quad A=bg^*,\quad B=g'Kg^*.
+\]
+Set
+\[
+ q_1=-a^2-3A',\qquad p=-3(\operatorname{Im}B)' .
+\]
+These formulas give the asserted right limits since $v\ge a$. Conjugation under
+$E\mapsto-E$ makes $B$ real for even data. We claim, with functions of $E$
+acting by multiplication, that
+\[
+ Hb=bM_E,\qquad q_1+a^2=6bvb^*,\qquad p=6b(uv)b^*,\qquad
+ \|b\|^2\le\tfrac23\max_{\operatorname{supp}\mu} v .
+\]
+First take finitely many atoms of masses $c_j$.
+In orthonormal coordinates $g_j=\sqrt{c_j}e^{ik_jx}$ and
+$b_j=h_j/\sqrt{c_j}$ in Proposition~\ref{prop:nsolitons}, giving the row equation.
+For the coefficient identities replace $g_j$ by $g_j e^{ik_j^2 t}$.
+At $t=0$, differentiation of the integral gives
+$T_t=-\bar k g^*g-g^*gk$. Thus
+\[
+ (\log\det T)_x=-A,\qquad (\log\det T)_t=-2\operatorname{Im} B.
+\]
+Alternatively $T-I$ is a constant matrix multiplied on its two sides by
+the conjugate and the original diagonal exponentials. Taking traces gives the
+same two derivatives as $-2\operatorname{tr}(v(I-K))$ and
+$-4\operatorname{tr}(uv(I-K))$. Differentiate in $x$ and use $K'=b^*b$.
+Finally the rational function
+$\psi(x,z)\overline{\psi(x,\bar z)}$ of that proposition tends to one and
+has residues $-i|b_j|^2$ at $\bar k_j$ and their conjugates at $k_j$.
+Its nonnegativity at zero gives $\sum_j 2v_j|b_j|^2/|k_j|^2\le1$.
+Now $|k|^2\le4v^2/3$.
+
+Approximate $E$ by step functions on the support, taking one distinct
+representative per cell. On cell constants these are the finite formulas,
+and the rows vanish on the orthogonal complement. The rows $g$ converge
+with all derivatives locally uniformly in norm, and in squared norm integrated
+over the positive half-line by exponential domination. Hence $T,K,b$ converge
+locally with all derivatives, proving the claim.
+The derivative bounds are uniform as well. For the finite rows put
+$M_j=\sup_x\|b^{(j)}(x)\|$, finite by the finite soliton formulas.
+The row equation and the two coefficient identities give
+$M_3\le C(1+M_1)$ with $C$ independent of the partition.
+Taylor expansion at $x\pm h$ gives $M_1\le M_0/h+h^2 M_3/6$.
+Choosing $h$ small bounds both $M_1$ and $M_3$. Second differences bound
+$M_2$, and differentiation of the equation gives the rest.
+
+\emph{Where the added space comes from.} We have $K(+\infty)=I$ in norm.
+We show $K(-\infty)=0$ strongly. The monotone limit $K_-$ exists and
+$\int_x^\infty|g(y)K(x)\xi|^2dy\le\|\xi\|^2$, so $g(\cdot)K_-\xi\in L^2(\R)$.
+For $\eta=K_-\xi$ the Laplace transform of $g(-s)\eta$, $s>0$, is analytic
+in the right half-plane. Far to the right it equals
+\[
+ \int\frac{\eta(E)}{w+ik(E)}\,d\mu(E).
+\]
+The support in the $w$-plane lies on a compact subarc of
+$\operatorname{Re}w=\sqrt{a^2+3(\operatorname{Im}w)^2}$.
+Its complement in the half-plane is connected, so equality holds off the arc.
+The Cauchy integral is locally integrable and the arc has area zero.
+Applying $\partial_{\bar w}$ in distributions gives zero for the pushforward
+of $\pi\eta\,d\mu$ under $E\mapsto-ik(E)$. This map is injective, so $\eta=0$.
+
+Define $J\xi=b(\cdot)\xi$ and, initially for $f\in C_c^\infty(\R)$,
+\[
+ X(x)=\int_x^\infty g^* f,\qquad Vf=f-bX .
+\]
+Integrating $K'=b^*b$ proves that $J$ is isometric. The identities
+\[
+ |Vf|^2=|f|^2+(X^*KX)',\qquad b^*Vf=-(KX)'
+\]
+make $V$ an isometry orthogonal to $J$ by the two limits of $K$.
+If $u$ is orthogonal to both ranges, set $Z(x)=J^*(\mathbf1_{(-\infty,x)}u)$.
+Testing against $Vf$ gives $u=gZ$. Thus $Z'=b^*u$ and $(TZ)'=0$.
+At $+\infty$, $Z\to J^*u=0$, proving completeness.
+
+\emph{Intertwining.} We already have $HJ=JM_E$. Put
+$L=g^*f''-g'^*f'+g''^*f-a^2g^*f$. The product rule gives
+\[
+ H(Vf)=H_0f-bM_E X+ibL=V(H_0f).
+\]
+Indeed $X'=-g^*f$, $b'g^*=B+A^2$ and $A'=2\operatorname{Re}B+A^2$
+cancel the coefficient terms, and integration by parts gives
+$\int_x^\infty g^*H_0 f=M_E X-iL$.
+These distributional identities hold on the operator domain since both
+sides belong to $L^2$ and $C_c^\infty$ is a core for $H$ by density in $W^{3,2}(\R)$ (Lemma~I.\ref{I-lem:sa}).
+Closure on the free core and self-adjointness give the asserted unitary equivalence.

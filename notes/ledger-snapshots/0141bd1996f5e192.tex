@@ -1,0 +1,70 @@
+% bsq_10_removing_singular_spectrum.tex Theorem 3.3 thm:criticalmass
+In each odd order $n=m+1\ge3$ there is an operator as in Lemma~VII.\ref{VII-lem:odd}, with coefficients tending to constants, and a basis at zero indexed from $0$ to $m$, for which $\det A_L\asymp\log L$ but
+\[
+ M(r)\asymp r A_{1/r}^{-1}\asymp
+ \operatorname{diag}\bigl(1/\log(1/r),r^{2/m},r^{4/m},\ldots,r^2\bigr).
+\]
+Zero is not an eigenvalue. With $\kappa=4^{-m}\binom{2m}{m}$,
+\[
+ M_{00}(r)=\frac{1}{2\kappa\log(1/r)}+O\bigl(\log^{-2}(1/r)\bigr).
+\]
+
+\emph{Products.} For $0<b\le1/2$ put $X=1+|x|$, $\varrho=x+\frac12\sin(2x)$ and
+\[
+ A=(1+\varrho^2)^{-b/(2m)},\qquad Q=1-A''/A+2(A'/A)\tan x .
+\]
+Since $\varrho'\tan x=\sin(2x)$, $Q-1$ is smooth and $O(X^{-1})$ with all derivatives. Two solutions of $y''+Qy=0$ of Wronskian one are
+\[
+ y=A\cos x,\qquad v=\sin x/A+Jy,\qquad J'=2A'\tan x/A^3,\quad J(0)=0.
+\]
+Indeed $yv'-y'v=1$ by differentiation. Since $J=O(X^{2b/m})$, their first jets are $O(X^{-b/m})$ and $O(X^{b/m})$ respectively.
+
+Put $L_0=1$, $L_1=\partial$ and
+\begin{equation}\label{eq:sympower}
+ L_{j+1}=\partial L_j+j(m-j+1)Q L_{j-1}\quad(1\le j\le m),\qquad H=iL_{m+1}.
+\end{equation}
+The expansion of $L_{m+1}$ into single derivatives and adjacent pairs of weight $j(m-j+1)Q$ is invariant under reversal of the factors. Each term has an odd number of derivatives, so $H$ is formally self-adjoint and Lemma~VII.\ref{VII-lem:odd} applies. For a second-order solution $w$ induction gives $L_j(w^m)=m!w^{m-j}(w')^j/(m-j)!$ for $j\le m$ and $L_{m+1}(w^m)=0$. Polarizing in $w$ gives the basis $u_j=y^{m-j}v^j$. Indeed the jet change to the $L_j$ is triangular with constant nonzero diagonal, and the powers of initial pairs span the symmetric power by Vandermonde.
+
+Write $a_j=j/m$. Column $j$ of $U$ is $O(X^{b(2a_j-1)})$. Dividing by these powers gives a uniformly invertible matrix since the powers have product one and the jet equation has trace zero. Thus for $b=1/2$, by integration and unit observability,
+\begin{equation}\label{eq:criticalgram}
+ LA_L\asymp\operatorname{diag}(\log L,L^{2/m},\ldots,L^2).
+\end{equation}
+This proves the determinant assertion and excludes a zero eigenfunction. The flux entry $(B_*)_{ij}$ vanishes if $i+j<m$ by the jet bounds at infinity, so $(B_*^{-1})_{ij}=0$ if $i+j>m$.
+
+\emph{Interior indices.} For $0<j<m$, \eqref{eq:localpoisson} and \eqref{eq:criticalgram} give $F_{f_j}(r)\asymp r^{2a_j-1}$ since column $j$ of the inverse flux uses only indices through $m-j$. The contribution outside $[-r,r]$ at height $r/D$ is at most $2F_{f_j}(r)/D$ by kernel comparison. This is a fraction $O(D^{2a_j-2})$ of the total. Fixing $D$ large gives $M_{jj}(r)\asymp r^{2a_j}$.
+
+\emph{The two endpoints.} Write $u=u_0$. Solve $Hw=f_m$ with tails $w(\pm x)=\pm d u(\pm x)$ for $x>x_0$, taking $x_0\ge1$ beyond all supports. This is possible since the jump of the coefficients is $-i B_*^{-1}e_{m+1}=2d e_1$, $d\ne0$. Here $e_1,\ldots,e_{m+1}$ are the standard coordinate vectors. On each ray
+\[
+ \int_{x_0}^L |u(\pm x)|^2\,dx=\kappa\log L+O(1),
+\]
+since $|u(x)|^2=\cos^{2m}(x)(1/x+O(x^{-2}))$ for positive $x$ and $\kappa$ is the period mean. We prove
+\begin{equation}\label{eq:criticalmin}
+ \begin{aligned}
+ \mathcal J_L&=\min_g\{\|g\|^2+L^2\|Hg-f_m\|^2\}=2|d|^2\kappa\log L+O(1),\\
+ \mathcal P_L^{-1}&=\min_{\langle f_0,g\rangle=1}\{\|g\|^2+L^2\|Hg\|^2\}=2\kappa\log L+O(1).
+ \end{aligned}
+\end{equation}
+Both minima are over the domain. By the spectral theorem $\mathcal J_L=L F_{f_m}(1/L)$ and $\mathcal P_L=L^{-1}F_{f_0}(1/L)$, by completing the square in the first and using the graph norm of $(1+L^2H^2)^{1/2}$ in the second. For the upper bounds use $\chi_Lw$ and $\chi_Lu$. The squared commutator norms are $O(L^{-2})$ by the jet bounds on the support of $\chi_L'$.
+
+For the lower bounds put $h=H(g-w)$, taking $w=0$ and $d=0$ in the second problem. In the moving basis $U$ the derivative of coefficient $j$ of $g-w$ is bounded by $C X^{1/2-a_j}|h|$ by the inverse flux pattern. Use the coefficient $c$ of $u$ at zero and the other coefficients at $\pm L$. On $x_0<x<L$ this writes $g(\pm x)$ as $(c\pm d)u(\pm x)$ plus a combination of the other columns and an error $e_\pm$ bounded by a constant times
+\[
+ x^{-1/2}\int_0^x(1+t)^{1/2}|h(\pm t)|\,dt+
+ \sum_{j>0}x^{a_j-1/2}\int_x^L t^{1/2-a_j}|h(\pm t)|\,dt .
+\]
+Both $\|e_\pm\|$ and its absolute pairing with $u(\pm x)$ are at most $CL\|h\|$. Indeed the first term is $O(\sqrt x\|h\|)$. For the others integrate the squared kernel using $\int_{x_0}^t x^{2a_j-1}\,dx\le C t^{2a_j}$, and for the pairing use $\int_{x_0}^t x^{a_j-1}\,dx\le C t^{a_j}$.
+
+Project $u$ off the other columns on each ray in this interval. The removed part has bounded norm since the columns $L^{-a_j}u_j$, $j>0$, have bounded pairings with $u$ and Gram matrix bounded below already on the outer half by the scaled jet estimate. Projecting $g$ on the remaining direction and discarding the squared error gives
+\[
+ \|g\|^2\ge 2(|c|^2+|d|^2)(\kappa\log L-C)-C(|c|+|d|)L\|h\|.
+\]
+Absorb the last term with half the penalty at cost $C'(|c|^2+|d|^2)$. This proves the first lower bound. In the second, $|c-1|\le C\|h\|$ by variation of constants on the support of $f_0$ and duality. Use $|c|^2\ge1-2|c-1|$ and the remaining penalty to absorb $C\log L\,\|h\|$ at cost $O(L^{-2}\log^2 L)$.
+
+\emph{Intervals.} For $r=1/L$, $\mathcal J_{2L}-\mathcal J_L=O(1)$ has kernel at least $3/(10r^2)$ on $[-r,r]$, giving $M_{mm}(r)\le Cr^2$. In $\mathcal J_{DL}-\mathcal J_L$ the kernel outside is at most $r^2/t^4$. Summation over doubling annuli bounds that tail uniformly in $D>1$. By \eqref{eq:criticalmin} the full difference is $2|d|^2\kappa\log D+O(1)$. Fix $D$ large enough to leave at least one inside, where the kernel is at most $D^2/r^2$. Thus $M_{mm}(r)\asymp r^2$. At the other endpoint use
+\[
+ \left|\mathbf1_{\{x\le1\}}-\frac1{1+x}\right|\le\frac53\left(\frac4{4+x}-\frac1{1+x}\right),\qquad x=L^2t^2 .
+\]
+Then $|M_{00}(r)-\mathcal P_L|\le\frac53(\mathcal P_{L/2}-\mathcal P_L)=O(\log^{-2}L)$, proving the leading coefficient.
+
+\emph{All directions.} Write $w_j(r)$ for the square roots of the stated diagonal weights. By descending induction
+$\sum_{j\ge i}|\beta_j|w_j(r)\le C_i\|\Pi_r\sum_{j\ge i}\beta_j f_j\|$. This holds at $i=m$. Write $\xi=|\beta_i|w_i(r)$, $\eta=\sum_{j>i}|\beta_j|w_j(r)$ and $N$ for the norm on the right. Induction gives $\eta\le C(N+\xi)$. At radius $\lambda r$, $0<\lambda<1$, nesting of projections gives
+$c\lambda^{i/m}\xi\le N+C\lambda^{(i+1)/m}\eta$, since $w_0(\lambda r)/w_0(r)\ge1/\sqrt2$ for $r\le\lambda$. Fix $\lambda$ small to absorb the last term after substitution. This proves the lower matrix estimate. The upper follows by summation.

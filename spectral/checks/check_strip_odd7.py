@@ -1,6 +1,6 @@
-"""Theorem VII.3.8 for n = 7: the central exponents vanish at rate O(eps), at r = 1 and at r = 2.
+"""Theorem VII.4.8 for n = 7: the central exponents vanish at rate O(eps), at r = 1 and at r = 2.
 
-check_strip_odd.py tests the proof of Theorem VII.2.8 for n = 5, where only r = 1 is an intermediate case. For n = 7 (k = 3)
+check_strip_odd.py tests the proof of Theorem VII.4.8 for n = 5, where only r = 1 is an intermediate case. For n = 7 (k = 3)
 both r = 1 and r = 2 are intermediate (1 <= r <= k - 1), and r = 2 is the first case with two positive exponents on each
 side. Tested here:
 
@@ -17,10 +17,10 @@ A. Real energy E = 0.14 and E = 0.45 (QR over [L, 2L] on one orbit, L = 2000): t
    gamma_1 .. gamma_r > 0.05 and the central ones |gamma_j| < 3e-3 for r < j < 8 - r.
 B. At E + i eps on the same orbit, eps = 0.02 ... 0.0025, with T_j = gamma_1 + ... + gamma_j:
        c(eps) = (T_4 - T_r)(E + i eps)/eps = (kappa_{r+1} + ... + kappa_4)/eps,
-   the sum of the central exponents on the decaying side over eps (T_4 = Re w). The proof of Theorem VII.2.8 shows it is
+   the sum of the central exponents on the decaying side over eps (T_4 = Re w). The proof of Theorem VII.4.8 shows it is
    bounded as eps -> 0 (then Proposition VII.2.4(ii) gives multiplicity 7 - 2r). Checked: c(eps) > 0 and its spread over
    eps is below 35% of its size (no 1/sqrt(eps) growth, which would double it from eps = 0.02 to 0.005). Also reported:
-       d_r(eps) = (T_r(E + i eps) - T_r(E))/eps > -2, also at -eps (Lemma VII.2.7: bounded below),
+       d_r(eps) = (T_r(E + i eps) - T_r(E))/eps > -2, also at -eps (Lemma VII.4.7: bounded below),
        d_4(eps) = (T_4(E + i eps) - T_4(E))/eps > 0 (Herglotz: dT_4/d eps = Im E[G] > 0).
 C. Duality (the U side): the exponents forward at E + 0.02 i equal those backward at E - 0.02 i, at E = 0.45.
 

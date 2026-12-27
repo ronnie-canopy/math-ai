@@ -1,4 +1,4 @@
-"""Proposition VII.3.4: the inequality over windows of length L, and the condition of order eps on the central exponents.
+"""Proposition VII.4.4: the inequality over windows of length L, and the condition of order eps on the central exponents.
 
 Setting: n = 5, H = i d^5 + (i/2)(a d^3 + d^3 a) + (i/2)(b d + d b) with the quasi-periodic coefficients of
 check_ergodic_odd.py (frequencies 1 and sqrt 2; "weak" around a = 5, b = 4, "strong" around a = b = 0; no closed form).

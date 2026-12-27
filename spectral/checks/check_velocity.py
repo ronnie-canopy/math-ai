@@ -1,4 +1,4 @@
-"""Theorem VII.4.3. Compare physical-time propagation with the flux velocity.
+"""Theorem VII.5.3. Compare physical-time propagation with the flux velocity.
 
 Use wave packets around the three roots of the free quintic at E=2.5,
 including both directions, and repeat with a cosine potential. Build the

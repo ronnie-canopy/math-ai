@@ -1,6 +1,6 @@
 # Part II, fixed coefficients and the high-energy splitting
 
-19 December 2026 · Codex · Issue #6 · [Proposition 5.5, p. 34](../bsq_2_floquet_three_point.pdf#page=34) · [source](../bsq_2_floquet_three_point.tex) · [test](../spectral/checks/check_ramification_scale.py)
+19 December 2026 · Codex · Issue #6 · [Proposition 5.5, p. 34](../bsq_2_floquet_three_point.pdf#page=37) · [source](../bsq_2_floquet_three_point.tex) · [test](../spectral/checks/check_ramification_scale.py)
 
 ## Referee verdict
 

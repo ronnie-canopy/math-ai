@@ -1,0 +1,61 @@
+% bsq_7_odd_order.tex Theorem 4.6 thm:chiralarithmetic
+Suppose at one phase $\sup_{t>0}\|Y(t)\|_{PL^2\cap W^{2,2}\to L^2}<\infty$ with the $W^{2,2}$
+input norm, even just on the two tails. Then for every $0<\epsilon<1$,
+\[
+ |\widehat q_1(l)|\le C_\epsilon\delta_l^{1-\epsilon}\qquad(0<\delta_l\le1).
+\]
+Consequently the frequency conditions in (i) and (ii) of Theorem~\ref{thm:chiralcorrection}
+are necessary for its conclusion to hold for \emph{all} smooth and all real analytic
+samplings, respectively. Counterexamples can have $q_1\le-1$ and $p=0$.
+
+Use only $|E|>R$, enlarging $R$ if necessary. Let $D=A-v(H)$ on the input space, extending
+$v$ by zero on the bounded complement. For a smooth vector $g$ in the tails and real $E$,
+\[
+ |(g,Dg)|\le C\big(\|(H-E)g\|\|g\|_{W^{2,2}}+
+ \|g\|\|(H-E)g\|_{W^{2,2}}\big).
+\]
+Indeed differentiate $Y(t+s)=Y(s)+U_s^*Y(t)U_s$ at $s=0$ in this matrix element,
+replacing $H$ by $H-E$. Average in $t$ from zero to $T$ and use $Y(T)/T\to0$.
+
+Take $E=r^3$ large positive. For a fixed nonzero real $\chi\in C_c^\infty$ set
+$w=\chi((x-b)/L)$, $L\ge1$, $f=w\varphi(\cdot,E)$ and $g=Pf$.
+The scaled jet bounds above require no arithmetic and give
+$|\partial^j\varphi|\le C_j r^{j-1}$ through order four by the equation. Hence
+$\|f\|_{W^{j,2}}\le C r^{j-1}\sqrt L$ and
+$\|(H-E)f\|_{W^{j,2}}\le C r^{j+1}/\sqrt L$ for $j=0,2$.
+The projection preserves these bounds by the graph norm equivalence. Also
+$\|(1-P)f\|_{W^{2,2}}\le C r^{-3}\|(H-E)f\|$ by bounded complementary energy.
+Thus $|(f,Df)|\le Cr^2$ by symmetry. Replacing $v(H)$ by $v(E)$ costs $O(1)$
+since $|v(t)-v(E)|\le C|t-E|$ uniformly for large $E$, by the differentiated
+high-energy bounds. The flux identity
+$3|\varphi'|^2-q_1|\varphi|^2-(|\varphi|^2)''=1$ gives
+\[
+ (f,Af)=\int w^2+\int (2(w')^2-ww'')|\varphi|^2 .
+\]
+Consequently
+$\left|\int w^2(1-v(E)|\varphi|^2)\,dx\right|\le Cr^2$
+uniformly in $b,L$. Choose $\chi$ supported near zero so that the Fourier transform
+of $\chi^2$ is nonzero at one. Taking the mean Fourier coefficient in $b$ at
+$l\cdot\alpha$ and putting $L=1/\delta_l$ yields
+\[
+ |\widehat{v(E)c^2}(l)|\le Cr^2\delta_l .
+\]
+Indeed translation in $b$ runs over a dense orbit and distinct indices give distinct
+frequencies. This step needs only continuity on the torus.
+
+By Theorem~I.\ref{I-thm:boundary}(iv) and $a_4=q_1/3$,
+$c^2=2\operatorname{Im}G_H(x,x,E+i0)=(3r^2)^{-1}(1-q_1/(3r^2)+O(r^{-3}))$
+at the corresponding phase, with an expansion to every order uniform in phase.
+Divide by the mean and multiply by $r^2$. For each $N\ge1$ and $l\ne0$ the resulting
+coefficient is $-\widehat q_1(l)/3+\sum_{j=1}^{N-1}d_j(l)r^{-j}+O_N(r^{-N})$.
+Take a fixed linear combination at $r,2r,\ldots,Nr$ preserving the constant and killing
+the next $N-1$ powers by Vandermonde inversion. Thus
+$|\widehat q_1(l)|\le C_N(r^4\delta_l+r^{-N})$.
+Choosing $r$ proportional to $\delta_l^{-1/(N+4)}$ and then $N$ large proves the estimate.
+
+If (i) fails choose distinct indices up to sign with $|l_j|\ge2^j$ and
+$\delta_{l_j}<|l_j|^{-4j}$. If (ii)'s arithmetic condition fails take instead
+$\delta_{l_j}<e^{-a|l_j|}$ for some $a>0$ along such a sequence.
+In either case $q_1=-2+\sum_j\delta_{l_j}^{1/4}\cos(l_j\cdot\theta)$ has the required
+regularity and is at most $-1$ after thinning. Its coefficients violate the estimate
+with $\epsilon=1/2$.

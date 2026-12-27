@@ -1,0 +1,406 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{comment}
+\ifdefined\nostatus\excludecomment{status}\else\newtheorem*{status}{Status}\fi
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+
+\title[Removal of embedded singular spectrum]{Local removal of embedded singular spectrum for operators with unequal numbers of left- and right-moving channels}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Let $D=iJ\,d/dx+R(x)$ on the line, where $J$ is an invertible Hermitian matrix with $p$ positive and $q$ negative eigenvalues and $R$ is Hermitian and locally integrable, with no condition at infinity.
+If $p\ne q$, the absolutely continuous spectrum is the whole line, so all singular spectrum is embedded. We prove that an arbitrarily small smooth Hermitian change of $R$ in any given bounded interval removes all of it at once: eigenvalues, dense or not, and singular
+continuous spectrum. The spectral measures of compactly supported functions then have densities in $L^s_{\rm loc}(\R)$ for every $1\le s<1+|p-q|$. For $p=q$ this fails. We prove the same for self-adjoint ordinary differential operators of odd order at least three, where it suffices to change the real potential.
+When both signs occur, the key estimate bounds the probability of nearly coincident flux directions by a power determined by $|p-q|$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{lead:intro}
+Let $J$ be an invertible Hermitian $n\times n$ matrix with $p$ positive and $q$ negative eigenvalues, $p+q=n$, and let $R(x)$, $x\in\R$, be Hermitian matrices whose entries are locally integrable. We consider
+\[
+ Dy=iJy'+R(x)y\qquad\text{in }L^2(\R;\C^n)
+\]
+on its maximal domain, and assume nothing about $R$ at infinity. If $R=0$ and $J$ is diagonal, then $D$ describes $p$ waves that move in one direction and $q$ waves that move in the other, and $R$ scatters them into each other.
+For $p=q=1$ this is the Dirac operator on the line. Systems with $p\ne q$ describe, for instance, the edges of two-dimensional topological materials, where the difference $p-q$ is an invariant.
+
+If $p=q$, a suitable $R$ can close all channels, and the resolvent can be compact. If $p\ne q$, at least $|p-q|$ channels stay open whatever $R$ is: the absolutely continuous spectrum of $D$ is $\R$, with multiplicity at least $|p-q|$ almost everywhere (Proposition~\ref{lead:ac}; for the history see below).
+This says nothing about singular spectrum in addition. For example, let $R$ be block diagonal, let one block give a Dirac operator with $p=q=1$ and pure point spectrum, and let the other block be a free channel. Then all the eigenvalues of the first block are embedded in the continuous spectrum of the second.
+We show that such singular spectrum is unstable, all of it at the same time, and under changes in an arbitrarily small set.
+
+\begin{theorem}\label{lead:main}
+Let $R=R^*\in L^1_{\rm loc}$ and $p\ne q$, let $O\subset\R$ be a nonempty open interval, and let $\eps>0$ and $m\in\mathbb N$. There is a Hermitian matrix function $Q$ with entries in $C_c^\infty(O)$ and $\|Q\|_{C^m}<\eps$ such that the following hold.
+\begin{enumerate}
+\item[(i)] The spectrum of $D+Q$ is purely absolutely continuous, equal to $\R$.
+\item[(ii)] For every $f\in L^2(\R;\C^n)$ of compact support the spectral measure of $f$ for $D+Q$ has a density in $L^s_{\rm loc}(\R)$ for every $1\le s<1+|p-q|$.
+\item[(iii)] $D+Q$ is unitarily equivalent to the absolutely continuous part of $D$.
+\end{enumerate}
+\end{theorem}
+
+The proof gives more: the conclusions hold for almost every choice of the coefficients in a series $Q=\sum_jt_jQ_j$.
+
+\emph{An example.} Let $J=\operatorname{diag}(1,-1,1)$ and
+\[
+ D=\begin{pmatrix} i\partial & x\\ x& -i\partial\end{pmatrix}\oplus i\partial .
+\]
+The square of the first block is $-\partial^2+x^2-\sigma_2$ with a Pauli matrix $\sigma_2$. So this block has the simple eigenvalues $0,\pm\sqrt2,\pm\sqrt4,\pm\sqrt6,\dots$ and no other spectrum, and $D$ has infinitely many embedded eigenvalues.
+Theorem~\ref{lead:main} gives an arbitrarily small coupling on the interval $(0,1)$, say, that dissolves all of them. For the first block alone, where $p=q$, no bounded change of $R$ has such an effect, because the resolvent stays compact. Section~\ref{lead:example} describes a coupling with numbers.
+
+The second theorem concerns scalar operators of odd order. Let $n=2k+1\ge3$ and
+\begin{equation}\label{lead:H}
+ H=i\,\partial^n+\sum_{j=0}^{n-2}h_j(x)\,\partial^j,
+\end{equation}
+formally symmetric, with complex $h_j\in C^\infty(\R)$ that are bounded with all their derivatives. For $n=3$ these are, up to the factor $i$, the Lax operators of the Boussinesq equation. The conserved flux of $H$ has $k$ squares of one sign and $k+1$ of the other, so again the absolutely continuous spectrum is $\R$.
+Eigenvalues do occur. Here the perturbation can be restricted to the potential.
+
+\begin{theorem}\label{lead:odd}
+Let $H$ be as in \eqref{lead:H}, and let $O$, $\eps$, $m$ be as in Theorem~\ref{lead:main}. There is a real function $g\in C_c^\infty(O)$ with $\|g\|_{C^m}<\eps$, of either prescribed sign, such that $H+g$ has purely absolutely continuous spectrum $\R$, is unitarily equivalent to the absolutely continuous part of $H$,
+and has the property~(ii) of Theorem~\ref{lead:main} for every $1\le s<2$.
+\end{theorem}
+
+\subsection*{The mechanism}
+Solutions of $Dy=Ey$ with real $E$ have the constant flux $y^*Jy$. Assume both signs occur. To understand large resolvents we compare data from the two ends. The admissible solutions at one end form in the limit a space on which the flux is nonnegative, of dimension $p$ after a choice of sign with $p<q$.
+In coordinates in which the flux is $|a|^2-|b|^2$, $a\in\C^p$, $b\in\C^q$, such a space is the graph of a contraction. A resonance between the two ends occurs only if the contractions $X$ and $Y$ take the same unit vector $a$ to the same unit vector $Xa=Ya$.
+The unit vectors of $\C^q$ form a sphere of real dimension $2q-1$, and the unit vectors $a$, up to a phase, a space of dimension $2p-2$. So the coincidence has codimension
+\[
+ (2q-1)-(2p-2)=2(q-p)+1 .
+\]
+For $p=q$ the count gives one and eigenvalues can persist. For $p\ne q$ it gives at least three, while the energy is a single parameter.
+
+This count is not yet a proof. For arbitrary $R$ the admissible spaces depend on the energy only measurably, and a measurable curve can meet a set of any codimension. We therefore work at complex energies, where all quantities are defined, average over finitely many parameters of the perturbation in a fixed interval, and prove an estimate that is uniform in the data from the two ends.
+The probability that a resonance has the strength $1/h$ is at most $Ch^{1+|p-q|}$ (Proposition~\ref{lead:prob}). The power is larger than one exactly because $p\ne q$, and this excludes singular spectrum.
+
+\subsection*{What is known}
+That unequal numbers of channels protect the absolutely continuous spectrum is known in several forms. Ludwig, Schulz-Baldes and Stolz \cite{LSS13} state it for random Dirac operators. Asch, Bourget and Joye \cite[Theorem~2.1]{ABJ20} derive it for unitary operators from an index, and Becker and Yang \cite[Lemma~2.2]{BY26} use this for self-adjoint operators and edge states. The latter point out that their lower bound allows additional singular spectrum.
+Mogilevskii \cite[Theorem~5.14]{Mo15} treats extensions of symmetric systems on a half-line with unequal deficiency indices. We include a short proof of what we need.
+
+For the removal of singular spectrum by varying a local part of a random operator we were led by Sadel and Schulz-Baldes \cite[Section~8]{SSB10}, who average over a point interaction for random Dirac operators with time reversal symmetry. In our theorems the coefficients are given and nonrandom, and only the auxiliary perturbation is averaged.
+For a self-adjoint $A$ and bounded $K\ge0$ with cyclic range, Liaw, Saksman and Treil \cite[Theorem~1.1]{LST26} show that for each fixed singular measure the spectral measure of $A+tK$ is mutually singular with it for almost every $t$. This allows singular spectrum to move with $t$.
+
+That embedded eigenvalues typically disappear under perturbation is well known. The closest result to ours is that of Agmon, Herbst and Skibsted \cite[Theorems~5.11 and~5.11$'$]{AHS89} for generalized many-body Schr\"odinger operators. For a given compact set $K$ with nonempty interior, the potentials in $C_c^\infty$ with support in $K$ whose addition leaves no embedded eigenvalue away from the thresholds form a dense $G_\delta$ set.
+Under their hypotheses the resolvent has boundary values away from the thresholds and the eigenvalues \cite[Theorem~2.2]{AHS89}, so there is no singular continuous spectrum to remove, and the eigenvalues accumulate only at thresholds and can be removed one after the other.
+Agmon, Herbst and Maad Sasane \cite{AHM11}, where earlier work is described, and Maad Sasane and Papalazarou \cite{MP21} show under regularity assumptions on the resolvent or on the behavior of the coefficients that the perturbations that preserve a given embedded eigenvalue form a manifold of finite codimension.
+
+For scalar operators of odd order whose coefficients are Schwartz functions, Beals, Deift and Tomei \cite[Theorems~16.3 and~36.6]{BDT} show that the self-adjoint operators with a unitary eigenfunction expansion without point spectrum contain a dense open set.
+There the scattering data are continuous up to the real energies, and a count of zeros applies directly.
+
+Our results differ from all of these in that the coefficients need not decay, or, for systems, even be bounded. The singular spectrum may then be continuous or a dense set of eigenvalues. It is removed as a whole, without any regularity of the resolvent near the real axis. For odd order the change is moreover confined to a given interval and to the real potential, a restriction not made in \cite{BDT}.
+For Schr\"odinger operators on a half-line, del Rio \cite[Theorem~1]{dR91} excludes new eigenvalues under local perturbations on intervals where he assumes a positive lower bound on the absolutely continuous density, among other hypotheses. Del Rio, Simon and Stolz \cite[Section~5]{DRSS94} show that the occurrence of singular spectrum for a set of boundary conditions of positive measure does not depend on the potential on a bounded set. Our removal theorems require no lower bound on a spectral density.
+
+\section{Flux, admissible spaces and the resolvent}\label{lead:setting}
+\subsection*{Conventions}
+Replacing $D$, $J$, $R$ by $-D$, $-J$, $-R$ exchanges $p$ and $q$ and reflects the energy axis. So we assume $p<q$ and put $d=q-p$. A solution of $Dy=zy$ is an absolutely continuous function with $y'=-iJ^{-1}(z-R)y$. Let $T_z(x,x')$ be the transfer matrix, $y(x)=T_z(x,x')y(x')$.
+For solutions $y$ at $z$ and $u$ at $\bar z$ the product $u^*Jy$ is constant, and
+\begin{equation}\label{lead:flux}
+ (y^*Jy)'=2\operatorname{Im}z\,|y|^2 .
+\end{equation}
+
+\begin{lemma}\label{lead:weyl}
+\begin{enumerate}
+\item[(i)] $D$ is self-adjoint on $\{y\in L^2: y\text{ locally absolutely continuous},\ Dy\in L^2\}$.
+\item[(ii)] Let $\operatorname{Im}z>0$. The solutions of $Dy=zy$ that are square integrable near $-\infty$ form a space of dimension $p$, on which $y^*Jy>0$ for $y\ne0$. Those square integrable near $+\infty$ form a space of dimension $q$, on which $y^*Jy<0$ for $y\neq0$. For $\operatorname{Im}z<0$ the solutions square integrable near $+\infty$
+form a space of dimension $p$, on which $y^*Jy>0$ for $y\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $y,u$ belong to the space in (i). Then $u^*Jy$ is integrable and has an integrable derivative, so it tends to zero at $\pm\infty$. Integration of its derivative gives $\langle u,Dy\rangle=\langle Du,y\rangle$. So $D$ is symmetric.
+
+For locally integrable $R$, smooth test functions need not belong to the domain. Instead let $U=T_0(\cdot,0)$, so $U^*JU=J$ and $D(Uh)=iJUh'$. Restrict $D$ to the dense space $U C_c^\infty(\R;\C^n)$, calling the restriction $D_0$. Density follows since $U$ and $U^{-1}$ are locally bounded. If $D_0^*y=f$, testing against $Uh$ gives
+\[
+ i(U^*Jy)'=U^*f
+\]
+in distributions. Thus $U^{-1}y=J^{-1}U^*Jy$ is locally absolutely continuous, and so is $y$. The same identity gives $Dy=f$. Hence $D_0^*=D$ by symmetry, and $D\subset D^*\subset D_0^*=D$.
+
+(ii) If a solution $y$ is square integrable near an end, then $y^*Jy$ is integrable there, with an integrable derivative by \eqref{lead:flux}, and tends to zero. As $y^*Jy$ is strictly increasing for $y\neq0$ and $\operatorname{Im}z>0$, it is positive if the end is $-\infty$ and negative if it is $+\infty$. So the dimensions are at most $p$ and $q$.
+Now let $y$ be any solution and $\chi$ a smooth function that is $0$ near $-\infty$ and $1$ near $+\infty$. Then $(D-z)(\chi y)=iJ\chi'y$ has compact support. Put $v=(D-z)^{-1}(iJ\chi'y)$. The solution $\chi y-v$ is square integrable near $-\infty$, the solution $(1-\chi)y+v$ near $+\infty$, and their sum is $y$. So the two spaces span all solutions, and the dimensions are $p$ and $q$.
+The last statement is proved in the same way.
+\end{proof}
+
+\begin{status}
+Proved above for locally integrable coefficients, 26 December 2026. In \texttt{check\_dirac\_wire.py}, part E, the change of variables for $R=x^{-3/4}C+xB$ on $(0,1)$ agrees with direct transfer to $3.0\cdot10^{-13}$, also tested with $B=0$. The test does not establish the domain or spectral assertions. The same domain argument occurs in VII.3.5(ii) with the opposite potential sign. Priority open.
+\end{status}
+
+Fix $b<c$. For $\operatorname{Im}z>0$ let $V_x(z)\subset\C^n$ be the space of the values $y(x)$ of the solutions at $z$ that are square integrable near $-\infty$, and $U_x(z)$ that of the values of the solutions at $\bar z$ that are square integrable near $+\infty$. Both have dimension $p$, and $J$ is positive definite on them.
+The solutions at $z$ that are square integrable near $+\infty$ have the values $U_x(z)^{\perp}$, the complement for the form $J$. Indeed their product with the solutions defining $U_x(z)$ is constant and integrable near $+\infty$, hence zero, and the dimensions agree. So $\C^n=V_x(z)\oplus U_x(z)^\perp$. Let $P_x(z)$ be the projection onto $V_x(z)$ along $U_x(z)^\perp$.
+
+\begin{lemma}\label{lead:res}
+Let $f\in L^2$ have compact support, and let $K\subset\C$ be compact. There is a constant $C$ with
+\[
+ |\langle f,(D-z)^{-1}f\rangle|\le C\bigl(1+\|P_c(z)\|\bigr),\qquad z\in K,\ \operatorname{Im}z>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $u=(D-z)^{-1}f$, so $u'=-iJ^{-1}(z-R)u-iJ^{-1}f$. With $T(x)=T_z(x,c)$,
+\[
+ u(x)=T(x)\Bigl(u(c)-i\int_c^xT(s)^{-1}J^{-1}f(s)\,ds\Bigr).
+\]
+Put $f_-=\int_{-\infty}^cT^{-1}J^{-1}f\,ds$ and $f_+=\int_c^\infty T^{-1}J^{-1}f\,ds$. Since $u$ is square integrable and solves the homogeneous equation outside a compact set, $u(c)+if_-\in V_c(z)$ and $u(c)-if_+\in U_c(z)^\perp$. The difference of these vectors is $i(f_-+f_+)$, so $u(c)=iP_c(z)(f_-+f_+)-if_-$.
+On a fixed compact interval containing $c$ and the support of $f$, the matrices $T(x)^{\pm1}$ are bounded uniformly for $z\in K$. Thus $|f_\pm|\le C_K\|f\|_1$ and the bound in the lemma holds with $C=C'_K\|f\|_1^2$ for all $f$ supported there.
+\end{proof}
+
+Choose a basis of $\C^n=\C^p\oplus\C^q$ in which the form $J$ is $|a|^2-|b|^2$. A subspace of dimension $p$ on which the form is nonnegative is the graph $\{(a,Xa)\}$ of a linear map $X\colon\C^p\to\C^q$ with $\|X\|\le1$, and $\|X\|<1$ if the form is positive definite on it. Let $X$ and $Y$ be the graph maps of $V_c(z)$ and $U_c(z)$. The vector $(v,Xv)$ is the projection of $(a,b)$ if
+$\langle a-v,e\rangle=\langle b-Xv,Ye\rangle$ for all $e\in\C^p$. So
+\begin{equation}\label{lead:S}
+ P_c(z)(a,b)=(v,Xv),\qquad v=S^{-1}(a-Y^*b),\qquad S=1-Y^*X .
+\end{equation}
+In particular $\|P_c(z)\|\le C\|S^{-1}\|$, where $C$ depends only on the basis. If $p=0$, there is no $S$, and $P_c=0$.
+
+\begin{proposition}\label{lead:ac}
+Let $p\neq q$. The absolutely continuous spectrum of $D$ is $\R$ and has multiplicity at least $|p-q|$ almost everywhere. If $Q$ is bounded, Hermitian and of compact support, then the absolutely continuous parts of $D$ and $D+Q$ are unitarily equivalent.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal H_1=L^2((0,\infty);\C^n)$, and let $S_1$ be the restriction of $D$ to the functions in its domain that vanish on $(-\infty,0]$. It is closed and symmetric in $\mathcal H_1$. The tests $Uh$ above with $h$ supported in $(0,\infty)$ give density and identify adjoint solutions in the interior. Conversely, integration by parts against the zero boundary value at $0$ gives no boundary term there or at infinity, by the flux argument of Lemma~\ref{lead:weyl}. Thus the complement of $\operatorname{ran}(S_1-z)$ in $\mathcal H_1$ consists of the square integrable solutions of $Dy=\bar zy$ on $(0,\infty)$.
+By Lemma~\ref{lead:weyl} $M_-=\operatorname{ran}(S_1-i)$ has codimension $p$, and $M_+=\operatorname{ran}(S_1+i)$ has codimension $q$. The unitary operator $W=(D+i)(D-i)^{-1}$ maps $M_-$ onto $M_+$. Since $p<q$, its restriction to $M_-$ extends to an isometry $V$ of $\mathcal H_1$ into itself, whose range has codimension $d$.
+
+There is a unitary extension $\widehat W$ of $V$ to $L^2(\R;\C^n)$ that differs from $W$ by an operator of finite rank. Indeed, for $\mathcal C=\mathcal H_1\ominus M_-$ the space $V\mathcal C$ is orthogonal to $M_+$, so $\mathcal C$ and $W^{-1}V\mathcal C$ are both orthogonal to $M_-$. Extend $W^{-1}V\colon\mathcal C\to W^{-1}V\mathcal C$ to a unitary operator of the sum of
+these two spaces and then by the identity to a unitary operator $K$ of $L^2(\R;\C^n)$, and put $\widehat W=WK$.
+
+Let $\mathcal L=\mathcal H_1\ominus V\mathcal H_1$, a space of dimension $d$. For $j\ge1$ the space $\widehat W^j\mathcal L=V^j\mathcal L$ is orthogonal to $\mathcal L$. As $\widehat W$ is unitary, the spaces $\widehat W^j\mathcal L$, $j\in\mathbb Z$, are mutually orthogonal, and $\widehat W$ acts on their sum as a bilateral shift of multiplicity $d$. So its absolutely continuous spectrum is the
+circle, with multiplicity at least $d$. By the theorem of Birman and Krein \cite{BK62} the same is true for $W$. This is the first assertion.
+
+For the second let $\chi$ be the characteristic function of a bounded interval that contains the support of $Q$. Variation of constants, with an average over the initial point, gives $\sup|\chi y|\le C(\|y\|+\|Dy\|)$. So the rows of the kernel of $\chi(D-z)^{-1}$ are bounded in $L^2$, and $\chi(D-z)^{-1}$ is a Hilbert--Schmidt operator for nonreal $z$. The same holds for $D+Q$. Hence
+\[
+ (D+Q-z)^{-1}-(D-z)^{-1}=-\bigl(\chi(D+Q-\bar z)^{-1}\bigr)^*\,Q\,\chi(D-z)^{-1}
+\]
+is of trace class. So the Cayley transforms of $D$ and $D+Q$ differ by an operator of trace class, and \cite{BK62} applies again.
+\end{proof}
+
+\section{An estimate for random contractions}\label{lead:random}
+This section is independent of the differential operators. Let $1\le p<q$, $d=q-p$, and let $\mathcal B$ be the set of the linear maps $X\colon\C^p\to\C^q$ with $\|X\|\le1$. We write $G$ for the group of the matrices that preserve the form $|a|^2-|b|^2$ on $\C^{p+q}$, and $\mathfrak g$ for its Lie algebra. The part of trace zero is denoted $\mathfrak g_0$.
+It contains the matrices $\operatorname{diag}(0,W)$ with $W^*=-W$ and $\operatorname{tr}W=0$.
+A matrix $g$ with
+\begin{equation}\label{lead:expand}
+ |a|^2-|b|^2\ge0,\ (a,b)\ne0\quad\Longrightarrow\quad|a'|^2-|b'|^2\ge0,\qquad(a',b')=g(a,b),
+\end{equation}
+that is invertible takes the graph of $X\in\mathcal B$ to the graph of an element of $\mathcal B$, which we denote $g\cdot X$.
+
+\begin{proposition}\label{lead:prob}
+Let $\mathcal Z$ be a compact metric space, let $\mathcal T=[-1,1]^N$, and for $\zeta\in\mathcal Z$ and $t$ in a neighborhood of $\mathcal T$ let $g(\zeta,t)$ be invertible matrices that are continuously differentiable in $t$, with $g$ and $\partial_tg$ continuous in $(\zeta,t)$. Suppose that for $t\in\mathcal T$ they satisfy \eqref{lead:expand} and that $\mathcal Z=\mathcal Z_0\cup\mathcal Z_1$, where
+\begin{enumerate}
+\item[(a)] for $\zeta\in\mathcal Z_0$ and $t\in\mathcal T$ one has $g(\zeta,t)\in G$, and the real span of $\partial_{t_j}g(\zeta,t)\,g(\zeta,t)^{-1}$, $1\le j\le N$, contains $\mathfrak g_0$;
+\item[(b)] for $\zeta\in\mathcal Z_1$ the inequality on the right of \eqref{lead:expand} is strict.
+\end{enumerate}
+Then there is a constant $C$ such that for uniformly distributed $t\in\mathcal T$, for all $\zeta\in\mathcal Z$, $X_0,Y\in\mathcal B$ and $0<h<1$,
+\[
+ \mathbb P\bigl\{\|S^{-1}\|>1/h\bigr\}\le C\,h^{1+d},\qquad S=1-Y^*X,\quad X=g(\zeta,t)\cdot X_0 .
+\]
+Here $\|S^{-1}\|=\infty$ if $S$ is not invertible.
+\end{proposition}
+
+\begin{proof}
+We add to the data $\zeta,X_0,Y$ a subspace $\Pi\subset\C^q$ of dimension $p$ that contains the range of $Y$. The set of all $(\zeta,X_0,Y,\Pi,t)$ with this property is compact. Off any neighborhood of the closed set where $S$ is singular $\|S^{-1}\|$ is bounded. So it is enough to find for each point of this set a neighborhood in which the estimate holds, with $t$ restricted to a small box. In the proof
+$C$ denotes constants that do not depend on the point in the neighborhood or on $h$, and we may assume that $h$ is small.
+
+\emph{Singular points.} Fix a point with singular $S$, and let $\mathcal N=\ker S$, $\mu=\dim\mathcal N\ge1$. If $a\in\mathcal N$, then $a=Y^*Xa$, so $|a|\le|Xa|\le|a|$, and equality in the Cauchy--Schwarz inequality for $|a|^2=\langle Xa,Ya\rangle$ gives $Xa=Ya$, $|Ya|=|a|$. This excludes $\zeta\in\mathcal Z_1$, where $\|X\|<1$. So $\zeta\in\mathcal Z_0$. Further
+$Y^*Ya=a$, so $X^*Ya=X^*Xa=a$, since $\|X\|\le1$ and $|Xa|=|a|$. Thus $S^*a=0$, and in the decomposition $\C^p=\mathcal N\oplus\mathcal N^\perp$ the matrix of $S$ at this point is $0\oplus S_{22}$ with invertible $S_{22}$.
+
+\emph{Reduction to $\mathcal N$.} At points nearby write $S=(S_{ij})$ in the same decomposition, and for $a\in\mathcal N$ put
+\[
+ \tilde a=a-S_{22}^{-1}S_{21}a,\qquad Ma=S\tilde a=(S_{11}-S_{12}S_{22}^{-1}S_{21})a\in\mathcal N .
+\]
+If $\|S^{-1}\|>1/h$, there is a vector $e$ of length one with $|Se|<h$. Its component $a$ in $\mathcal N$ satisfies $|e-\tilde a|\le Ch$ by the second row, hence $|Ma|\le Ch$ and $|a|\ge\frac12$. So
+\begin{equation}\label{lead:event}
+ |Ma|\le Ch\quad\text{for some }a\in\mathcal N\text{ with }|a|=1 .
+\end{equation}
+
+\emph{One vector.} Let $a\in\mathcal N$, $|a|=1$, complete it to an orthonormal basis $a,a_2,\dots,a_\mu$ of $\mathcal N$, and let $e_1,\dots,e_d$ be an orthonormal basis of $\Pi^\perp$. We include these bases in the compact data. Suppose that $|Ma|\le Ch$. Since $\langle X\tilde a,Y\tilde a\rangle=|\tilde a|^2-\langle S\tilde a,\tilde a\rangle$,
+\[
+ |X\tilde a-Y\tilde a|^2\le2|\tilde a|^2-2\operatorname{Re}\langle X\tilde a,Y\tilde a\rangle\le Ch .
+\]
+As $e_i$ is orthogonal to the range of $Y$, this gives
+\begin{equation}\label{lead:coords}
+ |\langle X\tilde a,e_i\rangle|\le Ch^{1/2},\qquad|\operatorname{Im}\langle Ma,a\rangle|\le Ch,\qquad|\langle Ma,a_l\rangle|\le Ch
+\end{equation}
+for $1\le i\le d$ and $2\le l\le\mu$. These are conditions on $2d+1+2(\mu-1)$ real functions of $t$. We claim that the derivative of these functions with respect to $t$ has full rank at the singular point.
+
+By (a) the derivatives of $X$ in suitable directions in the $t$-space include $\delta X=WX$ for all skew-Hermitian $W$ of trace zero. As $q\ge2$, the vector $\delta X\,a=WXa$ takes every value $v$ with $\operatorname{Re}\langle v,Xa\rangle=0$. Take
+\[
+ v=i\alpha\,Ya+\sum_{l\ge2}\beta_lYa_l+\sum_i\gamma_ie_i,\qquad\alpha\in\R,\ \beta_l,\gamma_i\in\C .
+\]
+This is possible because $Xa=Ya$ and the vectors $Ya$, $Ya_l$, $e_i$ are orthonormal. Then $Y^*v=i\alpha a+\sum\beta_la_l\in\mathcal N$. At the singular point $S_{21}=0$ and $\delta S\,a=-Y^*v\in\mathcal N$, so $\delta\tilde a=0$ and $\delta(Ma)=-Y^*v$. The functions in \eqref{lead:coords} therefore have the derivatives $\gamma_i$, $-\alpha$, $-\beta_l$, up to complex conjugation. This proves the claim.
+
+By continuity we may choose $2d+2\mu-1$ of the parameters $t_j$ such that, with the others fixed, the functions in \eqref{lead:coords} are coordinates in a small box, with a Jacobian bounded from below. For each choice of frames shrink the box so that the selected derivative, multiplied on the left by its inverse at the center, differs from the identity by less than $1/2$ in norm. Integration along segments gives injectivity, also for nearby frames and data. A finite cover of the frames gives a common box and bound, though the selected parameters may vary. So for one vector $a$ the event $|Ma|\le Ch$ has at most the probability
+\[
+ C\,(h^{1/2})^{2d}\,h^{2\mu-1}=C\,h^{d+2\mu-1} .
+\]
+
+\emph{All vectors.} $|Ma|$ does not change if $a$ is multiplied by a phase, and it is Lipschitz continuous in $a$. The unit vectors in $\mathcal N$ up to phases form a compact manifold of dimension $2\mu-2$, which has a net of mesh $h$ with at most $Ch^{-(2\mu-2)}$ points. If \eqref{lead:event} holds, then it holds at a point of the net with a larger constant. The sum of the probabilities is at most $Ch^{-(2\mu-2)}h^{d+2\mu-1}=Ch^{1+d}$.
+\end{proof}
+
+The power $1+d$ is that of the count in the introduction. A neighborhood of width $h$ of the resonances has the volume $h\cdot(h^{1/2})^{2d}$, because in $2d$ of the $2d+1$ transversal directions the resonance is weakened only quadratically.
+
+\section{Proof of Theorem~\ref{lead:main}}\label{lead:proof}
+\begin{proof}[Proof of Theorem~\ref{lead:main}]
+We may assume $1\le p<q$. If $p=0$, then $P_c=0$ in Lemma~\ref{lead:res}, and Step~3 below applies with $Q=0$.
+
+\emph{Step 1. The perturbation.} Let $F_1,\dots,F_{n^2}$ be a basis of the real vector space of Hermitian $n\times n$ matrices, $\|F_j\|\le1$. For $M=1,2,\dots$ we choose disjoint intervals $O_M$ inside a compact subinterval of $O$, functions $\varphi_M\in C_c^\infty(O_M)$ with $0\le\varphi_M\le1$, not identically zero, and numbers $0<\eps_M\le1$, and put
+\[
+ Q_t=\sum_{M\ge1}Q_{M},\qquad Q_{M}=\eps_M\varphi_M\sum_{j=1}^{n^2}t_{M,j}F_j,\qquad t_{M,j}\in[-1,1] .
+\]
+We take $\eps_M$ so small that the series converges in every norm $\|\cdot\|_{C^l}$ and $\|Q_t\|_{C^m}<\eps$ for all $t$. The length of $O_M$ is chosen first, as follows. Let $s_M\in O_M$, let $|E|\le M$, and let $T$ be the transfer matrix of $D+Q_t$ at the energy $E$. For $s\in O_M$
+\[
+ \|T(s,s_M)-1\|\le\exp\Bigl(\|J^{-1}\|\int_{O_M}\bigl(M+\|R\|+n^2\bigr)ds\Bigr)-1 ,
+\]
+which is as small as we like if $O_M$ is short. Differentiation of $T'=-iJ^{-1}(E-R-Q_t)T$ gives, for $b<c$ to the left and to the right of all $O_M$,
+\begin{equation}\label{lead:variation}
+ \frac{\partial T(c,b)}{\partial t_{M,j}}=T(c,s_M)\,\Lambda_j\,T(s_M,b),\qquad\Lambda_j=\eps_M\int\varphi_M(s)\,T(s,s_M)^{-1}iJ^{-1}F_jT(s,s_M)\,ds .
+\end{equation}
+The matrices $iJ^{-1}F_j$ are a basis of the Lie algebra $\{\Lambda:\Lambda^*J+J\Lambda=0\}$ of the group of matrices preserving $J$. As $T$ preserves $J$ at real energies, the $\Lambda_j$ belong to this Lie algebra. For a sufficiently short $O_M$ they are close to $\eps_M\int\varphi_M\,ds\;iJ^{-1}F_j$ in the relative sense, so they are a basis too, for all $|E|\le M$ and all $t$. We fix $O_M$ in this way.
+So the matrices $\partial_{t_{M,j}}T(c,b)\,T(c,b)^{-1}=T(c,s_M)\Lambda_jT(c,s_M)^{-1}$, $1\le j\le n^2$, span the whole Lie algebra.
+
+\emph{Step 2. The estimate.} Let the $t_{M,j}$ be independent and uniformly distributed in $[-1,1]$. Since $Q_t$ vanishes outside $(b,c)$, the spaces $V_b(z)$ and $U_c(z)$ for $D+Q_t$ do not depend on $t$. Let $X_0(z)$ and $Y(z)$ be their contractions, in a basis in which $J$ is the form $|a|^2-|b|^2$. For $\operatorname{Im}z>0$ the flux \eqref{lead:flux} increases, so $T_z(c,b)$ satisfies \eqref{lead:expand} with a strict inequality,
+and the contraction of $V_c(z)$ is $T_z(c,b)\cdot X_0(z)$. For real $z$ the matrix $T_z(c,b)$ preserves the form.
+
+The graph maps are continuous for $\operatorname{Im}z>0$. Indeed the cutoff decomposition in Lemma~\ref{lead:weyl} splits each fixed initial value continuously in $z$, by the resolvent identity and local variation of constants for point evaluation. Use the same argument at $\bar z$ for $U_c$. The transfer depends continuously on all parameters in the product topology by uniform convergence of the series. Thus the integrands below are jointly measurable.
+
+Fix $M$ and all parameters outside the block $M$. Proposition~\ref{lead:prob} applies to the parameters $t_{M,j}$, with $\mathcal Z=\{E+iy:|E|\le M,\ 0\le y\le1\}$, $\mathcal Z_0=\mathcal Z\cap\R$ and $g(z,t)=T_z(c,b)$. The space $V_b(z)$ depends on $z$ in an uncontrolled way as $y\to0$, but the estimate is uniform in $X_0$ and $Y$.
+So for $1\le s<1+d$, with $S_t(z)$ the matrix in \eqref{lead:S} for $D+Q_t$,
+\[
+ \mathbb E_M\,\|S_t(E+iy)^{-1}\|^s=\int_0^\infty s\,r^{s-1}\,\mathbb P_M\{\|S_t(E+iy)^{-1}\|>r\}\,dr\le C_s\qquad(|E|\le M,\ 0<y\le1),
+\]
+where $\mathbb P_M$, $\mathbb E_M$ refer to the block $M$. Integrate over $E$ and apply Fatou's lemma in the block variables. The exceptional set has zero measure for each fixed choice of the other blocks, so by Fubini for almost every $t$
+\begin{equation}\label{lead:liminf}
+ \liminf_{l\to\infty}\int_{-M}^M\|S_t(E+i/l)^{-1}\|^s\,dE<\infty .
+\end{equation}
+Hence there is a set of parameters $t$ of full measure for which this holds for all $M$ and for a sequence of exponents $s$ increasing to $1+d$, and so for all $s<1+d$. Fix such a $t$ and let $Q=Q_t$.
+
+\emph{Step 3. The spectral measures.} Let $f\in L^2$ have compact support, and let $\rho$ be its spectral measure for $D+Q$. The measures $\frac1\pi\operatorname{Im}\langle f,(D+Q-E-iy)^{-1}f\rangle\,dE$ converge weakly to $\rho$ as $y\downarrow0$. By Lemma~\ref{lead:res} and \eqref{lead:S} their densities are at most $C(1+\|S_t(E+iy)^{-1}\|)$ for $|E|\le M$ and $0<y\le1$.
+By \eqref{lead:liminf} they are bounded in $L^s(-M,M)$ along a sequence $y\downarrow0$. If $s>1$, a subsequence converges weakly in $L^s(-M,M)$, and the limit is the density of $\rho$ on $(-M,M)$. This proves (ii). The functions of compact support are dense and the absolutely continuous subspace is closed, so $D+Q$ has purely absolutely continuous spectrum.
+The rest of (i) and (iii) follow from Proposition~\ref{lead:ac}.
+\end{proof}
+
+\begin{remark}
+\begin{enumerate}
+\item[(i)] For $p=q$ the formal count gives the power $h^1$, which is the borderline case: it controls only the moments with $s<1$ and does not exclude singular spectrum. The first block of the example in the introduction shows that the theorem is then false.
+\item[(ii)] Suppose that $X_0(z)$ and $Y(z)$ extend continuously to the real axis near an energy, with Lipschitz continuous boundary values. A net of mesh $h$ in the energy then shows that $S_t(E)$ fails to be invertible at some real energy of a compact interval at most with probability $Ch^{-1}h^{1+d}\to0$. So for almost every $t$ the densities are bounded there.
+For general $R$ we do not know whether the exponent $1+|p-q|$ can be improved.
+\item[(iii)] It is in general not enough to change one block of a block diagonal $R$. In the example in the introduction a change of the Dirac block alone leaves embedded eigenvalues.
+\end{enumerate}
+\end{remark}
+
+\section{Operators of odd order}\label{lead:oddsec}
+Let $H$ be as in \eqref{lead:H}. We describe what changes in the proof.
+
+\subsection*{Flux and resolvent}
+Write $w_u=(u,u',\dots,u^{(n-1)})^T$. There are Hermitian matrices $\mathbf B(x)$, smooth and bounded together with their inverses, with
+\begin{equation}\label{lead:lagrange}
+ (Hf)\bar g-f\,\overline{Hg}=i\,\bigl(w_g^*\mathbf Bw_f\bigr)' .
+\end{equation}
+Indeed the left side is the derivative of $\sum_j\sum_{l<j}(-1)^lf^{(j-1-l)}(h_j\bar g)^{(l)}$ with $h_n=i$, $h_{n-1}=0$, and $\mathbf B$ is defined by $-i$ times this sum. The leading term contributes the entries $(-1)^\beta$ at the places $(\beta,\alpha)$ with $\alpha+\beta=n-1$, $0\le\alpha,\beta\le n-1$, and the others contribute only to $\alpha+\beta\le n-3$.
+Exchanging $f$ and $g$ one finds that $w_f^*(\mathbf B-\mathbf B^*)w_g$ is constant for all test functions, so $\mathbf B$ is Hermitian. Its determinant is that of the antidiagonal part, also if the other entries are multiplied by a number in $[0,1]$. So its signature is that of the antidiagonal part: $k$ planes of signature $(1,1)$ and the middle entry $(-1)^k$. Hence $|p-q|=1$. A term of order zero does not contribute to $\mathbf B$, so $\mathbf B$ does not change if a real function $g$ is added to $H$.
+
+For solutions of $Hu=zu$ \eqref{lead:lagrange} gives $(w_u^*\mathbf Bw_u)'=2\operatorname{Im}z\,|u|^2$, so the flux is strictly monotone for nonzero solutions at nonreal $z$. Interpolation gives relative bound zero for the lower terms, hence self-adjointness on $W^{n,2}(\R)$. For fixed $z$ we have $|w_u(x)|\le C_z\|u\|_{L^2(x,x+1)}$. Otherwise translate to zero and normalize the jets to length one. A subsequence of the translated coefficients converges uniformly on $[0,1]$ and the jets converge to a unit vector at zero, yet the limiting solution vanishes identically on $[0,1]$. Thus square integrability at an end gives jet decay. So Lemma~\ref{lead:weyl}(ii) holds, with the same proof.
+In Lemma~\ref{lead:res} the inhomogeneous term is $-ife_n$ in the equation for the jets, where $e_n$ is the last unit vector, and nothing else changes. In \eqref{lead:S} we use a basis at $c$ in which $\mathbf B(c)$ is $|a|^2-|b|^2$, and another one at $b$. The transfer matrix from $b$ to $c$ in these bases satisfies \eqref{lead:expand} and preserves the form at real energies.
+For Proposition~\ref{lead:ac} the half-line restriction has all initial jets zero. Its range complement again consists of the adjoint solutions, by testing in the interior and using density of compactly supported smooth functions in the zero-trace Sobolev space. The localized resolvent is Hilbert--Schmidt by the Sobolev point evaluation bound. If $p>q$, apply the argument to $-H$ with flux $-\mathbf B$, energy $-E$ and the opposite prescribed sign. The real-energy transfers are unchanged and the variation matrices below only change sign. Thus we may use $p=k$, $q=k+1$. It remains to replace Step~1.
+
+\subsection*{Variations of the potential}
+If $g$ is added to $H$, then the matrix $A$ in $w_u'=Aw_u$ changes by $gY$ with $Y=ie_ne_1^T$. So by the analogue of \eqref{lead:variation} the derivative of the transfer matrix in the direction $g$ is $T(c,s_0)\int g(s)Y(s)\,ds\;T(s_0,b)$ with
+\[
+ Y(s)=T(s,s_0)^{-1}\,Y\,T(s,s_0) .
+\]
+At real energies $Y(s)$ belongs to the Lie algebra $\mathfrak g_0$ of trace zero of the group preserving $\mathbf B(s_0)$, whose real dimension is $n^2-1$ and whose complex span consists of all matrices of trace zero.
+
+\begin{lemma}\label{lead:span}
+For every nonempty open interval $O'$ and every $\eps'>0$ and $m$ there is a real $g_0\in C_c^\infty(O')$ with $\|g_0\|_{C^m}<\eps'$ such that for $H+g_0$ and for every real energy the matrices $Y(s)$, $s\in O'$, span $\mathfrak g_0$ over $\R$.
+\end{lemma}
+
+\begin{proof}
+It is enough that they span the matrices of trace zero over $\C$. The derivatives of $Y(s)$ at $s=s_0$ are $\Delta^lY$, where $\Delta V=V'+VA-AV$. They are polynomials in the energy $E$ and in the derivatives at $s_0$ of the coefficients $h_j$ and of $g_0$. Choose $n^2-1$ orders $l$ and let $\mathcal D$ be the determinant of the corresponding $\Delta^lY$, in linear coordinates on the matrices of trace zero.
+
+\emph{Homogeneity.} Give $h_j$ the weight $n-j$, give $g_0$ and $E$ the weight $n$, and let each derivative add one. The entry $(\alpha,\beta)$ of $A$, $1\le\alpha,\beta\le n$, has the weight $\alpha-\beta+1$, and by induction that of $\Delta^lY$ has the weight $l+1-n+\alpha-\beta$. We use the entries of the matrices as coordinates, omitting the last diagonal entry. Then $\mathcal D$ is homogeneous.
+Let $\mathcal D_0$ be its value for $h_j=0$ and $E=0$, a polynomial in the derivatives of $g_0$. All other terms of $\mathcal D$ contain a factor $E$ or a derivative of some $h_j$, so in the derivatives of $g_0$ they have smaller weight than $\mathcal D_0$. Hence, if $\mathcal D_0$ is not the zero polynomial, then for all values of $E$ and of the derivatives of the $h_j$ the determinant is a nonzero polynomial in
+the derivatives of $g_0$.
+
+\emph{A model.} We show that $\mathcal D_0\ne0$ for suitable orders $l$. Otherwise the matrices $Y(s)$ for $i\partial^n+g$ at zero energy span a space of dimension less than $n^2-1$ for every real polynomial $g$, by analyticity. They depend continuously on $g$ in $L^1$ on bounded intervals, so this is then true for all real locally integrable $g$. Let $g=\alpha$ on $(-\infty,0)$ and $g=\beta$ on $(0,\infty)$ with
+real numbers $\alpha\ne\beta$ different from zero, and $s_0=0$. Let $B$ have trace zero and $\operatorname{tr}(BY(s))=0$ for all $s$. For $s<0$ we have $T(s,0)=e^{sA_\alpha}$. The eigenvalues $\zeta_1,\dots,\zeta_n$ of $A_\alpha$ are the roots of $\zeta^n=i\alpha$, with the eigenvectors $(1,\zeta_a,\dots,\zeta_a^{n-1})^T$. In this basis
+$Y$ has the entries $Y_{ab}=i\prod_{c\ne a}(\zeta_a-\zeta_c)^{-1}\ne0$, and
+\[
+ 0=\operatorname{tr}(BY(s))=\sum_{a,b}B_{ba}Y_{ab}\,e^{(\zeta_b-\zeta_a)s} .
+\]
+The differences $\zeta_b-\zeta_a$ with $a\ne b$ are distinct and not zero: two different chords of a circle that are equal as vectors are exchanged by the reflection in the center, and a regular polygon with an odd number of vertices has no opposite vertices. So $B_{ba}=0$ for $a\ne b$, and $B$ commutes with $A_\alpha$. In the same way it commutes with $A_\beta$. Therefore it commutes with $A_\alpha-A_\beta=(\alpha-\beta)Y$
+and with the shift matrix $A_0$. The matrices that commute with $A_0$ are the polynomials in $A_0$, and among them only the multiples of the unit matrix commute with $e_ne_1^T$. So $B=0$, a contradiction.
+
+\emph{Two points.} Let $s_1\ne s_2$ be points of $O'$. Choose small real values of the derivatives of $g_0$ at $s_1$ up to the largest order in $\mathcal D$ such that $\mathcal D\ne0$ at $s_1$ for $E=0$. Then at $s_1$ $\mathcal D$ is a nonzero polynomial in $E$ and has finitely many real zeros. Choose small real values of the derivatives at $s_2$ such that there $\mathcal D\neq0$ at all these energies.
+There is a small $g_0\in C_c^\infty(O')$ with these derivatives. At every real energy the derivatives of $Y(s)$ at one of the two points, and hence the matrices $Y(s)$ near it, span the matrices of trace zero. The choice of $s_0$ changes $Y(s)$ only by a conjugation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lead:odd}]
+Let $[b,c]\subset O$. We first add to $H$ a function $g_*\in C_c^\infty(O)$ of the prescribed sign with $\|g_*\|_{C^m}<\eps/2$ that is equal to a constant $\pm2\eta$, $\eta>0$, on $[b,c]$, and denote the sum again by $H$. All further changes are supported in $(b,c)$, are at most $\eta$ in absolute value and less than $\eps/2$ in the norm of $C^m$.
+
+For $M=1,2,\dots$ choose disjoint intervals $O_M$ inside $(b,c)$, and $g_M\in C_c^\infty(O_M)$ by Lemma~\ref{lead:span}. For each $|E|\le M$ there are finitely many real $f\in C_c^\infty(O_M)$ for which the matrices $\int f(s)Y(s)\,ds$ span $\mathfrak g_0$. By continuity they do so in a neighborhood of $E$. By compactness there is a finite list $f_{M,1},\dots,f_{M,N_M}$ that suffices for all $|E|\le M$. For sufficiently small $\eps_M>0$ this remains true if $g_M$ is replaced by
+$g_M+\eps_M\sum_jt_{M,j}f_{M,j}$ with any $t_{M,j}\in[-1,1]$. A change of the coefficients outside $O_M$ has no influence on this, since $Y(s)$, $s\in O_M$, changes only by a conjugation if $s_0\in O_M$ is replaced by another point. We take $g_M$ and $\eps_M$ so small that
+\[
+ g_t=\sum_{M\ge1}\Bigl(g_M+\eps_M\sum_{j=1}^{N_M}t_{M,j}f_{M,j}\Bigr)
+\]
+converges with all derivatives and satisfies the bounds above. Steps~2 and~3 of Section~\ref{lead:proof} apply without change, with $d=1$.
+\end{proof}
+
+\section{A Dirac oscillator beside a free channel}\label{lead:example}
+We return to the example of the introduction and couple the first component of the Dirac block to the free channel: with a real function $\varphi$ and a number $\kappa$ let
+\[
+ D_\kappa=\begin{pmatrix}i\partial&x&\kappa\varphi\\ x&-i\partial&0\\ \kappa\varphi&0&i\partial\end{pmatrix}.
+\]
+For real $E$ the bounded solutions of $D_\kappa y=Ey$ behave in the third component like $a_\pm e^{-iEx}$ at $\pm\infty$. If $a_-\ne0$, the constancy of the flux gives $|a_+|=|a_-|$, so there is a scattering phase $a_+=e^{i\theta(E)}a_-$. An eigenvalue of $D_\kappa$ requires $a_-=a_+=0$.
+Let $\varphi(x)=\exp\bigl(4-\frac1{x(1-x)}\bigr)$ on $(0,1)$ and zero elsewhere. We computed $\theta$ near the first eigenvalues of $D_0$. Near each of them it decreases by $2\pi$, up to a slowly varying background, in the form $-2\arctan\bigl(2(E-e)/\Gamma\bigr)$. The fitted phase is consistent with one resonance per tested level.
+For small $\kappa$ the width $\Gamma$ should be given by Fermi's golden rule. For the normalized eigenfunction $u$ with the eigenvalue $E_0$ it reads
+\[
+ \Gamma_0=\kappa^2\Bigl|\int_0^1\varphi(x)u_1(x)e^{iE_0x}\,dx\Bigr|^2 .
+\]
+The table compares the fitted width with $\Gamma_0$. The relative difference falls by a factor four when $\kappa$ is halved.
+\[
+\begin{array}{ccccc}
+E_0&\kappa&\Gamma\text{ (fitted)}&\Gamma_0&\Gamma/\Gamma_0-1\\ \hline
+0&0.4&5.1241\cdot10^{-3}&5.1049\cdot10^{-3}&3.7\cdot10^{-3}\\
+0&0.2&1.2774\cdot10^{-3}&1.2762\cdot10^{-3}&9.3\cdot10^{-4}\\
+\sqrt2&0.4&3.8445\cdot10^{-3}&3.8299\cdot10^{-3}&3.8\cdot10^{-3}\\
+\sqrt2&0.2&9.5837\cdot10^{-4}&9.5747\cdot10^{-4}&9.5\cdot10^{-4}\\
+2&0.4&1.6955\cdot10^{-3}&1.6887\cdot10^{-3}&4.0\cdot10^{-3}\\
+2&0.2&4.2260\cdot10^{-4}&4.2218\cdot10^{-4}&9.9\cdot10^{-4}
+\end{array}
+\]
+For this particular $\varphi$ we did not prove that the integral is nonzero for all eigenvalues. Theorem~\ref{lead:main} ensures removal for almost every perturbation in the family constructed in Section~\ref{lead:proof} with $O=(0,1)$.
+
+\section*{Computations}
+No proof in this paper uses a computation. The table in Section~\ref{lead:example} was computed in floating point. As independent tests, the change of variables in Lemma~\ref{lead:weyl} was checked with a coefficient of order $x^{-3/4}$ at zero, the rank and the
+power $1+d$ in Proposition~\ref{lead:prob} for random isometries, and the model step of Lemma~\ref{lead:span} for $g(x)=x$ in all odd orders up to eleven by exact arithmetic modulo a prime. The programs accompany the paper.
+
+\section*{Acknowledgments}
+This paper is part of a project that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced with AI models: Anthropic's Claude and OpenAI's ChatGPT/Codex searched the literature, found and wrote the proofs and the computations,
+and reviewed each other's work. The author directed the work and takes responsibility for any errors.
+
+\begin{thebibliography}{99}
+\bibitem{AHS89} S. Agmon, I. Herbst and E. Skibsted, \emph{Perturbation of embedded eigenvalues in the generalized $N$-body problem}, Comm. Math. Phys. \textbf{122} (1989), 411--438.
+\bibitem{AHM11} S. Agmon, I. Herbst and S. Maad Sasane, \emph{Persistence of embedded eigenvalues}, J. Funct. Anal. \textbf{261} (2011), 451--477. arXiv:1008.2099.
+\bibitem{ABJ20} J. Asch, O. Bourget and A. Joye, \emph{On stable quantum currents}, J. Math. Phys. \textbf{61} (2020), 092104. Numbering as in arXiv:1906.08181v1.
+\bibitem{BDT} R. Beals, P. Deift and C. Tomei, \emph{Direct and Inverse Scattering on the Line}, Mathematical Surveys and Monographs \textbf{28}, American Mathematical Society, 1988.
+\bibitem{BY26} S. Becker and M. Yang, \emph{Don't mind the gap: absolutely continuous edge spectrum in a mobility gap}, arXiv:2609.25000 (2026).
+\bibitem{BK62} M. Sh. Birman and M. G. Krein, \emph{On the theory of wave operators and scattering operators}, Soviet Math. Dokl. \textbf{3} (1962), 740--744.
+\bibitem{dR91} R. R. del Rio Castillo, \emph{Embedded eigenvalues of Sturm Liouville operators}, Comm. Math. Phys. \textbf{142} (1991), 421--431.
+\bibitem{DRSS94} R. del Rio, B. Simon and G. Stolz, \emph{Stability of spectral types for Sturm--Liouville operators}, Math. Res. Lett. \textbf{1} (1994), 437--450.
+\bibitem{LST26} C. Liaw, E. Saksman and S. Treil, \emph{Analysis of the singular spectrum for general perturbations}, arXiv:2608.22563 (2026).
+\bibitem{LSS13} A. W. W. Ludwig, H. Schulz-Baldes and M. Stolz, \emph{Lyapunov spectra for all ten symmetry classes of quasi-one-dimensional disordered systems of non-interacting Fermions}, J. Stat. Phys. \textbf{152} (2013), 275--304. arXiv:1212.0322.
+\bibitem{MP21} S. Maad Sasane and A. Papalazarou, \emph{Perturbations of embedded eigenvalues for self-adjoint ODE systems}, Ark. Mat. \textbf{61} (2023). arXiv:2106.03574.
+\bibitem{Mo15} V. Mogilevskii, \emph{On eigenfunction expansions of first-order symmetric systems and ordinary differential operators of an odd order}, Integral Equations Operator Theory \textbf{82} (2015), 301--337. arXiv:1307.6741.
+\bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
+\end{thebibliography}
+
+\end{document}

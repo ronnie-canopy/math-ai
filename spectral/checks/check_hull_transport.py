@@ -1,6 +1,7 @@
 """Every-phase transport, §9 of the velocity note.
 
-Check the two-site determinant and direction identity, and the subadditive
+Check the two-site determinant and direction identity (used in the proof archived
+in notes/draft-history.md under #306), and the subadditive
 block estimate for the integrated square. Use a free geometric sum and
 nonconstant Jacobi matrices from rational rotations. Bloch diagonalization
 gives the data, with dE = v dtheta/q. Missing this weight at edges or

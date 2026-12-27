@@ -1,4 +1,4 @@
-"""Corollary VII.4.2. Scaled Green function for a point source at the origin.
+"""Corollary VII.5.2. Scaled Green function for a point source at the origin.
 
 Integrate the squared error over *both entire half-lines* by geometric sums
 over Floquet cells and Gauss quadrature within one cell. Compare the exact

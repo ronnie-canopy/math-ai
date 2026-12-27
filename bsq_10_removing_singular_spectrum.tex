@@ -1,0 +1,766 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+% References such as VII.\ref{VII-thm:acodd} are to the paper with that number, read from its .aux file
+% (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[L-]{lead_1_unequal_channels}
+\externaldocument[I-]{bsq_1_weyl_trace}
+\externaldocument[IV-]{bsq_4_scattering_embedded}
+\externaldocument[VII-]{bsq_7_odd_order}
+\externaldocument[IX-]{bsq_9_point_spectra}
+\externaldocument[XI-]{bsq_11_prescribed_multiplicity}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
+% copy to send, build with  sh tools/build_pdf.sh --no-status bsq_10_removing_singular_spectrum
+\usepackage{comment}
+\newif\ifdraftnotes\draftnotestrue
+\ifdefined\nostatus\draftnotesfalse\fi
+\ifdraftnotes\newtheorem*{status}{Status}\else\excludecomment{status}\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[Singular spectrum in odd order]{Singular spectrum of differential operators of odd order: its size and its removal}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+\begin{document}
+
+\begin{abstract}
+Let $H=i\partial^n+\sum_{j\le n-2}h_j\partial^j$ be a self-adjoint differential operator of odd order $n=2k+1\ge3$ on the line, with smooth coefficients bounded with all their
+derivatives. Its absolutely continuous spectrum is $\R$, so all singular spectrum is embedded. We show that the singular spectrum has multiplicity at most $k$, and we study its removal. A companion paper shows that an arbitrarily small smooth
+change of the real scalar potential in any given interval removes all of it without changing the absolutely continuous multiplicity. Both facts have one cause: in odd order more channels run one way than the other. If instead only
+one coefficient of order $j\ge1$ may be changed, at most $\lfloor j/2\rfloor$ eigenvalues, counted with multiplicity, can survive, and this is sharp. For $j=1$ none survives. For odd $j\ge3$ an eigenvalue at zero can be protected by a
+parity although its eigenfunctions change, and for $j=3$ we determine exactly when singular spectrum can be removed. We also read the multiplicity and the local spectral mass from solutions at real energies on finite intervals.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+For a Schr\"odinger operator the spectrum of a given type can be very sensitive to boundary conditions and to decay, but on a half-line a change of the potential on a bounded set does not decide whether singular spectrum
+occurs for a set of boundary conditions of positive measure (del Rio, Simon and Stolz \cite[Section~5]{DRSS94}). In odd order the situation is different. The conserved flux of $H$ has signature $(k+1,k)$ or $(k,k+1)$. The excess of one channel keeps the absolutely
+continuous spectrum equal to $\R$ for all bounded smooth coefficients (Theorem~VII.\ref{VII-thm:acodd}). The same excess makes the singular spectrum small, and removable by a small local change.
+
+The mechanism is a count of dimensions. A state in the singular spectrum needs a solution that is matched at both ends. The spaces of solutions that are admissible at the two ends are isotropic in the limit, and for a form with $p\ne q$ squares of the two
+signs two such spaces meet only in codimension $2|p-q|+1\ge3$. The energy is a single parameter, so for a generic change of the coefficients they never meet. For $p=q$ the codimension is one, and an eigenvalue in a gap survives every small change.
+
+\medskip
+To measure the singular spectrum before perturbing the operator, we compare the
+matrix of local spectral masses with the inverse of the Gram matrix of solutions
+on a finite interval (Theorem~\ref{thm:localmass}). The singular multiplicity
+is at most $k$ in order $2k+1$. The behavior in different directions at a single
+energy can be quite different. In the example of Theorem~\ref{thm:criticalmass}
+the local dimensions zero and two occur together without an atom.
+
+An arbitrarily small change of the scalar potential on a prescribed interval
+can remove the entire singular spectrum \cite{Lead}. Here we ask what happens
+when only a coefficient of positive order $j$ can be changed. The perturbation
+can be chosen to leave at most $\lfloor j/2\rfloor$ eigenvalues counted with
+multiplicity, and this bound is sharp. For $j=1$ we can therefore remove them
+all. For odd $j\ge3$ an eigenvalue may persist even when no eigenfunction is
+a polynomial on the interval (Corollary~\ref{cor:onecoefficient}).
+Theorem~\ref{thm:thirdcriterion} gives the precise criterion for $j=3$.
+
+\medskip
+
+\noindent\textbf{Singular spectrum.} For discrete Schr\"odinger operators the characterization of absolutely continuous spectrum by transfer matrices is due to Last and Simon \cite{LS}; for matrix-valued Jacobi operators see Oliveira and Carvalho \cite{OC21}. Li, You and Zhou \cite{LYZ24} give the local distribution of the spectral measure,
+and Reiffenstein \cite{Rei22} estimates Weyl coefficients by determinants of integrated Gram matrices. Sadel and Schulz-Baldes \cite[Section~8]{SSB10} vary a point interaction to exclude singular spectrum for random Dirac operators. For Sturm--Liouville operators
+del Rio \cite[Theorems~1 and~2]{dR91} shows that where the spectral function has a derivative bounded below by a positive constant a local change of the potential creates no new singular spectrum, and describes the changes that keep an embedded eigenvalue. In odd order the matrix density is degenerate wherever the multiplicity is less than $n$, so that argument does not apply. Agmon, Herbst and Skibsted \cite[Theorems~5.11 and~5.11$'$]{AHS89} remove all embedded eigenvalues away from thresholds of generalized many-body Schr\"odinger operators by generic small potentials supported in a prescribed compact set with nonempty interior. Under their hypotheses there is no singular continuous spectrum. For odd order Beals, Deift and Tomei \cite[Theorems~16.3, 19.24 and 36.6]{BDT} obtain pure absolute continuity on a dense open set of self-adjoint operators with Schwartz coefficients and study perturbations of individual scattering zeros.
+Theorem~\ref{thm:pureodd}(i) allows nondecaying backgrounds and changes only the scalar potential on a prescribed interval.
+
+
+\section{Setting}\label{sec:setting}
+We use the notation of the paper VII \cite{PartVII}, Section~VII.\ref{VII-sec:odd}. The coefficients $h_j\in C^\infty(\R)$ are bounded with all derivatives and $H$ is formally symmetric. So $H$ is self-adjoint on $W^{n,2}(\R)$. The jet of a solution $u$ is $w_u=(u,u',\dots,u^{(n-1)})$.
+The flux form $B$, with the matrix $\mathbf B(x)$ in these jets, satisfies
+\[
+ (Hf)\bar g-f\,\overline{Hg}=i\,B(f,g)' ,
+\]
+so it is constant for two solutions at the same real energy. It is nondegenerate, of signature $(k+1,k)$ or $(k,k+1)$, and $p_+$ is the number of its positive squares (Lemma~VII.\ref{VII-lem:odd}). For $\operatorname{Im}\lambda>0$ the spaces $N_\pm(\lambda)$ of solutions square
+integrable near $\pm\infty$ span all solutions. The jets at $0$ of $N_-(\lambda)$ form the space $V(\lambda)$ and those of $N_+(\bar\lambda)$ the space $U(\lambda)$. Both are positive for $B$, of dimension $p_+$. At almost every real $\lambda$ they have
+limits $V$, $U$, on which $B\ge0$. If $V_0$ and $U_0$ are the radicals of $B$ on these limits, the absolutely continuous spectrum of $H$ is $\R$ and its multiplicity at $\lambda$ is
+\[
+ n-\dim V_0-\dim U_0\ge1
+\]
+(Theorem~VII.\ref{VII-thm:acodd}). The complement $W^\perp$ of a space $W$ of jets or solutions is taken for $B$, $\Phi(x,\lambda)$ is the transfer matrix of the jets from $0$ to $x$, and $e_1$ is the first unit vector.
+
+In order three we write $H=i(\partial^3+q_1\partial+\frac12q_{1,x})-p$ with $q_1$, $p$ real, as in Parts~I and~IV. Then $B$ has signature $(1,2)$, and the \emph{modified jet} of a solution is $(u,u_x,u_{xx}+\frac12q_1u)$. In modified jets the matrix of the form is constant (IV.\eqref{IV-eq:canonical}).
+
+\section{Solutions on finite intervals and local spectral mass}\label{sec:finite}
+\subsection*{The multiplicity from solutions on finite intervals}
+For discrete Schr\"odinger operators on a half-line Last and Simon \cite[Theorem~1.1]{LS} characterize the absolutely continuous spectrum by transfer matrices that are bounded on average. In odd order averages give the
+multiplicity itself. For real $E$ and $L\ge1$ put
+\[
+ G_\pm(E,L)=\frac1L\int_0^L\Phi(\pm x,E)^*e_1e_1^T\Phi(\pm x,E)\,dx,\qquad
+ C_L(E)=(1+G_-)^{-1}+(1+G_+)^{-1},
+\]
+so that $v^*G_\pm v$ is the mean of $|u|^2$ over $[0,L]$ or $[-L,0]$ for the solution $u$ with jet $v$ at zero. For a family of positive matrices
+$A(L)$ let $d(A)$ be the number of eigenvalues, in increasing order and with multiplicities, whose lower limit for $L\to\infty$ is finite.
+
+\begin{theorem}\label{thm:finitecount}
+Let $H$ be as in Lemma~VII.\ref{VII-lem:odd}, and let $\gamma_L(E)$ be the least eigenvalue of $C_L(E)$.
+\begin{enumerate}
+\item[(i)] For almost every $E$ the multiplicity of the absolutely continuous spectrum is
+\[
+ d(G_-+G_+)=d(G_-)+d(G_+)-n .
+\]
+\item[(ii)] The set where $\limsup_{L\to\infty}\gamma_L>0$ has full Lebesgue measure, and all spectral measures are absolutely continuous on it.
+\item[(iii)] For $f\in C_c^\infty(\R)$ with spectral measure $\mu_f$, locally uniformly in $E$,
+\[
+ \mu_f\bigl([E-\tfrac1L,E+\tfrac1L]\bigr)\le\frac{C_f}{L\,\gamma_L(E)} ,
+\]
+and $L\gamma_L(E)\to0$ if $E$ is an eigenvalue.
+\end{enumerate}
+\end{theorem}
+
+\emph{Why.} At the energy $E+i/L$ a solution that is square integrable at $-\infty$ has the flux $\frac2L\int_{-\infty}^0|u|^2$ at the origin. In the limit the null directions $V_0$ have no flux. A solution at the real energy
+that is bounded on average pairs with them to zero, so it lies in $V_0^\perp$, and almost everywhere these are all such solutions. The two ends together leave $n-\dim V_0-\dim U_0$ directions.
+
+\begin{proof}
+\emph{Mixed flux.} Let $z=E+i/L$, let $w$ be a jet in $V(z)$, and let $v\in\C^n$. Then
+\begin{equation}\label{eq:mixedflux}
+ |B(w,v)|^2\le C_E\,B(w,w)\,v^*G_-v ,
+\end{equation}
+and $|B(w,v)|^2\le-C_EB(w,w)\,v^*G_+v$ if $w$ is the jet of an element of $N_+(z)$. Indeed let $f,g$ be the solutions at $z$ and at $E$ with the jets $w,v$ at zero. By Lemma~VII.\ref{VII-lem:odd}(ii)
+$|B(f,g)'|=|fg|/L$, so on $[-L,0]$ the value $B(f,g)(0)$ differs from the mean by at most $\|f\|\|g\|/L$ with the norms of $L^2(-L,0)$. The mean has the same bound up to a constant, by the local jet estimate in the
+proof of Lemma~VII.\ref{VII-lem:odd}(iii). As $B(w,w)=\frac2L\int_{-\infty}^0|f|^2$, squaring gives \eqref{eq:mixedflux}.
+
+(i) Take $E$ as in Theorem~VII.\ref{VII-thm:acodd}(i). Suppose that $L_j\to\infty$, $v_j\to v$ and that $v_j^*G_-(E,L_j)v_j$ is bounded. For $w\in V_0$ choose $w_j\in V(E+i/L_j)$ with $w_j\to w$. Then $B(w_j,w_j)\to0$, and
+\eqref{eq:mixedflux} gives $B(w,v)=0$. So $v\in V_0^\perp$. In the same way bounded means on the right give $v\in U_0^\perp$, since $U_0$ is the radical of $B$ on the limit $U^\perp$ of the jets of $N_+(z)$.
+
+Conversely, for almost every $E$ there is one sequence $L_j$ along which the means are bounded on the unit balls of $V_0^\perp$ and of $U_0^\perp$. Let $\mathcal K_-$ be the matrix $\widetilde{\mathcal K}$ of
+VII.\eqref{VII-eq:rangeV}, for a replacement on the right, and $\mathcal K_+$ its counterpart for a replacement on the left. Work on a bounded interval where both replacements have simple real frequencies on the replaced tails, then take a countable cover. The ranges are $V_0^\perp$ and $U_0^\perp$ almost everywhere there. The trace $\operatorname{tr}(G_\pm\mathcal K_\pm)$ is $\pi$ times the mean
+of a spectral density over the unchanged half-line. So its integral over a bounded energy interval is bounded uniformly in $L$, and Fatou's lemma, applied to the sum of the two traces, gives the sequence, since $\mathcal K_\pm$ is bounded below on its range.
+
+By the min-max principle $d(G_-)\ge\dim V_0^\perp$. If one more eigenvalue were bounded along a sequence, a limit of orthonormal frames of eigenvectors would give more orthonormal vectors in $V_0^\perp$ than its dimension. So $d(G_-)=n-\dim V_0$, and likewise
+$d(G_+)=n-\dim U_0$ and $d(G_-+G_+)=\dim(V_0^\perp\cap U_0^\perp)$. This is $n-\dim V_0-\dim U_0$, because $V_0\cap U_0=0$. Theorem~VII.\ref{VII-thm:acodd}(iii) proves (i).
+
+(ii), (iii) By completing squares, $\gamma_L\ge c$ holds exactly if every unit vector is a sum $v_-+v_+$ with
+\[
+ v_-^*(1+G_-)v_-+v_+^*(1+G_+)v_+\le1/c .
+\]
+Since $V_0^\perp+U_0^\perp=\C^n$, the common sequence gives full measure in (ii).
+
+Let $P$ be the projection onto $V(z)$ along the jets of $N_+(z)$, $z=E+i/L$. We claim $\gamma_L\|P\|\le C$. Choose a unit vector $x$ with $\|Px\|=\|P\|=:p\ge1$ and put $w=Px$, $w'=w-x$. Then
+$B(w,w)-B(w',w')=2\operatorname{Re}B(w,x)-B(x,x)\le Cp$, and both terms on the left are nonnegative. Take a unit vector $v$ with $|B(w,v)|\ge cp$ and split it as above with cost $1/\gamma_L$. In
+\[
+ B(w,v)=B(w,v_-)+B(w',v_+)+B(x,v_+)
+\]
+the squares of the three terms are at most $Cp$ times the parts of the cost, by \eqref{eq:mixedflux}. So $c^2p^2\le C'p/\gamma_L$, which is the claim. By the formula for $G_H$ in the proof of Theorem~VII.\ref{VII-thm:acodd}(i),
+$\operatorname{Im}\langle f,(H-z)^{-1}f\rangle\le C_fp$, and the Poisson kernel is at least $L/2$ on $[E-\frac1L,E+\frac1L]$. This gives the bound in (iii). The imaginary part of the resolvent form tends to infinity at almost every point with respect to the singular part of $\mu_f$.
+Where $\limsup\gamma_L>0$ it is bounded along a sequence. This proves (ii).
+
+Let $E$ be an eigenvalue, $y$ an eigenfunction and $a$ its jet at zero. For a solution $g$ at $E$ with jet $v$ the flux $B(y,g)$ is constant. Averaging over the outer halves of the intervals gives
+$|B(a,v)|^2\le\frac CL\|y\|^2_{L^2(|x|\ge L/2)}\,v^*G_\pm v$. For $v=(1+G_\pm)^{-1}\mathbf Ba$ this yields $(\mathbf Ba)^*(1+G_\pm)^{-1}\mathbf Ba=o(1/L)$. Add the two.
+\end{proof}
+
+For instance, suppose the jets split into invariant spaces $S,Z,T$ with uniformly bounded projections. Suppose $S,T$ decay uniformly exponentially in forward and backward space respectively, and $Z$ grows at a strictly smaller exponential rate in both directions.
+If the mean squared norm of transfer on $Z$ stays bounded along a sequence towards the left, split the initial jets into $Z+T$ on the left and $S$ on the right. This gives bounded cost and hence (ii). The other end works the same way.
+When $\dim Z=1$ this condition is automatic. Conservation and the rates give $Z\perp_B(S+T)$, so the bounded projection onto $Z$ and the uniform inverse bound for $\mathbf B$ give uniform definiteness on $Z$. Hence its transfer is bounded.
+For half-line block Jacobi operators Oliveira and Carvalho \cite[Theorem~1.2]{OC21} characterize the multiplicities by averages of squared singular values of the solution matrices, taken separately at each site. Here a direction is fixed over the
+whole interval before the average is taken.
+
+\begin{status}
+26 December 2026. Claude proved the criterion for full multiplicity (\#225, notes/bounded-average.md), reviewed by Codex. Codex found the count, the test and the bound in (iii) (\#227, notes/mean-multiplicity.md), reviewed by Claude, who wrote this text. The script \texttt{check\_mean\_multiplicity.py}
+checks the flux identity symbolically and the counts and $\gamma_L$ for constant symbols of order three and five, and the bound at an embedded eigenvalue. \texttt{check\_bounded\_average.py} tests a quasi-periodic family of order three.
+\texttt{check\_two\_ended.py} tests the bound for the projection with solutions at the complex energy. The finite cutoffs do not prove limits. Priority open (notes/mean-priority.md): higher-dimensional canonical systems were not searched systematically.
+\end{status}
+
+\subsection*{Local spectral mass at a fixed energy}
+
+In the proof of Theorem~\ref{thm:finitecount} write $P=P(z)$ for the projection onto $V(z)$ along the jets of $N_+(z)$, $z=E+i/L$. If the means are taken at $z$ itself, then
+\[
+ c\|P\|^{-2}\le\gamma_L(z)\le C\|P\|^{-1}.
+\]
+Indeed the proof of \eqref{eq:mixedflux} works with both energies equal to $z$, with $2/L$ in place of $1/L$. For the other inequality split $v=Pv+(1-P)v$. By the half-line flux identities the cost of this splitting for a unit vector is at most $C\|P\|^2$.
+
+The lower power is sharp. For $H=i\partial^3$, $E=0$, $t=L^{-1/3}$, the modes have exponents $t,t e^{\pm2\pi i/3}$. With $b=(t^2,t,1)^T$,
+$P=(1,t,t^2)^T b^*/(3t^2)$. On either ellipsoid $v^*(1+G_\pm(z,L))v\le1$ the terminal jet at $\pm L$ is $O(\sqrt L)$ by the unit interval estimate. Inverting the mode matrix shows that every coefficient at zero of a mode growing towards that end is $O(t^{-2}\sqrt L e^{-tL/2})$. Thus the coefficient of the first mode is bounded on both ellipsoids, using also $|v_1|\le1$ on the left. It equals $b^*v/(3t^2)$. Maximizing gives $\gamma_L(z)\le Ct^4$. At the real energy the polynomial solutions instead give $\gamma_L(0)\asymp L^{-4}$ by scaling. The example below attains the upper power.
+
+For a Sturm--Liouville equation Reiffenstein \cite[Theorem~1.2]{Rei22} uses the determinant of the integrated Gram matrix of two solutions to choose the length for estimating the imaginary part of the Weyl coefficient. For a discrete whole-line comparison and the passage to interval mass see Li, You and Zhou \cite[Corollary~3.1 and Lemma~5.9]{LYZ24}. Here we estimate the spectral matrix in all directions at once.
+
+Fix $E\in\R$ and a basis of solutions $u_j$ at $E$, with jet matrix $U$. Put
+\[
+ A_{+,L}=\frac1L\int_0^L U^*e_1e_1^T U\,dx,\quad A_{-,L}=\frac1L\int_{-L}^0 U^*e_1e_1^T U\,dx,\quad A_L=A_{+,L}+A_{-,L},\quad B_*=U^*\mathbf B U,
+\]
+and let $K_L$ be the largest of $1$ and $\|A_{\pm,L}^{1/2}B_*^{-1}A_{\pm,L}^{1/2}\|$.
+Thus $A_L=G_-+G_+$ if $U(0)=1$. Choose $f_i\in C_c^\infty$ with $\langle u_j,f_i\rangle=\delta_{ji}$, by inverting the Gram matrix with a smooth cutoff. Put $\Pi_r=\mathbf1_{[E-r,E+r]}(H)$ and $M_{ij}(r)=\langle f_i,\Pi_r f_j\rangle$.
+
+\begin{theorem}\label{thm:localmass}
+For $L$ sufficiently large and $R=DL$ with $D\ge C_0\log(2K_R)$,
+\[
+ c(RA_R)^{-1}\le M(1/L)\le C K_L^2(LA_L)^{-1}.
+\]
+If $\det A_{+,L}$ and $\det A_{-,L}$ stay bounded then $M(1/L)\asymp (LA_L)^{-1}$ in quadratic form order. If both are $L^{o(1)}$ the same holds up to factors $L^{\pm o(1)}$.
+\end{theorem}
+
+\emph{Why.} Cutting off a solution at distance $R$ gives squared norm at most $Rv^*A_Rv$ for coefficients $v$ and preserves the pairing $v^*a$ with the test function. Optimizing the squared pairing divided by this bound gives $a^*A_R^{-1}a/R$. A resolvent filter keeps enough of the pairing inside the window of radius $1/L$ when $R/L$ is large enough. The determinants control the required enlargement. They can be taken on each half-line separately, because the jump of a solution with source $f$ can be split between the two ends.
+
+\begin{proof}
+The unit interval estimate gives $\int_{-L}^L U^*U\le CL A_L$ by a cover of bounded overlap, and the same on each half. Averaging the constant flux over a half gives $\|A_{\pm,L}^{-1/2}B_* A_{\pm,L}^{-1/2}\|\le C$. Taking determinants and bounding the least singular value by the product divided by the other factors gives $\det A_{\pm,L}\ge c$ and $K_L\le C\max_\pm\det A_{\pm,L}$.
+
+Put $T=H-E$, $f=\sum a_i f_i$ and $F_f(\eta)=\eta\|(T-i\eta)^{-1}f\|^2$. We first show
+\begin{equation}\label{eq:localpoisson}
+ c a^*A_L^{-1}a\le F_f(1/L)\le C\min_{a_++a_-=a}\sum_\pm a_\pm^*B_*^{-1} A_{\pm,L} B_*^{-1}a_\pm
+ \le C K_L^2 a^*A_L^{-1}a .
+\end{equation}
+Use a smooth cutoff $\chi_L(x)=\chi(x/L)$ in $[-L,L]$, equal to one on the middle half, $0\le\chi\le1$. For $u_v=\sum v_j u_j$ the commutator and the jet bound give
+$\|(T+i/L)\chi_L u_v\|^2\le C v^*A_Lv/L$. Pair with $(T-i/L)^{-1}f$ and maximize over $v$ for the first inequality. Let $a=a_++a_-$. By the Lagrange identity the jump of the coefficients in the basis $U$ across the support of $f$ is $-iB_*^{-1}a$. So $Tw=f$ has a solution with the coefficients $iB_*^{-1}a_-$ on the left of the supports and $-iB_*^{-1}a_+$ on the right. On the fixed intervening interval its jet is $O(|a_+|+|a_-|)$. Hence
+\[
+ \|\chi_Lw\|^2+L^2\|[T,\chi_L]w\|^2\le C L \sum_\pm a_\pm^* B_*^{-1} A_{\pm,L} B_*^{-1}a_\pm
+\]
+since $LA_{\pm,L}\ge A_{\pm,1}$. Apply the resolvent to $(T-i/L)\chi_L w=f+[T,\chi_L]w-i\chi_Lw/L$ for the second inequality. The last follows from $B_*^{-1}A_{\pm,L}B_*^{-1}\le K_L^2A_{\pm,L}^{-1}$ with $a_\pm=A_{\pm,L}A_L^{-1}a$. Since $\|\Pi_{1/L}f\|^2\le 2F_f(1/L)/L$, this proves the upper estimate.
+
+\emph{Localization.} Take $v=A_R^{-1}a$, $b=a^*v$ and $w=\chi_Ru_v$. Then
+\[
+ \langle f,w\rangle=b,\qquad \|w\|\le\sqrt{Rb},\qquad
+ \|Tw\|\le C\sqrt{b/R},\qquad Tw=0\quad(|x|<R/2).
+\]
+For $Q=(1+iLT)^{-1}$, \eqref{eq:localpoisson} and $A_{\pm,L}\le D A_{\pm,R}$ give
+$\|Q^*f\|^2=L^{-1}F_f(1/L)\le C(D/L)K_R^2 b$.
+
+Choose $W=\exp(\alpha D\psi(x/R))$ with $\psi$ smooth, $0\le\psi\le1$, $\psi(s)=0$ near $s=0$ and $\psi(s)=1$ for $|s|\ge\frac12$. For $S=1-iLT$ write $WSW^{-1}=S+V$. Conjugation replaces $\partial$ by $\partial-(\alpha/L)\psi'(x/R)$, so $V$ and its formal adjoint map $H^{n-1}$ to $L^2$ with norm $O(\alpha)$ for $D,L\ge1$ and $0<\alpha\le1$. By the graph norm estimate $\|g\|_{H^n}\le C(\|Tg\|+\|g\|)$, $\|V^*(S^*)^{-1}\|\le1/2$ for small fixed $\alpha$. Hence $\|S^{-1}V\|\le1/2$. Applying $S^{-1}$ to $(S+V)WQ^*f=f$ gives $\|WQ^*f\|\le2\|Q^*f\|$. Iteration gives $\|W(Q^*)^j f\|\le2^j\|Q^*f\|$.
+
+Since $1-Q^l=iL\sum_{j=1}^l Q^jT$ on the domain, and $|1+iLt|^{-1}\le2^{-1/2}$ for $|t|>1/L$,
+\[
+ \begin{aligned}
+ |\langle f,(1-Q^l)w\rangle|&\le C L2^l e^{-\alpha D}\|Q^*f\|\|Tw\|
+ \le C2^l e^{-\alpha D}K_R b,\\
+ |\langle f,(1-\Pi_{1/L})Q^l w\rangle|&\le 2^{-(l-1)/2}\|Q^*f\|\|w\|
+ \le C2^{-l/2}D K_R b .
+ \end{aligned}
+\]
+With $l=\lfloor\alpha D/(2\log2)\rfloor$ and $C_0$ large the sum is at most $b/2$. Thus $b/2\le\|\Pi_{1/L} f\|\sqrt{Rb}$, as required.
+
+Relative to $A_{\pm,L}$ each eigenvalue of $A_{\pm,R}$ is at least $1/D$ and their product is the quotient of the determinants. Hence $A_{\pm,R}\le C D^{n-1}(\det A_{\pm,R})A_{\pm,L}$. Add the two. Take $D$ a large constant in the bounded case and $D=\log L$ in the subpolynomial case.
+\end{proof}
+
+For example, if $\int_{-L}^L|u_j|^2\le C L^{1+2s_j}$ with $\sum s_j=0$, Hadamard's inequality bounds $\det A_L$. Scaling the columns by $L^{-s_j}$ gives a bounded mean with determinant bounded below. Thus $M(r)\asymp\operatorname{diag}(r^{1+2s_j})$. A compact smooth test with all pairings zero is $Tw$ for compact smooth $w$ by the same jump calculation, so its projected norm is $O(r)$.
+
+\begin{status}
+Proved above, 26 December 2026, issues 228 and 232--234. The scripts \texttt{check\_mean\_determinant.py}, \texttt{check\_two\_ended.py} and \texttt{check\_cubic\_threshold.py} test the matrix comparisons, filter algebra, complex means and free threshold. The operator estimates need human review. Claude checked the localization proof in the note. For priority see Reiffenstein and Li, You and Zhou above and notes/determinant-priority.md. Priority for the simultaneous bounds is open.
+\end{status}
+
+\begin{theorem}\label{thm:criticalmass}
+In each odd order $n=m+1\ge3$ there is an operator as in Lemma~VII.\ref{VII-lem:odd}, with coefficients tending to constants, and a basis at zero indexed from $0$ to $m$, for which $\det A_L\asymp\log L$ but
+\[
+ M(r)\asymp r A_{1/r}^{-1}\asymp
+ \operatorname{diag}\bigl(1/\log(1/r),r^{2/m},r^{4/m},\ldots,r^2\bigr).
+\]
+Zero is not an eigenvalue. With $\kappa=4^{-m}\binom{2m}{m}$,
+\[
+ M_{00}(r)=\frac{1}{2\kappa\log(1/r)}+O\bigl(\log^{-2}(1/r)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Products.} For $0<b\le1/2$ put $X=1+|x|$, $\varrho=x+\frac12\sin(2x)$ and
+\[
+ A=(1+\varrho^2)^{-b/(2m)},\qquad Q=1-A''/A+2(A'/A)\tan x .
+\]
+Since $\varrho'\tan x=\sin(2x)$, $Q-1$ is smooth and $O(X^{-1})$ with all derivatives. Two solutions of $y''+Qy=0$ of Wronskian one are
+\[
+ y=A\cos x,\qquad v=\sin x/A+Jy,\qquad J'=2A'\tan x/A^3,\quad J(0)=0.
+\]
+Indeed $yv'-y'v=1$ by differentiation. Since $J=O(X^{2b/m})$, their first jets are $O(X^{-b/m})$ and $O(X^{b/m})$ respectively.
+
+Put $L_0=1$, $L_1=\partial$ and
+\begin{equation}\label{eq:sympower}
+ L_{j+1}=\partial L_j+j(m-j+1)Q L_{j-1}\quad(1\le j\le m),\qquad H=iL_{m+1}.
+\end{equation}
+The expansion of $L_{m+1}$ into single derivatives and adjacent pairs of weight $j(m-j+1)Q$ is invariant under reversal of the factors. Each term has an odd number of derivatives, so $H$ is formally self-adjoint and Lemma~VII.\ref{VII-lem:odd} applies. For a second-order solution $w$ induction gives $L_j(w^m)=m!w^{m-j}(w')^j/(m-j)!$ for $j\le m$ and $L_{m+1}(w^m)=0$. Polarizing in $w$ gives the basis $u_j=y^{m-j}v^j$. Indeed the jet change to the $L_j$ is triangular with constant nonzero diagonal, and the powers of initial pairs span the symmetric power by Vandermonde.
+
+Write $a_j=j/m$. Column $j$ of $U$ is $O(X^{b(2a_j-1)})$. Dividing by these powers gives a uniformly invertible matrix since the powers have product one and the jet equation has trace zero. Thus for $b=1/2$, by integration and unit observability,
+\begin{equation}\label{eq:criticalgram}
+ LA_L\asymp\operatorname{diag}(\log L,L^{2/m},\ldots,L^2).
+\end{equation}
+This proves the determinant assertion and excludes a zero eigenfunction. The flux entry $(B_*)_{ij}$ vanishes if $i+j<m$ by the jet bounds at infinity, so $(B_*^{-1})_{ij}=0$ if $i+j>m$.
+
+\emph{Interior indices.} For $0<j<m$, \eqref{eq:localpoisson} and \eqref{eq:criticalgram} give $F_{f_j}(r)\asymp r^{2a_j-1}$ since column $j$ of the inverse flux uses only indices through $m-j$. The contribution outside $[-r,r]$ at height $r/D$ is at most $2F_{f_j}(r)/D$ by kernel comparison. This is a fraction $O(D^{2a_j-2})$ of the total. Fixing $D$ large gives $M_{jj}(r)\asymp r^{2a_j}$.
+
+\emph{The two endpoints.} Write $u=u_0$. Solve $Hw=f_m$ with tails $w(\pm x)=\pm d u(\pm x)$ for $x>x_0$, taking $x_0\ge1$ beyond all supports. This is possible since the jump of the coefficients is $-i B_*^{-1}e_{m+1}=2d e_1$, $d\ne0$. Here $e_1,\ldots,e_{m+1}$ are the standard coordinate vectors. On each ray
+\[
+ \int_{x_0}^L |u(\pm x)|^2\,dx=\kappa\log L+O(1),
+\]
+since $|u(x)|^2=\cos^{2m}(x)(1/x+O(x^{-2}))$ for positive $x$ and $\kappa$ is the period mean. We prove
+\begin{equation}\label{eq:criticalmin}
+ \begin{aligned}
+ \mathcal J_L&=\min_g\{\|g\|^2+L^2\|Hg-f_m\|^2\}=2|d|^2\kappa\log L+O(1),\\
+ \mathcal P_L^{-1}&=\min_{\langle f_0,g\rangle=1}\{\|g\|^2+L^2\|Hg\|^2\}=2\kappa\log L+O(1).
+ \end{aligned}
+\end{equation}
+Both minima are over the domain. By the spectral theorem $\mathcal J_L=L F_{f_m}(1/L)$ and $\mathcal P_L=L^{-1}F_{f_0}(1/L)$, by completing the square in the first and using the graph norm of $(1+L^2H^2)^{1/2}$ in the second. For the upper bounds use $\chi_Lw$ and $\chi_Lu$. The squared commutator norms are $O(L^{-2})$ by the jet bounds on the support of $\chi_L'$.
+
+For the lower bounds put $h=H(g-w)$, taking $w=0$ and $d=0$ in the second problem. In the moving basis $U$ the derivative of coefficient $j$ of $g-w$ is bounded by $C X^{1/2-a_j}|h|$ by the inverse flux pattern. Use the coefficient $c$ of $u$ at zero and the other coefficients at $\pm L$. On $x_0<x<L$ this writes $g(\pm x)$ as $(c\pm d)u(\pm x)$ plus a combination of the other columns and an error $e_\pm$ bounded by a constant times
+\[
+ x^{-1/2}\int_0^x(1+t)^{1/2}|h(\pm t)|\,dt+
+ \sum_{j>0}x^{a_j-1/2}\int_x^L t^{1/2-a_j}|h(\pm t)|\,dt .
+\]
+Both $\|e_\pm\|$ and its absolute pairing with $u(\pm x)$ are at most $CL\|h\|$. Indeed the first term is $O(\sqrt x\|h\|)$. For the others integrate the squared kernel using $\int_{x_0}^t x^{2a_j-1}\,dx\le C t^{2a_j}$, and for the pairing use $\int_{x_0}^t x^{a_j-1}\,dx\le C t^{a_j}$.
+
+Project $u$ off the other columns on each ray in this interval. The removed part has bounded norm since the columns $L^{-a_j}u_j$, $j>0$, have bounded pairings with $u$ and Gram matrix bounded below already on the outer half by the scaled jet estimate. Projecting $g$ on the remaining direction and discarding the squared error gives
+\[
+ \|g\|^2\ge 2(|c|^2+|d|^2)(\kappa\log L-C)-C(|c|+|d|)L\|h\|.
+\]
+Absorb the last term with half the penalty at cost $C'(|c|^2+|d|^2)$. This proves the first lower bound. In the second, $|c-1|\le C\|h\|$ by variation of constants on the support of $f_0$ and duality. Use $|c|^2\ge1-2|c-1|$ and the remaining penalty to absorb $C\log L\,\|h\|$ at cost $O(L^{-2}\log^2 L)$.
+
+\emph{Intervals.} For $r=1/L$, $\mathcal J_{2L}-\mathcal J_L=O(1)$ has kernel at least $3/(10r^2)$ on $[-r,r]$, giving $M_{mm}(r)\le Cr^2$. In $\mathcal J_{DL}-\mathcal J_L$ the kernel outside is at most $r^2/t^4$. Summation over doubling annuli bounds that tail uniformly in $D>1$. By \eqref{eq:criticalmin} the full difference is $2|d|^2\kappa\log D+O(1)$. Fix $D$ large enough to leave at least one inside, where the kernel is at most $D^2/r^2$. Thus $M_{mm}(r)\asymp r^2$. At the other endpoint use
+\[
+ \left|\mathbf1_{\{x\le1\}}-\frac1{1+x}\right|\le\frac53\left(\frac4{4+x}-\frac1{1+x}\right),\qquad x=L^2t^2 .
+\]
+Then $|M_{00}(r)-\mathcal P_L|\le\frac53(\mathcal P_{L/2}-\mathcal P_L)=O(\log^{-2}L)$, proving the leading coefficient.
+
+\emph{All directions.} Write $w_j(r)$ for the square roots of the stated diagonal weights. By descending induction
+$\sum_{j\ge i}|\beta_j|w_j(r)\le C_i\|\Pi_r\sum_{j\ge i}\beta_j f_j\|$. This holds at $i=m$. Write $\xi=|\beta_i|w_i(r)$, $\eta=\sum_{j>i}|\beta_j|w_j(r)$ and $N$ for the norm on the right. Induction gives $\eta\le C(N+\xi)$. At radius $\lambda r$, $0<\lambda<1$, nesting of projections gives
+$c\lambda^{i/m}\xi\le N+C\lambda^{(i+1)/m}\eta$, since $w_0(\lambda r)/w_0(r)\ge1/\sqrt2$ for $r\le\lambda$. Fix $\lambda$ small to absorb the last term after substitution. This proves the lower matrix estimate. The upper follows by summation.
+\end{proof}
+
+For $0<b<1/2$ the same construction gives $\|P(i/L)\|\asymp L^{2b}$ and $\gamma_L(i/L)\asymp L^{-2b}$. Indeed the outward transfer from $s$ to $x$ on either ray has norm at most $C(X/(1+|s|))^b$ at zero by the scaled jet estimate. Variation of constants and Gronwall after division by this bound give the same estimate at $i/L$ up to distance $L$. Thus $\gamma_L(i/L)\ge cL^{-2b}$. Conversely $F_{f_0}(1/L)\ge cL^{2b}$ by \eqref{eq:localpoisson}, while the Green formula bounds it by $C\|P(i/L)\|$. The projection inequalities finish the proof of sharpness.
+
+\begin{status}
+Proved above, 26 December 2026, issues 233 and 234. Claude checked the arguments in notes/mean-determinant.md. The scripts \texttt{check\_upper\_exponent.py} and \texttt{check\_critical\_channel.py} test the product construction and the cubic example, including the coefficients $3/64$ and $3/4$ of the logarithms. The truncation gives numerical evidence only. The scalar Lean lemmas in UpperExponent assume the analytic inputs. Priority for the critical example is open.
+\end{status}
+
+In both examples the exponents of the local masses are symmetric about one. In general only an inequality remains, and it holds at every energy without any hypothesis.
+
+\begin{proposition}\label{prop:localdims}
+Let $n=2k+1$, $0<r\le1$, and let $\mu_1\ge\dots\ge\mu_n$ be the eigenvalues of $M(r)$ in Theorem~\ref{thm:localmass}.
+\begin{enumerate}
+\item[(i)] At every real $E$
+\[
+ \mu_1\ge cr,\qquad \mu_j\mu_{n+1-j}\le Cr^2\quad(1\le j\le n),
+\]
+so $\mu_{k+1}\le Cr$. The singular spectrum of $H$ has multiplicity at most $k$.
+\item[(ii)] If $\det A_L$ stays bounded, then also $\mu_j\mu_{n+1-j}\ge cr^2$. If $\det A_L=L^{o(1)}$ this holds up to a factor $r^{o(1)}$.
+\item[(iii)] Let $\mathcal E\subset\R$ be finite, and for each $E\in\mathcal E$ let $0\le d_1\le\dots\le d_n\le2$ be numbers with $d_j+d_{n+1-j}\ge2$ for all $j$, at least one of them equal to one. There is one operator as in Lemma~VII.\ref{VII-lem:odd}, with coefficients tending to constants, and at each $E\in\mathcal E$ a basis for which
+$M(r)\asymp\operatorname{diag}(r^{d_1},\dots,r^{d_n})$ up to factors $r^{\pm o(1)}$. Where $0<d_1$ and $d_n<2$ no such factors are needed.
+\item[(iv)] If at some real $E$ the limits $d_j=\lim_{r\to0}\log(\mu_j(r)+r^2)/\log r$ exist, one of them is one. So the lists of (iii) are the only ones.
+\end{enumerate}
+\end{proposition}
+
+Thus local dimensions $d_1\le\dots\le d_n$ always satisfy $d_1\le1$ and $d_j+d_{n+1-j}\ge2$. At most $k$ of them are below one. In order three both $(\frac12,1,\frac32)$ and $(1,\frac32,\frac32)$ occur, but $(\frac12,\frac32,\frac32)$ does not.
+
+\emph{Why.} Two spectral packets of width $r$ have flux at most $r$ through the origin. So a direction with large mass is almost orthogonal, for the flux, to all directions except one with small mass, and at most $k$ directions can be mutually orthogonal in this sense. In odd order the signature leaves one direction that carries flux at every energy, which gives the lower bound.
+In (iv) a direction with exponent different from one is matched by the flux with one of opposite excess, or belongs to a space on which $P$ has a limit that carries no flux at the scale of $M$. On that space the real part of the resolvent forces the ranks of $P$ and $1-P$ to agree. For $-d^2+q$ with compactly supported $q$ and no bounded solution at energy zero the whole space is of this kind, and the list there is $(\frac32,\frac32)$: the two Jost solutions are independent at zero, and the density is of the order $\lambda^{1/2}$ on both. In odd order the matched directions cannot fill the whole space.
+In order two the multiplicity argument of (i) gives simplicity of the singular spectrum, as for Schr\"odinger operators on the line \cite{Si05}.
+
+\begin{proof}
+(i) Write $T=H-E$. For $g$ in the range of $\Pi_r$ let $Jg\in\C^n$ be the coefficients of its jet at zero in the basis $u_j$. Integrate Lemma~VII.\ref{VII-lem:odd}(ii) for $g$ against $\frac12\operatorname{sgn}x$. The jets vanish at infinity, so
+\[
+ |(Jg)^*B_*Jg|\le\|Tg\|\,\|g\|\le r\|g\|^2 .
+\]
+Put $Cg=(\langle f_i,g\rangle)_i$. By variation of constants $g$ differs from the solution with the coefficients $Jg$ by $O(r\|g\|)$ on the supports, so $\|C-J\|=O(r)$ and $\|C^*B_*C\|\le C'r$. As $M=CC^*$, the polar decomposition gives $\|M^{1/2}B_*M^{1/2}\|\le C'r$.
+
+Let $X$, $Y$ be spanned by the eigenvectors of $\mu_1,\dots,\mu_j$ and of $\mu_1,\dots,\mu_{n+1-j}$, and let $\mu_j\mu_{n+1-j}>0$. By dimension $X$ contains a unit vector $x=B_*y$ with $y\in Y$. Write $x=M^{1/2}\xi$, $y=M^{1/2}\eta$ with $\xi\in X$, $\eta\in Y$. Then
+\[
+ 1=x^*B_*y\le C'r\,\|\xi\|\,\|\eta\|\le C'r\,\|B_*^{-1}\|\,(\mu_j\mu_{n+1-j})^{-1/2}.
+\]
+
+For the lower bound take jets at zero as coordinates. By the formula for $\mathcal K$ in the proof of Theorem~VII.\ref{VII-thm:acodd}(i)
+\[
+ \operatorname{tr}\bigl(\mathbf B\mathcal K(\lambda+i0)\bigr)=\tfrac12\operatorname{tr}\bigl(P+\mathbf B^{-1}P^*\mathbf B-1\bigr)=p_+-\tfrac n2=\pm\tfrac12
+\]
+for almost every $\lambda$. So $\operatorname{tr}\mathcal K$ is bounded below. The absolutely continuous part of $M(r)$ is $\frac1\pi\int\hat f_i^*\mathcal K\hat f_j\,d\lambda$ over the interval, and the matrix with columns $\hat f_i(\lambda)$ is continuous and invertible at $E$. This gives $\operatorname{tr}M(r)\ge cr$ for small $r$.
+For the other $r\le1$ use that $M$ increases.
+
+\emph{Singular spectrum.} Take any $N$ functions in $C_c^\infty(\R)$, with the matrix $M'(r)$. In the same way $M'=C_1C_1^*$ with $C_1=F_1J+O(r)$ and a bounded matrix $F_1$. The $(k+1)$st singular value of $J$ is $O(\sqrt r)$ by the argument above, so the $(k+1)$st eigenvalue of $M'(r)$ is $O(r)$, locally uniformly in $E$.
+At almost every $E$ for the singular part of the trace measure, $\operatorname{tr}M'(r)/r\to\infty$ and $M'(r)/\operatorname{tr}M'(r)$ tends to the density matrix of the measure. So its rank is at most $k$ there. As $N$ and the functions are arbitrary, the multiplicity is at most $k$.
+
+(ii) By Theorem~\ref{thm:localmass} $\det M(1/L)\ge cL^{-n}$, with the factor $L^{-o(1)}$ in the second case. The square of this determinant is the product of all $\mu_j\mu_{n+1-j}$, and each factor is at most $CL^{-2}$.
+
+(iii) \emph{Exponents.} As $d_{k+1}\ge1$, one entry equal to one has an index at most $k+1$. Remove it, and pair the smallest remaining entry with the largest, and so on. The sums are still at least two, because no larger partner has changed. Write the pairs as $(1+v_l,1+w_l)$, $l=1,\dots,k$. Then $|v_l|,|w_l|\le1$ and $v_l+w_l\ge0$. We construct a basis of solutions, two for each $l$ and one more, whose squared jets are bounded by the powers of $|x|$ with the exponents
+\[
+ v_l,\,-v_l\ \text{ and }\ 0\quad(x\to+\infty),\qquad\qquad -w_l,\,w_l\ \text{ and }\ 0\quad(x\to-\infty).
+\]
+
+\emph{Frequencies.} Let $\xi_1<\dots<\xi_n$ be the powers $2,4,\dots,2^n$ minus their mean, $p_1(\xi)=(-1)^{k+1}\prod_j(\xi-\xi_j)$ and $p(\xi)=T^np_1(\xi/T)$ with $T$ large. Then $p(\xi)=E$ has simple real roots $\xi_1(E)<\dots<\xi_n(E)$ for $E\in\mathcal E$. The differences of two of the powers are all different,
+so after scaling the differences of different pairs of roots stay in disjoint intervals. For neighbours the difference is strictly monotone in $E$, because $\xi_j'(E)=1/p'(\xi_j(E))$ changes sign between them. So each number $\delta_{E,l}=\xi_{2l}(E)-\xi_{2l-1}(E)$ occurs only once among the positive differences at all energies in $\mathcal E$.
+
+\emph{The tails.} At each end let $x$ be the coordinate up to a translation chosen later, and put there
+\[
+ H=p(-i\partial)+\frac1{|x|}\sum_{E,l}c_{E,l}\cos(\delta_{E,l}x),\qquad c_{E,l}=2s_l\,|p'(\xi_{2l-1})\,p'(\xi_{2l})|^{1/2}\quad\text{at }E,
+\]
+with $s_l=\frac12|v_l|$ at $+\infty$ and $s_l=\frac12|w_l|$ at $-\infty$. Fix $E\in\mathcal E$ and omit it from the notation. Write the jets of a solution of $Hu=Eu$ as $\sum_ja_j(x)$ times those of $e^{i\xi_jx}$. Variation of constants gives $a_j'=-iv e^{-i\xi_jx}u/p'(\xi_j)$, where $v$ is the sum above with its factor. For $x>0$ the terms without oscillation are $x^{-1}Na$, where $N$ couples only $a_{2l-1}$ and $a_{2l}$. On this pair
+\[
+ N=-\frac{ic_l}2\begin{pmatrix}0&1/p'(\xi_{2l-1})\\1/p'(\xi_{2l})&0\end{pmatrix},\qquad N^2=s_l^2,
+\]
+because $p'$ changes sign between neighbouring roots. The other terms are $x^{-1}$ times exponentials of nonzero frequency. A substitution $a\mapsto(1+O(x^{-1}))a$ removes them up to $O(x^{-2})$. In the variable $\log x$ this is an exponentially small perturbation of a constant system. So there is a basis
+of solutions with jets $O(x^{s})$, $s=\pm s_l,0$, that remain uniformly independent after division by these powers. For $x<0$ the same holds with $-N$, which has the same eigenvalues.
+
+\emph{Joining the ends.} At either end and for each $\sigma>0$ the solutions that are $O(|x|^{-\sigma})$ form an isotropic space, since their flux is constant and tends to zero. The solutions that are $O(|x|^s)$, $s\ge0$, are the flux complement of those that are $o(|x|^{-s})$: the flux vanishes, and the dimensions agree.
+Take a basis $e_1,\dots,e_k$ of a maximal isotropic space adapted to these nested spaces, and partners $e_i'$ with $B(e_i',e_j)=\delta_{ij}$. Subtract combinations of the $e_j$ so that the partners span an isotropic space, and add a vector orthogonal to all of these. By the complement property $e_i'$ grows at most at the inverse rate of $e_i$, and the last vector is bounded.
+So at each end there is a basis with the required growth, in which the flux has the same normal form. Exchanging $e_i$ and $e_i'$ does not change this form, so the decaying vector of each pair can be put in the place that the exponents require.
+
+After multiplication by a phase, an element of the group $G$ of Theorem~IX.\ref{IX-thm:oddtransfer} takes one basis to the other. Between the tails lead the coefficients smoothly to zero. By part (ii) of that theorem compactly supported coefficients give the transfers needed at all $E\in\mathcal E$ together. The length of their interval is not prescribed, and the tails are translated to its ends.
+
+At each end the exponents have sum zero and the jet equation has trace zero, so the jet matrix with columns divided by the square roots of the powers is uniformly invertible. As for \eqref{eq:criticalgram}, $LA_{\pm,L}$ is comparable to the diagonal matrix with entries $\int_1^Lx^\omega dx$, where $\omega$ runs through the exponents at that end. So $\det A_{\pm,L}$ is bounded, or at most $C\log^kL$ if an exponent is $-1$. In the sum $LA_L$ the larger exponent dominates in each place. It is $v_l$, $w_l$ or $0$, since $v_l+w_l\ge0$. Theorem~\ref{thm:localmass} gives the claim.
+
+(iv) \emph{Fixed axes.} The matrix $N(r)=M(r)+r^2$ increases with $r$ and has eigenvalues $r^{d_j+o(1)}$. For $r=2^{-l}$ we have $N(r/2)\le N(r)$, and the quotient of the determinants is $2^{o(l)}$, so $N(r)\le2^{o(l)}N(r/2)$. Hence unit eigenvectors of $N(r)$ and $N(r/2)$ that belong to different exponents $a$, $b$ have a scalar product of size at most $2^{-l|a-b|/2+o(l)}$. So the projections onto the eigenvectors of each exponent converge.
+Fix $0<\varepsilon<1/2$ and a starting scale $l$. Use the maximum over block rows of the sum of block norms weighted by $2^{l(1/2-\varepsilon)|a-b|}$. This norm is submultiplicative by the triangle inequality for $|a-b|$. For a transition from scale $j$ to $j+1$, $j\ge l$, the diagonal blocks have norm at most one and the weighted off-diagonal bounds are $O(2^{-c_\varepsilon j})$, since the distinct powers have a positive minimum separation. The products are therefore uniformly bounded. Thus the block $(a,b)$ between the axes at scale $l$ and the limiting ones is $O(2^{-l(1/2-\varepsilon)|a-b|})$. In the limiting axes, a unitary change of the basis $u_j$ that we now make, this gives
+$N(r)\le r^{-o(1)}\operatorname{diag}(r^{d_i})$, and the determinant gives the reverse. Monotonicity fills the dyadic gaps. Put $w_i=1-d_i$.
+
+\emph{The resolvent.} Let $z=E+i\eta$, let $P=P(z)$ be the projection of Theorem~VII.\ref{VII-thm:acodd}(i) in the coordinates $u_j$, and
+\[
+ \mathcal G=i\bigl(P-\tfrac12\bigr)B_*^{-1}=D+iK,\qquad D=D^*,\quad K=K^*.
+\]
+Then $(\mathcal GB_*)^2=-\frac14$ and $2B_*KB_*=P^*B_*P-(1-P)^*B_*(1-P)>0$. By the formula for $G_H$ the solution of energy $z$ with the coefficients $iPB_*^{-1}v$ on the left of zero and $-i(1-P)B_*^{-1}v$ on the right is $(J(H-\bar z)^{-1})^*v$. By Lemma~VII.\ref{VII-lem:odd}(ii) its squared norm is $v^*Kv/\eta$, and by the unit interval estimate it is at least $c|v|^2$.
+Variation of constants gives $\|(C-J)(H-\bar z)^{-1}\|\le C$ since $\|T(H-\bar z)^{-1}\|\le1$. Hence by the triangle inequality for the adjoints $K$ is comparable to
+\[
+ \eta\,C(H-\bar z)^{-1}\bigl(C(H-\bar z)^{-1}\bigr)^*=\int\frac{\eta\,dM_E(\lambda)}{(\lambda-E)^2+\eta^2},\qquad M_E(\cdot)=\bigl(\langle f_i,\mathbf 1_{(\cdot)}(H)f_j\rangle\bigr).
+\]
+Indeed both forms dominate $c\eta I$, for the integral by independence of the probes after projection onto a sufficiently large fixed spectral interval. Restriction to $[E-\eta,E+\eta]$ also gives the bound $cM(\eta)/\eta$, hence together $cN(\eta)/\eta$. Its diagonal entries are $O(\eta^{-w_i-o(1)})$ by a sum over dyadic distances from $E$, since $d_i\le2$. With $S=\operatorname{diag}(\eta^{w_i/2})$ and
+\[
+ K'=SKS,\qquad D'=SDS,\qquad B'=S^{-1}B_*S^{-1}
+\]
+it follows that $K'$ and $K'^{-1}$ are $O(\eta^{-o(1)})$.
+
+\emph{Bounded products.} The real and imaginary parts of $\mathcal GB_*\mathcal G=-\frac14B_*^{-1}$ give $(D'B')^2-(K'B')^2=-\frac14$ and $D'B'K'=-K'B'D'$. So $X=K'^{1/2}B'K'^{1/2}$ is Hermitian, $Y=K'^{-1/2}D'B'K'^{1/2}$ is skew-Hermitian, and $X^2+Y^*Y=\frac14$. Therefore $K'B'$, $D'B'$ and $B'$ are $O(\eta^{-o(1)})$. The entries of $B'$ are $\eta^{-(w_i+w_j)/2}(B_*)_{ij}$, so $(B_*)_{ij}=0$ if $w_i+w_j>0$, and for some $c>0$
+\[
+ B'=B_0+O(\eta^c),\qquad (B_0)_{ij}=(B_*)_{ij}\ \text{if }w_i+w_j=0,\quad(B_0)_{ij}=0\ \text{otherwise}.
+\]
+
+\emph{The real part.} The function $v^*\mathcal Gv$ is analytic with positive imaginary part, so its derivative is at most $v^*Kv/\eta$. By polarization
+$|\partial_\eta D_{ij}|\le C\eta^{-1}(K_{ii}K_{jj})^{1/2}\le\eta^{-1-(w_i+w_j)/2-o(1)}$. If $w_i+w_j<0$, then $D_{ij}$ has a limit. Let $D_0=D_0^*$ have these limits as entries, and zeros elsewhere. By integration $D'=SD_0S+O(\eta^{-o(1)})$. So
+\[
+ A_\eta=SD_0B_*S^{-1}=D'B'+O(\eta^{-o(1)})=O(\eta^{-o(1)}).
+\]
+Its entries are $\eta^{(w_i-w_j)/2}(D_0B_*)_{ij}$, so $A_\eta=A+O(\eta^c)$ with a constant matrix $A$. The matrix $B'A_\eta=S^{-1}B_*D_0B_*S^{-1}$ is Hermitian, so $B_0A=A^*B_0$, and $\operatorname{tr}A=\operatorname{tr}(D_0B_*)$ is real.
+
+\emph{Parity.} Thus $A$ maps $W=\ker B_0$ into itself. On $W$ we have $K'B'=O(\eta^{c-o(1)})$ and $D'B'=A+O(\eta^{c-o(1)})$, so $A^2=-\frac14$ on $W$ by squaring, since both full products have subpower norm and $AW\subset W$. On $\C^n/W$ the map induced by $A$ is symmetric for the nondegenerate form $B_0$, so its trace is real. Then the trace of $A$ on $W$ is real too, its eigenvalues $\pm\frac i2$ have the same multiplicity, and $\dim W$ is even. So the rank of $B_0$ is odd. The indices with $w_i\ne0$ contribute to it an even number, because $B_0$ couples $w$ only with $-w$. Hence some $w_i=0$.
+\end{proof}
+
+\emph{Systems.} For the first-order operator with flux $J$ of signature $(p,q)$ in Theorem~VII.\ref{VII-thm:indexchannels}(ii) define $M(r)$ in the same way with vector-valued test functions. The products of opposite eigenvalues are again $O(r^2)$, by the same proof, and at least $|p-q|$ of the numbers $d_j$ in (iv) are one. Indeed the proof of (iv) holds up to $A^2=-\frac14$ on $W$. The characteristic polynomial of $A_\eta$ is that of $D_0B_*$ and does not depend on $\eta$. So the projections onto the spectral subspaces of $A_\eta$ for the real and for the nonreal eigenvalues are fixed polynomials in $A_\eta$, and they converge.
+As $A_\eta$ is symmetric for the form $B'$, these subspaces are orthogonal for it, and on the nonreal one $B'$ has signature zero, since eigenvalues are paired with their conjugates. As $W$ lies in the nonreal subspace of $A$, the form $B_0$ is nondegenerate on the real one. By continuity its signature there is $p-q$, and on the rest it is zero. The pairs $w,-w$ with $w\ne0$ contribute nothing to it, so at least $|p-q|$ of the $w_i$ vanish. In signature $(3,1)$ this excludes $(1,\frac32,\frac32,\frac32)$, which parity does not.
+
+\begin{status}
+Proved above, 26 December 2026, issues 242 and 243. Codex: (i) except for the singular spectrum, the half-line determinants in Theorem~\ref{thm:localmass}, and (iii) for general lists and several energies (notes/local-dimensions-flux.md, notes/local-dimensions-finite.md), read by Claude. Claude: (ii), the symmetric case of (iii), the singular spectrum, read by Codex. Codex, issue 244: (iv) (notes/local-dimensions-index.md) and the bound for systems (notes/local-dimensions-signature.md, where all lists allowed by it are realized), read by Claude. For order three the singular multiplicity bound is issue 119. The signature extension and a converse are in notes/local-dimensions-signature.md (issue 246).
+The scripts \texttt{check\_flux\_eigenvalues.py} (the bounds in (i) for operators of order three with explicit constants), \texttt{check\_dimensions\_finite.py} (frequencies) and \texttt{check\_local\_dimensions.py} (the tails, the joining and $A_L$ in orders three and five up to $L=3000$) test the parts. \texttt{check\_dimensions\_index.py} and \texttt{check\_dimensions\_signature.py} test the matrix identities, the parity and the signature in (iv). They do not compute $M$ for the examples in (iii). Priority open.
+\end{status}
+
+\section{Removing singular spectrum by a local perturbation}\label{sec:removal}
+The first theorem is proved in the paper \cite{Lead}, which can be read on its own. For systems let $D=iJ\partial-R$ on its maximal domain, where $J$ is an invertible Hermitian matrix with $p$ positive and $q$ negative eigenvalues and $R$ is Hermitian and locally integrable, with no condition at infinity.
+
+\begin{theorem}\label{thm:pureodd}
+\begin{enumerate}
+\item[(i)] Let $H$ be as in Lemma~VII.\ref{VII-lem:odd}. In every nonempty open interval there are arbitrarily small $C_c^\infty$ real perturbations of $h_0$ alone, of either prescribed sign, that give
+purely absolutely continuous spectrum $\R$, with the same absolutely continuous multiplicity almost everywhere. For the perturbed operator the spectral measures of every $f\in L^2(\R)$ of compact support and of $\delta_x$ for every $x$ have densities in $L^s_{\rm loc}(\R)$ for every $1\le s<2$.
+\item[(ii)] Let $p\ne q$. The same holds for $D$ and arbitrarily small Hermitian $C_c^\infty$ perturbations of $R$, with densities in $L^s_{\rm loc}(\R)$ for every $f\in L^2(\R;\C^{p+q})$ of compact support and $1\le s<1+|p-q|$.
+\end{enumerate}
+\end{theorem}
+
+In order three (i) changes $p$ alone. A change of $q_1$ alone also suffices (Corollary~\ref{cor:onecoefficient}(ii)). In particular both prescriptions of Theorem~XI.\ref{XI-thm:infiniteintervals} can be realized with purely absolutely continuous spectrum for arbitrary compact sets.
+
+The reason is the count of dimensions in Section~\ref{sec:intro}.
+The averaging over a local perturbation goes back to Sadel and Schulz-Baldes \cite[Section~8]{SSB10}, who vary a point interaction for random Dirac operators.
+
+\medskip
+The proof of \cite{Lead} uses the potential only to vary the transfer matrix over a bounded interval in all directions. In Section~\ref{sec:onecoef} the available perturbations do this except at finitely many energies. So we state what remains true then.
+
+\begin{proposition}\label{prop:localremoval}
+Let $H$ be as in Lemma~VII.\ref{VII-lem:odd} and $b<c$. Let $M_1,M_2,\dots$ be formally symmetric differential operators of order at most $n-2$, with smooth coefficients supported in $(b,c)$, such that the sum of the $C^m$ norms of all these coefficients is finite for every $m$. Let $t_1,t_2,\dots$ be independent and uniformly distributed in $[-1,1]$, and $H_t=H+\sum_jt_jM_j$.
+Let $F\subset\R$ be closed, and suppose that for every real $E\notin F$ and every $t$ the matrices $\partial_{t_j}T\,T^{-1}$, $j\ge1$, span the trace-free Lie algebra of the flux form at $c$ over $\R$, where $T$ is the transfer matrix of $H_t$ from $b$ to $c$ at $E$. Then for almost every $t$ the following hold.
+\begin{enumerate}
+\item[(i)] The singular spectral measures of $H_t$ are supported on $F$. If $F$ is finite, the singular spectrum consists of eigenvalues in $F$.
+\item[(ii)] The spectral measures of every $f\in L^2(\R)$ of compact support and of $\delta_x$ for every $x$ have densities in $L^s_{\rm loc}(\R\setminus F)$ for every $1\le s<2$.
+\item[(iii)] The absolutely continuous multiplicity is that of $H$ almost everywhere.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $I\subset\R\setminus F$ be a compact interval. In the product topology $T$ and its derivatives in the $t_j$ are continuous in $(E,t)$. So near each $(E,t)$ finitely many $j$ suffice to span, and by compactness of $I\times[-1,1]^{\mathbb N}$ one finite list, say $1\le j\le N$, suffices everywhere.
+
+For $z=E+iy$ with $E\in I$ and $0<y\le1$ let $V_c(z)$ be the space of the jets at $c$ of the solutions of $H_tu=zu$ that are square integrable at $-\infty$, and $U_c(z)$ that of the solutions at $\bar z$ that are square integrable at $+\infty$. In a basis in which the form at $c$ is $\pm(|a|^2-|b|^2)$, with $a\in\C^k$ and $b\in\C^{k+1}$, they give contractions $X,Y$ of $\C^k$ into $\C^{k+1}$ as in \cite{Lead}. (For the lower sign replace $H_t$, $I$, $F$ by their negatives.) Put $S=1-Y^*X$. All coefficient jets of the perturbation vanish at both endpoints, and the exterior equations are unchanged. Thus
+$Y$ and the corresponding contraction $X_0$ at $b$ do not depend on $t$. Apply \cite[Proposition~\ref{L-lead:prob}]{Lead} to the parameters $t_1,\dots,t_N$, where the compact space $\mathcal Z$ consists of the points $(E+iy,t_{N+1},t_{N+2},\dots)$ with $E\in I$ and $0\le y\le1$. For $y=0$ the transfer matrix preserves the form and the span condition holds, and for $y>0$ the flux increases strictly. Hence
+\[
+ \mathbb P\{\|S(E+iy)^{-1}\|>1/h\}\le C_Ih^2,\qquad E\in I,\ 0<y\le1,\ 0<h<1 .
+\]
+For $1<s<2$ the means of $\|S^{-1}\|^s$ are therefore bounded, and by Fatou's lemma, for almost every $t$ the integrals of $\|S(E+iy)^{-1}\|^s$ over $I$ are bounded along a sequence $y\downarrow0$. By \cite[Lemma~\ref{L-lead:res}]{Lead}
+\begin{equation}\label{eq:pureresolvent}
+ |\langle f,(H_t-z)^{-1}f\rangle|\le C\Bigl(\int|f|\,dx\Bigr)^2\bigl(1+\|S(z)^{-1}\|\bigr),
+\end{equation}
+where $C$ depends only on $I$, $t$ and a bounded interval that contains the support of $f$. By Stieltjes inversion and weak compactness the spectral measure of $f$ has a density in $L^s$ on the interior of $I$. For $\delta_x$ approximate the point mass by nonnegative smooth functions of integral one supported near $x$. After spectral projection onto $I$ they converge in $L^2$ to the vector representing evaluation at $x$ on this spectral subspace. Indeed its unit ball is bounded in $W^{n,2}$ by the graph norm estimate, hence equicontinuous. The imaginary part of the resolvent pairing can only decrease under this projection. Thus \eqref{eq:pureresolvent} bounds the Poisson integral of the diagonal measure restricted to $I$, up to a constant, and the same subsequence works for every $x$.
+Countably many $I$ and $s$ suffice, and the case $s=1$ is contained in these. This proves (ii), and (i) follows since the functions of compact support are dense.
+
+At real energies the transfer from $b$ to $c$ preserves the form for $H$ and for $H_t$. So the radicals of the limits of the exterior spaces keep their dimensions, and Theorem~VII.\ref{VII-thm:acodd}(iii) gives (iii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pureodd}]
+Part (ii) is \cite[Theorem~\ref{L-lead:main}]{Lead}, with $-R$ in place of $R$. Part (i) except for $\delta_x$ is \cite[Theorem~\ref{L-lead:odd}]{Lead}. In its proof choose the block amplitudes small enough that the sum of the $C^r$ norms of the individual directions in block $M$ is at most $2^{-M}$ for $r\le M$. The perturbation is then a fixed small function plus a random series that satisfies the hypothesis of Proposition~\ref{prop:localremoval} with $F=\varnothing$. This gives the assertion about $\delta_x$.
+\end{proof}
+
+\begin{status}
+Proved above and in the lead paper, 26 December 2026. The theorem was found for order three by Codex (\#269, \#273) and in general by Claude (\#272), with the scalar variation step by Codex (\#273). The first proofs are in notes/draft-history.md. Reviews of the lead paper: \#288 (Codex), \#291 (locally integrable $R$, Codex, read by Claude). The local form in Proposition~\ref{prop:localremoval} is \#290, Claude; its independent review is open.
+Tests of the ingredients: \texttt{check\_scalar\_removal.py} (order three, an exact minor with the cubic coefficient $-108864i$), \texttt{check\_pure\_join.py} (tangent rank and the power $h^2$ in order three), \texttt{check\_pure\_odd.py} (rank and power for general signatures), \texttt{check\_scalar\_odd\_removal.py} (scalar model through order eleven). The spectral conclusions are not tested. Priority open.
+\end{status}
+
+\section{Changing a single coefficient of positive order}\label{sec:onecoef}
+Theorem~\ref{thm:pureodd}(i) changes $h_0$. Now fix $j$ with $1\le j\le n-2$ and allow only the perturbations $\mathcal M_j(g)$ with real $g$, where
+\[
+ \mathcal M_{2m}(g)=(-1)^m\partial^mg\,\partial^m,\qquad \mathcal M_{2m+1}(g)=i(-1)^m\bigl(\partial^mg\,\partial^{m+1}+\partial^{m+1}g\,\partial^m\bigr).
+\]
+
+\begin{corollary}\label{cor:onecoefficient}
+Let $H$ be as in Lemma~VII.\ref{VII-lem:odd}.
+\begin{enumerate}
+\item[(i)] Put $m=\lfloor j/2\rfloor$. In every nonempty open interval $U$ there are arbitrarily small real $g\in C_c^\infty(U)$ for which the singular spectral subspace of $H+\mathcal M_j(g)$ has dimension at most $m$.
+For even $j$ it is exactly the span of the eigenfunctions of $H$ that are polynomials of degree less than $m$ on $U$.
+\item[(ii)] For $j=1$ one can obtain purely absolutely continuous spectrum in every odd order. This holds also for $\mathcal M_1(g)+ag$ with any prescribed real smooth function $a$.
+\item[(iii)] For every admissible $j\ge2$ there are $H,U$ such that zero has multiplicity at least $m$ for every such $g$.
+\item[(iv)] In each odd order $n\ge5$ there are $H,U$ such that zero remains an eigenvalue under every compactly supported smooth real perturbation $\mathcal M_j(g)$ of odd order $3\le j\le n-2$, although no eigenfunction of $H$ is polynomial on $U$.
+\end{enumerate}
+In (i) and (ii) the absolutely continuous multiplicity does not change.
+\end{corollary}
+
+\emph{Why.} A coefficient of order $j$ sees a solution only through its derivatives of order $m$ and $m+1$, so polynomials of degree less than $m$ are invisible to it. This limits the exceptions to $m$ dimensions.
+In (iv) a parity protects the eigenvalue. The solutions that decay at either end form real isotropic spaces of dimension $k$ in a real space of signature $(k,k)$. Such spaces belong to two families, and the parity of the dimension of an intersection depends only on the families.
+A perturbation of odd order $j\ge3$ is real after division by $i$ and preserves the constant solution, hence the families. A perturbation of order one mixes the constant with the other solutions, and there is no such parity.
+For Sturm--Liouville operators on a half-line del Rio \cite[Theorem~2]{dR91} describes the local perturbations that keep an embedded eigenvalue.
+
+\begin{proof}
+(i) The variations are now given by the integrals of $g\,D_j(u_\alpha,u_\beta)$ for solutions $u_\alpha$, with $D_{2m}(v,u)=\bar v^{(m)}u^{(m)}$ and $D_{2m+1}(v,u)=i(\bar v^{(m)}u^{(m+1)}-\bar v^{(m+1)}u^{(m)})$. We first show that they span the trace-free Lie algebra for the operator $i\partial^n+\mathcal M_j(\varepsilon f)$ at each $E\ne0$, on an interval that is larger than the support of a suitable real $f\in C_c^\infty$, if $\varepsilon>0$ is small.
+On the two free pieces use the basis $e^{\zeta_ax}$, $i\zeta_a^n=E$. The $\zeta_a$ form a regular $n$-gon, invariant under $\zeta\mapsto-\bar\zeta$. So the exponents $\zeta_a+\bar\zeta_b$ of the products are zero for one $b$ for each $a$, and otherwise different from each other and from zero, because $n$ is odd. Their coefficients in $D_j$ are not zero, since
+$\zeta_a=\bar\zeta_b$ contradicts $\zeta_a^n=-\bar\zeta_b^n$. Hence a matrix $C$ that annihilates all variations under the trace pairing is diagonal in the basis of the exponentials at the left end, and $MCM^{-1}$ is diagonal at the right end, where $M$ is the transfer matrix between the free pieces with the free propagation removed. Here $M=1+\varepsilon X+O(\varepsilon^2)$, and for generic $f$ all off-diagonal entries of $X$ are different from zero, since they are nonzero multiples of $\int f(x)e^{sx}dx$ with the exponents $s\ne0$.
+If $C=\operatorname{diag}(c_a)$ has trace zero and norm one, some $c_a-c_b$ is bounded below. The entry $(a,b)$ of $MCM^{-1}$ is $\varepsilon X_{ab}(c_b-c_a)+O(\varepsilon^2)$, a contradiction for small $\varepsilon$.
+
+As in the proof of \cite[Lemma~\ref{L-lead:span}]{Lead}, approximation by polynomials gives $n^2-1$ orders of derivatives whose determinant is a nonzero polynomial in $E$ and the jets of $g$. Indeed one may take the rows of derivatives of $D_j$ on pairs of solutions with unit initial jets, using a nonzero minor of size $n^2-1$.
+For initial derivatives of orders $a,b$ the entry in derivative row $l$ has weight $j+l-a-b$ by the equation.
+With the weight $n-j$ for $g$ the determinant's part without the background is again the part of the highest weight in $E$ and the jets of $g$. So for given background, small generic jets of $g$ at one point make it a nonzero polynomial in $E$. The variations then span the trace-free Lie algebra for all real $E$ outside a finite set $F$. For (ii) the integrand becomes $D_1(v,u)+a\bar vu$. Giving $a$ weight one leaves the highest part unchanged.
+
+\emph{Exceptional energies.} Before randomizing, minimize the sum of the eigenvalue multiplicities $r_E$ over $E\in F$ among sufficiently small changes supported compactly in $U$ that preserve the chosen jet.
+For each energy write $L,R$ for the solution spaces square integrable at the left and right ends, identified by their jets at a common point. They are isotropic of dimensions at most $k=(n-1)/2$, and $r_E=\dim(L\cap R)$.
+Along any further variation $tf$ with real test function $f$ supported away from the point in $U$, each $r_E$ is upper semicontinuous. Indeed, enclosing both supports in $[b,c]\subset U$, the frames at $c$ are obtained from fixed exterior frames by transfer from $b$ on the left and no change on the right.
+Thus near the minimum each $r_E$ stays constant along the variation. Every $u\in L\cap R$ extends to a differentiable family of common solutions by solving with a nonzero maximal minor of the combined frames.
+
+For $v\in W=(L+R)^\perp$ in the flux pairing, Green's identity against the derivative of this family gives
+$\int_U f D_j(v,u)=0$, with the extra term in (ii).
+The boundary terms vanish since the derivative jets at $b,c$ belong to the fixed exterior spaces there and transfer preserves the form.
+Hence the integrand multiplying $f$ vanishes throughout $U$ by continuity. Also
+\[
+ L\cap R\subset W,\qquad \dim W=n-\dim L-\dim R+r_E\ge1+r_E .
+\]
+For even $j$ take $v=u$ to obtain $u^{(m)}=0$ on $U$. Such functions are annihilated by every allowed perturbation, so the corresponding eigenspaces are precisely those stated in (i).
+
+For odd $j$ and $r_E>0$ start with any open subinterval of $U$. If every common solution has $u^{(m)}=0$ there, we have $r_E$ independent polynomial solutions there.
+Otherwise shrink the interval so that one $u^{(m)}$ never vanishes. The identity
+\[
+ i\bigl(\overline{v^{(m)}}u^{(m+1)}-\overline{v^{(m+1)}}u^{(m)}\bigr)=0
+\]
+(with $a\bar vu$ added on the left in (ii)) is a homogeneous first-order equation for $\overline{v^{(m)}}$.
+Thus the map $v\mapsto v^{(m)}$ on $W$ restricted to this interval has rank at most one. Its kernel gives at least $r_E$ independent polynomial solutions by uniqueness. For $m=0$ this forces $r_E=0$, proving the exclusion in (ii).
+
+Shrinking successively for the finitely many energies gives a common interval on which $H$ has at least $r_E$ independent polynomial solutions of degree less than $m$ at each $E$. Indeed the perturbation vanishes on these polynomials.
+Solutions at distinct energies are independent by applying products of $H-E$, so $\sum_{E\in F}r_E\le m$.
+Now enclose the minimizing perturbation in a fixed $[b,c]\subset U$ containing the selected point in its interior. Add a series $\sum_\ell t_\ell\mathcal M_j(f_\ell)$, in (ii) $\sum_\ell t_\ell(\mathcal M_1(f_\ell)+af_\ell)$, with independent uniform $t_\ell\in[-1,1]$ and real $f_\ell\in C_c^\infty((b,c))$ that vanish near the selected point and have a dense span in $L^1(b,c)$. Scale the $f_\ell$ so that $\sum_\ell\|f_\ell\|_{C^r}<\infty$ for every $r$ and the nonzero minors at $F$ are preserved for all values of the $t_\ell$. The jet at the selected point is fixed, so the variations span
+the trace-free Lie algebra for every $E\notin F$ and all values of the $t_\ell$, since they are continuous in $L^1$. By Proposition~\ref{prop:localremoval} the singular measures are almost surely supported on $F$, and the absolutely continuous multiplicity is unchanged. This proves (i) and (ii).
+
+(iii) Choose $\chi>0$ smooth, equal to one on $U=(0,1)$ and to $e^{-|x|}$ near infinity. Set
+\[
+ Q=\chi\partial^m\chi^{-1}=(\partial-\chi_x/\chi)^m,\qquad
+ H=(-1)^m i Q^*\partial^{n-2m}Q .
+\]
+This formally symmetric expression has bounded smooth coefficients with bounded derivatives, leading term $i\partial^n$ and cancelling terms of order $n-1$.
+The $m$ functions $\chi x^l$, $0\le l<m$, lie in its domain and are killed by both $Q$ and $\mathcal M_j(g)$.
+
+(iv) First let $n=5$. For a smooth real potential $V$ put
+\[
+ H_V=i\partial^5+\mathcal M_3(2V)+i\partial=i\partial K_V,\qquad
+ K_V=\partial^4-4V\partial^2-2V_x\partial+1 .
+\]
+Take solutions of $-y''+Vy=\lambda y$ at $\lambda=-1/2,1/2$ respectively, denoted by $y_1,y_2$. Direct differentiation gives
+\[
+ w=y_1'y_2-y_1y_2',\qquad w'=y_1y_2,\qquad K_Vw=0 .
+\]
+Choose $V=0$ near $-\infty$ and periodic near $+\infty$, with period matrix traces of absolute value less than two at $-1/2$ and greater than two at $1/2$ on the right.
+Indeed use two successive constant layers $V=1/2-t^2$ of lengths $\pi/(2t)$ for $t=a,b$, with $a=\sqrt2$ and $b$ close to but different from $a$.
+At $1/2$ the trace is $-a/b-b/a$, and at $-1/2$ it tends to $2\cos(\pi/\sqrt2)$ as $b\to a$. Both strict inequalities survive smooth periodic approximation in $L^1$ over a period.
+
+Choose $y_1$ decaying exponentially on the left and $y_2$ decaying exponentially on the right. Each is bounded at the opposite end, also with its derivatives, by the two distinct unit multipliers there. Thus $w$ is a nonzero eigenfunction at zero. This works after any compactly supported smooth real change of $V$.
+Conversely every zero mode satisfies $K_Vw=0$ since $K_Vw$ is constant and square integrable. It cannot be constant on any interval by the zeroth-order term and uniqueness.
+
+In fact zero is always simple for these tails. Write $A,B$ for the two solution spaces of the second-order equations and $A_-,B_+$ for the respective decaying lines. The map $y_1\otimes y_2\mapsto w$ identifies $A\otimes B$ with the solutions of $K_Vw=0$, since $w,w',w'',w'''$ recover all four products of the two first jets by
+$w''=y_1'y_2+y_1y_2'$ and $w'''=2Vw'+2y_1'y_2'$.
+The left and right decaying spaces contain $A_-\otimes B$ and $A\otimes B_+$ respectively. Both planes attain the isotropic dimension bound two, so their intersection is exactly $A_-\otimes B_+$.
+
+Fix such a $V$. For $n=5+2l$ put
+\[
+ P=(\partial+1)^l,\qquad H=(-1)^lP^*H_VP .
+\]
+The leading terms are as in (iii). By Fourier transformation $P$ and $P^*$ are isomorphisms from $W^{s+l,2}$ onto $W^{s,2}$ for integers $s\ge0$, so the zero modes correspond bijectively by $u\mapsto Pu$.
+On an interval $U$ in the left constant region the lowest term of $H$ is $(-1)^li\partial$. Hence a polynomial eigenfunction there would be constant with energy zero, contradicting the conclusion for $Pu$.
+
+Vary $H$ by $t\mathcal M_j(g)$ with $j$ and $g$ as in (iv). At zero the equation is real after division by $i$ and the constant solution persists. Each exterior space of decaying real solutions has dimension $k=l+2$. On the left this follows from the roots with positive real part of
+$z(z^4+1)(1-z^2)^l$. On the right the two independent choices of $y_1$ with the same decaying $y_2$ give two independent decaying $w$ by $w'=y_1y_2$. They have decaying preimages under $P$ by extending smoothly with a cutoff and using the Sobolev isomorphism. Together with the $l$ solutions of $Pu=0$ they attain the isotropic dimension bound.
+
+At a fixed point to the right of the perturbation the flux on real jets is real symmetric. The constant solution has nonzero flux $(-1)^l$ by evaluation on the left. Both decaying spaces are orthogonal to it, so its orthogonal complement has signature $(k,k)$. In fixed diagonal coordinates the two spaces are graphs of real orthogonal matrices $A_t,B_t$ depending continuously on $t$ by transfer.
+Their intersection dimension $r$ satisfies
+$\det(A_t^TB_t)=(-1)^{k-r}$ since nonreal eigenvalues occur in conjugate pairs. Thus $r$ remains odd by simplicity at $t=0$. This proves (iv).
+\end{proof}
+
+Off the finite exceptional set the spectral densities are in $L^s_{\rm loc}$ for every $1\le s<2$, by Proposition~\ref{prop:localremoval}(ii).
+
+\begin{status}
+Claude, 26 December 2026, \#274. \texttt{check\_first\_coefficient.py}: both determinant coefficients in the earlier cubic proof of (ii) and the dimension three at $P=0$ (exact); the rank $n^2-1$ at $E\ne0$ for each single $j$ and $n=3,5,7$ (exact, modulo a prime); the exponents and weights in (i) for odd $n\le21$ (numerical); the earlier constant-patch example for $n=5$ (exact).
+At $E=0$ the ranks for $j=1$ and $n=3,5,7$ are $3$, $10$ and $14$, the dimensions of $\mathfrak{so}_3$, $\mathfrak{so}_5$ and $\mathfrak g_2$. Codex, 26 December 2026, \#275. Proved (ii) above in all orders. \texttt{check\_first\_order\_escape.py} checks the rank $n-1$ on jets with $v(0)=0$ for free and variable examples through order fifteen. Lean checks the dimension contradiction given the flux dimension identity and injectivity. The spectral conclusions are not tested. Codex, \#276. Proved the sharp multiplicity bound above. \texttt{check\_polynomial\_escape.py} checks the factorization on constant and variable patches and polynomial kernels in odd orders five through fifteen. Lean checks the finite-dimensional eigenvalue count. Independent review of the bound, (ii) and priority open.
+Claude, \#277, Codex, \#278, 26 December 2026. Proved (iv) above. \texttt{check\_persistent\_zero.py} checks the product identity and Green formula exactly in the cases indicated there, and matching numerically. \texttt{check\_persistent\_lift.py} tests the traces, left characteristic polynomial and graph parity through order fifteen. Claude reviewed the lift. Independent review of the example of order five and novelty open.
+Codex, \#302, 27 December 2026. The direct proof of simplicity uses the invertible jet map. \texttt{check\_protected\_profile.py} checks its determinant, the inverse formula in notes/protected-profile.md and a shooting example. Lean checks the jet algebra. The global conclusion is analytic. Priority open.
+\end{status}
+
+\subsection*{When parity forces a zero mode}
+
+\begin{proposition}\label{prop:oddparity}
+Let $H$ be as in Corollary~\ref{cor:onecoefficient} with $H/i$ real, $j=2m+1\ge3$, and $U$ an open interval.
+In the real solution space at zero let $L,R$ be the spaces square integrable at the left and right ends, respectively. Put $C=L\cap R$ and $W=(L+R)^\perp$ using the flux form.
+Let $P$ consist of the elements of $W$ that are polynomials of degree less than $m$ on $U$, and put $d=\dim(C\cap P)$. The minimum multiplicity of zero under real changes $\mathcal M_j(g)$, $g\in C_c^\infty(U)$, is
+\[
+ \begin{cases}
+ d+1 & \text{if } W=C+P\ \text{and }\dim C-d\text{ is odd},\\
+ d & \text{otherwise}.
+ \end{cases}
+\]
+Arbitrarily small changes attain it. For $j=3$ they can simultaneously remove all other singular spectrum.
+\end{proposition}
+
+\begin{proof}
+For each change use the same notation for the new spaces. Polynomial solutions on $U$ are unchanged there and extend unchanged to both ends. Their pairings with the exterior spaces are unchanged by evaluation beyond the support on the respective sides. Thus $P$, $C\cap P$ and the form on $P$ are fixed.
+Also $C\subset W$ by isotropy, and
+\[
+ \dim W-\dim C=n-\dim L-\dim R
+\]
+is constant by transfer. Hence $W=C+P$ is invariant.
+
+Suppose this equality holds. Let $N$ be the radical of $P$. Since $L,R\subset P^\perp$, it contains $L\cap P$ and $R\cap P$, whose dimensions $a,b$ are fixed. Hence $a+b-d\le\dim N$.
+The form is nondegenerate on $P^\perp/N$, of dimension
+\[
+ n-\dim P-\dim N=\dim L+\dim R-d-\dim N ,
+\]
+and the images of $L,R$ there are isotropic of dimensions $\dim L-a$ and $\dim R-b$. Each is at most half the total, so $\dim N+d\le a+b$.
+Thus $N=L\cap P+R\cap P$, both images have half the dimension, and the signature is split. Their intersection is $(C+N)/N$, isomorphic to $C/(C\cap P)$.
+Along the straight path of changes evaluate all jets beyond the support on the right, so $P^\perp/N$ is fixed.
+The orthogonal graph argument in Corollary~\ref{cor:onecoefficient}(iv) makes $\dim C-d$ constant modulo two.
+
+\emph{Avoiding polynomial jets.} The following argument also applies at any real energy $E$ with complex coefficients. Take a minimum of the intersection dimension, or of the sum for a finite set as in Corollary~\ref{cor:onecoefficient}. Suppose a common solution $u$ has $u^{(m)}\ne0$ somewhere in $U$. On any relatively compact open interval $I$ in $U$ containing such a point, we can, by an arbitrarily small further change preserving the minimum, arrange that
+\[
+ (u^{(m)},\ldots,u^{(n-1)})\ne0\quad\text{everywhere on }I .
+\]
+Continue $u$ by the same minor as in Corollary~\ref{cor:onecoefficient}, keeping $u^{(m)}$ nonzero at the chosen point. Use a small series of smooth directions supported in $\overline I$ with independent uniform parameters as in Proposition~\ref{prop:localremoval}. Choose the span dense in the $C^j$ norm among test functions on $I$ supported away from the selected point if a jet is fixed. The series preserves that jet and is small enough to preserve the fixed minors, hence each multiplicity by minimality.
+
+Consider a parameter and $x\in I$ where the displayed vector vanishes but $u^{(m)}$ is nonzero arbitrarily close on one side, say the left. Work in the jet space at $x$, over the reals for a real equation and real solution, otherwise over $\C$. Let $A$ be the $m$-plane of jets with the displayed entries zero.
+For variations supported to the left of $x$ in $I$, avoiding any fixed point, let $Z$ be the span of the variations of the jet of $u$ at $x$ with initial data fixed to the left of $I$. Then $Z\supset A^\perp$.
+Indeed Green's identity gives $D_j(v,u)=0$ to the left for $v$ with jet in $Z^\perp$. If this jet were outside $A$, $\overline{v^{(m)}}$ would have finite vanishing order at most $n-1-m$ at $x$. On a left neighborhood $u^{(m)}$ would be a constant multiple of it, necessarily zero by the jet of $u$. This contradicts the choice of side.
+
+For the continued common solution the jet derivative differs from the fixed-data derivative by a vector in $L$ and lies in $R$. Thus modulo $A$ its rank is at least the dimension of the image of $A^\perp$ modulo $L+T$, where $T=R\cap A$. Indeed projection from $R$ to the latter quotient factors through $R/T$.
+Put $B=A\cap L^\perp$. The image has dimension at least
+\[
+ n-\dim L-\dim B-\dim T+\dim(L\cap T)
+ \ \ge\ k+1-m\ \ge\ 2 .
+\]
+The first bound uses $(A^\perp+L)^\perp=B$. For the second, $B+T\subset A$ and $L+(B\cap T)$ is isotropic, so their dimensions are at most $m$ and $k$. The same argument interchanges the ends. In the complex case the rank of the complex span is a lower bound for the real rank.
+
+By continuous dependence in $C^j$, two series parameters therefore give rank two in two real components of the displayed vector. Locally their simultaneous zeros determine those parameters as $C^1$ functions of $x$ with the others fixed. The projected curve has area zero. A countable cover of these neighborhoods and Fubini exclude all such pairs almost surely. Here the finite parameter derivatives and the $x$ derivative are jointly continuous in the product topology by smooth convergence of the series and the fixed minor.
+Since $u^{(m)}$ is nonzero somewhere in $I$, any open interval of zeros would have a boundary point of the excluded kind in $I$. This proves the assertion.
+
+\emph{Conclusion.} Return to the real equation at zero. If the minimum exceeds $d$, choose $u\in C\setminus P$. Take $I$ as above large enough that every polynomial of degree less than $m$ solving $Hp=0$ on $I$ solves it throughout $U$. Such an $I$ exists by finite dimensionality along an exhaustion.
+After the further change, the zeros of $u^{(m)}$ in $I$ have finite order. For $v\in W$ the first variation gives $(v^{(m)}/u^{(m)})'=0$ off the zeros. The constants on adjacent intervals agree by differentiating up to the order of the intervening zero. Thus $v$ differs from a multiple of $u$ by a polynomial on $I$, hence on $U$ by the choice of $I$ and uniqueness.
+Consequently $W=\R u+P$, forcing $W=C+P$ and $\dim C=d+1$. Together with the parity lower bound this proves the formula.
+
+For $j=3$ use the finite exceptional set in Corollary~\ref{cor:onecoefficient}, adjoining zero and minimizing the sum there with the selected jet fixed. The same variation identity holds by continuity across that point. A surviving nonzero energy $E$ would require a nonzero constant solution on a subinterval, impossible since $H1$ is purely imaginary. The final random changes preserve the upper bounds on these multiplicities.
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026, \#279. Proved above. \texttt{check\_odd\_parity\_criterion.py} tests Wronskian kernels on constant and variable backgrounds and graph intersections through order fifteen, exactly. Lean checks the dimension and parity deductions given the rank and parity hypotheses. The spectral argument is not formalized. Reviewed by Claude, who repaired the parity step when a polynomial solution decays at one end only. Codex, \#283. Removed the local polynomial extension assumption. \texttt{check\_smooth\_parity.py} tests the rank estimate through order fifteen and Wronskians at flat zeros. Lean checks the quotient and rank inequalities given the dimension bounds. Independent review of the smooth extension and priority open.
+\end{status}
+
+\subsection*{Complex coefficients and changes of order three}
+
+\begin{theorem}\label{thm:thirdcriterion}
+Let $H,U$ be as in Corollary~\ref{cor:onecoefficient}, $n=2k+1\ge5$.
+Arbitrarily small changes $\mathcal M_3(g)$ supported in $U$ give purely absolutely continuous spectrum unless one of the following holds at a real energy $E$.
+Use the complex solution spaces $L,R$ at $E$ as in Proposition~\ref{prop:oddparity}, identified by jets in $U$.
+\begin{enumerate}
+\item[(a)] An eigenfunction of $H$ is constant on $U$.
+\item[(b)] On $U$, $(H-E)/i$ is real and annihilates $1$. The constant solution there has nonzero flux. Both $L,R$ are invariant under conjugation of jets, have dimension $k$ and are orthogonal to this solution. Their intersection has odd dimension.
+\end{enumerate}
+In either case $E$ persists under every such change and one can leave just a simple eigenvalue there as singular spectrum.
+
+More generally, for odd $j=2m+1$ the changes in Corollary~\ref{cor:onecoefficient}(i) can be chosen so that the span of the eigenfunctions of $H$ polynomial of degree less than $m$ on $U$ has codimension at most one in the remaining singular subspace. An extra dimension can occur only at an energy $E$ with $H+\overline H=2E$ throughout $U$, where the bar conjugates the coefficients.
+\end{theorem}
+
+\begin{proof}
+In (a) the change kills the eigenfunction. In (b) enclose its support between two points of $U$. Transfer between them stays real, preserves the constant and transports the left space into the fixed split complement of the constant at the right point. Thus intersection parity is fixed as in Corollary~\ref{cor:onecoefficient}(iv). The bound in (i) then gives the assertion about simplicity.
+
+\emph{Reality on an interval.} Use a minimizer from Corollary~\ref{cor:onecoefficient} at the finite exceptional set. Let $u$ be a common solution at $E$ and suppose $y=u^{(m)}$ never vanishes on an interval $I\subset U$. By $D_j(u,u)=0$ its phase is constant. We show that
+\[
+ H+\mathcal M_j(g)-E=iA+S,\qquad S=(H+\overline H)/2-E,
+\]
+with $A,S$ real, has $S=0$ on $I$.
+For each further variation $tf$ supported there away from the fixed jet, the differentiable family $u_t$ through $u$ still satisfies $D_j(u_t,u_t)=0$ since the multiplicities stay minimal. Normalize the phase at one point so $y$ is real and $w=\partial_tu_t|_{t=0}$ has real $m$th derivative on $I$. Indeed differentiation gives $(\operatorname{Im}w^{(m)}/y)'=0$.
+Writing $w=v+ip$ with $v$ real and $p$ a real polynomial of degree less than $m$, differentiation of the equation gives
+\[
+ Sv=Ap,\qquad Av+Sp=-(-1)^m\partial^m\bigl((fy^2)'/y\bigr).
+\]
+If $S$ is nonzero, restrict to an interval where its highest nonzero coefficient never vanishes, avoiding the fixed point. The first equation confines $v$ to a finite-dimensional space by ordinary differential equation uniqueness. But the right side of the second equation is injective in test functions supported there, since a compactly supported polynomial vanishes. This proves the claim.
+If $u^{(m)}$ is nonzero somewhere, apply the jet argument of Proposition~\ref{prop:oddparity} on successively larger relatively compact intervals containing that point. On each we obtain a possibly different minimizer with $u^{(m)}$ nonzero on a dense set. As $S$ is independent of the perturbation, $S=0$ throughout $U$. There is at most one such $E$.
+On a sufficiently large interval of the exhaustion, the polynomial solution space already agrees with that on $U$ by finite dimensionality. At the corresponding minimum, $D_j(v,u)=D_j(u,u)=0$ makes $v^{(m)}$ proportional to $u^{(m)}$ for every common solution $v$, with the same constant across the finite-order zeros as in Proposition~\ref{prop:oddparity}. Thus modulo polynomial solutions the common space has dimension at most one. The polynomial eigenfunctions persist under every change, and the final randomization preserves the upper bounds at the exceptional energies.
+
+\emph{Reality of the exterior spaces.} Let $j=3$ and suppose a common solution remains at the minimum. On every subinterval a nonzero constant solves the equation on some smaller interval by the polynomial argument of Corollary~\ref{cor:onecoefficient}. Hence $H1=E$ on $U$ by continuity. Excluding (a), $u'$ cannot vanish on any interval by uniqueness. Thus $S=0$ throughout $U$.
+
+Write $W=(L+R)^\perp$ for the perturbed spaces. On an interval with $u'\ne0$, $D_3(v,u)=0$ for $v\in W$ gives $\bar v'$ proportional to $u'$. After fixing the phase of $u'$ this gives $W\subset\operatorname{span}_{\C}\{1,u\}$ by uniqueness on $U$.
+Since $\dim W\ge1+\dim(L\cap R)$, equality holds and both exterior dimensions are $k$. If $1$ had zero flux, $W$ would be isotropic and by maximality contained in both $L$ and $R$, although $\dim(L\cap R)=1$. Thus $1$ has nonzero flux. Now $u$ is real on $U$ since its imaginary part is constant and it is orthogonal to $1$ for a real form.
+
+Choose $a<b$ in $U$ enclosing the minimizing perturbation and an interval where $u'\ne0$. Vary by real $f$ supported in that interval away from the fixed point. The common solutions $u_t$ can again be chosen real on $[a,b]$ by the same argument. Let $T$ be transfer from $a$ to $b$ and $Z_f$ its derivative applied to the fixed jet of $u$ at $a$. Differentiating the matching identity shows that
+\[
+ Z_f\in (R\cap\R^n)+T(L_a\cap\R^n),
+\]
+where $R$ is taken at $b$ and $L_a$ at $a$.
+The real span of these vectors has dimension $n-2$. Indeed its flux annihilator among real jets at $b$ consists by Green's identity of the solutions with $D_3(v,u)=0$ on the variation interval, precisely the real span of $1,u$.
+The two real spaces on the right share the line of $u$ and have dimensions at most $k$ each. Since $n-2=2k-1$, both have dimension $k$. Hence both complex spaces are invariant under conjugation. Undoing the minimizing perturbation preserves these conditions and the odd parity by the argument for (b).
+\end{proof}
+
+\begin{status}
+Claude, \#280, Codex, \#281, 26 December 2026. Proved above. \texttt{check\_real\_structure.py} checks the forcing identity through $m=4$ and shooting examples. \texttt{check\_real\_exteriors.py} checks the annihilator dimension on constant and variable backgrounds and loss of a real direction for complex graphs, exactly through order fifteen. The spectral argument is not formalized. Claude reviewed the exterior argument. Priority open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{AHS89} S. Agmon, I. Herbst, and E. Skibsted, \emph{Perturbation of embedded eigenvalues in the generalized $N$-body problem}, Comm. Math. Phys. 122 (1989), 411--438.
+\bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
+\bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
+\bibitem{PartIII} R. Dickson, \emph{The Boussinesq Lax operator. III. Ergodic coefficients and the density of states}, draft, 2026.
+\bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
+\bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartVIII} R. Dickson, \emph{One channel at third order: averaged embedded spectra, Lyapunov exponents and localized states in the absolutely continuous spectrum}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{PartXI} R. Dickson, \emph{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}, draft, 2026.
+\bibitem{PartXII} R. Dickson, \emph{Random cells and the spectrum near zero energy for differential operators of odd order}, draft, 2026.
+\bibitem{BDT} R. Beals, P. Deift and C. Tomei, \emph{Direct and Inverse Scattering on the Line}, Mathematical Surveys and Monographs \textbf{28}, American Mathematical Society, 1988.
+\bibitem{dR91} R. R. del Rio Castillo, \emph{Embedded eigenvalues of Sturm Liouville operators}, Commun. Math. Phys. 142 (1991), 421--431.
+\bibitem{DRSS94} R. del Rio, B. Simon, and G. Stolz, \emph{Stability of spectral types for Sturm--Liouville operators}, Math. Res. Lett. 1 (1994), 437--450.
+\bibitem{Lead} R. Dickson, \emph{Local removal of embedded singular spectrum for operators with unequal numbers of left- and right-moving channels}, draft, 2026.
+\bibitem{LS} Y. Last and B. Simon, \emph{Eigenfunctions, transfer matrices, and absolutely continuous spectrum of one-dimensional Schr\"odinger operators}, arXiv:math-ph/9907023.
+\bibitem{LYZ24} X. Li, J. You and Q. Zhou, \emph{Exact local distribution of the absolutely continuous spectral measure}, arXiv:2407.09278.
+\bibitem{OC21} F. V. Oliveira and S. L. Carvalho, \emph{Criteria for the absolutely continuous spectral components of matrix-valued Jacobi operators}, Rev. Math. Phys. (2022). Numbering as in arXiv:2108.12485.
+\bibitem{Rei22} J. Reiffenstein, \emph{A quantitative formula for the imaginary part of a Weyl coefficient}, arXiv:2207.04768.
+\bibitem{Si05} B. Simon, \emph{On a theorem of Kac and Gilbert}, J. Funct. Anal. \textbf{223} (2005), 109--115.
+\bibitem{SSB10} C. Sadel and H. Schulz-Baldes, \emph{Random Dirac operators with time reversal symmetry}, Comm. Math. Phys. \textbf{295} (2010), 209--242. arXiv:0902.1935.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,137 @@
+% bsq_1_weyl_trace.tex Theorem 4.5 thm:ac
+Let $q_1$ and $p$ be real, with $q_1$, $q_{1,x}$ and $p$ bounded, and let $C=2\sqrt2$. The following holds for every
+real $\lambda\ne0$ with $|\lambda|\ge CM^3$. Let $\mu=\frac12|\lambda|^{1/3}$, and
+write $w_u=(u,u',u'')$ for the jet of a solution.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is the sum of three lines,
+$K^u(\lambda)\oplus K^c(\lambda)\oplus K^{ss}(\lambda)$: on $K^u$,
+$e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ is bounded on $[0,\infty)$; and on $K^c$,
+$e^{-\mu|x|}w_u$ is bounded on $\R$.
+\item[(ii)] Let $\psi$, $\varphi$, $\chi$ span $K^u$, $K^c$, $K^{ss}$. Then
+\[
+B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 .
+\]
+\item[(iii)] $\varphi$ is bounded. There are absolute constants $C_1\ge C$ and $C_2$ such that, if
+$|\lambda|\ge C_1M^3$ and $B(\varphi,\varphi)=-1$, then for all $x\in\R$
+\[
+\Bigl|\,3|\lambda|^{2/3}|\varphi(x)|^2-1\Bigr|\le C_2M^2|\lambda|^{-2/3}.
+\]
+In the full range $|\lambda|\ge CM^3$, $\lambda\ne0$, $\varphi$ has no zeros.
+\item[(iv)] For all $x,x'$ the upper Green kernel $G_H(x,x',\cdot)$ continues
+holomorphically, locally uniformly in $(x,x')$, to the disc $|\nu-\lambda|<\frac25|\lambda|-M^3$.
+With $B(\varphi,\varphi)=-1$ the extension is
+\[
+G_H(x,x',\lambda+i0)=\begin{cases}
+\dfrac{i\,\psi(x)\overline{\chi(x')}}{B(\psi,\chi)},&x\le x',\\[2ex]
+i\,\varphi(x)\overline{\varphi(x')}-\dfrac{i\,\chi(x)\overline{\psi(x')}}{B(\chi,\psi)},&x\ge x'.
+\end{cases}
+\]
+\item[(v)] For all $x,x'$,
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)=\frac1{2\pi}\,\varphi(x)\overline{\varphi(x')} .
+\]
+In particular the local density $D_x(\lambda)=|\varphi(x)|^2/(2\pi)$ is strictly positive and real
+analytic. For every fixed integer $j\ge0$, uniformly in $x$ as $|\lambda|\to\infty$,
+\[
+ D_x^{(j)}(\lambda)=\frac1{6\pi}\frac{d^j}{d\lambda^j}|\lambda|^{-2/3}
+ + O_j(M^2|\lambda|^{-4/3-j}).
+\]
+Thus on either tail the density eventually decreases strictly with $|\lambda|$.
+\item[(vi)] Let $\Sigma=\{\lambda\in\R:\ |\lambda|>CM^3\}$, let $E$ be the spectral resolution of $H$, and choose
+$\varphi(\cdot,\lambda)$ with $B(\varphi,\varphi)=-1$, continuous in $\lambda$ on each of the two intervals of $\Sigma$
+(the line $K^c(\lambda)$ is continuous in $\lambda$; another such choice changes $\hat f$ below by a factor of modulus one). For $f\in L^2(\R)$ with compact
+support let $\hat f(\lambda)=\int_\R\overline{\varphi(x,\lambda)}f(x)\,dx$. Then for such $f$, $g$ and every Borel
+set $\Delta\subset\Sigma$,
+\[
+\langle f,E(\Delta)g\rangle=\frac1{2\pi}\int_\Delta\overline{\hat f(\lambda)}\,\hat g(\lambda)\,d\lambda ,
+\]
+and $f\mapsto\hat f$ extends to a unitary map of the range of $E(\Sigma)$ onto $L^2(\Sigma,\frac{d\lambda}{2\pi})$
+that carries $H$ to the multiplication by $\lambda$. So $\Sigma$ belongs to the spectrum of $H$, and in $\Sigma$ the
+spectrum is purely absolutely continuous and of multiplicity one.
+\end{enumerate}
+
+\emph{Scaling.} For $s>0$ let $\tilde q_1(x)=s^2q_1(sx)$, $\tilde p(x)=s^3p(sx)$ and $\tilde u(x)=u(sx)$. Then
+$\tilde H\tilde u=s^3(Hu)(s\,\cdot)$, the form $B$ is multiplied by $s^2$, and $\tilde M=sM$. All statements are
+invariant under this change, with $\lambda$ replaced by $s^3\lambda$. So let $\lambda=\tau=\pm1$, $\mu=\frac12$ and $M\le1/\sqrt2$.
+
+\emph{The shifted operator is invertible.} For $\alpha=\pm\frac12$ put $D_\alpha=\partial+\alpha$ and $H_\alpha=e^{-\alpha x}He^{\alpha x}=iD_\alpha^3+V_\alpha$, with $V_\alpha=\frac i2(q_1D_\alpha+D_\alpha q_1)-p$. Let $P(\xi)=i(\alpha+i\xi)^3-\tau$ be the symbol of $iD_\alpha^3-\tau$, and $\rho^2=\frac14+\xi^2$. Then
+\begin{equation}\label{eq:cubicgap}
+ |P(\xi)|>\tfrac14(1+\rho^2)+\tfrac25,\qquad \xi\in\R .
+\end{equation}
+Indeed $|P|^2=1+\rho^6-2\alpha'\bigl(\xi^3-\frac34\xi\bigr)$ with $\alpha'=\pm1$. So the difference of the squares of the two sides at $\xi$ or at $-\xi$ is
+$\xi^6+\frac{11}{16}\xi^4-2\xi^3-\frac{27}{160}\xi^2+\frac32\xi+\frac{3251}{6400}$, a polynomial that has no real zero by Sturm's theorem.
+
+Let $f,g\in W^{3,2}(\R)$. The operator $\partial-\alpha$ also has a symbol of modulus $\rho$, and an integration by parts gives
+\[
+ |\langle g,V_\alpha f\rangle|\le\tfrac12M^2\bigl(\|g\|\,\|D_\alpha f\|+\|(\partial-\alpha)g\|\,\|f\|\bigr)+M^3\|g\|\,\|f\|
+ \le\|W^{1/2}g\|\,\|W^{1/2}f\| ,
+\]
+where $W$ is the Fourier multiplier with the symbol $\frac12M^2(1+\rho^2)+M^3$. The derivative of $q_1$ does not enter. Since $M^2\le\frac12$, for $|\nu-\tau|<\frac25-M^3$ there is by \eqref{eq:cubicgap} a constant $c<1$ with $W+|\nu-\tau|\le c|P|$. Let $(H_\alpha-\nu)f=h$, let $U$ be the unitary multiplier with the symbol $P/|P|$, and $\Lambda$ that with the symbol $|P|^{1/2}$. Then
+\[
+ \|f\|\,\|h\|\ge|\langle Uf,(H_\alpha-\nu)f\rangle|\ge(1-c)\|\Lambda f\|^2 .
+\]
+As $|P|$ grows like $|\xi|^3$, this bounds $\|f\|$ and $\|f_x\|$ by a constant times $\|h\|$, and then the equation bounds the norm of $f$ in $W^{3,2}(\R)$. The same bound holds, with one constant, for $tV_\alpha$ and $\tau+t(\nu-\tau)$ in place of $V_\alpha$ and $\nu$, $0\le t\le1$. For $t=0$ the operator is invertible from $W^{3,2}(\R)$ to $L^2(\R)$, hence for all $t$. The inverse is holomorphic in $\nu$.
+
+\emph{From the inverse to the splitting.} Given a point $x'$ and $b\in\C^3$ there is exactly one $v\in L^2(\R)$ that solves $(H_\alpha-\nu)v=0$ off $x'$, is in $W^{3,2}$ on each side, and whose jet has the jump $b$ at $x'$. Indeed take a function $g$ of support near $x'$, smooth on each side, with this jump and with norm at most a constant times $|b|$, and subtract from it $(H_\alpha-\nu)^{-1}f$, where $f$ is $(H_\alpha-\nu)g$ computed off $x'$. Two such $v$ differ by an element of $W^{3,2}(\R)$ in the kernel, so by zero.
+Let $S_\alpha(\nu)$ be the space of the solutions $u$ of $Hu=\nu u$ for which $e^{-\alpha x}u$ is square integrable at $+\infty$, and $U_\alpha(\nu)$ that for $-\infty$. So $S_\alpha(\nu)\oplus U_\alpha(\nu)$ is the space of all solutions, and the projector on the jets of the first at $x'$ along those of the second is holomorphic in $\nu$, continuous in $t$, and bounded uniformly in $x'$ on smaller discs. Its rank is that for $t=0$. The roots of $i\kappa^3=\tau$ have the real parts $0$ and $\pm\frac{\sqrt3}2$. Hence $\dim S_{-1/2}=1$ and $\dim S_{1/2}=2$.
+
+\emph{(i).} The operators $H_\alpha-\nu$ remain invertible for $\alpha$ close to $\pm\mu$. As $\alpha$ increases, $S_\alpha$ increases and $U_\alpha$ decreases, and their dimensions are locally constant. So both are constant near $\alpha=\pm\mu$. A jet at $x$ is bounded by a constant times the $L^2$ norm of the solution on $[x,x+1]$. Hence for some $a>0$ and $K$ that depend on $\lambda$
+\begin{equation}\label{eq:rates2}
+\begin{aligned}
+|w_u(x)|&\le Ke^{(\pm\mu-a)x}&&(x\ge0,\ u\in S_{\pm\mu},\ |w_u(0)|=1),\\
+|w_u(x)|&\le Ke^{(\pm\mu+a)x}&&(x\le0,\ u\in U_{\pm\mu},\ |w_u(0)|=1),
+\end{aligned}
+\end{equation}
+and conversely a solution whose jet is $O(e^{\pm\mu x})$ at one end belongs to the corresponding space. For $\nu=\lambda$ put $K^{ss}=S_{-\mu}$, $K^u=U_\mu$ and $K^c=S_\mu\cap U_{-\mu}$. Since $S_{-\mu}\subset S_\mu$ and $S_{-\mu}\oplus U_{-\mu}$ is everything, $S_\mu=K^{ss}\oplus K^c$ and $K^c$ is a line. Now $S_\mu\oplus U_\mu$ is everything, which proves (i). Under the hypotheses of Theorem~\ref{thm:boundary}(i), for large $|\lambda|$ we have $K^s\subset S_\mu$ and $U_\mu\subset K^u$ for the spaces of that theorem, since $\sqrt3/4<1/2$. Both inclusions are equalities by dimension. We write $\Pi^s(x',\nu)$ for the projector on the jets of $S_\mu(\nu)$ along those of $U_\mu(\nu)$.
+
+\emph{(ii).} All six numbers are constants. By \eqref{eq:rates2} the jet of $\psi$ is $O(e^{(\mu+a)x})$ and that of $\varphi$ is $O(e^{(-\mu+a)x})$ as $x\to-\infty$, so $B(\psi,\psi)=B(\varphi,\psi)=0$. In the same way $B(\chi,\chi)=B(\varphi,\chi)=0$ from $x\to\infty$. On the
+space of solutions $B$ is nondegenerate with signature $(1,2)$, by Lemma~\ref{lem:lagrange}. Its matrix in the basis
+$\psi,\varphi,\chi$ has only the entries $B(\psi,\chi)$, its conjugate and $B(\varphi,\varphi)$. So both are
+different from zero; the form on the span of $\psi$ and $\chi$ has signature $(1,1)$, and therefore
+$B(\varphi,\varphi)<0$.
+
+\emph{(iii).} The projector $\Pi^s(x,\lambda)$ is bounded in $x$. By (iv) and (v), whose proofs do not use
+(iii), $|\varphi(x)|^2=2\operatorname{Im}G_H(x,x,\lambda+i0)=-2\operatorname{Re}[\Pi^s(x,\lambda)]_{13}$ for
+$B(\varphi,\varphi)=-1$. So $\varphi$ is bounded, and the asymptotic bound is the case $j=0$ of the estimate in (v).
+That $\varphi$ has no zeros in the full range is proved in Theorem~\ref{thm:onesided}, which uses only (iv)--(vi).
+
+\emph{(iv).} Let $\operatorname{Im}\nu>0$ and $|\nu-\lambda|<\frac25-M^3$. Then $U_\mu(\nu)\subset N_-(\nu)$ and $N_+(\nu)\subset S_\mu(\nu)$, and the dimensions agree by Lemma~\ref{lem:weyl}. So the right
+and left jets of $G_H(\cdot,x',\nu)$ at $x'$ are
+\[
+ w_R=-i\,\Pi^s(x',\nu)e_3,\qquad w_L=i\,(1-\Pi^s(x',\nu))e_3 .
+\]
+Propagating these jets by the transfer matrix gives the continuation, locally uniformly in $(x,x')$,
+since the transfer is entire in $\nu$ on finite intervals and the bounds for the projector are uniform in $x'$.
+On the real axis, by (ii),
+\[
+(1-\Pi^s)u=\psi\,\frac{B(u,\chi)}{B(\psi,\chi)},\qquad
+\Pi^su=\varphi\,\frac{B(u,\varphi)}{B(\varphi,\varphi)}+\chi\,\frac{B(u,\psi)}{B(\chi,\psi)} ,
+\]
+because the right sides have the correct values on $\psi$, $\varphi$ and $\chi$. If the jet of $u$ at $x'$ is $e_3$,
+then $B(u,v)=\overline{v(x')}$ by the matrix of $B$. This gives the two formulas.
+
+\emph{(v).} Let $b=B(\psi,\chi)$ and $x\le x'$. By (iv), $G_H(x,x',\lambda+i0)=i\psi(x)\overline{\chi(x')}/b$ and
+$\overline{G_H(x',x,\lambda+i0)}=-i\varphi(x)\overline{\varphi(x')}+i\psi(x)\overline{\chi(x')}/b$. The difference is
+$i\varphi(x)\overline{\varphi(x')}$. The left side of (v) is Hermitian in $(x,x')$, and so is the right side; so the
+formula holds for $x\ge x'$ as well. On the diagonal $D_x=\pi^{-1}\operatorname{Im}G_H(x,x,\lambda+i0)$.
+The free case is immediate. For the estimate let $M>0$ be small after the scaling, $|\nu-\tau|\le\frac15$ and $\alpha=\frac12$. Let $R$ be the inverse of $iD_\alpha^3-\nu$, whose symbol is $(P+\tau-\nu)^{-1}$ with $|P+\tau-\nu|\ge\frac14(1+\rho^2)+\frac15$ by \eqref{eq:cubicgap}. The form bound says that $Y=W^{-1/2}V_\alpha W^{-1/2}$ has norm at most one, and the resolvent identity is
+\[
+ (H_\alpha-\nu)^{-1}-R=-RW^{1/2}\,Y\,(1+WRY)^{-1}\,W^{1/2}R .
+\]
+Here $\|WR\|=O(M^2)$, and $W^{1/2}R$ and the adjoint of $RW^{1/2}$ map a point mass into $L^2(\R)$ with the squared norm $\frac1{2\pi}\int W|P+\tau-\nu|^{-2}d\xi=O(M^2)$. So the continued diagonal differs from the free one by $O(M^2)$ on this disc. Apply Cauchy's formula, take imaginary parts on the real axis and undo the scaling, which multiplies the diagonal by $|\lambda|^{-2/3}$ and each energy derivative by $|\lambda|^{-1}$. For the free operator $D_x=\frac1{6\pi}|\lambda|^{-2/3}$.
+
+\emph{(vi).} The line of jets of $K^c(\lambda)$ at $0$ is the range of a projector that is continuous in
+$\lambda$, so a continuous choice of $\varphi$ exists, and then $\varphi(x,\lambda)$ is continuous in $(x,\lambda)$. Let $f\in L^2(\R)$ have compact support. By (iv)
+the Herglotz function $\langle f,(H-\lambda)^{-1}f\rangle=\iint\overline{f(x)}\,G_H(x,x',\lambda)f(x')\,dx\,dx'$
+extends continuously to $\Sigma$. So its measure $\langle f,E(\cdot)f\rangle$ is absolutely continuous on $\Sigma$,
+with the density $\frac1\pi$ times the imaginary part of the extension. Written as $\frac1{2\pi i}$ times the
+difference of the extension and its complex conjugate, this density is the integral of $\overline{f(x)}f(x')$
+against the left side of (v), which is $\frac1{2\pi}|\hat f(\lambda)|^2$. The formula for
+$\langle f,E(\Delta)g\rangle$ follows by polarization. On the linear span of the vectors $E(\Delta)f$ define
+$U\sum_jE(\Delta_j)f_j=\sum_j1_{\Delta_j}\hat f_j$. By the formula, $U$ preserves the norm, so it is well defined and
+extends to an isometry of the range of $E(\Sigma)$ into $L^2(\Sigma,\frac{d\lambda}{2\pi})$, with
+$UE(\Delta)=1_\Delta U$. If $h$ is orthogonal to its range, then $\int_\Delta\bar h\hat f\,d\lambda=0$ for all
+$\Delta$, so $\bar h\hat f=0$ almost everywhere, for every $f$. For every $\lambda$ there is an interval with
+rational end points on which the integral of $\overline{\varphi(\cdot,\lambda)}$ is not zero. So $h=0$ almost
+everywhere, and $U$ is unitary. The absolutely continuous subspace of $H$ is closed and contains every $E(\Delta)f$,
+so it contains the range of $E(\Sigma)$.
