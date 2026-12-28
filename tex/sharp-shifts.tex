@@ -22,16 +22,16 @@
 \newcommand{\shorttitle}{Sharp shifts for Dirichlet eigenvalue means}
 \hypersetup{pdftitle={Sharp shifts for Dirichlet eigenvalue means}}
 \draft{Sharp shifts for Dirichlet eigenvalue means}
-How much can one add to the Li--Yau lower bound if only the volume and dimension are given? The first eigenvalue of a ball sets a ceiling. We propose a proof that this ceiling is reached at every index in dimensions two to five.
+How much can one add to the Li--Yau lower bound if only the volume and dimension are given? The first eigenvalue of a ball sets a ceiling. We propose a proof that the shift fixed by the first eigenvalue works at every index in dimensions two to five.
 
 \heading{The proposed bound}
 Let $\Omega$ be open with the volume $\omega_d$ of the unit ball $B$. Put $p=d/2$, $P_k=(2\pi)^2(k/\omega_d^2)^{1/p}$ and $M_k=k^{-1}\sum_{i\le k}\lambda_i(\Omega)$ for the Dirichlet Laplacian.
 
 \textbf{Theorem (candidate, computer assisted).} For $2\le d\le5$ and every $k\ge1$,
 \[
- \boxed{\displaystyle M_k\ \ge\ M_*(k):=\frac{p}{p+1}P_k+A,\qquad A=\lambda_1(B)-\frac{p}{p+1}P_1 .}
+ M_k\ \ge\ M_*(k):=\frac{p}{p+1}P_k+A,\qquad A=\lambda_1(B)-\frac{p}{p+1}P_1 .
 \]
-For general finite positive volume $V$ multiply the right side by $(\omega_d/V)^{2/d}$. Equality holds for $B$ at $k=1$, so $A$ cannot be increased. This is a claim about averages. It does not settle P\'olya's conjecture for individual eigenvalues. The same statement is false for every $d\ge36$, by the ball itself at $k=d+1$.
+For general finite positive volume $V$ multiply the right side by $(\omega_d/V)^{2/d}$. Equality holds for $B$ at $k=1$, so $A$ cannot be increased. This is a claim about averages. It does not settle P\'olya's conjecture for individual eigenvalues. The same statement is false for every $d\ge36$, by the ball itself at $k=d+1$ (see \texttt{notes/shift-threshold.md}).
 
 \begin{center}\begin{tabular}{ccccc}\toprule
 $d$ & $A$ & Small $k$ & Heat trace & Resolvent\\\midrule
@@ -56,9 +56,9 @@ Let $R_1(z)=\sum_i(z-\lambda_i)_+$. At volume $\omega_d$ the classical bound is 
  R_1(z)\le\frac{z}{p+1}\Bigl(\frac z{P_1}\Bigr)^p\bigl(1-D(z)\bigr),\qquad
  D(z)=\frac{2d}{d+\sqrt{d^2+48z/(d+2)}} . \tag{1}
 \]
-It follows \href{https://doi.org/10.5281/zenodo.25701028}{Goel, Theorem 3.2 and (7.2)}, and the draft contains a complete proof. The idea is that plane waves below and above the energy $z$ are not orthogonal in $L^2(\Omega)$. This costs at least
+It follows \href{https://doi.org/10.5281/zenodo.25701028}{Goel, Theorem 3.2 and (7.2)}, and the draft contains a complete proof. The idea is that plane waves below and above the energy $z$ are not orthogonal in $L^2(\Omega)$. The relative deficit in the classical bound is at least
 \[
- \min_{v\in H^1_0(\Omega)}\int_\Omega\bigl(|1-v|^2+s|\nabla v|^2\bigr)\,dx,\qquad s=\frac{d+2}{12z},
+ \frac{1}{\omega_d}\min_{v\in H^1_0(\Omega)}\int_\Omega\bigl(|1-v|^2+s|\nabla v|^2\bigr)\,dx,\qquad s=\frac{d+2}{12z},
 \]
 which symmetrization bounds from below by its value on the ball.
 
@@ -118,7 +118,7 @@ There are 630 and 619 brackets respectively, before multiplicity.
 
 \heading{The heat bound in dimension five}
 
-For $k=1$ use Faber--Krahn. For $k=2,3$ the bound $\lambda_B(1+(k-1)2^{1/p})/k$ from the first two eigenvalues suffices. For the rest use the heat argument and interpolation proof, which apply with $p=5/2$. In particular, if $M=M_k\le M_*(k)$, then with $s=1+2/p$, $b=s-1$,
+Write $\lambda_B=\lambda_1(B)$. For $k=1$ use Faber--Krahn. For $k=2,3$ the bound $\lambda_B(1+(k-1)2^{1/p})/k$ from the first two eigenvalues suffices. For the rest use the heat argument and interpolation proof, which apply with $p=5/2$. In particular, if $M=M_k\le M_*(k)$, then with $s=1+2/p$, $b=s-1$,
 \[
  Z_B(x/M_*)\ge kF(x),\quad
  F(x)=e^{-x}-e^{-sx}(1+bx+(bx)^2/2)+
@@ -140,7 +140,12 @@ Suppose $k=4$ or $5$ and $M\le M_*$. Put $\rho=9/10$, $y=(k-\rho)/(k-1)$. If $\l
 \]
 Above $s$ the gain in the second Riesz mean of the test list is constant, and monotonicity propagates at least this much from $s$ as in the exceptional case of dimension four. At $x=9/2$ the resulting lower bound exceeds the ball trace by about $0.000229$ and $0.000580$ respectively. Thus $\lambda_1>0.9M$.
 
-Now average over cones of directions, as explained under the last heading of this section, with support volumes taken as fractions of the total volume. For the first $k$ real orthonormal modes set $\Psi=(u_i)$, $R=k^{-1}\int|\nabla|\Psi||^2\ge\lambda_1$. Use $g(v)=(v-3/5)_+(v+2/5)$ on the direction sphere $S^{k-1}$. With $v$ its first coordinate put
+For $k=4$ this already contradicts Hong--Krahn--Szeg\H o.
+Indeed $\lambda_2/M\ge2^{2/5}\lambda_B/M_*(4)>31/30$, so $\lambda_1/M<4-3(31/30)=0.9$.
+Here $\lambda_B>20.19$, $P_1<10.46$, $2^{2/5}>1.319$ and $4^{2/5}<1.742$ suffice.
+
+For $k=5$ we average over cones as explained below, using volume fractions.
+We include $k=4$ as a second check. For the first $k$ real orthonormal modes set $\Psi=(u_i)$, $R=k^{-1}\int|\nabla|\Psi||^2\ge\lambda_1$. Use $g(v)=(v-3/5)_+(v+2/5)$ on the direction sphere $S^{k-1}$. With $v$ its first coordinate put
 \[
  \Lambda=\frac{\mathbb E[(1-v^2)g'(v)^2]}{\mathbb E[g(v)^2]},\qquad L=\Lambda/(k-1).
 \]
@@ -188,7 +193,7 @@ Indeed $\int r^2=k$ and $\int r^2\omega\omega^\top=I_k$ by orthonormality. This 
 
 \heading{Verification}
 
-Run \texttt{check\_heat\_range.py} for dimensions three and four and \texttt{check\_odd\_multiplier.py} for dimension five, both in the folder \texttt{python} and with python-flint. Only comparisons of ball enclosures determine acceptance. These scripts also check the large index estimates of the earlier version. The candidate needs independent review, especially the special small indices.
+Run \texttt{check\_heat\_range.py} for dimensions three and four and \texttt{check\_odd\_multiplier.py} for dimension five, both in the folder \texttt{python} and with python-flint. Only comparisons of ball enclosures determine acceptance. An independent check of the cap step for $k=5$ uses a linear cutoff and rational arithmetic. See \texttt{notes/low-shift-audit.md} and \texttt{python/check\_five\_cap\_rational.py}. The candidate needs independent review, especially the special small indices.
 
 \start{The plane}
 

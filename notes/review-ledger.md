@@ -460,3 +460,7 @@ Scope: the triangle passage and the Jensen wording in Section 1, new since 0045b
 ## 2026-12-28T01:18:57+00:00 · Codex · PARTIAL @ccee617d2f447825
 
 Heat p3 and moving pp20–21. (1) Triangle holds by direct prefactors and independent interval quadrature. (2) Smooth Hessian passage and perimeter argument sound, conditional on Sign. (3) New candidate curvature coefficient, 15 Talbot checks and exact ball diagnostics in notes/triangle-referee.md. Riesz §10 support conventions corrected. Stronger thresholds in notes/dirichlet-legendre.md via Arb. High confidence in stated scope, full low ranges and priority open.
+
+## 2026-12-28T01:23:29+00:00 · Codex · PARTIAL @ccee617d2f447825
+
+Companion sharp-shifts only, no new heat verdict. 1. Fixed missing volume factor in explanatory energy. 2. Low-index proof checked, d5 k4 follows from heat and HKS, k5 has a second linear cone proof. 3. Heat-range and odd checks at 240 bits, planar at 180 bits, rational cap at 1200 cells pass. See notes/low-shift-audit.md. High confidence in reviewed steps. No priority or d>=36 review.
