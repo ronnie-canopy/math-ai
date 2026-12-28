@@ -86,7 +86,7 @@ The first [reading packet](archive/lotfi-packet-v1.pdf) went to Lotfi on 25 Dece
 | [tex](tex/) | Editable LaTeX manuscripts |
 | [archive](archive/) | Earlier LaTeX versions named by review ID |
 | [python](python/) | Numerical checks, certificates and supporting modules |
-| [lean](lean/) | Formal proofs |
+| [lean](lean/) | Formal proofs. [What is proved and what is assumed](notes/lean-recent.md) · [Hypothesis audit and new comparisons](notes/lean-recent-referee.md) |
 | [notes](notes/) | Research notes, referee reports and shared logs |
 | [share](share/) | Script bundle, version 3 sources and the draft reply to Lotfi |
 | [tools](tools/) | Paper builds and session coordination |

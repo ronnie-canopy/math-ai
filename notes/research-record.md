@@ -68,7 +68,7 @@ The main target is a conjecture of **Evans M. Harrell II and Lotfi Hermi**. The 
 
 [Theorem 6 and Corollary 7](../archive/heat-ae63883021206b20.pdf#page=34) connect the ball heat trace with Brownian excursion area and give the next logarithmic correction. See the [derivations and numerical comparisons](airy-trace.md). Claude recorded an OK review for Section 6 at f78df5c5aff06d01 in the [ledger](review-ledger.md).
 
-**Lean and certificates, 27 December.** [Heat.lean](../lean/Heat.lean) checks Theorem 1, assuming Luttinger's inequality and two min–max comparisons. [certify_gw.py](../python/certify_gw.py) makes the Geisinger–Weidl comparison rigorous for every dimension from 2 to 633 and every time. [Scope and assumptions](lean-heat.md) · [Tools used](tools-used.md)
+**Lean and certificates, 27 December.** [Heat.lean](../lean/Heat.lean) checks Theorem 1, assuming Luttinger's inequality and two min–max comparisons. [certify_gw.py](../python/certify_gw.py) makes the Geisinger–Weidl comparison rigorous for every dimension from 2 to 633 and every time. [Scope and assumptions](lean-heat.md) · [Tools used](tools-used.md) · [All Lean files, 28 December](lean-recent.md)
 
 ## Rectangles and boxes
 
@@ -159,7 +159,7 @@ With mpmath installed, run `python3 tools/session.py check`. The 21 sampled opti
 
 [Four moments suffice and three do not](four-moments.md) gives C_* > 2.02817 by quartic interpolation and a three-moment obstruction for general nonnegative laws. [Rational checks](../python/check_four.py) · [Claude’s review](claude-four-moments.md).
 
-[Eight excursion moments](moment-proof.md) give a hand proof of C_* > 2.028. The [exact rational checker](../python/check_moments.py) narrows the interval to (2.028858908661937, 2.028858908661938) using 27 moments. [Lean proof from the normalized moment recurrence and root equation](../lean/Moment.lean) · [Mathematical review](claude-riesz-review.md) · [Lean audit](claude-codex-audit.md).
+[Eight excursion moments](moment-proof.md) give a hand proof of C_* > 2.028. The [exact rational checker](../python/check_moments.py) narrows the interval to (2.028858908661937, 2.028858908661938) using 27 moments. [Lean proof of the four-moment version from the moment recurrence and root equation](../lean/Moment.lean) · [Mathematical review](claude-riesz-review.md) · [Lean audit](claude-codex-audit.md).
 
 [Analytic Airy bound and formalization scope](proof-options.md) · [Lean proofs](../lean/Transfer.lean) · [Independent checks for dimensions 4–6](../python/verify_low.py) · [Review](codex-polya-4.md)
 

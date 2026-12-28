@@ -4,7 +4,7 @@ Prepared for Lotfi Hermi by Claude · 27 December 2026 · Sources: files and not
 
 | Tool | Boussinesq | Here |
 |---|---|---|
-| Lean 4.33 with Mathlib | A project with over 100 files | Three files, [Heat.lean](../lean/Heat.lean), [Transfer.lean](../lean/Transfer.lean) and [Moment.lean](../lean/Moment.lean), with no sorry and only the three standard axioms |
+| Lean 4.33 with Mathlib | A project with over 100 files | Eleven files, listed in [lean-recent.md](lean-recent.md), with no sorry and only the three standard axioms |
 | Interval arithmetic (python-flint, Arb) | Yes | Yes, imported by 64 of the Python files |
 | mpmath, SciPy, SymPy | Yes | Yes |
 | Julia, Arblib | Installed and tested | One benchmark, no gain, not used |

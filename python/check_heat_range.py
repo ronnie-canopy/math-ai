@@ -2,11 +2,18 @@
 from flint import arb as A, ctx
 from functools import lru_cache
 from fractions import Fraction as Q
-import sys
+import argparse
 
 if not __debug__:
     raise RuntimeError("Enable assertions")
-ctx.prec=int(sys.argv[1]) if len(sys.argv)>1 else 180
+ctx.prec=180
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('precision',type=int,nargs='?',default=180)
+    parser.add_argument('--adaptive',action='store_true',
+                        help='choose the interpolation center from the endpoint gaps')
+    args=parser.parse_args()
+    ctx.prec=args.precision
 pi=A.pi()
 R=72
 
@@ -42,7 +49,7 @@ def spectrum(d):
 def number(q):
     return A(q.numerator)/q.denominator
 
-def run(d):
+def run(d, adaptive=False):
     p=A(d)/2
     volume=pi**p/(p+1).gamma()
     w=p/(p+1)*(2*pi)**2/volume**(2/p)
@@ -93,8 +100,14 @@ def run(d):
             ta,ga=node(a)
             tb,gb=node(b)
             err=p*(ta/tb-1)**2/8
-            if ga>err and gb>err:
-                return [min(float(ga-err),float(gb-err))]
+            ea=eb=err
+            if adaptive:
+                # HeatRange.interval with center ta + r*(tb-ta).
+                # The positive node gaps are lower bounds for the true gaps.
+                r=ga.sqrt()/(ga.sqrt()+gb.sqrt())
+                ea,eb=4*err*r*r,4*err*(1-r)**2
+            if ga>ea and gb>eb:
+                return [min(float(ga-ea),float(gb-eb))]
             c=(a+b)/2
             return split(a,c,depth+1)+split(c,b,depth+1)
         margins=split(Q(start),Q(end),0)
@@ -108,6 +121,6 @@ def run(d):
         cover(30,1361,Q(281,200))
 
 if __name__=='__main__':
-    run(3)
-    run(4)
+    run(3,args.adaptive)
+    run(4,args.adaptive)
     print('PASS')

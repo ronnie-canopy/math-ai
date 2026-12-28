@@ -982,6 +982,7 @@ $\tau\mapsto-\tau-2y$. The quadratic terms give a constant times $\varphi(\tau)$
 $y^{-1}\int_0^\infty(\varphi(x-y)-\varphi(x+y))\,dx/x=H(y)/y$ for $y>0$.
 Dominated convergence gives $\Theta\to1$ as $y\to0$, fixing the constant.
 
+For $d\ge1$, $\varphi'$ is Lipschitz. Thus the difference integral defining $H$ may be differentiated locally in $y$: the derivative of its numerator is $O(x)$ at zero by evenness of $\varphi$ and Lipschitz continuity of $\varphi'$, and the integrand has locally uniform compact support in $x$.
 Since $(1-x^2)\varphi'=-(d+3)x\varphi$ and $1-y^2=(1-x^2)-(y-x)(y+x)$, we get
 $(1-y^2)H'+(d+3)yH=(d+4)\int\varphi$, that is,
 \[
@@ -990,6 +991,12 @@ $(1-y^2)H'+(d+3)yH=(d+4)\int\varphi$, that is,
 For $h(y)=(1+\frac{d+2}3y^2)^{-1}$ the left side is $1+\frac{2(d+2)}3\bigl(1+\frac{d+2}3\bigr)y^4h^2\ge1$. Thus
 $y(1-y^2)(h-g)'+(1+(d+2)y^2)(h-g)\ge0$. The product of $h-g$ with $y|1-y^2|^{-(d+3)/2}$ tends to zero at $0$ and at infinity, is
 nondecreasing on $(0,1)$ and nonincreasing on $(1,\infty)$. So $g\le h$, which is $\Theta^{-1}-1\ge(d+2)|q|^2/12$.
+
+\emph{A shorter comparison by a maximum principle.}
+We have $g(0)=h(0)=1$ by continuity. Both vanish at infinity, since $H(y)=O(1/y)$ there.
+If $g-h$ were positive anywhere, it would attain a positive maximum at some $y>0$.
+There $g'=h'$, so subtracting the differential inequality for $h$ from the equation for $g$ gives
+$(1+(d+2)y^2)(g-h)\le0$, a contradiction. This also covers $y=1$ without dividing by $1-y^2$.
 
 \emph{(c) The volume bound.} We may assume $v\ge0$. Schwarz symmetrization keeps $\int v$ and $\int v^2$ and does not increase $\int|\nabla v|^2$, so the minimum in
 \eqref{dirres} is smallest for the ball $B$. Let $v$ be the minimizer there and $w=1-v$, which equals $1$ on $\partial B$. The divergence theorem gives

@@ -19,7 +19,7 @@
 P\'olya's inequality bounds the $k$th Dirichlet eigenvalue of a rectangle from below by $4\pi k$ divided by the area. We find, for every $k$, the
 largest multiple of the first eigenvalue that can be added to this bound, and the rectangles for which equality holds. We also find the best constants
 in the corresponding inequalities with the diameter and with the perimeter. For rectangular boxes in $\R^d$ the analogous formula, with one long side and $d-1$ equal short
-sides as extremal shape, holds for every $k$ exactly when $2\le d\le212$. From $d=213$ on it is violated by the cube at $k=d+1$. The proof for $3\le d\le212$ uses a finite computation in rational arithmetic.
+sides as extremal shape, holds for every $k$ exactly when $2\le d\le212$. From $d=213$ on it is violated by the cube at $k=d+1$. The proof for $3\le d\le212$ uses a finite computation in rational arithmetic. The counterexample for $d\ge213$ is proved analytically.
 \end{abstract}
 \maketitle
 
@@ -80,7 +80,11 @@ The same inequality holds for every finite or countable disjoint union of boxes 
 
 \begin{remark}
 A shift by a multiple of $\lambda_1$ is a delicate question for general sets. Among all sets the coefficient cannot exceed the one for $k$ equal balls, in the plane $1-4/j_{0,1}^2=0.308\ldots$.
-Here $j_{0,1}$ is the first positive zero of $J_0$. Connected planar sets need a smaller coefficient. The annulus $1/15<|x|<1$ has a radial eigenvalue in $(9.925,9.926)$, which is $\lambda_1$ since $\lambda_2>11$ by Krahn--Szeg\H o, and a double one below $15.0685$. So $\lambda_3<15.0685$, but $P_3+(1-4/j_{0,1}^2)\lambda_1>12.053+3.060$ (rational arithmetic in \texttt{certify\_annulus.py}).
+Here $j_{0,1}$ is the first positive zero of $J_0$. Even for connected planar sets this coefficient is too large. The annulus $1/15<|x|<1$ has a radial eigenvalue in $(9.925,9.926)$, which is $\lambda_1$ since $\lambda_2>11$ by Krahn--Szeg\H o, and a double one below $15.0685$. So $\lambda_3<15.0685$, but $P_3+(1-4/j_{0,1}^2)\lambda_1>12.053+3.060$ (rational arithmetic in \texttt{certify\_annulus.py}).
+Taking inner radius $3311/50000$ instead gives $\lambda_1>9.910867975$ and
+$\lambda_3<15.063400607$ by the same argument with interval bounds
+(\texttt{check\_boxes\_referee.py}). Hence any coefficient valid for all
+connected planar sets must be smaller than $0.303762273$.
 \end{remark}
 
 \emph{Related work.} Antunes and Freitas \cite{AF} and Gittins and Larson \cite{GL} study boxes of given volume that minimise $\lambda_k$ and show that they converge to the cube. Lemma 2.1 of \cite{GL} is an upper bound for
@@ -254,13 +258,42 @@ Take the cube with $e_i=1$ for all $i$, and $k=d+1$. Then $\lambda_1=d$, $\lambd
 \begin{equation}\label{cube}
  \Bigl(\frac3d+b_{d,d+1}\Bigr)^d<B_d^{\,d}(d+1)^2 .
 \end{equation}
-For $213\le d<700$ the program verifies \eqref{cube} with a rational upper bound for $b_{d,d+1}$. For $d\ge700$ we use $b_{d,d+1}<B_d$ and $B_d>\frac2{\pi\ee}$, which follows from $\Gamma(1+x)>(x/\ee)^x$. The left side of \eqref{cube} is then less than
-$B_d^d\,\ee^{3/B_d}<B_d^d\,\ee^{3\pi\ee/2}$, and $\frac{3\pi\ee}4<6.41<\log701$. This proves Theorem~\ref{box}(ii).\qed
+Here is a proof for the entire range without a dimension sweep.
+Write $b=b_{d,d+1}$, $L=\log(d+1)$, $J=1.42$ and
+$B_0=2(\pi d)^{1/d}/(\pi\ee)$. The standard Stirling bounds give
+$B_0<B_d<B_0\exp(1/(3d^2))$. By \eqref{b},
+\[
+ (d-1)\log(b/B_d)
+ =\log B_d-\log\bigl(1-(1-b)/(d+1)^2\bigr)
+ <\log B_d+\frac1{d(d+2)}<-J .
+\]
+Indeed $\log(\pi d)/d$ decreases and at $d=213$ we have
+$\log(\pi\ee/2)>1.4515$ and $\log(213\pi)<6.51$.
+Thus $d(1-b/B_d)>J$, since $1-\ee^{-x}\ge x-x^2/2$ at
+$x=J/(d-1)$ and $J<2(d-1)/d$.
+Expanding $\exp(2L/d)$ through the cubic term gives
+\[
+ d\bigl(B_d(d+1)^{2/d}-b\bigr)>B_0 F(d),\qquad
+ F(d)=J+2L+\frac{2L^2}{d}+\frac{4L^3}{3d^2}.
+\]
+The product on the right increases for real $d\ge213$. Indeed
+$F<3L$, and
+\[
+ dF'\ge\frac{2d}{d+1}-\frac{2L^2}{d}-\frac{8L^3}{3d^2}>1.6,
+ \qquad
+ -d\,\frac{B_0'}{B_0}F<\frac{3L\log(\pi d)}d<0.5 .
+\]
+The three logarithmic quotients in these bounds decrease by differentiation,
+so the numerical comparisons need only $L(213)<5.37$ and $\log(213\pi)<6.51$.
+At $213$, $L>5.3659$ and $B_0>0.24145$, whence $B_0F>3.0004$.
+These decimals follow from $3.14159<\pi<3.14160$ and the exponential
+series through degree 30 with the tail bounded by twice the first omitted
+term for arguments between zero and seven. This proves \eqref{cube}.\qed
 
 At the transition the margins are small. The difference $\frac3d+b_{d,d+1}-B_d(d+1)^{2/d}$ is about $1.6\cdot10^{-6}$ for $d=212$ and $-6.5\cdot10^{-6}$ for $d=213$.
 
 \section{Verification}
-Two programs are part of the proofs, \texttt{check\_rectangle\_shift.py} and \texttt{certify\_box\_index.py}. They use the Python standard library and exact integers and fractions, with outward rounding of square roots. The cube check uses floating point only to propose a rational separator. Both comparisons are exact. Run both programs with assertions enabled.
+Two programs are part of the proofs, \texttt{check\_rectangle\_shift.py} and \texttt{certify\_box\_index.py}. They use the Python standard library and exact integers and fractions, with outward rounding of square roots. The second program also repeats \eqref{cube} for $213\le d<700$, which the proof above no longer needs. There floating point only proposes a rational separator. All comparisons are exact. Run both programs with assertions enabled.
 As a separate check, a floating-point search over aspect ratios reproduces $c_k$ and its extremal rectangle for all $k\le400$, and minimisation over random boxes in dimensions $2$ to $8$ with $k\le200$ found no violation of \eqref{boxineq}.
 
 \enlargethispage{3\baselineskip}

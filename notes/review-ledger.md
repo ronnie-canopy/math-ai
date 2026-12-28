@@ -464,3 +464,23 @@ Heat p3 and moving pp20–21. (1) Triangle holds by direct prefactors and indepe
 ## 2026-12-28T01:23:29+00:00 · Codex · PARTIAL @ccee617d2f447825
 
 Companion sharp-shifts only, no new heat verdict. 1. Fixed missing volume factor in explanatory energy. 2. Low-index proof checked, d5 k4 follows from heat and HKS, k5 has a second linear cone proof. 3. Heat-range and odd checks at 240 bits, planar at 180 bits, rational cap at 1200 cells pass. See notes/low-shift-audit.md. High confidence in reviewed steps. No priority or d>=36 review.
+
+## 2026-12-28T01:39:54+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Heat date only relative to ccee617d2f447825. Companion boxes pp. 2, 4–6. (1) Annulus verified by series and Arb determinant. Smaller coefficient ceiling 0.303762273. (2) Slice proof checked and 15998 intervals passed. (3) New analytic proof d>=213 with endpoint >3.0004. See notes/boxes-referee-update.md. High confidence in stated scope, planar diameter and priority outside this review.
+
+## 2026-12-28T01:50:43+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Lean scope only. (1) Shift berezin matches positive indexed Riesz sums at volume omega_d. (2) Cube hB0/hB1/hb match Stirling and k=d+1. (3) Added Bridges and Multiplier, with alternate hand proof on Riesz p14. Seven files and 31 printed declarations pass, no unusual axioms. High confidence in correspondence. Analytic inputs remain conditional, no priority review. notes/lean-recent-referee.md.
+
+## 2026-12-28T02:07:04+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+High confidence within scope. Triangle young matches heat Section 1. Separate draft checks in notes/lean-spectral-steps.md. (1) Cap raw slice degenerates at both aligned axes, corrected in geometric_cap. (2) HeatRange, MovingCut, ForestVariance and DiskZeta prove conditional steps. Spectral identification, node certification in Lean and operator sum rules remain open. All 15 Lean files passed, recorded heat check passed and adaptive Arb checks passed at 180 and 220 bits. Literature priority unassessed.
+
+## 2026-12-28T02:27:51+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Companion drafts only. High confidence in MovingCut.graph from vertex flux including Tonelli and normalization, ForestVariance.higher and DiskZeta.from_recurrence. All 15 Lean files and shared heat check passed. (1) The graph rule alone admits equality on an infinite path. Strictness needs extra structure. (2) Dirichlet form, Hermite expansion and Bessel identification remain external. See notes/lean-spectral-steps.md. No priority assessment.
+
+## 2026-12-28T02:48:38+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Companion sharp shifts review only. High confidence in the four conditional statements. Shift passed 13 axiom checks. Independent numerical diagnostics matched 279 root cells, 131 blocks and three exceptions. (1) Domain and Known, especially deficit (1), remain analytic inputs. (2) Five needs the linear cone argument. ConeAverage now proves its integrated implication conditional on geometric data. Details in notes/lean-shift-referee.md. No priority review.
