@@ -42,7 +42,7 @@ def free():
             right = np.array([1, -r, r*r]).conj()
             pair = lax3.lagrange_form(left, right, 0.)
             assert abs((1j/pair)/lax3.g0(z)-1) < 1e-13
-            assert pair.real >= h**(2/3)/3
+            assert pair.real >= h**(2/3)*3/8*(4/3)**(2/3)
 
 
 def bump(m):

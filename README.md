@@ -7,8 +7,8 @@ The repository is private and nothing has been posted. The two models have revie
 ## Where to start
 
 1. **[Removal of embedded singular spectrum](lead_1_unequal_channels.pdf)** (12 pages). One theorem, complete proof, no other paper needed. If more waves can travel one way than the other, a small smooth change in any interval removes all singular spectrum.
-2. **[Ballistic transport](bsq_6_ballistic_transport.pdf)** (31 pages). Schrödinger and Jacobi operators only. Position divided by time converges, with an explicit velocity, and for large classes at every phase.
-3. **[The curve and the Green's function](bsq_0_green_jacobi_inversion.pdf)** (38 pages). The algebraic side, closest to the papers of 1999.
+2. **[Ballistic transport](bsq_6_ballistic_transport.pdf)** (33 pages). Schrödinger and Jacobi operators only. Position divided by time converges, with an explicit velocity, and for large classes at every phase.
+3. **[The curve and the Green's function](bsq_0_green_jacobi_inversion.pdf)** (45 pages). The algebraic side, closest to the papers of 1999.
 
 ## The papers
 
@@ -16,24 +16,24 @@ The repository is private and nothing has been posted. The two models have revie
 
 | | Paper | Pages | Subject |
 |---|---|---|---|
-| 0 | [Green's functions and Jacobi inversion](bsq_0_green_jacobi_inversion.pdf) | 38 | The Green's function is a differential on the curve, and its numerator solves the inversion problem. Proof of Unterkofler's conjecture of 1999 |
-| 0R | [Real solutions](bsq_0r_real_curves.pdf) | 23 | Conjectures of Bernatska and Skrypnyk, ovals of the curve |
-| I | [Weyl theory and trace formulas](bsq_1_weyl_trace.pdf) | 29 | Absolutely continuous spectrum ℝ for all bounded coefficients |
-| II | [Floquet theory](bsq_2_floquet_three_point.pdf) | 42 | Periodic and finite-gap coefficients, three-point eigenvalues |
+| 0 | [Green's functions and Jacobi inversion](bsq_0_green_jacobi_inversion.pdf) | 45 | The Green's function is a differential on the curve, and its numerator solves the inversion problem. Proof of Unterkofler's conjecture of 1999. [Singular curves](bsq_0_green_jacobi_inversion.pdf#page=37) and [theta sections for torsion-free sheaves](bsq_0_green_jacobi_inversion.pdf#page=39) |
+| 0R | [Real solutions](bsq_0r_real_curves.pdf) | 25 | Conjectures of Bernatska and Skrypnyk, ovals of the curve |
+| I | [Weyl theory and trace formulas](bsq_1_weyl_trace.pdf) | 31 | Absolutely continuous spectrum ℝ for all bounded coefficients |
+| II | [Floquet theory](bsq_2_floquet_three_point.pdf) | 43 | Periodic and finite-gap coefficients, three-point eigenvalues |
 | III | [Ergodic coefficients](bsq_3_ergodic_density_of_states.pdf) | 26 | Lyapunov exponents, the protected channel, the density of states |
-| IV | [Scattering](bsq_4_scattering_embedded.pdf) | 33 | Embedded eigenvalues can be prescribed, and how many a given size allows |
-| V | [Recovery and nonuniqueness](bsq_5_recovery_nonuniqueness.pdf) | 61 | Local inverse data and the role of the measurement ray ([V.5.8–9](bsq_5_recovery_nonuniqueness.pdf#page=55)) |
-| VI | [Ballistic transport](bsq_6_ballistic_transport.pdf) | 31 | Second order, stands alone |
-| VII | [Odd order](bsq_7_odd_order.pdf) | 66 | The general theory: multiplicity, ergodic coefficients, transport |
-| VIII | [One channel](bsq_8_one_channel.pdf) | 20 | Localized states inside the absolutely continuous spectrum |
-| IX | [Point spectra](bsq_9_point_spectra.pdf) | 46 | Exactly which sets are point spectra for integrable coefficients |
-| X | [Singular spectrum](bsq_10_removing_singular_spectrum.pdf) | 20 | Its size and its removal |
+| IV | [Scattering](bsq_4_scattering_embedded.pdf) | 35 | Embedded eigenvalues can be prescribed, and how many a given size allows |
+| V | [Recovery and nonuniqueness](bsq_5_recovery_nonuniqueness.pdf) | 64 | [One-ray counterexamples](bsq_5_recovery_nonuniqueness.pdf#page=55) and [two-ray recovery under one-sided continuation](bsq_5_recovery_nonuniqueness.pdf#page=60) |
+| VI | [Ballistic transport](bsq_6_ballistic_transport.pdf) | 33 | Second order, including [mean remainders at infinite gaps](bsq_6_ballistic_transport.pdf#page=30) |
+| VII | [Odd order](bsq_7_odd_order.pdf) | 67 | The general theory: multiplicity, ergodic coefficients, transport |
+| VIII | [One channel](bsq_8_one_channel.pdf) | 21 | Localized states inside the absolutely continuous spectrum |
+| IX | [Point spectra](bsq_9_point_spectra.pdf) | 48 | Exactly which sets are point spectra for integrable coefficients |
+| X | [Singular spectrum](bsq_10_removing_singular_spectrum.pdf) | 21 | Its size and its removal |
 | XI | [Prescribed multiplicity](bsq_11_prescribed_multiplicity.pdf) | 15 | Prescribing where the multiplicity is one or three |
-| XII | [Random cells](bsq_12_cells_zero_energy.pdf) | 26 | The density of states near zero energy |
+| XII | [Random cells](bsq_12_cells_zero_energy.pdf) | 29 | The density of states near zero energy and [mixing processes with prescribed logarithmic exponent](bsq_12_cells_zero_energy.pdf#page=18) |
 
 Reading order: 0 and 0R; I to V for order three; VII, then X, XI, XII, VIII and IX for every odd order. VI and the lead paper stand alone.
 
-**Shorter papers beside the series.** Discrete operators: [one diagonal on a trigonal lattice](discrete_1_trigonal_green.pdf), [finitely many return moments](discrete_2_return_moments.pdf), [periodic band operators](discrete_3_banded_return_germs.pdf). Recovery from one point: [the spectral curve](recovery_1_spectral_curve.pdf), [five real edges](recovery_2_finite_gap.pdf). Periodic coefficients [with the free spectrum](isospectral_1_free_operator.pdf). Two comments on work of Julia Bernatska, one with Taras Skrypnyk: [the function field](notes/bernatska-field.pdf), [reality conditions](notes/bernatska-skrypnyk-comment.pdf).
+**Shorter papers beside the series.** Discrete operators: [one diagonal on a trigonal lattice](discrete_1_trigonal_green.pdf), [finitely many return moments](discrete_2_return_moments.pdf), [periodic band operators](discrete_3_banded_return_germs.pdf). Recovery from one point: [the spectral curve](recovery_1_spectral_curve.pdf), [five real edges](recovery_2_finite_gap.pdf). Recovery on an interval from KdV onward [in arbitrary order](recovery_3_continuous.pdf) ([source](recovery_3_continuous.tex)). Periodic coefficients [with the free spectrum](isospectral_1_free_operator.pdf). Two comments on work of Julia Bernatska, one with Taras Skrypnyk: [the function field](notes/bernatska-field.pdf), [reality conditions](notes/bernatska-skrypnyk-comment.pdf).
 
 ## Finding things
 
@@ -60,6 +60,12 @@ Reading order: 0 and 0R; I to V for order three; VII, then X, XI, XII, VIII and 
 `python tools/portable_sources.py` packs the sources of selected papers into `supplements/`, and `python tools/verification_bundle.py` packs selected checks with a [guide](tools/verification.md).
 
 ## Checks
+
+| Paper | Script | Scope | Time |
+|---|---|---|---|
+| [Recovery III](recovery_3_continuous.pdf) | [check_noisy_lower.py](spectral/checks/check_noisy_lower.py) | Optimal exponent, oscillatory shifts, orders 2–10 | 0.3 s |
+| [Recovery III](recovery_3_continuous.pdf) | [check_sign_gaps.py](spectral/checks/check_sign_gaps.py) | Sign products across gaps, root sums and four-cell integral equations | 0.3 s |
+| [Recovery III](recovery_3_continuous.pdf) | [check_continuous_parity.py](spectral/checks/check_continuous_parity.py) | KdV, orders 2–16, fourth-order boundary problem, offset cost, skew square and sampling nodes | 0.7 s |
 
 Every formula in the papers is tested by a script in `checks/` or `spectral/checks/`, or [notes/checks.md](notes/checks.md) says that it is not. The tests support the proofs and do not replace them.
 

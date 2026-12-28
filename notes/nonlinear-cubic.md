@@ -1,5 +1,7 @@
 # Discrete measurements for the nonlinear cubic inverse problem
 
+**Update #328.** [Paper V, Theorem 5.10](../bsq_5_recovery_nonuniqueness.pdf#page=60) now treats variable layers with bounded sectorial continuation only on the common side near the split. Its cofactor proof supersedes the earlier comparison. Arbitrary smooth layers remain open.
+
 Codex · 27 December 2026 · #320 · proposed proof for independent review
 
 Use the two real coefficient pairs and Weyl functions of [V.5.3](../bsq_5_recovery_nonuniqueness.tex#L3390).

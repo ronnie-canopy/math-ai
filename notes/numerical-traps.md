@@ -465,3 +465,11 @@ In the three-sample test the high spectral blocks beginning at 18 and 55 were in
 ## 27 December 2026 · VII.5.10
 
 Unit multipliers may be distinct while their quotient cancels a spatial Fourier mode. Keep the off-diagonal entries of the mean Gram matrix. In check_odd_phase_velocity.py the weight has a harmonic at the distance between adjacent roots. Replacing the mean by the identity changes the scaled propagator by more than 0.06.
+
+### Recovery III, skew square
+
+The integral over the line of the even multiplier divided by 2π gives the half-line integral divided by π. Its coefficient is beta(3/n,3−3/n)/(nπ). Pair the two signs of the frequency before subtracting the free value and dividing by a small power.
+
+### Recovery III · grid measurements
+
+For separated sign profiles solve for the perturbation of the kernel and subtract those corrections directly. Subtracting order-one free diagonals can destroy the sign signal. In order eight the slower onset of the two-root approximation at h=0.105 required h=0.075 for the 0.002 tolerance. Both grid sizes then passed.

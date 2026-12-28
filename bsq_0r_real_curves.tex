@@ -37,7 +37,8 @@
 We study real algebro-geometric solutions of the Boussinesq equation $3q_{1,tt}+q_{1,xxxx}+2(q_1^2)_{xx}=0$ on the
 trigonal curves $y^3+S(z)y=T(z)$, $3\nmid m=\deg T$, using the sigma-function formulas of a companion paper. Real curves with
 the maximal number $g+1$ of ovals, which we give explicitly for every $m$, yield real bounded quasi-periodic solutions, and
-otherwise real solutions with dense orbits are unbounded. This answers a question of Bernatska and Skrypnyk and proves
+otherwise real solutions with dense orbits are unbounded. In fact a real solution without poles in the real $(x,t)$-plane is bounded,
+and otherwise its poles are relatively dense. This answers a question of Bernatska and Skrypnyk and proves
 their boundedness conjecture for these curves in a suitable homology basis. A computer-assisted proof shows that the
 conjecture fails on their first example for every symplectic basis with purely imaginary $a$-periods. For their counting
 conjecture we obtain $2^{r-1}$ translates in each direction, where $r$ is the number of real ovals, and we characterize
@@ -54,7 +55,9 @@ When does a real algebro-geometric solution of the Boussinesq equation stay boun
 In the sigma-function formula of \cite{Dpaper}, poles can occur where the orbit meets
 the theta divisor. Even an orbit that misses the divisor can approach it arbitrarily
 closely. The relevant set is therefore the closure of the actual orbit
-(Theorem~\ref{thm:thetapeaks}).
+(Theorem~\ref{thm:thetapeaks}). For real solutions the difference disappears if both
+variables run over the real line. An orbit that comes close to the divisor then meets it,
+so a solution without poles is bounded (Theorem~\ref{thm:realorbits}).
 
 For a real curve of genus $g$ with $g+1$ ovals there are real bounded solutions.
 If there are fewer ovals, real solutions with dense orbits are unbounded
@@ -63,7 +66,7 @@ Bernatska and Skrypnyk \cite{BS}, numbered 3 in the preprint and 4 in the journa
 For a maximal curve it holds in a suitable homology basis. On their first example,
 a curve with one oval, it fails for every symplectic basis with purely imaginary
 $a$-periods. The proof for this example uses a computer-assisted certificate.
-Z.~He \cite{He} independently reported another example. The separate counting question
+On their second example it holds in the printed basis. Z.~He \cite{He} independently reported another example. The separate counting question
 in journal Conjecture~3 has answer $2^{r-1}$ translates in each direction for $r$ real
 ovals (Proposition~\ref{prop:count}).
 
@@ -274,11 +277,16 @@ As an application, consider the curve of Matveev and Smirnov \cite{MS}, with the
 \[
 z^4=C(y)=(y-r_1)(y-r_2)(y-r_3),\qquad r_1<r_2<r_3,\quad r_1+r_2+r_3=0,
 \]
-which belongs to the case $m=4$. The real points form one finite oval, over $[r_1,r_2]$, and the oval through $P_\infty$, over $[r_3,\infty)$. So $r=2$, in agreement with the remark in \cite{MS} that the curve is of nondividing type, and $\sigma$ has zeros on both real components. The orbits $\{u(x,t)\}$ are translates of the plane $u_5=0$. They are dense in the components unless all real periods of $du_5$ are multiples of one number. Since $du_5=\pm\tfrac14C^{-3/4}dy$, the two ovals show that this requires
+which belongs to the case $m=4$. The real points form one finite oval, over $[r_1,r_2]$, and the oval through $P_\infty$, over $[r_3,\infty)$. So $r=2$, in agreement with the remark in \cite{MS} that the curve is of nondividing type, and $\sigma$ has zeros on both real components. Moreover \emph{every} real solution on such a curve has a pole at some
+real $(x,t)$. Indeed the orbits $\{u(x,t)\}$ are translates of the plane $u_5=0$. Fix a point $Q$ on the finite oval or
+on the other one and let $P$ run around the finite oval. The classes $u(P+Q+P_\infty)$ are zeros of $\sigma$, on one or the
+other of the two components according to the choice of $Q$. As $du_5=\pm\tfrac14C^{-3/4}dy$, with opposite signs for $z>0$ and $z<0$, each turn of $P$
+changes $u_5$ by
 \[
-\int_{r_1}^{r_2}C^{-3/4}\,dy\ \Big/\int_{r_3}^{\infty}C^{-3/4}\,dy\ \in\ \Q .
+ \pm\frac12\int_{r_1}^{r_2}C(y)^{-3/4}\,dy\ne0 .
 \]
-The ratio is unchanged by $y\mapsto ay+b$ with $a>0$, so it is a real analytic function of $\lambda=(r_2-r_1)/(r_3-r_1)\in(0,1)$, that is, of the cross ratio of the $E_k$. It is not constant: with $r_1=0$ and $r_3=1$, as $\lambda\to0$ the numerator is $\lambda^{-1/2}(\mathrm B(\tfrac14,\tfrac14)+o(1))$, while the denominator tends to $\int_1^\infty y^{-3/2}(y-1)^{-3/4}\,dy=\mathrm B(\tfrac54,\tfrac14)$. So the ratio is rational for at most countably many values of $\lambda$. For all other values the real solutions on this curve are unbounded by Theorem~\ref{thm:class}(iii). The bounded solutions of Theorem~\ref{thm:real} are therefore of a different kind.
+So the lift of this path to $\R^3$ takes every value of $u_5$ and meets the plane of any given phase of its component. The spatial
+zero there has finite order by the proof of Theorem~\ref{thm:thetapeaks}, so $q_1$ has a pole. The bounded solutions of Theorem~\ref{thm:real} are therefore of a different kind.
 
 \subsection*{The conjectures of Bernatska and Skrypnyk}
 Bernatska and Skrypnyk state three conjectures on real curves in Section 6 of the arXiv version of \cite{BS}; we use that numbering (for the journal version see the end of this subsection). The first concerns the choice of periods. The second and third can be decided to a large extent.
@@ -421,7 +429,21 @@ If $\sigma$ has no zeros on $u[K]+\R^g$, the solution of preprint Conjecture 3 i
 The functions $\wp_{ij}$ are periodic, so in the first case $\wp_{11}$ is continuous on the compact set $T_K$. In the second case $\wp_{11}(w+s\mathbf e_1)=s^{-2}+O(1)$ for small real $s\ne0$, and by density the plane passes arbitrarily close to each of these points, where $\wp_{11}$ is continuous.
 \end{proof}
 
-The density holds unless an integer linear form on $\Lambda_\R$ vanishes on the plane, which is a countable set of conditions. For the second curve of \cite{BS}, with $r=2$, a numerical search found no zeros on $u[K]+\R^3$. So, as far as that search goes, preprint Conjecture 3 holds for this curve, and the solution is bounded.
+The density holds unless an integer linear form on $\Lambda_\R$ vanishes on the plane, which is a countable set of conditions.
+
+\emph{The second example.} For the second curve of \cite{BS}, with $r=2$, the period relations printed there
+\cite[journal version, (80)]{BS} say that
+\[
+ 2\re\tau=H=\begin{pmatrix}-1&1&-1\\1&0&-1\\-1&-1&-1\end{pmatrix},\qquad
+ n^THn=-(a+c)^2+2b(a-c),\quad n=(a,b,c)^T .
+\]
+In $\theta(v;\tau)$ the term of $n$ carries the factor $i^{\,n^THn}$. It is $1$ if $a+c$ is even and $\pm i$ otherwise. On $u[K]+\R^3$ the
+argument $v$ is purely imaginary, so the even terms are positive, the odd ones are imaginary, and $\re\theta>0$.
+On $u[K]+i\R^3$ the argument is real. After pairing $n$ with $-n$ the real part of $\theta$ is the sum over the
+even sublattice, which is positive by Poisson summation as in Proposition~\ref{prop:conj}.
+So for this basis both slices are free of zeros, as journal Conjecture 4 asserts, and the solution of preprint Conjecture 3 is bounded.
+It is not a real solution, since $r\le g$. The basis matters. If the argument is shifted by $h/2$ with $h_1\ne h_3$, as happens for other bases, put $n=(1,0,1)^T$ and
+$m=h-\frac12Hn$. Then $m^Tn$ is odd, and theta vanishes at the odd half-period $\frac12(m+\tau n)=\frac12h+\frac i2\operatorname{Im}\tau\,n$, on the first slice.
 
 \emph{The journal version.} In the published version of \cite{BS}, Section VI states four conjectures. Preprint Conjecture 3 is Conjecture 4 there, in a stronger form: for $\varpi=u[K]$ neither $\varpi+\R^g$ nor $\varpi+i\R^g$ contains a singular point of $\wp_{ij}$ or $\wp_{ijk}$. The counterexample above contradicts it, since at the zeros of $\theta$ found there $\wp_{11}$ is singular, as shown above. Its Conjecture 2 no longer says that the functions have poles on these subspaces; the statement on singular half-periods is now part of its Conjecture 1. The first example and all its printed numbers are the same in both versions.
 
@@ -606,6 +628,67 @@ union bound on unit intervals at height $2^{2j}j^{2+\epsilon}$.
 The probabilities are $O(j^{-1-\epsilon/2})$, so Borel--Cantelli,
 monotonicity and a countable sequence of $\epsilon$ give the growth bound.
 \end{proof}
+
+For real solutions and both variables together there is a sharper
+alternative. An orbit cannot come close to theta without meeting it.
+
+\begin{theorem}\label{thm:realorbits}
+Let the curve and the phase be real, and consider $q_1$ on the whole real $(x,t)$-plane, $t=t_2$. If $q_1$ has no pole there, it is
+bounded, and the closure of the orbit misses the theta divisor. Otherwise the poles are relatively dense: for some $R$ every
+disc of radius $R$ in the plane contains one.
+\end{theorem}
+
+The mechanism is visible at a double zero. If $\sigma=\sigma_x=0$, the bilinear form of \eqref{eq:bsq} gives
+$\sigma_t^2=\sigma_{xx}^2$. So either $\sigma_x$ or $\sigma_t$ is nonzero, and a small real perturbation still has a zero nearby.
+The proof treats all orders at once by an integrated form of the equation.
+
+\begin{proof}
+\emph{Claim.} Let $w$ be a zero of $\sigma$ on a component of real phases, and $N$ a neighborhood of $(0,0)$ in $\R^2$. Then for every real phase $w'$
+close to $w$, $\sigma(w'+xU_1+tU_2)$ has a zero in $N$.
+
+Suppose that this fails for phases $w_j\to w$. In local lifts put $L_j=\log|\sigma(w_j+xU_1+tU_2)|$ and $q_j=3e_2+3L_{j,xx}$, which is the
+real solution $q_1$. By \eqref{eq:bsq},
+\[
+ \partial_x^2\bigl(9L_{j,tt}+q_{j,xx}+2q_j^2\bigr)=0 .
+\]
+The spatial zero of $\sigma$ at $w$ has finite order $k$ by the proof of Theorem~\ref{thm:thetapeaks}. Choose $a>0$ such that it is the only one for
+$t=0$, $|x|\le a$, and then a short time interval on which $\sigma$ has no zeros near $x=\pm a$, uniformly in $j$. The function in
+parentheses is affine in $x$ and bounded at $x=\pm a$, hence bounded. For $F_j(t)=\int_{-a}^aL_j\,dx$ this gives
+\begin{equation}\label{eq:virial}
+ 9F_j''+2\int_{-a}^aq_j^2\,dx=O(1)
+\end{equation}
+uniformly in $j$. By the Weierstrass preparation theorem $\sigma(w_j+xU_1+tU_2)$ is a unit times a monic polynomial in $x$ with roots
+$z_1,\dots,z_k$ near $0$. Since $\int_{-a}^a\log|x-z|\,dx=\pi|\operatorname{Im}z|+\re h(z)$ with $h$ holomorphic near $0$, we have
+$F_j=A_j+\pi\sum_l|\operatorname{Im}z_l|$ with $A_j$ smooth, uniformly in $j$. The $F_j$ are therefore uniformly bounded, and they converge to the
+corresponding function $F$ of $w$. By \eqref{eq:virial} $F_j''\le C$. So $F_j-\frac12Ct^2$ is concave, the $F_j$ are uniformly
+Lipschitz on a smaller interval, and so is $F$. Integrating \eqref{eq:virial} against a cutoff in $t$ bounds $\iint q_j^2$, and by Fatou's
+lemma the field $q$ of $w$ is square integrable near $(0,0)$.
+
+At $w$ all roots vanish at $t=0$, so $\sum_l|\operatorname{Im}z_l|=O(|t|)$. The real part of $\sum_lz_l^2$ is real analytic in $t$ and vanishes at $0$, so
+$\sum_l(\re z_l)^2=O(|t|)$ and $|z_l|\le C_0\sqrt{|t|}$. For $t>0$ and $A\sqrt t\le x\le2A\sqrt t$ with $A$ large,
+\[
+ q=-3\sum_l\re(x-z_l)^{-2}+O(1)\le-\frac ct .
+\]
+The square integral of $q$ over this region dominates $\int_0t^{-2}\sqrt t\,dt=\infty$, a contradiction. This proves the claim.
+
+If the closure $K$ of the orbit misses theta, $q_1$ is bounded by Theorem~\ref{thm:thetapeaks}(i). Otherwise let $w\in K$ be a theta point. The flow on
+the compact set $K$, a translate of a subtorus, is minimal. So the times at which the orbit is in the neighborhood of $w$ from the claim
+are relatively dense, and near each of them there is a zero of $\sigma$, hence a pole of $q_1$.
+\end{proof}
+
+In particular the dense orbits of Theorem~\ref{thm:class}(iii) have poles. Reality is needed, as the next example shows. So are both variables: near a
+double zero of the form $x^2+2t$ the spatial lines with $t>0$ come arbitrarily close to theta and miss it.
+
+% Status, 28 December 2026. Codex (issue 336) found the proof of Theorem
+% realorbits, the sign argument for the second example and the oval argument
+% for the curve of Matveev and Smirnov. Claude checked and inserted them, and
+% added the bilinear remark. check_real_theta_review.py (Codex): signs in the
+% equation, all eight shifts of (80). check_real_two_time.py (Claude): Schur
+% functions of all 3-cores up to size 16 solve the equation and keep a real
+% zero under small real perturbations. Neither script proves the limits. (80)
+% is read off numerically in the source, but H is integral. Priority not checked.
+% If the phase in He's example is real, Theorem realorbits forces poles in the
+% real plane. The record was removed, so this could not be compared.
 
 \emph{A pole-free line with quadratic growth.}
 In the complex elliptic example of \cite[Section~\ref{P0-sec:four}]{Dpaper} take the lattice

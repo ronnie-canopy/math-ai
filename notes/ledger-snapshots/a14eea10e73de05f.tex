@@ -1,0 +1,175 @@
+% bsq_2_floquet_three_point.tex Theorem 5.3 thm:threepointasym
+Let $q_1$ and $p$ be real, smooth and of period $1$. There is $n_0$ such that for $|n|\ge n_0$ and every $x$:
+\begin{enumerate}
+\item[(i)] $U_n$ contains exactly one point $\mu_n(x)$ of $\mathcal Z(x)$, and it is a simple zero of $\mathfrak D(\cdot,x)$.
+The points of $\mathcal Z(x)$ in $|\lambda|>R_{n_0-1}$ are the $\mu_n(x)$, $|n|\ge n_0$.
+\item[(ii)] For each fixed $J\ge1$ and $|n|$ sufficiently large depending on $J$, the equation $\Gamma_J(\zeta)=t_n$ has exactly one solution $\zeta_{n,J}$ with
+$|\zeta-t_n|<1$, and $\mu_n(x)=i\zeta_{n,J}^3+O(|n|^{1-J})$, uniformly in $x$. So $\mu_n(x)-\mu_n(y)=O(|n|^{-K})$ for
+every $K$: the expansion of $\mu_n(x)$ does not depend on $x$. Explicitly, $-i\mu_n$ has the asymptotic expansion
+\begin{multline*}
+t_n^3+3\langle b_1\rangle t_n-3\langle b_2\rangle+3\bigl(\langle b_1\rangle\langle b_2\rangle+\langle b_4\rangle\bigr)t_n^{-2}
++\bigl(\langle b_1\rangle^3-3\langle b_2\rangle^2-3\langle b_5\rangle\bigr)t_n^{-3}\\
+-9\langle b_1\rangle\bigl(\langle b_1\rangle\langle b_2\rangle+\langle b_4\rangle\bigr)t_n^{-4}+\cdots,
+\end{multline*}
+with no term in $t_n^{-1}$, and
+\begin{multline*}
+\mu_n(x)=it_n^3-i\langle q_1\rangle t_n-\langle p\rangle+\frac{\langle q_1p\rangle-\langle q_1\rangle\langle p\rangle}{3t_n^2}\\
+-i\Bigl(\frac{\langle q_1\rangle^3+\langle q_1^3\rangle}{27}-\frac{\langle q_{1,x}^2\rangle}{36}
++\frac{\langle p^2\rangle-\langle p\rangle^2}3\Bigr)t_n^{-3}+O(t_n^{-4}).
+\end{multline*}
+\item[(iii)] $U_n$ contains exactly two zeros of $\mathcal E_{\mathbf M}$, with multiplicity, and both are
+$\mu_n(x)+O(|n|^{-K})$ for every $K$.
+\item[(iv)] Label the points of $\mathcal Z(x)$ in $|\lambda|<R_{n_0-1}$ in any way as $\mu_n(x)$, $0<|n|<n_0$. Then
+\[
+\mathfrak D(\lambda,x)=\lim_{m\to\infty}\prod_{0<|n|\le m}\frac{\mu_n(x)-\lambda}{t_{|n|}^3}
+=\mathfrak D_0(\lambda)\prod_{n\ne0}\frac{\mu_n(x)-\lambda}{\mu^0_n-\lambda},
+\]
+locally uniformly in $\lambda$, the second product converging absolutely away from the free zeros and the full expression
+extended through them by cancellation, where $\mathfrak D_0$ is $\mathfrak D$ for
+$q_1=p=0$:
+\[
+\mathfrak D_0(\lambda)=\prod_{n\ge1}\Bigl(1+\frac{\lambda^2}{t_n^6}\Bigr)=\prod_{1\le j<k\le3}\frac{\sinh s_{jk}}{s_{jk}},
+\qquad s_{jk}=\tfrac12(\omega^{k-1}-\omega^{j-1})\zeta .
+\]
+\item[(v)] With the zeros $\varepsilon_l$ of $\mathcal E_{\mathbf M}$ and $\nu_j(x)$ of $\mathcal N(\cdot,x)$, with
+multiplicity, locally uniformly in $\lambda$ (for the quotient, off the discriminant zeros with
+common factors cancelled at removable singularities),
+\[
+\mathcal E_{\mathbf M}(\lambda)=27\lim_{m\to\infty}\frac{\prod_{|\varepsilon_l|<R_m}(\varepsilon_l-\lambda)}{\prod_{n=1}^mt_n^{12}},
+\qquad
+e_3(\lambda,x)=\frac i{27}\lim_{m\to\infty}\frac{\prod_{|\nu_j(x)|<R_m}(\nu_j(x)-\lambda)}{\prod_{|\varepsilon_l|<R_m}(\varepsilon_l-\lambda)},
+\]
+where $e_3=\prod_k\mathcal G(P_k,x)$ is the product of the three sheets of Proposition~\ref{prop:persheets}. For
+$q_1=p=0$, $\mathcal E_{\mathbf M}=27\lambda^2\mathfrak D_0(\lambda)^2$.
+\end{enumerate}
+
+Fix $N\ge1$. \emph{A basis on $[x,x+2]$.} The construction in the proof of Lemma~\ref{lem:threepoint}(iii), on
+$[x,x+2]$ in place of $[x,x+1]$ (with $a_j=x+2$ in place of $x+1$), gives for every large $\zeta$, with no condition on
+$\arg\zeta$, solutions $Y_1,Y_2,Y_3$ of $Hu=\lambda u$ whose jets are $DVT_N(s)v_k(s)$, with
+$v_k(s)=\exp\bigl(\int_x^s(\omega^{k-1}\zeta+(\Lambda_N)_{kk})\bigr)(e_k+O(\zeta^{-N}))$ uniformly on $[x,x+2]$. Since
+$T_N$ and $\Lambda_N$ have period one, $Y_k(x+j)=(\rho^0_k)^j\,[VT_N(x)]_{1k}(1+\eta_{jk})$ for $j=0,1,2$, with
+$\rho^0_k=\exp\bigl(\omega^{k-1}\zeta+\langle(\Lambda_N)_{kk}\rangle\bigr)$ and $\eta_{jk}=O(\zeta^{-N})$, because
+$[VT_N]_{1k}=1+O(\zeta^{-1})$. For any basis with jets $U$ at $x$, the matrix $(Y_k(x+j))_{j,k}$ is
+$(e_1^T\mathbf M_x^j)_j\,U$, and the determinant of the rows $e_1^T$, $e_1^T\mathbf M_x$, $e_1^T\mathbf M_x^2$ is
+$\mathfrak D(\lambda,x)$. Here $\det U=\det(DVT_N(x))(1+O(\zeta^{-N}))=v_0\zeta^3(1+O(\zeta^{-1}))$, so
+\begin{equation}\label{eq:threepointdet}
+\mathfrak D(\lambda,x)=\frac{\det\bigl((\rho^0_k)^j(1+\eta_{jk})\bigr)_{j,k}}{v_0\zeta^3}\,\bigl(1+O(\zeta^{-1})\bigr).
+\end{equation}
+For $q_1=p=0$ there are no errors, and $\mathfrak D_0(\lambda)=\operatorname{Vand}(e^{\zeta},e^{\omega\zeta},e^{\omega^2\zeta})/(v_0\zeta^3)$.
+
+\emph{The exponents.} The first entry of the $k$-th column of the formal solution $DVT\exp\int(\zeta\Omega+\Lambda)$ is
+a formal solution of $L_3y=zy$ whose logarithmic derivative is $\chi_k$ (proof of Theorem~\ref{thm:threepoint}(i)); so
+$\chi_k=\omega^{k-1}\zeta+\Lambda_{kk}+\partial_x\log[VT]_{1k}$, and the last term has mean zero, since
+$\log[VT]_{1k}$ is a formal series with periodic coefficients. Hence
+$\omega^{k-1}\zeta+\langle(\Lambda_N)_{kk}\rangle=g(\omega^{k-1}\zeta)+O(\zeta^{-N})$ with
+$g(\zeta)=\zeta+\sum_{j\le N}\langle b_j\rangle\zeta^{-j}$. For $\zeta$ near $t_n$ the resonant pair is $k=2,3$, and
+$(\omega^2\zeta)^{-j}-(\omega\zeta)^{-j}=(\omega^j-\omega^{2j})\zeta^{-j}$, where $\omega^j-\omega^{2j}$ is $0$, $i\sqrt3$,
+$-i\sqrt3$ for $j\equiv0,1,2$ modulo $3$, and $\omega^2-\omega=-i\sqrt3$; so
+\[
+\vartheta(\zeta):=\log\frac{\rho^0_3}{\rho^0_2}=g(\omega^2\zeta)-g(\omega\zeta)+O(\zeta^{-N})=-i\sqrt3\,\Gamma_N(\zeta)+O(\zeta^{-N}).
+\]
+
+(i) Let $|\zeta-t_n|\le1$. Then $\operatorname{Re}\zeta=t_n+O(1)$, $|\operatorname{Im}\zeta|\le1$, the two multipliers
+$\rho^0_2$, $\rho^0_3$ have comparable moduli, and $|\rho^0_1|$ is larger than both by a factor
+$e^{\frac32|t_n|+O(1)}$ if $n>0$ and smaller by such a factor if $n<0$. Expanding the determinant in
+\eqref{eq:threepointdet}, every term other than those that give the power $2$ to $\rho^0_1$ (if $n>0$), or the power $0$
+(if $n<0$), is exponentially small relative to them, so
+\[
+\mathfrak D(i\zeta^3,x)=c(\zeta)\bigl(e^{\vartheta(\zeta)}-1+O(\zeta^{-N})\bigr),
+\]
+with $c=\tilde c\,(1+O(\zeta^{-1}))$, where $\tilde c=(\rho^0_1)^2\rho^0_2/(v_0\zeta^3)$ if $n>0$ and
+$\tilde c=(\rho^0_2)^2\rho^0_3/(v_0\zeta^3)$ if $n<0$. The factor $1+O(\zeta^{-1})$ need not be analytic (the base points of the
+integral equations change with the sign of $\operatorname{Im}\zeta$), so we compare with $\tilde c\,(e^\vartheta-1)$, which is
+analytic and has no zeros other than those of $e^\vartheta-1$: $|\mathfrak D-\tilde c(e^\vartheta-1)|\le|\tilde c|\bigl(C|\zeta|^{-1}|e^\vartheta-1|+C|\zeta|^{-N}\bigr)$.
+Here $\vartheta(\zeta)=-i\sqrt3\zeta+O(\zeta^{-1})=-2\pi in-i\sqrt3(\zeta-t_n)+O(\zeta^{-1})$. On the circle
+$|\zeta-t_n|=1$, $|e^{\vartheta}-1|$ is bounded below, since $|\sqrt3(\zeta-t_n)|=\sqrt3<2\pi$, so the right side of this bound is
+smaller than $|\tilde c(e^\vartheta-1)|$ there for large $|n|$; and $e^\vartheta-1$ has
+exactly one zero in the disc for large $|n|$. By Rouch\'e's theorem $\mathfrak D(i\zeta^3,x)$ has exactly one zero
+$\zeta_*$ in the disc, and it is simple. The map $\zeta\mapsto i\zeta^3$ is injective on the disc with nonzero
+derivative, so $U_n$ contains exactly one point of $\mathcal Z(x)$, a simple zero. For $m\ge m_0+1$ the discs $U_m$ and
+$U_{-m}$ lie in the annulus $R_{m-1}<|\lambda|<R_m$, since $\frac12t_1>1$; by Theorem~\ref{thm:threepoint}(ii) the
+annulus contains exactly two points of $\mathcal Z(x)$, so these are $\mu_m(x)$ and $\mu_{-m}(x)$.
+
+(ii) At $\zeta_*$, $e^{\vartheta}=1+O(\zeta^{-N})$, and $\vartheta(\zeta_*)$ lies within $\sqrt3+o(1)$ of $-2\pi in$;
+so $\vartheta(\zeta_*)=-2\pi in+O(\zeta^{-N})$, that is, $\Gamma_N(\zeta_*)=t_n+O(\zeta^{-N})$. Fix $J$ and take $N>J$.
+On the boundary of the disc, $|\Gamma_J(\zeta)-\zeta|=O_J(|n|^{-1})<1$ for large $|n|$.
+Rouch\'e's theorem applied to $\Gamma_J-t_n$ and $\zeta-t_n$ gives a unique root $\zeta_{n,J}$ of the former inside.
+On the segment from $\zeta_{n,J}$ to $\zeta_*$, $\Gamma_J'=1+O_J(|n|^{-2})$. Integration gives
+\[
+ (1-O_J(|n|^{-2}))|\zeta_*-\zeta_{n,J}|
+ \le |\Gamma_J(\zeta_*)-t_n|=O_J(|n|^{-J-1}),
+\]
+where the last estimate follows by truncating $\Gamma_N$. Factoring the difference of cubes gives the asserted error.
+For the expansion in powers of $t_n$ put $\Pi(u)=u\,\Gamma(1/u)=1-\langle b_1\rangle u^2+\langle b_2\rangle u^3-\langle b_4\rangle u^5+\langle b_5\rangle u^6+\cdots$. If $\zeta(T)$ is the inverse series of $\Gamma$, then for $m\ne0$
+\[
+ [T^m]\,\zeta(T)^3=\frac3m\,[u^{3-m}]\,\Pi(u)^{-m},\qquad [T^0]\,\zeta(T)^3=-3\,[u^3]\log\Pi(u),
+\]
+by taking the residue of $T^{-m-1}\zeta^3dT$ and changing the variable to $\zeta$. The term in $T^{-1}$ is absent because $\Pi$ has no term in $u^4$.
+For the explicit form, $\langle b_1\rangle=-\frac13\langle q_1\rangle$, $\langle b_2\rangle=-\frac i3\langle p\rangle$,
+and modulo derivatives of differential polynomials
+\[
+b_4\equiv-\tfrac i9\,q_1p,\qquad b_5\equiv\tfrac19p^2+\tfrac1{81}q_1^3-\tfrac1{108}q_{1,x}^2 .
+\]
+These are, as they should be, the coefficients of the expansion of the Floquet exponent $w$ in
+Proposition~\ref{prop:avg}(iv).
+
+(iii) Use the same construction on $[x,x+1]$. As in the proof of Lemma~\ref{lem:threepoint}(iii) the monodromy is similar
+to $A=(1+F)P$ with $P=\operatorname{diag}(\rho^0_k)$ and $F=O(\zeta^{-N})$, and the separated multiplier is
+$\rho_1=\rho^0_1(1+O(\zeta^{-N}))$, analytic in $\zeta$. The other two are the solutions $\rho$ with
+$1/8<|\rho/\rho^0_2|<8$ of $\det(S(\rho)-\rho)=0$, where
+$S(\rho)=A_{BB}+A_{B1}(\rho-A_{11})^{-1}A_{1B}$, $B=\{2,3\}$. Indeed, set
+$t=\rho/\rho^0_2$ and $a=\rho^0_3/\rho^0_2=e^\vartheta$. Since $|\operatorname{Im}\zeta|\le1$,
+$e^{-\sqrt3+O(1/|n|)}\le |a|\le e^{\sqrt3+O(1/|n|)}$, so $1/7<|a|<7$ for large $|n|$.
+The pole $A_{11}/\rho^0_2$ lies outside the closed annulus for either sign of $n$. There the correction
+$F_{j1}\rho^0_1(\rho-A_{11})^{-1}F_{1k}\rho^0_k$ is $O(|\zeta|^{-2N}|\rho^0_2|)$, and
+\[
+ f(t)=\det(S(\rho)/\rho^0_2-t)=(1-t)(a-t)+O(|\zeta|^{-N}).
+\]
+The polynomial is uniformly separated from zero on both boundary circles. By the argument principle
+$f$ has two zeros $t_2,t_3$ in the annulus, counted with multiplicity. For $j=1,2$,
+$t_2^j+t_3^j=1+a^j+O(|\zeta|^{-N})$: integrate $t^j$ against the logarithmic derivative of
+$f/((1-t)(a-t))$ on the oriented boundary, then integrate by parts using the small logarithm there.
+Thus $(t_2-t_3)^2=2(t_2^2+t_3^2)-(t_2+t_3)^2=(1-a)^2+O(|\zeta|^{-N})$, including at collisions. Hence
+\[
+\frac{\mathcal E_{\mathbf M}}{(\rho_1-\rho_2)^2(\rho_1-\rho_3)^2(\rho^0_2)^2}=\Bigl(\frac{\rho_2-\rho_3}{\rho^0_2}\Bigr)^2=(e^{\vartheta}-1)^2+O(\zeta^{-N}),
+\]
+where the left side is analytic in $\zeta$ because $(\rho_1-\rho_2)(\rho_1-\rho_3)$ is the derivative of the
+characteristic polynomial at the simple root $\rho_1$, so the denominator never vanishes. Rouch\'e's theorem on $|\zeta-t_n|=1$
+gives two zeros, and at each $|e^\vartheta-1|=O(\zeta^{-N/2})$; so they are within $O(|n|^{2-N/2})$ of $\mu_n(x)$ in
+$\lambda$, and $N$ is arbitrary.
+
+(iv) The product formula for $\mathfrak D_0$: with $a_k=\omega^{k-1}\zeta$, $\sum_ka_k=0$ gives
+$\operatorname{Vand}(e^{a_k})=\prod_{j<k}2\sinh s_{jk}$ and $v_0\zeta^3=\prod_{j<k}2s_{jk}$. By the product for $\sinh$,
+and since $4s_{jk}^2=(\omega^{k-1}-\omega^{j-1})^2\zeta^2$ runs through $-3\zeta^2$, $-3\omega\zeta^2$, $-3\omega^2\zeta^2$,
+\[
+\prod_{j<k}\Bigl(1+\frac{s_{jk}^2}{\pi^2l^2}\Bigr)=1-\Bigl(\frac{3\zeta^2}{4\pi^2l^2}\Bigr)^3=1+\frac{\lambda^2}{t_l^6},
+\]
+because $\zeta^6=z^2=-\lambda^2$ and $t_l^6=(4\pi^2l^2/3)^3$. Now let $P_m(\lambda)=\prod_{0<|n|\le m}(\mu_n-\lambda)/(\mu^0_n-\lambda)$
+for $m\ge n_0$, and $k_m=\mathfrak D/(\mathfrak D_0P_m)$. In $|\lambda|\le R_m$ the zeros of $\mathfrak D$ and of
+$\mathfrak D_0$ are those of the numerator and the denominator of $P_m$, so $k_m$ is analytic there without zeros, and by
+the maximum principle $|k_m-1|$ is largest on $|\lambda|=R_m$. There, first, $\mathfrak D/\mathfrak D_0=1+O(R_m^{-1/3})$:
+by Lemma~\ref{lem:threepoint}(iii), $|\rho^0_j/\rho^0_k-1|\ge c$, so every term of the determinant in
+\eqref{eq:threepointdet} is $O(|\operatorname{Vand}(\rho^0_k)|)$ and the determinant is
+$\operatorname{Vand}(\rho^0_k)(1+O(\zeta^{-N}))$; and $\operatorname{Vand}(\rho^0_k)/\operatorname{Vand}(e^{\omega^{k-1}\zeta})
+=1+O(\zeta^{-1})$, as in the proof of Theorem~\ref{thm:threepoint}(ii). Second, by (ii), $|\mu_n-\mu^0_n|=O(|n|)$, while
+$|\mu^0_n-\lambda|\ge R_m-t_{|n|}^3\ge c\,m^2(m+\frac12-|n|)$, so
+\[
+|\log P_m(\lambda)|\le C\sum_{0<|n|\le m}\frac{|n|}{m^2(m+\frac12-|n|)}+O(R_m^{-1})=O\Bigl(\frac{\log m}m\Bigr).
+\]
+So $k_m\to1$ uniformly on compact sets. The product $\prod_n(\mu_n-\lambda)/(\mu^0_n-\lambda)$ converges absolutely
+because $\sum|\mu_n-\mu^0_n|/|n|^3<\infty$, and the first form follows from the second because
+$\mathfrak D_0(\lambda)\prod_{0<|n|\le m}(\mu^0_n-\lambda)^{-1}\prod_{n\le m}t_n^6=\prod_{n>m}(1+\lambda^2/t_n^6)\to1$.
+
+(v) For $q_1=p=0$, $\mathcal E_{\mathbf M}=\operatorname{Vand}(e^{\omega^{k-1}\zeta})^2=(v_0\zeta^3\mathfrak D_0)^2
+=27\lambda^2\mathfrak D_0^2$, with the double zeros $0$ and $\mu^0_n$. By Theorem~\ref{thm:threepoint}(ii) and part (iii), for
+$|n|\ge n_0$ the two zeros of $\mathcal E_{\mathbf M}$ in $U_n$ are all its zeros in $R_{|n|-1}<|\lambda|<R_{|n|}$; label
+them $\varepsilon_{n,1},\varepsilon_{n,2}$, and the $4n_0-2$ zeros in $|\lambda|<R_{n_0-1}$ as
+$\varepsilon_{n,1},\varepsilon_{n,2}$, $|n|<n_0$, in any way, with $\mu^0_0=0$. By (ii) and (iii),
+$|\varepsilon_{n,k}-\mu^0_n|=O(|n|)$. On $|\lambda|=R_m$, $\mathcal E_{\mathbf M}/\mathcal E_0=1+O(R_m^{-1/3})$ (proof of
+Theorem~\ref{thm:threepoint}(ii)), and the rest of the proof of (iv) applies to
+$\prod_{|n|\le m,\,k}(\varepsilon_{n,k}-\lambda)/(\mu^0_n-\lambda)$; since
+$\prod_{|n|\le m}(\mu^0_n-\lambda)^2=\lambda^2\prod_{n\le m}(t_n^6+\lambda^2)^2$, the limit is the first formula. By
+Proposition~\ref{prop:persheets} and Lemma~\ref{lem:threepoint}(i),
+$e_3=i\mathcal N/\mathcal E_{\mathbf M}$ and $\mathcal N(\lambda,x)=\mathfrak D(\lambda,x)\overline{\mathfrak D(\bar\lambda,x)}$;
+by (iv), $\overline{\mathfrak D(\bar\lambda,x)}=\lim_m\prod_{|\mu_j|<R_m}(\bar\mu_j-\lambda)/\prod_{n\le m}t_n^6$, and the
+zeros of $\mathcal N(\cdot,x)$ are the $\mu_j(x)$ and the $\bar\mu_j(x)$. Dividing gives the second formula.

@@ -90,7 +90,7 @@ def periodic():
                     assert abs(a[1]-b[1]) <= 3*h**(1/3)
                     assert abs(lax3.lagrange_form(b, a, pot[0](0.))) <= 4*h**(2/3)
                 g = lax3.green_monodromy(energy+1j*h, 0., pot)
-                assert abs(g)*h**(2/3) <= 2/3
+                assert abs(g)*h**(2/3) <= .412
     assert worst < 2e-11
     return worst
 

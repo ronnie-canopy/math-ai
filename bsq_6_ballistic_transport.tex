@@ -156,15 +156,15 @@ Corollary~\ref{cor:continuumhull}(b) covers the whole subcritical region at ever
 quasi-periodic potentials with Diophantine frequencies on the line, strong ballistic transport holds at high energy without a smallness condition.
 
 \medskip
-\noindent\textbf{Rates.} The number of gaps decides whether the averaged current converges like $1/|t|$. With finitely many gaps it does, with a constant that depends only on the band
-edges (Theorems~\ref{thm:finitegapvelocity} and~\ref{thm:finitegapcontinuum}). With infinitely many gaps it does not (Theorems~\ref{thm:rateobstruction} and~\ref{thm:continuumcuts}). The
+\noindent\textbf{Rates.} For reflectionless finite-gap Jacobi matrices and real bounded algebro-geometric finite-gap potentials on the line, the averaged current converges at rate $1/|t|$, with a constant that depends only on the band
+edges (Theorems~\ref{thm:finitegapvelocity} and~\ref{thm:finitegapcontinuum}). Under the pure absolute continuity and gap hypotheses below, infinitely many gaps exclude this rate in norm (Theorems~\ref{thm:rateobstruction} and~\ref{thm:continuumcuts}). The
 reason is an uncertainty principle. Cut the spectrum in its gaps into narrow pieces. A state in a narrow piece is spread over many sites, so the position operator has a large
 block between this piece and the rest of the spectrum. The gap makes the averages of this block under the motion vanish, so the block itself, taken at time zero, stays in the
-remainder. With infinitely many gaps the pieces can be taken as narrow as one likes. For Cantor spectrum the remainder after subtracting the linear motion of $\delta_0$ has unbounded mean square in time on a
+remainder. With infinitely many gaps the pieces can be taken as narrow as one likes. Even the norm of the time average of the remainder diverges. At each phase a dense $G_\delta$ of states has unbounded mean squared remainder along any prescribed sequence of growing windows (Corollary~\ref{cor:meanremainder}). For Cantor spectrum the remainder after subtracting the linear motion of $\delta_0$ has unbounded mean square in time on a
 dense $G_\delta$ set of phases.
 
 \medskip
-\noindent\textbf{Method.} On $Z$ no solution grows or decays exponentially, and all information is in the oscillating Weyl solutions. The proof has three parts:
+\noindent\textbf{Method.} For almost every $E$ in $Z$ and almost every phase no nonzero solution vector grows or decays exponentially, and all information is in the oscillating Weyl solutions. The proof has three parts:
 (i) the means of $|\varphi|^2$ and $\varphi^2$ along the orbit, where $\varphi$ is the Weyl solution at $E+i0$
 normalized by its Wronskian (Section~\ref{sec:weyl}); the second mean is zero (Theorem~\ref{thm:means}), which follows from
 an averaging argument for the solution at $E+i\delta$ over distances $1/\delta$; (ii) the same averaging gives the
@@ -251,7 +251,7 @@ since the left side is $g(n)\bigl(f(n+1)+f(n-1)\bigr)-f(n)\bigl(g(n+1)+g(n-1)\bi
 
 \section{The normalized Weyl solution and its means}\label{sec:weyl}
 
-First restrict to the full-measure set of $E\in Z$ in (K1) and (K3) with $k'(E)=k^{(\rm ac)}(E)$.
+First restrict to the full-measure set of $E\in Z$ in (K1) and (K3) where (K2) holds for almost every phase, with $k'(E)=k^{(\rm ac)}(E)$.
 Let $\mathcal G_0$ consist of pairs $(E,\omega)$ at such energies for which at every $T^n\omega$, $n\in\Z$,
 the limits $m_\pm(E+i0,T^n\omega)$ exist, have positive imaginary part and satisfy (K2).
 At each such energy this condition holds for almost every phase: (K1) and (K2) hold for $\mu$-almost every $\omega$, and
@@ -1257,10 +1257,10 @@ $|S\cap(E-r,E+r)|\ge c_Sr$ for $E\in S$ and $0<r<\operatorname{diam}S$.
 \item[(b)] The almost Mathieu operator $a(n)=1$, $b(n)=2\lambda\cos(2\pi(\theta+n\alpha))$ for every irrational $\alpha$, $|\lambda|<1$ and every $\theta$,
 uniformly in $\theta$ for fixed $\alpha$, $\lambda$ and $f$.
 \item[(c)] $-d^2/dx^2+V$ with $V$ in the class $SY(\mathfrak E)$ of Sodin and Yuditskii: $V$ is reflectionless and the spectrum is a
-homogeneous set $\mathfrak E$ of finite gap length \cite[Definition~2.3]{GY06}. This includes all bounded finite-gap potentials.
+homogeneous set $\mathfrak E$ of finite gap length \cite[Definition~2.3]{GY06}. This includes all real bounded algebro-geometric finite-gap potentials.
 \item[(d)] $-d^2/dx^2+V(\theta+\alpha x)$ with $\alpha\in\R^d$ Diophantine and $V$ real analytic on $\T^d$ and small,
 depending on $\alpha$ and the width of analyticity, for every $\theta$.
-\item[(e)] The operators in (d) without the smallness of $V$, for every $\theta$, with $E_0$ depending on $V$ and $\alpha$ but not on $\theta$.
+\item[(e)] The operators in (d) without the smallness of $V$, for every $\theta$, with a sufficiently large threshold $E_0=E_0(V,\alpha,\theta)$.
 \end{enumerate}
 \end{corollary}
 
@@ -1268,7 +1268,7 @@ For (d) Zhao \cite[Theorem~1]{Zh17} proved that $\|XU_tf\|/t$ stays between two 
 its limit $\|\mathcal V_\omega f\|$ and the strong limit of the position operator.
 
 \begin{proof}
-In each case we give a family as in Theorem~\ref{thm:hulltransport} with purely absolutely continuous spectrum at every phase, in (e) in $(E_0,\infty)$.
+We use Theorem~\ref{thm:hulltransport} at each phase, restricting to high energies in (e).
 
 (a) By the theorem of
 Sodin and Yuditskii \cite{SY97}, as stated in \cite[Theorem~1.3 and the paragraph
@@ -1290,9 +1290,15 @@ uniform norm carries a minimal uniquely ergodic flow, with evaluation at $0$ con
 $W$ in the closure has the spectrum $\mathfrak E$ and is reflectionless, by the argument in (a) for $G(x,x;z)$. Thus $W\in SY(\mathfrak E)$ by \cite[Theorem~2.7]{GY06}, and its spectrum is purely absolutely
 continuous by \cite[Theorem~3.4]{GY06}.
 
-(d), (e) The flow $\theta\mapsto\theta+\alpha x$ on $\T^d$ is minimal and uniquely ergodic. Eliasson \cite{El92} proved that the spectrum is purely
-absolutely continuous if $V$ is small, and in $(E_0,\infty)$ in general. The smallness and $E_0$ depend on
-$V$ through its norm on a complex strip, which is the same for all translates.
+(d) The flow $\theta\mapsto\theta+\alpha x$ on $\T^d$ is minimal and uniquely ergodic.
+On a slightly narrower strip, contour translation bounds the Fourier coefficients by
+$\epsilon e^{-\kappa_0|n|}$ with $\epsilon$ the original strip norm and $0<\kappa_0\le1$ depending only on the width.
+Translations preserve their moduli. Thus \cite[(1.3)--(1.5), Section~6(i)]{BDGL15}
+gives purely absolutely continuous spectrum at every phase for sufficiently small $\epsilon$.
+
+(e) Apply Eliasson's upper-spectrum theorem \cite{El92} to the translated potential
+at the phase in question. The fixed-phase conclusion of Theorem~\ref{thm:hulltransport}(ii)
+only requires that the initial state belong to the absolutely continuous subspace there.
 \end{proof}
 
 Case (b) extends beyond homogeneous spectra. Put
@@ -1323,8 +1329,8 @@ No script tests a mixed strictly ergodic family, infinitely many gaps or the joi
 Read: \cite[p.~1014]{DMY24}, \cite[Theorem~1.4 and Proposition~4.1]{Re11}, \cite{Re07}, Sections~1 to~4 (Theorem~4.1 is proved there by reference to \cite{Re11}),
 \cite[Theorem~1.3]{Yu10}, \cite[Theorem~2.4]{GZ08}, \cite{GY06}, Sections~1 and~2 and the statement of Theorem~3.4, \cite{Zh17}, Section~1 and Proposition~1.
 Not read: \cite{SY97} (used through \cite{Yu10}), \cite{SY95} (through \cite{GY06}), \cite{El92}, of which only the
-abstract and the accounts in \cite{Zh17} and in Oberwolfach Report 17/2012 were read. That the threshold is the same for all translates is
-inferred from the form of the smallness condition quoted there. Searches on 2026-12-25 found no strong limit for quasi-periodic
+abstract and the accounts in \cite{Zh17} and in Oberwolfach Report 17/2012 were read. The threshold in (e) is allowed to vary with phase. For (d) see
+\cite[(1.3)--(1.5), Section~6(i)]{BDGL15}, read for issue 335. Searches on 2026-12-25 found no strong limit for quasi-periodic
 operators in the continuum.
 \end{status}
 
@@ -1655,7 +1661,7 @@ Write
 \[
  Y_\omega(t)=\int_0^t U_s^* A U_s\,ds-t\mathcal V_\omega .
 \]
-This is a bounded operator for each $t$ and equals $U_t^*XU_t-X-t\mathcal V_\omega$
+On the lattice this is a bounded operator for each $t$ and equals $U_t^*XU_t-X-t\mathcal V_\omega$
 on $D(X)$. For the initial state $\delta_0$ it measures the entire error in the
 linear approximation to the Heisenberg position.
 
@@ -1665,6 +1671,7 @@ at every phase, and let $\Sigma$ be the common closed spectrum. If $\Sigma$ has 
 \[
  \lim_{T\to\infty}\frac1T\int_0^T\|Y_\omega(t)\|\,dt=+\infty .
 \]
+For every $B$ the times $t$ with $\|Y_\omega(t)\|\le B$ even have uniform density zero.
 Thus among reflectionless Jacobi matrices with homogeneous spectrum, the averaged
 current has error $O(1/t)$ in operator norm if and only if there are finitely many gaps.
 
@@ -1722,23 +1729,30 @@ then, suppressing phase,
 \begin{equation}\label{eq:cuterror}
  (1-P)Y(t)P=U_t^* C U_t-C,\qquad
  \big\|\langle U_t^* C U_t\rangle_{s,T}\big\|
- \le\frac{2\sqrt2}{T\Delta}\|C\| .
+ \le\frac{2}{T\Delta}\|C\| .
 \end{equation}
-The identity follows since $\mathcal V$ commutes with $P$. Split the complement into
-its upper and lower parts. For an upper block $C_+$ the integral
-$D=\int_0^\infty e^{-sJ_+} C_+ e^{sJ_I}\,ds$ converges in norm by the gap
-and satisfies $J_+D-DJ_I=C_+$, with $J_+,J_I$ the corresponding restrictions.
-Integrate the derivative of $U_t^* D U_t$ after extending the block by zero.
-Since $\|D\|\le\|C_+\|/\Delta$, the averaged upper block has norm at most
-$2\|C_+\|/(T\Delta)$. For a lower block reverse the signs and negate the integral.
-The two ranges are orthogonal, giving \eqref{eq:cuterror}. Thus
+The identity follows since $\mathcal V$ commutes with $P$. Put
+$D=\langle U_t^* C U_t\rangle_{s,T}$, and let $J_o,J_i$ be the restrictions
+to the complement and the piece. Center the smallest closed interval containing
+the piece at $c$ and let its radius be $r$. Then
+$\|J_i-c\|\le r$ and $|J_o-c|\ge r+\Delta$. Thus
+\[
+ \Delta\|D\|\le \|(J_o-c)D-D(J_i-c)\|
+ =\frac1T\|U_{s+T}^*CU_{s+T}-U_s^*CU_s\|\le\frac2T\|C\|,
+\]
+by integration of the derivative. This proves \eqref{eq:cuterror}. Hence
 \[
  \big\langle\|Y(t)\|\big\rangle_{s,T}
- \ge \left(1-\frac{2\sqrt2}{T\Delta}\right)_+\sqrt{b(I)} .
+ \ge \left(1-\frac{2}{T\Delta}\right)_+\sqrt{b(I)} .
 \] With infinitely many gaps there are nonempty pieces of arbitrarily
 small diameter, by taking two distinct gaps arbitrarily close together.
 This proves the first assertion and, with Theorem~\ref{thm:finitegapvelocity},
 the equivalence.
+
+\emph{Density.} Since $\mathcal V$ commutes with $U_t$, we have $Y(t+u)=Y(u)+U_u^*Y(t)U_u$, and hence
+$\|Y(t)-Y(u)\|=\|Y(t-u)\|$. As $\|Y\|$ is unbounded, for each $N$ there are times $t_1,\dots,t_N$ at which it
+increases by more than $2B$ from each to the next. Then $\|Y(t_i-t_j)\|>2B$ for $i\ne j$, so by the triangle inequality the
+translates by $t_i$ of the set of times with $\|Y(t)\|\le B$ are disjoint. This set has upper uniform density at most $1/N$.
 
 \emph{A single initial site after phase averaging.}
 For bounded measurable covariant families put
@@ -1755,12 +1769,10 @@ Schulz-Baldes and Bellissard \cite[Section~2.7, (19)]{SB97}.
 Let $Q$ project onto a nonempty piece of $\Sigma$, possibly all of $\Sigma$.
 Subdivide that piece by further gap cuts with projections $P_i$.
 Take $\Delta>0$ no larger than the separation of any piece $I_i$ from its
-complement in $\Sigma$. In $\|\cdot\|_{2,\tau}$ the bound in \eqref{eq:cuterror}
-holds with $2$ in place of $2\sqrt2$. Indeed
-$\|BCD\|_{2,\tau}\le\|B\|_\infty\|C\|_{2,\tau}\|D\|_\infty$ by traciality,
-where the outer norms are uniform operator bounds. Thus the same integral
-estimate applies using exponentials on the respective spectral blocks,
-and the squared norms of the upper and lower blocks add.
+complement in $\Sigma$. The same proof of \eqref{eq:cuterror} works in $\|\cdot\|_{2,\tau}$.
+Indeed $(J_o-c)^2\ge(r+\Delta)^2$ on the outer space gives
+$\|(J_o-c)D\|_{2,\tau}\ge(r+\Delta)\|D\|_{2,\tau}$, and traciality gives
+$\|D(J_i-c)\|_{2,\tau}\le r\|D\|_{2,\tau}$ and unitary invariance.
 
 Put $c_T=(1-2/(T\Delta))_+$. By traciality
 $\|YQ\|_{2,\tau}^2=\sum_i\|YP_i\|_{2,\tau}^2$. Dropping the part of each
@@ -1859,11 +1871,14 @@ Hence the conjugated Riesz projection is norm differentiable by the resolvent fo
 (by differentiating on that domain) and $C=(1-P)XP$ extends boundedly with $\|C\|=\|[X,P]\|$.
 
 The position identity on $PD(X)$ and commutation of $\mathcal V$ with $P$ give \eqref{eq:cuterror} also here.
-Indeed the upper block integral there still converges by the gap, and testing against vectors in the domain of
-the upper restriction justifies both differentiations in the weak sense. Thus
+The inner restriction $H_i$ is bounded. Testing the integrated derivative
+against vectors in the domain of the outer restriction $H_o$ gives
+$H_oD-DH_i=(U_{s+T}^*CU_{s+T}-U_s^*CU_s)/(iT)$ weakly.
+Since $DH_i$ and the right side are bounded, self-adjointness gives
+$\operatorname{ran}D\subset D(H_o)$, so the centered estimate applies. Thus
 \[
  B\left\langle\|Y(t)\|_{\mathcal D_\omega\to L^2}\right\rangle_{s,T}
- \ge \left(1-\frac{2\sqrt2}{T\Delta}\right)\|C\|.
+ \ge \left(1-\frac{2}{T\Delta}\right)\|C\|.
 \]
 It suffices to make $\|C\|/B$ arbitrarily large uniformly in phase, fixing the cut before taking $T$ large.
 
@@ -1927,6 +1942,61 @@ The proof extends the discrete cut argument to high energies. No divergence at e
 Priority and independent review open.
 \end{status}
 
+\subsection*{The mean remainder for individual states}
+In Theorem~\ref{thm:rateobstruction} put $\mathcal D_\omega=\ell^2(\Z)$,
+and in Theorem~\ref{thm:continuumcuts} keep the stated $H^1$ norm. Put
+\[
+ B_{\omega,s,T}f=\frac1T\int_s^{s+T}Y_\omega(t)f\,dt .
+\]
+
+\begin{corollary}\label{cor:meanremainder}
+Under the infinite-gap hypotheses of either theorem,
+\[
+ \lim_{T\to\infty}\inf_{\omega\in\Omega,\ s\in\R}
+ \|B_{\omega,s,T}\|_{\mathcal D_\omega\to L^2(\Lambda)}=\infty .
+\]
+Fix a phase and any sequences $s_j\in\R$, $T_j>0$ with $T_j\to\infty$.
+For a dense $G_\delta$ of $f$ in $\mathcal D_\omega$,
+\[
+ \limsup_j\|B_{\omega,s_j,T_j}f\|=\infty,\qquad
+ \limsup_j\frac1{T_j}\int_{s_j}^{s_j+T_j}\|Y_\omega(t)f\|^2\,dt=\infty .
+\]
+\end{corollary}
+
+\begin{proof}
+For each fixed cut the range of $P$ lies in $\mathcal D_\omega$ with
+$\|Pf\|_{\mathcal D_\omega}\le b\|f\|$, where $b=1$ on the lattice and
+$b=B$ of the cut on the line. Average the block identity in
+\eqref{eq:cuterror} before taking norms. It gives
+\[
+ b\|B_{\omega,s,T}\|\ge\|(1-P)B_{\omega,s,T}P\|
+ \ge\left(1-\frac{2}{T\Delta}\right)_+\|C\|.
+\]
+The preceding proofs make $\|C\|/b$ arbitrarily large uniformly in phase
+by choosing the cut, then taking $T$ large at that cut.
+
+The state space is complete, since on the line the spectral constraint
+is closed under $H^1$ convergence. Each mean is bounded there by the
+current and velocity bounds. For each integer $n\ge1$ the closed set
+$\{f:\sup_j\|B_{\omega,s_j,T_j}f\|\le n\}$ has empty interior, since
+a ball in it would bound the operator norms by subtraction and scaling.
+Baire's theorem gives the first limsup and Jensen's inequality gives the second.
+\end{proof}
+
+The set of states may depend on the phase and the sequences. This argument
+does not single out $\delta_0$ or give residuality in the graph norm of $X$.
+The site assertion in Theorem~\ref{thm:rateobstruction} uses Cantor spectrum.
+
+\begin{status}
+Proved above, Codex, 28 December 2026, issue 335.
+\texttt{check\_mean\_remainder.py} checks the centered estimate with
+constant 2, both outer blocks and the norm of the mean on a Jacobi box
+and a Dirichlet grid with the discrete $H^1$ norm. Three shifted windows
+per box, quadrature errors below $2\cdot10^{-14}$. Two-level integral exact.
+No infinite-volume or category claim is tested. Direct consequence of
+the cut bounds and uniform boundedness. Novelty not checked.
+\end{status}
+
 \section{Numerical tests}\label{sec:tests}
 No proof in this paper uses a computation. As an independent test, Lemma~\ref{lem:weyl}, Theorem~\ref{thm:means} and
 Theorem~\ref{thm:main} were compared with direct evolution on three examples. The free operator is a closed form. For a potential of period three
@@ -1957,6 +2027,9 @@ Mathieu operator with well approximated frequencies, arXiv:2110.07974v2 (2023).
 
 \bibitem{ALS10} A. Avila, Y. Last and B. Simon, Bulk universality and clock spacing of zeros for ergodic Jacobi matrices
 with absolutely continuous spectrum, Anal. PDE 3 (2010), 81--108.
+
+\bibitem{BDGL15} I. Binder, D. Damanik, M. Goldstein and M. Luki\'c,
+Almost periodicity in time of solutions of the KdV equation, arXiv:1509.07373v1 (2015).
 
 \bibitem{BRS10} J. Breuer, E. Ryckman and B. Simon, Equality of the spectral and dynamical definitions of reflection,
 Comm. Math. Phys. 295 (2010), 531--550; arXiv:0905.3724.

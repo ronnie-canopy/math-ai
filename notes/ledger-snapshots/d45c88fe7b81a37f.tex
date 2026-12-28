@@ -1,0 +1,71 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 3.9 thm:dosinterval
+In the setting of Proposition~\ref{prop:ergodic} let $m_*=\inf\sigma(-3\partial^2-q_1)$, which is almost surely constant, and
+\[
+ J=\mathbb E\bigl[\tfrac34q_{1,x}^2-q_1^3\bigr]+(\mathbb Eq_1)^3 .
+\]
+\begin{enumerate}
+\item[(i)] $J\ge3m_*\operatorname{Var}q_1+\tfrac{611}{1728}\mathbb E q_{1,x}^2$, for $m_*$ of either sign. The constant $3$ is best possible.
+\item[(ii)] If $m_*>0$, the restriction of $\nu$ to any nonempty open interval determines $\nu$, hence $\gamma$ and the numbers
+$\mathbb Eq_1$, $\mathbb Ep$, $\operatorname{Cov}(q_1,p)$ and $9\operatorname{Var}p-J$.
+\item[(iii)] Let $m_*>0$, and suppose that $\nu$ agrees on a nonempty open interval with the density of states of a constant pair $(c,b)$. Then $c<0$,
+$\mathbb Eq_1=c$, $\mathbb Ep=b$, and
+\[
+ \operatorname{Var}p=\tfrac19J\ge\tfrac13m_*\operatorname{Var}q_1+\tfrac{611}{15552}\mathbb E q_{1,x}^2 .
+\]
+In particular $q_1$ is constant if and only if $p$ is constant.
+\item[(iv)] For every $c<0$, $b\in\R$ and $\eta>0$ there are nonconstant real analytic $q_1,p$ of period one with
+$m_*>|c|-\eta$ that have the density of states of the constant pair $(c,b)$ on all of $\R$.
+Among these pairs $\operatorname{Var}p/\operatorname{Var}q_1$ is unbounded.
+\end{enumerate}
+
+(i) Let $m<m_*$. The solution of $-3\psi''-q_1\psi=m\psi$ that is square integrable at $-\infty$ is unique up to a factor and has no zeros.
+Indeed, with value one at a fixed endpoint it minimizes the shifted quadratic form on the left half-line by coercivity on zero-trace variations.
+A zero would give a zero-energy state for the shifted form by extension by zero. Finite left Dirichlet truncations converge by density in the form norm
+and locally in $C^1$ by the equation, giving measurability. Thus $a=\psi'/\psi$ is stationary.
+Comparison in $a_x=-(m+q_1)/3-a^2$ gives $|a|\le((|m|+\|q_1\|_\infty)/3)^{1/2}$, since larger absolute values force blowup in one time direction.
+Differentiation bounds all derivatives. With $b=3a^2+m\ge m$ this equation is
+$-q_1=3a_x+b$. Means of $x$-derivatives of bounded stationary functions vanish. Hence $\mathbb E\,a_xg(a)=0$ for smooth $g$,
+$\mathbb Ea_x^3=-2\,\mathbb E\,aa_xa_{xx}$ and, with $\beta=\mathbb Eb=-\mathbb Eq_1$,
+\[
+ \operatorname{Var}q_1=9\,\mathbb Ea_x^2+\operatorname{Var}b,\qquad
+ J=27\,\mathbb E\bigl[(\tfrac12a_{xx}-aa_x)^2+3a^2a_x^2+ma_x^2\bigr]+\mathbb E(b-\beta)^2(b+2\beta).
+\]
+Put $X=a_{xx}$, $Y=aa_x$, $R=X-5Y$, $\alpha=\mathbb Ea^2$ and $h=\alpha-a^2$. Then $b-\beta=-3h$, $q_{1,x}=-3(X+2Y)$ and
+\[
+ \frac{J-3m\operatorname{Var}q_1}{27}=\mathbb E\Bigl[\frac3{28}(X+2Y)^2+\frac{R^2}7+P\Bigr],\qquad P=h^2(a^2+2\alpha)\ge0 .
+\]
+The first term alone gives the constant $\frac9{28}$. To use the others put $v=a_x$ and $v_\pm=\max(\pm v,0)$, in the same way $h_+$. Integration by parts gives
+\[
+ 2\,\mathbb EY^2=\mathbb E(hv^2+ahR),\qquad \mathbb Ev_+^3=-2\,\mathbb E[XY\mathbf1_{v>0}],\qquad \mathbb Ev_-^3=2\,\mathbb E[XY\mathbf1_{v<0}].
+\]
+Further
+\[
+ hv^2\le4h_+^3-4h_+^2v+\tfrac32v_+^3+\tfrac1{16}v_-^3,\qquad ahR\le\tfrac18R^2+2a^2h^2,\qquad 4h_+^3+2a^2h^2\le2P .
+\]
+The first inequality is clear for $h\le0$. For $h>0$ and $t=|v|/h$ the difference of its sides, divided by $h^3$, is $4+t(t-8)^2/16$ if $v<0$, and $\frac12-\frac32w+2w^2+\frac32tw^2>0$ with $w=t-1$ if $v\ge0$. As $\mathbb E\,h_+^2v=0$, these give
+\[
+ \mathbb E\Bigl[\frac{R^2}7+P\Bigr]\ge\mathbb E\Bigl[\frac9{112}(X-5Y)^2+Y^2+c\,XY\Bigr],\qquad c=\tfrac32\ (v>0),\quad c=-\tfrac1{16}\ (v\le0).
+\]
+Both quadratic forms are at least $\bigl(\frac{611}{5184}-\frac3{28}\bigr)(X+2Y)^2$. This gives (i) with $m$ in place of $m_*$, and we let $m\uparrow m_*$. For $q_1=-1+\varepsilon\cos\kappa x$ with random phase the quotient
+$J/(m_*\operatorname{Var}q_1)$ tends to $3+\frac34\kappa^2$ as $\varepsilon\to0$, so $3$ is best possible.
+
+(ii) By Corollary~\ref{cor:velformdos} $\nu$ has a real analytic density on $\R$, which one interval determines.
+By Proposition~\ref{prop:ergodic}(iv), $\nu$ determines $w$. The expansion of $w$ in Proposition~II.\ref{II-prop:avg}(iv)
+holds with $\mathbb E$ in place of the average over a period, by integrating $w'=-\mathbb EG_H$ with $w-\zeta_+\to0$ at $i\infty$.
+The remainder in Theorem~I.\ref{I-thm:boundary}(iv) is uniform and total derivatives have zero mean.
+Its coefficients give $\mathbb Eq_1$, $\mathbb Ep$, $\mathbb E\,q_1p$ and $9\,\mathbb Ep^2-\mathbb E[\frac34q_{1,x}^2-q_1^3]$.
+
+(iii) The constant pair has the density $\frac1{2\pi}\sum1/|3k^2-c|$, summed over the real $k$ with $k^3-ck-b=E$. For $c=0$ it diverges at $-b$.
+For $c>0$ start on a subinterval avoiding the two critical values. Between them the positive sum diverges at either endpoint.
+Outside them the sole real branch continues analytically through the nearer critical value, where the other two roots meet,
+and its contribution diverges at the farther one. In each case analytic continuation contradicts local boundedness of the density of $\nu$.
+Thus $c<0$ and (ii) applies to both pairs. For the constant pair the last two numbers in (ii) vanish.
+This gives the displayed relation, with (i). If one of the two variances is zero, so is the other.
+
+(iv) Let $t=N\pi$, $N=1,2,\ldots$, $\alpha=((t^2-c)/3)^{1/2}$ and $f=e^{i(i\alpha-t)x}+\varepsilon e^{i(i\alpha+t)x}$, $\varepsilon>0$. For the constant pair, $Hf=\lambda_0f$ with
+$\lambda_0=-b+2i\alpha(\alpha^2+t^2)$, and $f$ is a Floquet solution in $N_+(\lambda_0)$. By
+Theorem~V.\ref{V-thm:transform}(iv) the transformed pair has period one and the multipliers of the constant pair, hence the same $w$ and $\nu$.
+Here $q_1=c+3(\log\tau)_{xx}$ with $\tau=\int_x^\infty|f|^2$, and $e^{2\alpha x}\tau$ is periodic and not constant, so $q_1$ is not constant. As
+$\varepsilon\to0$, $q_1\to c$ uniformly and $m_*\to-c$.
+The period $1/N$ of $q_1$ gives $\mathbb E q_{1,x}^2\ge4\pi^2N^2\operatorname{Var}q_1$ by Fourier expansion.
+Thus (iii) gives a ratio at least $m_*/3+\pi^2N^2/7$, as $\frac{611}{15552}>\frac1{28}$, for sufficiently small $\varepsilon$.

@@ -92,7 +92,8 @@ from its zeros (Propositions~\ref{prop:scat} and~\ref{prop:cs}).
 For integrable coefficients the nonzero real zeros of $D$ still give exactly the nonzero
 eigenvalues. They can accumulate only at zero. The condition
 $\int_\R (|x||q_1|+x^2|p|)\,dx<\infty$ ensures finiteness even at a zero-energy resonance
-(Proposition~\ref{prop:moments}). The possible point spectra under integrability alone
+(Proposition~\ref{prop:moments}). Under slightly stronger moments the total time delay is an absolutely convergent
+integral and counts the eigenvalues, up to a term from zero energy (Proposition~\ref{prop:momentdelay}). The possible point spectra under integrability alone
 are characterized in Theorem~IX.\ref{IX-thm:pointspectrum} of \cite{PartIX}.
 
 The same eigenvalues appear in inverse problems. In \cite{PartV} the soliton on a constant background
@@ -1042,6 +1043,32 @@ Consequently the compensated derivative of $\gamma(\mu)$ has rank at least two. 
 Codex, 26 December 2026. Proposed one-control extension. \texttt{check\_positive\_control.py} checks the brackets and interpolation, pulse convergence, free frequencies and rank 19 at energies 0, 1, 3 using 48 point variations. The example following Proposition~\ref{prop:cs} gives a certified pair. The tests do not establish global reachability or exclusion of every extra eigenvalue. Independent review and priority open.
 \end{status}
 
+The coefficient can even be symmetric. Then the construction needs only half of the line, since reflection produces the other half.
+
+\begin{proposition}\label{prop:evencontrol}
+Let $a>0$ and let $\mathcal S\subset\R\setminus\{0\}$ be finite and symmetric. There is an even function $0\le q_1\in C_c^\infty((-a,a))$ for which $H$ with $p=0$ has exactly the point spectrum $\mathcal S$. For each positive $E\in\mathcal S$ one can also prescribe the eigenfunction $u_E$ at the center: either $u_E(0)=0$, or $u_E'(0)/u_E(0)=iy_E$ with any $y_E\in\R$.
+\end{proposition}
+
+\begin{proof}
+For even $q_1$ and $p=0$ the operator commutes with $u(x)\mapsto\overline{u(-x)}$, which acts on the jets at $0$ by $\mathcal J(z_1,z_2,z_3)=(\bar z_1,-\bar z_2,\bar z_3)$. So if $\ell(\lambda)$ is the line of the jets at $0$ of the solution that decays on the left, $\mathcal J\ell(\lambda)$ belongs to the solution that decays on the right. Hence $\lambda$ is an eigenvalue exactly if $\ell(\lambda)=\mathcal J\ell(\lambda)$. The null lines with this property are spanned by the vectors $(r,is,t)$ with real $r,s,t$ and $2rt=s^2$. They form a smooth curve $\mathcal C$, a conic, in the three-dimensional manifold of all null lines. Its points are $[1,iy,\frac12y^2]$ and $[0,0,1]$, which are the data in the statement.
+
+\emph{The prescribed energies.} Work on $(-a,0)$ and leave free intervals at both ends. By Theorem~\ref{thm:positivecontrol} and the transitivity of $G$ on null lines, a nonnegative $q_1$ takes $\ell(E)$ to the prescribed point of $\mathcal C$ for every positive $E\in\mathcal S$, and at zero energy the line of the constants to $[1,1,\frac12]$. The derivative at this list is onto for variations supported where $q_1>0$. Since $\mathcal J[1,1,\frac12]=[1,-1,\frac12]$ is a different line, there is no bounded solution at zero energy, and $n(0)\ne0$.
+
+\emph{Other eigenvalues.} Let $\mu>0$ be another eigenvalue, $k=\mu^{1/3}$ and $d=-\bar\zeta$ at $\mu$. On the free interval at the left end the decaying solution is $e^{\zeta x}$. Since the coefficient of $e(r)$ in $\mathsf Xe(\zeta)$ is $(r+\zeta)/(3r^2)$, a change $h$ of $q_1$ there moves $\ell(\mu)$ by fixed nonzero multiples of
+\[
+ \int h(x)e^{(\zeta-ik)x}\,dx\in\C,\qquad\int h(x)e^{(\zeta-d)x}\,dx\in\R
+\]
+in the directions of $e(ik)$ and $e(d)$. The moduli of these exponents are $\sqrt3k$. As in the proof of Theorem~\ref{thm:positivecontrol} the three real numbers are therefore independent on the kernel of the derivatives at the prescribed list, and changes at the list can be compensated where $q_1>0$. So $h$ moves $\ell(\mu)$ in all three directions, in particular in the two directions normal to $\mathcal C$.
+
+The energy derivative of $\ell$ at $\mu$ is not tangent to $\mathcal C$. Otherwise $\ell(\lambda)$ and $\mathcal J\ell(\lambda)$ would have representatives that differ by $O((\lambda-\mu)^2)$. The form of the two is a nonzero multiple of $D(\lambda)$, so $D$ would have a double zero, contrary to Proposition~\ref{prop:cs}. Hence for $h$ outside a proper subspace $\ell(\lambda)$ misses $\mathcal C$ for $\lambda$ near $\mu$ and small positive multiples of $h$. As before one $h\ge0$ avoids the subspaces for all such $\mu$. By compactness, the bound at high energy and $n(0)\ne0$ no new eigenvalues appear for small changes. The prescribed ones stay, and $-E$ belongs to $\bar u_E$.
+\end{proof}
+
+The same construction prescribes more of the eigenfunctions. Let $-a<x_1<\dots<x_m<0$, and normalize $u_E$ by $e^{\zeta x}$ near $-a$. For every positive $E\in\mathcal S$ the jets of $u_E$ at the sites $x_i$ can be any nonzero null vectors of the form $B_0$, and the jet at $0$ any nonzero vector $(r,is,t)$ with $r,s,t$ real and $2rt=s^2$. For the proof apply Theorem~\ref{thm:positivecontrol} on each of the intervals between consecutive sites, since $G$ acts transitively also on nonzero null vectors. At zero energy use the first interval only. Then remove the other eigenvalues by a change in the first interval that keeps its transfer matrices at the energies in $\mathcal S$.
+
+\begin{status}
+Codex, 28 December 2026, issues 345 and 346. Claude checked the proof and wrote this version. The script \texttt{check\_even\_control.py} finds nonnegative even bumps with the eigenvalue $1$ and a node at the center, with $y=1$, and with two prescribed energies and different data, and integrates the equation over the whole support: the coefficients of the solutions that do not decay are below $10^{-8}$. Priority open.
+\end{status}
+
 \section{Coefficients that decay}\label{sec:decay}
 Propositions~\ref{prop:scat} and~\ref{prop:cs} use the compact support mainly through the exponential solutions outside
 $[-a,a]$. For integrable coefficients they are replaced by Jost solutions, which come from Volterra equations, as in
@@ -1286,12 +1313,10 @@ below the axis to $4\cdot10^{-13}$ and $2\cdot10^{-6}$. (E) Part (iv) with algeb
 Hamiltonian systems whose coefficients tend to constants with smoothness and integrability conditions, the absence of singular
 continuous spectrum, the absolutely continuous spectrum of the limits, and that eigenvalues accumulate at most at the critical
 values ($0$ here); the proof of their Theorem 2.7 is a short sketch, and whether $H$ fits their system form was not checked.
-Not proved for coefficients that only decay: the expansion (v) and the time
-delay (iv) of Proposition~\ref{prop:scat}, the formulas of Proposition~\ref{prop:cs}(v) (the spectral shift function and
-the count of eigenvalues), and the behavior at $\lambda=0$. Novelty not
+Novelty not
 checked: for Schr\"odinger operators all of this is classical, and for $H$ the scattering theory of Deift, Tomei and
-Trubowitz \cite{DTT} assumes coefficients in Schwartz space (it notes that finitely many derivatives and a finite order of decay suffice). Under exponential decay these gaps are closed by
-Proposition~\ref{prop:expdecay}.
+Trubowitz \cite{DTT} assumes coefficients in Schwartz space (it notes that finitely many derivatives and a finite order of decay suffice). The trace formula, the time delay and, under moments, the other statements are in
+Proposition~\ref{prop:momentdelay}.
 \end{status}
 
 \subsection*{Exponential decay: zero energy, the expansion, and the spectral shift function}
@@ -1364,54 +1389,7 @@ and a polynomial that is not zero is not square integrable near $-\infty$. So $0
 $B(\psi,\psi)=0$, because $\psi$ decays at $-\infty$; at $+\infty$ the relations in the proof of
 Proposition~\ref{prop:decay}(ii) give $B(\psi,\psi)=3\zeta^2D\bar\beta+3\bar\zeta^2\beta\bar D-3k^2|\alpha|^2$.
 
-(ii) Let $\lambda_0\ne0$ with $\operatorname{Im}\lambda_0\ge0$. As in the proof of Proposition~\ref{prop:decay}(ii), but now
-also for non-real $\lambda_0$: for each root $\theta_j$ integrate in \eqref{eq:volterra} (with $\theta_j$, $e_j$ in place of $\zeta$,
-$e_1$) from $+\infty$ the components $l$ with $\operatorname{Re}(\theta_l-\theta_j)(\lambda_0)>-\frac c4$, and from $x_0$ the
-others. On a neighborhood $U$ of $\lambda_0$ on which the real parts of the differences of the roots move by less than
-$\frac c8$, the kernels are at most $e^{c(y-x)/2}$ for $y\ge x$ and $e^{-c(x-y)/8}$ for $y\le x$, so for large $x_0$ the
-equation is a contraction, and it gives solutions $u_{\theta_j}$ with
-$|v_{\theta_j}e^{-\theta_jx}-e(\theta_j)|\le Ce^{-cx/8}$ on $[x_0,\infty)$, analytic in $\lambda\in U$; by Cauchy's estimate the
-same bound holds for the $\lambda$-derivative of $v_{\theta_j}e^{-\theta_jx}-e(\theta_j)$ on a smaller neighborhood. The same holds at
-$-\infty$, where $\psi$ itself is such a solution. Write $\psi=D\,u_\zeta+c_1u_{\omega\zeta}+c_2u_{\omega^2\zeta}$ near $+\infty$, with
-coefficients analytic on $U\cap\{\operatorname{Im}\lambda\ge0\}$ (the coefficient of $u_\zeta$ is $B(\psi,\chi)/(3\zeta^2)$, since
-$B(u_\theta,\chi)=0$ for $\theta\ne\zeta$ as in the proof of Proposition~\ref{prop:decay}(ii)). Now the proof of
-Proposition~\ref{prop:scat}(ii) applies with $u_\theta$ in place of $e^{\theta x}$: the terms that it computes from the
-exponentials change by $O\bigl((1+|x|)e^{-c|x|/8}\bigr)$, and the others tend to zero because
-$\operatorname{Re}(\omega^j-1)\zeta\le-\frac{\sqrt3}2|\zeta|$. This gives
-$B(\dot\psi,\chi)(b)=3\zeta^2D'+D\dot\zeta(3\zeta+3\zeta^2b)+o(1)$ and $B(\dot\psi,\chi)(-b)=D\dot\zeta(3\zeta-3\zeta^2b)+o(1)$, and so
-the formula. The same estimates give $|G_H(x,x,\lambda)-G_0|=\bigl|\frac i{3\zeta^2}\bigl(\psi\bar\chi/D-1\bigr)\bigr|\le Ce^{-c'|x|}$ with some
-$c'>0$, uniformly on $U\cap\{\operatorname{Im}\lambda>0\}$ when $D(\lambda_0)\ne0$. With the continuity of the Green's function up to
-the real axis (Proposition~\ref{prop:decay}(ii)) this gives the absolute convergence and the formula at real
-$\lambda\notin Z\cup\{0\}$. The time delay follows from it as in the proof of Proposition~\ref{prop:scat}(iv), with
-Theorem~I.\ref{I-thm:ac}(v) at $\lambda$ from Proposition~\ref{prop:decay}(ii) and the analyticity of $D$ near $\lambda$ from
-Proposition~\ref{prop:decay}(i).
-
-(iii) Use the proof of Theorem~I.\ref{I-thm:boundary}: for the jets $w=(u,u',u'')^T$ and $w=\Delta VT_Nv$, with $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ (written $D$ there), the equation becomes
-$v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NT_NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are
-differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $\Delta V$ itself;
-so they are $O(e^{-c|x|})$ for $|\zeta|\ge1$. For large $|\zeta|$ the inverse of $T_N=1+O(|\zeta|^{-1})$
-is uniformly bounded, giving $R_N=O(|\zeta|^{-N}e^{-c|x|})$. Shift by $\mu=\frac{\sqrt3}4|\zeta|$ as there, with
-$\Theta=\zeta\Omega-\mu$ and the perturbation $\Lambda_N+R_N=O(|\zeta|^{-1})$. For large
-$|\lambda|$ the projector onto the solutions bounded at $+\infty$ along those bounded at $-\infty$ differs by $\rho=O(|\zeta|^{-2})$ from its free value, the projector on the second and third components. It annihilates the jets of $\psi$, which decays at $-\infty$, so
-$|(v_2,v_3)|\le\rho|v|$ and
-$|v_2|+|v_3|\le2\rho|v_1|$ on $\R$. So $v_1$ has no zeros, and the first row of the equation gives
-\[
-(\log v_1)'=\zeta+(\Lambda_N)_{11}+O\bigl(|\zeta|^{-N}e^{-c|x|}\bigr).
-\]
-As $x\to-\infty$, $e^{-\zeta x}w\to e(\zeta)=\Delta Ve_1$ and $T_N\to1$, so $e^{-\zeta x}v_1\to1$; as $x\to+\infty$,
-$e^{-\zeta x}w\to D\,e(\zeta)$ by (ii), so $e^{-\zeta x}v_1\to D$. Hence $\log D=\int_\R(\Lambda_N)_{11}dx+O(|\zeta|^{-N})$, with the
-branch that tends to zero. Write $(\Lambda_N)_{11}=\sum_j\ell_j\zeta^{-j}$. It remains to see that $\int\ell_j=-A_{j+3}/j$. For
-coefficients of compact support this is the proof of Proposition~\ref{prop:scat}(v). Apply it to $q_1(x)\vartheta(x/R)$,
-$p(x)\vartheta(x/R)$, with a smooth $\vartheta$ of compact support equal to $1$ near $0$: the derivatives of these are
-$O(e^{-c|x|})$ uniformly in $R\ge1$, and $\ell_j$, $a_{j+3}$ are differential polynomials without constant term, so both
-integrals converge to those for $q_1$, $p$ as $R\to\infty$, by dominated convergence.
-
-(iv) The proof of Proposition~\ref{prop:cs}(v) uses: $D$ has no zeros in the upper half plane and is continuous up to
-$\R\setminus(Z\cup\{0\})$ (Proposition~\ref{prop:decay}(i)); $Z$ is finite, by (i); $D$ is analytic near each
-$\lambda_j$ (Proposition~\ref{prop:decay}(i)), with a simple zero (Proposition~\ref{prop:decay}(iv)); $D=c\,\zeta^{m-2}(1+O(\zeta))$ near $0$ with $c\ne0$, by (i);
-$\log D=O(|\lambda|^{-1/3})$ at infinity (Proposition~\ref{prop:decay}(i)); $T=\bar D/D$ (Proposition~\ref{prop:decay}(ii));
-the time delay, by (ii); and, for the expansion of $\xi_K$, the expansion of $\log D$, by (iii). All of these hold, so the
-proof applies.
+(ii)--(iv) These are special cases of Proposition~\ref{prop:momentdelay} below, whose proof does not use the present one.
 \end{proof}
 
 For the decaying soliton (the example after Proposition~\ref{prop:decay}) $q_1$ and $p$ decay like
@@ -1438,7 +1416,7 @@ the circle $|\zeta|=0.3$ reproduces $n$ at three points inside by Cauchy's formu
 $|\zeta|<\frac12$), with $n(0)=2.57\ne0$, so $m=0$; $\xi_K(10^3)=-0.02175$ agrees with its expansion; the changes of $\xi_K$
 on $[-10^3,-10^{-9}]$ and $[10^{-9},10^3]$ with the tails from the expansion give $N=-0.001$, so no eigenvalue; and at
 $\lambda=\pm2\cdot10^3$, $2\cdot10^3i$, $2\cdot10^4$ the remainder of $\log D$ after $\zeta_+^{-5}$, times $|\zeta_+|^6$, is at most
-$0.003$. Open: integrable decay alone (whether $Z$ is finite, $m$, the expansion). Novelty not checked; for
+$0.003$. Novelty not checked; for
 Schr\"odinger operators the counterparts (finitely many eigenvalues and Levinson's theorem under exponential decay) are
 classical. For $H$ itself, finiteness of the eigenvalues under weighted $L^2$ exponential decay of $q_1$, $q_{1,x}$ and $p$ is
 stated by Zolotarev \cite[Section~2.3, Lemma~2.3]{Zo25b} (statement read on 2026-12-19, proof not checked).
@@ -1590,9 +1568,76 @@ symbolically. Here $c=4e^{i\pi/3}$ and $q_1$ has no second absolute moment. Inte
 at $|\zeta|=0.04,0.01,0.0025,0.000625$ gives maximum errors $0.237,0.0846,0.0287,0.00961$ from the limit
 on the two boundary rays and the central ray. This is a finite-tail test, without a certified error
 estimate. For (iii) the script checks the small-arc correction and the one-soliton argument count.
-The phase count does not require differentiation on the real axis. The trace formula, the high-energy
-expansion of $\log D$ and the integrated time-delay formula under these moments remain open here. Novelty not checked; for Schr\"odinger operators the counterparts are
+The phase count does not require differentiation on the real axis. Novelty not checked; for Schr\"odinger operators the counterparts are
 classical.
+\end{status}
+
+The remaining conclusions of Proposition~\ref{prop:expdecay} also need only moments. What has to be shown at zero energy is that the phase of $D$ does not oscillate infinitely often there. For this we follow the normalized threshold data along a ray $\zeta=rz$ and bound their variation in $r$, not only their limits.
+
+\begin{proposition}\label{prop:momentdelay}
+Let $q_1$, $p$ be as in Proposition~\ref{prop:decay}.
+\begin{enumerate}
+\item[(i)] Part (ii) of Proposition~\ref{prop:expdecay} holds, with absolutely convergent integrals, without any further assumption.
+\item[(ii)] If $\int_\R(1+|x|)(|q_1|+|p|)\,dx<\infty$, then for $\operatorname{Im}\lambda>0$ the difference of the resolvents of $H$ and $H_0$ is of trace class, $D$ is the perturbation determinant, and the expansion in Proposition~\ref{prop:expdecay}(iii) holds.
+\item[(iii)] If $\int_\R\bigl((1+|x|)|q_1|+(1+x^2)|p|\bigr)dx<\infty$, then part (v) of Proposition~\ref{prop:cs} holds, with $\lambda_1,\dots,\lambda_N$ the points of $Z$, $m=0$ if $n(0)\ne0$ and $m=2$ if $n(0)=0$. The time delay $\tau(\lambda)=\int_\R\bigl(|\varphi(x,\lambda)|^2-\frac13|\lambda|^{-2/3}\bigr)dx$ belongs to $L^1(\R)$, and
+\[
+ \int_\R\tau(\lambda)\,d\lambda=2\pi\Bigl(\frac{2-m}3-N\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Let $\theta_1=\zeta$, $\theta_2$, $\theta_3$ be the roots, and write
+\[
+ v_\psi=e^{\zeta x}\sum_jw_j\,e(\theta_j),\qquad v_\chi=e^{-\bar\zeta x}\sum_jh_j\,e(-\bar\theta_j).
+\]
+By \eqref{eq:volterra} and its counterpart at $+\infty$, $w$ and $h$ are bounded. For $j\ne1$ the kernel has the factor $e^{(\theta_j-\zeta)(x-y)}$, and $\operatorname{Re}(\zeta-\theta_j)$ has a positive lower bound $\gamma$ near the given energy. So
+\[
+ |w_j|+|h_j|\le C\,e^{-\gamma|\cdot|}*(|q_1|+|p|)\in L^1(\R),\qquad j\ne1 .
+\]
+The entries $w_1$, $h_1$ need not approach their limits at an integrable rate, but they cancel. By the computation before \eqref{eq:Bfree}, $B(\psi,\chi)=3\zeta^2D$ reads
+\[
+ D=\sum_j(\theta_j/\zeta)^2\,w_j\bar h_j ,\qquad\text{while}\qquad \psi\bar\chi=\sum_{j,l}w_j\bar h_l .
+\]
+Thus every product in $\psi\bar\chi-D$ contains a factor with index different from $1$, and $G_H-G_0=\frac i{3\zeta^2D}(\psi\bar\chi-D)$ is integrable, locally uniformly in $\lambda$ where $D\ne0$. Now apply Proposition~\ref{prop:scat}(ii) to the coefficients multiplied by $\vartheta(x/R)$, with $\vartheta$ smooth, of compact support and equal to $1$ near $0$. As $R\to\infty$ the majorants above are uniform, the jets converge by \eqref{eq:volterra}, and $D$ converges uniformly near $\lambda$, also across the real axis, by the construction in Proposition~\ref{prop:decay}(i). So $D'$ converges, and the trace formula follows. The time delay follows as in the proof of Proposition~\ref{prop:scat}(iv).
+
+(ii) \emph{Trace class.} Let $f$ be $q_1$ or $p$, and $b_l=\int_l^{l+1}|f|$. Compare $f$ with its Taylor polynomial of degree $M-1$ on a subinterval of length $h\le1$. This gives on $[l,l+1]$
+\[
+ |f^{(j)}|\le C_M\bigl(b_lh^{-1-j}+\|f^{(M)}\|_\infty h^{M-j}\bigr),\qquad 0\le j<M .
+\]
+For $h=b_l^{1/(M+1)}$, $b_l<1$, the right side is a multiple of $b_l^\rho$, $\rho=\frac{M-j}{M+1}$. If $M>2j+1$ then $\rho>\frac12$, and $\sum(1+|l|)b_l<\infty$ gives $\sum b_l^\rho<\infty$ by H\"older's inequality. So for every derivative of $q_1$ and $p$ the suprema over the intervals $[l,l+1]$ are summable. The operators $(H_0-\lambda)^{-1}$ and $\partial(H_0-\lambda)^{-1}$ map $L^2(\R)$ into $H^2(\R)$, and the embedding $H^2(l,l+1)\to L^2(l,l+1)$ is of trace class with norm independent of $l$. Hence $(H-H_0)(H_0-\lambda)^{-1}$ is of trace class, and it is the limit in trace norm of the operators for the truncated coefficients. The statements for compact support (Proposition~\ref{prop:scat}(vi)) pass to the limit.
+
+\emph{The expansion.} Use the proof of Theorem~I.\ref{I-thm:boundary}. For the jets $(u,u',u'')^T=\Delta VT_Nv$, $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$, the equation becomes $v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NT_NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $\Delta V$ itself. So for large $|\zeta|$, $T_N=1+O(|\zeta|^{-1})$ and $|R_N|\le|\zeta|^{-N}\mu$ with an integrable function $\mu$. By \eqref{eq:volterra}, $e^{-\zeta x}v=e_1+O(|\zeta|^{-1})$ uniformly on $\R$. Thus $v_1$ has no zeros, the quotients $v_2/v_1$, $v_3/v_1$ are bounded, and
+\[
+ (\log v_1)'=\zeta+(\Lambda_N)_{11}+O(|\zeta|^{-N}\mu) .
+\]
+Since $e^{-\zeta x}v_1$ tends to $1$ at $-\infty$ and to $D$ at $+\infty$, $\log D=\int_\R(\Lambda_N)_{11}\,dx+O(|\zeta|^{-N})$. For the truncated coefficients the integrals of the coefficients of $\Lambda_N$ are those in Proposition~\ref{prop:scat}(v), and $\mu$ can be chosen independent of $R$. Let $R\to\infty$.
+
+(iii) The points of $Z$ are finitely many, and $n$ is continuous at $0$ (Proposition~\ref{prop:moments}). So $\log D$ has at most logarithmic singularities on the real axis, and with (i) and (ii) the proof of Proposition~\ref{prop:cs}(v) applies, except that it remains to prove that $\tau$ is integrable. By (i), $\tau=\frac{d}{d\lambda}\arg T=-2\frac d{d\lambda}\arg D$. At a point of $Z$ the pole of $D'/D$ is real on the real axis, so $\tau$ is bounded near it. At infinity $D-1=O(|\lambda|^{-1/3})$ in a sector around each half-axis, so $D'=O(|\lambda|^{-4/3})$ by Cauchy's estimate. It remains to show that $\arg D$ has bounded variation near $0$ on both half-axes.
+
+\emph{Bounded variation of the threshold data.} Let $\zeta=rz$ with $|z|=1$ and $z$ fixed, $0<r\le1$. For functions of $r$ let $\|\cdot\|_{\rm bv}$ be the supremum plus the total variation. It is submultiplicative up to a constant factor. We use $U_\pm$ and $D_r$ from the proof of Proposition~\ref{prop:moments}(ii), and let $(U,v,\theta,\epsilon)$ be $(U_-,v_\psi,\zeta,-1)$ or $(U_+,v_\chi,-\bar\zeta,1)$. We claim that $D_r^{-1}U(0)^{-1}v(0)$ has bounded variation.
+
+First, the columns $e^{-j\tau}V_j$ in the proof of Proposition~\ref{prop:moments}(i) have integrable derivatives with respect to $\log|x|$; there $\tau$ denotes $\log|x|$. Indeed they are bounded, and in the eigenbasis of $\mathsf A_0$ their components satisfy $b'=\ell b+f$ with $\ell\in\mathbb Z$ and $f$ integrable. For $\ell\ne0$ the bounded solution $b$ is integrable itself. So $D_r^{-1}U(\epsilon/r)D_r$ and its inverse have bounded variation in $r$.
+
+Second, consider $D_r^{-1}v(\epsilon/r)$. The factor $e^{\theta\epsilon/r}$ is constant in $r$. For the scaled jet the free eigenvectors $e(\theta_j/r)$ are constant as well, and the perturbation at $y$ is a constant combination of $q_1(y)/r$ and $p(y)/r^2$. On the domain of integration $r|y|\ge1$, so with the indicator of this set its norm $\|\cdot\|_{\rm bv}$ is at most $C(|y||q_1(y)|+y^2|p(y)|)$. The propagators between consecutive points are constants or $e^{-cr|y-y'|}$ with $\operatorname{Re}c>0$, whose norms are bounded uniformly in $y$, $y'$. The same holds for the first one, $e^{-c(r|y|-1)}$ on $r|y|\ge1$. So the term with $l$ integrations in the Volterra series is at most $C^{l+1}K^l/l!$ in this norm, where $K$ is the integral in the hypothesis, and the sum has bounded variation.
+
+Third, let $x=\epsilon t/r$, $0\le t\le1$, and $h=D_r^{-1}U(x)^{-1}v(x)$. The equation for $h$ in the proof of Proposition~\ref{prop:moments}(ii) becomes
+\[
+ \frac{dh}{dt}=\epsilon\Bigl(\frac\theta r\Bigr)^3\bigl(r^2D_r^{-1}U^{-1}e_3\bigr)\bigl(e_1^TUD_r\bigr)h .
+\]
+The row has the entries $r^jU_{1,j+1}(\epsilon t/r)$, $j=0,1,2$, and the column consists of their conjugates up to order and sign, since $U$ preserves $B_0$. For $r\le t$ such an entry is $t^j$ times a normalized entry as in the first step. For $r\ge t$ the argument stays in $[-1,1]$ and is monotone in $r$. So the entries have $\|\cdot\|_{\rm bv}\le C$ uniformly in $t$. By the first two steps $h$ has bounded variation in $r$ at $t=1$, and the iterated integrals from $t=1$ to $t=0$ give the claim.
+
+\emph{Conclusion.} Let $h_\pm$ be the limits of $h$ at $t=0$ for the two cases, and $g=U_+^{-1}U_-$. Then $n=B_0(gD_rh_-,D_rh_+)$ has bounded variation. If $n(0)\ne0$, then $\arg n$ has bounded variation near $r=0$, and so has $\arg D$, since $\zeta^2$ has constant argument on the ray. If $n(0)=0$, then $g$ is upper triangular, and $D_r^{-1}gD_r$ is a polynomial in $r$. Since $B_0(D_ru,D_rv)=r^2B_0(u,v)$,
+\[
+ D=\frac1{3z^2}B_0\bigl(D_r^{-1}gD_r\,h_-,h_+\bigr)
+\]
+has bounded variation, and its limit at $0$ is not zero by Proposition~\ref{prop:moments}(ii). In both cases take $z=e^{\mp i\pi/6}$. These rays are the half-axes $\pm\lambda>0$ with $|\lambda|=r^3$, so $\tau$ is integrable near $0$.
+\end{proof}
+
+The double integral of $|\varphi|^2-\frac13|\lambda|^{-2/3}$ is an iterated integral. We do not claim that it converges absolutely in both variables.
+
+\begin{status}
+Codex, 28 December 2026, issue 347, checked by Claude. It replaces the earlier proof of Proposition~\ref{prop:expdecay}(ii)--(iv), kept in notes/draft-history.md. The script \texttt{check\_moment\_delay.py} uses $q_1=2(1+x^2)^{-2}$ and $p=x(1+x^2)^{-5/2}+\frac12(1+(x-1)^2)^{-2}$. The trace formula holds to relative errors below $5\cdot10^{-8}$ at $\lambda=1$, $-2$ and $1+i$, and the expansion through $\zeta^{-5}$ has the error $3\cdot10^{-9}$ at $|\zeta|=8$. The variation of $\arg D$ over the octaves $2^{-l-1}\le|\zeta|\le2^{-l}$ decreases geometrically, here and for the resonant pair of \texttt{check\_resonant\_moments.py}. The total changes of $\arg D$ are $-0.6663\,\pi$ and $0.0001\,\pi$. The values from (iii) are $-\frac23\pi$ and $0$. The script \texttt{check\_moment\_bv.py} checks the flux identities. Priority open. For Schr\"odinger operators such results under moments are classical.
 \end{status}
 
 \section{The number of eigenvalues, and sum rules}\label{sec:count}
@@ -1890,9 +1935,9 @@ with the constants of motion $A_k=\int_\R a_k\,dx$ of Proposition~\ref{prop:scat
 $a_{3j}=0$ for all $j$, so $A_{3j}=0$.
 
 \begin{proposition}\label{prop:sumrules}
-Let $q_1$ and $p$ be real and smooth with compact support, or as in Proposition~\ref{prop:expdecay}(iii). Let
+Let $q_1$ and $p$ be real and smooth with compact support, or as in Proposition~\ref{prop:momentdelay}(iii). Let
 $\lambda_1,\dots,\lambda_N$ be the eigenvalues of $H$, and let $\log D$ and $\xi_K$ be as in
-Proposition~\ref{prop:cs}(v), or Proposition~\ref{prop:expdecay}(iv).
+Proposition~\ref{prop:cs}(v).
 \begin{enumerate}
 \item[(i)] For every $n\ge1$ the function $\zeta_+(t)^n\log D(t+i0)/t$ is integrable on bounded intervals, and
 \[
@@ -1909,9 +1954,9 @@ For $n=3j$ the right side is zero.
 
 \begin{proof}
 (i) The function $w_n(\lambda)=\zeta_+(\lambda)^n/\lambda$ is analytic in the upper half plane, with
-$|w_n(\lambda)|=|\lambda|^{n/3-1}$. By the proof of Proposition~\ref{prop:cs}(v) (or Proposition~\ref{prop:expdecay}(iv)),
+$|w_n(\lambda)|=|\lambda|^{n/3-1}$. By the proof of Proposition~\ref{prop:cs}(v),
 $\log D$ is analytic in the upper half plane and continuous up to the real axis except at $0$ and the $\lambda_i$, where it
-has at most logarithmic singularities: $D=c\,\zeta^{m-2}(1+O(\zeta))$ near $0$, and $D$ is analytic with a simple zero at
+has at most logarithmic singularities: $D=c\,\zeta^{m-2}(1+o(1))$ near $0$, and $D$ is analytic with a simple zero at
 each $\lambda_i$. So $w_n\log D$ is integrable near these points, since $n\ge1$, and Cauchy's theorem on the half disc
 $\{|\lambda|<R,\ \operatorname{Im}\lambda>0\}$, with small half circles around $0$ and the $\lambda_i$, whose contributions tend
 to zero, gives
@@ -1919,7 +1964,7 @@ to zero, gives
 \int_{-R}^{R}w_n(t)\log D(t+i0)\,dt=-\int_{C_R}w_n\log D\,d\lambda ,
 \]
 where $C_R$ is the half circle $\lambda=Re^{i\theta}$, $0\le\theta\le\pi$. By Proposition~\ref{prop:scat}(v) (or
-Proposition~\ref{prop:expdecay}(iii)), for every $M\ge n+3$, $\log D=-\sum_{m=1}^{M-3}\frac{A_{m+3}}m\zeta_+^{-m}+O(R^{-(M-2)/3})$
+Proposition~\ref{prop:momentdelay}(ii)), for every $M\ge n+3$, $\log D=-\sum_{m=1}^{M-3}\frac{A_{m+3}}m\zeta_+^{-m}+O(R^{-(M-2)/3})$
 uniformly on $C_R$. The remainder contributes $O(R^{(n-M+2)/3})\to0$. On $C_R$, $\zeta_+=R^{1/3}e^{i(\theta-\pi/2)/3}$, so with
 $\gamma=\frac{n-m}3$,
 \[
@@ -1935,8 +1980,7 @@ The terms with $m<n$ give $\Gamma_n(R)$, those with $m>n$ tend to zero, and the 
 \]
 On each interval of $\Sigma'$ the function $\xi_K$ is smooth, and $\xi_K'$ is integrable near the end points: it is bounded
 near each $\lambda_i$ since the pole $1/(t-\lambda_i)$ of $D'/D$ is real on the punctured real interval.
-At zero the factorization $D=c\zeta^{m-2}(1+O(\zeta))$, with analytic last factor in $\zeta$, gives a real term
-$(m-2)/(3t)$ in $D'/D$ and a remainder $O(|t|^{-2/3})$. The function $\xi_K$ jumps by $-1$ at each $\lambda_i$ and by $\frac{2-m}3$ at $0$. For positive $R$ larger than all $|\lambda_i|$, integration by
+Near zero it is integrable by Proposition~\ref{prop:momentdelay}(iii). The function $\xi_K$ jumps by $-1$ at each $\lambda_i$ and by $\frac{2-m}3$ at $0$. For positive $R$ larger than all $|\lambda_i|$, integration by
 parts on each interval gives
 \[
 j\int_{-R}^{R}t^{j-1}\xi_K\,dt=R^j\xi_K(R)-(-R)^j\xi_K(-R)-\int_{-R}^{R}t^j\xi_K'\,dt+\sum_i\lambda_i^j ,
@@ -1979,6 +2023,27 @@ least-squares fit in powers of $R^{-1/3}$ over seven values of $R$ from $10^3$ t
 $\lambda_0^2=64$. Part (C) added on 2026-12-16. References for the comparison: Buslaev and Faddeev \cite{BF60} (trace identities on the
 half-line, short-range potentials), Zakharov and Faddeev \cite{ZF71} (on the line, with $\log|T|$), Killip and Simon \cite{KS03,KS09} (sum rules for Jacobi matrices, and for Schr\"odinger
 operators with $V\in L^2$); their content is as stated in the papers that cite them, and the originals were not read; the literature on sum rules for third-order operators was not searched. Novelty not checked.
+\end{status}
+
+The counterterms in (ii) are powers of $R$ with known exponents. So they can be removed without knowing the constants of motion, by comparing several values of $R$.
+
+\begin{proposition}\label{prop:delayonly}
+In Proposition~\ref{prop:sumrules} the time delay $\tau=-2\pi\xi_K'$ alone determines $N$, the number $m$ and the eigenvalues. Put $s_0=N-\frac{2-m}3$, $s_j=\sum_i\lambda_i^j$ for $j\ge1$, and
+\[
+ I_j(R)=-\frac1{2\pi}\int_{-R}^Rt^j\tau(t)\,dt,\qquad
+ \prod_{\substack{-3K<l<3j\\3\,\nmid\,l}}\frac{z-2^l}{1-2^l}=\sum_bw_bz^b .
+\]
+Then $\sum_bw_bI_j(8^bR)=s_j+O(R^{-K})$ for all $j\ge0$ and $K\ge1$.
+\end{proposition}
+
+\begin{proof}
+Keep the decaying powers in the proof of Proposition~\ref{prop:sumrules}(ii). For $j\ge1$ the arc and the boundary terms are sums of multiples of $R^{(3j-m')/3}$, $m'\ge1$, up to a remainder $O(R^{-K})$, and $A_{m'+3}=0$ if $3\mid m'$. So $I_j(R)=s_j+\sum_lc_lR^{l/3}+O(R^{-K})$ with $-3K<l<3j$, $3\nmid l$. For $j=0$ this holds by integration of $\xi_K'$ and the expansion of $\xi_K(\pm R)$. Replacing $R$ by $8R$ multiplies $R^{l/3}$ by $2^l$, and the polynomial vanishes at $2^l$ and is one at $1$.
+
+The number $m$ is $0$ or $2$. The possible values $N-\frac23$ and $N$ of $s_0$ are all different and at least $\frac13$ apart, so $s_0$ gives $N$ and $m$. The numbers $s_1,\dots,s_N$ determine $\prod_i(1-\lambda_iz)=\exp(-\sum_js_jz^j/j)$ through order $N$.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issues 341 and 345, checked by Claude. The script \texttt{check\_delay\_recovery.py} recovers $N=1$, $m=2$ and the eigenvalue of a decaying soliton to eight digits from its time delay. Priority open.
 \end{status}
 
 \section*{Acknowledgments}

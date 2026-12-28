@@ -122,3 +122,4 @@ For #233 (7) and (15), the abstracts at doi:10.1007/s11854-023-0319-7 and doi:10
 - #314: V. A. Yurko, Differential Equations 25 (1989), 1082–1091, and Chapter 8 of his monograph *Inverse Spectral Problems for Linear Differential Operators and Their Applications* (2000), method of standard models for scalar equations of order n. M. M. Malamud, Dokl. Math. 74 (2006), 528–532. All known only through Yurko's book of 2002, Section 3.4, or search excerpts.
 
 - V.5.8–9, [oblique literature review](oblique-literature.md). Sakhnovich 0708.1112 and Bondarenko 2510.19287 checked at the specified theorems, Andersson 2002 at the dissertation abstract only. The deposited Yurko item remains unread.
+- Paper 0, 11.2: D. Agostini, T. Ö. Çelik and J. B. Little, "Polynomial Analogs of Theta Functions and Rational Solutions of the KP Equation", IMRN 2024, no. 22, 13964–13987, doi:10.1093/imrn/rnae227. Open access, but it needs a browser. Abstract only read.

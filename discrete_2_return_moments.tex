@@ -14,8 +14,9 @@
 For a monic period-three operator with shifts from $-2$ to $1$,
 the first nine return moments generically give two possible diagonal
 Green functions, each realized by twenty operators. The tenth moment
-generically selects one. We give positive examples where the tenth fails
-and the eleventh succeeds. A different experiment has a uniform answer.
+generically selects one. All forty operators can be positive, so that
+eighty walks share nine return derivatives. In other positive examples
+the tenth moment fails and the eleventh succeeds. A different experiment has a uniform answer.
 For a continuous-time walk with positive period-three rates for jumps
 $+1,-1,-2$, nine derivatives through order four at two sites determine
 all transitions between multiples of three. Both the order and the
@@ -58,7 +59,7 @@ symmetric primitive walks with independent identically distributed steps
 and exponential tails. Here the rates depend on the residue class.
 Theorem~\ref{thm:ten} gives the sharp generic count for one return
 series. Propositions~\ref{prop:eleven} and~\ref{prop:fortythree}
-place its uniform cutoff between 11 and 43.
+place its uniform cutoff between 11 and 43 for walks and between 14 and 43 for monic operators.
 Theorem~\ref{thm:stable} treats stability of the two-site experiment.
 \subsection*{Normalization and the Bloch minor}
 First consider a complex monic operator
@@ -358,13 +359,60 @@ by coefficient recurrence. The count of lifts uses the preceding proof.
 No priority claim. Independent proof review requested.
 \end{status}
 
+\subsection*{Eighty walks}
+\begin{proposition}\label{prop:eighty}
+For a nonempty open set of data $(m_1,\dots,m_9)\in\mathbb R^9$ there are two germs, each realized by
+twenty monic operators, and all forty operators have positive off-diagonal entries. The tenth moments
+of the two germs differ. After a common shift the data are the first nine return derivatives of exactly eighty walks.
+\end{proposition}
+
+By Theorem~\ref{thm:ten} no larger number occurs for generic data.
+
+\begin{proof}
+One germ with twenty positive operators is given in \cite[Proposition 4.2]{DG}. We choose its parameters so that
+the second germ is close to the first. In the notation there, $a=z(z-1)$ and $b_0=B$. Write
+$Z=kp(z+\mu-1)$ and $V=dz+e-kB$. The numbers $p,\mu,d,e$ depend only on $k$ and $t_1,\dots,t_6$, and $p=m_2-m_1^2$.
+After subtraction of $B$ from the operator the invariants of Section~2 are
+\[
+ u=\alpha=2B-1,\quad \beta=B(B-1),\quad v=\beta-p,\quad \ell=-p(B+\mu-1),
+\]
+with $k$, $W$ and $d$ unchanged and $e$ replaced by $e+(d-k)B$. Let $Q(x)=J_3-(q/p)J_2-pJ_1$ as in \eqref{eq:quad} for these data. One root is
+$x_0=2B-1$. Substitution in \eqref{eq:aux} gives
+\begin{equation}\label{eq:fold}
+ \tfrac12Q'(x_0)=(2d-k)(\mu-1)^2+kp-2e(2\mu-1)+k(2\mu-1)B .
+\end{equation}
+For $t_1=\dots=t_5=\frac13$, $t_6=\frac{32}{33}$ and $k>0$ one finds
+\[
+ p=\tfrac{783}{32}k,\qquad\mu=\tfrac{48}{29},\qquad d=k+\tfrac{729}8k^2,\qquad e=\tfrac{3645}{32}k^2 .
+\]
+So \eqref{eq:fold} vanishes for exactly one $B$, and for this $B$ the coefficient of $x^2$ in $Q$ is
+$-k(579762245817k+145351712)/52290016\ne0$.
+These properties persist for nearby $t_i$, which we now take distinct. If $B$ is moved slightly from the solution,
+$x_0$ becomes a simple root of $Q$, and the second root is real and close to it. The invariants at both roots are close
+to each other. The sextics have six simple real roots near the $t_i$, and the strict inequalities that make all splits positive hold
+for both. The two germs are different, because they determine $u$.
+
+Now change $m_9$ by a small $\delta$ and keep $m_1,\dots,m_8$. Then $Q$ does not change and $W$ changes by $\delta/3$ at both
+roots. By \eqref{eq:tenth}, whose left side contains $2xm_9$, the predicted $m_{10}$ changes by
+$-3x\delta$. So the two values are different for some small $\delta$. All conditions are open in the
+nine moments. Each positive operator gives two walks by the argument after Proposition~\ref{prop:eleven}, with any
+shift above the two values $\min\rho$.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issue 350. Claude checked the proof symbolically and wrote this version. Codex used a special value of
+$k$; the displayed leading coefficient shows that every $k>0$ works. The script check\_discrete\_positive.py
+computes both groups of twenty operators and compares ten moments from powers of the band matrix, with 80 digits.
+check\_discrete\_review.py has a rational witness with exact brackets. No priority claim.
+\end{status}
+
 \section{A uniform upper bound}
 
 \begin{proposition}\label{prop:fortythree}
 For all monic operators in Section 1, equality of the first 43
 return moments implies equality of the complete return series.
-The same holds for the walks. Thus the least uniform order for each
-class lies between 11 and 43 inclusive.
+The same holds for the walks. The least uniform order lies between 14 and 43
+for monic operators, complex or real, and between 11 and 43 for the walks.
 \end{proposition}
 
 \begin{proof}
@@ -402,7 +450,20 @@ $O(z^{-N-2})$. The four mixed differences are $O(z^{-1})$ each and the
 four small-branch differences are $O(z^{-3/2})$ each. The polynomial is
 therefore $O(z^{54-(N+2)-4-6})=O(z^{42-N})$, impossible for $N\ge43$.
 Equation~\eqref{eq:gauge} carries this over to the walks.
-The lower bound follows from Section~\ref{sec:real}.
+The lower bound for walks follows from Section~\ref{sec:real}.
+
+For the other lower bound let $T=A=1$, $D=d$, $k=2d$ and $W=1$, with $d=2$ or $3$. Here $a=z^2$ and
+$H=4d^2-dz^5+z^6/(2d)$. This polynomial is positive at $0$ and $\infty$ and negative at $z=3$, and $H'=z^4(3z/d-5d)$.
+So it has two real roots and two pairs of conjugate roots, all simple. Split it into real cubics, each with one real root.
+Put a fixed pair with one or the other real root. For at least one choice the sum of the reciprocal roots of this factor is not zero.
+Then both factors have nonconstant remainders modulo $z^2$, because their product is a nonzero constant there. The
+reconstruction in Section~2 gives a real monic operator. In \eqref{eq:bloch} a term of the constant Laurent coefficient with
+$i$ single and $j$ double backward factors has degree $5i+9j$. The terms with $j=0$ cancel since
+$\binom{2i}i=2\binom{2i-1}i$ for $i\ge1$, and
+\[
+ M=1+3t^9+12\,d\,t^{14}+O(t^{15}).
+\]
+So the two operators agree through $m_{13}$ and differ in $m_{14}$.
 \end{proof}
 
 \begin{status}

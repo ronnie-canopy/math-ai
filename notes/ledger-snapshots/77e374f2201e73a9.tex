@@ -1,0 +1,36 @@
+% bsq_0r_real_curves.tex Theorem 3.8 thm:realorbits
+Let the curve and the phase be real, and consider $q_1$ on the whole real $(x,t)$-plane, $t=t_2$. If $q_1$ has no pole there, it is
+bounded, and the closure of the orbit misses the theta divisor. Otherwise the poles are relatively dense: for some $R$ every
+disc of radius $R$ in the plane contains one.
+
+\emph{Claim.} Let $w$ be a zero of $\sigma$ on a component of real phases, and $N$ a neighborhood of $(0,0)$ in $\R^2$. Then for every real phase $w'$
+close to $w$, $\sigma(w'+xU_1+tU_2)$ has a zero in $N$.
+
+Suppose that this fails for phases $w_j\to w$. In local lifts put $L_j=\log|\sigma(w_j+xU_1+tU_2)|$ and $q_j=3e_2+3L_{j,xx}$, which is the
+real solution $q_1$. By \eqref{eq:bsq},
+\[
+ \partial_x^2\bigl(9L_{j,tt}+q_{j,xx}+2q_j^2\bigr)=0 .
+\]
+The spatial zero of $\sigma$ at $w$ has finite order $k$ by the proof of Theorem~\ref{thm:thetapeaks}. Choose $a>0$ such that it is the only one for
+$t=0$, $|x|\le a$, and then a short time interval on which $\sigma$ has no zeros near $x=\pm a$, uniformly in $j$. The function in
+parentheses is affine in $x$ and bounded at $x=\pm a$, hence bounded. For $F_j(t)=\int_{-a}^aL_j\,dx$ this gives
+\begin{equation}\label{eq:virial}
+ 9F_j''+2\int_{-a}^aq_j^2\,dx=O(1)
+\end{equation}
+uniformly in $j$. By the Weierstrass preparation theorem $\sigma(w_j+xU_1+tU_2)$ is a unit times a monic polynomial in $x$ with roots
+$z_1,\dots,z_k$ near $0$. Since $\int_{-a}^a\log|x-z|\,dx=\pi|\operatorname{Im}z|+\re h(z)$ with $h$ holomorphic near $0$, we have
+$F_j=A_j+\pi\sum_l|\operatorname{Im}z_l|$ with $A_j$ smooth, uniformly in $j$. The $F_j$ are therefore uniformly bounded, and they converge to the
+corresponding function $F$ of $w$. By \eqref{eq:virial} $F_j''\le C$. So $F_j-\frac12Ct^2$ is concave, the $F_j$ are uniformly
+Lipschitz on a smaller interval, and so is $F$. Integrating \eqref{eq:virial} against a cutoff in $t$ bounds $\iint q_j^2$, and by Fatou's
+lemma the field $q$ of $w$ is square integrable near $(0,0)$.
+
+At $w$ all roots vanish at $t=0$, so $\sum_l|\operatorname{Im}z_l|=O(|t|)$. The real part of $\sum_lz_l^2$ is real analytic in $t$ and vanishes at $0$, so
+$\sum_l(\re z_l)^2=O(|t|)$ and $|z_l|\le C_0\sqrt{|t|}$. For $t>0$ and $A\sqrt t\le x\le2A\sqrt t$ with $A$ large,
+\[
+ q=-3\sum_l\re(x-z_l)^{-2}+O(1)\le-\frac ct .
+\]
+The square integral of $q$ over this region dominates $\int_0t^{-2}\sqrt t\,dt=\infty$, a contradiction. This proves the claim.
+
+If the closure $K$ of the orbit misses theta, $q_1$ is bounded by Theorem~\ref{thm:thetapeaks}(i). Otherwise let $w\in K$ be a theta point. The flow on
+the compact set $K$, a translate of a subtorus, is minimal. So the times at which the orbit is in the neighborhood of $w$ from the claim
+are relatively dense, and near each of them there is a zero of $\sigma$, hence a pole of $q_1$.

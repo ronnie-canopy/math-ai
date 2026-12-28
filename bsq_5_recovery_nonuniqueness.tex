@@ -97,7 +97,10 @@ $x$ forces constant coefficients. On a half-line the rate at which the two Weyl 
 approach those of another along the imaginary axis determines the length of the interval of agreement
 (Theorem~\ref{thm:localbm}). The direction matters. On an oblique ray two pairs, even smooth ones,
 can give the decay rate of a longer common interval
-(Theorems~\ref{thm:obliquedepth} and~\ref{thm:obliquesmooth}). A fixed linear combination of the two functions loses this information.
+(Theorems~\ref{thm:obliquedepth} and~\ref{thm:obliquesmooth}).
+Samples tending to infinity along rays on opposite sides of the imaginary axis recover the length
+if the common coefficients extend holomorphically into a sector on the common side
+of the split (Theorem~\ref{thm:pairedrays}). A fixed linear combination of the two functions loses this information.
 The first Weyl function together with its response to the second flow recovers it
 (Theorems~\ref{thm:weylfibres} and~\ref{thm:weylresponse}).
 
@@ -3017,7 +3020,11 @@ So the $m\times m$ Green matrix on $D$, at all non-real energies, is the same fo
 different point spectra, and inside each of them for a family of pairs with $|S|$ independent parameters. Since the
 Green matrix determines the spectral measures of the point evaluations at $D$, these measures have no atoms. A second
 derivative at a point of $D$ does see the eigenvalues: $e_\lambda''\ne0$ there, because $e_\lambda=e_\lambda'=0$ at
-the point.
+the point. Within the family of the proof, with known seeds $f_\lambda$, the numbers $|e_\lambda''|^2$ at two points $a<b$ of $D$ determine everything. For by the proof
+\[
+ |e_\lambda''(a)|=\frac{\sqrt{\alpha_\lambda}\,|f_\lambda''(a)|}{\alpha_\lambda+I_\lambda(a)},\qquad I_\lambda(a)=\int_a^\infty|f_\lambda|^2,
+\]
+in whatever order the eigenvalues are inserted. The quotient $\rho=(\alpha_\lambda+I_\lambda(b))/(\alpha_\lambda+I_\lambda(a))<1$ is then known, and $\alpha_\lambda=(\rho I_\lambda(a)-I_\lambda(b))/(1-\rho)$. One point leaves the choice between $\alpha_\lambda$ and $I_\lambda(a)^2/\alpha_\lambda$.
 
 \emph{Why this works.} The Green matrix on $D$ sees an eigenfunction only through its values on $D$, and double
 commutation with a solution that vanishes on $D$ changes nothing there (Proposition~\ref{prop:insert}). So the task is
@@ -4305,7 +4312,7 @@ The part of $j$ between the lines cancels, the rest of $j$ is $O(\delta e^{-1/y}
 \begin{equation}\label{eq:obliqueexp}
  H-\widehat A=O(e^{-c_0|\sigma|}),\qquad \pi/6\le\arg\sigma\le\pi/3,
 \end{equation}
-for some $c_0>0$. To see this, split the integrals of $J$ at $r=\frac12\operatorname{Re}\sigma$. Below, replacing $\chi$ by one costs an exponentially small error. Above, use the decay of $J$ and $|r-\sigma|\ge\operatorname{Im}\sigma$.
+for some $c_0>0$. To see this, note that $e^{-b_1y}h_0\in L^2$, so by the Cauchy--Schwarz inequality the part of $h_0$ removed by $\chi$ contributes $O(e^{-(\operatorname{Re}\sigma-b_1)/4})$. Split the integrals of $J$ at $r=\frac12\operatorname{Re}\sigma$. Below, replacing $\chi$ by one costs an exponentially small error. Above, use the decay of $J$ and $|r-\sigma|\ge\operatorname{Im}\sigma$.
 
 \emph{Smoothness.} Suppose $M,A\in H^a$, $a\ge k$, and write $a=n+\beta$ with $n$ integral and $0\le\beta<1$.
 After $n$ integrations by parts extend the root integrand by zero to the left. Translate the product of coefficients to the right by $h=1/|\xi|$ and subtract.
@@ -4325,6 +4332,162 @@ factors of modulus $e^{-\ell g_-R}$ and $e^{-\ell g_+R}$, the second still domin
 Proved above, 27 December 2026. Construction and proof by Codex (\#325), after the second-order calculation \#322 of Claude. Claude read the proof line by line, corrected one constant and wrote this version.
 \texttt{check\_oblique\_orders.py} tests the constants, the reflected identity, the strip multiplier and the flux identity, not the estimates or the contractions.
 If one of the two pairs is analytic across the split, every ray gives the full depth (\#321, notes/nonlinear-cubic.md, not in this paper). Priority open.
+\end{status}
+
+\subsection*{Sampling on two sides of the imaginary axis}
+
+The slow mode on one side becomes the fast mode on the other. On a variable
+common interval the two modes mix. We separate them by moving the observation
+point a short distance into the complex plane, only near the end where the
+coefficients start to differ.
+
+\begin{theorem}\label{thm:pairedrays}
+For two pairs as in Theorem~\ref{thm:localbm} let $\ell$ be the supremum
+of the lengths of their common intervals ending at zero, with $\ell=0$ if
+there is none of positive length. Put
+\[
+ D(z)=\frac{|\Delta m_1(iz^3)|}{|z|}+\frac{|\Delta m_2(iz^3)|}{|z|^2},
+ \qquad g_\pm(\theta)=\tfrac32\cos\theta\pm\tfrac{\sqrt3}2|\sin\theta|.
+\]
+Let $|z_j|\to\infty$, $\arg z_j\to\theta$, $|\theta|<\pi/6$.
+Suppose that for some $B>1$ and $d,\eta>0$, every sufficiently large
+$R$ admits at least $dR$ samples with radii in $[R,BR]$ mutually separated
+by at least $\eta$. With $\log 0=-\infty$ one has
+\[
+ g_-(\theta)\ell\le A:=-\limsup_{j\to\infty}|z_j|^{-1}\log D(z_j)
+ \le g_+(\theta)\ell .
+\]
+In particular $\ell=2A/3$ for $\theta=0$.
+
+Take two such sequences with $\theta_1<0<\theta_2$ and rates $A_1,A_2$.
+If $0<\ell<\infty$, assume that the common $q_1,q_{1,x},p$, as functions
+of $s=x+\ell$, have bounded holomorphic extensions to
+$0<|s|<a$, $|\arg s|<\beta$ for some $0<a<\ell$, $\beta>0$.
+Then
+\[
+ \ell=\min\left\{\frac{A_1}{g_-(\theta_1)},\frac{A_2}{g_-(\theta_2)}\right\}.
+\]
+\end{theorem}
+
+For example, on each ray one may use the integers as radii, or just the
+integers in the blocks $[4^k,2\cdot4^k]$. No matching of the two sets of
+radii is needed. The continuation assumption allows a term $e^{-1/s}$ on
+the common side. It includes the free intervals of
+Theorems~\ref{thm:obliquedepth} and~\ref{thm:obliquesmooth}.
+
+\begin{proof}
+\emph{Interpolation.} Suppose $F$ is bounded and holomorphic for large
+$|z|$ in an open sector containing the directions between $0$ and $\theta$,
+including both. If $|F(z_j)|\le C e^{-c|z_j|}$ with $c>0$, then
+$|F(R)|\le C'e^{-c'R}$ for some $c'>0$.
+
+Indeed, normalize $|F|\le1$ and consider $F(Rw)$. Cover
+$[1,B]e^{i\theta}$ by finitely many open disks of radius $r$ whose
+concentric disks of radius $8r$ stay strictly inside the sector away from
+zero. For large $R$ one disk contains $N\ge c_0R$ of the selected scaled
+nodes. Order these by modulus and take every $m$th starting with the first.
+The resulting $n=\lceil N/m\rceil$ nodes satisfy
+$|w_i-w_j|\ge\eta m|i-j|/R$. On the disk of radius $r$ the Lagrange
+polynomial is bounded by
+\[
+ Ce^{-cR}\frac{(4rR/(\eta m))^{n-1}}{(n-1)!}\le Ce^{-cR}C_1^n,
+\]
+by summing the inverse factorials and using $n-1\ge c_0R/(2m)$.
+Here $C_1$ is independent of $m$. Since $N\le1+(B-1)R/\eta$, fix $m$
+large enough for exponential decay. The contour remainder on the circle
+of radius $8r$ is at most $(8/7)(2/7)^n$. Join each possible center to
+$1$ by a fixed finite chain of disks inside the sector, avoiding zero.
+With equal sufficiently small radii $\rho\le r$, steps at most $\rho$
+and quadrupled disks still inside, the three-circles theorem at
+$\rho,2\rho,4\rho$ loses at most half the exponent at each step.
+
+\emph{At the split.} Infinite depth is immediate. Use the scaled coordinates
+of Theorem~\ref{thm:localbm} with $\zeta=z$, numbering the modes $0,1,2$
+in order $1,\omega,\omega^2$. At $s=0$ normalize the two lines to
+$(1,t_1,t_2)$ and $(1,\tilde t_1,\tilde t_2)$ and take their exterior
+product $W$ in order $01,02,12$. By the cone estimate the ratios are
+$O(|z|^{-2})$ and holomorphic for large $|z|$ in $|\arg z|<\pi/6$.
+Indeed starting with zero ratios arbitrarily far to the left gives
+locally uniform convergence by contraction. The first two entries of
+$W$ are the ratio differences and $W_3=t_1W_2-t_2W_1$. Thus its norm
+is comparable to the discrepancy at the split. We have
+\[
+ \limsup_j |z_j|^{-1}\log\|W(z_j)\|=0.
+\]
+Otherwise interpolation gives exponential decay on the positive ray,
+extending the common interval by Theorem~\ref{thm:localbm} at the split.
+This includes $\ell=0$. On the common interval the equation for the
+ratio difference has principal diagonal $z(\omega-1,\omega^2-1)$ and
+remainder $O(1/|z|)$. Integrating the lower and upper bounds for the
+logarithmic norm derivative gives, with $R=|z|$,
+\[
+ C^{-1}e^{-\ell Rg_+(\arg z)}\|W\|\le D(z)\le
+ Ce^{-\ell Rg_-(\arg z)}\|W\|.
+\]
+This proves the first assertion.
+
+\emph{Two paths.} Suppose $0<\ell<\infty$. Let $T(s,u)$ be the scaled
+transfer from $u$ to $s$ on the common interval. The generator of
+$\bigwedge^2 T$ has diagonal principal part
+$z\operatorname{diag}(\mu_1,\mu_2,\mu_3)$ with
+$\mu=(1+\omega,1+\omega^2,-1)$ and remainder $O(1/R)$.
+For one of the two sequences choose $k=1$ for negative angle and $k=2$
+for positive angle, maximizing $\operatorname{Re}(z\mu_k)$. Put
+\[
+ U(s,u)=e^{-z\mu_k(s-u)}\bigwedge^2 T(s,u).
+\]
+If $A_i>\ell g_-(\theta_i)$, then $\|U(\ell,0)W\|\le Ce^{-cR}$ at
+its samples. Indeed each original first coordinate grows in modulus by
+$\exp(\ell\operatorname{Re}z+O(1/R))$ by the cone equation, and
+$2\operatorname{Re}z-\operatorname{Re}(z\mu_k)=Rg_-(\arg z)$.
+
+Fix $0<3h<a$ and $b=2h+i h\epsilon\operatorname{sign}\theta_i$ for
+sufficiently small $\epsilon>0$. For the sampled directions the chosen
+mode still dominates along the segments from $0$ to $h$, from $h$ to
+$\ell$ and from $h$ to $b$, since multiplication of $z$ by the segment
+direction keeps its argument of the same sign and within $(-\pi/6,\pi/6)$.
+On each segment $U$ is bounded and differs from the normalized free
+transfer by $O(1/R)$ by variation of constants and Gronwall's inequality.
+The transfer to $b$ is the same along the straight and broken paths.
+Indeed the coefficients are holomorphic between them off zero, and an
+arc of radius $\rho$ joining the paths there has transfer tending to the
+identity as $\rho\downarrow0$ for fixed $z$ by boundedness.
+
+Consider the two rows $u=e_k^tU(\ell,0)$ and $v=e_k^tU(b,0)$.
+Both have $k$th entry $1+O(1/R)$. They share the right factor $U(h,0)$,
+whose two-row minors are exponentially small. Indeed the cofactor identity
+in the indicated order gives $\bigwedge^2(\bigwedge^2 T)=(\det T)T$,
+and $\det T=1$ by the trace-free equation. Thus
+\[
+ \|\bigwedge^2 U(h,0)\|
+ \le C\exp\{h(\operatorname{Re}z-2\operatorname{Re}(z\mu_k))\}
+ =C e^{-\sqrt3 h|\operatorname{Im}z|}.
+\]
+Here $\|T(h,0)\|\le C e^{h\operatorname{Re}z}$ by the scaled equation.
+Consequently $\|u\wedge v\|\le Ce^{-c'R}$ on the samples. Taking the
+minors involving column $k$ gives $v=(v_k/u_k)u+O(e^{-c'R})$.
+Hence $vW$ is exponentially small there.
+
+\emph{Back to the positive ray.} Along the straight path to $b$ the
+argument of $zb$ retains the chosen sign strictly inside $(-\pi/6,\pi/6)$
+for $\arg z$ in an open neighborhood of the closed arc from $0$ to
+$\theta_i$. Thus $vW$ is bounded and holomorphic in that exterior sector,
+and $v=e_k^t+O(1/R)$ there. Interpolation gives exponential decay of $vW$
+on the positive ray. If both rates were strict we would obtain this for
+two rows approaching $e_1^t,e_2^t$. Since $|W_3|\le C R^{-2}(|W_1|+|W_2|)$,
+absorption gives exponential decay of $W$ itself on that ray, again
+contradicting Theorem~\ref{thm:localbm} at the split.
+\end{proof}
+
+\begin{status}
+Proved above, added 28 December 2026 by Codex, issue 328, after notes 320 and 327.
+\texttt{check\_audit\_wedge.py} checks the cofactor identity exactly and compares the free transfer, propagated minors,
+two paths and both angle signs with a flat term. The normalized shared
+transfer's two largest singular values have product decreasing from about
+0.12 to below $5\cdot10^{-8}$ at radii 20 through 160.
+\texttt{check\_cubic\_samples.py} tests constant layers and sampling with gaps.
+Neither diagnostic verifies the interpolation argument or the asymptotic estimates.
+No new external citation used. Novelty not checked. The general smooth case remains open.
 \end{status}
 
 \section*{Computations}

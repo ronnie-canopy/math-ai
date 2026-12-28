@@ -23,7 +23,8 @@ Here the choice is an ordered factorization of a sextic into two monic
 cubics. In a real example, the same return probabilities at zero occur
 for twenty-four continuous-time walks, twelve drifting each way.
 Observing transitions between sites in $3\Z$ selects one group of twelve
-with common drift and asymptotic variance rate. For a smooth irreducible affine
+with common drift and asymptotic variance rate. For other rates the number is
+forty, twenty each way, the largest possible in the generic case. For a smooth irreducible affine
 spectral curve and a bounded commuting partner with nonvanishing coefficient
 at its odd lowest shift, we also identify the physical
 diagonal with one branch of a differential and recover its numerator
@@ -437,6 +438,67 @@ walks through twelve return moments. It gives $m_*\simeq365.89717$
 and drifts $-7.01388,5.89964$. The infinite-line
 and converse arguments are analytic. No priority claim. Independent review
 requested.
+\end{status}
+
+\subsection*{All twenty can be positive}
+In the example four roots of the sextic lie below both roots of $a$, and this
+excludes eight splits. With all six roots between those of $a$ nothing need be lost.
+
+\begin{proposition}\label{prop:allpositive}
+There is a nonempty open set of real period-three arrays for which all
+twenty operators in Theorem~\ref{thm:twenty} have positive off-diagonal
+entries. For each of them, and every sufficiently large $\lambda$, the function
+$e^{-\lambda t}(e^{tL})_{00}$ is the return probability of exactly forty
+walks as in Theorem~\ref{thm:walks}, twenty drifting left and twenty
+drifting right.
+\end{proposition}
+
+Forty is the largest number for arrays in the open set of
+Theorem~\ref{thm:twenty}, since each positive operator gives at most two walks.
+
+\begin{proof}
+We prescribe the sextic first. Let $a=z(z-1)$, let $0<t_1,\dots,t_6<1$
+satisfy $\prod t_i=\prod(1-t_i)$, and let $k>0$, $B\in\mathbb R$. Put
+\[
+ h=\frac{k^2}{\prod t_i},\qquad H=h\prod_i(z-t_i),\qquad
+ L_4=\frac{H-k^2}a,\qquad Z=L_4\bmod a .
+\]
+Here $L_4$ is a polynomial, because $H(0)=H(1)=k^2$. With
+\[
+ U=(z-B)a-\frac Zk,\qquad V=\frac{L_4-Z}a-ha+k(z-B),\qquad W=kh
+\]
+one has $H=k^2-kUa+Va^2+ha^3$, $\deg V\le1$, and $U$ is a monic cubic. So the
+splits of $H$ give operators with $b_0=B$ by Section~\ref{sec:three}.
+
+Let $r=\prod_{i\in J}(z-t_i)$ with $|J|=3$, and write $s=\sum_Jt_i$. By evaluation at
+$0$ and $1$ its remainder $u(z-b)$ modulo $a$ has
+\[
+ u=\prod_Jt_i+\prod_J(1-t_i)>0,\qquad b=\frac1u\prod_Jt_i\in(0,1).
+\]
+The other factor has the root $1-b$. So all operators are real, $c_2=b(1-b)>0$ and $d_0,d_1,d_2>0$.
+The remaining condition $q_r(b)>0$ is
+\begin{equation}\label{eq:signtest}
+ b+1-s>0,
+\end{equation}
+and the same for the complement of $J$. Take $t_1=\dots=t_5=\frac13$ and $t_6=\frac{32}{33}$. If $6\notin J$,
+then $b=\frac19$ and $s=1$. If $6\in J$, then $b=\frac89$ and $s=\frac{18}{11}$. Both satisfy
+\eqref{eq:signtest}. By continuity all twenty operators stay positive if $t_1,\dots,t_5$ are
+moved a little to different values, with $t_6$ from the product condition. Then $H$ has simple roots,
+and positivity persists for all small changes of the array.
+
+It remains to see that the generic conditions can be satisfied here. The strict signs hold on a nonempty open set of
+real arrays, and such a set meets every nonempty Zariski open set.
+
+For the walks, all twenty operators have the same Perron eigenvalue $\rho(w)$, $w>0$, up to a common shift. It tends
+to infinity as $w\to0$ and as $w\to\infty$. For $\lambda>\min\rho$ the equation $\rho(w)=\lambda$ has at least two
+solutions, and at most two, since $F(\lambda,w)$ is a cubic in $w$ with positive constant term.
+Thus the roots are simple and $\rho'$ has different signs there. The rest is the proof of Theorem~\ref{thm:walks}.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issue 350. Claude checked the proof and wrote this version. The script
+check\_discrete\_positive.py computes the twenty operators near the limiting list and their return moments from
+powers of the band matrix. No priority claim.
 \end{status}
 
 \section{The differential and the two divisors}

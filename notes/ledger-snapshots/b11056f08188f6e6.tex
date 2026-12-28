@@ -1,0 +1,9 @@
+% bsq_0_green_jacobi_inversion.tex Proposition 10.11 prop:pivots
+In Theorem~\ref{thm:rowclosure} let the interval be connected and $f\not\equiv0$. Then $b=\psi v$ for a normalized pair if and only if
+\[
+ b_j(Db)_p-b_p(Db)_j=0,\qquad 1\le j<p .
+\]
+
+Necessity is clear. Conversely, let $\Omega$ be the open set where $f\ne0$. There $Db$ is a multiple of $b$, and Theorem~\ref{thm:rowclosure} applies locally. Suppose that $f$ vanishes on an open interval. As $\Omega$ is not empty, the interval can be chosen with an end point $y$ in the closure of $\Omega$.
+There all derivatives of $f$ vanish. By continuity $M(b)$ is a projector of trace one at $y$, and $M(b)_x-[U,M(b)]$ vanishes at $y$ with all its derivatives. Factor $M(b)(y)=wv$ and extend $w$, $v$ by the linear equations. Then all derivatives of $f$ at $y$ agree with
+those of $w_1v_p$. But the first $p$ derivatives, from order zero, of $w_1$ at $y$ determine $w(y)\ne0$, and those of $v_p$ determine $v(y)$. So $w_1$ and $v_p$ have zeros of order at most $p-1$ at $y$, a contradiction. Hence $\Omega$ is dense, \eqref{eq:rowwr} holds everywhere, and Theorem~\ref{thm:rowclosure} applies.

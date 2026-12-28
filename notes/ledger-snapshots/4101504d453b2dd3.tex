@@ -1,0 +1,154 @@
+% bsq_12_cells_zero_energy.tex Theorem 5.3 thm:fractionalcells
+Fix an integer $d\ge1$. There are three fixed smooth unit cells for $Q$,
+zero near their ends, and a family of stationary mixing sequences of these
+cells, with identical joint distributions at any $d$ sites throughout
+the family, with the following property. For every $s>1$ and $C>0$ a
+member of the family satisfies, with $\lambda=\log(1/h)$ as $h\downarrow0$,
+\[
+ \nu_S((-h,h))\sim C\lambda^{-s},\qquad
+ \nu_m((-h,h))\sim C\lambda^{-s}
+ \sum_{\substack{0<p\le m\\p\ {\rm even}}}p^s
+ \quad(m\ge2\text{ even}).
+\]
+Here $\nu_m$ is the density of states of $iL_{m+1}$ in
+\eqref{eq:sympower}, and $\nu_S$ that of $S=-\partial^2-Q$.
+All Lyapunov exponents at zero vanish.
+
+\emph{A walk with prescribed scaling.} Put $H=1/s$ and let $B$ be a
+two-sided fractional Brownian motion, the centered continuous Gaussian
+process starting at zero with increment variance $|t-u|^{2H}$.
+For completeness these covariances exist since $|t|^{2H}$ is a positive
+constant times $\int_{\R}(1-\cos(tu))|u|^{-1-2H}\,du$ by scaling.
+Thus the increment metric is realized by the functions $e^{itu}-1$ in
+a real Hilbert space with the corresponding weighted norm. Applying
+independent standard Gaussians to orthonormal coordinates gives the
+process in mean square. The dyadic estimates below give a continuous
+version. Stationary increments and self-similarity follow by covariance.
+
+Fix $b>0$, let $X_i=bB(i)$ for $i\in\mathbb Z$ and let $U$ be independent
+and uniform on $[0,2)$. Set
+\[
+ L_i=\inf_{j\in\mathbb Z}(X_j+|i-j|),\qquad
+ M_i=i+2\left\lfloor\frac{L_i+U-i}{2}\right\rfloor,\qquad
+ \xi_i=M_{i+1}-M_i .
+\]
+The infima are finite since $X_j=o(|j|)$ almost surely by Gaussian tails.
+The envelope $L$ is $1$-Lipschitz, so rounding down to alternating
+parities gives $\xi_i=\pm1$.
+
+The shift replaces $X_j$ by $X_{j+1}-X_1$ and $U$ by $U+X_1-1$ modulo
+two. This preserves the law and takes $M$ to its shift up to an additive
+constant. It is mixing. Indeed test correlations on exponentials of finite
+real linear combinations of increments times characters of the circle
+of length two. These functions span a dense subspace of $L^2$ by Fourier
+uniqueness on finite marginals. Integration over $U$ kills unmatched
+frequencies. At frequency zero the increment covariances tend to zero by
+the second difference of $|n|^{2H}$. At matching nonzero frequency the
+Gaussian phase contains $\pi k X_n$, $k\ne0$, plus terms of bounded
+standard deviation. Its variance tends to infinity by the reverse triangle
+inequality, so its characteristic function tends to zero.
+
+For $u\ge1$ we have
+\[
+ \mathbb P(X_i-L_i>u)
+ \le 2\sum_{j\ge1}\exp\left(-\frac{(u+j)^2}{2b^2j^{2H}}\right)
+ \le C_1\exp(-c u^{2-2H}),
+\]
+since the quotient in the exponent dominates a positive multiple of
+$u^{2-2H}+j^{2-2H}$. On a unit interval the probability that a dyadic
+increment at some level $j\ge0$ exceeds $u2^{-Hj/2}$ in modulus is at
+most $\sum_{j\ge0}2^{j+1}\exp(-u^2 2^{Hj}/2)$ for $B$. Outside this
+event the $H/2$-H\"older seminorm is $O(u)$ by summing over finer levels
+from the scale of the distance. Thus on any interval $[0,N]$ with $N$
+polynomial in $\lambda$, the linear interpolation of $M-M_0$ differs
+from $bB$ by $O(\sqrt\lambda)$ uniformly, except on an event of probability
+smaller than every power of $1/\lambda$.
+
+\emph{Counting turns.} Let $K_a(f,T)$ be the maximum number of successive
+intervals in $[0,T]$ with disjoint interiors on which the endpoint
+increments alternate between at least $a$ and at most $-a$, starting
+with a rise. The first-hit rule of Theorem~\ref{thm:odddyson} attains
+this maximum by completing each interval as early as possible. A cut in
+time changes the count from the sum of the two counts by at most two.
+For the upper bound discard a straddling interval and, if necessary,
+the first fall on the right. For the lower bound discard at most the
+first rise on the right when joining lists.
+
+Consequently $\mathbb E K_1(B,T)+2$ is subadditive. The unit-interval
+count has all finite moments by the H\"older bound, since each completed
+interval has length at least the seminorm to the power $-2/H$ when the
+seminorm is positive. Subadditivity at integers and monotonicity give
+\[
+ k_H=\lim_{T\to\infty}T^{-1}\mathbb E K_1(B,T)<\infty .
+\]
+The limit is positive. On a unit interval a rise by one in the first
+half and a fall by one in the second have positive joint probability
+since the two increments have correlation $2^{2H-1}-1$ of modulus below
+one. All such pairs concatenate.
+
+Let $Z_i=\kappa(M_i-M_0)$ with $\kappa$ the stretch logarithm in
+Theorem~\ref{thm:odddyson}(iii). Take $N=\lceil\lambda^P\rceil$, $P>s$.
+For $a/\lambda$ tending to a positive constant,
+\[
+ \mathbb E K_a(\pm Z,N)\sim k_H N(\kappa b/a)^s .
+\]
+Indeed linear interpolation does not change the count, since the alternating
+extrema can be taken at vertices. The uniform approximation bounds the count
+between those for $\pm\kappa bB$ at thresholds $a\pm O(\sqrt\lambda)$.
+By self-similarity the Gaussian counts have the law of the unit count
+on horizons asymptotic to $N(\kappa b/a)^s$. Their second moments grow
+at most polynomially by subdivision into unit intervals. Cauchy--Schwarz
+and the bound $N$ on the discrete count dispose of the exceptional event.
+
+\emph{The cells.} Use the cells $A,B_0,C_0$ called $A,B,C$ in the proof
+of Proposition~\ref{prop:markovcells}. On either side of one $A$ put a
+word of length $d+1$ in $B_0,C_0$. In block $i$ each of the two words
+has even exchange parity if $\xi_i=1$, odd otherwise. Given the signs
+choose all words independently and uniformly subject to these parities.
+Independently append one extra $C_0$ with probability $1/2$ to each block.
+As $T_{C_0}=-I$ and $T_{B_0}$ exchanges the lines and squares to $-I$,
+the block transfer is $\pm T_A^{\xi_i}$. At block boundaries the tracked
+logarithm is precisely $Z_i$. All prefixes and their inverses are uniformly
+bounded. Since $Z_i=o(|i|)$ almost surely, the zero-energy exponents vanish.
+
+Write $D_i$ for the block lengths and $\bar D=\mathbb E D_i=2d+7/2$.
+To obtain the stationary cell law, weight the block law by $D_0/\bar D$
+and start uniformly within block zero. Summing over positions shows
+invariance, the last position advancing to the next block. Given the
+lengths, alignment and signs, any $d$ inspected letters in the random
+words are independent fair choices, since each word has a free letter
+left. The other positions are fixed by the alignment. Hence the indicated
+marginals do not depend on $H,b$.
+
+To check mixing, the length and position process is a finite stationary
+Markov chain, irreducible and aperiodic since the lengths are consecutive.
+Condition on this process for two fixed finite windows of cells far apart.
+The block indices of the windows separate uniformly since the lengths
+are bounded. The signs and the independent innovations used to sample
+the words form a mixing process in block time, independent of the lengths.
+Thus the conditional joint probability differs from the product of the
+conditional probabilities by a quantity tending uniformly to zero, since
+only finitely many local alignments occur. Mixing of the position chain
+now gives the assertion for cylinder events and hence for all events.
+
+\emph{Trace per unit length.} Under the original block law the expected
+localized spectral trace on $N$ whole blocks is $N\bar D$ times the
+mass per unit length. Indeed the sum of the unit-cell traces over block
+zero divided in expectation by $\bar D$ is precisely the stationary
+average just defined. A uniform continuous shift of the origin gives the
+same density per unit length.
+
+Apply the upper and lower trace arguments of Theorem~\ref{thm:odddyson}
+on these blocks. The bound \eqref{eq:dysonobs} and the inverse frame
+estimate hold with $Z_i$ on block $i$ by the finite list of blocks.
+Use thresholds $(\lambda\mp J\log\lambda)/|p|$ for the upper and lower
+bounds respectively, with $2J>P+s$. In the upper bound the kernel is
+$O(h^{-1}\lambda^{-J})$ on an interval of length $O(N)$, giving squared
+Hilbert--Schmidt error $O(N^2\lambda^{-2J})=o(N\lambda^{-s})$.
+In the lower bound smoothing within the first and last blocks of a
+complete basin gives relative projected mass loss $O(\lambda^{-2J})$.
+Incomplete pieces and the possible zero weight cost $O(1)$ in the count.
+Each nonzero weight contributes half the corresponding turn count up
+to these errors. Pairing the weights $p,-p$ gives the stated formula
+with $C=k_H(\kappa b)^s/\bar D$, using weights $1,-1$ for $S$.
+Varying $b$ gives every positive $C$.

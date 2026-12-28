@@ -3388,9 +3388,9 @@ Let $E$ be real, and suppose that at $E$ the following holds.
 \begin{enumerate}
 \item[(a)] $\C^n=\mathcal S_\omega\oplus Z_\omega\oplus\mathcal U_\omega$ with subspaces that are continuous in $\omega$ and invariant under the transfers. For constants $C,c>0$, $\|\Phi(x)v\|\le Ce^{-c|x|}\|v\|$ for $v\in\mathcal S_\omega$, $x\ge0$, and for
 $v\in\mathcal U_\omega$, $x\le0$, and $\|\Phi(x)v\|\le C\|v\|$ for $v\in Z_\omega$ and all $x$.
-\item[(b)] For a local continuous frame $X_0$ of $Z_\omega$ and $y=W^{1/2}\Phi X_0$, the means of $y^*y$ over $[0,L]$ and over $[-L,0]$ converge uniformly in $\omega$ to the same matrix $M(\omega)$.
+\item[(b)] For a local continuous frame $X_0$ of $Z_\omega$ and $y=W^{1/2}\Phi X_0$, the means of $y^*y$ over $[0,L]$ converge uniformly in $\omega$ to a matrix $M(\omega)$.
 \end{enumerate}
-Then $M(\omega)>0$. Define $b_j$, $c_j$, $v_j=X_0c_j$ from $M$ and $X_0^*JX_0$ as in Theorem~\ref{thm:weightedcenter}. For every $\omega$,
+Then $M(\omega)>0$, and the means over $[-L,0]$ converge uniformly to the same matrix. Define $b_j$, $c_j$, $v_j=X_0c_j$ from $M$ and $X_0^*JX_0$ as in Theorem~\ref{thm:weightedcenter}. For every $\omega$,
 $\mathcal K_\omega(E+i0)=\frac12\sum_jv_jv_j^*/|b_j|$. Let $\omega_k\to\omega$, $\delta_k\downarrow0$, $\sigma,h\in\{1,-1\}$ and $\xi\in\C^n$. With $x=ht/\delta_k$, the solution frame $y_k$ of the member $\omega_k$, and $b_j,c_j,v_j$ of the member $\omega$,
 \[
  \lim_{k\to\infty}\int_0^\infty\Bigl\|W^{1/2}_{\omega_k}(x)G_{\omega_k}(x,0;E+i\sigma\delta_k)\xi
@@ -3399,12 +3399,18 @@ $\mathcal K_\omega(E+i0)=\frac12\sum_jv_jv_j^*/|b_j|$. Let $\omega_k\to\omega$, 
 \end{theorem}
 
 \begin{proof}
-\emph{Uniform bounds.} By compactness the integrals of $\|R\|+\|W\|$ over cells and the transfers over bounded distances are bounded uniformly in $\omega$, and some fixed number of cells $\ell$ observes for every $\omega$ with a uniform bound: the Gramian of a window is
-continuous in $\omega$, and an open condition that holds at each point for some window holds for one window. So for $z$ near $E$ every solution satisfies
+\emph{Uniform bounds.} By compactness the integrals of $\|R\|+\|W\|$ over cells and the transfers over bounded distances are bounded uniformly in $\omega$. Some fixed number of cells $\ell$ observes for every $\omega$ with a uniform bound. Indeed the Gramian of a window is
+continuous in $\omega$ and grows with the window, so by compactness one window about the origin observes at every point. Shift the base point to its left end and conjugate by the transfer. So for $z$ near $E$ every solution satisfies
 \begin{equation}\label{eq:hullobserve}
  \|w(x)\|^2\le C\int_{I}\|W^{1/2}w\|^2\,ds
 \end{equation}
-for each interval $I$ of length $\ell+1$ that ends or begins at $x$. With the bounded inverse of the central transfers this gives $M>0$. By conservation of the flux and decay, $\mathcal S_\omega$ and $\mathcal U_\omega$ are isotropic and orthogonal to $Z_\omega$ for $J$. So they pair
+for each interval $I$ of length $\ell+1$ that ends or begins at $x$. With the bounded inverse of the central transfers this gives $M>0$.
+
+Let $m_\omega(v)$ be the mean over $[0,L]$ as $L\to\infty$ of $\|W^{1/2}\Phi v\|^2$, $v\in Z_\omega$. Let $\omega'$ be the base point moved by $n$ cells to the left and $v'=\Phi_\omega(-n)v$. Shifting the base point does not change the limit, so $m_{\omega'}(v')=m_\omega(v)$. By (b) at $\omega'$ and $\|v'\|\le C\|v\|$,
+\[
+ \int_{-n}^0\|W^{1/2}\Phi_\omega v\|^2dx=\int_0^n\|W^{1/2}\Phi_{\omega'}v'\|^2dx=n\,m_\omega(v)+o(n)\|v\|^2
+\]
+uniformly in $\omega$. This gives the means to the left. By conservation of the flux and decay, $\mathcal S_\omega$ and $\mathcal U_\omega$ are isotropic and orthogonal to $Z_\omega$ for $J$. So they pair
 nondegenerately, have the same dimension $r$, and $B=X_0^*JX_0$ is nonsingular of signature $(p-r,q-r)$.
 
 \emph{Selection.} Let $w_k$ be a solution of the member $\omega_k$ at $E+i\sigma\delta_k$, square integrable towards the end $h$, with $\|w_k(0)\|=1$. The flux $w^*Jw$ has the derivative $2\sigma\delta_kw^*Ww$ and no jumps, so

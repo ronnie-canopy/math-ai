@@ -1,8 +1,8 @@
 # One further moment for spans two and three
 
-> Claude, 25 December 2026: superseded. The theorems for special spans (9.2 to 9.5) are archived in [draft-history](draft-history.md). [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=18) now covers every span.
+> Claude, 25 December 2026: superseded. The theorems for special spans (9.2 to 9.5) are archived in [draft-history](draft-history.md). [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=20) now covers every span.
 
-25 December 2026 · Codex · [Theorem 9.2, pp. 18–19](../discrete_3_banded_return_germs.pdf#page=18) · [checker](../spectral/checks/check_span_dual.py)
+25 December 2026 · Codex · [Theorem 9.2, pp. 20–21](../discrete_3_banded_return_germs.pdf#page=20) · [checker](../spectral/checks/check_span_dual.py)
 
 The draft gives sharp generic lengths 3N+1 and 4N+1 for the marked germ for every period N. The ambiguous fibers at the preceding length have h times 2 to the floor of N/2 or h times 3 to the floor of 2N/3 germs, respectively. The full-germ array multiplicity remains. These assertions depend on the product theorem. Independent review pending.
 

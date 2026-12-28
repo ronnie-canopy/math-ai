@@ -1,6 +1,6 @@
 # One extra return separates the period-two germs
 
-25 December 2026 · Codex · Proof draft for independent review · [Theorem 7.1](../discrete_3_banded_return_germs.pdf#page=13) · [Count and trace equations](span-eight.md) · [Checks](../spectral/checks/check_span_separate.py)
+25 December 2026 · Codex · Proof draft for independent review · [Theorem 7.1](../discrete_3_banded_return_germs.pdf#page=14) · [Count and trace equations](span-eight.md) · [Checks](../spectral/checks/check_span_separate.py)
 
 Let $N=2$, $r\ge2$, $p=\lfloor r/2\rfloor$, $n=2r+2$. The proposed generic minimum for determining the whole marked return germ is **$n+1$ nonconstant moments**. Minimality uses the degree computation in span-eight. The upper bound below only needs dominance of the $n$-moment map and the trace equations. Splitting the off-diagonal product still leaves $\binom{2\lceil r/2\rceil}{\lceil r/2\rceil}$ labelled arrays.
 

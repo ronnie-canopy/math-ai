@@ -503,6 +503,62 @@ Proved above and in the lead paper, 26 December 2026. The theorem was found for 
 Tests of the ingredients: \texttt{check\_scalar\_removal.py} (order three, an exact minor with the cubic coefficient $-108864i$), \texttt{check\_pure\_join.py} (tangent rank and the power $h^2$ in order three), \texttt{check\_pure\_odd.py} (rank and power for general signatures), \texttt{check\_scalar\_odd\_removal.py} (scalar model through order eleven). The spectral conclusions are not tested. Priority open.
 \end{status}
 
+The exponent $2$ in (ii) is missed only by a logarithm. This shows in the time evolution. For densities in $L^2$ the integral in the next statement would be bounded.
+
+\begin{corollary}\label{cor:returns}
+In Proposition~\ref{prop:localremoval} let $J\subset\R\setminus F$ be compact, $\varepsilon>0$ and $\varphi(u)=\log(e+u)\,(\log\log(e^e+u))^{1+\varepsilon}$. For almost every $t$ the density $w$ of the spectral measure of every $f\in L^2(\R)$ of compact support satisfies $\int_J w^2/\varphi(w)\,dE<\infty$. For all $f,g\in L^2(\R)$ of compact support and every Borel function $b$ with $|b|\le\mathbf1_J$
+\[
+ \sup_{s\in\R}\int_s^{s+T}\bigl|\langle f,e^{-i\sigma H_t}b(H_t)g\rangle\bigr|^2\,d\sigma=o(\varphi(T))\qquad(T\to\infty).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $W(E)=1+\liminf_{l\to\infty}\|S(E+i/l)^{-1}\|$. The bound for $\|S^{-1}\|$ in the last proof and Fatou's lemma give $\mathbb P\{W(E)>u\}\le Cu^{-2}$ for $u\ge2$ and $E\in J$. Since $\int^\infty du/(u\,\varphi(u))<\infty$, the mean of $\int_JW^2/\varphi(W)\,dE$ is finite. So this integral is finite for almost every $t$. By \eqref{eq:pureresolvent} at the points $E+i/l$ the density $w$ is at most $C_fW$ almost everywhere on $J$. As $u^2/\varphi(u)$ is increasing for large $u$, the first assertion follows.
+
+By the Cauchy--Schwarz inequality the density of $\langle f,E_{H_t}(\cdot)b(H_t)g\rangle$ is at most $CW$ in modulus. Split it at $W=T$. By Plancherel's theorem the part with $W\le T$ contributes at most
+\[
+ C\int_{J\cap\{W\le T\}}W^2\,dE=C\varphi(T)\int_{J\cap\{W\le T\}}\frac{W^2}{\varphi(W)}\,\frac{\varphi(W)}{\varphi(T)}\,dE=o(\varphi(T))
+\]
+by dominated convergence. For large $u$ the quotient $\varphi(u)/u$ decreases, so $\int_{\{W>T\}}W\,dE\le\frac{\varphi(T)}T\int_{\{W>T\}}W^2/\varphi(W)\,dE=o(\varphi(T)/T)$. This bounds the Fourier transform of the other part, whose square contributes $o(\varphi(T)^2/T)$. A shift of the time multiplies the density by a function of modulus one.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issues 341 and 345, with a common bound for the expectation in notes/review-345/X.md. Claude checked the proof and wrote this version. \texttt{check\_followup\_345.py} tests the truncation for the density $E^{-1/2}$. Priority open.
+\end{status}
+
+The parameters excluded in Proposition~\ref{prop:localremoval} form a set of measure zero. In sections of finite dimension their dimension can be bounded.
+
+\begin{corollary}\label{cor:exceptionaldim}
+In Proposition~\ref{prop:localremoval} let $I\subset\R\setminus F$ be a compact interval, and let the matrices with $1\le j\le N$ span as required for all $E\in I$ and all $t$. Fix $t_{N+1},t_{N+2},\dots$ arbitrarily in $[-1,1]$. Then the following sets of $(t_1,\dots,t_N)\in[-1,1]^N$ have at most the stated Hausdorff dimension.
+\begin{enumerate}
+\item[(i)] $H_t$ has singular spectrum in the interior of $I$: $N-1$.
+\item[(ii)] For some $f\in L^2(\R)$ of compact support the spectral measure in the interior of $I$ has no density in $L^s_{\rm loc}$, $1<s<2$: $N-2+s$.
+\item[(iii)] $H_t$ has an eigenvalue in the compact set $K\subset\operatorname{int}I$: $N-3+2\dim_{\mathrm H}K$. For one given energy this is $N-3$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Put $Z_y(E)=\|S(E+iy)^{-1}\|$ for $E\in I$, $0<y\le1$. Its reciprocal is the least singular value of $S$, a Lipschitz function of $t_1,\dots,t_N$ with a constant independent of $E$, $y$, since the transfer matrices are uniformly smooth in $t$. Divide the cube into cubes of side $\kappa h$. If $\kappa$ is small, those that meet $\{Z_y(E)>1/h\}$ lie in $\{Z_y(E)>1/(2h)\}$, whose volume is $O(h^2)$ by the estimate in the proof of Proposition~\ref{prop:localremoval}. So $O(h^{2-N})$ of them suffice to cover the first set, uniformly in $E$ and $y$.
+
+(ii) Let $\nu$ be a probability measure on the cube with $\nu(B)\le C(\operatorname{diam}B)^\alpha$ for all balls, $\alpha>N-2+s$. Then $\nu\{Z_y(E)>u\}\le Cu^{-(\alpha-N+2)}$, and the exponent exceeds $s$. So the means of $\int_IZ_y^s\,dE$ with respect to $\nu$ are bounded, and as in the proof of Proposition~\ref{prop:localremoval} the densities are in $L^s$ for almost all parameters with respect to $\nu$. The exceptional set is contained in the Borel set where $\liminf_l\int_IZ_{1/l}^s\,dE=\infty$. By Frostman's lemma its dimension is at most $N-2+s$. Let $s\downarrow1$ for (i).
+
+(iii) \emph{Contact.} Let $r>0$ be small, $z=E+ir$ and $\|S(z)^{-1}\|\ge c/r$. Then there is a unit vector $a\in\C^k$ with $|a-Y^*Xa|\le r/c$. Since $X$ and $Y$ are contractions,
+\[
+ |Xa-Ya|^2\le2-2\operatorname{Re}\langle a,Y^*Xa\rangle\le2r/c ,
+\]
+and $|Xa|^2,|Ya|^2\ge1-O(r)$. Put $h=\sqrt r$. So the spaces $V_c(z)$ and $U_c(z)$ contain unit vectors $v$, $u$ at distance $O(h)$ on which the flux form is $O(h^2)$. The vector $v$ is a multiple of $Tv_b$ with a unit vector $v_b$ in the corresponding space $V_b(z)$ at $b$, which does not depend on $t$. The flux form of $v_b$ is $O(h^2)$ as well, because the flux changes between $b$ and $c$ by $O(r)$.
+
+\emph{The number of cubes.} The lines in $V_b(z)$ and in $U_c(z)$ form complex projective spaces of dimension $k-1$. So $O(h^{-4(k-1)})$ balls of radius $h$ cover all pairs of lines $([v_b],[u])$. The null lines of the form in $\C^{2k+1}$ form a manifold of real dimension $4k-1$. The group of the form acts transitively on it, and by the span condition the derivatives of $[Tv_b]$ in $t_1,\dots,t_N$ span its tangent space if $v_b$ is null and $r=0$. By compactness $4k-1$ of the singular values of this derivative stay bounded below if $v_b$ is null up to $O(h^2)$ and $h$ is small. Hence for a fixed pair the parameters with $[Tv_b]$ within $O(h)$ of $[u]$ have volume $O(h^{4k-1})$. In all we get the volume $O(h^3)$. A change of the parameters by $O(h)$ moves $[Tv_b]$ by $O(h)$, so $O(h^{3-N})$ cubes of side $h$ cover the parameters with $\|S(E+ir)^{-1}\|\ge c/r$, uniformly in $E\in I$.
+
+\emph{Eigenvalues.} Take a countable dense set of functions $f$ of compact support. An eigenvalue in $K$ gives one of them a point mass at least $1/q$ for some positive integer $q$. Fix $f$ and $q$, and cover $K$ by intervals of centers $E_l\in I$ and small radii $r_l$. If the eigenvalue lies in the $l$th interval, the imaginary part of $\langle f,(H_t-E_l-ir_l)^{-1}f\rangle$ is at least $1/(2qr_l)$, so $\|S(E_l+ir_l)^{-1}\|\ge c/r_l$ by \eqref{eq:pureresolvent}. These parameters are covered by $O(r_l^{(3-N)/2})$ cubes of side $\sqrt{r_l}$. For $\beta>\dim_{\mathrm H}K$ the sum of the powers $N-3+2\beta$ of the diameters is $O(\sum_lr_l^\beta)$, which can be made arbitrarily small.
+\end{proof}
+
+The number $N-3$ is attained in order three. Suppose that $E$ is an eigenvalue of $H_t$ for some parameters in the open cube. At a real energy the square integrable solutions on each side span a null line that does not depend on $t$. The null lines in $\C^3$ form a manifold of dimension three, and by the span condition the transfer matrices move the left line in all its directions. So near these parameters the set where $E$ is an eigenvalue is a submanifold of dimension $N-3$.
+
+\begin{status}
+(i), (ii): Codex, 28 December 2026, issue 346, checked by Claude. (iii): Codex had $N-2+\dim_{\mathrm H}K$ with cubes of side $r$. The contact argument and the bound here are by Claude, issue 349, and await independent review. The script \texttt{check\_contact\_codimension.py} tests the inequality for contractions, and the powers $h^3$ for contact and $h^2$ for $\|S^{-1}\|>1/h$ for random isometries in orders three, five and seven. Priority open.
+\end{status}
+
 \section{Changing a single coefficient of positive order}\label{sec:onecoef}
 Theorem~\ref{thm:pureodd}(i) changes $h_0$. Now fix $j$ with $1\le j\le n-2$ and allow only the perturbations $\mathcal M_j(g)$ with real $g$, where
 \[

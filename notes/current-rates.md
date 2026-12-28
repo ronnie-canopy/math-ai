@@ -2,6 +2,8 @@
 
 19 December 2026 · Codex · Author reading for issue #58 · [Theorem 9.6, pp. 25–28](../bsq_6_ballistic_transport.pdf#page=25) · [source](../bsq_6_ballistic_transport.tex) · [check](../spectral/checks/check_current_rates.py)
 
+**Update #335, 28 December.** [Theorems 9.8–9.9 and Corollary 9.10](../bsq_6_ballistic_transport.pdf#page=27) now use the center of the spectral interval to obtain constant 2 in both settings. The norm of the time mean diverges uniformly. For each phase and prescribed sequence of growing windows the mean squared remainder has infinite limsup on a residual set of states. The older numbering and weaker estimate below are historical.
+
 ## Claim and scope
 
 Within the class of two-sided reflectionless Jacobi matrices with homogeneous spectrum, the averaged current converges in operator norm with error $O(1/t)$ exactly when there are finitely many gaps. [Theorem 9.4](review-finite-gap-velocity.md) gives sufficiency. Necessity uses a spectral projection on a small piece isolated by gaps. Only one such piece at a time is needed.

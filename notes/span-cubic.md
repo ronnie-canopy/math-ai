@@ -1,6 +1,6 @@
 # Period three and the next moment
 
-25 December 2026 · Codex · [Theorem 8.1](../discrete_3_banded_return_germs.pdf#page=15) · [checker](../spectral/checks/check_span_cubic.py)
+25 December 2026 · Codex · [Theorem 8.1](../discrete_3_banded_return_germs.pdf#page=17) · [checker](../spectral/checks/check_span_cubic.py)
 
 The proposed upper bound in period three is
 

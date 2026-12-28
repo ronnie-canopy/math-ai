@@ -2301,6 +2301,13 @@ $q_1=p=0$, $\mathcal E_{\mathbf M}=27\lambda^2\mathfrak D_0(\lambda)^2$.
 \end{enumerate}
 \end{theorem}
 
+The three-point eigenvalues at all base points determine the coefficients, without the discriminant. For two points $x,y$ subtract the first limit in Theorem~\ref{thm:threepoint}(iv):
+\[
+ \lim_{m\to\infty}\Bigl(\sum_{|\mu_j(x)|<R_m}\mu_j(x)-\sum_{|\mu_j(y)|<R_m}\mu_j(y)\Bigr)=p(x)-p(y)+\tfrac i6\bigl(q_{1,x}(x)-q_{1,x}(y)\bigr).
+\]
+The mean over $x$ gives $p$ and $q_1$ up to their means, and by (ii) $\langle q_1\rangle$ and $\langle p\rangle$ are the limits of $(t_n^3-\operatorname{Im}\mu_n(y))/t_n$ and $-\operatorname{Re}\mu_n(y)$. In particular, if the three-point eigenvalues do not depend on $x$,
+the coefficients are constant.
+
 \begin{proof}
 Fix $N\ge1$. \emph{A basis on $[x,x+2]$.} The construction in the proof of Lemma~\ref{lem:threepoint}(iii), on
 $[x,x+2]$ in place of $[x,x+1]$ (with $a_j=x+2$ in place of $x+1$), gives for every large $\zeta$, with no condition on
@@ -2359,7 +2366,11 @@ On the segment from $\zeta_{n,J}$ to $\zeta_*$, $\Gamma_J'=1+O_J(|n|^{-2})$. Int
  \le |\Gamma_J(\zeta_*)-t_n|=O_J(|n|^{-J-1}),
 \]
 where the last estimate follows by truncating $\Gamma_N$. Factoring the difference of cubes gives the asserted error.
-The expansion in powers of $t_n$ is the inversion of $\Gamma(\zeta)=t_n$, computed by computer algebra (see Computations).
+For the expansion in powers of $t_n$ put $\Pi(u)=u\,\Gamma(1/u)=1-\langle b_1\rangle u^2+\langle b_2\rangle u^3-\langle b_4\rangle u^5+\langle b_5\rangle u^6+\cdots$. If $\zeta(T)$ is the inverse series of $\Gamma$, then for $m\ne0$
+\[
+ [T^m]\,\zeta(T)^3=\frac3m\,[u^{3-m}]\,\Pi(u)^{-m},\qquad [T^0]\,\zeta(T)^3=-3\,[u^3]\log\Pi(u),
+\]
+by taking the residue of $T^{-m-1}\zeta^3dT$ and changing the variable to $\zeta$. The term in $T^{-1}$ is absent because $\Pi$ has no term in $u^4$.
 For the explicit form, $\langle b_1\rangle=-\frac13\langle q_1\rangle$, $\langle b_2\rangle=-\frac i3\langle p\rangle$,
 and modulo derivatives of differential polynomials
 \[
@@ -2618,6 +2629,8 @@ have logarithms $r_0+w$ there and yield zeros by the Fourier reduction. At a dou
 therefore coincide. This accounts for both discriminant zeros and proves the expansion.
 \end{proof}
 
+The ellipse is only a first-order picture. By Proposition~\ref{prop:noconic} below $\mu_1(x)$ already leaves every conic at the second order for $p=h\cos(2\pi x)$, $q_1=0$.
+
 This is the counterpart, for $H$, of the classical first-order picture for Hill's equation, in which the Dirichlet
 eigenvalue $\mu_n(x)$ moves along the gap between the two band edges. In the notation of Badanin and Korotyaev
 \cite{BK1} ($H=i\partial^3+ip\partial+i\partial p+q$, so $q_1=2p$, and $\hat p_n$ their Fourier coefficient of $p$), the
@@ -2653,8 +2666,7 @@ Korotyaev \cite{BK1} (arXiv:1112.4973v1) read on 2026-12-17, and the published v
 Theorem 1.1(iii) (pages 16 and 17); the rest not read. Their Theorem 1.3 is a small-coupling result at $\lambda=0$,
 where all three multipliers meet and the splitting is of the third order in the coupling constant; Proposition~\ref{prop:threepointsmall} is about
 $n\ne0$, where two meet. The classical Hill picture is quoted from general knowledge. Not done: the splitting for fixed
-coefficients to all orders (the counterpart of the gap asymptotics of Marchenko and Ostrovskii, not read); whether the
-ellipse picture persists beyond first order. Novelty not checked.
+coefficients to all orders (the counterpart of the gap asymptotics of Marchenko and Ostrovskii, not read). Novelty not checked.
 \end{status}
 
 \medskip
@@ -2677,8 +2689,8 @@ $B_{1,\mathbb C}(\varepsilon_0)$ of small coefficients, translated to every base
 $4.00$ per halving of $h$, order $h^2$), and, for $h=0.3$ and $1$ and $n=1,-1,2$: $z(\mu_n(x))$ real to $10^{-8}$ and
 between the two zeros of $\mathcal E_{\mathbf M}$; the real Floquet solution at each branch point, its $|n|$ zeros,
 and the three-point eigenvalue at those zeros equal to the branch point to $10^{-7}$. Control: $q_0=ihR$ gives
-non-real $\mu_n$. So for McKean's reality the segment persists beyond first order; for $H$ the question above
-remains open. That the ends are attained was not found in \cite{BKMcK}, \cite{BKdiv}, \cite{BKinv} or the sections
+non-real $\mu_n$. So for McKean's reality the segment persists beyond first order; for $H$ it does not
+(Proposition~\ref{prop:noconic}). That the ends are attained was not found in \cite{BKMcK}, \cite{BKdiv}, \cite{BKinv} or the sections
 of \cite{McK} read; \cite[Section~3.3]{BK2} observes it in an example. Priority not checked.
 \end{status}
 
@@ -2789,6 +2801,70 @@ arXiv:1112.4973v1 and the published version, pp.~1--3 and the end of Section~4; 
 have the same coefficients in (1.15) and the same last display of the proof. The remainder condition is
 $\sum|w_n|^2/n<\infty$ in the preprint and $\sum n|w_n|^2<\infty$ in the published version. Independent review by Claude,
 2026-12-21 (\#6). Priority check pending.
+\end{status}
+
+\medskip
+\noindent\textbf{The curve of $\mu_1(x)$ is not a conic.}
+For Hill's equation the Dirichlet eigenvalue covers a segment, whatever the size of the potential. We show that for $H$ the ellipse of Proposition~\ref{prop:threepointsmall} does not survive the next order, even
+for the simplest coefficients.
+
+\begin{proposition}\label{prop:noconic}
+Let $q_1=hQ$, $p=hP$ with $Q=2\operatorname{Re}(\alpha e^{2\pi ix})$, $P=2\operatorname{Re}(\beta e^{2\pi ix})$, and suppose that $a_1^+a_1^-\ne0$ in Proposition~\ref{prop:threepointsmall}. If $\beta=0$, then $\mu_1(x)$ is purely imaginary for small $h$. If $\beta\ne0$,
+then for all sufficiently small $h\ne0$ the set $\{\mu_1(x):x\in\R\}$ is not contained in the zero set of any real polynomial of degree at most two in the plane.
+\end{proposition}
+
+\begin{proof}
+If $p=0$, complex conjugation takes $H$ to $-H$, so $-\overline{\mu_1(x)}$ is a three-point eigenvalue as well, and by uniqueness it is $\mu_1(x)$. Let $\beta\ne0$. Write $t=t_1$, $w=e^{2\pi ix}$, $\lambda=it^3+\delta$, $r_\pm=-\frac t2\pm\pi i$ and $a_\pm=a_1^\pm$.
+
+\emph{The equation for $\mu_1$.} For small $h,\delta$ the solutions that belong to the two multipliers near $e^{r_-}$ have a basis $Y(x)=e^{r_-x}\,l(x)\,e^{\mathsf Kx}$, where $\mathsf K$ is a small $2\times2$ matrix and $l=(l_+,l_-)$ has period one. We normalize it so that the Fourier coefficients of $l$ of index $1$ and $0$
+are $(1,0)$ and $(0,1)$. The third Floquet solution has no zeros. Hence there is a solution that vanishes at $x$, $x+1$, $x+2$ exactly when $l(x)$ and $l(x)e^{\mathsf K}$ are dependent, that is, when $l(x)$ and $l(x)\mathsf K$ are. With $\varrho=l_+/l_-$ this is
+\begin{equation}\label{eq:frameeq}
+ \varrho\,\mathsf K_{+-}+\mathsf K_{--}-\mathsf K_{++}-\varrho^{-1}\mathsf K_{-+}=0 .
+\end{equation}
+Compare the Fourier coefficients of index $1$ and $0$ in $\psi_{xxx}=(t^3-i\delta)\psi-h(Q\psi_x+\frac12Q_x\psi+iP\psi)$. With $D=\operatorname{diag}(r_+,r_-)$,
+\[
+ 3D^2\mathsf K+3D\mathsf K^2+i\delta+h(V+\hat Q\mathsf K)=O(h^2)+O\bigl((|h|+|\delta|)^3\bigr),\quad
+ V=-\begin{pmatrix}0&a_+\\a_-&0\end{pmatrix},\quad \hat Q=\begin{pmatrix}0&\alpha\\\bar\alpha&0\end{pmatrix},
+\]
+where the term $O(h^2)$, from the other modes, does not depend on $x$ or $\delta$ to this order. Solve for $\mathsf K$, put $b_+=\frac t2\alpha+i\beta$, $b_-=\frac t2\bar\alpha+i\bar\beta$, and multiply \eqref{eq:frameeq} by $\sqrt3t^2$. This gives, up to third-order terms,
+\[
+ -\delta+h\Bigl(A\varrho+\frac B\varrho\Bigr)-\frac{i\delta^2}{3t^3}+\frac{ih\delta}{3\sqrt3\,t^3}\Bigl(b_+\varrho-\frac{b_-}\varrho\Bigr)+h^2\Bigl(c_1\varrho+c_2+\frac{c_3}\varrho\Bigr)=0,
+\]
+with constants $c_i$ and $A=\omega a_+/\sqrt3$, $B=-\omega^2a_-/\sqrt3$. The first corrections to $l_+$ and $l_-$ come from the modes of index $2$ and $-1$. For these $(r_++2\pi i)^3-t^3=-18\omega t^3$ and $(r_--2\pi i)^3-t^3=-18\omega^2t^3$, so
+\[
+ \varrho=w\bigl(1+h(\kappa_+w-\kappa_-w^{-1})\bigr)+O(h^2),\quad
+ \kappa_+=\frac{(-\frac12+i\sqrt3)t\alpha+i\beta}{18\omega t^3},\quad \kappa_-=\frac{(-\frac12-i\sqrt3)t\bar\alpha+i\bar\beta}{18\omega^2t^3}.
+\]
+
+\emph{The second order.} So $\mu_1-it^3=hF+h^2G+O(h^3)$, where $F=Aw+Bw^{-1}$ and $G$ has frequencies between $-2$ and $2$. Its coefficients at $w^{2}$ and $w^{-2}$ are $Am_+$ and $Bm_-$ with
+\[
+ m_+=\frac{i(b_+-\omega a_+)}{3\sqrt3\,t^3}+\kappa_+,\qquad m_-=\frac{-i(b_--\omega^2a_-)}{3\sqrt3\,t^3}+\kappa_- .
+\]
+Since $\bar b_+=a_-$ and $\bar a_+=b_-$, the terms in $\alpha$ cancel in the following difference:
+\begin{equation}\label{eq:secondorder}
+ m_--\overline{m_+}=\frac{\omega\bar\beta\,(i-2\sqrt3)}{9t^3}\ne0 .
+\end{equation}
+
+\emph{No conic, $|A|\ne|B|$.} Suppose that real polynomials $f_h\ne0$ of degree at most two vanish on the sets $(\mu_1-it^3)/h$ for a sequence $h\to0$. Use the real linear coordinate $U(\cdot)$ in which $U(F)=w$, that is $U(\eta)=(\bar A\eta-B\bar\eta)/(|A|^2-|B|^2)$, and normalize the coefficient vectors
+of the polynomials to length one. A limit $f$ vanishes on the unit circle, so $f=c(|\eta|^2-1)$, $c\ne0$. Now $0=f_h(w)+h\,df_h(w)[U(G)]+O(h^2)$, and $f_h(w)$ has frequencies between $-2$ and $2$. Hence the coefficient of $\operatorname{Re}(\bar wU(G))$ at $w^{-3}$ is zero. But
+it is
+\[
+ \frac{\bar ABm_--B\bar A\overline{m_+}}{2(|A|^2-|B|^2)}\ne0 .
+\]
+
+\emph{No conic, $|A|=|B|$.} Here $F$ moves on a segment, $e^{-i\phi}F=A'w+\bar A'w^{-1}$ is real for some $\phi$, and by Proposition~\ref{prop:threepointsmall} $\alpha=qe^{i\theta}$, $\beta=se^{i\theta}$ with real $q$ and $s\ne0$. In the coordinates $\operatorname{Re}\eta$ and $h^{-1}\operatorname{Im}\eta$ of $\eta=e^{-i\phi}(\mu_1-it^3)/h$ the
+curves converge to $(X,Y)$ with $X=e^{-i\phi}F$, $Y=\operatorname{Im}(e^{-i\phi}G)$. By \eqref{eq:secondorder} the coefficient of $Y$ at $w^2$ is
+\[
+ Y_2=\frac{A'(m_+-\overline{m_-})}{2i}=\frac{A'\omega^2\beta(i+2\sqrt3)}{18i\,t^3}.
+\]
+As $A'^2=A\bar B=-\frac{\omega^2}3e^{2i\theta}(\frac14t^2q^2+s^2)$, the quotient $Y_2/A'^2$ is a real multiple of $\omega(i+2\sqrt3)=\frac12(-3\sqrt3+5i)$, which is not real. A polynomial of degree at most two that vanishes on the limit curve therefore vanishes identically: compare
+the coefficients of $w^4$, $w^3$, $w^2$ and $w$ in this order. For $w^2$ note that $Y_2$ and $A'^2$ are linearly independent over $\R$. As before, compactness excludes conics for small $h\ne0$.
+\end{proof}
+
+\begin{status}
+Added on 2026-12-28. The question was answered first by Codex (issue 340, notes/review-paper-two-340.md) with an additional harmonic of index at least $6$ in $P$; the periodic frame and the compactness argument are from there.
+Claude found that the harmonic is not needed and computed \eqref{eq:secondorder}. \texttt{check\_conic\_residual.py} solves the three-point determinant at finite $h$ for random $\alpha,\beta$: the coefficients at $w^{\pm2}$ agree to a relative error of $1.3\cdot10^{-6}$, and
+the distance to the best conic divided by $h$ is $0.001165$ for $h=0.4,\dots,0.05$, as predicted. Codex's script \texttt{check\_ellipse\_obstruction.py} tests his example. Independent review of this version and priority open.
 \end{status}
 
 \section{The non-self-adjoint case}\label{sec:nsa}

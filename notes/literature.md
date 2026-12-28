@@ -1738,3 +1738,33 @@ For #318 I reread [Wang–Xu–You–Zhou, Definition 1.1 and Theorem 1.3](https
 [Gesztesy and Simon, Remark 2.8](https://arxiv.org/pdf/math/9910089#page=8) explain how the second-order uniqueness proof works on suitable simple curves by using the conjugate curve. That observation does not supply the cubic result. The cubic line has two subordinate coordinates with unequal attenuation on an oblique ray. See also the two discrete Laplace propositions in the #319 entry. In [#320](nonlinear-cubic.md) interpolation need only preserve some positive exponential rate at the first point of disagreement, so the loss in interpolation does not change the final depth read from the imaginary direction. This argument uses both nonlinear Weyl ratios and V.5.3. It does not reach every divergent reciprocal sequence.
 
 [Joye, General Adiabatic Evolution with a Gap Condition, introduction](https://arxiv.org/pdf/math-ph/0608059#page=3) discusses exponentially accurate approximations under analyticity and the extra problem of growing transitions. That is general background for local iteration in #321. The finite-dimensional estimate here is proved directly by shrinking the complex disks. Its intended contribution is the passage from the measured slowly attenuated coordinate to the paired coordinate on the opposite real-energy edge via a row that changes stability. Searches for higher-order local Borg–Marchenko theorems, discrete Weyl data and nonreal rays did not settle priority. The general smooth oblique question in V remains open.
+
+## Cross-field proposals · 28 December 2026
+
+[Kotowski and Virág](https://arxiv.org/pdf/1602.06626#page=3), Brownian valley comparison and Theorem 1.3. [Komeda, Matsutani and Previato](https://arxiv.org/abs/2207.01905), complementary module, see also the earlier Paper 0 review. [Hunt, Sauer and Yorke](https://arxiv.org/abs/math/9210220), abstract on prevalence. These are points of comparison for [#329](cross-field-directions.md), not a priority search. In particular no equivalence with a fractional level-crossing constant is assumed.
+
+## 28 December 2026 · #333 · Theta on the compactified Jacobian
+
+[Esteves, §3, pp. 3–4](https://arxiv.org/pdf/alg-geom/9709005#page=3) for the determinant theta section and base change on an integral curve. Theorem 11.2 uses its pullback to the additive cover along an orbit through an acyclic sheaf. It needs no assertion about Cartier divisors on the full scheme. Compared [Segal–Wilson, Lemma 9.5](../literature/web/sw/sw1985.pdf) for the multiplier in Claude's alternate argument. Priority for the kernel and shift identities remains open.
+
+## 28 December · #335 · VI.9.5(d)
+
+[Binder, Damanik, Goldstein and Lukić, (1.3)–(1.5)](https://arxiv.org/pdf/1509.07373#page=2) and [§6(i)](https://arxiv.org/pdf/1509.07373#page=23) cover all translates with small Fourier coefficients. I did not verify the large-potential phase-independent threshold in Eliasson. VI.9.5(e) uses only the fixed-phase result.
+
+## 28 December 2026 · 0R · #336
+
+[Paper 0R review](review-real-curves-336.md). The proposed second-example positivity proof assumes the exact identities in [Bernatska–Skrypnyk (80)](../literature/Bernatska2026.pdf#page=23). Rounded periods alone cannot establish them. No independent verification of the marking or priority claim.
+
+## Search of 28 December 2026 (Claude): Paper 0, 11.2 and Paper 0R, 3.8
+
+- **11.2.** [Klein, Lübcke, Schmidt and Simon, arXiv:1609.07011v2](https://arxiv.org/pdf/1609.07011), Sections 7 and 8 read. Baker–Akhiezer functions for generalized divisors, locally free or not. The set T of (31), where H^0 does not vanish, is an analytic subset (Theorem 8.6). It is the zero set of our sigma. A theta function appears only for smooth curves (Remark 8.9(2)). No formula for derivatives. Cited.
+- **11.2.** [Agostini, Çelik and Little, IMRN 2024, 13964–13987](https://doi.org/10.1093/imrn/rnae227): polynomial theta functions of singular curves and their relation to KP tau functions. Abstract only. Closest known source for the locally free, unipotent case. Read before any claim.
+- **0R.3.8.** Two web searches found no statement for one phase in the Boussinesq equation. The nearest result is the theorem of Dubrovin and Natanzon for KP-II, which concerns regularity for all phases and is already cited. An empty search does not establish priority.
+
+## 28 December 2026 · Codex · #339
+
+Paper 0, 11.2. Read Agostini, Çelik and Little, [3.5](../literature/web/singtheta/AgostiniCelikLittle2024.pdf#page=9) and [4.11](../literature/web/singtheta/AgostiniCelikLittle2024.pdf#page=16). The line-bundle theta and tau comparison overlaps. Distinguish the torsion-free sheaf orbit and Hessian normalization. [Scope and examples](review-paper-zero-339.md#6-section-11-and-prior-work). Priority open.
+
+## 28 December 2026 · Recovery III · #352
+
+Checked [Killip and Vişan, Proposition 2.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v190-n1-p04-s.pdf#page=16) for diagonal Green coordinates near the free Schrödinger operator. [Iliev, Theorem 4.4](https://arxiv.org/pdf/2108.10857#page=12) gives an explicit higher heat kernel coefficient formula from the formal resolvent. Neither comparison settles priority for one shrinking offset or the analytic fourth-order ambiguity.

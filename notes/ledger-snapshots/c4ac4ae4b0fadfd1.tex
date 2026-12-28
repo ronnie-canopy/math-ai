@@ -1,0 +1,53 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 10.9 thm:projectorlattice
+In the setting of Proposition~\ref{prop:tracegreen}, let $M$ be the $R$-span
+of the entries of $\Pi=\sum_i J_{h_i}h_i^\vee$.
+\begin{enumerate}
+\item[(i)] $M=S^\vee$, and the torsion modules
+$\mathcal A^\vee/M$ and $S/\mathcal A$ have the same elementary divisors.
+\item[(ii)] In the setting of Theorem~\ref{thm:weierstrass} let $M_1$ be
+the $R$-span of the first row of $\Pi$, and $I_{\Dd(x)}$ the ideal of
+functions in $\mathcal A$ vanishing on $\Dd(x)$ with multiplicities. Then
+\[
+ M_1=I_{\Dd(x)}M,\qquad \dim_\C M/M_1=g .
+\]
+For almost every constant complex row $c\in\C^{1\times p}$ the entries
+of the first row and of $c\Pi$ together generate $M$ over $R$,
+simultaneously for all $x$ in any given real interval of regularity.
+\end{enumerate}
+
+(i) The trace pairing is nondegenerate and
+$\operatorname{Tr}(b\Pi)=J_b$ entry by entry. The representation is
+faithful by Proposition~\ref{prop:tracegreen}, so $M$ has full rank and
+$M^\vee$ consists of the $b$ for which $J_b$ has entries in $R$.
+Every $Q$ as above commutes with $L_p$ by cancellation and is regular at
+$x$ by division by the monic operator $d(L_p)$ after scaling $d$ to be
+monic. Thus $J_b=J_Q$ is polynomial.
+
+Conversely suppose $J_b$ is polynomial and write $b=A/d(z)$. At any root
+$z_0$ of $d$, $J_A(z_0)=0$. Since $A$ commutes with $L_p$, it takes every
+solution at $z_0$ to a solution with zero initial jet. The remainder on
+right division by $L_p-z_0$ annihilates a fundamental system, so is zero.
+The quotient commutes with $L_p$ and has matrix $J_A/(z-z_0)$. Repeating
+for every factor, including repetitions, gives $b\in S$. Thus $M^\vee=S$.
+Dualizing gives the first assertion. In Smith bases for $\mathcal A\subset S$
+the same diagonal factors describe $S^\vee\subset\mathcal A^\vee$ in
+the dual bases.
+
+(ii) Both spans are $\mathcal A$-modules since $a\Pi=\Pi J_a$ for
+$a\in\mathcal A$. Locally at any finite point write $\Pi=wv/(vw)$
+with nonvanishing right and left frames as in Theorem~\ref{thm:weierstrass}.
+Some component of each frame is a unit. The fractional ideal of all entries
+is therefore generated locally by $1/(vw)$ and that of the first row by
+$w_1/(vw)$. This gives the ideal identity, and the length is the sum of
+the vanishing orders of $w_1$, namely $g$. The same calculation for
+$c\Pi$ shows that it suffices to avoid $cw=0$ wherever $w_1=0$.
+
+For clarity, the exceptional rows remain a null set even as $x$ varies.
+Propagating a local eigenframe from one initial point makes $w$ smooth in
+$x$ and holomorphic in a local curve parameter $t$. Near a zero of
+multiplicity $k$ in $t$, all zeros of that same multiplicity lie on the
+smooth graph obtained by solving $\partial_t^{k-1}w_1=0$ for $t$.
+These graphs admit a countable cover by such charts, taking multiplicities
+separately. On each graph solve $cw=0$ for one complex entry of $c$ using
+a nonzero component of $w$. The exceptional rows lie in countably many
+smooth images of real dimension at most $1+2(p-1)<2p$, as claimed.

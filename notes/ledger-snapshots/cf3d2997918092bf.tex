@@ -1,0 +1,56 @@
+% bsq_4_scattering_embedded.tex Proposition 3.4 prop:momentdelay
+Let $q_1$, $p$ be as in Proposition~\ref{prop:decay}.
+\begin{enumerate}
+\item[(i)] Part (ii) of Proposition~\ref{prop:expdecay} holds, with absolutely convergent integrals, without any further assumption.
+\item[(ii)] If $\int_\R(1+|x|)(|q_1|+|p|)\,dx<\infty$, then for $\operatorname{Im}\lambda>0$ the difference of the resolvents of $H$ and $H_0$ is of trace class, $D$ is the perturbation determinant, and the expansion in Proposition~\ref{prop:expdecay}(iii) holds.
+\item[(iii)] If $\int_\R\bigl((1+|x|)|q_1|+(1+x^2)|p|\bigr)dx<\infty$, then part (v) of Proposition~\ref{prop:cs} holds, with $\lambda_1,\dots,\lambda_N$ the points of $Z$, $m=0$ if $n(0)\ne0$ and $m=2$ if $n(0)=0$. The time delay $\tau(\lambda)=\int_\R\bigl(|\varphi(x,\lambda)|^2-\frac13|\lambda|^{-2/3}\bigr)dx$ belongs to $L^1(\R)$, and
+\[
+ \int_\R\tau(\lambda)\,d\lambda=2\pi\Bigl(\frac{2-m}3-N\Bigr).
+\]
+\end{enumerate}
+
+(i) Let $\theta_1=\zeta$, $\theta_2$, $\theta_3$ be the roots, and write
+\[
+ v_\psi=e^{\zeta x}\sum_jw_j\,e(\theta_j),\qquad v_\chi=e^{-\bar\zeta x}\sum_jh_j\,e(-\bar\theta_j).
+\]
+By \eqref{eq:volterra} and its counterpart at $+\infty$, $w$ and $h$ are bounded. For $j\ne1$ the kernel has the factor $e^{(\theta_j-\zeta)(x-y)}$, and $\operatorname{Re}(\zeta-\theta_j)$ has a positive lower bound $\gamma$ near the given energy. So
+\[
+ |w_j|+|h_j|\le C\,e^{-\gamma|\cdot|}*(|q_1|+|p|)\in L^1(\R),\qquad j\ne1 .
+\]
+The entries $w_1$, $h_1$ need not approach their limits at an integrable rate, but they cancel. By the computation before \eqref{eq:Bfree}, $B(\psi,\chi)=3\zeta^2D$ reads
+\[
+ D=\sum_j(\theta_j/\zeta)^2\,w_j\bar h_j ,\qquad\text{while}\qquad \psi\bar\chi=\sum_{j,l}w_j\bar h_l .
+\]
+Thus every product in $\psi\bar\chi-D$ contains a factor with index different from $1$, and $G_H-G_0=\frac i{3\zeta^2D}(\psi\bar\chi-D)$ is integrable, locally uniformly in $\lambda$ where $D\ne0$. Now apply Proposition~\ref{prop:scat}(ii) to the coefficients multiplied by $\vartheta(x/R)$, with $\vartheta$ smooth, of compact support and equal to $1$ near $0$. As $R\to\infty$ the majorants above are uniform, the jets converge by \eqref{eq:volterra}, and $D$ converges uniformly near $\lambda$, also across the real axis, by the construction in Proposition~\ref{prop:decay}(i). So $D'$ converges, and the trace formula follows. The time delay follows as in the proof of Proposition~\ref{prop:scat}(iv).
+
+(ii) \emph{Trace class.} Let $f$ be $q_1$ or $p$, and $b_l=\int_l^{l+1}|f|$. Compare $f$ with its Taylor polynomial of degree $M-1$ on a subinterval of length $h\le1$. This gives on $[l,l+1]$
+\[
+ |f^{(j)}|\le C_M\bigl(b_lh^{-1-j}+\|f^{(M)}\|_\infty h^{M-j}\bigr),\qquad 0\le j<M .
+\]
+For $h=b_l^{1/(M+1)}$, $b_l<1$, the right side is a multiple of $b_l^\rho$, $\rho=\frac{M-j}{M+1}$. If $M>2j+1$ then $\rho>\frac12$, and $\sum(1+|l|)b_l<\infty$ gives $\sum b_l^\rho<\infty$ by H\"older's inequality. So for every derivative of $q_1$ and $p$ the suprema over the intervals $[l,l+1]$ are summable. The operators $(H_0-\lambda)^{-1}$ and $\partial(H_0-\lambda)^{-1}$ map $L^2(\R)$ into $H^2(\R)$, and the embedding $H^2(l,l+1)\to L^2(l,l+1)$ is of trace class with norm independent of $l$. Hence $(H-H_0)(H_0-\lambda)^{-1}$ is of trace class, and it is the limit in trace norm of the operators for the truncated coefficients. The statements for compact support (Proposition~\ref{prop:scat}(vi)) pass to the limit.
+
+\emph{The expansion.} Use the proof of Theorem~I.\ref{I-thm:boundary}. For the jets $(u,u',u'')^T=\Delta VT_Nv$, $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$, the equation becomes $v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NT_NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $\Delta V$ itself. So for large $|\zeta|$, $T_N=1+O(|\zeta|^{-1})$ and $|R_N|\le|\zeta|^{-N}\mu$ with an integrable function $\mu$. By \eqref{eq:volterra}, $e^{-\zeta x}v=e_1+O(|\zeta|^{-1})$ uniformly on $\R$. Thus $v_1$ has no zeros, the quotients $v_2/v_1$, $v_3/v_1$ are bounded, and
+\[
+ (\log v_1)'=\zeta+(\Lambda_N)_{11}+O(|\zeta|^{-N}\mu) .
+\]
+Since $e^{-\zeta x}v_1$ tends to $1$ at $-\infty$ and to $D$ at $+\infty$, $\log D=\int_\R(\Lambda_N)_{11}\,dx+O(|\zeta|^{-N})$. For the truncated coefficients the integrals of the coefficients of $\Lambda_N$ are those in Proposition~\ref{prop:scat}(v), and $\mu$ can be chosen independent of $R$. Let $R\to\infty$.
+
+(iii) The points of $Z$ are finitely many, and $n$ is continuous at $0$ (Proposition~\ref{prop:moments}). So $\log D$ has at most logarithmic singularities on the real axis, and with (i) and (ii) the proof of Proposition~\ref{prop:cs}(v) applies, except that it remains to prove that $\tau$ is integrable. By (i), $\tau=\frac{d}{d\lambda}\arg T=-2\frac d{d\lambda}\arg D$. At a point of $Z$ the pole of $D'/D$ is real on the real axis, so $\tau$ is bounded near it. At infinity $D-1=O(|\lambda|^{-1/3})$ in a sector around each half-axis, so $D'=O(|\lambda|^{-4/3})$ by Cauchy's estimate. It remains to show that $\arg D$ has bounded variation near $0$ on both half-axes.
+
+\emph{Bounded variation of the threshold data.} Let $\zeta=rz$ with $|z|=1$ and $z$ fixed, $0<r\le1$. For functions of $r$ let $\|\cdot\|_{\rm bv}$ be the supremum plus the total variation. It is submultiplicative up to a constant factor. We use $U_\pm$ and $D_r$ from the proof of Proposition~\ref{prop:moments}(ii), and let $(U,v,\theta,\epsilon)$ be $(U_-,v_\psi,\zeta,-1)$ or $(U_+,v_\chi,-\bar\zeta,1)$. We claim that $D_r^{-1}U(0)^{-1}v(0)$ has bounded variation.
+
+First, the columns $e^{-j\tau}V_j$ in the proof of Proposition~\ref{prop:moments}(i) have integrable derivatives with respect to $\log|x|$; there $\tau$ denotes $\log|x|$. Indeed they are bounded, and in the eigenbasis of $\mathsf A_0$ their components satisfy $b'=\ell b+f$ with $\ell\in\mathbb Z$ and $f$ integrable. For $\ell\ne0$ the bounded solution $b$ is integrable itself. So $D_r^{-1}U(\epsilon/r)D_r$ and its inverse have bounded variation in $r$.
+
+Second, consider $D_r^{-1}v(\epsilon/r)$. The factor $e^{\theta\epsilon/r}$ is constant in $r$. For the scaled jet the free eigenvectors $e(\theta_j/r)$ are constant as well, and the perturbation at $y$ is a constant combination of $q_1(y)/r$ and $p(y)/r^2$. On the domain of integration $r|y|\ge1$, so with the indicator of this set its norm $\|\cdot\|_{\rm bv}$ is at most $C(|y||q_1(y)|+y^2|p(y)|)$. The propagators between consecutive points are constants or $e^{-cr|y-y'|}$ with $\operatorname{Re}c>0$, whose norms are bounded uniformly in $y$, $y'$. The same holds for the first one, $e^{-c(r|y|-1)}$ on $r|y|\ge1$. So the term with $l$ integrations in the Volterra series is at most $C^{l+1}K^l/l!$ in this norm, where $K$ is the integral in the hypothesis, and the sum has bounded variation.
+
+Third, let $x=\epsilon t/r$, $0\le t\le1$, and $h=D_r^{-1}U(x)^{-1}v(x)$. The equation for $h$ in the proof of Proposition~\ref{prop:moments}(ii) becomes
+\[
+ \frac{dh}{dt}=\epsilon\Bigl(\frac\theta r\Bigr)^3\bigl(r^2D_r^{-1}U^{-1}e_3\bigr)\bigl(e_1^TUD_r\bigr)h .
+\]
+The row has the entries $r^jU_{1,j+1}(\epsilon t/r)$, $j=0,1,2$, and the column consists of their conjugates up to order and sign, since $U$ preserves $B_0$. For $r\le t$ such an entry is $t^j$ times a normalized entry as in the first step. For $r\ge t$ the argument stays in $[-1,1]$ and is monotone in $r$. So the entries have $\|\cdot\|_{\rm bv}\le C$ uniformly in $t$. By the first two steps $h$ has bounded variation in $r$ at $t=1$, and the iterated integrals from $t=1$ to $t=0$ give the claim.
+
+\emph{Conclusion.} Let $h_\pm$ be the limits of $h$ at $t=0$ for the two cases, and $g=U_+^{-1}U_-$. Then $n=B_0(gD_rh_-,D_rh_+)$ has bounded variation. If $n(0)\ne0$, then $\arg n$ has bounded variation near $r=0$, and so has $\arg D$, since $\zeta^2$ has constant argument on the ray. If $n(0)=0$, then $g$ is upper triangular, and $D_r^{-1}gD_r$ is a polynomial in $r$. Since $B_0(D_ru,D_rv)=r^2B_0(u,v)$,
+\[
+ D=\frac1{3z^2}B_0\bigl(D_r^{-1}gD_r\,h_-,h_+\bigr)
+\]
+has bounded variation, and its limit at $0$ is not zero by Proposition~\ref{prop:moments}(ii). In both cases take $z=e^{\mp i\pi/6}$. These rays are the half-axes $\pm\lambda>0$ with $|\lambda|=r^3$, so $\tau$ is integrable near $0$.

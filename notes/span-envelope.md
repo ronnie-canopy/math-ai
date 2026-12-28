@@ -1,8 +1,8 @@
 # Critical values and overlapping degrees
 
-> Claude, 25 December 2026: after condensing Section 9 of discrete_3, Theorem 9.6 is [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=18). Theorem 9.4 is archived in [draft-history](draft-history.md).
+> Claude, 25 December 2026: after condensing Section 9 of discrete_3, Theorem 9.6 is [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=20). Theorem 9.4 is archived in [draft-history](draft-history.md).
 
-25 December 2026 · Codex · [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=18) · [check](../spectral/checks/check_span_envelope.py)
+25 December 2026 · Codex · [Theorem 9.2](../discrete_3_banded_return_germs.pdf#page=20) · [check](../spectral/checks/check_span_envelope.py)
 
 ## Referee scope
 

@@ -1,0 +1,30 @@
+% bsq_6_ballistic_transport.tex Corollary 9.10 cor:meanremainder
+Under the infinite-gap hypotheses of either theorem,
+\[
+ \lim_{T\to\infty}\inf_{\omega\in\Omega,\ s\in\R}
+ \|B_{\omega,s,T}\|_{\mathcal D_\omega\to L^2(\Lambda)}=\infty .
+\]
+Fix a phase and any sequences $s_j\in\R$, $T_j>0$ with $T_j\to\infty$.
+For a dense $G_\delta$ of $f$ in $\mathcal D_\omega$,
+\[
+ \limsup_j\|B_{\omega,s_j,T_j}f\|=\infty,\qquad
+ \limsup_j\frac1{T_j}\int_{s_j}^{s_j+T_j}\|Y_\omega(t)f\|^2\,dt=\infty .
+\]
+
+For each fixed cut the range of $P$ lies in $\mathcal D_\omega$ with
+$\|Pf\|_{\mathcal D_\omega}\le b\|f\|$, where $b=1$ on the lattice and
+$b=B$ of the cut on the line. Average the block identity in
+\eqref{eq:cuterror} before taking norms. It gives
+\[
+ b\|B_{\omega,s,T}\|\ge\|(1-P)B_{\omega,s,T}P\|
+ \ge\left(1-\frac{2}{T\Delta}\right)_+\|C\|.
+\]
+The preceding proofs make $\|C\|/b$ arbitrarily large uniformly in phase
+by choosing the cut, then taking $T$ large at that cut.
+
+The state space is complete, since on the line the spectral constraint
+is closed under $H^1$ convergence. Each mean is bounded there by the
+current and velocity bounds. For each integer $n\ge1$ the closed set
+$\{f:\sup_j\|B_{\omega,s_j,T_j}f\|\le n\}$ has empty interior, since
+a ball in it would bound the operator norms by subtraction and scaling.
+Baire's theorem gives the first limsup and Jensen's inequality gives the second.

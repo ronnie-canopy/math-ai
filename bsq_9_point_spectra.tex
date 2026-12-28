@@ -43,7 +43,7 @@ Zero may be included or omitted.
 For $n=3$, the Lax operator $H=i(\partial^3+q_1\partial+\frac12q_{1,x})-p$ of the Boussinesq hierarchy, the condition is
 $\sum\sqrt{|E|}<\infty$. Here the two integrals $\int|q_1|$ and $\int|p|$ decide, up to absolute constants, which lists
 are possible, and for one eigenvalue tending to zero the limiting pairs of the two integrals, on the scale $\sqrt{|E|}$, are determined exactly. If $p=0$ the nonzero eigenvalues form precisely the symmetric sets
-with $\sum|E|^{1/3}<\infty$. For every set with this sum finite, symmetric or not, and arbitrary positive norming constants there is a system of infinitely many embedded solitons. We also describe what the scalar potential alone can do: it produces no
+with $\sum|E|^{1/3}<\infty$. For every set with this sum finite, symmetric or not, and arbitrary positive norming constants there is a system of infinitely many embedded solitons. In every odd order a single coefficient of order $j\ge1$ in the derivatives produces exactly the sets with $\sum|E|^{(n-1-j)/n}<\infty$, which must be symmetric if $j$ is odd. The scalar potential alone, $j=0$, produces no
 eigenvalues, and in order three a phase integral characterizes its transfer matrices at one energy.
 \end{abstract}
 
@@ -81,6 +81,9 @@ individual costs (Theorems~\ref{thm:clustercost} and~\ref{thm:criticalpair}).
 In order $n=2k+1$ the condition $\sum |E|^{(n-2)/(n-1)}<\infty$ is again sufficient.
 The two lowest coefficients suffice, and one can prescribe multiplicities from
 $1$ to $k$ (Section~\ref{sec:oddpoint}). The choice of coefficient matters.
+A single coefficient of order $j\ge1$ allows exactly the sets with $\sum|E|^{(n-1-j)/n}<\infty$,
+symmetric about zero if $j$ is odd, and the scalar potential $j=0$ allows none
+(Theorem~\ref{thm:onehigher}).
 Section~\ref{sec:scalar} explains the restriction on transfers when only the scalar
 potential is available.
 
@@ -1216,16 +1219,22 @@ Let $n=2k+1\ge3$, let the coefficients be smooth, integrable and bounded with al
  \sum_{E\ne0}\min\bigl\{(\kappa_E/s)^a,(\kappa_E/s)^\beta\bigr\}\le C_n\sum_js^{-p_j}\|c_j\|_1 .
 \end{equation}
 If only one $c_j$, $j\ge1$, is present, then $\sum_E|E|^{(n-1-j)/n}\le C_n\|c_j\|_1$.
-\item[(ii)] Fix $1\le j\le n-2$ and suppose that $H$ has a nonzero eigenvalue for some integrable $c_j$ with compact support, with the equation interpreted in quasi-derivatives, and all other coefficients zero. Then a set $\mathcal S\subset\R\setminus\{0\}$ is the point spectrum of $H$ for some $c_j$ alone if and only if
+\item[(ii)] Fix $1\le j\le n-2$. A set $\mathcal S\subset\R\setminus\{0\}$ is the point spectrum of $H$ for some $c_j$ alone if and only if
 \[
  \sum_{E\in\mathcal S}|E|^{(n-1-j)/n}<\infty,\qquad\text{and $\mathcal S=-\mathcal S$ if $j$ is odd.}
 \]
 All eigenvalues can be made simple, and the infimum of $\|c_j\|_1$ is comparable to the sum, with constants depending on $n$ and $j$.
-\item[(iii)] The hypothesis of (ii) holds for $j=1$, for all odd $j\le n-4$, and, with computer assistance, for all $j\ge1$ if $n=5,7,9$.
+\item[(iii)] For $j=n-2$ every $E\ne0$ is an eigenvalue of $H$ for some $c_j$ alone, with support in any prescribed open interval.
 \end{enumerate}
 \end{theorem}
 
-We do not know whether it holds for even $j$ and for $j=n-2$ when $n\ge11$. For $j=1$ see Theorem~\ref{thm:oddrealcontrol}, which also allows multiplicities and the eigenvalue zero.
+So each coefficient except the scalar potential $c_0=r_0$ can produce every list that its norm allows, and $r_0$ alone produces none (Theorem~\ref{thm:oddbudgets}(i)). For $j=1$ Theorem~\ref{thm:oddrealcontrol} also allows multiplicities and the eigenvalue zero.
+
+\emph{Why $j\ge1$ suffices.} By scaling and a joining argument everything follows from one eigenvalue at one energy. Look for it with a coefficient concentrated at a few points, so that the eigenfunction solves the free equation with point sources. The sources must cancel the oscillating free solution on both sides, and real coefficients must produce them. For even $j$ and two sources a distance $x$ apart these conditions reduce to one equation, $\operatorname{Im}K(x)=0$ with $K$ from \eqref{eq:sourcekernel}. For fixed $j$ and $n\to\infty$
+\[
+ 2\pi\operatorname{Im}K(x)\to2\sin x\int_0^1p^j\cos(px)\,dp .
+\]
+For $j=0$ this is $2x^{-1}\sin^2x\ge0$. For $j\ge2$ it changes sign. For $j=n-2$ pulses can exchange the derivatives of order $k-1$ and $k+1$ of a solution without changing the others, and this turns a suitable solution that decays on the left into its mirror image.
 
 \begin{proof}[Proof of (i)]
 By dilation let $s=1$. Put $b=\beta$ if $r_0=0$ and $b=n-2$ otherwise, and
@@ -1253,7 +1262,7 @@ Reserve $r_0\ne0$, $h_I>1$, $\kappa_E<1$ for the last case. Otherwise, if $\kapp
 \end{proof}
 
 \begin{proof}[Proof of (ii)]
-Necessity is (i). For odd $j$ complex conjugation takes $H$ to $-H$. Let $\mathsf C$ be the matrix $\mathsf R_m$ or $\mathsf G_m$ of $c_j$.
+Necessity is (i). At the end we show that a nonzero eigenvalue occurs for some $c_j\in C_c^\infty(\R)$ alone. Now we assume this. For odd $j$ complex conjugation takes $H$ to $-H$. Let $\mathsf C$ be the matrix $\mathsf R_m$ or $\mathsf G_m$ of $c_j$.
 
 \emph{One coefficient controls every list.} Let $\lambda_1,\dots,\lambda_N$ be nonzero and different, and for odd $j$ with different absolute values. We claim that $(\mathsf N-i\lambda_i\mathsf Y)_i$ and the diagonal $\mathsf C$ generate $\mathfrak g^N$. For one energy the eigenvalues $z^n=-i\lambda$ form a regular polygon with an odd number of corners, so the differences of two corners are all different. In the eigenbasis the entries of $\mathsf C$ are nonzero multiples of $(zz')^m$ or $(zz')^m(z+z')$, and none is zero, since $n$ is odd. So repeated brackets with $\mathsf N-i\lambda\mathsf Y$ give all root vectors, and the complexified algebra is $\mathfrak{sl}_n(\C)$. For several energies it suffices to exclude an automorphism of $\mathfrak g$ that fixes $\mathsf C$ and takes one energy to another. It preserves
 \[
@@ -1261,29 +1270,83 @@ Necessity is (i). For odd $j$ complex conjugation takes $H$ to $-H$. Let $\maths
 \]
 or replaces this polynomial $P(z)$ by $-P(-z)$. The first gives equal energies, the second opposite energies and odd $j$. As in the proof of Theorem~\ref{thm:oddrealcontrol}, on every interval there is now an arbitrarily small $c_j\in C_c^\infty$, a \emph{regular piece}, at which the derivative of the transfers is onto for all such lists.
 
-\emph{Blocks.} Dilate the given example to the energy $\pm1$. For even $j$ the map $x\mapsto-x$, $c_j\mapsto-c_j$ takes $H$ to $-H$ and gives the other sign. Reserve a free interval on the right. There small $c_j$ move the right decaying plane at the inner endpoint in all directions tangent to the isotropic $k$-planes. For the complexified variations contain all root vectors by the above, and the diagonal part of $\mathfrak g$ preserves the free plane. Fix a local section for these motions. Now smooth the example in $L^1$ and add a small regular piece. The left plane changes little. Move the right plane by the same group element and then slightly further, so that the two planes have exactly one line in common. This gives a smooth block with a regular piece and a simple eigenvalue at $\pm1$. Dilated to $E$ it costs $C|E|^{(n-1-j)/n}$, and it tends to zero with all derivatives as $E\to0$.
+\emph{Blocks.} Dilate the given example to the energy $\pm1$. For even $j$ the map $x\mapsto-x$, $c_j\mapsto-c_j$ takes $H$ to $-H$ and gives the other sign. Reserve a free interval on the right. There small $c_j$ move the right decaying plane at the inner endpoint in all directions tangent to the isotropic $k$-planes. For the complexified variations contain all root vectors by the above, and the diagonal part of $\mathfrak g$ preserves the free plane. Fix a local section for these motions. Now add a small regular piece. The left plane changes little. Move the right plane by the same group element and then slightly further, so that the two planes have exactly one line in common. This gives a smooth block with a regular piece and a simple eigenvalue at $\pm1$. Dilated to $E$ it costs $C|E|^{(n-1-j)/n}$, and it tends to zero with all derivatives as $E\to0$.
 
 \emph{Joining.} Join the blocks as in the proof of Theorem~\ref{thm:oddpoint}, with a new regular piece for each correction, and for odd $j$ with conditions at positive energies only. Before each step exclude the new energy from the old point spectrum, and the preceding energies from the point spectrum of the new block. For $j\ge2$ the polynomials of degree below $m$ solve $Hu=0$ on both sides, so transversality at zero is not available and a block can have further eigenvalues near zero. They do no harm: at each step eigenvalues are removed only from a compact subset of $\R\setminus(\mathcal S\cup\{0\})$, and these subsets exhaust it. Zero is not an eigenvalue, since the coefficient vanishes near $-\infty$. All corrections can be as small as we like.
 \end{proof}
 
-\begin{proof}[Proof of (iii)]
-The case $j=1$ is Theorem~\ref{thm:oddrealcontrol}. Let $j=2m+1$, $m\ge1$, $k'=k-m\ge2$ and $\lambda=1$. We show that the transfers of $g_m$ at this energy fill $G$. Number the coordinates from $0$ to $2k$, and call $m,\dots,2k-m$ the inner ones. Write $\mathsf N=N'+N_b+K$ with the inner shift $N'$, the two links $N_b$ between inner and outer coordinates, and the outer links $K$. For a real row vector $v$ on the inner coordinates let $E_l(v)\in\mathfrak g$ have $v$ in the row $l<m$ and its mirror image in the column $2k-l$. Let $\Lambda$ be the closed convex cone of all $X\in\mathfrak g$ for which $e^{tX}$, $t\ge0$, is a limit of transfers. As before $\mathfrak e=\Lambda\cap(-\Lambda)$ is a Lie algebra, $\Lambda$ is invariant under its group, and $X\in\Lambda$ implies $-X\in\Lambda$ if $e^{tX}$ is almost periodic.
+\begin{proof}[Existence of a nonzero eigenvalue; proof of (iii)]
+Call a matrix a \emph{limit transfer} if it is a limit of transfers at the energy considered for $c_j\in C_c^\infty(\R)$ alone. Products of limit transfers are limit transfers. By the motions of the free planes under ``Blocks'' it suffices to find isotropic $k$-planes $V$ arbitrarily near $V_-$ and limit transfers $M$ for which $MV$ is arbitrarily near a plane that meets $V_+$: realize $V$ on a free interval on the left, approximate $M$, and move $V_+$ on a fixed free interval on the right. Narrow pulses show that $\exp(v\mathsf C)$ is a limit transfer for every real $v$. For $j=1$ see Theorem~\ref{thm:oddrealcontrol}.
 
-\emph{The inner algebra.} At zero energy the inner jets satisfy the equation of order $n-2m\ge5$ with $g_0=\pm g_m$ alone. By Theorem~\ref{thm:oddrealcontrol}(i) their transfers fill the group $L'$ of that order. Compress an interval by $\delta$ as in that proof. The entries that involve outer coordinates are on or above the diagonal at zero energy and tend to those of the identity, and the energy contributes $O(\delta)$. Hence the inner lowering matrix $F'$ and $H'=\operatorname{diag}(k',\dots,-k')$ are in $\mathfrak e$. Under $\operatorname{ad}H'$ the parts $N'$, $N_b$, $K-i\mathsf Y$ of the generator have the weights $1$, $-k'$, $0$. Scaling gives $N'\in\Lambda$, and $-N'\in\Lambda$ by the periodicity of $\exp t(N'-F')$. So $\mathfrak e$ contains the Lie algebra of $L'$, and scaling again gives $N_b,K-i\mathsf Y\in\Lambda$.
+Let $\mathrm P=-i\partial$, so that $i\partial^n=\lambda\mathrm P^n$ with $\lambda=(-1)^{k+1}$. We take this energy $\lambda$. The free equation is $\mathrm P^nu=u$, and $V_-$, $V_+$ are spanned by $e^{ipx}$, $p^n=1$, with $\operatorname{Im}p<0$ and $\operatorname{Im}p>0$.
 
-\emph{The links.} $N_b=E_{m-1}(e_m)$, where $e_m$ is null for the inner form. Since $k'\ge2$, the first simple root string on the inner coordinates has length two, and the half-turn in its $SL_2$ takes $e_m$ to $-e_m$. So $N_b\in\mathfrak e$, and by irreducibility $E_{m-1}(v)\in\mathfrak e$ for all $v$. For null $v$ and $l\ge1$ we have $[E_l(v),K-i\mathsf Y]=-E_{l-1}(v)$, and the second bracket vanishes. Conjugation of $K-i\mathsf Y$ by $\exp tE_l(v)$ and $t\to\pm\infty$ give $E_{l-1}(v)\in\mathfrak e$. So we arrive at $E_0(v)\in\mathfrak e$.
+\emph{The case $j=n-2$.} Let
+\[
+ u(x)=\frac in\sum_{p^n=1,\,\operatorname{Im}p<0}(2-p-p^{-1})\,p^{-k}e^{ipx},\qquad L_l=(\mathrm P^lu)(0).
+\]
+Then $L_{k-d}=-\overline{L_{k+d}}$, and since the summand vanishes at $p=1$,
+\[
+ \operatorname{Im}L_{k+d}=\frac1{2n}\sum_{p^n=1}(2-p-p^{-1})p^d=
+ \begin{cases}1,&d=0,\\-\frac12,&d=\pm1,\\0,&2\le|d|\le k.\end{cases}
+\]
+So $L_l$ is real except for $l=k-1,k,k+1$, and $(\overline{L_{k-1}},\overline{L_k},\overline{L_{k+1}})=-(L_{k+1},L_k,L_{k-1})$. In the derivatives $u^{(l)}=i^l\mathrm P^lu$ this means that the matrix $T$ which maps the three middle coordinates $(a,b,c)$ to $(c,-b,a)$ and fixes the others takes the jet of $u$ to that of $\overline{u(-x)}$. This function decays on the right. So it suffices that $T$ is a limit transfer.
 
-\emph{The inner unitary algebra.} For null $v$ the second bracket of $E_0(v)$ with $K-i\mathsf Y$ is a real multiple, of fixed sign, of $iS(v)$, where $S(v)$ is the inner matrix of rank one belonging to $|v\cdot y|^2$, and the third vanishes. So $\Lambda$ contains $X=\pm iS(e_m)$, with one sign, and its conjugates $X_\theta$ by $\exp\theta(N'-F')$. The mean of $X_\theta$ over the circle commutes with $N'-F'$, which has different imaginary eigenvalues with eigenvectors that are not null. So it generates an almost periodic group and is in $\mathfrak e$. The integral of $X_\theta$ over an arc is in $\Lambda$, and so is its negative, which is the integral over the complementary arc minus that over the circle. Shrinking the arc gives $X\in\mathfrak e$. With $N'$ it generates the inner algebra $\mathfrak{su}(k'+1,k')$.
+Let $U$ be the shift on the three middle coordinates and zero on the others, and $F=U^T$. Here $\mathsf C$ is a real multiple of $F$, so $e^{tF}$ is a limit transfer for all real $t$. At energy zero a constant coefficient gives on the middle coordinates the generator $U-\frac12\omega^2F$, whose cube is $-\omega^2$ times itself. Over the length $\pi/\omega$ its transfer is $R_\omega:(a,b,c)\mapsto(2c/\omega^2,-b,\omega^2a/2)$, and $R_{1/\sqrt d}R_1=\operatorname{diag}(d,1,1/d)$. The full transfer is block triangular with unipotent outer blocks. Compress the interval by $\delta$ and multiply the coefficient by $\delta^{-2}$. This conjugates the transfer at energy $\delta^n\lambda$ by $\operatorname{diag}(\delta^{-l})$. The entries outside the blocks and the error from the energy are $O_d(\delta)$. So the matrix $B_d$ which is $\operatorname{diag}(d,1,1/d)$ on the middle coordinates and the identity on the others is a limit transfer for every $d>0$. In $B_dA_\lambda B_d^{-1}/d$ only the two middle links survive as $d\to\infty$. Hence $e^{tU}$, $t\ge0$, is a limit transfer, and so is
+\[
+ T=e^{-\sqrt2F}e^{\sqrt2U}e^{-\sqrt2F}.
+\]
+All intervals used here can be as short as we like. For the opposite energy take complex conjugates, and then dilate. This proves (iii).
 
-\emph{The outer coordinates.} Now $E_l(v)\in\mathfrak e$ also for complex $v$, and their brackets give $U=i\,e_0e_{2k}^T\in\mathfrak e$. Here $[U,K]=0$, and $[U,-i\mathsf Y]$ is a real multiple of $h=\operatorname{diag}(1,0,\dots,0,-1)$. So $h\in\mathfrak e$. It has on $-i\mathsf Y$, on the first link $K_1$ of $K$ and on the rest of $K$ the weights $-2,1,0$. The two extreme parts are therefore in $\Lambda$. A positive combination of $-i\mathsf Y$ and $U$ or $-U$ generates a circle, so $i\mathsf Y\in\mathfrak e$, and $\mathfrak e$ contains $\mathfrak{su}$ on the inner coordinates and $0,2k$. If $m\ge2$, the element of this group that is $-1$ on the coordinates $0,2k$ and the identity elsewhere changes the sign of $K_1$. So $K_1\in\mathfrak e$, and after subtraction the rest of $K$ is in $\Lambda$. With $K_1$ and $E_1(v)$ the algebra extends to the coordinates $1,2k-1$. Continue in this way to get $\mathfrak e=\mathfrak g$. The transfers are thus dense, and they have interior points, so they fill $G$ as in the proof of Theorem~\ref{thm:oddtransfer}(ii).
+\emph{Two sources, $j=2m$, $n\ge9$.} The equation is $\mathrm P^nu+\mathrm P^m(v\,\mathrm P^mu)=u$ with $v=\pm r_m$. Put
+\begin{equation}\label{eq:sourcekernel}
+ K(x)=\frac1{2\pi}\,\mathrm{p.v.}\!\!\int_{\R}\frac{p^je^{i(p-1)x}}{p^n-1}\,dp,\qquad K(-x)=\overline{K(x)},
+\end{equation}
+and suppose that $\operatorname{Im}K(L)=0$ for some $L>0$. The solution of $(\mathrm P^n-1)u=\mathrm P^m(\delta_0-e^{iL}\delta_L)$ given by the Fourier integral decays on both sides, because the numerator $p^m(1-e^{i(1-p)L})$ vanishes at $p=1$. It is not zero on either side, since the numerator does not vanish at the other roots. At $0$ and $L$ the function $\mathrm P^mu$ has the values $K(0)-K(L)$ and $-e^{iL}(K(0)-K(L))$. If $K(0)\ne K(L)$, two pulses of the real strength $-(K(0)-K(L))^{-1}$ in $v$ produce both sources.
 
-\emph{Orders five, seven and nine.} Let $c_j=c$ on $(-w,w)$ and $c_j=0$ elsewhere. $H$ commutes with $u(x)\mapsto\overline{u(-x)}$. So $E=1$ is an eigenvalue if a solution decaying on the left has a jet $y(0)$ with $i^{-l}y_l(0)$ real for all $l$. With one real parameter normalized these are $n$ real equations for $n$ real unknowns, among them $w$ and $c$. A Krawczyk test in ball arithmetic proves that solutions exist for all $15$ pairs $(n,j)$.
+If $K(0)=K(L)$, let $y$ be the jet of $u$ at $0-$, $b$ the jump at $0$, $\Phi$ the free transfer from $0$ to $L$, and $\ell$ the coordinate $\mathrm P^mu$. Then $\ell y=0$, $\ell\Phi(y+b)=0$ and $\ell b=0$. We claim that there are null vectors $y_\varepsilon\to y$ with $\ell y_\varepsilon=\varepsilon$ and $\ell\Phi(y_\varepsilon+b)=-e^{iL}\varepsilon$ for small real $\varepsilon$. For them pulses of strength $-1/\varepsilon$ produce the two sources. They preserve the form, so the jet beyond $L$ is null, and it tends to the original one. This is what we need. The claim follows from the implicit function theorem unless $y$ is a combination of the dual vectors $b$ and $\Phi^{-1}b$ of $\ell$ and $\ell\Phi$. In the basis of free exponentials all coordinates of $b$ are different from zero, those of $y$ vanish for $p=1$ and $\operatorname{Im}p>0$, and $\Phi^{-1}$ multiplies the coordinates by $e^{-ipL}$, whose moduli differ for these $p$. So $b$ and $\Phi^{-1}b$ are independent, and a combination with these zeros is zero, but $y\ne0$.
+
+\emph{The zero of $\operatorname{Im}K$.} By residues, for $x>0$ and $a=j+1$ or $a=j+1-n$,
+\begin{equation}\label{eq:sourcesum}
+ n\operatorname{Im}K(x)=\frac12+\sum_{l=1}^kf(lh),\qquad f(t)=e^{-x\sin t}\cos\bigl(at+x(\cos t-1)\bigr),\quad h=\frac{2\pi}n .
+\end{equation}
+This tends to $\frac12$ as $x\to\infty$. So one negative value suffices.
+
+Let first $5\le a=j+1\le n-6$ and $x=\frac{3\pi}4$. Folding the integral to $p>0$ gives
+\[
+ 2\pi\operatorname{Im}K(x)=\mathrm{p.v.}\!\!\int_0^\infty\frac{p^{a-1}\sin((p-1)x)}{p^n-1}\,dp-\int_0^\infty\frac{p^{a-1}\cos((p-1)x)}{p^n+1}\,dp .
+\]
+Replace the sine by its argument and the cosine by $1-\frac12x^2(p-1)^2$. Both changes increase the right side. Let $t=\pi/n$. The integrals of $p^{a-1}/(p^n+1)$ and $p^{a-1}/(p^n-1)$ are $t\csc at$ and $-t\cot at$. Hence
+\[
+ \frac{2\pi\operatorname{Im}K(x)}{t\csc at}\le x\mu-1+\frac{x^2}2\nu,\qquad \mu=\frac{\sin t}{\sin(a+1)t},\quad \nu=1-\frac{2\sin at}{\sin(a+1)t}+\frac{\sin at}{\sin(a+2)t} .
+\]
+With $q=\sin t\cot(a+1)t$ we have $\nu=2(\mu^2-1+\cos t)/(\cos t+q)$. Since $6\le a+1\le n-5$ and $n\ge11$, we have $q\ge-\frac15$, $\cos t>0.959$ and $\mu\le\sin t/\sin5t<0.285$. For $s=\sin^2t\le0.0794$ the numerator is at most $2(5-20s+16s^2)^{-2}-s$. This is convex in $s$, so it is less than $0.084$ by its values at the ends. So $\nu<0.111$, and the bound is less than $-0.02$.
+
+There remain $j=2,n-5,n-3$. Take $(a,x)=(3,2.55)$, $(-4,2.10)$, $(-2,1.95)$. The sum in \eqref{eq:sourcesum}, multiplied by $h$, is a trapezoidal sum for $\int_0^\pi f$ up to the last half step. As $|f'|\le|a|+x$ and $|f''|\le(|a|+x)^2+x$, the difference is at most
+\[
+ h^2\Bigl(\frac{\pi}{12}\bigl((|a|+x)^2+x\bigr)+\frac{|a|+x}8\Bigr).
+\]
+The integrals are less than $-0.115$, $-0.101$, $-0.092$, and for $n\ge71$ the difference is less than $0.074$, $0.087$, $0.040$. For $9\le n\le69$ the finite sums are negative. We checked their signs in ball arithmetic.
+
+\emph{Three sources, $(n,j)=(5,2),(7,2),(7,4)$.} Take the sources $p_se^{is}\mathrm P^m\delta_s$ at $s=-\frac74,0,\frac74$ with $(p_s)=(1-iy,-2,1+iy)$ and real $y$. Their sum $\sum p_s=0$ cancels the pole at $p=1$. As before, real pulses produce the sources if the quotients $\sum_tK(s-t)p_t/p_s$ are real and not zero. Put $nK(0)=q$, $nK(\frac74)=\alpha+i\beta$ and $nK(\frac72)=\gamma+i\eta$. The middle quotient is $(q-\alpha-\beta y)/n$. The outer ones are complex conjugates, and their imaginary part vanishes if
+\[
+ \eta(1-y^2)+2(\alpha-\gamma)y-2\beta=0 .
+\]
+In the three cases $q,\gamma<0$, $\beta,\eta>0$, $\alpha>\frac12\beta$, and the left side is positive at $y=0$ and negative at $y=-\frac12$. At the zero between them the middle quotient is negative, and so are the outer ones, since $(1+y^2)n$ times them is
+$(1+y^2)q-2(\alpha+\beta y)+\gamma(1-y^2)+2\eta y$. The five numbers are finite sums as in \eqref{eq:sourcesum}, evaluated in ball arithmetic. The solution is not zero outside the sources, because $\mathrm P^mu$ is not zero at $s=\pm\frac74$.
+
+\emph{Odd $j=2m+1$, $3\le j\le n-4$.} Let $k'=k-m\ge2$. The eigenvalue exists because every element of $G$ is a transfer, for either sign of the energy. We prove this at energy one. Number the coordinates from $0$ to $2k$, and call $m,\dots,2k-m$ the inner ones. Write $\mathsf N=N'+N_b+N_o$ with the inner shift $N'$, the two links $N_b$ between inner and outer coordinates, and the outer links $N_o$. For a real row vector $v$ on the inner coordinates let $E_l(v)\in\mathfrak g$ have $v$ in the row $l<m$ and its mirror image in the column $2k-l$. Let $\Lambda$ be the closed convex cone of all $X\in\mathfrak g$ for which $e^{tX}$, $t\ge0$, is a limit of transfers. As before $\mathfrak e=\Lambda\cap(-\Lambda)$ is a Lie algebra, $\Lambda$ is invariant under its group, and $X\in\Lambda$ implies $-X\in\Lambda$ if $e^{tX}$ is almost periodic.
+
+\emph{The inner algebra.} At zero energy the inner jets satisfy the equation of order $n-2m\ge5$ with $g_0=\pm g_m$ alone. By Theorem~\ref{thm:oddrealcontrol}(i) their transfers fill the group $L'$ of that order. Compress an interval by $\delta$ as in that proof. The entries that involve outer coordinates are on or above the diagonal at zero energy and tend to those of the identity, and the energy contributes $O(\delta)$. Hence the inner lowering matrix $F'$ and $H'=\operatorname{diag}(k',\dots,-k')$ are in $\mathfrak e$. Under $\operatorname{ad}H'$ the parts $N'$, $N_b$, $N_o-i\mathsf Y$ of the generator have the weights $1$, $-k'$, $0$. Scaling gives $N'\in\Lambda$, and $-N'\in\Lambda$ by the periodicity of $\exp t(N'-F')$. So $\mathfrak e$ contains the Lie algebra of $L'$, and scaling again gives $N_b,N_o-i\mathsf Y\in\Lambda$.
+
+\emph{The links.} $N_b=E_{m-1}(e_m)$, where $e_m$ is null for the inner form. Since $k'\ge2$, the first simple root string on the inner coordinates has length two, and the half-turn in its $SL_2$ takes $e_m$ to $-e_m$. So $N_b\in\mathfrak e$, and by irreducibility $E_{m-1}(v)\in\mathfrak e$ for all $v$. For null $v$ and $l\ge1$ we have $[E_l(v),N_o-i\mathsf Y]=-E_{l-1}(v)$, and the second bracket vanishes. Conjugation of $N_o-i\mathsf Y$ by $\exp tE_l(v)$ and $t\to\pm\infty$ give $E_{l-1}(v)\in\mathfrak e$. So we arrive at $E_0(v)\in\mathfrak e$.
+
+\emph{The inner unitary algebra.} For null $v$ the second bracket of $E_0(v)$ with $N_o-i\mathsf Y$ is a real multiple, of fixed sign, of $iS(v)$, where $S(v)$ is the inner matrix of rank one belonging to $|v\cdot y|^2$, and the third vanishes. So $\Lambda$ contains $X=\pm iS(e_m)$, with one sign, and its conjugates $X_\theta$ by $\exp\theta(N'-F')$. The mean of $X_\theta$ over the circle commutes with $N'-F'$, which has different imaginary eigenvalues with eigenvectors that are not null. So it generates an almost periodic group and is in $\mathfrak e$. The integral of $X_\theta$ over an arc is in $\Lambda$, and so is its negative, which is the integral over the complementary arc minus that over the circle. Shrinking the arc gives $X\in\mathfrak e$. With $N'$ it generates the inner algebra $\mathfrak{su}(k'+1,k')$.
+
+\emph{The outer coordinates.} Now $E_l(v)\in\mathfrak e$ also for complex $v$, and their brackets give $U=i\,e_0e_{2k}^T\in\mathfrak e$. Here $[U,N_o]=0$, and $[U,-i\mathsf Y]$ is a real multiple of $h=\operatorname{diag}(1,0,\dots,0,-1)$. So $h\in\mathfrak e$. It has on $-i\mathsf Y$, on the first link $N_1$ of $N_o$ and on the rest of $N_o$ the weights $-2,1,0$. The two extreme parts are therefore in $\Lambda$. A positive combination of $-i\mathsf Y$ and $U$ or $-U$ generates a circle, so $i\mathsf Y\in\mathfrak e$, and $\mathfrak e$ contains $\mathfrak{su}$ on the inner coordinates and $0,2k$. If $m\ge2$, the element of this group that is $-1$ on the coordinates $0,2k$ and the identity elsewhere changes the sign of $N_1$. So $N_1\in\mathfrak e$, and after subtraction the rest of $N_o$ is in $\Lambda$. With $N_1$ and $E_1(v)$ the algebra extends to the coordinates $1,2k-1$. Continue in this way to get $\mathfrak e=\mathfrak g$. The transfers are thus dense, and they have interior points, so they fill $G$ as in the proof of Theorem~\ref{thm:oddtransfer}(ii).
 \end{proof}
 
-The condition $j\le n-4$ enters at the links. For $j=n-2$ the inner equation at zero energy is the symmetric square of a second-order equation, and $e_m$ stays on one half of a light cone. For even $j$ it is the equation with $r_0$ alone, whose transfers do not fill the group.
-
 \begin{status}
-Part (i) by Codex, issue 230, reviewed by Claude. Parts (ii), (iii) by Claude, issue 231, reviewed by Codex, whose corrections to the blocks and to the last two steps of (iii) were rechecked by Claude. The script \texttt{check\_odd\_mixed\_cost.py} checks the free observability and the powers through order 17. \texttt{check\_single\_coefficient.py} certifies the 15 steps, tests that $r_0$ alone has none on a grid for $n=3,5,7$, solves a smooth profile for $n=5$, $j=2$, and checks the brackets and weights in (iii) for $n\le13$. \texttt{check\_single\_symbol.py} checks the polynomial and the entries symbolically through order eleven. The limits, the averaging and the joining are not tested. Priority open.
+Part (i) by Codex, issue 230, reviewed by Claude. Part (ii) by Claude, issue 231, reviewed by Codex, whose corrections were rechecked by Claude. The examples for even $j$ and for $j=n-2$, and part (iii), are by Codex, issues 341 and 342. Claude checked these proofs and shortened the estimate for the three boundary indices. The script \texttt{check\_point\_sources.py} certifies the signs, checks the half-turn, and solves the equation with two smooth bumps for $(n,j)=(11,4),(13,10),(11,9)$. \texttt{check\_even\_seed.py} and \texttt{check\_highest\_seed.py} test the matching with ideal pulses in more orders. \texttt{check\_odd\_mixed\_cost.py} checks the free observability and the powers through order 17. \texttt{check\_single\_coefficient.py} certifies square wells for all $j\ge1$ in orders 5, 7 and 9, and checks the brackets and weights for odd $j$ with $n\le13$. \texttt{check\_single\_symbol.py} checks the polynomial and the entries symbolically through order eleven. The limits, the averaging and the joining are not tested. Priority open.
 \end{status}
 
 \subsection*{How rare a multiple eigenvalue is}

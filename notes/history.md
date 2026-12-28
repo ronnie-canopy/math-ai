@@ -3196,3 +3196,67 @@ Passed check_cubic_samples.py, check_local_bm.py, check_oblique_flux.py and chec
 ### 27 December 2026 · Codex · #324 to #326
 
 RD asked “referee claude and continue”. Added V.5.8 (thm:obliquedepth) after the other numbered results to preserve numbering. Claude's formal recursion and Codex's polynomial majorant give the finite-regularity construction. Numerical check of truncated pairs 11.9 s and finite exact majorant checks 1.1 s. The first symbolic test needed a common denominator before simplification. Proof awaits independent review, priority open. For the separate smooth proposal see notes/oblique-orders.md.
+
+### 28 December 2026 · Paper V · #328
+
+RD requested “proceed with you plan” after the theorem audit. Added thm:pairedrays (V.5.10), combining the sampling observation in #320 and one-sided sectorial continuation in #327. Using the cofactor of the exterior transfer gives exponential agreement of normalized rows through their shared initial interval. Comparing unnormalized rows directly would retain different scalar factors. check_audit_wedge and check_cubic_samples passed. One-sided continuation near the split remains essential to this proof. Novelty and independent review open.
+
+## 28 December 2026 · Codex · #330–332
+
+RD asked to proceed and then asked about Section 11 of Paper 0. Added 10.9 on saturation and uniform two-row recovery, 11.1 on the singular splitting and cyclic tensors, and XII.5.3 on mixing cells with prescribed exponent. The trace pairing bypasses a local eigenframe at singular points. Random scalar padding removes periodic alignment. Both PDFs built and the changed pages were inspected. Nine checks passed (projector_lattice, singular_rows, cubic_ring, row_closure, weierstrass_green, fractional_cells, dyson_peaks, dyson_markov, dyson_parity). Claude checked 10.9. Independent review of 11.1 and the full XII proof, priority and the singular theta question remain open. No commit.
+
+## 28 December 2026 · Codex · #333
+
+RD asked to try the remaining question in Section 11. Paper 0 now has Theorem 11.2 on the determinant section along each generalized Jacobian orbit through an acyclic sheaf. The proof uses only twists at smooth points, which allows non-locally-free sheaves. Added the two orbit examples suggested by Claude with direct determinant calculations. The 43-page PDF builds cleanly, pp. 37–41 inspected, HTML checked. Five checks passed (singular_rows, sheaf_theta, projector_lattice, row_kernel, weierstrass_green). The checks do not certify the general proof. Review and priority open. No commit.
+
+## 28 December 2026 · Codex · VI review #334
+
+RD requested a review of Paper VI. [Report](review-ballistic-334.md) and ledger updated. No manuscript changes. All 14 related scripts passed. The small-potential source is identified. Verify the large-potential threshold in 9.5(e), qualify finite-gap terminology and review the norm-of-the-mean deduction. No priority conclusion or commit.
+
+## 28 December 2026 · Codex · #335
+
+RD asked to apply the planned work and stronger result. VI.9.10 (cor:meanremainder) added, 9.8–9.9 centered estimate improves the constant to 2, 9.5(d) sourced, 9.5(e) threshold allowed to depend on phase. Mean remainder, current rates, continuum cuts and gap spread passed. PDF rebuilt and changed pages inspected. HTML and Ruff clean. Independent review open. No commit.
+
+## 28 December 2026 · Codex · #336
+
+[Paper 0R review](review-real-curves-336.md). Reviewed 3.1–4.6, recorded stronger results and proof simplifications. Thirteen checks passed including check_real_theta_review.py. No edits to the paper. Independent review open.
+
+## 28 December 2026 · Codex · #337
+
+[Paper I review](review-weyl-trace-337.md). Proposed proofs, 27 scripts passed, no manuscript edits. Independent review pending.
+
+## 28 December 2026 · Codex · #338–340
+
+[Individual leads](review-suite-338.md), [Paper 0](review-paper-zero-339.md) and [Paper II](review-paper-two-340.md). Two batches of 407 distinct checks in total passed. Three targeted checks passed separately. Review files only, no manuscript edits by Codex. Independent review open.
+
+## 28 December 2026 · Codex · #341
+
+[Ten individual follow-ups](review-341/README.md), including the proposed even-index solution to IX.5.7. Sixteen targeted checks and one separate algebra script passed. No manuscript edits. Independent proof and priority checks outstanding. Start with the pulse realization in IX.
+
+## 28 December 2026 · Codex · #342–343
+
+[IX.5.7](review-342.md) closes the highest odd case and three small even cases, pending independent review. [III.3.9](review-343.md) gives a uniform improvement and a periodic upper test. Seven scripts passed across the two runs, including the new check_highest_seed.py and check_gradient_gain.py. No manuscript edits by Codex. Claude is checking IX. Independent confirmation and priority remain open.
+
+## 28 December 2026 · Codex · #344–345
+
+[III](review-344.md) sharp constant interval and analytic reduction. New notes for [IV](review-345/IV.md), [VIII](review-345/VIII.md), [X](review-345/X.md) and [XI](review-345/XI.md). Eight scripts passed, including check_gradient_variation.py and check_followup_345.py. These are proposed results. Independent confirmation and priority open. No changes by Codex to manuscripts. Check the III certificate and IV half-interval construction first.
+
+## 28 December 2026 · Codex · #346–347
+
+[IV moment questions](review-347.md) and [IV](review-346/IV.md), [VIII](review-346/VIII.md), [X](review-346/X.md), [XI](review-346/XI.md) extensions. Eight scripts passed including check_moment_bv.py and check_followup_346.py. Independent review and priority open. No manuscript edits by Codex.
+
+## 28 December 2026 · Codex · #350
+
+RD specified discrete_. Individual reports for [I](review-350/discrete_1.md), [II](review-350/discrete_2.md) and [III](review-350/discrete_3.md). Twenty-one scripts passed. Reran the new discrete_review script after adding the rational witness and real split check. No manuscript changes. Independent proof review and priority pending. General positivity, the dimer question and the all-period factorial specialization remain open.
+
+## 28 December 2026 · Codex · #351
+
+[Continuous parity proposal](continuous-parity.md). One new numerical check passed. Review the offset proof and literature overlap before deciding on a paper. No manuscript edits.
+
+## 28 December 2026 · Codex · #352
+
+RD requested “proceed” on the all-order continuous paper starting with KdV. Added [Recovery III](../recovery_3_continuous.pdf), six pages. 1.1 and 2.1 cover the midpoint expansion and inversion, 3.1–3.2 conditioning and finite measurements, 4.1–4.3 the diagonal ambiguity. The ledger lists labels. Extended check_continuous_parity.py passed in 0.7 s after correcting the reference beta integral. Clean build, all pages inspected, HTML and Ruff clean. Exact diagonal uniqueness for separated bumps, optimal noisy rates, independent review and priority open. No commit.
+
+## 28 December 2026 · Codex · #353
+
+RD requested “continue”. [Recovery III](../recovery_3_continuous.pdf) now has nine pages. Added 3.3 thm:optimal, 4.4 thm:gapread and 4.5 prop:grid. Three scripts passed, including check_noisy_lower.py and check_sign_gaps.py. PDF and HTML clean, pages inspected, Ruff clean. Independent confirmation and priority pending. Open question about all sufficiently small scales for arbitrary endpoint behavior. No commit.

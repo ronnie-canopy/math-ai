@@ -5907,3 +5907,70 @@ The next two results address the information in just one Weyl function.
 For the dependence on the ray see Theorem~\ref{thm:obliquedepth} at the end of this section.
 
 ~~~
+
+## 28 December 2026 · IX.5.7(iii) · square wells in orders five, seven and nine, and the remark on the limits of the method
+
+Replaced by the point source and half-turn arguments. check_single_coefficient.py still certifies the wells.
+
+~~~tex
+\emph{Orders five, seven and nine.} Let $c_j=c$ on $(-w,w)$ and $c_j=0$ elsewhere. $H$ commutes with $u(x)\mapsto\overline{u(-x)}$. So $E=1$ is an eigenvalue if a solution decaying on the left has a jet $y(0)$ with $i^{-l}y_l(0)$ real for all $l$. With one real parameter normalized these are $n$ real equations for $n$ real unknowns, among them $w$ and $c$. A Krawczyk test in ball arithmetic proves that solutions exist for all $15$ pairs $(n,j)$.
+\end{proof}
+
+The condition $j\le n-4$ enters at the links. For $j=n-2$ the inner equation at zero energy is the symmetric square of a second-order equation, and $e_m$ stays on one half of a light cone. For even $j$ it is the equation with $r_0$ alone, whose transfers do not fill the group.
+~~~
+
+## IV.3.2(ii)–(iv): proof under exponential decay, replaced on 2026-12-28
+
+Proposition IV.3.4 (`prop:momentdelay`, #347) proves these statements under moments and its proof is shorter. The earlier
+proof by solutions with exponentially small errors was:
+
+```tex
+(ii) Let $\lambda_0\ne0$ with $\operatorname{Im}\lambda_0\ge0$. As in the proof of Proposition~\ref{prop:decay}(ii), but now
+also for non-real $\lambda_0$: for each root $\theta_j$ integrate in \eqref{eq:volterra} (with $\theta_j$, $e_j$ in place of $\zeta$,
+$e_1$) from $+\infty$ the components $l$ with $\operatorname{Re}(\theta_l-\theta_j)(\lambda_0)>-\frac c4$, and from $x_0$ the
+others. On a neighborhood $U$ of $\lambda_0$ on which the real parts of the differences of the roots move by less than
+$\frac c8$, the kernels are at most $e^{c(y-x)/2}$ for $y\ge x$ and $e^{-c(x-y)/8}$ for $y\le x$, so for large $x_0$ the
+equation is a contraction, and it gives solutions $u_{\theta_j}$ with
+$|v_{\theta_j}e^{-\theta_jx}-e(\theta_j)|\le Ce^{-cx/8}$ on $[x_0,\infty)$, analytic in $\lambda\in U$; by Cauchy's estimate the
+same bound holds for the $\lambda$-derivative of $v_{\theta_j}e^{-\theta_jx}-e(\theta_j)$ on a smaller neighborhood. The same holds at
+$-\infty$, where $\psi$ itself is such a solution. Write $\psi=D\,u_\zeta+c_1u_{\omega\zeta}+c_2u_{\omega^2\zeta}$ near $+\infty$, with
+coefficients analytic on $U\cap\{\operatorname{Im}\lambda\ge0\}$ (the coefficient of $u_\zeta$ is $B(\psi,\chi)/(3\zeta^2)$, since
+$B(u_\theta,\chi)=0$ for $\theta\ne\zeta$ as in the proof of Proposition~\ref{prop:decay}(ii)). Now the proof of
+Proposition~\ref{prop:scat}(ii) applies with $u_\theta$ in place of $e^{\theta x}$: the terms that it computes from the
+exponentials change by $O\bigl((1+|x|)e^{-c|x|/8}\bigr)$, and the others tend to zero because
+$\operatorname{Re}(\omega^j-1)\zeta\le-\frac{\sqrt3}2|\zeta|$. This gives
+$B(\dot\psi,\chi)(b)=3\zeta^2D'+D\dot\zeta(3\zeta+3\zeta^2b)+o(1)$ and $B(\dot\psi,\chi)(-b)=D\dot\zeta(3\zeta-3\zeta^2b)+o(1)$, and so
+the formula. The same estimates give $|G_H(x,x,\lambda)-G_0|=\bigl|\frac i{3\zeta^2}\bigl(\psi\bar\chi/D-1\bigr)\bigr|\le Ce^{-c'|x|}$ with some
+$c'>0$, uniformly on $U\cap\{\operatorname{Im}\lambda>0\}$ when $D(\lambda_0)\ne0$. With the continuity of the Green's function up to
+the real axis (Proposition~\ref{prop:decay}(ii)) this gives the absolute convergence and the formula at real
+$\lambda\notin Z\cup\{0\}$. The time delay follows from it as in the proof of Proposition~\ref{prop:scat}(iv), with
+Theorem~I.\ref{I-thm:ac}(v) at $\lambda$ from Proposition~\ref{prop:decay}(ii) and the analyticity of $D$ near $\lambda$ from
+Proposition~\ref{prop:decay}(i).
+
+(iii) Use the proof of Theorem~I.\ref{I-thm:boundary}: for the jets $w=(u,u',u'')^T$ and $w=\Delta VT_Nv$, with $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ (written $D$ there), the equation becomes
+$v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NT_NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are
+differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $\Delta V$ itself;
+so they are $O(e^{-c|x|})$ for $|\zeta|\ge1$. For large $|\zeta|$ the inverse of $T_N=1+O(|\zeta|^{-1})$
+is uniformly bounded, giving $R_N=O(|\zeta|^{-N}e^{-c|x|})$. Shift by $\mu=\frac{\sqrt3}4|\zeta|$ as there, with
+$\Theta=\zeta\Omega-\mu$ and the perturbation $\Lambda_N+R_N=O(|\zeta|^{-1})$. For large
+$|\lambda|$ the projector onto the solutions bounded at $+\infty$ along those bounded at $-\infty$ differs by $\rho=O(|\zeta|^{-2})$ from its free value, the projector on the second and third components. It annihilates the jets of $\psi$, which decays at $-\infty$, so
+$|(v_2,v_3)|\le\rho|v|$ and
+$|v_2|+|v_3|\le2\rho|v_1|$ on $\R$. So $v_1$ has no zeros, and the first row of the equation gives
+\[
+(\log v_1)'=\zeta+(\Lambda_N)_{11}+O\bigl(|\zeta|^{-N}e^{-c|x|}\bigr).
+\]
+As $x\to-\infty$, $e^{-\zeta x}w\to e(\zeta)=\Delta Ve_1$ and $T_N\to1$, so $e^{-\zeta x}v_1\to1$; as $x\to+\infty$,
+$e^{-\zeta x}w\to D\,e(\zeta)$ by (ii), so $e^{-\zeta x}v_1\to D$. Hence $\log D=\int_\R(\Lambda_N)_{11}dx+O(|\zeta|^{-N})$, with the
+branch that tends to zero. Write $(\Lambda_N)_{11}=\sum_j\ell_j\zeta^{-j}$. It remains to see that $\int\ell_j=-A_{j+3}/j$. For
+coefficients of compact support this is the proof of Proposition~\ref{prop:scat}(v). Apply it to $q_1(x)\vartheta(x/R)$,
+$p(x)\vartheta(x/R)$, with a smooth $\vartheta$ of compact support equal to $1$ near $0$: the derivatives of these are
+$O(e^{-c|x|})$ uniformly in $R\ge1$, and $\ell_j$, $a_{j+3}$ are differential polynomials without constant term, so both
+integrals converge to those for $q_1$, $p$ as $R\to\infty$, by dominated convergence.
+
+(iv) The proof of Proposition~\ref{prop:cs}(v) uses: $D$ has no zeros in the upper half plane and is continuous up to
+$\R\setminus(Z\cup\{0\})$ (Proposition~\ref{prop:decay}(i)); $Z$ is finite, by (i); $D$ is analytic near each
+$\lambda_j$ (Proposition~\ref{prop:decay}(i)), with a simple zero (Proposition~\ref{prop:decay}(iv)); $D=c\,\zeta^{m-2}(1+O(\zeta))$ near $0$ with $c\ne0$, by (i);
+$\log D=O(|\lambda|^{-1/3})$ at infinity (Proposition~\ref{prop:decay}(i)); $T=\bar D/D$ (Proposition~\ref{prop:decay}(ii));
+the time delay, by (ii); and, for the expansion of $\xi_K$, the expansion of $\log D$, by (iii). All of these hold, so the
+proof applies.
+```

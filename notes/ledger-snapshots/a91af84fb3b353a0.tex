@@ -1,0 +1,36 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 5.1 thm:nonlin
+Let $f$ and $h$ be smooth on an interval. The following are equivalent:
+\begin{enumerate}
+\item[(i)] $f$ and $h$ are given by \eqref{eq:fh} with a normalized pair $\psi$, $\psi^*$;
+\item[(ii)] with $\alpha$ and $S$ from \eqref{eq:alpha} and \eqref{eq:S},
+\begin{equation}\label{eq:system}
+\alpha[f,h]=\tfrac13f,\qquad S[f,h]=-\tfrac13 ,
+\end{equation}
+and $q_0=z$ on the interior of the zero set of $h$.
+\end{enumerate}
+In this case $(f,h)$ also satisfies the linear equations $E_1=E_2=0$, and $T[f,h]=\tfrac2{27}$.
+
+Assume (i). Let $w$ be the jet of $\psi$, and let $w^*$ be the row with $w^{*\prime}=-w^*U$ and last entry $\psi^*$. Then $\Pi=ww^*$ satisfies $\Pi'=[U,\Pi]$. Computing $w^*$ from its last entry, one finds that $w^*w$ is the constant expression above. So $\Pi$ has trace one and $\Pi^2=\Pi$. The trace-free matrix $M=\Pi-\tfrac13$ also satisfies $M'=[U,M]$, so $M=J(f,h)$ by the first remark after \eqref{eq:E2}, since $\Pi_{13}=\psi\psi^*$, $\Pi_{12}+\Pi_{23}=\psi_x\psi^*-\psi\psi^*_x$. Therefore $E_1=E_2=0$. The eigenvalues of $M$ are $\tfrac23,-\tfrac13,-\tfrac13$, which gives $S=-\tfrac13$ and $T=\tfrac2{27}$. For a trace-free matrix $\adj(y-M)=y^2+yM+M^2+S$, so $\alpha=(M^2)_{13}$. From $M^2=\tfrac13\Pi+\tfrac19$ we get $\alpha=\tfrac13f$.
+On an open interval where $h=0$, the two solutions are locally proportional wherever their product is nonzero. Subtracting their equations there gives $q_0=z$. The product is nonzero on a dense subset by uniqueness for the two linear equations, so the identity extends by continuity.
+
+Assume (ii). The first equation in \eqref{eq:system} gives
+\begin{equation}\label{eq:hsq}
+h^2=\tfrac13f-\tfrac13q_1f^2-\tfrac13ff_{xx}+\tfrac14f_x^2 .
+\end{equation}
+The function $f$ cannot vanish on an interval, since there $h=0$ by \eqref{eq:hsq} and then $S=0$. On a component of $\{f\ne0\}$ take a solution $\psi$ without zeros of $\psi_x/\psi=(\tfrac12f_x+h)/f$, and put $\psi^*=f/\psi$. Then \eqref{eq:fh} holds. Let $C$ be the expression $\psi_{xx}\psi^*-\psi_x\psi^*_x+\psi\psi^*_{xx}+q_1\psi\psi^*$. One finds $f(C-1)=3\alpha[f,h]-f=0$, so $C=1$. Now put
+\[
+ \hat q_0=z-\frac{\psi_{xxx}+q_1\psi_x}\psi-\tfrac12q_{1,x} .
+\]
+Then $\psi$ is a solution for the coefficient $\hat q_0$ in place of $q_0$, and $C_x=0$ says that $\psi^*$ solves the adjoint equation for the same $\hat q_0$. By the first part $S[f,h]=-\frac13$ with $\hat q_0$ in place of $q_0$. In \eqref{eq:S} the coefficient $q_0$ enters only through $-3(z-q_0)fh$, so
+\[
+ (q_0-\hat q_0)fh=0 .
+\]
+Hence $\hat q_0=q_0$ where $h\ne0$. On an interval with $h=0$ the first part gives $\hat q_0=z$, which is $q_0$ by assumption. By continuity $\hat q_0=q_0$ on the component, and $\psi,\psi^*$ is a normalized pair there.
+
+Put $\Pi=J(f,h)+\tfrac13 I$. On the dense open set the
+forward argument gives $\Pi'=[U,\Pi]$, $\Pi^2=\Pi$ and $\tr\Pi=1$,
+hence these identities hold everywhere. Factor $\Pi$ at one point as
+a column times a row with pairing one. Evolve the column by $w'=Uw$
+and the row by $w^{*\prime}=-w^*U$. Their product is $\Pi$ throughout
+by uniqueness. The first entry of the column and last entry of the row
+give the required normalized pair by \eqref{eq:rowtwo} and \eqref{eq:fh}.

@@ -83,6 +83,10 @@ Section~\ref{sec:rows} gives a polynomial system valid through zeros and recover
 matrix $(\wp_{jk})$ from two points. Even without a plane model one can recover the
 Green differential from the trace pairing of a rank-one commutative ring
 (Proposition~\ref{prop:tracegreen} and Theorem~\ref{thm:weierstrass}).
+Conversely the joint projector determines the saturated operator ring inside
+the generic spectral algebra. On a smooth curve two rows suffice, and the first
+row alone loses the divisor of degree $g$ (Theorem~\ref{thm:projectorlattice}).
+On singular curves $p-1$ rows suffice, and some rings need that many (Theorem~\ref{thm:rownumber}).
 
 \medskip
 
@@ -106,7 +110,7 @@ Their pair uses the last column, hence the dual divisor in our convention. In Se
 \item Nakayashiki \cite{Na} showed that the sigma function of such a curve is, up to the exponential of a quadratic form, a tau function of the KP hierarchy, in which the times enter linearly through the expansion of the holomorphic differentials at $P_\infty$. Theorem~\ref{thm:hier} is the explicit form of this for the Boussinesq flows of \cite{DGU1,DGU2}, with all constants.
 \end{itemize}
 
-Section~\ref{sec:J} treats the matrix $J$ for operators of any order, and Section~\ref{sec:bsq} specializes to $L_3$. Section~\ref{sec:green} identifies the Green's function with a differential on the curve, Section~\ref{sec:nonlin} derives the nonlinear system, and Section~\ref{sec:asym} the expansion for large $|z|$. Section~\ref{sec:tau} relates the coefficients to tau and sigma functions and recovers the constant coefficient from the divisor, and Section~\ref{sec:hier} gives the time-dependent hierarchy and the initial value problem. Section~\ref{sec:four} writes out the cases $m=2,4,5$. Real solutions, the conjectures of Bernatska and Skrypnyk \cite{BS} and the ovals of these curves are in the companion paper \cite{Rpaper}. Section~\ref{sec:rows} returns to arbitrary order, and Section~\ref{sec:q} lists open questions.
+Section~\ref{sec:J} treats the matrix $J$ for operators of any order, and Section~\ref{sec:bsq} specializes to $L_3$. Section~\ref{sec:green} identifies the Green's function with a differential on the curve, Section~\ref{sec:nonlin} derives the nonlinear system, and Section~\ref{sec:asym} the expansion for large $|z|$. Section~\ref{sec:tau} relates the coefficients to tau and sigma functions and recovers the constant coefficient from the divisor, and Section~\ref{sec:hier} gives the time-dependent hierarchy and the initial value problem. Section~\ref{sec:four} writes out the cases $m=2,4,5$. Real solutions, the conjectures of Bernatska and Skrypnyk \cite{BS} and the ovals of these curves are in the companion paper \cite{Rpaper}. Section~\ref{sec:rows} returns to arbitrary order, and Section~\ref{sec:q} extends the row and cycle formulas to singular curves (Theorems~\ref{thm:singularrows} and~\ref{thm:singulartheta}).
 
 \section{The matrix \texorpdfstring{$J$}{J} and the Wronskian formulas}\label{sec:J}
 
@@ -387,18 +391,17 @@ Assume (ii). The first equation in \eqref{eq:system} gives
 \begin{equation}\label{eq:hsq}
 h^2=\tfrac13f-\tfrac13q_1f^2-\tfrac13ff_{xx}+\tfrac14f_x^2 .
 \end{equation}
-First work locally where $fh\ne0$. The equation expresses $h$ through $f,f_x,f_{xx}$ and a local choice of square root. Substituting in the second equation gives a differential equation of order four for $f$, in which the coefficient of $f_{xxxx}$ is $-\tfrac12f\neq0$. So $(f,h)$ is determined by the values of $f,f_x,f_{xx},f_{xxx}$ at one point $x_0$ and the choice of square root for $h(x_0)$. It is enough to find a normalized pair with the same data at $x_0$, because it satisfies (ii) by the first part. Take $\psi(x_0)=1$ and $\psi^*(x_0)=f$. The values of $\psi_x$ and $\psi^*_x$ follow from $f_x$ and $h$. The second derivatives $a=\psi_{xx}$, $b=\psi^*_{xx}$ have to satisfy two linear equations. The normalization is $fa+b=1+\psi_x\psi^*_x-q_1f$; by \eqref{eq:hsq} it gives the prescribed value of $f_{xx}$. Differentiating $f_{xx}=\psi_{xx}\psi^*+2\psi_x\psi^*_x+\psi\psi^*_{xx}$ and using the two differential equations, the value of $f_{xxx}$ prescribes $\psi^*_xa+\psi_xb$. The determinant of these two equations is $f\psi_x-\psi^*_x=2h\ne0$.
+The function $f$ cannot vanish on an interval, since there $h=0$ by \eqref{eq:hsq} and then $S=0$. On a component of $\{f\ne0\}$ take a solution $\psi$ without zeros of $\psi_x/\psi=(\tfrac12f_x+h)/f$, and put $\psi^*=f/\psi$. Then \eqref{eq:fh} holds. Let $C$ be the expression $\psi_{xx}\psi^*-\psi_x\psi^*_x+\psi\psi^*_{xx}+q_1\psi\psi^*$. One finds $f(C-1)=3\alpha[f,h]-f=0$, so $C=1$. Now put
+\[
+ \hat q_0=z-\frac{\psi_{xxx}+q_1\psi_x}\psi-\tfrac12q_{1,x} .
+\]
+Then $\psi$ is a solution for the coefficient $\hat q_0$ in place of $q_0$, and $C_x=0$ says that $\psi^*$ solves the adjoint equation for the same $\hat q_0$. By the first part $S[f,h]=-\frac13$ with $\hat q_0$ in place of $q_0$. In \eqref{eq:S} the coefficient $q_0$ enters only through $-3(z-q_0)fh$, so
+\[
+ (q_0-\hat q_0)fh=0 .
+\]
+Hence $\hat q_0=q_0$ where $h\ne0$. On an interval with $h=0$ the first part gives $\hat q_0=z$, which is $q_0$ by assumption. By continuity $\hat q_0=q_0$ on the component, and $\psi,\psi^*$ is a normalized pair there.
 
-On an open interval with $h=0$ and $f\ne0$ take locally $\psi=\psi^*=\sqrt f$.
-Equation~\eqref{eq:hsq} gives $2\psi\psi_{xx}-\psi_x^2+q_1\psi^2=1$.
-Differentiation and division by $2\psi$ give
-$\psi_{xxx}+q_1\psi_x+\tfrac12q_{1,x}\psi=0$.
-This gives both required equations since $q_0=z$ there.
-
-These two local constructions cover a dense open set. Indeed $f$
-cannot vanish on an interval, since \eqref{eq:hsq} would force $h=0$
-there and then $S=0$. The boundary of the zero set of $h$ has empty
-interior. Put $\Pi=J(f,h)+\tfrac13 I$. On the dense open set the
+Put $\Pi=J(f,h)+\tfrac13 I$. On the dense open set the
 forward argument gives $\Pi'=[U,\Pi]$, $\Pi^2=\Pi$ and $\tr\Pi=1$,
 hence these identities hold everywhere. Factor $\Pi$ at one point as
 a column times a row with pairing one. Evolve the column by $w'=Uw$
@@ -1195,7 +1198,8 @@ in \eqref{eq:rowwr} are such combinations, the classical Wronski map
 of two-planes in $\C^p$, of dimension $2(p-2)$ by its matrix charts.
 Any $2(p-2)$ hyperplanes have a common point on it by the projective
 dimension theorem \cite[Tag 0B2R]{Stacks}. This argument gives no lower
-bound for differential systems.
+bound for differential systems. If $f$ is only assumed not to vanish identically, $p-1$ equations suffice
+(Proposition~\ref{prop:pivots}).
 
 \subsection*{The inversion polynomials from the same row}
 Assume now the hypotheses of Proposition~\ref{prop:anyp} and $u_{p-1}=0$.
@@ -1436,24 +1440,25 @@ cancel, leaving $K_3+8r_2-4K_{2,x}+b-2a_x=-(b+a_x)/5$.
 Return to the companion system of Theorem~\ref{thm:rowclosure}.
 For a solution of the linear matrix equation the characteristic polynomial
 is constant. Its coefficients alone can miss a nilpotent block at zero.
-The following test uses only part of the first row of the defect.
+The following test uses only part of the first row of the defect. The smaller the rank of the defect is known to be,
+the fewer entries are needed, at the price of more derivatives.
 
 \begin{theorem}\label{thm:rowdefect}
-Let $p\ge3$, $M_x=[U,M]$ and $\det(tI-M)=t^{p-1}(t-1)$.
-Put $N=M^2-M$. Then $M=wv$ for a normalized pair on the interval
-if and only if, at one point $a$,
+\begin{enumerate}
+\item[(i)] Let $N_x=[U,N]$ and $\operatorname{rank}N\le h$, $1\le h\le p$. Then $N=0$ if and only if, at one point $a$,
 \[
- \partial_x^\ell N_{1j}(a)=0,\qquad 3\le j\le p,\quad 0\le\ell\le p+1 .
+ \partial_x^\ell N_{1j}(a)=0,\qquad p-h<j\le p,\quad 0\le\ell\le2p-1-h .
 \]
-The terminal segment of the first row cannot be shortened even if observed
-on the whole interval. For this segment the uniform derivative bound
-cannot be lowered.
+\item[(ii)] Let $p\ge3$, $M_x=[U,M]$ and $\det(tI-M)=t^{p-1}(t-1)$. Then $M=wv$ for a normalized pair on the interval
+if and only if $N=M^2-M$ satisfies this condition with $h=p-2$, that is, for $3\le j\le p$ and $0\le\ell\le p+1$.
+\end{enumerate}
+For every $h$ the order $2p-1-h$ cannot be lowered. For $h\le p-2$ the terminal segment of the first row cannot be shortened even if
+observed on the whole interval, also for defects $N=M^2-M$ as in (ii).
 \end{theorem}
 
 \begin{proof}
-Write $F_x=UF$, $F(a)=I$. Both $M$ and $N$ evolve by conjugation by $F$.
-Thus $N=0$ suffices by factorization at $a$ and is necessary.
-The two eigenspaces lie in the kernel of $N$, so $\operatorname{rank} N\le p-2$.
+In (ii) the two eigenspaces lie in the kernel of $N$, so $\operatorname{rank}N\le p-2$, and $N=0$ suffices by factorization at $a$.
+It remains to prove (i). Write $F_x=UF$, $F(a)=I$, so that $N(x)=F(x)N(a)F(x)^{-1}$.
 Set $a=0$ by translation and consider
 \[
  K(s,t)=e_1^T F(s)N(0)F(t)^{-1}e_p .
@@ -1461,39 +1466,38 @@ Set $a=0$ by translation and consider
 The rows obtained by differentiating $e_1^T F$ through order $p-1$
 are the rows of $F$. The $k$th derivative of $F^{-1}e_p$ is $F^{-1}$
 times $(-1)^k e_{p-k}$ plus terms in the later columns of $F^{-1}$,
-for $0\le k<p$. Hence the hypotheses imply that
-$(\partial_t^k K)(x,x)$ vanishes through order $p+1$ for $0\le k\le p-3$.
+for $0\le k<p$. Put $L=2p-1-h$. The hypotheses imply that
+$(\partial_t^k K)(x,x)$ vanishes through order $L$ for $0\le k<h$.
 
 Suppose $N(0)\ne0$. The Taylor coefficient matrix of $K$ has rank
-$r=\operatorname{rank} N(0)$ already in its first $p$ rows and columns,
+$\operatorname{rank} N(0)$ already in its first $p$ rows and columns,
 by the two bases just described. Let $\sum_j c_j s^{d-j}t^j$ be its
 first nonzero homogeneous part. Both exponents are below $p$, since
-each later row or column is a combination of the first $p$.
-There are at most $r$ nonzero terms, since their rows and columns
-give a triangular minor after reversal. Put $m=\max(0,d-p-1)$.
+each later row or column is a combination of the first $p$. So $d\le2p-2$ and $j\ge\max(0,d-p+1)$.
+There are at most $h$ nonzero terms, since their rows and columns
+give a triangular minor after reversal. Put $m=\max(0,d-L)$.
 The diagonal conditions give
 \[
- \sum_j \binom jk c_j=0,\qquad m\le k\le\min(d,p-3).
+ \sum_j \binom jk c_j=0,\qquad m\le k\le\min(d,h-1).
 \]
-There are enough equations: for $m=0$ there are $\min(d+1,p-2)$,
+There are enough equations: for $m=0$ there are $\min(d+1,h)$,
 and otherwise $2p-1-d$, the number of possible exponents $j$.
-All such $j$ satisfy $j\ge m$. Dividing the columns by $\binom jm$
+All such $j$ satisfy $j\ge m$, since $L\ge p-1$. Dividing the columns by $\binom jm$
 gives polynomials in $j$ of consecutive degrees starting at zero.
 Vandermonde invertibility contradicts the choice of $d$.
 
-For sharpness take $a=0$ and $U$ the upper shift, so $F=\exp(xU)$.
-Let $D$ have only $D_{i,i+1}=i-1$ for $1\le i<p$.
-Then $[U,D]=U^2$. Choose a polynomial $H$ in $D$ without constant
+For sharpness take $a=0$ and $U$ the upper shift, so $F=\exp(xU)$. First let $N(0)=e_pe_1^T$, which for $p\ge3$ is $M(0)^2-M(0)$ with $M(0)=e_2e_2^T-e_pe_1^T$. Then
+\[
+ N_{1j}(x)=\frac{x^{p-1}(-x)^{j-1}}{(p-1)!(j-1)!},
+\]
+and the first detection in the last $h$ columns occurs at the order $2p-1-h$.
+Now let $h\le p-2$ and $c=p-1-h$, and let $D$ have only the entries $D_{i,i+c}=i-1$, $2\le i\le h+1$.
+Then $[U,D]=U^{c+1}$, and $N=D+xU^{c+1}$ has the first row $x e_{p-h+1}^T$, which vanishes in the last $h-1$ columns. Choose a polynomial $H$ in $D$ without constant
 term with $H^2-H=D$, by solving successively in powers of the
 nilpotent $D$. Taking $M(0)=e_1e_1^T+H$ gives the required spectrum
-and $N=D+xU^2$, since $D$ kills the first coordinate on both sides.
-The first row is $x e_3^T$.
-Finally take $M(0)=e_2e_2^T-e_pe_1^T$. Now $N(0)=e_pe_1^T$ and
-\[
- N_{1j}(x)=\frac{x^{p-1}(-x)^{j-1}}{(p-1)!(j-1)!}.
-\]
-The first detection in the indicated segment occurs at order $p+1$.
+and $M^2-M=N$, since $D$ kills the first coordinate on both sides.
 \end{proof}
+% (i) in this generality: Codex, 28 December 2026, issue 339; read by Claude.
 % Status, Codex, 21 December 2026. Proved above. check_row_defect.py
 % tests free transport and variable Taylor jets for p=2..8, both sharp
 % examples and binomial minors for p=3..8. General bounds by proof.
@@ -1773,8 +1777,7 @@ $du_k=\kappa^{k-1}d\kappa$ and $d\Omega_1=d\zeta$,
 \[
  p\,\zeta^{p-1}\psi\psi^*=1-\sum_k\wp_{1k}(u)\,\zeta^{-k-1},
 \]
-which we have verified exactly for the four semigroups in the computations
-below. For $p=3$ it is the expansion of $3f$ in Proposition~\ref{thm:tau} once
+by Proposition~\ref{prop:wronskian} below. For $p=3$ it is the expansion of $3f$ in Proposition~\ref{thm:tau} once
 $\sigma$ is identified with $\tau$.
 For the example above with $B=z^2$ this is the formula for $\psi\psi^*$ with
 $\sigma=u_1^2/2-u_2$, the Schur function of the partition $(1,1)$.
@@ -1788,8 +1791,7 @@ Frobenius' expansion of $s_\lambda$ in the variables $u_k=p_k/k$
 where $\omega_\lambda(k)$ is the eigenvalue of the sum of all $k$-cycles of
 $S_n$ on the irreducible representation $\lambda$. So
 $\omega_\lambda(2)$ is the sum of the contents of $\lambda$, and
-$\omega_\lambda(h)=0$ for $h\in H$, because $\partial^h$ is nilpotent on the
-kernel.
+$\omega_\lambda(h)=0$ for $h\in H$, $2\le h\le n$, because $\partial^h$ maps the kernel into itself and is nilpotent there.
 % Status, Claude, 24 December 2026. Frobenius' formula read as quoted in
 % Okounkov, (2.3), p. 5, in the Miwa variables t_k = p_k/k, which are our u_k.
 % check_weierstrass_green.py checks the display for eight semigroups (orders
@@ -1800,11 +1802,511 @@ kernel.
 % every h in H, and chi^lambda vanishes on h-cycles by Murnaghan-Nakayama.
 % No novelty claimed for the remark; it is a dictionary entry.
 
-\section{Questions}\label{sec:q}
+\subsection*{Recovering the ring from rows of the projector}
 
+In Proposition~\ref{prop:tracegreen} we used the ring to compute an entry of
+the joint projector. Conversely the entries of the projector, regarded as
+functions in the given generic spectral algebra, determine which elements
+act by polynomial matrices. On a smooth curve the obstruction to doing this
+with the first row alone is exactly the moving divisor.
+
+Put $R=\C[z]$, $F=\mathcal A\otimes_R\C(z)$ and
+$D^\vee=\{b\in F:\operatorname{Tr}(bD)\subset R\}$ for an $R$-lattice $D$
+in $F$. Work at an ordinary point $x$, with differential operators over a
+differential field and the coefficients of $L_p$ and of a basis of
+$\mathcal A$ regular there. Let $S$ consist of those $b\in F$ represented
+by differential operators, that is, $b=A/d(z)$ with $A\in\mathcal A$ and
+$A=Qd(L_p)$ for a differential operator $Q$ and a nonzero $d\in R$.
+
+\begin{theorem}\label{thm:projectorlattice}
+In the setting of Proposition~\ref{prop:tracegreen}, let $M$ be the $R$-span
+of the entries of $\Pi=\sum_i J_{h_i}h_i^\vee$.
 \begin{enumerate}
-\item Commuting operators of order three also have spectral curves that are not planar \cite{RZ}, and Komeda, Matsutani and Previato construct sigma functions for Weierstrass curves, to which every compact Riemann surface is birational \cite{KMP}; Proposition~\ref{prop:tracegreen} and Theorem~\ref{thm:cubicform} give the Green's function and the cubic form of such rings without a plane model. Theorem~\ref{thm:weierstrass} gives the sigma form of the Green's differential on every nonsingular such curve. Which parts of Theorem~\ref{thm:nonlin} and of Section~\ref{sec:rows} survive for rank-one rings whose curve is singular, where the holomorphic differentials are replaced by regular ones?
+\item[(i)] $M=S^\vee$, and the torsion modules
+$\mathcal A^\vee/M$ and $S/\mathcal A$ have the same elementary divisors.
+\item[(ii)] In the setting of Theorem~\ref{thm:weierstrass} let $M_1$ be
+the $R$-span of the first row of $\Pi$, and $I_{\Dd(x)}$ the ideal of
+functions in $\mathcal A$ vanishing on $\Dd(x)$ with multiplicities. Then
+\[
+ M_1=I_{\Dd(x)}M,\qquad \dim_\C M/M_1=g .
+\]
+For almost every constant complex row $c\in\C^{1\times p}$ the entries
+of the first row and of $c\Pi$ together generate $M$ over $R$,
+simultaneously for all $x$ in any given real interval of regularity.
 \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The trace pairing is nondegenerate and
+$\operatorname{Tr}(b\Pi)=J_b$ entry by entry. The representation is
+faithful by Proposition~\ref{prop:tracegreen}, so $M$ has full rank and
+$M^\vee$ consists of the $b$ for which $J_b$ has entries in $R$.
+Every $Q$ as above commutes with $L_p$ by cancellation and is regular at
+$x$ by division by the monic operator $d(L_p)$ after scaling $d$ to be
+monic. Thus $J_b=J_Q$ is polynomial.
+
+Conversely suppose $J_b$ is polynomial and write $b=A/d(z)$. At any root
+$z_0$ of $d$, $J_A(z_0)=0$. Since $A$ commutes with $L_p$, it takes every
+solution at $z_0$ to a solution with zero initial jet. The remainder on
+right division by $L_p-z_0$ annihilates a fundamental system, so is zero.
+The quotient commutes with $L_p$ and has matrix $J_A/(z-z_0)$. Repeating
+for every factor, including repetitions, gives $b\in S$. Thus $M^\vee=S$.
+Dualizing gives the first assertion. In Smith bases for $\mathcal A\subset S$
+the same diagonal factors describe $S^\vee\subset\mathcal A^\vee$ in
+the dual bases.
+
+(ii) Both spans are $\mathcal A$-modules since $a\Pi=\Pi J_a$ for
+$a\in\mathcal A$. Locally at any finite point write $\Pi=wv/(vw)$
+with nonvanishing right and left frames as in Theorem~\ref{thm:weierstrass}.
+Some component of each frame is a unit. The fractional ideal of all entries
+is therefore generated locally by $1/(vw)$ and that of the first row by
+$w_1/(vw)$. This gives the ideal identity, and the length is the sum of
+the vanishing orders of $w_1$, namely $g$. The same calculation for
+$c\Pi$ shows that it suffices to avoid $cw=0$ wherever $w_1=0$.
+
+For clarity, the exceptional rows remain a null set even as $x$ varies.
+Propagating a local eigenframe from one initial point makes $w$ smooth in
+$x$ and holomorphic in a local curve parameter $t$. Near a zero of
+multiplicity $k$ in $t$, all zeros of that same multiplicity lie on the
+smooth graph obtained by solving $\partial_t^{k-1}w_1=0$ for $t$.
+These graphs admit a countable cover by such charts, taking multiplicities
+separately. On each graph solve $cw=0$ for one complex entry of $c$ using
+a nonzero component of $w$. The exceptional rows lie in countably many
+smooth images of real dimension at most $1+2(p-1)<2p$, as claimed.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 330. Proved above.
+% check_projector_lattice.py tests Smith factors for free rings in orders
+% two to six and two smooth genus-two frames, with a bad second row as a
+% control. It does not test the simultaneous-in-x assertion. The complementary
+% module reference is as in Proposition 10.6. Priority not checked.
+
+\subsection*{The number of rows}
+Theorem~\ref{thm:projectorlattice}(ii) concerns smooth curves and prescribes the first row. If no row is prescribed, the number of rows that are needed can be read off from the
+matrices of the saturated ring $S$, on singular curves too.
+
+\begin{theorem}\label{thm:rownumber}
+In the setting of Theorem~\ref{thm:projectorlattice} let $d$ be the largest dimension of a common eigenspace of the matrices $J_s(z_0)$, $s\in S$, for $z_0\in\C$. It does not depend on $x$, and $d\le p-1$.
+\begin{enumerate}
+\item[(i)] For almost every complex matrix $C$ with $p$ columns and $\max(2,d)$ rows the entries of $C\Pi$ generate $M$ over $R$, simultaneously for all $x$ in any given real interval of regularity.
+In particular, $p-1$ rows suffice for $p\ge3$, and two rows for $p=3$.
+\item[(ii)] For every $p\ge3$ there is a ring for which the entries of $C\Pi$ do not generate $M$, at any point $x$, if $C$ has fewer than $p-1$ rows.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The matrices at two points are conjugate by the transfer matrix, so $d$ does not depend on $x$. If $J_s(z_0)=0$ for some $s\in S$, then $J_{s/(z-z_0)}$ is polynomial, and $s/(z-z_0)\in S$ by Theorem~\ref{thm:projectorlattice}(i).
+So $S/(z-z_0)S$, which has dimension $p$, is mapped injectively, and the matrices $J_s(z_0)$ are not all scalar. Hence $d\le p-1$.
+
+(i) Let $M_C$ be the span of the entries of $C\Pi$. As $\operatorname{Tr}(bC\Pi)=CJ_b$, the dual $M_C^\vee$ consists of the $b\in F$ for which $CJ_b$ is polynomial. Suppose that $\ker C$ contains no common eigenvector of the $J_s(z_0)$, for any $z_0$.
+If $b\in M_C^\vee$ and $J_b$ had a pole at $z_0$ with leading coefficient $A$, then $CA=0$, and $A$ would commute with all $J_s(z_0)$. So the image of $A$ would be an invariant subspace in $\ker C$, which contains a common eigenvector, a contradiction. Thus
+$J_b$ is polynomial and $M_C^\vee=S$. If $M_C$ did not have full rank, $M_C^\vee$ would contain a line over $\C(z)$. So $M_C$ is a lattice and $M_C=S^\vee=M$.
+
+Let $C$ have $l\ge\max(2,d)$ rows. Off finitely many $z_0$ the common eigenspaces are $p$ lines, depending smoothly on $z_0$ and $x$, locally. For a line the condition $Cw=0$ is $2l$ real conditions, and there are three real parameters. At each of the
+remaining $z_0$ there are finitely many common eigenspaces. The lines in one of dimension $d'$, with $x$, have $1+2(d'-1)<2l$ real parameters. So the exceptional $C$ lie in countably many smooth images of smaller dimension than $2lp$.
+
+(ii) Let $x>0$, $W=\partial-(p-1)/x$, with kernel spanned by $x^{p-1}$. For $k\ge p$ the operator $\partial^k$ vanishes on the kernel, so $A_k=W\partial^kW^{-1}$ is a differential operator. These operators span with $1$ a ring isomorphic to $\C[t^p,\ldots,t^{2p-1}]$, and it equals $S$,
+since no other combination of the powers $\partial^k$ maps $x^{p-1}$ into its span. Take $L_p=A_p$. A basis of $\ker L_p$ is $w_j=Wx^j/j!$, $j=0,\ldots,p-2$ and $j=2p-1$. For $1\le i\le p-1$ the operator $A_{p+i}$ maps $w_{2p-1}$ to $w_{p-1-i}$ and the other basis elements to zero. So the matrices $J_{A_{p+i}}(0)$
+have rank one, with the same kernel, and their images span a hyperplane. If $C$ has fewer than $p-1$ rows, a combination $A\ne0$ of these operators satisfies $CJ_A(0)=0$ and $J_A(0)\ne0$. Then $A/z\in M_C^\vee$ and $A/z\notin S$.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 339. Proved above; proof read by Claude (ledger #339).
+% check_paper_zero_extensions.py tests the example of (ii) for p=3..9. Priority not checked.
+
+\subsection*{Fewer equations for one sheet}
+Theorem~\ref{thm:rowclosure} makes no assumption on the zeros of $f$. If $f$ does not vanish identically, the minors with the last column suffice.
+
+\begin{proposition}\label{prop:pivots}
+In Theorem~\ref{thm:rowclosure} let the interval be connected and $f\not\equiv0$. Then $b=\psi v$ for a normalized pair if and only if
+\[
+ b_j(Db)_p-b_p(Db)_j=0,\qquad 1\le j<p .
+\]
+\end{proposition}
+
+\begin{proof}
+Necessity is clear. Conversely, let $\Omega$ be the open set where $f\ne0$. There $Db$ is a multiple of $b$, and Theorem~\ref{thm:rowclosure} applies locally. Suppose that $f$ vanishes on an open interval. As $\Omega$ is not empty, the interval can be chosen with an end point $y$ in the closure of $\Omega$.
+There all derivatives of $f$ vanish. By continuity $M(b)$ is a projector of trace one at $y$, and $M(b)_x-[U,M(b)]$ vanishes at $y$ with all its derivatives. Factor $M(b)(y)=wv$ and extend $w$, $v$ by the linear equations. Then all derivatives of $f$ at $y$ agree with
+those of $w_1v_p$. But the first $p$ derivatives, from order zero, of $w_1$ at $y$ determine $w(y)\ne0$, and those of $v_p$ determine $v(y)$. So $w_1$ and $v_p$ have zeros of order at most $p-1$ at $y$, a contradiction. Hence $\Omega$ is dense, \eqref{eq:rowwr} holds everywhere, and Theorem~\ref{thm:rowclosure} applies.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 339. Proof read by Claude.
+
+The condition on $f$ is needed for $p\ge3$: $b=(\frac1p,0,\ldots,0)$ satisfies the equations. For $p=3$, $u_2=0$, put $a=\frac13+\frac16f_{xx}+\frac23q_1f-h_x$. The two equations are
+\[
+ \alpha[f,h]=\tfrac13f,\qquad a\bigl(h+\tfrac12f_x\bigr)-f\bigl(a_x+(z-q_0-\tfrac12q_{1,x})f\bigr)=0 .
+\]
+The second has order three and replaces both the equation for $S$, of order four, and the condition on the zeros of $h$ in Theorem~\ref{thm:nonlin}.
+
+\subsection*{Polynomial kernels}
+We prove the formula used after Theorem~\ref{thm:weierstrass}. It needs neither a plane model nor a symmetric semigroup.
+
+\begin{proposition}\label{prop:wronskian}
+Let $V$ be a finite-dimensional space of polynomials with $\partial^pV\subset V$. Let $\sigma(u)$ be the Wronskian of a basis of $V$ moved by $e^{\sum_ku_k\partial^k}$, $x=u_1$, and let $W$ be the monic operator that annihilates the moved space, where $\sigma\ne0$. Then $L=W\partial^pW^{-1}$ is a
+differential operator, and the normalized product of $\psi=We^{x\zeta}$ and its adjoint solution at $z=\zeta^p$ is given by
+\[
+ p\,\zeta^{p-1}\psi\psi^*=1+\sum_{k\ge1}\zeta^{-k-1}\,\partial_x\partial_{u_k}\log\sigma .
+\]
+The sum is finite. If $\partial^hV\subset V$ for all $h$ in a numerical semigroup $H$, only the gaps $k\notin H$ occur.
+\end{proposition}
+
+\begin{proof}
+The moved space is invariant under $\partial^p$, so $W\partial^p$ is divisible by $W$ on the right. Let $N$ exceed the degrees in $V$ and write $\partial^N=BW$. With the formal transpose put $v=\zeta^{-N}B^te^{-x\zeta}$. From $W^tB^t=(-\partial)^N$ and $BL=\partial^pB$ we get $W^tv=e^{-x\zeta}$ and $L^tv=\zeta^pv$. Let $C_A$ be the
+bilinear concomitant, $\partial_xC_A(f,g)=(Af)g-f\,A^tg$. Then $C_{AB}(f,g)=C_A(Bf,g)+C_B(f,A^tg)$. Apply this to $LW=W\partial^p$ and the pair $e^{x\zeta},v$. The two terms with $C_W$ are equal, and
+\[
+ C_L(\psi,v)=C_{\partial^p}(e^{x\zeta},e^{-x\zeta})=p\,\zeta^{p-1}.
+\]
+So the left side of the assertion is $\psi v$, a polynomial in $\zeta^{-1}$ with constant term $1$.
+
+For operators $A$, $C$ the coefficient of $\zeta^{-1}$ in $(Ae^{x\zeta})(Ce^{-x\zeta})$ is $\operatorname{res}AC^t$, the coefficient of $\partial^{-1}$. This is seen on monomials. Hence the coefficient of $\zeta^{-k-1}$ in $\psi v$ is
+$\operatorname{res}W\partial^k\partial^{-N}B=\operatorname{res}W\partial^kW^{-1}$, which is zero for $k=0$. For $k\ge1$ differentiation of $Wf=0$ in $u_k$ shows that $W_{u_k}+W\partial^k$ annihilates the moved space, so it is divisible by $W$ on the right, and the residue equals $-\operatorname{res}W_{u_k}W^{-1}$.
+The second coefficient of $W$ is $-\partial_x\log\sigma$. This gives $\partial_{u_k}\partial_x\log\sigma$. If $\partial^kV\subset V$, the flow of $u_k$ does not change the space, so $W_{u_k}=0$.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 339. Proof read by Claude. check_paper_zero_extensions.py compares with the
+% inverse of the jet matrix for three kernels, two of them not monomial. Before, the formula was only verified for four semigroups.
+
+\section{Singular curves and the theta section}\label{sec:q}
+
+Which parts of Theorem~\ref{thm:nonlin} and Section~\ref{sec:rows}
+survive on singular curves? There are two different issues. At a fixed
+spectral parameter the normalized-pair equivalences of
+Theorems~\ref{thm:nonlin} and~\ref{thm:rowclosure} use only the ordinary
+differential equations. They apply unchanged on simple sheets. For the
+joint projector the resulting identities continue as meromorphic
+identities on the normalization, including the linear equations and the
+two invariant values in order three. The extra condition on intervals
+where $h=0$ applies to actual smooth pairs as before. One cannot in general
+substitute a singular point into the projector. We give a formulation
+that avoids such substitution.
+
+Keep the assumptions of Theorem~\ref{thm:projectorlattice}(i), with
+$u_{p-1}=0$ and a monic commuting operator of order coprime to $p$.
+Let $X$ be the integral curve of $\mathcal A$ completed by one smooth
+point at infinity, with pole orders equal to operator orders there.
+Write $g_a$ for the number of gaps and $W$ for the space of global
+regular differentials in the residue sense. At a finite point the
+sum over its branches of the residues after multiplication by any
+local regular function must vanish. Write $M_1$ for the first-row
+span as in Theorem~\ref{thm:projectorlattice}.
+
+\begin{theorem}\label{thm:singularrows}
+\begin{enumerate}
+\item[(i)] There is a direct sum of complex vector spaces
+\[
+ \mathcal A^\vee dz=M_1 dz\oplus W,\qquad
+ \dim_\C W=g_a,\qquad
+ \dim_\C M/M_1=g_a-\dim_\C S/\mathcal A .
+\]
+Every residue-free polar part at infinity has a unique representative
+in $M_1 dz$. The representative of $d\zeta$, $\zeta^p=z$, is
+$\Pi_{1p}\,dz$. Its expansion as a function of $x$ recovers all
+coefficients of $L_p$ by Corollary~\ref{cor:rowrecovery}.
+\item[(ii)] Denote the cyclic sum on the left of the $N$-point
+formula following Theorem~\ref{thm:sigma} by $F_N(x)$.
+Then
+\[
+ F_2(x)-F_2(x_0)\in\operatorname{Sym}^2 W,\qquad
+ F_N(x)\in\operatorname{Sym}^N W\quad(N\ge3).
+\]
+In each variable it suffices to retain the coefficients of
+$\kappa^{k-1}d\kappa$ at the gaps $k$, where $\kappa=1/\zeta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A rational differential $b\,dz$ is regular at finite points exactly
+when $b\in\mathcal A^\vee$. Indeed the residue of
+$\operatorname{Tr}(ab)dz$ at $z_0$ is the sum of residues upstairs,
+as follows by summing Laurent series in local roots of $z-z_0$.
+Testing also with $(z-z_0)^j a$, $j\ge0$, detects the entire principal
+part of the trace. Conversely global $a\in\mathcal A$ suffice for
+the local tests by the Chinese remainder theorem applied to high powers
+of the maximal ideals over $z_0$. In particular the residue at infinity
+is zero by the residue theorem on the normalization.
+
+For each residue $r$ modulo $p$ choose a monic element $h_r$ of least
+order $n_r\equiv r$. Subtracting leading terms gives an $R$-basis.
+On the $p$ sheets near infinity the leading terms are
+$(\epsilon\zeta)^{n_r}$, $\epsilon^p=1$, after choosing the root
+consistent with the operator orders. Inverting this scaled Fourier
+matrix gives $h_r^\vee\sim\zeta^{-n_r}/p$. Thus
+$z^j h_r^\vee dz$, $j\ge0$, have distinct leading powers
+$pj+p-1-n_r$ of $\zeta$ times $d\zeta$. Those regular at infinity
+correspond exactly to the positive gaps $k=n_r-p(j+1)$, and start
+with $-\kappa^{k-1}d\kappa$. This proves the dimension and the
+triangular coefficient test.
+
+Likewise $\Pi_{1j}dz\sim\zeta^{p-j}d\zeta$. Indeed scale jet
+coordinate $i$ by $\zeta^{1-i}$. In these coordinates the companion
+matrix divided by $\zeta$ tends to the cyclic shift. The matrix of
+the monic commuting operator of order $m$, divided by $\zeta^m$,
+tends to its $m$th power by successive differentiation of the scalar
+equation, since differentiating coefficients contributes only lower
+orders. The limiting spectrum is simple, with Fourier eigenvectors.
+Undoing the scaling gives the assertion and
+$\Pi_{ij}=O(\zeta^{i-j})$. The first row times powers of $z$ therefore
+has each nonnegative leading power exactly once. Successive subtraction
+proves the splitting, and Theorem~\ref{thm:projectorlattice}(i)
+gives the last dimension. The same scaling gives $r=\psi_x/\psi
+\sim\zeta$, so the formal recursion of Proposition~\ref{prop:higher}(ii)
+and the triangular weight calculation of Corollary~\ref{cor:rowrecovery}
+apply without finite smoothness.
+
+For (ii) expand each projector in the trace-dual basis of
+Proposition~\ref{prop:tracegreen}. Each coefficient now has the same
+cycle formula with $\Pi(P_i)$ replaced by $J_{h_{r_i}}(z_i)$.
+For $N\ge3$ each possible diagonal pole is simple. Pair the cycles
+in which the two indices are adjacent by swapping them. At equality
+their matrices commute, and the two residues cancel. Hence these
+coefficients are polynomials. For $N=2$ the numerator is
+$\tr(J_a(z)J_b(w))$. Its $x$-derivative is
+\[
+ \tr\bigl((U(z)-U(w))[J_a(z),J_b(w)]\bigr),
+\]
+divisible by $(z-w)^2$ since both factors vanish on the diagonal.
+The difference between two positions thus again has polynomial
+coefficients. This proves finite regularity in each variable even
+over singular fibres. At infinity with the other variables generic,
+the two incident denominators give $O(\zeta^{-2p})$, the projector
+$O(\zeta^{p-1})$ and $dz=p\zeta^{p-1}d\zeta$. Thus each variable
+is regular there too. Expanding in the distinct leading powers above
+leaves only basis terms from $W$ in each slot. Symmetry finishes the proof.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 332. Author proof.
+% check_singular_rows.py tests the free and dressed (3,4,5) examples
+% through three points. See Theorem 11.2 below for theta.
+
+For example, on $\C[t^3,t^4,t^5]$ the two regular differentials
+$t^{-2}dt,t^{-3}dt$ have poles on the normalization. The example
+following Theorem~\ref{thm:cubicform} gives both terms in the Green
+differential. For the same ring realized by constant coefficient
+operators $t=\partial$, the saturation is $\C[t]$ and $M_1=M$.
+Thus the two dimensions in (i) can differ even on this small curve.
+
+\subsection*{The theta section along a generalized Jacobian orbit}
+
+Let $\pi=z:X\to{\mathbb P}^1$. Use the compactified Jacobian of
+rank-one torsion-free sheaves $E$ with $\chi(E)=0$, and its determinant
+theta section \cite[Section~3]{Est}. Locally, if cohomology is computed
+by a map of vector bundles of equal rank, the section is its determinant.
+Call $E$ acyclic if $H^0(E)=H^1(E)=0$. Work on the additive universal
+cover of $\operatorname{Pic}^0 X$, acting by tensor product on a fixed
+acyclic sheaf. Its cotangent space is $W$ by residue duality. In
+particular the tangent of $R-R'$ with the local coordinate of $R'$
+equal to that of $R$ minus $\delta$ pairs with a differential by
+evaluation at $R$ in that coordinate. Write $A(Q)=\int_{P_\infty}^Q du$
+near infinity for a basis $du$ of $W$.
+
+For acyclic $E$, $\pi_*E\simeq\mathcal O(-1)^p$ by splitting on the
+line. Use an affine basis from this splitting and form the projectors
+of multiplication on the fibres, as in Proposition~\ref{prop:tracegreen}.
+Changing this basis gives constant conjugation. Use these projectors
+in $F_N(E)$ of Theorem~\ref{thm:singularrows}. Fix once for the curve
+$B=F_2(E_*)$ for any one acyclic sheaf $E_*$, with the option of adding
+a fixed element of $\operatorname{Sym}^2 W$.
+
+\begin{theorem}\label{thm:singulartheta}
+On the additive cover the pulled-back theta section has a holomorphic
+representative $\sigma$, unique up to the exponential of an affine
+function for fixed $B$, such that at every acyclic twist $E=E(u)$
+\[
+ \nabla^2\log\sigma(u)=F_2(E)-B,\qquad
+ \nabla^N\log\sigma(u)=F_N(E)\quad(N\ge3).
+\]
+Here derivatives are written as tensors of regular differentials.
+For the spectral sheaf specified below let $\eta_s$ be the unique lift
+of $\zeta^{s-1}d\zeta$ in Theorem~\ref{thm:singularrows}(i). Then
+for every $s\ge1$, with $t=\kappa(Q)$,
+\[
+ \eta_s(P)=d\Omega_s(P)+
+ [t^s]\sum_k du_k(P)\,\partial_{u_k}\log\sigma(u-A(Q)),
+ \qquad
+ d\Omega_s(P)=-[t^s]\int_{P_\infty}^Q B(P,T).
+\]
+No local freeness at the singularities is required.
+\end{theorem}
+
+\begin{proof}
+\emph{The kernel.} In a local frame at smooth points let $w(Q)$ be
+the column of values of the affine basis and $v(P)$ its dual row on
+the fibre, so $\Pi(P)=w(P)v(P)$. Then
+\[
+ K_E(P,Q)=\frac{v(P)w(Q)}{z(P)-z(Q)}\,dz(P)
+\]
+as a section in $Q$ is uniquely prescribed by its simple pole at $P$
+with local model $dr(P)/(r(P)-r(Q))$ in a smooth coordinate $r$.
+Indeed for a generic $P$ the numerator cancels the other poles in
+the fibre and division by $z(P)-z(Q)$ gives the required behavior at
+infinity by the splitting. Existence and uniqueness at any smooth $P$
+follow from acyclicity applied to $E(P)$. The construction varies
+holomorphically there by the same principal part isomorphism. Denote
+the diagonal constant term after subtraction of the local model by
+$\alpha_E(P)$, using fixed coordinates and frames in comparisons.
+In particular $F_2(E)=-K_E(P,Q)K_E(Q,P)$.
+
+The difference $F_2(E)-B$ belongs to $\operatorname{Sym}^2 W$ even
+for unrelated acyclic sheaves. In the trace-dual expansion of the
+preceding proof, the value and first $w$-derivative of
+$\tr(J_a(z)J_b(w))$ at $w=z$ are $\sum_i a_i b_i$ and
+$\sum_i a_i b_i'$ on simple sheets. Differentiating the diagonalizing
+basis contributes a commutator with zero diagonal. Thus the difference
+is divisible by $(z-w)^2$. At infinity, with the other point generic,
+the projectors have growth $O(\zeta^{p-1})$: multiplication by any
+fixed $h_r$ in the splitting basis has polynomial degree at most
+$\lceil n_r/p\rceil$, since its poles are bounded by
+$\pi^*(\lceil n_r/p\rceil\cdot\infty)$. Multiply by $h_r^\vee$
+as in the preceding proof. This gives the same regularity at infinity.
+
+\emph{Variation.} In the direction $D_R$ of $R-R'$ above, identify
+the sheaves away from the twisting disc by the divisor trivialization.
+For distinct points, suppressing the coordinate differential at $R$,
+\[
+ D_R K_E(P,Q)=-K_E(P,R)K_E(R,Q),\qquad
+ D_R\alpha_E(P)=F_2(E)(P,R).
+\]
+Indeed the new section must vanish at $R'$ and may have a pole at $R$.
+Its first variation has principal part $K_E(P,R)/(r(Q)-r(R))$
+and is regular at $P$, proving the formula by uniqueness. The second
+identity follows on the diagonal. These directions span the tangent
+space since smooth evaluations separate $W$. Differentiating a cycle
+inserts $R$ in each edge with a minus sign. Each cyclic ordering with
+the new point occurs once after division by the cyclic multiplicity.
+Thus $\nabla F_N=F_{N+1}$ for $N\ge2$. Symmetry gives a local potential
+for $F_2-B$ as a Hessian.
+
+\emph{Identification of the section.} We check the normalization across
+theta, where integrating a Hessian on the acyclic set alone would
+not identify the section. Near any parameter choose disjoint lists of
+smooth points $A_i,B_j$ of equal length with
+$G=E(\sum B_j-\sum A_i)$ acyclic throughout the neighborhood. Indeed
+adding enough distinct points kills $H^1$ by duality and successive
+evaluation on the dual sheaf, and then as many generic evaluations
+kill $H^0$. A nonzero section of a torsion-free sheaf of rank one
+is nonzero at a general point. Openness gives the neighborhood.
+
+Use tangent coordinates given by a basis of evaluations at further
+distinct points $R_l$. They are additive coordinates by gluing on
+punctured discs with factors $\exp(u_l/(r-r(R_l)))$ converting inside
+sections to outside ones. To first order this is precisely the twist
+above. Use the resulting fixed outside frames at the two lists.
+A local representative of theta is
+\[
+ L=\det C,\qquad C_{ij}=K_G(A_i,B_j),
+\]
+with coordinate factors suppressed. Indeed the kernels at $A_i$ give
+a principal part basis of sections of $G(\sum A_i)$, whose $H^1$
+vanishes. Evaluation at the $B_j$ computes cohomology of $E$.
+Where $L\ne0$, writing lists as matrix indices, we have
+\[
+ K_E(P,Q)=K_G(P,Q)-K_G(P,B_\bullet)C^{-1}K_G(A_\bullet,Q).
+\]
+The correction imposes the zeros at the $B_j$ and allows the extra
+poles at the $A_i$. Differentiating the determinant now gives
+$D_{R_l}\log L=(\alpha_E-\alpha_G)(R_l)$, using the frames identified
+by the fixed divisor. The difference is independent of simultaneous
+frame changes, since the two diagonal singular parts agree.
+Differentiating again gives
+\[
+ \nabla^2\log L=F_2(E)-F_2(G).
+\]
+For repeated directions one may take the limit from a distinct point:
+the diagonal difference is regular, and the common frame change inside
+the twisting disc cancels. Thus multiplying $L$ by the exponential of
+a local potential for the holomorphic tensor $F_2(G)-B$ gives exactly
+the desired local representative, including its zero scheme.
+On overlaps the normalized frames differ by exponentials of affine
+functions, first off theta and then by continuation. These transitions
+are locally constant as elements of the group of exponential affine
+functions in the global additive coordinates, so they trivialize on
+the simply connected cover. This proves the derivative assertion.
+
+\emph{The spectral sheaf and the shift.} Normalize the joint jet
+column by $w_1=1$. On the affine curve take the module spanned over
+$R$ by $w_1,\ldots,w_p$. It is stable under $\mathcal A$ by
+$J_aw=aw$, and the elements are independent over $\C(z)$ by the
+generic eigenbasis. At infinity take the lattice of functions vanishing
+there. Since $w_i\sim\zeta^{i-1}$, the $z^{-1}w_i$ form a basis of
+this lattice over the completed local ring of the base at infinity
+by their distinct orders $1,\ldots,p$. This defines an acyclic
+torsion-free sheaf with precisely the original projectors.
+
+Apply the one-point correction above to $E(P_\infty-Q)$ starting
+from $E$. In the affine meromorphic frame the ratio
+$K_E(P_\infty,P)/K_E(P_\infty,Q)$ is one, since the section with
+a simple pole allowed at infinity is spanned by $w_1=1$.
+Thus the change of diagonal constant term at $P$ is $-K_E(P,Q)$.
+Along this shift the frames at a generic $P$ stay fixed. Integrating
+the variation formula and the Hessian identity gives
+\[
+ \sum_k du_k(P)\,\partial_{u_k}
+ \log\frac{\sigma(u-A(Q))}{\sigma(u)}
+ =-K_E(P,Q)+\int_{P_\infty}^Q B(P,T).
+\]
+The coefficient of $t^s$ in $-K_E(P,Q)$ belongs to $M_1 dz$
+by geometric expansion of the denominator. The integral on the right
+has coefficient with polar part $-\zeta^{s-1}d\zeta$, since $B$
+has diagonal part $d\kappa(P)\,dt/(\kappa(P)-t)^2$ with regular
+remainder near infinity. The left side is regular in $P$. Uniqueness
+in Theorem~\ref{thm:singularrows}(i) proves the shift formula.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 333. Author proof.
+% check_singular_rows.py tests the Hessian, three-point tensor and full
+% shifted kernel on the (3,4,5) curve and its partial normalization.
+% Est Section 3 for the theta section. Claude reviewed the proof on
+% 28 December 2026, no error, and added the motion in x and the potential
+% (check_sheaf_theta.py: u_1 on two sheaves). Priority open.
+
+\emph{The motion in $x$ and the potential.} The spectral sheaf moves
+along a straight line,
+\begin{equation}\label{eq:singularmotion}
+ u(x)=u(x_0)+(x-x_0)\frac{du}{d\kappa}(P_\infty),\qquad
+ u_{p-2}(x)=c+p\,\partial_x^2\log\sigma(u(x)),
+\end{equation}
+with a constant $c$. Indeed the matrix taking jets at $x_0$ to jets at $x$
+is entire in $z$ with entire inverse, so both jet frames span the same
+analytic module over the affine curve. Only the trivialization at infinity
+changes, by the factor
+$\psi(x)/\psi(x_0)=e^{(x-x_0)\zeta}(1+O(\zeta^{-1}))$. This is the gluing
+factor of the proof with $R=P_\infty$ and $r=\kappa$. The second formula
+compares the coefficients of $\zeta^{-2}d\zeta$ in the shift formula for
+$s=1$, as in the proof of Theorem~\ref{thm:weierstrass}(iii).
+
+Segal and Wilson attach a tau function to every rank-one torsion-free sheaf
+and treat the straight-line motion \cite[Section~6]{SW}. They compare it with
+a theta function on smooth curves \cite[Theorem~9.11]{SW}, and remark that on a
+singular curve one would need a theta function for each orbit of the
+generalized Jacobian \cite[p.~44]{SW}. The function $\sigma$ above plays this role.
+Klein, L\"ubcke, Schmidt and Simon \cite[Section~8]{KLSS} construct the Baker--Akhiezer function for generalized divisors on a
+singular curve, locally free or not, outside an analytic set of times. That set is the zero set of $\sigma$.
+
+\emph{Two orbits on the same curve.} On
+$\C[t^3,t^4,t^5]$ take the normalization with coordinate $t$ and use
+$du=(-dt/t^2,-dt/t^3)$. Put $e(t)=1+xt+(x^2/2+y)t^2$.
+Inside the pushforward of $\mathcal O(n-1)$ impose at zero the conditions
+\[
+ [t^i]e(t)f(t)=0\quad(i\in I),\qquad
+ (n,I)=(2,\{1,2\})\quad\hbox{or}\quad(1,\{2\}).
+\]
+Both sheaves have Euler characteristic zero. The coordinates $(x,y)$
+are additive twist parameters: for a divisor $P-Q$ the normalized
+rational factor $(1-t/Q)/(1-t/P)$ adds
+$(1/P-1/Q,(1/P^2-1/Q^2)/2)$ to them by multiplication modulo $t^3$.
+At zero, after removing the unit, the first module is the local ring.
+The second is spanned modulo $t^3$ by $1,t$, so needs two generators.
+Its multiplier ring is still the local ring, since multiplication must
+preserve both $1$ and $t$ modulo $t^3$.
+
+Write $e_i=[t^i]e$ and $D=(e_{i-j})_{i\in I,\,0\le j<n}$.
+Evaluating the conditions on $1,\ldots,t^{n-1}$ computes cohomology,
+so $2\det D$ gives respectively $x^2-2y$ and $x^2+2y$.
+These representatives already have the same normalization
+$B=da\,db/(a-b)^2$. Indeed at $P=a,Q=b$ the kernel divided by $da$ is
+\[
+ k(a,b)=\frac1{a-b}-(1,b,\ldots,b^{n-1})D^{-1}
+ \left(\sum_{j=0}^i e_{i-j}a^{-j-1}\right)_{i\in I}
+\]
+by imposing the conditions in $b$. Substitution gives
+$-k(a,b)k(b,a)-(a-b)^{-2}
+=(a^{-2}\partial_x+a^{-3}\partial_y)
+(b^{-2}\partial_x+b^{-3}\partial_y)\log\det D$.
+The two zero sets are parabolas with opposite leading coefficients
+in $y$ as a function of $x$, hence are not translates.
 
 Trace formulas and a replacement for the Krein spectral shift function, built on the diagonal Green's function of Theorem~\ref{thm:green}, are the subject of a sequel.
 
@@ -1882,6 +2384,8 @@ mathematical expertise. The work awaits independent expert review.
 
 \bibitem{EG} A. Eremenko and A. Gabrielov, \emph{Degrees of real Wronski maps}, arXiv:math/0108133v4.
 
+\bibitem{Est} E. Esteves, \emph{Very ampleness for Theta on the compactified Jacobian}, arXiv:alg-geom/9709005, 1997.
+
 \bibitem{EO} B. Eynard and S. Oukassi, \emph{Hirota, Fay and geometry}, Lett. Math. Phys. \textbf{115} (2025), 92. doi:10.1007/s11005-025-01978-1.
 
 \bibitem{GD} I. M. Gelfand and L. A. Dickey, \emph{Fractional powers of operators and Hamiltonian systems}, Funct. Anal. Appl. \textbf{10} (1976), 259--273.
@@ -1905,6 +2409,8 @@ Section 6.7, \href{https://binguimath.github.io/Files/2022_CAG.pdf}{online notes
 
 \bibitem{KMPc} J. Komeda, S. Matsutani, and E. Previato, \emph{Complementary modules of Weierstrass canonical forms}, SIGMA \textbf{18} (2022), 098. arXiv:2207.01905.
 
+\bibitem{KLSS} S. Klein, E. L\"ubcke, M. U. Schmidt, and T. Simon, \emph{Singular curves and Baker--Akhiezer functions}, arXiv:1609.07011v2, 2020.
+
 \bibitem{Kr77} I. M. Krichever, \emph{Methods of algebraic geometry in the theory of non-linear equations}, Russian Math. Surveys \textbf{32}:6 (1977), 185--213.
 
 \bibitem{Ma} H. H. Martens, \emph{On the varieties of special divisors on a curve}, J. Reine Angew. Math. \textbf{227} (1967), 111--120.
@@ -1915,6 +2421,8 @@ Section 6.7, \href{https://binguimath.github.io/Files/2022_CAG.pdf}{online notes
 \bibitem{Ok} A. Okounkov, \emph{Infinite wedge and random partitions}, Selecta Math. (N.S.) \textbf{7} (2001). arXiv:math/9907127.
 
 \bibitem{RZ} S. L. Rueda and M.-A. Zurro, \emph{Computing defining ideals of space spectral curves for algebro-geometric third order ODOs}, preprint, 2023. arXiv:2311.09988.
+
+\bibitem{SW} G. Segal and G. Wilson, \emph{Loop groups and equations of KdV type}, Publ. Math. IH\'ES \textbf{61} (1985), 5--65.
 
 \bibitem{SZ} F. A. Smirnov and V. Zeitlin, \emph{Affine Jacobians of spectral curves and integrable models}, preprint, 2002. arXiv:math-ph/0203037v2.
 

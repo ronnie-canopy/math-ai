@@ -1,0 +1,20 @@
+% bsq_1_weyl_trace.tex Proposition 4.10 prop:endpoint
+Let $q_1,p$ be real with $q_1,q_{1,x},p$ bounded, and let $c>0$, $E\in\R$ with $q_1\le3c^2$ and $E+p\ge2c^3$ almost everywhere. Put
+\[
+ d(x)=\bigl(3c^2-q_1(x)\bigr)+\bigl(E+p(x)-2c^3\bigr)\ge0 .
+\]
+\begin{enumerate}
+\item[(i)] If for some $L>0$ the integrals $\int_x^{x+L}d$, $x\in\R$, have a positive lower bound, then all assertions of Theorem~\ref{thm:onesided} for $\Sigma_+$ hold in a neighborhood of $E$.
+\item[(ii)] If there is no such $L$, then $\sup_x|G_H(x,x,E+ih)|\ge(12ch)^{-1/2}(1+o(1))$ as $h\downarrow0$.
+\end{enumerate}
+Conjugation gives the corresponding statement at the lower endpoint.
+
+(i) We follow the proof of Theorem~\ref{thm:onesided} with $\lambda=E$. By \eqref{eq:fluxcone} $Q'\ge0$ where $S>0$ and $W<0$, so the set $S>0$, $T<0$, $Q>0$ is still invariant forward. We need $S\ge\kappa|y|^2$ after evolution over an interval of length $L$. If this fails, there is a limiting solution on $[-L,0]$ with $|y(0)|=1$, $S\ge0$, $T,W\le0$ and $S=Q=0$ at zero. As $Q$ is nondecreasing and nonnegative, $Q=0$ throughout, and both terms of $Q'$ vanish almost everywhere:
+\[
+ (E+p-2c^3)S=0,\qquad(3c^2-q_1)W=0 .
+\]
+Where $S>0$, the formula for $Q/|u|^2$ with $t\le0$ gives $w<0$, since $ts^2+(t-2c)(t+c)^2<0$. So $d=0$ there. Where $S=0$ and $u\ne0$, it gives $v=-icu$. The derivative of an absolutely continuous function vanishes almost everywhere on each of its level sets, so almost everywhere on this set $v'=-icu'=-c^2u$. By nullity $\operatorname{Re}(Y/u)=c^2/2$, and $v'=Y-q_1u/2$ then gives $q_1=3c^2$ and $Y=c^2u/2$. Differentiating the last equality in the same way we get $E+p=2c^3$, and again $d=0$. Zeros of $u$ are isolated, since nullity forces $v=0$ and hence $u''\ne0$ there. Thus $d=0$ almost everywhere on $[-L,0]$. The integral of $d$ passes to the weak star limit, a contradiction.
+
+The whole-line limit has $S>0$, hence $W<0$, and integration of $Q'$ over the preceding interval of length $L$ gives $Q>0$. Then $T<0$. The rest of the proof of Theorem~\ref{thm:onesided} applies. The inequalities for the phase are uniform in $x$ by compactness: a limiting solution with $T=0$ at one point has $T=W=0$ before it, which contradicts $S>0$ and $Q\ge0$. By continuity they hold near $E$.
+
+(ii) There are intervals of length $2j$ on which $\int d<1/j$. Translate their midpoints to zero. The coefficients converge locally in $L^1$ to $q_1=3c^2$, $p=2c^3-E$, and at fixed $h$ the Weyl lines converge to those of the limit, by compactness and Lemma~\ref{lem:weyl}. For the limit $k^3-3c^2k-2c^3=(k+c)^2(k-2c)=ih$. The root in the lower half plane is $k=-c+e^{-i\pi/4}(h/3c)^{1/2}+O(h)$, so the diagonal has modulus $|3k^2-3c^2|^{-1}=(12ch)^{-1/2}(1+o(1))$.

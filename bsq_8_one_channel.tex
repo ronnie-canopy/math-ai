@@ -1548,6 +1548,48 @@ It checks both incident axes, not the full cones, uniform derivatives or the sim
 Independent review of the revised induction is open. No separate novelty claim.
 \end{status}
 
+\subsection*{The states of a small energy window on a bounded interval}
+Proposition~\ref{prop:collisionmass} concerns two eigenfunctions. The same argument applies to all states of a small energy window, whatever the type of the spectrum. At a single energy the solutions form a space of dimension three, and the flux allows only one direction of positive sign. So a bounded interval can hold essentially one state of a small window.
+
+\begin{proposition}\label{prop:smallwindow}
+Let $H$ be the third-order operator of Part~I, $J$ a Borel set in a fixed compact interval, contained in an interval of length $\delta\le1$, and $I$ an interval of length $R\ge1$. Let $\lambda_1\ge\lambda_2\ge\cdots\ge0$ be the eigenvalues of $\mathbf1_IE_H(J)\mathbf1_I$, with multiplicities. There is a constant $C$ as in Proposition~\ref{prop:collisionmass} with
+\begin{enumerate}
+\item[(i)] $\lambda_1\le1$ and $\sum_{i\ge2}\lambda_i\le C\delta e^{CR}$;
+\item[(ii)] $\sum_{i>3m}\lambda_i\le e^{CR}(\delta R^3/2)^{2m}/((3m-1)!)^2$ for $m\ge1$. So $\log\lambda_n\le-2n\log n+O(n)$ as $n\to\infty$, for fixed $\delta$ and $R$.
+\item[(iii)] For $H=i\partial^3$, $J=[-h^3,h^3]$ and every fixed $l\ge0$, as $h\downarrow0$,
+\[
+ \lambda_{l+1}\sim\frac{h^{2l+1}}{2\pi(l!)^2}\,\frac{(2R)^{2l+1}}{(2l+1)^2\binom{2l}l^4}.
+\]
+In particular $\lambda_2\sim\frac{R^3}{72\pi}\,\delta$, $\delta=2h^3$, so the order of (i) in $\delta$ is sharp. For fixed $h$ and $R$ one has $\log\lambda_n=-2n\log n+O(n)$, so the constant $2$ in (ii) is best possible.
+\end{enumerate}
+\end{proposition}
+
+In particular, among orthonormal states with energies in $J$ at most one can have more than half of its mass in $I$ by a fixed margin, if $\delta e^{CR}$ is small.
+
+\begin{proof}
+Let $E$ be the midpoint of the interval of length $\delta$, $P=E_H(J)$, and $d=\delta/2$. For $f\in PL^2$ we have $\|(H-E)f\|\le d\|f\|$, and the jets vanish at infinity.
+
+(i) Integration of Lemma~I.\ref{I-lem:lagrange} from $-\infty$ to the left end $a$ of $I$ gives $|B(f,f)(a)|\le\delta\|f\|^2$. Let $\mathcal L\subset PL^2$ be the subspace on which the single positive coordinate of the jet at $a$ vanishes. It is closed, of codimension at most one. For $f\in\mathcal L$ the squared norm of the jet at $a$ is $|B(f,f)(a)|$. Variation of constants, as in the proof of Proposition~\ref{prop:collisionmass}, gives $|f(x)|\le e^{C_0R}(\sqrt\delta+d\sqrt R)\|f\|$ on $I$. So for an orthonormal basis $f_i$ of $\mathcal L$ the sum $\sum|f_i(x)|^2$, the squared norm of the evaluation at $x$, is at most $e^{2C_0R}(\sqrt\delta+d\sqrt R)^2$. Integration over $I$ bounds the trace of $\mathbf1_IP_{\mathcal L}\mathbf1_I$, and (i) follows from the variational principle, as $P-P_{\mathcal L}$ has rank at most one.
+
+(ii) Let $T\colon PL^2\to L^2(I)$ be the restriction and $B=(H-E)P$. Variation of constants on $I$ from the jet at $a$ gives $T=F+VTB$. Here $F$ has rank at most three. The kernel of the Volterra operator $V$ is, up to a constant of modulus one, the entry $(1,3)$ of the transfer matrix from $y$ to $x$. The first row of the coefficient matrix is $e_2^T$ and its last column is $e_2$. So the terms of order zero and one in the ordered series for this entry vanish, and the kernel is at most $\frac12(x-y)^2e^{C_0(x-y)}$. By iteration
+\[
+ T=\sum_{i<m}V^iFB^i+V^mTB^m .
+\]
+The sum has rank at most $3m$. The kernel of $V^m$ is at most $e^{C_0(x-y)}(x-y)^{3m-1}/(3m-1)!$. So the squared Hilbert--Schmidt norm of the last term is at most $e^{2C_0R}R^{6m}d^{2m}/((3m-1)!)^2$. The $\lambda_i$ are the squared singular values of $T$. For the last statement take $m=\lfloor(n-1)/3\rfloor$.
+
+(iii) In the Fourier variable $\xi=hu$ the restriction $T$ has the kernel
+\[
+ \sqrt{h/2\pi}\;e^{ihxu}=\sqrt{h/2\pi}\,\sum_{k\ge0}\frac{(ih)^k}{k!}\,x^ku^k,\qquad x\in I,\ |u|<1 .
+\]
+The product of its $l+1$ largest singular values is the norm of its exterior power of order $l+1$. In the expansion of this power the term of least order in $h$ comes from the degrees $0,\dots,l$. It is of rank one, and its norm is the product of the numbers $\sqrt{h/2\pi}\,h^k/k!$, $k\le l$, and of the norms of $1\wedge x\wedge\dots\wedge x^l$ on $I$ and on $[-1,1]$. Such a norm is the product of the norms of the monic orthogonal polynomials of degree at most $l$, whose squares on an interval of length $L$ are $L^{2k+1}/((2k+1)\binom{2k}k^2)$. Division of consecutive products gives the formula.
+
+For the lower bound at fixed $h$ scale $I$ to $[-1,1]$ as well. The kernel is then a positive constant times $e^{icxu}$ with $c=hR/2$, up to factors of modulus one. The sum of the moduli of the coefficients of a polynomial of degree less than $n$ is at most $C^n$ times its norm in $L^2(-1,1)$. Let $f$ be a polynomial in $u$ of degree less than $n$ with norm one. Since $\int|f|^2=1$, one of the moments $\int u^jf\,du$, $j<n$, is at least $C^{-n}$ in modulus. So the Taylor polynomial of degree $2n$ in $x$ of $\int e^{icxu}f(u)\,du$ has a coefficient of modulus at least $C^{-n}\min(1,c)^n/n!$, and its norm is at least $C_c^{-n}/n!$. The remainder is at most $C_cc^{2n}/(2n+1)!$. By the variational principle the $n$th singular value is at least $\frac12C_c^{-n}/n!$ for large $n$.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issues 338, 341, 345 and 346, checked by Claude. The scripts \texttt{check\_window\_projection.py}, \texttt{check\_followup\_345.py}, \texttt{check\_followup\_346.py} and \texttt{check\_window\_spectrum.py} test the statements for the free operator. For operators with coefficients the estimates are proved but not tested. Independent review and priority open.
+\end{status}
+
 \section*{Acknowledgments}
 This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
 Under the author's direction, the models searched the literature, developed and wrote the proofs,
