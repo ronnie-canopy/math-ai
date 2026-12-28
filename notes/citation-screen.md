@@ -39,3 +39,35 @@ OpenAlex records citing the journal works of Harrell–Hermi (HH) and Geisinger�
 - 2010 GW [Comparison Theorems for Eigenvalues of Elliptic Operators and the Generalized Pólya Conjecture](https://doi.org/10.1007/s11040-010-9077-8)
 - 2009 HH Eigenvalue inequalities for relativistic Hamiltonians and fractional Laplacian
 - 2008 HH [Differential inequalities for Riesz means and Weyl-type bounds for eigenvalues](https://doi.org/10.1016/j.jfa.2008.02.016)
+
+## Update, 27 December 2026
+
+OpenAlex was queried again for works citing four papers. This is a title screen, with abstracts read for four of the works. MathSciNet has not been searched. Google Scholar was seen only in part, as described below.
+
+| Cited paper | Citing works | New since the first screen |
+|---|---|---|
+| Harrell and Hermi, 10.1080/03605302.2011.595865 | 27 | None |
+| Geisinger and Weidl, 10.1112/jlms/jdq033 | 14 | Two by Goel: 10.5281/zenodo.25628497, cited in the heat trace draft, and 10.5281/zenodo.25588726, already in [the literature notes](claude-literature.md) |
+| Luttinger, 10.1063/1.1666363 | 60 | First screen of this paper. No title suggests a heat trace bound uniform in dimension |
+| Freitas, 10.1007/s00013-018-1258-x | 10 | No title suggests a longer range for general sets |
+
+You, Sharp inequalities for ratios of partition functions of Schrödinger operators, Potential Anal. 18 (2003), 219–250, [10.1023/A:1020992608191](https://doi.org/10.1023/A:1020992608191), was then read for its introduction and main statements. It does not overlap with ours. See [the sources read](sources-read-dec27.md).
+
+A screen with no match leaves priority open.
+
+### Harrell and Hermi (2008), 10.1016/j.jfa.2008.02.016
+
+Ronnie Dickson supplied page 1 of 5 of the Google Scholar list, which reports about 50 citing works. OpenAlex lists 33. Of the ten works on the Scholar page, OpenAlex lacks only Henrot's book, Shape Optimization and Spectral Theory (2017), and the preprint version of a Provenzano–Stubbe paper it already has. Pages 2 to 5 have not been seen.
+
+All 33 titles were screened. None suggests a heat trace bound uniform in dimension. The opening pages of two were read, and the rest of each was searched for heat traces and related terms:
+
+- Ke Wang, [Zenodo 22068437](https://doi.org/10.5281/zenodo.22068437), answers a question of Harrell and Stubbe negatively. It asks whether λ_J is at most a normalized power mean of the first J eigenvalues. Cubes fail at J = d + 2 in high dimension. We bound means from below by Weyl terms, and we use a different monotonicity. This agrees with the earlier entry in [the literature notes](claude-literature.md).
+- Stubbe, [arXiv 2605.24694](https://arxiv.org/abs/2605.24694), gives second order sum rules, with applications to Lieb–Thirring inequalities and Bessel zeros. No overlap was found.
+
+### Geisinger and Weidl (2010), Google Scholar
+
+Ronnie Dickson supplied page 1 of 2 of the Google Scholar list, which reports about 14 citing works. Nine of the ten on that page were already in this screen. The new one is Laptev, [Spectral inequalities for partial differential equations and their applications](https://www.ma.imperial.ac.uk/~alaptev/Papers/Lapt_Beijing.pdf), AMS/IP Stud. Adv. Math. 51 (2012), 629–643. A text search of all 15 pages found no heat trace bound.
+
+Page 638 recalls Laptev, J. Funct. Anal. 151 (1997), 531–545. If Pólya's conjecture holds on a domain of dimension at least two, it holds on the product of that domain with any domain of finite measure. The boxes draft already cited this paper. The low eigenvalue draft listed the known cases without it, and now cites it. The 1997 paper was not read directly.
+
+Page 2 was not seen. OpenAlex lists six citing works that are not on page 1: two by Goel, one by Wu and Peng on clamped buckling, one by Wang and Xia (2010), Weidl's proceedings paper (2011) and an unrelated thesis on route planning.

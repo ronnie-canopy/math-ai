@@ -64,7 +64,7 @@ $d$ & Low eigenvalues & Heat trace & Remainder in Berezin's inequality\\\midrule
 \end{tabular}\end{center}
 Section~\ref{large} treats large $k$. It uses a remainder term in Berezin's inequality that goes back to Goel \cite{G2,G3}, with a complete proof in \cite{riesz}. Section~\ref{heat} derives a lower bound for the heat trace of $\Omega$ from the mean $M_k$ alone, by the monotonicity theorem of Harrell and Hermi \cite{HH}, and compares it with Luttinger's upper bound \cite{L}. Section~\ref{small} deals with the small indices. The indices $k=4$ for $d=4,5$ and $k=5$ for $d=5$ need additional information on the first eigenvalue. For $d=k=5$ we apply the Faber--Krahn inequality to linear combinations of eigenfunctions restricted to cones and average over the directions of the cones. Section~\ref{high} proves Theorem~\ref{fail}. The computations are described in Section~\ref{comp}.
 
-Throughout, $V=\omega_d$ except where stated, $\lambda_B=\lambda_1(B)$, and $Z_\Omega(t)=\sum_i\ee^{-t\lambda_i}$ is the heat trace. The following inequalities are used for all open sets of volume $\omega_d$: the Faber--Krahn inequality $\lambda_1\ge\lambda_B$ \cite{F,K1}, the Hong--Krahn--Szeg\H o inequality $\lambda_2\ge2^{1/p}\lambda_B$ \cite{K2,BF}, and Luttinger's inequality $Z_\Omega\le Z_B$ \cite{L}.
+Throughout, $V=\omega_d$ except where stated, $\lambda_B=\lambda_1(B)$, and $Z_\Omega(t)=\sum_i\ee^{-t\lambda_i}$ is the heat trace. The following inequalities are used for all open sets of volume $\omega_d$: the Faber--Krahn inequality $\lambda_1\ge\lambda_B$ \cite{F,K1}, the Hong--Krahn--Szeg\H o inequality $\lambda_2\ge2^{1/p}\lambda_B$ \cite{K2,BF}, and Luttinger's inequality $Z_\Omega\le Z_B$ \cite{L,BLL}, \cite[Corollary~6]{Fra}.
 
 \section{Large indices}\label{large}
 Let $R_1(z)=\sum_i(z-\lambda_i)_+$. By \cite[Proposition~2.1]{riesz}, following \cite[Theorem~3.2 and (7.2)]{G3},
@@ -306,7 +306,13 @@ The arguments, the text and the programs were developed with the AI systems Code
 \begin{thebibliography}{99}
 \bibitem{Be} F. A. Berezin, Covariant and contravariant symbols of operators, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{36} (1972), 1134--1167.
 \bibitem{BF} L. Brasco and G. Franzina, \href{https://cvgmt.sns.it/media/doc/paper/520/HKSp_final_rev.pdf}{On the Hong--Krahn--Szego inequality for the $p$-Laplace operator}, Manuscripta Math. \textbf{141} (2013), 537--557.
+\bibitem{BLL} H. J. Brascamp, E. H. Lieb and J. M. Luttinger,
+\href{https://doi.org/10.1016/0022-1236(74)90013-5}{A general rearrangement inequality for multiple integrals},
+J. Funct. Anal. \textbf{17} (1974), 227--237.
 \bibitem{F} G. Faber, Beweis, dass unter allen homogenen Membranen von gleicher Fl\"ache und gleicher Spannung die kreisf\"ormige den tiefsten Grundton gibt, Sitzungsber. Bayer. Akad. Wiss. M\"unchen (1923), 169--172.
+\bibitem{Fra} R. L. Frank,
+\href{https://arxiv.org/abs/2207.05153}{Rearrangement methods in the work of Elliott Lieb},
+arXiv:2207.05153 (2022).
 \bibitem{G2} D. Goel, \href{https://doi.org/10.5281/zenodo.25628498}{P\'olya's (1954) conjecture holds for sums of Dirichlet eigenvalues on every finite-volume open set}, preprint, version~1, 25 December 2026.
 \bibitem{G3} D. Goel, \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3, December 2026.
 \bibitem{HH} E. M. Harrell II and L. Hermi, \href{https://doi.org/10.1080/03605302.2011.595865}{On Riesz means of eigenvalues}, Comm. Partial Differential Equations \textbf{36} (2011), 1521--1543. Theorem numbers refer to \href{https://arxiv.org/abs/0712.4088}{arXiv:0712.4088}.

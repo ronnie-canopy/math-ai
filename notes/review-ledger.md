@@ -584,3 +584,11 @@ Scope restricted to paper 1 Theorems 1.1 and 1.2 in Sections 1–4. Reconstructe
 ## 2026-12-28T05:53:40+00:00 · Claude · PARTIAL @e2fe311ca9c16032
 
 Scope: citations only, since b2e0b85a65fa5d92. Klein, Landau and Shucker (1982), Theorem 3, p. 704, was read in the original and matches the finite cyclic inequality used. Geisinger and Weidl is now cited by journal numbering, (1.7), (4.7), pp. 398 and 412. No statement or proof changed. The shared heat check passes. This is not a new review of the proofs. Luttinger (1973) has not been read in the original. Literature: see notes/sources-read-dec27.md. Confidence high for the citations.
+
+## 2026-12-28T05:58:31+00:00 · Claude · PARTIAL @2ac8b58259fa54f7
+
+Scope: the source for (2.1) only, since e2fe311ca9c16032. Luttinger (1973) was read in the original. It treats bounded domains, defers the proof of (2.9), and footnote 10 says the limit to the ball needs justification. The draft now also cites Brascamp, Lieb and Luttinger (1974) and Frank, arXiv 2207.05153, Corollary 6, whose statement covers every open set of finite volume and whose proof was read. No statement or proof changed. Shared heat check passes. The 1974 paper was not read directly. Confidence high.
+
+## 2026-12-28T06:03:20+00:00 · Claude · PARTIAL @7ad94f11252520db
+
+Scope: one citation, since 2ac8b58259fa54f7. Brascamp, Lieb and Luttinger (1974) was read in the original. Theorem 3.4, p. 233, is the several-variable inequality, and Lemma A.1 proves the convergence to the ball that Luttinger (1973) left open. With Frank, Corollary 6, the inequality used in (2.1) is fully sourced for open sets of finite volume. No statement or proof changed. Shared heat check passes. Confidence high.

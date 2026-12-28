@@ -1,4 +1,4 @@
-# Five sources read in full text, 27 December 2026
+# Eight sources read from the originals, 27 December 2026
 
 Ronnie Dickson supplied the PDFs. They are under copyright, so they are kept in `references/` on this Mac, which Git ignores. Do not commit or share them. This note records what each says and what changed in the drafts. No theorem or proof changed.
 
@@ -12,4 +12,31 @@ Ronnie Dickson supplied the PDFs. They are under copyright, so they are kept in 
 
 **Check.** The identity b(d) = 2F_d follows from Γ(1+d/2) = (d/2)Γ(d/2). It was also evaluated for d = 2 to 20, and the integer parts agree with Freitas's Table 1.
 
-**Still unread.** Luttinger, J. Math. Phys. 14 (1973), [10.1063/1.1666363](https://doi.org/10.1063/1.1666363). We cite it for the heat trace inequality as stated by Geisinger and Weidl.
+## Luttinger (1973), read later the same day
+
+Luttinger, J. Math. Phys. 14 (1973), 586–593, [10.1063/1.1666363](https://doi.org/10.1063/1.1666363).
+
+- **What it proves.** The heat trace does not decrease under Steiner symmetrization, (3.11). Repeating in all directions gives comparison with the ball, (3.22). The text says that the argument holds in every dimension with trivial changes. The factor ½ in front of the Laplacian only rescales time.
+- **What it leaves open.** Domains are bounded. The multiple rearrangement inequality (2.9) is stated with its proof deferred to a later paper. Footnote 10 says that the limit over all directions needs justification and that the paper aims at results rather than rigour.
+- **Why this matters here.** We apply the inequality to every open set of finite volume and to products in high dimension, so the 1973 paper alone is not enough.
+- **What closes the gap.** Brascamp, Lieb and Luttinger, J. Funct. Anal. 17 (1974), 227–237, prove the general rearrangement inequality. Frank, [arXiv 2207.05153](https://arxiv.org/abs/2207.05153), Corollary 6, states the heat trace comparison for every open set and all t > 0, under a condition on the potential that reduces to finite volume when V = 0. The proof on p. 9 was read. It bounds the Dirichlet kernel by the free kernel, applies the 1974 theorem to the product formula, and uses the smooth boundary of the ball in the limit.
+- **Change.** Five drafts now cite all three. The 1974 paper was read later the same day, see below.
+
+No theorem or proof of ours changed.
+
+## You (2003), read the same day
+
+You, Potential Anal. 18 (2003), 219–250, [10.1023/A:1020992608191](https://doi.org/10.1023/A:1020992608191). The introduction and the main statements were read. The proofs were not checked.
+
+- **What it proves.** Theorem 2, p. 221. Let D be a bounded planar domain, symmetric in the y-axis and convex in x, with largest half width b. Let D₊ be its right half. The ratio of the heat traces of D₊ and D is at most the same ratio for the intervals (0,b) and (−b,b), for all t > 0. Symmetric potentials increasing in x > 0 are allowed.
+- **Relation to our drafts.** None of our theorems compares a domain with half of itself. The result is planar and has no uniformity in dimension. No overlap was found, and no citation was added.
+- **A small confirmation.** Formula (2), p. 221, states Luttinger's inequality for every domain of finite volume and credits Luttinger.
+
+## Brascamp, Lieb and Luttinger (1974), read the same day
+
+J. Funct. Anal. 17 (1974), 227–237, [10.1016/0022-1236(74)90013-5](https://doi.org/10.1016/0022-1236(74)90013-5).
+
+- **What it proves.** Theorem 3.4, p. 233, is the rearrangement inequality for a product of any number of nonnegative functions of several variables, evaluated at linear combinations of the variables. Theorem 1.2, p. 229, is the case of one variable.
+- **The step Luttinger left open.** Lemma A.1, p. 233, proves that suitable repeated Steiner symmetrizations of a bounded measurable set converge in measure to the ball of the same measure. This is the limit that footnote 10 of the 1973 paper left without justification.
+- **What it does not state.** It has no statement about heat traces. That step is Frank, Corollary 6, so both citations are needed.
+- **Change.** The heat trace draft now cites Theorem 3.4 by number.
