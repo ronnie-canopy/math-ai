@@ -1,4 +1,4 @@
-"""Ball arithmetic check of the sharp uniform shift (pi e/6) d V^(-2/d), last section of berezin-volume-shift.tex. Needs python-flint, scipy.
+"""Ball arithmetic check of the sharp uniform shift (pi e/6) d V^(-2/d), Section 4 of berezin-volume-shift.tex. Needs python-flint, scipy.
 
 Put V = 1, p = d/2, n = p+1, m = p+2, beta = pi e/6, S(z) = R_1(z)/(L_1 z^n). Claim: S(z) <= (1 - beta d/z)^n for z > lambda_1.
   High: S(z) <= 1 - d/sqrt((d+1)^2 + 48 z R^2/(d+2)), R the radius of the unit-volume ball      (Goel, Theorem 1.1, d >= 2)
@@ -8,13 +8,17 @@ Three bounds for T, with tau = t/R^2, y = pi e t, nu = l+p-1, alpha_k the zeros 
   D: the sum over l, k with j_(nu,k) >= nu + alpha_k (nu/2)^(1/3) (Qu-Wong, nu > 0) and
      j_(nu,k)^2 >= nu^2 + pi^2 (k-1/4)^2 (McCann, nu >= 0). Used for d < SUM. For d <= 12 the first zeros are
      enclosed by sign changes instead.
-  E: the closed form in Lemma "explicit" of berezin-volume-shift.tex, with 1.3 for w >= 1.9 and with the constant C of the paragraph
-     after the lemma for 3/(2c) <= w < 1.9, c the certified lower bound of alpha_1. Used for d >= SUM.
+  E: the closed form in Lemma "explicit" of berezin-volume-shift.tex, with 1.3 for w >= 1.9. For x0 = 3/(2c) <= w < 1.9 the same
+     lemma holds with alpha_1 replaced by its certified lower bound c and 1.3 by C = e^(3/2)/(2 sqrt(pi) x0^(3/2)). Proof: let
+     A(x) = sum_k exp(-alpha_k x). Then e^(cx) A(x) is nonincreasing and at most C at x0 (Golden-Thompson). For x >= x0 use
+     x >= w(1+log(x/w)). For x <= x0 use A(x) <= 1/(2 sqrt(pi) x^(3/2)), which equals C e^(-cw) (x/w)^(-cw) at w = x0, and the
+     logarithm of the latter has derivative c log(w/x) >= 0 in w. Used for d >= SUM.
 For fixed t both right sides increase with z, and so does (1 - beta d/z)^n. On [z0, z1] it suffices to compare the bound at
 z1 with the target at z0. Beyond the last cell z D(z) >= beta d n finishes by Bernoulli's inequality.
 Start: lambda_1 >= max(pi e d/2, 4 p sqrt(p+1)/R^2), from the heat paper and from sum j^(-4) = 1/(16 p^2 (p+1)).
 Floating point only proposes z1, t, v, f. Every inequality that is used is decided by arb.
-Usage: certify_shift.py [FIRST LAST]      default 2 999
+The proof in the paper uses certify_shift_endpoints.py. This program is an independent check by intervals in z.
+Usage: certify_shift.py [FIRST LAST]      default 11 119
 """
 import sys
 import time
@@ -262,48 +266,10 @@ def airy_sum():
     assert 1 / (2 * PI.sqrt() * w**arb(fmpq(3, 2))) < arb(fmpq(13, 10)) * (-power + power * (fmpq(19, 10) / w).log()).exp()
 
 
-def large():
-    """The arithmetic of the argument for d >= 1000 in berezin-volume-shift.tex, with u = pi e d t."""
-    f = lambda a, b=1: arb(fmpq(a, b))
-    al = arb(airy()[0])
-    d = f(1000)
-    eps = ((PI * d).log() / d + 1 / (3 * d * d)).exp()
-    # u <= 4
-    c1, c2 = (1 + 1 / d)**2, 12 * eps * (1 + 4 / (6 * (d / 2 + 1)))
-    high = lambda u: 1 / (c1 + c2 / u).sqrt()
-    assert 4 * (c1 + c2 / 2) < 36
-    grid = [f(2), f(14, 5), f(67, 20), f(37, 10), f(39, 10), f(4)]
-    for a, b in zip(grid, grid[1:]):
-        assert 1 - (-b / 6).exp() < high(a)
-    # needed gain at b = a sqrt(m) <= sqrt(2) U/6, U = u/sqrt(d)
-    base = 1 - f(2).log() + (2 * PI).log() / 2 + f(1, 2) - f(3, 2).log() + 1 / (12 * (d / 2 + 2))
-    slope = f(2).sqrt() / 6
-    need = lambda U: base + ((slope * U + ((slope * U)**2 + 4).sqrt()) / 2).log()
-    # u >= 14 sqrt(d)
-    y = f(3, 2) * (1 + 2 / d)
-    assert f(9, 400) - f(1, 20) + (1 + 3 * y / 10)**2 / 180 < -f(1, 65)
-    assert f(196, 65) > need(f(14)) and f(28, 65) > f(1, 14)
-    # 4 <= u <= 14 sqrt(d)
-    shrink = ((1 - 1 / d)**2 / eps).root(3)
-    assert 2 * shrink > f(19, 10)
-    gain = lambda u: shrink * al * (2 * u).root(3) - f(13, 10).log() - (8 * PI * u).log() / 2
-    root = d.sqrt()
-    for low, U in ((f(4), f(1)), (root, f(5)), (5 * root, f(14))):
-        assert shrink * al * (2 * low).root(3) / 3 > f(1, 2)             # gain increases from here on
-        s = 2 * (al + fmpq(1, 10**8)) / 3 * (2 * U * root).root(3)
-        N = (d - 1) / 2
-        for gamma in (U * U / 36 * d / (d - 1), s * s / (2 * (N - s)) + s / (N - s)):
-            loss = U * (f(901, 100) + (PI * d).log()) / (6 * root) + gamma + f(6, 5) * (U * root).sqrt() / d
-            assert gain(low) - loss > need(U)
-        loss = float(loss) + max(0, float(U * U / 36 * d / (d - 1) - gamma))
-        print("  d >= 1000, u up to %2d sqrt(d): gain %.2f, losses %.2f, needed %.2f" % tuple(map(float, (U, gain(low), loss, need(U)))))
-
-
 if __name__ == "__main__":
     began = time.time()
     airy_sum()
-    large()
-    a, b = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (2, 999)
+    a, b = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (11, 119)
     todo = sorted(range(a, b + 1), key=lambda d: (d >= SUM, -d))
     with ProcessPoolExecutor(5) as pool:
         rows = list(pool.map(dimension, todo, chunksize=2))

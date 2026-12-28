@@ -1,4 +1,4 @@
-"""Supplement to certify_shift.py. Run without -O. Pass --cells for the full replay."""
+"""Supplement to certify_shift.py. Run without -O. Pass --cells to replay the independent d=11 to 119 interval check."""
 import sys
 from concurrent.futures import ProcessPoolExecutor
 import certify_shift as c
@@ -40,29 +40,89 @@ def zeros():
 
 
 def printed_bounds():
-    d = F(1000)
-    root = d.sqrt()
-    G = ((pi*d).log()/d+1/(3*d*d)).exp()
-    assert 12*G*(1+4/(6*(d/2+1))) < F(1213,100)
-    grid = [F(x,100) for x in (200,280,335,370,390,400)]
-    for a,b in zip(grid,grid[1:]):
-        assert 1-(-b/6).exp() < 1/((1+1/d)**2+F(1213,100)/a).sqrt()
-    base = 1-F(2).log()+(2*pi).log()/2+F(1,12*502)+F(1,2)-F(3,2).log()
-    assert base < F(13206,10000)
+    """Codex. Independent Section 4 checks, including the current d >= 45 cut."""
+    # Test the two-energy switch directly with modified Bessel functions.
+    d = F(10)
+    R2 = F(120).root(5)/pi
+    shift = c.BETA*d
+    assert 6*(4*d**3*6*7).root(3)/R2 - 5*F(769,10)-shift > F(1,2)
+    xi = (82*R2).sqrt()
+    ratio = xi.bessel_i(4)*xi.bessel_i(6)/xi.bessel_i(5)**2
+    assert ratio < F(913,1000)
+    for z, limit in [(F(769,10),F(918,1000)),(F(82),F(1009,1000))]:
+        y = (1-shift/z)**6
+        assert d*d*y/(z*R2*(1-y)**2) > limit
+    # Replay the middle proof using the actual gamma survival functions
+    # and ball radii, with all angular lines and exterior joins.
+    from certify_shift_endpoints import ROWS
+    rows = [tuple(map(arb,line.split())) for line in ROWS.splitlines() if line.strip()]
+    for k in range(11,45):
+        d = F(k)
+        p, n, m = d/2, d/2+1, d/2+2
+        R2 = n.gamma()**(1/p)/pi
+        v = p-1
+        C = F(1855,1000)
+        lam = (v+C*v.root(3))**2/R2
+        B = F(1424,1000)
+        end = None
+        for a,b,l,u,t,S,A,h,*_ in rows:
+            if not a <= d <= b:
+                continue
+            if end is None:
+                assert n*lam > d*(p*l+B)
+            else:
+                assert end == l
+            end = u
+            x = v+h*d
+            y = x+C*x.root(3)
+            slope = 2*y*(1+C/(3*x.root(3)**2))
+            assert y*y-(slope-S*R2)**2/4 > R2*d*(A+S*h)
+            assert pi*(2*(lam*R2).sqrt()+pi)/R2 > 53
+            q = (-t*S).exp()
+            T = ((4*pi*t)**p*(-t*A*d).exp()*(1+q)/
+                 ((1-q)**(k-1)*(1-(-53*t).exp())))
+            for w in (l,u):
+                P = (t*w*d*m/n).gamma_upper(m+1,regularized=1)
+                assert T*(1+1/n)**n < 2*P*(1-B/w)**n
+        assert end is not None
+        assert 2*d/(d+(d*d+48*end*d*R2/(d+2)).sqrt())+(1-B/end)**n > 1
+    print("d=10 switch and all 34 middle dimensions passed")
+    d = F(45)
+    E = ((pi*d).log()/d+1/(3*d*d)).exp()
+    u0 = F(17,2)
+    assert 12*E*(1+u0/(3*d+6))*(u0/12).sinh()**2 < F(845,100)
+    base = 1-F(2).log()+(2*pi).log()/2+1/(12*(d/2+2))+F(1,2)-F(3,2).log()
+    assert base < F(1325,1000)
+    v = F(3,2)
+    assert F(1325,1000)+v.asinh()-v/(1+v*v).sqrt() < F(169,100)
+    assert F(2).sqrt()/12/(1+v*v).sqrt() < F(655,10000)
+    coef = F(1549,100000)
+    assert F(11,400)-(1+F(3,10)*(v+3/d))**2/180 > coef
+    assert 169*coef > F(261,100) and F(169,100)+13*F(655,10000) < F(255,100)
+    assert 26*coef > F(655,10000)
     al = -arb.airy_ai_zero(1)
-    h = F(9966,10000)
-    assert ((1-1/d)**2/G).root(3) > h
-    for low,U,A,B,C in [(F(4),1,209,16,144),(root,5,568,117,189),(5*root,14,1146,674,261)]:
-        gain = h*al*(2*low).root(3)-F(13,10).log()-(8*pi*low).log()/2
-        s = 2*al*(2*U*root).root(3)/3
-        assert d/2-1-s > 480
-        losses = U*(F(901,100)+(pi*d).log())/(6*root)+F(6,5)*(U*root).sqrt()/d
-        N = (d-1)/2
-        need = F(13206,10000)+(F(2).sqrt()*U/12).asinh()
-        assert gain > F(A,100) and need < F(C,100)
-        for term in (U**2*d/(36*(d-1)), (s*s/2+s)/(N-s)):
-            assert losses+term < F(B,100)
-        print("U <=",U,"printed bounds verified")
+    shrink = ((1-1/d)**2/E).root(3)
+    assert al*shrink > F(222,100) and al < F(234,100)
+    assert shrink*(2*u0).root(3) > F(19,10)
+    ell = (F(901,100)+(pi*d).log())/d
+    assert ell < F(32,100)
+    peak = (4*F(156,100)/F(68,100)).sqrt()**3/2
+    delta = F(16,5)
+    assert F(156,100)*(2*peak).root(3)-F(68,100)*peak/6 < delta
+    assert d/2-1-delta > 18
+    assert (delta**2+2*delta)/(d-1-2*delta) < F(45,100)
+    assert 2*((1+F(1,36))/pi).sqrt() < F(6,5)
+    assert F(222,600)*(26*d.sqrt()).root(3)-F(1,4) > F(18,10)
+    assert d/(d-1)*F(13,6)**2/6 < F(81,100)
+    for u, slack in [(u0,F(2,100)), (13*d.sqrt(),F(1,10))]:
+        t = (2*u).root(3)
+        h = u/6-F(148,100)*t
+        assert h < 0 or h > 0
+        j = h**2/(d-1) if h > 0 else F(0)
+        margin = (F(222,100)*t-F(13,10).log()-(8*pi*u).log()/2
+                  -ell*u/6-F(6,5)*u.sqrt()/d-F(169,100)-F(655,10000)*u/d.sqrt())
+        assert margin > slack+F(45,100) and margin > slack+j
+    print("d>=45 printed bounds verified")
 
 
 def replay(d):
@@ -89,7 +149,7 @@ if __name__ == "__main__":
     printed_bounds()
     if "--cells" in sys.argv:
         with ProcessPoolExecutor(5) as pool:
-            rows = list(pool.map(replay,range(2,1000),chunksize=3))
+            rows = list(pool.map(replay,range(11,120),chunksize=3))
         ws = [w for _,values in rows for w in values]
         print(sum(n for n,_ in rows),"cells,",len(ws),"fallbacks in",
               sum(bool(v) for _,v in rows),"dimensions, approximate w range",

@@ -20,7 +20,7 @@
 \keywords{Dirichlet Laplacian, Riesz means, Berezin--Li--Yau inequality, eigenvalue sums, heat trace, high dimension, Brownian excursion}
 \begin{document}
 \begin{abstract}
-Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The proof is computer assisted in dimensions $2$ to $999$. A short argument by hand gives the constant $1/2$. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
+Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
 \end{abstract}
 \maketitle
 
@@ -31,7 +31,7 @@ Let $\Omega\subset\R^d$ be open with finite volume $V$, let $\lambda_1\le\lambda
 \]
 Berezin's inequality states that $R_\sigma(z)\le VL_\sigma z^{p+\sigma}$ for $\sigma\ge1$. At $\sigma=1$ it is equivalent to the Li--Yau bound for the sum of the first $k$ eigenvalues. The leading constant is sharp as $z\to\infty$, and Weyl's two-term law suggests a gain at lower order. We ask by how much the energy on the right can be lowered when only $d$ and $V$ are known.
 
-\begin{theorem}[computer assisted for $2\le d\le999$]\label{all}
+\begin{theorem}\label{all}
 Let $d\ge1$ and $\beta=\pi\ee/6$. For every open $\Omega\subset\R^d$ of finite volume $V$ and every $z>0$,
 \[
  R_1(z)\le V L_1\bigl(z-\beta dV^{-2/d}\bigr)_+^{p+1}.
@@ -49,7 +49,7 @@ The equivalence is Legendre duality, by $\sum_{i\le k}\lambda_i=\sup_z(kz-R_1(z)
 \end{equation}
 is one of our main tools at low energy.
 
-A short proof without a computer gives a smaller constant.
+A shorter proof gives a smaller constant.
 
 \begin{theorem}\label{shift}
 For every $d\ge1$ and $z>0$,
@@ -281,12 +281,11 @@ In this section we prove Theorem~\ref{all}. Let $V=1$, $n=p+1$, $m=p+2$, $\kappa
 \[
  T(t)=(4\pi t)^pZ_B(t),\qquad S(z)=\frac{R_1(z)}{L_1z^n}=1-D(z).
 \]
-By Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6]{Fra}, $(4\pi t)^pZ(t)\le T(t)$ for every $\Omega$. We use the following estimates for the zeros of Bessel functions.
-\begin{itemize}
-\item Qu and Wong \cite{QW}: $j_{\nu,k}>\nu+\alpha_k(\nu/2)^{1/3}$ for $\nu>0$, where
- $0<\alpha_1<\alpha_2<\cdots$ are the zeros of $\operatorname{Ai}(-x)$.
-\item McCann \cite{Mc}: $j_{\nu,k}^2\ge\nu^2+j_{0,k}^2$ for $\nu\ge0$. Here $j_{0,k}>(k-\frac14)\pi$.
-\end{itemize}
+By Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6]{Fra}, $(4\pi t)^pZ(t)\le T(t)$ for every $\Omega$. For the zeros of Bessel functions we use the estimate of Qu and Wong \cite{QW},
+\begin{equation}\label{qw}
+ j_{\nu,k}>\nu+\alpha_k(\nu/2)^{1/3}\qquad(\nu>0),
+\end{equation}
+where $0<\alpha_1<\alpha_2<\cdots$ are the zeros of $\operatorname{Ai}(-x)$.
 
 \subsection{The heat trace of the ball}
 \begin{lemma}\label{explicit}
@@ -305,12 +304,12 @@ The eigenvalues of $B$ are $j_{\nu,k}^2/R^2$ with $\nu=l+p-1$, $l\ge0$, and mult
 \[
  \frac{2\nu}{(d-2)!}\prod_{i=1}^{d-3}(l+i)=\frac{2\nu}{(d-2)!}\prod_{|j|\le p-2}(\nu+j)\le\frac{2\nu^{d-2}}{(d-2)!}\,\ee^{-Q/\nu^2},
 \]
-where $j$ runs through $p-2,p-3,\dots,2-p$. Here we paired $\pm j$ and used $\sum_{j>0}j^2=Q$. By Qu and Wong
+where $j$ runs through $p-2,p-3,\dots,2-p$. Here we paired $\pm j$ and used $\sum_{j>0}j^2=Q$. By \eqref{qw}
 $j_{\nu,k}^2\ge\nu^2+2^{2/3}\alpha_k\nu^{4/3}$. Put $w(\nu)=2^{2/3}\tau\nu^{4/3}=w\cdot(\nu^2/X)^{2/3}$. We claim
 \begin{equation}\label{airysum}
  \sum_k\ee^{-\alpha_kw(\nu)}\le1.3\,\ee^{-\alpha w}\bigl(w(\nu)/w\bigr)^{-\alpha w}=1.3\,\ee^{-\alpha w}(\nu^2/X)^{-s}.
 \end{equation}
-For $w(\nu)\ge0.9$ the sum is at most $1.3\,\ee^{-\alpha w(\nu)}$, by a computation at $0.9$, and
+For $w(\nu)\ge0.9$ the sum is at most $1.3\,\ee^{-\alpha w(\nu)}$. The program \texttt{certify\_shift\_endpoints.py} verifies this at $0.9$, and the quotient of the two sides decreases in $w(\nu)$. Now
 $x\ge1+\log x$ with $x=w(\nu)/w$ gives the claim. For $w(\nu)<0.9$ the sum is the trace of $\exp(-w(\nu)(-\partial_x^2+x))$ on
 the half-line with a Dirichlet condition. By the Golden--Thompson inequality it is at most $1/(2\sqrt\pi\,w(\nu)^{3/2})$. Since $\alpha w>3/2$, it suffices
 to compare this with \eqref{airysum} at $w(\nu)=0.9$. The right side there increases with $w$, so $w=1.9$ is the worst case, and there the claim is a numerical
@@ -321,17 +320,89 @@ inequality. In the same way $\ee^{-Q/\nu^2}\le\ee^{-r}(\nu^2/X)^r$. Hence
 The points $\nu$ have spacing one and the summand is unimodal, so the sum is at most its integral over $(0,\infty)$ plus its maximum.
 \end{proof}
 
-\begin{lemma}\label{explicit2}
-Let $0<c\le\alpha_1$, $x_0=\frac3{2c}$ and $C=\ee^{3/2}/(2\sqrt\pi\,x_0^{3/2})$. If $w\ge x_0$, Lemma~\ref{explicit} also holds with $1.3$
-replaced by $C$ and $\alpha$ replaced by $c$ throughout.
+In moderate dimensions we use linear lower bounds for the eigenvalues. Let $c=1.855$, $F(\nu)=(\nu+c\nu^{1/3})^2$ and
+\[
+ M_d=\frac1{2\pi\ee}\exp\Bigl(\frac{\log\pi d}d+\frac1{3d^2}\Bigr),\qquad\text{so that}\qquad R^2\le dM_d
+\]
+by Stirling's formula. Since $2^{1/3}c<\alpha_1$, \eqref{qw} gives $j_{\nu,1}^2\ge F(\nu)$.
+
+\begin{lemma}\label{linear}
+Let $d$ belong to the first column of a row of Table~\ref{rows}. The eigenvalue of $B$ with angular degree $j\ge0$ and radial index $k\ge1$ is at least $Ad+Sj+53(k-1)$. Moreover $\lambda_1(B)>5.7\,d$ for $11\le d\le18$
+and $\lambda_1(B)>5.37\,d$ for $19\le d\le44$.
+\end{lemma}
+\begin{table}[ht]
+\small
+\begin{tabular}{ccccccccccccc}
+$d$ & $z/d$ & $t$ & $S$ & $A$ & $h$ & \multicolumn{2}{c}{$P$ at the ends} & \multicolumn{2}{c}{slopes of $\mathcal L,\mathcal U$} & \multicolumn{2}{c}{$\mathcal L,\mathcal U$ at the left end}\\\hline
+11--18 & 6--10 & 0.070 & 26 & 5.29 & 0.17 & 5.393 & 5.294 & 0.122 & 0.166 & 0.074 & 0.041\\
+19--44 & 5.5--10 & 0.072 & 26 & 4.75 & 0.19 & 5.269 & 4.765 & 0.075 & 0.119 & 0.130 & 0.101\\
+15--23 & 10--14 & 0.042 & 32 & 3.52 & 0.37 & 3.741 & 3.538 & 0.088 & 0.109 & 0.128 & 0.118\\
+24--44 & 10--14 & 0.042 & 32 & 3.05 & 0.37 & 3.511 & 3.065 & 0.068 & 0.088 & 0.449 & 0.447\\
+24--44 & 14--18 & 0.030 & 36 & 1.31 & 0.50 & 1.787 & 1.321 & 0.058 & 0.070 & 0.191 & 0.197\\
+33--44 & 18--23.5 & 0.023 & 40 & $-0.93$ & 0.62 & $-0.677$ & $-0.916$ & 0.049 & 0.059 & 0.379 & 0.406
+\end{tabular}
+\medskip
+\caption{Parameters for $11\le d\le44$. The last six columns are lower bounds.}\label{rows}
+\end{table}
+\begin{proof}
+\emph{(a) Reduction to the ends of the range of $d$.} Put $\rho=1/d$, $x=\frac12+j/d$ and
+\[
+ f=x-\rho+c\rho^{2/3}(x-\rho)^{1/3},\qquad g=\rho\log\frac\pi\rho+\frac{\rho^2}3 .
+\]
+With $\nu=\frac d2-1+j$ we have $F(\nu)/(d^2M_d)=2\pi\ee f^2\ee^{-g}$. Fix $x\in[\frac12,1.55]$ and let $\rho$ vary in $[\frac1{44},\frac1{11}]$. Then $\log(f^2\ee^{-g})$ is concave. Its second derivative is
+$2f''/f-2(f'/f)^2+\frac1\rho-\frac23$, and with $\eta=(\rho/(x-\rho))^{1/3}$ we find
+\[
+ -\frac{2\rho f''}f=\frac{4c}{9\rho^{1/3}(x-\rho)^{2/3}}\cdot\frac{(1+\eta^3)^2}{1+c\eta^2}\ge\frac{4c\cdot11^{1/3}}{9\cdot1.55^{2/3}}\cdot\frac34>1 .
+\]
+Here $(1+\eta^3)^2\ge\frac34(1+c\eta^2)$, since $\frac34c\eta^2-2\eta^3\le(\frac34c)^3/27<\frac14$. So for fixed $x$ the minimum of $F(\nu)/(d^2M_d)$ over a range of dimensions is attained at an end. For $x\ge1.55$ its derivative in $x$ exceeds $40$.
+Since $S\le40$, the inequality $F(\nu)\ge d^2M_d(A+Sj/d)$ holds in a whole row for all $j\ge0$ if it holds at the two end dimensions for all real $j\ge0$.
+
+\emph{(b) The end dimensions.} We have $F''(\nu)=2+\frac89c\nu^{-2/3}-\frac29c^2\nu^{-4/3}\ge2$ for $\nu\ge4.5$. Let $\nu_*=\frac d2-1+hd$. Taylor's formula at $\nu_*$ and completing the square give
+\[
+ \frac{F(\nu)}{d^2M_d}-\frac{Sj}d\ \ge\ P:=\frac{F(\nu_*)}{d^2M_d}-Sh-\frac{M_d}4\Bigl(\frac{F'(\nu_*)}{dM_d}-S\Bigr)^2 .
+\]
+The table shows that $P>A$ at both ends. This proves the bound for $k=1$. For the first eigenvalue take $x=\frac12$ and the dimensions $11$, $18$, $19$ and $44$.
+
+\emph{(c) Radial indices.} The function $\sqrt r\,J_\nu(r)$ solves $f''+(1-(\nu^2-\frac14)/r^2)f=0$. So consecutive positive zeros of $J_\nu$ are at least $\pi$ apart, and $j_{\nu,k}^2\ge j_{\nu,1}^2+(k-1)\pi(2j_{\nu,1}+\pi)$. Since $j_{\nu,1}^2\ge5.37\,dR^2$ and $M_d$ decreases,
+\[
+ \frac{\pi(2j_{\nu,1}+\pi)}{R^2}\ge\pi\Bigl(2\sqrt{\frac{5.37}{M_{11}}}+\frac\pi{44M_{11}}\Bigr)>53 .\qedhere
+\]
+\end{proof}
+
+\subsection{High and low energies}
+For $z>\beta d$ put
+\[
+ y=\Bigl(1-\frac{\beta d}z\Bigr)^n,\quad \xi(z)=\Bigl(\frac{12z}{d+2}\Bigr)^{1/2}R,\quad G(z)=\frac{d^2\,y}{\xi(z)^2(1-y)^2},\quad
+ q(\xi)=\frac{I_{p-1}(\xi)I_{p+1}(\xi)}{I_p(\xi)^2},
+\]
+with the modified Bessel functions $I_\nu$.
+\begin{lemma}\label{ends}
+Let $d\ge2$, $V=1$ and $\lambda\le\lambda_1(B)$. Suppose that $\beta d<z_1\le z_2$ and
+\[
+ n\lambda\ge(n-1)z_1+\beta d,\qquad G(z_1)\ge q(\xi(z_2)),\qquad G(z_2)\ge1 .
+\]
+Then $R_1(z)\le L_1(z-\beta d)_+^{n}$ for all $\Omega$ and all $z>0$. If $z_1=z_2$, the second condition follows from the third.
+
+The third condition alone gives the inequality for all $z\ge z_2$. The first condition alone gives it for all $z\le z_1$, if it holds at $z_1$.
 \end{lemma}
 \begin{proof}
-It is enough to replace \eqref{airysum} by
+There is no spectrum below $\lambda_1\ge\kappa d/2=3\beta d$. For $\beta d<z\le z_1$ each quotient $(z-\lambda_i)_+/(z-\beta d)^n$ is nondecreasing in $z$. Where it is positive, its derivative has the sign of
+$n\lambda_i-(n-1)z-\beta d\ge0$, by the first condition and the Faber--Krahn inequality. Hence it suffices to show $D(z)\ge1-y(z)$ for $z\ge z_1$.
+
+The minimum in \eqref{dirres} is smallest for $B$. There $w=1-v$ solves $s\Delta w=w$ with $w=1$ on $\partial B$, so $w$ is a multiple of $|x|^{1-p}I_{p-1}(|x|/\sqrt s)$. Here $R/\sqrt s=\xi $. The
+minimum equals the flux $s\int_{\partial B}\partial_rw$. Since $R|\partial B|=d$, this gives
 \[
- \mathcal A(x):=\sum_k\ee^{-\alpha_kx}\le C\,\ee^{-cw}(x/w)^{-cw}\qquad(x>0,\ w\ge x_0).
+ D(z)\ge\frac d{r_p(\xi)},\qquad r_k(\xi)=\frac{\xi I_{k-1}(\xi)}{I_k(\xi)}=2k+\frac{\xi^2}{r_{k+1}(\xi)} .
 \]
-The function $\ee^{cx}\mathcal A(x)$ is nonincreasing, and by the Golden--Thompson bound it is at most $C$ at $x_0$. For $x\ge x_0$ the claim follows from $x\ge w(1+\log(x/w))$.
-For $x\le x_0$ we have $\mathcal A(x)\le1/(2\sqrt\pi\,x^{3/2})$, which is the right side at $w=x_0$. The logarithm of the right side has the derivative $c\log(w/x)\ge0$ in $w$.
+For $D_B=d/r_p$ the recurrence gives $(1-D_B)/D_B^2=(\xi^2/d^2)\,r_p/r_{p+1}=(\xi^2/d^2)\,q(\xi)$. As $t\mapsto(1-t)/t^2$ decreases on $(0,1]$, the inequality
+$D_B\ge1-y$ is equivalent to $q(\xi(z))\le G(z)$.
+
+In the power series of $I_{p-1}I_{p+1}$ and of $I_p^2$ the coefficients of $\xi^{2p+2j}$ have the quotient $(p+j)/(p+j+1)$. This is less than one and increases with $j$, so $q<1$ and $q$ is increasing.
+With $x=\beta d/z$ the function $G$ is a constant times $xy(1-y)^{-2}$, where $y=(1-x)^n$. Its logarithmic derivative in $x$ is
+\[
+ \frac1x-\frac{n(1+y)}{(1-x)(1-y)}<0,\qquad\text{since }1-y\le nx .
+\]
+So $G$ increases with $z$. On $[z_1,z_2]$ we get $q(\xi(z))\le q(\xi(z_2))\le G(z_1)\le G(z)$, and for $z\ge z_2$ we get $q<1\le G(z)$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{all}}
@@ -341,68 +412,112 @@ The optimality of $\pi\ee/6$ was shown in the introduction.
 \emph{Dimension one.} P\'olya's inequality gives $\lambda_i\ge\pi^2i^2$, and
 $\frac1k\sum_{i\le k}\pi^2i^2-\frac{\pi^2k^2}3=\pi^2\bigl(\frac k2+\frac16\bigr)\ge\frac{2\pi^2}3>\beta$.
 
-\emph{Dimensions $2\le d\le999$.} For fixed $t$ the right side of \eqref{lowgen} increases with $z$. So do the factor in parentheses in \eqref{goelone} and
-the target $(1-\beta d/z)^n$. On an interval $[z_0,z_1]$ it is therefore enough that one of the bounds at $z_1$ is smaller than the target at $z_0$.
-The supplementary program \texttt{certify\_shift.py} covers the energies from $\max(\kappa d/2,\,2d\sqrt{p+1}/R^2)\le\lambda_1$ upwards by such intervals. The second lower bound for
-$\lambda_1$ comes from Faber--Krahn and Rayleigh's formula $\sum_kj_{p-1,k}^{-4}=1/(16p^2(p+1))$. For $T$ it takes the oscillator bound
-of \cite[eq.~(2.2)]{H}, Lemma~\ref{explicit} for $d\ge45$ if $w\ge1.9$ and Lemma~\ref{explicit2} otherwise, where $c$ is a certified lower bound of $\alpha_1$, and for $d\le44$ the eigenvalue sum with the lower bounds of Qu--Wong and McCann. For $d\le12$ the first zeros are
-enclosed directly. Once $zD(z)\ge\beta dn$ in the lower bound $D$ for $1-S$ from \eqref{goelone}, all larger energies follow from Bernoulli's inequality. All comparisons
-use ball arithmetic. There are $17284$ intervals.
+\emph{Dimensions $2\le d\le10$.} Let $\lambda=(4d^3n(n+1))^{1/3}R^{-2}$. This is a lower bound for $\lambda_1(B)=j_{p-1,1}^2/R^2$ by Rayleigh's formula $\sum_kj_{p-1,k}^{-6}=1/(32p^3(p+1)(p+2))$.
+For $d\le9$ Lemma~\ref{ends} applies with $z_1=z_2=70d/9$. The table gives lower bounds for the slack $n\lambda-(n-1)z_1-\beta d$ and for $G(z_1)$.
+\begin{center}
+\begin{tabular}{lcccccccc}
+$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\hline
+slack $>$ & 17.8 & 24.4 & 28.9 & 30.9 & 30.2 & 26.5 & 19.7 & 9.6\\
+$G(z_1)>$ & 1.62 & 1.60 & 1.50 & 1.39 & 1.28 & 1.18 & 1.09 & 1.01
+\end{tabular}
+\end{center}
+For $d=10$ take $z_1=76.9$ and $z_2=82$. The slack exceeds $0.5$, and $G(z_1)>0.918$, $G(z_2)>1.009$. At $z_2$ we have $67.9<\xi^2<68.1$. Since $r_8\ge16$, the recurrence gives $r_7<18.26$ and $r_6>15.71$. Hence
+\[
+ q(\xi(z_2))=\frac{r_5}{r_6}=\frac{10}{r_6}+\frac{\xi^2}{r_6^2}<0.913 .
+\]
 
-\emph{Dimensions $d\ge1000$.} For $z>\lambda_1\ge\kappa d/2$ put
+\emph{The gamma tail.} From now on we also use \eqref{lowgen}. Let $r\ge1$. The density of $Y$ at $m$ is at least $(2\pi m)^{-1/2}\ee^{-1/(12m)}$.
+To the right of $mr$ its logarithm falls by at most $(1-\frac1r)x+x^2/(2m)$ over a distance $x$. With $b=(1-\frac1r)\sqrt m$ and $\int_0^\infty\ee^{-bx-x^2/2}dx\ge2/(b+\sqrt{b^2+4})$, this gives
+\begin{equation}\label{tail}
+ -\log\bigl(2\,\mathbb P(Y\ge mr)\bigr)\le m(r-1-\log r)+\frac1{12m}+\tfrac12\log2\pi-\log2+\operatorname{arsinh}\frac b2 .
+\end{equation}
+For $r\le1$ we have $\mathbb P(Y\ge mr)\ge\frac12$, since the median of $Y$ exceeds $m$.
+
+\emph{Dimensions $11\le d\le44$.} Write $z=wd$. We prove the claim with $\beta$ replaced by $\beta'=1.424>\beta$. We use the two one-sided arguments of Lemma~\ref{ends} with $\beta'$ in place of $\beta$ throughout. They need no spectrum below $\beta'd$, and Lemma~\ref{linear} gives $\lambda_1(\Omega)\ge\lambda_1(B)>5.37\,d>\beta'd$. Let $d$ and $w$ lie in the ranges of a row of Table~\ref{rows}, $d_1\le d\le d_2$ and $w_1\le w\le w_2$. The multiplicities $\mu_j$ of the spherical harmonics
+satisfy $\sum_j\mu_jq^j=(1-q^2)(1-q)^{-d}$, since a homogeneous polynomial of degree $j$ is $|x|^2$ times one of degree $j-2$ plus a harmonic one. With $q=\ee^{-tS}$ Lemma~\ref{linear} gives
+\[
+ \log T(t)\le C-dH,\qquad C=\log\frac{1-q^2}{1-\ee^{-53t}},\qquad H=tA+\log(1-q)-\tfrac12\log(4\pi t).
+\]
+Since $n\log(1+\frac1n)<1$, the claim follows from \eqref{lowgen} and
+\begin{equation}\label{concave}
+ dH-C-1+n\log\Bigl(1-\frac{\beta'}w\Bigr)+\log\bigl(2\,\mathbb P(Y\ge mtwd/n)\bigr)\ge0 .
+\end{equation}
+For fixed $d$ the left side is concave in $w$, since the density of $Y$ is log-concave and hence so is its tail. So it is enough to take $w=w_1$ and $w=w_2$. Put $\eta=tw_2d_2/(\frac{d_2}2+1)$. In each row $\eta>1>tw_1d_2/(\frac{d_2}2+1)$. At $w_1$ the last term
+is nonnegative. At $w_2$ it is at least $-W-mI$ by \eqref{tail} and $\operatorname{arsinh}x\le x$, where
+\[
+ I=\eta-1-\log\eta,\qquad W=\tfrac12\log2\pi-\log2+\frac1{12(\frac{d_1}2+2)}+\frac12\Bigl(1-\frac1\eta\Bigr)\sqrt{\tfrac{d_2}2+2} .
+\]
+Hence it suffices that the two affine functions of $d$
+\[
+ \mathcal L=dH-C-1+n\log\Bigl(1-\frac{\beta'}{w_1}\Bigr),\qquad \mathcal U=dH-C-1+n\log\Bigl(1-\frac{\beta'}{w_2}\Bigr)-W-mI
+\]
+are positive. The table shows that they are positive at $d_1$ and increase.
+
+For each $d$ the ranges of $w$ in the table form one interval. For $w$ below it Lemma~\ref{ends} applies, since $n\lambda_1(B)/d>(n-1)w_1+\beta'$ by Lemma~\ref{linear}. This condition is affine in $d$. Above it we need $G\ge1$ at the upper end $w$, also with $dM_d$ in place of $R^2$. With $\theta=-\log(1-\beta'/w)$ this reads
+\[
+ \frac{48\,wM_d}{d+2}\,\sinh^2\frac{(d+2)\theta}4\le1 .
+\]
+Since $x\coth x\ge1$, the logarithmic derivative of the left side in $d$ is at least $\frac1{d+2}-\frac{\log\pi d-1}{d^2}-\frac2{3d^3}>0$. So it is enough to check $(d,w)=(14,10)$, $(23,14)$, $(32,18)$ and $(44,23.5)$, where the left side is less than $0.992$.
+
+\emph{Dimensions $d\ge45$.} For $z>\lambda_1\ge\kappa d/2$ put
 \[
  a=\beta d/z<\tfrac13,\qquad t=\frac n{z-\beta d},\qquad u=\kappa dt,\qquad U=u/\sqrt d.
 \]
 Then $u/6=na/(1-a)$ and $u<3n$. The target satisfies $(1-a)^n\ge\ee^{-u/6}$.
 
-\emph{Step 1, $u\le4$.} Stirling's formula gives $R^2\le(1+\varepsilon)d/(2\kappa)$ with $1+\varepsilon=\exp(\frac{\log\pi d}d+\frac1{3d^2})$. Since
-$z=\frac{\kappa dn}u\bigl(1+\frac u{6n}\bigr)$, \eqref{goelone} yields $D(z)\ge(c_1+c_2/u)^{-1/2}$ with $c_1=(1+1/d)^2$ and
-$c_2=12(1+\varepsilon)\bigl(1+\frac4{6n}\bigr)<12.13$. This exceeds $1-\ee^{-u/6}$. For $u\le2$ use $1-\ee^{-u/6}\le u/6$ and $u^2c_1+uc_2<36$. On $[2,4]$ both sides increase, and comparing
-at the points $2,\,2.8,\,3.35,\,3.7,\,3.9,\,4$ suffices.
-
-\emph{Step 2, the needed gain.} In \eqref{lowgen} we have $tzm/n=m/(1-a)$. The density of $Y$ at $m$ is at least $(2\pi m)^{-1/2}\ee^{-1/(12m)}$.
-To the right of $m/(1-a)$ its logarithm falls by at most $ax+x^2/(2m)$ over a distance $x$. With $b=a\sqrt m$ and
-$\int_0^\infty\ee^{-bx-x^2/2}dx\ge2/(b+\sqrt{b^2+4})$, this gives
+\emph{Step 1, $u\le8.5$.} Stirling's formula gives $R^2\le(1+\varepsilon)d/(2\kappa)$ with $1+\varepsilon=\exp(\frac{\log\pi d}d+\frac1{3d^2})$. By Lemma~\ref{ends} it is enough that $G(z)\ge1$.
+Since $(1-a)^n\ge\ee^{-u/6}$ and $y\mapsto y/(1-y)^2$ increases, $G(z)\ge d^2/(4\xi(z)^2\sinh^2(u/12))$. With $z=\frac{\kappa dn}u\bigl(1+\frac u{6n}\bigr)$ the condition follows from
 \[
- \mathbb P\Bigl(Y\ge\frac m{1-a}\Bigr)\ge\frac{\ee^{-mI-1/(12m)}}{\sqrt{2\pi}}\cdot\frac2{b+\sqrt{b^2+4}},\qquad I=\frac a{1-a}+\log(1-a)\le\tfrac12-\log\tfrac32.
+ 12(1+\varepsilon)\Bigl(1+\frac u{6n}\Bigr)\sinh^2\frac u{12}\le u .
 \]
-Since $m=n+1$, the claim $S(z)\le(1-a)^n$ follows from
+The quotient of the two sides increases with $u$ and decreases with $d$. For $d=45$ and $u=8.5$ the left side is less than $8.45$.
+
+\emph{Step 2, the needed gain.} In \eqref{lowgen} we have $tzm/n=mr$ with $r=1/(1-a)$, and
+\[
+ r-1-\log r=\frac a{1-a}+\log(1-a)\le\tfrac12-\log\tfrac32,\qquad \frac b2=\frac{a\sqrt m}2\le\frac{u\sqrt m}{12n}\le\frac{\sqrt2}{12}\,U .
+\]
+Since $m=n+1$, the claim $S(z)\le(1-a)^n$ follows from \eqref{tail} if $-\log T(t)-\frac u6\ge1.325+\operatorname{arsinh}(\sqrt2\,U/12)$. The tangent of $\operatorname{arsinh}$ at $\frac32$ shows that it is enough to have
 \begin{equation}\label{need}
- -\log T(t)-\frac u6\ \ge\ 1.3206+\log\frac{b+\sqrt{b^2+4}}2,\qquad b\le\frac{u\sqrt m}{6n}\le\frac{\sqrt2}6\,U.
+ -\log T(t)-\frac u6\ \ge\ 1.69+0.0655\,U .
 \end{equation}
 
-\emph{Step 3, $U\ge14$.} Put $y=u/d<1.503$. In the oscillator bound \cite[eq.~(2.2)]{H} take $v^2=y(1+0.3y)$. From
+\emph{Step 3, $U\ge13$.} Put $y=u/d<3n/d=\frac32+\frac3d$. In the oscillator bound \cite[eq.~(2.2)]{H} take $v^2=y(1+0.3y)$. From
 $\log\frac{\sinh v}v\ge\frac{v^2}6-\frac{v^4}{180}$ and $\theta-\log(1+\theta)\le\theta^2/2$ we get
 \[
- \frac1d\log T(t)+\frac y6\le y^2\Bigl(\frac{0.09}4-\frac{0.3}6+\frac{(1+0.3y)^2}{180}\Bigr)<-\frac{y^2}{65}.
+ \frac1d\log T(t)+\frac y6\le y^2\Bigl(\frac{0.09}4-\frac{0.3}6+\frac{(1+0.3y)^2}{180}\Bigr)<-0.01549\,y^2.
 \]
-So the left side of \eqref{need} is at least $U^2/65$. This exceeds the right side at $U=14$ and grows faster.
+So the left side of \eqref{need} is at least $0.01549\,U^2$. At $U=13$ this exceeds $2.61$, while the right side is less than $2.55$, and the left side grows faster.
 
-\emph{Step 4, $4\le u\le14\sqrt d$.} Apply Lemma~\ref{explicit} with $N=(d-1)/2$ and $X=N/\tau$. The duplication formula turns the bound into
+\emph{Step 4, $8.5\le u\le13\sqrt d$.} Apply Lemma~\ref{explicit} with $N=(d-1)/2$ and $X=N/\tau$. The estimates
+\[
+ \frac{2u}{d^2(1+\varepsilon)}\le\tau\le\frac{2u}{d^2},\qquad \frac{(d-2)(d-3)(d-4)}{(d-1)d^2}\ge1-\frac9d
+\]
+give, with $\ell=(9.01+\log\pi d)/d<0.32$,
+\[
+ (1-\ell)\frac u6\le r\le\frac u6,\qquad 2.22\,(2u)^{1/3}\le\alpha w\le2.34\,(2u)^{1/3},\qquad w>1.9 .
+\]
+Hence $s-r\le1.56(2u)^{1/3}-0.68\,u/6<3.2$ and $g=\frac d2-1+r-s>18$. The duplication formula turns the bound of the lemma into
 \[
  T\le1.3\,\ee^{-\alpha w-r}\cdot2\sqrt\pi\,d\sqrt\tau\cdot\frac{\Gamma(N+r-s)}{\Gamma(N)N^{r-s}}\,(1+\mu),
  \qquad \mu\le\frac{1.2\sqrt u}d .
 \]
-The maximum term is $\mu$, estimated by $\Gamma(g+\frac12)\ge\Gamma(g+1)(g+\frac12)^{-1/2}$ and Stirling's formula. Now
-\begin{gather*}
- \frac{2u}{d^2(1+\varepsilon)}\le\tau\le\frac{2u}{d^2},\qquad 0\le\frac u6-r\le\frac{u(9.01+\log\pi d)}{6d},\\
- w\ge\Bigl(\frac{(1-1/d)^2}{1+\varepsilon}\Bigr)^{1/3}(2u)^{1/3}\ge0.9966\,(2u)^{1/3}.
-\end{gather*}
-Also $s\le\frac23\alpha(2u)^{1/3}$. Integrating $\log x-1/x\le\psi(x)\le\log x$ bounds the logarithm of the gamma quotient by
-$\Lambda=\max\bigl\{\frac{r^2}{2N},\frac{s^2}{2(N-s)}+\frac s{N-s}\bigr\}$. Hence the left side of \eqref{need} is at least
+The maximum term is $\mu$, estimated by $\Gamma(g+\frac12)\ge\Gamma(g+1)(g+\frac12)^{-1/2}$ and Stirling's formula. For the gamma quotient we integrate $\log x-1/x\le\psi(x)\le\log x$.
+If $r\ge s$, its logarithm is at most $(r-s)^2/(2N)$. If $\delta=s-r>0$, it is at most $(\delta^2+2\delta)/(2(N-\delta))<0.45$. As $s\ge1.48(2u)^{1/3}$, in both cases it is at most
 \[
- \underbrace{0.9966\,\alpha(2u)^{1/3}-\log1.3-\tfrac12\log(8\pi u)}_{\text{increasing for }u\ge4}\ -\ \frac{u(9.01+\log\pi d)}{6d}-\Lambda-\frac{1.2\sqrt u}d .
+ J=\max\Bigl\{0.45,\ \frac{(u/6-1.48(2u)^{1/3})_+^2}{d-1}\Bigr\}.
 \]
-On each range below take the first part at the left end, and the losses and the needed gain at the right end. The worst case is $d=1000$: at the left ends the first part does not decrease with $d$, at the right ends each loss decreases with $d$, and the needed gain depends only on $U$.
-\begin{center}
-\begin{tabular}{lccc}
-range of $u$ & first part $\ge$ & losses $\le$ & right side of \eqref{need} $\le$\\\hline
-$[4,\sqrt d]$ & 2.09 & 0.16 & 1.44\\
-$[\sqrt d,5\sqrt d]$ & 5.68 & 1.17 & 1.89\\
-$[5\sqrt d,14\sqrt d]$ & 11.46 & 6.74 & 2.61
-\end{tabular}
-\end{center}
-This proves \eqref{need} and the theorem. The program also verifies the arithmetic of Steps 1 to 4.
+So \eqref{need} follows from
+\begin{equation}\label{last}
+ 2.22\,(2u)^{1/3}\ \ge\ \log1.3+\tfrac12\log(8\pi u)+\frac{\ell u}6+\frac{1.2\sqrt u}d+J+1.69+0.0655\,\frac u{\sqrt d}.
+\end{equation}
+Divide by $u^{1/3}$. The right side becomes a convex function of $x=\log u$. This is clear for the exponentials $\ee^{\gamma x}$. The constants and the logarithm give $(C+\frac x2)\ee^{-x/3}$ with $C+\frac x2>3$, which is convex. The second entry of $J$
+gives a multiple of $\ee^{x/3}(\frac16\ee^{2x/3}-1.48\cdot2^{1/3})_+^2$, a product of nonnegative increasing convex functions. Hence it is enough to check \eqref{last} at $u=8.5$ and at $u=13\sqrt d$.
+
+At $u=8.5$ no term on the right increases with $d$. At $u=13\sqrt d$ the difference of the left side and $\frac12\log(8\pi u)$ has a derivative in $\log d$ of at least $\frac{2.22}6(26\sqrt d)^{1/3}-\frac14>1.8$. The second entry of $J$ is
+$\frac d{d-1}\bigl(\frac{13}6-1.48(26/d)^{1/3}\bigr)_+^2$, with a derivative of at most $\frac{45}{44}\cdot\frac16(\frac{13}6)^2<0.81$, and the other terms do not increase. So $d=45$ is the worst case at both ends. There the left side of \eqref{last} exceeds the
+right side by more than $0.02$ at $u=8.5$ and by more than $0.1$ at $u=13\sqrt d$.
+
+This proves the theorem. The program also verifies the constants for $d\le10$ and for $d\ge45$.
 \end{proof}
 
 
@@ -846,7 +961,7 @@ In the closest case $d=6$ it reduces to $6>(2\ee/3)^3$.
 
 \subsection*{Supplementary material}
 \begin{sloppypar}
-The program \texttt{certify\_shift.py} carries out the interval arithmetic in the proof of Theorem~\ref{all} for $2\le d\le999$ and checks the numerical constants for $d\ge1000$.
+The program \texttt{certify\_shift\_endpoints.py} verifies the numerical values in Section~\ref{lastsec} in ball arithmetic. The program \texttt{certify\_shift.py} is an independent check of Theorem~\ref{all} for $11\le d\le119$. It covers the energies by 999 intervals and does not use Lemmas~\ref{linear} and \ref{ends}.
 \end{sloppypar}
 
 \subsection*{Use of AI systems}
@@ -900,8 +1015,6 @@ of Harrell and Hermi}, companion paper.
 and rooted forests}, companion paper.
 \bibitem{L} J. M. Luttinger, \href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
 J. Math. Phys. \textbf{14} (1973), 586--593.
-\bibitem{Mc} R. C. McCann, Lower bounds for the zeros of Bessel functions, Proc. Amer. Math. Soc.
-\textbf{64} (1977), 101--103.
 \bibitem{Pet} J. W. Peteranderl,
 \href{https://arxiv.org/abs/2612.37724}{Sharp Lieb--Thirring inequalities via compensated dimensional lifting}, arXiv:2612.37724.
 \bibitem{QW} C. K. Qu and R. Wong, ``Best possible'' upper and lower bounds for the zeros of the Bessel

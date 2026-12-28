@@ -14,7 +14,7 @@ The nine papers below are written as journal articles. The article form says not
 |---|---|---|---|
 | 1 | [A dimension-uniform heat trace bound](papers/heat-trace-bound.pdf) · [LaTeX](tex/heat-trace-bound.tex) | 16 | The Harrell–Hermi inequality with πe d/6 in place of 1, and πe/6 is best across dimensions |
 | 2 | [Sharp shifted Pólya inequalities for rectangles and boxes](papers/polya-boxes.pdf) · [LaTeX](tex/polya-boxes.tex) | 7 | The best shift for every k. For boxes the formula holds exactly when 2 ≤ d ≤ 212 |
-| 3a | [A volume shift in the Berezin inequality](papers/berezin-volume-shift.pdf) · [LaTeX](tex/berezin-volume-shift.tex) | 14 | A shift of (πe/6) d V^(−2/d) in every dimension. With 1/2 in place of πe/6 the proof is short and by hand |
+| 3a | [A volume shift in the Berezin inequality](papers/berezin-volume-shift.pdf) · [LaTeX](tex/berezin-volume-shift.tex) | 17 | A shift of (πe/6) d V^(−2/d) in every dimension. With 1/2 in place of πe/6 the proof is short and by hand |
 | 3b | [Sharp shifts in dimensions two to five](papers/eigenvalue-mean-shifts.pdf) · [LaTeX](tex/eigenvalue-mean-shifts.tex) | 7 | The best shift for eigenvalue means is set by the ball at k = 1 |
 | 4 | [Pólya’s inequality for low eigenvalues](papers/polya-low-eigenvalues.pdf) · [LaTeX](tex/polya-low-eigenvalues.tex) | 22 | Pólya’s bound for k ≤ (2d)^(d/2) when d ≥ 250. With two recent preprints as input, for k ≤ (9d/2)^(d/2) in the limit of large dimension, with no explicit start |
 | 5 | [Heat traces of moving Dirichlet domains](papers/moving-domains.pdf) · [LaTeX](tex/moving-domains.tex) | 32 | When a longer container makes a motion cheaper, and in which direction |

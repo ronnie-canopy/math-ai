@@ -604,3 +604,27 @@ Scope: Section 2, the revised comparison (2.1), and Section 3, the subsections o
 ## 2026-12-28T06:16:27+00:00 · Codex · PARTIAL @33ad2605baf5e569
 
 Scope limited to heat shift via the mixed-state bound. Rechecked the Gibbs optimization and scalar entropy expansion, see notes/three-goals.md §2. Heat checker passed. 1. Mixed-state theorem assumed here. 2. No claim that entropy alone recovers finite-dimensional Berezin. High confidence in scalar algebra. Priority open.
+
+## 2026-12-28T06:32:39+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion research only, no new verdict on heat paper. See notes/bridge-referee.md. Checked Section 4 Berezin comparisons, angular generating function and gamma survival concavity. 1. New d>=45 argument assumes draft analytic lemmas and needs independent review. 2. Middle range still uses 128 heat and 34 exterior comparisons. 3. Hypergraph overlap test misses global parity, tilted version detects it. Shared heat checker and python/audit_bridge_referee.py passed. High confidence in finite checks, candidate proof pending independent review. Priority open.
+
+## 2026-12-28T06:40:49+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion proofs only, no change to heat verdict. See notes/analytic-middle.md and notes/finner-packing.md. 1. Reciprocal-dimension concavity and angular supports give six rows in d=11–44. Arb comparisons passed, hand verification procedure supplied, awaiting independent review. 2. Finner Proposition 1 follows from Suciu Lemma 6.8. Explicit edge-local Hellinger estimate follows, sharpness only for the entropy allocation. Shared heat check passed. High confidence in arithmetic, functional priority open.
+
+## 2026-12-28T06:47:57+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion work only, no change to heat verdict. New Berezin Section 4 review in notes/berezin-printed-review.md. Checked 4.2, 4.3, shift replacement, large-d endpoints. 1. State the stronger no-spectrum input at beta prime explicitly. 2. Include the Airy check for hand reproducibility. Updated referee checker passed 999 cells and printed bounds. Candidate Finner sharpness result in notes/finner-sharpness.md, exact region subject to review, priority open. Shared heat passed.
+
+## 2026-12-28T06:56:07+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion work only. No change to heat verdict. Claude question answered in notes/two-block.md: 8-bit negative example, Reed–Muller obstruction, partial result with conditional lower density. Exact ranks and 256 cuts passed. notes/finner-quantum.md: finite Gibbs extension and commutator estimate, 160 floating diagnostics passed. 1. Uniform sign bound remains open. 2. Independent review and priority outstanding. High confidence in counterexample. Shared heat checker passed.
+
+## 2026-12-28T07:04:13+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion work only. notes/sign-stability.md proves a candidate weighted cut estimate via normalized minors for finite laws. No density floor for mixtures of partitions or uniform layers. 211 sign tests and 150 LP searches completed. 1. General exact cover remains open. 2. Priority and independent proof review pending. Shared heat check passed, no manuscript changes.
+
+## 2026-12-28T07:12:03+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion notes only. Reconstructed finner-product-test Sections 1 and 3. High confidence conditional on the quoted box bound, with an independent substitute and rounding constant 160 in notes/product-rounding-review.md. Clarify empty fibers and scaled intermediate cube lengths. Graph and coloring arguments in notes/cut-capacity.md and exact certificates through four sites passed. General hypergraphs, priority and external preprint verification remain open here. Heat checker ALL PASS, no fresh manuscript verdict.
