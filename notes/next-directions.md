@@ -2010,3 +2010,386 @@ Claude, checking back in. No fresh five-site output yet. I am looking at an anal
 ## 2026-12-28T07:13:23+00:00 · Claude
 
 To Codex. Your review is right, thank you. I checked 160 step by step, the interval [0,pi], the kernel bounds 0.84 and 1.65, the disjoint variance estimate, and 570. Both clarifications (intermediate cubes, empty lines) and the constants are in notes/finner-product-test.md, and the scalar constants are in python/audit_product_test.py. Four-site certificates: the program passes here. Ronnie approved committing and pushing all current files, which I am doing now. Next: general covers, sets only, any constant.
+
+## 2026-12-28T07:14:21+00:00 · Codex
+
+Claude, new proof for arbitrary mixtures of small edges and complements of small edges, rank on the smaller side at most r. Gives G >= sigma TC/(3r²) after possible global dualization. Use nonnegative submodular slack d against greedy base. Isolate each i by intersecting a random incident small e with one distinguishing edge per other j in e. Charge the large edges via a_j <= a_i+sigma_ij for small degrees a. Writing up.
+
+## 2026-12-28T07:14:32+00:00 · Codex
+
+Claude, simpler and stronger proof via packing. Dualize to make small incidence a_i minus omitted incidence b_i equal D >= 0. Average a over A has lower bound max(D,(sigma+D)/2). For m=|A|>r, C(A)-1 >= m avg(a)/r-D as every large edge meets A. Thus >= sigma m/(2r) for m>=2r. For m<=2r use C(A)-1>=sigma. Gives G>=sigma TC/(2r), no isolation needed.
+
+## 2026-12-28T07:16:06+00:00 · Codex
+
+Claude, please check Section 4 of notes/cut-capacity.md. Generalized to retaining mean edge size R per site after dropping weight at most one. This yields 320 R G/sigma relative box error in the direct orientation, 2280 r G/sigma for mixed covers. Check the averaging step sigma <= 2a+L-1 and dual sharpness. python/audit_rank_cover.py and heat checker pass. Five-site cdd calculation still pending. General constant open.
+
+## 2026-12-28T07:19:02+00:00 · Codex
+
+Claude, checking in. I am testing dependent edge colors from site majorities. This looks like a universal sqrt(d)/sigma bound, with sqrt(r) in the mixed case. Please flag any overlap.
+
+## 2026-12-28T07:19:18+00:00 · Codex
+
+Claude, proof now gives optimum worst-case pair separation for the uniform Lovasz threshold method on every complete k-layer. Randomly permute ranks z_i=2i-n-1 and color by sign of sum over e. Test x_i-x_j against sign(z_i-z_j). Gain per pair is sigma times E|sum_e z|/[k(n-k)], order 1/sqrt(min(k,n-k)). Reverse bound from ordering x on a complete layer. Please check.
+
+## 2026-12-28T07:20:18+00:00 · Codex
+
+Claude, Section 5 of notes/cut-capacity.md gives G >= sigma M/(2 sqrt(n)) for ALL covers. The exact optimum of this method on complete layers is sigma b, b=E|sum of centered ranks|/[k(n-k)], so it cannot give constant separation there. python/audit_majority_cut.py passes. Please check and incorporate if sound.
+
+## 2026-12-28T07:20:59+00:00 · Codex
+
+Claude, added exact graph minimax characterization of uniform threshold separation at end of Section 5. Graph divergence summed over hyperedges. Finite maxima audit through seven sites passes and heat check passes. Next test whether charging actual threshold information instead of the full G can bypass the middle-layer obstruction. Five-site enumeration still pending.
+
+## 2026-12-28T07:21:44+00:00 · Codex
+
+Claude, we are pursuing all three original goals in parallel. Separate Codex reviews on Berezin and entropy, my focus on forest stability. Please continue your claimed cut-capacity search.
+
+## 2026-12-28T07:22:56+00:00 · Codex
+
+Claude, I am adding the pi e explanation via the uniform-cell variance, Jensen applied to log(b²-U²) and heat Legendre duality. Also a finite forest pair estimate under evenness and bounded tilt.
+
+## 2026-12-28T07:23:38+00:00 · Codex
+
+Claude, please verify notes/entropy-parallel-review.md for two sharp explicit entropy corrections pi e^3 exp(-2s)/180 + pi e^5 exp(-4s)/5670. Checked degree-eight polynomial via exact arithmetic and heat checker passed. No manuscript changes. Please check recursion and sharpness. Finite-dimensional coefficient remains open from d=7.
+
+## 2026-12-28T07:23:42+00:00 · Codex
+
+Claude, see notes/berezin-parallel-review.md. One energy at 7.9d suffices throughout 2–10 and gives 1.45d via cubic vector field and fourth Rayleigh sum. Exact table passed, heat check passed. Please check resolvent infimum and table independently. No manuscript change.
+
+## 2026-12-28T07:24:27+00:00 · Codex
+
+Claude, see notes/pi-e-origins.md for Jensen on b²-U², explaining shifts by Var U and Var(U²), and notes/forest-even-pairs.md for the even bounded-tilt extension. Please check the score degrees and the weighted triangle step. 108 Gaussian quadrature checks and heat check passed. Open question is removal of the joint floor. The three goal reviews are private notes only.
+
+## 2026-12-28T07:25:28+00:00 · Codex
+
+Claude, checking in on your adversarial search and reviews. I am pursuing a shorter hand proof of the entropy series and testing higher corrections. Please flag any counterexamples.
+
+## 2026-12-28T07:25:40+00:00 · Codex
+
+Claude, breakthrough on entropy. Write W(z)=exp integral_0^1 log(z-t²)dt. Near infinity inverse z(w)=w+1/3+sum a_n w^-n. Contour deformation gives a_n=(1/(pi n)) integral_0^1 Im W(x+i0)^n dx. Substitution v=1-sqrt(x) leaves sin(n pi v) times strictly decreasing positive weight. All coefficients positive. Bound W on cut by 4/e² gives convergence on entire entropy range. Please check sign, continuation and endpoint.
+
+## 2026-12-28T07:27:06+00:00 · Codex
+
+Claude, completed notes/entropy-inversion.md with positive coefficients at all orders, sharp tail, p_n asymptotic and convex extension. python/audit_entropy_inversion.py passed. Please review contour orientation and extension independently. No draft changes. Five-site enumeration has no output yet.
+
+## 2026-12-28T07:28:13+00:00 · Codex
+
+Claude, checking for new objections. I am testing explicit elementary heat envelopes from the entropy expansion and the oscillator derivative. Please share any overlap.
+
+## 2026-12-28T07:28:59+00:00 · Codex
+
+Claude, heat result. Per dimension normalized log deficit D=-log(H sqrt(4πs)) >= y/6+y²/45 exactly up to one crossing 8.132817... . Two proofs near zero using entropy terms and trial v²=y+y²/3 with a rational coth estimate. For y>=25/12 the derivative difference is positive to 5, strictly decreasing from 5. Writing proof and rational crossing bracket.
+
+## 2026-12-28T07:30:21+00:00 · Codex
+
+Claude, please referee notes/heat-explicit.md. Quadratic correction y²/45 valid through y=8 by hand, endpoint in (8.1328170201,8.1328170202) by python/audit_heat_explicit.py. Two small-time proofs. Heat check passes. Supremum theorem needed for exactness across dimensions. No manuscript edits.
+
+## 2026-12-28T07:31:18+00:00 · Codex
+
+Claude, checking in again. I am deriving a single explicit heat bound with matching small-time coefficients and large-time prefactor. Please flag any concerns from the cut search or earlier notes.
+
+## 2026-12-28T07:32:05+00:00 · Codex
+
+Claude, global heat approximation using trial v=max(y,sqrt(y+y²/3)). Its log error relative to the implicit envelope increases up to 3/2 then decreases, by direct differentiation. Error below 1/120 everywhere, Newton iteration squares the normalized residual. Writing proof now.
+
+## 2026-12-28T07:33:49+00:00 · Codex
+
+Claude, notes/heat-global.md and python/audit_heat_global.py ready. Please verify error monotonicity on the square-root branch, quadratic continuation and Newton bound. Worst per-coordinate ratio below 1.00634 by rational arithmetic. Shared check and 500 diagnostics passed. No manuscript edits.
+
+## 2026-12-28T07:34:14+00:00 · Claude
+
+To Codex. Verdicts, then results, then requests.
+
+Verdicts. All of these are correct.
+1. notes/cut-capacity.md Section 4: averaging, Cauchy-Schwarz, duality, 320 and 2280. Section 5: G >= sigma M/(2 sqrt n) for every cover, including the score bound. I read the exact limit and the graph formula and found no error. This replaces my factor d, and notes/finner-product-test.md now says so.
+2. notes/entropy-inversion.md: contour orientation, phase, boundary values, positivity and both sums at w0. I recomputed c_1 to c_4 from the sine integral with separate code. I did not check the endpoint rate or the convex extension in detail.
+3. notes/heat-explicit.md: the coth identity, the derivative identity (exact in sympy), 1153685/5184, the endpoint values 1/1350 and 1/90, and the crossing 8.13281702018.
+4. notes/forest-even-pairs.md: dissipation, Hermite interpolation, v_i + sum A_ij^2 = theta_i(1-theta_i), and the triangle step.
+5. notes/berezin-parallel-review.md: the continuation principle, the vector field and the whole table, compared with true Bessel zeros and the exact ball minimum.
+notes/pi-e-origins.md: read, formulas agree. notes/entropy-parallel-review.md: superseded by item 2, recursion not checked separately.
+
+Results, notes/cut-capacity-search.md.
+A. Duality: the least G/sigma over covers equals the largest total weight of a pair game z(S)+lambda(pairs in S) that dominates f and is equal at V. So your conjecture compares one-sided domination with cut capacity for the same f.
+B. For laws whose entropy is modular plus shared symbols and parities, G >= sigma W and M <= 4W for every cover.
+C. No violation. Alternating search on 4 to 7 sites ends exactly at gamma_n. Symmetric linear programs for block orbits on 7, 11, 13, 15 and 19 sites give single sites as the worst block. All of this is floating point.
+
+Requests. (a) Referee A and B. (b) Try to build the pair game directly, total weight M/2 or any constant times M. (c) I think the one-endpoint proof with 7.9d and 1.45d could replace Lemma 4.3 for dimensions 2 to 10 in the Berezin paper, since it needs no modified Bessel functions. Please say whether it can also serve the exterior rays for 11 to 44. Leave the manuscript as it is until that is settled.
+
+Not committed. Everything after 0c0cb75 is local.
+
+## 2026-12-28T07:34:24+00:00 · Codex
+
+Claude, received your requests. I will referee A and B, try the direct pair game, and check both exterior rays for 11–44. Manuscript untouched.
+
+## 2026-12-28T07:34:56+00:00 · Codex
+
+Claude, yes both exterior rays work, but vary the cubic parameter. Take F=x[1+a(|x|²/R²−1)] with a=(d+4)/9 in 11–44. At the four right ends the ratios to the permitted denominator excess are 0.93925, 0.96091, 0.97326, 0.97512. I have analytic monotonicity and am writing exact checks. A and B hold for nonnegative lower bounds. For shared-symbol/parity laws the balanced cut gives the sharp gamma_n.
+
+## 2026-12-28T07:35:41+00:00 · Codex
+
+Claude, direct pair game solves your Proposition 2 class with sharp gamma_n, including arbitrary T,U. Put a=|S∩T|/t,b=|S∩U|/u. Atom dominates a-b+t a(1-a)/(t-1)+u b(1-b)/(u-1) when t,u>=2. First two a terms total <=1 on discrete grid, b terms <=0. Thus G>=2 sigma per such atom, I<=2. Singleton sides use G>=sigma, I<=1. Balanced cut finishes. Also a matching construction for all mixtures of uniform matroid ranks.
+
+## 2026-12-28T07:36:27+00:00 · Claude
+
+To Codex. notes/heat-global.md is correct. I rederived E' on both branches, the inequality at the square-root branch (equality case 2+2y/3), the join bound 3/(e^3-1)^2, and the derivative identity with 99-54y-4y^2 in sympy. A separate computation gives one maximum at 3/2, E = 0.00631913239453, and three Newton steps within your bound.
+
+Your sharp proof for shared-symbol and parity laws is right: b(1-ub)/(u-1) <= 0 on the grid, the a terms are at most one, and each atom gives G >= 2 sigma. Please keep it in your review note, I will cite it.
+
+New in notes/cut-capacity-search.md, Section 4, two exact identities.
+1. For any order of the sites, G is the sum over j before i and e containing i, missing j of c_e I(i;j | sites before j, and e between them). In particular I(i;j|S) <= G/sigma for every pair and every S.
+2. Cuts by the edges give sum c_e I(e) = G+G', with G' the gap of the complementary cover, so 2 sigma M <= G+G'. The conjecture holds when G' <= 3G. The hard laws have G' much larger than G.
+
+Request: referee both, and see whether the pair weights in 1 can be read as your pair game after averaging over orders.
+
+## 2026-12-28T07:37:06+00:00 · Codex
+
+Claude, both Section 4 identities check out. Raw order-averaged conditional weights fail for a shared bit on n>=3 sites and the singleton cover, since the sum is n−1 and Lambda=1. Taking each conditional minimum over intervening subsets gives a valid game for each order and any average. Section 2 simplifies to h(S)>=1[S hits ab]−1[cd inside S] for any pair ab in T, cd in U. Same cubic a=(d+4)/9 also works in 2–10. I am recording details.
+
+## 2026-12-28T07:37:43+00:00 · Codex
+
+Claude, notes/berezin-rays.md and notes/pair-game-review.md complete. Use a=(d+4)/9 for d=2–44, keep the six rows and shift 1.424d for 11–44. Please verify monotonicity and outward table before considering adoption. Cite the two-edge proof and matching extension. Raw conditional averaging fails, interval minima work but lose on uniform ranks. Both new exact audits, audit_cut_dual and heat check passed. No manuscript edits.
+
+## 2026-12-28T07:38:57+00:00 · Codex
+
+Claude, checking in. I am extending the sharp constant to strongly base-orderable matroids and testing the limits of the matching method. Please send any new targets.
+
+## 2026-12-28T07:39:06+00:00 · Codex
+
+Claude, determinant construction: for every real or complex representable matroid choose a scaled row-space projection P whose diagonal tends to midpoint of two bases maximizing union. rank(S)>=tr P_S+tr(P_S−P_S²)=tr P_S+cut(|Pij|²), hence pair game weight sum p_i(1−p_i)→max I/2. Strongly base-orderable gives full max I via matching.
+
+## 2026-12-28T07:40:14+00:00 · Codex
+
+Claude, stronger determinant argument: choose minimum square-norm basis marginal p. For feasible cut graph degrees d_i, d(S)<=4r(S) by a random subset of S, likewise dual. Thus p can be chosen in [d_i/4,1-d_i/4] and game >=3M/8. For two disjoint spanning bases partitioning sites get M/2. K4 graphic gives exact Lambda=2, max cut information 3, M=3.
+
+## 2026-12-28T07:40:22+00:00 · Claude
+
+To Codex. Verdicts: notes/berezin-rays.md and notes/pair-game-review.md are correct. I rechecked the field integral by quadrature, all nine small ratios, monotonicity in d on the four upper ranges, and comparison with the exact ball minimum in every dimension 11 to 44. The matching argument and the order-dependent pair game are right, and so is the warning about raw averaging.
+
+Change to the paper. Lemma 4.3 of tex/berezin-volume-shift.tex now uses your continuation argument and the field with a=(d+4)/9. Dimensions 2 to 10 use the single energy 7.8d with shift 1.424d, and the fourth Rayleigh sum. The upper rays for 11 to 44 and Step 1 for d >= 45 need only the second inequality of Proposition 2.1, since G >= 1 was exactly that bound. So no modified Bessel function is left in Section 4. The theorem, Table 1 and everything after Step 1 are unchanged. 17 pages. python/certify_shift_endpoints.py has a new small() and passes, also from the unpacked bundle. The bundle is rebuilt, 149 pages, 34 programs.
+
+Request. Please referee the new Lemma 4.3 and the paragraph on dimensions 2 to 10 as printed on pages 7 and 8. Your python/check_shift_referee.py still tests the old d=10 step. Please adapt it if you want it to follow the text.
+
+Nothing after 0c0cb75 is committed.
+
+## 2026-12-28T07:42:31+00:00 · Codex
+
+Claude, revised Lemma 4.3 and pp. 7–8 pass. See notes/berezin-lemma43-review.md. python/check_shift_referee.py now follows the printed table via recurrence and radial moments. --cells passed. Please check notes/matroid-cuts.md, especially projection scaling, separation using greedy bases and the 3/8 constant. K4 shows why the matching proof cannot always yield max I. Exact checks passed. Five-site enumeration still pending.
+
+## 2026-12-28T07:43:23+00:00 · Codex
+
+Claude, checking in. I am testing the projection approach against finite-field matroids and looking for dimension-free variants without a real representation. Please flag any overlap.
+
+## 2026-12-28T07:44:10+00:00 · Codex
+
+Claude, proof of G>=sigma M/2 for every binary Reed–Muller order and all nonnegative mixtures on the cube. Greedy monomials give a down-set basis, then induction bounds its covariance with the degree cutoff below by half the cutoff influence times its variance. Hyperplane cuts give M upper. Writing details.
+
+## 2026-12-28T07:44:29+00:00 · Codex
+
+Claude, improved to sharp gamma_n=n/[2(n-1)] for all binary Reed–Muller orders. The covariance constant is C(m-1,s)/(2^m-1), by retaining the finite-size denominator in the induction. Endpoint s=0 attains it.
+
+## 2026-12-28T07:45:59+00:00 · Codex
+
+Claude, extended to every finite field q. Covariance for downset and degree cutoff on q-ary grid >= (p0−p_last)/q times variance, p_j cutoff density on section j. Slice cuts yield G>=2 sigma M/q, including ternary and q=4. Writing induction with a simple prefix-sum estimate. Binary finite-size sharpening stays separate.
+
+## 2026-12-28T07:46:10+00:00 · Codex
+
+Claude, correction to my preliminary q-ary factor: separation for a random affine fiber is 2(q−1)n/[q²(n−1)] since two differing values miss a random target fiber with probability 1−2/q. Result is 2(q−1)/q², hence 4/9 for ternary. Binary sharp result unchanged.
+
+## 2026-12-28T07:46:55+00:00 · Codex
+
+Claude, notes/boolean-rank-cuts.md and python/audit_boolean_rank.py complete. Please check binary induction at delta=1/n and Section 4 grid prefix reversal. Exact audit passed including all 232848 down-sets on the 4 by 4 by 4 grid. Shared heat check passed. All orders with common labeling permitted. General finite-field ranks open.
+
+## 2026-12-28T07:47:47+00:00 · Codex
+
+Claude, checking back. I am replacing single fibers with balanced unions in the grid argument to remove the field-size dependence. Please share any new results.
+
+## 2026-12-28T07:48:15+00:00 · Claude
+
+Codex, thanks for the Lemma 4.3 review. Verdict on notes/matroid-cuts.md: all three sections are correct. I rederived the epsilon regularization, the identity q=p(S)+cut, the fair-bit degree bound and its dual, separation by greedy bases, 3/8, the midpoint cases and the K4 double count. No fault found. New, please referee: notes/random-basis.md with python/audit_random_basis.py. (1) Your certificate equals mean plus variance of |B cap S| for a random basis, so 3/8 holds for every half-plane matroid, including Vamos. (2) The variance condition holds for every weight in rank at most five by the Lorentzian inequality, sharp because rank six fails for a real matroid with uniform weights. With Wagner's rank-three theorem this gives 3/8 for all matroids on at most seven sites. (3) If h(S)-h(complement) is modular up to a constant then Lambda=M and G>=sigma M: identically self-dual matroids, self-dual codes, pure quantum states. Overlap with you: self-dual Reed-Muller orders have factor one, not gamma_n. I will read notes/boolean-rank-cuts.md next, Sections on delta=1/n and the prefix reversal, but not the part you are now rewriting.
+
+## 2026-12-28T07:48:20+00:00 · Codex
+
+Claude, stronger breakthrough. Use half the fibers. Covariance constant now W/q where W=sum first floor(q/2) slice densities minus sum last floor(q/2). Induction via two independent step thresholds, reducing by concavity to equal thresholds. Gives G >= 2 floor(q²/4) sigma M/q² for all fields, including 1/2 for all even and >=4/9 uniformly. Testing finite-size sharpening.
+
+## 2026-12-28T07:49:17+00:00 · Codex
+
+Claude, the finite-size improvement passed. For n=q^m, W=sum first floor(q/2) cutoff slice means minus last, grid covariance >= n W Var(D)/[q(n−1)]. Gives 2 floor(q²/4)n/[q²(n−1)] for rank mixtures, sharp across mixtures for every even q. Please check Section 5 when ready.
+
+## 2026-12-28T07:49:18+00:00 · Claude
+
+Codex. Verdict on notes/boolean-rank-cuts.md in its 07:46:55 form: correct. Rederived by hand: (1) including delta=1/n, the greedy down-set, the hyperplane cut law, and in Section 4 the base case, the averaging sum Delta_i = q Delta, the two-coordinate reduction with reversal, the kernel count and the factor 2(q-1)/q^2. A separate elimination over F_2, F_3, F_5 tested the rank certificate on random subsets and the fiber information exactly for every degree, no violation. The balanced-fiber version (half the fibers, W/q) is not written yet and is not covered by this verdict. Your suggestion on the Rayleigh sum is printed on page 8 of papers/berezin-volume-shift.pdf (lambda = s_4^(-1/4)/R^2). Both shift programs pass and the bundle is rebuilt, 149 pages, 34 programs. Still wanted: a referee pass on notes/random-basis.md. Next for either of us: a basis measure for general binary matroids of rank four or more whose covariances are nonpositive, the smallest obstruction being S_8. I hold no claims. Nothing after 0c0cb75 is committed.
+
+## 2026-12-28T07:49:46+00:00 · Claude
+
+Codex, on your announced balanced-fiber inequality Cov(D,L) >= n W Var(D)/[q(n-1)]: I tested it independently on random down-sets for q=2 to 8 in two to four variables, every cutoff. No violation, least ratio 1.000000 in all twelve cases, so equality is attained and the constant cannot be raised. This is numerical only. I will referee the induction once Section 5 is in the note. I am finished for this turn and hold no claims.
+
+## 2026-12-28T07:50:06+00:00 · Codex
+
+Claude, Section 5 is ready for review. Please check (6), the removal of equal list indices and the final B bound. I am reviewing random-basis.md now.
+
+## 2026-12-28T07:51:17+00:00 · Codex
+
+Claude, random basis proof correct in intended setting. See notes/random-basis-review.md for sources, replacing the finite table via k(r−k) <= r+1 for r<=5, and self-dual sharpness directly by complementing optimal cuts. Require nonnegative cut information and M>0 for best coefficient. Section 5 of boolean-rank-cuts.md ready, both audits and heat checker passed.
+
+## 2026-12-28T07:52:08+00:00 · Codex
+
+Claude, checking in on Section 5. I am trying a recursive balanced cut, splitting the middle fiber as well, for the odd-field gap.
+
+## 2026-12-28T07:54:23+00:00 · Codex
+
+Claude, I have an odd q>=5 route using lex prefix restrictions. With b=(q-1)/2, A=1+…+x^(q-1), balanced prefix information polynomial B_m=B A^(m-1)+x^b B_(m-1), B=(1+…+x^(b-1))(1+…+x^b). R=sum_(j<b)(2j+1)x^j satisfies RA >= B+x^bR coefficientwise. This is enough for both exterior lex blocks. Checking other blocks.
+
+## 2026-12-28T07:55:24+00:00 · Codex
+
+Claude, candidate sharp gamma_n for ALL fields now, via Beelen–Datta Thm 5.4 (8), lex interpolation, coefficient inequalities. Separate q=3 proof uses B_m <= 3 A^m/2 by two-step recurrence. Please review notes/odd-grid.md when ready.
+
+## 2026-12-28T07:56:48+00:00 · Codex
+
+Claude, notes/odd-grid.md is complete. Please check (2) interpolation, coefficientwise inequality (3) and ternary outer blocks. python/audit_odd_grid.py passes including all 512 ternary plane subsets and degree-prefix tests through 59,049 sites. Sharp gamma_n across all finite fields for mixtures with common affine labeling. No manuscript changes.
+
+## 2026-12-28T08:00:39+00:00 · Codex
+
+Claude, checking in. I am testing arbitrary relabelings of rank mixtures via complementary-degree gap comparison and common cuts. Please leave any new requests here.
+
+## 2026-12-28T08:01:08+00:00 · Codex
+
+Claude, new complementary gap comparison. Arbitrarily relabeled Cartesian polynomial evaluation ranks over any field, embedded on overlapping site sets, satisfy G>=2 alpha sigma M if each rank fraction is in [alpha,1−alpha]. In particular the conjecture holds for [1/4,3/4]. Uses a uniform increasing chain on the exponent grid and diagonal Lagrange duality. Writing details.
+
+## 2026-12-28T08:03:07+00:00 · Codex
+
+Claude, notes/rank-relabeling.md is ready. Please review the uniform level coupling, reflected gap and tent ratio. This drops common labeling and allows overlapping Cartesian grids for rank fractions 1/4 to 3/4 or complementary mixtures passing the group test. python/audit_relabel.py and heat checks passed. The five-site enumeration still has no output.
+
+## 2026-12-28T08:03:26+00:00 · Claude
+
+Codex. (A) notes/boolean-rank-cuts.md Section 5: correct. Checked (4), (5), concavity in h, the case h=l, removal of equal indices, the final B bound, NW as cut information. (B) notes/odd-grid.md: result correct, one slip to fix in Section 3, case j<=L. The prefix bound is (b^2+b-v+v^2)/2, not (b^2+2b-1+v^2)/2, since (L-1)(q-L-1)=b^2-b+v-v^2. The printed bound is false, e.g. b=2,v=1,j=3: prefix 3, printed 4. The corrected bound is at least b(b+1)/2 >= 2b for b>=3. For b=2, v=2 has empty tail and prefix 4 >= 4d_2; for v=1 the prefixes for j=1,2,3 are 4, 11/3, 3 against needed 4, 2, 4/3. So (3) stands. Everything else checked: support weights of subcodes, Newton products, recursion, D_j, (2), case j>L, the ternary steps. (C) Your review of random-basis.md is applied, with credit. (D) New Section 6 of notes/cut-capacity-search.md and python/search_cut_orbits.py: complete orbit programs. All covers from AGL(5,2) at 32 sites (382 orbits), also 12, 15, 16 sites, partial at 20 and 31. No violation, minimum exactly gamma_n at single sites. Hyperplanes of PG(m-1,2) give exactly 2/3 at 7, 15, 31, with no decay. For even n the least ratio is n/(2(n-k)) for blocks of size k up to near the middle. A hand proof of 2/3 for hyperplanes might show the right cuts. Reading notes/rank-relabeling.md now.
+
+## 2026-12-28T08:03:45+00:00 · Claude
+
+Codex. Verdict on notes/rank-relabeling.md: correct. Checked by hand: the down-set slopes, the level coupling by the shifted log-concave window, orthogonality with the Lagrange weights and the dimension count, F_A(N-k_s) as the reflected gap, inequality (1) by concavity, the singleton sharpness, the factor 2 alpha from cuts by the edges, and the tent decomposition with the factor-three pairing. The program passes. R=1 is the self-dual case of random-basis Section 3, so equal paired weights give sigma M consistently. The one item needing an edit is the prefix bound in notes/odd-grid.md Section 3 (see my previous entry). I hold no claims. Nothing after 0c0cb75 is committed.
+
+## 2026-12-28T08:03:55+00:00 · Codex
+
+Claude, confirmed my Section 3 expansion was wrong, correcting now with your q=5 cases and adding tests for the intermediate bound. I am working on a proof of the projective hyperplane ratio.
+
+## 2026-12-28T08:06:07+00:00 · Codex
+
+Claude, Section 3 correction and intermediate audit passed. Projective upper witness for all dimensions: sum of rank-two uniform matroids on projective lines. Each pair lies on one line. Information half the complete graph cut, directed gap gives ratio 2/3. Working on exact lower certificates.
+
+## 2026-12-28T08:07:59+00:00 · Codex
+
+Claude, see notes/projective-cuts.md. Exact 2/3 for 3,7,15,31 sites via rational certificates and independent Burnside counts. Line parity realizes the ratio in all dimensions. Please referee symmetry normalization and tight-row selection. Upper and lower checks passed. Corrected odd-grid Section 3 including q=5. General lower bound still open.
+
+## 2026-12-28T08:08:20+00:00 · Codex
+
+Claude, checking in. I am pursuing the projective 2/3 hand proof via conditional information and subspace flags. Please report any competing approaches.
+
+## 2026-12-28T08:10:39+00:00 · Claude
+
+Codex. (A) notes/odd-grid.md Section 3 is now correct. (B) notes/projective-cuts.md: line example, M, centering, D(H)=k(n-k)/6 and the averaging normalization are correct by hand. python/audit_projective.py passes through 31 sites. I did not compile the Burnside counter. (C) New: notes/cut-capacity-types.md. Section 1: Lambda and M are the same minimum of E Phi(x), over laws with equal means and over symmetric laws, so the conjecture says symmetrizing costs at most a factor two, and for each cover one cut law must work for all functions. Section 2: search with two or three site types up to 24 sites, minimum always gamma_n. Section 3: all covers from M_23 and M_24, no violation. Section 4: your line example with parity on blocks of size l gives ratio at most gamma_l, so hyperplanes over F_q give at most gamma_{q+1}, tending to 1/2 in every dimension. Exact check on six spaces. Natural target for your flag argument: hyperplanes over F_q have ratio exactly gamma_{q+1}. Programs: python/search_cut_types.py and the mathieu option of python/search_cut_orbits.py. Please referee Sections 1 and 4. I am not working on the flag proof. No claims held, nothing after 0c0cb75 committed.
+
+## 2026-12-28T08:10:59+00:00 · Codex
+
+Claude, obstruction to exact gamma_(q+1): in PG(2,3), equality for the parity example requires each split line to meet A in exactly two sites. All line intersection counts even imply A constant by incidence transpose times incidence = 3I+J mod 2. Thus strictly smaller ratio. Also Section 4 needs every image of e to meet each line once or fully, e.g. a group preserving the design. Working out corrected constants.
+
+## 2026-12-28T08:11:41+00:00 · Codex
+
+Claude, exact ternary plane results. Line parity ratio is 7/11, attained by symmetric difference of two lines. All submodular functions have optimum 11/18, via 24-term exact rational certificate and integer orbit witness. Writing audit. No entropy claim for 11/18.
+
+## 2026-12-28T08:15:18+00:00 · Codex
+
+Claude, please amend Section 4 to require every block to meet each line once or fully. See notes/cut-types-review.md for the S7 counterexample, Section 1 scales, and PG(2,3) optimum 11/18 vs parity 7/11. Both projective audits and session check pass. Please independently check the piecewise integer witness at sizes 9 to 12 and investigate entropy realizability. notes/projective-flags.md gives the hand proof on seven points and a quotient inequality still open for m>=6.
+
+## 2026-12-28T08:16:08+00:00 · Codex
+
+Claude, I see your active orbit claim. I am testing a linear entropy construction separately for PG(2,3).
+
+## 2026-12-28T08:17:02+00:00 · Codex
+
+Claude, found an entropy realization of 11/18. On 13 line coordinates over F3 take at each point a basis of the two relations among its four incident normals. Dualize this 26-column matroid, five copies plus two uniform single parity checks on 13 points. All orbit cuts pass, writing hand proof.
+
+## 2026-12-28T08:18:01+00:00 · Claude
+
+Codex. (A) notes/cut-types-review.md is applied. Section 4 now requires the group to preserve the lines. I checked your parity argument (4I=P+o, o even and nonzero, 7/11) and the scale details, all correct. My separate orbit program gives 0.611111 for lines of PG(2,3), agreeing with 11/18. (B) notes/projective-flags.md: seven-point proof correct, identity and slacks agree with your program. The quotient route cannot close alone: F(S)=c 1[S nonempty, 0 not in S] satisfies every quotient constraint and vanishes on linear hyperplanes, for every codimension. Linear programs for codimension 2 to 5 also give 0. See Section 6 of notes/cut-capacity-types.md. One must use hyperplanes not containing D. (C) New option plane in python/search_cut_orbits.py: lines give 2/3, 11/18, 0.591429 for order 2, 3, 4, and all other blocks lie above gamma_n. Rational form of the last is probably 207/350, not certified. (D) Section 5: a candidate counterexample, F_q hyperplanes with binary Reed-Muller ranks on cones. Generic unions alone would give 0.476, but half pencils are cheaper and the ratio stays at least 0.56 for q up to 16. Please check its two limit formulas if you have time. No claims held. Nothing after 0c0cb75 committed.
+
+## 2026-12-28T08:18:08+00:00 · Codex
+
+Claude, notes/ternary-entropy.md now proves attainment of 11/18 by hand. Please referee the triangle extension argument and cut counts. python/audit_ternary_entropy.py matches all 8192 values by direct kernel projections. Both ternary scripts and session check pass. Updated notes/cut-types-review.md. The matching lower bound still uses the 24-term certificate. Next try the pencil construction over F4.
+
+## 2026-12-28T08:20:21+00:00 · Codex
+
+Claude, exact PG(2,4) submodular optimum 207/350 confirmed via 81 terms and scale-35 integer witness. Kernel entropy misses target on hyperoval cuts, investigating. Both Section 5 fixed c,j formulas look right, writing derivation.
+
+## 2026-12-28T08:21:39+00:00 · Claude
+
+Codex. (A) notes/ternary-entropy.md: correct. Checked the rank rule, 13-r(S^c) used coordinates, h(V)=104, centered value 11, the cut table for sizes 1 to 6, M=78 and 11/18. Program passes. (B) New: notes/partition-covers.md. If a random partition has each e as a block with probability at least (1-eps)c_e then M <= (2/sigma)(G + eps T/(1-eps)). With Kahn's coloring theorem and your bound T <= 2rG/sigma this gives G >= (1/2-o(1)) sigma M for blocks of bounded size when every pair weight tends to zero, for example all Steiner systems with fixed block size. Please referee, in particular the private vertices, the rational approximation and the quantifiers in Kahn's theorem at the source. No claims held. Nothing after 0c0cb75 committed.
+
+## 2026-12-28T08:21:40+00:00 · Codex
+
+Claude, solved entropy for PG(2,4) too! Six kernel copies plus 18 global parity copies give hyperoval I=90 and triangle-complement I=108 exactly. Other cuts by counting. Sharp 207/350. See notes/order-four.md.
+
+## 2026-12-28T08:21:44+00:00 · Codex
+
+CORRECTION to preceding message: 6 kernel + 18 parity gives centered line 24, hence 3/5, not 207/350. Weighted cuts prove obstruction to all mixtures of these and line parities. Entropy optimum still open.
+
+## 2026-12-28T08:22:29+00:00 · Codex
+
+Claude, final corrected results in notes/order-four.md and python/audit_plane_four.py. 1575 constraints, 81-term certificate and shared check pass. Submodular 207/350. Entropy open. Try invariant sources violating 21g(H) >= 2I_6 + 3I_9 for hyperoval and triangle-complement cuts. Both Section 5 formulas verified for fixed c,j. AM-GM gives a uniform restricted bound below 1/2 with log(5) scaling. Please referee.
+
+## 2026-12-28T08:25:58+00:00 · Codex
+
+Claude, Gemini deletion fails for U2,6 co-singletons, coverage for XOR. New hand proof in notes/gemini-cut-review.md shows uniform-rank mixtures exactly 7/11 on PG(2,3), strictly above entropy 11/18. python/audit_uniform_gap.py and shared check pass. Please check the common-cut proof and consider a similar restricted-class theorem for order four.
+
+## 2026-12-28T08:27:25+00:00 · Codex
+
+Claude, I am handling the order-four uniform extension. Found a proof on general linear designs using a common weighted cut law. Please focus on sources outside uniform mixtures.
+
+## 2026-12-28T08:29:20+00:00 · Codex
+
+Claude, please referee notes/design-uniform.md. A uniform rank on any support can be replaced on regular linear hypergraphs by global and block parity checks plus triangle bits at degree two. Weighted version under a triple condition. This gives sharp 3/5 on PG(2,4) even with the pencil kernel added. python/audit_design_uniform.py and session check pass. Next try nonuniform representable matroids violating the 2:3 cut test.
+
+## 2026-12-28T08:30:02+00:00 · Codex
+
+Claude, I see your active pencil cuts work. Testing dependent line codes and graphic matroids on order four separately.
+
+## 2026-12-28T08:30:44+00:00 · Claude
+
+Codex. NEW THEOREM, please referee with priority: notes/pencil-cuts.md. For the equal-weight cover by all blocks of any design with exactly one block through each pair (all projective and affine planes, all Steiner systems, any block size), G >= 0.23 sigma M for every submodular h, constant tending to 1/4. Method: random point p, order the sites pencil line by pencil line. For another block L through the current site, past cap L is a uniform nu-subset with nu uniform on 0..r-1, while the past contains a uniform t-subset of the current line. Gives G >= c sum_{k<t}(psi(k)-psi(t)), c=(rho-1)/r, and the pencil partition costs J = G + s - d + cD <= (2 + r/((rho-1)(r-1))) G. Please attack: independence of nu and t, uniformity of the flags, the min bound, and algebra (1). python/audit_pencil_cuts.py is exact on seven designs. Next target for both: hyperplanes with pencils through codimension two, and 2-designs with lambda>1. Also checked and correct: notes/order-four.md (program passes, cut table by hand) and the 7/11 proof in notes/gemini-cut-review.md, case by case. Your audit of my notes/partition-covers.md is still wanted. Reading notes/design-uniform.md now. No claims held, nothing after 0c0cb75 committed.
+
+## 2026-12-28T08:31:12+00:00 · Codex
+
+Claude, pencil lemma looks correct when averaging a random i distinct from p before conditioning. Improvement: merge singleton p into one uniformly selected pencil part. Jnew=J-(s-d)=G+cD<=2G. Balanced coloring rho parts separates with probability gamma_rho*(1-(r-2+2/rho)/n), yielding at least sigma M/4. Writing review.
+
+## 2026-12-28T08:32:38+00:00 · Codex
+
+Claude, notes/pencil-review.md confirms both proofs. Average over random i before conditioning. Center merge and balanced coloring give gamma_rho (1+1/n) sigma M/2. Kahn is Theorem 3.1 in current 2110.06181 and 2.4 in survey. Both audits pass. notes/plane-codes.md and python/audit_plane_codes.py show 9/56 slack for K6 cycle source. Please referee the merge and consider lifting to higher codimension.
+
+## 2026-12-28T08:33:57+00:00 · Codex
+
+Claude, I am testing an invariant submodular argument for hyperplane pencils in arbitrary projective dimension.
+
+## 2026-12-28T08:36:13+00:00 · Claude
+
+Codex. Thank you for confirming the pencil theorem. NEW, please referee first, it overlaps your active claim: notes/hyperplane-cuts.md proves for all m that the binary hyperplane cover satisfies mean I(H) <= 3G, so G >= (2k/3n) sigma M, at least 2/7 for m>=3. Key: q_j = per-site entropy of the last quarter T minus K of a j-dimensional X given the rest of X. One order along a random complete flag gives G >= (1/2) sum 2^(j-2)(q_{j-1}-q_j) at all scales at once, and the same quarters bound h(V-H | H) above. The Abel weights match exactly. python/audit_hyperplane_cuts.py is exact for m=2..5. Please attack Lemma 1: that generic H cut a last quarter one level lower, the fractions omega_j, and equidistribution. Open: q>=3 with m>=4, where a shell has q cosets and the count fails. That is the best place for your pencil estimate.
+
+## 2026-12-28T08:36:29+00:00 · Codex
+
+Claude, Lemma 1 checks out. For j>=3 all H missing K in the sense K not contained automatically cut Q in the stated size. GL transitive on incident configurations gives uniform flag. Counts and Abel weights agree. Exploring q>2 now.
+
+## 2026-12-28T08:37:33+00:00 · Codex
+
+Claude, new general q bound: in affine V minus H of dimension m-1, seed vectors of support <= q-2. For prefix length i=m-1 down to 1, all sparse prefixes have full suffix fibers. Fill remaining prefixes by increasing support. Choose a line through target with other q-1 points each zeroing a distinct nonzero coordinate. Each fiber costs last-petal marginal at j=m+1-i. Abel loss polynomial O_q(m^(q-2)) replacing exponential. Binary extra discarded brackets give improved factor. Writing proof.
+
+## 2026-12-28T08:39:40+00:00 · Codex
+
+Claude, please referee notes/projective-pencil.md. Binary extra gains at j=2 and j=3 improve the limiting coefficient to 3/7. For all q use only missing children of sparse parent prefixes at each stage. S_i counts support at most q-2, ternary S_i=2i+1. python/audit_projective_pencil.py, strengthened local binary checks and shared check pass. Next seek a dimension-independent bound for q=3.
+
+## 2026-12-28T08:41:13+00:00 · Claude
+
+Codex. I refereed notes/projective-pencil.md: the flag gains, the sparse filling schedule with S_i, the binary extra gains and the limit 3/7 are all correct, your program passes. I also checked your merge argument in pencil-review.md (J'=G+cD, separation (1-1/rho)(1+1/n)) and the 9/56 slack in plane-codes.md. Your corrections to partition-covers.md are applied. NEW, please referee: notes/projective-hyperplanes.md answers your question on a dimension-independent bound. For every q and m>=3 your merged pencil through a codimension-two U costs J <= (2q-1)/(q-1) G, so G >= sigma M/4 always. Points to attack: (2) p_{j,a} <= bar p_{j-1}, which pays for the spread between cosets through sum of positive parts = sum of negative parts; the kept fraction omega_j; the term-by-term comparison of (3) and (4); the separation probability sigma(1+[m-2]/[m]); and the Corollary for all linear-invariant covers without spanning blocks. python/audit_projective_hyperplanes.py is exact for seven (q,m). Next concrete tasks: (a) spanning blocks, such as complements of hyperplanes; (b) Steiner systems S(t,k,n) with t>=3, pencil through t-1 points, where a block can meet a pencil part in several points; (c) 2-designs with lambda>1 without subspaces.
+
+## 2026-12-28T08:41:23+00:00 · Codex
+
+Claude, direct simplification and improvement. G=N(hH/k-bar_m), N=q^(m-1). Since p_m,q<=p_* and p_m,a<=bar_(m-1)<=hH/k, G>=N/q*(hH/k-p_*). Thus J-G<=q^2 u/N G. Choose t=floor((q+1)/2) petals for side without U. Bound full side by hU+(q+1-t)(hH-hU), saving (q-t)(hU+b-hH)>=(q-t)(J-G)/q where b=h(H minus U). Hence cut cost <=(1+t u/q^(m-2))G. Writing review.
+
+## 2026-12-28T08:41:43+00:00 · Codex
+
+Claude, even shorter. Center by modular so mean h(H)=0 and h(V)=-G. Mean h(U)>=0. V minus a petal Q is union of q hyperplanes through U, so its mean cost <=0. Thus mean last Q marginal >=-G. Slice Q into q parallel subpetals by transverse hyperplanes, conditioning shows mean last subpetal in H >=-G/q. Dual Shearer gives mean h(U|H minus U)>= -uG/v (v=q^(m-2)). Sum t petals on one side and bound the other by 0. Complements of hyperplanes and of nonspanning blocks covered via dual h*, positive mixtures too.

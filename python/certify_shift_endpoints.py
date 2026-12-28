@@ -1,7 +1,7 @@
 """Ball arithmetic for the numbers in Section 4 of berezin-volume-shift.tex. Needs python-flint, scipy.
 
 V = 1, p = d/2, n = p+1, m = p+2, beta = pi e/6, R the radius of the ball. Every printed decimal is checked.
-  small()   d = 2,...,10: one or two energies.
+  small()   d = 2,...,10: one energy.
   middle()  d = 11,...,44: the table with six rows. No loop over dimensions or energies is needed.
   large()   d >= 45: all quantities at d = 45.
   airy_sum() in certify_shift.py: the constant 1.3 in the first lemma.
@@ -18,28 +18,21 @@ BETA = PI * EE / 6
 f = lambda a, b=1: arb(fmpq(a, b))
 
 
-def data(d):
-    n = f(d + 2, 2)
-    R2 = n.gamma()**f(2, d) / PI
-    y = lambda z: (1 - BETA * d / z)**n
-    G = lambda z: d * d * y(z) * (d + 2) / (12 * z * R2 * (1 - y(z))**2)
-    return n, R2, y, G
-
-
 def small():
-    slack = [178, 244, 289, 309, 302, 265, 197, 96, 5]
-    gain = [1620, 1600, 1500, 1390, 1280, 1180, 1090, 1010, 918]
+    """z_1 = 7.8 d, shift 1.424 d. Slack in (L) and the left side of (ii) in the lemma on high and low energies."""
+    slack = [178, 246, 295, 322, 325, 302, 252, 174, 66]
+    field = [66, 68, 70, 74, 78, 82, 87, 92, 98]
+    B, w = f(1424, 1000), f(78, 10)
+    assert BETA < B
     for d in range(2, 11):
-        n, R2, y, G = data(d)
-        lam = (4 * d**3 * n * (n + 1)).root(3) / R2
-        z1 = f(70 * d, 9) if d < 10 else f(769, 10)
-        assert z1 > BETA * d and n * lam - (n - 1) * z1 - BETA * d > f(slack[d - 2], 10)
-        assert G(z1) > f(gain[d - 2], 1000)
-    x = 12 * f(82) * R2 / (d + 2)           # d = 10
-    assert G(f(82)) > f(1009, 1000) and f(679, 10) < x < f(681, 10)
-    r7, r6 = 14 + f(681, 10) / 16, 12 + f(679, 10) / f(1826, 100)
-    assert r7 < f(1826, 100) and r6 > f(1571, 100)
-    assert 10 / f(1571, 100) + f(681, 10) / f(1571, 100)**2 < f(913, 1000)
+        p, n = f(d, 2), f(d + 2, 2)
+        R2 = n.gamma()**f(2, d) / PI
+        rayleigh = (5 * p + 6) / (256 * p**4 * (p + 1)**2 * (p + 2) * (p + 3))
+        lam = 1 / (rayleigh.root(4) * R2)
+        assert n * lam - p * w * d - B * d > f(slack[d - 2], 10)
+        a, X = f(d + 4, 9), 12 * w * R2 / (d * (d + 2))
+        W = 4 * a * a / (d * (d + 4)) + d * X / (d + 2) * (1 - 4 * a / (d + 4) + 8 * a * a / ((d + 4) * (d + 6)))
+        assert W * ((1 - B / w)**(-n) - 1) < f(field[d - 2], 100)
     print("d = 2,...,10: passed")
 
 

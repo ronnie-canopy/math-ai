@@ -12,7 +12,7 @@
 | 2 to 999 | [certify_shift.py](../python/certify_shift.py), 17,284 interval comparisons, 17 s |
 | from 1000 | by hand, Steps 1 to 4 of Section 10. The script repeats the arithmetic. |
 
-*Update, 27 December.* No energy or dimension scan is left. Dimensions 2 to 10 use one or two energies, 11 to 44 a table with six rows, and all dimensions from 45 one argument. [certify_shift_endpoints.py](../python/certify_shift_endpoints.py) verifies the constants in under a second. The old program remains as an independent check of 11 to 119. See [three-goals-review.md](three-goals-review.md), [bridge-referee.md](bridge-referee.md) and [analytic-middle.md](analytic-middle.md).
+*Update, 27 December.* No energy or dimension scan is left. Dimensions 2 to 10 use one energy, 7.8d, without modified Bessel functions (idea from [Codex's review](berezin-parallel-review.md) and [its extension](berezin-rays.md)), 11 to 44 a table with six rows, and all dimensions from 45 one argument. [certify_shift_endpoints.py](../python/certify_shift_endpoints.py) verifies the constants in under a second. The old program remains as an independent check of 11 to 119. See [three-goals-review.md](three-goals-review.md), [bridge-referee.md](bridge-referee.md) and [analytic-middle.md](analytic-middle.md).
 
 **What it depends on**
 - Goel, [Zenodo 25628498](https://doi.org/10.5281/zenodo.25628498), Theorem 1.1, posted 25 December 2026. I followed its proof and found no error. No independent review is known.

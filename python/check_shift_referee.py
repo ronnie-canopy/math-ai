@@ -41,17 +41,30 @@ def zeros():
 
 def printed_bounds():
     """Codex. Independent Section 4 checks, including the current d >= 45 cut."""
-    # Test the two-energy switch directly with modified Bessel functions.
-    d = F(10)
-    R2 = F(120).root(5)/pi
-    shift = c.BETA*d
-    assert 6*(4*d**3*6*7).root(3)/R2 - 5*F(769,10)-shift > F(1,2)
-    xi = (82*R2).sqrt()
-    ratio = xi.bessel_i(4)*xi.bessel_i(6)/xi.bessel_i(5)**2
-    assert ratio < F(913,1000)
-    for z, limit in [(F(769,10),F(918,1000)),(F(82),F(1009,1000))]:
-        y = (1-shift/z)**6
-        assert d*d*y/(z*R2*(1-y)**2) > limit
+    # Lemma 4.3. Reconstruct the Rayleigh sum from its recurrence and
+    # integrate the squared divergence and field from radial moments.
+    assert F(1424,1000) > c.BETA
+    low = [178,246,295,322,325,302,252,174,66]
+    high = [66,68,70,74,78,82,87,92,98]
+    for k in range(2,11):
+        d = F(k)
+        p, n = d/2, d/2+1
+        R2 = n.gamma()**(1/p)/pi
+        sums = [None, 1/(4*p)]
+        for j in range(2,5):
+            sums.append(sum(sums[i]*sums[j-i] for i in range(1,j))/(p+j-1))
+        lam = 1/(sums[4].root(4)*R2)
+        z, shift = F(78,10)*d, F(1424,1000)*d
+        assert n*lam-p*z-shift > F(low[k-2],10)
+        a = (d+4)/9
+        def square_integral(u, v, offset):
+            return sum(t*d/(d+2*(offset+j)) for j,t in enumerate((u*u,2*u*v,v*v)))
+        div2 = square_integral(d*(1-a), (d+2)*a, 0)
+        field2 = R2*square_integral(1-a, a, 1)
+        psi = (div2+12*z*field2/(d+2))/d**2-1
+        y = (1-shift/z)**n
+        assert psi*(1/y-1) < F(high[k-2],100)
+    print("Lemma 4.3: all 18 printed small-dimension bounds passed")
     # Replay the middle proof using the actual gamma survival functions
     # and ball radii, with all angular lines and exterior joins.
     from certify_shift_endpoints import ROWS
@@ -86,7 +99,7 @@ def printed_bounds():
                 assert T*(1+1/n)**n < 2*P*(1-B/w)**n
         assert end is not None
         assert 2*d/(d+(d*d+48*end*d*R2/(d+2)).sqrt())+(1-B/end)**n > 1
-    print("d=10 switch and all 34 middle dimensions passed")
+    print("All 34 middle dimensions passed")
     d = F(45)
     E = ((pi*d).log()/d+1/(3*d*d)).exp()
     u0 = F(17,2)

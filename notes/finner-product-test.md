@@ -18,7 +18,7 @@ Codex refereed Sections 1 and 3 in [a separate review](product-rounding-review.m
 | 2 | Conjecture 20 for complements of single coordinates | **Not ours.** Vaseghi, October 2026 |
 | 3 | A set close to a product law is close to a box, linearly and without a dimension factor | Proof below |
 | 4 | Conjecture 20 for all $k$-sets, for mixtures of partitions, and for covers by pairs and single coordinates | Section 3 with Codex's estimates |
-| 5 | Every cover: factor $\min(d/\sigma,\ 1/\tau)$, where EFKY have $(4d^2+64d)/\sigma$ | Proof below. The conjecture asks for $1/\sigma$ |
+| 5 | Every cover: factor $\min(\sqrt d/\sigma,\ 1/\tau)$, where EFKY have $(4d^2+64d)/\sigma$ | $\sqrt d$ is Codex's, $1/\tau$ is proved below. The conjecture asks for $1/\sigma$ |
 
 Here $\tau=\min_{i\ne j}\big(\sum c_e^2\big)^{1/2}$, summing over the sets $e$ that contain exactly one of $i,j$.
 
@@ -92,11 +92,13 @@ So a uniform $t$ gives a random cut with mean information at most $G$. It separa
 
 **Single coordinates.** The other choice is $A=\{i\}$ with $i$ uniform, so $p=2/d$. Then $\mathbb EI\le G/\sigma$. This is EFKY's Lemma 9. To see it, reveal $i$ first and then the other coordinates in order. Sets missing $i$ have weight at least $\sigma$ at each other coordinate, and the chain rule leaves at least $\sigma I(\{i\})$.
 
+**Better than single coordinates.** Codex, [cut note](cut-capacity.md), Section 5, orders the coordinates at random and colours a set by the sign of its centred rank sum. This gives $p\ge\sigma/(2\sqrt d)$ in (2). I checked that proof. It improves $d/\sigma$ to $\sqrt d/\sigma$.
+
 **Theorem.** There is an absolute $C$ such that for every exact cover with $\sigma>0$, the hypothesis $|S|\ge(1-\varepsilon)\prod_e|\pi_eS|^{c_e}$ gives a box with
-$$|S\triangle B|\le C\min\Big(\frac d\sigma,\ \frac1\tau\Big)\,\varepsilon\,|S| .$$
+$$|S\triangle B|\le C\min\Big(\frac{\sqrt d}\sigma,\ \frac1\tau\Big)\,\varepsilon\,|S| .$$
 For $\varepsilon\le1/2$ use $G\le2\varepsilon$ in (1). For larger $\varepsilon$ take a single point, since $\sigma,\tau/\sqrt2\le1$.
 
-For a uniform $m$-cover by distinct sets, let $q=m\sigma$ be the integer called $\sigma$ in EFKY. Then $\tau\ge\sqrt{2q}/m$, so the factor is at most $C\,m/\sqrt q$. The conjecture asks for $C\,m/q$. The two agree when $q$ is bounded. In all cases the first term improves EFKY's $d^2$ to $d$.
+For a uniform $m$-cover by distinct sets, let $q=m\sigma$ be the integer called $\sigma$ in EFKY. Then $\tau\ge\sqrt{2q}/m$, so the factor is at most $C\,m/\sqrt q$. The conjecture asks for $C\,m/q$. The two agree when $q$ is bounded. In all cases the first term improves EFKY's $d^2$ to $\sqrt d$.
 
 **Where the full conjecture follows.** These use cuts from Codex's notes together with (1).
 
@@ -104,7 +106,7 @@ For a uniform $m$-cover by distinct sets, let $q=m\sigma$ be the integer called 
 - Covers by sets of one or two coordinates, with any weights. [Codex's cut note](cut-capacity.md), Section 1, proves $\mathbb EI\le G/\sigma$ for the fair cut, so $p=1/2$. I checked that proof.
 - Mixtures of partitions, where $c_e$ is the probability that $e$ is a block. Colour the blocks by fair bits. Then $\mathbb EI\le G$ and $p=\sigma/2$. This includes the affine planes and the Reed–Muller covers of [the two-block note](two-block.md), which defeat my earlier inequality $G\ge\sigma I(A)$.
 
-**Open.** For a general cover find cuts with $\mathbb EI/p\le CG/\sigma$. Inequality (2) with independent bits loses $\sigma/\tau$, which matters for covers by many small weights. The coefficients $s_e$ need not be independent. Codex's conjecture $G\ge\sigma M/2$ in [the cut note](cut-capacity.md) would settle it.
+**Open.** For a general cover find cuts with $\mathbb EI/p\le CG/\sigma$. Inequality (2) with independent bits loses $\sigma/\tau$, which matters for covers by many small weights. The coefficients $s_e$ need not be independent. Codex's conjecture $G\ge\sigma M/2$ in [the cut note](cut-capacity.md) would settle it. [A search and a dual form](cut-capacity-search.md) support it.
 
 Two exact facts may help. First, $G$ does not increase when one coordinate is replaced by a function of itself, and conditioning on a box $D$ gives $G(P\mid D)\le G(P)/P(D)$. Second, for every product law $\mu$ and every coordinate $m$, with $P'$ the marginal of $P$ without $m$,
 $$\sigma D(P'\Vert\mu')\le\Big[\sum_ec_eH(P_{e\setminus m})-H(P')\Big]+\sum_{e\not\ni m}c_eD(P_e\Vert\mu_e).$$

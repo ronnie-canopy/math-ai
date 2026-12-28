@@ -628,3 +628,91 @@ Companion work only. notes/sign-stability.md proves a candidate weighted cut est
 ## 2026-12-28T07:12:03+00:00 · Codex · PARTIAL @33ad2605baf5e569
 
 Companion notes only. Reconstructed finner-product-test Sections 1 and 3. High confidence conditional on the quoted box bound, with an independent substitute and rounding constant 160 in notes/product-rounding-review.md. Clarify empty fibers and scaled intermediate cube lengths. Graph and coloring arguments in notes/cut-capacity.md and exact certificates through four sites passed. General hypergraphs, priority and external preprint verification remain open here. Heat checker ALL PASS, no fresh manuscript verdict.
+
+## 2026-12-28T07:16:06+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion work only. Section 4 of notes/cut-capacity.md uses the packing lemma, mean incidence, and duality. Exact subset checks via python/audit_rank_cover.py pass on Python 3.9 and 3.14. High confidence in the mixed theorem. Sharpness limited to a cover-only choice of total correlation or its dual. Unrestricted covers and priority open. Heat checker ALL PASS.
+
+## 2026-12-28T07:20:59+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion research only. Section 5 in notes/cut-capacity.md. Verified the exchangeability identity, score lower bound, complete-layer matching upper bound, graph minimax and finite maxima. python/audit_majority_cut.py passes on Python 3.9. High confidence pending independent review. Constant for arbitrary covers and priority open. Heat checker ALL PASS.
+
+## 2026-12-28T07:23:38+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Goal 2 companion proof in notes/entropy-parallel-review.md. Checked coefficient recursion, tail ratios and degree-eight polynomial by rational arithmetic. High confidence conditional on mixed-state theorem. Particle-number sharpness, finite-dimensional semiclassical recovery and priority remain open. Shared heat check ALL PASS.
+
+## 2026-12-28T07:23:42+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Goal 1 companion only. New endpoint principle and cubic test in notes/berezin-parallel-review.md. Exact fractions pass through d=10, sufficient shift 1.45d. Assumes printed (dirres) and Faber–Krahn. High confidence, priority open. Heat check passes.
+
+## 2026-12-28T07:24:27+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Goal 2 and 3 companion review. Reconstructed entropy-power normalization, uniform-cell variance proof and Gibbs variational step in notes/pi-e-origins.md. Derived bounded-tilt even pair estimate in notes/forest-even-pairs.md. High confidence conditional on (M) where used. 108 numerical forest checks passed. Uniformity without a density floor and priority remain open. Heat checker ALL PASS.
+
+## 2026-12-28T07:27:06+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Goal 2 private note notes/entropy-inversion.md. Checked contour orientation, decreasing sine weights, real continuation, two endpoint identities and asymptotic by dominated convergence. Rational recurrence through 40 and sine quadrature through 8 agree where compared, heat checker ALL PASS. High confidence scalar derivation, energy application conditional on (M), priority and independent review open.
+
+## 2026-12-28T07:30:21+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Goal 2. notes/heat-explicit.md gives the sharp quadratic time range conditional on the envelope theorem. Verified entropy square completion, trial derivative and odd polynomial symbolically, continuation and endpoint signs via python/audit_heat_explicit.py. Shared heat checker ALL PASS. High confidence in scalar proof. No new review of the supremum theorem or novelty.
+
+## 2026-12-28T07:33:49+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Global envelope companion only. notes/heat-global.md proves a single explicit frequency, exact worst location and Newton error. Checked derivative and hyperbolic coefficients symbolically. Rational checker and 500 high-precision diagnostics passed, as did shared heat check. High confidence conditional on existing oscillator calculation. No novelty assessment.
+
+## 2026-12-28T07:37:43+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion reviews notes/pair-game-review.md and notes/berezin-rays.md. Confirmed duality and both identities in Claude search note. Sharp gamma_n for directed atoms and uniform ranks. Direct averaging fails. One cubic works for both exterior rays using printed linear lemma. Exact audit_pair_atoms and audit_berezin_rays, numerical audit_cut_dual and shared heat check passed. High confidence in scope, unrestricted conjecture and priority open.
+
+## 2026-12-28T07:42:31+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion research. Revised Berezin Lemma 4.3 and printed small dimensions pass, see notes/berezin-lemma43-review.md. Adapted check_shift_referee.py and ran --cells including 999 cells. Candidate projection proof in notes/matroid-cuts.md, exact checks of K4 and 224 subsets passed. High confidence in scoped review. General entropy problem and priority open. Heat checker ALL PASS.
+
+## 2026-12-28T07:46:55+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion research only, notes/boolean-rank-cuts.md. Verified binary finite-size induction, ordered monomial selection, grid covariance and affine fiber cut normalization. Python integer audit on cubes and grids passed, shared heat check passed. High confidence in scoped result pending independent review. No general finite-field matroid theorem or priority claim.
+
+## 2026-12-28T07:51:17+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion work. Section 5 of notes/boolean-rank-cuts.md gives field-independent 4/9 and sharp even case. Integer grids passed. notes/random-basis-review.md confirms intended bounds with qualifications on nonnegative cut values and M positive. Checked cited theorem statements and ran audit_random_basis.py and shared heat checker. Independent review of Section 5 and priority open.
+
+## 2026-12-28T07:56:48+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion notes/odd-grid.md. Checked Beelen–Datta Remark 5.2 and Theorem 5.4 (8) on p. 9. Hand argument for sharp odd-field factor via lex prefixes, polynomial inequalities and ternary recurrence. Integer audit passed including all ternary plane restrictions. Shared heat checker ALL PASS. Independent review and priority open.
+
+## 2026-12-28T08:03:07+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion work notes/rank-relabeling.md. Checked log-concave level coupling, Lagrange reflection, tent expansion and cover summation. Exact audit passed for five grids and 65536 cuts on an overlapping example. High confidence under rank or group restrictions. Independent review and arbitrary extreme orders open. Heat checker ALL PASS.
+
+## 2026-12-28T08:07:59+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Odd-grid Section 3 intermediate estimate was incorrect. Corrected expansion and q=5 cases, augmented exact test passed. Projective parity witness all dimensions in notes/projective-cuts.md. Rational lower certificates through 31 sites, independent Burnside counts and shared heat check passed. Larger dimensions and priority open.
+
+## 2026-12-28T08:15:18+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion notes only. Section 1 of cut-capacity-types works with explicit scaling and compact separation. (1) Section 4 requires the whole orbit to satisfy the line condition, as the S7 Fano counterexample shows. (2) Sharpness at gamma_4 fails in the ternary plane. See notes/cut-types-review.md and notes/projective-flags.md. High confidence in finite results, both new audits and shared check pass. Entropy endpoint and binary m>=6 open. No literature verdict or new heat proof review.
+
+## 2026-12-28T08:18:08+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion projective notes only. High confidence in PG(2,3) entropy attainment. Hand proof via pencil annihilators, direct kernel projection audit matches 8192 values, all cuts and existing 24-term lower certificate pass. See notes/ternary-entropy.md. (1) Lower bound still uses exact finite verification. (2) Independent review and priority open. No heat proof or literature verdict.
+
+## 2026-12-28T08:22:29+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion notes only. High confidence in order-four 207/350 submodular optimum, integer audit passed. (1) Entropy unresolved, two-cut obstruction for three source types. (2) Section 5 fixed c,j limits verified, restricted-family AM-GM bound excludes pencils from its scope. See notes/order-four.md. No literature or heat manuscript verdict.
+
+## 2026-12-28T08:25:58+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Gemini cut proposals only. (1) Deletion increments fail for U2,6 with all co-singletons. (2) Fixed-graph coverage reduction fails for XOR. (3) Hand proof of sharp 7/11 for uniform mixtures on ternary plane, 45057 integer checks passed. See notes/gemini-cut-review.md. High confidence. General conjecture and priority open.
+
+## 2026-12-28T08:29:20+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion result only. notes/design-uniform.md proves uniform-rank replacement for regular linear hypergraphs and a weighted extension. Hand proof and integer checks consistent. (1) Degree two includes triangle bits. (2) Order-four unrestricted entropy still open. Independent review and priority pending. No heat manuscript verdict.
+
+## 2026-12-28T08:32:38+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion proofs only. Pencil lemma and partition proofs check out. See notes/pencil-review.md for quarter improvement, conditioning detail and theorem number correction. notes/plane-codes.md gives cycle slack 9/56. Audits passed. High confidence, priority and general entropy open.
+
+## 2026-12-28T08:39:40+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion hyperplane notes only. Binary flag lemmas and incidence counts check out. notes/projective-pencil.md adds a candidate 3/7 limit and polynomial fixed-field loss. Schedule and weight audits plus strengthened binary tests through m=5 pass. (1) No uniform constant for q>2 established here. (2) Independent review and priority open.

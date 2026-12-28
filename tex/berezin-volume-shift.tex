@@ -370,39 +370,40 @@ The table shows that $P>A$ at both ends. This proves the bound for $k=1$. For th
 \end{proof}
 
 \subsection{High and low energies}
-For $z>\beta d$ put
+For a shift $b>0$ and $z>b$ put
 \[
- y=\Bigl(1-\frac{\beta d}z\Bigr)^n,\quad \xi(z)=\Bigl(\frac{12z}{d+2}\Bigr)^{1/2}R,\quad G(z)=\frac{d^2\,y}{\xi(z)^2(1-y)^2},\quad
- q(\xi)=\frac{I_{p-1}(\xi)I_{p+1}(\xi)}{I_p(\xi)^2},
+ y(z)=\Bigl(1-\frac bz\Bigr)^n,\qquad \Lambda(z)=\frac{12zR^2}{d^2(d+2)},
 \]
-with the modified Bessel functions $I_\nu$.
+and let $J(z)$ be the minimum in \eqref{dirres} for the ball $B$. By part (c) of the proof of Proposition~\ref{goel}, $D(z)\ge J(z)$ for every $\Omega$.
 \begin{lemma}\label{ends}
-Let $d\ge2$, $V=1$ and $\lambda\le\lambda_1(B)$. Suppose that $\beta d<z_1\le z_2$ and
+Let $d\ge2$, $V=1$ and $z_1>b>0$. Suppose that
 \[
- n\lambda\ge(n-1)z_1+\beta d,\qquad G(z_1)\ge q(\xi(z_2)),\qquad G(z_2)\ge1 .
+ \textup{(L)}\quad n\lambda_1(B)\ge(n-1)z_1+b\qquad\text{and}\qquad \textup{(H)}\quad J(z_1)\ge1-y(z_1).
 \]
-Then $R_1(z)\le L_1(z-\beta d)_+^{n}$ for all $\Omega$ and all $z>0$. If $z_1=z_2$, the second condition follows from the third.
-
-The third condition alone gives the inequality for all $z\ge z_2$. The first condition alone gives it for all $z\le z_1$, if it holds at $z_1$.
+Then $R_1(z)\le L_1(z-b)_+^{n}$ for all $\Omega$ and all $z>0$. Condition \textup{(H)} alone gives this for all $z\ge z_1$. Condition \textup{(L)} alone gives it for all $z\le z_1$, if it holds at $z_1$.
+Each of the following implies \textup{(H)}, with $y=y(z_1)$, $\Lambda=\Lambda(z_1)$ and $a=\frac{d+4}9$:
+\[
+ \textup{(i)}\ \ \Lambda\le\frac y{(1-y)^2};\qquad
+ \textup{(ii)}\ \ \Psi\Bigl(\frac1y-1\Bigr)\le1,\quad \Psi=\frac{4a^2}{d(d+4)}+\frac{d\Lambda}{d+2}\Bigl(1-\frac{4a}{d+4}+\frac{8a^2}{(d+4)(d+6)}\Bigr).
+\]
 \end{lemma}
 \begin{proof}
-There is no spectrum below $\lambda_1\ge\kappa d/2=3\beta d$. For $\beta d<z\le z_1$ each quotient $(z-\lambda_i)_+/(z-\beta d)^n$ is nondecreasing in $z$. Where it is positive, its derivative has the sign of
-$n\lambda_i-(n-1)z-\beta d\ge0$, by the first condition and the Faber--Krahn inequality. Hence it suffices to show $D(z)\ge1-y(z)$ for $z\ge z_1$.
+By (L) and the Faber--Krahn inequality $\lambda_1\ge\lambda_1(B)>b$, so there is nothing to prove for $z\le b$. For $b<z\le z_1$ each quotient $(z-\lambda_i)_+/(z-b)^n$ is nondecreasing in $z$. Where it is positive, its derivative has the sign of
+$n\lambda_i-(n-1)z-b\ge0$. This proves the claim for $z\le z_1$.
 
-The minimum in \eqref{dirres} is smallest for $B$. There $w=1-v$ solves $s\Delta w=w$ with $w=1$ on $\partial B$, so $w$ is a multiple of $|x|^{1-p}I_{p-1}(|x|/\sqrt s)$. Here $R/\sqrt s=\xi $. The
-minimum equals the flux $s\int_{\partial B}\partial_rw$. Since $R|\partial B|=d$, this gives
+For $z\ge z_1$ it suffices that $J(z)\ge1-y(z)$. Let $v\in H^1_0(B)$ with $\int v=1$. Minimizing \eqref{dirres} over the multiples of $v$ gives $1-(\int v^2+s\int|\nabla v|^2)^{-1}$, and functions of mean zero give at least one. Hence
 \[
- D(z)\ge\frac d{r_p(\xi)},\qquad r_k(\xi)=\frac{\xi I_{k-1}(\xi)}{I_k(\xi)}=2k+\frac{\xi^2}{r_{k+1}(\xi)} .
+ \frac{zJ(z)}{1-J(z)}=\inf_{\int v=1}\Bigl(\frac{d+2}{12}\int_B|\nabla v|^2+z\Bigl(\int_Bv^2-1\Bigr)\Bigr).
 \]
-For $D_B=d/r_p$ the recurrence gives $(1-D_B)/D_B^2=(\xi^2/d^2)\,r_p/r_{p+1}=(\xi^2/d^2)\,q(\xi)$. As $t\mapsto(1-t)/t^2$ decreases on $(0,1]$, the inequality
-$D_B\ge1-y$ is equivalent to $q(\xi(z))\le G(z)$.
+This is nondecreasing in $z$, since $\int v^2\ge1$ by the Cauchy--Schwarz inequality. On the other hand $z(1-y)/y=b\,\bigl((1-x)^{-n}-1\bigr)/x$ with $x=b/z$. This is $b$ times a secant slope of a convex function, so it decreases in $z$. Therefore $J\ge1-y$ persists from $z_1$ to all larger $z$.
 
-In the power series of $I_{p-1}I_{p+1}$ and of $I_p^2$ the coefficients of $\xi^{2p+2j}$ have the quotient $(p+j)/(p+j+1)$. This is less than one and increases with $j$, so $q<1$ and $q$ is increasing.
-With $x=\beta d/z$ the function $G$ is a constant times $xy(1-y)^{-2}$, where $y=(1-x)^n$. Its logarithmic derivative in $x$ is
+(i) By \eqref{dirres}, $J>D_0=2/(1+\sqrt{1+4\Lambda})$, which satisfies $(1-D_0)/D_0^2=\Lambda$. As $t\mapsto(1-t)/t^2$ decreases on $(0,1]$, condition (i) gives $D_0\ge1-y$.
+
+(ii) The field $F(x)=x\bigl(1+a(|x|^2/R^2-1)\bigr)$ equals $x$ on $\partial B$. For $w=1-v$ with $v\in H^1_0(B)$ the divergence theorem gives $d=\int_B(w\operatorname{div}F+F\cdot\nabla w)$, so
 \[
- \frac1x-\frac{n(1+y)}{(1-x)(1-y)}<0,\qquad\text{since }1-y\le nx .
+ d^2\le\int_B\bigl(w^2+s|\nabla w|^2\bigr)\int_B\bigl((\operatorname{div}F)^2+s^{-1}|F|^2\bigr).
 \]
-So $G$ increases with $z$. On $[z_1,z_2]$ we get $q(\xi(z))\le q(\xi(z_2))\le G(z_1)\le G(z)$, and for $z\ge z_2$ we get $q<1\le G(z)$.
+Since $\int_B(|x|/R)^{2j}=\frac d{d+2j}$, the last integral is $d^2(1+\Psi)$. Hence $J\ge(1+\Psi)^{-1}$, which is at least $1-y$ by (ii).
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{all}}
@@ -412,19 +413,18 @@ The optimality of $\pi\ee/6$ was shown in the introduction.
 \emph{Dimension one.} P\'olya's inequality gives $\lambda_i\ge\pi^2i^2$, and
 $\frac1k\sum_{i\le k}\pi^2i^2-\frac{\pi^2k^2}3=\pi^2\bigl(\frac k2+\frac16\bigr)\ge\frac{2\pi^2}3>\beta$.
 
-\emph{Dimensions $2\le d\le10$.} Let $\lambda=(4d^3n(n+1))^{1/3}R^{-2}$. This is a lower bound for $\lambda_1(B)=j_{p-1,1}^2/R^2$ by Rayleigh's formula $\sum_kj_{p-1,k}^{-6}=1/(32p^3(p+1)(p+2))$.
-For $d\le9$ Lemma~\ref{ends} applies with $z_1=z_2=70d/9$. The table gives lower bounds for the slack $n\lambda-(n-1)z_1-\beta d$ and for $G(z_1)$.
+\emph{Dimensions $2\le d\le10$.} Put $\beta'=1.424>\beta$. Lemma~\ref{ends} applies with $b=\beta'd$ and $z_1=7.8\,d$. Rayleigh's formula
+\[
+ s_4:=\sum_kj_{p-1,k}^{-8}=\frac{5p+6}{256\,p^4(p+1)^2(p+2)(p+3)}
+\]
+gives the lower bound $\lambda=s_4^{-1/4}/R^2$ for $\lambda_1(B)=j_{p-1,1}^2/R^2$. The table shows lower bounds for the slack ${n\lambda-(n-1)z_1-b}$ in (L) and upper bounds for the left side of (ii).
 \begin{center}
-\begin{tabular}{lcccccccc}
-$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\\hline
-slack $>$ & 17.8 & 24.4 & 28.9 & 30.9 & 30.2 & 26.5 & 19.7 & 9.6\\
-$G(z_1)>$ & 1.62 & 1.60 & 1.50 & 1.39 & 1.28 & 1.18 & 1.09 & 1.01
+\begin{tabular}{lccccccccc}
+$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\hline
+slack in (L) $>$ & 17.8 & 24.6 & 29.5 & 32.2 & 32.5 & 30.2 & 25.2 & 17.4 & 6.6\\
+left side of (ii) $<$ & 0.66 & 0.68 & 0.70 & 0.74 & 0.78 & 0.82 & 0.87 & 0.92 & 0.98
 \end{tabular}
 \end{center}
-For $d=10$ take $z_1=76.9$ and $z_2=82$. The slack exceeds $0.5$, and $G(z_1)>0.918$, $G(z_2)>1.009$. At $z_2$ we have $67.9<\xi^2<68.1$. Since $r_8\ge16$, the recurrence gives $r_7<18.26$ and $r_6>15.71$. Hence
-\[
- q(\xi(z_2))=\frac{r_5}{r_6}=\frac{10}{r_6}+\frac{\xi^2}{r_6^2}<0.913 .
-\]
 
 \emph{The gamma tail.} From now on we also use \eqref{lowgen}. Let $r\ge1$. The density of $Y$ at $m$ is at least $(2\pi m)^{-1/2}\ee^{-1/(12m)}$.
 To the right of $mr$ its logarithm falls by at most $(1-\frac1r)x+x^2/(2m)$ over a distance $x$. With $b=(1-\frac1r)\sqrt m$ and $\int_0^\infty\ee^{-bx-x^2/2}dx\ge2/(b+\sqrt{b^2+4})$, this gives
@@ -433,7 +433,7 @@ To the right of $mr$ its logarithm falls by at most $(1-\frac1r)x+x^2/(2m)$ over
 \end{equation}
 For $r\le1$ we have $\mathbb P(Y\ge mr)\ge\frac12$, since the median of $Y$ exceeds $m$.
 
-\emph{Dimensions $11\le d\le44$.} Write $z=wd$. We prove the claim with $\beta$ replaced by $\beta'=1.424>\beta$. We use the two one-sided arguments of Lemma~\ref{ends} with $\beta'$ in place of $\beta$ throughout. They need no spectrum below $\beta'd$, and Lemma~\ref{linear} gives $\lambda_1(\Omega)\ge\lambda_1(B)>5.37\,d>\beta'd$. Let $d$ and $w$ lie in the ranges of a row of Table~\ref{rows}, $d_1\le d\le d_2$ and $w_1\le w\le w_2$. The multiplicities $\mu_j$ of the spherical harmonics
+\emph{Dimensions $11\le d\le44$.} Write $z=wd$. We prove the claim again with $\beta'$ in place of $\beta$. Let $d$ and $w$ lie in the ranges of a row of Table~\ref{rows}, $d_1\le d\le d_2$ and $w_1\le w\le w_2$. The multiplicities $\mu_j$ of the spherical harmonics
 satisfy $\sum_j\mu_jq^j=(1-q^2)(1-q)^{-d}$, since a homogeneous polynomial of degree $j$ is $|x|^2$ times one of degree $j-2$ plus a harmonic one. With $q=\ee^{-tS}$ Lemma~\ref{linear} gives
 \[
  \log T(t)\le C-dH,\qquad C=\log\frac{1-q^2}{1-\ee^{-53t}},\qquad H=tA+\log(1-q)-\tfrac12\log(4\pi t).
@@ -453,7 +453,7 @@ Hence it suffices that the two affine functions of $d$
 \]
 are positive. The table shows that they are positive at $d_1$ and increase.
 
-For each $d$ the ranges of $w$ in the table form one interval. For $w$ below it Lemma~\ref{ends} applies, since $n\lambda_1(B)/d>(n-1)w_1+\beta'$ by Lemma~\ref{linear}. This condition is affine in $d$. Above it we need $G\ge1$ at the upper end $w$, also with $dM_d$ in place of $R^2$. With $\theta=-\log(1-\beta'/w)$ this reads
+For each $d$ the ranges of $w$ in the table form one interval. Below it we use Lemma~\ref{ends} with $b=\beta'd$ and (L), since $n\lambda_1(B)/d>(n-1)w_1+\beta'$ by Lemma~\ref{linear}. This condition is affine in $d$. Above it we use (i) at the upper end $w$, with $dM_d$ in place of $R^2$. With $\theta=-\log(1-\beta'/w)$ this reads
 \[
  \frac{48\,wM_d}{d+2}\,\sinh^2\frac{(d+2)\theta}4\le1 .
 \]
@@ -465,8 +465,8 @@ Since $x\coth x\ge1$, the logarithmic derivative of the left side in $d$ is at l
 \]
 Then $u/6=na/(1-a)$ and $u<3n$. The target satisfies $(1-a)^n\ge\ee^{-u/6}$.
 
-\emph{Step 1, $u\le8.5$.} Stirling's formula gives $R^2\le(1+\varepsilon)d/(2\kappa)$ with $1+\varepsilon=\exp(\frac{\log\pi d}d+\frac1{3d^2})$. By Lemma~\ref{ends} it is enough that $G(z)\ge1$.
-Since $(1-a)^n\ge\ee^{-u/6}$ and $y\mapsto y/(1-y)^2$ increases, $G(z)\ge d^2/(4\xi(z)^2\sinh^2(u/12))$. With $z=\frac{\kappa dn}u\bigl(1+\frac u{6n}\bigr)$ the condition follows from
+\emph{Step 1, $u\le8.5$.} Stirling's formula gives $R^2\le(1+\varepsilon)d/(2\kappa)$ with $1+\varepsilon=\exp(\frac{\log\pi d}d+\frac1{3d^2})$. By Lemma~\ref{ends} with $b=\beta d$ it is enough to have (i).
+Since $(1-a)^n\ge\ee^{-u/6}$ and $y\mapsto y/(1-y)^2$ increases, this follows from $4\Lambda(z)\sinh^2(u/12)\le1$. With $z=\frac{\kappa dn}u\bigl(1+\frac u{6n}\bigr)$ the condition follows from
 \[
  12(1+\varepsilon)\Bigl(1+\frac u{6n}\Bigr)\sinh^2\frac u{12}\le u .
 \]
