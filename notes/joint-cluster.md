@@ -61,7 +61,7 @@ Let $r=R_2(p+w)/(w^2M)=M^{-1}\sum(1-x_i/w)_+^2$. Sum (7) and (8) and combine wit
 $$-\kappa q^2\le j_0n+K(r-n)+o(1).$$
 If $n\ge1$, then, since $j_0<0$,
 $$r\ge1-\frac{j_0+\kappa q^2}K-o(1)>1.3059-o(1).$$
-At the energy $P_k$ with $k=(5d/2)^{d/2}$, Theorem 7 of [riesz.tex](../tex/riesz.tex) gives
+At the energy $P_k$ with $k=(5d/2)^{d/2}$, Theorem 7 of [riesz.tex](../tex/berezin-volume-shift.tex) gives
 $$r\le\frac{2e^w}{w^2}\,\Theta\Bigl(\frac{e^2}{10}\Bigr)+o(1)<1.3058+o(1).$$
 The last bound uses $\Theta(0.7389)$ and the twelve-moment polynomial of [moment-proof.md](moment-proof.md). Hence $n<1$ for large $d$, which is Pólya's inequality at this index. Smaller $k$ and unbounded sets are treated as in [cluster-optimization.md](cluster-optimization.md), by monotonicity of the normalized second mean and by exhaustion.
 

@@ -1,4 +1,7 @@
-"""Numerical diagnostics for notes/heat-two-slices.md. No proof depends on this."""
+"""Section 3 of the heat trace paper. Run without -O.
+
+certify_table checks the reflection rates for d = 2,...,14 with fractions.
+check_slices supplies floating-point diagnostics only."""
 import math
 from fractions import Fraction
 import mpmath as mp
@@ -62,6 +65,19 @@ def check_slices():
         assert young(optimal(t),t)/2 <= value + mp.mpf('1e-43')
         assert value <= -C*t + mp.mpf('1e-43')
     print("Young coefficient, chord and optimized cutoff", float(C), float(-young(optimal(T),T)/(2*T)))
+    # Three equal time steps. Compare the expanded logarithm in Section 3
+    # with the sharp Young constants and the free kernel norm directly.
+    for i in range(1, 501):
+        t = T*i/500
+        a = 8*mp.pi*mp.e*t/27
+        p, q = 3/(1+a), 1/(1-a/3)
+        kernel = -((1-1/q)*mp.log(4*mp.pi*t/9) + mp.log(q)/q)/2
+        direct = 6*(log_B(p) + log_B(q) - log_B(mp.mpf(3)) + kernel)
+        expanded = (a*mp.log(27*a/(8*mp.pi*t)) - (1+a)*mp.log1p(a)
+                    + (2-a)*mp.log1p(-a/2))
+        assert abs(direct-expanded) < mp.mpf('1e-43')
+        assert direct < -a
+    print("Three-step Young diagnostic passed at 500 times")
     print("d, reflection rate, main exponential rate, ground energy upper limit on rate")
     for d in (2, 3, 4, 5, 10, 64, 633, 634, 1000):
         R = mp.gamma(1+mp.mpf(d)/2)**(1/mp.mpf(d))/mp.sqrt(mp.pi)
@@ -82,5 +98,7 @@ def check_slices():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Enable assertions")
     certify_table()
     check_slices()

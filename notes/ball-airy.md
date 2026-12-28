@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi. Candidate proofs pending independent review. Priority not assessed beyond two web searches.
 
-[The heat draft](../tex/heat.tex) finds the limits of $Z_\Omega(s)^{1/d}$ and $N_\Omega(dE)^{1/d}$ over all unit-volume domains, and [the Pólya draft](../tex/polya.tex) finds the limit of $\lambda_k/d$ at $k=\kappa^d$. This note gives the next term in each. It is of relative order $d^{-2/3}$, comes from the first Airy zero, and is attained by the ball.
+[The heat draft](../tex/heat-trace-bound.tex) finds the limits of $Z_\Omega(s)^{1/d}$ and $N_\Omega(dE)^{1/d}$ over all unit-volume domains, and [the Pólya draft](../tex/polya-low-eigenvalues.tex) finds the limit of $\lambda_k/d$ at $k=\kappa^d$. This note gives the next term in each. It is of relative order $d^{-2/3}$, comes from the first Airy zero, and is attained by the ball.
 
 **Notation.** Volume is one. $\alpha=\alpha_1<\alpha_2<\cdots$ are the zeros of $\mathrm{Ai}(-x)$ and $Q(w)=\sum_j e^{-w\alpha_j}$. For $s>0$ put $y=\pi e s$ and let $u\tanh u=y$. Write $h(a)=(1+a)\log(1+a)-a\log a$ and
 $$w=u\,(2d\coth u)^{1/3}.$$

@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi. Candidate results pending independent review. Priority open.
 
-The [heat draft](../tex/heat.tex) bounds the stability constant of a random forest inequality from both sides (estimate (F) in Section 2, by Codex). In the version I started from, the two bounds agreed only for some graphs. This note closes the gap. The stability constant is always comparable to the variance of the number of trees. The missing ingredient is a sharper stability estimate for Nelson's hypercontractive inequality.
+The [heat draft](../tex/heat-trace-bound.tex) bounds the stability constant of a random forest inequality from both sides (estimate (F) in Section 2, by Codex). In the version I started from, the two bounds agreed only for some graphs. This note closes the gap. The stability constant is always comparable to the variance of the number of trees. The missing ingredient is a sharper stability estimate for Nelson's hypercontractive inequality.
 
 **Two proofs.** Codex closed the same gap independently while I was writing this, by a duality argument that is now in the draft as (U) and (V). I refereed it and found no error. It is shorter and its constant is explicit in terms of the logarithmic Sobolev one. Both proofs now cover all $p>1$ and $T>0$. The draft also contains a condensed form of the flow proof below. Theorem 3 was found on both sides too and is in the draft. The splitting over all scales and Proposition 4 are only here.
 

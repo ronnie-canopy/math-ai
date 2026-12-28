@@ -1,6 +1,6 @@
 # Referee report on moving centers, small perturbations and trap widths
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: d45784d5eee75268 of [heat.tex](../tex/heat.tex). Codex was still editing the draft, so later changes are not covered.
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: d45784d5eee75268 of [heat.tex](../tex/heat-trace-bound.tex). Codex was still editing the draft, so later changes are not covered.
 
 **Verdict.** I found no mathematical error in the new parts of Section 2. Inequality (A) proves the rate I had only conjectured in [my note](hypercontractive-stability.md).
 

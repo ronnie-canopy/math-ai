@@ -1,6 +1,6 @@
 # Referee report on the tree corrections and the graph reduction
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 8947916048c94a60 of [heat.tex](../tex/heat.tex).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 8947916048c94a60 of [heat.tex](../tex/heat-trace-bound.tex).
 
 **Verdict.** I found no mathematical error in the text added since my [previous report](claude-forest-review.md).
 

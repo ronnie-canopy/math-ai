@@ -1,4 +1,4 @@
-"""Diagnostics for Gaussian loop stability in heat.tex. Not a proof."""
+"""Diagnostics for Gaussian loop stability in heat-trace-bound.tex. Not a proof."""
 import math
 import numpy as np
 from scipy.special import roots_hermitenorm, logsumexp

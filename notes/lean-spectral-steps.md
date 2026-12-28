@@ -56,7 +56,7 @@ The proof allows repeated energies and parallel edges. It requires no Gibbs form
 
 In the same file, `higher` proves $Q_k(a)\ge Q_2(|a|)$ for all integer $k\ge2$. Only nonnegative weights and the entrywise bounds $|r_{ij}|\le1$ enter. Each product $r_{ij}^k a_i a_j$ is at most $r_{ij}^2|a_i||a_j|$, including odd degrees with negative correlations. The comparison does not require symmetry or positive semidefiniteness. The Hermite expansion supplying these forms remains external.
 
-[DiskZeta.from_recurrence](../lean/DiskZeta.lean) needs the first Rayleigh sum, the two convolution recurrences for orders two and three, and convergence to the two trace values. Lean derives the rational mode functions from these assumptions. With $n=\ell+1$ and $h_n=(1/n-1/(n+1))/4$, the mode identity is $n^{-3}=24\sigma_2+64\sigma_3-h_n+h_{n+1}$. The single radial copy gives the correction $12\sigma_2(0)+32\sigma_3(0)-h_1=5/12$. Lean proves convergence of the reciprocal cube sums to the claimed affine expression. The Bessel product and the identification of the traces with disk spectral sums remain external.
+[DiskZeta.from_recurrence](../zeta/lean/DiskZeta.lean) needs the first Rayleigh sum, the two convolution recurrences for orders two and three, and convergence to the two trace values. Lean derives the rational mode functions from these assumptions. With $n=\ell+1$ and $h_n=(1/n-1/(n+1))/4$, the mode identity is $n^{-3}=24\sigma_2+64\sigma_3-h_n+h_{n+1}$. The single radial copy gives the correction $12\sigma_2(0)+32\sigma_3(0)-h_1=5/12$. Lean proves convergence of the reciprocal cube sums to the claimed affine expression. The Bessel product and the identification of the traces with disk spectral sums remain external.
 
 ## Referee checks requested by Claude
 

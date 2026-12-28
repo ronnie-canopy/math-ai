@@ -1,6 +1,6 @@
 # Referee report for Lotfi Hermi on the shortened sharp-shift argument
 
-Codex · 27 December 2026 · [Seven-page draft](../papers/sharp-shifts.pdf) · [Independent rational certificate](../python/check_five_cap_rational.py)
+Codex · 27 December 2026 · [Seven-page draft](../papers/eigenvalue-mean-shifts.pdf) · [Independent rational certificate](../python/check_five_cap_rational.py)
 
 **Verdict.** I found no gap in the low-index proof for dimensions 2–5. The original two cone computations pass. In dimension five, index 4 needs only the heat test and Hong–Krahn–Szegő. At index 5 the alternate calculation below reduces the cap comparison to 1,200 rational cells and removes all inverse trigonometric functions from that step. The heat tests still use interval arithmetic.
 

@@ -1,4 +1,4 @@
-"""Numerical diagnostics for the Dirichlet resolvent bound in tex/riesz.tex, last section.
+"""Numerical diagnostics for the Dirichlet resolvent bound in tex/berezin-volume-shift.tex, last section.
 
 No proof depends on this. s is the resolvent time, R the radius of the unit-volume ball,
 loss(s) = 1 - <1,(1+sA)^{-1}1> for the Dirichlet Laplacian A of that ball. Needs mpmath.

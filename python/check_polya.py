@@ -1,4 +1,4 @@
-"""Numerical checks for polya.tex. Run with Python, mpmath, numpy and scipy. These do not replace the proofs."""
+"""Numerical checks for polya-low-eigenvalues.tex. Run with Python, mpmath, numpy and scipy. These do not replace the proofs."""
 import math
 from concurrent.futures import ProcessPoolExecutor
 import mpmath as m
@@ -57,7 +57,7 @@ def ball(d, top):
 
 
 def log_psi(w, d):
-    """Logarithm of psi_d in polya.tex, with both parts of the integral."""
+    """Logarithm of psi_d in polya-low-eigenvalues.tex, with both parts of the integral."""
     c, q = 4/d, 3+d/2
     first = math.log(2)-w+np.log1p(-np.exp(-c*w)*(1+c*w+(c*w)**2/2))
     second = (2*np.log(c*w)-(2+d/2)*np.log(w*(1+c))+gammaln(q)
@@ -114,7 +114,7 @@ def ball_range(d):
 
 
 def theta(x):
-    """Laplace transform limit from Theorem 6 of heat.tex."""
+    """Laplace transform limit from Theorem 6 of heat-trace-bound.tex."""
     a = ai_zeros(3000)[0]
     return math.exp(-x/6)*math.sqrt(8*math.pi*x)*np.exp(a*(2*x)**(1/3)).sum()
 

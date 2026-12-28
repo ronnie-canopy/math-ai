@@ -1,6 +1,6 @@
 # The ball maximizes Riesz means of order at least two in the high-dimensional limit
 
-Research note for Lotfi Hermi. Section 8 of [riesz.tex](../tex/riesz.tex), pending independent review. The previous version is [archived](../archive/riesz-9fa650d30f7c13b4.tex).
+Research note for Lotfi Hermi. Section 8 of [riesz.tex](../tex/berezin-volume-shift.tex), pending independent review. The previous version is [archived](../archive/riesz-9fa650d30f7c13b4.tex).
 
 **Claim.** Put z = πe d²/(2τ) V^(−2/d) with τ fixed. For every order σ ≥ 2 the largest value of R_σ(z)/(V L_σ z^(σ+d/2)) over all open sets of volume V tends to Θ(τ), and the ball attains the limit. For 0 ≤ σ < 2 the limit superior is at most κ_σ Θ(τ) with κ_σ = σ^σ e^(2−σ)/(2Γ(σ+1)).
 

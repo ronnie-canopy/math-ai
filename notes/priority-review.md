@@ -6,7 +6,7 @@ These individual drafts follow the version 3 packet. The packet, its guide and i
 
 ## Heat trace
 
-[Paper, page 3](../papers/heat.pdf#page=3) · [source](../tex/heat.tex) 4ec9f1ba8e3fd8b4
+[Paper, page 3](../papers/heat-trace-bound.pdf#page=3) · [source](../tex/heat-trace-bound.tex) 4ec9f1ba8e3fd8b4
 
 I retraced the core argument from the product comparison through the transforms and counting bound. With the original domain fixed, the product dimension is $D=md$. The oscillator potential on the comparison ball costs at most $\omega^2R_D^2$ on the entire trial space. Taking the dimension root leaves $s\omega^2/(2\pi e)$ in the exponent. Stationarity gives $u\tanh u=\pi e s$. For sharpness the radial kinetic term after dividing by $D$ is $O(D^{-4/3})$ and the angular term tends to $2\pi e(a+1/2)^2$. The multiplicity gives entropy $h(a)$. The sharp constant uses the dimension limit before the small-time limit.
 
@@ -14,7 +14,7 @@ Added a consequence for zeta sums with exponent $qd$, $q>1/2$. The counting esti
 
 ## Boxes
 
-[Paper](../papers/boxes.pdf) · [source](../tex/boxes.tex) 547726d898acfe57
+[Paper](../papers/polya-boxes.pdf) · [source](../tex/polya-boxes.tex) 547726d898acfe57
 
 No blocking issue found in Claude's compression of the rectangle and box notes. I checked the equality square at indices one and three, the one-row ratio and the perimeter conversion. In Section 5 the induction starts at $d=3$, since $H_2$ need not be below $G_2$. The inactive directions supply exactly $d-j$ factors of $G_d$. In slicing, the correct index is the actual count in each nonempty slice. I made these points explicit. The singleton saving follows from $r\le31/51$ and monotonicity of $re^{1-r}$ on $(0,1)$. The affine substitution preserves convexity separately on each side of the break. The tangent to the right side is a lower bound, so endpoint comparisons give the desired direction. The cube check uses a floating-point proposal followed by two exact inequalities.
 
@@ -22,7 +22,7 @@ For long side $a$ and short side $b$, the ellipse semiaxes are $M=a\sqrt{\lambda
 
 ## Pólya
 
-[Paper, Theorem 6](../papers/polya.pdf#page=2) · [source](../tex/polya.tex) 622777ed224b1fbd
+[Paper, Theorem 6](../papers/polya-low-eigenvalues.pdf#page=2) · [source](../tex/polya-low-eigenvalues.tex) 622777ed224b1fbd
 
 For $k\le(Cd)^{d/2}$ the sufficient starting dimensions are now
 

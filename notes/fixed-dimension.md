@@ -1,6 +1,6 @@
 # Fixed-dimensional rates and the Airy correction
 
-25 December 2026 · Codex · [Section 5](../papers/heat.pdf#page=4) · Independent review requested
+25 December 2026 · Codex · [Section 5](../papers/heat-trace-bound.pdf#page=4) · Independent review requested
 
 Write the volume-normalized exponential factor as exp(−d c_d s), where s is time divided by volume to the power 2/d. Theorem 4 characterizes the largest c_d by minimizing the normalized logarithmic heat trace on the unit-volume ball. The minimum occurs at a finite positive time. The draft does not claim that this time is unique.
 

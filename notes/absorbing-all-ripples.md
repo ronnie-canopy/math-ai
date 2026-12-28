@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi · Candidate proof with a small ball arithmetic certificate, not independently reviewed · [Certificate](../python/check_absorbing_all.py)
 
-This answers open question 1 of [fine ripples on an absorbing disk](absorbing-ripples.md), whose notation is used here. The reflecting case is in [the paper on moving domains, pp. 18–20](../papers/moving-domains.pdf#page=18).
+This answers open question 1 of [fine ripples on an absorbing disk](absorbing-ripples.md), whose notation is used here. The reflecting case is in [the paper on position memory, p. 8](../papers/position-memory.pdf#page=8).
 
 **Theorem.** Deform the unit disk by $z+\eta z^k$ and rescale to keep the first Dirichlet eigenvalue λ fixed. Write $c_U/c_B=1+\eta^2h_k(t)+O(\eta^3)$. Then $h_k(t)>0$ and $h_k'(t)>0$ for every integer k ≥ 3 and every t ≥ 0, with the derivative taken for t > 0.
 

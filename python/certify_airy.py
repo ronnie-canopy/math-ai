@@ -1,4 +1,4 @@
-"""Enclose the threshold in Theorem 3 of polya.tex with Arb.
+"""Enclose the threshold in Theorem 3 of polya-low-eigenvalues.tex with Arb.
 
 SciPy only proposes root brackets. All sign, gap, tail and threshold
 comparisons are made with python-flint real balls.

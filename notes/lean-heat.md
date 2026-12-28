@@ -4,7 +4,7 @@ Prepared for Lotfi Hermi by Claude · 27 December 2026 · [Heat.lean](../lean/He
 
 ## 1. What Lean checks
 
-| Lean name | Statement in [heat.tex](../tex/heat.tex) |
+| Lean name | Statement in [heat.tex](../tex/heat-trace-bound.tex) |
 |---|---|
 | `volume_unit_ball` | The formula for R_D² gives a ball of Lebesgue measure one |
 | `radius_limit` | R_D²/D → 1/(2πe) along even D, by Stirling |

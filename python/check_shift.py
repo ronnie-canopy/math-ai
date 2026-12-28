@@ -1,4 +1,4 @@
-"""Floating checks of the last section of riesz.tex. Needs numpy, scipy, python-flint.
+"""Floating checks of the last section of berezin-volume-shift.tex. Needs numpy, scipy, python-flint.
 1. The two bounds for the normalized heat trace of the ball against its spectrum from Bessel zeros.
 2. The shifted inequality on balls and cubes."""
 from math import exp, log, pi, sqrt

@@ -53,7 +53,7 @@ Use the positive branch for $x$ in both tests and extend by continuity. After ca
 
 We have $c_0\le B^2$, $2c_0\le ms+2K/w$ and $j_0=2D(0)+4S(0)-m=-309971/39375$. Thus if the inclusive count at $p=d/2$ is at least $M=k$, then
 $$\frac{R_2(p+w)}{w^2 M}\ge 1-(j_0+\kappa q^2)/K-o(1)>1.643-o(1).$$
-At the real endpoint $k=(15d/4)^{d/2}$, [Theorem 7](../tex/riesz.tex) bounds the same ratio by
+At the real endpoint $k=(15d/4)^{d/2}$, [Theorem 7](../tex/berezin-volume-shift.tex) bounds the same ratio by
 $$\frac{2e^w}{w^2}\Theta(e^2/15)+o(1)<1.641+o(1),$$
 using $.4926<e^2/15$ in the [degree-eight moment bound](moment-proof.md). Smaller indices use monotonicity of the normalized second mean on the same unit-volume domain and the uniform overlap bound with the same comparison ball. Exhaustion by bounded open subsets gives the claim. No explicit dimension threshold is obtained.
 

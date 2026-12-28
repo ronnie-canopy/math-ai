@@ -2,7 +2,7 @@
 
 For Lotfi Hermi · 25 December 2026 · Proposed refinement of Theorem 6, pending review
 
-For the range $k\le(Cd)^{d/2}$ the proof in [the paper](../tex/polya.tex) gives the first column of dimensions below. Averaging a centered fluctuation before estimating its size saves a square root of the dimension. Together with an elementary logarithmic bound this gives the middle column. One further change of a rational constant gives the last column.
+For the range $k\le(Cd)^{d/2}$ the proof in [the paper](../tex/polya-low-eigenvalues.tex) gives the first column of dimensions below. Averaging a centered fluctuation before estimating its size saves a square root of the dimension. Together with an elementary logarithmic bound this gives the middle column. One further change of a rational constant gives the last column.
 
 | $C$ | Current $D$ | Same pair inequality | Revised pair inequality | Revised $r_--r_+$ exceeds |
 |---|---:|---:|---:|---:|

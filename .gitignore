@@ -8,3 +8,6 @@ __pycache__/
 *.fls
 *.fdb_latexmk
 .ruff_cache/
+
+# Copyrighted papers, kept on this Mac only
+references/

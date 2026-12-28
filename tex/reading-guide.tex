@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs,enumitem,titlesec}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titlespacing*{\subsection}{0pt}{12pt}{3pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lead}[1]{\textbf{#1}\ }
+\title{Reading guide to the nine drafts}
+\author{Prepared for Lotfi Hermi}
+\date{Draft of December 27, 2026}
+\begin{document}
+\maketitle
+
+\section{Before you start}
+
+The nine papers are now written in the form of journal articles. This guide holds what does not belong in an article: where to
+look first, what is weakest, what we do not know about the literature, and what needs your decision.
+
+\begin{itemize}
+\item \lead{No mathematician has reviewed the proofs.} They were developed with two AI systems, Codex (OpenAI) and Claude (Anthropic),
+which also checked much of each other's work. Agreement between them is not independent review. The confident tone of the papers is the usual one for articles and says nothing about their status.
+\item \lead{The literature searches are partial.} When this guide says that a result was not found elsewhere, it means only that.
+\item \textbf{Nothing has been posted or submitted.} Ronnie does not want authorship. The papers are yours if you want them, and no name is on any draft until you decide.
+\end{itemize}
+
+\textbf{If you have one hour,} read Sections 1 to 4 of paper 1, about five pages. They contain your conjecture with Evans Harrell, a proof of it in a few lines, the
+stronger bound and the proof that its constant is best. If those pages fail, much of the rest changes. If they hold, paper 1 is worth finishing first.
+
+\section{The papers at a glance}
+
+\begin{center}
+\small
+\begin{tabular}{@{}clrl@{}}
+\toprule
+ & Paper (file name) & Pages & If the proofs hold\\
+\midrule
+1 & Heat trace bound (\texttt{heat-trace-bound}) & 16 & Closest to submission\\
+2 & P\'olya for rectangles and boxes (\texttt{polya-boxes}) & 7 & Short and nearly self-contained\\
+3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 14 & Good, uses paper 1\\
+3b & Sharp shifts, dimensions 2 to 5 (\texttt{eigenvalue-mean-shifts}) & 7 & Good, uses paper 3a\\
+4 & P\'olya for low eigenvalues (\texttt{polya-low-eigenvalues}) & 22 & Good, much by computer\\
+5 & Moving domains (\texttt{moving-domains}) & 32 & Too long, little literature work\\
+6 & Position memory (\texttt{position-memory}) & 13 & Needs one leading theorem\\
+7 & Gaussian graphs (\texttt{gaussian-graphs-and-forests}) & 26 & Needs one leading theorem\\
+8 & Balls, dimensions 1 to 3 (\texttt{ball-heat-low-dimensions}) & 4 & Better as a section of paper 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The numbers give a suggested order. Paper 2 depends least on the others, so it could also go first as a small start.
+Papers 3a and 3b could be one paper.
+Four older drafts on zeta functions of balls are set aside and not part of this guide.
+
+\section{Paper by paper}
+
+\subsection*{1. A dimension-uniform heat trace bound}
+\lead{Claim.} For every open set of volume $V$ in $\R^d$ and every $t>0$,
+\[
+ Z(t)\le\frac{V}{(4\pi t)^{d/2}}\,\ee^{-c\,d\,t\,V^{-2/d}},\qquad c=\frac{\pi\ee}6,
+\]
+and no larger $c$ works in all dimensions (Theorem 1.1). Your conjecture has the exponent $-tV^{-2/d}$.
+
+\lead{Main idea.} Apply Luttinger's inequality to the product $\Omega^m$ and let $m\to\infty$. The comparison ball then lives in
+high dimension, where a harmonic oscillator controls its heat trace. This is Section~2. Section~3 has a short separate proof with $c=4\pi\ee/27$, from the sharp Young inequality.
+
+\lead{Check first.}
+\begin{itemize}
+\item Check the product identity (2.1) and the comparison of ball and oscillator levels before (2.2).
+\item Check how Section 3 extends the short-time bound to all times.
+\item Check the trial functions proving sharpness in Section 4.
+\item Read Theorem 8.1 separately. The fixed-dimension rate uses Bessel zero asymptotics and an exchange of limits.
+\end{itemize}
+
+\lead{Checked by machine.} Lean verifies the deduction of Theorem 1.1 and its constant. It assumes Luttinger's inequality and two min--max comparisons. It also verifies the
+short proof, given the estimate from Young's inequality.
+
+\lead{What is and is not new.} This matters most for how the paper presents itself.
+\begin{itemize}
+\item Geisinger and Weidl (\href{https://arxiv.org/pdf/0909.1266}{arXiv:0909.1266}) already deduce your conjecture for $2\le d\le633$, by a numerical comparison in time.
+\item A preprint of Goel dated 25 December 2026 (\href{https://zenodo.org/records/25628498}{Zenodo 25628498}), if correct, implies it for $d\ge2$ with $3/2$ in place of~$1$. The interval calculation in Section 3 covers $d=1$.
+\item So the new claim would be the rate that grows with $d$ and its best constant. We have not found either elsewhere.
+\item The limit function for balls in Section 9 also appears in a December 2026 preprint of Goel (\href{https://hexagonmath.org/pdf/2612.09361v1}{Hexagon 2612.09361}). The paper credits it.
+\end{itemize}
+
+\subsection*{2. Sharp shifted P\'olya inequalities for rectangles and boxes}
+\lead{Claim.} For each $k$, the largest multiple of $\lambda_1$ that can be added to P\'olya's bound on rectangles, with all equality cases (Theorem 1.1). For boxes the analogous formula
+holds for every $k$ exactly when $2\le d\le212$ (Theorem 1.3).
+
+\lead{Check first.} Sections 2 and 3, which are elementary. Then the finite computation for $3\le d\le212$ in Section 5.
+
+\lead{Checked by machine.} The rectangle inequality for every $k$, stated for lattice points, is proved in Lean with no assumptions. So is the failure for $d\ge213$, given Stirling's bounds.
+The range $3\le d\le212$ uses exact rational arithmetic outside Lean.
+
+\lead{Literature.} The nearest work is by Laptev, Larson, Gittins, Antunes and Freitas, and a recent note by Blanchi. A specialist should confirm that the exact constants are new.
+
+\subsection*{3a. A volume shift in the Berezin inequality}
+\lead{Claim.} In Berezin's inequality the energy $z$ can be lowered by $(\pi\ee/6)\,d\,V^{-2/d}$ in every dimension, and the constant is best among those independent of $d$ (Theorem 1.1).
+Equivalently, the Li--Yau bound for eigenvalue means gains this constant.
+
+\lead{Check first.} Proposition 2.1. The estimate is due to Goel, and the paper gives its own proof. Then Section 3, which proves Theorem 1.2 in one page without a computer. It has $1/2$ in place of
+$\pi\ee/6\approx1.42$. Section 4 proves the main theorem.
+
+\lead{Weak points.} Dimensions 2 to 999 in Theorem 1.1 use interval arithmetic. The paper has six theorems, and a referee may ask for fewer.
+Theorems 1.4 to 1.6 (the ball in high dimension, ellipsoids, fermions) could be moved out.
+
+\lead{Literature.} Goel's preprints overlap in method and partly in results. The comparison is in the introduction. Corollary 7.1 and Theorem 1.7 of paper 4 use the same estimate for the first Riesz mean, from Goel’s comparison on random sections and the December 2026 preprint of Peteranderl (\href{https://arxiv.org/abs/2612.37724}{arXiv:2612.37724}). The status of those preprints should be followed.
+
+\subsection*{3b. Sharp shifts in dimensions two to five}
+\lead{Claim.} The best constant that can be added to the Li--Yau bound for all $k$ is the one forced by the ball at $k=1$ when $2\le d\le5$ (Theorem 1.1). This fails for every $d\ge36$ (Theorem 1.2).
+
+\lead{Check first.} The case $d=k=5$ in Section 4. It averages the Faber--Krahn inequality over cones in the space of eigenfunctions. Section 3 now gives a strict heat trace gain for any nonconstant comparison list, without an upper cutoff.
+
+\lead{Checked by machine.} Lean verifies all four dimensions from stated spectral inequalities. For $d=5$ one of those assumptions is the cone inequality itself.
+
+\lead{Open.} Dimensions 6 to 35.
+
+\subsection*{4. P\'olya's inequality for low eigenvalues}
+\lead{Claim.} P\'olya's inequality holds on every open set for all $k\le(2d)^{d/2}$ when $d\ge250$, and for larger multiples of $d$ in the base when $d$ is larger (Theorem 1.6).
+Theorem 1.4 covers the first 6, 16, 53 and 200 eigenvalues in dimensions 3 to 6. Theorem 1.7 has the longest range, $k\le(4.5d)^{d/2}$, in all sufficiently large dimensions. It gives no explicit threshold.
+
+\lead{Check first.} Proposition 5.2, which turns a heat trace estimate into P\'olya's inequality for one $k$. Then the commutator estimate in Section 8, the most delicate part.
+
+\lead{Weak points.} Sections 6 to 9 contain many numerical inequalities in ball arithmetic. Only a few are in Lean. The numerical part of Theorem 1.7 can be checked by hand. We checked the steps used from Goel but have not checked Peteranderl's full proof. The \href{https://arxiv.org/pdf/2612.37724v1#page=3}{preliminary estimate} of $10^{10^{15}}$ concerns the codimension in both Theorem 1.7 and paper 3a, Corollary 7.1. Neither gives a numerical starting dimension from this estimate. For explicit ranges use Theorem 1.6.
+
+\lead{Literature.} \href{https://hexagonmath.org/pdf/2612.09361v1#page=2}{Goel, Theorem 1.1}, gives strict inequality up to $(3.330625d)^{d/2}$ for all sufficiently large $d$. Our gains are explicit thresholds, the range $(3.8d)^{d/2}$ from $d=5\,200\,000$ without Goel's estimate, and $(4.5d)^{d/2}$ with it. For bounded convex domains Goel goes further. For all bounded domains Freitas (2019), Theorem 1, reaches $k\le2F_d$, which grows like $(\mathrm e/2)^d$.
+
+\subsection*{5. Heat traces of moving Dirichlet domains}
+\lead{Claim.} A formula for the quadratic cost of moving a container with hard walls (Theorem 1.1). A longer interval makes each fixed nonconstant periodic $H^2$ motion cheaper at small amplitude, and the fundamental sinusoid cheaper at every amplitude (Theorems 1.3 and 1.4).
+For a small sinusoidal motion in a growing cube the cheapest direction passes from the body diagonal to an axis, one coordinate at a time (Theorem 1.5).
+
+\lead{Check first.} The folding argument in Section 5, which gives the fundamental sinusoid at every amplitude. Then Sections 8 to 10 with Appendix A for the cube.
+
+\lead{Weak points.} Theorem 1.5 depends on several programs that share one recurrence. Its amplitude bound exists but has no stated size.
+
+\lead{Suggestion.} This is really two or three papers. Sections 2 to 6 would make a focused one. Sections 8 to 10 on the cube, and Sections 12 to 14 on fast and circular motion, could stand alone.
+
+\lead{Literature.} This is the least searched of all the papers.
+
+\subsection*{6. Weak fields and position memory}
+\lead{Claim.} At fixed first eigenvalue the ball responds least to a weak field. The inequality contains the Ashbaugh--Benguria bound for $\lambda_2/\lambda_1$ (Theorem 1.1 and Corollary 2.1).
+For boxes, the position stays correlated with its start longer than in the ball (Theorem 1.3).
+
+\lead{Check first.} Section 2. The method is that of Ashbaugh and Benguria, with a shifted trial function, so Mark Ashbaugh would see quickly whether it is right and whether it is known.
+
+\lead{Open.} Whether the ball loses its memory fastest among all domains. Section 6 gives an abstract counterexample even with the sum rule and a prescribed excess in the leading surface term. No domain realizing it is known.
+
+\subsection*{7. Gaussian inequalities on graphs}
+\lead{Claim.} The bound of paper 1 is one case of a family of Gaussian inequalities on graphs. The family includes an entropy inequality for mixed quantum states (Theorem 1.2), a bound for confining potentials (Theorem 1.3)
+and stability controlled by random spanning forests (Theorem 1.6).
+
+\lead{Check first.} Section 2 for the entropy inequality. Sections 11 and 12 for the bound by the variance of the number of trees.
+
+\lead{Decision needed.} Whether the entropy inequality or the forest theorem should lead. They have different readers.
+
+\lead{Literature.} Priority for the entropy inequality is open. Compare first with Dolbeault, Felmer, Loss and Paturel, Corollary 18, and with Frank and Lieb.
+
+\subsection*{8. Balls in dimensions one, two and three}
+\lead{Claim.} A comparison of the heat traces of the interval, the disc and the three-ball. The middle range of times is computer assisted. As a section of paper 1 it would need only a short introduction.
+
+\section{Links to other areas}
+\begin{itemize}
+\item \lead{Statistical physics.} Oscillator entropy gives the exponential growth rate of harmonic multiplicities in paper 1, Section 4. Section 6 treats Bose and Fermi gases.
+\item \lead{Combinatorics.} Brownian excursion area links the ball correction to connected graphs and labelled trees (paper 1, Sections 9 and 10).
+\item \lead{Quantum mechanics.} The sum rule for atomic transitions gives the response formula in paper 5. Polarizability gives the inequality in paper 6.
+\item \lead{Magnetic resonance.} The Neumann inequality in paper 6 concerns the signal of a fluid in a pore.
+\item \lead{Electrical networks and random forests.} Both measure stability in paper 7.
+\item \lead{Convex geometry.} The (B) theorem, and a conjecture attributed to Banaszczyk, bear on longer containers in paper 5.
+\end{itemize}
+
+\section{Decisions for you}
+\begin{enumerate}
+\item \lead{Do you want them?} Ronnie does not want authorship on any of these papers. You are free to use, change or drop any of them, alone or with coauthors you choose. Your name goes on nothing until you have checked it and agreed.
+\item \lead{Overlap.} Does any of this touch work you have in progress? If so, how should that be credited?
+\item \lead{Responsibility.} Whoever signs a paper has to vouch for every proof. Which papers would you be willing to stand behind after checking?
+\item \lead{AI statement.} Each draft ends with a short one. Journals and arXiv have their own rules, and the wording must follow them.
+\item \lead{Informal referees.} Who could read Sections 1 to 4 of paper 1? Would Evans Harrell or Mark Ashbaugh be willing?
+\item \lead{Shape.} One main paper with a few companions, or fewer still?
+\end{enumerate}
+
+\section{Suggested next steps}
+\begin{enumerate}
+\item You or a specialist read Sections 1 to 4 of paper 1.
+\item If they hold, do a full literature search for papers 1 and 2, starting with work that cites Harrell--Hermi, Geisinger--Weidl and Luttinger.
+\item Decide which papers you want and who else should be an author, and settle the AI statement.
+\item Decide what to cut from paper 1. Sections 9 and 10 could form a separate paper on Brownian excursions and trees.
+\item Only then turn to papers 3 and 4, which build on paper 1.
+\end{enumerate}
+
+\end{document}

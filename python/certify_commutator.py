@@ -1,4 +1,4 @@
-"""Scalar inequalities in Section 8 of polya.tex, for k <= (15d/4)^(d/2).
+"""Scalar inequalities in Section 8 of polya-low-eigenvalues.tex, for k <= (15d/4)^(d/2).
 
 Written from the formulas in the paper, independently of check_shifted_overlap.py.
 Polynomials are exact (SymPy). Real numbers are enclosed in ball arithmetic (Arb).

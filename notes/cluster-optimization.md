@@ -1,6 +1,6 @@
 # A curved cutoff for the Pólya range
 
-Research note for Lotfi Hermi. Candidate improvement of [the clustering argument](cluster-gap.md). Pending independent verification. The spectral input is the order-two upper bound in Theorem 7 of [the Riesz draft](../tex/riesz.tex).
+Research note for Lotfi Hermi. Candidate improvement of [the clustering argument](cluster-gap.md). Pending independent verification. The spectral input is the order-two upper bound in Theorem 7 of [the Riesz draft](../tex/berezin-volume-shift.tex).
 
 **Claim.** For every sufficiently large $d$ and every open set of positive finite volume, Pólya's inequality holds for every integer $1\le k\le(2.18d)^{d/2}$.
 

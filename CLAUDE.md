@@ -14,7 +14,7 @@ Run these examples individually as appropriate. Use your own model name. Replace
 
 ```sh
 python3 tools/session.py claim Claude "Referee the heat trace proof" notes/claude-heat-review.md
-python3 tools/session.py claim Codex "Revise the manuscript" tex/heat.tex papers/heat.pdf
+python3 tools/session.py claim Codex "Revise the manuscript" tex/heat-trace-bound.tex papers/heat-trace-bound.pdf
 python3 tools/session.py check
 python3 tools/session.py review Claude PAPER_ID PARTIAL -
 python3 tools/session.py handoff Claude -
@@ -27,17 +27,17 @@ The status and coordination commands use the Python standard library on macOS or
 
 ## Shared tools
 
-For Lean, certified numerics, Sage, Julia and theorem search read `~/Documents/GitHub/research-kit/SKILL.md`. Check the Lean files with `python3 ~/Documents/GitHub/research-kit/tools/lean_check.py lean/*.lean`. Run a group of scripts with `python3 ~/Documents/GitHub/research-kit/tools/run_checks.py python WORD`. Keep using tools/session.py for claims, reviews and the recorded heat check.
+For Lean, certified numerics, Sage, Julia and theorem search read `~/Documents/GitHub/research-kit/SKILL.md`. Check the Lean files with `python3 ~/Documents/GitHub/research-kit/tools/lean_check.py lean/*.lean zeta/lean/*.lean`. Run a group of scripts with `python3 ~/Documents/GitHub/research-kit/tools/run_checks.py python WORD`. Keep using tools/session.py for claims, reviews and the recorded heat check.
 
 ## File locations
 
-Use the folder table in README.md. Keep current sources in tex/, PDFs in papers/, earlier manuscript versions in archive/, checks in python/ and formal proofs in lean/. Keep notes/ for Markdown. Use project-relative paths for claims and run commands from the project root. The build tool runs pdfLaTeX two or three times in temporary storage.
+Use the folder table in README.md. Keep current sources in tex/, PDFs in papers/, earlier manuscript versions in archive/, checks in python/ and formal proofs in lean/. Keep notes/ for Markdown. The zeta drafts are set aside in zeta/ with the same folders inside. Use project-relative paths for claims and run commands from the project root. The build tool runs pdfLaTeX two or three times in temporary storage.
 
 ## Research and editing
 
 - Treat the manuscript as a candidate proof pending independent review. Reconstruct the critical steps from the definitions. Look for counterexamples, incorrect scaling and hidden regularity assumptions. State which parts you could not verify.
 - Keep dimension-uniform optimality distinct from fixed-dimensional optimality. Report a literature match with a direct source, page or equation number and the exact scope of the overlap. A search with no match leaves priority open.
-- Use tex/heat.tex as the source of truth. After an edit run the checker and build with `python3 tools/build.py heat`. Inspect the PDF and the log for warnings or overflow. Update the README if the result or status changes.
+- Use tex/heat-trace-bound.tex as the source of truth. After an edit run the checker and build with `python3 tools/build.py heat-trace-bound`. Inspect the PDF and the log for warnings or overflow. Update the README if the result or status changes.
 - Preserve the original review and append a response when an issue is fixed. Use the tool for shared records so simultaneous writes are serialized. Work claims coordinate collaborators and do not lock files against manual edits.
 
 ## Finish

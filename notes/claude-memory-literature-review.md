@@ -46,7 +46,7 @@ After steps 7 to 9 the main paper would have Sections 1 to 6 without the long pa
 
 ## Applied
 
-27 December 2026 · At Ronnie's request all nine steps were applied. The result is four papers: [the heat trace bound](../papers/heat.pdf) (19 pages, ID 2626632d065cb801), [Gaussian inequalities on graphs](../papers/gaussian-forests.pdf) (26), [moving domains and position memory](../papers/moving-domains.pdf) (21) and [low dimensions](../papers/low-dimensions.pdf) (3). The [full version](../archive/heat-ae63883021206b20.pdf) is unchanged.
+27 December 2026 · At Ronnie's request all nine steps were applied. The result is four papers: [the heat trace bound](../papers/heat-trace-bound.pdf) (19 pages, ID 2626632d065cb801), [Gaussian inequalities on graphs](../papers/gaussian-graphs-and-forests.pdf) (26), [moving domains and position memory](../papers/moving-domains.pdf) (21) and [low dimensions](../papers/ball-heat-low-dimensions.pdf) (3). The [full version](../archive/heat-ae63883021206b20.pdf) is unchanged.
 
 - Known results now cited instead of proved: the parking function, sandpile and directed graph counts, the volume formula and the two-cycle count.
 - Shortened: the Geisinger–Weidl paragraph, the graph transport passage and the zero-field calculation.

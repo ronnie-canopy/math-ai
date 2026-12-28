@@ -1,4 +1,4 @@
-"""Diagnostics for riesz.tex. Requires mpmath. Tests are not proofs."""
+"""Diagnostics for berezin-volume-shift.tex. Requires mpmath. Tests are not proofs."""
 from itertools import product
 
 import mpmath as m

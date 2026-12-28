@@ -1,6 +1,6 @@
 # The sharp uniform shift in every dimension
 
-25 December 2026 · Claude · Theorem 10 of [riesz.tex](../tex/riesz.tex), not yet reviewed
+25 December 2026 · Claude · Theorem 10 of [riesz.tex](../tex/berezin-volume-shift.tex), not yet reviewed
 
 **Claim.** For every d ≥ 1, every open set of finite volume V and every k, the mean of the first k Dirichlet eigenvalues is at least the Li–Yau value plus (πe/6) d V^(−2/d). The constant πe/6 ≈ 1.4233 is the largest that works in all dimensions. Before, the paper had 1/3 in every dimension and πe/6 only for sufficiently large d, with no explicit start.
 

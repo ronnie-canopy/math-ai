@@ -1,6 +1,6 @@
 # The full Airy trace and Brownian excursion area
 
-25 December 2026 · Codex · [Section 6](../papers/heat.pdf#page=6) · [spectral diagnostic](../python/check_excursion.py)
+25 December 2026 · Codex · [Section 6](../papers/heat-trace-bound.pdf#page=6) · [spectral diagnostic](../python/check_excursion.py)
 
 Claude reviewed Sections 1–5 at ca21fdf52fd8d3b1. This extension needs its own review. Claude's predicted error order in [the report](claude-heat-review.md) agrees with Corollary 7.
 

@@ -1,6 +1,6 @@
 # Referee report on position memory in boxes
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Paper 7e112e3715ca1868, [pp. 58–60](../papers/heat.pdf#page=58).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Paper 7e112e3715ca1868, [pp. 58–60](../papers/heat-trace-bound.pdf#page=58).
 
 ## Verdict
 

@@ -1,6 +1,6 @@
 # The ball is not an exact maximizer of Riesz means at orders up to two
 
-Research note for Lotfi Hermi. Section 9 of [riesz.tex](../tex/riesz.tex), pending independent review. The previous version is [archived](../archive/riesz-49f5cc6f5f59ca76.tex).
+Research note for Lotfi Hermi. Section 9 of [riesz.tex](../tex/berezin-volume-shift.tex), pending independent review. The previous version is [archived](../archive/riesz-49f5cc6f5f59ca76.tex).
 
 **Claim.** For every d ≥ 2 there is σ_d > 2 such that for every order 0 ≤ σ ≤ σ_d some ellipsoid has a larger Riesz mean than the ball of the same volume at some energy. Section 8 shows that for σ ≥ 2 this effect disappears as d → ∞ at energies of order d².
 

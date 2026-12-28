@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi, Ronnie Dickson and Codex
 
-Papers reviewed: [heat](../papers/heat.pdf) at 501746bc1c226a5e (now e9538fd482e419c2 after the one-clause correction in item 1), [Gaussian inequalities on graphs](../papers/gaussian-forests.pdf) at 5eec88302e9efc54, [moving domains](../papers/moving-domains.pdf) at c601c44764236e95, [low dimensions](../papers/low-dimensions.pdf) at 22a67c0c0a56b822. Notes reviewed: [two short proofs](heat-two-slices.md) and [reflection and Goel's input](goel-input-review.md).
+Papers reviewed: [heat](../papers/heat-trace-bound.pdf) at 501746bc1c226a5e (now e9538fd482e419c2 after the one-clause correction in item 1), [Gaussian inequalities on graphs](../papers/gaussian-graphs-and-forests.pdf) at 5eec88302e9efc54, [moving domains](../papers/moving-domains.pdf) at c601c44764236e95, [low dimensions](../papers/ball-heat-low-dimensions.pdf) at 22a67c0c0a56b822. Notes reviewed: [two short proofs](heat-two-slices.md) and [reflection and Goel's input](goel-input-review.md).
 
 ## Mathematical verdict
 

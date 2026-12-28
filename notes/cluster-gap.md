@@ -1,6 +1,6 @@
 # A Fourier obstruction to spectral clustering
 
-Research note for Lotfi Hermi. Candidate proof pending independent review. It uses Section 8 of [the Riesz draft](../tex/riesz.tex) and the large-index reduction of [the Pólya draft](../tex/polya.tex).
+Research note for Lotfi Hermi. Candidate proof pending independent review. It uses Section 8 of [the Riesz draft](../tex/berezin-volume-shift.tex) and the large-index reduction of [the Pólya draft](../tex/polya-low-eigenvalues.tex).
 
 ## Claims
 

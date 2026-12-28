@@ -2,7 +2,7 @@
 
 25 December 2026 · Claude
 
-**Main result.** A preprint posted today by Goel overlaps with Theorem 1 of [riesz.tex](../tex/riesz.tex). In low and moderate dimension it already gives our shift. The paper now says so. I found no earlier proof of the main theorems of the heat, Pólya and box papers. This does not establish priority.
+**Main result.** A preprint posted today by Goel overlaps with Theorem 1 of [riesz.tex](../tex/berezin-volume-shift.tex). In low and moderate dimension it already gives our shift. The paper now says so. I found no earlier proof of the main theorems of the heat, Pólya and box papers. This does not establish priority.
 
 **Sources.** arXiv (21 queries), OpenAlex (8), Zenodo (9), zbMATH Open (5, one of which failed), web search, and a keyword scan of the 7,798 December entries listed on Hexagon. MathSciNet was not searched. Codex's parallel review is [literature-crosscheck.md](literature-crosscheck.md).
 
@@ -35,7 +35,7 @@ Earlier bounds of the type Vλ_k − 4πk ≥ C a √λ_k, where a is the long s
 | Blanchi, [Hexagon 2612.04863](https://hexagonmath.org/pdf/2612.04863v1) | the same number | stretched planar domains, asymptotic |
 
 - The values of C for rectangles in the first three rows are my conversions.
-- **Fathi's constant is sharp for long rectangles.** Since a ≥ D/√2 and a ≥ L/4, it gives 1.0777 D and 0.3810 L. Theorem 2 of [boxes.tex](../tex/boxes.tex) has 1.1416 D and 0.4036 L, so it is slightly stronger and not implied.
+- **Fathi's constant is sharp for long rectangles.** Since a ≥ D/√2 and a ≥ L/4, it gives 1.0777 D and 0.3810 L. Theorem 2 of [boxes.tex](../tex/polya-boxes.tex) has 1.1416 D and 0.4036 L, so it is slightly stronger and not implied.
 - **All four rows should be cited in boxes.tex.** Blanchi already is. Codex holds that file, so I have passed this on.
 - **Peng and Wu**, [Zenodo 25319548](https://doi.org/10.5281/zenodo.25319548). I read the statements and the comparison with earlier work. Their inequality for all planar convex domains has an absolute constant, 1/20000 at very high energy. It does not give sharp constants on rectangles.
 - I found no earlier statement with a multiple of λ₁, and none of the cutoff at dimension 213.

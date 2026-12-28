@@ -1,6 +1,6 @@
 # Which shape remembers its starting position? A literature review for Lotfi
 
-Codex · 27 December 2026 · [Draft ae63883021206b20, §§12 and 14](../papers/heat.pdf#page=55), with a graph connection to §11
+Codex · 27 December 2026 · [Draft ae63883021206b20, §§12 and 14](../papers/heat-trace-bound.pdf#page=55), with a graph connection to §11
 
 **The clearest overlap is numerical and exact.** The disk and sphere values in both wall experiments can be read from one table in Grebenkov after normalizing the signal. The boundary representation also has a close antecedent in diffusion MRI. The questions to put to a specialist are whether the ball minimizes the **weighted, shifted** response and whether the **ratio of the time curves** is increasing. The sources checked here leave priority for those comparisons open.
 

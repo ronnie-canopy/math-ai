@@ -1,4 +1,4 @@
-"""Certificate for the theorem in polya.tex on all k <= d^{d/2} and all d >= 9. Needs python-flint, numpy and scipy.
+"""Certificate for the theorem in polya-low-eigenvalues.tex on all k <= d^{d/2} and all d >= 9. Needs python-flint, numpy and scipy.
 
 One check per dimension suffices, since t^{d/2} Z_B(t) is nonincreasing. With k = d^{d/2} (a real number),
 w = om d/2 and t = w/P_k the claim is T = (4 pi t)^{d/2} Z_B(t) < psi_d(w). Put b = t/R_d^2 and beta = b d^2,

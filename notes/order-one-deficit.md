@@ -2,7 +2,7 @@
 
 Research note for Lotfi Hermi. Conditional progress on the open order-one extension of [the ball limit](ball-limit.md). The argument uses only convexity, the order-two theorem and its heat averaging identity.
 
-Scale each domain to unit volume. Write $p=d/2$, $z=\pi e d^2/(2\tau)$, with fixed $\tau>0$, and use the normalized means of [Section 8](../tex/riesz.tex). Along any sequence of domains and dimensions tending to infinity suppose
+Scale each domain to unit volume. Write $p=d/2$, $z=\pi e d^2/(2\tau)$, with fixed $\tau>0$, and use the normalized means of [Section 8](../tex/berezin-volume-shift.tex). Along any sequence of domains and dimensions tending to infinity suppose
 $$\rho_1(z)/\Theta(\tau)\longrightarrow f>1.$$
 The ball itself has limiting ratio one. A necessary condition is
 $$\limsup\frac{\rho_2(z)}{\Theta(\tau)}\le f(1-\log f)<1. \tag{1}$$

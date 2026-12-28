@@ -1,6 +1,6 @@
 # Referee report on the weak field and the slow critical limit
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Paper 572525a735f797ad, [pp. 55–58](../papers/heat.pdf#page=55).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Paper 572525a735f797ad, [pp. 55–58](../papers/heat-trace-bound.pdf#page=55).
 
 ## Verdict
 

@@ -10,7 +10,7 @@ Normalize area to $\pi$ and write $M_k=k^{-1}\sum_{i\le k}\lambda_i$, $a_*=j_{0,
 * $M_k\ge 2k+a_*$ for $k\le21$ and $k\ge34$.
 * Any failure at $22\le k\le33$ requires $\operatorname{sd}(\lambda_1,\ldots,\lambda_k)<0.29 M_k$, using population standard deviation.
 
-For area $V$ multiply the bounds by $\pi/V$. In the [Riesz paper](../tex/riesz.tex) this gives $1.68\pi\le r_2\le \pi a_*/2$. A counterexample to the conjectured upper endpoint would be particularly interesting.
+For area $V$ multiply the bounds by $\pi/V$. In the [Riesz paper](../tex/berezin-volume-shift.tex) this gives $1.68\pi\le r_2\le \pi a_*/2$. A counterexample to the conjectured upper endpoint would be particularly interesting.
 
 ## A heat trace estimate retaining the tail
 

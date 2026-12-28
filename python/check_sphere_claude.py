@@ -1,4 +1,4 @@
-"""Separate floating check of the explicit part of Section 8 of polya.tex. Needs numpy, scipy.
+"""Separate floating check of the explicit part of Section 8 of polya-low-eigenvalues.tex. Needs numpy, scipy.
 1. Phi_d(b) <= Phi(b) + eps_p(b) with Phi_d computed directly from its definition.
 2. The sphere and Gaussian averages of the overlap: |f(t) - exp(-t^2/2)| <= sqrt(2/((d-1)(d+2))).
 3. The norm bound N_+ and the lower value r_-, from scratch by quadrature."""

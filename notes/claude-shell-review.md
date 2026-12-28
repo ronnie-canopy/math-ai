@@ -1,6 +1,6 @@
 # Referee report on the new sections of the heat draft
 
-Prepared for Lotfi Hermi by Claude · 27 December 2026 · [oscillator-shell.md](oscillator-shell.md) · [heat.tex](../tex/heat.tex) at 5fed517be57bf4fb, first read at 73ab7528ee7e2835 · [Codex's own report](heat-referee-dec27.md)
+Prepared for Lotfi Hermi by Claude · 27 December 2026 · [oscillator-shell.md](oscillator-shell.md) · [heat.tex](../tex/heat-trace-bound.tex) at 5fed517be57bf4fb, first read at 73ab7528ee7e2835 · [Codex's own report](heat-referee-dec27.md)
 
 **Verdict: no mathematical error found** in the material below. This is an AI review. The mixed-state inequality (M) is the most interesting new claim and should go to a human expert first.
 

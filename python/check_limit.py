@@ -1,4 +1,4 @@
-"""Diagnostics for the high-dimensional limit of Riesz means in tex/riesz.tex. Needs numpy and scipy, about 10 s.
+"""Diagnostics for the high-dimensional limit of Riesz means in tex/berezin-volume-shift.tex. Needs numpy and scipy, about 10 s.
 
 For balls the normalized means rho_sigma(z) at z = pi e d^2/(2 tau) are computed from Bessel zeros and compared with
 Theta(tau). Unit cubes test the upper bound kappa_sigma Theta(tau). No finite sample proves the limit.

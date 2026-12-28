@@ -1,6 +1,6 @@
 # Codex partial referee report on aligning centers
 
-27 December 2026 · [Heat draft, pp. 21–25](../papers/heat.pdf#page=21) · 2b70b81e4dda05df
+27 December 2026 · [Heat draft, pp. 21–25](../papers/heat-trace-bound.pdf#page=21) · 2b70b81e4dda05df
 
 ## Verdict on the handoff
 

@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi. Candidate results pending independent review. Priority open.
 
-The [heat draft](../tex/heat.tex) solves one moving example exactly, a harmonic trap whose center moves. This note asks the same question for any trap and any moving domain. The tools are the trace Hölder inequality, a change of frame and log-concavity. For small shakes the cost is governed by the gap between eigenvalues.
+The [heat draft](../tex/heat-trace-bound.tex) solves one moving example exactly, a harmonic trap whose center moves. This note asks the same question for any trap and any moving domain. The tools are the trace Hölder inequality, a change of frame and log-concavity. For small shakes the cost is governed by the gap between eigenvalues.
 
 ## Setting
 
@@ -105,7 +105,7 @@ For shakes larger than the domain see [Large shakes and the taut string](large-s
 
 Let the parameter that moves be the position $R_s$ of a heavy nucleus, itself a random path with positive weight, and let $H_{\rm el}(R)$ be the electronic Hamiltonian. Then (1) inside the average over nuclear paths gives
 $$Z\le\operatorname{Tr}\exp\bigl(-t(K_{\rm nuc}+F)\bigr),\qquad F(R)=-\tfrac1t\log\operatorname{Tr}e^{-tH_{\rm el}(R)} .$$
-Moving the nuclei on the electronic free energy surface always underestimates the free energy. This is not new. From its abstract, it appears to be the content of [Golden, Adiabatic lower bounds for the Helmholtz function (1974)](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.9.530). I have not read the full paper. At zero temperature it is the bound of Brattsev and Epstein, see [this recent account](https://arxiv.org/abs/2608.08668). The short proof is included because it shows that (1) and this fact are the same inequality.
+Moving the nuclei on the electronic free energy surface always underestimates the free energy. This is not new. It is the main bound of [Golden, Adiabatic lower bounds for the Helmholtz function (1974)](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.9.530). The full paper was read on 27 December 2026. Section II derives it from the Golden–Thompson inequality in (2.9) and (2.10). At zero temperature it is the bound of Brattsev and Epstein, see [this recent account](https://arxiv.org/abs/2608.08668). The short proof is included because it shows that (1) and this fact are the same inequality.
 
 ## Open question
 

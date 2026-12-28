@@ -1,4 +1,4 @@
-"""Ball arithmetic check of the sharp uniform shift (pi e/6) d V^(-2/d), last section of riesz.tex. Needs python-flint, scipy.
+"""Ball arithmetic check of the sharp uniform shift (pi e/6) d V^(-2/d), last section of berezin-volume-shift.tex. Needs python-flint, scipy.
 
 Put V = 1, p = d/2, n = p+1, m = p+2, beta = pi e/6, S(z) = R_1(z)/(L_1 z^n). Claim: S(z) <= (1 - beta d/z)^n for z > lambda_1.
   High: S(z) <= 1 - d/sqrt((d+1)^2 + 48 z R^2/(d+2)), R the radius of the unit-volume ball      (Goel, Theorem 1.1, d >= 2)
@@ -8,7 +8,7 @@ Three bounds for T, with tau = t/R^2, y = pi e t, nu = l+p-1, alpha_k the zeros 
   D: the sum over l, k with j_(nu,k) >= nu + alpha_k (nu/2)^(1/3) (Qu-Wong, nu > 0) and
      j_(nu,k)^2 >= nu^2 + pi^2 (k-1/4)^2 (McCann, nu >= 0). Used for d < SUM. For d <= 12 the first zeros are
      enclosed by sign changes instead.
-  E: the closed form in Lemma "explicit" of riesz.tex, with 1.3 for w >= 1.9 and with the constant C of the paragraph
+  E: the closed form in Lemma "explicit" of berezin-volume-shift.tex, with 1.3 for w >= 1.9 and with the constant C of the paragraph
      after the lemma for 3/(2c) <= w < 1.9, c the certified lower bound of alpha_1. Used for d >= SUM.
 For fixed t both right sides increase with z, and so does (1 - beta d/z)^n. On [z0, z1] it suffices to compare the bound at
 z1 with the target at z0. Beyond the last cell z D(z) >= beta d n finishes by Bernoulli's inequality.
@@ -263,7 +263,7 @@ def airy_sum():
 
 
 def large():
-    """The arithmetic of the argument for d >= 1000 in riesz.tex, with u = pi e d t."""
+    """The arithmetic of the argument for d >= 1000 in berezin-volume-shift.tex, with u = pi e d t."""
     f = lambda a, b=1: arb(fmpq(a, b))
     al = arb(airy()[0])
     d = f(1000)

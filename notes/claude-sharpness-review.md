@@ -1,6 +1,6 @@
 # Review of the power step, the sharpness proof and the Geisinger–Weidl range
 
-Prepared for Lotfi Hermi by Claude · 27 December 2026 · [heat.tex](../tex/heat.tex) at 6e27f3a0bce97fb1, Theorem 1 only
+Prepared for Lotfi Hermi by Claude · 27 December 2026 · [heat.tex](../tex/heat-trace-bound.tex) at 6e27f3a0bce97fb1, Theorem 1 only
 
 **Verdict: no error found** in the proof of Theorem 1, given Luttinger's inequality for arbitrary open sets of finite volume. This is an AI review. Priority is a separate question and stays open.
 

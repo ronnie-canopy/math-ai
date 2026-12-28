@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi. Candidate results pending independent review. Priority open.
 
-The direct proof in [Section 3 of the heat draft](../tex/heat.tex) contains more than the heat bound. Written for a general potential it is a family of trace inequalities with one parameter β. The family joins Golden–Thompson, the Harrell–Hermi problem and the logarithmic Sobolev inequality. The parameter also has a meaning in graph theory. It is the mean number of trees in a random forest.
+The direct proof in [Section 3 of the heat draft](../tex/heat-trace-bound.tex) contains more than the heat bound. Written for a general potential it is a family of trace inequalities with one parameter β. The family joins Golden–Thompson, the Harrell–Hermi problem and the logarithmic Sobolev inequality. The parameter also has a meaning in graph theory. It is the mean number of trees in a random forest.
 
 ## The inequality
 

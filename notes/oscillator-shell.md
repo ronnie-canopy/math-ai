@@ -4,7 +4,7 @@ Codex · 27 December 2026 · Research note prepared for Lotfi Hermi. Candidate a
 
 ## A two-sided estimate at finite dimension
 
-Keep the unit-volume ball of radius $R=R_D$ and the time $s>0$ from [the heat draft](../tex/heat.tex). Put $K=-\Delta+\omega^2|x|^2$ on the whole space, $u=s\omega$, $Q=(2\sinh u)^{-D}$. Let $\mu$ be the centered Gaussian with coordinate variance $1/(2\omega\tanh u)$. For any real smooth cutoff $\chi$ compactly supported in the ball with $|\chi|\le1$ and $A=\int\chi^2d\mu>0$, set
+Keep the unit-volume ball of radius $R=R_D$ and the time $s>0$ from [the heat draft](../tex/heat-trace-bound.tex). Put $K=-\Delta+\omega^2|x|^2$ on the whole space, $u=s\omega$, $Q=(2\sinh u)^{-D}$. Let $\mu$ be the centered Gaussian with coordinate variance $1/(2\omega\tanh u)$. For any real smooth cutoff $\chi$ compactly supported in the ball with $|\chi|\le1$ and $A=\int\chi^2d\mu>0$, set
 $$
 L=\frac{\int (|\nabla\chi|^2+\omega^2(R^2-|x|^2)\chi^2)\,d\mu}{A}.
 $$
@@ -49,7 +49,7 @@ where $\alpha_1$ is the half-line Dirichlet ground energy of $-\partial_z^2+z$. 
 ## Recovering the counting limit by thermal concentration
 
 Write $P(s)=\log H(s)$. Differentiating at the minimizing frequency gives
-$-P'(s)=u^2/(2\pi e s^2)=2\pi e(a+1/2)^2=:E$ with $a=(e^{2u}-1)^{-1}$. Direct substitution gives $P(s)+sE=h(a)$ in the notation of [the Pólya draft](../tex/polya.tex).
+$-P'(s)=u^2/(2\pi e s^2)=2\pi e(a+1/2)^2=:E$ with $a=(e^{2u}-1)^{-1}$. Direct substitution gives $P(s)+sE=h(a)$ in the notation of [the Pólya draft](../tex/polya-low-eigenvalues.tex).
 
 Choose a ball eigenvalue with probability $e^{-s\lambda_j}/Z_{B_D}(s)$. For $0<q<s$, the probability of $\lambda_j/D\ge E+\epsilon$ is at most
 $$
@@ -63,7 +63,7 @@ The concentration argument also works for any sequence of unit-volume domains at
 
 Take units $\hbar^2/(2m)=k_B=1$. The trace is the one-particle partition function. The product trick introduces independent distinguishable copies. The geometric distribution $(1-e^{-2u})e^{-2un}$ on oscillator levels has mean $a$ and entropy $h(a)$. This explains the same function in the angular counting proof. The count concerns the number of states available below an energy, while the heat trace weights those states by temperature.
 
-For a spinless ideal Fermi gas the ground energy at fixed particle count $k$ is $\sum_{i\le k}\lambda_i$. At chemical potential $\mu$ the negative grand potential at zero temperature is $R_1(\mu)$. See [these statistical mechanics notes](https://cm.sissa.it/sites/default/files/2024-01/LNotes_SM.pdf#page=122). The [Riesz draft](../tex/riesz.tex) therefore yields an immediate positive-temperature bound too. If $R_1(z)\le VL_1(z-\delta)_+^{p+1}$, then for $T>0$
+For a spinless ideal Fermi gas the ground energy at fixed particle count $k$ is $\sum_{i\le k}\lambda_i$. At chemical potential $\mu$ the negative grand potential at zero temperature is $R_1(\mu)$. See [these statistical mechanics notes](https://cm.sissa.it/sites/default/files/2024-01/LNotes_SM.pdf#page=122). The [Riesz draft](../tex/berezin-volume-shift.tex) therefore yields an immediate positive-temperature bound too. If $R_1(z)\le VL_1(z-\delta)_+^{p+1}$, then for $T>0$
 $$
 T\sum_j\log(1+e^{(\mu-\lambda_j)/T})
 \le VL_1\int_\delta^\infty

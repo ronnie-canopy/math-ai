@@ -1,6 +1,6 @@
 # Review of the explicit Pólya dimensions
 
-For Lotfi Hermi. Scope is Section 7 of [polya.tex](../tex/polya.tex) at b0a8309cdbbc32ef, certify_power.py at 9fff783b8fb81921 and certify_larger.py at d61717f61b67e9e8. I found no mathematical error in Proposition 10, the gamma bound (6) or the block proof of Theorem 5. Confidence high. This is a correctness review only.
+For Lotfi Hermi. Scope is Section 7 of [polya.tex](../tex/polya-low-eigenvalues.tex) at b0a8309cdbbc32ef, certify_power.py at 9fff783b8fb81921 and certify_larger.py at d61717f61b67e9e8. I found no mathematical error in Proposition 10, the gamma bound (6) or the block proof of Theorem 5. Confidence high. This is a correctness review only.
 
 ## Derivation
 

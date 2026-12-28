@@ -2,6 +2,7 @@
 
 Claim: for every dimension 2 <= d <= 633 and every t > 0 their bound (42) lies below the
 Harrell-Hermi expression (6) at volume one. For d = 634 a time is certified where it does not.
+Equation numbers follow the arXiv version. In the journal (42) is (4.7) and (6) is (1.6).
 Assumes their Corollary 9. The analytic steps are in notes/lean-heat.md.
 
 python certify_gw.py            all dimensions, in parallel

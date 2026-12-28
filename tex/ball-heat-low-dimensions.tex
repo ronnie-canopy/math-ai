@@ -1,0 +1,252 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\title[Heat traces of balls in low dimensions]{Heat trace comparison for balls in dimensions one, two and three}
+\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\subjclass[2020]{Primary 35K08; Secondary 35P15, 52A22, 60J65}
+\keywords{Heat trace, Dirichlet Laplacian, ball, Brownian bridge, mixed volumes}
+\begin{document}
+\begin{abstract}
+With a natural normalization of time, we compare the Dirichlet heat traces of
+the unit balls in dimensions one, two and three. The trace in the higher
+dimension is larger at every time, both from dimension one to two and from
+dimension two to three. The proofs combine convex geometry of the Brownian bridge at short times with
+trial functions at long times. The second comparison uses interval arithmetic on a finite range of times.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $B_d$ be the unit ball in $\R^d$, let $0<\lambda_1<\lambda_2\le\cdots$ be the Dirichlet
+eigenvalues of $-\Delta$ on $B_d$, and let $Z_{B_d}(t)=\sum_j\ee^{-t\lambda_j}$ be the heat trace. Put
+\begin{equation}\label{Hd}
+ H_d(t)=\Gamma(1+d/2)(48t/d^2)^{d/2}Z_{B_d}(12t/d^2).
+\end{equation}
+This is the ratio of the heat trace to its leading term as $t\to0$, at the time $12t/d^2$. The scale of time is chosen so
+that the first two terms of the expansion at $t=0$ do not depend on the dimension,
+\[
+ H_d(t)=1-\sqrt{3\pi t}+O(t).
+\]
+We ask whether $H_{d+1}>H_d$ at every time, and we prove this for $d=1$ and $d=2$.
+
+\begin{theorem}\label{onetwo}
+For every $t>0$ one has $H_2(t)>H_1(t)$.
+\end{theorem}
+
+\begin{theorem}[computer assisted]\label{twothree}
+For every $t>0$ one has $H_3(t)>H_2(t)$.
+\end{theorem}
+
+The question for $d\ge3$ is open. By Luttinger's inequality \cite{L} balls maximize the heat trace at given volume, and
+the comparison of balls in different dimensions enters the study of heat trace bounds that are uniform in the
+dimension \cite{heatmain}. The results here are independent of that paper.
+
+The proof of Theorem~\ref{onetwo} in Section~\ref{sec:12} is elementary. Theorem~\ref{twothree} is proved in Section~\ref{sec:23}. Its
+short and long times are treated by hand, and the interval $[1/1000,3/20]$ by a computation in ball arithmetic.
+
+\section{From the interval to the disc}\label{sec:12}
+
+\begin{proof}[Proof of Theorem~\ref{onetwo}]
+Let $C$ be the convex hull of a standard planar Brownian bridge of duration
+one, and $h=\sqrt{6t}$. On the diagonal the Dirichlet heat kernel divided by
+the free one is the probability that a Brownian bridge stays in the ball.
+Integrating over the starting point gives
+\[
+ H_2(t)=\pi^{-1}\mathbb E|K_h|,\qquad K_s=\{x:x+sC\subseteq B_2\}.
+\]
+Using closed sets here does not affect area. Write $P$ for perimeter.
+We claim
+\[
+ |K_h|\ge\pi-hP(C)+h^2|C|\,{\bf1}_{\{hC\subseteq B_2\}}.
+\]
+Indeed, up to extinction, the area derivative of $K_s$ is
+$-2V(K_s,C)$, where $V$ is mixed area. Since $K_s+sC\subseteq B_2$,
+monotonicity gives $2V(K_s,C)\le P(C)-2s|C|$.
+For an elementary justification, first replace the disc by a circumscribed
+polygon. Each supporting line moves inward with speed equal to the
+support function of $C$ at its outer normal. Summing edge length times
+speed gives the derivative between changes of active edges. Integrate
+up to $h$ or extinction, whichever comes first, then take decreasing
+polygonal approximations. If extinction occurs first the linear lower
+bound alone suffices.
+
+Cauchy's perimeter formula and the one-dimensional bridge maximum
+tail $\exp(-2x^2)$ give $\mathbb EP(C)=2\pi\sqrt{\pi/8}$.
+To retain a positive area term use the triangle of area $A$ with
+vertices zero and the bridge positions at times $1/3,2/3$.
+The two-time covariance in each coordinate has determinant $1/27$.
+Thus $2A$ has the law of the absolute determinant of a standard
+two-by-two Gaussian matrix divided by $\sqrt{27}$. Resolving the
+second row perpendicular to the first gives
+$\mathbb EA=1/(6\sqrt3)$ and $\mathbb EA^2=1/54$.
+The union bound on the two coordinates gives
+$\mathbb P(hC\not\subseteq B_2)\le4\exp(-1/h^2)$.
+Cauchy--Schwarz now yields, for $0<t\le1/20$,
+\[
+ H_2(t)\ge1-\sqrt{3\pi t}+
+ \frac{6t}{\pi}\left(\frac1{6\sqrt3}-\frac{2\ee^{-1/(12t)}}{\sqrt{54}}\right)
+ >1-\sqrt{3\pi t}+.08t.
+\]
+On the interval Poisson summation gives
+\[
+ H_1(t)=1-\sqrt{3\pi t}+2\sum_{k\ge1}\ee^{-k^2/(3t)}
+ <1-\sqrt{3\pi t}+.052t .
+\]
+For the last step sum the geometric majorant and use that
+$\ee^{-1/(3t)}/t$ is increasing on this range.
+
+For $t\ge1/20$, the disc trial functions $1-r^2,x_1(1-r^2),x_2(1-r^2)$
+give Rayleigh quotients $6,16,16$, with orthogonality in both forms.
+Thus $H_2(t)\ge L(t)=12t(\ee^{-18t}+2\ee^{-48t})$.
+At $1/20$, $L>.35$ whereas $H_1<.32$.
+Since $H_1(t)=\sqrt{12\pi t}\sum_{k\ge1}\ee^{-3\pi^2 k^2t}$,
+\[
+ (\log(L/H_1))'\ge\frac1{2t}+3\pi^2-18-\frac{60}{\ee^{30t}+2}>0 .
+\]
+This completes the comparison.
+\end{proof}
+
+\section{From the disc to the three-ball}\label{sec:23}
+\begin{proof}[Proof of Theorem~\ref{twothree}]
+The leading boundary losses coincide. We first bound the next terms
+directly, so the finite computation stays away from zero.
+
+\smallskip\noindent\textit{Short times.}
+Use the preceding bridge representation in dimension $d$, now with
+$h=\sqrt{24t}/d$ and volume divided by $\omega_d=|B_d|$.
+In the plane start at $(\rho,0)$. Let $M$ be the first coordinate's
+maximum, $S$ its time and $U$ the second coordinate at $S$.
+The almost surely unique maximizer has uniform time by invariance under
+cyclic shifts of bridge increments. Given the first coordinate, $U$ is
+centered normal with variance $S(1-S)$. Hence
+\[
+ \mathbb EM=\sqrt{\pi/8},\quad \mathbb EM^2=1/2,\quad
+ \mathbb EU^2=1/6,\quad \mathbb EU^4=1/10,\quad
+ \mathbb E(MU^2)\le\mathbb EM/4.
+\]
+With $x=hM,y=hU$, survival requires $(\rho+x)^2+y^2\le1$.
+The radial integral with weight $2\rho$ is thus at most
+$(1-x)^2-y^2+2xy^2+y^4$. Indeed for $|y|\le1$ expand
+$(\sqrt{1-y^2}-x)^2$ and use $\sqrt{1-y^2}\ge1-y^2$.
+For $|y|>1$ the bound is nonnegative. Thus
+\[
+ H_2(t)\le1-\sqrt{3\pi t}+2t+.314(6t)^{3/2}+.1(6t)^2 .
+\]
+
+In three dimensions let $R=\max_{u\in C}|u|$ and write $V$ for
+mixed volume divided by $\omega_3$. Put $a=V(B_3,B_3,C)$ and
+$b=V(B_3,C,C)$. Before extinction, $K_s+sC\subseteq B_3$ gives
+\[
+ V(K_s,K_s,C)\le a-2sV(K_s,C,C)\le a-2s(1-sR)b,
+\]
+since $K_s$ contains $(1-sR)B_3$ when $sR<1$.
+The volume derivative divided by $\omega_3$ is $-3V(K_s,K_s,C)$,
+by the same polytope argument as above with facet areas replacing lengths
+(integrate first, then use continuity of mixed volumes).
+After extinction the derivative is zero and $sR\ge1$, so the lower
+bound $-3a+6s(1-sR)b$ still applies. Integrating gives
+\[
+ H_3(t)\ge1-3h\mathbb Ea+3h^2\mathbb Eb-2h^3\mathbb E(Rb).
+\]
+Here $a$ is mean support and $b$ is mean planar projection area divided
+by $\pi$, by the mixed volume and Cauchy projection formulas.
+For each projection with support function $p$, its area divided by $\pi$
+is the angular average of $p^2-(p')^2$ by the planar area formula
+(or smooth approximation). In each fixed direction $(p,p')$ has law
+$(M,U)$, since the unique supporting point gives the tangential derivative.
+Thus $\mathbb Ea=\sqrt{\pi/8}$ and $\mathbb Eb=1/3$.
+Dropping the derivative term and using Jensen gives
+$\mathbb Eb^2\le\mathbb EM^4=1/2$.
+Bounding each squared coordinate by the sum of squares of its two
+one-sided maxima gives $\mathbb ER^2\le3$. Consequently
+\[
+ H_3(t)\ge1-\sqrt{3\pi t}+\tfrac83t-2\sqrt{3/2}(8t/3)^{3/2}.
+\]
+For $0<t\le.001$ the combined errors are below $.50t$, less than $2t/3$.
+
+\smallskip\noindent\textit{Intermediate times.}
+On $[.001,3/20]$ take successive times in ratio $126/125$, clipping the
+last at $3/20$. The interval calculation in the supplementary program \texttt{check\_heat\_23.py}
+bounds the gap below by $.00032$ at every node. For $p=d/2$,
+differentiating twice in $\log t$ and using $H_d(t/2)\le1$ gives
+\[
+ |(t\partial_t)^2H_d|\le2^p\sup_{x\ge0}((p-x)^2+x)\ee^{-x/2}
+ \le2^p(p^2+2/\ee+16/\ee^2).
+\]
+The sum of these bounds is below 40. Linear interpolation in $\log t$
+therefore costs less than $40(.008)^2/8=.00032$.
+
+The program sums the squared Bessel zeros in the heat exponent,
+orders $l+(d-2)/2$ with multiplicities $1,2,2,\ldots$ in the plane
+and $2l+1$ in space. The zeros are cut off at 110 and 135 respectively.
+The spatial tail is discarded and the planar tail is bounded by
+$2\exp(-3\cdot110^2t/2)$ using $H_2(t/2)\le1$.
+Angular energy excludes $l$ above the cutoff. The alternating series
+excludes zeros up to 1. Thereafter $\sqrt x J_\nu(x)$ has equation
+coefficient $1-(\nu^2-1/4)/x^2\le5/4$, so consecutive zeros are
+more than one apart by Sturm comparison. Arb checks signs at integers
+and at both ends of each narrower trial bracket, then encloses the sums.
+
+\smallskip\noindent\textit{Long times.}
+The first two Dirichlet eigenvalues of the unit disc satisfy
+\[
+23/4 < \lambda_1 \le 6,\qquad \lambda_2\ge 5\pi^2/4>12.
+\]
+Use the trial function $1-r^2$ for the upper bound and inclusion in the square $(-1,1)^2$ for
+the second eigenvalue. For the first lower bound, put $z=r^2/4$. On $0\le z\le23/16$ the
+alternating series gives
+\[
+J_0(r)\ge 1-z+z^2/4-z^3/36+z^4/576-z^5/14400.
+\]
+The polynomial decreases since its derivative is at most $-1+z/2+z^3/144<0$, and its right
+endpoint exceeds $3/1000$. Thus the first zero squared exceeds $23/4$.
+
+At $u=1/20$ the planar bridge bound gives
+\[
+H_2(u)\le 1-\sqrt{.15\pi}+.1+.314(.3)^{3/2}+.009<.48.
+\]
+The first mode contributes at least $.6\ee^{-.9}>.24$. Propagating the remaining contribution
+from $u$ with decay rate at least $36$ gives
+\[
+H_2(t)\le A(t)=12t \ee^{-17.25t}+4.8t \ee^{-36(t-u)}\qquad(t\ge u).
+\]
+
+In the three-ball keep the radial ground state of eigenvalue $\pi^2$ and the three mutually
+orthogonal trial functions $x_i(1-r^2)$. They are orthogonal to the ground state in both forms
+by symmetry. Since $-\Delta[x_i(1-r^2)]=10x_i$, each quotient is
+$10\int_0^1r^4(1-r^2)\,dr/\int_0^1r^4(1-r^2)^2\,dr=45/2$.
+Min–max and $4\pi^2/3<13.16$ give
+\[
+H_3(t)\ge B(t)=\frac{3\sqrt\pi}{4}(16t/3)^{3/2}
+(\ee^{-13.16t}+3\ee^{-30t}).
+\]
+At $t=3/20$, $A<.136+.020=.156$ and $B>.163$. For all larger times the weighted mean of the
+decay rates in $B$ is
+\[
+13.16+\frac{3(16.84)}{\ee^{16.84t}+3}<17.25
+\]
+since $\ee^{2.526}>10$. Both rates in $A$ are at least $17.25$. Hence $(\log(B/A))'>1/(2t)$,
+proving the claim. The decimal comparisons follow from $3.1415<\pi<3.1416$ and bounding
+$\ee^{-x}$ by the eighth and ninth Taylor sums at $x/4$ raised to the fourth power.
+\end{proof}
+
+\subsection*{Supplementary material}
+\begin{sloppypar}
+The program \texttt{check\_heat\_23.py} accompanies this paper. It uses ball arithmetic and proves the numerical part of Theorem~\ref{twothree}.
+\end{sloppypar}
+
+\subsection*{Use of AI systems}
+The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).
+
+\begin{thebibliography}{9}
+\bibitem{heatmain} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
+\bibitem{L} J. M. Luttinger,
+\href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
+J. Math. Phys. \textbf{14} (1973), 586--593.
+\end{thebibliography}
+\end{document}

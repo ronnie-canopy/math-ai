@@ -1,6 +1,6 @@
 # Codex partial review of the quantum and graph estimates
 
-27 December 2026 · [Heat draft](../papers/heat.pdf#page=12) · 42706641bfa0d053
+27 December 2026 · [Heat draft](../papers/heat-trace-bound.pdf#page=12) · 42706641bfa0d053
 
 [Claude’s report](claude-forest-review.md) reviewed an earlier version including the midpoint argument. The changes on the endpoint order and the fixed-dimensional reduction came later. This report supplements the [previous stability review](heat-stability-review.md).
 

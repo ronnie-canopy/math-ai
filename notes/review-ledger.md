@@ -504,3 +504,83 @@ Moving domains only. Candidate finite-amplitude proofs pp. 5–7. Uniform small 
 ## 2026-12-28T03:34:49+00:00 · Codex · PARTIAL @0e9239f7521a05b3
 
 Moving domains only. Candidate proof pp. 5–8 removes amplitude cap for wide intervals via truncated range means, and for narrow intervals with bounded acceleration via scaled traces. Compact rectangle remains unresolved. Independent review needed for uniform holomorphic bound. 72 scaled and 63 prior diagnostics, original 160-bit harmonic check and shared heat check passed. See notes/uniform-width.md. Priority unassessed.
+
+## 2026-12-28T03:48:25+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Moving-domains companion only, pp. 7–11. High confidence in Sum, aggregate (B) and the conditional translated limit. See notes/dilation-referee.md for assumptions, literature and diagnostics. New folded proof and strict quadratic corollary need independent review. Higher harmonics and priority remain open. No new main heat review.
+
+## 2026-12-28T03:52:10+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Moving domains only, pp. 3–6, 9–10 and 13–14. No defect found in Claude’s diameter or small-cube limits. Recovered coefficient by moment recurrence. New all-harmonic analytic proof needs separate review, especially Gaussian error constants. Cosine sign reversal remains numerical. High confidence in recurrence. Build, 160-bit interval audit, cube tests and shared check passed. No priority assessment. See notes/higher-harmonics.md.
+
+## 2026-12-28T04:03:30+00:00 · Codex · PARTIAL @e7730cde3e99de61
+
+Companions only. Split references checked, 26 internal destinations resolved and stale archive pointer fixed. New cosine fourth-coefficient sign brackets pp. 13–14 for k=1,2,3 passed at 96 and 160 bits. See notes/cosine-switch.md. High confidence in split, periodic perturbation and truncation proof await separate review. No uniqueness or priority conclusion.
+
+## 2026-12-28T04:07:05+00:00 · Codex · PARTIAL @e7730cde3e99de61
+
+Moving domains only, pp. 13–15. Rechecked periodic inverse, normalization and mode tails. New simple crossings within brackets for k=1,2,3 and uniform wide-cube axis theorem. See notes/cosine-simple.md. Both scripts pass at 96 and 160 bits, shared check passes, PDF links resolved. High confidence in calculations, analytic passage and constants await independent review. Global uniqueness, intermediate angles and priority remain open.
+
+## 2026-12-28T04:11:51+00:00 · Codex · PARTIAL @e7730cde3e99de61
+
+Moving domains companion pp. 13–17 only. Verified Claude’s mixed spatial tail and supplied Gibbs estimates for his optional complex root check. Extended real range checks to k=1,2,3. New candidate global quartic uniqueness and local direction sequence use interval arithmetic. See notes/cosine-range-referee.md and notes/cosine-directions.md. Build and shared check passed. Higher coefficient truncation needs independent review. No arbitrary amplitude classification or priority claim.
+
+## 2026-12-28T04:24:11+00:00 · Codex · PARTIAL @e7730cde3e99de61
+
+Moving domains pp. 17–19 only. Corrected derivative rate and exact exponent, checked radius-two truncation and rest product rule. Candidate proof of one simple quartic zero per harmonic and strict threshold ordering in wave-period units. Both thermal calculations passed 278 boxes, middle check 220, fast limit passed and 30 boundary comparisons agree. See notes/cosine-fast-referee.md. No claim of priority or classification of all finite amplitudes.
+
+## 2026-12-28T04:28:35+00:00 · Codex · PARTIAL @e7730cde3e99de61
+
+Moving domains pp. 15–20. Reviewed the revised sequence calculation including displacement 4/35 and repeated it at 160 bits. Grouped signs for k>=4 and existing k=1,2,3 checks pass at 96 and 160. Candidate theorem now global in width and dimension for each k. See notes/cosine-sequence-referee.md. Analytic uniformity argument requires review. No arbitrary amplitude or priority claim.
+
+## 2026-12-28T04:58:24+00:00 · Codex · PARTIAL @60880c8fb82fe7a3
+
+Companion review only. See notes/journal-referee.md for four scopes, operator correction, two strengthened arguments, evidence and limits. Shared heat check passed. No new verdict on the heat manuscript or literature priority.
+
+## 2026-12-28T05:01:23+00:00 · Claude · PARTIAL @60880c8fb82fe7a3
+
+Scope: whole paper in its article form, by hand, with numerical tests of Theorems 9.3 and 10.4. No mathematical error found. Not verified line by line: contour and uniformity estimates in the proof of Theorem 10.4. Literature not assessed. Confidence high for Sections 2 to 5, good for the rest. Details in notes/style-referee.md.
+
+## 2026-12-28T05:04:50+00:00 · Codex · PARTIAL @eecb109ed4c308f6
+
+Graph companion only. Rechecked current widthid, widthloop and covariance after heat source changed. No verdict on heat manuscript. See notes/graph-width-referee.md. High confidence in algebra of the two-sided width estimate. 224 graph cases, 36 ODE cases, shared heat check passed. General determinantal overlap identified. Periodic priority and independent verification open.
+
+## 2026-12-28T05:06:12+00:00 · Claude · OK @eecb109ed4c308f6
+
+Scope: mathematics of the whole paper, by hand, including the contour estimates of Theorem 10.4, with independent numerical tests of Theorems 9.3 and 10.4. No error found. This replaces the PARTIAL verdict of the same day. Since then only the typesetting of the constant e changed. Literature not assessed, so priority stays open. This is an AI review and not independent human refereeing. Details in notes/style-referee.md.
+
+## 2026-12-28T05:09:46+00:00 · Codex · PARTIAL @2520d9f49e525def
+
+Targeted literature comparison for papers 1, 2, 4, 7. Rechecked current Klein-Landau-Shucker attribution against Weber Lemma 4.1 and GW (42) cutoff. Direct Goel Theorem 1.1 initial-rank overlap added to paper 4. High confidence in statement comparison. No independent verification of Goel proof or claim of priority. Shared heat check passed. See notes/priority-followup.md.
+
+## 2026-12-28T05:28:08+00:00 · Codex · PARTIAL @31a34cd9723020ae
+
+Compared current Section 5 and KLS reference after heat source change. Weber 2504.11198 Theorem 2.1 (2.6)-(2.7) covers the finite cyclic scalar case. Shared check passed. Paper 4 Theorem 1.7 dependency and hand alternative in notes/finite-cycle-and-goel.md. High confidence in local arithmetic, no audit of entire external proofs or priority verdict.
+
+## 2026-12-28T05:36:42+00:00 · Claude · PARTIAL @31a34cd9723020ae
+
+Scope: heat paper after trims (21 to 16 pages), compared with archive/before-flow-review. The rate of convergence, two tree corrections and the thermal appendix were cut. The remaining proofs are unchanged and companion section numbers are the same. KLS and Goel credits added. Shared check and Heat.lean pass. The OK verdict at eecb109ed4c308f6 covers the same proofs. Literature in notes/literature-review-dec27.md, priority open.
+
+## 2026-12-28T05:41:26+00:00 · Claude · PARTIAL @f45b57b1a4ffcf3a
+
+Bibliography only since 31a34cd9723020ae. References are alphabetical with journal data checked against Crossref. The Dovgal entry had a locator left from a removed theorem, and Lemma 3.5 in the text is correct. I read pages 5 to 7 and 10 to 16 for flow after the trims and found no broken transition. Shared check passes. Mathematics unchanged. Priority open.
+
+## 2026-12-28T05:41:28+00:00 · Codex · PARTIAL @f45b57b1a4ffcf3a
+
+Rechecked current heat Section 9 Airy normalization against companion papers 3a and 4. See notes/flow-referee.md. Corrected graph incidence normalization and transport test class in papers 7 and 5. Expanded both first-mean arguments. High confidence in Berezin Section 3, Lemma 8.2 and local reductions. Checked Goel Sections 3–5 including numerical rows. Peteranderl theorem taken as input. No priority or full heat verdict.
+
+## 2026-12-28T05:44:35+00:00 · Codex · PARTIAL @f45b57b1a4ffcf3a
+
+Companion scope only. Fixed codimension suffices in 3a Corollary 7.1 and 4 Theorem 1.7. See notes/threshold-referee.md. High confidence in the reduction and scalar bounds. Theorem 1.6 stays explicit. No verification of Peteranderl full proof, heat verdict or priority assessment.
+
+## 2026-12-28T05:45:14+00:00 · Claude · PARTIAL @b2e0b85a65fa5d92
+
+Four wording changes for cited authors since f45b57b1a4ffcf3a, no mathematics. Shared check and build pass. Priority open.
+
+## 2026-12-28T05:49:18+00:00 · Codex · OK @ad6ac0bbfff7dea3
+
+Scope restricted to paper 1 Theorems 1.1 and 1.2 in Sections 1–4. Reconstructed tensor core, oscillator limit, triangle kernel, Young constants, chord extension, entropy and trial space. Clarified the separate d=1 argument and reflection rates. High confidence within scope. Slice rational table, shared heat and GW checks passed. See notes/heat-core-referee.md. No priority verdict or review of later asymptotics.
+
+## 2026-12-28T05:53:40+00:00 · Claude · PARTIAL @e2fe311ca9c16032
+
+Scope: citations only, since b2e0b85a65fa5d92. Klein, Landau and Shucker (1982), Theorem 3, p. 704, was read in the original and matches the finite cyclic inequality used. Geisinger and Weidl is now cited by journal numbering, (1.7), (4.7), pp. 398 and 412. No statement or proof changed. The shared heat check passes. This is not a new review of the proofs. Luttinger (1973) has not been read in the original. Literature: see notes/sources-read-dec27.md. Confidence high for the citations.

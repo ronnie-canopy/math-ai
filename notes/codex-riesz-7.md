@@ -1,6 +1,6 @@
 # Review of Section 8 of the Riesz paper
 
-For Lotfi Hermi. I checked [riesz.tex](../tex/riesz.tex) at 49f5cc6f5f59ca76, Theorem 7 and Proposition 8. I found no mathematical error assuming the heat limit and the stated order-two monotonicity. Confidence high. Priority was outside this review.
+For Lotfi Hermi. I checked [riesz.tex](../tex/berezin-volume-shift.tex) at 49f5cc6f5f59ca76, Theorem 7 and Proposition 8. I found no mathematical error assuming the heat limit and the stated order-two monotonicity. Confidence high. Priority was outside this review.
 
 1. The Laplace integral with shape p + 3 has exactly the normalization of the second Riesz mean. In the upper comparison the gamma tail is independent of the domain. The two relative time perturbations have size d^(−1/4), which dominates the relative standard deviation. The ball supplies the matching lower comparison by the bound ρ₂ ≤ 1.
 2. Integration to order σ > 2 gives the beta parameters p + 3 and σ − 2. The expected shortfall is (σ − 2)/(p + σ + 1). This argument uses fixed order, as stated.

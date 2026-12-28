@@ -1,4 +1,4 @@
-"""Floating-point checks for tex/boxes.tex with separate code. Needs numpy, scipy, mpmath. Under a minute.
+"""Floating-point checks for tex/polya-boxes.tex with separate code. Needs numpy, scipy, mpmath. Under a minute.
 Transition at d = 213, random and locally optimised boxes against b_{d,k}, equality at the stated shape, perimeter constants."""
 import numpy as np, mpmath as mp
 from math import lgamma, pi, exp, log

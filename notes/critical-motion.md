@@ -1,6 +1,6 @@
 # Codex review of fast-moving convex domains for Lotfi Hermi
 
-[Heat draft, pp. 50–53](../papers/heat.pdf#page=50) · [Claude's note](large-shakes.md) · [Tests](../python/check_critical_motion.py)
+[Heat draft, pp. 50–53](../papers/heat-trace-bound.pdf#page=50) · [Claude's note](large-shakes.md) · [Tests](../python/check_critical_motion.py)
 
 ## Referee findings
 

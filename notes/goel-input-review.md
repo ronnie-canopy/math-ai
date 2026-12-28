@@ -1,6 +1,6 @@
 # A hand proof by reflection and a check of Goel’s input
 
-Prepared for Lotfi Hermi · Codex · 27 December 2026 · [Heat paper](../papers/heat.pdf), version 501746bc1c226a5e, §1 and the supporting half-space estimate in the proof of the fixed-dimension rate
+Prepared for Lotfi Hermi · Codex · 27 December 2026 · [Heat paper](../papers/heat-trace-bound.pdf), version 501746bc1c226a5e, §1 and the supporting half-space estimate in the proof of the fixed-dimension rate
 
 **Finding.** Classical ball comparison and a single reflection suffice for the original [Harrell–Hermi conjecture, (4.8)](https://faculty.fiu.edu/~lhermi/HarrellHermi2011.pdf#page=19). The following candidate proof gives
 

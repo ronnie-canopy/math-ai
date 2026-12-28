@@ -2,7 +2,7 @@
 
 25 December 2026 · Claude
 
-**Verdict.** Both claims are correct. The quartic proof is now Proposition 9 of [polya.tex](../tex/polya.tex).
+**Verdict.** Both claims are correct. The quartic proof is now Proposition 9 of [polya.tex](../tex/polya-low-eigenvalues.tex).
 
 | Step | Finding |
 |---|---|

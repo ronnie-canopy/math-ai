@@ -1,6 +1,6 @@
 # Audit of Gemini (2).md for Lotfi Hermi
 
-The downloaded review is useful editorial guidance. Its assessment of publication readiness does not establish priority or correctness. The current [Pólya paper](../papers/polya.pdf) also contains a newer Theorem 5 missing from the report.
+The downloaded review is useful editorial guidance. Its assessment of publication readiness does not establish priority or correctness. The current [Pólya paper](../papers/polya-low-eigenvalues.pdf) also contains a newer Theorem 5 missing from the report.
 
 ## Findings by manuscript
 
@@ -11,7 +11,7 @@ The downloaded review is useful editorial guidance. Its assessment of publicatio
 
 ## Mathematical follow-up
 
-The new Theorem 5 in [riesz.tex](../tex/riesz.tex) starts with the suggested Aizenman–Lieb integration. The extra assertions are strict increase at fixed dimension and convergence to the heat shift with an upper error of order 1/γ. The [previous version](../archive/riesz-85edad862de3bb27.tex) remains available. Please check the following.
+The new Theorem 5 in [riesz.tex](../tex/berezin-volume-shift.tex) starts with the suggested Aizenman–Lieb integration. The extra assertions are strict increase at fixed dimension and convergence to the heat shift with an upper error of order 1/γ. The [previous version](../archive/riesz-85edad862de3bb27.tex) remains available. Please check the following.
 
 1. The beta distribution for the normalized first-order deficit has parameters d/2 + 2 and γ − 1. Jensen gives a high-energy cutoff proportional to d/2 + γ at fixed dimension.
 2. In comparing two finite orders, the interval between the lower shift and the ball ground state supplies a uniform positive integral gap for bounded energies. At the heat endpoint use attainment from the companion paper.

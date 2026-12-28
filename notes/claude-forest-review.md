@@ -1,6 +1,6 @@
 # Referee report on potentials, stability and forests
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 626e5e44cd4360e3 of [heat.tex](../tex/heat.tex).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 626e5e44cd4360e3 of [heat.tex](../tex/heat-trace-bound.tex).
 
 **Verdict.** I found no mathematical error in the new parts of Sections 2 and 6. One literature point needs attention. For each fixed dimension, the common center estimate (G) appears to follow from a preprint the draft already cites.
 

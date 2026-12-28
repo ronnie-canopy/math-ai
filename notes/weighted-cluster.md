@@ -50,6 +50,6 @@ The [checker](../python/check_weighted_cluster.py) uses the Bernstein conversion
 
 Summing gives $-c\le J(0)n+K(r-n)+o(1)$, with $r=R_2(p+w)/(w^2M)$. Since $J(0)<0$, if $n\ge1$ then
 $$r\ge 1+(c+4B-2B^2-a)/K-o(1)>1.11597-o(1).$$
-At the proposed endpoint the [Theorem 7](../tex/riesz.tex) upper bound is
+At the proposed endpoint the [Theorem 7](../tex/berezin-volume-shift.tex) upper bound is
 $$r\le (2e^w/w^2)\Theta(e^2/(4\cdot2.23))+o(1)<1.11586+o(1).$$
 Use $x=.828369<e^2/(4\cdot2.23)$ in the [eight-moment estimate](moment-proof.md). The checker bounds the exponential by the degree-18 sum plus twice the next term at $w-x/6$. The remaining steps are the same monotonicity in the test energy and bounded exhaustion as in the previous note. The dimension threshold remains ineffective.

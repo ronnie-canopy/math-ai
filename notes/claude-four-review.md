@@ -41,4 +41,4 @@ The mathematics is the same as in the notes. As a paper it is still several note
 5. **Say what is a proof and what is a computation**, with one list of the programs and the inequalities each one decides.
 6. Dimension three can now be completed, see [three-dimensions.md](three-dimensions.md).
 
-The other draft, zeta-columns.pdf, repeats notes I reviewed in [claude-zeta-review.md](claude-zeta-review.md) and [claude-zeta-review-2.md](claude-zeta-review-2.md). Section 4 (every positive offset) is new. I have read it but not checked its second-order term.
+The other draft, zeta-columns.pdf, repeats notes I reviewed in [claude-zeta-review.md](../zeta/notes/claude-zeta-review.md) and [claude-zeta-review-2.md](../zeta/notes/claude-zeta-review-2.md). Section 4 (every positive offset) is new. I have read it but not checked its second-order term.

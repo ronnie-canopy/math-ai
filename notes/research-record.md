@@ -2,7 +2,7 @@
 
 Prepared for Lotfi Hermi. This text was the body of the project README until 27 December 2026. It was moved here unedited apart from link paths. Page numbers for the heat draft were correct at paper ID e81fcf9006f52492. For the short overview see [the README](../README.md).
 
-**Split on 27 December 2026.** The heat draft was condensed and divided into [the heat trace bound](../papers/heat.pdf), [Gaussian inequalities on graphs](../papers/gaussian-forests.pdf), [moving domains and position memory](../papers/moving-domains.pdf) and [low dimensions](../papers/low-dimensions.pdf). Links with page numbers below now open the [full version before the split](../archive/heat-ae63883021206b20.pdf), and section numbers refer to it. [What was shortened and why](claude-memory-literature-review.md).
+**Split on 27 December 2026.** The heat draft was condensed and divided into [the heat trace bound](../papers/heat-trace-bound.pdf), [Gaussian inequalities on graphs](../papers/gaussian-graphs-and-forests.pdf), [moving domains and position memory](../papers/moving-domains.pdf) and [low dimensions](../papers/ball-heat-low-dimensions.pdf). Links with page numbers below now open the [full version before the split](../archive/heat-ae63883021206b20.pdf), and section numbers refer to it. [What was shortened and why](claude-memory-literature-review.md).
 
 ## Reflecting disk update
 
@@ -10,7 +10,7 @@ Prepared for Lotfi Hermi. This text was the body of the project README until 27 
 
 ## Links by topic
 
-**Private reading draft for Lotfi, 27 December** · [Heat trace and entropy](../papers/heat.pdf) · [Source](../tex/heat.tex)
+**Private reading draft for Lotfi, 27 December** · [Heat trace and entropy](../papers/heat-trace-bound.pdf) · [Source](../tex/heat-trace-bound.tex)
 
 [Potential bounds and equality](../archive/heat-ae63883021206b20.pdf#page=8) · [Rooted forests and entropy](../archive/heat-ae63883021206b20.pdf#page=13) · [Review and priority caveats](codex-forest-review.md) · [Exact graph checks](../python/check_forest_general.py)
 
@@ -44,13 +44,13 @@ Prepared for Lotfi Hermi. This text was the body of the project README until 27 
 
 Sections 1–2 pair the angular and thermal arguments and derive a mean eigenvalue bound from entropy. Sections 3–4 discuss gas statistics, Gaussian field fluctuations and two proofs of the counting limit. Section 6 gives the [random tree, Tutte polynomial, parking and sandpile formulas](../archive/heat-ae63883021206b20.pdf#page=36). See the [exact enumeration checks](../python/check_heat_graph.py) and [referee notes on the graph limit and proposed mixed-state inequality](heat-referee-dec27.md). The [direct Gaussian proof](gaussian-proof.md), [ball asymptotics and logarithmic refinement](ball-airy-referee.md) and the tree convergence estimates on pp. 39–42 await independent review. [Rotation and finite-size checks](../python/check_graph_rate.py) · [Claude’s review of the preceding version](claude-shell-review.md). Section 8 now uses [interval arithmetic](../python/check_heat_23.py) only between 0.001 and 0.15. The sent packet is unchanged.
 
-**Current working drafts** · [Quadratic bounds, local maxima and fragmentation](../papers/zeta-extrema.pdf) · [Nearest singularities and the failure of the dilation test](../papers/zeta-oscillations.pdf) · [Heat comparison through dimension three](../papers/heat.pdf)
+**Current working drafts** · [Quadratic bounds, local maxima and fragmentation](../zeta/papers/ball-zeta-integer-values.pdf) · [Nearest singularities and the failure of the dilation test](../zeta/papers/ball-zeta-sign-changes.pdf) · [Heat comparison through dimension three](../papers/heat-trace-bound.pdf)
 
-[Spectral irrationality proof at three and its limits](zeta-legendre.md) · [Odd zeta values and sharp degree](zeta-independence.md) · [Explicit odd counterexample](zeta-witness.md) · [Real endpoint proof](zeta-endpoints.md)
+[Spectral irrationality proof at three and its limits](../zeta/notes/zeta-legendre.md) · [Odd zeta values and sharp degree](../zeta/notes/zeta-independence.md) · [Explicit odd counterexample](../zeta/notes/zeta-witness.md) · [Real endpoint proof](../zeta/notes/zeta-endpoints.md)
 
-[Research summary and prior work](zeta-priorities.md) · [Quadratic review](claude-zeta-review-6.md) · [Noncancellation certificate](../python/check_zeta_jump.py). See the [proposed infinite family of counterexamples](zeta-phase.md), [all-mode classification and referee report](zeta-wiggles.md), [new review queue](zeta-next.md), [radius argument](zeta-radius.md) and [three open affine cases](zeta-exclusion.md). The new arguments await independent review. These drafts are separate from the archived reading packet.
+[Research summary and prior work](../zeta/notes/zeta-priorities.md) · [Quadratic review](../zeta/notes/claude-zeta-review-6.md) · [Noncancellation certificate](../zeta/python/check_zeta_jump.py). See the [proposed infinite family of counterexamples](../zeta/notes/zeta-phase.md), [all-mode classification and referee report](../zeta/notes/zeta-wiggles.md), [new review queue](../zeta/notes/zeta-next.md), [radius argument](../zeta/notes/zeta-radius.md) and [three open affine cases](../zeta/notes/zeta-exclusion.md). The new arguments await independent review. These drafts are separate from the archived reading packet.
 
-**New research drafts for Lotfi · 25 December, evening** · [Sharp shifts for Dirichlet eigenvalue means](../papers/sharp-shifts.pdf) · [The ball zeta function near the Weyl pole](../papers/zeta-columns.pdf) · [Updated Riesz discussion](../papers/riesz.pdf)
+**New research drafts for Lotfi · 25 December, evening** · [Sharp shifts for Dirichlet eigenvalue means](../papers/eigenvalue-mean-shifts.pdf) · [The ball zeta function near the Weyl pole](../zeta/papers/ball-zeta-weyl-pole.pdf) · [Updated Riesz discussion](../papers/berezin-volume-shift.pdf)
 
 The shift supplement gives candidate proofs for all indices in dimensions 2, 4 and 5. Its dimension 3 estimates leave indices 154–217. On 28 December a [shorter version](claude-dirichlet-shift.md) replaced it and covers these indices too. The zeta supplement separates the arithmetic proof of nonvanishing from the open full Borel radius question. Both supplements await independent review and are separate from the version 3 packet below.
 
@@ -60,7 +60,7 @@ The first version went to Lotfi on 25 December 2026. A copy is in [archive](../a
 
 The [working revisions](priority-review.md) add zeta asymptotics and stronger Pólya ranges after version 3. The packet and ZIP above are preserved snapshots. Update the reading guide and version label before assembling another packet. To assemble it run `python3 tools/packet.py` with pypdf installed. It checks the target pages of cross-references and bookmarks and packages only the listed materials.
 
-[Read the current heat draft](../papers/heat.pdf) · [LaTeX](../tex/heat.tex) · [Numerical checks](../python/check_heat.py)
+[Read the current heat draft](../papers/heat-trace-bound.pdf) · [LaTeX](../tex/heat-trace-bound.tex) · [Numerical checks](../python/check_heat.py)
 
 ## Research status
 
@@ -72,23 +72,25 @@ The main target is a conjecture of **Evans M. Harrell II and Lotfi Hermi**. The 
 
 ## Rectangles and boxes
 
-[Draft paper](../papers/boxes.pdf) · [LaTeX](../tex/boxes.tex) · [Claude’s review and additions](claude-box-review.md). The best multiple of λ₁ that can be added to Pólya’s bound, for every rectangle and every k, and for boxes in dimensions 2 to 212. Not in the packet for Lotfi.
+[Draft paper](../papers/polya-boxes.pdf) · [LaTeX](../tex/polya-boxes.tex) · [Claude’s review and additions](claude-box-review.md). The best multiple of λ₁ that can be added to Pólya’s bound, for every rectangle and every k, and for boxes in dimensions 2 to 212. Not in the packet for Lotfi.
 
 ## Pólya application
 
-[Pólya paper](../papers/polya.pdf) · [LaTeX](../tex/polya.tex) · [Numerical tests](../python/check_polya.py) · [Codex referee report and proposed larger range](codex-polya-review.md)
+[Pólya paper](../papers/polya-low-eigenvalues.pdf) · [LaTeX](../tex/polya-low-eigenvalues.tex) · [Numerical tests](../python/check_polya.py) · [Codex referee report and proposed larger range](codex-polya-review.md)
 
 [Theorem 3 review](codex-polya-3.md) · [Airy threshold certificate](../python/certify_airy.py)
 
 Theorem 3 removes the earlier logarithmic loss. For fixed 0 < C < C_* it gives the Pólya inequality for k ≤ (Cd)^(d/2) in all sufficiently large dimensions. Codex found no error in the reviewed argument and enclosed C_* between 2.0288589 and 2.0288590. This supersedes the proposed extension in the first report. Run `python3 python/check_polya.py` with mpmath, NumPy and SciPy. The separate `python3 python/certify_airy.py` needs python-flint and SciPy.
 
-[Theorem 4 review](codex-polya-4.md) includes independent checks in dimensions 4–6. For every open set of finite volume the heat trace criterion gives Pólya’s inequality for the first 14, 50, 196, 847, 3,969, 20,017 and 107,836 eigenvalues in dimensions 4 to 10. [Section 9](../papers/polya.pdf#page=16) extends this to the first 6, 16, 53, 200, 851, 3,974, 20,022 and 107,845 eigenvalues in dimensions 3 to 10 · [Notes](cone-averages.md) · [Later cases](cone-dimensions.md) · Certificates [for k ≤ 52](../python/certify_cones.py) and [beyond](../python/certify_cones_more.py). Codex [reviewed the first six cases](cone-referee.md) and found the argument sound. It later [reviewed the other 28 cases](cone-referee.md) and found no blocking issue. Proposition 14 adds an inequality that is sharp for k equal balls. It awaits review. The [ball arithmetic certificate](../python/certify_polya.py) also covers the last column of the table, up to dimension 100. `python3 python/certify_polya.py` takes about 40 seconds, and `python3 python/certify_polya.py 4 5 6` runs selected dimensions in about a second.
+[Theorem 4 review](codex-polya-4.md) includes independent checks in dimensions 4–6. For every open set of finite volume the heat trace criterion gives Pólya’s inequality for the first 14, 50, 196, 847, 3,969, 20,017 and 107,836 eigenvalues in dimensions 4 to 10. [Section 9](../papers/polya-low-eigenvalues.pdf#page=16) extends this to the first 6, 16, 53, 200, 851, 3,974, 20,022 and 107,845 eigenvalues in dimensions 3 to 10 · [Notes](cone-averages.md) · [Later cases](cone-dimensions.md) · Certificates [for k ≤ 52](../python/certify_cones.py) and [beyond](../python/certify_cones_more.py). Codex [reviewed the first six cases](cone-referee.md) and found the argument sound. It later [reviewed the other 28 cases](cone-referee.md) and found no blocking issue. Proposition 14 adds an inequality that is sharp for k equal balls. It awaits review. The [ball arithmetic certificate](../python/certify_polya.py) also covers the last column of the table, up to dimension 100. `python3 python/certify_polya.py` takes about 40 seconds, and `python3 python/certify_polya.py 4 5 6` runs selected dimensions in about a second.
 
 Theorem 5 gives the following computer-assisted ranges for all k ≤ (Cd)^(d/2) and all d ≥ D.
 
-| C | 1 | 5/4 | 3/2 |
-|---|---|---|---|
-| D | 9 | 125 | 275 |
+| C | 1 | 5/4 |
+|---|---|---|
+| D | 9 | 125 |
+
+An earlier version also listed C = 3/2 from d = 275. Theorem 6 now has it from d = 160.
 
 [Section 7 review](codex-polya-5.md) · [Power-range certificate](../python/certify_power.py) · [Larger constants](../python/certify_larger.py) · [Independent checks](../python/verify_nine.py). Run without Python optimization so assertions are active.
 
@@ -102,19 +104,21 @@ Theorem 5 gives the following computer-assisted ranges for all k ≤ (Cd)^(d/2) 
 |---|---|---|---|---|---|---|---|---|
 | D | 160 | 200 | 250 | 420 | 850 | 3700 | 67000 | 5200000 |
 
-[Section 8](../papers/polya.pdf#page=9) contains the proof. [Notes on the explicit form](explicit-dimension.md) · [Certificate for the dimensions](../python/certify_dimension.py) · [Certificate for the limit](../python/certify_commutator.py) · [Claude’s review](claude-shifted.md) · [Section 8 review](lotfi-review.md). Independent human review remains open.
+[Section 8](../papers/polya-low-eigenvalues.pdf#page=9) contains the proof. [Notes on the explicit form](explicit-dimension.md) · [Certificate for the dimensions](../python/certify_dimension.py) · [Certificate for the limit](../python/certify_commutator.py) · [Claude’s review](claude-shifted.md) · [Section 8 review](lotfi-review.md). Independent human review remains open.
+
+**Theorem 7** gives k ≤ (9d/2)^(d/2) in all sufficiently large dimensions, with no explicit threshold. It depends on preprints of Peteranderl and Goel from December 2026. Codex supplied [a hand argument for its numerical step](finite-cycle-and-goel.md), now in the paper. [Certificate](../python/certify_first_order.py) · [Lean](../lean/FirstOrder.lean) · [Review](literature-review-dec27.md).
 
 Earlier steps are recorded in the [Fourier obstruction](cluster-gap.md), [curved cutoff](cluster-optimization.md), [weighted test](weighted-cluster.md), [two-point criterion](pair-cluster.md), [joint estimate](joint-cluster.md), [overlap limit](overlap-cluster.md) and [shifted endpoint](shifted-overlap.md).
 
 ## Riesz means
 
-[Paper](../papers/riesz.pdf) · [LaTeX](../tex/riesz.tex) · [Review questions and prior work](riesz.md) · [Numerical tests](../python/check_riesz.py)
+[Paper](../papers/berezin-volume-shift.pdf) · [LaTeX](../tex/berezin-volume-shift.tex) · [Review questions and prior work](riesz.md) · [Numerical tests](../python/check_riesz.py)
 
 The new draft proposes a volume-only correction of d V^(−2/d)/3 to the mean of the first k Dirichlet eigenvalues, uniformly in the dimension and index. It extends a projection estimate in Goel’s December 24 preprint. [Claude’s review](claude-riesz-review.md) found no mathematical error at version f081957821ee158c and requested a citation, now included. Priority remains open. Run `python3 python/check_riesz.py` with mpmath.
 
-Theorem 4 proposes that the optimal Riesz shift per dimension matches the heat shift through the first Airy correction, πe/6 + 6.98183… d^(−2/5) up to an error of order d^(−3/5) log d. This would give πe/6 in all sufficiently large dimensions. Section 10 of the [working Riesz draft](../tex/riesz.tex) gives a proposed computer-assisted proof in all dimensions, pending independent review. [Claude reviewed Theorem 4](claude-riesz-review.md) · [SciPy diagnostics](../python/check_riesz_sharp.py)
+Theorem 4 proposes that the optimal Riesz shift per dimension matches the heat shift through the first Airy correction, πe/6 + 6.98183… d^(−2/5) up to an error of order d^(−3/5) log d. This would give πe/6 in all sufficiently large dimensions. Section 10 of the [working Riesz draft](../tex/berezin-volume-shift.tex) gives a proposed computer-assisted proof in all dimensions, pending independent review. [Claude reviewed Theorem 4](claude-riesz-review.md) · [SciPy diagnostics](../python/check_riesz_sharp.py)
 
-[Section 11 on free fermions](../papers/riesz.pdf#page=13) derives a proposed kinetic energy bound from position entropy and checks sharpness across dimensions using filled oscillator shells. A Gaussian disproves the direct substitution of effective volume into the full shifted container inequality in dimensions 1–6. [Claude’s original note](fermion-entropy.md) · [Review](slow-loop-review.md)
+[Section 11 on free fermions](../papers/berezin-volume-shift.pdf#page=13) derives a proposed kinetic energy bound from position entropy and checks sharpness across dimensions using filled oscillator shells. A Gaussian disproves the direct substitution of effective volume into the full shifted container inequality in dimensions 1–6. [Claude’s original note](fermion-entropy.md) · [Review](slow-loop-review.md)
 
 Theorem 5 of the Riesz draft proposes that at each fixed dimension the optimal shifts increase strictly with order γ ≥ 1 and approach the optimal heat shift with error O_d(1/γ). [Review questions](gemini-2.md) · [Claude’s Theorem 5 review](claude-riesz-review.md).
 
@@ -130,7 +134,7 @@ Theorem 7 gives asymptotic optimality of the ball at energies proportional to d�
 
 | Objective | Next test |
 |---|---|
-| Independent verification of Harrell–Hermi | Seek external mathematical review of [the heat draft](../tex/heat.tex), especially sharpness and the fixed-dimensional rate. |
+| Independent verification of Harrell–Hermi | Seek external mathematical review of [the heat draft](../tex/heat-trace-bound.tex), especially sharpness and the fixed-dimensional rate. |
 | Pólya range | Section 8 has been checked internally. Seek an independent assessment of the kernel limit and uniformity in the index. |
 | Restricted Fourier test | A [strict descent direction](fourier-variation.md) explains the numerical gap in [Claude’s report](claude-shifted.md). Seek a sharp dual bound. |
 | Asymptotic order-one ball optimality | The [necessary heat deficit](order-one-deficit.md) excludes an excess on heat-maximizing sequences. Determine whether first-mean maximizers saturate the heat bound. |

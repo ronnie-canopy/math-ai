@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi. Candidate results pending independent review. Priority open.
 
-Section 2 of the [heat draft](../tex/heat.tex) bounds how far a nearly optimal trap can be from a harmonic one. Its constant had the right order only near $\beta=1$. A small change in the proof gives the right order for every $\beta$. In the limit of large β it recovers a published theorem of Frank.
+Section 2 of the [heat draft](../tex/heat-trace-bound.tex) bounds how far a nearly optimal trap can be from a harmonic one. Its constant had the right order only near $\beta=1$. A small change in the proof gives the right order for every $\beta$. In the limit of large β it recovers a published theorem of Frank.
 
 **Superseded.** The heat draft now contains a shorter route through the number of trees, see [the next note](hypercontractive-stability.md). This note is kept for the record.
 

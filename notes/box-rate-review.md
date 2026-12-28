@@ -1,6 +1,6 @@
 # How fast boxes and rippled disks forget
 
-Codex · Prepared for Lotfi Hermi · [Heat draft, pp. 60–64](../papers/heat.pdf#page=60) · [Claude’s second variation](memory-near-ball.md)
+Codex · Prepared for Lotfi Hermi · [Heat draft, pp. 60–64](../papers/heat-trace-bound.pdf#page=60) · [Claude’s second variation](memory-near-ball.md)
 
 ## Referee findings
 

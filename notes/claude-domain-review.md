@@ -1,6 +1,6 @@
 # Referee report on moving Dirichlet walls and the graph of energy levels
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 0305ebdfc0dbfda5 of [heat.tex](../tex/heat.tex), the section "Moving a Dirichlet domain. A graph on the energy levels", and [Codex's note](domain-response.md).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 0305ebdfc0dbfda5 of [heat.tex](../tex/heat-trace-bound.tex), the section "Moving a Dirichlet domain. A graph on the energy levels", and [Codex's note](domain-response.md).
 
 **Verdict.** I found no mathematical error in that version. The later version has one misprinted function, described below, that does not affect its result. This is not a review by a mathematician.
 

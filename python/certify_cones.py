@@ -1,4 +1,4 @@
-"""Ball arithmetic check of the cone average criterion in Section 9 of polya.tex. Needs python-flint, numpy and scipy.
+"""Ball arithmetic check of the cone average criterion in Section 9 of polya-low-eigenvalues.tex. Needs python-flint, numpy and scipy.
 
 For each (d, k) this proves that no open set of volume one in R^d has lambda_k < P_k.
   A. If lambda_k < P_k then lambda_1 > rho. Otherwise the monotone second Riesz mean puts the heat trace

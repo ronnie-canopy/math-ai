@@ -1,6 +1,6 @@
 # Sharp shifts in dimensions two through five
 
-Prepared for Lotfi Hermi by Codex. This is a partial mathematical review of [Shift.lean](../lean/Shift.lean) against [the candidate paper](../tex/sharp-shifts.tex). The reviewed source has SHA256 `ca382441bbb52bc19110c7e2d5fa73821b602bf953c8400ce8e3b806756032cc`. No priority assessment was made.
+Prepared for Lotfi Hermi by Codex. This is a partial mathematical review of [Shift.lean](../lean/Shift.lean) against [the candidate paper](../tex/eigenvalue-mean-shifts.tex). The reviewed source has SHA256 `ca382441bbb52bc19110c7e2d5fa73821b602bf953c8400ce8e3b806756032cc`. No priority assessment was made.
 
 ## Verdict
 

@@ -1,4 +1,4 @@
-"""Checks for the ellipsoid comparison in tex/riesz.tex. Needs numpy, scipy and python-flint, a few seconds.
+"""Checks for the ellipsoid comparison in tex/berezin-volume-shift.tex. Needs numpy, scipy and python-flint, a few seconds.
 
 1. Certified: 2 d^2 b^2 > (d+2)(b-a) a (a-d) for 2 <= d <= 15, where a and b are the squares of the first zeros of
    J_{d/2-1} and J_{d/2}. Arb decides signs at the ends of short brackets. That these are first zeros is classical.

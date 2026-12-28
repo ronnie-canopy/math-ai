@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi. Candidate results pending independent review. Priority open.
 
-The Riesz mean $\sum_i(z-\lambda_i)_+$ is minus the energy of a free Fermi gas at zero temperature, measured from the chemical potential. The [Riesz draft](../tex/riesz.tex) bounds it for a container of volume $V$, with a sharp dimension-uniform shift $\pi e/6$. This note asks what survives when the container is removed and only the entropy of the particle density is known.
+The Riesz mean $\sum_i(z-\lambda_i)_+$ is minus the energy of a free Fermi gas at zero temperature, measured from the chemical potential. The [Riesz draft](../tex/berezin-volume-shift.tex) bounds it for a container of volume $V$, with a sharp dimension-uniform shift $\pi e/6$. This note asks what survives when the container is removed and only the entropy of the particle density is known.
 
 ## A bound with the same shift
 
@@ -11,7 +11,7 @@ Let $\gamma$ be the one-particle density matrix of $N$ fermions on $\mathbb R^d$
 **Proposition 1.**
 $$\frac KN\ \ge\ d\left(\frac{2\pi}eN^{2/d}+\frac{\pi e}6\right)e^{-2H/d}.\tag{1}$$
 
-*Proof.* The state $\gamma/N$ has eigenvalues at most $1/N$, so its entropy is at least $\log N$. Insert this in the exponential form of (M) in Section 2 of the [heat draft](../tex/heat.tex). $\square$
+*Proof.* The state $\gamma/N$ has eigenvalues at most $1/N$, so its entropy is at least $\log N$. Insert this in the exponential form of (M) in Section 2 of the [heat draft](../tex/heat-trace-bound.tex). $\square$
 
 If the particles live in a set of volume $V$, then $H\le\log V$. The constant $\pi e/6$ is the shift in the Riesz draft. The bound needs no container and allows any density.
 

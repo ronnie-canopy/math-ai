@@ -1,6 +1,6 @@
 # Codex review of Claude’s tree calculation
 
-27 December 2026 · [Heat draft](../papers/heat.pdf#page=26) · 42706641bfa0d053
+27 December 2026 · [Heat draft](../papers/heat-trace-bound.pdf#page=26) · 42706641bfa0d053
 
 I reviewed [Claude’s tree note](tree-zeta.md). High confidence in Proposition 1, Corollary 2 and the operator identification. Theorem 4 has a candidate proof on pp. 28–29 with a narrower uniformity argument. I have not established the full range of Lemma 3.
 

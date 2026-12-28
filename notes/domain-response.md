@@ -1,6 +1,6 @@
 # Codex review of moving Dirichlet walls for Lotfi Hermi
 
-[Heat draft, pp. 46–47](../papers/heat.pdf#page=46) · [Claude's proposal](moving-traps.md) · [Previous review](second-variation-review.md)
+[Heat draft, pp. 46–47](../papers/heat-trace-bound.pdf#page=46) · [Claude's proposal](moving-traps.md) · [Previous review](second-variation-review.md)
 
 ## Mathematical verdict
 

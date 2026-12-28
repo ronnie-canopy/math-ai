@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Mst}{M_*}
+\title[Sharp shifts for eigenvalue means]{Sharp shifts for Dirichlet eigenvalue means in dimensions two to five}
+\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\subjclass[2020]{Primary 35P15; Secondary 35K08, 47A75, 65G20}
+\keywords{Dirichlet Laplacian, eigenvalue means, Li--Yau inequality, Riesz means, heat trace, Faber--Krahn inequality}
+\begin{document}
+\begin{abstract}
+The Li--Yau inequality bounds the mean of the first $k$ Dirichlet eigenvalues of an open set of given volume from below by the mean of the Weyl terms. We determine the largest constant, depending only on dimension and volume, that can be added to this bound for all $k$ in dimensions two to five. It is the constant forced by the ball at $k=1$. The proof combines a remainder term in Berezin's inequality for large $k$, Luttinger's inequality for the heat trace for intermediate $k$, and an average of the Faber--Krahn inequality over cones in the space of eigenfunctions for one exceptional index. Finitely many inequalities are verified in interval or rational arithmetic. In every dimension $d\ge36$ the corresponding statement is false, and the ball with $k=d+1$ is a counterexample.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\Omega\subset\R^d$ be open with finite volume $V$, and let $\lambda_1\le\lambda_2\le\cdots$ be the eigenvalues of its Dirichlet Laplacian, repeated according to multiplicity. Put $p=d/2$ and let $\omega_d$ be the volume of the unit ball $B$. The Weyl terms and the eigenvalue means are
+\[
+ P_k=(2\pi)^2\Bigl(\frac k{\omega_dV}\Bigr)^{1/p},\qquad M_k=\frac1k\sum_{i=1}^k\lambda_i .
+\]
+Li and Yau \cite{LY} proved $M_k\ge\frac p{p+1}P_k$, which is equivalent to Berezin's inequality \cite{Be} for Riesz means of order one. The constant $p/(p+1)$ is best possible as $k\to\infty$. Melas \cite{Me} added a term that involves the moment of inertia of $\Omega$. We ask which constant can be added when only $d$ and $V$ are given.
+
+By scaling we may take $V=\omega_d$. A bound $M_k\ge\frac p{p+1}P_k+A$ for all $\Omega$ and all $k$ requires, by the ball and $k=1$,
+\begin{equation}\label{A}
+ A\ \le\ A_d:=\lambda_1(B)-\frac p{p+1}P_1 .
+\end{equation}
+
+\begin{theorem}[computer assisted]\label{main}
+Let $2\le d\le5$. Every open set $\Omega\subset\R^d$ of volume $\omega_d$ satisfies
+\[
+ M_k\ \ge\ \Mst(k):=\frac p{p+1}P_k+A_d\qquad(k\ge1).
+\]
+For general finite volume $V$ this reads $M_k\ge\frac p{p+1}P_k+(\omega_d/V)^{2/d}A_d$, with $P_k$ evaluated at $V$. The constant $A_d$ cannot be increased.
+\end{theorem}
+
+The values are $A_2=j_{0,1}^2-2=3.7832\ldots$, $A_3=6.3616\ldots$, $A_4=9.3486\ldots$ and $A_5=12.7229\ldots$. The theorem concerns means. It does not imply P\'olya's inequality $\lambda_k\ge P_k$.
+
+The restriction on the dimension cannot be removed altogether.
+
+\begin{theorem}[computer assisted for $d<150$]\label{fail}
+For the unit ball, $M_{d+1}>\Mst(d+1)$ if $2\le d\le35$, and $M_{d+1}<\Mst(d+1)$ if $d\ge36$. In particular the inequality of Theorem~\ref{main} is false in every dimension $d\ge36$.
+\end{theorem}
+
+The dimensions $6\le d\le35$ are not treated here. A shift that is valid in every dimension, namely $\frac{\pi\ee}6dV^{-2/d}$, is given in the companion paper \cite{riesz}, and $\pi\ee/6$ is the best constant of this form that is independent of $d$.
+
+\subsection*{Method} Three arguments cover overlapping ranges of $k$, as follows.
+\begin{center}\begin{tabular}{cccc}\toprule
+$d$ & Low eigenvalues & Heat trace & Remainder in Berezin's inequality\\\midrule
+2 & $1$ & $2$--$21$ & $k\ge12$\\
+3 & $1$--$2$ & $3$--$153$ & $k\ge48$\\
+4 & $1$--$4$ & $5$--$1361$ & $k\ge214$\\
+5 & $1$--$5$ & $6$--$10100$ & $k\ge1032$\\\bottomrule
+\end{tabular}\end{center}
+Section~\ref{large} treats large $k$. It uses a remainder term in Berezin's inequality that goes back to Goel \cite{G2,G3}, with a complete proof in \cite{riesz}. Section~\ref{heat} derives a lower bound for the heat trace of $\Omega$ from the mean $M_k$ alone, by the monotonicity theorem of Harrell and Hermi \cite{HH}, and compares it with Luttinger's upper bound \cite{L}. Section~\ref{small} deals with the small indices. The indices $k=4$ for $d=4,5$ and $k=5$ for $d=5$ need additional information on the first eigenvalue. For $d=k=5$ we apply the Faber--Krahn inequality to linear combinations of eigenfunctions restricted to cones and average over the directions of the cones. Section~\ref{high} proves Theorem~\ref{fail}. The computations are described in Section~\ref{comp}.
+
+Throughout, $V=\omega_d$ except where stated, $\lambda_B=\lambda_1(B)$, and $Z_\Omega(t)=\sum_i\ee^{-t\lambda_i}$ is the heat trace. The following inequalities are used for all open sets of volume $\omega_d$: the Faber--Krahn inequality $\lambda_1\ge\lambda_B$ \cite{F,K1}, the Hong--Krahn--Szeg\H o inequality $\lambda_2\ge2^{1/p}\lambda_B$ \cite{K2,BF}, and Luttinger's inequality $Z_\Omega\le Z_B$ \cite{L}.
+
+\section{Large indices}\label{large}
+Let $R_1(z)=\sum_i(z-\lambda_i)_+$. By \cite[Proposition~2.1]{riesz}, following \cite[Theorem~3.2 and (7.2)]{G3},
+\begin{equation}\label{berezin}
+ R_1(z)\le\frac z{p+1}\Bigl(\frac z{P_1}\Bigr)^p\bigl(1-D(z)\bigr),\qquad
+ D(z)=\frac{2d}{d+\sqrt{d^2+48z/(d+2)}} .
+\end{equation}
+
+\begin{proposition}\label{tail}
+If $z_0>A_d$ and $z_0D(z_0)\ge(p+1)A_d$, then $M_k\ge\Mst(k)$ for every $k$ with $P_k\ge z_0-A_d$.
+\end{proposition}
+\begin{proof}
+Put $z=A_d+P_k$. The function $zD(z)$ is increasing, so $zD(z)\ge(p+1)A_d$, and Bernoulli's inequality gives $1-D(z)\le1-(p+1)A_d/z\le(1-A_d/z)^{p+1}$. Since $z-A_d=P_k=P_1k^{1/p}$, \eqref{berezin} yields
+\[
+ R_1(z)\le\frac{P_k}{p+1}\Bigl(\frac{P_k}{P_1}\Bigr)^p=\frac{kP_k}{p+1}.
+\]
+Now $kM_k\ge kz-R_1(z)$ gives $M_k\ge A_d+P_k-\frac{P_k}{p+1}$.
+\end{proof}
+
+\begin{corollary}\label{largek}
+Theorem~\ref{main} holds for $k\ge12$, $48$, $214$, $1032$ when $d=2,3,4,5$, respectively.
+\end{corollary}
+\begin{proof}
+It suffices to check the two conditions of Proposition~\ref{tail} at $z_0=A_d+P_k$ for the smallest $k$. This is a single inequality in each dimension, verified in interval arithmetic.
+\end{proof}
+
+A slightly larger starting index in dimension three can be checked by hand. There $A_3<6.3617$ and $P_1>5.84$. For $z_0=84$ we have $z_0D(z_0)=504/(3+\sqrt{815.4})>15.95$, while $\frac52A_3<15.91$. This covers $k\ge49$.
+
+\section{Comparison of heat traces}\label{heat}
+Fix $k$ and write $M=M_k$, $s=1+2/p$ and $u=s-1=2/p$. For $x>0$ let
+\begin{equation}\label{F}
+ F(x)=\ee^{-x}-\ee^{-sx}\Bigl(1+xu+\frac{(xu)^2}2\Bigr)+\frac{u^2\,\Gamma(p+3,sx)}{2x^ps^{p+2}},
+\end{equation}
+where $\Gamma(\cdot,\cdot)$ is the upper incomplete gamma function. The next lemma bounds the heat trace from below by the mean $M_k$ and, optionally, by a list of numbers that is less spread out than the normalized eigenvalues.
+
+\begin{lemma}\label{lower}
+Let $m_1,\dots,m_k>0$ have mean one, and suppose that $\sum_{i\le k}f(\lambda_i/M)\ge\sum_{i\le k}f(m_i)$ for every convex function $f$. Then for every $x>0$
+\[
+ Z_B(x/M)\ \ge\ Z_\Omega(x/M)\ \ge\ kF(x)+\sum_{i=1}^k\bigl(\ee^{-xm_i}-\ee^{-x}\bigr).
+\]
+The right side may be increased by
+\[
+ \frac{x^3}2\int_s^\infty \ee^{-xv}\bigl[(v/s)^{p+2}e(s)-e(v)\bigr]\,dv,\qquad
+ e(v)=\sum_{i\le k}(v-m_i)_+^2-k(v-1)_+^2 .
+\]
+This gain is at least $\frac14 px\ee^{-sx}e(s)$ and is positive unless all $m_i=1$. In particular $Z_B(x/M)\ge kF(x)$.
+\end{lemma}
+\begin{proof}
+The first inequality is Luttinger's. Let $q(v)=\sum_i(v-\lambda_i/M)_+^2$, where the sum is over all eigenvalues, and $G(v)=\sum_{i\le k}(v-m_i)_+^2$. The hypothesis gives $q\ge G$. By Harrell and Hermi \cite[Theorem~2.3]{HH}, $q(v)/v^{p+2}$ is nondecreasing, so $q(v)\ge(v/s)^{p+2}G(s)$ for $v\ge s$. Thus
+\[
+ q(v)\ge k\begin{cases}(v-1)_+^2,&v\le s,\\ u^2(v/s)^{p+2},&v\ge s\end{cases}
+ +\begin{cases}e(v),&v\le s,\\ (v/s)^{p+2}e(s),&v\ge s.\end{cases}
+\]
+Jensen's inequality gives $e\ge0$, with $e(s)>0$ for a nonconstant list since the tangent
+to $(s-m)_+^2$ at $m=1$ touches only there. For $v\ge1$,
+$e(v)=\sum_i(m_i-1)^2-\sum_i(m_i-v)_+^2$ is concave. Hence for $v>s$
+\[
+ e(v)\le \frac{v-1}{s-1}e(s)\le(v/s)^{p+2}e(s).
+\]
+Indeed $(v/s)^{p+2}\ge 1+p(v-s)$, whereas $(v-1)/(s-1)=1+p(v-s)/2$.
+Their difference is at least $p(v-s)/2$, giving the stated lower bound on the gain by integration.
+Multiply by $\frac{x^3}2\ee^{-xv}$ and integrate over $v>0$. Each eigenvalue contributes $\ee^{-x\lambda_i/M}$ on the left. On the right the term $e$ gives $\sum_i(\ee^{-xm_i}-\ee^{-x})$ and the piecewise term multiplied by $k$ gives $kF(x)$. The difference above $s$ gives the stated gain. The last statement is the case $m_i=1$, where the hypothesis is Jensen's inequality.
+\end{proof}
+
+For the constant list the switch at $v=s$ is optimal, because $(v-1)^2/v^{p+2}$ attains its maximum over $v\ge1$ there. For $d=2$ we have $s=3$ and
+\[
+ F(x)=\ee^{-x}+\ee^{-3x}\Bigl(\frac13+\frac4{9x}\Bigr).
+\]
+
+Suppose now that $M_k<\Mst(k)$. The left side in Lemma~\ref{lower} increases with $M$, and so
+\begin{equation}\label{test}
+ Z_B\bigl(x/\Mst(k)\bigr)\ \ge\ kF(x)\qquad(x>0).
+\end{equation}
+Theorem~\ref{main} therefore holds at $k$ whenever \eqref{test} fails for some $x$. The next lemma allows us to treat many $k$ with the same $x$ by finitely many evaluations.
+
+\begin{lemma}\label{interp}
+Fix $x>0$, let $k$ vary over real numbers and use $t=x/\Mst(k)$ as the variable. Put $\Delta(t)=\log\bigl(kF(x)\bigr)-\log Z_B(t)$. If
+\[
+ \Delta(t_0),\ \Delta(t_1)\ >\ \frac p8\Bigl(\frac{t_1}{t_0}-1\Bigr)^2,\qquad 0<t_0<t_1,
+\]
+then $\Delta>0$ on $[t_0,t_1]$.
+\end{lemma}
+\begin{proof}
+From $P_1\frac p{p+1}k^{1/p}=x/t-A_d$ we get $\frac{d^2}{dt^2}\log k=p\bigl(t^{-2}-A_d^2(x-A_dt)^{-2}\bigr)\le p/t^2$. The function $\log Z_B$ is convex by H\"older's inequality. Hence $\Delta''\le p/t_0^2$ on $[t_0,t_1]$, and $\Delta$ is at least its linear interpolant minus $\frac p{8t_0^2}(t_1-t_0)^2$.
+\end{proof}
+
+\begin{proposition}[computer assisted]\label{ranges}
+Inequality \eqref{test} fails for the following $k$, and Theorem~\ref{main} holds for them.
+\begin{enumerate}
+\item[\textup{(i)}] $d=2$ and $2\le k\le21$, with $100x=172$, $136$, $119$, $109$, $102$, $97$, $94$, $91$, $89$, $87$, $85$, $84$, $83$, $82$, $81$, $81$, $80$, $80$, $79$, $79$ in this order.
+\item[\textup{(ii)}] $3\le d\le5$ and $k$ in the intervals below.
+\begin{center}\begin{tabular}{cccc}\toprule
+$d$ & $k$ & $x$ & Evaluations of $Z_B$\\\midrule
+3 & 3--12 & $12/5$ & 6\\
+3 & 12--153 & $11/10$ & 14\\
+4 & 5--30 & $3$ & 5\\
+4 & 30--1361 & $281/200$ & 16\\
+5 & 6--40 & $4$ & 7\\
+5 & 40--200 & $5/2$ & 3\\
+5 & 200--10100 & $33/20$ & 8\\\bottomrule
+\end{tabular}\end{center}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In (i) the strict inequality opposite to \eqref{test} is verified for each $k$. In (ii) the interval of $t$ is bisected until Lemma~\ref{interp} applies on each piece. The upper bounds for $Z_B$ are obtained in Section~\ref{comp}.
+\end{proof}
+
+\section{Small indices}\label{small}
+For $k=1$ the theorem is the Faber--Krahn inequality. For $2\le k\le3$ and $k<d$ the inequalities of Faber--Krahn and Hong--Krahn--Szeg\H o give
+\[
+ M_k\ \ge\ \frac{1+(k-1)2^{1/p}}k\,\lambda_B ,
+\]
+and the right side exceeds $\Mst(k)$. The remaining cases are $d=k=4$, and $k=4,5$ for $d=5$.
+
+\subsection{The case \texorpdfstring{$d=k=4$}{d=k=4}}
+Suppose $M<\Mst(4)$ and put $y=2^{1/2}\lambda_B/\Mst(4)=1.037\ldots$. The last three normalized eigenvalues have a mean $a\ge y$. By Jensen's inequality $\sum_{i\le4}f(\lambda_i/M)\ge f(4-3a)+3f(a)$ for convex $f$, and this increases with $a\ge1$. So Lemma~\ref{lower} applies with the list $(4-3y,y,y,y)$, and
+\[
+ Z_B(x/\Mst(4))\ \ge\ 4F(x)+\ee^{-x(4-3y)}+3\ee^{-xy}-4\ee^{-x}.
+\]
+At $x=333/100$ the right side exceeds the left side by more than $0.0035$ (computer assisted). This is a contradiction.
+
+\subsection{A bound for the first eigenvalue when \texorpdfstring{$d=5$}{d=5}}
+\begin{lemma}[computer assisted]\label{first}
+Let $d=5$ and $k\in\{4,5\}$. If $M_k<\Mst(k)$, then $\lambda_1>\frac9{10}M_k$.
+\end{lemma}
+\begin{proof}
+Let $\rho=\frac9{10}$ and $\eta=(k-\rho)/(k-1)$. For convex $f$ we have $\sum_{i\le k}f(\lambda_i/M)\ge f(l)+(k-1)f\bigl(\frac{k-l}{k-1}\bigr)$ with $l=\lambda_1/M\le1$, and this decreases in $l$. If $l\le\rho$, Lemma~\ref{lower} applies with the list $(\rho,\eta,\dots,\eta)$. At $x=\frac92$ the resulting lower bound exceeds $Z_B(x/\Mst(k))$ by more than $0.0002$ for $k=4$ and by more than $0.0005$ for $k=5$, a contradiction.
+\end{proof}
+
+We also use $\lambda_B>20.19$ and $P_1<10.46$, which can be checked by hand, together with $2^{2/5}>1.319$, $4^{2/5}<1.742$ and $5^{2/5}<1.904$. They give
+\begin{equation}\label{ratios}
+ 2^{2/5}\frac{\lambda_B}{\Mst(4)}>\frac{31}{30},\qquad \frac{\lambda_B}{\Mst(5)}>\frac{749}{1000}\qquad(d=5).
+\end{equation}
+
+\subsection{The case \texorpdfstring{$d=5$, $k=4$}{d=5, k=4}}
+If $M<\Mst(4)$, then $\lambda_2/M>\frac{31}{30}$ by \eqref{ratios} and the Hong--Krahn--Szeg\H o inequality. Hence $\lambda_1/M<4-3\cdot\frac{31}{30}=\frac9{10}$, in contradiction to Lemma~\ref{first}.
+
+\subsection{The case \texorpdfstring{$d=k=5$}{d=k=5}}
+Let $u_1,\dots,u_k$ be real orthonormal eigenfunctions for $\lambda_1,\dots,\lambda_k$ and put
+\[
+ \Psi=(u_1,\dots,u_k),\qquad r=|\Psi|,\qquad \omega=\Psi/r\ \text{ where }r>0,\qquad R=\frac1k\int_\Omega|\nabla r|^2 .
+\]
+Since $r\in H^1_0(\Omega)$ and $\int r^2=k$, we have $R\ge\lambda_1$. For a unit vector $e\in\R^k$ consider $G_e=(e\cdot\Psi-cr)_+$ with $c=\frac35$. It is supported where $\Psi$ lies in a cone about $e$. Let $\EE$ denote the average over $e$ in the unit sphere $S^{k-1}$, and let $v$ be one coordinate of $e$. Put
+\begin{equation}\label{kappa}
+\begin{gathered}
+ \gamma=\EE\,(v-c)_+^2,\qquad L=\frac{\EE\bigl[(1-v^2)\mathbf 1_{\{v>c\}}\bigr]}{(k-1)\gamma},\\
+ \kappa(w\cdot w')=\gamma^{-1}\,\EE\bigl[(e\cdot w-c)_+^2\,\mathbf 1_{\{e\cdot w'>c\}}\bigr]\qquad(w,w'\in S^{k-1}).
+\end{gathered}
+\end{equation}
+
+\begin{proposition}\label{cone}
+Suppose $\kappa(\tau)\le a+b\tau^2$ for $-1\le\tau\le1$. Then
+\[
+ \lambda_B\Bigl(a+\frac bk\Bigr)^{-1/p}\ \le\ R+L\,(M_k-R).
+\]
+\end{proposition}
+\begin{proof}
+Extend $G_e$ by zero to the set where $r=0$. It is a Lipschitz function of $\Psi$ and belongs to $H^1_0(\Omega)$, and all gradients vanish almost everywhere on $\{r=0\}$. Where $r>0$ write $v=e\cdot\omega$. On $\{v>c\}$,
+\[
+ \nabla G_e=(v-c)\nabla r+r\,\nabla(e\cdot\omega).
+\]
+Given $v$, the projection of $e$ to the tangent space of $S^{k-1}$ at $\omega$ has mean zero and covariance $\frac{1-v^2}{k-1}I$. The mixed term therefore vanishes after averaging over $e$. With $|\nabla\Psi|^2=|\nabla r|^2+r^2|\nabla\omega|^2$ and $\int|\nabla\Psi|^2=kM_k$ we obtain
+\[
+ \frac1{k\gamma}\,\EE\int_\Omega|\nabla G_e|^2=R+L\,(M_k-R).
+\]
+Let $V_e$ be the volume fraction of $\{r>0,\ e\cdot\omega>c\}$ in $\Omega$ and $m_e=(k\gamma)^{-1}\int G_e^2$, so that $\EE m_e=1$. The Faber--Krahn inequality on this set, for a function in $H^1_0(\Omega)$ that vanishes outside it, and Jensen's inequality with the weight $m_e$ give
+\[
+ \frac1{k\gamma}\,\EE\int_\Omega|\nabla G_e|^2\ \ge\ \lambda_B\,\EE\bigl[m_eV_e^{-1/p}\bigr]\ \ge\ \lambda_B\bigl(\EE[m_eV_e]\bigr)^{-1/p}.
+\]
+Directions with $m_e=0$ may be omitted. By Fubini's theorem, with both integrals over $\{r>0\}$,
+\[
+ \EE[m_eV_e]=\frac1{kV}\iint r(x)^2\kappa\bigl(\omega(x)\cdot\omega(y)\bigr)\,dx\,dy\ \le\ a+\frac bk ,
+\]
+because $\int r^2=k$ and $\int r^2(\omega\cdot w)^2=\int(\Psi\cdot w)^2=1$ for every unit vector $w$.
+\end{proof}
+
+\begin{lemma}[computer assisted]\label{cap}
+Let $k=5$ and $c=\frac35$. Then $L=\frac{181}{46}$ and $\kappa(\tau)\le\frac1{40}+\frac98\tau^2$ for $-1\le\tau\le1$.
+\end{lemma}
+\begin{proof}
+A coordinate of a uniform vector on $S^4$ has a density proportional to $1-v^2$. Hence
+\[
+ L=\frac{\int_c^1(1-v^2)^2\,dv}{4\int_c^1(v-c)^2(1-v^2)\,dv},\qquad \int_c^1(v-c)^2(1-v^2)\,dv=\frac{184}{46875},
+\]
+which gives $L=\frac{181}{46}$. The function $\kappa$ is nondecreasing. To see this, compare two positions of $w'$ by the reflection that exchanges them. It pairs larger values of $(e\cdot w-c)_+^2$ with the cap about the position closer to $w$. It is therefore enough to prove the bound with $\kappa$ taken at the right end and the quadratic at the left end of each of 40 equal intervals of $[0,1]$, since $\kappa(\tau)\le\kappa(0)$ for $\tau<0$.
+
+For given $v=e\cdot w$, the event $e\cdot w'>c$ means that a coordinate of a uniform vector on $S^3$ exceeds
+\[
+ q=\frac{c-\tau v}{\sqrt{(1-\tau^2)(1-v^2)}} .
+\]
+Its density satisfies $\frac2\pi\sqrt{1-\xi^2}\le\frac{100}{157}\bigl(1-\frac{\xi^2}2-\frac{\xi^4}8\bigr)$, and it is symmetric. We divide $[c,1]$ into 30 equal cells, integrate the polynomial weight $(v-c)^2(1-v^2)$ exactly, and use a rational lower bound for $q$ on each cell. The resulting 1200 cell bounds are computed in rational arithmetic and show that the claim holds with a margin of more than $6\cdot10^{-4}$.
+\end{proof}
+
+\begin{proof}[Conclusion for $d=k=5$]
+Suppose $M<\Mst(5)$. By Lemma~\ref{cap}, $a+b/k=\frac1{40}+\frac9{40}=\frac14$. Lemma~\ref{first} gives $R\ge\lambda_1>\frac9{10}M$. Since $L>1$, Proposition~\ref{cone} yields
+\[
+ 4^{2/5}\lambda_B\ \le\ R+L(M-R)\ <\ \Bigl(\frac9{10}+\frac1{10}\cdot\frac{181}{46}\Bigr)\Mst(5).
+\]
+By \eqref{ratios} the left side is larger than $\frac{749}{1000}\,4^{2/5}\Mst(5)$. But $16\bigl(\frac{749}{1000}\bigr)^5>\bigl(\frac9{10}+\frac{181}{460}\bigr)^5$, a contradiction.
+\end{proof}
+
+Together with Corollary~\ref{largek} and Proposition~\ref{ranges} this proves the inequality in Theorem~\ref{main} for all $k$. Equality holds for the ball at $k=1$, so $A_d$ is best possible.\qed
+
+\section{Failure in high dimension}\label{high}
+\begin{proof}[Proof of Theorem~\ref{fail}]
+The second eigenvalue of the ball has multiplicity $d$ and $P_1=4\Gamma(p+1)^{2/p}$. Hence
+\[
+ M_{d+1}-\Mst(d+1)=\frac d{d+1}\bigl(j_{p,1}^2-j_{p-1,1}^2\bigr)-\frac p{p+1}P_1\bigl((d+1)^{1/p}-1\bigr).
+\]
+For $2\le d\le150$ the sign is verified in interval arithmetic. The difference is $0.167\ldots$ for $d=35$ and $-0.098\ldots$ for $d=36$.
+
+Let $d\ge150$, so $p\ge75$, and write $j=j_{p-1,1}$. By Payne, P\'olya and Weinberger \cite{PPW}, $\lambda_2-\lambda_1\le\frac4d\lambda_1$, so the first term is less than $\frac2pj^2$. Stirling's formula gives $\Gamma(p+1)^{2/p}\ge p^2/\ee^2$, and $(d+1)^{1/p}-1\ge\frac1p\log(2p+1)$. The second term is therefore at least $\frac{4p^2}{\ee^2(p+1)}\log(2p+1)$, and it remains to show that
+\[
+ \Bigl(\frac jp\Bigr)^2\le\frac2{\ee^2}\,\frac p{p+1}\log(2p+1).
+\]
+The trial function $(1-|x|^2)^5$ gives $j^2/p^2\le\frac{10(p+10)}{9p}$, which decreases in $p$, while the right side increases. At $p=75$ the two sides are at most $\frac{34}{27}<1.26$ and at least $1.34$.
+\end{proof}
+
+\section{The computations}\label{comp}
+All comparisons are made with outward rounding in ball arithmetic, or in rational arithmetic for Lemma~\ref{cap} and \eqref{ratios}.
+
+\subsection*{The spectrum of the ball for \texorpdfstring{$3\le d\le5$}{3<=d<=5}}
+The eigenvalues are the squares of the positive zeros of $J_\nu$ with $\nu=\ell+p-1$, $\ell\ge0$, with multiplicity $2\ell+1$, $(\ell+1)^2$ and $(\ell+1)(\ell+2)(2\ell+3)/6$ for $d=3,4,5$. For $\nu\ge\frac12$ the function $\sqrt\rho J_\nu(\rho)$ satisfies $f''+\bigl(1-(\nu^2-\frac14)\rho^{-2}\bigr)f=0$. By Sturm's comparison theorem consecutive zeros are at least $\pi$ apart, and there is no zero below $\sqrt{\nu^2-1/4}$. The signs of $J_\nu$ on a grid of step two therefore determine all zeros up to a cutoff $\Lambda$. We take $\Lambda=72$ for $d=3,4$ and $\Lambda=112$ for $d=5$. This gives $630$, $619$ and $1503$ intervals, each containing one zero, and they are refined by bisection. For the remaining eigenvalues
+\[
+ \sum_{\lambda\ge\Lambda^2}\ee^{-t\lambda}\le\ee^{-3t\Lambda^2/4}Z_B(t/4)\le\ee^{-3t\Lambda^2/4}\,\frac{\omega_d}{(\pi t)^p}.
+\]
+
+\subsection*{The spectrum of the disc}
+For $0\le\ell<56$ the first $17$ zeros of $J_\ell$ are isolated in the same way. No zero is smaller than $\max(2,\ell)$, and beyond $2$ the zeros are more than $3$ apart. For the omitted zeros McCann's inequality \cite{Mc} gives $j_{\ell,n}^2\ge\ell^2+\pi^2(n-\frac14)^2$. The sums over the omitted $\ell$ and $n$ are bounded by geometric series and by the integrals $1+\sqrt{\pi/t}$ and $1+\frac1{2\sqrt{\pi t}}$ for the unrestricted sums in the other variable.
+
+\subsection*{Supplementary material}
+\begin{sloppypar}
+The programs \texttt{check\_dirichlet\_shift.py} (Corollary~\ref{largek}), \texttt{check\_planar\_shift.py} (Proposition~\ref{ranges}(i)), \texttt{check\_heat\_range.py} ($d=3,4$), \texttt{check\_odd\_multiplier.py} ($d=5$, with a second computation for Section~\ref{small}), \texttt{check\_five\_cap\_rational.py} (Lemma~\ref{cap} and \eqref{ratios}) and \texttt{certify\_shift\_threshold.py} (Theorem~\ref{fail}) reproduce the computations. Each runs in a few seconds.
+\end{sloppypar}
+
+\subsection*{Use of AI systems}
+The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).
+
+\begin{thebibliography}{99}
+\bibitem{Be} F. A. Berezin, Covariant and contravariant symbols of operators, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{36} (1972), 1134--1167.
+\bibitem{BF} L. Brasco and G. Franzina, \href{https://cvgmt.sns.it/media/doc/paper/520/HKSp_final_rev.pdf}{On the Hong--Krahn--Szego inequality for the $p$-Laplace operator}, Manuscripta Math. \textbf{141} (2013), 537--557.
+\bibitem{F} G. Faber, Beweis, dass unter allen homogenen Membranen von gleicher Fl\"ache und gleicher Spannung die kreisf\"ormige den tiefsten Grundton gibt, Sitzungsber. Bayer. Akad. Wiss. M\"unchen (1923), 169--172.
+\bibitem{G2} D. Goel, \href{https://doi.org/10.5281/zenodo.25628498}{P\'olya's (1954) conjecture holds for sums of Dirichlet eigenvalues on every finite-volume open set}, preprint, version~1, 25 December 2026.
+\bibitem{G3} D. Goel, \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3, December 2026.
+\bibitem{HH} E. M. Harrell II and L. Hermi, \href{https://doi.org/10.1080/03605302.2011.595865}{On Riesz means of eigenvalues}, Comm. Partial Differential Equations \textbf{36} (2011), 1521--1543. Theorem numbers refer to \href{https://arxiv.org/abs/0712.4088}{arXiv:0712.4088}.
+\bibitem{K1} E. Krahn, \"Uber eine von Rayleigh formulierte Minimaleigenschaft des Kreises, Math. Ann. \textbf{94} (1925), 97--100.
+\bibitem{K2} E. Krahn, \"Uber Minimaleigenschaften der Kugel in drei und mehr Dimensionen, Acta Comm. Univ. Dorpat. A \textbf{9} (1926), 1--44.
+\bibitem{LY} P. Li and S.-T. Yau, On the Schr\"odinger equation and the eigenvalue problem, Comm. Math. Phys. \textbf{88} (1983), 309--318.
+\bibitem{L} J. M. Luttinger, \href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities}, J. Math. Phys. \textbf{14} (1973), 586--593.
+\bibitem{Mc} R. C. McCann, Lower bounds for the zeros of Bessel functions, Proc. Amer. Math. Soc. \textbf{64} (1977), 101--103.
+\bibitem{Me} A. D. Melas, A lower bound for sums of eigenvalues of the Laplacian, Proc. Amer. Math. Soc. \textbf{131} (2003), 631--636.
+\bibitem{PPW} L. E. Payne, G. P\'olya and H. F. Weinberger, On the ratio of consecutive eigenvalues, J. Math. and Phys. \textbf{35} (1956), 289--298.
+\bibitem{riesz} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
+\end{thebibliography}
+\end{document}

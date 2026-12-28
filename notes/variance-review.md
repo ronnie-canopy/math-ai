@@ -1,6 +1,6 @@
 # Codex partial referee report on forest variance and Gaussian smoothing
 
-27 December 2026 · [Heat draft, pp. 17–23](../papers/heat.pdf#page=17) · 27d9d3da421162a4
+27 December 2026 · [Heat draft, pp. 17–23](../papers/heat-trace-bound.pdf#page=17) · 27d9d3da421162a4
 
 The [previous report](slow-loop-review.md) gave a lower bound proportional to variance squared divided by mean excess. For identical standardized inputs the current candidate bounds the best stability coefficient between absolute multiples of the variance itself. The upper factor is two. The exact optimal coefficient remains unknown.
 

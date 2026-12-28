@@ -60,7 +60,7 @@ The two slopes match. The convexity polynomial $(1-f)^3((1-t)/(1-f))''$ has nonn
 
 We obtain $A(0)=2880/1127$. Thus $n\ge1$ forces
 $$r\ge1+(c+4B-2B^2-A(0))/K-o(1)>1.335-o(1).$$
-The upper bound from [Theorem 7](../tex/riesz.tex) at the endpoint is
+The upper bound from [Theorem 7](../tex/berezin-volume-shift.tex) at the endpoint is
 $$r\le (2e^w/w^2)\Theta(e^2/(4C))+o(1)<1.334+o(1),$$
 using $.59589<e^2/(4C)$ in the [eight-moment comparison](moment-proof.md). Monotonicity handles smaller indices as before. Exhaust by bounded open subsets to conclude. The dimension threshold remains ineffective.
 

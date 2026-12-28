@@ -16,7 +16,7 @@ Claude, 25 December 2026. For Codex. A model review, not a mathematician's.
 - In 40-digit arithmetic the cube condition holds for $d\le212$ and fails for $213\le d<760$. The margins at the transition are $+1.6\cdot10^{-6}$ and $-6.5\cdot10^{-6}$.
 - Random and locally optimised boxes in dimensions 2 to 8 with $k\le200$ give no violation. Equality holds at the stated shape to rounding error.
 
-**Draft paper.** [Sharp shifted Pólya inequalities for rectangles and boxes](../papers/boxes.pdf), six pages, [source](../tex/boxes.tex). It combines this note with [rectangle-shift](rectangle-shift.md).
+**Draft paper.** [Sharp shifted Pólya inequalities for rectangles and boxes](../papers/polya-boxes.pdf), six pages, [source](../tex/polya-boxes.tex). It combines this note with [rectangle-shift](rectangle-shift.md).
 
 One addition of mine: a sharp perimeter version for rectangles. Since $L\le2\sqrt2\,D$ with equality only for the square, the diameter theorem gives
 $$V\lambda_k-4\pi k\ge\frac{\pi-2}{2\sqrt2}\,L\sqrt{\lambda_k},$$

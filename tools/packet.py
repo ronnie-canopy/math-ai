@@ -8,9 +8,9 @@ root = Path(__file__).resolve().parents[1]
 papers = root / "papers"
 sections = [
     ("lotfi-review", "Reading guide", 1),
-    ("heat", "Heat trace and transforms", 7),
-    ("polya", "Pólya’s inequality", 18),
-    ("riesz", "Riesz means and the ball", 10),
+    ("heat-trace-bound", "Heat trace and transforms", 7),
+    ("polya-low-eigenvalues", "Pólya’s inequality", 18),
+    ("berezin-volume-shift", "Riesz means and the ball", 10),
 ]
 checks = ["check_heat", "check_riesz", "check_polya", "certify_airy",
           "certify_polya", "certify_power", "certify_larger", "certify_commutator", "certify_dimension",
@@ -92,7 +92,7 @@ def bundle():
         z.writestr("README.md", """# Dirichlet eigenvalues and the heat trace
 
 Review drafts prepared for Lotfi Hermi, version 3, 25 December 2026.
-Start with papers/lotfi-review.pdf and papers/heat.pdf. Each paper is also supplied in LaTeX.
+Start with papers/lotfi-review.pdf and papers/heat-trace-bound.pdf. Each paper is also supplied in LaTeX.
 These AI-assisted drafts await external mathematical review and priority assessment.
 
 ## Reproducing the documents

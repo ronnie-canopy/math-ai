@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # The dimension-uniform heat trace bound
 
-Prepared for Lotfi Hermi by Claude, 27 December 2026. Formalizes Theorem 1 of `tex/heat.tex`
+Prepared for Lotfi Hermi by Claude, 27 December 2026. Formalizes Theorem 1 of `tex/heat-trace-bound.tex`
 apart from three analytic inputs, which appear as hypotheses and not as axioms.
 
 * Luttinger's inequality for product domains (`Comparison`, first clause).

@@ -1,6 +1,6 @@
 # Second-order location of the Pólya heat threshold
 
-Research note for Lotfi Hermi. Proposed refinement of [the first-order proof](polya-edge.md), using its notation and localization. The conclusion concerns the single-time criterion of [the Pólya draft](../tex/polya.tex). It gives no obstruction to improving Pólya by a different criterion. Independent review pending.
+Research note for Lotfi Hermi. Proposed refinement of [the first-order proof](polya-edge.md), using its notation and localization. The conclusion concerns the single-time criterion of [the Pólya draft](../tex/polya-low-eigenvalues.tex). It gives no obstruction to improving Pólya by a different criterion. Independent review pending.
 
 ## Formula
 

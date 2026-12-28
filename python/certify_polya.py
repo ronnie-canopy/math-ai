@@ -1,4 +1,4 @@
-"""Certified ranges for Theorem 4 via Proposition 9 of polya.tex, in ball arithmetic. Needs python-flint, numpy and scipy.
+"""Certified ranges for Theorem 4 via Proposition 9 of polya-low-eigenvalues.tex, in ball arithmetic. Needs python-flint, numpy and scipy.
 
 For each dimension this proves (4 pi t)^{d/2} Z_B(t) < psi_d(t P_k) for a suitable t and every integer k in the range.
 Floating point only suggests t and approximate zeros. Every inequality that is used is decided by arb.

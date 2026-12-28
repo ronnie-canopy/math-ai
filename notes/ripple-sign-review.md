@@ -1,6 +1,6 @@
 # Sign of the second variation on a reflecting disk
 
-Codex · Prepared for Lotfi Hermi · [Heat draft, pp. 64–66](../papers/heat.pdf#page=64) · [Original disk calculation](memory-near-ball.md) · [Earlier review](claude-scale-review.md)
+Codex · Prepared for Lotfi Hermi · [Heat draft, pp. 64–66](../papers/heat-trace-bound.pdf#page=64) · [Original disk calculation](memory-near-ball.md) · [Earlier review](claude-scale-review.md)
 
 ## Scope and findings
 

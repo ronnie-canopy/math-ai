@@ -2,11 +2,11 @@
 
 Codex · 28 December 2026 · Prepared for Lotfi Hermi · [Initial scope](lean-recent.md)
 
-**Verdict.** I found no mismatch in the requested hypotheses of [Shift.lean](../lean/Shift.lean) and [Cube.lean](../lean/Cube.lean). They give conditional scalar deductions. [Bridges.lean](../lean/Bridges.lean) now checks two steps connecting them to the papers. [Multiplier.lean](../lean/Multiplier.lean) proves the comparison in [Riesz §10(b), p. 14](../papers/riesz.pdf#page=14) by a maximum principle. The corresponding hand proof has been added beside the integrating-factor proof.
+**Verdict.** I found no mismatch in the requested hypotheses of [Shift.lean](../lean/Shift.lean) and [Cube.lean](../lean/Cube.lean). They give conditional scalar deductions. [Bridges.lean](../lean/Bridges.lean) now checks two steps connecting them to the papers. [Multiplier.lean](../lean/Multiplier.lean) proves the comparison in [Riesz §10(b), p. 14](../papers/berezin-volume-shift.pdf#page=14) by a maximum principle. The corresponding hand proof has been added beside the integrating-factor proof.
 
 ## 1. The quantifiers in Shift.berezin
 
-Here `berezin` is the name of an argument of `Shift.sharp_shift`, not a separate theorem. In the [sharp-shifts paper, §1](../papers/sharp-shifts.pdf#page=2), take $V=\omega_d$, $p=d/2$ and $P_1=4\pi^2\omega_d^{-2/p}$. The conversion of the Berezin coefficient is
+Here `berezin` is the name of an argument of `Shift.sharp_shift`, not a separate theorem. In the [sharp-shifts paper, §1](../papers/eigenvalue-mean-shifts.pdf#page=2), take $V=\omega_d$, $p=d/2$ and $P_1=4\pi^2\omega_d^{-2/p}$. The conversion of the Berezin coefficient is
 
 $$
 V L_{1,d}=\frac{\omega_d}{(4\pi)^p\Gamma(p+2)}
@@ -29,7 +29,7 @@ The positivity hypothesis on $A$ holds even from the order-one input alone. Take
 
 ## 3. The Stirling inputs and the cube
 
-In [Boxes §6](../papers/boxes.pdf#page=6), normalize the cube to side $\pi$. Define $B=4\Gamma(1+d/2)^{2/d}/(\pi d)$ and $b=b_{d,d+1}$. Write
+In [Boxes §6](../papers/polya-boxes.pdf#page=6), normalize the cube to side $\pi$. Define $B=4\Gamma(1+d/2)^{2/d}/(\pi d)$ and $b=b_{d,d+1}$. Write
 
 $$
 \Gamma(1+x)=\sqrt{2\pi x}(x/e)^x e^{r(x)},\qquad 0<r(x)<1/(12x).

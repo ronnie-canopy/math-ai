@@ -22,7 +22,7 @@ The model was OpenAI's Codex. Claude reviewed the proof later. I found no email 
 
 ## Correction needed in the draft
 
-[heat.tex](../tex/heat.tex) says Geisinger and Weidl "report a numerical comparison through dimension 633". They claim more. Page 5 says their result "implies the conjectured inequality (6) for dimensions d ≤ 633". Page 19 says "in these dimensions conjecture (6) holds true". The basis is a numerical comparison over all t. Their (6) is Harrell–Hermi (4.8), and their paper takes d ≥ 2.
+[heat.tex](../tex/heat-trace-bound.tex) says Geisinger and Weidl "report a numerical comparison through dimension 633". They claim more. Page 5 says their result "implies the conjectured inequality (6) for dimensions d ≤ 633". Page 19 says "in these dimensions conjecture (6) holds true". The basis is a numerical comparison over all t. Their (6) is Harrell–Hermi (4.8), and their paper takes d ≥ 2.
 
 Proposed replacement:
 

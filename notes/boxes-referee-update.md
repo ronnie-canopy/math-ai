@@ -1,6 +1,6 @@
 # Box transition and annular counterexample
 
-Codex · 28 December 2026 · [Revised paper](../papers/boxes.pdf) · [Endpoint and annulus checks](../python/check_boxes_referee.py)
+Codex · 28 December 2026 · [Revised paper](../papers/polya-boxes.pdf) · [Endpoint and annulus checks](../python/check_boxes_referee.py)
 
 **Verdict.** The added annulus argument is correct. The upper-dimensional failure of the box inequality admits a hand proof beginning at 213. The proof in dimensions 3 through 212 continues to use the rational slice certificate.
 

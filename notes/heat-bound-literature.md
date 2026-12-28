@@ -1,6 +1,6 @@
 # A short route from Goel’s Riesz bound to the Harrell–Hermi conjecture
 
-Prepared for Lotfi Hermi · Codex · 27 December 2026 · [Heat draft, §§1–3](../papers/heat.pdf) · [Earlier literature review](literature.md)
+Prepared for Lotfi Hermi · Codex · 27 December 2026 · [Heat draft, §§1–3](../papers/heat-trace-bound.pdf) · [Earlier literature review](literature.md)
 
 **Main finding.** Assuming the second inequality of [Dave Goel, Theorem 1.1, (1.3), p. 2, version 1](https://doi.org/10.5281/zenodo.25628498), the Harrell–Hermi heat conjecture follows by hand in every dimension. The argument below gives the shift $3/2$ in place of $1$. It uses neither Cartesian powers nor an interval calculation. Goel's statement concerns Riesz means. The deduction and the choice of constants below are my own calculation for review.
 
@@ -8,7 +8,7 @@ Prepared for Lotfi Hermi · Codex · 27 December 2026 · [Heat draft, §§1–3]
 
 - [Harrell and Hermi (2011), p. 1538, (4.6)–(4.8)](https://faculty.fiu.edu/~lhermi/HarrellHermi2011.pdf#page=19) ask for the extra factor $\exp(-tV^{-2/d})$ in Kac's bound. They explain the positive-transform and spectral zeta consequences.
 - [Geisinger and Weidl, p. 19, (42)–(43)](https://arxiv.org/pdf/0909.1266#page=19) give a volume-only exponential via the inertia bound on a ball. Their separate numerical comparison with (42) reaches dimension 633. Failure of that comparison at higher dimensions leaves the conjecture open by that route.
-- [Goel, 25 December 2026, (1.3)](https://zenodo.org/records/25628498) gives a relative deficit of order $z^{-1/2}$ in Berezin's bound at large energy. This is the useful input here. The estimate for eigenvalue sums in his title is a different consequence. The [companion Riesz draft](../papers/riesz.pdf) already discusses (1.3) in connection with additive shifts of order $d$.
+- [Goel, 25 December 2026, (1.3)](https://zenodo.org/records/25628498) gives a relative deficit of order $z^{-1/2}$ in Berezin's bound at large energy. This is the useful input here. The estimate for eigenvalue sums in his title is a different consequence. The [companion Riesz draft](../papers/berezin-volume-shift.pdf) already discusses (1.3) in connection with additive shifts of order $d$.
 
 ## The deduction
 
@@ -79,7 +79,7 @@ The proof has a simple physical interpretation. The deficit in the density of st
 
 For the zeta consequence, integrating with $t^{q-1}/\Gamma(q)$ at $q>d/2$ improves the right side of Harrell–Hermi (4.7) by $(3/2)^{d/2-q}$. This factor is strictly less than one. The same argument preserves any positive Laplace mixture for which the integrals exist.
 
-The [main draft](../tex/heat.tex) proposes the stronger shift $(\pi e/6)d$ for $d\ge2$ and an optimal envelope across dimensions. The calculation here supplies neither that growth nor its sharpness. In dimension one $3/2$ already exceeds $\pi e/6$, consistent with sharpness across dimensions. The direct interval calculation gives still more.
+The [main draft](../tex/heat-trace-bound.tex) proposes the stronger shift $(\pi e/6)d$ for $d\ge2$ and an optimal envelope across dimensions. The calculation here supplies neither that growth nor its sharpness. In dimension one $3/2$ already exceeds $\pi e/6$, consistent with sharpness across dimensions. The direct interval calculation gives still more.
 
 **Suggested attribution for §1.** Goel's recent preprint, Theorem 1.1, also implies the original conjecture in every dimension by Laplace averaging and a ground-energy estimate. The proof below is independent of that preprint and addresses the optimal coefficient uniform in dimension.
 

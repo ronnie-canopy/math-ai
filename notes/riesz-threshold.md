@@ -1,6 +1,6 @@
 # When does the second cluster destabilize the ball?
 
-For Lotfi Hermi. Candidate theorem extending [Section 9](../tex/riesz.tex). Pending independent review. [Baur](https://arxiv.org/abs/2610.13256) treats eigenvalue sums and gives the order-one obstruction. The question here concerns higher real orders and a complete local test in a specified energy interval.
+For Lotfi Hermi. Candidate theorem extending [Section 9](../tex/berezin-volume-shift.tex). Pending independent review. [Baur](https://arxiv.org/abs/2610.13256) treats eigenvalue sums and gives the order-one obstruction. The question here concerns higher real orders and a complete local test in a specified energy interval.
 
 ## Claim
 

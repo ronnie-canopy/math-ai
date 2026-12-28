@@ -1,4 +1,4 @@
-"""Finite examples for the midpoint arguments in heat.tex, independent of (S)."""
+"""Finite examples for the midpoint arguments in heat-trace-bound.tex, independent of (S)."""
 import numpy as np
 from scipy.special import entr
 

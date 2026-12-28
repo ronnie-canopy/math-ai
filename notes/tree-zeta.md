@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi. Candidate results pending independent review. Priority open.
 
-Section 6 of the [heat draft](../tex/heat.tex) shows that the boundary correction $\Psi(\tau)$ for the ball is the limit of a transform of random trees on $n$ vertices. The error bound there is $C\sqrt\tau\,\log n/\sqrt n$. This note removes the logarithm for $\tau$ in a compact set, finds the exact constant, and explains why trees and the ball share the same limit. Both are sums over zeros with the same leading Airy term.
+Section 6 of the [heat draft](../tex/heat-trace-bound.tex) shows that the boundary correction $\Psi(\tau)$ for the ball is the limit of a transform of random trees on $n$ vertices. The error bound there is $C\sqrt\tau\,\log n/\sqrt n$. This note removes the logarithm for $\tau$ in a compact set, finds the exact constant, and explains why trees and the ball share the same limit. Both are sums over zeros with the same leading Airy term.
 
 Notation: $0<q<1$, $q=e^{-\epsilon}$. $T_{K_n}(1,q)$ is the Tutte polynomial of the complete graph, equal to $\sum_Tq^{M(T)}$ over labelled trees. The numbers $-\alpha_k$ are the zeros of the Airy function.
 

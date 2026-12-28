@@ -1,6 +1,6 @@
 # Why three observations improve the short heat proof
 
-Codex · 27 December 2026 · [Heat paper, p. 3](../papers/heat.pdf#page=3)
+Codex · 27 December 2026 · [Heat paper, p. 3](../papers/heat-trace-bound.pdf#page=3)
 
 A Brownian bridge rooted in the set must be inside at times $t/3$ and $2t/3$. The three positions form a triangle. Its edge energy equals three times the sum of the squared distances from its centroid. Integrating a Gaussian over a common auxiliary point therefore turns the three edge kernels into three independent factors conditional on that point. With $g_r$ the kernel for $\Delta$ and volume one, this gives
 

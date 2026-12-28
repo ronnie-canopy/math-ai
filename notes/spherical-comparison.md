@@ -2,7 +2,7 @@
 
 Prepared for Lotfi Hermi · 25 December 2026 · Candidate revision for independent review
 
-[Theorem 6](../papers/polya.pdf#page=2) · [Section 8](../papers/polya.pdf#page=12) · [Interval checks](../python/certify_dimension.py)
+[Theorem 6](../papers/polya-low-eigenvalues.pdf#page=2) · [Section 8](../papers/polya-low-eigenvalues.pdf#page=12) · [Interval checks](../python/certify_dimension.py)
 
 For every open set of finite positive volume, the proposed range is $k\le(Cd)^{d/2}$ for every $d\ge D$. The previous row for $3/2$ comes from the heat argument of Theorem 5. The others come from the [previous revision](priority-review.md).
 

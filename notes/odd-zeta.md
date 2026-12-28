@@ -2,7 +2,7 @@
 
 Prepared for Lotfi Hermi · 25 December 2026 · Candidate extension for review
 
-The starting point is Ashbaugh, Gesztesy, Hermi, Kirsten, Littlejohn and Tossounian, [Trace formulas applied to the Riemann zeta-function](https://arxiv.org/pdf/1812.00459), Theorems 2.8 and 2.9. The proposed extension uses [the counting bound and zeta limit, page 3](../papers/heat.pdf#page=3). The elementary integral identities below provide the link. The substantive candidate conclusion is convergence of the normalized integrands for all sequences attaining the optimal exponential rate.
+The starting point is Ashbaugh, Gesztesy, Hermi, Kirsten, Littlejohn and Tossounian, [Trace formulas applied to the Riemann zeta-function](https://arxiv.org/pdf/1812.00459), Theorems 2.8 and 2.9. The proposed extension uses [the counting bound and zeta limit, page 3](../papers/heat-trace-bound.pdf#page=3). The elementary integral identities below provide the link. The substantive candidate conclusion is convergence of the normalized integrands for all sequences attaining the optimal exponential rate.
 
 ## Recovering the interval formulas
 

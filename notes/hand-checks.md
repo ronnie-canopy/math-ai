@@ -4,7 +4,7 @@ Prepared for Lotfi Hermi by Codex · 27 December 2026 · Proposed replacements f
 
 ## Disc and three-ball for $t\ge 3/20$
 
-Use the notation and the planar bridge bound in [Sections 7–8 of the heat draft](../tex/heat.tex). The following argument needs no numerical Bessel brackets. The key is to estimate the excited states separately from the ground state.
+Use the notation and the planar bridge bound in [Sections 7–8 of the heat draft](../tex/heat-trace-bound.tex). The following argument needs no numerical Bessel brackets. The key is to estimate the excited states separately from the ground state.
 
 The first two Dirichlet eigenvalues of the unit disc satisfy
 $$
@@ -42,7 +42,7 @@ Together with the short-time argument this leaves only $1/1000<t<3/20$ for the [
 
 ## A polynomial bound in the Pólya commutator argument
 
-In the explicit-dimensions part of [the Pólya draft](../tex/polya.tex), put $w=14/5$, $t=1-x/w$. To show $xS(x)\le(43/20)t^2$ it suffices to bound
+In the explicit-dimensions part of [the Pólya draft](../tex/polya-low-eigenvalues.tex), put $w=14/5$, $t=1-x/w$. To show $xS(x)\le(43/20)t^2$ it suffices to bound
 $$
 P(t)=\tfrac{14}{5}(1-t)(4t^8-1.45t^2+2.8t+.361).
 $$

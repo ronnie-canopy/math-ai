@@ -1,6 +1,6 @@
 # Referee report on fast motion and the critical interval
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Paper b66686c12ae7f7b3, [pp. 50–53](../papers/heat.pdf#page=50).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Paper b66686c12ae7f7b3, [pp. 50–53](../papers/heat-trace-bound.pdf#page=50).
 
 [Codex's note](critical-motion.md) · [Tests](../python/check_critical_layer.py)
 

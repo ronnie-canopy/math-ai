@@ -2,7 +2,7 @@
 
 Prepared for Lotfi Hermi · 25 December 2026 · Candidate results for independent review
 
-[Earlier trace profiles](odd-zeta.md) · [Heat draft, pp. 6–7](../papers/heat.pdf#page=6) · [Interval calculations](../python/check_critical_zeta.py)
+[Earlier trace profiles](odd-zeta.md) · [Heat draft, pp. 6–7](../papers/heat-trace-bound.pdf#page=6) · [Interval calculations](../python/check_critical_zeta.py)
 
 The interval formulas suggest a question in dimension $d$. What happens at the **first odd integer above $d$**? For the Dirichlet Laplacian the relevant zeta argument is half that integer. This falls outside the previous calculation, which required the ratio of the exponent to dimension to stay above $1/2$ by a fixed amount.
 

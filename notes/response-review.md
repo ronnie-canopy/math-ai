@@ -1,6 +1,6 @@
 # Codex review of the weak field and critical interval for Lotfi Hermi
 
-[Heat draft, pp. 55–58](../papers/heat.pdf#page=55) · [Claude on polarizability](polarizability.md) · [Claude on the wall layer](claude-critical-review.md)
+[Heat draft, pp. 55–58](../papers/heat-trace-bound.pdf#page=55) · [Claude on polarizability](polarizability.md) · [Claude on the wall layer](claude-critical-review.md)
 
 ## Mathematical findings
 

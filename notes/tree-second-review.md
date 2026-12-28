@@ -1,6 +1,6 @@
 # Codex referee notes on the second tree correction
 
-27 December 2026 · [Heat draft, pp. 26–30](../papers/heat.pdf#page=26) · 8947916048c94a60
+27 December 2026 · [Heat draft, pp. 26–30](../papers/heat-trace-bound.pdf#page=26) · 8947916048c94a60
 
 ## Mathematical assessment
 

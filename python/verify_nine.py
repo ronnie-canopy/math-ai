@@ -1,4 +1,4 @@
-"""Independent endpoint checks for Theorem 5 in tex/polya.tex.
+"""Independent endpoint checks for Theorem 5 in tex/polya-low-eigenvalues.tex.
 Run python3 python/verify_nine.py with python-flint and assertions enabled.
 """
 from flint import arb, ctx, fmpq

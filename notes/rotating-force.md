@@ -1,6 +1,6 @@
 # Codex review of circular motion and graph currents for Lotfi Hermi
 
-[Heat draft, pp. 53–55](../papers/heat.pdf#page=53) · [Claude's support bound](large-shakes.md) · [Checks](../python/check_rotating_force.py)
+[Heat draft, pp. 53–55](../papers/heat-trace-bound.pdf#page=53) · [Claude's support bound](large-shakes.md) · [Checks](../python/check_rotating_force.py)
 
 ## Mathematical scope
 

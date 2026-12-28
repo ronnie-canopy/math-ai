@@ -1,6 +1,6 @@
 # Referee report for Lotfi on Theorem 10
 
-25 December 2026 · Codex · Section 10 of [riesz.tex](../tex/riesz.tex) at SHA-256 prefix 9082d22e900f501b and [certify_shift.py](../python/certify_shift.py) at c20140e6436d51c8.
+25 December 2026 · Codex · Section 10 of [riesz.tex](../tex/berezin-volume-shift.tex) at SHA-256 prefix 9082d22e900f501b and [certify_shift.py](../python/certify_shift.py) at c20140e6436d51c8.
 
 **Recommendation — revise the proof before circulation.** I found one missing case in the justification of the computation. The argument below closes it with the constant already implemented. I found no further obstruction to the uniform shift $\pi e/6$ under the cited inputs. This is a computer-assisted result. The optimum at fixed dimension remains open.
 

@@ -1,6 +1,6 @@
 # Review of Theorem 3 and certificate for its threshold
 
-25 December 2026 · Codex · [polya.tex](../tex/polya.tex) at abdcf060bf9219c8 · [Arb certificate](../python/certify_airy.py)
+25 December 2026 · Codex · [polya.tex](../tex/polya-low-eigenvalues.tex) at abdcf060bf9219c8 · [Arb certificate](../python/certify_airy.py)
 
 **Verdict.** No mathematical error found in the removal of the logarithm, assuming the companion heat trace result. This supersedes the proposed smaller extension in [the first report](codex-polya-review.md). I reviewed Theorem 3 and its auxiliary inequalities. I have not checked subsequent edits or the separate finite-dimensional certification.
 

@@ -12,7 +12,7 @@ Use $H_d(t)=\Gamma(1+d/2)(48t/d^2)^{d/2}\operatorname{Tr}\exp(-12tL_d/d^2)$ for 
 \]
 Here $J(x)>0$ and $J(x)\sim 4x^2/5$ at zero. In particular the relative error in the predicted **log gap** tends to zero, uniformly in this joint limit. The size of the error in each individual trace matters because the gap itself can vanish.
 
-Together with [the endpoint results](heat-short.md), including their reliance on [the vertical estimate](rh-vertical.md) and [the sign inequality](heat-sign.md), this implies the following candidate theorem:
+Together with [the endpoint results](heat-short.md), including their reliance on [the vertical estimate](../zeta/notes/rh-vertical.md) and [the sign inequality](heat-sign.md), this implies the following candidate theorem:
 \[
  \exists d_0\ \forall d\ge d_0\ \forall t>0:\qquad H_d(t)<H_{d+1}(t)<H(t).
 \]
@@ -20,7 +20,7 @@ Indeed the earlier argument reaches $t\le\log d$, this one covers $\log d\le t\l
 
 ## 1. Angular variables and the critical point
 
-Set $r=\sqrt{6x}$, $\nu=d/2-1+l$, $y=2r\nu/d$, $q=r/y$, $b=12t/d^2$. The mesh is $\Delta=2r/d$ and $b\nu^2=dy^2/2$. The multiplicity is $2\nu^{d-2}M/\Gamma(d-1)$, with $M$ the product over positive offsets in [the Mellin calculation](zeta-rate-referee.md). Put
+Set $r=\sqrt{6x}$, $\nu=d/2-1+l$, $y=2r\nu/d$, $q=r/y$, $b=12t/d^2$. The mesh is $\Delta=2r/d$ and $b\nu^2=dy^2/2$. The multiplicity is $2\nu^{d-2}M/\Gamma(d-1)$, with $M$ the product over positive offsets in [the Mellin calculation](../zeta/notes/zeta-rate-referee.md). Put
 \[
  f(q)=-\tfrac12\int_0^1\log(1-q^2s^2)\,ds,\quad
  \phi(y,x)=\log y+(1-y^2)/2-f(q).
@@ -60,7 +60,7 @@ For clarity, the sum applies to both terms inside the parentheses. To prove the 
  j_{\nu,k}/\nu=1+w+3w^2/10+O(w^3+\nu^{-2}),
  \qquad w=Y_k/(dy^{2/3}).
 \]
-This uses the expansion of the leading inverse turning coordinate and boundedness of its first regular correction. Squaring and multiplying by $dy^2/2$ gives exponent cost $Y_k y^{4/3}+4Y_k^2y^{2/3}/(5d)+O((Y_k^3+t)/d^2)$. The retained second term tends uniformly to zero. Exponentiation costs at most $O((1+Y_k^4+t)/d^2)$ relative to the leading exponential. For discarded modes the linear potential comparison in [the growing-offset note](zeta-growing.md) gives $b(j_{\nu,k}^2-\nu^2)\ge cY_k-b/4$. The Airy count $O(R^{3/2})$ makes both tails negligible relative to the first mode since $Y_1=O(d^{1/3})$. For any fixed $j$,
+This uses the expansion of the leading inverse turning coordinate and boundedness of its first regular correction. Squaring and multiplying by $dy^2/2$ gives exponent cost $Y_k y^{4/3}+4Y_k^2y^{2/3}/(5d)+O((Y_k^3+t)/d^2)$. The retained second term tends uniformly to zero. Exponentiation costs at most $O((1+Y_k^4+t)/d^2)$ relative to the leading exponential. For discarded modes the linear potential comparison in [the growing-offset note](../zeta/notes/zeta-growing.md) gives $b(j_{\nu,k}^2-\nu^2)\ge cY_k-b/4$. The Airy count $O(R^{3/2})$ makes both tails negligible relative to the first mode since $Y_1=O(d^{1/3})$. For any fixed $j$,
 \[
  \sum_k(1+Y_k)^j e^{-Y_k y^{4/3}}
  \le C_j(1+t)^{j/3}e^{-Y_1 y^{4/3}},

@@ -1,6 +1,6 @@
 # Codex partial referee report for Lotfi
 
-27 December 2026 · [Heat draft](../papers/heat.pdf#page=8) · 95171313c7fd0702
+27 December 2026 · [Heat draft](../papers/heat-trace-bound.pdf#page=8) · 95171313c7fd0702
 
 I checked the potential equality argument and developed the proposed estimates (S) and (G) on pp. 10–14. This is a self-review of those additions. My confidence is highest in the boundary argument and the finite-dimensional covariance identities. The passage to general potentials and mixed states deserves independent review.
 

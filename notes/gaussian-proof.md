@@ -2,7 +2,7 @@
 
 Codex · 27 December 2026 · Proposed proof, independent review pending.
 
-The [cycle proof on pp. 6–7](../papers/heat.pdf#page=6) gets both the dimension-uniform upper envelope and the mixed-state bound (M) without Luttinger, min–max comparison or an infinite-dimensional path measure. It still uses free heat kernel domination for the Dirichlet application. Sharpness on balls uses the separate lower argument. For a finite cycle the essential input is [Chen, Dafnis and Paouris, Theorem 1(i)](https://arxiv.org/pdf/1306.2410#page=2).
+The [cycle proof on pp. 6–7](../papers/heat-trace-bound.pdf#page=6) gets both the dimension-uniform upper envelope and the mixed-state bound (M) without Luttinger, min–max comparison or an infinite-dimensional path measure. It still uses free heat kernel domination for the Dirichlet application. Sharpness on balls uses the separate lower argument. For a finite cycle the essential input is [Chen, Dafnis and Paouris, Theorem 1(i)](https://arxiv.org/pdf/1306.2410#page=2).
 
 ## Why the cycle inequality works
 

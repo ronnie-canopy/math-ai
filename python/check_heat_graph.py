@@ -1,4 +1,4 @@
-"""Check the graph identity in Section 6 of heat.tex, using exact integers."""
+"""Check the graph identity in Section 6 of heat-trace-bound.tex, using exact integers."""
 from collections import Counter
 from itertools import combinations, product
 from math import comb

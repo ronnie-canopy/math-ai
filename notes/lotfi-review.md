@@ -6,9 +6,9 @@ The packet is ready for discussion. The mathematical arguments have been checked
 
 ## Versions and scope
 
-- [Heat trace](../tex/heat.tex) 67f516440caa9589. Compared with f7078d15b1f7e9bf. The revised abstract, motivation for Cartesian powers and explanation of sharpness leave the estimates unchanged. The first two pages give the dimension-uniform argument. Section 3 distinguishes the prefactor from the exponential shift.
-- [Pólya](../tex/polya.tex) efc876422c9fb699. Reviewed Section 8 starting at 67ea14d81f3b491c. The revised abstract and Theorem 6 agree. The new proof states the normalization changes, explains the cap limit and gives a dominating function and integral recurrence.
-- [Riesz means](../tex/riesz.tex) 0e551798ef06d320. Compared with fb1ae3e48aa183be. Revised introduction, reading order and companion reference only. The two ball comparisons have different quantifiers. The high-dimensional result does not assert exact maximization at fixed dimension.
+- [Heat trace](../tex/heat-trace-bound.tex) 67f516440caa9589. Compared with f7078d15b1f7e9bf. The revised abstract, motivation for Cartesian powers and explanation of sharpness leave the estimates unchanged. The first two pages give the dimension-uniform argument. Section 3 distinguishes the prefactor from the exponential shift.
+- [Pólya](../tex/polya-low-eigenvalues.tex) efc876422c9fb699. Reviewed Section 8 starting at 67ea14d81f3b491c. The revised abstract and Theorem 6 agree. The new proof states the normalization changes, explains the cap limit and gives a dominating function and integral recurrence.
+- [Riesz means](../tex/berezin-volume-shift.tex) 0e551798ef06d320. Compared with fb1ae3e48aa183be. Revised introduction, reading order and companion reference only. The two ball comparisons have different quantifiers. The high-dimensional result does not assert exact maximization at fixed dimension.
 
 ## Section 8 referee checks
 

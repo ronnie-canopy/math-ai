@@ -1,6 +1,6 @@
 # Referee report on Pólya's inequality for low eigenvalues
 
-25 December 2026 · Codex · [polya.tex](../tex/polya.tex) at a4c7535eedc2ba4e
+25 December 2026 · Codex · [polya.tex](../tex/polya-low-eigenvalues.tex) at a4c7535eedc2ba4e
 
 ## Verdict
 

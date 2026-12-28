@@ -1,4 +1,4 @@
-"""Ball arithmetic check of the explicit starting dimensions in Theorem 6 of polya.tex.
+"""Ball arithmetic check of the explicit starting dimensions in Theorem 6 of polya-low-eigenvalues.tex.
 
 For each pair (C, D) every quantity below is monotone in d, so one evaluation at d = D
 covers all d >= D. The check is  r_up < r_low  in the notation of Section 8.

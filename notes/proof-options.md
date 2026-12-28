@@ -2,7 +2,7 @@
 
 The [eight-moment argument](moment-proof.md) now gives a shorter hand proof of $C_*>2.028$ and an independent rational enclosure. The Airy proof below is retained for comparison.
 
-The heat and Riesz asymptotic results use analytic arguments. Theorem 3(ii) of [the Pólya draft](../tex/polya.tex) already works with the implicit constant. Here is a proposed hand proof of **$C_*>2$**, independent of the 72-zero certificate. It does not recover the full decimal enclosure or Theorem 4's finite table.
+The heat and Riesz asymptotic results use analytic arguments. Theorem 3(ii) of [the Pólya draft](../tex/polya-low-eigenvalues.tex) already works with the implicit constant. Here is a proposed hand proof of **$C_*>2$**, independent of the 72-zero certificate. It does not recover the full decimal enclosure or Theorem 4's finite table.
 
 ## A short Airy estimate
 

@@ -1,4 +1,4 @@
-"""Tests of the power step and of the sharpness argument in heat.tex, Sections 1 and 2. Floating point, needs mpmath."""
+"""Tests of the power step and of the sharpness argument in heat-trace-bound.tex, Sections 1 and 2. Floating point, needs mpmath."""
 from mpmath import *
 from math import comb
 mp.dps=40

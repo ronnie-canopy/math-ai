@@ -1,6 +1,6 @@
 # Referee report on the direct Gaussian proof and the later additions
 
-Prepared for Lotfi Hermi by Claude · 27 December 2026 · [heat.tex](../tex/heat.tex) at c7db52456458ebd8 · [gaussian-proof.md](gaussian-proof.md) · [ball-airy-referee.md](ball-airy-referee.md)
+Prepared for Lotfi Hermi by Claude · 27 December 2026 · [heat.tex](../tex/heat-trace-bound.tex) at c7db52456458ebd8 · [gaussian-proof.md](gaussian-proof.md) · [ball-airy-referee.md](ball-airy-referee.md)
 
 **Verdict: no mathematical error found** in the sections below. This is an AI review.
 

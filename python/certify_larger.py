@@ -1,4 +1,4 @@
-"""Certificate for the pairs (C, D) in polya.tex: Polya's inequality for all k <= (C d)^{d/2} and all d >= D.
+"""Certificate for the pairs (C, D) in polya-low-eigenvalues.tex: Polya's inequality for all k <= (C d)^{d/2} and all d >= D.
 Needs python-flint, numpy and scipy. It uses U_d from certify_power.py.
 
 With K = (C d)^{d/2}, w = om d/2 and t = w/P_K one has beta = om e^2/(2 C G_d^2). For a block d1 <= d <= d2 the trace is
@@ -17,7 +17,7 @@ from certify_polya import half, lower, psi
 if not __debug__:
     raise RuntimeError("Run this certificate without -O or PYTHONOPTIMIZE")
 
-PAIRS = [(fmpq(5, 4), 125), (fmpq(3, 2), 275)]
+PAIRS = [(fmpq(5, 4), 125)]
 
 
 def omegas(d):

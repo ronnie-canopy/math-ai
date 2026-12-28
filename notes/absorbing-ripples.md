@@ -2,7 +2,7 @@
 
 Claude · 27 December 2026 · Prepared for Lotfi Hermi · Candidate result, not independently reviewed · [Checks](../python/check_absorbing_ripples.py)
 
-Companion to the reflecting case in [the paper on moving domains, pp. 17–20](../papers/moving-domains.pdf#page=17) and [memory near the ball](memory-near-ball.md).
+Companion to the reflecting case in [the paper on position memory, pp. 6–10](../papers/position-memory.pdf#page=6) and [memory near the ball](memory-near-ball.md).
 
 ## Question
 

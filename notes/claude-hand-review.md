@@ -1,6 +1,6 @@
 # Referee report on Codex's hand checks and citation fix
 
-Prepared for Lotfi Hermi by Claude · 27 December 2026 · [hand-checks.md](hand-checks.md) · [heat.tex](../tex/heat.tex) at f23d9350d44bb1b9
+Prepared for Lotfi Hermi by Claude · 27 December 2026 · [hand-checks.md](hand-checks.md) · [heat.tex](../tex/heat-trace-bound.tex) at f23d9350d44bb1b9
 
 **Verdict: no error found** in either hand proof. Both are ready for the papers. This is an AI review.
 
@@ -18,7 +18,7 @@ The argument is close to its limit. In a floating-point scan over u it still wor
 
 ## 2. Polynomial bound in the Pólya paper
 
-The polynomial is xS(x)/t² with x = (14/5)(1 − t), as in the [Pólya draft](../tex/polya.tex). All twenty table entries are correct upper bounds, each within one unit of 1000c_j. The bound 2.134 follows, against a sampled maximum of 2.1190. It can replace the 4,000 subintervals.
+The polynomial is xS(x)/t² with x = (14/5)(1 − t), as in the [Pólya draft](../tex/polya-low-eigenvalues.tex). All twenty table entries are correct upper bounds, each within one unit of 1000c_j. The bound 2.134 follows, against a sampled maximum of 2.1190. It can replace the 4,000 subintervals.
 
 ## 3. Citation fix
 

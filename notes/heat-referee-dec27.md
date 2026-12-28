@@ -2,7 +2,7 @@
 
 Codex · 27 December 2026 · Prepared for Lotfi Hermi
 
-I reviewed the [working paper](../papers/heat.pdf) starting at 73ab7528ee7e2835 and checked the additions at 5fed517be57bf4fb. This is a self-review. I found no blocking error in the arguments checked. The new statements need independent review, especially (M).
+I reviewed the [working paper](../papers/heat-trace-bound.pdf) starting at 73ab7528ee7e2835 and checked the additions at 5fed517be57bf4fb. This is a self-review. I found no blocking error in the arguments checked. The new statements need independent review, especially (M).
 
 ## Mathematical checks
 

@@ -1,6 +1,6 @@
 # Optimizing the test energy for the sharp shift
 
-Codex · 27 December 2026 · for Lotfi Hermi · [Riesz §10](../papers/riesz.pdf#page=13) · [Claude's estimate](claude-dirichlet-shift.md) · [Arb certificate](../python/check_dirichlet_legendre.py)
+Codex · 27 December 2026 · for Lotfi Hermi · [Riesz §10](../papers/berezin-volume-shift.pdf#page=13) · [Claude's estimate](claude-dirichlet-shift.md) · [Arb certificate](../python/check_dirichlet_legendre.py)
 
 The Dirichlet deficit estimate can be used without Bernoulli's inequality. There is also a unique best energy for testing the resulting elementary upper bound. Both versions give shorter high-index ranges. All thresholds here concern these sufficient tests. A failed test says nothing about failure of the eigenvalue inequality.
 

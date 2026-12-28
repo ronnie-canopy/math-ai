@@ -52,7 +52,7 @@ The claim is
 \[
  \boxed{ H_d(t)=1-\sqrt{3\pi t}+4(1-1/d)t+O(t^{3/2}) }
 \]
-with an absolute implied constant. The point is uniformity in dimension. Use the starting-point bridge representation in [the earlier report](zeta-rate-referee.md). Write $h=\sqrt{24t}$, $c=h/d$, and take the first bridge coordinate $B$ and the independent transverse process
+with an absolute implied constant. The point is uniformity in dimension. Use the starting-point bridge representation in [the earlier report](../zeta/notes/zeta-rate-referee.md). Write $h=\sqrt{24t}$, $c=h/d$, and take the first bridge coordinate $B$ and the independent transverse process
 $Q(s)=d^{-1}\sum_{i=2}^d B_i(s)^2$ (zero in dimension one). Its supremum and circle Hölder seminorm of any exponent below $1/2$ have all fixed moments bounded independently of $d$. This follows by the triangle inequality, Gaussian increment estimates for a single bridge and the dyadic Hölder bound. More explicitly, the $L^p$ norm of the largest increment at dyadic level $j$ is at most $C_p 2^{j/p-j/2}$, and one sums these norms times $2^{\gamma j}$ for sufficiently large $p$. Squaring the path costs twice its supremum in the seminorm.
 
 Conditional on the paths the radial starting distance has distribution $r^d$ on $[0,1]$. If $c\|B\|_\infty\le1/4$ and $c^2d\|Q\|_\infty\le1/4$, the allowed nonnegative radii form the interval from zero up to
@@ -82,7 +82,7 @@ which proves the short-time claim after choosing $c_0$ small. No explicit numeri
 
 Take $P=5$ in the earlier [dimension comparison](heat-sign.md). For sufficiently large $d$ its window starts below $c_0d^{-4}$. This gives the stated overlap.
 
-The same argument removes the loss of $\epsilon$ at the origin in the undifferentiated remainder of [the vertical note](rh-vertical.md). The limiting profile has the boxed expansion with $1/d=0$. Also $H_1=-4t+O(t^{3/2})$ and each fixed $H_j$ has a Taylor expansion in $\sqrt t$ through order two with remainder $O_j(t^{3/2})$ by the excursion moments. For $j\ge2$ the coefficient of $t$ must vanish. To see this rigorously, evaluate the order-$j$ expansion at $t=d^{-P}$ with $P>2j$. Divide by $t$ and use $\epsilon<1/P$ in the vertical estimate. The error is $o(d^{-j})$, as are the short-time errors after division. Comparing the finite polynomial in $1/d$ with the boxed coefficient forces all the additional coefficients through $j$ to be zero.
+The same argument removes the loss of $\epsilon$ at the origin in the undifferentiated remainder of [the vertical note](../zeta/notes/rh-vertical.md). The limiting profile has the boxed expansion with $1/d=0$. Also $H_1=-4t+O(t^{3/2})$ and each fixed $H_j$ has a Taylor expansion in $\sqrt t$ through order two with remainder $O_j(t^{3/2})$ by the excursion moments. For $j\ge2$ the coefficient of $t$ must vanish. To see this rigorously, evaluate the order-$j$ expansion at $t=d^{-P}$ with $P>2j$. Divide by $t$ and use $\epsilon<1/P$ in the vertical estimate. The error is $o(d^{-j})$, as are the short-time errors after division. Comparing the finite polynomial in $1/d$ with the boxed coefficient forces all the additional coefficients through $j$ to be zero.
 
 For any fixed order $N\ge1$, on $0<t\le d^{-2N-2}$ the boxed formula therefore bounds the remainder by $O_N(t d^{-N-1})$. On $d^{-2N-2}\le t\le1$ use the vertical estimate one order deeper with $\epsilon<1/(2N+2)$, then drop the extra profile, which is $O_N(t)$. The order-zero case follows from order one. This last conclusion is conditional on the vertical argument.
 

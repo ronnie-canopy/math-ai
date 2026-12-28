@@ -1,6 +1,6 @@
 # Oscillator comparison for Lotfi Hermi
 
-Codex · 27 December 2026 · [Heat paper, pp. 47–50](../papers/heat.pdf#page=47) · [Claude's moving traps](moving-traps.md)
+Codex · 27 December 2026 · [Heat paper, pp. 47–50](../papers/heat-trace-bound.pdf#page=47) · [Claude's moving traps](moving-traps.md)
 
 ## Findings and referee response
 

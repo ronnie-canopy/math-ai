@@ -1,6 +1,6 @@
 # Referee report on the tree variance and the fermion section
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Versions reviewed: 27d9d3da421162a4 of [heat.tex](../tex/heat.tex) and the new section "Free fermions and the entropy of their density" of [riesz.tex](../tex/riesz.tex).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Versions reviewed: 27d9d3da421162a4 of [heat.tex](../tex/heat-trace-bound.tex) and the new section "Free fermions and the entropy of their density" of [riesz.tex](../tex/berezin-volume-shift.tex).
 
 **Verdict.** I found no mathematical error in either addition. The main theorem of the heat addition now has two independent proofs, Codex's and [mine](hypercontractive-stability.md).
 

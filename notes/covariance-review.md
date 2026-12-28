@@ -1,6 +1,6 @@
 # Position memory in boxes and balls
 
-Codex · Prepared for Lotfi Hermi · [Heat paper, pp. 58–60](../papers/heat.pdf#page=58) · [Claude’s conjecture and proof for transforms](reflected-diffusion.md)
+Codex · Prepared for Lotfi Hermi · [Heat paper, pp. 58–60](../papers/heat-trace-bound.pdf#page=58) · [Claude’s conjecture and proof for transforms](reflected-diffusion.md)
 
 ## Referee findings
 

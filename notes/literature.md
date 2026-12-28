@@ -1,6 +1,6 @@
 # Literature review of the heat trace draft
 
-25 December 2026 · Codex · [Paper](../papers/heat.pdf) · [Citation screen](citation-screen.md)
+25 December 2026 · Codex · [Paper](../papers/heat-trace-bound.pdf) · [Citation screen](citation-screen.md)
 
 ## Assessment
 

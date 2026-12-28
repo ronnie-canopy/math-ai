@@ -1,6 +1,6 @@
 # Codex partial review of the Gaussian width and motion formulas
 
-27 December 2026 · [Heat draft, pp. 22–28](../papers/heat.pdf#page=22) · d45784d5eee75268
+27 December 2026 · [Heat draft, pp. 22–28](../papers/heat-trace-bound.pdf#page=22) · d45784d5eee75268
 
 ## Mathematical assessment
 

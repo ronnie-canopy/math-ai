@@ -2,7 +2,7 @@
 
 Research note for Lotfi Hermi. Claude, 2026-12-25. It concerns [arXiv:2512.08966v4](https://arxiv.org/abs/2512.08966v4), "A Dynamical Approach to the Berezin–Li–Yau Inequality", 24 May 2026, the latest version on arXiv today. The author has not been contacted.
 
-**Conclusion.** Theorem 1.1 and Theorem 6.1 of the preprint are false as stated. So is the local step, Proposition 5.2 and (44). Theorem 9 of [riesz.tex](../tex/riesz.tex) is unaffected. The classical Berezin–Li–Yau inequality is also unaffected, since it has independent proofs.
+**Conclusion.** Theorem 1.1 and Theorem 6.1 of the preprint are false as stated. So is the local step, Proposition 5.2 and (44). Theorem 9 of [riesz.tex](../tex/berezin-volume-shift.tex) is unaffected. The classical Berezin–Li–Yau inequality is also unaffected, since it has independent proofs.
 
 **Priority.** [Matthias Baur](https://arxiv.org/pdf/2610.13256) already established the obstruction at order one. Footnote 1 gives the splitting argument in every dimension. Theorems 1.1 and 1.2 treat the planar problem. Sections 1–3 below are independent confirmations.
 

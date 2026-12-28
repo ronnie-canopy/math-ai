@@ -21,7 +21,7 @@ def version(name):
 
 
 def inputs():
-    return version("tex/heat.tex") + "/" + version("python/check_heat.py")
+    return version("tex/heat-trace-bound.tex") + "/" + version("python/check_heat.py")
 
 
 def stamp():
@@ -40,12 +40,12 @@ def entries(path):
 def status():
     subprocess.run(["git", "status", "--short", "--branch"], cwd=ROOT, check=False)
     print(CLAIMS.read_text().strip())
-    print("\nCurrent paper", version("tex/heat.tex"))
+    print("\nCurrent paper", version("tex/heat-trace-bound.tex"))
     reviews = entries(REVIEWS)
     print("No reviews recorded." if not reviews else "Review history")
     for record in reviews:
         line = record.splitlines()[0]
-        print("CURRENT" if line.endswith("@" + version("tex/heat.tex")) else "STALE", line)
+        print("CURRENT" if line.endswith("@" + version("tex/heat-trace-bound.tex")) else "STALE", line)
     runs = entries(RUNS)
     if runs:
         last = runs[-1].splitlines()[0]
@@ -136,7 +136,7 @@ def main():
             parser.error("Supply an entry without second-level headings.")
     with lock():
         if args.cmd == "review":
-            if version("tex/heat.tex") != args.version:
+            if version("tex/heat-trace-bound.tex") != args.version:
                 raise SystemExit("Paper changed. Compare the changes before recording a review.")
             append(REVIEWS, f"{args.model} · {args.verdict} @{args.version}\n\n{message}")
         elif args.cmd == "handoff":

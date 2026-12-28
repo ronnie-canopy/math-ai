@@ -1,6 +1,6 @@
 # Two short proofs for Lotfi Hermi
 
-Codex · 27 December 2026 · [Heat paper](../papers/heat.pdf) §1 · [Reflection and Goel review](goel-input-review.md) · [Checks](../python/check_heat_slices.py)
+Codex · 27 December 2026 · [Heat paper](../papers/heat-trace-bound.pdf) §1 · [Reflection and Goel review](goel-input-review.md) · [Checks](../python/check_heat_slices.py)
 
 **Candidate improvement.** Write $s=tV^{-2/d}$ and $A=(4\pi t)^{d/2}Z_\Omega(t)/V$. For any open set of finite positive volume the following two arguments give
 

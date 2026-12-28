@@ -2,7 +2,7 @@
 
 Codex · proposal for independent review · [Scalar checks](../python/check_heat_sign.py)
 
-Use the radius-one scale $b=d^2/12$ and the profiles of [the vertical expansion](rh-vertical.md). Put $B=\sqrt{24}\,\mathcal A$ for standard Brownian excursion area $\mathcal A$, $u=\sqrt t$, and $D=-t\partial_t$. Consider the explicit functions
+Use the radius-one scale $b=d^2/12$ and the profiles of [the vertical expansion](../zeta/notes/rh-vertical.md). Put $B=\sqrt{24}\,\mathcal A$ for standard Brownian excursion area $\mathcal A$, $u=\sqrt t$, and $D=-t\partial_t$. Consider the explicit functions
 \[
  H(t)=e^{-t}\mathbb E e^{-uB},\qquad
  H_1(t)=\tfrac{12}5 t(H+DH)-\tfrac85D(2D+1)H.
@@ -56,7 +56,7 @@ In powers of $v-.69$ the coefficients in ascending order are $.032112229,4.21073
 
 ## A three-moment inequality
 
-For $F(a)=\mathbb E U^a$ from [the bridge note](critical-zeta.md), and $a>0$, take Mellin transforms and divide by $\Gamma(a+1)$. The first coefficient in [the ball expansion](zeta-rate.md) is $C_1(a)=4a[3(a+2)F(a+1)-2(2a+1)F(a)]/5$. Thus
+For $F(a)=\mathbb E U^a$ from [the bridge note](critical-zeta.md), and $a>0$, take Mellin transforms and divide by $\Gamma(a+1)$. The first coefficient in [the ball expansion](../zeta/notes/zeta-rate.md) is $C_1(a)=4a[3(a+2)F(a+1)-2(2a+1)F(a)]/5$. Thus
 \[
  \boxed{(3a+11)F(a+1)+(a+1)F(a+2)<(4a+2)F(a).}
 \]
@@ -66,7 +66,7 @@ This holds also at $a=0$ by integrating the strict inequality with weight $t^{-1
 
 For each fixed $a>0$ the normalized spectral values $G_d(a)$ approach $F(a)$ strictly increasingly for sufficiently large $d$. The second-order expansion with $O(d^{-3})$ error gives $G_{d+1}-G_d=-C_1(a)/d^2+O(d^{-3})$. The assertion is uniform on compact positive offset intervals. This uses the radius-one normalization, which matters for signs.
 
-There is also a growing time interval. Assuming [the differentiated expansion](rh-vertical.md), for any fixed $P,Q>0$, for all sufficiently large $d$,
+There is also a growing time interval. Assuming [the differentiated expansion](../zeta/notes/rh-vertical.md), for any fixed $P,Q>0$, for all sufficiently large $d$,
 \[
  H_d(t)<H_{d+1}(t)<H(t)
  \quad\text{throughout } d^{-P}\le t\le Q\log d .

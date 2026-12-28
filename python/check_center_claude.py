@@ -1,4 +1,4 @@
-"""Tests for notes/claude-forest-review.md, against the stability parts of tex/heat.tex.
+"""Tests for notes/claude-forest-review.md, against the stability parts of tex/heat-trace-bound.tex.
 
 1. The local constant beta (1 - 2u / sinh 2u) in the potential stability estimate, from Gaussian widths.
 2. The common center estimate (G) on Gaussian inputs with separate widths and centers.

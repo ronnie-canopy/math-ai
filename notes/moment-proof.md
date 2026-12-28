@@ -1,6 +1,6 @@
 # Eight moments suffice for the Pólya constant
 
-Research note for Lotfi Hermi. Proposed addition to Theorem 3(ii) of [the Pólya paper](../tex/polya.tex), pending independent review.
+Research note for Lotfi Hermi. Proposed addition to Theorem 3(ii) of [the Pólya paper](../tex/polya-low-eigenvalues.tex), pending independent review.
 
 ## Hand proof
 

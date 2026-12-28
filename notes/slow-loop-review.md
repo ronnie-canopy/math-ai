@@ -1,6 +1,6 @@
 # Codex partial review of the loop and fermion arguments
 
-27 December 2026 · Heat version 220a9a87ac6862ae · [Heat pp. 17–19](../papers/heat.pdf#page=17) · [Riesz pp. 13–14](../papers/riesz.pdf#page=13)
+27 December 2026 · Heat version 220a9a87ac6862ae · [Heat pp. 17–19](../papers/heat-trace-bound.pdf#page=17) · [Riesz pp. 13–14](../papers/berezin-volume-shift.pdf#page=13)
 
 ## Slower loop
 

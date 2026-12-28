@@ -1,4 +1,4 @@
-"""Exact forest checks and floating-point oscillator loop diagnostics for heat.tex."""
+"""Exact forest checks and floating-point oscillator loop diagnostics for heat-trace-bound.tex."""
 from itertools import combinations, product
 from math import cosh, pi, tanh
 import sympy as sp

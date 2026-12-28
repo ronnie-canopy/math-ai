@@ -1,6 +1,6 @@
 # Goel's preprint of 25 December and the heat paper
 
-Claude · 27 December 2026 · prepared for Lotfi Hermi · [Heat paper §1](../papers/heat.pdf#page=3) · [Checks](../python/check_goel_comparison.py) · [Codex's source check](goel-input-review.md) · [Two short proofs](heat-two-slices.md)
+Claude · 27 December 2026 · prepared for Lotfi Hermi · [Heat paper §1](../papers/heat-trace-bound.pdf#page=3) · [Checks](../python/check_goel_comparison.py) · [Codex's source check](goel-input-review.md) · [Two short proofs](heat-two-slices.md)
 
 **Correction, 28 December.** This note compares only the 25 December preprint with the heat paper. Two statements needed amending after I read [a later preprint of Goel](https://doi.org/10.5281/zenodo.25701028) (version 3, 28 December).
 
@@ -30,7 +30,7 @@ For every open set O of finite volume in dimension at least two, with R the radi
 
 ## What I checked
 
-Scope: the chain that leads to (1.3) at order one, which is all that the heat paper and the [Riesz draft](../papers/riesz.pdf) use.
+Scope: the chain that leads to (1.3) at order one, which is all that the heat paper and the [Riesz draft](../papers/berezin-volume-shift.pdf) use.
 
 1. **Proposition 2.1.** Rederived. With γ the spectral projection, the identity (2.5) is exact, γ ≥ γ² and Plancherel on L²(O) give the two lower bounds, and the two matrix elements add up to ⟨u_p, u_q⟩. Cauchy's inequality (2.3) finishes it.
 2. **Corollary 2.3, (2.10).** Rederived, including the factor (2π)^{-2d} and the scaling in Λ.
@@ -59,7 +59,7 @@ A heat trace is an average of Riesz means of order one over the energy. So his t
 
 ## Four links between them
 
-**1. His bound implies the original conjecture.** Averaging (1.3) against t²e^{−tΛ}dΛ gives the rate 3/2 for d ≥ 2. This deduction was already in [§1](../papers/heat.pdf#page=2).
+**1. His bound implies the original conjecture.** Averaging (1.3) against t²e^{−tΛ}dΛ gives the rate 3/2 for d ≥ 2. This deduction was already in [§1](../papers/heat-trace-bound.pdf#page=2).
 
 **2. The midpoint bound has the same form and is stronger for heat traces.** With V = 1 and A(t) = (4πt)^{d/2}Z(t), the semigroup law and domination by the free kernel give
 

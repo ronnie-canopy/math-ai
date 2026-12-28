@@ -1,4 +1,4 @@
-"""Numerical diagnostics for the large-order limit in riesz.tex.
+"""Numerical diagnostics for the large-order limit in berezin-volume-shift.tex.
 Run with mpmath and python-flint. Riesz values here are interval trials, not global searches.
 """
 import mpmath as m

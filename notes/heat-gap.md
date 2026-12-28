@@ -19,7 +19,7 @@ The constant is best possible even at fixed $d$ by the limit at zero. Equivalent
  H_d(t)<e^{-4t/d}H(t),\qquad
  G_d(a)<\mathbb E\left(\frac{U}{1+4U/d}\right)^a\quad(a>0).
 \]
-The latter follows by the positive Mellin integral and $H(t)=\mathbb E e^{-t/U}$. The proof uses [heat-middle](heat-middle.md), [heat-sign](heat-sign.md) and Sections 1–2 of [rh-vertical](rh-vertical.md). It supplies no numerical $d_0$.
+The latter follows by the positive Mellin integral and $H(t)=\mathbb E e^{-t/U}$. The proof uses [heat-middle](heat-middle.md), [heat-sign](heat-sign.md) and Sections 1–2 of [rh-vertical](../zeta/notes/rh-vertical.md). It supplies no numerical $d_0$.
 
 ## 1. A uniform third boundary term
 

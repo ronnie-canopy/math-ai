@@ -1,4 +1,4 @@
-"""Ball arithmetic check of the cone average criterion, Section 9 of polya.tex, for d = 5,...,10. Needs python-flint, numpy and scipy.
+"""Ball arithmetic check of the cone average criterion, Section 9 of polya-low-eigenvalues.tex, for d = 5,...,10. Needs python-flint, numpy and scipy.
 
 Same proof and same profile g(s) = (s - s0)_+ (s + h) as certify_cones.py, now with -s0 < h < 0. There g is still
 nonnegative, nondecreasing and Lipschitz, which is all the proof uses. The grids are scaled by k^(-1/2).

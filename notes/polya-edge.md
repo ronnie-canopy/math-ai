@@ -1,6 +1,6 @@
 # How fast can the Pólya heat test approach its limiting constant?
 
-Research note for Lotfi Hermi. Candidate result for [the Pólya draft](../tex/polya.tex), Section 7. Independent review and priority checks pending.
+Research note for Lotfi Hermi. Candidate result for [the Pólya draft](../tex/polya-low-eigenvalues.tex), Section 7. Independent review and priority checks pending.
 
 ## Claim
 

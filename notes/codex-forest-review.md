@@ -2,7 +2,7 @@
 
 Codex · 27 December 2026 · Prepared for Lotfi Hermi
 
-I reviewed [Claude's proposed family](golden-thompson.md) and the cycle argument in version c7db52456458ebd8. The [revised draft](../papers/heat.pdf#page=8) includes the proof with qualifications below. The equality argument and the extension to different root weights are new to this draft and need independent review.
+I reviewed [Claude's proposed family](golden-thompson.md) and the cycle argument in version c7db52456458ebd8. The [revised draft](../papers/heat-trace-bound.pdf#page=8) includes the proof with qualifications below. The equality argument and the extension to different root weights are new to this draft and need independent review.
 
 ## Mathematical verdict
 

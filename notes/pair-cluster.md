@@ -58,6 +58,6 @@ For $x\le0$ we have $J(x)\le J(0)+K(t^2-1)$ since $K/w>B^2-cs$. Summing as befor
 $$-c\le J(0)n+K(r-n)+o(1),\qquad n=M^{-1}\#\{x_i\le0\},\quad r=R_2(p+w)/(w^2M).$$
 Here $A(0)=5936384/2929203$ and $J(0)<0$. Thus $n\ge1$ implies
 $$r\ge1+\frac{c+4B-2B^2-A(0)}K-o(1)>1.1939-o(1).$$
-At the proposed endpoint [Theorem 7](../tex/riesz.tex) gives
+At the proposed endpoint [Theorem 7](../tex/berezin-volume-shift.tex) gives
 $$r\le\frac{2e^w}{w^2}\Theta(e^2/(4\cdot2.37))+o(1)<1.19291+o(1),$$
 using $.779436<e^2/(4\cdot2.37)$ in the [eight-moment bound](moment-proof.md). The gap is strict. Apply [the endpoint reduction and exhaustion](cluster-optimization.md) to get the claim. The argument gives no explicit dimension threshold.

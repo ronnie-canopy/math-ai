@@ -131,3 +131,7 @@ The full text of [A remark on Pólya's conjecture at low frequencies](https://do
 - **What it covers.** [Freitas, Lagacé and Payette](https://arxiv.org/abs/1908.08441), with the same first author, describe it. In dimensions three and larger the eigenvalues up to λ₄ satisfy Pólya's inequality, and the number covered by the method grows exponentially with the dimension.
 - **Later work.** OpenAlex lists nine citing papers, from 2019 to 2026. Judging by the titles, and by the papers among them read earlier, none extends the range of k for general open sets.
 - **Consequence.** We found no earlier proof of the cases k = 5, 6 for d = 3 or of the other new rows of Theorem 4. MathSciNet has not been searched.
+
+## Update, 27 December 2026
+
+The full text of Freitas (2019) has now been read. Theorem 1 gives Pólya's inequality for k ≤ b(d) on bounded domains, and b(d) = 2F_d exactly. The remarks above that the text was not read are superseded. The doubling belongs to Freitas, and the draft on low eigenvalues now says so. See [the sources read](sources-read-dec27.md).

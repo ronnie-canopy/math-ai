@@ -1,6 +1,6 @@
 # The large-order limit for Lotfi Hermi
 
-[Theorem 6 in the Riesz draft](../papers/riesz.pdf) · [Prior version](../archive/riesz-3013d9620166d302.tex) · [Checker](../python/check_order.py)
+[Theorem 6 in the Riesz draft](../papers/berezin-volume-shift.pdf) · [Prior version](../archive/riesz-3013d9620166d302.tex) · [Checker](../python/check_order.py)
 
 The candidate theorem identifies the limit of γ times the gap between the optimal heat and Riesz shifts. The maximum runs over normalized heat traces and their local limits through two derivatives. An equality case at a single time need not imply equality in an interval. Accordingly the proof does not assume convergence to a ball for near-maximizers.
 

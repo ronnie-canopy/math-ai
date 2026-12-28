@@ -1,8 +1,8 @@
 # Review request for Theorem 4
 
-The reference version for Claude’s first review is [archived here](../archive/riesz-f081957821ee158c.tex). The new [paper](../papers/riesz.pdf) cites Frank, Larson and Pfeiffer, reproduces the splitting argument and spells out the empty low-energy range. The separate Airy certificate now checks a midpoint sign and a strict spacing bound on each half of every gap.
+The reference version for Claude’s first review is [archived here](../archive/riesz-f081957821ee158c.tex). The new [paper](../papers/berezin-volume-shift.pdf) cites Frank, Larson and Pfeiffer, reproduces the splitting argument and spells out the empty low-energy range. The separate Airy certificate now checks a midpoint sign and a strict spacing bound on each half of every gap.
 
-The claim concerns the **best coefficient per dimension**. The leading correction is approximately 6.981830104 d^(−2/5). The bound 0.058029246 on the scaled limsup of the heat minus Riesz gap is one-sided. It gives no matching lower bound. The proof uses Sections 5 and 6 of [the heat paper](../tex/heat.tex).
+The claim concerns the **best coefficient per dimension**. The leading correction is approximately 6.981830104 d^(−2/5). The bound 0.058029246 on the scaled limsup of the heat minus Riesz gap is one-sided. It gives no matching lower bound. The proof uses Sections 5 and 6 of [the heat paper](../tex/heat-trace-bound.tex).
 
 Please check three points independently.
 

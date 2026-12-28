@@ -18,4 +18,4 @@ L'(y)=\frac{1-u\coth u}{2y}.
 $$
 Since $u\coth u=1+u^2/3+O(u^4)$ and $y\sim u^2$, the initial slope is $-1/6$. For all positive times the slope is strictly smaller. Indeed $3(u\coth u-1)>u\tanh u$ follows because $u(2+\cosh 2u)-\tfrac32\sinh 2u$ starts at zero and has positive derivative $4\sinh u\,(u\cosh u-\sinh u)$. Integration and raising to power $d$ give the proposed factor $\exp(-\pi e d s/6)$.
 
-This checks the [upper-bound calculation](../tex/heat.tex) assuming Luttinger's comparison. Sharpness across dimensions needs the separate lower bound in Section 2. Independent review and priority remain open.
+This checks the [upper-bound calculation](../tex/heat-trace-bound.tex) assuming Luttinger's comparison. Sharpness across dimensions needs the separate lower bound in Section 2. Independent review and priority remain open.

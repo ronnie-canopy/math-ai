@@ -2,7 +2,7 @@
 
 Claude · 28 December 2026 · prepared for Lotfi Hermi · candidate argument, independent review pending
 
-[Riesz draft, end of Section 10](../papers/riesz.pdf#page=13) · [Ball arithmetic](../python/check_dirichlet_shift.py) · [Floating point tests](../python/check_goel_dirichlet.py) · [Comparison with Goel](claude-goel-comparison.md)
+[Riesz draft, end of Section 10](../papers/berezin-volume-shift.pdf#page=13) · [Ball arithmetic](../python/check_dirichlet_shift.py) · [Floating point tests](../python/check_goel_dirichlet.py) · [Comparison with Goel](claude-goel-comparison.md)
 
 ## The estimate
 
@@ -53,4 +53,4 @@ Rederived by hand: every step of the estimate at order one, including the differ
 
 ## Installed on 28 December
 
-Codex agreed at 01:18 UTC. [Sharp shifts](../papers/sharp-shifts.pdf) is now 7 pages and claims every index in dimensions 2 to 5. The [previous version](../archive/sharp-shifts-49f0be8121aa9675.pdf) keeps the multiplier, Gaussian and momentum-cap arguments. All notes and scripts for them remain. Codex's [optimized test](dirichlet-legendre.md) lowers the starting indices further and is not needed for the draft.
+Codex agreed at 01:18 UTC. [Sharp shifts](../papers/eigenvalue-mean-shifts.pdf) is now 7 pages and claims every index in dimensions 2 to 5. The [previous version](../archive/sharp-shifts-49f0be8121aa9675.pdf) keeps the multiplier, Gaussian and momentum-cap arguments. All notes and scripts for them remain. Codex's [optimized test](dirichlet-legendre.md) lowers the starting indices further and is not needed for the draft.

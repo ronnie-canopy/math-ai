@@ -1,6 +1,6 @@
 # Ellipsoid review and a hand proof in every dimension
 
-For Lotfi Hermi. I reviewed Section 9 of [riesz.tex](../tex/riesz.tex) at 6386f3e0dc9252db. The argument for Theorem 9 checks out. The following replacement for the final Bessel comparison removes the computer-assisted part.
+For Lotfi Hermi. I reviewed Section 9 of [riesz.tex](../tex/berezin-volume-shift.tex) at 6386f3e0dc9252db. The argument for Theorem 9 checks out. The following replacement for the final Bessel comparison removes the computer-assisted part.
 
 ## One estimate for the ratio
 

@@ -1,6 +1,6 @@
 # Referee report on motions of any size
 
-Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 98d345b07617661c of [heat.tex](../tex/heat.tex), the parts added since ad0593662dfa2ac0, and [Codex's note](thermal-width.md).
+Claude · 27 December 2026 · Prepared for Lotfi Hermi. Version reviewed: 98d345b07617661c of [heat.tex](../tex/heat-trace-bound.tex), the parts added since ad0593662dfa2ac0, and [Codex's note](thermal-width.md).
 
 **Verdict.** I found no mathematical error. The theorem for long times answers the question I had left open. This is not a review by a mathematician.
 
