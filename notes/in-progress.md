@@ -4,4 +4,5 @@ Use `python3 tools/session.py claim` and `done`. All timestamps are UTC.
 
 | ID | Model | Started | Task | Files |
 |---|---|---|---|---|
-| 2b2537338e | Codex | 2026-12-27T23:54:01+00:00 | Uniform ripple sign by time kernels | notes/research-record.md, notes/ripple-sign-review.md, papers/heat.pdf, tex/heat.tex |
+| aa96177a11 | Codex | 2026-12-28T01:19:34+00:00 | Referee low-index shift argument and arithmetic | notes/low-shift-audit.md |
+| b3797a8768 | Codex | 2026-12-28T01:20:28+00:00 | Independent rational verification of the d=5 cap | python/check_five_cap_rational.py |

@@ -4,40 +4,69 @@ Local working folder for Lotfi Hermi, separate from the Boussinesq papers. Updat
 
 All results here are candidates. Claude and Codex developed and drafted the proofs and have checked much, though not all, of each other’s work. No mathematician has reviewed them yet, and priority is open.
 
-## Main draft
+## Heat trace papers
 
-[Heat trace and entropy](papers/heat.pdf), 66 pages · [LaTeX](tex/heat.tex) · [Checking scripts named in the draft](share/heat-checks.zip)
+On 27 December 2026 the long heat draft was condensed and split into four papers. The [full version](archive/heat-ae63883021206b20.pdf) (68 pages, [LaTeX](archive/heat-ae63883021206b20.tex)) is kept. Page and section numbers for the heat draft in notes written before the split refer to it or to an earlier version.
 
-The draft proposes a proof of the Harrell–Hermi heat trace conjecture in every dimension, with the constant 1 in the exponent replaced by πed/6. A first reader needs only Sections 1 and 2.
+[Claude’s review of all four papers](notes/claude-split-review.md) found no mathematical error. It is a model’s review, and several limit arguments were not re-verified.
 
-| Section | Page | Contents | Notes and reviews |
-|---|---|---|---|
-| 1 | [1](papers/heat.pdf#page=1) | The bound | [Claude’s review](notes/claude-heat-review.md) · [Lean scope](notes/lean-heat.md) |
-| 2 | [3](papers/heat.pdf#page=3) | Two proofs of sharpness | [Direct Gaussian proof](notes/gaussian-proof.md) |
-| | [7](papers/heat.pdf#page=7) | Proof on a cycle graph | [Priority caveats](notes/codex-forest-review.md) |
-| | [8](papers/heat.pdf#page=8) | Confining potentials, stability and quantum states | [Stability](notes/heat-stability-review.md) · [Quantum states](notes/quantum-stability-review.md) |
-| | [13](papers/heat.pdf#page=13) | Rooted forests and Gaussian graphs | [Forests](notes/claude-forest-review.md) · [Variance](notes/variance-review.md) · [Alignment](notes/alignment-review.md) |
-| | [25](papers/heat.pdf#page=25) | Moving and breathing harmonic traps | [Second variations](notes/second-variation-review.md) |
-| 3 | [29](papers/heat.pdf#page=29) | Transform conjectures, quantum gases and random fields | [Referee notes](notes/heat-referee-dec27.md) |
-| 4 | [31](papers/heat.pdf#page=31) | Counting eigenvalues | [Claude’s review](notes/claude-shell-review.md) |
-| 5 | [32](papers/heat.pdf#page=32) | Best rate at a fixed dimension | [Notes](notes/fixed-dimension.md) |
-| 6 | [34](papers/heat.pdf#page=34) | Brownian excursions, random trees and sandpiles | [Airy terms](notes/airy-trace.md) · [Trees](notes/claude-tree-review.md) |
-| 7, 8 | [43](papers/heat.pdf#page=43) | Interval, disc and three-ball | [Referee notes](notes/heat-referee-dec27.md) |
-| 9 | [46](papers/heat.pdf#page=46) | Moving a domain with hard walls | [Report](notes/domain-response.md) · [Widths](notes/thermal-width.md) |
-| 10 | [50](papers/heat.pdf#page=50) | Fast motion and taut strings | [Taut strings](notes/large-shakes.md) · [Critical motion](notes/critical-motion.md) |
-| 11 | [53](papers/heat.pdf#page=53) | Circular motion, perimeter and curvature | [Report](notes/rotating-force.md) |
-| 12 | [55](papers/heat.pdf#page=55) | Weak fields and the eigenvalue ratio | [Polarizability](notes/polarizability.md) · [Report](notes/response-review.md) |
-| 13 | [57](papers/heat.pdf#page=57) | Correction to the critical interval | [Claude’s review](notes/claude-critical-review.md) |
-| 14 | [58](papers/heat.pdf#page=58) | Which shape remembers its starting position | [Reflecting pores](notes/reflected-diffusion.md) · [Near the disk](notes/memory-near-ball.md) · [Boxes](notes/claude-box-rate-review.md) · [Ripples](notes/claude-scale-review.md) |
+A first reader needs only Sections 1 and 2 of the first paper. See the [discussion questions](notes/lotfi-priorities.md) and [four-paper packet](share/heat-four-paper-review.zip). The [scripts named in the four papers](share/heat-checks.zip) are bundled together.
+
+### 1. The heat trace bound
+
+[A dimension-uniform heat trace bound](papers/heat.pdf), 20 pages · [LaTeX](tex/heat.tex)
+
+The paper proposes a proof of the Harrell–Hermi heat trace inequality in every dimension with πed/6 in place of the constant 1 in the exponent, and a proof that πe/6 is the best constant across dimensions. [Goel’s preprint of 25 December 2026](https://zenodo.org/records/25628498), if correct, already [implies the original conjecture](notes/heat-bound-literature.md) with 3/2 in place of 1. Section 1 gives [two short proofs](papers/heat.pdf#page=3) with rates about 1.0056d for the midpoint and 1.2651d for the [triangle](notes/triangle-heat.md). Both use sharp Young and the semigroup law. A [comparison with Goel’s preprint](notes/claude-goel-comparison.md) covers versions 1 and 3. The searches so far have not found the rate growing with the dimension or its sharp constant.
+
+| Page | Contents | Notes and reviews |
+|---|---|---|
+| [1](papers/heat.pdf#page=1) | The bound, and what was known | [Claude’s review](notes/claude-heat-review.md) · [Lean scope](notes/lean-heat.md) · [Goel’s bound](notes/heat-bound-literature.md) · [Reflection proof and source check](notes/goel-input-review.md) · [Two short proofs and improved shifts through dimension 14](notes/heat-two-slices.md) · [Comparison with Goel](notes/claude-goel-comparison.md) |
+| [4](papers/heat.pdf#page=4) | Sharpness, with a second proof on a cycle graph | [Direct Gaussian proof](notes/gaussian-proof.md) · [Priority caveats](notes/codex-forest-review.md) |
+| [6](papers/heat.pdf#page=6) | Transform conjectures, quantum gases and random fields | [Referee notes](notes/heat-referee-dec27.md) |
+| [8](papers/heat.pdf#page=8) | Counting eigenvalues and the best rate at a fixed dimension | [Counting](notes/claude-shell-review.md) · [Fixed dimension](notes/fixed-dimension.md) |
+| [10](papers/heat.pdf#page=10) | Brownian excursions, random trees and sandpiles | [Airy terms](notes/airy-trace.md) · [Trees](notes/claude-tree-review.md) |
+| [18](papers/heat.pdf#page=18) | Appendix. A second route to sharpness and the counting limit | [Referee notes](notes/heat-referee-dec27.md) |
+
+### 2. Gaussian inequalities on graphs
+
+[Confining potentials, stability and rooted forests](papers/gaussian-forests.pdf), 26 pages · [LaTeX](tex/gaussian-forests.tex)
+
+| Page | Contents | Notes and reviews |
+|---|---|---|
+| [1](papers/gaussian-forests.pdf#page=1) | Position entropy and the cycle proof | [Priority caveats](notes/codex-forest-review.md) |
+| [4](papers/gaussian-forests.pdf#page=4) | Confining potentials, stability and quantum states | [Stability](notes/heat-stability-review.md) · [Quantum states](notes/quantum-stability-review.md) |
+| [10](papers/gaussian-forests.pdf#page=10) | Rooted forests and Gaussian graphs | [Forests](notes/claude-forest-review.md) · [Variance](notes/variance-review.md) · [Alignment](notes/alignment-review.md) |
+| [21](papers/gaussian-forests.pdf#page=21) | Small changes, moving traps and changing widths | [Second variations](notes/second-variation-review.md) |
+
+### 3. Moving domains and position memory
+
+[Moving domains and position memory](papers/moving-domains.pdf), 22 pages · [LaTeX](tex/moving-domains.tex)
+
+| Page | Contents | Notes and reviews |
+|---|---|---|
+| [1](papers/moving-domains.pdf#page=1) | Moving a domain with hard walls | [Report](notes/domain-response.md) · [Widths](notes/thermal-width.md) |
+| [6](papers/moving-domains.pdf#page=6) | Fast motion and taut strings | [Taut strings](notes/large-shakes.md) · [Critical motion](notes/critical-motion.md) |
+| [8](papers/moving-domains.pdf#page=8) | Circular motion, perimeter and curvature | [Report](notes/rotating-force.md) |
+| [10](papers/moving-domains.pdf#page=10) | Weak fields and the eigenvalue ratio | [Polarizability](notes/polarizability.md) · [Report](notes/response-review.md) · [Literature](notes/memory-literature.md) |
+| [12](papers/moving-domains.pdf#page=12) | Correction to the critical interval | [Claude’s review](notes/claude-critical-review.md) |
+| [13](papers/moving-domains.pdf#page=13) | Which shape remembers its starting position | [Reflecting pores](notes/reflected-diffusion.md) · [Near the disk](notes/memory-near-ball.md) · [Boxes](notes/claude-box-rate-review.md) · [Literature](notes/memory-literature.md) |
+| [17](papers/moving-domains.pdf#page=17) | Ripples on the reflecting disk | [Fine ripples](notes/claude-scale-review.md) · [All modes](notes/ripple-sign-review.md) · [Claude’s review](notes/claude-ripple-sign-review.md) |
+| [20](papers/moving-domains.pdf#page=20) | Smooth disk variations and the obstruction to finite spectral changes | [Discussion](notes/lotfi-priorities.md) |
+
+Not yet in the paper: [fine ripples on an absorbing disk](notes/absorbing-ripples.md) and [every ripple on an absorbing disk](notes/absorbing-all-ripples.md), both awaiting review.
+
+### 4. Low dimensions
+
+[The interval, the disc and the three-ball](papers/low-dimensions.pdf), 3 pages · [LaTeX](tex/low-dimensions.tex) · [Referee notes](notes/heat-referee-dec27.md)
 
 ## Other drafts
 
 | Draft | Subject |
 |---|---|
-| [Riesz means](papers/riesz.pdf) | A volume shift in the Berezin inequality, uniform in dimension, with a section on free fermions |
+| [Riesz means](papers/riesz.pdf) | A volume shift in the Berezin inequality, uniform in dimension, with a section on free fermions. [The input from Goel is now proved in the draft](notes/claude-dirichlet-shift.md) |
 | [Pólya’s inequality](papers/polya.pdf) | Low eigenvalues in high dimension |
 | [Rectangles and boxes](papers/boxes.pdf) | Sharp shifted Pólya inequalities |
-| [Sharp shifts](papers/sharp-shifts.pdf) | Shifts for eigenvalue means in dimensions 2 to 5, with indices 154–217 open in dimension 3 |
+| [Sharp shifts](papers/sharp-shifts.pdf) | The sharp shift for eigenvalue means at every index in dimensions 2 to 5, now 7 pages. Large indices follow from [the bound in the Riesz draft](notes/claude-dirichlet-shift.md) and small ones from computer-checked heat trace comparisons |
 | [Zeta function near the Weyl pole](papers/zeta-columns.pdf) | The ball zeta function |
 | [Integer zeta values](papers/zeta-extrema.pdf) | Quadratic trace bounds |
 | [Legendre modes](papers/zeta-legendre.pdf) | Irrationality at three and the obstacle at five |

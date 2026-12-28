@@ -7,7 +7,7 @@
 \usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}\sffamily LOTFI HERMI\quad / \quad RESEARCH DRAFT}
-\fancyhead[R]{\small\color{ink}\sffamily 25 DECEMBER 2026}
+\fancyhead[R]{\small\color{ink}\sffamily 28 DECEMBER 2026}
 \fancyfoot[L]{\small\color{sea}\sffamily \shorttitle}
 \fancyfoot[R]{\sffamily\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
@@ -22,151 +22,59 @@
 \newcommand{\shorttitle}{Sharp shifts for Dirichlet eigenvalue means}
 \hypersetup{pdftitle={Sharp shifts for Dirichlet eigenvalue means}}
 \draft{Sharp shifts for Dirichlet eigenvalue means}
-How much can one add to the Li--Yau lower bound if only the volume and dimension are given? The first eigenvalue of a ball sets a ceiling. The calculations here suggest that the same ceiling works at every index in dimensions two, four and five.
+How much can one add to the Li--Yau lower bound if only the volume and dimension are given? The first eigenvalue of a ball sets a ceiling. We propose a proof that this ceiling is reached at every index in dimensions two to five.
 
 \heading{The proposed bound}
-Let $\Omega$ be open with the volume $\omega_d$ of the unit ball $B$, let $p=d/2$ and put $P_k=(2\pi)^2(k/\omega_d^2)^{1/p}$. For general finite positive volume $V$ multiply the following right side by $(\omega_d/V)^{2/d}$.
-\[
- \boxed{\displaystyle \frac1k\sum_{i=1}^k\lambda_i(\Omega)
- \ \ge\ \lambda_1(B)+\frac{p}{p+1}(P_k-P_1)}
-\]
-The Laplacian has Dirichlet boundary conditions. Equality holds for $B$ at $k=1$. This is a claim about averages. It does not settle P\'olya's conjecture for individual eigenvalues.
+Let $\Omega$ be open with the volume $\omega_d$ of the unit ball $B$. Put $p=d/2$, $P_k=(2\pi)^2(k/\omega_d^2)^{1/p}$ and $M_k=k^{-1}\sum_{i\le k}\lambda_i(\Omega)$ for the Dirichlet Laplacian.
 
-\begin{center}\begin{tabular}{cll}\toprule
-$d$ & Coverage in this draft & Critical step\\\midrule
-2 & All positive integers & Joint constraints for $22\le k\le33$\\
-3 & $k\le153$ or $k\ge218$ & Middle range under review\\
-4 & All positive integers & Heat and Fourier ranges overlap at 1360--1361\\
-5 & All positive integers & Cone estimates for $k=4,5$\\\bottomrule
+\textbf{Theorem (candidate, computer assisted).} For $2\le d\le5$ and every $k\ge1$,
+\[
+ \boxed{\displaystyle M_k\ \ge\ M_*(k):=\frac{p}{p+1}P_k+A,\qquad A=\lambda_1(B)-\frac{p}{p+1}P_1 .}
+\]
+For general finite positive volume $V$ multiply the right side by $(\omega_d/V)^{2/d}$. Equality holds for $B$ at $k=1$, so $A$ cannot be increased. This is a claim about averages. It does not settle P\'olya's conjecture for individual eigenvalues. The same statement is false for every $d\ge36$, by the ball itself at $k=d+1$.
+
+\begin{center}\begin{tabular}{ccccc}\toprule
+$d$ & $A$ & Small $k$ & Heat trace & Resolvent\\\midrule
+2 & $3.7832$ & 1 & 2--21 & 12 onward\\
+3 & $6.3616$ & 1--2 & 3--153 & 48 onward\\
+4 & $9.3486$ & 1--4 & 5--1361 & 214 onward\\
+5 & $12.7229$ & 1--5 & 6--10100 & 1032 onward\\\bottomrule
 \end{tabular}\end{center}
+
+Small $k$ means the bounds of Faber--Krahn and Hong--Krahn--Szeg\H o, with an extra argument at $k=4$ in dimension four and at $k=4,5$ in dimension five.
+
 \heading{How to read the arguments}
-Start with the reflection identity in Section 1. Section 2 gives the lower ranges and a preliminary resolvent estimate. Section 3 improves the upper ranges in odd dimensions. Sections 4 and 5 give the two stages of the planar proof. The later estimates supersede the preliminary ranges.
+Section 1 treats all large $k$ on one page. Section 2 gives the heat trace bound in dimensions three to five and the special small indices. Section 3 treats the plane.
 
-These are candidate computer-assisted arguments prepared for Lotfi Hermi. They build on Goel's Fourier method, heat trace rearrangement and the Harrell--Hermi monotonicity theorem. Independent mathematical review and a priority check remain pending. Local file names refer to the accompanying research folder.
+These are candidate arguments prepared for Lotfi Hermi. They build on Goel's Fourier method, Luttinger's heat trace inequality and the Harrell--Hermi monotonicity theorem. Independent mathematical review and a priority check remain pending. An earlier version closed the middle indices with Fourier multipliers and linear programming. It is kept in the archive of the accompanying research folder.
 \tableofcontents
-\start{The four-dimensional comparison}
 
+\start{Large indices}
 
-
-\textbf{Claim.} For the Dirichlet Laplacian on an open set in $\mathbb R^4$ of volume $\omega_4=\pi^2/2$ and every $k\ge1$,
+Let $R_1(z)=\sum_i(z-\lambda_i)_+$. At volume $\omega_d$ the classical bound is $R_1(z)\le\frac{z}{p+1}(z/P_1)^p$. The companion draft \emph{A volume shift in the Berezin inequality uniform in dimension} (\texttt{riesz.pdf}, end of Section 10) proves the improvement
 \[
- M_k=\frac1k\sum_{j=1}^k\lambda_j
- \ \ge\ \frac{16}{3}(\sqrt{k}-1)+j_{1,1}^2 .
+ R_1(z)\le\frac{z}{p+1}\Bigl(\frac z{P_1}\Bigr)^p\bigl(1-D(z)\bigr),\qquad
+ D(z)=\frac{2d}{d+\sqrt{d^2+48z/(d+2)}} . \tag{1}
 \]
-For volume $V\in(0,\infty)$ multiply the right side by $(\omega_4/V)^{1/2}$. The ball at $k=1$ makes the additive constant optimal. This concerns eigenvalue averages.
-
-The heat comparison covers $1\le k\le1361$. Here we prove the complementary estimate for $k\ge1360$. The key is to majorize a Fourier multiplier by the characteristic function of a mixture of a uniform ball, a Gaussian and a point mass. The two ranges overlap without a separate optimization over individual indices.
-
-\heading{Reduction to a scalar multiplier}
-
-This is a specialization of \href{https://doi.org/10.5281/zenodo.25628498}{Goel's projection argument, (2.9)--(2.10) and Lemma 3.1}. We include the details, in particular a reflection proof of the principal value formula. Use $\widehat f(\xi)=\int e^{-\mathrm i x\cdot\xi}f(x)\,dx$ and
+It follows \href{https://doi.org/10.5281/zenodo.25701028}{Goel, Theorem 3.2 and (7.2)}, and the draft contains a complete proof. The idea is that plane waves below and above the energy $z$ are not orthogonal in $L^2(\Omega)$. This costs at least
 \[
- d\mu(\xi)=|\widehat{\mathbf1_\Omega}(\xi)|^2\,d\xi/((2\pi)^4 V).
+ \min_{v\in H^1_0(\Omega)}\int_\Omega\bigl(|1-v|^2+s|\nabla v|^2\bigr)\,dx,\qquad s=\frac{d+2}{12z},
 \]
-This is a probability measure. Let $\Pi$ project onto the modes below $z>0$. Set $e_p=V^{-1/2}e^{\mathrm i p\cdot x}$ on $\Omega$ and $dm(p)=V\,dp/(2\pi)^4$. Parseval gives a tight frame. With $\alpha(p)=(z-|p|^2)_+$, $\beta(p)=(|p|^2-z)_+$, the deficit from the classical bound is
+which symmetrization bounds from below by its value on the ball.
+
+\textbf{Proposition.} If $z_0>A$ and $z_0D(z_0)\ge(p+1)A$, then $M_k\ge M_*(k)$ for every $k$ with $P_k\ge z_0-A$.
+
+\emph{Proof.} Put $z=A+P_k$. The function $zD(z)$ increases with $z$, so $zD(z)\ge(p+1)A$. Bernoulli's inequality gives $1-D(z)\le1-(p+1)A/z\le(1-A/z)^{p+1}$. With $z-A=P_k$ and $P_k=P_1k^{1/p}$, (1) becomes
 \[
- \int\alpha\,dm-R_1(z)=
- \int\alpha\|(1-\Pi)e_p\|^2dm+
- \int\beta\|\Pi e_p\|^2dm ,
- \qquad R_1(z)=\sum_j(z-\lambda_j)_+.
+ R_1(z)\le\frac{P_k}{p+1}\Bigl(\frac{P_k}{P_1}\Bigr)^p=\frac{kP_k}{p+1}.
 \]
-Indeed integrating $(\alpha-\beta)\|\Pi e_p\|^2$ gives the spectral sum by the Dirichlet energy identity for zero extensions. Expand the two norms in the frame and use
-$\alpha|a|^2+\beta|b|^2\ge\alpha\beta|a+b|^2/(\alpha+\beta)$
-on the two complementary matrix elements with weights $\alpha(p),\beta(q)$, taking zero at a zero denominator. Their sum is $\langle e_q,e_p\rangle$. Changing to $\xi=q-p$ and rescaling $p$ by $\sqrt z$ gives
-\[
- R_1(z)\le \frac{z^3}{192}\int g(|\xi|/(2\sqrt z))\,d\mu(\xi).
-\]
-Here $z^3/192=\int\alpha\,dm$. Write $K=2y e_1$, $a=1-|p|^2$, $b=1-|p+K|^2$, and $W=\int_{a>0}a\,dp$. The scalar function is given by
-\[
- W g(y)=\int_{a>0,\,b\le0}\frac{a^2}{a-b}\,dp+\int_{a,b>0} a\,dp
- =\operatorname{PV}\int_{a>0}\frac{a^2}{a-b}\,dp .
-\]
-For the last equality reflect $p\mapsto-p-K$ on the overlap. It exchanges $a,b$ and preserves the cutoff $|a-b|>\epsilon$. Averaging the two fractions gives $(a+b)/2$. Outside the overlap the integrand is bounded by $a$.
+Since $kM_k\ge kz-R_1(z)$, this gives $M_k\ge A+P_k-P_k/(p+1)$, as claimed.\hfill$\square$
 
-\textbf{Evaluation.} Since $a-b=4y(y+p_1)$ and $\int_{a>0}a^2\,dp=W/2$, slicing transversely gives $g(y)=H_3(y)/(8y)$ for $y>0$. Here $H_j(y)$ is the principal value mean of $1/(y-v)$ under the probability density proportional to $(1-v^2)^{j+1/2}$ on $[-1,1]$. On $0<y<1$, $H_0(y)=2y$ by the semicircle integral. Indeed $v=\cos\theta$ reduces it to polynomial division and $\operatorname{PV}\int_0^\pi (y-\cos\theta)^{-1}d\theta=0$, immediate by the tangent half-angle substitution. Multiplying by $1-v^2$ gives
-\[
- H_{j+1}=\frac{2j+4}{2j+3}\big[y+(1-y^2)H_j\big].
-\]
-At $y=1$ the same identities hold by direct integration. For $y\ge1$, $yH_3(y)$ decreases by pairing $v,-v$. Thus for $u=4y^2$,
-\[
- g(\sqrt u/2)=1-u/2+u^2/10-u^3/140\quad(0\le u\le4),
- \qquad g(\sqrt u/2)\le4/(7u)\quad(u\ge4).
-\]
-The value at zero also follows from the projection deficit with $K=0$.
+One index settles all larger ones. In dimension three this can be done by hand. There $A<6.3617$ and $P_1>5.84$. At $z_0=84$ we have $z_0D(z_0)=504/(3+\sqrt{815.4})>15.95$, while $5A/2<15.91$. This covers $k\ge49$. The starting indices in the table come from \texttt{python3 python/check\_dirichlet\_shift.py} in ball arithmetic at two precisions. It gives $12$, $48$, $214$ and $1032$ in dimensions two to five.
 
-\heading{The comparison that closes the gap}
+\start{The heat trace bound in dimensions three to five}
 
-Put $w=5/8$, $h=17/50$, $c=7/200$, $r=23/8$. They satisfy $w+h+c=1$. For all $u\ge0$,
-\[
- g(\sqrt u/2)\le w\frac{8J_2(r\sqrt u)}{r^2u}+h e^{-u/5}+c . \tag{1}
-\]
-The Bessel quotient is the mean of $\cos(\sqrt u X_1)$ for $X$ uniform on the four-ball of radius $r$, by integration of the even moments. Its value at zero is one. For $u\ge36$, use $|J_2|\le1$ from the \href{https://dlmf.nist.gov/10.9}{integer-order integral} and $36c>8w/r^2+4/7$.
-
-On $[0,36]$ a polynomial lower bound for the right side is
-\[
- B(u)=c+\sum_{j=0}^{23}
- \left(\frac{2w(-r^2/4)^j}{j!(j+2)!}+
- \frac{h(-1/5)^j}{j!}\right)u^j.
-\]
-For the exponential this follows by the Taylor remainder. For cosine the Taylor polynomial through degree 46 is a global lower bound, by integrating the bound $\cos x\le1$ twice at each successive step and alternating the inequalities. Average it over the ball.
-
-The following finite rational inequalities finish (1). The checker evaluates them directly with no floating-point decisions.
-
-\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llll}\toprule Polynomial  &  Interval  &  Degree  &  Every Bernstein coefficient exceeds\\\midrule $(B(u)-1+u/2-u^2/10+u^3/140)/u$  &  $[0,4]$  &  22  &  $14/10000$\\
-$uB(u)-4/7$  &  $[4,36]$  &  24  &  $75/10000$\\\bottomrule\end{tabular}\end{center}
-
-For reproduction, if the polynomial after linear rescaling to $[0,1]$ is $\sum a_j x^j$ of degree $n$, coefficient $i$ is $\sum_{j\le i}a_j\binom ij/\binom nj$. The basis is nonnegative and sums to one. The table needs only 48 rational comparisons.
-
-\heading{Physical space and the final inequality}
-
-Take $u=|\xi|^2/z$. The right side of (1) is the characteristic function of a displacement $X$ distributed as follows.
-
-\begin{itemize}\item With probability $w$ it is uniform on the ball of radius $r/\sqrt z$.
-\item With probability $h$ it is Gaussian with covariance $2I/(5z)$.
-\item Otherwise it vanishes.\end{itemize}
-
-Integrating against $\mu$ gives $\mathbb E|\Omega\cap(\Omega+X)|/V$ by Parseval. The Riesz rearrangement inequality bounds it above by the corresponding ball average, since both densities are radial decreasing and the atom contributes the same constant for every set. For unit balls the fractional loss at separation $s$ is
-\[
- \frac{8}{3\pi}\int_0^s(1-v^2/4)_+^{3/2}dv
- \ge\frac{8}{3\pi}(s-s^3/8).
-\]
-This follows by taking cross sections, then using the tangent inequality for the convex power. The uniform unit four-ball has radial moments $4/5,4/7$ of orders one and three. For the Gaussian the first moment is $3\sqrt{\pi/5}/(2\sqrt z)$ and the third divided by the first is $2/z$. Hence
-\[
- R_1(z)\le \frac{z^3}{192}(1-L(z)),\qquad
- L(z)=\frac8{3\pi\sqrt z}
- \left[w\left(\frac{4r}5-\frac{r^3}{14z}\right)+
- h\frac32\sqrt{\frac\pi5}\left(1-\frac1{4z}\right)\right].
-\]
-
-Set $P=8\sqrt k$. The elementary inequality $k(z-M_k)\le R_1(z)$ gives
-\[
- M_k-\frac{2P}3\ge z-\frac{z^3}{3P^2}(1-L(z))-\frac{2P}3 .
-\]
-For $P\ge295$ choose $z=P+b\sqrt P$ with $b=23/(2\sqrt{295})$. The right side increases. Indeed the cost subtracted without the loss is $b^2+b^3/(3\sqrt P)$, which decreases. The gain is the product of $\sqrt z L(z)/3$, positive and increasing here, and $\sqrt P(1+b/\sqrt P)^{5/2}$, increasing for $\sqrt P>3b/2$.
-
-At $P=295$, $z=613/2$, the rational bounds $\pi<3.1416$, $\sqrt{\pi/5}>0.7926$ and $\sqrt z<17.51$ give $L(z)>0.089$. Consequently
-\[
- M_k-\frac{2P}3+\frac{16}3>14.69>14.683>j_{1,1}^2 .
-\]
-For the last bound the alternating series of $2J_1(x)/x$ through $j=8$ is negative at $x^2=14.683$ and bounds the function above there. Since $64\cdot1360>295^2$, the high range follows.
-
-\heading{Review status}
-
-Run \texttt{python3 python/check\_four\_multiplier.py} using the standard library. The separate heat argument requires python-flint. Its four-dimensional lower range passed again at 260 bits. The rational certificate uses no optimizer. The mixture was found by numerical exploration and simplified before certification. Please independently check the reflection, the factors of two in the Fourier variables, the Bernstein inequalities and the lower-range heat certificate. No priority or uniqueness claim is made.
-
-\start{The heat and resolvent estimates}
-
-
-
-Scale the open set to the volume $\omega_d$ of the unit ball $B$. Put $p=d/2$, $P_k=(2\pi)^2(k/\omega_d^2)^{1/p}$, $A=\lambda_1(B)-pP_1/(p+1)$ and $M_k=k^{-1}\sum_{i=1}^k\lambda_i$. The following ranges pass for the conjectured sharp bound
-\[
- M_k\ge M_*(k):=pP_k/(p+1)+A .
-\]
-
-\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llll}\toprule Dimension  &  Lower range  &  Upper range  &  Outside this proof\\\midrule 3  &  1--153  &  286 onward  &  154--285\\
-4  &  1--1361  &  2088 onward  &  1362--2087\\\bottomrule\end{tabular}\end{center}
-
-The ball fixes the constant at $k=1$. For other volumes multiply the right side by $(\omega_d/|\Omega|)^{2/d}$. The high range uses \href{https://doi.org/10.5281/zenodo.25628498}{Goel, Theorem 1.1, first inequality}, a recent preprint. This dependency and the numerical certificate merit independent review.
+This section covers $k\le153$, $k\le1361$ and $k\le10100$ in dimensions three, four and five. The method is the same in all three, and we first give the details for three and four.
 
 \heading{A heat bound with two choices of time}
 
@@ -208,97 +116,7 @@ The unit ball frequencies are the positive zeros of $J_{\ell+p-1}$ with multipli
 \]
 There are 630 and 619 brackets respectively, before multiplicity.
 
-\heading{Large indices by the resolvent}
-
-Goel's first bound and rearrangement for the radial decreasing resolvent kernel give
-\[
- M_k\ge z-\frac{P_k}{p+1}(z/P_k)^{p+1}(1-L),\qquad
- L\ge\frac{d}{2m}\left(1-\frac{d^2-1}{8m^2}\right),\qquad m^2=12z/(d+2).
-\]
-Indeed $L$ is the expected fractional loss of overlap of two unit balls with displacement $X$ having density the kernel of $(1-m^{-2}\Delta)^{-1}$. For separation $r$ the loss is
-\[
- \frac{\omega_{d-1}}{\omega_d}\int_0^r(1-v^2/4)_+^{(d-1)/2}dv
- \ge\frac{\omega_{d-1}}{\omega_d}\left(r-\frac{d-1}{24}r^3\right)
-\]
-by convexity for $d\ge3$. Conditional on a unit exponential time $T$, $X$ is centered Gaussian with covariance $2T I/m^2$. Thus $(\omega_{d-1}/\omega_d)\mathbb E|X|=d/(2m)$ and $\mathbb E|X|^3/\mathbb E|X|=3(d+1)/m^2$. Retaining this overlap estimate matters near the threshold.
-
-Put $z=P_k+c\sqrt{P_k}$, $v=P_k^{-1/2}$. The loss contribution to the improvement over $pP_k/(p+1)$ is a positive constant times
-\[
- v^{-1}(1+cv)^{p+1/2}
- \left(1-\frac{(d^2-1)(d+2)}{96}\frac{v^2}{1+cv}\right).
-\]
-Both factors increase as $v$ decreases once $(p-1/2)cv<1$ and the bracket is positive. The cost
-\[
- \frac{(1+cv)^{p+1}-1-(p+1)cv}{(p+1)v^2}
- =pc^2\int_0^1(1-t)(1+cvt)^{p-1}dt
-\]
-decreases. Checking one index therefore suffices. At $(d,k,c)=(3,286,1/2)$ and $(4,2088,3/5)$ the respective margins over the target exceed $0.00289$ and $0.00026$.
-
-Run \texttt{python3 python/check\_heat\_range.py} with python-flint. The default 180-bit run and a 240-bit replay both passed. Only comparisons on Arb enclosures determine acceptance. Floating-point numbers are printed for orientation.
-
-\start{A Gaussian bound in dimensions three and five}
-
-
-
-Scale the domain to the volume $\omega_d$ of the unit ball $B$. Let $p=d/2$, $P_k=(2\pi)^2(k/\omega_d^2)^{1/p}$, $\lambda_B=j_{p-1,1}^2$ and $M_k=k^{-1}\sum_{i\le k}\lambda_i$. The proposed result for every open set of this volume is
-\[
- M_k\ge M_*(k):=\lambda_B+\frac{p}{p+1}(P_k-P_1)
-\]
-\textbf{for all $k$ in dimension five}. The additive shift is sharp by the ball at $k=1$. For volume $V$ multiply the bound by $(\omega_d/V)^{2/d}$. The same Fourier argument gives the bound in dimension three from $k=218$ onward, leaving $154$ through $217$ between this and the earlier heat argument.
-
-\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ll}\toprule Dimension five  &  Argument\\\midrule 1--3  &  Faber--Krahn and Hong--Krahn--Szegő\\
-4--5  &  heat forces a large first eigenvalue, cone averages exclude it\\
-6--10100  &  three fixed heat parameters\\
-10100 onward  &  one Gaussian and an atom\\\bottomrule\end{tabular}\end{center}
-
-\heading{A Gaussian Fourier comparison in two odd dimensions}
-
-Use the projection and reflection computation in the four-dimensional proof, following \href{https://doi.org/10.5281/zenodo.25628498}{Goel's multiplier argument}. With the same probability measure $\mu$ it gives
-\[
- R_1(z)\le\frac{kz}{p+1}\left(\frac z{P_k}\right)^p
- \int g_d(|\xi|/(2\sqrt z))\,d\mu(\xi).
-\]
-The classical factor is the integral of $(z-|p'|^2)_+$ in momentum. Slicing the squared deficit transversely now gives
-\[
- g_d(y)=\frac{H(y)}{(d+4)y},\qquad
- H(y)=\operatorname{PV}\mathbb E\frac1{y-T},\quad
- f_T(t)\propto (1-t^2)^{(d+3)/2}\ \ (-1<t<1).
-\]
-Indeed the ratio of the integrals of the squared and first deficit on the unit ball is $4/(d+4)$, and reflection contributes $1/(4y)$.
-
-Put $u=4y^2$. The useful comparison is
-\[
- g_d(\sqrt u/2)\le 1-w+w e^{-hu},\qquad
- (d,w,h)=(3,47/50,11/25),\quad (5,93/100,5/8). \tag{1}
-\]
-For the proof, integration by parts gives $(1-y^2)H'=d+4-(d+3)yH$. One can first take a nonreal argument and then take real boundary values. Here the density is polynomial, so division under the integral leaves just a polynomial and a polynomial times $\log|(1+y)/(1-y)|$. This also gives analyticity inside $(-1,1)$ and continuity at 1. Thus $g_d(0)=1$ and the coefficients $a_j$ in powers of $v=y^2$ satisfy
-\[
- a_0=1,\qquad a_j=-\frac{d+4-2j}{2j+1}a_{j-1}.
-\]
-At $y=1$ direct integration gives $g_d(1)=1/(d+3)$. For $0\le v\le1$ use
-\[
- g_3(\sqrt v)\le1-5v/3+v^2-v^3/7,\qquad
- g_5(\sqrt v)\le1-7v/3+7v^2/3-v^3+v^4/8 .
-\]
-In dimension three all later coefficients are negative. In five the coefficients from degree four onward are positive with sum $1/8$ by continuity and monotone convergence. For $u\ge4$, pairing $t,-t$ in the integral shows $yH(y)$ decreases, giving $g_d(\sqrt u/2)\le4/((d+3)u)$.
-
-For a rational verification of (1), let $B(u)=1-w+w\sum_{j=0}^{21}(-hu)^j/j!$. This is a lower bound for the right side. Subtract the corresponding inner polynomial at $v=u/4$ and divide by $u$. All degree-20 Bernstein coefficients on $[0,4]$ exceed $1/500$. All degree-22 coefficients of $u B(u)-4/(d+3)$ on $[4,12]$ exceed $1/50$. Beyond 12 the atom alone suffices. The exact checker uses the same change of basis as in dimension four.
-
-\heading{The high range}
-
-The multiplier in (1) corresponds to zero displacement with probability $1-w$ and a centered Gaussian of covariance $2hI/z$ otherwise. Riesz rearrangement and the unit-ball overlap bound in the outer ranges show that the multiplier average is at most $1-L(z)$, where
-\[
- L(z)=wd\sqrt{\frac{h}{\pi z}}\left(1-\frac{(d^2-1)h}{12z}\right).
-\]
-Indeed the fractional overlap loss at separation $s$ is at least $(\omega_{d-1}/\omega_d)(s-(d-1)s^3/24)$. The Gaussian mean radius times $\omega_{d-1}/\omega_d$ is $d\sqrt{h/(\pi z)}$, and its third moment divided by the first is $2(d+1)h/z$.
-
-Write $P=P_k$ and $z=P+0.7\sqrt P$. Then
-\[
- M_k\ge z-\frac z{p+1}(z/P)^p(1-L(z)).
-\]
-The improvement over $pP/(p+1)$ increases once $\sqrt P>0.7(p-1/2)$ and $L>0$. The cost without the loss is $0.7^2 p\int_0^1(1-t)(1+0.7t/\sqrt P)^{p-1}dt$, decreasing in $P$. The gain is $\sqrt z L(z)$ times $\sqrt P(1+0.7/\sqrt P)^{p+1/2}/(p+1)$, both positive and increasing there. At the starting indices the excess over $M_*$ is about $0.00754$ in dimension three and $0.01645$ in dimension five.
-
-\heading{Dimension five below the Fourier range}
+\heading{The heat bound in dimension five}
 
 For $k=1$ use Faber--Krahn. For $k=2,3$ the bound $\lambda_B(1+(k-1)2^{1/p})/k$ from the first two eigenvalues suffices. For the rest use the heat argument and interpolation proof, which apply with $p=5/2$. In particular, if $M=M_k\le M_*(k)$, then with $s=1+2/p$, $b=s-1$,
 \[
@@ -322,11 +140,11 @@ Suppose $k=4$ or $5$ and $M\le M_*$. Put $\rho=9/10$, $y=(k-\rho)/(k-1)$. If $\l
 \]
 Above $s$ the gain in the second Riesz mean of the test list is constant, and monotonicity propagates at least this much from $s$ as in the exceptional case of dimension four. At $x=9/2$ the resulting lower bound exceeds the ball trace by about $0.000229$ and $0.000580$ respectively. Thus $\lambda_1>0.9M$.
 
-Now apply steps 2--4 of the cone argument, with support volumes taken as fractions of the total volume. For the first $k$ real orthonormal modes set $\Psi=(u_i)$, $R=k^{-1}\int|\nabla|\Psi||^2\ge\lambda_1$. Use $g(v)=(v-3/5)_+(v+2/5)$ on the direction sphere $S^{k-1}$. With $v$ its first coordinate put
+Now average over cones of directions, as explained under the last heading of this section, with support volumes taken as fractions of the total volume. For the first $k$ real orthonormal modes set $\Psi=(u_i)$, $R=k^{-1}\int|\nabla|\Psi||^2\ge\lambda_1$. Use $g(v)=(v-3/5)_+(v+2/5)$ on the direction sphere $S^{k-1}$. With $v$ its first coordinate put
 \[
  \Lambda=\frac{\mathbb E[(1-v^2)g'(v)^2]}{\mathbb E[g(v)^2]},\qquad L=\Lambda/(k-1).
 \]
-If the normalized weighted cap intersection $\kappa(t)$ of that note is at most $a+c t^2$, orthonormality and averaged Faber--Krahn yield
+If the normalized weighted cap intersection $\kappa(t)$ defined there is at most $a+c t^2$, orthonormality and averaged Faber--Krahn yield
 \[
  \lambda_B(a+c/k)^{-1/p}\le R+L(M-R)
  \le M_*(\rho+(1-\rho)L)
@@ -344,7 +162,7 @@ For $-1<q<1$ the tail is $(1-q)/2$ in the $k=4$ case and $(\arccos q-q\sqrt{1-q^
 
 \clearpage
 \heading{Why the cone estimate works}
-Here are the details of the averaging step used on the preceding page. Let $r=|\Psi|$ and $\omega=\Psi/r$ on the active set $r>0$. For a uniform direction $e$ on the unit sphere of $\mathbb R^k$, take $G_e=r g(e\cdot\omega)$ and extend it by zero where $r=0$. This Lipschitz function of the eigenfunction vector belongs to $H^1_0$. All gradients vanish almost everywhere on the common zero set.
+Here are the details of the averaging step used above. Let $r=|\Psi|$ and $\omega=\Psi/r$ on the active set $r>0$. For a uniform direction $e$ on the unit sphere of $\mathbb R^k$, take $G_e=r g(e\cdot\omega)$ and extend it by zero where $r=0$. This Lipschitz function of the eigenfunction vector belongs to $H^1_0$. All gradients vanish almost everywhere on the common zero set.
 
 Write $v=e\cdot\omega$. Conditional on $v$, the tangent projection of $e$ has mean zero and covariance $(1-v^2)I/(k-1)$ in the tangent space. Thus the mixed term in the gradient energy vanishes after averaging. Since
 $|\nabla\Psi|^2=|\nabla r|^2+r^2|\nabla\omega|^2$ on the active set, we obtain
@@ -370,22 +188,13 @@ Indeed $\int r^2=k$ and $\int r^2\omega\omega^\top=I_k$ by orthonormality. This 
 
 \heading{Verification}
 
-Run \texttt{python3 python/check\_odd\_multiplier.py} with python-flint and the adjacent four-dimensional helper. The finer cap test uses elementary primitives. A separate run using the earlier cone integration and incomplete beta functions on an 80 by 150 grid gave the same verdict. The candidate needs independent review, especially the two small indices. No priority claim is made.
+Run \texttt{check\_heat\_range.py} for dimensions three and four and \texttt{check\_odd\_multiplier.py} for dimension five, both in the folder \texttt{python} and with python-flint. Only comparisons of ball enclosures determine acceptance. These scripts also check the large index estimates of the earlier version. The candidate needs independent review, especially the special small indices.
 
-\start{The outer ranges in the plane}
+\start{The plane}
 
+\heading{A heat bound that keeps the tail}
 
-Normalize area to $\pi$ and write $M_k=k^{-1}\sum_{i\le k}\lambda_i$, $a_*=j_{0,1}^2-2=3.78318596\ldots$. The disk at $k=1$ fixes the largest possible constant in $M_k\ge2k+a$.
-
-\textbf{Claim.} For every open planar set of area $\pi$,
-
-\begin{itemize}\item $M_k\ge 2k+3.36$ for every $k$.
-\item $M_k\ge 2k+a_*$ for $k\le21$ and $k\ge34$.
-\item Any failure at $22\le k\le33$ requires $\operatorname{sd}(\lambda_1,\ldots,\lambda_k)<0.29 M_k$, using population standard deviation.\end{itemize}
-
-For area $V$ multiply the bounds by $\pi/V$. In the Riesz paper this gives $1.68\pi\le r_2\le \pi a_*/2$. A counterexample to the conjectured upper endpoint would be particularly interesting.
-
-\heading{A heat trace estimate retaining the tail}
+Normalize the area to $\pi$. Then $P_k=4k$ and the claim is $M_k\ge2k+j_{0,1}^2-2$.
 
 Let $M=M_k$ and $v=k^{-1}\sum_{i\le k}(\lambda_i/M-1)^2$. Put $Q(s)=R_2(Ms)/(kM^2)$. Convexity gives $Q(s)\ge(s-1)_+^2$. The \href{https://arxiv.org/pdf/0712.4088}{Harrell--Hermi monotonicity theorem} gives $Q(s)/s^3$ nondecreasing. The best point to switch bounds is the maximum of $(s-1)^2/s^3$ for $s\ge1$, namely $3$.
 
@@ -401,174 +210,19 @@ Integrate against $x^3e^{-xs}/2$ on the positive half-line, using just the conve
 \]
 The left side increases with $M$. This improves the Jensen step in \href{https://doi.org/10.5281/zenodo.25628498}{Goel, Lemma 5.5}. The extra term is the contribution forced by the higher modes.
 
-For $k=1$ use Faber--Krahn. For the other small indices the checker substitutes the following trial values. In every row the right side strictly exceeds the left at each listed index, excluding simultaneous $M$ at most the trial value and $v$ at least the trial value.
+For $k=1$ use Faber--Krahn. For the other small indices the checker substitutes the following trial values. The right side strictly exceeds the left at each listed index, which excludes every $M$ at most the trial value.
 
-\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lllp{.50\linewidth}}\toprule $k$  &  Trial $M-2k$  &  Trial $v$  &  $x$\\\midrule 2--21  &  3.7832  &  0  &  successive hundredths 172, 136, 119, 109, 102, 97, 94, 91, 89, 87, 85, 84, 83, 82, 81, 81, 80, 80, 79, 79\\
-22--26  &  3.36  &  0  &  0.75\\
-22--33  &  3.7832  &  0.0841  &  0.71\\\bottomrule\end{tabular}\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lllp{.50\linewidth}}\toprule $k$  &  Trial $M-2k$  &  Trial $v$  &  $x$\\\midrule 2--21  &  3.7832  &  0  &  successive hundredths 172, 136, 119, 109, 102, 97, 94, 91, 89, 87, 85, 84, 83, 82, 81, 81, 80, 80, 79, 79\\\bottomrule\end{tabular}\end{center}
 
-\heading{An improvement to the planar Fourier multiplier}
-
-Use \href{https://doi.org/10.5281/zenodo.25628498}{Goel, (2.10) and Lemma 3.1}. With $x=|\xi|^2/(3z)$, the normalized first mean $S=8R_1(z)/z^2$ is bounded above by the average of $g(\sqrt{3x/4})$ against the probability measure $|\widehat{\mathbf1_\Omega}(\xi)|^2\,d\xi/((2\pi)^2\pi)$. We claim
-\[
- g(\sqrt{3x/4})\le\frac{7}{25(1+x)}+\frac{18}{25}e^{-x}.
-\]
-For $0\le x\le4/3$ the left side is $1-x+3x^2/10$. Even $e^{-x}$ dominates it since $(e^{-x}-1+x)/x^2=\int_0^1(1-t)e^{-tx}\,dt$ decreases and exceeds $3/10$ at $4/3$ (use the fifth Taylor polynomial).
-
-For $x\ge4/3$ the integral in Goel's Lemma 3.1(a), paired at opposite arguments, gives
-\[
- xg(\sqrt{3x/4})=\frac29\,\mathbb E(1-4T^2/(3x))^{-1},
-\]
-where $T$ has density proportional to $(1-t^2)^{5/2}$ on $(-1,1)$. This is convex in $1/x$ with endpoint values $2/9$ and $4/15$. Its chord is $2/9+8/(135x)$. To dominate this decreasing chord on each of $[4/3,3],[3,4],[4,26/5]$, compare its left endpoint to $7x/(25(1+x))$ at the left plus $18xe^{-x}/25$ at the right. From $26/5$ onward the rational term alone suffices. These four strict comparisons are in the checker.
-
-Both multipliers have positive radial decreasing kernels, so rearrangement bounds their averages above by the disk averages. Goel's Lemmas 5.1--5.2 give the resolvent deficit. For the heat kernel at $t=1/(3z)$ the disk loses overlap area at least $2r-r^3/6$ under translation by distance $r$. Its loss has derivative $2\sqrt{1-r^2/4}$ up to $2$ and zero thereafter. The heat displacement has first and third moments $\sqrt{\pi t}$ and $6t\sqrt{\pi t}$. Hence
-\[
- 1-S\ge D(z):=\frac7{25}\frac2{\sqrt{9+12z}}
- +\frac{18}{25}\frac2{\sqrt{3\pi z}}\left(1-\frac1{6z}\right).
-\]
-Here the heat loss before substitution is $2\sqrt{t/\pi}(1-t/2)$.
-
-At $z=4k+\sqrt k$, $k(z-M_k)\le R_1(z)$ gives
-\[
- M_k-2k\ge -1/8+\frac{z^2}{8k}D(z).
-\]
-The right side increases. Indeed $z^{3/2}/k=(4b+1)^{3/2}/\sqrt b$ increases for $b=\sqrt k\ge1$, as does $\sqrt z D(z)$. At 27 and 34 the bounds exceed 3.3848 and 3.7856 respectively. This completes the argument.
-
-\heading{A dimension-independent variant}
-
-There is a simple improvement to Goel's resolvent comparison in \textbf{every} $d\ge2$. Set $D=d+2$, $x=Dy^2/3$. Then
-\[
- g(y)\le\tfrac12((1+x)^{-1}+e^{-x}).
-\]
-Indeed the operator in Lemma 3.1(b) becomes $Lf=2x(1-3x/D)f'+(1+3x)f$. On the rational term $Lf-1=(2+6/D)x^2/(1+x)^2$. On the exponential it is $(1+x+6x^2/D)e^{-x}-1$. Their sum is nonnegative since
-\[
- (1+2x-x^2)e^x\le(1+x)^3 .
-\]
-Compare Taylor coefficients through degree three and observe that $1+3n-n^2<0$ from degree four onward. The same integrating factor as Goel's Lemma 3.1(c) gives the comparison on both sides of $y=1$. Since $e^{-x}<(1+x)^{-1}$ for $x>0$, this improves the resolvent multiplier strictly. The planar proof uses a larger heat weight. No optimality of these weights is claimed.
-
-\heading{Reproduction and scope}
+\heading{Verification}
 
 Run \texttt{python3 python/check\_planar\_shift.py} with SciPy and python-flint. SciPy proposes brackets only. At 180 bits Arb checks all signs and final strict comparisons. For $0\le l<56$ it isolates the first 17 roots each. No root precedes $\max(2,l)$ by the radial Rayleigh quotient for $l\ge2$ and the alternating Bessel series for $l=0,1$. Beyond 2 the transformed equation for $\sqrt x J_l(x)$ gives spacing at least $\pi/\sqrt{17/16}>3$. The sign samples are at most two apart.
 
-For the omitted terms use $j_{l,k}^2\ge l^2+\pi^2(k-1/4)^2$ as in the referee report. For each omitted coordinate the first Gaussian term and its geometric majorant bound the tail. The unrestricted sums in the opposite coordinate are bounded by $1+\sqrt{\pi/t}$ for angular orders including multiplicity and $1+1/(2\sqrt{\pi t})$ for radial indices, by integral comparison. The doubly omitted corner is harmlessly counted twice.
+For the omitted terms use $j_{l,k}^2\ge l^2+\pi^2(k-1/4)^2$. For each omitted coordinate the first Gaussian term and its geometric majorant bound the tail. The unrestricted sums in the opposite coordinate are bounded by $1+\sqrt{\pi/t}$ for angular orders including multiplicity and $1+1/(2\sqrt{\pi t})$ for radial indices, by integral comparison. The doubly omitted corner is harmlessly counted twice.
 
-The proof uses Goel's Dirichlet Fourier reduction, Luttinger's rearrangement and the Yang inequality as inputs. Check priority separately. The universal multiplier and planar constants are proposals for review. The following section treats the middle indices.
+In the notation of the Riesz draft the result in the plane is $r_2=\pi(j_{0,1}^2-2)/2$.
 
+\heading{What the proofs rest on}
 
-\heading{The momentum cap used in Section 5}
-In the notation of the next section, let $w=\sum_{i\le k} w_i u_i$ have norm one. Set $D=-\mathrm i\nabla/\sqrt M$, $E=\|Dw\|^2$ and $m=\langle w,Dw\rangle$. Modulating $w$ by $\exp(-\mathrm i\sqrt M\,m\cdot x)$ gives $E-|m|^2\ge y_1$. Take $n$ in the direction of $\xi$, $r=\sqrt{s}$, and $B=1+c/b$. Integration by parts and the tangent line to $\sqrt{E-a}$ at $E=1$ give
-\[
- (r+c)^2|\langle e_\xi,w\rangle|^2\le \|(D+cn)w\|^2
- \le E+2c\sqrt{E-a}+c^2
- \le \sum_{i\le k}(A+B T_i)|w_i|^2 .
-\]
-The weights are positive since $A+B(a-1)=a+bc+c^2$. For $a=c=0$ use the positivity of $y_1$. Taking the supremum of the weighted quotient gives (2) below for $r+c>0$.
-
-\start{The twelve middle indices in the plane}
-
-
-\textbf{Theorem (candidate).} Let $\Omega\subset\mathbb R^2$ be open with finite area $V$. For every $k\ge1$,
-\[
- \frac1k\sum_{i=1}^k\lambda_i\ \ge\ \frac{2\pi k}{V}+\frac{\pi(j_{0,1}^2-2)}{V},
-\]
-with equality for $k=1$ and the disc. So the constant cannot be improved. In the notation of the Riesz paper, $r_2=\pi(j_{0,1}^2-2)/2$.
-
-Normalize $V=\pi$ and write $M$ for the mean and $a_*=j_{0,1}^2-2=3.78318\ldots$. The claim is $M\ge2k+a_*$. The ranges are covered as follows.
-
-\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ll}\toprule $k$  &  Source\\\midrule 1  &  Faber--Krahn\\
-2--21  &  heat trace, planar-shift.md\\
-22--33  &  this note\\
-$\ge34$  &  high energy estimate, planar-shift.md\\\bottomrule\end{tabular}\end{center}
-
-The case $22\le k\le25$ and $k=33$ is also in planar-gap.md. This note does not use it.
-
-\heading{Idea}
-
-The earlier argument bounded each step by its own worst case. The worst cases are incompatible. The momentum densities of the first $k$ modes have total density at most 1, and each mode has a fixed mass and a fixed mean energy. Here all constraints are imposed at once. That is a linear program, and any feasible point of the dual program is a proof.
-
-\heading{Setting}
-
-Suppose $M\le M_0:=2k+3.7832$. Write $y_i=\lambda_i/M$, $T_i=y_i-1$, so $\sum T_i=0$, and $s=|\xi|^2/M$. For $e_\xi=\pi^{-1/2}e^{i\xi\cdot x}$ on $\Omega$ let $f_i(\xi)=|\langle u_i,e_\xi\rangle|^2$ and $f=\sum_{i\le k}f_i$. After averaging over the angle, $f_i$ is a function of $s$ and
-\[
- 0\le f\le1,\qquad p_i:=\tfrac M4f_i\ \text{satisfies}\ \int_0^\infty p_i\,ds=1,\quad\int_0^\infty s\,p_i\,ds=1+T_i. \tag{1}
-\]
-Also $T_i\le2$, since $\lambda_k\le3M$ by planar-shift.md.
-
-\textbf{Caps.} Let $0<a\le y_1$, $a<1$, $b=\sqrt{1-a}$. For $c\ge0$ put $A=1+2bc+c^2$, $q=(1+c/b)/A$ and $F(s)=A/(\sqrt s+c)^2$. By (1) of planar-gap.md,
-\[
- \sum_{i\le k}\frac{f_i}{1+qT_i}\le F(s). \tag{2}
-\]
-The bound $f\le1$ is the limit $c\to\infty$, with $q=0$ and $F=1$. Here $c$ takes the values $\infty,3,6/5,1/2,0$.
-
-\textbf{Boundary loss.} Let $Z=2.12$, and let $\theta=1$ on $[0,0.9]$ and $\theta=0.4$ on $(0.9,Z]$. Put $w(s)=\theta(s)(Z-s)$ for $s<Z$ and $w(s)=Z-s$ for $s\ge Z$. Then
-\[
- \int_0^Z w(1-f)\,ds+\int_Z^\infty(s-Z)f\,ds\ \ge\ D(M). \tag{3}
-\]
-
-\emph{Proof of (3).} Let $\Pi$ be the projection onto the first $k$ modes and $\alpha=\theta(s)(Z-s)$, $\beta=s'-Z$ for $s<Z<s'$. By Parseval, $1-f(\xi)=\|(1-\Pi)e_\xi\|^2$ is the integral over $\eta$ of $|\langle e_\eta,(1-\Pi)e_\xi\rangle|^2$, and similarly for $f(\eta)=\|\Pi e_\eta\|^2$. Since $\alpha|z_1|^2+\beta|z_2|^2\ge\frac{\alpha\beta}{\alpha+\beta}|z_1+z_2|^2$, the left side is at least the average of
-\[
- W(K)=\int_0^Z\Big\langle\frac{\alpha\beta_+}{\alpha+\beta_+}\Big\rangle ds,\qquad \beta=s+K^2+2K\sqrt s\cos\varphi-Z,
-\]
-over $K$, where $\sqrt MK=|\xi-\eta|$ has the probability density proportional to $|\widehat{\mathbf 1_\Omega}|^2$. This is Goel's argument with the extra weight $\theta$. The brackets denote the mean over $\varphi$.
-
-Section 2 shows $W\ge\psi$ with
-\[
- \psi(K)=1.7508-1.494\,e^{-K^2/10}-0.2575\,e^{-K^2/5}.
-\]
-The average of $e^{-\tau K^2}$ is $\pi^{-1}\iint_{\Omega\times\Omega}h_t(x-y)\,dx\,dy$ with $h_t$ the heat kernel at time $t=\tau/M$. By Riesz rearrangement it is largest for the disc, where it equals $1-\ell_\tau$, $\ell_\tau=e^{-u}(I_0(u)+I_1(u))$, $u=M/(2\tau)$. So (3) holds with
-\[
- D(M)=1.7508-1.494(1-\ell_{1/10})-0.2575(1-\ell_{1/5}). \qquad\square
-\]
-The kernels concentrate as $M$ grows, so $D$ decreases in $M$.
-
-\textbf{Heat trace.} With $x=0.8$, $J(T)=e^{-x}(e^{-xT}-1+xT)$, $K_x=e^{-3x}(\frac1{9x}+\frac13+\frac x2)$, $P=e^{-x}+e^{-3x}(\frac13+\frac4{9x})$ and $g(T)=K_xT^2+J(T)$, the identity in planar-audit.md gives
-\[
- \sum_{i\le k}g(T_i)\le Z_{B_1}(x/M_0)-kP=:R. \tag{4}
-\]
-
-\heading{The multiplier}
-
-$H(\alpha,\beta)=\alpha\beta/(\alpha+\beta)$ for $\beta>0$, extended by $H=\beta$ for $\beta\le0$, equals $\min_{0\le t\le1}(\alpha t^2+\beta(1-t)^2)$. So it is concave, increasing in $\beta$, and at most the true integrand. On a cell in $(s,\varphi,K)$ replace $\beta$ by its multilinear interpolant minus a bound $\varepsilon$ for the excess of the interpolant over $\beta$. The interpolant exceeds $K^2$ by at most $(\Delta K)^2/4$. There is no excess from the product term when $\cos\varphi\ge0$. When $\cos\varphi\le0$ the excess is at most $2K_1|\cos\varphi|_{\max}\big(\frac{(r_1-r_0)^2}{4(r_0+r_1)}+\frac{r_1(\Delta\varphi)^2}{8}\big)$ with $r=\sqrt s$. Then the vertex average is a lower bound for the cell average, linearly in $K$. For $K\le3.6$ compare with $\psi$ at both ends of the cell, allowing $\frac{(\Delta K)^2}8\sup|\psi''|$. For $K\ge3.6$ both sides increase in $K$, since $K>\sqrt Z$, so opposite ends are compared. The last cell bounds $W$ below by $\sup\psi$.
-
-\heading{The dual inequality}
-
-Choose $\lambda\ge0$, $\sigma\in\mathbb R$, functions $N_j\ge0$ on $[0,7]$ for the caps, and a function $\mu(T)\le-\lambda$. Multiply (3) by $\lambda M/4$ and each cap (2) by $\frac M4N_j$, integrate, and use $\sum T_i=0$ and (1). This gives
-\[
- \sum_{i\le k}\mathcal H(T_i)\le R+\frac{M_0}4\Big[\sum_j\int N_jF_j\,ds+\lambda\Big(\int_0^Zw\,ds-D(M_0)\Big)\Big]=:R', \tag{5}
-\]
-\[
- \mathcal H(T)=g(T)+\sigma T+\inf_{s\ge0}\Big[\lambda w(s)+\sum_j\frac{N_j(s)}{1+q_jT}-\mu(T)(s-1-T)\Big].
-\]
-The $\mu$ term has mean zero for each mode by (1). The bracket on the right of (5) is nonnegative and $D$ decreases, so replacing $M$ by $M_0$ is allowed.
-
-If $L\le1-y_1\le U$ with $a=1-U$, then $T_1\in[-U,-L]$ and all $T_i\in[-U,2]$. Hence
-\[
- \min_{[-U,-L]}\mathcal H+(k-1)\min_{[-U,2]}\mathcal H>R' \tag{6}
-\]
-is a contradiction, so $M>M_0>2k+a_*$.
-
-\heading{What the program checks}
-
-certify\_planar\_combined.py divides $y_1\in[0.08,1]$ into 26 bins of width $0.02$ and the bin $[0.6,1]$. Faber--Krahn gives $y_1>0.08$. Some bins are excluded by (4) alone. In the others a floating point linear program proposes $\lambda,\sigma,N_j,\mu$, and (6) is then checked in ball arithmetic.
-
-\begin{itemize}\item $N_j$ is piecewise linear in $s$ and $\mu$ is piecewise linear in $T$. For fixed $T$ the bracket is linear in $s$ between nodes, so the nodes suffice. Beyond $s=7$ it increases, since $\mu\le-\lambda$.
-\item For fixed $s$ and a cell in $T$ of length $\delta$, the function lies above its smaller end value minus $\frac{\delta^2}8$ times the upper bound $2K_x+x^2e^{-x(1+T)}+\sum_j2N_jq_j^2(1+q_jT)^{-3}+2\max(\mu',0)$ for the second derivative, evaluated at the left end.
-\item $\int N_jF_j$ is bounded using chords of the convex functions $F_j$.
-\item The disc trace uses all zeros of $J_\ell$ below 45, found by sign changes, and a free heat bound for the rest.\end{itemize}
-
-\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lllllllllllll}\toprule $k$  &  22  &  23  &  24  &  25  &  26  &  27  &  28  &  29  &  30  &  31  &  32  &  33\\\midrule Least margin in (6)  &  .116  &  .114  &  .063  &  .053  &  .047  &  .041  &  .034  &  .028  &  .023  &  .017  &  .012  &  .0065\\\bottomrule\end{tabular}\end{center}
-
-It takes about 7 seconds. 108 bins close by heat alone and 216 by multipliers.
-
-\heading{Tests}
-
-check\_planar\_combined.py shares no code with the certificate. It compares $W$ with $\psi$ by sampling, the disc loss with quadrature, (1), (2) and (3) with the eigenfunctions of five rectangles, and (4) with the spectra of the disc, rectangles and two equal discs for $2\le k<60$. All pass.
-
-I also tried to break the method. With $M_0$ replaced by the true mean of a disc or rectangle, a correct method must find no contradiction in the bin of that domain. In 25 cases ($k=10,26,29,32,40$) the optimum was between $-1.3$ and $-6.3$, as it must be. The true shifts there are 10 to 24, far above 3.78, so the target is not close to false.
-
-\heading{What it rests on}
-
-Luttinger's inequality, Riesz rearrangement, Faber--Krahn and the monotonicity of Harrell and Hermi, all published. For $k\ge34$ also Goel's Fourier reduction, a recent preprint. For $22\le k\le33$ the step (3) is proved above. The cap (2), the heat bound (4) and the estimates for $k\le21$ and $k\ge34$ are Codex's, which I refereed in claude-planar-review.md. Codex refereed this note, found no blocking error, and replayed (6) with its own code and no solver (combined-referee.md). No mathematician has checked any of it. I have not searched for priority of the sharp planar statement.
-
-explore\_planar\_combined.py belongs to an earlier version and is superseded.
+Luttinger's inequality, Schwarz symmetrization, Faber--Krahn, Hong--Krahn--Szeg\H o and the monotonicity theorem of Harrell and Hermi are published. Inequality (1) of Section 1 is proved in the Riesz draft and follows a recent preprint of Goel. The numerical parts are the finite comparisons in the scripts named above. The arguments were written and checked with AI tools. No mathematician has reviewed them, and the search for earlier work was limited.
 \end{document}

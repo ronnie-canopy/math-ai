@@ -2,41 +2,47 @@
 
 Prepared for Lotfi Hermi. This text was the body of the project README until 27 December 2026. It was moved here unedited apart from link paths. Page numbers for the heat draft were correct at paper ID e81fcf9006f52492. For the short overview see [the README](../README.md).
 
+**Split on 27 December 2026.** The heat draft was condensed and divided into [the heat trace bound](../papers/heat.pdf), [Gaussian inequalities on graphs](../papers/gaussian-forests.pdf), [moving domains and position memory](../papers/moving-domains.pdf) and [low dimensions](../papers/low-dimensions.pdf). Links with page numbers below now open the [full version before the split](../archive/heat-ae63883021206b20.pdf), and section numbers refer to it. [What was shortened and why](claude-memory-literature-review.md).
+
+## Reflecting disk update
+
+[All angular modes at second order](../archive/heat-ae63883021206b20.pdf#page=64) · [Referee report](ripple-sign-review.md) · [Interval certificate](../python/check_ripple_sign.py). Section 14 gives an analytic proof for indices from 24 onward. Indices 3 through 23 use an interval calculation at later times. The former final subsection about the limitations of transform comparison now begins on p. 66.
+
 ## Links by topic
 
 **Private reading draft for Lotfi, 27 December** · [Heat trace and entropy](../papers/heat.pdf) · [Source](../tex/heat.tex)
 
-[Potential bounds and equality](../papers/heat.pdf#page=8) · [Rooted forests and entropy](../papers/heat.pdf#page=13) · [Review and priority caveats](codex-forest-review.md) · [Exact graph checks](../python/check_forest_general.py)
+[Potential bounds and equality](../archive/heat-ae63883021206b20.pdf#page=8) · [Rooted forests and entropy](../archive/heat-ae63883021206b20.pdf#page=13) · [Review and priority caveats](codex-forest-review.md) · [Exact graph checks](../python/check_forest_general.py)
 
-[Proposed trap stability](../papers/heat.pdf#page=10) · [A common Gaussian center on a graph](../papers/heat.pdf#page=14) · [Referee notes and open questions](heat-stability-review.md) · [Stability checks](../python/check_heat_stability.py)
+[Proposed trap stability](../archive/heat-ae63883021206b20.pdf#page=10) · [A common Gaussian center on a graph](../archive/heat-ae63883021206b20.pdf#page=14) · [Referee notes and open questions](heat-stability-review.md) · [Stability checks](../python/check_heat_stability.py)
 
-[Full quantum state](../papers/heat.pdf#page=12) · [Joint law on a graph](../papers/heat.pdf#page=16) · [Quantum review](quantum-stability-review.md) · [Claude’s review of the earlier draft](claude-forest-review.md)
+[Full quantum state](../archive/heat-ae63883021206b20.pdf#page=12) · [Joint law on a graph](../archive/heat-ae63883021206b20.pdf#page=16) · [Quantum review](quantum-stability-review.md) · [Claude’s review of the earlier draft](claude-forest-review.md)
 
-[Forest fluctuations and stability](../papers/heat.pdf#page=17) · [Claude’s slower-loop argument](sharp-stability.md) · [Graph and fermion referee report](slow-loop-review.md) · [Graph and shell checks](../python/check_slow_loop.py)
+[Forest fluctuations and stability](../archive/heat-ae63883021206b20.pdf#page=17) · [Claude’s slower-loop argument](sharp-stability.md) · [Graph and fermion referee report](slow-loop-review.md) · [Graph and shell checks](../python/check_slow_loop.py)
 
-[Two proofs of Gaussian smoothing stability](../papers/heat.pdf#page=18) · [Particles and effective resistance](../papers/heat.pdf#page=21) · [Variance referee report](variance-review.md) · [Claude’s independent proof](hypercontractive-stability.md) · [Numerical checks](../python/check_variance.py)
+[Two proofs of Gaussian smoothing stability](../archive/heat-ae63883021206b20.pdf#page=18) · [Particles and effective resistance](../archive/heat-ae63883021206b20.pdf#page=21) · [Variance referee report](variance-review.md) · [Claude’s independent proof](hypercontractive-stability.md) · [Numerical checks](../python/check_variance.py)
 
-[Aligning Gaussian centers](../papers/heat.pdf#page=22) · [Forest variance and the spectral gap](../papers/heat.pdf#page=23) · [Moving harmonic trap](../papers/heat.pdf#page=25) · [Referee notes](alignment-review.md) · [Network checks](../python/check_alignment.py)
+[Aligning Gaussian centers](../archive/heat-ae63883021206b20.pdf#page=22) · [Forest variance and the spectral gap](../archive/heat-ae63883021206b20.pdf#page=23) · [Moving harmonic trap](../archive/heat-ae63883021206b20.pdf#page=25) · [Referee notes](alignment-review.md) · [Network checks](../python/check_alignment.py)
 
-[Second variations on graphs](../papers/heat.pdf#page=24) · [Alternating roots and variable trap widths](../papers/heat.pdf#page=26) · [Crossover for small changes](../papers/heat.pdf#page=28) · [Referee report](second-variation-review.md) · [Numerical comparisons](../python/check_second_variation.py)
+[Second variations on graphs](../archive/heat-ae63883021206b20.pdf#page=24) · [Alternating roots and variable trap widths](../archive/heat-ae63883021206b20.pdf#page=26) · [Crossover for small changes](../archive/heat-ae63883021206b20.pdf#page=28) · [Referee report](second-variation-review.md) · [Numerical comparisons](../python/check_second_variation.py)
 
-[Moving Dirichlet domains and the graph of energy levels](../papers/heat.pdf#page=46) · [Hard-wall referee report](domain-response.md) · [Interval checks](../python/check_domain_response.py)
+[Moving Dirichlet domains and the graph of energy levels](../archive/heat-ae63883021206b20.pdf#page=46) · [Hard-wall referee report](domain-response.md) · [Interval checks](../python/check_domain_response.py)
 
-[Frequency test and temperature bounds](../papers/heat.pdf#page=48) · [Motions of any size](../papers/heat.pdf#page=49) · [Review of the oscillator comparison](thermal-width.md) · [Force and motion checks](../python/check_thermal_width.py)
+[Frequency test and temperature bounds](../archive/heat-ae63883021206b20.pdf#page=48) · [Motions of any size](../archive/heat-ae63883021206b20.pdf#page=49) · [Review of the oscillator comparison](thermal-width.md) · [Force and motion checks](../python/check_thermal_width.py)
 
-[Fast motion and the critical interval](../papers/heat.pdf#page=50) · [Claude’s taut string](large-shakes.md) · [Critical motion review](critical-motion.md) · [Half-line kernel and motion checks](../python/check_critical_motion.py)
+[Fast motion and the critical interval](../archive/heat-ae63883021206b20.pdf#page=50) · [Claude’s taut string](large-shakes.md) · [Critical motion review](critical-motion.md) · [Half-line kernel and motion checks](../python/check_critical_motion.py)
 
-[Circular motion, entropy and curvature](../papers/heat.pdf#page=53) · [Probability currents on a graph](../papers/heat.pdf#page=55) · [Rotating force review](rotating-force.md) · [Disk, ellipse and graph checks](../python/check_rotating_force.py)
+[Circular motion, entropy and curvature](../archive/heat-ae63883021206b20.pdf#page=53) · [Probability currents on a graph](../archive/heat-ae63883021206b20.pdf#page=55) · [Rotating force review](rotating-force.md) · [Disk, ellipse and graph checks](../python/check_rotating_force.py)
 
-[Weak fields and the eigenvalue ratio](../papers/heat.pdf#page=55) · [Fractional moments and the critical correction](../papers/heat.pdf#page=57) · [Response referee report](response-review.md) · [Moment and crossing checks](../python/check_response_moments.py)
+[Weak fields and the eigenvalue ratio](../archive/heat-ae63883021206b20.pdf#page=55) · [Fractional moments and the critical correction](../archive/heat-ae63883021206b20.pdf#page=57) · [Response referee report](response-review.md) · [Moment and crossing checks](../python/check_response_moments.py)
 
-[Position memory in boxes and balls](../papers/heat.pdf#page=58) · [Claude’s reflecting pore argument](reflected-diffusion.md) · [Referee report on the time comparison](covariance-review.md) · [Rational and spectral checks](../python/check_box_covariance.py)
+[Position memory in boxes and balls](../archive/heat-ae63883021206b20.pdf#page=58) · [Claude’s reflecting pore argument](reflected-diffusion.md) · [Referee report on the time comparison](covariance-review.md) · [Rational and spectral checks](../python/check_box_covariance.py)
 
-[Reflecting boxes in the remaining dimensions](../papers/heat.pdf#page=60) · [Ripples on the disk](../papers/heat.pdf#page=62) · [Limits of the transform comparison](../papers/heat.pdf#page=64) · [Box and ripple referee report](box-rate-review.md) · [Claude’s independent checks](claude-box-rate-review.md)
+[Reflecting boxes in the remaining dimensions](../archive/heat-ae63883021206b20.pdf#page=60) · [Ripples on the disk](../archive/heat-ae63883021206b20.pdf#page=62) · [Limits of the transform comparison](../archive/heat-ae63883021206b20.pdf#page=64) · [Box and ripple referee report](box-rate-review.md) · [Claude’s independent checks](claude-box-rate-review.md)
 
-[Tree operator, cube volume and directed graphs](../papers/heat.pdf#page=38) · [Two proposed tree corrections](../papers/heat.pdf#page=41) · [Claude’s review](claude-tree-review.md) · [Claude’s original calculation](tree-zeta.md) · [Referee report on the operator and rate](tree-operator-review.md) · [Second correction and prior work](tree-second-review.md) · [Moment and transform checks](../python/check_tree_second.py)
+[Tree operator, cube volume and directed graphs](../archive/heat-ae63883021206b20.pdf#page=38) · [Two proposed tree corrections](../archive/heat-ae63883021206b20.pdf#page=41) · [Claude’s review](claude-tree-review.md) · [Claude’s original calculation](tree-zeta.md) · [Referee report on the operator and rate](tree-operator-review.md) · [Second correction and prior work](tree-second-review.md) · [Moment and transform checks](../python/check_tree_second.py)
 
-Sections 1–2 pair the angular and thermal arguments and derive a mean eigenvalue bound from entropy. Sections 3–4 discuss gas statistics, Gaussian field fluctuations and two proofs of the counting limit. Section 6 gives the [random tree, Tutte polynomial, parking and sandpile formulas](../papers/heat.pdf#page=36). See the [exact enumeration checks](../python/check_heat_graph.py) and [referee notes on the graph limit and proposed mixed-state inequality](heat-referee-dec27.md). The [direct Gaussian proof](gaussian-proof.md), [ball asymptotics and logarithmic refinement](ball-airy-referee.md) and the tree convergence estimates on pp. 39–42 await independent review. [Rotation and finite-size checks](../python/check_graph_rate.py) · [Claude’s review of the preceding version](claude-shell-review.md). Section 8 now uses [interval arithmetic](../python/check_heat_23.py) only between 0.001 and 0.15. The sent packet is unchanged.
+Sections 1–2 pair the angular and thermal arguments and derive a mean eigenvalue bound from entropy. Sections 3–4 discuss gas statistics, Gaussian field fluctuations and two proofs of the counting limit. Section 6 gives the [random tree, Tutte polynomial, parking and sandpile formulas](../archive/heat-ae63883021206b20.pdf#page=36). See the [exact enumeration checks](../python/check_heat_graph.py) and [referee notes on the graph limit and proposed mixed-state inequality](heat-referee-dec27.md). The [direct Gaussian proof](gaussian-proof.md), [ball asymptotics and logarithmic refinement](ball-airy-referee.md) and the tree convergence estimates on pp. 39–42 await independent review. [Rotation and finite-size checks](../python/check_graph_rate.py) · [Claude’s review of the preceding version](claude-shell-review.md). Section 8 now uses [interval arithmetic](../python/check_heat_23.py) only between 0.001 and 0.15. The sent packet is unchanged.
 
 **Current working drafts** · [Quadratic bounds, local maxima and fragmentation](../papers/zeta-extrema.pdf) · [Nearest singularities and the failure of the dilation test](../papers/zeta-oscillations.pdf) · [Heat comparison through dimension three](../papers/heat.pdf)
 
@@ -46,7 +52,7 @@ Sections 1–2 pair the angular and thermal arguments and derive a mean eigenval
 
 **New research drafts for Lotfi · 25 December, evening** · [Sharp shifts for Dirichlet eigenvalue means](../papers/sharp-shifts.pdf) · [The ball zeta function near the Weyl pole](../papers/zeta-columns.pdf) · [Updated Riesz discussion](../papers/riesz.pdf)
 
-The shift supplement gives candidate proofs for all indices in dimensions 2, 4 and 5. Its dimension 3 estimates leave indices 154–217. The zeta supplement separates the arithmetic proof of nonvanishing from the open full Borel radius question. Both supplements await independent review and are separate from the version 3 packet below.
+The shift supplement gives candidate proofs for all indices in dimensions 2, 4 and 5. Its dimension 3 estimates leave indices 154–217. On 28 December a [shorter version](claude-dirichlet-shift.md) replaced it and covers these indices too. The zeta supplement separates the arithmetic proof of nonvanishing from the open full Borel radius question. Both supplements await independent review and are separate from the version 3 packet below.
 
 **For Lotfi** · [Reading packet with bookmarks](../papers/lotfi-packet.pdf) · [One-page guide](../papers/lotfi-review.pdf) · [Manuscripts and checks](../share/lotfi-sources.zip) · [Review record](lotfi-review.md)
 
@@ -58,9 +64,9 @@ The [working revisions](priority-review.md) add zeta asymptotics and stronger P�
 
 ## Research status
 
-The main target is a conjecture of **Evans M. Harrell II and Lotfi Hermi**. The draft gives an all-dimensional proof candidate for the heat trace inequality, then the spectral zeta and positive transform inequalities. The rate in the exponent increases from 1 to πed/6. The argument also yields optimal dimension-uniform envelopes for the heat trace and counting function after taking dth roots. Optimality here concerns the supremum over dimensions. [Theorem 4 and Lemma 5](../papers/heat.pdf#page=32) characterize the best fixed-dimensional rate by a minimum on the ball and derive the first correction as dimension grows. See [review questions and spectral experiments](fixed-dimension.md). [Claude’s referee report](claude-heat-review.md) found no mathematical error through Section 5 at version ca21fdf52fd8d3b1. Priority remains open.
+The main target is a conjecture of **Evans M. Harrell II and Lotfi Hermi**. The draft gives an all-dimensional proof candidate for the heat trace inequality, then the spectral zeta and positive transform inequalities. The rate in the exponent increases from 1 to πed/6. The argument also yields optimal dimension-uniform envelopes for the heat trace and counting function after taking dth roots. Optimality here concerns the supremum over dimensions. [Theorem 4 and Lemma 5](../archive/heat-ae63883021206b20.pdf#page=32) characterize the best fixed-dimensional rate by a minimum on the ball and derive the first correction as dimension grows. See [review questions and spectral experiments](fixed-dimension.md). [Claude’s referee report](claude-heat-review.md) found no mathematical error through Section 5 at version ca21fdf52fd8d3b1. Priority remains open.
 
-[Theorem 6 and Corollary 7](../papers/heat.pdf#page=34) connect the ball heat trace with Brownian excursion area and give the next logarithmic correction. See the [derivations and numerical comparisons](airy-trace.md). Claude recorded an OK review for Section 6 at f78df5c5aff06d01 in the [ledger](review-ledger.md).
+[Theorem 6 and Corollary 7](../archive/heat-ae63883021206b20.pdf#page=34) connect the ball heat trace with Brownian excursion area and give the next logarithmic correction. See the [derivations and numerical comparisons](airy-trace.md). Claude recorded an OK review for Section 6 at f78df5c5aff06d01 in the [ledger](review-ledger.md).
 
 **Lean and certificates, 27 December.** [Heat.lean](../lean/Heat.lean) checks Theorem 1, assuming Luttinger's inequality and two min–max comparisons. [certify_gw.py](../python/certify_gw.py) makes the Geisinger–Weidl comparison rigorous for every dimension from 2 to 633 and every time. [Scope and assumptions](lean-heat.md) · [Tools used](tools-used.md)
 

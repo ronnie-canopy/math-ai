@@ -1,0 +1,1738 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\makeatletter
+% Link target NAME.2 without a second PDF bookmark.
+\newcommand{\anchor}[1]{\hyper@anchorstart{#1.2}\hyper@anchorend}
+\makeatother
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Moving domains and position memory}
+\author{Private working notes prepared for Lotfi Hermi}
+\date{27 December 2026. For discussion. Independent review pending.}
+\begin{document}
+\begin{abstract}
+A Brownian particle or a quantum particle in imaginary time is carried
+along by a container with hard walls. We express the saving compared with
+free transport through the transitions between energy levels, and study
+fast motion, circular motion and weak fields. The weak-field response is
+smallest for the ball at a fixed first Dirichlet eigenvalue, which
+contains the sharp Ashbaugh--Benguria ratio. The same method applies to
+reflecting walls at fixed volume. We then ask which shape forgets the
+starting position fastest. Compared with any box the ball forgets faster at
+every time. For the reflecting disk every ripple slows the forgetting at
+second order. Some
+steps are computer assisted.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{Reading guide for Lotfi.}
+These notes begin with one question. How much does it cost to move a
+particle whose container has hard walls? Section~1 answers it with a
+graph on the energy levels. Section~2 treats fast motion and
+Section~5 the first correction to its limit. Section~3 follows a
+circular path. Section~4 passes from a weak field to the sharp ratio of
+the first two eigenvalues. Section~6 compares how long a particle
+remembers its starting position. The scripts named in the text are in
+the archive \path{heat-checks.zip}.
+
+\section{Moving a Dirichlet domain. A graph on the energy levels}
+
+How much of the free kinetic action survives when the walls confine
+the particle? The companion paper \cite{forests} treats a moving
+harmonic trap. Here the walls are hard. Time is imaginary. The graph
+below has one vertex per eigenfunction, whereas the cycle graph there
+has one vertex per time sample.
+
+Let $U$ be a nonempty bounded open set, $H=-\Delta_U$ Dirichlet,
+and $Z=\Tr e^{-tH}$. Use free loops of duration $t$ with generator
+$\Delta$, integrating the base point against Lebesgue measure and
+including the factor $(4\pi t)^{-d/2}$. For a periodic $H^1$ path $b$
+let $Z_b$ be the mass of loops staying in $U+b(s)$ at every time.
+Write $\mathbb E_U$ for expectation on normalized static surviving loops.
+Then
+\[
+ 0\le C(b):=\log(Z/Z_b)\le A(b):=\tfrac14\int_0^t|b'|^2\,ds .
+\]
+In fact, with $Y$ the static loop,
+\[
+ C(b)=A(b)-\log\mathbb E_U e^{L_b},\qquad
+ L_b=-\tfrac12\int_0^t b'\cdot dY
+     =\tfrac12\int_0^t b''\cdot Y\,ds\quad(b\text{ smooth}). \tag{D}
+\]
+
+\emph{Changing frames.}
+Translate the base point by $b(0)$ and apply the Cameron--Martin
+formula to the pinned bridge with shift $b-b(0)$. This gives (D)
+directly on the survival event. The first integral is the free Gaussian
+integral before conditioning. Smooth approximation in $H^1$ gives
+$L^2$ convergence and convergence of exponential moments by Gaussian
+bounds, since the starting points lie in a bounded set.
+Cyclic invariance gives $\mathbb E_U L_b=0$ first for smooth paths
+and then by approximation. Jensen proves the upper bound. Equivalently,
+$A-C$ is the relative entropy of the static law with respect to the
+moving law in the translated frame, whose density relative to the
+static law is $e^{L_b}/\mathbb E_U e^{L_b}$.
+
+\emph{A boundary precaution for the lower bound.}
+Use $K_r=\{x\in U:\operatorname{dist}(x,U^c)\ge r\}$ for $r>0$.
+At $n$ equally spaced times impose membership in $K_r+b(jt/n)$.
+The sampled mass is the trace of the product of the operators
+\[
+ e^{t\Delta/(2n)}\,1_{K_r+b(jt/n)}\,e^{t\Delta/(2n)}
+\]
+on free space, by Gaussian convolution. They are positive trace class
+by Hilbert--Schmidt factorization and are translates of one another.
+Schatten H\"older bounds this by the static sampled mass.
+Along dyadic refinements the events decrease to survival in the
+moving closed sets by continuity. Initial masses are finite.
+Now let $r\downarrow0$. Every continuous loop in the moving open
+sets has positive minimum clearance by compactness. Thus $Z_b\le Z$
+by the killed bridge formula, even for a domain with a slit.
+
+\subsection*{From loop correlations to a distribution on edges}
+Take $b(s)=ae\sin(\nu s)$ with $|e|=1$, $\nu=2\pi k/t$, $k\ge1$
+an integer. Put $X=e\cdot x$, use an ordered orthonormal eigenbasis
+$(E_i,\psi_i)$ starting at $i=1$, and write
+\[
+ \rho_i=e^{-tE_i}/Z,\quad X_{ij}=\langle\psi_i,X\psi_j\rangle,\quad
+ \Delta_{ij}=E_j-E_i,\qquad f_\nu(v)=\frac{v^2}{v^2+\nu^2}.
+\]
+The fraction of free action retained is
+\[
+ R_t(\nu)=\lim_{a\to0}\frac{C(b)}{a^2t\nu^2/8}
+ =\sum_{i<j}(\rho_i-\rho_j)\Delta_{ij}|X_{ij}|^2
+ f_\nu(\Delta_{ij}). \tag{R}
+\]
+
+\emph{Loop calculation.}
+The random variable $L_b/a$ is bounded and has symmetric law by
+a half-period shift of the sine. The quadratic term in the logarithm
+in (D) is $\mathbb E_U L_b^2/2$ with error $O(a^4)$ at fixed $t,k$.
+By stationarity and the killed heat kernel,
+\[
+ R_t=1-\frac{\nu^2}{2}\int_0^t K(s)\cos(\nu s)\,ds,\quad
+ K(s)=\mathbb E_U[X(Y_0)X(Y_s)]
+ =\sum_{i,j}\rho_i e^{-s\Delta_{ij}}|X_{ij}|^2 .
+\]
+The nonnegative series is bounded by $\|X\|_\infty^2$ by
+Cauchy--Schwarz on loops. Integration and pairing the two directions
+give $1-R_t=\nu^2\sum_{i<j}(\rho_i-\rho_j)
+\Delta_{ij}|X_{ij}|^2/(\Delta_{ij}^2+\nu^2)$.
+Equal energies contribute zero.
+
+\emph{Sum rule and graph calculation.}
+Give edge $ij$, $i<j$, conductance $c_{ij}=\Delta_{ij}|X_{ij}|^2$.
+The Thomas--Reiche--Kuhn identity follows by expanding the energy
+of $X\psi_i$ and testing the weak eigenvalue equation with $X^2\psi_i$,
+both admissible by boundedness. Thus
+\[
+ \sum_j(E_j-E_i)|X_{ij}|^2
+ =\|\nabla(X\psi_i)\|_2^2-E_i\|X\psi_i\|_2^2=1.
+\]
+This is the form version of $[X,[H,X]]=2I$. For a general commutator
+identity see Harrell and Stubbe \cite{HSgraph}, Theorem~2.1.
+Summing over the first $m$ vertices cancels the internal edges.
+Consequently
+\[
+ \sum_{i\le m<j}c_{ij}=m,\qquad
+ \sum_{i<j}(\rho_i-\rho_j)c_{ij}
+ =\sum_{m\ge1}m(\rho_m-\rho_{m+1})=1.
+\]
+Here we expanded each difference into consecutive drops and used
+Tonelli. This proves (R).
+
+For a probabilistic interpretation, select a cut $m$ with probability
+$m(\rho_m-\rho_{m+1})$, then an edge across it with probability
+$c_{ij}/m$. The expected value of $f_\nu$ on its energy difference
+is precisely (R). Since every crossing spans at least the adjacent gap,
+\[
+ R_t(\nu)\ge\sum_{m\ge1}m(\rho_m-\rho_{m+1})
+ f_\nu(E_{m+1}-E_m). \tag{Cut}
+\]
+The adjacent gap gives a lower bound because an edge can skip levels.
+For example, on $(0,D)$ the normalized sine modes give
+$X_{14}=-32D/(225\pi^2)$ for $X=x$. This edge crosses the first
+cut with a strictly larger gap, so (Cut) is strict for $\nu>0$.
+A cut through a multiple eigenvalue has zero probability. Keeping just the
+first cut gives $(\rho_1-\rho_2)f_\nu(E_2-E_1)$ for a simple ground
+state. After taking the amplitude limit, as $t\to\infty$ at fixed $\nu$ along allowed periods, this
+weight tends to one. For convex $U$ of diameter $D$, the fundamental
+gap theorem \cite{ACgap} then gives $\liminf R_t(\nu)\ge
+f_\nu(3\pi^2/D^2)$.
+
+On an interval of length $D$ the gaps are $(2m+1)\pi^2/D^2$.
+Thus the same oscillator bound holds at \emph{every} temperature,
+strictly by the second cut. On a rectangular box, multiplication by
+each coordinate changes only its own mode index in the product basis.
+Every edge of positive conductance therefore spans at least
+$3\pi^2/L^2$ for longest side $L$, even if consecutive energies
+are arbitrarily close. This gives $R_t\ge f_\nu(3\pi^2/L^2)$ in
+every direction. We next examine general convex domains.
+
+\subsection*{The mean transition and the Payne--P\'olya--Weinberger bound}
+Average the edge law over an orthonormal frame and denote the
+corresponding response by $\overline R_t$. Its mean transition energy
+is at most $M_t=4\sum_i\rho_i E_i/d$. Indeed for each coordinate
+replace $\rho_i-\rho_j$ by $\rho_i+\rho_j$ in the first moment,
+then use
+\[
+ \sum_j(E_j-E_i)^2|X_{ij}|^2=\|[H,X]\psi_i\|_2^2
+ =4\|\partial_e\psi_i\|_2^2
+\]
+and sum over directions. In the simple ground-state limit the
+ground edge law has mean exactly $4E_1/d$. Every transition from
+the ground state spans at least the first gap, giving the classical
+bound $E_2-E_1\le4E_1/d$. At finite temperature Jensen gives
+\[
+ \overline R_t(\nu)\le
+ \begin{cases}
+ f_\nu(M_t),&\nu\le M_t,\\
+ M_t/(2\nu),&\nu>M_t .
+ \end{cases}
+\]
+Indeed the line $v/(2\nu)$ up to $v=\nu$, followed by $f_\nu(v)$,
+is an increasing concave majorant by tangency and differentiation.
+
+\subsection*{Which frequency is hardest?}
+For small sinusoidal motions of a bounded convex domain the diameter
+comparison holds at both ends of the temperature scale. The following
+argument also gives a test at any fixed temperature. Set
+\[
+ g=3\pi^2/D^2,\qquad W=\sup_U X-\inf_U X,\qquad
+ \nu_1=2\pi/t .
+\]
+Use the probability weights in (R) and write $\mathbb E$ for the
+resulting average over positive transition energies $\Delta$.
+For $s>0$ put
+\[
+ B(s)=\frac{1}{\mathbb E[(\Delta^2+s)^{-1}]}-s .
+\]
+Then $R_t(\nu)\ge f_\nu(g)$ exactly when $B(\nu^2)\ge g^2$.
+Writing $H_s=(\Delta^2+s)^{-1}$ gives
+\[
+ B'(s)=\frac{\operatorname{Var}(H_s)}{(\mathbb E H_s)^2}\ge0 .
+\]
+Thus it suffices to test $\nu_1$. Equivalently, given $s'>s$,
+average the concave function $h\mapsto h/(1+(s'-s)h)$ at $H_s$
+and apply Jensen. This second proof avoids differentiation.
+The temperature is held fixed in both arguments.
+
+\emph{High temperature.}
+For every direction and every harmonic the comparison holds if
+\[
+ t\le \frac{1}{g}\log\frac{\pi^2+4}{\pi^2-4}.
+ \tag{Hot}
+\]
+More generally it suffices that $\nu_1\ge g$ and
+$gW^2/12\le\coth(tg/2)$.
+Indeed the spectral weights and the static loop give
+\[
+ \mathbb E\left[\frac{\coth(t\Delta/2)}{\Delta}\right]
+ =\sum_{E_i<E_j}(\rho_i+\rho_j)|X_{ij}|^2
+ \le \operatorname{Var}_U(X(Y_0))\le W^2/12 .
+\]
+The first inequality follows by centering $X$ and retaining only
+pairs with distinct energies. For the second, the one-time marginal
+is log-concave. On each eroded convex set the sampled loop density
+is a Gaussian factor times a convex-set indicator. Apply Pr\'ekopa's
+marginal theorem \cite{SWwidth} to the coordinate at time zero,
+then take the two limits used in (D). In fact these marginal densities
+are integrals over the other base coordinates and the pinned bridge,
+so the unnormalized densities converge pointwise by monotone limits.
+
+Here is an elementary variance proof. Match the mean of a log-concave
+density on an interval of length $W$ by a density proportional to
+$e^{\lambda x}$ there. Its mean increases continuously between the
+endpoints as $\lambda$ runs through the real line. The difference
+(original minus exponential) is nonnegative on an interval and
+nonpositive outside, by log concavity of the ratio. Multiply by the
+monic quadratic vanishing at the two ends of that interval and
+integrate. The constant and linear terms cancel, so the original
+variance is no larger. The exponential variance is
+\[
+ \frac{W^2}{4}\left(z^{-2}-\sinh^{-2}z\right),\qquad z=\lambda W/2 .
+\]
+It is largest at zero by continuity and $\sinh^3 z\ge z^3\cosh z$
+for $z>0$. To see the latter, differentiate
+$3\log(\sinh z/z)-\log\cosh z$ and clear positive factors.
+The numerator $z(3+2\sinh^2 z)-3\sinh z\cosh z$ starts at zero
+and has derivative $4\sinh z(z\cosh z-\sinh z)\ge0$.
+
+Now $x\mapsto x\coth(t/(2x))$ is increasing and convex for $x>0$
+by differentiation. Apply Jensen with $x=1/\Delta$ to get $\mathbb E(1/\Delta)\le 1/g$
+under the stated width condition. Although $F(y)=1/(1+y^2)$
+is not globally convex, for $a=\nu/g\ge1$ its tangent at $a$
+is a lower bound on $y\ge0$, since
+\[
+ F(y)-F(a)-F'(a)(y-a)
+ =\frac{(y-a)^2(2ay+a^2-1)}{(1+y^2)(1+a^2)^2}.
+\]
+Take $y=\nu/\Delta$ and use the negative slope. This proves the
+comparison. Substituting $W\le D$ gives (Hot).
+
+\emph{Low temperature.}
+A second sufficient condition, also valid for all harmonics, is
+\[
+ S_e+\frac{tW^2}{8}(1-\rho_1)\le g^{-2},\qquad
+ S_e=\sum_{j>1}\frac{|X_{1j}|^2}{E_j-E_1}.
+ \tag{Cold}
+\]
+In fact the left side dominates $\mathbb E(\Delta^{-2})$.
+For pairs above the ground state use
+$(\rho_i-\rho_j)/\Delta_{ij}\le t(\rho_i+\rho_j)/2$ by
+$\tanh z\le z$, then center $X$ at its range midpoint and apply
+Parseval. For ground pairs simply bound $\rho_1-\rho_j$ by one.
+Jensen applied to $v\mapsto(1+\nu^2 v)^{-1}$ proves the claim.
+
+The ground sum rule and the fundamental gap give $S_e\le g^{-2}$.
+Equality would put every nonzero ground transition at energy $g$.
+Then $(X-X_{11})\psi_1$ would be an eigenfunction at $E_1+g$,
+so $-2\partial_e\psi_1=g(X-X_{11})\psi_1$ in $U$.
+The same first-order equation holds for the zero extension by
+$H^1_0$ approximation. Multiplication by
+$\exp(g(X-X_{11})^2/4)$ would give a compactly supported function
+constant along almost every line parallel to $e$, hence zero.
+Thus $S_e<g^{-2}$. This quadratic form is continuous in $e$,
+so the margin is uniform on the unit sphere for a fixed domain.
+Since $1-\rho_1$ decays exponentially, (Cold) eventually holds
+in every direction. The two criteria may leave intermediate
+temperatures undecided. Both concern the quadratic response only.
+
+\subsection*{Motions of any size. Translate only part of the path}
+There is a way to retain the frequency dependence without expanding
+in the amplitude. For $\gamma>0$ write
+\[
+ Q_{\gamma/2}(b)=\min_{h\ {\rm periodic}}\frac14
+ \int_0^t (|h'|^2+\gamma^2|b-h|^2)\,ds .
+\]
+This is the cost for the harmonic potential $\gamma^2|x|^2/4$,
+by translating the Gaussian integral by its minimizer.
+For a bounded convex domain we obtain
+\[
+ C(b)\ge Q_{\gamma/2}(b),\qquad
+ \gamma=\sqrt{24/(tD^2)} . \tag{Width}
+\]
+Furthermore, one can take $\gamma=g=3\pi^2/D^2$ whenever
+$t\le24/(g^2D^2)$ or $t\ge t_0(U)$ for some finite $t_0(U)$.
+In particular, for a fixed periodic motion of period $P$, the cost
+over $N$ periods divided by $N$ is at least the one-period
+$Q_{g/2}$ for all sufficiently large $N$. The minimizing path repeats
+by uniqueness. For a pure frequency $\nu$ the ratio of this lower
+bound to free action is $g^2/(g^2+\nu^2)$, irrespective of amplitude.
+
+\emph{Reduction to a static force.}
+Set $p_t(q)=t^{-1}\log\Tr\exp[-t(H-q\cdot x)]$ for a constant
+vector $q$. It suffices to have, for all $q$,
+\[
+ p_t(q)\le p_t(0)+\nabla p_t(0)\cdot q+|q|^2/\gamma^2 . \tag{Force}
+\]
+Indeed first take smooth periodic $b,h$ and set $r=b-h$, $q=h''/2$.
+Translate free loops by $h$ as in (D). The remaining loop $Y$
+must stay in $U+r(s)$. Split the exponential weight as
+\[
+ -A(h)+\int_0^t q\cdot r\,ds+\int_0^t q\cdot(Y-r)\,ds
+\]
+in the exponent. The log of the loop mass with just the last term
+is at most $\int_0^t p_t(q(s))\,ds$. To see this, repeat the
+closed-set sampling proof with each indicator multiplied by
+$\exp[(t/n)q_j\cdot(x-r_j)]$, where $q_j,r_j$ are the sampled
+values. The $n$th power trace for that factor freezes both parameters,
+and a constant translation removes $r_j$. On each fixed erosion with
+nonempty interior the static traces converge uniformly over the
+compact force range, by boundedness of $U$ and equicontinuity in
+the force. They are bounded away from zero by survival in an interior
+ball with the minimum weight. Thus the logarithmic Riemann sums
+converge. The moving side converges by bounded convergence on loops,
+then the erosion is removed by monotone convergence. This is the
+trace counterpart of the instantaneous eigenvalue estimate in
+Allwright \cite{Allwidth}, Theorem~1.
+
+Use (Force) and $\int q=0$ to conclude
+\[
+ C(b)\ge A(h)-\int_0^t q\cdot r\,ds-\gamma^{-2}\int_0^t|q|^2\,ds .
+\]
+Choose the minimizer in $Q_{\gamma/2}$. Its equation is
+$h''=-\gamma^2 r$, so the right side is exactly $Q_{\gamma/2}$.
+Smooth approximation in periodic $H^1$ works by (D) and continuity
+of the minimum (or its Fourier formula).
+
+\emph{Proof of (Force) for short times.}
+In direction $e$, the second derivative of $p_t$ is $t$ times the
+variance of the time average of $X$ on static loops tilted by
+$\exp(\int q\cdot Y)$. By Jensen and stationarity this is at most
+$t$ times the one-time variance. The tilt preserves log concavity
+in the sampling proof, so this is at most $tD^2/12$. Taylor's
+formula gives (Width).
+
+\emph{Proof of (Force) for long times.}
+Write $E_i(q)$ for the eigenvalues under the force. The fundamental
+gap is at least $g$ for every $q$, since the potential is affine
+\cite[Corollary 1.4]{ACgap}. One may exhaust a nonsmooth convex set
+from within by smooth strictly convex domains and pass by the min--max
+principle using compactly supported test functions.
+In direction $e$, the second derivative of $-E_1(q)$ is $2S_e(q)$,
+by differentiating the simple eigenvalue twice. Here $S_e(q)$
+uses the tilted eigenbasis in (Cold). The same sum rule and
+zero-extension argument give $S_e(q)<g^{-2}$ pointwise.
+The margin is uniform on $|q|\le Dg^2$ and $|e|=1$ by continuity
+of the simple eigenvalue derivatives under bounded perturbations.
+
+For clarity, the thermal error is controlled directly. With all
+weights and matrix elements evaluated at $q$, put $B=X-X_{11}$.
+Differentiating the trace twice by Duhamel's formula gives
+\[
+ \partial_e^2 p_t(q)
+ =\sum_{i,j}|B_{ij}|^2\int_0^t\rho_i
+ e^{-s(E_j-E_i)}\,ds-t\Big(\sum_i\rho_i B_{ii}\Big)^2
+ \le 2S_e(q)+tD^2(1-\rho_1).
+\]
+The two ground cross terms give at most $2S_e(q)$. For $i,j>1$
+bound the integrand by its endpoint chord and use $\|B\|\le D$.
+For $t\ge1$, $1-\rho_1\le e^{-(t-1)g}\sum_{j>1}e^{E_1(q)-E_j(q)}$,
+uniformly small on this ball by bounded perturbation of $H$.
+Thus the Hessian is at most $2g^{-2}I$ there for large $t$.
+Outside the ball, the left side of (Force) minus its constant and
+linear terms is at most $D|q|$, because every gradient is a mean
+position in the closed convex domain. This completes the proof.
+Whether $\gamma=g$ works throughout the intermediate range is open here.
+
+\section{Fast motion, taut strings and a critical interval}
+
+What happens when the walls move so fast that the particle can no
+longer stay in one place? Take a bounded open interval of length $L$
+with center $a\cos(\nu s)$, $a\ge0$. Write $\mu(\nu)$ for the
+principal decay rate per unit time, including the static rate.
+Allwright \cite[after (100)]{Allwidth} asks about the intermediate
+range $L/2\le a\le4L/\pi$. We obtain three regimes.
+\[
+ \begin{array}{ll}
+ a<L/2 & \mu(\nu)\longrightarrow \pi^2/(L-2a)^2,\\
+ a=L/2 & \mu(\nu)/\nu\longrightarrow -\pi^{-1}\log\|K_0\|,\\
+ a>L/2 & \mu(\nu)/\nu^2\longrightarrow \mathcal E>0 .
+ \end{array} \tag{Fast}
+\]
+The middle coefficient is about $0.4051$ by quadrature. We give
+bounds independent of computation below. The first and third regimes
+come from a common interior and a minimum kinetic energy, respectively.
+At equality only one point survives in all the closed intervals.
+
+\subsection*{How much motion is forced by the walls?}
+Let $U_\theta$ be nonempty bounded open convex sets, periodic in
+$\theta$ with period $2\pi$, with closures continuous in Hausdorff
+distance. At time $s$ use $U_{\nu s}$. Put $P=2\pi/\nu$ and
+\[
+ \mathcal E=\min_{h(\theta)\in\overline U_\theta}
+ \frac1{8\pi}\int_0^{2\pi}|h'(\theta)|^2\,d\theta
+\]
+over periodic $H^1$ paths. A smooth periodic path $z$ with uniform
+positive clearance exists. Indeed a ball strictly inside one set
+persists locally with smaller radius by convergence of the support
+functions. Combine finitely many such centers by a smooth partition
+of unity and use convexity. Compactness in one dimension gives a
+minimizer.
+
+The period operator $T$ propagates heat with killing at the moving
+boundary. Its kernel is the free kernel times the bridge survival
+probability. It is Hilbert--Schmidt and strictly positive between
+interior endpoints, since they can be joined through a tube about
+an interior path by convexity and continuity. Thus the positive
+compact kernel theorem gives a simple dominant eigenvalue $r>0$.
+Writing $Z_{\rm mov}(nP)=\Tr T^n$ for $n\ge2$, we have
+\[
+ \mu=-P^{-1}\log r=-\lim_{n\to\infty}(nP)^{-1}\log Z_{\rm mov}(nP).
+\]
+Indeed the eigenvalues are square summable and $T^2$ is trace class.
+
+\emph{Lower bound by projection.}
+On a time interval of length $t=nP$ sample cyclically at $m$
+equally spaced times with spacing $\delta=t/m$. Minimize
+$A_m(x)=\sum_j |x_{j+1}-x_j|^2/(4\delta)$ on the product of
+the closed sets. At a minimizer $v$, the one-sided derivative
+toward every feasible $x$ is nonnegative. Consequently
+\[
+ A_m(x)\ge A_m(v)+A_m(x-v).
+\]
+Integrating the Gaussian density bounds the sampled mass by
+$e^{-A_m(v)}$ times the mass in the sets translated by $-v_j$.
+The same statement holds for the exact loop masses and a minimizing
+path $v$ in physical time.
+
+Here are details of the limit. Linear interpolation of the discrete
+minimizers has bounded energy by sampling a continuous $H^1$
+minimizer and applying Cauchy--Schwarz on each cell. Every uniformly
+convergent subsequence with weak $H^1$ limit is feasible in the
+limit by Hausdorff continuity. Lower semicontinuity gives convergence
+of the minima. Any two minimizing paths differ by a constant by
+strict convexity in the derivative, so translation invariance removes
+the choice of subsequence. For each pinned bridge the permissible
+base points for the limiting closed constraints form a compact convex
+set, possibly empty. Its boundary has Lebesgue measure zero even
+when it has empty interior. An interior base point gives uniform
+clearance, and an exterior point violates a constraint strictly.
+Thus the sampled indicators converge almost everywhere even for
+the varying translated sets. Integrate first over the bounded base
+points and then over bridges. This argument includes corners.
+
+For translations $U_{\nu s}=U+b(s)$ this proves the strengthened
+inequality $C(b)\ge A(v)+C(b-v)$. For varying shapes use Schatten
+H\"older on the translated sampled factors as in (D). The resulting
+static sampled traces converge uniformly over the phases. Indeed
+along any converging sequence of phases the same base-point argument
+applies to the frozen sets, and an interior ball gives a uniform
+positive lower bound. Averaging a competing path over its $n$
+period shifts reduces energy, so the minimum over $n$ periods is
+$nP\nu^2\mathcal E$. Taking logarithms, refining and then letting
+$n\to\infty$ gives
+\[
+ \mu(\nu)\ge \nu^2\mathcal E+
+ \frac1{2\pi}\int_0^{2\pi}\lambda_1(U_\theta)\,d\theta .
+\]
+Here the static log traces divided by $nP$ converge uniformly
+to $-\lambda_1$ by the common interior ball radius and a common
+bounding ball, using the trace at time one to bound the tail.
+
+\emph{Upper bound by a tube.}
+Mix a minimizing path with $z$ in proportion $\epsilon$. A ball
+of radius $\epsilon r_0$ follows this path inside the walls if
+$r_0$ is the clearance of $z$. Domain inclusion and the free-action
+bound (D) on this ball give
+\[
+ \mu(\nu)\le\nu^2\big((1-\epsilon)\mathcal E+
+ \epsilon\mathcal E_z\big)+
+ \lambda_1(B_1)/(\epsilon r_0)^2 ,
+\]
+where $\mathcal E_z$ is the mean kinetic energy of $z$.
+Taking $\epsilon=\nu^{-2/3}$ gives an $O(\nu^{4/3})$ remainder.
+The energy vanishes precisely for a common point of the closed sets.
+
+If there is such a point but no common interior point, the energy
+of the mixture with the constant path is exactly
+$\epsilon^2\mathcal E_z$. Taking $\epsilon=\nu^{-1/2}$ gives
+$\mu=O(\nu)$. Conversely, from each interior starting point there
+is a later phase in the period whose open set excludes that point.
+A separating hyperplane bounds the probability of being in that
+set at that time by $1/2$ for free Brownian motion. Thus survival
+over the period is at most $1/2$, giving $\mu\ge\nu\log(2)/(2\pi)$
+by iteration. This proves linear order for every such convex family.
+
+\emph{The interval string.}
+For $a>L/2$ shift the phase to use $a\sin\theta$. On
+$[0,\pi/2]$ the minimizing path is $m\theta$ until $\alpha$,
+then $a\sin\theta-L/2$, where
+\[
+ m=a\cos\alpha,\qquad a(\sin\alpha-\alpha\cos\alpha)=L/2 .
+\]
+The left side increases strictly from zero to $a$.
+Reflect about $\pi/2$ and change sign after a half-period.
+The path is feasible by tangency. Its negative second derivative
+is nonnegative on lower contacts, nonpositive on upper contacts
+and zero elsewhere. Integration by parts therefore gives the
+minimizing variational inequality. In particular
+\[
+ \mathcal E=\frac{m^2\alpha+a^2\int_\alpha^{\pi/2}\cos^2 u\,du}{2\pi}.
+\]
+The velocity is the original velocity clipped at $\pm m$.
+
+\subsection*{Two extreme positions determine the transition}
+Start the cosine motion at its maximum. The second half of the
+period reverses the first, so the full operator is $S^*S$ for
+the half-period propagator $S$. Thus $\mu=-(\nu/\pi)\log\|S\|$.
+
+\emph{Common interior.}
+Write $\tau=\pi/\nu$ and let $I,J$ be the two extreme intervals.
+The fixed intersection gives $\mu\le\lambda_1(I\cap J)$.
+Ignoring all intermediate walls bounds $\|S\|$ above by
+$\|1_J e^{\tau\Delta}1_I\|$. To see that this loses nothing to
+first order, choose nonnegative unit maximizing functions $f,h$
+supported in $I,J$ for this last bilinear form, and denote its
+value by $M$. With $G=e^{\tau\Delta}$,
+\[
+ 2(1-M)=\langle f,(1-G)f\rangle+\langle h,(1-G)h\rangle
+          +\langle f-h,G(f-h)\rangle=O(\tau).
+\]
+The estimate follows by testing the common ground state.
+Hence $\|f-h\|_2^2=O(\tau)$ by splitting the identity into
+$G+(1-G)$. The Fourier multiplier $(1-e^{-\tau\xi^2})/\tau$
+bounds the mass outside $[-R,R]$ by $O(R^{-2})$ for
+$\tau R^2\le1$. Together with bounded supports this gives strong
+$L^2$ compactness along sequences $\tau\downarrow0$.
+The common unit limit lies in $H^1_0(I\cap J)$ by first taking
+the energy limit on bounded frequency windows and then increasing
+the windows. Each of the first two terms divided by $\tau$ has
+lower limit at least $\lambda_1(I\cap J)$. This proves the first
+line of (Fast).
+
+\emph{Critical scaling.}
+More generally take $a=L/2+c/\sqrt{\nu}$ for fixed real $c$.
+Use phase time $\theta=\nu s$ and space coordinate $\sqrt{\nu}\,x$,
+so the free generator is again $\Delta$. Parametrize the endpoints
+of the half-period by $c+x$ and $-c-y$ with $0<x,y<L\sqrt{\nu}$.
+After these unitary coordinate changes the kernel extended by zero
+is dominated by
+\[
+ K_c(x,y)=\frac1{2\pi}\exp\left(-\frac{(x+y+2c)^2}{4\pi}\right),
+ \qquad x,y>0 .
+\]
+This is the free kernel at time $\pi$. For fixed positive $x,y$
+the bridge survival factor tends to one. In the interior of the
+time interval both walls recede uniformly on compact subintervals.
+Near zero the lower wall never exceeds $c$ and near $\pi$ the
+upper wall never falls below $-c$. Continuity of each bridge and
+strict endpoint clearance suffice. Since $K_c$ is square integrable,
+dominated convergence gives Hilbert--Schmidt convergence and hence
+\[
+ \lim_{\nu\to\infty}\frac{\mu(\nu)}{\nu}
+ =-\frac1\pi\log\|K_c\|.
+\]
+The norm is strictly below one since it is attained and free heat
+flow strictly contracts every nonzero $L^2$ function. At $c=0$
+the Rayleigh quotient of $e^{-x^2/(4\pi)}$ and the Hilbert--Schmidt
+norm give
+\[
+ \sqrt{2/27}\le\|K_0\|\le 1/\sqrt{4\pi}.
+\]
+For the lower bound the numerator integrates
+$e^{-(x^2+xy+y^2)/(2\pi)}/(2\pi)$ over the quadrant.
+Putting $y=ux$ gives $\frac12\int_0^\infty(1+u+u^2)^{-1}du
+=\pi/(3\sqrt3)$, and the squared test norm is $\pi/\sqrt2$.
+Thus the linear growth in (Fast) has a computer-free proof.
+
+\section{Circular motion. Perimeter, Airy energy and curvature}
+
+The fast limit keeps the amplitude fixed. First consider the other
+experiment, increasing the radius $a$ of the circular path at fixed
+angular speed $\nu>0$. Let $U$ be a bounded smooth strictly convex
+planar domain with positive curvature $\kappa$ throughout.
+Denote by $\mu$ the decay rate for $U+b(s)$ over repeated periods,
+where $b(s)=-a(\cos\nu s,\sin\nu s)$. Set $q=a\nu^2/2$.
+Let $-\alpha$ be the first zero of the Airy function. Then
+\[
+ \mu=\frac{a^2\nu^2}{4}
+ -q\frac{|\partial U|}{2\pi}+\alpha q^{2/3}
+ +\sqrt{\frac q2}\,\frac1{2\pi}
+       \int_{\partial U}\kappa^{3/2}\,d\ell+o(\sqrt q).
+ \tag{Circle}
+\]
+To get the excess over the stationary decay rate subtract
+$\lambda_1(U)$. At fixed area the disk therefore costs more to
+move than each fixed noncircular competitor for sufficiently large
+$a$, by the perimeter term. At fixed perimeter the disk costs less,
+since $\int\kappa\,d\ell=2\pi$ and Jensen minimizes the curvature
+term at constant curvature. These comparisons are pairwise.
+
+\emph{A moving trial density.}
+By (D), after removing the free rate $a^2\nu^2/4$ the remaining
+rate $\Lambda$ is the periodic principal eigenvalue of
+$\partial_s-\Delta+V_s$ in $U$, with $V_s(x)=-q n_s\cdot x$,
+$n_s=(\cos\nu s,\sin\nu s)$. Denote period averages by brackets.
+For a real periodic normalized test function $w_s$ with compact
+spatial support in $U$, let $v_s$ transport its density, meaning
+$\partial_s w_s^2+\operatorname{div}(v_s w_s^2)=0$. Then
+\[
+ \langle\lambda_1(-\Delta+V_s)\rangle\le\Lambda\le
+ \left\langle\int_U
+ \left(|\nabla w_s|^2+V_s w_s^2+\tfrac14 |v_s|^2 w_s^2\right)dx
+ \right\rangle . \tag{Transport}
+\]
+Indeed the positive periodic eigenfunction gives the lower bound
+by differentiating its log $L^2$ norm and averaging. For the upper
+bound divide its equation by the eigenfunction, whose logarithm
+we call $F$. Test against $w^2$ and integrate by parts in space
+and time. The terms besides the potential become
+\[
+ (2w\nabla w-w^2v)\cdot\nabla F-w^2|\nabla F|^2
+ \le |\nabla w-wv/2|^2.
+\]
+When the spatial Jacobian is one,
+$\operatorname{div}v=0$ on the support and the cross term integrates
+to zero. More generally its time average vanishes by differentiating
+$\int w^2\log w^2$ along a smooth transport with bounded velocity
+and derivatives. Below the divergence depends only on time and has zero mean.
+
+\emph{Where entropy enters and when equality holds.}
+Set $\rho=w^2$. For smooth periodic $w$ vanishing on the boundary
+and smooth $v$ on the closure, the cross term above equals
+$-\frac12\frac{d}{ds}\int_U\rho\log\rho$ after integration in space.
+One can use $\rho+\epsilon$ inside the logarithm and take the limit.
+In this class the upper expression in (Transport) actually has
+minimum $\Lambda$. Indeed let $u,u^*$ be the positive periodic
+eigenfunctions for the forward equation and its adjoint, normalized
+by $\int_U uu^*=1$ (the integral is constant by the equations).
+Choose
+\[
+ \rho=uu^*,\qquad w=\sqrt{uu^*},\qquad
+ v=\nabla\log(u^*/u).
+\]
+Then $\partial_s\rho=u^*\Delta u-u\Delta u^*=-\operatorname{div}(\rho v)$
+and $\nabla w-wv/2=w\nabla\log u$, giving equality in the square.
+Both eigenfunctions vanish to first order by the boundary point
+lemma. Factoring out the smooth normal distance in a collar shows
+that $w,v$ are smooth there. It also justifies the integration by
+parts for general such tests, since $w^2\nabla\log u$ vanishes at
+the boundary. Thus the energy consists of the potential average,
+one quarter of the Fisher information and one quarter of the
+mean squared transport speed.
+
+\emph{Why both static terms survive.}
+Let $p_s$ have outer normal $n_s$ and $H_s=n_s\cdot p_s$.
+For each fixed $s$, the confined Stark expansion of Cornean et al.\
+\cite[Theorem 1.2]{Starkcircle} gives
+\[
+ \lambda_1(-\Delta+V_s)+qH_s
+ =\alpha q^{2/3}+\sqrt{q\kappa(p_s)/2}+O_s(q^{1/3}).
+\]
+The first term alone is a lower bound by extension to the supporting
+half-plane and separation of the normal Airy operator. Fatou's
+lemma after subtracting this term and dividing by $\sqrt q$
+therefore suffices for the lower limit, without uniformity of the
+published remainder.
+
+For the upper bound take a unit tangent $\tau_s$ and write
+$x=p_s+y\tau_s-(z+f_s(y))n_s$, where $z>0$ and
+$f_s(y)=\kappa(p_s)y^2/2+O(|y|^3)$ describes the boundary.
+All charts have a common small rectangle and bounded time
+derivatives, since $\nu$ is fixed and curvature is positive.
+The Jacobian has absolute value one. Use a product of the normalized
+half-line ground state for $-\partial_z^2+qz$ and the normalized
+ground state of $-\partial_y^2+q k y^2/2$ on the line.
+Here $k$ is a fixed positive curvature parameter. Cut both off
+inside the chart and renormalize. At $z=0$ use the Dirichlet
+condition, approximating by interior cutoffs in $H^1$ for each
+fixed $q$ before taking limits. The outer cutoffs cost exponentially
+little by Airy and Gaussian decay.
+
+To use $k=\kappa(p_s)$ in the energy, allow the tangential
+Gaussian to dilate with $s$. Equivalently use the fixed rescaled
+coordinate $Y=k^{1/4}y$ and a fixed cutoff in $Y$. The Jacobian
+$k^{-1/4}$ is spatially constant. The pushed density is normalized
+by the reciprocal Jacobian, and the transport velocity remains
+bounded with spatially constant divergence $-k'/(4k)$.
+Thus the cross term in (Transport) averages to zero over a period.
+The gradient energy in the chart is the integral of
+$|w_y-f'_s w_z|^2+|w_z|^2$. The extra squared term is
+$O(q^{-1/2}q^{2/3})$ and the mixed term is $O(q^{1/3})$ by
+Cauchy--Schwarz, since the normal and tangential lengths are
+$q^{-1/3}$ and $q^{-1/4}$. The cubic potential error is $O(q^{1/4})$.
+The two product energies thus give the matching upper limit.
+Finally $d\theta=\kappa\,d\ell$ for the normal angle, and
+$\int_0^{2\pi}H\,d\theta=|\partial U|$ by integrating
+$H+H''=1/\kappa$ in this angle. This proves (Circle).
+
+\subsection*{A second argument for disks, including fast rotation}
+For the disk of radius $R$ put
+$E(Q)=\lambda_1(-\Delta-Qx_1)$ and $J(x_1,x_2)=(-x_2,x_1)$.
+In rotating coordinates $\Lambda$ is the principal eigenvalue of
+$-\Delta+B\cdot\nabla-qx_1$, with $B=\nu Jx$ after a possible
+reflection. For any real $\rho$, conjugate by multiplication by
+$\exp(\nu\rho x_2/2)$. The new drift is $\nu J(x-\rho e_1)$
+and the potential is $-Qx_1-\nu^2\rho^2/4$, where
+$Q=q-\nu^2\rho/2$. Consequently, writing $u_Q$ for the normalized
+static ground state,
+\[
+ 0\le\Lambda+\nu^2\rho^2/4-E(Q)
+ \le\frac{\nu^2}{4}\int_U |x-\rho e_1|^2 u_Q^2\,dx . \tag{Disk}
+\]
+Indeed the drift integrates to zero against the eigenfunction
+times its gradient by the Dirichlet condition and zero divergence.
+For the upper bound divide by the positive eigenfunction and
+complete the square as in (Transport), now with the drift in the
+elliptic operator. Approximate $u_Q$ by compactly supported tests.
+
+For fixed $\nu$, taking $\rho=0$ gives $\Lambda-E(q)\le\nu^2R^2/4$.
+Taking $\rho=R$ gives the reverse inequality in the limit, since
+$E(q-\nu^2R/2)-E(q)\to\nu^2R^2/2$ by concavity and
+$E(q)/q\to-R$. Thus the extra cost over the frozen ground energy
+tends to the free kinetic rate of a point on the rim.
+
+Now fix $a>R$ and let $\nu\to\infty$. Take $\rho=R$, so
+$Q=(a-R)\nu^2/2$. The integral in (Disk) is $O(Q^{-1/2})$.
+The tangential estimate follows by slicing at fixed $x_2$. Each slice starts
+at depth $R-\sqrt{R^2-x_2^2}\ge x_2^2/(2R)$, so after the normal
+Airy lower bound the remaining $O(\sqrt Q)$ bounds
+$Q\int x_2^2u_Q^2/(2R)$. For the normal depth $d=R-x_1$,
+test the ground equation with $d u_Q$. Integration by parts gives
+$Q\int d^2 u_Q^2\le(E(Q)+QR)\int d u_Q^2=O(Q^{1/3})$,
+using $\int d u_Q^2\le(E(Q)+QR)/Q$. Hence
+\[
+ \mu=\frac{(a-R)^2\nu^2}{4}
+ +\alpha\left(\frac{(a-R)\nu^2}{2}\right)^{2/3}+O(\nu).
+\]
+The first term is the string energy rate. The second shows that
+the order $\nu^{4/3}$ in the general tube estimate is attained.
+
+\subsection*{The same transport principle on a graph}
+On a finite connected undirected graph let
+$(Lu)_i=\sum_j c_{ij}(u_i-u_j)$ with positive symmetric edge
+conductances. Give each vertex a smooth periodic potential $V_i(s)$.
+The principal periodic eigenvalue of $\partial_s+L+V$ equals
+\[
+ \min_{p,j}\left\langle\sum_i p_i V_i+
+ \sum_{i<k:\,i\sim k}\left[
+ c_{ik}(\sqrt{p_i}-\sqrt{p_k})^2+\Phi(j_{ik},m_{ik})\right]
+ \right\rangle ,
+\]
+where $p$ is a positive probability vector, $j_{ik}=-j_{ki}$ is
+the current from $i$ to $k$, and both are smooth and periodic with
+$\dot p_i+\sum_k j_{ik}=0$. Here
+\[
+ m_{ik}=2c_{ik}\sqrt{p_ip_k},\qquad
+ \Phi(j,m)=j\operatorname{arsinh}(j/m)-\sqrt{m^2+j^2}+m .
+\]
+The first edge term measures spatial variation of the density and the
+second is the cost of carrying current. For small $j$ it is
+$j^2/(2m)+O(j^4)$, the power dissipated by a resistor of resistance
+$1/(2m)$.
+
+This is the variational formula for the current cost of Bertini et al.\
+\cite[Theorem 3]{BCFGcircle}. Indeed let $\bar\jmath=c(p_i-p_k)$ be the
+typical current on an edge. Then
+\[
+ \sqrt{m^2+\bar\jmath^{\,2}}=c(p_i+p_k),\qquad
+ \operatorname{arsinh}(\bar\jmath/m)=\tfrac12\log(p_i/p_k),
+\]
+so their edge cost is the bracket above minus $\frac12j\log(p_i/p_k)$.
+Summed over edges the last term is half the time derivative of
+$\sum_ip_i\log p_i$ and averages to zero over a period. The minimum is
+attained at $p_i=u_iu_i^*$ and $j_{ik}=c_{ik}(u_iu_k^*-u_i^*u_k)$ for the
+positive periodic forward and adjoint eigenvectors with
+$\sum_iu_iu_i^*=1$. This can be checked directly from
+$jz-m(\cosh z-1)\le\Phi(j,m)$, with equality at $j=m\sinh z$.
+
+\section{From a weak field to the sharp eigenvalue ratio}
+
+The slow response in (R) asks for a comparison
+of inverse energy moments. Fix the first eigenvalue $\lambda$ of
+a bounded connected open set $U$ in dimension $d\ge2$. Write
+$\psi=\psi_1>0$ for the normalized Dirichlet ground state,
+$\Delta_j=\lambda_j-\lambda$, and let $B$ be the ball of radius
+$R$ with the same $\lambda$. Put $G=\lambda_2(B)-\lambda$.
+For $s>\max(-\Delta_2,-G)$ we obtain
+\[
+ F_U(s):=\sum_{i=1}^d\sum_{j\ge2}
+ \frac{|\langle\psi_j,x_i\psi\rangle|^2}{\Delta_j+s}
+ \ \ge\ F_B(s). \tag{Field}
+\]
+At zero this measures the total second-order energy drop per
+squared field strength, summed over orthogonal directions.
+For $-\Delta+E\cdot x$ the directional average of the quadratic
+term is $-|E|^2 F_U(0)/d$ by simple eigenvalue perturbation.
+It is also $F_U(0)/d$ that multiplies $\nu^2$ in the small-frequency
+expansion of the mean fraction of free action saved in (R), after
+taking the ground-state limit.
+
+\emph{Variational proof.}
+Let $z$ be the normalized radial ground state of $B$.
+Solve in the first angular sector
+\[
+ (-\Delta_B-\lambda+s)(z g(r)x_i/r)=x_i z .
+\]
+The lowest gap there is $G$. Extend $g$ constantly past $R$.
+We prove below that $g$ increases weakly, is positive for $r>0$
+and has bounded derivative. Choose the origin to make all
+$g(r)x_i\psi/r$ orthogonal to $\psi$. Indeed minimize
+$\int_U\psi^2(x)\int_0^{|x-a|}g(v)\,dv\,dx$ over $a$.
+The objective grows at infinity and its first derivatives give
+the required equations. This translation does not change the
+off-diagonal matrix elements.
+
+On $\psi^\perp$ put $T=-\Delta_U-\lambda+s>0$. Maximizing
+$2\langle x_i\psi,f\rangle-\langle f,Tf\rangle$ in the form
+domain there gives the corresponding summand of (Field).
+Test with $f=g(r)x_i\psi/r$ and use the ground-state identity
+$\langle Q\psi,(-\Delta_U-\lambda)Q\psi\rangle
+=\int_U|\nabla Q|^2\psi^2$. Summation gives
+\[
+ F_U(s)\ge\int_U\Phi(r)\psi^2,\qquad
+ \Phi=2rg-(g')^2-(d-1)g^2/r^2-sg^2 .
+\]
+The centered ball gives equality.
+
+\emph{The radial signs, including the wall.}
+Write $p=g'$, $k=g/r$, $q=-z'/z=rm$. The radial equation is
+\[
+ p'+((d-1)/r-2q)p-((d-1)/r^2+s)g=-r.
+\]
+The half-ball problem has positive source and positive first
+shifted eigenvalue. The maximum principle and Hopf lemma give
+$k>0$ inside and at the wall. At zero $k$ is smooth and even by
+regularity and angular symmetry. At $R$ the numerator $zg$ and
+denominator $z$ vanish smoothly, the latter simply, so $g$ extends
+smoothly from the left. Since $q=(R-r)^{-1}+O(1)$, the equation
+forces $p(R)=0$.
+
+The Bessel product gives $m=2\sum_j(\rho_j^2-r^2)^{-1}$ for
+the positive zeros $\rho_j$ of the continued radial solution.
+Thus $m',m''\ge0$ and $q'\ge m\ge m(0)=\lambda/d$.
+The classical mean transition bound above gives $G\le4\lambda/d$.
+Differentiating the equation for $k$ yields
+\[
+ -k'''-((d+1)/r-2q)k''+
+ ((d+1)/r^2+2q'+2m+s)k'=-2m'k .
+\]
+The coefficient of $k'$ is positive. Since $k'(0)=0$ and
+$k'(R)=-k(R)/R$, an interior positive maximum of $k'$ is
+impossible. Also
+\[
+ (r^{d-1}z^2p)'=r^dz^2\big[((d-1)/r^2+s)k-1\big].
+\]
+The bracket decreases while the factor multiplying $k$ is positive
+and is negative thereafter. The flux vanishes at both endpoints,
+so $0\le p\le k$.
+
+Put $V=k''+(d+1)k'/r=2mp+sk-1$. At zero
+$V=(d+2)k''(0)\le0$. At the other end use the regular expression
+\[
+ V(R)=p'(R)/R+(d-1)k'(R)/R\le0
+\]
+since $p$ reaches zero from above. This bypasses the singular
+product $mp$. In the interior differentiating the two expressions
+for $V$ gives
+\[
+ V''+((d+1)/r-2q)V'
+ =(2m+s+4q')V+2pm''+
+ \big[2(3-d)p+4(d-1)k\big]m'/r .
+\]
+The bracket is at least $(2d+2)p$ and the coefficient of $V$
+is positive. The maximum principle gives $V\le0$. Finally
+\[
+ \Phi'/2=g+2rp(mp-V)+(d-1)r(k')^2\ge g .
+\]
+Outside the ball the constant extension gives the same inequality.
+
+\emph{Comparison and a remainder.}
+By the single-crossing comparison of Chiti \cite{Chitifield},
+the symmetric decreasing rearrangement of $\psi$ has no more
+squared mass inside any centered ball than $z$, extended by zero.
+For rough domains one may first exhaust by smooth connected
+subdomains. Their first eigenvalues converge by the variational
+principle, and the normalized positive ground states converge in
+$L^2$ after extension by zero by compactness and simplicity.
+The comparison balls converge by scaling. Rearranging can only
+increase the enclosed mass. Thus
+$D(u)=\int_{|x|<u}(z^2-\psi^2)\,dx\ge0$ with zero extensions.
+Integration by parts gives the stronger estimate
+\[
+ F_U(s)-F_B(s)\ge\int_0^\infty\Phi'(u)D(u)\,du
+ \ge 2\int_0^\infty g(u)D(u)\,du .
+\]
+Equality forces identical radial mass distributions and hence
+$U\subset B$ by openness and positivity. Equality in the first
+eigenvalue then makes the extended ground state a ball ground
+state, so the omitted set has zero Sobolev capacity.
+
+If $\Delta_2>G$, the left side of (Field) before comparison stays
+bounded as $s\downarrow-G$, whereas the ball has a pole by the
+positive first radial mode of angular degree one. This recovers
+the sharp Ashbaugh--Benguria ratio. Li, Tang and Zhang
+\cite[Theorem 1.2]{LTZfield} compare the unweighted sum of the
+first $d$ reciprocal gaps. Our weights are coordinate transition
+strengths across the full spectrum. The Laplace representation
+of (Field) for $s\ge0$ compares transforms of the stationary
+ground-state position autocovariances. A pointwise comparison in
+time does not follow from this argument.
+
+\emph{Fractional inverse moments.}
+For $0<\beta<1$ multiply (Field) by
+$s^{-\beta}\sin(\pi\beta)/\pi$ and integrate over $s>0$.
+Tonelli and the beta integral replace every denominator
+$\Delta_j+s$ by $\Delta_j^\beta$ on both sides. Thus the ball
+also minimizes each fractional inverse moment. At $\beta=0$ the
+sum becomes the total variance of position by Parseval, and
+$\beta=1$ gives the field coefficient. Both limits follow by
+dominated convergence since the gap is positive.
+
+\emph{The value for the ball at zero field.}
+Testing the radial equation gives, with $M=\int_Br^2z^2$,
+\[
+ 8\lambda F_B(0)=dR^2+(d-6)M,\qquad
+ 3\lambda M=\lambda R^2+d(d-4)/2 .
+\]
+In the plane $\lambda^2F_B(0)=(j_{0,1}^2+4)/12$, and for the unit ball in
+three dimensions $F_B(0)=(3+4\pi^2)/(16\pi^4)$. Both values are known.
+They follow from Grebenkov's Table~A.1 \cite[p.~30]{Grebenkovmemory} after
+normalizing by the surviving signal, and the second also from the
+polarizability of a spherical quantum dot \cite[p.~5]{Pedersen}.
+
+\section{Why the critical interval approaches its limit slowly}
+
+At contact $a=L/2$ put $M=L\sqrt\nu$ and $\epsilon=M^{-1/3}$.
+Let $\phi$ be the positive unit top eigenfunction of $K_0$ in
+(Fast), and let $W$ be two-sided standard Brownian motion with
+independent halves. Then
+\[
+ \frac{\mu(\nu)}{\nu}=-\frac{\log\|K_0\|}{\pi}
+ +\epsilon\frac{\ell\phi(0)^2}{\pi}+o(\epsilon),\qquad
+ \ell=2\,\mathbb E\sup_{u\in\R}\{W(u)-u^2/2\}. \tag{Layer}
+\]
+The coefficient is about $0.443386$, using
+\cite[Eq.~(2.5)]{JLMlayer} and numerical quadrature for $\phi$.
+For fixed length the correction decays only as $\nu^{-1/6}$.
+
+\emph{Cut at the middle positions.}
+In the scaled coordinates of (Fast), run a full period from
+$-\pi/2$ to $3\pi/2$ and extend its operator $T_M$ by zero on
+the line. Let $P_\delta$ impose only the two restrictions
+$X_0>\delta$ and $X_\pi<-\delta$, with free motion elsewhere.
+We claim
+\[
+ \|T_M-P_{\epsilon\ell}\|_{\rm HS}=o(\epsilon).
+\]
+Both extreme positions are needed here. A single free half-period
+with just one half-line restriction has infinite Hilbert--Schmidt
+norm by translation far into the allowed half-line.
+
+Write $p_s$ for the free heat density. With endpoints $x,y$ and
+extreme positions $z,-w$, the kernel of $P_0$ integrates
+\[
+ D=p_{\pi/2}(z-x)p_\pi(z+w)p_{\pi/2}(y+w)
+ \qquad(z,w>0).
+\]
+This is bounded by $C\exp[-c(x^2+y^2+z^2+w^2)]$ since $z,w$
+are nonnegative. Conditional on these four positions use independent
+bridges on the three pieces. Split the loss from $P_0$ into failure
+on $[-\pi/2,\pi/2]$ and failure on $[\pi/2,3\pi/2]$, subtracting
+their intersection.
+
+For the first failure set $z=\epsilon\xi$. Near zero the lower
+wall is $-M(1-\cos\theta)/2$, and the upper wall is at least $M/2$
+throughout this half. Under $\theta=\epsilon^2 u$ and division of
+space by $\epsilon$, the lower wall tends to $-u^2/4$.
+For fixed endpoints $x,y,w$ the two adjoining bridge pieces
+converge on bounded rescaled time intervals to independent Brownian
+motions of variance rate two starting at $\xi$. This follows by
+writing a centered bridge as $B_s-(s/T)B_T$ on a piece of length
+$T$. Hence the limiting failure probability for almost every $\xi$
+is
+\[
+ d(\xi)=\mathbb P\{\sup_{u\in\R}(\sqrt2 W(u)-u^2/4)>\xi\}.
+\]
+The integral of $d$ over $\xi>0$ is $\ell$ by the change $u=2v$.
+
+Here are details controlling long rescaled times and large endpoints.
+Restrict all four positions in absolute value to
+$M^{1/6}=\epsilon^{-1/2}$. The discarded Gaussian integral is
+exponentially small even after division by $\epsilon$ in
+Hilbert--Schmidt norm. Within the cutoff, hitting the far wall
+costs at most $C e^{-cM^2}$ by the bridge maximum bound.
+At time distance $s$ from zero the mean differs from $z$ by
+at most $C\epsilon^{-1/2}s$. For $\xi\ge1$ this is absorbed by
+half of $z+cMs^2$ for small $\epsilon$ by completing the square.
+On a dyadic block $r\le s\le2r$, truncated at $\pi/2$, the
+reflection principle and the bridge representation therefore bound
+the probability of hitting the near wall by
+\[
+ C\exp[-c(z+Mr^2)^2/r].
+\]
+With $r=\epsilon^2 v$ the exponent is $-c(\xi+v^2)^2/v$.
+Summing over dyadic $v$ above and below $\sqrt\xi$ gives
+$C e^{-c'\xi^{3/2}}$ for $\xi\ge1$. For $0<\xi<1$ use one as
+a bound and the same block estimate for $v\ge1$ to control the
+tail. At fixed $w>0$ the second failure probability tends to zero
+by the reflected argument. Thus the intersection contributes
+$o(\epsilon)$ by dominated convergence.
+
+Consequently the first loss divided by $\epsilon$ tends in
+Hilbert--Schmidt norm to $\ell\int_0^\infty D|_{z=0}\,dw$.
+Indeed the integrable bound in $\xi$ multiplies a Gaussian in
+$x,y,w$. The second loss gives the reflected term with $w=0$.
+These are exactly the two boundary integrals obtained by increasing
+both cutoffs in $P_0$ to $\epsilon\ell$. This proves the claim.
+
+\emph{Effect on the eigenvalue.}
+Cycling the free heat factors and the two projections shows that
+the nonzero spectrum of $P_\delta$ is that of $K_\delta^2$,
+including multiplicities. The two crossings each have kernel
+$K_\delta$ after reflection and translation. The top eigenvalue
+at zero is isolated and simple by strict positivity. Thus the
+operator error above changes it by $o(\epsilon)$, by the resolvent
+formula on a fixed small circle around that eigenvalue.
+Finally $K'_0=(\partial_x+\partial_y)K_0$ for differentiation
+in $\delta$, so
+\[
+ \langle\phi,K'_0\phi\rangle
+ =2\|K_0\|\int_0^\infty\phi\phi'\,dx
+ =-\|K_0\|\phi(0)^2 .
+\]
+Gaussian decay justifies differentiation. Taking the negative
+logarithm of the full-period spectral radius divided by $2\pi$
+gives (Layer).
+
+\section{Which shape remembers its starting position?}
+
+There are two experiments. For reflecting walls the stationary
+distribution is uniform and we fix volume. For absorbing walls we
+condition on indefinite survival, use the stationary ground-state
+transform and fix $\lambda_1$. In both experiments let $B$ denote
+the corresponding ball. For generator $\Delta$ before conditioning,
+write $c_U(t)$ for the sum of coordinate autocovariances. With
+$\psi$ the normalized ground state (constant for reflection),
+\[
+ c_U(t)=\sum_{j\ge2} W_j e^{-t\Delta_j},\qquad
+ W_j=\sum_i|\langle\psi_j,x_i\psi\rangle|^2,\qquad
+ \Delta_j=\lambda_j-\lambda_1 .
+\]
+Here the Neumann enumeration starts with $\lambda_1=0$.
+This follows by expanding the semigroup on centered coordinates,
+conjugating by $\psi$ in the absorbing case.
+
+For every rectangular box $U$ in dimension $d\ge2$ we obtain
+\[
+ c_U(t)>c_B(t)\qquad (0\le t<\infty)
+ \tag{Memory}
+\]
+in both experiments. Moreover $c_U/c_B$ is strictly increasing
+in time in both cases. We begin with the transformed
+comparison for general reflecting domains.
+
+\subsection*{A reflecting pore and a magnetic field gradient}
+On a bounded connected Lipschitz domain let
+$F_U(s)=\sum_{j\ge2}W_j/(\Delta_j+s)$ as in (Field), now for
+Neumann data. For $s$ above both negative first gaps,
+$F_U(s)\ge F_B(s)$ with equality only for a ball up to null sets.
+Here is a proof parallel to (Field) that avoids the singular wall.
+
+On the ball of radius $R$ solve $(-\Delta+s)f_i=x_i$ in angular
+degree one with $f_i=x_i k(r)$, $g=rk$ and $p=g'$. Then
+\[
+ (r^{d+1}k')'=r^{d+1}(sk-1),\qquad p(R)=0 .
+\]
+The mixed half-ball problem is positive by odd reflection and
+the gap assumption, so $k>0$ in the interior. For $s>0$,
+$v=sk-1$ solves $\Delta v=sv$ radially in dimension $d+2$.
+A positive maximum is impossible inside or at the wall, since
+$v'(R)=-sk(R)/R$ would be negative there. Thus $sk\le1$ for
+all allowed $s$ and $k'\le0$ by integration. As before
+$(r^{d-1}p)'=r^d[((d-1)/r^2+s)k-1]$, giving $p\ge0$ by the
+single sign change and zero endpoint fluxes. For the same $\Phi$
+as in (Field),
+\[
+ \Phi'/2=g+2rp(1-sk)+(d-1)r(k')^2>0 .
+\]
+Continue $g$ constantly past $R$, where again $\Phi'>0$.
+Center the trial functions as before. Their Rayleigh variational
+bound is the uniform average of $\Phi$ over $U$, minimized by
+filling the centered ball first. Strict increase gives the equality
+statement. The pole argument recovers the Szeg\H{o}--Weinberger
+bound. For a distinct comparison of unweighted reciprocal Neumann
+eigenvalues see He, Li and Tang \cite{HLTmemory}.
+
+At zero the explicit solution $k=(3R^2-r^2)/(2(d+2))$ gives
+\[
+ \frac{F_B(0)}d=\frac{d+5}{(d+2)^2(d+4)}R^4 .
+\]
+This quantity measures diffusion in a weak static field gradient.
+For diffusivity $D$, a unit direction $e$ and centered position
+$X=e\cdot(x-\bar x)$, perturb $-D\Delta_N$ by $i\eta X$.
+The simple eigenvalue at zero has zero first derivative and
+quadratic coefficient
+$\sum_{j\ge2}|\langle\psi_j,X\psi\rangle|^2/(D\Delta_j)$,
+by differentiating twice. Its real part controls the long-time
+decay of the uniform magnetic resonance signal for small $\eta$,
+by the isolated spectral gap and nonzero constant-mode overlap.
+Averaging this coefficient over directions gives $F_U(0)/(dD)$.
+Thus the sphere gives the smallest averaged coefficient. The disk
+and sphere factors $7/96$ and $8/175$ are in the same table of Grebenkov
+\cite[p.~30]{Grebenkovmemory}. The claim concerns the quadratic
+term, with the direction average taken on the decay rate.
+
+\subsection*{Two ways to compare entire time curves}
+The instantaneous rate $l_U=-c_U'/c_U$ is a weighted mean of
+the gaps. Its derivative for $t>0$ is minus their variance.
+The coordinate form identity gives $\sum_j W_j\Delta_j=d$
+in both experiments. Thus if $G$ is the first gap on $B$,
+\[
+ l_U(t)\le d/c_U(0),\qquad l_B(t)\ge G .
+\]
+Consequently $c_U(0)>d/G$ suffices for both strict conclusions,
+since $c_B(0)\le d/G$. A second method keeps selected transitions
+instead of taking the mean.
+
+\emph{Reflection.}
+Scale the comparison ball to radius one and let $\omega_d$ be
+its volume. We first show $G>d+1$. For a normalized first
+Neumann mode $u$ of degree one the Rellich identity gives
+$(G-d+1)\int_{\partial B}u^2=2G$, by multiplying the eigenvalue
+equation by $x\cdot\nabla u$ and using the spherical eigenvalue
+$d-1$. For the mode aligned with axis $i$, its boundary value is
+proportional to $x_i$, and $G\int_B x_i u=\int_{\partial B}x_i u$.
+Since $\int_{\partial B}x_i^2=\omega_d$, the total weight of the
+first cluster is $2d/[G(G-d+1)]$. It cannot exceed
+$c_B(0)=d/(d+2)$, proving the bound.
+
+For a box of sides $L_i$, just the first cosine in each direction
+gives by integration and Jensen
+\[
+ c_U(t)\ge\frac8{\pi^4}\sum_i L_i^2 e^{-\pi^2t/L_i^2}
+ \ge\frac{8d}{\pi^4}\omega_d^{2/d}
+           e^{-\pi^2t/\omega_d^{2/d}} .
+\]
+Indeed $e^x\exp(-\pi^2te^{-x})$ is convex in $x$.
+Now $\omega_d^{2/d}\ge4\pi/(d+2)$ by the volume recurrence
+$\omega_{d+2}=2\pi\omega_d/(d+2)$ starting at two and three,
+since $(1+2/(d+2))^{(d+2)/2}>2$.
+Thus the prefactor exceeds $d/(d+2)$ and the exponent rate
+is at most $\pi(d+2)/4$. For $d\ge3$ this is below $d+1$.
+For $d=2$ the exact volume gives rate $\pi$, and the first-cluster
+inequality above gives $G(G-1)\ge8$, hence $G>\pi$.
+This proves (Memory). For $d\ge6$ we also have
+$\omega_d^{2/d}>12/(d+1)$. Check $d=6,7$ from
+$\pi^3/6,16\pi^3/105$ and induct by two, since
+\[
+ \frac{\pi(d+3)}{6(d+2)}
+ \left(1+\frac2{d+1}\right)^{d/2}>1
+\]
+by Bernoulli's inequality. In dimension five the first-cluster bound
+gives $G\ge2+\sqrt{18}$ and
+$(2+\sqrt{18})(8\pi^2/15)^{2/5}>12$.
+Thus $c_U(0)=\sum L_i^2/12\ge d\omega_d^{2/d}/12>d/G$
+for every $d\ge5$.
+
+\emph{Absorption.}
+Normalize $\lambda_1=1$. Set $x_i=\pi^2/L_i^2$, so $\sum x_i=1$.
+The interval ground density is proportional to $\sin^2(\pi x/L)$.
+Direct integration gives
+\[
+ c_U(0)=A\sum_i x_i^{-1}\ge A d^2,\qquad
+ A=(\pi^2-6)/12 .
+\]
+We show $G>3.11/d$ for $d\ge3$, enough since $1/A<3.11$.
+
+Put $J=R^2=j_{d/2-1,1}^2$. For each radial level of angular
+degree one at gap $b$, the total coordinate weight is
+\[
+ W(b)=\frac{16(1+b)}{J b^4}.
+\]
+Indeed $b\langle u,x_i z\rangle=-2\langle u,\partial_i z\rangle$
+for the normalized mode $u$ aligned with axis $i$ and ball ground
+state $z$. Green's formula for $\partial_i z$ gives
+$b|\langle u,\partial_i z\rangle|
+=|\int_{\partial B}\partial_i z\,\partial_n u|$.
+Both factors on the boundary are proportional to the same direction
+cosine. Their squared norms are $2/(dR)$ and $2(1+b)/R$ by the
+Dirichlet Rellich identity, proving the formula after summation.
+
+Since $W(G)\le c_B(0)=M=(J+d(d-4)/2)/3$ by (Field)'s moment
+calculation, it suffices to show
+$16(1+3.11/d)>(3.11/d)^4 JM$. For $d=3$ substitute $J=\pi^2$.
+For $d\ge4$, the unit ball trial function $(1-r^2)^{3/2}$
+gives $J\le3d(d+6)/8$ by radial integration. Thus
+\[
+ JM/d^4\le (3/8+9/(4d))(7/24+1/(12d)).
+\]
+After substitution the difference is concave in $1/d$ and positive
+at $0$ and $1/4$. This proves the desired strict rate comparison.
+
+\emph{Why the square needs another argument.}
+In dimension two $c_U(0)\ge4A>c_B(0)$, but the initial-rate
+test alone misses the square. Write $x=x_1$ and $1-x=x_2$.
+When $\min x_i\le0.4$ we have $c_U(0)\ge A/0.24>2/G$.
+Otherwise, in each direction the first transition has gap $3x_i$
+and weight $B_*/x_i$, $B_*=256/(81\pi^2)$, by integrating the
+first two sine modes. The next allowed gap is $15x_i$ by parity.
+Using the sum rule and keeping the first mode in the denominator,
+the directional rate is bounded above by
+\[
+ 3x_i+x_i(1-3A)e^{-12x_i t}/B_* .
+\]
+The two directional covariances decrease with $x_i$ by scaling,
+so their weighted mean of the $x_i$ is at most $1/2$.
+Consequently $l_U(t)\le1.5+0.052e^{-4.8t}$.
+
+For the disk let $b$ be the second angular-degree-one gap.
+Keeping its contribution in $l_B-G$ gives
+\[
+ l_B(t)\ge G+(b-G)W(b)e^{-(b-G)t}/M
+ >1.538+0.034e^{-6t}.
+\]
+The last expression exceeds the box upper bound at zero and
+their difference increases thereafter. To check the decimals by
+hand, $j_{0,1},j_{1,1},j_{1,2}$ lie respectively in
+$(2.4048,2.4049)$, $(3.8317,3.8318)$ and $(7.0155,7.0156)$.
+Substitute the endpoints in the Bessel series through indices
+$14,15$ for opposite bounds by the alternating tail test.
+The first two positive zeros of $J_1$ are identified by spacing
+at least $\pi$ for $\sqrt r J_1(r)$, including the interval from
+zero, by Sturm comparison. Use $J_0'=-J_1$ for the first zero
+of $J_0$. This finishes the proof without a numerical assumption.
+
+\subsection*{Reflecting boxes in dimensions two through four}
+We now finish the rate comparison for reflecting walls.
+Scale the ball to radius one. Put $r_i=\pi^2/L_i^2$,
+$r_*=\min r_i$ and $r_0=\pi^2/\omega_d^{2/d}$.
+The complete cosine expansion on the box gives
+\[
+ c_U(t)=\frac8{\pi^2}\sum_i r_i^{-1}
+ \sum_{m\ {\rm odd},\,m>0} m^{-4}e^{-m^2r_it}.
+\]
+For one axis subtract $r_i$ from its rate and keep only the first
+mode in the denominator of the remainder. Averaging the result
+with the directional covariances as weights gives
+\[
+ l_U(t)\le r_0\left(1+
+ \sum_{m=3,5,\dots}\frac{m^2-1}{m^4}e^{-(m^2-1)r_*t}\right).
+ \tag{Box}
+\]
+Indeed the weighted mean of the $r_i$ is at most their harmonic
+mean, since the additional weight multiplying $1/r_i$ decreases
+with $r_i$. The harmonic mean is at most $r_0$.
+
+On the ball, each angular-degree-one level $b$ has total weight
+$2d/[b(b-d+1)]$ by the same boundary calculation as for $G$.
+Subtract $G$ from the rate and use $c_B(t)\le d e^{-Gt}/(d+2)$
+in the remainder. For any selection of these levels above $G$,
+\[
+ l_B(t)\ge G+\sum_b
+ \frac{2(d+2)(b-G)}{b(b-d+1)} e^{-(b-G)t}. \tag{Ball}
+\]
+The following outward bounds keep the comparison short.
+Entries $(u,v)$ mean that the contribution in (Ball) is at
+least $v e^{-ut}$.
+\[
+\begin{array}{c|ccc|l}
+ d&G>&r_0<&r_*\ge & (u,v)\\ \hline
+ 2&3.389&3.142&1.8&(26,.250),(70,.105),(135,.056),(218,.035)\\
+ 3&4.32&3.8&1.8&(32,.253),(81,.113)\\
+ 4&5.27&4.444&2&(38,.258)
+\end{array}
+\]
+Here we need only consider $\sum_i L_i^2\le12d/G$ by the initial
+rate test. If $r_*<a$ for the tabulated $a$, the longest squared
+side exceeds $X=\pi^2/a>\omega_d^{2/d}$. The sum then exceeds
+$X+(d-1)(\omega_d^2/X)^{1/(d-1)}$ by the arithmetic-geometric
+mean inequality and monotonicity in $X$. This contradicts the
+assumed upper bound in each row.
+
+Here are reproducible details for the ball entries.
+Use $G\le d+2$ from the coordinate test. For each dimension the
+successive numbers in the following list give alternating signs,
+starting positive, of the radial derivative at radius one of the
+regular degree-one solution at energy $b$:
+\[
+\begin{array}{c|l}
+2&3.389,\ 4,\ 28.5,\ 73,\ 138,\ 221\\
+3&4.32,\ 5,\ 36,\ 85\\
+4&5.27,\ 6,\ 43
+\end{array}
+\]
+For a rational check start with $a_0=1$ and use
+$a_j=-ba_{j-1}/[2j(2j+d)]$. The solution is
+$\sum_{j\ge0}a_j r^{2j+1}$. The sums of $(2j+1)a_j$ through
+$30$ and $31$ bound the derivative by the alternating tail
+test and have the same indicated sign. At the first entry the
+solution is positive on $(0,1]$ by the first two terms. Its flux
+$r^{d-1}f'$ first increases and then decreases by the radial
+equation, so $f'(1)>0$ places the energy below $G$ by Green's
+identity against the first positive radial mode.
+Each subsequent sign change above $d+2$ supplies a distinct
+level. For clarity, to bound its coefficient using the right
+endpoint $b_+$, one needs the level beyond the maximum of
+$(b-d-2)/(b(b-d+1))$. For the first such interval insert
+the extra point $b=12$, where the derivative is negative in
+all three dimensions. The function decreases for $b\ge12$.
+Substituting $b_+$ with $G$ replaced by $d+2$ in the numerator
+gives the stated lower weights.
+
+\emph{Comparison by cumulative weights.}
+In (Box) replace $r_0,r_*$ by their tabulated upper and lower
+bounds. In dimension two replace $e^{-14.4t}$ for $m=3$ by
+$(1+e^{-26t})/2$, an upper bound by convexity. Read each side
+as a sum of masses at exponential rates, including zero.
+Immediately before each positive rate of the ball lower estimate,
+and finally at infinity, the cumulative ball mass exceeds the
+cumulative box mass. The following pairs give lower and upper
+bounds respectively, with the mass at the specified rate excluded:
+\[
+\begin{array}{c|l}
+2&(3.389,3.298),\ (3.639,3.574),\ (3.744,3.636),\
+ (3.800,3.700),\ (3.835,3.831)\\
+3&(4.320,4.176),\ (4.573,4.322),\ (4.686,4.633)\\
+4&(5.270,4.883),\ (5.528,5.418)
+\end{array}
+\]
+Only odd indices through eleven enter the finite columns.
+For the totals use $1+\pi^2/8-\pi^4/96$ for the parenthesis
+in (Box) at zero. Between successive ball rates only the box
+can gain mass, so the cumulative inequality holds everywhere.
+Integration against the decreasing function $e^{-xt}$ of the
+rate $x$ gives $l_B(t)>l_U(t)$, including at zero by the totals.
+This proves strict increase of $c_U/c_B$ in the remaining cases.
+
+\subsection*{Fine ripples on a reflecting disk}
+For smooth domains the memory has a boundary description.
+With outward normal $n$ and Neumann heat kernel $p_t$,
+\[
+ c_U''(t)=\frac1{|U|}\int_{\partial U}\int_{\partial U}
+ n(x)\cdot n(y)\,p_t(x,y)\,d\sigma_x\,d\sigma_y,\qquad t>0 .
+\]
+Indeed $\lambda_j\int_U x_i\psi_j=\int_{\partial U}n_i\psi_j$
+by Green's formula. Sum the heat expansion, which converges
+smoothly for positive time. This also explains why ordering the
+second derivatives cannot work. Their integrals are all $d$.
+The relation of short-time diffusion to surface area is classical
+\cite{MitraMemory}.
+
+Let $c=c_B$ on the unit disk. Deform it by $z\mapsto z+\eta z^k$,
+rescaling to area $\pi$, with $k\ge3$ an integer. For fixed $k$
+write $c_\eta(t)/c(t)=1+\eta^2 h_k(t)+O(\eta^3)$. Then
+\[
+ \lim_{k\to\infty}\frac{h_k(t)}k
+ =\frac{(c'*c')(t)}{4c(t)},\qquad t>0,
+ \tag{Ripple}
+\]
+where $*$ is time convolution. The limit is strictly increasing.
+This concerns the second variation, with $\eta\to0$ taken first.
+
+\emph{Two angular modes.}
+Put $Q(s)=\int_0^\infty e^{-st}c''(t)\,dt$ and
+$a_m=I_m(\sqrt s)/(\sqrt s I_m'(\sqrt s))$ for $m\ge1$.
+These are the boundary values for unit normal derivative in
+angular degree $m$ for $\Delta v=sv$. Write $a=a_1$.
+For real $s>0$ the transform on a domain of area $\pi$ is the
+maximum over vector fields $v$ of
+\[
+ \pi^{-1}\int_U(2\operatorname{div}v-|\nabla v|^2-s|v|^2).
+\]
+This follows from the boundary identity or the weak equation
+$\partial_n v=n$. On the disk the maximizer is $v=f(r)e_r$,
+$f(1)=a,\ f'(1)=1$, giving $Q=2a$.
+
+The first normal displacement is $H=\cos((k-1)\theta)$.
+Keep the old maximizer fixed, extended by its analytic formula.
+Its integrand is radial and has derivative
+$2(1-a)^2-2sa$ at one, by differentiating
+$2f'+2f/r-(f')^2-(f/r)^2-sf^2$.
+The constant boundary value cancels by area preservation.
+Thus the fixed-field contribution at order $\eta^2$ is
+$(1-a)^2-sa$. The gain from reoptimizing is the squared
+energy norm of the change of maximizer divided by $\pi$,
+by completing the square. Its first derivative field solves
+the same interior equation with boundary derivative
+\[
+ -f''(1)H e_r+(a-1)H'e_\theta,\qquad f''(1)=(s+1)a-1 .
+\]
+This follows by expanding the normal $e_r-\eta H'e_\theta$
+and evaluating at radius $1+\eta H$. Identifying planar vectors
+with complex numbers, the two Fourier indices are $k,2-k$,
+with coefficients $[m(1-a)-sa]/2$ at index $m$.
+The boundary energy formula therefore gives the full coefficient
+of $\eta^2$ in the transform of $c_\eta''$:
+\[
+ Q_2=(1-a)^2-sa+
+ \tfrac12\sum_{m=k,2-k}[m(1-a)-sa]^2a_{|m|}.
+\]
+The initial spread is $1/2+\eta^2+O(\eta^3)$ by integrating
+$|z+\eta z^k|^2|1+k\eta z^{k-1}|^2$ and dividing its disk
+average by $(1+k\eta^2)^2$. The centroid vanishes by symmetry.
+Since $c_\eta'(0)=-2$, the transform of the coefficient in
+$c_\eta$ is $(s+Q_2)/s^2$.
+
+\emph{Passing the limit through inversion.}
+For fixed $s$, $ma_m\to1$ by the power series of $I_m$.
+Thus $Q_2/k\to(1-a)^2$. For uniform control invert on two rays
+$\arg s=\pm3\pi/4$, $|s|\ge1$, joined by the arc through $1$.
+Throughout the enclosed sector $|a_m|\le C/m$. Indeed rotate
+the energy identity by $-\arg(s)/2$ and take real parts.
+For boundary amplitude $a_m$ the harmonic extension already
+costs $m|a_m|^2$ per unit boundary norm, whereas the boundary
+pairing has modulus $|a_m|$. This proves the bound. Consequently
+$|(s+Q_2)/(ks^2)|\le C$ on the contour. Exponential decay on
+the rays allows dominated convergence locally uniformly for $t>0$.
+
+For precision, the same contour represents the Neumann heat
+semigroup by the spectral theorem and scalar Laplace inversion.
+For each fixed $k$ the deformation pulled back to the disk has
+analytic mass and energy forms for small $\eta$. The rotated
+coercivity estimate controls the inverse in the norm
+$\|\nabla u\|_2^2+|s|\|u\|_2^2$ (squared), uniformly on the contour.
+Small complex changes of $\eta$ preserve this bound by a Neumann
+series, with radius allowed to depend on $k$. Thus coefficient
+extraction commutes with contour integration, and the real
+calculation of $Q_2$ extends by analyticity. Finally the transform
+of $-c'$ is $2(1-a)/s$, giving (Ripple).
+
+\emph{Why the limit increases.}
+Set $g=-c'$, $\tau=t/2$ and let $\theta$ be the first exponential's
+share of $g(0)$. By the first-cluster calculation
+$\theta=2/(G-1)\ge2/3$. The rates $l_g=-g'/g$ and $l_c=-c'/c$
+decrease by log convexity, and $l_c\ge G$. Differentiating the
+convolution on its symmetric half gives
+\[
+ (g*g)'+l_c(g*g)
+ \ge g(\tau)^2-2\tau g(0)g(2\tau)(l_g(\tau)-G).
+\]
+Here $g(u)g(t-u)\le g(0)g(t)$ by log convexity.
+The first term divided by $g(0)g(2\tau)$ is at least $\theta^2$.
+Using $xe^{-x}\le1/e$ on the shifted gaps gives
+$2\tau(l_g(\tau)-G)\le2(1-\theta)/(e\theta)$.
+The difference is positive already at $\theta=2/3$.
+Thus the limiting ratio has positive derivative.
+The next argument treats every $k$ and every time.
+
+\subsection*{Every ripple at every time}
+For every integer $k\ge3$ the calculation below gives
+\[
+                 h_k'(t)>0\qquad(t>0). \tag{Sign}
+\]
+The proof for $k\ge24$ uses only estimates. For $3\le k\le23$
+it includes a finite interval calculation. This is a statement
+about the coefficient of $\eta^2$, with no uniform assertion for
+a fixed nonzero deformation.
+
+Write $v_k=c h_k$. Since $v_k(0)=1$, the transform of $v_k$ is
+$(s+Q_2)/s^2$ and that of $v_k'$ is $Q_2/s$.
+
+\emph{Heat kernels in angular sectors.}
+Use $G$ as above, $x=s+G$, and take Laplace transforms in $x$.
+Thus a function multiplied by $e^{Gt}$ has its old transform
+evaluated at $s=x-G$. Let $M_j$ have transform $a_j(s)$.
+It is the radial boundary heat kernel multiplied by $e^{Gt}$:
+\[
+ M_j(t)=\sum_{\lambda=(j'_{j,i})^2}
+ \frac{2\lambda}{\lambda-j^2}\,e^{-(\lambda-G)t},\quad j\ge1 ,
+\]
+where $j'_{j,i}$ denotes the $i$th positive zero of $J_j'$.
+Indeed expansion of the unit boundary flux solution in normalized
+radial Neumann modes gives the squared boundary values as weights.
+The Rellich identity used in (Memory), now with angular energy
+$j^2$, gives the displayed coefficients. We have $M_{j+1}\le M_j$.
+After multiplication of the radial function by $\sqrt r$ the
+operator is $-\partial_r^2+(j^2-1/4)/r^2$, with $u'(1)=u(1)/2$.
+The comparison follows by increasing the potential, first with
+a Dirichlet cutoff near zero and then by exhaustion, or by the
+parabolic maximum principle.
+
+Write $A=M_1$, $B=e^{Gt}g/2$, $w=-B'$ and $P=(B*B)'$.
+Thus $B(0)=1$, $B(\infty)=\theta=2/(G-1)$,
+$A=GB+w$ and $P=B-B*w$. In particular
+\[
+ P\ge 2\theta-1>.67,\qquad
+ L:=(A*B)'=A-A*w=GP+w-w*w .
+\]
+Here and below decimal bounds are outward. The first disk root
+satisfies $3.389<G<3.39$ by the alternating series check above
+(using $3.39$ for the upper endpoint).
+
+Put $F(t)=1/\sqrt{\pi t}$ and $H=-2tw'(t)$.
+We will use
+\[
+ w\le F,\qquad H\le1.41F,\qquad
+ \int_0^\infty H=2(1-\theta).
+\]
+In fact the positive exponents $\delta_i$ of $w$ satisfy
+$\delta_i\ge i^2\pi^2$, $i=1,2,\ldots$, and their weights
+$2\delta_i/(\delta_i+G-1)$ are at most two.
+For the exponent bound drop the positive potential in the
+degree-one radial operator above. With Dirichlet data at zero
+the resulting frequencies solve $z\cot z=1/2$. The root in
+$(i\pi,i\pi+\pi/2)$ exceeds $i\pi+1$ for $i\ge1$, which suffices
+even after subtracting $G$ from its square. Integral comparison
+gives $w\le F$, so $w*w\le1$ and $L\ge0$.
+For $H$ bound $y^2e^{-y^2}$ by its decreasing majorant, constant
+$1/e$ up to one and equal to the function thereafter.
+A second integral comparison gives
+\[
+ H/F\le\frac4{\sqrt\pi}\left(e^{-1}+
+ \int_1^\infty y^2e^{-y^2}\,dy\right)<1.41 .
+\]
+Integration by parts gives the stated mass of $H$.
+
+\emph{Pairing the two angular modes.}
+Use an overbar for the mean over $m=k,2-k$ with $j=|m|$.
+The formula for $Q_2$ becomes, in time,
+\[
+ e^{Gt}v_k=B+B*B+
+ \overline{M_j*(mB-A)*(mB-A)}.
+\]
+This follows from
+$\widehat B=(1-a)/s$, $\widehat A=a$ and
+$\widehat{e^{Gt}v_k}=(s+Q_2)/s^2$.
+
+Write $(A*A)'=\delta_0+R$ for the distributional derivative
+on the positive half-line with zero extension. The Bessel equation
+$2sa'(s)=1-(1+s)a(s)^2$ gives
+\[
+ R=2(tA)'-2GtA+(G-1)A*A,\qquad
+ R-2L\ge-H .
+\]
+Indeed put $a_0=G\theta=2G/(G-1)$ and $D=A-a_0$.
+Then $D$ decreases and $D\ge w$. Consequently
+$A*A\ge a_0^2t+2a_0tD(t)$, and
+$(G-1)A*A-2GtA\ge2GtD(t)$.
+Substitute $A'=-Gw+w'$ and retain $2A*w\ge0$ to obtain
+the inequality. Since $M_{k-2}\ge M_k$ and $L\ge0$,
+the two cross terms together are at least $-2\overline{M_j}*L$.
+Differentiation now gives the useful scalar bound
+\[
+ (e^{Gt}v_k)'\ge P-w+
+ \overline{M_j+j^2 M_j*P}-A*H . \tag{Pair}
+\]
+In particular $A*H\le2G(1-\theta)+1.41$ since $A\le G+F$.
+
+\emph{All indices at short times.}
+Take $T=9/2500$ and $0<t\le T$.
+Here $P\ge1-4\sqrt{t/\pi}>.86$. Gaussian Poisson summation gives
+\[
+ w\le2\sum_{i\ge1}e^{-\pi^2i^2t}
+ =F-1+2F\sum_{i\ge1}e^{-i^2/t}\le F-.99 .
+\]
+For a lower bound on $M_j$ keep just the outer collar of width
+$.18$, with Dirichlet data at its inner edge. Replacing the outer
+Robin condition by Neumann decreases the kernel (the original
+quadratic form has boundary term $-|u(1)|^2/2$). Raising the
+potential to $1.5j^2$ decreases it again. The reflected Gaussian
+series on this interval at the Neumann end yields
+\[
+ M_j(t)\ge F(t)e^{-1.5j^2t}(1-2e^{-.18^2/t})
+ \ge .999 F(t)e^{-1.5j^2t}.
+\]
+For $b=1.5j^2$ we have
+$b\int_0^t F(u)e^{-bu}du\ge2F(t)(1-e^{-bt})$
+by positive correlation of the two decreasing factors.
+It follows that $M_j+j^2 M_j*P\ge .999 F(t)$.
+To avoid losing a fixed fraction of the singular $F$ as $t\to0$,
+retain the actual factor $1-2e^{-.18^2/t}$ instead of $.999$
+in both terms. The loss $2F(t)e^{-.18^2/t}$ is below $.003$
+by evaluation at $T$. Finally
+$A*H\le1.41(1+2G\sqrt{t/\pi})$. Thus (Pair) is strictly positive
+since $.86+.99-.003>1.41(1+2G\sqrt{T/\pi})$.
+
+\emph{Later times.}
+It suffices for $t\ge T$ to verify
+\[
+ \overline{M_j(t)+.67j^2\int_0^t M_j(u)\,du}-w(t)>1.9,
+ \tag{Finite}
+\]
+as $2G(1-\theta)+1.41-.67<1.9$.
+For $j\ge22$ the mass of $M_j$ is at least $a_j(0)=1/j$,
+and every rate is at least $j^2-G$ by the angular energy.
+Thus the integral term alone is at least
+$.67j(1-e^{-(j^2-G)T})>1.9+F(T)$. This covers $k\ge24$.
+
+For the remaining indices \path{python/check_ripple_sign.py}
+verifies (Finite) by outward interval arithmetic. Here are details
+for reproducing the finite test. Start at $T$, multiply successive
+endpoints by $21/20$ until reaching one or more, then take a last
+interval out to infinity. On $[u,v]$ use $M_j(v)$, the primitive
+at $u$ and $w(u)$. Keep eight positive-root terms of $M_j$ for
+$j\ge2$, and eleven for $j=1$. For $w$ keep the ten positive rates
+from these eleven roots and add
+\[
+ 2e^{-121\pi^2 u}/(1-e^{-23\pi^2u})
+\]
+for the rest. Root brackets of radius $10^{-5}$ about six-place
+approximations are disjoint, above $j$ and checked by opposite
+derivative signs. For $j=1$ all eleven brackets lie below $11\pi$,
+so the frequency bound above precludes missing or extra roots
+there. For other $j$ any omitted terms only improve the lower
+bound. The smallest interval lower endpoint exceeds $2.28$
+over the 117 intervals and 21 index pairs. This proves (Finite)
+with slack. Since $v_k(0)=1$ and $e^{Gt}c(t)$ decreases,
+(Sign) follows.
+
+\emph{Superposing ripples.}
+For a finite sum $z+\eta\sum_{k=3}^N b_k z^k$ normalized to area
+$\pi$, the coefficient of $\eta^2$ in the covariance ratio is
+$\sum_{k=3}^N |b_k|^2 h_k(t)$. Indeed the quadratic form in the
+real and imaginary parts is invariant under
+$b_k\mapsto e^{i(k-1)\alpha}b_k$ by rotation of the image and
+reparametrization of the disk. Averaging over $\alpha$ eliminates
+mixed terms and gives equal weights to the two phases of each mode.
+Thus every nonzero such finite perturbation has a strictly
+increasing second-order coefficient.
+
+\subsection*{Why the transform comparison alone cannot settle memory}
+Here is a limitation of the information in (Field) and its
+reflecting analogue. It applies to abstract positive spectral
+measures. We make no claim that the modified weights come from
+a domain.
+
+Choose two distinct rates $a<b$ carrying positive mass on the ball,
+with $a$ its first gap, and insert three rates
+$0<r_1<a<r_3<b<r_5$. Write $r_2=a$, $r_4=b$ and set
+\[
+ D_\eta(s)=\frac{s^2+\eta(1+s^4)}
+                  {\prod_{i=1}^5(s+r_i)},\qquad \eta\ge0 .
+\]
+The residues at $-r_i$ alternate in sign, starting positive.
+Thus adding a sufficiently small positive multiple of these
+residues to the masses at $r_i$ leaves a positive measure.
+At $\eta=0$ the mass and first moment are unchanged, since
+$D_0(s)=O(s^{-3})$. Its inverse Laplace transform is a nonzero
+sum of exponentials of integral $D_0(0)=0$, so it is negative
+at some positive time.
+
+One can even make the initial spread and the resolvent comparison
+strict while preserving the first moment. Replace $1+s^4$ above
+by $1+s^4+(\sum_i r_i)s^3$. For sufficiently small $\eta>0$
+the numerator stays positive for all real $s$, since
+$1+\eta(s^2+(\sum_i r_i)s)>0$. The signs of the residues
+are unchanged. At infinity the expansion is $\eta/s+O(s^{-3})$.
+The time deficit persists at the same time by continuity, although
+the added transform is now strictly positive throughout the
+common interval $s>-r_1$. Thus a proof for general domains must
+use more than positivity, the sum rule and the real resolvent
+ordering. The box argument uses the locations and strengths of
+specific transitions.
+
+\begin{thebibliography}{99}
+\bibitem{MitraMemory} P. P. Mitra, P. N. Sen and L. M. Schwartz,
+\href{https://doi.org/10.1103/PhysRevB.47.8565}{Short-time behavior of
+the diffusion coefficient as a geometrical probe of porous media},
+Phys. Rev. B 47 (1993), 8565.
+\bibitem{HLTmemory} Y. He, Y. Li and Q. Tang,
+\href{https://arxiv.org/abs/2606.08271}{A proof of the Ashbaugh--Benguria
+conjecture for reciprocal sums of Neumann eigenvalues},
+arXiv:2606.08271, June 2026.
+\bibitem{Grebenkovmemory} D. S. Grebenkov,
+\href{https://pmc.polytechnique.fr/pagesperso/dg/publi/2007_03.pdf#page=30}{Multiple
+correlation function approach. Rigorous results for simple geometries},
+Diffusion Fundamentals 5 (2007), p.~30.
+\bibitem{Chitifield} M. S. Ashbaugh and R. D. Benguria,
+\href{http://www.fis.puc.cl/~rbenguri/105.pdf#page=10}{Isoperimetric
+inequalities for eigenvalues of the Laplacian}, Section~4, equation (4.11).
+\bibitem{LTZfield} Y. Li, Q. Tang and H. Zhang,
+\href{https://arxiv.org/pdf/2607.01135#page=2}{The Ashbaugh--Benguria
+reciprocal-gap conjecture for Dirichlet eigenvalues},
+arXiv:2607.01135, July 2026, Theorem~1.2.
+\bibitem{JLMlayer} S. Janson, G. Louchard and A. Martin-L\"of,
+\href{https://arxiv.org/pdf/1002.0497#page=3}{The maximum of Brownian
+motion with parabolic drift},
+arXiv:1002.0497, equation (2.5).
+\bibitem{BCFGcircle} L. Bertini, R. Chetrite, A. Faggionato and D. Gabrielli,
+\href{https://arxiv.org/pdf/1710.08001#page=10}{Level 2.5 large deviations for
+continuous time Markov chains with time periodic rates},
+arXiv:1710.08001, Theorem~3.
+\bibitem{Starkcircle} H. D. Cornean, D. Krej\v{c}i\v{r}\'ik,
+T. G. Pedersen, N. Raymond and E. Stockmeyer,
+\href{https://arxiv.org/pdf/2012.09145}{On the two-dimensional quantum
+confined Stark effect in strong electric fields},
+arXiv:2012.09145, Theorem~1.2.
+\bibitem{Allwidth} J. Allwright,
+\href{https://arxiv.org/pdf/2210.11516#page=5}{Reaction-diffusion problems
+on time-periodic domains},
+arXiv:2210.11516, Theorem~1.
+\bibitem{SWwidth} A. Saumard and J. A. Wellner,
+\href{https://arxiv.org/pdf/1404.5886#page=13}{Log-concavity and strong log-concavity.
+A review},
+arXiv:1404.5886, Theorem~3.3.
+\bibitem{HSgraph} E. M. Harrell II and J. Stubbe,
+\href{https://arxiv.org/pdf/0903.0563#page=3}{Trace identities for commutators,
+with applications to the distribution of eigenvalues},
+arXiv:0903.0563, Theorem~2.1.
+\bibitem{ACgap} B. Andrews and J. Clutterbuck,
+\href{https://arxiv.org/pdf/1006.1686}{Proof of the fundamental gap conjecture},
+arXiv:1006.1686,
+Section~1.
+\bibitem{forests} \emph{Gaussian inequalities on graphs. Confining potentials, stability and rooted forests}. Private working notes prepared for Lotfi Hermi, 2026.
+\bibitem{Pedersen} T. G. Pedersen,
+\href{https://vbn.aau.dk/ws/files/315710143/PhysRevA.99.063410.pdf#page=5}{Stark effect in spherical
+quantum dots}, Phys. Rev. A 99 (2019), 063410.
+\end{thebibliography}
+\end{document}

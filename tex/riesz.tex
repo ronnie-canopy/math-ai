@@ -74,6 +74,15 @@ about $0.07\,d^2V^{-2/d}$. Goel also proves \cite[Theorem~1.4]{G2} that the sum 
 $k$ eigenvalues is at least the sum of the first $k$ values
 $4\pi\Gamma(1+p)^{1/p}(i/V)^{1/p}$, $i\le k$, which improves the displayed mean bound when $d$ and $k$ are small.
 
+A later preprint of Goel \cite{G3} keeps the Dirichlet condition in the comparison function. For $d\ge1$ this gives
+\[
+ R_1(z)\le V L_1 z^{p+1}\Bigl(1-\frac{2d}{d+\sqrt{d^2+48zR^2/(d+2)}}\Bigr),
+\]
+and the gain is almost twice as large at high energies. For large $d$ the bound \eqref{one} is then stronger only for
+$z$ below about $0.05\,d^2V^{-2/d}$. We prove this estimate at the end of Section~\ref{lastsec}, so that no theorem
+here depends on either preprint. The same preprint proves $R_\sigma\le VL_\sigma z^{p+\sigma}$ for every
+$\sigma\ge19/20$ \cite[Theorem~1.1]{G3}. It does not consider shifts proportional to the dimension.
+
 The aim here is a shift proportional to
 dimension with an absolute constant. Integrating \eqref{one} against
 $t^2\exp(-tz)\,dz$ shows by \cite[Theorem~1]{H} that no such
@@ -302,7 +311,7 @@ The Airy series in \cite[Section 6]{H} gives
 $\log\Psi(u)=-\alpha(2u)^{1/3}+O(\log u)$ as $u\to\infty$.
 
 We need a strict inequality at just one point. In the bridge
-representation of $\ee^{-1/6}\Psi(1)$ at the end of \cite{H},
+representation of $\ee^{-1/6}\Psi(1)$ in \cite[Section 6]{H},
 restrict the maximum of the standard bridge plus $s(1-s)$ to
 $s=0,1/2$. Write $B_1(1/2)=N/2$ since its variance is $1/4$. With $N$ standard normal and $\Phi$ its distribution
 function, completing the square gives
@@ -818,7 +827,7 @@ No constant larger than $\pi\ee/6$ has this property in all dimensions.
 
 In the notation of Theorem~\ref{order}, $r_{d,\sigma}\ge\beta$ for all $d\ge1$ and $\sigma\ge1$. The last assertion was shown in
 Section~1. Let $V=1$, $n=p+1$, $m=p+2$ and $\kappa=\pi\ee$. Let $R$ be the radius of the unit-volume ball $B$ and
-$T(t)=(4\pi t)^pZ_B(t)$. We use three known results.
+$T(t)=(4\pi t)^pZ_B(t)$. We use three inputs. The first is due to Goel, and we prove it at the end of this section.
 \begin{itemize}
 \item Goel \cite[Theorem~1.1]{G2}, for $d\ge2$:
  $S(z):=R_1(z)/(L_1z^n)\le1-d\bigl((d+1)^2+48zR^2/(d+2)\bigr)^{-1/2}$.
@@ -937,7 +946,58 @@ $[\sqrt d,5\sqrt d]$ & 5.68 & 1.17 & 1.89\\
 $[5\sqrt d,14\sqrt d]$ & 11.46 & 6.74 & 2.61
 \end{tabular}
 \end{center}
-This proves \eqref{need} and the theorem. The program also verifies the arithmetic of Steps 1 to 4.\qed
+This proves \eqref{need} and the theorem, given the first input. The program also verifies the arithmetic of Steps 1 to 4.
+
+\smallskip
+\emph{Proof of the first input.} We follow \cite[Section~2, Theorem~3.2 and (7.2)]{G3} at order one, with the multiplier
+estimate of \cite[Lemma~3.1]{G2}. Let $d\ge1$, $V=1$ and $s=(d+2)/(12z)$. We show
+\begin{equation}\label{dirres}
+ D(z)\ \ge\ \min_{v\in H_0^1(\Omega)}\int_\Omega\bigl(|1-v|^2+s|\nabla v|^2\bigr)dx
+ \ >\ \frac{2d}{d+\sqrt{d^2+48zR^2/(d+2)}} .
+\end{equation}
+The last quantity exceeds $d\bigl((d+1)^2+48zR^2/(d+2)\bigr)^{-1/2}$, so \eqref{dirres} contains the first input.
+
+\emph{(a) One Dirichlet function.} Use the notation of the proof of Lemma~\ref{fourier}. Put $a(\xi)=(z-|\xi|^2)_+$,
+$b(\xi)=(|\xi|^2-z)_+$ and $\ell=\int a\,d\sigma=L_1z^{p+1}$. Let $v_\xi=\ee^{-ix\cdot\xi}Pe_\xi$, extended by zero, and
+$u=\ell^{-1}\int a(\xi)v_\xi\,d\sigma(\xi)$. Then $u\in H^1_0(\Omega)$. Since $\widehat{v_\xi}(q)=\langle e_{\xi+q},Pe_\xi\rangle$,
+the identity in that proof reads
+\[
+ \ell D(z)=\iint\Bigl(a(\xi)\bigl|\widehat{\mathbf1_\Omega}(q)-\widehat{v_\xi}(q)\bigr|^2
+ +b(\xi+q)|\widehat{v_\xi}(q)|^2\Bigr)d\sigma(\xi)\,d\sigma(q).
+\]
+Keep only $|\xi|^2<z$ and expand the square. With $\Theta(q)=\ell^{-1}\int_{|\xi|^2<z} a(\xi)^2/(a(\xi)+b(\xi+q))\,d\sigma(\xi)$, Cauchy--Schwarz gives
+$|\widehat u(q)|^2\le \Theta(q)\,\ell^{-1}\int_{|\xi|^2<z}(a(\xi)+b(\xi+q))|\widehat{v_\xi}(q)|^2d\sigma(\xi)$. Hence
+\[
+ D(z)\ge\int\Bigl(\bigl|\widehat{\mathbf1_\Omega}-\widehat u\bigr|^2+\bigl(\Theta^{-1}-1\bigr)|\widehat u|^2\Bigr)d\sigma .
+\]
+If $\Theta(q)^{-1}-1\ge s|q|^2$, Plancherel's formula gives the first inequality in \eqref{dirres}.
+
+\emph{(b) The multiplier.} Scale to $z=1$ and put $y=|q|/2$. Let $\varphi(x)=(1-x^2)_+^{(d+3)/2}$ and let
+$H(y)$ be the principal value of $\int\varphi(x)(y-x)^{-1}dx$. We claim $\Theta=g(y):=H(y)/(yH'(0))$. Let $\xi=(\tau,\eta)$ with first
+axis along $q$, let $c=|\xi+q|^2-|\xi|^2=4y(\tau+y)$, and write $a'=1-|\xi+q|^2$.
+Extend the integrand of $\Theta$ by zero outside the unit ball. Inside, $a'=a-c$.
+The extended integrand equals $a$ for $c\le0$ and
+$a^2/c-(a')_+-(a')_+^2/c$ for $c>0$. Integrate over $\eta\in\R^{d-1}$. The terms of first order in $a$ and $a'$ cancel by the reflection
+$\tau\mapsto-\tau-2y$. The quadratic terms give a constant times $\varphi(\tau)$ and $\varphi(\tau+2y)$. With $x=\tau+y$ the result is proportional to
+$y^{-1}\int_0^\infty(\varphi(x-y)-\varphi(x+y))\,dx/x=H(y)/y$ for $y>0$.
+Dominated convergence gives $\Theta\to1$ as $y\to0$, fixing the constant.
+
+Since $(1-x^2)\varphi'=-(d+3)x\varphi$ and $1-y^2=(1-x^2)-(y-x)(y+x)$, we get
+$(1-y^2)H'+(d+3)yH=(d+4)\int\varphi$, that is,
+\[
+ y(1-y^2)g'+\bigl(1+(d+2)y^2\bigr)g=1 .
+\]
+For $h(y)=(1+\frac{d+2}3y^2)^{-1}$ the left side is $1+\frac{2(d+2)}3\bigl(1+\frac{d+2}3\bigr)y^4h^2\ge1$. Thus
+$y(1-y^2)(h-g)'+(1+(d+2)y^2)(h-g)\ge0$. The product of $h-g$ with $y|1-y^2|^{-(d+3)/2}$ tends to zero at $0$ and at infinity, is
+nondecreasing on $(0,1)$ and nonincreasing on $(1,\infty)$. So $g\le h$, which is $\Theta^{-1}-1\ge(d+2)|q|^2/12$.
+
+\emph{(c) The volume bound.} We may assume $v\ge0$. Schwarz symmetrization keeps $\int v$ and $\int v^2$ and does not increase $\int|\nabla v|^2$, so the minimum in
+\eqref{dirres} is smallest for the ball $B$. Let $v$ be the minimizer there and $w=1-v$, which equals $1$ on $\partial B$. The divergence theorem gives
+$\int_B(dw^2+2w\,x\cdot\nabla w)\,dx=R|\partial B|=d$. Choose $\beta_0>0$ with $R^2\beta_0^2+d\sqrt s\,\beta_0=1$. Expanding the square gives
+\[
+ \int_B(w^2+s|\nabla w|^2)=d\sqrt s\,\beta_0+\int_B\Bigl(|\sqrt s\,\nabla w-\beta_0xw|^2+\beta_0^2(R^2-|x|^2)w^2\Bigr)>d\sqrt s\,\beta_0 .
+\]
+Here $d\sqrt s\,\beta_0=2d/(d+\sqrt{d^2+4R^2/s})$, and $4R^2/s=48zR^2/(d+2)$.\qed
 
 \smallskip
 \paragraph{The fixed-dimensional question.}
@@ -951,11 +1011,10 @@ gives the ceiling
 Can the first eigenvalue alone determine the best shift for every index?
 The companion draft \emph{Sharp shifts for Dirichlet eigenvalue means}
 (\texttt{sharp-shifts.pdf}) gives candidate computer-assisted proofs of
-equality for $d=2,4,5$. In dimension three its estimates cover
-$k\le153$ and $k\ge218$. The argument combines a heat trace comparison at
-low indices with a Fourier estimate at high indices. In dimension four
-the two ranges overlap at $1360$ and $1361$. These fixed-dimensional
-claims await independent review and are not used in the proof of the
+equality for $2\le d\le5$. The argument combines a heat trace comparison
+at low indices with the estimate just proved at high indices. In
+dimension three the two ranges are $k\le153$ and $k\ge48$. These
+fixed-dimensional claims await independent review and are not used in the proof of the
 dimension-uniform constant above.
 
 \section{Free fermions and the entropy of their density}
@@ -978,7 +1037,7 @@ Write $P=\rho/N$ and $H=-\int P\log P$. Assume finite kinetic energy
 and absolute integrability of $P\log P$. The effective volume $e^H$
 equals $V$ for the uniform density on a set of volume $V$.
 For $h(a)=(1+a)\log(1+a)-a\log a$, $h(0)=0$, the mixed-state
-inequality (M) in the companion draft \cite{H} gives the proposed bound
+inequality (M) in the companion draft \cite{GF} gives the proposed bound
 \[
  \frac{K}{dN}e^{2H/d}\ge
  2\pi e\left(h^{-1}\left(\frac{\log N}d\right)+\frac12\right)^2
@@ -993,7 +1052,7 @@ unnormalized partial densities divided by $N$ have the form
 $\theta P$ with $0\le\theta\uparrow1$ on $\{P>0\}$ and
 $|\theta\log\theta|\le1/e$. This also avoids assuming finite
 von Neumann entropy. The second inequality follows from the exponential
-heat estimate in the entropy optimization of \cite{H}, at
+heat estimate in the entropy optimization of \cite[Section 2]{GF}, at
 $s=e^{1-2h(a)}/(4\pi)$ with $a=h^{-1}((\log N)/d)$.
 
 The leading term alone also follows from Rumin
@@ -1073,11 +1132,17 @@ a ball as $N$ grows}, Hexagon 2612.07153, 24 December 2026, pp.~2--4.
 \href{https://doi.org/10.5281/zenodo.25628498}{P\'olya's (1954) conjecture holds for sums of
 Dirichlet eigenvalues on every finite-volume open set}, Zenodo, version~1, 25 December 2026,
 Theorems~1.1 and 1.4, Lemma~3.1.
+\bibitem{G3} D. Goel,
+\href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys
+P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3,
+28 December 2026, Theorems~1.1 and 3.2, Lemma~3.1, (7.2).
 \bibitem{HH} E. M. Harrell II and L. Hermi,
 \href{https://arxiv.org/pdf/0712.4088}{On Riesz means of eigenvalues},
 arXiv:0712.4088, Theorem~2.3.
 \bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures
 of Harrell and Hermi}, companion research draft, 2026.
+\bibitem{GF} \emph{Gaussian inequalities on graphs. Confining potentials, stability
+and rooted forests}, companion research draft, 2026.
 \bibitem{Mc} R. C. McCann, Lower bounds for the zeros of Bessel functions, Proc. Amer. Math. Soc.
 \textbf{64} (1977), 101--103.
 \bibitem{QW} C. K. Qu and R. Wong, ``Best possible'' upper and lower bounds for the zeros of the Bessel

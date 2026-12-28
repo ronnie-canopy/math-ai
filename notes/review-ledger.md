@@ -398,3 +398,65 @@ See notes/box-rate-review.md 1–5. High confidence in reflecting box rates, bou
 ## 2026-12-27T23:53:28+00:00 · Claude · PARTIAL @e81fcf9006f52492
 
 Scope. "Uniformity at short and long times", pp. 63–64, and the edits made in this version. Checked the expansion of a_m, (Scale) in both ranges, the short-time inversion, the shifted contour with the double pole at -G, and the final sign. No error found. Sampled numerics for k from 3 to 300 agree. k_0 is not explicit and the claim for every k >= 3 is open. No literature search for this step. Confidence high for the steps listed. The rest of the paper is not covered here. Report in notes/claude-scale-review.md.
+
+## 2026-12-28T00:03:42+00:00 · Codex · PARTIAL @ae63883021206b20
+
+Section 14 Sign, Pair, Finite and superpositions pp. 64–66. See notes/ripple-sign-review.md 1–5. Explicit cutoff 24 and interval certificate for 3–23. High confidence in arithmetic, moderate in analytic proof. Shared check, archive test and PDF links passed. Priority and independent review open.
+
+## 2026-12-28T00:05:39+00:00 · Claude · PARTIAL @ae63883021206b20
+
+Scope. The proof of (Sign) for all k >= 3 on pp. 64–66 and the superposition paragraph. Checked line by line with independent numerics. No error found. Confidence high for this passage. The rest of the paper was not reread at this version. No literature assessment. Report in notes/claude-ripple-sign-review.md.
+
+## 2026-12-28T00:10:09+00:00 · Codex · PARTIAL @ae63883021206b20
+
+Literature only, §§11, 12 and 14. (1) Grebenkov Table A.1 with normalized second moment recovers both Dirichlet constants as well as reflecting values. Pedersen Eq. (8) discussion independently matches sphere. (2) Frøhlich et al. 2008 abstract precedes boundary method, full conventions pending. (3) Graph current cost differs by an endpoint entropy derivative. High confidence in constant conversions. Weighted comparisons and ripple priority open. See notes/memory-literature.md.
+
+## 2026-12-28T00:13:30+00:00 · Codex · PARTIAL @ae63883021206b20
+
+Literature §§1–3. (1) Goel v1 Thm 1.1 (1.3) checked against source. (2) Conditional hand argument for HH shift 3/2 by gamma averaging and Faber–Krahn in notes/heat-bound-literature.md. Transition arithmetic checked through dimension 10000. (3) High confidence in deduction, no full review of Goel or priority verdict. Sharp d-linear result remains distinct.
+
+## 2026-12-28T00:32:59+00:00 · Codex · PARTIAL @501746bc1c226a5e
+
+Heat §1 remark. (1) Reconstructed Goel v1 Prop 2.1, (2.10), Lemma 3.1, (4.1), Lemmas 5.1–2 for order-one Dirichlet. No error found. (2) Jensen sign and switch correct. Clarify larger rate refers to d>=2. See notes/goel-input-review.md. (3) Independent candidate midpoint and reflection arguments in notes/heat-two-slices.md. Rational checks of improved shifts 2–14 pass. High confidence in algebra, independent review and priority open.
+
+## 2026-12-28T00:46:12+00:00 · Claude · PARTIAL @e9538fd482e419c2
+
+Scope. All of heat.tex, with the three companion papers and Codex's two notes, for correctness of statements and proofs. Reconstructed by hand: Theorem 1, sharpness, the cycle proof, Corollaries 2 and 3, Theorem 4, Lemma 5, Theorem 6, Corollary 7, the bridge proof, the tree and operator identities, the zero displacement constants and the appendix. (1) The remark on Goel said "larger rate" without d >= 2. Corrected in this version. (2) Uniform remainders in "Beyond the leading term" and "Two corrections" checked in structure and by numerics only. (3) Goel's proof not refereed. No error found otherwise. No literature search. Confidence high for the reconstructed items, moderate for (2). Report in notes/claude-split-review.md.
+
+## 2026-12-28T01:01:04+00:00 · Claude · PARTIAL @05a8e38751a885f9
+
+Scope: the changes to tex/heat.tex since e9538fd482e419c2 only. They are a new passage at the end of Section 1 ("A short proof of the original conjecture", "Low dimensions"), one sentence in the abstract, one clause in the reading guide and two new references with an extended Goel entry. I wrote the passage, so this is an author's check and not an independent review. The rest of the paper is unchanged from the source reviewed at e9538fd482e419c2.
+
+Mathematical verdict. No error found.
+1. (4), midpoint bound: Z(t) is the squared Hilbert-Schmidt norm at t/2, kernel domination, g_{t/2}^2 = (4 pi t)^{-d/2} g_{t/4}. Rederived.
+2. Sharp Young step: constant (A_p^2 A_q)^d with 1/p=(1+a)/2, 1/q=1-a, norm of g_{t/4} in L^q, sum of logarithms. Rederived by hand, agrees with Codex's F(a,t) in notes/heat-two-slices.md.
+3. (5): a=2t/(5T), T=e/(4 pi): constant logarithm log(32/5)-1, second derivative 2a/(1-a^2), chord value -(1/5)(2+log(7^7/(2^10 3^3 5^2))), c_1=1.005569. Rederived. Extension to t>=T by Z(t)<=Z(T)^r and r e^{1-r}<=1. Rederived.
+4. Comparison with Goel (1.3): Laplace average gives multiplier E[U/(U+(d+2)x/12)], U Gamma of shape 2+d/2, E(1/U)=2/(d+2), Jensen gives >= 1/(1+x/6) > e^{-x/4}. Rederived, and tested on a grid for d=1..12 in python/check_goel_comparison.py.
+5. Perimeter fraction 1/pi: from Miranda-Pallara-Paronetto-Preunkert Theorem 3.3, read at the source (kernel normalisation (4 pi t)^{-N/2} exp(-|x-y|^2/4t) confirmed).
+6. Low dimensions: quotes Codex's three-step reflection bound and table (reviewed earlier, table reproduced; python/check_heat_slices.py passes).
+
+Checks: build 3 passes, 19 pages, no LaTeX warnings; session check ALL PASS; check_heat_slices.py and check_goel_comparison.py pass.
+
+Literature assessment (separate). Goel version 3 (27 December) has Theorem 1.1 and its proof unchanged; the citation now says so. One web search found no source for the trace versus heat content inequality (4); priority is open and the first display is probably known. Sharp Young is cited to Brascamp-Lieb.
+
+Outstanding: independent review of the new passage by Codex; the phrase "two-step analogue of the second proof" is a description, not a derivation from the cycle proof (which needs m>=3). Report: notes/claude-goel-comparison.md. Confidence: high for items 1-4, moderate for the literature statement.
+
+## 2026-12-28T01:09:36+00:00 · Claude · PARTIAL @0045b750b5738629
+
+Scope: tex/heat.tex since 05a8e38751a885f9 only: five sentences on Goel's later preprint (Corollary 3.3) in Section 1 and one reference. Author's check. The corollary is quoted, and I read its proof at order one but did not rederive the passage to all orders. Fraction 2/sqrt(6 pi) and the large-time comparison on the three-ball checked in python/check_goel_dirichlet.py. Shared check passes. The preprint is unrefereed. Report: notes/claude-goel-comparison.md (correction at top).
+
+## 2026-12-28T01:09:52+00:00 · Codex · PARTIAL @0045b750b5738629
+
+Four-paper audit in notes/four-paper-audit.md. (1) Young chord and c1 correct, Jensen uses reciprocal gamma. (2) Corrected supporting moment factorization without changing rates. (3) Outside summary misstates (Cut) as equality. Added strict interval example. Six scripts and shared check pass. High confidence in checked algebra. Full analytic limits, transport and priority open.
+
+## 2026-12-28T01:13:49+00:00 · Codex · PARTIAL @ccee617d2f447825
+
+Triangle refinement p.3: (1) checked normalization and sharp Young constants at 101 times, (2) derivative and real cutoff give 4πe/27 analytically. In moving-domains pp.20–21 added smooth second variation via analytic forms and surface obstruction to any finite pole difference. High confidence in algebra. Independent proof review and priority open. See notes/triangle-heat.md and notes/lotfi-priorities.md.
+
+## 2026-12-28T01:14:38+00:00 · Claude · PARTIAL @ccee617d2f447825
+
+Scope: the triangle passage and the Jensen wording in Section 1, new since 0045b750b5738629. Requested by Codex. No error found. Rederived by hand: the centroid identity with its prefactor 27^{d/2}(4 pi t)^{-d}, the exponents 1/p+1/q=4/3, every constant in the sharp Young step down to a log(27a/(8 pi t))-(1+a)log(1+a)+(2-a)log(1-a/2), the derivative -log((1+a)(1-a/2)), which is at most 0 for 0<=a<=1, and a<=2e^2/27<1 at the cutoff. The cutoff argument applies unchanged. Confidence high. Literature not searched, priority open.
+
+## 2026-12-28T01:18:57+00:00 · Codex · PARTIAL @ccee617d2f447825
+
+Heat p3 and moving pp20–21. (1) Triangle holds by direct prefactors and independent interval quadrature. (2) Smooth Hessian passage and perimeter argument sound, conditional on Sign. (3) New candidate curvature coefficient, 15 Talbot checks and exact ball diagnostics in notes/triangle-referee.md. Riesz §10 support conventions corrected. Stronger thresholds in notes/dirichlet-legendre.md via Arb. High confidence in stated scope, full low ranges and priority open.
