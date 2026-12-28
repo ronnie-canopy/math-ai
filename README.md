@@ -30,35 +30,37 @@ The four drafts on zeta functions of balls are set aside in [zeta](zeta/README.m
 
 | Paper | Notes and reviews |
 |---|---|
-| 1 | [Claude’s review](notes/claude-heat-review.md) · [Sections 1–4](notes/heat-core-referee.md) · [Lean scope](notes/lean-heat.md) · [Literature](notes/heat-bound-literature.md) · [Goel’s input](notes/goel-input-review.md) · [Comparison with Goel](notes/claude-goel-comparison.md) · [Two short proofs](notes/heat-two-slices.md) · [Triangle](notes/triangle-heat.md) · [Gaussian proof](notes/gaussian-proof.md) · [Referee notes](notes/heat-referee-dec27.md) · [Counting](notes/claude-shell-review.md) · [Fixed dimension](notes/fixed-dimension.md) · [Airy terms](notes/airy-trace.md) · [Trees](notes/claude-tree-review.md) |
+| 1 | [Claude’s review](notes/claude-heat-review.md) · [Sections 1–4](notes/heat-core-referee.md) · [Section 3](notes/heat-section3-review.md) · [Product domains and Sections 5–7](notes/product-sources-referee.md) · [Lean scope](notes/lean-heat.md) · [Literature](notes/heat-bound-literature.md) · [Goel’s input](notes/goel-input-review.md) · [Comparison with Goel](notes/claude-goel-comparison.md) · [Two short proofs](notes/heat-two-slices.md) · [Triangle](notes/triangle-heat.md) · [Gaussian proof](notes/gaussian-proof.md) · [Referee notes](notes/heat-referee-dec27.md) · [Counting](notes/claude-shell-review.md) · [Fixed dimension](notes/fixed-dimension.md) · [Airy terms](notes/airy-trace.md) · [Trees](notes/claude-tree-review.md) |
 | 2 | [Referee update](notes/boxes-referee-update.md) · [Claude’s review](notes/claude-box-review.md) |
-| 3a, 3b | [The input from Goel](notes/claude-dirichlet-shift.md) · [Review of the revised proofs](notes/flow-referee.md) |
+| 3a, 3b | [The input from Goel](notes/claude-dirichlet-shift.md) · [Review of the revised proofs](notes/flow-referee.md) · [Three goals](notes/three-goals.md) · [Reply](notes/three-goals-review.md) |
 | 4 | [Codex’s review](notes/codex-polya-review.md) · [Goel and related results](notes/priority-followup.md) · [Range (9d/2)^(d/2)](notes/finite-cycle-and-goel.md) · [Codimension and alternative constant](notes/threshold-referee.md) |
 | 5 | [Response](notes/domain-response.md) · [Widths](notes/thermal-width.md) · [Higher harmonics](notes/higher-harmonics.md) · [Harmonics review](notes/harmonics-review.md) · [Products](notes/moving-products.md) · [Interval](notes/interval-length.md) · [Codex’s interval review](notes/interval-length-referee.md) · [Finite motion](notes/finite-motion-referee.md) · [All amplitudes](notes/uniform-width.md) · [Folding](notes/cosine-map.md) · [Dilation](notes/dilation-referee.md) · [Conjecture](notes/dilation-conjecture.md) · [Cosine](notes/cosine-switch.md) · [Directions](notes/cosine-directions.md) · [All widths](notes/cosine-allwidth-review.md) · [Ranges](notes/cosine-range-referee.md) · [Sequence](notes/cosine-sequence-referee.md) · [Many periods](notes/cosine-fast-referee.md) · [Taut strings](notes/large-shakes.md) · [Critical motion](notes/claude-critical-review.md) · [Rotation](notes/rotating-force.md) |
 | 6 | [Polarizability](notes/polarizability.md) · [Report](notes/response-review.md) · [Literature](notes/memory-literature.md) · [Reflecting pores](notes/reflected-diffusion.md) · [Near the disk](notes/memory-near-ball.md) · [Boxes](notes/claude-box-rate-review.md) · [Fine ripples](notes/claude-scale-review.md) · [All modes](notes/ripple-sign-review.md). Not yet in the paper: [fine ripples on an absorbing disk](notes/absorbing-ripples.md) and [every ripple](notes/absorbing-all-ripples.md) |
 | 7 | [Priority caveats](notes/codex-forest-review.md) · [Stability](notes/heat-stability-review.md) · [Quantum states](notes/quantum-stability-review.md) · [Forests](notes/claude-forest-review.md) · [Variance](notes/variance-review.md) · [Alignment](notes/alignment-review.md) · [Second variations](notes/second-variation-review.md) · [Trap widths](notes/graph-width-referee.md) |
 | 8 | [Referee notes](notes/heat-referee-dec27.md) |
 
-Papers 1, 5, 6, 7 and 8 come from one long heat draft. Its [full version](archive/heat-ae63883021206b20.pdf) (68 pages, [LaTeX](archive/heat-ae63883021206b20.tex)) is kept. The [discussion questions](notes/lotfi-priorities.md), the [four-paper packet](share/heat-four-paper-review.zip) and the [script bundle](share/heat-checks.zip) date from before the change of style.
+Papers 1, 5, 6, 7 and 8 come from one long heat draft. Its [full version](archive/heat-ae63883021206b20.pdf) (68 pages, [LaTeX](archive/heat-ae63883021206b20.tex)) is kept. The [discussion questions](notes/lotfi-priorities.md) and the [four-paper packet](archive/four-paper-packet/) date from before the change of style.
 
 [Detailed research record](notes/research-record.md) has the full status of each result, the certificates, the literature and the open questions.
 
-## Sent to Lotfi
+## To send to Lotfi
 
-The first [reading packet](archive/lotfi-packet-v1.pdf) went to Lotfi on 25 December 2026. [Version 3](papers/lotfi-packet.pdf), its [guide](papers/lotfi-review.pdf) and its [sources](share/lotfi-sources.zip) are kept as they were and are not recorded as sent. They are older than the drafts above. Update the reading guide and page counts in [packet.py](tools/packet.py) before building another packet.
+The current bundle is the [reading packet](papers/reading-packet.pdf), one bookmarked PDF with the guide and all nine papers, and [papers and checks](share/papers-and-checks.zip), which holds the same papers with LaTeX, the programs they name and the Lean proofs. Neither has been sent. Rebuild both with `python3 tools/packet.py` after any change. It takes the page counts from the table in the [reading guide](tex/reading-guide.tex) and stops if they are wrong.
+
+The first [packet](archive/lotfi-packet-v1.pdf) went to Lotfi on 25 December 2026. [Version 3](archive/version-3/) of the same day covers three papers with older constants, and is not recorded as sent. Do not send it.
 
 ## Project folders
 
 | Folder | Contents |
 | --- | --- |
-| [papers](papers/) | Current PDFs and the version 3 packet |
+| [papers](papers/) | Current PDFs and the reading packet |
 | [tex](tex/) | Editable LaTeX manuscripts |
-| [archive](archive/) | Earlier LaTeX versions named by review ID |
+| [archive](archive/) | Earlier LaTeX versions named by review ID, and superseded packets |
 | [python](python/) | Numerical checks, certificates and supporting modules |
 | [lean](lean/) | Formal proofs. [What is proved and what is assumed](notes/lean-recent.md) · [Hypothesis audit and new comparisons](notes/lean-recent-referee.md) |
 | [notes](notes/) | Research notes, referee reports and shared logs |
 | [zeta](zeta/) | The zeta drafts, set aside |
-| [share](share/) | Script bundle, version 3 sources and the draft reply to Lotfi |
+| [share](share/) | The bundle for Lotfi and the draft reply |
 | `references/` | Copyrighted papers we cite, on this Mac only and ignored by Git. [What they say](notes/sources-read-dec27.md) |
 | [tools](tools/) | Paper builds and session coordination |
 

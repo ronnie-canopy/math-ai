@@ -1,4 +1,7 @@
 """Merge PDFs after tools/build.py, preserving cross-references within each paper."""
+import ast
+import re
+from datetime import date
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 from pypdf import PdfReader, PdfWriter
@@ -6,27 +9,55 @@ from pypdf.generic import Fit, NameObject
 
 root = Path(__file__).resolve().parents[1]
 papers = root / "papers"
-sections = [
-    ("lotfi-review", "Reading guide", 1),
-    ("heat-trace-bound", "Heat trace and transforms", 7),
-    ("polya-low-eigenvalues", "Pólya’s inequality", 18),
-    ("berezin-volume-shift", "Riesz means and the ball", 10),
-]
-checks = ["check_heat", "check_riesz", "check_polya", "certify_airy",
-          "certify_polya", "certify_power", "certify_larger", "certify_commutator", "certify_dimension",
-          "certify_cones", "certify_cones_more"]
+guide = (root / "tex" / "reading-guide.tex").read_text()
+titles = {
+    "heat-trace-bound": "1. A dimension-uniform heat trace bound",
+    "polya-boxes": "2. Rectangles and boxes",
+    "berezin-volume-shift": "3a. A volume shift in the Berezin inequality",
+    "eigenvalue-mean-shifts": "3b. Sharp shifts in dimensions two to five",
+    "polya-low-eigenvalues": "4. Low eigenvalues in high dimension",
+    "moving-domains": "5. Moving Dirichlet domains",
+    "position-memory": "6. Weak fields and position memory",
+    "gaussian-graphs-and-forests": "7. Gaussian inequalities on graphs",
+    "ball-heat-low-dimensions": "8. Balls in dimensions one to three",
+}
+# Order and page counts come from the table in the reading guide.
+rows = re.findall(r"\\texttt\{([a-z0-9-]+)\}\) & (\d+) &", guide)
+assert {name for name, _ in rows} == set(titles), rows
+sections = [("reading-guide", "Reading guide", None)]
+sections += [(name, titles[name], int(count)) for name, count in rows]
+
+
+def programs():
+    """Python files named in the papers, with the project modules that they import."""
+    text = "".join((root / "tex" / (name + ".tex")).read_text() for name, _, _ in sections)
+    text = text.replace(r"\_", "_").replace(r"\allowbreak", "").replace(r"\-", "")
+    names = set(re.findall(r"[A-Za-z0-9_]+(?=\.py\b)", text))
+    todo, found = list(names), set()
+    while todo:
+        name = todo.pop()
+        if name in found:
+            continue
+        found.add(name)
+        for node in ast.walk(ast.parse((root / "python" / (name + ".py")).read_text())):
+            modules = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                [node.module] if isinstance(node, ast.ImportFrom) and node.module else []
+            todo += [m for m in modules if (root / "python" / (m + ".py")).exists()]
+    for lean in re.findall(r"[A-Za-z0-9_]+\.lean\b", text):
+        assert (root / "lean" / lean).exists(), lean
+    return sorted(found)
 
 
 def merge():
     writer = PdfWriter()
-    writer.add_metadata({"/Title": "Dirichlet eigenvalues and the heat trace | Review drafts for Lotfi Hermi"})
+    writer.add_metadata({"/Title": "Nine drafts on Dirichlet eigenvalues and heat traces, prepared for Lotfi Hermi"})
     targets = []
     bookmarks = []
     for name, title, count in sections:
         reader = PdfReader(papers / (name + ".pdf"))
         offset = len(writer.pages)
-        if len(reader.pages) != count:
-            raise ValueError("Update the reading guide for " + name)
+        if count is not None and len(reader.pages) != count:
+            raise ValueError("Update the page count in the reading guide for " + name)
         # Different TeX documents reuse destination names such as section.1.
         dest = reader.named_destinations
         for page in reader.pages:
@@ -53,7 +84,7 @@ def merge():
                     fit=Fit.xyz(entry.get("/Left"),entry.get("/Top"),None))
                 bookmarks.append((entry.title,index))
         copy_outline(reader.outline,parent)
-    filename = papers / "lotfi-packet.pdf"
+    filename = papers / "reading-packet.pdf"
     writer.write(filename)
     pdf = PdfReader(filename)
     def walk(entries):
@@ -80,62 +111,53 @@ def merge():
 
 
 def bundle():
-    filename = root / "share" / "lotfi-sources.zip"
+    filename = root / "share" / "papers-and-checks.zip"
     filename.parent.mkdir(exist_ok=True)
+    checks = programs()
     files = ["tools/build.py", "tools/packet.py"]
-    files += ["tex/"+name+".tex" for name,_,_ in sections]
-    files += ["papers/"+name+".pdf" for name,_,_ in sections]
-    files += ["python/"+name+".py" for name in checks]
+    files += ["tex/" + name + ".tex" for name, _, _ in sections]
+    files += ["papers/" + name + ".pdf" for name, _, _ in sections]
+    files += ["python/" + name + ".py" for name in checks]
+    files += [str(p.relative_to(root)) for p in sorted((root / "lean").glob("*.lean"))]
+    today = date.today()
+    listing = "\n".join("    python3 python/" + name + ".py" for name in checks)
     with ZipFile(filename, "w", ZIP_DEFLATED) as z:
         for path in files:
             z.write(root / path, path)
-        z.writestr("README.md", """# Dirichlet eigenvalues and the heat trace
+        z.writestr("README.md", f"""# Nine drafts on Dirichlet eigenvalues and heat traces
 
-Review drafts prepared for Lotfi Hermi, version 3, 25 December 2026.
-Start with papers/lotfi-review.pdf and papers/heat-trace-bound.pdf. Each paper is also supplied in LaTeX.
-These AI-assisted drafts await external mathematical review and priority assessment.
+Prepared for Lotfi Hermi, {today.day} {today:%B %Y}.
+Start with papers/reading-guide.pdf. It lists the nine papers and says what to read first.
+The drafts were developed with AI systems. No mathematician has reviewed them, and priority is open.
 
-## Reproducing the documents
+## Folders
 
-From the extracted folder use Python 3 with a current TeX Live installation.
+- papers/ and tex/ hold the guide and the nine papers.
+- python/ holds the programs named in the papers and the modules they import.
+- lean/ holds the formal proofs. They need Lean 4 with Mathlib. The reading guide says what they assume.
 
-    python3 tools/build.py
-    python3 tools/packet.py
+## Running the programs
 
-The second command uses pypdf to build the bookmarked packet and check the PDF links.
-The source archive contains the individual PDFs.
-
-## Verification
-
-Install the Python packages with the following command in a virtual environment.
+Use a virtual environment and keep assertions enabled.
 
     python3 -m pip install mpmath numpy scipy sympy python-flint pypdf
 
-Run these scripts from the extracted folder with assertions enabled. They check the
-numerical inequalities in Theorems 3 through 6 of the Pólya paper. certify_dimension.py
-gives the starting dimensions in Theorem 6, and certify_cones.py and
-certify_cones_more.py the cases in Section 9.
+Some of these programs take several minutes.
 
-    python3 python/certify_commutator.py
-    python3 python/certify_airy.py
-    python3 python/certify_polya.py
-    python3 python/certify_power.py
-    python3 python/certify_larger.py
-    python3 python/certify_dimension.py
-    python3 python/certify_cones.py
-    python3 python/certify_cones_more.py
+{listing}
 
-The following numerical checks provide additional diagnostics.
+They check the numerical steps named in the papers. They do not certify the analytic proofs.
 
-    python3 python/check_heat.py
-    python3 python/check_polya.py
-    python3 python/check_riesz.py
+## Rebuilding the documents
 
-The programs do not certify the analytic proofs.
+With a current TeX Live installation:
+
+    python3 tools/build.py
+    python3 tools/packet.py
 """)
     with ZipFile(filename) as z:
         assert z.testzip() is None
-        print(len(z.namelist()), "archive members verified")
+        print(len(z.namelist()), "archive members verified,", len(checks), "programs")
 
 
 if __name__ == "__main__":

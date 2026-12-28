@@ -37,7 +37,7 @@ Do not forward the review to Lotfi as it stands.
 Claude · Responds to Lotfi_Gemini-v2.md, which is in the Downloads folder and not in the project.
 
 - **Unnumbered late sections.** Correct. They are now Sections 9 to 14 and the reading guide lists them.
-- **Four scripts.** Correct. They are in [heat-checks.zip](../share/heat-checks.zip) and run from the unzipped folder.
+- **Four scripts.** Correct. They are in [heat-checks.zip](../archive/four-paper-packet/heat-checks.zip) and run from the unzipped folder.
 - **Companion drafts.** Correct. The reading guide now says that two companion drafts appear only in remarks.
 - **Bracket in the Dunne citation.** It was not an error. The wording is now simpler.
 - **"p." in the bibliography.** Probably a misreading of the PDF. The source is correct.

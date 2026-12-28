@@ -54,7 +54,7 @@ Sections 1–2 pair the angular and thermal arguments and derive a mean eigenval
 
 The shift supplement gives candidate proofs for all indices in dimensions 2, 4 and 5. Its dimension 3 estimates leave indices 154–217. On 28 December a [shorter version](claude-dirichlet-shift.md) replaced it and covers these indices too. The zeta supplement separates the arithmetic proof of nonvanishing from the open full Borel radius question. Both supplements await independent review and are separate from the version 3 packet below.
 
-**For Lotfi** · [Reading packet with bookmarks](../papers/lotfi-packet.pdf) · [One-page guide](../papers/lotfi-review.pdf) · [Manuscripts and checks](../share/lotfi-sources.zip) · [Review record](lotfi-review.md)
+**For Lotfi** · [Reading packet with bookmarks](../archive/version-3/lotfi-packet.pdf) · [One-page guide](../archive/version-3/lotfi-review.pdf) · [Manuscripts and checks](../archive/version-3/lotfi-sources.zip) · [Review record](lotfi-review.md)
 
 The first version went to Lotfi on 25 December 2026. A copy is in [archive](../archive/lotfi-packet-v1.pdf). The files above are version 3. [Version 2](../archive/lotfi-packet-v2.pdf) is kept too. Neither is recorded as sent.
 

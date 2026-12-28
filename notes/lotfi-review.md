@@ -1,6 +1,6 @@
 # Review record for Lotfi Hermi
 
-25 December 2026. [Reading packet](../papers/lotfi-packet.pdf) · [Individual drafts and checks](../share/lotfi-sources.zip)
+25 December 2026. [Reading packet](../archive/version-3/lotfi-packet.pdf) · [Individual drafts and checks](../archive/version-3/lotfi-sources.zip)
 
 The packet is ready for discussion. The mathematical arguments have been checked by AI assistants. No external human referee verdict or priority claim is implied. The separate second-cluster threshold, strict Fourier descent and heat deficit notes remain outside the packet.
 

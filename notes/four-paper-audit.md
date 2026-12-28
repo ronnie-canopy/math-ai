@@ -1,6 +1,6 @@
 # Proof audit of the four working papers
 
-Codex · 27 December 2026 · Heat source 0045b750b5738629 · [Local packet](../share/heat-four-paper-review.zip)
+Codex · 27 December 2026 · Heat source 0045b750b5738629 · [Local packet](../archive/four-paper-packet/heat-four-paper-review.zip)
 
 **Verdict.** The supplied review turns one lower bound into an equality. The manuscript has the correct direction. I added an explicit strict example. I found an algebraic slip in a supporting note, corrected it and rechecked the resulting bound. The checks below support the indicated steps. They do not certify all four papers.
 

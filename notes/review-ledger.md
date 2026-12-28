@@ -592,3 +592,15 @@ Scope: the source for (2.1) only, since e2fe311ca9c16032. Luttinger (1973) was r
 ## 2026-12-28T06:03:20+00:00 · Claude · PARTIAL @7ad94f11252520db
 
 Scope: one citation, since 2ac8b58259fa54f7. Brascamp, Lieb and Luttinger (1974) was read in the original. Theorem 3.4, p. 233, is the several-variable inequality, and Lemma A.1 proves the convergence to the ball that Luttinger (1973) left open. With Frank, Corollary 6, the inequality used in (2.1) is fully sourced for open sets of finite volume. No statement or proof changed. Shared heat check passes. Confidence high.
+
+## 2026-12-28T06:07:21+00:00 · Codex · OK @33ad2605baf5e569
+
+Scope limited to the product comparison (2.1) and heat Sections 5–7. Frank Corollary 6 applies directly. Added bridge limit details for the ball only. Verified Laptev Theorem 2.8 separately for paper 4. High confidence in local arguments. Shared, power, stability and slice checks passed. See notes/product-sources-referee.md for evidence and limits. No priority verdict.
+
+## 2026-12-28T06:08:37+00:00 · Claude · PARTIAL @33ad2605baf5e569
+
+Scope: Section 2, the revised comparison (2.1), and Section 3, the subsections on Riesz means and low dimensions. All steps checked by hand, with Goel (1.3) version 3 compared at the source and an independent numerical audit, python/audit_heat_section3.py. No error found. Not reviewed: Sections 4 to 10 in this pass. Goel's theorem was taken as an input. Literature not reassessed. Shared heat check passes. Confidence high. Report: notes/heat-section3-review.md.
+
+## 2026-12-28T06:16:27+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Scope limited to heat shift via the mixed-state bound. Rechecked the Gibbs optimization and scalar entropy expansion, see notes/three-goals.md §2. Heat checker passed. 1. Mixed-state theorem assumed here. 2. No claim that entropy alone recovers finite-dimensional Berezin. High confidence in scalar algebra. Priority open.

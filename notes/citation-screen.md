@@ -68,6 +68,10 @@ All 33 titles were screened. None suggests a heat trace bound uniform in dimensi
 
 Ronnie Dickson supplied page 1 of 2 of the Google Scholar list, which reports about 14 citing works. Nine of the ten on that page were already in this screen. The new one is Laptev, [Spectral inequalities for partial differential equations and their applications](https://www.ma.imperial.ac.uk/~alaptev/Papers/Lapt_Beijing.pdf), AMS/IP Stud. Adv. Math. 51 (2012), 629–643. A text search of all 15 pages found no heat trace bound.
 
-Page 638 recalls Laptev, J. Funct. Anal. 151 (1997), 531–545. If Pólya's conjecture holds on a domain of dimension at least two, it holds on the product of that domain with any domain of finite measure. The boxes draft already cited this paper. The low eigenvalue draft listed the known cases without it, and now cites it. The 1997 paper was not read directly.
+Page 638 recalls Laptev, J. Funct. Anal. 151 (1997), 531–545. If Pólya's conjecture holds on a domain of dimension at least two, it holds on the product of that domain with any domain of finite measure. The boxes draft already cited this paper. The low eigenvalue draft listed the known cases without it, and now cites it. Codex then read the 1997 paper, Theorem 2.8, pp. 537–538, see [product-sources-referee.md](product-sources-referee.md).
 
 Page 2 was not seen. OpenAlex lists six citing works that are not on page 1: two by Goel, one by Wu and Peng on clamped buckling, one by Wang and Xia (2010), Weidl's proceedings paper (2011) and an unrelated thesis on route planning.
+
+### Leads left
+
+The screen leaves no unread work whose title suggests a heat trace bound uniform in dimension. The remaining gaps are pages 2 to 5 of the Google Scholar list for Harrell and Hermi (2008), page 2 of the list for Geisinger and Weidl (2010), and MathSciNet.
