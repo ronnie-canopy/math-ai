@@ -70,9 +70,15 @@ $h(a)=(1+a)\log(1+a)-a\log a$, the entropy of an oscillator level with
 mean occupation $a$. It enters through
 \[
  h(a)=\min_{s>0}\bigl(sE(a)+\log H(s)\bigr),\qquad
- E(a)=2\pi\ee(a+\tfrac12)^2, \tag{E}
+ E(a)=2\pi\ee(a+\tfrac12)^2. \tag{E}
 \]
-where the minimum is at $u=\frac12\log(1+1/a)$.
+For $a>0$ the minimum occurs at $u=\frac12\log(1+1/a)$.
+At $a=0$ take the infimum instead. Indeed the joint objective in
+$s,v$ then equals
+\[
+ \frac{(\pi\ee s-v)^2}{2\pi\ee s}-\log(1-\ee^{-2v}).
+\]
+It is positive and tends to zero along $v=\pi\ee s\to\infty$.
 
 \anchor{mixed}
 \section{Can position entropy replace volume?}

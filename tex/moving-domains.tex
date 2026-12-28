@@ -168,13 +168,565 @@ gap theorem \cite{ACgap} then gives $\liminf R_t(\nu)\ge
 f_\nu(3\pi^2/D^2)$.
 
 On an interval of length $D$ the gaps are $(2m+1)\pi^2/D^2$.
-Thus the same oscillator bound holds at \emph{every} temperature,
-strictly by the second cut. On a rectangular box, multiplication by
-each coordinate changes only its own mode index in the product basis.
-Every edge of positive conductance therefore spans at least
-$3\pi^2/L^2$ for longest side $L$, even if consecutive energies
-are arbitrarily close. This gives $R_t\ge f_\nu(3\pi^2/L^2)$ in
-every direction. We next examine general convex domains.
+One can sharpen the oscillator bound at \emph{every} temperature.
+Write $F_j=f_\nu(j\pi^2/D^2)$ and $c=256/(27\pi^2)$. Then
+\[
+ R_t(\nu)\ge F_5-c(\rho_1-\rho_2)(F_5-F_3)
+ \ge F_3+(1-c)(F_5-F_3)>F_3 .
+\]
+Indeed only the transition $1\to2$ has gap below $5\pi^2/D^2$.
+Its position integral is $-16D/(9\pi^2)$, so its conductance is $c$.
+All remaining probability in (R) contributes at least $F_5$ per unit mass.
+
+\emph{Products and boxes.}
+For a product of bounded open sets and any periodic $H^1$ path
+$b=(b_1,b_2)$, independent bridge coordinates and the product base
+point measure give
+\[
+ Z_b^{U_1\times U_2}=Z_{b_1}^{U_1}Z_{b_2}^{U_2},\qquad
+ C_{U_1\times U_2}(b)=C_{U_1}(b_1)+C_{U_2}(b_2).
+\]
+Indeed survival in the moving product means survival in both moving
+factors. This identity holds at any amplitude.
+
+On a box of sides $L_k$ the sine amplitude in coordinate $k$ is
+$ae_k$. Divide the cost by $a^2t\nu^2/8$ and pass to the limit,
+omitting zero components. Writing $L=\max_k L_k$ and
+$F_j(L)=f_\nu(j\pi^2/L^2)$, we get
+\[
+ R_t(\nu)=\sum_k e_k^2 R_t^{(0,L_k)}(\nu)
+ \ge cF_3(L)+(1-c)F_5(L)>F_3(L).
+\]
+Indeed $F_j$ decreases with length and $\sum_k e_k^2=1$. This holds
+at every temperature, even if consecutive energies of the box
+are arbitrarily close.
+
+The graph gives another proof of the identity. In the product sine
+basis, an off-diagonal matrix element of $e\cdot x$ can be nonzero
+only when exactly one index changes, say $k$. Its square supplies
+$e_k^2$ times the interval matrix element squared. The energy gap
+also comes from coordinate $k$ alone. In (R) the unchanged indices
+carry common Gibbs factors, which sum to one. All terms are
+nonnegative, so regrouping is valid even for repeated eigenvalues.
+
+\emph{When is the longest side the worst direction?}
+For fixed $t,\nu>0$ the interval edge sum is strictly decreasing
+in the length $D$ whenever $\alpha=t\pi^2/D^2\ge2$. Thus if
+$t\pi^2/L^2\ge2$, the minimizing directions on the box are exactly
+the unit vectors in the span of its longest axes. The preceding
+lower bound alone does not give this ordering.
+
+Here is a proof uniform in frequency. Put $x=\nu D^2/\pi^2$,
+$q=e^{-3\alpha}<1/400$, $\rho_a\propto e^{-\alpha a^2}$ for $a\ge1$,
+and $\mu=\sum_a(a^2-1)\rho_a$. For $b=a+m$ with $m$ positive and odd,
+write
+\[
+ d=b^2-a^2,\qquad C_{am}=\frac{64a^2b^2}{\pi^2d^3},\qquad
+ f_{am}=\frac{d^2}{d^2+x^2},\qquad p_{am}=C_{am}(\rho_a-\rho_b).
+\]
+The conductance follows by integrating the two cosines in the sine
+product. Write a dot for $D\partial_D$. Then
+\[
+ \dot R=\sum_{a,m}\dot p_{am} f_{am}
+        -4\sum_{a,m}p_{am} f_{am}(1-f_{am}),\qquad
+ \dot\rho_a=2\alpha(a^2-1-\mu)\rho_a .
+\]
+Differentiation is locally justified by Gaussian decay in $a$ and
+$C_{am}\le 64a^2/(\pi^2 m^4)$. Also $\sum\dot p_{am}=0$.
+
+For $x\le3$, replace $f$ by $-(1-f)$ in the first sum.
+Since $\rho_a\le q^{a-1}$ we have $\mu\le4q/(1-4q)<5q$.
+Also $(b^2-1)\rho_b\le3q\rho_a$, since
+$d\ge2b-1$ and $(b^2-1)e^{-\alpha(2b-1)}$ decreases for $b\ge2$.
+Thus $-\dot p_{am}\le 2\alpha(5q+3q/(1-q))p_{am}$.
+As $f\ge1/2$ and $\alpha q\le2/400$, this gives $\dot R<0$.
+
+For $x\ge3$ put $W=\sum_m C_{1m}f_{1m}$. We have
+\[
+ \frac{C_{am}f_{am}}{C_{1m}f_{1m}}
+ \le a^2\left(\frac{a+m}{1+m}\right)^2\frac{2+m}{2a+m}
+ \le a^3.
+\]
+For the last inequality use $a(1+m)^2(2a+m)-(a+m)^2(2+m)
+=m(a-1)(m^2+2(a+1)m+3a)$. Since
+$\dot p_{am}\le 2\alpha C_{am}(a^2-1)\rho_a$, the first sum is at most
+\[
+ 2\alpha W\sum_{a\ge2}a^5q^{a-1}
+ \le \frac{64\alpha q}{1-8q}W < 0.33 W ,
+\]
+using $(3/2)^5<8$.
+
+To bound the second sum, index the ground transitions by $b=2n$.
+Up to a common factor the weights in $W$ are
+$w_n=(4n^2/d_n)/(d_n^2+x^2)$ with $d_n=4n^2-1$.
+Take $N$ maximal with $d_N\le x$ and put $r=N+1$.
+The first $N$ weights sum to at least $N/(2x^2)$.
+Since $d_n\ge(n/r)^2d_r$ for $n\ge r$, the tail is at most
+\[
+ \frac{4}{3x^2}\sum_{n\ge r}(r/n)^4
+ \le \frac{4}{3x^2}(1+r/3)<5\frac{N}{2x^2}.
+\]
+Hence more than a sixth of $W$ has $1-f\ge1/2$.
+As $\rho_1-\rho_2\ge(1-q)^2>0.99$, the subtracted term exceeds
+$4(0.99)W/12=0.33W$. This proves the strict decrease.
+
+\emph{Shorter times.}
+For the allowed frequencies the restriction on $\alpha$ is not needed.
+At every $t>0$ and $\nu=2\pi k/t$, $k\ge1$, the interval response
+decreases strictly with $D$. Thus the minimizing directions on a box
+are always the unit vectors in the span of its longest axes.
+
+Only $\alpha\le2$ is left. Put $\kappa=\nu t\ge2\pi$, so $x=\kappa/\alpha$,
+and $w_a=\sqrt{a^2+ix}$ with positive real part. Group (R) by the two
+ends of each edge and use partial fractions in $b$. The tangent and
+cotangent series give
+\[
+ R_t(\nu)=\frac{16}{\pi x^2}\sum_{a\ge1}\rho_a a^2 Y_a,\qquad
+ Y_a=\operatorname{Re}\left[-iw_a\,
+ \frac{1-(-1)^ae^{i\pi w_a}}{1+(-1)^ae^{i\pi w_a}}\right].
+\]
+Up to exponentially small terms $Y_a$ is $\operatorname{Im}w_a$,
+which decreases in $a$, and
+\[
+ \alpha\partial_\alpha\log\operatorname{Im}w_a
+ =-\tfrac12(1+\theta_a),\qquad
+ \theta_a=\frac{a^2}{\sqrt{a^4+x^2}}\le\frac{\alpha a^2}{\kappa}.
+\]
+Write $\langle\cdot\rangle_*$ for the average with weights $a^2\rho_a$.
+Comparing averages, the main part of $\alpha\partial_\alpha\log R_t$
+is at least
+\[
+ \frac12\left(1-\frac{\alpha\langle a^2\rangle_*}{\kappa}\right)
+ +\left(1-\alpha\frac{\operatorname{Var}_\rho(a^2)}{\sum_a a^2\rho_a}\right).
+\]
+As $\alpha\to0$ this lower bound tends to $\frac12(1-\frac{3}{2\kappa})>0$, since
+$\alpha\langle a^2\rangle_*\to\frac32$ and the last bracket tends to
+zero. Explicit bounds for the omitted terms settle $\alpha\le1/10$.
+For $1/10\le\alpha\le2$ interval arithmetic verifies that the
+derivative is positive, on a compact set of $\kappa$ and, using the
+same bounds, for $\kappa\ge50$. The bounds are in
+\path{notes/interval-length.md} and the computation is
+\path{python/check_interval_length.py}.
+At fixed $D$ and fixed harmonic $k$ the response depends on $t$ through
+$\alpha$ alone. It therefore increases strictly with $t$.
+
+A finer subdivision gives a quantitative comparison. Write $R_D$ for
+the interval response at fixed $t,\nu$. For $\kappa\ge2\pi$ and
+$0<\alpha\le2$ the logarithmic slope $\alpha\partial_\alpha\log R_D$
+exceeds $3/8$. Since $D\partial_D=-2\alpha\partial_\alpha$, integration gives
+\[
+ R_{D_2} < (D_1/D_2)^{3/4} R_{D_1}
+ \qquad (\pi\sqrt{t/2}\le D_1<D_2).
+\]
+The spectral sum also decreases strictly for $1\le\kappa<2\pi$,
+where there is no periodic harmonic. See
+\path{notes/interval-length-referee.md} and
+\path{python/audit_interval_length.py} for these additional checks.
+
+\emph{Small motions of any shape.}
+Let $b$ be a nonconstant periodic $H^1$ path in $\R$, with
+$\widehat b_k=t^{-1}\int_0^t b(s)e^{-i\nu_k s}\,ds$ and $\nu_k=2\pi k/t$.
+Then
+\[
+ Q_D(b):=\lim_{a\to0}\frac{C_{(0,D)}(ab)}{a^2}
+ =\frac t4\sum_{k\ne0}\nu_k^2|\widehat b_k|^2R_D(|\nu_k|).
+\]
+Indeed (D) gives $Q_D(b)=A(b)-\operatorname{Var}(L_b)/2$ by
+exponential integrability. For trigonometric polynomials, averaging
+over time shifts eliminates cross terms between distinct absolute
+frequencies. Time shifts also identify the sine and cosine costs.
+A unit sine has two coefficients of modulus $1/2$, giving exactly
+$t\nu_k^2R_D(|\nu_k|)/8$ as in (R).
+For the $H^1$ passage, $C\ge0$ implies
+$\operatorname{Var}(L_h)\le2A(h)$ for every difference $h$ of paths.
+Thus the left side is continuous under Fourier truncation by linearity
+of $L_h$ and the variance bound. Parseval and $0\le R_D\le1$ give
+convergence on the right.
+
+Each nonzero contribution decreases strictly with $D$, and at least
+one is present. The same $3/4$ power comparison therefore holds for
+$Q_D(b)$ in the indicated length range. On a box the quadratic cost
+of moving this profile along a unit vector is least exactly in the
+span of the longest axes.
+
+\subsection*{Finite amplitudes on an interval}
+
+The small-motion conclusion has a uniform version. Fix $t$ and a
+nonconstant real periodic $H^2$ profile $b$. Write
+$C_D(a)=C_{(0,D)}(ab)$.
+There exists $a_0(b,t)>0$ such that for every $0<|a|\le a_0$ the
+\emph{actual cost} $C_D(a)$ decreases strictly on $0<D<\infty$.
+For any fixed nonzero amplitude it decreases near both ends of this
+range. Only the argument on compact length intervals uses the
+computer-assisted estimate above.
+
+\emph{Wide intervals.}
+This part only needs $b\in H^1$. Subtract $b(0)$ and let $B$ be
+the free pinned bridge with generator $\Delta$. Write $r$ for the
+range functional $r(f)=\max f-\min f$. Integrating the starting
+point first gives
+\[
+ F_a(D)=\mathbb E(D-r(B-ab))_+,\qquad
+ C_D(a)=\log(F_0(D)/F_a(D)).
+\]
+Indeed the admissible starting points form an interval of exactly
+that length and the free kernel factor cancels.
+Put $\delta(a)=\mathbb E[r(B-ab)-r(B)]$. For every fixed $M>0$,
+\[
+ \inf_{0<|a|\le M}\delta(a)/a^2>0.
+\]
+To see this, project the bridge onto the Cameron--Martin direction
+$b$. Thus $B=Y+Gb/\sigma$ with $G$ standard normal independent of
+$Y$ and $\sigma^2=\tfrac12\int_0^t|b'|^2$. The even convex function
+$g(x)=\mathbb E r(Y+xb/\sigma)$ differs from
+$|x|r(b)/\sigma$ by at most $\mathbb E r(Y)$. Its distributional
+second derivative is a nonzero positive measure. Convolving with
+the standard Gaussian density gives a strictly positive continuous
+second derivative everywhere. Since $\delta(a)$ is the increment
+of this convolution from zero to $a\sigma$, the claim follows.
+
+Define $W_a=e^{-a^2\sigma^2/2}\cosh(a\sigma G)$. By Gaussian
+translation and symmetry,
+\[
+ F_a-F_0=-\delta(a)+
+ \mathbb E[(r(B)-D)_+(W_a-1)].
+\]
+For $|a|\le M$, Taylor's formula bounds $|W_a-1|$ by $a^2$
+times a constant depending on $M,b$ times
+$(1+G^2)e^{M\sigma|G|}$. The bridge supremum has a Gaussian tail
+by reflection. Cauchy--Schwarz thus bounds the remainder and its
+a.e. length derivative by $O_M(a^2e^{-cD^2})$ for some $c>0$.
+Since $F_0\sim D$ and $F_0'\to1$ a.e., the quotient rule gives
+\[
+ \partial_D(F_a/F_0)=\frac{\delta(a)}{D^2}(1+o(1))>0
+\]
+uniformly for $0<|a|\le M$ as $D\to\infty$.
+The functions are locally absolutely continuous and positive, so
+the derivative comparison suffices.
+
+In fact the wide-interval threshold can be chosen independently of
+amplitude. Put $R_a=r(B-ab)$ and $G_s(a)=\Pr(R_a<s)$.
+The left derivative of $F_a$ is $G_D(a)$, so that
+\[
+ \partial_D^-\log F_a(D)=
+ \frac{1}{D-\mathbb E[R_a\mid R_a<D]} .
+\]
+It suffices to make the conditional mean larger than that for
+$a=0$, which is at most $\mathbb E R_0$.
+Choose $s>2\mathbb E R_0$. By symmetry take $a>0$.
+For $D\ge s+r(b)$ the triangle inequality gives
+$G_D(a)\ge G_s(a-1)$.
+The function $G_s$ is positive and log-concave in $a$ by
+Pr\'ekopa applied to the Gaussian bridge and the convex range
+constraint. More explicitly, use closed constraints on dyadic grids,
+take their decreasing limit, then increase the closed cutoff to $s$
+from below. One bridge increment between times where $b$ differs
+gives $G_s(a)\le e^{-c a^2}$ for all sufficiently large $a$, with
+$c>0$. For $a>1$ concavity now gives
+\[
+ \log\frac{G_s(a)}{G_s(a-1)}
+ \le \frac{\log G_s(a)-\log G_s(0)}{a}\longrightarrow-\infty .
+\]
+Thus $\mathbb E[R_a\mid R_a<D]\ge s(1-G_s(a)/G_D(a))>
+\mathbb E R_0$ for large $a$, uniformly in these lengths.
+The bounded-amplitude estimate covers the rest after increasing
+the length threshold.
+
+\emph{Narrow intervals.}
+Put $q=b''/2$, $X(x)=x-1/2$ on the unit interval, and
+$H=-\partial_x^2-\pi^2$ with Dirichlet conditions.
+Write $\phi_j$ for its normalized sine modes, $\gamma_j=(j^2-1)\pi^2$,
+and set
+\[
+ P=\sum_{j\ge2}\frac{|\langle\phi_1,X\phi_j\rangle|^2}{\gamma_j}>0.
+\]
+This is the one-dimensional static polarizability in the convention
+of Section~4. It can also be found without a spectral sum.
+The solution of $Hv=X\phi_1$ orthogonal to $\phi_1$ is
+\[
+ v(x)=\sqrt2\left(\frac{x^2-x}{4\pi}\cos(\pi x)
+ -\frac{x-1/2}{4\pi^2}\sin(\pi x)\right).
+\]
+Direct integration gives $P=\langle X\phi_1,v\rangle
+=(15-\pi^2)/(48\pi^4)$.
+We claim, uniformly for $0<|a|\le M$,
+\[
+ D\partial_D C_D(a)=-4a^2D^4P\|q\|_2^2+o(a^2D^4).
+\]
+In (D) the moment generating function is
+$J=\mathbb E\exp(aD\int_0^t q(s)X_s\,ds)$, where $X_s$ is the
+centered position of the rescaled static loop. The constant part
+drops out since $\int q=0$. Integration by parts holds by smooth
+approximation. Reflection kills odd moments. For distinct ordered
+times with cyclic gaps $s_1,\ldots,s_n$, the joint moment is
+\[
+ \frac{\Tr\prod_{j=1}^n(X e^{-s_jH/D^2})}{\Tr e^{-tH/D^2}}.
+\]
+This follows by multiplying the killed kernels, and the ground
+energy shift cancels.
+
+Here are details justifying differentiation of the series.
+Let a dot mean $D\partial_D$. Both $e^{-sH/D^2}$ and its dot
+$2(sH/D^2)e^{-sH/D^2}$ have operator norm at most one.
+For a longest gap $s\ge t/n$ either factor has trace norm
+$O_t(1+\sqrt n)$ for $D\le1$, by the Gaussian sum with exponent
+halved. The denominator is at least one and its dot is bounded.
+Thus each joint moment and its dot are bounded by
+$O_t((1+n)^{3/2}2^{-n})$. These estimates hold also on bounded
+length ranges with adjusted constants. Integration against the
+$n$ copies of $q$ costs at most $\|q\|_1^n$ before division by $n!$.
+For fixed positive gaps the semigroups converge in trace norm to
+the ground projection and their dots to zero. The projected
+position has zero mean. By dominated convergence the fourth term
+and its dot are $o(a^2D^4)$, and all higher terms and their dots
+are $O_M(a^2D^6)$.
+
+For the second term set $K(s)=\int_0^t q(u)q(u+s)\,du$ periodically.
+This is continuous and even. By stationarity the second term equals
+\[
+ a^2D^2\int_0^{t/2} K(s)
+ \frac{\Tr(X e^{-sH/D^2}X e^{-(t-s)H/D^2})}{\Tr e^{-tH/D^2}}\,ds .
+\]
+Replacing the long semigroup by the ground projection and the
+denominator by one costs exponentially little, also after a dot,
+by the positive spectral gap. The remaining kernel is
+\[
+  \sum_{j\ge2}|\langle\phi_1,X\phi_j\rangle|^2e^{-s\gamma_j/D^2}.
+\]
+After differentiating at fixed $s$, substitute $s=D^2v$.
+The kernel integrals for the term and its dot have respective
+multipliers $1$ and $2+2v\gamma_j$ against $e^{-v\gamma_j}$.
+Their integrals on the half-line are $1/\gamma_j$ and $4/\gamma_j$.
+Dominated convergence gives $J=1+a^2D^4P K(0)+o(a^2D^4)$ and the
+claimed derivative from $C_D(a)=a^2 A(b)-\log J$.
+
+\emph{The remaining compact interval.}
+Take $M=1$ to fix the two end ranges. On the intervening compact
+interval the same moment estimates give
+$\partial_D C_D(a)=a^2\partial_D Q_D(b)+O(a^4)$ uniformly.
+Choose a nonzero harmonic of $b$. Its contribution has a continuous strictly negative
+length derivative by the slope proofs above. The sum of all
+remaining terms is nonincreasing, so this single component bounds
+$\partial_D Q_D(b)$ away from zero on the compact interval.
+Choosing $a_0$ small enough proves the assertion.
+
+\emph{Large amplitude on a prescribed length range.}
+Fix $0<d_0<d_1<\infty$. For all sufficiently large $|a|$,
+$C_D(a)$ decreases strictly throughout $[d_0,d_1]$ as well.
+In fact, at fixed $D$,
+\[
+ \lim_{|a|\to\infty}\frac{a^2A(b)-C_D(a)}{|a|}
+ =\frac D2\|q\|_1.
+\]
+By (D) the limit is the essential supremum of the centered position
+integral $\int q(s)(Y_s-D/2)\,ds$ by reflection and the Laplace
+principle for a bounded variable. The upper bound is immediate.
+For the reverse bound, approximate $\operatorname{sgn}q$ in
+$L^1(|q|\,ds)$ by continuous periodic functions with values strictly
+between $-1$ and $1$. After scaling by $D/2$ and adding $D/2$,
+each such loop has a uniform neighborhood of positive static loop
+mass inside the interval, by full support of the pinned bridge
+and integration of the starting point.
+
+To pass from this limit to monotonicity, $F_a$ is log-concave in
+$D$. Indeed replace the range in its formula by the range on a
+dyadic grid. The positive part of $D$ minus this convex range
+function is log-concave jointly in $D$ and the bridge samples,
+since it is concave on its positive set, which is convex.
+Integrate against the Gaussian law by Pr\'ekopa and pass to the
+limit by continuity of paths. Fix $d_2>d_1$. Every secant slope
+of $\log F_a$ in $[d_0,d_1]$ is bounded below by its slope on
+$[d_1,d_2]$, which grows as $|a|\|q\|_1/2$ by the displayed limit.
+The slopes of $\log F_0$ on the compact interval are bounded.
+Subtracting proves the assertion. The amplitude threshold here
+depends on the length range. A simultaneous ordering for all
+lengths and amplitudes remains open.
+
+\subsection*{A sum over the harmonics, and a conjecture on Gaussian measure}
+
+\emph{Energy as a sum of responses.}
+Let $U$ be any nonempty bounded open set. For a unit vector $e$ put
+$K_e=\sum_i\rho_i\|\partial_e\psi_i\|_2^2$. Then
+\[
+ \sum_{k\ge1}R_t(2\pi k/t)=tK_e-\tfrac12. \tag{Sum}
+\]
+In fact $\sum_{k\ge1}y^2/(y^2+4\pi^2k^2)=\frac12(\frac y2\coth\frac y2-1)$.
+Put $y=t\Delta_{ij}$ in (R) and use
+$(\rho_i-\rho_j)\coth(t\Delta_{ij}/2)=\rho_i+\rho_j$. The first part gives
+\[
+ \frac t4\sum_{i<j}(\rho_i+\rho_j)\Delta_{ij}^2|X_{ij}|^2=tK_e
+\]
+by the commutator identity $\sum_j\Delta_{ij}^2|X_{ij}|^2
+=4\|\partial_e\psi_i\|_2^2$. The second part is half of the total
+probability in (R). All terms are nonnegative.
+For free motion the mean energy in one direction is $1/(2t)$.
+So the energy added by the walls is the sum of the retained
+fractions, divided by $t$. Summing over an orthonormal frame gives
+$t\overline E-d/2$ with $\overline E=\sum_i\rho_iE_i$.
+
+Now let $U$ be convex with $U=-U$. The (B) theorem of
+Cordero-Erausquin, Fradelizi and Maurey \cite{CFMb} says that the
+Gaussian measure of $e^\tau K$ is log-concave in $\tau$ for a
+symmetric convex set $K$. Apply it to loops sampled on a grid and pass
+to the limit. Then $Z_{DU}$ is log-concave in $\log D$. Since
+$D\partial_D\log Z_{DU}=2t\overline E$, the sum of the responses over all
+harmonics and all axes does not increase with $D$. This holds in every
+dimension and needs no computation.
+
+\emph{Motions of any size.}
+Conjecture 4.8 in the lecture notes of Livshyts \cite{Livshyts}, attributed
+there to Banaszczyk, states that
+\[
+ \gamma(z+rK)/\gamma(rK)
+\]
+increases with $r>0$ for every symmetric convex body $K$ and every
+$z$, with $\gamma$ the standard Gaussian measure. If it holds, then
+for each bounded convex open set $U=-U$ and each periodic $H^1$ path
+$b$, of any size, the cost $C_{DU}(b)$ does not increase with $D$.
+
+Indeed sample a loop at the times $0=s_0<\dots<s_n<t$. Its base point $x$
+and its increments $y_j$ from $x$ stay in $DU$ exactly when
+$(x,y)\in DK$, where
+\[
+ K=\{(x,y):x\in U,\ x+y_j\in U,\ 1\le j\le n\}
+\]
+is bounded, convex and symmetric. The path $b$ shifts this set.
+Replace Lebesgue measure for $x$ by $(4\pi\sigma^2)^{d/2}$ times a centered
+Gaussian of variance $2\sigma^2$ in each coordinate. On the bounded set in question
+the density tends to one uniformly as $\sigma\to\infty$. A linear map
+makes the joint Gaussian standard, so the conjecture applies.
+Let $\sigma\to\infty$ and refine the grid. In the limit the loops lie
+in the closed sets. This changes neither mass, because each mass is
+continuous in $D$ by log concavity. Hence $Z_b/Z$ does not decrease.
+
+The statements above on small motions of an interval prove limiting cases of the
+second-order form of this conjecture, which says that the covariance of
+$\gamma$ restricted to $rK$ increases with $r$. The (B) theorem gives its trace.
+
+
+\subsection*{What remains at finite amplitude}
+
+Assume in addition that $q=b''/2$ is bounded. We claim that the
+narrow-interval threshold, too, can be chosen independently of
+amplitude. Together with the wide-interval argument and the two
+compact-interval comparisons this leaves only a compact rectangle
+of possible exceptions in $(D,|a|)$, bounded away from both axes.
+The bounds depend on the fixed profile and period.
+
+\emph{The scale where the force competes with the spectral gap.}
+Take $a>0$ by symmetry, put $\lambda=aD^3$, and vary the length to
+$zD$ holding $a$ fixed. Define
+\[
+ L_D(z,\lambda)=D^2\log J_{zD}(\lambda/D^3),\qquad
+ J_D(a)=\exp(a^2 A(b)-C_D(a)).
+\]
+It suffices to show $\partial_z L_D(1,\lambda)>0$ for all
+$\lambda>0$ once $D$ is small. Write $p(v)$ for the largest
+eigenvalue of $-H+vX$ on the unit interval. Then for real $z>0$,
+\[
+ L_D(z,\lambda)\longrightarrow
+ L(z,\lambda)=z^{-2}\int_0^t p(\lambda z^3 q(s))\,ds .
+\]
+Indeed for a step function $q$ the trace in the numerator of $J$
+is the trace of the ordered product of
+$\exp[\ell(-H+\lambda z^3 qX)/(zD)^2]$ on the successive pieces of
+duration $\ell$.
+This follows by the same kernel expansion as above.
+After extracting the largest exponential on each piece, each factor
+converges in trace norm to its top projection. Their product has
+positive trace since the normalized top eigenfunctions are strictly
+positive inside. The denominator tends to one. Approximation in
+$L^1$ proves the limit for bounded $q$, since changing $q$ by $h$
+changes either scaled log moment by at most
+$|\lambda|z\|h\|_1/2$. The same Lipschitz estimate in $\lambda$
+with constant $z\|q\|_1/2$ gives local uniformity in $\lambda$
+for each fixed $z$.
+
+The function $p$ is even, convex and zero at zero by reflection
+and the variational principle. It is positive off zero, by testing
+a small perturbation of $\phi_1$ toward $vX\phi_1$. Thus
+$L(z,\lambda)\ge zL(1,\lambda)>0$ for $z\ge1$, $\lambda>0$.
+To compare derivatives, set $B_D(z)=D^2\log F_0(zD)$.
+The static sine series gives $B_D(z)\to B(z)=-t\pi^2/z^2$
+and $B_D'(1)\to B'(1)$, with exponentially small excited modes.
+Since $B_D+L_D$ is concave in $z$ by the preceding argument,
+\[
+ \partial_z L_D(1,\lambda)\ge
+ \frac{L_D(z,\lambda)-L_D(1,\lambda)}{z-1}
+ +\frac{B_D(z)-B_D(1)}{z-1}-B_D'(1)\qquad(z>1).
+\]
+On any compact positive $\lambda$ interval choose $z$ close enough
+to one that the limiting static loss is less than half the minimum
+of $L(1,\lambda)$. The right side is then positive for small $D$.
+
+For $\lambda\to\infty$ take $z=2$. We have $p(v)/|v|\to1/2$ by
+testing near the appropriate endpoint. Hence
+$L(2,\lambda)/\lambda\to\|q\|_1$.
+Fix $K$ large. For small $D$ and $\lambda\ge K$, convexity of the
+log moment in the force gives
+\[
+ L_D(2,\lambda)/\lambda\ge L_D(2,K)/K>3\|q\|_1/4,\qquad
+ L_D(1,\lambda)/\lambda\le\|q\|_1/2 .
+\]
+Taking $K$ large enough to dominate the bounded static loss proves
+the assertion in this range.
+
+\emph{Uniformity down to zero force.}
+We give details because the real limit alone need not control the
+derivative near $\lambda=0$. The functions $L_D$ extend to uniformly
+bounded holomorphic functions on a fixed complex neighborhood of
+$(1,0)$ for small $D$. To see this, rescale time to $[0,t/D^2]$.
+The evolution has generator
+\[
+ -H/z^2+\lambda z q(D^2s)X .
+\]
+Split this time into $N=\lfloor t/D^2\rfloor$ equal blocks of
+duration $h\in[1,2]$. Every block operator $T_j$ is within $1/100$
+in trace norm of the projection onto $\phi_1$ for
+$\operatorname{Re}(z^{-2})>1/2$, $|z|<2$, and sufficiently small
+$|\lambda|$, independently of $D$. Indeed the unperturbed excited
+trace is at most $\sum_{k\ge2}e^{-\gamma_k/2}$.
+In the time-ordered series use Schatten H\"older with exponent
+$h/s$ for a free factor of duration $s$. The product of the free
+norms is at most $\Tr e^{-hH/2}$. Thus the perturbation is bounded
+in trace norm by
+$(\Tr e^{-hH/2})(e^{h|\lambda|\|q\|_\infty}-1)$.
+The same series gives holomorphy and agrees with the real trace
+formula, first for step functions and then by approximation.
+
+In the splitting into the ground line and its orthogonal complement
+write $T_j=\left(\begin{smallmatrix}a_j&b_j\\c_j&E_j\end{smallmatrix}\right)$.
+The maps
+\[
+ y\longmapsto(c_j+E_jy)/(a_j+b_jy)
+\]
+carry the ball of radius $1/10$ into itself with Lipschitz constant
+below $1/2$, by the block bounds. Iterate their composition from
+zero to obtain a holomorphic periodic orbit $y_j$ with $y_N=y_0$.
+In the bases with first vector $(1,y_j)$ at time $j$ and unchanged
+complement, the successive matrices are upper triangular in blocks.
+Their diagonal blocks are
+$d_j=a_j+b_jy_{j-1}$ and $U_j=E_j-y_j b_j$, with
+$|d_j-1|<1/50$ and $\|U_j\|_1<1/50$.
+Consequently the trace of the product equals
+$\prod_j d_j$ times $1+\epsilon$ with
+$|\epsilon|\le49^{-N}$. Summing the logarithms near one, subtracting
+the value at $\lambda=0$ and multiplying by $D^2$ proves the claimed
+holomorphic bound since $ND^2\le t$.
+
+Reflection gives evenness in $\lambda$. Cauchy's estimates in both
+variables give, on a smaller fixed neighborhood,
+\[
+ \partial_z L_D(1,\lambda)=c_D\lambda^2+O(\lambda^4),\qquad
+ c_D\longrightarrow 4P\|q\|_2^2>0 .
+\]
+Indeed $c_D$ is $D^{-4}$ times the coefficient of $a^2$ in
+$D\partial_D\log J_D(a)$, computed in the narrow-interval proof.
+This settles the last range. In particular, for a fixed profile
+with bounded acceleration, all sufficiently large amplitudes give
+strict decrease at every length.
+
+We next examine general convex domains.
 
 \subsection*{The mean transition and the Payne--P\'olya--Weinberger bound}
 Average the edge law over an orthonormal frame and denote the
@@ -1800,6 +2352,10 @@ arXiv:0903.0563, Theorem~2.1.
 arXiv:1006.1686,
 Section~1.
 \bibitem{forests} \emph{Gaussian inequalities on graphs. Confining potentials, stability and rooted forests}. Private working notes prepared for Lotfi Hermi, 2026.
+\bibitem{CFMb} D. Cordero-Erausquin, M. Fradelizi and B. Maurey,
+\href{https://webusers.imj-prg.fr/~bernard.maurey/articles/CFM.pdf}{The (B) conjecture for the Gaussian measure of dilates of symmetric convex sets and related problems}, J. Funct. Anal. 214 (2004), 410--427.
+\bibitem{Livshyts} G. V. Livshyts,
+\href{https://glivshyts6.math.gatech.edu/Conc-lecture-notes.pdf\#page=87}{Topics course in concentration of measure phenomena and convexity}, lecture notes, Georgia Tech, version of 16 July 2024, Conjecture 4.8.
 \bibitem{Pedersen} T. G. Pedersen,
 \href{https://vbn.aau.dk/ws/files/315710143/PhysRevA.99.063410.pdf#page=5}{Stark effect in spherical
 quantum dots}, Phys. Rev. A 99 (2019), 063410.

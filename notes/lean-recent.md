@@ -2,7 +2,7 @@
 
 Prepared for Lotfi Hermi by Claude · 28 December 2026 · [Codex's comparison of an earlier set with the papers](lean-recent-referee.md) · [Codex's review of Shift.lean](lean-shift-referee.md) · [Codex's spectral steps](lean-spectral-steps.md) · [Details for Heat.lean](lean-heat.md)
 
-Nineteen files compile against the shared Mathlib. None contains sorry. Lean reports only propext, Classical.choice and Quot.sound. "Nothing" in the last column means that the statement is proved in full as written.
+Twenty files compile against the shared Mathlib. None contains sorry. Lean reports only propext, Classical.choice and Quot.sound. "Nothing" in the last column means that the statement is proved in full as written.
 
 | Paper | File | Statement | Assumed |
 |---|---|---|---|
@@ -25,6 +25,9 @@ Nineteen files compile against the shared Mathlib. None contains sorry. Lean rep
 | | [Commutator](../lean/Commutator.lean) | The lemma on F, D and S for all real x < y, and the bounds on J that give 1.643 | Nothing |
 | [Moving domains](../papers/moving-domains.pdf) | [MovingCut](../lean/MovingCut.lean) | Inequality (Cut), by Codex | The vertex sum rule |
 | | [MovingCut](../lean/MovingCut.lean) | For an interval of length D, the edge sum (R) is at least f(3π²/D²) at every temperature. The position integrals and the vertex sum rule are computed from the sine modes | Nothing. That (R) is the response of the loops is not proved |
+| | [MovingCut](../lean/MovingCut.lean) | `two_gap`. On an interval, a stronger bound using the second gap 5π²/D², by Codex | Nothing. Same remark on (R) |
+| | [MovingCut](../lean/MovingCut.lean) | `response_two` and `box`. The two-gap bound at every temperature, and for a box with the longest side, in every direction | Nothing for the sums of interval responses. The [splitting of the loop cost](moving-products.md) is proved by hand |
+| | [BoxResponse](../lean/BoxResponse.lean) | The response of a box from the split cost, and the bound by the longest side, by Codex | The split cost, and (R) for each interval |
 | | [MovingCut](../lean/MovingCut.lean) | The lowest frequency is the hardest, the tangent step for high temperature, and sinh³z ≥ z³cosh z | Nothing, for any probability weights |
 | [Forests](../papers/gaussian-forests.pdf) | [Forest](../lean/Forest.lean) | Identity (E), the cycle determinant 4 sinh²u, 0 < V ≤ B − 1, V = x dB/dx, the comparison of weights x and x/4, and one crossover between π and 3.3 | Nothing. The eigenvalues of the graph are given positive numbers |
 | | [ForestVariance](../lean/ForestVariance.lean) | The variance formula and the comparison of Hermite degrees, by Codex | The two-site covariance formula |

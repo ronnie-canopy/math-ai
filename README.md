@@ -40,18 +40,20 @@ The paper proposes a proof of the Harrell–Hermi heat trace inequality in every
 
 ### 3. Moving domains and position memory
 
-[Moving domains and position memory](papers/moving-domains.pdf), 22 pages · [LaTeX](tex/moving-domains.tex)
+[Moving domains and position memory](papers/moving-domains.pdf), 28 pages · [LaTeX](tex/moving-domains.tex)
 
 | Page | Contents | Notes and reviews |
 |---|---|---|
 | [1](papers/moving-domains.pdf#page=1) | Moving a domain with hard walls | [Report](notes/domain-response.md) · [Widths](notes/thermal-width.md) |
-| [6](papers/moving-domains.pdf#page=6) | Fast motion and taut strings | [Taut strings](notes/large-shakes.md) · [Critical motion](notes/critical-motion.md) |
-| [8](papers/moving-domains.pdf#page=8) | Circular motion, perimeter and curvature | [Report](notes/rotating-force.md) |
-| [10](papers/moving-domains.pdf#page=10) | Weak fields and the eigenvalue ratio | [Polarizability](notes/polarizability.md) · [Report](notes/response-review.md) · [Literature](notes/memory-literature.md) |
-| [12](papers/moving-domains.pdf#page=12) | Correction to the critical interval | [Claude’s review](notes/claude-critical-review.md) |
-| [13](papers/moving-domains.pdf#page=13) | Which shape remembers its starting position | [Reflecting pores](notes/reflected-diffusion.md) · [Near the disk](notes/memory-near-ball.md) · [Boxes](notes/claude-box-rate-review.md) · [Literature](notes/memory-literature.md) |
-| [17](papers/moving-domains.pdf#page=17) | Ripples on the reflecting disk | [Fine ripples](notes/claude-scale-review.md) · [All modes](notes/ripple-sign-review.md) · [Claude’s review](notes/claude-ripple-sign-review.md) |
-| [20](papers/moving-domains.pdf#page=20) | Smooth disk variations and the obstruction to finite spectral changes | [Discussion](notes/lotfi-priorities.md) |
+| [3](papers/moving-domains.pdf#page=3) | Boxes, and why a longer interval costs less (computer assisted) | [Products](notes/moving-products.md) · [Interval](notes/interval-length.md) · [Codex’s review](notes/interval-length-referee.md) |
+| [5](papers/moving-domains.pdf#page=5) | Motions of finite size on an interval, and a conjecture on Gaussian measure | [Finite motion](notes/finite-motion-referee.md) · [All amplitudes](notes/uniform-width.md) · [Conjecture](notes/dilation-conjecture.md) |
+| [12](papers/moving-domains.pdf#page=12) | Fast motion and taut strings | [Taut strings](notes/large-shakes.md) · [Critical motion](notes/critical-motion.md) |
+| [15](papers/moving-domains.pdf#page=15) | Circular motion, perimeter and curvature | [Report](notes/rotating-force.md) |
+| [17](papers/moving-domains.pdf#page=17) | Weak fields and the eigenvalue ratio | [Polarizability](notes/polarizability.md) · [Report](notes/response-review.md) · [Literature](notes/memory-literature.md) |
+| [19](papers/moving-domains.pdf#page=19) | Correction to the critical interval | [Claude’s review](notes/claude-critical-review.md) |
+| [20](papers/moving-domains.pdf#page=20) | Which shape remembers its starting position | [Reflecting pores](notes/reflected-diffusion.md) · [Near the disk](notes/memory-near-ball.md) · [Boxes](notes/claude-box-rate-review.md) · [Literature](notes/memory-literature.md) |
+| [24](papers/moving-domains.pdf#page=24) | Ripples on the reflecting disk | [Fine ripples](notes/claude-scale-review.md) · [All modes](notes/ripple-sign-review.md) · [Claude’s review](notes/claude-ripple-sign-review.md) |
+| [27](papers/moving-domains.pdf#page=27) | Smooth disk variations and the obstruction to finite spectral changes | [Discussion](notes/lotfi-priorities.md) |
 
 Not yet in the paper: [fine ripples on an absorbing disk](notes/absorbing-ripples.md) and [every ripple on an absorbing disk](notes/absorbing-all-ripples.md), both awaiting review.
 

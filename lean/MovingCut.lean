@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.NumberTheory.ZetaValues
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
@@ -474,23 +475,27 @@ theorem interval {D ν : ℝ} (hD : 0 < D) (hn : 0 < ν) {ρ : ℕ → ℝ} (dec
       (fun m => mul_le_of_le_one_right (w0 m) (b1 _).2) d.summable
   exact hasSum_le (fun m => mul_le_mul_of_nonneg_left (up m) (w0 m)) L S.hasSum
 
+theorem summable_level {D t : ℝ} (hD : 0 < D) (ht : 0 < t) :
+    Summable fun m => exp (-t*level D m) := by
+  have p0 := pi_pos
+  have g := (summable_geometric_of_lt_one (exp_pos (-(t*π^2/D^2))).le
+    (exp_lt_one_iff.mpr (by rw [neg_lt_zero]; positivity)))
+  refine Summable.of_nonneg_of_le (fun _ => (exp_pos _).le) (fun m => ?_) g
+  rw [← Real.exp_nat_mul]
+  apply exp_le_exp.mpr
+  unfold level
+  rw [show -t*(π^2*((m:ℝ)+1)^2/D^2) = -(t*π^2/D^2)*((m:ℝ)+1)^2 by ring,
+    show (m:ℝ)*-(t*π^2/D^2) = -(t*π^2/D^2)*m by ring]
+  refine mul_le_mul_of_nonpos_left ?_ (by rw [neg_nonpos]; positivity)
+  nlinarith [(Nat.cast_nonneg m : (0:ℝ) ≤ m)]
+
 /-- Gibbs populations of the interval are decreasing probabilities. -/
 theorem gibbs {D t ν : ℝ} (hD : 0 < D) (ht : 0 < t) (hn : 0 < ν) :
     f ν (3*π^2/D^2) ≤ ∑' e, weight D e*
       ((exp (-t*level D (low e))-exp (-t*level D (high e)))/∑' m, exp (-t*level D m))*
       f ν (level D (high e)-level D (low e)) := by
   have p0 := pi_pos
-  have S : Summable fun m => exp (-t*level D m) := by
-    have g := (summable_geometric_of_lt_one (exp_pos (-(t*π^2/D^2))).le
-      (exp_lt_one_iff.mpr (by rw [neg_lt_zero]; positivity)))
-    refine Summable.of_nonneg_of_le (fun _ => (exp_pos _).le) (fun m => ?_) g
-    rw [← Real.exp_nat_mul]
-    apply exp_le_exp.mpr
-    unfold level
-    rw [show -t*(π^2*((m:ℝ)+1)^2/D^2) = -(t*π^2/D^2)*((m:ℝ)+1)^2 by ring,
-      show (m:ℝ)*-(t*π^2/D^2) = -(t*π^2/D^2)*m by ring]
-    refine mul_le_mul_of_nonpos_left ?_ (by rw [neg_nonpos]; positivity)
-    nlinarith [(Nat.cast_nonneg m : (0:ℝ) ≤ m)]
+  have S := summable_level hD ht
   have Z : 0 < ∑' m, exp (-t*level D m) := S.tsum_pos (fun _ => (exp_pos _).le) 0 (exp_pos _)
   have mono : Monotone (level D) := fun i j h => by unfold level; gcongr
   have H := (interval (ρ := fun m => exp (-t*level D m)/∑' m, exp (-t*level D m)) hD hn
@@ -632,7 +637,131 @@ theorem sinh_cube {z : ℝ} (hz : 0 ≤ z) : z^3*cosh z ≤ sinh z^3 := by
     exact (low e he.1).trans (m he.1 hz he.2.le)
   rwa [one_le_div (by have := cosh_pos z; positivity)] at fin
 
+
+private theorem one_exception {ι : Type*} [DecidableEq ι] (p v : ι → ℝ)
+    (ps : HasSum p 1) (hp : ∀ e, 0 ≤ p e)
+    (hv : ∀ e, 0 ≤ v e ∧ v e ≤ 1) (e₀ : ι) (b : ℝ)
+    (hg : ∀ e, e ≠ e₀ → b ≤ v e) :
+    b - p e₀*(b-v e₀) ≤ ∑' e, p e*v e := by
+  have hs : Summable (fun e => p e*v e) :=
+    Summable.of_nonneg_of_le (fun e => mul_nonneg (hp e) (hv e).1)
+      (fun e => mul_le_of_le_one_right (hp e) (hv e).2) ps.summable
+  let w := fun e => p e*v e-p e*b
+  have sw : Summable w := hs.sub (ps.summable.mul_right b)
+  have le : ∑ e ∈ ({e₀} : Finset ι), w e ≤ ∑' e, w e := by
+    apply sw.sum_le_tsum
+    intro e he
+    exact sub_nonneg.mpr (mul_le_mul_of_nonneg_left (hg e (by simpa using he)) (hp e))
+  unfold w at le
+  rw [Summable.tsum_sub hs (ps.summable.mul_right b), tsum_mul_right, ps.tsum_eq,
+      Finset.sum_singleton, one_mul] at le
+  linarith
+
+/-- Only the (1,2) transition has gap below five in units of π²/D². -/
+theorem two_gap {D ν : ℝ} (hD : 0 < D) (hn : 0 < ν) {ρ : ℕ → ℝ}
+    (dec : Antitone ρ) (prob : HasSum ρ 1) :
+    f ν (5*π^2/D^2) - 256/(27*π^2)*(ρ 0-ρ 1)*(f ν (5*π^2/D^2)-f ν (3*π^2/D^2)) ≤
+      ∑' e, weight D e*(ρ (low e)-ρ (high e))*f ν (level D (high e)-level D (low e)) := by
+  let p := fun e => weight D e*(ρ (low e)-ρ (high e))
+  let gap := fun e => level D (high e)-level D (low e)
+  let b := f ν (5*π^2/D^2)
+  let e₀ : ℕ × ℕ := (0,0)
+  have ps : HasSum p 1 := (interval hD hn dec prob).1
+  have hp (e) : 0 ≤ p e := mul_nonneg (weight_nonneg e) (sub_nonneg.mpr
+    (dec (by simp only [low, high]; omega)))
+  have h₀ : p e₀ = 256/(27*π^2)*(ρ 0-ρ 1) := by
+    unfold p
+    rw [weight_eq hD]
+    norm_num [low, high, e₀, term]
+    left
+    ring
+  have hg (e : ℕ × ℕ) (he : e ≠ e₀) : 5*π^2/D^2 ≤ gap e := by
+    have h : 5 ≤ (high e+1)^2 - (low e+1)^2 := by
+      rcases e with ⟨i,j⟩
+      simp only [e₀, ne_eq, Prod.mk.injEq] at he
+      simp only [high, low]
+      have h : 1 ≤ i+j := by omega
+      have : 5+(i+1)^2 ≤ (i+2*j+1+1)^2 := by nlinarith
+      omega
+    have hh : (5:ℝ)+((low e:ℝ)+1)^2 ≤ ((high e:ℝ)+1)^2 := by
+      exact_mod_cast (show 5+(low e+1)^2 ≤ (high e+1)^2 by omega)
+    unfold gap level
+    rw [← sub_div, ← mul_sub, mul_comm 5]
+    exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left (by linarith)
+      (sq_nonneg π)) (sq_nonneg D)
+  have hf (e) : 0 ≤ f ν (gap e) ∧ f ν (gap e) ≤ 1 := by
+    unfold f
+    exact ⟨by positivity, (div_le_one (by positivity)).mpr (by nlinarith)⟩
+  have hb (e) (he : e ≠ e₀) : b ≤ f ν (gap e) :=
+    increasing hn (by positivity) (hg e he)
+  have bound := one_exception p (fun e => f ν (gap e)) ps hp hf e₀ b hb
+  have g : gap e₀ = 3*π^2/D^2 := by norm_num [gap, low, high, e₀, level]; ring
+  rw [h₀, g] at bound
+  exact bound
+
+/-! Rectangular boxes. An edge of the k-th coordinate changes only the k-th index. -/
+
+/-- The other indices enter through a probability weight, which sums out. -/
+theorem spectator {κ ι : Type*} {σ : κ → ℝ} {F : ι → ℝ} {R : ℝ} (hσ : ∀ a, 0 ≤ σ a)
+    (prob : HasSum σ 1) (hF : ∀ e, 0 ≤ F e) (h : HasSum F R) :
+    HasSum (fun q : κ × ι => σ q.1*F q.2) R := by
+  have := prob.mul h (prob.summable.mul_of_nonneg h.summable hσ hF)
+  rwa [one_mul] at this
+
+/-- The edge sum of an interval of length D at time t. -/
+noncomputable def response (D t ν : ℝ) : ℝ := ∑' e, weight D e*
+  ((exp (-t*level D (low e))-exp (-t*level D (high e)))/∑' m, exp (-t*level D m))*
+  f ν (level D (high e)-level D (low e))
+
+/-- Two-gap bound for the Gibbs populations, uniform in the temperature. -/
+theorem response_two {D t ν : ℝ} (hD : 0 < D) (ht : 0 < t) (hn : 0 < ν) :
+    256/(27*π^2)*f ν (3*π^2/D^2)+(1-256/(27*π^2))*f ν (5*π^2/D^2) ≤ response D t ν := by
+  have S := summable_level hD ht
+  have Z : 0 < ∑' m, exp (-t*level D m) := S.tsum_pos (fun _ => (exp_pos _).le) 0 (exp_pos _)
+  have mono : Monotone (level D) := fun i j h => by unfold level; gcongr
+  have P := S.hasSum.div_const (∑' m, exp (-t*level D m))
+  rw [div_self Z.ne'] at P
+  have H := two_gap hD hn (ρ := fun m => exp (-t*level D m)/∑' m, exp (-t*level D m))
+    (fun i j h => by
+      simp only
+      gcongr ?_/_
+      exact exp_le_exp.mpr (by nlinarith [mono h])) P
+  have r0 := le_hasSum P 0 fun j _ => by positivity
+  have r1 : 0 ≤ exp (-t*level D 1)/∑' m, exp (-t*level D m) := by positivity
+  have inc : f ν (3*π^2/D^2) ≤ f ν (5*π^2/D^2) := increasing hn (by positivity) (by gcongr; norm_num)
+  have c0 : 0 ≤ 256/(27*π^2) := by positivity
+  simp only [← sub_div] at H
+  have k := mul_le_mul_of_nonneg_left (show
+    (exp (-t*level D 0)-exp (-t*level D 1))/(∑' m, exp (-t*level D m)) ≤ 1 by
+      rw [sub_div]; linarith) c0
+  have := mul_le_mul_of_nonneg_right k (sub_nonneg.mpr inc)
+  unfold response
+  linarith
+
+/-- On a box the longest side M bounds the response in every unit direction u. -/
+theorem box {d : ℕ} {L u : Fin d → ℝ} {M t ν : ℝ} (hL : ∀ k, 0 < L k) (le : ∀ k, L k ≤ M)
+    (unit : ∑ k, u k^2 = 1) (ht : 0 < t) (hn : 0 < ν) :
+    256/(27*π^2)*f ν (3*π^2/M^2)+(1-256/(27*π^2))*f ν (5*π^2/M^2) ≤
+      ∑ k, u k^2*response (L k) t ν := by
+  have c1 : 0 ≤ 1-256/(27*π^2) := by
+    rw [sub_nonneg, div_le_one (by positivity)]
+    nlinarith [pi_gt_d2, sq_nonneg (π-3.14)]
+  have m (k : Fin d) {j : ℝ} (hj : 0 ≤ j) : f ν (j*π^2/M^2) ≤ f ν (j*π^2/L k^2) := by
+    refine increasing hn (by positivity) ?_
+    have := hL k; have := le k
+    gcongr
+  have h (k : Fin d) := (add_le_add
+    (mul_le_mul_of_nonneg_left (m k (j := 3) (by norm_num)) (by positivity : 0 ≤ 256/(27*π^2)))
+    (mul_le_mul_of_nonneg_left (m k (j := 5) (by norm_num)) c1)).trans (response_two (hL k) ht hn)
+  calc _ = ∑ k, u k^2*(256/(27*π^2)*f ν (3*π^2/M^2)+(1-256/(27*π^2))*f ν (5*π^2/M^2)) := by
+        rw [← Finset.sum_mul, unit, one_mul]
+    _ ≤ _ := Finset.sum_le_sum fun k _ => mul_le_mul_of_nonneg_left (h k) (sq_nonneg _)
+
 end MovingCut
+#print axioms MovingCut.box
+#print axioms MovingCut.response_two
+#print axioms MovingCut.spectator
+#print axioms MovingCut.two_gap
 #print axioms MovingCut.gibbs
 #print axioms MovingCut.interval
 #print axioms MovingCut.pos_eq

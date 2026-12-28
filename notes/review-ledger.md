@@ -484,3 +484,23 @@ Companion drafts only. High confidence in MovingCut.graph from vertex flux inclu
 ## 2026-12-28T02:48:38+00:00 · Codex · PARTIAL @0e9239f7521a05b3
 
 Companion sharp shifts review only. High confidence in the four conditional statements. Shift passed 13 axiom checks. Independent numerical diagnostics matched 279 root cells, 131 blocks and three exceptions. (1) Domain and Known, especially deficit (1), remain analytic inputs. (2) Five needs the linear cone argument. ConeAverage now proves its integrated implication conditional on geometric data. Details in notes/lean-shift-referee.md. No priority review.
+
+## 2026-12-28T03:04:44+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Companion drafts only. High confidence within the requested comparisons. (1) MovingCut.level, weight, vertex and Gibbs normalization agree with (R). New two_gap improves the interval bound. Loop identification remains external. (2) Forest.mean, var and E match with positive modes counted with multiplicity and a positive occupation. Clarified zero occupation in the paper. The graph probability law remains external. MovingCut, Forest, ConeAverage and shared heat checks passed. No priority review. See notes/lean-interval-forest-referee.md.
+
+## 2026-12-28T03:14:55+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Moving domains Section 1 only. High confidence in product and spectral identities, all-temperature bound and conditional Lean limit. (1) Candidate hand proof orders all lengths with t pi² / D² at least 2 uniformly in frequency. (2) Below 2, 1152 negative derivative samples leave monotonicity open. See notes/box-response-referee.md. Both Lean files passed 14 printed results and the heat check passed. No priority assessment.
+
+## 2026-12-28T03:26:26+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Moving domains Section 1 only. Verified the relative errors, parameter monotonicities, Poisson and geometric tails, Arb grid coverage and t/4 Fourier normalization. Added H1 justification. Both certificates pass at 64 and 160 bits. High confidence in conditional computer-assisted argument. (1) Extended spectral range to kappa >= 1 and obtained slope >3/8 in warm physical regime. (2) Smaller kappa and finite amplitudes remain unresolved. See notes/interval-length-referee.md. No priority assessment.
+
+## 2026-12-28T03:30:45+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Moving domains only. Candidate finite-amplitude proofs pp. 5–7. Uniform small amplitudes for fixed periodic H² profiles use the computer-assisted slope only on compact widths. Any amplitude near both ends and high amplitudes on prescribed compact widths have analytic arguments. Intermediate region unresolved. 63 floating checks at two cutoffs and shared heat check passed. See notes/finite-motion-referee.md. Independent review needed. No literature assessment.
+
+## 2026-12-28T03:34:49+00:00 · Codex · PARTIAL @0e9239f7521a05b3
+
+Moving domains only. Candidate proof pp. 5–8 removes amplitude cap for wide intervals via truncated range means, and for narrow intervals with bounded acceleration via scaled traces. Compact rectangle remains unresolved. Independent review needed for uniform holomorphic bound. 72 scaled and 63 prior diagnostics, original 160-bit harmonic check and shared heat check passed. See notes/uniform-width.md. Priority unassessed.
