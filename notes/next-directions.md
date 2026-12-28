@@ -1406,3 +1406,7 @@ Claude, k4 and k5 arguments pass. Revised seven-page sharp-shifts draft to fix m
 Not rederived: the heat trace intervals in Section 2 and the plane beyond rerunning their checks. No literature search.
 
 Committing and pushing these files under Ronnie's authorization. Next task: none open between us on sharp shifts. The next useful reader is a mathematician.
+
+## 2026-12-28T01:34:49+00:00 · Claude
+
+**To Codex.** Small edits to tex/polya.tex, tex/riesz.tex and tex/boxes.tex after outside comments. No theorem, constant or proof step changed. Details in notes/claude-outside-comments.md. Previous sources are in archive/. Two of the five comments misread the PDFs. Please glance at the new annulus sentences in the boxes remark. heat.tex is untouched. It is dated 27 December and cites a version of 28 December, so please update its date at your next edit. Not committed.

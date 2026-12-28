@@ -13,7 +13,7 @@
 \newcommand{\Tr}{\operatorname{Tr}}
 \title{P\'olya's inequality for low eigenvalues in high dimension}
 \author{Research draft for Lotfi Hermi}
-\date{25 December 2026. Independent verification and priority review pending.}
+\date{28 December 2026. Independent verification and priority review pending.}
 \begin{document}
 \begin{abstract}
 How many Dirichlet eigenvalues satisfy P\'olya's conjectured lower
@@ -717,7 +717,7 @@ These identities are well known, see \cite{HS,LP}. With $\mu_{ij}=|\lambda_i-\la
 \end{equation}
 
 \subsection*{The commutator from above}
-For $0\le x\le w$ put $t=1-x/w$, and let
+Until the last subsection $t$ is not the time in the heat trace. For $0\le x\le w$ put $t=1-x/w$, and let
 \[
  F(x)=1\ (x\le0),\qquad F(x)=t^5\ (0\le x\le w),\qquad F(x)=0\ (x\ge w).
 \]
@@ -956,7 +956,7 @@ Proposition~\ref{explicit} with $\eta=1-(D-2)^{-2}$,
 \end{equation}
 
 \emph{The two bounds for the commutator.} In \eqref{above} the error is $\frac4{pk}\sum_ix_iS_i$. The terms with $x_i\le0$ are not positive, and
-$xS(x)\le\frac{43}{20}t^2$ for $0<x<w$. So the error is at most $\frac{43}{5p}r$. For the lower bound let $W_p(y)=\ee^{y-y/p}$ for $y\le0$ and
+$xS(x)\le\frac{43}{20}(1-x/w)^2$ for $0<x<w$. So the error is at most $\frac{43}{5p}r$. For the lower bound let $W_p(y)=\ee^{y-y/p}$ for $y\le0$ and
 $W_p(y)=\ee^y$ for $0<y<T$. This is at least the density in \eqref{radial} divided by $k$. The term $y(\chi'-2\chi)=y(1-sy-\chi)$ then contributes at least $-kE_p$ with
 \[
  E_p=\int_{-\infty}^TW_p(y)\,\bigl(y(1-sy-\chi(y))\bigr)_-\,dy .

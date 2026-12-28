@@ -13,7 +13,7 @@
 \newcommand{\ee}{\mathrm e}
 \title{Sharp shifted P\'olya inequalities for rectangles and boxes}
 \author{Research draft for Lotfi Hermi}
-\date{25 December 2026. Independent verification and priority review pending.}
+\date{28 December 2026. Independent verification and priority review pending.}
 \begin{document}
 \begin{abstract}
 P\'olya's inequality bounds the $k$th Dirichlet eigenvalue of a rectangle from below by $4\pi k$ divided by the area. We find, for every $k$, the
@@ -80,7 +80,7 @@ The same inequality holds for every finite or countable disjoint union of boxes 
 
 \begin{remark}
 A shift by a multiple of $\lambda_1$ is a delicate question for general sets. Among all sets the coefficient cannot exceed the one for $k$ equal balls, in the plane $1-4/j_{0,1}^2=0.308\ldots$.
-Here $j_{0,1}$ is the first positive zero of $J_0$. The separate note on the annulus $1/15<|x|<1$ gives a counterexample to this coefficient at $k=3$ (see \texttt{notes/annulus-counterexample.md}).
+Here $j_{0,1}$ is the first positive zero of $J_0$. Connected planar sets need a smaller coefficient. The annulus $1/15<|x|<1$ has a radial eigenvalue in $(9.925,9.926)$, which is $\lambda_1$ since $\lambda_2>11$ by Krahn--Szeg\H o, and a double one below $15.0685$. So $\lambda_3<15.0685$, but $P_3+(1-4/j_{0,1}^2)\lambda_1>12.053+3.060$ (rational arithmetic in \texttt{certify\_annulus.py}).
 \end{remark}
 
 \emph{Related work.} Antunes and Freitas \cite{AF} and Gittins and Larson \cite{GL} study boxes of given volume that minimise $\lambda_k$ and show that they converge to the cube. Lemma 2.1 of \cite{GL} is an upper bound for
@@ -263,6 +263,7 @@ At the transition the margins are small. The difference $\frac3d+b_{d,d+1}-B_d(d
 Two programs are part of the proofs, \texttt{check\_rectangle\_shift.py} and \texttt{certify\_box\_index.py}. They use the Python standard library and exact integers and fractions, with outward rounding of square roots. The cube check uses floating point only to propose a rational separator. Both comparisons are exact. Run both programs with assertions enabled.
 As a separate check, a floating-point search over aspect ratios reproduces $c_k$ and its extremal rectangle for all $k\le400$, and minimisation over random boxes in dimensions $2$ to $8$ with $k\le200$ found no violation of \eqref{boxineq}.
 
+\enlargethispage{3\baselineskip}
 \begin{thebibliography}{10}
 \bibitem{AF} P. R. S. Antunes and P. Freitas, \href{https://doi.org/10.1098/rspa.2012.0492}{Optimal spectral rectangles and lattice ellipses}, Proc. R. Soc. Lond. Ser. A \textbf{469} (2013), 20120492.
 \bibitem{Bl} L. Blanchi, \href{https://lucablanchi.it/ai-math/narrow-passages}{A sharp P\'olya inequality for stretched planar domains}, online manuscript, Section~2, equation (6).
