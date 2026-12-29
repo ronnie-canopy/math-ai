@@ -77,10 +77,29 @@ def check_strip():
     print("PASS: Cheeger example and planar strip shift 11/(4w^2)")
 
 
+def check_lifting():
+    # Order 3/2 in a strip lifts the interval mean at order two.
+    b = Q(89,125)
+    y = 5-4*b
+    assert 1 < y < 4 and (y-1)**4 == Q(8,15)**2*(y-b)**5
+    assert 4*b/3 < 1
+    # Each side is a polynomial of degree at most five in each variable.
+    for n in range(2,8):
+        for j in range(6):
+            r = Q(j,6)
+            t = n+r
+            gap = 8*t**5/15-t**3-sum((t*t-k*k)**2 for k in range(1,n+1))
+            assert gap == (Q(n**3*(n-2),2)+Q(n,30)
+                           +n*r/3*(n*(6*n-7)+(3*n-8)*r)
+                           +(4*n*n-3)*r**3/3+5*n*r**4/3+8*r**5/15)
+    print("PASS: sharp strip comparison at order 3/2")
+
+
 def run():
     check_translation_bound()
     check_boundary_gain()
     check_strip()
+    check_lifting()
     pi = Q('3.14159')
     for d,k in enumerate([319,385,451,515,579,642,705,768,830],2):
         radius2 = Q(k,1000)

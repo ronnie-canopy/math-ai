@@ -1,11 +1,10 @@
 \documentclass[11pt]{amsart}
-\usepackage[hmargin=1in,vmargin=0.93in]{geometry}
+\usepackage[hmargin=1in,vmargin=0.95in]{geometry}
 \usepackage{amssymb,mathtools,microtype}
 \usepackage{xcolor}
-\usepackage[bookmarks=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage[bookmarks=true,bookmarksdepth=1,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \numberwithin{equation}{section}
 \newcommand{\R}{\mathbb R}
@@ -17,8 +16,9 @@
 \subjclass[2020]{Primary 35P15; Secondary 35P20, 60J65}
 \keywords{P\'olya's conjecture, Dirichlet eigenvalues, Weyl's law, Riesz means, heat trace, high dimension}
 \begin{document}
+\raggedbottom
 \begin{abstract}
-P\'olya conjectured that the $k$th Dirichlet eigenvalue of an open set in $\R^d$ is at least its Weyl term. He, Tang and Wang recently announced a proof in all sufficiently large dimensions. We show that a weak form of their estimate implies more. In sufficiently large dimensions the $k$th eigenvalue of every open set of volume $V$ exceeds its Weyl term by more than $\frac{\pi\ee}6\,dV^{-2/d}$, for every $k$. The constant $\pi\ee/6$ is the largest that works for all large $d$. We also find the next term of the best shift as $d\to\infty$. It agrees with that of the best shift in Berezin's inequality. Using an intermediate estimate in their explicit proof, we obtain shifts of $\frac1{18}dV^{-2/d}$ for $d\ge10^8$ and $\frac19dV^{-2/d}$ for $d\ge2\cdot10^8$. For balls we give a separate proof independent of the announced estimate and compute the leading difference between the best counting and heat shifts. We also obtain the difference for fractional Riesz means of orders between zero and one. In all sufficiently large dimensions a smooth connected perturbation of the ball strictly lowers its optimal counting shift. For concentric shells the possible improvement is at most $\exp(-c d^{3/5})$ in energy, uniformly for all Riesz orders including zero.
+P\'olya conjectured that the $k$th Dirichlet eigenvalue of an open set in $\R^d$ is at least its Weyl term. He, Tang and Wang recently announced a proof in all sufficiently large dimensions. We show that a weak form of their estimate implies more. In sufficiently large dimensions the $k$th eigenvalue of every open set of volume $V$ exceeds its Weyl term by more than $\frac{\pi\ee}6\,dV^{-2/d}$, for every $k$. The constant $\pi\ee/6$ is the largest that works for all large $d$. We also find the next term of the best shift as $d\to\infty$. It agrees with that of the best shift in Berezin's inequality. Using an intermediate estimate in their explicit proof, we obtain shifts of $\frac1{18}dV^{-2/d}$ for $d\ge10^8$ and $\frac19dV^{-2/d}$ for $d\ge2\cdot10^8$.
 \end{abstract}
 \maketitle
 
@@ -73,9 +73,7 @@ This includes the Riesz means of every order $\sigma\ge0$ and the traces of $\ee
 Each set $\{F>q\}$, $q\ge0$, is empty or an interval with left endpoint zero. By (a) the inequality holds for its indicator function, with a left limit if the interval is open. Integrate over $q$.
 \end{proof}
 
-For the ball alone we can go further. Section~\ref{ballsec} shows that the difference between the heat and counting coefficients is asymptotic to $(\kappa/\sqrt{x_*})d^{-4/5}$. The corresponding difference for the first Riesz mean is asymptotic to $\kappa/(6d)$.
-
-Section~\ref{improveball} shows that in sufficiently large dimension the best counting coefficient on the ball is strictly larger than $s_d$. The key is to lower all the eigenvalues at a jump of the counting function together, without changing the volume. Section~\ref{radial} bounds the effect of removing a concentric ball. For every order $\sigma\ge0$, allowing arbitrary disjoint unions of balls and spherical shells lowers the optimal shift in energy by at most $\exp(-c d^{3/5})$.
+The ball gives an upper bound on the best shift. The companion paper \cite[Theorems~1.3 and 10.1]{R} computes the gap between its counting and heat coefficients and shows that a smooth connected perturbation strictly lowers the counting coefficient for all sufficiently large $d$. Those results are independent of the counting estimate used here.
 
 For $d\ge10^8$ He, Tang and Wang announce the explicit bound
 \begin{equation}\label{explicitinput}
@@ -308,485 +306,24 @@ The function $T$ is nonincreasing. Indeed $T(t)$ integrates over $x_0\in B$ the 
 
 The supplementary Lean file \texttt{ExplicitHeat.lean} uses the project cited above. Its statement \texttt{StrictPolya.longerTime} is the conclusion of Lemma~\ref{keep} with the two times written out. The deduction of the eigenvalue shifts from the counts is by hand, with numerical bounds verified in ball arithmetic by \texttt{check\_shifted\_split.py}. The larger shift $d/9$ uses the higher threshold $2\cdot10^8$.
 
-\section{The count and fractional means on a ball}\label{ballsec}
-
-For the unit-volume ball $B$, put $R_\sigma(z)=\sum_j(z-\lambda_j)_+^\sigma$, taking $x_+^0=\mathbf1_{\{x\ge0\}}$, so $R_0=N$. Let $b^B_{d,\sigma}$ be the largest coefficient such that
-\[
- R_\sigma(z)\le L_\sigma(z-db^B_{d,\sigma})_+^{p+\sigma},\qquad
- L_\sigma=\frac{\Gamma(1+\sigma)}{(4\pi)^p\Gamma(1+p+\sigma)}
-\]
-at every energy on this ball. Let $c_d$ be the heat coefficient in \eqref{cd}. We obtain a more precise result for the ball without \eqref{input}.
-
-\begin{theorem}\label{ballgap}
-For the ball the optimal counting shift satisfies
-\begin{equation}\label{countgap}
- c_d-b^B_{d,0}\sim\frac{\kappa}{\sqrt{x_*}}d^{-4/5}.
-\end{equation}
-More generally, uniformly for $0\le\sigma\le1$,
-\begin{equation}\label{fractionalgap}
- d^{(4+\sigma)/5}(c_d-b^B_{d,\sigma})
- =\kappa\,2^{1+\sigma}x_*^{(\sigma-1)/2}A_\sigma+o(1),
-\end{equation}
-where $A_0=1/2$ and, using principal powers,
-\[
- A_\sigma=\max_{0\le\theta\le1}\sum_{k\in\mathbb Z\setminus\{0\}}
- \frac{\exp(2\pi i k\theta)}{(2\pi i k)^{1+\sigma}}\qquad(0<\sigma\le1).
-\]
-Equivalently $A_\sigma=\sup_{0<\theta\le1}\zeta(-\sigma,\theta)/\Gamma(1+\sigma)$ for all $0\le\sigma\le1$, where $\zeta(s,\theta)$ is the Hurwitz zeta function.
-In particular $A_1=1/24$ and $d(c_d-b^B_{d,1})\to\pi\ee/6$.
-\end{theorem}
-
-Since $s_d\le b^B_{d,0}$, we obtain $\liminf_{d\to\infty}d^{4/5}(c_d-s_d)\ge\kappa/\sqrt{x_*}$. The change in power in \eqref{fractionalgap} comes from the error of summation on the angular mesh.
-
-Guo, Miao, Wang and Zhan \cite[Theorem~1.8]{GMWZ} improve P\'olya's bound on balls in every dimension $d\ge3$. If $B$ has radius $R$, their gain relative to $W(z)$ is $O(d^{5/2}2^{-d}/(R\sqrt z))$. Indeed put $\mu=R\sqrt z$. Both binomial coefficients in their remainder vanish for $\mu<d-2$. Otherwise each is at most $((\mu+1)/2)^{d-2}/(d-2)!$ by the arithmetic--geometric mean inequality on the numerator factors. Since $(1+1/\mu)^{d-2}\le\ee$, dividing the remainder by $W(z)=(\mu/2)^d/\Gamma(1+p)^2$ gives the stated bound by Stirling's formula. Section~\ref{fixedball} gives an explicit improvement for $R\sqrt z\ge(40(d-1))^3$. For fixed $d$ and $z\to\infty$ their gain exceeds the gain from a shift, which is of order $1/z$. For large $d$ it is exponentially small. He, Tang and Wang \cite[Theorem~1.1]{HTWh} announce the bound without a shift for orders at least $1/2$ on bounded domains. We know of no earlier estimate of the best shift on balls for orders below one.
-
-We first exclude very high energies. For this we use the Bessel zero estimate in the proof of P\'olya's conjecture for balls by Filonov, Levitin, Polterovich and Sher \cite{FLPS}.
-
-\begin{lemma}\label{veryhigh}
-If $d\to\infty$ and $\tau=\kappa d^2/(2z)\to0$, then on $B$
-\[
- \frac{N(z)}{W(z)}\le1-\big(\sqrt{\pi/2}+o(1)\big)\sqrt\tau .
-\]
-\end{lemma}
-\begin{proof}
-Write $R$ for the radius, $L=R\sqrt z$ and
-\[
- G(s)=\frac{\sqrt{L^2-s^2}-s\arccos(s/L)}{\pi},\qquad 0\le s\le L.
-\]
-We have $L\sim d^{3/2}/(2\sqrt\tau)$. In angular degree $\ell$ put $\nu=\ell+(d-2)/2$. By \cite[Proposition~3.1, (3.2)]{FLPS} the number of radial levels is bounded by $F(\nu)=\lfloor G(\nu)+1/4\rfloor$ for $\nu\le L$, and vanishes beyond. The multiplicity satisfies
-\[
- M_{d,\ell}=\frac{2\nu}{(d-2)!}\prod_{i=1}^{d-3}(\ell+i)
- \le\frac{2\nu^{d-2}}{(d-2)!}
-\]
-by arithmetic and geometric means.
-
-Let $s_j$ solve $G(s_j)=j-1/4$ for positive integers $j$ for which a solution exists. Summing first over $\nu\le s_j$ and bounding the increasing power by its integral plus its last term gives
-\begin{equation}\label{sumcount}
- N(z)\le\frac{2}{(d-2)!}\left(\int_0^L s^{d-2}F(s)\,ds+\sum_j s_j^{d-2}\right).
-\end{equation}
-Since $G(s)=\pi^{-1}\int_s^L\arccos(v/L)\,dv\le C_0L(1-s/L)^{3/2}$, the error sum divided by $L^{d-2}$ is at most
-\[
- \sum_{j\ge1}\exp(-c d(j/L)^{2/3})=O(Ld^{-3/2})
-\]
-by integral comparison. Thus the error inside parentheses is $o(L^{d-1}/(d-1))$.
-
-Under the probability measure $(d-1)s^{d-2}\,ds/L^{d-1}$, the mean of $F-G$ tends to $-1/4$. Indeed $w=(d-1)(1-s/L)$ has density $(1-w/(d-1))^{d-2}$ on $[0,d-1]$, tending to $\ee^{-w}$ with an integrable majorant. On every fixed $[a,b]\subset(0,\infty)$ the phase $G(s(w))$ has increasing derivative
-\[
- \frac{L}{\pi(d-1)}\arccos(1-w/(d-1))\ge c_a Ld^{-3/2}\to\infty .
-\]
-The periodic function $v\mapsto\lfloor v+1/4\rfloor-v+1/4$ has mean zero and a bounded primitive. Integration by parts against the density divided by the phase derivative, a decreasing function, gives an integral tending to zero there. Then let $a\downarrow0$, $b\uparrow\infty$.
-
-Two integrations by parts and the beta integral give
-\[
- \frac{2}{(d-2)!}\int_0^L s^{d-2}G(s)\,ds
- =\frac{2}{\pi d!}\int_0^L\frac{s^d\,ds}{\sqrt{L^2-s^2}}
- =\frac{L^d}{2^d\Gamma(p+1)^2}=W(z).
-\]
-The deficit in \eqref{sumcount} is therefore at least $(1/4+o(1))2L^{d-1}/(d-1)!$. Dividing by $W(z)$ and applying Stirling proves the claim.
-\end{proof}
-
-\begin{lemma}\label{cuthigh}
-Put $C=dc_d$. For a fixed sufficiently large $H$ and all sufficiently large $d$,
-\[
- N(z)\le W(z-C)\quad(z\ge Y=Hd^{7/5}),\qquad
- N(z)\le\tfrac12 W(z-C)\quad(2Y\le z\le3Y)
-\]
-on the ball.
-\end{lemma}
-\begin{proof}
-Take $H>\kappa/(2x_*)$. If $\tau\to0$, Lemma~\ref{veryhigh} applies since $1-(1-C/z)^p=O(\tau)$. For $\tau\to\tau_0\in(0,\infty)$ the ball limit at order zero in \cite[Theorem~1.4]{B} gives $N(z)/W(z-C)\to\Psi(\tau_0)<1$. For $\tau\to\infty$ with $\tau/d^{3/5}\to0$, Case~4 of the proof above gives a ratio tending to zero, since it uses only $c_d=\beta+O(d^{-2/5})$ in the shift. For $\tau/d^{3/5}\to x>0$ we have $x\le\kappa/(2H)<x_*$. Case~5 applies with $b=c_d$ by \eqref{cd}, again giving a zero limit. On $[2Y,3Y]$ only the last alternative occurs after passage to a subsequence. Neither Case~4 nor Case~5 uses \eqref{input}.
-\end{proof}
-
-\begin{lemma}\label{angular}
-Suppose $\kappa d^{2/5}t\to x\in(0,\infty)$. Give the eigenvalues of $B$ probability proportional to $\ee^{-t\lambda_j}$ and denote the random energy by $E$. Put $u\tanh u=\kappa t$, $\Delta=2u$ and $g_\sigma(s)=s_+^\sigma\ee^{-s}/\Gamma(1+\sigma)$. Uniformly for $0\le\sigma\le1$,
-\begin{equation}\label{localgap}
- \sqrt{\pi d}\sup_y\E g_\sigma(y-tE)
- =1+\Delta^{1+\sigma}\big(A_\sigma+o(1)\big).
-\end{equation}
-\end{lemma}
-\begin{proof}
-We need the mesh and the peak height in the proof of \cite[Theorem~6.1]{R}. We record the precise inputs since the weight at order zero has a jump. Write $R$ for the radius of $B$, $b=t/R^2$, $v=u/b$, $\nu=\ell+(d-2)/2$ in degree $\ell$ and $X=\sqrt b(\nu-v)$. We have $u\asymp d^{-1/5}$ and $b\sim2u^2/d$. By \cite[Section~6, (6.5)--(6.6)]{R}, the probability outside the first radial level and $|X|\le\log d$ is smaller than any fixed negative power of $d$. Within this range the spacing of consecutive values of $tE$ is $\Delta(1+O(d^{-1/2}\log d))$. The probability per degree is
-\begin{equation}\label{peak}
- \frac{\Delta}{\sqrt{\pi d}}\exp(-D_u(X-X_0)^2)(1+o(t)),
- \qquad D_u=1+\frac{\sinh(2u)}{2u},\quad X_0=O(d^{-3/10}).
-\end{equation}
-These facts concern the ball spectrum alone and are independent of the order of the Riesz mean.
-
-We claim the left side of \eqref{localgap} equals $\sup_\theta S_\sigma(\theta)+o(t)$, where
-\[
- S_\sigma(\theta)=\Delta\sum_{j\in\mathbb Z}g_\sigma((j+\theta)\Delta).
-\]
-The sums are uniformly bounded by bounded variation. Truncate $s=y-tE$ to $[0,5\log d]$, with negligible error in both expressions. Fit a lattice through one retained point. The accumulated displacement is at most $\eta=O(d^{-1/2}\log^2d)=o(t)$. Instead of a derivative estimate use
-\[
- g_\sigma(s)\le\ee^{h} g_\sigma(s+h)\qquad(h\ge0).
-\]
-For the upper bound discard the Gaussian in \eqref{peak} and translate the fitted lattice to the right by $\eta$. Each summand is bounded by $\ee^{2\eta}$ times the corresponding lattice summand. For the lower bound align the degree nearest $X_0$ with a prescribed lattice point in $[0,\Delta)$, then increase $y$ by $\eta$. Each lattice point in the truncation now has a corresponding actual argument between that point and $2\eta$ to its right. All these levels have $|X-X_0|=O((\log d)/\sqrt d)$. This proves the claim, including the closed endpoint at order zero.
-
-At order zero $\sup S_0=\Delta/(1-\ee^{-\Delta})=1+\Delta/2+O(\Delta^2)$. For $0<\sigma\le1$ the continuous periodization has absolutely summable Fourier coefficients $(1+2\pi i k/\Delta)^{-1-\sigma}$ by the gamma integral. For $k\ne0$ these differ from $\Delta^{1+\sigma}(2\pi i k)^{-1-\sigma}$ by $O(\Delta^{2+\sigma}/k^2)$ uniformly. This proves \eqref{localgap} since $t=O(\Delta^2)$. Taking $\Delta=1$ in the same Fourier coefficient estimate and using bounded variation shows that $A_\sigma$ is uniformly bounded. The series has mean zero and a nonzero first coefficient, so $A_\sigma>0$. At $\sigma=1$ the Fourier series in the theorem sums to $-(\theta^2-\theta+1/6)/2$ on $[0,1]$, giving $A_1=1/24$. For $0<\sigma\le1$ the formula with $\zeta(-\sigma,\theta)$ is Hurwitz's formula \href{https://dlmf.nist.gov/25.11.E9}{(DLMF, 25.11.9)}. At order zero $\zeta(0,\theta)=1/2-\theta$ has supremum $1/2=A_0$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{ballgap}]
-Write $C=dc_d$, $n=p+\sigma$. A shift $D$ in energy is admissible if and only if
-\begin{equation}\label{expcount}
- \frac{\ee^n\Gamma(n+1)}{n^n}\ee^{Dt}T(t)\E g_\sigma(tz-tE)\le1
- \qquad(z\in\R,\ t>0),
-\end{equation}
-where the law is that of Lemma~\ref{angular}. Indeed the left side is $R_\sigma(z)$ divided by $L_\sigma(n/(\ee t))^n\ee^{t(z-D)}$. The infimum of the denominator is $L_\sigma(z-D)_+^n$, attained at $t=n/(z-D)$ for $z>D$.
-
-Set $B_\sigma=\kappa\,2^{1+\sigma}x_*^{(\sigma-1)/2}A_\sigma$. Whenever $\kappa d^{2/5}t\to x_*$, Stirling and \eqref{localgap} give
-\begin{equation}\label{countcost}
- \frac1t\log\left(\frac{\ee^n\Gamma(n+1)}{n^n}\sup_y\E g_\sigma(y-tE)\right)
- =d^{(1-\sigma)/5}(B_\sigma+o(1)).
-\end{equation}
-Indeed the prefactor is $\sqrt{\pi d}(1+O(1/d))$ and $\Delta\sim2\sqrt{x_*}d^{-1/5}$. By \cite[Theorem~8.1]{H} this applies at a minimizing time of the heat bound, where $T(t)=\ee^{-Ct}$. Taking the supremum over $z$ in \eqref{expcount} gives $C-D\ge d^{(1-\sigma)/5}(B_\sigma+o(1))$ for any admissible $D$.
-
-Conversely test $D=C-d^{(1-\sigma)/5}(B_\sigma+\epsilon)$ for fixed $\epsilon>0$. Suppose along a sequence of dimensions and orders this fails at $z$. We must have $z=O(d^{7/5})$. In fact for order zero this is Lemma~\ref{cuthigh}. For positive orders and $z/Y\to\infty$ integrate the count against $(z-v)^{\sigma-1}$ for $0<v<z$, which gives the same comparison for the means by the beta integral. Below $Y$ the possible excess costs at most $O(L_0 Y^{p+1}z^{\sigma-1})$ since $N(v)\le N(Y)\le W(Y)$ there by Lemma~\ref{cuthigh}. On $[2Y,3Y]$ the deficit relative to shift $C$ is at least a constant times $L_0 Y(2Y-C)^p z^{\sigma-1}$, exponentially larger. These estimates are uniform down to $\sigma=0$ from above because the common factor $\sigma$ cancels and $v/z=o(1)$ on $[0,3Y]$.
-
-Now $z\ge\lambda_1>C$ by \cite[Theorem~8.1 and its proof]{H}. Take $t=n/(z-D)$ so the left side of \eqref{expcount} exceeds one. The scaled time $\kappa d^{2/5}t$ is bounded away from zero. A finite limit $x\ne x_*$ is impossible by the ball expansion in Case~5, since $\log T(t)+Ct$ then has a negative term of order $d^{1/5}$, whereas $g_\sigma$ is uniformly bounded and the prefactor costs $O(\log d)$ in the logarithm. For a limit of infinity the oscillator bound in \cite[Sections~2 and 8]{H} gives
-\[
- -\log T(t)\ge \kappa dt(1/6+c\min\{\kappa t,1\})
-\]
-with $c>0$, again excluding failure by \eqref{cd}. Thus the limit is $x_*$. Equation~\eqref{countcost} and $T(t)\le\ee^{-Ct}$ now contradict failure. Since $\epsilon$ is arbitrary this proves \eqref{fractionalgap} and hence \eqref{countgap}.
-\end{proof}
-
-\section{A strict improvement over the ball}\label{improveball}
-
-The ball gives an explicit upper bound on the optimal counting shift. That bound is never exact in sufficiently high dimension.
-
-\begin{theorem}\label{strictball}
-For all sufficiently large $d$ there are a smooth connected open set $\Omega$ of volume one and an index $j$ such that
-\[
- \lambda_j(\Omega)-P_j<d b^B_{d,0}.
-\]
-In particular $s_d<b^B_{d,0}$. The set can be taken arbitrarily close in measure to the unit-volume ball.
-\end{theorem}
-
-The strict inequality gives no uniform size for the improvement. In particular the possibility that $d^{4/5}(c_d-s_d)$ tends to $\kappa/\sqrt{x_*}$ remains open. The proof uses Theorem~\ref{ballgap} and does not require \eqref{input}.
-
-We first give a criterion in any dimension. In the plane Berger \cite{Ber} excluded the disk and unions of disks as minimizers of every Dirichlet eigenvalue from the fifth onwards. For angular degrees at least two we remove a small central ball. For the remaining high frequencies we deform the boundary by a spherical harmonic of degree three. For related work on multiple eigenvalues in perforated domains see Abatangelo, L\'ena and Musolino \cite{ALM}. The frequency restriction matters for degree one. At its first radial zero, Dai and Zhao \cite[Theorem~1.2]{DZlocal} obtain local minimality of $\lambda_{d+1}$ under smooth perturbations.
-
-\begin{lemma}\label{lowercluster}
-Let $U$ be the ball of radius one in dimension $d\ge2$. Let $k^2$ be a Dirichlet eigenvalue of angular degree $\ell$ on $U$ and $j=N_U(k^2)$ the last index of its multiplicity. If
-\[
- \ell\ge2\qquad\text{or}\qquad k^2>(d+2)(d+4),
-\]
-there are smooth connected open sets of volume $|U|$, arbitrarily close to $U$ in measure, with $\lambda_j<k^2$.
-\end{lemma}
-\begin{proof}
-Put $a=(d-2)/2$ and $\nu=a+\ell$. Then $J_\nu(k)=0$. The whole eigenspace $E$ at $k^2$ has this one angular degree, by Siegel's extension of Bourget's hypothesis \cite[Theorem~B]{CLP}, since $a$ is rational and nonnegative. Write
-\[
- q_G(f,g)=\int_G(\nabla f\cdot\nabla g-k^2fg),\qquad q_G(f)=q_G(f,f).
-\]
-There is a fixed space $F\subset C_c^\infty(U\setminus\{0\})$ of dimension $j-\dim E$ on which $q_U$ is negative definite. Approximate a basis of the lower eigenspaces in $H^1_0(U)$, cutting off also at zero. The energy of the cutoff tends to zero, using a linear transition from radius $r$ to $2r$ for $d>2$ and a logarithmic transition from $r^2$ to $r$ for $d=2$. All estimates in the proof are at fixed $d$ and $k$.
-
-\smallskip\noindent\emph{Degrees at least two.}
-Remove the closed ball of radius $\epsilon$ centered at zero, obtaining $G$. For $u\in E$ take $u_\epsilon=\chi u$, where $\chi$ rises from zero to one on $[\epsilon,2\epsilon]$ with $|\nabla\chi|\le2/\epsilon$. Because $u=O(|x|^\ell)$ at zero, integration by parts gives
-\[
- q_G(u_\epsilon)=\int_G u^2|\nabla\chi|^2
- \le C_0\epsilon^{d+2\ell-2}\|u\|_2^2 .
-\]
-Here and below the estimates are uniform on the unit sphere of $E$. For small $\epsilon$ we have $q_G(f,u_\epsilon)=0$ on $F$ since $\chi=1$ near its support. The $L^2$ norm on $F+\chi E$ is uniformly equivalent to the direct sum norm by convergence to $F+E$ in finite bases. The min--max principle yields
-\[
- \lambda_j(G)\le k^2+O(\epsilon^{d+2\ell-2}).
-\]
-Dilation back to volume $|U|$ multiplies this by $(1-\epsilon^d)^{2/d}$. The gain is of order $\epsilon^d$ and strictly dominates the error.
-
-\smallskip\noindent\emph{Degrees zero and one.}
-Let $h$ be a nonzero real spherical harmonic of degree three. Use the radial graph
-\[
- G_\epsilon=\{r\omega:0\le r<\rho_\epsilon(\omega)\},\qquad
- \rho_\epsilon=(1+d\epsilon h)^{1/d}
- =1+\epsilon h-\tfrac{d-1}{2}\epsilon^2h^2+O(\epsilon^3).
-\]
-The volume is exactly $|U|$ since $h$ has mean zero. For $u\in E$ put $D=\partial_r u|_{r=1}$. The product $hD$ has degree three if $\ell=0$, and has only degrees two and four if $\ell=1$. Indeed the product of a harmonic cubic and a linear function has harmonic Laplacian. Denote these components by $P_m(hD)$. Define
-\[
- f_m(r)=r^{-a}\frac{J_{a+m}(kr)}{J_{a+m}(k)},\qquad
- v=-\sum_m f_m(r)P_m(hD),\qquad \psi=u+\epsilon v .
-\]
-Both $u$ and $v$ extend as regular solutions of $(-\Delta-k^2)w=0$ across the sphere. Since $u_{rr}(1)=-(d-1)D$, Taylor expansion gives
-\[
- -\epsilon^{-2}\psi(\rho_\epsilon,\omega)
- =(d-1)h^2D-h\partial_r v(1,\omega)+O(\epsilon).
-\]
-Extend the left side into $G_\epsilon$ as $w_\epsilon$ by multiplying it by a fixed smooth radial cutoff equal to one near the sphere and supported in a thin annulus disjoint from the supports of $F$. This extension has uniformly bounded $C^1$ norm for $\|u\|_2=1$ by the smooth Taylor expansion. Then $u_\epsilon=\psi+\epsilon^2w_\epsilon$ vanishes on the moving boundary. Green's identity gives
-\begin{align*}
- q_{G_\epsilon}(u_\epsilon)
- &=\epsilon^2\int_{\partial G_\epsilon}w_\epsilon\partial_n\psi
-     +\epsilon^4 q_{G_\epsilon}(w_\epsilon)\\
- &=\epsilon^2\sum_m\big(d-1+f_m'(1)\big)
-       \|P_m(hD)\|_{L^2(\partial U)}^2+O(\epsilon^3).
-\end{align*}
-Here $q_{G_\epsilon}(\psi,u_\epsilon)=0$, which accounts for the single boundary term.
-
-For $m=\ell+1$, the Bessel recurrences give $d-1+f_m'(1)=-\ell$, and this term occurs only when $\ell=1$. For $m=\ell+3$ they give
-\[
- d-1+f_m'(1)=-\ell-2+
- \frac{2(\nu+1)}{4(\nu+1)(\nu+2)/k^2-1}.
-\]
-Indeed $J_{\nu+2}(k)=2(\nu+1)J_{\nu+1}(k)/k$ and
-$J_{\nu+3}(k)=(4(\nu+1)(\nu+2)/k^2-1)J_{\nu+1}(k)$.
-Since $4(\nu+1)(\nu+2)\le(d+2)(d+4)<k^2$, all occurring coefficients are strictly negative. The map $u\mapsto hD$ is injective by simplicity of the radial zero and analyticity on the sphere. Hence $q_{G_\epsilon}(u_\epsilon)\le-c\epsilon^2\|u\|_2^2$ for some $c>0$.
-
-Finally $q_{G_\epsilon}(f,u_\epsilon)=0$ for $f\in F$, since $f$ is supported away from the moving boundary and the correction $w_\epsilon$, and $\psi$ solves the equation. Thus $q_{G_\epsilon}$ is negative definite on a space of dimension $j$. The min--max principle proves the claim.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{strictball}]
-For the unit-volume ball $B$ of radius $R$, write $C=dc_d$ and $D=db^B_{d,0}$. By \eqref{countgap}, $D<C$ for all large $d$. The infimum of $\lambda_i(B)-P_i$ is $D$ and is attained. Indeed Lemma~\ref{cuthigh} bounds every term with $\lambda_i(B)\ge Hd^{7/5}$ below by $C$, leaving only finitely many others. A minimizing index $j$ is the last in its multiplicity since $P_i$ increases strictly. At $z=\lambda_j(B)$ we have $N(z)=W(z-D)$.
-
-In fact every such minimizing jump satisfies
-\[
- z\sim\frac{\kappa}{2x_*}d^{7/5}.
-\]
-Indeed at $t=p/(z-D)$ the left side of \eqref{expcount} equals one for $\sigma=0$. Since $g_0\le1$ and the prefactor is of order $\sqrt d$, we have $\log T(t)+Ct\ge-O(\log d)$. Now $x=\kappa d^{2/5}t$ is bounded away from zero by the upper bound on $z$. As in the proof of Theorem~\ref{ballgap}, the oscillator bound excludes $x\to\infty$ and the expansion in Case~5 excludes every finite limit other than $x_*$. This proves the assertion since $D=O(d)$. Hence $R^2z\sim d^{12/5}/(4x_*)$ by $R^2\sim d/(2\kappa)$. Apply Lemma~\ref{lowercluster} with $k^2=R^2z$ and rescale. The resulting $\Omega$ satisfies $\lambda_j(\Omega)<\lambda_j(B)=P_j+D$.
-\end{proof}
-
-The same $\Omega$ beats the ball for all sufficiently small positive Riesz orders, with the range depending on $d$ and $\Omega$. Indeed choose $z$ with $\max(D,\lambda_j(\Omega))<z<P_j+D$, where $D=db^B_{d,0}$. As $\sigma\downarrow0$,
-\[
- R_\sigma^\Omega(z)\ge j(z-\lambda_j(\Omega))^\sigma\to j,\qquad
- L_\sigma(z-D)^{p+\sigma}\to W(z-D)<j .
-\]
-The shift $D$ remains valid on the ball by integration of its count.
-
-\begin{corollary}
-For each fixed $d\ge2$ and all sufficiently large $j$, no disjoint union of balls, including a single ball, minimizes $\lambda_j$ among open sets of volume one.
-\end{corollary}
-\begin{proof}
-Let $z$ be the $j$th eigenvalue of such a union. Only finitely many balls contribute to $N(z)$, since their radii are at least $\sqrt{\lambda_1(U)/z}$. Suppose one contributing ball has radius $r$ with $r^2z>(d+2)(d+4)$. If $z$ is an eigenvalue on it, apply Lemma~\ref{lowercluster} after scaling. In either case all levels counted on this component are now strictly below $z$. If there are other contributing components, shrink this one slightly, retaining the strict inequalities, and distribute the saved volume among the others by dilation. Translate the components apart, discard unused balls and dilate to volume one if necessary. This lowers $\lambda_j$.
-
-Otherwise all contributing balls have $r^2z\le(d+2)(d+4)$. On $U$ there are only finitely many jumps in this range. By strict P\'olya on balls \cite[Theorem~1.2]{FLPS}, the maximum of $N_U/W_U$ at these jumps is some $\eta_d<1$. The ratio decreases between jumps. Scaling and summing gives $j\le\eta_d W(z)$, so $z\ge\eta_d^{-2/d}P_j$. By Weyl's law the unit cube does better for all sufficiently large $j$.
-\end{proof}
-
-\section{How much can a concentric hole save?}\label{radial}
-
-Write $b^{\rm rad}_{d,\sigma}$ for the best coefficient in the inequality of Section~\ref{ballsec} on unit-volume radial open sets, allowing every $\sigma\ge0$. Their components are balls or concentric shells, up to a possible puncture at the origin, which does not change the spectrum for $d\ge2$.
-
-\begin{theorem}\label{radtheorem}
-There is an absolute $c>0$ such that for all sufficiently large $d$, uniformly for $0\le\sigma<\infty$,
-\[
- 0\le d\big(b^B_{d,\sigma}-b^{\rm rad}_{d,\sigma}\big)
- \le \exp(-c d^{3/5}).
-\]
-The same bound holds if we allow arbitrary disjoint unions of balls and spherical shells.
-\end{theorem}
-
-In particular \eqref{fractionalgap} holds unchanged for this class. Theorem~\ref{radtheorem} strengthens the comparison for orders at least one in \cite[Theorem~1.3]{R}. It gives no estimate of this precision for general domains. The proof does not use \eqref{input}.
-
-Let $R$ be the radius of the unit-volume ball $B$. Write the shell $S$ of volume one as
-\[
- rR'<|x|<R',\qquad h=1-r,\quad \delta=1-r^d,\quad R'=R\delta^{-1/d}.
-\]
-In degree $\ell$, put $\nu=\ell+(d-2)/2$ and $A=\nu^2-1/4$. Write $\mu_j(h)$ for the Dirichlet eigenvalues of $-\partial_s^2+A/s^2$ on $(1-h,1)$. The corresponding energies on $S$ and $B$ are $\delta^{2/d}\mu_j(h)/R^2$ and $\mu_j(1)/R^2$ respectively, with the same multiplicities.
-
-\begin{lemma}\label{radlow}
-Fix $H>0$. For all sufficiently large $d$, each shell energy at most $Hd^{7/5}$ exceeds or equals its corresponding ball energy minus $\exp(-c_H d^{3/5})$, with $c_H>0$. If $h\le a_H d^{-2/5}$ for a sufficiently small fixed $a_H>0$, it strictly exceeds the ball energy.
-\end{lemma}
-\begin{proof}
-When $h>a_Hd^{-2/5}$ the missing fraction $r^d$ is at most $\exp(-a_Hd^{3/5})$. The assertion follows from $\mu_j(h)\ge\mu_j(1)$, since the dilation costs at most $Hd^{7/5}(\delta^{-2/d}-1)$ in energy.
-
-Now let $h\le a_Hd^{-2/5}$. If $\delta<1/d$, then $h\le2\delta/d$ and $\delta^{2/d}\mu_1(h)\ge\delta^{2/d}\pi^2/h^2\gg d^{12/5}$ with ratio tending to infinity. Thus we can assume $\delta\ge1/d$ and write $K^2=\mu_j(h)\le C_H d^{12/5}$. For $h\le4(\log d)/d$ use
-\[
- K^2\ge A+\pi^2j^2/h^2,\qquad
- \mu_j(1)\le\mu_j(2h)\le A/(1-2h)^2+\pi^2j^2/(4h^2).
-\]
-The difference of the kinetic terms dominates both $O(Ah)$ and the dilation cost $O(K^2(\log d)/d)$.
-
-For $4(\log d)/d<h\le a_Hd^{-2/5}$ we estimate the gain on widening the interval to twice its length. For $h\le b\le2h$ take a real normalized eigenfunction $w$ for $\mu=\mu_j(b)$. The eigenvalues are simple and depend smoothly on the endpoint by the ordinary differential equation. Differentiating the equation and integrating by parts gives
-\[
- -\mu_j'(b)=w'(1-b)^2 .
-\]
-Indeed $\partial_b w(1-b)=w'(1-b)$ and $\partial_b w(1)=0$. Put $M^2=16K^2h$ and
-\[
- Q=w'^2+(\mu-A/s^2+M^2)w^2 .
-\]
-Since $\mu\ge A$, $A\le K^2$ and $(1-2h)^{-2}-1\le8h$, we have $Q\ge w'^2+M^2w^2/2$. Thus
-\[
- Q'=2M^2ww'+2As^{-3}w^2\le C_0(M+1/h)Q
-\]
-with an absolute constant. Integrate from $1-b$ and use $\int Q\ge M^2/2$. This gives $w'(1-b)^2\ge c_1K^2\exp(-C_1Kh^{3/2})$ and hence
-\[
- K^2-\mu_j(1)\ge K^2-\mu_j(2h)
- \ge c_1 K^2 h\exp(-C_1Kh^{3/2}).
-\]
-Choose $a_H$ so small that $C_1K\sqrt h\le d/2$. This gain exceeds $K^2(1-\delta^{2/d})=O(K^2\ee^{-dh}/d)$ since $dh\to\infty$.
-\end{proof}
-
-\smallskip\noindent\emph{The exponent for one radial level.}
-The power $3/5$ in Lemma~\ref{radlow} cannot be increased. Take $\nu\sim d^{6/5}/(2\sqrt{x_*})$ and $h=B_0d^{-2/5}$ for a large fixed $B_0$. The first radial level on the unit-radius ball has $\mu_1(1)=A+O(A^{2/3})$ by testing on an outer interval of length $A^{-1/3}$. Thus its unit-volume energy is asymptotic to $\kappa d^{7/5}/(2x_*)$, the scale of the minimizing jump in Theorem~\ref{strictball}.
-
-Let $w$ be the positive normalized radial solution after conjugation. On $0<s\le1-h/2$,
-\[
- w''=(A/s^2-\mu_1(1))w\ge(Ah/2)w.
-\]
-Here $w$ is increasing by convexity and $w(0)=0$. Comparing with a hyperbolic cosine from $1-3h/4$ to $1-h/2$, and using $\|w\|_\infty\le\|w'\|_2\le\sqrt{\mu_1(1)}$, gives
-\[
- w(1-3h/4)\le 2\sqrt{\mu_1(1)}\exp(-c_2\sqrt A\,h^{3/2}).
-\]
-Cut $w$ off linearly from zero to one on $[1-h,1-3h/4]$. As in Lemma~\ref{lowercluster}, the relative cost in the Rayleigh quotient is $O(h^{-2}\exp(-2c_2\sqrt A\,h^{3/2}))$. The relative gain on dilation is at least $2r^d/d=(2/d)\exp(-(B_0+o(1))d^{3/5})$. Since $\sqrt A\,h^{3/2}\sim B_0^{3/2}d^{3/5}/(2\sqrt{x_*})$, the gain dominates for $B_0$ large. This gives a decrease of at least $\exp(-2B_0d^{3/5})$ in unit-volume energy. Sharpness for this one level leaves open sharpness for the entire count.
-
-\begin{lemma}\label{radhigh}
-Lemma~\ref{cuthigh} holds uniformly for the shells $S$.
-\end{lemma}
-\begin{proof}
-As in that lemma, for $\tau\to\infty$ use Cases~4 and 5, which apply by the heat trace comparison with the ball. They give the extra factor $1/2$ on $[2Y,3Y]$. Let $\tau$ stay bounded and pass to subsequences. Write
-\[
- L=R'\sqrt z,\qquad Q=L/d^{3/2}\sim\delta^{-1/d}/(2\sqrt\tau),
- \qquad q=dh,\qquad
- \frac{2L^{d-1}}{(d-1)!\,W(z)}\sim\frac{\sqrt{2\pi}}{\delta Q}.
-\]
-The last relation follows by Stirling's formula since $W(z)=\delta(L/2)^d/\Gamma(p+1)^2$.
-
-\smallskip\noindent\emph{When $q\to0$ and $qQ\to u<\infty$.}
-Here $\delta\sim q$. The radial bound $\mu_j(h)\ge A+\pi^2j^2/h^2$ restricts $\nu$ to
-$[0,v_j]$ with $v_j=(L^2+1/4-\pi^2j^2/h^2)_+^{1/2}$. As in \eqref{sumcount} we get
-\[
- N_S(z)\le\frac2{(d-2)!}\sum_{j\ge1}
- \left(\frac{v_j^{d-1}}{d-1}+v_j^{d-2}\right).
-\]
-For $m=d-1,d-2$, $(v_j/L)^m\le\exp(-(1-o(1))\pi^2j^2/(2(qQ)^2))$, uniformly in $j$. Thus for $u>0$,
-\[
- \limsup\frac{N_S(z)}{W(z)}
- \le\frac{\sqrt{2\pi}}{u}\sum_{j\ge1}\exp(-\pi^2j^2/(2u^2))<1
-\]
-by comparison with the integral from zero. For $u=0$ the ratio tends to zero. If $u>0$ then $\tau\to0$, since $q\delta^{-1/d}\to0$. This proves the desired bound in both cases.
-
-\smallskip\noindent\emph{When $\tau\to\tau_0>0$ and $q$ is bounded away from zero.}
-Here $\delta$ is bounded away from zero. By Dirichlet bracketing, $N_S$ is at most the count for the outer ball minus that for the inner ball. For a ball of volume $V$ the scaled parameter is $\tau V^{-2/d}$. If $r^d$ stays bounded away from zero, both parameters tend to $\tau_0$ and subtracting the two ball limits in \cite[Theorem~1.4]{B} gives
-\[
- \limsup N_S(z)/W(z)\le\ee^{-\tau_0/6}\Psi(\tau_0)<\ee^{-\tau_0/6}.
-\]
-If $r^d\to0$, the outer ball alone suffices. These cases exhaust positive limits of $\tau$.
-
-\smallskip\noindent\emph{When $\tau\to0$ and $qQ\to\infty$.}
-Li \cite{Li} proves the unshifted P\'olya inequality for shells. We use only the radial phase bound in \cite[Lemma~2.2 and Proposition~2.3]{Li}. With $G_L$ denoting $G$ from Lemma~\ref{veryhigh}, extended by zero above $L$, the radial count is at most
-\[
- F(\nu)=\lfloor J(\nu)+1/4\rfloor,\qquad J(s)=G_L(s)-G_{rL}(s).
-\]
-Here is a verification of the phase bound. Let $\theta(x)=\arg(J_\nu(x)+iY_\nu(x))$ be continuous from $\theta(0+)=-\pi/2$. Sturm oscillation counts the integer multiples of $\pi$ in $(0,\theta(L)-\theta(rL)]$, since the solution vanishing at $r$ is proportional to the Bessel modulus times $\sqrt s\sin(\theta(Ls)-\theta(rL))$. By the Wronskian, $\theta'=2/(\pi x(J_\nu^2+Y_\nu^2))$. For $x>\nu$, \href{https://dlmf.nist.gov/10.9.E30}{Nicholson's integral} gives
-\[
- J_\nu(x)^2+Y_\nu(x)^2
- <\frac8{\pi^2}\int_0^\infty K_0(2xt)\cosh(2\nu t)\,dt
- =\frac2{\pi\sqrt{x^2-\nu^2}} .
-\]
-Indeed replace $\sinh t$ by $t$ in the argument of the decreasing kernel, insert \href{https://dlmf.nist.gov/10.32.E9}{$K_0(y)=\int_0^\infty\ee^{-y\cosh v}\,dv$}, integrate in $t$ and set $u=\sinh v$. Thus $G_x(\nu)-\theta(x)/\pi$ decreases, also for $x\le\nu$, from $1/2$ to $1/4$ by the \href{https://dlmf.nist.gov/10.18.E18}{large argument phase expansion}. Taking differences proves the bound.
-
-The function $J$ decreases. The proof of \eqref{sumcount} therefore applies, and the error sum is bounded by the one for the outer ball since $J\le G_L$. The integral with $J$ in place of $F$ gives exactly $W(z)$ by subtraction.
-
-Again let $w=(d-1)(1-s/L)$. On each fixed interval $0<a\le w\le b$, the derivative of $J$ in $w$ is
-\[
- \frac{L}{\pi(d-1)}
- \left(\arccos(s/L)-\arccos\big(\min(1,s/(rL))\big)\right).
-\]
-It is monotone on each side of $s=rL$ and is bounded below by $c_{a,b}Q\min(1,q)\to\infty$. Indeed for $s<rL$ the difference is the integral of $(1-v^2)^{-1/2}$ over an interval of length at least $h/2$ starting at $1-O(1/d)$. For $s\ge rL$ the first angle alone is at least $c_a/\sqrt d$. Integration by parts on the two pieces as in Lemma~\ref{veryhigh} gives the same mean $-1/4$ for $F-J$. Thus
-\[
- \frac{N_S(z)}{W(z)}
- \le 1-\frac{\sqrt{2\pi}}{\delta Q}(1/4+o(1)).
-\]
-Since $1/(\delta Q)\ge(2+o(1))\sqrt\tau$, this suffices.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{radtheorem}]
-Put $C=dc_d$, $D_B=db^B_{d,\sigma}$. Integration of the count against the Riesz weight, then of the Riesz mean against an exponential, gives $db^B_{d,0}\le D_B\le C$. In particular $D_B>0$ for large $d$. Test $D=D_B-2\epsilon$ with $\epsilon=\exp(-c_0 d^{3/5})$, where $c_0$ will be fixed below.
-
-Suppose the bound fails on a shell at energy $z$ along a sequence of dimensions and orders. Let $n=p+\sigma$ and $t=n/(z-D)$, which is positive since $\lambda_1(S)\ge C$ by the heat bound. We claim
-\[
- \kappa d^{2/5}t\longrightarrow x_* .
-\]
-Indeed \eqref{expcount} holds with the shell heat trace $T_S$ and its own probability law. The prefactor times $\sup g_\sigma$ is $O(\sqrt d)$ even for unbounded orders, by Stirling's formula and $\sup g_\sigma=O((1+\sigma)^{-1/2})$. As $T_S\le T$ and $D\le C$, the argument in the proof of Theorem~\ref{strictball} excludes all limits other than zero and $x_*$.
-
-If the limit is zero, take $Y$ from Lemma~\ref{radhigh}. Then $z/(nd^{2/5})\to\infty$, $Y/z=o(1)$ and $\sigma Y/z=o(d)$. The lemma settles $\sigma=0$. For $\sigma>0$ integrate the count against $(z-v)^{\sigma-1}$ on $(0,z)$ as in the proof of Theorem~\ref{ballgap}. On $[0,3Y]$ the weight is $z^{\sigma-1}\exp(o(d))$ uniformly. The possible excess over $W(v-C)$ below $Y$ is at most $W(Y)$ pointwise, whereas on $[2Y,3Y]$ the deficit is at least $W(2Y-C)/2$. Their ratio is exponentially small in $d$, excluding failure even for shift $C$. This proves the claim.
-
-Choose a fixed $H$ large enough that $tHd^{7/5}/2\ge d$ eventually, and take $0<c_0<c_H$ from Lemma~\ref{radlow}. Divide the mean by $L_\sigma(z-D)^n$. For shell energies $E>Hd^{7/5}$ the contribution to this ratio is at most
-\[
- O(\sqrt d)\,\ee^{Dt-tHd^{7/5}/2}\,2^p T_S(t/2)
- \le \exp(-d/2)
-\]
-for large $d$, by splitting $\ee^{-tE}$ in \eqref{expcount} into two equal factors. For the remaining energies Lemma~\ref{radlow} bounds the mean by the ball mean at $z+\epsilon$. Thus their contribution is at most
-\[
- \left(\frac{(z+\epsilon-D_B)_+}{z-D}\right)^n
- \le \ee^{-t\epsilon}.
-\]
-The two bounds sum to less than one, a contradiction. This proves the result for one shell after decreasing the exponent constant. For a union of volume one, a component of volume $v$ has energy shift at least $v^{-2/d}D\ge D$ by scaling. Sum the bounds with weights $v$.
-\end{proof}
-
-\section{An explicit second term on balls in fixed dimension}\label{fixedball}
-The order of the remainder in the next estimate is classical and stronger asymptotic results are known, see \cite[p.~9]{FLPS}. We give the constants to make the comparison with \cite{GMWZ} effective.
-
-\begin{proposition}\label{explicitball}
-For any ball of radius $R$, any $d\ge2$ and $L=R\sqrt z\ge8$,
-\[
- N(z)\le W(z)-\frac{2L^{d-1}}{(d-1)!}
- \left(\frac14-\frac{5(d-1)}{L^{1/3}}\right).
-\]
-In particular this improves the explicit upper bounds of \cite[Theorems~1.7 and 1.8]{GMWZ} for $L\ge(40(d-1))^3$.
-\end{proposition}
-\begin{proof}
-Write $m=d-2$. Use $G,F$ from Lemma~\ref{veryhigh}. Sum on the nonnegative integers when $m$ is even and the positive half-integers when $m$ is odd, up to $L$, with half weight at zero. Denote this sum by $\sum'$. The multiplicity bound there gives
-\[
- N(z)\le \frac2{m!}\sum' s^m F(s).
-\]
-Here $0^0=1$ accounts for the simple radial modes of the disk, and adding any missing low orders only increases the bound.
-
-First, on any interval of the lattice, with or without the half weight, and for integers $n\ge1$,
-\[
- \left|\sum \exp(2\pi i nG(s))\right|\le7\sqrt{nL}.
-\]
-For $n>L$ use the number of terms. Otherwise put $\delta=\sqrt{n/L}/4$. The derivative $nG'$ increases from $-n/2$ to zero with slope at least $n/(\pi L)$. Where it is within $\delta$ of an integer there are at most $n$ intervals, each containing at most $1+2\pi L\delta/n$ points. There are at most $n$ intervening or end intervals. On each of these the sum is at most $1/\delta$ in modulus. Indeed successive phase increments in turns lie, after subtracting the same integer, in $[\delta,1-\delta]$ and increase. For consecutive terms $u_j$ write $u_j=(u_j-u_{j+1})/(1-\exp(2\pi i t_j))$ with increment $t_j$. Telescoping through the penultimate term and including the last costs at most $\csc(\pi\delta)+\cot(\pi\delta)\le1/\delta$, since the reciprocal has real part $1/2$ and monotone imaginary part. A single term satisfies the bound too. Adding the estimates proves the claim, and a half endpoint follows by averaging.
-
-Let $\psi(v)=1/2-\{v\}$. Its average over $[v,v+\epsilon]$ plus $\epsilon/2$ majorizes it, including at jumps. The average has mean zero over a period and Fourier coefficients bounded for $n\ne0$ by
-\[
- \frac1{2\pi|n|}\min\left(1,\frac1{\pi|n|\epsilon}\right).
-\]
-By partial summation the exponential sum with weights $s^m$ costs at most $7L^m\sqrt{nL}$. The sum over $n\ge1$ of $n^{-1/2}\min(1,1/(\pi n\epsilon))$ is at most $4/\sqrt{\pi\epsilon}$ by integration. Taking $\epsilon=2L^{-1/3}$ therefore gives
-\[
- \sum' s^m\psi(G(s)+1/4)
- \le L^{m+2/3}\left(1+L^{-1}+\frac{28}{\pi\sqrt{2\pi}}\right).
-\]
-
-Finally $\sum' s^m$ differs from $L^{m+1}/(m+1)$ by at most $L^m$. For $f(s)=s^mG(s)$ extended by zero above $L$, Euler--Maclaurin on the integer or midpoint grid gives
-\[
- \left|\sum' f-\int_0^L f(s)\,ds\right|
- \le\frac{|f'(0)|+\int_0^L|f''|}{12}\le L^m/4 .
-\]
-Indeed $f(L)=f'(L)=0$, $|f'(0)|\le L^m$, and the three terms of $f''$ have integrals in absolute value at most $L^m/2,L^m,L^m/2$ respectively, by $G\le(L-s)/2$, $|G'|\le1/2$ and $\int G''=1/2$. The integral gives $W(z)$ after multiplication by $2/m!$. Use $F=G-1/4+\psi(G+1/4)$ and $1+1/8+28/(\pi\sqrt{2\pi})+1/8<5$.
-
-In the stated comparison range our deficit is at least $L^{m+1}/(4(m+1)!)$. The binomial estimate after Theorem~\ref{ballgap} bounds the deficit in \cite{GMWZ} by
-$\frac12\omega_1 L((L+1)/2)^m/m!$, also for $m=0$, where $\omega_1<0.151$ is their constant in (1.7). This is strictly smaller since $(m+1)2^{-m}\le1$ and $(1+1/L)^m\le\ee^{1/2}$.
-\end{proof}
-
 \section{Remarks}
 \emph{The two sides.} At bounded $\tau$ the energy is of order $d^2$. For small $\tau$ the estimate \eqref{input} is stronger than (a), because $\alpha_B$ is then of order $\sqrt\tau$ and the shift costs only $\tau/6$. For large $\tau$ the heat trace is stronger. The two ranges overlap. With a coefficient $c$ in place of $\frac12$ in \eqref{input}, the argument works for every $c>0.4317$, if one uses the exact limit of $\alpha_B$ and moves the split close to the solution $\tau=1.1759\ldots$ of $\Psi(\tau)=2\ee^{-2}$. We checked this number in interval arithmetic (supplementary program \texttt{check\_shifted\_split.py}).
 
-\emph{The error in} (b). Passing from the mean to the count costs a factor of at most $\ee$ in \eqref{mean}. The heat trace settles all scales except $\tau\sim x_*d^{3/5}$. There a change of $d^{-3/5}\kappa/x_*$ in the shift pays for this factor. We do not know whether $r_d-s_d$ is really of this order. The logarithmic term in \eqref{cd} comes from the factor $\sqrt{8\pi\tau}$ in the asymptotics of $\Psi(\tau)$. The interval in (b) has positive length because the passage from the heat trace to the first Riesz mean in \cite{B} may lose a factor of order $d^{1/10}$. If this loss could be avoided, both coefficients would be $-3\kappa/(10x_*)$. At this scale \cite{B} uses only the heat trace bound by the ball and Yang's inequality, and these are not enough. There are discrete sequences, not known to be spectra of domains, that satisfy both and Weyl's law, and for which the loss occurs. The construction is in \cite{R}.
+\emph{The error in} (b). Passing from the mean to the count costs a factor of at most $\ee$ in \eqref{mean}. The heat trace settles all scales except $\tau\sim x_*d^{3/5}$. There a change of $d^{-3/5}\kappa/x_*$ in the shift pays for this factor. We do not know whether $r_d-s_d$ is really of this order. The logarithmic term in \eqref{cd} comes from the factor $\sqrt{8\pi\tau}$ in the asymptotics of $\Psi(\tau)$. The interval in (b) has positive length because the passage from the heat trace to the first Riesz mean in \cite{B} may lose a factor of order $d^{1/10}$. If this loss could be avoided, both coefficients would be $-3\kappa/(10x_*)$. At this scale \cite{B} uses only the heat trace bound by the ball and Yang's inequality, and these are not enough. There are discrete sequences, not known to be spectra of domains, that satisfy both and Weyl's law, and for which the loss occurs. The construction is in \cite[Theorem~1.2]{R}.
 
 \subsection*{Use of AI systems}
-Claude (Anthropic) and Codex (OpenAI) developed the arguments and text. Codex developed the extension to balls and fractional means in Section~\ref{ballsec}. Claude checked its proofs and computed the gaps independently. Claude combined the explicit bound with the heat trace in Theorem~\ref{explicitshift}. Codex retained the short-time term in Lemma~\ref{keep} and extended the numerical comparison. Claude reviewed Sections~\ref{improveball}--\ref{fixedball}. Codex developed the perturbation argument in Section~\ref{improveball}, the comparison for shells in Section~\ref{radial}, and the explicit remainder in Section~\ref{fixedball}.
+Claude (Anthropic) and Codex (OpenAI) developed the arguments and text. Claude combined the explicit bound with the heat trace in Theorem~\ref{explicitshift}. Codex retained the short-time term in Lemma~\ref{keep} and extended the numerical comparison. Claude checked the resulting shifts.
 
-\begin{thebibliography}{FLPS}
-\bibitem{ALM} L. Abatangelo, C. L\'ena and P. Musolino,
-\href{https://arxiv.org/abs/2110.04602}{Ramification of multiple eigenvalues for the Dirichlet-Laplacian in perforated domains}, arXiv:2110.04602.
+\begin{thebibliography}{99}
 \bibitem{B} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
-\bibitem{Ber} A. Berger,
-\href{https://doi.org/10.1007/s10455-014-9446-9}{The eigenvalues of the Laplacian with Dirichlet boundary condition in $\R^2$ are almost never minimized by disks}, Ann. Global Anal. Geom. \textbf{47} (2015), 285--304.
 \bibitem{Bx} \emph{Sharp shifted P\'olya inequalities for rectangles and boxes}, companion paper.
-\bibitem{CLP} S.-Y. Chung, S. Lee and Y. W. Park,
-\href{https://arxiv.org/pdf/2310.13542#page=5}{On the generalized interlacing property for the zeros of Bessel functions}, arXiv:2310.13542.
 \bibitem{DZ} G. Dai and L. Zhao,
 \href{https://arxiv.org/abs/2611.13910}{P\'olya's conjecture for hyperbolic balls and Berezin--Li--Yau type inequalities}, arXiv:2611.13910.
-\bibitem{DZlocal} G. Dai and L. Zhao,
-\href{https://arxiv.org/pdf/2611.38627#page=4}{Local minimizers of higher Dirichlet eigenvalues}, arXiv:2611.38627.
-\bibitem{FLPS} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
-\href{https://arxiv.org/pdf/2203.07696#page=10}{P\'olya's conjecture for Euclidean balls}, Invent. Math. \textbf{234} (2023), 129--169.
-\bibitem{GMWZ} J. Guo, C. Miao, W. Wang and G. Zhan,
-\href{https://arxiv.org/abs/2511.17050}{Improvement of P\'olya's conjecture for balls and cylinders}, arXiv:2511.17050.
 \bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
 \bibitem{HTW} X. He, Q. Tang and Z. Wang,
 \href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, 27 December 2026. Lean source: \href{https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9}{commit 2857b03}, theorem \texttt{dirichlet\_counting\_bound}.
-\bibitem{HTWh} X. He, Q. Tang and Z. Wang,
-\href{https://hexagonmath.org/2612.09598v1}{Strict semiclassical bounds for Riesz means of order $1/2$}, preprint, hexagon:2612.09598v1, 27 December 2026.
-\bibitem{Li} Y. Li,
-\href{https://arxiv.org/pdf/2610.27707#page=4}{P\'olya's conjecture for Dirichlet eigenvalues of spherical shells and Aharonov--Bohm annuli}, arXiv:2610.27707.
 \bibitem{Me} A. D. Melas, A lower bound for sums of eigenvalues of the Laplacian, Proc. Amer. Math. Soc. \textbf{131} (2003), 631--636.
 \bibitem{Pol} \emph{P\'olya's inequality for low eigenvalues in high dimension}, companion paper.
-\bibitem{R} \emph{Riesz means of growing order and the optimal heat shift}, companion paper.
+\bibitem{R} \emph{Riesz means and the optimal heat shift in high dimensions}, companion paper.
 \end{thebibliography}
 \end{document}

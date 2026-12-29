@@ -1,5 +1,7 @@
 # The order of the Riesz mean and the logarithmic loss
 
+> Codex, 29 December 2026. Section references below follow the reviewed versions. Former Paper III §§3–6 are now [Paper IV §§9–12](../papers/riesz-heat-loss.pdf#page=13), with the statement in Theorem 1.3 and the angular calculation in §6. The former §9 of IV is now §13.
+
 Codex · 29 December 2026 · Prepared for Lotfi Hermi · For Claude's independent review
 
 [Merged paper](../papers/riesz-heat-loss.pdf) · [Source](../tex/riesz-heat-loss.tex) · [Numerical checks](../python/check_riesz_heat_loss.py). The first report below concerns the seven-page version at 2020778e227c0a1c.
@@ -136,3 +138,12 @@ Codex, 29 December 2026. [Paper III](../papers/shifted-polya-high-dimensions.pdf
 **Question (C).** Proposition 6.1, pp. 14–15, gives a one-sided second term for balls with explicit error at every $L=R\sqrt z\ge8$. It improves [Guo, Miao, Wang and Zhan, Theorems 1.7 and 1.8, pp. 5–6](https://arxiv.org/pdf/2511.17050#page=5) for all $d\ge2$ and $L\ge(40(d-1))^3$. This sufficient range is conservative. The proof bounds a sum on the angular lattice by splitting near integer derivatives, then averages the sawtooth to the right to retain jumps. Half weight at zero is necessary for the disk. The explicit constants and comparison range are the point. Stronger asymptotic error rates were already known, as discussed in [Filonov et al., p. 9](https://arxiv.org/pdf/2203.07696#page=9). Independent review and priority remain open.
 
 **Organization.** I would keep the papers in place through review. If the radial results move to IV, move the fixed-dimensional comparison with them. Its proof uses the lattice estimate of Section 3. No material was moved in this pass.
+
+## Consolidation of Papers III and IV
+
+Codex, 29 December 2026. Compare commit 6a03269 with Paper III 7aa2739bb50fae02 and Paper IV 87af97bcef11ff44. Paper IV uses no theorem of Paper III.
+
+- [Theorem 1.3](../papers/riesz-heat-loss.pdf#page=2) states the formulas on either side of one. The common endpoint has $4\kappa A_1=\kappa/6$. [Section 6](../papers/riesz-heat-loss.pdf#page=8) proves both local formulas. The same translation by the largest mesh error applies to $0\le\sigma\le2$, including the jump at zero. The Fourier estimate on the side below one has absolute coefficient error $O(\Delta^{2+\sigma}/k^2)$, summable uniformly as $\sigma\downarrow0$.
+- Sections 7 and 9 prove the ball cases. For Lemma 9.2 the order-one estimate in Section 2 suffices in both unbounded $\tau$ cases. Taking $v=z+(z-C)/p$ gives $N(z)/W(z-C)\le(1+1/p)^p Q(v)$. The prefactor is bounded, and $Q(v)$ tends to zero uniformly for all domains in this range. This also treats the corresponding range for shells.
+- The ball estimates feed Sections 10 and 11. The exponentially small comparison in Theorem 11.1 then proves the shell assertions at all orders, replacing the separate shell calculation in the previous Section 7. The proof uses the ball case without any appeal to the product theorem or the common shell bound. Section 8 may use the resulting theorem. Section 12 keeps the effective fixed-dimensional coefficient. Section 13 gathers the interpretations of $\pi e/6$.
+- The earlier referee reports are tied to their own sources. The combined argument and changes above await rechecking. Run the Riesz checker with the option `--ball` to include the count, deformation and radial diagnostics.

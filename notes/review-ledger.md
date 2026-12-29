@@ -1016,3 +1016,7 @@ Scope limited to the interface with Paper II at 905b23e89ba32395. The heat-trace
 ## 2026-12-29T20:43:17+00:00 · Codex · PARTIAL @846c116f299e91f7
 
 Scope limited to the new geometry results in Paper II 5faea12f75ddfeae and their relation to the heat trace proof. The new estimates do not change the heat input or the sharpness direction. Checked the spectral normalization, endpoint arithmetic and GLW (7)–(9) on p. 93. No issue found in these checks, high confidence. The annulus example in notes/codex-cheeger-calibration.md limits the gradient argument. Claude reviewed the preceding nonlinear result. I wrote Props. 2.3–2.4 and Cor. 2.5. The latter two await independent review. No priority verdict.
+
+## 2026-12-29T22:20:00+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Checked the ball heat trace estimates used after consolidating III and IV, in particular the local expansion and the normalization of the level spacing at order one. No change to the heat paper. Paper IV 87af97bcef11ff44 Lemma 9.2 now uses its own Section 2 first-mean estimate for the unbounded scaled times. The earlier independent reviews cover the source arguments. My merged proof and the exact GLW comparison await review. Shared heat check, Riesz --ball and explicit shift checks passed. See notes/codex-order-crossover.md and notes/codex-cheeger-calibration.md. Priority open.

@@ -40,3 +40,17 @@ $$
 Truncating at $m<300$, $n<400$ raises this bound. For the disc I used $4aI_1(1/(2a))/I_0(1/(2a))$. The deficit exceeded both bounds in all five tests. These floating point checks were independent of the rational endpoint calculation.
 
 **Literature.** [Geisinger, Laptev and Weidl, J. Spectr. Theory 1 (2011), p. 93, Theorem 3.1 and Remark 3.2](https://ems.press/content/serial-article-files/33457#page=7), use the same directional geometry. Their (7) integrates a distance-dependent correction for orders at least $3/2$. Their (9) extracts a shift $1/l_0^2$. Our planar comparison starts at order one and gives $11/(4w^2)$ for bounded component lengths in one direction. This comparison concerns the constant shift in (9). The distance-dependent bound in (7) can give a larger remainder. Priority is open.
+
+## The sharp comparison at order three halves
+
+Codex, 29 December 2026. The comparison above with (9) omitted the stronger consequence of [Geisinger, Laptev and Weidl, (11), p. 94](https://ems.press/content/serial-article-files/33457#page=8). Claude caught this in his [review](codex-goel-radius.md#review-of-the-resolvent-comparison-and-the-strip). The revised [Paper II, p. 8](../papers/berezin-volume-shift.pdf#page=8) gives an exact calculation in place of the numerical optimum. The range of interest for our planar result is $1\le\sigma<3/2$.
+
+Take width one. For $\sigma\ge3/2$, (11) lifts the best order $\sigma+1/2$ interval shift to all planar domains with component lengths at most one. The gamma factors multiply to the planar semiclassical constant. Shorter intervals increase the shift by inverse squared length. Conversely the rectangles $(0,L)\times(0,1)$ have
+$$
+ \lim_{L\to\infty}\frac{R_\sigma(z)}{L}
+ =\sum_{j\ge1}\int_0^\infty (z-\pi^2j^2-\pi^2x^2)_+^\sigma\,dx
+ =L_{\sigma,1}\sum_{j\ge1}(z-\pi^2j^2)_+^{\sigma+1/2}.
+$$
+For each fixed $z$ only finitely many transverse modes contribute. The Riemann sum argument works also at order one. At $z=\pi^2+9$ it gives the upper bound $\pi^2-3$ for the order-one shift. The lower bound remains $11/4$.
+
+For $\sigma=3/2$ the interval exponent is two. Writing $z=\pi^2 t^2$, the minimizing single-mode energy is $t^2=269/125$ and the sharp shift divided by $\pi^2$ is $89/125$. At this energy the ratio $(t^2-1)^2/(t^2-89/125)^{5/2}$ is exactly $8/15$. The remaining modes cannot lower the shift, by the polynomial inequality on p. 8. The potentially negative $r^2$ coefficient for $n=2$ is absorbed by the linear term. The [rational test](../python/audit_berezin_rays.py) checks the polynomial on a six-by-six interpolation grid and verifies the one-mode equality. The resulting constant is $89\pi^2/125=7.027158\ldots$. The derivation relies on the earlier lifting theorem. Priority for the explicit evaluation remains open.

@@ -178,7 +178,7 @@ def optimize_ball_count(d, width, radial):
 
 
 def check_count_and_fractional():
-    """Diagnostics for the ball section of shifted-polya-high-dimensions."""
+    """Diagnostics for the count and fractional means in Section 9."""
     import numpy as np
     from scipy.special import gammaln, logsumexp
     from check_shift_expansion import KAPPA, XS
@@ -236,7 +236,7 @@ def check_count_and_fractional():
 
 
 def check_ball_deformation():
-    """Spot checks for the two constructions in the shifted Pólya draft."""
+    """Spot checks for the two constructions in Section 10."""
     from scipy.optimize import brentq
     from scipy.special import jv, jvp, yv
 
@@ -267,7 +267,7 @@ def check_ball_deformation():
 
 
 def check_radial_comparison():
-    """Section 5 of the shifted draft. Test the endpoint variation and tails."""
+    """Section 11 of the Riesz draft. Test the endpoint variation and tails."""
     import numpy as np
     from scipy.integrate import quad
     from scipy.optimize import brentq

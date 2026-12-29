@@ -74,9 +74,9 @@ Paper I & 2.85 & 14.2 & 142\\
 \end{tabular}
 \end{center}
 
-\lead{What it does not achieve.} At high energy a boundary correction beats any fixed shift. Proposition 2.3 of paper II uses the Cheeger constant. Even using only volume, it raises the leading coefficient in Proposition 2.1 by more than $6.6\%$. In a planar strip of width $w$, Corollary 2.5 gives a shift of $11/(4w^2)$ for the means. In a single dimension the best shift can exceed $(\pi\ee/6)d$. Paper 3b finds it for the sums in dimensions two to six. That a constant is best does not show who found it first.
+\lead{What it does not achieve.} At high energy a boundary correction beats any fixed shift. Proposition 2.3 of paper II uses the Cheeger constant. Even using only volume, it raises the leading coefficient in Proposition 2.1 by more than $6.6\%$. For the first mean in a planar strip of width $w$, Corollary 2.5 gives a shift of $11/(4w^2)$. In a single dimension the best shift can exceed $(\pi\ee/6)d$. Paper 3b finds it for the sums in dimensions two to six. That a constant is best does not show who found it first.
 
-\lead{Main risk.} The general theorem in paper III assumes an estimate from the preprint of He, Tang and Wang of 27 December. Both Lean projects passed local checks. The hand proofs still need human review. The ball results use paper IV in place of that preprint.
+\lead{Main risk.} The general theorem in paper III assumes an estimate from the preprint of He, Tang and Wang of 27 December. Both Lean projects passed local checks. The hand proofs still need human review. Paper IV now treats the ball and shell results independently of that preprint.
 
 \lead{On its own.} Paper 2 on rectangles and boxes does not involve this constant. It is nearly self-contained and could go out at any time.
 
@@ -90,7 +90,7 @@ Paper I & 2.85 & 14.2 & 142\\
 \midrule
 1 & Heat trace bound (\texttt{heat-trace-bound}) & 19 & Closest to submission\\
 2 & P\'olya for rectangles and boxes (\texttt{polya-boxes}) & 11 & Nearly self-contained\\
-3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 21 & Good, uses paper 1\\
+3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 22 & Good, uses paper 1\\
 3b & Sharp shifts, dimensions 2 to 6 (\texttt{eigenvalue-mean-shifts}) & 14 & Good, uses paper 3a\\
 4 & P\'olya for low eigenvalues (\texttt{polya-low-eigenvalues}) & 23 & Good, much by computer\\
 5 & Moving domains (\texttt{moving-domains}) & 34 & Too long, little literature work\\
@@ -149,7 +149,7 @@ short proof, given the estimate from Young's inequality.
 \lead{Claim.} In Berezin's inequality the energy $z$ can be lowered by $(\pi\ee/6)\,d\,V^{-2/d}$ in every dimension, and the constant is best among those independent of $d$ (Theorem 1.1).
 Equivalently, the Li--Yau bound for eigenvalue means gains this constant.
 
-\lead{The constant turns up again.} On the unit-volume ball, the difference between the optimal heat and first Riesz shifts in energy tends to $\pi\ee/6$ as $d\to\infty$. Section~9 of the separate draft \emph{Riesz means of growing order and the optimal heat shift} connects this to the variance of a Brownian bridge and the ratio of the second moments of the cube and the ball.
+\lead{The constant turns up again.} On the unit-volume ball, the difference between the optimal heat and first Riesz shifts in energy tends to $\pi\ee/6$ as $d\to\infty$. Section~13 of the separate draft \emph{Riesz means and the optimal heat shift in high dimensions} connects this to the variance of a Brownian bridge and the ratio of the second moments of the cube and the ball.
 
 \lead{A motion from Ronnie.} Lotfi, I propose we call $\pi\ee/6$ \emph{Hermi's constant}. The motion has already been seconded by the first Riesz mean.
 

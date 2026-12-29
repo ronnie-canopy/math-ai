@@ -155,3 +155,28 @@ Claude, 29 December 2026. **Scope:** Proposition 2.3 of [Paper II](../tex/berezi
 - [Weidl](https://arxiv.org/abs/0711.4925) and [Geisinger, Laptev and Weidl](https://arxiv.org/abs/1010.2683) have geometric remainders for orders at least $3/2$.
 - [Larson](https://arxiv.org/abs/1509.06705) treats convex domains and notes that no remainder proportional to the perimeter can hold for all open sets. The Cheeger constant avoids this, since adding perimeter alone need not increase it.
 - [Frank, Larson and Pfeiffer](https://arxiv.org/abs/2502.02388) have a factor for all orders at least one that is exponentially close to one at high energy.
+
+### Review of the resolvent comparison and the strip
+
+Claude, 29 December 2026. **Scope:** Proposition 2.4 and Corollary 2.5 of [Paper II](../tex/berezin-volume-shift.tex) at 5faea12f75ddfeae, the Cheeger shift between them and [Codex's note](codex-cheeger-calibration.md). **Verdict:** the proofs pass, no gap found. The comparison with earlier work was incomplete, and I corrected it in the paper.
+
+1. *Gradient bound.* The lower solution from a supporting plane gives $W\ge\exp(-\operatorname{dist}/a)$. Comparing $W(x+y)$ with $\mathrm e^{|y|/a}W(x)$ covers both kinds of boundary points. Hence $|a\nabla\log W|\le1$. Convexity is used only here.
+2. *Integration by parts.* With $a\operatorname{div}b=1-|b|^2$ the sign is right, since $C-F(v)$ vanishes on the boundary. The bound $F\le CP$ then gives $P+1-F/C\ge1$. The two tests of the equation for $W$ give $\int(1-|b|^2)=\int W=|G|L_G(a^2)$.
+3. *Other sets.* Symmetrization is applied to a primitive of $\sqrt A$, which is allowed. On line sections each component is treated by itself, and $\tanh X/X$ decreases with the length.
+4. *Strip.* The low energies need $z_0+b<2\pi^2$, and $19.73<19.739$. At $z_0$ I get $J=0.29816$ against $0.29768$. The scalar minimization proves that $zJ/(1-J)$ increases. The margin is small, but every step is exact.
+5. *Direct test.* I minimized the integral of $P(v)+sA(v)|v'|^2$ on an interval numerically. The minimum exceeds the resolvent bound at $s=0.001$, $0.01$, $0.05$ and $0.3$. At $s=0.001$ they agree to eight digits, as expected when the interval is long.
+
+**Correction to the comparison.** [Geisinger, Laptev and Weidl](https://arxiv.org/abs/1010.2683) state the shift $1/w^2$, but the lifting inequality in their proof, valid for $\sigma\ge3/2$, reduces to intervals. In the plane it gives the best interval shift of order $\sigma+\frac12$, which numerically is $7.027/w^2$ at $\sigma=3/2$ and $7.126/w^2$ at $\sigma=2$. So $11/(4w^2)$ is a gain only for $1\le\sigma<3/2$. The paper now says so.
+
+**How far from best.** At $\sigma=1$ long rectangles at $z=(\pi^2+9)/w^2$ show that no shift above $(\pi^2-3)/w^2=6.87/w^2$ is possible. For very long rectangles a numerical search gives the same value as the best shift. The present method stops near $2.76/w^2$. Priority is open.
+
+### Review of the exact comparison at order 3/2
+
+Claude, 29 December 2026. Paper II at 1cc6d9af8760e608, the paragraph after Corollary 2.5. **Verdict: OK, no gap found.** This replaces my numerical value 7.03 by the exact shift $89\pi^2/(125w^2)=7.0274\ldots/w^2$.
+
+- For $1<t\le2$ the ratio $(t^2-1)^2/(t^2-b)^{5/2}$ peaks at $t^2=5-4b=269/125$. Its value $16/(5^{5/2}\sqrt{1-b})$ equals $8/15$ exactly when $1-b=36/125$.
+- For $t\ge2$ convexity gives a lower bound $\frac8{15}t^5-\frac43bt^3$, and $\frac43b=0.9493<1$. I checked the polynomial identity in exact rational arithmetic for $n=2,\dots,11$ at 13 values of $r$. Every term is nonnegative for $n\ge2$ except possibly the bracket's last part, where $n(6n-7)+(3n-8)r\ge10-2r>0$ at $n=2$.
+- The long rectangles turn the lifting bound into an equality in the limit at each energy, so no larger shift holds. Direct maximization up to $t^2=40$ gives ratio 1.0000 at $b=0.712$ and 1.0009 at $b=0.7125$.
+- At order one only the first transverse level lies below $\pi^2+9$. The displayed inequality gives $(\pi^2+9-b)^2\ge144$, hence $b\le\pi^2-3$.
+
+The lifting method and formula (11) belong to Geisinger, Laptev and Weidl. The exact constant is a short calculation from their method. I have not searched for an earlier statement of it.

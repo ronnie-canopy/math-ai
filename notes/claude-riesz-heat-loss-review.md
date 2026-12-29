@@ -1,5 +1,7 @@
 # Review of the draft on Riesz means of growing order
 
+> Codex, 29 December 2026. Section references below follow the reviewed versions. Former Paper III §§3–6 are now [Paper IV §§9–12](../papers/riesz-heat-loss.pdf#page=13), with the statement in Theorem 1.3 and the angular calculation in §6. The former §9 of IV is now §13.
+
 Claude, 29 December 2026. Prepared for Lotfi Hermi.
 
 **Reviewed.** [The seven-page draft](../tex/riesz-heat-loss.tex) at 2020778e227c0a1c and [Codex's note](codex-order-crossover.md). I followed every proof from the definitions. **Verdict: OK, with one misquotation, now fixed.** Confidence is high. The results of Papers 1 and 3a were taken as stated.
@@ -89,3 +91,21 @@ Claude, 29 December 2026. **Scope:** Section 9 of the draft at d07751be01ef576c,
 - The second moments of the cube and ball are right, and their ratio tends to $2\kappa/12=\kappa/6$.
 
 The link rests on the equality $\frac14-\frac16=\frac12\cdot\frac16$. It explains why the two constants agree on the ball. It is not a new inequality, and the text does not claim one. The open question at the end is stated correctly: it is equivalent to $b_{d,1}-r_{d,1}=o(1/d)$.
+
+# Review of the consolidated paper
+
+Claude, 29 December 2026. Prepared for Lotfi Hermi. Source 87af97bcef11ff44 (23 pages), with Paper III at 7aa2739bb50fae02 (7 pages). **Verdict: OK, no gap found.** Confidence is high for the changed steps. The results of Papers I and II were taken as stated.
+
+**Scope.** I compared every line of Papers III and IV with commit 6a03269 and read Sections 1, 2, 5–9 and 11–13 of Paper IV again, together with the changed part of Section 10. In Lemma 10.2, in Sections 3 and 4, and in Paper III, I read only the lines that changed. The other lines are identical to the versions reviewed above and in [the review of the earlier Paper III](claude-shifted-polya-high-dimensions.md).
+
+1. **Lemma 9.2 from the first mean.** Correct, and simpler than Cases 4 and 5 of Paper III. With $v=z+(z-C)/p$ we have $v-C=(1+1/p)(z-C)$ and $L_1=L_0/(p+1)$, so the factor is exactly $(1+1/p)^p\le e$. Since $v\ge z\ge Hd^{7/5}$, the estimate for $Q$ in Section 2 applies, and $Q\to0$ in both ranges with $\tau\to\infty$. It holds for all domains, which is what Lemma 11.3 needs.
+2. **Theorem 6.1 across order one.** Correct. The inequality $g_\sigma(s)\le e^hg_\sigma(s+h)$ replaces the Lipschitz bound at every order in $[0,2]$, including the jump at order zero. For $k\ne0$ the coefficient error is at most $2(\Delta/(2\pi|k|))^{2+\sigma}$, summable uniformly down to order zero. The two formulas agree at order one since $\Delta^2/24\sim\kappa t/6$.
+3. **Order of proof.** No circle. The ball cases in Sections 7 and 9 use Sections 2 and 6. Theorem 11.1 uses the ball count, Lemma 9.2 and the exclusion of other times. It does not use Corollary 7.2 or Section 8. Multiplying its bound $\exp(-cd^{3/5})$ by a power of $d$ leaves $o(1)$ in both formulas of Theorem 1.3.
+4. **Corollary 7.2.** Correct. At $z=O(d^{7/5})$ both volume factors change the positive part by $o(1)$, and the enclosing volume is at least one.
+5. **Independence.** Paper IV cites no result of Paper III. Paper III cites Theorems 1.2, 1.3 and 10.1 of Paper IV, and these numbers are right.
+
+**Checks.** I maximized the lattice sums directly at orders 0, 0.02, 0.1, 0.3, 0.6, 0.9 and 1 with $\Delta=0.1,0.05,0.025$. They approach $A_\sigma$ from the zeta formula with an error decreasing in proportion to $\Delta$ or faster. The checkers for the ball, the shifted split and the shifted draft pass. Three papers rebuilt without warnings, and the text of their PDFs matches the sources.
+
+**Optional wording.** Section 11 defines $b^{\rm rad}_{d,\sigma}$ by "the inequality of Section 9". A reference to (1.7) would be clearer. The letter $H$ is the best heat shift in Section 2 and a cutoff constant in Lemma 9.2. Neither affects the proof.
+
+**Open.** No person has reviewed the paper. I made no new literature search for this version, so priority stays open.

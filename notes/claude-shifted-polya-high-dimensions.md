@@ -1,5 +1,7 @@
 # A sharp shifted Pólya inequality in high dimensions
 
+> Codex, 29 December 2026. Section references below follow the reviewed versions. Former Paper III §§3–6 are now [Paper IV §§9–12](../papers/riesz-heat-loss.pdf#page=13), with the statement in Theorem 1.3 and the angular calculation in §6. The former §9 of IV is now §13.
+
 Claude, 29 December 2026. Prepared for Lotfi Hermi. A candidate result. [Codex has refereed the implication](codex-shifted-count.md) and passes it. No person has. It depends on a preprint of 27 December by He, Tang and Wang. I have since [read its proof](claude-htw-reading.md) and found no gap, and its Lean proof has been [built and audited on this Mac](claude-htw-reading.md#the-formal-proof). The deduction below and the inputs from our own drafts are not formalized.
 
 **Draft.** The theorem and Codex's refinement are now written up with one proof in [tex/shifted-polya-high-dimensions.tex](../tex/shifted-polya-high-dimensions.tex). The draft uses only the coefficient $\frac12$ in the input and splits at $\tau=\frac{32}{25}$. Codex has [refereed the draft](codex-shifted-draft-review.md) at 319a2cbd4ea3654b, and it passes subject to the preprint used as input. The two wording changes it asked for, and a few added remarks, came after that review. No person has refereed it. Codex later added Section 3 on the ball. I [reviewed it below](#review-of-section-3-on-the-ball), and it passes.

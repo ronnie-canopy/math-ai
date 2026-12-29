@@ -365,7 +365,6 @@ Under the line hypothesis of Proposition~\ref{calibrate}, in dimension two,
  \frac1k\sum_{j=1}^k\lambda_j\ge\frac{2\pi k}V+\frac{11}{4w^2}.
 \]
 \end{corollary}
-For comparison, Geisinger, Laptev and Weidl \cite[Theorem~3.1 and Remark~3.2, p.~93]{GLW} give a directional distance estimate for orders $\sigma\ge3/2$. Their formula (9) gives the shift $1/w^2$ for a uniform bound on chord lengths. Our first-mean bound also gives the shift $11/(4w^2)$ at every higher order in the plane by integration.
 \begin{proof}
 Scale to $w=1$ and put $b=11/4$, $z_0=16.98$. The interval Poincar\'e inequality gives $\lambda_1\ge\pi^2$. Since $z_0+b<2\pi^2$, each quotient $(z-\lambda_j)_+/(z-b)^2$ is nondecreasing for $b<z\le z_0$. Below $b$ the mean vanishes.
 
@@ -381,6 +380,21 @@ As before $z((1-b/z)^{-2}-1)$ decreases by convexity. Thus it suffices to compar
 \]
 This proves the first estimate. The second follows by Legendre duality.
 \end{proof}
+
+\emph{Comparison with lifting.} For $\sigma\ge3/2$, Geisinger, Laptev and Weidl \cite[Remark~3.2, (9), p.~93]{GLW} give the shift $1/w^2$. The lifting inequality (11) in their proof is stronger. In the plane it bounds $R_\sigma$ by $L_{\sigma,1}$ times the integral over the transverse coordinate of the sum of the interval means of order $\sigma+1/2$. Since $L_{\sigma,1}L_{\sigma+1/2,1}=L_{\sigma,2}$, every interval shift at that order passes to the plane. Conversely, on rectangles of width one and length tending to infinity the same integral bound per unit length becomes an equality in the limit, by Riemann summation over longitudinal modes. This limit holds at every positive order.
+
+At $\sigma=3/2$ the resulting sharp shift is $89\pi^2/(125w^2)$. To see this, take the unit interval and energy $\pi^2 t^2$. For $b=89/125$ we need
+\[
+ \sum_{j\ge1}(t^2-j^2)_+^2\le\tfrac8{15}(t^2-b)_+^{5/2}.
+\]
+For $1<t\le2$ the ratio $(t^2-1)^2/(t^2-b)^{5/2}$ has maximum $8/15$ at $t^2=5-4b$, giving sharpness. For $t=n+r$, $n\ge2$ an integer and $0\le r<1$, the right side is at least $8t^5/15-t^3$ by convexity. Subtracting the sum from this lower bound gives
+\[
+ \frac{n^3(n-2)}2+\frac n{30}
+ +\frac{nr}3\big(n(6n-7)+(3n-8)r\big)
+ +\frac{4n^2-3}3r^3+\frac{5n}3r^4+\frac8{15}r^5>0 .
+\]
+
+Thus the range of interest for Corollary~\ref{strip} is $1\le\sigma<3/2$, where the shift $11/(4w^2)$ follows by integration from order one. At order one no shift above $(\pi^2-3)/w^2$ is possible. Indeed, on the same long rectangles at $z=\pi^2+9$ a shift $b$ requires $\frac2{3\pi}9^{3/2}\le\frac1{8\pi}(\pi^2+9-b)_+^2$.
 
 \section{Proof of Theorem~\ref{shift}}\label{elementary}
 At low energy we compare the Riesz mean with the heat trace.
