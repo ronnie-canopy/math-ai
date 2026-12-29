@@ -14,7 +14,7 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\Tr}{\operatorname{Tr}}
 \title[Gaussian inequalities on graphs and rooted forests]{Gaussian inequalities on graphs, confining potentials and rooted forests}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 26D15, 81Q10; Secondary 35P15, 39B62, 47A63, 60C05, 60G15}
 \keywords{Golden--Thompson inequality, logarithmic Sobolev inequality, Brascamp--Lieb inequality, stability, random spanning forests, determinantal processes, Gaussian free field, entropy}
 \begin{document}
@@ -133,7 +133,7 @@ with an absolute constant $c_0>0$. If all $f_i$ are equal to $f$, the best const
 \end{equation}
 \end{theorem}
 
-The first bound is a case of the Gaussian H\"older inequality \cite{CDP}. In \eqref{fullvar} each density has its own center. The next result includes the cost of different centers.
+The first bound is a case of the Gaussian H\"older inequality \cite{CDP}, which Li and Huang \cite[Theorem~2.1]{LH} extend to continuous families with the cases of equality. In \eqref{fullvar} each density has its own center. The next result includes the cost of different centers.
 
 \begin{theorem}\label{thm:align}
 In the situation of Theorem~\ref{thm:var} put $\mathcal L_A=-\log\mathbb E\prod_i f_i(Z_i)^{\theta_i}$, and for $b=(b_i)$ with $b_i\in\R^d$ let $w_i=\sqrt{\theta_i}\,b_i$ and
@@ -147,7 +147,7 @@ $Q_A(b)=\langle w,((I-A)\otimes I_d)w\rangle$. There is an absolute constant $c>
 If $f_i=G_{b_i}$ for all $i$, then $\mathcal L_A=Q_A(b)/2$. The form $Q_A$ is the energy of an electrical network (Section~\ref{sec:align}). Theorems~\ref{thm:var} and \ref{thm:align} hold for every real symmetric matrix $0\le A\le I$ with positive diagonal. Then the forest is replaced by a determinantal point process, and for free fermions the variance is a derivative of the particle number (Section~\ref{sec:full}). The passage to the limit on long cycles gives Theorem~\ref{thm:stab} and results on time-dependent traps (Sections~\ref{sec:moving} and \ref{sec:width}).
 
 \subsection*{Related work}
-In one dimension the inequality behind Theorem~\ref{thm:pot} is the periodic Gaussian decoupling inequality of Klein, Landau and Shucker \cite[Theorem~4]{KLS}. The mixed-state logarithmic Sobolev inequality of Dolbeault, Felmer, Loss and Paturel \cite{DFLP} is compared with \eqref{mixed} in Section~\ref{sec:mixed}, together with the entropic uncertainty principle of Frank and Lieb \cite{FL}. Our stability estimates rest on the stability of the logarithmic Sobolev inequality due to Dolbeault, Esteban, Figalli, Frank and Loss \cite{DEFFL}. In fixed dimension a qualitative form of one of our results follows from Ammari's stability theorem for Brascamp--Lieb inequalities \cite{Ammari}, as we explain in Section~\ref{sec:common}. For hypercontractivity compare Bez, Nakamura and Tsuji \cite{BNT}. Entropy duality is due to Carlen and Cordero-Erausquin \cite{CCE}. For random forests see \cite{ACGM}.
+In one dimension the inequality behind Theorem~\ref{thm:pot} is the periodic Gaussian decoupling inequality of Klein, Landau and Shucker \cite[Theorem~4]{KLS}. The mixed-state logarithmic Sobolev inequality of Dolbeault, Felmer, Loss and Paturel \cite{DFLP} is compared with \eqref{mixed} in Section~\ref{sec:mixed}, together with the entropic uncertainty principle of Frank and Lieb \cite{FL}. Our stability estimates rest on the stability of the logarithmic Sobolev inequality due to Dolbeault, Esteban, Figalli, Frank and Loss \cite{DEFFL}. In fixed dimension a qualitative form of one of our results follows from Ammari's stability theorem for Brascamp--Lieb inequalities \cite{Ammari}, as we explain in Section~\ref{sec:common}. Ammari and Figalli \cite[Theorem~1.1]{AF} characterize Gaussian stability also for data without extremizers. For hypercontractivity compare Bez, Nakamura and Tsuji \cite{BNT}. Entropy duality is due to Carlen and Cordero-Erausquin \cite{CCE}. For random forests see \cite{ACGM}.
 
 \subsection*{Organization}
 Theorem~\ref{thm:mixed} is proved in Section~\ref{sec:mixed}, and again in Section~\ref{sec:cycle} on a cycle graph. Theorem~\ref{thm:pot} is proved in Sections~\ref{sec:pot} and \ref{sec:equality}. Section~\ref{sec:stab} contains a first stability estimate, from which Section~\ref{sec:quant} derives the estimate for states. Sections~\ref{sec:forest} to \ref{sec:joint} treat general graphs with constants that may depend on the graph. Theorem~\ref{thm:var} is proved in Sections~\ref{sec:var} and \ref{sec:full}, and Theorem~\ref{thm:align} in Section~\ref{sec:align}. Sections~\ref{sec:gap} and \ref{sec:hessian} identify the best constants at second order for a common center, and Section~\ref{sec:hessian} completes the proof of Theorem~\ref{thm:stab}. Sections~\ref{sec:moving} to \ref{sec:limits} study time-dependent traps and limiting cases.
@@ -757,7 +757,7 @@ Indeed the integrand tends to $\ee^{-z/2}$ and is bounded by $\ee^{-z/4}$
 for large $d$. In each finite dimension the ball overlap is strictly
 less than one since the Gaussian has positive mass outside the ball.
 Thus at fixed $s$ the log deficit is bounded below uniformly in $d$.
-After division by $d$ it tends to zero, in agreement with the sharpness in Theorem~\ref{main}.
+After division by $d$ this lower bound tends to zero, in agreement with the sharpness in Theorem~\ref{main}.
 The Airy calculation in \cite{heatmain} gives a stronger large-$d$ estimate.
 
 \section{A Gaussian inequality on graphs}\label{sec:forest}
@@ -839,8 +839,7 @@ The supremum of affine functions is convex and lower semicontinuous,
 so its finite values converge along this segment by the chord bound.
 For bounded functions of bounded support the norms converge, including
 at infinity. Pass to general inputs by increasing truncations.
-This proves sharpness as a supremum without asserting attainment
-at the boundary.
+This proves the formula throughout the closed region.
 
 For example, if $\sum_i\theta_i=1$, the terms of the determinant
 from single trees are $\mathcal T\sum_i \ee^{b_i}$, where $\mathcal T$
@@ -848,6 +847,44 @@ is the total weight of spanning trees. These terms alone give the
 supremum since a common negative shift suppresses every other term.
 Maximizing over the relative weights gives
 $K_\theta=((4\pi r)^{m-1}/\mathcal T)^{d/2}$.
+
+\subsection*{Attainment at the boundary}
+The supremum is attained precisely when either only one $\theta_i$
+is positive, or $\sum_i\theta_i>1$ and every $\theta_i<1$.
+Indeed set every $L^\infty$ input to one after normalization.
+This can only increase the integral. Integrating out these sites
+leaves a constant times the same problem on the remaining sites.
+To see this eliminate one vertex at a time by completing the
+square. A vertex of weighted degree $D$ adds conductance
+$w_{ij}w_{ik}/D$ between each pair $j,k$ of its neighbors when
+vertex $i$ is removed. Connectivity persists. With one remaining
+site the integral is proportional to its $L^1$ norm. In the
+interior the Gaussian tests already attain the supremum.
+
+If at least two sites remain and $\sum_i\theta_i=1$, fix all
+differences from the first site. H\"older in the common translation
+variable gives the product of norms, and integration of the Gaussian
+in the differences gives the sharp constant above by the tree
+cofactor formula. Equality would require the normalized powers
+$f_i^{p_i}$ to coincide after almost every choice of relative
+translations. This is impossible for integrable densities, by
+Fubini.
+
+Finally suppose some $\theta_i=1$ and other positive exponents
+remain. Hold the other inputs fixed and integrate them out at
+$z_i=y$. The resulting positive function of $y$ is real analytic
+and tends to zero at infinity. Indeed the pinned edge form bounds
+$c\sum_{j\ne i}|z_j-y|^2$ from below by connectivity. The same
+Gaussian domination holds locally for complex $y$, with a constant
+on compact sets, giving analyticity. Decay follows by approximating
+the other inputs by compactly supported functions in their finite
+$L^{p_j}$ norms, using H\"older against the Gaussian factors for
+uniform convergence. A nonconstant real analytic function has a
+null maximum set. No $L^1$ density at site $i$ can attain its
+supremum, though concentration approaches it.
+
+For Brascamp--Lieb inequalities, which have no fixed Gaussian kernel, the existence of extremizers is characterized by Bennett, Carbery, Christ and Tao
+\cite[Theorem~7.13]{BCCT}.
 
 \subsection{Prescribed marginals}
 Let $G$ denote the normalized joint Gaussian used in the graph proof
@@ -1001,7 +1038,7 @@ A uniform tree
 on a complete graph occurs in \cite{heatmain} in the correction near the boundary.
 
 \section{The variance of the number of trees}\label{sec:var}
-In this section we prove the upper bound in \eqref{varbound}. The lower bound is in Section~\ref{sec:full}.
+In this section we prove the upper bound in \eqref{varbound} for transitive graphs. The lower bound is in Section~\ref{sec:full}.
 
 Let the connected weighted graph be vertex transitive, with common
 root weight $x>0$, and write
@@ -1193,6 +1230,140 @@ Both arguments of the minimum in \eqref{smooth} equal $q_i v_i/\theta_i$.
 Taking negative logarithms proves \eqref{fullvar}. Identical inputs give
 the lower bound in \eqref{varbound}. The upper bound follows as in Proposition~\ref{prop:weak}, also for unequal
 weights with $B=\Tr A$, since the same Gaussian determinant occurs.\qed
+
+\subsection{Integrating over the root weights}
+Changing the common scale of all root weights gives a bound independent of the edges. Let $A_s$ correspond to $\ee^s X$, and keep the densities fixed in the deficit $\mathcal L_{A_s}$ of Theorem~\ref{thm:align}.
+
+\begin{corollary}\label{rootintegral}
+For every connected graph,
+\[
+ \int_{\R}\mathcal L_{A_s}\,ds\ge
+ c_0\sum_i\left(1-\frac{x_i}{\sum_j x_j}\right)H_{f_i}^2 .
+\]
+For identical inputs the best coefficient of $H_f^2$ in this bound lies between $c_0(m-1)$ and $2(m-1)$. If all inputs change the variance of one standard Gaussian coordinate to $\ee^u$, leaving the other coordinates standard and independent, the integral equals $(m-1)u^2/4$.
+\end{corollary}
+\begin{proof}
+Write $A_s=(I+\ee^{-s}X^{-1/2}LX^{-1/2})^{-1}$. As $s$ increases from $-\infty$ to $\infty$, this runs from the projection onto $(\sqrt{x_i})_i$ to the identity. Since $\theta_i'(s)=v_i(s)$, integration of \eqref{fullvar} gives the claim, allowing an infinite integral. In particular the integral of the tree count variance is $m-1$.
+
+For the Gaussian inputs the determinant in Proposition~\ref{prop:weak} gives zero log deficit from the constant mode. Each positive eigenvalue $\lambda$ of $X^{-1/2}LX^{-1/2}$ gives, with $p(s)=(1+\lambda\ee^{-s})^{-1}$,
+\[
+ \tfrac12\big[u p(s)+\log(1-p(s)+p(s)\ee^{-u})\big]
+ =\tfrac12\int_0^u [p(s)-p(s-r)]\,dr .
+\]
+The bracket integrates in $s$ to $r$ since $\int_{\R}p'=1$. The oriented integral has nonnegative contributions for either sign of $u$, so Tonelli gives $u^2/4$ per mode. Finally $H_f^2\sim u^2/8$ at zero.
+\end{proof}
+
+The integral also detects agreement of the inputs. Put
+$\pi_i=x_i/\sum_jx_j$. For arbitrary probability densities,
+\[
+ \lim_{s\to-\infty}\exp(-\mathcal L_{A_s})
+ =\int\prod_i f_i^{\pi_i}\,d\gamma .
+\]
+Indeed $\theta_i\to\pi_i$ and the standardized Gaussian vectors
+converge in law to copies of a single vector. This proves the limit
+for bounded continuous inputs. Approximate each density in
+$L^1(\gamma)$ by such densities. Changing just $f_i$ to $g_i$
+changes the expectation by at most $\|f_i-g_i\|_1^{\theta_i}$,
+by $|a^\theta-b^\theta|\le|a-b|^\theta$ and Gaussian H\"older.
+The same bound with $\pi_i$ holds in the limit. The exponents stay
+away from zero, proving the assertion. Thus unless the densities
+agree almost everywhere the integral of the deficit is infinite,
+by strictness in the weighted arithmetic-geometric mean inequality.
+
+For equal inputs there is a precise regularity condition. Write
+$\Pi_k$ for orthogonal projection in $L^2(\gamma)$ onto Hermite
+polynomials of total degree $k$ orthogonal to all lower degrees.
+\begin{proposition}\label{loghermite}
+Let all inputs equal a probability density $f$ with
+$\int f\log f\,d\gamma<\infty$. Then
+\[
+ \int_{\R}\mathcal L_{A_s}\,ds<\infty
+ \quad\Longleftrightarrow\quad
+ \sum_{k\ge1}\log(1+k)\|\Pi_k\sqrt f\|_2^2<\infty .
+\]
+In particular the condition is independent of the connected graph
+and holds for every bounded Lipschitz density.
+\end{proposition}
+\begin{proof}
+Let $C_s$ be the standardized covariance and $J_s=\exp(-\mathcal L_{A_s})$.
+For finite $s$ the covariance is nonsingular, so $J_s>0$. The
+approximation above gives continuity on compact intervals.
+
+At $+\infty$, $C_s=I+O(\ee^{-s})$ and
+$\theta_i=1+O(\ee^{-s})$. Use independent samples from $f\,d\gamma$
+as a trial law. Jensen's inequality for the log of the integral
+restricted to their support gives
+\[
+ \log J_s\ge
+ \sum_i(\theta_i-1)\int f\log f\,d\gamma+
+ \mathbb E_{(f\,d\gamma)^{\otimes m}}
+       \log\frac{d\gamma_{C_s}}{d\gamma^{\otimes m}},
+\]
+where $\gamma_{C_s}$ has the prescribed joint covariance. The log
+density ratio is $O(\ee^{-s})(1+\sum_i|Z_i|^2)$. Finite entropy
+implies a finite second moment by the exponential moment bound for
+$\gamma$ applied to a small multiple of the truncated squared norm.
+Thus this end is integrable.
+
+At $-\infty$ put $\delta=\ee^s$ and keep the same Gaussian vectors,
+but replace the powers $\theta_i$ by $\pi_i$, writing the new integral
+as $J_s^0$. Then
+\[
+ |J_s-J_s^0|=O(\delta^{\min_i\pi_i/2}).
+\]
+Indeed truncate $f$ at $\exp(\delta^{-1/2})$. Its lost mass is
+$O(\sqrt\delta)$ by finite entropy. The telescoping estimate above
+applies to both products since $\theta_i\ge\pi_i$ and the truncated
+mass is at most one. For the truncated inputs vary the powers
+one at a time by $\theta_i-\pi_i=O(\delta)$. At values $f\ge1$
+the logarithmic factor in the derivative is at most $\delta^{-1/2}$,
+and the product is bounded by $\exp(O(\sqrt\delta))\prod_i f_i^{\pi_i}$
+with $f_i$ the truncated values. At values below one the differentiated
+factor is bounded since $\pi_i>0$, and the remaining product has
+bounded expectation by ordinary H\"older. This proves the estimate.
+
+For numbers $a_i\ge0$ the difference
+$\sum_i\pi_i a_i^2-\prod_i a_i^{2\pi_i}$ is comparable, with
+constants depending on $\pi$, to $\sum_{i<j}(a_i-a_j)^2$.
+The lower bound follows by arithmetic-geometric mean on $a_i$.
+For the upper bound normalize $\sum_i\pi_i a_i^2=1$ and use
+Taylor's formula near the all-ones vector and compactness elsewhere.
+Apply this with $a_i=\sqrt{f(Z_i)}$. By the Hermite identity
+proved in Section~\ref{sec:hessian},
+\[
+ 1-J_s^0\asymp\sum_{i<j}\sum_{k\ge1}
+       (1-C_{s,ij}^k)\|\Pi_k\sqrt f\|_2^2 .
+\]
+For distinct sites $1-C_{s,ij}\asymp\delta$. Indeed write
+$A_s=vv^\top+\delta R+O(\delta^2)$ with $v_i=\sqrt{\pi_i}$
+and $R$ positive definite on $v^\perp$ by the spectral formula.
+In the squared distance $2(1-C_{s,ij})$ the first-order term is
+$\delta\, w^\top Rw$ for $w=e_i/v_i-e_j/v_j\perp v$, since the
+projection term only contributes at second order.
+Hence $1-C_{s,ij}^k\asymp\min(1,k\delta)$ uniformly in $k$.
+Integrating against $d\delta/\delta$ near zero gives a quantity
+comparable to $\log(1+k)$. Now use Tonelli and
+$-\log J_s\sim 1-J_s$ as $J_s\to1$, with both losses zero at
+equality. For bounded Lipschitz $f$ one can also use
+$(a_i-a_j)^2\le |f(Z_i)-f(Z_j)|$ directly, giving
+$1-J_s^0=O(\sqrt\delta)$.
+\end{proof}
+
+Even a bounded density can give an infinite integral. In one
+dimension use disjoint intervals of lengths $2^{-n}$ in $[0,1]$,
+$n\ge1$. In interval $n$ alternate values one and two in strips
+of width $h_n=\exp(-4^n)$, allowing a shorter final strip. Set
+the density to one elsewhere and normalize. For two sites at
+the negative end the conditional standard deviation of $Z_j$
+given $Z_i$ is comparable to $\sqrt\delta$ and the conditional
+mean differs from $Z_i$ by $O(\delta)$ on $[0,1]$. When
+$h_n\le\delta\le 2^{-4n}$ and $n$ is large, condition on $Z_i$
+in the middle half of interval $n$. Within distance $\sqrt\delta$
+of this point the conditional density is bounded below by
+$c/\sqrt\delta$ and a fixed fraction of the length has the opposite
+value. Thus the expected squared difference is at least $c'2^{-n}$.
+Integration on this range alone gives a lower bound growing like
+$2^{-n}4^n$, proving divergence.
 
 \subsection{Determinantal processes and free fermions}
 The covariance proof of \eqref{fullvar} applies to every real symmetric matrix
@@ -1428,7 +1599,7 @@ inputs is
  2\min(1,\Lambda)\quad\text{with the unequal weights }v_i .
 \]
 \end{proposition}
-The optimal global constants are not known. For the Hermite method in Brascamp--Lieb stability
+The exact global constants remain open. For the Hermite method in Brascamp--Lieb stability
 compare Ammari \cite[Section~3]{Ammari}.
 
 \begin{proof}
@@ -1696,6 +1867,17 @@ also bounds $Z_p-Z_{p_*}$ below by
 $\Pr(|S|=1)(\int_0^1 p(s)\,ds-p_*)$.
 
 In terms of the principal exponent $\lambda$, with $\Tr U(1)=2\cosh\lambda$, the periodic estimate of Mierczy\'nski \cite[Example~1.4]{Mier} gives the stronger bound $\lambda\ge2u\int_0^1\sqrt p$.
+Here it has a direct remainder formula. Start the system at a
+positive eigenvector of $U(1)$ for $\ee^\lambda$, which exists
+since all entries are positive and the determinant is one.
+The ratio $r$ of the second component to the first stays positive
+and periodic. Integrating the logarithmic derivatives of the
+two components gives $\lambda=2u\int r=2u\int p/r$, whence
+\[
+ \lambda-2u\int_0^1\sqrt p\,ds
+ =u\int_0^1\frac{(r-\sqrt p)^2}{r}\,ds .
+\]
+Equality forces $r'=2u(p-r^2)=0$ and thus constant $p$.
 
 \section{Comparison of center and width, and limiting cases}\label{sec:limits}
 \subsection{The second variation for a loop}
@@ -1760,26 +1942,32 @@ Expanding at $v=1$ bounds the best coefficient of $H_f^2$ in the
 log deficit by $\beta-u^2/\sinh^2u\le2(\beta-1)$.
 
 \subsection{Small root weights}
-Fix the graph and let $x\downarrow0$. For smooth $f$ bounded above
-and away from zero with bounded first two derivatives,
+Fix arbitrary positive root weights and replace $X$ by $xX$
+with $x\downarrow0$. Write $B=\Tr A$, $V_F=\Tr(A-A^2)$ and
+$J=\mathbb E\prod_i f(Z_i)^{\theta_i}$. For a smooth probability
+density $f$ bounded above and away from zero with bounded first
+two derivatives,
 \[
- \lim_{x\downarrow0}\frac{-\log J_x^{\rm graph}(f)}{B-1}
+ \lim_{x\downarrow0}\frac{-\log J}{B-1}
  =2\int|\nabla\sqrt f|^2d\gamma-\int f\log f\,d\gamma .
 \]
-Indeed use $B$ as parameter. At $B=1$ all vectors coincide, and
-differentiating the powers contributes $\int f\log f\,d\gamma$
-to the derivative of $J_x^{\rm graph}$. The scalar covariance
-$C=mA/B$ has fixed diagonal and every row sums to $m/B$.
-By Gaussian integration by parts the covariance contribution is
+Indeed use $B$ as parameter, since $B'(x)$ has a positive finite
+limit by the spectral formula. At $B=1$ all standardized vectors
+coincide and $\theta_i=\pi_i=x_i/\sum_j x_j$. Differentiating
+the powers contributes $\int f\log f\,d\gamma$ to the derivative
+of $J$. Put $v_i=\sqrt{\pi_i}$ in this calculation. The standardized
+covariance $C_{ij}=A_{ij}/\sqrt{\theta_i\theta_j}$ has fixed diagonal.
+Differentiating at $B=1$, where $A=vv^\top$, gives
 \[
- \frac1{2m^2}\sum_{i\ne j}\frac{d C_{ij}}{dB}
-      \int f|\nabla\log f|^2d\gamma
- =-\tfrac12\int f|\nabla\log f|^2d\gamma
- \quad\text{at } B=1.
+ \sum_{i,j}\pi_i\pi_j \frac{dC_{ij}}{dB}
+ =v^\top\frac{dA}{dB}v-\sum_i\frac{d\theta_i}{dB}=-1
 \]
-Differentiate first at $x>0$. The spectral formula makes $C$ smooth
-down to zero and $dB/dx$ has a positive finite limit, so bounded
-convergence gives the endpoint derivative. Since $V_F/(B-1)\to1$,
+since $Av=v$ for all $x$. By Gaussian integration by parts the
+covariance contribution is therefore
+$-\frac12\int f|\nabla\log f|^2d\gamma$. Differentiate first for
+$x>0$ and use smoothness of the covariance down to zero and bounded
+convergence to obtain the endpoint derivative.
+Since $V_F/(B-1)\to1$,
 \eqref{varbound} recovers a Gaussian logarithmic Sobolev stability estimate.
 That inequality was used in the proof.
 
@@ -1819,6 +2007,17 @@ arXiv:0806.4472, 2009.
 \href{https://arxiv.org/abs/2611.39551}{Sharp quantitative stability of
 extremizable Brascamp--Lieb inequalities},
 arXiv:2611.39551, November 2026.
+\bibitem{AF} B. Ammari and A. Figalli,
+\href{https://arxiv.org/abs/2612.02326}{Quantitative stability without optimizers: sharp Gaussian approximation
+for Brascamp--Lieb inequalities},
+arXiv:2612.02326, December 2026.
+\bibitem{BCCT} J. Bennett, A. Carbery, M. Christ and T. Tao,
+\href{https://arxiv.org/abs/math/0505065}{The Brascamp--Lieb inequalities: finiteness, structure and extremals},
+Geom. Funct. Anal. \textbf{17} (2008), 1343--1415.
+\bibitem{LH} A.-J. Li and Q. Huang,
+\href{https://arxiv.org/abs/2611.22143}{Continuous improved H\"older and reverse H\"older inequalities for
+Gaussian random vectors},
+arXiv:2611.22143, November 2026.
 \bibitem{DEFFL} J. Dolbeault, M. J. Esteban, A. Figalli,
 R. L. Frank and M. Loss,
 \href{https://arxiv.org/pdf/2209.08651#page=5}{Sharp stability for Sobolev

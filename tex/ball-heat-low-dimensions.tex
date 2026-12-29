@@ -7,17 +7,14 @@
 \numberwithin{equation}{section}
 \newcommand{\R}{\mathbb R}
 \newcommand{\ee}{\mathrm e}
-\title[Heat traces of balls in low dimensions]{Heat trace comparison for balls in dimensions one, two and three}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\title[Heat traces of balls in low dimensions]{Heat trace comparison for balls in dimensions one through four}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35K08; Secondary 35P15, 52A22, 60J65}
 \keywords{Heat trace, Dirichlet Laplacian, ball, Brownian bridge, mixed volumes}
 \begin{document}
 \begin{abstract}
 With a natural normalization of time, we compare the Dirichlet heat traces of
-the unit balls in dimensions one, two and three. The trace in the higher
-dimension is larger at every time, both from dimension one to two and from
-dimension two to three. The proofs combine convex geometry of the Brownian bridge at short times with
-trial functions at long times. The second comparison uses interval arithmetic on a finite range of times.
+the unit balls in dimensions one through four. The normalized trace increases strictly with dimension at every time. For every fixed pair of consecutive dimensions the comparison holds at sufficiently short times by convex geometry of the Brownian bridge. The last two all-time comparisons use interval arithmetic on finite ranges of times.
 \end{abstract}
 \maketitle
 
@@ -32,7 +29,8 @@ that the first two terms of the expansion at $t=0$ do not depend on the dimensio
 \[
  H_d(t)=1-\sqrt{3\pi t}+O(t).
 \]
-We ask whether $H_{d+1}>H_d$ at every time, and we prove this for $d=1$ and $d=2$.
+For the heat coefficients of balls see Levitin \cite{Lev}.
+We ask whether $H_{d+1}>H_d$ at every time, and we prove this for $d=1,2,3$.
 
 \begin{theorem}\label{onetwo}
 For every $t>0$ one has $H_2(t)>H_1(t)$.
@@ -42,12 +40,16 @@ For every $t>0$ one has $H_2(t)>H_1(t)$.
 For every $t>0$ one has $H_3(t)>H_2(t)$.
 \end{theorem}
 
-The question for $d\ge3$ is open. By Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6]{Fra}, balls maximize the heat trace at given volume, and
+\begin{theorem}[computer assisted]\label{threefour}
+For every $t>0$ one has $H_4(t)>H_3(t)$.
+\end{theorem}
+
+The all-time question for $d\ge4$ remains open here. By Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6]{Fra}, balls maximize the heat trace at given volume, and
 the comparison of balls in different dimensions enters the study of heat trace bounds that are uniform in the
 dimension \cite{heatmain}. The results here are independent of that paper.
 
 The proof of Theorem~\ref{onetwo} in Section~\ref{sec:12} is elementary. Theorem~\ref{twothree} is proved in Section~\ref{sec:23}. Its
-short and long times are treated by hand, and the interval $[1/1000,3/20]$ by a computation in ball arithmetic.
+short and long times are treated by hand, and the interval $[1/90,3/20]$ by a computation in ball arithmetic. Section~\ref{sec:34} extends the argument to the four-ball.
 
 \section{From the interval to the disc}\label{sec:12}
 
@@ -130,21 +132,18 @@ centered normal with variance $S(1-S)$. Hence
  \mathbb E(MU^2)\le\mathbb EM/4.
 \]
 With $x=hM,y=hU$, survival requires $(\rho+x)^2+y^2\le1$.
-The radial integral with weight $2\rho$ is thus at most
-$(1-x)^2-y^2+2xy^2+y^4$. Indeed for $|y|\le1$ expand
-$(\sqrt{1-y^2}-x)^2$ and use $\sqrt{1-y^2}\ge1-y^2$.
-For $|y|>1$ the bound is nonnegative. Thus
+Since $\sqrt{1-y^2}\le1-y^2/2$ for $|y|\le1$, the radial integral with weight $2\rho$ is at most $(1-x-y^2/2)_+^2$, also when $|y|>1$. Dropping the positive part before squaring gives
 \[
- H_2(t)\le1-\sqrt{3\pi t}+2t+.314(6t)^{3/2}+.1(6t)^2 .
+ H_2(t)\le1-\sqrt{3\pi t}+2t+.157(6t)^{3/2}+.025(6t)^2 .
 \]
 
-In three dimensions let $R=\max_{u\in C}|u|$ and write $V$ for
+In three dimensions let $R$ be half the diagonal of the coordinate bounding box of $C$ and write $V$ for
 mixed volume divided by $\omega_3$. Put $a=V(B_3,B_3,C)$ and
 $b=V(B_3,C,C)$. Before extinction, $K_s+sC\subseteq B_3$ gives
 \[
  V(K_s,K_s,C)\le a-2sV(K_s,C,C)\le a-2s(1-sR)b,
 \]
-since $K_s$ contains $(1-sR)B_3$ when $sR<1$.
+since $K_s$ contains a translate of $(1-sR)B_3$ when $sR<1$. Indeed translate the center of the bounding box to zero. This translates $K_s$ and preserves all mixed volumes.
 The volume derivative divided by $\omega_3$ is $-3V(K_s,K_s,C)$,
 by the same polytope argument as above with facet areas replacing lengths
 (integrate first, then use continuity of mixed volumes).
@@ -160,32 +159,54 @@ is the angular average of $p^2-(p')^2$ by the planar area formula
 (or smooth approximation). In each fixed direction $(p,p')$ has law
 $(M,U)$, since the unique supporting point gives the tangential derivative.
 Thus $\mathbb Ea=\sqrt{\pi/8}$ and $\mathbb Eb=1/3$.
-Dropping the derivative term and using Jensen gives
-$\mathbb Eb^2\le\mathbb EM^4=1/2$.
-Bounding each squared coordinate by the sum of squares of its two
-one-sided maxima gives $\mathbb ER^2\le3$. Consequently
+To estimate the cubic error we use the range rather than the
+one-sided maximum. If $W$ is the range of one coordinate, integrating
+over translations of the bridge into an interval of length $D$ gives
 \[
- H_3(t)\ge1-\sqrt{3\pi t}+\tfrac83t-2\sqrt{3/2}(8t/3)^{3/2}.
+ \mathbb E(D-W)_+=D H_1(1/(6D^2))
+ =D-\sqrt{\pi/2}+2D\sum_{n\ge1}\ee^{-2n^2D^2}.
 \]
-For $0<t\le.001$ the combined errors are below $.50t$, less than $2t/3$.
+Since $\mathbb EW=2\mathbb EM$, the series term is
+$\mathbb E(W-D)_+$. Integrate it against $k(k-1)D^{k-2}$ for
+$k=2,4$. For $Y=W/2$ this gives
+$\mathbb EY^2=\pi^2/24$ and $\mathbb EY^4=\pi^4/480$.
+Thus $\mathbb ER^4=3\mathbb EY^4+6(\mathbb EY^2)^2$ by independence.
+In each plane the isoperimetric inequality bounds projected area
+divided by $\pi$ by the square of the mean half-width, by Cauchy's
+perimeter formula. Jensen over directions and planes gives
+$\mathbb Eb^2\le\mathbb EY^4$ by rotational invariance.
+Two applications of Cauchy--Schwarz give
+\[
+ \mathbb E(Rb)\le(\mathbb Eb)^{1/2}
+ (\mathbb ER^4\,\mathbb Eb^2)^{1/4}<.438 .
+\]
+Consequently $H_3(t)\ge1-\sqrt{3\pi t}+\frac83t-.876(8t/3)^{3/2}$.
+For $0<t\le1/90$ the combined errors are below $.656t$, less than $2t/3$.
 
 \smallskip\noindent\textit{Intermediate times.}
-On $[.001,3/20]$ take successive times in ratio $126/125$, clipping the
-last at $3/20$. The interval calculation in the supplementary program \texttt{check\_heat\_23.py}
-bounds the gap below by $.00032$ at every node. For $p=d/2$,
-differentiating twice in $\log t$ and using $H_d(t/2)\le1$ gives
-\[
- |(t\partial_t)^2H_d|\le2^p\sup_{x\ge0}((p-x)^2+x)\ee^{-x/2}
- \le2^p(p^2+2/\ee+16/\ee^2).
-\]
-The sum of these bounds is below 40. Linear interpolation in $\log t$
-therefore costs less than $40(.008)^2/8=.00032$.
+We enclose the gap on two overlapping intervals in logarithmic time.
+Cut off the Bessel zeros at $20$ in the disc and $24$ in space.
+Write $g(z)$ for the resulting truncated $H_3-H_2$ at $t=t_0\ee^z$,
+using $\ee^{dz/2}$ for the time power. For complex $|z|\le1.3$
+the absolute value of each truncated trace after normalization is
+bounded by $(\cos 1.3)^{-d/2}$, by comparison with $H_d(\Re t)\le1$.
+Hence $|g|<11$. For $h=.66$, $q=h/1.3$, Cauchy's estimates bound
+the Taylor remainder after degree 16 on $[-h,h]$ by
+$11q^{17}/(1-q)<.00023$.
 
-The program sums the squared Bessel zeros in the heat exponent,
-orders $l+(d-2)/2$ with multiplicities $1,2,2,\ldots$ in the plane
-and $2l+1$ in space. The zeros are cut off at 110 and 135 respectively.
-The spatial tail is discarded and the planar tail is bounded by
-$2\exp(-3\cdot110^2t/2)$ using $H_2(t/2)\le1$.
+The centers $.0214$ and $.078$ cover $[1/90,3/20]$ with this radius
+in log time. For the Taylor coefficients $g_j$ the program
+\texttt{check\_heat\_23.py} verifies in ball arithmetic
+\[
+ g_0-\sum_{j=1}^{16}|g_j|h^j>.0019,\quad .013
+\]
+respectively. Discard the spatial tail. The planar tail is at most
+$4\exp(-9\cdot20^2t/4)\le4\ee^{-10}<.00019$ by $H_2(t/4)\le1$.
+Both margins therefore suffice.
+
+The program expands the finite sums of exponentials in \eqref{Hd}
+using 49 and 67 zeros respectively, of orders $l+(d-2)/2$ with
+multiplicities $1,2,2,\ldots$ in the plane and $2l+1$ in space.
 Angular energy excludes $l$ above the cutoff. The alternating series
 excludes zeros up to 1. Thereafter $\sqrt x J_\nu(x)$ has equation
 coefficient $1-(\nu^2-1/4)/x^2\le5/4$, so consecutive zeros are
@@ -208,7 +229,7 @@ endpoint exceeds $3/1000$. Thus the first zero squared exceeds $23/4$.
 
 At $u=1/20$ the planar bridge bound gives
 \[
-H_2(u)\le 1-\sqrt{.15\pi}+.1+.314(.3)^{3/2}+.009<.48.
+H_2(u)\le 1-\sqrt{.15\pi}+.1+.157(.3)^{3/2}+.00225<.48.
 \]
 The first mode contributes at least $.6\ee^{-.9}>.24$. Propagating the remaining contribution
 from $u$ with decay rate at least $36$ gives
@@ -235,10 +256,106 @@ proving the claim. The decimal comparisons follow from $3.1415<\pi<3.1416$ and b
 $\ee^{-x}$ by the eighth and ninth Taylor sums at $x/4$ raised to the fourth power.
 \end{proof}
 
+\section{From the three-ball to the four-ball}\label{sec:34}
+We first give the short-time estimates in arbitrary dimension.
+Put $h=\sqrt{24t}/d$ as before. For $d\ge2$ write $U$ for the
+$(d-1)$ transverse coordinates at the longitudinal maximum $M$.
+For $z=hM+h^2|U|^2/2$ the radial integral is at most
+$(1-z)_+^d\le1-dz+\binom d2 z^2$ by Taylor's formula on $[0,1]$
+and positivity of the quadratic thereafter. Conditioning as in
+Section~\ref{sec:23} gives
+\[
+ \mathbb E|U|^2=(d-1)/6,\qquad
+ \mathbb E|U|^4=(d^2-1)/30,\qquad
+ \mathbb E(M|U|^2)\le .157(d-1).
+\]
+Thus
+\begin{equation}\label{generalupper}
+ H_d(t)\le1-\sqrt{3\pi t}+\frac{4(d-1)}d t+
+ \binom d2\left(.157(d-1)h^3+\frac{d^2-1}{120}h^4\right).
+\end{equation}
+
+For $d\ge3$ use normalized mixed volumes with repetitions indicated
+by brackets. Write $a=V(B_d[d-1],C)$ and $b=V(B_d[d-2],C[2])$.
+As above $\mathbb Ea=\sqrt{\pi/8}$, $\mathbb Eb=1/3$ and
+$\mathbb Eb^2\le\pi^4/480$. Indeed $a$ and $b$ are the averages of
+normalized lengths and areas of projections by the Kubota formula.
+The planar bridge law and the bound by mean half-width apply in
+every two-plane. With $R$ again half the bounding box diagonal,
+multilinearity and the inscribed translate used above give
+\[
+ V(K_s[d-1],C)
+ \le a-(d-1)sV(K_s[d-2],C[2])
+ \le a-(d-1)s(1-(d-2)sR)b .
+\]
+We used $(1-sR)_+^{d-2}\ge1-(d-2)sR$. After extinction the final
+right side is nonnegative. Integrating the volume derivative gives
+\[
+ H_d(t)\ge1-\sqrt{3\pi t}+\frac{4(d-1)}d t
+ -\frac{d(d-1)(d-2)}3 h^3\mathbb E(Rb),
+\quad
+ \mathbb ER^4=\frac{d\pi^4}{480}+d(d-1)(\pi^2/24)^2 .
+\]
+Together with Section~\ref{sec:12} and the planar lower estimate
+obtained by retaining the full area of $C$ there, this yields
+$H_d=1-\sqrt{3\pi t}+4(d-1)t/d+O_d(t^{3/2})$.
+Indeed $\mathbb E|C|=\pi/3$ in the plane and the omitted area is
+exponentially small in expectation by Cauchy--Schwarz and the
+second moment bound for normalized projected area. In particular
+every adjacent pair is strictly ordered for sufficiently small $t$.
+
+\begin{proof}[Proof of Theorem~\ref{threefour}]
+In dimension four the preceding moment bounds and Cauchy--Schwarz
+as in Section~\ref{sec:23} give $\mathbb E(Rb)<.504$.
+The cubic error coefficient in the lower bound for $H_4$ is below
+$7.41$. By \eqref{generalupper} the upper bound for $H_3$ has
+error at most $4.103t^{3/2}+1.423t^2$.
+Thus on $0<t\le1/1250$ the combined errors are below $t/3$,
+the difference of the linear terms.
+
+For $1/1250\le t\le .31$ use the log-time argument of
+Section~\ref{sec:23} with cutoffs $140,160$ for the respective
+Bessel zeros. In dimension four order $l+1$ has multiplicity
+$(l+1)^2$. The program \texttt{check\_heat\_34.py} isolates
+$2417$ and $3137$ zeros, respectively, and uses centers
+\[
+ .00130,\quad .00352,\quad .00955,\quad .0259,\quad .0703,\quad .1908 .
+\]
+With log radius $h_0=.5$ these cover the stated interval.
+For the truncated difference $H_4-H_3$ at each center it verifies
+$g_0-\sum_{j=1}^{24}|g_j|h_0^j>.0001$.
+On the complex circle of radius $1.3$ the bound is now
+$(\cos1.3)^{-3/2}+(\cos1.3)^{-2}<22$, giving a Taylor error below
+$2\cdot10^{-9}$. The discarded three-ball tail is at most
+$8\exp(-140^2/1250)<2\cdot10^{-6}$ by comparison at a quarter
+of the time. The four-ball tail only increases the difference.
+
+Finally the first four-ball eigenvalue is below $14.8$. At
+$r=\sqrt{14.8}$ the series for $2J_1(r)/r$ through index eight
+gives the upper bound
+$\sum_{j=0}^8(-3.7)^j/(j!(j+1)!)<-.003$.
+The second three-ball eigenvalue is above $19.5$, since the first
+degree-one root solves $\tan r=r$ in $(\pi,3\pi/2)$ and is above
+$4.42$ (there $\tan r<4$). Higher degrees increase the angular
+energy and the next radial root is $2\pi$.
+At $u=.07$ we have $H_3(u)<.46$ by \eqref{generalupper}, while
+its first term exceeds $.11$. Propagating the remainder gives
+\[
+ t^{-3/2}H_3(t)\le16.4\ee^{-13.15t}
+       +.35u^{-3/2}\ee^{-26(t-u)},\qquad
+ t^{-3/2}H_4(t)\ge18\sqrt t\,\ee^{-11.1t}\qquad(t\ge u).
+\]
+At $.31$ the upper bound is below $.316$ and the lower bound
+exceeds $.320$. These comparisons follow, for example, from
+the alternating exponential sums through degrees 10 and 11 at
+one eighth of the arguments, raised to the eighth power.
+Both upper terms decay faster than the lower one.
+\end{proof}
+
 \subsection*{Supplementary material}
-\begin{sloppypar}
-The program \texttt{check\_heat\_23.py} accompanies this paper. It uses ball arithmetic and proves the numerical part of Theorem~\ref{twothree}.
-\end{sloppypar}
+The programs \texttt{check\_heat\_23.py} and \texttt{check\_heat\_34.py}
+certify the intermediate intervals in Theorems~\ref{twothree} and
+\ref{threefour}. The second imports the three-ball routine from the first.
 
 \subsection*{Use of AI systems}
 The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).
@@ -251,6 +368,9 @@ J. Funct. Anal. \textbf{17} (1974), 227--237.
 \bibitem{Fra} R. L. Frank,
 \href{https://arxiv.org/abs/2207.05153}{Rearrangement methods in the work of Elliott Lieb},
 arXiv:2207.05153 (2022).
+\bibitem{Lev} M. Levitin,
+\href{https://doi.org/10.1016/S0926-2245(97)00016-8}{Dirichlet and Neumann heat invariants for Euclidean balls},
+Differential Geom. Appl. \textbf{8} (1998), 35--46.
 \bibitem{L} J. M. Luttinger,
 \href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
 J. Math. Phys. \textbf{14} (1973), 586--593.

@@ -14,12 +14,12 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\Tr}{\operatorname{Tr}}
 \title[Weak fields and position memory]{Weak fields and position memory}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 35K08, 49R05, 60J65, 81Q15}
 \keywords{Ashbaugh--Benguria inequality, Neumann eigenvalues, isoperimetric inequality, position autocovariance, restricted diffusion, heat kernel, polarizability}
 \begin{document}
 \begin{abstract}
-We compare the response of a confined particle to a weak uniform field, and the time for which it remembers its starting position, among domains in $\R^d$. For Dirichlet conditions at fixed first eigenvalue the ball minimizes the second-order response and all its resolvent shifts. The inequality contains the sharp Ashbaugh--Benguria bound for the ratio of the first two eigenvalues. For Neumann conditions at fixed volume the analogous inequality contains the Szeg\H o--Weinberger bound. We then compare the autocovariance of the position at each time. For both boundary conditions it is larger for every rectangular box than for the ball, and the ratio increases strictly in time. For small smooth deformations of the reflecting disc of the same area the ratio increases strictly at second order. The last result is computer assisted for finitely many Fourier modes.
+We compare the response of a confined particle to a weak uniform field, and the time for which it remembers its starting position, among domains in $\R^d$. For Dirichlet conditions at fixed first eigenvalue the ball minimizes the second-order response and all its resolvent shifts. The inequality contains the sharp Ashbaugh--Benguria bound for the ratio of the first two eigenvalues. For Neumann conditions at fixed volume the analogous inequality contains the Szeg\H o--Weinberger bound. We then compare the autocovariance of the position at each time. For both boundary conditions it is larger for every rectangular box than for the ball, and the ratio increases strictly in time. For noncircular reflecting domains of the same area sufficiently close to the disc in $H^{12}$ the ratio also increases strictly at all times. The proof treats all Fourier modes by heat kernel comparison and variational bounds.
 \end{abstract}
 \maketitle
 
@@ -82,21 +82,31 @@ For $t>0$, with $*$ denoting convolution in time,
 and the limit is strictly increasing in $t$.
 \end{theorem}
 
-\begin{theorem}[computer assisted for $3\le k\le23$]\label{thmsign}
+\begin{theorem}\label{thmsign}
 For every integer $k\ge3$ and every $t>0$ we have $h_k'(t)>0$.
 More generally, let $U_\eta$ be a smooth family of planar domains of area $\pi$ with $U_0$ the unit disc, whose
 first normal velocity does not come from a translation. Then at every $t>0$ the coefficient of $\eta^2$ in
 $\partial_t(c_{U_\eta}(t)/c(t))$ is strictly positive.
 \end{theorem}
 
-These statements concern the second variation. They contain no estimate that is uniform in $t$ for a fixed deformation. Whether $c_U\ge c_B$ holds for all domains is open. Section~\ref{limits} shows that even the transform comparison together with the sum rule and a larger leading surface term does not imply it for abstract spectral measures.
+The sign persists for actual deformations, with one neighborhood for all times.
+\begin{theorem}\label{localdisc}
+Suppose a reflecting domain of area $\pi$ has boundary
+$r=1+u(\theta)$ about some center, with $\|u\|_{H^{12}(\mathbb S^1)}$
+sufficiently small. Unless it is a disc,
+$c_U(t)>c(t)$ and $(c_U/c)'(t)>0$ for every $t\ge0$,
+using the right derivative at zero.
+\end{theorem}
+The high regularity here is for the remainder estimate. Whether $c_U\ge c_B$ holds for all domains is open. Section~\ref{limits} shows that even the transform comparison together with the sum rule and a larger leading surface term does not imply it for abstract spectral measures.
 
 \subsection*{Related work}
 Theorem~\ref{thmfield} follows the method of Ashbaugh and Benguria \cite{Chitifield}, with the trial function adapted to the shift $s$. Li, Tang and Zhang
 \cite[Theorem~1.2]{LTZfield} compare the unweighted sum of the
 first $d$ reciprocal gaps, and He, Li and Tang \cite{HLTmemory} the reciprocal Neumann
 eigenvalues. Here the weights are coordinate transition
-strengths and the sum is over the full spectrum. The values of $F_B(0)$ in dimensions two and three are known from restricted diffusion and from the Stark effect, see Corollary~\ref{ballvalue}. The relation of $c_U$ at short times to the surface area is due to Mitra, Sen and Schwartz \cite{MitraMemory}.
+strengths and the sum is over the full spectrum. The values of $F_B(0)$ in dimensions two and three are known from restricted diffusion and from the Stark effect, see Corollary~\ref{ballvalue}. The relation of $c_U$ at short times to the surface area is due to Mitra, Sen and Schwartz \cite{MitraMemory}, and the boundary formula at the start of
+Section~\ref{ripples} to Fr\o hlich et al.\ \cite{FJOK}. Stability of the Ashbaugh--Benguria inequality on convex domains, with the optimal power $5/2$ of the asymmetry, is proved by
+Huang, Zhou and Zou \cite[Theorem~1.2]{HZZ}.
 
 \section{The Dirichlet problem}\label{dirichlet}
 In this section we prove Theorem~\ref{thmfield}. Let $R$ be the radius of $B$.
@@ -144,7 +154,9 @@ forces $p(R)=0$.
 The Bessel product gives $m=2\sum_j(\rho_j^2-r^2)^{-1}$ for
 the positive zeros $\rho_j$ of the continued radial solution.
 Thus $m',m''\ge0$ and $q'\ge m\ge m(0)=\lambda/d$.
-By Payne, P\'olya, Weinberger and Thompson \cite{A}, $G\le4\lambda/d$.
+For the classical estimate $G\le4\lambda/d$ \cite{A}, test the gap
+with $x_i z$ and sum to get $G\int r^2z^2\le d$. Integration
+of $\operatorname{div}(xz^2)$ gives $d\le2(\lambda\int r^2z^2)^{1/2}$.
 Differentiating the equation for $k$ yields
 \[
  -k'''-((d+1)/r-2q)k''+
@@ -202,7 +214,7 @@ eigenvalue then makes the extended ground state a ball ground
 state, so the omitted set has zero Sobolev capacity. This proves Theorem~\ref{thmfield}.\qed
 
 \subsection{Consequences}
-\begin{corollary}[Ashbaugh and Benguria]\label{ab}
+\begin{corollary}[Ashbaugh and Benguria \cite{AB}]\label{ab}
 $\lambda_2(U)\le\lambda_2(B)$.
 \end{corollary}
 \begin{proof}
@@ -287,8 +299,24 @@ bound is the uniform average of $\Phi$ over $U$, minimized by
 filling the centered ball first. Strict increase gives the equality
 statement. \qed
 
+The same proof gives a quantitative estimate. Write
+$\mathcal A=\inf_y|U\mathbin{\triangle}(B+y)|/|U|$. Then
+\[
+ F_U(s)-F_B(s)\ge \frac{3Rg(R)}{8d}\mathcal A^2 .
+\]
+Indeed if a fraction $b$ of the centered ball is missing, the
+cheapest exchange removes the adjacent inner shell and fills
+the adjacent outer shell. In the volume coordinate $u\in[0,b]$
+their radii are $R(1\mp u)^{1/d}$. Inside, $g(r)\ge rg(R)/R$
+since $k$ decreases. Thus the loss relative to the boundary value
+of $\Phi$ is at least $Rg(R)(1-(1-u)^{2/d})\ge 2Rg(R)u/d$.
+Outside the gain is at least $2Rg(R)((1+u)^{1/d}-1)\ge Rg(R)u/d$,
+by the derivative on $[0,1]$. Integrate and use $2b\ge\mathcal A$.
+For the first nonzero eigenvalue alone a quadratic estimate, with sharp exponent, is due to Brasco and Pratelli \cite[Theorem~4.1]{BP}.
+Li and Wang \cite[Theorem~1.5]{LW} prove one for the sum of the reciprocals of the first $d$ nonzero eigenvalues.
+
 As in Corollary~\ref{ab}, the pole of $F_B$ at $-\lambda_2(B)$ gives the Szeg\H o--Weinberger
-inequality $\lambda_2(U)\le\lambda_2(B)$.
+inequality $\lambda_2(U)\le\lambda_2(B)$ \cite{Szego,Weinberger}.
 
 \subsection{Diffusion in a field gradient}
 At zero the explicit solution $k=(3R^2-r^2)/(2(d+2))$ gives
@@ -538,7 +566,8 @@ With outward normal $n$ and Neumann heat kernel $p_t$,
  c_U''(t)=\frac1{|U|}\int_{\partial U}\int_{\partial U}
  n(x)\cdot n(y)\,p_t(x,y)\,d\sigma_x\,d\sigma_y,\qquad t>0 .
 \]
-Indeed $\lambda_j\int_U x_i\psi_j=\int_{\partial U}n_i\psi_j$
+This is the formula of Fr\o hlich, Jespersen, \O stergaard and Kiselev \cite[eq.~(18)]{FJOK} for the velocity autocorrelation in a pore of
+arbitrary shape, summed over the coordinates. In every dimension it follows from Green's formula. Indeed $\lambda_j\int_U x_i\psi_j=\int_{\partial U}n_i\psi_j$
 by Green's formula. Sum the heat expansion, which converges
 smoothly for positive time. The second derivatives of $c_U$ and $c_B$ cannot be ordered for all times, because their integrals over $t$ are both $d$.
 The relation of short-time diffusion to surface area is classical
@@ -635,8 +664,7 @@ We prove the first part of Theorem~\ref{thmsign}, that is,
 \begin{equation}\label{sign}
  h_k'(t)>0\qquad(k\ge3,\ t>0).
 \end{equation}
-For $k\ge24$ the proof uses only estimates. For $3\le k\le23$
-it includes a finite interval calculation.
+We use a boundary collar at short times and retain the first radial mode at later times.
 
 Write $v_k=c h_k$. Since $v_k(0)=1$, the transform of $v_k$ is
 $(s+Q_2)/s^2$ and that of $v_k'$ is $Q_2/s$.
@@ -665,7 +693,7 @@ Write $A=M_1$, $B=\ee^{Gt}g/2$, $w=-B'$ and $P=(B*B)'$.
 Thus $B(0)=1$, $B(\infty)=\theta=2/(G-1)$,
 $A=GB+w$ and $P=B-B*w$. In particular
 \[
- P\ge 2\theta-1>.67,\qquad
+ P\ge 2\theta-1>.6736,\qquad
  L:=(A*B)'=A-A*w=GP+w-w*w .
 \]
 Here and below decimal bounds are outward. The first disc root
@@ -728,61 +756,124 @@ Differentiation now gives the useful scalar bound
 \end{equation}
 In particular $A*H\le2G(1-\theta)+1.41$ since $A\le G+F$.
 
-\emph{All indices at short times.}
-Take $T=9/2500$ and $0<t\le T$.
-Here $P\ge1-4\sqrt{t/\pi}>.86$. Gaussian Poisson summation gives
+\emph{A sharper bound on the subtracted kernel.}
+Put $T=.018$. In the frequency comparison above retain the lower
+bound $3/4$ for the potential. For $i\ge1$ write
+$n=(i+1/2)\pi$ and $z\cot z=1/2$ with $i\pi<z<n$.
+Then $n-z=\arctan(1/(2z))<1/(2z)$, so $n^2-z^2<1.1$.
+Thus $\delta_i\ge n^2-3.8$, in particular $\delta_i>18$.
+Poisson summation on the half-integer lattice, dropping the
+alternating correction starting with a negative term, gives
 \[
- w\le2\sum_{i\ge1}\ee^{-\pi^2i^2t}
- =F-1+2F\sum_{i\ge1}\ee^{-i^2/t}\le F-.99 .
+ w(t)\le\ee^{3.8t}(F(t)-2\ee^{-\pi^2t/4}).
 \]
-For a lower bound on $M_j$ keep just the outer collar of width
-$.18$, with Dirichlet data at its inner edge. Replacing the outer
-Robin condition by Neumann decreases the kernel (the original
-quadratic form has boundary term $-|u(1)|^2/2$). Raising the
-potential to $1.5j^2$ decreases it again. The reflected Gaussian
-series on this interval at the Neumann end yields
+In particular $w(T)<2.46$, $w(.08)<.48$. Also $w\le F-b$
+with $b=1.69$ up to $T$ and $b=1.4$ up to $.08$.
+Indeed $\ee^{3.8t}\le1+4.45t$ up to $.08$, and
+$2-4.45\sqrt{t/\pi}+2.6t$ decreases there.
+As $A\le G+F-b$ on each such interval,
 \[
- M_j(t)\ge F(t)\ee^{-1.5j^2t}(1-2\ee^{-.18^2/t})
- \ge .999 F(t)\ee^{-1.5j^2t}.
+ A*H\le1.41+(G-b)\,2(1-\theta).
 \]
-For $b=1.5j^2$ we have
-$b\int_0^t F(u)\ee^{-bu}du\ge2F(t)(1-\ee^{-bt})$
-by positive correlation of the two decreasing factors.
-It follows that $M_j+j^2 M_j*P\ge .999 F(t)$.
-To avoid losing a fixed fraction of the singular $F$ as $t\to0$,
-retain the actual factor $1-2\ee^{-.18^2/t}$ instead of $.999$
-in both terms. The loss $2F(t)\ee^{-.18^2/t}$ is below $.003$
-by evaluation at $T$. Finally
-$A*H\le1.41(1+2G\sqrt{t/\pi})$. Thus \eqref{pair} is strictly positive
-since $.86+.99-.003>1.41(1+2G\sqrt{T/\pi})$.
+This is below $1.97$ up to $T$ and $2.07$ up to $.08$.
+
+\emph{Short times, all angular indices.}
+For $t\le T$, $P\ge1-2\int_0^t w\ge1-4\sqrt{t/\pi}+3.38t$.
+This exceeds $.80$ up to $.01$ and $.75$ up to $T$.
+Restrict the radial operator to the outer collar of width $l$,
+with Dirichlet data at the inner edge. Replacing the outer Robin
+condition by Neumann decreases the kernel since the form loses
+the term $-|u(1)|^2/2$. Raising the shifted potential to
+$j^2/(1-l)^2-3$ decreases it again. The reflected Gaussian series
+at the Neumann end gives, for $z=j^2t/(1-l)^2$,
+\[
+ M_j(t)\ge F(t)(1-2\ee^{-l^2/t})\ee^{3t-z}.
+\]
+With $p$ a lower bound for $P$ up to $t$, substitution $s=tu^2$
+in the convolution yields
+\[
+ \frac{M_j+j^2 M_j*P}{F(t)(1-2\ee^{-l^2/t})}
+ \ge \ee^{-z}\left(1+3t+2p(1-l)^2z\int_0^1\ee^{z(1-u^2)}du\right).
+\]
+For $t\le.01$ take $l=.20,p=.80$. The right side is at least
+one since $1-u^2\ge1-u$. For $.01\le t\le T$ take $l=.24,p=.75$.
+It is then at least $.98$. Indeed after subtracting $.98\ee^z$
+inside the parentheses the quadratic truncation
+$.05-.1136z+.0876z^2$ is positive. For degree $n\ge3$ the
+coefficient multiplied by $n!$ is
+$.8664n\int_0^1(1-u^2)^{n-1}du-.98>0$, positive at three
+and increasing by integration by parts.
+The loss $2F(t)\ee^{-l^2/t}$ is at most $.21$ and $.344$
+respectively by evaluation at the right endpoints.
+In the second range $.02F(t)<.113$. Thus each combined kernel
+exceeds $F-.46$ and \eqref{pair} is positive since
+$.75+1.69-.46>1.97$.
 
 \emph{Later times.}
-It suffices for $t\ge T$ to verify
-\begin{equation}\label{finite}
- \overline{M_j(t)+.67j^2\int_0^t M_j(u)\,du}-w(t)>1.9,
-\end{equation}
-as $2G(1-\theta)+1.41-.67<1.9$.
-For $j\ge22$ the mass of $M_j$ is at least $a_j(0)=1/j$,
-and every rate is at least $j^2-G$ by the angular energy.
-Thus the integral term alone is at least
-$.67j(1-\ee^{-(j^2-G)T})>1.9+F(T)$. This covers $k\ge24$.
-
-For the remaining indices \eqref{finite} is verified in interval arithmetic, as follows. Start at $T$, multiply successive
-endpoints by $21/20$ until reaching one or more, then take a last
-interval out to infinity. On $[u,v]$ use $M_j(v)$, the primitive
-at $u$ and $w(u)$. Keep eight positive-root terms of $M_j$ for
-$j\ge2$, and eleven for $j=1$. For $w$ keep the ten positive rates
-from these eleven roots and add
+Write $N_j=M_j+.67j^2\int_0^t M_j$. By \eqref{pair} it suffices that
 \[
- 2\ee^{-121\pi^2 u}/(1-\ee^{-23\pi^2u})
+ \overline{N_j}-w>1.40\quad(T\le t\le.08),\qquad
+ \overline{N_j}-w>1.90\quad(t\ge.08).
 \]
-for the rest. Root brackets of radius $10^{-5}$ about six-place
-approximations are disjoint, above $j$ and checked by opposite
-derivative signs. For $j=1$ all eleven brackets lie below $11\pi$,
-so the frequency bound above precludes missing or extra roots
-there. For other $j$ any omitted terms only improve the lower
-bound. The smallest interval lower endpoint exceeds $2.28$
-over the 117 intervals and 21 index pairs. This proves \eqref{finite}.
+We need only variational bounds on the lowest radial eigenvalue
+$\lambda$ of degree $j\ge2$. Completing the square with
+$f=j/r-jr+.45r(1-r^2)$ gives
+\[
+ \lambda\ge j^2+2j+.9=:L_j.
+\]
+Indeed $f(1)=0$ and the potential left after taking out
+$\int_0^1|u'-fu|^2r\,dr$ is
+$j^2/r^2-f'-f/r-f^2=L_j+(j^2-1.8)y-(.9j+.2025)y^2+.2025y^3$
+with $y=1-r^2$. This is at least $L_j$.
+For the upper bound use $r^j(1+jy/2)$, whose derivative vanishes at
+one and whose negative Laplacian in this sector is $2j(j+1)r^j$.
+Its Rayleigh quotient is
+\[
+ U_j=2j(j+1)\frac{1+j/(2(j+2))}
+ {1+j/(j+2)+j^2/(2(j+2)(j+3))}.
+\]
+The integrated kernel is the boundary resolvent at $-G$. Testing
+its variational quotient (squared boundary value divided by shifted
+radial energy) with $r^j$ gives
+$\int_0^\infty M_j\ge1/(j-G/(2j+2))$.
+In each term of $N_j$ the coefficient of the decaying part relative
+to that in $M_j$ is at least $1-.67j^2/(L_j-G)>0$.
+Keeping the first decay gives
+\[
+ N_j\ge\frac{.67j^2}{j-G/(2j+2)}
+ +\left(1-\frac{.67j^2}{L_j-G}\right)
+ \frac{2U_j}{U_j-j^2}\ee^{-(U_j-G)t}.
+\]
+With $x=\ee^{-18(t-T)}$ we have $w\le2.46x$. For clarity the
+last display gives $N_j\ge a+b x^{r/18}$ with
+\[
+\begin{array}{c|ccccc}
+ j&2&3&4&5&6\\\hline
+ a&1.86&2.34&2.92&3.55&4.18\\
+ b&1.60&1.61&1.43&1.19&.93\\
+ r&6&15&26&39&55
+\end{array}
+\]
+Use $3.389<G<3.39$ and the exponential series through degree
+seven as a lower bound for $\exp(-(U_j-3.389)T)$.
+
+For $t\ge.08$ the constants alone suffice since $N_1\ge G\theta>2.83$
+and $w<.48$. For $k\ge7$ use $.67(k-1)$ at all $t\ge T$.
+For the other pairs on $[T,.08]$ proceed as follows.
+For $k=3$ use $N_1\ge2.83+w$ and $x^{15/18}\ge x$.
+For $k=4$ the geometric mean of the two decays exceeds $1.51x$,
+so the difference is at least $2.39+1.51x-2.46x$.
+For $k=5,6$ the mean decay is at least $x^{39/18}$ and
+$.8x^{55/18}$ respectively. Subtracting $2.46x$ gives decreasing
+functions on $[0,1]$, so it suffices to use $x=1$. In all cases
+the required strict inequalities follow.
+In fact the bounds above give, uniformly,
+\begin{equation}\label{uniformslope}
+ (\ee^{Gt}v_k)'\ge 10^{-3}\qquad(k\ge3,\ t>0).
+\end{equation}
+For the three ranges use respectively $.75+1.69-.46-1.97$,
+$.6736+1.40-2.07$ and
+$.67+1.90-2G(1-\theta)-1.41$.
 Since $v_k(0)=1$ and $\ee^{Gt}c(t)$ decreases,
 \eqref{sign} follows.
 
@@ -828,6 +919,79 @@ families above. They converge in $C^2$ for smooth velocity. By
 continuity of the Hessian the desired coefficient is the limit of
 $\sum_{k=3}^N |b_k|^2 h_k'(t)$. Any one nonzero term bounds the limit
 strictly away from zero at that time by \eqref{sign}. \qed
+
+\subsection{One neighborhood for all times}
+We prove Theorem~\ref{localdisc}. Use the area-normalized chart
+above and shift the center so that $f$ has no first harmonic.
+This is possible by the implicit function theorem, since moving
+the center by $h$ changes the radial function of the disc to
+first order by $-h\cdot e_r$. The resulting $H^{12}$ norm stays
+small. Indeed the new polar angle is a diffeomorphism close to
+the identity, and inversion and composition are continuous in
+$H^{12}$ here, by the chain rule and change of variable.
+Put
+\[
+ D_f(t)=\ee^{Gt}c_{U_f}(t),\qquad
+ a^2=\pi^{-1}\int_0^{2\pi} f^2\,d\theta
+     =\sum_{k\ge3}|b_k|^2 ,
+\]
+with the Fourier convention above. We may assume $a>0$.
+The same rotation argument and \eqref{uniformslope} show that
+the linear term in $D_f'(t)$ vanishes and its quadratic term
+is at least $10^{-3}a^2$ for every $t>0$.
+
+We detail the control of the remainder. For each fixed
+$0<\epsilon<G$ it is bounded by
+\begin{equation}\label{timerem}
+ C_\epsilon\ee^{\epsilon t}\|f\|_{C^2}^3,\qquad t>0,
+\end{equation}
+in a fixed small ball in $C^2$. For $t\ge1$ use the pulled-back
+Neumann operator $A_f$ without adding one. Take the two rays
+$z=G-\epsilon+r\ee^{\pm i\pi/4}$, $r\ge0$.
+At $f=0$ the resolvent is uniformly bounded from $(H^1)^*$ to
+$H^1$ since $\sup_{\lambda\in\{0\}\cup[G,\infty)}
+(1+\lambda)/|z-\lambda|$ is bounded there. This persists on a
+small complex ball by the form estimate above. For small real
+$f$ the rays enclose all the positive eigenvalues on their right
+by continuity of the first gap. The constant mode is absent by
+centering. In the contour integral for $D_f'$ the factor
+$(G-z)\ee^{(G-z)t}$ thus gives a bound $C_\epsilon\ee^{\epsilon t}$
+on the analytic continuation, using bilinear pairings.
+
+For $0<t\le1$ use instead the Laplace contour
+$\arg s=\pm3\pi/4$, $|s|\ge1/t$, joined through $1/t$.
+Here $R_f=(s+A_f)^{-1}$ is uniformly bounded from $(H^1)^*$
+to $H^1$ by rotated coercivity, also for small complex $f$.
+For each pulled-back centered coordinate $X\in H^1$,
+\[
+ R_fX=s^{-1}(X-R_f A_f X),\qquad
+ \|R_f X\|_{H^1}\le C/|s|.
+\]
+We use $A_f:H^1\to(H^1)^*$ in the form sense.
+The transforms for the coordinate covariance and its derivative
+are therefore both $O(1/|s|)$, by pairing $R_fX$ with $X$ and
+with $-A_fX$, respectively, with the volume normalization.
+The integral of $|\ee^{st}|\,|ds|/|s|$ is uniformly bounded by
+scaling. This bounds the continuation also at short times.
+Cauchy's estimate along the line through $f$ proves \eqref{timerem}.
+
+For the disc $D_0'\le0$ and $|D_0'(t)|\le C\ee^{-\gamma t}$
+for some $\gamma>0$, by the separation of the next distinct
+level and the sum rule. Choose $\epsilon<\min(G,\gamma/24)$
+and $T_a=3\log(1/a)/\gamma$. Sobolev embedding and interpolation give
+\[
+ \|f\|_{C^2}^3\le C\|f\|_{H^3}^3
+ \le C a^{9/4}\|f\|_{H^{12}}^{3/4}.
+\]
+Through time $T_a$ the remainder is therefore $O(a^{17/8})$.
+It follows that $D_f'-D_0'\ge 10^{-3}a^2/2$ there, including
+zero by the sum rule and continuity. At $T_a$ this gives
+$D_f'>0$ since $|D_0'|\le Ca^3$. Now $D_f$ is convex, being
+a positive sum of exponentials even after the shift. Thus
+$D_f'-D_0'>0$ persists forever. Finally $D_f(0)>D_0(0)$ by
+minimizing the second moment about the centroid at fixed area.
+The positive difference divided by the positive nonincreasing
+$D_0$ has positive derivative. This proves the theorem.\qed
 
 \section{What the transform comparison does not determine}\label{limits}
 The inequalities of Theorems~\ref{thmfield} and \ref{thmneumann} together with the sum rule $\sum_jW_j\Delta_j=d$ do not imply an inequality for $c_U$ at each time. We first show this for abstract spectral measures.
@@ -929,7 +1093,7 @@ Thus one may prescribe the excess $L=(|\partial U|-|\partial B|)/V$ for a smooth
 reflecting nonball of equal volume. Whether a domain can exhibit the time deficit remains open.
 
 \subsection*{Supplementary material}
-The program \texttt{check\_ripple\_sign.py} verifies \eqref{finite} for $3\le k\le23$ in interval arithmetic.
+The program \texttt{check\_ripple\_sign.py} independently checks $\overline{N_j}-w>1.9$ for $3\le k\le14$ from $t=.0036$ onwards in interval arithmetic.
 
 \subsection*{Use of AI systems}
 The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).
@@ -938,6 +1102,25 @@ The arguments, the text and the programs were developed with the AI systems Code
 \bibitem{A} M. S. Ashbaugh, Isoperimetric and universal inequalities for eigenvalues, in
 \emph{Spectral Theory and Geometry}, London Math. Soc. Lecture Note Ser. \textbf{273},
 Cambridge Univ. Press, 1999, pp.~95--139.
+\bibitem{AB} M. S. Ashbaugh and R. D. Benguria,
+\href{https://doi.org/10.2307/2946578}{A sharp bound for the ratio of the first two eigenvalues of Dirichlet Laplacians and extensions},
+Ann. of Math. \textbf{135} (1992), 601--628.
+\bibitem{BP} L. Brasco and A. Pratelli,
+\href{https://doi.org/10.1007/s00039-012-0148-9}{Sharp stability of some spectral inequalities},
+Geom. Funct. Anal. \textbf{22} (2012), 107--135.
+\bibitem{FJOK} A. F. Fr\o hlich, S. N. Jespersen, L. \O stergaard and V. G. Kiselev,
+\href{https://doi.org/10.1016/j.jmr.2008.06.009}{The effect of impermeable boundaries of arbitrary geometry on the apparent diffusion coefficient},
+J. Magn. Reson. \textbf{194} (2008), 128--135.
+\bibitem{HZZ} L.-H. Huang, Y. Zhou and W. Zou,
+\href{https://arxiv.org/abs/2610.31223}{Sharp quantitative stability of the Ashbaugh--Benguria inequality},
+arXiv:2610.31223.
+\bibitem{LW} Y. Li and Z. Wang,
+\href{https://arxiv.org/abs/2607.19008}{Spectral and geometric stability for the reciprocal sum of Neumann eigenvalues},
+arXiv:2607.19008.
+\bibitem{Szego} G. Szeg\H o, Inequalities for certain eigenvalues of a membrane of given area,
+J. Rational Mech. Anal. \textbf{3} (1954), 343--356.
+\bibitem{Weinberger} H. F. Weinberger, An isoperimetric inequality for the $N$-dimensional free membrane problem,
+J. Rational Mech. Anal. \textbf{5} (1956), 633--636.
 \bibitem{MitraMemory} P. P. Mitra, P. N. Sen and L. M. Schwartz,
 \href{https://doi.org/10.1103/PhysRevB.47.8565}{Short-time behavior of
 the diffusion coefficient as a geometrical probe of porous media},

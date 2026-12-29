@@ -14,7 +14,7 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\Tr}{\operatorname{Tr}}
 \title[A dimension-uniform heat trace bound]{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 35K08, 47A75, 60J65, 05C30}
 \keywords{Dirichlet Laplacian, heat trace, Riesz means, spectral zeta function, Brownian excursion, Airy function}
 \begin{document}
@@ -24,10 +24,10 @@ is at most $V(4\pi t)^{-d/2}\exp(-(\pi\ee/6)\,d\,tV^{-2/d})$ for every $t>0$,
 and that $\pi\ee/6$ is the largest constant that serves all dimensions.
 This contains the conjecture of Harrell and Hermi, which has the rate $1$ in
 place of $\pi\ee d/6$, and its consequences for the spectral zeta function and
-other positive transforms. We give two proofs. One compares Cartesian powers of
+other positive transforms. We give two proofs of the heat bound. One compares Cartesian powers of
 the domain with a ball in high dimension and then with a harmonic oscillator.
 The other places Gaussian variables on a cycle graph. A third argument, based on
-the semigroup law and the sharp inequality of Young, takes a few lines and gives
+the semigroup law and the sharp inequality of Young, gives
 the rate $4\pi\ee d/27$. We determine the exponential growth of the counting
 function of balls as the dimension grows, and the best rate in a fixed dimension
 up to $o(d^{-3/5})$ relative to $d$. The corrections involve the first zero of the
@@ -39,7 +39,11 @@ interpretation in terms of labelled trees.
 \section{Introduction}\label{sec:intro}
 Let $\Omega\subset\R^d$ be open with $0<V=|\Omega|<\infty$, and let
 $Z_\Omega(t)=\sum_j\exp(-t\lambda_j)$ for the eigenvalues of the
-positive Dirichlet Laplacian, counted with multiplicity.
+positive Dirichlet Laplacian, counted with multiplicity. We take the
+form domain $H^1_0(\Omega)$, including for unbounded or disconnected
+sets. Domination by the free kernel makes the semigroup at time
+$t/2$ Hilbert--Schmidt, with squared norm at most $V(4\pi t)^{-d/2}$.
+Thus the spectrum is discrete and the trace finite.
 Harrell and Hermi \cite[eq.~(4.8)]{HH} conjectured the usual Kac bound
 with an extra factor $\exp(-tV^{-2/d})$, that is,
 \begin{equation}\label{HHconj}
@@ -71,7 +75,7 @@ conjectures of \cite{HH} on zeta functions and other transforms
 (Corollary~\ref{transform}). For \eqref{HHconj} alone there is a short proof.
 
 \begin{theorem}\label{short}
-For every $d\ge1$, every open $\Omega\subset\R^d$ of finite volume $V$ and every $t>0$,
+For every $d\ge1$, every open $\Omega\subset\R^d$ of volume $0<V<\infty$ and every $t>0$,
 \[
  Z_\Omega(t)\le\frac{V}{(4\pi t)^{d/2}}\exp\Bigl(-\frac{4\pi\ee}{27}\,d\,tV^{-2/d}\Bigr).
 \]
@@ -79,7 +83,8 @@ For every $d\ge1$, every open $\Omega\subset\R^d$ of finite volume $V$ and every
 
 The constant $4\pi\ee/27=1.2651\ldots$ is smaller than $\pi\ee/6=1.4232\ldots$. The proof uses only
 the semigroup law, the comparison with the free heat kernel and the sharp form of
-Young's inequality.
+Young's inequality. Even the two-step estimate in Proposition~\ref{twostep}
+has rate greater than one in dimension one.
 
 The last statement in Theorem~\ref{main} concerns a single constant for all dimensions. In a fixed dimension the
 best rate is larger. Theorem~\ref{rate} and Corollary~\ref{next} show that it is
@@ -89,7 +94,12 @@ best rate is larger. Theorem~\ref{rate} and Corollary~\ref{next} show that it is
 \]
 where $\alpha$ is the smallest positive zero of $\operatorname{Ai}(-x)$. On the time scale $tV^{-2/d}\asymp1/d$ the
 normalized heat trace of the ball converges to an explicit transform of the area under a Brownian
-excursion (Theorem~\ref{exc}). The same excursion area governs the number of connected graphs with given excess,
+excursion (Theorem~\ref{exc}). The theorem also identifies the first
+scale on which the relative excursion approximation changes, at
+$\tau=\pi\ee d\,tV^{-2/d}$ of order $d^{3/4}$. At exponentially
+growing indices Proposition~\ref{productgap} compares the eigenvalues
+of products with those of a ball of the same volume.
+The same excursion area governs the number of connected graphs with given excess,
 and Section~\ref{sec:trees} expresses the limit through the Tutte polynomial of the complete graph.
 
 \subsection*{Earlier results}
@@ -110,7 +120,7 @@ consequences for transforms and relates the traces to quantum gases and to a Gau
 Section~\ref{sec:count} counts eigenvalues. Sections~\ref{sec:rate} and~\ref{sec:exc} treat the best rate in a fixed dimension.
 Section~\ref{sec:trees} connects the limit with labelled trees.
 The companion papers \cite{forests,moving,memorypaper,lowdim} treat Gaussian inequalities on graphs, moving domains,
-the dependence on a weak field, and the balls in dimensions one to three. No proof here depends on them.
+the dependence on a weak field, and the balls in dimensions one through four. No proof here depends on them.
 
 \section{Proof of the upper bounds}\label{sec:upper}
 
@@ -168,6 +178,44 @@ $Z_{\Omega^m}(s)^{1/D}=Z_\Omega(s)^{1/d}$ stays fixed. The min--max step can als
 for the spectral measure of $K$ at the ball modes, summed over $j$.
 \end{remark}
 
+\subsection*{The cost of confinement}
+Write $F_\Omega=-t^{-1}\log Z_\Omega(t)$ and
+$F_0=-t^{-1}\log[V(4\pi t)^{-d/2}]$. The reference value uses the
+free diagonal integrated over $\Omega$. Theorem~\ref{main} says that
+\[
+ F_\Omega-F_0\ge \frac{\pi\ee}{6}\,dV^{-2/d}.
+\]
+For a smooth bounded domain, the ratio $Z_\Omega(t)\ee^{tF_0}$ is
+the probability that a bridge with generator $\Delta$, starting at a
+uniform point and returning there at time $t$, stays in the domain.
+Thus the excess free energy is the negative logarithm of a survival
+probability divided by time. Section~\ref{sec:short} tests survival at
+one or two intermediate times. Section~\ref{sec:cycle} retains the
+whole path in the limit.
+
+One can see the bridge directly in the oscillator calculation.
+Let $B$ be a standard real Brownian bridge on $[0,1]$, with covariance
+$K(r,s)=\min(r,s)-rs$. The integral operator with kernel $K$ inverts
+$-d^2/dr^2$ with zero endpoints, as follows by differentiating twice.
+Its normalized sine coefficients for $B$ are therefore independent
+centered Gaussians of variances $(k\pi)^{-2}$, $k\ge1$. Parseval,
+Gaussian integration and Euler's product for $\sinh$ give
+\[
+ \mathbb E\exp\left(-\frac{u^2}{2}\int_0^1 B(r)^2\,dr\right)
+ =\prod_{k\ge1}\left(1+\frac{u^2}{k^2\pi^2}\right)^{-1/2}
+ =\left(\frac{u}{\sinh u}\right)^{1/2}.
+\]
+Consequently the coefficient of $u^2$ in $\log(\sinh u/u)$ is
+$\int_0^1 K(r,r)\,dr=1/6$. Indeed, the optimized logarithm above is
+\[
+ L(y)=-\log(\sinh u/u)+\tfrac12(q-1-\log q),
+ \qquad q=u^2/y=u\coth u.
+\]
+Since $q=1+O(u^2)$, the second term is $O(u^4)$. This identifies
+the initial slope with the bridge variance integrated over time.
+The global derivative inequality above is what makes the same
+coefficient work at every time.
+
 \section{A short proof of the conjecture}\label{sec:short}
 In this section $V=1$, $A(t)=(4\pi t)^{d/2}Z_\Omega(t)$, $f=1_\Omega$ and
 $g_r(z)=(4\pi r)^{-d/2}\exp(-|z|^2/(4r))$ is the free heat kernel. We first give a two-step argument, which is the
@@ -190,6 +238,10 @@ $g_{t/2}^2=(4\pi t)^{-d/2}g_{t/4}$. This gives
 \end{equation}
 A Brownian bridge of duration $t$ that stays in $\Omega$ is in
 $\Omega$ at its midpoint, and the right side keeps only this event.
+For clarity, with $C_p^2=p^{1/p}/(p')^{1/p'}$ and $p'=p/(p-1)$,
+the convolution constant from $L^p*L^q$ to $L^r$ is
+$(C_p C_q/C_r)^d$ and
+$\|g_s\|_q=(4\pi s)^{-d/(2q')}q^{-d/(2q)}$.
 For $0<a<1$ let $1/p=(1+a)/2$ and $1/q=1-a$. H\"older's inequality and
 the sharp form of Young's inequality \cite{BL} give
 \[
@@ -198,8 +250,11 @@ the sharp form of Young's inequality \cite{BL} give
 \]
 Let $T=\ee/(4\pi)$ and choose $a=2t/(5T)$ for $0<t\le T$. The first
 logarithm is then constant, and the right side is a convex function of
-$a$ which vanishes at $a=0$. It therefore lies below its chord on
-$[0,2/5]$, which gives $A(t)\le\ee^{-c_1dt}$ for $t\le T$. For $t=rT$ with $r\ge1$ use
+$a$ which vanishes at $a=0$. Indeed the second derivative is $2a/(1-a^2)$. It therefore lies below its chord on
+$[0,2/5]$, which gives $A(t)\le\ee^{-c_1dt}$ for $t\le T$.
+For the strict comparison with one, $2^{10}3^35^2/7^7<21/25$
+and $-\log(1-x)\ge x+x^2/2$ at $x=4/25$ suffice
+with $\pi>3.14$ and $\ee<2.72$. For $t=rT$ with $r\ge1$ use
 $Z_\Omega(t)\le Z_\Omega(T)^r$, which holds for any positive summable
 weights. Since $4\pi T=\ee$ this gives
 $A(t)\le\ee^{-c_1dt}\,(r\ee^{1-r})^{d/2}\le\ee^{-c_1dt}$.
@@ -237,6 +292,9 @@ We compare \eqref{mid} with two bounds of Goel. Let $V=1$ and let $R_d$ be the r
 \[
  A(t)\le1-d\left((d+1)^2+\frac{24(d+4)R_d^2}{(d+2)t}\right)^{-1/2}.
 \]
+Indeed $t^2\int_0^\infty\sum_j(z-\lambda_j)_+\ee^{-tz}dz=Z_\Omega(t)$.
+After normalization the averaging law for $tz$ is gamma of shape
+$2+d/2$ and unit scale, and the inverse square root is convex.
 Comparison of the moments of inertia of the ball and the centered unit cube gives
 $dR_d^2/(d+2)\le d/12$, hence $R_d^2\le d/6$ for $d\ge2$.
 For $t\le T_1=d/(3d+20)$ the radicand times $t^2/d^2$ is at most
@@ -254,8 +312,13 @@ In dimension one compare with the unit interval. Jensen's inequality on $[j-1,j]
 \]
 
 The bound before the last step of \cite[(1.3)]{Goel}, averaged in the same way, is \eqref{mid} with the Fourier
-multiplier $\exp(-t|k|^2/4)$ replaced by $\mathbb E(1+(d+2)t|k|^2/(12Y))^{-1}$, where $Y$ is gamma of shape $2+d/2$ and unit scale. Since $\mathbb E(1/Y)=2/(d+2)$, Jensen bounds this multiplier below by $(1+t|k|^2/6)^{-1}\ge\exp(-t|k|^2/4)$. Thus \eqref{mid} is stronger. A later preprint \cite[Corollary~3.3]{Goel2} keeps the Dirichlet condition. Near a smooth boundary it keeps the
-fraction $2/\sqrt{6\pi}=0.46\ldots$ of the boundary term and is better than \eqref{mid}.
+multiplier $\exp(-t|k|^2/4)$ replaced by $\mathbb E(1+(d+2)t|k|^2/(12Y))^{-1}$, where $Y$ is gamma of shape $2+d/2$ and unit scale. Since $\mathbb E(1/Y)=2/(d+2)$, Jensen bounds this multiplier below by $(1+t|k|^2/6)^{-1}\ge\exp(-t|k|^2/4)$. Thus \eqref{mid} is stronger. A later preprint \cite[Corollary~3.3]{Goel2} bounds $1-A(t)$ below
+by the Dirichlet heat content loss averaged at an exponential time
+of mean $t/6$. On a bounded smooth domain the loss at time $r$ is
+$2P\sqrt{r/\pi}+o(\sqrt r)$, with $P$ the perimeter. Averaging
+gives $P\sqrt{t/6}+o(\sqrt t)$ since $\Gamma(3/2)=\sqrt\pi/2$.
+This retains the fraction $2/\sqrt{6\pi}$ of the heat trace boundary
+term $P\sqrt{\pi t}/2$, improving on \eqref{mid} at short times.
 For a set of finite perimeter $P$ the
 double integral in \eqref{mid} is $P\sqrt{t/(4\pi)}\,(1+o(1))$ as
 $t\to0$ \cite[Theorem~3.3]{MPPP}. This is the fraction $1/\pi=0.31\ldots$ of the
@@ -281,8 +344,35 @@ For $2M\le t\le S$, Jensen gives $A(t)\le1-\ee^{-M/t}\le(1/2+t/M)^{-1}$ by $\tan
 Concavity of $\log(1/2+t/M)$ and $\log(5/2)>2/\ee$ give the claim between the endpoints.
 For $t\ge S$ use the logarithmic derivative bound above.
 
-In the plane $M=1/(6\pi)$ and $L=5\pi$, giving $c=6\pi/\ee>6.93$.
-The supplementary program \texttt{check\_heat\_slices.py} verifies $c>\pi\ee d/6$ for $2\le d\le14$ in rational arithmetic.
+For a planar domain of area $V$, Theorem~\ref{main} gives
+\[
+ Z_\Omega(t)\le\frac{V}{4\pi t}\exp\left(-\frac{\pi\ee}{3}\frac{t}{V}\right)
+ \qquad(t>0).
+\]
+The dimension-independent coefficient $\pi\ee/3\approx2.84658$ can replace
+$1$ in \eqref{HHconj} in every dimension. Indeed $\pi\ee d/6\ge\pi\ee/3$
+for $d\ge2$, and the interval estimate above gives $2\pi^2/3>\pi\ee/3$
+for $d=1$. This common coefficient exceeds the $3/2$ deduced above from \cite{Goel} for $d\ge2$.
+The sharp constant per dimension in Theorem~\ref{main} is $\pi\ee/6$.
+The reflection argument
+gives $M=1/(6\pi)$ and $L=5\pi$ in dimension two, so the same inequality
+holds in the plane with the larger coefficient $6\pi/\ee\approx6.93436$.
+
+In fact $c>\pi\ee d/6$ throughout $2\le d\le14$. To see this, first note that
+\[
+ R_d^2=\Gamma(1+d/2)^{2/d}/\pi<.049(d+8).
+\]
+Indeed $R_d^2/(d+8)$ increases on this interval. With $x=d/2$ the sign of its logarithmic derivative is the sign of
+$x\psi(1+x)-\log\Gamma(1+x)-x^2/(x+4)$, where $\psi=(\log\Gamma)'$.
+The first two terms together are $\int_0^x t\psi'(1+t)\,dt\ge x-\log(1+x)$,
+by comparing $\sum_{j\ge1}(j+t)^{-2}$ with its integral from one.
+Now $4x/(x+4)-\log(1+x)$ increases from zero up to $x=8$ by differentiation.
+At $d=14$ use $7!<(3.14\cdot1.078)^7$.
+
+Thus $L/d-1/(2S)>250/49-40/11>1.46$, and $1/(\ee M)\ge6(d+1)/\ee$ by the cube comparison.
+Finally $S/M>f(d)=7(d+1)(d+2)/(5(d+8))$. This increasing function is below $16$ on the interval, so
+$1/2+S/M>(33/32)f(d)$. Its logarithmic lower bound $\log((33/32)f(d))$ is concave by differentiation and exceeds $.196d$ at both endpoints. Indeed $\ee^{.392}<3/2$ and $\ee^{2.744}<2.72^3/1.28$ by the exponential series. Since $S\pi\ee/6<.196$, this proves the assertion.
+The supplementary program \texttt{check\_heat\_slices.py} gives more detailed numerical rates.
 
 \section{Sharpness across dimensions}\label{sec:sharp}
 
@@ -362,8 +452,9 @@ also holds in the limit. Set $E(a)=2\pi\ee(a+1/2)^2$.
 If $E=E(a)$ with $a>0$, take $u=\frac12\log(1+1/a)$ and
 $s=u\tanh u/(\pi\ee)$. The identity in the sharpness proof yields
 $S(p)/D\le h(a)$.
-For $E=\pi\ee/2$ the bound follows by sending $s$ to infinity,
-and smaller energies are impossible.
+As $s\to\infty$, $u-y=O(u\ee^{-2u})$ gives
+$\log H(s)=-y/2+o(1)$. This yields the bound for $E=\pi\ee/2$
+with $h(0)=0$, and rules out smaller energies.
 \end{proof}
 
 For $a>0$ there are two distinct sources of lost entropy. At the chosen $s$,
@@ -437,9 +528,10 @@ positive covariances $C_{ij}$, and $p_m=\sum_jC_{1j}/C_{11}$ is the exponent in 
 decoupling inequality of Klein, Landau and Shucker \cite[Theorem~3]{KLS}.
 
 \subsection*{Passage to the heat trace}
-Choose $q={\bf1}_\Omega/V$. For unbounded $\Omega$ of finite volume
-use monotone convergence in the cyclic integral, truncating the set and
-passing to the limit in its volume. The kernel killed at the boundary
+Choose $q={\bf1}_\Omega/V$. For unbounded $\Omega$ of finite volume first multiply the cyclic
+inequality for $\Omega\cap B(0,R)$ by $|\Omega\cap B(0,R)|^{\beta_m}$.
+The integral then has only the free kernels and the set indicators,
+so monotone convergence applies as $R\to\infty$. The kernel killed at the boundary
 is bounded by the free kernel. The semigroup law therefore gives
 $V^{-\beta_m}Z_\Omega(t)\le\Tr A_m^m$.
 Now $\beta_m\to\beta=u\coth u$ and $\sigma_m^2\to t\coth u/(2u)$.
@@ -477,9 +569,29 @@ whenever the right side is finite.
 Integrate the exponential estimate against $d\mu$ using Tonelli's
 theorem. For the zeta estimate use $d\mu=t^{\rho-1}dt/\Gamma(\rho)$.
 \end{proof}
-Since $b_d>1$, this implies Conjecture 4.2 and (4.6) of \cite{HH}
+Since $b_d>1$, this implies the inequalities in Conjecture 4.2 and (4.6) of \cite{HH}
 with the latter's choice $d\mu=f(t)dt/t$. In (4.6) the shift $1$ can therefore be increased, while
 the prefactor in the heat estimate is forced by the leading small-time term, already on a cube.
+
+\subsection*{Spectral powers}
+Let $H_\Omega$ be the positive Dirichlet Laplacian and put
+$\delta=b_dV^{-2/d}$. For $0<m\le1$ and $t>0$ one has
+\begin{equation}\label{fraction}
+ \Tr\exp(-tH_\Omega^m)\le
+ \frac{V}{(2\pi)^d}\int_{\R^d}\exp\bigl(-t(|\xi|^2+\delta)^m\bigr)\,d\xi .
+\end{equation}
+For $m=1$ this is the exponential bound. For $0<m<1$ use
+\[
+ x^m=\frac m{\Gamma(1-m)}\int_0^\infty(1-\ee^{-rx})r^{-1-m}\,dr,
+\]
+by integration by parts. Restrict the integral to $[1/N,N]$ and
+call the resulting function $h_N$. Expanding the exponential shows
+that $\exp(-t h_N(x)-\varepsilon x)$ is a positive mixture of
+$\exp(-sx)$ with $s\ge\varepsilon>0$. Apply the transform corollary,
+writing the free diagonal as a Gaussian integral. Let $N\to\infty$
+by domination by $\ee^{-\varepsilon x}$ on both sides and then
+$\varepsilon\downarrow0$ by monotone convergence. For $m>1$ the
+function $\exp(-tx^m)$ is concave near zero, so this proof stops there.
 
 \subsection*{Quantum gases}
 A power of the trace counts distinguishable particles. With $w_i=\ee^{-t\lambda_i}$, the full tensor product counts ordered pairs.
@@ -536,6 +648,14 @@ the traces with the regularized Fredholm determinant of order
 $\lfloor d/2\rfloor+1$. The relation to zeta regularization requires
 additional hypotheses, as discussed in \cite[Section~4]{HL}.
 
+In the plane, integrating the reflection estimate of Section~\ref{sec:short}
+gives, for every integer $n\ge2$,
+\[
+ T_n\le\frac{V^n}{4\pi(n-1)}\left(\frac{\ee}{6\pi}\right)^{n-1}.
+\]
+In particular $T_2\le\ee V^2/(24\pi^2)$ and
+$T_3\le\ee^2 V^3/(288\pi^3)$.
+
 \subsection*{Zeta values and a Gaussian field}
 In dimensions two and three let $\xi_j$ be independent standard real
 Gaussians. With $\phi_j$ real orthonormal Dirichlet eigenfunctions put
@@ -555,9 +675,9 @@ For $|z|<\lambda_1/2$, the elementary Gaussian integral gives
        -\frac12\log(1-2z/\lambda_j)\right]
  =\sum_{n\ge2}\frac{2^{n-1}}{n}\,T_n z^n.
 \]
-For real $z$ take $r>1$ with $r|z|<\lambda_1/2$. The same convergent
-series at $rz$ bounds the $r$th moments of $\ee^{zW_N}$ uniformly,
-justifying passage to the limit. The Taylor coefficients give the
+Take $r>1$ with $r|z|<\lambda_1/2$. The series at $r\Re z$
+bounds $\mathbb E|\ee^{zW_N}|^r$ uniformly, justifying passage to
+the limit. The convergent series defines the logarithm vanishing at zero. The Taylor coefficients give the
 cumulants $\operatorname{cum}_n(W)=2^{n-1}(n-1)!\,T_n$ for $n\ge2$.
 In particular the preceding transform corollary bounds a fluctuation,
 \[
@@ -779,14 +899,26 @@ duration one, the formula of Darling and Louchard
 The occurrence of this transform in the ball comes from two factors.
 The radial spectrum gives $Q$, while the angular sum and the ball
 volume supply its normalization. The limit function $\ee^{-\tau/6}\Psi(\tau)$ is also in the preprint \cite[Sections~4 and 5]{Goelhigh}, which reaches it by the bridge argument given
-below and the Airy series. It appears there as an upper bound for all sets, on energies of order $d^2$. Theorem~\ref{exc} gives the asymptotics of the ball trace itself, with a relative error.
+below and the Airy series. It bounds averaged sectional heat traces there, in the study of energies of order $d^2$. Theorem~\ref{exc} gives the asymptotics of the ball trace itself, with a relative error.
 
 \begin{theorem}\label{exc}
-For any fixed $\delta,C>0$, uniformly for
-$\delta\le\tau=dy\le C d^{3/5}$ as $d\to\infty$,
-\begin{equation}\label{relative}
- Z_{B_d}(s)=H(s)^d\Psi(\tau)(1+o(1)),\qquad s=\tau/(\kappa d).
+Put $\tau=dy$, $s=\tau/(\kappa d)$ and $w_0=u(2d\coth u)^{1/3}$.
+Uniformly for $\delta\le\tau\le Yd$ with fixed $\delta,Y>0$,
+\begin{equation}\label{general}
+ \frac{Z_{B_d}(s)}{H(s)^d}
+ =\frac{2\sinh(2u)}{\sqrt{1+2u/\sinh(2u)}}
+   (\pi d)^{u\coth u/2}Q(w_0)(1+o(1)).
 \end{equation}
+The excursion approximation
+\begin{equation}\label{relative}
+ Z_{B_d}(s)=H(s)^d\Psi(\tau)(1+o(1))
+\end{equation}
+holds along every sequence $0<\tau=o(d^{3/4})$.
+If $\tau/d^{3/4}\to z\in(0,\infty)$, the ratio of $Z_{B_d}(s)$
+to $H(s)^d\Psi(\tau)$ tends instead to
+$\exp[-(2^{4/3}\alpha/9)z^{4/3}]$. If
+$\tau/d^{3/4}\to\infty$ with $\tau=O(d)$, the ratio tends to zero.
+
 In particular at fixed $\tau>0$,
 $(4\pi s)^{d/2}Z_{B_d}(s)\to\ee^{-\tau/6}\Psi(\tau)$.
 \end{theorem}
@@ -802,9 +934,18 @@ applies by min--max at every level, so
 For each fixed $j$ the Bessel zero expansion
 \cite[eq.~(10.21.32)]{DLMF} gives
 $\lambda_{\nu,j}=A+(2A)^{2/3}\alpha_j+O_j(\nu^{2/3})$.
-Indeed the radial eigenvalues are the squared positive zeros of
-$J_\nu$, and the leading Airy coefficient also follows by using
-$j$ compactly supported trial functions in the proof of \eqref{airy}.
+Here is a variational verification including the error term.
+Put $l=(2A)^{1/3}$ and $x=l(1-r)$. After subtracting $A$ and
+dividing by $l^2$, the new potential lies between $x$ and
+$x+C x^2/l$ on $0\le x\le l/2$, by Taylor's theorem. Multiply the
+first $j$ normalized Airy eigenfunctions by a smooth cutoff equal
+to one up to $l/4$, vanishing from $l/2$ onwards, with derivative
+$O(1/l)$. These functions and their first derivatives before cutoff
+decay exponentially by the Airy asymptotics \cite[\S 9.7(ii)]{DLMF}.
+Thus on their span the cutoff changes the norm and Airy form matrices
+by exponentially small amounts. The potential error is $O_j(1/l)$
+since the second moments are finite. Min--max gives the matching
+upper bound with error $O_j(l)$ in the original eigenvalue.
 The series for $Q$ converges for positive arguments, for instance by
 Neumann bracketing on successive unit intervals, replacing the potential
 on each by its minimum.
@@ -820,44 +961,78 @@ With $p=\ee^{-2u}$, the probability generating function of $\ell$ is
  \frac{1+pz}{1+p}\left(\frac{1-p}{1-pz}\right)^{d-1}.
 \]
 Thus $\ell$ is a sum of $d-1$ independent geometric variables on
-$\{0,1,\dots\}$ and an independent Bernoulli variable. Each geometric
-variable has variance $1/(4\sinh^2u)$ and bounded standardized third
-absolute moment as $p\to1$. Since
-$\mathbb E\nu=(d/2)\coth u+O(1/u)$ and
-$v=(d/2)\coth u\,(1+O((\log d)/d))$, the scaled centering error
-is $O((\log d)/\sqrt d)$. Hence by the Lyapunov central limit theorem
-$X$ converges in law to a centered normal of variance $1/2$ and
-$\mathbb E\ee^{-X^2}\to1/\sqrt2$.
+$\{0,1,\dots\}$ and an independent Bernoulli variable. The geometric variance is $1/(4\sinh^2u)$ and
+the standardized fourth moment is $7+p+p^{-1}$, bounded for
+$0<y\le Y$. Along any subsequence with $u\to u_0$,
+\[
+ \mathbb E\nu=(d/2)\coth u+O(1/u),\quad
+ v=(d/2)\coth u\,(1+O((\log d)/d)),\quad
+ b\operatorname{Var}\nu=\frac{u}{\sinh(2u)}+o(1).
+\]
+The scaled centering error is $O((\log d)/\sqrt d)$.
+Lyapunov's theorem thus gives a centered normal limit for $X$
+with variance $u_0/\sinh(2u_0)$, interpreted as $1/2$ at zero.
 
-Put $w=b(2v^2)^{2/3}$. On $|X|\le d^{1/8}$ we have
-$\nu/v=1+O(d^{-3/8})$, $b\nu^{2/3}=o(1)$, and
-$w_\nu-w=O(wd^{-3/8})=o(1)$ since
-$w\asymp\tau^{1/3}=O(d^{1/5})$. Here $w$ is bounded away from zero.
-Consequently $Q_\nu(b)/Q(w)\to1$ uniformly on this window.
-To see relative convergence, multiply both sums by $\ee^{\alpha w}$.
+Write $\widehat w=b(2v^2)^{2/3}$. Stirling gives
+$2\kappa R_d^2=d+\log(\pi d)+O((\log d)^2/d)$, whence
+\[
+ \widehat w=w_0+O(d^{-2/3}\log d),\qquad
+ u^2/b=(u\coth u)(d+\log(\pi d))/2+o(1).
+\]
+Here $\widehat w$ stays bounded away from zero and is $O(d^{1/3})$.
+On $v/2\le\nu\le2v$ we have
+\[
+ |w_\nu-\widehat w|\le C\widehat w(|X|/\sqrt d+v^{-2}),
+ \qquad b\nu^{2/3}=O(d^{-1/3}),
+\]
+since $\nu/v-1=X\sqrt b/u$ and $b\asymp u^2/d$.
+For bounded $X$ it follows that $Q_\nu(b)/Q(\widehat w)\to1$
+uniformly. Indeed multiply both sums by $\exp(\alpha\widehat w)$.
 The fixed-level differences tend to zero by the radial expansion,
 and the linear comparison bounds the tails by a constant times
 $\sum_{j>J}\exp[-c(\alpha_j-\alpha)]$ for some $c>0$.
 The scaled denominator is at least one.
-Outside the window $Q_\nu(b)\le\sum_{j\ge1}\ee^{-b\pi^2j^2}
-=O(b^{-1/2})$ by the interval bound. Thus $\ee^{-d^{1/4}}$
-makes that contribution negligible even relative to
-$Q(w)\ge\ee^{-\alpha w}$. We obtain
-\begin{equation}\label{refined}
- Z_{B_d}(s)=\frac{2\sinh(2u)}{(2\sinh u)^d}
-              \exp(u^2/b)\frac{Q(w)}{\sqrt2}(1+o(1)).
-\end{equation}
 
-Finally Stirling's formula gives
-$2\kappa R_d^2=d+\log(\pi d)+O((\log d)^2/d)$.
-Since $u^2/y=1+O(y)$, this yields
+For larger $X$ in the same region, $|Q'/Q|$ is bounded on arguments
+bounded away from zero by factoring out the first exponential.
+Thus $\ee^{-X^2}Q_\nu(b)/Q(\widehat w)\le C\exp(-X^2+C|X|)$.
+Outside this region $X^2\ge u^2/(4b)\ge cd$,
+while $Q_\nu(b)\le\sum_{j\ge1}\ee^{-b\pi^2j^2}=O(d)$ by the
+interval bound and $1/Q(\widehat w)\le \ee^{O(d^{1/3})}$.
+We may therefore replace the quotient by one in the weighted
+expectation with error $o(1)$. The normal expectation gives
+$(1+2u/\sinh(2u))^{-1/2}+o(1)$. Substitution in the exact identity
+and $Q(\widehat w)/Q(w_0)\to1$ prove \eqref{general}. Every sequence
+has a subsequence on which $u$ converges, so the error is uniform.
+
+For $\delta\le\tau=O(d^{3/4})$ we have $y\log d=o(1)$.
+Thus the prefactor of $Q(w_0)$ is $\sqrt{8\pi\tau}(1+o(1))$.
+The convergence can be slow. Since $u\coth u=1+y/3+O(y^2)$,
+the logarithm of the ratio of the prefactor to $\sqrt{8\pi\tau}$
+is $(y/6)\log(\pi d)+O(y+y^2\log d)$, of order
+$d^{-1/4}\log d$ at the critical scale.
+The argument of $Q$ determines the transition, since
 \[
- u^2/b=du^2/(2y)+\tfrac12\log(\pi d)+o(1),\qquad
- w=(2\tau)^{1/3}\bigl(1+O(y+(\log d)/d)\bigr).
+ w_0=(2\tau)^{1/3}(u\coth u)^{2/3}
+     =(2\tau)^{1/3}(1+2y/9+O(y^2)).
 \]
-The error in $w$ is $o(1)$ in absolute terms. The same scaled-series
-argument permits the replacement in $Q$. Using $2\sinh(2u)\sim4\sqrt y$
-now gives \eqref{relative}. At fixed $\tau$, $dL(\tau/d)\to-\tau/6$.
+For $\tau=o(d^{3/4})$ the change in argument tends to zero.
+At the critical scale it tends to $2^{4/3}z^{4/3}/9$ and the
+first exponential dominates both Airy sums. For
+$\tau/d^{3/4}\to\infty$ and $y\le Y$ the argument increase is at least
+$c_Y\tau^{1/3}y$ for some $c_Y>0$, by the exact formula and continuity.
+It diverges and dominates the log of the prefactor ratio, which is
+$O_Y(y\log d)$ by \eqref{general}. The first Airy exponential
+therefore forces the ratio to zero.
+For fixed $\tau$, $dL(\tau/d)\to-\tau/6$.
+
+Finally if $\tau\to0$, the normalized ball trace tends to one.
+Indeed it decreases with time by the bridge representation below,
+since each segment from a starting point to a surviving bridge point
+is in the ball. Compare with any fixed positive $\tau'$ and let
+$\tau'\downarrow0$ in $\ee^{-\tau'/6}\Psi(\tau')$. As
+$\exp(dL(\tau/d))$ and $\Psi(\tau)$ also tend to one,
+\eqref{relative} holds in this last range.
 \end{proof}
 
 \begin{corollary}\label{next}
@@ -881,6 +1056,10 @@ $f(x)-f(x_*)\ge c(x-x_*)^2$ for some $c>0$, while the logarithmic
 term varies by at most $O(d^{-3/5}\log d)|x-x_*|$. Completing the
 square bounds the possible gain by $O(d^{-4/5}\log^2d)+o(d^{-3/5})$.
 \end{proof}
+
+Convergence can be slow, since the magnitude of the logarithmic
+correction relative to the $d^{-2/5}$ term decreases only as
+$d^{-1/5}\log d$ for large $d$.
 
 \subsection*{A proof by Brownian bridges}
 The excursion also appears directly. The Dirichlet heat kernel
@@ -915,43 +1094,7 @@ The random variable $\max B_1-I$ has the excursion area law
 summing the radial spectrum.
 
 
-\subsection*{Fixed time}
-At fixed time the angular sum has fluctuations of a different size, and they change the prefactor.
-
-\begin{theorem}\label{fixedtime}
-Fix $\delta,Y>0$ and put $w_0=u(2d\coth u)^{1/3}$. Uniformly for $\delta/d\le y=\pi\ee s\le Y$, as $d\to\infty$,
-\[
- \frac{Z_{B_d}(s)}{H(s)^d}
- =\frac{2\sinh(2u)}{\sqrt{1+2u/\sinh(2u)}}
-   (\pi d)^{u\coth u/2}Q(w_0)(1+o(1)).
-\]
-\end{theorem}
-\begin{proof}
-Use the exact angular expectation in the proof of
-Theorem~\ref{exc}. Along any subsequence with $u\to u_0$,
-$X$ now tends in law to a centered normal of variance
-$u_0/\sinh(2u_0)$, interpreted as $1/2$ at zero. The same Lyapunov
-argument works since the geometric ratio stays bounded away from zero
-and the standardized fourth moment is $7+p+p^{-1}$.
-
-Write $\widehat w=b(2v^2)^{2/3}$. It differs from $w_0$ by
-$O(d^{-2/3}\log d)$ and stays bounded away from zero. On
-$v/2\le\nu\le2v$,
-\[
- |w_\nu-\widehat w|\le C\widehat w(|X|/\sqrt d+v^{-2}),
- \qquad b\nu^{2/3}=O(d^{-1/3}).
-\]
-Indeed $\nu/v-1=X\sqrt b/u$ and $b\asymp u^2/d$. For bounded $X$ the
-fixed-level Bessel expansion and the same scaled Airy tail give
-$Q_\nu(b)/Q(\widehat w)\to1$ uniformly. For larger $X$ in this region,
-$|Q'/Q|$ is bounded on arguments bounded away from zero by factoring out
-the first exponential. Thus the integrand after division by $Q(\widehat w)$
-is at most $C\exp(-X^2+C|X|)$. Outside this region $X^2\ge u^2/(4b)\ge cd$,
-while $Q_\nu(b)=O(d)$ and $1/Q(\widehat w)\le \ee^{O(d^{1/3})}$.
-These two bounds permit passage to the normal expectation. Finally
-$u^2/b=(u\coth u)(d+\log(\pi d))/2+o(1)$. The formula follows on every
-such subsequence, giving uniformity.
-\end{proof}
+\subsection*{Fixed time and exponential indices}
 At fixed $s$ the first Airy level
 dominates, so the loss in the logarithm of the trace starts with $\alpha w_0$.
 
@@ -977,7 +1120,9 @@ square by order $d$, so monotonicity brackets the integer cutoff.
 
 The cumulative multiplicity through $L$ is
 $\binom{d+L-1}{L}+\binom{d+L-2}{L-1}$ by telescoping.
-Its backward ratios stay bounded below one for $L\le\ell_1$.
+Its backward ratios are at most $L/(d+L-1)$ for $1\le L\le\ell_1$
+by taking the ratio for each binomial separately. These bounds
+stay uniformly below one.
 Since $\ell_1-\ell_2$ is of order $d^{1/3}$ and there are at most
 $r/\pi$ radial levels, the total relative contribution of $j\ge2$ is
 $O(d \ee^{-c_1d^{1/3}})$ for some $c_1>0$.
@@ -991,7 +1136,7 @@ For $k=\lceil \ee^{dh(a)}\rceil$ the preceding estimate gives
  \lambda_k(B_d)=dE+2^{1/3}\pi\ee\alpha c^{4/3}d^{1/3}
       +\left(\frac1{2s}-E\right)\log d+O(1).
 \]
-Indeed $dh/dE=s$. Substitution of this threshold plus or minus
+Indeed $dh/dE=s$ and $sE=uc/2$. Substitution of this threshold plus or minus
 a sufficiently large constant into the uniform count brackets $k$,
 since the changes in the subleading terms are $o(1)$.
 Here $uc>1$, so the logarithmic coefficient is strictly negative.
@@ -1004,7 +1149,82 @@ For any unit-volume domain, Jensen and Luttinger give
 Thus the largest possible improvement over the ball for this eigenvalue
 is at most $(\log d)/(2s)+O(1)$. Whether that improvement stays bounded
 is a separate question. These estimates concern exponentially growing
-indices with $a$ bounded away from zero.
+indices with $a$ in a compact subinterval of $(0,\infty)$.
+
+\begin{proposition}\label{productgap}
+Let $\Omega$ be a unit-volume product of open sets of dimensions
+$1\le m\le n$, $m+n=d$. At the same index $k$,
+\[
+ \lambda_k(\Omega)-\lambda_k(B_d)\ge
+ A\bigl(m^{1/3}+n^{1/3}-d^{1/3}\bigr)-E\log\frac{mn}{d}-\frac{\log d}{2s}+O(1),
+ \qquad A=2^{1/3}\pi\ee\alpha c^{4/3}.
+\]
+Thus the gap tends to infinity if $m/(\log d)^3\to\infty$, since
+$d^{1/3}-n^{1/3}\le m^{1/3}/3$.
+
+If the $n$-dimensional factor is a ball or a disjoint union of balls, one may
+omit $-(\log d)/(2s)$. In this case the possible improvement stays
+bounded for all $m$, and the gap tends to infinity whenever $m\to\infty$.
+Both error bounds are uniform in the factor volumes and in $a$ on
+compact positive intervals.
+\end{proposition}
+\begin{proof}
+To see why unequal volumes cannot remove the loss, put
+$f(x)=\log H(s\ee^x)$. Then $f'(x)=-u_x\coth u_x/2$, where
+$u_x\tanh u_x=\pi\ee s\ee^x$, so $f''<0$. For a factor of dimension
+$r$ and volume $\ee^{-rx/2}$ its log trace at $s$ is at most
+\[
+ r(f(0)+xf'(0))-sA r^{1/3}+\tfrac12uc\log r+O(1).
+\]
+Indeed on $|x|\le1$ apply dilation, Luttinger and \eqref{general}
+for large $r$. For bounded $r$ the oscillator bound $rf(x)$ suffices,
+as the correction terms are bounded.
+Replacing the two correction coefficients by their values at zero
+costs $O(r^{1/3}|x|)$, absorbed up to a constant by the tangent
+error $\ge C r x^2$ for some $C>0$. Outside this interval use
+$r f(x)$ alone, since the tangent error is at least $Cr$.
+The linear terms cancel on addition because the volumes multiply to one.
+Jensen therefore gives $dE+A(m^{1/3}+n^{1/3})-E\log(mn)+O(1)$
+as a lower bound, since $uc/(2s)=E$. Subtract the ball expansion above.
+
+For the improvement we show that for any real $z$,
+\begin{equation}\label{shell}
+ \ee^{-sz}N_{B_n}(z)\le C n^{-1/2} Z_{B_n}(s).
+\end{equation}
+Here $s$ may vary in any compact subinterval of $(0,\infty)$.
+Write $g(s)=\log H(s)$, so $-g'(s)=E$ by the oscillator minimum.
+If $z/n$ differs from $E$ by at least a fixed small $\epsilon$,
+bound $N$ by $\ee^{s'z}H(s')^n$ with $s'=s\pm h$ chosen so that
+$(s'-s)(z/n-E)<0$. Taylor expansion of $g$ for sufficiently small fixed $h$ gives
+$\ee^{-sz}N\le\exp(n(g(s)-h\epsilon/2))$, enough by \eqref{general}.
+
+Otherwise put $z/n=E(a')$ and $\Delta=E(a')-E(a)$.
+As a function of $E$, the entropy $h(a)$ has derivative $s$ and strictly
+negative second derivative, since $s$ decreases with $a$.
+By Proposition~\ref{ballcount} and \eqref{general},
+\[
+ \log\frac{\ee^{-sz}N_{B_n}(z)}{Z_{B_n}(s)}
+ \le-\tfrac12\log n-c_2 n\Delta^2
+      +C(n^{1/3}+\log n)|\Delta|+O(1)
+\]
+for $c_2>0$. The linear error bounds the changes in the Airy and
+logarithmic coefficients, both smooth on the compact range.
+Completing the square proves \eqref{shell}.
+
+For a ball of volume $\ee^{-nx/2}$ apply \eqref{shell} at $s\ee^x$
+and threshold $z\ee^{-x}$ when $|x|\le1$. The preceding tangent
+estimate for its log trace now bounds $\log N(z)-sz$ with an extra
+$-\tfrac12\log n$. For $|x|>1$ the tangent error of order $n$
+absorbs this term too. If the factor has components of relative
+volumes $p_i$, use $x-(2/n)\log p_i$ for component $i$.
+After exponentiation the bounds sum with weights $p_i^{uc}$,
+whose sum is at most one. Finally sum this counting bound at
+$z-\lambda_j$ over the eigenvalues of the other factor.
+The same cancellation of volume terms gives an extra
+$(\log n)/(2s)$ in the eigenvalue lower bound, as seen by putting
+$z=\lambda_k(\Omega)$. Since $n\ge d/2$ and $mn/d\le m$,
+this proves both assertions.
+\end{proof}
 
 \section{Labelled trees and the boundary correction}\label{sec:trees}
 The excursion area in Theorem~\ref{exc} also governs the enumeration of connected graphs. This gives a
@@ -1040,7 +1260,10 @@ in breadth-first order, appending new children in increasing label
 order. Let $Q_i$ count the vertices waiting just before visit $i$,
 including the one about to be processed, and put
 $M_n=\sum_{i=1}^n(Q_i-1)$. This counts the edges that could be added
-without changing the search tree. Spencer's search argument
+without changing the search tree. In fact when processing a vertex,
+edges to the other vertices already waiting are free choices.
+Every other edge to an unprocessed vertex determines a discovery,
+so its presence is fixed by the tree. Spencer's search argument
 \cite{Spencer}, Cayley's formula and the connected-subgraph form of the
 Tutte polynomial \cite[Section~3]{GN} give
 \[
@@ -1083,7 +1306,13 @@ by exhaustive enumeration through six vertices.
 
 The same law occurs elsewhere. Giving each nonroot vertex the visit number of its parent turns the
 tree into a parking function on $n-1$ cars, and $M_n$ into the total
-distance driven beyond the preferred spots. By Merino L\'opez's theorem,
+distance driven beyond the preferred spots. Indeed the $i$th
+nonroot vertex in search order prefers a spot at most $i$, and
+the list of preferences reconstructs each parent's children in
+label order. The excess of $i$ over the preferred spot counts
+the intervening visits while this child was waiting behind the
+front of the queue. Summing gives $M_n$, independently of the order
+in which the cars park. By Merino L\'opez's theorem,
 stated in \cite[Theorem~2]{PP}, $M_n$ also has the law of the level
 $\sum_{v\ne1}c(v)-\binom{n-1}2$ of a uniform recurrent configuration
 $c$ of the Abelian sandpile on $K_n$. So the correction $\Psi$ is also
@@ -1215,13 +1444,13 @@ J. Math. Phys. \textbf{14} (1973), 586--593.
 bounded variation in $\R^N$}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{16} (2007),
 125--145.
 \bibitem{MF} W. J. Mullin and J. P. Fern\'andez, \href{https://doi.org/10.1119/1.1544520}{Bose--Einstein condensation, fluctuations, and recurrence relations in statistical mechanics}, Amer. J. Phys. \textbf{71} (2003), 661--669. Cited from \href{https://arxiv.org/abs/cond-mat/0211115}{arXiv:cond-mat/0211115}.
-\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.21}{\S 10.21(vii)}, large-order expansions for Bessel zeros.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.21}{\S 10.21(vii)}, large-order expansions for Bessel zeros, and \href{https://dlmf.nist.gov/9.7}{\S 9.7(ii)}, Airy asymptotics.
 \bibitem{PP} K. Perrot and T. V. Pham, \href{https://doi.org/10.37236/3924}{Chip-firing game and a partial Tutte polynomial for Eulerian digraphs}, Electron. J. Combin. \textbf{23} (2016), P1.57. Cited from \href{https://arxiv.org/abs/1306.0294}{arXiv:1306.0294}.
 \bibitem{Spencer} J. Spencer, Enumerating graphs and Brownian motion, Comm. Pure Appl. Math. \textbf{50} (1997), 291--294.
 \bibitem{WZ} L. Wang and C. Zhang, \href{https://doi.org/10.1016/j.aim.2018.05.006}{Zeros of the deformed exponential function}, Adv. Math. \textbf{332} (2018), 311--348. Cited from \href{https://arxiv.org/abs/1709.04357}{arXiv:1709.04357}.
 \bibitem{riesz} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
 \bibitem{forests} \emph{Gaussian inequalities on graphs, confining potentials and rooted forests}, companion paper.
-\bibitem{lowdim} \emph{Heat trace comparison for balls in dimensions one, two and three}, companion paper.
+\bibitem{lowdim} \emph{Heat trace comparison for balls in dimensions one through four}, companion paper.
 \bibitem{moving} \emph{Heat traces of moving Dirichlet domains}, companion paper.
 \bibitem{memorypaper} \emph{Weak fields and position memory}, companion paper.
 \end{thebibliography}

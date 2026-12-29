@@ -13,7 +13,7 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\ee}{\mathrm e}
 \title[Sharp shifted P\'olya inequalities]{Sharp shifted P\'olya inequalities for rectangles and boxes}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 11P21, 35P20, 52C07}
 \keywords{P\'olya's conjecture, Dirichlet eigenvalues, rectangles, boxes, lattice points}
 \begin{document}
@@ -21,7 +21,7 @@
 P\'olya's inequality bounds the $k$th Dirichlet eigenvalue of a rectangle from below by $4\pi k$ divided by the area. We find, for every $k$, the
 largest multiple of the first eigenvalue that can be added to this bound, and the rectangles for which equality holds. We also find the best constants
 in the corresponding inequalities with the diameter and with the perimeter. For rectangular boxes in $\R^d$ the analogous formula, with one long side and $d-1$ equal short
-sides as extremal shape, holds for every $k$ exactly when $2\le d\le212$. From $d=213$ on it is violated by the cube at $k=d+1$. The proof for $3\le d\le212$ uses a finite computation in rational arithmetic. The counterexample for $d\ge213$ is proved analytically.
+sides as extremal shape, holds for every $k$ exactly when $2\le d\le212$. From $d=213$ on it is violated by the cube at $k=d+1$. We determine the sharp shift in these higher dimensions through $k=d+4$. The proof for $3\le d\le212$ uses a finite computation in rational arithmetic. The counterexample for $d\ge213$ is proved analytically.
 \end{abstract}
 \maketitle
 
@@ -57,7 +57,7 @@ and let $b_{d,k}\in(0,1)$ be the solution of
 \begin{equation}\label{b}
  b^{\,d-1}\Bigl(1-\frac{1-b}{k^2}\Bigr)=B_d^{\,d}.
 \end{equation}
-The left side increases in $b$. Hence $b_{d,1}=B_d$, and $b_{d,k}$ decreases strictly in $k$ to $G_d=B_d^{d/(d-1)}$. For $d=2$ we have $1-b_{2,k}=c_k$.
+Here $B_d<1$ follows by comparing the unit ball with its inscribed cube. The left side increases in $b$. Hence $b_{d,1}=B_d$, and $b_{d,k}$ decreases strictly in $k$ to $G_d=B_d^{d/(d-1)}$. For $d=2$ we have $1-b_{2,k}=c_k$.
 
 \begin{theorem}[computer assisted]\label{box}
 \textup{(i)} Let $2\le d\le212$. For every $k\ge1$ every rectangular box in $\R^d$ satisfies
@@ -70,7 +70,47 @@ Equality holds exactly for the boxes similar to one with side lengths $\bigl((k^
 \end{theorem}
 
 For $k=1$ the extremal box is the cube. For $k\ge2$ the extremal box is so long that its first $k$ eigenfunctions oscillate in the long direction only.
-Above dimension 212 the classification for arbitrary indices remains open. The following bound covers all dimensions.
+We determine the sharp replacement through $k=d+4$. In the next theorem
+$e_i=\pi^2/L_i^2$ for side lengths $L_i$, and weights are specified up to
+a common factor and permutation.
+
+\begin{theorem}[computer assisted]\label{next}
+Let $d\ge213$. For $k\le213$ the assertion of Theorem~\ref{box}\textup{(i)}
+still holds. For $214\le k\le d+4$ the best shift is $1-\max(b_{d,k},\beta)$.
+The equality cases are the shapes corresponding to the larger complement,
+including both in case of a tie. The shape for $b_{d,k}$ is as before.
+
+\textup{(i)} For $r=k-1\le d$, define $\beta$ by
+\[
+ \beta^d(1+3/(r\beta))^r=B_d^dk^2 .
+\]
+Its shape has $r$ weights equal to one and the rest equal to
+$1+3/(r\beta)$. For $250\le k\le d+1$ this shape always wins.
+
+\textup{(ii)} For $k=d+n$, $2\le n\le4$, put
+\[
+ \beta=\frac{B_d(k^2/C_n)^{1/d}-3/d}{1-D_n/d}.
+\]
+Its shape has the indicated weights and all others one. It wins exactly
+from the dimension in the last column onwards.
+\[
+\begin{array}{c|cc|c|r}
+ n&C_n&D_n&\text{exceptional weights}&\text{first dimension}\\\hline
+ 2&8/3&5/8&3/8&273\\
+ 3&64/15&1&3/8,\ 5/8&292\\
+ 4&512/75&11/8&3/8,\ 5/8,\ 5/8&311
+\end{array}
+\]
+\end{theorem}
+
+Thus the first failure of \eqref{boxineq} is the least $k$ from $214$ to
+$\min(d+1,250)$ for which, writing $a=3/b_{d,k}$,
+\[
+ (1+a/(k-1))^{k-1}<1+a(k^2-1)/3 .
+\]
+The set is nonempty by Theorems~\ref{box} and~\ref{next}.
+The classification for arbitrary indices above $d+4$ remains open.
+The following bound covers all dimensions.
 
 \begin{proposition}\label{all}
 In every dimension $d\ge2$ and for every $k\ge1$ every rectangular box satisfies
@@ -96,7 +136,7 @@ Peng and Wu \cite{PW} announce $V\lambda_k-4\pi k\ge4\pi c\,L\sqrt{\lambda_k}$ w
 
 \subsection*{Organization} Section~\ref{row} bounds the sums over rows, Section~\ref{sec:rect} proves Theorems~\ref{rect} and~\ref{diam},
 and Section~\ref{sec:all} proves Proposition~\ref{all}. Theorem~\ref{box} is proved in Sections~\ref{sec:box} and~\ref{sec:cube}.
-Section~\ref{sec:ver} describes the programs.
+Section~\ref{sec:next} proves Theorem~\ref{next}, and Section~\ref{sec:ver} describes the programs.
 
 \section{The sum over rows}\label{row}
 For $y\ge1$ let
@@ -114,8 +154,29 @@ $f(s)\ge f(m)\sqrt{(y-s)/h}$ on $[m,y]$ if $h>0$. Therefore
 \]
 Here $f(m)\le\sqrt{2h/y}$, and $\sqrt h\,(\frac12-\frac{2h}3)$ is at most $\frac16$, its value at $h=\frac14$. So $\delta(y)\ge\frac12-\frac1{3\sqrt{2y}}$, which is at least $\frac5{12}$ for $y\ge8$.
 
-Let $1\le m\le7$. On $[m,m+1]$ the function $\delta$ is convex, because each $\sqrt{1-j^2/y^2}$ is concave in $y$. So $\delta$ lies above its tangent at any point of the interval. Take the point $1.273$ for $m=1$, $2.286$ for $m=2$ and $m+0.29$ for $m\ge3$.
-At both ends of the interval the tangent is larger than $0.38$, $0.41$ and $0.42$, respectively. The program \texttt{check\_rectangle\_shift.py} verifies these fourteen inequalities in rational arithmetic.
+For the seven smaller values of $m$, choose positive numbers $s_j$ and put
+$A=\frac12\sum_{j=1}^m(s_j+s_j^{-1})$, $B=\frac12\sum_{j=1}^m j^2/s_j$.
+Applying $2s_j f(j)\le s_j^2+f(j)^2$ and then the arithmetic-geometric mean inequality gives
+\[
+ \delta(y)\ge\frac{\pi y}4+\frac B{y^2}-A
+ \ge 3(\pi^2B/64)^{1/3}-A .
+\]
+Here are rational choices and bounds, obtained by addition.
+\[
+\begin{array}{c|l|rr}
+m&100s_j&\lceil10^4 A\rceil&\lfloor10^4 B\rfloor\\\hline
+1&62&11165&8064\\
+2&90,48&22873&47222\\
+3&95,79,41&34538&140335\\
+4&97,88,71,36&46368&313484\\
+5&98,93,82,65,33&57970&583350\\
+6&99,95,88,77,61,30&69853&986053\\
+7&99,96,91,84,73,57,28&81585&1532594
+\end{array}
+\]
+For the last two entries $a,b$ of each row, multiplication gives
+$64(a+10^4c)^3<27(314159)^2 b/100$, with $c=.38,.41,.42$ for $m=1,2,\ge3$ respectively.
+This proves the bounds since $\pi>3.14159$.
 \end{proof}
 
 \section{Rectangles}\label{sec:rect}
@@ -157,12 +218,12 @@ Put
  Q=\frac{V\lambda_k-4\pi k}{D\sqrt{\lambda_k}}=\frac{\pi r^2-4kt}{r\sqrt{1+t^2}}\ge\frac{4\,\delta(y)}{\sqrt{1+t^{-2}}} .
 \]
 For $k=1$ this is $\pi-4t/(1+t^2)\ge\pi-2$, with equality only for $t=1$. Let $k\ge2$ and $Q_0=(5\pi-12)/\sqrt{10}=1.1725\ldots$. Lemma~\ref{delta} gives $Q>Q_0$ if $y\ge3$, if $2\le y<3$ and $t\ge\frac{21}{20}$, and if $y<2$ and $t\ge\frac54$.
-In the remaining cases $i<3$ for all occupied points and there are at most two rows, so $k\le4$. If $k=2$, then $t\le\frac54$, $r^2=4+t^2$ and $(4+t^2)(1+t^2)\ge9t^2$. Hence $Q\ge\pi\sqrt{89/41}-\frac83>Q_0$.
+In the remaining cases $i^2\le t^2(y^2-1)<\max\{3(5/4)^2,8(21/20)^2\}<9$ for all occupied points and there are at most two rows, so $k\le4$. If $k=2$, then $t\le\frac54$, $r^2=4+t^2$ and $(4+t^2)(1+t^2)\ge9t^2$. Hence $Q\ge\pi\sqrt{89/41}-\frac83>Q_0$.
 If $k=3$, then $r^2=1+4t^2$ and
 \[
  Q=\pi\sqrt{\frac{1+4t^2}{1+t^2}}-\frac{12}{\sqrt{4t^2+5+t^{-2}}} .
 \]
-Both terms increase strictly for $t\ge1$, and $Q=Q_0$ at $t=1$. If $k=4$, then $r^2=4+4t^2$ and $Q=2\pi-\frac{8t}{1+t^2}\ge2\pi-4>Q_0$. The numerical comparisons are verified by the same program.
+Both terms increase strictly for $t\ge1$, and $Q=Q_0$ at $t=1$. If $k=4$, then $r^2=4+4t^2$ and $Q=2\pi-\frac{8t}{1+t^2}\ge2\pi-4>Q_0$. These comparisons follow by squaring positive quantities using $3.14159<\pi<3.14160$.
 
 For the perimeter, $L=2(1+1/t)$ and $D=(1+t^{-2})^{1/2}$ give $L\le2\sqrt2\,D$, with equality only for the square. So the inequalities with $D$ imply those with $L$, and the cases of equality are the same.
 \end{proof}
@@ -174,7 +235,7 @@ First, for $u\ge0$,
  \sum_{j\ge1}(u-j^2)_+^{1/2}\le\frac\pi4(u-c_\infty)_+ .
 \end{equation}
 This is clear for $u\le1$. For $1\le u\le4$ the right side is the tangent of $\sqrt{u-1}$ at $u=1+4/\pi^2$. For $u\ge4$ the difference between $\frac{\pi u}4$ and the left side is $\sqrt u\,\delta(\sqrt u)\ge0.82>\frac\pi4c_\infty$.
-Integrating against the kernel $(u-w)_+^{p-3/2}$ gives, for $p>\frac12$,
+Integrating \eqref{half} at $w$ from $0$ to $u$ against $(u-w)^{p-3/2}$ and using the beta integral gives, for $p>\frac12$,
 \[
  \sum_{j\ge1}(u-j^2)_+^p\le\frac{\sqrt\pi\,\Gamma(p+1)}{2\,\Gamma(p+3/2)}\,(u-c_\infty)_+^{p+1/2} .
 \]
@@ -183,6 +244,40 @@ By the last display each step produces the Weyl constant of the next dimension a
 $c_1(e_1+e_2)+c_\infty\sum_{i\ge3}e_i\ge C_d\sum_ie_i=C_d\lambda_1$, since $c_1<c_\infty$ and $e_1,e_2$ are the two smallest.
 
 For a union, reduce the shift of each component to $C_d$ times the infimum of the first eigenvalues and add the counting functions. If $d=2$, equality holds for $k$ equal squares.
+\end{proof}
+
+The preceding proof is independent of the finite computation. With
+Theorem~\ref{box} we get a larger uniform coefficient.
+
+\begin{corollary}[computer assisted]\label{block}
+For $d\ge2$ the bound $\lambda_k\ge P_k+\tfrac34\lambda_1$ holds
+for every box and every disjoint union as in Proposition~\ref{all}
+at all indices if and only if $d\ge86$.
+\end{corollary}
+\begin{proof}
+For $2\le d\le85$, Stirling gives
+$B_d>2(\pi d)^{1/d}/(\pi\ee)\ge 2(85\pi)^{1/85}/(\pi\ee)>0.2501$,
+so the cube fails at $k=1$. For $d\ge86$ split the coordinates into
+groups of $86$ and merge any remainder with the last group. For each such size
+$m$, Stirling gives
+\[
+ B_m<\frac2{\pi\ee}\exp\left(\frac{\log(\pi m)}m+\frac1{3m^2}\right)
+ <\tfrac14
+\]
+by monotonicity and evaluation at $86$, where the upper bound is below $0.24997$. Hence Theorem~\ref{box} gives
+the shift $3\lambda_1/4$ in each group.
+
+Shifts add under products. Indeed suppose the counts are bounded by
+$A_i(z-s_i)_+^{p_i}$ with $p_i=d_i/2$,
+$A_i=V_i/((4\pi)^{p_i}\Gamma(1+p_i))$. Summing the first bound over
+eigenvalues of the second factor and integrating by parts gives at most
+\[
+ A_1A_2p_1\int_0^{(z-s_1-s_2)_+}
+ u^{p_1-1}(z-s_1-s_2-u)^{p_2}\,du .
+\]
+The beta integral gives precisely the Weyl coefficient of the product
+with shift $s_1+s_2$. The first eigenvalues also add. For unions apply
+the last step of Proposition~\ref{all}.
 \end{proof}
 
 \section{Boxes in dimension at most 212}\label{sec:box}
@@ -211,7 +306,7 @@ By \eqref{active} in dimension $j$ we have $z+H_jS_j\ge jB_jE_jN(z)^{2/j}$. If $
 \[
  \frac{3/j+g}{3/j+H_j}\,B_j\ge g^{(j-1)/j}.
 \]
-The quotient $(3/j+g)\,g^{-(j-1)/j}$ decreases for $0<g<1$. If $j\ge3$ the inequality therefore follows from its case $g=H_j$, which holds since $H_j<G_j$. If $j=2$ we have $g\le G_3<0.37$, and the program verifies the case $g=0.37$.
+The quotient $(3/j+g)\,g^{-(j-1)/j}$ decreases for $0<g<1$. If $j\ge3$ the inequality therefore follows from its case $g=H_j$, which holds since $H_j<G_j$. If $j=2$ we have $g\le G_3=2/(\sqrt3\pi)<0.37$. At $g=0.37$ the left side is $374/(191\pi)>0.62>\sqrt{0.37}$.
 
 Add $ge_i$ for the inactive coordinates to \eqref{sub}. The arithmetic mean of $d$ numbers, $j$ of them equal to $g^{(j-1)/j}E_jN^{2/j}$ and the others equal to $ge_i$, is at least their geometric mean. This gives
 \[
@@ -258,7 +353,44 @@ This proves \eqref{slices}.
 \emph{Bounded $U$.} Divide \eqref{slices} by $U^p$ and put $w=1/U$. On either side of the point $w=1/(z_0+g(1+M))$ the product $wX$ is affine in $w$. So the left side is a sum of powers $p\ge1$ of positive parts of affine functions, and it is convex. The right side is $\Lambda w^{-1/2}$, which lies above its tangents.
 On a subinterval it is enough to compare the left side with the tangent at the midpoint at the two ends. The program bisects until this succeeds. It uses integers and fractions only and accepts $15\,998$ intervals for $3\le d\le212$. This completes the proof of Theorem~\ref{box}(i).
 
-\section{Boxes in dimension at least 213}\label{sec:cube}
+\section{The transition at dimension 213}\label{sec:cube}
+We can locate the transition for the first excited level of the cube
+without the induction. In fact, for $3\le d\le212$,
+\[
+ d\bigl(B_d(d+1)^{2/d}-G_d\bigr)<3.
+\]
+Thus whenever all coordinates are active and $N(z)=d+1$,
+$z+G_d S>dB_d E\,N(z)^{2/d}$ by $z\ge3S/d$ and $S\ge dE$.
+This suffices for \eqref{boxineq} there. The induction uses the stronger
+bound with $H_d$.
+
+Write $L=\log(d+1)$, $P=\log(\pi d)$,
+$D=2\exp(P/d+1/(3d^2))/(\pi\ee)$ and $J_d=1.45159-P/d$.
+Stirling gives $B_d<D$ and $-\log B_d<J_d$. On $a\le d\le b$ an
+upper bound for the displayed left side is
+\[
+ D(a)\left(2\log(b+1)\frac{\ee^v-1}v+\frac{aJ_b}{a-1}\right),
+ \qquad v=2\log(a+1)/a,
+\]
+since $D$ and $L/d$ decrease and $J_d$ increases. For the successive
+ranges $3$, $4$, $5$--$6$, $7$--$9$, $10$--$15$, $16$--$24$,
+$25$--$39$, $40$--$59$, $60$--$79$, $80$--$99$ this gives upper
+bounds $2.89,2.72,2.84,2.77,2.81,2.73,2.74,2.75,2.76,2.80$.
+
+For $100\le d\le212$ use $J_d<1.421$ and bound the same quantity by
+$D F$, where $F=d(\exp(2L/d)-\exp(-1.421/(d-1)))$.
+This product increases. Indeed, writing $v=2L/d$, $w=1.421/(d-1)$,
+\[
+ dF'\ge \frac{2d}{d+1}-\frac{2L^2}d\ee^v
+       -d\left(\frac{w^2}2+\frac{w}{d-1}\right)>1.4 .
+\]
+Here $1+(v-1)\ee^v\le v^2\ee^v/2$ by integration, and the two
+subtracted terms decrease. Also $F<14$ by $F\le2L\ee^v+dw$,
+so $-dFD'/D<0.7$. At $212$, $D<0.241495$ and $F<12.4214$,
+giving $DF<2.99971$. All decimals here can be checked by the
+exponential series as described below.
+
+\emph{Failure above the transition.}
 Take the cube with $e_i=1$ for all $i$, and $k=d+1$. Then $\lambda_1=d$, $\lambda_{d+1}=d+3$ and $E=1$. Inequality \eqref{boxineq} fails if and only if
 \begin{equation}\label{cube}
  \Bigl(\frac3d+b_{d,d+1}\Bigr)^d<B_d^{\,d}(d+1)^2 .
@@ -296,9 +428,209 @@ term for arguments between zero and seven. This proves \eqref{cube}.\qed
 
 At the transition the margins are small. The difference $\frac3d+b_{d,d+1}-B_d(d+1)^{2/d}$ is about $1.6\cdot10^{-6}$ for $d=212$ and $-6.5\cdot10^{-6}$ for $d=213$.
 
+\section{The sharp shift through the next three indices}\label{sec:next}
+
+\subsection*{Reduction to a product}
+Put $c=2/(\pi\ee)$. Stirling gives
+\[
+ (d-1)\log(G_d/c)=\log(2d/\ee)+\epsilon_d,\qquad
+ 0<\epsilon_d<1/(3d).
+\]
+Hence $G_d>c$ and $G_d$ decreases from $d=212$ onwards. Indeed the
+right side increases by less than $4/(3d)$ in passing to $d+1$, while
+$\log(G_d/c)>4/(3d)$. Also $B_d<1/4$ there by the same bounds.
+
+Let $b$ be the proposed complement, $a=3/b$, and retain $z,S,E,N$ from
+Section~\ref{sec:box}. We have $3<a<3/c<12.81$. Indeed $b\ge b_{d,k}>G_d$.
+In part (i) the defining left side is strictly increasing on the positive
+axis and exceeds its target at one, since $4^d>(d+1)^2$. At zero its
+limit is zero unless $r=d$, when existence of the root follows from
+\eqref{cube}. In part (ii), $0<\beta<1$ follows from
+$c<B_d<1/4$ and $(d+4)^2<2^d$.
+
+Both proposed shapes give necessary bounds. The long box gives
+$b\ge b_{d,k}$ by Step~1 of Section~\ref{sec:box}. In (i) the competing
+box has $z=3$ from $r$ first excitations of equal energy,
+one coordinate at a time. In (ii) the ground state and all $d$ single
+changes to frequency two are joined at or below $z=3$ by frequency
+three on the first coordinate and by its change to two together with
+each weight $5/8$ changed to frequency two. These are all the points,
+and $z=3$ since the ordinary weights are one. Here $S=d-D_n$ and
+$E^d=1/C_n$. Substitution gives equality at the corresponding $\beta$.
+
+Let $j$ count the active coordinates as in Section~\ref{sec:box}. The cases $j=0,1$
+are covered by Step~1 there. For $2\le j\le212$, \eqref{sub} gives
+strict inequality after replacing $G_d$ by $b$. The argument needs only
+$G_d\le G_j$ and the active estimate in dimension $j$. For $j\ge213$
+and $k\le213$, restrict to $k-1$ active coordinates, which already
+supply $k$ points. The same argument applies to this subbox with its
+own count in place of $N(z)$, adding back the omitted $G_de_i$.
+For $k=2$ use $z\ge3e_i$ on one such coordinate and the one-coordinate
+argument, whose equality shape has only one active coordinate.
+
+Suppose then $j\ge213$, $k\ge214$. Each counted point gives
+$z/3\ge\sum v_i e_i$ with $v_i=(n_i^2-1)/3$. Take any nonnegative
+combination of these vectors of total weight $a$, with sum $w$.
+Then $z+bS\ge b\sum(1+w_i)e_i$. By AM--GM it suffices that
+\begin{equation}\label{prodtest}
+ \prod(1+w_i)\ge B_d^dk^2/b^d .
+\end{equation}
+In (i) the target is at most $(1+a/r)^r$, in (ii) at most
+$P_n^*(d)$, where
+\[
+ P_n^*(t)=C_n(1+(a-D_n)/t)^t,\qquad H_n^*=\log C_n-D_n .
+\]
+Both comparisons are strict if $b>\beta$, by monotonicity after
+multiplication by $b^d$.
+
+\subsection*{Part (i)}
+If $j\ge r$, put weight $a/r$ on each of $r$ active single changes.
+Equality forces all $r$ chosen weights $e_i$ equal and all others
+$1+a/r$ times as large by AM--GM. If $j<r$, at least one point occurs
+beyond the ground and the $j$ single changes. Thus either
+$z/3\ge e_i+e_l$ or $z/3\ge(8/3)e_i$. Give the first bound weight one
+or the second weight $5/8$, respectively, and distribute the rest
+equally over the unused active single changes. The products are
+\[
+ 4(1+(a-1)/(j-2))^{j-2},\qquad
+ \tfrac83(1+(a-5/8)/(j-1))^{j-1}.
+\]
+Both exceed $\ee^a$ by $\log(1+x)\ge x-x^2/2$ for $x\ge0$,
+since $\log4>1+11.81^2/422$ and
+$\log(8/3)>5/8+(12.81-5/8)^2/424$.
+
+At $a_L=3/b_{d,k}$ the competitor wins precisely when
+\[
+ r\log(1+a_L/r)-\log(1+a_L r(r+2)/3)<0.
+\]
+The difference increases with $a_L>3$ since $r/(r+a_L)>1/a_L$.
+At $12.81$ it is negative for $r=249$ by raising to the power $249$,
+and decreases thereafter. The first derivative in $r$ of the first
+term is at most $12.81^2/(2r^2)$ by integration and that of the
+subtracted term at least $1/r$.
+
+\subsection*{Part (ii)}
+Call points beyond the ground and active single changes to two
+\emph{extra points}. There are at least $d-j+n-1$. Mark vertex $i$
+if $(8/3)e_i\le z/3$ and join $i,l$ by an edge if $e_i+e_l\le z/3$.
+A mark represents a change to three, an edge a pair of changes to two.
+
+For a choice of total weight $h$ on bounds involving $s$ vertices,
+write $C$ for the product on those vertices. Use the remaining
+weight equally on the other $j-s$ active single changes. The logarithm
+of the product is
+\[
+ a+\log C-h-\delta(j-s,a-h),\quad
+ \delta(t,x)=x-t\log(1+x/t).
+\]
+For $x\ge0$ we have $0\le\delta\le x^2/(2t)$,
+$0\le-\partial_t\delta\le x^2/(2t^2)$ and
+$0\le\partial_x\delta\le x/t$ by differentiation and integration.
+We compare with $a+H_n^*-\delta(d,a-D_n)$, where
+$H_2^*<0.356$, $H_3^*<0.451$ and $H_4^*<0.546$.
+
+For a bound involving several coordinates the same weight multiplies each coefficient. Each row below gives strict inequality. A star of size $q$ consists
+of $q$ edges at one vertex. The weight is per indicated point.
+A bound involving higher frequencies also gives every bound obtained
+by decreasing frequencies.
+\[
+\begin{array}{l|c|c|c|c}
+ \text{configuration}&\text{weight}&s&C&h\\\hline
+ \text{frequency five}&7/8&1&8&7/8\\
+ \text{frequencies three and two}&1&2&22/3&1\\
+ \text{three changes to two together}&2&3&27&2\\
+ \text{three marks}&5/8&3&(8/3)^3&15/8\\
+ \text{three disjoint edges}&1&6&64&3\\
+ \text{star of size twelve}&1/4&13&4(5/4)^{12}&3
+\end{array}
+\]
+Indeed $\log C-h-(12.81-h)^2/(2(213-s))>0.65$ in each row.
+If none of these configurations occurs, the extra points are single changes to three or four and
+edges. There are at most four such single changes. The endpoints of
+a maximal set of disjoint edges meet every edge, so there are at most
+$4\cdot11$ edges. In particular $d-j\le48$.
+
+Now use the following allocations.
+\[
+\begin{array}{l|c|c|c|c}
+ &\text{weight}&s&C&h\\\hline
+ \text{frequency four}&4/5&1&5&4/5\\
+ \text{two marks}&5/8&2&(8/3)^2&5/4\\
+ \text{two disjoint edges}&1&4&16&2\\
+ \text{star of size four}&1/2&5&3(3/2)^4&2
+\end{array}
+\]
+Here $\log C-h>0.71$. The excess
+$\delta(j-s,a-h)-\delta(d,a-D_n)$ is at most
+\[
+ \frac{12.81^2}2\left(\frac1{208}-\frac1{261}\right)
+   +\frac{(11/8-4/5)12.81}{213}<0.115
+\]
+by the derivative bounds, since $j-s\ge208$ and $d-(j-s)\le53$.
+Thus again the product is strictly sufficient.
+
+It remains to consider at most one mark and pairwise intersecting
+edges of maximum degree three. The edges form a star or a triangle,
+since an edge missing the common endpoint of two others must join
+their remaining endpoints. Hence $d-j\le4$. A triangle or a star
+of size three, with weight $1/2$ on each edge, gives $C=8$ or
+$(5/2)(3/2)^3$, respectively, and $h=3/2$. Here $\log C-h>0.579$
+and the excess loss is bounded by
+$12.81^2(1/209-1/217)/2<0.015$ since $h\ge D_n$.
+A mark disjoint from an edge is excluded in the same way by spending
+$5/8$ and one, giving $C=32/3$ and $h=13/8$.
+For $n\le3$ even a star of size two is excluded by weight $2/3$
+on each edge, since $\log(175/27)-4/3>0.535$ and $4/3>D_n$.
+
+A lone edge forces $j=d$, $n=2$. Give it weight $2R-1$ and the
+remaining singles $R-1$ each, where $R=1+(a-1)/d$.
+The product $4R^d$ beats $P_2^*(d)$ because $\log4-1>H_2^*$
+and $\delta(d,a-1)<\delta(d,a-D_2)$.
+All remaining cases consist of a mark with $q=0,1,2$ incident edges.
+Put $m=q+2$ and $R=1+(a-D_m)/j$. Give each edge weight $8R/5-1$,
+the mark weight
+\[
+ \tfrac38\bigl(8R/3-1-q(8R/5-1)\bigr),
+\]
+and each other active vertex outside this star weight $R-1$ on
+its single change. These weights are positive since $1<R<1.061$,
+and sum to $a$. The factors are $8R/3$ at the mark, $8R/5$ at the
+leaves and $R$ at all other active vertices, giving $P_m^*(j)$.
+Counting gives $m\ge n$. If $m>n$ then $P_m^*(j)>P_n^*(d)$
+since successive $H_m^*$ differ by more than $0.09$ and the excess
+loss is below $0.015$. If $m=n$ the count forces $j=d$ and AM--GM
+gives exactly the stated equality cases.
+
+\subsection*{The three switch dimensions}
+At $a_L=3/b_{d,d+n}$ the sign favoring the competitor is $T(d,a_L)<0$, where
+\[
+ T(d,x)=\log C_n+d\log(1+(x-D_n)/d)
+            -\log(1+x((d+n)^2-1)/3).
+\]
+By \eqref{b} and Stirling,
+\[
+ U(d)-0.0001<a_L<U(d),\qquad
+ U(d)=\tfrac32\pi\ee\exp\bigl(-\log(2d/\ee)/(d-1)\bigr).
+\]
+Indeed $\log(U/a_L)<(1/(3d)+1/(d^2-1))/(d-1)$ and $U<12.81$.
+For $12.5<x<12.81$ we have $0<T_x<1$. Both envelopes
+$T(d,U(d))$ and $T(d,U(d)-0.0001)$ decrease, since $U(213)>12.507$,
+\[
+ 0<dU'<12.81\,d\log(2d/\ee)/(d-1)^2<0.32,\qquad
+ dT_d\le 12.81^2/(2d)-2d/(d+n)<-1.5 .
+\]
+At $d=272,291,310$ for $n=2,3,4$ respectively the lower envelope
+exceeds $0.004,0.0009,0.0013$. One dimension later the upper envelope
+is below $-0.001,-0.004,-0.003$, respectively. For instance, one
+may substitute the lower arguments $12.5614,12.5746,12.5863$ and
+upper arguments $12.5624,12.5755,12.5872$, respectively, and compare
+rational powers after exponentiating. The bounds on $U$ follow by
+the exponential series as in Section~\ref{sec:cube}. This proves
+Theorem~\ref{next}.\qed
+
 \section{The programs}\label{sec:ver}
-Two programs are part of the proofs, \texttt{check\_rectangle\_shift.py} and \texttt{certify\_box\_index.py}. They use the Python standard library and exact integers and fractions, with outward rounding of square roots. All comparisons are exact. The second program also confirms \eqref{cube} for $213\le d<700$, which the proof above does not use.
-As a separate check, a floating-point search over aspect ratios reproduces $c_k$ and its extremal rectangle for all $k\le400$, and minimisation over random boxes in dimensions $2$ to $8$ with $k\le200$ found no violation of \eqref{boxineq}.
+The rectangle bounds have an independent tangent check in \texttt{check\_rectangle\_shift.py}. The higher-dimensional induction uses \texttt{certify\_box\_index.py}. They use the Python standard library and exact integers and fractions, with outward rounding of square roots. All comparisons are exact. The second program also confirms \eqref{cube} for $213\le d<700$, which the proof above does not use.
+The optional program \texttt{audit\_box\_switches.py} checks the numerical bounds on the allocations and endpoints in Section~\ref{sec:next} using fractions. The classification of configurations is proved in the text. As a separate check, a floating-point search over aspect ratios reproduces $c_k$ and its extremal rectangle for all $k\le400$, and minimisation over random boxes in dimensions $2$ to $8$ with $k\le200$ found no violation of \eqref{boxineq}.
 
 \subsection*{Use of AI systems}
 The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).

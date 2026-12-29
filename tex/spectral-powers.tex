@@ -1,0 +1,1101 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[Spectral powers and a shifted phase integral]{Heat traces of spectral powers from a shifted first Riesz mean}
+\date{Draft of December 29, 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+For $m>1$ the function $\exp(-tx^m)$ changes convexity. We determine the best heat trace estimate implied
+by a shifted first Riesz mean among positive measures. The optimizer
+replaces an initial interval of the shifted phase measure by a single
+mass at its mean. For positive shifts the correction vanishes at sufficiently large times.
+For fixed power its relative size tends to zero faster than exponentially
+in the dimension, uniformly in time. We give a converse by subordination
+and relate removal of the correction for unbounded powers to a shifted
+counting inequality. For Dirichlet spectra we apply Goel's comparison of
+Riesz deficits at two energies, and in the plane a sharper form of it that
+keeps an exact Fourier multiplier. This gives an all-time bound without a
+prefactor for the spectral square in every dimension, using a reduced
+shift from dimension seven onward in the explicit bound. In the plane the
+bound holds for all powers up to $11/5$, and the proof can be checked by hand. On the interval we
+find the first failing integer power for the shift $\pi\ee/6$ at unit
+length. It is 34. The critical real power lies strictly between 33.385 and
+33.386. Just above it the bound fails on a single interval of times, whose
+length grows like a square root. At larger powers further intervals of failure appear one at a time, and
+none disappears. At power $m$ their number is asymptotic to $(\ee m/(3\pi\log m))^{1/2}$.
+\end{abstract}
+\maketitle
+
+\section{A single change of convexity}
+Let $H$ be the positive Dirichlet Laplacian of an open set in $\R^d$
+of finite volume $V>0$. We use spectral powers, so $H^2$ has eigenvalues
+$\lambda_j^2$ and is distinct from the clamped plate operator.
+Put $p=d/2$, $C=V/((4\pi)^p\Gamma(p+1))$. For a shift $\delta\ge0$
+define the phase measure $\nu$ by $\nu([0,x])=C(x-\delta)_+^p$ and write
+\[
+ f(x)=\ee^{-tx^m},\qquad
+ I_m(t,\delta)=\int f\,d\nu
+ =\frac V{(2\pi)^d}\int_{\R^d} f(|\xi|^2+\delta)\,d\xi
+ \qquad(t,m>0).
+\]
+We ask what follows from the single family of inequalities
+\begin{equation}\label{input}
+ \int(z-x)_+\,d\mu(x)\le\frac{C}{p+1}(z-\delta)_+^{p+1}
+ =\int(z-x)_+\,d\nu(x)\qquad(z>0)
+\end{equation}
+for a positive locally finite measure on $[0,\infty)$. For the
+eigenvalue counting measure $\mu=\sum_j\delta_{\lambda_j}$ the left
+side is the first Riesz mean. The companion draft \cite[Theorem~1.1]{B}
+gives \eqref{input} with $\delta=(\pi\ee/6)dV^{-2/d}$.
+Corollary~\ref{rates} lists the inputs for each dimension.
+For $m\le1$ the shifted bound also follows directly from the ordinary
+heat estimate by \cite[Section~6]{H}.
+
+\begin{theorem}\label{main}
+If $0<m\le1$, or if $m>1$ and $\delta\ge a=((m-1)/(mt))^{1/m}$,
+then the maximum of $\int f\,d\mu$ under \eqref{input} is $I_m(t,\delta)$.
+For $m>1$ and $\delta<a$, there is a unique $b$ with
+\begin{equation}\label{root}
+ q=\delta+\frac p{p+1}(b-\delta)<a<b,\qquad
+ f(q)+f'(q)(b-q)=f(b).
+\end{equation}
+The maximum is
+\begin{equation}\label{max}
+ C(b-\delta)^p f(q)+\int_b^\infty f\,d\nu
+ =I_m(t,\delta)+E,\qquad E>0 .
+\end{equation}
+\end{theorem}
+
+Thus for the spectral square the uncorrected estimate holds whenever
+$t\delta^2\ge1/2$. Below that threshold a proof for domains would
+need more than \eqref{input} for general measures. The optimizer
+in \eqref{max} has a continuous tail and gives no domain counterexample.
+
+The idea of replacing an interval by its mean also occurs in information
+design. After reversing the state variable, the cutoff in
+\cite[pp.~9--10, (8)]{K} (see also \cite{Kpub}) has this form for a probability distribution and
+a payoff with one change of convexity. Here both phase mass and first
+moment are infinite. We work directly with \eqref{input} and prove
+the cutoff rule below. Section~2 bounds its cost and Section~3 treats
+the converse questions. Sections~4 and 5 use the extra structure of
+Dirichlet spectra. Section~6 gives open problems.
+
+\begin{proof}
+Inequality \eqref{input} forces $\mu([0,\delta))=0$.
+At $\delta=0$, division by $z$ and passage to zero also give
+$\mu(\{0\})=0$.
+For any continuous, decreasing and convex $g$ on $[\delta,\infty)$ tending to zero,
+\[
+ g(x)=\int_{(x,\infty)}(z-x)\,dg'_+(z).
+\]
+Indeed integrate the nonnegative increments of the right derivative
+up to infinity, where the derivative vanishes, and use Tonelli.
+Integrating against $\mu$ gives $\int g\,d\mu\le\int g\,d\nu$.
+Now
+\[
+ f''(x)=tm x^{m-2}f(x)\bigl(tm x^m-(m-1)\bigr),\qquad x>0.
+\]
+In the convex case take $g=f$ and attain equality with $\mu=\nu$.
+
+Otherwise let $q=q(b)$ as in \eqref{root} and let $D(b)$ be the tangent
+value at $b$ minus $f(b)$. At $b=a$ strict concavity gives $D>0$.
+At $b=\delta+(1+1/p)(a-\delta)$ one has $q=a$ and strict convexity
+to the right gives $D<0$. At any intervening zero, the tangent minus
+$f$ is positive at $a$ and strictly concave on $[a,b]$, so
+$f'(q)-f'(b)<0$. Hence
+\[
+ D'(b)=f''(q)q'(b)(b-q)+f'(q)-f'(b)<0
+\]
+at every zero. This proves existence and uniqueness.
+
+Use the tangent at $q$ up to $b$ and $f$ thereafter to define $g$.
+It dominates $f$ by concavity up to $a$ and by the chord inequality
+for the difference on $[a,b]$. The derivative jumps upwards at $b$,
+so $g$ is decreasing and convex. Since $q$ is the mean of $\nu$ on
+$[\delta,b]$, integration of the tangent gives exactly \eqref{max}.
+The strict gap on a subinterval gives $E>0$. Conversely replace
+$\nu$ on that interval by its entire mass at $q$. Jensen's inequality
+for each $(z-x)_+$ proves feasibility, and the new measure attains
+the asserted value.
+\end{proof}
+
+\section{A uniform relative error}
+\begin{theorem}\label{factor}
+For $m>1$ set $E=0$ in the convex case. For every $K>0$,
+\[
+ 0\le\frac{E}{I_m(t,\delta)}
+ \le \left(\frac{1+1/p}{K}\right)^p
+      \exp\left(\frac{m-1}{m}(K+1)^m\right).
+\]
+For fixed $m>1$ the right side with $K=p^{1/m}$ is
+$\exp(-(p/m)\log p+O_m(p))$, uniformly in $t,V,\delta$.
+\end{theorem}
+\begin{proof}
+When $\delta<a$, the removed interval has mass at most
+$C((1+1/p)a)^p$ by \eqref{root}. This bounds the gain since $f\le1$.
+On $[\delta,\delta+Ka]$ one has $f\ge\exp(-t(K+1)^ma^m)$.
+The mass there is $C(Ka)^p$. Division proves the result.
+\end{proof}
+
+For $m=2$ the minimizing $K$ is $(\sqrt{1+4p}-1)/2$ by differentiation.
+The loss in the theorem concerns only the passage from a first Riesz
+bound to a trace bound. It does not measure how close a domain can
+come to the phase integral.
+
+\section{Two converses}
+\begin{theorem}
+Fix $m>1$. Suppose for every $d,\Omega,t$ one has
+\[
+ \Tr\ee^{-tH^m}\le A_d I_m(t,c\,dV^{-2/d}),
+ \qquad c\ge0,\qquad \log A_d=o(d).
+\]
+Then $c\le\pi\ee/6$. Thus subject to the shifted Riesz estimate of
+\cite{B}, this rate is optimal even with the factors of Theorem~\ref{factor}.
+\end{theorem}
+\begin{proof}
+Put $\alpha=1/m$. The positive mixture approximation to
+$\ee^{-s x^\alpha}$ in \cite[Section~6]{H} applies to $x=\lambda_j^m$
+and $x=(|\xi|^2+\delta)^m$. Explicitly truncate
+\[
+ h_N(x)=\frac{\alpha}{\Gamma(1-\alpha)}
+ \int_{1/N}^N(1-\ee^{-rx})r^{-1-\alpha}\,dr .
+\]
+Expand $\ee^{-s h_N(x)-\varepsilon x}$ in positive exponentials by
+factoring out its constant multiplier and using the exponential series.
+Apply the hypothesis at each positive time. Dominated convergence as
+$N\to\infty$ uses $\ee^{-\varepsilon x}$, integrable on both sides
+by the hypothesis. Monotone convergence as $\varepsilon\downarrow0$
+then gives the ordinary heat inequality with factor $A_d$ and shift
+$c\,dV^{-2/d}$. Apply it to $\Omega^k$ in dimension $kd$ at fixed $s$.
+The ordinary trace is multiplicative, the volume is $V^k$, and
+$A_{kd}^{1/k}\to1$. Taking $k$th roots proves the ordinary inequality
+with factor one. Sharpness in \cite[Theorem~1.1]{H} proves the claim.
+\end{proof}
+
+\begin{theorem}\label{count}
+For a fixed domain and shift, the estimate $\Tr\ee^{-tH^m}\le I_m(t,\delta)$
+for all $t>0$ along some sequence $m\to\infty$ is equivalent to
+\[
+ \#\{j:\lambda_j\le z\}\le C(z-\delta)_+^p\qquad(z>0).
+\]
+In that case the trace estimate holds for every $m>0$.
+\end{theorem}
+\begin{proof}
+Integrate the counting inequality against $-f'(z)\,dz$ for sufficiency.
+Conversely fix $z>0$ outside the spectrum and take $t=z^{-m}$.
+The integrand tends to the indicator of $[0,z)$ away from $z$.
+For $m\ge1$ it is bounded by one below $z$ and by $\ee^{-x/z}$ above,
+integrable against both measures by the ordinary heat bound.
+Pass to the limit, then approach every eigenvalue from above.
+\end{proof}
+
+For $\delta=0$ the displayed counting inequality, required for every
+domain, is P\'olya's conjecture. For any $\delta>0$ on the unit
+interval it fails at every eigenvalue $\pi^2 k^2$, since the phase
+count there is $(k^2-\delta/\pi^2)_+^{1/2}<k$. Thus every sufficiently
+large power fails at some time on this interval. Section~5 locates
+the first failing integer for one particular shift.
+
+\begin{corollary}
+For fixed $p,C,\delta$, the least factor multiplying $I_m(t,\delta)$
+that works for every measure in \eqref{input}, every $m>1$ and every
+$t>0$ is $(1+1/p)^p$. For each $z>\delta$ the ratio of the maximum
+in Theorem~\ref{main} to $I_m$ tends to this factor along $t=z^{-m}$
+as $m\to\infty$.
+\end{corollary}
+\begin{proof}
+For $x>\delta$ take $h=(x-\delta)/p$ in
+\[
+ h\mu([0,x])\le\int (x+h-r)_+\,d\mu(r)
+ \le C(x+h-\delta)^{p+1}/(p+1).
+\]
+Division gives the phase counting bound with the stated factor,
+also at $\delta$ by continuity from above. Integrating gives the trace
+bound. Conversely fix $\delta<q<z$ and collapse the phase measure
+up to $b=\delta+(1+1/p)(q-\delta)$ to its mean $q$, as in the proof
+of Theorem~\ref{main}. This admissible atom contributes
+$C(b-\delta)^p\exp(-(q/z)^m)$. Since $I_m(z^{-m},\delta)$ tends to
+$C(z-\delta)^p$, taking the lower limit and then $q\uparrow z$ proves
+both assertions.
+\end{proof}
+
+In particular $E/I_m\le(1+1/p)^p-1$. This is often better in low
+dimensions than Theorem~\ref{factor}, whose advantage is the decay
+for fixed $m$ as $p$ grows.
+
+\section{Comparing deficits at two energies}
+The maximizing measure in Section~1 can redistribute mass near the
+origin while leaving the first Riesz mean unchanged at high energies.
+A Dirichlet spectrum has a constraint linking these two ranges.
+Write $R(z)=\sum_j(z-\lambda_j)_+$, $n=p+1$ and
+\[
+ D(z)=1-\frac{nR(z)}{Cz^n},\qquad
+ L(s)=V^{-1}\min_{u\in H^1_0(\Omega)}
+ \int_\Omega\bigl((1-u)^2+s|\nabla u|^2\bigr).
+\]
+The minimization is over real functions. Its minimizer is
+$u=(1+sH)^{-1}1$ and lies in $[0,1]$ by truncation.
+
+\begin{proposition}[Goel {\cite[Theorem~3.2, (3.3), pp.~5--6]{G}}]\label{two}
+For $0<x\le z$,
+\[
+ xD(x)\le (x+6z)L(n/(6z))\le (x+6z)D(z)\le7zD(z).
+\]
+\end{proposition}
+\begin{proof}
+In our notation the order-one case of Goel's two-sided estimate is
+\[
+ L(n/(6x))\le D(x)\le (1+n/(xr))L(r)\qquad (x,r>0).
+\]
+Indeed take $\sigma=1$, $k^2=x$ in (3.3), so $s_1=n/(6x)$.
+Use the upper bound with $r=n/(6z)$ and the lower bound at $z$.
+The lower bound also has a proof in \cite[Proposition~2.1]{B}.
+\end{proof}
+
+For $m>1$ put $w_m(v)=v^{m-2}(v^m-1)\exp(-(m-1)v^m/m)$ and define
+\[
+ Q_{p,m}=\frac{\int_1^\infty v^p w_m(v)\,dv}
+                 {\int_0^1 v^p |w_m(v)|\,dv},\qquad
+ W_{p,m}=\frac{\int_1^\infty v^p w_m(v)(6+1/v)^{-1}\,dv}
+                 {\int_0^1 v^p |w_m(v)|\,dv}.
+\]
+Both ratios increase strictly with $p$ by the two integration ranges,
+and $Q_{p,m}/7<W_{p,m}<Q_{p,m}/6$.
+
+\begin{theorem}\label{transfer}
+Suppose \eqref{input} holds for the Dirichlet spectrum with shift
+$B>0$. If $W_{p,m}\ge1$, then for all $t>0$,
+\[
+ \Tr\ee^{-tH^m}\le I_m(t,\delta),\qquad
+ 0\le\delta\le B(1-1/W_{p,m}).
+\]
+The same shift works for all smaller positive powers.
+\end{theorem}
+\begin{proof}
+Write $h(x)=(1-\delta/x)_+^n$ and $D_\delta(x)=h(x)-1+D(x)$.
+Then $0\le D_\delta\le hD$ since $0\le D\le1$. We also claim
+\[
+ D_\delta(x)\ge (1-\delta/B)h(x)D(x).
+\]
+For $x\le B$ this follows from $R(x)=0$. Otherwise set
+$r=(1-B/x)^n$. Since $1-D\le r$, the ratio
+$D_\delta/(hD)$ is at least $(1-r/h)/(1-r)$ by monotonicity in $1-D$.
+Now $r/h=(1-(B-\delta)/(x-\delta))^n$ and concavity of
+$1-(1-u)^n$ on $[0,1]$ proves the claim.
+
+Integrating twice from infinity gives
+\[
+ I_m(t,\delta)-\Tr\ee^{-tH^m}
+ =\frac Cn\int_0^\infty f''(x)x^{p+1}D_\delta(x)\,dx .
+\]
+Absolute convergence follows from the unshifted Riesz bound and
+$\int_0^\infty |f''(x)|x^{p+1}\,dx<\infty$.
+Let $a$ be the inflection point and $M=\sup_{0<x\le a} xD(x)$.
+Below $a$ we have $xD_\delta(x)\le h(a)M$. At $z=av$ with $v>1$,
+Proposition~\ref{two} gives $M\le(6+1/v)zD(z)$ by taking the
+supremum over $x\le a$. Thus
+$zD_\delta(z)\ge(1-\delta/B)h(a)M/(6+1/v)$.
+Since $f''(av)$ is a positive multiple of $w_m(v)$, the positive
+integral covers the negative one. For a smaller power $m'$ apply the
+positive mixture argument of Section~3 with exponent $m'/m$ to both sides.
+\end{proof}
+
+\begin{corollary}\label{rates}
+Put $\beta=\pi\ee/6$ and $\delta=c\,dV^{-2/d}$.
+Subject to the indicated companion results, the bound with no prefactor
+holds throughout the following ranges.
+\[
+\begin{array}{c|c|c}
+ d & \text{powers} & c\\\hline
+ 1&0<m\le33&\beta\\
+ 2&0<m\le2&\beta\\
+ 3\text{ through }6&0<m\le2&\beta\\
+ d\ge7&0<m\le2& (1-1/W_{p,2})\beta>1.37
+\end{array}
+\]
+The first row uses no companion theorem. The second is
+Theorem~\ref{plane} below and uses \cite{B,G} and a bound for the disc in \cite{M}. The third uses
+\cite{M}, the ground state comparison of \cite{H} and the resolvent
+bound of \cite{G}. The fourth uses \cite{B,G}.
+For every fixed $m>1$ the full coefficient $\beta$ works in all
+sufficiently large dimensions, with no explicit threshold here.
+\end{corollary}
+\begin{proof}
+Section~5 proves the first row and Theorem~\ref{plane} the second.
+For the square in the other dimensions,
+\[
+ Q_{3/2,2}>23/2,\qquad Q_{2,2}>23,\qquad Q_{3,2}>90 .
+\]
+These can be checked by hand. Put $w(v)=(v^2-1)\ee^{-v^2/2}$ and
+$D_p=\int_0^1v^p|w|\,dv$. Integration by parts gives
+\[
+ \int_1^\infty v^pw\,dv=J_p+D_p,\qquad
+ J_p=p\int_0^\infty v^p\ee^{-v^2/2}\,dv=p\,2^{(p-1)/2}\,\Gamma\Bigl(\frac{p+1}2\Bigr),
+\]
+so $Q_{p,2}=1+J_p/D_p$. The inequality $\ee^{-y}\le1-y+y^2/2$ gives
+\[
+ D_p\le\overline D_p:=\frac1{p+1}-\frac3{2(p+3)}+\frac5{8(p+5)}-\frac1{8(p+7)} .
+\]
+With $\Gamma(5/4)>0.9064$ and $\Gamma(7/4)<0.9191$ this gives $Q_{3/2,2}>11.9$ and $Q_{2,2}>24$. For
+$p=3$ both integrals are elementary and
+$Q_{3,2}=1+6/(10\ee^{-1/2}-6)>92$. For $p=7/2$ Jensen's inequality for the
+convex function $x\mapsto(6+x)^{-1}$ gives
+\[
+ W_{7/2,2}\ge\frac{Q_{7/2,2}}{6+q},\qquad
+ q=\frac{J_{5/2}+D_{5/2}}{J_{7/2}+D_{7/2}}<0.42,\qquad Q_{7/2,2}>178 .
+\]
+Hence $W_{7/2,2}>27$.
+
+For $3\le d\le6$ take $V=1$ by scaling. The computer-assisted
+Theorem~1.1 of \cite{M} and Legendre duality give the shift
+\[
+ B=\lambda_1(B_V)-\frac p{p+1}4\pi^2 R^2,\qquad
+ R^2=\Gamma(1+p)^{1/p}/\pi ,
+\]
+where $B_V$ is the ball of volume one. Thus $B/d>5,3,3,3$ in order.
+Indeed use $\lambda_1=\pi^2/R^2$ for $d=3$ and the lower bound
+$(d^2/4+2d)/R^2$ of \cite[Section~3]{H} otherwise.
+Substitution with $3.14159<\pi<3.14160$ suffices.
+Theorem~\ref{transfer} now gives the third row. The final row uses
+\cite[Theorem~1.1]{B} and monotonicity of $W_{p,2}$.
+
+Finally $Q_{p,m}^{-1}=\exp(-(p/m)\log p+O_m(p))$ as $p\to\infty$.
+Indeed the denominator is bounded above and below by positive
+multiples of $p^{-2}$ by integrating $v^{p+m-2}(1-v^m)$.
+In the numerator the factor $v^m-1$ lies between $v^m/2$ and $v^m$
+for $v\ge2^{1/m}$. The resulting integral over the full half-line
+is a gamma integral of shape $(p+2m-1)/m$ and the discarded bounded
+interval costs at most $\exp(O_m(p))$. Apply Stirling's formula.
+By \cite[Theorem~1.3]{B} the best first Riesz shift per dimension
+at unit volume exceeds $\beta$ by a positive multiple of $d^{-2/5}$
+to leading order. This absorbs the loss in Theorem~\ref{transfer}.
+\end{proof}
+
+\subsection*{Spectral powers in the plane}
+Here $Q_{1,2}=1+1/(2\ee^{-1/2}-1)<6$, hence $W_{1,2}<1$, and
+Theorem~\ref{transfer} does not reach the planar square at any shift.
+We improve Proposition~\ref{two} by keeping the exact multiplier in
+Goel's localization argument, in the form given in
+\cite[proof of Proposition~2.1]{B}.
+
+\begin{proposition}\label{planetwo}
+Let $d=2$, $c=1/2$ and $k=7/15$. For all $x,z>0$,
+\[
+ D(z)\ge c\,L\bigl(k/(cz)\bigr),\qquad
+ xD(x)\le(2z/k+x/c)\,D(z).
+\]
+\end{proposition}
+\begin{proof}
+Let $F$ be the indicator function of $\Omega$, let
+$\widehat F(q)=\int\ee^{-iq\cdot y}F(y)\,dy$ and $d\sigma=(2\pi)^{-2}dq$,
+and put $T=|q|^2/z$. Parts (a) and (b) of the cited proof give a complex
+$u\in H^1_0(\Omega)$, extended by zero, with
+\begin{equation}\label{loc}
+ VD(z)\ge\int\bigl(|\widehat F-\widehat u|^2+\alpha(T)|\widehat u|^2\bigr)
+ \,d\sigma,\qquad \alpha=\Theta^{-1}-1,
+\end{equation}
+where $\Theta$ is bounded and continuous with $\Theta(0)=1$, and
+$g(y)=\Theta(4y^2)$ satisfies $y(1-y^2)g'+(1+4y^2)g=1$ and vanishes at
+infinity. Hence
+\begin{equation}\label{theta}
+ \Theta(T)=1-\frac T3+\frac{T^2}{30}
+ -\frac{T^2}{30}\Bigl(1-\frac4T\Bigr)_+^{5/2}.
+\end{equation}
+Indeed the polynomial solves the equation, and on either side of $y=1$ the
+homogeneous solutions are multiples of $|1-y^2|^{5/2}/y$. Boundedness at
+zero and decay at infinity fix the multiples.
+
+Put $\rho(T)=\alpha(T)-kT$, $\eta=2T/9$ and
+\[
+ \psi=1-\frac2{1+\eta}+\frac1{1+4\eta}=\frac{2\eta(2\eta-1)}{(1+\eta)(1+4\eta)},\qquad
+ 1-\psi=\frac{1+7\eta}{(1+\eta)(1+4\eta)}>0 .
+\]
+Two facts complete the proof. First,
+\begin{equation}\label{double}
+ \int\psi\,|\widehat F|^2\,d\sigma\ge0 .
+\end{equation}
+To see this let $W$ be exponential with mean $4/(9z)$ and let $Y$ be, given $W$, a centered Gaussian vector
+with covariance $WI_2$. Its characteristic function is $(1+2|q|^2/(9z))^{-1}$. For indicator functions the square of the $L^2$ distance
+is the $L^1$ distance, so the triangle inequality gives
+$\|F-F(\cdot-2Y)\|_2^2\le2\|F-F(\cdot-Y)\|_2^2$. Take expectations and use
+Plancherel's formula. Second, we claim that for $T>0$
+\begin{equation}\label{scalar}
+ \rho(T)(1-\psi)\ge\tfrac12\psi .
+\end{equation}
+Then $\frac12+\rho\ge\frac12(1-\psi)^{-1}>0$, and completing the square gives
+\[
+ \tfrac12|\widehat F-\widehat u|^2+\rho|\widehat u|^2\ge
+ \frac{\rho/2}{1/2+\rho}|\widehat F|^2\ge\tfrac12\psi|\widehat F|^2 .
+\]
+This can be negative at some $q$, but its integral is not, by \eqref{double}. So \eqref{loc} yields
+$VD(z)\ge c\|F-u\|_2^2+(k/z)\|\nabla u\|_2^2$. Passing to the real part of
+$u$ proves the first estimate. For the second use
+$D(x)\le(1+2/(xr))L(r)$ with $r=k/(cz)$, from the proof of
+Proposition~\ref{two}.
+
+It remains to prove \eqref{scalar}, which reads
+$\rho(1+7\eta)\ge\eta(2\eta-1)$, or
+\[
+ \frac{\rho(T)}T(9+14T)\ge\frac29(4T-9).
+\]
+For $0<T\le4$ put $\kappa=T^2-10T+30>0$. Then
+$\rho/T=(10-T)/\kappa-7/15$ by \eqref{theta}. After multiplication by $45\kappa$ the
+claim becomes
+\[
+ 1080-3135T+2611T^2-334T^3\ge0 .
+\]
+On $[0,1]$ the left side is at least $1080-3135T+2277T^2$, which has
+negative discriminant. At $T=1$ it is positive. Its derivative is concave and is
+positive at $T=1$ and $T=4$, so it stays positive on $[1,4]$. For $T\ge4$ put
+$r=(1-4/T)^{1/2}$. By \eqref{theta},
+\[
+ \frac{\alpha(T)}T=\frac{(1+r)(2r^3+4r^2+6r+3)}{8r^2+9r+3}\ge1,
+\]
+since the numerator minus the denominator is $2r^2(r^2+3r+1)$.
+So $\rho/T\ge8/15$, and the claim is clear.
+\end{proof}
+
+\begin{theorem}\label{plane}
+Let $\Omega$ be a planar open set of finite area $V$. Then
+\[
+ \Tr\ee^{-tH^m}\le I_m\Bigl(t,\frac{10\pi}{3V}\Bigr)\qquad(t>0,\ 0<m\le2).
+\]
+\end{theorem}
+Here $10\pi/(3V)$ is more than three times $\pi\ee/(3V)$.
+\begin{proof}
+By the positive mixture argument of Section~3, applied to both sides, it
+suffices to take $m=2$. Scale to $V=\pi$. Then $C=1/4$ and the
+shift is $\delta=10/3$. By \cite[Proposition~2.1]{B},
+\[
+ \chi(z)\le zD(z)\le z,\qquad \chi(z)=\tfrac13\bigl(\sqrt{4+12z}-2\bigr).
+\]
+The numbers below follow from a few values of the exponential function and square roots.
+
+\smallskip\noindent\textit{Reduction.}
+Put $s=(2t)^{-1/2}$ and $g(v)=\ee^{-v^2/2}$, so that
+$f(x)=g(x/s)$ and $g$ has its inflection point at one. Write
+$U(v)=svD(sv)$, $w(v)=vg''(v)=v(v^2-1)g(v)$ and
+\[
+ J_-=\int_0^1|w|U\,dv,\qquad J_+=\int_1^\infty wU\,dv .
+\]
+The identity in the proof of Theorem~\ref{transfer} at $\delta=0$ reads
+$I_2(t,0)-\Tr\ee^{-tH^2}=\frac C2(J_+-J_-)$. Since
+$I_2(t,0)-I_2(t,\delta)\le C\delta$, it is enough that $J_+-J_-\ge2\delta=20/3$.
+Integration by parts gives
+\[
+ P(y)=\int_y^\infty w\,dv=(1+y^2)g(y),\qquad
+ Y(y)=\int_y^\infty\frac{w(v)}v\,dv=y\,g(y).
+\]
+Put $A(u)=\int_0^uv|w|\,dv$. Then $u^3/3-3u^5/10\le A(u)\le u^3/3$ for $0\le u\le1$, and
+$A(1)=3\ee^{-1/2}-2\int_0^1g\,dv<0.10835$.
+
+\smallskip\noindent\textit{The range $s\ge29$.}
+The function $x\mapsto \chi(s/x)$ is convex, because its second derivative is
+$4s(4+9s/x)x^{-3}(4+12s/x)^{-3/2}$. Jensen's inequality for the probability
+density $w/P(b)$ on $[b,\infty)$ gives, for $b\ge1$,
+\[
+ \int_b^\infty wU\,dv\ge T_b(s):=P(b)\,\chi\bigl(sP(b)/Y(b)\bigr).
+\]
+With $U(v)\le sv$ on $[0,1]$ this yields the direct bound
+$J_+-J_-\ge T_1(s)-sA(1)$. It is concave in $s$ and exceeds $6.74$ at $s=29$ and
+$6.92$ at $s=160$.
+
+For larger $s$ we use a part $[1,b]$ of the positive range to pay for
+$[u,1]$, where $0\le u<1<b$. Put
+\[
+\begin{gathered}
+ N=P(1)-P(u),\qquad M=A(1)-A(u),\\
+ W=P(1)-P(b),\qquad q=(Y(1)-Y(b))/W,\qquad K=\int_u^1|w|U\,dv .
+\end{gathered}
+\]
+Proposition~\ref{planetwo} with $x=sv$ and $z=sy$, integrated over
+$v\in[u,1]$, gives $K\le(2N/k+M/(cy))U(y)$ for $y\ge1$. Divide,
+integrate against $w(y)$ over $[1,b]$ and use Jensen's inequality for the
+reciprocal. This gives $\int_1^bwU\,dv\ge WK/(2N/k+Mq/c)$, and hence
+\begin{equation}\label{split}
+ W\ge\frac{2N}k+\frac{Mq}c\quad\Longrightarrow\quad
+ J_+-J_-\ge T_b(s)-su^3/3.
+\end{equation}
+For $u=13/50$ and $b=5/2$ the condition holds with a margin above $0.004$. The bound
+is concave in $s$ and exceeds $6.77$ at $s=160$ and $9.9$ at $s=400$. For $u=0$ and
+$b=14/5$ the margin is above $0.009$. The bound increases with $s$ and
+exceeds $7.08$ at $s=400$. This settles all $s\ge29$.
+
+\smallskip\noindent\textit{The range $s\le4.4$.}
+Now use $f(x)=\ee^{-x^2/(2s^2)}$ directly. By Luttinger's inequality and the bound for the
+heat trace of the disc in \cite[Lemma~3.3 and its planar case]{M},
+\[
+ \Tr\ee^{-\tau H}\le G(\tau):=\frac1{4\tau}-\frac{\sqrt\pi}{4\sqrt\tau}
+ +\frac16+\frac{3\sqrt{\pi\tau}}{64}+\frac\tau{40}\qquad(\tau>0).
+\]
+Put $a=4.4$, $l=5.78$ and $\tau=1/5$. Since $j_{0,1}^2>5.78$, the Faber--Krahn and Hong--Krahn--Szeg\H o
+inequalities give $\lambda_1\ge l$ and $\lambda_2\ge2l$. For $x\ge l$ the ratio $f(x)/f(l)$ is at most
+$\phi(x)=\ee^{-(x^2-l^2)/(2a^2)}$. Put $\kappa=\phi(2l)\ee^{2l\tau}<1$. The function $\phi(x)\ee^{\tau x}$ decreases for
+$x\ge l$ because $l/a^2>\tau$. Hence $\phi(x)\le\kappa\ee^{-\tau x}$ for $x\ge2l$. On $[l,2l]$ the difference
+$\phi(x)-\kappa\ee^{-\tau x}$ is nonnegative and decreasing. At most one eigenvalue lies
+below $2l$, namely $\lambda_1$. Therefore
+\[
+ C^{-1}\Tr f(H)\le4f(l)\bigl(1+\kappa(G(\tau)-\ee^{-\tau l})\bigr)<4.47f(l).
+\]
+If $X$ is uniform on $[\delta,7.9]$, then $\mathbb EX^2<l^2$. Jensen's inequality
+for the exponential gives $\int_\delta^\infty f\,dx\ge(7.9-\delta)f(l)>4.56f(l)$.
+
+\smallskip\noindent\textit{The range $4.4\le s\le29$.}
+For $\theta>0$ we have
+$f(x)\le\ee^{\theta^2/2-\theta x/s}$ by completing the square. Hence
+\[
+ C^{-1}\bigl(I_2(t,0)-\Tr f(H)\bigr)\ge
+ s\sqrt{\pi/2}-4\ee^{\theta^2/2}G(\theta/s),
+\]
+which is concave in $s$, because its nonlinear terms are positive multiples of
+$\sqrt s$, $-s^{-1/2}$ and $-s^{-1}$. We need the right side to exceed
+$\int_0^\delta f\,dx\le\delta$. For $\theta=1.13$ it exceeds $3.13$, $3.34$ and $3.35$ at
+$s=4.4$, $5$ and $29$. This settles $s\ge5$. For $s\le5$ the inequality
+$\ee^{-y}\le1-y+y^2/2$ gives $\int_0^\delta f\,dx<3.11$.
+\end{proof}
+
+No connectedness, regularity or counting hypothesis is needed. For
+planar sets whose counting function satisfies P\'olya's
+inequality, Theorem~\ref{count} already gives the bound at zero shift
+for every power.
+
+\subsection*{Planar powers up to \texorpdfstring{$11/5$}{11/5}}
+With other constants in Proposition~\ref{planetwo} the argument reaches beyond the square.
+\begin{lemma}\label{gauss}
+Proposition~\ref{planetwo} also holds with $c=2/5$ and $k=519/1000$.
+\end{lemma}
+\begin{proof}
+Put $\rho=\alpha-kT$, $b=1-c=0.6$, $\lambda=0.57$ and
+$\psi=1-2\ee^{-T/4}+\ee^{-T}$. Then \eqref{double} holds, by the same proof with a
+Gaussian vector $Y$ of covariance $I_2/(2z)$. As before it suffices that
+\[
+ b+\rho>0,\qquad \frac{b\rho}{b+\rho}\ge\lambda\psi .
+\]
+Let $0<T\le4$. Put $\Theta=1-T/3+T^2/30$, $\epsilon=1/3-T/30-k\Theta$ and $E=b\Theta+T\epsilon$. Then
+$\rho=T\epsilon/\Theta$ and $E\ge0.6-0.386T+0.09T^2>0$, so $b+\rho>0$. The second inequality is $\Lambda(T)\ge0$ for
+\[
+ \Lambda(T)=(bT\epsilon-\lambda E)\,\ee^{3T/4}+2\lambda E\,\ee^{T/2}-\lambda E\,\ee^{-T/4}.
+\]
+Its seventh derivative has the form $p_1\ee^{3T/4}+p_2\ee^{T/2}+p_3\ee^{-T/4}$ with cubic
+polynomials $p_i$. All coefficients of $p_1$ and $p_2$ are negative, $p_1(0)<-0.016$, and
+$p_3<0.014$ on $[0,4]$. Hence $\Lambda^{(7)}<0$. Let $\Lambda_6$ be the polynomial of degree six that has the
+same derivatives as $\Lambda$ at zero up to order five and the same value at $4$. The interpolation error
+$\Lambda-\Lambda_6$ has the sign of $\Lambda^{(7)}(\xi)T^6(T-4)$, so $\Lambda\ge \Lambda_6$. The Taylor coefficients of $\Lambda$ at zero
+and $\Lambda(4)>2.96$ give
+\[
+ \frac{\Lambda(T)}T\ge0.0596-0.13104T+0.07147T^2+0.00027T^3+(0.00104-0.00022T)T^4 .
+\]
+The sum of the first three terms is positive and increasing for $T\ge1.2$, and the others are positive. For $T\le1.2$ the last
+two terms are at least $0.00027T^3+0.00077T^4$. Replace this by its tangent at $T=0.9$. The
+resulting quadratic exceeds $0.00025$.
+
+Let $T\ge4$. Since $\alpha\ge T$, we have $\rho\ge(1-k)T$. With
+\[
+ A=\lambda b-(b-\lambda)(1-k)T,\qquad B=b+(1-k)T
+\]
+it suffices that $A\ee^{T/4}/B\le\lambda(2-\ee^{-3T/4})$. The right side exceeds $1.95\lambda$. The
+derivative of the left side has the sign of the quadratic $AB+4(A'B-AB')$, which is concave,
+positive at $4$ and $18$ and negative at $19$. So the left side is at most
+$\ee^{19/4}A(18)/B(18)<116A(18)/B(18)<1.95\lambda$.
+\end{proof}
+
+\begin{theorem}\label{elevenfifths}
+Let $\Omega$ be a planar open set of finite area $V$. Then
+\[
+ \Tr\ee^{-tH^m}\le I_m\Bigl(t,\frac{\pi}{V}\Bigr)\qquad(t>0,\ 0<m\le11/5).
+\]
+\end{theorem}
+\begin{proof}
+It suffices to take $m=11/5$, and we scale to $V=\pi$, so that $\delta=1$. Put
+\[
+ r=\tfrac6{11},\qquad s=(r/t)^{1/m},\qquad g(v)=\ee^{-rv^m},\qquad w=vg''=(m-1)^2v^{m-1}(v^m-1)g .
+\]
+The reduction in the proof of Theorem~\ref{plane} is unchanged and asks for $J_+-J_-\ge2$. Now
+$P=(1+(m-1)y^m)g$ and $Y=(m-1)y^{m-1}g$. For $0\le u\le1$, expansion of $g$ shows that
+\[
+ A(u)=\int_0^uv|w|\,dv\quad\text{and}\quad
+ A_n(u)=(m-1)^2\sum_{j=0}^n\frac{(-r)^j}{j!}\,u^{1+m(j+1)}
+ \Bigl(\frac1{1+m(j+1)}-\frac{u^m}{1+m(j+2)}\Bigr)
+\]
+satisfy $A_5\le A\le A_6$. The direct bound $T_1(s)-sA_6(1)$ exceeds $2.26$ at $s=3$ and $s=100$. For
+larger $s$ use \eqref{split} with the constants of Lemma~\ref{gauss} and $su^3/3$ replaced by $sA_6(u)$.
+\[
+\begin{array}{c|cc|cc}
+ s&u&b&W-2N/k-Mq/c&T_b(s)-sA_6(u)\\\hline
+ 100\text{--}800&0.30&2.47&>0.0041&>2.45\\
+ 800\text{--}1600&0.20&2.73&>0.0015&>2.48\\
+ 1600\text{--}5600&0.14&2.91&>0.0013&>2.18\\
+ \ge5600&0&3.22&>0.0006&>2.09
+\end{array}
+\]
+The last column holds at the finite ends of each range. This suffices because the bound is concave in $s$, and
+increasing for $u=0$.
+
+Let $s\le3$ and $l=5.7<\lambda_1$. Write $f_s(x)=g(x/s)$. For $x\ge l$ the slope of $-\log f_3$ is at
+least $1/l$, so $f_3(x)\le f_3(l)\ee^{1-x/l}$. With $\Tr\ee^{-H/l}\le Cl$ this gives
+\[
+ C^{-1}\Tr f_3(H)\le l\,\ee^{1-r(l/3)^m}<1.66 .
+\]
+The mean of $(x/3)^m$ over $[1,4]$ is at most $\frac12\bigl((1/3)^m+(4/3)^m\bigr)<1$ by convexity. So
+Jensen's inequality gives $\int_1^4f_3\,dx\ge3\ee^{-r}>1.73$. For $s<3$ the ratio $f_s/f_3$ decreases.
+It is at most its value at $l$ on the spectrum and at least that value on $[1,4]$, so the comparison persists.
+\end{proof}
+The shift still exceeds $\pi\ee/(3V)$. The program \texttt{check\_planar\_square.py} confirms the lemma and the
+theorem separately in ball arithmetic.
+
+\section{The interval transition}
+\begin{theorem}\label{interval}
+On the unit interval with $\delta=\pi\ee/6$ the first integer power
+for which the estimate without a prefactor fails is 34.
+For $0<m\le33$ the estimate holds on every open subset of the line
+of finite length $V$ with shift $\delta V^{-2}$.
+\end{theorem}
+\begin{proof}
+For $V=1$ the count on a disjoint union of intervals is the sum
+of the integer parts of their lengths times $\sqrt z/\pi$, hence
+is at most the count on the unit interval. After scaling the frequency
+by $\pi$ the required inequality is
+\[
+ \sum_{j\ge1}\exp(-\tau j^{2m})\le
+ \int_0^\infty\exp(-\tau(x^2+h)^m)\,dx,\qquad
+ h=\frac{\ee}{6\pi}<0.145,\qquad \tau=t\pi^{2m}.
+\]
+Take $m=33$. For $j\ge2$, the average of $(x^2+h)^{33}$ on
+$[j-1,j]$, divided by $j^{66}$, is at most one. Indeed
+$\int_0^1((1-ru)^2+hr^2)^{33}du$ is convex in $r=1/j$, and
+its value at zero is one. At $j=2$ expand by the binomial theorem and bound the integral by
+\[
+ \sum_{k=0}^{33}\binom{33}k(0.145/4)^{33-k}\frac{2}{2k+1}<0.101 .
+\]
+Convexity gives the bound one on $[0,1/2]$. Jensen's inequality
+therefore bounds each spectral term for $j\ge2$ by its interval integral.
+
+If $s=2^{66}\tau\le10$, the surplus on the second interval is at least
+$\ee^{-0.11s}-\ee^{-s}\ge0.89s\ee^{-10}$.
+On the first interval the loss is at most $100\tau$ since
+$(1+h)^{33}<100$ and $\ee^{-y}\ge1-y$. This proves the short-time case.
+
+For $s\ge10$ divide by $\ee^{-\tau}$. The sum beyond the first term
+is at most $\sum_{k\ge1}\ee^{-9.99k}<0.00005$ since
+$j^{66}-1\ge (2^{66}-1)(j-1)$ for $j\ge2$.
+It remains to bound the divided integral
+\[
+ \Phi_m(\tau)=\ee^\tau\int_0^\infty\exp(-\tau(x^2+h)^m)\,dx .
+\]
+
+\smallskip\noindent\textit{A series.}
+Let $X$ be an exponential random variable with mean $1/\tau$. Integrating
+$\Pr(X>(x^2+h)^m)$ over $x$ gives
+\[
+ \ee^{-\tau}\Phi_m(\tau)=\mathbb E\sqrt{(X^{1/m}-h)_+} .
+\] Put $c_j=|\binom{1/2}j|$, so that
+$\sum_{j\ge1}c_j=1$, and for $j<m+1/2$
+\[
+ a_j=\mathbb EX^{(1/2-j)/m}=\tau^{(2j-1)/(2m)}\,\Gamma\Bigl(1-\frac{2j-1}{2m}\Bigr).
+\]
+For every $n\le18$, $33\le m\le34$ and $r_n=1-c_1-\dots-c_n$,
+\begin{equation}\label{series}
+ -r_nh^{n+1}a_{n+1}\le\ee^{-\tau}\Phi_m(\tau)-a_0+\sum_{j=1}^nc_jh^ja_j\le2\tau h^m .
+\end{equation}
+Indeed $1-\sum_{j\le n}c_jy^j-r_ny^{n+1}\le\sqrt{1-y}\le1-\sum_{j\le n}c_jy^j$
+for $0\le y\le1$. Take $y=hX^{-1/m}$ and multiply by $X^{1/(2m)}$. Where $y>1$
+the lower bound is negative, and the upper bound contributes at most
+$\sum_{j=1}^nc_jh^j\int_0^{h^m}\tau x^{(1/2-j)/m}\,dx$ in modulus, and
+$\sqrt h/(1-35/66)<2$. The right side of \eqref{series}
+is below $10^{-27}$ at the times used below.
+
+\smallskip\noindent\textit{Convexity.}
+The function $\Phi_m$ is convex. If a convex function $\Phi$ takes values
+$\Phi(\tau_2)\le\min\{\Phi(\tau_1),\Phi(\tau_3)\}$ at three equally spaced points, then
+\begin{equation}\label{three}
+ \min\Phi\ge\Phi(\tau_2)-\max\{\Phi(\tau_1)-\Phi(\tau_2),\Phi(\tau_3)-\Phi(\tau_2)\},
+\end{equation}
+by extending the two chords.
+
+\smallskip\noindent\textit{Conclusion.}
+For $m=33$ and $n=4$ the lower and upper bounds in \eqref{series} give
+\[
+\begin{array}{c|ccc}
+ \tau&0.0165&0.0175&0.0185\\\hline
+ 10^4(\Phi_{33}(\tau)-1)&(7.19,7.31)&(6.95,7.07)&(7.27,7.39)
+\end{array}
+\]
+By \eqref{three}, $\Phi_{33}>1.0006$ at all times, which exceeds the divided trace when $2^{66}\tau\ge10$. The other times were treated above. This proves the bound
+for 33 and hence for every smaller power by subordination.
+For $m=34$ the upper bound at $\tau=0.017$ with $n=3$ gives $\Phi_{34}<0.9990$. The divided
+first eigenvalue term alone is one. This proves failure at 34, and
+subordination excludes an all-time bound for any larger power.
+
+For the values use
+$\log\Gamma(1-x)=\gamma x+\sum_{j\ge2}\zeta(j)x^j/j$, where $\gamma$ is Euler's constant.
+\end{proof}
+
+\begin{theorem}\label{real}
+For the unit interval and the shift of Theorem~\ref{interval}, the
+admissible powers are exactly $0<m\le m_*$, where
+\[
+ 33.385<m_*<33.386 .
+\]
+At $m_*$ there is exactly one time of equality.
+\end{theorem}
+\begin{proof}
+For $33\le m\le34$ write $F_m(\tau)$ for the phase integral minus
+the trace, both divided by $\ee^{-\tau}$. The short-time argument
+above still works for $2^{2m}\tau\le10$. Indeed at $j=2$ the normalized
+average increases by a factor of at most $1+0.145/4$ relative to
+the upper sum at 33, which is below $0.101$. The adjusted average is still below $0.11$. Convexity in $1/j$
+still applies, and $1.145^{34}<100$.
+When $2^{2m}\tau\ge10$ and $\tau\le0.001$ the divided integral
+over $[0,1.02]$ alone is at least
+\[
+ 1.02-\tau\int_0^{1.02}(1.02x+0.145)^{34}\,dx
+ \ge 1.02-\tau\frac{1.186^{35}}{35\cdot1.02}>1.009 .
+\]
+Indeed $x^2\le1.02x$ on $[0,1.02]$ and $h<0.145$, and $\exp(\tau(1-y))\ge1-\tau(y-1)_+$ for $y=(x^2+h)^m$.
+The divided spectral tail is below $0.00005$ as before.
+Thus $F_m>0$ for $\tau\le0.001$.
+
+For $\tau\ge0.001$ set $y_j=j^{2m}-1$, $j\ge2$.
+Both the divided spectral tail and its second derivative are below
+$10^{-12}$ since $y_j\ge10^6(j-1)$ and
+$y^2\ee^{-y/1000}\le\ee^{-y/2000}$ for $y\ge10^6$.
+On $[0,1/2]$ one has $(x^2+h)^m<1/2$, so the divided integral contributes
+at least $\ee^{\tau/2}/2$ to the value and $1/8$ to its second derivative.
+Consequently $F_m$ is strictly convex on this time range and positive
+for $\tau\ge2$. Differentiation and continuity in both variables on
+compact positive time intervals follow by exponential domination of
+the tails. The minimum on $[0.001,2]$ is continuous in $m$.
+By subordination the admissible powers form an initial interval.
+It follows that a strict pass and a failure bracket its endpoint
+strictly. At the endpoint the minimum is zero, since a positive
+minimum would extend the admissible range by continuity. Strict
+convexity gives uniqueness.
+
+For the bracket use \eqref{series} with $n=6$. At $m=33.385$ it gives
+\[
+\begin{array}{c|ccc}
+ \tau&0.01711&0.01721&0.01731\\\hline
+ 10^6(\Phi_m(\tau)-1)&(1.84,2.01)&(1.53,1.70)&(1.80,1.97)
+\end{array}
+\]
+By \eqref{three}, $\Phi_m>1+10^{-6}$ at all times, and the divided spectral
+tail is below $10^{-12}$ for $\tau\ge0.001$. Thus $F_m>0$ and this power is
+admissible. At $m=33.386$ and $\tau=0.017213$ the upper bound gives
+$\Phi_m<1-10^{-7}$, so $F_m<0$ there. These six-term evaluations need about ten decimals.
+The program \texttt{check\_powers\_by\_hand.py} repeats the evaluations of
+Sections~4 and~5 in rational interval arithmetic. The program \texttt{certify\_power\_transition.py} checks
+the bracket independently by a trapezoidal sum with 22000 steps. With $n=18$ and
+high-precision ball arithmetic, \texttt{overnight\_audit.py} narrows it to
+$33.38592911638<m_*<33.38592911639$. For $\tau\ge0.001$ the divided spectral tail is below $10^{-400}$, which is small enough for these digits. The same program checks the statement about the disc in Section~6.
+\end{proof}
+
+Just above the critical power the bound fails on one short interval of times. Write $G(m,\tau)=F_m(\tau)$ and
+let $\tau_*$ be the time of equality at $m_*$.
+\begin{theorem}\label{opening}
+We have $0.016<\tau_*<0.018$, $\partial_mG(m_*,\tau_*)<0$ and $\partial_\tau^2G(m_*,\tau_*)>0$. For $m>m_*$ close to $m_*$ the
+estimate fails exactly for $\tau_-(m)<\tau<\tau_+(m)$, where
+\[
+ \tau_\pm(m)=\tau_*\pm\Bigl(\frac{-2\,\partial_mG}{\partial_\tau^2G}(m_*,\tau_*)\Bigr)^{1/2}\sqrt{m-m_*}+O(m-m_*).
+\]
+\end{theorem}
+\begin{proof}
+First let $33\le m\le34$ and $0.016\le\tau\le0.018$. We claim that $\partial_mG<-0.00018$. Put
+$a=x^2+h$ and $y=\tau a^m$. The derivative of the integrand is $-\ee^\tau y\ee^{-y}\log a$. Where $a<1$ we have
+$-a^m\log a\le1/(m\ee)$, and this set has length less than one. Its contribution is at most
+$0.018\,\ee^{0.018}/(33\ee)<0.00021$. For $a\ge1$ the integrand is nonpositive. On the interval
+$0.985\le x\le1.005$ we have $1.114<a<1.1551$, so $\log a>0.1$, $0.5<y<2.5$ and $y\ee^{-y}>0.2$. This interval
+contributes less than $-0.0004$. The derivative of the spectral tail is below $10^{-12}$ in modulus, as before.
+
+Next we locate $\tau_*$. At $m=33.386$ the lower bound \eqref{series} with $n=4$ gives $\Phi_m(0.016)>1+3\cdot10^{-5}$ and
+$\Phi_m(0.018)>1+7\cdot10^{-6}$. Since $G$ decreases in $m$, both $G(m_*,0.016)$ and $G(m_*,0.018)$ exceed
+$6\cdot10^{-6}$. By the table above $G(m_*,0.01721)<G(33.385,0.01721)<2\cdot10^{-6}$. The strictly convex function
+$G(m_*,\cdot)$ therefore has its minimum in $(0.016,0.018)$.
+
+At $(m_*,\tau_*)$ we have $G=\partial_\tau G=0$, $\partial_mG<0$ and $\partial_\tau^2G>0$. By the implicit function theorem the zeros of
+$G$ near this point form a smooth curve $m=\mu(\tau)$ with $\mu(\tau_*)=m_*$, $\mu'(\tau_*)=0$ and
+$\mu''(\tau_*)=-\partial_\tau^2G/\partial_mG>0$. For $m>m_*$ close to $m_*$ this gives two zeros with the stated
+expansion. There are no others, because $G(m,\cdot)$ is positive for $\tau\le0.001$ and strictly convex beyond.
+\end{proof}
+Numerically the coefficient of $\sqrt{m-m_*}$ is about $0.0079$. Two times of equality are thus created in a pair, as in
+a fold bifurcation. The program \texttt{audit\_companion\_hand.py} integrates $\Phi_m$ directly and
+confines $\tau_*$ to $0.0172128437<\tau_*<0.0172128438$. In the original variable the time is $\pi^{-2m_*}\tau_*$.
+
+\subsection*{The number of failure intervals}
+At larger powers the bound fails on several separate intervals of times. Let $0<h<1$ and let $N_h(m)$ be the number
+of connected components of the set where
+\[
+ \Delta_m(\tau)=\int_0^\infty\ee^{-\tau(x^2+h)^m}\,dx-\sum_{i\ge1}\ee^{-\tau i^{2m}}<0,\qquad\tau>0 .
+\]
+For $h=\ee/(6\pi)$ these are the intervals of failure for the unit interval, since $\Delta_m=\ee^{-\tau}F_m$.
+
+\begin{theorem}\label{count-intervals}
+For fixed $0<h<1$ the number $N_h(m)$ is finite for all $m\ge1$, and as $m\to\infty$
+\[
+ \frac{2hm}{N_h(m)^2}=\log m+\log\log m+O_h(1).
+\]
+For $h=\ee/(6\pi)$ there is exactly one interval of failure if $m_*<m\le100$.
+\end{theorem}
+\begin{proof}
+\textit{Upper bound.} Integration in energy gives $\Delta_m(\tau)=\tau^2\int_0^\infty\ee^{-\tau z}R(z)\,dz$ with
+\[
+ R(z)=\int_0^\infty(z-(x^2+h)^m)_+\,dx-\sum_{i\ge1}(z-i^{2m})_+,\qquad
+ R'(z)=\sqrt{(z^{1/m}-h)_+}-\lfloor z^{1/(2m)}\rfloor
+\]
+except at the jumps of $R'$.
+Up to $z=1$ we have $R\ge0$. On $[j^{2m},(j+1)^{2m}]$ the function $R$ is convex, with minimum
+$B_j=\sum_{i\le j}i^{2m}-\int_0^j(x^2+h)^m\,dx$ at $(j^2+h)^m$. So this interval contains at most one interval where $R<0$, and
+none if $B_j\ge0$. We have
+\[
+ B_j-B_{j-1}=j^{2m}\bigl(1-A(1/j)\bigr),\qquad A(r)=\int_0^1\bigl((1-ru)^2+hr^2\bigr)^m\,du,
+\]
+where $A$ is convex, $A(0)=1$ and $A'(0)=-m$. Suppose that $J\ge2$ is an integer with
+\begin{equation}\label{IJ}
+ I_J(m):=J\int_0^1\Bigl(v^2+\frac h{J^2}\Bigr)^m\,dv\le1 .
+\end{equation}
+Then $B_J\ge J^{2m}(1-I_J(m))\ge0$. Also $A(1/J)\le I_J(m)\le1$, so $A\le1$ on $[0,1/J]$ and $B_j\ge0$ for all $j\ge J$.
+Hence $R$ changes sign at most $2(J-1)$ times. Such a $J$ exists for every $m\ge1$ if we only ask that $B_j\ge0$ for $j\ge J$, because
+$B_j-B_{j-1}\sim mj^{2m-1}$.
+
+If a nonzero continuous function of polynomial growth changes sign $n$ times, its Laplace transform has at most $n$ positive zeros, counted with
+multiplicity. This is a continuous form of Descartes' rule of signs. For a proof multiply the transform by $\ee^{a\tau}$, where $a$
+is a point of sign change, and differentiate. The new integrand contains $(a-z)R(z)$ and has one sign change less. Then use Rolle's theorem and induction.
+Now $\Delta_m>0$ for small and for large $\tau$, because $R\to\infty$ and because $R>0$ on $(h^m,1)$. So every
+component of $\{\Delta_m<0\}$ uses two zeros, and $N_h(m)\le J-1$. Since $v^2\le v$, \eqref{IJ} follows from
+\begin{equation}\label{upperJ}
+ \frac{J}{m+1}\Bigl(1+\frac h{J^2}\Bigr)^{m+1}\le1 .
+\end{equation}
+
+\textit{Lower bound.} Let $m\ge64$, let $1\le K\le\sqrt{m/2}$ be an integer. We claim that
+$N_h(m)\ge K$ if
+\begin{equation}\label{lowerK}
+ K^2\bigl((2m/K)^{1/m}-1+2/m\bigr)<h .
+\end{equation}
+The left side increases with $K$, so the condition holds for every $j\le K$. Let $\tau_j=j^{1-2m}/(2m)$, $q(x)=\tau_j(x^2+h)^m$
+and $b=j(1-1/m)$. By \eqref{lowerK}, $q(b)>1$. Bound $\ee^{-q}$ by one on $[0,b]$ and use the tangent of the convex function $q$ at $b$ beyond. Then
+\[
+ \int_0^\infty\ee^{-q}\,dx\le b+\frac{\ee^{-q(b)}}{q'(b)}\le j-\frac j{2m}\Bigl(2-\frac{1+h}{\ee(1-1/m)}\Bigr),
+\]
+\[
+ \sum_{i\ge1}\ee^{-\tau_ji^{2m}}\ge j-\tau_j\sum_{i\le j}i^{2m}\ge j-\frac j{2m}\Bigl(1+\frac j{2m+1}\Bigr).
+\]
+The last bracket is below $1.045$ and the one before is above it, so $\Delta_m(\tau_j)<0$. For $2\le j\le K$ let $\sigma_j=j^{-2m}$. Then
+$\tau_j<\sigma_j<\tau_{j-1}$. At $\sigma_j$ the sum is at most $j-1+\ee^{-1}/(1-\ee^{-2m/j})$, since $(1+n/j)^{2m}\ge1+2mn/j$.
+The integral over $[0,j-\frac12]$ is at least $(j-\frac12)(1-\ee^{-3m/(8j)})$, since $j^2-(j-\frac12)^2-h\ge\frac38j$. With $w=\sqrt{2m}\ge11$ and
+$j\le w/2$ we have
+\[
+ j\,\ee^{-3m/(8j)}+\frac{\ee^{-1}}{1-\ee^{-2m/j}}\le\frac w2\,\ee^{-3w/8}+\frac{\ee^{-1}}{1-\ee^{-2w}}<\frac12,
+\]
+so $\Delta_m(\sigma_j)>0$. The $K$ failures are therefore in different components.
+
+\textit{Conclusion.} Let $L=\log m+\log\log m$ and let $C=C(h)$ be large. Take $K$ as the integer part of $(2hm/(L+C))^{1/2}$ and $J$ as the least integer
+above $(2hm/(L-C))^{1/2}$. Multiplied by $m/K^2$, the left side of \eqref{lowerK} is $\log(2m/K)+2+o(1)=\frac12(L+\log(2/h))+2+o(1)$, and the right side is
+$\frac12(L+C)+o(1)$. The logarithm of the left side of \eqref{upperJ} is $\frac12(\log(2h)-C)+o(1)$. So both conditions hold for large $m$, and $K\le N_h(m)\le J-1$.
+
+Let $h=\ee/(6\pi)<0.145$. The function $I_J$ is convex in $m$, so \eqref{upperJ} is needed only at the ends of a range. For $J=2$ its left side is
+below $0.3$ at $33$ and below $0.8$ at $100$. With Theorem~\ref{real} this gives exactly one interval for $m_*<m\le100$.
+\end{proof}
+
+\begin{theorem}\label{order}
+Let $h=\ee/(6\pi)$. There are powers $m_*=m_1<m_2<\cdots$ tending to infinity such that
+\[
+ N_h(m)=\#\{j:m_j<m\}\qquad(m>0).
+\]
+At $m_j$ a new interval of failure opens from a single time, and its length for $m>m_j$ close to $m_j$ is a positive multiple of
+$\sqrt{m-m_j}$ up to $O(m-m_j)$.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{real}, \ref{opening} and~\ref{count-intervals} we may take $m\ge100$. Each spectral level gets its own band of times. We show that a band
+contains at most one interval of failure, that the one relevant minimum decreases with $m$, and that the bands fail in order.
+
+\smallskip\noindent\textit{Bands.} Let $J$ be the integer part of $\min(m/20,\sqrt m)$ and $r=J+1$. Then $r\le0.06m$ and $(m+1)/r^2\le4.04$, so
+$I_r(m)<0.12$ by the bound in \eqref{upperJ}. Let $0<\tau\le r^{-2m}$ and $y=\tau r^{2m}$. The integral in $\Delta_m$ over $[0,r]$ is at least $r-yI_r(m)$, and the first $r$
+terms of the sum are at most $r-(1-\ee^{-1})y$ together. On each later unit interval Jensen's inequality and $A\le1$ suffice. So $\Delta_m(\tau)>0$. The same holds
+for $\tau\ge1$, where the integral over $[0,\frac45]$ is at least $0.8\,\ee^{-\tau/100}$. There remain the bands
+\[
+ (j+1)^{-2m}\le\tau\le j^{-2m},\qquad1\le j\le J .
+\]
+Put $b=m/j$, so that $b\ge20$ and $j\le b$. Put $y=\tau j^{2m}\le1$, $z=\tau(j+1)^{2m}\ge1$, $w=(x^2+h)/j^2$, $t=yw^m$ and $t_i=y(i/j)^{2m}$. Then
+\[
+ \Delta_m(\tau)=D_j(m,y):=\int_0^\infty\ee^{-t}\,dx-\sum_{i\ge1}\ee^{-t_i}.
+\]
+
+\smallskip\noindent\textit{The ends of a band.} If $y=1$, the sum is at most $j-1+\ee^{-1}/(1-\ee^{-2b})<j-0.63$. On $[0,j-\frac12]$ we have $w\le1-0.6/j$, so the integral exceeds
+$j-0.51$. If $1\le z\le b$, put $r=j+1$. In the same way the sum is below $r-0.63$, and on $[0,r-\frac12]$ we have $(x^2+h)/r^2\le1-0.8/r$. So the integral is at least
+$r-\frac12-rb\,\ee^{-0.8m/r}>r-0.53$, because $m/r\ge2b/3$ for $j\ge2$ and $b\ge100$ for $j=1$. Thus $D_j>0$ in both cases.
+
+\smallskip\noindent\textit{One minimum.} Let $z\ge b$. Then $t_{j+n}\ge bn$ by Bernoulli's inequality, and hence
+\begin{equation}\label{upperlevels}
+ \sum_{i>j}t_i^2\ee^{-t_i}<\frac{0.001}{b^2},\qquad \sum_{i\le j}\Bigl(\frac ij\Bigr)^{2m}\le1+\frac1{2b}.
+\end{equation}
+Use $t$ as the variable in the integral. For $t\ge1$ we have $w\ge1$ and
+\[
+ dx=\frac j{2m}\,\frac w{\sqrt{w-h/j^2}}\,\frac{dt}t\ge\frac{dt}{2bt},\qquad\text{so}\qquad
+ \int_0^\infty t\,\ee^{-t}\,dx>\frac{0.11}b,\quad \int_0^\infty t^2\ee^{-t}\,dx>\frac{0.16}b
+\]
+from $1\le t\le2$ alone. These are $-y\partial_y$ and $y^2\partial_y^2$ of the integral in $D_j$. With \eqref{upperlevels} we get $\partial_yD_j<0$ for $y\le1/(16b)$ and
+$\partial_y^2D_j>0$ for $y\le1/b$. Let $1/b\le y\le1$. The part $x\le\frac45j$ of the first integral is at most $j(0.785)^m$. Beyond it $dx\le w\,dt/(1.6\,bt)$ with $w=(t/y)^{1/m}$,
+which gives at most $y^{-1/m}\Gamma(1+1/m)/(1.6\,b)<0.66/b$. So the first integral is below $0.7/b$. The term $i=j$ alone contributes $y\ee^{-y}>0.95/b$ to $y\partial_yD_j$. Hence $\partial_yD_j>0$ here.
+
+Since $z/y=(1+1/j)^{2m}\ge\ee^b$, all $y$ in $[1/(16b),1/b]$ have $z>b$. So $D_j(m,\cdot)$ has exactly one stationary point $y_j(m)$ with $z\ge b$. It lies in this interval and is a strict minimum.
+The $j$th band contains one interval of failure if $\Delta_j^{\min}(m):=D_j(m,y_j(m))<0$ and none otherwise. As $\Delta_m>0$ at the ends of the bands, different bands give different intervals.
+
+\smallskip\noindent\textit{The minimum decreases.} Fix $y$ in $[1/(16b),1/b]$. The $m$-derivative of the integral in $D_j$ is $-\int t\ee^{-t}\log w\,dx$. Where $w<1$ this contributes at most
+$jy\bigl(0.4^m+(m+1)^{-2}\bigr)<0.051\,j/m^2$, by $-w^m\log w\le0.4^m$ for $x\le j/2$ and $dx\le j\,dw$ beyond. Where $1\le t\le2$ we have $\log w\ge(\log b)/m$, and
+the contribution is below $-0.11\,(\log b)\,j/m^2<-0.3\,j/m^2$. The terms $i<j$ of the sum also contribute negatively. Those with $i>j$ contribute at most $\frac2m\sum_{i>j}t_i^2\ee^{-t_i}<0.002/(mb^2)$,
+because $\log(t_i/y)\le t_i+\log(16b)\le2t_i$. Thus $\partial_mD_j<0$, and $(\Delta_j^{\min})'=\partial_mD_j<0$ at $y=y_j(m)$.
+
+\smallskip\noindent\textit{The order.} Let $r=j+1\le J$, and now put $b=m/r$ and $y=y_r(m)$. This $y$ also belongs to the $j$th band, because $y(1+1/j)^{2m}\ge\ee^b/(16b)>1$. If $X$ is exponential
+with mean $1/y$, then
+\[
+ \int_0^\infty\exp\Bigl(-y\Bigl(\frac{x^2+h}{i^2}\Bigr)^m\Bigr)\,dx=\mathbb E\sqrt{(i^2X^{1/m}-h)_+}\qquad(i=j,r).
+\]
+From $i=j$ to $i=r$ the root grows by at least $X^{1/(2m)}$ where $j^2X^{1/m}\ge h$. Since $\mathbb E\log(yX)\ge-1$, the integral grows by at least
+\[
+ 1+\frac{\log(1/y)-1}{2m}-y\Bigl(\frac h{j^2}\Bigr)^m>1+\frac{0.9}m .
+\]
+By \eqref{upperlevels} the sum grows by at most $1+0.001/b^2+y/(\ee^{2b}-1)<1+0.01/m$, since $b^2\ge m$. Hence $D_j(m,y)<D_r(m,y)$, and $\Delta_r^{\min}(m)\le0$ implies $\Delta_j^{\min}(m)<0$.
+
+\smallskip\noindent\textit{Conclusion.} At $m=100$ there is one interval of failure. By the order it lies in the first band. The other minima are positive there, since a zero minimum would be a double zero of $\Delta_m$ and
+\eqref{IJ} with $J=2$ allows only two zeros. A band that enters at a larger power $m=\max(20j,j^2)$ has a positive minimum at first, because $I_j(m)<0.12$ as above.
+By \eqref{lowerK} with $K=j$ it fails at $y=1/(2b)$ when $m$ is large. So for $j\ge2$ the decreasing function $\Delta_j^{\min}$ vanishes at exactly one power $m_j>100$, and $m_j<m_{j+1}$ by the order.
+Only finitely many bands occur at bounded powers, so $m_j\to\infty$. The first band fails for all $m\ge100$. The expansion follows from $\partial_mD_j<0<\partial_y^2D_j$ as in Theorem~\ref{opening}.
+\end{proof}
+The program \texttt{check\_interval\_contacts.py} encloses the next three transitions in ball arithmetic. They are $m_2\approx152.9886$, $m_3\approx372.5005$ and $m_4\approx698.7195$. Among integer powers the count therefore first increases at 34, 153, 373 and 699.
+
+\begin{corollary}\label{constant}
+Let $h=\ee/(6\pi)$ and let $\gamma$ be Euler's constant. As $j\to\infty$ and $m\to\infty$, respectively,
+\[
+ \frac{hm_j}{j^2}=\log\frac{2m_j}j+1-\gamma+o(1),\qquad
+ \frac{2hm}{N_h(m)^2}=\log m+\log\log m+\log(12\pi)+1-2\gamma+o(1).
+\]
+\end{corollary}
+\begin{proof}
+Let $m\to\infty$ and let $j$ be comparable to $(m/\log m)^{1/2}$. Put $b=m/j$, $a=hm/j^2$ and $y=v/(2b)$. By the proof of Theorem~\ref{order} the minimum of
+$D_j(m,\cdot)$ has $\frac18\le v\le2$. All errors below are uniform in this range. Let $X$ be exponential with mean $1/y$ and put $U=X^{1/(2m)}$. For fixed real $q$,
+\[
+ \mathbb EU^q=y^{-q/(2m)}\,\Gamma\Bigl(1+\frac q{2m}\Bigr)=1+\frac q{2m}\Bigl(\log\frac{2b}v-\gamma\Bigr)+O\Bigl(\frac{\log^2m}{m^2}\Bigr).
+\]
+Since $\sqrt{(1-s)_+}=1-\frac s2+O(s^2)$ for $s\ge0$, the integral in $D_j$ is
+\[
+ j\,\mathbb E\sqrt{(U^2-h/j^2)_+}=j+\frac1{2b}\Bigl(\log\frac{2b}v-\gamma-a+o(1)\Bigr).
+\]
+By \eqref{upperlevels} and the bounds for $i<j$ used above, the sum is $j-1+\ee^{-y}+o(1/b)=j-v/(2b)+o(1/b)$. Hence
+\[
+ 2b\,D_j\Bigl(m,\frac v{2b}\Bigr)=\log(2b)-\gamma-a+v-\log v+o(1).
+\]
+The function $v-\log v$ has its minimum one at $v=1$. So $2b\,\Delta_j^{\min}(m)=g_j(m)+o(1)$ with $g_j(m)=\log(2m/j)+1-\gamma-hm/j^2$.
+
+By Theorem~\ref{count-intervals} this applies at $m=m_j$, where $N_h=j-1$ and the minimum is zero. That is the first claim. For the second let $n=N_h(m)$. Then
+$\Delta_n^{\min}(m)<0\le\Delta_{n+1}^{\min}(m)$ by Theorem~\ref{order}, and $g_{n+1}(m)-g_n(m)\to0$. So $g_n(m)\to0$. For $\theta=2hm/n^2$ this reads
+$\theta=\log m+\log\theta+\log(2/h)+2-2\gamma+o(1)$, and $\theta\sim\log m$.
+\end{proof}
+Without its error term the first equation gives $m_2$ within $1.4\%$ and $m_5$ within $0.3\%$. A supplementary note extends the order
+in Theorem~\ref{order} to every $0<h<1$ for powers from $400$ onward. We do not know whether it holds at all smaller powers.
+
+\section{Questions suggested by the estimates}
+\subsection*{Entropy power and the constant}
+With natural logarithms, a uniform point $X$ in $\Omega$ has
+differential entropy $h(X)=\log V$. Its entropy power
+\[
+ N(X)=\frac{\exp(2h(X)/d)}{2\pi\ee}
+     =\frac{V^{2/d}}{2\pi\ee}
+\]
+is the variance per coordinate of the isotropic Gaussian with the
+same entropy, by integrating the Gaussian log density. Thus
+\[
+ \frac{\pi\ee}{6}dV^{-2/d}
+ =\frac{d}{2N(X)}\int_0^1 r(1-r)\,dr
+ =\frac{d}{12N(X)} .
+\]
+The integrand is the pointwise variance of a standard Brownian bridge.
+In \cite[Section~2]{H} the same integral gives the initial slope of the
+optimized oscillator bound. These identities express the coefficient in entropy units.
+ It remains to ask whether a direct entropy inequality for $H^m$ can
+recover the coefficient without going through a Riesz mean.
+
+\subsection*{Planar powers and plate vibrations}
+For which powers $m>11/5$ does the planar bound with shift $\pi\ee/(3V)$ hold
+on every open set of area $V$ at all times (Theorem~\ref{elevenfifths})? By Theorem~\ref{count},
+validity for unbounded powers would require a shifted form of
+P\'olya's inequality. What is the largest shift for the square itself?
+By Theorem~\ref{plane} it is at least $10\pi/(3V)$. It is less than $4.15\pi/V$, because at $t=(V/\pi)^2/20.5$ the first eigenvalue of
+the disc alone gives more than $I_2(t,4.15\pi/V)$. Is the disc extremal?
+
+On smooth domains the spectral square corresponds to the classical
+Navier plate \cite[pp.~5--6, (2.7)]{BPS}. The clamped
+form $\int|\Delta u|^2$ on $H^2_0(\Omega)$ is a restriction of
+$\|Hu\|_2^2$ on $\operatorname{Dom}H$, by approximation by compactly
+supported smooth functions. Min--max therefore transfers every
+upper bound for the spectral square to the clamped heat trace.
+Can the extra boundary condition give a larger shift? 
+
+\subsection*{A threshold and a discrete optimization problem}
+Theorem~\ref{real} gives a unique time at the critical power on
+an interval. In higher dimensions, do balls determine the first
+failure of the shifted bound among domains of fixed volume?
+For $m>1$ the positive mixture proof of ball comparison is unavailable.
+
+The cutoff in Section~1 replaces many energies by their conditional
+mean, as in information design. On a finite energy grid, maximizing
+the filtered trace subject to the first Riesz inequalities at grid
+points is a linear program in the masses. Requiring integer masses
+models spectral multiplicities. Can one bound the change in the
+optimum under this constraint and the inequalities of
+Proposition~\ref{two}? The latter become linear inequalities between
+deficits after eliminating $L$. 
+
+\subsection*{Random time and absorbing habitats}
+For $0<m<1$ use the truncated mixture of Section~3 with $\alpha=m$
+in place of $1/m$. It has a probabilistic
+interpretation. Let $\rho_N(dr)=m r^{-1-m}1_{[1/N,N]}(r)\,dr/\Gamma(1-m)$.
+Sum independent waiting times of law $\rho_N/\rho_N((0,\infty))$
+over a Poisson number of terms of mean $t\rho_N((0,\infty))$.
+Conditioning on the count gives Laplace transform $\exp(-t h_N(x))$.
+Thus one may run diffusion killed at the habitat boundary and observe
+it at this random time. For $m>1$ no independent nonnegative clock
+can give the scalar multiplier for all energies, by the change of
+convexity. For related spectral heat content results see \cite[pp.~1--2]{KP}.
+For a population initially uniform in the habitat, the
+surviving fraction at the random observation time is instead obtained
+from $V^{-1}\langle 1,\exp(-t h_N(H))1\rangle$.
+In the limit, each mode has weight $|\int_\Omega\phi_j|^2/V$ by
+dominated convergence. Which geometric information beyond the
+eigenvalues controls the difference between this survival statistic
+and the trace, which counts every mode equally?
+
+The supplementary program
+\texttt{check\_spectral\_powers.py} checks the cutoff and the two
+integral formulas in sample cases, and \texttt{check\_planar\_domains.py}
+tests Theorems~\ref{plane} and~\ref{elevenfifths} on discs, rectangles and their unions.
+
+\subsection*{Use of AI systems}
+Codex (OpenAI) developed this draft and its checks. Claude (Anthropic)
+reviewed successive versions, suggested the interval obstruction
+and the bound for the disc used in Section~4, found the hand proofs of Proposition~\ref{planetwo} and Theorems~\ref{plane}, \ref{interval} and~\ref{real}, and edited the text.
+The companion drafts used Codex and Claude (Anthropic).
+\begin{thebibliography}{9}
+\bibitem{B} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
+\bibitem{K} A. Kolotilin, T. Mylovanov and A. Zapechelnyuk,
+\href{https://saet.uiowa.edu/wp-content/uploads/sites/18/gravity_forms/3-7eb71384e1426f19f5db0de46234965f/2019/05/media-9.pdf}{\emph{Optimal persuasion with an application to media censorship}}, working paper, pp.~9--10.
+\bibitem{Kpub} A. Kolotilin, T. Mylovanov and A. Zapechelnyuk,
+\href{https://doi.org/10.3982/TE4071}{Censorship as optimal persuasion},
+Theoretical Economics \textbf{17} (2022), 561--585.
+\bibitem{M} \emph{Sharp shifts for Dirichlet eigenvalue means in dimensions two to six}, companion paper.
+\bibitem{G} D. Goel,
+\href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, version 3, December 2026, Theorem 3.2.
+\bibitem{BPS} D. Buoso, L. Provenzano and J. Stubbe,
+\href{https://arxiv.org/abs/1904.11877}{Semiclassical bounds for spectra of biharmonic operators}, arXiv:1904.11877.
+\bibitem{KP} K. Kobayashi and H. Park,
+\href{https://arxiv.org/abs/2007.05776}{Spectral heat content for time-changed killed Brownian motions}, arXiv:2007.05776.
+\end{thebibliography}
+\end{document}

@@ -13,7 +13,7 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\Tr}{\operatorname{Tr}}
 \title[P\'olya's inequality for low eigenvalues]{P\'olya's inequality for low eigenvalues in high dimension}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 35K08, 47A75, 47B47, 60J65}
 \keywords{P\'olya's conjecture, Dirichlet eigenvalues, heat trace, commutators, Faber--Krahn inequality, high dimension}
 \begin{document}
@@ -101,7 +101,7 @@ and all $1\le k\le K$ in the following cases.
 \[
 \begin{array}{c|cccccccc}
  d & 3&4&5&6&7&8&9&10\\ \hline
- K & 6&16&53&200&851&3974&20022&107845
+ K & 6&16&53&200&851&3974&20023&107845
 \end{array}
 \]
 \end{theorem}
@@ -122,9 +122,7 @@ $d\ge D$ in the following cases.
 \]
 \end{theorem}
 
-The proof is in Section~\ref{unif}. For $C=1$ one computation with an explicit bound
-covers all $d\ge200$, and one further computation is made in each lower dimension.
-The value $D=9$ comes from the exact spectrum of the ball, and $D=125$ from an explicit bound. For $d=8$ the range in Theorem~\ref{low} ends at $3974$, just below $8^4=4096$.
+The proof is in Section~\ref{unif}. Proposition~\ref{handpower} proves the two ranges by hand starting at dimensions $100$ and $200$, respectively. The computations extend them down to the indicated thresholds. The value $D=9$ comes from the exact spectrum of the ball, and $D=125$ from an explicit bound. For $d=8$ the range in Theorem~\ref{low} ends at $3974$, just below $8^4=4096$.
 
 The constant $C_*$ is the limit of a method that uses the heat trace at one time. A second
 estimate, for the commutator of a spectral cutoff with the coordinates, goes further.
@@ -174,8 +172,8 @@ give no range that is uniform over sets of given volume.
 Several recent preprints are related. For the Neumann problem Ji \cite{Ji}
 proves the corresponding inequality on all admissible open sets in dimension $n\ge6$ for all
 $k\le(1.7n-3.5)n^{-2}(0.5175n)^{n/2}$. The proof uses the overlap of $\Omega$ with its Gaussian
-translates, and we need the same estimate. Wang and Xie \cite{WX} combine
-commutators with the coordinates and a Fourier projection, and Speciel \cite{Sp} uses
+translates, and we need the same estimate. Wang and Xie combine
+commutators with the coordinates and a Fourier projection \cite{WX}, and also use the orthogonality of the gradients of the eigenfunctions \cite{WXind}. Speciel \cite{Sp} uses
 a commutator trace in the plane. They obtain $\lambda_k\ge c_dP_k$ for all $k$, with $c_d<1$.
 Uyar \cite{U} and Blanchi \cite{Bl} improve the constant. The largest value known to us in high dimension is
 Blanchi's, $c_d=1-(1+\log\frac2\pi)/d+O(d^{-2})$, from Fourier multipliers on the sections of $\Omega$ by
@@ -191,7 +189,9 @@ Goel obtains the longer range $(cd)^d$ with an absolute $c>0$ \cite[Theorem~6.1]
 
 Two other preprints of Goel concern selected indices. For $d\ge2$ and every $\Omega$ the first proves \eqref{polya} for infinitely many $k$
 \cite[Corollary~1.6]{G2}, and the second proves it for at least $N/3200$ of the indices in $[N,16N]$ whenever $N\ge2^{24}$
-\cite[Theorem~9.1]{G3}. These selected indices depend on $\Omega$.
+\cite[Theorem~9.1]{G3}. These selected indices depend on $\Omega$. If $\Omega$ has finite perimeter, Goel \cite[Theorem~A4.1]{Gper} proves \eqref{polya}
+for all $k$ beyond a threshold that depends on $\Omega$. Our theorems concern the opposite end of the spectrum, with ranges that depend only on the dimension.
+For smooth bounded $\Omega$ Perreault \cite{Per} obtains \eqref{polya} for all $k$ on every sufficiently high Cartesian power of $\Omega$.
 
 \begin{table}[ht]
 \begin{tabular}{rrrrr}
@@ -477,12 +477,7 @@ integral at $r$ gives
 \]
 where $\Gamma(q,r)$ is the upper incomplete gamma function. This is evaluated in balls.
 
-\emph{Blocks.} For large ranges consecutive indices $k_1\le k\le k_2$ are treated
-together. Since $\varphi_d$ is nonincreasing, $k_1\varphi_d(tP_{k_2})>Z_B(t)$ implies
-$k\varphi_d(tP_k)>Z_B(t)$ for all of them.
-
-For $4\le d\le10$ these values of $K$ are where this procedure stops, and we do not claim that
-the criterion fails at $K+1$. For $d\ge15$ the program was run up to the tabulated value.
+\emph{One endpoint per dimension.} The program verifies just the last index $K$ in each range. The scaling argument at the start of Section~\ref{unif} then covers every smaller index. We make no claim that the criterion fails at $K+1$.
 
 \section{Explicit dimensions}\label{unif}
 We first note that one test covers all smaller indices. Substituting $z=v/t$ in the
@@ -599,38 +594,87 @@ As $d\to\infty$ and then $J\to\infty$, with $\eta=1-(d-2)^{-2}$, the bound tends
 $2\sqrt{\pi\beta}\,\ee^{-\beta/12}\sum_j\ee^{-\beta^{1/3}\alpha_j}=\Theta(\beta/2)$, by
 the Airy series for $\Theta$ in \cite[Section~9]{H}. So nothing is lost in the limit.
 
-\begin{proof}[Proof of Theorem \ref{power} for $C=1$]
-Take $V=1$ and $K=d^{d/2}$, so $P_K=4\pi^2R_d^2d$. In \eqref{one} choose
-$t=\omega d/(2P_K)$ with $0<\omega<1$. Since $R_d^2=G_dd/(2\pi\ee)$, this is
-$t=\beta R_d^2/d^2$ with $\beta=\omega\ee^2/(2G_d^2)$, and $tP_K=\omega d/2$. The program
-\texttt{certify\_power.py} verifies \eqref{one} in ball arithmetic, with $J=10$ and certified
-lower bounds for $\alpha_1,\dots,\alpha_{11}$.
-
-\emph{Dimensions $d\ge200$.} Take $\omega=\frac45$. By \eqref{G},
-$1<G_d<G^*:=(200\pi)^{1/200}\exp\frac1{120000}$, so
-$\beta$ lies in $I=[\frac{2\ee^2}{5G^{*2}},\frac{2\ee^2}5]$. Let $\eta=1-198^{-2}$. By
-Proposition~\ref{explicit} the left side of \eqref{one} is at most
-$\max_{I}U_{200}$. On the other side put $q=3+\frac d2$. Then
-$(1+\frac4d)\frac{\omega d}2\le\omega q$, and \eqref{psi} with Chernoff's bound gives
+\begin{proposition}\label{handpower}
+Without interval computation, \eqref{polya} holds for $k\le(Cd)^{d/2}$ when $C=1$, $d\ge100$, or $C=5/4$, $d\ge200$.
+\end{proposition}
+\begin{proof}
+We first give elementary lower bounds for the first seven Airy eigenvalues:
 \[
- \psi_d\Bigl(\frac{\omega d}2\Bigr)\ge2\ee^{-2}\bigl(1-\ee^{-q(\omega-1-\log\omega)}\bigr)
- \ge2\ee^{-2}\bigl(1-\ee^{-103(\omega-1-\log\omega)}\bigr).
+ 2.32,\quad 4.04,\quad 5.47,\quad 6.74,\quad 7.91,\quad 8.98,\quad 10 .
 \]
-The program covers $I$ by $200$ intervals and finds this to exceed $U_{200}$ on each one, by
-a factor of at least $1.17$.
+For the first take the trial function $x\exp(-l x^2/2)$ with $l=.52$. Its Rayleigh quotient is $\mu=3l/2+2/\sqrt{\pi l}\in(2.344,2.345)$ and its spectral variance is
+$(3/2-4/\pi)/l+3l^2/2-2\sqrt{l/\pi}<.029$ by integration.
+A Neumann cut at $2.8$ gives $\alpha_2\ge2.8$ since $(3\pi/5.6)^2>2.8$.
+Averaging $(\lambda-\alpha_1)(\lambda-\alpha_2)\ge0$ over the trial function gives
+$\alpha_1\ge\mu-.029/(\alpha_2-\mu)>2.28$.
+Sturm comparison on $[\alpha_1,\alpha_2]$ gives $\alpha_2-\alpha_1\ge\pi/\sqrt{\alpha_2}$, hence $\alpha_2>3.8$. Substituting back proves $\alpha_1>2.32$.
+For the others put $s=2x^{3/2}/3$ and $Y=x^{1/4}\operatorname{Ai}(-x)$. Then $Y''+(1+5/(36s^2))Y=0$ in $s$, so the angle of $(Y',Y)$ has derivative at most $1+5/(36s^2)$. Starting at $s_1=2\alpha_1^{3/2}/3>2.355$ gives
+$2\alpha_j^{3/2}/3>2.355+(j-1)\pi-.06$, as required.
 
-\emph{Dimensions $75\le d\le199$.} The program compares $U_d(\beta)$ with an enclosure of
-$\psi_d(\omega d/2)$ for some $\omega$ in $\{0.70,0.75,\dots,0.95\}$. The ratio is at least
-$1.025$.
+Take $K=(Cd)^{d/2}$ and $t=\omega d/(2P_K)$. For $d\ge D$ we use the following parameters.
+\[
+\begin{array}{cc|cccccc}
+ C&D&\omega&G_d<&\beta_0&c\eta&E_D<&\text{tail probability below}\\\hline
+ 1&100&.8&1.060&2.63&1.38&4.81&.067\\
+ 5/4&200&.83&1.0329&2.299&1.319&4.52&.037
+\end{array}
+\]
+By \eqref{G}, $td^2/R_d^2=\omega\ee^2/(2CG_d^2)>\beta_0$.
+By monotonicity of the normalized heat trace it suffices to use
+Proposition~\ref{explicit} at $\beta_0$ alone, with $c=\beta_0^{1/3}$
+and $\eta$ given by the product in the table. Both satisfy
+$\eta<1-(D-2)^{-2}$.
 
-\emph{Dimensions $9\le d\le74$.} Here $\omega=0.95$ up to rounding of $t$, and the ball trace
-is bounded as in Section~\ref{comp}. The ratio is least at $d=9$, where it exceeds $1.0027$.
+Take $J=6$. In row order the following are upper bounds for the
+six main exponentials and the tail exponential in units of $10^{-6}$,
+and for the corresponding $g_D$ factors in units of $10^{-3}$:
+\[
+\begin{array}{rrrrrr|r}
+40698&3791&527&92&19&5&32\\
+1111&1267&1467&1738&2087&2525&2338\\ \hline
+46884&4851&736&138&30&8&51\\
+1050&1115&1191&1282&1387&1508&1469
+\end{array}
+\]
+Indeed for $0\le s\le9$ the parenthesis in $g_D$ is below $1+1.32/D$.
+The other factor is log convex, so between integers it lies below
+the chord joining its values $\prod_{i=1}^n D/(D-1-2i)$ at integer $n$.
+Use the seven lower bounds above, taking the largest argument $e+1$
+for the whole tail since the chords increase. Multiplying the last
+column by $(1+\theta)(1+1/\sigma)<6.1$ in the sum of products gives
+$U_D(\beta_0)<.248,.255$ respectively after multiplication by $E_D$.
+
+On the right of \eqref{one}, set $m=2+d/2$. The cutoff in \eqref{psi}
+is exactly $\omega m$, a fixed fraction of the mode. The log density
+of $\Gamma_{m+1}$ has slope $(1-\omega)/\omega$ there. Integrating
+its exponential tangent majorant and applying Stirling gives
+\[
+ \mathbb P(\Gamma_{m+1}\le\omega m)
+ \le\frac{\omega\exp[-m(\omega-1-\log\omega)]}{(1-\omega)\sqrt{2\pi m}} .
+\]
+This decreases in $m$ and gives the last column of the first table.
+Hence $\psi_d(tP_K)$ exceeds $.252,.260$ respectively by \eqref{psi}.
+The decimals can be checked with $3.14159<\pi<3.14160$, bounding
+logarithms by inversion of the exponential. For $0\le x\le13$
+sum through degree 36 with remainder at most twice the next term.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{power} for $C=\frac54$]
-Take $K=(Cd)^{d/2}$, so that $P_K=4\pi^2R_d^2\,Cd$. With $t=\omega d/(2P_K)$ we again have
-$tP_K=\omega d/2$ and $t=\beta R_d^2/d^2$, now with $\beta=\omega\ee^2/(2CG_d^2)$. In high
-dimension $\omega$ must be close to $1$ and Chernoff's bound is too weak. We use instead, for
+\begin{proof}[Completion of Theorem~\ref{power}]
+Keep $K,t$ and $\beta=td^2/R_d^2$ as above. Only $9\le d<100$ for
+$C=1$ and $125\le d<200$ for $C=5/4$ remain. The programs
+also check the larger dimensions independently.
+
+\emph{Case $C=1$.} For $9\le d\le74$ the program
+\texttt{certify\_power.py} bounds the ball trace as in Section~\ref{comp}
+with $\omega=.95$ up to rounding of $t$. The ratio of the right side
+of \eqref{one} to the left is least at $d=9$, where it exceeds $1.0027$.
+For $75\le d\le199$ the ratio $\psi_d(\omega d/2)/U_d(\beta)$
+exceeds $1.025$ for a choice of $\omega\in\{.70,.75,\ldots,.95\}$
+in each dimension, using $J=10$ and certified lower bounds for the
+first eleven Airy zeros.
+
+\emph{Case $C=5/4$.} For blocks of dimensions it is convenient to
+bound the gamma tail at a fixed fraction of the mean. For
 $q>1$ and $1-\omega>1/q$,
 \begin{equation}\label{tail}
  \mathbb P(\Gamma_q\le\omega q)\le\delta_\omega(q):=
@@ -969,7 +1013,10 @@ Proposition~\ref{explicit} with $\eta=1-(D-2)^{-2}$,
 \end{equation}
 
 \emph{The two bounds for the commutator.} In \eqref{above} the error is $\frac4{pk}\sum_ix_iS_i$. The terms with $x_i\le0$ are not positive, and
-$xS(x)\le\frac{43}{20}(1-x/w)^2$ for $0<x<w$. So the error is at most $\frac{43}{5p}r$. For the lower bound let $W_p(y)=\ee^{y-y/p}$ for $y\le0$ and
+$xS(x)\le\frac{43}{20}(1-x/w)^2$ for $0<x<w$. Indeed the degree-nine Bernstein coefficients of
+$10750-14(1-t)(4000t^8-1450t^2+2800t+361)$, which is
+$5000(43/20-xS(x)/t^2)$, exceed $167,116,2633$ on successive
+thirds of $[0,1]$ by binomial expansion. So the error is at most $\frac{43}{5p}r$. For the lower bound let $W_p(y)=\ee^{y-y/p}$ for $y\le0$ and
 $W_p(y)=\ee^y$ for $0<y<T$. This is at least the density in \eqref{radial} divided by $k$. The term $y(\chi'-2\chi)=y(1-sy-\chi)$ then contributes at least $-kE_p$ with
 \[
  E_p=\int_{-\infty}^TW_p(y)\,\bigl(y(1-sy-\chi(y))\bigr)_-\,dy .
@@ -1166,10 +1213,10 @@ As a further check, the program \texttt{certify\_first\_order.py} repeats the po
 \section{Averaging over cones}\label{sec:cones}
 In this section we prove the part of Theorem~\ref{low} that goes beyond Section~\ref{comp}, namely the indices
 $5,6$ for $d=3$, $15,16$ for $d=4$, $51$--$53$ for $d=5$, $197$--$200$ for $d=6$, $848$--$851$ for $d=7$, $3970$--$3974$ for $d=8$,
-$20018$--$20022$ for $d=9$ and $107837$--$107845$ for $d=10$. The computation of Section~\ref{comp} does not exclude $\lambda_k<P_k$ there, but the heat trace
+$20018$--$20023$ for $d=9$ and $107837$--$107845$ for $d=10$. The computation of Section~\ref{comp} does not exclude $\lambda_k<P_k$ there, but the heat trace
 forces $\lambda_1$ to be large. A Faber--Krahn argument for the first $k$ eigenfunctions together shows that this is impossible.
 
-Let $k\ge2$, fix $0<s_0<1$ and $h>-s_0$, and put $g(s)=(s-s_0)_+(h+s)$, a nonnegative and nondecreasing function. Let $e$ be uniform on the unit sphere of $\R^k$, write $\langle\cdot\rangle$ for the average over $e$,
+Let $k\ge2$, fix $0<s_0<1$ and $h>-s_0$, and put $g(s)=(s-s_0)_+(h+s+B(s-s_0)^2)$ with $B\ge0$. This is nonnegative and nondecreasing. We take $B=0$ except at $(d,k)=(8,3974)$ and $(9,20023)$, where $B=129$ and $510$, respectively. Let $e$ be uniform on the unit sphere of $\R^k$, write $\langle\cdot\rangle$ for the average over $e$,
 and for unit vectors $\theta,\theta'$ let
 \[
  \Lambda=\frac{\langle g'(\theta\cdot e)^2(1-(\theta\cdot e)^2)\rangle}{\langle g(\theta\cdot e)^2\rangle},\qquad
@@ -1201,7 +1248,7 @@ has length $(1-s^2)^{1/2}$ and uniform direction. So the last term has average $
  \Bigl\langle\int|\nabla\Psi_e|^2\Bigr\rangle=k\langle g^2\rangle\Bigl(R+\frac{\Lambda T}{k-1}\Bigr).
 \]
 
-\emph{Faber--Krahn.} All integrals and sets that involve $\theta$ are restricted to $\{\rho>0\}$. Let $A_e=|\{\theta\cdot e>s_0\}|$ and $M_e=\int\Psi_e^2/(k\langle g^2\rangle)$. Then $\langle M_e\rangle=1$. The Faber--Krahn inequality on $\{\Psi_e\ne0\}$ and Jensen's inequality with the weight $M_e$ give
+\emph{Faber--Krahn.} All integrals and sets that involve $\theta$ are restricted to $\{\rho>0\}$. Let $A_e=|\{\theta\cdot e>s_0\}|$ and $M_e=\int\Psi_e^2/(k\langle g^2\rangle)$. Then $\langle M_e\rangle=1$. Schwarz rearrangement of the zero extension gives the Faber--Krahn bound with the measure of $\{\Psi_e\ne0\}$. This and Jensen's inequality with the weight $M_e$ give
 \[
  R+\frac{\Lambda T}{k-1}\ge c_0\langle M_eA_e^{-2/d}\rangle\ge c_0\langle M_eA_e\rangle^{-2/d}.
 \]
@@ -1236,12 +1283,12 @@ It remains to see that \eqref{coneend} is smaller than the right side of \eqref{
  5&53&79.232&99.438&.02909&178.27&.33282&-.25806&244.48&.003306&1.081914&172.44&175.23\\
  6&200&109.895&133.538&.02429&222.12&.20957&-.18482&1102.36&.001047&1.062240&240.21&246.13\\
  7&851&148.317&174.101&.02069&273.59&.11696&-.10843&5467.01&2.92\cdot10^{-4}&1.047207&313.97&330.39\\
- 8&3974&188.425&220.836&.01795&331.25&.06062&-.05781&29503.8&6.45\cdot10^{-5}&1.034608&429.06&430.36\\
- 9&20022&242.834&273.570&.01581&395.16&.02997&-.02904&172002&1.18\cdot10^{-5}&1.028056&506.88&545.88\\
+ 8&3974&188.425&220.836&.01795&331.25&.06087&-.04501&28866.9&6.274\cdot10^{-5}&1.050447&423.86&429.63\\
+ 9&20023&237.015&273.573&.01581&395.16&.02989&-.02107&165501&1.24\cdot10^{-5}&1.042428&539.19&543.35\\
  10&107845&294.578&332.358&.01410&465.30&.01397&-.01363&1040528&2.43\cdot10^{-6}&1.022423&659.10&670.52
 \end{array}
 \]}
-The last column lists the right side of \eqref{coneineq}. In the first six rows $r$, $s_0$, $h$, $a$ and $c$ are the numbers used, and in the others $r$, $s_0$ and $h$. The other entries are rounded. In the rows with $h<0$ the function $g$ vanishes almost to second order at $s_0$, which lowers $\Lambda$ and $\nu$ together. For the bound on $\nu$ put $\nu(\cos\psi)$ with $0\le\psi\le\pi$. This is nonincreasing in $\psi$. To see this, reflect $e$ in the hyperplane that
+The last column lists the right side of \eqref{coneineq}. In the first six rows $r$, $s_0$, $h$, $a$ and $c$ are the numbers used, and in the others $r$, $s_0$ and $h$. The other entries are rounded. When $h<0$ and $B=0$, the slope $h+s_0$ is small at the edge of the cap. For the bound on $\nu$ put $\nu(\cos\psi)$ with $0\le\psi\le\pi$. This is nonincreasing in $\psi$. To see this, reflect $e$ in the hyperplane that
 exchanges two positions of $\theta'$, and use that $g(s)^2$ and $\mathbf 1_{\{s>s_0\}}$ are nondecreasing. So it suffices that $a\ge\nu(0)$ and that $a+c\cos^2\psi_{i+1}\ge\nu(\cos\psi_i)$ on a grid
 of $[0,\frac\pi2]$. This completes the proof of Theorem~\ref{low}.\qed
 
@@ -1256,8 +1303,7 @@ In particular, if $\lambda_1=\dots=\lambda_k$ then $\lambda_1\ge c_0(k/V)^{2/d}$
 \end{proposition}
 \begin{proof}
 By scaling take $V=1$. The proof of Proposition~\ref{cones} uses only that $g$ is Lipschitz, nonnegative and zero on $[-1,s_0]$. Take $s_0=\cos\alpha$ and let $g(\theta\cdot e)$ be the first Dirichlet
-eigenfunction of the cap of radius $\alpha$ about $e$. Then $\Lambda$ is the first Dirichlet eigenvalue of that cap. It is at least $k-1$, the value for the hemisphere, and by Cheng's comparison theorem \cite{Ch}
-at most $j_{(k-3)/2,1}^2/\alpha^2$, the value for the flat ball of radius $\alpha$ in $\R^{k-1}$. The caps of radius $\alpha$ about $\theta$ and $\theta'$ are disjoint unless the angle between $\theta$ and $\theta'$
+eigenfunction of the cap of radius $\alpha$ about $e$. Then $\Lambda$ is the first Dirichlet eigenvalue of that cap. It is at least $k-1$, the value for the hemisphere, and at most $j_{(k-3)/2,1}^2/\alpha^2$, the value for the flat ball of radius $\alpha$ in $\R^{k-1}$. Indeed use the positive radial ground state $f$ of the flat ball as a function of spherical distance $r$. The change in the negative Laplacian is $(k-2)(1/r-\cot r)f'(r)\le0$, since the radial equation gives $f'\le0$. This proves the upper bound by integration against $f$. The caps of radius $\alpha$ about $\theta$ and $\theta'$ are disjoint unless the angle between $\theta$ and $\theta'$
 is less than $2\alpha<\frac\pi2$. So $\nu(s)=0$ for $s\le\cos2\alpha$. For $s>\cos2\alpha$ we have $\nu(s)\le1\le s^2/\cos^22\alpha$. Hence $a=0$ and $c=(\cos2\alpha)^{-2}$ are allowed, and \eqref{coneineq} gives \eqref{sharpineq}.
 If $\lambda_1=\dots=\lambda_k$, let $\alpha\to0$.
 \end{proof}
@@ -1266,7 +1312,7 @@ So the first $k$ eigenvalues can lie close together only if $\lambda_1$ is nearl
 $c_0(k/V)^{2/d}$ is not a lower bound for $\lambda_k$ itself, as the ball shows for $d=2$ and $k=3$. If $\lambda_1<c_0(k\cos^22\alpha/V)^{2/d}$, then \eqref{sharpineq} is a lower bound for $\lambda_k-\lambda_1$ in terms of $\lambda_1$ and the volume.
 
 \begin{remark}
-Each further index lowers the bound $r$, and the criterion \eqref{coneend} soon stops. In floating point we found no parameters for $d=3$, $k=7$ or for the next index in any other row of Theorem~\ref{low}. For $d=9$, $k=20023$ the criterion misses by less than one percent. For $d=2$, $k=3$ it gives no contradiction either.
+For $d=9$, $k=20023$ the quadratic profiles tested gave no contradiction. The cubic term reduces the angular energy enough to give a strict gap. The test has not resolved $d=3$, $k=7$ or $d=2$, $k=3$.
 Maps built from the first $k$ eigenfunctions, and their isotropy, are also used in spectral partitioning of graphs \cite{LGT}.
 \end{remark}
 
@@ -1287,7 +1333,6 @@ Fourier multipliers}, Hexagon 2612.03994v2, 18 December 2026, Theorem~1.
 \bibitem{BLL} H. J. Brascamp, E. H. Lieb and J. M. Luttinger,
 \href{https://doi.org/10.1016/0022-1236(74)90013-5}{A general rearrangement inequality for multiple integrals},
 J. Funct. Anal. \textbf{17} (1974), 227--237.
-\bibitem{Ch} S. Y. Cheng, Eigenvalue comparison theorems and its geometric applications, Math. Z. \textbf{143} (1975), 289--297.
 \bibitem{F} P. Freitas,
 \href{https://doi.org/10.1007/s00013-018-1258-x}{A remark on P\'olya's
 conjecture at low frequencies}, Arch. Math. (Basel) \textbf{112} (2019),
@@ -1307,6 +1352,12 @@ Dirichlet eigenvalues on every finite-volume open set}, preprint, version~1, 25 
 \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys
 P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3,
 December 2026, Theorem~9.1.
+\bibitem{Gper} D. Goel,
+\href{https://doi.org/10.5281/zenodo.25668187}{Every drum of finite perimeter obeys P\'olya's (1954) conjecture at high enough pitch,
+and planar ones at every pitch once stretched enough}, preprint, version~2, 26 December 2026.
+\bibitem{Per} M. Perreault,
+\href{https://doi.org/10.5281/zenodo.25662507}{Unconditional Dirichlet tensor-power P\'olya inequalities and the asymptotic
+spectrum of spectral measures}, preprint, version~1.0.1, 26 December 2026.
 \bibitem{Ginitial} D. Goel,
 \href{https://hexagonmath.org/pdf/2612.09361v1#page=2}{High-dimensional drums of any shape obey
 P\'olya's (1954) conjecture at every tone up to a superexponential rank},
@@ -1355,6 +1406,9 @@ identity}, arXiv:2610.05636.
 \bibitem{U} A. Uyar,
 \href{https://doi.org/10.5281/zenodo.24852140}{Universal lower bounds for individual Dirichlet eigenvalues
 from signed Fourier moments, weighted coordinate identities, and Fourier Gram matrices}, Zenodo, December 2026.
+\bibitem{WXind} Y. Wang and H. Xie,
+\href{https://arxiv.org/abs/2609.23923}{Improved leading coefficient in the individual Berezin--Li--Yau bound
+via energy orthogonality}, arXiv:2609.23923, Theorems~4.1 and~4.2.
 \bibitem{WX} Y. Wang and H. Xie,
 \href{https://arxiv.org/abs/2611.01741}{Improved Berezin--Li--Yau bounds for Dirichlet
 eigenvalues via Fourier coupling and frequency concentration}, arXiv:2611.01741, Section~3.

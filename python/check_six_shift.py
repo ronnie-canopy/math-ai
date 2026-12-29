@@ -122,7 +122,7 @@ def fourth():
     fk=A(81925)/100000
     beta=A(3045)/10000
     R4=(L-fk*beta**(-A(1)/3))/(L-1)
-    assert L>1 and R4<A(913)/1000
+    assert L>1 and R4<A(91292)/100000
     rho=A(899)/1000
     B=A(10322)/10000
     assert ((B-R4)/(B-rho)).sqrt()>A(946)/1000
@@ -148,6 +148,15 @@ def fourth():
     var=36/(5*(1-c))-a1
     W=4-rho-3*B
     assert W>0
+    # Tangents at b^2=0 in the paper, independent of the older strip grid below.
+    H0=rho+L3*((4-rho)/3-rho)
+    J=3*(B-A(904)/1000)*(L3-1)
+    D=3*W/(4*B)*((A(1)/5).sqrt()+(2/(15*mass)).sqrt())
+    P=(fk/H0)**3-A(1)/2+2*X/3-13*Y/12-D*var.sqrt()
+    T=3*(fk/H0)**3*J/H0-D*a1/(2*var.sqrt())
+    assert P>A(54)/10000 and T>A(78)/1000 and 0<Y and Y<A(214)/10000
+    assert P-Y**2/(4*T)>A(39)/10000
+    print('k=4 tangent lower bound',P-Y**2/(4*T),flush=True)
     slack=[]
     for j in range(1400):
         lo=A(j)/10000
@@ -206,7 +215,7 @@ def run(d,w,h,k0):
     assert 0<a and a<1
     assert heat4(a,m)>0
     rho=A(899)/1000
-    assert heat4(rho,M)>0
+    assert heat4(rho,M)>A(14)/10**7
     assert 4-3*B/M<A(904)/1000
     assert B/M>A(10322)/10000 and low/M>A(81925)/100000
     assert 4-rho-2*B/M<A(1038)/1000
@@ -219,7 +228,7 @@ def run(d,w,h,k0):
         y=(k-rho)/(k-1)
         assert y<1+2/p
         gap=k*base(x)+(-rho*x).exp()+(k-1)*(-y*x).exp()-k*(-x).exp()-trace(x/target(k))
-        assert gap>0
+        assert gap>A(7)/10**7
         lam,K=cone(k)
         a,b=pairs[k]
         assert len(K)==601
@@ -230,7 +239,7 @@ def run(d,w,h,k0):
         assert L>1
         gain=low/target(k)*((a+A(b)/k)/10**6)**(-1/p)-(rho+(1-rho)*L)
         print('exception',k,float(gap),float(lam),float(gain),flush=True)
-        assert gain>0
+        assert gain>A(45)/10000
     def cover(start,end,q):
         x=num(q)
         f=base(x)

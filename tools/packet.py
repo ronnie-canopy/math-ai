@@ -14,12 +14,12 @@ titles = {
     "heat-trace-bound": "1. A dimension-uniform heat trace bound",
     "polya-boxes": "2. Rectangles and boxes",
     "berezin-volume-shift": "3a. A volume shift in the Berezin inequality",
-    "eigenvalue-mean-shifts": "3b. Sharp shifts in dimensions two to five",
+    "eigenvalue-mean-shifts": "3b. Sharp shifts in dimensions two to six",
     "polya-low-eigenvalues": "4. Low eigenvalues in high dimension",
     "moving-domains": "5. Moving Dirichlet domains",
     "position-memory": "6. Weak fields and position memory",
     "gaussian-graphs-and-forests": "7. Gaussian inequalities on graphs",
-    "ball-heat-low-dimensions": "8. Balls in dimensions one to three",
+    "ball-heat-low-dimensions": "8. Balls in dimensions one through four",
 }
 # Order and page counts come from the table in the reading guide.
 rows = re.findall(r"\\texttt\{([a-z0-9-]+)\}\) & (\d+) &", guide)

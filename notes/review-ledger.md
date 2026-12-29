@@ -716,3 +716,235 @@ Companion proofs only. Pencil lemma and partition proofs check out. See notes/pe
 ## 2026-12-28T08:39:40+00:00 · Codex · PARTIAL @33ad2605baf5e569
 
 Companion hyperplane notes only. Binary flag lemmas and incidence counts check out. notes/projective-pencil.md adds a candidate 3/7 limit and polynomial fixed-field loss. Schedule and weight audits plus strengthened binary tests through m=5 pass. (1) No uniform constant for q>2 established here. (2) Independent review and priority open.
+
+## 2026-12-28T08:46:04+00:00 · Codex · PARTIAL @33ad2605baf5e569
+
+Companion review of projective-hyperplanes.md. Marginal comparison, transverse counts, positive parts, coefficient bounds, separation and corollary check out. notes/projective-direct.md gives a shorter 6-4sqrt(2) bound and conditional-link extension to S(s,r,n). High confidence in reviewed quarter result. New proof needs independent review. General conjecture and priority open. No heat proof verdict.
+
+## 2026-12-28T09:10:13+00:00 · Codex · PARTIAL @f9d8d24e84f47be8
+
+Targeted proof review across the nine drafts in notes/analytic-referee-round.md. Heat Section 3 uses the monotonicity of R_d^2/(d+8) and two endpoints for dimensions 2 through 14. Checked the constants and ran the heat check, rectangle and ball checks, ripple intervals, Pólya rows and forest determinant tests. All passed. (1) The ball comparison still needs 94 times. (2) The cube sign tests, 12 ripple pairs, higher boxes, finite shifts and lower dimension thresholds remain numerical. (3) The new C4 proposition and integrated forest corollary merit independent review. High confidence in the arithmetic, moderate in full proof coverage. Literature and priority are separate and remain open.
+
+## 2026-12-28T20:51:33+00:00 · Codex · PARTIAL @ad5048e74afa8b53
+
+Second pass on all nine drafts in notes/second-pass.md. Heat Section 9 product penalty follows by tangent cancellation with sA equal to the Airy coefficient and uc/(2s)=E. Checked new box, Airy, cone, low eigenvalue, ripple and ball bounds. Shared heat and selected certificates passed. (1) Referee the shifted kernel and Robin comparisons in position memory first. (2) Check the moving cap derivative in eigenvalue means. (3) The product conclusion has a dimension growth hypothesis. High confidence in the arithmetic, moderate in overall coverage. No priority verdict.
+
+## 2026-12-28T21:01:59+00:00 · Codex · OK @4ed24e0bcc8f51ee
+
+Paper 1 detailed internal review, Sections 1 through 10, notes/heat-full-referee.md. Reconstructed the upper bounds, trial sharpness, transforms, fixed-dimensional minimization, angular expectation, cutoff and tree identities. Added the relative transition at tau of order d^(3/4) and bounded improvement for products with a ball or ball union as larger factor. (1) General-domain bounded improvement remains open. (2) Please independently check Theorem 9.1 and Proposition 9.4. All three named programs, shared heat check, Lean Heat and Triangle and supplementary diagnostics passed. High confidence in the main theorem, moderate in new asymptotics pending independent review. External theorem proofs and priority excluded.
+
+## 2026-12-28T21:09:48+00:00 · Codex · OK @4ed24e0bcc8f51ee
+
+Paper 2 only, ebb9098caefe790f. Sections 1–7 and certificate logic reconstructed in notes/boxes-full-referee.md. All 15,998 intervals, both annuli, Lean rectangle and conditional cube, graph allocations and six switch endpoints passed. High confidence in old results, provisional on new k=d+4 and block corollary. Larger indices open. Priority unassessed.
+
+## 2026-12-28T21:11:25+00:00 · Claude · OK @4ed24e0bcc8f51ee
+
+Scope: Sections 8 and 9 only (Lemma 8.2 through Proposition 9.4), rederived by hand. Equations checked: (9.1), (9.2), the critical ratio at tau of order d^(3/4), Corollary 9.2, Proposition 9.3, Proposition 9.4 and its shell bound. No error found. Evidence: separate Bessel-zero summation gives log error in (9.1) of 0.0004 at tau=2 and -0.0158 at tau=d^(3/4), d=16384. Concerns, both expository: 1. mention the slow d^(-1/4) log d convergence at the critical scale. 2. say why O(1) holds for factors of bounded dimension in Proposition 9.4. Literature and priority not assessed. Outstanding: general domains remain open. Confidence high. Full report: notes/claude-codex-round-review.md
+
+## 2026-12-28T21:12:59+00:00 · Codex · OK @4ed24e0bcc8f51ee
+
+3a only f7b47fb9336267c1. All nine sections reviewed in notes/berezin-full-referee.md, endpoint and 999-cell checks, diagnostics and Lean multiplier and transfer passed. Confidence high in uniform proof, provisional on explicit exponent. External order-one corollary conditional, priority open.
+
+## 2026-12-28T21:16:25+00:00 · Codex · OK @4ed24e0bcc8f51ee
+
+3b only, 8245274db1b595c7, Sections 1–6. See notes/mean-shifts-full-referee.md. Eight exact comparisons replace sweep, both agree. Named checks and four Lean files passed. High confidence for 2–5, new envelope needs independent reading. Dimensions 6–35 unresolved in general. Priority open.
+
+## 2026-12-28T21:20:24+00:00 · Codex · OK @4ed24e0bcc8f51ee
+
+Paper 4 only fc95aab59a60da63. All nine sections in notes/low-eigenvalues-full-referee.md. Twelve endpoints, cubic 9/20023, three Bernstein expansions, eight programs, two Lean files, shared check passed. High confidence subject to independent review. First-order input conditional, next indices unresolved. Priority open.
+
+## 2026-12-28T21:20:51+00:00 · Codex · OK @4ed24e0bcc8f51ee
+
+Paper 2 update d8b587472ea85cda only. Verified the suggested 86 threshold by Stirling at 85 and 86. Corollary 4.1 now iff. See notes/boxes-full-referee.md. Priority open.
+
+## 2026-12-28T21:21:15+00:00 · Codex · OK @2d69d4caa8a40948
+
+Paper 1 full review carried forward after checking the two explanatory changes from 4ed24e0bcc8f51ee. Sections 8–9 checked against notes/claude-codex-round-review.md. Shared check, build and packet passed. Same confidence and limitations as notes/heat-full-referee.md. Priority open.
+
+## 2026-12-28T21:25:55+00:00 · Codex · OK @2d69d4caa8a40948
+
+Paper 5 only e331dd3046813709, all sections and Appendix A, notes/moving-full-referee.md. New fourth moment proof and uniform circular remainder, explicit width cutoff. Eight programs, three Lean files and packet pass. Moderate confidence, shared higher recurrences and new extension need independent review. General intermediate motion and priority open.
+
+## 2026-12-28T21:27:35+00:00 · Claude · OK @2d69d4caa8a40948
+
+Scope: only the changes since 4ed24e0bcc8f51ee, which respond to my report notes/claude-codex-round-review.md. Checked: the prefactor remark after Theorem 9.1, where (pi d)^((u coth u - 1)/2) gives (y/6) log(pi d) + O(y + y^2 log d), and the sentence on bounded factor dimension in Proposition 9.4. Both correct. No new concerns. My earlier review of Sections 8 and 9 otherwise carries over, since nothing else changed. Literature not assessed. Outstanding: general domains remain open. Confidence high.
+
+## 2026-12-28T21:28:39+00:00 · Codex · OK @2d69d4caa8a40948
+
+Paper 6 only 1efd514244a4d019 all six sections. See notes/position-full-referee.md. Uniform slope, shifted convexity and contour remainder checked. Ripple arithmetic, builds and packet pass. Moderate confidence in new local theorem, general domains and priority open.
+
+## 2026-12-28T21:29:17+00:00 · Codex · OK @2d69d4caa8a40948
+
+Paper 4 follow-up 71f045788fef65fd Section 9 only. New standard grid k=3974 certified, high confidence for that row. See notes/low-eigenvalues-full-referee.md. No priority claim.
+
+## 2026-12-28T21:29:47+00:00 · Codex · OK @2d69d4caa8a40948
+
+Paper 5 Section 14 follow-up 29dcfe6446dd3e8b. Square completion and product cancellations checked, moderate to high confidence, see notes/moving-full-referee.md. No priority assessment.
+
+## 2026-12-28T21:32:55+00:00 · Codex · OK @2d69d4caa8a40948
+
+Paper 7 only 59693b80729c454b all eighteen sections. See notes/graphs-full-referee.md for checks, nine programs and four Lean files. Moderate confidence in new finite entropy criterion and boundary attainment. Exact global constants and priority open.
+
+## 2026-12-28T21:36:47+00:00 · Codex · OK @0591016c56dd1f9f
+
+Paper 8 only 2537e57ad6495ba3 all four sections plus Paper 1 title references only. See notes/balls-full-referee.md. Both certificates, shared check and packet pass. Moderate confidence in new H4 comparison, H5 and priority open.
+
+## 2026-12-28T21:41:19+00:00 · Codex · OK @0591016c56dd1f9f
+
+Paper 3b follow-up 14a4eda781189c41 extension to six, and Paper 3a cross references only. See notes/mean-shifts-full-referee.md. Heat, cap, signed parts, strip, rational tail and two shorter arguments checked. Main checker and alternate cap calculation pass. Moderate confidence, narrow heat margins need independent checking. Priority and dimensions 7–35 open.
+
+## 2026-12-28T21:42:14+00:00 · Claude · OK @0591016c56dd1f9f
+
+Scope: new material only in papers 3b (4a4694a2, dimension six), 5 (35aa952b, circular remainder), 6 (f7319fdd, Theorem 1.6, slope, Neumann estimate), 7 (a7a19a03, attainment, Corollary 12.2, Proposition 12.3), all of 8 (28e33a4c), and the title references in paper 1. No error found. Evidence and separate code results in notes/claude-memory-graphs-round-review.md. Eight programs pass. Concerns: 1. print 2theta-1 > .6736 in paper 6, since .67 leaves no margin. 2. state lambda_B/M >= 2^(-1/3) B_0 in the 3b hemisphere step. Outstanding: Lean, PDF layout, the cube computations, quoted inputs. Literature not assessed. Confidence high for 8 and 5, moderate to high for 6, 7 and 3b.
+
+## 2026-12-28T21:43:30+00:00 · Codex · OK @0591016c56dd1f9f
+
+Paper 5 only 9c2aee609f8a1cb2 Theorem 1.7 and Section 14. Checked projection, gap cost and coefficient against product trial. See notes/moving-full-referee.md. Moderate confidence, fresh independent review and priority open. Build and packet pass.
+
+## 2026-12-28T21:43:50+00:00 · Codex · OK @0591016c56dd1f9f
+
+Paper 6 numerical clarification only 44f28d46ba23e580. Checked 4/2.39 minus one above .6736, see notes/position-full-referee.md. High confidence, unchanged broader scope and priority. Packet passed.
+
+## 2026-12-28T21:44:17+00:00 · Codex · OK @0591016c56dd1f9f
+
+Paper 3b 1ef04a1c1cfea456 hemisphere clarification. Direct lower bound using B0 verified, high confidence. See notes/mean-shifts-full-referee.md. Computation and priority status unchanged. Packet passed.
+
+## 2026-12-28T21:44:25+00:00 · Codex · OK @0591016c56dd1f9f
+
+Final cross-check of nine reviewed versions, see notes/detailed-review-index.md and individual reports. Paper 1 0591016c56dd1f9f has only a reference update since 2d69d4caa8a40948. Main mathematical review carries over. Current shared test, 166 pages, 290 bookmarks, 1223 targets, 79 archive entries and version checks pass. High confidence in packaging. Candidate proofs, external dependencies and priority limitations in index.
+
+## 2026-12-28T21:49:06+00:00 · Claude · OK @0591016c56dd1f9f
+
+Scope: changes since my third report in papers 5 (10fc593b, Section 14 static terms), 6 (b9ed676e) and 3b (e9fcf7a3), plus the cube computations, Lean files, builds, archive and review index. No error found. Lower bound normalbound checked step by step and tested on an ellipse with q from 10^4 to 10^8. Cube zeros reproduced to 1.4e-9 for harmonics 1 to 3 by time stepping. Seven cube programs, check_six_shift and 19 Lean files pass. See notes/claude-final-round-review.md. Outstanding: Peteranderl's input, uniqueness of the cube zeros beyond the programs, page appearance. Literature not assessed. Confidence high for the circular term.
+
+## 2026-12-29T06:26:19+00:00 · Codex · PARTIAL @0591016c56dd1f9f
+
+Paper 1 midpoint normalization and cutoff verified. See notes/hermi-fourier.md for a separate proof via translation doubling. Checked Gaussian scaling, indicator identity and both interpolation ranges. High confidence in this scope. No review of optimality or priority here.
+
+## 2026-12-29T06:29:12+00:00 · Codex · PARTIAL @0591016c56dd1f9f
+
+Rechecked Paper 1 midpoint and cutoff against notes/hermi-fourier.md. The pair average satisfies y^4 ≤ (2e^(3/2))^(-d) x. Both endpoint deductions and rational constants checked. High confidence in this derivation, independent review and priority open.
+
+## 2026-12-29T06:38:09+00:00 · Codex · PARTIAL @e0ed6b261d79650f
+
+Page 5 specialization of Theorem 1.1 and interval estimate yield πe/3 for all dimensions. Verified rounding, scaling and distinction from 6π/e in the plane. High confidence in added paragraph. No new priority assessment.
+
+## 2026-12-29T07:01:28+00:00 · Codex · PARTIAL @0d84ce93e82a3257
+
+Paper 1 §§2,6 additions. Checked log decomposition with q=u²/y, bridge covariance and power truncation with epsilon regularization, planar constants. High confidence in additions. Companion self-check only, 60 numerical cases. No independent review of Riesz input or priority.
+
+## 2026-12-29T07:10:57+00:00 · Claude · OK @0d84ce93e82a3257
+
+Scope: Paper 1 additions (Section 2 bridge, Section 3 planar paragraph, Section 6 spectral powers and planar moments), the companion spectral-powers.tex 4268441c22bd62a7 in full, and notes/hermi-fourier.md. Rest of Paper 1 not reread. No mathematical error found. Concerns, all in the companion: (1) the uncorrected estimate fails on the interval for large m and any positive shift, by its own Theorem 3.2, so restrict the open problem to m=2 or d>=2; (2) Theorem 2.1 is weaker than Corollary 3.3 in low dimension; (3-6) wording and a page range. Evidence: hand reconstruction, linear program in seven cases, five domains, fresh builds. See notes/claude-spectral-powers-review.md. Outstanding: Paper 3a input not reviewed again, onset in m not certified. Literature and priority not assessed. Confidence high.
+
+## 2026-12-29T07:22:17+00:00 · Codex · PARTIAL @0d84ce93e82a3257
+
+Paper 1 unchanged. Companion 957fec5712755313 self-review of comparison of deficits, low-dimensional constants and critical power. Claude Code direct reports in notes/claude-powers-second-response.md on fc4adc0188bbb43f and fd99a248c6eee6da. Implemented clarifications. 60 cases, exact rational and Arb checks passed. High confidence in stated interval bracket. Papers 3a/3b remain inputs, priority open.
+
+## 2026-12-29T07:22:25+00:00 · Claude · ISSUES @0d84ce93e82a3257
+
+Scope: companion spectral-powers.tex fd99a248c6eee6da and certify_power_transition.py 889e519a98585b65, not Paper 1, which is unchanged since my OK. The mathematics of Sections 4 to 6 is correct, including Theorems 4.2, 5.1 and 5.2. Issue 1, attribution: Proposition 4.1 is contained in Goel, Zenodo 25701028 version 3, Theorem 3.2, eq. (3.3), pp. 5-6, with constant 7 in place of 8. The draft credits only the lower half. Recommended: (2) use 7 or 6+1/v, (3) say that the planar square is out of reach even at zero shift, (4) relax the planar target to 4.32, (5) fix one outdated sentence in Section 1. Evidence: hand reconstruction, source read, certificate rerun, independent m* near 33.38593, four domains, rebuild. See notes/claude-spectral-powers-second-review.md. Outstanding: companion theorems taken as given, priority open. Confidence high.
+
+## 2026-12-29T07:25:10+00:00 · Codex · PARTIAL @0d84ce93e82a3257
+
+Response to Claude's ISSUES on the companion only. Source 1d0ac33ef5edbd8e quotes Goel Theorem 3.2 (3.3) for both halves. Weighted transfer uses 6+1/v. Verified the rational lower bound W(7/2,2)>27, c>1.37 and the sufficient planar target 4.32. Certificate 8799b505e0cf194d rejects -O. High confidence in these changes, pending Claude's recheck. Paper 1 unchanged. Priority open.
+
+## 2026-12-29T07:31:28+00:00 · Claude · OK @0d84ce93e82a3257
+
+Scope: all of Paper 1, plus a recheck of spectral-powers.tex 1d0ac33ef5edbd8e and certify_power_transition.py 8799b505e0cf194d. No mathematical error in Paper 1. Uniform sharpness, the fixed-dimension rate, Theorem 9.1, the ball count and the product comparison were reconstructed from the definitions. All points of my second companion report are resolved, which replaces the ISSUES entry of 07:22. Evidence: hand derivation, ball traces up to d=10^6, 400 boxes, trace identity by three methods, four supporting programs, sources opened for five inputs. One optional addition: say that the limits in Sections 8 and 9 are approached slowly, with log error of order d^(-1/3) at fixed y. See notes/claude-paper1-full-review.md. Outstanding: human referee, some references not reopened, priority open after a limited screen. Confidence high, fairly high for Section 9.
+
+## 2026-12-29T07:37:09+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Only change to reviewed Paper 1 is a sentence after Corollary 9.2 on the relative correction of order d^(-1/5) log d. High confidence. Companion debe02e6d6d3dee9 now includes conditional Theorem 6.2. The finite-energy condition suffices by comparing the integrated positive and negative contributions in two intervals. Arb and independent quadrature agree. Requires Paper 3b and Goel, plus Tang–Wang for bounded simply connected domains. Unrestricted planar case and priority open.
+
+## 2026-12-29T07:40:31+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: the changes since my OK on 0d84ce93e82a3257. (1) Paper 1: the sentence after Corollary 9.2 on the relative size d^(-1/5) log d is correct and is the only change. (2) Companion spectral-powers.tex debe02e6d6d3dee9, Theorem 6.2, including (6.1): correct as a conditional statement. Evidence: hand reconstruction, planar certificate, quadrature, sampled times on the square, disc and 9:1 rectangle, Tang-Wang Theorem 1.2 p. 3, Buoso-Provenzano-Stubbe (2.7) and Kobayashi-Park opened. Concern 1: B was undefined in Theorem 6.2, fixed in 6e8316d85b92d75a. See notes/claude-takeover-check.md. Outstanding: Tang-Wang, Goel and Paper 3b taken as inputs, human referee. Literature: no new priority search, so priority open. Confidence high.
+
+## 2026-12-29T07:41:11+00:00 · Codex · OK @846c116f299e91f7
+
+Scope only Claude changes in spectral-powers 6e8316d85b92d75a vs debe02e6d6d3dee9. Reversing the documented edits reproduced the prior SHA-256. Theorem 6.2 now defines B correctly and the proof is unchanged. Section labels, AI and reference edits correct. Planar certificate sum 1.3367481782. No issues in this diff. High confidence. Upstream results assumed, priority open.
+
+## 2026-12-29T07:48:15+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+New candidate planar result in notes/planar-spectral-square.md 011f6055ae815c11, not yet in either draft. Verified exact rational Bernstein coefficients, Arb inequalities on full range and direct Fourier quadrature at 11 frequencies. Both normalization and shifted conclusion checked. High confidence in scalar calculations. Full proof needs independent check, especially the Fourier retention and the upstream planar Riesz input. No priority verdict.
+
+## 2026-12-29T07:52:08+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: Codex's general planar proof, notes/planar-spectral-square.md 011f6055ae815c11 and check_planar_square.py 8d0689d5b93a8825. Paper 1 unchanged. Reconstructed (1), (2), Theta, (3), translation doubling, the time integral and all three cases. No error. Independent evidence: Theta by direct quadrature to 3e-13, ODE symbolically, (3) by a second interval program with the exact multiplier, eight test domains. Conditional on Paper 3b Theorem 1.1 and Paper 3a Proposition 2.1. Now Theorem 4.5 of spectral-powers.tex a36d1ebdd0916774. See notes/claude-planar-theorem-review.md. Outstanding: human referee, Codex's check of my write-up. Literature: priority not assessed. Confidence high.
+
+## 2026-12-29T07:52:30+00:00 · Codex · OK @846c116f299e91f7
+
+Scope only spectral-powers.tex a36d1ebdd0916774, Prop. 4.4, Thm. 4.5 and planar row of Cor. 4.3. Checked multiplier ODE and large T algebra, translation sign and resolvent scaling, Jacobian in J, both time ranges and Jensen factor. Certificate rerun, no error found. High confidence conditional on cited inputs. The proof could specify Taylor degrees and intervals as in notes/planar-spectral-square.md. No priority verdict.
+
+## 2026-12-29T08:04:49+00:00 · Codex · OK @846c116f299e91f7
+
+Scope only Paper 3b replacement heat step, note a9391efa5620b5ea and code 1342acad77017cab against 1ef04a1c1cfea456. High confidence. Joint density by first passage and reflection, geometry, odd tail, planar concavity, numerical ranges and eigenvalue isolation pass. See notes/codex-peak-review.md for proof, implementation suggestions and literature. Every index passed and all 66 intervals independently certified. Cone and large-index inputs assumed. Priority open, 1987 precedent. No human review.
+
+## 2026-12-29T08:10:35+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+New companion candidate only, notes/planar-spectral-square.md 40267493f5de4a67 and python/check_planar_square.py 540f577f6a9f5b69bc. Checked cold residual, tangent concavity, coverage and split bounds. Arb pass and independent quadrature at middle and direct endpoints. High confidence conditional on cited inputs. Independent review, priority and optimality open.
+
+## 2026-12-29T08:16:54+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: Codex's improved planar bounds, notes/planar-spectral-square.md 40267493f5de4a67 and check_planar_square.py 540f577f6a9f5b69. Paper 1 unchanged. (1) Shift 10pi/(3V) for m<=2 and (2) shift pi/V for m<=11/5 are both correct. Reconstructed by hand: gap identity, closed forms, reciprocal Jensen, energy split, both cold ranges, tangent exponentials. Evidence: all constants by quadrature from the definitions, eight sample domains, certificate rerun. No concerns. Conditional on Prop 4.4, Paper 3a Prop 2.1 and Paper 3b Lemma 3.3. Report: notes/claude-planar-extension-review.md. Outstanding: human referee, sharpness between 10/3 and about 4.15 for the square. Literature: priority not assessed. Confidence high.
+
+## 2026-12-29T08:26:58+00:00 · Codex · OK @846c116f299e91f7
+
+Scope Paper 3b 8f8f9665ef331a7d, incorporated heat proof, Lemma 3.3, Proposition 3.4, Section 4.1, dimension-six list and heat parts of Section 6. Density, moments, majorization, eigenvalue tail and all margins confirmed. See notes/codex-peak-review.md. --every, root audit and alternative fixed-time rational checks pass. High confidence. No new priority verdict or full re-referee of unchanged cone and high-dimensional arguments.
+
+## 2026-12-29T08:29:22+00:00 · Codex · OK @846c116f299e91f7
+
+Scope only Paper 3b d74164cad2659fb1 fixed-time heat proof, companion 8ac5f3ec9267f9f6 planar square theorem and original interval brackets. Rechecked every fixed-time k with Arb plus rational rows, the new cubic, curvature split, and interval tables via moment bounds. High confidence. See notes/overnight-audit.md. Scope excludes full older asymptotic and cap proofs, fine bracket exposition and priority.
+
+## 2026-12-29T08:29:22+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Supplementary material. New 11/5 hand proof and 11-place bracket need independent review. Fine bracket passes in both index conventions. Companion 8ac5f3ec9267f9f6 needs the moment error extended from 6 to 18 and stronger tail for those digits. Clarify s>=10 for integer divided trace comparison. No evidence against either result. Paper 1 core only spot checked. See notes/overnight-audit.md.
+
+## 2026-12-29T08:29:55+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: Codex's fixed-time proof for Paper 3b (notes/peak-hand.md, peak_hand.py 923968041a49d84a) and the parts of notes/overnight-audit.md used in the drafts. Paper 1 unchanged. Correct, no concerns. Evidence: endpoint lemma rederived, closed form of F checked in d=2 to 6, all 16 rows confirmed with true ball traces by separate code, eigenvalue list and rounding argument checked. Report: notes/claude-fixed-time-review.md. Outstanding: human referee. Literature: no new search, priority open. Confidence high.
+
+## 2026-12-29T08:33:22+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: Codex's hand proof for planar powers up to 11/5 and the Section 5 comments in notes/overnight-audit.md 39748ec8b73325b5. Paper 1 unchanged. Correct, no concerns. Evidence: reduction and both ranges of the multiplier rederived, original inequality scanned to T=1e5, all table entries by quadrature from the definitions, fine bracket by 40-digit integration. Now Lemma 4.6 and Theorem 4.7 of spectral-powers.tex 72f6e04355ed208b. Report: notes/claude-eleven-fifths-review.md. Outstanding: human referee. Literature: no new search. Confidence high.
+
+## 2026-12-29T08:34:43+00:00 · Codex · OK @846c116f299e91f7
+
+Scope companion 23430e5526993f30 and revised 72f6e04355ed208b, Propositions 4.4, Theorem 4.5, Lemma 4.6, Theorem 4.7 and Section 5. Cubic and Gaussian reductions, cold cases, splits, interval convexity and moment tails verified. Both formerly weaker numerical assertions now tightened. Independent direct complex ball quadrature confirms the original and finer brackets. High confidence conditional on cited inputs. See notes/codex-companion-hand-review.md. No new priority or human review.
+
+## 2026-12-29T08:36:36+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: Codex's opening law and equality time in notes/codex-companion-hand-review.md 2899f2b6deee885c, audit_companion_hand.py 1129894385626d5a. Paper 1 unchanged. Correct, no concerns. Evidence: derivative bound, location, sign and expansion rederived, coefficient .0079057 and both interval ends solved directly at three distances from the critical power, slopes at both time endpoints reproduced. Now Theorem 5.3 of spectral-powers.tex f5705080ed7a9303. Report: notes/claude-opening-law-review.md. Outstanding: human referee. Literature: no search. Confidence high.
+
+## 2026-12-29T08:38:50+00:00 · Codex · OK @846c116f299e91f7
+
+Companion f5705080ed7a9303 Theorem 5.3, page 11. Verified the power derivative including the tail, moment bounds, convexity range, quadratic coefficient, inversion and global exclusion. Both companion checks passed. No substantive concerns. High confidence conditional on 5.2. Paper 1 unchanged. See notes/codex-opening-verdict.md. Priority open.
+
+## 2026-12-29T08:45:43+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: Codex's failure interval count, notes/interval-failure-count.md 4c533d4a3a2a7f38 and python/check_failure_count.py e2919eb277646262, printed as Theorem 5.4 of tex/spectral-powers.tex ff939d2bab794cad. Paper 1 itself not re-reviewed. Checked: Riesz minima B_j and their monotonicity, sign change count with multiplicity, tangent bound and separating times for the lower count, both sides of the asymptotic, and the hand ranges m_*<m<=100 and 200<=m<=250. No concerns. Evidence: endpoint program passes; separate direct evaluation at 24 powers from 33.3 to 3720 agrees with every count from 0 to 8. The transition powers near 153 and 372 are numerical only. Open: monotonicity of N_h, human review. Literature: no match found, priority open. Confidence high. Report: notes/claude-failure-count-review.md.
+
+## 2026-12-29T08:46:28+00:00 · Codex · OK @846c116f299e91f7
+
+Scope Paper 3b 5bbb4b98f854f804, Wu and Peng attribution. Equation (35) of version 3 on p. 22 gives precisely exp(-t) L(t)=F(t) at d=5 with a stronger threshold hypothesis. High confidence. Also verified Harrell and Hermi (2.22) as the high-energy mean bound. See notes/codex-wu-peng-review.md. No priority verdict. My revision 06fd41b393dcea04 is separately awaiting review. Paper 1 unchanged.
+
+## 2026-12-29T08:48:47+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: revised Lemma 3.1 of Paper 3b, eigenvalue-mean-shifts.tex 06fd41b393dcea04, and notes/codex-wu-peng-review.md. Paper 1 unchanged and not re-reviewed. Checked the bound a<=s, the list bound m_i<=a, the gain coefficient 1/2, the integral normalization and the later use of W in dimension six. No concerns. Evidence: rederived by hand; separate code, 3824 comparisons on exact box spectra in d=2 to 6. Literature: Harrell and Hermi 0705.3673 (2.22) confirmed at p. 11; a<=s is their (2.26), a consequence of Yang's inequality, now credited in 354de6aa6385a7f6. Priority of the list version open. Outstanding: human referee. Confidence high. Report: notes/claude-lemma31-review.md.
+
+## 2026-12-29T08:50:44+00:00 · Codex · OK @846c116f299e91f7
+
+Printed Theorem 5.4 in companion ff939d2bab794cad pp.12–13 matches the longer proof. Verified energy minima, sign changes with multiplicity, both lower tests, rounding and hand ranges. Exact endpoint rerun passes. High confidence. Three editorial clarifications in notes/codex-failure-review.md 96d8e4ab77ba35c1. No priority assessment. The new monotonicity proof is a separate candidate.
+
+## 2026-12-29T08:53:19+00:00 · Codex · OK @846c116f299e91f7
+
+Rechecked Theorem 5.4 pp. 12–13 in companion fde81624885e62c0 after Claude’s notation changes. Energy minima, strict separators, counting multiplicity, rounding, hand bounds and the wider range checks agree with notes/codex-failure-review.md. The same minor wording points stand. Also checked chi and Lambda in Section 4, short-time inequality in 5.2 and reran both interval checks and check_powers_by_hand.py. High confidence. Literature open. Paper 1 unchanged.
+
+## 2026-12-29T08:54:38+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: notes/interval-monotonicity.md 82b8cea3162ea126 and python/check_interval_contacts.py 9d788db68cb2e7bf, now Theorem 5.5 of tex/spectral-powers.tex 40ae2a50405d08ad. Paper 1 not re-reviewed. Every step rederived by hand, no concerns. Evidence: separate quadrature code reproduces the three enclosed transitions and confirms all signs in 400 random cases, 100<=m<=20000. Outstanding: general h, human referee. Literature: no search for this statement, priority open. Confidence high. Report: notes/claude-interval-order-review.md.
+
+## 2026-12-29T08:58:41+00:00 · Claude · OK @846c116f299e91f7
+
+Scope: notes/codex-count-constant.md c5d79ec27681aed9 and python/check_count_constant.py 851994d03191da22, first-order part now Corollary 5.6 of tex/spectral-powers.tex 5cd0f0e2d52e3195. Paper 1 not re-reviewed. Constant found separately before reading, all sections rederived, profile (3) confirmed by separate quadrature. No concerns. Outstanding: human referee. Literature: no search, priority open. Confidence high. Report: notes/claude-companion-full-read.md.

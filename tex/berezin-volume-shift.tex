@@ -15,7 +15,7 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\tr}{\operatorname{Tr}}
 \title[A volume shift in the Berezin inequality]{A volume shift in the Berezin inequality uniform in dimension}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 35P20, 47A75, 60J65, 81Q10}
 \keywords{Dirichlet Laplacian, Riesz means, Berezin--Li--Yau inequality, eigenvalue sums, heat trace, high dimension, Brownian excursion}
 \begin{document}
@@ -101,9 +101,14 @@ converges to $\Theta(\tau)$.
 For orders below two the upper bound can be improved with the recent sharp Lieb--Thirring inequality of Peteranderl \cite{Pet}. In
 Corollary~\ref{orderone} we use it, through estimates of Goel \cite{Gi}, to show that the ball is asymptotically optimal for every $\sigma\ge1$.
 
+The next theorem is due to Goel \cite[Propositions~5.1 and~5.2]{Gell}, except for the explicit value of $\sigma_d$.
 \begin{theorem}\label{ellipsoid}
-For every $d\ge2$ there is $\sigma_d>2$ such that for each $0\le\sigma\le\sigma_d$ the ball
-does not maximize $R_\sigma(z)$ at all energies $z$ among ellipsoids of the same volume.
+For every $d\ge2$ and every
+\[
+ 0\le\sigma\le\sigma_d:=2+\frac{\log(4/3)}{\log(1+16(d+2))}
+\]
+there are an ellipsoid and an energy $z$ for which $R_\sigma(z)$ is
+strictly larger than on the ball of the same volume.
 \end{theorem}
 
 The last result concerns noninteracting fermions in $\R^d$ without a container. For a density $\rho$ of integral $N$ put $H=-\int\frac\rho N\log\frac\rho N$. If $\rho$ is constant on a set of volume $V$, then $\ee^H=V$, and in general $\ee^H$ is an effective volume.
@@ -137,17 +142,18 @@ $k$ eigenvalues is at least $\sum_{i\le k}4\pi\Gamma(1+p)^{1/p}(i/V)^{1/p}$, whi
 A third preprint of Goel \cite{Gi} concerns the energies of Theorem~\ref{limit}. For $\sigma=0$ it contains the upper bound in \eqref{sup}, with the same
 limit function in another form and also with the smaller factor $\ee$ in place of $\kappa_0=\ee^2/2$ \cite[Sections~2, 4 and 5]{Gi}. The other orders and the limit for the ball are not considered there.
 
-The best shift in a fixed dimension is a different question. The companion paper \cite{shifts} determines $r_d$ for $2\le d\le5$, where it is given by the first eigenvalue of the ball, and shows that this formula fails for $d\ge36$.
+The best shift in a fixed dimension is a different question. The companion paper \cite{shifts} determines $r_d$ for $2\le d\le6$, where it is given by the first eigenvalue of the ball, and shows that this formula fails for $d\ge36$.
 
 For fixed $d$ and energies tending to infinity, Frank and Larson \cite{FL} prove that
 optimizers among convex sets converge to a ball for a range of orders, and they state
-the question for general open sets as open. Theorem~\ref{limit} concerns a different
-regime and allows all open sets. At order one the failure in Theorem~\ref{ellipsoid} is known. Baur \cite{Ba} shows that the ball is not a critical shape for
+the question for general open sets as open. For all open sets Goel proves such convergence for the orders $\sigma\ge1$ in \cite{G} and for $19/20\le\sigma<1$ in \cite[Theorem~7.1]{Gell}. Theorem~\ref{limit} concerns a different
+regime, in which the dimension tends to infinity. At order one the failure in Theorem~\ref{ellipsoid} is known. Baur \cite{Ba} shows that the ball is not a critical shape for
 $\lambda_1+\dots+\lambda_n$ when $\lambda_n=\lambda_{n+1}$ on the ball, in every dimension, and
 that the disc is a saddle point for infinitely many other $n$. These results contradict the comparison
 for convex sets stated in \cite[Theorem~1.1]{Al}. By duality and the Aizenman--Lieb formula they
-give the failure of $R_\sigma$ for $\sigma\le1$. Here it is shown to persist up to and
-slightly beyond order two. The leading term of the second bound in \eqref{E} also follows from Rumin \cite[Corollary~1.7]{Rumin}.
+give the failure of $R_\sigma$ for $\sigma\le1$. Goel \cite[Proposition~5.2]{Gell} proves in every dimension $d\ge2$ that some ellipsoids
+beat the ball for $1<\sigma\le2+\eta_d$, with an unspecified $\eta_d>0$, and for $d\ge3$ that this happens at almost every eigenvalue sum \cite[Theorem~1.1]{Gell}.
+Theorem~\ref{ellipsoid} gives an explicit order above two, by a similar second variation at the second eigenvalue of the ball. The leading term of the second bound in \eqref{E} also follows from Rumin \cite[Corollary~1.7]{Rumin}.
 
 \subsection*{Organization}
 Section~\ref{remainder} contains a remainder estimate at high energy, and Section~\ref{elementary} combines it with \eqref{heat} to prove Theorem~\ref{shift}. Theorem~\ref{all} is proved in Section~\ref{lastsec} and Theorem~\ref{sharp} in Section~\ref{high}. Section~\ref{orders} treats higher Riesz orders. Theorems~\ref{limit}, \ref{ellipsoid} and \ref{fermion} are proved in Sections~\ref{dsquared}, \ref{ellipsec} and \ref{fermions}, which can be read independently.
@@ -289,7 +295,7 @@ where $0<\alpha_1<\alpha_2<\cdots$ are the zeros of $\operatorname{Ai}(-x)$.
 
 \subsection{The heat trace of the ball}
 \begin{lemma}\label{explicit}
-Let $d\ge3$, $\tau=t/R^2$, $Q=(d-2)(d-3)(d-4)/24$, $\alpha=\alpha_1=2.338\ldots$ and $X>0$. Put
+Let $d\ge3$, $\tau=t/R^2$, $Q=(d-2)(d-3)(d-4)/24$, $\alpha=\alpha_1$ and $X>0$. Put
 \[
  w=(4\tau^3X^2)^{1/3},\qquad s=\tfrac23\alpha w,\qquad r=Q/X,\qquad g=\tfrac d2-1+r-s .
 \]
@@ -309,11 +315,46 @@ $j_{\nu,k}^2\ge\nu^2+2^{2/3}\alpha_k\nu^{4/3}$. Put $w(\nu)=2^{2/3}\tau\nu^{4/3}
 \begin{equation}\label{airysum}
  \sum_k\ee^{-\alpha_kw(\nu)}\le1.3\,\ee^{-\alpha w}\bigl(w(\nu)/w\bigr)^{-\alpha w}=1.3\,\ee^{-\alpha w}(\nu^2/X)^{-s}.
 \end{equation}
-For $w(\nu)\ge0.9$ the sum is at most $1.3\,\ee^{-\alpha w(\nu)}$. The program \texttt{certify\_shift\_endpoints.py} verifies this at $0.9$, and the quotient of the two sides decreases in $w(\nu)$. Now
+For $w(\nu)\ge0.9$ the sum is at most $1.3\,\ee^{-\alpha w(\nu)}$. It suffices to check this at $0.9$, since the ratio decreases. We give a short phase estimate.
+
+We first bound $2.338<\alpha<2.339$ without tabulated zeros.
+For the Dirichlet operator $H=-\partial_x^2+x$ on the positive half-line
+take $v=P(x)\ee^{-x^2/4}$ with
+\[
+ 10^5 P(x)=x(100000-264x-12971x^2+7090x^3-1467x^4+139x^5).
+\]
+Writing $\mu=\langle Hv,v\rangle/\|v\|^2$, we get
+$2.33810<\mu<2.33812$ and
+$\|(H-2.338)v\|^2/\|v\|^2<10^{-5}$.
+Indeed replace $P$ by $-P''+xP'+(1/2+x-x^2/4)P$ for $Hv$ and
+integrate polynomials against $\ee^{-x^2/2}$ using
+$I_0=\sqrt{\pi/2}$, $I_1=1$, $I_{j+2}=(j+1)I_j$.
+The three integrals $\|v\|^2,\langle Hv,v\rangle,\|(H-2.338)v\|^2$
+are within $10^{-6}$ of $1.000239,2.338668,0.0000075$ respectively.
+Neumann bracketing at $5/2$ gives $\alpha_2\ge5/2$.
+Indeed the second mixed eigenvalue on the left is at least $(3\pi/5)^2$
+and the potential on the right is at least $5/2$.
+Averaging $(H-\alpha)(H-5/2)\ge0$ in $v$ gives
+$(\mu-\alpha)(5/2-\mu)<10^{-5}$, proving the bounds.
+
+Put $a=2.35$. By Sturm comparison the $j$th positive zero of the solution of
+$y''+(x+a)y=0$, $y(0)=0$, $y'(0)=1$, is at most $\alpha_{j+1}-\alpha$.
+With $s=2(x+a)^{3/2}/3$, $s_0=2a^{3/2}/3$, the function $Y=(x+a)^{1/4}y$ satisfies
+$Y''+(1+5/(36s^2))Y=0$ in $s$. The angle of $(Y',Y)$ starts at zero and has derivative between $1$ and $1+5/(36s^2)$. At angle $j\pi$ we therefore have
+\[
+ s\ge s_0+j\pi-\frac5{36}\left(\frac1{s_0}-\frac1{s_0+j\pi}\right).
+\]
+Using $s_0>2.401$ and $\pi>3.14159$, the first three gaps exceed $1.737,3.168,4.433$ respectively, by cubing. Their exponentials at $0.9$ sum to less than $.210+.058+.019$.
+
+For $j\ge4$ omit the positive fraction in the bound for $s$. The resulting upper bound on the exponential is convex in $j$, so its sum is at most the integral from $3.5$ to infinity. Changing variables to $v=(3s/2)^{2/3}$ gives a lower endpoint above $7.36$. By the tangent to the square root this tail is at most
+\[
+ \frac{\sqrt{7.36}\,\ee^{-.9(7.36-a)}}{.9\pi}
+ \left(1+\frac1{1.8\cdot7.36}\right)<.012 .
+\]
+The exponential comparisons follow by summing the positive series for $\exp(x)$ through degree twelve. This proves the factor $1.3$. Now
 $x\ge1+\log x$ with $x=w(\nu)/w$ gives the claim. For $w(\nu)<0.9$ the sum is the trace of $\exp(-w(\nu)(-\partial_x^2+x))$ on
 the half-line with a Dirichlet condition. By the Golden--Thompson inequality it is at most $1/(2\sqrt\pi\,w(\nu)^{3/2})$. Since $\alpha w>3/2$, it suffices
-to compare this with \eqref{airysum} at $w(\nu)=0.9$. The right side there increases with $w$, so $w=1.9$ is the worst case, and there the claim is a numerical
-inequality. In the same way $\ee^{-Q/\nu^2}\le\ee^{-r}(\nu^2/X)^r$. Hence
+to compare this with \eqref{airysum} at $w(\nu)=0.9$. The right side there increases with $w$, so $w=1.9$ is the worst case, where the left side is below $.34$ and the right side exceeds $.37$ by $\log(19/9)>.74$ and $\alpha<2.35$. In the same way $\ee^{-Q/\nu^2}\le\ee^{-r}(\nu^2/X)^r$. Hence
 \[
  Z_B(t)\le\frac2{(d-2)!}\,1.3\,\ee^{-\alpha w-r}X^{s-r}\sum_{l\ge0}\nu^{2g}\ee^{-\tau\nu^2}.
 \]
@@ -354,7 +395,9 @@ $2f''/f-2(f'/f)^2+\frac1\rho-\frac23$, and with $\eta=(\rho/(x-\rho))^{1/3}$ we 
 \[
  -\frac{2\rho f''}f=\frac{4c}{9\rho^{1/3}(x-\rho)^{2/3}}\cdot\frac{(1+\eta^3)^2}{1+c\eta^2}\ge\frac{4c\cdot11^{1/3}}{9\cdot1.55^{2/3}}\cdot\frac34>1 .
 \]
-Here $(1+\eta^3)^2\ge\frac34(1+c\eta^2)$, since $\frac34c\eta^2-2\eta^3\le(\frac34c)^3/27<\frac14$. So for fixed $x$ the minimum of $F(\nu)/(d^2M_d)$ over a range of dimensions is attained at an end. For $x\ge1.55$ its derivative in $x$ exceeds $40$.
+Here $(1+\eta^3)^2\ge\frac34(1+c\eta^2)$, since $\frac34c\eta^2-2\eta^3\le(\frac34c)^3/27<\frac14$. So for fixed $x$ the minimum of $F(\nu)/(d^2M_d)$ over a range of dimensions is attained at an end. For $x\ge1.55$ the derivative of $F(\nu)/(d^2M_d)$ in $x$ exceeds $40$,
+since it is at least $(2v+\frac83 c v^{1/3}44^{-2/3})/M_{11}$
+with $v=1.55-1/11$.
 Since $S\le40$, the inequality $F(\nu)\ge d^2M_d(A+Sj/d)$ holds in a whole row for all $j\ge0$ if it holds at the two end dimensions for all real $j\ge0$.
 
 \emph{(b) The end dimensions.} We have $F''(\nu)=2+\frac89c\nu^{-2/3}-\frac29c^2\nu^{-4/3}\ge2$ for $\nu\ge4.5$. Let $\nu_*=\frac d2-1+hd$. Taylor's formula at $\nu_*$ and completing the square give
@@ -431,6 +474,9 @@ To the right of $mr$ its logarithm falls by at most $(1-\frac1r)x+x^2/(2m)$ over
 \begin{equation}\label{tail}
  -\log\bigl(2\,\mathbb P(Y\ge mr)\bigr)\le m(r-1-\log r)+\frac1{12m}+\tfrac12\log2\pi-\log2+\operatorname{arsinh}\frac b2 .
 \end{equation}
+For the integral bound, write $M=\int_0^\infty\ee^{-bx-x^2/2}dx$.
+In $M^2$ replace $x^2+y^2$ by $(x+y)^2$ and integrate at fixed
+$x+y$ to obtain $M^2\ge\int_0^\infty x\ee^{-bx-x^2/2}dx=1-bM$.
 For $r\le1$ we have $\mathbb P(Y\ge mr)\ge\frac12$, since the median of $Y$ exceeds $m$.
 
 \emph{Dimensions $11\le d\le44$.} Write $z=wd$. We prove the claim again with $\beta'$ in place of $\beta$. Let $d$ and $w$ lie in the ranges of a row of Table~\ref{rows}, $d_1\le d\le d_2$ and $w_1\le w\le w_2$. The multiplicities $\mu_j$ of the spherical harmonics
@@ -517,7 +563,7 @@ At $u=8.5$ no term on the right increases with $d$. At $u=13\sqrt d$ the differe
 $\frac d{d-1}\bigl(\frac{13}6-1.48(26/d)^{1/3}\bigr)_+^2$, with a derivative of at most $\frac{45}{44}\cdot\frac16(\frac{13}6)^2<0.81$, and the other terms do not increase. So $d=45$ is the worst case at both ends. There the left side of \eqref{last} exceeds the
 right side by more than $0.02$ at $u=8.5$ and by more than $0.1$ at $u=13\sqrt d$.
 
-This proves the theorem. The program also verifies the constants for $d\le10$ and for $d\ge45$.
+This proves the theorem.
 \end{proof}
 
 
@@ -820,11 +866,11 @@ by a commutator estimate.
 
 \section{The ball is not an exact maximizer at orders up to two}\label{ellipsec}
 \begin{proof}[Proof of Theorem~\ref{ellipsoid}]
-Let $B$ be the unit ball and write $\lambda_1<\lambda_2$ for its first two distinct eigenvalues.
+Let $B$ be the ball of radius one and write $\lambda_1<\lambda_2$ for its first two distinct eigenvalues.
 They are the squares of the first zeros of $J_{d/2-1}$ and $J_{d/2}$, and $\lambda_2$ has
 multiplicity $d$ with eigenfunctions $f(r)x_i$. If the ball maximized $R_\sigma$ at all
 energies for some $\sigma$, the Aizenman--Lieb formula would give the same for all higher
-orders. So it suffices to find $\sigma_d>2$ at which it fails.
+orders. So it suffices to treat $\sigma=\sigma_d$.
 
 Let $a\in\R^d$ be nonzero with $\sum a_i=0$ and let $\Omega_\varepsilon$ be the image of $B$ under
 $x_i\mapsto\ee^{\varepsilon a_i}x_i$, which preserves volume. Its eigenvalues are those of the
@@ -850,7 +896,11 @@ Since $\|\nabla(fx_i)\|^2=\lambda_2\|fx_i\|^2$, the first variation is as stated
 $\Omega_\varepsilon$ is $r=1+\varepsilon Y+\varepsilon^2S+O(\varepsilon^3)$ on the unit sphere,
 where $Y=\sum a_ix_i^2$ is a spherical harmonic of degree two. Denote spherical averages by
 $\langle\cdot\rangle$. Then $\langle Y^2\rangle=2|a|^2/(d(d+2))$, and constancy of the volume gives
-$\langle S\rangle=-\frac{d-1}2\langle Y^2\rangle$. Expand the ground state as
+$\langle S\rangle=-\frac{d-1}2\langle Y^2\rangle$. The pulled-back ground state depends analytically on $\varepsilon$
+in every fixed Sobolev norm by elliptic regularity applied to its
+differentiated equation. Extending from the fixed ball before undoing
+the linear change of variables therefore allows two differentiations
+at the moving boundary. In physical coordinates expand the ground state as
 $\varphi(r)+\varepsilon v_1+\varepsilon^2v_2$ and put $k=\sqrt{\lambda_1}$, $\mu=\frac d2-1$. The
 condition at the boundary gives $v_1=-\varphi'(1)g(r)Y(\omega)$, up to a multiple of $\varphi$, with
 $g(r)=r^{-\mu}J_{\mu+2}(kr)/J_{\mu+2}(k)$. Since $J_\mu(k)=0$, the recurrences for Bessel functions
@@ -864,29 +914,48 @@ Pair $(\Delta+k^2)v_2=-\Lambda\varphi$ with $\varphi$ and use Green's formula an
 $2k^2\int_B\varphi^2=|\partial B|\,\varphi'(1)^2$. This gives
 $\Lambda=2k^2\langle Y^2\rangle(g'(1)+d-1)$, which is \eqref{split}.
 
-\emph{Order two.} Let $z=\lambda_2+\delta$ with small $\delta>0$. As $\varepsilon\to0$ with $\delta$ fixed,
-the linear terms cancel because $\sum a_i=0$, and by \eqref{split}
-\[
- R_2^{\Omega_\varepsilon}(z)-R_2^B(z)=\varepsilon^2\Bigl(\frac{16\lambda_2^2}{(d+2)^2}|a|^2
- -2(\lambda_2-\lambda_1)\Lambda+O(\delta)\Bigr)+O_\delta(\varepsilon^3).
-\]
-The limit of the bracket as $\delta\to0$ is positive if and only if
+\emph{An explicit order above two.} Write $G=\lambda_2-\lambda_1$,
+$u=G/\lambda_1$. The trial function $(1-r^2)^2$ gives
+$\lambda_1-d\le d(d+5)/3$, and the gap bound of Payne, P\'olya,
+Weinberger and Thompson \cite{A} gives $u\le4/d$. Consequently
 \begin{equation}\label{zeros}
- 2d^2\lambda_2^2>(d+2)(\lambda_2-\lambda_1)\lambda_1(\lambda_1-d).
+ \frac{(d+2)^2G\Lambda}{8\lambda_2^2|a|^2}
+ =\frac{(d+2)(\lambda_1-d)}{2d^2}\frac{u}{(1+u)^2}
+ \le\frac23.
 \end{equation}
-Granting this, fix $\delta$ and then $\varepsilon$ such that the difference is positive. It is
-continuous in $\sigma$ at $\sigma=2$, so it stays positive at some $\sigma_d>2$.
+Indeed for $d\ge4$ the last fraction in $u$ is at most
+$4d/(d+4)^2$ and $(d+2)(d+5)<(d+4)^2$. For $d=2,3$ use $1/4$.
 
-\emph{Proof of \eqref{zeros}.} Put $u=(\lambda_2-\lambda_1)/\lambda_1$. Dividing by $\lambda_2^2$
-turns \eqref{zeros} into
+Set $\delta=G/(16(d+2))$ and $z=\lambda_2+\delta$.
+Here $\delta\le(d+8)/(12(d+2))<1$. The next distinct eigenvalue
+is at least $\lambda_2+d+1$. Indeed the first degree-two eigenvalue
+exceeds the first degree-one eigenvalue by at least $d+1$, by comparing
+the centrifugal potentials $2d/r^2$ and $(d-1)/r^2$.
+The second radial zero $j_{\mu,2}$ lies above $j_{\mu+2,1}$, since
+$J_{\mu+2}(j_{\mu,2})=2(\mu+1)J_{\mu+1}(j_{\mu,2})/j_{\mu,2}<0$
+by the sign of $J_\mu'$ there. Higher degrees increase the potential.
+
+For the $d$ excited branches use as trial functions the unperturbed
+normalized eigenfunctions in their separate parity classes. They
+bound the respective lowest eigenvalues from above. The linear
+coefficients are those in \eqref{split}, and the quadratic coefficients
+of the trial quotients sum to $2\lambda_2|a|^2$, since by symmetry the
+sum of the squared derivatives in each fixed direction is $\lambda_2$.
+Expanding the Riesz mean using these upper bounds and the exact ground
+state expansion yields
 \[
- 2d^2>(d+2)(\lambda_1-d)\,\frac u{(1+u)^2}.
+ \liminf_{\varepsilon\to0}
+ \frac{R_\sigma^{\Omega_\varepsilon}(z)-R_\sigma^B(z)}
+      {\sigma\varepsilon^2\delta^{\sigma-2}}
+ \ge \frac{8(\sigma-1)\lambda_2^2|a|^2}{(d+2)^2}
+ -2\lambda_2\delta|a|^2
+ -\Lambda(G+\delta)(1+G/\delta)^{\sigma-2}.
 \]
-The trial function $(1-r^2)^2$ gives $\lambda_1-d\le d(d+5)/3$. For $d\ge4$ the inequality
-$\lambda_2-\lambda_1\le4\lambda_1/d$ of Payne, P\'olya, Weinberger and Thompson \cite{A} gives
-$0<u\le4/d\le1$. Since $u/(1+u)^2$ is increasing on $[0,1]$, it is at most $4d/(d+4)^2$, and it
-suffices that $3(d+4)^2>2(d+2)(d+5)$. The difference of the two sides is $d^2+10d+28$. For $d=2,3$
-use $u/(1+u)^2\le1/4$. It then suffices that $24d>(d+2)(d+5)$, which holds.
+Divide by $8\lambda_2^2|a|^2/(d+2)^2$. The first term is at least
+one, the second costs $(d+2)^2\delta/(4\lambda_2)<1/16$ by
+$G/\lambda_2\le4/(d+4)$, and the last costs at most
+$\frac23\cdot\frac{65}{64}\cdot\frac43$ by \eqref{zeros} and the
+choice of $\sigma_d$. Their total cost is less than one.
 \end{proof}
 
 For $0\le\sigma<2$, with the strict count $\#\{\lambda_j<z\}$ at $\sigma=0$, the first-order argument in
@@ -913,9 +982,15 @@ trace before normalizing. The position entropies converge, since the
 unnormalized partial densities divided by $N$ have the form
 $\theta\rho/N$ with $0\le\theta\uparrow1$ on $\{\rho>0\}$ and
 $|\theta\log\theta|\le1/\ee$. This also avoids assuming a finite
-von Neumann entropy. The second inequality follows by inserting the exponential
-heat trace bound for the oscillator into the entropy optimization of \cite[eq.~(2.1)]{GF}, at the time
-$s=\ee^{1-2h(a)}/(4\pi)$ with $a=h^{-1}((\log N)/d)$.
+von Neumann entropy. For the second inequality put $a=h^{-1}((\log N)/d)$,
+$b=a+1/2$ and $x=1/(2b)$. Integrating the series for $1+\log v$
+over $[a,a+1]$ gives
+\[
+ 2(h(a)-1-\log b)=-\sum_{k\ge1}\frac{x^{2k}}{k(2k+1)}
+ \le\log(1-x^2/3),
+\]
+since $3^k\ge2k+1$. At $a=0$ take the limit by continuity.
+Thus $\exp(2h(a)-2)\le b^2-1/12$, as required.
 
 \emph{Asymptotic equality.}
 Fix $a>0$ and let $\gamma$ be the projection onto the product Hermite functions of
@@ -961,6 +1036,19 @@ In the closest case $d=6$ it reduces to $6>(2\ee/3)^3$.
 
 \subsection*{Supplementary material}
 \begin{sloppypar}
+For a rational check of the rounded bounds in Section~\ref{lastsec},
+use $3.14159265358979<\pi<3.14159265358980$ and bracket positive
+roots by raising decimal endpoints to integer powers. For logarithms
+reduce the argument by powers of two to $1\le v\le2$. With
+$q=(v-1)/(v+1)$ use
+\[
+ 0\le\log v-2\sum_{j=0}^{12}\frac{q^{2j+1}}{2j+1}
+ \le\frac{2q^{27}}{27(1-q^2)}.
+\]
+For exponentials halve the absolute argument to at most one, sum
+through degree 16 with error at most $2/17!$, then square back and
+take reciprocals as needed. For example the first row uses
+$\nu_*=6.37,11.06$ in $P$ and $\eta=1.26$ in $\mathcal U$.
 The program \texttt{certify\_shift\_endpoints.py} verifies the numerical values in Section~\ref{lastsec} in ball arithmetic. The program \texttt{certify\_shift.py} is an independent check of Theorem~\ref{all} for $11\le d\le119$. It covers the energies by 999 intervals and does not use Lemmas~\ref{linear} and \ref{ends}.
 \end{sloppypar}
 
@@ -1002,6 +1090,10 @@ Theorems~1.1 and 1.4, Lemma~3.1.
 \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys
 P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3,
 December 2026, Theorems~1.1 and 3.2, Lemma~3.1, (7.2).
+\bibitem{Gell} D. Goel,
+\href{https://doi.org/10.5281/zenodo.25708388}{Drums with the best tone averages become round, yet in 3D and higher
+ellipsoids beat the ball at almost every eigenvalue sum}, preprint, version~3, 28 December 2026. Theorem~1.1 and Proposition~5.2 are in
+\href{https://doi.org/10.5281/zenodo.25651652}{version~1}, 26 December 2026.
 \bibitem{Gi} D. Goel,
 \href{https://hexagonmath.org/pdf/2612.09361v1}{High-dimensional drums of any shape obey
 P\'olya's (1954) conjecture at every tone up to a superexponential rank},
@@ -1028,6 +1120,6 @@ bounds for Dirichlet eigenvalues via Fourier coupling and frequency
 concentration}, arXiv:2611.01741, pp.~3--4.
 \bibitem{Pol} \emph{P\'olya's inequality for low eigenvalues in high dimension},
 companion paper.
-\bibitem{shifts} \emph{Sharp shifts for Dirichlet eigenvalue means in dimensions two to five}, companion paper.
+\bibitem{shifts} \emph{Sharp shifts for Dirichlet eigenvalue means in dimensions two to six}, companion paper.
 \end{thebibliography}
 \end{document}

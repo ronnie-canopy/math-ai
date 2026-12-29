@@ -4,6 +4,7 @@ For each pair (C, D) every quantity below is monotone in d, so one evaluation at
 covers all d >= D. The check is  r_up < r_low  in the notation of Section 8.
 """
 from fractions import Fraction as Q
+from math import comb
 from flint import arb, acb, ctx
 
 ctx.prec = 120
@@ -39,10 +40,17 @@ def integral(f, lo, hi):
 
 
 # M1 bounds x S(x) / t^2 for 0 < x < w.
-M1 = a(Q(215, 100))
-for i in range(4000):
-    t = a(Q(i, 4000)).union(a(Q(i + 1, 4000)))
-    assert W * (1 - t) * (4 * t**8 - a(Q(29, 20)) * t**2 + a(Q(14, 5)) * t + a(Q(361, 1000))) < M1
+M1 = a(Q(43, 20))
+# Exact degree-nine Bernstein coefficients for 5000 (M1 - x S(x) / t^2).
+s_poly = [361, 2800, -1450, 0, 0, 0, 0, 0, 4000]
+poly = [10750 - 14*s_poly[0]] + [14*(u-v) for u,v in zip(s_poly, s_poly[1:]+[0])]
+for index, threshold in enumerate([167, 116, 2633]):
+    left = Q(index,3)
+    for j in range(10):
+        coefficient = sum(poly[k]*comb(k,i)*left**(k-i)*Q(1,3)**i*
+                          Q(comb(j,i),comb(9,i))
+                          for k in range(10) for i in range(min(j,k)+1))
+        assert coefficient > threshold
 
 
 # Lower bounds for the first thirty zeros of Ai(-x), isolated in order by Arb.

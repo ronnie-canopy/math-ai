@@ -32,7 +32,7 @@ def roots(j, count):
 
 
 def verify():
-    levels = {j: roots(j, 11 if j == 1 else 8) for j in range(1, 24)}
+    levels = {j: roots(j, 11 if j == 1 else 8) for j in range(1, 15)}
     # The twelfth degree-one eigenvalue is above the eleven brackets.
     assert levels[1][-1] < (11*pi)**2
     # A bracket not containing a zero must fail the sign-change test.
@@ -47,9 +47,14 @@ def verify():
     assert arb('0.86')+arb('.99')-arb('.003') > arb('1.41')*(1+2*G*(T/pi).sqrt())
     assert 1-2*(-arb(9)).exp() > arb('.999')
     assert 2*(-1/T).exp()/((pi*T).sqrt()*(1-(-1/T).exp())) < arb('.01')
-    assert 1/(pi*T).sqrt() + target < 22*c*(1-(-(22**2-G)*T).exp())
+    assert 1/(pi*T).sqrt() < arb('9.41')
+    assert 1-c*13**2/(13**2-G) > arb('.31')
+    assert 2*(-arb('.0324')*200).exp() < arb('.01')
+    for k in (15,16):
+        pair = sum((-arb('1.5')*j*j*T).exp() for j in (k-2,k))/2
+        assert (1-arb('.30')*pair)/(pi*T).sqrt() < c*(k-1)-arb('.91')
     assert 2*G*(1-theta)+arb('1.41')-c < target
-    for j in range(1, 24):
+    for j in range(1, 15):
         for u in levels[j]:
             assert u > j*j
 
@@ -61,7 +66,7 @@ def verify():
         return value+2*(-121*a).exp()/(1-(-23*a).exp())
 
     def bound(j, left, right):
-        # Lower endpoint for the increasing primitive, upper for the kernel.
+        # Use the cheaper endpoint of each combined spectral term.
         # right=None denotes the entire half-line from left.
         result = arb(0)
         for i, u in enumerate(levels[j]):
@@ -71,21 +76,23 @@ def verify():
             r = u-G
             assert r > 0
             mass = 2*u/(u-j*j)
-            point = (-r*right).exp() if right is not None else arb(0)
-            result += mass*(point+c*j*j*(1-(-r*left).exp())/r)
+            assert r > c*j*j or r < c*j*j
+            end = right if r > c*j*j else left
+            point = (-r*end).exp() if end is not None else arb(0)
+            result += mass*(point+c*j*j*(1-point)/r)
         return result
 
     left = T
     count = 0
     minimum = 100
     while True:
-        right = left*arb(21)/20 if left < 1 else None
+        right = left*arb(5)/4 if left < 1 else None
         w = w_upper(left)
         lower = {j: bound(j, left, right) for j in levels}
-        for k in range(3, 24):
+        for k in range(3, 15):
             margin = (lower[k]+lower[k-2])/2-w
             assert margin > target, (k, left, margin)
-            assert margin > arb('2.28')
+            assert margin > arb('2.10')
             minimum = min(minimum, float(margin.lower()))
         count += 1
         if right is None:

@@ -14,7 +14,7 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\Tr}{\operatorname{Tr}}
 \title[Moving Dirichlet domains]{Heat traces of moving Dirichlet domains}
-\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35K20, 35P15; Secondary 60J65, 49R05, 65G30}
 \keywords{Moving domains, Dirichlet heat trace, periodic parabolic eigenvalue, Brownian loops, spectral gap, Gaussian measure, interval arithmetic}
 \begin{document}
@@ -88,12 +88,16 @@ Let $b$ be a nonconstant real periodic $H^1$ path of period $t$.
 \begin{enumerate}
 \item[(i)] The limit $Q_D(b)=\lim_{a\to0}C_D(a)/a^2$ exists and decreases strictly in $D>0$.
 \item[(ii)] If $b\in H^2$, there is $a_0>0$, depending on $b$ and $t$, such that $C_D(a)$ decreases strictly in $D>0$ whenever $0<|a|\le a_0$.
-\item[(iii)] If in addition $b''$ is bounded, there is $a_1<\infty$ such that the same holds whenever $|a|\ge a_1$.
+\item[(iii)] If in addition $b''\in L^4$, there is $a_1<\infty$ such that the same holds whenever $|a|\ge a_1$.
 \end{enumerate}
 \end{theorem}
 \begin{theorem}\label{every}
-Let $b$ be nonconstant, periodic with period $t$ and Lipschitz. Suppose that after a time shift and the subtraction of a constant $b$ is odd, and convex on
-$[0,t/2]$. Then $C_D(a)$ decreases strictly in $D>0$ for every $a\ne0$.
+Let $b$ be a nonconstant real periodic $H^1$ path of period $t$. Suppose that after a time shift and the subtraction of a constant $b$ is odd, and convex on
+$[0,t/2]$. Then for $D_1<D_2$ and $a\ne0$,
+\[
+ C_{D_1}(a)-C_{D_2}(a)\ge
+ a^2\ee^{-a^2 A(b)}\bigl(Q_{D_1}(b)-Q_{D_2}(b)\bigr)>0.
+\]
 \end{theorem}
 This includes $b(s)=\cos(2\pi s/t)$ and the motions that consist of an outward leg and a return leg, each at constant speed.
 For general profiles at intermediate amplitudes the question is open. It would follow, with weak monotonicity, from a
@@ -184,10 +188,14 @@ Let $U\subset\R^2$ be a bounded smooth strictly convex domain with boundary curv
 let $\mu$ be the decay rate for the motion $b(s)=-a(\cos\nu s,\sin\nu s)$. Let $-\alpha$ be the first zero of the Airy function and
 $q=a\nu^2/2$. As $a\to\infty$ with $\nu>0$ fixed,
 \begin{equation}\label{circlelaw}
- \mu=\frac{a^2\nu^2}{4}
+ \begin{split}
+ \mu={}&\frac{a^2\nu^2}{4}
  -q\,\frac{|\partial U|}{2\pi}+\alpha q^{2/3}
  +\sqrt{\frac q2}\,\frac1{2\pi}
-       \int_{\partial U}\kappa^{3/2}\,d\ell+o(\sqrt q).
+       \int_{\partial U}\kappa^{3/2}\,d\ell\\
+ &+\frac{\alpha q^{1/6}}{3\sqrt2}\,\frac1{2\pi}
+       \int_{\partial U}\kappa^{5/2}\,d\ell+O(1).
+ \end{split}
 \end{equation}
 \end{theorem}
 At fixed area the disk therefore costs more to
@@ -203,8 +211,12 @@ Thomas--Reiche--Kuhn rule, and commutator identities of this kind are the subjec
 Stubbe \cite{HSgraph}. The fundamental gap theorem of Andrews and Clutterbuck \cite{ACgap} supplies the
 constant $g$ in Theorem~\ref{widththm}. The upper bound in the proof of
 Theorem~\ref{circlethm} is a variational principle with a transport velocity. On graphs it is contained in the large deviation formula of Bertini et al.\ \cite{BCFGcircle},
-and the static part uses the expansion of Cornean et al.\ \cite{Starkcircle} for a strong electric field in a planar
-domain. A moving harmonic trap is treated in \cite{forests}, and weak static fields in \cite{memorypaper}.
+and the static terms agree with the expansion of Cornean et al.\ \cite{Starkcircle} for a strong electric field in a planar
+domain. For a fixed direction Fahs \cite[Theorem~1.1]{Fahs} proves a full expansion of each low eigenvalue in every dimension $N\ge2$, on domains that are
+strictly convex near a unique lowest boundary point. The static term of order $q^{1/6}$ belongs to that expansion, whose coefficients are
+defined by a recursion. We evaluate this coefficient in the plane, uniformly in the direction, and treat the moving problem.
+Liu, Lou, Peng and Zhou \cite{LLPZ} prove that principal eigenvalues of time-periodic problems are monotone in the frequency.
+Proposition~\ref{freqprop} applies their theorem to motions with a given acceleration. A moving harmonic trap is treated in \cite{forests}, and weak static fields in \cite{memorypaper}.
 
 \subsection*{Organization}
 Section~\ref{formula} proves the cost formula and Theorem~\ref{responsethm}. Sections~\ref{small}
@@ -751,7 +763,7 @@ The slopes of $\log F_0$ on the compact interval are bounded.
 Subtracting proves the assertion.
 
 \subsection{Narrow intervals at all amplitudes. Proof of part (iii)}\label{competes}
-Assume in addition that $q=b''/2$ is bounded. We show that the
+Assume in addition that $q=b''/2\in L^4$. We show that the
 narrow-interval threshold, too, can be chosen independently of
 amplitude. Together with Sections~\ref{wide} and \ref{largeamp} this proves part (iii).
 It leaves only a compact rectangle
@@ -780,7 +792,7 @@ After extracting the largest exponential on each piece, each factor
 converges in trace norm to its top projection. Their product has
 positive trace since the normalized top eigenfunctions are strictly
 positive inside. The denominator tends to one. Approximation in
-$L^1$ proves the limit for bounded $q$, since changing $q$ by $h$
+$L^1$ proves the limit for integrable $q$, since changing $q$ by $h$
 changes either scaled log moment by at most
 $|\lambda|z\|h\|_1/2$. The same Lipschitz estimate in $\lambda$
 with constant $z\|q\|_1/2$ gives local uniformity in $\lambda$
@@ -816,25 +828,34 @@ Taking $K$ large enough to dominate the bounded static loss proves
 the assertion in this range.
 
 It remains to treat small $\lambda$, where the real limit alone need not
-control the derivative. The functions $L_D$ extend to uniformly
-bounded holomorphic functions on a fixed complex neighborhood of
-$(1,0)$ for small $D$. To see this, rescale time to $[0,t/D^2]$.
+control the derivative. We first establish a holomorphic estimate
+for a bounded real force $f$, then truncate $q$. Write
+$L_D^f(z,\xi)$ for the same scaled log moment with $q$ replaced
+by $f$ and $\lambda$ by $\xi$. No mean constraint on $f$ is needed.
+On a fixed complex disk about $z=1$, for $|\xi|\|f\|_\infty$
+sufficiently small, we claim
+\begin{equation}\label{blockest}
+ |L_D^f(z,\xi)|\le C|\xi|^2\|f\|_2^2 .
+\end{equation}
+To see this, rescale time to $[0,t/D^2]$.
 The evolution has generator
 \[
- -H/z^2+\lambda z q(D^2s)X .
+ -H/z^2+\xi z f(D^2s)X .
 \]
 Split this time into $N=\lfloor t/D^2\rfloor$ equal blocks of
 duration $h\in[1,2]$. Every block operator $T_j$ is within $1/100$
 in trace norm of the projection onto $\phi_1$ for
 $\operatorname{Re}(z^{-2})>1/2$, $|z|<2$, and sufficiently small
-$|\lambda|$, independently of $D$. Indeed the unperturbed excited
+$|\xi|\|f\|_\infty$, independently of $D$. Indeed the unperturbed excited
 trace is at most $\sum_{k\ge2}\ee^{-\gamma_k/2}$.
 In the time-ordered series use Schatten H\"older with exponent
 $h/s$ for a free factor of duration $s$. The product of the free
 norms is at most $\Tr \ee^{-hH/2}$. Thus the perturbation is bounded
 in trace norm by
-$(\Tr \ee^{-hH/2})(\ee^{h|\lambda|\|q\|_\infty}-1)$.
-The same series gives holomorphy and agrees with the real trace
+$(\Tr \ee^{-hH/2})(\ee^{r_j}-1)$, where
+$r_j=|\xi|\int_{\text{block }j}|f(D^2s)|\,ds$.
+In particular the bound holds whenever $\max r_j$ is sufficiently
+small. The same series gives holomorphy and agrees with the real trace
 formula, first for step functions and then by approximation.
 
 In the splitting into the ground line and its orthogonal complement
@@ -853,19 +874,62 @@ $d_j=a_j+b_jy_{j-1}$ and $U_j=E_j-y_j b_j$, with
 $|d_j-1|<1/50$ and $\|U_j\|_1<1/50$.
 Consequently the trace of the product equals
 $\prod_j d_j$ times $1+\epsilon$ with
-$|\epsilon|\le49^{-N}$. Summing the logarithms near one, subtracting
-the value at $\lambda=0$ and multiplying by $D^2$ proves the claimed
-holomorphic bound since $ND^2\le t$.
+$|\epsilon|\le49^{-N}$. Use logarithms near one
+for each of these factors and subtract their values at $\xi=0$.
 
-Reflection gives evenness in $\lambda$. Cauchy's estimates in both
-variables give, on a smaller fixed neighborhood,
+The linear term in $a_j$ vanishes because the centered position
+has zero ground-state mean. Thus $|a_j-1|\le C r_j^2$ and
+$\|b_j\|+\|c_j\|\le C r_j$. From the contraction,
+$\|y_j\|\le\frac12\|y_{j-1}\|+Cr_j$. Taking the cyclic $\ell^2$
+norm and using Cauchy--Schwarz gives
+$\sum|\log d_j|\le C\sum r_j^2$.
+The change in $\log(1+\epsilon)$ is $O((\max r_j)^2)$.
+Indeed multiply $\xi$ by a complex parameter $\tau$. On
+$|\tau|\le c/\max r_j$ the same construction gives a bounded
+logarithm. It is even, since reflection conjugates each block,
+fixes the ground vector and carries the unique periodic orbit to
+that for the opposite force. Cauchy's estimate at $\tau=0$ gives
+the assertion at $\tau=1$, taking $\max r_j<c/2$. The zero force
+is immediate. Since $D^2\sum r_j^2\le2|\xi|^2\|f\|_2^2$,
+this proves \eqref{blockest}.
+
+Fix a small $\eta>0$ and put
+$f=q\mathbf1_{\{|q|\le\eta/\lambda\}}$ for $\lambda>0$.
+The scaled log moment changes, uniformly for real $z$ near one, by at most
 \[
- \partial_z L_D(1,\lambda)=c_D\lambda^2+O(\lambda^4),\qquad
- c_D\longrightarrow 4P\|q\|_2^2>0 .
+ |L_D(z,\lambda)-L_D^f(z,\lambda)|
+ \le \tfrac12 z\lambda\|q-f\|_1
+ \le \frac{z\lambda^4}{2\eta^3}
+       \int_{|q|>\eta/\lambda}|q|^4=o_\eta(\lambda^4).
 \]
-Indeed $c_D$ is $D^{-4}$ times the coefficient of $a^2$ in
-$D\partial_D\log J_D(a)$, computed in the narrow-interval proof.
-This settles the last range and proves part (iii).\qed
+Here the little-oh is for fixed $\eta$ as $\lambda\to0$.
+By reflection and \eqref{blockest}, Cauchy's estimates in $z$
+and on $|\xi|=c'\lambda/\eta$ with $c'>0$ fixed give
+\[
+ \partial_z L_D^f(1,\lambda)
+   =c_D(f)\lambda^2+O(\eta^2\lambda^2),\qquad
+ |\partial_z^2 L_D^f(z,\lambda)|\le C\lambda^2 .
+\]
+The constants are independent of $\eta$ since $\|f\|_2\le\|q\|_2$.
+Here $c_D(f)=[\xi^2]\partial_z L_D^f(1,\xi)$ is a quadratic form
+bounded uniformly by $C\|f\|_2^2$ by \eqref{blockest}.
+By polarization it extends to $L^2$ uniformly in $D$.
+For a fixed force the second-moment calculation in Section~\ref{narrow}
+gives $c_D(q)\to4P\|q\|_2^2$, since the coefficient is $D^{-4}$
+times the coefficient of $a^2$ in $D\partial_D\log J_D(a)$.
+Thus $c_D(f)\to4P\|q\|_2^2>0$ as $D,\lambda\to0$.
+
+Finally apply the secant bound for the original $L_D$ at
+$z=1+\delta\lambda^2$ with fixed $\delta>0$. The static series
+gives $|B_D''|\le C$ near one. Replacing the two endpoint values
+of $L_D$ by those of $L_D^f$ costs $o_{\eta,\delta}(\lambda^2)$
+after division by the secant length. Consequently
+\[
+ \liminf_{D,\lambda\to0}\lambda^{-2}\partial_z L_D(1,\lambda)
+ \ge4P\|q\|_2^2-C\eta^2-C\delta .
+\]
+Choose $\eta$ and $\delta$ small. This settles the last range and
+proves part (iii).\qed
 
 \section{Folding the time circle at every amplitude}\label{everysec}
 
@@ -873,8 +937,8 @@ We prove Theorem~\ref{every}. The idea is to fold the loop at the reflection of 
 It is convenient to state the hypothesis through the force. Let $b$ be periodic with velocity of bounded
 variation. Suppose that after a time shift the nonzero signed
 measure $q=b''/2$ on the time circle changes sign under reflection
-$s\mapsto t-s$ and is nonnegative on $(0,t/2)$. Then for every
-$a\ne0$ the cost $C_D(a)$ decreases strictly in $D$. Equivalently, up to a constant and a time shift, $b$ is nonconstant,
+$s\mapsto t-s$ and is nonnegative on $(0,t/2)$. We first prove monotonicity of all even moments in this case.
+Equivalently, up to a constant and a time shift, $b$ is nonconstant,
 Lipschitz, odd on the circle and convex on the first half-period.
 Oddness follows after subtracting the mean by integrating the reflection identity twice. Conversely the
 bounded monotone slopes on the first half reflect evenly onto the
@@ -981,17 +1045,29 @@ On the surviving grids the statistic is bounded by
 $D\|q\|_{\rm TV}/2$, and the starting point lies in a bounded
 interval. Hence every even moment of $L_b$ is nondecreasing in $D$.
 
-At least one such moment increases strictly between any two
-distinct lengths. Indeed the even $L^p$ norms tend to the essential
-supremum of $|L_b|$, which is exactly $D\|q\|_{\rm TV}/2$.
-For the lower bound approximate the sign of $q$ by continuous
-periodic functions with values in $(-1,1)$ in $L^1(|q|)$ and use
-full support as above. Reflection kills odd moments, so the
-exponential moment increases strictly for every $a\ne0$.
-Formula \eqref{cost} proves the theorem.\qed
+Now let $b$ satisfy the hypotheses of Theorem~\ref{every}. Interpolate
+linearly on dyadic grids of the first half-period and reflect oddly.
+Each interpolant has the required force sign by convexity. The
+derivatives are cell averages and converge in $L^2$. At each fixed
+$D$, \eqref{cost} and nonnegativity of the cost give
+$\mathbb E_D\exp(\lambda L_h)\le\exp(\lambda^2 A(h))$ for real
+$\lambda$. Applied to interpolation errors $h$ this gives convergence
+of the statistics in every finite $L^p$, so every even moment still
+increases weakly. This passage allows unbounded endpoint slopes.
+
+Write $J_D=\mathbb E_D\exp(aL_b)$. Reflection kills the odd moments.
+Keeping just the quadratic term in the difference of the two series gives
+\[
+ J_{D_2}-J_{D_1}\ge a^2(Q_{D_1}(b)-Q_{D_2}(b))
+\]
+by Section~\ref{shape}. Apply $\log y-\log x\ge(y-x)/y$ for
+$y\ge x>0$, use $J_{D_2}\le\exp(a^2A(b))$ and invoke
+Theorem~\ref{length}(i) for strictness. This proves Theorem~\ref{every}.\qed
 
 \smallskip
-This also proves the case $k=1$ of Proposition~\ref{lengthresp}. The second moment increases strictly. To see this, scale to
+For profiles with finite force measure as above, the moment comparison
+alone gives strict increase of the second moment, independently of
+Proposition~\ref{lengthresp}. To see this, scale to
 the unit interval with Dirichlet Laplacian $H=-\partial_x^2$ and
 centered coordinate $X$. The two-time correlation at lag $s$ is
 \[
@@ -1338,9 +1414,21 @@ For $k\le3$ we prove this in Sections~\ref{otherzeros} and \ref{higher}. The cas
 $k\ge4$ is in Section~\ref{many}. Both parts are computer assisted. We first deduce the theorem.
 
 \subsection{Equal shares}
-Write $c_D(h)=C_D(\sqrt h)$ and
-$c_D(h)=Q_D h+K_k(D)h^2+M(D)h^3+P(D)h^4+O(h^5)$.
-By Proposition~\ref{onezero}, $c_D''$ is strictly concave near $(D_k,0)$ as a function
+The local conclusion uses only four derivatives. This separates the minimization problem from the spectral computation.
+
+\begin{proposition}\label{localshares}
+Let $c_D(h)$ be jointly $C^4$ near $(D_*,0)$ and vanish for $h=0$.
+Denote its first four Taylor coefficients in $h$ by $Q_D$, $K(D)$, $M(D)$ and $P(D)$, starting at order one.
+Suppose
+\[
+ K(D_*)=0,\qquad K'(D_*)<0,\qquad M(D_*)>0,\qquad P(D_*)<0 .
+\]
+On the simplex $x_i\ge0$, $\sum_{i=1}^d x_i=1$, minimize $\sum_i c_D(a^2x_i)$.
+There is a fixed neighborhood of $D_*$ in which, for all sufficiently small $0<|a|$ and all $d\ge2$, the minimizers are precisely the permutations of equal positive shares on successively $d,d-1,\ldots,1$ sites. Only adjacent families tie, at the widths in Theorem~\ref{cubethm} with $D_k$ replaced by $D_*$ and $\beta_k=-M(D_*)/K'(D_*)$.
+\end{proposition}
+
+\noindent\emph{Proof.}
+Write $D_k=D_*$ and $K_k=K$ for the proof. Since $P(D_k)<0$, $c_D''$ is strictly concave near $(D_k,0)$ as a function
 of $h$. Hold two squared components at fixed sum $2s$ and write
 them as $s\pm\sqrt z$, $0\le z\le s^2$. Their combined cost has
 derivative in $z$ equal to
@@ -1357,9 +1445,10 @@ quadratic cost and divide by $a^4$. The resulting value is $G_D(x_m)$,
 where, with the removable value at zero,
 \[
  G_D(x)=\frac{c_D(a^2x)/x-a^2Q_D}{a^4}
- =K_k(D)x+a^2 M(D)x^2+a^4x^3 R(D,a^2x).
+ =K_k(D)x+a^2 M(D)x^2+O(a^4x^3).
 \]
-The remainder $R$ is analytic near $(D_k,0)$ by the locally convergent heat series of Section~\ref{narrow}, whose long-gap estimate also holds for complex lengths with $\Re D^{-2}>0$ near each positive length. Take a closed neighborhood of $D_k$ on which $M>0$ and
+Indeed $B_D(h)=\int_0^1 c_D'(th)\,dt$ is jointly $C^3$, $G_D'(x)=B_D'(a^2x)$ and $B_D''(0)=2M(D)$.
+Take a closed neighborhood of $D_k$ on which $M>0$ and
 $K_k'<0$. For all sufficiently small nonzero $a$, on $0\le x\le1$
 we have $G_D''(x)>0$ and $\partial_D G_D'(x)<0$, where primes
 on $G_D$ denote $x$ derivatives. Moreover $G_D'$ is positive at
@@ -1376,7 +1465,7 @@ Writing $\beta=-M(D_k)/K_k'(D_k)>0$, the transition widths obey
  \qquad m=d,\ldots,2 .
 \]
 Indeed the secant slope has remainder $O(a^4x_{m-1}^2)$ by
-differentiation in $x$. Its width derivative stays bounded away
+the Taylor formula for $B_D'$. Its width derivative stays bounded away
 from zero, so the shift is $O(a^2x_{m-1})$ before expanding in
 width. In particular the first transition approaches $D_k$ from
 above at rate $2\beta a^2/d$ as $d\to\infty$ for fixed small $a$.
@@ -1385,13 +1474,15 @@ The interval on which $m$ shares win, for $2\le m<d$, has length
  D_{m,m-1}(a)-D_{m+1,m}(a)
  =\frac{2\beta a^2}{m^2-1}\big(1+O(a^2/m)\big).
 \]
-Indeed the secant slope extends analytically to coincident endpoints
-by integrating $G_D'$ along the segment. Its zero is an analytic
+Indeed the secant slope extends with two continuous derivatives to coincident endpoints
+by integrating $G_D'$ along the segment. Its zero is a $C^2$
 function of the scaled endpoints $a^2x,a^2y$ since the slope equals
 the average of $K_k(D)+2a^2 M(D)x+O(a^4 x^2)$ along that segment.
 Both partial derivatives of the zero are $\beta+O(a^2/m)$ on the
 two adjacent pairs and between them. Integrating along the segment
-joining the pairs gives the stated error.
+joining the pairs gives the stated error.\qed
+
+For the cube take $c_D(h)=C_D(\sqrt h)$. The locally convergent heat series of Section~\ref{narrow} gives analyticity near $(D_k,0)$, since its long-gap estimate also holds for complex lengths with $\Re D^{-2}>0$ near each positive length. Proposition~\ref{onezero} supplies the four hypotheses of Proposition~\ref{localshares}.
 
 \subsection{No further transitions}
 Outside that neighborhood, on compact width ranges strict convexity
@@ -1607,6 +1698,7 @@ Taylor series back to the fixed interval gives the same coefficient
 equations as simple eigenvalue perturbation.
 
 \subsection{Large widths}
+Throughout this subsection assume $w\ge40$.
 Put $y=z/w$. For $y\le1$ we claim
 \[
  H_n/w^{3/2}\le-0.26+1.45y .
@@ -2228,19 +2320,75 @@ one quarter of the Fisher information of the density and one quarter of its mean
 is contained in \cite[Theorem 3]{BCFGcircle}. There the transport term becomes the cost of a current, which for small currents is the power dissipated in a network of resistors.
 \end{remark}
 
-\subsection{The two static terms}
+\subsection{The static terms through order \texorpdfstring{$q^{1/6}$}{q to the power 1/6}}
 Let $p_s$ have outer normal $n_s$ and $H_s=n_s\cdot p_s$.
-For each fixed $s$, the confined Stark expansion of Cornean et al.\
-\cite[Theorem 1.2]{Starkcircle} gives
-\[
+We need a uniform refinement of the confined Stark estimate
+\cite[Theorem 1.2]{Starkcircle}, with the coefficient of a term whose existence for one fixed direction is
+contained in \cite[Theorem~1.1]{Fahs}. Write $k=\kappa(p_s)$,
+use tangent coordinate $y$ at $p_s$ and measure depth by
+$d=H_s-n_s\cdot x$. The least depth $f(y)$ in the closed slice
+satisfies $f(y)\ge c y^2$ and $f(y)=ky^2/2+O(|y|^3)$ near zero,
+uniformly by compactness and positive curvature. We show that
+\begin{equation}\label{normalbound}
  \lambda_1(-\Delta+V_s)+qH_s
- =\alpha q^{2/3}+\sqrt{q\kappa(p_s)/2}+O_s(q^{1/3}).
+ \ge\alpha q^{2/3}+\sqrt{qk/2}
+       +\frac{\alpha k^{3/2}}{3\sqrt2}q^{1/6}-C .
+\end{equation}
+
+Use two smooth cutoffs in $y$ with squares summing to one.
+The outer one vanishes near zero, so the potential $qd$ alone
+gives a bound $cq$ there. The inner one is supported in a fixed
+small chart. Expanding the squares costs $O(1)$ per unit mass.
+Extend the inner test by zero to $z=d-f(y)>0$. In these coordinates
+the energy is
+\[
+ \iint \left(|u_z|^2+qz|u|^2+qf|u|^2+|u_y-f'u_z|^2\right)\,dz\,dy .
 \]
-The first term alone is a lower bound by extension to the supporting
-half-plane and separation of the normal Airy operator. Fatou's
-lemma after subtracting this term and dividing by $\sqrt q$
-therefore suffices for the lower limit, without uniformity of the
-published remainder.
+Use real tests and write $u=A(y)\chi(z)+v(y,z)$, where $\chi$ is
+the normalized Dirichlet ground state of $-\partial_z^2+qz$ on
+the half-line and $v$ is orthogonal to $\chi$ in each slice.
+The first two terms give at least
+$\alpha q^{2/3}\|u\|^2+c_0 q^{2/3}\|v\|^2$ by scaling the first gap.
+Also $\|\chi'\|^2=\alpha q^{2/3}/3$ by stationarity under dilation
+and $\|\chi''\|=O(q^{2/3})$ by scaling and Airy decay.
+
+The last square on $A\chi$ integrates to
+$\int(|A'|^2+\alpha q^{2/3}(f')^2 A^2/3)\,dy$.
+Its cross term with $v$, after integration by parts, is
+\[
+ 2\iint v\big[(2f'A'+f''A)\chi'-(f')^2A\chi''\big]\,dz\,dy .
+\]
+There is no term involving $A''$ by slice orthogonality and no
+boundary term since $v(y,0)=0$. These calculations hold first
+for smooth tests and then by form density. Cauchy--Schwarz absorbs
+the cross term into half the gap at cost at most
+\[
+ C\int\big[(f')^2|A'|^2+A^2+q^{2/3}(f')^4 A^2\big]\,dy .
+\]
+Discard the remaining nonnegative square on $v$. Its unused gap
+dominates any fixed multiple of $\sqrt q\,\|v\|^2$ for large $q$.
+Thus after removing the Airy energy it suffices, up to bounded
+errors, to bound the scalar form with derivative coefficient $a$
+and potential $qF$, where
+\[
+ a=1-C(f')^2,\qquad
+ F=f+q^{-1/3}\big(\alpha(f')^2/3-C(f')^4\big).
+\]
+Here $C$ depends only on the Airy estimates and a fixed bound for
+$f''$. Shrink the chart once so that $a\ge1/2$.
+For all large $q$, $F/y^2$ is smooth and uniformly positive there.
+
+Put $h=y\sqrt{F/(ay^2)}$, $\beta=(ah)'(0)$,
+$b=((ah)'-\beta)/(2ah)$ and $W=\sqrt q\,h+b$.
+The singularities at zero are removable and $b,b'$ are uniformly
+bounded. Completing the square gives
+\[
+ \int (a|A'|^2+q F A^2)\,dy
+ =\int \left(a|A'+WA|^2+
+      \big[\sqrt q\,\beta+(ab)'-ab^2\big] A^2\right)\,dy .
+\]
+Since $\beta=\sqrt{k/2+q^{-1/3}\alpha k^2/3}$, expansion proves
+\eqref{normalbound}.
 
 For the upper bound take a unit tangent $\tau_s$ and write
 $x=p_s+y\tau_s-(z+f_s(y))n_s$, where $z>0$ and
@@ -2264,14 +2412,47 @@ by the reciprocal Jacobian, and the transport velocity remains
 bounded with spatially constant divergence $-k'/(4k)$.
 Thus the cross term in \eqref{transport} averages to zero over a period.
 The gradient energy in the chart is the integral of
-$|w_y-f'_s w_z|^2+|w_z|^2$. The extra squared term is
-$O(q^{-1/2}q^{2/3})$ and the mixed term is $O(q^{1/3})$ by
-Cauchy--Schwarz, since the normal and tangential lengths are
-$q^{-1/3}$ and $q^{-1/4}$. The cubic potential error is $O(q^{1/4})$.
-The two product energies thus give the matching upper limit.
+$|w_y-f'_s w_z|^2+|w_z|^2$. The mixed term vanishes since the normal factor
+times its derivative integrates to zero. Take the tangential cutoff even.
+The cubic terms of $f_s$ and $(f_s')^2$ then integrate to zero.
+The tangential second moment is $(2qk)^{-1/2}$ up to exponentially
+small errors and the fourth is $O(q^{-1})$. Thus the potential
+beyond its quadratic part costs $O(1)$ and the extra squared
+gradient term contributes
+\[
+ \frac{\alpha q^{2/3}}3\left(\frac{k^2}{\sqrt{2qk}}+O(q^{-1})\right).
+\]
+This matches the lower bound with error $O(1)$, uniformly in the phase,
+including the bounded transport cost.
 Finally $d\theta=\kappa\,d\ell$ for the normal angle, and
 $\int_0^{2\pi}H\,d\theta=|\partial U|$ by integrating
 $H+H''=1/\kappa$ in this angle. This proves \eqref{circlelaw}.\qed
+
+\subsection{Frequency at fixed acceleration}\label{frequency}
+The left side of \eqref{transport} holds for every periodic acceleration, not only for circular motion. It is the limit of slow motion
+in the following consequence of a theorem of Liu, Lou, Peng and Zhou.
+\begin{proposition}\label{freqprop}
+Let $U\subset\R^d$ be a bounded domain with smooth boundary, and let $G:\R\to\R^d$ be a nonzero $C^1$ function of period $2\pi$ and mean zero.
+For $\nu>0$ let $b_\nu$ be a periodic path with $b_\nu''(s)=G(\nu s)$, let $\mu(\nu)$ be the decay rate of the heat flow in $U+b_\nu(s)$, and put
+$\Lambda(\nu)=\mu(\nu)-\frac14\langle|b_\nu'|^2\rangle$. Then $\Lambda$ is strictly increasing, and
+\[
+ \lim_{\nu\to0}\Lambda(\nu)=\frac1{2\pi}\int_0^{2\pi}\lambda_1\bigl(-\Delta-\tfrac12G(\theta)\cdot x\bigr)\,d\theta,\qquad
+ \lim_{\nu\to\infty}\Lambda(\nu)=\lambda_1(U).
+\]
+\end{proposition}
+\begin{proof}
+By \eqref{cost}, $\Lambda(\nu)$ is the periodic principal eigenvalue of $\partial_s-\Delta-\frac12G(\nu s)\cdot x$ in $U$ with
+Dirichlet conditions. With $\nu s=2\pi\theta$ the operator becomes
+$\tau\partial_\theta-\Delta+V$, where $\tau=\nu/(2\pi)$ and $V(x,\theta)=-\frac12G(2\pi\theta)\cdot x$ has period one in $\theta$.
+By \cite[Theorem~1.1]{LLPZ} its principal eigenvalue is nondecreasing in $\tau$, and strictly increasing unless
+$V$ is the sum of a function of $x$ and a function of $\theta$. That would make $G$ constant, hence zero.
+The limits are \cite[Theorem~1.3]{LLPZ}, since $V$ has time average zero.
+\end{proof}
+Thus $\Lambda(\nu)$ lies strictly between the two limits at every frequency and every strength of the acceleration. For circular
+motion this means that $\Lambda$ increases with $\nu$ when $q$ is fixed. The proposition does not decide whether every motion costs less in a longer
+interval. Dilating $U$ by the factor $D$ turns $\Lambda$ into
+$D^{-2}\Lambda$ at frequency $D^2\nu$ and acceleration $D^3G$. Raising the frequency increases $\Lambda$, but replacing $G$ by $cG$ with $c>1$ does not increase it. Indeed $\Lambda$ is concave in $c$, by H\"older's inequality for
+the exponential weight in \eqref{cost}, and at most its value $\lambda_1(U)$ at $c=0$.
 
 \subsection{Disks, including fast rotation}\label{disks}
 For the disk of radius $R$ put
@@ -2414,6 +2595,12 @@ T. G. Pedersen, N. Raymond and E. Stockmeyer,
 \href{https://arxiv.org/pdf/2012.09145}{On the two-dimensional quantum
 confined Stark effect in strong electric fields},
 arXiv:2012.09145, Theorem~1.2.
+\bibitem{Fahs} R. Fahs,
+\href{https://hal.science/hal-03875344v2}{On the semi-classical analysis of Schr\"odinger operators
+with linear electric potentials on a bounded domain}, Asymptotic Analysis \textbf{135} (2023), 81--113.
+\bibitem{LLPZ} S. Liu, Y. Lou, R. Peng and M. Zhou,
+\href{https://arxiv.org/abs/1903.11757}{Monotonicity of the principal eigenvalue for a linear time-periodic
+parabolic operator}, Proc. Amer. Math. Soc. \textbf{147} (2019), 5291--5302.
 \bibitem{Allwidth} J. Allwright,
 \href{https://arxiv.org/pdf/2210.11516#page=5}{Reaction-diffusion problems
 on time-periodic domains},

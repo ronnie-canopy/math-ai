@@ -1,4 +1,4 @@
-"""Certified ranges for Theorem 4 via Proposition 9 of polya-low-eigenvalues.tex, in ball arithmetic. Needs python-flint, numpy and scipy.
+"""Certified ranges for Section 6 via the heat trace criterion of polya-low-eigenvalues.tex, in ball arithmetic. Needs python-flint, numpy and scipy.
 
 For each dimension this proves (4 pi t)^{d/2} Z_B(t) < psi_d(t P_k) for a suitable t and every integer k in the range.
 Floating point only suggests t and approximate zeros. Every inequality that is used is decided by arb.
@@ -6,7 +6,8 @@ Floating point only suggests t and approximate zeros. Every inequality that is u
 Bessel zeros. For order nu >= 1 the function J_nu has no zero in (0,nu] and consecutive zeros are more than pi apart.
 Certified signs on a grid from nu with steps below pi therefore count the zeros exactly, one per change of sign.
 Tail. Kac's inequality gives sum over levels above L of exp(-t x) <= exp(-(t-s)L) (4 pi s)^{-d/2} for 0 < s < t.
-Blocks. phi_d is nonincreasing, so k1 phi_d(t P_{k2}) > Z_B(t) excludes a violation at every k with k1 <= k <= k2.
+The default checks just the upper endpoint in each dimension. Section 7 transfers this to all smaller indices.
+Optional --scan reproduces the earlier block search. In that search phi_d is nonincreasing, so k1 phi_d(t P_{k2}) > Z_B(t) excludes a violation at every k with k1 <= k <= k2.
 """
 import math
 import sys
@@ -157,9 +158,40 @@ GOALS = {4: 20, 5: 60, 6: 220, 7: 900, 8: 4200, 9: 21000, 10: 110000, 15: 10**9,
          30: 18*10**22, 50: 17*10**44, 100: 57*10**106}
 EXPECTED = {4: 14, 5: 50, 6: 196, 7: 847, 8: 3969, 9: 20017, 10: 107836}
 
+
+# Proposals from --scan. Each binary floating-point value is verified as supplied.
+TIMES = {
+    4: 0.038133624341603375,
+    5: 0.029570989327434006,
+    6: 0.024401968902127102,
+    7: 0.02066542434925439,
+    8: 0.01801027868852041,
+    9: 0.015837512045476735,
+    10: 0.014073471114115978,
+    15: 0.009141575460259385,
+    20: 0.006604512753219212,
+    30: 0.004265402236327056,
+    50: 0.00245039249214166,
+    100: 0.0011749660821227053,
+}
+
+
+def endpoint(d, pool):
+    k, t = EXPECTED.get(d, GOALS[d]), TIMES[d]
+    top = (d/2 + 45 + 3*math.sqrt(d))/t
+    (bound,), nz = trace_bounds(d, [t], top, pool)
+    weyl = 4*arb.pi() * ((1+half(d)).gamma()*k)**arb(fmpq(2,d))
+    rhs = psi(arb(t)*weyl, d)
+    assert rhs > arb(bound), (d, k, rhs, bound)
+    print(f"d={d} K={k}: {nz} zeros, relative margin {float(rhs/arb(bound)-1):.2g}", flush=True)
+
+
 if __name__ == '__main__':
-    dims = [int(x) for x in sys.argv[1:]] or list(GOALS)
+    dims = [int(x) for x in sys.argv[1:] if x != "--scan"] or list(GOALS)
     with ProcessPoolExecutor(5) as pool:
-        got = {d: certify(d, GOALS[d], pool) for d in dims}
-    assert all(got[d] == EXPECTED.get(d, GOALS[d]) for d in dims)
+        for d in dims:
+            if "--scan" in sys.argv:
+                assert certify(d, GOALS[d], pool) == EXPECTED.get(d, GOALS[d])
+            else:
+                endpoint(d, pool)
     print('ALL PASS')

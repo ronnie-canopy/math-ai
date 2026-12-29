@@ -1,6 +1,6 @@
 """Arb certificate for H_3 > H_2 on the intermediate interval."""
 
-from flint import arb, ctx
+from flint import arb, arb_series, ctx
 from scipy.optimize import brentq
 from scipy.special import jv
 
@@ -36,27 +36,31 @@ def spectrum(d, stop):
 
 def run():
     ctx.prec = 320
-    disc = spectrum(2, 110)
-    assert all(v < -arb("16.5") for _, v in disc)
-    space = spectrum(3, 135)
-    ctx.prec = 90
-    const = arb.pi().sqrt() * arb(3) / 4 * (arb(48) / 9) ** arb("1.5")
-
-    def gap(t):
-        a = 12 * t * sum(m * (v * t).exp() for m, v in disc)
-        b = const * t * t.sqrt() * sum(m * (v * t).exp() for m, v in space)
-        return b - a - 2 * (-arb(3) * 110**2 * t / 2).exp()
-
-    t = arb(1) / 1000
-    end = arb(3) / 20
-    steps = 0
-    while t < end:
-        g = gap(t)
-        assert g > arb(".00032"), (steps, t, g)
-        t *= arb(126) / 125
-        steps += 1
-    assert gap(end) > arb(".00032")
-    print(steps, "steps PASS")
+    disc = spectrum(2, 20)
+    space = spectrum(3, 24)
+    assert (len(disc), len(space)) == (49, 67)
+    ctx.prec = 130
+    ctx.cap = 17
+    const = arb.pi().sqrt() * 3 / 4 * (arb(48) / 9) ** arb("1.5")
+    h, radius = arb(".66"), arb("1.3")
+    left, right = arb(".0214"), arb(".078")
+    assert left * (-h).exp() < arb(1) / 90
+    assert left * h.exp() > right * (-h).exp()
+    assert right * h.exp() > arb(3) / 20
+    q = h / radius
+    assert 1 / radius.cos() + 1 / radius.cos() ** arb("1.5") < 11
+    assert 11 * q ** 17 / (1 - q) < arb(".00023")
+    assert 4 * arb(-10).exp() < arb(".00019")
+    for center, bound in [(left, ".0019"), (right, ".013")]:
+        t = center * arb_series([0, 1]).exp()
+        a = 12 * t * sum(m * (t * v).exp() for m, v in disc)
+        b = const * t * t.sqrt() * sum(m * (t * v).exp() for m, v in space)
+        gap = b - a
+        assert gap.prec >= 17
+        margin = gap[0] - sum(abs(gap[j]) * h ** j for j in range(1, 17))
+        print("Taylor lower bound", center, margin)
+        assert margin > arb(bound)
+    print("Both intervals PASS")
 
 
 if __name__ == "__main__":
