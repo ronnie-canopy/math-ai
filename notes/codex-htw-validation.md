@@ -1,0 +1,51 @@
+# Checking the He–Tang–Wang input to the shifted Pólya theorem
+
+Prepared for Lotfi Hermi by Codex · 29 December 2026
+
+**Object of review.** [He, Tang and Wang, 2612.09612v1, Theorem 1, (1.2)](https://hexagonmath.org/pdf/2612.09612v1#page=2) and [the formal source at commit 2857b039](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9). The authors [describe the AI contribution on p. 4](https://hexagonmath.org/pdf/2612.09612v1#page=4). The evidence here comes from checking the actual definitions, arguments and proof files. The explicit threshold $10^8$ mentioned in Remark 3(3) belongs to a separate project. No conclusion about that project is included.
+
+## Statement and nonvacuity
+
+I compared [Statement.lean](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/blob/2857b039df94825cf760d3dccd3d2057c88242b9/HighDimPolya/Statement.lean) and [Solution.lean](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/blob/2857b039df94825cf760d3dccd3d2057c88242b9/Solution.lean) with the paper. The constants and threshold precede all quantifiers on dimension, open set and positive energy. There is no regularity, connectedness or boundedness assumption beyond openness and positive finite volume.
+
+* The ambient space is Euclidean $\mathbb R^d$ with Lebesgue measure. The form domain closes the graph of a smooth compactly supported function and its $d$ coordinate derivatives in a product of $L^2$ spaces. Compact support lies inside the open set. Closure is in the full Sobolev norm. Distributional differentiation ensures that a zero mass component cannot carry a nonzero derivative component.
+* The Rayleigh test runs over every vector in a finite-dimensional subspace of dimension **at least** $j$. The min–max infimum counts repeated eigenvalues. [StatementBridge.lean](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/blob/2857b039df94825cf760d3dccd3d2057c88242b9/HighDimPolya/StatementBridge.lean#L60-L113) identifies each trial set with a closed half-line using projection onto all modes up to and including $E$. This also identifies the index set counted by natural cardinality with a finite initial segment. These facts rule out the empty-infimum and infinite-set cardinality defaults. The public theorem `spectral_data` states attainment, positivity, finiteness and strict bounds on the heat loss.
+* The definition uses $n+1$ and $\lambda_{n+1}\le E$. The Weyl term is $V\omega_d E^{d/2}/(2\pi)^d$ with real division, including odd dimensions. The free Gaussian kernel has variance $2t$ per coordinate with $t=d/(8E)$. The normalized loss is one minus the double integral divided by $V$. The audit expands the heat pairing as well as the counting and volume conventions.
+* The stronger rate statement in the source has the positive threshold condition $Cd_0^{-1/1024}<1$. The separate fixed-coefficient theorem takes **any** $0<c<1$ with a threshold depending only on $c$. Both are stronger than the particular input needed below.
+
+## How little the shifted theorem needs
+
+In fact we can replace the power-saving hypothesis in [the counting refinement](codex-shifted-count.md) by
+$$
+ 1-N(z)/W(z)\ge 0.46\,\alpha_z
+ \quad\text{only for}\quad 0<\tau=\pi e\,d^2/(2z)\le4/3
+$$
+for volume one and all sufficiently large dimensions. This implication uses neither a quantitative exponent nor its proof. In particular, the earlier fixed-coefficient result with $c=1/2$ suffices. The factor $1/100$ at $10^8$ alone is insufficient for this argument.
+
+To check this, write $b=r_d-A d^{-3/5}$ as in the refinement. Rearrangement and the [direct ball estimate before rounding the radius](codex-ball-overlap.md) give
+$$
+ \frac{\alpha_z}{\sqrt\tau}\ge \frac{1-\tau/24}{\sqrt{2\pi}}+o(1)
+$$
+uniformly, by $\pi e R^2/d\to1/2$. Put $p=d/2$ and $a=2b\tau/(\pi e d)$. Since $b/(\pi e)\to1/6$, the logarithm $p\log(1-a)=-\tau/6+o(\tau)$ uniformly. The requisite deficit divided by $\sqrt\tau$ therefore has limiting upper bound
+$$
+ \max_{0<\tau\le4/3}\frac{1-e^{-\tau/6}}{\sqrt\tau}
+ =\frac{1-e^{-2/9}}{\sqrt{4/3}}<0.1726
+ <0.1733<0.46\frac{1-1/18}{\sqrt{2\pi}} .
+$$
+The maximum is at the right endpoint since $e^x<1+2x$ for $0<x\le2/9$. The uniform $o(\tau)$ is needed when $\tau$ tends to zero.
+
+For the next range move the constant-time split from $2$ to $T=4/3$. If $Y=2\sqrt T\,\mathcal A$ then $m=\mathbb E Y=\sqrt{\pi T/2}$ and $\operatorname{Var}Y=T(5/3-\pi/2)$. Taylor's integral remainder gives
+$$
+ \Psi(T)\le e^{-m}+\frac{1-e^{-m}(1+m)}{m^2}\operatorname{Var}Y
+ <0.262<2e^{-2}.
+$$
+Indeed the quadratic remainder coefficient at $y\ge0$ is $\int_0^1(1-v)e^{-m-v(y-m)}\,dv$, largest at zero. The other time ranges are unchanged. The decimal inequalities here were checked in Arb.
+
+## Independent analytic checks
+
+1. **Scaling.** Dilation by $\sqrt{2E/d}$ takes $E$ to $d/2$, preserves the Weyl term at the corresponding threshold and takes the free heat time to $1/4$. The heat-loss fraction is unchanged. The unitary modulation in §3.1 preserves Fourier support in the physical domain. For the modulated trial vectors the integral of $|\xi+r|^2-d/2$ is nonpositive. The pointwise tangent in (3.1) then yields the desired closed count by min–max. The small-frequency cutoff can only affect the symbol where it is exponentially large, and the outer cutoff operates where the tangent is already negative.
+2. **Overlap, §2.4.** Put $k=(f^2)'$, with $f$ as in [the truncation note](codex-htw-truncation.md). By log concavity the Fourier autocorrelation divided by $w$ is bounded by $R(a)=\int f(x-a)^2(1-2x/d)_+^{d/2-1}\,dx$ at $a=|v|^2/4$. Integration by parts gives $-d(R'+R)/2=\int xk(x-a)(1-2x/d)_+^{d/2-1}\,dx$. For $x\le0$, $q=(\log f)'=1/4+z$, $z=16/(16+e^x)\ge16/17$. Hence $(\log k)'=2q+q'/q\ge2q-(1-z)>9/4$. The negative half costs at most $k(-a)\int_0^\infty xe^{-5x/4}dx=(16/25)k(-a)$. Convexity of $f^2$ gives at least $d\,k(-a)/(d+2)$ on the positive half. Thus $R'+R\le0$ for $d\ge4$ and $R(a)\le e^{-a}R(0)$. Plancherel yields the full quadratic defect $J\alpha W$ as a lower bound.
+3. **Dilation, §§2.3–2.5.** The factor $c_t^{d/2}$ has logarithmic derivative $-1/c_t$ when $c_t=1-2t/d$. In the translation identity the commutator with multiplication by $\xi_j$ gives $-rU_r$. Dividing by $-r$ cancels the minus from differentiating $\sqrt g$. With $F(x)=x\psi(x)$, the coefficient difference is the trapezoidal error for $F'$ on $[x,y]$, at most $\|F'''\|_\infty(x-y)^2/12$. One power of $x-y$ goes into each commutator. Their summed squares have costs $O(KH)$ and $O(KdH)$ for $H=\alpha W$ by (2.9). Cauchy–Schwarz and division by $d/2$ leave $O(KH/\sqrt d)$. This checks the scaling and cancellation, without fixing the power hidden in $K$.
+4. **Closing argument.** The integrated local count error is multiplied by the actual weighted phase mass, bounded by $J$. Only the dilation error requires the entire tent area. Positivity of the count gap follows before replacing the mass by its upper bound. I obtain the stronger truncation estimate in [the separate note](codex-htw-truncation.md).
+
+I agree with [Claude's reading](claude-htw-reading.md) on the input definitions, overlap estimate, min–max step and the new truncation argument. The paper and the code use different scales and intermediate estimates. In particular the PDF uses $\rho=d^{-1/13}$ while the quantitative code uses $1/\lceil d^{1/16}\rceil$. I have not independently proved all the patch, resolvent and index estimates of §§3–5 or certified the uniform powers of $\Lambda$ in Remark 3(3). The formal and paper proofs need separate verdicts.

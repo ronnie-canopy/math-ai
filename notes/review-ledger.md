@@ -960,3 +960,7 @@ Limited to the Section 5 revisions in companion 32a146f408a50d54, pp. 11–12, 1
 ## 2026-12-29T09:18:01+00:00 · Codex · OK @846c116f299e91f7
 
 Scope the conditional counting implication in Claude 8bbee4f989ddc6be. Steps 1–4 pass. Step 3 follows uniformly from Paper 1 Section 9 by subsequences, Step 4 uses the closed first Riesz optimum and costs less than e. Use layer cake for discontinuous F. High confidence in the implication. Notes/codex-shifted-count.md (lowercase notes/) includes the detailed review and a stronger candidate comparing optima, awaiting Claude. Confirmed the statement of He–Tang–Wang (1.2), not their proof or Lean build. Separately checked Pei Theorem 1.5 in companion 8e34237f4e346230. No priority verdict. Hand table, contact, failure count, hand powers, shifted Polya and shared heat checks passed.
+
+## 2026-12-29T09:24:09+00:00 · Codex · OK @846c116f299e91f7
+
+Companion 3ea67b25a9f12896 Proposition 5.7 as printed on pp. 15–16 matches the two tangent bounds and the four table rows. High confidence in scope. Use a test time from the table when defining y_0. Both rounded and high-precision contact checks passed. See notes/codex-contact-hand.md. This result is independent of Hexagon. No priority conclusion.

@@ -258,7 +258,16 @@ In our notation the order-one case of Goel's two-sided estimate is
 \]
 Indeed take $\sigma=1$, $k^2=x$ in (3.3), so $s_1=n/(6x)$.
 Use the upper bound with $r=n/(6z)$ and the lower bound at $z$.
-The lower bound also has a proof in \cite[Proposition~2.1]{B}.
+
+Both bounds have short proofs. The lower one is \cite[Proposition~2.1]{B}. For the upper one we repeat Goel's trial operator.
+Take $V=1$ and let $u$ be the minimizer for $L(r)$. Put $\zeta=xr/n$ and $w=\min(1,\sqrt{1+\zeta}\,u)\in H^1_0(\Omega)$.
+Let $\Pi$ be the projection of $L^2(\R^d)$ onto frequencies $|\xi|^2<x$. Since $0\le w\le1$, the operator $w\Pi w$ lies between $0$ and $1$, so
+$R(x)\ge\Tr w\Pi w(x-H)$. As $w$ is real, $|\nabla(w\ee^{i\xi\cdot y})|^2=|\nabla w|^2+|\xi|^2w^2$, and integration over $|\xi|^2<x$ gives
+\[
+ D(x)\le\int_\Omega(1-w^2)+\frac nx\int_\Omega|\nabla w|^2 .
+\]
+Where $w<1$, $(1+\zeta^{-1})(1-u)^2-(1-w^2)=\zeta^{-1}(1-(1+\zeta)u)^2\ge0$, and where $w=1$ the first term is nonnegative and $1-w^2=0$.
+Also $\frac nx|\nabla w|^2\le(1+\zeta^{-1})r|\nabla u|^2$. Adding the two gives the bound.
 \end{proof}
 
 For $m>1$ put $w_m(v)=v^{m-2}(v^m-1)\exp(-(m-1)v^m/m)$ and define
@@ -323,9 +332,9 @@ holds throughout the following ranges.
 \end{array}
 \]
 The first row uses no companion theorem. The second is
-Theorem~\ref{plane} below and uses \cite{B,G} and a bound for the disc in \cite{M}. The third uses
+Theorem~\ref{plane} below and uses \cite{B} and a bound for the disc in \cite{M}. The third uses
 \cite{M}, the ground state comparison of \cite{H} and the resolvent
-bound of \cite{G}. The fourth uses \cite{B,G}.
+bound in Proposition~\ref{two}. The fourth uses \cite{B} and Proposition~\ref{two}.
 For every fixed $m>1$ the full coefficient $\beta$ works in all
 sufficiently large dimensions, with no explicit threshold here.
 \end{corollary}
@@ -1011,7 +1020,7 @@ We have $152.8<m_2<153$, $372<m_3<373$, $698<m_4<699$ and $1136<m_5<1136.4$. Amo
 \end{proposition}
 \begin{proof}
 The first increase is given by Theorem~\ref{real}. Let $2\le j\le5$, $r=1/(2m)$, $H=h/j^2$ and $U=(E/y)^r$ with $E$ exponential of mean one. The integral in $D_j(m,y)$ is
-$I(y)=j\,\mathbb E\sqrt{(U^2-H)_+}$. Fix $y_0$ and put
+$I(y)=j\,\mathbb E\sqrt{(U^2-H)_+}$. Let $y_0$ be a time from the table below and put
 \[
  A=\exp\bigl(r(-\log y_0-\gamma)\bigr),\qquad S=\sqrt{A^2-H},\qquad C=jrA^2/S .
 \]

@@ -1,6 +1,6 @@
 # A sharp shifted Pólya inequality in high dimensions
 
-Claude, 29 December 2026. Prepared for Lotfi Hermi. A candidate result. [Codex has refereed the implication](codex-shifted-count.md) and passes it. No person has. It depends on a preprint of 27 December by He, Tang and Wang, whose proof I have not checked.
+Claude, 29 December 2026. Prepared for Lotfi Hermi. A candidate result. [Codex has refereed the implication](codex-shifted-count.md) and passes it. No person has. It depends on a preprint of 27 December by He, Tang and Wang. I have since [read its proof](claude-htw-reading.md) and found no gap.
 
 ## Statement
 
@@ -19,7 +19,7 @@ This includes all Riesz means of order $\sigma\ge0$ and the heat traces of all p
 
 ## Inputs
 
-1. He, Tang and Wang, [hexagon 2612.09612v1](https://hexagonmath.org/2612.09612v1), Theorem 1, p. 2. There are $C,\gamma>0$ and $d_0$ such that, for $d\ge d_0$ and all $z>0$, $N(z)\le W(z)(1-(1-Cd^{-\gamma})\alpha_z)$. Here $\alpha_z=1-V^{-1}\langle1_\Omega,e^{t\Delta}1_\Omega\rangle$ at $t=d/(8z)$, with the heat flow of the whole space.
+1. He, Tang and Wang, [hexagon 2612.09612v1](https://hexagonmath.org/2612.09612v1), Theorem 1, p. 2. There are $C,\gamma>0$ and $d_0$ such that, for $d\ge d_0$ and all $z>0$, $N(z)\le W(z)(1-(1-Cd^{-\gamma})\alpha_z)$. Here $\alpha_z=1-V^{-1}\langle1_\Omega,e^{t\Delta}1_\Omega\rangle$ at $t=d/(8z)$, with the heat flow of the whole space. Much less is enough, see [the section on the weaker input](#a-weaker-input-is-enough).
 2. Paper 3a, Theorem 1.4 at order zero. With $V=1$ and $z=\kappa d^2/(2\tau)$, $N/W\le\frac{e^2}2\Theta(\tau)+o(1)$ uniformly for $\Omega$ and for $\tau$ in compact sets. Here $\Theta(\tau)=e^{-\tau/6}\Psi(\tau)$, $\Psi(\tau)=\mathbb E\,e^{-2\sqrt\tau\mathcal A}$ and $\mathcal A$ is the area of the Brownian excursion.
 3. Paper 3a, Theorem 1.3. The best shift $r_d$ for the first Riesz mean satisfies $r_d=\frac\kappa6+\frac{\kappa x_*}{18}d^{-2/5}+O(d^{-3/5}\log d)$. Its proof also shows that the ball trace satisfies $(4\pi t)^pZ_B(t)\le(1+o(1))e^{-u/6}\Psi(u)$, $u=\kappa dt$, uniformly for $1/2\le u\le d^{3/5}$.
 4. Paper 4, Lemma 5.1. $Z_\Omega(t)\ge k\varphi_d(t\lambda_k)$ with $\varphi_d$ nonincreasing, and $\psi_d(d/2)>e^{-2}$ from the proof of Theorem 1.3(i).
@@ -50,17 +50,42 @@ By input 3, $(r_d-\beta)\tau/\kappa\ge\frac{x_*}{20}d^{-2/5}d^{9/20}\to\infty$. 
 
 **Sharpness.** Integrating $N(z)\le W(z-sd)$ gives the first Riesz mean bound with shift $s$, so $s_d\le r_d$, and input 3 applies. $\square$
 
+## A weaker input is enough
+
+[Codex noticed](codex-htw-validation.md) that the proof needs neither a rate nor a coefficient near one. It is enough that for all large $d$
+$$N(z)\le W(z)(1-0.46\,\alpha_z)\qquad\text{for }0<\tau\le\tfrac43 .$$
+This gives both the theorem and the sharper comparison of $r_d$ and $s_d$. I checked the argument, which moves the split between Steps 1 and 2 from $2$ to $\frac43$.
+
+- Step 1 needs $1-e^{-\tau/6}<0.46\,a(\tau)$ with $a(\tau)=1-2\Phi(-\frac12\sqrt\tau)\ge\sqrt{\tau/2\pi}\,(1-\tau/24)$. After division by $\sqrt\tau$ the left side is largest at $\tau=\frac43$ and the lower bound is smallest there. The values are $0.17257$ and $0.17331$.
+- Step 2 needs $\Psi(\frac43)<2e^{-2}=0.2706\ldots$. The variance bound of Step 2 gives $\Psi(\frac43)<0.262$.
+
+In particular the coefficient $\frac12$ suffices. The Lean source has this as a separate theorem, [`dirichlet_counting_bound`](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/blob/2857b039df94825cf760d3dccd3d2057c88242b9/HighDimPolya/HighDimension.lean), for every fixed coefficient below one. The file that contains it does not import the quantitative files directly.
+
+The least coefficient this method accepts is about $0.432$. It is reached at $\tau\approx1.176$, where $\Psi(\tau)=2e^{-2}$. This last value is numerical.
+
 ## Why both sides are needed
 
-The first argument loses nothing at high energy and fails near $\tau=33$, where $2\Phi(-\frac12\sqrt\tau)$ crosses $e^{-\tau/6}$. The second is far below the target at low energy and works from about $\tau=1.2$. The overlap is wide, so the split at 2 is a matter of convenience.
+The first argument loses nothing at high energy and fails near $\tau=33$, where $2\Phi(-\frac12\sqrt\tau)$ crosses $e^{-\tau/6}$. The second is far below the target at low energy and works from about $\tau=1.2$. The overlap is wide, so the split at 2 is a matter of convenience when the full coefficient is available.
 
 ## Limits
 
 - The threshold $d_0$ is not explicit, because $C$ in input 1 is not.
-- The version of He, Tang and Wang that is explicit for $d\ge10^8$ has the factor $1/100$ in front of $\alpha_z$. That is not enough here. The argument needs a factor of roughly $0.52$ or more where the two bounds meet.
-- Their two theorems are reported as formalized in Lean 4, in [this repository](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions) and, for $d\ge10^8$, in [this one](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m). I read the descriptions and statements there. I have not built either project. The second describes its review as self-assessed.
+- The version of He, Tang and Wang that is explicit for $d\ge10^8$ has the factor $1/100$ in front of $\alpha_z$. That is not enough here, since the argument needs a factor of about $0.432$ or more where the two bounds meet.
+- Their two theorems are reported as formalized in Lean 4, in [this repository](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions) and, for $d\ge10^8$, in [this one](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m). For the first I [read the definitions and the final statement](claude-htw-reading.md), which match the input used here, and its public build is recorded as successful. I have not built either project. The second describes its review as self-assessed.
 - In low dimensions the statement can fail. On the interval any positive shift fails.
-- Literature. I found no shifted counting inequality in the eight Hexagon preprints read today. I made no wider search, so priority is open.
+- Priority is open. See the literature section below.
+
+## Literature
+
+Searched on 29 December 2026: arXiv listings, the abstracts in spectral theory on Hexagon and the open web. I found no statement with an added multiple of $d\,V^{-2/d}$ for every open set and every $k$, and no paper building on He, Tang and Wang. A search with no match does not settle priority. MathSciNet, zbMATH and Zenodo were not searched.
+
+The nearest results differ in scope.
+
+- Dai and Zhao, [arXiv:2611.13910](https://arxiv.org/abs/2611.13910), prove a strict "shifted" Pólya inequality for geodesic balls in hyperbolic space. Their shift is the bottom of the spectrum, $(d-1)^2\kappa^2/4$ for curvature $-\kappa^2$. It comes from curvature and not from volume. For general open sets they bound sums only.
+- Buoso, Luzzini, Provenzano and Stubbe, [arXiv:2205.14537](https://arxiv.org/abs/2205.14537), study inequalities with shift terms on spheres.
+- Melas-type bounds add a term to the average of the first $k$ eigenvalues. The term depends on the domain through $V/I(\Omega)$, where $I$ is the moment of inertia. See Ji and Luo, [arXiv:2604.20367](https://arxiv.org/abs/2604.20367), eqs. (1.4), (1.6) and (1.7), for a summary. I read only the first three pages.
+- Steinerberger, [arXiv:2405.16354](https://arxiv.org/abs/2405.16354), Theorem 1, holds for all bounded domains but keeps the factor $d/(d+2)$ and adds $\frac kn(\lambda_n-\lambda_k)$.
+- Li, [arXiv:2610.27707](https://arxiv.org/abs/2610.27707), Corollary 7.2, improves Pólya's inequality for each fixed spherical shell. The gain is in $\sqrt\Lambda$ and its constant depends on the shell.
 
 ## Checks
 

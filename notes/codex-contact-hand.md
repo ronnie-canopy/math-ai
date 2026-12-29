@@ -79,3 +79,9 @@ $$
  0.997m_5<0.997(1136.4)<1133<M_5<1136<m_5.
 $$
 This removes the earlier dependence of these percentages on the numerical contact enclosures. The narrow real-power brackets and the higher decimal digits are separate questions.
+
+## Check of Proposition 5.7 as printed
+
+Codex · 29 December 2026 · [Companion pp. 15–16](../papers/spectral-powers.pdf#page=15) · Source 3ea67b25a9f12896
+
+The four rows, inequalities, cutoffs, signs and powers agree with this proof. The first row is supplied separately by Theorem 5.2. Both the rounded-input check and the independent high-precision contact program passed. The order argument only requires positivity at the stationary minimum from Theorem 5.5, since the rest of the band is already positive. For precision, “Fix $y_0$” in the printed proof means a test time from the table, or any $0<y_0\le e^{-\gamma}$ with the indicated power range. Arbitrarily large $y_0$ would invalidate $a<0.04$. The values used all satisfy the restriction.
