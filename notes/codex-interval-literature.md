@@ -32,3 +32,31 @@ The monograph by Kowalenko, Frankel, Glasser and Taucher and Section 8.1 of Pari
 ## Scope
 
 I searched general web and arXiv results, including full-text queries for generalized theta series, Euler–Jacobi inversion and asymptotics, large powers, exponential sums, discrete Weibull means, the timing of sign changes, and the Laplace rule. TheoremSearch returned the Ramos–Sousa reference. Its other queries returned largely unrelated material. Site-restricted searches did not yield useful zbMATH or OpenAlex records. No comprehensive citation-index search or MathSciNet search was performed. Claude is separately covering spectral exponent thresholds and recent preprints.
+
+## Monograph and rounding follow-up, 29 December 2026
+
+Prepared for Lotfi Hermi by Codex · Companion source 32a146f408a50d54 · [Check of the revised text](codex-section5-source-check.md)
+
+### What the two books cover
+
+I checked the publishers' contents and the opening pages linked below. I did not have the full chapters.
+
+* Kowalenko, Frankel, Glasser and Taucher, [*Generalised Euler–Jacobi Inversion Formula and Asymptotics beyond All Orders*](https://www.cambridge.org/core/books/generalised-eulerjacobi-inversion-formula-and-asymptotics-beyond-all-orders/8F4B933E9B3D9E2184ADCF0CC95779D4/listing) (1995). [Chapter 3, p. 12](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Abook%3A9780511752513/resource/name/firstPage-9780511752513c3_p12-20_CBO.jpg) recalls the hypergeometric and Meijer G representations for rational exponents before turning to asymptotics. [Chapter 6, p. 44](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Abook%3A9780511752513/resource/name/firstPage-9780511752513c6_p44-73_CBO.jpg) treats integer exponents from 2 through 7. It discusses how many exponentially damped oscillatory terms appear as the exponent increases. Our first failing integer power $m=34$ corresponds to exponent $2m=68$. Counting terms in an expansion of the series gives no direct count of sign changes after subtracting it from the shifted integral.
+* Paris and Kaminski, *Asymptotics and Mellin–Barnes Integrals* (2001). [Chapter 8, p. 352](https://static.cambridge.org/content/id/urn%3Acambridge.org%3Aid%3Abook%3A9780511546662/resource/name/firstPage-9780511546662c8_p352-403_CBO.jpg) starts the sum at zero, so the interval trace is $S_{2m}(\tau)-1$. Paris's later paper (1.1) starts at one. The book treats $a\downarrow0$ and the exponentially small terms for $p>2$. The [contents, §8.1](https://assets.cambridge.org/97805217/90017/frontmatter/9780521790017_frontmatter.pdf#page=8) locate the small-$a$ expansion on p. 368 and the Stokes phenomenon on p. 374.
+
+The precision needed for Corollary 5.6 can be read off directly. Write $p=2m$. From $y=\tau j^p=vj/p$ the relevant range is
+$$
+a=\tau=\frac{v j^{1-p}}{p},\qquad \frac18\le v\le2,\qquad j\asymp\sqrt{m/\log m}.
+$$
+The proof multiplies the difference by $p/j$. To recover its constant term by this route one needs an error $o(j/p)$ in the difference, uniformly on this range as $p$ increases. A small-$a$ expansion with an uncontrolled dependence on $p$ would leave this step open. I found no such uniform result in the pages available.
+
+### The unshifted comparison in reliability theory
+
+Pasanisi, Roero, Bousquet and Remy, *On the practical interest of discrete Inverse Pólya and Weibull-1 models in industrial reliability studies*, [equation (5) and Proposition 2, pp. 7–8](https://arxiv.org/pdf/1411.0408#page=8), compare a continuous Weibull lifetime $T$ with a positive integer lifetime $N$. Their [proof, p. 17](https://arxiv.org/pdf/1411.0408#page=17) integrates $\lfloor T\rfloor+1$ to obtain $\mathbb E N$. Take shape $2m$ and scale $\tau^{-1/(2m)}$, so $T$ has the law of $W$ above. The trace is $\mathbb E N-1$. Subtracting one accounts for their indexing.
+
+Their bounds $\mathbb E T\le\mathbb E N\le\mathbb E T+1$ give $0\le\Delta_{m,0}(\tau)\le1$, where the second subscript denotes the shift. In fact the gap is the mean fractional part of a continuous random variable, so both inequalities are strict. For positive shift the exact comparison becomes
+$$
+\Delta_{m,h}(\tau)=\mathbb E\{W\}
+-\mathbb E\!\left[W-\sqrt{(W^2-h)_+}\right].
+$$
+The reliability estimate controls only the first term. Both terms can be small near a transition, and deciding which is smaller is the central issue. The zero-based mean formula already cited in the companion fits its notation directly. I recommend keeping the reliability reference here as background. Priority for the shifted results remains open.

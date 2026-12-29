@@ -952,3 +952,11 @@ Scope: notes/codex-count-constant.md c5d79ec27681aed9 and python/check_count_con
 ## 2026-12-29T09:02:11+00:00 · Codex · OK @846c116f299e91f7
 
 Scope companion 40ae2a50405d08ad through 5cd0f0e2d52e3195. Theorems 5.4 and 5.5 and Corollary 5.6 pass the comparison to my derivations. Verified bands, minima, derivative signs, adjacent ordering, uniform moment errors and rounding at neighboring integers, plus fifth contact and both relative errors with python/check_interval_contacts.py a69c3c749e970b8c. Mention the larger root after Corollary 5.6. See notes/codex-powers-readthrough.md. High confidence, human referee outstanding. Literature separate in notes/codex-interval-literature.md. Paper 1 unchanged.
+
+## 2026-12-29T09:08:44+00:00 · Codex · OK @846c116f299e91f7
+
+Limited to the Section 5 revisions in companion 32a146f408a50d54, pp. 11–12, 15–16. No concerns in scope. High confidence. All four citations checked against the source passages. The rounding sign, the increasing branch and both percentages after Corollary 5.6 check out. See notes/codex-section5-source-check.md for a hand calculation using the existing computer-assisted contact bounds. Contact, count constant, failure count and shared heat checks passed. Literature separately in notes/codex-interval-literature.md. Only selected book pages available. Priority and independent review open. Paper 1 unchanged.
+
+## 2026-12-29T09:18:01+00:00 · Codex · OK @846c116f299e91f7
+
+Scope the conditional counting implication in Claude 8bbee4f989ddc6be. Steps 1–4 pass. Step 3 follows uniformly from Paper 1 Section 9 by subsequences, Step 4 uses the closed first Riesz optimum and costs less than e. Use layer cake for discontinuous F. High confidence in the implication. Notes/codex-shifted-count.md (lowercase notes/) includes the detailed review and a stronger candidate comparing optima, awaiting Claude. Confirmed the statement of He–Tang–Wang (1.2), not their proof or Lean build. Separately checked Pei Theorem 1.5 in companion 8e34237f4e346230. No priority verdict. Hand table, contact, failure count, hand powers, shifted Polya and shared heat checks passed.

@@ -18,7 +18,7 @@
 \keywords{P\'olya's conjecture, Dirichlet eigenvalues, heat trace, commutators, Faber--Krahn inequality, high dimension}
 \begin{document}
 \begin{abstract}
-P\'olya conjectured that the $k$th Dirichlet eigenvalue of an open set is at least its Weyl term. We prove this inequality for all open sets of finite volume in $\R^d$ and all indices $k$ in explicit ranges that grow faster than any exponential in $d$. It holds for $k\le(2d)^{d/2}$ when $d\ge250$, for $k\le(15d/4)^{d/2}$ when $d\ge67\,000$ and for $k\le(19d/5)^{d/2}$ when $d\ge5\,200\,000$. The proof combines a sharp heat trace estimate with a commutator argument that excludes excessive clustering of eigenvalues near the conjectured bound. With recent results of Peteranderl and Goel in place of one step it gives $k\le(9d/2)^{d/2}$ in all sufficiently large dimensions. In lower dimensions the heat trace alone gives $k\le d^{d/2}$ for $d\ge9$, and an average of the Faber--Krahn inequality over cones covers the first $6$, $16$, $53$ and $200$ eigenvalues in dimensions $3$, $4$, $5$ and $6$. We also give a lower bound for every $k$ with two constants that are optimal among constants independent of the dimension. The final numerical inequalities are verified in ball arithmetic.
+P\'olya conjectured that the $k$th Dirichlet eigenvalue of an open set is at least its Weyl term. We prove this inequality for all open sets of finite volume in $\R^d$ and all indices $k$ in explicit ranges that grow faster than any exponential in $d$. It holds for $k\le(2d)^{d/2}$ when $d\ge250$, for $k\le(15d/4)^{d/2}$ when $d\ge67\,000$ and for $k\le(19d/5)^{d/2}$ when $d\ge5\,200\,000$. The proof combines a sharp heat trace estimate with a commutator argument that excludes excessive clustering of eigenvalues near the conjectured bound. A recent preprint of He, Tang and Wang announces the inequality for every $k$ when $d\ge10^8$, by a different method, so these ranges matter in lower dimensions. In lower dimensions the heat trace alone gives $k\le d^{d/2}$ for $d\ge9$, and an average of the Faber--Krahn inequality over cones covers the first $6$, $16$, $53$ and $200$ eigenvalues in dimensions $3$, $4$, $5$ and $6$. We also give a lower bound for every $k$ with two constants that are optimal among constants independent of the dimension. The final numerical inequalities are verified in ball arithmetic.
 \end{abstract}
 \maketitle
 
@@ -152,11 +152,16 @@ $k\le(9d/2)^{d/2}$.
 \end{theorem}
 
 The proof depends on the results just cited and is at the end of Section~\ref{sec:comm}. The number $d_1$ does not depend on $\Omega$ or $k$, but we have no
-explicit value for it. Peteranderl \cite[remark after Theorem~1]{Pet} suggests $10^{10^{15}}$ as a preliminary estimate for the threshold $d_0$ in the codimension alone. Theorem~\ref{comm} gives explicit ranges without this input. The numerical part of the present proof can be checked by hand.
+explicit value for it. Peteranderl \cite[remark after Theorem~1]{Pet} suggests $10^{10^{15}}$ as a preliminary estimate for the threshold $d_0$ in the codimension alone. Theorem~\ref{comm} gives explicit ranges without this input. The numerical part of the present proof can be checked by hand. The preprint \cite{HTW} discussed next contains the statement of Theorem~\ref{first}. The proof here is independent of it.
 
 \subsection*{Related work}
 The conjecture is known for all $k$ on tiling domains, on balls \cite{FLPS}, on planar annuli \cite{FLPS2}, on spherical shells \cite{Li} and on certain thin products \cite{HW}. Laptev \cite[Theorem~2.8, pp.~537--538]{Lap} proved the following product result for open sets of finite measure. If the Dirichlet conjecture holds for every index on $U\subset\R^r$, $r\ge2$, it holds for every index on $U\times W$ for arbitrary $W\subset\R^s$, $s\ge1$. Recent preprints announce
 proofs for all $k$ on bounded simply connected planar domains \cite{TW} and for $k=3$ on every planar open set of finite area \cite{So}.
+
+He, Tang and Wang \cite[Theorem~1, Corollary~2]{HTW} announce the strict inequality for every $k$ on every open set of finite positive volume in all sufficiently large
+dimensions. They also state an explicit version for $d\ge10^8$ \cite[Remark~3(3)]{HTW}, and report that both are formalized in Lean. If correct, this contains Theorem~\ref{nolog}(ii) and Theorem~\ref{first}, and it leaves the explicit
+ranges in Theorems~\ref{main}, \ref{nolog}(i), \ref{power} and \ref{comm} of interest for $d<10^8$. It does not contain the additive constant in Theorem~\ref{eig}.
+
 For arbitrary bounded domains, Freitas \cite[Theorem~1]{F} used the Faber--Krahn inequality on two nodal domains to obtain \eqref{polya} for
 \begin{equation}\label{Fd}
  k\le2F_d,\qquad F_d:=\frac{j_{d/2-1,1}^{\,d}}{2^d\,\Gamma(1+d/2)^2}
@@ -1386,6 +1391,8 @@ Neumann eigenvalues}, arXiv:2612.21744, Theorem~1.1 and Section~3.
 \href{https://doi.org/10.1006/jfan.1997.3155}{Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151} (1997), 531--545. \href{https://www.ma.imperial.ac.uk/~alaptev/Papers/dn.pdf#page=7}{Theorem~2.8}.
 \bibitem{LGT} J. R. Lee, S. Oveis Gharan and L. Trevisan,
 \href{https://arxiv.org/abs/1111.1055}{Multi-way spectral partitioning and higher-order Cheeger inequalities}, J. ACM \textbf{61} (2014), Art.~37.
+\bibitem{HTW} X. He, Q. Tang and Z. Wang,
+\href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, 27 December 2026.
 \bibitem{Li} Y. Li, \href{https://arxiv.org/abs/2610.27707}{P\'olya's conjecture for Dirichlet eigenvalues of spherical shells
 and Aharonov--Bohm annuli}, arXiv:2610.27707.
 \bibitem{LP} M. Levitin and L. Parnovski, Commutators, spectral trace identities, and

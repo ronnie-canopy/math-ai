@@ -16,7 +16,8 @@ This concerns [the draft on spectral powers](../tex/spectral-powers.tex). The ai
 | Theorem 5.2, 33.385 < m* < 33.386 | 22000 steps | The same series with n = 6 at four times |
 | Theorem 5.3, failure interval opens like a square root (proof by Codex) | New | Two series values and one derivative bound |
 | Theorem 5.4, number of failure intervals (proof by Codex) | New | No computation for the growth law, two evaluations for the single interval up to 100 |
-| Theorem 5.5, intervals appear one at a time (proof by Codex) | New | By hand. Only the values of the next three transitions use a program |
+| Theorem 5.5, intervals appear one at a time (proof by Codex) | New | By hand |
+| Proposition 5.7, the first five integers 34, 153, 373, 699, 1137 (proof by Codex) | Ball arithmetic | By hand, two tangents and a table with ten decimals. Only the decimals of the real transitions use a program |
 | Corollary 5.6, constant in the count (proof by Codex) | New | No computation |
 
 The change in Proposition 4.4 is the choice of displacement. A Gaussian vector whose variance has an exponential distribution gives a rational multiplier, so the inequality to be checked is a polynomial one. The constant k drops from 519/1000 to 7/15, which is still enough for m ≤ 2. For 11/5 the Gaussian constants are needed. See [the review of that proof](claude-eleven-fifths-review.md).
