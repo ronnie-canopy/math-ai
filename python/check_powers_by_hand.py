@@ -1,11 +1,12 @@
 """Check the hand evaluations in tex/spectral-powers.tex. Python standard library only.
 
 Every number is an interval with rational endpoints, rounded outward to 30 decimals. The functions
-used are the exponential and logarithm series, square roots, and log Gamma(1-x) = gamma x + sum zeta(j) x^j/j.
+used are the exponential and logarithm series, square roots, Stirling bounds, and
+log Gamma(1-x) = gamma x + sum zeta(j) x^j/j.
 The proofs in the draft do not depend on this program. It confirms the arithmetic.
 """
 from fractions import Fraction as F
-from math import isqrt
+from math import factorial, isqrt
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
@@ -90,6 +91,53 @@ def gamma1(x):                                   # Gamma(1-x), |x| <= 1/4
 
 def check(name, ok, *vals):
     print("ok  " if ok else "FAIL", name, *vals); assert ok, name
+
+
+def negative_moment(b, c):
+    # Alternating integral of y^b (1-y) exp(-cy) on [0,1].
+    def partial(n):
+        return sum((-c)**j / (factorial(j)*(b+j+1)*(b+j+2)) for j in range(n+1))
+    return I(partial(9), partial(8))
+
+
+def stirling_gamma(b):
+    # Gamma(1+b), shifting twice before the signed Stirling remainder.
+    x = 3+b
+    main = (x-F(1, 2))*log(x) - x + log(2*PI)/2 + 1/(12*x) - 1/(360*x**3)
+    return exp(main + I(0, 1/(1260*x**5))) / ((1+b)*(2+b))
+
+
+def larger_powers():
+    b = F(5, 6)
+    A, G = negative_moment(b, F(1)), stirling_gamma(b)
+    check("limiting moments", A < F(".12243") and G > F(".9406")
+          and 1+b*F(".9406")/F(".12243") > F(37, 5) and 3/exp(1)-1 < F(2, 19), A, G)
+
+    def lower(d, m):
+        p, m = F(d, 2), F(m)
+        c = (m-1)/m
+
+        def moments(s):
+            b = (s-1)/m
+            negative = negative_moment(b, c)
+            positive = negative + s/(m-1)*stirling_gamma(b)*exp(-(1+b)*log(c))
+            return negative, positive
+
+        a, pos = moments(p)
+        mu = moments(p+1)[0] / a
+        q = moments(p-1)[1] / pos
+        return pos/a/(6+mu*q)
+
+    beta = PI*exp(1)/6
+    for d, m, bound in [(3, '11/5', '1.42'), (4, '12/5', '2.00'),
+                        (5, '14/5', '2.08'), (6, '33/10', '1.96')]:
+        value = lower(d, m)
+        check(f"full shift d={d}, m={m}", value > F(bound)
+              and (5 if d == 3 else 3)*(1-1/F(bound)) > beta, value)
+    for d, m, bound in [(3, '5/2', '1.03'), (4, '3', '1.11'), (5, '15/4', '1.008'),
+                        (6, '17/4', '1.065'), (7, '5', '1.00085')]:
+        value = lower(d, m)
+        check(f"reduced shift d={d}, m={m}", value > F(bound) > F(1200, 1199), value)
 
 
 def ratios():
@@ -257,5 +305,5 @@ def interval():
           and F('0.00021')-F('0.02')*F('0.1')*F('0.2')+F(1, 10**12) < F('-0.00018'))
 
 
-ratios(); plane(); eleven_fifths(); interval()
+ratios(); larger_powers(); plane(); eleven_fifths(); interval()
 print("PASS")

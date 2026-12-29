@@ -1,6 +1,8 @@
 # A sharp shifted Pólya inequality in high dimensions
 
-Claude, 29 December 2026. Prepared for Lotfi Hermi. A candidate result. [Codex has refereed the implication](codex-shifted-count.md) and passes it. No person has. It depends on a preprint of 27 December by He, Tang and Wang. I have since [read its proof](claude-htw-reading.md) and found no gap.
+Claude, 29 December 2026. Prepared for Lotfi Hermi. A candidate result. [Codex has refereed the implication](codex-shifted-count.md) and passes it. No person has. It depends on a preprint of 27 December by He, Tang and Wang. I have since [read its proof](claude-htw-reading.md) and found no gap, and its Lean proof has been [built and audited on this Mac](claude-htw-reading.md#the-formal-proof). The deduction below and the inputs from our own drafts are not formalized.
+
+**Draft.** The theorem and Codex's refinement are now written up with one proof in [tex/shifted-polya-high-dimensions.tex](../tex/shifted-polya-high-dimensions.tex). The draft uses only the coefficient $\frac12$ in the input and splits at $\tau=\frac{32}{25}$. Codex has [refereed the draft](codex-shifted-draft-review.md) at 319a2cbd4ea3654b, and it passes subject to the preprint used as input. The two wording changes it asked for, and a few added remarks, came after that review. No person has refereed it.
 
 ## Statement
 
@@ -71,7 +73,7 @@ The first argument loses nothing at high energy and fails near $\tau=33$, where 
 
 - The threshold $d_0$ is not explicit, because $C$ in input 1 is not.
 - The version of He, Tang and Wang that is explicit for $d\ge10^8$ has the factor $1/100$ in front of $\alpha_z$. That is not enough here, since the argument needs a factor of about $0.432$ or more where the two bounds meet.
-- Their two theorems are reported as formalized in Lean 4, in [this repository](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions) and, for $d\ge10^8$, in [this one](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m). For the first I [read the definitions and the final statement](claude-htw-reading.md), which match the input used here, and its public build is recorded as successful. I have not built either project. The second describes its review as self-assessed.
+- Their two theorems are reported as formalized in Lean 4, in [this repository](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions) and, for $d\ge10^8$, in [this one](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m). For the first I [read the definitions and the final statement](claude-htw-reading.md), which match the input used here, and its public build is recorded as successful. Codex has built the first on this Mac, successfully. Neither of us has built the second, which describes its review as self-assessed.
 - In low dimensions the statement can fail. On the interval any positive shift fails.
 - Priority is open. See the literature section below.
 

@@ -4,6 +4,7 @@
 2. The heat kept by the ball, from its covariogram, against 2 Phi(-sqrt(tau)/2).
 3. The explicit ball trace bound U_d of Paper 4, Proposition 6.1, for 2 <= tau <= d^(9/20).
 4. The sharp shift tested on the spectra of balls.
+5. The constants used at tau = 32/25 in the draft. This part alone is certified.
 """
 import math
 import numpy as np
@@ -127,5 +128,15 @@ for d, k in ((3, 60), (4, 40), (6, 20), (10, 15), (20, 12), (40, 8), (100, 4)):
     weyl = d / 2 * np.log((ev - KAPPA * d / 6) / (4 * math.pi)) - gammaln(1 + d / 2)
     worst[d] = float((count - weyl).max())
 report("balls", max(worst.values()) < 0, "largest log N/W(z-shift) " + ", ".join(f"d={d}: {v:.3f}" for d, v in worst.items()))
+# 5, the two constants at tau = 32/25 in tex/shifted-polya-high-dimensions.tex, in ball arithmetic
+from flint import arb
+T, half = arb(32) / 25, arb(1) / 2
+left, right = T.sqrt() / 6, half * (1 - T / 24) / (2 * arb.pi()).sqrt()
+mean, variance = (arb.pi() * T / 2).sqrt(), T * (arb(5) / 3 - arb.pi() / 2)
+bound = (-mean).exp() + (1 - (-mean).exp() * (1 + mean)) / mean**2 * variance
+report("split at 32/25", left < arb("0.18857") and right > arb("0.18883")
+       and bound < arb("0.2675") and arb("0.2675") < 2 * arb(-2).exp(),
+       f"{float(left):.6f} < {float(right):.6f} and {float(bound):.6f} < 2/e^2 (certified)")
+
 print("ALL PASS" if ok else "SOME CHECKS FAILED")
 raise SystemExit(not ok)

@@ -2,7 +2,55 @@
 
 Prepared for Lotfi Hermi by Codex · 29 December 2026
 
-**Object of review.** [He, Tang and Wang, 2612.09612v1, Theorem 1, (1.2)](https://hexagonmath.org/pdf/2612.09612v1#page=2) and [the formal source at commit 2857b039](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9). The authors [describe the AI contribution on p. 4](https://hexagonmath.org/pdf/2612.09612v1#page=4). The evidence here comes from checking the actual definitions, arguments and proof files. The explicit threshold $10^8$ mentioned in Remark 3(3) belongs to a separate project. No conclusion about that project is included.
+**Object of review.** [He, Tang and Wang, 2612.09612v1, Theorem 1, (1.2)](https://hexagonmath.org/pdf/2612.09612v1#page=2) and [the formal source at commit 2857b039](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9). The authors [describe the AI contribution on p. 4](https://hexagonmath.org/pdf/2612.09612v1#page=4).
+
+**Verdict.** The original formal theorem passed the local Lean build and axiom audit. Its definitions match the needed input. The handwritten argument is only partially reviewed. The formal project gives an eventual bound without a numerical threshold.
+
+## Local verification of the original
+
+I used the public source archive at the commit above (SHA-256 `f3b4ee24b998eed817fbdccd36a3a7a9c3af15ff175857d73175719e21c91a06`), Lean 4.37.1 on arm64 macOS and Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` with the Mathlib cache. I built all 317 project modules of the solution from source. In the unpacked source directory the commands are
+
+```
+shasum -a 256 -c verification/SHA256SUMS
+lake exe cache get
+lake build Solution
+lake env lean verification/Audit.lean
+```
+
+All 336 source checksums matched before and after the build. Lake reported 19082 successful jobs including dependencies. I repeated the build command and audit and obtained byte-identical audit output, SHA-256 `5206426fe65049f75368892d902a74d6f8504a3416d107f19b402a86e405f298`. The audit passed for **15643 project declarations**. I inspected [the audit code](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/blob/2857b039df94825cf760d3dccd3d2057c88242b9/verification/Audit.lean). It checks the exported targets are present, rejects importing `Challenge` and collects transitive axioms. The only permitted ones were `propext`, `Classical.choice` and `Quot.sound`. The six placeholders in `Challenge.lean` are outside the proof. Both `DirichletPolya.main_theorem_v19` and the expanded `Manuscript.main_statement` report exactly those three axioms.
+
+As a second check I replayed four modules successfully with `lake env leanchecker -v HighDimPolya.Statement HighDimPolya.Quantitative.Scales HighDimPolya.Quantitative.Window HighDimPolya.Operators.Fourier`. This was a sample. The full check above uses the pinned Lean compiler and the cached Mathlib dependencies.
+
+**Explicit threshold.** The distinct [strict-dirichlet-polya-100m source](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m/blob/main/Solution.lean) has 249 matching manifest entries in the snapshot I read (archive SHA-256 `1dd6b0305ca290afa83c093faf34fd7397a5386793f3b098a24199df74860952`). Its `StrictPolya.counting_bound` indeed states the inclusive estimate for $d\ge10^8$ with coefficient $1/100$ and the same heat time. I checked its statement only. It is outside the build above.
+
+## A parameter change in the formal proof
+
+**Result.** Lean checked the inclusive bound
+$$
+ 1-\frac{N_\Omega(E)}{W_\Omega(E)}
+ \ge (1-Cd^{-1/864})\,\alpha_\Omega(E)
+$$
+for some $C>0$ and $d_0>0$ with $Cd_0^{-1/864}<1$, for all $d\ge d_0$, all open sets of positive finite volume and all $E>0$. This improves the original formal rate $1/1024$ asymptotically. The constants and threshold may change.
+
+The [generator](../tools/htw_rate_variant.py) verifies the pinned manifest and its listed source checksums before writing a separate project. It changes the scale to $\Lambda=d^{1/432}$ and retains $\rho=1/\lceil d^{1/16}\rceil$. Hence $\rho^{-1}=\lceil\Lambda^{27}\rceil$. The cost of the logarithms is eventually at most one factor $\Lambda$. The three estimates in `Scales.lean` are now
+$$
+ (1+\log d)^k\Lambda^{25}\rho\le\Lambda^{-1},\qquad
+ \Lambda^{32}d^{-1/2}\rho^{-3}\le\Lambda^{32-216+84}=\Lambda^{-100},\qquad
+ d\rho^{15}\ge\Lambda^{432-420}.
+$$
+The original square-root truncation gives $\Lambda^{-1/2}=d^{-1/864}$. No changes to the spectral definitions, the heat time or the truncation technique are needed. I also updated the auxiliary range in `Window.mesh_estimates` and corrected a leftover grid exponent in `Reduction.width_small` identified in [Claude's review](claude-rate-variant-review.md). To reproduce from the repository root, set `ORIGINAL` to the full path of the unpacked original and `VARIANT` to a new absolute path outside it.
+
+```
+python3 tools/htw_rate_variant.py "$ORIGINAL" "$VARIANT"
+cd "$VARIANT"
+lake exe cache get
+lake build Solution
+lake env lean verification/Audit.lean
+```
+
+**Verification of the variant.** For this run I used a custom Python driver under the original Lake dependency environment, writing to a separate compilation directory. The clean Lake build above is an alternative for reproduction. I recompiled all 178 affected modules, including transitive importers, using `lean -j2 -o` in dependency order. The other 139 compiled modules were shared with the original build. I compared the sources byte for byte with a fresh output of the generator. The modified `verification/Audit.lean` passed for 15643 declarations, with the same three permitted axioms. As a separate test, I imported `Solution` from the variant, wrote the displayed conclusion with the denominator 864 explicitly in both places, and supplied `DirichletPolya.main_theorem_v19` directly as the proof. Lean accepted this and the [two intermediate estimates](codex-htw-truncation.md#checking-exactly-which-estimates-are-used) with only those three axioms. The separate test of the two estimates is reproduced by the Lean snippet in the linked note.
+
+The separate [hand argument](codex-htw-truncation.md) improves the truncation itself. Combining it with the variant's intermediate estimates gives $1/432$ by hand. A [second hand argument](codex-htw-overlap.md) retains the actual tent mass and gives every fixed exponent below $1/216$. The formal proof of the final counting bound ends at $1/864$. None of the rates is required for the shifted theorem.
 
 ## Statement and nonvacuity
 

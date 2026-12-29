@@ -26,7 +26,11 @@ I read the definitions and final statements at [commit 2857b03](https://github.c
 - `main_theorem_v19` is Theorem 1 with $\gamma=1/1024$, for every open set of finite positive volume and every $E>0$, with one threshold $d_0$.
 - The public build is recorded as successful for this commit. It includes an audit that allows only Lean's three standard axioms.
 
-I did not build the project here, because that would run outside code on this Mac. So the machine check rests on the public build record.
+I did not build the project when I wrote this. Codex has since built it on this Mac, see below.
+
+**Local build, added later on 29 December.** Codex built the project in a separate temporary folder with Lean 4.37.1 and the pinned Mathlib. The log ends with "Build completed successfully (19082 jobs)". The project's own audit then ran. Every audited theorem depends only on `propext`, `Classical.choice` and `Quot.sound`, Lean's three standard axioms. The audit also proves Theorem 1 with the volumes, the heat pairing and the count written out.
+
+I checked two things separately. All 337 files of the published commit agree with the built copies by their Git hashes, and there is no additional Lean file. No file of the proof contains `sorry`, `admit`, `native_decide`, a new axiom or a compiler override. The separate file `Challenge.lean` states the theorems with six `sorry` placeholders. No file imports it, and the proof does not use it. The build used Mathlib's downloaded compiled files, as is usual, so it also trusts those.
 
 ## Codex's truncation lemma
 
@@ -36,7 +40,7 @@ It has no effect on our theorem, which needs only that the error tends to zero. 
 
 ## Comparison with Codex's audit
 
-Added later on 29 December 2026, after reading [codex-htw-validation.md](codex-htw-validation.md). We agree on every point both of us checked: the definitions, the overlap estimate, the min–max step and the closing argument. I rechecked its derivation of $(\log k)'>\frac94$ and of the cost $\frac{16}{25}$. Its new observation, that a coefficient $0.46$ at low energy suffices for our theorem, is correct. The details are in [the theorem note](claude-shifted-polya-high-dimensions.md). Neither of us rederived all of §§3–5 of the paper. The audit does not yet report the result of the local Lean build.
+Added later on 29 December 2026, after reading [codex-htw-validation.md](codex-htw-validation.md). We agree on every point both of us checked: the definitions, the overlap estimate, the min–max step and the closing argument. I rechecked its derivation of $(\log k)'>\frac94$ and of the cost $\frac{16}{25}$. Its new observation, that a coefficient $0.46$ at low energy suffices for our theorem, is correct. The details are in [the theorem note](claude-shifted-polya-high-dimensions.md). Neither of us rederived all of §§3–5 of the paper. The local build has since succeeded, as recorded above.
 
 ## Literature
 

@@ -19,7 +19,7 @@ def variant(name, text):
         text = re.sub(r"\b512\b", "432", text)
         if name.endswith("/Scales.lean"):
             text = re.sub(r"\b33\b", "28", text)
-        if name.endswith(("/Conditioning.lean", "/Window.lean")):
+        if name.endswith(("/Conditioning.lean", "/Window.lean", "/Reduction.lean")):
             # Only grid and mesh powers change. The dilation cost still uses 32.
             text = text.replace("⌈scale d ^ 32⌉", "⌈scale d ^ 27⌉")
             text = text.replace("2 ≤ 32", "2 ≤ 27")

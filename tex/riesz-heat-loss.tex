@@ -1,0 +1,361 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title[Riesz means and the optimal heat shift]{Riesz means of growing order and the optimal heat shift}
+\date{Draft of December 29, 2026, prepared for Lotfi Hermi}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 26D15}
+\keywords{Riesz means, Berezin inequality, heat trace, Yang inequality, high dimension}
+\begin{document}
+\begin{abstract}
+We bound the difference between the best shifts in the heat trace and Riesz mean inequalities for the Dirichlet Laplacian, uniformly in the order of the mean. Two estimates exchange roles at order $d^{4/5}$. At orders comparable to the dimension or larger, the logarithmic correction to the optimal heat shift carries over in full. We construct a single sequence in each large dimension that attains the asymptotic bound simultaneously at all orders. These sequences satisfy Weyl's law, Yang's inequality and heat trace domination by the ball. We make no claim that they are spectra of domains.
+\end{abstract}
+\maketitle
+
+\section{Results}
+By dilation we take the open set $\Omega\subset\R^d$ to have volume one. Write $\lambda_j$ for its Dirichlet eigenvalues, repeated with multiplicity, and put
+\[
+ p=d/2,\qquad L_\sigma=\frac{\Gamma(\sigma+1)}{(4\pi)^p\Gamma(p+\sigma+1)},
+ \qquad W(E)=L_0 E_+^p .
+\]
+Let $c_d$ and $r_{d,\sigma}$ be the largest constants in the respective bounds
+\begin{align*}
+ T(t)&=(4\pi t)^p\sum_j\ee^{-t\lambda_j}\le\ee^{-dc_dt},\qquad t>0,\\
+ R_\sigma(z)&=\sum_j(z-\lambda_j)_+^\sigma
+ \le L_\sigma(z-dr_{d,\sigma})_+^{p+\sigma},\qquad z\in\R,
+\end{align*}
+valid for all such sets. The shift in energy for volume $V$ acquires the factor $V^{-2/d}$. Write $\kappa=\pi\ee$, let $\alpha$ be the first positive zero of $\operatorname{Ai}(-x)$, and set
+\[
+ f(x)=x/45+2^{1/3}\alpha x^{-2/3},\qquad
+ x_*=(30\cdot2^{1/3}\alpha)^{3/5}.
+\]
+Thus $f$ has its unique minimum at $x_*$ and $f(x_*)=x_*/18$.
+
+The first mean has the same first two terms in its optimal shift as the heat trace \cite[Theorem~1.3]{B}. At fixed $d$ the shifts increase to $c_d$ with the order \cite[Section~6]{B}. We study the two limits together. Put
+\begin{equation}\label{minimum}
+ \ell=\tfrac12\log(1+p/\sigma),\qquad
+ M=M(d,\sigma)=\min\{\tfrac1{10}\log d,\ell\}.
+\end{equation}
+
+\begin{theorem}\label{domain}
+As $d\to\infty$, uniformly for all real $\sigma\ge1$,
+\begin{equation}\label{gap}
+ 0\le c_d-r_{d,\sigma}
+ \le \left(\frac{\kappa}{x_*}+o(1)\right)d^{-3/5}M .
+\end{equation}
+\end{theorem}
+
+The two terms in \eqref{minimum} agree at $\sigma=p/(d^{1/5}-1)$. For $\sigma=d^\theta$ with $0\le\theta<1$ the multiplier of $\log d$ in $M$ tends to $\min\{1/10,(1-\theta)/2\}$. For $\sigma\ge\delta d$ with fixed $\delta>0$, \cite[Corollary~9.2]{H} now gives
+\[
+ \frac{r_{d,\sigma}}{\kappa}=\frac16+\frac{x_*}{18}d^{-2/5}
+ -\frac{3}{10x_*}d^{-3/5}\log d+O_\delta(d^{-3/5}).
+\]
+If $\sigma/d\to\infty$, the gap is at most $(\kappa/(4x_*)+o(1))d^{2/5}/\sigma$.
+
+For a single locally finite sequence of positive energies tending to infinity, define $c'_d,r'_{d,\sigma}$ by the same inequalities for that sequence alone. Let $N(E)$ count its energies at most $E$, and let $T_B$ denote the normalized trace of the unit-volume ball.
+
+\begin{theorem}\label{example}
+For each sufficiently large $d$ there is one sequence with integer multiplicities satisfying
+\[
+ N(E)\sim W(E)\quad(E\to\infty),\qquad
+ zR_2'(z)\ge(p+2)R_2(z),\qquad T(t)\le T_B(t)
+\]
+at all positive $z,t$. It has $c'_d=c_d+O(d^{-3/5})$ and, uniformly for $\sigma\ge1$,
+\begin{equation}\label{sharp}
+ c'_d-r'_{d,\sigma}=\left(\frac{\kappa}{x_*}+o(1)\right)d^{-3/5}M.
+\end{equation}
+The same formula holds at $\sigma=1$ with $r'_{d,1}$ replaced by the largest $s'_d$ for which $N(E)\le W(E-ds'_d)$ for every $E$.
+\end{theorem}
+
+The example supplies the construction mentioned in \cite[final remark]{P}. It shows the limit of an argument based on these three constraints. Whether a Dirichlet spectrum can exhibit the same loss remains open.
+
+The idea is to compare two widths in the energy variable. At a time minimizing the heat bound, the example concentrates its exponentially weighted mass on the scale $d^{2/5}$ in the variable $tE$. The Riesz weight after removal of the exponential varies on the scale $\sqrt{\sigma}$. When $\sqrt{\sigma}/d^{2/5}\to\infty$ the weight sees nearly the whole mass. Section~2 gives the upper estimate, Section~3 constructs the sequence and Section~4 relates the shift exactly to concentration. Section~5 reduces the question of removing the logarithmic loss at order one to a local counting estimate.
+
+\section{Two upper estimates}
+Put $C=dc_d$. The ball maximizes the heat trace. Choose a minimizing time $t_*$ for $-\log T_B(t)/t$. We use \cite[Theorem~8.1 and proof of Corollary~9.2]{H} in the form
+\begin{align}
+ T_B(t_*)&=\ee^{-Ct_*},\qquad \kappa d^{2/5}t_*\longrightarrow x_*,
+ \qquad c_d=\kappa/6+O(d^{-2/5}),\label{scale}\\
+ \log T_B(t)+Ct&=-d^{1/5}\big[x(f(x)-f(x_*))+o(1)\big],
+ \qquad x=\kappa d^{2/5}t,\label{local}
+\end{align}
+with uniform error on compact subintervals of $0<x<\infty$.
+
+Consider a family of sequences with common best heat shift in energy $H=C+O(1/t_*)$ and best Riesz shifts in energy $D_\sigma$. Thus for domains $H=C$ and $D_\sigma=dr_{d,\sigma}$. Assume $T\le T_B$ throughout the family. Integration against $\ee^{-tz}$ gives $D_\sigma\le H$, and taking $t\to\infty$ gives $\lambda_1\ge H$. Write $n=p+1$.
+
+\begin{lemma}\label{transfer}
+Suppose that
+\begin{equation}\label{first}
+ (H-D_1)t_*\le(1/10+o(1))\log d
+\end{equation}
+and for a fixed sufficiently large $L$, with $Y=Ld^{7/5}$, we have
+\begin{equation}\label{high}
+ R_1(v)\le L_1(v-H)^n
+ \begin{cases}
+ 1/2 & 2Y\le v\le3Y,\\
+ 1 & v\ge Y\ \text{otherwise}.
+ \end{cases}
+\end{equation}
+Then $(H-D_\sigma)t_*\le(1+o(1))M$ uniformly for $\sigma\ge1$.
+\end{lemma}
+
+\begin{proof}
+For $\sigma>1$ the identity
+\begin{equation}\label{integrate}
+ R_\sigma(z)=\sigma(\sigma-1)\int_0^z(z-v)^{\sigma-2}R_1(v)\,dv
+ \qquad(z>0)
+\end{equation}
+also holds for the shifted phase integrals with any common nonnegative shift. Thus $D_\sigma\ge D_1$ and we need only treat $\ell\le(\log d)/10$. Here $\sigma\ge p/(d^{1/5}-1)\to\infty$.
+
+Fix $\epsilon>0$. Suppose the shift $D=H-(1+\epsilon)\ell/t_*$ fails along some sequence of dimensions. Then $D>0$ eventually and the violating energy $z$ exceeds $H$. Set $m=p+\sigma$ and $t=m/(z-D)$. Bounding $u_+^\sigma\ee^{-tu}$ by its maximum gives
+\begin{equation}\label{prefactor}
+ 1<\frac{R_\sigma(z)}{L_\sigma(z-D)^m}
+ \le P T(t)\ee^{Dt},\qquad
+ P=\frac{\ee^p\sigma^\sigma\Gamma(m+1)}{m^m\Gamma(\sigma+1)} .
+\end{equation}
+By Stirling, $\log P=\ell+O(1/\sigma)=(1+o(1))\ell$ since $\ell\ge p/(2m)$. This relative estimate applies even if $\ell\to0$. The heat bound forces $t/t_*<1/(1+\epsilon/2)$ eventually. Passing to a subsequence, any positive limit contradicts \eqref{local}, since $\log P=O(\log d)$ and $(H-C)t=O(1)$.
+
+It remains that $t/t_*\to0$. Then $z/(md^{2/5})\to\infty$, $Y/z=o(1)$ and $\sigma Y/z=o(d)$. Compare \eqref{integrate} with the phase integral shifted by $H$. By \eqref{high} positive excess is confined to $v<Y$. Omitting the common factor $\sigma(\sigma-1)$, this costs at most $L_1Y^{n+1}z^{\sigma-2}$ by \eqref{first}. The deficit on $[2Y,3Y]$ alone is at least
+\[
+ \tfrac12 L_1Y(2Y-H)^n(z-3Y)^{\sigma-2}.
+\]
+Its ratio to the cost is at least $\tfrac12(2-o(1))^n\exp(-o(d))\to\infty$. This proves the stronger bound with shift $H$ there, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{domain}]
+For domains \eqref{first} follows from \cite[Theorem~1.3]{B} and \eqref{scale}. We spell out why its proof gives \eqref{high} with the full shift. Choose $L>\kappa/(2x_*)$. For $v\ge Y$ put
+\[
+ \tau=\frac{\kappa d^2}{2v},\qquad S=\frac{R_1(v)}{L_1v^n},\qquad h=C/v.
+\]
+Then $nh=(1/6+o(1))\tau$. For $\tau\le1$ the remainder estimate in \cite[Sections~2 and 5]{B} gives
+\[
+ 1-S\ge\frac{2\tau}{1+\sqrt{1+2\kappa}}>\tau/3>nh\ge1-(1-h)^n .
+\]
+For $\tau\ge1$ use the following estimate from \cite[Sections~3 and 5]{B}, where $G_j$ has the gamma distribution of shape $j$ and rate one,
+\[
+ S\le\frac{(1+1/n)^n}{2}
+ \frac{T_B(t)}{\Prob(G_{n+2}\ge\rho(n+1))},\qquad t=\rho n/v .
+\]
+Write $Q=S/(1-h)^n$. For bounded $\tau\ge1$ take $\rho=1-d^{-1/4}$. The denominator tends to one, so $\limsup Q\le\ee\Psi(1)/2<1$ by the excursion estimate of \cite[Section~5]{B}, with $\Psi(u)=\E\exp(-2\sqrt u\,\mathcal A)$ for standard Brownian excursion area $\mathcal A$. When $\tau\to\infty$ and $\tau=o(d^{3/5})$, the same estimate with $\rho=1$ gives
+\[
+ \log Q\le-\alpha(2\tau)^{1/3}
+ +O(\log\tau+\tau d^{-2/5}+\tau^2/d)\longrightarrow-\infty.
+\]
+Finally if $\tau/d^{3/5}\to x>0$, set $\rho=1/(1-h)$. The gamma tail bound of \cite[Section~5]{B} gives
+\[
+ \log Q\le O(\log d)+\log T_B(t)+Ct.
+\]
+Here $\kappa d^{2/5}t\to x\le\kappa/(2L)<x_*$. Thus \eqref{local} gives $Q\to0$. These alternatives exhaust all subsequences, and on $[2Y,3Y]$ only the last is possible after passage to a subsequence. This proves \eqref{high}. Apply Lemma~\ref{transfer} and \eqref{scale}.
+\end{proof}
+
+\section{A sequence with a prescribed onset of the Weyl density}
+Keep the ball time $t_*$ and put
+\begin{equation}\label{model}
+ E_0=C+p/t_*,\quad a=C/E_0,\quad K=\tfrac1{16}a\sqrt p\,(1-a)^p,\quad
+ t_0=(1-3a/4)t_* .
+\end{equation}
+Then $Ct_*=pa/(1-a)$, $E_0\asymp d^{7/5}$, $a\asymp d^{-2/5}$ and $pa^2\asymp d^{1/5}$. In particular $K\to0$ but $KW(E_0)\to\infty$, since $\log W(E_0)=(2/5)p\log d+O(p)$. For $E>0$ take
+\begin{equation}\label{counts}
+ N_0(E)=\left\lfloor KL_0(E^p-E_0^p)_+\right\rfloor,\qquad
+ N_1(E)=\left\lfloor(1-K)W(E)(1-\sqrt{A/E})_+\right\rfloor .
+\end{equation}
+We can take $A$ arbitrarily large at each fixed $d$. Both functions count locally finite sequences and $N=N_0+N_1\sim W$. Denote their normalized traces by $T_0,T_1$, so $T=T_0+T_1$.
+
+\begin{lemma}\label{tangent}
+For all large $d$, $T_0(t)\le T_B(t)/2$ at every $t>0$ and $T_0(t_*)\ge b\ee^{-Ct_*}$ for an absolute $b>0$.
+\end{lemma}
+\begin{proof}
+Before rounding, the normalized trace is $K\Prob(G_p\ge tE_0)$ by integration of the density $KL_0pE^{p-1}$ above $E_0$. Integrating the count against $t\ee^{-tE}$ shows that rounding reduces the trace by at most $(4\pi t)^p$.
+
+Put $q=tE_0/p$ and $I(q)=q-1-\log q$. By stationarity in \eqref{scale}, the logarithmic derivative of $Z_B(t)=(4\pi t)^{-p}T_B(t)$ at $t_*$ is $-E_0$. Convexity of $\log Z_B$ gives
+\begin{equation}\label{tangentbound}
+ T_B(t)\ge\ee^{-Ct_*}(t/t_*)^p\ee^{-(t-t_*)E_0}
+ =(1-a)^p\ee^{-pI(q)}.
+\end{equation}
+For $q>1$, Stirling's bound and $I'(u)=(u-1)/u$ yield
+\[
+ \Prob(G_p\ge pq)
+ \le\sqrt{p/(2\pi)}\int_q^\infty \ee^{-pI(u)}\,\frac{du}{u}
+ \le\frac{\ee^{-pI(q)}}{(q-1)\sqrt{2\pi p}} .
+\]
+For $t\ge t_0$ we have $q-1\ge a/(4(1-a))$, which proves the upper bound there. For $t\le t_0$, $T_B(t)\ge T_B(t_0)$ by the bridge representation in \cite{H}, since the ball is convex and the bridge displacement scales as $\sqrt t$. By \eqref{local},
+\begin{equation}\label{small}
+ \log\frac{T_B(t_0)}K
+ =p\left[-(1-3a/4)\frac a{1-a}-\log(1-a)\right]+o(pa^2)
+ =(1/4+o(1))pa^2 .
+\end{equation}
+Now use $T_0\le K$.
+
+At $t=t_*$ we have $q=1/(1-a)$. On $[q,q+1/(pa)]$ the exponent $pI$ increases by at most $1+1/(2pa^2)$, since $I'(q)=a$ and $I''\le1$ there. The other side of Stirling gives a lower bound of order $\ee^{-pI(q)}/(a\sqrt p)$ for the gamma tail. There is equality in \eqref{tangentbound} and $(4\pi t_*)^p=o(\ee^{-Ct_*})$. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{complete}
+For all sufficiently large $A=A(d)$ we have $T\le T_B$. The best heat shift $H=dc'_d$ is attained at a time $\widehat t$ with
+\begin{equation}\label{hat}
+ C\le H\le C+B_0/t_*,\qquad
+ t_0\le\widehat t\le(1+O(p^{-1/2}))t_* ,
+\end{equation}
+where $B_0$ is an absolute constant.
+\end{lemma}
+\begin{proof}
+Fix $B_0>-\log b$ with $b$ from Lemma~\ref{tangent} and set $H_+=C+B_0/t_*$. At $t_*$ the slope $-\log T(t_*)/t_*$ is strictly less than $H_+$. We impose $T(t)\le\ee^{-H_+t}$ for $t\le t_0$ in addition to ball domination.
+
+Integrating the second count gives $T_1\le(1-K)\E(1-\sqrt{At/G_{p+1}})_+$. In particular
+\[
+ T(t)\le1-b_d\min(1,\sqrt{At}),\qquad
+ b_d=\frac{(1-K)\Prob(G_{p+1}\le p+1)}{\sqrt{p+1}}>0 .
+\]
+For fixed $d$, both comparison functions are at least $1-C_d\sqrt t$ near zero. For the ball, the lost volume is bounded by the expected volume of a boundary layer of thickness equal to the maximum displacement of the bridge, whose mean is $O_d(\sqrt t)$. First choose $\eta_d\in(0,t_0)$ small enough that this applies up to $\eta_d$ and $C_d\sqrt{\eta_d}<b_d$. Then take $b_d\sqrt A>C_d$.
+
+For $t\ge\eta_d$ the tail satisfies $T_1(t)\le2^{p+1}\ee^{-At/2}$ by the gamma exponential moment. Since $T_B(t)\ge(4\pi t)^p\ee^{-\lambda_1(B)t}$, we may enforce $T_1\le\min(K,T_B/2)$ throughout this range. On $[\eta_d,t_0]$ we have $T\le2K<\ee^{-H_+t_0}$ by the expansion in \eqref{small}, which holds also with $\ee^{-H_+t_0}$ in the numerator. This gives both comparisons.
+
+All levels exceed or equal $E_0$ if $A>E_0$. Thus for $y=t/t_*\ge1$,
+\[
+ T(t)\le T(t_*)y^p\ee^{-(t-t_*)E_0}\le\ee^{-Ct-pI(y)}.
+\]
+A slope below $H_+$ requires $pI(y)<B_0y$, hence $y\le1+O(p^{-1/2})$ since $I(y)/y$ increases for $y>1$ and vanishes quadratically at one. Continuity now gives attainment and \eqref{hat}.
+\end{proof}
+
+\begin{lemma}\label{yang}
+The sequence \eqref{counts} satisfies Yang's inequality, \eqref{first} and \eqref{high} for all large $d$ and sufficiently large $A=A(d)$.
+\end{lemma}
+\begin{proof}
+Each unrounded count has the form $F(E)=J E^p(1-(b/E)^\nu)_+$ with parameters $(J,b,\nu)=(KL_0,E_0,p)$ or $((1-K)L_0,A,1/2)$. For its Riesz means and $z>b$,
+\[
+ zR_2'(z)-(p+2)R_2(z)
+ =2J\nu b^\nu\int_b^z(z-E)E^{p-\nu}\,dE
+ \ge J\nu b^p(z-b)^2 .
+\]
+Indeed write $R_2(z)/z^{p+2}=2\int_0^1(1-u)u^p g(zu)\,du$ with $g(E)=F(E)/E^p$ and differentiate. Continuity at $b$ removes the boundary term. Rounding down decreases $R_1$ by at most $z-b$ and never increases $R_2$. Since $R_2'=2R_1$, the loss is at most $2z(z-b)$. For $z\ge(p+2)b/(p+1)$ this is at most $2(p+2)(z-b)^2$, absorbed since $J\nu b^p\ge2(p+2)$ for each piece. Below this threshold each individual summand $(z-\lambda)_+[2z-(p+2)(z-\lambda)_+]$ is nonnegative. Add the two inequalities.
+
+Put $S=E_0(1-K^{1/p})$. Then
+\begin{equation}\label{shift}
+ (C-S)t_*=\log(a\sqrt p/16)+O((\log d)^2/p)
+ =\tfrac1{10}\log d+O(1)
+\end{equation}
+by \eqref{model}. Below $A$ we have $N(E)\le W(E-S)$ since $N_0(E)\le KW(E)$ and $1-S/E\ge K^{1/p}$ for $E\ge E_0$. For $E\ge A$ take $(1-K)A\ge pH_+$, with $H_+$ as in Lemma~\ref{complete}. Then
+\[
+ N(E)/W(E)\le1-(1-K)\sqrt{A/E}\le1-pH/E\le(1-H/E)^p .
+\]
+Thus $S\le ds'_d\le D_1$ by integration, giving \eqref{first} by \eqref{hat}.
+
+Take $Y=Ld^{7/5}\ge4E_0$ with fixed $L$ and $A>3Y$. On $[Y,A]$,
+\[
+ \frac{R_1(v)}{L_1(v-H)^n}\le K(1-H/Y)^{-n}=o(1),
+\]
+since $\log K\sim-pa$ and $nH/Y\le(1/4+o(1))pa$. Beyond $A$ the difference $R_1(v)-L_1(v-H)^n$ is nonincreasing by the count bound just proved. This gives \eqref{high}.
+\end{proof}
+
+\section{Concentration at the minimizing time}
+For any sequence as in Section~2, give each energy $E$ probability proportional to $\ee^{-tE}$, counting multiplicities. Write $\E_t$ for expectation under this law and set
+\[
+ k_\sigma(X)=\ee^X(1-X/\sigma)_+^\sigma,\qquad
+ F_\sigma(t)=\sup_{b\in\R}\E_t k_\sigma(tE-b).
+\]
+The function $k_\sigma$ has maximum one at zero.
+
+\begin{lemma}\label{identity}
+With $P$ from \eqref{prefactor}, for a family of sequences one has
+\begin{equation}\label{kernel}
+ H-D_\sigma=\sup_{t>0}\frac1t\log\left(
+ P\ee^{Ht}\sup_{\rm family}\big[T(t)F_\sigma(t)\big]\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $m=p+\sigma$. The phase bound with shift $D$ is equivalent to
+\[
+ R_\sigma(z)\le L_\sigma(m/(\ee t))^m\ee^{t(z-D)}
+ \quad\text{for all }z\in\R,\ t>0,
+\]
+since the infimum on the right occurs at $t=m/(z-D)$ for $z>D$ and is zero otherwise. Divide by the right side and set $b=tz-\sigma$. The ratio becomes exactly $P\ee^{Dt}T(t)\E_t k_\sigma(tE-b)$. Taking both suprema at fixed $t$ and solving for the largest admissible $D$ gives \eqref{kernel}.
+\end{proof}
+
+Return to \eqref{counts} and take $t=\widehat t$. Write $X=\widehat t(E-E_0)\ge0$ and omit the subscript on expectation.
+
+\begin{lemma}\label{mass}
+For the same sequence, with $A$ chosen sufficiently large depending only on $d$,
+\[
+ \Prob(X\le h)\ge c a h\quad(1/2\le h\le1/a),\qquad
+ \E X^2=O(a^{-2}),
+\]
+where $c>0$ is absolute.
+\end{lemma}
+\begin{proof}
+All choices of $A$ can be made before $\widehat t$ is known. On $t_0\le t\le2t_*$ impose
+\[
+ (4\pi t)^p\sum_{E\ {\rm from}\ N_1}(1+(tE)^2)\ee^{-tE}
+ \le\ee^{-2Ct_*}.
+\]
+This is possible since the left side is at most a constant times $2^p T_1(t/2)$ and the gamma tail bound in Lemma~\ref{complete} applies. At $\widehat t$ the total normalized mass is $\ee^{-H\widehat t}=\exp(-(1+o(1))Ct_*)$.
+
+For the first piece the error from rounding, in normalized mass on $[0,h]$, total mass or second moment in $X$, is $O((4\pi\widehat t)^p)$. Indeed the counts differ by at most one, so integration by parts bounds the error before normalization by the total variation of $\ee^{-X}$, $\ee^{-X}\mathbf1_{[0,h]}$ or $X^2\ee^{-X}$ on $X\ge0$, times $\ee^{-\widehat t E_0}$. Both errors above are $o(a)$ relative to the total mass.
+
+For the unrounded first piece put $q=\widehat t E_0/p$. By \eqref{hat}, $q-1\asymp a$, since $p^{-1/2}=o(a)$. Its weighted density in $X$ is proportional to
+\[
+ w(X)=\ee^{-X}\left(1+\frac{X}{pq}\right)^{p-1}.
+\]
+The upper bound $\log(1+u)\le u$ gives $w(X)\le\exp(-c_1 aX)$ for some absolute $c_1>0$. For $0\le X\le1/a$, $\log(1+u)\ge u-u^2/2$ gives $\log w(X)\ge-O(aX+X^2/p)\ge-O(1)$. Hence $\int w\asymp1/a$ and $\int X^2w=O(a^{-3})$ on the positive half-line. Normalizing and restoring the two errors proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{example}]
+Lemmas~\ref{complete}, \ref{yang} and \ref{transfer} give the upper bound on the gap. For the converse take $t=\widehat t$ and $b=\widehat t E_0$ in Lemma~\ref{identity}. Since $T(\widehat t)=\ee^{-H\widehat t}$,
+\[
+ (H-D_\sigma)\widehat t\ge\log(P\,\E k_\sigma(X)).
+\]
+
+For $0\le X\le\sigma/2$ we have $k_\sigma(X)\ge\exp(-X^2/\sigma)$ by the logarithm series. First suppose $\sigma=o(p)$. Take $h=\tfrac12\min(\sqrt\sigma,1/a)$ in Lemma~\ref{mass}. Then $\E k_\sigma\ge c_2\min(1,a\sqrt\sigma)$ and Stirling gives
+\[
+ \log(P\,\E k_\sigma)\ge
+ \min\{\tfrac12\log(p/\sigma),\log(a\sqrt p)\}-O(1)
+ =M-O(1).
+\]
+Here $M\to\infty$.
+
+If $\sigma\ge\delta p$ for fixed $\delta>0$, then for large $d$ we have $k_\sigma(X)\ge1-X^2/\sigma$ everywhere, since the right side is nonpositive for $X\ge\sigma/2$ when $\sigma\ge4$. Consequently
+\[
+ \log(P\,\E k_\sigma)\ge\ell-O(1/\sigma)-O(a^{-2}/\sigma)
+ =(1-o(1))\ell,
+\]
+because $\ell\asymp_\delta p/\sigma$ and $pa^2\to\infty$. This relative error is essential for arbitrarily large orders. Every sequence of orders has a subsequence of one of the two types. Since $\widehat t/t_*\to1$, \eqref{kernel} proves \eqref{sharp} uniformly. Finally $S\le ds'_d\le D_1$ and \eqref{shift} give the count assertion.
+\end{proof}
+
+\section{A local counting question for domains}
+Can one replace the logarithmic loss for the first mean by a smaller order? The following equivalent condition involves only the number of levels in one interval at a time. Its length in the original energy variable is $1/t\asymp d^{2/5}$.
+
+\begin{theorem}\label{question}
+For Dirichlet spectra the estimate $c_d-r_{d,1}=o(d^{-3/5}\log d)$ holds if and only if, along every sequence $t/t_*\to1$,
+\begin{equation}\label{window}
+ \sup_{\Omega}\sup_{y\in\R}(4\pi t)^p\ee^{Ct-y}
+ \#\{j:y-1<t\lambda_j\le y\}\le d^{-1/2+o(1)} ,
+\end{equation}
+where $\Omega$ ranges over open sets of volume one.
+\end{theorem}
+\begin{proof}
+For a fixed domain let $Q_t$ be the largest probability of such a unit interval under the law of $tE$. Since $k_1\ge2/\ee$ on $[-1,0]$,
+\[
+ (2/\ee)Q_t\le F_1(t)\le Q_t\left(1+\sum_{j=0}^\infty (j+2)\ee^{-j}\right).
+\]
+For the upper bound split $X=tE-b$ into $(0,1]$ and $(-j-1,-j]$ for integers $j\ge0$. Also $\ee^{-y}\le\ee^{-tE}\le\ee^{1-y}$ in the interval of \eqref{window}. Thus its left side is comparable, with absolute constants, to $\sup_\Omega\ee^{Ct}T_\Omega(t) F_{1,\Omega}(t)$.
+
+Since $P\asymp\sqrt d$ at order one, \eqref{kernel} proves necessity. Conversely fix $\epsilon>0$ and test $D=C-\epsilon\log d/t_*$. For $z\ge Y$ use \eqref{high}. At a violating energy $\lambda_1<z<Y$ take $t=n/(z-D)$, so $t/t_*$ is bounded below. If $t/t_*\to\infty$ the factor $\ee^{(D-C)t}$ beats $P$, and any positive finite limit other than one is excluded by \eqref{local}. At limit one the ratio in Lemma~\ref{identity} is at most $d^{-\epsilon+o(1)}$ by \eqref{window}. This excludes all subsequences and proves sufficiency.
+\end{proof}
+
+For the sequence of Theorem~\ref{example}, take $t=\widehat t$ and $y=\widehat t E_0+1$. Lemma~\ref{mass} gives $Q_t\ge ca$, and $\ee^{Ct}T(t)$ is bounded below by \eqref{hat}. The left side for this sequence is therefore at least a constant times $d^{-2/5}$. The missing factor $d^{1/10}$ can already be seen in one interval.
+
+\subsection*{Use of AI systems}
+Codex (OpenAI) developed the arguments and wrote this draft. Claude (Anthropic) checked an earlier version of the construction and then this draft.
+
+\begin{thebibliography}{B}
+\bibitem{B} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
+\bibitem{P} \emph{A sharp shifted P\'olya inequality in high dimensions}, companion paper.
+\end{thebibliography}
+\end{document}

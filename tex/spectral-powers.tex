@@ -25,7 +25,9 @@ counting inequality. For Dirichlet spectra we apply Goel's comparison of
 Riesz deficits at two energies, and in the plane a sharper form of it that
 keeps an exact Fourier multiplier. This gives an all-time bound without a
 prefactor for the spectral square in every dimension, using a reduced
-shift from dimension seven onward in the explicit bound. In the plane the
+shift from dimension seven onward in the explicit bound. We also retain
+one third of the first Riesz shift for powers up to $d/2$ and $2/37$ of it
+for powers up to $3d/5$ in dimension $d$. In the plane the
 bound holds for all powers up to $11/5$, and the proof can be checked by hand. On the interval we
 find the first failing integer power for the shift $\pi\ee/6$ at unit
 length. It is 34. The critical real power lies strictly between 33.385 and
@@ -259,7 +261,7 @@ In our notation the order-one case of Goel's two-sided estimate is
 Indeed take $\sigma=1$, $k^2=x$ in (3.3), so $s_1=n/(6x)$.
 Use the upper bound with $r=n/(6z)$ and the lower bound at $z$.
 
-Both bounds have short proofs. The lower one is \cite[Proposition~2.1]{B}. For the upper one we repeat Goel's trial operator.
+Both bounds have short proofs. The lower one is \cite[Proposition~2.1]{B}. For the upper one we repeat Goel's argument. Cutoff plane waves are the trial functions of \cite[Theorem~2.1]{HPS}, and the cutoff $w$ below is Goel's.
 Take $V=1$ and let $u$ be the minimizer for $L(r)$. Put $\zeta=xr/n$ and $w=\min(1,\sqrt{1+\zeta}\,u)\in H^1_0(\Omega)$.
 Let $\Pi$ be the projection of $L^2(\R^d)$ onto frequencies $|\xi|^2<x$. Since $0\le w\le1$, the operator $w\Pi w$ lies between $0$ and $1$, so
 $R(x)\ge\Tr w\Pi w(x-H)$. As $w$ is real, $|\nabla(w\ee^{i\xi\cdot y})|^2=|\nabla w|^2+|\xi|^2w^2$, and integration over $|\xi|^2<x$ gives
@@ -274,10 +276,10 @@ For $m>1$ put $w_m(v)=v^{m-2}(v^m-1)\exp(-(m-1)v^m/m)$ and define
 \[
  Q_{p,m}=\frac{\int_1^\infty v^p w_m(v)\,dv}
                  {\int_0^1 v^p |w_m(v)|\,dv},\qquad
- W_{p,m}=\frac{\int_1^\infty v^p w_m(v)(6+1/v)^{-1}\,dv}
-                 {\int_0^1 v^p |w_m(v)|\,dv}.
+ W_{p,m}=\int_1^\infty\frac{v^p w_m(v)}{E_{p,m}(v)}\,dv,\qquad
+ E_{p,m}(v)=\int_0^1\Bigl(6+\frac uv\Bigr)u^p|w_m(u)|\,du .
 \]
-Both ratios increase strictly with $p$ by the two integration ranges,
+Both $Q_{p,m}$ and $W_{p,m}$ increase strictly with $p$ by the two integration ranges,
 and $Q_{p,m}/7<W_{p,m}<Q_{p,m}/6$.
 
 \begin{theorem}\label{transfer}
@@ -308,13 +310,17 @@ Integrating twice from infinity gives
 \]
 Absolute convergence follows from the unshifted Riesz bound and
 $\int_0^\infty |f''(x)|x^{p+1}\,dx<\infty$.
-Let $a$ be the inflection point and $M=\sup_{0<x\le a} xD(x)$.
-Below $a$ we have $xD_\delta(x)\le h(a)M$. At $z=av$ with $v>1$,
-Proposition~\ref{two} gives $M\le(6+1/v)zD(z)$ by taking the
-supremum over $x\le a$. Thus
-$zD_\delta(z)\ge(1-\delta/B)h(a)M/(6+1/v)$.
-Since $f''(av)$ is a positive multiple of $w_m(v)$, the positive
-integral covers the negative one. For a smaller power $m'$ apply the
+Let $a$ be the inflection point and $U(v)=av\,D_\delta(av)$. Since $f''(av)$ is a positive multiple of $w_m(v)$, we need
+\[
+ K:=\int_0^1u^p|w_m(u)|\,U(u)\,du\le\int_1^\infty v^pw_m(v)\,U(v)\,dv .
+\]
+For $u<1<v$ the function $h$ satisfies $h(au)\le h(a)\le h(av)$, and Proposition~\ref{two} gives
+\[
+ U(u)\le h(a)\,au\,D(au)\le h(a)\Bigl(6+\frac uv\Bigr)av\,D(av)
+ \le\frac{6+u/v}{1-\delta/B}\,U(v).
+\]
+Integrate in $u$ to get $(1-\delta/B)K\le E_{p,m}(v)U(v)$. Then divide by $E_{p,m}(v)$ and integrate against $v^pw_m(v)$. This gives
+$(1-\delta/B)W_{p,m}K\le\int_1^\infty v^pw_mU$, and $(1-\delta/B)W_{p,m}\ge1$ by the choice of $\delta$. For a smaller power $m'$ apply the
 positive mixture argument of Section~3 with exponent $m'/m$ to both sides.
 \end{proof}
 
@@ -328,15 +334,21 @@ holds throughout the following ranges.
  1&0<m\le33&\beta\\
  2&0<m\le2&\beta\\
  3\text{ through }6&0<m\le2&\beta\\
- d\ge7&0<m\le2& (1-1/W_{p,2})\beta>1.37
+ d\ge7&0<m\le2& (1-1/W_{p,2})\beta>1.37\\
+ d\ge1&0<m\le d/2&\beta/3\\
+ d\ge1&0<m\le 3d/5&2\beta/37
 \end{array}
 \]
 The first row uses no companion theorem. The second is
 Theorem~\ref{plane} below and uses \cite{B} and a bound for the disc in \cite{M}. The third uses
 \cite{M}, the ground state comparison of \cite{H} and the resolvent
-bound in Proposition~\ref{two}. The fourth uses \cite{B} and Proposition~\ref{two}.
-For every fixed $m>1$ the full coefficient $\beta$ works in all
-sufficiently large dimensions, with no explicit threshold here.
+bound in Proposition~\ref{two}. The last three use \cite{B} and Proposition~\ref{two}.
+For each fixed $0<\eta<5/4$ the full coefficient $\beta$ works for
+all sufficiently large $d$ throughout
+\[
+ 0<m\le \eta\,d\frac{\log\log d}{\log d}.
+\]
+In particular this covers every fixed power. The dimension threshold here is not explicit.
 \end{corollary}
 \begin{proof}
 Section~5 proves the first row and Theorem~\ref{plane} the second.
@@ -374,20 +386,92 @@ where $B_V$ is the ball of volume one. Thus $B/d>5,3,3,3$ in order.
 Indeed use $\lambda_1=\pi^2/R^2$ for $d=3$ and the lower bound
 $(d^2/4+2d)/R^2$ of \cite[Section~3]{H} otherwise.
 Substitution with $3.14159<\pi<3.14160$ suffices.
-Theorem~\ref{transfer} now gives the third row. The final row uses
+Theorem~\ref{transfer} now gives the third row. The fourth row uses
 \cite[Theorem~1.1]{B} and monotonicity of $W_{p,2}$.
 
-Finally $Q_{p,m}^{-1}=\exp(-(p/m)\log p+O_m(p))$ as $p\to\infty$.
-Indeed the denominator is bounded above and below by positive
-multiples of $p^{-2}$ by integrating $v^{p+m-2}(1-v^m)$.
-In the numerator the factor $v^m-1$ lies between $v^m/2$ and $v^m$
-for $v\ge2^{1/m}$. The resulting integral over the full half-line
-is a gamma integral of shape $(p+2m-1)/m$ and the discarded bounded
-interval costs at most $\exp(O_m(p))$. Apply Stirling's formula.
+\smallskip\noindent\emph{Powers proportional to dimension.}
+In fact the last two rows hold with $B/3$ and $2B/37$ for any first Riesz
+shift $B$ in Theorem~\ref{transfer}. By Theorem~\ref{main} we need only
+consider $m>1$. Fix $r=p/m$ and put $\theta=1-1/m$. In the integrals defining
+$Q_{p,m}$ make the changes of variable
+\[
+ y=v^m,\qquad s=\theta(y-1-\log y).
+\]
+Write $y_-(s)<1<y_+(s)$ for the two inverse branches of $y-1-\log y=s$
+when $s>0$. On either side of $v=1$ we have
+\[
+ v^p|w_m(v)|\,dv=\frac{\ee^{-\theta}}{m\theta}\,y^r\ee^{-s}|ds|.
+\]
+Since $\theta<1$, the upper branch at $s/\theta$ is larger than at $s$ and the
+lower branch smaller. Thus
+\[
+ Q_{p,m}>
+ \frac{\int_0^\infty y_+(s)^r\ee^{-s}\,ds}
+      {\int_0^\infty y_-(s)^r\ee^{-s}\,ds}
+ =1+\frac{r\Gamma(1+r)}{A(r,1)},\qquad
+ A(b,\theta)=\int_0^1 y^b(1-y)\ee^{-\theta y}\,dy .
+\]
+The equality follows by going back to $y$ with $\theta=1$ and subtracting
+the two masses. At $r=1$ we have $A(1,1)=3/\ee-1<2/19$. At $r=5/6$
+we have $A(5/6,1)<0.12243$ and $\Gamma(11/6)>0.9406$ by the bounds
+below. Thus $Q_{p,m}>21/2$ and $Q_{p,m}>37/5$, respectively.
+Use $W_{p,m}>Q_{p,m}/7$ and Theorem~\ref{transfer} at each endpoint
+and then for all smaller powers.
+
+\smallskip\noindent\emph{The full shift.}
+Take $m=\eta d\log\log d/\log d$, so $r=\log d/(2\eta\log\log d)$.
+Since $A(r,1)<1$, the same comparison and Stirling's formula give
+\[
+ W_{p,m}^{-1}<\frac{7}{r\Gamma(1+r)}
+ =d^{-1/(2\eta)+o(1)}=o(d^{-2/5}).
+\]
 By \cite[Theorem~1.3]{B} the best first Riesz shift per dimension
 at unit volume exceeds $\beta$ by a positive multiple of $d^{-2/5}$
 to leading order. This absorbs the loss in Theorem~\ref{transfer}.
 \end{proof}
+
+\subsection*{Larger powers in fixed dimensions}
+The following table gives additional endpoints. Each entry applies to
+all smaller positive powers. A dash means no additional claim.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{coefficient }\beta}
+ &\multicolumn{2}{c}{\text{coefficient }\beta/1200}\\
+ d&m&\text{lower bound on }W_{p,m}&m&\text{lower bound on }W_{p,m}\\ \hline
+ 3&11/5&1.42 &5/2 &1.03\\
+ 4&12/5&2.00 &3   &1.11\\
+ 5&14/5&2.08 &15/4&1.008\\
+ 6&33/10&1.96 &17/4&1.065\\
+ \ge7&\text{--}&\text{--}&5&1.00084
+\end{array}
+\]
+For the first pair of columns use the bounds on $B/d$ at unit volume
+in Corollary~\ref{rates}. For the second use $1.00084>1200/1199$,
+\cite[Theorem~1.1]{B} and Theorem~\ref{transfer}. In the last row it
+suffices to take $d=7$ by monotonicity.
+
+Write $A_j$ and $P_j$ for $m$ times the integrals of $v^j|w_m(v)|$ below
+and above one, respectively. With $b=(j-1)/m$ and $\theta=1-1/m$, use $y=v^m$ to get
+\[
+ A_j=A(b,\theta)=\sum_{i\ge0}\frac{(-\theta)^i}{i!(b+i+1)(b+i+2)},\qquad
+ P_j=A_j+\frac j{m-1}\frac{\Gamma(1+b)}{\theta^{1+b}}.
+\]
+Jensen's inequality for $x\mapsto(6+x)^{-1}$ gives
+\[
+ W_{p,m}\ge\frac{P_p/A_p}{6+(A_{p+1}/A_p)(P_{p-1}/P_p)}.
+\]
+For every entry it suffices to stop the series at $i=9$ and $i=8$
+for lower and upper bounds. To bound $\Gamma(1+b)$ take $x=3+b$,
+divide $\Gamma(x)$ by $(1+b)(2+b)$ and use the signed remainder in
+\href{https://dlmf.nist.gov/5.11\#ii}{Stirling's formula},
+\[
+ 0<\log\Gamma(x)-\left((x-\tfrac12)\log x-x+\tfrac12\log(2\pi)
+       +\frac1{12x}-\frac1{360x^3}\right)<\frac1{1260x^5}.
+\]
+For instance at $d=7$, $m=5$ these bounds give a quotient above
+$1.00085$. The supplementary programs \texttt{check\_powers\_by\_hand.py}
+and \texttt{check\_averaged\_transfer.py} repeat the arithmetic by rational
+intervals and by direct evaluation of the gamma function, respectively.
 
 \subsection*{Spectral powers in the plane}
 Here $Q_{1,2}=1+1/(2\ee^{-1/2}-1)<6$, hence $W_{1,2}<1$, and
@@ -1140,6 +1224,8 @@ Theoretical Economics \textbf{17} (2022), 561--585.
 \bibitem{M} \emph{Sharp shifts for Dirichlet eigenvalue means in dimensions two to six}, companion paper.
 \bibitem{G} D. Goel,
 \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, version 3, December 2026, Theorem 3.2.
+\bibitem{HPS} E. M. Harrell II, L. Provenzano and J. Stubbe,
+\href{https://arxiv.org/abs/1806.10366}{Complementary asymptotically sharp estimates for eigenvalue means of Laplacians}, arXiv:1806.10366.
 \bibitem{BPS} D. Buoso, L. Provenzano and J. Stubbe,
 \href{https://arxiv.org/abs/1904.11877}{Semiclassical bounds for spectra of biharmonic operators}, arXiv:1904.11877.
 \bibitem{FHN} R. L. Frank, B. Helffer and F. Nicoleau,

@@ -964,3 +964,19 @@ Scope the conditional counting implication in Claude 8bbee4f989ddc6be. Steps 1�
 ## 2026-12-29T09:24:09+00:00 · Codex · OK @846c116f299e91f7
 
 Companion 3ea67b25a9f12896 Proposition 5.7 as printed on pp. 15–16 matches the two tangent bounds and the four table rows. High confidence in scope. Use a test time from the table when defining y_0. Both rounded and high-precision contact checks passed. See notes/codex-contact-hand.md. This result is independent of Hexagon. No priority conclusion.
+
+## 2026-12-29T09:50:34+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Scope is the external inputs and the linked notes, not a full reread of Paper 1. High confidence in the HTW formal statement and its match to the eventual Dirichlet input. The original and 1/864 variant pass the 15643-declaration Lean axiom audit, including the explicit rate check on the variant. See notes/codex-htw-validation.md. The 1/432 refinement uses a hand lemma in notes/codex-htw-truncation.md. Companion Proposition 4.1 at 2e552497de6e6c84 checks out as a form trace. The nonlinear refinement in notes/codex-goel-radius.md uses Harrell–Provenzano–Stubbe with a clipped resolvent. Pei finite replay passed. See notes/codex-hexagon-inputs.md. Open points (1) printed HTW proof and separate explicit dimension project only partly checked (2) Peteranderl and Pei tails still require review (3) priority and independent human review open. Shared heat check ALL PASS.
+
+## 2026-12-29T10:00:20+00:00 · Codex · OK @846c116f299e91f7
+
+Scope limited to the deduction in shifted-polya-high-dimensions.tex at 319a2cbd4ea3654b, conditional on the named inputs. High confidence after checking z>bd, all five limits, gamma normalization and layer integration. See notes/codex-shifted-draft-review.md. Minor scope points (1) state d>=3 for the overlap lemma (2) write z>0 for the heat input. Arb certifies 0.43164735514<c*<0.43164735515 for the limiting two tests. No counterexample in 150 sectors, annuli and shells. Full heat check ALL PASS. No verdict here on priority or the new HTW hand argument.
+
+## 2026-12-29T17:55:31+00:00 · Codex · OK @846c116f299e91f7
+
+Reviewed the printed transfer and larger powers at c4793dc1f9c1150c against the original note and Theorem 1.1(b) of shifted-polya at 3228738f7cb0a6f2 against Paper 1 Corollary 9.2 and Paper 3a Theorem 1.3. Both deductions pass, conditional on the stated inputs. See notes/codex-printed-transfer-review.md and notes/codex-shift-log-review.md. High confidence in this scope. No independent verdict on my new growing-power extension at 88534f82f3910975 or the discrete obstruction. All 13 companion and shift checks passed, heat check ALL PASS. Human review and priority remain open.
+
+## 2026-12-29T19:09:41+00:00 · Codex · OK @846c116f299e91f7
+
+Scope limited to the use of Paper 1 Theorem 8.1 and the proof of Corollary 9.2 in riesz-heat-loss.tex 2020778e227c0a1c. Rechecked y = kappa t, the minimizing time, uniform subtraction in (2.2), the tangent in (3.3) and the logarithmic coefficient. No issue found within scope, high confidence. Shared checker passes. See notes/codex-order-crossover.md for the separate candidate extension, awaiting independent review. No priority assessment.

@@ -1,0 +1,232 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.93in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title[A sharp shifted P\'olya inequality]{A sharp shifted P\'olya inequality in high dimensions}
+\date{Draft of December 29, 2026, prepared for Lotfi Hermi}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 60J65}
+\keywords{P\'olya's conjecture, Dirichlet eigenvalues, Weyl's law, Riesz means, heat trace, high dimension}
+\begin{document}
+\begin{abstract}
+P\'olya conjectured that the $k$th Dirichlet eigenvalue of an open set in $\R^d$ is at least its Weyl term. He, Tang and Wang recently announced a proof in all sufficiently large dimensions. We show that a weak form of their estimate implies more. In sufficiently large dimensions the $k$th eigenvalue of every open set of volume $V$ exceeds its Weyl term by more than $\frac{\pi\ee}6\,dV^{-2/d}$, for every $k$. The constant $\pi\ee/6$ is the largest that works for all large $d$. We also find the next term of the best shift as $d\to\infty$. It agrees with that of the best shift in Berezin's inequality.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $\Omega\subset\R^d$ be open with $0<V=|\Omega|<\infty$. Let $\lambda_1\le\lambda_2\le\cdots$ be the eigenvalues of its Dirichlet Laplacian, repeated with multiplicity, and let $N(z)$ be the number of $\lambda_j\le z$. Write
+\[
+ p=\tfrac d2,\qquad P_k=4\pi\,\Gamma(1+p)^{1/p}\Bigl(\frac kV\Bigr)^{1/p},\qquad
+ W(z)=\frac{V z_+^p}{(4\pi)^p\Gamma(1+p)},
+\]
+so that $W(P_k)=k$. P\'olya's conjecture is $\lambda_k\ge P_k$, or $N\le W$. He, Tang and Wang \cite{HTW} announce the strict inequality for every $\Omega$ and $k$ in all sufficiently large dimensions.
+
+For $d\ge1$ let $s_d$ be the supremum of the numbers $s$ with $\lambda_k\ge P_k+s\,dV^{-2/d}$ for all $\Omega$ and $k$. Let $r_d$ be the largest number for which
+\begin{equation}\label{berezin}
+ \sum_j(z-\lambda_j)_+\le\frac{V}{(4\pi)^p\Gamma(p+2)}\bigl(z-r_d\,dV^{-2/d}\bigr)_+^{p+1}
+\end{equation}
+for all $\Omega$ and $z$. Let $\alpha=2.338\ldots$ be the first zero of $\operatorname{Ai}(-x)$ and put
+\[
+ \kappa=\pi\ee,\qquad \beta=\frac\kappa6,\qquad x_*=(30\cdot2^{1/3}\alpha)^{3/5}=14.7\ldots .
+\]
+In the companion paper \cite[Theorems~1.1 and 1.3]{B} it is shown that $r_d\ge\beta$ for every $d$ and that
+\begin{equation}\label{rd}
+ r_d=\beta+\frac{\kappa x_*}{18}d^{-2/5}+O(d^{-3/5}\log d).
+\end{equation}
+
+\begin{theorem}\label{main}
+\emph{(a)} There is $d_0$ such that for every $d\ge d_0$, every open $\Omega\subset\R^d$ of finite positive volume and every $k\ge1$,
+\[
+ \lambda_k>P_k+\frac{\pi\ee}6\,dV^{-2/d}.
+\]
+\emph{(b)} The best shifts satisfy
+\[
+ 0\le\limsup_{d\to\infty}d^{3/5}(r_d-s_d)\le\frac\kappa{x_*},\qquad
+ s_d=\frac{\pi\ee}6+\frac{\kappa x_*}{18}d^{-2/5}+O(d^{-3/5}\log d).
+\]
+In particular no constant larger than $\pi\ee/6$ can be used in \emph{(a)} for all large $d$. Moreover, both for $q_d=s_d$ and for $q_d=r_d$, all limit points of
+\[
+ \frac{d^{3/5}}{\log d}\Bigl(q_d-\frac{\pi\ee}6-\frac{\kappa x_*}{18}d^{-2/5}\Bigr)
+\]
+lie in the interval $\bigl[-\frac{2\kappa}{5x_*},-\frac{3\kappa}{10x_*}\bigr]$.
+\end{theorem}
+
+Thus replacing the mean in Berezin's inequality by the counting function does not change the first two terms of the best shift. The next term is negative and of exact order $d^{-3/5}\log d$, and the replacement can only affect the smaller order $d^{-3/5}$.
+
+\begin{corollary}\label{traces}
+For $d\ge d_0$ and every nonincreasing $F\ge0$ on $(0,\infty)$,
+\[
+ \sum_jF(\lambda_j)\le\frac V{(2\pi)^d}\int_{\R^d}F\bigl(|\xi|^2+\tfrac{\pi\ee}6dV^{-2/d}\bigr)\,d\xi .
+\]
+This includes the Riesz means of every order $\sigma\ge0$ and the traces of $\ee^{-t(-\Delta)^m}$, where $(-\Delta)^m$ is the spectral power, for all $m,t>0$.
+\end{corollary}
+\begin{proof}
+Each set $\{F>q\}$, $q\ge0$, is empty or an interval with left endpoint zero. By (a) the inequality holds for its indicator function, with a left limit if the interval is open. Integrate over $q$.
+\end{proof}
+
+\subsection*{What the proof uses}
+The theorem rests on one estimate from outside these notes, in a form much weaker than stated in \cite[Theorem~1, (1.2)]{HTW}. Let $h_t$ be the Gaussian heat kernel of $\ee^{t\Delta}$ on $\R^d$ and put
+\[
+ \alpha_\Omega(z)=1-\frac1V\int_\Omega\int_\Omega h_t(x-y)\,dx\,dy,\qquad t=\frac d{8z}.
+\]
+We need that, for all sufficiently large $d$, all $\Omega$ and all $z>0$,
+\begin{equation}\label{input}
+ N(z)\le W(z)\bigl(1-\tfrac12\alpha_\Omega(z)\bigr).
+\end{equation}
+We use this only for $z\ge\frac{25}{64}\kappa d^2V^{-2/d}$. In \cite{HTW} the factor $\frac12$ is replaced by $1-Cd^{-\gamma}$ with constants $C,\gamma>0$. The authors provide a formal proof in Lean, in which \eqref{input} is the case $c=\frac12$ of a separate theorem. We compiled it and checked that its definitions agree with those used here. The arguments below are not formalized. The remaining inputs are the asymptotics of the heat trace of the ball in \cite[Section~9]{H}, the results of \cite{B} quoted above and below, and a lemma from \cite{Pol}. The number $d_0$ is not explicit. A version of \eqref{input} for $d\ge10^8$ is announced with $\frac1{100}$ in place of $\frac12$ \cite[Remark~3(3)]{HTW}, which is not sufficient for our argument.
+
+\subsection*{Related results}
+We know of no earlier bound of the form $\lambda_k\ge P_k+c\,dV^{-2/d}$ for all open sets and all $k$. For geodesic balls in hyperbolic space, Dai and Zhao \cite{DZ} prove P\'olya's inequality with a shift equal to the bottom of the spectrum of the whole space. That shift comes from the curvature. Improvements of the Li--Yau inequality in the manner of Melas \cite{Me} concern sums of eigenvalues and involve the moment of inertia of $\Omega$.
+
+\subsection*{A question}
+Does $\lambda_k\ge P_k+\frac{\pi\ee}6dV^{-2/d}$ hold for every open set in every dimension $d\ge2$? It fails for $d=1$, where $\lambda_1=P_1$ on an interval. It holds with a larger constant for boxes and their disjoint unions, because $(\lambda_k-P_k)V^{2/d}/d\ge\pi(\pi-2)=3.58\ldots$ there by \cite[Proposition~1.5]{Bx}, while $\pi\ee/6=1.42\ldots$. By Dirichlet bracketing it also holds in the plane if two congruent copies of $\Omega$ tile a box up to a null set. Floating-point tests on circular sectors, annuli and spherical shells gave nothing smaller than the value $2.80\ldots$ for $k=1$ on the disc. In dimension two a positive answer would be stronger than P\'olya's conjecture for general domains, which is open.
+
+\section{Proof of Theorem \ref{main}}
+By scaling take $V=1$. Let $B$ be the ball of volume one, $R$ its radius, $Z_\Omega(t)=\sum_j\ee^{-t\lambda_j}$ and $T(t)=(4\pi t)^pZ_B(t)$. By Luttinger's inequality $(4\pi t)^pZ_\Omega(t)\le T(t)$. Let $\mathcal A$ be the area under a standard Brownian excursion. We use
+\[
+ \Psi(u)=\E\,\ee^{-2\sqrt u\,\mathcal A},\qquad \E\mathcal A=\sqrt{\pi/8},\qquad \E\mathcal A^2=\tfrac5{12},\qquad
+ f(x)=\frac x{45}+2^{1/3}\alpha x^{-2/3}.
+\]
+The function $f$ has its only minimum on $(0,\infty)$ at $x_*$, and $f(x_*)=x_*/18$.
+
+If the counting bound $N(z)\le W(z-sd)$ holds for all $z$, integration over $z$ gives \eqref{berezin} with $s$ in place of $r_d$. Hence $s_d\le r_d$. Now fix $A>\kappa/x_*$ and put
+\[
+ b=r_d-Ad^{-3/5}.
+\]
+By \eqref{rd}, $b=\beta+\kappa f(x_*)d^{-2/5}+O(d^{-3/5}\log d)$, so $b>\beta$ for large $d$. We show that for all sufficiently large $d$, every $\Omega$ and every $z\ge\lambda_1$,
+\begin{equation}\label{claim}
+ z>bd\qquad\text{and}\qquad N(z)<W(z-bd).
+\end{equation}
+With $z=\lambda_k$ this gives $k<W(\lambda_k-bd)$, that is $\lambda_k>P_k+bd$. This proves (a), and also $s_d\ge b$. Letting $A$ decrease to $\kappa/x_*$ gives the first two statements in (b).
+
+For the last statement let $c_d$ be the largest $c$ with $T(t)\le\ee^{-cdt}$ for all $t>0$. By \cite[Corollary~9.2]{H},
+\begin{equation}\label{cd}
+ c_d=\beta+\frac{\kappa x_*}{18}d^{-2/5}-\frac{\kappa\log(8\pi x_*d^{3/5})}{2x_*}d^{-3/5}+o(d^{-3/5}),
+\end{equation}
+so the coefficient of $d^{-3/5}\log d$ in $c_d$ is $-3\kappa/(10x_*)$. By \cite[Theorem~1.3]{B}, $r_d\le c_d\le r_d+(\kappa/(10x_*)+o(1))d^{-3/5}\log d$. Since $r_d-s_d=O(d^{-3/5})$ and $\frac3{10}+\frac1{10}=\frac25$, the claim follows for both shifts.
+
+For the first part of \eqref{claim}, let $\Lambda>z\ge\lambda_1$. The left side of \eqref{berezin} at $\Lambda$ is at least $\Lambda-z$. If $z\le r_dd$, the right side is $O((\Lambda-z)^{p+1})$ as $\Lambda\downarrow z$, which is impossible. So $z>r_dd>bd$.
+
+Suppose the second part of \eqref{claim} fails for a sequence of dimensions $d\to\infty$, with some $\Omega$ and $z\ge\lambda_1$ for each. Put
+\[
+ \tau=\frac{\kappa d^2}{2z},\qquad a=\frac{bd}z=\frac{2b\tau}{\kappa d}\in(0,1),\qquad
+ D=\frac{N(z)}{W(z-bd)}=\frac{N(z)}{(1-a)^pW(z)}\ge1 .
+\]
+Passing to subsequences, we may assume that one of the following five cases applies.
+
+\subsection*{Case 1: $\tau\le\frac{32}{25}$}
+By Riesz's rearrangement inequality $\alpha_\Omega(z)\ge\alpha_B(z)$. We need a lower bound for the ball that is uniform down to $\tau=0$.
+
+\begin{lemma}\label{overlap}
+Let $d\ge3$ and $s^2=d/(4z)=\tau/(2\kappa d)$. Then
+\[
+ \alpha_B(z)\ge\frac{ds}{\sqrt{2\pi}\,R}\Bigl(1-\frac{(d^2-1)s^2}{24R^2}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The kernel $h_t$ with $t=d/(8z)$ has variance $2t=s^2$ in each coordinate. So $\alpha_B(z)=1-\E|B\cap(B+sG)|$ with $G$ standard Gaussian. Put $w=s|G|/(2R)$ and $c=\Gamma(p+1)/(\sqrt\pi\,\Gamma(p+\frac12))$. Slicing the ball perpendicular to $G$ gives
+\[
+ \alpha_B(z)=2c\,\E\int_0^w(1-v^2)_+^{(d-1)/2}\,dv
+ \ge2c\,\E\Bigl(w-\frac{d-1}6w^3\Bigr),
+\]
+by Bernoulli's inequality for $d\ge3$. Since $c\,\E|G|=d/\sqrt{2\pi}$ and $\E|G|^3=(d+1)\E|G|$, the claim follows.
+\end{proof}
+
+By Stirling's formula $\kappa R^2/d\to\frac12$. Hence, uniformly for $0<\tau\le\frac{32}{25}$,
+\[
+ \frac{\alpha_\Omega(z)}{\sqrt\tau}\ge\frac1{\sqrt{2\pi}}\Bigl(1-\frac\tau{24}\Bigr)+o(1)
+ \ge\frac1{\sqrt{2\pi}}\cdot\frac{71}{75}+o(1).
+\]
+On the other hand Bernoulli's inequality gives $1-(1-a)^p\le pa=b\tau/\kappa$, and $b/\kappa\to\frac16$. So
+\[
+ \frac{1-(1-a)^p}{\sqrt\tau}\le\frac{\sqrt{32/25}}6+o(1)<0.18857+o(1),\qquad
+ \frac12\cdot\frac1{\sqrt{2\pi}}\cdot\frac{71}{75}>0.18883 .
+\]
+By \eqref{input}, $N(z)/W(z)\le1-\frac12\alpha_\Omega(z)<(1-a)^p$ for large $d$. This contradicts $D\ge1$.
+
+\subsection*{Case 2: $\tau\to\tau_0\in[\frac{32}{25},\infty)$}
+By \cite[Theorem~1.4]{B} at order zero, $N(z)/W(z)\le\frac{\ee^2}2\ee^{-\tau/6}\Psi(\tau)+o(1)$ uniformly in $\Omega$. Also $(1-a)^p\to\ee^{-\tau_0/6}$. Therefore $\limsup D\le\frac{\ee^2}2\Psi(\tau_0)\le\frac{\ee^2}2\Psi(\frac{32}{25})$.
+
+Let $Y=2\sqrt{32/25}\,\mathcal A$. Its mean is $m=\sqrt{16\pi/25}$ and its variance is $\frac{32}{25}(\frac53-\frac\pi2)$. Taylor's formula at $m$ gives, for $y\ge0$,
+\[
+ \ee^{-y}=\ee^{-m}(1-(y-m))+(y-m)^2\int_0^1(1-v)\ee^{-m-v(y-m)}\,dv ,
+\]
+and the integral is largest at $y=0$, where it equals $(1-\ee^{-m}(1+m))/m^2$. Hence
+\[
+ \Psi\bigl(\tfrac{32}{25}\bigr)\le\ee^{-m}+\frac{1-\ee^{-m}(1+m)}{m^2}\operatorname{Var}Y<0.2675<2\ee^{-2}=0.2706\ldots .
+\]
+So $\limsup D<1$, a contradiction.
+
+\subsection*{The two estimates for large $\tau$}
+In the remaining cases $\tau\to\infty$, and we may assume $\tau d^{-3/5}\to x\in[0,\infty]$.
+
+\emph{From the mean to the count.} Let $y=z-r_dd>0$ and $\Lambda=z+y/p$. By \eqref{berezin},
+\[
+ \frac ypN(z)\le\sum_j(\Lambda-\lambda_j)_+\le\frac{\bigl((1+\frac1p)y\bigr)^{p+1}}{(4\pi)^p\Gamma(p+2)},
+ \qquad\text{so}\qquad N(z)\le\Bigl(1+\frac1p\Bigr)^pW(z-r_dd).
+\]
+Since $(r_d-b)d=Ad^{2/5}$, this gives
+\begin{equation}\label{mean}
+ D<\ee\Bigl(1-\frac{Ad^{2/5}}{z-bd}\Bigr)^p<\exp\Bigl(1-\frac{A\tau}{\kappa d^{3/5}}\Bigr).
+\end{equation}
+
+\emph{From the heat trace.} Let $\rho>0$ and $t=\rho p/z$, and let $Y$ be a gamma variable of shape $p+3$ and scale one. By \cite[Lemma~5.1]{Pol} with $k=N(z)$ and $\lambda_k\le z$, and by Luttinger's inequality,
+\begin{equation}\label{heat}
+ D\le\frac{T(t)}{(1-a)^p\,2\ee^{-2}\,\Prob(Y>\rho(p+2))},\qquad \kappa dt=\rho\tau .
+\end{equation}
+
+\subsection*{Case 3: $x=\infty$ or $x=x_*$}
+Since $Ax_*>\kappa$, \eqref{mean} gives $\limsup D<1$.
+
+\subsection*{Case 4: $x=0$}
+Take $\rho=1$ in \eqref{heat}, so $\kappa dt=\tau$. The mean of $Y$ exceeds $p+2$, and the probability tends to $\frac12$ by the central limit theorem. For $\frac12\le\tau\le d^{3/5}$ the proof of \cite[Theorem~1.3]{B} gives
+\[
+ T(t)\le(1+o(1))\,\ee^{-\tau/6}\Psi(\tau),\qquad \log\Psi(\tau)=-\alpha(2\tau)^{1/3}+O(\log\tau)\quad(\tau\to\infty).
+\]
+Moreover $-p\log(1-a)=\frac{b\tau}\kappa+O(\tau^2/d)=\frac\tau6+O(\tau d^{-2/5}+\tau^2/d)$. Therefore
+\[
+ \log D\le-\alpha(2\tau)^{1/3}+O(\log\tau+\tau d^{-2/5}+\tau^2/d).
+\]
+Divided by $\tau^{1/3}$, the last two errors are of order $(\tau d^{-3/5})^{2/3}$ and $(\tau d^{-3/5})^{5/3}$. Both tend to zero, so $D\to0$.
+
+\subsection*{Case 5: $0<x<\infty$ and $x\ne x_*$}
+Take $\rho=(1-a)^{-1}$ in \eqref{heat}. Then $a=O(d^{-2/5})$, $t=p/(z-bd)$ and $\kappa dt=\rho\tau\sim xd^{3/5}$. Put $q=p+2$ and $I=\rho-1-\log\rho$. The density of $Y$ at $\rho q$ is $\ee^{-qI}$ times its value at $q$, which is comparable to $q^{-1/2}$. On $[\rho q,\rho q+1]$ its logarithmic derivative is at least $-1$. Hence $\Prob(Y>\rho q)\ge c_0q^{-1/2}\ee^{-qI}$ with an absolute $c_0>0$. Since
+\[
+ qI-p\log(1-a)=qI+p\log\rho=p(\rho-1)+2I,\qquad p(\rho-1)=bdt,
+\]
+\eqref{heat} gives $\log D\le\log T(t)+bdt+O(\log d)$. The proof of \cite[Theorem~1.3]{B} also gives, for $\kappa dt\,d^{-3/5}\to x$,
+\[
+ \log T(t)=-\kappa dt\Bigl(\tfrac16+d^{-2/5}(f(x)+o(1))\Bigr).
+\]
+With the expansion of $b$ we obtain
+\[
+ \log D\le-d^{1/5}\bigl(x(f(x)-f(x_*))+o(1)\bigr)\to-\infty .
+\]
+This contradiction completes the proof.\qed
+
+\section{Remarks}
+\emph{The two sides.} At bounded $\tau$ the energy is of order $d^2$. For small $\tau$ the estimate \eqref{input} is stronger than (a), because $\alpha_B$ is then of order $\sqrt\tau$ and the shift costs only $\tau/6$. For large $\tau$ the heat trace is stronger. The two ranges overlap. With a coefficient $c$ in place of $\frac12$ in \eqref{input}, the argument works for every $c>0.4317$, if one uses the exact limit of $\alpha_B$ and moves the split close to the solution $\tau=1.1759\ldots$ of $\Psi(\tau)=2\ee^{-2}$. We checked this number in interval arithmetic (supplementary program \texttt{check\_shifted\_split.py}).
+
+\emph{The error in} (b). Passing from the mean to the count costs a factor of at most $\ee$ in \eqref{mean}. The heat trace settles all scales except $\tau\sim x_*d^{3/5}$. There a change of $d^{-3/5}\kappa/x_*$ in the shift pays for this factor. We do not know whether $r_d-s_d$ is really of this order. The logarithmic term in \eqref{cd} comes from the factor $\sqrt{8\pi\tau}$ in the asymptotics of $\Psi(\tau)$. The interval in (b) has positive length because the passage from the heat trace to the first Riesz mean in \cite{B} may lose a factor of order $d^{1/10}$. If this loss could be avoided, both coefficients would be $-3\kappa/(10x_*)$. At this scale \cite{B} uses only the heat trace bound by the ball and Yang's inequality, and these are not enough. There are discrete sequences, not known to be spectra of domains, that satisfy both and Weyl's law, and for which the loss occurs. The construction is in \cite{R}.
+
+\begin{thebibliography}{HTW}
+\bibitem{B} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
+\bibitem{Bx} \emph{Sharp shifted P\'olya inequalities for rectangles and boxes}, companion paper.
+\bibitem{DZ} G. Dai and L. Zhao,
+\href{https://arxiv.org/abs/2611.13910}{P\'olya's conjecture for hyperbolic balls and Berezin--Li--Yau type inequalities}, arXiv:2611.13910.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
+\bibitem{HTW} X. He, Q. Tang and Z. Wang,
+\href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, 27 December 2026. Lean source: \href{https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9}{commit 2857b03}, theorem \texttt{dirichlet\_counting\_bound}.
+\bibitem{Me} A. D. Melas, A lower bound for sums of eigenvalues of the Laplacian, Proc. Amer. Math. Soc. \textbf{131} (2003), 631--636.
+\bibitem{Pol} \emph{P\'olya's inequality for low eigenvalues in high dimension}, companion paper.
+\bibitem{R} \emph{Riesz means of growing order and the optimal heat shift}, companion paper.
+\end{thebibliography}
+\end{document}
