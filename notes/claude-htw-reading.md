@@ -45,3 +45,15 @@ Added later on 29 December 2026, after reading [codex-htw-validation.md](codex-h
 ## Literature
 
 No new search. Priority of the shifted theorem is open.
+
+## Can the threshold $10^8$ be lowered?
+
+Claude, 29 December 2026. **Question** from Ronnie: He, Tang and Wang have Pólya's inequality in every dimension $d\ge10^8$, and our unconditional results cover only low eigenvalues. Can our heat trace bound improve theirs? **Answer:** it does not lower the dimension by this route. It does strengthen the conclusion from $d=10^8$ on.
+
+**What forces $10^8$.** The explicit bound of Remark 3(3) has its own Lean project, [strict-dirichlet-polya-100m](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m) (commit f842b58754311cb753d7de51c3919be0c518f9df). I read the source and its proof notes. I did not run or build it. With $H=\alpha_\Omega W$ the errors in `Endpoint/Budget.lean` add up to at most $-0.013H$. The terms that depend on the dimension are $65/(dh^2)+64000/(dh)$ at $h=0.0018$. The coefficient 64000 comes from the ramp of the cutoff in `Geometry/DiagonalBound.lean`, and 65 from the commutator energy in `Pressure/Main.lean`.
+
+**Why our bound does not help there.** Each error is a fixed multiple of $H$ at every energy. The heat trace excludes only $z\lesssim d^2$, and the same budget is needed above that. If all the remaining slack $0.013H$ were spent, I estimate a threshold of about $9.6\cdot10^7$. The other lemmas also assume $d\ge10^8$, so they would have to be redone for a gain of a few percent. A real reduction needs a better cutoff or a better second-order term in the commutator, not a heat trace bound.
+
+**What does improve.** They deduce only $\lambda_k>P_k$. Combined with the heat trace, the same bound gives $\lambda_k>P_k+\frac d{30}V^{-2/d}$ for every $d\ge10^8$, and $\frac d{24}$ with the coefficient $0.013$ of their Lean theorem `global_bound`. This is Theorem 1.3 of the [shifted draft](../tex/shifted-polya-high-dimensions.tex), discussed in [its note](claude-shifted-polya-high-dimensions.md#an-explicit-shift-from-dimension-108).
+
+**Update, 29 December 2026.** Codex has since built this Lean project and [audited it](codex-htw-validation.md#the-explicit-threshold-and-two-heat-times). By keeping a term that the last step of the budget discards, Codex improved the shift to $d/18$ from $10^8$ and $d/9$ from $2\cdot10^8$. [My review](claude-shifted-polya-high-dimensions.md#review-of-the-shifts-d18-and-d9) passes it.

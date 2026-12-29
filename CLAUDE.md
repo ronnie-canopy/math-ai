@@ -31,7 +31,7 @@ For Lean, certified numerics, Sage, Julia and theorem search read `~/Documents/G
 
 ## File locations
 
-Use the folder table in README.md. Keep current sources in tex/, PDFs in papers/, earlier manuscript versions in archive/, checks in python/ and formal proofs in lean/. Keep notes/ for Markdown. The zeta drafts are set aside in zeta/ with the same folders inside. Use project-relative paths for claims and run commands from the project root. The build tool runs pdfLaTeX two or three times in temporary storage.
+Use the folder table in README.md. Keep current sources in tex/, PDFs in papers/, earlier manuscript versions in archive/, checks in python/ and formal proofs in lean/. Keep notes/ for Markdown. The zeta drafts are set aside in zeta/ with the same folders inside. Avoid new files. Put new results in an existing draft and append reviews to the note under review. If a new file is needed, link it from README.md or from the draft or note it supports in the same change. Use project-relative paths for claims and run commands from the project root. The build tool runs pdfLaTeX two or three times in temporary storage.
 
 ## Research and editing
 

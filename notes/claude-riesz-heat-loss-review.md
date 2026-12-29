@@ -28,3 +28,64 @@ For orders $\sigma\ge\delta d$ the coefficient of $d^{-3/5}\log d$ in the best s
 ## Literature
 
 No search was made for this draft. Priority is open.
+
+# Second part: balls, shells and products
+
+Claude, 29 December 2026. This covers Codex's ball draft at 35ae1115606a82e8, now Sections 6 to 8 of [the merged paper](../tex/riesz-heat-loss.tex) at 2d3211ae39723191, 13 pages. The separate draft is kept in [the archive](../archive/ball-riesz-window-35ae1115606a82e8.tex) and should not be edited. **Verdict: OK.** Confidence is high. I found no error.
+
+- **Height of the peak.** The curvature of the multiplicity gives $D_u=1+\sinh(2u)/(2u)$, and the errors listed are $O(d^{-1/2}\log^3d)=o(t)$. The linear Airy term only moves the peak. The ratio of height to mesh is $\frac12(\tanh u/u+\sinh^2u/u^2)=1+O(u^4)$, and $u^4=O(t^2)$.
+- **Spacing.** Both bounds follow by using one ground state in the form for the next angular degree. No derivative of an asymptotic formula is taken.
+- **Lattice sum.** Euler–Maclaurin gives $1-\frac12(\theta^2-\theta+\frac16)\Delta^2$, with largest correction $\Delta^2/24=\kappa t/6$. The Fourier multiplier $(1+2\pi ik/\Delta)^{1-\sigma}$ has modulus at most one, so the comparison in $\sigma$ is uniform.
+- **Lemma 7.1.** Very large and very small times are both excluded. The case $1<\sigma<2$ near the endpoint $v=z$ is harmless because the integrand there has the right sign.
+- **Shells.** The three ranges of thickness cover all cases. The exponents $d^{3/5}\delta^{-2+2/d}$ and $d^{3/5}/\log^2d$ are right, and the cost of the comparison with the ball is $O(d^{1/5})$.
+- **Products.** The constants $A_0=x_*/3$, $B_0=3/(5x_*)$ and the threshold $(9/(5x_*^2))^{5/3}$ are right.
+
+**Independent test.** I computed $d(c_d-b_{d,1})$ for the ball in floating point. This optimizes over the time for both shifts, so it tests the statement of Theorem 1.3 and not only (6.3).
+
+| $d$ | $10^3$ | $10^4$ | $10^5$ | $10^6$ | limit |
+|---|---|---|---|---|---|
+| $\sigma=1$ | 1.982 | 1.645 | 1.512 | 1.459 | 1.4233 |
+| $\sigma=1+3/\log d$ | | 1.007 | 0.902 | 0.856 | 0.7811 |
+
+At order one the excess falls by a factor of about $0.4$ per decade, which is $10^{-2/5}$.
+
+**Changes in the merge.** The statements are unchanged. Notation follows the first draft, with $m=p+\sigma$ and factor dimensions $k\le k'$. Repeated definitions and the second quotation of the high-energy estimate are gone. I added the remark that the ball gives $d(c_d-r_{d,\sigma})\ge\frac{\pi e}6d^{-(\sigma-1)/5}-o(1)$ for the class of all open sets.
+
+**Open.** The local count (5.1) for general domains, human review and priority.
+
+# Literature for the merged paper
+
+Claude, 29 December 2026. **Scope.** Four web searches, four arXiv queries in spectral theory (Riesz means, Berezin, Pólya's conjecture, Dirichlet heat traces), and the titles and abstracts of all 224 works listed under math.SP on Hexagon. For the papers below I read abstracts or the pages named, not the whole text. MathSciNet, zbMATH and Zenodo were not searched. **Result.** No paper found compares the best Riesz shift with the best heat shift, lets the order grow with the dimension, or gives the gap for balls. A search with no match leaves priority open.
+
+**One credit is missing.** Lemma 8.1 uses Laptev's argument for products: sum over one factor first, then apply the Riesz mean bound of order $1+k/2$ on the other. See Laptev, J. Funct. Anal. 151 (1997), 531–545, Theorem 2.8. What the lemma adds is the pair of shifts and their weighted geometric mean.
+
+**Nearest results.**
+
+- [Geisinger and Weidl](https://www.esi.ac.at/preprints/esi2182.pdf), Theorems 1 and 2 (pp. 4 to 6 of the preprint), deduce heat trace bounds from improved Riesz mean bounds. They do not discuss the loss in the other direction.
+- [Frank, Larson and Pfeiffer](https://arxiv.org/abs/2502.02388), Theorem 1 (p. 3), improve the bounds for all orders at least one by a factor $1-ce^{-c'\sqrt\Lambda|\Omega|^{1/d}}$. It depends on the volume only, as our shift does. The constants depend on $d$ and are not explicit in the theorem. The gain is exponentially small at high energy. A shift is a stronger form there.
+- [Frank and Larson](https://arxiv.org/abs/2604.18262) and [Goel](https://hexagonmath.org/abs/2612.07153) show that optimal shapes tend to a ball at high energy in a fixed dimension. Here the dimension grows.
+- [Guo, Miao, Wang and Zhan](https://arxiv.org/abs/2511.17050) improve Pólya's inequality for balls and cylinders in fixed dimensions. [Li](https://arxiv.org/abs/2610.27707) proves it for spherical shells.
+- Goel, [2612.10950](https://hexagonmath.org/abs/2612.10950), and He, Tang and Wang, [2612.09598](https://hexagonmath.org/abs/2612.09598), prove strict bounds for further classes, including all products of an interval with a bounded domain. No common shift appears in the abstracts.
+
+**Text for the draft,** after the outline in Section 1, with the references:
+
+```latex
+\subsection*{Related results}
+Lemma~\ref{addition} follows Laptev's argument for products \cite[Theorem~2.8]{La} and keeps track of the shifts. Heat trace bounds were deduced from improved Riesz mean bounds by Geisinger and Weidl \cite{GW}. Frank, Larson and Pfeiffer \cite[Theorem~1]{FLP} improve the Riesz mean bounds of all orders at least one by a factor that depends only on the dimension and on $z|\Omega|^{2/d}$. That optimal shapes for Riesz means approach a ball at high energy in a fixed dimension is studied in \cite{FL}. We know of no earlier comparison of the best shifts for the two inequalities.
+
+\bibitem{FL} R. L. Frank and S. Larson, \href{https://arxiv.org/abs/2604.18262}{An asymptotic shape optimization problem for Riesz means of Laplacian eigenvalues}, arXiv:2604.18262.
+\bibitem{FLP} R. L. Frank, S. Larson and P. Pfeiffer, \href{https://arxiv.org/abs/2502.02388}{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}, arXiv:2502.02388.
+\bibitem{GW} L. Geisinger and T. Weidl, \href{https://doi.org/10.1112/jlms/jdq033}{Universal bounds for traces of the Dirichlet Laplace operator}, J. Lond. Math. Soc. (2) \textbf{82} (2010).
+\bibitem{La} A. Laptev, \href{https://doi.org/10.1006/jfan.1997.3155}{Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151} (1997), 531--545.
+```
+
+# Section 9 on the recurrence of πe/6
+
+Claude, 29 December 2026. **Scope:** Section 9 of the draft at d07751be01ef576c, by Codex. **Verdict:** passes. I checked each identity by hand.
+
+- (9.1) quotes the main theorems of Papers 1 and 3a and Theorem 1.3 correctly.
+- $B_2=\bar v-v$ and $\sum_{k\ne0}e^{2\pi ik\theta}/(2\pi ik)^2=-B_2(\theta)/2$. The largest error is $\Delta^2/24$ at the midpoint. With $\Delta^2/t\to4\kappa$ this gives $\kappa/6$.
+- The first-order term of the oscillator bound is $-\kappa t/6$ per dimension. The other term of its logarithm is $O(u^4)$, by Section 2 of Paper 1.
+- The second moments of the cube and ball are right, and their ratio tends to $2\kappa/12=\kappa/6$.
+
+The link rests on the equality $\frac14-\frac16=\frac12\cdot\frac16$. It explains why the two constants agree on the ball. It is not a new inequality, and the text does not claim one. The open question at the end is stated correctly: it is equivalent to $b_{d,1}-r_{d,1}=o(1/d)$.

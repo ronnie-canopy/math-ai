@@ -5,6 +5,7 @@
 \usepackage[bookmarks=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \numberwithin{equation}{section}
 \newcommand{\R}{\mathbb R}
 \newcommand{\ee}{\mathrm e}
@@ -12,11 +13,11 @@
 \newcommand{\Prob}{\mathbb P}
 \title[Riesz means and the optimal heat shift]{Riesz means of growing order and the optimal heat shift}
 \date{Draft of December 29, 2026, prepared for Lotfi Hermi}
-\subjclass[2020]{Primary 35P15; Secondary 35P20, 26D15}
-\keywords{Riesz means, Berezin inequality, heat trace, Yang inequality, high dimension}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 26D15, 60F05}
+\keywords{Riesz means, Berezin inequality, heat trace, Yang inequality, spherical shells, Cartesian products, high dimension}
 \begin{document}
 \begin{abstract}
-We bound the difference between the best shifts in the heat trace and Riesz mean inequalities for the Dirichlet Laplacian, uniformly in the order of the mean. Two estimates exchange roles at order $d^{4/5}$. At orders comparable to the dimension or larger, the logarithmic correction to the optimal heat shift carries over in full. We construct a single sequence in each large dimension that attains the asymptotic bound simultaneously at all orders. These sequences satisfy Weyl's law, Yang's inequality and heat trace domination by the ball. We make no claim that they are spectra of domains.
+We compare the best shifts in the heat trace and Riesz mean inequalities for the Dirichlet Laplacian in high dimension. For all open sets we bound their difference uniformly in the order of the mean. Two estimates exchange roles at order $d^{4/5}$, and at orders comparable to the dimension or larger the logarithmic correction to the heat shift carries over in full. At order one the bound leaves a possible logarithmic loss. We construct sequences that satisfy Weyl's law, Yang's inequality and heat trace domination by the ball and have this loss. We make no claim that they are spectra of domains. For the class of balls and spherical shells the logarithmic loss is absent. The gap between the heat coefficient and the best common Riesz coefficient is asymptotic to $\pi\ee/(6d)$ at order one, an effect of the spacing of the angular levels, and we find its transition for orders within $O(1/\log d)$ of one. On Cartesian products the full heat shift is admissible at order one whenever both factor dimensions exceed an explicit threshold, regardless of the shapes of the factors.
 \end{abstract}
 \maketitle
 
@@ -77,7 +78,40 @@ The same formula holds at $\sigma=1$ with $r'_{d,1}$ replaced by the largest $s'
 
 The example supplies the construction mentioned in \cite[final remark]{P}. It shows the limit of an argument based on these three constraints. Whether a Dirichlet spectrum can exhibit the same loss remains open.
 
-The idea is to compare two widths in the energy variable. At a time minimizing the heat bound, the example concentrates its exponentially weighted mass on the scale $d^{2/5}$ in the variable $tE$. The Riesz weight after removal of the exponential varies on the scale $\sqrt{\sigma}$. When $\sqrt{\sigma}/d^{2/5}\to\infty$ the weight sees nearly the whole mass. Section~2 gives the upper estimate, Section~3 constructs the sequence and Section~4 relates the shift exactly to concentration. Section~5 reduces the question of removing the logarithmic loss at order one to a local counting estimate.
+\subsection*{Balls, shells and products}
+A coefficient $r$ is \emph{admissible} at order $\sigma$ on a set $\Omega$ of volume $V$ if
+\begin{equation}\label{bound}
+ \sum_j(z-\lambda_j)_+^\sigma\le VL_\sigma(z-drV^{-2/d})_+^{p+\sigma}\qquad(z\in\R).
+\end{equation}
+Admissibility at order one implies admissibility at every real order $\sigma>1$ by beta integration \cite[Section~6]{B}.
+
+\begin{theorem}\label{round}
+Let $b_{d,\sigma}$ be the best common coefficient at order $\sigma$ on balls, spherical shells and disjoint unions of these sets of finite volume in $\R^d$. Then uniformly for all real $\sigma\ge1$,
+\begin{equation}\label{sharpgap}
+ d(c_d-b_{d,\sigma})=\frac{\pi\ee}{6}\,d^{-(\sigma-1)/5}+o(1).
+\end{equation}
+The same estimate holds for the best coefficient on a ball alone. In particular, if $(\sigma-1)\log d\to l\in[0,\infty]$, the left side tends to $(\pi\ee/6)\ee^{-l/5}$.
+\end{theorem}
+
+Here a spherical shell is the region between concentric spheres. An individual thin shell can have a much larger shift. On the ball the first mean therefore has no logarithmic loss. Its best coefficient has the same expansion as $c_d$ up to an error of order $1/d$. Since the ball is one of the sets in Theorem~\ref{domain}, \eqref{sharpgap} also gives the lower bound
+\[
+ d(c_d-r_{d,\sigma})\ge\frac{\pi\ee}6d^{-(\sigma-1)/5}-o(1)
+\]
+for the class of all open sets. On the ball the difference is a lattice effect. Near the maximum of the heat weights, consecutive angular degrees have spacing $\Delta$ in the scaled energy, with $\Delta^2\sim4\pi\ee t$. The largest upward relative quadrature error for the first Riesz weight is $\Delta^2/24+o(\Delta^2)$. Dividing by $t$ explains the reappearance of $\pi\ee/6$.
+
+\begin{theorem}\label{products}
+Let $\Omega=U\times W$ with factor dimensions $k\le k'$, $k+k'=d$. Fix
+\[
+ a_0>\left(\frac{9}{5x_*^2}\right)^{5/3}.
+\]
+If $k\ge a_0d^{2/3}(\log d)^{5/3}$, then $c_d$ itself is admissible at all orders $\sigma\ge1$ for every such product in sufficiently large dimension. Without a lower bound on $k$, if $W$ belongs to the class in Theorem~\ref{round}, the coefficient $c_d-o(d^{-3/5})$ is admissible uniformly over the products.
+\end{theorem}
+
+\subsection*{Outline}
+For the sequence of Theorem~\ref{example} the idea is to compare two widths in the energy variable. At a time minimizing the heat bound, it concentrates its exponentially weighted mass on the scale $d^{2/5}$ in the variable $tE$. The Riesz weight after removal of the exponential varies on the scale $\sqrt{\sigma}$. When $\sqrt{\sigma}/d^{2/5}\to\infty$ the weight sees nearly the whole mass. Section~2 gives the upper estimate, Section~3 constructs the sequence and Section~4 relates the shift exactly to concentration. Section~5 reduces the question of removing the logarithmic loss at order one to a local counting estimate. Section~6 proves a sharp form of that estimate for the ball, Section~7 passes to the Riesz means and treats shells of arbitrary thickness, and Section~8 proves the product theorem. Section~9 connects the two occurrences of $\pi\ee/6$.
+
+\subsection*{Related results}
+Geisinger and Weidl \cite[Theorem~1]{GW} derive heat trace bounds from improved estimates for Riesz means. We study how much of the optimal heat shift can be recovered in the reverse direction. Frank, Larson and Pfeiffer \cite[Theorem~1]{FLP} improve the semiclassical bound at every order at least one by a factor depending only on $d$ and $zV^{2/d}$. In fixed dimension Frank and Larson \cite[Theorem~1.1]{FL} prove convergence to a ball for asymptotically optimal convex sets at high energy in a range of Riesz orders. Our product estimate in Lemma~\ref{addition} follows Laptev's proof of \cite[Theorem~2.8]{La} for the counting function, keeping track of the two shifts. We know of no earlier comparison of the optimal heat and Riesz shifts in the joint limit considered here.
 
 \section{Two upper estimates}
 Put $C=dc_d$. The ball maximizes the heat trace. Choose a minimizing time $t_*$ for $-\log T_B(t)/t$. We use \cite[Theorem~8.1 and proof of Corollary~9.2]{H} in the form
@@ -348,14 +382,293 @@ For the upper bound split $X=tE-b$ into $(0,1]$ and $(-j-1,-j]$ for integers $j\
 Since $P\asymp\sqrt d$ at order one, \eqref{kernel} proves necessity. Conversely fix $\epsilon>0$ and test $D=C-\epsilon\log d/t_*$. For $z\ge Y$ use \eqref{high}. At a violating energy $\lambda_1<z<Y$ take $t=n/(z-D)$, so $t/t_*$ is bounded below. If $t/t_*\to\infty$ the factor $\ee^{(D-C)t}$ beats $P$, and any positive finite limit other than one is excluded by \eqref{local}. At limit one the ratio in Lemma~\ref{identity} is at most $d^{-\epsilon+o(1)}$ by \eqref{window}. This excludes all subsequences and proves sufficiency.
 \end{proof}
 
-For the sequence of Theorem~\ref{example}, take $t=\widehat t$ and $y=\widehat t E_0+1$. Lemma~\ref{mass} gives $Q_t\ge ca$, and $\ee^{Ct}T(t)$ is bounded below by \eqref{hat}. The left side for this sequence is therefore at least a constant times $d^{-2/5}$. The missing factor $d^{1/10}$ can already be seen in one interval.
+For the sequence of Theorem~\ref{example}, take $t=\widehat t$ and $y=\widehat t E_0+1$. Lemma~\ref{mass} gives $Q_t\ge ca$, and $\ee^{Ct}T(t)$ is bounded below by \eqref{hat}. The left side for this sequence is therefore at least a constant times $d^{-2/5}$. The missing factor $d^{1/10}$ can already be seen in one interval. For the ball the left side is $O(d^{-1/2})$ by Theorem~\ref{balllocal}, which is the best order.
+
+\section{The local limit on a ball}
+In this section and the next the letters $\ell,M,A,a,b,X$ and $R$ are used afresh. Let $B_d$ be the ball of volume one. As in Section~4, give each eigenvalue of $B_d$ probability proportional to $\ee^{-t\lambda_j}$, including all multiplicities, and write $E$ for the resulting random energy. Throughout this section assume
+\begin{equation}\label{time}
+ \kappa d^{2/5}t\longrightarrow x\in(0,\infty).
+\end{equation}
+
+\begin{theorem}\label{balllocal}
+For every fixed $h>0$,
+\begin{equation}\label{ballwindow}
+ \sup_y\Prob(y-h<tE\le y)=\frac{h+o(1)}{\sqrt{\pi d}} .
+\end{equation}
+For $1\le\sigma\le 2$ set $g_\sigma(s)=s_+^\sigma\ee^{-s}/\Gamma(\sigma+1)$. Then uniformly for these orders,
+\begin{equation}\label{ballkernel}
+ \sqrt{\pi d}\sup_y\E g_\sigma(y-tE)
+ =1+d^{-(\sigma-1)/5}\frac{\kappa t}{6}+o(t).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $R$ be the radius of $B_d$. Set $b=t/R^2$, $u\tanh u=\kappa t$, $v=u/b$ and
+\[
+ \nu=\ell+(d-2)/2,\quad A=\nu^2-1/4,\quad X=\sqrt b(\nu-v),
+ \qquad \widehat w=b(2v^2)^{2/3}.
+\]
+Then $u\asymp d^{-1/5}$, $b\sim 2u^2/d$, $v\asymp d^{6/5}$ and $\widehat w\asymp d^{1/5}$. We use the radial and angular decomposition from \cite[Section~9]{H}. For angular degree $\ell\ge0$ write $M_{d,\ell}$ for the multiplicity and $\lambda_{\nu,j}$ for the $j$th radial eigenvalue on the unit-radius ball. Thus $tE=b\lambda_{\nu,j}$ on this level.
+
+\subsection*{The central range}
+We first restrict to $|X|\le\log d$ and $j=1$. The probability discarded is smaller than any fixed negative power of $d$. To see this, give $\ell$ auxiliary probability $\mu_\ell$ proportional to $M_{d,\ell}\ee^{-2u\nu}$. Under this law $X$ converges to a centered normal variable of variance $1/2$ by \cite[proof of Theorem~9.1]{H}. Write $w_\nu=b(2A)^{2/3}$ and let $\alpha_j$ be the increasing positive zeros of $\operatorname{Ai}(-x)$. The estimates of \cite[Section~9]{H} are
+\begin{equation}\label{radial}
+ \lambda_{\nu,j}\ge A+(2A)^{2/3}\alpha_j,\qquad
+ \lambda_{\nu,1}= A+(2A)^{2/3}\alpha+O(\nu^{2/3}).
+\end{equation}
+Completing the square shows that the actual probability of $(\ell,j)$ is proportional to
+\[
+ \mu_\ell\ee^{-X^2}\exp\{\alpha\widehat w-b(\lambda_{\nu,j}-A)\}.
+\]
+For $v/2\le\nu\le2v$,
+\[
+ |w_\nu-\widehat w|\le C_0\widehat w(|X|/\sqrt d+v^{-2}).
+\]
+Here $w_\nu\ge c d^{1/5}$, so the sum over $j\ge2$ is at most $C_0\mu_\ell\exp(-X^2+C_0|X|-c d^{1/5})$ by the gap $\alpha_2-\alpha$ and convergence of $\sum_j\ee^{-\alpha_j}$. The same bound without the gap term applies to $j=1$. Outside this range $X^2\ge cd$, and $\lambda_{\nu,j}\ge A+\pi^2j^2$ makes the total exponentially small. Finally for bounded $X$ and $j=1$ the last exponential factor tends uniformly to one by \eqref{radial}. Thus the normalizing sum stays bounded below, proving the restriction.
+
+\subsection*{The peak to relative error $o(t)$}
+Put
+\[
+ D_u=1+\frac{\sinh(2u)}{2u},\qquad
+ \gamma=\frac{4\alpha\widehat w\sqrt b}{3u}=O(d^{-3/10}),\qquad
+ X_0=-\gamma/(2D_u).
+\]
+We claim that the probability of $(\ell,1)$ in the central range is
+\begin{equation}\label{density}
+ \sqrt{bD_u/\pi}\,\exp[-D_u(X-X_0)^2](1+o(t))
+\end{equation}
+uniformly. The exact multiplicity ratio, with $a=(d-2)/2$, is
+\[
+ \frac{M_{d,\ell+1}}{M_{d,\ell}}
+ =\frac{\nu+1}{\nu}\frac{\nu+a}{\nu-a+1}.
+\]
+Its logarithm is $G(\nu)+O(1/v)$ there, where $G(s)=\log((s+d/2)/(s-d/2))$. Put $\rho_d=(\log d)/d$ for this calculation. By Stirling,
+\[
+ b=\frac{2u\tanh u}{d}(1+O(\rho_d)),\quad
+ G(v)=2u+O(u\rho_d),\quad
+ G'(v)=-\frac{4\sinh^2u}{d}(1+O(\rho_d)).
+\]
+Summing the logarithms from a degree nearest $v$ gives, up to a term independent of $\ell$,
+\[
+ \log M_{d,\ell}=2u(\nu-v)-\frac{\sinh(2u)}{2u}X^2+o(t).
+\]
+Indeed with $J=(\log d)/\sqrt b$ the errors are
+\[
+ O\left(J/v+Ju(\log d)/d+bJ+bJ^2(\log d)/d+dJ^3/v^3\right)
+ =O(d^{-1/2}\log^3 d),
+\]
+using $G''=O(d/v^3)$ and including the linear error from summing an arithmetic progression.
+
+In $-bA$ the linear term cancels $2u(\nu-v)$ and the quadratic term is $-X^2$. Moreover
+\[
+ \alpha w_\nu=\alpha\widehat w+\gamma X
+ +O\big(\widehat w((\log d)^2/d+v^{-2})\big),
+ \qquad b v^{2/3}=O(d^{-3/5}).
+\]
+Thus \eqref{radial} gives the stated Gaussian shape after completing the square. The Riemann sum of this Gaussian in $X$ with mesh $\sqrt b$ differs from its integral by $O(\sqrt b)=o(t)$ by bounded variation, with negligible tails. This proves \eqref{density}.
+
+\subsection*{The mesh in energy}
+The first radial eigenvalue is the lowest eigenvalue of $-\partial_r^2+A/r^2$ on $(0,1)$. Increasing $A$ by $\Delta A=2\nu+1$ adds at least $\Delta A$ to the form. The old ground state has mean of $r^{-2}$ at most $\lambda_{\nu,1}/A$. Thus
+\[
+ 2\nu+1\le\lambda_{\nu+1,1}-\lambda_{\nu,1}
+ \le (2\nu+1)\lambda_{\nu,1}/A .
+\]
+By \eqref{radial}, the spacing in $tE$ on the central range is $\Delta(1+O(d^{-1/2}\log d))$ with $\Delta=2u$. Crucially the height divided by the mesh satisfies
+\begin{equation}\label{height}
+ \frac{d bD_u}{\Delta^2}
+ =\frac12\left(\frac{\tanh u}{u}+\frac{\sinh^2u}{u^2}\right)
+ (1+O(\rho_d))=1+o(t).
+\end{equation}
+The terms of order $u^2$ cancel. An interval of length $h$ contains at most $(h+o(1))/\Delta$ central levels, with equality to leading order around $X_0$. This proves \eqref{ballwindow}.
+
+For the sharper estimate use \eqref{density} and \eqref{height} to obtain
+\begin{equation}\label{lattice}
+ \sqrt{\pi d}\sup_y\E g_\sigma(y-tE)
+ =\sup_{0\le\theta\le1}\Delta\sum_{j\in\mathbb Z}
+ g_\sigma((j+\theta)\Delta)+o(t).
+\end{equation}
+Here are details of the approximation. Truncate $s=y-tE$ to $[0,5\log d]$. The omitted positive tail is $o(t)$ even after multiplication by $\sqrt{\pi d}$, and the lattice tail is equally negligible. For the upper bound replace the Gaussian by one and fit a lattice through one retained point. Over this interval the accumulated error in position is $O(d^{-1/2}\log^2 d)$ by the spacing estimate. Since the $g_\sigma$ are uniformly Lipschitz, the error in the sum multiplied by $\Delta$ is $O(d^{-1/2}\log^3 d)=o(t)$. Adding missing lattice points only increases the bound. For the reverse inequality, translate $y$ so that the level nearest $X_0$ has $s=\theta\Delta$. Every lattice point in the truncation then has a corresponding level with $|X-X_0|=O((\log d)/\sqrt d)$, so the Gaussian is $1+o(t)$. The same Lipschitz bound applies, including at zero. The lattice sums are bounded uniformly by integrability and bounded variation.
+
+For $\sigma=1$, summing the geometric series and differentiating gives, uniformly in $\theta$,
+\[
+ \Delta^2\ee^{-\theta\Delta}
+ \left(\frac{\theta}{1-\ee^{-\Delta}}
+       +\frac{\ee^{-\Delta}}{(1-\ee^{-\Delta})^2}\right)
+ =1-\tfrac12(\theta^2-\theta+1/6)\Delta^2+O(\Delta^3).
+\]
+The maximum correction is $\Delta^2/24$. To compare all the orders, write $S_\sigma(\theta)$ for the lattice sum in \eqref{lattice}. Integrating over a period and using the gamma integral gives its Fourier coefficients
+\[
+ \widehat S_\sigma(k)=(1+2\pi i k/\Delta)^{-(\sigma+1)},\qquad k\in\mathbb Z
+\]
+with the principal branch. The series converges absolutely and represents the continuous periodization. Uniformly in $\theta$ and $1\le\sigma\le2$,
+\[
+ S_\sigma(\theta)-1
+ =d^{-(\sigma-1)/5}(S_1(\theta)-1)+o(\Delta^2).
+\]
+Indeed for $k\ne0$ divide both coefficients by $\Delta^2$. The first-order coefficient is bounded by $(2\pi k)^{-2}$ and its extra multiplier at order $\sigma$ is $(1+2\pi i k/\Delta)^{-(\sigma-1)}$. For fixed $k$ the difference of this multiplier from $d^{-(\sigma-1)/5}$ tends to zero. Along subsequences where $\sigma-1$ stays bounded away from zero both vanish. If $\sigma\to1$, their quotient tends to one since $\Delta d^{1/5}\to2\sqrt{x}$. Summable domination proves the comparison. Maximizing and using $\Delta^2\sim4\kappa t$ proves \eqref{ballkernel}.
+\end{proof}
+
+\section{The heat shift on balls and shells}
+By scaling take $V=1$. As before $C=dc_d$ and $m=p+\sigma$, now with $1\le\sigma\le2$. Put
+\[
+ \widetilde P=\frac{\ee^m\Gamma(m+1)}{m^m}=\sqrt{\pi d}\,(1+O(1/d)).
+\]
+With $P$ from \eqref{prefactor} we have $Pk_\sigma(\sigma-s)=\widetilde P g_\sigma(s)$. The proof of Lemma~\ref{identity} therefore shows that the shift in energy $D$ is admissible on a domain precisely when
+\begin{equation}\label{ratio}
+ \widetilde P\ee^{Dt}T(t)\E_t g_\sigma(tz-tE)\le1
+ \quad\text{for every }t>0,\ z\in\R.
+\end{equation}
+The left side is $R_\sigma(z)$ divided by $L_\sigma(m/(\ee t))^m\ee^{t(z-D)}$. The denominator has infimum $L_\sigma(z-D)_+^m$, attained for $z>D$ at $t=m/(z-D)$.
+
+\begin{lemma}\label{reduce}
+Suppose on a sequence of unit-volume domains the bound \eqref{bound} fails at energies $z$ for shifts $D\le C$ with $C-D=O(1)$, allowing $\sigma$ to vary in $[1,2]$. Then $z=O(d^{7/5})$ and $t=m/(z-D)$ satisfies $\kappa d^{2/5}t\to x_*$.
+\end{lemma}
+\begin{proof}
+By \eqref{high}, which was proved for domains in Section~2, the first mean satisfies its bound with the full shift $C$ at energies above $Y=Ld^{7/5}$ for fixed large $L$, with a factor $1/2$ on $[2Y,3Y]$. If $\sigma>1$ and $z/Y\to\infty$, integrate the first mean against $(z-v)^{\sigma-2}$ on $0<v<z$. The same beta integral applies to the shifted phase. The possible excess below $Y$ costs at most $O(L_1Y^{p+2}z^{\sigma-2})$ by the unshifted first mean bound. The deficit on $[2Y,3Y]$ alone is at least a positive constant times $L_1Y(2Y-C)^{p+1}z^{\sigma-2}$. These comparisons are uniform even as $\sigma\downarrow1$, since $(z-v)^{\sigma-2}/z^{\sigma-2}\to1$ uniformly on $[0,3Y]$ and the common beta prefactor cancels. Their ratio excludes failure. Thus $z=O(d^{7/5})$.
+
+Also $\lambda_1\ge C$ by the heat bound, so failure requires $z>C$ and $\kappa d^{2/5}t$ is bounded away from zero. At this $t$ the left side of \eqref{ratio} exceeds one. We have $g_\sigma=O(1)$ and $T\le T_B$. For a finite positive limit $x\ne x_*$, \eqref{local} makes $\log T_B(t)+Ct$ at most a negative multiple of $d^{1/5}$. If $\kappa d^{2/5}t\to\infty$, the oscillator estimate of \cite[Sections~2 and 8]{H} gives
+\[
+ -\frac{\log T_B(t)}{d\kappa t}\ge1/6+c\min(\kappa t,1)
+\]
+for some $c>0$. Indeed its lower bound $-L(y)/y$ at $y=\kappa t$ is continuous, exceeds $1/6$, has expansion $1/6+y/45+O(y^2)$ at zero and tends to $1/2$ at infinity. By \eqref{scale} the logarithmic deficit then dominates $d^{1/5}$. Both alternatives contradict \eqref{ratio}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{round}]
+Write $a_\sigma=(\kappa/6)d^{-(\sigma-1)/5}$. At a minimizing time $t_*$ of the ball heat bound, $\kappa d^{2/5}t_*\to x_*$ and $T_B(t_*)=\ee^{-Ct_*}$ by \cite[Theorem~8.1]{H}. Apply \eqref{ratio} to any admissible shift $D$ on the ball and take the supremum over $z$. By \eqref{ballkernel},
+\[
+ \ee^{(C-D)t_*}\ge1+a_\sigma t_*+o(t_*).
+\]
+Thus $C-D\ge a_\sigma+o(1)$.
+
+Conversely fix $\epsilon>0$ and test $D=C-a_\sigma-\epsilon$. If the bound fails on the ball, Lemma~\ref{reduce} and \eqref{ballkernel} bound the left side of \eqref{ratio} at $t=m/(z-D)$ by
+\[
+ \ee^{-(a_\sigma+\epsilon)t}(1+a_\sigma t+o(t))=1-\epsilon t+o(t),
+\]
+a contradiction.
+
+Let $R$ again denote the radius of $B_d$. Write a unit-volume shell as $rR'<|x|<R'$ with $0<r<1$, $\delta=1-r^d$ and $R'=R\delta^{-1/d}$. If $r^d\le1/d$, the outer ball has volume $1/\delta=1+O(1/d)$. By domain monotonicity and the result for the ball with $\epsilon/2$,
+\[
+ R_\sigma(z)\le L_\sigma
+ \left[\delta^{-1/m}\big(z-\delta^{2/d}(C-a_\sigma-\epsilon/2)\big)_+\right]^m .
+\]
+At $z=O(d^{7/5})$ the cost from $\delta^{-1/m}-1=O(d^{-2})$ and $1-\delta^{2/d}=O(d^{-2})$ is $o(1)$ inside the positive part. This excludes failure by Lemma~\ref{reduce}.
+
+Suppose instead that $r^d>1/d$. Assume a failure and take $t$ as in Lemma~\ref{reduce}. Set $h=1-r$, $s=t\delta^{2/d}$ and $b'=s/R^2$. We have $h\le(\log d)/d$. If $\delta<1/d$, then $h\le2\delta/d$ since $1-r^d\ge d(1-r)r^{d-1}$. Hence
+\begin{equation}\label{thin}
+ b'/h^2\ge
+ \begin{cases}
+ c d^{3/5}\delta^{-2+2/d} & \delta<1/d,\\
+ c d^{3/5}/(\log d)^2 & \delta\ge1/d .
+ \end{cases}
+\end{equation}
+The conjugated radial eigenvalues on $(r,1)$ are at least $A+\pi^2 j^2/h^2$. If $\delta<1/d$, use $T(t/2)\le1$ and the first eigenvalue to get
+\[
+ T(t)\le 2^p\exp(-\pi^2 b'/(2h^2)).
+\]
+This contradicts \eqref{ratio} by \eqref{thin}.
+
+For $\delta\ge1/d$ put $\xi=d^{-4/5}$. The first radial eigenvalue on the unit-radius ball satisfies
+\[
+ (1-\xi)\lambda_{\nu,1}\le A+C_1\xi^{-2}
+\]
+by the bound $\lambda_{\nu,1}\le A+C_2 A^{2/3}$ and maximization over $A\ge0$. Since $b'\xi^{-2}=O(d^{1/5})$, summing in the angular degree gives
+\begin{align*}
+ T(t)
+ &\le (4\pi t)^p\sum_{\ell\ge0}M_{d,\ell}\ee^{-b'A}
+                 \sum_{j\ge1}\ee^{-\pi^2 b'j^2/h^2}\\
+ &\le 2\delta^{-1}(1-\xi)^{-p}
+       \exp\big(O(d^{1/5})-\pi^2 b'/h^2\big)T_B((1-\xi)s).
+\end{align*}
+Here the first radial level of the ball suffices for the comparison. Now $Ct-C(1-\xi)s=O(d^{3/5}(\xi+(\log d)/d))$ and $-p\log(1-\xi)=O(d^{1/5})$. Thus $\ee^{Ct}T(t)\le\exp(-c' d^{3/5}/(\log d)^2)$ for large $d$, again impossible in \eqref{ratio}.
+
+The bounds are uniform by the sequence argument. On disjoint unions add the inequalities, replacing each component volume in the shift by the larger total volume. This proves \eqref{sharpgap} for $1\le\sigma\le2$. Integration passes the shift at order two to every higher order, and Laplace integration on the ball gives the common upper bound $c_d$. Since $a_\sigma=o(1)$ uniformly for $\sigma\ge2$, this completes the proof.
+\end{proof}
+
+\begin{corollary}\label{enclose}
+With $a_\sigma=(\kappa/6)d^{-(\sigma-1)/5}$, for any sequence of open sets contained in disjoint unions as in Theorem~\ref{round} of volume at most $1+o(d^{-2/5})$ times their own, the shift in energy after normalization to volume one can be taken to be $C-a_\sigma-o(1)$ uniformly for $\sigma\ge1$.
+\end{corollary}
+\begin{proof}
+The outer ball comparison used only the enclosing volume and its Riesz mean bound. The relative error in volume now costs $o(d^{-7/5})$ times $z+C$ inside the positive part. Apply Lemma~\ref{reduce} up to order two, then integrate.
+\end{proof}
+
+\section{Products}
+\begin{lemma}\label{addition}
+If $a,b>0$ are admissible at order one on $U\subset\R^k$ and $W\subset\R^{k'}$, respectively, then $a^{k/d}b^{k'/d}$ is admissible at order one on $U\times W$, $d=k+k'$.
+\end{lemma}
+\begin{proof}
+Write $A=ka|U|^{-2/k}$ and $B=k'b|W|^{-2/k'}$, and let $L_{\sigma,j}$ be the constant $L_\sigma$ in dimension $j$. Sum first over the eigenvalues of $U$, then apply the bound at order $1+k/2$ on $W$. The result is
+\[
+ R_1^{U\times W}(z)\le |U| L_{1,k} R_{1+k/2}^W(z-A)
+ \le |U||W| L_{1,d}(z-A-B)_+^{1+d/2}.
+\]
+Weighted arithmetic and geometric means give $A+B\ge d a^{k/d}b^{k'/d}(|U||W|)^{-2/d}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{products}]
+For dimension $j$ write $H_j=j\log(c_j/\beta)$ and $J_j=j\log(r_{j,1}/\beta)$. By \cite[Corollary~9.2]{H},
+\begin{equation}\label{heat}
+ c_d=\beta+\frac{\kappa x_*}{18}d^{-2/5}
+ -\frac{\kappa\log(8\pi x_* d^{3/5})}{2x_*d^{3/5}}+o(d^{-3/5}),\qquad \beta=\kappa/6 .
+\end{equation}
+Together with Theorem~\ref{domain} at order one this gives
+\begin{align*}
+ H_j&=A_0 j^{3/5}-3B_0 j^{2/5}\log j+C_0 j^{2/5}+o(j^{2/5}),\\
+ 0&\le H_j-J_j\le(B_0+o(1))j^{2/5}\log j,
+ \qquad A_0=x_*/3,\quad B_0=3/(5x_*),
+\end{align*}
+where $C_0$ is a constant. For the first assertion it suffices by Lemma~\ref{addition} to show $J_k+J_{k'}\ge H_d$. If $k/d$ tends to a positive limit, the leading term has a strictly positive gain of order $d^{3/5}$ by strict concavity. For $k=o(d)$, $k\to\infty$, subtraction gives
+\begin{equation}\label{smallfactor}
+ H_{k'}-H_d=O(kd^{-2/5})+o(d^{2/5}).
+\end{equation}
+Indeed the derivative of the three explicit terms is $O(d^{-2/5})$ on $[d/2,d]$. Since $kd^{-2/5}=o(k^{3/5})$,
+\[
+ J_k+J_{k'}-H_d\ge(A_0+o(1))k^{3/5}
+ -(B_0+o(1))d^{2/5}\log d .
+\]
+The stated threshold makes this positive since $A_0a_0^{3/5}>B_0$.
+
+For the second assertion only $k=o(d)$ remains. Theorem~\ref{round} allows $H_{k'}-o(d^{2/5})$ in place of $J_{k'}$. When $k\to\infty$ the gain $J_k\sim A_0 k^{3/5}$ absorbs the first error in \eqref{smallfactor}. For bounded $k$ both $J_k$ and that error are bounded, using $r_{k,1}\ge1/2$ from \cite[Theorem~1.2]{B}. Thus the logarithm of the product coefficient divided by $c_d$ is at least $-o(d^{-3/5})$. This proves the claim.
+\end{proof}
+
+\section{The recurrence of \texorpdfstring{$\pi\ee/6$}{pi e/6}}\label{recurrence}
+The same number occurs at two different scales. With $\kappa=\pi\ee$ and $\beta=\kappa/6$, we have
+\begin{equation}\label{twoscales}
+ \inf_{d\ge1}c_d=\inf_{d\ge1}r_{d,1}=\beta,
+ \qquad \lim_{d\to\infty}d(c_d-b_{d,1})=\beta .
+\end{equation}
+The first equalities give the largest shifts per dimension valid in every dimension \cite[Theorem~1.1]{H}, \cite[Theorem~1.1]{B}. The limit is the loss in energy at unit volume when passing from the heat trace to the first mean. By Theorem~\ref{round} it is the same for the ball alone and for the class of balls, shells and their disjoint unions.
+
+The second Bernoulli polynomial $B_2$ connects the two calculations. Let $W_s$ be standard Brownian motion and let $v(s)$ denote the variance of the standard bridge $W_s-sW_1$. Then
+\[
+ v(s)=s(1-s),\qquad \bar v=\int_0^1v(s)\,ds=\frac16,\qquad
+ B_2(s)=s^2-s+\frac16=\bar v-v(s).
+\]
+In the oscillator comparison of \cite[Section~2]{H}, $\bar v$ is the coefficient of $u^2$ in $\log(\sinh u/u)$. Since $u\tanh u=\kappa t$, the normalized oscillator bound has logarithm $-\kappa\bar v t+O(t^2)$ per dimension at unit volume. In Section~6 the leading error of the first-mean lattice sum at phase $\theta$ is $-\Delta^2 B_2(\theta)/2$. It is largest at the midpoint, where the bridge variance is largest. As $\Delta^2/t\to4\kappa$, the resulting energy correction is
+\[
+ 2\kappa\big(v(1/2)-\bar v\big)
+ =2\kappa\left(\frac14-\frac16\right)=\kappa\bar v .
+\]
+
+There is also a geometric reading of this identity. Since $v(1/2)-v(s)=(s-1/2)^2$, the difference $v(1/2)-\bar v$ is the second moment of a uniform point in the centered unit interval. For $U_d$ and $Y_d$ uniform in the centered cube and ball of volume one, respectively,
+\[
+ \E|U_d|^2=\frac d{12},\qquad
+ \E|Y_d|^2=\frac{d}{d+2}R_d^2,\qquad
+ R_d^2=\frac{\Gamma(1+d/2)^{2/d}}{\pi}\sim\frac d{2\kappa}.
+\]
+The ball formula follows by radial integration and Stirling's formula. Thus $\E|U_d|^2/\E|Y_d|^2\to\beta$.
+
+These identities leave a spectral question open. Does $d(c_d-r_{d,1})\to\beta$ for the class of all open sets? By \eqref{twoscales} this is equivalent to $b_{d,1}-r_{d,1}=o(1/d)$.
 
 \subsection*{Use of AI systems}
-Codex (OpenAI) developed the arguments and wrote this draft. Claude (Anthropic) checked an earlier version of the construction and then this draft.
+Codex (OpenAI) developed the arguments and wrote the text. Claude (Anthropic) checked the proofs in Sections~1--9, computed the gap for the ball independently and combined two earlier drafts into this one.
 
 \begin{thebibliography}{B}
 \bibitem{B} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
+\bibitem{FL} R. L. Frank and S. Larson, \href{https://arxiv.org/abs/2604.18262}{An asymptotic shape optimization problem for Riesz means of Laplacian eigenvalues}, arXiv:2604.18262.
+\bibitem{FLP} R. L. Frank, S. Larson and P. Pfeiffer, \href{https://arxiv.org/abs/2502.02388}{Improved semiclassical eigenvalue estimates for the Laplacian and the Landau Hamiltonian}, arXiv:2502.02388.
+\bibitem{GW} L. Geisinger and T. Weidl, \href{https://doi.org/10.1112/jlms/jdq033}{Universal bounds for traces of the Dirichlet Laplace operator}, J. Lond. Math. Soc. (2) \textbf{82} (2010), 395--419.
 \bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
+\bibitem{La} A. Laptev, \href{https://doi.org/10.1006/jfan.1997.3155}{Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151} (1997), 531--545.
 \bibitem{P} \emph{A sharp shifted P\'olya inequality in high dimensions}, companion paper.
 \end{thebibliography}
 \end{document}

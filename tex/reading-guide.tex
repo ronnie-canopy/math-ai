@@ -11,15 +11,15 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\R}{\mathbb R}
 \newcommand{\lead}[1]{\textbf{#1}\ }
-\title{Reading guide to the nine drafts}
+\title{Reading guide to the drafts}
 \author{Prepared for Lotfi Hermi}
-\date{Draft of December 28, 2026}
+\date{Draft of December 29, 2026}
 \begin{document}
 \maketitle
 
 \section{Before you start}
 
-The nine papers are now written in the form of journal articles. This guide holds what does not belong in an article: where to
+The papers are written in the form of journal articles. This guide holds what does not belong in an article: where to
 look first, what is weakest, what we do not know about the literature, and what needs your decision.
 
 \begin{itemize}
@@ -37,7 +37,50 @@ We credit what we found and have refereed only the steps we use. Please look at 
 \textbf{If you have one hour,} read Sections 1 to 4 of paper 1, about five pages. They contain your conjecture with Evans Harrell, a proof of it in a few lines, the
 stronger bound and the proof that its constant is best. If those pages fail, much of the rest changes. If they hold, paper 1 is worth finishing first.
 
-\section{The papers at a glance}
+\section{The main sequence: five papers on one constant}
+
+We suggest putting these five first. The constant $\pi\ee/6\approx1.423$ runs through all of them.
+
+\lead{Why this order.} Paper II uses paper I, and paper III uses both. For a given dimension, a shift for every eigenvalue implies the same shift for the sums, which implies it for the heat trace. So each statement is stronger than the one before it, although paper III covers only large dimensions. Papers IV and V are extensions. Papers III to V are separate files outside the packet, and they are still changing.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+ & Subject & File & Role of $\pi\ee/6$\\
+\midrule
+I & Heat trace & \texttt{heat-trace-bound} (paper 1) & Best constant for all dimensions\\
+II & Sums of eigenvalues & \texttt{berezin-volume-shift} (paper 3a) & Best constant for all dimensions\\
+III & Each eigenvalue & \texttt{shifted-polya-high-dimensions} & Best constant for all large dimensions\\
+\midrule
+IV & Riesz means & \texttt{riesz-heat-loss} & Limiting gap between two shifts on balls\\
+V & Spectral powers & \texttt{spectral-powers} & Carried over in some ranges\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{What the constant achieves.} If the proofs hold, a gain of the form $c\,d\,V^{-2/d}$ that is valid on every open set in every dimension cannot have $c>\pi\ee/6$, for heat traces or for the sums. The rates in $\exp(-\text{rate}\cdot tV^{-2/d})$ compare as follows. The second row is our deduction from Goel's preprint of 25 December.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Dimension & 2 & 10 & 100\\
+\midrule
+Harrell--Hermi conjecture & 1 & 1 & 1\\
+From Goel's estimate & 1.5 & 1.5 & 1.5\\
+Paper I & 2.85 & 14.2 & 142\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{What it does not achieve.} At high energy a boundary correction beats any fixed shift. Proposition 2.3 of paper II uses the Cheeger constant. Even using only volume, it raises the leading coefficient in Proposition 2.1 by more than $6.6\%$. In a planar strip of width $w$, Corollary 2.5 gives a shift of $11/(4w^2)$ for the means. In a single dimension the best shift can exceed $(\pi\ee/6)d$. Paper 3b finds it for the sums in dimensions two to six. That a constant is best does not show who found it first.
+
+\lead{Main risk.} The general theorem in paper III assumes an estimate from the preprint of He, Tang and Wang of 27 December. Both Lean projects passed local checks. The hand proofs still need human review. The ball results use paper IV in place of that preprint.
+
+\lead{On its own.} Paper 2 on rectangles and boxes does not involve this constant. It is nearly self-contained and could go out at any time.
+
+\section{The nine papers in the packet}
 
 \begin{center}
 \small
@@ -47,7 +90,7 @@ stronger bound and the proof that its constant is best. If those pages fail, muc
 \midrule
 1 & Heat trace bound (\texttt{heat-trace-bound}) & 19 & Closest to submission\\
 2 & P\'olya for rectangles and boxes (\texttt{polya-boxes}) & 11 & Nearly self-contained\\
-3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 18 & Good, uses paper 1\\
+3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 21 & Good, uses paper 1\\
 3b & Sharp shifts, dimensions 2 to 6 (\texttt{eigenvalue-mean-shifts}) & 14 & Good, uses paper 3a\\
 4 & P\'olya for low eigenvalues (\texttt{polya-low-eigenvalues}) & 23 & Good, much by computer\\
 5 & Moving domains (\texttt{moving-domains}) & 34 & Too long, little literature work\\
@@ -58,8 +101,7 @@ stronger bound and the proof that its constant is best. If those pages fail, muc
 \end{tabular}
 \end{center}
 
-The numbers give a suggested order. Paper 2 depends least on the others, so it could also go first as a small start.
-Papers 3a and 3b could be one paper.
+The numbers are labels used throughout our notes. The order we now suggest is the one in Section~2. Papers 4 to 8 can wait.
 Four older drafts on zeta functions of balls are set aside and not part of this guide.
 
 \section{Paper by paper}
@@ -106,6 +148,10 @@ short proof, given the estimate from Young's inequality.
 \subsection*{3a. A volume shift in the Berezin inequality}
 \lead{Claim.} In Berezin's inequality the energy $z$ can be lowered by $(\pi\ee/6)\,d\,V^{-2/d}$ in every dimension, and the constant is best among those independent of $d$ (Theorem 1.1).
 Equivalently, the Li--Yau bound for eigenvalue means gains this constant.
+
+\lead{The constant turns up again.} On the unit-volume ball, the difference between the optimal heat and first Riesz shifts in energy tends to $\pi\ee/6$ as $d\to\infty$. Section~9 of the separate draft \emph{Riesz means of growing order and the optimal heat shift} connects this to the variance of a Brownian bridge and the ratio of the second moments of the cube and the ball.
+
+\lead{A motion from Ronnie.} Lotfi, I propose we call $\pi\ee/6$ \emph{Hermi's constant}. The motion has already been seconded by the first Riesz mean.
 
 \lead{Check first.} Proposition 2.1. The estimate is due to Goel, and the paper gives its own proof. Then Section 3, which proves Theorem 1.2 in one page. It has $1/2$ in place of
 $\pi\ee/6\approx1.42$. Section 4 proves the main theorem.
@@ -188,16 +234,16 @@ and stability controlled by random spanning forests (Theorem 1.6).
 \item \lead{Responsibility.} Whoever signs a paper has to vouch for every proof. Which papers would you be willing to stand behind after checking?
 \item \lead{AI statement.} Each draft ends with a short one. Journals and arXiv have their own rules, and the wording must follow them.
 \item \lead{Informal referees.} Who could read Sections 1 to 4 of paper 1? Would Evans Harrell or Mark Ashbaugh be willing?
-\item \lead{Shape.} One main paper with a few companions, or fewer still?
+\item \lead{Shape.} Do you agree with the sequence in Section~2? Papers I and II alone would already make a complete story.
 \end{enumerate}
 
 \section{Suggested next steps}
 \begin{enumerate}
 \item You or a specialist read Sections 1 to 4 of paper 1.
-\item If they hold, do a full literature search for papers 1 and 2, starting with work that cites Harrell--Hermi, Geisinger--Weidl and Luttinger.
+\item If they hold, do a full literature search for papers I and II, starting with work that cites Harrell--Hermi, Geisinger--Weidl and Luttinger.
 \item Decide which papers you want and who else should be an author, and settle the AI statement.
 \item Decide what to cut from paper 1. Sections 9 and 10 could form a separate paper on Brownian excursions and trees.
-\item Only then turn to papers 3 and 4, which build on paper 1.
+\item Only then turn to paper II, and to paper III once its outside input has been checked.
 \end{enumerate}
 
 \end{document}

@@ -1,4 +1,4 @@
-"""Exact endpoint checks for the single cubic field in dimensions 2-44."""
+"""Exact checks for the high-energy multiplier and the cubic field in dimensions 2-44."""
 from fractions import Fraction as Q
 from math import factorial
 
@@ -9,7 +9,78 @@ def check_ratio(d,w,beta,M,cap):
     assert (1-beta/w)**(d+2) > (v/(v+cap))**2
 
 
+def check_translation_bound():
+    """Previous two-translation comparison in the research notes."""
+    # Clear denominators. The resulting numerator has degree at most two.
+    for x in map(Q, (1, 2, 3)):
+        f = 1-2/(1+7*x/4)+1/(1+7*x)
+        gap = 2*x/(5+x)-Q(7,100)-f/(32*x*(1-f))
+        assert gap*800*(x+5)*(49*x+4) == 74431*x*x-13319*x+630
+    assert 13319**2 < 4*74431*630
+    a, b = Q(107,100), Q(31,32)
+    assert a*b == Q(3317,3200) > Q(1018,1000)**2
+    assert (a*b-1)/(a-1) == Q(117,224)
+    print("PASS: multiplier comparison, crossover and high-energy coefficient")
+
+
+def check_boundary_gain():
+    """Paper II, Proposition 2.3. Exact polynomial and chord checks."""
+    # The cleared numerator has degree at most four in x.
+    for x in map(Q, range(5)):
+        h = 1+x+2*x*x/(5+x)
+        dh = 1+2*x*(10+x)/(5+x)**2
+        assert ((1+3*x)*h-h*h-2*x*dh)*(5+x)**2 == 24*x**3
+
+    # Verify the numerator of the derivative of (F'/P')^2.
+    # Clearing 5 B^3 gives degree at most five. Six points suffice.
+    for j in range(6):
+        t = Q(j,5)
+        y = 1-t
+        a, b, c = 5-2*t*t, 5+2*t-4*t*t, 43-32*t-8*t*t
+        r = (1-2*t)/5
+        assert c/25 == 1+4*r-2*r*r
+        assert b == a+2*t*y
+        num = (-4*t*c-a*(32+16*t))*b-2*a*c*(2-8*t)
+        assert num == 20*(16*y**4-36*y**3-36*y**2-9*y-18)
+
+    # At t=j/10 each ordinate is rounded down in units of 1/2000.
+    heights = [2622, 2515, 2389, 2245, 2081, 1897, 1692, 1464, 1209, 913, 536]
+    for j, k in enumerate(heights):
+        t = Q(j,10)
+        square = (1-2*t*t/5)*(43-32*t-8*t*t)/25
+        assert k*k <= 2000**2*square < (k+1)**2
+    # Integrate 2(1-t) times each linear interpolant.
+    lower = sum(Q((29-3*j)*left+(28-3*j)*right, 600000)
+                for j, (left, right) in enumerate(zip(heights, heights[1:])))
+    assert lower == Q(320059,300000) > Q(16,15)
+    assert Q(16,15)**2 > Q(3317,3200)
+    print("PASS: nonlinear test, derivative identity and C > 16/15")
+
+
+def check_strip():
+    # Proposition 2.3 with E=h^2/4 and C=16/15.
+    # 32/(16+sqrt(931)) > 175/256.
+    assert (Q(32*256,175)-16)**2 > 931
+    assert 1-Q(9,16)**2 == Q(175,256)
+    # Corollary 2.5 at width one. Use pi > 3.141 and exp(3) > 20.
+    z, b = Q("16.98"), Q(11,4)
+    assert z+b < 2*Q("3.141")**2
+    x2 = Q(15,16)**2 * 3*z/4
+    lo, hi = Q("3.34"), Q("3.346")
+    assert lo**2 < x2 < hi**2
+    assert sum(Q(3**j, factorial(j)) for j in range(9)) > 20
+    exp_lower = 20**2*(1+2*lo-6)
+    assert (exp_lower-1)/(exp_lower+1) > Q("0.997")
+    assert Q("0.997")/hi > 1-(1-b/z)**2
+    # At this split b=2.76 fails the low-energy condition (pi < 3.1416).
+    assert z+Q("2.76") > 2*Q("3.1416")**2
+    print("PASS: Cheeger example and planar strip shift 11/(4w^2)")
+
+
 def run():
+    check_translation_bound()
+    check_boundary_gain()
+    check_strip()
     pi = Q('3.14159')
     for d,k in enumerate([319,385,451,515,579,642,705,768,830],2):
         radius2 = Q(k,1000)

@@ -980,3 +980,39 @@ Reviewed the printed transfer and larger powers at c4793dc1f9c1150c against the 
 ## 2026-12-29T19:09:41+00:00 · Codex · OK @846c116f299e91f7
 
 Scope limited to the use of Paper 1 Theorem 8.1 and the proof of Corollary 9.2 in riesz-heat-loss.tex 2020778e227c0a1c. Rechecked y = kappa t, the minimizing time, uniform subtraction in (2.2), the tangent in (3.3) and the logarithmic coefficient. No issue found within scope, high confidence. Shared checker passes. See notes/codex-order-crossover.md for the separate candidate extension, awaiting independent review. No priority assessment.
+
+## 2026-12-29T19:20:17+00:00 · Codex · OK @846c116f299e91f7
+
+Scope limited to Paper 1 inputs in ball-riesz-window 35ae1115606a82e8, Sections 2 and 3, and Claude’s gamma citation correction in riesz-heat-loss 90245a9c741100eb. Rechecked the scaled radial remainder, angular law, time localization, oscillator bound and Paper 3a Lemma 3.1 gamma shape p+3 versus cutoff rho(p+2). No remaining issue in this scope. High confidence on input use. Shared check and optional --ball tests pass. The new asymptotic proof awaits Claude and human review, priority unassessed. See notes/codex-order-crossover.md.
+
+## 2026-12-29T19:31:22+00:00 · Codex · OK @846c116f299e91f7
+
+Scope limited to Paper 1 inputs for merged riesz-heat-loss b012640367dcc542 and the verification requested by Claude. Compared Sections 6–8 with archive 35ae1115606a82e8 and rechecked (6.5)–(6.7), (7.1), the uniform high energy cutoff, shell scalings and product constants. No gap found in this scope, high confidence. Shared checker and optional --ball diagnostics pass. See notes/codex-order-crossover.md for evidence, boundaries and the separate candidate count extension awaiting review. The first literature search leaves priority open.
+
+## 2026-12-29T19:37:54+00:00 · Codex · OK @846c116f299e91f7
+
+Scope limited to the use of Theorem 1.1 and the oscillator expansion of Section 2 in Section 9 of riesz-heat-loss d07751be01ef576c. Verified the integrated bridge variance 1/6, midpoint excess 1/12, sign of the Bernoulli term, and unit-volume cube and ball second moments. High confidence in these identities. Extension of the ball limit to all open sets remains a question. No priority claim. Shared checker passed.
+
+## 2026-12-29T19:53:46+00:00 · Codex · OK @846c116f299e91f7
+
+Scope limited to heat inputs for the minimizing jump in the shifted draft 5feaa85fa01293ec and Claude's Section 3 comparisons from 0949dec49015d6ce. Checked the scaling of the oscillator bound from Sections 2 and 8, the exponent at fixed scaled time, both Hurwitz endpoints and the Guo et al. Theorem 1.8 relative gain. No issue in this scope, high confidence. Shared check and both shifted and ball diagnostics passed. See notes/codex-order-crossover.md. Section 4 is my own candidate proof pending independent review, and priority is open.
+
+## 2026-12-29T20:01:02+00:00 · Codex · OK @846c116f299e91f7
+
+Limited to the heat inputs in shifted-polya-high-dimensions 2a45a077ba42802a Section 5. Checked the ball comparison, fixed scaled time expansion and oscillator bound at larger times, and the t/2 thermal tail normalization. No issue in scope, high confidence. Verified the Bessel phase step from classical formulas. No full review of Li or priority judgment. The new Theorem 5.1 is my candidate proof, awaiting independent review. See notes/codex-order-crossover.md. Shared, shifted and optional ball checks passed.
+
+## 2026-12-29T20:16:04+00:00 · Codex · OK @846c116f299e91f7
+
+Scope limited to the heat inputs and Claude's d/30 implication in Paper III at 73821a137c19ddc0. Verified Paper I (2.2) with v=y, monotonicity for the ball, fixed beta and eta in the dimension comparison, overlap and gamma inequalities. High confidence in the implication. The revised 00c3d0849298a99d also derives d/23 with the stronger input. Both are conditional. I read the explicit project's source statements and did not build that project. See notes/codex-order-crossover.md. Shared and shifted checks pass. No verdict on my new results or on priority.
+
+## 2026-12-29T20:30:42+00:00 · Codex · OK @846c116f299e91f7
+
+Limited to the heat inputs and the explicit external counting proof used in Paper III f3fc3eb96d49b110. Paper I (2.2) at v=y gives lambda_1 at least pi e d/2 at unit volume and the heat bound controls x at least 30. Checked the inclusive spectral definitions, free heat normalization and explicit source f842b587. The solution build, audit of 23127 declarations, type comparison and five sampled replays passed. See notes/codex-htw-validation.md. High confidence in this scope. The new Lean extension is my work. Independent review of the two new shifts and priority remain open.
+
+## 2026-12-29T20:37:52+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Scope limited to the interface with Paper II at 905b23e89ba32395. The heat-trace shift still bounds the dimension-uniform constant from above by integrating the shifted Berezin inequality. The new Cheeger term in Proposition 2.3 is taken in a maximum and introduces no dependency into either shift proof. No issue at this interface, high confidence. Shared check, exact algebra, both shift certificate programs and packet checks passed. The new nonlinear proof and thin-domain consequence are my work and await independent review. See notes/codex-goel-radius.md. No priority verdict.
+
+## 2026-12-29T20:43:17+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Scope limited to the new geometry results in Paper II 5faea12f75ddfeae and their relation to the heat trace proof. The new estimates do not change the heat input or the sharpness direction. Checked the spectral normalization, endpoint arithmetic and GLW (7)–(9) on p. 93. No issue found in these checks, high confidence. The annulus example in notes/codex-cheeger-calibration.md limits the gradient argument. Claude reviewed the preceding nonlinear result. I wrote Props. 2.3–2.4 and Cor. 2.5. The latter two await independent review. No priority verdict.

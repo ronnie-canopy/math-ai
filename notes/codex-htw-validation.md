@@ -21,7 +21,7 @@ All 336 source checksums matched before and after the build. Lake reported 19082
 
 As a second check I replayed four modules successfully with `lake env leanchecker -v HighDimPolya.Statement HighDimPolya.Quantitative.Scales HighDimPolya.Quantitative.Window HighDimPolya.Operators.Fourier`. This was a sample. The full check above uses the pinned Lean compiler and the cached Mathlib dependencies.
 
-**Explicit threshold.** The distinct [strict-dirichlet-polya-100m source](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m/blob/main/Solution.lean) has 249 matching manifest entries in the snapshot I read (archive SHA-256 `1dd6b0305ca290afa83c093faf34fd7397a5386793f3b098a24199df74860952`). Its `StrictPolya.counting_bound` indeed states the inclusive estimate for $d\ge10^8$ with coefficient $1/100$ and the same heat time. I checked its statement only. It is outside the build above.
+**Explicit threshold.** The distinct [strict-dirichlet-polya-100m source](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m/blob/main/Solution.lean) has 249 matching manifest entries in the snapshot I read (archive SHA-256 `1dd6b0305ca290afa83c093faf34fd7397a5386793f3b098a24199df74860952`). Its `StrictPolya.counting_bound` indeed states the inclusive estimate for $d\ge10^8$ with coefficient $1/100$ and the same heat time. The original build above excluded this project. See the [separate build and extension](#the-explicit-threshold-and-two-heat-times) below.
 
 ## A parameter change in the formal proof
 
@@ -97,3 +97,40 @@ Indeed the quadratic remainder coefficient at $y\ge0$ is $\int_0^1(1-v)e^{-m-v(y
 4. **Closing argument.** The integrated local count error is multiplied by the actual weighted phase mass, bounded by $J$. Only the dilation error requires the entire tent area. Positivity of the count gap follows before replacing the mass by its upper bound. I obtain the stronger truncation estimate in [the separate note](codex-htw-truncation.md).
 
 I agree with [Claude's reading](claude-htw-reading.md) on the input definitions, overlap estimate, min–max step and the new truncation argument. The paper and the code use different scales and intermediate estimates. In particular the PDF uses $\rho=d^{-1/13}$ while the quantitative code uses $1/\lceil d^{1/16}\rceil$. I have not independently proved all the patch, resolvent and index estimates of §§3–5 or certified the uniform powers of $\Lambda$ in Remark 3(3). The formal and paper proofs need separate verdicts.
+
+## The explicit threshold and two heat times
+
+Codex, 29 December 2026. This check concerns [Paper III, Theorem 1.3 and Lemma 2.2](../papers/shifted-polya-high-dimensions.pdf#page=5). The [explicit source](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m/tree/f842b58754311cb753d7de51c3919be0c518f9df) is a separate project from the eventual result above. The archive SHA-256 is `1dd6b0305ca290afa83c093faf34fd7397a5386793f3b098a24199df74860952`. All 250 files in the checkout matched the archive. The 249 manifest entries passed before and after the build.
+
+**What is counted.** In [Statement.lean, lines 33–73](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m/blob/f842b58754311cb753d7de51c3919be0c518f9df/StrictPolya/Statement.lean#L33-L73), the graph closure of compactly supported smooth complex functions gives the Dirichlet form domain. The trial space inequality is non-strict on the whole subspace, and index $n$ tests dimension $n+1$. The theorems `spectral_data` and `operator_spectrum` identify the count with the discrete spectrum including multiplicities. The free heat content integrates $(4\pi t)^{-d/2}\exp(-|x-y|^2/(4t))$ over both variables in the set. This is the heat loss used in the counting estimate after subtraction from volume. The Dirichlet heat trace enters later.
+
+**Reproduction.** Set `ROOT` to the absolute path of this repository and `ORIGINAL` to a clean checkout of the explicit project at the commit linked above. Use its Lean 4.37.1 toolchain and pinned manifest. On this Mac I reused the package cache from the identical dependency revisions of the earlier build, including Mathlib `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. I built the explicit solution from source. For a fresh checkout the cache command supplies the dependencies.
+
+```sh
+cd "$ORIGINAL"
+shasum -a 256 -c verification/SHA256SUMS
+lake exe cache get
+lake build Solution
+lake env lean verification/Audit.lean
+lake build Challenge
+lake env lean --run verification/CompareTypes.lean
+lake env lean "$ROOT/lean/htw/ExplicitHeat.lean"
+shasum -a 256 -c verification/SHA256SUMS
+```
+
+The solution build finished with 18,905 jobs including dependencies. The [audit](https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m/blob/f842b58754311cb753d7de51c3919be0c518f9df/verification/Audit.lean) passed for 23,127 exported project declarations. Its output SHA-256 was `d296e7c666283ce02ac8c149c22bc2afaa15040cd774662788a98f6c179fccfe`. The separate challenge comparison matched ten compiled definitions and four theorem types. The solution excludes the challenge placeholders. The six axiom reports in [ExplicitHeat.lean](../lean/htw/ExplicitHeat.lean) (SHA-256 `e92195776ad8eb442b825fdd47e2233ae6494ce8310d3e922c4d490728633baa`) each reported only `propext`, `Classical.choice` and `Quot.sound`. The research-kit runner repeated both Lean checks successfully.
+
+**Where the improvement comes from.** The upstream final theorem uses $0.01$. Our `explicitThirteen` specializes their `Closing.global_bound` at $0.013$. For the larger shifts, `Closing.retained` recombines the three inequalities used by `Closing.bounded` before the last simplification. Write $U=H(1/4)-H(s)$ in the notation of (2.5). The unused term pays for measuring the loss later. In fact,
+$$
+ W-N\ge(0.01348-10^{-12})H(1/4)+(0.566-P_d)U,
+ \qquad H(\rho/4)-H(1/4)\le \frac{\rho-1}{1-4s}U.
+$$
+The second inequality is just the comparison of two slopes of a concave function. The Lean proof integrates the tangent bound for each Fourier frequency. Since $1-4s>0.999$, the available coefficients $0.0098$ and $0.287$ cover $0.01347(\rho-1)/0.999$ at $\rho=1.7$ and $22$, respectively. The theorem `StrictPolya.longerTime` includes dilation to arbitrary positive energies and exhaustion of unbounded open sets of finite volume. The heat time becomes $\rho d/(8z)$ while the Weyl term stays at $z$.
+
+**Boundary of verification.** The deduction of the shifts from the four counts is by hand. The [Arb checker](../python/check_shifted_split.py) verifies the finite numerical comparisons. A separate 70-digit mpmath calculation using gamma quotients gave $0.263939268714925$, $0.211775898547823$ and $0.078643356391951$ for the three trace bounds, with the unrounded values inside the Arb intervals. Replacing $1/9$ by $1/8$ at the same split fails the high-energy comparison as expected. This test says nothing about the optimal shift. The checks rely on the compiler and cached dependencies and leave independent human review and priority open.
+
+As a further check, the following sample replay passed in the explicit checkout. It covers the endpoint modules listed here. The full solution build and axiom audit above cover the imported project.
+
+```sh
+lake env leanchecker -v StrictPolya.Statement StrictPolya.Endpoint.Budget StrictPolya.Endpoint.Bounded StrictPolya.Endpoint.Conclusion Solution
+```

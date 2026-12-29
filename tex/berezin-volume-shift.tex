@@ -15,12 +15,12 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\tr}{\operatorname{Tr}}
 \title[A volume shift in the Berezin inequality]{A volume shift in the Berezin inequality uniform in dimension}
-\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 29, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 35P20, 47A75, 60J65, 81Q10}
 \keywords{Dirichlet Laplacian, Riesz means, Berezin--Li--Yau inequality, eigenvalue sums, heat trace, high dimension, Brownian excursion}
 \begin{document}
 \begin{abstract}
-Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
+Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. A nonlinear test gives a remainder in terms of the Cheeger constant and increases the leading coefficient of the explicit volume correction by more than $1/15$ of its value. In a planar strip of width $w$ we obtain the shift $11/(4w^2)$. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
 \end{abstract}
 \maketitle
 
@@ -135,7 +135,7 @@ Two further preprints of Goel are close to Theorem~\ref{shift}. Let $R$ be the r
 \begin{equation}\label{goelone}
  R_1(z)\le V L_1 z^{p+1}\Bigl(1-\frac d{\sqrt{(d+1)^2+48zR^2/(d+2)}}\Bigr).
 \end{equation}
-The paper \cite{G3} keeps the Dirichlet condition in the comparison function, which almost doubles the gain at high energies. This estimate is our main tool at high energy.
+The paper \cite{G3} keeps the Dirichlet condition in the comparison function, which almost doubles the gain at high energies. This estimate is our main tool at high energy. Proposition~\ref{boundarygain} increases the leading coefficient of its explicit volume bound by a factor greater than $16/15$.
 We prove it in Section~\ref{remainder}, so that Theorems~\ref{all} to \ref{fermion} do not depend on these preprints. Goel also proves \cite[Theorem~1.4]{G2} that the sum of the first
 $k$ eigenvalues is at least $\sum_{i\le k}4\pi\Gamma(1+p)^{1/p}(i/V)^{1/p}$, which improves the mean bound in Theorem~\ref{all} when $d$ and $k$ are small, and \cite[Theorem~1.1]{G3} that Berezin's inequality holds for every $\sigma\ge19/20$. Neither paper considers shifts proportional to the dimension.
 
@@ -237,6 +237,149 @@ For $d\ge1$, $V=1$ and $z>0$,
 \begin{proof}
 Among sets of volume one the ball centred at the origin has the least moment of inertia. Comparison with the unit cube gives $\frac{dR^2}{d+2}=\int_B|x|^2dx\le\frac d{12}$.
 So $48R^2/(d+2)\le4$ in \eqref{dirres}.
+\end{proof}
+
+\subsection*{A larger boundary term}
+The comparison in part (b) is sharp at zero frequency. We use the surplus at other frequencies to control the transition of the Dirichlet function from zero at the boundary towards one in the interior.
+
+\begin{proposition}\label{boundarygain}
+Let $V=1$, $s=(d+2)/(12z)$ and let $h$ be the Cheeger constant
+\[
+ h=\inf_{0\ne f\in C_c^\infty(\Omega)}
+ \frac{\int_\Omega|\nabla f|}{\int_\Omega|f|}\ge\frac dR .
+\]
+Put $m(t)=1-2t^2/5$, $A(t)=(43-32t-8t^2)/25$ and
+\[
+ C=2\int_0^1(1-t)\sqrt{m(t)A(t)}\,dt>\frac{16}{15}.
+\]
+For every $d\ge1$ and $z>0$,
+\[
+ D(z)\ge\max\left\{
+ 1-\left(1-\frac{\pi\ee d}{6z}\right)_+^{p+1},
+ \frac{2}{1+\sqrt{1+4/(C^2 h^2s)}}\right\}.
+\]
+For general volume normalize the mean by $VL_1z^{p+1}$, replace $z$ in the first entry by $zV^{2/d}$ and use $h$ and $s$ as defined on the original domain and energy in the second.
+\end{proposition}
+
+Even with $h=d/R$ the second entry improves the explicit bound in \eqref{dirres} at every energy. Its leading term as $z\to\infty$ is $C(d/R)\sqrt{(d+2)/(12z)}$, a gain by a factor $C$ over that bound and $2C$ over \eqref{goelone}. The domain-dependent minimum in \eqref{dirres} can give more. On the ball the second Weyl coefficient multiplying $d/(R\sqrt z)$ is $L_{1,d-1}/(4L_{1,d})\sim\sqrt{\pi d/8}$, where $L_{1,d}=L_1$. The fraction recovered as $d\to\infty$ increases from $\sqrt{2/(3\pi)}$ to $C\sqrt{2/(3\pi)}$.
+
+\begin{proof}
+The first entry follows from Theorem~\ref{all}, proved below without this proposition. For the second put $Q=s|q|^2$. We first sharpen part (b) to
+\[
+ \Theta^{-1}-1\ge Q+\frac{2Q^2}{5+Q}.
+\]
+Indeed the differential equation there in the new variable has left side
+$\mathcal L g=2Q(1-3Q/(d+2))g'+(1+3Q)g$.
+Take $H=1+Q+2Q^2/(5+Q)$. Then
+\[
+ H^2(\mathcal L(1/H)-1)
+ =(1+3Q)H-H^2-2QH'+\frac6{d+2}Q^2 H'
+ =\frac{24Q^3}{(5+Q)^2}+\frac6{d+2}Q^2 H'\ge0.
+\]
+The same maximum argument gives $g\le1/H$. The coefficient of $Q$ cannot be increased pointwise. Indeed in the original variable $(yg)'=1+y^2(1-(d+3)g)/(1-y^2)$, so integration gives $g=1-Q+o(Q)$.
+
+Take the real part of $u$ in part (a), which can only decrease the quadratic integral since the multiplier is even. Write $v=\min(1,\max(0,u))$ and $\phi(t)=t(1-t)/5$. The test function $w=\phi(v)$ belongs to $H^1_0(\Omega)$ since $\phi(0)=0$. Use the square
+\[
+ \frac{2Q^2}{5+Q}|\widehat u|^2
+ \ge 4Q\Re(\widehat u\,\overline{\widehat w})-2(5+Q)|\widehat w|^2 .
+\]
+Plancherel and the chain rule give
+\begin{align*}
+ D(z)&\ge\int_\Omega\bigl((1-u)^2-10w^2+
+ s(|\nabla u|^2+4\nabla u\cdot\nabla w-2|\nabla w|^2)\bigr)\\
+ &\ge\int_\Omega\bigl(P(v)+s A(v)|\nabla v|^2\bigr),\qquad P(t)=(1-t)^2m(t).
+\end{align*}
+Indeed $\nabla u\cdot\nabla w=\phi'(v)|\nabla v|^2$ and $A=1+4\phi'-2(\phi')^2$. The truncation is made only in the test function before applying Plancherel.
+
+Set $F(t)=2\int_t^1\sqrt{P(r)A(r)}\,dr$. We claim $F(t)\le C P(t)$ on $[0,1]$. In fact $F'/P'$ is positive and decreasing. Its square is
+\[
+ \frac{(5-2t^2)(43-32t-8t^2)}{5(5+2t-4t^2)^2}.
+\]
+With $y=1-t$ its derivative in $t$ has the sign of $16y^4-36y^3-36y^2-9y-18<0$. Thus $F(t)/P(t)$, the average of $F'/P'$ on $[t,1]$ with weight $-P'$, is at most $F(0)/P(0)=C$.
+
+By coarea and the isoperimetric inequality, $h\ge d/R$, since all level sets have volume at most one. The defining inequality for $h$ extends by density to $H^1_0(\Omega)$ since $V=1$. Apply it to $C-F(v)$, which vanishes at $v=0$. For $0<\lambda<1$,
+\[
+ D(z)\ge (1-\lambda^2)\int_\Omega P(v)+\lambda\sqrt s\int_\Omega|\nabla F(v)|
+ \ge (1-\lambda^2)\int_\Omega P(v)+\lambda C h\sqrt s\left(1-\int_\Omega P(v)\right).
+\]
+Choosing $1-\lambda^2=\lambda C h\sqrt s$ gives the second entry.
+
+Finally $\sqrt{mA}$ is concave, since the geometric mean is concave and increasing in each argument and both factors are positive and concave. At $t=j/10$, $0\le j\le10$, lower bounds for $2000\sqrt{mA}$, checked by squaring, are
+\[
+ 2622,\ 2515,\ 2389,\ 2245,\ 2081,\ 1897,\ 1692,\ 1464,\ 1209,\ 913,\ 536 .
+\]
+Linear interpolation and integration against $2(1-t)$ give $C\ge320059/300000>16/15$.
+\end{proof}
+
+\emph{A shift from the Cheeger constant.} Write $J(z)$ for the second entry in Proposition~\ref{boundarygain}. Put $n=p+1$, $E=h^2/4$ and $b=E[1-(1-J(E))^{1/n}]$. Then
+\[
+ R_1(z)\le VL_1(z-b)_+^n .
+\]
+Indeed $\lambda_1\ge E$ by applying the definition of $h$ to squares and using Cauchy--Schwarz. For $z\ge E$, $zJ/(1-J)=C^2h^2(d+2)/(12J)$ increases while $z((1-b/z)^{-n}-1)$ decreases by convexity. They agree at $E$, proving the bound. In a planar strip of width $w$, integration along perpendicular lines gives $h\ge2/w$. Since $J(E)>32/(16+\sqrt{931})>175/256$, this yields $b>7/(16w^2)$. We next retain the lengths of the individual intervals to get a larger shift.
+
+\subsection*{A resolvent comparison and a planar consequence}
+For an open set $G$ of finite positive volume put
+\[
+ L_G(r)=\frac1{|G|}\min_{u\in H^1_0(G)}
+ \int_G\bigl((1-u)^2+r|\nabla u|^2\bigr).
+\]
+For this subsection take $D(z)=1-R_1(z)/(VL_1z^{p+1})$ at arbitrary volume.
+
+\begin{proposition}\label{calibrate}
+With $s,C$ as in Proposition~\ref{boundarygain}, put $a=C\sqrt s$. Then
+\[
+ D(z)\ge L_B(a^2),\qquad
+ D(z)\ge L_\Omega(a^2)\quad\text{if $\Omega$ is convex},
+\]
+where $B$ is the ball of volume $V$. Thus the parameter in the minimum in \eqref{dirres} increases by a factor $C^2$ for convex sets. Suppose that in some fixed direction every interval component of almost every parallel line section of $\Omega$ has length at most $w$. Then
+\[
+ D(z)\ge L_{(0,w)}(a^2)=\frac{\tanh X}{X},\qquad X=\frac{w}{2a}.
+\]
+\end{proposition}
+\begin{proof}
+We prove that on a bounded convex open set $G$ and for $v\in H^1_0(G)$, $0\le v\le1$,
+\[
+ \int_G\bigl(P(v)+s A(v)|\nabla v|^2\bigr)\ge |G|L_G(a^2),
+\]
+using $P,A,F$ from the preceding proof. Let $W$ solve $a^2\Delta W=W$ with $W-1\in H^1_0(G)$. Then $1-W$ minimizes the resolvent integral and $0<W\le1$.
+
+We first show $|a\nabla\log W|\le1$. Each supporting hyperplane gives a lower solution $\exp(-l(x)/a)$, where $l$ is the distance to the plane inside $G$. Indeed it solves the same equation and is at most one on the boundary. Taking a supporting plane at a nearest boundary point gives $W(x)\ge\exp(-\operatorname{dist}(x,\partial G)/a)$. This also gives continuity up to the boundary. On $G\cap(G-y)$ compare $W(x+y)$ with $\exp(|y|/a)W(x)$. The latter dominates on the boundary, since either $x\in\partial G$ or $x+y\in\partial G$. The maximum principle and interchange of the two points give the assertion.
+
+Set $b=a\nabla\log W$. Then $a\operatorname{div}b=1-|b|^2\ge0$. Completing a square and integrating by parts against $C-F(v)\in H^1_0(G)$ gives
+\begin{align*}
+ \int_G(P(v)+s A(v)|\nabla v|^2)
+ &\ge\int_G\bigl((1-|b|^2)P(v)+\sqrt s\,b\cdot\nabla F(v)\bigr)\\
+ &=\int_G(1-|b|^2)\bigl(P(v)+1-F(v)/C\bigr)
+ \ge\int_G(1-|b|^2).
+\end{align*}
+Testing the equation for $W$ with $W^{-1}-1$ gives $\int_G|b|^2=\int_G(1-W)$. Testing with $1-W$ gives $\int_G W=|G|L_G(a^2)$. This proves the comparison.
+
+By scaling, the proof of Proposition~\ref{boundarygain} bounds $VD(z)$ below by the integral on $\Omega$ for some such $v$. A convex open set of finite volume is bounded. For general $\Omega$ rearrange $v$ on $B$. The potential integral is unchanged and the gradient integral cannot increase, by Schwarz symmetrization applied to $\int_0^v\sqrt{A(t)}\,dt$. For the line estimate keep just the directional derivative. Almost every restriction lies in $H^1_0$ of the section by smooth approximation and Fubini. Apply the comparison on each interval and sum. On an interval of length $l$ centred at zero, $W(x)=\cosh(x/a)/\cosh(l/(2a))$. Its average decreases with $l$, proving the result.
+\end{proof}
+
+\begin{corollary}\label{strip}
+Under the line hypothesis of Proposition~\ref{calibrate}, in dimension two,
+\[
+ R_1(z)\le\frac{V}{8\pi}\left(z-\frac{11}{4w^2}\right)_+^2,
+ \qquad
+ \frac1k\sum_{j=1}^k\lambda_j\ge\frac{2\pi k}V+\frac{11}{4w^2}.
+\]
+\end{corollary}
+For comparison, Geisinger, Laptev and Weidl \cite[Theorem~3.1 and Remark~3.2, p.~93]{GLW} give a directional distance estimate for orders $\sigma\ge3/2$. Their formula (9) gives the shift $1/w^2$ for a uniform bound on chord lengths. Our first-mean bound also gives the shift $11/(4w^2)$ at every higher order in the plane by integration.
+\begin{proof}
+Scale to $w=1$ and put $b=11/4$, $z_0=16.98$. The interval Poincar\'e inequality gives $\lambda_1\ge\pi^2$. Since $z_0+b<2\pi^2$, each quotient $(z-\lambda_j)_+/(z-b)^2$ is nondecreasing for $b<z\le z_0$. Below $b$ the mean vanishes.
+
+For $z\ge z_0$ use $J(z)=L_{(0,1)}((16/15)^2/(3z))\le D(z)$. The function $zJ/(1-J)$ increases. Indeed, minimizing over scalar multiples gives
+\[
+ \frac{zJ}{1-J}=\inf_{\int_0^1 f=1}
+ \left\{\frac{(16/15)^2}{3}\int_0^1|f'|^2+z\left(\int_0^1 f^2-1\right)\right\},
+ \qquad f\in H^1_0(0,1).
+\]
+As before $z((1-b/z)^{-2}-1)$ decreases by convexity. Thus it suffices to compare at $z_0$. There $X_0=(15/16)\sqrt{3z_0/4}$ lies between $3.34$ and $3.346$. Since $\ee^{2X_0}>20^2(1+0.68)$,
+\[
+ J(z_0)>\frac{0.997}{3.346}>1-(1-b/z_0)^2 .
+\]
+This proves the first estimate. The second follows by Legendre duality.
 \end{proof}
 
 \section{Proof of Theorem~\ref{shift}}\label{elementary}
@@ -1049,11 +1192,11 @@ For exponentials halve the absolute argument to at most one, sum
 through degree 16 with error at most $2/17!$, then square back and
 take reciprocals as needed. For example the first row uses
 $\nu_*=6.37,11.06$ in $P$ and $\eta=1.26$ in $\mathcal U$.
-The program \texttt{certify\_shift\_endpoints.py} verifies the numerical values in Section~\ref{lastsec} in ball arithmetic. The program \texttt{certify\_shift.py} is an independent check of Theorem~\ref{all} for $11\le d\le119$. It covers the energies by 999 intervals and does not use Lemmas~\ref{linear} and \ref{ends}.
+The arithmetic in Proposition~\ref{boundarygain} and Corollary~\ref{strip} can also be checked with \texttt{audit\_berezin\_rays.py}. The program \texttt{certify\_shift\_endpoints.py} verifies the numerical values in Section~\ref{lastsec} in ball arithmetic. The program \texttt{certify\_shift.py} is an independent check of Theorem~\ref{all} for $11\le d\le119$. It covers the energies by 999 intervals and does not use Lemmas~\ref{linear} and \ref{ends}.
 \end{sloppypar}
 
 \subsection*{Use of AI systems}
-The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).
+The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic). Codex developed the refinements from Proposition~\ref{boundarygain} through Corollary~\ref{strip}.
 
 \begin{thebibliography}{99}
 \bibitem{Al} A. Alexa,
@@ -1078,6 +1221,9 @@ means of Laplace eigenvalues}, arXiv:2604.18262, Theorems~1.1 and 1.2.
 \href{https://arxiv.org/pdf/2502.02388}{Improved semiclassical eigenvalue
 estimates for the Laplacian and the Landau Hamiltonian},
 J. Spectr. Theory \textbf{16} (2026), 243--270, Theorem~1.
+\bibitem{GLW} L. Geisinger, A. Laptev and T. Weidl,
+\href{https://doi.org/10.4171/JST/4}{Geometrical versions of improved Berezin--Li--Yau inequalities},
+J. Spectr. Theory \textbf{1} (2011), 87--109.
 \bibitem{G} D. Goel,
 \href{https://hexagonmath.org/pdf/2612.07153v1}{Fixed-volume shapes
 minimizing the sum of the first $N$ Dirichlet eigenvalues converge to
