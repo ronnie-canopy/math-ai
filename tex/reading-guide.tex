@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[hmargin=1in,vmargin=.93in]{geometry}
-\usepackage{amssymb,mathtools,microtype,booktabs,enumitem,titlesec}
+\usepackage{amssymb,mathtools,microtype,booktabs,array,enumitem,titlesec}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
 \setlist{itemsep=2pt,topsep=4pt}
@@ -11,11 +11,48 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\R}{\mathbb R}
 \newcommand{\lead}[1]{\textbf{#1}\ }
-\title{Reading guide to the drafts}
+\title{\vspace{-2cm}Reading guide to the drafts}
 \author{Prepared for Lotfi Hermi}
-\date{Draft of December 29, 2026}
+\date{Draft of December 29, 2026\vspace{-.6cm}}
 \begin{document}
 \maketitle
+\thispagestyle{plain}
+
+\section*{Summary on one page}
+
+\lead{The main claim.} Write $\lambda_1\le\lambda_2\le\cdots$ for the Dirichlet eigenvalues of an open set of volume $V$ in $\R^d$. For every $d\ge1$ and $t>0$,
+\[
+ \sum_j\ee^{-t\lambda_j}\le\frac V{(4\pi t)^{d/2}}\,\exp\bigl(-\tfrac{\pi\ee}6\,d\,t\,V^{-2/d}\bigr),
+\]
+and $\pi\ee/6\approx1.423$ is the largest constant that works in all dimensions. Your conjecture with Evans Harrell has the rate $1$ in place of $\pi\ee d/6$. The same constant is best for the sums of eigenvalues and, assuming a recent preprint, for each eigenvalue in high dimension.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}@{}}
+\toprule
+ & Claim & Rests on & Check first\\
+\midrule
+I & The heat trace bound above, with the best constant & Luttinger's inequality. The rest is proved in the paper & Section 2, then the trial functions in Section 4\\
+\addlinespace
+II & The energy in Berezin's inequality can be lowered by $\frac{\pi\ee}6dV^{-2/d}$. The Li--Yau bound gains the same amount & Paper I, and numerical constants verified by computer. With $\frac12$ in place of $\frac{\pi\ee}6$ the proof is one page by hand & Proposition 2.1, then Section 3, then Section 4\\
+\addlinespace
+III & Each $\lambda_k$ exceeds its Weyl term by more than $\frac{\pi\ee}6dV^{-2/d}$ in all sufficiently large dimensions. An explicit version has $\frac1{18}$ for $d\ge10^8$ & Papers I and II, and an estimate from a \href{https://hexagonmath.org/pdf/2612.09612v1}{preprint of He, Tang and Wang} of 27 December & How Section 2 uses that estimate\\
+\addlinespace
+IV & How far the best shifts for heat traces, Riesz means and the counting function lie apart, with exact limits on balls and shells & Papers I and II, and known Bessel zero estimates. It does not use paper III & Section 2, then the angular levels in Section 6\\
+\addlinespace
+V & Heat trace bounds of the same kind for powers of the Laplacian, in some ranges & Papers I and II, paper 3b below, and a comparison due to Goel, proved again in the text & Section 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{How sure we are.} Two AI systems wrote the proofs and checked each other's work. No mathematician has reviewed them. Lean verifies how the theorem of paper I follows from Luttinger's inequality and two comparisons of eigenvalues, which it assumes. It does not verify those three inputs. The Lean code of He, Tang and Wang passed when we ran it, but their preprint is new and we know of no independent review.
+
+\lead{Whether it is new.} We have not found the rate growing with $d$ or its best constant elsewhere. We have not searched MathSciNet or zbMATH, and new preprints appear on Zenodo daily. Geisinger and Weidl already deduce your conjecture for $2\le d\le633$, and a preprint of Goel of 25 December implies it for $d\ge2$, if correct.
+
+\lead{What would help most.} Please read Sections 1 to 4 of paper I, the first seven pages, or pass them to someone who can. The later papers build on them. If they hold, the next question is whether the result is known.
+
+\newpage
 
 \section{Before you start}
 
@@ -34,7 +71,7 @@ We credit what we found and have refereed only the steps we use. Please look at 
 \item \textbf{Nothing has been posted or submitted.} Ronnie does not want authorship. The papers are yours if you want them, and no name is on any draft until you decide.
 \end{itemize}
 
-\textbf{If you have one hour,} read Sections 1 to 4 of paper 1, about five pages. They contain your conjecture with Evans Harrell, a proof of it in a few lines, the
+\textbf{If you have one hour,} read Sections 1 to 4 of paper 1, the first seven pages. They contain your conjecture with Evans Harrell, a proof of it in a few lines, the
 stronger bound and the proof that its constant is best. If those pages fail, much of the rest changes. If they hold, paper 1 is worth finishing first.
 
 \section{The main sequence: five papers on one constant}
@@ -90,7 +127,7 @@ Paper I & 2.85 & 14.2 & 142\\
 \midrule
 1 & Heat trace bound (\texttt{heat-trace-bound}) & 19 & Closest to submission\\
 2 & P\'olya for rectangles and boxes (\texttt{polya-boxes}) & 11 & Nearly self-contained\\
-3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 22 & Good, uses paper 1\\
+3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 23 & Good, uses paper 1\\
 3b & Sharp shifts, dimensions 2 to 6 (\texttt{eigenvalue-mean-shifts}) & 14 & Good, uses paper 3a\\
 4 & P\'olya for low eigenvalues (\texttt{polya-low-eigenvalues}) & 23 & Good, much by computer\\
 5 & Moving domains (\texttt{moving-domains}) & 34 & Too long, little literature work\\
@@ -155,6 +192,8 @@ Equivalently, the Li--Yau bound for eigenvalue means gains this constant.
 
 \lead{Check first.} Proposition 2.1. The estimate is due to Goel, and the paper gives its own proof. Then Section 3, which proves Theorem 1.2 in one page. It has $1/2$ in place of
 $\pi\ee/6\approx1.42$. Section 4 proves the main theorem.
+
+\lead{Why long rectangles matter.} Proposition 2.6 gives the best shift for each $k$ on rectangles of width $w$ and the unique aspect ratio attaining it. The shifts decrease to $(\pi^2-3)/w^2$. Does this limit work for every domain in Corollary 2.5? At order $3/2$ the sharp shift for the whole class is $89\pi^2/(125w^2)$. The file \texttt{Strip.lean} verifies the order-two interval sum and its optimal shift. The lifting step is analytic.
 
 \lead{Weak points.} The proof of Theorem 1.1 in Section 4 uses many numerical constants, among them a table with six rows for dimensions 11 to 44. A short program verifies them, and a separate interval computation agrees for dimensions 11 to 119. Section 8 now gives an explicit order $2+\log(4/3)/\log(1+16(d+2))$ at which the ball loses to an ellipsoid. Check the trial functions in the second eigenspace.
 

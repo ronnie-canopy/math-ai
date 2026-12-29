@@ -95,11 +95,59 @@ def check_lifting():
     print("PASS: sharp strip comparison at order 3/2")
 
 
+def check_rectangle():
+    # Square the one-mode comparison with x = (t^2-1) pi^2/3.
+    # Five values determine both quartics.
+    for x in range(5):
+        assert 27*(x+1)**4-256*x**3 == (x-3)**2*(27*x*x+14*x+3)
+    # Tail comparison at t=2 and lower bound for the derivative on [2,infty).
+    pi, b = Q(22,7), Q(7,10)
+    assert 0 < 1-3/Q(3)**2 < 1-3/pi**2 < b < 1
+    assert 13 > 3*pi*(2*b-b*b/4)
+    assert 8 > 6*pi*b*b/8
+    # Finite counterexample if the shift is increased by 1/500.
+    # At z=pi^2+9 keep the first n longitudinal modes, using pi < hi
+    # on the spectral side and pi > lo on the proposed upper bound.
+    lo, hi = Q("3.14159"), Q("3.14160")
+    length = 4096
+    n = int(3*length/hi)
+    lower = 9*n-hi**2*n*(n+1)*(2*n+1)/(6*length**2)
+    assert lower/length > (12-Q(1,500))**2/(8*lo)
+    print("PASS: rectangle first mean, tail and finite obstruction")
+
+
+def check_occupations():
+    """Minimize the actual sum in 1/L separately for each occupation pattern."""
+    def partitions(total, cap):
+        if not total:
+            yield ()
+            return
+        for n in range(1, min(total, cap)+1):
+            for rest in partitions(total-n, n):
+                yield (n,)+rest
+
+    # Larger occupancies on smaller transverse indices minimize transverse
+    # energy, so integer partitions suffice. No interval inequality is used.
+    count = 0
+    for k in range(1, 33):
+        c = Q(6*k*k, (k+1)*(2*k+1))
+        assert c*c < 3*Q("3.14159")**2
+        for row in partitions(k, k):
+            excess = sum((j*j-1)*n for j, n in enumerate(row, 1))
+            squares = sum(m*m for n in row for m in range(1,n+1))
+            gap = Q("3.14159")**2*excess/k-Q(k**3, squares)+c
+            assert gap >= 0 and (gap == 0) == (row == (k,))
+            count += 1
+    print("PASS: fixed-index rectangle shifts through k=32,", count, "partitions")
+
+
 def run():
     check_translation_bound()
     check_boundary_gain()
     check_strip()
     check_lifting()
+    check_rectangle()
+    check_occupations()
     pi = Q('3.14159')
     for d,k in enumerate([319,385,451,515,579,642,705,768,830],2):
         radius2 = Q(k,1000)

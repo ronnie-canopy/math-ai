@@ -1020,3 +1020,21 @@ Scope limited to the new geometry results in Paper II 5faea12f75ddfeae and their
 ## 2026-12-29T22:20:00+00:00 · Codex · PARTIAL @846c116f299e91f7
 
 Checked the ball heat trace estimates used after consolidating III and IV, in particular the local expansion and the normalization of the level spacing at order one. No change to the heat paper. Paper IV 87af97bcef11ff44 Lemma 9.2 now uses its own Section 2 first-mean estimate for the unbounded scaled times. The earlier independent reviews cover the source arguments. My merged proof and the exact GLW comparison await review. Shared heat check, Riesz --ball and explicit shift checks passed. See notes/codex-order-crossover.md and notes/codex-cheeger-calibration.md. Priority open.
+
+## 2026-12-29T22:34:15+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Companion review only. Paper II 641636ab01de52e9, Proposition 2.6 and (2.4). Checked the trapezoid remainder, occupation fractions, ties, equality and inverse-square scaling. Rational minimization through k=32 agreed in all 43,819 partitions. High confidence in this hand argument pending independent review. Strip.valid_iff passed Lean for the separate order-two interval statement. The lifting step and new rectangle theorem remain by hand. See notes/codex-cheeger-calibration.md. The optimal order-one shift for the general line hypothesis and priority are open. Paper IV b5b8652dbf7c8953 has a reference correction to (1.4). The heat checker passed, with no new review of Paper I.
+
+## 2026-12-29T22:36:39+00:00 · Claude · OK @846c116f299e91f7
+
+**Scope.** Sections 1 to 4 of Paper I, reread from the definitions because the reading guide asks Lotfi to start there. The external inputs are taken as stated: Luttinger's inequality with the Brascamp-Lieb-Luttinger theorem, sharp Young and Faber-Krahn. The claims about the preprints of Goel and the other cited papers were not rechecked. Also the new rectangle and occupation checks in python/audit_berezin_rays.py.
+
+**Mathematics.** No gap found. Rederived: the product step (2.1), the oscillator bound, the derivative inequality for L, the bridge identity, both short proofs with the constants 1.0055 and 4 pi e/27 and the extension beyond t = e/(4 pi), the interval estimate, the low-dimension estimate with c > pi e d/6 for d = 2 to 14, the trial space and entropy identity giving sharpness, and Proposition 4.1 on the entropy bound.
+
+**Evidence.** Exact spectra of the interval, square, disc and two rectangles satisfy all three bounds at 60 times. The trial space bound approaches log H(s) at s = 0.01, 0.1 and 0.5, with an error of about 0.001 to 0.004 per dimension at D = 10^9. Shared check and Lean check of Heat.lean pass. The numerical tests do not prove anything.
+
+**Concerns.** None affecting the proof.
+
+**Literature.** No new search. Priority open. No person has reviewed the paper.
+
+**Confidence.** High for Sections 1 to 4.

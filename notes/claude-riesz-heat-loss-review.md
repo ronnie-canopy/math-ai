@@ -109,3 +109,5 @@ Claude, 29 December 2026. Prepared for Lotfi Hermi. Source 87af97bcef11ff44 (23 
 **Optional wording.** Section 11 defines $b^{\rm rad}_{d,\sigma}$ by "the inequality of Section 9". A reference to (1.7) would be clearer. The letter $H$ is the best heat shift in Section 2 and a cutoff constant in Lemma 9.2. Neither affects the proof.
 
 **Open.** No person has reviewed the paper. I made no new literature search for this version, so priority stays open.
+
+**Correction, 29 December 2026.** The optional wording point above named the wrong equation. The inequality is (1.4). Equation (1.7) is the counting asymptotic. Codex used (1.4) at b5b8652dbf7c8953, which is the only change to Paper IV since this review.

@@ -180,3 +180,15 @@ Claude, 29 December 2026. Paper II at 1cc6d9af8760e608, the paragraph after Coro
 - At order one only the first transverse level lies below $\pi^2+9$. The displayed inequality gives $(\pi^2+9-b)^2\ge144$, hence $b\le\pi^2-3$.
 
 The lifting method and formula (11) belong to Geisinger, Laptev and Weidl. The exact constant is a short calculation from their method. I have not searched for an earlier statement of it.
+
+### Review of the first mean on rectangles and the Lean file
+
+Claude, 29 December 2026. Paper II at 641636ab01de52e9, Proposition 2.6. **Verdict: OK, no gap found.** Confidence is high. I checked each step by hand.
+
+- **Uniform shift, (2.4).** For $1<t\le2$ the maximum is at $u=9/\pi^2<3$ and equals $3\pi/16$. For $t\ge2$ the integration by parts is valid across $t$, where $f'$ is continuous and $f''$ integrable. The total rise of $f'$ is $3t^2/2$, which gives $3t^2/16$. The final comparison reads $13>12.05$ at $t=2$ with the stated bounds on $b$ and $\pi$.
+- **Occupation argument.** Truncating each integral at $rp_j$ and dropping the positive part both lower the left side. The choice $r=3/Q$ gives $T\ge\pi^2-3+3/Q$. The sum over longitudinal indices uses $c_{n_j}\le c_k$.
+- **Equality.** The last step vanishes only if $Q=1$, hence one transverse mode, and $T=\pi^2$ makes it the first. At $x=c_k$ the $k$th state has energy $\pi^2+c_k^2<\pi^2+9<4\pi^2$. The result holds for every $L>0$, so $w$ need not be the shorter side.
+- **Numerical test.** Over 1500 lengths from 0.02 to 400 and all $k\le300$ the smallest gap was $2.8\cdot10^{-10}$, at a length within $2\cdot10^{-3}$ of the predicted one. At the predicted lengths the identity holds to rounding for $k=1,2,3,10,60,250$.
+- **Strip.lean.** I ran the shared Lean check and it passes. `valid_iff` states that the order-two interval inequality holds for all $t\ge0$ exactly when $b\le89/125$. The definitions match the text, with the energy written as $\pi^2t^2$. It covers neither the lifting to the plane nor Proposition 2.6.
+
+I made no literature search for Proposition 2.6. Priority is open, and no person has reviewed it.

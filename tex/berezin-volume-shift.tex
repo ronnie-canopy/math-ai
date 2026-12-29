@@ -20,7 +20,7 @@
 \keywords{Dirichlet Laplacian, Riesz means, Berezin--Li--Yau inequality, eigenvalue sums, heat trace, high dimension, Brownian excursion}
 \begin{document}
 \begin{abstract}
-Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. A nonlinear test gives a remainder in terms of the Cheeger constant and increases the leading coefficient of the explicit volume correction by more than $1/15$ of its value. In a planar strip of width $w$ we obtain the shift $11/(4w^2)$. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
+Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. A nonlinear test gives a remainder in terms of the Cheeger constant and increases the leading coefficient of the explicit volume correction by more than $1/15$ of its value. In a planar strip of width $w$ we obtain the shift $11/(4w^2)$. For rectangles of width $w$ we find the best shift for each $k$ and the rectangle attaining it. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
 \end{abstract}
 \maketitle
 
@@ -394,7 +394,56 @@ For $1<t\le2$ the ratio $(t^2-1)^2/(t^2-b)^{5/2}$ has maximum $8/15$ at $t^2=5-4
  +\frac{4n^2-3}3r^3+\frac{5n}3r^4+\frac8{15}r^5>0 .
 \]
 
-Thus the range of interest for Corollary~\ref{strip} is $1\le\sigma<3/2$, where the shift $11/(4w^2)$ follows by integration from order one. At order one no shift above $(\pi^2-3)/w^2$ is possible. Indeed, on the same long rectangles at $z=\pi^2+9$ a shift $b$ requires $\frac2{3\pi}9^{3/2}\le\frac1{8\pi}(\pi^2+9-b)_+^2$.
+Thus the range of interest for Corollary~\ref{strip} is $1\le\sigma<3/2$, where the shift $11/(4w^2)$ follows by integration from order one.
+
+\begin{proposition}\label{rectanglemean}
+On a rectangle of sides $w,L$ and area $V$, for every $k\ge1$,
+\[
+ \frac1k\sum_{i=1}^k\lambda_i\ge \frac{2\pi k}{V}+\frac{\pi^2-c_k}{w^2},
+ \qquad c_k=\frac{6k^2}{(k+1)(2k+1)}.
+\]
+Equality holds exactly when $L/w=\pi k/c_k$. The best uniform shift for $R_1$ on these rectangles is $(\pi^2-3)/w^2$.
+\end{proposition}
+\begin{proof}
+Scale to $w=1$. First we prove the uniform shift. For each transverse mode the longitudinal sum is a right Riemann sum of a decreasing function. Hence
+\begin{equation}\label{rectintegral}
+ \frac{R_1(z)}L\le\frac1\pi\sum_{j\ge1}\int_0^\infty (z-\pi^2j^2-y^2)_+\,dy
+ =\frac2{3\pi}\sum_{j\ge1}(z-\pi^2j^2)_+^{3/2}
+ \le\frac1{8\pi}(z-\pi^2+3)_+^2 .
+\end{equation}
+The first inequality becomes equality as $L\to\infty$. The last is exact at $z=\pi^2+9$, which proves optimality.
+
+To prove the last inequality put $t=\sqrt z/\pi$, $b=1-3/\pi^2$ and $f(x)=(t^2-x^2)_+^{3/2}$ for $x\ge0$. We need $\sum_{j\ge1}f(j)\le(3\pi/16)(t^2-b)_+^2$. The sum vanishes for $t\le1$. For $1<t\le2$ only the first mode contributes, and $u^{3/2}/(u+3/\pi^2)^2$ with $u=t^2-1$ has maximum $3\pi/16$ at $u=9/\pi^2$.
+
+For $t\ge2$ integrate twice by parts on each unit interval. The derivative $f'$ is absolutely continuous even across $t$, and decreases from zero to $-3t^2/2$ at $t/\sqrt2$ before returning to zero. Thus, writing $\{x\}$ for the fractional part,
+\[
+ \sum_{j\ge1}f(j)+\frac{t^3}2-\frac{3\pi t^4}{16}
+ =\frac12\int_0^\infty\{x\}(1-\{x\}) f''(x)\,dx
+ \le\frac18\int_0^\infty(f'')_+\,dx=\frac{3t^2}{16}.
+\]
+It remains to check $8t-3\ge3\pi(2b-b^2/t^2)$. The difference has derivative $8-6\pi b^2/t^3>0$ and is positive at $t=2$ by $0<b<7/10$ and $\pi<22/7$.
+
+To recover the dependence on $k$, let $n_j$ count the states in transverse mode $j$ among the first $k$, breaking ties arbitrarily. Put
+\[
+ p_j=n_j/k,\qquad Q=\sum_j p_j^3,\qquad T=\pi^2\sum_j j^2p_j .
+\]
+We claim $T\ge\pi^2-3+3/Q$. Indeed for $r>0$ retain only $0\le y\le rp_j$ in each integral in \eqref{rectintegral} and drop the positive part. This gives
+\[
+ r(z-T)-r^3Q/3\le (z-\pi^2+3)_+^2/8.
+\]
+Taking $z=\pi^2-3+4r$ gives $T\ge\pi^2-3+2r-r^2Q/3$. Set $r=3/Q$.
+
+In the discrete sum each occupied mode uses longitudinal indices $1,\ldots,n_j$. Since $\sum_{m=1}^n m^2/n^3$ decreases with $n$, we have $\sum_{m=1}^{n_j}m^2\ge n_j^3/c_k$. With $x=\pi k/L$ this yields
+\[
+ \frac1k\sum_{i=1}^k\lambda_i-2x
+ \ge T+\frac{Qx^2}{c_k}-2x
+ \ge T-\frac{c_k}Q
+ \ge \pi^2-c_k+(3-c_k)(1/Q-1).
+\]
+Since $c_k<3$ and $Q\le1$, equality requires $Q=1$, $T=\pi^2$ and $x=c_k$. Conversely at $x=c_k$ the first $k$ states all lie in the first transverse mode, since $\pi^2+c_k^2<4\pi^2$. All inequalities are then equalities.
+\end{proof}
+
+For the full class in Corollary~\ref{strip} this leaves the optimal first-mean shift between $11/(4w^2)$ and $(\pi^2-3)/w^2$. Does the rectangle value hold throughout this class?
 
 \section{Proof of Theorem~\ref{shift}}\label{elementary}
 At low energy we compare the Riesz mean with the heat trace.
@@ -1206,11 +1255,11 @@ For exponentials halve the absolute argument to at most one, sum
 through degree 16 with error at most $2/17!$, then square back and
 take reciprocals as needed. For example the first row uses
 $\nu_*=6.37,11.06$ in $P$ and $\eta=1.26$ in $\mathcal U$.
-The arithmetic in Proposition~\ref{boundarygain} and Corollary~\ref{strip} can also be checked with \texttt{audit\_berezin\_rays.py}. The program \texttt{certify\_shift\_endpoints.py} verifies the numerical values in Section~\ref{lastsec} in ball arithmetic. The program \texttt{certify\_shift.py} is an independent check of Theorem~\ref{all} for $11\le d\le119$. It covers the energies by 999 intervals and does not use Lemmas~\ref{linear} and \ref{ends}.
+The program \texttt{audit\_berezin\_rays.py} checks arithmetic in Proposition~\ref{boundarygain} and Corollary~\ref{strip} and independently tests Proposition~\ref{rectanglemean} through $k=32$. The program \texttt{certify\_shift\_endpoints.py} verifies the numerical values in Section~\ref{lastsec} in ball arithmetic. The program \texttt{certify\_shift.py} is an independent check of Theorem~\ref{all} for $11\le d\le119$. It covers the energies by 999 intervals and does not use Lemmas~\ref{linear} and \ref{ends}.
 \end{sloppypar}
 
 \subsection*{Use of AI systems}
-The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic). Codex developed the refinements from Proposition~\ref{boundarygain} through Corollary~\ref{strip}.
+The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic). Codex developed the refinements from Proposition~\ref{boundarygain} through Proposition~\ref{rectanglemean}.
 
 \begin{thebibliography}{99}
 \bibitem{Al} A. Alexa,

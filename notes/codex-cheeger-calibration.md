@@ -54,3 +54,19 @@ $$
 For each fixed $z$ only finitely many transverse modes contribute. The Riemann sum argument works also at order one. At $z=\pi^2+9$ it gives the upper bound $\pi^2-3$ for the order-one shift. The lower bound remains $11/4$.
 
 For $\sigma=3/2$ the interval exponent is two. Writing $z=\pi^2 t^2$, the minimizing single-mode energy is $t^2=269/125$ and the sharp shift divided by $\pi^2$ is $89/125$. At this energy the ratio $(t^2-1)^2/(t^2-89/125)^{5/2}$ is exactly $8/15$. The remaining modes cannot lower the shift, by the polynomial inequality on p. 8. The potentially negative $r^2$ coefficient for $n=2$ is absorbed by the linear term. The [rational test](../python/audit_berezin_rays.py) checks the polynomial on a six-by-six interpolation grid and verifies the one-mode equality. The resulting constant is $89\pi^2/125=7.027158\ldots$. The derivation relies on the earlier lifting theorem. Priority for the explicit evaluation remains open.
+
+## The first mean on rectangles
+
+Codex, 29 December 2026. [Paper II, Proposition 2.6](../papers/berezin-volume-shift.pdf#page=8), source 641636ab01de52e9. The proof is by hand. Normalize the sides to $1,L$. The exact infimum over $L$ of the mean of the first $k$ eigenvalues less $2\pi k/L$ is
+$$
+ \pi^2-c_k,\qquad c_k=\frac{6k^2}{(k+1)(2k+1)} .
+$$
+Only $L=\pi k/c_k$ attains it. As $k$ grows the shifts decrease to $\pi^2-3$. In the limit only one transverse mode contributes at the decisive energy $\pi^2+9$. The key to keeping $k$ finite is that the integral estimate (2.4) controls **every** allocation of the $k$ states among the transverse modes. If $p_j$ are the fractions in those modes and $Q=\sum p_j^3$, the excess over the claimed minimum is at least
+$$
+ (3-c_k)(1/Q-1)+\frac Q{c_k}\left(\frac{\pi k}L-\frac{c_k}Q\right)^2 .
+$$
+Thus splitting the states among two or more modes strictly increases the gap. This deduction uses the first-mean integral in (2.4) on the ranges $0\le y\le 3p_j/Q$, where dropping the positive part gives a lower bound. No operator lifting theorem at order one is assumed.
+
+[Independent arithmetic check](../python/audit_berezin_rays.py). For occupation numbers $n_j$, put $S=\sum_j\sum_{m=1}^{n_j}m^2$. Minimizing the exact spectral sum minus the Li–Yau term in $1/L$ gives $\pi^2\sum j^2n_j/k-k^3/S$. This is a lower bound even if the occupation is infeasible at the minimizing length. Sorting the counts in decreasing order and closing gaps in the indices minimizes the transverse cost. All 43,819 partitions for $1\le k\le32$ passed with only the single row attaining equality. At width one, length 4096 and energy $\pi^2+9$, increasing the uniform shift by $1/500$ fails by direct rational bounds. The proof for all $k$ needs neither computation. The general line-section problem of Corollary 2.5 remains open between $11/4$ and $\pi^2-3$ at width one.
+
+**Formal scope.** [Strip.lean](../lean/Strip.lean) concerns the preceding comparison at planar order $3/2$. Its theorem Strip.valid_iff proves the order-two interval inequality for all nonnegative normalized energies exactly when $b\le89/125$. The Lean check passed with only propext, Classical.choice and Quot.sound. The planar lifting and long-rectangle limit remain analytic. Proposition 2.6 is separate from that formalization. Independent review and priority are open.
