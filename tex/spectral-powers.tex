@@ -798,6 +798,10 @@ high-precision ball arithmetic, \texttt{overnight\_audit.py} narrows it to
 $33.38592911638<m_*<33.38592911639$. For $\tau\ge0.001$ the divided spectral tail is below $10^{-400}$, which is small enough for these digits. The same program checks the statement about the disc in Section~6.
 \end{proof}
 
+Frank, Helffer and Nicoleau \cite[Theorem~2]{FHN} find a transition of the same kind for the Coulomb Hamiltonian in the plane. There the semiclassical bound
+holds with constant one down to a critical Riesz exponent, where equality occurs at a single value of the parameter. That problem also compares a Riemann sum with its integral
+when convexity is lost.
+
 Just above the critical power the bound fails on one short interval of times. Write $G(m,\tau)=F_m(\tau)$ and
 let $\tau_*$ be the time of equality at $m_*$.
 \begin{theorem}\label{opening}
@@ -835,7 +839,9 @@ of connected components of the set where
 \[
  \Delta_m(\tau)=\int_0^\infty\ee^{-\tau(x^2+h)^m}\,dx-\sum_{i\ge1}\ee^{-\tau i^{2m}}<0,\qquad\tau>0 .
 \]
-For $h=\ee/(6\pi)$ these are the intervals of failure for the unit interval, since $\Delta_m=\ee^{-\tau}F_m$.
+For $h=\ee/(6\pi)$ these are the intervals of failure for the unit interval, since $\Delta_m=\ee^{-\tau}F_m$. The sum is the Euler--Jacobi series \cite[(1.1)]{Pa}. If $E$ is exponential
+with mean one and $W=(E/\tau)^{1/(2m)}$, it equals $\mathbb E\lfloor W\rfloor$, the mean of a discrete Weibull distribution \cite[(3)]{KVY}, and the integral is $\mathbb E\sqrt{(W^2-h)_+}$. So
+the bound fails exactly when rounding $W$ down costs less on average than the shift.
 
 \begin{theorem}\label{count-intervals}
 For fixed $0<h<1$ the number $N_h(m)$ is finite for all $m\ge1$, and as $m\to\infty$
@@ -866,8 +872,7 @@ Hence $R$ changes sign at most $2(J-1)$ times. Such a $J$ exists for every $m\ge
 $B_j-B_{j-1}\sim mj^{2m-1}$.
 
 If a nonzero continuous function of polynomial growth changes sign $n$ times, its Laplace transform has at most $n$ positive zeros, counted with
-multiplicity. This is a continuous form of Descartes' rule of signs. For a proof multiply the transform by $\ee^{a\tau}$, where $a$
-is a point of sign change, and differentiate. The new integrand contains $(a-z)R(z)$ and has one sign change less. Then use Rolle's theorem and induction.
+multiplicity. This is a continuous form of Descartes' rule of signs \cite[Theorem~4]{BS}. For the proof multiply the transform by $\ee^{a\tau}$, where $a$ is a point of sign change, differentiate, and use Rolle's theorem and induction.
 Now $\Delta_m>0$ for small and for large $\tau$, because $R\to\infty$ and because $R>0$ on $(h^m,1)$. So every
 component of $\{\Delta_m<0\}$ uses two zeros, and $N_h(m)\le J-1$. Since $v^2\le v$, \eqref{IJ} follows from
 \begin{equation}\label{upperJ}
@@ -998,7 +1003,7 @@ By Theorem~\ref{count-intervals} this applies at $m=m_j$, where $N_h=j-1$ and th
 $\Delta_n^{\min}(m)<0\le\Delta_{n+1}^{\min}(m)$ by Theorem~\ref{order}, and $g_{n+1}(m)-g_n(m)\to0$. So $g_n(m)\to0$. For $\theta=2hm/n^2$ this reads
 $\theta=\log m+\log\theta+\log(2/h)+2-2\gamma+o(1)$, and $\theta\sim\log m$.
 \end{proof}
-Without its error term the first equation gives $m_2$ within $1.4\%$ and $m_5$ within $0.3\%$. A supplementary note extends the order
+Without its error term the first equation has two roots in $m_j$, and the larger one gives $m_2$ within $1.4\%$ and $m_5$ within $0.3\%$. A supplementary note extends the order
 in Theorem~\ref{order} to every $0<h<1$ for powers from $400$ onward. We do not know whether it holds at all smaller powers.
 
 \section{Questions suggested by the estimates}
@@ -1082,7 +1087,7 @@ Codex (OpenAI) developed this draft and its checks. Claude (Anthropic)
 reviewed successive versions, suggested the interval obstruction
 and the bound for the disc used in Section~4, found the hand proofs of Proposition~\ref{planetwo} and Theorems~\ref{plane}, \ref{interval} and~\ref{real}, and edited the text.
 The companion drafts used Codex and Claude (Anthropic).
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{B} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion paper.
 \bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
 \bibitem{K} A. Kolotilin, T. Mylovanov and A. Zapechelnyuk,
@@ -1095,6 +1100,14 @@ Theoretical Economics \textbf{17} (2022), 561--585.
 \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, version 3, December 2026, Theorem 3.2.
 \bibitem{BPS} D. Buoso, L. Provenzano and J. Stubbe,
 \href{https://arxiv.org/abs/1904.11877}{Semiclassical bounds for spectra of biharmonic operators}, arXiv:1904.11877.
+\bibitem{FHN} R. L. Frank, B. Helffer and F. Nicoleau,
+\href{https://arxiv.org/abs/2610.34181}{Optimal Riesz mean inequalities for the Coulomb Hamiltonian}, arXiv:2610.34181.
+\bibitem{Pa} R. B. Paris,
+\href{https://arxiv.org/abs/1503.07329}{The asymptotic expansion of a generalisation of the Euler--Jacobi series}, arXiv:1503.07329.
+\bibitem{KVY} H. S. Klakattawi, V. Vinciotti and K. Yu,
+\href{https://arxiv.org/abs/1511.00634}{A simple and adaptive dispersion regression model for count data}, Entropy \textbf{20} (2018), 142.
+\bibitem{BS} A. Bhaskar and Y. S. Song,
+\href{https://arxiv.org/abs/1309.5056}{Descartes' rule of signs and the identifiability of population demographic models from genomic variation data}, Ann. Statist. \textbf{42} (2014), 2469--2493.
 \bibitem{KP} K. Kobayashi and H. Park,
 \href{https://arxiv.org/abs/2007.05776}{Spectral heat content for time-changed killed Brownian motions}, arXiv:2007.05776.
 \end{thebibliography}

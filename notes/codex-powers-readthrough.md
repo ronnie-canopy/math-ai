@@ -34,3 +34,7 @@ $$
 It uses the same three-point convexity bound and the common tail estimates in [Section 6 of the ordering note](interval-monotonicity.md#6-separate-enclosures-of-the-next-powers). All four samples for $j=5$ lie in $.002<y<.008$ with $m/j>75$. The two lower margins exceed $8.2\cdot10^{-16}$ and the upper witness is below $-1.1\cdot10^{-15}$.
 
 For a bracket $a<m_j<b$ and desired relative tolerance $\epsilon$, evaluate $hm/j^2-\log(2m/j)-1+\gamma$ at $(1-\epsilon)b$ and at $a$. The first argument exceeds $j^2/h$ so the function increases throughout the range. The signs are negative then positive for $j=2,\epsilon=.014$ and $j=5,\epsilon=.003$. Thus the larger root underestimates the power by less than the stated fraction in each case.
+
+## Printed comparison, 5cd0f0e2d52e3195
+
+**OK for Theorems 5.4, 5.5 and Corollary 5.6.** I checked the final 16-page layout on pp. 13–15 and compared the source with the earlier versions above. The continuity condition, finite summation, nonzero hypothesis and distinction about integer powers are in place. The main text now includes the first-order result for the companion shift. The more precise individual transition expansion and the extension to general shifts remain in the separate note. The comparison after Corollary 5.6 refers to the larger root of the leading equation. The revised checker certifies the two percentage bounds. See the [focused literature check](codex-interval-literature.md) for the independent priority question.

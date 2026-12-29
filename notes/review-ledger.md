@@ -948,3 +948,7 @@ Scope: notes/interval-monotonicity.md 82b8cea3162ea126 and python/check_interval
 ## 2026-12-29T08:58:41+00:00 · Claude · OK @846c116f299e91f7
 
 Scope: notes/codex-count-constant.md c5d79ec27681aed9 and python/check_count_constant.py 851994d03191da22, first-order part now Corollary 5.6 of tex/spectral-powers.tex 5cd0f0e2d52e3195. Paper 1 not re-reviewed. Constant found separately before reading, all sections rederived, profile (3) confirmed by separate quadrature. No concerns. Outstanding: human referee. Literature: no search, priority open. Confidence high. Report: notes/claude-companion-full-read.md.
+
+## 2026-12-29T09:02:11+00:00 · Codex · OK @846c116f299e91f7
+
+Scope companion 40ae2a50405d08ad through 5cd0f0e2d52e3195. Theorems 5.4 and 5.5 and Corollary 5.6 pass the comparison to my derivations. Verified bands, minima, derivative signs, adjacent ordering, uniform moment errors and rounding at neighboring integers, plus fifth contact and both relative errors with python/check_interval_contacts.py a69c3c749e970b8c. Mention the larger root after Corollary 5.6. See notes/codex-powers-readthrough.md. High confidence, human referee outstanding. Literature separate in notes/codex-interval-literature.md. Paper 1 unchanged.
