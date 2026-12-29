@@ -128,7 +128,7 @@ Paper I & 2.85 & 14.2 & 142\\
 1 & Heat trace bound (\texttt{heat-trace-bound}) & 19 & Closest to submission\\
 2 & P\'olya for rectangles and boxes (\texttt{polya-boxes}) & 11 & Nearly self-contained\\
 3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 23 & Good, uses paper 1\\
-3b & Sharp shifts, dimensions 2 to 6 (\texttt{eigenvalue-mean-shifts}) & 14 & Good, uses paper 3a\\
+3b & Sharp shifts, dimensions 2 to 6 (\texttt{eigenvalue-mean-shifts}) & 15 & Good, uses paper 3a\\
 4 & P\'olya for low eigenvalues (\texttt{polya-low-eigenvalues}) & 23 & Good, much by computer\\
 5 & Moving domains (\texttt{moving-domains}) & 34 & Too long, little literature work\\
 6 & Position memory (\texttt{position-memory}) & 15 & Needs one leading theorem\\
@@ -204,7 +204,7 @@ $\pi\ee/6\approx1.42$. Section 4 proves the main theorem.
 
 \lead{Check first.} Lemma 3.3, a short bound for the heat trace of the ball by looking at a Brownian bridge at one time. In the plane it leaves only steps that can be checked by hand. For $d\ge3$ see Lemma 3.2 and the 16 rational comparisons in Proposition 3.4. Then Section 4 at $d=6$, $k=4$. The proof first uses four eigenfunctions, then the three excited modes alone. Check the signed parts and the strip removed from the hemisphere. Corollary 2.2 gives hand proofs from $k=11,40,155,630,2700$ in dimensions two through six respectively. Section 5 reduces the transition at 36 to eight comparisons.
 
-\lead{Checked by machine.} Lean covers dimensions two to five given spectral inequalities. From dimension three on the proof uses heat estimates in rational arithmetic with nine eigenvalues of the ball, a cap estimate in rational arithmetic for $d=5$ and certified cap estimates in dimension six.
+\lead{Checked by machine.} Lean covers dimensions two to five given spectral inequalities. From dimension three on the proof uses heat estimates in rational arithmetic with nine eigenvalues of the ball and cap estimates in rational arithmetic for $d=5$ and $d=6$. In dimension six these come down to the signs of 376 fractions, which take a program (Section 6).
 
 \lead{Literature.} For the constant list in Lemma 3.1, Harrell and Hermi (2008) give the high-energy Riesz bound in every dimension. Wu and Peng (2026) give the heat trace formula in dimension five under a stronger hypothesis. Goel used Luttinger's inequality for planar eigenvalue sums. The bridge sampling in Lemma 3.3 occurs in work on random convex hulls.
 

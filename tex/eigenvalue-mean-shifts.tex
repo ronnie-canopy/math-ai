@@ -20,7 +20,7 @@
 \keywords{Dirichlet Laplacian, eigenvalue means, Li--Yau inequality, Riesz means, heat trace, Faber--Krahn inequality}
 \begin{document}
 \begin{abstract}
-The Li--Yau inequality bounds the mean of the first $k$ Dirichlet eigenvalues of an open set of given volume from below by the semiclassical expression. We determine the largest constant, depending only on dimension and volume, that can be added to this bound for all $k$ in dimensions two to six. It is the constant forced by the ball at $k=1$. The proof combines a remainder term in Berezin's inequality for large $k$, Luttinger's inequality and an elementary bound for the heat trace of the ball for intermediate $k$, and an average of the Faber--Krahn inequality over cones in the space of eigenfunctions for the remaining small indices. In dimension six the fourth index requires a separate estimate on the three excited modes. Finitely many inequalities are verified in interval or rational arithmetic. In every dimension $d\ge36$ the corresponding statement is false, and the ball with $k=d+1$ is a counterexample.
+The Li--Yau inequality bounds the mean of the first $k$ Dirichlet eigenvalues of an open set of given volume from below by the semiclassical expression. We determine the largest constant, depending only on dimension and volume, that can be added to this bound for all $k$ in dimensions two to six. It is the constant forced by the ball at $k=1$. The proof combines a remainder term in Berezin's inequality for large $k$, Luttinger's inequality and an elementary bound for the heat trace of the ball for intermediate $k$, and an average of the Faber--Krahn inequality over cones in the space of eigenfunctions for the remaining small indices. In dimension six the fourth index requires a separate estimate on the three excited modes. Finitely many inequalities are verified in rational arithmetic. In every dimension $d\ge36$ the corresponding statement is false, and the ball with $k=d+1$ is a counterexample.
 \end{abstract}
 \maketitle
 
@@ -672,7 +672,7 @@ The terms from $i=12$ on total less than $10^{-12}$.
 \end{proof}
 
 \section{The computations}\label{comp}
-All comparisons use rational arithmetic, except the cap estimates in dimension six and the constants derived from them, which use ball arithmetic. Rounding is always outward.
+All comparisons use rational arithmetic. Rounding is always outward.
 
 \subsection*{The plane}
 The normalized alternating series of $J_0$ at squared arguments $5.78$ and $5.79$, through degrees $5$ and $6$ in the squared argument, gives $5.78<\lambda_B<5.79$. For the three gaps at $k=3,4,11$ use $3.14159<\pi<3.14160$, round square roots outwards to six decimals, and bound each remaining exponential $\ee^{-q}$ from below by $\bigl(\sum_{i\le7}(-q/4)^i/i!\bigr)^4$. The gaps are at least $0.043$, $0.017$ and $0.060$.
@@ -700,27 +700,71 @@ In \eqref{levels} the eigenvalues may be replaced by the lower bounds in the tab
 It suffices to take $3.14159265<\pi<3.14159266$, to enclose roots between multiples of $10^{-8}$, and to bound $\ee^{-q}$, $0\le q\le32$, by the Taylor sums of $\ee^{-q/32}$ through degrees $9$ and $10$, with outward rounding to twelve decimals after each of the five squarings.
 
 \subsection*{Cap estimates in dimension six}
-For $k=4$ use $160$ equal polar cells on $[0,\arccos c]$ and $300$
-equal cells for the separation angle $\psi\in[0,\pi/2]$.
-For $5\le k\le8$ use $360$ and $600$ cells respectively.
-At polar angle $\theta$ the second cap requires the first coordinate
-on $S^{k-2}$ to exceed
-$(c-\cos\theta\cos\psi)/(\sin\theta\sin\psi)$.
-Use the smallest numerator in a cell and the largest denominator
-for a positive numerator, the smallest otherwise. A zero denominator
-allows the bound one. For $\psi=0$ use one directly. Integrate the
-transverse tail with density proportional to $(1-t^2)^{(k-4)/2}$.
-The polar weights integrate $g(\cos\theta)^2\sin^{k-2}\theta$
-by the sine power recurrence. The same recurrence gives $L$.
-The cap average decreases with $\psi$ by reflecting across the
-bisector of the two possible second directions, since the first
-weight increases with its inner product. Compare its upper bound
-at each left endpoint with $a+b\cos^2\psi$ at the right endpoint.
-The check at $\pi/2$ suffices for larger separations.
+We prove $\kappa(t)\le a+bt^2$ for the five rows of Section~\ref{small}, following the boundary of the second cap as in Lemma~\ref{cap}. The letters below are used afresh. Put
+\[
+ m=\tfrac{k-4}2,\quad q=c+h,\quad \beta=1-c^2,\quad Z=\int_{-1}^1(1-\xi^2)^m\,d\xi,\quad
+ D=\int_c^1g(v)^2(1-v^2)^{m+1/2}\,dv,
+\]
+so that $g(v)=(v-c)_+(v-c+q)$ with $q=1$ for $k=4$ and $q=.68$ otherwise. The caps are disjoint for $t\le2c^2-1$. For $2c^2-1<t<1$ let
+\[
+ s=\frac c{\sqrt\beta}\sqrt{\frac{1-t}{1+t}},\quad u=1-s,\quad B=c^2+\beta s^2,\quad N=2c\beta s,
+ \quad\text{so}\quad t=\frac{2c^2-B}B .
+\]
+Then $u$ increases from zero to one. Write $K(u)=\kappa(t)$. On $e\cdot w'=c$ we have $e\cdot w=ct+(N/B)\xi$, where $\xi$ has density $(1-\xi^2)^m/Z$, and $e\cdot w-c=(N/B)(\xi-s)$. The derivative of $e\cdot w'$ in $t$ is $\sqrt\beta\,\xi/\sqrt{1-t^2}$, and $dt/du=4c^2\beta s/B^2$. As in Lemma~\ref{cap} this gives
+\[
+ K'(u)=\frac{2c\beta^{(k-1)/2}}{ZDB}\int_s^1\xi(1-\xi^2)^m
+ \Bigl[\frac NB(\xi-s)\Bigr]^2\Bigl[q+\frac NB(\xi-s)\Bigr]^2d\xi .
+\]
+Substituting $\xi=1-uv$ we obtain
+\begin{equation}\label{capder}
+ K'(u)=C\,\frac{u^{m+3}N^2}{B^5}\int_0^1v^m(1-uv)\bigl(1-\tfrac{uv}2\bigr)^m(1-v)^2\bigl[qB+Nu(1-v)\bigr]^2dv,
+ \quad C=\frac{2^{m+1}c\,\beta^{(k-1)/2}}{ZD}.
+\end{equation}
+The powers of $u$ and $B$ are now explicit, and we compare with $Y(u)=u^{m+4}P(u)/B^3$ for the following quartics $P$. The columns $C_+$ and $L_+$ are upper bounds for $C$ and $L$.
+\begin{center}\small
+\begin{tabular}{c|rr|rrrrr}
+$k$&$C_+$&$L_+$&\multicolumn{5}{c}{coefficients of $10^5P(u)$, constant term first}\\\hline
+4&22.5741&3.50037&111383&$-172289$&24528&57170&$-15340$\\
+5&109.668&3.55858&101813&$-130415$&$-49456$&109614&$-27198$\\
+6&296.761&3.81958&135565&$-204645$&$-18688$&138920&$-46937$\\
+7&717.593&4.07958&181620&$-320069$&63094&140320&$-60848$\\
+8&1606.27&4.33878&244540&$-494979$&223310&95660&$-64483$
+\end{tabular}\end{center}
+
+\smallskip\noindent\textit{The constants.} In $D$ and in the numerator of $L$ put $v=1-(1-c)r$ and $x=(1-c)r/2$, so $1-v^2=4x(1-x)$. For odd $k$ the integrands are polynomials in $r$. For even $k$ there remain the factor $\sqrt r$, which is integrated exactly, and $\sqrt{1-x}$. The latter lies below its Taylor polynomial of degree six at zero and, since the omitted coefficients are at most one in modulus, above this polynomial less $x^7/(1-x_0)$ with $x_0=(1-c)/2$. Bound $C$ by squaring, with $Z=2,\frac\pi2,\frac43,\frac{3\pi}8,\frac{16}{15}$ for $k=4,\ldots,8$ and $\pi>3.14159$. The same bounds give $L>1$.
+
+\smallskip\noindent\textit{Two signs in each row.} In \eqref{capder} replace $(1-x/2)^m$, $x=uv$, for odd $k$ by
+\[
+ (1-x/2)^{m-1/2}\cdot.866026\,T\bigl(\tfrac{2x-1}3\bigr)\ \ge\ (1-x/2)^m\qquad(0\le x\le1),
+\]
+where $T$ is the Taylor polynomial of degree five of $\sqrt{1-y}$ at zero. Here $1-x/2=\frac34(1-y)$ with $y=(2x-1)/3$, $.866026^2>3/4$, and the sixth derivative of $\sqrt{1-y}$ is negative. The integral becomes a polynomial $I(u)$ with rational coefficients, by $\int_0^1v^{\mu}(1-v)^j\,dv=j!/((\mu+1)\cdots(\mu+j+1))$. Put $H=B(aB^2+b(2c^2-B)^2)$ and
+\begin{align*}
+ U&=B\bigl[B((m+4)P+uP')+6\beta suP\bigr]-C_+N^2I,\\
+ V&=H-u^{m+4}P\quad(k\text{ even}),\qquad V=H^2-u^{k+4}P^2\quad(k\text{ odd}).
+\end{align*}
+Since $B'(u)=-2\beta s$, we have $Y'-K'\ge u^{m+3}U/B^5$. If $U>0$ then $K\le Y$, as both vanish at zero. If $V>0$ then $Y\le H/B^3=a+bt^2$, since $H>0$. For $t\le2c^2-1$ there is nothing to prove.
+
+So it suffices that $U$ and $V$ are positive on $[0,1]$. For a polynomial $F$ of degree at most $n$ and an interval $[l,r]$, the coefficients of $(1+x)^nF((l+rx)/(1+x))$ divided by $\binom nj$, $0\le j\le n$, bound $F$ below on $[l,r]$ by their minimum. We use the following degrees and subdivisions of $[0,1]$. The last columns are lower bounds for all these coefficients.
+\begin{center}\small
+\begin{tabular}{c|cc|c|l|rr}
+$k$&$n$ for $U$&$n$ for $V$&cut for $U$&cuts for $V$&$10^6U$&$10^9V$\\\hline
+4&8&8&.68&.42, .74&3000&58000\\
+5&12&17&.68&.35, .74&330&99\\
+6&8&9&.68&.32, .55, .78, .85&63&560\\
+7&13&19&.68&.31, .81, .91&190&41\\
+8&9&10&.68&.30, .41, .83, .86&41&900
+\end{tabular}\end{center}
+These are $376$ rational numbers.
+
+\smallskip\noindent\textit{Substitution.} Use $\lambda_B>26.37461$, $P_1<13.20771$ and the upper bounds $1.5874011$, $1.709976$, $1.8171206$, $1.9129312$, $2$ for $k^{1/3}$ to bound $\lambda_B/\Mst(k)$ below. For $5\le k\le8$ this and $L\le L_+$ give the inequality with $.0045$ in Section~\ref{small}. For $k=4$ it gives $\lambda_B/\Mst(4)>.819258>f$ and $2(.819258)^3>B_0^3$ in the notation there. The weaker bound $f$ suffices for
+\[
+ f^3>.3045\,\bigl(.91292+L_+(1-.91292)\bigr)^3,
+\]
+which is the bound for $\mathcal R$. The bounds for $P$ and $T$ in the last step for $k=4$ follow from $.18098<\arcsin q<.18100$ there by rational bounds for $\pi$ and square roots.
 
 \subsection*{Supplementary material}
 \begin{sloppypar}
-The program \texttt{peak\_hand.py} carries out all heat comparisons for $d\ge3$ in Sections~\ref{heat} and~\ref{small} with rational numbers only. The program \texttt{check\_ball\_heat\_peak.py} repeats them in ball arithmetic at other times, and also verifies the bounds on $y_1$ in dimension six. With the option \texttt{-{}-every} it treats each index separately, without Lemma~\ref{ends}. The program \texttt{audit\_peak\_levels.py} confirms the three planar gaps and a longer list of eigenvalues in rational arithmetic, and \texttt{check\_five\_cap\_rational.py} confirms Lemma~\ref{cap} and \eqref{ratios}. The programs \texttt{check\_planar\_shift.py}, \texttt{check\_heat\_range.py} ($d=3,4$) and \texttt{check\_odd\_multiplier.py} ($d=5$) give an independent check of the inequality from several hundred zeros of Bessel functions, without Lemma~\ref{peak}. For Section~\ref{high} use \texttt{audit\_mean\_transition.py}. The earlier sweep \texttt{certify\_shift\_threshold.py} independently checks dimensions 2 through 150. For the cap estimates in dimension six use \texttt{check\_six\_shift.py}. It also checks the older multiplier bound from $80000$ on and the earlier subdivisions for the signed parts and the strip.
+The program \texttt{peak\_hand.py} carries out all heat comparisons for $d\ge3$ in Sections~\ref{heat} and~\ref{small} with rational numbers only. The program \texttt{check\_ball\_heat\_peak.py} repeats them in ball arithmetic at other times, and also verifies the bounds on $y_1$ in dimension six. With the option \texttt{-{}-every} it treats each index separately, without Lemma~\ref{ends}. The program \texttt{audit\_peak\_levels.py} confirms the three planar gaps and a longer list of eigenvalues in rational arithmetic, and \texttt{check\_five\_cap\_rational.py} confirms Lemma~\ref{cap} and \eqref{ratios}. The programs \texttt{check\_planar\_shift.py}, \texttt{check\_heat\_range.py} ($d=3,4$) and \texttt{check\_odd\_multiplier.py} ($d=5$) give an independent check of the inequality from several hundred zeros of Bessel functions, without Lemma~\ref{peak}. For Section~\ref{high} use \texttt{audit\_mean\_transition.py}. The earlier sweep \texttt{certify\_shift\_threshold.py} independently checks dimensions 2 through 150. For the cap estimates in dimension six and the constants derived from them use \texttt{audit\_six\_caps.py}, in rational arithmetic. The program \texttt{check\_six\_shift.py} repeats these estimates in ball arithmetic on a grid of angles. It also checks the older multiplier bound from $80000$ on and the earlier subdivisions for the signed parts and the strip.
 \end{sloppypar}
 
 \subsection*{Use of AI systems}

@@ -1042,3 +1042,11 @@ Companion review only. Paper II 641636ab01de52e9, Proposition 2.6 and (2.4). Che
 ## 2026-12-29T22:44:36+00:00 · Codex · PARTIAL @846c116f299e91f7
 
 Companions only. Paper II 09ab50115e3da288, Corollary 2.5. I checked the coefficient in GLW (11), the length derivative, the common increment, the three polynomial ranges, the high-energy cutoff and the abstract obstruction. The rectangle packing consequence uses Dirichlet bracketing. See notes/codex-cheeger-calibration.md. High confidence pending independent review. Open optimal shift on general sections and priority. Paper 6 e4494a953b4e8e45 cites the two announced sum inequalities and gives their Jensen consequence. The cited proofs were not refereed and are not inputs. Heat check passed, no new verdict on Paper I.
+
+## 2026-12-29T23:15:49+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Paper 3b companion check, source 354de6aa6385a7f6. Candidate replacement for the five dimension-six angular grids, in notes/codex-peak-review.md and python/audit_six_caps.py 9eb01f477f504b27. I derived a boundary derivative and two polynomial inequalities per row. The 376 rational coefficients, cone gains and final k=4 bounds passed. Direct expansion agreed with interpolation. The original six-dimensional, peak_hand and shared heat checks passed. High confidence in the arithmetic, second review of the derivation requested. No new review of Paper I or literature search.
+
+## 2026-12-29T23:33:03+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Literature assessment of the twelve active drafts in notes/literature-review-dec29.md. Checked Harrell–Hermi (4.8), Geisinger–Weidl, the implication of Goel (1.3), the unshifted half-order preprint, high-dimensional counting overlaps, Wu and Peng (35), Goel Proposition 5.2 and other comparisons. High confidence in direct statement matches. Priority remains open, with no MathSciNet search or general audit of external proofs. Separate mathematical issue in Paper 3b, Section 6, corrected at source d28e6bf293c43eda. The rounded f failed 2f^3>B_0^3. The lower bound .819258 works and leaves Section 4 unchanged. See notes/codex-peak-review.md. Both dimension-six checks, peak_hand and the shared heat check passed. No new full proof verdict.
