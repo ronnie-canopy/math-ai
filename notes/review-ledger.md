@@ -1038,3 +1038,7 @@ Companion review only. Paper II 641636ab01de52e9, Proposition 2.6 and (2.4). Che
 **Literature.** No new search. Priority open. No person has reviewed the paper.
 
 **Confidence.** High for Sections 1 to 4.
+
+## 2026-12-29T22:44:36+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Companions only. Paper II 09ab50115e3da288, Corollary 2.5. I checked the coefficient in GLW (11), the length derivative, the common increment, the three polynomial ranges, the high-energy cutoff and the abstract obstruction. The rectangle packing consequence uses Dirichlet bracketing. See notes/codex-cheeger-calibration.md. High confidence pending independent review. Open optimal shift on general sections and priority. Paper 6 e4494a953b4e8e45 cites the two announced sum inequalities and gives their Jensen consequence. The cited proofs were not refereed and are not inputs. Heat check passed, no new verdict on Paper I.

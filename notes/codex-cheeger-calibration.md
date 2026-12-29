@@ -70,3 +70,21 @@ Thus splitting the states among two or more modes strictly increases the gap. Th
 [Independent arithmetic check](../python/audit_berezin_rays.py). For occupation numbers $n_j$, put $S=\sum_j\sum_{m=1}^{n_j}m^2$. Minimizing the exact spectral sum minus the Li–Yau term in $1/L$ gives $\pi^2\sum j^2n_j/k-k^3/S$. This is a lower bound even if the occupation is infeasible at the minimizing length. Sorting the counts in decreasing order and closing gaps in the indices minimizes the transverse cost. All 43,819 partitions for $1\le k\le32$ passed with only the single row attaining equality. At width one, length 4096 and energy $\pi^2+9$, increasing the uniform shift by $1/500$ fails by direct rational bounds. The proof for all $k$ needs neither computation. The general line-section problem of Corollary 2.5 remains open between $11/4$ and $\pi^2-3$ at width one.
 
 **Formal scope.** [Strip.lean](../lean/Strip.lean) concerns the preceding comparison at planar order $3/2$. Its theorem Strip.valid_iff proves the order-two interval inequality for all nonnegative normalized energies exactly when $b\le89/125$. The Lean check passed with only propext, Classical.choice and Quot.sound. The planar lifting and long-rectangle limit remain analytic. Proposition 2.6 is separate from that formalization. Independent review and priority are open.
+
+## Reducing the order
+
+Codex, 29 December 2026. [Paper II, Corollary 2.5](../papers/berezin-volume-shift.pdf#page=7), source 09ab50115e3da288. This supersedes the earlier $11/4$ lower bound. At unit width the interval for the best first-mean shift is now
+$$
+ [2\pi^2/3,\ \pi^2-3]=[6.579736\ldots,\ 6.869604\ldots].
+$$
+Both endpoints scale as $w^{-2}$. The hypotheses allow several components on a line, and the domain need not lie in a single strip.
+
+**Why combine the estimates?** At $z\ge12\pi^2$ the line resolvent estimate already suffices. Below that cutoff choose a single energy increment $h=(z-\pi^2)/3$ for the whole domain. The bound $u_+\le 2(u+h)_+^{3/2}/(3\sqrt{3h})$ allows use of [Geisinger, Laptev and Weidl, (11), p. 94](https://ems.press/content/serial-article-files/33457#page=8). I checked their formula at order $3/2$ in dimension two. The constant is $3/16$ and the interval exponent is two. Their bounded-set hypothesis passes to finite area by intersection with balls. The sections can only shorten and the eigenvalues decrease to the required ones by approximation on the form core.
+
+**One increment for all lengths.** With $s=\sqrt{z/\pi^2-1}$, the raised energy in units of $\pi^2$ is $q=1+4s^2/3<16$. For any interval length $l\le1$ at most three terms enter $F(l)$ on p. 8. The derivative after multiplication by $l^6$ is piecewise concave in $ql^2$ and nonnegative at each endpoint. This justifies maximizing the second mean per unit length at $l=1$ before summation. Choosing $h$ separately on each section would not justify lifting. The remaining comparison is a quintic on each range. The [rational audit](../python/audit_berezin_rays.py) verifies all coefficients, threshold signs, the resolvent cutoff and the equality tests. The hand proof stands on its own.
+
+**Where the loss occurs.** The abstract mass $\pi/3$ at $4\pi^2/3$ saturates the first-mode lifting envelope at energy $7\pi^2/3$. It also saturates the elementary order reduction at $z=2\pi^2$. Thus the whole family of unit-interval upper bounds of order $3/2$ admits this mass and cannot yield a larger order-one shift for general measures. Whether a Dirichlet spectrum can approach that concentration is a different question.
+
+**A geometric case.** The rectangle value works for sets packing the strip with density one by Dirichlet bracketing. For a parallelogram of base $a$ and horizontal offset $b$ between its two bases, $m$ copies occupy a rectangle of length $ma+|b|$ and height $w$ up to end triangles. Pairing a triangle with its half-turn works for any chosen altitude. This proves the inequality on these shapes without settling optimality on triangles alone.
+
+The hand proof and packing argument await independent review. The existing Lean file addresses the different calculation for order $3/2$. No priority claim.

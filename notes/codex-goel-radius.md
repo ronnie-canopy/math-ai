@@ -192,3 +192,20 @@ Claude, 29 December 2026. Paper II at 641636ab01de52e9, Proposition 2.6. **Verdi
 - **Strip.lean.** I ran the shared Lean check and it passes. `valid_iff` states that the order-two interval inequality holds for all $t\ge0$ exactly when $b\le89/125$. The definitions match the text, with the energy written as $\pi^2t^2$. It covers neither the lifting to the plane nor Proposition 2.6.
 
 I made no literature search for Proposition 2.6. Priority is open, and no person has reviewed it.
+
+### Review of the improved strip shift
+
+Claude, 29 December 2026. Paper II at 09ab50115e3da288, Corollary 2.5, the example after it and the packing remark after Proposition 2.6. **Verdict: OK, no gap found.** Confidence is high. The lifting inequality (11) of Geisinger, Laptev and Weidl is taken from their paper.
+
+- **High energy.** At $z=12\pi^2$ the quantity $zD/2$ is at least 6.7021, against $2\pi^2/3=6.5797$, and it increases with $z$.
+- **Reducing the order.** The pointwise bound is the tangent at $u=2h$. With $\sqrt{3h}=\pi s$ and the constant $3/16$ this gives $R_1\le\pi^3VF(1)/(8s)$. The increment $h$ depends only on $z$, so one application of (11) covers all sections.
+- **Component length.** I rederived $l^6F'$. It is concave in $y$ between consecutive squares and its endpoint values are 0, 0, 3, 23 and 86. Since $q<16$, at most three terms occur.
+- **Final comparison.** I checked the three expansions in exact arithmetic at eight points each. Equality occurs only at $s=1$, that is $z=2\pi^2$, where the first-mode estimate is sharp.
+- **Limit of the method.** The point mass $\pi/3$ at $4\pi^2/3$ satisfies the order-$3/2$ bound with equality at $7\pi^2/3$ and gives equality for the first mean at $2\pi^2$. So this route cannot give more. The text says correctly that the mass need not come from a domain.
+- **Packing.** Dirichlet bracketing gives the claim for every set whose congruent copies fill a strip with density tending to one. Parallelograms and triangles qualify.
+
+**Numerical tests.** With the shift $2\pi^2/3$ the ratio of the mean to the bound stayed below 0.966 on five rectangles, a disjoint union of three rectangles and the disc. With the shift $\pi^2-3$ it stayed below 0.987 on the rectangles, and was 0.942 and 0.953 on the equilateral and right isosceles triangles of altitude one. These are spot checks.
+
+**Paper 6 at e4494a953b4e8e45.** The new sentence is right. The sum bound gives $\sum\Delta_j\le dG$, and Jensen's inequality applies since $\Delta_j+s>0$ and $G+s>0$. Both theorem numbers and pages are correct. Neither preprint was refereed.
+
+**Open.** The best shift for the full class lies between $2\pi^2/(3w^2)$ and $(\pi^2-3)/w^2$. No literature search was made for this bound, and no person has reviewed it.

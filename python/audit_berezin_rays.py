@@ -62,7 +62,7 @@ def check_strip():
     # 32/(16+sqrt(931)) > 175/256.
     assert (Q(32*256,175)-16)**2 > 931
     assert 1-Q(9,16)**2 == Q(175,256)
-    # Corollary 2.5 at width one. Use pi > 3.141 and exp(3) > 20.
+    # Earlier resolvent-only argument retained in the calibration note.
     z, b = Q("16.98"), Q(11,4)
     assert z+b < 2*Q("3.141")**2
     x2 = Q(15,16)**2 * 3*z/4
@@ -75,6 +75,41 @@ def check_strip():
     # At this split b=2.76 fails the low-energy condition (pi < 3.1416).
     assert z+Q("2.76") > 2*Q("3.1416")**2
     print("PASS: Cheeger example and planar strip shift 11/(4w^2)")
+
+
+def check_order_reduction():
+    # Corollary 2.5 at width one. At z >= 12 pi^2, twice the argument
+    # of tanh is at least (15/16)*6*pi > 6 and exp(6) > 199.
+    assert Q(15,16)*6*3 > 6 and sum(Q(6**j,factorial(j)) for j in range(7)) > 199
+    assert Q(32,15)*Q(99,100) > Q(2,3)*Q(22,7)
+    assert 1+Q(4,3)*11 < 16
+    # After squaring the pointwise inequality, x = u/h >= 0.
+    for x in range(4):
+        assert 4*(x+1)**3-27*x*x == (x-2)**2*(4*x+1)
+    for n, value in enumerate([0,0,3,23,86]):
+        y = n*n
+        assert sum((y-j*j)*(5*j*j-y) for j in range(1,n+1)) == value
+    # Six values determine each quintic. Verify signs at the lower endpoints.
+    for s in range(1,7):
+        g = s*(3*s*s+1)**2
+        g -= (4*s*s)**2
+        assert g == s*(s-1)**2*(9*s*s+2*s+1)
+        g -= (4*s*s-9)**2
+        r = s-2
+        assert g == 33+57*r+r*r*(60+110*r)+r**4*(58+9*r)
+        g -= (4*s*s-24)**2
+        r = s-3
+        assert g == 183+208*r+r*r*(156+240*r)+r**4*(87+9*r)
+    assert Q(12,5)**2 < 6
+    for r, pairs in [(Q(-1,2), [(33,57),(60,110),(58,9)]),
+                     (Q(-3,5), [(183,208),(156,240),(87,9)])]:
+        assert all(a+b*r > 0 for a,b in pairs)
+    # The atomic measure, with energies in units pi^2 and mass in units pi.
+    atom, mass, peak = Q(4,3), Q(1,3), Q(7,3)
+    assert 3*(peak-1) == 4*(peak-atom)
+    assert mass**2*(peak-atom)**3 == Q(3,16)**2*(peak-1)**4
+    assert mass*(2-atom) == (2-Q(2,3))**2/8
+    print("PASS: first mean 2 pi^2/(3w^2), all three ranges and atomic obstruction")
 
 
 def check_lifting():
@@ -145,6 +180,7 @@ def run():
     check_translation_bound()
     check_boundary_gain()
     check_strip()
+    check_order_reduction()
     check_lifting()
     check_rectangle()
     check_occupations()
