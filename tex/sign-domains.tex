@@ -14,12 +14,12 @@
 \date{Draft of 29 December 2026, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
-An explicit ground state correction places both sign parts of a low spectral vector below the same Rayleigh threshold. We use this choice to recover the non-strict fourth consecutive ratio bound. The same proof gives sharp bounds for the first four consecutive pairs of eigenvalues in hyperbolic space, and the corresponding bounds in a hemisphere and for radial power potentials. We then study a hypothetical violation at index five. Such a violation in dimension at least five forces a continuum of parameters with a double second eigenvalue on a sign set. The degeneracy set has arbitrarily small neighborhoods containing a link whose linking number with its antipodal image is two modulo four. Its spherical diameter is at least $2\pi/3$, sharp under the linking condition alone. We construct the family so that the sign spectra are continuous even at singular zeros.
+An explicit ground state correction places both sign parts of a low spectral vector below the same Rayleigh threshold. We use this choice to recover the non-strict fourth consecutive ratio bound. The same proof gives sharp bounds for the first four consecutive pairs of eigenvalues in hyperbolic space, and corresponding bounds on spherical domains without antipodal pairs and for radial power potentials. On connected domains the comparisons are strict at indices two through four. In hyperbolic three-space we prove the sharp bound for every index, using the quaternion method of Le and an explicit radial inequality. We prove the same in the hyperbolic plane using explicit barriers and a finite table of certified levels. In every hyperbolic space the comparison holds at every index when the lower eigenvalue is close to the bottom of the spectrum. We give a two-term gap bound there with both coefficients sharp. On the two-sphere and the three-sphere the comparison holds at every index for open sets without antipodal pairs. In dimension three a deformation of the quaternion multiplier removes a parity restriction. We then study a hypothetical violation at index five. Such a violation in dimension at least five forces a continuum of parameters with a double second eigenvalue on a sign set. The degeneracy set has arbitrarily small neighborhoods containing a link whose linking number with its antipodal image is two modulo four. Its spherical diameter is at least $2\pi/3$, sharp under the linking condition alone. We construct the family so that the sign spectra are continuous even at singular zeros. A bound for the deficit in the first ball comparison in terms of higher levels yields a second link with three low modes on one connected component.
 \end{abstract}
 \maketitle
 
 \section{Statement}
-Let $\Omega\subset\R^d$ be bounded, open and connected. Write $\lambda_i$ for its Dirichlet eigenvalues with multiplicity, $e_i$ for real orthonormal eigenfunctions with $e=e_1>0$, and $C_d=\lambda_2(B)/\lambda_1(B)$ for a ball. The question in \cite[(4.2)]{A} asks whether $\lambda_{m+1}\le C_d\lambda_m$. Song and Zhang \cite{SZ} prove the case $m=4$ and Shi \cite{S} obtains strictness on connected domains. In the plane Huang, Song, Zhou and Zou \cite{HSZZ} prove the bound for every index, and Le \cite{Le} does so in dimension three, where an earlier proof by Badalov is discussed. Wu and Peng \cite{WP} report it for every index through dimension fourteen.
+Let $\Omega\subset\R^d$ be bounded, open and connected. Write $\lambda_i$ for its Dirichlet eigenvalues with multiplicity, $e_i$ for real orthonormal eigenfunctions with $e=e_1>0$, and $C_d=\lambda_2(B)/\lambda_1(B)$ for a ball. The question in \cite[(4.2)]{A} asks whether $\lambda_{m+1}\le C_d\lambda_m$. Song and Zhang \cite{SZ} prove the case $m=4$ and Shi \cite{S} obtains strictness on connected domains. In the plane Huang, Song, Zhou and Zou \cite{HSZZ} prove the bound for every index, and Le \cite{Le} does so in dimension three, where an earlier proof by Badalov is discussed. He \cite{He} reports it for every index in dimensions three through nine and Wu and Peng \cite{WP} through dimension fourteen.
 
 Here is a restriction on the first subsequent index. Sign sets may be disconnected. Their spectra always refer to the entire open set.
 \begin{theorem}\label{five}
@@ -35,7 +35,7 @@ For all parameters in some compact connected subset of positive diameter one has
 The family can be chosen arbitrarily close in $H^1_0$, uniformly in $x$, to the explicit family of Section~\ref{balance}.
 \end{theorem}
 
-The conclusion concerns parameters and leaves open how many distinct domains occur. The theorem leaves the fifth ratio open. Section~\ref{balance} replaces the scalar balance equation of \cite[Lemma 4.1]{SZ} and the separating set of \cite[Section 4]{S} by an inequality on a sphere. Section~\ref{project} uses Shi's projection idea with both signs. Section~\ref{curved} carries the bounds up to index four over to other operators. Section~\ref{regular} arranges continuity of the sign spectra. Section~\ref{double} represents the exceptional parameters by repeated eigenvalues of a matrix of size three. Section~\ref{links} proves the linking and diameter bounds.
+The conclusion concerns parameters and leaves open how many distinct domains occur. The theorem leaves the fifth ratio open. Section~\ref{balance} replaces the scalar balance equation of \cite[Lemma 4.1]{SZ} and the separating set of \cite[Section 4]{S} by an inequality on a sphere. Section~\ref{project} uses Shi's projection idea with both signs. Section~\ref{curved} carries the bounds up to index four over to other operators. Section~\ref{hyp} treats every index in hyperbolic three-space and can be read on its own. Section~\ref{spherical} gives the spherical result and a second proof for small hyperbolic radii. Section~\ref{plane} treats every index in the hyperbolic plane. Section~\ref{twosphere} considers spherical sets without antipodal pairs, at every index in dimensions two and three. Section~\ref{bottom} proves the comparison at every index near the bottom of the spectrum in every hyperbolic space, with the Clifford matrices of He \cite{He}. Section~\ref{regular} arranges continuity of the sign spectra. Section~\ref{double} represents the exceptional parameters by repeated eigenvalues of a matrix of size three. Section~\ref{links} proves the linking and diameter bounds. Section~\ref{onecomponent} bounds the deficit in the first ball comparison and finds a link with three low modes on one component.
 
 \section{An explicit correction}\label{balance}
 Let $m\ge3$, $S=\mathrm{span}(e_1,\ldots,e_m)$ and $V=S\cap e^\perp$. Set $s=\lambda_m$, $a=s-\lambda_1>0$, $A=(s+\Delta)|_S$, and $Q(v)=s\norm v_2^2-\norm{\nabla v}_2^2$. The spectrum of $A$ is in $[0,a]$. For $x$ on the unit sphere of $V$ put
@@ -129,6 +129,32 @@ For sharpness in $\mathbb H^d$ fix $R>0$ and take $m$ disjoint balls of radius $
 For small fixed $\epsilon>0$ the eigenvalues are continuous in $r$ by the same compactness argument for decreasing radii (the tube meets the spheres transversely), and by exhaustion for increasing radii. At $r=R$ inclusion gives $\lambda_m\le\lambda_1(B_R)$. At $r=R-\delta$ for any small $\delta>0$, convergence gives the opposite strict inequality for sufficiently thin tubes. Thus one can arrange $\lambda_m=\lambda_1(B_R)$ exactly. Letting $\delta,\epsilon$ tend to zero, comparison with the two endpoint domains gives $\lambda_{m+1}\to\lambda_2(B_R)$. The strict ratio bound follows since $\lambda_2(B_R)/\lambda_1(B_R)$ decreases strictly in $R$ by \cite[Theorem~1.2]{BL} and tends to $C_d$ as $R\to0$. In $S^d$ the ratio increases for $R\le\pi/2$ and equals $2(d+1)/d$ at the hemisphere by \cite[Theorem~1.3]{ABS}.
 \end{proof}
 
+\subsection*{Strictness on connected domains}
+\begin{proposition}\label{strictfour}
+For $2\le m\le4$ the three ball comparisons in Theorem~\ref{space} are strict on connected domains. The spherical comparison, including its strictness, holds whenever $\Omega\cap(-\Omega)=\varnothing$.
+\end{proposition}
+\begin{proof}
+The spherical first-pair bound applies with this weaker hypothesis by \cite[Remark~(1) after (6.11)]{ABS}. The comparison radius is at most $\pi/2$. Indeed odd extension $v(X)-v(-X)$ after zero extension doubles both the energy and the squared norm, so $\lambda_1\ge d$ by the first odd spherical harmonic. Proposition~\ref{transfer} thus gives the non-strict assertion.
+
+We recall a consequence of the first-pair proofs which is useful for sign domains with no boundary regularity. On a connected open set $D$, equality $\lambda_2(D)=G(\lambda_1(D))$ supplies at least $d$ independent second modes. Moreover, if the comparison radius is less than $\pi/2$ in the spherical case, $D$ agrees up to measure zero with an open ball. The same conclusion holds without a radius condition in the other two geometries.
+
+Indeed, let $p$ be the positive normalized ground state. The proofs in \cite[(6.5)--(6.11)]{ABS}, \cite[(23)--(29)]{BL} and \cite[(19)--(24)]{BLS} give $d$ trials $pP_i$ orthogonal to $p$, with $P_i=g(r)\omega_i$ in polar coordinates about a common centre. Here $g$ is the quotient of the radial factors of a second and first ball mode, normalized to one at the boundary, continued constantly beyond the ball, and on the sphere reflected about the equator. The sum of the energies of the trials, including the potential, is at most $G(\lambda_1(D))$ times the sum of their squared norms.
+
+This summed inequality passes from a smooth connected exhaustion. The normalized ground states converge strongly in $L^2$ by compactness and simplicity. The centres and frames have a convergent subsequence. In the noncompact geometries the centres stay in a fixed enclosing ball, since outside it all directions to the domain have positive component towards its centre, contradicting orthogonality. The multipliers are bounded by one and converge almost everywhere by continuous dependence of the radial solutions, whose boundary zeros are simple. Thus the trials converge in $L^2$, with bounded energy. Weak lower semicontinuity gives the assertion on $D$. Equality makes each trial a second mode, and independence follows since the angular directions on an open set span $\R^d$.
+
+On any open piece of $D$ outside the closed trial ball (both opposite closed balls in the spherical case), where $g=1$, multiply the equations for $pP_i$ by $P_i$ and sum. Since $\sum P_i^2=1$, this gives
+\[
+ \lambda_2(D)-\lambda_1(D)=(d-1)/s(r)^2,\qquad s(r)=\sin r,\ \sinh r,\ r
+\]
+respectively, impossible on an open set. Thus $D$ lies in the comparison ball about the trial centre, or on the sphere in one of the two opposite balls by connectedness. Equality of first levels implies agreement up to measure zero by zero extension and positivity of the ball ground state. In the potential case use first that the possibly translated ball has first level at least that of the centred ball by symmetric decreasing rearrangement of the test function (the radial potential increases). Thus the same argument applies.
+
+Now suppose $\lambda_{m+1}=T=G(s)$, $s=\lambda_m$. Use the family of Proposition~\ref{transfer} with $\tau=T$. The form $b$ has negative index $m$ and can have a kernel. On each sign set the second level is at most $T$. If one equals $T$, Lemma~\ref{choose} and strict increase of $G$ give $Ax=0$. Thus $u=x$ is an eigenfunction at $s$. The sign set with second level $T$ is connected, since each nodal component has first level $s<T$. Its first mode and $d$ second modes, together with the first mode of the opposite sign, span a nonpositive space of dimension $d+2$. If the opposite second level is strictly below $T$, add that mode as well.
+
+Projection onto the first $m$ global modes is injective on this space. A vector in the kernel would be a global eigenfunction at $T$ by the spectral theorem. All its strictly negative components vanish by orthogonality for $b$, so it vanishes on the opposite open sign set, contrary to unique continuation. For the radial powers it suffices to use analyticity off the origin since removing a point preserves connectedness in $d\ge2$. The dimension exceeds $m$ except possibly for $d=2$, $m=4$ with both signs attaining $T$. Then both sign sets agree almost everywhere with disjoint open balls of the same radius. On the sphere this radius is less than $\pi/2$ since $s>\lambda_1(\Omega)\ge d$. The two signs are dense together by unique continuation, so $\Omega$ lies in the union of the two closed balls. The interior of that union is disconnected, consisting just of the two open balls even in case of tangency. This is impossible.
+
+Consequently both sign spaces have negative index at least two for $\tau=T$. For $m\le3$ this already contradicts the index. For $m=4$ the proof of Proposition~\ref{fourth} applies verbatim, since projection is injective on every negative space even when $b$ has a kernel.
+\end{proof}
+
 In dimension three the bounds are explicit. The radial functions of angular orders zero and one are $\sin(kr)/\sinh r$ and its derivative. For $\Omega\subset\mathbb H^3$ write $\lambda_m=1+\pi^2/R^2$. Then for $m\le4$
 \begin{equation}\label{hthree}
  \lambda_{m+1}\le1+k^2,\qquad \tan(kR)=k\tanh R,\quad \pi<kR<\tfrac{3\pi}2 .
@@ -145,7 +171,1126 @@ Bounds that are not sharp transfer in the same way. For example, on a complete s
  \frac{C_d-1}{\alpha^2}\left(\frac{\sinh z}{z}\right)^{2d-2},
  \qquad z=\sqrt{-K}\,\operatorname{diam}\Omega,\qquad 1\le m\le4 ,
 \]
-with the limiting value at zero. Indeed the right side is constant for fixed $\Omega$, so $G$ is linear. We do not know whether the bounds in Theorem~\ref{space} hold for larger $m$. The proofs for every index in \cite{HSZZ,Le} suggest trying hyperbolic space of dimension two or three first.
+with the limiting value at zero. Indeed the right side is constant for fixed $\Omega$, so $G$ is linear. Sections~\ref{hyp} and~\ref{plane} remove the restriction $m\le4$ in $\mathbb H^3$ and $\mathbb H^2$, and Sections~\ref{spherical} and~\ref{twosphere} do so in a hemisphere of $S^3$ and $S^2$. For the other cases of Theorem~\ref{space} and larger $m$ we do not know whether the bounds hold.
+
+\section{Every index in hyperbolic three-space}\label{hyp}
+In $\mathbb H^3$ the restriction to $m\le4$ can be removed.
+\begin{theorem}\label{allm}
+Let $\Omega\subset\mathbb H^3$ be nonempty, bounded and open, let $m\ge1$, and let $B$ be the geodesic ball with $\lambda_1(B)=\lambda_m(\Omega)$. Then $\lambda_{m+1}(\Omega)\le\lambda_2(B)$, that is, \eqref{hthree} holds for every $m$. In particular $\lambda_{m+1}(\Omega)<C_3\lambda_m(\Omega)$, and $\lambda_{m+1}-\lambda_m\le(\frac2\pi+o(1))(\lambda_m-1)^{3/2}$ as $\lambda_m\downarrow1$, uniformly in $m$ and $\Omega$. The first inequality is strict if $\Omega$ is connected and $m\ge2$, and sharp for every $m$ and every value of $\lambda_1(B)$.
+\end{theorem}
+Sharpness was shown in the proof of Theorem~\ref{space}, where $m$ was arbitrary. The method is that of Le \cite{Le} in $\R^3$, who replaced the complex numbers of \cite{HSZZ} by quaternions. His common centre and his angular decomposition carry over with $r$ replaced by $\sinh r$. The radial inequalities now depend on the radius $R$ of $B$. We reduce them to one pointwise inequality.
+
+\subsection*{Radial functions}
+Let $R>0$, $a=\pi/R$, $\tan(kR)=k\tanh R$ with $\pi<kR<3\pi/2$, $\delta=k^2-a^2$ and $s=\sinh r$. Thus $\lambda_1(B)=1+a^2$ and $\lambda_2(B)=1+k^2$. For real $\ell\ge0$ let $P_\ell$ be the solution of
+\[
+ P''=\big(\ell(\ell+1)s^{-2}-a^2\big)P
+\]
+that is regular at zero and positive near it. Then $P_0=\sin(ar)$, and $P_\ell>0$ on $(0,R]$ for $\ell\ge1$ by Sturm comparison. Put $\sigma_\ell=P_\ell'/P_\ell$ and $d_\ell=\sigma_\ell-\sigma_0$. Since $P_1=\coth r\sin(ar)-a\cos(ar)$, we have $\sigma_1(R)=-\coth R$, and $\sigma_\ell\ge\sigma_1$ for $\ell\ge1$.
+
+Let $g$ be the multiple of $(\coth r\sin(kr)-k\cos(kr))/\sin(ar)$ on $(0,R)$ with limit one at $R$, and $g=1$ on $[R,\infty)$. Put $q=g'/g$, $W=g^2$ and $p=1-W$. From $(P_0^2g')'=(2s^{-2}-\delta)P_0^2g$, where $P_0^2g'$ vanishes at both ends and the right side changes sign once, we get $g'>0$ on $(0,R)$ and $g'(R)=0$. Moreover
+\begin{equation}\label{riccati}
+ q'=-2\sigma_0q-q^2-\delta+2s^{-2},\qquad d_\ell'=-2\sigma_0d_\ell-d_\ell^2+\ell(\ell+1)s^{-2}.
+\end{equation}
+For compactly supported profiles $z$ with $z(0)=0$ and finite integrals define
+\begin{align*}
+ Q_\ell(z)&=\int_0^\infty\big(z'^2+(\ell(\ell+1)s^{-2}-a^2)z^2\big)dr,\\
+ B_\ell(z)&=Q_\ell(z)-\int_0^\infty\big((gz)'^2+((\ell(\ell+1)+2)s^{-2}-k^2)(gz)^2\big)dr .
+\end{align*}
+Integration by parts and \eqref{riccati} give
+\begin{equation}\label{square}
+ B_\ell(z)=\int_0^R\big(p\,(z'-\sigma_\ell z)^2+2Wq\,d_\ell\,z^2\big)dr+\int_R^\infty(\delta-2s^{-2})z^2\,dr .
+\end{equation}
+The boundary terms vanish because $p=O((R-r)^2)$ at $R$.
+
+\begin{proposition}\label{criterion}
+Suppose there is a number $c\ge1$ such that, with $\theta=2/c$ and $\kappa=\coth R$,
+\begin{align}
+ &s^2q\,d_\ell\ge\ell\quad\text{on }(0,R)\text{ for all real }\ell\in[1,c],\qquad \delta\sinh^2R-2>2c,\label{inside}\\
+ &\delta>\theta(a^2+\kappa^2)+\Big(1+\frac c2-\frac1c\Big)\frac1{\sinh^2R},\qquad
+  \delta>\theta\Big(a^2+\frac{(7\kappa-3)^2}{16}\Big).\label{outside}
+\end{align}
+Then Theorem~\ref{allm} holds for all $\Omega$ and $m$ with $\lambda_m(\Omega)=1+\pi^2/R^2$.
+\end{proposition}
+\begin{proof}
+\emph{Three radial inequalities.} Let $c_\ell=\ell(\ell+1)$, and for integers $\ell\ge1$ set $\alpha_\ell=\min(\ell,c)$ and $\beta_\ell=c_\ell/\alpha_\ell-1$. For nonzero profiles we claim
+\begin{align*}
+ \mathrm{(I)}\quad& B_0(z)+\theta Q_0(z)>0\ \text{ if }\ \textstyle\int_0^RzP_0\,dr=0,\\
+ \mathrm{(II)}\quad& B_\ell(z)+\theta Q_\ell(z)>2\beta_\ell\int_0^\infty Ws^{-2}z^2\,dr\qquad(\ell\ge1),\\
+ \mathrm{(III)}\quad& B_\ell(z)>2\alpha_\ell\int_0^\infty Ws^{-2}z^2\,dr\qquad(\ell\ge1).
+\end{align*}
+For (III) with $\ell\le c$ use \eqref{square} and \eqref{inside}. If equality held, $z$ would vanish beyond $R$ and be a multiple of $P_\ell$ inside, hence zero. For $\ell>c$ use $B_\ell(z)-B_c(z)=(c_\ell-c_c)\int ps^{-2}z^2\ge0$ and the case $\ell=c$.
+
+For (II) with $\ell>c$, subtract the same inequality at degree $c$, where $\beta_c=c$. As $\beta_\ell-c=(c_\ell-c_c)\theta/2$, the difference of the two sides changes by $(c_\ell-c_c)\int(p+\theta-\theta W)s^{-2}z^2\ge0$. So let $1\le\ell\le c$ be real, with $\beta_\ell=\ell$. By \eqref{square} and \eqref{inside},
+\[
+ B_\ell(z)-2\ell\int_0^\infty Ws^{-2}z^2\ge\int_R^\infty(\delta-(2+2\ell)s^{-2})z^2 .
+\]
+On $(0,R)$ complete the square with $\sigma_\ell$. On $(R,\infty)$ do so with $-\nu$, where $\nu=\kappa+\frac34(\kappa-\coth r)$ and $\nu'=\frac34s^{-2}$. This gives
+\[
+ Q_\ell(z)\ge(\sigma_\ell(R)+\kappa)z(R)^2+\int_R^\infty\big((c_\ell+\tfrac34)s^{-2}-\nu^2-a^2\big)z^2 ,
+\]
+and the first term is nonnegative. Since $\theta c_\ell-2\ell-2\ge-(1+\frac1\theta+\frac\theta4)$, the left side of (II) minus the right side is at least $\int_R^\infty Ez^2$ with
+\[
+ E=\delta-\theta(a^2+\nu^2)-\Big(1+\frac c2-\frac1c\Big)s^{-2}.
+\]
+The last coefficient is positive and $s^{-2}=\coth^2r-1$, so $E$ is a concave function of $\coth r\in(1,\kappa]$. Its values at the ends are positive by \eqref{outside}. Equality is excluded as before, since $z$ would vanish beyond $R$ and be a multiple of $P_\ell$ inside.
+
+For (I) drop $z'^2$ beyond $R$. There the integrand is at least $(\delta-\theta a^2-2s^{-2})z^2$, positive by the first part of \eqref{outside} because $\kappa^2=1+\sinh^{-2}R$ and $1+\frac c2+\frac1c>2$. Inside we need $\int_0^R(z'^2-a^2z^2)>0$ for $z\ne0$, $z(0)=0$, $z\perp P_0$ and $z(R)$ free. On all such $z$ without the orthogonality the form has eigenvalues $((n+\frac12)^2-1)a^2$, $n\ge0$, exactly one of them negative. Let $y=(r\cos(ar)-a^{-1}\sin(ar))/(2a)$, which solves $-y''-a^2y=P_0$ with $y(0)=y'(R)=0$. Then
+\[
+ \int_0^RyP_0\,dr=-\frac R{8a^2}-\frac R{4a^2}<0 .
+\]
+If the form were nonpositive at some $z\ne0$ orthogonal to $P_0$, it would be nonpositive on the span of $z$ and $y$, because the mixed term is $\int zP_0=0$. With one negative and no zero eigenvalue this is impossible.
+
+\emph{The quaternion comparison.} Fix $A\in\mathbb H^3$ and let $\omega$ be the unit vector at $A$ pointing to $x$, regarded as an imaginary unit quaternion. Let $F_A=g\omega$, with $r$ the distance from $A$. Let $\phi_A=\sin(ar)/s$ for $r<R$ and zero otherwise. For $U=u+v\in H^1(\mathbb H^3;\mathbb H)$ of compact support with real part $u$ and imaginary part $v$, let $\mathcal Q_b(U)=\int|\nabla U|^2-(1+b^2)|U|^2$. We claim
+\begin{equation}\label{quaternion}
+ \mathcal Q_k(F_AU)\le\mathcal Q_a(u)+(1+\theta)\mathcal Q_a(v)\qquad\text{if }\int v\phi_A=0 ,
+\end{equation}
+with equality only for $v=0$ and $u\in\R\phi_A$. Decompose $U$ into spherical harmonics about $A$ and multiply the profiles by $s$. A profile $z$ of degree $\ell$ contributes $Q_\ell(z)$ to $\mathcal Q_a$. Let $K=\sum_ie_i(\omega\times\nabla_{S^2})_i$ with left multiplication by the imaginary units. Then $\int_{S^2}|\nabla(\omega U)|^2=\int_{S^2}(|\nabla U|^2+2|U|^2+2\langle U,KU\rangle)$, and $K$ is symmetric, preserves degrees, maps real functions to imaginary ones and satisfies $K^2+K=c_\ell$ in degree $\ell$. So the right side of \eqref{quaternion} minus the left side is the sum of $B_\ell$ over all components, plus $\theta Q_\ell$ on imaginary components, minus $2\int Ws^{-2}\langle sU,K(sU)\rangle$. In degree $\ell\ge1$
+\[
+ \langle U,KU\rangle\le\alpha_\ell\|u\|^2+\beta_\ell\|v\|^2 .
+\]
+Indeed on a real function of degree $\ell$ and its image, normalized, $K$ is the matrix with rows $(0,\sqrt{c_\ell})$ and $(\sqrt{c_\ell},-1)$, and $\alpha_\ell(\beta_\ell+1)=c_\ell$. On the remaining imaginary functions $K\le\ell\le\beta_\ell$. Now (I)--(III) apply, with $B_0(z)\ge0$ for the real component of degree zero. The latter vanishes only for multiples of $P_0$ supported in $[0,R]$. The condition in (I) is the one in \eqref{quaternion}.
+
+\emph{The common centre.} Let $E$ be the span of the first $m$ eigenfunctions of $\Omega$, extended by zero. Identify all tangent spaces with $\R^3$ by parallel transport along geodesics from a fixed point $o$. The compression $M(A)$ of left multiplication by $F_A$ to $E\otimes\mathbb H$ is a real skew matrix, continuous in $A$, and commutes with right multiplication. For $A=\exp_o(\rho\eta)$ with $\rho$ large, $g=1$ on $\Omega$ and $\omega$ tends to $-\eta$ uniformly on $\Omega$. If no $M(A)$ were singular, $t+M(\exp_oy)$ would be invertible on the ball $t^2+|y|^2\le\rho^2$. On its boundary it is homotopic through invertible matrices to $m$ copies of left multiplication by $t-y/\rho$. This is Le's contradiction \cite[Theorem~4.1]{Le}, since the integral of $\operatorname{tr}((G^{-1}dG)^3)$ vanishes for a map that extends to the ball and is nonzero here. Choose $A$ and $0\ne U\in E\otimes\mathbb H$ with $M(A)U=0$. After right multiplication by a unit quaternion $\int U\phi_A$ is real, so $\int v\phi_A=0$.
+
+The components of $Z=F_AU$ lie in $H^1_0(\Omega)$ and are orthogonal to $E$, and $Z\ne0$. Since $\mathcal Q_a\le0$ on $E$, \eqref{quaternion} gives
+\[
+ (\lambda_{m+1}(\Omega)-1-k^2)\|Z\|^2\le\mathcal Q_k(Z)\le0 .
+\]
+In case of equality $v=0$ and $u$ is a multiple of $\phi_A$ with $\mathcal Q_a(u)=0$. Thus $\phi_A\in E$ is an eigenfunction of $\Omega$ with eigenvalue $\lambda_m$. If $\Omega$ is connected, unique continuation puts $\Omega$ inside the closed ball. Then $\phi_A>0$ almost everywhere in $\Omega$, so $\lambda_m=\lambda_1$ and $m=1$.
+\end{proof}
+
+\subsection*{One pointwise inequality}
+\begin{lemma}\label{pointwise}
+For real $\ell\ge1$ put
+\[
+ X_\ell=\ell q^2-(4\sigma_0-2\coth r)q-\delta-(\ell-2)s^{-2}.
+\]
+If $X_\ell>0$ on $(0,R)$ then $s^2q\,d_\ell\ge\ell$ there. As $X_\ell$ is affine in $\ell$, the first condition in \eqref{inside} follows from $X_1>0$ and $X_c>0$.
+\end{lemma}
+\begin{proof}
+Let $y=s^2qd_\ell$, positive with $y\to\ell$ at zero. By \eqref{riccati}, $y'=y\,\Phi(r,y)$ with
+\[
+ \Phi(r,y)=2\coth r-4\sigma_0-q-\frac y{s^2q}+\frac{\ell(\ell+1)q}y-\frac{\delta-2s^{-2}}q ,
+\]
+which decreases in $y$, and $\Phi(r,\ell)=X_\ell/q>0$. If $y(r_1)<\ell$ for some $r_1$, then going left from $r_1$ the function $y$ decreases as long as it is below $\ell$. So $y<y(r_1)<\ell$ on $(0,r_1)$, against the limit at zero.
+\end{proof}
+
+\begin{lemma}\label{product}
+Let $Ry_n$ be the $n$th positive root of $\tan(kr)=k\tanh r$, so that $y_1=1$, and let $\eta_j\in(j\pi,(j+\frac12)\pi)$ solve $\tan\eta=k^{-1}\tanh(k\eta)$. Put $u=(r/R)^2$. Then $rq=(1-u)(1+uH)$ with
+\begin{align*}
+ H(u)={}&2\sum_{n\ge2}\Big[\frac1{(y_n^2-1)(y_n^2-u)}-\frac1{(n^2-1)(n^2-u)}\Big]\\
+ &-2\sum_{j\ge1}\Big[\frac{R^4}{(\pi^2j^2+R^2)(\pi^2j^2+R^2u)}-\frac{R^4}{(\eta_j^2+R^2)(\eta_j^2+R^2u)}\Big].
+\end{align*}
+Every bracket is nonnegative, and increasing in $u$ in the first sum and decreasing in the second.
+\end{lemma}
+\begin{proof}
+Let $b(r)=\cosh r\sin(kr)-k\sinh r\cos(kr)$. This is an odd entire function of order one with a triple zero at the origin. Its zeros have real squares. Indeed if $b(\zeta)=0$ with $\zeta\ne0$, then $f=\sin(k\zeta x)$ and a multiple $h$ of $\sinh(\zeta x)$ satisfy $f(0)=h(0)=0$, $f(1)=h(1)$ and $f'(1)=h'(1)$. Integration by parts gives $\int_0^1(|f'|^2-|h'|^2)=\zeta^2\int_0^1(k^2|f|^2+|h|^2)$. By monotonicity of $\tan(kr)-k\tanh r$ and of $\tan\eta-k^{-1}\tanh(k\eta)$ on each branch, the nonzero zeros are exactly $\pm Ry_n$ and $\pm i\eta_j$. They are simple since $b'=(1+k^2)\sinh r\sin(kr)$. The products for $b$, $\sinh r$ and $\sin(ar)$ give
+\[
+ rq=1-u\,D(u),\quad D(u)=2\sum_{n\ge2}\Big[\frac1{y_n^2-u}-\frac1{n^2-u}\Big]+2\sum_{j\ge1}\Big[\frac{R^2}{\pi^2j^2+R^2u}-\frac{R^2}{\eta_j^2+R^2u}\Big].
+\]
+Now $q(R)=0$ gives $D(1)=1$, and $H=(1-D)/(1-u)$. Finally $y_n<n$ for $n\ge2$. The function $f(y)=\arctan(k\tanh(Ry))$ is concave with $f(0)=0$ and $f(1)=kR-\pi$, so $kRy_n-n\pi=f(y_n)<y_n(kR-\pi)$.
+\end{proof}
+
+\subsection*{A hand proof in hyperbolic three-space}
+Here is a verification of Proposition~\ref{criterion} for every radius. It uses Lemma~\ref{product} up to radius five and integral comparisons thereafter. All decimal bounds below are rational. The arithmetic is reproduced in \path{python/check_spherical_ppw.py}.
+
+First, $d_\ell\ge\ell/s$ for all $\ell\ge1$. In the equation for the difference the forcing is
+\[
+ \ell(1+\cosh r-2s\sigma_0)/s^2\ge\ell/[3(1+\cosh r)] .
+\]
+Indeed $\sigma_0\le1/r$ and $1+\cosh r-2s/r\ge(\cosh r-1)/3$ by the power series. Integrate with the positive integrating factor, which vanishes at zero. Thus where $sq\ge1$ the desired bound $s^2qd_\ell\ge\ell$ already holds. Where $sq<1$ one has $X_\ell\ge X_c$ for $1\le\ell\le c$. Consequently it suffices to check $X_c>0$ where $sq<1$. In the proof of Lemma~\ref{pointwise} the differential inequality is only needed where $s^2qd_\ell<\ell$.
+
+\emph{Radii through five.}
+Write $C(r)=r\coth r$, $S(r)=(r/\sinh r)^2$, $D(R)=R^2\delta$, $x=(r/R)^2$ and $T=rq/(1-x)=1+xH(x)$ from Lemma~\ref{product}. The limiting values are
+\[
+ h(R):=H(0)=1+(2\pi^2/3-D(R)-2R^2/3)/5,\qquad
+ U(R):=T(1)=(D(R)-2S(R))/6 .
+\]
+These follow by putting $q=r^{-1}+O(r)$ at zero and $q=\frac13(\delta-2/\sinh^2R)(R-r)+O((R-r)^2)$ at the other end in \eqref{riccati}. The functions $D,h,U$ are decreasing. To see this, $S$ is decreasing and convex in $r^2$ by the product for $\sinh$, with initial derivative $-1/3$. On scaling the degree-one equation to unit radius the potential at $t$ is $2S(Rt)/t^2$. Its derivative in $R^2$ lies between $-2/3$ and twice the derivative of $S(R)$ in $R^2$. Comparing potentials by min--max proves the three assertions. Also $C$ is increasing and concave in $r^2$ by partial fractions, and convex in $r$ since $C''(r)=2(C(r)-1)/\sinh^2r$.
+
+The product gives the useful lower bound
+\begin{equation}\label{chordH}
+ H(x)\ge(1-x)h(R)+x(U(R)-1)-.11x(1-x).
+\end{equation}
+In the second sum of Lemma~\ref{product} each bracket is convex by twice differentiating. Its negative therefore lies above its chord. In the first sum the subtracted terms likewise help. For $b=y_n^2$ the chord of $1/((b-1)(b-x))$ exceeds the function by $x(1-x)/(b(b-1)^2(b-x))$. Moreover $kR\le4.4935$ by comparison with the flat potential, and monotonicity of $\arctan(k\tanh r)$ gives $y_n\ge1+(n-1)\pi/(kR)$. Thus with $f(y)=2/(y^2(y^2-1)^3)$ the coefficient of the total possible loss is at most
+\[
+ f(1.698)+f(2.396)+\frac{2}{.8^3\cdot.69^8}\left(4^{-8}+\frac{4^{-7}}7\right)<.11.
+\]
+Here $y_n>.69n$ and $y_n^2-1>.8y_n^2$ for $n\ge4$.
+
+For each successive interval $[a,b]$ in the following table use the value $c$ in the row at $b$. The entries $z,C,S,D,h,U$ at an endpoint approximate $kR,C(R),S(R),D(R),h(R),U(R)$ with respective errors below $.00001,.0001,.0001,.001,.001,.001$. The first row gives limits. Here $a$ as an interval endpoint is local to the table.
+\[
+\begin{array}{r|rrrrrr|r}
+ R&z&C&S&D&h&U&c\\\hline
+ 0 & 4.49341 & 1.0000 & 1.00000 & 10.32112 & .25172 & 1.38685 & --\\
+ .5 & 4.47517 & 1.0820 & .92067 & 10.15752 & .25111 & 1.38603 & 2.66\\
+ 1 & 4.42386 & 1.3130 & .72406 & 9.70097 & .24242 & 1.37547 & 2.84\\
+ 1.5 & 4.34827 & 1.6572 & .49627 & 9.03784 & .20838 & 1.34088 & 3.21\\
+ 2 & 4.25911 & 2.0746 & .30409 & 8.27043 & .12853 & 1.27704 & 3.85\\
+ 2.5 & 4.16593 & 2.5339 & .17074 & 7.48534 & -.01445 & 1.19064 & 4.75\\
+ 3 & 4.07547 & 3.0149 & .08968 & 6.73983 & -.23202 & 1.09341 & 6\\
+ 3.5 & 3.99161 & 3.5064 & .04476 & 6.06338 & -.53006 & .99564 & 7.7\\
+ 4 & 3.91605 & 4.0027 & .02148 & 5.46585 & -.91056 & .90381 & 10\\
+ 4.5 & 3.84906 & 4.5011 & .01000 & 4.94566 & -1.37319 & .82094 & 12.6\\
+ 4.75 & 3.81865 & 4.7507 & .00676 & 4.71248 & -1.63488 & .78316 & 14.4\\
+ 5 & 3.79017 & 5.0005 & .00454 & 4.49580 & -1.91655 & .74779 & 16\\
+\end{array}
+\]
+For verification, bound $e^t$ for $t=2R$ by its degree-35 sum with remainder at most $2t^{36}/36!$. The signs of $C(R)\sin v-v\cos v$ at $v=z\mp.00001$ are respectively positive and negative, using Taylor expansion through degree 35 with errors at most $v^{36}/36!$. Substitute in the formulas above with $3.1415926<\pi<3.1415927$.
+
+Denote entries by subscripts. The two exterior inequalities \eqref{outside} after multiplication by $R^2$ reduce to endpoint checks. For the first use $C^2=R^2+S$ and convexity of the right side in $R^2$. For the second $7C-3R$ is positive and convex in $R$. Direct substitution at $j=a,b$ gives
+\begin{align*}
+ D_b-.021&>\frac2c(9.87+j^2)+(1+c/2+1/c)(S_j+.0001),\\
+ D_b-.021&>\frac2c\left(9.87+\left(\frac{7(C_j+.0001)-3j}4\right)^2\right).
+\end{align*}
+
+For the interior use the polynomials
+\begin{align*}
+ P&=1+x\big((h_b-.001)(1-x)+(U_b-.001-1)x-.11x(1-x)\big),\qquad L=(1-x)P,\\
+ V&=1+a^2x/3+2a^4x^2/45+a^6x^3/315,\qquad J=\max(0,C_a-.0001-1),\\
+ B&=(cL^2-2L+2-c)/x+2JL+8P+8(.644+.082x)L-D_a-.001 .
+\end{align*}
+Then $rq\ge L$ by \eqref{chordH}, $S(r)\le1/V$ by the series of $\sinh^2 r$, and $C(r)\ge1+Jx$. The identity
+\[
+ r\sigma_0=1-2x/(1-x)-2x\sum_{n\ge2}(n^2-x)^{-1}
+\]
+gives $r\sigma_0\le1-2x$ and the sum is at least $.644+.082x$ from its first two coefficients. The following short coefficient checks suffice:
+\[
+ P>0,\qquad cL-1+4x>0,\qquad VB+(c-2)(V-1)/x>.02 .
+\]
+Indeed $r^2X_c=c(rq)^2+(2C-4r\sigma_0)rq+(2-c)S-Dx$ is increasing in $rq$ above $L$ by the second check. Substitution gives $R^2X_c\ge B+(c-2)(V-1)/(xV)>0$. The bound holds up to the limit at $R$, where $X_c=(\delta\sinh^2R-2-3c)/(3\sinh^2R)$. This also verifies the second part of \eqref{inside}.
+
+For clarity, each polynomial division by $x$ is exact. For a polynomial $\sum p_i x^i$ of degree $n$ take the $n+1$ numbers $\sum_{i=0}^j p_i\binom ji/\binom ni$, $0\le j\le n$. These are its Bernstein coefficients and bound the polynomial on $[0,1]$. Direct substitution gives positive coefficients for the first two checks. For the third, of degree at most ten, use $[0,1]$ except in the last row, where one substitutes $x=t/2$ and $x=(1+t)/2$. Lower bounds for every coefficient in successive rows are
+\[
+ .033,\ .029,\ .19,\ .50,\ 1.29,\ 3,\ 6.35,\ 9.44,\ 5.34,\ 7.89,\ .37 .
+\]
+
+\emph{Radii from five on.}
+Take $c=4/\delta$ and $\theta=\delta/2$. The root equation gives
+\[
+ (2+1/R)\pi^2/R^3<\delta<28/R^3 .
+\]
+In fact $k<\pi/(R-1)$ since $kR-\pi<k$. For the lower bound put $v=\pi/R$. Then $\tan v/v\le1+.44v^2<(1+1/R)\tanh R$, by bounding the sine through degree five and the cosine below by $1-v^2/2$, and using $R(1-\tanh R)<.005$. Thus $kR>\pi+v$. In particular $\delta<.224$, $\delta\sinh R>12$ and $\delta\sinh(R-1)>4$, as the respective lower bounds increase from $R=5$. These give $\delta\sinh^2 R>3c+2$ and \eqref{outside} directly, since $\coth R<1.0001$ and $(1+2/\delta)/\sinh^2R<(2+.224)\delta/144$.
+
+Restore $a=\pi/R$ and define $r_0$ by $r_0/\sinh r_0=.099D(R)$. Then $2.31<r_0<R/2$. Indeed $D(R)\le D(5)<4.5$ by the table, and $R^2/((2+1/R)\sinh(R/2))$ decreases for $R\ge5$, with initial value below $.198\pi^2$. We first show $sq\ge1$ up to $r_0$. In the equation for $q-1/s$ the forcing is
+\[
+ (1+\cosh r-2s\sigma_0)/s^2-\delta .
+\]
+With $x=(r/R)^2\le1/4$, the first term divided by $r/(R^2s)$ is at least
+\[
+ \frac{R}{3\sqrt x}\tanh(R\sqrt x/2)
+ +\frac{2\pi^2}3(1+\pi^2x/15)>1/.099 .
+\]
+Here we used the comparison at the start of this proof and the first two nonconstant terms of $r\sigma_0$. The first summand increases with $R$ and is convex in $x$ by partial fractions of $\tanh z/z$. At $R=5$ its tangent at $1/4$ is bounded below on the left by $2.82+3.30(1/4-x)$. This proves the strict inequality. The forcing is therefore nonnegative up to $r_0$, as required.
+
+Next integrate the equation for $q\sin^2(ar)$ back from $R$, dropping the nonnegative $q^2$ term in the resulting integral. With $t=r/R$ this gives
+\[
+ sq\sin^2(\pi t)\ge\delta R s\int_t^1\sin^2(\pi u)\,du-1/s ,
+\]
+since $2s(\coth r-1)\le1/s$. For $r_0\le r\le R/2$ we have $\delta R s\ge t/.099$. The integral is at least $(1-t)/2$ by monotonicity on the first half, and $\sin^2(\pi t)\le4t(1-t)$ by concavity of $\cos(\pi t)$ there. Therefore $sq\ge1$ since
+\[
+ .099/(ts)\le .099^2\delta R^3/r_0^2<.052\le(.5-4\cdot.099)(1-t).
+\]
+
+For $r\ge R/2$ the loss after dividing by $\sin^2(ar)$ is still at most $1/s$, since the sine is decreasing there. From $R/2$ to $R/2+.5$ put $y=r-R/2$. The unscaled sine integral from $r$ to $R$ is at least $R/4-y$. Thus
+\[
+ sq\ge .975\,\delta(R/4)\sinh(R/2)-1/\sinh(R/2)>1 ,
+\]
+using $e^y(1-4y/R)\ge(1+y+y^2/2)(1-.8y)\ge.975$. From $R/2+.5$ to $R-1$ concavity of the sine gives $sq\ge\delta s(R-r)/3-1/s>1$. Indeed $s(R-r)$ is log-concave in $r$, and the lower bounds for $\delta s(R-r)$ at both ends increase with $R$. The last two comparisons follow at five from $\sinh(2.5)>6$, $\sinh3>10$ and $\sinh4>27$.
+
+Finally let $u=R-r\le1$. The same backwards integral and sine concavity give $q\ge(\delta-2/s^2)u/3$. Since $au\cot(au)\ge1-4u^2/R^2$ by the cotangent series up to $\pi/2$,
+\[
+ (2\coth r-4\sigma_0)u\ge2u+4-16u^2/R^2\ge4 .
+\]
+Consequently $X_c\ge(\delta-(3c+2)/s^2)/3>0$ by $\delta\sinh(R-1)>4$ and $\delta<.224$. This proves the remaining interior comparison, and completes the hand proof of Theorem~\ref{allm}. \qed
+
+The program \path{python/check_hyperbolic_index.py} gives an independent check of the interior inequality for $0<R\le12$ in ball arithmetic. It evaluates $X_1$ and $X_c$ from Lemma~\ref{product}, for other values of $c$, with 625 radius intervals and 27576 boxes.
+
+\section{Every index in a hemisphere of the three-sphere}\label{spherical}
+\begin{theorem}\label{sphereall}
+Let $\Omega$ be a nonempty open subset of an open hemisphere of the unit $S^3$. For every $m\ge1$, if $\lambda_1(B_R)=\lambda_m(\Omega)$ for a geodesic ball, then
+\[
+ \lambda_{m+1}(\Omega)\le\lambda_2(B_R).
+\]
+For connected $\Omega$ the inequality is strict when $m\ge2$.
+\end{theorem}
+
+We give a proof by hand. The same polynomial comparison gives a second proof of Theorem~\ref{allm} for $0<R\le.56$. All decimals in the inequalities are rational. For the arithmetic see \path{python/check_spherical_ppw.py}.
+
+For $m\le4$ apply Theorem~\ref{space} and Proposition~\ref{strictfour}. If there is a gap at $m$ on a disconnected set, take a component attaining $\lambda_m$ and its last index at this value, which is at most $m$. The next level of that component is at least $\lambda_{m+1}$.
+
+For $m\ge5$ write $\lambda_m=a^2-1$, $a=\pi/R$. The fifth eigenvalue of the hemisphere is $15$. Indeed odd reflection in its boundary gives the spherical harmonics odd in the last coordinate. With $X_4$ normal to the boundary, the odd harmonics in degrees one and two are spanned by $X_4$ and the three products $X_iX_4$, $1\le i\le3$, respectively. Degree three contributes, for instance, $X_1X_2X_4$ and has eigenvalue $3(3+2)$. Thus $R\le\pi/4$ by domain monotonicity. The difficulty is that the common centre of Section~\ref{hyp} can be farther than $\pi/2$ from some of the domain. We modify the multiplier on the far side of its equator and use the energy there to control the trace from the near side.
+
+\subsection*{One interior comparison for both curvatures}
+Let $\epsilon=1$ on the sphere and $-1$ in hyperbolic space. Use $s=\sin r$ or $\sinh r$, respectively. Take $0<R\le\pi/4$ on the sphere or $0<R\le.56$ in hyperbolic space. Use the notation of Section~\ref{hyp}, replacing $\coth r$ by $s'/s$ and $1+b^2$ by $b^2-\epsilon$ in the spectral form. In particular $k^2-\epsilon$ is the second level on the ball, from the degree-one solution $(s'/s)\sin(kr)-k\cos(kr)$ with first zero at $R$, $\pi<kR<3\pi/2$. The same sign change argument proves $g'>0$ inside. Equations \eqref{riccati}, \eqref{square} and Lemma~\ref{pointwise} are unchanged with these substitutions. In the spherical case the radial comparison will only be used up to $\pi/2$.
+
+Put $x=(r/R)^2$, $D=R^2\delta$, $C=rs'/s$, $S=(r/s)^2$, $A=\pi\sqrt x\cot(\pi\sqrt x)$. Use the following constants, with $c$ the largest order needed in Lemma~\ref{pointwise}.
+\[
+\begin{array}{c|c|c|c|c|c}
+ \epsilon & R\le & c & h(x)&D_*&\zeta_*\\ \hline
+ 1 &\pi/4&2&1+.21x+.10x^2+.05x^3&10.8&.065\\
+ -1 &.56&2.69&1+.24x+.099x^2+.04x^3&10.337&.015
+\end{array}
+\]
+The partial fractions of the cotangent give
+\[
+ A=1-\frac{2x}{1-x}-2xE,\qquad
+ .644+.082x=:E_-\le E=\sum_{n\ge2}\frac1{n^2-x}\le E_+:=.645+.083x+.023x^2 .
+\]
+The first two coefficients of $E$ are $\pi^2/6-1$ and $\pi^4/90-1$. The remaining positive coefficients sum to less than $.023$ since $E(1)=3/4$. For $x\le.43$ also $E'\le E_+'$ since $n x^{n-1}\le2x$ for $n\ge2$.
+
+Write $S=1+\epsilon R^2x/3+xZ(x)/2$. Then $Z(0)=0$, $0\le Z'\le\zeta_*$, and
+\[
+ \begin{array}{ll}
+ 1-.35r^2\le C\le1-r^2/3,\quad 1\le S\le1+.38r^2<1.24 &(\epsilon=1),\\
+ 1\le C\le1+r^2/3,\quad 1-r^2/3\le S\le1-.30r^2 &(\epsilon=-1).
+ \end{array}
+\]
+Indeed the coefficients of $r^{2n}$ in $S$ for $n\ge1$ are $\epsilon^n 2(2n-1)\zeta(2n)/\pi^{2n}$. From $n=2$ they start at $1/15$ and successive absolute ratios are below $.17$. Thus $|Z'|\le(2R^4/15)/(1-.17R^2)^2$, and the alternating derivative series also starts positive with decreasing terms. For $1-C$ divide the coefficients by $2n-1$.
+
+The degree-one potential after scaling to unit radius differs from the flat one by $2\epsilon R^2/3+Z(x)$. The flat frequency is the first positive root of $\sin t-t\cos t$, between $4.4934$ and $4.4935$. Thus min--max gives
+\[
+ 10.320<D-2\epsilon R^2/3<10.322+\zeta_* .
+\]
+The root brackets follow by Taylor expansion through degree 35 with errors bounded by $t^{36}/36!$, using $3.1415926<\pi<3.1415927$.
+
+Put $H=(1-x)h$. We claim $w=rq\ge H$. Indeed $2xw'=2S-Dx+(1-2A)w-w^2$, where primes are now in $x$. The residual at $H$, divided by $x$, is
+\[
+ Y=(2-H-H^2)/x+4h+4HE-2H'-(D-2\epsilon R^2/3)+Z .
+\]
+Let $Y_+$ replace $E$ by $E_+$, $D-2\epsilon R^2/3$ by $10.320$, and $Z$ by $\zeta_*x$. Then $Y(0)>0$ and $Y\le Y_+$. The table below gives $Y_+<0$ on $[.43,1]$ and $Y_+'<-.033$ on $[0,.43]$. On the latter interval $|H'|\le1$, so $Y'\le Y_+'+4(E_+-E)<Y_+'+.023$. Hence $Y$ changes sign exactly once. The difference $w-H$ solves a linear equation with forcing $Y/2$ and integrating factor of logarithmic derivative $(w+H+2A-1)/(2x)$. This derivative is $3/(2x)+O(1)$ at zero and $-2/(1-x)+O(1)$ at one. The factor vanishes at both ends. Its product with the bounded difference first increases and then decreases, proving the claim.
+
+Now $r^2X_j=jw^2-(4A-2C)w-Dx-(j-2)S$ increases for $w\ge H$, $1\le j\le c$, since $H\ge1-x$, $A\le1-2x$ and $C\ge1-.35R^2x$. At $w=H$ divide by $x$. Let $b=.786$ on the sphere, and zero in the hyperbolic row. A lower bound is
+\[
+ L_j=\frac{jH^2-2H+2-j}{x}+8h+8HE_- -D_*-.70b^2H.
+\]
+In the hyperbolic case the possible loss for $j<2$ is at most $R^2/3$, absorbed by $D<D_*-2R^2/3$. On the sphere $j\le2$, so $S\ge1$ suffices. Since $H\le1$, $L_j\ge L_c$. For clarity, on each interval $[l,u]$ write $P(l+(u-l)t)=\sum_i p_i t^i$ and form the Bernstein coefficients $\sum_{i=0}^k p_i\binom{k}{i}/\binom{n}{i}$ for $0\le k\le n=\deg P$. Direct substitution gives the following bounds for every coefficient, hence for the polynomial.
+\[
+\begin{array}{c|c|c|c}
+ P &\text{intervals}&n&\text{bound}\\ \hline
+ Y_+'&[0,.43]&6&<-.033\\
+ Y_+&[.43,.6],\ [.6,.8],\ [.8,1]&7&<-.0003\\
+ L_c\text{ in each row}&[0,1]&7&>.003
+\end{array}
+\]
+This proves the first part of \eqref{inside} by Lemma~\ref{pointwise}.
+
+For hyperbolic space take $\theta=2/c$. Here $D>2+2c$, and $7R\coth R-3R\le7$. In \eqref{outside} multiply by $R^2$. The second bound follows from $10.320-2(.56)^2/3>\theta(9.87+49/16)$. For the first use
+\[
+ 10.320-2R^2/3>\theta(9.87+(1+R^2/3)^2)+(1+c/2-1/c)(1-.30R^2).
+\]
+The difference is concave in $R^2$ and positive at $0$ and $.56^2$. Proposition~\ref{criterion} completes the hand proof for these radii.
+
+\subsection*{Folding the far hemisphere}
+We return to $S^3$. Put $\theta=.79$ throughout the rest of this section. Unlike Section~\ref{hyp}, we use only orders one and two in the pointwise comparison. Denote the pole of the given hemisphere by $o$. For a centre $A$ in its closure, write $X=A\cos r+\omega\sin r$. The near region $N$ is $r<\pi/2$ and the far region $J$ is $r>\pi/2$. Extend functions from $\Omega$ by zero. On $N$ keep $F_A=g\omega$. On $J$ the polar multiplier $\omega$ alone could have large energy near $-A$.
+
+Write $o=A\cos\rho+e\sin\rho$, $0<\rho\le\pi/2$, $e$ a unit tangent at $A$. If $A=o$ there is no far region in $\Omega$. In $J\cap\Omega$ use coordinates
+\[
+ X=Y+h(e\cos\varphi-A\sin\varphi),\qquad Y\perp A,e,\quad
+ h=\sqrt{1-|Y|^2},\quad 0<\varphi<\rho .
+\]
+The last inequality follows from $o\cdot X>0$. Set $F_A=Y+he$ there. This unit imaginary quaternion agrees with $\omega$ at the equator, and its normal derivative there is zero. It collapses each arc parametrized by $\varphi$ to its initial point on the equatorial two-sphere.
+
+Use $\mathcal Q_b(U)=\int(|\nabla U|^2-(b^2-1)|U|^2)$ and indicate restriction of the integral by a superscript. For $U=u+v$ with $u$ real and $v$ imaginary put
+\[
+ \mathcal D^J=\mathcal Q_a^J(u)+(1+\theta)\mathcal Q_a^J(v)-\mathcal Q_k^J(F_AU),
+\]
+and likewise on $N$. We first show
+\begin{equation}\label{foldtrace}
+ \mathcal D^J\ge\frac{\theta}{\pi}\int_{r=\pi/2}|v|^2\,dS,
+\end{equation}
+strictly if $U$ is nonzero on $J$. It suffices to calculate on compactly supported smooth tests in $\Omega$. The fold is Lipschitz since $h$ is the length of an orthogonal projection. For each compact test the far part stays away from $h=0$ since $0<o\cdot X\le h$. After absorption the bound involves only the mass and the equatorial trace, so density and the trace theorem apply.
+
+In these coordinates the metric is the equatorial metric plus $h^2d\varphi^2$, with volume $h\,dS\,d\varphi$. Thus $|\nabla F_A|^2=2$ and
+$\Delta F_A=-3F_A+e/h$, using $\Delta h=1/h-3h$. Write $B=\overline{F_A}\,dF_A$, an imaginary quaternion valued one-form with $B_\varphi=0$, $|B|^2=2$ and $|\operatorname{div}B|\le1/h$. In the expansion of $|\nabla(F_AU)|^2$ the mixed term integrates to
+\[
+ 2\int_J\langle\nabla U,BU\rangle
+ =2\int_J\langle\nabla v,2uB+B\times v\rangle+
+ 2\int_J u\langle\operatorname{div}B,v\rangle.
+\]
+Here one integrates the term $-2\langle du,B\cdot v\rangle$ by parts, with no flux at $\varphi=0$. The first integral on the right costs at most the $\theta$ part of the equatorial gradient energy of $v$ plus $\int_J(8u^2+2|v|^2)/\theta$, by orthogonality of each $B_i$ and $B_i\times v$. The last integral costs at most $\int_J(2u^2/\theta+\theta|v|^2/(2h^2))$.
+
+Extend $v$ by zero to $\varphi=\pi/2$. On $[0,\pi/2]$ we have $\int|v_\varphi|^2\ge\int|v|^2$ by the mixed Neumann--Dirichlet inequality, and $\int|v_\varphi|^2\ge(2/\pi)|v(0)|^2$ by Cauchy--Schwarz. Apply the first to half the remaining gradient energy $\theta\int |v_\varphi|^2\,dS\,d\varphi/h$ and the second to the other half. Since $h\le1$, this absorbs the singular term and gives the trace in \eqref{foldtrace}. The remaining mass coefficients are strictly positive since
+\[
+ \delta>2+10/\theta,\qquad \delta-\theta(a^2-1)>2+2/\theta
+\]
+by $D>10.320$ and $R\le\pi/4$. This proves \eqref{foldtrace}.
+
+\subsection*{The near hemisphere}
+We prove $\mathcal D^N+(\theta/\pi)\int_{r=\pi/2}|v|^2\,dS\ge0$ provided $\int v\phi_A=0$, where $\phi_A=\sin(ar)/\sin r$ inside the comparison ball and zero elsewhere. Use the decomposition in Proposition~\ref{criterion} on $N$ with free trace at the equator. The substitution $z=sU$ adds no end term there since $\cot(\pi/2)=0$, and \eqref{square} still holds. Write $L=\ell(\ell+1)$. On each sphere the angular estimate in that proof holds for \emph{any} $\alpha>0$ with
+\[
+ \beta=\max(\ell,L/\alpha-1).
+\]
+These weights may depend on $r$ since the angular estimate uses no radial derivative. In degree zero the argument for (I) applies unchanged since $D>\theta\pi^2+2S(R)$, using $S(R)<1.24$. The real degree zero term is nonnegative, with equality only for the first ball profile.
+
+In every positive degree use $\alpha=3$ outside $R$. The scalar cost $6/s^2$ is strictly covered there by $\delta-2/s^2$ since $D>8S(R)$. For the vector components, $\theta(L-2)\ge2(\beta-1)$ by substitution. Thus on $[R,\pi/2]$ after paying the angular cost, each vector profile has at least
+\begin{equation}\label{outsideprofile}
+ \int_R^{\pi/2}\!\big\{\theta z'^2+
+ [\delta-\theta a^2-(4-2\theta)/s^2]z^2\big\}\,dr
+ +\frac{\theta}{\pi}z(\pi/2)^2 ,
+\end{equation}
+including its trace allowance. For $\ell\ge5$ we can simply use nonnegativity of the exterior contribution, since then $\beta=L/3-1$ and the actual mass coefficient is $\delta-\theta a^2+(\theta-2/3)L/s^2>0$.
+
+\emph{Degrees one through four.} Inside $R$ take $\alpha=\min(\ell,2)$. By \eqref{square} and the comparisons of orders one and two, $B_\ell$ supplies $2\alpha W/s^2$ on both types of components. For $\ell>2$ use $B_\ell-B_2=(L-6)\int ps^{-2}z^2$. Here $\theta(L-2)\ge2(\beta-\alpha)$ for these four degrees. This leaves at least $\theta Q_1$ on vector components inside. Completing the square with $P_1$ gives the lower bound $-\theta\cot R\,z(R)^2$.
+
+To cancel this boundary term write $b=r/R$ and $t=b-1$. On $1\le b\le b_*$ take
+\[
+ V(b)=1-R^2/3+
+ \begin{cases}
+ 1.07t-1.20t^2+.08t^3,& R\le.60,\quad b_*=2.6,\\
+ .80t-1.92t^2+.42t^3,& R>.60,\quad b_*=2 .
+ \end{cases}
+\]
+Both intervals end by the equator. We claim
+\begin{equation}\label{sphereout}
+ D>\theta(\pi^2+V^2-V')+(4-2\theta)R^2/\sin^2 r .
+\end{equation}
+In fact $S(r)\le 1+r^2/3+.107r^4$ through $\pi/2$, by the positive series after division of the remainder by $r^4$ and evaluation at $\pi/2$. Multiply the desired difference by $b^2$ and bound it below by
+\[
+ b^2\{10.320+2R^2/3-\theta(9.87+V^2-V')\}
+ -(4-2\theta)(1+b^2R^2/3+.107b^4R^4).
+\]
+This is concave in $R^2$. At both radius endpoints of each row, using $.786$ as the upper endpoint of the second row, its degree-eight Bernstein coefficients on $[1,1.5]$ and $[1.5,b_*]$ all exceed $.038$ by the earlier formula.
+
+For $b>b_*$ take $V=0$ in the first row and $V=V(2)$ in the second. The first change is an upward jump since $V(2.6)<0$ in that row. In the second row $0<V(2)\le.18<R/\pi$. On the remaining intervals \eqref{sphereout} follows from $R^2/\sin^2r\le\pi^2/16$ by $\sin r\ge2r/\pi$. Complete the square in \eqref{outsideprofile} with logarithmic derivative $-V(b)/R$. The jump contributes a nonnegative term, $V(1)\ge R\cot R$, and $V(\pi/(2R))\le R/\pi$. This proves the required cancellation, with strictness for nonzero exterior profiles.
+
+\emph{Degrees five and above.} In these degrees the order-two comparison can fall short very close to $R$. We control that interval using the radial energy of the vector part. Set
+\[
+ y=\sqrt L(1-r/R),\qquad \alpha=2+.8y^2 .
+\]
+Since $rq\ge H\ge1-(r/R)^2$, integration gives
+\[
+ p/W\ge-\log W\ge-2\log(r/R)-1+(r/R)^2\ge2(1-r/R)^2 .
+\]
+Hence $(L-6)p\ge2(\alpha-2)W$ as $L\ge30$. Using $B_\ell-B_2$ as before gives $2\alpha W/s^2$ on both types of components. After the angular cost is deducted the remaining vector form inside, in units of $\sqrt L/R$, is bounded below by
+\[
+ \int_0^{\sqrt L}\!\big(\theta |z_y|^2+M(y)z^2\big)\,dy,\qquad
+ M=\left(\theta-\frac{2(\beta-\alpha)_+}L\right)\frac{R^2}{s^2}-\frac{\theta\pi^2}L .
+\]
+We show $M\ge-.31$ up to $.9$, $M\ge0$ from $.9$ to $1.5$, and $M\ge.26$ thereafter. If $\beta\le\alpha$ or $\beta=\ell$ then $M\ge\theta-.2-7.8/30>.26$. Otherwise the coefficient in parentheses is $\theta-2/\alpha+2(1+\alpha)/L$. Above $.9$ this is positive. Use $R^2/s^2\ge1$ and $M\ge\theta-2/\alpha+\min(0,2+2\alpha-7.8)/30$. Substitute $.9$ and $1.5$ for $y$ at the two left endpoints. Below $.9$ put $u=L^{-1/2}\le.183$. The coefficient is at least $-.21+6u^2$, and $R^2/s^2\le(1-.9u)^{-2}+.24$ by the series for $S$. The required bound follows since the degree-four Bernstein coefficients of
+\[
+ \{.31-7.8u^2-.24(.21-6u^2)\}(1-.9u)^2-(.21-6u^2)
+\]
+on $[0,.183]$ exceed $.0004$.
+
+On $[1.5,\sqrt L]$ the energy is at least $\sqrt{.26\theta}\,z(1.5)^2$ by completing a square, since $z(\sqrt L)=0$. This coefficient exceeds $.45$. Adding the derivative cost on $[.9,1.5]$ and minimizing over $z(1.5)$ gives at least $(1/.45+.6/\theta)^{-1}z(.9)^2$, with coefficient greater than $1/3$. On $[0,.9]$ complete the square with $\cos(ky)$, $k^2=.31/\theta$. The cost is at worst $-\theta k\tan(.9k)z(.9)^2$, with $\theta k\tan(.9k)\le.31\cdot.9/(1-.9^2 k^2/2)<1/3$. This proves the high degree estimate.
+
+Equality leaves only the real degree-zero ball mode. Indeed all positive degrees vanish outside the ball by the strict exterior estimates. The scalar squares inside then force a multiple of $P_{\min(\ell,2)}$ with zero end value, hence zero. In low degrees the same argument applies to the vector square with $P_1$, and the strict trace comparison and the completed squares force the high degree vector profiles to vanish.
+
+\subsection*{The centre and conclusion}
+Together these estimates give \eqref{quaternion} on the given hemisphere with the spherical shift. Use parallel frames from $o$ and form the compression $M(A)$ for $A$ in the closed hemisphere about $o$. It is continuous by dominated convergence, including at $A=o$ where every fixed domain point is eventually in the near region. At a boundary centre $A=\exp_o((\pi/2)\eta)$ every $F_A(X)$ has positive component in the inward direction, identified with $-\eta$. This holds in the near region by $o\cdot X>0$ and in the far region by $e=o$ and $h>0$. Thus the straight homotopy on the parameter boundary to left multiplication by $-\eta$ is invertible. For a putative nonzero kernel vector $(q_j)$ multiply each output on the right by $\overline{q_j}$ and sum. The endpoints give $\int F_A|U|^2$ and $-\eta\sum|q_j|^2$, both with positive inward component. Away from the equator of the parameter four-ball the nonzero real scalar part ensures invertibility. The winding argument of Proposition~\ref{criterion} now gives a singular centre.
+
+Choose a kernel vector and impose the real pairing with $\phi_A$ by right multiplication as there. The multiplier preserves $H^1_0(\Omega)$ and is nonzero almost everywhere. Min--max and the equality argument of Proposition~\ref{criterion} give the result. \qed
+
+\section{Every index in the hyperbolic plane}\label{plane}
+\begin{theorem}\label{planeall}
+Let $\Omega\subset\mathbb H^2$ be nonempty, bounded and open, let $m\ge1$, and let $B$ be the geodesic disk with $\lambda_1(B)=\lambda_m(\Omega)$. Then $\lambda_{m+1}(\Omega)\le\lambda_2(B)$. In particular $\lambda_{m+1}(\Omega)<C_2\lambda_m(\Omega)$, and $\lambda_{m+1}-\lambda_m\le(\frac4\pi+o(1))(\lambda_m-\frac14)^{3/2}$ as $\lambda_m\downarrow\frac14$, uniformly in $m$ and $\Omega$. The first inequality is strict if $\Omega$ is connected and $m\ge2$, and sharp for every $m$ and every value of $\lambda_1(B)$.
+\end{theorem}
+Sharpness and the strict ratio bound follow as in Theorem~\ref{space}, since the construction there works for every $m$. We use the method of \cite{HSZZ} in the form of Section~\ref{hyp}, with complex numbers in place of quaternions. The radial functions are Legendre functions and no longer elementary, so we work with their differential equations. For $R\le6$ the pointwise inequality follows from polynomial barriers on ten intervals, and for $R\ge6$ from phase estimates.
+
+\subsection*{Radial functions}
+Let $R$ be the radius of $B$, $\lambda_i=\lambda_i(B)$, $\delta=\lambda_2-\lambda_1$ and $a^2=\lambda_1-\frac14>0$. Write $s=\sinh r$, $C=\coth r$, $S=s^{-2}$ and $\kappa=\coth R$. For real $n\ge0$ let $\varphi_n$ be the regular solution of $(s\varphi')'=s(n^2S-\lambda_1)\varphi$ that is positive near zero. Put $\varphi=\varphi_0$ and $T=-\varphi'/\varphi$. Differentiating the equation shows that one may take $\varphi_1=-\varphi'$. Hence $\varphi_n>0$ on $(0,R]$ for $n\ge1$. Let $g$ be the multiple of $\psi/\varphi$ with limit one at $R$, where $\psi$ is the radial part of the second modes of $B$, which have degree one. Let $g=1$ beyond $R$. Put $q=g'/g$, $W=g^2$, $p=1-W$ and $d_n=\varphi_n'/\varphi_n+T$. Then on $(0,R)$
+\begin{equation}\label{planeric}
+ T'=\lambda_1-CT+T^2,\quad q'=(2T-C)q-q^2-\delta+S,\quad d_n'=(2T-C)d_n-d_n^2+n^2S .
+\end{equation}
+Since $(s\varphi^2g')'=(S-\delta)s\varphi^2g$ and $s\varphi^2g'$ vanishes at both ends, $g'>0$ inside and $g'(R)=0$. For compactly supported radial profiles $v$ let
+\begin{align*}
+ Q_n(v)&=\int_0^\infty s\big(v'^2+(n^2S-\lambda_1)v^2\big)dr,\\
+ B_n(v)&=Q_n(v)-\int_0^\infty s\big((gv)'^2+((n^2+1)S-\lambda_2)(gv)^2\big)dr\\
+ &=\int_0^Rs\big(p\,(v'-(d_n-T)v)^2+2Wq\,d_n\,v^2\big)dr+\int_R^\infty s(\delta-S)v^2\,dr .
+\end{align*}
+
+\begin{proposition}\label{planecriterion}
+Suppose there is a number $c\ge1$ such that, with $\theta=2/c$,
+\begin{align}
+ &s^2q\,d_n\ge n\quad\text{on }(0,R)\text{ for all real }n\in[1,c],\qquad \delta\sinh^2R-1>2c,\label{planein}\\
+ &\delta>\theta\lambda_1+\Big(1+\frac c2\Big)\frac1{\sinh^2R},\qquad \delta>\theta\lambda_1+\theta\kappa(\kappa-1).\label{planeout}
+\end{align}
+Then $\lambda_{m+1}(\Omega)\le\lambda_2(B_R)$ whenever $\lambda_m(\Omega)=\lambda_1(B_R)$, strictly if $\Omega$ is connected and $m\ge2$.
+\end{proposition}
+\begin{proof}
+\emph{Radial inequalities.} For integers $n\ge1$ put $\alpha_n=\min(n,c)$ and $\beta_n=n^2/\alpha_n$. Let $\eta=\frac12S(rC-1)$. It is positive and decreasing, as half the product of the decreasing functions $(rC-1)/r^2$ and $r^2S$. For nonzero profiles we claim
+\begin{align*}
+ \mathrm{(I)}\quad& B_0(v)+\theta Q_0(v)>0\ \text{ if }\ \textstyle\int_0^Rs(2a^2-\eta)\varphi v\,dr=0,\\
+ \mathrm{(II)}\quad& B_n(v)+\theta Q_n(v)>2\beta_n\int_0^\infty sWSv^2\,dr,\\
+ \mathrm{(III)}\quad& B_n(v)>2\alpha_n\int_0^\infty sWSv^2\,dr .
+\end{align*}
+For (III) with $n\le c$ use \eqref{planein}. In case of equality $v$ would vanish beyond $R$ and be a multiple of $\varphi_n$ inside, hence zero. For $n>c$ add $B_n(v)-B_c(v)=(n^2-c^2)\int spSv^2\ge0$. For (II) with $n>c$ subtract the case $n=c$. The difference of the two sides changes by $(n^2-c^2)\int s(p+\theta-\theta W)Sv^2\ge0$. For real $n\in[1,c]$ complete the square in $Q_n$ with $\varphi_n$ inside and with logarithmic derivative $-\kappa$ outside. The boundary term $\theta(\varphi_n'/\varphi_n(R)+\kappa)\sinh R\,v(R)^2$ is nonnegative, since $\varphi_n'/\varphi_n\ge\varphi_1'/\varphi_1$ and the latter is $\varphi''/\varphi'=-\kappa$ at $R$. With $\theta n^2-2n\ge-\frac c2$, the left side of (II) minus the right side is at least $\int_R^\infty sEv^2$, where
+\[
+ E=\delta-\theta\lambda_1-\theta\kappa(\kappa-C)-\Big(1+\frac c2\Big)S .
+\]
+As $S=C^2-1$, this is concave in $C\in(1,\kappa]$ and positive at both ends by \eqref{planeout}. Equality is excluded as before.
+
+For (I) complete the square outside in the same way. The integrand there is at least $sEv^2$, and $\theta\kappa\sinh R\,v(R)^2$ remains. It suffices to show that
+\[
+ \mathfrak F(v)=\int_0^Rs(v'^2-\lambda_1v^2)\,dr+\tfrac12\kappa\sinh R\,v(R)^2>0
+\]
+for $v\ne0$ on $(0,R)$ satisfying the condition in (I). Let $w=\sqrt s\,\varphi$, so that $-w''=(a^2+\frac14S)w$, and let $v_0=s^{-1/2}(rw'-w)=r\varphi'+(\frac12rC-1)\varphi$. Since $(rw'-w)'=rw''$ vanishes at $R$, the associated bilinear form satisfies
+\[
+ \mathfrak F(v_0,v)=\int_0^Rs(2a^2-\eta)\varphi v\,dr\quad\text{for all }v .
+\]
+Taking $v=\varphi$ and integrating by parts the other way gives
+\begin{equation}\label{poho}
+ \int_0^R(2a^2-\eta)w^2\,dr=R\,w'(R)^2>0 .
+\end{equation}
+Taking $v=v_0$ gives
+\[
+ \mathfrak F(v_0)=\int_0^R(2a^2-\eta)w(rw'-w)\,dr=-\frac32\int_0^R(2a^2-\eta)w^2\,dr+\frac12\int_0^Rr\eta'w^2\,dr<0 .
+\]
+Suppose $\mathfrak F(v)\le0$ for some $v\ne0$ with $\mathfrak F(v_0,v)=0$. Then $v,v_0$ are independent and $\mathfrak F\le0$ on their span. A nonzero element of the span vanishes at $R$. On functions vanishing there $\mathfrak F\ge0$ with equality only for multiples of $\varphi$, so we may take it to be $\varphi=xv+yv_0$. From $0=\mathfrak F(\varphi)=x^2\mathfrak F(v)+y^2\mathfrak F(v_0)$ we get $y=0$, hence $\mathfrak F(v_0,\varphi)=0$, against \eqref{poho}.
+
+\emph{The complex comparison.} Fix $A\in\mathbb H^2$, polar coordinates $(r,\vartheta)$ about $A$, and $F_A=ge^{i\vartheta}$. Let $\varphi_A=\varphi$ and $\Phi_A=(2a^2-\eta)\varphi$ for $r<R$ and zero otherwise. For $U=u+iv\in H^1(\mathbb H^2;\mathbb C)$ of compact support and $\mathcal Q_\lambda(U)=\int|\nabla U|^2-\lambda|U|^2$ we have
+\[
+ \mathcal Q_{\lambda_2}(F_AU)\le\mathcal Q_{\lambda_1}(u)+(1+\theta)\mathcal Q_{\lambda_1}(v)\qquad\text{if }\int v\,\Phi_A=0,
+\]
+with equality only for $v=0$ and $u\in\R\varphi_A$. Indeed with $K=-i\partial_\vartheta$ the angular energy of $e^{i\vartheta}U$ is $\int(|\partial_\vartheta U|^2+|U|^2+2\langle U,KU\rangle)$. In degree $n\ge1$ the symmetric operator $K$ exchanges real and imaginary functions and $K^2=n^2$. Hence $\langle U,KU\rangle\le2n\|u\|\|v\|\le\alpha_n\|u\|^2+\beta_n\|v\|^2$. Now sum (I)--(III) over the Fourier components, with $B_0\ge0$ for the real part of degree zero.
+
+\emph{The common centre} \cite{HSZZ}. Let $e_1,\ldots,e_m$ be the first eigenfunctions of $\Omega$, extended by zero. Identify the tangent planes with $\mathbb C$ by parallel transport along geodesics from a point $o$. The matrix $M(A)=(\int F_Ae_je_k)$ is continuous in $A$. At $A=\exp_o(\rho\zeta)$, $|\zeta|=1$, it equals $-\zeta(I+o(1))$ as $\rho\to\infty$. So $\det M$ has winding number $m$ on large circles and vanishes at some $A$. Take $U=\sum c_je_j\ne0$ with $M(A)(c_j)=0$, and multiply it by a unit complex number so that $\int U\Phi_A$ is real. The real and imaginary parts of $F_AU$ are orthogonal to $e_1,\ldots,e_m$. The conclusion and the case of equality are as in Proposition~\ref{criterion}.
+\end{proof}
+
+\subsection*{Bounds for the two levels}
+\begin{lemma}\label{levels}
+Let $\alpha=j_{0,1}$ and $\beta=j_{1,1}$ be the first positive zeros of $J_0$ and $J_1$. For all $R$
+\[
+ \alpha^2+\tfrac14R^2\le R^2\lambda_1\le\alpha^2+\tfrac13R^2,\qquad \beta^2\le R^2\lambda_2\le\beta^2+\tfrac14R^2,\qquad a\le\pi/R .
+\]
+For $R\ge6$, writing $b^2=\lambda_2-\frac14$, we also have
+\[
+ a\ge\frac{\pi}{R+\sqrt2},\qquad b\le\frac{\pi}{R-2/3},\qquad R^3\delta\ge19 .
+\]
+\end{lemma}
+\begin{proof}
+After multiplication by $\sqrt s$ the numbers $\lambda_1-\frac14$ and $\lambda_2-\frac14$ are the lowest Dirichlet levels of $-w''-\frac14Sw$ and $-w''+\frac34Sw$. The first line follows from $r^{-2}-\frac13\le S\le r^{-2}$ and $S\ge0$.
+
+For the two shifted bounds let $v$ be the corresponding positive transformed mode and $k=a,b$ respectively. Its continuous phase $u=k^{-1}\arg(v'+ikv)$ goes from zero to $\pi/k$ and satisfies
+\[
+ u'=1+\gamma S\,\sin^2(ku)/k^2,\qquad \gamma=\tfrac14,\ -\tfrac34
+\]
+respectively. For the first mode $U=r+\sqrt2\tanh(r/\sqrt2)$ is an upper solution since
+\[
+ 2\sinh r\ge r\cosh(r/\sqrt2)+\sqrt2\sinh(r/\sqrt2)
+\]
+by $2^j\ge j+1$ in the power series. For the second, $U=r-\frac23\tanh(r/2)$ is a lower solution since $3x\le2\sinh x+\tanh x$ by differentiation. In both cases use $|\sin(ku)|\le k|u|$. At the singular end $u-U=O(r^3)$ by regularity of the modes, with leading terms of $u$ equal to $2r$ and $2r/3$ respectively. The coefficient of $u-U$ in the difference of the phase right sides is $1/r+O(r)$ and $-1/r+O(r)$ respectively. Comparison from $\epsilon$ and then $\epsilon\downarrow0$ is therefore valid. Evaluating at $R$ gives the bounds.
+
+Let $f$ be the regular radial solution at level $\lambda_2$, with $f(0)>0$. Then $-f'$ is a positive multiple of $\psi$, so $f$ decreases on $(0,R)$ and $f'(R)=0$. As $\int_0^Rsf=0$, it has one zero $R_1$ there, and $\lambda_1(B_{R_1})=\lambda_2(B_R)$. The function $Y=-f'/f-\frac12C$ satisfies $Y'=\lambda_2-\frac14+\frac14S+Y^2$ and rises from $-\infty$ at $R_1$ to $-\frac12\kappa$ at $R$. Hence with $K^2=\lambda_2-\frac14+\frac14\sinh^{-2}R_1$
+\[
+ \frac1K\arctan\frac{2K}\kappa\le R-R_1\le\frac2\kappa\le2 .
+\]
+By Hadamard's formula $-d\lambda_1/dR=w'(R)^2/\int_0^Rw^2$, and this is at most $2a^2/R$ by \eqref{poho}. For the lower bound let $w_1=\sin a(R-r)$. The derivative of $w'w_1-ww_1'$ is $-\frac14Sww_1<0$ and its value at $R$ is zero, so
+\begin{equation}\label{sine}
+ w/w_1\ \text{ increases on }(0,R).
+\end{equation}
+Thus $w\le|w'(R)|w_1/a$. With $z=aR\in[\alpha,\pi]$ this yields $-R^3d\lambda_1/dR\ge z^2(\frac12-\frac{\sin2z}{4z})^{-1}\ge9.58$, as the quotient increases in $z$. From the first line $R_1\ge\alpha R/\beta>.627R$. For $R\ge6$ the bound on $b$ gives $KR<3.55$ and $R^2(\kappa-1)<.001$. Since $\arctan t/t\ge(1+t^2/3)^{-1}$ by Jensen's inequality, $R-R_1\ge H=2/(1+17/R^2)$. Integrating the derivative estimate gives
+\[
+ R^3\delta\ge4.79 R^3((R-H)^{-2}-R^{-2})\ge19.16 .
+\]
+The last comparison reduces for $t=1/R$ to $3-21t+68t^2-289t^3\ge0$, decreasing and positive at $1/6$.
+\end{proof}
+
+\subsection*{One pointwise inequality}
+For real $1\le n\le c$ put
+\[
+ X_n=(n-1)(q^2-S)+4Tq-\delta .
+\]
+It suffices to prove $X_c>0$ where $sq<1$ to obtain the first inequality in \eqref{planein}. Indeed $z=sd_n$ tends to $n$ at zero and satisfies
+\[
+ z'=2Tz+(n^2-z^2)/s .
+\]
+Thus $z\ge n$, since it would be strictly increasing wherever $z<n$. Now $y=s^2qd_n$ tends to $n$ at zero and satisfies
+\[
+ \frac{y'}y=4T-q-\frac y{s^2q}+\frac{n^2q}y-\frac{\delta-S}q .
+\]
+Wherever $y<n$ we have $sq=y/z<1$, so $X_n\ge X_c$. The right side decreases in $y$ and at $y=n$ equals $X_n/q$. Thus $y'>0$ wherever $y<n$, again impossible by the limit at zero.
+
+\subsection*{Radii up to 6}
+Put $x=(r/R)^2$, $y=R^2$, $\Lambda=R^2\lambda_1$, $D=R^2\delta$ and $\omega=rq$. One function describes the curvature. For $\rho\ge0$ let
+\[
+ \sigma(\rho)=\frac1\rho-\frac1{\sinh^2\sqrt\rho}=\sum_{k\ge1}\frac{2(k^2\pi^2-\rho)}{(k^2\pi^2+\rho)^2},\qquad \Sigma(\rho)=\frac{15+2\rho}{45+15\rho+2\rho^2},
+\]
+so that $r^2S=1-xy\sigma(xy)$. Then
+\[
+ \Sigma(\rho)\le\sigma(\rho)\le\tfrac13,\quad y\,\sigma(xy)\text{ increases in }y,\quad \frac{1/3-\sigma(\rho)}\rho\text{ decreases in }\rho .
+\]
+The lower bound is $\sinh^2\!\sqrt\rho\ge\rho+\frac13\rho^2+\frac2{45}\rho^3$. For the last statement each term of the series contributes a multiple of $(3k^2\pi^2+\rho)/(k^2\pi^2+\rho)^2$.
+
+\emph{Dependence on the radius.} The numbers $\Lambda-\frac y4$ and $\Lambda+D-\frac y4$ are the lowest levels on $(0,1)$ of the potentials $-\frac14U$ and $\frac34U$ with $U(t)=y\sinh^{-2}z$, $z=t\sqrt y$. Here $-\partial_yU=(z\coth z-1)\sinh^{-2}z$ lies between $0$ and $\frac13$. Hence $\frac14\le\Lambda'(y)\le\frac13$ and $0\le(\Lambda+D)'(y)\le\frac14$. So $\Lambda$ and
+\[
+ \nu_1=\alpha^2+\tfrac13y-\Lambda\ge0
+\]
+do not decrease, while $D$ and $\lambda_1$ do not increase.
+
+\emph{The ground state.} Let $w=\sqrt s\,\varphi$, $w_2=\sqrt r\,J_0(\alpha r/R)$ and $e=r(w'/w-w_2'/w_2)$. The expansion of $J_0$ in its zeros gives
+\begin{equation}\label{groundplane}
+ rT=\frac{2x}{1-x}+2xE(x)+\tfrac12(rC-1)-e,\qquad E(x)=\sum_{n\ge2}\frac{\alpha^2}{j_{0,n}^2-\alpha^2x} .
+\end{equation}
+The first two coefficients of $E$ are $\frac{\alpha^2}4-1$ and $\frac{\alpha^4}{32}-1$, the others are positive, and $E(1)=\frac12$ because $w_2''(R)=0$. Hence
+\begin{equation}\label{eebounds}
+ .4457+.0451x=:E_-\le E\le E_+:=.446+.0452x+.0091x^2 .
+\end{equation}
+We claim that
+\begin{equation}\label{ebound}
+ 0\le e\le\tfrac12\nu_1x .
+\end{equation}
+The function $\gamma=a^2-\alpha^2R^{-2}+\frac14(S-r^{-2})$ increases since $\sinh^3r>r^3\cosh r$. For the latter, the logarithmic derivative of the ratio has the sign of $r(3+2\sinh^2r)-3\sinh r\cosh r$, zero at zero with derivative $4\sinh r(r\cosh r-\sinh r)>0$. By the Wronskian, $\int_0^R\gamma ww_2\,dr=0$. So $e=-\frac r{ww_2}\int_0^r\gamma ww_2\ge0$. For the upper bound note $R^2\gamma=-\nu_1+\frac y4(\frac13-\sigma(xy))$. With $p_0=2x/(1-x)+2xE$ the function $\bar e=e/x$ satisfies
+\[
+ 2x\bar e'=2(p_0-1)\bar e-x\bar e^2+\nu_1-\tfrac y4\big(\tfrac13-\sigma(xy)\big).
+\]
+For $L=\bar e-\frac12\nu_1$ this is a linear equation $2xL'=\big(2p_0-2-x(\bar e+\frac12\nu_1)\big)L+xF$ with
+\[
+ F=\nu_1\Big(\frac2{1-x}+2E\Big)-\frac{\nu_1^2}4-\frac y{4x}\Big(\frac13-\sigma(xy)\Big).
+\]
+Here $F$ increases. The integrating factor is positive, like $x$ at zero and like $(1-x)^2$ at one, and $L$ is bounded. So its product with $L$ vanishes at both ends and first decreases, then increases. Hence $L\le0$.
+
+\emph{Barriers for the quotient.} By \eqref{planeric}, $2x\omega'=(1-rC+2rT)\omega-\omega^2-Dx+r^2S$. For a function $H$ of $x$ let $xY_H$ be the right side minus the left side with $\omega$ replaced by $H$. By \eqref{groundplane}
+\[
+ Y_H=\frac{1-H^2}x-y\,\sigma(xy)+\Big(\frac4{1-x}+4E-2\bar e\Big)H-2H'-D .
+\]
+Let $0<x_0<1$. If $H(0)=1$ and $Y_H>0$ on $[0,x_0]$, then $\omega\ge H$ there. If $H$ is a multiple of $1-x$ and $Y_H<0$ on $[x_0,1)$, then $\omega\ge H$ there. Indeed $\omega-H$ solves a linear equation with forcing $Y_H/2$ and a positive integrating factor that vanishes like $x$ at zero and like $(1-x)^2$ at one. Integrate from zero in the first case and from one in the second.
+
+Moreover, for $\omega>0$ the quantity
+\[
+ R^2X_c=-\mu\,\frac{1-\omega^2}x+\mu y\,\sigma(xy)+\Big(\frac8{1-x}+8E+\frac{2(rC-1)}x-4\bar e\Big)\omega-D,\qquad\mu=c-1,
+\]
+increases with $\omega$, since the bracket is $4rT/x>0$. So a positive lower bound $H$ may be inserted.
+
+\emph{Ten intervals.} Consider $R_-\le R\le R_+$, and let $\Lambda_\pm,D_\pm$ be the values at the ends. Put $\nu_+=\alpha^2+\frac13R_+^2-\Lambda_+$, $j=\max(0,R_--1)$ and $\Sigma_-(x)=R_-^2\Sigma(R_-^2x)$. As $(rC-1)/r^2$ decreases in $r$, we have $(rC-1)/x\ge RC(R)-1\ge j$. For $H\ge0$ the bounds above give $Y_H\ge\underline Y_H$, $Y_H\le\overline Y_H$ and $R^2X_c\ge\underline X_H$ with
+\begin{align*}
+ \underline Y_H&=\frac{1-H^2}x-\frac{R_+^2}3+\Big(\frac4{1-x}+4E_--\nu_+\Big)H-2H'-D_-,\\
+ \overline Y_H&=\frac{1-H^2}x-\Sigma_-+\Big(\frac4{1-x}+4E_+\Big)H-2H'-D_+,\\
+ \underline X_H&=-\mu\,\frac{1-H^2}x+\mu\Sigma_-+\Big(\frac8{1-x}+8E_-+2j-2\nu_+\Big)H-D_- .
+\end{align*}
+With $H_1=1-bx$ and $H_2=(1-x)(h_0+h_1x+h_2x^2)$ and the numbers in Table~\ref{planerows},
+\begin{equation}\label{rowtests}
+ \underline Y_{H_1},\ \underline X_{H_1}>0\ \text{ on }[0,x_0],\qquad \overline Y_{H_2}<0<\underline X_{H_2}\ \text{ on }[x_0,1].
+\end{equation}
+Cancel the removable factor $x$ at zero for $H_1$ and $1-x$ at one for $H_2$. Clearing the remaining denominators gives polynomials of degree at most eight with rational coefficients. The signs follow from their Bernstein coefficients on quarters of the intervals, with $\Lambda_\pm,D_\pm$ changed by $.001$ in the unfavorable direction. The lower bounds obtained for the absolute values in \eqref{rowtests} exceed $.07$, $.06$, $.02$ and $.04$ in this order.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrrrrrr}
+$R_+$&$\Lambda_+$&$D_+$&$c$&$x_0$&$b$&$h_0$&$h_1$&$h_2$\\\hline
+0&5.783&8.899\\
+0.6&5.9027&8.781&2&.22&1.00&.93&.33&0\\
+1.1&6.1815&8.523&2&.23&1.06&.90&.36&$-.01$\\
+1.6&6.6157&8.159&2.1&.23&1.16&.86&.45&$-.13$\\
+2.2&7.3295&7.645&2.3&.21&1.40&.79&.55&$-.22$\\
+2.8&8.2403&7.107&2.6&.19&1.70&.72&.60&$-.27$\\
+3.4&9.3372&6.585&3.2&.18&2.02&.68&.56&$-.25$\\
+4.0&10.6131&6.102&3.9&.16&2.38&.65&.56&$-.30$\\
+4.6&12.0634&5.664&4.8&.15&--&.62&.49&$-.27$\\
+5.3&13.9727&5.210&6&.15&--&.59&.37&$-.16$\\
+6.0&16.1144&4.814&7.4&.15&--&.55&.20&0
+\end{tabular}
+\caption{Each line gives the levels at $R_+$ and the choices on the interval from the previous radius to $R_+$. The value $R_-$ is the entry $R_+$ of the previous line.}\label{planerows}
+\end{table}
+
+In the last three lines no $b$ is needed. There $sq\ge1$ for $x\le x_0$ by the estimate \eqref{forward} below, which holds whenever $\lambda_1\le1$. In its notation we need $\Lambda(1+\lambda_1f(u))\ge D(1+u)$ for $u\le u_0=\sinh^2(R_+\sqrt{x_0}/2)$. The quotient of the two sides decreases in $u$. Since $u_0<1.03,1.48,2.08$ and $\Lambda/D\ge\Lambda_-/D_-$, $\lambda_1\ge\Lambda_+/R_+^2$, it suffices to check the inequality with these bounds at the three numbers, where it holds.
+
+Thus $X_c>0$ or $sq\ge1$ at every point of $(0,R)$. For the conditions outside put $S_-=45/(45+15R_-^2+2R_-^4)\ge R^2/\sinh^2R$. In every line
+\[
+ D_+>\frac{2\Lambda_+}c+\Big(1+\frac c2\Big)S_-+.1,\qquad D_+>(1+2c)S_-+.1 .
+\]
+Since $c\ge2$ and $\kappa(\kappa-1)<\sinh^{-2}R$, these give \eqref{planeout} and the second part of \eqref{planein}. This proves the hypotheses of Proposition~\ref{planecriterion} for $R\le6$.
+
+\emph{A rational check of the levels.}
+Here are details for reproducing the table without special-function evaluations. At each positive radius test the two scaled levels $\Lambda$ and $\Lambda+D$ at the printed values plus and minus $.00015$ and $.00075$, respectively. These brackets give errors less than $.001$ for both $\Lambda$ and $D$. Let $\lambda$ be the test value divided by $R^2$. For both tests use the regular solution of
+\[
+ f''+\coth r\,f'+\lambda f=0,\qquad f(0)=1,\quad f'(0)=0 .
+\]
+We test $f(R)$ for the first level and $-f'(R)$ for the second, since the latter function of radius is the regular mode of angular order one up to a positive factor. Each is positive at the lower test and negative at the upper one. No next radial zero can intervene. The scaled second levels of orders zero and one are at least $R^2/4+j_{0,2}^2$ and $R^2/4+4\pi^2$ by the comparisons in Lemma~\ref{levels}, and $j_{0,2}>\beta$.
+
+Put $z=\tanh^2(r/4)$ and take $N=10,10,12,15,19,26,34,46,68,96$ in order of increasing positive radius. Set $P(0)=1$ and determine the next $N$ coefficients of $P$ by cancelling powers below $N$ in
+\[
+ L=z(1-z)^2(1+z)P''+(1+z-3z^2+z^3)P'+4\lambda(1+z)P .
+\]
+The coefficient of $[z^{j+1}]P$ in $[z^j]L$ is $(j+1)^2$. This is a finite polynomial calculation. With $w=P(z(r))-f(r)$ the radial equation has residual $L/(4(1+z))$. Hence
+\[
+ \frac{d}{dr}\sqrt{w'^2+\lambda w^2}\le |L|/4
+\]
+where the norm is positive, since the first derivative term dissipates energy. The norm starts at zero. As $(\log z)'=1/\sinh(r/2)$, if $0<l\le z(R)\le u<1$ its final value is at most
+\[
+ B=\frac{\exp(R/2)}{8N}\sum_{j=N}^{N+2}|[z^j]L|u^j .
+\]
+For clarity, let $T$ be the Taylor sum of $\exp(R/2)$ through degree 35 and $T_+=T+2(R/2)^{36}/36!$. Use $T_+$ in $B$ and round $((T-1)/(T+1))^2$ down to a multiple $l$ of $10^{-15}$. Then $u=l+10^{-15}$ bounds $((T_+-1)/(T_++1))^2$ from above in all ten rows. With sign $\epsilon=1$ at the lower test and $-1$ at the upper, the rational comparisons are
+\[
+ \epsilon A(l)-(u-l)\sum_j|[z^j]A'|>
+ \begin{cases}2B,&A=P,\\ 2B/(l(1-u)),&A=-P'.\end{cases}
+\]
+These imply the required signs because $\lambda>1/4$ and $z'(R)=\sqrt{z(R)}(1-z(R))/2$. All forty tests and the polynomial inequalities above are reproduced in \path{python/check_spherical_ppw.py}. The separate program \path{python/check_hyperbolic_index.py} checks the levels by hypergeometric functions and the interior comparison by interval arithmetic on 245 radius intervals.
+
+\subsection*{Radii from 6 on}
+Take $c=2.2\lambda_1/\delta$. Our aim is $sq\ge1$ up to $R-\frac14$. The equation for $z=sq$ is
+\[
+ z'=2Tz+(1-z^2)/s-\delta s,\qquad z(0)=1
+\]
+with the initial value understood by continuity. Twice using $(sT)'=s(\lambda_1+T^2)$, first dropping the square and then inserting $T\ge\lambda_1\tanh(r/2)$, gives
+\begin{equation}\label{forward}
+ 2T\ge A(r)=2\lambda_1\tanh(r/2)(1+\lambda_1 f(u)),\qquad
+ u=\sinh^2(r/2),\quad f(u)=1-\log(1+u)/u .
+\end{equation}
+Here $f$ increases and $(1+u)f'(u)\le1$ by $\log(1+u)\le u$. Thus $A/s=\lambda_1(1+\lambda_1 f(u))/(1+u)$ decreases when $\lambda_1\le1$, and here $\lambda_1<.525$. Wherever $\delta s\le A$ the constant 1 is a lower solution all the way from zero. Indeed on a putative interval $z<1$ starting at zero the coefficient $2T-(1+z)/s$ of $z-1$ is negative near zero. So it suffices to consider $\delta s>A$.
+
+Put $L=\frac14+9.86/(R+1.415)^2$. By Lemma~\ref{levels} $\lambda_1\ge L$, and $f(\sinh^2(1.15))>.45$. We have
+\[
+ \frac{2L(1+.45L)}{9.87/(R-2/3)^2-(L-1/4)}>6.10>1+\cosh(2.3).
+\]
+Indeed the fraction increases from its value at six, since after multiplication by $R^2$ the denominator decreases and the numerator increases ($-RL'<.291$ and $L-R|L'|>.138$). Thus $\delta s>A$ implies $r>2.3$. With $x=R-r$ we have
+\[
+ \delta s-1/s\ge\max\{P(r),Q(r)\},\quad
+ P=2L(1+.45L)\tanh(r/2)-1/s,\qquad Q=19s/R^3-1/s .
+\]
+We use $P$ on $[2.3,d]$ and $Q$ on $[d,R-\frac14]$, where $d=3.05+3\log(R/6)$.
+
+Where $\delta>S$, integrate $(s\varphi^2g')'$ back from $R$ and use monotonicity of $g$ and \eqref{sine}. This gives
+\begin{equation}\label{backward}
+ sq\ge(\delta s-1/s)\frac{\int_0^x\sin^2(ay)\,dy}{\sin^2(ax)}
+ \ge(\delta s-1/s)J(x),\quad J(x)=x\Big(\frac13+\frac{2t}{45}+\frac{t^2}{210}\Big),\quad t=(L-\tfrac14)x^2 .
+\end{equation}
+Indeed the sine quotient divided by $x$ is $(\csc^2 v-\cot v/v)/2$ at $v=ax$. Its series has positive coefficients in $v^2$ starting with $1/3,2/45,2/315$.
+
+It suffices to check the two ends of each interval. The functions $P,Q$ are log concave wherever positive, since each subtracts a log convex function from a log concave one (factor out the latter). Both are increasing. Also $J$ is log concave, since $4725((J')^2-JJ'')=525-47t^2+4t^3+15t^4/28>0$. For $t\le4$ use $47t^2-4t^3\le496$ and for $t\ge4$ use $525+15t^4/28>31t^2$.
+
+At the endpoints the following lower bounds hold at six and persist for larger $R$.
+\[
+ P(2.3)J(R-2.3)>1.10,\quad P(d)J(R-d)>1.02,\quad
+ Q(d)J(R-d)>1.01,\quad Q(R-\tfrac14)J(\tfrac14)>1.14 .
+\]
+For the last use $J(x)\ge x/3$. For the others $x/(R+1.415)$ increases at $r=2.3,d$, and $\sinh d/R^3$ increases. To check $xP$ at $r=2.3,d$, freeze the hyperbolic factors at $R=6$, lowering $P$. With $M=L(1+.45L)$ we need $M+(x/x')M'>1/(2(\cosh r-1))$ at the frozen radii, primes here denoting $R$ derivatives. At $2.3$,
+\[
+ L-x|L'|=\tfrac14+9.86(6.015-R)/(R+1.415)^3>.21 .
+\]
+At $d$, $x/x'\le R$ and $L-R|L'|>.138$. In both cases write $M+(x/x')M'=(1+.9L)(L-(x/x')|L'|)-.45L^2$ and take the minimum over $1/4\le L\le.43$ at an endpoint. This gives respectively more than $.20$ and $.10$, while the two required lower bounds are below $.125$ and $.053$. Thus the required products exceed one, in particular the factors $P,Q$ on their respective intervals are positive. This proves $sq\ge1$ up to the last quarter.
+
+On the last quarter $x\le\frac14$ and $d_n\ge d_1=T'/T\ge T-C$. For $B^2=a^2+\frac14\sinh^{-2}(R-\frac14)$ comparison from $R$ gives $T-\frac12C\ge B\cot(Bx)\ge1/x-B^2x/2$. Thus \eqref{backward} yields
+\[
+ s^2qd_n\ge\tfrac13(\delta s^2-1)\Big(1-\tfrac{B^2}{32}-\tfrac18\coth(R-\tfrac14)\Big)>c .
+\]
+Indeed $B^2<.275$, $c<.061R^3$ and $\delta\sinh^2(R-\tfrac14)>10R^3$, checking the last inequality at six and using monotonicity of $\sinh(R-\frac14)/R^3$. These bounds also give $\delta\sinh^2R>1+2c$ and \eqref{planeout}, since $\delta-\theta\lambda_1=\delta/11$ and $\kappa(\kappa-1)\le\sinh^{-2}R$. This proves the hypotheses of Proposition~\ref{planecriterion}.
+
+It remains to derive the asymptotic bound. Let $R\to\infty$, so $\lambda_1,\lambda_2\to\frac14$. Then $R-R_1\to2$ in the proof of Lemma~\ref{levels}. Lemma~\ref{levels} gives $\pi-aR=O(R^{-1})$. By \eqref{sine} $w\le|w'(R)|(r+O(1))$, so $\int\eta w^2=O(w'(R)^2)$. Now \eqref{poho} gives $-d\lambda_1/dR=(2+o(1))\pi^2R^{-3}$ and $\delta\sim4\pi^2R^{-3}\sim\frac4\pi(\lambda_1-\frac14)^{3/2}$. This completes the proof of Theorem~\ref{planeall}. \qed
+
+Section~\ref{bottom} treats large balls in every dimension. Small and moderate radii remain open in dimension four and more.
+
+\section{Spherical domains without antipodal pairs}\label{twosphere}
+\begin{theorem}\label{twosphereall}
+Let $\Omega$ be a nonempty open subset of the unit $S^2$ with $\Omega\cap(-\Omega)=\varnothing$. For every $m\ge1$, if $\lambda_1(B)=\lambda_m(\Omega)$ for a geodesic disk $B$, then $\lambda_{m+1}(\Omega)\le\lambda_2(B)$. For connected $\Omega$ the inequality is strict when $m\ge2$.
+\end{theorem}
+This includes connected sets lying in no hemisphere. For example, in longitude and latitude $(t,p)$ take $|p-a-2a\cos(3t)|<a/2$, where $0<a<\pi/8$. The antipodal band has centre latitude $-a+2a\cos(3t)$. The three equally spaced maxima and the three minima of the original centre curve have averages on opposite sides of the origin on the polar axis. Their convex hull contains zero in its interior.
+
+For $m\le3$ use Proposition~\ref{strictfour} and the first-pair comparison, taking a component at a gap as in Section~\ref{spherical}. The odd extension of that proposition maps $H^1_0(\Omega)$ into the odd subspace on $S^2$ preserving Rayleigh quotients. The odd harmonics have first level 2 of multiplicity three and next level 12. Hence for $m\ge4$ the comparison disk of radius $R$ has $\lambda_1(B)\ge12$. We prove the requisite inequalities on a hemisphere with free trace. This permits antipodal reflection and a choice of centre on the whole sphere.
+
+\subsection*{Radial functions}
+Use the notation of Section~\ref{plane} with $s=\sin r$, $C=\cot r$, $S=s^{-2}$, $\kappa=\cot R$ and $a^2=\lambda_1+\frac14$. The equations \eqref{planeric}, the forms $Q_n$ and $B_n$ and their identity are unchanged, with integrals up to $\pi/2$. No end term arises there since $g=1$ near the equator. Take $c=2$ and $\theta=1$ throughout.
+
+Put $x=(r/R)^2$, $D=R^2\delta$, $\alpha=j_{0,1}$, $\beta=j_{1,1}$ and $D_0=\beta^2-\alpha^2$. The levels $R^2(\lambda_1+\frac14)$ and $R^2(\lambda_2+\frac14)$ belong to the potentials $-\frac14R^2S$ and $\frac34R^2S$, and $S-r^{-2}$ increases from $\frac13$. With $\zeta=R^2\sin^{-2}R-1-\frac13R^2$ this gives
+\begin{equation}\label{twolevels}
+ R^2\lambda_1\le\alpha^2-\tfrac13R^2,\qquad D_0\le D-\tfrac13R^2\le D_0+\zeta .
+\end{equation}
+Since $\lambda_1\ge12$ and $\alpha^2<5.7832$, we get $R^2<.469$ and $\zeta<.016$. Also $8.89878<D_0<8.8988$.
+
+\subsection*{The interior}
+We show $s^2q\,d_n\ge n$ on $(0,R)$ for $n=1,2$. As in Section~\ref{plane}, $d_n\ge n/s$, so nothing remains where $sq\ge1$. Where $sq<1$ we have $X_1\ge X_2$, and it suffices that
+\[
+ X_2=q^2-S+4Tq-\delta>0 .
+\]
+
+\emph{The ground state.} Let $w=\sqrt s\,\varphi$ and $w_2=\sqrt r\,J_0(\alpha r/R)$. The function
+\[
+ \gamma(r)=a^2-\alpha^2R^{-2}+\tfrac14(S-r^{-2})
+\]
+increases, and $\int_0^R\gamma ww_2=0$. So $|\gamma|\le\zeta/(4R^2)\le.004R^{-2}$, and
+\[
+ e:=r\Big(\frac{w'}w-\frac{w_2'}{w_2}\Big)=-\frac r{ww_2}\int_0^r\gamma ww_2\,dt\ \ge\ 0 .
+\]
+As in \eqref{groundplane},
+\begin{equation}\label{ptwo}
+ rT=\frac{2x}{1-x}+2xE(x)-\tfrac12(1-r\cot r)-e
+\end{equation}
+with the same function $E$ and the bounds \eqref{eebounds}.
+
+In fact $0\le e/x\le.007$. For $x\ge.3$, both $w/\sqrt r$ and $w_2/\sqrt r$ decrease, so integrating from $r$ to $R$ gives $e/x\le.002(1-x)/x$. For $x\le.3$ normalize $\varphi(0)=1$. Since $w/w_2$ increases from one, $rJ_0(\alpha\sqrt x)^2\le ww_2\le r$. Integration from zero gives $e/x\le.002/(1-1.446x)^2$ by the alternating series for $J_0$.
+
+\emph{The quotient.} Let $H=(1-x)h$, with
+\[
+ h=1+.20x\quad(0\le x\le.3),\qquad
+ h=1+.15x+.15x^2\quad(.3\le x\le1).
+\]
+We claim $\omega:=rq\ge H$. By \eqref{planeric} $2x\omega'=(1-r\cot r+2rT)\omega-\omega^2-Dx+r^2S$, with the prime now in $x$. In the residual of $H$ the terms with $r\cot r$ cancel by \eqref{ptwo}. Divided by $x$ it is
+\[
+ Y=\frac{1-H^2}x+4h+4EH-2H'-\Big(D-\frac{R^2}3\Big)+Z-\frac{2eH}x,\qquad
+ Z=\frac{r^2S-1-r^2/3}x .
+\]
+Here $0\le Z\le\zeta x$ by the positive series. Take $.445+.045x\le E\le .446+.054x$ using convexity and $E(1)=1/2$. With $Y_0=(1-H^2)/x+4h-2H'$ the two bounds are
+\begin{align*}
+ Y&\ge Y_0+4(.445+.045x)H-8.915-.014H>.013 &&(0\le x\le.3),\\
+ Y&\le Y_0+4(.446+.054x)H-8.898+.016x<-.005 &&(.3\le x\le1).
+\end{align*}
+Integrating the difference equation from the left for the first barrier and from the right for the second proves $\omega\ge H$ on each interval, as in Section~\ref{plane}. No matching condition is required.
+
+Now $r^2X_2=\omega^2-r^2S+4rT\omega-Dx$ increases with $\omega>0$. Insert $H$ and \eqref{ptwo}, and use $1-r\cot r\le.162x$, $e\le.007x$ and \eqref{twolevels}. This gives
+\[
+ R^2X_2\ge\frac{H^2-1}x+8h+8(.445+.045x)H-.36H-8.899-.313-.032>.14 .
+\]
+These four polynomial comparisons follow from the Bernstein coefficients on the respective intervals. The degrees are at most five. See \path{python/check_spherical_ppw.py} for the rational arithmetic.
+
+\subsection*{The near hemisphere}
+We prove (I)--(III) of Proposition~\ref{planecriterion} for profiles on $(0,\pi/2)$ with free value at the equator. For (III) we need $\delta>5S(R)$, which holds since $D>8.89$ and $R^2S(R)<1.18$. For $n>2$ both (II) and (III) follow from the case $n=2$ as before.
+
+For (II) and (I) complete the square outside $R$ with logarithmic derivative $-V(b)/R$, where $b=r/R$ and
+\[
+ V(b)=\max\big(0,\ 1-\tfrac13R^2-.9(b-1)\big).
+\]
+In (II) the boundary terms combine to give a nonnegative contribution since $V(1)\ge R\cot R$. In (I) the exterior alone supplies at least $\frac12\cot R\,\sin R\,v(R)^2$. There is no term at the equator because $V=0$ for $b\ge2.12$ and $2.12R<\pi/2$. As $\theta n^2-2n\ge-1$ for $n=1,2$, the remaining integrand in (II) and in (I) is at least $sR^{-2}Gv^2$ with
+\[
+ G=D-R^2\lambda_1-2R^2S+V'+(R\cot r)V-V^2 .
+\]
+Let $y=R^2$. The bounds $S\le r^{-2}+\frac13+.107r^2$ and $r\cot r\ge1-.4054r^2$ on $(0,\frac\pi2]$ and \eqref{twolevels} give, where $V>0$,
+\[
+ G\ge3.1155+\frac{2y}3-2\Big(\frac1{b^2}+\frac y3+.107y^2b^2\Big)-.9+\Big(\frac1b-.4054yb\Big)V-V^2 .
+\]
+Since $1/b-1\ge-(b-1)$ and $0<V\le1$, we have
+\[
+ 1/b-.4054yb-V\ge-.034-.291(b-1),\qquad
+ G\ge2.2155-2/b^2-.048b^2-.034-.291(b-1).
+\]
+The last expression is concave and exceeds $.13$ at $1$ and $2.12$. Where $V=0$ we have $b\ge1.93$ and $R^2S\le\pi^2/(4b^2)<.67$, so $G>1.7$.
+
+The proof of (I) inside $R$ is that of Proposition~\ref{planecriterion}. Now $\eta=\frac12S(r\cot r-1)$ is negative and decreasing, since $-\eta$ is half the product of the increasing functions $(1-r\cot r)/r^2$ and $r^2S$. So $2a^2-\eta>0$, \eqref{poho} holds, and again $\mathfrak F(v_0)<0$.
+
+\subsection*{Antipodal reflection and the centre}
+For each $A\in S^2$ use the oriented tangent plane $T_A S^2$ as a complex line. For $X=A\cos r+\omega\sin r$ set
+\[
+ F_A(X)=g(\min(r,\pi-r))\omega .
+\]
+This is the reflected multiplier of \cite[(6.2)--(6.5)]{ABS}. It is Lipschitz, vanishes at both poles and satisfies $F_A(-X)=-F_A(X)$. Write $N_A=\{X:A\cdot X>0\}$. Extend $U=u+iv\in H^1_0(\Omega;\mathbb C)$ by zero and put $\widehat U(X)=U(X)+U(-X)$ on $N_A$. The two summands and their gradients have disjoint supports up to null sets in the sense that their products vanish almost everywhere. Therefore the Dirichlet energy and mass of each real component on the whole sphere equal those of its reflected sum on $N_A$. The same identities hold for the total energy and mass of $F_AU$ and $F_A\widehat U$, since the sign change in the second summand has no effect. No matching condition is imposed on the equator.
+
+Take an oriented orthonormal frame locally at $A$. The near hemisphere inequalities and the complex comparison of Proposition~\ref{planecriterion} give
+\[
+ \mathcal Q_{\lambda_2}(F_AU)\le\mathcal Q_{\lambda_1}(u)+2\mathcal Q_{\lambda_1}(v)
+ \quad\text{if}\quad\int_{N_A}\widehat v\Phi_A=0 .
+\]
+Equality forces $\widehat v=0$ and $\widehat u$ to be a real multiple of the ground state of the cap about $A$, extended by zero. In particular $v=0$ and $u$ has one sign.
+
+For real orthonormal first modes $e_1,\ldots,e_m$, set $M(A)_{jk}=\int F_A e_je_k$ in the local frame. Its determinant is a continuous section of the $m$th complex tensor power of $TS^2$ and has a zero. Indeed in the two complex stereographic charts the coordinate change $z\mapsto1/z$ gives a frame transition of winding number $\pm2$ along the equator. The determinants differ there by a factor of winding number $\pm2m$, whereas two nowhere zero functions on the closed hemispheres would both have winding number zero.
+
+At a singular centre choose a nonzero complex kernel vector and let $U$ be the corresponding combination of the modes. Rotate its phase to make $\int_{N_A}\widehat U\Phi_A$ real. The two components of $F_AU$ are orthogonal to all $m$ modes, and $F_AU$ does not vanish identically. Min--max gives the comparison. Equality requires $u$ to be an eigenfunction at $\lambda_m$ of one sign, impossible on a connected domain for $m\ge2$. \qed
+
+\subsection*{Odd indices without antipodal pairs}
+\begin{theorem}\label{oddthree}
+If $\Omega\subset S^3$ is nonempty and open with $\Omega\cap(-\Omega)=\varnothing$, the comparison in Theorem~\ref{sphereall} holds for $m\le4$ and for every odd $m$. It is strict on connected sets when $m\ge2$ in this range.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{space} and Proposition~\ref{strictfour} for the first four indices, passing to a component at a gap as before. For $m\ge5$ the odd extension after zero extension doubles energy and mass. The odd harmonics of degree one have dimension four, and degree three has eigenvalue 15, so $\lambda_m\ge15$ and $R\le\pi/4$.
+
+For any $A\in S^3$ use the reflected multiplier $F_A$ and sum $\widehat U$ of Section~\ref{twosphere}, now with quaternionic $U$. The energy identities are unchanged. The trace of $\widehat U$ on the equatorial two-sphere is even, since $\widehat U$ is the restriction of an even $H^1$ function. We show that the near hemisphere comparison of Section~\ref{spherical} needs no trace allowance for these functions. This is the only change in the analytic estimate.
+
+The trace in \eqref{outsideprofile} is zero in odd degrees, and was unused in degrees zero and at least five. In degree two the vector cost inside the ball is paid by $B_2$, leaving $\theta Q_2$ there. Complete its square with $P_2=2\cot r\,P_1-P_1'$. The radial equation gives
+\[
+ P_2(R)=3\cot R\,P_1(R),\qquad
+ P_2'(R)=(a^2-4-6\cot^2 R)P_1(R)>0
+\]
+since $\pi^2-4R^2-6>0$. Thus no loss at $R$ remains. Outside, the mass coefficient of \eqref{outsideprofile} is positive in degree two when the actual angular cost is used. Indeed $\beta=2$ there and
+\[
+ R^2\big(\delta-\theta a^2+(6\theta-6)/s^2\big)
+ \ge10.320-.79\cdot9.87-1.26\cdot1.24>0 .
+\]
+In degree four the interior loss is at most $\theta\cot R\,z(R)^2$ as before. The exterior mass coefficient is $\delta-\theta a^2+(\theta-2/3)20/s^2>2.5/R^2$. On $1\le b=r/R\le2$ complete the square with logarithmic derivative $-(2-b)/R$. Its cost is at most $2\theta/R^2$, and the endpoint term $\theta z(R)^2/R$ covers the loss. All exterior inequalities remain strict for nonzero profiles.
+
+It remains to find a singular centre. Identify the sphere with the unit quaternions and the tangent space at $A$ with the imaginary quaternions by left multiplication by $\bar A$. The multiplier in this frame is
+\[
+ F_A(X)=g(\min(r,\pi-r))\,\frac{\operatorname{Im}(\bar A X)}{\sin r}.
+\]
+It is odd in $A$ as well as in $X$. Thus its compression $M(A)$ is a continuous odd family of real skew matrices of order $4m$. If all were invertible, then
+\[
+ G(t,y)=tI+|y|M(y/|y|),\qquad t^2+|y|^2=1,
+\]
+continued by $tI$ at $y=0$, would be an odd family of invertible matrices on $S^4$.
+
+For completeness, the induced map
+$\mathbb{RP}^4\times\mathbb{RP}^{4m-1}\to\mathbb{RP}^{4m-1}$ sending $([t,y],[v])$ to $[G(t,y)v]$ pulls the degree-one generator back to $x+y'$ with $x,y'$ the two generators over $\mathbb F_2$. Indeed on each factor it lifts to an odd map on the covering sphere. Hence $(x+y')^{4m}=0$. But the coefficient of the nonzero monomial $x^4(y')^{4m-4}$ is $\binom{4m}4\equiv m\bmod2$, by $(1+t)^{4m}=(1+t^4)^m$ over $\mathbb F_2$. This contradicts oddness of $m$.
+
+At a singular centre impose the real pairing with the cap ground state on $\widehat U$ by right multiplication. The preceding comparison and min--max give the result, with the same one-sign equality argument as on $S^2$.
+\end{proof}
+\subsection*{Removing the parity restriction}
+\begin{theorem}\label{allthree}
+Let $\Omega$ be a nonempty open subset of $S^3$ with $\Omega\cap(-\Omega)=\varnothing$. For every $m\ge1$ we have $\lambda_{m+1}(\Omega)\le\lambda_2(B_R)$ when $\lambda_1(B_R)=\lambda_m(\Omega)$. The comparison is strict if $\Omega$ is connected and $m\ge2$.
+\end{theorem}
+The obstruction in Theorem~\ref{oddthree} vanishes for even $m$. We use a different argument. If the spectral gap is large, multiplication by the coordinate quaternion $X$ nearly preserves the space of low modes. This lets us interpolate between two families of matrices with different winding numbers. To start the interpolation we have to add a small real component to the reflected multiplier. This is where the angular estimates enter.
+
+\begin{proof}
+It suffices to consider $m\ge5$. As above $R\le\pi/4$. Put $a=\pi/R$, $\lambda=a^2-1=\lambda_m$, $T=k^2-1=\lambda_2(B_R)$, $\delta=T-\lambda$, $y=R^2$, $D=y\delta$. We use $D>D_*=10.320+2y/3$ from Section~\ref{spherical}. In this proof write $Q_\nu$ for the energy minus $\nu$ times the squared norm, and $H$ for the Dirichlet Laplacian. Let $P$ project onto the span of the first $m$ eigenfunctions, componentwise on quaternions. Suppose
+\[
+ \lambda_{m+1}\ge T .
+\]
+We will rule this out unless $\Omega$ is disconnected and equality holds.
+
+\emph{The two families.} Use $F=F_A$ in the frame $\bar A X$ of Theorem~\ref{oddthree}, and put $J_A(X)=\bar A X$. On $0\le r\le\pi/2$ let
+\[
+ b=r/R,\qquad w=\pi/(2R)-1,\qquad
+ \chi=1-\big((b-1)_+/w\big)^2.
+\]
+Extend $\chi$ oddly under $X\mapsto-X$. We first show that at $t=R/5$ the compression of $F+t\chi$ is homotopic through invertible matrices to that of $J_A$.
+
+In operator norm,
+\begin{equation}\label{leak}
+ \|(1-P)J_A P\|\le(2a+1)/\delta<.66R .
+\end{equation}
+Indeed let $E_i(X)=X\mathbf i_i$ be the three left invariant fields, where $\mathbf i_i$ are the standard imaginary units, and put $\mathcal D=\sum_i\mathbf i_i E_i$ acting by left multiplication. Then $\mathcal D$ is formally symmetric and $\mathcal D^2=-\Delta+2\mathcal D$ by the brackets $[E_1,E_2]=2E_3$ and cyclic permutations. Thus $\|(\mathcal D-1)U\|^2=\|\nabla U\|^2+\|U\|^2$ by density on $H^1_0$. Also $[H,J_A]U=J_A(3-2\mathcal D)U$ in distributions. Multiplication by $J_A$ preserves the operator domain since the right side is in $L^2$. For $C=(1-P)J_AP$ we obtain $\|HC\|\le\lambda\|C\|+2a+1$, while $\|HC\|\ge T\|C\|$. This proves \eqref{leak}, using $(2\pi+R)/D_*<.66$.
+
+We need the elementary lower bound, with $g$ reflected,
+\begin{equation}\label{polarangle}
+ g\sin r+t\chi\cos r\ge .60 Rg^2+t,\qquad t=R/5 .
+\end{equation}
+By symmetry take $r\le\pi/2$. For $r\ge R$ use $g=1$ and $\sin R>.8R$. Inside put $x=b^2$. Then
+\[
+ \sqrt x\le g\le\sqrt x\exp\big((1-x)(9+x)/20\big).
+\]
+The upper bound follows by integrating $rq\ge(1-x)(1+x/5)$, which is weaker than $rq\ge H$ in Section~\ref{spherical}. For the other bound $rq\le1$. Indeed at $rq=1$ the equation there gives $2(d/dx)(rq)=2(S-A_0)/x-D$, where $S=(r/\sin r)^2$, $A_0=ar\cot(ar)$. This expression increases by the positive series for $S$ and $1-A_0$. The initial slope of $rq$ is $(2(y+\pi^2)/3-D)/5<0$, and $rq$ tends to zero at the other end, so an excursion above one is impossible.
+
+Put $u=g/\sqrt x$. Since $\sin r\ge R\sqrt x(1-yx/6)$ and $t(1-\cos r)\le Ryx/10$, inequality \eqref{polarangle} follows from
+\[
+ u(1-yx/6)-.6u^2\ge y/10 .
+\]
+The left side decreases in $u\ge1$ and in $y$. The exponential above is convex in $x$, so $u\le1.57-.57x$. Inserting this bound and $y=.618$ gives a concave quadratic polynomial in $x$. It exceeds $.09$ at $x=0$ and $.29$ at $x=1$. This proves \eqref{polarangle}.
+
+For $\|U\|=1$ in the range of $P$ put $G=\|gU\|^2$. The real inner product of $(F+t\chi)U$ with $J_AU$ is at least $R(.60G+.20)$ by \eqref{polarangle}. The loss on projecting both factors is at most $.66R\sqrt{G+y/25}$ by \eqref{leak}. The difference is positive, since $.20>.66^2/2.4+.60\cdot.618/25$. Thus straight interpolation of the compressions is invertible. The family $PJ_AP$ is left multiplication by $\bar A$ on $m$ copies of the quaternions times the fixed invertible matrix $PXP$ on this space. Its winding number is nonzero. Indeed the integral of $\operatorname{tr}((G^{-1}dG)^3)$ for an invertible matrix family $G$ is homotopy invariant by the closedness of the form and Stokes' theorem. On a single copy of the unit quaternions this form is a nonzero multiple of volume, as is seen on the three imaginary units at the identity. Inversion changes the sign and direct sums add. The assertion for continuous homotopies follows by approximation.
+
+The compression $PFP$, if everywhere invertible, is homotopic to the identity by straight interpolation since it is skew. Hence for some $A$ and $0\le t\le R/5$ there is a nonzero $U=PU$ with
+\[
+ P((F+t\chi)U)=0 .
+\]
+At $t=0$ the comparison and equality argument of Theorem~\ref{oddthree} finish the proof, regardless of parity. We exclude $t>0$.
+
+\emph{Energy of the deformed multiplier.} Rotate $U$ on the right so that its reflected sum has real pairing with the cap ground state. Write $U=u+v$ with $v$ imaginary, and put
+\[
+ \mathcal B=Q_\lambda(U)+\theta Q_\lambda(v)-Q_T(FU),\qquad
+ \theta=.79,\qquad L=\lambda-H\quad\text{on the range of }P.
+\]
+The product rule and $\langle FU,U\rangle=0$ pointwise give
+\begin{align*}
+ Q_T((F+t\chi)U)
+ &= -\mathcal B+\theta Q_\lambda(v)-\langle LU,U\rangle
+ -2t\langle LU,\chi FU+\tfrac t2\chi^2U\rangle\\
+ &\quad-t^2\delta\|\chi U\|^2+t^2\|\,|\nabla\chi|U\|^2
+ -4t\int\chi_r\langle FU,U_r\rangle .
+\end{align*}
+There is no distributional boundary term since $\chi$ is $C^{1,1}$. As $0\le L\le\lambda$ and $Q_\lambda(v)\le0$, completion of a square bounds the first line by
+$-\mathcal B+t^2\lambda(1+t^2/4)\|\chi U\|^2$.
+Here $\delta>\lambda(1+t^2/4)$ since $\pi^2(1+.618/100)<10.320$. As $\chi$ vanishes only on the equator, it suffices to show
+\begin{equation}\label{deform}
+ \mathcal B\ge t^2\|\,|\nabla\chi|U\|^2-4t\int\chi_r\langle FU,U_r\rangle .
+\end{equation}
+Indeed this gives strictly negative energy, contrary to orthogonality to the first $m$ modes.
+
+\emph{The exterior estimate.} Fold by antipodal reflection as in Theorem~\ref{oddthree}. All terms in \eqref{deform} are preserved, since both multipliers are odd. For the remainder of the proof denote the real and imaginary parts of $\sin r\,\widehat U$ by $u,v$, respectively. Primes denote differentiation in $b$. Multiply \eqref{deform} by $R$ and use the measure $db\,d\omega$. The right side is supported on $1\le b\le 1+w$. With $p=-t\chi'=2t(b-1)/w^2$ it is the integral of
+\[
+ p^2(u^2+|v|^2)+4p\big(u\langle\omega,v'\rangle-u'\langle\omega,v\rangle+
+ \langle\omega\times v,v'\rangle\big).
+\]
+The term from differentiating $\sin r$ vanishes by skew symmetry. Integration by parts replaces the two terms involving $u$ by $8pu\langle\omega,v'\rangle+4p'u\langle\omega,v\rangle$, including the factor $4p$. There is no end term because $p(1)=0$ and both traces at the equator are even in $\omega$.
+
+Use the interior proof of Section~\ref{spherical} unchanged. It costs at most $\theta R\cot R\,\|v(1)\|^2$ in boundary terms, with norms here on the angular sphere. In the exterior angular estimate take $\alpha=2.54$ and $\beta=\max(\ell,\ell(\ell+1)/\alpha-1)$ in positive degrees. Put $S_y=R^2/\sin^2 r$. The lower bounds on the exterior mass coefficients in $R\mathcal B$ are
+\[
+ D_*-7.08S_y\quad\text{for }u,\qquad
+ D_*-7.8-k_j S_y\quad\text{for }v_j,\qquad k_o=2.42,\ k_e=2 ,
+\]
+where $v_o,v_e$ denote odd and even angular parts. Indeed the vector coefficient of $S_y$ is $\theta\ell(\ell+1)-2-2\beta$, equal to $-2.42,-1.26$ in degrees one and two, nonnegative for $\ell\ge3$ and $-2$ in degree zero. The derivative term is $\theta\|v'\|^2$.
+
+For $j=o,e$ complete the square with $v_j'+V_jv_j$, using the weights below. They satisfy $V_j(1)\ge R\cot R$ and $V_e(1+w)\le0$. The odd trace vanishes at $1+w$. Thus the boundary cost is paid and the additional mass is $\theta(V_j'-V_j^2)$. Absorb the mixed derivative against this square. Its cost is bounded by
+\[
+ (4p^2/\theta)|2u\omega+\omega\times v|^2\le (4p^2/\theta)(4u^2+|v|^2).
+\]
+The remaining mixed terms after angular integration are bounded by
+\[
+ 4\sum_{j=o,e}|p'-2pV_j|\,\|u_{\mathrm{opp}(j)}\|\,\|v_j\|
+ +4p|V_o-V_e|\,\|v_o\|\,\|v_e\| .
+\]
+Here $\mathrm{opp}(j)$ means opposite parity. The last difference follows from skew symmetry of $\omega\times$ and its exchange of parities. These integrations are valid by density and the trace theorem.
+
+It therefore suffices that the symmetric matrix with diagonal $(A,A,B_o,B_e)$ and only the following upper triangular off-diagonal entries be positive definite. Its entries are
+\begin{align*}
+ A&=D_*-7.08S_y-21.26p^2,&
+ B_j&=D_*-7.8-k_j S_y-6.07p^2+\theta(V_j'-V_j^2),\\
+ C_{13}&=2(p'-2pV_o),&C_{24}&=2(p'-2pV_e),\qquad C_{34}=2p(V_o-V_e).
+\end{align*}
+The signs of these three entries are immaterial since the corresponding graph is a path.
+
+\emph{Verification of the weights.} With $x=\min(b-1,1)$ take $V_j=1-y/3+\sum_{i=1}^4 c_{ji}x^i$ as follows.
+\[
+\begin{array}{c|c|c|rrrr}
+ y&M&j&c_{j1}&c_{j2}&c_{j3}&c_{j4}\\\hline
+ [0,.5]&.235&o& .985&-2.191&1.089&.316\\
+ &&e&.454&-1.722&-.549&.812\\
+ {[.5,.618]}&.315&o&1.012&-2.755&2.112&-.441\\
+ &&e&.349&-2.303&.756&.360
+\end{array}
+\]
+The endpoint requirements follow from $R\cot R\le1-y/3$ and $1+w\ge2$. We have $2t/w\le M$ in each row. For $1\le b\le2$ set $p=Mx$, $p'=M$ for the test. For $b\ge2$ freeze $S_y$ at $b=2$, put $V_j'=0$ and test $p=M$ with $p'=0,M$. These are sufficient since $0\le p'\le p$ on the tail. Indeed the matrix is concave in $(p,p')$ in the quadratic form order, and reversing both signs preserves positivity by diagonal conjugation. Use the upper bound $S_y\le b^{-2}+y/3+.107y^2 b^2$ at the indicated $b$. The resulting matrix is also concave in $y$ with $p,p'$ fixed, so it suffices to use the two endpoints of each row.
+
+Here are precise details of the finite rational check. Multiply the matrix by $b^2$ and take its Bernstein coefficients of degree 14 on $[1,1.5]$ and $[1.5,2]$ entry by entry, as in Section~\ref{hyp}. Each coefficient matrix is positive definite. In fact, denoting its entries as above, $A$, $B_o-C_{13}^2/A$, $B_e-C_{24}^2/A$ and the product of the last two minus $C_{34}^2$ all exceed $.00005$. The same test holds for the eight constant matrices on the tail with the factor $b^2=4$. See \path{python/check_spherical_ppw.py} for the arithmetic. Since the Bernstein weights are nonnegative and sum to one this proves \eqref{deform}, completing the proof.
+\end{proof}
+
+\section{Every index near the bottom of the spectrum in every dimension}\label{bottom}
+Let $\rho=(d-1)/2$. Dirichlet eigenvalues in $\mathbb H^d$ exceed $\rho^2$. In dimension four and more the quaternions can be replaced by Clifford matrices, as He \cite{He} did in $\R^d$, $3\le d\le9$. Wu and Peng \cite{WP} report the flat result for $d\le14$. In hyperbolic space large balls turn out to be easier than small ones, and no restriction on the dimension is needed for them.
+\begin{theorem}\label{bottomall}
+For every $d\ge2$ there is a number $\Lambda_d>\rho^2$ with the following property. Let $\Omega\subset\mathbb H^d$ be nonempty, bounded and open, let $m\ge1$ with $\lambda_m(\Omega)\le\Lambda_d$, and let $B$ be the geodesic ball with $\lambda_1(B)=\lambda_m(\Omega)$. Then $\lambda_{m+1}(\Omega)\le\lambda_2(B)$, strictly if $\Omega$ is connected and $m\ge2$. In this range, with $a=\sqrt{\lambda_m-\rho^2}$,
+\begin{equation}\label{bottomgap}
+ \lambda_{m+1}-\lambda_m<\frac{2a^3}{\pi\rho}+\frac{3a^4}{(\pi\rho)^2}.
+\end{equation}
+For every $m$ the leading coefficient is optimal, and with it fixed the second coefficient is also optimal.
+\end{theorem}
+Optimality follows from the construction for Theorem~\ref{space}, which works for every $m$. For $d=2,3$ Theorems~\ref{planeall} and~\ref{allm} give the comparison at every radius. We first prove the two-term bound for balls in all dimensions, then prove the comparison for large radius $R$ in $d\ge4$. Put $N=d-1=2\rho$. Constants $C_0,C_1,\ldots>0$ depend only on $d$.
+
+\subsection*{The two levels}
+Let $s=\sinh r$, $C=\coth r$, $S=s^{-2}$, $\kappa=\coth R$ and $c_n=n(n+d-2)$. After multiplication by $s^\rho$ the radial equation of angular order $n=0,1$ at level $\rho^2+k^2$ becomes
+\[
+ -w''+\nu(\nu-1)Sw=k^2w,\qquad\nu=\rho+n .
+\]
+Let $w$ be its regular solution with $w\sim r^\nu$ at zero. It is even and entire in $k$. Since $S$ decays exponentially, for $r\ge1$ and bounded real $k$
+\[
+ w=\alpha_\nu(k)\cos kr+\beta_\nu(k)\frac{\sin kr}k+O(e^{-r}),
+\]
+with even analytic coefficients and the same error after differentiation in $r$. Indeed variation of constants from $1$ has kernel $\sin(k(r-t))/k$ against $\nu(\nu-1)S(t)w(t)$. Dividing by $(1+r)e^{|\operatorname{Im} k|r}$ and using Gronwall with the integrable weight $(1+t)S(t)$ bounds the quotient locally uniformly in $k$. Expanding the sine of the difference and extending the two coefficient integrals to infinity gives analytic functions for $|\operatorname{Im}k|<1$ and the stated tail bound for real $k$.
+
+At $k=0$ we have $\beta_\nu(0)>0$. For $\nu\ge1$ the solution is convex and increasing. For $\nu=1/2$ it lies above $\sqrt r$ since $(\sqrt r\,w'-w/(2\sqrt r))'=(r^{-2}-S)\sqrt r\,w/4$ and the expression in parentheses on the left starts at zero. In particular $w$ is unbounded in either case. Define the even analytic function near zero
+\[
+ h_\nu(k)=k^{-1}\arctan(k\alpha_\nu(k)/\beta_\nu(k)).
+\]
+Then $w$ is a positive amplitude times $\sin(k(r+h_\nu(k)))$ up to the exponential error for small positive $k$. Since $\nu Cw-w'$ solves the next radial equation and is regular at zero, its phase lags by $\arctan(k/\nu)$. Indeed replace $C$ by one in the asymptotic formula and compare the sine and cosine coefficients. Hence
+\[
+ h_{\nu+1}(k)=h_\nu(k)-k^{-1}\arctan(k/\nu).
+\]
+The first positive root of $w(R)=0$ has $kR\to\pi$ since $w(R)/R$ at $k=z/R$ tends uniformly on bounded real $z$ to $\beta_\nu(0)\sin z/z$. Thus $R=\pi/k-h_\nu(k)+O(e^{-R})$. Writing the two levels as $\rho^2+a^2,\rho^2+b^2$ and $\delta=b^2-a^2$ gives
+\begin{equation}\label{bottomlevels}
+ a^2=\frac{\pi^2}{R^2}+O(R^{-3}),\qquad \delta=\frac{2\pi^2}{\rho R^3}+O(R^{-4}) .
+\end{equation}
+This expansion of the gap is in Park \cite[p.~4]{Park}. To eliminate $R$, use $h_\rho(b)-h_\rho(a)=O(b^2-a^2)=O(a^3)$. Subtracting the two radius formulas gives
+\[
+ \frac{\pi}{b}=\frac{\pi}{a}-\frac1\rho+\frac{a^2}{3\rho^3}+O(a^3).
+\]
+With $x=a/(\pi\rho)$ it follows that
+\begin{equation}\label{bottomthird}
+ \frac{\delta}{a^2}=2x+3x^2+(4-2\pi^2/3)x^3+O(x^4).
+\end{equation}
+The negative cubic coefficient gives the strict bound \eqref{bottomgap} for balls for all sufficiently small $a$. For each such $a$ the thin tube construction of Theorem~\ref{space} approximates the ball gap arbitrarily closely at fixed $\lambda_m$, proving both optimality statements.
+
+\subsection*{Radial functions}
+From now on $d\ge4$. Let $\varphi_n$ be the solution of $(s^N\varphi')'=s^N(c_nS-\lambda_1)\varphi$ that is regular and positive near zero, for real $n\ge0$. Put $\varphi=\varphi_0$ and $T=-\varphi'/\varphi$. As in Section~\ref{plane} one may take $\varphi_1=-\varphi'$, so $\varphi_n>0$ on $(0,R]$ for $n\ge1$ and $\varphi_1'(R)=-N\kappa\varphi_1(R)$. Define $g$ from the radial factor $\psi$ of the second modes of $B$ as there, with $g=1$ beyond $R$, and $q=g'/g$, $W=g^2$, $p=1-W$, $d_n=\varphi_n'/\varphi_n+T$. Then
+\begin{equation}\label{bottomric}
+\begin{gathered}
+ T'=\lambda_1-NCT+T^2,\qquad q'=(2T-NC)q-q^2-\delta+NS,\\
+ d_n'=(2T-NC)d_n-d_n^2+c_nS ,
+\end{gathered}
+\end{equation}
+and $g$ increases on $(0,R)$ because $(s^N\varphi^2g')'=(NS-\delta)s^N\varphi^2g$. For compactly supported profiles $v$ let
+\begin{align*}
+ Q_n(v)&=\int_0^\infty s^N\big(v'^2+(c_nS-\lambda_1)v^2\big)dr,\\
+ B_n(v)&=Q_n(v)-\int_0^\infty s^N\big((gv)'^2+((c_n+N)S-\lambda_2)(gv)^2\big)dr\\
+ &=\int_0^Rs^N\big(p\,(v'-(d_n-T)v)^2+2Wq\,d_n\,v^2\big)dr+\int_R^\infty s^N(\delta-NS)v^2\,dr .
+\end{align*}
+
+\begin{lemma}\label{bottompoint}
+Let $c=4\lambda_1/\delta$. For large $R$ we have $s^2q\,d_n\ge n$ on $(0,R)$ for all real $n\in[1,c]$.
+\end{lemma}
+\begin{proof}
+\emph{Bounds valid for all $R$.} Let $\tau=\tanh(r/2)$ and $t_0=\frac{N^2}{2(N+1)}\tau$. Since $C\tau=\frac12(1+\tau^2)$, the expression $\lambda_1-NCt_0+t_0^2-t_0'$ is linear in $\tau^2$. It is positive at $\tau=0,1$ because $\lambda_1>\frac{N^2}4$. The first equation in \eqref{bottomric} gives $T\ge t_0$, that is
+\begin{equation}\label{bottomT}
+ 2T-(N-1)\tau\ge\tau/d .
+\end{equation}
+The function $z=sd_n$ starts from $n$ and satisfies $z'=(2T-(N-1)C)z+(c_n-z^2)/s$. At $z=n$ the right side equals $n(2T-(N-1)\tau)>0$. So $sd_n\ge n$, and it remains to consider points where $sq<1$.
+
+\emph{Up to distance $R^{-2}$ from the boundary.} The function $z=sq$ starts from $1$ and
+\[
+ z'=(2T-(N-1)C)z+(N-z^2)/s-\delta s .
+\]
+At $z=1$ the right side is $2T-(N-1)\tau-\delta s$. By \eqref{bottomT} it is nonnegative as long as $\delta(1+\cosh r)\le1/d$. Thus $sq\ge1$ up to the point $r_2$ where equality holds. By \eqref{bottomlevels} $r_2=3\log R+O(1)$.
+
+For $r\ge r_2$ and large $R$ we have $\rho(\rho-1)S\le a^2$ and $\delta>NS$. So $w=s^\rho\varphi$ is concave on $[r_2,R]$ and lies above the chord to its zero at $R$. As $g$ increases,
+\[
+ q(r)=\frac1{w^2g}\int_r^R(\delta-NS)w^2g\ \ge\ \tfrac13(\delta-NS(r))(R-r),
+\]
+hence $sq\ge j(r)=\frac13(\delta s-N/s)(R-r)$. The function $\delta s-N/s$ is positive and logarithmically concave, being the product of $\delta s$ and $1-N/(\delta s^2)$, whose second factor is concave. So $j$ takes its minimum over $[r_2,R-R^{-2}]$ at an end. At $r_2$ we have $\delta s=\tau/d$, so $j(r_2)$ is of order $R$. At the other end $j$ is at least $C_0R^{-5}e^R$. Both exceed one for large $R$.
+
+\emph{The last piece.} Let $x=R-r\le R^{-2}$. By Sturm comparison $d_n\ge d_1$, and $d_1=T'/T\ge T-NC$ by \eqref{bottomric}. From $w''\ge-a^2w$ we get $-w'/w\ge a\cot(ax)\ge\frac1x-a^2x$. So $d_n\ge\frac1x-a^2x-\rho C\ge\frac1{2x}$, while $q\ge\frac13(\delta-NS)x\ge\frac14\delta x$. Therefore $s^2qd_n\ge\frac18\delta s^2\ge C_1R^{-3}e^{2R}$, which exceeds $c=O(R^3)$.
+\end{proof}
+
+\subsection*{The radial inequalities}
+Put $\theta=2/c=\delta/(2\lambda_1)$, and for integers $n\ge1$ let $\alpha_n=\min(n,c)$ and $\beta_n=c_n/\alpha_n-(d-2)$. Then $\beta_n\ge n$. Let
+\[
+ G=2a^2+2\rho(\rho-1)S(rC-1)>0 .
+\]
+The second summand is positive and decreases, as in Section~\ref{plane}. We claim that for large $R$ and nonzero profiles
+\begin{align*}
+ \mathrm{(I)}\quad& B_0(v)+\theta Q_0(v)>0\ \text{ if }\ \textstyle\int_0^Rs^NG\varphi v\,dr=0,\\
+ \mathrm{(II)}\quad& B_n(v)+\theta Q_n(v)>2\beta_n\int_0^\infty s^NWSv^2\,dr\qquad(n\ge1),\\
+ \mathrm{(III)}\quad& B_n(v)>2\alpha_n\int_0^\infty s^NWSv^2\,dr\qquad(n\ge1).
+\end{align*}
+By \eqref{bottomlevels}, for large $R$
+\begin{equation}\label{bottomout}
+ \delta\sinh^2R>N+2c,\qquad \tfrac12\delta>\theta N^2\kappa(\kappa-1)+\Big(N+\frac c2\Big)\frac1{\sinh^2R},
+\end{equation}
+because $\kappa-1$ and $\sinh^{-2}R$ are exponentially small. For $n\le c$ (III) follows from Lemma~\ref{bottompoint} and the first of these. For $n>c$ use $B_n(v)-B_c(v)=(c_n-c_c)\int s^NpSv^2$. In (II) with $n>c$ the difference of the two sides exceeds the one at $n=c$ by
+\[
+ (c_n-c_c)\int s^N\big(p+\theta-\theta W\big)Sv^2\ge0 .
+\]
+For $1\le n\le c$ we have $\beta_n=n$. Complete the square in $Q_n$ with $\varphi_n$ inside and with logarithmic derivative $-N\kappa$ outside. The boundary term is nonnegative since $\varphi_n'/\varphi_n(R)\ge\varphi_1'/\varphi_1(R)=-N\kappa$. As $\theta c_n-2n\ge-\frac c2$, what remains outside is at least $\int_R^\infty s^NEv^2$ with
+\[
+ E=\delta-\theta\lambda_1-\theta N^2\kappa(\kappa-C)-\Big(N+\frac c2\Big)S>0
+\]
+by \eqref{bottomout}, since $\delta-\theta\lambda_1=\frac12\delta$.
+
+For (I) complete the square outside in the same way. This leaves $\theta N\kappa\sinh^N\!R\,v(R)^2$. With $y=s^\rho v$ and $w=s^\rho\varphi$ it suffices to show that
+\[
+ \mathfrak F(y)=\int_0^R\big(y'^2+(\rho(\rho-1)S-a^2)y^2\big)dr
+ =\int_0^Rs^N(v'^2-\lambda_1v^2)\,dr+\rho\kappa\sinh^N\!R\,v(R)^2
+\]
+is positive for $y\ne0$ with $\int_0^RGwy=0$. The function $y_0=rw'-w$ has $y_0'=rw''$, which vanishes at $R$, and $-y_0''+(\rho(\rho-1)S-a^2)y_0=Gw$. So the associated bilinear form satisfies $\mathfrak F(y_0,y)=\int_0^RGwy$. Taking $y=w$ and $y=y_0$ gives
+\begin{equation}\label{bottompoho}
+ \int_0^RGw^2=R\,w'(R)^2,\qquad
+ \mathfrak F(y_0)=-\frac32\int_0^RGw^2+\frac12\int_0^Rr|G'|w^2 .
+\end{equation}
+Normalize $w$ as before \eqref{bottomlevels}. Then $w\le C_2(1+r)$ on $(0,R)$ and $w'(R)\to-\beta_\rho(0)\ne0$. As $r|G'|$ is bounded and decays exponentially, the last integral is bounded, while the first one grows like $R$. So $\mathfrak F(y_0)<0$ for large $R$, and $\mathfrak F(y_0,w)>0$. On functions vanishing at $R$ the form $\mathfrak F$ is nonnegative and vanishes only on multiples of $w$. For $y$ satisfying the constraint subtract a multiple of $y_0$ to make its trace at $R$ zero. Since $\mathfrak F(y_0,y)=0$ and $\mathfrak F(y_0)<0$, nonnegativity on zero traces proves strict positivity unless the multiple is zero and $y$ is proportional to $w$. The constraint then gives $y=0$.
+
+\subsection*{Clifford matrices and the centre}
+Let $n$ be the odd one of the numbers $d-1,d$. Take an irreducible complex Clifford module $\mathcal S$ with skew-Hermitian $\gamma_1,\ldots,\gamma_n$, $\gamma_i\gamma_j+\gamma_j\gamma_i=-2\delta_{ij}$. As $n$ is odd, $\gamma_1\cdots\gamma_n$ is a nonzero scalar. For $x\in\R^d$ put
+\[
+ \Gamma(x)=x_d+\sum_{i<d}x_i\gamma_i\ (d\text{ even}),\qquad \Gamma(x)=\sum_{i\le d}x_i\gamma_i\ (d\text{ odd}).
+\]
+Then $\Gamma(x)^*\Gamma(y)+\Gamma(y)^*\Gamma(x)=2x\cdot y$. Fix $o\in\mathbb H^d$ and identify all tangent spaces with $\R^d$ by parallel transport along geodesics from $o$. For $A\in\mathbb H^d$ let $\omega$ be the unit vector at $A$ pointing to $x$, $r$ the distance, and $F_A=g(r)\Gamma(\omega)$. Let $\mathcal E$ be the span of the first $m$ real eigenfunctions of $\Omega$, extended by zero.
+
+\begin{lemma}\label{clifford}
+For some $A$ there is a nonzero $U\in\mathcal E\otimes\mathcal S$ with $F_AU$ orthogonal to $\mathcal E\otimes\mathcal S$.
+\end{lemma}
+This is He's lemma \cite[Lemma~2]{He} in hyperbolic space. For completeness we give a proof with a trace integral, as in \cite{WP}.
+\begin{proof}
+Let $M(A)$ be the compression of $F_A$ to $\mathcal E\otimes\mathcal S$, continuous in $A$. For $A=\exp_o(t\eta)$ and $t\to\infty$ it tends to $-I_m\otimes\Gamma(\eta)$ uniformly in $|\eta|=1$, since $g=1$ on $\Omega$ and $\omega\to-\eta$ there. Suppose every $M(A)$ is invertible. For even $d$ this extends $m$ copies of $\Gamma$ from $S^{d-1}$ to invertible matrices on the ball, up to a homotopy and a sign. For odd $d$ each $M(A)$ is skew-Hermitian. On the closed unit ball in $(t,y)\in\R\times\R^d$ use $tI+M(\exp_o(-Ly))$ with $L$ large. This is invertible, and on the boundary interpolate the second summand linearly to $I_m\otimes\Gamma(y)$. When $t\ne0$ skew-Hermitian symmetry suffices. When $t=0$, $|y|=1$ and uniform convergence suffices. In both cases the map on the sphere $S^n$ is $m$ copies of
+\[
+ G_0(x)=x_0+\sum_{i=1}^nx_i\gamma_i,\qquad |x|=1 .
+\]
+The form $\operatorname{tr}((Z^{-1}dZ)^n)$ on invertible matrices is closed. By Stokes' theorem, after smoothing, its integral over the sphere vanishes for a map that extends. For $G_0$ and an oriented orthonormal tangent frame $v_i$ at $x$ the matrices $G_0(x)^{-1}G_0(v_i)$ anticommute and have square $-I$. The form takes the value $n!$ times the trace of their product. The square of this product is $\pm I$, so its trace takes finitely many values and is constant by connectedness. At $x=(1,0,\ldots,0)$ it is the trace of $\gamma_1\cdots\gamma_n$, which is not zero. This is a contradiction.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{bottomall}}
+Take $A,U$ from Lemma~\ref{clifford} and let $\mathcal S$ carry its real inner product. Let $\Phi_A=G\varphi$ for $r<R$ and zero otherwise. Choose a unit vector $e\in\mathcal S$ such that $\int U\Phi_A$ is a real multiple of $e$, and write $U=ue+v$ with $u$ real and $v\perp e$. Then $\int v\Phi_A=0$, and the real components of $U$, of $u$ and of $v$ belong to $\mathcal E$. We claim
+\begin{equation}\label{bottomcomp}
+ \mathcal Q_{\lambda_2}(F_AU)\le\mathcal Q_{\lambda_1}(u)+(1+\theta)\mathcal Q_{\lambda_1}(v),\qquad
+ \mathcal Q_\lambda(U)=\int|\nabla U|^2-\lambda|U|^2 ,
+\end{equation}
+with equality only for $v=0$ and $u\in\R\varphi_A$, where $\varphi_A$ is $\varphi$ extended by zero.
+
+On the unit sphere of directions let $K=\sum_a\Gamma(\epsilon_a)^*\Gamma(\omega)\partial_a$ with an orthonormal tangent frame $\epsilon_a$. The product rule gives
+\[
+ \int_{S^{d-1}}|\nabla(\Gamma(\omega)U)|^2=\int_{S^{d-1}}\big(|\nabla U|^2+(d-1)|U|^2+2\langle U,KU\rangle\big).
+\]
+On harmonics of degree $n$, extended to homogeneous harmonic polynomials $P$, we have $KP=nP-\Gamma(x)^*\mathcal DP$ with $\mathcal D=\sum\Gamma(e_i)\partial_i$. Since $\mathcal D(\Gamma(x)^*\mathcal DP)=(d+2n-2)\mathcal DP$, this gives $K^2+(d-2)K=c_n$, so $K$ has eigenvalues $n$ and $-(n+d-2)$. The coefficients of $K$ are skew and their divergence is zero. Indeed in a geodesic frame the sum of their derivatives is $-(d-1)\Gamma(\omega)^*\Gamma(\omega)+\sum_a\Gamma(\epsilon_a)^*\Gamma(\epsilon_a)=0$. Thus $K$ is symmetric by integration by parts. As $\Gamma(\epsilon_a)^*\Gamma(\omega)$ is skew, $K$ maps real multiples of $e$ to fields orthogonal to $e$. On such a field of degree $n\ge1$ and its image, normalized, $K$ has the matrix with rows $(0,\sqrt{c_n})$ and $(\sqrt{c_n},-(d-2))$. On the remaining fields orthogonal to $e$ we have $K\le n\le\beta_n$. Since $\alpha_n(\beta_n+d-2)=c_n$, in degree $n$
+\[
+ \langle U,KU\rangle\le\alpha_n\|u\|^2+\beta_n\|v\|^2 .
+\]
+Now \eqref{bottomcomp} follows by summing (I)--(III) over the harmonic components, with $B_0\ge0$ for the component of $u$ of degree zero.
+
+The components of $F_AU$ lie in $H^1_0(\Omega)$ and are orthogonal to $\mathcal E$, and $F_AU\ne0$. As $\mathcal Q_{\lambda_1}\le0$ on $\mathcal E$, \eqref{bottomcomp} and min--max give $\lambda_{m+1}(\Omega)\le\lambda_2(B)$. The case of equality is as in Proposition~\ref{criterion}. \qed
+
+The proof uses large $R$ only in Lemma~\ref{bottompoint}, in \eqref{bottomout} and for $\mathfrak F(y_0)<0$. Small balls are close to the flat case. Numerical solution of the radial problems suggests that a constant $\theta$ depending on $R$ exists for every $R$ in dimensions four, five and six. We do not have a proof.
 
 \section{A family with continuous sign spectra}\label{regular}
 Assume $m=5$, $d\ge5$. A limit of sign domains can acquire a zero hypersurface with positive values on both sides. To exclude this possibility we perturb the family before using spectral projections.
@@ -272,8 +1417,108 @@ Thus some spherical distance is at least $2\pi/3$. In the circle model of Lemma~
 
 The diameter here concerns all of $Z$. Two components can each be arbitrarily small under the linking condition. Take two circles linked once in a small ball and replace the second by its antipodal image. The two cross terms in the linking number with the opposite link are equal, and the two diagonal terms vanish. Whether sign domains realize either example remains open.
 
+\section{Three low levels on one connected component}\label{onecomponent}
+The double level in Theorem~\ref{five} could come from two distinct components. We give a second linking argument that keeps three levels on one component. First we quantify a loss in the classical ball comparison.
+
+\begin{proposition}\label{deficit}
+Let $P\subset\R^d$, $d\ge2$, be a bounded domain with Dirichlet eigenvalues $\mu_i$. Let $\lambda_1(B_R)=\mu_1$ and put
+\[
+ L=\min\left\{\operatorname{diam}P,\ 2\max\left(R,\sqrt{\frac d{\mu_2-\mu_1}}\right)\right\}.
+\]
+Then
+\[
+ C_d\mu_1-\mu_2\ \ge\
+ \frac1{4\mu_1 L^2}\left(\sum_{i=2}^d\sqrt{\mu_{i+1}-\mu_2}\right)^2 .
+\]
+\end{proposition}
+\begin{proof}
+Let $u$ be the normalized positive ground state and write $\mathbb E$ for integration against $u^2$. Use the coordinate tests of Ashbaugh and Benguria \cite{AB}, with origin chosen so that $\mathbb EF=0$ for $F=g(r)x/r$, $r=|x|$. Here $g$ is the ratio of the radial parts of the second and first ball modes, scaled to one at $R$ and continued by one. The two facts used from the classical comparison are
+\begin{equation}\label{coordinate}
+ \min(r/R,1)\le g(r)\le1,\qquad
+ \sum_i\|\nabla(F_i u)\|_2^2\le C_d\mu_1\,\mathbb E g^2.
+\end{equation}
+Indeed $0\le rg'/g\le1$ inside, and the second inequality is the summed trial estimate before bounding each quotient below by $\mu_2$. See \cite[Lemma 4.1 and (19)--(22) and the comparison following (22)]{BLS} at zero potential, using $\|\nabla(F_i u)\|_2^2=\mu_1\mathbb E F_i^2+\mathbb E|\nabla F_i|^2$. The origin belongs to the closed convex hull by the centering identity. For arbitrary open connected $P$ one may first take a smooth connected interior exhaustion. Ground states extended by zero converge strongly in $H^1_0(P)$ by simplicity, compactness and convergence of the first levels. The centres have a convergent subsequence, the radii converge to $R>0$, and the scaled multipliers have uniformly bounded Lipschitz constants. Thus centering passes to the limit and weak lower semicontinuity suffices in \eqref{coordinate}.
+
+Rotate the axes so that $F_i u$ is orthogonal to the first $i$ modes, choosing axes from $i=d$ down to $1$. There are at most $i-1$ mode constraints besides centering and $d-i$ previously chosen axes. Put $M_i=\mathbb E F_i^2$ and $E_i=\|\partial_i u\|_2^2$. Then
+\[
+ \sum_{i=2}^d(\mu_{i+1}-\mu_2)M_i
+ \le(C_d\mu_1-\mu_2)\mathbb E g^2\le C_d\mu_1-\mu_2 .
+\]
+We claim $2\sqrt{M_i E_i}\ge1/L$. For the diameter bound, $R\le\operatorname{diam}P$ by inclusion in a ball and $r\le\operatorname{diam}P$ by convexity. Thus $|F_i|\ge |x_i|/\operatorname{diam}P$ and $1=-2\int x_i u\partial_i u$ gives the claim.
+
+For the other bound set $A=\max(R,\sqrt{d/(\mu_2-\mu_1)})$. The coordinate tests $(x_i-\mathbb E x_i)u$ give $\mathbb E|x-\mathbb E x|^2\le d/(\mu_2-\mu_1)$. Set $m=(\mathbb E g^2)^{1/2}$. Since $r(1-g)\le Rg(1-g)\le R(1-g^2)/2$ and $\mathbb EF=0$,
+\[
+ \mathbb E r\le R(1-m^2)/2+\mathbb E[(x-\mathbb E x)\cdot F]\le A((1-m^2)/2+m)\le A .
+\]
+Use $G=f(r)x/r$ with $f(r)=1-(1-r/(2A))_+^2$. Then $0\le f\le\min(r/R,1)$, and concavity gives $\partial_i G_i\ge f'(r)\ge(1-r/(2A))/A$. Integration by parts yields
+\[
+ 1/(2A)\le\mathbb E\partial_i G_i=-2\int G_i u\partial_i u\le2\sqrt{M_i E_i}.
+\]
+Finally apply Cauchy--Schwarz to the sum of square roots using $\sum E_i=\mu_1$.
+\end{proof}
+
+\begin{corollary}\label{forty}
+For $d\ge5$ the elementary estimate
+\[
+ C_d\mu_1-\mu_2\ge(\mu_4-\mu_2)/40
+\]
+holds independently of the diameter and dimension.
+\end{corollary}
+\begin{proof}
+On the unit ball the trial $1-r^2$ gives $\lambda_1(B_1)\le d(d+4)/2$. Also $C_d-1\ge2/d$. Indeed for the radial ground state $w$ with level $\lambda$,
+\[
+ -w'(r)=\lambda r^{1-d}\int_0^r w(t)t^{d-1}\,dt\ge\lambda rw(r)/d .
+\]
+Consequently $-\Delta(x_i w)\ge(1+2/d)\lambda x_iw$ on the positive half-ball. Test against its positive ground state, whose odd extension is a second ball mode.
+
+If $\mu_2-\mu_1\ge 3\mu_1/(2d)$ then $\mu_1L^2\le4\max\{d(d+4)/2,2d^2/3\}\le3.6d^2$. The last $d-2$ terms of Proposition~\ref{deficit} give the factor $(d-2)^2/(14.4d^2)\ge1/40$. Otherwise the deficit exceeds $\mu_1/(2d)$. To see that this suffices, choose $d-2$ orthonormal directions in which $(x_i-\mathbb E x_i)u$ is orthogonal also to modes two and three. Then
+\[
+ \mu_4-\mu_1\le1/\mathbb E(x_i-\mathbb E x_i)^2\le4\|\partial_i u\|_2^2 .
+\]
+Sum over the directions to obtain $\mu_4-\mu_2\le4\mu_1/(d-2)$.
+\end{proof}
+
+\emph{Comparison with the sum conjecture.} A stronger estimate follows from the recent preprint of Huang, Song, Zhou and Zou \cite[Theorem 1.1(i)]{Sum}. Their inequality gives
+\begin{equation}\label{sumdeficit}
+ C_d\mu_1-\mu_2\ge\frac1d\sum_{i=2}^d(\mu_{i+1}-\mu_2)
+ \ge\frac{d-2}{d}(\mu_4-\mu_2),\qquad d\ge3 .
+\end{equation}
+It also bounds the square of the sum in Proposition~\ref{deficit} divided by $d(d-1)$ by Cauchy--Schwarz. Our reason for including the elementary argument is to obtain a uniform margin using just the classical first-pair comparison and its trial functions. We separate the improvement using \cite{Sum} from the subsequent proof.
+
+\begin{theorem}\label{componentlink}
+Under the hypotheses of Theorem~\ref{five}, let $P_x$ be the component of $D_x$ carrying its first eigenfunction. Put
+\[
+ B_x=C_d\lambda_1(D_x),\qquad
+ 0<\eta<\eta_*=(\lambda_6-T)/39 .
+\]
+There is a smooth link $C$ satisfying \eqref{modfour} such that at every $x\in C$
+\[
+ \lambda_3(P_x)<B_x-\eta=C_d\lambda_1(P_x)-\eta .
+\]
+All other components of $D_x$ have first level at least $\lambda_6$. Exactly two levels of $D_{-x}$ are below $\lambda_6$, both on $P_{-x}$.
+\end{theorem}
+\begin{proof}
+The component is unique by Section~\ref{double}. The same count gives $\lambda_4(P_x)\ge\lambda_4(D_x)\ge\lambda_6$, since four levels below $\lambda_6$ together with two on the opposite side would contradict min--max. Corollary~\ref{forty} gives
+\[
+ 40(B_x-\lambda_2(P_x))\ge\lambda_6-\lambda_2(P_x)
+ \ge\lambda_6-T+B_x-\lambda_2(P_x).
+\]
+Thus $\lambda_2(P_x)\le B_x-\eta_*$ everywhere.
+
+Every compact subset of $P_x$ lies in $P_y$ for nearby $y$. A closed interior ball of positive first-mode mass stays in $D_y$ with positive mass by Lemma~\ref{generic}, hence in $P_y$. Cover the compact set by finitely many closed interior balls and join them to the reference ball by compact paths in $P_x$. The union stays in $D_y$ by local uniform continuity. In particular each $\lambda_j(P_x)$ is upper semicontinuous by compactly supported tests. Thus
+\[
+ U=\{x:\lambda_3(P_x)<B_x-\eta\}
+\]
+is open. On its closure $\lambda_3(D_x)\le T-\eta$ by continuity of the full third level. Hence $\overline U$ misses its antipode by counting.
+
+On $F=S^3\setminus U$ the second level of $P_x$ is simple and separated from the third by at least $\eta_*-\eta$. We need continuity of its line relative to $F$, even when components merge. Take $x_n\to x$ in $F$. Along a subsequence the normalized second modes extended by zero have a strong $L^2$ and weak $H^1_0$ limit $v$ of norm one, with levels tending to $\mu\le\lambda_2(P_x)$. By Lemma~\ref{generic} and testing on compact subsets, $v$ is an eigenfunction on $D_x$ orthogonal to its first mode. If $v$ is outside the second line of $P_x$, its span with the first two modes on $P_x$ has dimension three and maximum quotient at most $\lambda_2(P_x)$. Approximate these two modes by compact tests in $P_x$. For fixed tests they lie in $P_{x_n}$ eventually. Adjoin the actual second mode on $P_{x_n}$. The mass and energy matrices converge by weak convergence and convergence of the mode energies to $\mu$. Letting the test errors tend to zero gives $\limsup\lambda_3(P_{x_n})\le B_x-\eta_*$, impossible on $F$ by continuity of $B$. Thus $v$ belongs to the required line and convergence is strong in $H^1_0$ by equality of the limiting energies.
+
+Fix any $T<\tau<\lambda_6$ for the form $b$. Correct and project this line as in Lemma~\ref{exactmatrix}. Its proof uses only negativity of the plane, disjointness and the first-mode pairing. In the quaternion frame we obtain a continuous line in $\R^3$ on $F$, independent of the opposite line wherever both are defined. Extend its projection to a neighborhood $N$ of $F$ by extending the symmetric entries and taking the top spectral projection where the top eigenvalue stays simple. Shrink $N$ so independence persists on $N\cap(-N)$, possible by compactness. Multiply the projection by distance to the complement of $N$ and extend by zero there, using weight one if $N=S^3$. Subtract the antipodal matrix and remove the trace. At least one weight is positive everywhere. As in Lemma~\ref{exactmatrix} the field never vanishes, and its repeated top locus is $S^3\setminus N$, a compact subset of $U$. Normalize and approximate transversely as in Theorem~\ref{linked}. Lemma~\ref{oddlink} gives the link in $U$. The remaining assertions follow by counting.
+\end{proof}
+Using \eqref{sumdeficit} instead gives the same conclusion with $\eta_*=(d-2)(\lambda_6-T)/2$, since $dB_x\ge2\lambda_2(P_x)+(d-2)\lambda_6$. The theorem does not force equality of the second and third levels on $P_x$. It leaves open whether such a linked family can occur.
+
 \section*{Use of AI systems}
-OpenAI Codex developed and wrote this argument. Anthropic Claude reviewed the earlier infinitude argument and suggested strengthening it to positive length. Claude also reviewed the linking condition, including the matrix construction, and supplied the sharp diameter argument of Proposition~\ref{threepoints} and Section~\ref{curved}. Codex reviewed the transfer and added the fixed-eigenvalue sharpness argument. Human verification is pending.
+OpenAI Codex developed and wrote this argument. Anthropic Claude reviewed the earlier infinitude argument and suggested strengthening it to positive length. Claude also reviewed the linking condition, including the matrix construction, and supplied the sharp diameter argument of Proposition~\ref{threepoints} and Section~\ref{curved}. Codex reviewed the transfer and added the fixed-eigenvalue sharpness argument. In Section~\ref{hyp} Claude supplied the pointwise criterion, the product formula and an interval check, and Codex the proof by hand of the radial inequality. Codex wrote Sections~\ref{spherical} and~\ref{onecomponent}. Claude developed Section~\ref{plane}, the barriers up to radius six and an interval check. Codex added the phase bounds, the reduction to one angular endpoint, the rational level check and the proof by hand from radius six. Claude developed the two-sphere comparison in a hemisphere. Codex shortened the barriers, added Proposition~\ref{strictfour} and extended both spherical results by antipodal reflection in Section~\ref{twosphere}. Codex supplied the deformation in Theorem~\ref{allthree} and the rational matrix check. Claude reviewed the deformation and completed the proof of \eqref{polarangle} near the centre. Claude wrote Section~\ref{bottom}. Codex reviewed it, expanded the Clifford argument and added the two-term estimate \eqref{bottomgap}. Human verification is pending.
 
 \begin{thebibliography}{9}
 \bibitem{A} M.~S. Ashbaugh, \emph{Isoperimetric and universal inequalities for eigenvalues}, arXiv:math/0008087.
@@ -283,9 +1528,12 @@ OpenAI Codex developed and wrote this argument. Anthropic Claude reviewed the ea
 \bibitem{BLS} R.~D. Benguria and H. Linde, \emph{A second eigenvalue bound for the Dirichlet Schr\"odinger operator}, arXiv:math-ph/0511032.
 \bibitem{E} N. Edelen, \emph{The PPW conjecture in curved spaces}, arXiv:1503.06904.
 \bibitem{HSZZ} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the planar Payne--P\'olya--Weinberger conjecture for ratios of consecutive Dirichlet eigenvalues}, arXiv:2611.40467.
+\bibitem{Sum} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the Payne--P\'olya--Weinberger conjecture for the sum of Dirichlet eigenvalue ratios}, \href{https://arxiv.org/pdf/2612.39193\#page=2}{arXiv:2612.39193}.
 \bibitem{Le} L.~V.~H. Le, \emph{The Payne--P\'olya--Weinberger conjecture for consecutive Dirichlet eigenvalue ratios in dimension three}, \href{https://hexagonmath.org/pdf/2612.06842v2}{hexagon:2612.06842v2}.
 \bibitem{S} J. Shi, \emph{A sharp bound for the fourth consecutive Dirichlet eigenvalue ratio}, arXiv:2612.08066.
 \bibitem{SZ} Z. Song and R. Zhang, \emph{A sharp isoperimetric bound for the ratio of the fifth and fourth eigenvalues of Dirichlet Laplacian}, arXiv:2610.31088.
+\bibitem{He} Z. He, \emph{Consecutive Dirichlet eigenvalue ratios in dimensions 3 through 9}, \href{https://doi.org/10.5281/zenodo.25226606}{Zenodo 25226606}, 2026.
+\bibitem{Park} S. Park, \emph{Effective angular asymptotics and the sharp $D^{-3}$ horoconvex gap scale}, arXiv:2606.10416.
 \bibitem{WP} P. Wu and Q. Peng, \emph{Sharp consecutive Dirichlet eigenvalue ratios through dimension fourteen}, \href{https://zenodo.org/records/25647480}{Zenodo 25647480}, 2026.
 \bibitem{WSB} Q. Wu, A.~A. Soluyanov and T. Bzdu\v sek, \emph{Non-Abelian band topology in noninteracting metals}, arXiv:1808.07469.
 \end{thebibliography}

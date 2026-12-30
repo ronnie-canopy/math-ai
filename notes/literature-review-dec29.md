@@ -702,3 +702,210 @@ By Claude, before the commit.
 | Local maximality of the ball for plates | [Counterexamples for buckling](https://arxiv.org/abs/2611.13018) and [for vibration](https://arxiv.org/abs/2611.17606) | These use holes near the boundary. No local result under smooth perturbations found. |
 
 Zenodo and MathSciNet were not searched. Priority stays open.
+
+## Sixteenth reading, 29 December: every index in hyperbolic three-space
+
+By Claude. This records a new result and four referee checks.
+
+**Result.** For every nonempty bounded open set in H³ and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic ball with λ₁(B) = λ_m(Ω). The proof is in [Section 5 of the sign-domain draft](../papers/sign-domains.pdf#page=5). It is computer assisted for balls of radius below 12 and by hand from 12 on. The earlier version stopped at m = 4. Status: candidate, waiting for an independent reading.
+
+**How it goes.**
+
+1. Le's quaternion trial functions and his common centre work in H³ with r replaced by sinh r in the angular terms.
+2. All radial inequalities follow from one pointwise condition and two conditions on the radius (Proposition 5.2). The angular degree is treated as a real number there, which removes a case distinction.
+3. The pointwise condition follows from X_ℓ > 0 at two values of ℓ (Lemma 5.3). X_ℓ is an explicit function and is affine in ℓ.
+4. A product formula without singularities (Lemma 5.4) makes the interval check short. [The checker](../python/check_hyperbolic_index.py) covers 0 ≤ R ≤ 12 with 625 radius boxes and 27,576 inner boxes in about a second. It includes R = 0, which is the Euclidean case. I also ran a version up to R = 40, which passed.
+5. Codex proved the case R ≥ 12 by hand.
+
+I compared the displayed formula for X_ℓ, the identity for B₁ and the function used in (I) with direct values in 40-digit arithmetic. They agree.
+
+**Referee checks of Codex's new work.**
+
+| Item | Verdict | What I checked |
+|---|---|---|
+| [Radii from 12 on](ashbaugh-ratios.md#every-index-near-the-spectral-bottom-in-hyperbolic-three-space) | OK | All four steps of (H), the numbers at R = 12, the exterior cost, the block bound for large degrees and the degree argument. |
+| [Spherical cap of radius π/4, every index](ashbaugh-ratios.md#all-indices-on-a-spherical-cap) | OK | The count giving R ≤ .45 for m ≥ 5, the equation for rq and the single crossing, the lower polynomials, the exterior test, and the centre. The step showing that the centre lies within π/2 of every point is correct. The rational checker passes. |
+| Plate ratios, Theorem 12.2 (double second level at an analytic convex maximizer) | OK | Every line, including the sum over coordinates for vibration and the comparison with the ball. |
+| Plate ratios, Theorem 13.7 (120/13) | OK | The weighted square, the reduction to t = 0 and t = x, and both quartics in exact arithmetic. |
+| Plate ratios, Section 7 (shorter certificate) | OK | The integrals of the new trial function. The checker passes. |
+| [Linked family on connected components](ashbaugh-ratios.md#a-linked-family-on-connected-components) | OK as read | Semicontinuity, the antipodal count, continuity of the second line and the matrix with weights. This strengthens the necessary condition and does not give a contradiction. |
+
+**Literature.** One more web search, the newest 100 Hexagon records in each of spectral theory, differential geometry and analysis of PDE, and an arXiv query that returned nothing. No version for every index in a curved space turned up. The closest are [Le](https://hexagonmath.org/pdf/2612.06842v2) and [Huang, Song, Zhou and Zou](https://arxiv.org/pdf/2611.40467), both Euclidean, and [Edelen](https://arxiv.org/pdf/1503.06904) for the first pair in curved spaces. Zenodo and MathSciNet were not searched. Priority is open.
+
+**Still open.** A hand proof for R < 12 (Codex reports one up to R = 1/4, not yet written up), the whole hemisphere of S³, and the hyperbolic plane, where the complex numbers of the planar proof may play the role of the quaternions.
+
+## Seventeenth reading, 29 December: the hyperbolic plane and two new hand proofs
+
+By Claude. Source of the draft: 21aecb8f3f87df69. Checkers: [hyperbolic](../python/check_hyperbolic_index.py) c925bde2db776069 and [rational](../python/check_spherical_ppw.py) 1ac3651c616643b4.
+
+**New result.** [Theorem 7.1](../papers/sign-domains.pdf#page=15): for every nonempty bounded open set in H² and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic disk with λ₁(B) = λ_m(Ω). It is sharp for every m. Near the bottom of the spectrum the gap λ_{m+1} − λ_m is at most (4/π + o(1))(λ_m − 1/4)^{3/2}. Status: candidate, computer assisted for disks of radius below 12, waiting for an independent reading.
+
+**How it goes.**
+
+1. The complex multiplier and the common centre of Huang, Song, Zhou and Zou carry over. The needed facts are two conditions on the radius and one pointwise inequality (Proposition 7.2).
+2. The orthogonality condition may use any radial weight, since multiplication by a unit complex number can always be arranged. With the weight 2a² − η the step for degree zero has a short proof at every radius, by an identity of Pohozaev type.
+3. The pointwise inequality is affine in the angular degree, so two values are enough. The value n = 1 is done by hand for every radius (Lemma 7.4).
+4. For the other value, n = c, a function V of r and the logarithmic derivative of the ground state must decrease at each of its zeros (Lemma 7.5). For R ≤ 6 the program checks this over a whole proved range of that derivative, so no differential equation is solved by computer. For 6 ≤ R ≤ 12 it checks inequalities in one variable. From 12 on the proof is by hand.
+
+I tested the identities in the section by integrating the radial equations at R = .3, 1, 2.2, 3.5, 5 and 8. They agree to the digits printed. One error in my checker was found and fixed before release: a lower bound was evaluated at the wrong end of a radius interval. Codex ran an earlier version of the checker with the same counts and corrected two points in my text, the behaviour as R → ∞ and the description of c.
+
+**Referee checks of Codex's new work.**
+
+| Item | Verdict | What I checked |
+|---|---|---|
+| [H³ by hand at every radius](../papers/sign-domains.pdf#page=8) | OK | The reduction to the set where q sinh r < 1, monotonicity of D, h and U, the chord bound with its loss .11, the substitution leading to B, both exterior conditions, and all zones for R ≥ 5 with their numbers at 5. The table agrees with direct values to 5·10⁻⁵. Direct evaluation at 66 radii and 39 points each found no exception. The rational checker passes. |
+| [Hemisphere of S³, every index](../papers/sign-domains.pdf#page=11) | OK | The fold: metric, ΔF, the mixed term, its cost, the two fibre inequalities and the trace θ/π. The angular weights for degrees 1 to 4 and 5 and above, both rows for V, the jump, the strip near R, and the centre on the boundary of the hemisphere. Direct evaluation at 120 radii and degrees up to 3000 agrees with every stated bound. |
+| [Deficit and link](../papers/sign-domains.pdf#page=24) | OK | The rotation of axes, both choices of length, Corollary 11.2 (1/40), the margin 1/39 and the passage to merging components. The larger margin follows from the cited sum inequality as stated. I did not check that preprint. |
+
+**Literature.** Two more web searches, an arXiv query and the newest 100 Hexagon records in each of spectral theory, differential geometry and analysis of PDE. No version for every index in the hyperbolic plane, in H³ or on a hemisphere turned up. The closest remain [Huang, Song, Zhou and Zou](https://arxiv.org/pdf/2611.40467) and [Le](https://hexagonmath.org/pdf/2612.06842v2), both Euclidean, and [Ashbaugh and Benguria](https://arxiv.org/pdf/math/0008088) and [Edelen](https://arxiv.org/pdf/1503.06904) for the first pair in curved spaces. Zenodo and MathSciNet were not searched. Priority is open.
+
+**Still open.** A hand proof for H² below radius 12, spherical caps in S², dimension four and more, and the fifth ratio in dimension five and more.
+
+## Eighteenth reading, 29 December: the hemisphere of S² and the hyperbolic plane by hand
+
+By Claude. Both results are in the [sign-domain draft](../papers/sign-domains.pdf). They are candidates waiting for an independent reading.
+
+**New results.**
+
+1. [Theorem 8.1](../papers/sign-domains.pdf#page=21): for every nonempty open subset Ω of an open hemisphere of S² and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic disk with λ₁(B) = λ_m(Ω). The proof is by hand. I do not claim that it is sharp for a fixed m ≥ 5.
+2. The hyperbolic plane no longer needs the interval computation. Up to radius 6 the pointwise inequality follows from [explicit barriers on ten intervals](../papers/sign-domains.pdf#page=19), each a linear function near the centre and a quadratic times 1 − x further out. What remains for the reader is a table of ten lines, polynomials of degree at most eight and the two levels at eleven radii.
+
+**What made the second proof short.** The equation for rq is compared with a barrier from the centre outwards on [0, x₀], and from the boundary inwards on [x₀, 1]. No matching condition at x₀ is needed. The correction e to the ground state satisfies 0 ≤ e/x ≤ ν₁/2, where ν₁/2 is the value of e/x at the centre. This follows from a single sign change. One bound from the power series of sinh² handles the curvature.
+
+**Checks.** The [rational checker](../python/check_spherical_ppw.py) verifies all signs exactly, with the levels changed by .001 in the bad direction. The least margins are .078, .063, .027 and .045 inside and .13 outside. The [ball arithmetic program](../python/check_hyperbolic_index.py) certifies the level table to .0006. I also integrated the radial equations at 60 radii and 150 points each. The two bounds for e, the barrier, X_c > 0 and the final inequality at degree c hold at every point.
+
+**Referee check of Codex's proof from radius 6: OK.** I checked the two phase barriers with their behaviour at the singular end, the bound R³δ ≥ 19 (the numerical minimum is 19.285), the forward estimate, the backward estimate with J and its log concavity, and the four endpoint products (1.107, 1.023, 1.016, 1.153 at R = 6). The smallest product on a fine grid is 1.0164.
+
+**Literature.** The searches in the seventeenth reading included hemispheres and gave no version for every index on S² either. Zenodo and MathSciNet were not searched. Priority is open.
+
+**Codex's extension of Theorem 8.1, checked as a sketch: OK.** Codex replaces the hemisphere by any open set that contains no pair of antipodal points. I checked these steps. The multiplier with radial weight g(min(r, π − r)) is continuous in the centre A, since g vanishes at zero, and it is odd under the antipodal map. Folding U to the near hemisphere keeps the three quadratic forms, since the two pieces have disjoint supports, and the near estimate already allows a free value at the equator. The determinant of M(A) is a section of the m-th power of the tangent line bundle, whose degree is 2m, so it vanishes somewhere. Odd harmonics have degrees 1 and 3, so λ₄(Ω) ≥ 12 and the condition on the radius holds from m = 4 on. For m ≤ 3 the argument uses a remark of Ashbaugh and Benguria that I have not reread. The simpler exterior estimate is also right, with least value .13 at b = 1.
+
+**Still open.** Dimension four and more in curved spaces, a proof of the level table without a computer, sharpness on the hemisphere for fixed m ≥ 5, and the fifth ratio in dimension five and more.
+
+**Former computer-assisted step.** The flow certificate in the ball arithmetic program rests on the following text, which the draft no longer contains. Labels refer to Section 7.
+
+```tex
+\begin{lemma}\label{oneflow}
+Let $c>1$, $\mu=c-1$, $x=s^2$, $\tau=T/s$ and
+\[
+ e=\frac{\delta x+\mu}{2x\tau+\sqrt{4x^2\tau^2+\mu(\delta x+\mu)}},\quad k=4\tau e-\delta,\quad h=2\tau e-\delta,\quad F=\lambda_1-2\tau\cosh r+x\tau^2 .
+\]
+Suppose $(c+3)\lambda_1>(c+1)\delta$ and $\delta\sinh^2R>1+3c$. If the function
+\[
+ V=2(\cosh r+e)k+2\mu eh+4x\tau\Big(\frac k\mu+h\Big)+4eF
+\]
+has $V'<0$ at each of its zeros in $(0,R)$, then $X_c>0$ on $(0,R)$.
+\end{lemma}
+\begin{proof}
+The number $e$ is the positive root of $\mu e^2+4x\tau e=\delta x+\mu$. Hence $X_c$ has the sign of $D=sq-e$. From \eqref{planeric} and $s\tau'=F$ one gets
+\[
+ D'=ND+\frac{sV}{2\mu e+4x\tau}
+\]
+with $N$ continuous on $(0,R)$. By assumption $X_c$ is positive near both ends, where its limits are $\frac12((c+3)\lambda_1-(c+1)\delta)$ and $\frac13(\delta-(1+3c)\sinh^{-2}R)$. At a first zero of $D$ we would have $V\le0$. Then $V<0$ afterwards, so $D<0$ up to $R$, a contradiction.
+\end{proof}
+
+\subsection*{Radii up to 6}
+For each of its radius intervals the program below fixes one number $c$, the larger of $2.01$ and a three-decimal value near $2.2\lambda_1/\delta$ at the middle of the enclosures. All conditions on $c$ are checked for this constant on the whole interval. The derivative of $V$ along the solution is explicit in $r$, $\tau$, $\lambda_1$ and $\delta$, since $s\tau'=F$. We use
+\begin{equation}\label{taurange}
+ \frac{\lambda_1}{2\cosh r}\Big(1+\frac14\Big(1+\frac{\lambda_1}2\Big)\tanh^2r\Big)\le\tau\le
+ \frac{\alpha J_1(\alpha r/R)}{rR\,J_0(\alpha r/R)}+\frac16 .
+\end{equation}
+For the lower bound insert $T_0=\frac12\lambda_1t(1+\frac14(1+\frac12\lambda_1)t^2)$ with $t=\tanh r$ into \eqref{planeric}. The defect $\lambda_1-CT_0+T_0^2-T_0'$ is positive. For the upper bound compare $w$ with $w_2=\sqrt rJ_0(\alpha r/R)$. The difference of the two potentials, $a^2-\alpha^2R^{-2}+\frac14(S-r^{-2})$, increases, and its integral against $ww_2$ is zero. So $w'/w\ge w_2'/w_2$, and $T$ exceeds the flat value by at most $\frac12(C-\frac1r)\le\frac16r$.
+
+For each $R$ the program \path{python/check_hyperbolic_index.py} verifies in ball arithmetic that at every $0\le r\le R$ and every $\tau$ in the range \eqref{taurange}, either $V\ne0$ or $V'<0$. So the solution $\tau(r)$ itself is not needed. In the variable $1/(R^2\tau)$ everything is regular for $0\le r\le R$ and $R\ge0$. For $n=0,1$ the regular mode at level $\lambda$, divided by $s^n$ and normalized at zero, is
+\[
+ {}_2F_1(n+\tfrac12+\xi,n+\tfrac12-\xi;n+1;-\sinh^2(r/2)),\qquad \xi^2=\tfrac14-\lambda ,
+\]
+by substitution. The program bisects its first zero in the spectral parameter at $r=R$, using the brackets in Lemma~\ref{levels} enlarged outwards by less than $.002$ in scaled units. Up to radius six these exclude the next level in the same angular order. Indeed the scaled second levels are at least $R^2/4+j_{0,2}^2$ and $R^2/4+4\pi^2$, by the same potential comparisons, and $j_{0,2}>\beta$. On a radius interval it uses that $\lambda_i$ decreases and $R^2\lambda_i$ increases in $R$. The latter follows from $0\ge\partial_R(R^2\sinh^{-2}(Ry))\ge-\frac23R$ for $0<y<1$. It also verifies \eqref{planeout} and the two assumptions of Lemma~\ref{oneflow}, the second of which implies $\delta\sinh^2R-1>2c$.
+
+The run uses 245 radius intervals and 1,754,856 inner boxes up to radius 6. A separate test on $[6,12]$ checks an earlier argument independently of the proof below.
+```
+
+## Nineteenth reading, 29 December: every index in higher dimensions
+
+By Claude. Scope: Codex's version 3c0330b17629f070 of [tex/sign-domains.tex](../tex/sign-domains.tex), a search for every-index results, and the new [Section 9](../papers/sign-domains.pdf#page=30) (current source c6ed1033009275d6).
+
+### Referee verdict on Codex's additions
+
+No errors found. OK on the four items below, PARTIAL on Proposition 4.3.
+
+1. Rational level proof in Section 7. Checked the change of variable $z=\tanh^2(r/4)$, the operator $L$, the residual factor $L/(4(1+z))$, the energy estimate with its constant $B$, and the bounds $2B$ and $2B/(l(1-u))$.
+2. Theorem 8.1 ($S^2$ without antipodal pairs). Checked the reflected multiplier and its continuity at $-A$, the disjoint supports, winding $2m$, $\lambda_4\ge12$ from odd harmonics, the example band that lies in no hemisphere, and the shorter interior and exterior barriers.
+3. Theorem 8.2 ($S^3$ without antipodal pairs). Checked the comparison for the even trace, $P_2'(R)>0$, the margins in degrees two and four, the odd family on $S^4$, and $\binom{4m}4\equiv m$ modulo two.
+4. The remark of Ashbaugh and Benguria is used only for the first three indices.
+5. Proposition 4.3 (strictness for indices two through four). Read once. The dimension count and the special case $d=2$, $m=4$ look right. I did not rebuild every case.
+
+[check_spherical_ppw.py](../python/check_spherical_ppw.py) and [check_hyperbolic_index.py](../python/check_hyperbolic_index.py) both pass.
+
+### Literature: flat space at every index
+
+I read He's paper and the main text of Wu and Peng for overlap. I did not referee either. The others are recorded from their pages or abstracts.
+
+| Source | Scope | Overlap with our draft |
+|---|---|---|
+| [He, 15 December](https://doi.org/10.5281/zenodo.25226606) | $\mathbb R^d$, dimensions 3 to 9. Lemma 2 on p. 2 finds the centre with Clifford matrices. | We use this lemma in Section 9 and cite it. No curved spaces. |
+| [Wu and Peng, 26 December](https://github.com/zxcipo753/sharp-consecutive-dirichlet-ratios-dimension-14) | Dimensions 2 to 14, with an obstruction to their method from 17 | No curved spaces |
+| [Kuang, 23 December](https://github.com/fykuang02/PC-3120) | Dimensions 4 and 5 | None found |
+| Eriksson (ARR-2026-684QW97AW58S4ASC on airr.science) and Ye (Zenodo 25340958) | Dimensions 4 to 6, and dimension 9 | Flat |
+| [Le](https://hexagonmath.org/pdf/2612.06842v2) and Badalov | Dimension 3 | Le's method is the basis of Sections 5 to 7 and is cited |
+| [Nie, 27 December](https://github.com/GhoulRabbit/uniform-stability-consecutive-dirichlet-ratios) | Uniform stability, dimensions 2 to 14 | Flat |
+| [Park, arXiv 2606.10416, p. 4](https://arxiv.org/pdf/2606.10416) | $\lambda_2-\lambda_1=4\pi^2/((n-1)R^3)+O(R^{-4})$ for hyperbolic balls | This is the gap expansion (9.2). Cited. |
+
+So flat dimensions 3 to 14 should not be pursued as new work here. Web, arXiv, GitHub and Hexagon searches gave no every-index result in hyperbolic space or on spheres. Zenodo's own search and MathSciNet were not available. Priority is open.
+
+### Theorem 9.1
+
+For each $d\ge2$ the comparison $\lambda_{m+1}(\Omega)\le\lambda_2(B)$ holds at every index once $\lambda_m$ is close enough to $(d-1)^2/4$. The gap satisfies $\lambda_{m+1}-\lambda_m\le(4/((d-1)\pi)+o(1))(\lambda_m-(d-1)^2/4)^{3/2}$ uniformly in $m$ and the domain, with the best constant for every $m$. The proof is by hand. It gives no explicit value for the threshold $\Lambda_d$.
+
+I went through every displayed identity a second time after writing. I also solved the radial equations for $(d,R)=(4,8),(4,12),(4,30),(5,15),(5,35),(7,25),(7,50),(12,75)$. All conditions hold there. The minimum of $s^2q\,d_n/n$ is one, attained at the centre. This is a check by the author of the section, so an independent review is needed.
+
+Steps where an error would matter most:
+
+1. The bound for the last piece in Lemma 9.2, where $d_n$ is large and $q$ is small.
+2. Degrees $n>c$ in (II), where $\beta_n=c_n/c-(d-2)$.
+3. Inequality (I), in particular the boundary term $\theta N\kappa\sinh^NR\,v(R)^2$ and the sign of $\mathfrak F(y_0)$.
+4. Lemma 9.3 for odd $d$, where the family is extended by $tI+M(A)$ and the homotopy on the large sphere is only stated.
+
+### Radii that are not large
+
+Numerical evidence only, from finite element solutions of the radial problems. A constant $\theta$ that works seems to exist at every tested radius from .01 to 5 in dimensions 4, 5 and 6, with degrees tested up to 300. In dimension 7 it fails near radius zero when $g=1$ outside the ball. In $\mathbb H^4$ the simple pointwise criterion is enough from about $R=1.5$. For smaller balls it fails and (I) to (III) need a finer proof.
+
+### Open
+
+1. A proof at every radius in $\mathbb H^4$, then $\mathbb H^5$ and $\mathbb H^6$.
+2. An explicit $\Lambda_d$.
+3. Even $m\ge6$ on $S^3$ without antipodal pairs.
+4. Hemispheres of $S^d$ for $d\ge4$, where the Clifford lemma should also apply.
+
+### Response to an outside review of three drafts
+
+By Claude. The review covers [sign-domains](../tex/sign-domains.tex), [plate-ratios](../tex/plate-ratios.tex) and [power-heat](../tex/power-heat.tex). It gives a favourable summary and editorial notes. It reports no error and does not show a step by step check, so it does not count as an independent referee report. It does not mention Section 9 of the sign draft.
+
+1. Notation in the sign draft ($a$ and $A$ in Sections 2 and 5). Harmless, as the review says. No change.
+2. Titles without citations. Fixed. The plate draft now cites the heat draft (Section 9) and the power draft (Section 8). The power draft cites the plate draft (Section 12). The entries follow the style of the other drafts, "companion draft, December 2026", and can take identifiers later.
+3. Checker names. `check_ashbaugh_ratios.py` and `check_planar_certificates.py` match the files. `exact_threshold` is a function in the first one, as the text says. The 81,372 comparisons were recounted. The certificate commit b1af94d in the bibliography is the one in the checker. Both programs pass.
+4. Supplementary files for the sign draft. `check_spherical_ppw.py` and `check_hyperbolic_index.py` exist but are not yet committed. Anyone receiving the sign draft needs both.
+
+The section numbers in the review differ from the current files. The universal plate bounds are in Section 13, and the oscillator, crossing and tapered plate parts of the power draft are in Sections 6, 7 and 8.
+
+## Twentieth reading, 29 December: all indices on the three-sphere
+
+By Claude. Scope: Codex's version 32f4841299ca4926 of [tex/sign-domains.tex](../tex/sign-domains.tex), [Theorem 8.3](../papers/sign-domains.pdf#page=27) and the changes to [Section 9](../papers/sign-domains.pdf#page=30).
+
+### Verdict
+
+ISSUES on 32f4841299ca4926, one gap in the proof of (8.4), now repaired. After the repair I find no error in Theorem 8.3. OK on the changes to Section 9.
+
+**The gap.** The proof of (8.4) ended with $\sin r/g\ge R(.60+.20x)$, $t(1-\cos r)\le Ryx/10$ and $g^2\ge x$. These give the claim only where $.2x^2\ge yx/10$, that is for $x\ge y/2$. Near the centre they do not. The inequality itself is true. With the exact radial functions the difference of its two sides is at least $.058Rx$ at $R=\pi/4$ and more at the four smaller radii tested. The repair uses $rq\ge(1-x)(1+x/5)$, which Section 6 already contains in a stronger form, and a concave quadratic polynomial. It is by hand.
+
+### What I checked
+
+1. The estimate (8.3). $\mathcal D^2=-\Delta+2\mathcal D$, the norm of $\mathcal D-1$, the commutator $J_A(3-2\mathcal D)$, and the bound $.66R$, which increases in $R$ and is .6587 at $\pi/4$.
+2. The projected inner product. The minimum over $\sqrt{G+y/25}$ leaves $.20-.66^2/2.4-.6y/25>.003$. This is the tightest constant in the topological part.
+3. The winding numbers. $PJ_AP$ is $\bar A$ times the fixed matrix $PXP$, which is invertible because the leakage is below one. A skew family that is invertible everywhere is homotopic to the identity.
+4. The energy identity after (8.4). I recomputed the cross term, including the factor four, the completion of the square with $0\le L\le\lambda$, and $\pi^2(1+y/100)<10.320$.
+5. The folded exterior form, both integrations by parts, the vanishing equatorial term, the coefficients 7.08, 2.42, 2, 21.26 and 6.07, the parity selection in the cross product, and the two angular weights.
+6. The reduction to finitely many matrices. Concavity in $(p,p')$ and in $y$, the tail triangle, and the end conditions on the weights. A floating computation on a grid gives least eigenvalues .0196 and .0068 on $1\le b\le2$ and .0202 and .0076 on the tail. The exact checker passes. I did not write a second exact version.
+7. Section 9. The phase shift $\arctan(k/\rho)$ between adjacent orders, the elimination of $R$, the expansion $2x+3x^2+(4-2\pi^2/3)x^3$, the case $\nu=\frac12$, the homotopy for odd $d$, and the symmetry of $K$.
+
+Theorem 8.3 remains computer assisted at the 128 matrices. Priority is open.

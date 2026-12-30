@@ -14,7 +14,7 @@
 \date{Draft of 29 December 2026, prepared for Lotfi Hermi}
 \begin{document}
 \begin{abstract}
-We study the ratio of the second eigenvalue to the first under smooth perturbations of a ball. For both buckling and vibration we obtain a quadratic lower bound for the relative deficit in every dimension. We characterize the sharp local coefficients by the infimum of explicit mode coefficients and evaluate both in the plane. The same sharp coefficients hold for all perturbations of small Lipschitz norm, and so for all convex domains close to the ball, in every dimension. At the other extreme we show that both ratios tend to one on long convex domains. Hence each has a maximizer among convex domains, and in the plane the disk beats every convex domain whose diameter is at least $8.5$ times its width. For arbitrary bounded domains we give a strict improvement of Tanaka's buckling bound for the supremum in each fixed dimension and improve the vibration bounds there in every dimension. In the plane an independent computer-assisted verification of Tanaka's additional certificates gives the improved bounds $1.9816$ and $5.00176$, respectively. For buckling we also show by hand that $\lambda_2+\dots+\lambda_{d+1}\le(d+4-\frac{16(\sqrt2-1)d}{d^2+3d-2})\lambda_1$ in every dimension $d\ge2$, where Ashbaugh had $d+4$. For vibration the corresponding constant $d+24$ becomes $d+435/46$. By a finite rational calculation, the buckling coefficient equals its planar value $2$ through dimension $16$ and is smaller from dimension $17$ on. The vibration coefficient first falls below $3/5$ in dimension $1105$. Both sharp coefficients decay as $d^{-4/9}$. We obtain the first two terms and show that the minimizing harmonic degree grows as $d^{5/9}$. A second-order transformation of the vibration equation lets us compare the two problems by the same variational argument. The proof separates the linear splitting of the second level from the second variation of its mean.
+We study the ratio of the second eigenvalue to the first under smooth perturbations of a ball. For both buckling and vibration we obtain a quadratic lower bound for the relative deficit in every dimension. We characterize the sharp local coefficients by the infimum of explicit mode coefficients and evaluate both in the plane. The same sharp coefficients hold for all perturbations of small Lipschitz norm, and so for all convex domains close to the ball, in every dimension. At the other extreme we show that both ratios tend to one on long convex domains. Hence each has a maximizer among convex domains. Any such maximizer with real analytic boundary must have a multiple second eigenvalue. In the plane the disk beats every convex domain whose diameter is at least $8.5$ times its width. For arbitrary bounded domains we give a strict improvement of Tanaka's buckling bound for the supremum in each fixed dimension and improve the vibration bounds there in every dimension. In the plane an independent computer-assisted verification of Tanaka's additional certificates gives the improved bounds $1.9816$ and $5.00176$, respectively. For buckling we also show by hand that $\lambda_2+\dots+\lambda_{d+1}\le(d+4-\frac{16(\sqrt2-1)d}{d^2+3d-2})\lambda_1$ in every dimension $d\ge2$, where Ashbaugh had $d+4$. For vibration the corresponding constant $d+24$ becomes $d+120/13$. By a finite rational calculation, the buckling coefficient equals its planar value $2$ through dimension $16$ and is smaller from dimension $17$ on. The vibration coefficient first falls below $3/5$ in dimension $1105$. Both sharp coefficients decay as $d^{-4/9}$. We obtain the first two terms and show that the minimizing harmonic degree grows as $d^{5/9}$. A second-order transformation of the vibration equation lets us compare the two problems by the same variational argument. The proof separates the linear splitting of the second level from the second variation of its mean.
 \end{abstract}
 \maketitle
 \section{Local bounds}
@@ -64,7 +64,7 @@ Then
 \end{equation}
 Thus $F_p(\Omega)\to1$ as the ratio of diameter to width tends to infinity, and $F_p$ attains its maximum among bounded convex domains in $\mathbf R^d$. In the plane $F_p(\Omega)<F_p(B)$ for both problems whenever the diameter is at least $8.5$ times the width.
 \end{theorem}
-Together with Theorem~\ref{convex} this leaves a compact family of convex shapes in each dimension, up to similarity. The distance $\delta$ in Theorem~\ref{convex} is not explicit, since its proof uses compactness. The proof of Theorem~\ref{far} is in Section~\ref{long} and uses no computation beyond elementary arithmetic.
+Together with Theorem~\ref{convex} this leaves a compact family of convex shapes in each dimension, up to similarity. Theorem~\ref{multiple} further shows that an analytic convex maximizer must have a multiple second level. The distance $\delta$ in Theorem~\ref{convex} is not explicit, since its proof uses compactness. The proof of Theorem~\ref{far} is in Section~\ref{long} and uses no computation beyond elementary arithmetic.
 
 The classical estimates of Hile and Yeh \cite{HY} give the bounds reported in \cite[(3.63)--(3.64), (3.69)]{A}. Tanaka \cite[Theorems 1 and 2]{Ta} improves both using Gram matrices. We give a Fourier proof of Tanaka's buckling bound with a strict gap even for the supremum in each fixed dimension, and improve the vibration estimate for every parameter allowed by the cubic test there. The key step for vibration is a sharp uncertainty inequality governed by a quartic oscillator.
 \begin{theorem}\label{universal}
@@ -79,7 +79,7 @@ The supremum is over all nonempty bounded open sets in the given dimension. In t
 \]
 More precisely $F_4(\Omega)\le768/143<5.371$ in the plane and $F_4(\Omega)\le16847/4347<3.876$ in dimension three.
 \end{theorem}
-The proof in Section~\ref{univ} is by hand. The separate planar bounds $1.982$ and $5.002$ of \cite{TaP} use additional quadratic trials and are stronger in dimension two. Section~\ref{planar} checks and improves those bounds by exact rational computation. The coordinate functions also control sums of buckling eigenvalues. Theorem~\ref{sumbound} improves Ashbaugh's bound $\lambda_2+\dots+\lambda_{d+1}\le(d+4)\lambda_1$ \cite[(3.65)]{A} in every dimension. The constants $6$ and $7$ in dimensions two and three become $4.29$ and $5.68$. Theorem~\ref{vibsum} improves the bounds \cite[(3.66)--(3.67)]{A} for vibration. In particular $\lambda_2+\dots+\lambda_{d+1}\le(d+435/46)\lambda_1$ in every dimension, where the earlier constant is $d+24$.
+The proof in Section~\ref{univ} is by hand. The separate planar bounds $1.982$ and $5.002$ of \cite{TaP} use additional quadratic trials and are stronger in dimension two. Section~\ref{planar} checks and improves those bounds by exact rational computation. The coordinate functions also control sums of buckling eigenvalues. Theorem~\ref{sumbound} improves Ashbaugh's bound $\lambda_2+\dots+\lambda_{d+1}\le(d+4)\lambda_1$ \cite[(3.65)]{A} in every dimension. The constants $6$ and $7$ in dimensions two and three become $4.29$ and $5.68$. Theorem~\ref{vibsum} improves the bounds \cite[(3.66)--(3.67)]{A} for vibration. In particular $\lambda_2+\dots+\lambda_{d+1}<(d+120/13)\lambda_1$ in every dimension, where the earlier constant is $d+24$.
 
 The next result gives a stronger lower bound in a finite range. Dimensions two through ten follow by hand. The proof of Theorem~\ref{main} is independent of the numerical checks.
 \begin{theorem}[Computer assisted]\label{comp}
@@ -744,7 +744,7 @@ The right side increases for $b\ge b_*$. Indeed, differentiating and using $bH'\
 \]
 This follows from $H>18$, $b\ge17$ and $2s+1\le9$ by bounding $(H+3/2)/(H-1/2)\le39/35$. Since $H(b_*)<18.4,19.7$ respectively, the lower bounds for $4(p_1-p_0-2s/(s+3))$ are $415424/463073$ and $1797/2968$, both above $3/5$. This proves the claim by \eqref{smallexplicit}.
 
-\emph{Large degrees.} For $m=d/2=\nu+1\ge11/2$ and every integer $n\ge16+d/8$ we show that $4G_n>601/1000$. As at the end of Section~\ref{vib} put $a=2m-1$, $h=n(2\nu+n)$, $R=\sqrt{m^2+k_1^2}$, $R_h=\sqrt{R^2+h}$. Retain the forcing $br^2$ in both integrations of \eqref{DL} and integrate the order derivative before replacing its denominator by a constant. We have
+\emph{Large degrees.} For $m=d/2=\nu+1\ge11/2$ and every integer $n\ge10+3d/25$ we show that $4G_n>601/1000$. As at the end of Section~\ref{vib} put $a=2m-1$, $h=n(2\nu+n)$, $R=\sqrt{m^2+k_1^2}$, $R_h=\sqrt{R^2+h}$. Retain the forcing $br^2$ in both integrations of \eqref{DL} and integrate the order derivative before replacing its denominator by a constant. We have
 \[
  S_h-S\ge 2(R_h-R),\qquad
  D_h(r)\ge\frac a{2R_h}+\frac{br^2}{2R_h+2}.
@@ -759,33 +759,37 @@ Two variational estimates suffice to evaluate \eqref{tailv}. First subtract the 
  k_1^4-k_0^4\ge a(2m^2-2m-1),\qquad
  b\ge\frac{a(2m^2-2m-1)}{2k_1^2}.
 \]
-Second, $k_1<j_{m+1,1}$ by Lemma~\ref{levels}. In the Dirichlet radial quotient at order $m+1$ change variable to $t=-\log r$ and use $t\exp(-\alpha(m+1)t)$. Integration gives
+Second, $k_1<j_{m+1,1}$ by Lemma~\ref{levels}. In the Dirichlet radial quotient at order $m+1$ change variable to $t=-\log r$ and use $t^{3/2}\exp(-\alpha(m+1)t)$. Its squared derivative integrates to $\alpha^2(m+1)^2/2$ times its squared norm, and the denominator has weight $\exp(-2t)$. Thus
 \[
  \frac{k_1^2}{m^2}
- \le(1+1/m)^2(1+\alpha^2)\left(1+\frac1{\alpha(m+1)}\right)^3 .
+ \le(1+1/m)^2(1+\alpha^2/2)\left(1+\frac1{\alpha(m+1)}\right)^4 .
 \]
 All table entries are exact. For $u\le m\le v$ the right side above decreases in $m$, so adding one to its right side at $u$ and comparing with $r_*^2$ gives $R/m<r_*$.
 \[
 \begin{array}{c|rrrrrr}
- u&5.5&11&28&78&227&512\\
- v&11&28&78&227&512&\infty\\
- \alpha&.5&.5&.3&.25&.2&.15\\
- r_*&2.22&1.84&1.62&1.51&1.46&1.44
+ u&5.5&7.5&11.5&19&33&58\\
+ v&7.5&11.5&19&33&58&101\\
+ \alpha&.9&.82&.7&.6&.5&.4\\
+ r_*&2.166&1.984&1.808&1.674&1.582&1.523\\ \hline
+ u&101&170&310&608&2300\\
+ v&170&310&608&2300&\infty\\
+ \alpha&.34&.3&.24&.19&.12\\
+ r_*&1.487&1.464&1.447&1.435&1.423
 \end{array}
 \]
 Since $R_h\ge R\ge m$, the last parenthesis in \eqref{tailv} divided by $m$ is at least
 \[
  C=(2-1/u)\left(1+\frac{1-1/u-1/(2u^2)}{(r_*^2-1)(1+1/u)^2}\right).
 \]
-Moreover $h/m^2\ge H=(1/4+16/v)(9/4+14/v)$, with $1/\infty=0$. The difference of reciprocal radii in \eqref{tailv} decreases with $R$ and increases with $h$. Thus
+Moreover $h/m^2\ge H=(.24+10/v)(2.24+8/v)$, with $1/\infty=0$. The difference of reciprocal radii in \eqref{tailv} decreases with $R$ and increases with $h$. Thus
 \[
  4G_n\ge2C\left(1/r_*-(r_*^2+H)^{-1/2}\right)>601/1000 .
 \]
-For direct verification, $e=1/r_*-601/(2000C)$ is positive and $e^2(r_*^2+H)>1.001$ in each column by rational multiplication.
+For direct verification, $e=1/r_*-601/(2000C)$ is positive and $e^2(r_*^2+H)>1.0001$ in each column by rational multiplication.
 
-\emph{Remaining degrees.} The supplementary file \texttt{check\_ashbaugh\_ratios.py} certifies the $90{,}938$ comparisons
+\emph{Remaining degrees.} The supplementary file \texttt{check\_ashbaugh\_ratios.py} certifies the $81{,}372$ comparisons
 \begin{equation}\label{checks}
- 4G_n>3/5\qquad (11\le d\le1104,\quad 3\le n<16+d/8).
+ 4G_n>3/5\qquad (11\le d\le1104,\quad 3\le n<10+3d/25).
 \end{equation}
 In dimensions $1104$ and $1105$ it also verifies $G_n>G_{46}$ for all $n\ne46$ in the indicated degree range and encloses $4G_{46}$ in
 \[
@@ -1213,7 +1217,7 @@ where $\mathcal F$ denotes the limit in \eqref{virial}. The count \eqref{aircoun
 \end{proof}
 
 \subsection{Brownian excursion area}
-Let $\mathcal A$ be the area under a standard Brownian excursion of duration one. The same transform, with $s=2\sqrt{\tau}$ and Airy eigenvalues divided by $2^{2/3}$, appears in the companion draft \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, Section~9. The Darling--Louchard identity \cite[(80)]{Janson} reads in the present units
+Let $\mathcal A$ be the area under a standard Brownian excursion of duration one. The same transform, with $s=2\sqrt{\tau}$ and Airy eigenvalues divided by $2^{2/3}$, appears in the companion draft \cite[Section~9]{Heat}. The Darling--Louchard identity \cite[(80)]{Janson} reads in the present units
 \[
  L(s)=\mathbb E\exp(-s\mathcal A)
  =\sqrt{2\pi}\,s\exp(-\alpha s^{2/3}/2)\,Z(s^{2/3}).
@@ -1270,7 +1274,7 @@ More generally take $k\ge2$ equally spaced centers along $[P,Q]$, including the 
 \[
  1\le\lambda_k/\lambda_1\le1+O(z^{2/3})
 \]
-with an absolute constant, even for growing $k$. The same compactness argument gives a convex maximizer for each fixed $k$. The exponent $2/3$ is sharp for vibration, even on right triangles, by the tapered plate limit in \emph{Sharp Riesz orders and heat trace shifts for power potentials on the half-line}. For related existence results with a perimeter constraint, Carriero, Cito and Leaci \cite[Theorem 1.2]{CCL} minimize a single buckling eigenvalue over convex domains.
+with an absolute constant, even for growing $k$. The same compactness argument gives a convex maximizer for each fixed $k$. The exponent $2/3$ is sharp for vibration, even on right triangles, by the tapered plate limit in \cite[Section~8]{Pow}. For related existence results with a perimeter constraint, Carriero, Cito and Leaci \cite[Theorem 1.2]{CCL} minimize a single buckling eigenvalue over convex domains.
 
 \subsection{The plane}
 For the explicit aspect ratio we need a better bound than \eqref{slab}. For vibration, a Fourier transform along the strip gives $\lambda_1(\Omega)\ge b^4/w^4$, where $b$ is the first positive root of $\cos b\cosh b=1$. Indeed for $g\in H^2_0$ on the cross section
@@ -1327,6 +1331,71 @@ The pairs are now $(12,504)$ and $(44,3960)$, with the first pair for $g$. For t
  \frac{504/h^4+1056/(h^2L^2)+3960/L^4}{500.5+2\pi^4/D^2}<4.32 .
 \]
 Indeed the numerator minus $4.32$ times the denominator is convex in $D^{-2}$. It is negative at zero and at $D=17/2$, where the numerator is below $2171$ and the scaled denominator above $2173$. On the disk $F_2(B)=(j_{2,1}/j_{1,1})^2=1.796\ldots$ and $F_4(B)=(k_1/k_0)^4=4.331\ldots$. This proves Theorem~\ref{far}.
+
+\subsection{Multiplicity at a convex maximizer}\label{mult}
+\begin{theorem}\label{multiple}
+For either plate problem in every dimension $d\ge2$, a convex maximizer with real analytic boundary satisfies
+\[
+ \lambda_1<\lambda_2=\lambda_3 .
+\]
+More precisely, the square of the normalized boundary Laplacian of the first mode is a convex combination of those of second modes, and no single second mode suffices.
+\end{theorem}
+
+\begin{proof}
+Write $A$ for the bilinear form of the numerator, $B$ for that of the denominator, and $G(f,g)=\int\nabla f\cdot\nabla g$. Normalize eigenfunctions by $B(u,u)=1$ and their boundary Laplacians by $\Delta u/\sqrt{\lambda}$. Put $r=\lambda_2/\lambda_1$. Comparison with the ball gives $r>1$, so the first eigenfunction $u$ is unique up to sign.
+
+First we explain the stationarity condition. On the open portion of positive principal curvatures all smooth normal speeds $f$ of compact support are allowed, with both signs. Indeed a sufficiently small deformation there preserves nonnegative curvature and hence convexity. This portion is nonempty by contact with an enclosing ball. The derivative of the logarithm of a simple level is $-\int_{\partial\Omega} f(\Delta u)^2/\lambda$. For a cluster the lowest right derivative is the minimum of this expression over unit vectors in the eigenspace. To see the latter statement use the analytic finite-dimensional reduction of Section~\ref{var} along the deformation. Each initial branch vector $v$ has physical derivative $v'$ with zero trace and normal derivative $-f\Delta v$. Testing the differentiated equation with any vector $w$ in the same eigenspace and integrating by parts gives
+\[
+ \lambda' B(v,w)=-\int_{\partial\Omega} f\,\Delta v\,\Delta w .
+\]
+Thus the branch vectors diagonalize this form.
+
+Consequently $(\Delta u)^2/\lambda_1$ belongs on this portion to the convex hull of $(\Delta v)^2/\lambda_2$ for unit second modes $v$. Otherwise strict separation gives a speed increasing the ratio. Indeed the span of the traces in question is finite dimensional, the hull is compact and integration against smooth speeds realizes its full dual, since such tests separate functions. All the traces are analytic by analytic boundary regularity \cite[\S6.7]{Mo} (the principal clamped conditions kill both decaying modes $(a+bt)\exp(-|\xi|t)$ in the normal variable). Connectedness of the boundary extends the same identity to the entire boundary.
+
+Suppose now that one vector $v$ suffices. Analyticity and connectedness give $\Delta v=\sqrt r\,\Delta u$ on the boundary after a choice of sign. Set
+\[
+ z=u-v/\sqrt r,\qquad w_i=\partial_i z,\qquad Q=A-\lambda_2 B .
+\]
+The clamped conditions leave only the normal-normal entry of the Hessian on the boundary. Thus $D^2z=0$ there, so every $w_i$ is itself clamped. Differentiating the interior equations gives for every clamped test $\phi$
+\begin{equation}\label{diffmode}
+ Q(w_i,\phi)=-(\lambda_2-\lambda_1)B(\partial_i u,\phi).
+\end{equation}
+Here $B(\partial_i u,u)=0$ by integration by parts. Taking $\phi=u$ shows $B(w_i,u)=0$, hence $Q$ is nonnegative on their span.
+
+For buckling this is impossible. Taking $\phi=w_i$ and summing gives
+\[
+ 0\le\sum_i Q(w_i,w_i)=-(\lambda_2-\lambda_1)A(u,z)
+ =-(\lambda_2-\lambda_1)\lambda_1 ,
+\]
+using the equality of the integrated Hessian and Laplacian products on clamped functions.
+
+For vibration put $g=G(u,u)$, $t=G(u,v)/(\sqrt r\,g)$ and $\delta=\lambda_2-\lambda_1$. Translate so $\int x_i u^2=0$ for every $i$. By \eqref{diffmode},
+\[
+ \sum_i Q(w_i,w_i)=\delta g(t-1),\qquad
+ \sum_i Q(w_i,x_i u)=\delta d/2 .
+\]
+Also $\sum_i Q(x_i u,x_i u)=(2d+4)g-\delta\int|x|^2u^2$ by the calculation in Lemma~\ref{coord}. Cauchy's inequality for $Q$ on the $L^2$ complement of $u$ gives $t>1$ and
+\[
+ \delta d^2/4\le (2d+4)g^2(t-1).
+\]
+For $h=u+tv/\sqrt r$, Cauchy's inequality for $G$ gives $G(h,h)\ge G(u,h)^2/g=g(1+t^2)^2$. On the other hand,
+\[
+ G(h,h)^2\le A(h,h)\int h^2=\lambda_1(1+t^2)(1+t^2/r).
+\]
+Thus $g^2\le\lambda_1/(1+t^2)^2$. Since $(1+t^2)^2\ge4t^2\ge16(t-1)$,
+\begin{equation}\label{statgap}
+ r-1\le(d+2)/(2d^2).
+\end{equation}
+
+The ball exceeds this bound. For $d\le10$, \eqref{scaledroot} gives $k_1^4/k_0^4>1+6/d$. For $m=d/2\ge11/2$ the two clamped quotient estimates in Sections~\ref{vib} and~\ref{cert} give
+\[
+ k_0^4\le\tfrac83 m(m+1)(m+3)(m+4)<9m^4,\qquad
+ k_1^4-k_0^4\ge(2m-1)(2m^2-2m-1)>\tfrac{27}{10}m^3 .
+\]
+Divide by the corresponding powers of $m$ and check $m=11/2$. Hence $k_1^4/k_0^4-1>3/(10m)>(m+1)/(4m^2)$, contradicting \eqref{statgap}.
+\end{proof}
+
+The contradiction for proportional traces uses no analyticity. For buckling it excludes even a local maximum with simple second level on a smooth positively curved domain if the first boundary Laplacian is nowhere zero. Indeed the squared identity then has a constant choice of sign. The argument gives no regularity of a maximizing convex body.
 
 \section{Universal bounds}\label{univ}
 Here $\Omega$ is any bounded domain and $u\in H^2_0(\Omega)$ is a real first eigenfunction. Write
@@ -1694,55 +1763,60 @@ Proofs are due to Cheng, Ichikawa and Mametsuka, see \cite[(1.2)--(1.3)]{CHW}. W
 \begin{theorem}\label{vibsum}
 For every nonempty bounded open set in $\mathbf R^d$, $d\ge2$,
 \[
- \sum_{i=1}^d\lambda_{i+1}\le(d+435/46)\lambda_1
+ \sum_{i=1}^d\lambda_{i+1}<(d+120/13)\lambda_1
 \]
 and
 \begin{equation}\label{freqsum}
  \sum_{i=1}^d\sqrt{\lambda_{i+1}}\le\Big(d+4-\frac{16(\sqrt2-1)}{d+28}\Big)\sqrt{\lambda_1} .
 \end{equation}
 \end{theorem}
-For the ball $\sum_{i=1}^d(\lambda_{i+1}-\lambda_1)/\lambda_1\to8$ as $d\to\infty$, so $435/46$ cannot be replaced by a number below $8$ for all $d$. For the square roots the corresponding limit is $4$.
+For the ball $\sum_{i=1}^d(\lambda_{i+1}-\lambda_1)/\lambda_1\to8$ as $d\to\infty$, so $120/13$ cannot be replaced by a number below $8$ for all $d$. For the square roots the corresponding limit is $4$.
 \begin{proof}
 Translate as in Lemma~\ref{coord} and diagonalize the matrix $\int x_ix_ju^2$, with diagonal entries $J_i>0$. Normalize $N=G=1$ and write $\lambda_1=A=y\ge1$. With $\varphi$ and $r$ as in Lemma~\ref{square} write $\langle h\rangle=\int h|\varphi|^2$ and $t_i=\langle\xi_i^2\rangle$. Testing the equation of $u$ with $x_i^2u$ gives $\int(\Delta(x_iu))^2-\lambda_1J_i=4t_i+2$. Since the $x_iu$ are orthogonal to $u$ and to each other, the trace form of the min--max principle gives
 \begin{equation}\label{vibtrace}
  yS\le\sum_{i=1}^d\frac{4t_i+2}{J_i},\qquad S=\sum_{i=1}^d\frac{\lambda_{i+1}-\lambda_1}{\lambda_1} .
 \end{equation}
 
-\emph{The eigenvalues.} Put $X=r^2/y$, so $\langle X\rangle=\langle X^2\rangle=1/y$. Pair $\partial_i\varphi$ with $\xi_i v(X)\varphi$ for a positive Lipschitz function $v$ constant near infinity. Since $\int|\partial_i\varphi|^2=J_i$, integration by parts with cutoffs and Cauchy's inequality give
+\emph{The eigenvalues.} Put $b_i=(4J_i)^{-1}$ and $\beta=\sum b_i$. The natural frequency scale here is set by the spatial moments. Write
 \[
- J_i^{-1}\le4W_i/V_i^2,\quad W_i=\langle\xi_i^2v(X)^2\rangle,\quad
- V_i=\langle v(X)+2\xi_i^2v'(X)/y\rangle
+ X=r^2/\beta,\qquad T=\sum_i b_i\xi_i^2/\beta^2,\qquad 0\le T\le X.
 \]
-when $V_i>0$. To bound the last integrand from below it suffices to treat the extreme directions $\xi_i^2/r^2=0,1$. We choose $v$ to attain the first lower bound at small radii and the second at intermediate radii. Set
+The right side of \eqref{vibtrace} is $8\beta^2\langle X+2T\rangle$, while $y=\beta^2\langle X^2\rangle$. We estimate the weighted sum directly by completing one square in each direction with a common radial factor $V$. Indeed $\int|\partial_i\varphi|^2=J_i$ and integration by parts give
 \[
- a=\frac{23}{30},\qquad L(x)=1+ax+\tfrac12x(1-x),\qquad
- B(x)=1+\tfrac{14}{15}x-\tfrac1{10}x^2+\frac1{15\sqrt{2x}},
+ \frac2\beta\sum_i\int\Big|2b_i\partial_i\varphi+
+ \tfrac12\xi_i V(X)\varphi\Big|^2
+ =\big\langle 2+XV(X)^2/2-2V(X)-4TV'(X)\big\rangle .
 \]
-and take $v=L$ on $[0,1/2]$ and $v=\max(1,B)$ thereafter. We claim that almost everywhere
+The $V$ below has both $V$ and $xV'$ bounded, so cutoffs justify this identity. It suffices to find $V$ such that, with $k=13/15$,
 \begin{equation}\label{radialv}
- v\ge L,\qquad v+2xv'\ge L+2ax,\qquad v^2\le 1+\tfrac{21}8 x .
+ x^2-k(x+2t)+2V(x)+4tV'(x)-2-xV(x)^2/2>0\qquad(0\le t\le x).
 \end{equation}
+Taking expectations then gives $S<8/k=120/13$.
 
-Indeed $L'=a+1/2-x$ and $B+2xB'=L+2ax$. The two functions have the same value and derivative at $1/2$. On $x\ge1/2$ the derivative of $\sqrt{x}(B-L)$ is $\sqrt{x}(x-1/2)\ge0$. The function $B$ first increases and then decreases there, since $B''=-1/5+(2x)^{-5/2}/5\le0$ and $B'(1/2)=a$. Once the constant takes over, $B\le1$ and $B'\le0$, which preserves both lower inequalities.
-
-For $x\le1/2$ put $z=x-1/4$. Then
+Only $t=0,x$ need checking. Use the exact numbers
 \[
- 57600(1+21x/8-L^2)/x=911-1036z+62160z^2-14400z^3>0
+ p=1.0795,\qquad q=.4804,\qquad h=.05752,\qquad
+ D=1+hx,\quad P=pD+qx,\quad V=P/D .
 \]
-for $x>0$ by $|z|\le1/4$. For the rest put $D=\sqrt{1+21x/8}-B$. We have $D(2)=D'(2)=0$ since both curves have value $5/2$ and slope $21/40$ there. Also $D'''>0$, as the square root has positive third derivative and $B'''<0$. Taylor's integral formula gives
+Multiplication by $D^2$ gives the two quartics
 \[
- \frac{D(x)}{(x-2)^2}=\int_0^1(1-t)D''(2+t(x-2))\,dt .
+ F_0=(x^2-kx-2)D^2+2PD-xP^2/2,\qquad F_1=F_0+4qx-2kxD^2 .
 \]
-The integral gives the continuous value at $2$. It is increasing for $x\ge1/2$ and is positive at $1/2$ by the first calculation. This proves \eqref{radialv}.
-
-Interpolate the lower bounds in \eqref{radialv} with weight $\xi_i^2/r^2$. The term $X-X^2$ integrates to zero. Thus
+Here is a short check by rational arithmetic. For $j=0,1$ take $a=.184,.398$ respectively and let $b$ be the cubic coefficient of $F_j$ divided by $2h$. Write
 \[
- V_i\ge1+a(1+2t_i)/y,\qquad V_i^2\ge4a(1+2t_i)/y,\qquad
- \sum_i W_i\le 1+21/8=29/8 .
+ F_j-(hx^2+bx+a)^2=Cx^2+Lx+E.
 \]
-Substitution in \eqref{vibtrace} gives $S\le(2/a)\sum_i W_i\le435/46$.
+Direct substitution gives
+\[
+\begin{array}{c|ccc}
+ j&E&\text{lower bound for }C&\text{lower bound for }4CE-L^2\\ \hline
+ 0&.125144&.25&.00016\\
+ 1&.000596&.000042&.000000026
+\end{array}
+\]
+so both quadratics are positive. This proves \eqref{radialv}.
 
-\emph{The frequencies.} Put $b_i=(4J_i)^{-1}$. More precisely, integration by parts gives
+\emph{The frequencies.} With the same $b_i$, integration by parts gives
 \[
  \int|\xi_i\varphi+2b_i\partial_i\varphi|^2=t_i-b_i .
 \]
@@ -1852,7 +1926,7 @@ The result is the constant $-c$. To check cancellation of the integral terms, sy
 \end{proof}
 
 \section*{Use of AI systems}
-OpenAI Codex developed the argument, drafted the text and wrote the interval checks. Anthropic Claude reviewed an earlier version and suggested the fixed-degree limit in Section~\ref{high} and supplied the original threshold proof and checks in Section~\ref{change}. Codex replaced the enumeration of degrees by one polynomial comparison across dimensions and the small-order table by a normalized series argument. Claude also observed the two leading scaling exponents numerically and supplied Theorems~\ref{convex} and \ref{far} with their proofs in Sections~\ref{rough} and \ref{long}. Claude supplied the Fourier proof for buckling and the quartic oscillator reduction in Section~\ref{univ}, and the initial version of the reduction to two variables in Theorem~\ref{sumbound}. Codex supplied the reduction to cubics and the constants in dimensions two and three. Claude supplied a first bound in all dimensions and Codex the sharper one stated here. In Theorem~\ref{vibsum} Claude obtained $d+39/4$ for the eigenvalues. Codex supplied the piecewise multiplier giving $d+435/46$ and the frequency bound. Claude checked both arguments. Codex checked these arguments and supplied Proposition~\ref{oscconst}, the improved rational tests, the comparison with Tanaka, Theorem~\ref{univgap} and the independent verification and improved estimates in Section~\ref{planar}. Codex reviewed the long-domain proof, computed the strip minimum and reduced the planar threshold from ten widths to $8.5$. Codex reviewed the Lipschitz argument and added details and the ellipse example. Codex supplied the asymptotic argument of Section~\ref{rate} and the Airy analysis in Section~\ref{quantum}. The proofs and software await independent verification.
+OpenAI Codex developed the argument, drafted the text and wrote the interval checks. Anthropic Claude reviewed an earlier version and suggested the fixed-degree limit in Section~\ref{high} and supplied the original threshold proof and checks in Section~\ref{change}. Codex replaced the enumeration of degrees by one polynomial comparison across dimensions and the small-order table by a normalized series argument. Claude also observed the two leading scaling exponents numerically and supplied Theorems~\ref{convex} and \ref{far} with their proofs in Sections~\ref{rough} and \ref{long}. Claude supplied the Fourier proof for buckling and the quartic oscillator reduction in Section~\ref{univ}, and the initial version of the reduction to two variables in Theorem~\ref{sumbound}. Codex supplied the reduction to cubics and the constants in dimensions two and three. Claude supplied a first bound in all dimensions and Codex the sharper one stated here. In Theorem~\ref{vibsum} Claude obtained $d+39/4$ for the eigenvalues. Codex supplied a piecewise multiplier giving $d+435/46$ and the frequency bound. Claude checked both arguments. Codex then obtained $d+120/13$ by the weighted squares above. Codex checked these arguments and supplied Proposition~\ref{oscconst}, the improved rational tests, the comparison with Tanaka, Theorem~\ref{univgap} and the independent verification and improved estimates in Section~\ref{planar}. Codex supplied Theorem~\ref{multiple} and reviewed the long-domain proof. Codex computed the strip minimum and reduced the planar threshold from ten widths to $8.5$. Codex reviewed the Lipschitz argument and added details and the ellipse example. Codex supplied the asymptotic argument of Section~\ref{rate} and the Airy analysis in Section~\ref{quantum}. The proofs and software await independent verification.
 
 \begin{thebibliography}{99}
 \bibitem{A} M.~S. Ashbaugh, \emph{Isoperimetric and universal inequalities for eigenvalues}, arXiv:math/0008087.
@@ -1863,12 +1937,15 @@ OpenAI Codex developed the argument, drafted the text and wrote the interval che
 \bibitem{DSZv} G. Dai, Y. Sun and Y. Zhang, \emph{Counterexamples to the vibrating clamped plate eigenvalue ratio conjecture}, arXiv:2611.17606, p.~33.
 \bibitem{DKV} B.~E.~J. Dahlberg, C.~E. Kenig and G.~C. Verchota, \emph{The Dirichlet problem for the biharmonic equation in a Lipschitz domain}, Ann. Inst. Fourier (Grenoble) \textbf{36} (1986), 109--135.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.21#vii}{\S10.21(vii)}, Large Order.
+\bibitem{Mo} C.~B. Morrey, Jr., \emph{Multiple Integrals in the Calculus of Variations}, Springer, 1966, \S6.7.
+\bibitem{Heat} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion draft, December 2026.
 \bibitem{HY} G.~N. Hile and R.~Z. Yeh, \emph{Inequalities for eigenvalues of the biharmonic operator}, Pacific J. Math. \textbf{112} (1984), 115--133.
 \bibitem{HSZZ} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the Payne--P\'olya--Weinberger conjecture for the sum of Dirichlet eigenvalue ratios}, arXiv:2612.39193.
 \bibitem{HZZ} L.-H. Huang, Y. Zhou and W. Zou, \emph{Sharp quantitative stability of the Ashbaugh--Benguria inequality}, arXiv:2610.31223.
 \bibitem{Janson} S. Janson, \href{https://doi.org/10.1214/07-PS104}{Brownian excursion area, Wright's constants in graph enumeration, and other Brownian areas}, Probab. Surv. \textbf{4} (2007), 80--145.
 \bibitem{JLWX} J. Jost, X. Li-Jost, Q. Wang and C. Xia, \emph{Universal bounds for eigenvalues of the polyharmonic operators}, arXiv:0910.2067, Theorem~4.2.
 \bibitem{K} T. Kato, \emph{Perturbation Theory for Linear Operators}, 2nd ed., Springer, 1976.
+\bibitem{Pow} \emph{Sharp Riesz orders and heat trace shifts for power potentials on the half-line}, companion draft, December 2026.
 \bibitem{Ta} T. Tanaka, \href{https://hexagonmath.org/pdf/2612.00376v1}{Closed-form upper bounds in every dimension for the ratio of the first two eigenvalues of the buckling and clamped plate problems}, Hexagon 2612.00376v1 (2026).
 \bibitem{TaP} T. Tanaka, \href{https://github.com/tomato414941/truth-mines/blob/main/papers/buckling-plate-eigenvalue-ratio-bounds/main.tex}{Universal upper bounds for the ratio of the first two eigenvalues of the buckling and clamped plate problems in the plane}, manuscript (2026), \href{https://github.com/tomato414941/truth-mines/tree/b1af94d39838e39119c3044a0d65557fdd409a8f/experiments/buckling-plate-eigenvalue-ratio-bounds}{certificate data}.
 \end{thebibliography}

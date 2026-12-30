@@ -74,7 +74,7 @@ def certify(d):
     _, p0, m0 = response(d, 0)
     _, p1, m1 = response(d, 1)
     values = {}
-    for n in range(3, 16+(d+7)//8):
+    for n in range(3, 10+(3*d+24)//25):
         w = R(n)/(2*n+d-2)
         g = 4*(p1-p0+m0(n)-w*m1(n-1)-(1-w)*m1(n+1))
         if d <= 1104:
@@ -105,20 +105,23 @@ def vibration_tail():
         assert (c*(2*s+5)-b*b)**2 > 4*c*c*(s+1)*(s+4)
         assert h*h > 4*s*s+4*s+2+(8*s+20)*b/3 > 18**2
         assert 4*((2*s+1)/(h-Q(1, 2))+b/(h+Q(3, 2))-2*s/(s+3)) > Q(3, 5)
-    rows = [('5.5', 11, '.5', '2.22'), (11, 28, '.5', '1.84'),
-            (28, 78, '.3', '1.62'), (78, 227, '.25', '1.51'),
-            (227, 512, '.2', '1.46'), (512, 0, '.15', '1.44')]
+    rows = [('5.5', '7.5', '.9', '2.166'), ('7.5', '11.5', '.82', '1.984'),
+            ('11.5', 19, '.7', '1.808'), (19, 33, '.6', '1.674'),
+            (33, 58, '.5', '1.582'), (58, 101, '.4', '1.523'),
+            (101, 170, '.34', '1.487'), (170, 310, '.3', '1.464'),
+            (310, 608, '.24', '1.447'), (608, 2300, '.19', '1.435'),
+            (2300, 0, '.12', '1.423')]
     end = Q(11, 2)
     for row in rows:
         u, v, a, r = map(Q, row)
         assert u == end
         end = v
-        k = (1+1/u)**2*(1+a*a)*(1+1/(a*(u+1)))**3
+        k = (1+1/u)**2*(1+a*a/2)*(1+1/(a*(u+1)))**4
         assert r*r > 1+k
         C = (2-1/u)*(1+(1-1/u-1/(2*u*u))/((r*r-1)*(1+1/u)**2))
-        H = (Q(1, 4)+16/v)*(Q(9, 4)+14/v) if v else Q(9, 16)
+        H = (Q('.24')+10/v)*(Q('2.24')+8/v) if v else Q('.24')*Q('2.24')
         e = 1/r-Q(601, 2000)/C
-        assert e > 0 and e*e*(r*r+H) > Q(1001, 1000)
+        assert e > 0 and e*e*(r*r+H) > Q(10001, 10000)
     assert end == 0
     print("PASS vibration d=9,10 and analytic tail for d >= 11.", flush=True)
 
@@ -477,25 +480,25 @@ def sum_every_dimension():
 
 
 def vibration_sum():
-    """Exact identities for the two branches of the vibration multiplier."""
+    """Complete the two quartic squares for the d+120/13 vibration sum."""
     from flint import fmpq as Rat, fmpq_poly as Poly
 
     x = Poly([0, 1])
-    a, half = Rat(23, 30), Rat(1, 2)
-    L = 1+a*x+half*x*(1-x)
-    # B=P+(2x)^(-1/2)/15. The second term cancels in B+2xB'.
-    P = 1+Rat(14, 15)*x-Rat(1, 10)*x*x
-    assert P+2*x*P.derivative() == L+2*a*x
-    assert P(half)+Rat(1, 15) == L(half)
-    assert P.derivative()(half)-Rat(1, 15) == L.derivative()(half) == a
-    c = Rat(21, 8)
-    z = x-Rat(1, 4)
-    assert 57600*(1+c*x-L*L) == x*(911-1036*z+62160*z*z-14400*z**3)
-    assert 911 > 1036//4 and 62160 > 14400//4
-    assert P(2)+Rat(1, 30) == Rat(5, 2) and 1+2*c == Rat(5, 2)**2
-    assert P.derivative()(2)-Rat(1, 120) == c/5 == Rat(21, 40)
-    assert 2*(1+c)/a == Rat(435, 46)
-    print("PASS vibration sum d+435/46.", flush=True)
+    p, q, h = Rat(2159, 2000), Rat(1201, 2500), Rat(719, 12500)
+    k = Rat(13, 15)
+    D = 1+h*x
+    P = p*D+q*x
+    assert P.derivative()*D-P*h == q
+    F = (x*x-k*x-2)*D**2+2*P*D-x*P**2/2
+    for j, poly in enumerate((F, F+4*q*x-2*k*x*D**2)):
+        a = Rat((184, 398)[j], 1000)
+        b = poly[3]/(2*h)
+        E, L, C = (poly-(h*x*x+b*x+a)**2).coeffs()
+        assert E == Rat((125144, 596)[j], 10**6)
+        assert C > Rat((250000, 42)[j], 10**6)
+        assert 4*C*E-L*L > Rat((160000, 26)[j], 10**9)
+    assert 8/k == Rat(120, 13)
+    print("PASS vibration sum d+120/13.", flush=True)
 
 
 if __name__ == "__main__":
