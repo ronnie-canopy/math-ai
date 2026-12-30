@@ -71,6 +71,24 @@ for x,root_upper,b1,denoms in [
 assert Q(3,4)**2 < Q(9,10)**5  # sigma >= 2/5
 print("PASS beta comparison and low/high energy constants")
 
+# Heat content comparison, Section 5.
+assert Q('3.1')*32 < 100  # sqrt(3.1)*4*sqrt(2)/3 < 10/3
+assert Q(10,3)+Q(7,3)*71/Q('.03') < 5600
+bracket = lambda t: 1-(Q('3.5')+71*Q('3.25')/Q('.03'))*t
+assert bracket(delta) == Q(13829,60000) and 5600/bracket(delta) < 25000
+small = Q(1,8000)
+assert bracket(small) == Q(1829,48000) and 5600/bracket(small) < 150000
+assert Q('2.71829')**3 < Q('4.499875')**2
+assert sum(1/(i+Q('.499875')) for i in range(5)) < Q('3.6')
+assert Q('.03')*bracket(small) > Q(1,900)
+for x,root_upper,b1,denom in [(Q('.9'),Q('.949'),Q(1,2),7000),
+                              (Q('2.5'),Q('1.582'),Q('3.14159')*Q('2.71828')/6,3400)]:
+    b=Q(1,denom)
+    assert 3*b/4 < x/(3600*(1+Q('1.3')*root_upper))
+    assert exp_lower((b1-b)/(2*x)) > Q('1.316')
+assert 2*Q('2.71829')/Q('3.14159')/(1-3*small)**2 < Q('1.316')**2
+print("PASS heat content comparison and third starting order")
+
 # Arithmetic used to eliminate the row list in Appendix A.
 pl, ph = Q('3.14159'), Q(22,7)
 assert Q(42,51)**2 < Q(3,4)

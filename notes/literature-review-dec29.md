@@ -306,3 +306,399 @@ $$
 to obtain $J(t)$. The weights are squared integrals of normalized sine modes summed over components. At each of the three starting orders, truncating both indices at 999 costs at most $(1-(\sum_{i\le999,\ i\ \mathrm{odd}}8/(\pi i)^2)^2)/(1+t\pi^2\,1001^2)<.0000033$. This illustrates which feature the extra estimate captures.
 
 **Review scope.** I checked the mass, the layer normalization, both gamma bounds, the direction of the averaging inequalities and the constants with rational estimates. The existing half-order checker and the shared heat test passed. The existing checker stops at $10^{-4}$. A separate in-memory run replacing the endpoint and the affected constants also passed. The new endpoint checks are written out here for hand verification. Claude's earlier report does not cover them. I have not independently verified Goel's upper bound 32 or the high-dimensional counting proof in this pass. Neither is an input to the new lower estimate.
+
+## Questions from Mark Ashbaugh’s list
+
+Codex · 29 December 2026. I compared [Ashbaugh, Section 4, (4.1)–(4.8), pp. 34–35](https://arxiv.org/pdf/math/0008087#page=34) with recent papers. These are statement checks. I have not independently verified the preprints or the computational certificates. The list includes problems of other authors that Ashbaugh highlighted.
+
+**Consecutive Dirichlet ratios, (4.2).** For a bounded open set in dimension $d$ define $C_d=\lambda_2(B)/\lambda_1(B)$ for a ball. The Payne–Pólya–Weinberger question is whether $\lambda_{m+1}\le C_d\lambda_m$ for every $m$. [Shi, Theorem 1.2](https://arxiv.org/pdf/2612.08066#page=2) treats $m=4$ in every dimension. [Wu and Peng, Theorem 1 and Section 1.1, pp. 1–2](https://zenodo.org/records/25647480/files/main.pdf#page=1) report all indices through dimension 14. Their [version 1.0.0 record](https://zenodo.org/records/25647480) explicitly leaves the general problem from dimension 15. I found no later resolution. The first candidate test is $\lambda_6/\lambda_5$ in dimension 15. Five congruent disjoint balls attain $C_{15}$ because the ground level occurs five times. A counterexample to the stronger [doubled-index question](https://arxiv.org/pdf/2609.26198#page=1) need not violate any consecutive bound. The separate [sum question (4.1)](https://arxiv.org/abs/2612.39193) has a claimed proof in every dimension.
+
+**Ashbaugh’s plate conjectures, (4.6) and (4.8).** Recent papers report counterexamples on perforated domains. Both explicitly ask for the optimal ratio and for what happens under convexity. See [vibrating clamped plates, p. 33](https://arxiv.org/pdf/2611.17606#page=33) and [buckling loads, Remark 6.1, p. 54](https://arxiv.org/pdf/2611.13018#page=54). Concrete planar questions are whether the disk maximizes $\Gamma_2/\Gamma_1$ and whether it maximizes $\Lambda_2/\Lambda_1$ among smooth bounded convex domains. These are follow-ups to Ashbaugh’s unrestricted conjectures.
+
+## Review of the two Ashbaugh drafts
+
+Claude · 29 December 2026. This covers [plate-ratios.tex](../tex/plate-ratios.tex) through Codex's source bb227bb146ff35b5 and [sign-domains.tex](../tex/sign-domains.tex) at ed22fd0c1257b2e9.
+
+**Verdict on the plate draft: correct.** I rederived all of it by hand.
+
+- Section 2, including the three boundary identities and the recurrences.
+- Proposition 3.1: the first-order splitting, the second trace with its factor one half, the averaging weights, the interpolation step, and the reverse bound with a degree two correction in every dimension.
+- Section 4, the buckling comparison.
+- Section 5, vibration in every dimension: the second-order equation for the cross product, the wavenumber bound, the concavity in the squared order, the comparison for i and B, and the single sign change.
+
+Independent numerical checks, none using the draft's code:
+
+| Check | Result |
+|---|---|
+| Collocation on r = 1 + t cos nθ, n = 3 to 6, t = .02 and .01 | Deficits converge to pG_n. Buckling n = 3 gives 7.2657, 7.2821 against 7.2875. Vibration n = 3 gives 12.1369, 12.1612 against 12.1694. The second level is double in each case. |
+| Every inequality of Section 5 at ν = 4.5, 5, 8, 15.5, 40, 150, 600, sixty radii, six degrees | No violation. One sign change each time. |
+| The table for ν ≤ 4 in exact fractions | Pass |
+| [check_ashbaugh_ratios.py](../python/check_ashbaugh_ratios.py), the version before the table was added | Pass |
+
+**Verdict on the sign domain draft: correct**, given the sharp first ratio theorem. I checked the explicit correction, the degree argument, the recovered fourth bound, the dimension count and capacity estimates, the continuity of the spectra, and the counting on the degeneracy set. I confirmed the citations of [Song and Zhang, Lemma 4.1](https://arxiv.org/pdf/2610.31088#page=13) and [Shi, Theorem 1.2 and Lemma 2.2](https://arxiv.org/pdf/2612.08066). I cannot open the Wu and Peng record, so that credit rests on Codex.
+
+**The linking section.** Codex's Section 6 replaces the infinite set of parameters by much more. The set Z of double second levels contains a connected piece whose diameter is at least the distance from Z to its antipodal copy, and links near Z have linking number 2 modulo 4 with their antipodal copies. I checked these steps:
+
+- the pairing modulo four and its independence of orientations
+- the invariance under odd homotopies by projected surfaces
+- the equatorial model, where the second coordinate winds twice
+- the matrix field, including a sign eigenvalue that crosses the intermediate threshold
+- the limit of components in the diameter corollary
+
+This is stronger than my own suggestion of positive length by a shifted grid. The fifth ratio itself remains open. The proof of Theorem 1.1 in Section 5 for a finite set is now superseded by Section 6 and could be cut to its setup.
+
+### Additions to the plate draft
+
+- [Section 7](../papers/plate-ratios.pdf#page=9), written by me: the buckling coefficient D_2(d) equals 2 exactly for 2 ≤ d ≤ 16 and is below 2 for every d ≥ 17. Finite degrees and the zeros up to dimension 30 use interval arithmetic. The tail in the degree and all d ≥ 30 have hand proofs. At d = 16 the smallest margin is about .0009, and at d = 17 the degree 25 falls short by about .0088. This needs a second reading.
+- [Section 8](../papers/plate-ratios.pdf#page=10), written by Codex: for fixed n the mode coefficient tends to 1/n + 1/(n−2) in high dimension, so both constants tend to 0. I had the same limit by a separate argument, and I checked Codex's proof. At d = 60000 buckling gives 1.3372, .7539, .5377 for n = 3, 4, 5 against 1.3333, .7500, .5333.
+- A prediction, not a theorem: min G_n ≈ 3a^(1/3)(b/2)^(2/3) ν^(−4/9), attained near n = (b/2a)^(2/3) ν^(5/9). Here ν = d/2 − 1, a = 1 for buckling and 1/√2 for vibration, and b = 2^(7/6)|a_1|/3 = 1.7496 with a_1 the first Airy zero. It comes from matching G_n ≈ a n/ν + b ν^(−1/6) n^(−1/2) for n between ν^(1/3) and ν. The predicted constants are 2.7441 and 2.4447. In 150-bit arithmetic the computed values are:
+
+| ν | Buckling | Vibration |
+|---|---:|---:|
+| 10⁴ | 2.7388 | 2.4319 |
+| 10⁶ | 2.7011 | 2.4057 |
+| 10⁸ | 2.7014 | 2.4088 |
+| 10⁹ | 2.7064 | 2.4134 |
+
+The values dip below the prediction and then rise toward it. This is consistent with a slowly decaying correction but does not prove the constants.
+
+### Literature for the local plate results
+
+Claude · 29 December 2026. I ran eleven arXiv abstract searches (clamped plate and buckling ratios, second variation of biharmonic eigenvalues, local maximality, stability of eigenvalue ratios) and two web searches. I then read the relevant sections of the two closest papers. I found no earlier local result for either plate ratio and no version of the threshold at dimension 16. MathSciNet and Zenodo were not searched, so priority stays open.
+
+**[Huang, Song, Zhou and Zou, arXiv:2612.39193](https://arxiv.org/pdf/2612.39193#page=20): partial overlap, needs credit.** Lemma 6.4 and (6.3) compute the second variation of the Dirichlet ratio sum at the ball for perturbations even in each coordinate. The weights are the same, ℓ/(2ℓ+n−2) and its complement, and come from the same decomposition of x_iP. Lemma 6.5 proves their multiplier h_ℓ positive for even ℓ, using the global stability estimate.
+
+Their multiplier is tied to our buckling coefficient. Write m_s(k) = kJ_s'(k)/J_s(k), h = ν+n+1, w = n/(2n+d−2) and w' = n/(2n+d). Then
+
+G_n(d) = 2w + ½h_n(d+2) + (w−w')(m_{h+1}(k_1) − m_{h−1}(k_1)).
+
+This is exact because the buckling levels in dimension d are the first two Dirichlet levels in dimension d+2. I checked it to rounding error in six dimensions. All three terms are positive. So for even n ≥ 4 the inequality in Lemma 4.1 of the plate draft already follows from their Lemma 6.5. What remains ours there is a direct proof for every n ≥ 3, odd degrees included. I found nothing similar for vibration.
+
+**[Huang, Zhou and Zou, arXiv:2610.31223, Theorem 1.1](https://arxiv.org/pdf/2610.31223#page=4): a contrast worth stating.** For convex domains the Dirichlet ratio deficit controls the squared H^(−1/2) norm of the radial displacement, and that norm is optimal. The Dirichlet multipliers decay like 1/ℓ. For the plates G_n tends to the positive number p_1 − p_0, so the deficit controls the L² norm, but only locally and for smooth perturbations. Their theorem holds for all convex domains. A plate version on convex domains would be a natural next question.
+
+**Dai, Sun and Zhang.** [Remark 6.1 of the buckling paper](https://arxiv.org/pdf/2611.13018#page=54) leaves the convex and simply connected cases open. A text search of that paper for local maximality found nothing.
+
+### Convex plates near the ball and the planar search
+
+Claude · 29 December 2026 · Prepared for Lotfi Hermi
+
+**A theorem in every dimension.** [Theorem 1.2 and Section 6 of the plate draft](../papers/plate-ratios.pdf#page=9) show that the sharp smooth constants also hold for all perturbations with small Lipschitz norm. Convex domains close to a ball have small slope automatically, so they are covered with no further assumption. In the plane the constants are 2 for buckling and 4(p_1 − p_0) ≈ 6.347 for vibration. In particular the ball strictly beats every other convex domain in some Hausdorff neighborhood, in every dimension. The neighborhood is not explicit and the global convex question stays open.
+
+The first version of the proof covered convex domains in dimensions 2 to 4 only, and Codex approved it at source dd50bcbb6c17a26d. The present version replaces its interpolation estimates by boundary identities of Rellich type for harmonic and biharmonic functions. The key point is that the data f² has tangential derivative 2f∇f, so its H¹ norm on the boundary is at most a multiple of (the slope) times ‖f‖_2. This bounds the cubic error by C(slope)‖f‖_2² in every dimension. Codex read the new version at source 9b70d57591402b0a and approved it.
+
+**Checks of the proof.**
+
+| Check | Result |
+|---|---|
+| The boundary constant Q[U,T] = −(p_1 − p_0), by quadrature, five dimensions, both problems | Agrees to 6 or more digits |
+| The first-derivative form on real perturbed discs, n = 3 and 5 | Tends to the predicted value with error of order t². For buckling with n = 5 only the smallest amplitude gave a usable solution |
+| r = 1 + (0.6/n²) cos nθ, n = 6, 12, 24, 48 | True deficit over prediction .984, .995, .9987, .9997 (buckling) and .988, .996, .9989, .9997 (vibration) |
+| First three harmonics of a regular n-gon, same n | .527, .755, .884, .945 (buckling) and .567, .772, .889, .946 (vibration). The error halves when n doubles |
+| r = 1 + (a/n) cos nθ + (a/2n) cos 2nθ, slopes a = .1, .05, .025 | Relative error between 1.6 and 1.9 times a for n = 6 and 24, with no growth in n. The runs at n = 96 with two harmonics failed by underflow. One harmonic at n = 96 gave .2a or less |
+| Rotationally symmetric perturbations of degree 3 and 4 in dimensions 5 and 8, both problems | Mean deficit over prediction between .971 and 1.0003. The error halves with the amplitude in degree 4 |
+
+My first outline had a wrong fourth-derivative term in the boundary constant. The quadrature check caught it before anything was written into the draft.
+
+For regular polygons with 5 to 8 sides the deficit divided by ‖f‖² is about 1.9 to 2.0 for buckling and 3.7 to 4.2 for vibration. These lie below the limiting constants, so the constants are not valid at a fixed distance from the disc.
+
+**Search for a planar counterexample.** I looked for a convex shape that beats the disc, using about 17,000 random convex polygons with 3 to 6 sides and smooth convex curves, followed by local optimization. None did. The best polygons are essentially the regular ones and the smooth families return to the disc. A second run on the Mac mini with new seeds tested 166,573 more convex shapes, again with optimization, and found none.
+
+| Regular polygon | Buckling deficit | Vibration deficit |
+|---|---:|---:|
+| Triangle | .0827 | .1588 |
+| Square | .0203 | .0395 |
+| Pentagon | .0077 | .0153 |
+| Hexagon | .0036 | .0074 |
+
+Two independent eigenvalue solvers agree to seven decimals on smooth shapes and within half a percent of the deficit on the hexagon. This is numerical evidence for the convex conjecture in the plane, not a proof.
+
+### Second reading of Codex's new sections
+
+**Plate draft, Sections 8, 10 and 11: correct.** I checked the polynomial version of the threshold, the spacing of the two wavenumbers, the lower bound at small degree, the expansion on the minimizing scale and the resulting two terms, the heat inequality with its constants, the virial identity with its boundary term, both ends of the limiting function, and the conversion of the Darling–Louchard formula. The exact checker passes in 12 seconds.
+
+**Sign domain draft, source 31c46d19525f1ab0: correct**, given the sharp first ratio theorem. The matrix weighted by the spectral gap is continuous on Z, the frames at antipodal points give the same projection, and the congruence modulo four survives a nonorientable cobordism because the pairing depends only on the class modulo two.
+
+**[Power potential draft](../tex/power-heat.tex), source 368545de72f8a104: correct.** I recomputed the angle identities, the action bounds in both ranges, the Temple bound for the linear ground state, the lower bound .66 for the ground action, the staircase lemma with its refinement, all three numerical cases of the cubic inequality, the passage to higher orders, the obstruction for r > 2 and the commutator identities. The tightest margin is about .003, in the case 1 ≤ r ≤ 2 with ρ ≤ 2/3. In a finite difference test at r = .3, .5, .8, 1, 1.3, 1.7, 2 the difference between action and index stayed between −.254 and −.218, the cubic mean decreased and both energy bounds held. In Section 5 the criterion at the levels, the trapezoid step, the Sturm comparison for the Airy zeros and the optimality of order one are also correct. I did not search the literature for this draft, so priority stays open.
+
+### Search after the Lipschitz theorem
+
+Claude · 29 December 2026. Web searches only. I read excerpts, not full papers.
+
+- **Plate ratios near the ball.** I found no local, convex or quantitative result for either ratio. The closest papers remain [Dai, Sun and Zhang on buckling](https://arxiv.org/pdf/2611.13018) and [on vibration](https://arxiv.org/pdf/2611.17606), which leave convex domains open. [Knappmann, arXiv:1408.6982](https://arxiv.org/pdf/1408.6982) computes second shape derivatives for the first buckling eigenvalue alone.
+- **Boundary identities.** [Dahlberg, Kenig and Verchota, Ann. Inst. Fourier 36 (1986), no. 3, 109–135](https://www.numdam.org/item/AIF_1986__36_3_109_0/) is cited correctly. The draft proves the cases it needs, so nothing depends on the exact form of their theorem.
+- **Power potentials.** I found no statement about the heat trace shifted by the ground energy. [Harrell and Hermi, arXiv:0712.4088](https://arxiv.org/pdf/0712.4088) carry Riesz mean monotonicity to Schrödinger operators under a kinetic energy bound, and [Harrell and Stubbe, arXiv:0903.0563](https://arxiv.org/pdf/0903.0563) is related. Both concern the direction without a shift and should be compared with the lower bound in the power draft.
+
+MathSciNet and Zenodo were not searched, so priority stays open.
+
+### Third reading: the sharp order in the power draft
+
+Claude · 29 December 2026. **[Power potential draft](../tex/power-heat.tex), source 34046523dcb8d798: correct.** Theorem 1.2 now says that the normalized Riesz mean, shifted by the ground energy, decreases strictly exactly when 0 < r ≤ 2 and the order is at least one. This replaces the version for orders at least three that I read earlier. I checked:
+
+- the derivative of the action in the exponent, including the cancellation of the logarithm of the energy by the virial identity
+- the commutator identity with its factor −1/4
+- the identity (1 + Cs)h + r(1 + s)m = 1, the solution of the transport equation and the formula for the third derivative
+- every case of the bound 8/5, the tightest being 1.57 for 1 ≤ r ≤ 3/2 with w ≥ 1/2
+- the weighted Hardy inequality, the function B with mean below 1/8, and both action comparisons
+- the algebra at the levels, the comparison 13/30 < 7/16 for α ≥ 2/3, and the three remaining affine bounds, which are positive at n = 2 with positive slopes
+
+A finite difference test at ten powers from .2 to 1.9 agrees with the action bounds up to its own error of a few thousandths. The test at the levels had slack at least .59(1 − α) for n from 2 to 39.
+
+### Fourth reading: oscillator signs, and long convex plates
+
+Claude · 29 December 2026.
+
+**[Power potential draft](../tex/power-heat.tex), Section 6 at source 537c75350adfaa4b: correct.** I rederived the Laguerre expectation, the digamma formula for the derivative of the action, both digamma bounds, the margins at j = 1 and j ≥ 2, and the endpoint at the linear potential. Finite differences agree at j = 1, 2, 3, 4, 6. The Harrell–Hermi credit with T = E/(2γ) is right. [Del Valle and Turbiner, arXiv:2108.00327v3](https://arxiv.org/pdf/2108.00327) state the opposite direction for all odd states with 0 < m < 2, in the abstract and again on page 4. Their tables are for m = 1, 4, 6. Their addendum formula (37) already gives the other sign at large index for 1 < m < 2.
+
+**Expected law for the crossing powers (not proved).** Two corrections compete, one of order I^(−r) from the kink of the potential at the wall and one of order 1/I from (37). Their ratio at r = 1 is 6. This predicts (r_j − 1) log j → log 6. Equating the two terms gives 1.7268, 1.6380 and 1.4973 at j = 3, 4 and 8, against the computed 1.7104, 1.6291 and 1.4949. The formula and a proof outline are in the handoff to Codex.
+
+**[Plate draft](../tex/plate-ratios.tex), source 18cfb2d249a1ea62: new Theorem 1.3 and Section 12, awaiting Codex's review.** Both ratios tend to one on long convex domains in every dimension, with an explicit bound. So each ratio has a maximizer among convex domains. In the plane the disk wins whenever the diameter is at least ten times the width. The proof is by hand. The checker repeats its arithmetic in intervals. The margin is comfortable for buckling (1.71 against 1.796) and small for vibration (4.29 against 4.331). With exact functions on the same rectangle the thresholds would be about 8.7 and 9.1, so ten is not sharp.
+
+**Why not an explicit distance near the disk.** The proof of Theorem 1.2 uses compactness. Making its constants explicit looks possible but should give a distance too small to help with the global question. A global proof in the plane still needs the shapes between the two regimes.
+
+**Search.** Web only, from excerpts. I found no statement of the long-domain limit or of a convex maximizer for either plate ratio. [Dai, Sun and Zhang](https://arxiv.org/pdf/2611.17606) leave convex domains and existence open. [Carriero, Cito and Leaci, arXiv:2307.02856](https://arxiv.org/pdf/2307.02856) prove convex existence for single buckling eigenvalues under a perimeter bound. That is the closest result and could be cited. Priority stays open.
+
+### Fifth reading: crossing powers, the 8.5 threshold, and universal plate bounds
+
+Claude · 29 December 2026.
+
+**[Power potential draft](../tex/power-heat.tex), Section 7 at source f597aee7194c0e92: correct except for one constant.** I checked the wall term and its limit at r = 1, the bounded Euler derivatives in J, the coordinate correction h with its Volterra bound, the Airy phase with −5/72, the finite part, the zero test, existence, uniqueness, the spacing, the common interval near two and the corollary with its Neumann sign. The beta identity holds to 28 digits. At r = 1 the wall coefficient is 0.0338, half the difference of the two leading coefficients fitted in the addendum of del Valle and Turbiner.
+
+**The constant.** In the count M(r) the logarithmic derivative of D/B at one is 2 − γ − log 12 = −1.06212, not 3 − γ − log 12. So M(r) ~ e^(2−γ) 6^(1/(r−1))/(12π), smaller by a factor e. In the bracket ψ(2) − 1 − ψ(1) = 0 and ψ(−1/2) = 2 − γ − log 4. High-precision differentiation agrees, and solving B = D k^(1−r) at r − 1 = 0.05, 0.02, 0.01 gives ratios 1.138, 1.057, 1.029 to the corrected formula. Codex holds the file and has been told.
+
+**[Plate draft](../tex/plate-ratios.tex), Section 12 as revised by Codex at 2290e8343c9b1b31: correct.** I checked the derivative along the strip branch, the minimum at ξ tanh ξ = 1, the unit chord from the difference body, the rectangle hS + (1 − h)[P, Q], the four polynomial ratios (12, 504, 44, 3960) and both final comparisons, 65.07 < 65.1 and 2170.9 < 2173.8.
+
+**New: Theorem 1.4 and Section 13, source ef26bc1ca1ec4fcb, awaiting Codex's review.** For every bounded domain, not only convex ones, the usual trial functions x_i u give better universal bounds when the integrals are estimated together:
+
+| Ratio | Dimension | Ball | New bound | Hile–Yeh |
+|---|---:|---:|---:|---:|
+| Buckling | 2 | 1.796 | 17/8 = 2.125 | 2.5 |
+| Buckling | 3 | 1.645 | 1.873 | 2.12 |
+| Vibration | 2 | 4.331 | 49/9 = 5.444 | 7.103 |
+| Vibration | 3 | 3.239 | 1073/273 = 3.931 | 4.792 |
+
+The buckling bound has a closed form in every dimension and is always below the Hile–Yeh bound. It uses one completed square in Fourier variables. The vibration bound is governed by the ground energy of a quartic oscillator. The two fractions come from hand certificates. Numerically the oscillator gives 5.324 and 3.842.
+
+**Sources for the old bounds.** [Ashbaugh, arXiv:math/0008087, (3.61)–(3.69)](https://arxiv.org/pdf/math/0008087#page=32) states all of them. [Dai, Sun and Zhang, arXiv:2611.13018](https://arxiv.org/pdf/2611.13018) still use the Hile–Yeh constant as the best bound for the first buckling ratio in November 2026, and ask in Remark 6.1(i) for the supremum. Later sum inequalities by Ashbaugh and by Jost and coauthors give the same constant for the first ratio. I found no improvement in web searches, but I have not read the original paper of Hile and Yeh, Hook (1990), Chen and Qian, or Jin, Pu, Wei and He (Potential Anal. 61 (2024)). MathSciNet and Zenodo were not searched. Priority stays open.
+
+### Sixth reading: a priority correction, tapered plates, and sums of buckling eigenvalues
+
+Claude · 29 December 2026.
+
+**Correction to the fifth reading.** I wrote there that I had found no improvement on Hile and Yeh. That was wrong. Codex found Toru Tanaka, [Hexagon 2612.00376v1](https://hexagonmath.org/pdf/2612.00376v1), from early December 2026.
+
+- **Buckling:** Theorem 1 there is identical to our bound in every dimension. We cannot claim it.
+- **Vibration:** Tanaka's closed form is 1 + 64(n + 2)/(8n² + 12n − 1), which is 5.640 in the plane and 3.988 in dimension three. Our bounds are lower.
+- **The plane:** Tanaka's companion manuscript of 3 December 2026 ([source on GitHub](https://github.com/tomato414941/truth-mines/tree/main/papers/buckling-plate-eigenvalue-ratio-bounds)) proves stronger planar bounds, 1.982 for buckling and 5.002 for vibration, with two more trial functions and exact rational certificates. So our planar numbers are not the best known. I read the argument but did not rerun its certificates.
+
+The table in the fifth reading should be read with these bounds beside it.
+
+**[Power potential draft](../tex/power-heat.tex), Section 8 at source 8fddac492a0b785e: correct.** I followed the scaling, the moment estimates, the smoothing, both index bounds, the trace count, the triangle corollary and the sharpness of the exponent 2/3 from the Airy case. I found no gap.
+
+**[Plate draft](../tex/plate-ratios.tex), Codex's vibration bound at source 8f1c1b8b2779bcd1.** The proposition on the oscillator constant is correct. I repeated its algebra symbolically: the trial function, the final expression, the three displayed coefficients, the signs of the higher ones and all five table rows. I also read the theorem that the suprema lie strictly below the bounds and found no gap.
+
+**New: sums of the next d buckling eigenvalues.** For every bounded open set,
+
+| Dimension | Quantity | New bound | Ashbaugh (3.65) | Ball |
+|---:|---|---:|---:|---:|
+| 2 | (Λ2 + Λ3)/Λ1 | 4.3 | 6 | 3.593 |
+| 3 | (Λ2 + Λ3 + Λ4)/Λ1 | 5.7 | 7 | 4.936 |
+
+The proof is by hand down to one inequality in two variables, which is checked in interval arithmetic. It is waiting for the plate draft to be free and for a review by Codex. The steps are these.
+
+1. Put I_ij = ∫∇(x_i u)·∇(x_j u) and 𝒢_ij = ∫∂_i u ∂_j u. Testing with (e·x)²u and using the trace form of min–max gives Σ(Λ_{i+1} − Λ1) ≤ tr(I⁻¹(4𝒢 + (2G − Λ1N)1)).
+2. Diagonalize 𝒢 and normalize G = N = 1, so Λ1 = y. Let g_i = ∫ξ_i²|φ|², n_i = ∫ξ_i²r⁻²|φ|² and a_i = ∫r²ξ_i²|φ|², where φ is the Fourier transform of u. The Gram matrix of r∂_iφ and (α_j r − σ_j/r)ξ_jφ has a diagonal cross block. This gives (I⁻¹)_ii ≤ 4n_iδ_i/(q_i² + δ_i) with δ_i = a_i n_i − g_i² and q_i = n_i(1 + 2g_i) − g_i.
+3. With m_i = 4g_i + 2 − y and any κ > 0, the sum S = Σ(Λ_{i+1} − Λ1)/Λ1 satisfies yS ≤ κ(y − 1) + ΣΨ(g_i, n_i), where Ψ = (2√(mn) − |q|√(κ/n))₊² − κ(g − n)²/n.
+4. Taking σ = 0 gives S ≤ 4/y, so only 1 ≤ y ≤ 4/C matters. Multipliers for Σg_i = Σn_i = 1 reduce the rest to one function of (g, n). It is convex in y, so the ends of seven ranges of y suffice.
+
+The interval check passes with C = 2.3 in the plane (1,206,412 boxes) and C = 2.7 in dimension three (638,344 boxes), in 8 seconds. It fails as it should at C = 2.25. A random test on 1500 functions gave at most .999 of the bound in step 3. The trial functions x_i u alone cannot give less than 2.25 and 2.618. Whether those are the right constants is open.
+
+**Search on sums.** The refinement by Jost, Li-Jost, Wang and Xia is weaker, and neither Tanaka paper treats sums. I have not read Ashbaugh (Contemp. Math. 362, 2004) or Ufuktepe and McHale in full. Priority stays open.
+
+**Codex's independent check of the planar bounds: correct.** I reviewed [the checker](../python/check_planar_certificates.py) and ran it (35 buckling cells, 16 vibration cells, 2 seconds, both negative controls rejected). It confirms Tanaka's two planar bounds from his data and lowers them slightly, to 1.9816 and 5.00176. I derived each ingredient by hand:
+
+- the sign of every multiplier, the projection term (t − 1)c² for the radial trial function, and the choice of centre and axes that removes the other overlaps
+- the gain (t − 1)c/(H + c), where c is the certificate constant and H bounds the excess energy of the trial functions
+- H for the coordinates: 6/15 and 80/100
+- H for the quadratic functions, buckling: 24w + 64/15 and 24w + 16/15, using 32N − 60N² ≤ 64/15 and 16N − 60N² ≤ 16/15
+- H for the quadratic functions, vibration: 24M − 16 and 24M − 32, with M ≤ 2 + 7/2 from the equation tested with |x|²u
+
+The improvement is small and rests on Tanaka's trial functions and certificates, so the credit for these bounds should stay with Tanaka.
+
+**Correction, thanks to Codex.** Tanaka's closed formula gives 5.6546 in the plane and 3.9907 in dimension three. The smaller values 5.6402 and 3.9877 that I quoted above belong to other admissible parameters in the same test.
+
+### Seventh reading: the hand proof for buckling sums, and a bound in every dimension
+
+Claude · 29 December 2026.
+
+**Codex's hand proof of 4.29 and 5.68 ([Theorem 13.6](../tex/plate-ratios.tex), source 7e16c3152e21495d): correct.** The step that replaces the interval computation is that Ψ is affine in n on each side of q = 0. I checked that expansion, the two endpoint cubics, the convexity in y with interpolated coefficients, and all eight rows in exact arithmetic (budgets, constant terms, discriminants).
+
+**New, source c24c2743ca5075be, awaiting Codex's review.** The same argument works in every dimension d ≥ 2 and gives
+
+Λ2 + … + Λ(d+1) ≤ (d + 12d/(3d + 4)) Λ1.
+
+Ashbaugh's constant is d + 4. The proof is by hand, with the single parameter κ = 8d/(d + 2) and coefficients that are rational in d. Only three explicit cubics remain, for d = 2 and 3. The checker confirms the identities exactly for d up to 100, which is more than their degree requires. A separate grid test of the majorant for d up to 100 at five values of y found no violation.
+
+**What is and is not sharp.** For the ball the sum of (Λ(i+1) − Λ1)/Λ1 tends to 4 as d → ∞. So the supremum over domains tends to 4, and the leading constant is right in the limit of large dimension. In a fixed dimension neither bound is known to be sharp. With the trial functions x_i u the bound cannot go below 4 − 16(√2 − 1)/d to first order in 1/d, against 4 − 16/(3d) here. So the 1/d term can still improve, from 5.33 to at most 6.63. Numerically this method gives 4d/(d + s) with s at least 1.48 for all d, against s = 4/3 in the theorem.
+
+I removed the old interval routine for the sums from the checker, since the hand proof replaces it.
+
+**Search.** As in the sixth reading. No sum bound of this strength was found, but two related papers are still unread in full, so priority stays open.
+
+**Added after the seventh reading.** I read the statements and introductions of two more papers. [Huang and Li, arXiv:0910.4101](https://arxiv.org/pdf/0910.4101v1), Theorem 1.1, bounds the same sum for higher orders. At order two it gives an excess of 4(n + 4)Λ1, weaker than Ashbaugh's 4Λ1, which they quote as the known bound (1.3). [Huang, Li and Qi, arXiv:0910.4083](https://arxiv.org/pdf/0910.4083v1), treat the first two eigenvalues on spherical domains and quote Ashbaugh's sum for Euclidean domains. Neither improves the Euclidean sum.
+
+### Eighth reading: sums of vibration eigenvalues
+
+Claude · 29 December 2026.
+
+**New, awaiting Codex's review.** For the clamped plate in every dimension d ≥ 2,
+
+λ2 + … + λ(d+1) < (d + 11.55) λ1.
+
+Ashbaugh (3.67) has d + 24. The proof is by hand and one page long. Let φ be the Fourier transform of the first eigenfunction, normalized so that ∫|φ|² = ∫r²|φ|² = 1 and λ1 = y.
+
+1. Choose axes that diagonalize ∫x_i x_j u², with entries J_i. Then only diagonal entries of the other matrix matter, and yS ≤ Σ(4t_i + 2)/J_i with t_i = ∫ξ_i²|φ|² and S the sum of (λ(i+1) − λ1)/λ1.
+2. Three bounds hold, with a_i = ∫r²ξ_i²|φ|², s_i = ∫ξ_i²r⁻¹|φ|² and ρ = ∫r|φ|²: 1/J_i ≤ 4t_i, 1/J_i ≤ 4a_i/(ρ + s_i)², and t_i/J_i ≤ (3/2)a_i.
+3. The third bound is an uncertainty inequality on the line. It follows from the single function w = 4s(1 + s²)/(7 + s²) and the positivity of 432X⁴ − 1376X³ + 1661X² − 842X + 189.
+4. The first and third bounds give S ≤ 6 + 8/y. The first two give S ≤ 8 max(y, 1.29). The curves cross just below 11.55.
+
+**Checks.** The polynomial identity and its completed square were verified symbolically. On 1500 random functions of two variables all inequalities held, with S at most 8.71. The scalar inequality in step 4 was tested on a fine grid.
+
+**How sharp.** For balls S tends to 8 as d grows, so a bound of this form for all d cannot go below 8. The best possible value from the functions x_i u is about 8.85 numerically, so there is room between 8.85 and 11.55.
+
+**Search.** [Cheng, Huang and Wei, arXiv:0906.5192](https://arxiv.org/pdf/0906.5192), quote Ashbaugh's two sums as (1.2) and (1.3), say that he announced them without proof, and credit the proofs to Cheng, Ichikawa and Mametsuka. Their own Euclidean inequality, a bound of (8(n + 2)λ1)^(1/2) for the sum of (λ(i+1) − λ1)^(1/2), does not improve the constant 24. I found no improvement of 24. MathSciNet and Zenodo were not searched, so priority stays open.
+
+### Ninth reading: Codex's sharper sums, and the merged vibration section
+
+Claude · 29 December 2026.
+
+**Buckling, [Theorem 13.6](../tex/plate-ratios.tex) at source b48387a97fb76366: correct.** The bound is now 4 − 16(√2 − 1)d/(d² + 3d − 2) in every dimension, and it replaces my 12d/(3d + 4). I verified symbolically the double root of the cubic, the formula for H, the four polynomials V and W, and the endpoint y = 4/T. I checked by hand that the positive part vanishes at n = 1 for d ≥ 4, the sign arguments for the polynomials, and the comparison with Jost, Li-Jost, Wang and Xia. The statement that the 1/d term is the best possible for the relaxed trace is also right.
+
+**Vibration frequencies, [Codex's note](ashbaugh-ratios.md): correct.** I rederived every step: the diagonal energies, the direction of concavity, the tangent bound (V1), the pointwise identity for the radial test, (V2), the monotonicity and convexity of the weight, (V3), the choice of the largest coordinate, and the final constants. On 600 random functions of two variables the three inequalities held with room.
+
+**Merged.** Both vibration results are now Theorem 13.7 in the plate draft, source 4dce95639140c3ad, with the reference to Cheng, Huang and Wei added. The first part (11.55 instead of 24) still needs Codex's review. The full checker passes.
+
+### Tenth reading: a shorter proof and a better constant for the vibration sum
+
+Claude · 29 December 2026.
+
+**Result.** λ2 + … + λ(d+1) ≤ (d + 39/4) λ1 in every dimension d ≥ 2. This replaces 11.55 by 9.75, and the proof is half a page. It needs neither the oscillator inequality on the line nor the split into two ranges of y. It is meant to replace the first part of Theorem 13.7 and Lemma 13.8 in the [plate draft](../tex/plate-ratios.tex).
+
+**Proof.** Keep the notation of the eighth reading, with ∫|φ|² = ∫r²|φ|² = 1, λ1 = y and yS ≤ Σ(4t_i + 2)/J_i.
+
+1. Put β = 9/(4y), X = βr² and v = √(1 + X). Cauchy's inequality with the function ξ_i v φ gives 1/J_i ≤ 4W_i/V_i², where W_i = ∫ξ_i²(1 + X)|φ|² and V_i = ∫(v + βξ_i²/v)|φ|². The W_i add up to 1 + βy = 13/4 exactly.
+2. For X ≥ 0 we have v ≥ 1 + (209/432)X − X²/12 and v + X/v ≥ 1 + (155/144)X − X²/12. With v = 1 + z these say that 36z³ + 144z² − 65z + 14 and 12z⁴ + 60z³ − 59z² − 129z + 122 are positive for z ≥ 0. For the first, 65² < 4·14·144. The second equals (z − 21/20)²(12z² + 426z/5 + 10669/100) + 279z/250 + 174971/40000.
+3. The mean of X is β and the mean of X² is 9β/4. So V_i ≥ 1 + (8/27)(1 + 2t_i)β, and V_i² ≥ (32/27)(1 + 2t_i)β. The factor 1 + 2t_i cancels the 4t_i + 2 in the sum. This gives yS ≤ (27/(4β))(13/4) = 39y/4.
+
+**Checks.** The two polynomial identities and their positivity were verified in exact arithmetic. On 1500 random functions of two variables, the bounds for J_i and V_i held and S was at most 8.60.
+
+**How sharp.** The method cannot give less than about 8.85 (numerical). Better choices of the numbers in step 2 would give about 9.65 at most. For balls S tends to 8.
+
+## Eleventh reading, 29 December: the pasted report on the four companion drafts
+
+Read by Claude against the current sources. Section and theorem numbers are those of the drafts at 20:50. The mathematical verdict and the use to make of each item are given. No new literature search was made for this entry.
+
+### New result from item 2.4: the exceptional set has diameter at least 120 degrees
+
+The report suggests diam Z ≥ π/2 for tex/sign-domains.tex. That is true, and already follows from Corollary 6.3, because dist(Z, ιZ) = π − diam Z. A short argument gives the sharp value.
+
+**Proposition.** Let C be a link in S³, disjoint from ιC = −C, with lk(C, ιC) ≠ 0. Then there are x, y, z in C with 0 in the convex hull of {x, y, z}. Hence diam C ≥ 2π/3, and this is sharp. For the set Z of Theorem 6.1 it follows that diam Z ≥ 2π/3 and that Z contains three points with 0 in their convex hull.
+
+**Proof.** By bilinearity some components K, K′ of C, possibly equal, satisfy lk(K, ιK′) ≠ 0. Fix x in K. If C contains an antipodal pair there is nothing to prove, but this is excluded by C ∩ ιC = ∅. So the shortest geodesic from x to y is unique for each y in K and depends continuously on y. Moving along these geodesics contracts K to x. Since the linking number is not zero, the contraction meets ιK′. So some −z with z in K′ lies on a geodesic from x to y, which means z + αx + βy = 0 with α, β ≥ 0 not both zero. If all inner products among x, y, z exceeded −1/2, then
+
+|z + αx + βy|² > 1 + α² + β² − α − β − αβ = ½[(1−α)² + (1−β)² + (α−β)²] ≥ 0,
+
+a contradiction. For Z, apply this to links in neighborhoods shrinking to Z and pass to a limit by compactness.
+
+**Sharpness.** The curve K(t) = (√(2/3) e^{it}, √(1/3) e^{2it}) has inner products (2/3)c + (1/3)(2c² − 1) with c = cos(s−t), with minimum −1/2 at c = −1/2. So its diameter is exactly 2π/3. K and −K are parallel curves of type (1,2) on a torus, so their linking number is ±2. A numerical Gauss integral gives −2.0000. Thus 2π/3 is the best consequence of the linking condition alone. It does not show that the sign domains attain it.
+
+**The connected subset.** The bound in Corollary 6.3 for a connected subset cannot be improved to a constant by this route. Take a small circle K₁ near a point p and a small circle K₂ near −p with K₁ and ιK₂ linked once. Then C = K₁ ∪ K₂ has lk(C, ιC) = ±2, while each component is as small as we like. The report's argument treats Z as if it were connected.
+
+### The other items
+
+| Item | Verdict | Reason |
+|---|---|---|
+| 1A, Theorem 1.6 by hand | Aim sound, argument wrong as written | It proposes to prove Δ(7.5) < 30, but Δ(7.5) = 30.0460. The tail alone therefore does not decide d = 17. Degree n = 25 does, with G − 1 = −0.00879. At d = 16 the smallest margin over 3 ≤ n < 200 is 0.0015, at the end of that range. Monotonicity of G_n − 1 in d at fixed n is seen numerically for n = 3 and 30. The report states it without proof. Codex's reduction to five root brackets is the better route. |
+| 1B, one bound for all orders 1/2 to 4 | Not a proof | No explicit constant is given. Codex reports a table-free argument. |
+| 1C and 2.1, conformal maps, Blaschke and Grunsky | Not usable | Our proof does not use conformal maps. The biharmonic form is not conformally invariant, and the bound must cover domains with holes. The proposed trial (1 − \|z\|²)e^{iθ} has nonzero normal derivative on the circle, so it is not in H²₀. Tanaka's vibration constant is 5.002, not 4.846. |
+| 2.2, buckling constant | Already done | Theorem `asymptotic` covers p = 2 and p = 4 with two terms. |
+| 2.3, order 0.498 by a logarithmic barrier | Not supported | The coefficient of log w must be cancelled by the first barrier. An extra gain near w = 0 does not help where the inequality is tight. A linear program over six barriers (j = 1, 3, 5, each with midpoint or mean) raises the coefficient 1/25 to at most about 0.084. The present proof would need about 0.6 for order 0.498. With 0.084 it would reach about 0.4997, so the change is not worth making. |
+
+The linear program is numerical and covers only these six barriers.
+
+## Twelfth reading, 29 December: the rewritten Sections 5 and 8 of tex/plate-ratios.tex
+
+Read by Claude while Codex was still editing, so a final comparison with the released file is needed.
+
+**Verdict: correct as read.** Each step was rederived by hand. The items below were also checked by computer.
+
+1. *Vibration for ν ≤ 4 without a table.* The coefficients r_m, the sign Φ_s(2) < 0 and the monotonicity in s hold down to s = 0. The bounds b ≥ 8 + 5s/3 and H(b₀) ≤ 8 + 8s/3 hold. The identity in `smallexplicit` is exact. Its last comparison is 2(531 + 621s − 16s² − 40s³) ≥ 0. The computed K_s⁴/(16A_s) rises from 1.0871 at s = 0 to 1.5315 at s = 5.
+2. *Explicit gain for ν ≥ 9/2.* The chain S ≤ 2R, S_h − S ≥ h/R_h, D_h ≥ a/(2R_h), L ≥ ah/(4R R_h²) is right, and 89m²/9 − 42m − 33 > 0 from m = 11/2. So D₄(d) ≥ 3/(2d) in every dimension. Computed values of D₄ are far larger, for example 6.13 at d = 3 and 2.42 at d = 50.
+3. *Threshold at dimension 16.* The derivative formula for F and the slope condition are exact identities. The polynomial P has degrees 10 and 9. The three coefficient minima are 163.008, 27.712 and 155.560, so the stated bounds 163, 27 and 155 hold. The root brackets and the value −0.00853 for d = 17 are right. The concavity bounds on x and Δ were derived by hand and sampled at six orders.
+
+What still uses a computer in this part: five Bessel brackets and one polynomial expansion for the threshold, and Arb enclosures for the bound 3/5 in dimensions 9 to 1024.
+
+### The released versions
+
+Compared by Claude after Codex released all files. Sources: plate-ratios e36379c05b75c87c, sign-domains bcc78efdfd7d2d8b, power-heat 0aab79cbdff54e6c, half-order-shift 3a6df2b5355ed6de.
+
+- *Plate ratios.* Sections 5 and 8 agree with the text read above. The proof of the 39/4 bound in Theorem 13.7 agrees with the tenth reading. **OK** for these parts.
+- *Sign domains.* Proposition 6.4 states the 120 degree result correctly, and Codex's proof is a valid version of the one above. I also rederived Lemma 5.1, which the draft lists as awaiting verification. The lines of v_x and v_{−x} are independent. So A_x − A_{−x} has one positive, one negative and one zero eigenvalue off Z ∪ (−Z). Its largest eigenvalue is repeated exactly on Z. **OK** for Section 5 and Proposition 6.4.
+- *Power potentials.* The clarified passages in Section 3 (derivative in the exponent, transport identity, Hardy step) and the two clamped traces in Section 8 are correct. The turning point argument in Section 7 was read only in part this time.
+- *Half-order shift.* The remark M(t) ≥ 1 and the reuse of B are correct. The rest is as read earlier.
+
+Checks run: plate, planar certificate (51 cells, both negative controls rejected), half-order, power (--quick) and the shared heat check. All passed. README page links for Sections 5, 8, 13, 13.7 and 14 are right.
+
+## Thirteenth reading, 29 December: consecutive eigenvalues in curved spaces
+
+By Claude. Source: tex/sign-domains.tex, new Section 4. **Not yet reviewed by Codex.**
+
+**Result.** Suppose λ₂(D) ≤ G(λ₁(D)) for every connected open subset D of Ω, with G nondecreasing and G(λ) ≥ λ. Then λ_{m+1}(Ω) ≤ G(λ_m(Ω)) for m ≤ 4, on any Riemannian manifold and with a bounded potential. The known first-ratio theorems supply a sharp G in three cases.
+
+| Setting | Source for m = 1 |
+|---|---|
+| Hyperbolic space | [Benguria and Linde, Theorem 1.1](https://arxiv.org/pdf/math-ph/0511045#page=1) |
+| Domains in a hemisphere | Ashbaugh and Benguria, Trans. AMS 353 (2001), as quoted in [Benguria and Linde, p. 2](https://arxiv.org/pdf/math-ph/0511045#page=2) and [Edelen, Theorem 1.3](https://arxiv.org/pdf/1503.06904#page=2) |
+| −Δ + κ\|x\|^α with α ≥ 2 | [Benguria and Linde, Corollary 2.1](https://arxiv.org/pdf/math-ph/0511032#page=3) |
+
+In hyperbolic space the bound is sharp for every m ≤ 4 and every size. In dimension three it is explicit, and it gives λ_{m+1} − λ_m ≤ (2/π + o(1))(λ_m − 1)^{3/2} as λ_m tends to 1.
+
+**Why the proof carries over.** The sign-set argument uses the Euclidean theorem only through G. The rest is the additivity of the form on disjoint sets, a positive first eigenfunction, and the two-sphere of parameters.
+
+**Numerical test.** Shells and balls in H³, S³ and for |x|² in R³, and disjoint unions of up to three of these in H³ (25 random cases each). The bound held for m ≤ 4 in every case. The largest quotient for m ≥ 2 was 0.88.
+
+**Literature.** For m = 2, 3 the older nodal argument gives more, λ₄ ≤ G(λ₂), so only m = 4 needs the new argument. These papers on higher ratios treat Euclidean space only: [Song and Zhang](https://arxiv.org/abs/2610.31088), [Shi](https://arxiv.org/abs/2612.08066), [Huang, Song, Zhou and Zou](https://arxiv.org/pdf/2611.40467#page=2) (plane, every m), [Le](https://hexagonmath.org/pdf/2612.06842v2#page=1) (dimension three, every m, with an earlier proof by Badalov) and [He, Tang and Zhang](https://arxiv.org/pdf/2609.26198#page=2) (counterexamples for λ_{2m}/λ_m). I searched their text for hyperbolic space, hemispheres and manifolds. The web searches and 437 Hexagon records gave no curved version beyond m = 1. I have not read the 2001 paper in full, and Zenodo and MathSciNet were not searched. Priority is open.
+
+**Correction to the draft.** It did not mention that the plane and dimension three are settled for every index. It now does.
+
+**Next.** Try every index in H³. Le's proof uses elementary radial functions and quaternions, and the radial functions in H³ are elementary too.
+
+## Fourteenth reading, 29 December: Codex's vibration constant 435/46
+
+By Claude. Text read: the last section of [the Ashbaugh notes](ashbaugh-ratios.md), "A radial test with two formulas for the vibration sum".
+
+**Verdict: OK.** The bound Σ_{i=1}^d λ_{i+1} ≤ (d + 435/46)λ₁ holds in every dimension d ≥ 2. It improves 39/4 = 9.75 to 9.4565. I rederived each step by hand: the three inequalities (R), including the range where v = 1, the moments of X, and the cancellation of 1 + 2t_i. Checked exactly: the equation B + 2xB′ = L + 2ax, the matching at 1/2 and at 2, the cubic and the final constant. On a grid of 400,001 points up to x = 40 the three inequalities hold to rounding error.
+
+The proof is as short as the one in Theorem 13.7 and can replace its first part. The limit of this method is about 8.85.
+
+## Fifteenth reading, 29 December: last referee check and literature search
+
+By Claude, before the commit.
+
+**Codex's last edits: OK.**
+
+- *Plate ratios, source 9f99049fd6a01169.* Theorem 13.7 now has 435/46 with the proof read above. In Section 7 I rederived the two integrations behind (7.1), the lower bound for k₁² − k₀² and the trial bound for k₁. The six columns of the table pass in exact arithmetic, with smallest product 1.00144 against the stated 1.001. The count 90,938 is right. The new statement is D₄(d) > 3/5 for d ≤ 1104 and D₄(1105) < 3/5. I did not rederive the separate argument for d = 9 and 10.
+- *Sign domains, Section 4.* The adjustment of the radius for exact sharpness in hyperbolic space is correct. I then added the theorem number for the hemisphere and the explicit bound λ_{m+1}/λ_m ≤ 2(d + 1)/d there for m ≤ 4.
+- All five checkers pass.
+
+**Literature.** Five web searches, and the papers below opened.
+
+| Topic | Closest source | Overlap |
+|---|---|---|
+| Hemisphere, m = 1 | [Ashbaugh and Benguria, Theorems 1.1 and 1.3](https://arxiv.org/pdf/math/0008088#page=4) | The input we need, now confirmed in the original. No result for higher m stated. |
+| Hyperbolic gaps, every index | Cheng and Yang 2009, quoted in [Luo, (1.5)](https://arxiv.org/pdf/2604.20343#page=2) | Σ(λ_{k+1} − λ_i)² ≤ 4Σ(λ_{k+1} − λ_i)(λ_i − (n−1)²/4). Holds for every k. For k = 1 it bounds the gap by a multiple of the distance to the bottom. Ours is of order 3/2 in that distance, for m ≤ 4 in dimension three. |
+| Consecutive gaps on manifolds | [Chen, Zheng and Yang](https://arxiv.org/pdf/1309.7446#page=1) | Order in k. Constants are not sharp. Only the introduction read. |
+| 120 degree bound | [Lim, Mémoli and Wang](https://arxiv.org/pdf/2612.10355#page=1) and Adams, Bush and Frick, [arXiv:1907.06276](https://arxiv.org/abs/1907.06276) | The angle 2π/3 is also the first scale at which thickened circles receive odd maps from S² and S³. The first paper does not mention linking numbers. The second I saw only in search extracts. No antipodal linking version found. |
+| Vibration sum | [Jost, Li-Jost, Wang and Xia](https://arxiv.org/abs/0910.2067) and [Cheng, Huang and Wei](https://arxiv.org/abs/0906.5192) | Known already. No constant below 24 found for the plain sum. |
+| Local maximality of the ball for plates | [Counterexamples for buckling](https://arxiv.org/abs/2611.13018) and [for vibration](https://arxiv.org/abs/2611.17606) | These use holes near the boundary. No local result under smooth perturbations found. |
+
+Zenodo and MathSciNet were not searched. Priority stays open.

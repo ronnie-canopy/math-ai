@@ -1,0 +1,292 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[A necessary condition for the fifth ratio]{A continuous choice of sign tests and a necessary condition for the fifth Dirichlet eigenvalue ratio}
+\date{Draft of 29 December 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+An explicit ground state correction places both sign parts of a low spectral vector below the same Rayleigh threshold. We use this choice to recover the non-strict fourth consecutive ratio bound. The same proof gives sharp bounds for the first four consecutive pairs of eigenvalues in hyperbolic space, and the corresponding bounds in a hemisphere and for radial power potentials. We then study a hypothetical violation at index five. Such a violation in dimension at least five forces a continuum of parameters with a double second eigenvalue on a sign set. The degeneracy set has arbitrarily small neighborhoods containing a link whose linking number with its antipodal image is two modulo four. Its spherical diameter is at least $2\pi/3$, sharp under the linking condition alone. We construct the family so that the sign spectra are continuous even at singular zeros.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $\Omega\subset\R^d$ be bounded, open and connected. Write $\lambda_i$ for its Dirichlet eigenvalues with multiplicity, $e_i$ for real orthonormal eigenfunctions with $e=e_1>0$, and $C_d=\lambda_2(B)/\lambda_1(B)$ for a ball. The question in \cite[(4.2)]{A} asks whether $\lambda_{m+1}\le C_d\lambda_m$. Song and Zhang \cite{SZ} prove the case $m=4$ and Shi \cite{S} obtains strictness on connected domains. In the plane Huang, Song, Zhou and Zou \cite{HSZZ} prove the bound for every index, and Le \cite{Le} does so in dimension three, where an earlier proof by Badalov is discussed. Wu and Peng \cite{WP} report it for every index through dimension fourteen.
+
+Here is a restriction on the first subsequent index. Sign sets may be disconnected. Their spectra always refer to the entire open set.
+\begin{theorem}\label{five}
+Suppose $d\ge5$ and $\lambda_6>T=C_d\lambda_5$. There is a continuous odd family $x\mapsto u_x\in H^1_0(\Omega)$, indexed by the unit sphere $S^3$ of $\mathrm{span}(e_2,\ldots,e_5)$, with $D_x=\{u_x>0\}$ and $D_{-x}=\{u_x<0\}$ both nonempty. All Dirichlet eigenvalues of $D_x$ are continuous in $x$, and
+\[
+ \lambda_1(D_x)\le\lambda_5,\qquad \lambda_2(D_x)\le T.
+\]
+For all parameters in some compact connected subset of positive diameter one has
+\begin{align*}
+ \lambda_1(D_x)&<\lambda_2(D_x)=\lambda_3(D_x)\le T<\lambda_4(D_x),\\
+ \lambda_1(D_{-x})&<\lambda_2(D_{-x})\le T<\lambda_3(D_{-x}).
+\end{align*}
+The family can be chosen arbitrarily close in $H^1_0$, uniformly in $x$, to the explicit family of Section~\ref{balance}.
+\end{theorem}
+
+The conclusion concerns parameters and leaves open how many distinct domains occur. The theorem leaves the fifth ratio open. Section~\ref{balance} replaces the scalar balance equation of \cite[Lemma 4.1]{SZ} and the separating set of \cite[Section 4]{S} by an inequality on a sphere. Section~\ref{project} uses Shi's projection idea with both signs. Section~\ref{curved} carries the bounds up to index four over to other operators. Section~\ref{regular} arranges continuity of the sign spectra. Section~\ref{double} represents the exceptional parameters by repeated eigenvalues of a matrix of size three. Section~\ref{links} proves the linking and diameter bounds.
+
+\section{An explicit correction}\label{balance}
+Let $m\ge3$, $S=\mathrm{span}(e_1,\ldots,e_m)$ and $V=S\cap e^\perp$. Set $s=\lambda_m$, $a=s-\lambda_1>0$, $A=(s+\Delta)|_S$, and $Q(v)=s\norm v_2^2-\norm{\nabla v}_2^2$. The spectrum of $A$ is in $[0,a]$. For $x$ on the unit sphere of $V$ put
+\begin{equation}\label{t}
+ t(x)=-\frac{\ip{Ax}{|x|}}{a\ip e{|x|}},\qquad u=x+t(x)e .
+\end{equation}
+Here $|x|$ is the pointwise absolute value, and inner products are in $L^2(\Omega)$.
+
+\begin{lemma}\label{choose}
+The family \eqref{t} is odd and continuous. The positive and negative parts $u^\pm=\max(\pm u,0)$ are nonzero, and for a uniform $c>0$,
+\[
+ Q(u^\pm)\ge c\ip{Ax}x .
+\]
+\end{lemma}
+\begin{proof}
+Since $e>0$ in $\Omega$, compactness of the unit sphere of $V$ gives $m_0=\min_{\norm x_2=1,\,x\in V}\ip e{|x|}>0$. Write $q=\ip{Ax}x$. Then $A^2\le aA$ gives $\norm{Ax}_2\le\sqrt{aq}$, so $|t|\le K\sqrt q$ with $K=1/(\sqrt a\,m_0)$. The disjoint sign decomposition gives
+\[
+ Q(u^+)+Q(u^-)=Q(u)=q+at^2,\qquad
+ Q(u^+)-Q(u^-)=\ip{Au}{|u|}.
+\]
+By construction $\ip{Au}{|x|}=0$. Hence
+\begin{equation}\label{margin}
+ |\ip{Au}{|u|}|\le\norm{Au}_2\norm{|u|-|x|}_2
+ \le\sqrt{aQ(u)}\,|t|\le
+ \sqrt{\frac{aK^2}{1+aK^2}}\,Q(u).
+\end{equation}
+For $q>0$ both parts have positive $Q$. If $q=0$, then $u=x$ changes sign by orthogonality to $e$.
+\end{proof}
+
+Each sign part belongs to $H^1_0$ of its sign set. For a nonnegative continuous $v\in H^1_0(\Omega)$ first approximate $(v-\epsilon)^+$ by its minima with the positive parts of compactly supported smooth approximants to $v$, then let $\epsilon\downarrow0$. This gives the assertion by continuity of Sobolev truncation, as in \cite[Lemma 2.2]{S}. Consequently the first eigenvalue of each sign set is at most $s$. Applying the sharp first-ratio theorem \cite{AB} on a component realizing that first eigenvalue gives the second eigenvalue at most $C_ds$.
+
+\section{Two sign spaces and a tangent vector}\label{project}
+Suppose $\lambda_{m+1}>C_ds$. Fix $C_ds<\tau<\lambda_{m+1}$ and put
+\[
+ b(v,w)=\ip{\nabla v}{\nabla w}-\tau\ip vw,\qquad P:L^2(\Omega)\longrightarrow S
+\]
+with $P$ the orthogonal projection. The negative index of $b$ is $m$ and $P$ is injective on every negative subspace. Write $u_x$ for the family \eqref{t} or a sufficiently close continuous odd perturbation satisfying Lemma~\ref{choose} with possibly smaller $c$. Let $D_x=\{u_x>0\}$.
+
+\begin{lemma}\label{tangent}
+There is no continuous choice $v_x\in H^1_0(D_x)$ with $b(v_x,v_x)<0$ and $b(v_x,u_x^+)=0$, where continuity is in $H^1_0(\Omega)$ after zero extension.
+\end{lemma}
+\begin{proof}
+The two-dimensional space $L_x=P\,\mathrm{span}(u_x^+,u_x^-)$ is complementary in $S$ to $W_x=V\cap x^\perp$. For \eqref{t}, the determinant of the two columns of pairings with $e,x$ equals that with $e,u$ and is
+\[
+ -\ip e{u^+}\norm{u^-}_2^2-\ip e{u^-}\norm{u^+}_2^2<0 .
+\]
+Compactness preserves this for small perturbations. Let $\pi_x$ project onto $W_x$ along $L_x$. We have $\pi_x=\pi_{-x}$. The four vectors $u_x^+,u_x^-,v_x,v_{-x}$ would be pairwise $b$-orthogonal and negative. Hence $\pi_xPv_x$ and $\pi_xPv_{-x}$ would be independent. Normalizing their sum gives an even unit tangent field on the sphere of $V$. As a map of the sphere to itself it is homotopic to the identity by normalized linear interpolation. Its degree modulo two is zero since it factors through the antipodal double covering. This is impossible.
+\end{proof}
+
+\begin{proposition}\label{fourth}
+For $m=4$ one has $\lambda_5\le C_d\lambda_4$ in every $d\ge2$.
+\end{proposition}
+\begin{proof}
+Under the contrary hypothesis each sign space has negative index at least two by Lemma~\ref{choose} and the first-ratio bound. Disjointness gives exactly two on each side. The $b$-orthogonal complement of $u_x^+$ in the positive sign space has index one. Local continuous negative vectors exist there. Approximate a negative vector by a smooth test compactly supported in $D_x$, then subtract its $b$-projection on $u_x^+$. The support remains inside for nearby parameters by local uniform continuity of \eqref{t}, and the projected test stays negative.
+
+As in \cite[Section 4]{S}, two negative vectors in a space of index one lie in the same negative cone precisely when their $b$-pairing is negative. Indeed, splitting off a negative line leaves a nonnegative form and Cauchy--Schwarz gives the assertion and convexity of each cone. The local choices thus define a two-sheeted cover by cone orientations. It is trivial on $S^2$ by simple connectivity. Choose compatible signs and use a partition of unity to obtain a global negative vector, contrary to Lemma~\ref{tangent}.
+\end{proof}
+
+\section{Curved spaces and potentials}\label{curved}
+So far the Euclidean first-ratio theorem served only to bound the second eigenvalue of a sign set by a function of its first. The rest of the proof applies to other operators. This is of interest in curved spaces, where the sharp ratio depends on the size of the domain.
+
+Let $M$ be a Riemannian manifold without boundary, $\Omega\subset M$ nonempty, open, connected and relatively compact, and $U$ a bounded real potential on $\Omega$. For open $D\subset\Omega$ let $\lambda_i(D)$ now denote the eigenvalues of $-\Delta+U$ on $H^1_0(D)$. The spectrum is discrete by Rellich's theorem.
+\begin{proposition}\label{transfer}
+Let $G$ be a nondecreasing function with $G(\lambda)\ge\lambda$ such that $\lambda_2(D)\le G(\lambda_1(D))$ for every nonempty connected open $D\subset\Omega$. Then
+\[
+ \lambda_{m+1}(\Omega)\le G(\lambda_m(\Omega))\qquad(1\le m\le4).
+\]
+\end{proposition}
+\begin{proof}
+Let $2\le m\le4$, $s=\lambda_m(\Omega)$ and suppose $\lambda_{m+1}(\Omega)>\tau>G(s)$. The first eigenvalue is simple with a positive eigenfunction $e$, so $s>\lambda_1(\Omega)$. Use $A=(s+\Delta-U)|_S$ in \eqref{t}. Lemma~\ref{choose} holds for the forms
+\[
+ Q(v)=s\norm v_2^2-\int(|\nabla v|^2+Uv^2),\qquad b(v,v)=\int(|\nabla v|^2+Uv^2)-\tau\norm v_2^2,
+\]
+for $m=2$ also, since its proof uses only the spectral theorem on $S$, the positivity of $e$ and the additivity of the form over disjoint supports. Interior elliptic regularity gives continuous representatives, and the truncation argument after Lemma~\ref{choose} still applies. Thus for each $x$ both sign sets of $u_x$ have first eigenvalue at most $s$. The Dirichlet form splits over components, so some component attains that first eigenvalue. The hypothesis on this component gives a second eigenvalue at most $G(s)<\tau$. Hence $b$ has negative index at least two on each of the two orthogonal sign spaces. Its index on $H^1_0(\Omega)$ is $m$. This is a contradiction for $m\le3$. For $m=4$ the proofs of Lemma~\ref{tangent} and Proposition~\ref{fourth} apply without change. They use smooth compactly supported tests, the continuity of the first eigenfunctions in $\Omega$ and the topology of the two-sphere of parameters.
+\end{proof}
+
+\begin{theorem}\label{space}
+Let $d\ge2$ and $1\le m\le4$. In each of the following cases $\lambda_{m+1}(\Omega)\le\lambda_2(B)$, where $B$ is the ball with $\lambda_1(B)=\lambda_m(\Omega)$.
+\begin{enumerate}
+\item $\Omega$ is a bounded domain in hyperbolic space $\mathbb H^d$ and $B$ is a geodesic ball.
+\item $\Omega$ is a domain contained in an open hemisphere of $S^d$ and $B$ is a geodesic ball.
+\item $\Omega$ is a bounded domain in $\R^d$, the operator is $-\Delta+\kappa|x|^\alpha$ with $\kappa>0$, $\alpha\ge2$, and $B$ is centered at the origin.
+\end{enumerate}
+In $\mathbb H^d$ the bound is sharp for every $m\le4$ and every value of $\lambda_1(B)$. There $\lambda_{m+1}(\Omega)/\lambda_m(\Omega)<C_d$. In a hemisphere $\lambda_{m+1}(\Omega)/\lambda_m(\Omega)\le2(d+1)/d$.
+\end{theorem}
+\begin{proof}
+The new content is the case $m=4$. For $m=2,3$ the two nodal sets of a second eigenfunction already give the stronger bound $\lambda_4(\Omega)\le G(\lambda_2(\Omega))$, by the argument of Ashbaugh and Benguria described in \cite{HSZZ}. For $m=1$ these are theorems of Benguria and Linde \cite[Theorem~1.1]{BL}, Ashbaugh and Benguria \cite[Theorem~1.1]{ABS}, and Benguria and Linde \cite[Corollary~2.1]{BLS}. In the last case the potential and its derivative vanish at zero and the derivative is increasing and convex. These estimates apply to every domain $D\subset\Omega$, with comparison balls from a fixed family. Both $\lambda_1(B_R)$ and $\lambda_2(B_R)$ are continuous and strictly decreasing in the radius. Hence $G(\lambda_1(B_R))=\lambda_2(B_R)$ defines a continuous increasing function, and Proposition~\ref{transfer} applies. All the values needed are attained. The eigenvalues $\lambda_1(B_R)$ exhaust the interval above $(d-1)^2/4$ in the first case, above the ground energy on $\R^d$ in the third, and in the second they fill $[d,\infty)$ for $R\le\pi/2$. By comparison with a containing ball $\lambda_1(D)$ lies in the respective range. No boundary regularity of $D$ is needed. One may exhaust it by smooth connected domains from within. Both eigenvalues then decrease to those of $D$ by compactly supported approximation in the min--max principle, and $G$ is continuous.
+
+For sharpness in $\mathbb H^d$ fix $R>0$ and take $m$ disjoint balls of radius $r$ near $R$, with centers well separated on a geodesic. Add the open $\epsilon$-neighborhood of the segment joining the extreme centers. For fixed $r$ the eigenvalues converge as $\epsilon\downarrow0$ to those of the disjoint union. Indeed inclusion gives the upper bounds. Extend the first $j$ orthonormal eigenfunctions by zero to a fixed large ball. Subsequences converge weakly in $H^1$ and strongly in $L^2$ to orthonormal functions vanishing almost everywhere outside the balls, since the segment has measure zero. The union has Lipschitz boundary, so these limits belong to its Dirichlet space. Lower semicontinuity on their span gives the reverse bounds by min--max.
+
+For small fixed $\epsilon>0$ the eigenvalues are continuous in $r$ by the same compactness argument for decreasing radii (the tube meets the spheres transversely), and by exhaustion for increasing radii. At $r=R$ inclusion gives $\lambda_m\le\lambda_1(B_R)$. At $r=R-\delta$ for any small $\delta>0$, convergence gives the opposite strict inequality for sufficiently thin tubes. Thus one can arrange $\lambda_m=\lambda_1(B_R)$ exactly. Letting $\delta,\epsilon$ tend to zero, comparison with the two endpoint domains gives $\lambda_{m+1}\to\lambda_2(B_R)$. The strict ratio bound follows since $\lambda_2(B_R)/\lambda_1(B_R)$ decreases strictly in $R$ by \cite[Theorem~1.2]{BL} and tends to $C_d$ as $R\to0$. In $S^d$ the ratio increases for $R\le\pi/2$ and equals $2(d+1)/d$ at the hemisphere by \cite[Theorem~1.3]{ABS}.
+\end{proof}
+
+In dimension three the bounds are explicit. The radial functions of angular orders zero and one are $\sin(kr)/\sinh r$ and its derivative. For $\Omega\subset\mathbb H^3$ write $\lambda_m=1+\pi^2/R^2$. Then for $m\le4$
+\begin{equation}\label{hthree}
+ \lambda_{m+1}\le1+k^2,\qquad \tan(kR)=k\tanh R,\quad \pi<kR<\tfrac{3\pi}2 .
+\end{equation}
+For domains in a hemisphere of $S^3$ write $\lambda_m=\pi^2/R^2-1$ with $R\le\pi/2$. Then $\lambda_{m+1}\le k^2-1$ with $\sin(kR)\cos R=k\cos(kR)\sin R$ and $kR$ in the same interval, up to $kR=3\pi/2$ at the hemisphere itself. As $\lambda_m\downarrow1$ in $\mathbb H^3$ we have $kR-\pi\sim k$, so that \eqref{hthree} becomes
+\[
+ \lambda_{m+1}-\lambda_m\le\Big(\frac2\pi+o(1)\Big)(\lambda_m-1)^{3/2}\qquad(m\le4).
+\]
+Near the bottom of the spectrum of $\mathbb H^3$ the first four gaps are thus of smaller order than the distance to the bottom, whatever the shape of the domain. In Euclidean space the two are comparable for balls.
+
+Bounds that are not sharp transfer in the same way. For example, on a complete simply connected manifold of nonpositive sectional curvature use Edelen \cite[Corollary~1.5]{E} with Euclidean comparison. Fix his isoperimetric constant $\alpha>0$ and a lower Ricci bound $(d-1)K$, $K\le0$, on the convex hull of $\Omega$. For $D\subset\Omega$ the hull and diameter can only decrease, so Proposition~\ref{transfer} gives
+\[
+ \frac{\lambda_{m+1}}{\lambda_m}-1\le
+ \frac{C_d-1}{\alpha^2}\left(\frac{\sinh z}{z}\right)^{2d-2},
+ \qquad z=\sqrt{-K}\,\operatorname{diam}\Omega,\qquad 1\le m\le4 ,
+\]
+with the limiting value at zero. Indeed the right side is constant for fixed $\Omega$, so $G$ is linear. We do not know whether the bounds in Theorem~\ref{space} hold for larger $m$. The proofs for every index in \cite{HSZZ,Le} suggest trying hyperbolic space of dimension two or three first.
+
+\section{A family with continuous sign spectra}\label{regular}
+Assume $m=5$, $d\ge5$. A limit of sign domains can acquire a zero hypersurface with positive values on both sides. To exclude this possibility we perturb the family before using spectral projections.
+
+\begin{lemma}\label{generic}
+There exist arbitrarily small perturbations of \eqref{t} as in Lemma~\ref{tangent} for which every $D_x$ has continuous eigenvalues in $x$. Spectral projections for separated finite clusters are locally continuous as operators from $L^2(\Omega)$ to $H^1_0(\Omega)$ after zero extension.
+\end{lemma}
+\begin{proof}
+Fix coordinates $x_i$ in $V$. On $\{q>0\}$ replace $t$ by a smooth odd $\tilde t$ with $|\tilde t-t|\le\epsilon q$, using smooth approximation with variable tolerance, a locally finite partition of unity and odd symmetrization. Extend by zero at $q=0$. With $y\in\Omega$ set
+\begin{equation}\label{pert}
+ u_x(y)=x(y)+\tilde t(x)e(y)+q e(y)
+ \sum_{i=1}^4 x_i(\alpha_i+\beta_i\cdot y)
+\end{equation}
+for sufficiently small real $\alpha_i$ and $\beta_i\in\R^d$.
+
+We verify the sign bounds without differentiating truncation in $H^1$. Since $\Omega$ is bounded, if the parameters have size at most $\epsilon$ then the total change from \eqref{t} has $H^1$ norm and Laplacian norm at most $C\epsilon q$. Thus both $Q(u_x)$ and $\ip{(s+\Delta)u_x}{|u_x|}$ change by at most $C\epsilon q$ from their values in \eqref{margin}, using the $L^2$ Lipschitz property of absolute value. Thus the strict margin persists for $q>0$, and the family is unchanged for $q=0$.
+
+Consider the map $(x,y)\mapsto(u_x(y),\nabla_y u_x(y))$ on $\{q>0\}\times\Omega$. Its parameter derivatives span $\R^{d+1}$ at each point because some $x_i\ne0$ and $e(y)>0$, and affine functions prescribe arbitrary values and gradients. For almost all parameters its zero set is a smooth manifold of dimension $3+d-(d+1)=2$ or empty. Indeed the joint zero set including the parameters is smooth by the submersion theorem, and we apply Sard's theorem to its projection onto parameter space. Choose such parameters as small as required.
+Cover this two-dimensional manifold by countably many images of closed disks lying inside coordinate charts. Each chart parametrization followed by projection to $\Omega$ is Lipschitz on its disk. For every fixed $x$ with $q>0$ the singular zeros lie in the union of these projected images, even if $x$ is a critical value of the projection to $S^3$. Each image is covered by $O(\delta^{-2})$ balls of radius $O(\delta)$. Taking the maximum of their cutoffs costs $O(\delta^{d-4})$ in squared $H^1$ norm. Countable subadditivity gives zero capacity for $d\ge5$.
+
+When $q=0$, $u_x=x$ is a nonzero eigenfunction. Its interior singular zeros also have zero $H^1$ capacity. Indeed at a zero of order $k\ge2$ the leading Taylor polynomial is homogeneous harmonic. Two derivatives of order $k-1$ have independent gradients there, since otherwise the symmetric leading tensor would be a pure power of one direction, excluded by harmonicity. The zeros of that order nearby lie in a smooth submanifold of codimension two by the implicit function theorem. Interior analyticity and connectedness give finite order everywhere on the zero set. A countable cover suffices, and a compact smooth codimension two patch has zero capacity by using a logarithmic cutoff between normal distances $\delta^2$ and $\delta$, of squared gradient cost $O(1/|\log\delta|)$.
+
+For clarity let $x_j\to x$. Every smooth compact test in $D_x$ belongs to $H^1_0(D_{x_j})$ eventually by local uniform convergence. Conversely any weak $H^1_0(\Omega)$ limit of zero-extended tests from these spaces vanishes almost everywhere on $\{u_x<0\}$. Such a limit belongs to $H^1_0(D_x)$. To see this, treat its nonnegative parts separately, truncate at finite height and approximate by taking minima with nonnegative compactly supported $H^1$ approximants in $\Omega$. This preserves vanishing on the negative side. For each bounded approximant cut away the singular zeros in its compact support with arbitrarily small capacity cost. The cutoff error tends to zero in $H^1$ by boundedness and dominated convergence along a subsequence. Away from the singular set, the boundary inside $\Omega$ is a smooth hypersurface with a negative side. The zero trace theorem in flattened charts and a partition of unity give membership in $H^1_0(D_x)$.
+
+Min--max on compactly supported approximations gives upper semicontinuity. For the reverse bound, extract weak $H^1$ and strong $L^2$ limits of the first finitely many orthonormal eigenvectors. These remain orthonormal and admissible, so lower semicontinuity of energy on each linear combination gives the lower bound. Testing against compactly supported functions identifies the limiting eigenvectors. Convergence of their energies now gives strong $H^1$ convergence. For a separated cluster the limits span the whole cluster, so the finite sums defining the orthogonal projections converge in the asserted norm along every such subsequence. This proves continuity.
+\end{proof}
+
+\section{The double second level}\label{double}
+Assume the hypotheses of Theorem~\ref{five} and take the family in Lemma~\ref{generic}. Each side has at least two eigenvalues at most $T$ and their combined number below $\tau$ is at most five by disjointness. Each first eigenvalue is simple. Otherwise two components on one side would have first eigenvalue at most $\lambda_5$ and would each supply two eigenvalues at most $T$ by \cite{AB}. Together with the other side this would give six. Also $\lambda_4(D_x)\ge\tau$ everywhere. Put
+\[
+ Z=\{x:\lambda_2(D_x)=\lambda_3(D_x)\}.
+\]
+The asserted spectral bounds on $Z$ now follow by counting, and $Z$ and $-Z$ are disjoint compact sets.
+
+\begin{lemma}\label{exactmatrix}
+There is a continuous odd field of nonzero traceless symmetric $3\times3$ matrices whose largest eigenvalue is repeated exactly on $Z$.
+\end{lemma}
+\begin{proof}
+For $x\notin Z$, let $z_x$ be a unit second eigenfunction of $D_x$. The choice is continuous locally up to sign by Lemma~\ref{generic}. Let $\phi_x$ be the continuous nonnegative unit first eigenfunction. Then
+\[
+ b(\phi_x,u_x^+)=(\lambda_1(D_x)-\tau)\ip{\phi_x}{u_x^+}<0,\qquad
+ v_x=z_x-\frac{b(z_x,u_x^+)}{b(\phi_x,u_x^+)}\phi_x .
+\]
+The plane spanned by $\phi_x,z_x$ is $b$-negative. Thus $v_x$ is negative and $b$-orthogonal to both sign parts. By the projection argument in Lemma~\ref{tangent}, $\pi_xPv_x\ne0$, and when both are defined the lines of $\pi_xPv_x$ and $\pi_{-x}Pv_{-x}$ are independent.
+
+Identify $V$ isometrically with the quaternions. The orthonormal frames $x\mathrm i,x\mathrm j,x\mathrm k$ of $W_x$ at antipodal points differ by an overall sign. In these coordinates let $Q_x$ be the orthogonal projection in $\R^3$ onto the line of $\pi_xPv_x$. This projection is independent of the local choice of sign. Define
+\[
+ A_x=\begin{cases}
+ (\lambda_3(D_x)-\lambda_2(D_x))Q_x,&x\notin Z,\\
+ 0,&x\in Z .
+ \end{cases}
+\]
+It is continuous even on $Z$ because the scalar factor vanishes there. The odd matrix $A_x-A_{-x}$ has one positive, one negative and one zero eigenvalue off $Z\cup(-Z)$, since the two lines are independent. On $Z$ it has rank one with a negative eigenvalue, so its top eigenvalue is double. On $-Z$ its only nonzero eigenvalue is positive. Removing one third of the trace times the identity gives the desired field.
+\end{proof}
+
+\section{Linking of the two degeneracy sets}\label{links}
+Write $\iota x=-x$ on $S^3$. By a link we mean a finite disjoint union of smoothly embedded circles. We give its components arbitrary orientations and use the transported orientations on $\iota C$.
+
+\begin{theorem}\label{linked}
+Under the hypotheses of Theorem~\ref{five} let $Z=\{x:\lambda_2(D_x)=\lambda_3(D_x)\}$ for the family constructed there. Every open neighborhood $U$ of $Z$ disjoint from $\iota U$ contains a link $C$ such that
+\begin{equation}\label{modfour}
+ \operatorname{lk}(C,\iota C)\equiv2\pmod4 .
+\end{equation}
+In particular $Z$ lies in no open hemisphere. If connected, it meets every great two-sphere. If $Z$ itself is a single smooth embedded circle, then \eqref{modfour} holds for $C=Z$.
+\end{theorem}
+
+The proof uses degeneracies of real symmetric matrices of size three. Linked degeneracies of real energy bands also occur in band theory, where Wu, Soluyanov and Bzdu\v sek \cite{WSB} study constraints from quaternion charges. Here the extra symmetry is the interchange of the largest and smallest eigenvalues by the antipodal map. We use ordinary integer linking.
+
+\begin{lemma}\label{oddlink}
+Let $\mathcal S$ be the unit sphere in the five-dimensional space of traceless real symmetric $3\times3$ matrices with Frobenius norm. Let $\Sigma$ consist of those with a repeated largest eigenvalue. If a smooth odd map $f:S^3\to\mathcal S$ is transverse to $\Sigma$, then $C=f^{-1}(\Sigma)$ satisfies \eqref{modfour}.
+\end{lemma}
+\begin{proof}
+The surface $\Sigma$ is the embedded projective plane
+\[
+ \left\{(I-3vv^{\mathsf T})/\sqrt6:\ v\in S^2\right\}.
+\]
+It is disjoint from $-\Sigma$. Hence $C$ is a link disjoint from $\iota C$, allowing provisionally the empty link.
+
+First suppose $U\cap\iota U=\varnothing$. The pairing
+\[
+ B(\alpha,\beta)=\operatorname{lk}(\alpha,\iota\beta),\qquad
+ \alpha,\beta\in H_1(U;\mathbb Z)
+\]
+is well defined, bilinear and symmetric since $\iota$ preserves the orientation of $S^3$ and linking is symmetric. Thus $B(\alpha,\alpha)$ modulo four depends only on the reduction of $\alpha$ modulo two. Indeed changing $\alpha$ by $2\gamma$ adds $4B(\alpha,\gamma)+4B(\gamma,\gamma)$, and the kernel of reduction is $2H_1(U;\mathbb Z)$ by the coefficient exact sequence. This also proves independence of the component orientations.
+
+The residue is constant along odd homotopies between transverse maps. Make the homotopy smooth and transverse to $\Sigma$ relative to its ends. This can be done by local perturbations paired with their negatives on disjoint antipodal patches, since perturbing at a point permits all target tangent directions. More explicitly, add small constant vectors times bump functions in the ambient matrix space, subtract their antipodal translates and normalize. A finite cover of the interior away from transverse end collars gives a submersion in the parameters there, so Sard's theorem applies. The preimage of $\Sigma$ is then a compact surface, possibly nonorientable, disjoint from its antipodal translate. Near each time the projected slices lie in a common open $U$ disjoint from $\iota U$, by compactness. Subdivide the time interval into finitely many such intervals with regular subdivision times by Sard's theorem. On each interval the intervening surface projects to a mod-two homology between the two links inside $U$. The preceding pairing proves invariance.
+
+Every smooth odd map is oddly homotopic to the inclusion of a fixed equatorial $S^3$. Write $\iota_0$ for the inclusion. The map $(x,R)\mapsto(R\iota_0(x),-f(x))$ from $S^3\times\mathrm{SO}(5)$ to $S^4\times S^4$ is transverse to the diagonal, since varying $R$ gives all tangent directions in the first factor. The inverse image of the diagonal has dimension $3+10-4=9$. By Sard's theorem its projection misses almost every rotation. For any such $R$, the segment from $f(x)$ to $R\iota_0(x)$ avoids zero for every $x$. Normalize these segments and then follow a path from $R$ to the identity.
+
+Choose the equator $M_{33}=0$. On $\Sigma$ this means $v_3^2=1/3$, a regular condition. Taking $v_3=1/\sqrt3$ gives one circle. In the two complex coordinates on the equator proportional to $M_{13}+\mathrm i M_{23}$ and $M_{11}-M_{22}+2\mathrm i M_{12}$, its parametrization up to constant phases is
+\[
+ (a\,\exp(\mathrm i t),b\,\exp(2\mathrm i t)),\qquad a,b>0,\quad a^2+b^2=1 .
+\]
+The antipodal copy is disjoint. Decrease $b$ to zero on the first circle, adjusting $a$ to remain on the sphere. This isotopy misses the antipodal copy, and the latter winds twice in the second coordinate around the resulting coordinate circle. The linking number is therefore $\pm2$. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{linked}]
+Normalize the matrix in Lemma~\ref{exactmatrix} to obtain a continuous odd map to $\mathcal S$ with inverse image of $\Sigma$ exactly $Z$. On the compact complement of $U$ its values have positive distance from $\Sigma$. Smooth it by uniform approximation, odd symmetrization and normalization, and make it transverse by the paired perturbations in Lemma~\ref{oddlink}. Sufficiently small perturbations preserve avoidance off $U$. Lemma~\ref{oddlink} gives the desired link.
+
+If $Z$ lay in an open hemisphere, so would a sufficiently small $U$. Its cycles have zero linking with their antipodal images. If $Z$ is connected and misses a great two-sphere, it lies in one of the two hemispheres. Finally if $Z$ is a smooth embedded circle choose a tubular neighborhood disjoint from its antipodal image. In its first homology $[C]=m[Z]$ for some integer $m$. The pairing above gives $m^2\operatorname{lk}(Z,\iota Z)\equiv2\pmod4$. Thus $m$ is odd and the asserted congruence follows.
+\end{proof}
+
+\begin{corollary}\label{diameter}
+Use spherical distance on $S^3$. Then $Z$ contains a compact connected set of diameter at least $\delta=\operatorname{dist}(Z,\iota Z)=\pi-\operatorname{diam}Z>0$. In particular $\mathcal H^1(Z)\ge\delta$.
+\end{corollary}
+\begin{proof}
+The sets $Z,\iota Z$ are disjoint by the eigenvalue count and compact by continuity. For $0<\epsilon<\delta/2$ take the link of Theorem~\ref{linked} in the open $\epsilon$-neighborhood of $Z$. Some component $K_\epsilon$ of this link has nonzero linking with the full opposite link. Its diameter is at least $\delta-2\epsilon$. Otherwise it lies in a spherical ball of radius less than $\delta-2\epsilon$ about one of its points. Such a ball is contractible and misses the entire opposite link, a contradiction.
+
+Along a sequence $\epsilon\downarrow0$ take a subsequential Hausdorff limit of the $K_\epsilon$. For completeness their distance functions have a uniformly convergent subsequence by compactness and the common Lipschitz bound. The zero set of the limit is nonempty by compactness and is the Hausdorff limit, since any sequence of points of the components has all its accumulation points in this zero set. The limit lies in $Z$, has diameter at least $\delta$, and is connected. Indeed a separation into two disjoint nonempty compact sets would give disjoint neighborhoods separating the approximating components. Finally distance from an endpoint of a diameter maps the limiting continuum onto an interval of that length by a $1$-Lipschitz map. This proves the measure bound and completes Theorem~\ref{five}.
+\end{proof}
+
+\begin{proposition}\label{threepoints}
+Three points of $Z$ have the origin in their convex hull in $\R^4$. In particular $\operatorname{diam} Z\ge2\pi/3$, sharp under the linking condition of Theorem~\ref{linked} alone.
+\end{proposition}
+\begin{proof}
+For a link $C$ as in Theorem~\ref{linked}, some component $K$ links $\iota C$ nontrivially. Fix $x\in K$. For $y\in K$ normalize the segments $(1-t)x+ty$, $0\le t\le1$. This contracts $K$ to $x$ since $C$ contains no antipodal pair. The contraction must meet $\iota C$, since otherwise $K$ would bound in its complement. Hence $-z$ for some $z\in C$ is a positive multiple of a point of one of the segments. Thus $0\in\operatorname{conv}\{x,y,z\}$. Taking shrinking neighborhoods and subsequences of triples and their convex coefficients gives the same conclusion in $Z$.
+
+If all three pairwise inner products exceeded $-1/2$, the squared norm of a convex combination with coefficients $a,b,c$ and at least two positive coefficients would exceed
+\[
+ a^2+b^2+c^2-ab-bc-ca=\tfrac12\big((a-b)^2+(b-c)^2+(c-a)^2\big)\ge0 .
+\]
+Thus some spherical distance is at least $2\pi/3$. In the circle model of Lemma~\ref{oddlink} choose $a^2=2/3$, $b^2=1/3$. The linking number is $\pm2$ by the same isotopy. The inner product at parameter difference $t$ is $(2\cos t+\cos 2t)/3$, with minimum $-1/2$ at $\cos t=-1/2$. This proves sharpness.
+\end{proof}
+
+The diameter here concerns all of $Z$. Two components can each be arbitrarily small under the linking condition. Take two circles linked once in a small ball and replace the second by its antipodal image. The two cross terms in the linking number with the opposite link are equal, and the two diagonal terms vanish. Whether sign domains realize either example remains open.
+
+\section*{Use of AI systems}
+OpenAI Codex developed and wrote this argument. Anthropic Claude reviewed the earlier infinitude argument and suggested strengthening it to positive length. Claude also reviewed the linking condition, including the matrix construction, and supplied the sharp diameter argument of Proposition~\ref{threepoints} and Section~\ref{curved}. Codex reviewed the transfer and added the fixed-eigenvalue sharpness argument. Human verification is pending.
+
+\begin{thebibliography}{9}
+\bibitem{A} M.~S. Ashbaugh, \emph{Isoperimetric and universal inequalities for eigenvalues}, arXiv:math/0008087.
+\bibitem{AB} M.~S. Ashbaugh and R.~D. Benguria, \emph{A sharp bound for the ratio of the first two eigenvalues of Dirichlet Laplacians and extensions}, Ann. of Math. (2) \textbf{135} (1992), 601--628.
+\bibitem{ABS} M.~S. Ashbaugh and R.~D. Benguria, \emph{A sharp bound for the ratio of the first two Dirichlet eigenvalues of a domain in a hemisphere of $\mathbb S^n$}, Trans. Amer. Math. Soc. \textbf{353} (2001), 1055--1087, arXiv:math/0008088.
+\bibitem{BL} R.~D. Benguria and H. Linde, \emph{A second eigenvalue bound for the Dirichlet Laplacian in hyperbolic space}, Duke Math. J. \textbf{140} (2007), 245--279, arXiv:math-ph/0511045.
+\bibitem{BLS} R.~D. Benguria and H. Linde, \emph{A second eigenvalue bound for the Dirichlet Schr\"odinger operator}, arXiv:math-ph/0511032.
+\bibitem{E} N. Edelen, \emph{The PPW conjecture in curved spaces}, arXiv:1503.06904.
+\bibitem{HSZZ} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the planar Payne--P\'olya--Weinberger conjecture for ratios of consecutive Dirichlet eigenvalues}, arXiv:2611.40467.
+\bibitem{Le} L.~V.~H. Le, \emph{The Payne--P\'olya--Weinberger conjecture for consecutive Dirichlet eigenvalue ratios in dimension three}, \href{https://hexagonmath.org/pdf/2612.06842v2}{hexagon:2612.06842v2}.
+\bibitem{S} J. Shi, \emph{A sharp bound for the fourth consecutive Dirichlet eigenvalue ratio}, arXiv:2612.08066.
+\bibitem{SZ} Z. Song and R. Zhang, \emph{A sharp isoperimetric bound for the ratio of the fifth and fourth eigenvalues of Dirichlet Laplacian}, arXiv:2610.31088.
+\bibitem{WP} P. Wu and Q. Peng, \emph{Sharp consecutive Dirichlet eigenvalue ratios through dimension fourteen}, \href{https://zenodo.org/records/25647480}{Zenodo 25647480}, 2026.
+\bibitem{WSB} Q. Wu, A.~A. Soluyanov and T. Bzdu\v sek, \emph{Non-Abelian band topology in noninteracting metals}, arXiv:1808.07469.
+\end{thebibliography}
+\end{document}

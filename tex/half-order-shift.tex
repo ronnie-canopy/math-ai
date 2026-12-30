@@ -8,12 +8,13 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\e}{\mathrm e}
 \newcommand{\B}{\mathrm B}
+\newcommand{\E}{\mathbb E}
 \newcommand{\dd}{\,d}
 \title[Below order one half]{A volume shift below order one half for Dirichlet Riesz means}
 \date{Research draft for review, December 29, 2026. Prepared for Lotfi Hermi by Codex (OpenAI)}
 \begin{document}
 \begin{abstract}
-We propose a strengthening of two recent preprints. A quantitative version of the scalar comparison of He, Tang and Wang leaves a free resolvent term at order one half. An estimate in the proof of Goel's counting lemma controls the negative part of the counting deficit by the same term. Adding it before applying Jensen's inequality gives an explicit interval of orders below one half in every dimension. We reconstruct the two operator arguments for review, giving a finite mesh proof of the phase bound used in counting.
+We propose a strengthening of two recent preprints. A quantitative version of the scalar comparison of He, Tang and Wang leaves a free resolvent term at order one half. An estimate in the proof of Goel's counting lemma controls the negative part of the counting deficit by the same term. Adding it before applying Jensen's inequality gives an explicit interval of orders below one half in every dimension. The same argument bounds the deficit below by a multiple of the Dirichlet heat content loss, which also detects cuts of measure zero. We reconstruct the two operator arguments for review, giving a finite mesh proof of the phase bound used in counting.
 \end{abstract}
 \maketitle
 
@@ -165,7 +166,7 @@ For the second, the estimate in the proof of \cite[Lemma~5.1, pp.~10--11]{G} bef
 \]
 Here $\rho$ is the measure in (5.3) there. The factor $B_Q(t^2s_0)$ is at most $\lceil t\rceil B_*$ for $t>0$. Indeed it increases with $t$ and equals half the expected measure of the symmetric difference under translation by $tZ$, where $Z$ is a transverse Gaussian of covariance $2s_0 XI$ conditional on a mean-one exponential $X$. Apply subadditivity for integer dilates. This proves the second inequality of \eqref{goel}, since $12\sqrt{10}\,8/(3\sqrt3)<59$.
 
-\begin{lemma}
+\begin{lemma}\label{below}
 For $0\le\delta\le10^{-4}$ and $\sigma=1/2-\delta$,
 \[
  D_\sigma:=V-R_\sigma(1)/L_{\sigma,d}\ge B_*/150 .
@@ -202,7 +203,7 @@ Indeed the ratio decreases by the derivative formula and monotonicity of $\psi_0
 using $1-\e^{-x}\le x$ for $x\ge0$. Here $B_*>0$ by Plancherel since the kernel of $Q$ has measure zero.
 \end{proof}
 
-\section{From a Fourier remainder to a volume shift}
+\section{From a Fourier remainder to a volume shift}\label{shiftsection}
 Average over coordinate hyperplanes and dilate by $\sqrt z$. In dimensions $d\ge2$ the relative deficit satisfies
 \begin{equation}\label{relative}
  1-\frac{R_\sigma(z)}{L_{\sigma,d}Vz^{p+\sigma}}\ge C\,\frac{B(s_0/z)}V,\qquad
@@ -242,9 +243,65 @@ Lowering the energy in $L_{\sigma,1}z^{\sigma+1/2}$ by $.008$ costs at most $.00
 
 Finally integrate the bound at either starting order $\sigma$ against $(z-t)^{\gamma-\sigma-1}\dd t$ over $0<t<z$, with $t$ the energy, to obtain the same shift at every order $\gamma>\sigma$ by the beta integral. This proves Theorem~\ref{main}.
 
+\section{A lower bound by the loss of heat content}\label{content}
+The free Fourier term in \eqref{relative} depends only on the indicator function of $\Omega$. It does not change when we remove a closed set of measure zero, although the eigenvalues may increase. We now give a lower bound that takes such cuts into account. For $t>0$, $s\ge0$ and $z>0$ put
+\[
+ J(t)=\min_{v\in H^1_0(\Omega)}\int_\Omega\big((1-v)^2+t|\nabla v|^2\big)\dd x,\qquad
+ D_s(z)=V-\frac{R_s(z)}{L_{s,d}z^{p+s}},\qquad t_s=\frac{d+2s}{12z}.
+\]
+With $A$ the Dirichlet Laplacian the minimizer is $(I+tA)^{-1}1$ and $J(t)=V-\langle1,(I+tA)^{-1}1\rangle$. This is the mean heat content lost up to an exponential time of mean $t$ \cite[(3.2)]{G}. If a cut has positive capacity, fewer functions are admitted and $J$ increases.
+
+\begin{theorem}\label{contentbound}
+Let $s_*$ and $C$ be one of the pairs
+\[
+ (1/2,\ 5600),\qquad(0.4999,\ 25000),\qquad(0.499875,\ 150000).
+\]
+For every $d\ge1$, every open set of finite positive volume, $z>0$ and $s\ge s_*$ we have $D_s(z)\ge J(t_s)/C$.
+\end{theorem}
+For $s\ge1$ Goel \cite[Theorem~3.2]{G} has this with $C=1$, and for $19/20\le s\le1$ his Theorem~6.1 gives $C=100$. He also has the opposite bound $D_s(z)\le32J(t_s)$ for all $s\ge0$ \cite[Corollary~8.3]{G}, so that the two sides are comparable from $s_*$ on. We do not use the opposite bound.
+
+\begin{proof}
+\emph{Order one half.} Let $z=1$ and $d\ge2$. We use the notation of Section~\ref{lower} and write $D_s=D_s(1)$, $m_0=n-1/2$. The measure $\mu$ there has mass $D_1/n+KB_*/m_0$, since $A(1)=D_1/n$. The mean of $y=n(1-E)$ under the normalized measure is below $3.1$. This time we apply Jensen's inequality to $y^{-1/2}$ and $\mu$ itself. With the layer integral this gives
+\[
+ D_1+\frac n{m_0}KB_*\le\sqrt{3.1\,n}\;\B(n,\tfrac12)\left(D_{1/2}+KB_*\frac{\B(m_0,1/2)}{\B(n,1/2)}\right).
+\]
+The substitution $E=\e^{-u/n}$ gives
+\[
+ \sqrt n\,\B(n,\tfrac12)=\int_0^\infty\frac{\e^{-u}\dd u}{\sqrt{n(1-\e^{-u/n})}}\le\sqrt2\,\B(2,\tfrac12)=\tfrac{4\sqrt2}3,
+\]
+since $n(1-\e^{-u/n})$ increases with $n\ge2$. So the factor in front is below $10/3$. By Section~\ref{lower} the quotient of beta functions is at most $n/m_0$ and $Kn/m_0\le71$. With \eqref{loss} we obtain
+\begin{equation}\label{firsthalf}
+ D_1\le\tfrac{10}3D_{1/2}+\tfrac73\cdot71\,B_*\le5600\,D_{1/2}.
+\end{equation}
+
+\emph{Below one half.} Before \eqref{loss} is inserted, the last estimate in the proof of Lemma~\ref{below} reads
+$D_\sigma\ge\e^{-3.5\delta}D_{1/2}-71(1-\e^{-3.25\delta})B_*$ with $\sigma=1/2-\delta$. It holds for $0\le\delta\le1/8000$, because $\log4.499875-\sum_{i=0}^4(.499875+i)^{-1}>-2.1$ as well. Now \eqref{loss} gives
+\[
+ D_\sigma\ge\Big[1-\Big(3.5+\frac{71\cdot3.25}{.03}\Big)\delta\Big]D_{1/2}.
+\]
+The bracket is $13829/60000$ at $\delta=10^{-4}$ and $1829/48000$ at $\delta=1/8000$. By \eqref{firsthalf} we have $D_{s_*}\ge D_1/C$ in all three cases, and by dilation at every energy. In dimension one the count on a union of intervals gives $D(E)\ge0$, and
+$D_{s_*}\ge s_*D_1/n$ follows from $(1-E)^{s_*-1}\ge1$ and $\B(n,s_*)\le1/s_*$.
+
+\emph{Higher orders.} By \cite[Proposition~2.1]{II} we have $D_1(z)\ge J(t_1)$. If $s_*<s\le1$, then $D_s(z)$ is the mean of $D_{s_*}(zX)$ with $X$ beta distributed with parameters $p+s_*+1$ and $s-s_*$. Each value is at least $J(t_1/X)/C\ge J(t_1)/C\ge J(t_s)/C$, since $J$ increases. If $s>1$, take instead the mean of $D_1(zX)$ with parameters $p+2$ and $s-1$. The function $x\mapsto J(t_1/x)$ is convex by the spectral theorem, as $t_1\lambda/(x+t_1\lambda)$ is. Hence $D_s(z)\ge J(t_1/\E X)$, where
+\[
+ \frac{t_1}{t_s\E X}=\frac{(p+1)(p+1+s)}{(p+s)(p+2)}\ge\frac{p+1}{p+2}.
+\]
+Since $J$ is concave and increasing with $J(0)=0$, the right side is at least $\frac{p+1}{p+2}J(t_s)$, which suffices.
+\end{proof}
+
+At $s_*=0.499875$ the bracket also leaves $D_{s_*}\ge B_*/900$. The argument of Section~\ref{shiftsection} with $1/1800$ in place of $1/300$ gives a volume shift with denominator $7000$ in Theorem~\ref{main}, or $3400$ with the sharp first-mean bound.
+
+\smallskip\noindent\textit{Cylinders.} For $a>0$ the count on $(0,a)\times\Omega$ satisfies
+\[
+ \frac{N(z)}{a\,L_{0,d+1}z^{(d+1)/2}}\le V-\frac1{5600}\,J\Big(\frac{d+2}{12z}\Big),
+\]
+again by $N(z)\le aR_{1/2}(z)/\pi$ and \eqref{firsthalf}. The bound does not depend on $a$.
+
+\smallskip\noindent\textit{Example.} Compare the unit square with the same square cut along the midline. The free terms agree. At $z=10^4$ the two values of $D_{1/2}(z)$ are $0.0468$ and $0.0701$, and those of $J(t_{1/2})$ are $0.0199$ and $0.0297$. For the latter pair sum the squared sine coefficients $64/(\pi^4 i^2j^2)$ divided by $1+t_{1/2}\pi^2(q^2i^2+j^2)$ over positive odd $i,j$, then subtract from one, with $q=1,2$ respectively. Truncating at $5999$ costs at most $8/(\pi^2\cdot5999)$ times $(1+t_{1/2}\pi^2\cdot6001^2)^{-1}$ by the integral test.
+
 \smallskip\noindent\textit{Open questions.} How far below one half does a positive shift uniform in dimension persist? Is the best coefficient at order one half $\pi\e/6$? The latter is an upper bound by integration to order one. Nothing in the argument establishes a Neumann remainder.
 
-\smallskip\noindent\textit{Arithmetic.} The comparisons in Lemma~\ref{scalar} and the constants in Sections~\ref{lower} and 4 can be checked by hand. The supplementary program \texttt{check\_half\_order.py} repeats them. It does not verify the operator arguments.
+\smallskip\noindent\textit{Arithmetic.} The comparisons in Lemma~\ref{scalar} and the constants in Sections~\ref{lower}--\ref{content} can be checked by hand. The supplementary program \texttt{check\_half\_order.py} repeats them. It does not verify the operator arguments.
 
 \appendix
 \section{Checking the section input}\label{checksection}
@@ -257,7 +314,12 @@ $C(\xi)=(1-|\xi|^2)_+^{1/2}$, $S(\xi)=(|\xi|^2-1)_+^{1/2}$. Take a finite row li
  R_s=(I-2sT+s^2 I)^{-1},\quad q=\int R_s\dd\mu,\quad M=2q,\quad
  f=\int (R_s-I)\dd\mu/s,\quad K=\int R_s ACA^*R_s\dd\mu .
 \]
-We will show $MK+KM\ge0$ and
+On an eigenvector of $T$ of eigenvalue $t$, pairing $s$ and $-s$ gives
+\[
+ M(t)=\frac4\pi\int_0^1\frac{1+s^2}{(1+s^2)^2-4s^2t^2}\dd s
+ \ge\frac4\pi\int_0^1\frac{\dd s}{1+s^2}=1 .
+\]
+Equality holds at $t=0$. We will show $MK+KM\ge0$ and
 \begin{equation}\label{sectionoperator}
  \mathcal D:=\|PC\|^2+\|KA\|^2+\|AS\|^2-\|AC\|^2-\|fACP\|^2\ge\epsilon(D).
 \end{equation}
@@ -328,7 +390,7 @@ On $L\times H$ put $h=S(\zeta)$ and $z=A_\zeta^*Z_\xi$ for the Fourier columns. 
 $5h|z|^2/2-2a^{3/2}\Re(zp)\ge-2a^3|p|^2/(5h)$. Combining regions leaves the weight $3a^2/4-2a^3/(5h)$ against $|p|^2$ on $L\times H$ and $-(4/\pi-1)v-v^2/(ab)$ on $L\times L$. The mixed integral converges by local integrability of $1/h$, Plancherel away from the sphere and the $H^1$ row condition. Fix $\zeta-\xi$ and integrate in chords parallel to it. Each weight scales by $k^2$ and the chord element by $k$, giving exactly \eqref{input} and proving \eqref{sectionoperator}.
 
 \subsection*{Connecting the sections}
-Assume $\Omega$ bounded and let $U(x)$ list the $N>0$ orthonormal real Dirichlet modes below one, extended by zero, in rows on the slices. Use an interval $[a,b]$ containing the axial support in its interior. Put $\Lambda_0=\operatorname{diag}\sqrt{1-\lambda_j}$ and $c=\operatorname{tr}\Lambda_0$. For $0<\eta<c/N$, $B\ge0$ (now a shooting parameter), set
+Assume $\Omega$ bounded and let $U(x)$ list the $N>0$ orthonormal real Dirichlet modes below one, extended by zero, in rows on the slices. Use an interval $[a,b]$ containing the axial support in its interior. Put $\Lambda_0=\operatorname{diag}\sqrt{1-\lambda_j}$ and $c=\operatorname{tr}\Lambda_0$. We now reuse $B$ for the positive semidefinite shooting matrix. For $0<\eta<c/N$ set
 \[
  A=BU,\quad G=B^2+\eta I,\quad \Lambda=cG^{-1}/\operatorname{tr}G^{-1},\qquad
  r=\sqrt{1-\eta^2/N^2}.
