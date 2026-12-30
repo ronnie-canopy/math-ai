@@ -2,6 +2,8 @@
 
 Prepared for Lotfi Hermi · 25 December 2026 · Codex
 
+For the twelve active drafts see the [29 December review](literature-review-dec29.md). The assessment below records the earlier four-draft stage.
+
 ## Editorial assessment
 
 Lead with the heat trace envelope and its sharp dimension-independent constant. Present the box classification separately, with a clear distinction between the reviewed cutoff at dimension 213 and the subsequent proposals. The Dirichlet low-index range and the dimension dependence of the Riesz shift deserve their own statements. Both use the heat estimate. A single error there could affect several papers.

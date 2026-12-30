@@ -20,7 +20,7 @@
 \keywords{Dirichlet Laplacian, eigenvalue means, Li--Yau inequality, Riesz means, heat trace, Faber--Krahn inequality}
 \begin{document}
 \begin{abstract}
-The Li--Yau inequality bounds the mean of the first $k$ Dirichlet eigenvalues of an open set of given volume from below by the semiclassical expression. We determine the largest constant, depending only on dimension and volume, that can be added to this bound for all $k$ in dimensions two to six. It is the constant forced by the ball at $k=1$. The proof combines a remainder term in Berezin's inequality for large $k$, Luttinger's inequality and an elementary bound for the heat trace of the ball for intermediate $k$, and an average of the Faber--Krahn inequality over cones in the space of eigenfunctions for the remaining small indices. In dimension six the fourth index requires a separate estimate on the three excited modes. Finitely many inequalities are verified in rational arithmetic. In every dimension $d\ge36$ the corresponding statement is false, and the ball with $k=d+1$ is a counterexample.
+The Li--Yau inequality bounds the mean of the first $k$ Dirichlet eigenvalues of an open set of given volume from below by the semiclassical expression. We determine the largest constant, depending only on dimension and volume, that can be added to this bound for all $k$ in dimensions two to six. It is the constant forced by the ball at $k=1$. The proof combines a remainder term in Berezin's inequality for large $k$, Luttinger's inequality and an elementary bound for the heat trace of the ball for intermediate $k$, and an average of the Faber--Krahn inequality over cones in the space of eigenfunctions for the remaining small indices. In dimension six the fourth index requires a separate estimate on the three excited modes. The finite checks for these dimensions use rational arithmetic. In every dimension $d\ge36$ the corresponding statement is false, and the ball with $k=d+1$ is a counterexample. For the sum of the first $k$ Weyl terms we obtain the sharp uniform shift $(\pi\ee/6)dV^{-2/d}$ per eigenvalue in all dimensions $d\ge2$, where $V$ is the volume. We determine the logarithmic asymptotics of the cost of replacing the integral by this sum.
 \end{abstract}
 \maketitle
 
@@ -52,7 +52,9 @@ The restriction on the dimension cannot be removed altogether.
 For the unit ball, $M_{d+1}>\Mst(d+1)$ if $2\le d\le35$, and $M_{d+1}<\Mst(d+1)$ if $d\ge36$. In particular the inequality of Theorem~\ref{main} is false in every dimension $d\ge36$.
 \end{theorem}
 
-The dimensions $7\le d\le35$ are not treated here. A shift that is valid in every dimension, namely $\frac{\pi\ee}6dV^{-2/d}$, is given in the companion paper \cite{riesz}, and $\pi\ee/6$ is the best constant of this form that is independent of $d$.
+The best Li--Yau shift for $7\le d\le35$ remains open here. A shift that is valid in every dimension, namely $\frac{\pi\ee}6dV^{-2/d}$, is given in the companion paper \cite{riesz}, and $\pi\ee/6$ is the best constant of this form that is independent of $d$.
+
+Section~\ref{discrete} gives the same uniform shift above the larger, discrete sum of the Weyl terms (Theorem~\ref{disc}). Theorem~\ref{cost} quantifies the difference between the two optimal coefficients.
 
 \subsection*{Method} Three arguments cover overlapping ranges of $k$, as follows.
 \begin{center}\begin{tabular}{cccc}\toprule
@@ -762,9 +764,152 @@ These are $376$ rational numbers.
 \]
 which is the bound for $\mathcal R$. The bounds for $P$ and $T$ in the last step for $k=4$ follow from $.18098<\arcsin q<.18100$ there by rational bounds for $\pi$ and square roots.
 
+\section{A shift for the discrete Weyl sum}\label{discrete}
+
+Goel \cite[Theorem~1.4]{G2} gives $\sum_{j\le k}\lambda_j\ge\sum_{j\le k}P_j$. The right side exceeds the Li--Yau integral. His proof of \cite[Corollary~1.6]{G2} bounds $\sum_{j\le k}(\lambda_j-P_j)$ below by $c_dV^{-2/d}k^{1+1/d}$ for all $k\ge C_d$, which for fixed $d$ and large $k$ is more than any fixed shift. The question here is a shift that holds for every $k$, with a constant that does not depend on the dimension. Goel \cite[Theorem~7.1]{G3} also gives an unshifted discrete comparison for Riesz means of orders at least $19/20$. We show that one can retain the full dimension-independent shift of \cite[Theorem~1.1]{riesz} after making this replacement. The dimension restriction matters here. On an interval $P_j=\lambda_j$.
+
+\begin{theorem}[computer assisted]\label{disc}
+For $d\ge2$, every open set of finite positive volume and every $k\ge1$,
+\[
+ \frac1k\sum_{j=1}^k(\lambda_j-P_j)\ \ge\ \frac{\pi\ee}6\,dV^{-2/d}.
+\]
+The coefficient is best possible uniformly in $d\ge2$. For each $2\le d\le6$ the best right side is $\lambda_1(B_V)-P_1$, where $B_V$ is the ball of volume $V$.
+\end{theorem}
+
+As in \cite[Corollary~1.7]{G2}, for every nonnegative decreasing convex $f$ we obtain
+\[
+ \sum_j f(\lambda_j)\le\sum_j f(P_j+\tfrac{\pi\ee}6 dV^{-2/d}).
+\]
+Indeed take the maximum of the differences from $kz$ over $k\ge0$ for $f(x)=(z-x)_+$, then integrate against the second derivative measure after subtracting the limit at infinity. A positive limit makes both sums infinite. For example in the plane the sharper fixed-dimensional bound gives
+\[
+ Z_\Omega(t)\le\frac{\exp(-t\lambda_1(B_V))}{1-\exp(-4\pi t/V)}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{disc}]
+In this section take $V=1$, $R$ the radius of $B_1$, $n=p+1$, $\kappa=\pi\ee$ and $\beta=\kappa/6$. Put $P_x=P_1x^{1/p}$ for $x\ge0$. The excess
+\[
+ E_k=\frac1k\sum_{j=1}^kP_j-\frac pnP_k
+ =\frac1k\sum_{j=1}^k\int_{j-1}^j(P_j-P_x)\,dx
+\]
+is positive and nonincreasing by concavity. For $2\le d\le6$, Theorem~\ref{main} therefore suffices, with equality at $k=1$ on the ball, since $E_k\le E_1=P_1/n$. In these dimensions $(\lambda_1(B_1)-P_1)/d>2.79$ by the Rayleigh bound below. In every dimension $d\ge2$, the trapezoidal rule as in \cite[(5.2)]{G2} gives $E_k\le P_k/(2k)$.
+
+\smallskip\noindent\textit{Two tests.}
+For the remaining dimensions set $b=1.424$ through dimension 44 and $b=\beta$ thereafter. It suffices to show
+\begin{equation}\label{goalD}
+ M_k\ge bd+P_k\min\{1,p/n+1/(2k)\}.
+\end{equation}
+For small $k$ use Faber--Krahn and Hong--Krahn--Szeg\H o, giving
+\[
+ M_k\ge\lambda_1(B_1)\big[1+(1-1/k)(2^{1/p}-1)\big].
+\]
+For larger $k$ put $z=bd+P_k$, $S(z)=R_1(z)/(L_1z^n)$, $L_1=((4\pi)^p\Gamma(n+1))^{-1}$. Since $L_1P_k^n=kP_k/n$, the inequality $kM_k\ge kz-R_1(z)$ gives \eqref{goalD} if
+\begin{equation}\label{goalY}
+ S(z)\le Y(z):=(1-bd/z)^n(1-n/(2k)),\qquad k=((z-bd)/P_1)^p>n/2 .
+\end{equation}
+Here $k$ can vary continuously in the test. By \cite[Proposition~2.1]{riesz}, a sufficient condition is
+\begin{equation}\label{goalJ}
+ \Lambda(z)(1-Y(z))^2/Y(z)\le1,\qquad \Lambda(z)=12zR^2/(d^2(d+2)).
+\end{equation}
+Once true, this persists at every larger $z$. Indeed $1/Y$ as a function of $x=1/z$ is the product of $(1-bdx)^{-n}$ and $(1-\tfrac n2(P_1 x/(1-bdx))^p)^{-1}$. Both are positive, convex and increasing. Thus $z(1/Y-1)$ increases with $x$ by the secant slope inequality, and $1-Y$ increases as well.
+
+\smallskip\noindent\textit{Dimensions 7 through 44.}
+Use the first test up to $k=K$ and \eqref{goalJ} from $z=z_0$ onwards, with
+\[
+\begin{array}{c|rrrr|rrrr}
+d&7&8&9&10&11\!:\!14&15\!:\!23&24\!:\!32&33\!:\!44\\\hline
+K&17&24&38&64&13n&13n&13n&13n\\
+z_0/d&\multicolumn{4}{c|}{b+P_K/d}&10&14&18&23.5
+\end{array}
+\]
+For reproducibility, put $R^2=\Gamma(n)^{1/p}/\pi$, $P_1=4\pi^2R^2$ and use Rayleigh's sum of inverse eighth powers as in \cite[Section~4]{riesz},
+\[
+ \lambda_1(B_1)>\lambda=R^{-2}\left(\frac{256p^4(p+1)^2(p+2)(p+3)}{5p+6}\right)^{1/4}.
+\]
+For each integer dimension in the table the following bounds suffice:
+\begin{align*}
+ \lambda/d-b-P_{n/2}/d &>.4,\\
+ \lambda[1+(1-1/K)(2^{1/p}-1)]/d-b-(p/n+1/(2K))P_K/d &>.08,\\
+ \Lambda(z_0)(1-Y(z_0))^2/Y(z_0)&<.992,\qquad z_0\ge bd+P_K .
+\end{align*}
+They follow by enclosing $\pi$ between $3.14159265$ and $3.14159266$ and positive roots to twelve decimal places. Up to $n/2$ use $P_k\le P_{n/2}$. From $n/2$ to $K$ the lower bound for $M_k$ minus the right side of \eqref{goalD} is concave in $\log k$, being a constant minus a sum of positive multiples of exponentials. Hence the two ends suffice.
+
+It remains to bridge $bd+P_K\le z\le z_0$ for $11\le d\le44$. In the proof of \cite[Theorem~1.1, Section~4]{riesz} the two affine lower bounds $\mathcal L,\mathcal U$ for $-\log[S(z)/(1-bd/z)^n]$ at the ends of each energy interval in Table~1 exceed $.041$ and have positive slopes in $d$. The same lower bound holds between the ends by the log concavity of the gamma tail used there. Below the first interval $S(z)/(1-bd/z)^n$ is nondecreasing for $z>bd$ by condition (L) there. Since $\exp(-.041)<25/26\le1-n/(2k)$, this proves \eqref{goalY}.
+
+\smallskip\noindent\textit{Dimensions at least 45.}
+For $k\le30n$ we have $\lambda_1(B_1)>\beta d+P_{30n}$. Here are details. Write $G=\exp((\log(\pi d))/d+1/(3d^2))$. Stirling gives $R^2/d\le G/(2\kappa)$ and $P_1/d\le2\pi G/\ee$. Both $G$ and $(30n)^{2/d}$ decrease. At $45,60,100$ the bounds for $G$ are $1.117,1.092,1.0593$, giving upper bounds $4.89,4.60,4.26$ for $\beta+P_{30n}/d$, respectively. On $[45,60]$ and $[60,100]$ the first-zero bound in \cite[Section~4]{riesz} gives, with $v=1/2-1/d$,
+\[
+ \lambda_1(B_1)/d\ge(2\kappa/G)(v+1.855(v/d^2)^{1/3})^2>5,\ 4.74
+\]
+respectively, using the left end for $v,G$ and the right end for $d^2$. From $100$ use $\kappa/2>4.269$.
+
+For $k\ge30n$ we may take $z>\lambda_1(\Omega)$ in \eqref{goalY}. Put $u=\kappa dn/(z-\beta d)$ and $U=u/\sqrt d$. At $u=8.5$ we have $k>(n/2.59)^p>500n$, so $Y\ge.999\exp(-8.5/6)>.242$ and
+\[
+ \Lambda(1-Y)^2/Y\le3(1.117)(1/8.5+1/141)(.758)^2/.242<1.
+\]
+By persistence this covers $u\le8.5$. For $u\ge8.5$ retain $.02$ in Steps 2--4 of the proof of \cite[Theorem~1.1, Section~4]{riesz}. More explicitly, for $t=n/(z-\beta d)$ and $T=(4\pi t)^pZ_{B_1}(t)$, Step 2 gives
+\[
+ \log\frac{S(z)}{(1-\beta d/z)^n}\le \log T+u/6+1.69+.0655\,U.
+\]
+For $U\ge13$ the right side is at most $-.01549\,U^2+1.69+.0655\,U<-.02$ by Step 3. In Step 4 the endpoint margins in the sufficient inequality are greater than $.02$ and $.1$. Adding $.02$ to its constant term preserves convexity after division by $u^{1/3}$ in the variable $\log u$, so the same estimate holds throughout. Now $\exp(-.02)<59/60\le1-n/(2k)$, proving \eqref{goalY}. Optimality follows since $E_k>0$ and the best Li--Yau coefficient tends to $\beta$ by \cite[Theorem~1.3]{riesz}.
+\end{proof}
+
+\subsection*{How much does discretization cost?}
+Let $r_d$ and $q_d$ be the infima over $k$ and unit-volume open sets of
+\[
+ g_k=\frac{M_k-(p/n)P_k}{d},\qquad g_k-E_k/d,
+\]
+respectively. Here $r_d$ is the coefficient of \cite[Theorem~1.3]{riesz}. Let $\alpha$ be the first positive zero of $\operatorname{Ai}(-x)$ and $x_*=(30\cdot2^{1/3}\alpha)^{3/5}$.
+
+\begin{theorem}\label{cost}
+As $d\to\infty$,
+\[
+ r_d-q_d=\left(\frac{4x_*}{\ee^2d^{2/5}}\right)^{d/2}\exp(o(d)).
+\]
+\end{theorem}
+\begin{proof}
+First locate any sequence for which $g_k=r_d+o(d^{-2/5})$. We claim that
+\begin{equation}\label{rank}
+ P_k\sim\frac{\kappa}{2x_*}d^{7/5},
+ \qquad k^{2/d}\sim\frac{\ee^2}{4x_*}d^{2/5}.
+\end{equation}
+The second follows from the first by Stirling. For the first, set $c=g_k+1/d$, $z=P_k+cd$ and $a=cd/z$. Then
+\[
+ R_1(z)\ge k(z-M_k)=k(P_k/n+1)>L_1P_k^n,
+ \qquad S(z)>(1-a)^n .
+\]
+By \cite[Theorem~1.3]{riesz},
+$c=\beta+\kappa f(x_*)d^{-2/5}+o(d^{-2/5})$, where $f(x)=x/45+2^{1/3}\alpha x^{-2/3}$ has its unique minimum at $x_*$.
+
+Write $\tau=\kappa d^2/(2z)$. The three small-$\tau$ cases of \cite[Section~5]{riesz} exclude $\tau=o(d^{3/5})$ also for this $c$. Indeed, for $\tau\le1$ the resolvent bound there gives $1-S>\tau/3$ for large $d$, while $na=\tau/6+o(\tau)$. For bounded $\tau\ge1$ the gamma estimate there with $\rho=1-d^{-1/4}$ gives $\limsup S/(1-a)^n\le\ee\Psi(1)/2<1$, with $\Psi$ the excursion transform of that proof. For $\tau\to\infty$ and $\tau=o(d^{3/5})$ the same estimate at $\rho=1$ gives
+\[
+ \log\frac{S}{(1-a)^n}\le-\alpha(2\tau)^{1/3}
+ +O(\log\tau+\tau d^{-2/5}+\tau^2/d).
+\]
+These three bounds require only $c=\beta+O(d^{-2/5})$.
+
+Pass to a subsequence with $\tau/d^{3/5}\to x\in(0,\infty]$. Take $t=p/P_k$, $u=\kappa dt$ and $T=(4\pi t)^pZ_{B_1}(t)$. Jensen and Luttinger give
+\[
+ T\ge(4\pi t)^pk\ee^{-tM_k}
+ =\frac{p^p}{\Gamma(p+1)}\exp(-p^2/n-dtg_k),
+ \qquad \log T+dtg_k\ge-O(\log d).
+\]
+If $x=\infty$, then $u\ge\tau$ and $u/d\le\kappa d/(2P_1)<2$ for large $d$. The oscillator estimate in Step 3 of \cite[Section~4]{riesz} gives $\log T+u/6\le-.013u^2/d$ (substitute $u/d\le2$ in the quadratic bound there). This contradicts the last display since $u/d^{3/5}\to\infty$ and $g_k-\beta=O(d^{-2/5})$. For finite $x$, $cd/z=o(1)$, so $u/d^{3/5}\to x$. The local expansion of $T$ in \cite[Section~5]{riesz} gives
+\[
+ \log T+dtg_k=-d^{1/5}\big[x(f(x)-f(x_*))+o(1)\big].
+\]
+This forces $x=x_*$, proving \eqref{rank}.
+
+Finally $0\le r_d-q_d\le E_1/d=P_1/(nd)=O(d^{-1})$. Choose a pair $(\Omega,k)$ within $\exp(-d^2)$ of each infimum. Both sequences therefore satisfy \eqref{rank}. By the chord and tangent inequalities on each unit interval,
+\[
+ \frac{P_k}{2pk}\le E_k\le\frac{P_k}{2k}.
+\]
+Indeed $P_j-P_x\ge(j-x)P'_j$ on $[j-1,j]$ and $P'_j\ge P'_k$. For the pair approximating $r_d$ we get $r_d-q_d\ge E_k/d-\exp(-d^2)$, and for the pair approximating $q_d$ we get $r_d-q_d\le E_k/d+\exp(-d^2)$. Substitution of \eqref{rank} on both sides proves the assertion.
+\end{proof}
+
 \subsection*{Supplementary material}
 \begin{sloppypar}
 The program \texttt{peak\_hand.py} carries out all heat comparisons for $d\ge3$ in Sections~\ref{heat} and~\ref{small} with rational numbers only. The program \texttt{check\_ball\_heat\_peak.py} repeats them in ball arithmetic at other times, and also verifies the bounds on $y_1$ in dimension six. With the option \texttt{-{}-every} it treats each index separately, without Lemma~\ref{ends}. The program \texttt{audit\_peak\_levels.py} confirms the three planar gaps and a longer list of eigenvalues in rational arithmetic, and \texttt{check\_five\_cap\_rational.py} confirms Lemma~\ref{cap} and \eqref{ratios}. The programs \texttt{check\_planar\_shift.py}, \texttt{check\_heat\_range.py} ($d=3,4$) and \texttt{check\_odd\_multiplier.py} ($d=5$) give an independent check of the inequality from several hundred zeros of Bessel functions, without Lemma~\ref{peak}. For Section~\ref{high} use \texttt{audit\_mean\_transition.py}. The earlier sweep \texttt{certify\_shift\_threshold.py} independently checks dimensions 2 through 150. For the cap estimates in dimension six and the constants derived from them use \texttt{audit\_six\_caps.py}, in rational arithmetic. The program \texttt{check\_six\_shift.py} repeats these estimates in ball arithmetic on a grid of angles. It also checks the older multiplier bound from $80000$ on and the earlier subdivisions for the signed parts and the strip.
+For Section~\ref{discrete}, \texttt{check\_discrete\_weyl.py} verifies the new endpoint comparisons in rational arithmetic. The heat bounds used there have separate checks in \cite{riesz}.
 \end{sloppypar}
 
 \subsection*{Use of AI systems}

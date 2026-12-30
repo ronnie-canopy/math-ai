@@ -48,7 +48,7 @@ V & Heat trace bounds of the same kind for powers of the Laplacian, in some rang
 
 \lead{How sure we are.} Two AI systems wrote the proofs and checked each other's work. No mathematician has reviewed them. Lean verifies how the theorem of paper I follows from Luttinger's inequality and two comparisons of eigenvalues, which it assumes. It does not verify those three inputs. The Lean code of He, Tang and Wang passed when we ran it, but their preprint is new and we know of no independent review.
 
-\lead{Whether it is new.} We have not found the rate growing with $d$ or its best constant elsewhere. We have not searched MathSciNet or zbMATH, and new preprints appear on Zenodo daily. Geisinger and Weidl already deduce your conjecture for $2\le d\le633$, and a preprint of Goel of 25 December implies it for $d\ge2$, if correct.
+\lead{Whether it is new.} We have not found the rate growing with $d$ or its best constant elsewhere. We have searched selected zbMATH titles but have no MathSciNet review, and new preprints appear on Zenodo daily. Geisinger and Weidl already deduce your conjecture for $2\le d\le633$, and a preprint of Goel of 25 December implies it for $d\ge2$, if correct.
 
 \lead{What would help most.} Please read Sections 1 to 4 of paper I, the first seven pages, or pass them to someone who can. The later papers build on them. If they hold, the next question is whether the result is known.
 
@@ -128,7 +128,7 @@ Paper I & 2.85 & 14.2 & 142\\
 1 & Heat trace bound (\texttt{heat-trace-bound}) & 19 & Closest to submission\\
 2 & P\'olya for rectangles and boxes (\texttt{polya-boxes}) & 11 & Nearly self-contained\\
 3a & Berezin volume shift (\texttt{berezin-volume-shift}) & 23 & Good, uses paper 1\\
-3b & Sharp shifts, dimensions 2 to 6 (\texttt{eigenvalue-mean-shifts}) & 15 & Good, uses paper 3a\\
+3b & Sharp shifts, dimensions 2 to 6 (\texttt{eigenvalue-mean-shifts}) & 18 & Good, uses paper 3a\\
 4 & P\'olya for low eigenvalues (\texttt{polya-low-eigenvalues}) & 23 & Good, much by computer\\
 5 & Moving domains (\texttt{moving-domains}) & 34 & Too long, little literature work\\
 6 & Position memory (\texttt{position-memory}) & 15 & Needs one leading theorem\\
@@ -200,7 +200,7 @@ $\pi\ee/6\approx1.42$. Section 4 proves the main theorem.
 \lead{Literature.} Goel's preprints overlap in method and partly in results. The comparison is in the introduction. That ellipsoids beat the ball at some orders above two (Theorem 1.5) was first posted by Goel on 26 December. Only the explicit order is ours. Corollary 7.1 and Theorem 1.7 of paper 4 use the same estimate for the first Riesz mean, from Goel’s comparison on random sections and the December 2026 preprint of Peteranderl (\href{https://arxiv.org/abs/2612.37724}{arXiv:2612.37724}). The status of those preprints should be followed.
 
 \subsection*{3b. Sharp shifts in dimensions two to six}
-\lead{Claim.} The best constant that can be added to the Li--Yau bound for all $k$ is the one forced by the ball at $k=1$ when $2\le d\le6$ (Theorem 1.1). This fails for every $d\ge36$ (Theorem 1.2).
+\lead{Claim.} The best constant that can be added to the Li--Yau bound for all $k$ is the one forced by the ball at $k=1$ when $2\le d\le6$ (Theorem 1.1). This fails for every $d\ge36$ (Theorem 1.2). The new Section 7 adds $(\pi\ee/6)dV^{-2/d}$ per eigenvalue to the sum of the Weyl terms for every $d\ge2$, strengthening Goel’s sum comparison. It uses the margins left over in Section 4 of paper 3a. Claude has checked them, and no person has.
 
 \lead{Check first.} Lemma 3.3, a short bound for the heat trace of the ball by looking at a Brownian bridge at one time. In the plane it leaves only steps that can be checked by hand. For $d\ge3$ see Lemma 3.2 and the 16 rational comparisons in Proposition 3.4. Then Section 4 at $d=6$, $k=4$. The proof first uses four eigenfunctions, then the three excited modes alone. Check the signed parts and the strip removed from the hemisphere. Corollary 2.2 gives hand proofs from $k=11,40,155,630,2700$ in dimensions two through six respectively. Section 5 reduces the transition at 36 to eight comparisons.
 

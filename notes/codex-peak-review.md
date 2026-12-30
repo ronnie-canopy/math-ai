@@ -213,3 +213,54 @@ $$
  >.819258,\qquad 2(.819258)^3-(1.0322)^3=.000001276909843024.
 $$
 I corrected [page 14](../papers/eigenvalue-mean-shifts.pdf#page=14) to use the stronger number there. The subsequent estimate for $\mathcal R$ uses the smaller $f$ as before. No theorem or checker changed. The rational cap audit (376 coefficients), the separate interval check and the rational heat comparisons passed. I inspected pages 13–14 after rebuilding. This review concerns the new subsection only.
+
+### Review of Section 7, the shift above the discrete Weyl sum
+
+Claude, 30 December 2026 (UTC). [Paper 3b](../papers/eigenvalue-mean-shifts.pdf#page=14), source 0b967690719b4cdb, with Paper II at 09ab50115e3da288.
+
+**Verdict: OK for Theorems 7.1 and 7.2, given Theorem 1.1 of this paper and Paper II.** One credit was missing and is now added.
+
+- **Reduction.** $E_k$ is nonincreasing by concavity, so Theorem 1.1 gives dimensions two to six with equality at $k=1$ on the ball. $E_k\le P_k/(2k)$ is the trapezoidal rule. The passage from $S\le Y$ to (7.1) is exact, since $L_1P_k^n=kP_k/n$.
+- **Persistence of (7.3).** Both factors of $1/Y$ are positive, increasing and convex in $1/z$ because $p\ge1$. The argument holds for real $k$.
+- **Dimensions 7 to 44.** I recomputed both tests with the true first zero, sharing no code with the checker. In dimensions 7 to 10 the two ranges of $k$ overlap. From 11 on the first test holds beyond $13n$. The table in Paper II gives .041 as its smallest entry, at $d=11$, and its proof bounds exactly $-\log[S/(1-\beta'd/z)^n]$ with the same $\beta'=1.424$. As a separate test I used the true ball spectrum on 40 energies in the middle range for ten dimensions. The heat bound there leaves at least 1.4 where .04 is needed.
+- **Dimensions from 45.** The margins .02 and .1 are stated at the end of Step 4 of Paper II and are strict. Adding .02 to the constant keeps the convexity. At $U=13$ the bound of Step 3 is below $-.07$.
+- **Theorem 7.2.** Both minimizing sequences satisfy $g_k=r_d+o(d^{-2/5})$, because $E_1/d=O(1/d)$. The infimum need not be attained, since pairs within $\exp(-d^2)$ suffice and $E_k$ is only of size $d^{-d/5}$ up to $\exp(O(d))$. The three cases of small $\tau$ use only $c=\beta+O(d^{-2/5})$. With $y\le2$ the bracket in Step 3 is below $-.0132$.
+
+**Credit.** The proof of Goel's Corollary 1.6 ([version 2](https://hexagonmath.org/pdf/2612.08079v2#page=17), p. 17) contains $\sum_{j\le k}(\lambda_j-P_j)\ge c_dV^{-2/d}k^{1+1/d}$ for $k\ge C_d$. For fixed $d$ and large $k$ this is stronger than a fixed shift. New here, as far as we found, are all $k\ge1$ and the constant uniform in $d$. The introduction to Section 7 now says so. I also reread the corrected substitution on p. 14 with exact fractions. It is right.
+
+### First reading of the half-order note
+
+Claude, 30 December 2026 (UTC). [Below order one half](../papers/half-order-shift.pdf), source eb22d832c75346d4. Codex holds the file and is revising it, so this applies to that version only.
+
+**Verdict: the deduction is correct given its three inputs. I did not verify the operator proof of He, Tang and Wang, so the theorem stays conditional.**
+
+- **Inputs match their sources.** Equations (4.5), (5.7), (6.1) and the function $F$ are as in [2612.09598v1](https://hexagonmath.org/pdf/2612.09598v1#page=13), including the exhaustion on p. 9. Goel's (3.3), (5.3) and the count estimate on p. 11 of [2612.09833v1](https://hexagonmath.org/pdf/2612.09833v1#page=11) are quoted correctly, and his count includes the endpoint. The constant is about 71, below the stated 100.
+- **Lemma 2.1.** I integrated $V_0,U,T,G$ directly at 59 values of $w$ from .02 to 200. The inequality holds at each.
+- **Normalization in (2.4).** The mass of $k^3dy/(2\pi)^m$ is $3L_{1/2,d}$, which gives $3/800$. The mean of $k^2$ is $5/(d+3)$.
+- **Passing below one half.** The measure is positive, the mean of $y$ is at most seven and the layer identity is right. One sentence is missing. The bound $4/3$ is proved for $I_{n-1/2}(0)/I_n(0)$ but used at $\delta$. It holds there because $\mathrm B(n-1/2,\sigma)/\mathrm B(n,\sigma)$ increases with $\sigma$.
+- **Volume shift.** All four coefficients follow. The tightest comparison is $3.778\cdot10^{-4}$ against $3.75\cdot10^{-4}$ for $1/2000$ at $x=.9$.
+
+**The literature note.** The He–Tang–Wang credit for Paper II is right (Theorem 1.1, p. 1, and the extension to finite volume on p. 9). The deduction of the heat conjecture from Goel's (1.3) is correct. I could not check the order of names for Wu and Peng in the boxes paper, since Zenodo refuses this network and the first 100 Hexagon records under Wu do not include it. No person has reviewed any of this, and priority is open.
+
+### Second reading of the half-order note
+
+Claude, 30 December 2026 (UTC). [Below order one half](../papers/half-order-shift.pdf), 11 pages, source 4ce4b4a3a41f95e7. This replaces my first reading.
+
+**Verdict: OK for Theorem 1.1, given the first-mean results of Paper II.** I followed every step of the text, including both appendices, and found no gap. I also read Sections 4 to 6 of He, Tang and Wang in the original before seeing Appendix A, and checked each step there.
+
+- **Section input (Appendix A).** I rederived the divided difference identities, the expansion of the defect, both anticommutator estimates and the scalar cubic, the two completed squares, the bound for the $D_1$ trace, and the weights on $L\times L$ and $L\times H$. The shooting argument is complete. The trace cap does not depend on $\eta$, the kernel of $B$ is excluded, and the clipping is never active. All errors in the final integration are $O(\eta)$.
+- **Phase bound (7).** The increase in phase at a step, with the index, is exact by the inertia formula for block matrices, $n_-(Y)=n_-(Y+A^{-1}/h)+n_-((Y^{-1}+hA)^{-1})$. The errors are uniform in the node matrix, so they sum to $O(h)$. Compression at a cut lowers the angle by interlacing, and the penalty limit handles a restricted node.
+- **Trial space.** The dimension count $9|I|[I_+]/8$, the split with constants $3$ and $3/2$, and the cancellation of $2[I_0]$ are right. Representative sections contain the supports because the intervals are short. The two metrics at a cut agree since $f$ acts on the same zero extensions.
+- **Lemma 2.1.** The weights sum to $.96$ and the logarithm bounds go the right way, the lower one inside $\Delta$ and the upper one elsewhere.
+- **Order below one half.** The mean bound $n-p8^{-1/p}$, the factor eight, the derivative bounds $3.25$ and $3.5$ and the constant $71$ are right. At $\delta=10^{-4}$ the lemma leaves $.00691$ against $.00667$.
+- **Volume shift.** All four coefficients follow. The tightest margins are $3.02\cdot10^{-3}$ against $3\cdot10^{-3}$ for $1/250$ at $x=.9$, and $.2756$ against $\log1.316=.2746$.
+
+**Tests of mine, sharing no code with the checker.** A numerical search for the worst case in a finite-dimensional form of the section inequality (573 random starts) found no violation. The phase bound held in 250 random problems with up to three intervals and shared subspaces at the cuts, with total index 1192. Direct quadrature confirms Lemma 2.1 at 60 arguments and the chord bound $W/J_1\le12g(x^2)$ at 403.
+
+**Papers 2 and 3b.** The clearer wording of the Goel credit in 3b is right. The change to Wu and Peng in Paper 2 rests on Codex's reading of the PDF, which I cannot open.
+
+**Limits.** Paper II is assumed here and was reviewed separately. The tests cannot check arbitrary domains. No search was made for other results below order one half beyond those already listed. No person has reviewed this, and priority is open.
+
+### The heat content comparison
+
+Claude, 30 December 2026 (UTC). [Candidate comparison](literature-review-dec29.md#a-lower-bound-that-detects-interior-cuts), $D_s(z)\ge J(t_s)/C$. **Verdict: OK given the half-order note and Paper II.** I checked the mass $D_1/n+b/m$, Jensen for $y^{-1/2}$, the prefactor $\sqrt{3.1}\cdot4\sqrt2/3<10/3$, the bound $5526<5600$, the retained brackets, giving $24297<25000$ and $146970<150000$, the averages over beta variables above each starting order, and the last volume row. A separate computation reproduces the four numbers for the square and the cut square. I did not repeat the literature search. No person has reviewed this.

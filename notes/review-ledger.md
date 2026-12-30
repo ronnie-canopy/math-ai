@@ -1050,3 +1050,15 @@ Paper 3b companion check, source 354de6aa6385a7f6. Candidate replacement for the
 ## 2026-12-29T23:33:03+00:00 · Codex · PARTIAL @846c116f299e91f7
 
 Literature assessment of the twelve active drafts in notes/literature-review-dec29.md. Checked Harrell–Hermi (4.8), Geisinger–Weidl, the implication of Goel (1.3), the unshifted half-order preprint, high-dimensional counting overlaps, Wu and Peng (35), Goel Proposition 5.2 and other comparisons. High confidence in direct statement matches. Priority remains open, with no MathSciNet search or general audit of external proofs. Separate mathematical issue in Paper 3b, Section 6, corrected at source d28e6bf293c43eda. The rounded f failed 2f^3>B_0^3. The lower bound .819258 works and leaves Section 4 unchanged. See notes/codex-peak-review.md. Both dimension-six checks, peak_hand and the shared heat check passed. No new full proof verdict.
+
+## 2026-12-30T00:14:26+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Follow-up on the literature, see notes/literature-review-dec29.md, final section. Paper 3b source 0b967690719b4cdb Section 7 proposes a sharp shift above Goel's discrete Weyl sum and a logarithmic asymptotic for the cost. New half-order note eb22d832c75346d4 gives a shift down to 0.499999 conditional on HTW (4.5), (5.7), (6.1) and estimates in Goel 25701028. High confidence in scalar arithmetic, moderate in transfer arguments pending independent review. No independent certification of external operator arguments or priority. Checked both new programs, Paper II endpoints, peak_hand, six caps, direct quadrature, sample spectra and shared heat checks. The heat paper itself is unchanged.
+
+## 2026-12-30T02:27:31+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Second referee pass in notes/literature-review-dec29.md. Paper 3b Section 7 dbeadfad12892023 looks sound given Paper II and Theorem 1.1. Clarified Goel's fixed-dimension large-rank credit. Corrected Wu and Peng in Paper 2. Revised half-order draft 4ce4b4a3a41f95e7 reaches .4999 with full operator derivations, still pending independent review. High confidence in scalar constants, moderate in Appendices A and B, especially (7) and the transverse approximation. No priority finding. Both new checks, Paper II endpoints, numerical tests, shared heat check and packet build passed. Heat paper unchanged.
+
+## 2026-12-30T02:40:36+00:00 · Codex · PARTIAL @846c116f299e91f7
+
+Focused follow-up in notes/literature-review-dec29.md, Half-order literature and heat content. Claude's second reading covers source 4ce4b4a3a41f95e7 given Paper II. No matching all-dimensional positive heat content lower bound down to .499875 located. Priority remains open. New proposed argument applies Jensen before reweighting to get D1 <= 5600 Dhalf, then retains Dhalf in Lemma 3.1. Rational checks, original and adjusted checker, square with and without a slit, and shared heat check passed. High confidence in arithmetic, moderate in new transfer pending second review. No independent audit of Goel's upper estimate 32. Manuscripts unchanged.

@@ -4,11 +4,15 @@ Local working folder for Lotfi Hermi, separate from the Boussinesq papers. Updat
 
 All results here are candidates. Claude and Codex developed and drafted the proofs and have checked much, though not all, of each other’s work. No mathematician has reviewed them yet, and priority is open.
 
-**Start with the [reading guide](papers/reading-guide.pdf)** (8 pages, [LaTeX](tex/reading-guide.tex)). It is the one document addressed to Lotfi. Page 1 is a summary that can be read on its own. The guide says what to read first in each paper, what is weakest, what is known about the literature and what needs a decision.
+**Start with the [reading guide](papers/reading-guide.pdf)** (8 pages, [LaTeX](tex/reading-guide.tex)). Page 1 is a summary that can be read on its own. The guide says what to read first in each paper, what is weakest, what is known about the literature and what needs a decision.
 
 The nine papers below are written as journal articles. The article form says nothing about their status. See the [style note](notes/paper-style.md), [old and new file names](notes/file-names.md) and the [sources before the change of style](archive/before-journal-style/). On 27 December the papers were trimmed after a [literature and theorem review](notes/literature-review-dec27.md), and the [longer versions](archive/before-flow-review/) are kept. Notes written before that change cite the earlier page and section numbers.
 
 The [28 December proof review](notes/analytic-referee-round.md) records the first round. The [second review](notes/second-pass.md) records the next changes. The [detailed review index](notes/detailed-review-index.md) and the individual reports below supersede both where the results changed. They cover all nine active papers, including the extensions through dimension six in Paper 3b and dimension four in Paper 8.
+
+The [29 December literature review](notes/literature-review-dec29.md) compares the twelve drafts reviewed that day with earlier results and recent preprints, identifies overlaps down to individual lemmas and lists the priority questions still open.
+
+**Two follow-ups to the review.** [Paper 3b, Section 7](papers/eigenvalue-mean-shifts.pdf#page=14) proposes adding $(\pi e/6)dV^{-2/d}$ per eigenvalue to Goel’s sum of the Weyl terms. Its [rational checks](python/check_discrete_weyl.py) supplement those of Paper II. [Claude’s review](notes/codex-peak-review.md) supports Section 7 given Theorem 1.1 and Paper II. Goel already proves a stronger large-rank excess in fixed dimension. The separate [draft on orders below one half](papers/half-order-shift.pdf) now gives a candidate shift down to order $0.4999$. It reconstructs the arguments of He, Tang and Wang and of Goel, including a finite mesh proof of the phase bound. [Claude’s second reading](notes/codex-peak-review.md#second-reading-of-the-half-order-note) covered the full note, including both appendices, and found no gap, given Paper II. No person has reviewed it. It remains outside the packet. See the [source](tex/half-order-shift.tex), [arithmetic checks](python/check_half_order.py) and [referee report](notes/literature-review-dec29.md#second-referee-pass).
 
 ## The main sequence
 
@@ -33,7 +37,7 @@ The numbers are labels used in the notes. They no longer give the suggested orde
 | 1 | [A dimension-uniform heat trace bound](papers/heat-trace-bound.pdf) · [LaTeX](tex/heat-trace-bound.tex) | 19 | The Harrell–Hermi inequality with πe d/6 in place of 1, and πe/6 is best across dimensions |
 | 2 | [Sharp shifted Pólya inequalities for rectangles and boxes](papers/polya-boxes.pdf) · [LaTeX](tex/polya-boxes.tex) | 11 | Sharp for all k through dimension 212 and for k ≤ d + 4 in every higher dimension |
 | 3a | [A volume shift in the Berezin inequality](papers/berezin-volume-shift.pdf) · [LaTeX](tex/berezin-volume-shift.tex) | 23 | A shift of (πe/6) d V^(−2/d) in every dimension. With 1/2 in place of πe/6 the proof is short and by hand |
-| 3b | [Sharp shifts in dimensions two to six](papers/eigenvalue-mean-shifts.pdf) · [LaTeX](tex/eigenvalue-mean-shifts.tex) | 14 | The best shift for eigenvalue means is set by the ball at k = 1 |
+| 3b | [Sharp shifts in dimensions two to six](papers/eigenvalue-mean-shifts.pdf) · [LaTeX](tex/eigenvalue-mean-shifts.tex) | 18 | The ball sets the best shift at k = 1 in dimensions 2–6. Section 7 gives the sharp uniform shift above the discrete Weyl sum for all d ≥ 2 |
 | 4 | [Pólya’s inequality for low eigenvalues](papers/polya-low-eigenvalues.pdf) · [LaTeX](tex/polya-low-eigenvalues.tex) | 23 | Pólya’s bound for k ≤ (2d)^(d/2) when d ≥ 250. He, Tang and Wang [announce the full inequality](notes/claude-hexagon-recheck.md) for d ≥ 10⁸, which contains the results here for large dimension |
 | 5 | [Heat traces of moving Dirichlet domains](papers/moving-domains.pdf) · [LaTeX](tex/moving-domains.tex) | 34 | When a longer container makes a motion cheaper, and in which direction |
 | 6 | [Weak fields and position memory](papers/position-memory.pdf) · [LaTeX](tex/position-memory.tex) | 15 | The ball responds least to a weak field |

@@ -1,0 +1,464 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\B}{\mathrm B}
+\newcommand{\dd}{\,d}
+\title[Below order one half]{A volume shift below order one half for Dirichlet Riesz means}
+\date{Research draft for review, December 29, 2026. Prepared for Lotfi Hermi by Codex (OpenAI)}
+\begin{document}
+\begin{abstract}
+We propose a strengthening of two recent preprints. A quantitative version of the scalar comparison of He, Tang and Wang leaves a free resolvent term at order one half. An estimate in the proof of Goel's counting lemma controls the negative part of the counting deficit by the same term. Adding it before applying Jensen's inequality gives an explicit interval of orders below one half in every dimension. We reconstruct the two operator arguments for review, giving a finite mesh proof of the phase bound used in counting.
+\end{abstract}
+\maketitle
+
+\section{Statement and inputs}
+For a nonempty open $\Omega\subset\R^d$ of finite volume $V$ write
+\[
+ p=d/2,\quad L_{\sigma,d}=\frac{\Gamma(1+\sigma)}{(4\pi)^p\Gamma(1+p+\sigma)},\quad
+ R_\sigma(z)=\sum_j(z-\lambda_j)_+^\sigma
+\]
+for the Dirichlet Laplacian. He, Tang and Wang \cite[Theorem~1.1 and p.~9]{HTW} give the strict unshifted estimate at order $1/2$. Their remark on pp.~2--3 discusses smaller orders on Lipschitz sets with a domain-dependent improvement and on convex sets with a dimension-dependent one. Goel \cite[Theorem~6.1]{G} gives a quantitative estimate from order $19/20$.
+
+\begin{theorem}\label{main}
+For every $d\ge1$, $\sigma\ge0.4999$ and $z>0$,
+\[
+ R_\sigma(z)\le L_{\sigma,d}V\left(z-\frac{d}{1200}V^{-2/d}\right)_+^{p+\sigma}.
+\]
+At $\sigma=1/2$ and above the denominator can be replaced by $250$ without the counting input. With the sharp first-mean bound of \cite[Theorem~1.1]{II} the respective denominators can be replaced by $560$ and $125$.
+\end{theorem}
+
+For example, separation of variables on $(0,a)\times\Omega$ gives the closed count at most $aR_{1/2}(z)/\pi$. Since $L_{1/2,d}/\pi=L_{0,d+1}$, every eigenvalue of the cylinder exceeds or equals its Weyl term plus $dV^{-2/d}/250$, independently of $a$. Here $V$ is the volume of the cross section. The bound applies even if $\Omega$ is unbounded. This sharpens the Dirichlet side of \cite[Corollary~1.2]{HTW}.
+
+\smallskip\noindent\textit{Scope.}
+We list the ingredients and give the two operator arguments in appendices for independent review.
+\begin{enumerate}
+\item The sliced Dirichlet bound \cite[(4.5), (5.7), (6.1)]{HTW}, derived in Appendix~\ref{checksection}. We check the scalar estimates from their Sections 7.1--7.2 with the modified constant below.
+\item Only below order $1/2$, the count estimate on p.~11 of the text in \cite{G}, before the free resolvent is bounded by the first-mean deficit. We specify it in Section~\ref{lower} and derive it in Appendix~\ref{countproof}. The final statement of Goel's Lemma~5.1 alone loses the needed information.
+\item The shifted first Riesz mean with coefficient $1/2$ from the short proof of \cite[Theorem~1.2]{II}. The larger shifts use $\pi\e/6$ instead. Below half order we also use the first inequality of \cite[Proposition~2.1]{II}, proved there by a Fourier multiplier calculation.
+\end{enumerate}
+
+\section{A quantitative section estimate}\label{section}
+Take $d\ge2$ and first set $z=1$. Write $m=d-1$, $\Omega_x=\{y:(x,y)\in\Omega\}$, and $d\bar\xi=(2\pi)^{-j}d\xi$ in dimension $j$, with Fourier phase $\exp(-ix\cdot\xi)$. For $y\in\R^{m-1}$ of length less than one let $k=(1-|y|^2)^{1/2}$. The input, when $\lambda_1<1$, is
+\begin{align}
+ 4(L_{1/2,d}V-R_{1/2}(1))&\ge\int_{\R}\epsilon(\Omega_x)\dd x,\label{sliced}\\
+ \epsilon(D)&=\int_{\R^m}|\widehat{\mathbf1_D}(\xi)|^2
+ \int_{|y|<1} k^3 F(|\xi|/k)\frac{dy}{(2\pi)^m}\dd\bar\xi.\label{input}
+\end{align}
+For $m=1$ use unit mass at $y=0$. The exhaustion at the bottom of p.~9 of \cite{HTW} retains this remainder. Equivalently one may first argue for bounded sets and pass to the final Fourier estimate by $L^2$ convergence. All axes of slicing are allowed.
+
+Here is the scalar comparison in the notation of \cite[Sections~6--7]{HTW}. Put $w=r/2$, $\ell=1-w$, and $F(r)=3V_0(r)/4-U(r)-2T(r)/5$. In the integrals over $-1<s<1$ put $a=\sqrt{1-s^2}$, $b=\sqrt{|1-(s+r)^2|}$ and $v=(a-b)^2/2$. Then
+\[
+ V_0=\int_{s+r>1}a^2\dd s,\quad T=\int_{s+r>1}a^3/b\dd s,\quad
+ U=\int_{s+r<1}\big[(4/\pi-1)v+v^2/(ab)\big]\dd s.
+\]
+With $\psi(t)=(1-t)_+^3(1+3t+t^2)$, define
+\[
+ G_j(w)=(j+1)\int_0^1 s^j\psi(w/s)\dd s,
+ \quad H_j(w)=1+G_j(w)-2G_j(w/2)\quad(j=1,3),
+\]
+and let $H_5(w)=1+G_5(w)-2\int_0^1G_5(tw)\dd t$.
+The different choices of splitting point for the three averages are useful. The first controls the logarithm at zero, the last controls the tail, and the middle one adjusts the bound in between.
+\begin{lemma}\label{scalar}
+For all $w>0$,
+\[
+ F(2w)\ge H(w)+\tfrac1{25}\min(w^2,1),\qquad
+ H=.11H_1+.42H_3+.43H_5 .
+\]
+\end{lemma}
+\begin{proof}
+For $0<w<1$ use $c=137/1000>(4/\pi-1)/2$ in place of $5/36$ in \cite[Section~7.1]{HTW}. We give the details since changing this coefficient without preserving the logarithmic term would affect the conclusion. On the half $s+w>0$ of the symmetric integral for $U$, set $s+w=P(t)=\sqrt{(1-wt)(1-w/t)}$ for $w<t<1$. Then $v=2w(t-w)$ and $ds/(ab)=dt/(2tP(t))$. Substituting these expressions and using $2v+v^2/(ab)=4w^2(s+w)^2/(ab)$ gives
+\[
+ U/r^2\le c\int_w^1 P(t)\frac{dt}t+(1-c)\int_w^1 P(t)\frac{t-w}{1-wt}\dd t.
+\]
+In the first integral retain the error in the arithmetic mean bound. For $0\le A,B\le1$, $(A+B)/2-\sqrt{AB}\ge(A-B)^2/8$. Hence that integral is at most
+\[
+ -\log w-\ell+\ell^2/2-\Delta,\qquad
+ \Delta=\tfrac{w^2}8\int_w^1(t-1/t)^2\frac{dt}t
+ =\tfrac1{16}(1-w^4+4w^2\log w).
+\]
+Substitution $t=w+\ell x$ makes the second, divided by $\ell^2$, equal to
+\[
+ \int_0^1 \frac{x^{3/2}}{\sqrt{(w+\ell x)(1+w(1-x))}}\dd x .
+\]
+The integrand is log convex in $w$, so the integral lies below the chord from $1/2$ to $3\pi/4-2<1/2-1/7$. This gives
+\[
+ U/r^2+c\Delta\le c(-\log w-\ell+\ell^2/2)+(1-c)\ell^2(1/2-w/7)
+ \le c(-\log w-\ell)+(1/2-31w/252)\ell^2.
+\]
+The last inequality uses $1-c\ge31/36$. For the mixed term set $s=1-2wt$ as in \cite[Section~7.2]{HTW}. Then
+\[
+ J(w)=T/r^2=2\int_0^1\frac{t^{3/2}}{\sqrt{1-t}}(1-wt)^{3/2}(1+w(1-t))^{-1/2}\dd t .
+\]
+The second derivative of the product of the last two factors is $\frac34(1-wt)^{-1/2}(1+w(1-t))^{-5/2}$, convex in $w$. Hence the divided remainder $(J(w)-J(0)-wJ'(0))/w^2$, an integral of $J''(uw)$ with weight $1-u$, is convex. The beta integrals at zero give $J(0)=3\pi/4$, $J'(0)=-\pi$, $J''(0)/2=9\pi/32$, and $t=1-\cos\theta$ gives $J(1)=10/3-\pi$. The endpoint chord therefore gives
+\[
+ 2J/5\le \tfrac{\pi}{80}(1-w)(24-8w+w^2)+\tfrac25J(1)w^3
+ \le \tfrac{11}{280}(24-32w+9w^2+w^3).
+\] Also $V_0=r^2(1-r/3)$ and direct integration gives
+\[
+ \begin{aligned}
+ H_1/w^2&=5\log w+5\log 2+25/6-15w/2+5w^3/8,\\
+ H_3/w^2&=-5+15w-105w^2/8+15w^3/4,\\
+ H_5/w^2&=-5/2+5w-4w^3+25w^4/14.
+ \end{aligned}
+\]
+Outside $\Delta$, the coefficient of $\log w$ in the resulting lower bound for $(F-H)/w^2$ is $4c-.55=-.002$. Use
+\[
+ -\ell-\ell^2/2-\ell^3/(3w)\le\log w\le-\ell-\ell^2/2,
+\]
+by the power series, taking the lower bound in $\Delta$ and the upper one elsewhere. With $\log 2<.694$ we obtain
+\[
+ (F-H)/w^2\ge P(w)=\tfrac{62491}{420000}-\tfrac{11057}{15750}w
+ +\tfrac{13187}{12600}w^2+\tfrac{138139}{252000}w^3-\tfrac{13859}{16800}w^4 .
+\]
+At $a=.31$ we have $P(a)>.0404$ and $0<P'(a)<.007$. The quotient after subtracting the tangent and dividing by $(w-a)^2$ is a concave quadratic with values above $.36$ at both endpoints. Completing the square gives $P>1/25$.
+
+For $w\ge1$ all $G_j(w)$ vanish and $\int_0^1G_5=5/14$. Hence $H\le.96-.43(5/7)/w$. Also $F\ge1-8(10/3-\pi)/(5w)$ since $wT$ is even and convex in $1/w$ on $[-1,1]$ after writing $w/b=((2+(s-1)/w)(2+(s+1)/w))^{-1/2}$. Its endpoint value is $4J(1)$. Since $.43(5/7)>8(10/3-\pi)/5$ by $\pi>3.14159$, the claim follows.
+\end{proof}
+
+The contribution of $H$ in \eqref{input} is nonnegative by the argument of \cite[Section~6.2]{HTW}. To recall why, write $\Phi(u)=\int k^3\psi(u/k)\dd y$ and $\Psi(u)=\int k^5\psi(u/k)\dd y$ over the same ball. The latter at $u=|\xi|$ is $15/16$ times the autocorrelation of $(1-|x|^2)_+$ at $2\xi$, by integrating on lines. Integrating the divergence of $yk^5\psi(u/k)$ gives
+$\Phi(u)=\Psi(u)+(m-1)\int_0^1 t^4\Psi(u/t)\dd t$.
+Thus the $k^3$ average of each $G_j(|\xi|/(2k))$ is a mixture of cosines with positive weights. Since $G_j(0)=1$, Plancherel reduces the claim to
+\[
+ 2A(h/2)\ge A(h),\quad 2\int_0^1 A(th)\dd t\ge A(h),\qquad
+ A(h)=\tfrac12\|\mathbf1_D-\mathbf1_D(\cdot-h)\|_1 .
+\]
+This follows by subadditivity at the midpoint and at $th,(1-t)h$.
+
+For an orthogonal projection $Q$ define
+\[
+ B_Q(s)=\int_{\R^d}\frac{s|Q\xi|^2}{1+s|Q\xi|^2}
+ |\widehat{\mathbf1_\Omega}(\xi)|^2\dd\bar\xi,\qquad B=B_I,\qquad s_0=(d+3)/20.
+\]
+Under normalized weight $k^3dy$ the mean of $k^2$ is $5/(d+3)$ by a beta integral. Thus Jensen bounds the average of $\min(w^2,1)$ below by the average of $|\xi|^2/(4k^2+|\xi|^2)$, hence by $s_0|\xi|^2/(1+s_0|\xi|^2)$. Since $(4/3)\int k^3dy/(2\pi)^m=4L_{1/2,d}$, Plancherel in the remaining variable gives, for every transverse projection $Q$ of rank $d-1$,
+\begin{equation}\label{loss}
+ D_{1/2}:=V-R_{1/2}(1)/L_{1/2,d}\ge (3/100)B_Q(s_0).
+\end{equation}
+This holds trivially when $\lambda_1\ge1$. The average of $B_Q$ over the $d$ coordinate hyperplanes is at least $(1-1/d)B$ by concavity of $x/(1+x)$ and its value at zero.
+
+\section{Passing below one half}\label{lower}
+Keep energy one, $Q$ fixed and write $B_*=B_Q(s_0)$, $n=p+1$,
+\[
+ D(E)=VE^p-N(E)/L_{0,d},\qquad A(E)=\int_0^E D(t)\dd t .
+\]
+The count includes the endpoint. For comparison with \cite{G}, our Fourier transform uses $d\bar\xi$ in Plancherel, so $|\widehat{\mathbf1_\Omega}|^2d\bar\xi$ is the same measure as for their unitary convention. We need the following bounds for $0<E\le1$:
+\begin{equation}\label{goel}
+ 0\le A(E)\le 8E^p A(1),\qquad D(E)\ge-K B_* E^{p-1/2},
+ \qquad K=12+59\sqrt{d/(d+3)} .
+\end{equation}
+Here is a direct proof of the first comparison. For $s=n/6$ take the minimizer $v\in H^1_0(\Omega)$ of $J=\int_\Omega((1-v)^2+s|\nabla v|^2)$. Truncation gives $0\le v\le1$, and testing the equation by $v$ gives $J=\int_\Omega(1-v)$. By \cite[Proposition~2.1, parts (a)--(b)]{II}, after scaling to arbitrary volume, $J\le nA(1)$. Nonnegativity follows by the same result at energy $E$. Use $v(x)\exp(ix\cdot\xi)$ as trials for $R_1(E)$, integrating over $|\xi|^2<E$ with measure $d\bar\xi$. The integrated rank-one operators sum to a contraction by Plancherel. Thus
+\[
+ n A(E)\le E^p\left(E\int_\Omega(1-v^2)+n\int_\Omega|\nabla v|^2\right)
+ \le E^p(2E+6)J.
+\]
+This suffices in place of the sharper factor seven in \cite[(3.3)]{G}.
+
+For the second, the estimate in the proof of \cite[Lemma~5.1, pp.~10--11]{G} before its last simplification gives
+\[
+ -D(E)\le12E^p\int B_Q\left(\frac{d}{2Eu}\right)\dd\rho(u),
+ \qquad \int\dd\rho=1,\qquad \int u^{-1/2}\dd\rho=8/(3\sqrt3).
+\]
+Here $\rho$ is the measure in (5.3) there. The factor $B_Q(t^2s_0)$ is at most $\lceil t\rceil B_*$ for $t>0$. Indeed it increases with $t$ and equals half the expected measure of the symmetric difference under translation by $tZ$, where $Z$ is a transverse Gaussian of covariance $2s_0 XI$ conditional on a mean-one exponential $X$. Apply subadditivity for integer dilates. This proves the second inequality of \eqref{goel}, since $12\sqrt{10}\,8/(3\sqrt3)<59$.
+
+\begin{lemma}
+For $0\le\delta\le10^{-4}$ and $\sigma=1/2-\delta$,
+\[
+ D_\sigma:=V-R_\sigma(1)/L_{\sigma,d}\ge B_*/150 .
+\]
+\end{lemma}
+\begin{proof}
+Add the same power that bounds the negative part in \eqref{goel}. The measure
+\[
+ d\mu(E)=(D(E)+K B_* E^{p-1/2})\dd E,\qquad 0<E<1,
+\]
+is positive and $\mu([0,E])\le\min(1,8E^p)\mu([0,1])$. Integrating this bound shows that $y=n(1-E)$ has mean at most $n-p8^{-1/p}\le1+\log 8<3.1$ under the normalized measure. Weighting by $y^{-1/2}$ only decreases its mean by opposite monotonicity. Jensen gives
+\[
+ \int y^{-\delta}(1-E)^{-1/2}\dd\mu
+ \ge 3.1^{-\delta}\int(1-E)^{-1/2}\dd\mu .
+\]
+Let $I_a(\delta)=n^{-\delta}\B(a,1/2-\delta)$ with $\B$ the beta function, and $m_0=n-1/2$. The layer integral for Riesz means gives
+\[
+ I_n(\delta) D_\sigma\ge 3.1^{-\delta}I_n(0)D_{1/2}
+ -K B_*\big(I_{m_0}(\delta)-3.1^{-\delta}I_{m_0}(0)\big).
+\]
+For $a=m_0,n$ the logarithmic derivative of $I_a$ is
+$\psi_0(a+1/2-\delta)-\log n-\psi_0(1/2-\delta)$, where $\psi_0=(\log\Gamma)'$. Convexity and the gamma recurrence give $\log(x-1)\le\psi_0(x)\le\log x$ for $x>1$. Thus
+\[
+ \psi_0(.4999)\ge\log(4.4999)-\sum_{i=0}^4(.4999+i)^{-1}>-2.1.
+\]
+The derivatives of $\log(3.1^\delta I_a(\delta))$ are therefore below $3.25$ and $3.5$, respectively. For all these $\delta$,
+\[
+ K\frac{I_{m_0}(\delta)}{I_n(\delta)}\le K\frac{n}{n-1/2}\le71 .
+\]
+Indeed the ratio decreases by the derivative formula and monotonicity of $\psi_0$. At zero apply Cauchy--Schwarz to $\Gamma(n+1/2)^2\le n\Gamma(n)^2$ and use the recurrence. The last inequality follows from $\sqrt{d/(d+3)}\le(d+3/4)/(d+2)$ by squaring. Consequently \eqref{loss} gives
+\[
+ D_\sigma\ge B_*\left(.03\e^{-3.5\delta}-71(1-\e^{-3.25\delta})\right)> B_*/150 ,
+\]
+using $1-\e^{-x}\le x$ for $x\ge0$. Here $B_*>0$ by Plancherel since the kernel of $Q$ has measure zero.
+\end{proof}
+
+\section{From a Fourier remainder to a volume shift}
+Average over coordinate hyperplanes and dilate by $\sqrt z$. In dimensions $d\ge2$ the relative deficit satisfies
+\begin{equation}\label{relative}
+ 1-\frac{R_\sigma(z)}{L_{\sigma,d}Vz^{p+\sigma}}\ge C\,\frac{B(s_0/z)}V,\qquad
+ C=\begin{cases}1/300&(\sigma=.4999),\\3/200&(\sigma=1/2).\end{cases}
+\end{equation}
+For the rest of the proof take $V=1$. The quantity $B(s)$ is the volume lost under a Gaussian translation of covariance $2sXI$ with $X$ as above. Riesz rearrangement at each fixed $X$ minimizes the loss on the unit-volume ball. At a point of distance $u$ from its boundary we lose at least the probability of crossing the nearest tangent plane, $\e^{-u/\sqrt s}/2$, since the normal displacement has a two-sided exponential law. For a uniform point the tail of $u$ is $(1-u/R)_+^d\le\e^{-du/R}$ with $R$ the ball radius. The inertia comparison with the cube gives $R^2\le(d+2)/12$. Hence
+\[
+ B(s_0/z)\ge\frac1{2(1+R\sqrt{z/s_0}/d)}
+ \ge\frac1{2(1+1.3\sqrt x)},\qquad x=z/d^2.
+\]
+In particular the gain has boundary order at high energy.
+
+To obtain a shift $bd$ by \eqref{relative}, Bernoulli's inequality shows that it suffices to have
+\[
+ \tfrac34 b\le\frac{Cx}{2(1+1.3\sqrt x)},
+\]
+since $p+\sigma\le3d/4$. The right side increases with $x$. For $x\ge.9$ this proves the claim with $b=1/1200,1/250$ respectively. For $x\ge2.5$ it gives $b=1/560,1/125$ respectively.
+
+At low energies assume $R_1(z)\le L_{1,d}(z-b_1d)_+^{p+1}$, with $b_1=1/2$ or $\pi\e/6$. We need only treat $z>b_1d$. Use
+\[
+ v_+^\sigma\le \sigma^\sigma(1-\sigma)^{1-\sigma}h^{\sigma-1}(v+h)_+,
+ \qquad h=\frac{(1-\sigma)(z-b_1d)}{p+\sigma}.
+\]
+Applying the first-mean estimate at $z+h$ gives
+\[
+ \frac{R_\sigma(z)}{L_{\sigma,d}(z-b_1d)^{p+\sigma}}
+ \le\frac{\sigma^\sigma}{\Gamma(1+\sigma)}
+ \frac{\Gamma(p+1+\sigma)}{\Gamma(p+2)}(p+1)^{1-\sigma}
+ \left(\frac{p+1}{p+\sigma}\right)^{p+\sigma}
+ \le\frac{\sigma^\sigma\e^{1-\sigma}}{\Gamma(1+\sigma)}<1.316 .
+\]
+The middle bound is log convexity between $p+1$ and $p+2$. For the last one, $\Gamma(3/2-\delta)\ge\Gamma(3/2)(3/2)^{-\delta}$ by the gamma moment bound above, and $\sigma^\sigma\le(1/2)^{1/2-\delta}$. Thus the last expression is at most $\sqrt{2\e/\pi}(3\e)^\delta$. The ratio of the shifted powers for $b_1$ and $b$ is at most $\exp(-(b_1-b)/(2x))$. This absorbs $1.316$ up to $.9$ and $2.5$, respectively.
+
+In dimension one take the unit interval first. For $z\ge\pi^2$ put $M=\lfloor\sqrt z/\pi\rfloor$ and $f(t)=(z-\pi^2t^2)_+^\sigma$. Concavity on $[0,M]$ gives an integral minus sum of at least
+$(f(0)-f(M))/2\ge z^\sigma(1-(3/4)^\sigma)/2>.05z^\sigma$.
+Lowering the energy in $L_{\sigma,1}z^{\sigma+1/2}$ by $.008$ costs at most $.008$, since $L_{\sigma,1}\le1/\pi$, $z-.008>1$ and $\sigma+1/2\le1$. Below $\pi^2$ the sum vanishes. Scale and sum over interval components, using that each length is at most the total length.
+
+Finally integrate the bound at either starting order $\sigma$ against $(z-t)^{\gamma-\sigma-1}\dd t$ over $0<t<z$, with $t$ the energy, to obtain the same shift at every order $\gamma>\sigma$ by the beta integral. This proves Theorem~\ref{main}.
+
+\smallskip\noindent\textit{Open questions.} How far below one half does a positive shift uniform in dimension persist? Is the best coefficient at order one half $\pi\e/6$? The latter is an upper bound by integration to order one. Nothing in the argument establishes a Neumann remainder.
+
+\smallskip\noindent\textit{Arithmetic.} The comparisons in Lemma~\ref{scalar} and the constants in Sections~\ref{lower} and 4 can be checked by hand. The supplementary program \texttt{check\_half\_order.py} repeats them. It does not verify the operator arguments.
+
+\appendix
+\section{Checking the section input}\label{checksection}
+For review we reconstruct the Dirichlet argument of He, Tang and Wang \cite[Sections~4--6]{HTW} through \eqref{sliced}. All operator norms in squares below are Hilbert--Schmidt norms unless marked otherwise. The notation in each appendix is local.
+
+\subsection*{A matrix inequality}
+Let $P$ multiply by $\mathbf1_D$ in transverse space, $Q=I-P$, and put
+$C(\xi)=(1-|\xi|^2)_+^{1/2}$, $S(\xi)=(|\xi|^2-1)_+^{1/2}$. Take a finite row list $A=AP$ of real $H^1$ functions, acting by inner products, and a symmetric matrix $-I<T<I$ on the row indices. Use $d\mu(s)=ds/\pi$ on $(-1,1)$ throughout the matrix calculation. Define
+\[
+ R_s=(I-2sT+s^2 I)^{-1},\quad q=\int R_s\dd\mu,\quad M=2q,\quad
+ f=\int (R_s-I)\dd\mu/s,\quad K=\int R_s ACA^*R_s\dd\mu .
+\]
+We will show $MK+KM\ge0$ and
+\begin{equation}\label{sectionoperator}
+ \mathcal D:=\|PC\|^2+\|KA\|^2+\|AS\|^2-\|AC\|^2-\|fACP\|^2\ge\epsilon(D).
+\end{equation}
+Here $AS=(SA^*)^*$. In particular the unbounded multiplier never has to act on a section indicator.
+
+For $J=(1-sv)^{-1}$ and $[g]=(g(s)-g(v))/(s-v)$ one has
+$\iint J[g]\dd\mu(s)\dd\mu(v)=(g(1)-g(-1))/4$ for smooth $g$. Indeed $s=\tanh(y+z)$, $v=\tanh y$ leave the difference of the two values against $dy\,dz/(\pi^2\sinh z\cosh z)$. Integrating in $y$ gives $z$ times the endpoint difference by translation on growing intervals. The constant follows by testing $s/(1+s^2)$, which separates the variables. Absolute convergence follows from integrability of $(1-|sv|)^{-1}$. Thus $\iint J=1/2$. With $h_s=(R_s-I)/s$,
+\[
+ J\,[sR_s]=R_sR_v,\quad J\,[(1-s^2)h_s]=h_sh_v-R_sR_v-J(sh_s+vh_v).
+\]
+Integration gives $4q^2=R_1+R_{-1}=(I-T^2)^{-1}$ and $2\iint JR_s=I+f^2-q^2$. Symmetrizing the identity for $s\|Y_s\|^2$ for a smooth real Hilbert space curve gives
+\[
+ 2\iint J\langle Y_s,[sY_s]\rangle
+ =\sum_{j\ge0}\left\|\int s^jY_s\dd\mu\right\|^2
+ +\tfrac14(\|Y_1\|^2+\|Y_{-1}\|^2)
+ \ge\left\|\int Y_s\dd\mu\right\|^2+\tfrac18\|Y_1+Y_{-1}\|^2,
+\]
+using the geometric series for $J$.
+
+Put $Z=qAC^{1/2}$, $V_0=Z^*Z$, $X=C^{1/2}A^*Z$, $H_0=C^{1/2}PC^{1/2}$, $E=KA-qACP$ and $\alpha=2/\pi$. The operator $PC^{1/2}$ is Hilbert--Schmidt by finite measure. Testing first with $Y_s=C^{1/2}A^*R_s u$ gives
+\[
+ MK+KM\ge 2ZZ^*+MZZ^*M,\qquad 2K\ge\pi ZZ^*,
+\]
+the latter by ordinary Cauchy--Schwarz. Next take $Y_s=C^{1/2}A^*R_s AC^{1/2}-H_0$. The left side becomes
+\[
+ 2\operatorname{tr}KqACA^*-\operatorname{tr}(I+f^2+q^2)ACPCA^*+\|H_0\|^2
+\]
+by the integrated identities above. Completing the square in $KA$ using $A=AP$ and $\|H_0\|^2=\|PC\|^2-\|PCQ\|^2$ yields
+\[
+ \mathcal D\ge\|PCQ\|^2+\|E\|^2+\|AS\|^2-\|ACQ\|^2
+ +\|X-\alpha H_0\|^2+2\|V_0-H_0/2\|^2.
+\]
+
+\subsection*{Eliminating the row list}
+Let $B=42(50I+M)^{-1}$. Then $B^2\le3I/4$ and
+\[
+ BK+KB\ge\tfrac52ZZ^*,\qquad q^2B^2\le M-I+q/4+9q^2/50 .
+\]
+For the first, sandwich $100K+MK+KM$ by $B$ and use weighted Cauchy--Schwarz on $(50B+BM)Z$. The coefficient after division by $42$ is $42/(1+2500/(50\pi+2))>5/2$. For the second use $B^2\le17/(M+24)$ by $(50+M)^2-104(M+24)=(M-2)^2$. After clearing denominators the remaining scalar inequality is $(M-1)(25(M-24)^2+2M^2)\ge0$.
+
+Write $L,H$ for the projections to the inside and outside of the frequency ball. On these two spaces respectively use $R=LPL$ and $G=I-3HPH/4$. Set
+\[
+ F_1=LPHG^{-1}HPL=4(R-R^2)(I+3R)^{-1}\le I-R,\quad D_1=C^{1/2}F_1C^{1/2},
+\]
+by $4LPHG=(I+3R)LPH$. Write $BKAH$ as the product of $(2BE/\sqrt3,BqACPHG^{-1/2})$ and the adjoint of the coisometry $(\sqrt3 HP/2,G^{1/2})$. Thus
+\[
+ \|BKAH\|^2\le \|E\|^2+\|(M-I)^{1/2}ACQ\|^2
+ +\operatorname{tr}(X/4+9V_0/50)D_1 .
+\]
+Here the second entry of the row contributes $\operatorname{tr} q^2B^2 ACF_1CA^*$ before the scalar bound. Pair $BKAH$ with $AS$ and use $ASA^*\ge0$ in the anticommutator estimate. It follows that
+\begin{align*}
+ \|E\|^2+\|AS\|^2-\|ACQ\|^2
+ &\ge \tfrac52\operatorname{tr}(AS)^*ZZ^*A-\operatorname{tr} A^*qA[C,[C,P]]\\
+ &\qquad-\operatorname{tr}(X/4+9V_0/50)D_1,
+\end{align*}
+since $A[C,[C,P]]A^*=2ACQCA^*$.
+
+Use Fourier kernel $p=\widehat{\mathbf1_D}(\xi-\zeta)$ of $P$ with measure $d\bar\xi\,d\bar\zeta$. Put $a=C(\xi)$, $b=C(\zeta)$, $v=(a-b)^2/2$. Then $\|PCQ\|^2=\|[C,P]\|^2/2=\iint v|p|^2$. On $L\times L$ put $W=vp/\sqrt{ab}$, a Hilbert--Schmidt kernel since $p$ is bounded and $1/a$ integrable there. The double commutator trace on this region is $2\operatorname{tr}XW$. Subtract this and the $D_1$ trace from the squares in $X,V_0$. Moving their centers by $W+D_1/8,9D_1/200$ gives a lower bound
+\[
+ -2\alpha\operatorname{tr}H_0W-\|W\|^2
+ -\tfrac14\operatorname{tr}(H_0+W+D_1/4)D_1,
+\]
+using $\alpha/4+9/100\le1/4$ and $1/64+81/20000<1/16$. The last trace is at most
+$\operatorname{tr}C^2(RF_1+F_1^2/4)\le\operatorname{tr}C^2(R-R^2)=\|CPH\|^2$
+by $2C^{1/2}(H_0+W)C^{1/2}=C^2R+RC^2$, trace Cauchy--Schwarz and $F_1\le I-R$.
+
+On $L\times H$ put $h=S(\zeta)$ and $z=A_\zeta^*Z_\xi$ for the Fourier columns. The positive trace and both mixed commutator terms contribute the integral of
+$5h|z|^2/2-2a^{3/2}\Re(zp)\ge-2a^3|p|^2/(5h)$. Combining regions leaves the weight $3a^2/4-2a^3/(5h)$ against $|p|^2$ on $L\times H$ and $-(4/\pi-1)v-v^2/(ab)$ on $L\times L$. The mixed integral converges by local integrability of $1/h$, Plancherel away from the sphere and the $H^1$ row condition. Fix $\zeta-\xi$ and integrate in chords parallel to it. Each weight scales by $k^2$ and the chord element by $k$, giving exactly \eqref{input} and proving \eqref{sectionoperator}.
+
+\subsection*{Connecting the sections}
+Assume $\Omega$ bounded and let $U(x)$ list the $N>0$ orthonormal real Dirichlet modes below one, extended by zero, in rows on the slices. Use an interval $[a,b]$ containing the axial support in its interior. Put $\Lambda_0=\operatorname{diag}\sqrt{1-\lambda_j}$ and $c=\operatorname{tr}\Lambda_0$. For $0<\eta<c/N$, $B\ge0$ (now a shooting parameter), set
+\[
+ A=BU,\quad G=B^2+\eta I,\quad \Lambda=cG^{-1}/\operatorname{tr}G^{-1},\qquad
+ r=\sqrt{1-\eta^2/N^2}.
+\]
+The path $U$ is continuous in $L^2$ by one-dimensional Sobolev embedding, and $A=AP$, $A'=A'P$ almost everywhere for the section projection, since weak gradients vanish on the zero set. Choose $B$ so that
+\[
+ \eta T'=2(\Lambda-K-\eta M),\qquad T(a)=rI,\quad T(b)=-rI .
+\]
+Here are details of existence. Evaluate the right side first at the metric projection of $T$ onto $[-rI,rI]$, which is spectral clipping. The field is Lipschitz for fixed parameters, hence $F(B)=T(b)+rI$ is continuous. On $\ker B$ the solution stays scalar and positive since the block is preserved and $\Lambda\ge(c/N)I$ there makes the derivative at zero positive. Also $R_s\ge I/4$ gives $\operatorname{tr}K\ge\operatorname{tr}(ACA^*)/(8\pi)$, while $C(\xi)\ge1-|\xi|^2$ and the eigenfunction equations give $\int UCU^*\dd x\ge\Lambda_0^2$. Thus
+\[
+ \eta\operatorname{tr}F(B)\le2\eta rN+2(b-a)c-\operatorname{tr}(B\Lambda_0^2B)/(4\pi).
+\]
+Choose a trace cap independent of $\eta$ large enough that the right side is negative at the cap. On the capped positive cone apply Brouwer to $(B+F(B))_+$ scaled down radially if needed. At a fixed point the kernel must vanish, since there the compression of $F$ would be nonpositive. Hence $F$ is a nonnegative multiple of $B$, excluding the cap and forcing $F=0$. Outside the clipping interval the compression of $T'$ to any offending eigenspace is nonpositive because $\eta M(\pm r)=NI\ge\Lambda$. The extreme eigenvalues are absolutely continuous, so the initial upper and final lower values exclude any excursion.
+
+Finally $\operatorname{tr}G\Lambda^2\le\operatorname{tr}G\Lambda_0^2$ by Cauchy--Schwarz. Integrating the eigenfunction equations gives
+\[
+ \int_a^b(\|A'\|^2+\|\Lambda A\|^2+\|AS\|^2-\|AC\|^2)\dd x
+ =\operatorname{tr}B^2(\Lambda^2-\Lambda_0^2)\le\eta N.
+\]
+Since $MK+KM\ge0$,
+$\|KA\|^2\le\|(\Lambda-\eta T'/2)A\|^2\le\|\Lambda A\|^2+\eta\|T'\|^2+O(\eta)$ by the uniform bound on $A$. Differentiate
+$2\operatorname{tr}\Lambda T-\operatorname{tr}f ACA^*-2\eta\operatorname{tr}\arcsin T$.
+Using $Df[T']=2\int R_s T'R_s\dd\mu$ gives derivative
+$\eta\|T'\|^2-2\Re\operatorname{tr}(A')^*fACP$.
+Integrate, use the squared norm bound on the cross term, and insert \eqref{sectionoperator} and the preceding energy inequality. This gives
+\[
+ 4rc-4\eta N\arcsin r\le\int_a^b(\|PC\|^2-\epsilon(\Omega_x))\dd x+O(\eta).
+\]
+Since $\int\|PC\|^2\dd x=4L_{1/2,d}V$, letting $\eta\downarrow0$ gives \eqref{sliced}. For finite-volume sets exhaust by balls. Form density gives eigenvalue convergence, and the bounded multiplier in \eqref{input} (Lemma~\ref{scalar} and $F\le1$) gives convergence of the integrated remainder by Plancherel.
+
+\section{Checking the counting input}\label{countproof}
+We give the details behind the count bound used in Section~\ref{lower}. The phase method goes back to Blanchi and Goel as described in \cite[p.~7]{G}. The commutator, restriction of the trial space and chord estimates are Goel's \cite[Sections~4--5]{G}. We give a finite mesh proof of the phase estimate to make explicit what happens when the spaces on the two sides of a cut differ.
+
+\subsection*{A finite mesh argument}
+The idea is to keep the cost of the endpoint as a continuous angle. When a pivot becomes negative the angle drops by $\pi$, exactly the increase in the index cost.
+
+On finitely many successive intervals consider real vector functions with action
+$\int(\langle K u',u'\rangle-\langle Lu,u\rangle)$, with constant symmetric matrices on each interval, $K>0$. Require zero outer endpoints. At a junction require the two traces to be the images of the same vector under two fixed injections, one into each adjacent space. Choose a positive definite matrix $D$ on each interval whose pullbacks by the injections agree at every junction. The dimension of any strictly negative trial space in this piecewise $H^1$ problem is at most
+\begin{equation}\label{phase}
+ \frac1\pi\sum_I |I|\left(\operatorname{tr} K^{-1}D+
+ \int_0^\infty n_+(L-DK^{-1}D-sD)\dd s\right),
+\end{equation}
+where $n_+$ counts strictly positive directions.
+
+Use coordinates $D^{1/2}u$ and write $A=D^{1/2}K^{-1}D^{1/2}$, $H=D^{-1/2}LD^{-1/2}$. Subdivide each interval into steps of length $h$ and use the action
+\[
+ (y-x)^t A^{-1}(y-x)/h-hx^tHx
+\]
+on successive nodes. Sampling preserves strict negativity on a fixed finite trial space for sufficiently fine meshes, by convergence of the potential sum and Cauchy--Schwarz for the kinetic term.
+
+Eliminate the past by completing squares. Track $\pi$ times the accumulated negative index plus $\phi(S)=\operatorname{tr}\operatorname{arccot} S$ for the remaining quadratic form on the current node, using angles in $(0,\pi)$. A restricted node uses just its allowed subspace. At a cut compression to that subspace can only decrease $\phi$ by interlacing, and transport preserves it by the metric hypothesis. A node with fixed value zero has phase zero. One may equally compute a step from a restricted node by assigning a penalty $bI$ on its orthogonal complement and taking $b\to\infty$. The extra pivots are positive and the Schur complement converges to the restricted one. To avoid singular elimination pivots first perturb $H$ by a common small scalar multiple of the identity. On any fixed mesh the eliminated principal blocks with next node fixed have only finitely many exceptional parameters, since every free past node has a positive mass in the potential sum. Strict negativity persists as the perturbation tends to zero.
+
+For a full node put $Y=S-hH$ and $R(S)=(I+S^2)^{-1}$. The change in phase from $S$ to $Y$ is $h\operatorname{tr}HR(S)+O(h^2)$. Eliminating this node adds $n_-(Y+A^{-1}/h)$ negative directions and leaves $(Y^{-1}+hA)^{-1}$ at the next one. The resulting change, including the index, is exactly
+\[
+ \operatorname{tr}\arctan(Y^{-1}+hA)-\operatorname{tr}\arctan Y^{-1}
+ =h\operatorname{tr} A(I-R(Y))+O(h^2).
+\]
+Indeed $\operatorname{arccot}(1/t)=\arctan t+\pi\mathbf1_{t<0}$, and the decrease in negative index of $Y^{-1}+sA$ from $0$ to $h$ is $n_-(Y+A^{-1}/h)$ by congruence with the corresponding expressions for $A^{1/2}YA^{1/2}$. Singular $Y$ follows by continuity at nonsingular pivots. Both errors are uniform in the node matrix, since $R$ is Lipschitz with constant one by the resolvent identity at $\pm i$. Thus we may replace $R(Y)$ by $R(S)$. The increase per step is at most
+\[
+ h\big(\operatorname{tr}A+\operatorname{tr}(H-A)_+\big)+O(h^2),
+\]
+as $0\le R(S)\le I$. Sum, restrict to the final zero trace and refine. Integrating the positive index and undoing the coordinate change gives \eqref{phase}.
+
+\subsection*{Goel's trial space}
+Work at energy one in axial coordinate $t$ with $m=d-1$ transverse variables. Fix a finite strictly negative space of smooth compact trials for the Dirichlet form minus the squared norm. Use intervals shorter than half the common distance of their supports to the complement, covering their axial support with room to spare. On each interval take a representative section $S$ of finite measure. All transverse trials over the closed interval have support compactly inside $S$. Write $J$ for restriction to $S$, $\chi=J^*J$, and use multipliers
+\[
+ f(q)=\sqrt{(1-|q|^2)_+},\quad P=\mathbf1_{|q|<1},\quad M=1-P,\quad
+ b(q)=|1-|q|^2|.
+\]
+Write $C=[f,\chi]$, $T=JfJ^*$. For displacement $z$ put
+\[
+ I_\pm(z)=\int_{\pm(|q|-1)>0}\frac{|f(q+z)-f(q)|^2}{\sqrt{b(q)}}\dd q,\quad
+ I_0(z)=\int_{|q+z|>1}f(q)\dd q,\quad J_m=\int f(q)\dd q.
+\]
+Use $[g]_S=\int g(z)|\widehat{\mathbf1_S}(z)|^2\dd\bar z/(2\pi)^m$. The extra $(2\pi)^{-m}$ converts the inner $dq$ to $d\bar q$.
+
+Restrict the trial space so that, with norms summed and integrated over all intervals,
+\[
+ \tfrac32\|CMu\|^2\le\tfrac23(\|M\partial_t u\|^2+\|b^{1/2}Mu\|^2).
+\]
+Indeed the joint map from $(\omega^2+b(q))^{1/2}M\widehat u(\omega,q)$ to the list $CMu|_I$ has squared Hilbert--Schmidt norm $\sum_I |I|[I_+]_S/2$. In its Fourier kernel the factors are $\mathbf1_I(t)\exp(it\omega)$, the commutator kernel and $M/(\omega^2+b(q))^{1/2}$. Integrating the last squared factor in $d\omega/(2\pi)$ gives $M/(2\sqrt b)$. Truncating first away from the sphere and infinity justifies the formula by $L^2$ convergence. Removing singular directions above $2/3$ therefore costs at most $\sum_I9|I|[I_+]_S/8$ dimensions, also over the reals by conjugation symmetry.
+
+For the retained trials use
+\[
+ K=I-\tfrac23 JMJ^*,\quad
+ L[u]=\|u\|^2-\|\nabla u\|^2+\tfrac23\|b^{1/2}Mu\|^2-\tfrac32\|CMu\|^2
+\]
+on $H^1_0(S)$, using zero extensions. This only decreases the total action. Since $Cu=(1-\chi)fu$ and $MCM=0$,
+\[
+ (L-T^2)[u]\le\|MCPu\|^2+3\|PCPu\|^2 .
+\]
+Here we split the $P$ output by $\|v+w\|^2\le3\|v\|^2+\tfrac32\|w\|^2$. Also $T[u]=\|b^{1/4}Pu\|^2$. On positive directions of $L-T^2-sT$ for $s\ge0$ the map $u\mapsto b^{1/4}Pu$ is injective. The squared singular values of the column $(MCP,\sqrt3 PCP)^t b^{-1/4}$ thus majorize the index in the sense that the number above $s$ bounds it. Integration gives
+\[
+ \int_0^\infty n_+(L-T^2-sT)\dd s\le[3I_--2I_0]_S,
+\]
+since the first row alone contributes $[I_0]_S$.
+
+Interpolate a basis on a sufficiently fine fixed mesh preserving strict negativity and all cut values. In each interval enlarge its finite transverse span to $X\subset H^1_0(S)$ by $L^2$ approximations of the first $l$ positive eigenvectors of $T$ (or all if fewer). Denote compression by a subscript $X$ and projection by $Q_X$. The factorization through $f^{1/2}J^*$ gives $\operatorname{tr}T=J_m|S|/(2\pi)^m$. Hence we may arrange $\|(I-Q_X)T\|\le\rho$ with $l\rho\to0$, uniformly on the finite list, by taking the largest first omitted eigenvalue plus $l^{-2}$. Set $D=T_X+\rho I$. The metrics agree on the shared spans of cut traces since $f$ acts on the same zero extensions. We have
+\[
+ DK_X^{-1}D\ge D^2\ge(T^2)_X,\qquad
+ K_X^{-1}\le I+2(JMJ^*)_X.
+\]
+The loss in squaring the compression is at most $\rho^2$. Also $Q_X TQ_X\to T$ in trace norm by finite spectral truncation, and $\rho\dim X\to0$. Thus the trace cost in \eqref{phase} is at most $\operatorname{tr}T+2[I_0]_S$ in the limit, using $\operatorname{tr}(JMJ^*T)=\|M\chi f^{1/2}\|_{\rm HS}^2$. This cancels the subtraction above.
+
+For the passage to general sections, choose representatives before the restriction so that the combined bound per unit length is at most its interval average. This is possible by measurability and the bounded chord estimates below. Since $J_m=(2\pi)^m\pi L_{0,d}$, restoring the lost dimensions, applying axial Plancherel and dilating gives
+\[
+ -D(E)\le E^p\int \frac{W(Q\xi/\sqrt E)}{J_m}
+ |\widehat{\mathbf1_\Omega}(\xi)|^2\dd\bar\xi,\qquad
+ W=3I_-+\tfrac{9\pi}8 I_+ .
+\]
+Compact trials suffice for the strict count by form density, including on unbounded sets. Take the energy down to $E$ for the closed count. The weights are continuous by local domination with the integrable reciprocal square root on bounded frequency sets and are uniformly bounded as follows.
+
+\subsection*{Scalar reduction}
+On a frequency line parallel to $z$ with half chord $h$, the integrals defining $W,J_m$ have common factor $h^2$ and argument $x=|z|/h$. In one dimension $J_1=\pi/2$. For $0<x<2$ direct expansion gives
+\[
+ I_-=I_0+2x\sqrt{2x-x^2}-x^2\arccos(x-1),\quad
+ I_+=\int_0^x\frac{(x-t)(2-x+t)}{\sqrt{2t+t^2}}\dd t
+ \le\tfrac{4\sqrt2}3x^{3/2}(1-2x/5).
+\]
+Here $I_-$ increases to $\pi/2$ by $2\tan(\theta/2)\ge\theta$ with $\theta=\arccos(x-1)$. Beyond two it is constant and $I_+$ decreases by translating the numerator. For $0<x\le1$, using $I_0\le2\sqrt2 x^{3/2}/3$, the tangent bound on $\sqrt{2-x}$ and $\arccos(x-1)\ge\pi/2$ gives $W/x^{3/2}\le18-9.4x$. Multiplication by $1+x^{3/2}\le1+(x+x^2)/2$ gives at most $18+4.3x^2-4.7x^3<6\pi$. For $1\le x\le1.1$ use $I_+\le1.3$ and thereafter $I_+\le1.4$ by maximizing the displayed bound. Thus $W/J_1\le12g(x^2)$ where $g(t)=t^{3/4}/(1+t^{3/4})$. Averaging with weight $h^2$ gives mean $h^{-2}$ equal to $d/2$, so concavity gives $W(z)/J_m\le12g(d|z|^2/2)$.
+
+Finally $g(t)=\int t/(t+u)\dd\rho(u)$ where, for $a=3/4$,
+\[
+ d\rho(u)=\frac{\sin(\pi a)}\pi\frac{u^{a-1}\dd u}{1+2u^a\cos(\pi a)+u^{2a}}.
+\]
+Indeed apply Cauchy's formula to $g(z)/z$ cut along the negative axis. The negative upper-lip imaginary part divided by $\pi$ is the stated density, and the circle errors are $O(r^a)$ at zero and $O(1/R)$ at infinity. Let $t\to\infty$ for mass one and integrate against $t^{-3/2}dt/\pi$ for the moment $1/(a\sin(\pi/(2a)))=8/(3\sqrt3)$. This proves exactly the integral estimate used in Section~\ref{lower}.
+
+\begin{thebibliography}{9}
+\bibitem{G} D. Goel, \href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, version 3, December 2026.
+\bibitem{HTW} X. He, Q. Tang and Z. Wang, \href{https://hexagonmath.org/pdf/2612.09598v1}{Strict semiclassical bounds for Riesz means of order $1/2$}, preliminary version 1, December 2026.
+\bibitem{II} \emph{A volume shift in the Berezin inequality uniform in dimension}, companion draft, December 2026.
+\end{thebibliography}
+\end{document}
