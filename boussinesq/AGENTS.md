@@ -1,7 +1,7 @@
 # AGENTS.md
 
-This repository's working rules are in [CLAUDE.md](CLAUDE.md). They apply to every AI model, not only Claude.
-Read it and README.md first. Python on RD's Mac: `~/Documents/GitHub/.venv.nosync/bin/python` (or `uv run python`).
+This project's working rules are in [CLAUDE.md](CLAUDE.md). They apply to every AI model, not only Claude. So do the [shared rules](../CLAUDE.md) of math-ai.
+Read it and README.md first. Python on RD's Mac: `~/Documents/GitHub/math-ai/.venv.nosync/bin/python` (or `uv run python`).
 
 ## Session checklist (RD, 2026-12-18; the same list is at the top of CLAUDE.md)
 
@@ -28,7 +28,7 @@ RD works with several AI models in turn. These files and tools connect them:
 - **End.** Release claims (`python tools/claim.py done <Model>`). Add a dated handoff log entry (what changed, what was
   checked, what is unverified, the next step). Commit or push only when RD asks.
 
-Shared tools (2026-12-27): theorem search, a Lean checker, Sage and Julia are in `~/Documents/GitHub/research-kit`. Read its
+Shared tools (2026-12-27): theorem search, a Lean checker, Sage and Julia are in `~/Documents/GitHub/math-ai/research-kit`. Read its
 `SKILL.md`. [notes/shared-tools.md](notes/shared-tools.md) lists what moved from here.
 
 Lint with `ruff check --fix .` and never run `ruff format`. Do not cite from memory. Do not overstate novelty.

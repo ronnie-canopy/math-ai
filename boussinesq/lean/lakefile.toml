@@ -2,6 +2,8 @@ name = "boussinesq"
 version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["Boussinesq"]
+# One copy of Mathlib for every project in math-ai.
+packagesDir = "../../research-kit/lean/.lake/packages"
 
 [leanOptions]
 autoImplicit = false

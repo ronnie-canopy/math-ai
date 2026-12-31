@@ -1,0 +1,13 @@
+# Applies to every project. Each project adds its own rules.
+.DS_Store
+__pycache__/
+*.pyc
+.ruff_cache/
+.venv
+.venv.nosync/
+.lake/
+.claude/settings.local.json
+
+# Papers by other authors stay on this Mac (publishers' copyright)
+literature/
+references/

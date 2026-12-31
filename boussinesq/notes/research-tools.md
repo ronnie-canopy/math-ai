@@ -1,6 +1,6 @@
 # Research tools tested on the transport problem
 
-**Moved on 27 December 2026.** The general guidance and the theorem search script are now in the shared `~/Documents/GitHub/research-kit` ([what moved](shared-tools.md)). This note stays as the record of the tests made here.
+**Moved on 27 December 2026.** The general guidance and the theorem search script are now in the shared `~/Documents/GitHub/math-ai/research-kit` ([what moved](shared-tools.md)). This note stays as the record of the tests made here.
 
 27 December 2026 · Codex
 

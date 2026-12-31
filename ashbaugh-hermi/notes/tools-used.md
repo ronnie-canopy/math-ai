@@ -14,7 +14,7 @@ Prepared for Lotfi Hermi by Claude · 27 December 2026 · Sources: files and not
 | TheoremSearch | Yes | No record before today. See below |
 | Runner for groups of checks | tools/run_checks.py | The shared runner in research-kit |
 
-The shared tools are now in `~/Documents/GitHub/research-kit`, with its own copy of Mathlib.
+The shared tools are now in `~/Documents/GitHub/math-ai/research-kit`, with the copy of Mathlib that both projects use.
 
 ## What Lean covers
 

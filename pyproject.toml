@@ -1,7 +1,7 @@
 [project]
-name = "boussinesq-checks"
+name = "math-ai"
 version = "0.1.0"
-description = "Check scripts for three papers on the Boussinesq hierarchy: Burchnall-Chaundy curves, Green's functions and sigma functions, and the spectral theory of third-order operators (parts I and II)"
+description = "Shared Python environment for the mathematics projects in this repository"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -9,6 +9,7 @@ dependencies = [
     "scipy>=1.13",
     "sympy>=1.13",
     "mpmath>=1.3",
+    "gmpy2>=2.3",         # faster mpmath arithmetic
     "python-flint>=0.9",  # acb_mat.theta, for the two certified checks
     "matplotlib>=3.8",    # figures.py and the plots of a few scripts
     "cvxpy>=1.5",         # semidefinite certificates (Lyapunov forms) for the threshold of Theorem I.4.5

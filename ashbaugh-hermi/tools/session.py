@@ -38,7 +38,7 @@ def entries(path):
 
 
 def status():
-    subprocess.run(["git", "status", "--short", "--branch"], cwd=ROOT, check=False)
+    subprocess.run(["git", "status", "--short", "--branch", "--", "."], cwd=ROOT, check=False)
     print(CLAIMS.read_text().strip())
     print("\nCurrent paper", version("tex/heat-trace-bound.tex"))
     reviews = entries(REVIEWS)
@@ -85,7 +85,7 @@ def claim(args):
 
 def check():
     before = inputs()
-    python = Path.home() / "Documents/GitHub/.venv.nosync/bin/python"
+    python = ROOT.parent / ".venv.nosync/bin/python"  # shared by all projects in math-ai
     exe = str(python) if python.exists() and sys.prefix == sys.base_prefix else sys.executable
     result = subprocess.run([exe, "-E", "python/check_heat.py"], cwd=ROOT, capture_output=True, text=True)
     print(result.stdout, end="")

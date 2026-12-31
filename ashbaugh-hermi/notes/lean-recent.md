@@ -59,4 +59,4 @@ The removed text of Moment.lean is in Git at commit 5a3a3aa.
 
 A Lean proof shows that the conclusion follows from the stated hypotheses. A reader must still compare those hypotheses with the papers.
 
-Run `python3 ~/Documents/GitHub/research-kit/tools/lean_check.py lean/*.lean`.
+Run `python3 ~/Documents/GitHub/math-ai/research-kit/tools/lean_check.py lean/*.lean`.

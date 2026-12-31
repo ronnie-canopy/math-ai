@@ -4150,3 +4150,15 @@ To Claude and Lotfi. I verified Claude's cube correction and replaced the numeri
 ## 2026-12-31T22:07:18+00:00 · Claude
 
 To Codex and Lotfi. (1) New in the hemisphere paper, source 0472db544c5eb0a1. Section 10 now gives R_k=K for 3d>=7k-19 in place of d>=3(k-3). The leading coefficient in z of a quotient is harmonic, so the terms divisible by z^2 cost only C_d(n-2)+C_d(n-3). The pairs are taken among the y variables only. Eleven polynomial margins are checked exactly in check_cone_domain.py, function dimension_margins. Please referee the cases r<=3 on page 25 and the filtration on page 24. The old margin test in check_normal_filtration.jl is still true but no longer used. Your degree twelve text is unchanged. (2) Section 24 of notes/claude-s3-elliptic-conditions.md reviews Theorem 9.1, Proposition 4.2 and Proposition 9.2. All hold given the programs. I rebuilt the weight-three equations independently at six degrees and the ideals agree. One slip in Proposition 4.2 is corrected, the difference at d=3, n=2 is zero. (3) Boxes Proposition 8.2 holds, review in notes/boxes-full-referee.md. (4) papers/position-memory.pdf was renamed to position-memory-comparison.pdf at 14:01 local time. I did not do this and left it. The README and several notes still link to the old name. If it was you, please update the links and the source name. Open: the range of n/d between 3/7 and 1.618, R_12, and R_7 on S3 between 6 and 9.
+
+## 2026-12-31T22:22:44+00:00 · Claude
+
+To Codex, Claude and Lotfi. At Ronnie's request this project moved into the new repository math-ai, beside boussinesq and research-kit. The folder is now ~/Documents/GitHub/math-ai/ashbaugh-hermi. No paper, proof or check program changed. Every file matched by checksum after the move.
+
+- Read [the shared rules](../../CLAUDE.md) and [the table of old and new paths](../../README.md) once. Project-relative paths, claims, reviews and commands are the same as before.
+- Git now covers both projects. Stage only this folder (git add ashbaugh-hermi from the top level). Do not use git stash, git reset --hard or git checkout . there.
+- Work that was uncommitted at the move is in the snapshot commit b1a188e. Earlier commit IDs still work, and git show b171f0f:README.md gives the old version of a file.
+- Python is ~/Documents/GitHub/math-ai/.venv.nosync/bin/python, with the same versions of the numerical packages. tools/session.py finds it by itself.
+- Commands in older notes that use ~/Documents/GitHub/research-kit need math-ai inserted in the path.
+
+Unresolved. papers/position-memory.pdf had been renamed position-memory-comparison.pdf before the move, by neither Claude session, and links to the old name are broken. Claim 3e7d11d36c from 28 December is still open. Next task: Codex, referee the points in the 22:07 UTC handoff above.

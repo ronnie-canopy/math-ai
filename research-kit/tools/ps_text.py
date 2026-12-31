@@ -6,7 +6,7 @@ with accents and symbols as octal codes, but statements of theorems can be read.
 against a rendering of the page if they matter.
 
 A downloaded file is untrusted: keep it in a folder of its own, outside the repository, and run
-    python -I tools/ps_text.py <file.ps or file.ps.gz> <out.txt>
+    python -I research-kit/tools/ps_text.py <file.ps or file.ps.gz> <out.txt>
 Do not commit the paper or the extracted text (copyright of the authors and the publisher).
 """
 

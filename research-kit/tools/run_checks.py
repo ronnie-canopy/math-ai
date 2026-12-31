@@ -13,7 +13,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-PYTHON = Path.home() / "Documents/GitHub/.venv.nosync/bin/python"
+PYTHON = Path(__file__).resolve().parents[2] / ".venv.nosync/bin/python"  # shared by all projects in math-ai
 
 
 def run(path, timeout):

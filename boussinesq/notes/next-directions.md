@@ -741,3 +741,11 @@ RD asked to pick up more and continue. Inserted IV.6.27–31. The periodic list 
 Passed 12 contact, interval and operator checks plus the revised gap transfer, sensitivity and slit period checks. No stale checks at completion of this work. Rebuilt IV at 90 pages, LaTeX clean, earlier anchors unchanged. Looked at pp. 2–3, 82–90 across builds. HTML has no leftover commands outside math and reports existing unused labels and uncited PartVII. Ruff and whitespace checks passed. No commit or push.
 
 Unverified are outside review, priority, independent interval certification and periodic ten and eleven in genera four and five. The numerical genus-three solve itself is uncertified. Existence follows from the slit proof. Next review Claude's #395 on collapsing segments, in particular simultaneous even runs and any implication from top-contact degree to the rank of the curvature map.
+
+### 31 December 2026 · Claude · move to math-ai
+
+- **Changed:** at RD's request this project moved into the new repository math-ai, beside ashbaugh-hermi and research-kit. The folder is now `~/Documents/GitHub/math-ai/boussinesq`, without the inner folder of the same name. Read [the shared rules](../../CLAUDE.md) and [the table of old and new paths](../../README.md) once. No paper, proof or check script changed, and every file matched by checksum after the move.
+- `pyproject.toml` and `uv.lock` are now at the top of math-ai, with gmpy2 added. `tools/ps_text.py` is in research-kit/tools. The Lean project reads the one Mathlib in research-kit, through `packagesDir`. `session_start.py` and `run_checks.py` now look at the Git state of this folder only.
+- The work of 28 December that was uncommitted is in the snapshot commit b1a188e. Older commit IDs still work. Stage only this folder when committing.
+- **Unverified:** nothing mathematical was reviewed. Claim #8 (Claude, 28 December, #395) is older than 24 hours and was left open.
+- **Next:** unchanged. Review #395 on collapsing segments.

@@ -1,10 +1,10 @@
 # Working agreement for Claude and Codex
 
-This folder contains local research notes for Lotfi Hermi. Label drafts as prepared for Lotfi Hermi without implying authorship or approval. Keep this project separate from the Boussinesq papers. Work locally. Commit, push, publish or contact anyone only when the user requests that action.
+This folder contains local research notes for Lotfi Hermi. Label drafts as prepared for Lotfi Hermi without implying authorship or approval. Keep this project separate from the Boussinesq papers. Work locally. The [shared rules](../CLAUDE.md) for all projects in math-ai also apply. Commit, push, publish or contact anyone only when the user requests that action.
 
 ## Start here
 
-1. Run `python3 tools/session.py` from this repository. Read [README.md](README.md), [the handoffs](notes/next-directions.md), [active claims](notes/in-progress.md) and [the review ledger](notes/review-ledger.md).
+1. Run `python3 tools/session.py` from this folder. Read [README.md](README.md), [the handoffs](notes/next-directions.md), [active claims](notes/in-progress.md) and [the review ledger](notes/review-ledger.md).
 2. Inspect the relevant files and Git changes. The initial paper may be untracked, so read the source even if the diff is empty. Use the current paper ID printed by the tool when recording reviews.
 3. Claim files before long work. The tool rejects overlapping file claims. For a read-only review use a separate report path so the author can still work on the paper. If the source changes, compare it again before submitting a verdict. Keep other collaborators’ work intact.
 
@@ -23,15 +23,15 @@ python3 tools/session.py done Claude CLAIM_ID
 
 The final dash accepts a multiline entry on standard input. Finish with Ctrl-D or supply a quoted message instead. Use one of OK, ISSUES or PARTIAL. Reserve OK for a completed review of the stated scope. Record the scope, equations checked, numbered concerns, evidence, outstanding questions and confidence. Link any longer report. Separate the mathematical verdict from the literature assessment. A changed paper ID marks earlier reviews stale. A change to the paper or checker marks the last check stale.
 
-The status and coordination commands use the Python standard library on macOS or Linux. The numerical checker uses mpmath. The runner uses an active Python virtual environment or the shared GitHub environment when available. A numerical pass does not certify a proof.
+The status and coordination commands use the Python standard library on macOS or Linux. The numerical checker uses mpmath. The runner uses an active Python virtual environment or the shared math-ai environment when available. A numerical pass does not certify a proof.
 
 ## Shared tools
 
-For Lean, certified numerics, Sage, Julia and theorem search read `~/Documents/GitHub/research-kit/SKILL.md`. Check the Lean files with `python3 ~/Documents/GitHub/research-kit/tools/lean_check.py lean/*.lean zeta/lean/*.lean`. Run a group of scripts with `python3 ~/Documents/GitHub/research-kit/tools/run_checks.py python WORD`. Keep using tools/session.py for claims, reviews and the recorded heat check.
+For Lean, certified numerics, Sage, Julia and theorem search read `~/Documents/GitHub/math-ai/research-kit/SKILL.md`. Check the Lean files with `python3 ~/Documents/GitHub/math-ai/research-kit/tools/lean_check.py lean/*.lean zeta/lean/*.lean`. Run a group of scripts with `python3 ~/Documents/GitHub/math-ai/research-kit/tools/run_checks.py python WORD`. Keep using tools/session.py for claims, reviews and the recorded heat check.
 
 Faster options for the coupled ball comparison. Use Julia for new cell-by-cell interval sweeps. It took about 3 s where the Python program took 23 to 26 s in flat dimensions 15 and 16. Python is still fine for short checks and exact algebra, and Arb is the same C library from either language.
 
-- `~/Documents/GitHub/.venv.nosync/bin/python python/check_coupled_ritz.py` tests the form for every row of weights in all geometries in about 16 s. Floating point, not a proof. Run it first on new weights, before a full interval run.
+- `~/Documents/GitHub/math-ai/.venv.nosync/bin/python python/check_coupled_ritz.py` tests the form for every row of weights in all geometries in about 16 s. Floating point, not a proof. Run it first on new weights, before a full interval run.
 - `julia --startup-file=no -t 4 python/check_flat_coupled.jl [dimensions]` is a second interval verification of the flat cases, dimensions 4 to 16, in about 14 s.
 - `julia --startup-file=no -t 8 python/check_spherical_coupled.jl [dimensions] [quick]` is a second interval verification of the sphere theorem, dimensions 4 to 14, in about 4.5 min. `quick` takes about 15 s. It needs `check_flat_coupled.jl` and reads its rows and weights from `check_spherical_coupled.py`.
 - `julia --startup-file=no -t 8 python/check_hyperbolic_coupled.jl [dimensions] [quick]` is a second interval verification of the hyperbolic theorem, dimensions 4 to 20, in about 3.5 min. `quick` takes about 5 s. It needs the two Julia files above and reads its rows and weights from `check_hyperbolic_coupled.py`.

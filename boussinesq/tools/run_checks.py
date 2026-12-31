@@ -72,7 +72,7 @@ def stale(scripts: list[Path]) -> list[Path]:
 
 def commit() -> str:
     out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=False)
-    dirty = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True, check=False)
+    dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=ROOT, capture_output=True, text=True, check=False)
     return out.stdout.strip() + ("+uncommitted" if dirty.stdout.strip() else "")
 
 

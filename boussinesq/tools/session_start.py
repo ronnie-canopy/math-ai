@@ -29,10 +29,10 @@ def head(title: str) -> None:
 
 def main() -> None:
     head("1. git")
-    print(sh("git", "status", "--short", "--branch"))
-    ahead = sh("git", "log", "--oneline", "@{u}..HEAD")
+    print(sh("git", "status", "--short", "--branch", "--", "."))
+    ahead = sh("git", "log", "--oneline", "@{u}..HEAD", "--", ".")
     print("commits not pushed:", ahead if ahead else "none")
-    print("last commit:", sh("git", "log", "-1", "--format=%h %ad %s", "--date=short"))
+    print("last commit:", sh("git", "log", "-1", "--format=%h %ad %s", "--date=short", "--", "."))
 
     head("2. work in progress (tools/claim.py)")
     import claim

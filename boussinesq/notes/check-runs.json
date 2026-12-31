@@ -141,13 +141,13 @@
  },
  "checks/check_green_divisors.py": {
   "status": "PASS",
-  "seconds": 0.3,
-  "date": "2026-12-28T02:25",
-  "commit": "9986451+uncommitted",
+  "seconds": 0.8,
+  "date": "2026-12-31T14:23",
+  "commit": "b1a188e+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "cacea7a6b624cb3f",
-  "pass_date": "2026-12-28T02:25",
-  "pass_commit": "9986451+uncommitted"
+  "pass_date": "2026-12-31T14:23",
+  "pass_commit": "b1a188e+uncommitted"
  },
  "checks/check_green_field.py": {
   "status": "PASS",
@@ -2181,13 +2181,13 @@
  },
  "spectral/checks/check_fourth_conversion.py": {
   "status": "PASS",
-  "seconds": 1.9,
-  "date": "2026-12-28T19:03",
-  "commit": "5df337f+uncommitted",
+  "seconds": 2.2,
+  "date": "2026-12-31T14:23",
+  "commit": "b1a188e+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "f2de22589fe015a6",
-  "pass_date": "2026-12-28T19:03",
-  "pass_commit": "5df337f+uncommitted"
+  "pass_date": "2026-12-31T14:23",
+  "pass_commit": "b1a188e+uncommitted"
  },
  "spectral/checks/check_fractional_cells.py": {
   "status": "PASS",
@@ -2861,13 +2861,13 @@
  },
  "spectral/checks/check_lyapunov_threshold.py": {
   "status": "PASS",
-  "seconds": 17.0,
-  "date": "2026-12-28T02:30",
-  "commit": "9986451+uncommitted",
+  "seconds": 17.2,
+  "date": "2026-12-31T14:23",
+  "commit": "b1a188e+uncommitted",
   "last_line": "  cp.Problem(cp.Maximize(t), cons).solve(solver=\"CLARABEL\")",
   "pass_hash": "a8d772d45c841d97",
-  "pass_date": "2026-12-28T02:30",
-  "pass_commit": "9986451+uncommitted"
+  "pass_date": "2026-12-31T14:23",
+  "pass_commit": "b1a188e+uncommitted"
  },
  "spectral/checks/check_many_fibres.py": {
   "status": "PASS",
@@ -3101,13 +3101,13 @@
  },
  "spectral/checks/check_noisy_lower.py": {
   "status": "PASS",
-  "seconds": 0.6,
-  "date": "2026-12-28T08:55",
-  "commit": "9986451+uncommitted",
+  "seconds": 0.8,
+  "date": "2026-12-31T14:23",
+  "commit": "b1a188e+uncommitted",
   "last_line": "ALL PASS 180 shifted integrals and symmetrized examples through order 10",
   "pass_hash": "2e33502a4280ba3e",
-  "pass_date": "2026-12-28T08:55",
-  "pass_commit": "9986451+uncommitted"
+  "pass_date": "2026-12-31T14:23",
+  "pass_commit": "b1a188e+uncommitted"
  },
  "spectral/checks/check_nonpositive_q.py": {
   "status": "PASS",
@@ -4221,13 +4221,13 @@
  },
  "spectral/checks/check_sign_gaps.py": {
   "status": "PASS",
-  "seconds": 0.7,
-  "date": "2026-12-28T08:55",
-  "commit": "9986451+uncommitted",
+  "seconds": 0.5,
+  "date": "2026-12-31T14:23",
+  "commit": "b1a188e+uncommitted",
   "last_line": "ALL PASS slow pairs 4 to 40 and four-cell solves at 4, 6, 8",
   "pass_hash": "42b8e17375066233",
-  "pass_date": "2026-12-28T08:55",
-  "pass_commit": "9986451+uncommitted"
+  "pass_date": "2026-12-31T14:23",
+  "pass_commit": "b1a188e+uncommitted"
  },
  "spectral/checks/check_simon_phase.py": {
   "status": "PASS",
@@ -5471,13 +5471,13 @@
  },
  "spectral/checks/check_wave_bounds.py": {
   "status": "PASS",
-  "seconds": 0.7,
-  "date": "2026-12-28T18:42",
-  "commit": "5df337f+uncommitted",
+  "seconds": 0.9,
+  "date": "2026-12-31T14:23",
+  "commit": "b1a188e+uncommitted",
   "last_line": "ALL PASS",
   "pass_hash": "901b9fdc6af8d237",
-  "pass_date": "2026-12-28T18:42",
-  "pass_commit": "5df337f+uncommitted"
+  "pass_date": "2026-12-31T14:23",
+  "pass_commit": "b1a188e+uncommitted"
  },
  "spectral/checks/check_wave_operators.py": {
   "status": "PASS",

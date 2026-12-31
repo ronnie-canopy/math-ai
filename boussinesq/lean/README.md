@@ -4,14 +4,14 @@ A Lean 4 project with Mathlib, set up on 2026-12-18. Lean v4.33.0 and Mathlib ta
 savarin/lean-spectral-theory (Palomar registry entry PALOMAR-2026-09-01-000004, Ezzeri Esa: the spectral theorem for
 unbounded self-adjoint operators and Stone's theorem), so that library can be added as a dependency later.
 
-A second project with the same versions, for other work, is in `~/Documents/GitHub/research-kit/lean`. Upgrade both together.
+A second project with the same versions, for other work, is in [research-kit/lean](../../research-kit/lean). Both use the Mathlib stored there, through `packagesDir` in `lake-manifest.json` and `lakefile.toml`. Upgrade both together, and check afterwards that `packagesDir` is unchanged.
 
 ## Build
 
 Install elan (`brew install elan-init`), then from this folder:
 
 ```sh
-lake exe cache get   # Mathlib's compiled files, about 7.5 GB in .lake/ (git-ignored)
+(cd ../../research-kit/lean && lake exe cache get)   # Mathlib's compiled files, about 7.5 GB, once for all projects
 lake build
 ```
 

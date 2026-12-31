@@ -1,6 +1,6 @@
 # CLAUDE.md: Boussinesq curves, Green's functions and sigma functions
 
-Read README.md first. It says what each file is and how to run things.
+Read README.md first. It says what each file is and how to run things. The [shared rules](../CLAUDE.md) for all projects in math-ai also apply.
 
 ## Session checklist for every AI model (RD, 2026-12-18; the same list is in AGENTS.md)
 
@@ -33,7 +33,7 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   1999 papers with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198, 51-108, and
   Rev. Math. Phys. 11, 823-879, arXiv:solv-int/9809004).
 - It is personal work. It has nothing to do with RD's employer or its data. Keep its files out of any work folder.
-- The repository is private: https://github.com/ronnie-canopy/boussinesq. Nothing has been posted publicly. On 2026-12-15 RD
+- The repository is private: https://github.com/ronnie-canopy/math-ai (folder boussinesq). Nothing has been posted publicly. On 2026-12-15 RD
   emailed the two PDFs to Lotfi Hermi, now a professor, for a first opinion. They were graduate students together:
   Mark Ashbaugh was Lotfi's PhD supervisor and Fritz Gesztesy was RD's. Lotfi works mostly with Mark Ashbaugh on
   eigenvalue problems for Laplacians, and also with Fritz, so he is not an expert on the novelty question for paper 2
@@ -67,10 +67,10 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
   HTML converter in `tools/` working too: it understands only the commands the paper uses, and prints any command it
   did not understand.
 - **Shared tools (2026-12-27).** Theorem search, a Lean checker, Sage, Julia and the guidance for them are in
-  `~/Documents/GitHub/research-kit`. Read its `SKILL.md`. [notes/shared-tools.md](notes/shared-tools.md) lists what moved.
-- Python: on Windows `C:\venvs\BaseVenv\Scripts\python.exe`; on RD's Mac the uv base environment
-  `~/Documents/GitHub/.venv.nosync/bin/python` (it has python-flint for the certified checks). Lint with
-  `ruff check --fix`. Never run `ruff format`. For others, `pyproject.toml` and `uv.lock` (2026-12-17) fix the versions:
+  `~/Documents/GitHub/math-ai/research-kit`. Read its `SKILL.md`. [notes/shared-tools.md](notes/shared-tools.md) lists what moved.
+- Python: on Windows `C:\venvs\BaseVenv\Scripts\python.exe`; on RD's Mac the environment shared by math-ai
+  `~/Documents/GitHub/math-ai/.venv.nosync/bin/python` (it has python-flint for the certified checks). Lint with
+  `ruff check --fix`. Never run `ruff format`. For others, `pyproject.toml` and `uv.lock` one folder up fix the versions:
   `uv sync`, then `uv run python ...` (README, "Checks"). A new third-party import goes into `pyproject.toml`, then `uv lock`.
 - Papers by other authors that RD saves in this folder are listed in `.gitignore` and are not committed (publishers'
   copyright). Add a new one to `.gitignore` before the next commit.
@@ -371,8 +371,8 @@ RD works with several AI models in turn (Claude, ChatGPT/Codex and others). Thes
 
 ## Moving between computers
 
-- Mac (main): Python `~/Documents/GitHub/.venv.nosync/bin/python`, LaTeX through `sh tools/build_pdf.sh`, pages rendered with
-  `gs`. Mac mini for parallel runs: see `literature/mac-share.md` (rsync excluding `.git`, `.venv`, `literature`).
+- Mac (main): Python `~/Documents/GitHub/math-ai/.venv.nosync/bin/python`, LaTeX through `sh tools/build_pdf.sh`, pages rendered with
+  `gs`. Mac mini for parallel runs: see `literature/mac-share.md` (the mini keeps its own `~/Documents/GitHub/.venv.nosync`; rsync excluding `.git`, `.venv`, `literature`).
 - Windows: Python `C:\venvs\BaseVenv\Scripts\python.exe` (python-flint 0.9.0 installed), PDFs through `tools\build_pdf.ps1`,
   pages through `tools\page_shots.py`. The working copy is CRLF there.
 - Run the scripts in `spectral/checks/` from inside that folder (they import each other); `ruff check` from the root.

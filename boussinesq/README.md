@@ -125,7 +125,7 @@ uv run python tools/run_checks.py --stale     # scripts changed since they last 
 cd spectral/checks && uv run python lax3.py   # one script, from its own folder
 ```
 
-If the folder is synchronized by iCloud, first set `export UV_PROJECT_ENVIRONMENT=.venv.nosync`. Do not point that variable at a shared environment, because `uv sync` removes packages the lock file does not list.
+If the folder is synchronized by iCloud, first set `export UV_PROJECT_ENVIRONMENT=.venv.nosync`. `pyproject.toml` and `uv.lock` are one folder up and serve every project in math-ai. `uv sync` removes packages the lock file does not list, so add packages with `uv add`.
 
 ## Tools
 
@@ -136,7 +136,7 @@ If the folder is synchronized by iCloud, first set `export UV_PROJECT_ENVIRONMEN
 | `tools/ledger.py` | keeps the review ledger in step with the papers (`--update`, `--coverage`, `--diff LABEL`) |
 | `tools/deps.py` | what a result uses and what uses it |
 | `tools/page_links.py` | corrects page numbers in links to the papers after a build |
-| `~/Documents/GitHub/research-kit` | theorem search, Lean checker, Sage and Julia, shared with other projects ([what moved](notes/shared-tools.md)) |
-| `tools/tex2html.py`, `tools/page_shots.py`, `tools/ps_text.py` | HTML versions, page images on Windows, text from PostScript |
+| [research-kit](../research-kit/README.md) | theorem search, Lean checker, text from PostScript, Sage and Julia, shared with other projects ([what moved](notes/shared-tools.md)) |
+| `tools/tex2html.py`, `tools/page_shots.py` | HTML versions, page images on Windows |
 
 Papers by other authors are kept in `literature/` on the main Mac and are not in the repository.

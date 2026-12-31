@@ -5,7 +5,7 @@ description: Shared tools and rules for the mathematics projects on this Mac. Us
 
 # Research kit
 
-Shared by the mathematics projects in `~/Documents/GitHub`. A project's own CLAUDE.md or AGENTS.md comes first where they differ. Commands use `K=~/Documents/GitHub/research-kit/tools`.
+Shared by the mathematics projects in `~/Documents/GitHub/math-ai`. A project's own CLAUDE.md or AGENTS.md comes first where they differ. Commands use `K=~/Documents/GitHub/math-ai/research-kit/tools`.
 
 ## Which tool
 
@@ -16,9 +16,10 @@ Shared by the mathematics projects in `~/Documents/GitHub`. A project's own CLAU
 | Exploring, or a second opinion | mpmath, SciPy, SymPy |
 | Period matrices, algebraic curves | Sage or Julia, see `research-kit/environments/README.md` |
 | All checks in a folder | `python3 $K/run_checks.py FOLDER [WORD]` |
+| Text of a PostScript preprint | `python3 -I $K/ps_text.py FILE.ps.gz OUT.txt` |
 | Earlier theorems | Read the closest papers and trace citations. Then zbMATH, OpenAlex, arXiv and `python3 $K/theorem_search.py` |
 
-Python is `~/Documents/GitHub/.venv.nosync/bin/python`. Lean 4.33.0 with Mathlib is in `research-kit/lean`. The boussinesq repository has its own Lean project at the same version, because its files import each other. For those files set `RESEARCH_LEAN_PROJECT` to that folder. Upgrade both together.
+Python is `~/Documents/GitHub/math-ai/.venv.nosync/bin/python`. Lean 4.33.0 with Mathlib is in `research-kit/lean`. The boussinesq project has its own Lean folder at the same version, because its files import each other, and reads the same Mathlib. For those files set `RESEARCH_LEAN_PROJECT` to `boussinesq/lean`. Upgrade both together.
 
 ## Lean
 

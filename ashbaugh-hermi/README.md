@@ -184,7 +184,7 @@ Run commands from the project root. Use `python3 tools/build.py` for all papers 
 
 ## Start a session
 
-Open this repository as its own workspace in Claude Code or Codex. Run the following from its root.
+This folder is part of [math-ai](../README.md), which holds the Python environment and tools shared with other projects. Open this folder as the workspace in Claude Code or Codex, and run the following in it.
 
 ```sh
 python3 tools/session.py
