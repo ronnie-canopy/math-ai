@@ -1,0 +1,1314 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[A necessary condition for the fifth ratio]{A continuous choice of sign tests and a necessary condition for the fifth Dirichlet eigenvalue ratio}
+\date{Draft of 31 December 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+Ashbaugh asked whether consecutive Dirichlet eigenvalues of a bounded domain in $\R^d$ always satisfy $\lambda_{m+1}\le C_d\lambda_m$, where $C_d$ is the ratio of the first two eigenvalues of a ball. A ground state correction of a low spectral vector places both of its sign parts below one Rayleigh threshold. This gives a short proof for $m\le4$ and its sharp form in curved spaces, where the ball is chosen to have first eigenvalue $\lambda_m$. The first four comparisons hold in hyperbolic space, on spherical domains without antipodal pairs, on complete simply connected manifolds of sectional curvature at most $\kappa\le0$, and in noncompact rank one symmetric spaces without Hopf symmetry. We then study a hypothetical violation at index five in $\R^d$. It would force a continuum of sign sets with a double second eigenvalue, linked with its antipodal image and of spherical diameter at least $2\pi/3$. Sharp sums at higher levels give $1.210300<\sup\lambda_6/\lambda_2<1.216097$ in dimension seventeen. At a first index of failure the worst Euclidean ratio would be attained by a capacitary measure.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\Omega\subset\R^d$ be bounded, open and connected. Write $\lambda_i$ for its Dirichlet eigenvalues with multiplicity, $e_i$ for real orthonormal eigenfunctions with $e=e_1>0$, and $C_d=\lambda_2(B)/\lambda_1(B)$ for a ball. The question in \cite[(4.2)]{A} asks whether $\lambda_{m+1}\le C_d\lambda_m$. Song and Zhang \cite{SZ} prove the case $m=4$ and Shi \cite{S} obtains strictness on connected domains. In the plane Huang, Song, Zhou and Zou \cite{HSZZ} prove the bound for every index, and Le \cite{Le} does so in dimension three, where an earlier proof by Badalov is discussed. Wu and Peng \cite[Theorem~1 and p.~2]{WP} give the bound through dimension fourteen and credit He \cite{He} for dimensions three through nine. The companion draft \cite{All} treats dimension fifteen at every index and dimension sixteen for $m\le7$, with computer assistance.
+
+In a space of constant curvature the ratio on a ball depends on its size. The natural question is then whether $\lambda_{m+1}(\Omega)\le\lambda_2(B)$ for the ball $B$ of the same space with $\lambda_1(B)=\lambda_m(\Omega)$. In the flat case this is the original question. Under the curvature bound in the table the ball lies in the space of constant curvature $\kappa$. We prove this for $m\le4$ in the following settings, strictly on connected sets for $m\ge2$. All proofs are by hand.
+\begin{center}
+\small
+\begin{tabular}{l|l}
+ setting&result\\ \hline
+ $\mathbb H^d$, spherical sets without antipodal pairs&Prop.~\ref{strictfour}\\
+ sectional curvature at most $\kappa\le0$&Thm.~\ref{cartanppw}\\
+ noncompact rank one spaces, locally in the duals&Thm.~\ref{rankspaces}
+\end{tabular}
+\end{center}
+The first two rows allow nonnegative potentials. In many spaces of constant curvature the restriction on $m$ is removed in \cite{All} by a different method.
+
+The general fifth ratio question in dimensions seventeen and higher remains open here. We have the following restriction. Sign sets may be disconnected. Their spectra always refer to the entire open set.
+
+\begin{theorem}\label{five}
+Suppose $d\ge5$ and $\lambda_6>T=C_d\lambda_5$. There is a continuous odd family $x\mapsto u_x\in H^1_0(\Omega)$, indexed by the unit sphere $S^3$ of $\mathrm{span}(e_2,\ldots,e_5)$, with $D_x=\{u_x>0\}$ and $D_{-x}=\{u_x<0\}$ both nonempty. All Dirichlet eigenvalues of $D_x$ are continuous in $x$, and
+\[
+ \lambda_1(D_x)\le\lambda_5,\qquad \lambda_2(D_x)\le T.
+\]
+For all parameters in some compact connected subset of positive diameter one has
+\begin{align*}
+ \lambda_1(D_x)&<\lambda_2(D_x)=\lambda_3(D_x)\le T<\lambda_4(D_x),\\
+ \lambda_1(D_{-x})&<\lambda_2(D_{-x})\le T<\lambda_3(D_{-x}).
+\end{align*}
+The family can be chosen arbitrarily close in $H^1_0$, uniformly in $x$, to the explicit family of Section~\ref{balance}.
+\end{theorem}
+
+The conclusion concerns parameters and leaves open how many distinct domains occur.
+
+\emph{Organization.} Part~\ref{partfour} concerns the first four comparisons. Section~\ref{balance} replaces the scalar balance equation of \cite[Lemma 4.1]{SZ} and the separating set of \cite[Section 4]{S} by an inequality on a sphere. Section~\ref{project} uses Shi's projection idea with both signs. Section~\ref{curved} carries the bounds over to other operators, and Section~\ref{cartan} to variable curvature and rank one spaces. Section~\ref{reflectlevels} adds a potential on spheres.
+
+Part~\ref{partfive} returns to Euclidean space and Theorem~\ref{five}. Section~\ref{regular} arranges continuity of the sign spectra. Section~\ref{double} represents the exceptional parameters by repeated eigenvalues of a matrix of size three. Section~\ref{links} proves the linking and diameter bounds. Section~\ref{onecomponent} bounds the deficit in the first ball comparison and finds a link with three low modes on one component. Section~\ref{sums} gives sums at higher levels. Section~\ref{limits} studies weak limits of low modes and the existence of a relaxed maximizer at a first index of failure in any Euclidean dimension. It uses estimates from \cite{All}.
+
+\part{The first four comparisons}\label{partfour}
+
+\section{An explicit correction}\label{balance}
+Let $m\ge3$, $S=\mathrm{span}(e_1,\ldots,e_m)$ and $V=S\cap e^\perp$. Set $s=\lambda_m$, $a=s-\lambda_1>0$, $A=(s+\Delta)|_S$, and $Q(v)=s\norm v_2^2-\norm{\nabla v}_2^2$. The spectrum of $A$ is in $[0,a]$. For $x$ on the unit sphere of $V$ put
+\begin{equation}\label{t}
+ t(x)=-\frac{\ip{Ax}{|x|}}{a\ip e{|x|}},\qquad u=x+t(x)e .
+\end{equation}
+Here $|x|$ is the pointwise absolute value, and inner products are in $L^2(\Omega)$.
+
+\begin{lemma}\label{choose}
+The family \eqref{t} is odd and continuous. The positive and negative parts $u^\pm=\max(\pm u,0)$ are nonzero, and for a uniform $c>0$,
+\[
+ Q(u^\pm)\ge c\ip{Ax}x .
+\]
+\end{lemma}
+\begin{proof}
+Since $e>0$ in $\Omega$, compactness of the unit sphere of $V$ gives $m_0=\min_{\norm x_2=1,\,x\in V}\ip e{|x|}>0$. Write $q=\ip{Ax}x$. Then $A^2\le aA$ gives $\norm{Ax}_2\le\sqrt{aq}$, so $|t|\le K\sqrt q$ with $K=1/(\sqrt a\,m_0)$. The disjoint sign decomposition gives
+\[
+ Q(u^+)+Q(u^-)=Q(u)=q+at^2,\qquad
+ Q(u^+)-Q(u^-)=\ip{Au}{|u|}.
+\]
+By construction $\ip{Au}{|x|}=0$. Hence
+\begin{equation}\label{margin}
+ |\ip{Au}{|u|}|\le\norm{Au}_2\norm{|u|-|x|}_2
+ \le\sqrt{aQ(u)}\,|t|\le
+ \sqrt{\frac{aK^2}{1+aK^2}}\,Q(u).
+\end{equation}
+For $q>0$ both parts have positive $Q$. If $q=0$, then $u=x$ changes sign by orthogonality to $e$.
+\end{proof}
+
+Each sign part belongs to $H^1_0$ of its sign set. For a nonnegative continuous $v\in H^1_0(\Omega)$ first approximate $(v-\epsilon)^+$ by its minima with the positive parts of compactly supported smooth approximants to $v$, then let $\epsilon\downarrow0$. This gives the assertion by continuity of Sobolev truncation, as in \cite[Lemma 2.2]{S}. Consequently the first eigenvalue of each sign set is at most $s$. Applying the sharp first-ratio theorem \cite{AB} on a component realizing that first eigenvalue gives the second eigenvalue at most $C_ds$.
+
+\section{Two sign spaces and a tangent vector}\label{project}
+Suppose $\lambda_{m+1}>C_ds$. Fix $C_ds<\tau<\lambda_{m+1}$ and put
+\[
+ b(v,w)=\ip{\nabla v}{\nabla w}-\tau\ip vw,\qquad P:L^2(\Omega)\longrightarrow S
+\]
+with $P$ the orthogonal projection. The negative index of $b$ is $m$ and $P$ is injective on every negative subspace. Write $u_x$ for the family \eqref{t} or a sufficiently close continuous odd perturbation satisfying Lemma~\ref{choose} with possibly smaller $c$. Let $D_x=\{u_x>0\}$.
+
+\begin{lemma}\label{tangent}
+There is no continuous choice $v_x\in H^1_0(D_x)$ with $b(v_x,v_x)<0$ and $b(v_x,u_x^+)=0$, where continuity is in $H^1_0(\Omega)$ after zero extension.
+\end{lemma}
+\begin{proof}
+The two-dimensional space $L_x=P\,\mathrm{span}(u_x^+,u_x^-)$ is complementary in $S$ to $W_x=V\cap x^\perp$. For \eqref{t}, the determinant of the two columns of pairings with $e,x$ equals that with $e,u$ and is
+\[
+ -\ip e{u^+}\norm{u^-}_2^2-\ip e{u^-}\norm{u^+}_2^2<0 .
+\]
+Compactness preserves this for small perturbations. Let $\pi_x$ project onto $W_x$ along $L_x$. We have $\pi_x=\pi_{-x}$. The four vectors $u_x^+,u_x^-,v_x,v_{-x}$ would be pairwise $b$-orthogonal and negative. Hence $\pi_xPv_x$ and $\pi_xPv_{-x}$ would be independent. Normalizing their sum gives an even unit tangent field on the sphere of $V$. As a map of the sphere to itself it is homotopic to the identity by normalized linear interpolation. Its degree modulo two is zero since it factors through the antipodal double covering. This is impossible.
+\end{proof}
+
+\begin{proposition}\label{fourth}
+For $m=4$ one has $\lambda_5\le C_d\lambda_4$ in every $d\ge2$.
+\end{proposition}
+\begin{proof}
+Under the contrary hypothesis each sign space has negative index at least two by Lemma~\ref{choose} and the first-ratio bound. Disjointness gives exactly two on each side. The $b$-orthogonal complement of $u_x^+$ in the positive sign space has index one. Local continuous negative vectors exist there. Approximate a negative vector by a smooth test compactly supported in $D_x$, then subtract its $b$-projection on $u_x^+$. The support remains inside for nearby parameters by local uniform continuity of \eqref{t}, and the projected test stays negative.
+
+As in \cite[Section 4]{S}, two negative vectors in a space of index one lie in the same negative cone precisely when their $b$-pairing is negative. Indeed, splitting off a negative line leaves a nonnegative form and Cauchy--Schwarz gives the assertion and convexity of each cone. The local choices thus define a two-sheeted cover by cone orientations. It is trivial on $S^2$ by simple connectivity. Choose compatible signs and use a partition of unity to obtain a global negative vector, contrary to Lemma~\ref{tangent}.
+\end{proof}
+
+\section{Curved spaces and potentials}\label{curved}
+So far the Euclidean first-ratio theorem served only to bound the second eigenvalue of a sign set by a function of its first. The rest of the proof applies to other operators. This is of interest in curved spaces, where the sharp ratio depends on the size of the domain.
+
+Let $M$ be a Riemannian manifold without boundary, $\Omega\subset M$ nonempty, open, connected and relatively compact, and $U$ a bounded real potential on $\Omega$. For open $D\subset\Omega$ let $\lambda_i(D)$ now denote the eigenvalues of $-\Delta+U$ on $H^1_0(D)$. The spectrum is discrete by Rellich's theorem.
+\begin{proposition}\label{transfer}
+Let $G$ be a nondecreasing function with $G(\lambda)\ge\lambda$ such that $\lambda_2(D)\le G(\lambda_1(D))$ for every nonempty connected open $D\subset\Omega$. Then
+\[
+ \lambda_{m+1}(\Omega)\le G(\lambda_m(\Omega))\qquad(1\le m\le4).
+\]
+\end{proposition}
+\begin{proof}
+Let $2\le m\le4$, $s=\lambda_m(\Omega)$ and suppose $\lambda_{m+1}(\Omega)>\tau>G(s)$. The first eigenvalue is simple with a positive eigenfunction $e$, so $s>\lambda_1(\Omega)$. Use $A=(s+\Delta-U)|_S$ in \eqref{t}. Lemma~\ref{choose} holds for the forms
+\[
+ Q(v)=s\norm v_2^2-\int(|\nabla v|^2+Uv^2),\qquad b(v,v)=\int(|\nabla v|^2+Uv^2)-\tau\norm v_2^2,
+\]
+for $m=2$ also, since its proof uses only the spectral theorem on $S$, the positivity of $e$ and the additivity of the form over disjoint supports. Interior elliptic regularity gives continuous representatives, and the truncation argument after Lemma~\ref{choose} still applies. Thus for each $x$ both sign sets of $u_x$ have first eigenvalue at most $s$. The Dirichlet form splits over components, so some component attains that first eigenvalue. The hypothesis on this component gives a second eigenvalue at most $G(s)<\tau$. Hence $b$ has negative index at least two on each of the two orthogonal sign spaces. Its index on $H^1_0(\Omega)$ is $m$. This is a contradiction for $m\le3$. For $m=4$ the proofs of Lemma~\ref{tangent} and Proposition~\ref{fourth} apply without change. They use smooth compactly supported tests, the continuity of the first eigenfunctions in $\Omega$ and the topology of the two-sphere of parameters.
+\end{proof}
+
+\begin{theorem}\label{space}
+Let $d\ge2$ and $1\le m\le4$. In each of the following cases $\lambda_{m+1}(\Omega)\le\lambda_2(B)$, where $B$ is the ball with $\lambda_1(B)=\lambda_m(\Omega)$.
+\begin{enumerate}
+\item $\Omega$ is a bounded domain in hyperbolic space $\mathbb H^d$ and $B$ is a geodesic ball.
+\item $\Omega$ is a domain contained in an open hemisphere of $S^d$ and $B$ is a geodesic ball.
+\item $\Omega$ is a bounded domain in $\R^d$, the operator is $-\Delta+\kappa|x|^\alpha$ with $\kappa>0$, $\alpha\ge2$, and $B$ is centered at the origin.
+\end{enumerate}
+In $\mathbb H^d$ the bound is sharp for every $m\le4$ and every value of $\lambda_1(B)$. There $\lambda_{m+1}(\Omega)/\lambda_m(\Omega)<C_d$. In a hemisphere $\lambda_{m+1}(\Omega)/\lambda_m(\Omega)\le2(d+1)/d$.
+\end{theorem}
+\begin{proof}
+The new content is the case $m=4$. For $m=2,3$ the two nodal sets of a second eigenfunction already give the stronger bound $\lambda_4(\Omega)\le G(\lambda_2(\Omega))$, by the argument of Ashbaugh and Benguria described in \cite{HSZZ}. For $m=1$ these are theorems of Benguria and Linde \cite[Theorem~1.1]{BL}, Ashbaugh and Benguria \cite[Theorem~1.1]{ABS}, and Benguria and Linde \cite[Corollary~2.1]{BLS}. In the last case the potential and its derivative vanish at zero and the derivative is increasing and convex. These estimates apply to every domain $D\subset\Omega$, with comparison balls from a fixed family. Both $\lambda_1(B_R)$ and $\lambda_2(B_R)$ are continuous and strictly decreasing in the radius. Hence $G(\lambda_1(B_R))=\lambda_2(B_R)$ defines a continuous increasing function, and Proposition~\ref{transfer} applies. All the values needed are attained. The eigenvalues $\lambda_1(B_R)$ exhaust the interval above $(d-1)^2/4$ in the first case, above the ground energy on $\R^d$ in the third, and in the second they fill $[d,\infty)$ for $R\le\pi/2$. By comparison with a containing ball $\lambda_1(D)$ lies in the respective range. No boundary regularity of $D$ is needed. Use a component realizing $\lambda_1(D)$, whose second level dominates $\lambda_2(D)$. Smooth connected interior exhaustion gives both component levels by compactly supported approximation in the min--max principle, and $G$ is continuous.
+
+For sharpness in $\mathbb H^d$ fix $R>0$ and take $m$ disjoint balls of radius $r$ near $R$, with centers well separated on a geodesic. Add the open $\epsilon$-neighborhood of the segment joining the extreme centers. For fixed $r$ the eigenvalues converge as $\epsilon\downarrow0$ to those of the disjoint union. Indeed inclusion gives the upper bounds. Extend the first $j$ orthonormal eigenfunctions by zero to a fixed large ball. Subsequences converge weakly in $H^1$ and strongly in $L^2$ to orthonormal functions vanishing almost everywhere outside the balls, since the segment has measure zero. The union has Lipschitz boundary, so these limits belong to its Dirichlet space. Lower semicontinuity on their span gives the reverse bounds by min--max.
+
+For small fixed $\epsilon>0$ the eigenvalues are continuous in $r$ by the same compactness argument for decreasing radii (the tube meets the spheres transversely), and by exhaustion for increasing radii. At $r=R$ inclusion gives $\lambda_m\le\lambda_1(B_R)$. At $r=R-\delta$ for any small $\delta>0$, convergence gives the opposite strict inequality for sufficiently thin tubes. Thus one can arrange $\lambda_m=\lambda_1(B_R)$ exactly. Letting $\delta,\epsilon$ tend to zero, comparison with the two endpoint domains gives $\lambda_{m+1}\to\lambda_2(B_R)$. The strict ratio bound follows since $\lambda_2(B_R)/\lambda_1(B_R)$ decreases strictly in $R$ by \cite[Theorem~1.2]{BL} and tends to $C_d$ as $R\to0$. In $S^d$ the ratio increases for $R\le\pi/2$ and equals $2(d+1)/d$ at the hemisphere by \cite[Theorem~1.3]{ABS}.
+\end{proof}
+
+\subsection*{Strictness on connected domains}
+\begin{proposition}\label{strictfour}
+For $2\le m\le4$ the three ball comparisons in Theorem~\ref{space} are strict on connected domains. The spherical comparison, including its strictness, holds whenever $\Omega\cap(-\Omega)=\varnothing$.
+\end{proposition}
+\begin{proof}
+The spherical first-pair bound applies with this weaker hypothesis by \cite[Remark~(1) after (6.11)]{ABS}. The comparison radius is at most $\pi/2$. Indeed odd extension $v(X)-v(-X)$ after zero extension doubles both the energy and the squared norm, so $\lambda_1\ge d$ by the first odd spherical harmonic. Proposition~\ref{transfer} thus gives the non-strict assertion.
+
+We recall a consequence of the first-pair proofs which is useful for sign domains with no boundary regularity. On a connected open set $D$, equality $\lambda_2(D)=G(\lambda_1(D))$ supplies at least $d$ independent second modes. Moreover, if the comparison radius is less than $\pi/2$ in the spherical case, $D$ agrees up to measure zero with an open ball. The same conclusion holds without a radius condition in the other two geometries.
+
+Indeed, let $p$ be the positive normalized ground state. The proofs in \cite[(6.5)--(6.11)]{ABS}, \cite[(23)--(29)]{BL} and \cite[(19)--(24)]{BLS} give $d$ trials $pP_i$ orthogonal to $p$, with $P_i=g(r)\omega_i$ in polar coordinates about a common centre. Here $g$ is the quotient of the radial factors of a second and first ball mode, normalized to one at the boundary, continued constantly beyond the ball, and on the sphere reflected about the equator. The sum of the energies of the trials, including the potential, is at most $G(\lambda_1(D))$ times the sum of their squared norms.
+
+This summed inequality passes from a smooth connected exhaustion. The normalized ground states converge strongly in $L^2$ by compactness and simplicity. The centres and frames have a convergent subsequence. In the noncompact geometries the centres stay in a fixed enclosing ball, since outside it all directions to the domain have positive component towards its centre, contradicting orthogonality. The multipliers are bounded by one and converge almost everywhere by continuous dependence of the radial solutions, whose boundary zeros are simple. Thus the trials converge in $L^2$, with bounded energy. Weak lower semicontinuity gives the assertion on $D$. Equality makes each trial a second mode, and independence follows since the angular directions on an open set span $\R^d$.
+
+On any open piece of $D$ outside the closed trial ball (both opposite closed balls in the spherical case), where $g=1$, multiply the equations for $pP_i$ by $P_i$ and sum. Since $\sum P_i^2=1$, this gives
+\[
+ \lambda_2(D)-\lambda_1(D)=(d-1)/s(r)^2,\qquad s(r)=\sin r,\ \sinh r,\ r
+\]
+respectively, impossible on an open set. Thus $D$ lies in the comparison ball about the trial centre, or on the sphere in one of the two opposite balls by connectedness. Equality of first levels implies agreement up to measure zero by zero extension and positivity of the ball ground state. In the potential case use first that the possibly translated ball has first level at least that of the centred ball by symmetric decreasing rearrangement of the test function (the radial potential increases). Thus the same argument applies.
+
+Now suppose $\lambda_{m+1}=T=G(s)$, $s=\lambda_m$. Use the family of Proposition~\ref{transfer} with $\tau=T$. The form $b$ has negative index $m$ and can have a kernel. On each sign set the second level is at most $T$. If one equals $T$, Lemma~\ref{choose} and strict increase of $G$ give $Ax=0$. Thus $u=x$ is an eigenfunction at $s$. The sign set with second level $T$ is connected, since each nodal component has first level $s<T$. Its first mode and $d$ second modes, together with the first mode of the opposite sign, span a nonpositive space of dimension $d+2$. If the opposite second level is strictly below $T$, add that mode as well.
+
+Projection onto the first $m$ global modes is injective on this space. A vector in the kernel would be a global eigenfunction at $T$ by the spectral theorem. All its strictly negative components vanish by orthogonality for $b$, so it vanishes on the opposite open sign set, contrary to unique continuation. For the radial powers it suffices to use analyticity off the origin since removing a point preserves connectedness in $d\ge2$. The dimension exceeds $m$ except possibly for $d=2$, $m=4$ with both signs attaining $T$. Then both sign sets agree almost everywhere with disjoint open balls of the same radius. On the sphere this radius is less than $\pi/2$ since $s>\lambda_1(\Omega)\ge d$. The two signs are dense together by unique continuation, so $\Omega$ lies in the union of the two closed balls. The open balls are disjoint, so by strict convexity the closed ones share at most one point. No neighbourhood of such a point lies in their union. The interior of the union therefore consists just of the two open balls. This is impossible.
+
+Consequently both sign spaces have negative index at least two for $\tau=T$. For $m\le3$ this already contradicts the index. For $m=4$ the proof of Proposition~\ref{fourth} applies verbatim, since projection is injective on every negative space even when $b$ has a kernel.
+\end{proof}
+
+In dimension three the bounds are explicit. The radial functions of angular orders zero and one are $\sin(kr)/\sinh r$ and its derivative. For $\Omega\subset\mathbb H^3$ write $\lambda_m=1+\pi^2/R^2$. Then for $m\le4$
+\begin{equation}\label{hthree}
+ \lambda_{m+1}\le1+k^2,\qquad \tan(kR)=k\tanh R,\quad \pi<kR<\tfrac{3\pi}2 .
+\end{equation}
+For domains in a hemisphere of $S^3$ write $\lambda_m=\pi^2/R^2-1$ with $R\le\pi/2$. Then $\lambda_{m+1}\le k^2-1$ with $\sin(kR)\cos R=k\cos(kR)\sin R$ and $kR$ in the same interval, up to $kR=3\pi/2$ at the hemisphere itself. As $\lambda_m\downarrow1$ in $\mathbb H^3$ we have $kR-\pi\sim k$, so that \eqref{hthree} becomes
+\[
+ \lambda_{m+1}-\lambda_m\le\Big(\frac2\pi+o(1)\Big)(\lambda_m-1)^{3/2}\qquad(m\le4).
+\]
+Near the bottom of the spectrum of $\mathbb H^3$ the first four gaps are thus of smaller order than the distance to the bottom, whatever the shape of the domain. In Euclidean space the two are comparable for balls.
+
+Section~\ref{cartan} gives the sharp comparison even under an upper sectional curvature bound $\kappa\le0$. For context, weaker bounds transfer in the same way. For example, on a complete simply connected manifold of nonpositive sectional curvature use Edelen \cite[Corollary~1.5]{E} with Euclidean comparison. Fix his isoperimetric constant $\alpha>0$ and a lower Ricci bound $(d-1)K$, $K\le0$, on the convex hull of $\Omega$. For $D\subset\Omega$ the hull and diameter can only decrease, so Proposition~\ref{transfer} gives
+\[
+ \frac{\lambda_{m+1}}{\lambda_m}-1\le
+ \frac{C_d-1}{\alpha^2}\left(\frac{\sinh z}{z}\right)^{2d-2},
+ \qquad z=\sqrt{-K}\,\operatorname{diam}\Omega,\qquad 1\le m\le4 ,
+\]
+with the limiting value at zero. Indeed the right side is constant for fixed $\Omega$, so $G$ is linear. The companion draft \cite{All} removes the restriction $m\le4$ in many spaces of constant curvature.
+
+\section{An upper bound on sectional curvature}\label{cartan}
+
+Edelen \cite[Theorem~1.4 and Corollary~1.5]{E} obtains a gap comparison involving an isoperimetric constant, a lower Ricci bound and the diameter. In nonpositive curvature one can remove these losses. The key is to use the weight left over after the angular trials as a test of the ground state equation. The sign of the resulting curvature term agrees with that of the angular comparison.
+
+\begin{theorem}\label{cartanppw}
+Let $M^d$, $d\ge2$, be complete and simply connected with sectional curvature at most $\kappa\le0$. On a bounded connected open set $\Omega$ take Dirichlet levels of $-\Delta+U$ with $U$ bounded and nonnegative. Let $B$ be a ball in the simply connected space of constant curvature $\kappa$, with ordinary Dirichlet ground level $\lambda_1(B)=\lambda_m(\Omega)$. Then
+\[
+ \lambda_{m+1}(\Omega)\le\lambda_2(B)\le C_d\lambda_m(\Omega)
+ \qquad(1\le m\le4).
+\]
+The first inequality is strict for $m\ge2$. For $m=1$ equality in it requires $U=0$ almost everywhere and $\Omega$ to be a geodesic ball isometric to $B$ up to deletion of a set of zero capacity. These conditions suffice.
+\end{theorem}
+\begin{proof}
+Write $s(r)=r$ for $\kappa=0$ and $s(r)=\sinh(ar)/a$ for $a=\sqrt{-\kappa}>0$. About any centre, polar coordinates are global away from the centre by Cartan--Hadamard. Let $\omega$ be the initial unit direction. We use
+\[
+  |\nabla\omega|^2\le q=(d-1)/s^2,\qquad
+  E=\Delta r-H\ge0,\qquad H=(d-1)s'/s .
+\]
+Indeed the length $f$ of a normal Jacobi field starting at zero with unit initial derivative satisfies $f''\ge-\kappa f$ by the Jacobi equation and Cauchy--Schwarz. Thus $f's-fs'\ge0$, giving $f\ge s$ and $f'/f\ge s'/s$. These give the inverse metric and trace bounds. In particular every bounded domain has first level strictly above $(d-1)^2(-\kappa)/4$. For $\kappa<0$ choose the centre outside the closure and integrate $\Delta r>(d-1)a$ against the squared ground state, using Cauchy--Schwarz. Existence of the matching ball and the second inequality now follow as in Theorem~\ref{space}, by scaling.
+
+Take $m=1$, write $\lambda=\lambda_1(\Omega)$, $\delta=\lambda_2(B)-\lambda$ and let $R$ be the radius. Let $\varphi$ and $\psi$ be the positive radial profiles of angular orders zero and one at these two ball levels. Set $g=\psi/\varphi$, normalized to equal one at $R$ and extended by one beyond. Both profiles have simple zeros at $R$ and the same ratio of second to first derivative there, so $g'(R)=0$. With $w=s^{d-1}\varphi^2$,
+\[
+ (wg')'=w(q-\delta)g,\qquad
+ (wgg')'=wV,\qquad V=g'^2+(q-\delta)g^2 .
+\]
+The first flux vanishes at both ends. Since $q$ decreases strictly, $q(R)<\delta$ and $g'>0$ inside. In particular $V<0$ outside. The second identity gives the multiplier explicitly,
+\[
+ b=1-g^2,\qquad (wb')'=-2wV\quad(0<r<R).
+\]
+
+Extend the positive normalized first mode $u$ by zero. Choose the centre minimizing $\int u^2\int_0^r g(t)\,dt$ over $M$. This function is proper since $g=1$ at large distance. First variation gives $\int g\omega u^2=0$. Test with the components of $g\omega u$ in an orthonormal frame at the centre. Summation and the equation for $u$ tested with $g^2u$ give
+\[
+ (\lambda_2(\Omega)-\lambda-\delta)\int g^2u^2
+ \le\int Vu^2 .
+\]
+Here the only metric estimate needed is the bound on $|\nabla\omega|^2$.
+
+Inside $D=B_M(\text{centre},R)$ set $F=\varphi'/\varphi$ and $P=bF+b'/2$. Both $F$ and $P$ are strictly negative away from the centre. The radial equations
+\[
+ F'+HF+F^2=-\lambda,\qquad b''+(H+2F)b'=-2V
+\]
+give $P'+HP=-b(\lambda+F^2)-V$. Test the ground state equation with $bu$ and subtract the integral of $\operatorname{div}(Pu^2\nabla r)$ on $D$. Completing the square yields the exact identity
+\begin{equation}\label{cartansquare}
+ -\int_D Vu^2=\int_D\left(b|\nabla u-Fu\nabla r|^2+bUu^2-EPu^2\right).
+\end{equation}
+In this formula the potential may be extended by zero. Indeed $P=O(r)$ at zero and $b=O((R-r)^2)$, $P=O(R-r)$ at the other end. The vector field $P\nabla r$ extended by zero is Lipschitz on compact sets and $bF^2$ is bounded. Thus the calculation holds by $H^1$ approximation without any trace condition on $u$ at $R$. All three terms are nonnegative. Adding the exterior contribution proves the bound.
+
+Equality forces $u=0$ outside $D$ and $\nabla(u/\varphi)=0$ locally in $D$, hence $u$ is a positive multiple of $\varphi$ there. Consequently $U=0$ almost everywhere on $\Omega$, and $E=0$ throughout the punctured ball. Every principal curvature is at least $s'/s$ by the Jacobi argument, so equality of the trace gives the model polar metric by integrating its radial derivative. Positivity gives $\Omega\subset D$. The zero extension vanishes quasi-everywhere off $\Omega$ and agrees quasi-everywhere in $D$ with a positive smooth function. Thus $D\setminus\Omega$ has zero capacity. Conversely such deletion preserves the Dirichlet space.
+
+For the remaining indices apply Proposition~\ref{transfer} with the increasing model function of Theorem~\ref{space}. The strictness proof of Proposition~\ref{strictfour} applies from the point where equality on a sign component gives a ball and $d$ second modes. Unique continuation holds for bounded potentials. The exceptional two-ball case in dimension two is still impossible since two disjoint equal geodesic balls in $M$ have at most one common boundary point by uniqueness of the minimizing geodesic.
+\end{proof}
+
+\begin{corollary}\label{cartancomponents}
+For a nonempty bounded open set in Theorem~\ref{cartanppw} the two inequalities still hold. Equality in the first requires exactly $m$ components which are geodesic balls isometric to the matching model ball up to capacity zero, with zero potential almost everywhere there. Every other component must have first level at least $\lambda_2(B)$. These conditions suffice.
+\end{corollary}
+\begin{proof}
+Merge the component spectra. For any component supplying $j>0$ of the first $m$ levels, its $j$th level is at most $\lambda_m(\Omega)$ and its next level at least $\lambda_{m+1}(\Omega)$. Apply the connected result there with index $j\le4$ and use strict increase of the model comparison function. In equality $j=1$ and its first level equals $\lambda_m(\Omega)$. The characterization and converse follow by counting.
+\end{proof}
+
+\subsection*{Rank one symmetric spaces}
+Xia \cite[Theorem~1.1 and Remark~1.1]{Xia} proves the first-pair comparison in noncompact rank one symmetric spaces under Hopf symmetry, using rearrangement. The square in \eqref{cartansquare} uses only radial data and works on arbitrary bounded open sets there. It also gives a local result on the compact duals.
+
+\begin{theorem}\label{rankspaces}
+Let $M$ be complex or quaternionic hyperbolic space of scalar dimension $n>1$, or the Cayley hyperbolic plane. Put $k=2,4,8$ respectively and $d=kn$, with $n=2$ in the last case. Normalize sectional curvature to lie between $-4$ and $-1$. Let $\Omega$ be a nonempty bounded open set and take a bounded nonnegative potential. If $1\le m\le4$ and $B_R$ is the ordinary ball in $M$ with $\lambda_1(B_R)=\lambda_m(\Omega)$, then
+\[
+                     \lambda_{m+1}(\Omega)\le\lambda_2(B_R).
+\]
+On connected sets equality requires $m=1$, a ball up to capacity zero and zero potential almost everywhere. On arbitrary sets equality is characterized as in Corollary~\ref{cartancomponents}.
+
+The same conclusions hold in the corresponding projective spaces with curvature between $1$ and $4$ if $\Omega$ lies in an open ball of radius $\rho<\pi/4$ with
+\[
+                  \tan\rho\,\tan(2\rho)\le\sqrt{(d-1)/(k-1)} .
+\]
+In particular $\rho=\pi/6$ works in every case.
+\end{theorem}
+\begin{proof}
+Write $s=\sinh r$, $c=\cosh r$ in the noncompact case and $s=\sin r$, $c=\cos r$ on the compact dual. The polar volume density, radial mean curvature and angular coefficient are
+\[
+ J=s^{d-1}c^{k-1},\qquad H=J'/J,\qquad
+ q=-H'=\frac{d-k}{s^2}+\frac{k-1}{s^2c^2}.
+\]
+These are the polar formulas of \cite[(2.1)--(2.2)]{Xia}. In particular $\Delta r=H$ about every centre. Differentiating in the centre along a unit vector gives
+$-\Delta\omega_i=q\omega_i$ for its direction coordinate, by first variation of distance. Summing the equations for the squares gives $|\nabla\omega|^2=q$.
+
+\emph{The ball level.} We detail the angular minimum since only a limited range on the compact dual is needed. The angular metric has factors $s^2$ horizontally and $s^2c^2$ along the great $(k-1)$-sphere fibres of the Hopf fibration. Use the simultaneous basis of round and angular eigenfunctions in \cite[Section~3.1, Theorem~3.1]{CR}. In round degree $l$ the angular Rayleigh quotient is
+\[
+ s^{-2}\big(l(l+d-2)+(c^{-2}-1)D\big),
+\]
+where $D$ is the integrated vertical energy divided by the squared norm on the round sphere. We have $0\le D\le l(l+k-2)$ since restriction to each great fibre is polynomial of degree at most $l$. In the noncompact case the quotient is therefore at least
+\[
+       s^{-2}\big(l(d-k)+c^{-2}l(l+k-2)\big),
+\]
+strictly greater than $q$ for $l\ge2$. In the compact case and $r\le\pi/4$ it is at least $2d/s^2$ for $l\ge2$, whereas $s^2q\le d+k-2$. The coordinates realize $q$ in both cases. We need no assertion about the first angular eigenvalue near the compact cut locus.
+
+It follows by separation that among functions with zero spherical mean at every radius the first level on the ball is the first radial level with potential $q$, with at least $d$ independent modes. The second purely radial level is strictly larger. Indeed the derivative of a second radial profile solves the radial equation with potential $-H'=q$ at that same level. It is regular at zero and vanishes somewhere strictly between the interior nodal radius and $R$ by Rolle's theorem. Restricting to this shorter interval and using strict domain monotonicity gives the assertion. Thus the positive radial profiles for potentials zero and $q$ give precisely the two levels needed for the multiplier.
+
+In the noncompact case $H$ decreases to $h=d+k-2$. The divergence argument of Theorem~\ref{cartanppw} gives $\lambda_1(\Omega)>h^2/4$. Ball levels decrease to this threshold for the ground mode, as seen by testing $e^{-hr/2}$ times a smooth cutoff supported on $[L,2L]$ and scaled from $[1,2]$, since $e^{-hr}J$ tends to a positive constant. Thus matching balls exist. Here $q$ decreases strictly on the whole ray. The centre and the identity \eqref{cartansquare} work verbatim with $w=J\varphi^2$ and $E=0$.
+
+In the compact case inclusion and the nonnegative potential give $R\le\rho$. Choose the centre by minimizing the weighted primitive from Theorem~\ref{cartanppw} on the closed containing ball. At its boundary the direction to every point of $\Omega$ is strictly inward. To see this, let $o$ be the containing centre and restrict $f=\cos(2\,\operatorname{dist}(o,\cdot))$ to the minimizing unit speed segment of length $L$ from the boundary point to that point of $\Omega$. The segment stays at distance at most $\rho+L/2<\pi/2$ from $o$. There $f''+4f\le0$ by the polar Hessian bound $\operatorname{Hess} r\ge 2\cot(2r)$ in tangential directions, directly from the two metric factors. Since $L<\pi/2$,
+$f(L)\le f(0)\cos(2L)+f'(0)\sin(2L)/2$. Thus $f'(0)>0$. The minimizing centre is interior and gives the required zero first moment. All distances used on $\Omega$ are below $2\rho$.
+
+Here $q=(d-1)\csc^2 r+(k-1)\sec^2 r$ decreases up to $\pi/4$ and has only one minimum on $(0,\pi/2)$. The stated radius condition is exactly $q(2\rho)\le q(\rho)$, by writing $q$ in terms of $\tan^2 r$. Therefore $q(r)\le q(R)<\delta$ for $R\le r\le2\rho$. This supplies the exterior sign. All tests are supported away from the cut locus after multiplication by the zero-extended mode. The square and equality argument again apply with $E=0$.
+
+Finally the first-pair result applies on every connected open subset. Use Proposition~\ref{transfer} with the increasing model function and the strictness proof of Proposition~\ref{strictfour}. Here $d\ge4$, so the nonpositive sign space in the equality argument already has dimension $d+2>4$. The component argument of Corollary~\ref{cartancomponents} applies unchanged.
+\end{proof}
+
+\section{Spheres with a potential}\label{reflectlevels}
+Let $\Omega\subset S^d$, $d\ge2$, be nonempty and open with $\Omega\cap(-\Omega)=\varnothing$. In this section $\mu_i$ are the Dirichlet levels of $-\Delta+U$ on $\Omega$, where $U$ is bounded and nonnegative. Ball levels always have zero potential. By \cite[Theorem~2.1]{Hem} and min--max every $\mu_i$ is at least the corresponding level of a hemisphere, so the ball below has radius at most $\pi/2$.
+
+\begin{proposition}\label{spherepotential}
+If $\lambda_1(B_R)=\mu_m$ then
+\[
+                \mu_{m+1}\le\lambda_2(B_R),\qquad 1\le m\le4 .
+\]
+On a connected set equality requires $m=1$, a ball up to capacity zero and zero potential almost everywhere. These conditions suffice.
+\end{proposition}
+\begin{proof}
+We give a direct version of the first-pair argument, extending the comparison of \cite[Remark~(1) after (6.11)]{ABS}. First suppose $\Omega$ connected and $m=1$. If $\mu_1=d$, equality in the lower bound and the ground state equation give a hemisphere up to capacity zero and $U=0$ almost everywhere. Otherwise $R<\pi/2$. Use the proof of Theorem~\ref{cartanppw} with $s(r)=\sin r$ up to the equator. The model second level has angular order one as in \cite{ABS}. Write $r=d(A,X)$ and $h=\min(r,\pi-r)$. Use $g(h)\omega$, with $\omega$ the initial direction from $A$ to $X$. A centre exists by minimizing the integral against the squared first mode of the primitive of $g(\min(t,\pi-t))$ from $0$ to $r$. It is differentiable also at both poles since the integrand vanishes there.
+
+The two polar balls of radius $R$ are disjoint. Equation~\eqref{cartansquare} holds on each with $E=0$, using distance from its own centre and the same ground state extended by zero. The two multipliers $b$ vanish outside their respective balls. On the rest of the sphere $V(h)=q(h)-\delta<0$, since $q$ decreases to the equator. Thus the summed angular tests give the comparison. Equality confines the connected set to one ball and gives the stated rigidity by \eqref{cartansquare}. Proposition~\ref{transfer} and the strictness proof of Proposition~\ref{strictfour} now apply, using unique continuation for bounded potentials. For a disconnected set take a component providing the $m$th level in an ordered merge. If this is its $j$th level then $\mu_{m+1}$ is at most its next level, and $j\le m$.
+\end{proof}
+
+\part{A violation at index five and at higher levels}\label{partfive}
+
+\section{A family with continuous sign spectra}\label{regular}
+Assume $m=5$, $d\ge5$. A limit of sign domains can acquire a zero hypersurface with positive values on both sides. To exclude this possibility we perturb the family before using spectral projections.
+
+\begin{lemma}\label{generic}
+There exist arbitrarily small perturbations of \eqref{t} as in Lemma~\ref{tangent} for which every $D_x$ has continuous eigenvalues in $x$. Spectral projections for separated finite clusters are locally continuous as operators from $L^2(\Omega)$ to $H^1_0(\Omega)$ after zero extension.
+\end{lemma}
+\begin{proof}
+Fix coordinates $x_i$ in $V$. On $\{q>0\}$ replace $t$ by a smooth odd $\tilde t$ with $|\tilde t-t|\le\epsilon q$, using smooth approximation with variable tolerance, a locally finite partition of unity and odd symmetrization. Extend by zero at $q=0$. With $y\in\Omega$ set
+\begin{equation}\label{pert}
+ u_x(y)=x(y)+\tilde t(x)e(y)+q e(y)
+ \sum_{i=1}^4 x_i(\alpha_i+\beta_i\cdot y)
+\end{equation}
+for sufficiently small real $\alpha_i$ and $\beta_i\in\R^d$.
+
+We verify the sign bounds without differentiating truncation in $H^1$. Since $\Omega$ is bounded, if the parameters have size at most $\epsilon$ then the total change from \eqref{t} has $H^1$ norm and Laplacian norm at most $C\epsilon q$. Thus both $Q(u_x)$ and $\ip{(s+\Delta)u_x}{|u_x|}$ change by at most $C\epsilon q$ from their values in \eqref{margin}, using the $L^2$ Lipschitz property of absolute value. Thus the strict margin persists for $q>0$, and the family is unchanged for $q=0$.
+
+Consider the map $(x,y)\mapsto(u_x(y),\nabla_y u_x(y))$ on $\{q>0\}\times\Omega$. Its parameter derivatives span $\R^{d+1}$ at each point because some $x_i\ne0$ and $e(y)>0$, and affine functions prescribe arbitrary values and gradients. For almost all parameters its zero set is a smooth manifold of dimension $3+d-(d+1)=2$ or empty. Indeed the joint zero set including the parameters is smooth by the submersion theorem, and we apply Sard's theorem to its projection onto parameter space. Choose such parameters as small as required.
+Cover this two-dimensional manifold by countably many images of closed disks lying inside coordinate charts. Each chart parametrization followed by projection to $\Omega$ is Lipschitz on its disk. For every fixed $x$ with $q>0$ the singular zeros lie in the union of these projected images, even if $x$ is a critical value of the projection to $S^3$. Each image is covered by $O(\delta^{-2})$ balls of radius $O(\delta)$. Taking the maximum of their cutoffs costs $O(\delta^{d-4})$ in squared $H^1$ norm. Countable subadditivity gives zero capacity for $d\ge5$.
+
+When $q=0$, $u_x=x$ is a nonzero eigenfunction. Its interior singular zeros also have zero $H^1$ capacity. Indeed at a zero of order $k\ge2$ the leading Taylor polynomial is homogeneous harmonic. Two derivatives of order $k-1$ have independent gradients there, since otherwise the symmetric leading tensor would be a pure power of one direction, excluded by harmonicity. The zeros of that order nearby lie in a smooth submanifold of codimension two by the implicit function theorem. Interior analyticity and connectedness give finite order everywhere on the zero set. A countable cover suffices, and a compact smooth codimension two patch has zero capacity by using a logarithmic cutoff between normal distances $\delta^2$ and $\delta$, of squared gradient cost $O(1/|\log\delta|)$.
+
+For clarity let $x_j\to x$. Every smooth compact test in $D_x$ belongs to $H^1_0(D_{x_j})$ eventually by local uniform convergence. Conversely any weak $H^1_0(\Omega)$ limit of zero-extended tests from these spaces vanishes almost everywhere on $\{u_x<0\}$. Such a limit belongs to $H^1_0(D_x)$. To see this, treat its nonnegative parts separately, truncate at finite height and approximate by taking minima with nonnegative compactly supported $H^1$ approximants in $\Omega$. This preserves vanishing on the negative side. For each bounded approximant cut away the singular zeros in its compact support with arbitrarily small capacity cost. The cutoff error tends to zero in $H^1$ by boundedness and dominated convergence along a subsequence. Away from the singular set, the boundary inside $\Omega$ is a smooth hypersurface with a negative side. The zero trace theorem in flattened charts and a partition of unity give membership in $H^1_0(D_x)$.
+
+Min--max on compactly supported approximations gives upper semicontinuity. For the reverse bound, extract weak $H^1$ and strong $L^2$ limits of the first finitely many orthonormal eigenvectors. These remain orthonormal and admissible, so lower semicontinuity of energy on each linear combination gives the lower bound. Testing against compactly supported functions identifies the limiting eigenvectors. Convergence of their energies now gives strong $H^1$ convergence. For a separated cluster the limits span the whole cluster, so the finite sums defining the orthogonal projections converge in the asserted norm along every such subsequence. This proves continuity.
+\end{proof}
+
+\section{The double second level}\label{double}
+Assume the hypotheses of Theorem~\ref{five} and take the family in Lemma~\ref{generic}. Each side has at least two eigenvalues at most $T$ and their combined number below $\tau$ is at most five by disjointness. Each first eigenvalue is simple. Otherwise two components on one side would have first eigenvalue at most $\lambda_5$ and would each supply two eigenvalues at most $T$ by \cite{AB}. Together with the other side this would give six. Also $\lambda_4(D_x)\ge\tau$ everywhere. Put
+\[
+ Z=\{x:\lambda_2(D_x)=\lambda_3(D_x)\}.
+\]
+The asserted spectral bounds on $Z$ now follow by counting, and $Z$ and $-Z$ are disjoint compact sets.
+
+\begin{lemma}\label{exactmatrix}
+There is a continuous odd field of nonzero traceless symmetric $3\times3$ matrices whose largest eigenvalue is repeated exactly on $Z$.
+\end{lemma}
+\begin{proof}
+For $x\notin Z$, let $z_x$ be a unit second eigenfunction of $D_x$. The choice is continuous locally up to sign by Lemma~\ref{generic}. Let $\phi_x$ be the continuous nonnegative unit first eigenfunction. Then
+\[
+ b(\phi_x,u_x^+)=(\lambda_1(D_x)-\tau)\ip{\phi_x}{u_x^+}<0,\qquad
+ v_x=z_x-\frac{b(z_x,u_x^+)}{b(\phi_x,u_x^+)}\phi_x .
+\]
+The plane spanned by $\phi_x,z_x$ is $b$-negative. Thus $v_x$ is negative and $b$-orthogonal to both sign parts. By the projection argument in Lemma~\ref{tangent}, $\pi_xPv_x\ne0$, and when both are defined the lines of $\pi_xPv_x$ and $\pi_{-x}Pv_{-x}$ are independent.
+
+Identify $V$ isometrically with the quaternions. The orthonormal frames $x\mathrm i,x\mathrm j,x\mathrm k$ of $W_x$ at antipodal points differ by an overall sign. In these coordinates let $Q_x$ be the orthogonal projection in $\R^3$ onto the line of $\pi_xPv_x$. This projection is independent of the local choice of sign. Define
+\[
+ A_x=\begin{cases}
+ (\lambda_3(D_x)-\lambda_2(D_x))Q_x,&x\notin Z,\\
+ 0,&x\in Z .
+ \end{cases}
+\]
+It is continuous even on $Z$ because the scalar factor vanishes there. The odd matrix $A_x-A_{-x}$ has one positive, one negative and one zero eigenvalue off $Z\cup(-Z)$, since the two lines are independent. On $Z$ it has rank one with a negative eigenvalue, so its top eigenvalue is double. On $-Z$ its only nonzero eigenvalue is positive. Removing one third of the trace times the identity gives the desired field.
+\end{proof}
+
+\section{Linking of the two degeneracy sets}\label{links}
+Write $\iota x=-x$ on $S^3$. By a link we mean a finite disjoint union of smoothly embedded circles. We give its components arbitrary orientations and use the transported orientations on $\iota C$.
+
+\begin{theorem}\label{linked}
+Under the hypotheses of Theorem~\ref{five} let $Z=\{x:\lambda_2(D_x)=\lambda_3(D_x)\}$ for the family constructed there. Every open neighborhood $U$ of $Z$ disjoint from $\iota U$ contains a link $C$ such that
+\begin{equation}\label{modfour}
+ \operatorname{lk}(C,\iota C)\equiv2\pmod4 .
+\end{equation}
+The link can be chosen so that for every component $K$ of $C$,
+\[
+                 \operatorname{lk}(K,\iota C)\equiv0\pmod2 .
+\]
+The set $Z$ meets every great two-sphere. If $Z$ itself is a single smooth embedded circle, then \eqref{modfour} holds for $C=Z$.
+\end{theorem}
+
+The proof uses degeneracies of real symmetric matrices of size three. Linked degeneracies of real energy bands also occur in band theory, where Wu, Soluyanov and Bzdu\v sek \cite{WSB} study constraints from quaternion charges. Here the extra symmetry is the interchange of the largest and smallest eigenvalues by the antipodal map. We use ordinary integer linking.
+
+\begin{lemma}\label{oddlink}
+Let $\mathcal S$ be the unit sphere in the five-dimensional space of traceless real symmetric $3\times3$ matrices with Frobenius norm. Let $\Sigma$ consist of those with a repeated largest eigenvalue. If a smooth odd map $f:S^3\to\mathcal S$ is transverse to $\Sigma$, then $C=f^{-1}(\Sigma)$ satisfies \eqref{modfour} and the component parity of Theorem~\ref{linked}.
+\end{lemma}
+\begin{proof}
+The surface $\Sigma$ is the embedded projective plane
+\[
+ \left\{(I-3vv^{\mathsf T})/\sqrt6:\ v\in S^2\right\}.
+\]
+It is disjoint from $-\Sigma$. Hence $C$ is a link disjoint from $\iota C$, allowing provisionally the empty link.
+
+First suppose $U\cap\iota U=\varnothing$. The pairing
+\[
+ B(\alpha,\beta)=\operatorname{lk}(\alpha,\iota\beta),\qquad
+ \alpha,\beta\in H_1(U;\mathbb Z)
+\]
+is well defined, bilinear and symmetric since $\iota$ preserves the orientation of $S^3$ and linking is symmetric. Thus $B(\alpha,\alpha)$ modulo four depends only on the reduction of $\alpha$ modulo two. Indeed changing $\alpha$ by $2\gamma$ adds $4B(\alpha,\gamma)+4B(\gamma,\gamma)$, and the kernel of reduction is $2H_1(U;\mathbb Z)$ by the coefficient exact sequence. This also proves independence of the component orientations.
+
+The residue is constant along odd homotopies between transverse maps. Make the homotopy smooth and transverse to $\Sigma$ relative to its ends. This can be done by local perturbations paired with their negatives on disjoint antipodal patches, since perturbing at a point permits all target tangent directions. More explicitly, add small constant vectors times bump functions in the ambient matrix space, subtract their antipodal translates and normalize. A finite cover of the interior away from transverse end collars gives a submersion in the parameters there, so Sard's theorem applies. The preimage of $\Sigma$ is then a compact surface, possibly nonorientable, disjoint from its antipodal translate. Near each time the projected slices lie in a common open $U$ disjoint from $\iota U$, by compactness. Subdivide the time interval into finitely many such intervals with regular subdivision times by Sard's theorem. On each interval the intervening surface projects to a mod-two homology between the two links inside $U$. The preceding pairing proves invariance.
+
+Every smooth odd map is oddly homotopic to the inclusion of a fixed equatorial $S^3$. Write $\iota_0$ for the inclusion. The map $(x,R)\mapsto(R\iota_0(x),-f(x))$ from $S^3\times\mathrm{SO}(5)$ to $S^4\times S^4$ is transverse to the diagonal, since varying $R$ gives all tangent directions in the first factor. The inverse image of the diagonal has dimension $3+10-4=9$. By Sard's theorem its projection misses almost every rotation. For any such $R$, the segment from $f(x)$ to $R\iota_0(x)$ avoids zero for every $x$. Normalize these segments and then follow a path from $R$ to the identity.
+
+Choose the equator $M_{33}=0$. On $\Sigma$ this means $v_3^2=1/3$, a regular condition. Taking $v_3=1/\sqrt3$ gives one circle. In the two complex coordinates on the equator proportional to $M_{13}+\mathrm i M_{23}$ and $M_{11}-M_{22}+2\mathrm i M_{12}$, its parametrization up to constant phases is
+\[
+ (a\,\exp(\mathrm i t),b\,\exp(2\mathrm i t)),\qquad a,b>0,\quad a^2+b^2=1 .
+\]
+The antipodal copy is disjoint. Decrease $b$ to zero on the first circle, adjusting $a$ to remain on the sphere. This isotopy misses the antipodal copy, and the latter winds twice in the second coordinate around the resulting coordinate circle. The linking number is therefore $\pm2$. This gives the total pairing.
+
+\emph{Component parity.} This is the adjacent-gap rule from the real three-band problem. See Tiwari and Bzdu\v sek \cite[pp.~9--10]{TB}. We give a proof in the present setting. The simple bottom eigenline is defined on $S^3\setminus\iota C$. Along a small meridian about any component of $\iota C$ its unit vector changes sign. Indeed in a smooth local orthonormal frame of the lowest pair, the traceless part of their block has the form
+\[
+                         \begin{pmatrix}s&t\\t&-s\end{pmatrix}.
+\]
+Transversality to $-\Sigma$ makes $s,t$ normal coordinates. The eigenvector turns through a half-turn around a meridian. Since the meridians generate first homology of the link complement, the sign character on any loop is its linking with $\iota C$ modulo two.
+
+On a component $K$ of $C$, however, the bottom line is pulled back from the tautological line on $\Sigma=\R P^2$. The normal plane of $K$ is orientable since $S^3$ and $K$ are orientable. By transversality this plane bundle is the pullback of the normal bundle of $\Sigma$ in $S^4$. The latter has the orientation character of $T\R P^2$, hence that of the tautological line, since the sphere double cover is the orientation cover. Thus the bottom line is orientable along $K$, proving the second assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{linked}]
+Normalize the matrix in Lemma~\ref{exactmatrix} to obtain a continuous odd map to $\mathcal S$ with inverse image of $\Sigma$ exactly $Z$. On the compact complement of $U$ its values have positive distance from $\Sigma$. Smooth it by uniform approximation, odd symmetrization and normalization, and make it transverse by the paired perturbations in Lemma~\ref{oddlink}. Sufficiently small perturbations preserve avoidance off $U$. Lemma~\ref{oddlink} gives the two linking assertions.
+
+If $Z$ itself is a smooth embedded circle choose a tubular neighborhood disjoint from its antipodal image. In its first homology $[C]=m[Z]$ for some integer $m$. The pairing above gives $m^2\operatorname{lk}(Z,\iota Z)\equiv2\pmod4$. Thus $m$ is odd and the asserted congruence follows.
+
+For a direct proof of intersection suppose a great two-sphere misses $Z$. It misses $-Z$ as well. On this sphere the top eigenline of the odd matrix has a continuous unit vector $v(x)$ by simple connectivity. Since $v(-x)$ is a bottom eigenvector at $x$, the two maps
+\[
+           x\longmapsto (v(x)\pm v(-x))/\sqrt2
+\]
+take values in $S^2$ and are pointwise perpendicular. They are homotopic by rotation through a right angle. But the even map has even degree by factorization through $\R P^2$, and the odd map has odd degree by the odd mapping theorem. This contradiction also works for any equivariant parametrization of a two-sphere.
+\end{proof}
+
+\begin{corollary}\label{diameter}
+Use spherical distance on $S^3$ and put $\delta=\operatorname{dist}(Z,\iota Z)=\pi-\operatorname{diam}Z>0$. Every great two-sphere meets a connected component of $Z$ of diameter at least $2\delta$. Moreover $\mathcal H^1(Z)\ge\pi$.
+\end{corollary}
+\begin{proof}
+Consider a link $C$ of Theorem~\ref{linked} within $\epsilon<\delta/2$ of $Z$. Discard any component $K$ for which $B(K,L)=0$ for every component $L$, with $B$ as in Lemma~\ref{oddlink}. This does not alter the total pairing or any remaining row sum. If the retained components all missed a given great two-sphere they would split into two sublinks $P,N$ in opposite open hemispheres. Then $B(P,P)=B(N,N)=0$ by contraction in a hemisphere. The component parity gives $B(P,N)=B(P,C)$ even. Thus $B(C,C)=2B(P,N)$ is divisible by four, a contradiction.
+
+Take a retained $K$ meeting the sphere and choose $L$ with $B(K,L)\ne0$. For any $x\in K$ contract $K$ to $x$ along shortest arcs. This is possible since $C$ contains no antipodal pair. Some arc from $x$ to $y\in K$ meets $-L$. Each endpoint is at distance at least $\delta-2\epsilon$ from that meeting point, so $\operatorname{dist}(x,y)\ge2(\delta-2\epsilon)$. As $\epsilon\downarrow0$ a subsequence of these $K$ converges in Hausdorff distance by compactness, for instance by uniform convergence of a subsequence of their distance functions. The limit still meets the sphere and is connected since disjoint neighborhoods of a separation would separate the approximants. It lies in $Z$ and has diameter at least $2\delta$.
+
+For the length bound suppose $\mathcal H^1(Z)<\infty$. The components of diameter at least $2\delta$ are finite in number, since each has length at least its diameter by the distance function. We show that a great sphere with uniformly random unit normal meets any fixed compact connected set $K$ with probability at most $\mathcal H^1(K)/\pi$. Summing over the finitely many components then proves the result.
+
+To see this, mark $N\ge2$ points in $K$. Cover $K$ by finitely many open sets meeting $K$, of diameters below $h$ and total diameters at most $\mathcal H^1(K)+h$. This follows by slight enlargement of a countable cover and compactness. The intersection graph is connected. Attach each mark as a leaf to a covering vertex, take a spanning tree and prune away unmarked leaves. For every retained edge between sets choose an intersection point, and for an edge to a mark use the mark itself. At each covering vertex of degree $r$ join the incident points to one of them by $r-1$ shortest arcs. These cost at most $r-1$ times the corresponding diameter. Since the sum of $r-2$ over covering vertices is $N-2$, this gives a connected network through the marks of length at most $\mathcal H^1(K)+(N-1)h$.
+
+A random great sphere separates two points with probability their distance divided by $\pi$, by projection of the normal into their plane. If both signs occur at the marks, some edge has endpoints of opposite signs, apart from a null event. Sum over edges and send $h$ to zero. Increase the marks to a countable dense set. Contact without both signs has probability zero. Indeed such normals or their negatives lie on the boundary of the closed convex cone of vectors nonnegative on $K$. This boundary has zero four-dimensional volume and is conical, hence has zero spherical measure. This proves the probability estimate.
+\end{proof}
+
+\begin{proposition}\label{threepoints}
+Three points of $Z$ have the origin in their convex hull in $\R^4$. In particular $\operatorname{diam} Z\ge2\pi/3$, sharp under the topological conditions of Theorem~\ref{linked} alone.
+\end{proposition}
+\begin{proof}
+For a link $C$ as in Theorem~\ref{linked}, some component $K$ links $\iota C$ nontrivially. Fix $x\in K$. For $y\in K$ normalize the segments $(1-t)x+ty$, $0\le t\le1$. This contracts $K$ to $x$ since $C$ contains no antipodal pair. The contraction must meet $\iota C$, since otherwise $K$ would bound in its complement. Hence $-z$ for some $z\in C$ is a positive multiple of a point of one of the segments. Thus $0\in\operatorname{conv}\{x,y,z\}$. Taking shrinking neighborhoods and subsequences of triples and their convex coefficients gives the same conclusion in $Z$.
+
+If all three pairwise inner products exceeded $-1/2$, the squared norm of a convex combination with coefficients $a,b,c$ and at least two positive coefficients would exceed
+\[
+ a^2+b^2+c^2-ab-bc-ca=\tfrac12\big((a-b)^2+(b-c)^2+(c-a)^2\big)\ge0 .
+\]
+Thus some spherical distance is at least $2\pi/3$. In the circle model of Lemma~\ref{oddlink} choose $a^2=2/3$, $b^2=1/3$. The linking number is $\pm2$ by the same isotopy. The inner product at parameter difference $t$ is $(2\cos t+\cos 2t)/3$, with minimum $-1/2$ at $\cos t=-1/2$. This proves sharpness.
+\end{proof}
+
+The diameter here concerns all of $Z$. Two components can each be arbitrarily small under the total congruence \eqref{modfour} alone. Take two circles linked once in a small ball and replace the second by its antipodal image. The two cross terms in the linking number with the opposite link are equal, and the two diagonal terms vanish. This two-circle example violates component parity and misses a great two-sphere. It cannot be the entire $Z$. Realization of the sharp diameter example by sign domains remains open.
+
+\subsection*{Length of the whole exceptional set}
+The following estimate improves Corollary~\ref{diameter} at every positive separation. The idea comes from Gehring's problem on the length of separated links in Euclidean space, discussed in \cite[pp.~2055--2056]{Gehring}. There are two issues here. The set $Z$ need not itself be a link, and two cycles found in a cover could run along the same edges.
+
+\begin{proposition}\label{linklength}
+For the compact set $Z$ of Theorem~\ref{linked}, with $\delta=\pi-\operatorname{diam} Z$,
+\[
+       \mathcal H^1(Z)\ \ge\ \min\{2(\pi-\delta+\tan\delta),\ \pi+2\pi\sin\delta\}.
+\]
+The first entry comes from a single loop which cannot fit in an open hemisphere. The second uses both linking and intersection with great spheres.
+\end{proposition}
+\begin{proof}
+\emph{A short loop fills close to itself.} Parametrize any rectifiable loop in $S^3$ with constant speed $s=\mathrm{length}/(2\pi)<1$ on the unit circle. Extend its four coordinates harmonically to the disk, obtaining $u$. The Dirichlet integral divided by $2\pi$ equals $\sum |n|\,|a_n|^2$ for the vector Fourier coefficients of the boundary values, by integrating the modes $r^{|n|}e^{\mathrm i n t}$. It is at most $\sum n^2|a_n|^2=s^2$. Precompose with any disk automorphism taking zero to $z$. The integral is unchanged by conformal invariance. For the new coefficients the sum of squares over $n\ne0$ is $1-|u(z)|^2$ by Parseval and the mean value property. Thus
+\[
+                  |u(z)|\ge\sqrt{1-s^2}.
+\]
+The normalized extension fills the loop on the sphere within distance $\arcsin s$ of its image. Indeed the average scalar product of the new boundary values with $u(z)/|u(z)|$ is $|u(z)|$. Consequently two loops linked nontrivially at separation at least $a\in(0,\pi/2]$ each have length at least $2\pi\sin a$.
+
+\emph{A loop avoiding its antipode.} A loop of diameter at most $\pi-a$ with $0<a<\pi/2$ lies in an open hemisphere if its length $l$ is less than $2(\pi-a+\tan a)$. For positive length the integral of its position vector in arclength has scalar product with each point at least
+\[
+ 2\int_0^{l/2}\cos(\min\{t,\pi-a\})\,dt .
+\]
+Indeed distance is bounded by the shorter arclength and by the diameter. Up to $l/2=\pi-a$ this gives $2\sin(l/2)$. Thereafter it is $2\sin a-(l-2(\pi-a))\cos a$, still positive under the stated condition.
+
+\emph{Passing to a finite graph.} Take a finite open cover of $Z$ by sets meeting $Z$, of diameters $d_i<\epsilon$. Join two vertices when the corresponding sets intersect. Map vertices to chosen points in their sets and edges by two short geodesics through a fixed intersection point for each edge. The whole graph lies within $2\epsilon$ of $Z$, so it misses its antipodal image for small $\epsilon$. The pairing of graph cycles
+\[
+                  B(C,D)=\operatorname{lk}(C,\iota D)
+\]
+is symmetric and bilinear, since the antipodal map preserves orientation on $S^3$. A sufficiently close link of Theorem~\ref{linked} lies in the union of the cover. Subdivide it into arcs in individual sets and read off a closed walk for each component. Replacing each transition by the chosen intersection point and joining through the vertices preserves homology within the $3\epsilon$-neighborhood of $Z$. Indeed join the old and new transition points by short geodesics, then fill each resulting difference inside a convex ball of radius $2\epsilon$ about its vertex. Thus $B$ is nonzero. A simple cycle can be shortened within the same neighborhood by joining successive intersection points directly in each set's ball. Its length is then at most the sum of the $d_i$ on its vertices.
+
+\emph{Counting each set once.} Put $a=\delta-6\epsilon>0$, taking $\epsilon$ small. The shortened cycles have diameter at most $\pi-a$. Suppose $\sum d_i<2(\pi-a+\tan a)$. Every simple cycle $C$ has $B(C,C)=0$ by the hemisphere assertion, using its shortened representative. Since simple cycles generate, some two simple cycles $C,D$ have $B(C,D)\ne0$. They can be taken to share at most one vertex. Indeed if $D$ meets $C$ in several vertices, split it at all such vertices. A segment off $C$ with distinct endpoints closes by either of the two arcs of $C$. The two resulting simple cycles differ, with suitable orientations, by $C$. Expanding the three zero self-pairings shows that either closure pairs to zero with $C$. After subtracting these closures the remaining cycle lies on $C$, also giving zero. This excludes several common vertices.
+
+Shorten the two cycles. Each links the opposite of the other at separation at least $a=\delta-6\epsilon$, with $0<a\le\pi/3$ by Proposition~\ref{threepoints}. Thus their combined length $L_0$ is at least $4\pi\sin a$. They use no common graph edge.
+
+\emph{Counting crossings.} Assume $\mathcal H^1(Z)$ finite. As in Corollary~\ref{diameter} there are finitely many components of diameter at least $2\delta$. Mark finitely many points on each, with $N$ marks in all. Write $p_N$ for the probability that a random great sphere separates two marked points on the same component. Along increasing dense lists we have $p_N\to1$ by that corollary and its tangency argument.
+
+In the cover graph attach each mark as a leaf to a vertex covering it. Keep the two cycles and add edges to connect the marks in each graph component, without creating further cycles. This can be done by contracting the connected pieces of the union of the two cycles, taking spanning trees and then undoing the contractions. Prune unmarked leaves and delete isolated vertices. Marks on a common continuum stay connected since the covering sets meeting it form a connected graph.
+
+Use one intersection point per graph edge as before, and the mark for a leaf edge. At a covering vertex of degree $r$, join these $r$ incident points by $r-1$ short arcs, including the arcs already prescribed by the shortened cycles. This is possible because each prescribed pair uses two different incidences and the pairs are disjoint. Coincident points allow zero length arcs. The total length $L$, with multiplicities, satisfies
+\[
+             L\le\sum d_i+(N+2)\epsilon .
+\]
+Indeed the sum of $r-2$ over the retained covering vertices is at most $N+2$, by the edge count for a graph with at most two independent cycles and no unmarked leaves.
+
+Any separation counted by $p_N$ entails a crossing. If a closed cycle has a crossing it has at least two, outside the null event of hitting a vertex. Count its arcs with weight one half and all other arcs with weight one. Taking expectations gives
+\[
+        \pi p_N\le L-\tfrac12 L_0
+                 \le\sum d_i+(N+2)\epsilon-2\pi\sin a .
+\]
+Take covers approaching Hausdorff length as $\epsilon\downarrow0$ with $N$ fixed. If that length is below $2(\pi-\delta+\tan\delta)$ the small-total-length hypothesis above holds eventually. Sending $N$ to infinity gives the other entry of the minimum.
+\end{proof}
+
+\section{Three low levels on one connected component}\label{onecomponent}
+The double level in Theorem~\ref{five} could come from two distinct components. We give a second linking argument that keeps three levels on one component. First we quantify a loss in the classical ball comparison.
+
+\begin{proposition}\label{deficit}
+Let $P\subset\R^d$, $d\ge2$, be a bounded domain with Dirichlet eigenvalues $\mu_i$. Let $\lambda_1(B_R)=\mu_1$ and put
+\[
+ L=\min\left\{\operatorname{diam}P,\ 2\max\left(R,\sqrt{\frac d{\mu_2-\mu_1}}\right)\right\}.
+\]
+Then
+\[
+ C_d\mu_1-\mu_2\ \ge\
+ \frac1{4\mu_1 L^2}\left(\sum_{i=2}^d\sqrt{\mu_{i+1}-\mu_2}\right)^2 .
+\]
+\end{proposition}
+\begin{proof}
+Let $u$ be the normalized positive ground state and write $\mathbb E$ for integration against $u^2$. Use the coordinate tests of Ashbaugh and Benguria \cite{AB}, with origin chosen so that $\mathbb EF=0$ for $F=g(r)x/r$, $r=|x|$. Here $g$ is the ratio of the radial parts of the second and first ball modes, scaled to one at $R$ and continued by one. The two facts used from the classical comparison are
+\begin{equation}\label{coordinate}
+ \min(r/R,1)\le g(r)\le1,\qquad
+ \sum_i\|\nabla(F_i u)\|_2^2\le C_d\mu_1\,\mathbb E g^2.
+\end{equation}
+Indeed $0\le rg'/g\le1$ inside, and the second inequality is the summed trial estimate before bounding each quotient below by $\mu_2$. See \cite[Lemma 4.1 and (19)--(22) and the comparison following (22)]{BLS} at zero potential, using $\|\nabla(F_i u)\|_2^2=\mu_1\mathbb E F_i^2+\mathbb E|\nabla F_i|^2$. The origin belongs to the closed convex hull by the centering identity. For arbitrary open connected $P$ one may first take a smooth connected interior exhaustion. Ground states extended by zero converge strongly in $H^1_0(P)$ by simplicity, compactness and convergence of the first levels. The centres have a convergent subsequence, the radii converge to $R>0$, and the scaled multipliers have uniformly bounded Lipschitz constants. Thus centering passes to the limit and weak lower semicontinuity suffices in \eqref{coordinate}.
+
+Rotate the axes so that $F_i u$ is orthogonal to the first $i$ modes, choosing axes from $i=d$ down to $1$. There are at most $i-1$ mode constraints besides centering and $d-i$ previously chosen axes. Put $M_i=\mathbb E F_i^2$ and $E_i=\|\partial_i u\|_2^2$. Then
+\[
+ \sum_{i=2}^d(\mu_{i+1}-\mu_2)M_i
+ \le(C_d\mu_1-\mu_2)\mathbb E g^2\le C_d\mu_1-\mu_2 .
+\]
+We claim $2\sqrt{M_i E_i}\ge1/L$. For the diameter bound, $R\le\operatorname{diam}P$ by inclusion in a ball and $r\le\operatorname{diam}P$ by convexity. Thus $|F_i|\ge |x_i|/\operatorname{diam}P$ and $1=-2\int x_i u\partial_i u$ gives the claim.
+
+For the other bound set $A=\max(R,\sqrt{d/(\mu_2-\mu_1)})$. The coordinate tests $(x_i-\mathbb E x_i)u$ give $\mathbb E|x-\mathbb E x|^2\le d/(\mu_2-\mu_1)$. Set $m=(\mathbb E g^2)^{1/2}$. Since $r(1-g)\le Rg(1-g)\le R(1-g^2)/2$ and $\mathbb EF=0$,
+\[
+ \mathbb E r\le R(1-m^2)/2+\mathbb E[(x-\mathbb E x)\cdot F]\le A((1-m^2)/2+m)\le A .
+\]
+Use $G=f(r)x/r$ with $f(r)=1-(1-r/(2A))_+^2$. Then $0\le f\le\min(r/R,1)$, and concavity gives $\partial_i G_i\ge f'(r)\ge(1-r/(2A))/A$. Integration by parts yields
+\[
+ 1/(2A)\le\mathbb E\partial_i G_i=-2\int G_i u\partial_i u\le2\sqrt{M_i E_i}.
+\]
+Finally apply Cauchy--Schwarz to the sum of square roots using $\sum E_i=\mu_1$.
+\end{proof}
+
+\begin{corollary}\label{forty}
+For $d\ge5$ the elementary estimate
+\[
+ C_d\mu_1-\mu_2\ge(\mu_4-\mu_2)/40
+\]
+holds independently of the diameter and dimension.
+\end{corollary}
+\begin{proof}
+On the unit ball the trial $1-r^2$ gives $\lambda_1(B_1)\le d(d+4)/2$. Also $C_d-1\ge2/d$. Indeed for the radial ground state $w$ with level $\lambda$,
+\[
+ -w'(r)=\lambda r^{1-d}\int_0^r w(t)t^{d-1}\,dt\ge\lambda rw(r)/d .
+\]
+Consequently $-\Delta(x_i w)\ge(1+2/d)\lambda x_iw$ on the positive half-ball. Test against its positive ground state, whose odd extension is a second ball mode.
+
+If $\mu_2-\mu_1\ge 3\mu_1/(2d)$ then $\mu_1L^2\le4\max\{d(d+4)/2,2d^2/3\}\le3.6d^2$. The last $d-2$ terms of Proposition~\ref{deficit} give the factor $(d-2)^2/(14.4d^2)\ge1/40$. Otherwise the deficit exceeds $\mu_1/(2d)$. To see that this suffices, choose $d-2$ orthonormal directions in which $(x_i-\mathbb E x_i)u$ is orthogonal also to modes two and three. Then
+\[
+ \mu_4-\mu_1\le1/\mathbb E(x_i-\mathbb E x_i)^2\le4\|\partial_i u\|_2^2 .
+\]
+Sum over the directions to obtain $\mu_4-\mu_2\le4\mu_1/(d-2)$.
+\end{proof}
+
+\emph{Comparison with the sum conjecture.} A stronger estimate follows from the recent preprint of Huang, Song, Zhou and Zou \cite[Theorem 1.1(i)]{Sum}. Chen and Yang \cite[Theorem~1.1]{CY} prove the same bound independently for connected sets. It gives
+\begin{equation}\label{sumdeficit}
+ C_d\mu_1-\mu_2\ge\frac1d\sum_{i=2}^d(\mu_{i+1}-\mu_2)
+ \ge\frac{d-2}{d}(\mu_4-\mu_2),\qquad d\ge3 .
+\end{equation}
+It also bounds the square of the sum in Proposition~\ref{deficit} divided by $d(d-1)$ by Cauchy--Schwarz. Our reason for including the elementary argument is to obtain a uniform margin using just the classical first-pair comparison and its trial functions. We separate the improvement using \cite{Sum} from the subsequent proof.
+
+\begin{theorem}\label{componentlink}
+Under the hypotheses of Theorem~\ref{five}, let $P_x$ be the component of $D_x$ carrying its first eigenfunction. Put
+\[
+ B_x=C_d\lambda_1(D_x),\qquad
+ 0<\eta<\eta_*=(\lambda_6-T)/39 .
+\]
+There is a smooth link $C$ satisfying \eqref{modfour} such that at every $x\in C$
+\[
+ \lambda_3(P_x)<B_x-\eta=C_d\lambda_1(P_x)-\eta .
+\]
+All other components of $D_x$ have first level at least $\lambda_6$. Exactly two levels of $D_{-x}$ are below $\lambda_6$, both on $P_{-x}$.
+\end{theorem}
+\begin{proof}
+The component is unique by Section~\ref{double}. The same count gives $\lambda_4(P_x)\ge\lambda_4(D_x)\ge\lambda_6$, since four levels below $\lambda_6$ together with two on the opposite side would contradict min--max. Corollary~\ref{forty} gives
+\[
+ 40(B_x-\lambda_2(P_x))\ge\lambda_6-\lambda_2(P_x)
+ \ge\lambda_6-T+B_x-\lambda_2(P_x).
+\]
+Thus $\lambda_2(P_x)\le B_x-\eta_*$ everywhere.
+
+Every compact subset of $P_x$ lies in $P_y$ for nearby $y$. A closed interior ball of positive first-mode mass stays in $D_y$ with positive mass by Lemma~\ref{generic}, hence in $P_y$. Cover the compact set by finitely many closed interior balls and join them to the reference ball by compact paths in $P_x$. The union stays in $D_y$ by local uniform continuity. In particular each $\lambda_j(P_x)$ is upper semicontinuous by compactly supported tests. Thus
+\[
+ U=\{x:\lambda_3(P_x)<B_x-\eta\}
+\]
+is open. On its closure $\lambda_3(D_x)\le T-\eta$ by continuity of the full third level. Hence $\overline U$ misses its antipode by counting.
+
+On $F=S^3\setminus U$ the second level of $P_x$ is simple and separated from the third by at least $\eta_*-\eta$. We need continuity of its line relative to $F$, even when components merge. Take $x_n\to x$ in $F$. Along a subsequence the normalized second modes extended by zero have a strong $L^2$ and weak $H^1_0$ limit $v$ of norm one, with levels tending to $\mu\le\lambda_2(P_x)$. By Lemma~\ref{generic} and testing on compact subsets, $v$ is an eigenfunction on $D_x$ orthogonal to its first mode. If $v$ is outside the second line of $P_x$, its span with the first two modes on $P_x$ has dimension three and maximum quotient at most $\lambda_2(P_x)$. Approximate these two modes by compact tests in $P_x$. For fixed tests they lie in $P_{x_n}$ eventually. Adjoin the actual second mode on $P_{x_n}$. The mass and energy matrices converge by weak convergence and convergence of the mode energies to $\mu$. Letting the test errors tend to zero gives $\limsup\lambda_3(P_{x_n})\le B_x-\eta_*$, impossible on $F$ by continuity of $B$. Thus $v$ belongs to the required line and convergence is strong in $H^1_0$ by equality of the limiting energies.
+
+Fix any $T<\tau<\lambda_6$ for the form $b$. Correct and project this line as in Lemma~\ref{exactmatrix}. Its proof uses only negativity of the plane, disjointness and the first-mode pairing. In the quaternion frame we obtain a continuous line in $\R^3$ on $F$, independent of the opposite line wherever both are defined. Extend its projection to a neighborhood $N$ of $F$ by extending the symmetric entries and taking the top spectral projection where the top eigenvalue stays simple. Shrink $N$ so independence persists on $N\cap(-N)$, possible by compactness. Multiply the projection by distance to the complement of $N$ and extend by zero there, using weight one if $N=S^3$. Subtract the antipodal matrix and remove the trace. At least one weight is positive everywhere. As in Lemma~\ref{exactmatrix} the field never vanishes, and its repeated top locus is $S^3\setminus N$, a compact subset of $U$. Normalize and approximate transversely as in Theorem~\ref{linked}. Lemma~\ref{oddlink} gives the link in $U$. The remaining assertions follow by counting.
+\end{proof}
+Using \eqref{sumdeficit} instead gives the same conclusion with $\eta_*=(d-2)(\lambda_6-T)/2$, since $dB_x\ge2\lambda_2(P_x)+(d-2)\lambda_6$. The theorem does not force equality of the second and third levels on $P_x$. It leaves open whether such a linked family can occur.
+
+\subsection*{A threshold depending on the parameter}
+In fact the same family can use the fourth threshold on an entire great sphere. Let $H=-\Delta$ on $S=\mathrm{span}(e_1,\dots,e_5)$, with $V=S\cap e^\perp$ as before. For unit $x=\sum_{i=2}^5x_i e_i$ put
+\[
+ s(x)=\frac{\sum_{i=2}^5\lambda_i(\lambda_i-\lambda_1)x_i^2}
+                 {\sum_{i=2}^5(\lambda_i-\lambda_1)x_i^2}.
+\]
+\begin{corollary}\label{localthreshold}
+Under the hypotheses of Theorem~\ref{five} one can choose a family satisfying the spectral, continuity and linking conclusions above, with
+\[
+              \lambda_1(D_x)\le s(x),\qquad
+              \lambda_2(D_x)\le C_d s(x)
+\]
+for every $x$. In particular at some $x\perp e_5$ both signs have first level at most $\lambda_4$ and second level at most $C_d\lambda_4$, and $\lambda_2(D_x)=\lambda_3(D_x)$. Such an $x$ lies on a continuum in $Z$ of diameter at least $2\delta$ for this family.
+\end{corollary}
+\begin{proof}
+Use \eqref{t} with $A=s(x)-H$ and $a=s(x)-\lambda_1$. Although $A$ need not be nonnegative on $S$, the identity
+\[
+  \|Ax\|^2-a\langle Ax,x\rangle
+       =\sum_{i=2}^5(\lambda_i-s(x))(\lambda_i-\lambda_1)x_i^2=0
+\]
+gives exactly the estimate needed in Lemma~\ref{choose}. Put $q=\langle Ax,x\rangle\ge0$. Using $Ae=ae$ and $x\perp e$ also gives $\|A(x+te)\|^2=a(q+at^2)$. All constants are uniform since $\lambda_2\le s(x)\le\lambda_5$. The threshold and $q$ are smooth and even, and $q=0$ only at eigenvectors. Thus the perturbation and capacity proof of Lemma~\ref{generic} apply unchanged, with proximity to this new correction. The two sign estimates follow as before. For the projection keep a single $C_d\lambda_5<\tau<\lambda_6$. Lemma~\ref{exactmatrix} and Section~\ref{links} apply to this family. The great sphere $x\perp e_5$ has $s(x)\le\lambda_4$, proving the assertion. Orthogonality here concerns the parameter $x$. The perturbation may introduce an $e_5$ component.
+\end{proof}
+
+The link of Theorem~\ref{componentlink} also meets every great two-sphere, since it comes from a transverse odd map. For the family just constructed we can replace the constant margin there by any continuous positive $\eta(x)$ satisfying
+\[
+                \eta(x)<(\lambda_6-C_d s(x))/39 .
+\]
+Indeed $39(B_x-\lambda_2(P_x))\ge\lambda_6-B_x\ge\lambda_6-C_d s(x)$, and on the compact parameter sphere the strict slack has a positive minimum. Thus the proof with the open set $\{\lambda_3(P_x)<B_x-\eta(x)\}$ is unchanged. Using \eqref{sumdeficit} gives the same assertion with upper endpoint $(d-2)(\lambda_6-C_d s(x))/2$. The two intersections with the prescribed great sphere may be at different parameters.
+
+\section{Sums at higher levels}\label{sums}
+Restricting the sign family to the modes through $e_4$ gives information about $\lambda_6$ even without assuming a failure at index five. The key is to choose the side with the larger second level. Then the opposite side supplies two additional modes at no greater cost.
+
+\begin{theorem}\label{shiftedsums}
+For any bounded nonempty open set in $\R^d$, $d\ge2$, one has
+\begin{align}
+ \sum_{j=4}^{d+3}\lambda_j &\le d C_d\lambda_2,\label{shiftsecond}\\
+ 2\lambda_5+\sum_{j=6}^{d+3}\lambda_j &\le d C_d\lambda_4.\label{shiftfourth}
+\end{align}
+An empty sum is zero. Both constants are sharp, including on connected open sets.
+\end{theorem}
+\begin{proof}
+Write $a_j,b_j$ for the levels of two disjoint open subsets of $\Omega$, labeled so $a_2\ge b_2$. For $j\ge2$, the first $j$ modes on one side and the first two on the other give
+\begin{equation}\label{twoshift}
+                  \lambda_{j+2}\le a_j .
+\end{equation}
+For \eqref{shiftsecond} use the two signs of a second eigenfunction on a connected set. Both first levels are at most $\lambda_2$. Sum \eqref{twoshift} from $2$ to $d+1$ and apply \cite[Theorem~1.1(i)]{Sum} to the $a$ side.
+
+For \eqref{shiftfourth} on a connected set we claim that there are two sign sets with
+\[
+                 a_1,b_1\le\lambda_4,\qquad a_2\ge\lambda_5 .
+\]
+If $\lambda_4=\lambda_5$, use a fourth eigenfunction. Its two sign restrictions are positive eigenfunctions on their respective open sets, so both first levels equal $\lambda_4$. Otherwise use \eqref{t} at $m=4$. If both second levels were strictly below $\lambda_5$ for every parameter, take $\tau=\lambda_5$ in the proof of Proposition~\ref{fourth}. The negative index is exactly four, even if $\tau$ is a multiple eigenvalue. Each sign space has index two and the complement of its sign part has index one. The same local negative vectors and orientation argument on $S^2$ contradict Lemma~\ref{tangent}. The proof of that lemma only needs nonnegativity on $S^\perp$, so a kernel at $\tau$ causes no difficulty. This proves the claim. Replace $\lambda_4$ by $\lambda_5$ in the first term on the left in \eqref{twoshift}, then sum as before.
+
+For a disconnected set, choose an ordering of the component levels, respecting multiplicities, and let its $m$th entry be the $k$th level $\mu_k$ of one component. Then $\lambda_{m+j}\le\mu_{k+j}$ for $j\ge1$, by keeping the $m-k$ preceding modes on other components. For $m=2$, if $k=2$ use the connected result. If $k=1$, two distinct components have first level at most $\lambda_2$, and \eqref{twoshift} applies to them directly. For $m=4$, use the connected result for $k=4$. For $k\le3$ the stronger sum $\sum_{j=1}^d\mu_{k+j}\le d C_d\mu_k$ follows from \cite{Sum} for $k=1$ and \eqref{shiftsecond} for $k=2,3$ by ordering. This suffices since the weighted sum in \eqref{shiftfourth} is at most $\sum_{j=1}^d\lambda_{4+j}$.
+
+For equality take two equal disjoint balls in \eqref{shiftsecond} and four in \eqref{shiftfourth}. The second level on each ball has multiplicity $d$. Join the balls by tubes shrinking to line segments as in Theorem~\ref{space} to see sharpness on connected sets.
+\end{proof}
+
+Bounding the last $d-2$ terms of each sum from below by $\lambda_6$ gives, for $d>2$,
+\[
+ \lambda_6\le
+ \frac{\min\{d C_d\lambda_2-\lambda_4-\lambda_5,\ d C_d\lambda_4-2\lambda_5\}}{d-2}.
+\]
+The two entries give equality on two and four equal balls, respectively. The stronger inequality $\sum_{j=1}^d\lambda_{4+j}\le d C_d\lambda_4$ would replace one copy of $\lambda_5$ by $\lambda_{d+4}$. The argument above does not give the extra mode.
+
+\subsection*{A penalty for unequal levels}
+The two sums also inherit the order in $d$ of the variance coefficient in \cite[Theorem~1.1(iii)]{Sum}. We use only the lower estimate there.
+
+\begin{proposition}\label{shiftvariance}
+Let $y$ be either of the following lists, or any coordinatewise smaller list with every entry at least one,
+\[
+ \frac1{\lambda_2}(\lambda_4,\ldots,\lambda_{d+3}),
+ \qquad
+ \frac1{\lambda_4}(\lambda_5,\lambda_5,\lambda_6,\ldots,\lambda_{d+3}) .
+\]
+Write $\bar y$ for its mean. With $c$ the absolute coefficient in \cite[(1.3)]{Sum}, put $\kappa=\min(c,1/8)$. Then
+\[
+              d C_d-\sum_i y_i\ge \kappa d^{1/3}\sum_i(y_i-\bar y)^2 .
+\]
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{shiftedsums} actually supplies an open set with ratios $x_i=\mu_{i+1}/\mu_1$ dominating $y_i$ separately. On a connected domain take the chosen $a$ side. For the disconnected reduction with $m=4$ and $k\le3$ use the component itself if $k=1$ and the second-eigenfunction construction on that component otherwise. All the comparisons used there hold term by term.
+
+Let $z=x-y\ge0$. Since $x_i,y_i\ge1$ and $\bar x\le C_d$,
+\begin{align*}
+ \sum_i(y_i-\bar y)^2&\le\sum_i(y_i-\bar x)^2\\
+  &=\sum_i(x_i-\bar x)^2+\sum_i z_i(2\bar x-x_i-y_i)\\
+  &\le\sum_i(x_i-\bar x)^2+\frac8d\sum_i z_i .
+\end{align*}
+Here $C_d\le1+4/d$ by the coordinate trials recalled at the start of Section~\ref{limits}. Apply \cite[(1.3)]{Sum} to $x$ and use $8\kappa d^{-2/3}\le1$.
+\end{proof}
+
+\subsection*{Keeping a third mode from the opposite sign}
+The two sums bound $\lambda_6/\lambda_5$, but there is a stronger bound. Instead of ordering the two sides by their second levels, order them by the third. We first record the scope of this change. It uses the nodal comparison of Ashbaugh and Benguria recalled in Theorem~\ref{space}.
+
+\begin{lemma}\label{oppositeshift}
+For any bounded nonempty open set in $\R^d$, $d\ge2$, and integer $k\ge1$, there is a nonempty open subset $D$ with levels $a_j$ such that
+\[
+       a_1\le\lambda_2,\qquad \lambda_{j+k}\le a_j\quad(j\ge k).
+\]
+In particular, over bounded nonempty open sets in fixed dimension,
+\[
+ \sup\frac{\lambda_{2k-1}}{\lambda_2}
+ =\sup\frac{\lambda_{2k}}{\lambda_2}
+ =\sup\frac{\lambda_k}{\lambda_1}\qquad (k\ge2).
+\]
+\end{lemma}
+\begin{proof}
+Use the two sign sets of a second mode if the first two levels come from one component. Otherwise take two components of first level at most $\lambda_2$. Both sets have first level at most $\lambda_2$. Choose as $D$ the set with the larger $k$th level, breaking a tie arbitrarily. To its first $j$ modes adjoin the first $k$ on the other set. The resulting trial space gives the claim. For the reverse inequality on suprema, take the disjoint union of two translated copies of any trial set. Its levels in positions $2k-1,2k$ both equal the original $k$th level and its second level equals the original first.
+\end{proof}
+All three suprema are unchanged if restricted to connected sets. Indeed approximate any bounded open set from within by relatively compact smooth open sets, using compactly supported trial functions for the first finitely many levels. Each approximant has finitely many components. Join them by thin tubes around finitely many segments and apply the compactness argument of Theorem~\ref{space} to the smooth union.
+
+In particular a bound on $\lambda_6/\lambda_2$ alone has to allow the full third-to-first ratio. This differs from the conjecture $\lambda_{2m}/\lambda_m\le C_d$ for all $m$, disproved in the plane for $m\ge3$ by He, Tang and Zhang \cite{HTZ}.
+
+\begin{theorem}\label{thirdopposite}
+For $d\ge2$ put
+\[
+  A=\frac1{d C_d}\sum_{j=7}^{d+6}\lambda_j,
+  \qquad M=\max\{\lambda_2,A\}.
+\]
+Then
+\begin{equation}\label{thirdsum}
+     M+\sum_{j=6}^{d+4}\lambda_j\le d C_d\lambda_2 .
+\end{equation}
+In particular
+\begin{equation}\label{sixoversecond}
+ \frac{\lambda_6}{\lambda_5}\le\frac{\lambda_6}{\lambda_2}
+ \le R_d^*=\frac{d C_d^2}{1+(d-1)C_d}
+           =C_d+\frac{C_d(C_d-1)}{1+(d-1)C_d}.
+\end{equation}
+If $\lambda_6>C_d\lambda_5$, then
+\[
+   1-\frac{\lambda_2}{\lambda_5}<\frac{C_d-1}{d C_d},
+   \qquad
+   \sum_{j=5}^{d+4}\lambda_j < d C_d\lambda_2 .
+\]
+\end{theorem}
+\begin{proof}
+Take $k=3$ in Lemma~\ref{oppositeshift}. Apply \eqref{shiftsecond} on $D$ itself, including when $D$ is disconnected. This gives
+\[
+ d C_d a_2\ge\sum_{j=4}^{d+3}a_j\ge\sum_{j=7}^{d+6}\lambda_j .
+\]
+Thus $a_2\ge A$. The ground state sum inequality on $D$ gives
+\[
+                   a_2+\sum_{j=6}^{d+4}\lambda_j\le d C_d a_1 .
+\]
+The entry $\lambda_2$ in the maximum follows after scaling this inequality by $\lambda_2/a_1\ge1$, since $a_2\ge a_1$. This proves \eqref{thirdsum}. Now $A\ge\lambda_7/C_d\ge\lambda_6/C_d$. Bounding each of the other $d-1$ terms by $\lambda_6$ from below gives \eqref{sixoversecond}. Under the strict failure hypothesis we have $A>\lambda_5$ and $\lambda_2/\lambda_5>C_d/R_d^*$, proving both conclusions.
+\end{proof}
+
+More generally the full sum starting at $\lambda_5$ is at most $d C_d\lambda_4$ whenever $\lambda_5-M\le d C_d(\lambda_4-\lambda_2)$. Thus failure of that stronger sum would imply $\lambda_7<C_d\lambda_5$. The third-mode argument has not established the full sum without a condition.
+
+The proof of Proposition~\ref{shiftvariance} applies also to the list $(M,\lambda_6,\ldots,\lambda_{d+4})/\lambda_2$, by the same coordinatewise domination. For $r=\lambda_6/\lambda_2\ge C_d$ take the smaller list $(r/C_d,r,\ldots,r)$. This gives
+\[
+ (d-1+1/C_d)r+\kappa d^{1/3}\frac{d-1}{d}(1-1/C_d)^2 r^2\le d C_d .
+\]
+In particular $R_d^*$ is strictly above the supremum in \eqref{sixoversecond}. Dropping the quadratic term already gives, in dimension seventeen,
+\[
+       \lambda_6/\lambda_5\le\lambda_6/\lambda_2<1.216097 .
+\]
+Here use $C_{17}<163.6040969/135.8863995$ from the brackets in \cite[Proposition~6.6]{All}. The ball ratio is $C_{17}=1.2039769\ldots$ A violation would require $\lambda_2>.990\lambda_5$. Since $C_d-1\le4/d$, the upper bound $R_d^*$ differs from $C_d$ by at most $4/(d(d-1))$. The optimal fifth ratio remains open here.
+
+\subsection*{How much can one gain using only the second level?}
+\begin{proposition}\label{cylinderthird}
+Write $\mathcal T_d=\sup\lambda_6/\lambda_2$ as in Lemma~\ref{oppositeshift}. For $d\ge3$,
+\[
+  1+\frac{8(C_{d-1}-1)}{8+C_{d-1}-1}\le \mathcal T_d<R_d^* .
+\]
+In particular $1.210300<\mathcal T_{17}<1.216097$, and
+\[
+  2\le\liminf_{d\to\infty}d^2(\mathcal T_d-C_d)
+  \le\limsup_{d\to\infty}d^2(\mathcal T_d-C_d)\le4 .
+\]
+\end{proposition}
+\begin{proof}
+Take a $(d-1)$-ball with ground level one, times an interval of ground level $t$. Write $b=C_{d-1}$. The first level is $1+t$ and the third is $\min(1+9t,b+t)$, since $b$ has multiplicity at least two. The third-to-first ratio increases up to the crossing $t=(b-1)/8$ and decreases thereafter. Apply Lemma~\ref{oppositeshift}. In dimension seventeen use $j_{7,1}^2<122.9076003$ and $j_{8,1}^2>149.4528808$. At these arguments the normalized series of \cite[Corollary~6.3]{All} through terms $32,31$ give respectively an upper bound below $-2\cdot10^{-11}$ and a lower bound above $10^{-11}$. For the latter use also the negative upper bound through term $32$ at $149.4528809$. The third zero exceeds $\sqrt{8^2-1/4}+2\pi$ by interval comparison, so the sign change brackets the first.
+
+For the limits use the fixed-index expansion of $j_{\nu,1}$ in \cite[Eq.~10.21.32]{DLMF}. Specifically,
+\[
+ \log j_{\nu,1}=\log\nu+\sum_{i=1}^3 b_i\nu^{-2i/3}+O(\nu^{-8/3}).
+\]
+Taking the forward difference at $\nu=d/2-1$, doubling and exponentiating gives
+$C_d=1+4/d+c_1d^{-5/3}+c_2d^{-2}+O(d^{-7/3})$
+for fixed constants. Hence $C_{d-1}-C_d=4/d^2+O(d^{-7/3})$. The cylinder loses $(b-1)^2/(8+b-1)=2/d^2+o(d^{-2})$ from $b$, while $R_d^*-C_d\sim4/d^2$.
+\end{proof}
+
+On two identical copies of the optimizing cylinder the levels in positions $5$ through $d+4$ all equal $b+t$. In dimension seventeen and for all sufficiently large $d$ this disproves
+$\sum_{j=5}^{d+4}\lambda_j\le d C_d\lambda_2$, even on connected sets by thin tubes. The proposed right side $d C_d\lambda_4$ remains possible. In fact $\lambda_6/\lambda_5=1$ on the two copies. To settle the fifth ratio one must use information lost in replacing $\lambda_5$ by $\lambda_2$.
+
+\section{Limits of low modes and a first failure of the ratio bound}\label{limits}
+
+The quadratic form tests forget that all components come from a single low spectral space. We give a local test that survives even weak convergence on varying domains. Then we show that if the flat ratio bound first fails at index $m$, its worst value at that index is attained in a relaxed class. In particular, even without a common containing ball the first $m$ modes of a maximizing sequence cannot split into distant groups. The relaxation permits nonnegative measures, including Dirichlet conditions. We make no claim of attainment on an ordinary open set.
+
+\subsection*{A constraint on weak limits}
+In Euclidean or hyperbolic space take arbitrary open sets and operators $H_j=-\Delta+V_j$ as in \cite[Theorem~4.5]{All}. Extend functions and resolvents by zero. Write $\mathcal Q^0_\Lambda$ for the ambient form with zero potential and shift $\Lambda$. A field has a fixed finite number of real components.
+
+\begin{lemma}\label{weakband}
+Suppose $Z_j\rightharpoonup Z$ weakly in $L^2$, where the components of $Z_j$ belong to the spectral space of $H_j$ up to $\Lambda>0$. There are fields $Y_j\to Z$ strongly in $L^2$ in the spaces of the same operators up to $\Lambda+o(1)$. Moreover $Z\in H^1$ and for every bounded nonnegative Lipschitz function $b$,
+\begin{equation}\label{weakweight}
+ \mathcal Q^0_\Lambda(Z,bZ)\le \frac{\Lambda}{4}\|(b-1)Z\|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $T_j=(1+H_j)^{-1}$, the sequence $T_j f$ is relatively compact in $L^2$ for every fixed $f$. Indeed the form estimate gives a uniform $H^1$ bound. For compactly supported $f$ take $\chi$ zero in a ball of radius $L$ containing its support, one outside the concentric ball of radius $2L$ and $|\nabla\chi|\le2/L$. Testing against $\chi^2 u$, $u=T_jf$, gives
+\[
+ \|\chi u\|^2+\int\big(|\nabla(\chi u)|^2+V_j|\chi u|^2\big)
+   =\int |\nabla\chi|^2|u|^2\le 4\|f\|^2/L^2 .
+\]
+Use local compactness, then density. Uniform boundedness and induction give the same compactness for every positive power of $T_j$. By polynomial approximation in $(1+\lambda)^{-1}$ with zero constant term, it holds for $h(H_j)$ for every continuous $h$ vanishing at infinity.
+
+Take $0\le h\le1$, equal to one through $\Lambda$ and zero from $\Lambda+\epsilon$ onwards. Self-adjointness and the compactness just proved give
+\[
+ \langle h(H_j)Z-Z_j,f\rangle=\langle Z-Z_j,h(H_j)f\rangle\to0 .
+\]
+Since $\|h(H_j)Z\|\le\|Z\|$, convergence to $Z$ is strong. Let $\epsilon$ decrease to zero by a diagonal choice. In flat space a dilation by $\sqrt{1+\epsilon/\Lambda}$, scaling the potential by the inverse square, even gives the original cutoff on rescaled sets. Strong convergence persists by strong continuity of the unitary dilations.
+
+At cutoff $\Lambda_j=\Lambda+o(1)$ the estimate for $D_{1,b-1}$ in \cite[Theorem~4.5]{All} uses only the spectral theorem, with $\Lambda_j$ in place of $a^2$ as an upper bound. Discard $\int bV_j|Y_j|^2\ge0$. The $H^1$ norms are bounded. The term $\int b|\nabla Y_j|^2$ is weakly lower semicontinuous and the term with $\nabla b$ passes by strong times weak convergence. This proves \eqref{weakweight}.
+\end{proof}
+
+\begin{corollary}\label{weakexclude}
+The uncut transverse field in dimension seventeen constructed in \cite[Proposition~6.6]{All} cannot be a weak $L^2$ limit of such fields at $\Lambda=\lambda_1(B_R)$, even with varying nonnegative potentials.
+\end{corollary}
+\begin{proof}
+Call this field $Z$, undoing the radial conjugation. For a radial multiplier $b$, integration by parts and the equation for $v$ give, with unit angular norm,
+\[
+ R\mathcal Q^0_\Lambda(Z,bZ)=-(8l+p_*)b(R).
+\]
+In particular the bulk contribution is zero after spherical integration. Put $b_\epsilon=\min(1,|t-1|/\epsilon)$, where $t=r/R$. For a smooth scalar $\psi$ supported compactly in the open exterior annulus before the first zero, apply \eqref{weakweight} to $b_\epsilon+\tau\psi$ for both signs of small $\tau$. Send $\epsilon$ to zero first. This gives
+\[
+ \tau\mathcal Q^0_\Lambda(Z,\psi Z)
+ \le \tfrac14\Lambda\tau^2\|\psi Z\|^2 .
+\]
+Thus $Z\cdot(-\Delta-\Lambda)Z=0$ pointwise there.
+
+But in the conjugated coordinates the residual, multiplied by $R^2$, has component along $Z_{30}$ equal to
+\[
+ -(v\sin\phi)''+\big((56+c_{30})J-R^2a^2\big)v\sin\phi
+ =-40(t-1)^3/.215^5+O((t-1)^4) .
+\]
+The component along $Z_1$ is $O((t-1)^8)$ by the equation for $v$ and $\phi=O((t-1)^5)$. At $\omega=e_1$ the two angular fields are positive multiples of the same vector. Hence the pointwise product is nonzero just outside the sphere, a contradiction.
+\end{proof}
+
+The order of the tests matters. The radial multiplier suppresses the derivative jump, which could be offset by energy concentrating on the sphere in a weak limit. The angular perturbation detects the change of degree on an open annulus. In particular the obstruction to the form is separated in $L^2$ from the union of the actual low spaces. This leaves open a proof using the constraints of those spaces.
+
+\emph{One fixed test, with a margin.} There is also a quantitative version of this exclusion. For the same field and all the radii of Corollary~\ref{weakexclude}, use the multiplier
+\[
+ b=b_{10^{-7}}-\psi(t-1)\Re(\omega_1+\mathrm i\omega_2)^{29},
+\]
+where $\psi$ is the triangular tent of height one on $[.035,.05]$, peaking at its midpoint. This is nonnegative. With the same normalization,
+\[
+        R\left(\mathcal Q^0_\Lambda(Z,bZ)
+           -\tfrac14\Lambda\|(b-1)Z\|^2\right)> 10^{-6}.
+\]
+The purely radial choice kills the jump but can never give this strict sign.
+
+To check it write $x=t-1$, $a=.215^5$, $Y=\Re(\omega_1+\mathrm i\omega_2)^{29}$. In the orthonormal pair $Z_1,Z_{30}$ the residual on this strip is
+\[
+ -v\left(\phi''+2(v'/v)\phi'-1334J\sin\phi\cos\phi\right)
+                  (-\sin\phi,\cos\phi)
+\]
+in the scaled equation. For $0\le x\le .05$, differentiating $\tan\phi=2x^5/(a+x^5)$ gives
+\[
+ 0\le\phi\le2x^5/a<.0014,\quad 0\le\phi'\le10x^4/a,\quad
+ \phi''\ge39x^3/a .
+\]
+For the last inequality use $\phi'=10x^4/(a(1+2h+5h^2))$, $h=x^5/a<.0007$. The bounds of \cite[Proposition~6.6]{All} give $R^2\Lambda<137$, $0<Q_1<80$ here and $1<v'(1+)<1.11$. Thus by concavity and integration, $v\le1.06$, $v'>-3.3$ and $v>.83$, first up to any first zero and hence throughout. Also $v\le1.06$ on the tiny inner strip by the left slope and concavity. Since $J\le1$, the parenthesis in the residual exceeds $27x^3/a$ for $x>0$, hence exceeds $2.5$ on the tent.
+
+With normalized angular measure put $m_j=\int|\omega_1+\mathrm i\omega_2|^{2j}=\prod_{i=1}^j i/(i+15/2)$ by polar integration. Phase integration gives
+\[
+ \int Y\langle Z_1,Z_{30}\rangle=\tfrac12\sqrt{m_{30}/m_1}>.00030,
+ \qquad \int Y^2|Z_j|^2=\frac{m_{j+29}}{2m_j}\quad(j=1,30).
+\]
+The two diagonal integrals with $Y$ and the mixed one with $Y^2$ vanish. Thus the shifted form times $R$ exceeds $.83^2\cdot .99\cdot2.5\cdot .00030\cdot .0075$, using $\cos(2\phi)>.99$. Since $m_{30}/m_1<4\cdot10^{-7}$ and $m_{59}/m_{30}<.02$, the scaled penalty is at most
+\[
+ \tfrac{137}4\,1.06^2\left(\tfrac23\,10^{-7}+.005\cdot 2.2\cdot10^{-7}\right).
+\]
+Here $.005=\int\psi^2$ and the strips are disjoint. Subtraction proves the claim.
+
+\subsection*{Attainment at a strict increase}
+In a fixed Euclidean dimension $d\ge2$ write
+\[
+ S_m=\sup_{\Omega}\frac{\lambda_{m+1}(\Omega)}{\lambda_m(\Omega)}
+\]
+over nonempty bounded open sets. Then $S_m\ge C_d$ by equal disjoint balls and $S_1=C_d$ by \cite{AB}. For finiteness, with an orthonormal eigenbasis $u_i$ and each coordinate $x$, the sum over $i\le m<j$ of $(\lambda_j-\lambda_i)|\langle xu_i,u_j\rangle|^2$ equals $m$. Indeed the terms with both indices low cancel and the product rule gives one per low mode. With the gap squared instead, the sum is bounded by $4\sum_{i\le m}\|\partial_xu_i\|^2$ by the commutator with $x$. Summation over coordinates gives $S_m\le1+4/d$.
+
+We use nonnegative capacitary measures $\nu$ on $\R^d$, possibly infinite, with form
+\[
+ q_\nu(u)=\int|\nabla u|^2\,dx+\int |u|^2\,d\nu,\qquad
+ u\in H^1(\R^d)\cap L^2(\nu).
+\]
+The representatives are quasi-continuous and $\nu$ ignores sets of zero Sobolev capacity. The infinite penalty off an open set imposes the Dirichlet condition there. The operator $H_\nu$ acts on the $L^2(dx)$ closure of the form domain, and its resolvents and spectral projections are extended by zero on the orthogonal complement. Write $\lambda_i(\nu)$ for its min--max levels. All norms without a measure indicated use $dx$.
+
+\begin{theorem}\label{record}
+Suppose $m\ge2$ and $S_m>\max_{i<m} S_i$. For any maximizing sequence normalized by $\lambda_m=1$, after translations and passage to a subsequence there is a capacitary measure $\nu$ with
+\[
+            \lambda_m(\nu)=1,\qquad \lambda_{m+1}(\nu)=S_m .
+\]
+The projections onto the first $m$ modes converge in operator norm on $L^2(\R^d)$ to the corresponding projection for $H_\nu$. The upper level $S_m$ is an eigenvalue as well.
+\end{theorem}
+The hypothesis applies in particular to the first index at which the ball comparison fails, if such an index exists. The last assertion will follow from the next proposition, without assuming compact resolvent at the limit.
+
+\begin{proof}
+We use the compactness and density statements for $\gamma$-convergence in \cite[Section~2, p.~4]{BBcap}. Every sequence of capacitary measures has a subsequence converging in norm resolvent after Dirichlet restriction to each fixed ball, at spectral parameter $-1$. Conversely measures imposing a Dirichlet condition on smooth compact sets are dense for this convergence.
+
+First the same ratio upper bound $S_i$ holds for measures whenever $\lambda_i(\nu)$ is finite and positive. On a ball use density, norm convergence of the restricted resolvents and the min--max principle for their eigenvalues. The approximating open sets are the ball with the compact sets removed. A zero limiting $(i+1)$st resolvent eigenvalue is excluded by the bound at index $i$. Then exhaust space by balls. The restricted levels decrease to the full levels by multiplying finite trial spaces by cutoffs. In particular this argument needs no compactness of the unrestricted resolvent.
+
+Write $c=S_m$, and discard an initial segment so that $\lambda_{m+1}\ge1+\delta$ for a fixed $\delta>0$. We first locate a fixed amount of low spectral mass. Take a smooth locally finite partition $\sum_\alpha\chi_\alpha^2=1$ by translates on a grid, with supports in balls of a fixed radius and $\sum_\alpha|\nabla\chi_\alpha|^2\le\delta/2$. Such a partition follows by normalizing overlapping translates of a bump and dilating. For a normalized first mode $u$ and the low projection $P$ of any member of the sequence, the product rule gives
+\[
+ (1+\delta)\sum_\alpha\|(I-P)\chi_\alpha u\|^2
+ \le\sum_\alpha\|\nabla(\chi_\alpha u)\|^2\le1+\delta/2 .
+\]
+Thus $\sum_\alpha\|P\chi_\alpha u\|^2$ is bounded below by a positive constant. It is at most $\sup_\alpha\sum_{i\le m}\int_{\operatorname{supp}\chi_\alpha}|u_i|^2$ by Cauchy--Schwarz. Translate one such ball with mass bounded below to the origin.
+
+Now take a $\gamma$-convergent subsequence with limit $\nu$. The unrestricted resolvents converge strongly. Indeed for fixed compactly supported data the restricted solution on the ball of radius $2L$ is the orthogonal projection of the full solution in the norm $(q+\|\cdot\|^2)^{1/2}$ onto the restricted form space. Cutting off the full solution costs $O(1/L)$ in this norm by the calculation in Lemma~\ref{weakband}, equally valid with a measure. Approximate the data by compactly supported functions to conclude. Continuous spectral multipliers vanishing at infinity therefore converge strongly as well.
+
+There is no limiting spectrum in $(1,c)$, by using continuous multipliers compactly supported in that interval. A continuous cutoff equal to one through $1$ and zero from $(1+c)/2$ on thus gives strong convergence of the low projections $P_j$ to the projection onto levels at most one. Its rank $k$ is at most $m$. It is positive, since some normalized low eigenvectors have a nonzero weak limit by the mass bound and local compactness, and $P_j$ fixes those vectors. Since zero is not an eigenvalue, $0<\lambda_k(\nu)\le1$. Now
+\[
+          c\le\lambda_{k+1}(\nu)\le S_k\lambda_k(\nu)\le S_k .
+\]
+The strict increase forces $k=m$ and equality throughout. At equal finite ranks strong convergence of projections implies norm convergence, as seen by projecting a basis of the limit range and orthonormalizing.
+\end{proof}
+
+\emph{A description of the limits.} In $\R^d$, for fixed $\Lambda>0$, the sequential weak $L^2$ limits of fields in the spectral spaces up to $\Lambda$ on bounded open sets are precisely the fields in the spaces up to $\Lambda$ of capacitary measures. All components use the same measure. To see necessity, extract a $\gamma$-convergent subsequence and use strong resolvent convergence as above. For each continuous cutoff $h$ equal to one on $[0,\Lambda]$ and zero from $\Lambda+\epsilon$ on, the limiting field satisfies $h(H_\nu)Z=Z$ by testing against fixed vectors. Now let $\epsilon$ decrease to zero. Conversely, approximate $\nu$ by Dirichlet conditions using the density statement above, intersecting the approaching domains with balls of radii tending to infinity. This preserves convergence on each fixed ball. Applying the same cutoffs to the fixed field gives strong $L^2$ approximation by fields at levels at most $\Lambda+\epsilon$, then dilation restores the exact cutoff as in Lemma~\ref{weakband}. This description alone gives no bound on the dimension of the approximating low spaces.
+
+\subsection*{A necessary relation between the two eigenspaces}
+\begin{proposition}\label{recorddensity}
+Suppose a capacitary measure attains $S_m=c>1$ with $\lambda_m=1$. There exist finite or countable families of real eigenfunctions $u_i,v_i$ at $1,c$ respectively, with
+\[
+ \sum_i\|u_i\|^2=\sum_i\|v_i\|^2=1,\qquad
+ \sum_i v_i^2\le c\sum_i u_i^2\quad dx\text{-a.e.},\qquad
+ \sum_i v_i^2=c\sum_i u_i^2\quad \nu\text{-a.e.}
+\]
+In particular the level $c$ is attained even if it is the bottom of the essential spectrum. The same families may be chosen so that, writing
+\[
+ D=c\sum_i u_i^2-\sum_i v_i^2,\qquad
+ T=c\sum_i \nabla u_i\otimes\nabla u_i-\sum_i\nabla v_i\otimes\nabla v_i ,
+\]
+one has the distributional balance
+\begin{equation}\label{stress}
+                       4\operatorname{div}T=\nabla\Delta D .
+\end{equation}
+\end{proposition}
+The density comparison has a counterpart for a periodic potential in the simple one-dimensional case in \cite[Theorem~2.3]{KO}. For a different class of variations, El Soufi and Ilias \cite[Theorem~5.1]{EI} characterize critical metrics for consecutive ratios on closed manifolds by identities between two families of eigenfunctions. Here we can deform space by diffeomorphisms. We obtain a divergence identity and a one-sided comparison from adding potential.
+
+\begin{proof}
+Let $E$ be the low space of dimension $m$. For the $\nu$ integral we may work on a $\sigma$-finite part supporting all form functions up to $\nu$-null sets. Indeed the form space is separable by the spectral theorem. Take the union of the nonzero sets of a countable dense family, and use convergence in $L^2(\nu)$.
+
+Fix finitely many smooth compactly supported vector fields $X_1,\dots,X_N$. Allow $X=\sum_\ell s_\ell X_\ell$ with $|s_\ell|\le1$, and measurable $0\le f\le1$, $|h|\le1$, extending $h$ by zero outside the $\sigma$-finite part. Put
+\[
+ b(z)=\int f z^2\,dx+\int h z^2\,d\nu+B_X(z),\qquad
+ B_X(z)=\int\left(-2\nabla z\cdot DX\nabla z+\tfrac12 z^2\Delta\operatorname{div}X\right)dx .
+\]
+There are admissible perturbations whose forms in fixed coordinates are
+\[
+ q_t(z)=q_\nu(z)+t b(z)+O_N(t^2)(q_\nu(z)+\|z\|^2).
+\]
+In fact use the diffeomorphism $\Phi(x)=x+tX(x)$ for small positive $t$, with Jacobian determinant $J$. Push forward $J((1+t h)\nu+t f\,dx)$ by $\Phi$ and send $z(x)$ to $z(x)/\sqrt{J(x)}$ at $\Phi(x)$. This is unitary on ambient $L^2$ and identifies the form spaces, since a smooth bi-Lipschitz change preserves sets of capacity zero. The new potential energy is exactly the old one plus the two indicated terms of order $t$. The gradient integral becomes
+\[
+ \int \big|(D\Phi)^{-\mathsf T}(\nabla z-\tfrac12 z\nabla\log J)\big|^2\,dx .
+\]
+Expansion and integration by parts give $B_X$ and the uniform error above.
+
+Use $E$ for the upper bound on the perturbed $m$th level and $E^\perp$ for the lower bound on the next. The ratio bound for measures gives, on unit vectors in the form domain,
+\[
+ \inf_{v\perp E} q_t(v)\le c\max_{u\in E} q_t(u).
+\]
+For every $\epsilon>0$, uniformly over these perturbations with the list fixed, there are unit $u\in E$, $v\perp E$ with
+\[
+ q_\nu(u)\ge1-\epsilon,\qquad q_\nu(v)\le c+\epsilon,\qquad
+ b(v)-c b(u)\le\epsilon .
+\]
+Indeed take a maximizer and a minimizer up to $t^2$. The relative bound on $q_t-q_\nu$ first bounds $q_\nu(v)$ uniformly, then bounds the two energy errors by $O_N(t)$. Drop the nonnegative errors $q_\nu(v)-c$ and $c(1-q_\nu(u))$ after rearranging and divide by $t$.
+
+For all unit pairs satisfying the first two conditions form the vectors
+\[
+ \big(v^2-cu^2,\ v^2-cu^2,\ (B_{X_\ell}(v)-cB_{X_\ell}(u))_{\ell=1}^N\big)
+ \quad\text{in } L^1(dx)\oplus L^1(d\nu)\oplus\ell^1_N .
+\]
+Their convex hull has distance at most $\epsilon$ in the sum norm from the cone of triples $(w,0,0)$ with $w\le0$. Otherwise separation from an open neighborhood of that cone gives a norm-one functional $(f,h,s)$ with $f\ge0$ contradicting the last inequality. Hence there are finite mixtures with averaged squares $F$ for the lower family and $G$ for the upper such that
+\[
+                  \int(G-cF)_+\,dx+\int|G-cF|\,d\nu\le2\epsilon
+\]
+and each averaged $B_{X_\ell}$ difference has absolute value at most $2\epsilon$. Send $N$ to infinity along a list dense in the $C^3$ norm on successive compact sets, with $\epsilon=1/N$.
+
+Here are details of passage to the limit, since compactness of the upper eigenspace is not assumed. Absorb square roots of the mixture weights into the vectors. The two families each have total squared norm one. Their total energies tend to $1,c$ respectively. The densities $F$ are tight since $E$ is finite dimensional, and the displayed estimate makes $G$ tight along a sequence $\epsilon\downarrow0$.
+
+Within each family separately make an orthogonal change of the list of vectors to diagonalize its $L^2$ Gram matrix. This preserves both densities, total energies and the sums of the quadratic forms $B_X$. Order by decreasing norm and pad by zeros. The squared norms have uniformly small tails. Indeed for any $\eta>0$ there is a finite dimensional spatial projection $P$ with $\sum_i\|(I-P)z_i\|^2<\eta$ for either list. Cut off outside a large ball using tightness and approximate the restriction to the ball by a finite rank operator from $H^1$ to $L^2$ using compactness and the total energy bound. By orthogonality and Bessel's inequality $\sum_i\|Pz_i\|^2$ is at most the sum of the first $\operatorname{rank}P$ squared norms.
+
+After extraction each list therefore converges strongly in $\ell^2(L^2(dx))$ by local compactness and tightness. It converges weakly in the corresponding sum of form spaces. The limiting low list lies in $E$ and has energy one by finite dimensionality. The upper list lies in $E^\perp$ and has energy at least $c$, hence exactly $c$ by lower semicontinuity. Each nonzero vector thus belongs to its stated eigenspace. Convergence of energies gives strong convergence in the sum of form spaces, so the squared densities converge in both $L^1$ spaces. The $B_X$ sums pass to the limit as well, first for the chosen list and then by continuity for all test vector fields. This gives \eqref{stress}.
+\end{proof}
+
+\emph{Check on the ball.} At the first index take the normalized ground state $u$ and an orthonormal basis of the second eigenspace divided by $\sqrt d$. Then $\sum_i v_i^2=C_d g^2 u^2$ inside, with the radial quotient $g$ normalized by $g(R)=1$. Indeed the angular sum is constant and the squared normal derivative of a normalized ball mode integrates on the boundary to $2\lambda/R$ by the Rellich identity. Thus the factor $C_d$ is approached at the boundary. For an equal union of $m$ balls take the same families supported on one ball whenever $S_m=C_d$.
+
+\subsection*{Convex order of the directional kinetic energies}
+In quantum mechanical language the two families describe mixtures of stationary states. Their squared amplitudes give position densities. The tensor $T$ compares the directional kinetic energies. The sign of $D$ converts the balance law into an ordering of probability measures.
+
+\begin{corollary}\label{kinetic}
+For any unit direction $e$ let $s=e\cdot x$. Project the following measures onto the $s$ axis, retaining their masses,
+\[
+ dL_e=c\sum_i |\partial_e u_i|^2\,dx,\qquad
+ dH_e=\sum_i|\partial_e v_i|^2\,dx .
+\]
+Write $L_e,H_e$ also for their projections. They have common mass $M_e>0$ and the same first moment. For every smooth compactly supported $\phi$ on the line,
+\begin{equation}\label{direction}
+ \int\phi\,d(L_e-H_e)=\tfrac14\int_{\R^d}\phi''(e\cdot x)D(x)\,dx .
+\end{equation}
+The upper distribution $H_e/M_e$ is below $L_e/M_e$ in convex order. In particular their variances satisfy
+\[
+ \operatorname{Var}(L_e/M_e)-\operatorname{Var}(H_e/M_e)=\frac{c-1}{2M_e}.
+\]
+\end{corollary}
+\begin{proof}
+Use $X(x)=e\int_0^{e\cdot x}\phi(r)\,dr$ in \eqref{stress}, first multiplying by cutoffs on expanding balls. Since $T,D$ are integrable and $X$ and its derivatives are bounded, passage to the limit gives \eqref{direction}.
+
+For the moments we record the decay argument. Outside a sufficiently large ball $q_\nu(z)\ge(1+\delta)\|z\|^2$ for some $\delta>0$ on fields supported there. Indeed the projection onto the finite dimensional low space has arbitrarily small norm on such fields and the remaining spectrum starts at $c>1$. For a mode $w$ at level $\lambda$ and a bounded Lipschitz multiplier $\chi$,
+\[
+       q_\nu(\chi w)=\lambda\|\chi w\|^2+\int|\nabla\chi|^2 w^2\,dx .
+\]
+Use an exterior cutoff times $\exp(\alpha\min(|x|,K))$ for the low family with $2\alpha^2<\delta$. Absorb the exponential derivative and let $K\to\infty$. Thus $\sum_i\int e^{2\alpha|x|}u_i^2\,dx<\infty$. The density inequality transfers it to the upper family. The same identity and the product rule now give exponential integrability of the squared gradients of both lists.
+
+Thus \eqref{direction} applies to $1,s,s^2$ by cutoff. Use $\int D=c-1$ and note that a nonzero $L^2$ function cannot have zero derivative along an entire direction. For convex functions the right side is nonnegative since $D\ge0$. More precisely use smooth approximations to convex piecewise linear functions with linear tails, then approximate a finite convex function from below by successive maxima of supporting lines and subtract a common affine lower bound. This proves the order.
+\end{proof}
+
+Equivalently, by Strassen's theorem \cite[Theorem~1.1]{LV}, in each direction there are random positions $X,Y$ with laws $H_e/M_e,L_e/M_e$ such that $\mathbb E(Y\mid X)=X$. Every such coupling satisfies $\mathbb E[(Y-X)^2]=(c-1)/(2M_e)$. The couplings can depend on $e$.
+
+\emph{Consistency across directions.} The same nonnegative function must give every one of the one-dimensional comparisons. Testing with smooth approximations of $(s-a)_+$ in \eqref{direction} gives for almost every $a$
+\[
+   4\int (s-a)_+\,d(L_e-H_e)(s)=
+          \int_{e\cdot x=a}D(x)\,d\mathcal H^{d-1}(x).
+\]
+Thus the differences on the left are hyperplane integrals of a single density of mass $c-1$. There is a finite test using several directions at once. With the Fourier convention $\widehat\mu(t)=\int \exp(-\mathrm i ts)\,d\mu(s)$, put
+\[
+ P(0)=1,\qquad P(\xi)=
+ \frac{4\big(\widehat H_e(|\xi|)-\widehat L_e(|\xi|)\big)}
+      {(c-1)|\xi|^2},\qquad e=\xi/|\xi|\quad(\xi\ne0).
+\]
+Equation \eqref{direction} applied to exponentials gives $P(\xi)=\widehat D(\xi)/(c-1)$. In particular for every finite list $\xi_1,\ldots,\xi_k$ the matrix $(P(\xi_i-\xi_j))_{i,j}$ is positive semidefinite, by integrating an absolute square. Can these tests together with orthogonality to the first $m$ modes exclude $c>C_d$ at a first failure? A test of this kind must retain the common choice of mixtures across directions.
+
+\subsection*{Tests that also use the spectral gap}
+Keep the normalization and the common families of Proposition~\ref{recorddensity}. Put
+\[
+ \delta=c-1,\qquad F=\sum_i u_i^2,\quad G=\sum_i v_i^2,\quad
+ K=\sum_i\nabla u_i\otimes\nabla u_i,\quad K_+=\sum_i\nabla v_i\otimes\nabla v_i .
+\]
+Thus $D=cF-G$ and $T=cK-K_+$. We give two different matrix tests. The first knows the size of the gap. The second also knows how many modes lie below it.
+
+\begin{proposition}\label{gapmatrix}
+For a real smooth compactly supported function $f$,
+\begin{equation}\label{commtest}
+ \int F|D^2f|^2+\int (4K-D^2F):(\nabla f\otimes\nabla f)
+                   \ \ge\ \delta\int F|\nabla f|^2 .
+\end{equation}
+Here $D^2$ denotes the Hessian, acting distributionally on the density. In each unit direction $e$ write $F_e,G_e$ for the projected position measures. With the notation of Corollary~\ref{kinetic}, define
+\[
+ P_e=4L_e/c-F_e''=(4H_e-G_e'')/c .
+\]
+For any finite list of real frequencies $t_i$ the matrix
+\begin{equation}\label{planePSD}
+ \left(\widehat P_e(t_i-t_j)+(t_i t_j-\delta)\widehat F_e(t_i-t_j)\right)_{i,j}
+                  \quad\hbox{is positive semidefinite}.
+\end{equation}
+Moreover
+\[
+ 4M_e\ge c\delta,\qquad
+ 4M_e\operatorname{Var}(H_e/M_e)\ge 2-c+\frac{c^2\delta}{4M_e}.
+\]
+\end{proposition}
+\begin{proof}
+On the spectrum $(\lambda-1)^2\ge\delta(\lambda-1)$. Apply this inequality to $fu_i$ and sum. The shifted form on the right sums to $\int F|\nabla f|^2$. On the left the shifted operator applied to $fu_i$ is the projection of $-u_i\Delta f-2\nabla f\cdot\nabla u_i$ onto the closure of the form space, by testing the product rule against form functions. Dropping the projection gives the upper bound
+\[
+       \int F(\Delta f)^2+2\int\Delta f\,\nabla f\cdot\nabla F+
+              4\int K:(\nabla f\otimes\nabla f).
+\]
+Two integrations by parts give the left side of \eqref{commtest}. For example
+$\partial_i\partial_j(f_i f_j)$ summed in $i,j$ equals
+$2\nabla f\cdot\nabla\Delta f+|D^2f|^2+(\Delta f)^2$, with $f_i=\partial_i f$.
+
+Take $f$ to be a primitive of $h$ in the variable $s=e\cdot x$. The two expressions for $P_e$ agree by \eqref{direction}, and we obtain
+\[
+      \int |h'|^2\,dF_e+\langle P_e,|h|^2\rangle\ge\delta\int |h|^2\,dF_e .
+\]
+Here one can add the inequalities for real and imaginary parts. The exponential integrability above justifies polynomial and trigonometric tests by cutoff. Using a sum of exponentials gives \eqref{planePSD}. Taking $h=1$ gives the mass bound. Taking $h=s-a$ gives
+\[
+     4\int (s-a)^2\,dH_e\ge 2-c+c\delta\int(s-a)^2\,dF_e .
+\]
+Finally $1=-2\sum_i\int(s-a)u_i\partial_e u_i$ implies $\int(s-a)^2\,dF_e\ge c/(4M_e)$. Take $a$ to be the common kinetic mean.
+\end{proof}
+
+\emph{How much can these tests prove?} There is a limitation even if all directions and all test functions in \eqref{commtest} are used. For any $1<c<1+4/d$ let $F=G$ be the normalized dilation to scale $L$ of $\exp(-\sqrt{1+|x|^2})$. Put
+\[
+ K=\frac{F+\Delta F/2}{d}I,\qquad
+ T=\frac{d-2}{4(d-1)}\nabla^2 D+\frac{\Delta D}{4(d-1)}I,\qquad K_+=cK-T ,
+ \qquad D=(c-1)F .
+\]
+Here $\nabla^2 D$ is the Hessian of the density difference. We have $4\operatorname{div}T=\nabla\Delta D$ and $\operatorname{tr}T=\Delta D/2$. Even the local trace equations for zero potential,
+$\operatorname{tr}K=F+\Delta F/2$ and $\operatorname{tr}K_+=cG+\Delta G/2$, hold exactly. Since $|D^2F|\le C_d' L^{-2}F$, both tensors of kinetic energy are positive definite for large $L$, and $4K-D^2F\ge\delta F I$. Thus the density, transport and Fourier tests and \eqref{commtest} all hold. This construction gives densities and tensors only. It shows why a test that also uses the spectral dimension is needed.
+
+\begin{proposition}\label{gaprank}
+Put $w=\sqrt F$ and $\omega=\operatorname{tr}K-|\nabla w|^2\ge0$. On every finite list of smooth functions $h$ of polynomial growth with derivatives of polynomial growth, the matrix of the form
+\begin{equation}\label{rankform}
+          \int(\delta F+\omega)|h|^2-\int F|\nabla h|^2
+\end{equation}
+has at most $m$ strictly positive eigenvalues. In particular the covariance matrix of $F\,dx$ has at most $m-1$ eigenvalues exceeding $1/\delta$. For every $R>0$,
+\begin{equation}\label{localmass}
+ \sup_y\int_{B_R(y)}F\,dx
+ \ \ge\ \frac{\delta+\int\omega\,dx-j_{d/2-1,1}^2/R^2}
+                   {\sum_{i=1}^m(c-\lambda_i)} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By the chain rule $w$ belongs to the form space and $\omega\ge0$. Sum the product rule for $h u_i$ and subtract the angular energy $\int\omega |h|^2$ to get $q_\nu(hw)$. Consequently \eqref{rankform} equals
+\[
+ c\|hw\|^2-q_\nu(hw)\le\sum_{i=1}^m(c-\lambda_i)|\langle hw,e_i\rangle|^2
+\]
+for an orthonormal low eigenbasis. Cutoffs are justified by the decay proof in Corollary~\ref{kinetic}, including the potential term there. This proves the rank assertion. Drop $\omega$ and use the constant and the centered linear functions along principal axes to obtain the covariance assertion.
+
+For \eqref{localmass} take $h(x)=\psi(x-y)$ for a smooth function supported in $B_R(0)$ and integrate in $y$. Each squared overlap is bounded by $\int_{B_R(y)}F$ times $\int|\psi(x-y)|^2 e_i(x)^2\,dx$. Its integral is at most the supremum in \eqref{localmass} times $\|\psi\|^2$. Minimize the Rayleigh quotient of $\psi$ to finish.
+\end{proof}
+
+For the diffuse example above the left side of \eqref{localmass} tends to zero for fixed $R$. Choosing $R>j_{d/2-1,1}/\sqrt\delta$ excludes it for every fixed $m$, since the denominator is at most $mc$. In particular a first failure at index five requires at least $d-4$ independent principal directions with position variance at most $1/(c-1)$.
+
+\emph{Finite frequency version.} In the space spanned by $\exp(\mathrm i\xi_j\cdot x)$, dropping $\omega$ shows that
+\[
+          \left((\delta-\xi_i\cdot\xi_j)\widehat F(\xi_i-\xi_j)\right)_{i,j}
+\]
+has at most $m$ positive eigenvalues. In particular take $m+1$ distinct frequencies on a sphere of radius $r<\sqrt\delta$. Strict diagonal dominance would imply positive definiteness, so
+\[
+           \max_{i\ne j}|\widehat F(\xi_i-\xi_j)|
+                     \ge \frac{\delta-r^2}{m(\delta+r^2)} .
+\]
+This is a lower bound on at least one correlation, whereas the positive matrices alone allow every off-diagonal correlation to tend to zero.
+
+
+\subsection*{Calibration on the ball}
+How far can the gap test reach when the density is known? Use the unit ball at index one, in unscaled coordinates. Write $\alpha=d/2-1$, $A=j_{\alpha,1}^2$, $B=j_{\alpha+1,1}^2$ and $M_p=\int r^{2p}u^2$ for its normalized positive ground state $u$. Use the same coefficients in each of the $d$ lists $x_\ell r^{2i}$, $0\le i<N$, and sum the inequalities. Put
+\[
+ b_i=2i+1,\qquad g_i=2i(2i+d),\qquad p=i+j.
+\]
+The matrices for the shifted form and squared operator respectively are
+\begin{align*}
+ W_{ij}&=(b_i b_j+d-1)M_p,\\
+ Q_{ij}&=4b_i b_j A M_p+
+ \big[g_i g_j+(4p b_i b_j-b_i g_j-b_j g_i)(2p+d-2)\big] M_{p-1},
+\end{align*}
+omitting the last term for $p=0$. Indeed the radial derivative and Laplacian of each test are $b_i r^{2i}\omega_\ell$ and $g_i r^{2i-1}\omega_\ell$. Use the commutator before integrating by parts in \eqref{commtest}, with shift $A$ and gap $B-A$. The radial identities with volume measure are
+\[
+ \int r^{2p}(u')^2=A M_p+p(2p+d-2)M_{p-1},\qquad
+ \int r^{2p-1}uu'=-\tfrac12(2p+d-2)M_{p-1}
+\]
+for $p\ge1$, by the ground equation and integration by parts.
+
+Thus $C_{d,N}=1+\lambda_{\min}(Q,W)/A$ bounds $C_d=B/A$ from above, where the eigenvalue is the minimum quotient of the two forms. In fact
+\[
+              C_{d,1}=1+4/d,\qquad C_{d,N}\downarrow C_d .
+\]
+The quotient of the second radial profile by the first, divided by $r$, is smooth in $r^2$ through both endpoints by the Bessel series and the simple boundary zeros. Approximate it in $C^2[0,1]$ by polynomials, for instance by approximating the second derivative and integrating twice. The products of the multipliers with $u$ then converge in the graph norm of the operator to second modes, giving equality in the limit. This uses the ball profiles. It gives no universal upper bound for a different domain.
+
+\emph{A small computer-assisted check.} The excess $10^{13}(C_{d,8}-C_d)$ lies in $[16,18]$ for $d=16$ and $[20,22]$ for $d=17$. The only moments needed are given by
+\[
+ M_0=1,\qquad (2p+1)M_p=1+2p(\alpha^2-p^2)M_{p-1}/A .
+\]
+Indeed the normalized conjugate $y$ proportional to $\sqrt r J_\alpha(\sqrt A r)$ has $y'(1)^2=2A$ by the Rellich identity. Test $-y''+(\alpha^2-1/4)y/r^2=Ay$ against $2f y'+f'y$ with $f=r^{2p+1}$. Integration by parts gives $2A=2A(2p+1)M_p+4p(p^2-\alpha^2)M_{p-1}$, with the origin terms vanishing for $p\ge1$.
+
+In \texttt{verify\_gap\_moments} in \path{python/check_spherical_ppw.py} use adjacent decimals at thirty places for $A,B$, verified by alternating sums through terms $51,52$ and the second-zero bound of \cite[Corollary~6.3]{All}. Propagate intervals in the recurrence. For candidate excess $\epsilon$ before scaling, the entries of $(Q-(B-A+\epsilon A)W)/A$ are separately affine in $1/A,B$ and the moments, so endpoint checks suffice. Add or subtract the diagonal of row sums of entry radii from the midpoint matrix to bound it in quadratic form order, using $2|xy|\le x^2+y^2$. Rational elimination gives positive definiteness for the lower matrix at the smaller excess and failure of positive definiteness for the upper matrix at the larger excess. The preceding convergence argument is independent of this check.
+
+\subsection*{Selecting an extremizer with a multiple lower level}
+The two densities in Proposition~\ref{recorddensity} concern a particular choice of mixtures. We next use the whole eigenspace at the lower end of the gap. The freedom to add nonnegative potential is important even though the original problem only concerns open sets.
+
+\begin{theorem}\label{recordmultiple}
+Under the strict increase hypothesis of Theorem~\ref{record} there is a maximizing measure with
+\[
+                 \lambda_{m-1}=\lambda_m=1,\qquad \lambda_{m+1}=S_m .
+\]
+More precisely, among normalized maximizing measures choose one maximizing $\sum_{j=1}^m\lambda_j$. Write $E$ for the first $m$ modes and $U$ for the eigenspace at one. For an orthonormal basis $u_i$ of $U$ put $W=(\sum_i u_i^2)^{1/2}$. Each element of $E$ is a limit in the form norm of functions $z$ satisfying $|z|\le C_z W$.
+\end{theorem}
+In particular a first failure at index five would have a relaxed extremizer with $\lambda_4=\lambda_5$. This is a selection assertion. We have not shown that every maximizing measure has this multiplicity.
+
+\begin{proof}
+\emph{Existence for the second optimization.} The compactness argument of Theorem~\ref{record} works for a sequence of measures with $\lambda_m=1$ and $\lambda_{m+1}\to c=S_m$. The localization identity just includes the potential on both sides. The first $m$ levels converge as well. Indeed use the continuous multiplier $\lambda h(\lambda)$ with $h$ the cutoff used for the low projections. The restricted matrices converge on the converging orthonormal bases. Thus the secondary maximum exists, and along any such sequence the upper limit of the sum cannot exceed it.
+
+Fix this choice and write $q=q_\nu$, $\mathcal V$ for the form space with squared norm $q+\|\cdot\|^2$. The level one cannot be the bottom. Otherwise its eigenspace is closed under absolute values by minimality. There are two disjoint nonzero nonnegative first modes, by taking the two parts of a sign-changing mode. Such a mode exists in dimension at least two for a real linear space of functions, as one sees by subtracting orthogonal nonnegative modes if necessary. Impose an infinite penalty on the zero set of one of these two nonnegative modes, using its quasi-continuous representative. Its first level is still one but now has multiplicity $k<m$. Every remaining test orthogonal to this first space is orthogonal to the original first space if the latter splits across the cut. To see the splitting, for any original first mode $z$ take the minimum of $z^+$ and successive integer multiples of the retained positive mode. These minima are first modes or zero by the lattice property, and converge in $L^2$ to the restriction of $z^+$ to the positivity set. Do the same for $z^-$. Hence the next level is at least $c$, contradicting $S_k<c$.
+
+\emph{A perturbation supported near common zeros.} Let $\mathcal C$ be the form closure of the convex cone of functions $z\in\mathcal V$ satisfying $z\le C_z W$ for some finite nonnegative $C_z$. If some $\psi\in E$ is outside $\mathcal C$, separation gives a real continuous linear functional $\ell$ on $\mathcal V$ with
+\[
+ \ell(\psi)>0,\qquad \ell(W)=0,\qquad \ell(f)\ge0\quad(f\ge0).
+\]
+Indeed both signs of $W$ and every nonpositive function belong to the cone. Approximate $\ell$ in $\mathcal V^*$ by nonnegative $L^2$ functions $r_j$. For example solve
+$\langle r_j,f\rangle+j^{-1}q(r_j,f)=\ell(f)$ on $\mathcal V$. Testing with the negative part gives positivity and the spectral theorem gives convergence in the dual norm, since the multiplier $(1+\lambda/j)^{-1}$ tends boundedly to one there.
+
+Take an orthonormal eigenbasis $e_1,\dots,e_m$ of $E$ and put
+\[
+ A=\Big(\sum_{i=1}^m e_i^2\Big)^{1/2},\qquad
+ B_j=A+\frac{r_j}{1+\|r_j\|^2},\qquad V_j=\frac{r_j}{B_j}
+\]
+with $0/0=0$. These potentials are bounded separately. Write $b_j(z)=\int V_j z^2\,dx$. On the unit sphere of $E$, $b_j(z)\le\int r_j A=O(1)$. On the unit sphere of $U$, $b_j(z)\le\int r_j W=o(1)$. On the full form space Cauchy--Schwarz gives
+\[
+           |\langle r_j,z\rangle|^2\le b_j(z)\int r_j B_j\le C b_j(z).
+\]
+Here $A,W\in\mathcal V$ by the Lipschitz chain rule. All constants are independent of $j$.
+
+Choose a small fixed $t>0$ and use $q_j=q+t b_j$. On $E\ominus U$ the old form is bounded by $1-\gamma$ on unit vectors for some $\gamma>0$. For $z=x+y$ in $E$ with $y\in U$, $x\perp U$, use $b_j(z)\le2b_j(x)+2b_j(y)$ and choose $t$ so that $2t b_j(x)\le\gamma\|x\|^2$. Thus $\lambda_m(q_j)\to1$. Since the next level can only increase and the ratio is at most $c$, the ratios tend to $c$. Rescaling each operator to restore $\lambda_m=1$ is allowed by dilation. By the secondary maximum and monotonicity,
+\[
+                     \sum_{i\le m}\lambda_i(q_j)\longrightarrow\sum_{i\le m}\lambda_i(q).
+\]
+
+For all large $j$ take orthonormal first modes $z_{j,1},\dots,z_{j,m}$ of $q_j$. By the trace minimum principle the last limit forces $\sum_i b_j(z_{j,i})\to0$ and $\sum_i q(z_{j,i})\to\sum_{i\le m}\lambda_i(q)$. In the latter difference the gap gives a lower bound $(c-1)\sum_i\|(I-P_E)z_{j,i}\|^2$, by expanding the low projections in the eigenbasis. Thus a subsequence converges strongly in $L^2$ and weakly in $\mathcal V$ to an orthonormal basis of $E$. The Cauchy--Schwarz bound and the dual norm convergence force $\ell$ to vanish on that basis. This contradicts $\ell(\psi)>0$.
+
+\emph{From the cone to multiplicity.} We have proved $E\subset\mathcal C$. Approximate each sign of an element of $E$ from this cone and take positive parts, then subtract. The positive-part map is continuous in the form norm by Sobolev truncation and the $L^2(\nu)$ contraction. This proves the stated two-sided approximation.
+
+If $U$ were spanned by one unit vector $u$, every such approximant would satisfy $|z|\le C_z|u|$. Use $z^2/u$ as a test in the equation for $u$, setting it to zero where $u=0$. This is admissible since the quotient on the indicated cone of pairs $(z,u)$ is Lipschitz and vanishes at the origin. Subtracting gives
+\[
+           q(z)-\|z\|^2=\int_{\{u\ne0\}}
+                  \left|\nabla z-\frac zu\nabla u\right|^2\,dx\ge0 .
+\]
+The gradients vanish almost everywhere on the common zero set. By approximation this inequality would hold on all of $E$, contrary to $\lambda_1<1$.
+\end{proof}
+
+
+\subsection*{The phase of two modes}
+There is a further consequence of multiplicity. It uses conservation of the current of a complex stationary state. It allows arbitrary singularities of the phase at common zeros.
+
+\begin{corollary}\label{phasetest}
+At the selected extremum let $u,v$ be any two real orthonormal modes at one. Write
+\[
+ (u+\mathrm i v)/\sqrt2=w e^{\mathrm i\theta},\qquad
+ p=\theta_\#(w^2\,dx),\qquad
+ \Omega=\int w^2|\nabla\theta|^2\,dx .
+\]
+Here the phase takes values in the circle, and its energy is defined as zero at $w=0$. Then $p$ is a probability with $\widehat p(2)=0$ and $0\le\Omega\le 1-\lambda_1$. At least one pair in any real orthonormal basis at one has $\Omega>0$. If $\Omega=0$ for a pair, $p$ is supported on at most $m$ points. For every $N$ with $2N+1>m$,
+\[
+ (N^2-1)\Omega\ge (c-1)\lambda_{\min}
+       \big((\widehat p(i-j))_{-N\le i,j\le N}\big).
+\]
+In particular at index five a uniform phase distribution would require $1-\lambda_1\ge(c-1)/8$.
+\end{corollary}
+\begin{proof}
+The probability identities are orthonormality. Where $w>0$ use $2w^2\nabla\theta=u\nabla v-v\nabla u$. For smooth periodic $h$, test the two equations against $v h(\theta)$ and $u h(\theta)$ and subtract. This gives $\int h'(\theta)w^2|\nabla\theta|^2=0$. Thus the phase energy projects to $\Omega\,dt/(2\pi)$, regardless of the mass law $p$. Next test against $u|h|^2,v|h|^2$ and add. The product rule gives
+\[
+ q_\nu(w h(\theta))-\|w h(\theta)\|^2
+        =\Omega\int_0^{2\pi}(|h'|^2-|h|^2)\frac{dt}{2\pi}.
+\]
+All the composite functions used here extend by zero as Lipschitz functions of $(u,v)$, homogeneous of degree one. The gradients vanish almost everywhere on the common zero set.
+
+Taking $h=1$ gives the upper bound. If $\Omega=0$, the last identity and polarization give a space on which the form equals the squared norm, of dimension at most $m$ by projection onto the first $m$ modes. Thus $p$ has finite support, since otherwise arbitrarily many smooth functions with disjoint supports have positive $L^2(p)$ norm.
+
+The matrix of $c\|wh\|^2-q_\nu(wh)$ on the exponentials with frequencies $-N$ through $N$ equals
+\[
+ (c-1)(\widehat p(i-j))_{i,j}-\Omega\operatorname{diag}(j^2-1).
+\]
+As in Proposition~\ref{gaprank} it has at most $m$ positive eigenvalues, proving the estimate.
+
+Finally suppose all pairs in a basis had zero phase energy. With $W$ from Theorem~\ref{recordmultiple}, Lagrange's identity gives
+\[
+ W^2\left(\sum|\nabla u_i|^2-|\nabla W|^2\right)
+       =\sum_{i<j}|u_i\nabla u_j-u_j\nabla u_i|^2=0 .
+\]
+For $|z|\le C_z W$, test the basis equations with $u_i z^2/W^2$, set to zero at common zeros. The same Lipschitz argument as before applies. Summation yields
+\[
+ q_\nu(z)-\|z\|^2=\int_{W>0}|\nabla z-(z/W)\nabla W|^2\,dx\ge0 .
+\]
+The approximation in Theorem~\ref{recordmultiple} contradicts $\lambda_1<1$. Hence at least one pair has positive phase energy.
+\end{proof}
+
+\section*{Use of AI systems}
+OpenAI Codex developed and wrote this argument, including the restricted eight-dimensional spinor calculation, the component parity argument, the length bounds, Corollary~\ref{localthreshold}, Theorems~\ref{shiftedsums} and~\ref{thirdopposite} and Sections~\ref{onecomponent} and~\ref{limits}. Anthropic Claude reviewed the earlier infinitude argument and suggested strengthening it to positive length. Claude also reviewed the linking condition, including the matrix construction, and supplied the sharp diameter argument of Proposition~\ref{threepoints} and Section~\ref{curved}. Codex reviewed the transfer, added the fixed-eigenvalue sharpness argument and supplied Proposition~\ref{strictfour}. Claude supplied the multiplier proof under an upper curvature bound. Codex identified $b=1-g^2$, derived \eqref{cartansquare}, added nonnegative potentials and strictness, and wrote Section~\ref{cartan}. Claude proposed the noncompact rank one extension. Codex checked the angular minimum and added the compact dual result. Codex wrote Section~\ref{reflectlevels}. Claude reorganized the draft, removed superseded proofs and separated two companion papers from it. Human verification is pending.
+
+\begin{thebibliography}{99}
+\addtolength{\itemsep}{-1pt}
+\bibitem{Hem} \emph{Dirichlet spectra of spherical sets without antipodal points}, companion draft, December 2026.
+\bibitem{All} \emph{Consecutive Dirichlet eigenvalues at every index in hyperbolic space and on spheres}, companion draft, December 2026.
+\bibitem{A} M.~S. Ashbaugh, \emph{Isoperimetric and universal inequalities for eigenvalues}, arXiv:math/0008087.
+\bibitem{AB} M.~S. Ashbaugh and R.~D. Benguria, \emph{A sharp bound for the ratio of the first two eigenvalues of Dirichlet Laplacians and extensions}, Ann. of Math. (2) \textbf{135} (1992), 601--628.
+\bibitem{ABS} M.~S. Ashbaugh and R.~D. Benguria, \emph{A sharp bound for the ratio of the first two Dirichlet eigenvalues of a domain in a hemisphere of $\mathbb S^n$}, Trans. Amer. Math. Soc. \textbf{353} (2001), 1055--1087, arXiv:math/0008088.
+\bibitem{BBcap} D. Bucur and G. Buttazzo, \emph{On the characterization of the compact embedding of Sobolev spaces}, \href{https://arxiv.org/pdf/0912.0357\#page=4}{arXiv:0912.0357}.
+\bibitem{BL} R.~D. Benguria and H. Linde, \emph{A second eigenvalue bound for the Dirichlet Laplacian in hyperbolic space}, Duke Math. J. \textbf{140} (2007), 245--279, arXiv:math-ph/0511045.
+\bibitem{BLS} R.~D. Benguria and H. Linde, \emph{A second eigenvalue bound for the Dirichlet Schr\"odinger operator}, arXiv:math-ph/0511032.
+\bibitem{CR} P. Castillon and B. Ruffini, \emph{A spectral characterization of geodesic balls in non-compact rank one symmetric spaces}, \href{https://arxiv.org/pdf/1611.06081\#page=9}{arXiv:1611.06081}.
+\bibitem{Xia} Y. Xia, \emph{On the PPW conjecture for Hopf-symmetric sets in non-compact rank one symmetric space}, \href{https://arxiv.org/pdf/2505.18439\#page=2}{arXiv:2505.18439}.
+\bibitem{E} N. Edelen, \emph{The PPW conjecture in curved spaces}, arXiv:1503.06904.
+\bibitem{EI} A. El Soufi and S. Ilias, \emph{Laplacian eigenvalues functionals and metric deformations on compact manifolds}, \href{https://arxiv.org/pdf/math/0701777\#page=19}{arXiv:math/0701777}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.21.E32}{Eq.~10.21.32}, large-order asymptotics of Bessel zeros.
+\bibitem{HTZ} Y. He, Q. Tang and H. Zhang, \emph{Counterexamples to a higher-index Dirichlet eigenvalue-ratio conjecture}, arXiv:2609.26198.
+\bibitem{HSZZ} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the planar Payne--P\'olya--Weinberger conjecture for ratios of consecutive Dirichlet eigenvalues}, arXiv:2611.40467.
+\bibitem{Sum} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the Payne--P\'olya--Weinberger conjecture for the sum of Dirichlet eigenvalue ratios}, \href{https://arxiv.org/pdf/2612.39193\#page=2}{arXiv:2612.39193}.
+\bibitem{CY} D. Chen and C. Yang, \emph{Proof of the generalized Payne--P\'olya--Weinberger conjecture}, arXiv:2612.32641.
+\bibitem{KO} C.-Y. Kao and B. Osting, \emph{Extremal spectral gaps for periodic Schr\"odinger operators}, \href{https://arxiv.org/pdf/1805.04210\#page=5}{arXiv:1805.04210}.
+\bibitem{LV} L. Leskel\"a and M. Vihola, \emph{Conditional convex orders and measurable martingale couplings}, \href{https://arxiv.org/pdf/1404.0999\#page=2}{arXiv:1404.0999}.
+\bibitem{Le} L.~V.~H. Le, \emph{The Payne--P\'olya--Weinberger conjecture for consecutive Dirichlet eigenvalue ratios in dimension three}, \href{https://hexagonmath.org/pdf/2612.06842v2}{hexagon:2612.06842v2}.
+\bibitem{S} J. Shi, \emph{A sharp bound for the fourth consecutive Dirichlet eigenvalue ratio}, arXiv:2612.08066.
+\bibitem{SZ} Z. Song and R. Zhang, \emph{A sharp isoperimetric bound for the ratio of the fifth and fourth eigenvalues of Dirichlet Laplacian}, arXiv:2610.31088.
+\bibitem{He} Z. He, \emph{Consecutive Dirichlet eigenvalue ratios in dimensions 3 through 9}, Zenodo 25226606, 2026. Original unavailable to us. Cited via \cite[p.~2]{WP}.
+\bibitem{WP} P. Wu and Q. Peng, \emph{Sharp consecutive Dirichlet eigenvalue ratios through dimension fourteen}, \href{https://zenodo.org/records/25647480}{Zenodo 25647480}, 2026.
+\bibitem{Gehring} J. Cantarella, J.~H.~G. Fu, R. Kusner, J.~M. Sullivan and N.~C. Wrinkle, \emph{Criticality for the Gehring link problem}, Geom. Topol. 10 (2006), 2055--2115.
+\bibitem{TB} A. Tiwari and T. Bzdu\v sek, \emph{Non-Abelian topology of nodal-line rings in $\mathcal{PT}$-symmetric systems}, Phys. Rev. B 101 (2020), 195130, arXiv:1903.00018.
+\bibitem{WSB} Q. Wu, A.~A. Soluyanov and T. Bzdu\v sek, \emph{Non-Abelian band topology in noninteracting metals}, arXiv:1808.07469.
+\end{thebibliography}
+\end{document}

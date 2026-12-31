@@ -1,0 +1,43 @@
+% scattering_2_fourth_order.tex Proposition 2.2 prop:evengauge
+Allow also a term $v_{n-1}D^{n-1}$ with the same support and
+smoothness, retaining formal symmetry. Put
+\[
+ G(x)=\exp\left(-\frac{i}{n}\int_{-\infty}^x v_{n-1}(s)\,ds\right),
+ \qquad \eta=G(a).
+\]
+Theorem~\ref{thm:evenconversion} holds with (ii) replaced by
+$G^{-1}HG=F(D^2+b)$. At either endpoint the additional condition
+$\eta=1$ is required as well as \eqref{eq:transparent}.
+
+The coefficient $v_{n-1}$ is real and $G^{-1}DG=D-v_{n-1}/n$,
+so conjugation removes the term. Write $H_*=G^{-1}HG$.
+Conversion is unchanged since the tail phases are constant. Also
+\[
+ W_\pm(H,H_0)=G\,W_\pm(H_*,H_0)\,C_\pm(D),
+\]
+where $C_\pm(k)=\bar\eta$ for $\pm P'(k)>0$ and one otherwise.
+Indeed on a packet of fixed velocity sign the difference between
+$G^{-1}$ and that constant applied to the free evolution goes to
+zero in $L^2$ at the corresponding time end, by the same
+nonstationary phase argument as in \eqref{eq:packet}.
+The step multipliers and their inverses are bounded for
+$1<p<\infty$. On each packet arc they are constants, so all
+unboundedness tests for conversion still apply.
+
+Suppose now $H_*=F(D^2+b)$. If $\eta=1$ the endpoint result follows
+at once. Otherwise on the left tail the direct symbol $mC_\pm$
+has different limits at the two infinities, while the reflected
+symbol is $O(1/|k|)$ there. Fix $X<-a-2$. For the supremum test use
+$\widehat f=e^{-ikX}\mathbf1_{\{1<|k|<N\}}/k$. The input is bounded
+uniformly, while at $X$ the direct term grows logarithmically
+and the reflected term stays bounded.
+
+For the $L^1$ test take $\widehat f=e^{-ikX}\chi(k/N)$, where
+$\chi$ is smooth, compactly supported and one near zero. The input
+norm is fixed. Subtract from the direct symbol the step equal to
+its two limits on the two half-axes. The remainder and the reflected
+symbol belong to $L^2(dk)$, hence their outputs are uniformly
+bounded in $L^1(X,X+1)$ by Plancherel. At $X+y$, $1/N<y<1$,
+the step gives a nonzero constant times $1/y$ plus
+$O(1/(Ny^2))$ by two integrations by parts. This proves the
+remaining necessity.

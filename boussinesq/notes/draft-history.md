@@ -5974,3 +5974,164 @@ $\log D=O(|\lambda|^{-1/3})$ at infinity (Proposition~\ref{prop:decay}(i)); $T=\
 the time delay, by (ii); and, for the expansion of $\xi_K$, the expansion of $\log D$, by (iii). All of these hold, so the
 proof applies.
 ```
+
+## 28 December 2026 · Codex · V.5.10 before #357
+
+Replaced the hypothesis and path comparison by estimates on the real interval. Superseded passages follow in source order.
+
+~~~tex
+Samples tending to infinity along rays on opposite sides of the imaginary axis recover the length
+if the common coefficients extend holomorphically into a sector on the common side
+of the split (Theorem~\ref{thm:pairedrays}).
+~~~
+
+~~~tex
+The slow mode on one side becomes the fast mode on the other. On a variable
+common interval the two modes mix. We separate them by moving the observation
+point a short distance into the complex plane, only near the end where the
+coefficients start to differ.
+
+
+~~~
+
+~~~tex
+If $0<\ell<\infty$, assume that the common $q_1,q_{1,x},p$, as functions
+of $s=x+\ell$, have bounded holomorphic extensions to
+$0<|s|<a$, $|\arg s|<\beta$ for some $0<a<\ell$, $\beta>0$.
+
+~~~
+
+~~~tex
+radii is needed. The continuation assumption allows a term $e^{-1/s}$ on
+the common side. It includes the free intervals of
+Theorems~\ref{thm:obliquedepth} and~\ref{thm:obliquesmooth}.
+
+
+~~~
+
+~~~tex
+\emph{At the split.} Infinite depth is immediate. Use the scaled coordinates
+of Theorem~\ref{thm:localbm} with $\zeta=z$, numbering the modes $0,1,2$
+in order $1,\omega,\omega^2$. At $s=0$ normalize the two lines to
+$(1,t_1,t_2)$ and $(1,\tilde t_1,\tilde t_2)$ and take their exterior
+product $W$ in order $01,02,12$. By the cone estimate the ratios are
+$O(|z|^{-2})$ and holomorphic for large $|z|$ in $|\arg z|<\pi/6$.
+Indeed starting with zero ratios arbitrarily far to the left gives
+locally uniform convergence by contraction. The first two entries of
+$W$ are the ratio differences and $W_3=t_1W_2-t_2W_1$. Thus its norm
+is comparable to the discrepancy at the split. We have
+\[
+ \limsup_j |z_j|^{-1}\log\|W(z_j)\|=0.
+\]
+Otherwise interpolation gives exponential decay on the positive ray,
+extending the common interval by Theorem~\ref{thm:localbm} at the split.
+This includes $\ell=0$. On the common interval the equation for the
+ratio difference has principal diagonal $z(\omega-1,\omega^2-1)$ and
+remainder $O(1/|z|)$. Integrating the lower and upper bounds for the
+logarithmic norm derivative gives, with $R=|z|$,
+\[
+ C^{-1}e^{-\ell Rg_+(\arg z)}\|W\|\le D(z)\le
+ Ce^{-\ell Rg_-(\arg z)}\|W\|.
+\]
+This proves the first assertion.
+
+\emph{Two paths.} Suppose $0<\ell<\infty$. Let $T(s,u)$ be the scaled
+transfer from $u$ to $s$ on the common interval. The generator of
+$\bigwedge^2 T$ has diagonal principal part
+$z\operatorname{diag}(\mu_1,\mu_2,\mu_3)$ with
+$\mu=(1+\omega,1+\omega^2,-1)$ and remainder $O(1/R)$.
+For one of the two sequences choose $k=1$ for negative angle and $k=2$
+for positive angle, maximizing $\operatorname{Re}(z\mu_k)$. Put
+\[
+ U(s,u)=e^{-z\mu_k(s-u)}\bigwedge^2 T(s,u).
+\]
+If $A_i>\ell g_-(\theta_i)$, then $\|U(\ell,0)W\|\le Ce^{-cR}$ at
+its samples. Indeed each original first coordinate grows in modulus by
+$\exp(\ell\operatorname{Re}z+O(1/R))$ by the cone equation, and
+$2\operatorname{Re}z-\operatorname{Re}(z\mu_k)=Rg_-(\arg z)$.
+
+Fix $0<3h<a$ and $b=2h+i h\epsilon\operatorname{sign}\theta_i$ for
+sufficiently small $\epsilon>0$. For the sampled directions the chosen
+mode still dominates along the segments from $0$ to $h$, from $h$ to
+$\ell$ and from $h$ to $b$, since multiplication of $z$ by the segment
+direction keeps its argument of the same sign and within $(-\pi/6,\pi/6)$.
+On each segment $U$ is bounded and differs from the normalized free
+transfer by $O(1/R)$ by variation of constants and Gronwall's inequality.
+The transfer to $b$ is the same along the straight and broken paths.
+Indeed the coefficients are holomorphic between them off zero, and an
+arc of radius $\rho$ joining the paths there has transfer tending to the
+identity as $\rho\downarrow0$ for fixed $z$ by boundedness.
+
+Consider the two rows $u=e_k^tU(\ell,0)$ and $v=e_k^tU(b,0)$.
+Both have $k$th entry $1+O(1/R)$. They share the right factor $U(h,0)$,
+whose two-row minors are exponentially small. Indeed the cofactor identity
+in the indicated order gives $\bigwedge^2(\bigwedge^2 T)=(\det T)T$,
+and $\det T=1$ by the trace-free equation. Thus
+\[
+ \|\bigwedge^2 U(h,0)\|
+ \le C\exp\{h(\operatorname{Re}z-2\operatorname{Re}(z\mu_k))\}
+ =C e^{-\sqrt3 h|\operatorname{Im}z|}.
+\]
+Here $\|T(h,0)\|\le C e^{h\operatorname{Re}z}$ by the scaled equation.
+Consequently $\|u\wedge v\|\le Ce^{-c'R}$ on the samples. Taking the
+minors involving column $k$ gives $v=(v_k/u_k)u+O(e^{-c'R})$.
+Hence $vW$ is exponentially small there.
+
+\emph{Back to the positive ray.} Along the straight path to $b$ the
+argument of $zb$ retains the chosen sign strictly inside $(-\pi/6,\pi/6)$
+for $\arg z$ in an open neighborhood of the closed arc from $0$ to
+$\theta_i$. Thus $vW$ is bounded and holomorphic in that exterior sector,
+and $v=e_k^t+O(1/R)$ there. Interpolation gives exponential decay of $vW$
+on the positive ray. If both rates were strict we would obtain this for
+two rows approaching $e_1^t,e_2^t$. Since $|W_3|\le C R^{-2}(|W_1|+|W_2|)$,
+absorption gives exponential decay of $W$ itself on that ray, again
+contradicting Theorem~\ref{thm:localbm} at the split.
+\end{proof}
+
+\begin{status}
+Proved above, added 28 December 2026 by Codex, issue 328, after notes 320 and 327.
+\texttt{check\_audit\_wedge.py} checks the cofactor identity exactly and compares the free transfer, propagated minors,
+two paths and both angle signs with a flat term. The normalized shared
+transfer's two largest singular values have product decreasing from about
+0.12 to below $5\cdot10^{-8}$ at radii 20 through 160.
+\texttt{check\_cubic\_samples.py} tests constant layers and sampling with gaps.
+Neither diagnostic verifies the interpolation argument or the asymptotic estimates.
+No new external citation used. Novelty not checked. The general smooth case remains open.
+\end{status}
+
+
+~~~
+
+## Part IV, 6.2(iii) · 28 December 2026 · #361–362
+
+Claude’s direct constant-background proof. Replaced by an application of 6.3 to avoid repeating the packet argument. The new proof of reflection uses only the left Weyl line.
+
+~~~tex
+(iii) \emph{Some conversion takes place.} Suppose that $S_{aj}=0$ for all $a\ne j$ and all $\theta$. Then for real $|k|<2\kappa$ the transfer matrix $M(\lambda)$ from $-a$ to $a$, in the jets $(u,Du,D^2u)$, satisfies
+\[
+ M(P(k))\,(1,k,k^2)^T=s(k)\,(1,k,k^2)^T .
+\]
+The first row defines an entire function $s$, and the identity holds for all complex $k$. Since $\det M=1$, $s$ has no zeros, and $|s(k)|\le Ce^{C|k|}$. So $s(k)=e^{\alpha k+\beta}$. For real $k\to\infty$ the transmission amplitude $e^{-2ika}s(k)$ tends to one. Hence $s(k)=e^{2ika}$, and $M(\lambda)$ is the transfer matrix of $H_0$ for every
+$\lambda$. The solutions of $H$ and $H_0$ that decay at $-\infty$ then have the same jets at $a$, and $V=0$ by the local Borg--Marchenko theorem (Theorem~V.\ref{V-thm:localbm}).
+
+So some $S_{aj}$ with $a\ne j$ is not identically zero. By unitarity we can take $j\in\{1,3\}$: if $S_{21}=S_{23}=0$, then $|S_{22}|=1$ and also $S_{12}=S_{32}=0$. Choose a compact interval of $\theta$ in $(0,\frac\pi3)$ on which $S_{aj}\ne0$. There $k_a=\sigma(k_j)$ with a smooth function $\sigma$ on an interval $I$. We have $\sigma'\ne0$, and
+$\sigma''\ne0$ because the ellipse \eqref{eq:ellipse} has no inflection points.
+
+\emph{Two families of data.} As in \eqref{eq:waveop}, $W_-f=(2\pi)^{-1/2}\sum_j\int\psi_j\widehat f(k_j)|dk_j|$ if $\widehat f$ is supported at $|k|<2\kappa$. Let $\chi\in C_c^\infty(I)$ be nonzero and let $\widehat f$ be a multiple of $\chi$. On the half-line where $a$ goes out,
+\[
+ W_-f=mf+Kf,\qquad Kf(x)=\frac1{\sqrt{2\pi}}\int_IS_{aj}(k)\widehat f(k)e^{i\sigma(k)x}dk .
+\]
+Here $m=1$ if $a=2$. If $a\in\{1,3\}$, then $m$ is the Fourier multiplier $S_{jj}$, cut off smoothly outside $I$, which is bounded on every $L^p$.
+
+Let $1\le p<2$ and $\widehat f_N(k)=\chi(k)e^{-iNk}$. The norm of $f_N$ in $L^p$ does not depend on $N$. The phase of $Kf_N(x)$ is $\sigma(k)x-Nk$. For $N\to\infty$ or $N\to-\infty$, according to the sign of $\sigma'$, its critical points $x=N/\sigma'(k)$ lie on the half-line in question. By
+stationary phase $|Kf_N|\ge c|N|^{-1/2}$ on a set of measure at least $c|N|$, so $\|Kf_N\|_p\ge c|N|^{1/p-1/2}$.
+
+Let $2<p\le\infty$ and $\widehat f_N(k)=\chi(k)e^{-iN\sigma(k)}$. By van der Corput's lemma $|f_N|\le C|N|^{-1/2}$, and $f_N$ is rapidly decreasing for $|y|\ge C|N|$. So $\|f_N\|_p\le C|N|^{1/p-1/2}\to0$. But $Kf_N(x)=(Kf_0)(x-N)$, where $Kf_0\ne0$ does not depend on $N$. Let $N$ tend to infinity
+on the half-line. Then $\|W_-f_N\|_p$ does not tend to zero.
+
+Finally let $\mathcal Pf(x)=f(-x)$. Since $\mathcal PH\mathcal P=-(H_0-\widetilde V)$, we have $W_+(H)=\mathcal PW_-(H_0-\widetilde V)\mathcal P$, and the result for $W_-$ gives that for $W_+$.
+~~~
+
+## IV.5.3 · 28 December 2026 · #366
+
+Former open question before 5.4. “Under integrability alone eigenvalues can accumulate at zero, and we do not know whether (ii) can hold then.” The counterexample in 5.4 concerns purely absolutely continuous spectrum. Behavior in the presence of an infinite point spectrum remains separate.

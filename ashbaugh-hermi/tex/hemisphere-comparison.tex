@@ -1,0 +1,1144 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Spherical sets without antipodal points]{Dirichlet spectra of spherical sets without antipodal points}
+\date{Draft of 31 December 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+Let $\Omega$ be an open subset of the sphere $S^d$, $d\ge2$, which contains no pair of antipodal points. We show that every Dirichlet eigenvalue of $\Omega$ is at least the corresponding eigenvalue of a hemisphere. Within the block of indices belonging to degree $k$ we determine exactly which positions force a hemisphere up to a set of zero capacity. Agreement up to measure zero is forced earlier. We prove a general bound for the last position $R_k$ that does not force it, with a family of connected examples. We obtain the exact value in degrees three through six in every dimension, in degrees eight and ten on the two-sphere, and for every $k\ge6$ in dimension $d\ge(7k-19)/3$, where $R_k=\binom{d+k-5}{d-2}$. The proofs count harmonic polynomials with a common divisor. Some of the low cases use computer assistance. Convergence of one suitable eigenvalue to its value on the hemisphere is equivalent to convergence of the whole spectrum and of the heat trace at one time. At the first level there is a stability estimate with constants independent of the dimension.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{hemintro}
+An open set $\Omega\subset S^d$ with $\Omega\cap(-\Omega)=\varnothing$ can wind around the sphere and lie in no hemisphere. For the first Dirichlet eigenvalue the odd extension $u(X)-u(-X)$ of a test function gives $\lambda_1(\Omega)\ge d$, the value for a hemisphere. We use both parities to compare all eigenvalues. This also gives lower bounds on the levels in the comparisons with geodesic balls of \cite[Section~5]{All} and \cite[Section~6]{Sign}.
+
+The hemisphere has the single level $k(k+d-1)$ at the indices $N_{k-1}<m\le N_k$, with $N_k=\binom{d+k-1}d$. We write $j=m-N_{k-1}$ for the position in this block. Theorem~\ref{hemlower} gives the comparison and two thresholds. Equality at $j>M_k$ forces a hemisphere up to zero capacity, and this is sharp in every degree and dimension. Equality at $j>M_{k-1}$ still forces a hemisphere up to measure zero. The second threshold is not sharp in general. Let $R_k$ be the last position at which equality holds for some set differing in positive measure from every hemisphere, and zero if there is none. The results on $R_k$ are as follows.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l|l|l|l}
+ degree&dimension&$R_k$&result\\ \hline
+ $k=2$&$d\ge2$&$0$&Thm.~\ref{hemlower}\\
+ $k=3$&$d\ge2$&$1$&Thm.~\ref{hemlower}\\
+ $k=4$&$d\ge2$&$d-1$&Thm.~\ref{hemlower}\\
+ $k\ge3$ odd&$d=2$&$(k-1)/2$&Thm.~\ref{hemlower}\\
+ $k=5$&$d\ge3$&$\binom d2$&Section~\ref{degfive}\\
+ $k=6$&$d\ge3$&$\binom{d+1}3$&Sections~\ref{degsix} and \ref{degsixthree}\\
+ $k=6,8,10$&$d=2$&$2$&Sections~\ref{degsixtwo} and \ref{evendeg}\\
+ $10\le k\le100$ even&$d=2$&at most $(k-6)/2$&Thm.~\ref{eventen}\\
+ $k\ge8$ even&$d=2$&at most $(k-4)/2$&Section~\ref{evendeg}\\
+ $k\ge6$&$3d\ge7k-19$&$\binom{d+k-5}{d-2}$&Section~\ref{linbound}\\
+ $k\ge3$&$d\ge2$&$\binom{d+k-5}{d-2}\le R_k\le M_{k-1}$&Prop.~\ref{caphalfband}\\
+ $k\ge3$&$d\ge3$&$M_{k-1}/2\le R_k\le M_{k-1}$&Prop.~\ref{lunecross}
+\end{tabular}
+\end{center}
+The value in degree six uses a finite count for $4\le d\le14$ and a computer-assisted example for $d=2$. The bounds for even $k\ge8$ on the two-sphere use exact elimination by computer. On $S^2$ the first open case is $2\le R_{12}\le3$. Proposition~\ref{quadcase} reduces the upper alternative to a divisor with an irreducible factor of degree three to five.
+
+The main tool is Proposition~\ref{divisorcount}. It bounds the number of harmonic polynomials of given degree with a common divisor and has no condition on the factors or singularities of the divisor. Section~\ref{hembound} proves the comparison and Section~\ref{comdiv} this count. Section~\ref{capband} gives the examples. Sections~\ref{degfive} to~\ref{capcount} treat $R_k$. Section~\ref{hemheat} concerns the heat trace and convergence, and Section~\ref{hemfirst} the first level.
+
+\section{The hemisphere bound}\label{hembound}
+
+An open set $\Omega\subset S^d$ disjoint from $-\Omega$ need not fit in a hemisphere. Nevertheless a hemisphere bounds its entire Dirichlet spectrum from below. The parity of the extension can be chosen anew at each index. We give a proof using harmonic polynomials and finite integer sums. It also shortens the range of ball radii in the upper bounds of \cite[Section~5]{All}.
+
+\begin{theorem}\label{hemlower}
+Let $d\ge2$, $\Omega$ be nonempty and as above, and $H$ an open hemisphere. Set $N_0=0$, $N_k=\binom{d+k-1}{d}$ for $k\ge1$. Then
+\[
+ \lambda_m(\Omega)\ge\lambda_m(H)=k(k+d-1)
+ \qquad(N_{k-1}<m\le N_k).
+\]
+Write $j=m-N_{k-1}$ and set $M_1=0$. For $k\ge2$ put
+\[
+ M_k=\sum_{a=0}^{\lfloor(k-2)/2\rfloor}\binom{d+k-4-2a}{d-2}.
+\]
+If $j>M_k$, equality forces a hemisphere up to deletion of a set of zero capacity.
+For each $k\ge2$ there are connected examples with a deletion of positive capacity and equality for all $1\le j\le M_k$.
+Thus the first rigid index in every block is exactly $N_{k-1}+M_k+1$.
+
+Let $k\ge2$. If $j>M_{k-1}$, equality still gives $\Omega\subset H'$ and $|H'\setminus\Omega|=0$ for some open hemisphere $H'$. Up to a set of zero capacity the deletion lies either in a great sphere perpendicular to $\partial H'$ or, for $k\ge3$, in the single latitude of height
+\[
+                 c_{d,k}=\sqrt{3/(2k+d-3)}
+\]
+along the axis of $H'$. At $j=M_k>M_{k-1}$ the latitude alternative is needed only for $d=2$, $k=4$, at height $\sqrt{3/7}$.
+
+For $k\ge3$ there are smooth connected examples differing in positive measure from every hemisphere with equality at all positions
+\[
+ 1\le j\le B_{d,k},\qquad B_{d,k}=\max\{1,\dim\mathcal H_{k-3}(\R^{d-1})\},
+\]
+where $\mathcal H_a(\R^b)$ denotes the homogeneous harmonic polynomials of degree $a$. In particular the first position forcing a hemisphere up to measure zero is exactly $2$ at degree three and $d$ at degree four.
+
+There are also connected examples differing from every hemisphere in positive measure with equality at all positions through
+\[
+ L_{d,k}(p)=[t^k]\frac{t^{p+1}}{(1-t^p)(1-t^2)(1-t)^{d-2}}
+ \qquad(p=2,3,\ldots).
+\]
+One set works for every $k$ at fixed $p$. On $S^2$ the choice $p=2$ gives $M_k$ in every odd degree, and $p=3$ gives $\lfloor(k+2)/6\rfloor$ in every even degree.
+\end{theorem}
+\begin{proof}
+Write $\mathcal H_j$ for the spherical harmonics of degree $j$. Their dimensions are $\binom{d+j}{d}-\binom{d+j-2}{d}$, with a zero second term for $j<2$. On $H$ the modes are the harmonics odd under reflection across the equator, restricted to $H$. This follows by odd reflection of the Dirichlet form. With the last coordinate normal to the equator, a homogeneous harmonic polynomial of degree $k$ odd in that coordinate is freely specified by its normal derivative on the equatorial hyperplane. Indeed the Laplace equation recursively gives its higher odd coefficients. This gives multiplicity $\binom{d+k-2}{d-1}=N_k-N_{k-1}$.
+
+For a function on $\Omega$ use its zero extension $u$ and take
+\[
+             u(X)+(-1)^k u(-X) .
+\]
+This doubles both squared norm and energy. In this parity class the total dimension below degree $k$ is $\sum_{j=k-2,k-4,\ldots}\dim\mathcal H_j=N_{k-1}$. Min--max proves the inequality.
+
+\emph{Rigidity.} Let $k\ge1$, $j\ge1$ and suppose $\lambda_m(\Omega)=k(k+d-1)$. Extend the span of the first $m$ modes as above and impose orthogonality to the lower harmonics of that parity. Every remaining vector is a degree $k$ harmonic by the spectral theorem. Thus we have a space $W\subset\mathcal H_k$ of dimension at least $j$. Each $Y\in W$ vanishes quasi-everywhere outside $\Omega\cup(-\Omega)$, and $\mathbf1_\Omega Y$ is the zero extension of a member of $H^1_0(\Omega)$.
+
+We justify the existence of a common smooth zero patch even for an irregular open set. Let $Z$ consist of points at which $\mathbf1_\Omega$ is not almost everywhere constant in any neighborhood. It is nonempty by connectedness of the sphere and disjointness from the antipodal image. Each $Y\in W$ vanishes on $Z$. Indeed where $Y\ne0$ the quotient $(\mathbf1_\Omega Y)/Y$ is locally Sobolev and takes only two values, hence is locally constant almost everywhere. Choose the least vanishing order of any nonzero member at any point of $Z$. If the order is $l$ at $p$, some derivative of order $l-1$ in local coordinates has nonzero gradient there and vanishes on $Z$ in the chart. Its zero set is a smooth hypersurface locally containing $Z$. In a small coordinate box the two sides each have constant indicator almost everywhere and the two constants differ since $p\in Z$. Hence a whole patch belongs to $Z$.
+
+It remains to count the degree $k$ harmonics that can share such a patch. Two perpendicular mirrors will give the examples. Proposition~\ref{divisorcount} shows that no other zero set of degree at least two allows more.
+
+Let $G$ be the homogeneous greatest common divisor of a basis of $W$, of degree $s$. Every smooth common zero patch lies in $\{G=0\}$. Otherwise on a smaller patch the quotients still vanish. Its cone is locally a graph over an open set in $d$ variables after rotation. By Gauss's lemma the quotients are coprime as polynomials in the last variable over the rational function field. Clearing denominators in a B\'ezout identity gives a nonzero polynomial in the first $d$ variables vanishing on that open set, a contradiction. In particular $s\ge1$. We may take a patch on which $\nabla G\ne0$, since a harmonic with zero Cauchy data on a patch vanishes identically.
+
+Off $\{G=0\}$ the common zero set $E$ has zero capacity. Fix a nonzero member of $W$ and a countable analytic atlas. At each of its zeros a derivative of order one less than its vanishing order defines a regular analytic hypersurface through the point in analytic coordinates. The regular parts of these zero sets have a countable cover by connected analytic charts. On each such chart some member of $W$ restricts to a nontrivial analytic function. Applying the same derivative argument there covers $E$ by countably many smooth pieces of codimension two in the sphere. Each has zero capacity, by a logarithmic cutoff in the two normal variables on compact subpatches.
+
+Consequently the indicator is constant almost everywhere on each connected component of $\{G\ne0\}$. Indeed in testing its distributional gradient there use cutoffs avoiding $E$ and tending to one locally in $H^1$. No such component can be antipodally invariant, since the antipodal indicators sum to one almost everywhere by any nonzero extension. Suppose now that $j>M_k$. Then $\dim W>M_k$ and Proposition~\ref{divisorcount} below gives $s=1$.
+
+Thus $\{G=0\}$ is one equator. Exactly one hemisphere is selected by disjointness and the nonzero extension. Openness gives inclusion in that hemisphere. The missing set has zero capacity since the finitely many basis elements vanish there quasi-everywhere and $E$ has zero capacity.
+
+\emph{Rigidity up to measure zero.} Suppose $k\ge2$ and $j>M_{k-1}$. The case $s=1$ was just settled. If $s=2$, a plane of positive or negative definiteness for $G$ would give a great circle in an invariant component. A square of a linear form cannot divide a nonzero harmonic. Hence $G$ is a product of two distinct real linear forms. The mirrors are perpendicular. Indeed reflection in either mirror makes all the harmonics odd, so it must preserve their greatest common divisor up to scale and hence preserve the other mirror. The four regions come in two opposite pairs. Selecting one of each gives two adjacent regions, hence a hemisphere up to measure zero. Openness gives inclusion. Off the other mirror the deletion in this hemisphere lies in $E$ up to zero capacity.
+
+For $s\ge3$, Proposition~\ref{divisorcount} forces $s=3$ and $G=z(z^2-c^2)$ up to scale on the sphere, where $z$ is a unit coordinate and $c=c_{d,k}$. The partition selects one of the two polar caps and one of the two bands adjacent to the equator. If adjacent they give a hemisphere with any deletion outside the intervening latitude of zero capacity as before. Otherwise the selected pieces are separated. Reflecting the band identifies their spectrum with that of a hemisphere cut along $z=c$.
+
+In fact the same obstruction works at any $j$ if $G$ on the sphere depends only on $z$. Merge consecutive selected bands, including any intervening latitude and the pole at a polar end. By openness $\Omega$ lies in this union. The signs selected at opposite heights must be opposite, so the equator is an interface. Reflect the negative pieces across the equator. The resulting disjoint pieces fill the upper hemisphere except for the complete latitudes where selection switches sides. Unless there was just one hemisphere, at least one such cut occurs.
+
+\emph{The cost of a complete latitude.} We show that cutting a hemisphere along any one complete interior latitude leaves at most $N_{k-1}$ eigenvalues at or below $\Lambda=k(k+d-1)$. Further cuts cannot increase this count. Separate angular harmonics of degree $a$ on $S^{d-1}$ with multiplicity $h_a=\dim\mathcal H_a(\R^d)$, nondecreasing in $a$ since
+\[
+ h_a=\binom{d+a-2}{d-2}+\binom{d+a-3}{d-2}
+\]
+with the second term zero for $a=0$. In the uncut hemisphere the simple radial levels in this sector have degrees $a+1,a+3,\ldots$ by odd reflection and separation, as in the angular profiles below. Increasing $a$ to $a+1$ strictly raises the radial levels even after cutting. Indeed in polar distance $r$ from the pole the potential $a(a+d-2)/\sin^2 r$ increases by at least $2a+d-1$, and the radial form domain can only shrink.
+
+For each $a\ge0$ such that $k-a$ is positive and odd, pair the orders $a$ and $a+1$. Before cutting there are $n=(k-a+1)/2$ radial levels through $\Lambda$ at $a$, the last at $\Lambda$, and $n-1$ at $a+1$, all strictly below. If the cut leaves fewer than $n$ at $a$, the pair contributes at most its old count strictly below $\Lambda$. Otherwise the uncut radial eigenfunction at $\Lambda$ vanishes on the cut. Indeed in the span of the first $n$ cut modes impose orthogonality to the first $n-1$ uncut modes. The remaining vector has to be the uncut eigenfunction by the spectral theorem. Its two restrictions to the pieces are nonzero independent cut modes at $\Lambda$. Thus $n\ge2$ and at most $n-2$ cut levels are strictly below $\Lambda$ at $a$, so at most $n-2$ are at or below $\Lambda$ at $a+1$. The gain of $h_a$ against the old strict count is offset by the loss of $h_{a+1}$. No unpaired order has an uncut mode at $\Lambda$. Summation gives the claim and contradicts $m>N_{k-1}$.
+
+\emph{Smooth examples near the equator.} Write the coordinates as $(x,y,z)$ with $x\in\R^{d-1}$. Choose $a=k-3$ for $d\ge3$. For $d=2$ choose $a=0$ for odd $k$ and $a=1$ for even $k$. Then $b=k-a$ is odd and at least three. With the monic degree $k$ angular polynomial $P$ of Proposition~\ref{divisorcount}, put on the sphere
+\[
+ F_\epsilon=P^{(a)}(z)+\epsilon\operatorname{Re}(y+\mathrm i z)^b .
+\]
+Every $U\in\mathcal H_a(\R^{d-1})$ gives a degree $k$ spherical harmonic $U(x)F_\epsilon$. The first term follows from the angular profiles and the second is a product of harmonics in disjoint variables.
+
+For related perturbations on $S^2$ to control the number of nodal domains see B\'erard and Helffer \cite[p.~3]{BHnodal}. The odd polynomial $P^{(a)}$ has a simple zero at zero by its differential equation. For small $\epsilon$ its perturbed zero set near the equator is therefore a smooth graph over it, using $(x,y)=\sqrt{1-z^2}\,\xi$, $\xi\in S^{d-1}$. The graph is invariant under the antipodal map by oddness. Its upper side, continued to the pole, is a connected open set disjoint from its antipodal image. For $\epsilon\ne0$ the graph is not a great sphere. It contains the equatorial points with $y=0$, and its height has zero derivative in the $y$ direction there. A great sphere with this tangent plane would be the equator, which fails at $y=1$. Thus the set differs in positive measure from every hemisphere.
+
+The $B_{d,k}$ independent modes just constructed vanish on the graph. The $N_{k-1}$ lower hemisphere modes can first be approximated in $H^1$ by smooth functions compactly supported in the hemisphere, keeping their span strictly below $\Lambda$ in Rayleigh quotient. For small enough $\epsilon$ those supports remain in the upper side. Adjoining the Dirichlet modes at $\Lambda$ gives the claimed equalities by min--max. Finally $B_{d,3}=M_2=1$ and $B_{d,4}=M_3=d-1$.
+
+\emph{Examples from lunes.} Use polar coordinates $(\rho,\theta)$ in a coordinate plane and write $u\in\R^{d-1}$ for the remaining coordinates, including $z=u_1$. With $\beta=\pi/p$ take the interior of the closure of
+\[
+ \{z>0,\ -\beta<\theta<\pi\}\ \cup\
+ \{z<0,\ 0<\theta<\pi-\beta\}.
+\]
+This is connected across $0<\theta<\pi-\beta$. In each half the antipodal image occupies the complementary angles up to endpoints, giving disjoint open sets. The interface has patches on three distinct mirrors, so no hemisphere agrees almost everywhere. At $p=2$ this is the set where at least two of three specified coordinates are positive.
+
+Use three disjoint subsets, the lune $0<\theta<\pi-\beta$ and the two half-lunes with $z>0$ over $(-\beta,0)$ and $(\pi-\beta,\pi)$. In a lune of width $\gamma$ starting at $\theta_0$, for each $\nu=n\pi/\gamma$, $n=1,2,\ldots$, use the homogeneous harmonics
+\[
+ \rho^\nu\sin(\nu(\theta-\theta_0))\sum_{r\ge0}\rho^{2r}V_r(u),
+ \qquad V_{r+1}=-\frac{\Delta_uV_r}{4(r+1)(\nu+r+1)} .
+\]
+Here $V_0$ ranges over all forms of degree $i\ge0$, odd in $z$ for a half-lune. The recursion gives harmonicity and terminates. These are Dirichlet modes of degree $\nu+i$ on the sphere, since the faces have zero trace and a cutoff at $\rho<\delta$ costs $O(\delta^{2\nu})$ in squared energy. Distinct degrees or angular frequencies are orthogonal and $V_0$ is recovered from the leading term by homogeneity.
+
+To count through integer degree $k$, round $\nu$ up. In the wide lune $n=(p-1)a+r$, $1\le r\le p-1$, gives $\lceil\nu\rceil=pa+r+1$, missing just the positive integers congruent to one modulo $p$. In each half-lune $\nu=np$ and oddness multiplies the series for all forms by $t/(1+t)$. Thus the generating function of the cumulative counts, less that of $N_{k-1}$ (starting at $k=1$), is
+\[
+ \frac1{(1-t)^d}\left(\frac{t}{1-t}-\frac{t}{1-t^p}
+ +\frac{2t^{p+1}}{(1-t^p)(1+t)}-\frac{t^2}{1-t}\right)
+ =\frac{t^{p+1}}{(1-t^p)(1-t^2)(1-t)^{d-2}} .
+\]
+Domain monotonicity gives the claimed equalities. Conversely the three interface patches force all members of $W$ to be odd in $z$ and under the two plane reflections with angle $\beta$ between mirrors. Thus their angular expansion uses only sines of frequencies $np$ with origin on a mirror. The same recursion with $\nu+i=k$ and odd $V_0$ gives exactly $L_{d,k}(p)$ dimensions. Hence this is the last possible position for this set, with zero meaning no equality. For $d\ge3$ the largest count in this family occurs at $p=2$, since the coefficients of $t^p/((1-t^p)(1-t))$ are $\lfloor n/p\rfloor$ at order $n$. For $d=2$ one counts positive multiples of $p$ of the parity of $k-1$ through $k-1$, giving the choices stated above.
+
+\emph{Equality near the start of a block.} In $H=\{X_{d+1}>0\}$ take degree $k$ harmonics odd separately in $X_{d+1}$ and $X_1$. Their normal data on the equator are homogeneous of degree $k-1$ and odd in $X_1$. Counting by the power $2a+1$ of $X_1$ gives exactly $M_k$ independent modes by the recursion. Delete a small closed smooth disk of dimension $d-1$ inside $H$ on $X_1=0$. The remaining set is connected and the disk has positive capacity by the trace theorem. All these modes remain Dirichlet modes, by cutting off in a thin neighborhood of the disk where their size is bounded by a constant times the thickness. Since a point has zero capacity, for small disks the $N_{k-1}$ lower modes can be cut off with arbitrarily small $H^1$ error. Their span still lies strictly below the stated level in Rayleigh quotient. Together with the retained eigenspace this proves the assertion by min--max.
+
+In fact fix $0<c<1$ in the hemisphere $\{z>0\}$. There exists a relatively closed deletion of positive capacity contained in $z=c$ preserving equality at position $j$ if and only if
+\[
+ j\le Z_{d,k}(c),\qquad
+ Z_{d,k}(c)=\sum_{\substack{0\le a<k,\ k-a\ {\rm odd}\\P^{(a)}(c)=0}} h_a .
+\]
+Indeed every member of $W$ vanishes on the equator and quasi-everywhere on the deletion, which is disjoint from $-\Omega$. A nontrivial analytic restriction to the latitude would have a zero set of zero capacity in the sphere, by the codimension two argument above. Thus all members vanish on the entire latitude. Odd reflection at the equator and orthogonality of the transverse harmonics at $z=c$ give the count. Conversely all the indicated modes survive deletion of a sufficiently small closed disk on that latitude, by the same argument as for the perpendicular mirror. In particular $Z_{2,4}(\sqrt{3/7})=2$.
+\end{proof}
+
+\section{Harmonics with a common divisor}\label{comdiv}
+The count holds for every polynomial divisor, with no condition on its factors or singularities.
+
+\begin{proposition}\label{divisorcount}
+Let $d\ge2$, $k\ge2$ and let $G$ be a nonzero real homogeneous polynomial of degree $m\ge2$ on $\R^{d+1}$. If $m=2$ assume also that no component of $\{G\ne0\}\subset S^d$ is antipodally invariant. The harmonic polynomials of degree $k$ divisible by $G$ form a space of dimension at most $M_k$. For $m\ge3$ the dimension is at most $M_{k-1}$ unless $m=3$ and $G$ is proportional to $z(z^2-c_{d,k}^2q)$ for a unit coordinate $z$ and $q$ the squared radius. The bound $M_k$ for $m\ge3$ is strict if $d\ge3$ or $k$ is even, with one exception. For $d=2$, $k=4$ the cubic $z(7z^2-3q)$ attains the bound, uniquely up to rotation and scale among divisors of degree at least three.
+\end{proposition}
+The product of two perpendicular linear forms attains the bound. The condition for $m=2$ cannot be dropped. For $d=k=3$ and $q=|X|^2$ the three products $X_j(6X_4^2-q)$, $j\le3$, are harmonic while $M_3=2$.
+
+\begin{proof}
+Write $C_b(n)$ for the dimension of the forms of degree $n$ in $b$ variables, zero for $n<0$, with $C_0(n)=1$ only at $n=0$. Then
+\[
+ M_k=\sum_{i\ge0}C_{d-1}(k-2-2i),\qquad \sum_{n'\le n}C_b(n')=C_{b+1}(n).
+\]
+Complexification does not change the dimension. Suppose there is a nonzero harmonic multiple. Taking real or imaginary parts we may choose a real one. No nonzero harmonic $Y$ over $\mathbb C$ is divisible by $q=X\cdot X$. Indeed on the sphere $Y/q$ would equal $Y$ and be orthogonal to it by its lower degree. In particular $q$ does not divide $G$.
+
+\emph{The highest part of $G$.} The quadric $q=0$ in complex projective space is smooth and irreducible of dimension $d-1$, and $G$ has a nonempty zero divisor on it. Choose a point of one component, smooth on the reduced divisor, and let $l\ge1$ be the multiplicity of this component. For $d=2$ this is a root of multiplicity $l$ on a conic. The real and imaginary parts of a null vector are orthogonal of equal length. We can therefore take coordinates centred at the point of the form
+\[
+ q=2st+x\cdot x,\qquad \Delta=2\partial_s\partial_t+\Delta_x,\qquad x\in\mathbb C^{d-1},
+\]
+in which $s,t$ are complex conjugate and $x$ is real at real vectors, and the point is the $s$ axis. Give $s,t,x$ the weights $1,-1,0$. Then $q$ has weight zero, the Laplacian preserves weights and highest parts multiply. The highest part $G_{\rm top}$ divides the highest part of any nonzero harmonic multiple, which is again harmonic. Hence $q\nmid G_{\rm top}$.
+
+We claim that there is a nonzero linear form $L$ in $x$ such that
+\begin{equation}\label{topdivisor}
+ G_{\rm top}=s^{m-l}\sum_{0\le j\le l/2}c_j q^jL^{l-2j},\qquad c_0\ne0 .
+\end{equation}
+Put $F(x,Q)=G(1,(Q-x\cdot x)/2,x)=\sum_jQ^jF_j(x)$, where the arguments are $s,t,x$. Give $x,Q$ the degrees $1,2$. A monomial $s^at^bx^\alpha$ has weight $m-2b-|\alpha|$, so the part of $F$ of least degree corresponds to $G_{\rm top}$. Locally $F_0=UA^l$ with $U(0)\ne0$ and $A=0$ a smooth equation of the chosen component. If the least degree were less than $l$, the lowest part would be divisible by $Q$. Then $q$ would divide a power of $s$ times $G_{\rm top}$, hence $G_{\rm top}$ itself since $q$ is irreducible. So the least degree is $l$.
+
+The same holds at every nearby point $u$ of $A=0$. Indeed the substitution
+\[
+ x=x'+su,\qquad t=t'-u\cdot x'-s(u\cdot u)/2
+\]
+preserves $q$ and hence harmonicity, and replaces $F(x,Q)$ by $F(x'+u,Q)$. Real coordinates are not needed for this step. Thus $F_j$ vanishes to order at least $l-2j$ at all points of $A=0$ near zero, when $2j<l$, and Taylor expansion in the coordinate $A$ gives local divisibility by $A^{l-2j}$. The part of degree $l$ of $F$ is therefore $\sum_jc_jQ^jL^{l-2j}$ with $L=dA(0)x$ and $c_0=U(0)$. This proves \eqref{topdivisor}.
+
+The weights of a real polynomial occur in opposite pairs, by conjugation. Thus $p_0=m-l\ge0$.
+
+\emph{Harmonics of a given weight.} A harmonic polynomial of degree $k$ and weight $p\ge0$ is determined by its value at $t=0$. It equals
+\begin{equation}\label{weightharmonic}
+ s^p\sum_{r\ge0}\frac{(-st/2)^r\,p!}{r!\,(p+r)!}\Delta_x^rV(x),\qquad \deg V=k-p,
+\end{equation}
+with $V$ arbitrary. This follows by comparing powers of $st$ in the Laplace equation.
+
+\emph{The case $p_0>0$.} Filter the harmonic multiples $Y=GR$ by their highest weight $p$. We first show that $p\ge p_0$, or equivalently that $R$ has a part of nonnegative weight. A nonzero real harmonic multiple has highest weight at least zero, and its highest part does not vanish at $t=0$ by \eqref{weightharmonic}. Hence $G_{\rm top}$ does not vanish at $t=0$ either, and $G|_{t=0}$ has degree exactly $p_0$ in $s$. If $R$ had only negative weights, $t$ would divide $Y$. The first nonzero coefficient of $Y$ in powers of $t$ would be independent of $s$ by the Laplace equation, yet divisible by $G|_{t=0}$. This is a contradiction.
+
+For each $p\ge p_0$ the highest parts belong to the space of harmonics \eqref{weightharmonic} divisible by $G_{\rm top}$. We bound the sum of the dimensions of these spaces.
+
+Suppose first that $L$ is null for the dual of $x\cdot x$, so that $d\ge3$. Take coordinates with $L=x_+$ and $x\cdot x=2x_+x_-+z\cdot z$, $z\in\mathbb C^{d-3}$. Give $x_+,x_-$ auxiliary weights $1,-1$ and all other variables weight zero. If some $c_j$ with $j>0$ were nonzero, the part of least auxiliary weight of $G_{\rm top}$ would be divisible by $q$. Write $Y_{\rm top}=G_{\rm top}R_{\rm top}$ for a nonzero harmonic multiple. Its term of least auxiliary weight would also be harmonic and divisible by $q$, which is impossible. So $G_{\rm top}=c_0s^{p_0}x_+^l$ and every $\Delta_x^rV$ is divisible by $x_+^l$. Write $V=\sum_a x_+^aV_a(x_-,z)$. Then $V_a=0$ for $a<l$ and
+\[
+ \deg_{x_-}V_a\le a-l\qquad(a\ge l).
+\]
+Indeed the coefficient of $x_+^{l-1}$ in $(2\partial_{x_+}\partial_{x_-}+\Delta_z)^rV$ vanishes. The terms with $i<r$ mixed derivatives involve $\partial_{x_-}^iV_{l-1+i}$ and vanish by induction. This leaves $\partial_{x_-}^rV_{l-1+r}=0$. Each monomial of $V$ is thus $x_+^{i+l}x_-^i$ times a monomial in $x_+,z$ for some $i\ge0$. The total dimension is at most
+\[
+ \sum_{i\ge0}\sum_{p\ge p_0}C_{d-2}(k-p-l-2i)=\sum_{i\ge0}C_{d-1}(k-m-2i)\le M_k .
+\]
+
+Otherwise normalize $L$ to a coordinate $z$ in an orthonormal system on $\mathbb C^{d-1}$. On $q=1$ the sum in \eqref{topdivisor} is a polynomial $B(z)$ of degree $l$. We use the angular profiles. Let $P$ be the monic polynomial of degree $k$ with
+\[
+ (1-z^2)P''-dzP'+k(k+d-1)P=0 .
+\]
+Differentiation gives
+\begin{equation}\label{profilerec}
+ (1-z^2)P^{(a+2)}-(d+2a)zP^{(a+1)}+(k-a)(k+a+d-1)P^{(a)}=0 .
+\end{equation}
+This is the eigenfunction equation on $q=1$ for $H_aP^{(a)}(z)$, where $H_a$ is harmonic and homogeneous of degree $a$ in the $d$ coordinates other than $z$. By counting dimensions every harmonic of degree $k$ is there a unique sum of such terms with $0\le a\le k$. Every polynomial on $q=1$ is likewise a unique sum of transverse harmonics with coefficients polynomial in $z$. Decompose in the other variables and replace their squared radius by $1-z^2$. Uniqueness follows by restriction to the transverse spheres for $-1<z<1$ in these orthogonal coordinates. Applying this to the quotient by $B$ shows that $B$ divides $P^{(a)}$ whenever $H_a\ne0$.
+
+\emph{Spacing of the orders.} We claim that if $B$ divides $P^{(a)}$ and $P^{(a+r)}$ with $r>0$ then $r\ge l+1$. Write $b_j=P^{(j)}$. By \eqref{profilerec} a common zero of $b_a$ and $b_{a+1}$, or a zero of $b_a$ at $\pm1$, would be a zero of all later derivatives including the constant $b_k$. So $b_a,b_{a+1}$ are coprime. Put $R_1=1$, $R_2=(d+2a)z$ and
+\[
+ R_{i+1}=(d+2a+2i-2)zR_i-(k-a-i+1)(k+a+i+d-2)(1-z^2)R_{i-1}\qquad(i\ge2).
+\]
+Induction gives $(1-z^2)^{r-1}b_{a+r}\equiv R_rb_{a+1}$ modulo $b_a$. Thus $B$ divides $R_r$. Since $R_r(1)>0$ and $\deg R_r\le r-1$, we get $l\le r-1$.
+
+Also $a\le k-l$ since $P^{(a)}$ has degree $k-a$. In decreasing order the possible values of $a$ therefore satisfy $a_i\le k-l-(l+1)i$, $i\ge0$. The $H_a$ of weight $p\ge0$ have dimension $C_{d-2}(a-p)$ by \eqref{weightharmonic} with one variable fewer. The total dimension is at most
+\[
+ \sum_i\sum_{p\ge p_0}C_{d-2}(a_i-p)=\sum_iC_{d-1}(a_i-p_0)\le\sum_{i\ge0}C_{d-1}\big(k-m-(l+1)i\big)\le M_k .
+\]
+
+\emph{The case $p_0=0$.} All weights of $G$ are zero by their pairing, so $G=G_{\rm top}$ and $l=m$. Substituting $2st=-x\cdot x$ in $G$ gives the polynomial $c_0L^m$, which is real. Thus $L$ is real up to a scalar and is a unit coordinate $z$ after scaling. In real coordinates $G$ is a polynomial in $z$ and $q$. If $m=2$ it must vanish on the great sphere $z=0$, since otherwise that connected set lies in an invariant component. Then $G$ is a multiple of $z^2$, which divides no nonzero harmonic. So $m\ge3$. The preceding argument applies with $l=m$ to all weights at once and gives $a_i\le k-m-(m+1)i\le k-3-4i$. The harmonics of degree $a$ in $d$ variables have dimension $C_{d-1}(a)+C_{d-1}(a-1)$. For $a=a_i$ these two terms are at most the terms of $M_k$ with indices $2i$ and $2i+1$.
+
+For $p_0>0$ and $m\ge3$, both counts above are at most $\sum_{i\ge0} C_{d-1}(k-3-2i)=M_{k-1}$. For $p_0=0$ the same holds if $a_0\le k-4$. Indeed then $a_i\le k-4-4i$, so the two contributions at $a_i$ fit into terms $2i,2i+1$ of $M_{k-1}$. Thus exceeding $M_{k-1}$ requires $a_0=k-3$ and $m=3$. By \eqref{profilerec} the monic version of $P^{(k-3)}$ is $z(z^2-3/(2k+d-3))$, forcing the stated cubic.
+
+If $d\ge3$, then $C_{d-1}(n)$ is strictly increasing for $n\ge0$. For $m\ge3$ the first term in each of the three sums is less than the first term $C_{d-1}(k-2)$ of $M_k$, and the inequality is strict.
+
+Finally take $d=2$, $m\ge3$ and $k$ even. For $p_0>0$ the count is at most $\lfloor(k-1)/2\rfloor$. For $p_0=0$ the orders $a_i\le k-3-4i$ each contribute at most two dimensions, only one at zero. If $k=4b+2$ this gives at most $2b$. If $k=4b$ equality requires $b$ positive orders, hence $a_{b-1}=1$, $m=3$ and $a_i=k-3-4i$ throughout by the spacing bound.
+
+Write $T=2k-1$. The monic version of $P^{(k-3)}$ is $z(z^2-3/T)$ by \eqref{profilerec}, so this must be $B$ up to scale. If $b\ge2$ it must also divide the monic version of $P^{(k-7)}$, namely
+\[
+ z^7-\frac{21z^5}{T}+\frac{105z^3}{T(T-2)}-\frac{105z}{T(T-2)(T-4)} .
+\]
+Dividing by $z$ and setting $z^2=3/T$ gives $48(T-9)(T+3)/(T^3(T-2)(T-4))$, nonzero for $k\ge8$. Thus $k=4$, and both degree-one transverse harmonics give multiples of the stated cubic.
+\end{proof}
+The program \path{python/check_normal_filtration.jl} compares the bound with exact ranks for selected divisors, including repeated and null factors, and tests the spacing of the orders by polynomial division. The proof does not use it.
+
+\section{A cap and a half-band}\label{capband}
+For each degree a suitable member of one family attains the leading term of $M_{k-1}$ while differing from every hemisphere.
+
+\begin{proposition}\label{caphalfband}
+Let $d\ge2$, $k\ge3$ and $0<c<1$. In orthogonal unit coordinates $w,z$ put
+\[
+ \Omega_c=\{w>c\}\ \cup\ \{w>-c,\ z>0\},\qquad
+ W_{d,k}(c)=\sum_{\substack{1\le b<k\\P^{(b)}(c)=0}}\binom{d+b-3}{d-2},
+\]
+with $P$ the angular polynomial of degree $k$ from Proposition~\ref{divisorcount}. This set is connected, is disjoint from its negative and differs in positive measure from every hemisphere. In the degree $k$ block of Theorem~\ref{hemlower} it gives equality exactly at the positions $1\le j\le W_{d,k}(c)$. For $c^2=1/(2k+d-3)$ these include all $1\le j\le\binom{d+k-5}{d-2}$. The arithmetic argument below shows that the list stops here.
+
+Consequently, if $R_k$ is the last position of equality for sets differing in positive measure from every hemisphere, then
+\[
+ \binom{d+k-5}{d-2}\le R_k\le M_{k-1}=\sum_{0\le i\le(k-3)/2}\binom{d+k-5-2i}{d-2} .
+\]
+The lower bound is the first term on the right. For fixed $k$ we have $R_k=\binom{d+k-5}{d-2}(1+O(d^{-2}))$ as $d\to\infty$.
+\end{proposition}
+\begin{proof}
+The two sets defining $\Omega_c$ overlap and the negative is $\{w<-c\}\cup\{w<c,\ z<0\}$, so the first two properties are clear. Boundary patches in $z=0$ and $w=c$ separate the set from its negative, which excludes every hemisphere.
+
+Use the disjoint pieces $\{z>0,\ w>-c\}$ and $\{z<0,\ w>c\}$. On each separate variables in $w$ with transverse harmonics of degree $b\ge1$ odd in $z$. By normal data their multiplicity is $C_{d-1}(b-1)=\binom{d+b-3}{d-2}$. The radial problems are on $(-c,1)$ and $(c,1)$. By Sturm's theorem the number of radial Dirichlet levels on $(e,1)$ at or below $\Lambda=k(k+d-1)$ is the number of zeros in $[e,1)$ of the solution regular at $1$. Indeed an endpoint zero gives a Dirichlet eigenvalue and counts once in addition to the interior nodes. Between successive zeros the count is constant by continuity and strict domain monotonicity of the simple radial levels. Near the pole it starts at zero since the angular potential diverges for $b\ge1$. The regular solution is $(1-w^2)^{b/2}P^{(b)}(w)$ for $b\le k$. For $b>k$ there are no levels at or below $\Lambda$, even on the whole sphere.
+
+The polynomial $P^{(b)}$ has $k-b$ zeros, all in $(-1,1)$, simple by \eqref{profilerec} and placed symmetrically about zero. Those in $[c,1)$ correspond to those in $(-1,-c]$. Together with the zeros in $[-c,1)$ they number $k-b$, and one more exactly when $P^{(b)}(c)=0$. The same separation on the hemisphere $z>0$ counts its modes of degree less than $k$, with one radial mode for each degree from $b$ to $k-1$. Hence
+\[
+ \sum_{1\le b<k}C_{d-1}(b-1)(k-b)=N_{k-1},
+\]
+and the pieces have exactly $N_{k-1}+W_{d,k}(c)$ modes at or below $\Lambda$. Domain monotonicity and Theorem~\ref{hemlower} give equality through $j=W_{d,k}(c)$.
+
+Conversely, equality at $j$ gives at least $j$ independent harmonics of degree $k$ vanishing on the boundary patches, by the proof of Theorem~\ref{hemlower}. By analyticity they vanish on $z=0$ and on $w=c$. So they are odd in $z$ and contain only orders with $P^{(b)}(c)=0$, by orthogonality of the transverse harmonics. Their number is at most $W_{d,k}(c)$.
+
+By \eqref{profilerec} the polynomial $P^{(k-2)}$ is proportional to $w^2-1/(2k+d-3)$, so $b=k-2$ gives the stated positions. The upper bound is Theorem~\ref{hemlower}. For $k=3,4$ there is just one term. For $k\ge5$ the second term divided by the first is $(k-3)(k-4)/((d+k-5)(d+k-6))$, which gives the last assertion.
+\end{proof}
+
+\begin{proposition}\label{lunecross}
+Let $d\ge3$, $k\ge3$, $n=k-3$. Write $K=C_{d-1}(n)$ for the cap
+count above and $L=L_{d,k}(2)$ for the lune count of
+Theorem~\ref{hemlower}. Then
+\[
+ \tfrac12 M_{k-1}\le L\le R_k\le M_{k-1}.
+\]
+For $d\ge4$ the piecewise linear interpolation of $L/K-1$ in $k\ge4$
+changes sign exactly once, from negative to positive, at
+\[
+ \kappa_d=\frac{1+\sqrt5}{2}\,d+1+\frac{2}{\sqrt5}+O(d^{-1}).
+\]
+Thus the first integer degree with $L>K$ is $\lfloor\kappa_d\rfloor+1$.
+\end{proposition}
+\begin{proof}
+The generating functions in $n$ of $K,L,M_{k-1}$ are respectively
+\[
+ A=(1-t)^{1-d},\qquad B=(1-t^2)^{-2}(1-t)^{2-d},\qquad (1+t)B .
+\]
+The coefficients of $B$ are nondecreasing, which proves the bounds.
+At $d=3$ the difference $\binom{\lfloor n/2\rfloor+2}2-(n+1)$ is
+negative at $n=1,3$, zero at $n=2$, positive at four, zero at five and
+positive thereafter. Increasing $d$ by one takes partial sums. The first such
+sum is still negative at five and then increases strictly to infinity.
+Every further summation preserves a unique crossing.
+
+Put $f(t)=B/A=1/((1-t)(1+t)^2)$ and $x=n/(n+d-2)$. Uniformly
+for $x$ in compact subintervals of $(0,1)$,
+\[
+ \frac LK=f(x)-\frac{x^2(1-x)}{2n}f''(x)+O(n^{-2}).
+\]
+Indeed the coefficient of $t^j$ in $f$ is multiplied by
+\[
+ \frac{C_{d-1}(n-j)}{C_{d-1}(n)}
+ =\prod_{i=0}^{j-1}\frac{n-i}{n+d-2-i}
+ =x^j\left(1-\frac{(1-x)j(j-1)}{2n}+O(j^4/n^2)\right)
+\]
+for $j\le n^{1/4}$, by expanding the logarithms. The remaining
+terms are negligible since the ratio is at most $x^j$ and the
+coefficients of $f$ are $O(j+1)$.
+
+Write $\varphi=(1+\sqrt5)/2$ and $u=1/\varphi$. Then $f(u)=1$,
+$f'(u)>0$. For $n=\varphi(d-2)+b$ with bounded $b$ we obtain
+\[
+ \frac LK-1=\frac{u(1-u)f'(u)}{n}
+ \left(b-\frac{u f''(u)}{2f'(u)}\right)+O(n^{-2}),
+ \qquad \frac{u f''(u)}{2f'(u)}=-1+\frac7{\sqrt5}.
+\]
+This locates the crossing between integers at bounded distance
+from $\varphi(d-2)$. To interpolate, use the ratio $L/K-1$
+at the two neighboring integers. Its linear interpolation has
+zero at $b=-1+7/\sqrt5+O(1/d)$.
+\end{proof}
+
+\section{The first rigid position in degree five}\label{degfive}
+For $d\ge3$ let $D=\binom d2$. We improve the sufficient condition $j>M_4=D+1$ in Theorem~\ref{hemlower} to $j>D$ for $k=5$. This is sharp for agreement up to measure zero by Proposition~\ref{caphalfband}, which gives equality through $j=D$ at $c^2=1/(d+7)$.
+
+\emph{Reduction for the converse.} The argument of Theorem~\ref{hemlower} already handles divisors of degree at most two and all divisors depending on a single coordinate on the sphere. For degree $m\ge4$ and positive highest weight, the two sums in Proposition~\ref{divisorcount} give at most $C_{d-1}(1)=d-1$. It remains to prove that a real cubic $G$ with more than $D$ independent harmonic quintic multiples depends on a single coordinate on the sphere.
+
+\emph{Expansion at a maximum.} Normalize the maximum of $G$ on the sphere to one and use that pole as the $z$ axis. In the remaining variables $y\in\R^d$ write
+\[
+ G=z^3+zA(y)+C(y),\quad A=\sum_i a_i y_i^2,\qquad
+ \Delta G/4=\lambda z+L(y),\quad F=3+\lambda,\quad t_i=2a_i+\lambda .
+\]
+There is no $z^2$ term by stationarity. Here $C$ is cubic, $L=\Delta C/4$ and $\sum t_i=(d+4)\lambda-6$. We have $-3\le a_i\le3/2$, by averaging at $z=1/2$, $y=\pm\sqrt3\,e_i/2$ and by the second derivative at the pole. In particular $t_i\le F$. On the subspace $t_i=F$ the cubic $C$ vanishes, since the second variation there is zero at a maximum.
+
+Write a quadratic quotient as $Q=X^t S X=\alpha z^2+2z b\cdot y+y^t B y$, with $X=(z,y)$ and $S$ symmetric. Put $\tau=\operatorname{tr}(S)/2$. Harmonicity says
+\[
+ (SX)\cdot(\nabla G+X\Delta G/4)+\tau G=0.
+\]
+The first two coefficients in descending powers of $z$ give
+\[
+ \tau=-F\alpha,\qquad (F+t_i)b_i=-\alpha L_i,\qquad L(y)=\sum_i L_i y_i .
+\]
+The last two give, with $V=\nabla C+Ly$,
+\begin{align*}
+ \sum_{i,j}B_{ij}t_j y_i y_j
+   &=(F-1)\alpha A-b\cdot\nabla C-2(b\cdot y)L,\\
+ (By)\cdot V&=F\alpha C-(b\cdot y)A .
+\end{align*}
+
+\emph{Counting the free entries.} Let $h$ count the zero $t_i$, $r$ count those equal to $-F$, and $P$ count the unordered opposite pairs of nonzero $t_i$. At fixed $\alpha,b$ only the symmetric zero block and these $P$ entries of $B$ remain free, with its trace prescribed. Thus
+\[
+ \dim\{Q\}\le 1+r+P+\max\{0,h(h+1)/2-1\}.
+\]
+For $F<0$ this is one. If $F=0$, then $r=h$, $P=0$ and $-3d-18=\sum t_i\ge-9(d-h)$, so the bound is at most $D$.
+
+Suppose $F>0$. Adding $F$ to the list of nonzero entries gives $r+P$ opposite pairs, at most $\lfloor(d-h+1)^2/4\rfloor$ by separating signs. For $1\le h\le d-2$ the resulting bound is at most $D$ by convexity in $h$ and evaluation at the endpoints, using the integer part when $d=3$. For $h=0$ it is at most $D$ if $d\ge5$.
+
+\emph{The case $h=d-1$.} To exceed $D$ requires $r=1$ and equality in the free entry count. In particular all trace-free matrices on the zero block occur with $\alpha=b=0$. Thus $V$ vanishes in those components, since trace-free symmetric matrices in at least two variables send a fixed nonzero vector onto the entire space. The equations $\partial_i C=-y_i L$ on these indices give $L_i=0$ there by equality of mixed derivatives. On the remaining index $L_i=0$ since $\alpha$ is free and $t_i=-F$. We may now take $\alpha=1$, $b=0$. This is impossible on the zero block in the first equation for $B$, since $a_i=-\lambda/2$ there and $\lambda=3/(d+5)$ by summation.
+
+\emph{The case $h=d$.} If $C=0$ we have the claimed dependence on one coordinate. Otherwise $V\ne0$, since $\nabla C=-yL$ would force $L=0$ by mixed derivatives. We claim that on trace-free symmetric matrices the map $B\mapsto(By)\cdot V$ has rank at least $d$. This gives the required bound since $r=0$ and $1+d(d+1)/2-1-d=D$.
+
+If $V(y)$ is always parallel to $y$, the map is injective. Otherwise choose a generic unit vector $e$ such that $f=e\cdot V$ is nonzero as a polynomial on $e^\perp$. Such directions are dense by polynomial dependence after projection onto $e^\perp$. In coordinates $x$ on this hyperplane, the restricted image contains all $x_i f$ from the mixed entries of $B$. If the rank were at most $d-1$, all $x_i V_i$ and $x_iV_j+x_jV_i$ for tangential components would therefore be divisible by $f$, since the normal diagonal entry can absorb the trace. It follows that $f$ divides every $V_i$ on the hyperplane. Indeed for each irreducible factor of $f$ choose $x_j$ coprime to it and use the diagonal and then the mixed entries, keeping its full multiplicity. Thus $V$ takes values in a fixed line on that hyperplane by homogeneity. By density this collinearity holds on every hyperplane, hence for every pair of points since $d\ge3$. But if $V$ lies in one fixed line the rank is $d$, by the same surjectivity of trace-free matrices used above.
+
+\emph{The case $h=0$, $d=3,4$.} To have $r+P\ge D$ the list must consist entirely of $r$ copies of $-F$ and $s$ copies of $F$, with
+\[
+ (r,s)=(1,2),(2,1),(3,0),(2,2)\ \text{or}\ (3,1).
+\]
+Indeed with $s$ copies of $F$, the count is at most $r(1+s)+\lfloor(d-r-s)^2/4\rfloor$. Write $y=(x,u)$ in these two blocks. Except for $(2,1)$ every free entry must be attained. In that exception we may lose just one dimension. Thus either the projection onto $\alpha,b_x$ is onto or the kernel of this projection contains all cross blocks $B_{xu}$ with $s>0$.
+
+In the first case $\alpha$ is free, so $L_x=0$ (the coefficients of $L$ on the first block). Taking $\alpha=0$ and arbitrary $b_x$ in the first equation for $B$ shows that the part of $C$ quadratic in $x$ and linear in $u$ is $-|x|^2 L(u)$, by the mixed terms. Since $C(0,u)=0$, taking $\Delta C=4L$ at $x=0$ gives $-2rL(u)=4L(u)$. Thus $L=0$. Take $\alpha=1$, $b=0$. Then $B_{ii}=(F-1)a_i/t_i>0$, contradicting $\operatorname{tr}B=-2F-1$. Here $\lambda=(6+3(s-r))/(d+4-s+r)$ from the sum of the $t_i$ gives $F>1$ and $a_i/t_i>0$ in all five cases.
+
+In the remaining case $(r,s)=(2,1)$ all cross blocks occur with $\alpha=b=0$. Hence $u V_i+x_i V_u=0$ for both $x$ indices. Thus $\nabla_x C=xJ$ and $\partial_u C=-u(J+2L)$ for a linear form $J$. Mixed derivatives show that $J$ depends only on $x$ and $J+2L$ only on $u$. Now $4L=\Delta C=3J-2(J+2L)$ forces both forms to vanish by separation. So $C=L=0$, and the last equation for $B$ forces $b=0$, leaving at most three dimensions. This completes the converse.
+
+The same sharp threshold holds for convergence in measure after rotations under convergence of the specified eigenvalue. In the limiting partition argument below the only additional possibility is a union of latitude bands. Merging adjacent bands as above leaves disjoint smooth components with separated closures, so the same argument with the first $m$ modes applies.
+
+\section{Degree six in dimensions at least four}\label{degsix}
+We claim that
+\[
+                 R_6=K=\binom{d+1}{3}\qquad(d\ge4).
+\]
+Proposition~\ref{caphalfband} supplies the lower bound. We use a finite integer count for $4\le d\le14$. As in degree five, divisors depending on one coordinate on the sphere give no exception to agreement in measure. For degrees $m\ge4$ the positive weight bounds of Proposition~\ref{divisorcount} give at most $C_{d-1}(2)+1\le K$. Suppose a set differing in positive measure from every hemisphere gives equality beyond $K$. Its greatest common divisor must be a cubic $G$.
+
+\emph{Two successive kernels.} Use the notation $G=z^3+zA(y)+C(y)$ at a maximum as above, and write a cubic quotient as
+\[
+ Q=\alpha z^3+z^2 B(y)+zD(y)+E(y).
+\]
+The projection onto $\alpha,B$ costs at most $d+1$ dimensions. In its kernel, comparing coefficients of $z^4,z^2$ in $\Delta(GQ)$ gives
+\[
+             \Delta D=0,\qquad 12D+\Delta(AD)=0.
+\]
+In the further kernel $D=0$, the coefficients of $z^3,z,1$ give
+\[
+      \Delta E=0,\qquad 6E+\Delta(AE)=0,\qquad \Delta(CE)=0 .
+\]
+Only the dimensions of the successive images need to be added.
+
+Put $b_i=3/2-a_i\in[0,9/2]$ for the $d$ variables $y_i$ and append $b_z=0$. Every monomial of $zD$ in the first image or $E$ in the last kernel has the same sum of three entries, counting repetitions,
+\[
+                 T=(24+3d-2\textstyle\sum_i b_i)/4 .
+\]
+Indeed $\Delta(AE)=2(\sum_i a_i)E+4\sum_i a_i y_i\partial_i E$ and likewise for $D$. Both forms are harmonic separately in each group of equal entries. Taking a trace within a group subtracts twice its entry from the sum, so distinct groups cannot cancel. The same argument separates the different multidegrees within each group trace.
+
+\emph{Counting triples.} We first show that to exceed $K$ either $T=3b$ for a positive entry $b$ repeated at least $d-1$ times, or one of the small cases below occurs. If the largest multiplicity $m$ in the augmented list is at most $d-5$, the number of unordered triples, with repetitions, is at most
+\[
+ \frac m6((d+1)^2+3(d+1)+2)\le K-d-1.
+\]
+Indeed the numbers of ordered triples of sum $T$ fixed by the identity, a transposition and a three-cycle are at most $m(d+1)^2,m(d+1),m$, respectively. Average over permutations of the three slots.
+
+For $d\ge15$ we are left with $m=d+1-r$, $0\le r\le5$. Denote the repeated entry by $b$. If $T\ne3b$ the count is at most $C_{d+1}(3)-C_m(3)$. If $T=3b$ no triple has exactly two entries from this group, so the count is at most $C_m(3)+m C_r(2)+C_r(3)$. The first bound for $0\le r\le5$ and the second for $3\le r\le5$ are at most $K-d-1$, by substitution and expansion in $d-15$ with nonnegative coefficients in the differences. When $r\le2$ and $T=3b$, $b=0$ is impossible by the bound on the entries.
+
+For $4\le d\le14$ use the following finite count. The code is in \path{python/check_normal_filtration.jl}. List the group sizes $p_0,\ldots,p_s$ in $y$ by increasing entry, beginning with the group of value zero. Only this group may be empty. Enumerate all such compositions of $d$ with $\max(p_0+1,p_1,\ldots,p_s)>d-5$. Make the list of triples of group indices $i\le j\le l$. Omit constant triples of multiplicity $p_i\ge d-1$ since these are being treated separately, and omit $(0,0,0)$ if $9(d-p_0)<24+3d$. The weight of a triple with group counts $n_i$ is
+\[
+ \prod_i\dim\mathcal H_{n_i}(\R^{p_i})
+ +\mathbf1_{n_0>0}\prod_i\dim\mathcal H_{n_i-\mathbf1_{i=0}}(\R^{p_i}),
+\]
+using dimension one for constants and zero for impossible degrees. These terms count $E$ and $zD$. Any two distinct triples of the same sum are incomparable in componentwise order. Maximize the weight of an incomparable subset by choosing the first triple and taking the larger of two alternatives. Either omit it, or add its weight and recurse on the triples incomparable with it. The empty list has value zero. The maxima over the compositions are
+\[
+\begin{array}{c|rrrrrrrrrr}
+d&5&6&7&8&9&10&11&12&13&14\\ \hline
+ &18&28&42&62&91&128&174&230&297&376 .
+\end{array}
+\]
+Among these dimensions only at $d=5$ is the result greater than $K-d-1$. The only possibilities there are $(p_0,p_1)=(1,4),(2,3),(3,2)$ with respective triples $(0,1,1),(0,1,1),(0,0,1)$, of weights $18,15,16$. In each of these lists every two triples are comparable.
+
+\emph{The three cases in dimension five.} Write $y=(x,v)$ with $x$ in the zero group. We have $C(x,0)=0$ by maximality. If $C=0$, odd reflection makes $GQ$ odd in $z$, so $\alpha=D=0$. This leaves at most $5+10$ dimensions. Otherwise use the additional equation
+\[
+                  2\nabla C\cdot\nabla E+(\Delta C)E=0 .
+\]
+In the first two cases the possible $E$ before this equation are spanned by $x_i H(v)$ for trace-free quadratics $H$. It suffices to lose four dimensions in the first case and one in the second. A nonzero part of $C$ linear in $x$ costs at least $\dim\mathcal H_2(\R^{p_1})$ by setting $x=0$ and choosing $i$ with nonzero coefficient. If this part vanishes, a nonzero term quadratic in $x$ costs at least $p_1$ by taking the terms cubic in $x$ in the equation. Indeed at a fixed $x$ where its $v$ gradient is nonzero choose $x_i\ne0$ and vary $H$. Otherwise $C=C(v)$ and the rank on each such copy of $H$ is at least $p_1$ by the trace-free matrix argument in the case $h=d$ above, applied in $p_1\ge3$ variables.
+
+In the third case use $E=H(x)v_i$ and lose at least two dimensions. A nonzero part of $C$ linear in $v$ costs five by evaluation at $v=0$. Failing this, a nonzero part quadratic in $v$ costs at least three by the terms linear in $x$, fixing $v$ as above. Finally for $C=C(v)$ choose $i$ with $2\partial_i C+v_i\Delta C\ne0$, giving rank five. Such an index exists since otherwise mixed derivatives force the linear form $\Delta C$ to vanish and then $C=0$.
+
+\emph{Dimension four.} We need the equations on the first projection as well. Set $S=\sum a_i$, $p=30+2S$. From the coefficients of $z^4,z^2$ without any restriction on $Q$,
+\begin{equation}\label{projectD}
+ \Delta D=-p\alpha,\qquad
+ \sum_{i\le j}(12+2S+4a_i+4a_j)D_{ij}y_i y_j=(p-12)\alpha A-\Delta(CB),
+\end{equation}
+where $D=\sum_{i\le j}D_{ij}y_i y_j$. If $(\alpha,B)=(1,0)$ is impossible we lose one of the five projection dimensions. For $p\ne0$ a necessary condition for this lift is
+\[
+             J=1+\frac{p-12}p\sum_i\frac{2a_i}{12+2S+8a_i}=0
+\]
+when the denominators are nonzero. A zero denominator with $a_i\ne0$ also excludes the lift when $p\ne12$.
+
+Here are all incomparable subsets of weight greater than five in the dimension four count, still setting aside constant triples from groups of size at least three. Concatenated digits specify a triple. In the two rows containing two triples, their equal sums force the second positive entry to be twice the first. In every row $b$ denotes the first positive entry, determined by $T$. A dash in the last column denotes a zero denominator with nonzero numerator.
+\[
+\begin{array}{c|c|c|c|c}
+ (p_i)&\text{triples}&\text{weight}& b &J\\ \hline
+ (1,2,1)&012,111&6&9/5&272/207\\
+ (0,2,2)&012,111&6&3/2&3/2\\
+ (0,2,2)&022,112&6&9/7&-\\
+ (2,2)&011&6&3&-\\
+ (3,1)&001&8&6&29/20\\
+ (2,2)&001&8&9/2&3/2\\
+ (1,3)&011&10&18/7&-\\
+ (0,4)&011&9&9/4&-
+\end{array}
+\]
+Throughout $p>12$. This settles the first four rows. The fifth violates $b\le9/2$. If $C=0$ we again have $\alpha=D=0$ and at most five dimensions in $E$ in the last three rows. Assume $C\ne0$.
+
+In row six we need two further losses. Here $E$ is spanned by $H(x)v_i$ with both groups of size two. The third dimension five argument above gives two losses, since trace-free quadratics in two variables have dimension two and their gradients at a nonzero point fill the plane.
+
+In row seven $x$ is scalar and $E=xH(v)$ with $v\in\R^3$. We need four further losses. The term of $C$ linear in $x$, if present, costs five as before. Otherwise write $C=x^2 L(v)+C_3(v)$ and $\ell=\Delta C$. The equation $\Delta(CE)=0$ costs at least three by the dimension five argument. If for some linear $B(v)$ the part of $\Delta(CB)$ quadratic in $v$ is not a multiple of $|v|^2$, \eqref{projectD} costs another dimension in the projection, since the entire $v$ block on the left vanishes. Otherwise every partial derivative of $C_3+|v|^2\ell/4$ is a constant times $|v|^2$. Mixed derivatives force all those constants to vanish. Thus $C_3=-|v|^2\ell/4$, $\ell=4L/7$, and the coefficient of $x$ in $\Delta(CE)$ is $6\ell H-\frac12|v|^2\nabla\ell\cdot\nabla H$. Thus $|v|^2$ divides $\ell H$. It is irreducible and $\ell\ne0$, so the trace-free quadratic $H$ must vanish.
+
+In the last row $A=-3|y|^2/4$. Let $r$ be the rank of $B\mapsto\Delta(CB)$ modulo $|y|^2$ on linear forms. By \eqref{projectD} this costs $r$ more projection dimensions. It also costs $r$ in $D$. Indeed in the kernel $\alpha=B=0$ the coefficient of $z$ gives $9E=\Delta(CD)$ and $\Delta E=0$, so $\Delta^2(CD)=0$. On trace-free quadratics this last map is four times the transpose of the first one. Indeed in the polynomial inner product making differentiation adjoint to multiplication by the corresponding variable, expansion by the product rule gives $\langle\Delta^2(CD),B\rangle=4\langle D,\Delta(CB)\rangle$. For $r\ge2$ the count is therefore at most $4+9-2r\le10$.
+
+If $r\le1$ choose coordinates $y=(x,v)$, $v$ scalar, with all three $x$ coordinates in the kernel of the first map. Writing $\ell=\Delta C$, the $x$ derivatives of $C+|y|^2\ell/4$ are constant multiples of $|y|^2$, hence zero as before. Applying the Laplacian gives
+\[
+           C=c(v^3-3v|y|^2/8),\qquad c\ne0 .
+\]
+No nonzero trace-free quadratic $D$ in $x$ alone can lift with $\alpha=B=0$. Indeed $9E=\Delta(CD)=-3cvD/2$, whereas the constant coefficient requires $\Delta(CE)=-2AD$. This is impossible since $\Delta(CvD)=c(3v^2-3|y|^2/4)D$. Thus the five-dimensional space of such $D$ meets the image only at zero, which suffices.
+
+\emph{A large group.} We have reduced to $T=3b$ with at least $d-1$ entries equal to $b>0$ in $y$. If all $d$ agree then $D=0$. For $C\ne0$ apply Proposition~\ref{divisorcount} to $CE$ in $d$ variables. Unless $C$ depends on a single coordinate on the unit sphere, the dimension of the last kernel is at most $C_{d-2}(3)+d-2$, which even with $d+1$ added is at most $K$ for $d\ge5$. For $d=4$ all $a_i=-3/10$ and $J=56/69$, so the projection costs at most four and the same conclusion holds.
+
+If just $d-1$ agree, write $y=(x,v)$ where $v$ is the remaining coordinate. Then $E$ depends only on $x$ and $D$ has at most $d-1$ dimensions, from mixed terms involving $v$ since a lone square is excluded by trace. We have
+\[
+        \left(\nabla_x C+\tfrac16(\Delta C)x\right)\cdot\nabla_x E=0 .
+\]
+If the vector field is nonzero, fix $v$ making it nonzero. If always radial it forces $E=0$ by homogeneity. Otherwise take a linear hyperplane through a point of transversality and the origin, with the field transverse there. Restriction to that hyperplane is injective by local uniqueness along integral curves, giving at most $C_{d-2}(3)$ dimensions. Adding $2d$ still gives at most $K$ for $d\ge5$. For $d=4$ the restriction bound improves to two. Indeed on the unit two-sphere in the $x$ variables the equation prescribes the derivative along a nonzero tangential field as a smooth multiple of $E$ locally. The restriction of $E$ also satisfies the spherical eigenfunction equation. Its value and its first derivative transverse to the field at one point determine it. Otherwise the first nonzero Taylor term would be harmonic for the frozen metric, of degree at least two and constant along the field direction, which is impossible in two variables. Adding $2d$ therefore suffices here too. Thus the field vanishes identically and $C$ depends on $x$ only through $|x|^2$ by rotation invariance.
+
+In either remaining case $G=F+qL$ for a binary cubic $F$ and linear form $L$ in two coordinates, with $q=|X|^2$. In the all-equal case choose the second coordinate along the axis of $C$ if $C\ne0$. We may assume that some quotient $Q=E$ harmonic and homogeneous of degree three in the other $d-1$ coordinates occurs. Indeed for the all-equal case with $C$ depending on one coordinate on the sphere, Proposition~\ref{divisorcount} forces the exceptional cubic there if its bound is exceeded. Then all transverse harmonics of degree three give harmonic products with $C$ by \eqref{profilerec}, and $6E+\Delta(AE)=0$ holds automatically. In all cases this gives
+\[
+                 \Delta F=-2(d+9)L .
+\]
+
+\emph{The binary cubic.} Set $U=d+9$. Decompose the quotient into transverse harmonics of degree $3-n$, $0\le n\le3$. For a fixed transverse basis element the remaining factor has the form $R+qS$, with binary forms of degrees $n,n-2$ (negative degrees mean zero), by replacing the transverse squared radius by $q$ minus the binary squared radius. In the product the successive coefficients of $1,q,q^2$, after suppressing the transverse harmonic, are
+\[
+             FR,\quad FS+LR,\quad LS .
+\]
+Harmonicity forces the latter two to be $-\Delta(FR)/(2U)$ and $\Delta^2(FR)/(8U(U-2))$ by comparing powers of $q$. In particular $R$ determines the quotient and
+\[
+             2\nabla F\cdot\nabla R+F\Delta R=-2U FS .
+\]
+For $n=0$ there are $K-(d-1)$ dimensions. For $n=1$ a nonzero $R$ would make $F$ a cube of a linear form and $G$ dependent on a single coordinate on the sphere.
+
+First dispose of $L=0$. The nonzero binary harmonic cubic has three equally spaced mirrors. Of the six sectors they bound the partition selects one from each opposite pair. Three consecutive sectors give a hemisphere. Otherwise the sectors alternate and the domain lies in three disjoint lunes of width $\pi/3$. Their count through degree six is $3(C_d(3)+1)<N_5+K$, since the frequencies are $3,6$ and the remaining degrees run from zero through $3,0$ respectively. Completeness follows by odd reflection across the mirrors.
+
+For $L\ne0$ consider $n=2$. Every complex linear factor $\ell$ of $F$ divides $\nabla\ell\cdot\nabla R$, by cancelling one less than its full multiplicity. Thus its normal is an eigenvector of the real symmetric matrix of $R$. Unless $R$ is scalar, $F$ is a monomial in perpendicular real coordinates. Excluding a pure cube leaves $F=X_1^2 X_2$ up to scale. Then $G=X_2(X_1^2-q/U)$, whose sextic multiples have dimension exactly $K$ by the angular count of Proposition~\ref{caphalfband}. Indeed at $w^2=1/U$ only $P^{(4)}$ vanishes among the positive orders. For orders two and one the monic profiles, after removal of the factor $w$ for order one and multiplication by $U^2$, give $-5+3U/(U-2)$ and $-9+15U/(U-2)$ respectively. Orders three and five are immediate.
+
+Finally for $R=X_1^2+X_2^2$ the first comparison gives $S=-8/U$, whereas $\Delta^2(FR)=24\Delta F$ gives $S=-6/(U-2)$ since $L\ne0$. This is impossible. Thus no dimension is gained at $n=2$ in the remaining case. At $n=3$ there are at most three dimensions. Indeed each complex linear factor $\ell$ of $F$ must divide $\nabla\ell\cdot\nabla R$ as before. This fails for the cube of a real linear form neither proportional nor orthogonal to $\ell$. Thus $K-(d-1)+3\le K$. This finishes the proof.
+
+\section{Degree six on the three-sphere}\label{degsixthree}
+We obtain $R_6=4$. The cap gives four, and the preceding reduction still leaves only a cubic $G$. Suppose there are at least five independent multiples. We use the same two kernels, calling a quotient with $\alpha=B=D=0$ a pure cubic. In addition to \eqref{projectD}, write $T$ for the diagonal operator on cubics with entry $6+2S+4(a_i+a_j+a_l)$ on $y_i y_j y_l$. The other three coefficients give
+\begin{align*}
+ \Delta E&=-\alpha\Delta C-(20+2S)B-4\sum a_i y_i\partial_i B,\\
+ TE&=A\big((14+2S)B+4\sum a_i y_i\partial_i B\big)
+       +\alpha(A\Delta C-6C)-\Delta(CD),\\
+ \Delta(CE)&=-2(AD+CB).
+\end{align*}
+The first projection onto $(\alpha,B)$ costs at most four. Use $L_i=12+2S+8a_i$. We have $p>12$ unless all entries are $-3$, when both kernels are zero.
+
+\emph{Three perpendicular factors.} We can exclude any quotient which is a product of three perpendicular coordinates. Call them $x,y,v$ and the remaining coordinate $w$. Odd reflection makes $G$ even in each of the three, so $G=w(gw^2+A)$ with $A$ diagonal in these coordinates. Applying the Laplacian to $Gxyv$ gives $S=-g$. Now all quotients are even in $w$ by reflection, hence have the form $w^2B+E$.
+
+If $g=0$, $\Delta(AB)=0$ forces $B$ into the null space of $A$, of dimension at most one. For $B=0$ we count quintic harmonics divisible by $A$ in three variables. For three distinct entries the positive weight proof in Proposition~\ref{divisorcount} gives at most two, since the divisor is nonzonal and $k-m=3$. For a double entry the zero latitude is $v^2=1/3$ on the unit sphere, and only order two vanishes there by \eqref{profilerec}. This again gives two.
+
+Otherwise scale to $g=1$. The pure cubics are separately harmonic as before, so distinct entries allow just $xyv$. For a double entry $a,a$ and singleton $b=-1-2a\ne a$ only $v$ times a binary harmonic quadratic is possible. We need every $B$. For $B=v$ the $x^2v$ coefficient of $TE$ requires $(12+4b)a=0$, hence $a=0$ or $1$. For $B=x$ the entries of $T$ on $x^3,xy^2,xv^2$ are $4(1+3a),4(1+3a),-4(1+3a)$. Inserting the resulting coefficients into the trace equation gives $24(a^2+4a+1)/(3a+1)=0$, impossible. Equal entries give a divisor depending on one coordinate on the sphere.
+
+\emph{Two transverse harmonics.} We also dispose of the case where all harmonic cubics in a coordinate plane occur as pure cubics. Write $x=(x_1,x_2)$ in that plane, $r=|x|^2$ and $v$ for the third variable. Their gradients span the plane off zero. Thus $\nabla_x C+x\Delta C/6=0$ and $C$ depends on $x$ only through $r$. The entries of $A$ on the plane agree by $TE=0$. The preceding binary argument with $U=12$ now applies, including the sector count $33<35+4$. At $n=3$ we need the improved bound of two. Indeed two distinct complex factors $l,m$ of $F$ give independent conditions on $R$. On $l^2h$ the first directional derivative vanishes on $l=0$, while the derivative along the normal to $m$ is nonzero somewhere on $m=0$ for a suitable linear $h$. This follows by varying $h$ at a nonzero point of that line, where $l\ne0$ (for a null normal use Euler's identity). A pure cube was already excluded.
+
+\emph{Other pure cubics.} By separate harmonicity the three distinct entries and the type $vH_2(x)$ for a double entry have been treated by perpendicular factors. Here and below $H_j$ denotes a binary harmonic of degree $j$. Suppose just one independent $H_3(x)$ occurs for entries $a,a,b$ with $b\ne a$. Then $b=-3-8a$. Reflection in its three zero lines makes $C$ invariant under the three reflections. Thus
+\[
+ C=P(x)+hrv+uv^3,\qquad \Delta P=0,\qquad 16h+6u=0,
+\]
+by $\Delta(CH_3)=0$. Here $P\ne0$ since otherwise both cubics occur. In the kernel of the first projection only a mixed $D=x_1v$ after rotation could occur, since $6a+b=-6$ would give $a=3/2$, $b=-15$. A mixed term needs $4a+3b=-6$, giving $a=-3/20$, $b=-9/5$. The $v$-free part of $\Delta(CD)$ is $2hrx_1$, which must vanish since $T$ is zero there. Thus $C=P$, and $E$ has degree at most one in $v$, contradicting the $v^3$ coefficient of $-2AD$.
+
+Hence $(1,0)$ must lift. Both diagonal denominators are nonzero by \eqref{projectD} (a zero one here has nonzero numerator). Then $D=\lambda r+\mu v^2$ with $\lambda=(p-12)a/L_1$, $\mu=(p-12)b/L_3$. The $v$-free equation for $TE$ requires $(6+16\lambda+2\mu)P=0$. Clearing denominators in $J=0$ and this condition gives respectively
+\[
+ 16a^3-224a^2+192a+63=0,\qquad 576a^3-320a^2-258a-45=0 .
+\]
+The polynomials are coprime by division.
+
+If all three entries agree, a pure cubic requires $a_i=-1/3$. Then $D=0$ in the first kernel and $J\ne0$, so we need two independent harmonic $E$ with $CE$ harmonic. We may take $C\ne0$. At a maximum of $C$ on the two-sphere write, after scaling,
+\[
+ C=v^3+v(sx_1^2+tx_2^2)+P(x),\qquad -3\le s,t\le3/2 .
+\]
+For the least $x$ degree $j$ in $E$ the coefficient of $v^{3-j}$ is harmonic in $x$. Every monomial $x_1^i x_2^{j-i}$ in it satisfies
+\[
+ 6(3-j)+6+2(s+t)+4(is+(j-i)t)=0
+\]
+by $2\nabla C\cdot\nabla E+E\Delta C=0$. For $s\ne t$ only $j=1$ and $j=2$ are possible, each costing at most one. The second requires $s+t=-2$, making the first require an entry $-7/2$. Hence $s=t$, and two independent leading terms occur for the same $j=1,2,3$ with $s=-9/4,-1,-3/8$ respectively. The last case gives both transverse cubics.
+
+For $j=2$ write $E=vH_2+H_3$. Taking the binary Laplacian of the coefficient of $v$ in $\Delta(CE)$ gives $\Delta_x^2(PH_2)=0$ for every $H_2$. By the transpose identity above, $\Delta_x(PB)$ is scalar times $r$ for every linear $B$. Both derivatives of $P+r\Delta_x P/4$ are then multiples of $r$, hence zero by mixed derivatives. Taking a trace gives $P=0$. The coefficient of $v$ forces $H_3=0$, leaving the impossible constant equation $2srH_2=0$.
+
+For $j=1$ write $E=v^2B+vH_2+H_3-rB/4$. The trace of the $v^2$ equation gives $\Delta_x^2(PB)=0$ for every $B$, so $\Delta_x P=0$. Rotate to $P=t_0 H$, $H=x_1^3-3x_1x_2^2$, and take $B=x_1$, averaging over reflection in $x_2$. Write $H_2=u(x_1^2-x_2^2)$, $H_3=wH$. The coefficients of $v^2,v$ give $5u=2t_0$, $w=0$ and $8t_0u=1$. But the coefficient of $x_1^2x_2^2$ in the constant equation is then $9t_0$, impossible.
+
+\emph{Three different entries and no pure cubic.} The first kernel must now contain a nonzero $D$. With distinct entries $a,b,c$ only one pair can have the required sum. Write $D=xy$ with variables $x,y,v$ in order. Then $b=-2-c/3-a$, and we need the full first projection. Here $L_1=-L_2=4(a-b)$ and $L_3=8+28c/3$ cannot vanish by \eqref{projectD}. Cancelling $6a+c+6=3(a-b)\ne0$ in the cleared equation $J=0$ gives
+\[
+ 8c^2+132c+99=0,\qquad -4/5<c<-3/4
+\]
+by the bounds at a maximum. In particular neither $a$ nor $b$ can be $3/2$, since the other would be below $-3$.
+
+The $xy$ coefficient of $\Delta(CB)$ vanishes for all $B$. This removes $xyv$ from $C$. For the part $x(Px^2+Qy^2+Rv^2)$ of $C$, take $B=y$ and then use the trace for $(\alpha,B)=(0,x)$. We get
+\[
+ 3P+3Q+R=0,\qquad (L_1-L_3)R=6QL_3 .
+\]
+If nonzero, normalize these coefficients to $R=6L_3$, $Q=L_1-L_3$. For the lift of $D=xy$ in the first kernel, $\Delta(CD)$ on $x^2y,y^3,yv^2$ has coefficients $6P,2Q,2R$. Write $d_1=4a-6$, $d_2=4(2b-a)-6$, $d_3=4(2c-a)-6$ for the corresponding entries of $T$. The trace of $E$ requires, even at zero entries,
+\[
+ 0=3Pd_2d_3+3Qd_1d_3+Rd_1d_2
+   =-\tfrac{256}3(a-c)(3a+4c+6)(6a+2c+21).
+\]
+The last two factors are $3(c-b)$ and $9-6b$. This contradiction and the same argument exchanging $x,y$ leave $C=v$ times a diagonal form. Then $\Delta(CD)$ is proportional to $xyv$. A harmonic cubic killed by $T$ could only be $xyv$ by separate harmonicity. Thus $E$ is proportional to $xyv$ as well, giving a quotient $xy(z+\kappa v)$, already excluded.
+
+\emph{A double entry and no pure cubic.} Return to $a,a,b$, $x=(x_1,x_2)$, $r=|x|^2$. On terms of $v$ degree $j$ let $T$ have entry $t_j=6+2S+4((3-j)a+jb)$. First suppose $D$ is a binary harmonic quadratic. Then $6a+b=-6$ and $a\ne0$. Thus $L_1=0$ excludes $(1,0)$. We need every $B$ and both quadratics $D=H_2$. The trace-free binary quadratic part of $\Delta(CB)$ must vanish for all $B$. Taking $B=v,x_1,x_2$ in turn gives
+\[
+ C=-r\ell/4+hrv+v^2L+uv^3,\quad
+ \ell=\Delta C|_{v=0}=2L/3 .
+\]
+Indeed the two derivatives of $C(x,0)+r\ell/4$ are multiples of $r$, hence zero. In $\Delta(CH_2)$ the terms of $v$ degrees zero and two are
+\[
+ -\ell H_2-\tfrac12 r\nabla\ell\cdot\nabla H_2,\qquad
+ 2v^2\nabla L\cdot\nabla H_2 .
+\]
+Taking the respective traces gives $-4\nabla L\cdot\nabla H_2$ and its negative. Since $t_0\ne t_2$, $TE=-\Delta(CH_2)$ and $\Delta E=0$ force $L=0$. Now $t_0=4a-6\ne0$ and only $E=vH'_2$ is possible, by the trace and distinct entries $t_j$. As $C=hrv+uv^3$, $\Delta(CvH'_2)$ is $H'_2$ times a combination of $r,v^2$. Thus $\Delta(CE)=-2AH_2$ forces $H'_2$ proportional to $H_2$. Again the quotient has three perpendicular factors.
+
+The remaining possibility is mixed $D=x_i v$, so $b=-2-4a/3$ and $L_1=L_2=-L_3\ne0$. Write
+\[
+ C=P+rI+vH_2+hrv+v^2L+uv^3
+\]
+with $P$ harmonic cubic in $x$ and $I,L$ linear. If every $B$ occurs, the trace in \eqref{projectD} for these lifts is
+\[
+ (\Delta_x-\partial_v^2)\Delta(CB)=0
+\]
+when $(1,0)$ lifts, since its contribution then cancels. If $(1,0)$ does not lift, the trace may involve $\alpha$. In either case the mixed coefficients of $\Delta(CB)$ vanish for every $B$, giving
+\[
+ H_2=0,\qquad 8I+6L=0,\qquad 8h+6u=0 .
+\]
+If $(1,0)$ lifts the displayed trace with $B=x_i,v$ gives $32\partial_i I=0$ and $-24u=0$. Otherwise we need both mixed $D$ in the first kernel. For $D=x_iv$ we have
+\[
+ \Delta(CD)=2v\partial_i(P+rI)+2v^3\partial_i L+2hrx_i-8hx_iv^2 .
+\]
+The traces of degrees one and three cancel before division by $t_j$, as do those of zero and two. Since $\Delta E=0$ and the entries are distinct, each trace must vanish, even if some $t_j=0$. This again leaves $C=P$.
+
+If some $B$ is missing, we need both mixed $D$ and a lift of $(1,0)$. Now $J=0$ gives $8a^2+132a+99=0$, with $-4/5<a<-3/4$. In particular all $t_j$ are nonzero. Subtract the mixed lifts to arrange
+\[
+ D_*= (p-12)(ar/L_1+bv^2/L_3)
+\]
+for $(1,0)$. Here are the trace calculations forcing $C=P$ also in this case. Both maps
+\[
+ U_i(C)=-\Delta T^{-1}\Delta(Cx_iv),\qquad
+ V(C)=\Delta T^{-1}(A\Delta C-6C-\Delta(CD_*))+\Delta C
+\]
+must vanish. The trace-free part of the matrix $([x_j]U_i)_{ij}$ comes only from $vH_2$. On $v(x_1^2-x_2^2)$ its diagonal is $(1,-1)$ times
+$72(2a-3)/((8a+21)(20a+3))$, so $H_2=0$ by rotation. The terms in $P$ give zero. For the remaining coefficients take the two matrices with the indicated rows and columns.
+\[
+\begin{array}{c|c|l}
+ \text{rows}&\text{columns}&\text{determinant numerator up to scale}\\ \hline
+ [v]U_1,[x_1]V & rx_1,v^2x_1 &2464a^4+37464a^3+111348a^2+129735a+28512\\
+{[x_1]}U_1,[v]V & rv,v^3 &448a^4-25536a^3-53136a^2-51462a-32967
+\end{array}
+\]
+These follow by dividing each $v^j$ coefficient by $t_j$ before taking the outer trace. The common denominator up to scale is $(2a-3)(2a+3)(7a+6)(8a+21)(20a+3)$. The remainders modulo the quadratic are proportional to $124a+99$ and $15721a+12408$, respectively. Neither vanishes since $a$ is irrational. Exchanging the two $x$ coordinates finishes the assertion.
+
+With $C=P$, choose $D=x_1v$ after rotation. Then $TE=-2v\partial_1 P$ with $t_1=4a-6\ne0$ since $b=-2-4a/3$. Any extra harmonic term killed by $T$ could only be a binary cubic, by separate harmonicity. Thus $\Delta(CE)=-2AD$ requires $b=0$, whence $a=-3/2$ and $E=v\partial_1P/6$. Write $P$ as a rotated $t(x_1^3-3x_1x_2^2)$. Since $\Delta(P\partial_1P)=\partial_1|\nabla P|^2=36t^2rx_1$, the same equation gives $t^2=1/2$. But then $G$ itself is the product of three perpendicular factors $z+\sqrt2\,u_i\cdot x$ for unit vectors $u_i$ equally spaced on the circle with suitable phase. Oddness in all three leaves only three sextic harmonics. Indeed there are four parity-compatible monomials and one independent trace condition.
+
+\emph{Three equal entries and no pure cubic.} Here $a_i=-6/7$. The last-row argument in dimension four gives at most $3+5-2r_0$ dimensions, where $r_0$ is the rank of $B\mapsto\Delta(CB)$ modulo $|y|^2$. If $r_0\le1$ the same integration gives $C=c(v^3-3v|y|^2/7)$, $c\ne0$, hence $r_0=1$. A binary trace-free $D$ cannot lift in the first kernel since $E$ would be a nonzero multiple of $vD$ for $D\ne0$ and
+\[
+ \Delta(CvD)=c(18v^2-6|y|^2)D/7 .
+\]
+Neither can $D=x_1v$, since $E$ would be proportional to $\Delta(CD)$ and
+\[
+ \Delta(C\Delta(CD))=144c^2 vx_1(8v^2-|x|^2)/49
+\]
+is not proportional to $AD$. Since $G$ is invariant under $x\mapsto-x$, we can separate the mixed part of any $D$. Thus the image in $D$ has dimension at most one, which suffices. This completes the proof.
+
+\section{Degree six on the two-sphere}\label{degsixtwo}
+Here the first position forcing a hemisphere up to measure zero is three, using a computer-assisted example for the first two positions. Indeed $M_5=2$. Set $p,r=(5\pm\sqrt{345})/2$, respectively, and put $g=z^2+px^2+ry^2$. Take the interior of the closure of
+\[
+       \{z>0,\ g>0\}\ \cup\ \{y>0,\ g<0\}.
+\]
+The two components of $g<0$ are convex caps about the $y$ axis. We take the whole positive cap and the upper half of the region between caps, filling their common open seam. The set is connected and disjoint from its negative. Both a planar and a curved patch separate it from its negative.
+
+The program \path{python/check_cone_domain.py} verifies that the map $U\mapsto\Delta(zgU)$ on homogeneous cubics has nullity two, by elimination over $\mathbb Q(\sqrt{345})$. The two modes vanish on the boundary and have eigenvalue $42$. We describe the certificate in the same program for a further fifteen dimensions with Rayleigh quotient strictly below $42$. Since $N_5=15$, adjoining the exact modes gives the result.
+
+Use linear elements on 3008 planar triangles with rational vertices, transported by radial projection. The triangles form a fan about the positive $y$ pole continued in strips, with zero data on the outer polygon. The program checks containment in the closed cone over the set. For the upper triangles it checks either $y\ge0$ or nonnegativity of the polar form of $g$ on all vertex pairs. For lower triangles it uses convexity of the positive cap. All projected faces have the same orientation and interior edges cancel. The remaining edges form one simple cycle. Indeed the two equatorial arcs have opposite signs of $x$ and strictly monotone longitude. The two other arcs have opposite signs of $z$ in their interiors and strictly monotone angle about the $y$ axis over a half-turn. These tests use determinants. The covering count off the edges is constant across every interior edge, zero on the exterior side containing points outside the closed cone, and changes by one across the cycle. Thus face interiors do not overlap. The continuous elements with zero boundary data extend by zero into the Dirichlet space.
+
+On a face at distance $h$ from the origin with $|X|\le R$, the two singular values of radial projection are $1/|X|$ and $h/|X|^2$. Thus the energy increases by a factor at most $R/h$ and mass is multiplied by at least $h/R^3$. With $n$ twice the face area and $e_i$ the cyclically oriented opposite edges, the planar stiffness and mass entries are
+\[
+  \frac{e_i\cdot e_j}{2n},\qquad \frac{n}{24}(1+\delta_{ij}).
+\]
+Apply the factors to the entire forms, rounding the positive stiffness multiplier up and the mass multiplier down by rational bounds. A floating point eigensolver proposes fifteen vectors, rounded to integers after common scaling. On these vectors the lower mass form times $42$ less the upper energy form has fifteen positive elimination pivots in rational arithmetic. Only the verified inequalities on the proposed mesh and vectors enter the proof.
+
+\emph{A restriction on higher degrees on $S^2$.} If the common divisor of degree $m\ge3$ does not depend on a single coordinate on the sphere, then
+\[
+                 w=\dim W\le\frac{2k+1-m}{m+1}.
+\]
+Indeed restriction to the projective null conic gives a space of binary forms of degree $2k$ of the same dimension, since no harmonic is divisible by $q$. At a root of $G$ of multiplicity $l$, the orders of a basis adapted to vanishing satisfy $r_i\ge l+(l+1)i$, $0\le i<w$. To see this, the order on the conic in the chart $s=1$, $t=-x^2/2$ is $k$ minus the highest weight. Here $p_0>0$ by Proposition~\ref{divisorcount}. In two transverse variables a positive weight equals the transverse harmonic degree. Thus the spacing of the orders there applies.
+
+The Wronskian has order $\sum_i(r_i-i)$ at this point by the Vandermonde determinant. Its total order is $w(2k+1-w)$, since under inversion each polynomial acquires the factor $x^{2k}$ and the change of parameter contributes $(-x^{-2})^{w(w-1)/2}$ to the determinant. Summing the lower bound $lw(w+1)/2$ over the roots, whose multiplicities sum to $2m$, gives the claim. Hence for even $k\ge6$ a set differing in positive area from every hemisphere with equality at $j=M_{k-1}$ requires a cubic divisor.
+
+\section{Even degrees from eight on the two-sphere}\label{evendeg}
+\begin{theorem}[computer assisted]\label{eventen}
+On $S^2$ we have $R_8=R_{10}=2$. For even $k\ge8$,
+\[
+ \left\lfloor\frac{k+2}6\right\rfloor\le R_k\le(k-4)/2 .
+\]
+For even $10\le k\le100$ the upper bound improves to $(k-6)/2$.
+\end{theorem}
+Thus in degree ten equality forces agreement with a hemisphere up to
+measure zero from position three, and up to capacity zero from position
+six by Theorem~\ref{hemlower}. Both positions are sharp.
+
+The lower bound follows from Theorem~\ref{hemlower} with $p=3$.
+We give the two upper bounds together. Suppose a set differing in
+positive measure from every hemisphere reaches $j=(k-2)/2$ in the
+first problem or $j=(k-4)/2$ in the second. As in the proof of
+Theorem~\ref{hemlower} the greatest common divisor $G$ has degree
+$m\ge3$ and does not depend on one coordinate on the sphere.
+The Wronskian estimate gives $m=3$, allowing also $m=4$ in the
+second problem for $k=10,12,14$ only.
+
+\emph{All null roots are simple.}
+At a root of multiplicity $l$ on the null conic the highest weights
+are at least $m-l>0$ and in descending order at most $k-l-(l+1)i$
+for $i=0,1,\ldots$ by Proposition~\ref{divisorcount}. Each weight
+space has dimension one. For $l\ge2$ this gives
+\[
+ j\le w\le 1+\lfloor(k-m)/3\rfloor ,
+\]
+impossible except in the second problem at $k=10,12$. But there
+the polynomial $B(z)$ of degree $l$ in that proof must divide
+$P^{(a)}$ at two distinct positive orders $a$ or more. It cannot
+be proportional to $z^l$, since the derivatives have simple roots.
+No two positive orders below $k$ share a nonzero root at either
+degree, by the polynomial Euclidean algorithm in
+\path{python/check_cone_domain.py}, removing a factor $z$ where present.
+
+At any simple root use coordinates $q=2st+z^2$ with highest part
+$s^{m-1}z$ after scaling. Each leading weight $p$ is at least $m-1$
+and odd, since for even $k$ the harmonic of weight $p$ is divisible
+by $z$ exactly for odd $p$. Thus in the first problem all of
+$3,5,\ldots,k-1$ occur. In the second at most one is missing.
+
+\emph{A single leading weight.}
+For a cubic we show that the occurrence of weight three alone as
+a highest weight forces a linear factor through the given root,
+for every even $k\ge8$. The substitution
+$(s,z)\mapsto(s+u z-u^2t/2,z-ut)$ preserves $q$ and changes
+the $sz^2$ coefficient by $2u$. Eliminate that term to get
+\[
+ G=s^2z+cs^2t+gz^3+hstz+etz^2+fst^2+bt^2z+at^3 .
+\]
+Give $c,g,h,e,f,b,a$ grades $1,2,2,3,3,4,5$, the drops in weight.
+Write the multiple as $\sum_{j\le p}d_jY_j$, normalizing $d_p=1$, where
+\[
+ Y_j=s^j\sum_{r\ge0}\frac{(-st/2)^r j!(k-j)!}{r!(j+r)!(k-j-2r)!}z^{k-j-2r}
+ \quad(j\ge0)
+\]
+with negative factorial arguments omitted, and interchange $s,t$
+for negative weights. At each successive weight $j$ subtract the known
+terms of $G$ times the quotient from $d_jY_j$. All coefficients with
+$s$ exponent below $m-1$ or $z$ exponent zero must vanish. Use one
+such coefficient to find $d_j$ when possible and retain the others
+as equations. Dividing the remaining part by $s^{m-1}z$ gives the
+next quotient term.
+
+For $m=p=3$ stop at $j=-4$. Each lower $d_j$ is determined.
+The calculation in \texttt{even\_degrees} keeps the first 22 powers
+of $s$ and of $z$ separately. This suffices for eight divisions,
+each lowering these exponents by two and one. At the $z$ end divide
+out the common factor $(-1/2)^{k/2}k!/((k/2)!)^2$, leaving rational
+functions of $k$ with factorial ratios evaluated as finite products.
+The first eliminations give, with $N=k(k+1)$,
+\[
+ e=c((N-2)g+3h),\qquad
+ 6f=-c((N-2)(c^2+g)-6h).
+\]
+Grades four and five give $b,a$ as polynomials in $c,g,h$ with $c$
+dividing $a$. Thus $c=0$ gives the factor $z$.
+
+Otherwise scale $s,t$ inversely to make $c=1$. The four remaining
+equations of grades $5,6,7,7$ give one quadratic and three cubics
+in $g,h$. Clear denominators and remove scalar polynomial contents.
+All pivots and discarded factors are nonzero for $k\ge8$. Multiply
+the quadratic by all monomials through degree two and each cubic
+by those through degree one. In the fifteen monomials through
+degree four the determinant is, up to a nonzero constant,
+\[
+ k(k+1)((k-6)(k+7))^3((k-3)(k+4))^4
+ ((k-1)(k+2))^3 P_{34}(k).
+\]
+The primitive integral polynomial $P_{34}$ of degree 34 has no root
+modulo 13, checked at the thirteen residues. Thus for every integer
+$k\ge8$ the equations would force even the constant monomial to vanish.
+
+\emph{The finite extension.}
+Here we need the same conclusion when the available weight is five,
+and for quartics also at weight three. Use the same substitution
+to eliminate $s^{m-2}z^2$, whose coefficient changes by $(m-1)u$.
+At $p=5$ leave $d_3$ as an unknown of grade two.
+If any $z$-free term occurs in $G$, normalise the first such coefficient
+in descending weight to one by inverse scaling of $s,t$. For each of
+the $m$ choices this gives contradictory polynomial equations.
+For reproducibility run \path{python/check_cone_domain.py} with
+\texttt{--through 100}. The routine \texttt{root\_system} uses
+drops through $11$ for cubics and $13$ for quartics, stopping at
+weight $-k$ if reached earlier. It substitutes variables solved by
+equations linear in that variable with constant nonzero coefficient.
+For the remaining equations $f_i=0$, \texttt{no\_solution} seeks
+$1=\sum a_i f_i$ by multiplying by monomials up to a weighted degree
+bound. Modular row reduction selects rows and columns. The program
+solves the resulting square system over the rationals and verifies
+every coefficient of the identity there, including the omitted rows.
+The two checks together give a line factor through every simple root.
+
+\emph{Reflections.}
+For related results on products of linear factors see \cite{Gichev}.
+Here the $2m$ distinct roots force a product of $m$ distinct linear
+factors, each meeting the conic twice. Each plane has nonnull normal
+since a null normal gives tangency. The harmonics are odd under its
+complex orthogonal reflection by uniqueness from the value and
+normal derivative on the plane. Thus reflections permute the factors.
+
+In fact every plane is real. For a normal $v$ with $v\cdot v=1$,
+its conjugate is also a normal. If $v$ is nonreal then
+$v\cdot\bar v=1+2|\operatorname{Im}v|^2>1$. On their nondegenerate
+span the product of reflections has determinant one and trace
+$4(v\cdot\bar v)^2-2>2$. No positive power can fix the line of $v$,
+since its eigenlines are null. This contradicts the finite permutation.
+
+Three mutually perpendicular mirrors give no even-degree multiple
+odd in all three. Otherwise a nonperpendicular pair generates a
+dihedral group with $r\ge3$ mirrors, all dividing $G$ since the
+conjugates of the two generators cover them. Thus $r\le m$.
+In polar coordinates around their axis, oddness permits just one
+sine mode per positive multiple of $r$ through $k$, at most
+$\lfloor k/r\rfloor$ modes. If $r=3,m=4$ the extra normal line
+is invariant under the rotation of order three and so is the axis.
+Oddness in the extra plane requires odd multiples of three, giving
+only two modes for $k=10,12,14$.
+
+The count is strictly below $j$ except for $r=m=3$ in the second
+problem at $k=10,12$. The six sectors then come in three opposite
+pairs. Selecting three consecutive sectors gives a hemisphere up to
+measure zero. The only remaining choices select alternate sectors.
+By openness the set lies in those three open lunes. Their count through
+degree $k$ is
+$3\sum_{a=1}^{\lfloor k/3\rfloor}(k-3a+1)$ by separation, giving
+$45,66$ respectively, exactly $N_{k-1}$ in each case. This excludes
+equality inside the block.
+
+\emph{Attainment at degree eight.} Take the domain from degree six with $p$ near $0.18532353$ and $r$ near $-1.69426839$. For each $X=x,y$ take the six quotients $Xx^{2i}y^{2j}z^{4-2i-2j}$ with $i+j\le2$. The corresponding map $U\mapsto\Delta(zgU)$ has a square matrix in each parity. Let $F(p,r)$ be the two determinants. In a rational box of radius $\rho=2^{-40}$ about a rational centre $m$, the same program verifies
+\[
+ |(YF(m))_i|+\rho\sum_j\sup_{\rm box}|(I-YF')_{ij}|<\rho
+\]
+for a rational approximate inverse $Y$ and each row $i$. Thus $I-YF$ as a map of the box into itself is a contraction, and the derivative bound implies $Y$ invertible. At the resulting common zero we have two independent harmonics. The preceding triangle certificate, using the full parameter box in the containment tests, gives 28 dimensions strictly below 72 on 3008 faces. Since $N_7=28$, this proves attainment at both positions.
+
+\begin{proposition}[computer assisted]\label{quadcase}
+For each $k\le13$ a nonsingular real ternary quadratic has at most
+two linearly independent homogeneous harmonic multiples of degree $k$.
+At degree fourteen four are possible.
+If $R_{12}=3$ on $S^2$, the common divisor for a set attaining that
+position and differing in positive area from every hemisphere has an
+irreducible factor of degree three, four or five. The only possible
+additional factor is one real plane. At each null root of the
+irreducible factor the three leading weights are $7,9,11$.
+\end{proposition}
+\begin{proof}
+For comparison, Greilhuber \cite[Theorem~1]{Greilhuber} treats all
+degrees together for generic harmonic quadratics. Here we allow
+every signature and do not impose trace zero. Diagonalise, permute
+and scale the quadratic to $B=px^2+ry^2+z^2$ with $p>0$, using
+two entries of the same sign. The assertion through degree three
+follows directly. Indeed in degree three the diagonal entries of
+$U\mapsto\Delta(BU)$ on linear forms cannot all vanish, by summing
+them and using $B\ne0$.
+
+For $4\le k\le13$ split the same map on degree $k-2$ by parity
+in each coordinate. Let $f_i(p,r)$ be the determinants of the
+nonempty blocks. A block of nullity at least $a$ forces its
+determinant to vanish to order at least $a$, by multilinearity.
+Thus total nullity at least three gives a common zero in one of
+the following lists, using distinct indices and ignoring demands
+exceeding the block sizes:
+\[
+ (f_i,f_j,f_l),\qquad (f_i,\partial_p f_i,\partial_r f_i,f_j),
+ \qquad (f_i,\partial_p f_i,\partial_r f_i,\partial_r^2 f_i).
+\]
+Take resultants in $r$ of the first entry with all others, adding
+the last pair in the first list. The gcd in $\mathbb Z[p]$ of
+each group is nonzero with all nonzero coefficients of the same
+sign. This excludes $p>0$. The routine \texttt{quadratic\_multiples}
+in \path{python/check_cone_domain.py} checks this by integer
+polynomial arithmetic, computing determinants by fraction-free
+elimination. Run with \texttt{--twelve}.
+
+The failure in degree fourteen occurs for $5z^2-q$. Both
+$P_{14}^{(5)}$ and $P_{14}^{(10)}$ are divisible by $5z^2-1$
+by direct differentiation of the Legendre polynomial. Each order
+gives two independent harmonics, using the sine and cosine modes.
+Homogenising the factors on the unit sphere gives the stated divisor.
+
+Now take $k=12$, $j=3$. As in Theorem~\ref{eventen} the Wronskian
+gives $3\le m\le5$, and every null root is simple by the same
+derivative gcd test. Each plane factor is real by the reflection
+argument there. A singular quadratic splits into planes over
+$\mathbb C$. A nonsingular real quadratic factor is excluded above.
+
+Suppose first there are two or more planes. If there are just two
+perpendicular ones, their product must be followed by an irreducible
+cubic. Reflection in either plane preserves this cubic up to scale,
+hence fixes it since oddness would give another copy of the plane.
+In coordinates with these planes $x=0,y=0$ the cubic is even in
+$x,y$, hence divisible by $z$, a contradiction. Three mutually
+perpendicular planes are impossible by parity. A nonperpendicular
+pair gives $r\ge3$ dihedral mirrors as before, so all factors must
+be planes. The case $r=5$ gives at most two modes. For $r=3,4$
+the remaining at most two normal lines are permuted by the
+rotation of order $r$. For $r=3$ each must be the axis, and for
+$r=4$ there is at most one and the same conclusion holds.
+Such an extra reflection leaves at most two modes by parity.
+For exactly three mirrors the alternate lunes were excluded above.
+
+For exactly four dihedral mirrors the eight sectors of angle $\pi/4$
+have opposite labels in antipodal pairs. There are one or three
+runs of selected sectors, since the number of label changes in
+four steps is odd. One run gives a hemisphere up to measure zero.
+Three runs have lengths $2,1,1$. By openness the set lies in the
+union of the three corresponding open lunes. Their total count
+through degree twelve is
+\[
+ \sum_{a=1}^6(13-2a)+2\sum_{a=1}^3(13-4a)=66=N_{11}.
+\]
+This again excludes equality in the block.
+
+There remains a real irreducible factor of degree at least three,
+possibly times one plane. It cannot split over $\mathbb C$ into
+conjugate factors, since their real common zero set on the sphere
+would be finite. Deleting finitely many points from the sphere or
+the two open hemispheres does not disconnect any of them.
+At a null root of this factor no plane passes through the root by
+simplicity. The weight-three and weight-five tests above exclude
+both weights for $m=3,4$. For $m=5$ the leading weight is at least
+four. For weight five the same calculation through drop thirteen
+gives five rational identities, one for each possible first
+nonzero coefficient without $z$, checked by \texttt{degree\_twelve}.
+Here weight three is determined since $s^4$ must divide the remainder.
+Only $7,9,11$ are left, as asserted.
+\end{proof}
+
+\section{A linear dimension bound}\label{linbound}
+For $k\ge6$ put $n=k-3$, $U=2k+d-3$ and $K=C_{d-1}(n)$. We claim that
+\[
+                R_k=\binom{d+k-5}{d-2}=K\qquad (3d\ge7n+2).
+\]
+Equivalently $3d\ge7k-19$. By Proposition~\ref{lunecross} the formula fails for large $d$ if $n/d$ stays above the golden ratio, so some linear condition is necessary. We first prove that $R_k=W_{d,k}(1/\sqrt U)$ in this range. We then evaluate this cap count in all dimensions and degrees, with a finite arithmetic check. The case $k=6$ is known from Sections~\ref{degsix} and~\ref{degsixthree}, so let $n\ge4$. Then $d\ge10$ and $d\ge n+5$.
+
+\emph{Harmonic leading coefficients.} Suppose an admissible set differing from every hemisphere in positive measure gives equality beyond the stated cap count. As in degree six the divisor must be cubic. Indeed for higher degrees the positive weight bounds give at most $M_{k-2}\le C_d(n-1)<K$. At a maximum keep the same $A,C,b_i$ as before. Write $h_j(m)=C_m(j)-C_m(j-2)$ for the dimension of the harmonic forms of degree $j$ in $m$ variables.
+
+Filter the quotients $Q$ of degree $n$ by their degree in $z$. If $z^iA_i(y)$ is the leading term, then the coefficient of $z^{i+3}$ in $\Delta(GQ)=0$ gives $\Delta A_i=0$. The terms with $i\ge2$ therefore cost at most
+\[
+ \sum_{i\ge2}h_{n-i}(d)=C_d(n-2)+C_d(n-3)
+\]
+dimensions. The quotients $zD+E$ of degree at most one in $z$ form a space of dimension greater than
+\[
+              \kappa=K-C_d(n-2)-C_d(n-3).
+\]
+Here $D$ has degree $n-1$ and $E$ has degree $n$ in $y$. The same successive kernel equations hold, for the image of $D$ and then for $E$ with $D=0$. The common sum of the entries over the factors of a monomial, counting zero for $z$, is now
+\[
+              T=(6+6n+3d-2\textstyle\sum b_i)/4 .
+\]
+
+\emph{The inequalities.} For $n\ge4$ and $3d\ge7n+2$ we use
+\begin{gather*}
+ C_d(n)+C_d(n-1)-\sum_{j=0}^3\big(C_{d-2j}(n-1)+C_{d-2j}(n-2)\big)<\kappa,\\
+ h_{n-1}(d),\quad 2h_{n-1}(d-1),\quad 3h_{n-1}(d-2),\quad 5h_{n-1}(d-3)\quad<\kappa,\\
+ C_{d-2}(n)+C_{d-1}(n-2),\quad C_{d-2}(n)+h_{n-2}(d-1)\quad<\kappa,\\
+ h_n(d-2)+2h_{n-2}(d-2),\quad h_n(d-3)+6h_{n-2}(d-3)\quad<\kappa,\\
+ h_n(d+1)-h_n(d-1)<K,\qquad h_n(d-1)+h_{n-2}(d+1)-h_{n-2}(d-1)<K .
+\end{gather*}
+Divide each by $K$ and clear the positive denominators. After the substitution $n=4+a$, $d=(7n+2+e)/3$ the difference of the two sides is a polynomial in $a,e$ with nonnegative coefficients and positive constant term. The program \path{python/check_cone_domain.py} verifies this exactly for the eleven inequalities.
+
+\emph{Four disjoint pairs.} Suppose there are four disjoint pairs among the $d$ variables $y_i$ with unequal entries within each pair. Classify the monomials of $E$ by the first pair used. If that pair has total degree $l\ge1$, fixing the other powers leaves $l+1$ choices, at most one of which has the sum $T$. For pair $j+1$, $0\le j\le3$, we therefore lose at least
+\[
+ \sum_{l=1}^n l\,C_{d-2j-2}(n-l)=C_{d-2j}(n-1)
+\]
+monomials by the series for $t/(1-t)^2$. The same count in degree $n-1$ applies to $D$. The first inequality gives a contradiction.
+
+\emph{The exceptional entries.} Sort the entries $b_i$ and pair positions $i$ and $d-4+i$ for $1\le i\le4$. These pairs are disjoint since $d\ge8$. Some pair agrees, so an entry $b$ occurs $m=d-r$ times among the $y_i$ with $r\le3$. Put $H_j=h_j(d-r)$. As in degree six $D$ and $E$ are harmonic separately in each group of equal entries. For a fixed multidegree in the outside groups, of total degree $l$, the contribution is $H_{n-l}$ to $E$ or $H_{n-1-l}$ to $D$, times the dimensions of the harmonics in the outside groups. These are at most one in degrees zero and one and zero beyond for a single variable, at most two for two variables, and $2l+1$ for three. Moreover
+\[
+ H_{j-1}\le\tfrac12H_j\quad(1\le j<n),\qquad (2l+1)H_{j-l}\le3H_{j-1}\quad(l\ge1,\ j\le n),
+\]
+where the first follows from
+$H_j/H_{j-1}=(2j+m-2)(j+m-3)/((2j+m-4)j)\ge(j+m-3)/j$ and $m\ge n+2$, and the second by induction in $l$.
+
+Write $\beta_i=b_i-b$ for the outside entries, all nonzero. A multidegree with exponents $\alpha$ in the outside variables occurs in $E$ only if $\sum\alpha_i\beta_i=T-nb$, and in $D$ only if $\sum\alpha_i\beta_i=T-(n-1)b$. For distinct outside entries each $\alpha_i\le1$. Then among the single variables at most one has a prescribed nonzero sum. The same holds among the pairs, since two of at most three pairs share a variable. For equal entries only the total exponent matters and it is determined.
+
+Suppose $T\ne nb$. Then $\alpha\ne0$ in $E$. For $r=0,1,2,3$ we claim that $D$ and $E$ together contribute at most
+\[
+              H_{n-1},\quad 2H_{n-1},\quad 3H_{n-1},\quad 5H_{n-1},
+\]
+respectively. The first two are immediate. For $r=2$ and distinct entries $E$ gives at most $H_{n-1}$, since a single variable and the pair cannot both have the required sum, and $D$ at most $H_{n-1}+H_{n-3}\le2H_{n-1}$. For equal entries they give at most $2H_{n-1}$ and $H_{n-1}$. For $r=3$ and distinct entries each gives at most $H_{n-1}+H_{n-2}+H_{n-3}\le2H_{n-1}$ or, if $\alpha=0$ occurs in $D$, at most $H_{n-1}+H_{n-3}+H_{n-4}$ there. For two equal entries $E$ gives at most $2H_{n-1}$ without the third variable and $H_{n-1}$ with it, and $D$ at most $H_{n-1}+H_{n-2}$. For three equal entries they give at most $3H_{n-1}$ and $\max(H_{n-1},3H_{n-2})$. This proves the claim, and the second line of inequalities excludes the case.
+
+Thus $T=nb$. Here $b\ne0$, since otherwise $T=0$ and $2\sum b_i\le27<6+6n+3d$. In particular $\alpha\ne0$ in $D$, while $\alpha=0$ contributes $H_n$ to $E$. For $r=3$ the other terms are at most $6H_{n-2}$. Indeed for distinct entries $E$ has at most one more term, a pair or the triple, and $D$ at most one single variable, one pair and the triple. For two equal entries $\beta$ and a third $\beta'$, the pure $E$ needs the third variable for any further term, giving at most $2H_{n-2}$, and $D$ gives at most $2H_{n-2}$ without it and $2H_{n-2}$ with it. For three equal entries only $D$ has further terms, at most $3H_{n-2}$. For $r=2$ the other terms are at most $2H_{n-2}$. Indeed for distinct entries the pair must have $\beta_1+\beta_2=0$ in $E$ and $\beta_1+\beta_2=b$ in $D$, so it occurs in only one of them, and $D$ allows one single variable. For equal entries only $D$ has a further term, of multiplicity two. The fourth line excludes $r=2,3$.
+
+\emph{Reduction to two variables.} For $r=1$ write $y=(x,v)$ with $v$ the outlier. Then $E$ is independent of $v$ in the last kernel and $D$ is $v$ times a harmonic form of degree $n-2$ in $x$, so its image has dimension at most $h_{n-2}(d-1)$. The equation for pure $E$ is
+\[
+     (\nabla_x C+x\Delta C/(2n))\cdot\nabla_x E=0 .
+\]
+Unless the vector field vanishes identically this gives at most $C_{d-2}(n)$ dimensions as before, contradicting the third line. Thus $C$ depends on $x$ only through its squared radius.
+
+For $r=0$ all $y$ entries agree and $D=0$. Unless $C$ depends on one coordinate on the sphere, Proposition~\ref{divisorcount} applied to $CE$ bounds the last kernel by $C_{d-2}(n)+C_{d-1}(n-2)$, again too small. We may therefore take $G=F+qL$ with $F,L$ binary in either case.
+
+\emph{The transverse count.} Decompose as in degree six with transverse multiplicities $h_j=h_j(d-1)$. For transverse order $n-i$ the remaining factor in the quotient has the form $R+qS+\cdots$, with $R$ a binary form of degree $i$. The leading term determines all others since no nonzero harmonic is divisible by $q$. Thus the contribution is at most $(i+1)h_{n-i}$. By generating functions
+\[
+ \sum_{j=0}^t (j+1)h_{t-j}=h_t(d+1).
+\]
+If $i=0$ is absent the count is at most $h_n(d+1)-h_n(d-1)<K$.
+
+Hence $i=0$ must occur, giving $\Delta F=-2U L$. As before $i=1$ is impossible. For $i\ge3$ we improve $i+1$ to $i-1$. Indeed $F$ has at least two distinct linear factors over $\mathbb C$ since a cube would give a one-coordinate divisor. Each factor $l$ gives $l\mid\nabla l\cdot\nabla R$ by the first comparison in powers of $q$. The two conditions are independent as in degree six, testing on $l^2$ times a binary form of degree $i-2$. Thus if $i=2$ is absent the count is at most $h_n(d-1)+h_{n-2}(d+1)-h_{n-2}(d-1)<K$ by the sum with $t=n-2$. The two comparisons for $i=2$ are unchanged. Its presence forces either the cap divisor, whose harmonic multiples are counted by Proposition~\ref{caphalfband} by odd reflection, or the three equally spaced mirrors. In the latter case the alternating sectors have at most $N_{k-1}$ modes. Indeed the generating function for their cumulative counts less $N_{k-1}$ is
+\[
+ (1-t)^{-d}\left(\frac{3t^3}{1-t^3}-\frac{t^2}{1-t}\right)
+ =-\frac{t^2}{(1-t^3)(1-t)^{d-2}}
+\]
+by the lune frequencies. This proves the first step.
+
+\section{The cap count in all degrees}\label{capcount}
+For all $d\ge2$, $k\ge3$, the count in Proposition~\ref{caphalfband} satisfies
+\[
+ W_{d,k}(1/\sqrt U)=\binom{d+k-5}{d-2},\qquad U=2k+d-3 .
+\]
+Equivalently among the derivatives of positive order below $k$ only $P^{(k-2)}$ vanishes there. Put $s=k-b$, $J=\lfloor s/2\rfloor$ and let $P_s$ be the monic normalization of $P^{(b)}$. By \eqref{profilerec},
+\[
+ U^{s/2}P_s(1/\sqrt U)=V_J(U),\qquad
+ V_l(X)=\sum_{j=0}^{l} c_j\prod_{a=1}^{j-1}\frac{X}{X-2a},
+ \qquad c_j=\frac{(-1)^j s!}{2^j j!(s-2j)!}.
+\]
+Products with upper limit below one are one. The cases $s=1,2$ give one and zero, respectively. We prove that for $s\ge3$ there is no integer zero $U>s+1$. This suffices since $U\ge2k-1$ and $s\le k-1$. In particular for $s\ge3$ and $2\lambda$ a positive integer, the Gegenbauer polynomial $C_s^{(\lambda)}$ does not vanish at $1/\sqrt{2s+2\lambda-2}$. Indeed take the undifferentiated angular equation in dimension $2\lambda+1$ and degree $s$ to get the same sum with $U=2s+2\lambda-2$.
+
+The comparison value $S=s+1$ has a useful property. For $0\le l\le J$,
+\[
+              V_l(S)=(-S)^l\binom{s/2-1}{l}.
+\]
+Indeed cancellation gives the $j$th summand as $(-S)^j\binom{s/2}{j}(1-2j/S)$, the difference of successive right sides for $j\ge1$. We will compare a partial sum at $U$ with its value at $S$ using the largest prime power dividing $U/\gcd(U,2)$.
+
+\emph{Size of the prime power.} Write $Q=p^e$ for this largest power, $v=v_p$ for the exponent of $p$ in a rational number, with $v(0)=+\infty$, and $\delta=1$ if $p=2$, zero otherwise. Thus $v(U)=e+\delta$. Put $L(Q)=\operatorname{lcm}(1,\ldots,Q)$. Since $U\mid 2L(Q)$, for $Q\ge11$ we have
+\[
+ 2\log_p U\le 2\log_p(2L(Q))<
+ B:=eQ-\frac{Q-1}{p-1}-\delta e .
+\]
+For $Q\ge64$ use $L(Q)\le4^Q$. Indeed $L(m)$ divides $L(\lceil m/2\rceil)\binom{m}{\lfloor m/2\rfloor}$ by counting prime powers above $\lceil m/2\rceil$. Induction gives the bound since for odd $m$ the binomial is at most $2^{m-1}$. Now $B\log_2 p\ge Q(\log_2 Q-1)-\log_2 Q>4Q+2$. For the 19 prime powers from 11 through 63 the integer test $(2L(Q))^2<p^B$ is included in \path{python/check_normal_filtration.jl}.
+
+\emph{The tail.} Assume $Q\ge11$. Normalize by setting $A_l=2V_l/(s-2)$, so $A_1=-S$. We prove the exact identity
+\[
+                     v(A_J(U))=v(U-S).
+\]
+For $j\ge2$,
+\[
+ v\left(\frac{2c_j}{s-2}\right)\ge-\delta\lfloor\log_2 j\rfloor .
+\]
+To see this, expand $\binom{s}{2j}$ by taking zero, one or two elements from a distinguished pair. Each remaining binomial $\binom{s-2}{i}$ has $i\ge1$, so after division by $s-2$ its denominator divides $i$. For odd $p$ every power of $p$ up to $2j$ occurs in the double factorial $(2j-1)!!$ multiplying $\binom{s}{2j}$ in $|c_j|$. For $p=2$ use the factor two in the normalization. When $s$ is odd and $p=2$ the valuation is in fact at least one.
+
+For a summand with $r=j-1\ge Q$, remove $2^\delta$ from the numerator and denominator of each fraction. Among the $r$ reduced denominators the sum of valuations is at most $v((r-1)!)+\log_p U$. Indeed they form an arithmetic progression with step prime to $p$, with at most $1+\lfloor(r-1)/p^i\rfloor$ terms divisible by $p^i$ and none for $p^i>U$. Thus the normalized summand has valuation at least
+\[
+ er-\frac{r-1}{p-1}-\delta\lfloor\log_2(r+1)\rfloor-\log_p U
+ \ \ge\ B-\log_p U>\log_p U.
+\]
+The middle bound follows by starting at $r=Q$ and increasing $r$, with $e\ge4$ when $p=2$. Hence for $l=\min(Q,J)$ it suffices to show $v(A_l(U))=v(U-S)$, since $0<U-S<U$.
+
+\emph{The first terms.} For $1\le r<Q$ the reduced denominators have valuations $v(a)$ for $1\le a\le r$. If $v(S)<e+\delta$, each normalized summand beyond $A_1$ has valuation greater than $v(S)$. Indeed for odd $p$ use $er-v(r!)\ge e$ since $v(r!)\le(r-1)/(p-1)$. For $p=2$ and odd $s$ the coefficient supplies one further power of two, giving at least $e+1$. For $p=2$ and even $s$ subtract at most $\lfloor\log_2(r+1)\rfloor\le r$, leaving a positive valuation while $v(S)=0$. Hence $v(A_l(U))=v(S)=v(U-S)$.
+
+Now suppose $v(S)\ge e+\delta$. Then $l\ge2$. We claim
+\[
+ v\left(\frac{A_l(U)-A_l(S)}{U-S}\right)=0.
+\]
+The term $j=2$ contributes $-s(s-3)/(2(U-2))$, a unit since $s\equiv-1\pmod Q$. For $p=2$ this uses $v(s-3)=2$. For $r=j-1\ge2$ telescope the product difference by changing one argument at a time. For both $X=U,S$ we have $v(X-2a)=\delta+v(a)$ for $1\le a<Q$, since $v(a)<e$. Each unchanged fraction has valuation at least $e-v(a)$ and the divided difference of the changed fraction has valuation $-\delta-v(a)$. Including the coefficient gives a lower bound $(r-1)e-v(r!)>0$, since $s$ is odd for $p=2$ and $e>1/(p-1)$.
+
+Finally $v(A_l(S))>\log_p U$. If $s$ is even and $l=J$ the value is zero. Otherwise $l\ge Q-1$, since for odd $s$ the even number $S$ is a multiple of $2Q$. For odd $p$ the binomial in the comparison formula is integral at $p$, by approximating its upper argument by nonnegative integers modulo arbitrarily high powers of $p$. Thus the valuation is at least
+\[
+ (Q-1)e-v(s-2)\ge B-v(s-2)>\log_p U
+\]
+since $(Q-1)/(p-1)\ge e$. For $p=2$ the binomial loses at most $l+v_2(l!)\le2l$ powers of two, so the valuation is at least $1+(Q-1)(e-1)>B/2$. In all cases the unit divided difference gives $v(A_l(U))=v(U-S)\le\log_p U$ as required.
+
+\emph{Small powers.} For $Q<11$ we have $U\mid 2L(9)=5040$. The same Julia program checks the 19110 pairs $U\mid5040$, $3\le s\le U-2$. It starts at $f_1=1+c_1$ and computes
+\[
+ f_j=(U-2j+2)f_{j-1}+c_j U^{j-1}\qquad(2\le j\le J).
+\]
+This clears the denominators of $V_J$. Each $f_J$ is nonzero modulo at least one of $1000000007,998244353$. This proves the cap formula and completes the dimension bound.
+
+\section{One level controls the heat trace}\label{hemheat}
+For $t>0$ put $Z_\Omega(t)=\sum_{j\ge1}\exp(-t\lambda_j(\Omega))$. Directly from Theorem~\ref{hemlower},
+\[
+ Z_\Omega(t)\le \sum_{k\ge1}\binom{d+k-2}{d-1}e^{-tk(k+d-1)}
+              =Z_H(t).
+\]
+Equality at one time already forces equality for the ground level. There is also a stability assertion which uses the full rigidity argument.
+
+\begin{corollary}\label{hemstable}
+For fixed $d$ let $\Omega_i$ be as in Theorem~\ref{hemlower}. The following conditions are equivalent.
+\begin{enumerate}
+\item For some fixed $k\ge1$ and $N_{k-1}+M_k<m\le N_k$, $\lambda_m(\Omega_i)\to k(k+d-1)$.
+\item Every fixed Dirichlet level converges to the corresponding hemisphere level.
+\item At some fixed $t>0$, $Z_{\Omega_i}(t)\to Z_H(t)$.
+\end{enumerate}
+Under any of these conditions one can rotate the sets so that $|\Omega_i\mathbin{\triangle} H|\to0$ and the Dirichlet resolvents at $-1$, extended by zero on the sphere, converge in operator norm to that of $H$.
+\end{corollary}
+\begin{proof}
+The second condition gives convergence at every time by domination. Conversely all termwise deficits are nonnegative, so the third gives the second. We show that the first suffices.
+
+On any subsequence, repeat the extension and orthogonality step in Theorem~\ref{hemlower} for each $i$. Choose $m-N_{k-1}$ orthonormal extended fields $Y_{i,a}$ in the resulting space. The spectral gap above degree $k$ bounds the squared $H^1$ norm of their higher harmonics by a fixed multiple of $\lambda_m(\Omega_i)-k(k+d-1)$. After extraction they converge strongly in $H^1$ to orthonormal degree $k$ harmonics $Y_a$. The functions $u_{i,a}=\mathbf1_{\Omega_i}Y_{i,a}$ are bounded in $H^1$. Extract again for weak $H^1$ and almost everywhere convergence of these functions and almost everywhere convergence of the extensions. Dividing by the first extended field where its limit is nonzero shows that the indicators converge almost everywhere to an indicator $\chi$, since a nontrivial harmonic has null zero set. Moreover $\chi(X)+\chi(-X)=1$ almost everywhere and the weak limits are $\chi Y_a$.
+
+The common zero patch argument used only this partition almost everywhere and membership of $\chi Y_a$ in $H^1$. It gives $\chi=\mathbf1_H$ almost everywhere after a rotation, with the common zeros of the $Y_a$ off the equator forming a set $E$ of zero capacity. In particular the measures of the symmetric differences tend to zero. The convergence $u_{i,a}\to\mathbf1_H Y_a$ is strong in $H^1$ since the squared norms are half those of the extensions, also in the limit.
+
+Every smooth test supported compactly in $H$ away from $E$ is a sum of smooth compactly supported multiples of the $Y_a$, by dividing by $\sum_a Y_a^2$ on its support. Hence it is the strong $H^1$ limit of functions in $H^1_0(\Omega_i)$ by using $u_{i,a}$ instead. Such tests are dense in $H^1_0(H)$ by zero capacity of $E$. Conversely every weak $H^1$ limit from these spaces vanishes almost everywhere outside $H$ by compactness in $L^2$ and convergence of the indicators, and thus belongs to $H^1_0(H)$.
+
+For any weakly convergent sequence of $L^2$ loads the corresponding solutions of $(-\Delta+1)v_i=f_i$ on $\Omega_i$ are bounded in $H^1$. Every subsequential $L^2$ limit solves the limiting Dirichlet problem, by testing against the strong approximants just constructed. This proves norm convergence of the resolvents by contradiction, taking weakly convergent subsequences of unit loads and using compactness of the hemisphere resolvent. Finally every subsequence admitted such a further subsequence after rotation, so the infimum over rotations of the sum of the measure and operator errors tends to zero. Norm convergence gives convergence of each eigenvalue by min--max.
+\end{proof}
+For $k\ge2$ and $N_{k-1}+M_{k-1}<m\le N_k$, convergence of $\lambda_m$ to the hemisphere level still gives $|\Omega_i\mathbin{\triangle}H|\to0$ after rotations. Apply the measure argument of Theorem~\ref{hemlower} to the limiting partition. To exclude the separated cap and band, take also the limits of the first $m$ orthonormal Dirichlet modes, weakly in $H^1$ and strongly in $L^2$. They vanish almost everywhere outside the separated union, so belong to its Dirichlet space by smoothness of the boundary. Their span has Rayleigh quotient at most $k(k+d-1)$ by weak lower semicontinuity, contradicting the complete latitude count. For $m\le N_{k-1}+M_k$ in this range the resolvents need not converge, since a fixed slit preserves this level and raises the first.
+
+\section{A dimension-independent estimate at the first level}\label{hemfirst}
+Allen, Kriventsov and Neumayer \cite[Theorem~1.1]{AKN} prove quantitative Faber--Krahn stability for general sets at fixed volume, using a ball of that volume. Here the antipodal restriction gives an elementary estimate relative to a hemisphere even when the volume is smaller. Use probability measure $\sigma$ on $S^d$ and normalize the ground states in this measure.
+
+\pagebreak[3]
+\begin{proposition}\label{hemquant}
+Let $\epsilon=\lambda_1(\Omega)/d-1$ in Theorem~\ref{hemlower}. For each nonnegative normalized ground state $u$ there is a hemisphere $H$ with normalized positive first mode $u_H$ such that, after zero extension,
+\[
+ \sigma(\Omega\mathbin{\triangle} H)^2\le (2+\sqrt3)\epsilon,
+ \qquad \|u-u_H\|_2^2\le\epsilon .
+\]
+The quadratic power on the symmetric difference cannot be lowered even at fixed $d$ for smooth antipodal-free sets of hemisphere volume.
+\end{proposition}
+\begin{proof}
+The odd extension $f=(u(X)-u(-X))/\sqrt2$ is normalized. Write its linear projection as $\alpha Y$, with $Y=\sqrt{d+1}\,X\cdot a$, $|a|=1$ and $\alpha\ge0$. Take $H=\{Y>0\}$. The next odd degree has level $3(d+2)$, so
+\[
+ 1-\alpha^2\le\frac{d\epsilon}{2d+6}.
+\]
+Since $u=\sqrt2 f_+$ and $u_H=\sqrt2 Y_+$, oddness and the contraction of the pair of positive and negative parts give
+$\|u-u_H\|_2^2\le\|f-Y\|_2^2=2(1-\alpha)\le\epsilon$.
+
+For the set estimate use the reverse projection $v=Y-\alpha f$. Then
+\[
+ \|v\|_2^2=1-\alpha^2\le\epsilon/2,\qquad
+ \|\nabla v\|_2^2/d=1-\alpha^2+\alpha^2\epsilon\le3\epsilon/2 .
+\]
+The set $D=\{|v|\ge|Y|\}$ includes the symmetric difference up to a null set, even where $u$ vanishes on a component. Let $w=\min(|Y|,|v|)$. It has zero trace on the equator, so testing on the two hemispheres gives
+$\int\nabla w\cdot\nabla|Y|=d\int w|Y|$. On $D$ the integrand on the left is $|\nabla Y|^2=d+1-Y^2$ almost everywhere. Consequently
+\[
+ \begin{split}
+ (d+1)\sigma(D)
+ &=d\int w|Y|+\int_D Y^2-\int_{D^c}\nabla |v|\cdot\nabla|Y|\\
+ &\le (d+1)\|v\|_2+\sqrt d\,\|\nabla v\|_2.
+ \end{split}
+\]
+This gives the stated constant.
+
+For sharpness of the power take $p(X)=\operatorname{Re}(X_1+iX_2)^3$ and $\Omega_t=\{X_{d+1}>t p(X)\}$ for small positive $t$. The boundary is smooth, and oddness gives half volume. Testing with $(X_{d+1}-t p)_+$ gives $\epsilon=O_d(t^2)$ by orthogonality of degrees one and three and equality of the two sign energies. The distance in measure to every hemisphere is at least $c_d t$ for small $t$, with some $c_d>0$. Indeed a hemisphere at distance $o(t)$ along a sequence would have its axis tilted by $O(t)$ from the last coordinate axis, since the symmetric difference of two hemispheres has probability equal to the angle divided by $\pi$. In latitude coordinates the boundary of $\Omega_t$ has height $t p(\omega,0)+O(t^2)$ uniformly for $\omega\in S^{d-1}$. The tilted equators have heights which, divided by $t$, converge along a subsequence to a linear function of $\omega$. The area density is positive at latitude zero, so $o(t)$ distance would make this linear function equal to the nonzero cubic harmonic, a contradiction.
+\end{proof}
+
+In particular if $D_t=e^{td}(Z_H(t)-Z_\Omega(t))<1$, then
+\[
+   \sigma(\Omega\mathbin{\triangle} H')^2
+     \le \frac{2+\sqrt3}{td}\log\frac1{1-D_t}
+\]
+for some hemisphere $H'$, since the first summand alone gives $D_t\ge1-e^{-td\epsilon}$.
+
+\section*{Use of AI systems}
+OpenAI Codex proved the hemisphere lower bound with rigidity and wrote the original version of this text. Anthropic Claude reviewed the common divisor proof and clarified the restriction at $t=0$ in dimension two. Codex added the two-sphere examples, the latitude comparison and the perturbation of the equator. Claude supplied the cap joined to a half-band, a separate argument in large dimension, the cone examples in degrees six and eight and the bounds in even degrees on the two-sphere including degree ten. Claude compared the cap and lune counts and pointed out a counting error in Section~\ref{linbound}. Codex corrected the count, located the crossing to two terms, gave the single-weight determinant, simplified the reflection argument and added the quadratic test and the reduction in degree twelve. Claude then enlarged the range in Section~\ref{linbound} to $3d\ge7k-19$. Codex supplied the proofs in degree five and in degree six for $d\ge3$, the linear dimension bound and the evaluation of the cap count. Each system reviewed parts written by the other. Some of the latest parts have not been reviewed in this way. This paper was separated from a longer draft by Claude. Human verification is pending.
+
+\begin{thebibliography}{99}
+\addtolength{\itemsep}{-1pt}
+\bibitem{All} \emph{Consecutive Dirichlet eigenvalues at every index in hyperbolic space and on spheres}, companion draft, December 2026.
+\bibitem{Sign} \emph{A continuous choice of sign tests and a necessary condition for the fifth Dirichlet eigenvalue ratio}, companion draft, December 2026.
+\bibitem{Greilhuber} J. E. Greilhuber, \emph{Quadratic cones on which few harmonic functions vanish}, \href{https://arxiv.org/pdf/2407.07039\#page=2}{arXiv:2407.07039}.
+\bibitem{Gichev} V. M. Gichev, \href{https://doi.org/10.33048/mattrudy.2021.24.202}{Completely reducible factors of harmonic polynomials of three variables}, Mat. Tr. \textbf{24} (2021), no.~2, 24--36.
+\bibitem{BHnodal} P. B\'erard and B. Helffer, \emph{A. Stern's analysis of the nodal sets of some families of spherical harmonics revisited}, \href{https://arxiv.org/pdf/1407.5564\#page=3}{arXiv:1407.5564}.
+\bibitem{AKN} M. Allen, D. Kriventsov and R. Neumayer, \emph{Sharp quantitative Faber--Krahn inequalities and the Alt--Caffarelli--Friedman monotonicity formula}, Ars Inveniendi Analytica (2023), Paper No.~1, \href{https://arxiv.org/pdf/2107.03505\#page=3}{Theorem~1.1}.
+\end{thebibliography}
+\end{document}

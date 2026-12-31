@@ -1,0 +1,32 @@
+% bsq_4_scattering_embedded.tex Theorem 6.31 thm:slitperiods
+In every genus $g\ge6$ the cubics of Theorem~\ref{thm:realcurvedecay} realize ten and eleven with periodic coefficients. At eleven one may take $p=0$. Periodicity at ten and eleven in genera four and five remains open.
+
+We use the slit construction of Theorem~\ref{thm:slitcontact} with variable slit positions. Start in genus four. At eleven keep the symmetry of Theorem~\ref{thm:eleven} and let $b$ denote the four odd curvature coefficients. There is one old period ratio. At ten take the eightfold root of Theorem~\ref{thm:fullfour} at small positive $h$. Let $b$ denote the seven free coefficients of its centered local factor together with the ratio $S$. These are coordinates by division by the simple factor and the nonzero derivative of $S$ along the path, since $u_7=-36h^2$, the remaining $u_j$ are $O(h^3)$ and $D_7\ne0$ there. There are two more old ratios. Here $S$ and the other two ratios can be taken as in that theorem, using independent rational cycles and a positive common denominator period $T$.
+
+Write $R$ for the remaining ratios, of dimension $d=1$ at eleven and $d=2$ at ten. Use one symmetric pair of slits at eleven and two unrelated slits at ten. Thus there are $d$ free energies $\lambda_i$ in either case, with $q=2$ or $1$ slits per orbit respectively. Center coordinates at the starting data $b_0$. For one orbit of scale $s_i$ write $A_i,B_i$ for the first variations of $b,R$ per unit $s_i$ there. They are linear responses to the sum of the Green terms in the preceding proof. Indeed the periods integrate the conjugate differential of the change in $\phi$ on fixed cycles. The curvature coefficients depend analytically on the local holomorphic differential by the contour formulas. In particular the correction keeping $b$ fixed is
+\[
+ B_i-DR(b_0)A_i=-q\phi(P_{\lambda_i}) H(P_{\lambda_i}).
+\]
+Here $P_\lambda$ is the nonreal point of the half over $\lambda$, and $H(P)$ applies the linear response of $R-DR(b_0)b$ to $G(\cdot,P)$. In the symmetric case take the invariant projection of the input under $\sigma\tau$, giving the factor two.
+
+\emph{Independence on the energy arc.}
+On these curves $E$ maps $U=\{\operatorname{Im}E<0\}\cap C^+$ bijectively onto the lower half plane. Indeed the number of preimages there counted with multiplicity is constant and equals one near infinity by the cubic pole, with $\pi/3<\arg w<2\pi/3$ in the pole chart. The real sheet has positive velocity and the other two points over each finite real energy are simple and nonreal. Thus the inverse extends continuously and injectively to the compactified closed half plane, with boundary $P_\lambda$ and $P_\infty$. Its image is a closed disk meeting the old boundary only at infinity. Positive velocity and this description persist nearby by compactness and the pole chart. Represent the old cycles off this disk, detouring along its exterior, and project by symmetry when required.
+
+Every component of $H$ is harmonic on $U$, continuous on its closure and zero at infinity. The local curvature terms depend on finite jets at the contact point on the old boundary, away from the disk. The period terms use $w_\gamma(P)=\int_\gamma *dG(\cdot,P)$ up to sign, with $*$ the rotation of one-forms by a right angle. As the Green pole crosses such a cycle its conjugate period jumps by $\pm2\pi$ per crossing, by the logarithmic singularity. Equivalently, moving the representative off the pole defines harmonic continuations differing by locally constant multiples of $2\pi$. Thus $dH$ is single-valued throughout the interior of the half. The increments of a continued conjugate period around a loop are, up to sign, $2\pi$ times intersection with the corresponding cycle. The local jets have zero increments.
+
+For any nonzero row $l$, the period part of $lH$ involves a nonzero real combination of old cycles. Indeed the differentials of independent ratios as functions of the period vector are independent, and at ten the ratio included in $b$ is independent of the two in $R$. At eleven the projection leaves the periods on negative cycles unchanged. The intersection form is nondegenerate since the half has one boundary. Thus $lH$ has a nonzero increment on some loop. If $lH(P_\lambda)$ were constant it would vanish by its limit at infinity. The maximum principle would give zero on $U$, and unique continuation would give $l\,dH=0$ everywhere, a contradiction. Consequently the derivatives of $H(P_\lambda)$ span $\mathbb R^d$. Choose $d$ distinct nonzero energies where they are independent.
+
+\emph{Simultaneous prescription.}
+For positive integers $N$ put $b=b_0+x/N$, $s_i=t_i/N$. Write $b_\delta,R_\delta$ for the values after cutting. Uniformly on compact boxes near the selected energies with $t_i>0$,
+\[
+ \begin{aligned}
+ N(b_\delta-b_0)&\longrightarrow x+\sum_i t_i A_i,\\
+ N(R_\delta-R(b_0))&\longrightarrow DR(b_0)x+\sum_i t_i B_i,\\
+ 2\pi N a_i/T_\delta&\longrightarrow 2\pi t_i\phi(P_{\lambda_i})/T .
+ \end{aligned}
+\]
+Here $T$ on the right is its starting value. The limits follow from the uniform Green expansion and differentiability of the response at the starting data. Take the last targets equal to one. Eliminating $x$ by the first block and $t_i$ by the last, the variable part of the middle block becomes
+\[
+ -\frac{qT}{2\pi}\sum_i H(P_{\lambda_i}).
+\]
+It has invertible derivative at the chosen energies. Hence the limit map is locally invertible there. Take the first block zero, and the middle block at its corresponding limit value. For large $N$ perturb these targets by $o(1)$ so the unscaled old ratios, including the one in $b$ at ten, are rational, leaving the curvature targets zero. This uses rational approximation to $o(1/N)$ with unrestricted denominators. Degree on a small neighborhood of the limiting solution gives the exact targets. For larger genus add further slit orbits of scales $t_j/N^2$, using zero once if needed for symmetry. Scale their period equations by $N^2$ with targets one. They add invertible diagonal equations and disappear from the preceding limits. The other inflections stay simple as before. This proves periodicity and the asserted maxima.

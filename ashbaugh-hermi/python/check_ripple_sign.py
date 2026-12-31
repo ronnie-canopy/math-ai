@@ -1,10 +1,10 @@
-"""Interval certificate for the finite angular comparisons in the heat draft.
+"""Interval certificates for angular comparisons and the motion of a disc and square.
 
 Python with python-flint and SciPy. SciPy only proposes brackets.
 The project check is separate from this proof.
 """
 from flint import arb, ctx
-from scipy.special import jnp_zeros
+from scipy.special import jnp_zeros, jn_zeros
 
 if not __debug__:
     raise RuntimeError("Run with assertions enabled")
@@ -102,5 +102,38 @@ def verify():
     print("PASS")
 
 
+def check_crossing():
+    # Only existence of distinct modes is needed for both partial sums.
+    def bracket(order, proposal):
+        radius = arb("1e-11")
+        left, right = arb(str(proposal))-radius, arb(str(proposal))+radius
+        assert left.bessel_j(order)*right.bessel_j(order) < 0
+        return left.union(right)
+
+    z = bracket(0, jn_zeros(0, 1)[0])
+    assert 0 < z < pi  # J_0 decreases up to the first J_1 zero, beyond pi.
+    energy = z*z
+    disc, square = [], []
+    prev = z
+    for j, x in enumerate(jn_zeros(1, 10), 1):
+        r = bracket(1, x)
+        assert r > prev
+        prev = r
+        gap = r*r-energy
+        disc.append((gap, 8*energy*r*r/gap**3))
+        m = 2*j
+        square.append((energy*(m*m-1)/2, 64*m*m/(pi**2*(m*m-1)**3)))
+
+    for freq, modes, low, high in [
+        (10, disc, ".4604", ".4607"), (10, square, ".4501", ".4503"),
+        (100, disc, ".0169", ".0172"), (100, square, ".0173", ".0175"),
+    ]:
+        lower = sum(w*g*g/(g*g+freq**2) for g, w in modes)
+        upper = 1-sum(w*freq**2/(g*g+freq**2) for g, w in modes)
+        assert arb(low) < lower < upper < arb(high)
+        print("disc" if modes is disc else "square", freq, lower, upper)
+
+
 if __name__ == '__main__':
     verify()
+    check_crossing()

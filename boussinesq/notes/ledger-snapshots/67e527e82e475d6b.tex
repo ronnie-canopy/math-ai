@@ -1,0 +1,30 @@
+% bsq_2_floquet_three_point.tex Theorem 5.9 thm:finitemotion
+Let $q_1,q_0\in L^2(\R/\mathbb Z)$ be complex valued. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $\operatorname{osc}_n=0$ for all but finitely many $n$.
+\item[(ii)] $q_1$ and $q_0$ are smooth, and $L_3$ commutes with a differential operator with smooth coefficients of period one whose order is positive and not divisible by three.
+\end{enumerate}
+The pairs with these properties are dense in $E_w$ for every weight $w$. If $q_1$ and $p=-iq_0$ are real, then positive $n$ suffice in (i), and the real pairs with these properties are dense among the real pairs in $E_w$.
+
+\emph{From (i) to (ii).} By Theorem~\ref{thm:orbitsmooth}(ii) the coefficients are smooth, so Lemma~\ref{lem:threepoint}(iii) and Theorem~\ref{thm:threepointasym} apply; they do not need real coefficients. For large $|n|$, \eqref{eq:oscbeta} gives $b_n^\pm=0$, so $\mathsf K$ is a scalar matrix at $z_n^*$. Hence its discriminant vanishes there at least to second order, and exactly
+to second order by Theorem~\ref{thm:threepointasym}(iii). So near $z_n^*$ the eigenvalues $\kappa_1,\kappa_2$ of $\mathsf K$ are analytic with $\kappa_1-\kappa_2$ vanishing to first order, and the eigenprojection $(\mathsf K-\kappa_2)/(\kappa_1-\kappa_2)$ is analytic too. Thus the three multipliers and their eigenprojections
+continue analytically through all but finitely many zeros of $\mathcal E_{\mathbf M}$.
+
+Take the three-sheeted covering of the $\lambda$-plane given by the multipliers, separate the sheets at these zeros, and fill in the punctures over the finitely many others. On the circles $|\lambda|=R_m$ the multipliers are relatively close to $e^{\omega^{k-1}\zeta}$, by Lemma~\ref{lem:threepoint}(iii), so one turn permutes them cyclically. The
+covering is therefore connected and has one point $P_\infty$ at infinity, with local parameter $\lambda^{-1/3}$. It is a compact Riemann surface. Let $\Pi_P(x)$ be the eigenprojection of $\mathbf M_x$ at the point $P$. It equals the adjugate matrix of $\rho-\mathbf M_x$ divided by the derivative of the characteristic polynomial, which
+does not depend on $x$. So $\Pi_P(x)$ is meromorphic away from $P_\infty$, with finitely many poles of orders bounded in $x$. By the Riemann--Roch theorem there is, for every large $m$ not divisible by three, a function $h$ with a pole of order $m$ at $P_\infty$, no other poles, and zeros that cancel those of $\Pi_P(x)$. Then
+\[
+ J(x,\lambda)=\sum_{P\text{ over }\lambda}h(P)\Pi_P(x)
+\]
+is entire in $\lambda$. By Lemma~\ref{lem:threepoint}(iii) it is $O(|\lambda|^{(m+2)/3})$ on the circles, so it is a polynomial in $\lambda$ with smooth periodic coefficients. Write its first row as $J_{1,j+1}=\sum_l\alpha_{jl}(x)z^l$, $j=0,1,2$, and put $T=\sum\alpha_{jl}\partial^jL_3^l$. On the solutions of $L_3\psi=z\psi$ the operator $T$ multiplies the Floquet
+solution at $P$ by $h(P)$, so $[T,L_3]$ vanishes on them for all but countably many $z$. Every differential operator is a unique combination of the $\partial^jL_3^l$, $j\le2$, with functions as coefficients on the left, and the jets of the solutions are arbitrary. Hence $[T,L_3]=0$. Near $P_\infty$ the function $h$ has different values
+on the three sheets, so $T$ is not a polynomial in $L_3$. If the order of $T$ is divisible by three, its leading coefficient is constant, and we subtract a multiple of a power of $L_3$. After finitely many steps the order is not divisible by three, and it is positive.
+
+\emph{From (ii) to (i).} Let $T$ be the commuting operator, of order $m$, with leading coefficient $a$, a constant. On the jets of the solutions of $L_3\psi=z\psi$ at $x$ it acts by a matrix that commutes with $\mathbf M_x$. After conjugation with $\operatorname{diag}(1,\zeta,\zeta^2)$ and division by $a\zeta^m$, this matrix tends to the $m$-th power of a
+cyclic permutation matrix as $\zeta\to\infty$. Since $3\nmid m$, it has simple spectrum for large $|\lambda|$, so $\mathbf M_x$ is diagonalizable. At a zero of $\mathcal E_{\mathbf M}$ the minimal polynomial of $\mathbf M_x$ then has degree at most two, the rows $e_1^T$, $e_1^T\mathbf M_x$, $e_1^T\mathbf M_x^2$ are dependent, and $\mathfrak D(\lambda,x)=0$ for every $x$. By
+Theorem~\ref{thm:threepointasym}(i), (iii) this zero is $\mu_n(x)$ for every $x$.
+
+\emph{Density.} Let $u\in E_w$, $R=\max(1,4\|u\|_w)$, and take $F$ and $N$ from the proof of Theorem~\ref{thm:orbitsmooth}. Let $y_M$ be the truncation of $F(u)$ to the frequencies $|k|\le M$, $M\ge N$. Then $\|y_M\|_w\le R/2$, so $y_M=F(u_M)$ with $\|u_M\|_w\le R$, and $\|u_M-u\|_w\le2\|y_M-F(u)\|_w\to0$. For $u_M$ all $\beta_n^\pm$ with $|n|>M$
+vanish, hence $\operatorname{osc}_n=0$ for these $n$ by \eqref{eq:oscbeta}. A finite set of low Fourier coefficients of $u$ can be kept fixed.
+
+\emph{Real pairs.} By the symmetry in the proof of Lemma~\ref{lem:threepoint}(i), $\mathbf M_x(\bar\lambda)$ has a two-dimensional eigenspace if $\mathbf M_x(\lambda)$ has one. If $\operatorname{osc}_n=0$ for a large $n>0$, this holds at $\mu_n$ and hence at $\bar\mu_n$, which is then $\mu_{-n}(x)$ for every $x$. For the density use the map $F$ of part (iii) of the proof of Theorem~\ref{thm:orbitsmooth}.

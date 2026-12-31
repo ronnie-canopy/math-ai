@@ -6,6 +6,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -58,20 +59,13 @@ Stirling's formula with remainder, for real arguments, gives
  (\pi d)^{1/d}<G_d<(\pi d)^{1/d}\exp\frac1{3d^2}.
 \end{equation}
 
-\begin{theorem}\label{main}
-Inequality \eqref{polya} holds for every open $\Omega\subset\R^d$ of finite
-volume in each of the following ranges.
-\begin{enumerate}
-\item[(a)] $d\ge1$ and $k^{2/d}\le\dfrac{\ee^2}{12\,(G_d-1)}$.
-\item[(b)] $d\ge5$ and $k\le\exp(d\,h(a_d))$, where $a_d>0$ is the unique
-solution of $(a+\tfrac12)^2\ee^{2-2h(a)}=G_d$. This range contains the one in (a).
-\item[(c)] $d\ge10$ and $k\le\Bigl(\dfrac{d}{2\log(\pi d)}\Bigr)^{d/2}$.
-\end{enumerate}
-The largest $k$ allowed in (a), call it $K_d$, satisfies
-$\log K_d=\frac d2\bigl(\log d-\log\log d+2-\log12+o(1)\bigr)$.
-\end{theorem}
+\begin{corollary}\label{main}
+Let $d\ge5$. Inequality \eqref{polya} holds for every open $\Omega\subset\R^d$ of finite
+volume and all $k\le\exp(d\,h(a_d))$, where $a_d>0$ is the unique
+solution of $(a+\tfrac12)^2\ee^{2-2h(a)}=G_d$.
+\end{corollary}
 
-The logarithm in (c) comes from discarding the eigenvalues above $\lambda_k$.
+Here $\exp(2h(a_d))$ is of order $d/\log d$ for large $d$. Theorems~\ref{low} and \ref{power} below give longer ranges, with the help of a computer. The logarithm comes from discarding the eigenvalues above $\lambda_k$.
 The next theorem removes it. Let $\mathcal A$ be the area under a standard
 Brownian excursion of duration one, and put
 \[
@@ -160,7 +154,7 @@ proofs for all $k$ on bounded simply connected planar domains \cite{TW} and for 
 
 He, Tang and Wang \cite[Theorem~1, Corollary~2]{HTW} announce the strict inequality for every $k$ on every open set of finite positive volume in all sufficiently large
 dimensions. They also state an explicit version for $d\ge10^8$ \cite[Remark~3(3)]{HTW}, and report that both are formalized in Lean. If correct, this contains Theorem~\ref{nolog}(ii) and Theorem~\ref{first}, and it leaves the explicit
-ranges in Theorems~\ref{main}, \ref{nolog}(i), \ref{power} and \ref{comm} of interest for $d<10^8$. It does not contain the additive constant in Theorem~\ref{eig}.
+ranges in Theorems~\ref{nolog}(i), \ref{power} and \ref{comm} of interest for $d<10^8$. It does not contain the additive constant in Theorem~\ref{eig}.
 
 For arbitrary bounded domains, Freitas \cite[Theorem~1]{F} used the Faber--Krahn inequality on two nodal domains to obtain \eqref{polya} for
 \begin{equation}\label{Fd}
@@ -201,7 +195,7 @@ For smooth bounded $\Omega$ Perreault \cite{Per} obtains \eqref{polya} for all $
 \begin{table}[ht]
 \begin{tabular}{rrrrr}
 \toprule
-$d$ & $2F_d$ & Theorem \ref{main}(b) & criterion, rate $\pi\ee d/6$ & criterion, ball trace\\
+$d$ & $2F_d$ & Corollary \ref{main} & criterion, rate $\pi\ee d/6$ & criterion, ball trace\\
 \midrule
 4 & 6 & -- & -- & 14 \\
 5 & 10 & 1 & -- & 50 \\
@@ -225,7 +219,7 @@ dimensions two and three the criterion gives no index beyond those covered by $2
 \end{table}
 
 \subsection*{Organization}
-Section~\ref{sec:heat} recalls the heat trace estimate, from which Theorems~\ref{eig} and \ref{main} are derived in Sections~\ref{sec:eig} and \ref{sec:main}. Section~\ref{sec:nolog} contains the criterion and the proof of Theorem~\ref{nolog}. Sections~\ref{comp} and \ref{unif} describe the computations for Theorems~\ref{low} and \ref{power}. Theorems~\ref{comm} and \ref{first} are proved in Section~\ref{sec:comm}, and the averaging over cones, which completes the proof of Theorem~\ref{low}, is in Section~\ref{sec:cones}.
+Section~\ref{sec:heat} recalls the heat trace estimate, from which Theorem~\ref{eig} and Corollary~\ref{main} are derived in Section~\ref{sec:eig}. Section~\ref{sec:nolog} contains the criterion and the proof of Theorem~\ref{nolog}. Sections~\ref{comp} and \ref{unif} describe the computations for Theorems~\ref{low} and \ref{power}. Theorems~\ref{comm} and \ref{first} are proved in Section~\ref{sec:comm}, and the averaging over cones, which completes the proof of Theorem~\ref{low}, is in Section~\ref{sec:cones}.
 
 \section{The heat trace bound}\label{sec:heat}
 We recall an estimate from \cite{H}, with a short proof.
@@ -308,16 +302,12 @@ hence $\Phi(\kappa)=\frac{2\pi}{\ee}\kappa^2+\frac{\pi\ee}6+o(1)$ as
 $\kappa\to\infty$. So $c_1\le2\pi/\ee$, and $c_2\le\pi\ee/6$ when
 $c_1=2\pi/\ee$.\qed
 
-\section{Proof of Theorem \ref{main}}\label{sec:main}
+\begin{proof}[Proof of Corollary \ref{main}]
 The equality in \eqref{polya} is $4\pi^2\omega_d^{-2/d}=4\pi\Gamma(1+\frac d2)^{2/d}$
-with $\omega_d=\pi^{d/2}/\Gamma(1+\frac d2)$. In \eqref{G} apply
+with $\omega_d=\pi^{d/2}/\Gamma(1+\frac d2)$. For \eqref{G} apply
 $1<\Gamma(1+x)/(\sqrt{2\pi x}\,(x/\ee)^x)<\ee^{1/(12x)}$ with $x=d/2$.
 In particular $G_d>1$.
-
-(a) By \eqref{eigbound} it suffices that
-$\frac{2\pi d}{\ee}(G_d-1)k^{2/d}\le\frac{\pi\ee d}6$.
-
-(b) By \eqref{eigbound} it suffices that $\Phi(k^{1/d})\ge\frac{2\pi}\ee G_dk^{2/d}$.
+By \eqref{eigbound} it suffices that $\Phi(k^{1/d})\ge\frac{2\pi}\ee G_dk^{2/d}$.
 With $k^{1/d}=\ee^{h(a)}$ this is $q(a):=(a+\frac12)^2\ee^{2-2h(a)}\ge G_d$. Here
 \[
  (\log q)'(a)=2\Bigl(\frac1{a+1/2}-\int_a^{a+1}\frac{dx}x\Bigr)<0
@@ -325,16 +315,8 @@ With $k^{1/d}=\ee^{h(a)}$ this is $q(a):=(a+\frac12)^2\ee^{2-2h(a)}\ge G_d$. Her
 by strict convexity of $1/x$, while $q(0)=\ee^2/4$ and $q(\infty)=1$. The
 upper bound in \eqref{G} decreases for $d\ge1$. At $d=5$ it is below
 $1.76<\ee^2/4$. So $a_d$ exists and is unique for $d\ge5$, and
-the condition is $a\le a_d$. If $k$ satisfies the condition in (a), the
-second inequality in \eqref{eigbound} shows that it satisfies the condition here.
-
-(c) Let $x_0=\frac1d\log(\pi d)$ and $x=x_0+\frac1{3d^2}$. By \eqref{G},
-\[
- \frac{G_d-1}{x_0}<\frac{\ee^x-1}x\cdot\Bigl(1+\frac1{3d\log(\pi d)}\Bigr).
-\]
-Both factors decrease in $d\ge1$, and at $d=10$ the product is less than
-$1.21<\ee^2/6$. Hence $\frac1{2x_0}<\frac{\ee^2}{12(G_d-1)}$ and (a) applies.
-The asymptotic formula follows from $G_d-1=\frac{\log(\pi d)}d(1+o(1))$.\qed
+the condition is $a\le a_d$. As $a\to\infty$ the expansion of $h$ above gives $\log q(a)\sim1/(12a^2)$, while $\log G_d\sim\log(\pi d)/d$. Hence $a_d^2\sim d/(12\log d)$ and $\exp(2h(a_d))\sim\ee^2a_d^2$.
+\end{proof}
 
 \section{Removing the logarithm}\label{sec:nolog}
 Write $R_2(z)=\sum_j(z-\lambda_j)_+^2$. Harrell and Stubbe \cite{HS} and Harrell

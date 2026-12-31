@@ -14,12 +14,13 @@
 \newcommand{\ee}{\mathrm e}
 \newcommand{\Tr}{\operatorname{Tr}}
 \title[Weak fields and position memory]{Weak fields and position memory}
-\date{Draft of December 28, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 31, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 35K08, 49R05, 60J65, 81Q15}
 \keywords{Ashbaugh--Benguria inequality, Neumann eigenvalues, isoperimetric inequality, position autocovariance, restricted diffusion, heat kernel, polarizability}
 \begin{document}
 \begin{abstract}
-We compare the response of a confined particle to a weak uniform field, and the time for which it remembers its starting position, among domains in $\R^d$. For Dirichlet conditions at fixed first eigenvalue the ball minimizes the second-order response and all its resolvent shifts. The inequality contains the sharp Ashbaugh--Benguria bound for the ratio of the first two eigenvalues. For Neumann conditions at fixed volume the analogous inequality contains the Szeg\H o--Weinberger bound. We then compare the autocovariance of the position at each time. For both boundary conditions it is larger for every rectangular box than for the ball, and the ratio increases strictly in time. For noncircular reflecting domains of the same area sufficiently close to the disc in $H^{12}$ the ratio also increases strictly at all times. The proof treats all Fourier modes by heat kernel comparison and variational bounds.
+We compare the response of a confined particle to a weak uniform field, and the time for which it remembers its starting position, among domains in $\R^d$. For Dirichlet conditions at fixed first eigenvalue the ball minimizes the second-order response and all its resolvent shifts, also when a nonnegative potential is present. The inequality contains the sharp Ashbaugh--Benguria bound for the ratio of the first two eigenvalues. For Neumann conditions at fixed volume the analogous inequality contains the Szeg\H o--Weinberger bound. We then compare the autocovariance of the position at each time. For both boundary conditions it is larger for every rectangular box than for the ball, and the ratio increases strictly in time. For noncircular reflecting domains of the same area sufficiently close to the disc in $H^{12}$ the ratio also increases strictly at all times. The proof treats all Fourier modes by heat kernel comparison and variational bounds.
+For a small sinusoidal translation the comparison with the ball reverses at some frequency. For smooth convex nonballs and boxes the reversal persists at all sufficiently high frequencies.
 \end{abstract}
 \maketitle
 
@@ -43,6 +44,12 @@ Let $B$ be the ball with the same first Dirichlet eigenvalue as $U$, and let $G=
 \end{equation}
 If equality holds for one $s$, then $U$ is a ball up to a set of zero capacity.
 \end{theorem}
+Corollary~\ref{potential} extends this to nonnegative potentials in $U$, with the same ball.
+Subsection~\ref{frequency} applies the comparison to the cost of moving
+the domain, averaged over directions. At fixed first eigenvalue the
+ball maximises this cost at low frequencies for each comparison pair.
+The area under the response curve is independent of shape, which
+forces the opposite order on some interval.
 
 The function $F_B$ has a pole at $-G$. Hence \eqref{field} implies $\Delta_2\le G$, which is the sharp inequality of Ashbaugh and Benguria for $\lambda_2/\lambda_1$ (Corollary~\ref{ab}).
 
@@ -193,16 +200,34 @@ is positive. The maximum principle gives $V\le0$. Finally
 Outside the ball the constant extension gives the same inequality.
 
 \subsection{Comparison of the ground states}
-By the single-crossing comparison of Chiti \cite{Chitifield},
-the symmetric decreasing rearrangement of $\psi$ has no more
-squared mass inside any centered ball than $z$, extended by zero.
-For rough domains one may first exhaust by smooth connected
-subdomains. Their first eigenvalues converge by the variational
-principle, and the normalized positive ground states converge in
-$L^2$ after extension by zero by compactness and simplicity.
-The comparison balls converge by scaling. Rearranging can only
-increase the enclosed mass. Thus
-$D(u)=\int_{|x|<u}(z^2-\psi^2)\,dx\ge0$ with zero extensions.
+For zero extensions put $D(u)=\int_{|x|<u}(z^2-\psi^2)\,dx$.
+We give a direct identity for this difference, valid about any
+choice of origin. Allow already a bounded potential $V\ge0$ in
+$U$, taking $\lambda$ to be the ground level of $-\Delta+V$ and
+matching it with the ordinary ball as before.
+
+For $0<u<R$ set $a=\int_{|x|<u}z^2\,dx$, $h(r)=\mathbf1_{r<u}-a$
+and $w=r^{d-1}z^2$. On the ball choose the radial multiplier
+\[
+ b(R)=0,\qquad b'(r)=-\frac{2}{w(r)}\int_0^r w(t)h(t)\,dt .
+\]
+The integral increases and then decreases to zero, so $b\ge0$.
+At the wall $b'=O(R-r)$ and $b=O((R-r)^2)$. Extend $b$ by zero.
+Testing the equation with $b\psi$ gives
+\[
+ D(u)=a\int_{U\setminus B}\psi^2+
+ \int_{U\cap B} b\left(\left|\nabla\psi-\psi\nabla\log z\right|^2+
+ V\psi^2\right)\ge0 .
+\]
+Indeed on $B$ put $P=b\nabla\log z+\nabla b/2$. Then
+$\operatorname{div}P=-b(\lambda+|\nabla\log z|^2)-h$ by the
+two radial equations. Subtract the integral of
+$\operatorname{div}(\psi^2P)$ from the weak equation to
+complete the square. The zero extension of $P$ is Lipschitz,
+since $b'$ is continuous at $u$, $P=O(r)$ at zero and
+$P=O(R-r)$ at the wall with bounded one-sided derivatives.
+Thus there is no boundary term even for rough $U$. For $u\ge R$
+the assertion follows from normalization.
 Integration by parts gives
 \begin{equation}\label{remainder}
  F_U(s)-F_B(s)\ge\int_0^\infty\Phi'(u)D(u)\,du
@@ -214,6 +239,19 @@ eigenvalue then makes the extended ground state a ball ground
 state, so the omitted set has zero Sobolev capacity. This proves Theorem~\ref{thmfield}.\qed
 
 \subsection{Consequences}
+The proof allows a potential. Let $V\ge0$ be bounded and measurable on $U$, and define $\lambda$, $\psi$, $\Delta_j$ and $F_{U,V}$ as before with $-\Delta+V$ in place of $-\Delta$.
+\begin{corollary}\label{potential}
+Let $B$ be the ball with $\lambda_1(B)=\lambda$, and let $G$ be its gap. Then
+$F_{U,V}(s)\ge F_B(s)$ for $s>\max(-\Delta_2,-G)$. Equality for one $s$ holds only if $V=0$ almost everywhere and $U$ is a ball up to a set of zero capacity.
+\end{corollary}
+\begin{proof}
+The ground state is simple and positive, and the ground-state identity
+$\langle Q\psi,(-\Delta+V-\lambda)Q\psi\rangle=\int_U|\nabla Q|^2\psi^2$ is unchanged. This gives \eqref{Phi} with the same $g$, which depends only on $B$ and $s$.
+The radial identity above gives $D\ge0$ also in this setting,
+so \eqref{remainder} holds. In case of equality $U\subset B$ as before. Then $\lambda=\lambda_1(B)\le\lambda_1(U)\le\int_U|\nabla\psi|^2=\lambda-\int_UV\psi^2$. Hence $V=0$, and Theorem~\ref{thmfield} applies.
+\end{proof}
+The pole at $-G$ gives again the gap bound of Ashbaugh and Benguria for nonnegative potentials \cite{AB}.
+
 \begin{corollary}[Ashbaugh and Benguria \cite{AB}]\label{ab}
 $\lambda_2(U)\le\lambda_2(B)$.
 \end{corollary}
@@ -271,6 +309,134 @@ The two values are known.
 They follow from Grebenkov's Table~A.1 \cite[p.~30]{Grebenkovmemory} after
 normalizing by the surviving signal, and the second also from the
 polarizability of a spherical quantum dot \cite[p.~5]{Pedersen}.
+
+\subsection{A change of order with frequency}\label{frequency}
+Return to the ordinary Dirichlet Laplacian on a bounded connected
+open set $U$. Translate the set by $a e\sin(\nu t)$ in a unit
+direction $e$. Consider the fraction of the free action retained as
+$a\to0$, averaged over an orthonormal frame of directions, and then
+let the number of periods tend to infinity at fixed $\nu>0$.
+By \cite[Theorem~1.1]{moving} this limit is
+\begin{equation}\label{action}
+ \mathcal R_U(\nu)=\frac1d\sum_{j\ge2}W_j\Delta_j
+             \frac{\Delta_j^2}{\Delta_j^2+\nu^2}.
+\end{equation}
+Indeed the ground-state transitions in the formula there tend to
+the displayed terms. Their limiting weights sum to one by the
+ground-state identity applied to $x_i\psi$, so all other transitions
+together have vanishing weight.
+
+\begin{theorem}\label{cross}
+Let $B$ have the same first eigenvalue $\lambda$ as $U$. Unless $U$
+is a ball up to zero capacity, $\mathcal R_U<\mathcal R_B$ for all
+sufficiently small positive frequencies, and $\mathcal R_U>\mathcal R_B$
+on some open interval of frequencies. For every $s>0$,
+\[
+ \int_0^\infty\frac{2s}{\pi(s^2+\nu^2)}
+ \frac{\mathcal R_B(\nu)-\mathcal R_U(\nu)}{\nu^2}\,d\nu
+ =\frac{F_U(s)-F_B(s)}d>0 .
+\]
+If $U$ is also smooth and convex, or is a rectangular box,
+then $\mathcal R_U>\mathcal R_B$ at all sufficiently large frequencies.
+\end{theorem}
+\begin{proof}
+Subtract \eqref{action} from one and divide by $\nu^2$. The limit
+at zero is $F_U(0)/d$. Integration against the displayed probability
+density replaces $\Delta_j/(\Delta_j^2+\nu^2)$ by $1/(\Delta_j+s)$
+by partial fractions, including $s=\Delta_j$ by continuity.
+Thus Theorem~\ref{thmfield} gives both the low-frequency and the
+averaged comparison. On the other hand,
+\[
+ \int_0^\infty\mathcal R_U(\nu)\,d\nu
+ =\frac{\pi}{2d}\sum_{j\ge2}W_j\Delta_j^2
+ =\frac{2\pi\lambda}{d}.
+\]
+Indeed $(-\Delta-\lambda)(x_i\psi)=-2\partial_i\psi$ weakly with
+right side in $L^2$, so Parseval applies. The integral is the same
+for $B$, forcing the reversal by continuity.
+
+For a smooth boundary we claim
+\begin{equation}\label{fastresponse}
+ \mathcal R_U(\nu)=
+ \frac{2\sqrt2}{d\,\nu^{3/2}}\int_{\partial U}|\partial_n\psi|^2\,dS
+ +o(\nu^{-3/2}).
+\end{equation}
+Put $H=-\Delta_U-\lambda$. The same commutator gives
+$\mathcal R_U=(4/d)\sum_i\operatorname{Re}
+\langle h_i,(H+i\nu)^{-1}h_i\rangle$ with $h_i=\partial_i\psi$
+and the inner product linear in the second entry. Write $h=h_i$ and
+$q=\sqrt{i\nu}$ with positive real part. In inward normal coordinates
+$(y,r)$ near the boundary put
+$w(y,r)=\chi(r)h(y,0)\ee^{-qr}$, with $\chi=1$ near zero and supported
+in the collar. The function $(h-w)/(i\nu)$ has zero trace. Since
+$(-\Delta-\lambda)h=0$ in the interior and the second normal derivative
+of the exponential cancels $i\nu$, we have
+\[
+ \|(-\Delta-\lambda+i\nu)w\|_2=O(|q|^{1/2}).
+\]
+Indeed the remaining terms are bounded by
+$C(1+|q|)\ee^{-r\operatorname{Re}q}$. The resolvent norm is at most
+$1/\nu$, so $(H+i\nu)^{-1}h=(h-w)/(i\nu)+O_{L^2}(\nu^{-7/4})$.
+As $\langle h,w\rangle=q^{-1}\int_{\partial U}h^2\,dS+O(|q|^{-2})$,
+taking real parts gives \eqref{fastresponse}.
+
+Frank and Larson \cite[Theorem~1.1, $q=2$]{FLnormal} give the sharp
+lower bound $2\lambda/R$ on the boundary integral, where $R$ is the
+radius of $B$. For clarity we justify strictness for convex nonballs.
+The function $\lambda_1^{-1/2}$ is concave under Minkowski interpolation
+\cite[Theorem~1.3]{FLnormal}. Along $(1-t)U+tB$ its endpoint values
+agree. At zero its right derivative is
+\[
+ \frac{R}{2\lambda^{3/2}}\int_{\partial U}|\partial_n\psi|^2\,dS
+ -\lambda^{-1/2}
+\]
+by the Hadamard formula for parallel expansion and scaling.
+If this vanishes the function is constant. But at the ball, in the
+direction of $U$, its derivative is
+$\lambda^{-1/2}(\bar h_U/R-1)$, where $\bar h_U$ is the spherical
+average of the support function of $U$. Indeed for a smooth support
+function the normal velocity is $h_U-R$ and the ball normal derivative
+is constant. Uniform approximation of the support function gives the
+same formula in general. One can average over small rotations and
+add a small ball. An error $\epsilon$ in support changes the interpolated
+bodies at distance $t$ from the ball by inclusions up to dilations
+$1+O(t\epsilon)$ since they contain a fixed centred ball for small $t$.
+By Brunn--Minkowski applied to rotational averages,
+$|B_{\bar h_U}|\ge |U|$, and by strict Faber--Krahn $|U|>|B|$.
+Thus the derivative at the ball is positive, a contradiction.
+
+Finally let the sides of a box be $L_i$ and $e_i=\pi^2/L_i^2$.
+In direction $i$ only even frequencies in that interval contribute.
+Integrating the two sine modes against position gives the response
+\[
+ \frac{64}{\pi^2}\sum_{m=2,4,\ldots}
+ \frac{m^2}{m^2-1}\frac{e_i^2}{(m^2-1)^2 e_i^2+\nu^2}
+ \sim\frac{8\sqrt2}{\pi}\left(\frac{e_i}{\nu}\right)^{3/2}.
+\]
+This is a Riemann sum of mesh $2\sqrt{e_i/\nu}$ with limiting integral
+$\int_0^\infty(1+x^4)^{-1}\,dx=\pi/(2\sqrt2)$ and an integrable
+majorant $C/(1+x^4)$. Since $\sum e_i^{3/2}\ge\lambda^{3/2}/\sqrt d$
+and $R\sqrt\lambda>\pi\sqrt d/2$ by strict inclusion of the ball
+in its circumscribed cube, the average leading coefficient exceeds
+the ball's $4\sqrt2\lambda/(dR)$.
+\end{proof}
+
+For the unit disc and the square of the same first eigenvalue the
+reversal is already visible between frequencies 10 and 100.
+\[
+\begin{array}{c|cc}
+ \nu &\text{disc}&\text{square}\\\hline
+ 10 & (0.4604,0.4607)&(0.4501,0.4503)\\
+ 100&(0.0169,0.0172)&(0.0173,0.0175)
+\end{array}
+\]
+The intervals enclose $\mathcal R$. Take ten positive terms each
+in \eqref{action} and in its complement, using the sum of weights
+one. For the disc the weights at gaps $b=j_{1,l}^2-\lambda$ are
+$8\lambda j_{1,l}^2/b^3$ by rescaling the calculation in
+Section~\ref{boxes}. For the square take $e_i=\lambda/2$ in the
+preceding series. The program \texttt{check\_ripple\_sign.py} checks
+the brackets for the Bessel zeros and these bounds in ball arithmetic.
 
 \section{The Neumann problem}\label{neumann}
 \subsection{Proof of Theorem~\ref{thmneumann}}
@@ -1108,6 +1274,9 @@ Ann. of Math. \textbf{135} (1992), 601--628.
 \bibitem{BP} L. Brasco and A. Pratelli,
 \href{https://doi.org/10.1007/s00039-012-0148-9}{Sharp stability of some spectral inequalities},
 Geom. Funct. Anal. \textbf{22} (2012), 107--135.
+\bibitem{FLnormal} R. L. Frank and S. Larson,
+\href{https://arxiv.org/abs/2201.09605}{An inequality for the normal derivative of the Lane--Emden ground state},
+Adv. Calc. Var. \textbf{17} (2024), 255--276.
 \bibitem{FJOK} A. F. Fr\o hlich, S. N. Jespersen, L. \O stergaard and V. G. Kiselev,
 \href{https://doi.org/10.1016/j.jmr.2008.06.009}{The effect of impermeable boundaries of arbitrary geometry on the apparent diffusion coefficient},
 J. Magn. Reson. \textbf{194} (2008), 128--135.

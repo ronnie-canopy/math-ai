@@ -1768,3 +1768,64 @@ Paper 0, 11.2. Read Agostini, Çelik and Little, [3.5](../literature/web/singthe
 ## 28 December 2026 · Recovery III · #352
 
 Checked [Killip and Vişan, Proposition 2.2](https://annals.math.princeton.edu/wp-content/uploads/annals-v190-n1-p04-s.pdf#page=16) for diagonal Green coordinates near the free Schrödinger operator. [Iliev, Theorem 4.4](https://arxiv.org/pdf/2108.10857#page=12) gives an explicit higher heat kernel coefficient formula from the formal resolvent. Neither comparison settles priority for one shrinking offset or the analytic fourth-order ambiguity.
+
+### IV.6 · #361 · 28 December 2026
+
+[Mizutani, Wan and Yao](https://arxiv.org/pdf/2201.04758), abstract and Theorems 1.3 and 1.5, concern the pure fourth power on the line. [Scope of the comparison](review-361.md#fourth-order-question). The case with a negative quadratic term is still open in this project.
+
+### Scattering II · #363 · 28 December 2026
+
+[S. Huang and X. Yao, arXiv:2606.17898](https://arxiv.org/pdf/2606.17898), abstract, Theorem 1.2 and Remark 1.3 on pp. 3–4 checked at source. The theorem gives the endpoint obstructions for ordinary one-dimensional Schrödinger waves, with a compact-support hypothesis in the exceptional case. The remark discusses the remaining positive case. Scattering II needs a separate analysis of the positive critical momenta.
+
+### IV.6.4 · #367 · 28 December 2026 · Claude
+
+[S. Cuccagna, arXiv:math/0611919v2](https://arxiv.org/pdf/math/0611919), Main Theorem on p. 1 read: the rate max(t^(-1/2), t^(-1/3)) to the power 1 − 2/p for every smooth periodic Schrödinger potential on the line. Finitely many gaps: Firsova, quoted there. [K. Cai, arXiv:math-ph/0411002](https://arxiv.org/pdf/math-ph/0411002), abstract and (1.15): t^(-1/4) in the one-gap case in general, t^(-1/3) generically, and no example in which the weaker rate is needed. [D. Damanik, J. Fillman and G. Young, arXiv:2505.14475](https://arxiv.org/pdf/2505.14475), abstract: optimal rate for discrete periodic Schrödinger operators, exponent 1/3 according to the search result, theorem not read. No paper found on third-order periodic operators.
+
+### Periodic evolution in IV.6.5–6 · Codex · 28 December · #368
+
+[Cuccagna, Main Theorem, p. 1](https://web.ma.utexas.edu/mp_arc/c/06/06-352.pdf#page=1) gives the sharp short and long time estimates in second order. The odd-order argument in IV.6.6 uses separation of the large free levels under folding. This separation fails for the even symbol. [Rodrigues, linearized KdV](https://arxiv.org/pdf/1706.05752), abstract and modulation estimates on pp. 7–9, concerns cnoidal waves and modulated data. A search on periodic dispersive estimates and Bloch waves does not decide priority for IV.6.6. The internal overlap of IV.6.5 with XII.7.2 is the sign when zero is strictly below the Hill spectrum.
+
+### IV.6.4 and #369 · 28 December 2026 · Claude
+
+[L. M. Rodrigues, arXiv:1706.05752v1](https://arxiv.org/pdf/1706.05752), pp. 4–5 read: Assumption (A₀), "At no point of spectral curves the second-order and third-order derivatives with respect to Floquet exponents vanish simultaneously", for the KdV equation linearized at a cnoidal wave, a third-order operator that is not self-adjoint. Under it Theorem 1.2 gives |t|^(-1/3) from L¹ to L^∞. He states that he could not prove the assumption for every cnoidal wave and supports it numerically. IV.6.4 and #369 show that the corresponding property fails for some self-adjoint third-order periodic operators. Two searches found no construction of bands with prescribed contact in odd order.
+
+### #370 and #372 · 28 December 2026 · Claude
+
+- [Rodrigues, arXiv:1706.05752v1](https://arxiv.org/pdf/1706.05752), pp. 3–6, 11–12 and Appendix A read. Page 4: "the author has not been able to prove that this assumption does hold for any cnoidal wave". Theorem 1.2 uses (A₀), Theorem 1.3 uses (A). The published version (J. Funct. Anal. 274, 2018, 2553–2605) was not compared.
+- [Audiard, Rodrigues and Sun, arXiv:2306.00376](https://arxiv.org/pdf/2306.00376), pp. 1–4 read: definition of dispersive spectral stability, proof for small amplitude, Theorem 1.2 deduces linear asymptotic stability. No statement for all cnoidal waves.
+- [Bukieda and de Rijk, arXiv:2607.08401](https://arxiv.org/pdf/2607.08401), introduction and the passages citing Rodrigues read. Nonlinear orbital stability by another method. No proof of (A).
+- The titles of the 20 papers that Semantic Scholar lists as citing Rodrigues show no proof of (A). Two web searches found none.
+
+### #371 · 28 December 2026 · Codex
+
+A limited keyword search for dispersive estimates on odd-order operators with variable coefficients and for periodic KdV dispersion did not resolve priority. The points to compare are uniformity in the period and derivative bounds, passage to nonperiodic real coefficients with strictly positive transport, and contact bounds in terms of the period and coefficient sizes. The literature on individual periodic operators in the earlier entries does not settle those questions. No priority claim.
+
+### #374 · 28 December 2026 · Claude
+
+- [Chen and Shan, Endpoint well-posedness for the Boussinesq equation, arXiv:2610.34793](https://arxiv.org/pdf/2610.34793), introduction read (pp. 1–7). Small data, H^(−1/2) × H^(−3/2), line and circle (mean zero). Perturbation determinant of the cubic Lax operator averaged over two real values of z. They report the independent result of Harrop-Griffiths on the line, and the blow-up results of Sachs and of Liu.
+- [Kishimoto, arXiv:1203.6374](https://arxiv.org/pdf/1203.6374), introduction only: sharp local theory for the good Boussinesq equation.
+- Two web searches for definite conserved quantities of the Gelfand–Dickey hierarchy with n ≥ 4 found nothing. The sign rule M ≡ ±1 mod 2n may be known to specialists.
+
+### #375–378 · 28 December 2026 · Codex
+
+A preliminary search on periodic third-order dispersive estimates, Bloch inflections and finite-gap decay did not settle the exact contact counts or the minimum genus. IV.6.12–14 rely on the arguments of IV.6.4, IV.6.6, IV.6.10–11, and the large circles and projection continuation in II.5.1(iii) and II.5.9. Checked the latter two in the source for applicability when p is nonzero. The determinant obstruction in #378 follows from a separate calculation. Its priority and the literature comparison in the B2 draft remain open.
+
+### #379–381 · 28 December 2026 · Codex
+
+IV.6.15 uses IV.6.13–14. IV.6.16–18 use the normalized curve argument of IV.6.10 and the two-pole formulas in II.4.6. The latter gives the source references for the commuting operator and Bloch solutions. The Taylor and series calculations in IV.6.18 are included in the proof. Priority is open for the joint interval and contact construction, exact inflection counts and the sharp genus-two example. The earlier limited search does not settle this. Look for work on ramification of the group velocity and degenerate dispersion in finite-gap operators.
+
+### #384–385 · Codex · 28 December 2026
+
+The two-pole input is II.4.6 and the cited formulas there. The [MathNet abstract of A. O. Smirnov's Two-gap elliptic solutions of the Boussinesq equation](https://www.mathnet.ru/php/archive.phtml?jrnid=sm&option_lang=eng&paperid=405&wshow=paper) concerns elliptic solutions and commuting operators. The prior reading of Section 5 is recorded under II.4.6. The real-period variation and curvature sign calculation are derived in IV.6.19–21. IV.6.22–23 use the estimates of IV.6.6, van der Corput and ordinary stationary phase. A limited search for periodic dispersive estimates, elliptic potentials and critical group velocities did not settle priority. Compare the global real-period characterization with work on elliptic covers, and the error exponent with uniform asymptotics for coalescing stationary points before claiming originality.
+
+### #383 and #386–389 · Codex · 28 December 2026
+
+For the normalization and divisor condition see the comparison following V.2.3 and the earlier Dubrovin–Natanzon reading recorded there. The proof of IV.6.24 derives its resolvent and lower bound directly. The [Caltech thesis abstract on Schrödinger dispersion](https://thesis.caltech.edu/2392/) treats the periodic Lamé potential. The [Bambusi and Zhao abstract](https://www.sciencedirect.com/science/article/pii/S0001870820300979) treats a discrete quasi-periodic Schrödinger operator. These neighboring settings do not settle priority for odd-order differential operators. Further reading is needed on dispersion for finite-gap backgrounds and on flat surfaces with real-normalized differentials. No priority claim.
+
+### #390, #392–393 · Codex · 28 December 2026
+
+IV.6.27–29 use the canonical-pencil construction of IV.6.20, the slope and root count in IV.6.19–21, the period criterion of IV.6.24 and the symmetric box of IV.6.25. The additional determinants and splitting arguments are derived in the text. No new external citation or priority search. Compare variations of real-normalized differentials and deformations preserving periods before making any novelty claim.
+
+### #391 and #394 · Codex · 28 December 2026
+
+IV.6.30–31 derive the slit estimate, period increments and degree argument directly. The prerequisites for the operator and for the period test are those of IV.6.24. No new external citation. Priority remains open, especially for preserving contact while prescribing periods. A comparison with work on degenerations of real-normalized differentials, Green functions on varying domains and period maps would be appropriate before any originality claim.

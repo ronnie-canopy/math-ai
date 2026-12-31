@@ -1,0 +1,53 @@
+% bsq_4_scattering_embedded.tex Theorem 6.28 thm:fullfour
+In genus four, allowing $p\ne0$, every maximum from three through eleven occurs in Theorem~\ref{thm:realcurvedecay}. Three through nine occur both with and without a period, and ten occurs without a period. In particular there are periodic cubics of genus four with sharp decay $|t|^{-1/8}$. The proof is computer-assisted.
+
+We vary the example of Theorem~\ref{thm:eleven}, keeping its notation and writing $D_0=z^3+dz$ for the constant coefficient in $r$. Add
+\[
+ (\ell z,m,nz,o)\quad\text{to }(A,B,C,D_0),\qquad
+ \eta z+\theta r\quad\text{to the numerator of }dk .
+\]
+The principal part at infinity is unchanged. The branch configuration, separation and single real sheet persist. The four holomorphic differentials used in Theorem~\ref{thm:eleven} still form a basis. All six new variables change sign under reflection $(z,r)\mapsto(-z,-r)$.
+
+\emph{Period coordinates.}
+Continue the five upper paths from the symmetric example. Write $L_j=K_j-K_0$ for $j=1,2$ as before and $L_{-j}$ for the corresponding reflected paths, also subtracting $K_0$. These four periods generate the real-normalized period group. Before imposing reality, reflection of the parameters takes $L_j$ to $-\overline{L_{-j}}$, using also conjugation. Thus in the six new directions the linearized normalization conditions are precisely $\operatorname{Im}\dot L_j=0$ for $j=1,2$. On the normalized family put
+\[
+ S=\frac{L_2-L_{-2}}{L_1-L_{-1}},\qquad
+ T_j=\frac{L_j+L_{-j}}{L_1-L_{-1}}\quad(j=1,2).
+\]
+The denominator stays nonzero. Periodicity is equivalent to rationality of all three numbers. Here $S$ is even under reflection of the parameters and both $T_j$ are odd.
+
+\emph{Variational calculation.}
+Expand $v=dE/dk=\sum v_jz^j$ on the real sheet at zero. Form the two rows $P$ of derivatives of $\operatorname{Im}L_1,\operatorname{Im}L_2$, the two rows $Q$ for their real parts, and the four rows $V$ for $v_1,v_3,v_5,v_7$, all in $(\ell,m,n,o,\eta,\theta)$ at zero. With rows stacked in the indicated order, the interval bounds are
+\[
+ \begin{aligned}
+ -5.60\cdot10^{25}&<\det(P,V)<-5.59\cdot10^{25},\\
+ 3.27\cdot10^{13}&<\det(P,V_1,V_2,Q)<3.28\cdot10^{13},
+ \end{aligned}
+\]
+where $V_1,V_2$ are the first two rows of $V$.
+
+For reproducibility, \texttt{check\_genus\_four\_unfolding.py} uses the entire box of Theorem~\ref{thm:eleven}. Expand the real root of $F=0$ through degree seven by formal Newton iteration and differentiate $F_r/(z^2+\alpha+\beta zr+\eta z+\theta r)$ at fixed $z$. For the periods use the same cells and quadrature error rule as in that theorem, with further bisection as needed. In the formula for $K_i$ replace $z^2+\alpha,\beta z$ by $z^2+\alpha+\eta z,\beta z+\theta$. At fixed $s$ with $z=e_i(1-s^2)$ use
+\[
+ \dot e_j=-\dot\Delta(e_j)/\Delta'(e_j),\quad
+ \dot z=z\dot e_i/e_i,\quad
+ \dot T=-(\dot F+F_z\dot z)/F_r
+\]
+at the simple third root, with partial parameter derivatives on the polynomials. The logarithmic derivative of $dz/\sqrt{\Delta(z)}$ is
+\[
+ \frac{\dot e_i}{e_i}+
+ \frac12\sum_{j\ne i}\frac{\dot z-z\dot e_j/e_j}{e_j-z}.
+\]
+Indeed $\dot\Delta(0)=0$ and the $i$th factor in $\Delta(0)\prod_{j=1}^{10}(1-z/e_j)$ is fixed. The disks used for the error bounds exclude zeros of the displayed denominators.
+
+\emph{Curvature and periods.}
+By the first determinant and Theorem~\ref{thm:eleven}, $v_1,\ldots,v_8$ are coordinates on the normalized family. Prepare the curvature at zero as in Theorem~\ref{thm:fulltwo}, this time obtaining a centered polynomial
+\[
+ k^9+\sum_{j=0}^7 u_j k^j .
+\]
+Again the $u_j$ are coordinates: $E_{kk}=v v_z$ and $z_k=v_0\ne0$ give an invertible triangular linearization. There are no other real inflections. Write $\Phi=(S,T_1,T_2)$, and $D_j=\partial_{u_j}\Phi$ at the base point. Reflection fixes the odd-indexed $u_j$ and negates the others. Thus $D_7,D_5$ lie on the $S$-axis, with $D_7\ne0$ by Theorem~\ref{thm:eleven}. The second determinant gives independence of $D_6,D_4$ in the $T$-plane, since at fixed $v_1,v_3$ the two remaining odd velocity coefficients are equivalent to $u_4,u_6$ to first order.
+
+For contact ten take roots $h$ eight times and $-8h$ once. Since $u_7=-36h^2$, the coordinate $S$ varies to order two, giving irrational values arbitrarily near $h=0$. For contact eight take roots $h$ six times and $-h,-2h,-3h$, with $h>0$ small. The locus with one sixfold root is smooth of dimension three there. Its tangent polynomials are precisely the multiples of $(k-h)^5$ of degree at most seven, by differentiating the factorization. The period derivative on the basis $(k-h)^5$ times $k^2,k,1$ has determinant
+\[
+ -5h\det(D_7,D_6,D_4)+O(h^2).
+\]
+Indeed the point in coefficient space is $O(h^2)$ and $D_7,D_5$ are collinear. The period coordinates therefore fill an open set, yielding both rational triples and triples with an irrational coordinate. The remaining maxima are covered by Theorem~\ref{thm:eleven}.

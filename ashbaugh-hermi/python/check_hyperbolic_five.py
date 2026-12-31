@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""H5 interval checks for 1 <= R <= 10, Section 9 of sign-domains.tex.
+"""H5 interval checks for 1 <= R <= 10, Section 4 of every-index.tex.
 
 The explicit tests below one and the higher angular degrees are in check_spherical_ppw.py.
 For 1 <= R <= 4, near() checks the radial barrier for x <= 1/4. exterior() checks the

@@ -1,0 +1,41 @@
+% bsq_4_scattering_embedded.tex Theorem 6.22 thm:seventhprofile
+Consider the rhombic family of Corollary~\ref{cor:seventhshape} near contact seven. At $P_-$ write
+\[
+ \lambda=vk+\alpha k^3+\beta k^5+\gamma k^7+O(k^9),
+\]
+with centered momentum. Let $\phi$ be the full Bloch solution there, including its carrier phase, with mean square one over a period. For $t>0$ put
+\[
+ A=t^{4/7}\alpha,\qquad B=t^{2/7}\beta,\qquad
+ F_{A,B,\gamma}(r)=\frac1{2\pi}\int_\R e^{i(rs-As^3-Bs^5-\gamma s^7)}\,ds .
+\]
+As $t\to\infty$, uniformly in $x,y$ and for bounded $A,B$, the kernel of $e^{-itH_b}$ is
+\[
+ K_t(x,y)=t^{-1/7}\phi(x)\overline{\phi(y)}
+ F_{A,B,\gamma}\big((x-y-tv)t^{-1/7}\big)+O(t^{-2/9}).
+\]
+In particular
+\[
+ \|e^{-itH_b}\|_{L^1\to L^\infty}
+ =t^{-1/7}\|\phi\|_\infty^2\|F_{A,B,\gamma}\|_\infty+O(t^{-3/7}).
+\]
+Here $v,\gamma,\phi$ are evaluated at the current parameters. The error constants may depend on the bound for $A,B$. At contact seven these formulas apply with $A=B=0$.
+
+By Theorem~\ref{thm:maximalcontact}, $\alpha,\beta$ are local coordinates. The seventh coefficient is positive at contact seven by the minimum of the velocity and the exact contact order. Keep it bounded away from zero. The inequalities $G<0$ and $E>0$ of Theorem~\ref{thm:maximalcontact} persist, so the discriminant of Proposition~II.\ref{II-prop:twopole} is strictly negative for nonnegative argument. Each real energy has exactly one real point over it, unramified. A nonreal point cannot have a unit multiplier by the real locus argument in Theorem~\ref{thm:leastcontact}. Hence the unit multiplier is simple. On compact momentum sets the analytic band and its projections therefore depend smoothly on the parameters, by rescaling the cell to a fixed interval. The estimates at large momentum in Theorem~\ref{thm:periodicdecay} are uniform here by the uniform coefficient bounds and periods in a compact subset of $(0,\infty)$. Outside a small fixed neighborhood of $P_-$, Corollary~\ref{cor:seventhshape} and the second derivative estimate thus give $O(t^{-1/2})$.
+
+In the remaining integral of Theorem~\ref{thm:periodicdecay} set $h=t^{-1/7}$ and $k=hs$. Apart from the factor $h/(2\pi)$ the proposed phase is $rs-As^3-Bs^5-\gamma s^7$. On $R\le |s|\le 2R$ for $R$ sufficiently large, the second derivatives of both phases have magnitude at least $cR^5$ for some $c>0$, uniformly in $r$, as long as $|hs|$ is small for the band phase. In fact the phase difference has size $O(h^2R^9)$ and its first two derivatives have the corresponding bounds with a factor $R^{-1}$ per derivative. The periodic amplitude, including the fixed carrier phase, differs from $\phi(x)\overline{\phi(y)}$ by $O(hR)$ in supremum plus total variation on each such interval.
+
+Thus on $R\le h^{-2/9}$ the error before the factor $h$ is
+\[
+ O\big(R^{-5/2}(hR+h^2R^9)\big),
+\]
+by putting the exponential of the phase difference in the amplitude and applying van der Corput's lemma. On bounded $s$ the error is $O(h)$. Beyond $h^{-2/9}$ bound the two integrals separately by $O(R^{-5/2})$ on each dyadic piece, including truncated pieces. Summing and multiplying by $h$ gives $O(h^{14/9})$.
+
+\emph{The norm.} The second derivative estimate with factors $s,s^2$ gives summable bounds $O(R^{-3/2}),O(R^{-1/2})$ for the tails of the first two derivatives of $F$. By truncation the profiles form a compact family in $C_0(\R)$ on the closure of the indicated parameter range. They are real by oddness and nonzero by Fourier inversion in distributions. Their supremum norms therefore have a positive lower bound, and outside a fixed bounded interval all profiles are below half this bound.
+
+For bounded $r$ we have, with $P=\phi(x)\overline{\phi(y)}$ and a uniformly bounded $Q$,
+\[
+ h^{-1}K_t(x,y)=PF(r)+hQF'(r)+O(h^2).
+\]
+With a smooth cutoff near $P_-$, the exterior contributes $h^{-1}O(t^{-1/2})=O(h^{5/2})$ here. The periodic amplitude with fixed carrier has two bounded momentum derivatives uniformly in $x,y$ and the parameters. Retain its linear term, so $Q$ is its derivative at zero divided by $i$. Use smooth dyadic cutoffs. On each large piece in the variable $s/R$ both phases have first derivative of magnitude at least $cR^7$ and derivatives through order three bounded by $CR^7$. Two integrations by parts thus give $O(R^{-13})$ times the $C^2$ norm of the amplitude in this variable. For $R\le h^{-2/9}$ the remaining amplitude after subtraction, including the phase error, has this norm $O(h^2R^2+h^2R^9)$ by Taylor expansion. On the larger pieces the separate bounds sum to $O((h^{-2/9})^{-13}+h(h^{-2/9})^{-12})=o(h^2)$. Bounded $s$ gives $O(h^2)$ directly.
+
+Set $M_F=\|F\|_\infty$. Taylor's inequality gives $|F'|^2\le 2\|F''\|_\infty(M_F-|F|)$ by stepping in the direction increasing the signed value of $F$. Since $|P||F|\le\|\phi\|_\infty^2|F|$ and $\|\phi\|_\infty\ge1$, completing the square gives the upper bound $\|\phi\|_\infty^2M_F+O(h^2)$ for the scaled kernel. For the reverse bound take a maximizer of $|F|$ and choose $x,y$ independently at translates of maxima of $|\phi|$ so the rescaled position is within $O(h)$ of this maximizer. There $|F|=M_F+O(h^2)$ and $F'=O(h)$. The uniform $o(h)$ kernel error excludes the exterior from the supremum for large $t$. This proves the norm formula.

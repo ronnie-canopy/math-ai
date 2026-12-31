@@ -1,0 +1,40 @@
+% bsq_4_scattering_embedded.tex Theorem 6.30 thm:slitcontact
+For the cubics of Theorem~\ref{thm:realcurvedecay}, the possible maxima are exactly three through seven in genus three and three through eleven in genus five. In every genus $g\ge2$ there are periodic examples at each order three through seven, and in every genus $g\ge4$ also at eight and nine. Seven and nine in these ranges can be realized with $p=0$.
+
+\emph{Cutting the half.}
+Take $\Omega=dk$ and its zeros in $C^+$ for $\Dd$. Write $\phi=\operatorname{Im}k$. Choose finitely many interior points $P_j$ with distinct real energies $\lambda_j$ and $dE(P_j)\ne0$. Cut along the slits $[-\delta_j,\delta_j]$ in $z=E-\lambda_j$ and double again. Indeed
+\[
+ z=\delta_j(\zeta+\zeta^{-1})/2,\qquad |\zeta|>1
+\]
+turns the slit into a boundary circle across which $E$ extends by reflection. The genus grows by one per slit, by doubling the Euler characteristic. The pole chart is unchanged. In the new genus $g^{\prime}$ the normalized differential has no real zero by the same positivity argument as before Theorem~\ref{thm:realcurvedecay}, so $g^{\prime}$ of its $2g^{\prime}$ zeros lie in the new half.
+
+Put $s_j=1/\log(1/\delta_j)$ and $s=\max s_j$. With $G$ the positive Dirichlet Green function of the half, singular as $-\log|z|$, the new imaginary part satisfies
+\[
+ \phi_{\delta}=\phi-\sum_j s_j\phi(P_j)G(\cdot,P_j)+O(s^2)
+\]
+off fixed neighborhoods of the slits, with derivatives, including at the boundary after subtraction of the common pole part. The estimates are uniform in compact smooth families with disjoint slit charts. To see this, average the pole of $G$ on each slit against $dz/(\pi\sqrt{\delta_j^2-z^2})$, obtaining $G_j$. Its value there is $1/s_j+O(1)$ by the logarithmic potential of the interval (substitute $z=\delta_j\cos\theta$). Elsewhere off the chart it differs from $G(\cdot,P_j)$ by $O(\delta_j)$. With $G_j$ in the sum, the error vanishes on the old boundary and is $O(s)$ on all the slits. The maximum principle bounds it by $Cs\sum_j s_jG_j$. Reflection and interior estimates give the derivative bounds. Uniformity follows by pulling back to fixed smooth domains and using continuity of the Dirichlet inverse after subtracting the local logarithms. For positive lengths all data vary continuously by the circle charts and the same argument.
+
+In $1<|\zeta|<R_j=\rho/\delta_j$ for fixed small $\rho$ expand
+\[
+ \phi_{\delta}=a_j\log|\zeta|+
+ \sum_{l\ge1}\operatorname{Re}\big(c_l(\zeta^l-\bar\zeta^{-l})\big).
+\]
+At radius $R_j$ the mean is $\phi(P_j)+O(s)$ by the preceding estimate and the mean value property on the circle of radius $\rho/2$ in $z$, up to $O(\delta_j^2)$ from its parametrization. Thus
+\[
+ a_j=s_j(\phi(P_j)+O(s)),\qquad |c_l|\le C R_j^{-l}.
+\]
+On $\zeta=e^{i\theta}$ this gives $dk/d\theta=-a_j+O(\delta_j)$ with all derivatives. Since $E=\lambda_j+\delta_j\cos\theta$, the curvature is $-(\delta_j/a_j^2)(\cos\theta+o(1))$ in $C^1$. The error inside the parentheses is $O(\delta_j/a_j)$, tending to zero since $a_j$ is comparable to $s_j$. The two zeros are simple.
+
+\emph{Keeping contacts and periods.}
+Take a contact of order $M_0$ with all other real inflections simple. Let $u$ be the $M_0-3$ free coefficients of the centered degree $M_0-2$ curvature factor as in Theorem~\ref{thm:fulltwo}. Suppose they are local coordinates. After cutting, these coefficients converge uniformly on a small closed parameter ball, by the contour integrals for the power sums of the zeros on the double. Thus every target near zero is still attained, by invariance of degree. Choose small real roots with sum zero and greatest multiplicity $M-2$ for any $3\le M\le M_0$. Away from this disk the old zeros stay simple by compactness and the common principal part at infinity. This proves the two lists by Theorems~\ref{thm:fulltwo} and~\ref{thm:fullfour} and Corollary~\ref{cor:contactovals}. Here we cut once in genus two and once in genus four. The starting curves have one real sheet with positive velocity by Corollary~\ref{cor:seventhshape} and Theorem~\ref{thm:eleven}. The other two points over each finite real energy are simple and nonreal, allowing arbitrarily many cuts.
+
+For periodicity take cycles generating the old half homology over $\mathbb Q$, avoiding the slit charts. Together with the new oval periods $\pm2\pi a_j$ they generate the new periods over $\mathbb Q$. Indeed the double adds conjugate cycles and differences of arcs between boundary circles and their conjugates. The latter periods vanish since $\phi_\delta$ vanishes at both ends. With finitely many integral generators, rational ratios suffice for periodicity by Theorem~\ref{thm:realcurvedecay}.
+
+Let $T>0$ be one old period and $R$ the ratios of the others to it. Suppose $(u,R)$ are coordinates. Write subscripts $\delta$ for the new values on transported cycles. For $s_j=t_j/N$ with $N$ a positive integer and $t_j$ in compact positive intervals,
+\[
+ (u_\delta,R_\delta,(2\pi N a_j/T_\delta)_j)
+ \longrightarrow (u,R,(2\pi t_j\phi(P_j)/T)_j)
+\]
+uniformly. The limit is locally invertible, so degree again allows the chosen splitting and rational ratios. This applies at six and eight by the proof of Corollary~\ref{cor:fixedperiodsplit}.
+
+For seven and nine preserve the symmetry, cutting in pairs exchanged by $\sigma\tau$ or once at the nonreal point in $C^+$ over zero, fixed by $\sigma\tau$. The two slits of a pair have equal flux. Only one $t_j$ per orbit is used. Take a basis of old cycles in the negative eigenspace of $\sigma\tau$ by rational projection, since the positive part has zero periods. Apply the projection to representatives off invariant slit charts. Changes of lift add only rational combinations of oval cycles. There are respectively one and two independent negative cycles, since the orientation reversing involution negates the intersection pairing on a half with one boundary, so its two eigenspaces are isotropic of equal dimension. The curvature is odd at the real contact point over zero. Use only the free odd coefficients and target zero. At seven these are coordinates by Theorem~\ref{thm:maximalcontact}. At nine the three odd coefficients of the local degree-seven factor together with the single ratio are coordinates. Indeed in the quartic of Theorem~\ref{thm:eleven} take roots $0,0,0,\varepsilon$ with $\varepsilon>0$ small. Division by the simple factor gives three transverse coordinates. Along this path the centered degree-nine polynomial is $k^9-\varepsilon k^7$, so the ratio has nonzero derivative for small $\varepsilon$ by $D_7\ne0$ in Theorem~\ref{thm:fullfour}. The symmetric divisor gives $p=0$ as asserted.

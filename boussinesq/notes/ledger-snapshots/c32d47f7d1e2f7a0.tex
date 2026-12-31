@@ -1,0 +1,119 @@
+% scattering_1_threshold_rank.tex Theorem 1.1 thm:thresholdrank
+The spectrum near $E_*$ is purely absolutely continuous. On compact
+spatial sets the outgoing kernel $(H-E-i0)^{-1}$ has a convergent
+Laurent expansion $\sum_{j\ge-m}G_j(x,y)s^j$ with $s>0$ on the
+three-channel side and $s=i\sigma\sqrt{|E-E_*|}$ on the other side.
+At resonance
+\begin{equation}\label{eq:residue}
+ G_{-1}(x,y)=
+ \frac{2i\,\phi_0(x)\overline{\phi_0(y)}}{\beta_L+|\tau|^2\beta_R}.
+\end{equation}
+Let $\chi\in C_c^\infty(\R)$ be real, supported sufficiently near
+$E_*$ and equal to one near it. As $t\to+\infty$, locally uniformly
+in $x,y$, the kernel of $e^{-itH}\chi(H)$ has the expansion
+\begin{equation}\label{eq:decay}
+ e^{-itE_*}\sum_{\substack{j\ge-m\\j\ {\rm odd}}}
+ \frac{\Gamma(1+j/2)}{\pi i}
+ e^{-i\sigma\pi(1+j/2)/2}\,t^{-1-j/2}G_j(x,y).
+\end{equation}
+The remainder after any term is of the order of the next term.
+For each such $j$, the operator with kernel $G_j$ between any
+two bounded intervals of positive length has rank $j+m+1$.
+
+For compactly supported $f\in L^2(\R)$ the following are equivalent:
+\begin{enumerate}
+\item[(i)] $e^{-itH}\chi(H)f=O(t^{-2-j/2})$ uniformly on some nonempty bounded open interval;
+\item[(ii)] $\int_\R\overline{b_k(y)}f(y)\,dy=0$ for $0\le k\le j+m$.
+\end{enumerate}
+Then (i) holds on every bounded interval. For $t\to-\infty$ take
+adjoints in the expansion and replace $b_k$ by $\phi_k$ in (ii).
+
+\emph{The outgoing kernel.}
+Use the branch of $s$ specified in the statement. At real energies
+on the three-channel side the signs of the flux select the waves
+decaying at the two ends on continuation into the upper half-plane.
+Indeed integration over a period shows that a wave of positive flux
+has multiplier of modulus less than one just above the axis. Negative
+flux gives modulus greater than one. No multiplier has modulus one
+at nonreal energy, so the assignments persist in the small upper
+half-disk. Analytic continuation of each Bloch line follows by
+continuing the monodromy eigenvector equation.
+
+Write $p_X=p_X(0)$, $v_X=p_X'(0)$. Differentiating orthogonality
+of $p_X(s)$ and $p_X(-s)$ shows that $[p_X,v_X]_X$ is real, hence
+equal to $-\beta_X/2$. Let $U(x,E)$ be the solution matrix normalized
+at $L$ and $T(E)=U(R,E)$. Define
+\[
+ d(s)=p_R(\bar s)^*B(R)T(E)p_L(s).
+\]
+The outgoing plane at $R$ is the kernel of $p_R(\bar s)^*B(R)$:
+this holds for $s>0$ by orthogonality and continues analytically.
+At zero the plane is spanned by $p_R$ and $q_R(0)$. Its only null
+line is spanned by $p_R$. Since $T(E_*)p_L$ is null, $d(0)=0$
+precisely at resonance. In that case
+\[
+ p_R^*B(R)T(E_*)=p_L^*B(L)/\bar\tau,\qquad
+ d'(0)=-\tfrac12(\tau\beta_R+\beta_L/\bar\tau)\ne0 .
+\]
+Thus the matching is invertible for all sufficiently small nonzero $s$.
+
+Let $e_1,e_2,e_3$ be the coordinate vectors. A unit point source
+at $y$ gives the jet jump $i e_3$. Propagate it to the right and
+subtract on both sides its projection on the left outgoing line
+along the right outgoing plane. The projection at $L$ is
+$p_L(s)p_R(\bar s)^*B(R)T(E)/d(s)$. This gives the kernel
+\begin{equation}\label{eq:outer}
+ G(s;x,y)=i\mathbf1_{x>y}e_1^t U(x,E)U(y,E)^{-1}e_3
+ -i\,\frac{\phi(s,x)\overline{b(\bar s,y)}}{d(s)} .
+\end{equation}
+Indeed $p_R(\bar s)^*B(R)T(E)U(y,E)^{-1}e_3=\overline{b(\bar s,y)}$
+by flux preservation for real $s$, $B(y)e_3=e_1$, and continuation.
+The first term is even in $s$. The formula proves the Laurent
+expansion and \eqref{eq:residue}. For compactly supported vectors the
+resolvent matrix elements are bounded by $C|E-E_*|^{-1/2}$ in the
+upper half-disk. Stone's formula and dominated convergence give
+absolute continuity there on the real axis, first for this dense
+set and hence for the whole space.
+
+\emph{The two sides of the threshold.}
+For real $E$ the spectral density is $(G-G^*)/(2\pi i)$, where the
+adjoint interchanges the two arguments and conjugates. In particular
+the constant coefficient is the same on both sides. Put
+$\nu=1+j/2$ and $z_j=e^{-i\sigma\pi\nu/2}$. After removing
+$e^{-itE_*}\Gamma(\nu)t^{-\nu}/(2\pi i)$ the two half-line Fourier
+integrals for the term of degree $j$ give
+\[
+ z_j(G_j-G_j^*)+\bar z_j\big((i\sigma)^jG_j-(-i\sigma)^jG_j^*\big).
+\]
+This vanishes for even $j$ and is $2z_jG_j$ for odd $j$.
+The factors follow from the gamma integral with Abel damping.
+Cutting off a power away from zero changes its transform at large
+positive times by a rapidly decreasing term, by repeated integration
+by parts. After retaining terms through degree $j+2$, the residual
+at distance $h$ from the edge has derivatives of order $l$ bounded by
+$C_l h^{(j+3)/2-l}$ near zero. Integrate directly to $1/t$ and
+by parts on smooth dyadic pieces above $1/t$, with more than
+$(j+5)/2$ derivatives. This gives $O(t^{-(j+5)/2})$, proving
+\eqref{eq:decay} with the stated remainder.
+
+\emph{Ranks.}
+Put $A(s,x)=-i s^m\phi(s,x)/d(s)$ and write $A_k$ for its Taylor
+coefficients. For odd $j$ formula~\eqref{eq:outer} gives
+\[
+ G_j(x,y)=\sum_{k=0}^{j+m} A_{j+m-k}(x)\overline{b_k(y)} .
+\]
+Each of the sequences $A_k$ and $b_k$ is linearly independent on
+every open interval. Indeed the first two members are independent
+solutions at $E_*$ since $p_X,v_X$ are independent, and multiplication
+by the analytic scalar $-i s^m/d(s)$ preserves independence of the
+first two. For either sequence $u_k$,
+\[
+ (H-E_*)u_k=\sigma u_{k-2},\qquad u_{-1}=u_{-2}=0.
+\]
+Applying the highest relevant power of $H-E_*$ to a finite relation
+isolates the last pair or the last single even term. Uniqueness of
+solutions and descending induction prove independence. This proves
+the rank formula. Vanishing of $G_j f$ on an interval is precisely
+(ii), which kills all earlier terms. Conversely (i) forces successive
+coefficients through order $j$ to vanish. For negative times use
+adjoints and the invertible triangular change from $\phi_k$ to $A_k$.

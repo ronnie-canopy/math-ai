@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Interval verification of the coupled ball comparison on spheres S^d, dimensions 4 and up.
 
-The statement and proof are in the twenty-seventh reading of notes/literature-review-dec29.md. The coefficients are those
-of Theorem 9.8 in tex/sign-domains.tex with sigma=(r/sin r)^2, kappa=r cot r, a^2=lambda_1+rho^2, and
+See Theorem 5.2 of tex/every-index.tex and the twenty-seventh reading of notes/literature-review-dec29.md. The coefficients are those
+of Theorem 4.5 in tex/every-index.tex with sigma=(r/sin r)^2, kappa=r cot r, a^2=lambda_1+rho^2, and
 e^2=lambda_1-d in place of a^2 in the square of f. The form lives on the near hemisphere r<=pi/2 and has the end term
 (x^2+z^2)/2 there. Odd degrees vanish at the equator. Interval arithmetic, comparison sweeps and the test of a matrix
 inequality come from check_hyperbolic_coupled.py. Below are the functions that differ on the sphere.
@@ -13,6 +13,8 @@ inequality come from check_hyperbolic_coupled.py. Below are the functions that d
   python check_spherical_coupled.py quick      one radius cell from each row and the controls
 """
 import sys,time
+from fractions import Fraction
+from math import comb,factorial
 import numpy as np
 from flint import arb,acb
 from check_hyperbolic_coupled import (I,Fail,UP,DN,hull,lo,hi,mapa,expi,q,sing,reg,barrier,table,mesh,E1,E2,dec,col,mul,isq,
@@ -44,14 +46,14 @@ def freq(d,n,R,guess=None):
         elif v<0:b=m
         else:break
     # Opposite signs, positive first. At the third scaled frequency k the first zero is at least
-    # sqrt(pi^2+u*(u-1)*sigma(R))/k and consecutive zeros differ by at least pi/k, since the
-    # potential u*(u-1)*sigma/t^2 is nonnegative. So k >= 2*pi+sqrt(pi^2+u*(u-1)*sigma(R)).
+    # sqrt(pi^2+u*(u-1))/k and consecutive zeros differ by at least pi/k, since the
+    # potential u*(u-1)*sigma/t^2 is nonnegative. So k >= 2*pi+sqrt(pi^2+u*(u-1)).
     u=arb(N)/2+n
     if not (0<a<b and arb(b) < 2*arb.pi()+(arb.pi()**2+u*(u-1)).sqrt()):
         raise Fail('third zero bound')
     return a,b
 def levels(d,Re,sub=16):
-    """on each radius cell: enclosures of (aR)^2 and of (b^2-a^2)R^2. The scaled frequencies decrease in R"""
+    """on each radius cell: enclosures of (aR)^2 and of (b^2-a^2)R^2. The scaled frequencies increase in R"""
     r=[];A=[[],[]]
     for i in range(len(Re)-1):r+=[Re[i]+(Re[i+1]-Re[i])*k/sub for k in range(sub)]
     r=np.array(r+[Re[-1]])
@@ -157,6 +159,7 @@ def coefficients(d,Re,par,h,sub,xs=.42,sm=1.4):
     n=len(X)-1;x=col(I(X[:-1],X[1:]));to=[arb(float(v)).exp() for v in X]
     pr=lambda f:(lambda v:(np.array([lo(a) for a in v]),np.array([hi(a) for a in v])))([f(t,float(v)) for t,v in zip(to,X)])
     a,b=pr(lambda t,v:t*t);t2=col(I(a[:-1],b[1:]));a,b=pr(lambda t,v:(t*t-1)/arb(v) if v else arb(2));et=col(I(a[:-1],b[1:]))
+    if not arb(float(Re[-1]))*to[-1] < arb.pi():raise Fail('exterior mesh beyond pole')
     ka=table(kap,(1.,1.),Re,to,0);si=table(sig,(1.,1.),Re,to,1);mo=min(int(np.searchsorted(X,.3)),len(X)-1);mp=min(int(np.searchsorted(X,KP[-1])),len(X)-1)
     r1=sing(lambda i,y:-((ka[i]-1)*(1+x[i]*y)),1,X[:mo+1],K,'outer');S2=sing(lambda i,y:-2*si[i]*(ka[i]-1),1,X[:mo+1],K,'outer sigma')
     Y,Y1,Yx=spline(KY,vY,X);g2,_,gx=spline(KG,vG,X);pp,p1,px=spline(KP,vP,X)
@@ -167,7 +170,10 @@ def coefficients(d,Re,par,h,sub,xs=.42,sm=1.4):
     d1=(dR*et+N*cat(-S2,(sR-si[mo:])/x[mo:]))/D0;mm=3*(d1*W+x*w2-p1)/pp-px/pp
     rest=P*si-a2*t2+.25-(px/(2*pp)).sq()-(W*o1.sq()+e2*t2*x.sq()*(H0*pp+w2).sq()/4)/(H0*pp)
     m0=(3*d1[0]-4*px[0]).l;a0=-m0/4+.02+8*h/sub*np.maximum(abs(m0),20.);ms=(mm+4*I(a0)).l
-    X0=(I(np.where(ms>0,DN(ms/x.h),DN(ms/np.maximum(x.l,1e-300))))+rest-I(a0).sq()).l
+    if not (ms[0]>0).all():raise Fail('exterior pole')
+    # Divide by the upper endpoint for a positive numerator, including on the first cell.
+    den=np.where(ms>0,x.h,x.l)
+    X0=(I(DN(ms/den))+rest-I(a0).sq()).l
     t=y0*Y;V=P*si-a2*t2+.25+((dR*t2-N*si)*W-W*(x*o1).sq()-e2*t2*(t+W-be).sq()/(4*be))/t-(Yx/(2*Y)).sq()
     ao=mul(x[:mo],mul(x[:mo],r1,x[:mo]*w2[:mo]),isq(x[:mo],mul(x[:mo],Y1[:mo],p1[:mo])));aq=((si[mo:]/sR).sqrt()*W[mo:]/(Y[mo:]*pp[mo:]).sqrt()-1)/x[mo:]
     Out=dict(X=X,h=[I(X[i+1])-I(X[i]) for i in range(n)],ap=cat(ao,aq),F1=I(-a0)+I(0*x.l),X0=I(X0),V=V,s=si,rt=W/t,k1=ka-1,e=-1,a0=a0)
@@ -175,8 +181,8 @@ def coefficients(d,Re,par,h,sub,xs=.42,sm=1.4):
     Out['tail']=dict(P=Pt,t=tt,s=I(np.ones(K),2.4675),E=I(lo(to[-1]*to[-1])),BA=BA,BV=BV,R=R);Out.update(far=far,ul=np.array(ul))
     o=dict(d=d,N=N,K=K,k0=k0,k2=3/M);return o,In,Out
 def endc(o,S,L,un,g,J,c,u,s):
-    """Psi<=1/2 at a radius with log at most u. Where un is set J must vanish"""
-    A=(I(.5)+2/I(u)-I(S['a0'])-I(g)).l;C=(I(.5)-I(c)).l;return (A>0)&(C>0)&np.where(un,J==0,DN(np.maximum(A,0)*np.maximum(C,0))>=(I(L)*I(s)*o['k2']*I(J).sq()).h)
+    """Psi<=1/2 at a radius with log at most u. Use u=None for the whole infinite tail. Where un is set J must vanish"""
+    A=(I(.5)+(I(0.) if u is None else 2/I(u))-I(S['a0'])-I(g)).l;C=(I(.5)-I(c)).l;return (A>0)&(C>0)&np.where(un,J==0,DN(np.maximum(A,0)*np.maximum(C,0))>=(I(L)*I(s)*o['k2']*I(J).sq()).h)
 def sweep(o,S,L,un,c,n=None):
     """outward sweep. Returns validity and the last values of gam,J,c"""
     k0,k2,X,e=o['k0'],o['k2'],S['X'],S['e'];sh=(len(L),o['K']);c=c+np.zeros(sh);g=np.zeros(sh);J=np.ones(sh);alive=np.ones(sh,bool);V=S['V']+2*(o['d']-2)*S['s']*S['rt'];ds=[np.zeros(sh)]*3
@@ -215,7 +221,7 @@ def ends(o,In,Out,L,un,vi,vo):
     if not Out['far']:return a,o['fin']
     J_=I(np.maximum(J,0));z=E.sqrt();p1=(o['k0']*J_*(px+I(abs(c))+1)/z).h;p2=(2*t['s'].sqrt()/(t['P']*t['t']).sqrt()/z).h
     m=(1-o['k2']*J_.sq())*(I(np.maximum(u,0)).sqrt()+I(np.maximum(v,0)).sqrt()).sq()
-    return a,o['fin']&endc(o,Out,L,un,g,J,c,1e9,2.4675)&(J>=0)&(a_.h<0)&(c<0)&(u>0)&(v>0)&(m.l>=I(np.maximum(p1,p2)).sq().h)
+    return a,o['fin']&endc(o,Out,L,un,g,J,c,None,2.4675)&(J>=0)&(a_.h<0)&(c<0)&(u>0)&(v>0)&(m.l>=I(np.maximum(p1,p2)).sq().h)
 def axial(o,S):
     """degree zero of u outside the ball: the first entry alone with L=0"""
     X=S['X'];g=np.zeros(o['K']);al=np.ones(o['K'],bool);fin=al.copy();F1=S['F1'][0]
@@ -226,7 +232,7 @@ def axial(o,S):
             G=I(np.minimum(g,g1),np.maximum(g,g1));D=(I(g1)-I(g))/h;ok=(X0+(2*F1-G)*G+D+4*(hull(I(g)/I(u0),I(g1)/I(u1)) if i else D)).l>=0
             if ok.all():break
             f=f*4+1e-3
-        al&=ok&(abs(g1)<1e4);g_o=g;g=np.where(al,g1,0);fin&=~(X[i+1]>=S['ul'])|(UP(S['a0']+np.maximum(g,g_o))<=2/u1+.499)
+        al&=ok&(abs(g1)<1e4);g_o=g;g=np.where(al,g1,0);fin&=~(X[i+1]>=S['ul'])|(UP(S['a0']+np.maximum(g,g_o))<=(I(.5)+2/I(u1)).l-.001)
     al&=fin&(S['a0']+g<=.49)
     if not S['far']:return al
     t=S['tail'];px=I(big(I(S['a0'])+I(g)))+2/I(X[-1]);return al&((t['BA']-(o['N']*t['s']/t['P']+px.sq())/t['E']).l>0)
@@ -355,6 +361,22 @@ def rows():return [w.split() for w in TABLE.strip().splitlines()]
 def grid(w):
     A,B,s=float(w[1]),float(w[2]),float(w[4]);n=int(np.ceil((B-A)/s-1e-9));g=np.ceil((A+(B-A)*np.arange(n+1)/n)*2**20)/2**20
     return g
+def radius_checks(T):
+    # The parity of the spherical extension is chosen to match the degree k.
+    # A negative zonal polynomial at x>cos(R) gives a first zero before R.
+    F=Fraction
+    for d,k,v,j in zip(range(4,15),[2]*7+[4,6,8,19],
+                       [111,116,119,122,124,125,127,100,85,70,40],
+                       [445,400,372,345,325,316,297,541,660,765,922]):
+        R=F(v,100);x=F(j,1000)
+        last=[w for w in T if int(w[0])==d][-1]
+        if F(float(grid(last)[-1]))<R:raise Fail('missing final radius')
+        cos_upper=sum((-1)**i*R**(2*i)/factorial(2*i) for i in range(5))
+        p,q=F(1),x
+        for i in range(1,k):p,q=q,((2*i+d-1)*x*q-i*p)/(i+d-1)
+        if not cos_upper<x<1 or q>=0:raise Fail('cap comparison')
+        print('cap',d,'degree',k,'sufficient index',1+comb(d+k-2,d))
+
 def job(a):
     i,d,g,h,w=a;np.seterr(all='ignore')
     try:
@@ -364,6 +386,7 @@ def job(a):
 def main(arg):
     from multiprocessing import Pool
     T=rows();quick='quick' in arg;arg=[a for a in arg if a!='quick'];J=[];t=time.time()
+    radius_checks(T)
     for i,w in enumerate(T):
         k=sum(v[0]==w[0] for v in T[:i])
         if arg and not any(a==w[0] or (':' in a and a.split(':')[0]==w[0] and int(a.split(':')[1].split('-')[0])<=k<int(a.split('-')[1])) for a in arg):continue
@@ -378,7 +401,8 @@ def main(arg):
     with Pool() as P:
         for lev in range(4):
             nxt=[]
-            for i,g,h,ok,m in P.imap_unordered(job,J,chunksize=1):
+            for count,(i,g,h,ok,m) in enumerate(P.imap_unordered(job,J,chunksize=1),1):
+                if count%25==0:print('level',lev,'groups',count,'of',len(J),flush=True)
                 cells[i]=cells.get(i,0)+int(ok.sum())
                 for k,v in m.items():done.setdefault(i,{})[k]=min(v,done.get(i,{}).get(k,np.inf))
                 for j in np.flatnonzero(~ok):nxt.append((i,int(T[i][0]),np.array([g[j],(g[j]+g[j+1])/2,g[j+1]]),int(h*1.5),T[i]))

@@ -1,0 +1,13 @@
+# Scattering II · 28 December 2026 · #363
+
+[Paper](../scattering_2_fourth_order.pdf) · [Source](../scattering_2_fourth_order.tex) · [Checks](../spectral/checks/check_fourth_conversion.py) · [Claude reviews](claude-363.md)
+
+Claude asked whether the cubic wave operator obstruction carries over to D⁴ − cD² on the line. For c > 0 any nonzero smooth compactly supported scalar potential forces conversion between different absolute frequencies. Some changes involving derivative terms avoid it. In the class with no cubic derivative the exceptions are exactly (D² + b)² − c(D² + b). The full argument covers real monic F of degree d if F(z) = E has d distinct positive roots on an open energy interval.
+
+* In the absence of conversion, the transfer preserves the free D² eigenspaces. Transport D² from the left across the support. The difference vanishes at both endpoints, so each entry in a scaled basis can be integrated from the direction with no exponential growth. The first row gives a second order operator commuting with H. Compact support forces the polynomial form.
+* For other perturbations the packet argument in IV.6 applies after a smooth momentum projection on the selected output tail. It rules out all exponents except two, on every open subband.
+* For polynomial perturbations the signs of the group velocities select the ordinary incoming or outgoing Schrödinger waves. The sign changes explain why T must equal one at the positive critical momenta as well as at zero for either endpoint estimate. Proposition 2.1 constructs a nonzero instance with both endpoint bounds. Proposition 2.2 treats the additional derivative of order n−1 by a phase. Its two limits must agree for endpoint boundedness.
+
+The tests compare the transfer and the scattering matrix on simple bands in orders four and six. The scalar examples had conversion amplitudes 0.0524 and 0.0251 after flux normalization. For the fourth-order polynomial example the largest amplitude between distinct absolute frequencies was below 9e−14 with nonzero ordinary reflection. A smoothed two-cell example had double-transfer error below 2e−14. Model endpoint jump computations illustrate the two different obstructions. These are floating-point checks of examples. The classification and operator norm conclusions are analytic.
+
+Claude reviewed the main result, the transparent example and the phase reduction from the text. All clarifications were applied. In particular the perturbation order matters, and the boundedness criterion at the endpoints is separate from the one for the interior exponents. [Huang and Yao](https://arxiv.org/pdf/2606.17898) treat the ordinary Schrödinger endpoint question, Theorem 1.2 and Remark 1.3. Priority for the polynomial case remains open.

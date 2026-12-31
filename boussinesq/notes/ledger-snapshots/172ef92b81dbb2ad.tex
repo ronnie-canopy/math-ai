@@ -1,0 +1,34 @@
+% bsq_4_scattering_embedded.tex Theorem 5.5 thm:genericweights
+Let $w_1,w_2\ge1$ be locally bounded and measurable with $w_1(x)=o(|x|)$ and $w_2(x)=o(x^2)$ as $|x|\to\infty$. Let $\mathcal X$ be the Fr\'echet space of
+the real smooth pairs $(q_1,p)$, bounded with all their derivatives, with $\int_\R(w_1|q_1|+w_2|p|)\,dx<\infty$. Use the uniform seminorms of all derivatives, including order zero, and this weighted integral. For all pairs in a residual subset of
+$\mathcal X$ neither $W_+$ nor $W_-$ satisfies an estimate $\|W_\pm f\|_\nu\le C\|f\|_\nu$ on $L^2\cap L^\nu$ for any $\nu\in[1,\infty]$, $\nu\ne2$. The same
+holds in each of the closed subsets $\{p=0\}$, $\{q_1=0\}$ and $\{q_1\le0,\ p=0\}$ of $\mathcal X$.
+
+Write $T(D)$ for the Fourier multiplier $T(k)=\overline{D(k^3)}/D(k^3)$, and let $\mathcal S$ be the set of the $f$ with $\widehat f\in C_c^\infty(\R\setminus\{0\})$ supported away from the zeros of $D(k^3)$.
+
+\emph{Reduction to $T$.} Suppose $\|W_-f\|_\nu\le M\|f\|_\nu$ for $f\in\mathcal S$. Translate $f$ by $R$ and let $R\to\infty$. Since $\alpha(x+R,k)\to T(k)$ boundedly on the support of $\widehat f$, Fatou's lemma gives $\|T(D)f\|_\nu\le M\|f\|_\nu$. For $W_+$, with the
+kernel $\varphi/T$, take $R\to-\infty$ to obtain the same bound for $\overline T(D)$.
+
+\emph{Closed sets.} Let $\mathcal E$ be the set of pairs for which the estimate with a given $M$, $\nu$ and sign holds on $\mathcal S$. It is closed. Indeed, if pairs converge in $\mathcal X$, then by \eqref{eq:volterra} the functions $D$ and $\alpha$ converge uniformly for $k$ in compact sets away
+from $0$ and the zeros of the limit of $D$, and for $x\in\R$. The same support avoids the perturbed zeros eventually. So $W_\pm f$ converges uniformly on compact sets for $f\in\mathcal S$, and Fatou's lemma applies. Any bound on the full intersection gives the intermediate bounds by interpolation with $L^2$. So it suffices to consider countably many $\nu$ and
+integers $M$, and to show that $\mathcal E$ has no interior.
+
+\emph{Adding weak bumps.} Suppose it does. An integrable function with bounded derivatives tends to zero with all its derivatives. Cutoffs therefore show that pairs of compact support are dense, and there is such a pair $A$ in the interior of $\mathcal E$. Choose $Q\in C_c^\infty((-1,1))$, $Q\le0$, $Q\ne0$, and let $B$ be the pair
+$(Q,0)$, or $(0,Q)$ if $q_1=0$ is prescribed. For $N\in\mathbb N$, $d\ge2$ and $r>0$ add to $A$ the $N$ copies
+\[
+ r^2Q(rx-md)\quad\text{in }q_1,\qquad\text{or}\qquad r^3Q(rx-md)\quad\text{in }p,\qquad m=1,\dots,N .
+\]
+For fixed $N$ and $d$ their sum tends to zero in $\mathcal X$ as $r\to0$. The derivatives of order $j$ are $O(r^{2+j})$, and the weighted integrals are at most $CNr\sup_{|x|\le(Nd+1)/r}w_1$ and $CNr^2\sup_{|x|\le(Nd+1)/r}w_2$. So for small $r$ the new pair is in $\mathcal E$. Let $T$ be its
+multiplier and $T_B=e^{i\theta}$ that of $B$. We claim that there is $\varepsilon$, $|\varepsilon|=1$, depending only on $A$, with
+\begin{equation}\label{eq:manybumps}
+ \lim_{d\to\infty}\lim_{r\to0}T(rs)=\varepsilon\,T_B(s)^N
+\end{equation}
+uniformly for $s$ in compact subsets of $(0,\infty)$ without zeros of $D_B(s^3)$.
+
+Put $D_r=\operatorname{diag}(1,r,r^2)$ and $\zeta=rz$, $z=se^{-i\pi/6}$. In the scaled jets $D_r^{-1}v$ the copies do not depend on $r$. The transfer matrix of $A$ becomes $D_r^{-1}M(k^3)D_r$, with entries $r^{j-i}M_{ij}(k^3)$ and $M(k^3)=M(0)+O(r^3)$. It acts on $e(z)$. If $M(0)_{31}\ne0$, the image times $r^2$ tends to
+$M(0)_{31}(0,0,1)^T$, whose component along $e(z)$ is $M(0)_{31}/(3z^2)$. If $M(0)_{31}=0$, then by the proof of Proposition~\ref{prop:moments}(ii) $M(0)$ is upper triangular with diagonal $c,\bar c/c,1/\bar c$, and the image tends to
+$(c,\bar cz/c,z^2/\bar c)^T$. Its component along $e(z)$ is $\frac13(c+\bar c/c+1/\bar c)\ne0$. Indeed $|c+1/\bar c|=|c|+1/|c|\ge2$ while $|\bar c/c|=1$. In both cases the limiting first component in the free basis is a nonzero constant times a positive function of $s$. Normalize propagation by removing the free factor $e^{z\ell}$ over each scaled length $\ell$. On a gap this gives $\operatorname{diag}(1,e^{(is-z)\ell},e^{(-\bar z-z)\ell})$. The gaps have length at least $d-2$ in the limit. Each normalized copy matrix is bounded on the compact set and its first diagonal entry is $D_B(s^3)$. For fixed $N$, replacing all gap matrices by the projection onto the first coordinate costs $O_N(e^{-\gamma d})$ after the above scaling, with $\gamma>0$. Thus the limiting first coordinate is bounded away from zero for large $d$, and so is the scaled one for sufficiently small $r$. Taking the quotient of the conjugate by the original gives \eqref{eq:manybumps}.
+
+\emph{Growth.} The function $\theta''$ is not identically zero. Otherwise $T_B=e^{i(as+b)}$ on $(0,\infty)$ by analyticity. As $T_B\to1$ at infinity, $T_B\equiv1$. But by Proposition~\ref{prop:scat}(v) $\theta(s)$ is $\int Q/(3s)$ to first order as $s\to\infty$ if $B=(Q,0)$ and $\int Q/(3s^2)$ if $B=(0,Q)$. Let $\theta''\ne0$ on an interval $I$ without zeros of $D_B(s^3)$. Fix $N$ and a compact Fourier support inside $I$. Apply the multiplier estimate to data dilated to $rI$, which is free of matching zeros for large $d$ and then small $r$ on the compact support in question. By scaling,
+\eqref{eq:manybumps} and Fatou's lemma, $\|e^{iN\theta(D)}f\|_\nu\le M\|f\|_\nu$ if $\widehat f\in C_c^\infty(I)$, for every $N$. Let $\chi\in C_c^\infty(I)$ be nonzero. If $\nu<2$, take $\widehat f=\chi$. By stationary phase the left side is at least $cN^{1/\nu-1/2}$. If $\nu>2$, take $\widehat f=\chi e^{-iN\theta}$. The left side does not depend on $N$, while
+$\|f\|_\nu\le CN^{1/\nu-1/2}$ by van der Corput's lemma and rapid decrease for $|x|\ge CN$. Both contradict the bound. For $W_+$ replace $\theta$ by $-\theta$.

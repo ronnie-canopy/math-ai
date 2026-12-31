@@ -1,0 +1,111 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 5.10 thm:pairedrays
+For two pairs as in Theorem~\ref{thm:localbm} let $\ell$ be the supremum
+of the lengths of their common intervals ending at zero, with $\ell=0$ if
+there is none of positive length. Put
+\[
+ D(z)=\frac{|\Delta m_1(iz^3)|}{|z|}+\frac{|\Delta m_2(iz^3)|}{|z|^2},
+ \qquad g_\pm(\theta)=\tfrac32\cos\theta\pm\tfrac{\sqrt3}2|\sin\theta|.
+\]
+Let $|z_j|\to\infty$, $\arg z_j\to\theta$, $|\theta|<\pi/6$.
+Suppose that for some $B>1$ and $d,\eta>0$, every sufficiently large
+$R$ admits at least $dR$ samples with radii in $[R,BR]$ mutually separated
+by at least $\eta$. With $\log 0=-\infty$ one has
+\[
+ g_-(\theta)\ell\le A:=-\limsup_{j\to\infty}|z_j|^{-1}\log D(z_j)
+ \le g_+(\theta)\ell .
+\]
+In particular $\ell=2A/3$ for $\theta=0$.
+
+Take two such sequences with $\theta_1<0<\theta_2$ and rates $A_1,A_2$.
+Then
+\[
+ \ell=\min\left\{\frac{A_1}{g_-(\theta_1)},\frac{A_2}{g_-(\theta_2)}\right\}.
+\]
+
+\emph{Interpolation.} Suppose $F$ is bounded and holomorphic for large
+$|z|$ in an open sector containing the directions between $0$ and $\theta$,
+including both. If $|F(z_j)|\le C e^{-c|z_j|}$ with $c>0$, then
+$|F(R)|\le C'e^{-c'R}$ for some $c'>0$.
+
+Indeed, normalize $|F|\le1$ and consider $F(Rw)$. Cover
+$[1,B]e^{i\theta}$ by finitely many open disks of radius $r$ whose
+concentric disks of radius $8r$ stay strictly inside the sector away from
+zero. For large $R$ one disk contains $N\ge c_0R$ of the selected scaled
+nodes. Order these by modulus and take every $m$th starting with the first.
+The resulting $n=\lceil N/m\rceil$ nodes satisfy
+$|w_i-w_j|\ge\eta m|i-j|/R$. On the disk of radius $r$ the Lagrange
+polynomial is bounded by
+\[
+ Ce^{-cR}\frac{(4rR/(\eta m))^{n-1}}{(n-1)!}\le Ce^{-cR}C_1^n,
+\]
+by summing the inverse factorials and using $n-1\ge c_0R/(2m)$.
+Here $C_1$ is independent of $m$. Since $N\le1+(B-1)R/\eta$, fix $m$
+large enough for exponential decay. The contour remainder on the circle
+of radius $8r$ is at most $(8/7)(2/7)^n$. Join each possible center to
+$1$ by a fixed finite chain of disks inside the sector, avoiding zero.
+With equal sufficiently small radii $\rho\le r$, steps at most $\rho$
+and quadrupled disks still inside, the three-circles theorem at
+$\rho,2\rho,4\rho$ loses at most half the exponent at each step.
+
+\emph{At the split.} Infinite depth is immediate. Put $s=x+\ell$ and
+use the scaled coordinates of Theorem~\ref{thm:localbm} with $\zeta=z$.
+Let $\delta(s,z)$ be the difference of the two vectors of ratios $t$ there.
+For large $R=|z|$ in $|\arg z|<\pi/6$ these vectors are $O(R^{-2})$
+and holomorphic in $z$, since starting with zero ratios arbitrarily far
+to the left gives locally uniform convergence by contraction. We have
+$D(z)\asymp|\delta(\ell,z)|$ and
+\[
+ \limsup_j |z_j|^{-1}\log|\delta(0,z_j)|=0.
+\]
+Otherwise interpolation gives exponential decay on the positive ray,
+extending the common interval by Theorem~\ref{thm:localbm} at the split.
+This includes $\ell=0$. On the common interval
+\[
+ \delta_s=(z\operatorname{diag}(\alpha_1,\alpha_2)+E)\delta,\qquad
+ \alpha_1=\omega-1,\quad\alpha_2=\omega^2-1,\qquad |E|\le C/R .
+\]
+The real parts of the diagonal terms are $-Rg_\pm(\arg z)$ in some order.
+Integrating the upper and lower bounds for the logarithmic norm derivative gives
+\[
+ C^{-1}e^{-\ell Rg_+(\arg z)}|\delta(0,z)|\le D(z)\le
+ Ce^{-\ell Rg_-(\arg z)}|\delta(0,z)| .
+\]
+This proves the first assertion.
+
+\emph{Estimates from opposite ends.} Let $0<\ell<\infty$ and suppose both
+$A_i>\ell g_-(\theta_i)$. Fix one of the two directions $\theta=\theta_i$.
+In a small sector about it let $k$ be the slow index, so that
+$\operatorname{Re}(z\alpha_k)=-Rg_-(\arg z)$. Then
+$X(s,z)=e^{-z\alpha_k s}\delta(s,z)$ is bounded there for $0\le s\le\ell$
+by the same norm estimate. At $s=\ell$ it is exponentially small on the
+samples. Applying interpolation after rotating the sector by $-\theta$
+gives $|X(\ell,Re^{i\theta})|\le C e^{-\varepsilon R}$ for some
+$\varepsilon>0$ and all large $R$.
+
+On this ray the principal diagonal for $X$ has slow entry zero and fast
+entry of real part $-d_\theta R$, where $d_\theta=\sqrt3|\sin\theta|$.
+Put $w(s)=\exp(R\min(d_\theta s,\varepsilon))$ and
+$M=\sup_{[0,\ell]}w(s)|X(s,z)|$. Integrate the slow equation backwards
+from $\ell$ and the fast equation forwards from zero. Since $w$ is
+nondecreasing and $w(s)/w(u)\le e^{d_\theta R(s-u)}$ for $u\le s$,
+variation of constants gives
+\[
+ M\le C+C\ell M/R .
+\]
+Thus $M$ is bounded. Take the same $0<h<\ell$ on both rays, so small
+that $d_\theta h<\varepsilon$ on each. It follows that
+\[
+ F(z)=e^{3zh/2}\delta(h,z),\qquad
+ |F(Re^{i\theta})|\le C e^{-d_\theta hR/2}
+ \quad(\theta=\theta_1,\theta_2).
+\]
+
+\emph{Between the rays.} In the intervening sector $F$ is holomorphic
+for large $|z|$ and grows at most exponentially. For small $c>0$,
+$e^{cz}F$ is bounded on both rays and hence throughout the exterior
+sector. Indeed apply the maximum principle after multiplication by
+$e^{-\eta z^2}$ and let $\eta\downarrow0$, using
+$\operatorname{Re}z^2\ge |z|^2/2$. On the positive ray the two
+principal rates coincide, so $|F(R)|\asymp|\delta(0,R)|$ by the norm
+estimate on $[0,h]$. Exponential decay there contradicts
+Theorem~\ref{thm:localbm} at the split.

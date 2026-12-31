@@ -1,0 +1,53 @@
+% bsq_4_scattering_embedded.tex Theorem 6.12 thm:globalcontact
+In the constructions of Theorems~\ref{thm:flatband} and~\ref{thm:genusfour} the maximum is $M=5$ for sufficiently small nonzero $\epsilon$. Thus for each of these periodic backgrounds
+\[
+ \|e^{-itH_b}\|_{L^1\to L^\infty}\asymp |t|^{-1/5},\qquad |t|\ge1 .
+\]
+More precisely, let the mean of $q_1$ be $1-\eta\epsilon^2$, taking the higher harmonics either zero or as constructed before tuning in Theorem~\ref{thm:genusfour}. Take $\eta$ in any fixed compact interval containing $5/288$ in its interior and $\epsilon>0$ sufficiently small. In each family let $\eta_*(\epsilon)=5/288+O(\epsilon^2)$ denote the tuning above. For $\eta\ne\eta_*(\epsilon)$ one has $M=3$.
+
+Counting on all the bands with momentum taken modulo one, there are three inflections for $\eta\ge\eta_*(\epsilon)$ and five for $\eta<\eta_*(\epsilon)$. All are simple zeros of the second derivative except the triple zero at momentum zero at equality. The comparison constants for decay are for each fixed operator.
+
+Translation by $\pi$ reduces to $\epsilon>0$. The high momentum estimates of Theorem~\ref{thm:periodicdecay} are uniform here since the coefficients stay bounded in every smooth norm. The limiting dispersions $(k+j)^3-(k+j)$, $j\in\mathbb Z$, have nonzero curvature and are simple except for the three modes $j=0,\pm1$ at $k=0$ modulo one. Indeed equality for two momenta at integral distance is as in Theorem~\ref{thm:genusfour}. Thus by analytic perturbation and compactness it suffices to study these three modes as $k\to0$. By reflection we take $k\ge0$.
+
+\emph{Bounded $s=k/\epsilon$.} In the reduction of Theorem~\ref{thm:flatband} the three limiting roots for $E/\epsilon$ are
+\[
+ 2s,\qquad (s\pm\sqrt{9s^2+1/2})/2 .
+\]
+They are simple on the real axis and the last two have nonzero curvature. Thus \eqref{eq:flatexpansion} holds on every bounded real $s$-interval for the middle branch, with derivatives, since the complementary determinant in the perturbation calculation is $-1/8$ for every $s$. Write $e=E/\epsilon$ on this branch. By oddness and the symmetry under change of sign of $\epsilon$,
+\[
+ \frac{e_{ss}}{\epsilon^2 s}
+   =6(5/2-144\eta)-4320s^2+O(\epsilon^2),
+\]
+analytically in $s^2$ at zero, with the same error after differentiation in $s^2$ or $\eta$. This is strictly decreasing in $s^2$ on each fixed interval for small $\epsilon$. Its value at zero changes sign from positive to negative at $\eta_*(\epsilon)$, and its value at a sufficiently large fixed $s$ is negative throughout the parameter interval. This accounts for the inflection at zero and the possible additional pair. For fixed $\eta<5/288$ the latter have $k/\epsilon\to\pm\sqrt{(5/288-\eta)/5}$.
+
+\emph{Unbounded $s$.} Put $u=\epsilon/k$ and consider $u,k\to0$ with $k>0$. Primes on $E$ denote momentum derivatives at fixed $\epsilon$. Divide the three-mode matrix by $k$, writing $E=kz$. It is analytic in $k,u,z$ for bounded $z$, since $\epsilon=ku$ and the eliminated modes stay separated. At $k=0$ its eigenvalue equation is that of
+\[
+ \begin{pmatrix}2&-u/4&0\\-u/4&-1&u/4\\0&u/4&2\end{pmatrix}.
+\]
+The simple root near $-1$ is even in $u$ by translation. At $u=0$ it is $-1+k^2$. Hence
+\[
+ E=-k+k^3+\frac{\epsilon^2}{k}B(k,u),\qquad B(0,0)=-1/24,
+ \qquad E''=6k+\frac{\epsilon^2}{k^3}(-1/12+o(1)).
+\]
+Indeed $k\partial_k$ at fixed $\epsilon$ acts on $B$ as $k\partial_k-u\partial_u$. A zero in this regime requires $k/\sqrt\epsilon\to72^{-1/4}$. In the variable $x=k/\sqrt\epsilon$ $E''/\sqrt\epsilon$ converges with its first derivative near the indicated point to $6x-1/(12x^3)$, giving exactly one positive simple zero.
+
+For the other two roots eliminate mode zero as well. Near $z=2$ the remaining equation is the determinant of
+\[
+ (2-z+k^2)I+3k\operatorname{diag}(1,-1)+u^2 C(k,u,z),
+ \qquad C(0,0,2)=\frac1{48}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Indeed the coupling to mode zero at $k=0$ gives the displayed value. The remaining perturbation entries before eliminating that mode are divisible by $u^2$, since the first harmonic does not join $1$ to $-1$ or contribute to their diagonals. The second harmonic vanishes, higher harmonics have no direct entry and the mean correction and excursions outside the three modes are $O(ku^2)$ after division by $k$. Translation by $\pi$ acts as a scalar on these two modes, so $C$ is even in $u$.
+
+Set $v=k/u^2=k^3/\epsilon^2$. If $v\to\infty$, substitute $u^2=kw$, $z=2+kZ$ and divide the matrix by $k$. The roots $Z$ are analytic near $(k,w)=(0,0)$ with limits $\pm3$. Hence $E''=\pm6+o(1)$ since $k\partial_k w=-3w$.
+For bounded $v$ put $k=u^2v$, $z=2+u^2 F$ and divide by $u^2$. The simple roots are analytic locally in $(u,v)$ with
+\[
+ E=2k+\frac{\epsilon^2}k F_\pm(u,v),\qquad
+ F_\pm(0,v)=(1\pm r)/48,\qquad r=\sqrt{1+20736v^2}.
+\]
+With $L=3v\partial_v-u\partial_u$ we have $E''=(\epsilon^2/k^3)(L-1)(L-2)F_\pm$. At $u=0$ the last factor is
+\[
+ \frac{(1\pm r)(2r^3+9r\mp9)}{48r^3},
+\]
+nonzero for $v>0$. At $v=0$ only the minus sign needs care. There $F_-(u,0)=0$ since the matrix at $k=0$ has the exact root $2$. Each root is even in $v$ near zero since reversing $v$ reverses $k,\epsilon$ together, preserving $z$ by reflection and translation. Thus $F_-=v^2(-216+o(1))$ with analytic quotient. Applying $(L-1)(L-2)$ gives $v^2(-4320+o(1))$, excluding zeros also as $v\to0$ through positive values.
+
+Thus for some fixed large $S$ and all sufficiently small $\epsilon$ the only zero with $s>S$ in the neighborhood is the simple one near $\sqrt\epsilon/72^{1/4}$. Otherwise a sequence of additional zeros with $s\to\infty$ would have a subsequence in one of the cases just excluded. Use the bounded analysis on $[0,S]$. Reflection gives the negative momenta and Theorem~\ref{thm:periodicdecay} gives the rate.

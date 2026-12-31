@@ -1,0 +1,66 @@
+% bsq_4_scattering_embedded.tex Theorem 5.2 thm:timedecay
+Let $n\ge3$ be odd and let $H$ be as above. No condition is imposed on zero energy or on eigenvalues.
+\begin{enumerate}
+\item[(i)] $W_\pm$ and $W_\pm^*$ are bounded on $L^p(\R)$ for $1<p<\infty$.
+\item[(ii)] For $t\ne0$ and $f\in L^1\cap L^2$,
+\[
+ \|e^{-itH}P_{\rm ac}f\|_\infty\le C|t|^{-1/n}\|f\|_1,\qquad
+ \bigl\|\,|H|^{\frac{n-2}{2n}}e^{-itH}P_{\rm ac}f\bigr\|_\infty\le C|t|^{-1/2}\|f\|_1 .
+\]
+The weighted evolution is understood as the pointwise limit with spectral cutoffs
+$\mathbf1_{[-R^n,R^n]}(H)$ as $R\to\infty$.
+\item[(iii)] Suppose that $Hu=0$ has no bounded solution except $u=0$. Then the kernel of $e^{-itH}P_{\rm ac}$ is
+$O(|t|^{-3/n})$ as $|t|\to\infty$, uniformly for $x$, $y$ in compact sets. For $n=3$ it is $O(|t|^{-4/3})$. For $n=3$ the assumption
+is equivalent to $n(0)\ne0$ in Proposition~\ref{prop:cs}(i).
+\end{enumerate}
+
+Let $\mathcal F f(k)=(2\pi)^{-1/2}\int\overline{\varphi(x,k)}f(x)\,dx$, and let $\mathcal F_0$ be the Fourier
+transform. By \eqref{eq:bessel} and its proof $\mathcal F$ is isometric on the range of $P_{\rm ac}$ and zero on the eigenfunctions, and it takes $H$ to multiplication
+by $k^n$. We claim that
+\begin{equation}\label{eq:waveop}
+ W_-=\mathcal F^*\mathcal F_0,\qquad W_+=\mathcal F^*\overline S\,\mathcal F_0 .
+\end{equation}
+Let $h\in C_c^\infty(\R\setminus\{0\})$ and $h_t=e^{-itk^n}h$. Then $(\mathcal F^*-\mathcal F_0^*)h_t$ tends to zero in $L^2$ as $t\to-\infty$. For the
+decaying exponentials in \eqref{eq:distorted} and for $|x|\le a$ this follows from the Riemann--Lebesgue lemma and dominated convergence. For
+$x>a$ there remains $\int(S-1)he^{i(kx-tk^n)}dk$, whose phase has derivative $x+n|t|k^{n-1}$, and one integrates by
+parts twice. This is the first formula. As $t\to+\infty$ the same estimates on the other side give $(\mathcal F^*\overline S-\mathcal F_0^*)h_t\to0$, which is the second. In particular
+$\mathcal F$ is onto $L^2(\R)$, since $\mathcal F^*$ is isometric on a dense set, and the range of both wave operators is that of $P_{\rm ac}$.
+
+(i) A bounded function of bounded variation is a Fourier multiplier on $L^p$, $1<p<\infty$, because it is an average
+of indicator functions of half-lines and these are bounded uniformly by M.~Riesz's theorem. So $W_+=W_-\overline S(D)$, and it
+suffices to treat $W_-$. The adjoints follow by duality. For $x>a$ the term $S(D)f$ is of this kind. A term with $\omega\in\Omega_+$, $k>0$, is
+\[
+ \frac1{2\pi}\int_0^\infty e^{i\omega k(x-a)}\widehat F(k)\,dk
+ =\frac{i}{2\pi}\int_\R\frac{F(y)\,dy}{\omega(x-a)-y},\qquad \widehat F=\mathbf1_{k>0}\,d_\omega e^{ika}\widehat f .
+\]
+Since $\omega$ is not real, the kernel is at most $C/(x-a+|y|)$, and Hilbert's inequality bounds this operator on $L^p$. The cases $k<0$ and $x<-a$ are the same. For
+$|x|\le a$ and $k>0$ write $\alpha(x,k)=\alpha(x,0+)+\int_0^k\partial_s\alpha(x,s)\,ds$. With the projections $P_{>s}$ onto the frequencies above $s$,
+\[
+ \frac1{2\pi}\int_0^\infty\varphi\,\widehat f\,dk=\alpha(x,0+)P_{>0}f(x)+\int_0^\infty\partial_s\alpha(x,s)\,(P_{>s}f)(x)\,ds ,
+\]
+and by Lemma~\ref{lem:amplitudes} the $L^p(-a,a)$ norm is at most $C\int_0^\infty(1+s^2)^{-1}ds\,\|f\|_p$.
+
+(ii) The kernel is $\frac1{2\pi}\int e^{-itk^n}\varphi(x,k)\overline{\varphi(y,k)}\,dk$, a limit of integrals over finite intervals. By \eqref{eq:distorted} it is a sum, with a number of terms depending only on
+$n$, of integrals over the half-axes of $e^{i(sk-tk^n)}F(k)$, where $s$ is real and $F$ and its total variation are bounded uniformly in $x$, $y$. In fact
+$e^{i\omega k(x-a)}$ is a factor $e^{isk}$ times $e^{-c|k|(x-a)}$, of variation at most $2$. By van der Corput's lemma for the $n$th
+derivative the integrals of $e^{i(sk-tk^n)}$ over all intervals are at most $C|t|^{-1/n}$, uniformly in $s$. Integration by parts
+gives the first bound. For the second bound we need
+\begin{equation}\label{eq:kpv}
+ \sup_{s,\,I}\Bigl|\int_I|k|^{\frac{n-2}2}e^{i(sk-tk^n)}\,dk\Bigr|\le C|t|^{-1/2},
+\end{equation}
+and we may take $t=1$ by scaling. The part $|k|\le1$ is bounded. For $|k|\ge1$ put $\kappa=(|s|/n)^{1/(n-1)}$. If $\frac12\kappa\le|k|\le2\kappa$, the second
+derivative of the phase is at least $c\kappa^{n-2}$ and the amplitude has size and variation $O(\kappa^{(n-2)/2})$, which gives
+$O(1)$. For other $k$ the first derivative is monotone on each half-axis and at least $c\max(|s|,|k|^{n-1})$, larger than the amplitude, and one integration by parts gives $O(1)$.
+For fixed $x,y,t$ the integrals converge at infinity: on each sufficiently distant dyadic interval $K\le |k|\le2K$ the first derivative bound gives $O_t(K^{-n/2})$ even with the weight and the bounded variation factor. The uniform kernel bounds therefore give convergence against $f\in L^1$ by dominated convergence. On the spectral domain the cutoffs also converge in $L^2$, identifying the limit almost everywhere.
+
+(iii) At $k=0\pm$ the function $\varphi(\cdot,0\pm)$ is a solution of $Hu=0$ that is constant outside $[-a,a]$. By
+assumption it is zero. We may enlarge $a$, so let $|x|,|y|\le a$. Then $\varphi(x,k)\overline{\varphi(y,k)}=k^2F_\pm(k)$ with $F_\pm$ analytic at $0$. On compact sets of $x$, $y$ all
+derivatives of the amplitudes in $k$ are bounded, by differentiating the Neumann series. Splitting the integral at $|k|=|t|^{-1/n}$ and integrating by
+parts often enough for larger $|k|$ gives $O(|t|^{-3/n})$. The next term of the expansion at zero contributes $O(|t|^{-4/n})$, and
+$\int_0^\infty k^2e^{-itk^n}dk=\frac1n\Gamma(\frac3n)(it)^{-3/n}$ in the sense of Abel summation. For $n=3$ the leading term is therefore $\frac{1}{6\pi it}(F_+(0)-F_-(0))$. Here
+$1+b_\omega(0\pm)=0$, so for $x\le-a$ we have $\partial_k\varphi(x,0\pm)=i(1-\omega_\pm)x+\text{const}$, with $\omega_\pm$ the element of $\Omega_-(k)$ for $\pm k>0$. They
+solve $Hu=0$ and grow at most linearly at both ends. Such solutions form a space of dimension one. Indeed let $u^-$ be the solution equal to $1$ for
+$x\le-a$. The form $B$ is constant on solutions at energy zero, and $B(u,u)=-|u_1|^2$ where $u=u_0+u_1x$. So if $u^-$ grew at most linearly at $+\infty$ it would be bounded there,
+against the assumption. The solutions that grow at most linearly at $-\infty$ have dimension two, and those that do so at both ends form a subspace without $u^-$.
+Hence $\partial_k\varphi(\cdot,0\pm)=i(1-\omega_\pm)\varphi_1$ with one function $\varphi_1$, and $\omega_-=\overline{\omega_+}$ gives
+$F_+(0)=F_-(0)$. Finally every bounded solution is a multiple of $u^-$, and $u^-$ is bounded if and only if $n(0)=u^-_{xx}(a)=0$.

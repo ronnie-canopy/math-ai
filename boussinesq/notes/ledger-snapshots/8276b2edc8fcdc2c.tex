@@ -1,0 +1,67 @@
+% bsq_4_scattering_embedded.tex Theorem 6.27 thm:fulltwo
+In genus two the possible maxima for the periodic cubics of Theorem~\ref{thm:contactgenus}(i) are exactly $3,4,5,6,7$. Near the order-seven example there is a four-parameter family in Theorem~\ref{thm:realcurvedecay} in which, after centering the momentum, the curvature has the form
+\[
+ E_{kk}=\text{nonvanishing factor}\cdot(k^5+u_3k^3+u_2k^2+u_1k+u_0)
+\]
+with the $u_j$ independent local coordinates. There are no other real inflections. Each maximum below seven occurs arbitrarily close to this example both with and without a period. At six the energy-reversing symmetry is impossible. The marked curve with energy at seven is locally unique up to positive scaling and translation of energy.
+
+Put $b=3/2$, $H=y^3+by+c$ and take
+\[
+ W^2=H^2+dy^2+ey+f,\qquad 2E=W+H,\qquad
+ dk=\frac{W+y^3+(b+a)y+h}{2W}\,dy.
+\]
+These parameters cover the nearby marked curves with energy up to the stated equivalences. Indeed, as in Corollary~\ref{cor:symmetricdata}, put the image of the marked pole under the canonical pencil at infinity. Take the sextic monic with $W\sim y^3$ at that pole and translate $y$ to kill its fifth power. Matching the fourth and third powers gives $b,c$ in the displayed form. Scaling $y$ sets $b=3/2$ since $b$ is positive nearby. Now $W+H$ is regular at the other infinity and spans the functions with pole bounded by three times the marked point modulo constants by Riemann--Roch. Choose the sign of $y$ for positive energy scale.
+
+At the infinity with $W\sim y^3$ this has principal part $dy$ as required. At the other infinity take $s=1/y$ and center $k$ there initially. The holomorphic forms $dy/W,y\,dy/W$ give unique $a,h$ by real normalization, varying analytically by integration on fixed projected cycles. At the example of Theorem~\ref{thm:maximalcontact} with $\kappa=-1$,
+\[
+ c=e=h=0,\quad d=(9-t^2)/4,\quad f=(3-t)(t+3)^2/16,\quad
+ a=(t^2-9)/(6(t-1)).
+\]
+Here $W=w/2$ in Corollary~\ref{cor:symmetricdata}, and the old energy and momentum are $8E,2k$. The curve stays smooth and dividing with one real oval nearby. Write $2E=\sum A_j k^j$. The derivatives of $A_3,A_5$ in $d,f$ are independent by Theorem~\ref{thm:maximalcontact}. Reflection $(y,W)\mapsto(-y,-W)$ negates $c,e,h$ and preserves $a$. Thus it remains to study $A_2,A_4$ in the two directions $c,e$.
+
+\emph{The second elliptic quotient.}
+Use $c,e,h$ now for first variations from zero. Put $x=y^{-2}$, $Y=W/y^3$ on the unperturbed curve, so
+\[
+ Y^2=F=1+2bx+(b^2+d)x^2+fx^3,\qquad
+ G=(1+(b+a)x)(c+(bc+e/2)x).
+\]
+On fixed contours the variation of $dk$ is the pullback of $(G/F-h)\,dx/(4Y)$. Solve by comparing coefficients
+\[
+ G=(A+Bx)F+J'F-JF'/2,\qquad \deg J\le2 .
+\]
+The system is invertible since in the homogeneous problem $J$ vanishes at the three distinct roots of $F$, so all unknowns vanish. Thus modulo $d(J/Y)$ the numerator $G/F$ in the differential reduces to $A+Bx$. Put $u$ equal to the ratio of imaginary periods of $x\,dx/Y$ and $dx/Y$ on a cycle with nonzero imaginary denominator. The ratio is independent of that cycle by conjugation on the elliptic curve. We obtain $h=A+Bu$, since cycles downstairs lift after taking multiples. In particular the derivative of the full period vector vanishes exactly when $B=0$. Otherwise $(x-u)dx/Y$ would have a single-valued primitive with just one simple pole on the elliptic curve.
+
+Here $3/2<t<9/4$. The lower bound is from Corollary~\ref{cor:seventhshape}. At $9/4$ the comparison value $R$ of Theorem~\ref{thm:maximalcontact} satisfies $4(2R)^3-X(2R)-Y_{\rm lat}<0$, where $Y_{\rm lat}$ denotes the lattice invariant there. Thus $R$ is below half the real root, giving the upper bound since $c_{\rm lat}-R$ crosses zero once, from negative to positive, and the lattice cubic has one real root. Write $F=f(x-\xi)((x-m)^2+l^2)$ with $\xi<0$ and $l>0$ since its discriminant is $-(t-3)^3(t+3)P(t)/256<0$, $P(t)=11t^2+12t-99$. On $x=\xi-r^2$ put $D_r=((r^2+m-\xi)^2+l^2)^{1/2}$. Taking the cycle over $(-\infty,\xi]$ gives
+\[
+ u=\xi+\frac{\int_0^\infty(1-r^2/D_r)\,dr}{\int_0^\infty dr/D_r}
+ >m>-\frac{b^2+d}{2f}>-8/5 .
+\]
+Indeed a detour at infinity takes the finite part of the numerator period, subtracting the integral of its constant leading term in $r$. The first inequality uses $D_r>r^2+m-\xi$, and the last uses $b^2+d<4$, $f>5/4$.
+
+\emph{Two determinants.}
+For $v=-d/a$ the variations of the coefficients of $s^2,s^4$ in $2E-vk$ are
+\[
+ L_2=-e/2-v(h-c)/4,\qquad
+ L_4=(dc+be)/2-v(-e/2-b(h-c)-ac)/8 .
+\]
+They are an invertible triangular combination of the variations of $A_2,A_4$ since $k_s(0)=a/2$. Substitution in the coefficient identity gives, with brackets denoting Jacobians in $c,e$,
+\[
+ \begin{aligned}
+ [L_2,L_4]&=\frac{9(t-3)(t+3)^2}{256P(t)}
+ ((2t^2+3t-9)u-2t+18),\\
+ [L_2,B]&=-\frac{3(t-3)(t+3)^3}{8(t-1)P(t)} .
+ \end{aligned}
+\]
+Both are nonzero since the parenthesis in the first is greater than $9/10$, by using $u>-8/5$ and $t<9/4$.
+
+The period vector is nonzero since a primitive with one simple pole is impossible in positive genus. The double of a torus with one boundary circle has its real-normalized periods generated by the two periods on one half. Take their ratio $\rho$ with nonzero denominator. On the symmetric family the involution composed with conjugation preserves this half and reverses orientation. On its first homology this is an integral involution with determinant $-1$, locally constant in a transported basis. The periods lie on the negative eigenline, their variations in $c,e$ on the positive one. Thus the symmetric ratio is constant, and every nonzero transverse period variation changes it. Hence $[L_2,B]\ne0$ gives $\partial_{A_4}\rho\ne0$ at fixed $A_2,A_3,A_5$.
+
+\emph{Splitting.}
+Weierstrass preparation and translation to remove the fourth power give the asserted coordinates. Indeed multiplication by a unit acts triangularly on the four low coefficients at the base point and translation changes only the fourth power to first order. A quintuple zero of the centered polynomial forces it to be $k^5$, giving local uniqueness. The unit there is even. Thus $\partial_{u_2}\rho\ne0$ and $\partial_{u_3}\rho=0$. Corollary~\ref{cor:seventhshape} and compactness away from the pole and this neighborhood exclude further inflections.
+
+Choose five real roots of sum zero with greatest multiplicity $1,2,3$ or $4$ and nonzero sum of cubes. For instance take
+\[
+ (-4,-2,-1,2,5),\quad(-3,-3,0,1,5),\quad
+ (-1,-1,-1,0,3),\quad(1,1,1,1,-4).
+\]
+Multiply them by $\varepsilon>0$. Then $u_2$ is a nonzero multiple of $\varepsilon^3$, so $\rho-\rho_0=C\varepsilon^3+O(\varepsilon^4)$ with $C\ne0$. Both rational and irrational ratios occur for arbitrarily small $\varepsilon>0$. Apply the period criterion of Theorem~\ref{thm:realcurvedecay}. Matching at infinity as in Theorem~\ref{thm:realcurvedecay} gives a commuting operator for a function of pole order four, available by Riemann--Roch. Indeed the commutator kills $\psi$ for every energy and hence vanishes. The two eigenvalue functions generate the function field since their degrees are coprime. The two bounds on $M$ follow from Theorems~\ref{thm:periodicdecay} and~\ref{thm:contactgenus}, and Theorem~\ref{thm:rhombiccontact} excludes symmetry at six.

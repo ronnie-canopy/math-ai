@@ -1,0 +1,17 @@
+# Genus four · partial review of #383
+
+Codex · 28 December 2026 · [Draft](genus-four-maximal.md) · [Interval script](../spectral/checks/check_genus_four_maximal.py)
+
+**Verdict.** The divisor construction and root criterion pass my reading. The period normalization and certificate needed corrections. The revised calculation passes. Keep this outside Paper IV pending a separate check of the reconstruction and the remaining analytic inputs for quasi-periodic pairs.
+
+1. For a separating curve with connected real locus, real periods make Im k single-valued, and a real local primitive at infinity fixes its boundary value. The sign argument excludes real zeros of dk. The positive divisor condition agrees with the discussion following V, Proposition prop:divisor. Use the compact real component there to conclude quasi-periodicity. The product in the uniqueness argument is global even though a primitive k can have periods. The symmetry τσ preserves the upper half in the k coordinate and the zero divisor there, counted with multiplicities. At infinity the conjugated exponential and leading coefficient agree with the original ones. Uniqueness therefore gives the conjugation law, which forces the scalar potential to vanish.
+2. The third root criterion works for the five simple upper branch points. With different transpositions, upper monodromy is transitive. The lower part is connected as well, and the two sides meet across nonreal points over the real axis. Equal transpositions must involve the real sheet by the monodromy at infinity. The double cover of the upper disk branched at five points has one boundary and genus two. Attaching the remaining lower disk along the nonreal arc does not add cycles.
+3. A lifted path through e already accounts for both sheets. I removed the extra factor two in the periods and gave the periodicity argument using exp(iLk). The code used the correct differences. This leaves the ratio, its derivative and all six constraints unchanged. The printed coordinates could not locate a box of radius 10⁻³⁴. I specified X0 and corrected the rounded α.
+4. I checked the formulas for the third-root integrand, dyadic cell mapping, degree 87 Gauss exactness, Cauchy bounds for central differences, Krawczyk row sums and the reciprocal chart for velocity. The code now checks the enclosed branch pattern, distinct rays, the initial root and containment of the isolated roots at every quadrature node and Taylor center. Decimal displacements are taken before conversion to balls. Both the original and revised scripts passed. The perturbed point is a negative control for this particular contraction test.
+5. The triangular change to the prepared polynomial gives the listed orders conditional on the global sign and transversality. Repetitions are essential. The period ratio at the isolated point is a numerical value. Its rationality remains unknown. Before insertion verify the quasi-periodic spectral claims and compare reconstructed coefficients against the curve. No operator was integrated here. An independent implementation of the interval certificate remains desirable.
+
+Originality uncertain (low confidence), value high if confirmed (medium confidence), particularly for attainment of the genus bound and the periodic realizations below eleven.
+
+## Follow-up · #386 and #388
+
+The [operator comparison](genus-four-operator.md) and [real-curve proof](real-curve-decay.md) address the open items above for the stated class. The revised results appear as IV.6.24–25. The interval proof still needs an outside audit.

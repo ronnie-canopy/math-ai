@@ -1,0 +1,35 @@
+% scattering_2_fourth_order.tex Proposition 2.1 prop:transparentcell
+For every $c>0$ there is a nonzero smooth compactly supported
+$b$ such that $F(D^2+b)$ with $F(z)=z^2-cz$ has bounded wave
+operators also on $L^1$ and $L^\infty$ relative to $F(D^2)$.
+
+Scale space so that $\sqrt{c/2}=1$. Put $l=3\pi/2$.
+On a cell of length $l$ take $u>0$ smooth, equal to one near
+the endpoints. Use two copies of the cell and extend $u$ by one.
+For $b=u''/u$ the zero energy solution $u$ has value one on
+both tails. In particular $T(0)=1$. Indeed the zero energy
+transfer on $(f,f')$ has first column $(1,0)^t$ and determinant
+one. Matching at small momentum gives $T(0)=1+R_l(0)$ from
+the value and $T(0)=1-R_l(0)$ from the derivative, since the
+transfer varies by $O(k^2)$.
+
+Write $f=uv$, $w=u^2$. At momentum one the equation is
+$-(wv')'=wv$. For constant $w=\rho$ on length $s$ the transfer
+on $(v,wv')$ is
+\[
+ \begin{pmatrix}\cos s&\rho^{-1}\sin s\\
+ -\rho\sin s&\cos s\end{pmatrix}.
+\]
+Take a centered plateau of height $\rho>1$ and length $s$,
+with $w=1$ elsewhere. The trace over one cell is
+$-(\rho+\rho^{-1}-2)\sin s\sin(l-s)$, positive at $\pi/4$
+and negative at $3\pi/4$. Smoothing the two steps by convolution
+with a fixed sufficiently narrow nonnegative mollifier preserves
+both signs by $L^1$ continuity of the system in $w,1/w$.
+By continuity in $s$ there is a smooth nonconstant choice with
+trace zero. Take $u=\sqrt w$ for this smoothed plateau. It equals one
+near both ends for every length in the indicated range and is
+nonconstant, so $b$ cannot vanish identically. The cell matrix has determinant one, so its square
+is $-I$, exactly the free transfer over $3\pi$. The endpoint
+jets of $f$ and $v$ agree. Hence $T(1)=1$, as required by
+Theorem~\ref{thm:evenconversion}.

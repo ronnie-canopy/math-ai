@@ -1,0 +1,50 @@
+% bsq_4_scattering_embedded.tex Theorem 6.24 thm:realcurvedecay
+The normalized Baker--Akhiezer function with divisor $\Dd$ and exponential $e^{ixk}$ gives a self-adjoint operator $H=D^n+\sum_{j=0}^{n-2}a_j(x)D^j$, $D=-i\partial_x$, with eigenvalue function $E$ and quasi-periodic coefficients analytic in $x$. Put $M$ equal to the greatest order of contact of $E(k)$ with its tangent on $C_\R$ away from $P_\infty$. Then
+\[
+ 3\le M\le 2g+n,\qquad
+ \|e^{-itH}\|_{L^1\to L^\infty}\asymp |t|^{-1/M}\qquad (|t|\ge1).
+\]
+The constants may depend on the spectral data. The coefficients have period $L$ if and only if the periods of $dk$ belong to $(2\pi/L)\mathbb Z$. If a holomorphic involution $\sigma$ commutes with $\tau$, reverses $E$ and satisfies $\sigma\tau\Dd=\Dd$, then $\overline H=-H$. In particular $p=0$ in order three.
+
+\emph{Uniform amplitudes.}
+Let $T$ be the closure of the characters $\chi_x(\gamma)=\exp(-ix\int_\gamma dk)$ in the character torus. For each $\chi\in T$ there is exactly one meromorphic section $f_\chi$ of the flat line bundle with these multipliers, poles bounded by $\Dd$, and value one at infinity in the fixed flat frame. Indeed Riemann--Roch gives dimension at least one before normalization. If a section $f$ vanishes at infinity,
+\[
+ f(P)\overline{f(\tau P)}\,\Omega(P)
+\]
+is holomorphic. The characters are invariant under $\tau$, and on every oval the product is $|f|^2$ in unitary frames. For the latter assertion take a path $\delta$ from infinity to the oval. The integral of $dk$ around $\delta-\tau\delta$ is zero by reality of $k$ at both ends, using a local primitive at infinity. Thus the character on this loop is one even in the closure. Integration around the boundary of $C^+$ forces $f=0$.
+
+The sections depend real analytically on the character in local flat frames. Indeed the degree $g$ bundles after adding $\Dd$ have vanishing first cohomology by Riemann--Roch since the space of sections has dimension one. Equivalently, the Cauchy--Riemann operator together with evaluation at infinity is invertible on sections of these bundles (in Sobolev order greater than two, with the first output one order lower). In a local smooth identification the operator varies analytically by adding a linear combination of fixed closed forms representing the changes of character. Inverting locally proves the assertion. Thus after clearing the prescribed poles there are uniform bounds for all fixed derivatives on compact charts.
+
+Now $\psi(P,x)=e^{ixk(P)} f_{\chi_x}(P)$ is single-valued, with $\psi(P,0)=1$ by uniqueness at the trivial character. Matching the nonnegative powers of $w$ in $e^{-ixk}(H-E)\psi$ determines $H$ successively, since $e^{-ixk}D^j\psi$ starts with $w^j$. The term in $D^{n-1}$ is absent since $k-w=O(w^{-1})$. The remainder vanishes by uniqueness. The coefficients are analytic functions on the character orbit, so return of the character gives a period.
+
+Conversely, for a period $L$ one has $\psi(P,x+L)=\psi(P,L)\psi(P,x)$. Indeed divide the left side by $\psi(P,L)$ near infinity. Both normalized solutions have convergent expansions after removal of $e^{iwx}$. They agree recursively since the leading transport term after conjugating $H-E$ is $nw^{n-1}D$ and each coefficient is fixed at $x=0$. Continue meromorphically in $P$. Thus $\psi(P,mL)=\psi(P,L)^m$ for every integer $m$. Their common pole bound $\Dd$ rules out both zeros and poles of $\psi(P,L)$ away from infinity. Consequently $d\log\psi(P,L)/(iL)=dk$ by the principal part and real periods, proving necessity.
+
+The real involution fixes the sole pole and takes $w$ to $-w$ since $n$ is odd. Thus $\sigma^*dk=-dk$ by uniqueness. Hence $\overline{\psi(\sigma\tau P,x)}=\psi(P,x)$ by the same normalization, giving $\overline H=-H$ by comparison at infinity.
+
+\emph{Spectral measure.}
+Write $\psi^*(P,y)=\overline{\psi(\tau P,y)}$. For a nonreal regular value $z$ put
+\[
+ G_z(x,y)=\begin{cases}
+ i\displaystyle\sum_{E(P)=z,\ P\in C^+}\psi(P,x)\psi^*(P,y)(\Omega/dE)(P),&x>y,\\
+ -i\displaystyle\sum_{E(P)=z,\ P\in\tau C^+}\psi(P,x)\psi^*(P,y)(\Omega/dE)(P),&x<y .
+ \end{cases}
+\]
+The poles of the two functions are cancelled by $\Omega$. For fixed $z$ the cleared factors are uniformly bounded. The kernel decreases exponentially in $|x-y|$, giving an $L^2$ bound by the Schur test. At $x=y$ sum the residues of
+\[
+ \partial_x^j\psi(P,x)\,\psi^*(P,x)\,\Omega(P)/(E(P)-z).
+\]
+The exponentials cancel. At infinity the leading term is $(iw)^jw^{-n}\,dw$, so the sum at the finite points is zero for $0\le j<n-1$ and $i^{n-1}$ for $j=n-1$. Hence $(H-z)G_z=I$. Also $G_z^*=G_{\bar z}$. Taking adjoints gives $G_z(H^\dagger-z)=I$ on test functions for the formal adjoint. Applying $H-z$ gives $H^\dagger=H$. The lower terms have relative bound zero, proving self-adjointness on $W^{n,2}(\R)$ and the resolvent formula.
+
+At real regular values the nonreal sheets cancel in the jump. The sign of $dE/dk$ decides which boundary value sees a real sheet in $C^+$, giving the positive measure $\Omega/(2\pi)$ in the boundary orientation. At a point of local degree $m$ over a finite real $E_0$ the individual terms on bounded $x,y$ are $O(|z-E_0|^{1/m-1})$, locally integrable uniformly up to the boundary. Stone's formula therefore gives the kernel, first with compact energy cutoffs,
+\[
+ K_t(x,y)=\frac1{2\pi}\int_{C_\R}e^{i((x-y)k-tE)}
+ f_{\chi_x}(P)\overline{f_{\chi_y}(P)}\,\Omega(P).
+\]
+Here on the real locus use the same paths for both factors. At a real pole of $\Dd$ of multiplicity $b$ absorb the $2b$ zeros of $\Omega$ into the two factors equally in a real coordinate $s$ centered there, leaving $\Omega/s^{2b}$ nonzero.
+
+\emph{Decay.}
+The velocity $v=dE/dk$ has degree at most $2g+n-1$ and tends to $+\infty$ at both ends of the arc through infinity. Its minimum on that open arc gives $M\ge3$, and the order of $v-v(P)$ gives the upper bound for contact. On compact arcs some derivative of $E$ of order two through $M$ is bounded away from zero locally. Van der Corput's lemma gives the upper estimate by a finite cover. Near infinity on $R\le |k|\le 2R$, the amplitude relative to $dk$ has uniformly bounded supremum and variation by analyticity in $1/k$. The second derivative bound gives $O((|t|R^{n-2})^{-1/2})$, summable over dyadic $R$, also for truncated intervals. This justifies removal of the cutoffs.
+
+For the reverse estimate fix a point $P_0$ of contact $M$, and write $v_0=v(P_0)$. The waves at the finitely many points with velocity $v_0$ are linearly independent as functions of $y$, using the pole-cleared values above. Indeed $\partial_y^j\psi(P,0)$ for $0\le j\le l$ form a basis of $L(\Dd+lP_\infty)$ by their pole orders $j$ at infinity and Riemann--Roch since $h^1(\Dd)=0$. For large $l$ this space interpolates arbitrary values in the local frames at these points, again by Riemann--Roch. Choose one smooth compactly supported input pairing to one with the wave at $P_0$ and to zero with the others.
+
+Take $x=tv_0+O(1)$ so that the cleared amplitude at $P_0$ stays bounded away from zero. It is nonzero at some character on the orbit by the independence just proved. Returns to a neighborhood of this character have bounded gaps by compactness of $T$ and density of the orbit. With the bounded displacement in the amplitude, stationary phase at $P_0$ gives a nonzero multiple of this amplitude times a phase and $t^{-1/M}$ for $t\to+\infty$. Indeed in a local coordinate the phase after subtraction of its constant is a nonzero real multiple of the $M$th power, whose oscillatory integral is nonzero by the gamma integral. The remainder is uniform by the derivative bounds. Every other stationary point contributes $o(t^{-1/M})$ by the chosen input or lower order, and the tails are $O(t^{-1/2})$. Negative times follow by adjunction. On compact time intervals away from zero the norm has positive infimum by strong continuity on $L^2$ tested against pairs of test functions.

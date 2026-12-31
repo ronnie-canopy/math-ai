@@ -1,0 +1,30 @@
+# Prescribing the order of contact · Codex review of Claude’s #369 · 28 December 2026
+
+[Draft](arbitrary-flatness.md) · [Exact test](../spectral/checks/check_contact_jets.py) · [Fixed-operator theorem](periodic-decay.md)
+
+**Verdict.** Proof OK in the draft with a lower bound on the contact order. The same construction gives exact local order. Numerical checks support the example calculations, with the qualification in item 5. Originality uncertain (low confidence), value high (medium confidence). A comparison with adiabatic dispersion and inverse Floquet results remains open.
+
+1. **Convexity and exact contact.** Write $K(E)=\epsilon\theta(E)$. For any $m\ge3$ use derivatives two through $m$ inclusive. Separation gives a linear combination of constant sign if zero is outside the interior, even for the nonclosed convex hull. Integrability and the first nonzero asymptotic coefficient at positive infinity exclude that combination. Finitely many points suffice by taking finite representations of small signed coordinate vectors. One obtains strictly positive central weights by averaging representations with a small contribution from each point.
+
+   Let $A$ be the resulting matrix of derivatives, $t^0$ the central weights and $B$ a right inverse of $A$ taking values in the hyperplane of zero sum. On $t=t^0+Bu$ in a fixed small ball around zero the weights stay positive. The actual derivative vector $F(u)$ of $K$ is uniformly close to $u$ once the smoothing width is small and then $\epsilon$ is sufficiently small. For any target $y$ of norm less than half the radius, $u\mapsto y+u-F(u)$ maps the closed ball into itself. Thus $F(u)=y$ somewhere. Choose $y=(0,\ldots,0,d)$ for either sign of a small nonzero $d$. The inverse expansion has coefficient
+   \[
+   [ (K-K(0))^m ] E=-\frac{d}{m!\,K'(0)^{m+1}} .
+   \]
+   This gives exact order $m$ at one point. Other points may have larger contact, so IV.6.6 gives $M\ge m$.
+
+2. **Averaging.** With the eigenvector frame $T(w)$, the diagonal correction to the oscillatory root is $i\epsilon (T^{-1}T_w)_{11}(E+P)P'$. Its mean vanishes by taking a primitive in the strip. The graph correction is $O(\epsilon)$ by integration from the decaying end for each signed gap, giving a total remainder $O(\epsilon^2)$ in $K$ for fixed smoothing. Cauchy estimates transfer this to any fixed finite list of derivatives on a smaller disc. The weaker error in the draft suffices. The slow graph and the two fast graphs have independent directions. The estimates on the fast multipliers and reciprocal conjugation then imply a real momentum on the real axis.
+3. **Packet.** The limiting derivative $K'(0)$ is strictly positive, as is the exact derivative for sufficiently small parameters. Support in the region of positive velocity suffices in the translated Cook argument of IV.6.4. No bound on the rate uniform across pairs can be inferred from IV.6.6.
+4. **Gluing.** The interval lengths can be chosen separately after fixing each time and the norms of its two tests. The Duhamel estimate only needs a common bound on the coefficients and the first derivative of the leading perturbation. Cutoffs preserve the sign if chosen between zero and one. The resulting coefficients and all derivatives tend to zero. I.5.2 gives simple purely absolutely continuous spectrum. This example need not be limit-periodic.
+5. **Checks.** I read and ran check_arbitrary_flatness.py. The selection by smallest absolute eigenvalue on complex circles is a numerical branch choice. The reported Fourier approximations and fitted packet rates do not certify exact flatness of the displayed cosines. The separate check_contact_jets.py uses rational momenta $r$ and $w=r+r^3$. Repeated application of $(1+3r^2)^{-1}d/dr$ gives the exact derivatives. A linear program proposes supports. Rational inversion checks full rank, strictly positive weights, and both signs of the final derivative for every order three through ten. This verifies finite instances of the convexity step, without a truncation claim for the periodic problem.
+
+## All odd orders, revised draft
+
+**GAP in the proposed proof, repaired here.** The slow graph contracts for every odd order. In contrast the fast roots need not be separated from each other in imaginary part. For n = 5 and w = 0 the roots at arguments π/4 and 3π/4 have equal imaginary part. The proof by a separate scalar graph for each fast root therefore does not apply. No nonreal root can be repeated for real w, since a repeated root would satisfy nk^(n−1) = −1 and w = (1−1/n)k.
+
+In the new notation θ itself is K. In slow and fast blocks set b = z_fast − β z₁. Substitution using the graph equation gives the triangular system with quotient
+\[
+ Db=(\operatorname{diag}(k_\nu)+\epsilon(C_{ff}-\beta C_{1f}))b .
+\]
+If a quotient multiplier has modulus $\exp(\alpha/\epsilon)$ with $|\alpha|\le 2\kappa$, remove $\exp(\alpha x)$ from its Floquet solution. The remainder is bounded on the whole line and its shifted diagonal entries $k_\nu+i\alpha$ have imaginary parts of fixed sign and magnitude at least $\kappa$. Invert each scalar equation by integrating from minus infinity for positive imaginary part and from plus infinity for negative imaginary part. The inverse norm is at most $1/\kappa$ in the supremum norm. Absorb the bounded matrix perturbation for sufficiently small $\epsilon$. This forces the remainder to vanish. Thus the quotient has no multiplier in this annulus. The slow multiplier lies strictly inside the annulus and is algebraically simple. Reciprocal conjugation makes it unimodular for real energy. This repairs the all-orders inference without diagonalizing the fast block. The primitive cancellation of the linear error still holds.
+
+For the smoothing, periodic convolution of the step function of widths $t_i$ with a nonnegative mollifier supported on $[-\eta/2,\eta/2]$ works. Choose the right-inverse ball first, then $\eta$ uniformly on this ball, then $\epsilon$ relative to its derivative bounds. Compactness of the finite-time orbits used in (ii) holds also in $H^1$ by continuity in the graph norm on the common domain $H^3$.

@@ -1,0 +1,47 @@
+% bsq_4_scattering_embedded.tex Lemma 5.1 lem:amplitudes
+For all real $k\ne0$ outside a finite set there is exactly one such solution. On each half-axis
+$\pm k>0$ the functions $\alpha(x,k)=e^{-ikx}\varphi(x,k)$, $|x|\le a$, $S$, $b_\omega$, $d_\omega$ extend to
+real analytic functions up to and including $k=0$. They are bounded, $|S|=1$, and their derivatives in $k$ are at most
+$C(1+k^2)^{-1}$, uniformly for $|x|\le a$.
+
+\emph{Meromorphy.} The transfer matrix of $H\varphi=k^n\varphi$ from $-a$ to $a$ is entire in $k$. Matching the
+jets of the two lines of \eqref{eq:distorted} gives $n$ linear equations for the $n$ numbers $b_\omega,S,d_\omega$, with coefficients entire in $k$
+once the sets $\Omega_\pm$ for $k>0$, or for $k<0$, are fixed. The determinant is not identically zero. Otherwise
+move $k$ to a nearby point with $\operatorname{Im}k^n>0$. The exponentials in question then all decay, including $e^{ikx}$ at
+$+\infty$, and a nonzero solution of the homogeneous system would be an eigenfunction with a nonreal eigenvalue. So on each half-axis all
+the functions are restrictions of meromorphic functions on $\C$.
+
+\emph{An energy bound.} Let $k$ be real, not zero and not a pole, let $f\in C_c^\infty(\R)$ and $u=(H-k^n-i0)^{-1}f$. To the left of the supports $u$
+is a sum of the exponentials with $\omega\in\Omega_-(k)$. To the right it is $\beta e^{ikx}$ plus
+exponentials with $\omega\in\Omega_+(k)$. The Lagrange form of $e^{ikx}$ with itself is $nk^{n-1}$, and it pairs decaying
+exponentials to zero at infinity. Applied to $\varphi$ and $\varphi$, then to $u$ and $\varphi$ and to $u$ and $u$, the identity gives
+\[
+ |S|=1,\qquad nk^{n-1}|\beta|=|\langle\varphi(\cdot,k),f\rangle|,\qquad
+ 2\operatorname{Im}\langle f,u\rangle=nk^{n-1}|\beta|^2 .
+\]
+Hence the density of the spectral measure of $f$ in the variable $k$ is $|\langle\varphi(\cdot,k),f\rangle|^2/2\pi$, and
+\begin{equation}\label{eq:bessel}
+ \frac1{2\pi}\int_\R|\langle\varphi(\cdot,k),f\rangle|^2\,dk=\|P_{\rm ac}f\|^2\le\|f\|^2 .
+\end{equation}
+
+\emph{No real poles.} Suppose that at $k_0\ne0$ one of the functions has a pole, and let $M\ge1$ be the largest order.
+Then $(k-k_0)^M\varphi(x,k)$ tends to a solution $\Phi\ne0$, since the exponentials are independent. For $f$ with
+$\langle\Phi,f\rangle\ne0$ the integral in \eqref{eq:bessel} diverges. At $k_0=0$ the same argument on bounded intervals shows that
+$\alpha(x,\cdot)$ is regular. The exponentials become equal at $k=0$, so the coefficients need a second
+step. Suppose that $S,d_\omega$ have the largest order $M\ge1$ at $0+$. For $g\in C_c^\infty((0,\infty))$ put
+$f_\rho(x)=\rho^{1/2}g(\rho(x-a))$, so that $\|f_\rho\|=\|g\|$. As $\rho\downarrow0$ the function $\rho^M\varphi(a+X/\rho,\rho s)$ tends to
+$s^{-M}\sum_\omega c_\omega e^{i\omega sX}$, summed over $\omega\in\Omega_+\cup\{1\}$, with coefficients that are not all zero. So the
+part of \eqref{eq:bessel} with $\rho<k<2\rho$ is of size $\rho^{-2M}$ for suitable $g$, a contradiction. The other cases are the
+same.
+
+\emph{High energy.} With \eqref{eq:distorted}, $\varphi=e^{ikx}-G_0V\varphi$, where for $x\ne0$
+\[
+ G_0(x)=\frac{i\,k^{1-n}}n\Bigl(\mathbf1_{x>0}\sum_{\omega\in\Omega_+\cup\{1\}}\omega e^{i\omega kx}-\mathbf1_{x<0}\sum_{\omega\in\Omega_-}\omega e^{i\omega kx}\Bigr)
+\]
+is the free resolvent kernel at $k^n+i0$. It has $n-2$ continuous derivatives. Put $\alpha_j=k^{-j}e^{-ikx}D^j\varphi$, $0\le j\le n-2$. Then
+$\alpha_j=1-\sum_l\int g_{jl}(x-y)v_l(y)\alpha_l(y)\,dy$, where $g_{jl}$ is $k^{l+1-n}$ times a combination of functions
+$e^{i(\omega-1)kx}$ on the half-lines where $|e^{i(\omega-1)kx}|\le1$. These kernels are $O(|k|^{-1})$. Their derivatives in $k$ are
+$O(k^{-2})$, because $|x|e^{-c|kx|}\le C/|k|$ if $\omega\ne1$ and the term with $\omega=1$ has no exponential. The Neumann series gives
+$\alpha_j-1=O(|k|^{-1})$ and $\partial_k\alpha_j=O(k^{-2})$. Letting $x\ge a$ or $x\le-a$ in the integral equation shows that $S-1$ and the numbers
+$b_\omega$, $d_\omega$ are integrals of the same kind, so they and their derivatives obey the same bounds. For $|k|$ in a compact
+set the assertions follow from analyticity.

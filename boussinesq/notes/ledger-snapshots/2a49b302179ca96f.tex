@@ -1,0 +1,74 @@
+% bsq_4_scattering_embedded.tex Theorem 6.19 thm:maximalcontact
+For each rhombic lattice in case (c) of Proposition~II.\ref{II-prop:twopole} there is exactly one $\kappa<e$ giving contact at least five at $P_-$. At this tuning the contact is five, except for one lattice up to positive scaling, where it is seven. The cubic and quintic coefficients of the band in centered momentum have independent differentials there in the family modulo scaling.
+
+Along the tuned family the set of energies of multiplicity three has either two intervals or none, up to finitely many points. There is just one transition up to scaling. At contact seven there are no such intervals.
+
+This gives an analytic proof of the order-seven example and its transversality, independent of the interval calculation. Write $X=g_2$, $Y=g_3$, $C(z)=4z^3-Xz-Y$, $X^3<27Y^2$. The real period is $l$, and $c=2\zeta(l/2)/l$. We use
+\[
+ c>e/2,\qquad c<e/2+\frac{3e^2-X}{24e}\quad(e>0).
+\]
+Indeed put $a=3e/2$, $b=(3e^2-X)/4>0$, $U=r^2+a$, $D=(U^2+b)^{1/2}$. Substitution $\wp=e+r^2$ on the real half-period gives
+\[
+ \frac l2=\int_0^\infty\frac{dr}{D},\qquad
+ (c-e/2)\frac l2=\int_0^\infty(1-U/D)\,dr .
+\]
+For the second identity integrate $\zeta'=-\wp$ from $\epsilon$ to $l/2$, using $\zeta(\epsilon)-\sqrt{\wp(\epsilon)-e}\to0$. Thus $c-e/2$ is the average of $b/(D+U)>0$ with weight $1/D$. For $a>0$ the integrand being averaged is less than $b/(2U)$. The average of this upper bound increases on replacing the weight by $1/U$, since the ratio $D/U$ and $1/U$ both decrease (integrate the product of their differences at two points). The new average is $b/(4a)$.
+
+Put $G=X-3\kappa^2$, $d=Y-\kappa^3$. By the expansion at $P_-$ in Theorem~\ref{thm:rhombiccontact}, the cubic term vanishes exactly when
+\[
+ 24d(c-\kappa/2)=G^2.
+\]
+Since $c>e/2>\kappa/2$, we have $d>0$, as $G=d=0$ would give a singular lattice. On $\kappa<\min(e,Y^{1/3})$ compare $c$ with
+\[
+ R=\kappa/2+G^2/(24d),\qquad R_\kappa=(\kappa^3-X\kappa+2Y)^2/(8d^2).
+\]
+Here cube roots are real. The function $R$ increases strictly from $-\infty$. At the right end it tends to $+\infty$ if $e\le0$, and otherwise to $e/2+(3e^2-X)/(24e)$. Hence $c=R$ has exactly one solution, continuous in the lattice. At this solution $G<0$. Indeed if $X\ge0$ and $Y<0$ then $Y^{1/3}<-\sqrt{X/3}$. If $X\ge0$ and $Y>0$ then $\sqrt{X/3}<e$ and $R$ there is below $c$.
+
+\emph{Variation of the real period.} For a path $(X,Y)$ let
+\[
+ (X',Y')=a_1(-3Y/2,-X^2/12)+a_2(2X,3Y).
+\]
+Then
+\[
+ c'=a_1(-c^2/4-X/48)+a_2c .
+\]
+The second direction is scaling. For the first take the periods $I,J$ of $dz/\sqrt C,z\,dz/\sqrt C$ along the real cycle displaced from the pole, so $c=-J/I$. Differentiate on a fixed projected contour. The derivatives of the two forms are $-z\,dz/(4\sqrt C)$ and $X\,dz/(48\sqrt C)$ modulo the exact differentials of
+$(z^2/2-X/12)/\sqrt C$ and $(Xz/24+Y/8)/\sqrt C$, respectively. This gives the formula.
+
+\emph{Contact seven.} With $c=R$, vanishing of the quintic term reduces to
+\[
+ F=X^3-\kappa^2X^2-8\kappa XY-13\kappa^4X-16Y^2+56\kappa^3Y+5\kappa^6=0 .
+\]
+Indeed the resultant in $c$ of $J_1/64,J_2/64$ from Theorem~\ref{thm:rhombiccontact} is $-3GF/32$. Since $G<0$, this is equivalent to the second condition. For $\kappa=0$ it would give $X^3=16Y^2>0$, contradicting $G=X<0$. We use the scaling of $(\kappa,X,Y,c)$ with weights $(1,2,3,1)$. If $\kappa>0$, scale it to one. The discriminant of $F$ in $Y$ is $64(X-3)^2(X+6)$. Thus for some real $t$,
+\[
+ X=t^2-6,\qquad Y=(t^3-t^2-9t+13)/4,\qquad -3<t<3 .
+\]
+Here $C(1)=-(t-3)(t+3)^2/4>0$, impossible. Hence scale $\kappa$ to $-1$. Now
+\[
+ X=t^2-6,\quad Y=-(t^3-t^2-9t+13)/4,\quad R=-\frac{t^2+3t-12}{6(t-1)} .
+\]
+Since $4d=-(t-3)(t-1)(t+3)$ and
+\[
+ X^3-27Y^2=-(t-3)^3(t+3)P(t)/16,\qquad P(t)=11t^2+12t-99 ,
+\]
+the range is $1<t<t_+$, where $t_+$ is the positive root of $P$. Conversely throughout this interval $C(-1)<0$ and $d>0$.
+
+At any zero of $c-R$ the variation formula gives
+\[
+ (c-R)'=-\frac{15(t-3)^2(t+3)}{2(t-1)^2P(t)}>0 .
+\]
+There is exactly one zero. Indeed $R$ tends to $+\infty$ at $1$ with $c$ finite, while at $12/5<t_+$ one has $Y>0$ and $R<0<c$. Since $F_Y=8t(t^2-9)\ne0$ along this arc, the crossing is transverse in $(X,Y)$ at $\kappa=-1$. The elimination used a nonzero coefficient of $c$ and $G\ne0$, so $J_1,J_2$ have independent differentials there. The degree bound of Theorem~\ref{thm:contactgenus} excludes contact above seven. The triangular change at the end of the preceding proof gives the assertion on Taylor coefficients.
+
+\emph{Intervals.} By Proposition~II.\ref{II-prop:twopole}(iii) with $G<0$ there are two intervals for $E<0$ and none otherwise, where
+\[
+ E=243\kappa^4-54X\kappa^2-72Y\kappa-X^2 .
+\]
+On the arc above $E=(9-t^2)(t^2+18t+33)>0$. Since $E=-G(G-12\kappa^2)+72\kappa C(\kappa)$ and $G<0$, we have $E<0$ for $\kappa\ge0$. Thus at $E=0$ we must have $\kappa<0$. Scale it to $-1$ and put $u=-G$. Then
+\[
+ X=3-u,\qquad Y=u(u-60)/72-1,\qquad R=-1/2+3u/(u-60).
+\]
+Here $u>60$ by $d>0$, and all such $u$ are admissible. At any zero of $c-R$ the same variation gives
+\[
+ (c-R)'=\frac{4(u+12)(u+120)}{3(u-60)^2(u+24)}>0.
+\]
+Hence there is at most one boundary lattice. There is one, since for $X>0$, $Y>0$ the tuning has $\kappa>\sqrt{X/3}$ and $E<0$, while the order-seven example gives $E>0$. The lattices modulo scaling form a line, parametrized by $e$ after setting $b=1$. This proves the transition.

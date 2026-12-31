@@ -1,0 +1,31 @@
+% bsq_4_scattering_embedded.tex Proposition 6.5 prop:cubicsign
+Let $q_1$ be smooth, real and periodic of period $l$, $p_b=0$ and
+$S=-\partial_x^2-q_1/4\ge0$ on the line. In particular one may take $q_1\le0$.
+The periodic eigenvalue zero of $H_b$ is simple. Write $w$ for its positive eigenfunction normalized by $\int_0^l dx/w=l$, and set
+\[
+ s=\int_0^x\frac{du}{w(u)},\qquad
+ c=w_x^2-2ww_{xx}-q_1w^2,\qquad \rho(s)=w(x)^3 .
+\]
+Then $c$ is a nonnegative constant. With brackets denoting the mean in $s$, put $v=c/\langle\rho\rangle$ and let $z$ be the periodic solution of
+\[
+ -z_{ss}+cz=v\rho,\qquad \langle z\rangle=1.
+\]
+The band through zero for multiplier $e^{ikl}$ satisfies
+\[
+ E(k)=vk+\frac{\langle z^3\rangle}{\langle\rho\rangle}k^3+O(k^5),
+ \qquad \langle z^3\rangle\ge1 .
+\]
+Equality in the inequality holds precisely when $c=0$ or $q_1$ is constant.
+
+The lowest periodic eigenfunction $h$ of $S$ is positive by minimization with the absolute value and uniqueness for the differential equation. Its eigenvalue $\lambda$ is nonnegative by cutting off over many periods. If $\lambda=0$ take $w$ proportional to $h^2$. Otherwise $Sy=0$ has two positive solutions $y_\pm$ with reciprocal positive multipliers distinct from one. Indeed, for $y=hf$ the system for $(f,h^2f_x)$ has positive off-diagonal entries $h^{-2},\lambda h^2$ and zero diagonal. The period transfer has determinant one and strictly positive entries, hence trace greater than two. Neither real Floquet solution can vanish, since two zeros contradict $(h^2 f_x)_x=\lambda h^2 f$ by integration. Take $w$ proportional to $y_+y_-$. In either case $H_bw=0$ by differentiation, and $c$ is the squared Wronskian of the two factors, with the normalization included.
+
+With $D_s=-i\partial_s$, substitution gives
+\[
+ H_b(wU)=w^{-2}(D_s^3+cD_s)U .
+\]
+This proves simplicity by the periodic Fourier series. The band and eigenfunction are analytic near zero by the simple spectral projection after removal of $e^{ikx}$. The band is odd by conjugation. Take $U=1$ at zero, so that $r=-iU_s/U$ is periodic and analytic for small $k$, with $\langle r\rangle=k$ by the multiplier. The equation becomes
+\[
+ -r_{ss}-3irr_s+r^3+cr=E\rho,\qquad
+ E\langle\rho\rangle=ck+\langle r^3\rangle .
+\]
+Thus $E'(0)=v$ and $\partial_k r|_{k=0}=z$. For $c=0$ one has $z=1$, and otherwise $z>0$ by the minimum principle. The expansion and the inequality follow by averaging and strict convexity. For $c>0$, constant $z$ is equivalent to constant $w$, hence to constant $q_1$ by the formula for $c$ and simplicity.

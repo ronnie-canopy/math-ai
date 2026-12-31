@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Certified radial inequalities in hyperbolic four-space for ball radii 0 < R <= 5 (ball arithmetic, python-flint).
 
-See Section 9 of tex/sign-domains.tex and Claude's twenty-first reading in notes/literature-review-dec29.md.
+See Section 4 of tex/every-index.tex and Claude's twenty-first reading in notes/literature-review-dec29.md.
 row(): polynomial barriers H for w = r q, giving X_c >= 0 for c = ETA A and the bound for -log W,
        plus the three radius bounds in (9.9). Fits propose polynomials. Ball arithmetic certifies every sign.
 The hand argument for the higher degrees uses the rational tests in check_spherical_ppw.py.

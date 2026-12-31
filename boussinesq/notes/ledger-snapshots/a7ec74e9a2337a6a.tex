@@ -1,0 +1,256 @@
+% scattering_2_fourth_order.tex Theorem 1.1 thm:evenconversion
+The wave operators $W_\pm=\operatorname{s-lim}_{t\to\pm\infty}
+e^{itH}e^{-itH_0}$ exist on $L^2(\R)$. The following are equivalent.
+\begin{enumerate}
+\item[(i)] There is no conversion on some open subinterval of $I$.
+\item[(ii)] $H=F(D^2+b)$ for a real $b\in C_c^\infty((-a,a))$.
+\item[(iii)] For one sign and one $p\in[1,\infty]$ other than $2$,
+$\|W_\pm f\|_p\le C\|f\|_p$ for $f\in L^2\cap L^p$.
+\end{enumerate}
+Under (ii) the bounds hold for both signs and every $1<p<\infty$.
+For either sign and either endpoint $p=1,\infty$ the bound holds
+if and only if (ii) holds and the transmission coefficient $T$ of
+$D^2+b$ satisfies
+\begin{equation}\label{eq:transparent}
+ T(0)=1,\qquad T(\sqrt z)=1\quad\text{for every zero $z$ of $F'$}.
+\end{equation}
+Here $T$ is a function of positive momentum with its right limit
+at zero. If (ii) fails, unboundedness for every $p\ne2$ already
+holds on packets in any given open subinterval of $I$.
+
+\emph{Packets and scattering.}
+Smooth compactly supported Fourier data away from the finitely many
+zeros of $P'$ are dense in $L^2$. On $[-a,a]$ the free evolution
+of such data, with all fixed spatial derivatives, decreases faster
+than any power of $|t|$ by integration by parts. Integrating the
+time derivative in the definition proves existence on this dense
+set and hence on $L^2$.
+
+At $E\in I$ prescribe the incoming coefficients, one per root,
+using $e^{ikx}$ on the left for $P'(k)>0$ and on the right for
+$P'(k)<0$. The outgoing coefficients are given by a square matrix
+$S(E)$ in the same ordering. Indeed the conserved flux of a sum
+of plane waves is the sum of squared coefficient moduli
+weighted by $P'(k)$, by the divided difference of $P$.
+A solution with only outgoing waves is zero. Thus matching is
+invertible, $S$ is locally analytic and it is unitary for weights
+$|P'(k)|$.
+
+For an incident momentum $k$ let $\psi(x,k)$ have unit incidence
+in this channel alone. For smooth Fourier data $h=\widehat f$ on
+a small arc of this branch,
+\begin{equation}\label{eq:packet}
+ W_- f(x)=(2\pi)^{-1/2}\int\psi(x,k)h(k)\,dk .
+\end{equation}
+Inserting $e^{-itP(k)}$ gives an $L^2$ solution of the time
+equation. After subtracting the free evolution, on either tail
+all remaining terms are outgoing there. For negative time the
+derivative of their phase in $E$ has modulus at least
+$C(|x|+|t|)$ since it is $x/P'(q)-t$ for the corresponding
+momentum $q$. Repeated integration by parts gives convergence of
+the difference to zero in $L^2$, also on the compact middle interval.
+The same argument with outgoing data gives $W_+$, using $S^{-1}$.
+
+\emph{One conversion suffices.}
+If (i) fails, on any specified open subinterval choose a nonzero
+conversion amplitude $\mathcal A(k)$ with $q=\sigma(k)$. The same is
+possible for $S^{-1}$, since preservation of all the blocks
+$\{k,-k\}$ is invariant under inversion. We give the proof for
+$W_-$. For $W_+$ exchange incoming and outgoing tails.
+An affine identity $P(\alpha k+\beta)=P(k)$ forces
+$\alpha=\pm1$ and $\beta=0$ by the leading two coefficients.
+Thus we may restrict to an arc where $\mathcal A,\sigma',\sigma''$ never
+vanish and all momentum images are separated.
+
+On the output half-line apply a smooth compactly supported Fourier
+multiplier equal to one on the selected image and zero on the
+others. More precisely, extend the finite packet sum on this tail
+to the line and apply the multiplier. This leaves just
+\[
+ g_h(x)=(2\pi)^{-1/2}\int \mathcal A(k)h(k)e^{ix\sigma(k)}\,dk .
+\]
+At distance $R$ inside the tail this differs from applying the
+multiplier to $W_-f$ by $O_M((1+R)^{-M}\|h\|_2)$ for every $M$.
+Indeed both full-line functions before filtering are bounded in
+$L^2$ by $C\|h\|_2$ by change of variable and isometry, and the
+convolution kernel is Schwartz.
+
+Fix a nonzero smooth cutoff $\chi$ inside the arc.
+For $p<2$ put $h=\chi e^{-iNk}$, with the sign of $N$ chosen
+so that $N/\sigma'(k)$ lies on the output side. The input is
+a translate. For $x/N$ in a small interval about $1/\sigma'(k_0)$
+with $\chi(k_0)\ne0$, uniform stationary phase gives
+$|g_h(x)|\ge c|N|^{-1/2}$. The critical point is unique since
+$\sigma'$ is strictly monotone. This gives a lower bound of
+order $|N|^{1/p-1/2}$ for the filtered output.
+For $p>2$ take $h=\chi e^{-iN\sigma(k)}$ with $N$ far inside
+the output tail. The input has supremum $O(|N|^{-1/2})$ by van
+der Corput and fixed $L^2$ norm, so its $L^p$ norm tends to zero.
+But $g_h(x)=g_\chi(x-N)$ with $g_\chi$ nonzero by Fourier
+uniqueness. On a translated fixed interval the filtered output
+therefore has norm bounded below. The multiplier is bounded for
+all these $p$, so (iii) implies (i).
+
+\emph{Transport of the free second derivative.}
+Write $Y=(u,Du,\ldots,D^{n-1}u)^t$ and let $Y'=iA(x,E)Y$
+be the equation $Hu=Eu$, with free matrix $A_0(E)$.
+Let $U(x,E)$ be its fundamental matrix starting at $-a$.
+The matrix
+\[
+ B(x,E)=U(x,E)A_0(E)^2U(x,E)^{-1}
+\]
+is entire in $E$. Under (i) the transfer at $a$ preserves each
+two-dimensional eigenspace of $A_0^2$ on the subinterval. Indeed
+the two solutions incident in a pair have only that pair on
+each tail and are independent by their incoming data. Their
+jets are therefore bases of the corresponding spaces at both ends.
+Consequently $B(a,E)=A_0(E)^2$ for all complex $E$.
+
+Here is a uniform bound in the whole complex plane at large radius.
+Put $r=|E|^{1/n}$ and scale jet $j$ by $r^{-j}$, starting at zero.
+In these coordinates the free matrix is diagonalized by columns
+$((k/r)^j)_{0\le j<n}$ with $P(k)=E$. This change of basis and
+its inverse are uniformly bounded because the scaled roots approach
+the separated roots of $z^n=E/|E|$. In the new basis write
+$A=\Lambda+Q$, $\Lambda=\operatorname{diag}(k)$, with
+$\|Q\|_\infty=O(r^{-1})$ since the perturbation has order at most
+$n-2$. The transformed difference $Z=B-\Lambda^2$ satisfies
+\[
+ Z_{ij}'=i(k_i-k_j)Z_{ij}+i[Q,Z+\Lambda^2]_{ij},\qquad
+ Z(-a)=Z(a)=0 .
+\]
+Integrate each entry from the end for which the exponential
+has modulus at most one. Thus
+$\|Z\|_\infty\le C_1 r^{-1}(\|Z\|_\infty+r^2)$ and
+$\|Z\|_\infty=O(r)$. Undoing the changes of basis gives
+\[
+ (B-A_0^2)_{0j}=O(r^{1-j}) .
+\]
+By Cauchy's estimates the entries for $j=0,1$ are constant
+in $E$ and all higher ones vanish. The first row of $B$ therefore
+acts as $L=D^2+\beta D+b$ with smooth $\beta,b$ vanishing on the tails.
+
+For each solution at energy $E$, $BY$ is the jet of another
+solution at $E$, namely $Lu$. Thus $[H,L]$ annihilates all these
+solutions. It has order at most $n$. Replacing $D^nu$ by the
+equation and varying $E$ and the initial jet proves $[H,L]=0$.
+The coefficient of $D^n$ gives $\beta'=0$, hence $\beta=0$.
+Now $H-F(L)$ has compactly supported coefficients and commutes
+with $L$. A nonzero such operator would have constant leading
+coefficient by the commutator with $D^2$, which is impossible.
+So $H=F(L)$ and $b=v_{n-2}/d$ is real by formal symmetry.
+Conversely the two solutions of $Lu=zu$ for each root $z$ of
+$F(z)=E$ give all solutions in their pair, proving (i) from (ii).
+
+\emph{The polynomial case.}
+Assume (ii). For $s>0$ write $T(s),R_l(s),R_r(s)$ for transmission
+and left and right reflection of $L$. The incident wave from the
+left is $e^{isx}+R_l e^{-isx}$ on the left and $Te^{isx}$ on
+the right. The right incident wave is obtained by exchanging
+sides and changing $s$ to $-s$ in the exponentials. The two
+transmissions agree by the Wronskian. Flux gives
+$|T|^2+|R_l|^2=|T|^2+|R_r|^2=1$. The coefficients are analytic
+up to zero, since matching is meromorphic there and they are
+bounded. The interior profiles have the same regularity by
+initial value propagation.
+
+For $W_-$ use the ordinary incoming Schr\"odinger waves of
+momentum $k$ where $F'(k^2)>0$. Where $F'(k^2)<0$ use the
+ordinary outgoing waves, the conjugates of the incoming waves
+of momentum $-k$. This follows by the proof of \eqref{eq:packet}
+on each arc, since the sign of $P'(k)$ is the sign of
+$kF'(k^2)$. It applies also outside $I$, because these
+Schr\"odinger waves solve the required equation everywhere.
+For $W_+$ interchange the two choices.
+
+On each tail the integrand profile takes the form
+\[
+ m(k)e^{ikx}+r(k)e^{-ikx}.
+\]
+For example on the left for $W_-$ the coefficients are
+\[
+\begin{array}{c|cc}
+ & k>0 & k<0 \\ \hline
+ F'(k^2)>0 &(1,R_l)&(T,0)\\
+ F'(k^2)<0 &(\overline T,0)&(1,\overline{R_l})
+\end{array}
+\]
+with coefficients evaluated at $|k|$. On the right exchange
+the columns and replace $R_l$ by $R_r$. For $W_+$ exchange the two rows.
+In particular $m$ is continuous at every division point exactly
+under \eqref{eq:transparent}. Then $r$ is continuous too,
+by flux. At these points the interior profiles also match by
+their equal left data.
+
+For large $|k|$, $m-1,r$ and their first derivatives are
+$O(1/|k|)$. The same is true of the interior profile after
+multiplying by $e^{-ikx}$ and subtracting one, uniformly for
+$|x|\le a$. Indeed variation of constants in $e^{\pm isx}$
+gives a system for the two amplitudes whose entries are constant
+multiples of $b(x)/s$ times $1$ or $e^{\pm2isx}$. The system
+matrix and its $s$ derivative are $O(1/s)$ on the support.
+Iteration and differentiation give the same bounds for the
+transfer minus the identity, hence for the deviations of the
+matched amplitudes from free ones.
+
+Consequently each tail symbol after subtracting the free term
+is piecewise $H^1$ in $k$. The interior difference just described
+is piecewise $H^1$ uniformly in $x$. Extend each piece to an
+$H^1(\R)$ function with bounded norm by reflection and cutoff.
+The inverse Fourier transform of an $H^1$ symbol is integrable
+by Cauchy--Schwarz, so the tail operators are bounded by Young's
+inequality and reflection. For the interior term the corresponding
+kernel has uniform $L^1$ norm in the input variable. The extended bounded-frequency pieces have bounded kernels by compact frequency support.
+For the $L^1$ estimate on this finite output interval, keep
+the first iterate at high energy. The diagonal integrals are
+bounded functions of $x$ divided by $k$, possibly different on
+the two half-axes. The off-diagonal integrals are $O(|k|^{-2})$
+by one integration by parts in the spatial variable, uniformly
+up to a variable endpoint. Higher iterates and products of two
+corrections are also $O(|k|^{-2})$. This gives
+\[
+ e^{-ikx}\psi(x,k)-1=c_\pm(x)/k+O(|k|^{-2}),
+ \qquad k\to\pm\infty ,
+\]
+uniformly on $[-a,a]$, with bounded $c_\pm$. Thus the inverse transform
+of the difference at $x-y$ is bounded by
+$C(1+\log^+(1/|x-y|))$, by splitting the transform of each
+cutoff $1/k$ at $|k|=1/|x-y|$ and integrating by parts above
+that point. This bound is integrable in $x$ on $[-a,a]$ uniformly
+in $y$. Each extended operator is therefore bounded at both
+endpoints and, by interpolation, on the intermediate spaces.
+
+To recover the original operator, compose each extended operator
+on the right with the projection onto the corresponding momentum
+interval and add the free term. The projections are bounded for
+$1<p<\infty$ by the Hilbert transform. Under
+\eqref{eq:transparent} no projections are needed, since the
+pieces join in $H^1$, so both endpoint estimates hold too.
+The integral representations extend from the dense packets to
+$L^2$ by these $L^2$ estimates. The kernel bounds thus apply on
+the indicated intersections.
+
+\emph{Necessity at the endpoints.}
+If \eqref{eq:transparent} fails, the direct symbol $m$ on the
+left has a nonzero jump at some $k_0$. Take
+$\widehat f(k)=e^{-ikX}\chi(k)$ where $X=-N$, $N\to+\infty$,
+and $\chi$ is smooth, one near $k_0$, supported close enough to
+exclude other jumps. The $L^1$ input norm is fixed. At $x=X+z$
+with $1<z<N/2$ the direct term is a nonzero constant times
+$e^{ik_0z}/z$ plus $O(z^{-2})$, by two integrations by parts
+on the two sides. The reflected term is $O(1/N)$ there. Thus
+the output $L^1$ norm grows at least logarithmically.
+
+For $L^\infty$ use instead
+\[
+ \widehat f(k)=e^{-ikX}
+ \frac{\mathbf1_{\{1/N<|k-k_0|<\delta\}}}{k-k_0}
+\]
+with fixed small $\delta$. The input is uniformly bounded by
+the sine integral. At $x=X$ the direct term is the jump times
+$\log N$ up to Fourier normalization and a bounded error.
+The reflected term is bounded, by replacing $r$ by its one-sided
+limits with an integrable error and using oscillation at frequency
+$2N$ on either side. The output is continuous on the tail for
+these compactly supported Fourier data, proving failure of the
+essential supremum estimate.

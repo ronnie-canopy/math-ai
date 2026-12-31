@@ -59,3 +59,4 @@ import Boussinesq.FixedCost
 import Boussinesq.WeylSamples
 import Boussinesq.CubicSamples
 import Boussinesq.ObliqueFlux
+import Boussinesq.ContactCrossing

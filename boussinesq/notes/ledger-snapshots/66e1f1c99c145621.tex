@@ -1,0 +1,31 @@
+% bsq_4_scattering_embedded.tex Theorem 6.14 thm:allquartic
+Every genus $g\ge2$ occurs with $M=4$ for a cubic operator as in Theorem~\ref{thm:leastcontact} with real analytic coefficients of period $2\pi L$ for some odd integer $L$. The sharp long-time rate is $|t|^{-1/4}$.
+
+Fix an odd $L$ with $2(L-1)\ge g-2$. Take $\epsilon$ sufficiently small for this $L$ and then the new coupling $\delta$ sufficiently small for $L,\epsilon$. In the constant background $P(k)=k^3-k/4$, waves separated by $d=m/L$, $1\le m<L$, have the same energy at
+\[
+ k=-d/2\pm r,\qquad r=\sqrt{(1-d^2)/12}.
+\]
+These $2(L-1)$ crossings are transverse, with both velocities and both curvatures nonzero. Indeed a zero momentum would require $d=1/2$ and a critical momentum $d=\sqrt3/2$. Their energies are distinct. Otherwise the three momenta would be congruent modulo $1/L$, and their consecutive gaps $a/L,b/L$ would satisfy $a^2+ab+b^2=3L^2/4$, impossible for odd $L$. None is at energy zero.
+
+Use even real coefficients and Fourier indices for this longer period. Prescribe the mean and the harmonics of index $L$ as in Theorem~\ref{thm:leastcontact}. Close all $m>L$ by the same equations with spacing $1/L$, allowing constants to depend on $L$. For each $m<L$ use the two real centers above. Set the two diagonal entries of each Schur complement equal to zero, solving for momentum and energy, and prescribe its off-diagonal entry. The diagonal Jacobian is invertible by transversality. The derivatives of the two off-diagonal entries in the Fourier coefficients of $q_1,p_b$ of index $m$ have rows $(\mp r,-1)$. Thus the same implicit function argument solves all these equations together. Reality follows by conjugation. Set $g-2$ of the real off-diagonal entries to $\delta$ and the others to zero.
+
+At $\delta=0$ this gives exactly the shorter-period family. Indeed the Fourier matrix then splits for that family by residues modulo $L$, so for indices not divisible by $L$ the two modes do not couple and one need only continue the transverse intersections. The equations at multiples of $L$ are unchanged up to scaling. Near momentum $1/2$ the extra modes stay separated from the two resonant modes since $L$ is odd. For each sufficiently small fixed $\epsilon>0$, the nonsingular tuning in Theorem~\ref{thm:leastcontact} therefore continues for small $\delta$, with contact exactly four.
+
+\emph{Branch points.} At a selected crossing use coordinates $x,z$ for momentum and energy relative to the moving point with both diagonal entries zero. The reduced symmetric matrix at the origin has off-diagonal $\delta$. Its linear part at $\delta=0$ is diagonal by the residue decomposition, with entries $c_j(v_j x-z)$, $j=1,2$, where $c_j>0$ are close to one and $v_j$ are distinct nonzero slopes. On putting $x=\delta X$, $z=\delta Z$ and dividing the determinant by $\delta^2 c_1 c_2$ the limit is
+\[
+ (Z-v_1X)(Z-v_2X)-1/(c_1c_2).
+\]
+Its discriminant in $X$ is $(v_1-v_2)^2Z^2+4v_1v_2/(c_1c_2)$, with two distinct simple roots. Thus each opening contributes two simple branch points, by persistence of the simple solutions for the determinant and its $X$-derivative. The unselected double points remain closed. At the real crossings the third multiplier stays distinct by the noncongruence proved above and continuity. The six simple finite branch points of the shorter period persist, since raising the multipliers to the $L$th power preserves the local splitting and no third multiplier coincides there. Indeed the extra crossings of the constant background are separated from the critical values and from zero. The large-circle count of Theorem~\ref{thm:genusfour} for the longer period exhausts all zeros. It gives the commuting operator as before and genus $2+(g-2)=g$.
+
+\emph{Contact near the openings.} At a closed real crossing the two analytic bands continue jointly with $\delta$. Indeed on the two-dimensional spectral subspace the fiber matrix minus the collision energy is divisible by the momentum difference from the moving crossing and the quotient has simple eigenvalues there. Thus both curvatures remain nonzero nearby.
+
+At an opening the two energies have the form
+\[
+ A(y,\delta)\pm B(y,\delta)\sqrt{y^2+h(\delta)^2},
+ \qquad B(0,0)>0,\qquad h(\delta)^2\asymp\delta^2 ,
+\]
+with $A,B$ analytic and $y$ momentum measured from a shifted center. Indeed the squared half difference is analytic by the two-dimensional spectral projection. At $\delta=0$ it has a double zero in $x$. Weierstrass preparation and completing the square give the form above, since the limiting discriminant in $Z$ is $(v_1-v_2)^2X^2+4/(c_1c_2)$. For bounded $y/h$ the second derivative has size comparable to $1/h$, taking $h>0$. For $|y|/h\to\infty$ and $y\to0$, the second derivative is the limiting curvature on the corresponding side, which is nonzero, plus
+\[
+ \pm B(0,0)h^2/|y|^3\,(1+o(1))+o(1).
+\]
+At any zero this forces $h^2/|y|^3$ bounded above and away from zero. The third derivative then has magnitude asymptotic to $3B(0,0)h^2/|y|^4$, so the zero is simple. These estimates follow by differentiating the square root. Outside fixed small neighborhoods of the crossings, the bound $M\le4$ persists by compactness, simplicity and the uniform high momentum estimates. In particular the fourth derivative near the second quartic point stays nonzero even if the opening breaks the symmetry. This proves the assertion.

@@ -12,13 +12,14 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\Prob}{\mathbb P}
 \title[A sharp shifted P\'olya inequality]{A sharp shifted P\'olya inequality in high dimensions}
-\date{Draft of December 29, 2026, prepared for Lotfi Hermi}
+\date{Draft of December 31, 2026, prepared for Lotfi Hermi}
 \subjclass[2020]{Primary 35P15; Secondary 35P20, 60J65}
 \keywords{P\'olya's conjecture, Dirichlet eigenvalues, Weyl's law, Riesz means, heat trace, high dimension}
 \begin{document}
 \raggedbottom
 \begin{abstract}
 P\'olya conjectured that the $k$th Dirichlet eigenvalue of an open set in $\R^d$ is at least its Weyl term. He, Tang and Wang recently announced a proof in all sufficiently large dimensions. We show that a weak form of their estimate implies more. In sufficiently large dimensions the $k$th eigenvalue of every open set of volume $V$ exceeds its Weyl term by more than $\frac{\pi\ee}6\,dV^{-2/d}$, for every $k$. The constant $\pi\ee/6$ is the largest that works for all large $d$. We also find the next term of the best shift as $d\to\infty$. It agrees with that of the best shift in Berezin's inequality. Using an intermediate estimate in their explicit proof, we obtain shifts of $\frac1{18}dV^{-2/d}$ for $d\ge10^8$ and $\frac19dV^{-2/d}$ for $d\ge2\cdot10^8$.
+On products we recover the optimal heat coefficient in the counting inequality when both factor dimensions are sufficiently large. With a box factor we obtain a stronger volume shift than $\pi\ee/6$ per dimension whenever the box has dimension at least two.
 \end{abstract}
 \maketitle
 
@@ -86,8 +87,6 @@ Assume \eqref{explicitinput}. Then for every $d\ge10^8$, every open $\Omega\subs
 \[
  \lambda_k>P_k+\frac d{30}\,V^{-2/d}.
 \]
-If the coefficient $1/100$ in \eqref{explicitinput} is increased to $13/1000$, the shift improves to $(d/23)V^{-2/d}$.
-
 Assume instead the intermediate estimate \eqref{budget} of the same proof for bounded open sets. Then for every open set of finite positive volume and every $k\ge1$,
 \[
  \lambda_k>P_k+dV^{-2/d}
@@ -204,7 +203,7 @@ Since $(r_d-b)d=Ad^{2/5}$, this gives
  D<\ee\Bigl(1-\frac{Ad^{2/5}}{z-bd}\Bigr)^p<\exp\Bigl(1-\frac{A\tau}{\kappa d^{3/5}}\Bigr).
 \end{equation}
 
-\emph{From the heat trace.} Let $\rho>0$ and $t=\rho p/z$, and let $Y$ be a gamma variable of shape $p+3$ and scale one. By \cite[Lemma~5.1]{Pol} with $k=N(z)$ and $\lambda_k\le z$, and by Luttinger's inequality,
+\emph{From the heat trace.} Let $\rho>0$ and $t=\rho p/z$, and let $Y$ be a gamma variable of shape $p+3$ and scale one. By \cite[Lemma~4.1]{Pol} with $k=N(z)$ and $\lambda_k\le z$, and by Luttinger's inequality,
 \begin{equation}\label{heat}
  D\le\frac{T(t)}{(1-a)^p\,2\ee^{-2}\,\Prob(Y>\rho(p+2))},\qquad \kappa dt=\rho\tau .
 \end{equation}
@@ -251,7 +250,7 @@ In the \href{https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m/tree/
  &\quad +0.137U+0.879H(s)+0.176U+0.05602H(1/4),\label{budget}\\
  P_d&=\frac{65}{d(0.0018)^2}+\frac{64000}{d(0.0018)} .\notag
 \end{align}
-Here the short-time estimate is \texttt{Rows.short\_bound}. Their final theorem uses the coefficient $1/100$ in \eqref{explicitinput}. The intermediate \texttt{Closing.global\_bound} allows $13/1000$.
+Here the short-time estimate is \texttt{Rows.short\_bound}. Their final theorem uses the coefficient $1/100$ in \eqref{explicitinput}.
 
 \begin{lemma}\label{keep}
 Assume \eqref{budget}. For $d\ge10^8$ and every open set of finite positive volume,
@@ -274,12 +273,11 @@ At the two dimension thresholds, $0.566-P_d$ is respectively at least $0.0098$ a
 \end{proof}
 
 \subsection*{Proof of Theorem~\ref{explicitshift}}
-Write the counting input as $N(z)\le W(z)(1-c\alpha_\Omega(z/\rho))$. The four cases, including Lemma~\ref{keep}, are
+Write the counting input as $N(z)\le W(z)(1-c\alpha_\Omega(z/\rho))$. The three cases, including Lemma~\ref{keep}, are
 \[
 \begin{array}{c|ccc}
  \text{minimum dimension}& c & \rho & \text{shift coefficient } b\\ \hline
  10^8&0.01&1&1/30\\
- 10^8&0.013&1&1/23\\
  10^8&0.01347&1.7&1/18\\
  2\cdot10^8&0.01347&22&1/9
 \end{array}
@@ -292,9 +290,9 @@ Take $V=1$, $z=\lambda_k$, $\tau=\kappa d^2/(2z)$ and $a=bd/z$. Taking $v=y=\kap
 \]
 Indeed two translates of the ball with centres distance $2Rw$ apart intersect in a subset of the ball about the midpoint of radius $R\sqrt{1-w^2}$ for $w\le1$, and are disjoint for $w>1$. Their relative overlap is at most $\ee^{-dw^2/2}$. Average with $w=q|G|/(2d)$ for a standard Gaussian vector $G$.
 
-In both estimates we may replace $G_d$ by $G_*$, and in the last estimate $d$ in the exponent and denominator by $10^8$. Both lower bounds divided by $\tau$ decrease up to $19/20$, by concavity and vanishing at zero. At that endpoint the lower bounds themselves exceed $0.373$, $0.373$, $0.472$ and $0.926$ respectively. In each row this gives $c\alpha_\Omega(z/\rho)>b\tau/\kappa=pa\ge1-(1-a)^p$, proving the claim.
+In both estimates we may replace $G_d$ by $G_*$, and in the last estimate $d$ in the exponent and denominator by $10^8$. Both lower bounds divided by $\tau$ decrease up to $19/20$, by concavity and vanishing at zero. At that endpoint the lower bounds themselves exceed $0.373$, $0.472$ and $0.926$ respectively. In each row this gives $c\alpha_\Omega(z/\rho)>b\tau/\kappa=pa\ge1-(1-a)^p$, proving the claim.
 
-\emph{The range $\tau\ge\frac{19}{20}$.} Suppose $k\ge(1-a)^pW(z)$. Take $\delta=\frac1{500}$ and $t=(1-\delta)p/z$, so that $x:=\kappa dt=(1-\delta)\tau\ge0.9481$. By \cite[Lemma~5.1]{Pol} and Luttinger's inequality,
+\emph{The range $\tau\ge\frac{19}{20}$.} Suppose $k\ge(1-a)^pW(z)$. Take $\delta=\frac1{500}$ and $t=(1-\delta)p/z$, so that $x:=\kappa dt=(1-\delta)\tau\ge0.9481$. By \cite[Lemma~4.1]{Pol} and Luttinger's inequality,
 \[
  T(t)\ge(1-a)^p\,2\ee^{-2}\,\Prob\bigl(Y>(1-\delta)(p+2)\bigr),
 \]
@@ -302,9 +300,106 @@ where $Y$ is gamma distributed with shape and variance $p+3$. The one-sided Cheb
 \begin{equation}\label{contra}
  T(t)\,\ee^{0.0134x}>0.2693 .
 \end{equation}
-The function $T$ is nonincreasing. Indeed $T(t)$ integrates over $x_0\in B$ the probability that $x_0+\sqrt t\,\gamma$ stays in $B$ for a Brownian bridge $\gamma$ from zero to zero, and $B$ is convex. For $x\ge x_0$ apply \cite[Proposition~7.1]{Pol} with $D=10^8$, $\beta_0=2x_0/G_*$, $\eta=1-(D-2)^{-2}$ and $J=7$. Since $td^2/R^2=2x/G_d\ge\beta_0$, we may first decrease time to $\beta_0R^2/d^2$, then use the bound $U_d(\beta_0)\le U_D(\beta_0)$ with all three parameters fixed. This gives $T(t)<0.2640$ for $x\ge0.9481$, $T(t)<0.212$ for $x\ge1.25$ and $T(t)<0.08$ for $x\ge3$. These contradict \eqref{contra} on $[0.9481,1.25]$, $[1.25,3]$ and $[3,30]$ respectively. For $x\ge30$ use $T(t)\le\ee^{-x/6}$.\qed
+The function $T$ is nonincreasing. Indeed $T(t)$ integrates over $x_0\in B$ the probability that $x_0+\sqrt t\,\gamma$ stays in $B$ for a Brownian bridge $\gamma$ from zero to zero, and $B$ is convex. For $x\ge x_0$ apply \cite[Proposition~6.1]{Pol} with $D=10^8$, $\beta_0=2x_0/G_*$, $\eta=1-(D-2)^{-2}$ and $J=7$. Since $td^2/R^2=2x/G_d\ge\beta_0$, we may first decrease time to $\beta_0R^2/d^2$, then use the bound $U_d(\beta_0)\le U_D(\beta_0)$ with all three parameters fixed. This gives $T(t)<0.2640$ for $x\ge0.9481$, $T(t)<0.212$ for $x\ge1.25$ and $T(t)<0.08$ for $x\ge3$. These contradict \eqref{contra} on $[0.9481,1.25]$, $[1.25,3]$ and $[3,30]$ respectively. For $x\ge30$ use $T(t)\le\ee^{-x/6}$.\qed
 
 The supplementary Lean file \texttt{ExplicitHeat.lean} uses the project cited above. Its statement \texttt{StrictPolya.longerTime} is the conclusion of Lemma~\ref{keep} with the two times written out. The deduction of the eigenvalue shifts from the counts is by hand, with numerical bounds verified in ball arithmetic by \texttt{check\_shifted\_split.py}. The larger shift $d/9$ uses the higher threshold $2\cdot10^8$.
+
+\section{Products and the full heat shift}\label{prodsection}
+Recall the optimal heat coefficient $c_d$ from \eqref{cd}.
+In \cite[Theorem~1.4]{R} the full coefficient is obtained for the
+first Riesz mean on products with sufficiently large factors.
+Here we pass to the counting function. Write $\mathcal C_j$ for the
+best coefficient of $\lambda_1$ valid for all boxes and all indices
+in dimension $j$, and $c_\square=\lim_{j\to\infty}\mathcal C_j$
+as in \cite[Theorem~8.1]{Bx}. Set
+\[
+ b_j=\pi^2\mathcal C_j,\qquad b_\infty=\pi^2 c_\square,\qquad
+ A=x_*/3,\qquad B=3/(5x_*).
+\]
+
+\begin{theorem}\label{prod}
+Let $\Omega=U\times D$ with open factors of finite positive volume
+in dimensions $j,n$ and $d=j+n$.
+If $U$ is a box and $j\ge2$, then in every dimension
+\begin{equation}\label{boxprod}
+ \lambda_k\ge P_k+j b_j |U|^{-2/j}+n r_n |D|^{-2/n}
+ \ge P_k+d b_j^{j/d}r_n^{n/d}V^{-2/d}\qquad(k\ge1).
+\end{equation}
+In particular the coefficient per dimension exceeds $\beta$.
+Now suppose $j\le n$. In sufficiently large dimension
+\begin{equation}\label{fullprod}
+ \lambda_k\ge P_k+d c_d V^{-2/d}\qquad(k\ge1)
+\end{equation}
+in each of the following two cases with $a$ fixed.
+\begin{enumerate}
+\item $U,D$ arbitrary, $j\ge a d^{2/3}(\log d)^{5/3}$,
+ $a>(B/A)^{5/3}$, assuming \eqref{input}.
+\item $U$ a box, $D$ arbitrary, $j\ge a d^{2/5}\log d$,
+ $a>B/\log(b_\infty/\beta)$.
+\end{enumerate}
+If $D$ is a ball, a concentric spherical shell or a disjoint union
+of these, and $U$ is arbitrary, the coefficient $c_d-o(d^{-3/5})$
+works uniformly without a lower bound on $j$ and without \eqref{input}.
+All these shifts apply also to every nonincreasing nonnegative test
+as in Corollary~\ref{traces}, including every spectral power.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $j\ge2$ and $N_U(z)\le W_U(z-S)$,
+where $W_U$ denotes the Weyl count in the dimension and volume of $U$.
+Laptev's summation \cite[Theorem~2.8]{La} gives, with $T=nr_n|D|^{-2/n}$,
+\[
+ N_\Omega(z)\le\sum_i W_U(z-S-\lambda_i(D))
+ \le W(z-S-T).
+\]
+Indeed the second bound uses the first mean on $D$ raised to order
+$j/2$. For $q=j/2>1$ integrate \eqref{berezin} against
+$q(q-1)t^{q-2}\,dt$ at energy $z-S-t$. The beta integral cancels
+$\Gamma(1+j/2)$ and gives exactly the constant in $W$.
+The power $j/2$ is positive, so endpoint multiplicities cause no loss.
+Weighted AM--GM now gives a volume coefficient of $b^{j/d}r_n^{n/d}$
+whenever $S=jb|U|^{-2/j}$.
+
+For a box, $\lambda_1\ge j\pi^2|U|^{-2/j}$ by AM--GM, giving
+\eqref{boxprod}. Here $b_j\ge\pi(\pi-2)>\beta$ by
+\cite[Proposition~1.5]{Bx}, and $r_n\ge\beta$ by \cite{B}.
+In fact on boxes alone $b_j$ is the exact best volume coefficient
+for $2\le j\le212$ and for all sufficiently large $j$, since in these
+ranges a cube attains $\mathcal C_j$ by \cite[Theorems~1.3 and 8.1]{Bx}.
+The same coefficient works if $U$ is a disjoint union of boxes by
+summing counts. If $h$ congruent copies of $U$ tile a box up to a
+null set, Dirichlet bracketing and division by $h$ give
+\eqref{boxprod} with $b_j h^{-2/j}$ in place of $b_j$.
+
+For \eqref{fullprod} put $H_m=m\log(c_m/\beta)$,
+$J_m=m\log(r_m/\beta)$. By \eqref{cd} and the estimate following it,
+\[
+ H_m=A m^{3/5}-3B m^{2/5}\log m+C m^{2/5}+o(m^{2/5}),\qquad
+ 0\le H_m-J_m\le(B+o(1))m^{2/5}\log m
+\]
+for a constant $C$. We need $j\log(b/\beta)+J_n\ge H_d$.
+In case (1) take $b=s_j$, so $j\log(b/\beta)\sim A j^{3/5}$
+by Theorem~\ref{main}. In case (2) take $b=b_j$, giving
+$j\log(b/\beta)\sim j\log(b_\infty/\beta)$. If $j/d$ has a positive
+limit the first comparison follows by strict concavity of $x^{3/5}$
+and the second by linear growth. For $j=o(d)$,
+\[
+ H_n-H_d=O(jd^{-2/5})+o(d^{2/5}),
+\]
+by differentiating the explicit terms. Since $jd^{-2/5}=o(j^{3/5})$,
+the stated strict bounds on $a$ suffice in both cases.
+
+For the last assertion sum in the opposite order. By
+\cite[Theorem~1.3]{R} the count on $D$ admits $c_n-O(n^{-4/5})$.
+The first mean on $U$ suffices since $n/2\ge1$. The logarithmic
+comparison is now $J_j+H_n-H_d-O(n^{1/5})$. For $j=o(d)$ the
+term $O(jd^{-2/5})$ is absorbed by $J_j\sim A j^{3/5}$ if $j$
+diverges, and tends to zero for bounded $j$, where $J_j\ge0$.
+Thus the comparison is bounded below by $-o(d^{2/5})$. Positive
+limiting proportions again give a strict gain. Dividing by $d$
+and exponentiating proves the assertion. The test function statement
+follows by the level sets used in Corollary~\ref{traces}.
+\end{proof}
 
 \section{Remarks}
 \emph{The two sides.} At bounded $\tau$ the energy is of order $d^2$. For small $\tau$ the estimate \eqref{input} is stronger than (a), because $\alpha_B$ is then of order $\sqrt\tau$ and the shift costs only $\tau/6$. For large $\tau$ the heat trace is stronger. The two ranges overlap. With a coefficient $c$ in place of $\frac12$ in \eqref{input}, the argument works for every $c>0.4317$, if one uses the exact limit of $\alpha_B$ and moves the split close to the solution $\tau=1.1759\ldots$ of $\Psi(\tau)=2\ee^{-2}$. We checked this number in interval arithmetic (supplementary program \texttt{check\_shifted\_split.py}).
@@ -322,6 +417,7 @@ Claude (Anthropic) and Codex (OpenAI) developed the arguments and text. Claude c
 \bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
 \bibitem{HTW} X. He, Q. Tang and Z. Wang,
 \href{https://hexagonmath.org/2612.09612v1}{The Dirichlet P\'olya inequality in sufficiently high dimensions}, preprint, hexagon:2612.09612v1, 27 December 2026. Lean source: \href{https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/tree/2857b039df94825cf760d3dccd3d2057c88242b9}{commit 2857b03}, theorem \texttt{dirichlet\_counting\_bound}.
+\bibitem{La} A. Laptev, \href{https://doi.org/10.1006/jfan.1997.3155}{Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces}, J. Funct. Anal. \textbf{151} (1997), 531--545.
 \bibitem{Me} A. D. Melas, A lower bound for sums of eigenvalues of the Laplacian, Proc. Amer. Math. Soc. \textbf{131} (2003), 631--636.
 \bibitem{Pol} \emph{P\'olya's inequality for low eigenvalues in high dimension}, companion paper.
 \bibitem{R} \emph{Riesz means and the optimal heat shift in high dimensions}, companion paper.

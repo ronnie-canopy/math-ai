@@ -1,0 +1,42 @@
+% bsq_4_scattering_embedded.tex Corollary 5.6 cor:jointfailure
+Both examples in Theorem~\ref{thm:delayedpackets} can be
+chosen so that $W_\pm$ and their adjoints are unbounded on
+every $L^s$, $1\le s\le\infty$, $s\ne2$.
+
+Work in the closed cone $p=0$, $q_1\ge0$, $q_1=0$ on
+$(-\infty,-1]$, using the uniform derivative seminorms and
+the integral with weight $1+w$. For the second example use
+instead all the weights $(1+|x|)^{1-1/m}$, $m\ge1$.
+These are complete metrizable cones. The proof of
+Theorem~\ref{thm:genericweights} applies unchanged with
+$Q\ge0$, since any neighborhood tests only finitely many
+weights. Thus failure for both signs and all $s\ne2$ is
+residual, and duality gives the adjoints.
+
+Absence of eigenvalues is residual by the free-interval argument
+of Theorem~\ref{thm:delayedpackets}, first cutting off near $-1$.
+Divergence of the first moment is residual too, by adding a
+single distant block with arbitrarily large $R$ and then taking
+$L$ sufficiently large. Indeed the condition that some truncated
+first moment exceed a prescribed number is open.
+
+For each positive integer $m$ require a smooth compactly supported unit
+vector $f$ and a time $t>m$ for which
+\[
+ |\langle f,e^{-itH}f\rangle|> m t^{-\gamma}\|f\|_1^2 .
+\]
+Take $\gamma=1/3$ in the first cone and all $\gamma=1/j$,
+$j\ge1$, in the second. Impose also the corresponding condition
+with $|H|^{1/6}$ inserted and $\gamma=1/2$ in both cones.
+For fixed data these strict inequalities are open. Indeed the
+operators converge in norm resolvent sense by the resolvent
+identity on the common domain $H^3$. For fixed $f$ the second
+spectral moments $\|Hf\|_2^2$ are locally bounded, so one may
+cut off the multipliers at large energies uniformly.
+The conditions are dense by first cutting off the coefficients
+and then adding just one of the distant blocks with its packet
+and time from Theorem~\ref{thm:delayedpackets}. In the second
+cone use $L=2^j$, $R=j^2$ with the block index tending to
+infinity independently of the chosen decay exponent.
+Intersecting these countably many open dense conditions proves
+the claim.

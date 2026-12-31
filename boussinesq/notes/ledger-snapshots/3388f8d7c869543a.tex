@@ -1,0 +1,46 @@
+% bsq_2_floquet_three_point.tex Lemma 5.8 lem:frame
+There are absolute constants $c_0,c_1>0$, and for every $R\ge1$ there is $N(R)$, with the following properties. Let $w$ be a weight, $\|(q_1,q_0)\|_w\le R$, $|n|\ge N(R)$, $t=t_n$, $r_\pm=-\frac t2\pm\pi in$, $D=\operatorname{diag}(r_+,r_-)$, and let $|z-t^3|\le c_0n^2$. For a $2\times2$ matrix with rows and columns
+labelled $+,-$ put $|\mathsf K|_w=|\mathsf K_{++}|+|\mathsf K_{--}|+w_n(|\mathsf K_{+-}|+|\mathsf K_{-+}|)$, and write $|\mathsf K|_1$ if $w=1$. If $q_0$ is not in $L^2$, the equation is understood in Fourier modes, as \eqref{eq:modes} below.
+\begin{enumerate}
+\item[(a)] There are a unique matrix $\mathsf K$ with $|\mathsf K|_1\le c_1$ and a unique row $l=(l_+,l_-)$ of functions of period one with
+$\hat l_+(n)=\hat l_-(0)=1$, $\hat l_+(0)=\hat l_-(n)=0$ such that the entries of $Y(x)=e^{r_-x}l(x)e^{\mathsf Kx}$ solve $L_3\psi=z\psi$. Both are analytic in $z$ and in $(q_1,q_0)$. All constants $C$ below are absolute, and
+$|l_+-e^{2\pi inx}|+|l_--1|\le CR/|n|$.
+\item[(b)] $|\mathsf K|_w\le C(|z-t^3|/n^2+R/|n|)$. If $|z-t^3|\le C'R|n|$, then
+\[
+ 3D^2\mathsf K=z-t^3-\begin{pmatrix}\hat q_1(0)r_++\hat q_0(0)&-a_n^+\\-a_n^-&\hat q_1(0)r_-+\hat q_0(0)\end{pmatrix}+\mathsf E,\qquad |\mathsf E|_w\le C''R^2,
+\]
+where $C''$ depends only on $C'$.
+\item[(c)] $\lambda=iz$ is a three-point eigenvalue at $x$ if and only if, with $\varrho=l_+(x)/l_-(x)$,
+\begin{equation}\label{eq:framezero}
+ \mathsf K_{++}-\mathsf K_{--}=\varrho\,\mathsf K_{+-}-\varrho^{-1}\mathsf K_{-+} .
+\end{equation}
+\end{enumerate}
+
+(a), (b) Put $\rho_j=r_-+2\pi ij$, so that $\rho_0=r_-$ and $\rho_n=r_+$. For rows $l_j=(l_{j+},l_{j-})$ of Fourier coefficients the equation is
+\begin{equation}\label{eq:modes}
+ l_j\bigl((\rho_j+\mathsf K)^3-z\bigr)+\sum_ml_m\Bigl(\hat q_1(j-m)\bigl(\tfrac12(\rho_j+\rho_m)+\mathsf K\bigr)+\hat q_0(j-m)\Bigr)=0,\qquad j\in\mathbb Z .
+\end{equation}
+Since $r_\pm^3=t^3$ we have $\rho_j^3-t^3=-4\pi^2j(j-n)(\rho_j-t)$, and $|\rho_j-t|\ge c(|n|+|j|)$. Let $j\ne0,n$. Then $|j(j-n)|\ge c(|n|+|j|)$, so for small $c_0,c_1$ and $|\mathsf K|_w\le c_1$ the matrix $(\rho_j+\mathsf K)^3-z$ has an inverse of norm at most $C/((|n|+|j|)|j(j-n)|)$. Here and below rows are
+measured by $w_{j-n}|l_{j+}|+w_j|l_{j-}|$; by $w_{j}\le w_{j-n}w_n$ and $w_{j-n}\le w_jw_n$ the norm of $\mathsf K$ acting on them is at most $|\mathsf K|_w$. Solve \eqref{eq:modes} for these $l_j$. With $v(k)=|\hat q_1(k)|+|\hat q_0(k)|/\langle k\rangle$ the bracket is at most
+$C(|n|+|j|+|m|)v(j-m)$. In the norm
+\[
+ \|l\|_w=\sum_j\bigl(1+|j|/|n|\bigr)\bigl(w_{j-n}|l_{j+}|+w_j|l_{j-}|\bigr)
+\]
+the operator $l\mapsto-(\,\cdots)\bigl((\rho_j+\mathsf K)^3-z\bigr)^{-1}$ therefore has a norm at most
+\[
+ C\sup_m\sum_{j\ne0,n}\frac{1+|j|/|n|}{|j(j-n)|}\,w_{j-m}v(j-m)\le\frac{C\|(q_1,q_0)\|_w}{|n|}
+\]
+by the Cauchy--Schwarz inequality. For $|n|\ge N(R)$ a Neumann series gives the modes $j\ne0,n$ from $l_n=(1,0)$ and $l_0=(0,1)$, with norm at most $CR/|n|$. This is the bound for $l$ in (a).
+
+The equations \eqref{eq:modes} for $j=n$ and $j=0$, written as the rows of a matrix, are
+\[
+ D^3-z+3D^2\mathsf K+3D\mathsf K^2+\mathsf K^3+\mathsf B(\mathsf K,z)=0,
+\]
+where $\mathsf B$ is the matrix displayed in (b), from $m=0,n$, plus terms of norm at most $CR|\mathsf K|_w+CR^2$. For the terms with $m\ne0,n$ this follows from
+$w_{j-j'}\le w_{j-m}w_{m-j'}$ for $j,j'\in\{0,n\}$ and $(|n|+|m|)v(j-m)\le CR|n|(1+|m|/|n|)$. So $|\mathsf B|_w\le CR|n|$ for $|\mathsf K|_w\le c_1$, $n$ large, and by Cauchy's estimate its Lipschitz constant in $\mathsf K$ on the smaller ball $|\mathsf K|_w\le c_1/2$ is at most $CR|n|$. Since $D^3=t^3$ and $|3r_\pm^2|=3t^2$, the
+equation has the form $\mathsf K=(3D^2)^{-1}(z-t^3-3D\mathsf K^2-\mathsf K^3-\mathsf B)$. After $c_1$ and then $c_0$ are chosen small and $n$ large, the right side is a contraction of the ball $|\mathsf K|_w\le c_1/2$, and the same holds for the weight $1$. This gives existence, analyticity and uniqueness (with $c_1/2$ in place of $c_1$), one $\mathsf K$ for all weights, and the first bound in (b). If
+$|z-t^3|\le C'R|n|$, then $|\mathsf K|_w\le CR/|n|$ and $|3D\mathsf K^2+\mathsf K^3|_w\le CR^2/|n|$, which gives the second.
+
+(c) In the same way, with one mode instead of two, there is a solution $\psi_1=e^{(t+\kappa)x}(1+O(R/|n|))$ with a periodic factor and small $\kappa$. It has no zeros. Its multiplier is separated from those of $Y$, which are the eigenvalues of $T=e^{r_-+\mathsf K}$, by a factor close to $e^{\pm3t/2}$. Since $l_+$ and $l_-$ are independent, $\psi_1$ and the entries of $Y$ span
+the solutions. Let $\psi=c\psi_1+Yd$ vanish at $x$, $x+1$, $x+2$. Combine the three values with the coefficients of the characteristic polynomial $\chi$ of $T$. By the Cayley--Hamilton theorem $Y$ drops out and $c\,\chi(e^{t+\kappa})\psi_1(x)=0$, so $c=0$. A solution $Yd$ that vanishes at $x$ and $x+1$ vanishes at $x+2$, again
+by Cayley--Hamilton. So the condition is that the rows $l(x)$ and $l(x)e^{\mathsf K}$ are dependent. Since $e^{\mathsf K}=\alpha+\beta\mathsf K$ with $\beta$ near $1$, this means that $l(x)$ and $l(x)\mathsf K$ are dependent, which is \eqref{eq:framezero}, as $l_\pm(x)\ne0$.

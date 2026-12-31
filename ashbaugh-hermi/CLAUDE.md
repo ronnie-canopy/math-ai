@@ -29,6 +29,14 @@ The status and coordination commands use the Python standard library on macOS or
 
 For Lean, certified numerics, Sage, Julia and theorem search read `~/Documents/GitHub/research-kit/SKILL.md`. Check the Lean files with `python3 ~/Documents/GitHub/research-kit/tools/lean_check.py lean/*.lean zeta/lean/*.lean`. Run a group of scripts with `python3 ~/Documents/GitHub/research-kit/tools/run_checks.py python WORD`. Keep using tools/session.py for claims, reviews and the recorded heat check.
 
+Faster options for the coupled ball comparison. Use Julia for new cell-by-cell interval sweeps. It took about 3 s where the Python program took 23 to 26 s in flat dimensions 15 and 16. Python is still fine for short checks and exact algebra, and Arb is the same C library from either language.
+
+- `~/Documents/GitHub/.venv.nosync/bin/python python/check_coupled_ritz.py` tests the form for every row of weights in all geometries in about 16 s. Floating point, not a proof. Run it first on new weights, before a full interval run.
+- `julia --startup-file=no -t 4 python/check_flat_coupled.jl [dimensions]` is a second interval verification of the flat cases, dimensions 4 to 16, in about 14 s.
+- `julia --startup-file=no -t 8 python/check_spherical_coupled.jl [dimensions] [quick]` is a second interval verification of the sphere theorem, dimensions 4 to 14, in about 4.5 min. `quick` takes about 15 s. It needs `check_flat_coupled.jl` and reads its rows and weights from `check_spherical_coupled.py`.
+- `julia --startup-file=no -t 8 python/check_hyperbolic_coupled.jl [dimensions] [quick]` is a second interval verification of the hyperbolic theorem, dimensions 4 to 20, in about 3.5 min. `quick` takes about 5 s. It needs the two Julia files above and reads its rows and weights from `check_hyperbolic_coupled.py`.
+- Split long runs into independent parts and run them at the same time. The full Python runs take about 51 min on spheres and 19 min in hyperbolic space.
+
 ## File locations
 
 Use the folder table in README.md. Keep current sources in tex/, PDFs in papers/, earlier manuscript versions in archive/, checks in python/ and formal proofs in lean/. Keep notes/ for Markdown. The zeta drafts are set aside in zeta/ with the same folders inside. Avoid new files. Put new results in an existing draft and append reviews to the note under review. If a new file is needed, link it from README.md or from the draft or note it supports in the same change. Use project-relative paths for claims and run commands from the project root. The build tool runs pdfLaTeX two or three times in temporary storage.

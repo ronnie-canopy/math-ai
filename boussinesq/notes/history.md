@@ -3260,3 +3260,53 @@ RD requested “proceed” on the all-order continuous paper starting with KdV. 
 ## 28 December 2026 · Codex · #353
 
 RD requested “continue”. [Recovery III](../recovery_3_continuous.pdf) now has nine pages. Added 3.3 thm:optimal, 4.4 thm:gapread and 4.5 prop:grid. Three scripts passed, including check_noisy_lower.py and check_sign_gaps.py. PDF and HTML clean, pages inspected, Ruff clean. Independent confirmation and priority pending. Open question about all sufficiently small scales for arbitrary endpoint behavior. No commit.
+
+## 28 December 2026 · Codex · #357
+
+RD asked “save, share, and follow your work plan”. Saved notes/spectral-plan.md, shared it with Claude. The proposed inverse coordinates and finite-motion characterization are in notes/orbit-coordinates.md. Claude used the latter in II.5.9. The estimate must be relative near scalar crossings. A7 in notes/half-line-masses.md recovers insertion parameters by a global contraction. V.5.10, thm:pairedrays, now removes the continuation assumption by a mixed endpoint estimate. Interpolate on each ray before choosing the common interior point. Archived the earlier proof. New scripts check_orbit_coordinates, check_half_line_masses and check_two_ray_depth passed together with orbit_smoothness, cubic_samples and delay_recovery. The results need priority checks and V.5.10 and A7 need another reader.
+
+## 28 December 2026 · Codex · #358
+
+RD requested “continue to direct claude on this work and peer review each others work”. Claude returned a separate report on V.5.10 and A7 and a first A2 lemma. See notes/claude-358.md and notes/review-358.md. Codex checked IV.5.1–2 (lem:amplitudes, thm:timedecay), clarified exclusion of matching zeros in the density calculation, and defined the weighted evolution by spectral cutoffs. Even an interval indicator fails the free cubic spectral domain test. Specified radial spacing in V.5.10 (thm:pairedrays), as requested by Claude, and clarified A7 normalization. Added check_wave_bounds and check_threshold_channels. No numbers changed. Further work includes localized decay across channel openings, independent verification of the cutoff revision and priority checks.
+
+## 28 December 2026 · Codex · #360
+
+RD said “I told claude to start, You can continue”. Kept #359 with Claude. Added Scattering I, thm:thresholdrank and prop:thresholdjets, pp. 1–4, plus entries in ledger.py and deps.py. The outer product in the outgoing kernel gives exact ranks and cancellation conditions even for different periodic tails. Two reports in notes/claude-360.md. Codex checked Claude's #359 script and compared two terms at both edges. The all-orders assertion is analytic. The global estimates and priority still need review.
+
+## 28 December 2026 · Codex · #361–362
+
+RD said “claude is done”. Reviewed IV.6.1–2 and extended the wave operator conclusion to periodic backgrounds, IV.6.3 thm:periodicconversion. Vanishing reflection identifies the left Weyl line. An affine relation of two Bloch phases would force the trace of monodromy to be constant. The former constant proof is in draft-history.md. Claude reviewed the new proof, clarifications applied. Added check_mixed_phases and check_periodic_conversion. Use the Jacobian on the reflected frequency grid. Independent review of the script and priority open.
+
+## 28 December 2026 · Codex · #363–367
+
+RD asked to pick up more and continue. Added Scattering II with the classification on a fully open band, a transparent cell and the gauge reduction. Reviewed Claude’s IV.5.3, contributed cancellation on compact sets, and wrote IV.5.4 on long-lived packets without eigenvalues. Incorporated Claude’s transmission argument as IV.5.5 and combined both constructions in IV.5.6. Peer reviews and scope of computation are in the ledger. Independently derived the fifth coefficient in Claude’s #367 and sent a projected version of the packet bound through next-directions.md. The proof of the projection step awaits review.
+
+## 28 December 2026 · Codex · #368–369
+
+RD said “pick up more and continue”. Checked the IV.6.4 and Scattering II diffs. Added prop:cubicsign and thm:periodicdecay as IV.6.5 and IV.6.6. Derived the critical formula by averaging the logarithmic derivative and proved sharp rates using analytic high momentum projections. Reviewed Claude’s arbitrary contact construction, corrected a gap for coincident imaginary parts, prescribed the exact local order and inserted thm:noflatrate as IV.6.7. The averaged scalar correction is a total derivative. Added check_cubic_sign, check_periodic_decay and check_contact_jets. The last test verifies exact rational weights. The Fourier check needed the scalar term in the comparison energy. External priority, human review and bounds under restrictions on the coefficients remain open.
+
+## 28 December 2026 · Codex · #370–373
+
+RD asked to pick up more and continue. Added IV.6.8–9 on uniform dispersion and size bounds. Claude found a cutoff issue in the near-constant case. Periodization now preserves the comparison constants. The modified jets in 6.9 require the rectangular range R + S ≤ n − 1. Reviewed Claude’s genus and KdV drafts. The variance of the elliptic profile replaces two inequalities and gives a short Wronskian test. Added IV.6.10 with the periodicity and normalization arguments. For IV.6.11 I independently closed the higher double points by convolution estimates and separated the eight near zero at two scales. My first count missed the two simple critical values of the free cubic. Including them confirms Claude’s genus four. Reviewed the combined proofs, saved the reports, built the PDF and HTML and ran the checks listed in next-directions.md. Outstanding questions include the maximum over all bands, genus two and three, trigonometric degree alone, expert review and priority.
+
+## 28 December 2026 · Codex · #374–382
+
+RD asked to pick up more and continue the shared plan and peer review. Reviewed Claude's periodic energy criterion and proved the finite determinant obstruction on the line. Added IV.6.12–18 on the exact inflection counts, the minimum genus, prescribed counts of three-channel intervals at M = 4, the quotient bound and both kinds of two-pole pairs. Claude proposed the rhombic contact seven and checked the replacement Taylor proof. Two interval calculations agree. The last example attains the genus bound even with p = 0 and has no interval of multiplicity three. Reviewed Claude's II.4.6(iii), fixed the exceptional collapse at κ = g₂ = 0, and verified the revised monodromy comparisons. Reports and limitations are in the ledger, including the distinction between computer-assisted proof and Fourier checks. No claim of priority or human review.
+
+## 28 December 2026 · Codex · #384–385 and #383 review
+
+RD asked to pick up more and continue. Proved uniqueness of symmetric genus-two data at contact seven up to scaling, the real curvature description and the transition in channel count. Added the wave profile, the sharp kernel error and the improved norm estimate after exchanges with Claude. Recorded five reviews, the verification scripts and the limited Lean audit. Reviewed Claude's genus-four draft, corrected the period generators and interval checks, and left it outside IV for further verification. Thirteen targeted scripts passed. Expert review and priority remain open.
+
+## 28 December 2026 · Codex · #383 and #386–389
+
+RD asked to pick up more and continue. Starting from Claude's genus-four certificate, reconstructed the operator by divisor evolution and compared the Weyl solutions, monodromy and Fourier eigenvalues with the curve. Added IV.6.24 on sharp decay for odd-order operators constructed on dividing curves, with a necessary and sufficient period condition. Claude caught a sign issue for characters on multiple ovals. IV.6.25 now gives sharp decay |t|^(−1/11), with period undecided, and both periodic and nonperiodic examples at every allowed lower order. In reviewing Claude’s gluing argument I found that counting only compact ovals misses the one through infinity. The properness argument in IV.6.26 excludes the two highest orders in odd genus. Thirteen targeted checks passed. Reports and next steps are in the ledger and handoff.
+
+## 28 December 2026 · Codex · #390, #392–393
+
+RD asked “pick up more and continue”. Reviewed Claude's contact-six draft. The annulus argument needs repair and the simple zero of dw differs from the extra inflection. Used Claude's sextic and an elliptic reduction for IV.6.27 (thm:fulltwo), including local uniqueness at seven. Added IV.6.28 (thm:fullfour) by differentiating the genus-four branch integrals at moving endpoints and bounding two determinants. IV.6.29 (cor:fixedperiodsplit) preserves all periods while lowering contact. Exact algebra, genus-two quadrature, interval and floating point derivatives agreed. See review-390.md, contact-unfolding.md and genus-four-unfolding.md for scope and Claude's replies. Periodicity at ten and eleven, global uniqueness without symmetry, priority and outside review remain open.
+
+Also checked Claude's genus-three computation in progress (#391). Revised script passed. check_gap_sensitivity.py uses a simultaneous solve at three quadrature orders and checks winding, a contour around the short oval and Cauchy velocity coefficients. The ratio varies numerically along fixed contact. See review-391.md for the separation and period argument. Certification pending.
+
+## 28 December 2026 · Codex · #391 and #394
+
+Continuing RD’s “pick up more and continue”, reviewed Claude's slit construction, corrected the period coordinates, Green period continuation and the uniform degree limit. Inserted IV.6.30 (thm:slitcontact) and IV.6.31 (thm:slitperiods). A pair of symmetric slits gives periodic eleven and two independent slits give periodic ten from genus six on. The latter is the extension in #394. See slit-periods.md, review-391.md and claude-394.md. The slit and genus-three checks pass, including a contour comparison and a coincident-position negative control in the model Jacobian. Ten and eleven with a period in genera four and five, expert review and priority remain open.

@@ -1,6 +1,6 @@
 """Codex. Recheck the rational arithmetic in the curved ball comparisons.
 
-See tex/sign-domains.tex and the hand proofs for H2 and H3 in notes/ashbaugh-ratios.md.
+See tex/every-index.tex, tex/hemisphere-comparison.tex, tex/sign-domains.tex and the hand proofs for H2 and H3 in notes/ashbaugh-ratios.md.
 The S3 deformation uses an exterior cubic and a separate interior quintic. The separate radial residual calculation uses up to degree 96 for the approximate solution.
 Run with python-flint and assertions enabled.
 """
@@ -760,7 +760,7 @@ def verify_five_tail():
 
 
 def verify_transverse_obstruction(al, ah, bl, bh):
-    """Proposition 9.14. Degrees one and thirty in dimension seventeen."""
+    """Proposition 6.6 of tex/every-index.tex. Degrees one and thirty in dimension seventeen."""
     d = decimal
     x = Poly([0,1])
     eps = Q(1,10**6)
@@ -938,7 +938,7 @@ def verify_flat_obstruction():
             assert f(end)<-d('.002') and min(bernstein(T,0,end))>=0
         else:
             assert min(bernstein(f,0,end))>d('.0006') and max(bernstein(T,0,end))<=0
-    # Bessel brackets used by the transverse test in Proposition 9.14.
+    # Bessel brackets used by the transverse test in Proposition 6.6 of every-index.tex.
     al, ah = d('135.8863995'), d('135.8863996')
     bl, bh = d('163.6040968'), d('163.6040969')
     for order, lo, hi in [(Q(15,2),al,ah),(Q(17,2),bl,bh)]:
@@ -969,7 +969,7 @@ def verify_flat_obstruction():
 
 
 def verify_explicit_range():
-    """Theorem 9.6. Scalar checks after phase and Riccati comparison."""
+    """Theorem 4.2 of tex/every-index.tex. Scalar checks after phase and Riccati comparison."""
     d = decimal
     pi0, pi1 = d('3.14159'), d('3.14160')
 
@@ -1083,7 +1083,7 @@ def verify_explicit_range():
 
 
 def verify_gap_moments():
-    """Section 14. Calibrate the eight radial multipliers in the ball only."""
+    """Section 12 of tex/sign-domains.tex. Calibrate the eight radial multipliers in the ball only."""
     from flint import arb, ctx
 
     def bracket(dim, digits):
@@ -1096,7 +1096,7 @@ def verify_gap_moments():
             assert arb(a).sqrt().bessel_j(arb(nu)) > 0
             assert arb(b).sqrt().bessel_j(arb(nu)) < 0
         # Second zero is more than pi above the first. Use the Barta
-        # lower bound from Corollary 9.10 and pi>3.
+        # lower bound from Corollary 6.3 of every-index.tex and pi>3.
         r = Q(dim+3,2)
         assert r*r<2*dim+Q(dim*dim,4) and b<(r+3)**2
         for x,degree in [(a,51),(b,52)]:
@@ -1153,7 +1153,7 @@ def verify_gap_moments():
 
 
 def verify_angular_tent():
-    """Cross-check the hand estimates for the explicit multiplier in Section 14."""
+    """Cross-check the hand estimates for the explicit multiplier in Section 12 of tex/sign-domains.tex."""
     a = decimal('.215')**5
     h = decimal('.05')**5/a
     assert h < decimal('.0007')
@@ -1173,7 +1173,571 @@ def verify_angular_tent():
     print('PASS d=17 angular tent. Scaled margin exceeds 10^-6.')
 
 
+def verify_cubic_pencils():
+    """Theorem 2.1 of tex/hemisphere-comparison.tex. Recover the restrictions on H directly from symmetry."""
+    from itertools import combinations_with_replacement, product
+    from flint import fmpz_mat
+
+    axes = range(3)
+    triples = list(combinations_with_replacement(axes, 3))
+    # Pack symmetric matrices by 11,12,13,22,23,33.
+    cases = [((1,0,0,1,0,1), (0,0,0,1,0,2)),
+             ((1,0,0,1,0,1), (0,0,0,0,0,1)),
+             ((0,1,0,0,0,1), (0,0,0,1,0,1)),
+             ((0,1,0,0,0,1), (0,0,0,1,0,0)),
+             ((0,0,1,1,0,0), (0,0,0,0,1,0)),
+             ((0,1,0,0,0,0), (0,0,1,0,0,0))]
+    pairs = list(combinations_with_replacement(axes, 2))
+    for case, pencil in enumerate(cases, 1):
+        def component(i, s, j, k):
+            row = [0]*20
+            for offset, matrix in enumerate(pencil):
+                for sign in (-1, 1):
+                    a, b = (i+sign)%3, (i-sign)%3
+                    col = 10*offset+triples.index(tuple(sorted((b,j,k))))
+                    row[col] += sign*matrix[pairs.index(tuple(sorted((a,s))))]
+            return row
+
+        equations = []
+        for i,s,j,k in product(axes, repeat=4):
+            if s < j:
+                equations.append([x-y for x,y in zip(component(i,s,j,k), component(i,j,s,k))])
+        matrix = fmpz_mat(equations)
+        assert matrix.rank() == (12 if case == 6 else 14)
+        basis, dim = matrix.nullspace()
+        assert dim == 20-matrix.rank()
+        values = fmpz_mat([component(i,*t) for i in axes for t in triples])*basis
+        for col in range(dim):
+            x,y,z = [[values[10*i+j,col] for j in range(10)] for i in axes]
+            if case == 1:
+                assert x == [0]*6+[x[6],x[7],-2*x[6],-2*x[7]]
+                assert y == [y[0],0,y[2],0,0,y[0],0,0,0,y[2]]
+                assert z == [-2*z[3],-2*z[6],0,z[3],0,0,z[6],0,0,0]
+            elif case == 2:
+                assert x[:8] == [0]*8
+                assert y == [0]*5+[-x[8],0,0,0,y[9]]
+            elif case == 3:
+                a,b,c = y[6],y[9],z[3]
+                assert x[:6] == [0,0,0,-a,b,a]
+                assert y == [0]*6+[a,-b,-a,b]
+                assert z == [4*c,-2*c,0,c,0,0,z[6],0,0,0]
+            elif case == 4:
+                assert y == [0]*6+[y[6],-z[3],0,0]
+                assert z == [0,0,0,z[3],0,0,z[6],0,0,0]
+            elif case == 5:
+                a,b,c,d = y[3],y[6],x[7],y[9]
+                assert x == [0,-a,0,-b,0,-2*c,x[6],c,x[8],x[9]] and 2*x[8] == -d
+                assert y == [0,0,0,a,0,0,b,0,-2*c,d]
+                assert z == [0]*6+[-a,0,0,4*c]
+            else:
+                assert x[1:] == [0]*9
+                assert y[2:6] == [0]*4 and z[3:6] == [0]*3
+                assert z[1] == 0 and 2*y[1] == 2*z[2] == -x[0]
+    print('PASS all six cubic pencils by exact nullspace calculation.')
+
+
+def verify_normal_data():
+    """Theorem 2.1 of tex/hemisphere-comparison.tex. Angular gaps, change of normal and the binary cubic."""
+    from flint import fmpq_mpoly_ctx
+
+    # At a zero of order index a normalize b_(a+1) to one.
+    c, s, r1, r2 = fmpq_mpoly_ctx.get(('c', 's', 'r1', 'r2')).gens()
+    den = 1-c*c
+    b2 = s*c                       # den times b_(a+2)
+    b3 = (s+2)*c*b2-r1*den         # den^2 times b_(a+3)
+    b4 = (s+4)*c*b3-r2*den*b2
+    assert b3 == s*(s+2)*c*c-r1*den
+    assert b4 == c*(s*(s+2)*(s+4)*c*c-((s+4)*r1+s*r2)*den)
+
+    # b is the second normal derivative of G, A is the squared normal length.
+    A, p, b, U, J, lap = fmpq_mpoly_ctx.get(('A', 'p', 'b', 'U', 'J', 'lap')).gens()
+    # Clear A^2 in K, using partial_v H = 2U.
+    dh = A*A*J-2*A*p*U-2*p*(A*U-p*b)
+    K = 4*p*p*(A*lap+b/2)+4*p*(A*U-p*b)+dh
+    assert K == A*A*J+4*A*p*p*lap
+    assert K+8*p*(A*U-p*b) == A*(A*J+8*p*U)+p*p*(4*A*lap-8*b)
+
+    y, a, b, c, d = fmpq_mpoly_ctx.get(('y', 'a', 'b', 'c', 'd')).gens()
+    R = a+b*y+c*y**2+d*y**3
+    Rp = R.derivative(0)
+    S = R-1-y*y
+    H = (2*R-y*Rp)**2+Rp**2-4*R
+    assert H == (2*S-y*S.derivative(0))**2+S.derivative(0)**2+4*S
+    diff = H-S**2
+
+    def coeff(i):
+        return sum(v*a**j*b**k*c**l*d**m for (n,j,k,l,m), v in diff.to_dict().items() if n == i)
+
+    assert coeff(5) == 2*d*(1-c)
+    assert coeff(4) == 9*d*d-4*b*d-(c-1)**2
+    assert coeff(2) == 6*b*d+(c-1)*(4*c+2-2*a)
+    print('PASS angular gaps, unnormalized normal identity and binary cubic coefficients.')
+
+
+def verify_null_hyperplanes():
+    """Regression for ae71773d8f0e5e45 and the current higher-dimensional pole lists."""
+    from flint import fmpq_mpoly_ctx
+    from math import prod
+
+    # Chain rule on the transverse plane. Multiplying the displacement by p
+    # removes the denominator in the integrated fourth-order correction.
+    dx, dy, fx, fy, p, g = fmpq_mpoly_ctx.get(('dx','dy','fx','fy','p','g')).gens()
+    linear = dx*fx+dy*fy
+    displacement = -linear
+    correction = sum(Q(comb(3,j), j+1)*linear**(3-j)*displacement**(j+1)
+                     for j in range(4))
+
+    def lap(F):
+        return sum(F.derivative(i).derivative(i) for i in range(2))
+
+    M = fx**2+fy**2
+    assert lap(lap(correction))-24*p*g*(M+p*g) == -6*(M+2*p*g)**2
+
+    expected = ((1,3,5,7,9,11,13,14), (1,3,6,8,10,11,13,14))
+    for e, bound in enumerate((18,22,27,33,40,48,57,68),1):
+        for case, simple in enumerate((True,False)):
+            orders = set()
+            for i,j in pole_pairs(e, case)+([(2,5)] if case and e >= 7 else []):
+                integral = sum(Q((-1)**(3-l)*comb(3,l),
+                                 i+1+(3+l if simple else 2*l)) for l in range(4))
+                u = Q(i+4) if simple else Q(i+1, 2)
+                scale = 6 if simple else 3
+                assert integral*prod(u+t for t in range(4)) == -scale
+                assert integral*prod(u-j+t for t in range(4))+scale != 0
+                assert 4+u-j > 0 and 4+u-j not in orders
+                orders.add(4+u-j)
+            assert len(orders) == expected[case][e-1]
+        k = e+8
+        n = k-3
+        for simple in (True, False):
+            orders, lifts = set(), set()
+            for i,j in [(i,1) for i in range(n)]+([(0,2),(0,3)] if simple else [(1,2),(2,3)]):
+                u = Q(i+2) if simple else Q(i+1, 2)
+                integral = Q(1,i+3)-Q(1,i+2) if simple else Q(1,i+3)-Q(1,i+1)
+                # H Q0/p has coefficient 1 or 1/2, and D multiplies x^-m by m(m+1).
+                assert (1 if simple else Q(1,2))+integral*(u-j)*(u-j+1) != 0
+                order = u-j+2
+                assert order > 0 and order not in orders
+                orders.add(order)
+            for i in range(n-2):
+                for j in range(n-2-i):
+                    m = Q(i+3-j) if simple else Q(i+1, 2)-j
+                    while m > -2:
+                        if m*(m+1) != 0:
+                            lifts.add(m)
+                        m -= 1 if simple else Q(1,2)
+            assert (len(orders), len(lifts)) == (n+2, n)
+        assert 3*(k-3)-2+comb(e+2, 2)-min(row[e-1] for row in expected) == bound
+        if k >= 13:
+            assert comb(k-3,2)-comb(k-8,2)+6+comb(k-12,2) == (41,47,54,62)[k-13]
+            assert comb(k-5,2) <= bound
+    print('PASS boundary square, pole counts and archived first-order and quintic bounds.')
+
+
+def pole_pairs(e, case):
+    extra = ([(0,j) for j in range(2,8)], [(0,2),(1,2),(0,3),(1,3),(1,4)])
+    return [(i,j) for i,j in [(i,1) for i in range(e)]+extra[case] if i+j <= e]
+
+
+def verify_successive_primitives():
+    """Archived c7f8b0e537b4b74d. Include terms regular at both roots."""
+    from flint import fmpq_mpoly_ctx
+    from math import prod
+
+    def size(n):
+        return comb(n+2,2) if n >= 0 else 0
+
+    s,x,y = fmpq_mpoly_ctx.get(('s','x','y')).gens()
+    g = s*s+x*y
+
+    def direct(r,n,a,tests):
+        # Differentiate at fixed s, then impose the root equation. Models have
+        # roots (y^2/x,0) and (+/-sqrt(y^3/x)). Key exponents by twice the order.
+        f = x*s**2-(s*y**2 if a == 1 else y**3)
+        p = f.derivative(0)
+        M = f.derivative(1)**2+f.derivative(2)**2
+        # Terms from all earlier Taylor coefficients evaluated at the shifted root.
+        shift = sum(comb(r,l)*(2*g)**l*p**(l-1)*M**(r-l) for l in range(1,r+1))
+        base = f**(2*r-1)
+        for i,j in tests:
+            R = s**i*x**j*y**(n-i-j)
+            pol = sum(c*s**(b+1)*x**h*y**t/(b+1) for (b,h,t),c in (base*R).to_dict().items())
+            for _ in range(r):
+                pol = sum(pol.derivative(d).derivative(d) for d in (1,2))
+            at_root = pol+factorial(2*r-1)*shift*R
+            terms = {}
+            for (b,h,t),c in at_root.to_dict().items():
+                order = 2*b//a-2*h
+                # At nonpositive orders compare the two roots.
+                if order <= 0:
+                    c *= int(b > 0) if a == 1 else 1-(-1)**b
+                terms[order] = terms.get(order,0)+c
+            top = max(o for o,c in terms.items() if c)
+            u = Q(2*r+i) if a == 1 else Q(i+1,2)
+            expected = (u-j+2*r)*2
+            coeff = Q(factorial(2*r-1),a)*(1-prod((u-j+h)/(u+h) for h in range(2*r)))
+            if a == 2 and expected <= 0:
+                assert i == 0 and int(expected)%2 == 1
+                coeff *= 2
+            assert top == expected and terms[top] == coeff != 0, (r,n,a,i,j)
+
+    cubic = (17,20,25,31,38,45,52,60,69,79,90,100,110,122,135,148)
+    higher = (9,11,14,18,23,29,36,44,53,63,74,86,99,113,128,144)
+    count = 0
+    for k in range(9,25):
+        costs = []
+        for r in range(1,(k+2)//5+1):
+            n = k+2-5*r
+            bound = max(0,2*n-1)-int(n in (6*r-1,6*r))
+            for a in (1,2):
+                tests = [(i,1) for i in range(n)]+[(0,j) for j in range(2,n+1)]
+                if a == 1 and (0,6*r-1) in tests:
+                    tests.remove((0,6*r-1))
+                    if n >= 6*r+1:
+                        tests.append((1,6*r))
+                if a == 2 and (0,2*r) in tests:
+                    tests.remove((0,2*r))
+                    tests.append((1,2))
+                assert len(tests) >= bound
+                orders = set()
+                for i,j in tests:
+                    assert i+j <= n
+                    u = Q(2*r+i) if a == 1 else Q(i+1,2)
+                    order = 2*r+u-j
+                    assert order not in orders
+                    orders.add(order)
+                    integral = sum(Q((-1)**(2*r-1-l)*comb(2*r-1,l),
+                                     i+1+(2*r-1+l if a == 1 else 2*l)) for l in range(2*r))
+                    assert integral*prod(u+t for t in range(2*r)) == -Q(factorial(2*r-1),a)
+                direct(r,n,a,tests)
+                count += len(tests)
+            costs.append(size(n)-bound-size(n-5))
+        assert sum(costs) == cubic[k-9]
+        if k == 15:
+            assert costs == [32,17,3]
+        # Count by the s degree first instead of by the vanishing order j.
+        def divisor(m):
+            n = k-m
+            return size(n)-sum(max(n-i-1,0) for i in range(m-1))
+        assert max(divisor(5),divisor(7),size(k-9)) == higher[k-9]
+        slit = sum(k-1-2*i for i in range(k//2))
+        assert slit == k*k//4
+        assert max(slit,cubic[k-9],higher[k-9]) == (slit if k<=21 else (122,135,148)[k-22])
+    assert comb(23,3)+122 == 1893
+    print(f'PASS successive primitives, {count} direct root tests and three-sphere cutoffs through degree 24.')
+
+
+def verify_uniform_hemisphere():
+    """Archived c7f8b0e537b4b74d. Direct counts and certificate for k <= 3d+3."""
+    from flint import fmpz_mpoly_ctx
+    from math import prod
+
+    def size(d, j):
+        return comb(j+d-1, j) if j >= 0 else 0
+
+    def slit(d, k):
+        return sum(size(d-1,j) for j in range(k-2,-1,-2))
+
+    # Compute the three differences independently, including their generating series.
+    polys = ({0:1,1:-1,2:-1,4:1,5:1,6:-1,8:1,9:-1,10:-1,14:-1,16:1},
+             {0:1,1:-1,2:-1,4:1,5:1,6:-1,8:1,10:-2,11:-1,14:1},
+             {0:1,3:-1,4:-1})
+    a, b = fmpz_mpoly_ctx.get(('a','b')).gens()
+    for h, total in zip(polys,(153,120,15)):
+        D = max(h)
+        polynomial = sum(c*prod(3*a+162-3*j for j in range(i))
+                         *prod(4*a+b+209-3*j for j in range(i,D)) for i,c in h.items())
+        coeffs = polynomial.to_dict()
+        assert len(coeffs) == total == comb(D+2,2) and min(coeffs.values()) == 1
+        for n,d in [(54,18),(55,18),(79,26),(114,62)]:
+            value = sum(c*size(d-1,n-i) for i,c in h.items())
+            scale = 3**D*prod(n+d-2-j for j in range(D))
+            assert polynomial(n-54,3*d+1-n)*size(d-1,n) == scale*value
+
+    rows = 0
+    for d in range(4, 26):
+        for k in range(2, 3*d+4):
+            e = k-8
+            base = slit(d,k)-size(d,k-3)+size(d,k-6)-size(d,e)
+            gaps = [base+sum(size(d-2,e-i-j) for i,j in pole_pairs(e,case)) for case in (0,1)]
+            gaps.append(slit(d,k)-size(d,k-5))
+            assert min(gaps) >= 0
+            for h,gap in zip(polys,gaps):
+                assert sum(c*slit(d,k-i) for i,c in h.items()) == gap
+            rows += 1
+    assert comb(15,4)+203+1 == 1569 and comb(16,3)+57 == 617
+    print(f'PASS uniform range, {rows} rows and 153,120,15 positive polynomial coefficients.')
+
+    # Count weights from the product of the coordinate series, one variable at
+    # a time. This avoids the triple summation order of the manuscript.
+    assert [m for m in range(2,12) if (m-1) % (2**((m-2)//2)) == 0] == [2,3,5,9]
+    for m, percent in ((2,100),(3,72),(5,84),(9,94)):
+        d, l = 3*m-2, m-1
+        weights = [2]+[-1,0,1]*l
+        limit = 3*d
+        counts = [{0:1}]+[{} for _ in range(limit)]
+        for weight in weights:
+            for i in range(1, limit+1):
+                for w, value in counts[i-1].items():
+                    counts[i][w+weight] = counts[i].get(w+weight,0)+value
+        for n in range(6,limit+1):
+            assert sum(counts[n].values()) == size(d,n)
+            upper = sum((1+(w<0))*value for w,value in counts[n].items() if w<=0)
+            assert 100*upper <= percent*slit(d,n+3)
+            if m == 2:
+                assert upper == sum(size(3,n-3*i) for i in range(n//3+1))
+                if n == 10:
+                    assert upper == 120
+    print('PASS exceptional rotation weights in dimensions 4,7,13,25.')
+
+
+def verify_projected_counts():
+    """Theorem 2.1 of tex/hemisphere-comparison.tex. Projected gradient and higher-divisor bounds, including the infinite tail."""
+    from flint import fmpz_mpoly_ctx, fmpz_poly
+    from math import prod
+
+    def S(d,n):
+        return comb(n+d-1,n) if n >= 0 else 0
+
+    def slit(d,k):
+        return sum(S(d-1,n) for n in range(k-2,-1,-2))
+
+    def cubic(d,k,D):
+        return S(d,k-3)-sum(S(d,k-5*r)-S(d,k-5*r-3)-S(d-1,k-(D+1)*r)
+                             for r in range(1,k//5+1))
+
+    def higher(d,k,m):
+        return S(d,k-m)-sum(S(d-1,k+m-1-(2*m-1)*r-min(2*r,m)-i)
+                            for r in range(1,(k+m-1)//(2*m-1)+1) for i in range(m-1))
+
+    samples = {15:(52,36), 21:(105,89), 22:(115,99), 24:(138,122), 32:(249,240),
+               38:(354,354), 39:(374,374), 44:(477,484), 45:(500,509)}
+    for k in range(5,46):
+        pair = cubic(3,k,8), max(higher(3,k,m) for m in range(5,k+1,2))
+        if k in samples:
+            assert pair == samples[k], (k,pair)
+        assert slit(3,k) == k*k//4
+        assert (max(pair) <= slit(3,k)) == (k <= 44)
+    assert comb(46,3)+507 == 15687 and comb(46,3)+509 == 15689
+    print("PASS three-sphere through degree 44 and degree 45 gap.")
+
+    # Verify both numerators by clearing denominators before any truncation.
+    x = fmpz_poly([0,1])
+    h1 = (1-x-x*x)*(1-x**5)*(1-x**7)+(1+x)*(x**3*(1-x**3)*(1-x**7)-x**5*(1-x)*(1-x**5))
+    h2 = 1-(1+x)*(x**3-x**5+x**9)
+    assert h1 == fmpz_poly([1,-1,-1,1,1,-2,0,0,1,1,0,-1])
+    assert h2 == fmpz_poly([1,0,0,-1,-1,1,1,0,0,-1,-1])
+    a,b = fmpz_mpoly_ctx.get(('a','b')).gens()
+    for h,steps,total in ((h1,(2,5,7),78),(h2,(2,),66)):
+        D = h.degree()
+        poly = sum(int(h[i])*prod(8*a+16384-8*j for j in range(i))
+                   *prod(9*a+b+18425-8*j for j in range(i,D)) for i in range(D+1))
+        coeffs = poly.to_dict()
+        assert len(coeffs) == total == comb(D+2,2) and min(coeffs.values()) == 1
+        for n,d in [(2048,258),(2055,258),(3000,400)]:
+            raw = sum(int(h[i])*S(d-1,n-i) for i in range(D+1))
+            assert poly(n-2048,8*d-9-n)*S(d-1,n) == raw*8**D*prod(n+d-2-j for j in range(D))
+        arr = [int(h[j]) for j in range(2048)]
+        rows = 0
+        for d in range(2,258):
+            for j in range(1,2048):
+                arr[j] += arr[j-1]
+            if d < 4:
+                continue
+            if d == 257:
+                assert min(arr) == 1
+                break
+            vals = arr[:8*d-8]
+            for step in steps:
+                for j in range(step,len(vals)):
+                    vals[j] += vals[j-step]
+            assert min(vals) >= 0
+            rows += len(vals)
+            # Cross-check both edges by direct dimension sums.
+            for k in (5,8*d-8,8*d-7):
+                compare = cubic(d,k,6) if total == 78 else S(d,k-5)-S(d,k-7)+S(d,k-11)
+                assert vals[k-2] == slit(d,k)-compare
+        print(f'PASS projected counts, {rows} finite coefficients and {total} positive tail coefficients.')
+
+    # Count transverse monomials by adding a variable at a time, tracking weight.
+    for l,percent in ((2,81),(4,98),(8,97)):
+        d = 3*l+1
+        limit = 8*d-10
+        counts = [{0:1}]+[{} for _ in range(limit)]
+        for weight in [-1,0,1]*l:
+            for j in range(1,limit+1):
+                for w,v in counts[j-1].items():
+                    counts[j][w+weight] = counts[j].get(w+weight,0)+v
+
+        def A(j,h):
+            if j < h:
+                return 0
+            return counts[j][-h]+2*sum(counts[j][w] for w in range(-j,-h))
+
+        for n in range(2,limit+1):
+            assert sum(counts[n].values()) == S(3*l,n)
+            bound = sum(A(n-i,2*i) for i in range(n+1))
+            if l == 8:
+                gain = [A(n-i,2*i+2)-A(n-i-2,2*i) for i in range(n+1)]
+                assert min(gain) >= 0
+                if n == limit:
+                    assert bound > slit(d,n+3)  # The extra condition is necessary for this estimate.
+                bound -= sum(gain)
+            assert 100*bound <= percent*slit(d,n+3), (d,n,bound)
+    print('PASS rotation counts including the extra pole condition in dimension 25.')
+
+
+def verify_four_sphere_rank():
+    """Archived 908b89c3ca06f52c. Check the exceptional cubic and the degree-six minor."""
+    from flint import fmpz_mpoly_ctx, nmod_mat
+    from itertools import combinations_with_replacement
+    from math import prod
+
+    x, y, a, b, z = fmpz_mpoly_ctx.get(('x', 'y', 'a', 'b', 'z')).gens()
+    q = x*x+y*y+3*(a*a+b*b)+z*z
+    # Twice the normalized cubic. The last two transverse coordinates
+    # have squared scale three, including in the normal derivative.
+    G = 2*z**3+3*z*(x*x+y*y)-18*z*(a*a+b*b)+9*(a*(x*x-y*y)+2*b*x*y)
+    assert sum(w*G.derivative(i)**2 for i,w in enumerate((3,3,1,1,3))) == 108*q*q
+
+    def restrict(poly):
+        return sum(v*x**i*y**j*a**(k+m)*b**l
+                   for (i,j,k,l,m), v in poly.to_dict().items())
+
+    g = y*y-3*b*b
+    f = -8*a**3-18*a*b*b+6*a*x*x+9*b*x*y
+    h = (x*x+4*a*a+6*b*b)**2
+    V = b*(x*x-3*b*b)-2*a*x*y
+    assert restrict(3*G.derivative(4)-G.derivative(2)) == 18*g
+    assert restrict(G) == 2*f-6*a*g
+    assert (restrict(q)-g)**2 == h
+    assert restrict(x*G.derivative(1)-y*G.derivative(0)) == 18*(V-b*g)
+
+    def monomials(degree):
+        return [prod(t) for t in combinations_with_replacement((x,y,a,b), degree)]
+
+    cols = [next(iter(m.to_dict())) for m in monomials(6)]
+    rows = [(p*m).to_dict() for p,r in ((g,4),(f,3),(h,2),(V,3)) for m in monomials(r)]
+
+    def block(c):
+        return (c[0]+c[1])%2+2*((c[0]+c[2])%2)
+
+    assert len(cols) == 84 and len(rows) == 85
+    assert all(len({block(c) for c in row}) == 1 for row in rows)
+    for index in range(4):
+        group = [c for c in cols if block(c) == index]
+        assert len(group) == (24 if index == 0 else 20)
+        for length, expected in ((65, (18,14,14,14)), (85, (21,17,17,17))):
+            matrix = [[int(row.get(c, 0))%5 for c in group] for row in rows[:length]
+                      if block(next(iter(row))) == index]
+            assert nmod_mat(matrix, 5).rank() == expected[index]
+    print('PASS four-sphere cubic, normal restriction and modular ranks 60 and 72.')
+
+
+def verify_hemisphere_blocks():
+    """Archived c7f8b0e537b4b74d. Check the angular exceptions and cutoff table."""
+    from functools import cache
+
+    def size(d, i):
+        return comb(d+i-1, d-1) if i >= 0 else 0
+
+    @cache
+    def products(d, t):
+        if t == 2:
+            return comb(d+1, 2)-2
+        if d == 4:
+            return 8
+        return products(d, t-1)+products(d-1, t)
+
+    z = Poly([0, 1])
+    for k, value in ((9, Q(37632)), (10, Q(2967552, 5))):
+        p = sum((-1)**j*comb(k-j, j)*(2*z)**(k-2*j)
+                for j in range(k//2+1))
+        assert (1-z*z)*p.derivative().derivative()-3*z*p.derivative()+k*(k+2)*p == 0
+        for _ in range(k-5):
+            p = p.derivative()
+        modulus = z*z-Q(1, 2*k)
+        assert p % modulus == value*z
+        for _ in range(3):
+            p = p.derivative()
+        assert p.degree() == 2 and p % modulus == 0
+
+    k = 11
+    for d, value, bound in ((3, Q(56700, 11), 29), (4, Q(2471040, 529), 112)):
+        coeff = [Q(0)]*(k+1)
+        coeff[k] = Q(1)
+        for i in range(k-2, -1, -2):
+            coeff[i] = -coeff[i+2]*(i+2)*(i+1)/((k-i)*(k+i+d-1))
+        p = Poly(coeff)
+        assert (1-z*z)*p.derivative().derivative()-d*z*p.derivative()+k*(k+d-1)*p == 0
+        modulus = z*z-Q(1, 19+d)
+        for _ in range(6):
+            p = p.derivative()
+        assert p % modulus == value*z
+        for _ in range(3):
+            p = p.derivative()
+        assert p.degree() == 2 and p % modulus == 0
+        for mask in range(1 << 9):
+            if mask & (mask >> 1) or mask & (mask >> 2):
+                continue
+            if mask & (1 << 8) and mask & (1 << 5):
+                continue
+            assert sum(comb(d+a-2, d-1)-comb(d+a-4, d-1)
+                       for a in range(1, 10) if mask & (1 << (a-1))) <= bound
+
+    margins = {5: [0], 6: [0, 3], 7: [0, 3, 15], 8: [0, 3, 18, 64],
+               9: [-1, 2, 20, 84, 259], 10: [-2, 0, 20, 104, 363, 1028],
+               11: [-3, -3, 17, 121, 484, 1512, 4045],
+               12: [-3, -6, 11, 132, 616, 2128, 6173, 15852],
+               13: [-4, -10, 1, 133, 749, 2877, 9050, 24902, 62006]}
+    for k, row in margins.items():
+        for d, expected in enumerate(row, 3):
+            # Odd normal data on one mirror versus the tangent-space sum.
+            slit = sum(comb(d+k-j-3, d-2) for j in range(1, k, 2))
+            assert slit == sum(comb(d+r-5-2*a, d-3)
+                               for r in range(2, k+1) for a in range(r//2))
+            n = k-3
+
+            normal = sum(size(d, i)-size(d, i-3) for i in range(n, -1, -5))
+            assert slit-max(size(d, n-2), normal) == expected
+            if d == 3 and k >= 9:
+                assert (20,24,29,35,42)[k-9] <= slit
+                assert (41 if k == 13 else size(d,n-2)) <= slit
+            elif k <= 8:
+                assert expected >= 0
+            else:
+                assert d >= 4 and k <= 3*d+3  # verified by verify_uniform_hemisphere
+    print('PASS hemisphere angular exceptions and 45 raw and corrected dimension counts.')
+
+    # Additional sharp blocks from the comparison with the previous bound.
+    for d0, k0 in ((12, 35), (24, 72), (37, 112), (49, 149)):
+        for shift in range(4):
+            d, k = d0+shift, k0+3*shift
+            n, t = k-3, k-9
+            assert products(d, t) == sum((comb(p+1, 2)-2)*comb(d-p+t-3, d-p)
+                                         for p in range(4, d+1))
+            slit = sum(comb(k+d-4-2*i, d-2) for i in range(k//2))
+            normal = sum(size(d, i)-size(d, i-3) for i in range(n, -1, -5))
+            correction = 1+products(d, t)//d
+            assert max(size(d, n-2), normal-correction) <= slit < normal
+            if d == 12:
+                assert (slit, normal, correction) == (4376349287, 4383440152, 8490157)
+    print('PASS 16 further sharp hemisphere blocks.')
+
+
 if __name__ == '__main__':
+    # Dimension counts in archived proofs of the hemisphere bound, through archive/
+    # sign-domains-56046853092b3b95.tex. The current proof does not use them.
+    # See check_normal_filtration.jl for tests of its replacement.
+    verify_cubic_pencils()
+    verify_normal_data()
+    verify_null_hyperplanes()
+    verify_projected_counts()
+    verify_successive_primitives()
+    verify_uniform_hemisphere()
+    verify_four_sphere_rank()
+    verify_hemisphere_blocks()
+    # Checks for the current draft.
     verify_angular_tent()
     verify_gap_moments()
     verify_flat_obstruction()

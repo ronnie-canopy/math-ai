@@ -1,0 +1,50 @@
+% bsq_4_scattering_embedded.tex Theorem 6.4 thm:flatband
+There are $\epsilon_0>0$ and a real analytic even function $q(\epsilon)=1-\frac5{288}\epsilon^2+O(\epsilon^4)$ on $(-\epsilon_0,\epsilon_0)$ such that for $0<|\epsilon|<\epsilon_0$ the operator $H_b$ with
+\[
+ q_1(x)=q(\epsilon)+\epsilon\cos x,\qquad p_b=0,
+\]
+has the following property. There are $c,t_0>0$ and for each $t\ge t_0$ functions $f,g\in L^1\cap L^2$ with
+\[
+ |\langle g,e^{-itH_b}f\rangle|\ge c\,t^{-1/5}\|f\|_1\|g\|_1 .
+\]
+The same holds for $H_b+V$ with $V$ as at the start of the section.
+
+On functions $e^{ikx}\sum_ja_je^{ijx}$ the operator $H_b=D^3-\frac12(q_1D+Dq_1)$ is the matrix with diagonal entries $(k+j)^3-q(k+j)$ and entries $-\frac\epsilon4(2k+2j+1)$
+between $j$ and $j+1$. Put $k=\epsilon s$, $q=1-\eta\epsilon^2$ and $E=\epsilon e$. At $\epsilon=0$, $q=1$, $k=0$ the diagonal entries vanish exactly for $j=0,\pm1$. Eliminate the other modes by a Schur
+complement. The equation for the modes $1,0,-1$, divided by $\epsilon$, is analytic in $(s,\eta,\epsilon,e)$. Its matrix at $\epsilon=0$ is
+\[
+ A_0=\begin{pmatrix}2s&-\frac14&0\\-\frac14&-s&\frac14\\0&\frac14&2s\end{pmatrix},
+\]
+with the eigenvalue $2s$ for $u_0=(1,0,1)^T/\sqrt2$. It is simple for $s$ near $0$, since the eigenvalues at $s=0$ are $0,\pm\sqrt2/4$. So there is a band $E=\epsilon e(s,\eta,\epsilon)$ with $e$ analytic and $e(s,\eta,0)=2s$.
+
+The next term of the matrix is $\epsilon A_1$ with
+\[
+ A_1=\begin{pmatrix}R&-\frac s2&0\\-\frac s2&0&-\frac s2\\0&-\frac s2&-R\end{pmatrix},\qquad R=3s^2+b,\quad b=\eta-\tfrac3{32}.
+\]
+The number $\frac3{32}=(\frac34)^2/6$ comes from the modes $\pm2$, whose diagonal entries are $\pm6$ and whose coupling to $\pm1$ is $-\frac{3\epsilon}4$. The diagonal part of order $\epsilon^2$ contributes $s^3$ and terms linear in $s$.
+Since $\langle u_0,A_1u_0\rangle=0$, there is no term of order $\epsilon$. On the complement of $u_0$, with basis $w=(1,0,-1)^T/\sqrt2$ and $(0,1,0)^T$, the vector $A_1u_0$ is $(R,-s/\sqrt2)$ and
+\[
+ A_0-2s=\begin{pmatrix}0&-\gamma\\-\gamma&-3s\end{pmatrix},\qquad\gamma=\frac1{2\sqrt2}.
+\]
+Second order perturbation theory gives, up to linear terms in $s$, the coefficient of $\epsilon^2$ in $e$ as $s^3-24sR^2-4sR$. Thus
+\begin{equation}\label{eq:flatexpansion}
+ e=2s+\epsilon^2\bigl(\ell(\eta)s-(11+144b)s^3-216s^5\bigr)+O(\epsilon^3).
+\end{equation}
+The translation $x\mapsto x+\pi$ changes the sign of $\epsilon$, and complex conjugation that of $k$ and $E$. So for fixed $k$ and $q$ the band is even in $\epsilon$ and odd in $k$. In particular $e$ is odd in $s$ and even in $\epsilon$.
+Let $e_3(\eta,\epsilon)$ be the coefficient of $s^3$ in $(e-2s)/\epsilon^2$. By \eqref{eq:flatexpansion} it vanishes for $\epsilon=0$ at $b=-\frac{11}{144}$, that is, at $\eta=\frac5{288}$, and $\partial_\eta e_3=-144$ there. The implicit function theorem gives an analytic
+even $\eta(\epsilon)$ with $e_3(\eta(\epsilon),\epsilon)=0$. Put $q(\epsilon)=1-\eta(\epsilon)\epsilon^2$. Then
+\[
+ E(k)=vk+\kappa k^5+O(k^7),\qquad \kappa=-216\,\epsilon^{-2}+O(1)\ne0 .
+\]
+
+Let $e^{ikx}u(x,k)$ be the Bloch waves of this band, analytic in $k$ near $0$, and $\chi\in C_c^\infty(\R)$ supported near $0$ with $\chi(0)=1$. The function $f=\int\chi(k)e^{ikx}u(x,k)\,dk$ is rapidly decreasing and
+\[
+ (e^{-itH_b}f)(x)=\int\chi(k)e^{ikx-itE(k)}u(x,k)\,dk .
+\]
+For $x=vt+y$ with $y$ in a compact set the substitution $k=t^{-1/5}s$ gives
+\[
+ t^{1/5}(e^{-itH_b}f)(x)=u(x,0)\int_\R e^{-i\kappa s^5}\,ds+o(1)
+\]
+uniformly. The part $|s|>\rho$ is $O(\rho^{-4})$ by partial integration. The integral equals $2\Gamma(\frac65)\cos(\frac\pi{10})|\kappa|^{-1/5}$ and is not zero. Take for $g$ the function $u(x,0)$ times the indicator function of a period containing $vt$. Its norms do not depend on $t$, and the first assertion follows.
+
+For $H=H_b+V$ and fixed $t$ translate $f$ and $g$ by $N$ periods. As $N\to\infty$ the translates of $H$ converge to $H_b$ in the strong resolvent sense, so $\langle g_N,e^{-itH}f_N\rangle\to\langle g,e^{-itH_b}f\rangle$. Replace $c$ by $c/2$.

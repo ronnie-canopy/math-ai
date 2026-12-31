@@ -1,0 +1,62 @@
+% bsq_4_scattering_embedded.tex Theorem 6.13 thm:leastcontact
+Among the periodic operators of order three in Theorem~\ref{thm:contactgenus}(i), the least genus for which $M>3$ is two. At genus two there are real analytic pairs with $M=4$, hence with sharp long-time rate $|t|^{-1/4}$.
+
+\emph{The lower bound.} Genus zero follows from Theorem~\ref{thm:contactgenus}(i). For genus one we justify the elliptic calculation of part (ii) without assuming an operator of order two.
+
+On the normalized curve the transformation $(E,\mu)\mapsto(\bar E,1/\bar\mu)$ defines an antiholomorphic involution, by the conserved form pairing the two energies. Indeed where the multipliers are simple this specifies the point uniquely. The map extends over the exceptional fibers by removability in local coordinates over the energy plane, and fixes infinity. Its finite fixed points are exactly the points with $|\mu|=1$. To see the converse, $E$ is real there by self-adjointness of the fiber. The preimage of the unit circle under the nonconstant holomorphic multiplier consists locally of arcs. Their generic points are fixed, hence so are their limits. The real locus separates the curve by the sign of $\log|\mu|$.
+
+Uniformize the torus with infinity at $u=0$ and the involution $u\mapsto-\bar u$. The lattice is rectangular. Indeed normalize its least positive real period to one. The other generator has real part zero or $1/2$ modulo one by reflection. In the second case the lines $\operatorname{Re}u\in\frac12\mathbb Z$ project to a single nonseparating circle. Thus the periods are $1,it$. With $y=\wp(u)$ the only pole of $E$ has order three and that of $dK$ order two, so
+\[
+ E=iA\wp'(u)+B y+C,\qquad dK=iD(y+c)\,du,
+ \qquad A,B,C,D\in\R,\quad AD\ne0 .
+\]
+Indeed $1,y,\wp'$ span the functions with poles bounded by $3[0]$. Reality on the imaginary axis fixes the phases of the coefficients, and the real periods of $dK$ force $c=2\zeta(1/2)$ by integration along the horizontal period. Consequently $dE/dK$ is a linear combination with nonzero first coefficient of the two functions used in \eqref{eq:contactwronskian}. On the fixed lines $y$ is real and $\wp'$ imaginary. The same variance argument applies, so $M=3$.
+
+\emph{A genus-two family.} Use period $2\pi$ and take real even coefficients
+\[
+ q_1=\tfrac14-\eta\epsilon^2+2\sum_{m\ge2}a_m\cos(mx),\qquad
+ p_b=\epsilon\cos x+2\sum_{m\ge2}m f_m\cos(mx)
+\]
+for small positive $\epsilon$ and $\eta$ near $5/18$. Close the double points as in Theorem~\ref{thm:genusfour}, now for $P(k)=k^3-k/4$ and all $m\ge2$. The two centers have
+\[
+ k_m^\pm=-m/2\pm i b_m,\qquad b_m=\sqrt{(m^2-1)/12},\qquad
+ E_m^\pm=P(k_m^\pm)=\pm i b_m(4m^2-1)/6 .
+\]
+Use a separate pair of shifts $X_m^\pm/m,mY_m^\pm$ at each center. The free factorization and path estimate there hold with $b_m$ replaced by $\pm b_m$ and with the majorant sequence given by the absolute Fourier coefficients of $q_1-1/4$ plus those of $p_b$ divided by $1+|j|$ at index $j$. Indeed $1+|i-j|\le 2d_i d_j/m$ in that notation. Use the same exponentially weighted summable space for $a,f$. The two diagonal equations at each center have the previous derivative in the shifts with $P$ now as above. The two off-diagonal equations divided by $m$ have derivative
+\[
+ \begin{pmatrix}-ib_m/m&-1\\ib_m/m&-1\end{pmatrix}
+\]
+in $(a_m,f_m)$ and zero derivative in the shifts. All inverses are uniformly bounded. Thus there is a unique small analytic solution. Conjugation exchanges the two centers and makes the coefficients real. Translation by $\pi$ changes the sign of $\epsilon$. Reflection of the momenta and negation of energy change $p_b$ to $-p_b$ with the same change of parameter. Hence $q_1$ has only even harmonics and $p_b$ only odd ones. The tails begin at order $\epsilon^2$ by the absence of a direct first-order coupling for $m\ge2$.
+
+\emph{The contact.} At momentum $1/2+k$ retain the two modes with momenta $k\pm1/2$. Put $k=\epsilon s$, $E=k/2+\epsilon z$. After division by $\epsilon$ the matrix is
+\[
+ -zI+\begin{pmatrix}0&-1/2\\-1/2&0\end{pmatrix}
+ +\tfrac\epsilon2(3s^2+\eta-1/6)\operatorname{diag}(1,-1)
+ +\epsilon^2\bigl((s^3+\eta s)I+R(s,z)\bigr)+O(\epsilon^3),
+\]
+where $R$ is affine in $(s,z)$. Indeed the excursions to $\pm3/2$ have denominators $\pm3$ at zero, giving the shifts $\mp\epsilon^2/12$ before division. The next term uses only their first derivatives and paths of order three evaluated at zero. No tail acts directly in the two modes. Thus for the two simple branches
+\[
+ E_\pm=\epsilon(s\pm1)/2+
+ \epsilon^3\bigl[s^3\pm(3s^2+\eta-1/6)^2/4+\ell_\pm(s)\bigr]+O(\epsilon^4),
+\]
+with $\ell_\pm$ affine, analytically on bounded $s$-intervals. For $E_+$ the equations $E''/\epsilon=E'''=0$, with derivatives in $k$, at $\epsilon=0$ reduce to
+\[
+ 6s+27s^2+3(\eta-1/6)=0,\qquad 6+54s=0 .
+\]
+Their Jacobian in $(s,\eta)$ has determinant $-162$ at $(-1/9,5/18)$. Solve analytically for $s,\eta$. Since $\epsilon E_\pm^{(4)}\to\pm54$, contact four occurs and none higher occurs for bounded $s$.
+
+All other real momenta away from this collision have nonvanishing limiting curvature except for the simple branch through momentum zero, where the third derivative tends to six. This follows by the compactness and high momentum argument of Theorem~\ref{thm:globalcontact}. It remains to consider $k\to0$ with $|k|/\epsilon\to\infty$. Put $t=k/\sqrt\epsilon$. On bounded $t$-intervals,
+\[
+ E_\pm=k/2+k^3\pm\tfrac\epsilon2\sqrt{1+9t^4}+\epsilon^2 R_\pm(t,\sqrt\epsilon),
+\]
+with analytic remainders. Indeed after subtracting the common part and dividing by $\epsilon$ the free splitting is $\pm3t^2/2$, the coupling is $-1/2$, and elimination changes entries by $O(\epsilon)$. The second derivative in $k$ is
+\[
+ 6k\pm27t^2(1+3t^4)/(1+9t^4)^{3/2}+O(\epsilon).
+\]
+The middle term dominates even as $t\to0$ since $k^2/\epsilon\gg |k|+\epsilon$ in this regime. If $|t|\to\infty$, substitute $\epsilon=k^2w$ and divide the splitting by $k^2$. Its simple roots are analytic in $(k,w)$ near zero with limits $\pm3/2$, so $E_\pm''\to\pm3$ up to labeling, since $k\partial_k w=-2w$. This proves $M=4$.
+
+\emph{The curve.} For the constant pair the finite discriminant zeros are the double zeros $E_m^\pm$, $m\ge2$, two simple critical values of $P$ and a zero of order four at energy zero. Indeed the two momenta near $\pm1/2$ there agree modulo one to first order only, and the third multiplier is distinct. To separate the four zeros put $\epsilon=\delta^2$, $E=\delta y/2$, $k=\delta y+\delta^2 s$. Dividing the reduced determinant by $\delta^4$ gives the limit
+\[
+ (s^2-9y^4-1)/4 .
+\]
+Its discriminant has four simple roots. As in Theorem~\ref{thm:genusfour} this gives four simple branch values. The two free critical values persist, and the same large-circle count makes all the closed points ordinary double zeros with analytic projections. The continuation argument there gives a commuting operator of order prime to three. With six simple finite branch points and one triple pole, $2g-2=-6+6+2$, so $g=2$.

@@ -1,0 +1,60 @@
+% bsq_4_scattering_embedded.tex Theorem 6.18 thm:rhombiccontact
+In genus two and order three under the symmetry of Corollary~\ref{cor:quotientcontact}, the possible maxima are exactly
+\[
+ M=3,\ 4,\ 5,\ 7 .
+\]
+All four occur with $p_b=0$ and real analytic even $q_1$. In particular the bound $2g+n$ of Theorem~\ref{thm:contactgenus} is attained, with sharp long-time rate $|t|^{-1/7}$.
+
+The involution fixes the pole of the energy. Its quotient cannot have genus zero, since a coordinate on such a quotient with pole at the image of that point would lift to a function with a double pole there and no other poles. Together with $1$ and the energy this contradicts Riemann--Roch, which gives dimension two for poles of order at most three there. Hence the quotient has genus one with just one further fixed point by Riemann--Hurwitz. That point is real because the antiholomorphic involution of Theorem~\ref{thm:leastcontact} commutes with the symmetry and fixes the pole. It is a band point of energy zero. Only here can contact exceed four, and it is odd here. This proves the restriction.
+
+\emph{Examples.} Use periods $\pi$ and $\pi(1/2+ih)$ with $h>0$. The cubic $C$ has one real zero $e$. Indeed the lattice is invariant under conjugation, which interchanges the two nonreal half-period classes and fixes $\pi/2$. On the imaginary axis $\wp$ increases from $-\infty$ to $e$ at $i\pi h$, since its derivative has no earlier zero. Take $\kappa<e$ and $\wp(2i\sigma)=\kappa$ with $0<2\sigma<\pi h$. Put
+\[
+ q_1(x)=3\big(\kappa-\wp(x-i\sigma)-\wp(x+i\sigma)\big),\qquad p_b=0 .
+\]
+These functions are real, even and regular on the real axis. The two-pole formulas used in \cite[Proposition~\ref{II-prop:twopole}]{PartII} apply. Indeed the commuting operator of order four and the generic Floquet solutions there use the elliptic identities for arbitrary periods. One may first decrease $\kappa$ at fixed $\sigma$, with $b^2=9(\wp(2i\sigma)-\kappa)$ in the notation there, and then pass to $b=0$ in the characteristic polynomial of monodromy. The curve and differential are therefore those of Theorem~\ref{thm:twopolecontact}. The six branch points over $y$ are distinct since $C(\kappa)\ne0$, and generic simplicity again identifies the normalization. The same argument with a rectangular lattice and $\kappa<e_3$ gives $M=3$ by the proof of case (b).
+
+\emph{The two conditions.} At $P_-$ set $s=1/y$, $u=s^2$, $W=s^3w=\sum W_j u^j$. Then
+\[
+ W_0=-2,\quad W^2=4-12\kappa u+(12\kappa^2-g_2)u^2-C(\kappa)u^3,\quad
+ \lambda=2s^{-3}(W+2-3\kappa u).
+\]
+With $k$ measured from this point and $A=\kappa-2c$ one has
+\[
+ k_s=-\frac{W+2-2(\kappa+c)u}{uW},\qquad
+ k_s(0)=A/2,\qquad v_0=4W_2/A .
+\]
+Write $J_j$ for the coefficient of $u^j$ in $64AW(\lambda_s-v_0 k_s)$. We give an interval calculation of a transverse zero of $J_1,J_2$ with $J_3\ne0$.
+
+Use coordinates $(Q,\kappa)$ with $Q=-\exp(-2\pi h)$. For this period $c=2\zeta(\pi/2)/\pi$. Put $\sigma_j(m)=\sum_{d\mid m}d^j$ and $S_j=\sum_{m\ge1}\sigma_j(m)Q^m$. Then
+\[
+ c=(1-24S_1)/3,\qquad g_2=4(1+240S_3)/3,\qquad g_3=8(1-504S_5)/27 .
+\]
+Indeed summing the partial fractions of $\wp$ along the real period gives
+\[
+ \wp(x)=\csc^2 x-c-8\sum_{r\ge1}r Q^r\cos(2rx)/(1-Q^r).
+\]
+The constant is fixed by the period integral on a shifted line. Compare the constant, quadratic and quartic terms at zero.
+
+Take the closed square of radius $r=10^{-12}$ about
+\[
+ x_0=(-0.02909587975578381337,-1.71074987844539892043).
+\]
+Here are details to reproduce the bounds with interval arithmetic
+(\texttt{check\_rhombic\_jets.py}). Truncate each sum before $m=60$, also after differentiation. Each tail before the constant factors is bounded by $2\cdot60^7/30^{59}<10^{-70}$ since $|Q|<1/30$. Compute $W_j$ through $j=5$ by comparing coefficients. For $j=1,2,3$ use
+\[
+ J_j=64\left(2A\sum_{i=0}^j(2i+1)W_{i+2}W_{j-i}+4W_2W_{j+1}\right).
+\]
+For $J=(J_1,J_2)$ enclose $DJ$ on the square by differentiating these polynomials and use as $B$ the entrywise midpoint of the interval inverse. With outward rounding at 60 decimal digits one obtains
+\[
+ g_2^3<27g_3^2,\quad C(\kappa)<0,\quad A<0,\quad 0\notin J_3,\quad
+ \max_i\left(\frac{|(BJ(x_0))_i|}{r}+\sum_j|(I-BDJ)_{ij}|\right)<1/2 .
+\]
+Thus $x\mapsto x-BJ(x)$ contracts the square into itself and $DJ$ is invertible there. At the zero the contact is seven.
+
+\emph{Nearby orders.} Write
+$\lambda=v_0 k+\alpha k^3+\beta k^5+\gamma k^7+O(k^9)$.
+The pair $(\alpha,\beta)$ gives local coordinates, since $(J_1,J_2)$ is obtained from it by a triangular matrix of analytic functions with nonzero diagonal. At the origin $\gamma\ne0$. Taking $\alpha=0$, $\beta\ne0$ gives $M=5$. For $M=4$ write
+\[
+ \lambda_{kk}/k=G(x)=6\alpha+20\beta x+42\gamma x^2+O(x^3),\qquad x=k^2 .
+\]
+Solve $G(x)=G'(x)=0$ for $\alpha,\beta$ at each small positive $x$ by the implicit function theorem. Then $G''(x)\ne0$ and $6\alpha=42\gamma x^2+O(x^3)\ne0$. Thus the contact is four at $k=\sqrt{x}$ and three at zero. The quotient bound excludes any larger contact elsewhere.

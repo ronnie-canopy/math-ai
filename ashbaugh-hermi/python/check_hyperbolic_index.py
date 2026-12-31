@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certified radial inequalities for tex/sign-domains.tex, "Every index in hyperbolic three-space", 0 < R <= 12.
+"""Certified radial inequalities for tex/every-index.tex, "Every index in hyperbolic three-space", 0 < R <= 12.
 
 Checks, in ball arithmetic (python-flint), that with c = omega*(delta*sinh(R)^2 - 2)/3 the scaled function R^2 X_c
 is positive on 0 <= r <= R, that R^2 X_1 is positive there too, and that the two exterior conditions hold.

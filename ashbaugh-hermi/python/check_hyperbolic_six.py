@@ -2,7 +2,7 @@
 """Certified radial inequalities in hyperbolic six-space for ball radii 0 < R <= 6.5 (ball arithmetic, python-flint).
 
 Supports the twenty-fourth reading in notes/literature-review-dec29.md, which has the reduction and the hand argument
-for R >= 4d. Theorem 9.6 improves this to R >= 6.5 in dimension six. Use --through-24 to repeat the earlier overlap. With the argument 5 it repeats dimension five for 0 < R <= 20, independently of
+for R >= 4d. Theorem 4.2 of tex/every-index.tex improves this to R >= 6.5 in dimension six. Use --through-24 to repeat the earlier overlap. With the argument 5 it repeats dimension five for 0 < R <= 20, independently of
 check_hyperbolic_five.py. Here N = d-1, RHO = N/2, POT = RHO(RHO-1).
 near():     r/R <= cut. A polynomial barrier for w = r q gives X_c > 0, c = ETA alpha_0, and the bound with K0.
 right():    the rest of the ball for R <= 1/2, by a second barrier.

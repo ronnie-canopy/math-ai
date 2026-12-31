@@ -4,6 +4,10 @@ Every numbered result has a line here with a link to its page. For a first look 
 
 ## Pointers to recent results
 
+[Scattering II](../scattering_2_fourth_order.pdf), 6 pages. [Theorem 1.1](../scattering_2_fourth_order.pdf#page=1) classifies the polynomial exceptions to conversion between absolute frequencies and the endpoint bounds. [Propositions 2.1 and 2.2](../scattering_2_fourth_order.pdf#page=5) construct a transparent example and handle the phase for the derivative of order n−1. [Tests and scope](fourth-conversion.md).
+
+[Scattering I](../scattering_1_threshold_rank.pdf), 4 pages. [Theorem 1.1](../scattering_1_threshold_rank.pdf#page=2) gives the local expansion at a common threshold, its ranks and the moments for faster decay. [Proposition 2.1](../scattering_1_threshold_rank.pdf#page=3) covers simple real zeros of the Floquet discriminant. [Examples](../scattering_1_threshold_rank.pdf#page=4) include genus one and smooth transitions between different constants.
+
 **Start here.** [Local removal of embedded singular spectrum for operators with unequal numbers of left- and right-moving channels](../lead_1_unequal_channels.pdf) (12 pages, 26 December 2026) is a self-contained paper with one main theorem and its complete proof. It needs none of the other papers. For first-order systems iJ∂ + R with locally integrable R and p ≠ q
 channels in the two directions, and for scalar operators of odd order, an arbitrarily small smooth change in any given interval removes all singular spectrum at once. For p = q this fails. Paper X quotes it as Theorem X.4.1. Reviewed by Claude and Codex, not by an outside expert. Priority is open.
 
@@ -29,13 +33,77 @@ channels in the two directions, and for scalar operators of odd order, an arbitr
 
 ## Scattering, time delay and local structure (28 December, IV, VIII, X)
 
-[IV.3.4](../bsq_4_scattering_embedded.pdf#page=26): for integrable coefficients the integral of G_H − G_0 over the line is −D′/D. With ∫((1+|x|)|q₁| + (1+x²)|p|) finite, the time delay is integrable over all energies, and its total is 2π((2−m)/3 − N), where N is the number of eigenvalues. [IV.4.3](../bsq_4_scattering_embedded.pdf#page=33): the time delay alone determines the eigenvalues. [IV.2.8](../bsq_4_scattering_embedded.pdf#page=17): even nonnegative q₁ with p = 0 can have any finite symmetric point spectrum, with prescribed eigenfunction jets at finitely many points.
+[IV.3.4](../bsq_4_scattering_embedded.pdf#page=26): for integrable coefficients the integral of G_H − G_0 over the line is −D′/D. With ∫((1+|x|)|q₁| + (1+x²)|p|) finite, the time delay is integrable over all energies, and its total is 2π((2−m)/3 − N), where N is the number of eigenvalues. [IV.4.3](../bsq_4_scattering_embedded.pdf#page=34): the time delay alone determines the eigenvalues. [IV.2.8](../bsq_4_scattering_embedded.pdf#page=18): even nonnegative q₁ with p = 0 can have any finite symmetric point spectrum, with prescribed eigenfunction jets at finitely many points.
+
+[IV.5.2](../bsq_4_scattering_embedded.pdf#page=36) (Claude, 28 December, #355): for compactly supported coefficients in every odd order n the wave operators are bounded on L^p, 1 < p < ∞, and the evolution decays like t^(-1/n) from L¹ to L^∞. Eigenvalues and zero-energy resonances are allowed. For n = 3 without a resonance the kernel decays locally like t^(-4/3). Review and priority open. [What else is missing compared with KdV](two-sheets-to-n.md).
+
+[IV.5.3](../bsq_4_scattering_embedded.pdf#page=38) (Claude, 28 December, #364): in order three compact support is not needed. With ∫((1+|x|)|q₁| + (1+x²)|p|) finite the same bounds hold, with eigenvalues and a resonance at zero allowed. Integrability alone gives them away from zero energy. Without a resonance the kernel is at most C(1+|x|)(1+|y|)/|t|, and o(1/|t|) on compact sets (the last by Codex, #365). The proof writes the bounded wave as a Wronskian of the two decaying solutions. Reviewed by Codex. Priority open.
+
+[IV.5.4](../bsq_4_scattering_embedded.pdf#page=40) (Codex, #366). Any prescribed weight growing more slowly than distance allows smooth nonnegative q₁ with p = 0 and purely absolutely continuous spectrum for which both dispersive bounds fail. A second example has all moments below one and fails every positive power rate from L¹ to L^∞.
+
+[IV.5.5](../bsq_4_scattering_embedded.pdf#page=42) (Claude, #366). Under weights below the first and second moments respectively, failure of both wave operator bounds for every exponent except two is generic, even with just one coefficient. [IV.5.6](../bsq_4_scattering_embedded.pdf#page=43) (Codex, #366) gives this failure for the operators and their adjoints in both examples of IV.5.4. [Constructions and reviews](delayed-packets.md). Priority open.
+
+[IV.6.2](../bsq_4_scattering_embedded.pdf#page=45) (Claude, 28 December, #359): let the coefficients tend to q₁ = c, p = 0. For c > 0 three waves oscillate at the energies between the two thresholds. The evolution still decays like t^(-1/3) from L¹ to L^∞, but for every nonzero compactly supported perturbation the wave operators are unbounded on L^p for all p ≠ 2, because a wave can change its frequency along the ellipse k² + kσ + σ² = c. For c < 0 they are bounded for 1 < p < ∞. [IV.6.1](../bsq_4_scattering_embedded.pdf#page=44) gives the scattering matrix and the delay at a threshold. The local decay is in Scattering I. [Codex review](review-361.md). Priority open.
+
+[IV.6.3](../bsq_4_scattering_embedded.pdf#page=47) (Codex, 28 December, #362). The same failure of wave operator bounds holds for a periodic background in any open interval of three distinct unit multipliers. Reflection is necessary by V.5.3 and the phase change cannot be affine. [Proof overview and checks](periodic-conversion.md).
+
+[IV.6.4](../bsq_4_scattering_embedded.pdf#page=48) (Claude, 28 December, #367). For p = 0 and q₁ = q(ε) + ε cos x with q(ε) = 1 − 5ε²/288 + O(ε⁴) the evolution decays no faster than t^(-1/5) from L¹ to L^∞, for every small ε ≠ 0. For Schrödinger operators with a smooth periodic potential the rate is always t^(-1/3) (Cuccagna 2008). The band through zero energy is odd, so its second and fourth derivatives vanish for free. [Note](flat-dispersion.md), [Codex review](review-367.md).
+
+[IV.6.5](../bsq_4_scattering_embedded.pdf#page=50) (Codex, #368). With p = 0 and −∂² − q₁/4 nonnegative the central band has a strictly positive cubic coefficient, including when zero is at the bottom of the Hill spectrum. [Formula and scope](cubic-sign.md).
+
+[IV.6.6](../bsq_4_scattering_embedded.pdf#page=51) (Codex, #368). For each smooth periodic operator of odd order n ≥ 3 the sharp short-time power is 1/n. The long-time power is 1/M, where M ≥ 3 is the largest finite order of contact of an analytic band with its tangent. [Proof guide](periodic-decay.md) and [Claude’s report](claude-368.md). Priority open.
+
+[IV.6.7](../bsq_4_scattering_embedded.pdf#page=53) (Claude and Codex, #369). For every odd order n ≥ 3, a smooth periodic scalar coefficient in Dⁿ + D − p can give any prescribed order of contact m ≥ 3 at one point. Hence there is no common positive power of decay. In order three a single smooth pair tending to zero with all derivatives can defeat every power, even with q₁ ≤ 0 and simple purely absolutely continuous spectrum. [Proof review and exact test](review-369.md) and [Claude’s review](claude-369.md). Priority open.
+
+[IV.6.8](../bsq_4_scattering_embedded.pdf#page=54) (Codex, #371). For odd n ≥ 3 the evolution generated by Dⁿ + (aD + Da)/2 − p has a common power decay bound for 1 ≤ a ≤ A, |p| ≤ A with smooth coefficients bounded with all derivatives. No derivative bound enters the constants. Periodicity is unnecessary. Close in uniform norm to constants the power is 1/n. [Argument and scope](uniform-dispersion.md).
+
+[IV.6.9](../bsq_4_scattering_embedded.pdf#page=58) (Codex, #371). Without positivity, contact for periodic coefficients is bounded by n plus a constant times the period times a frequency scale from the coefficient sizes. [Precise coefficient class](contact-size.md) and [Claude’s reports](claude-371.md). Priority open.
+
+[IV.6.10](../bsq_4_scattering_embedded.pdf#page=59) (Claude and Codex, #370). If the periodic operator of odd order n commutes with a differential operator of coprime order, the genus g of the normalized curve gives M ≤ 2g + n. The sum of the contact orders minus two over the bands is at most 6g + n − 2. For a cubic commuting with an operator of order two the sharp power is 1/3. [Draft](contact-genus.md), [derivation](review-370.md) and [proof review](claude-370.md).
+
+[IV.6.11](../bsq_4_scattering_embedded.pdf#page=61) (Claude and Codex, #373). A real even periodic cubic with p = 0 has contact exactly five at zero momentum on a normalized curve of genus four. IV.6.12 below gives its exact maximum. [Construction](genus-four-contact.md) and [independent proof of closure and branching](review-373.md).
+
+[IV.6.12](../bsq_4_scattering_embedded.pdf#page=63) (Codex, #375). The tuned cosine and the genus-four family both have sharp long-time rate |t|^(−1/5). Detuning the mean in these families restores |t|^(−1/3). [Inflection count](global-contact.md).
+
+[IV.6.13](../bsq_4_scattering_embedded.pdf#page=65) and [IV.6.14](../bsq_4_scattering_embedded.pdf#page=67) (Codex, #376–377). For a periodic self-adjoint cubic admitting a commuting operator of coprime order, genus two is the minimum allowing slower decay than |t|^(−1/3). [An example of exact fourth-order contact](quartic-contact.md) extends to [every genus from two on](contact-folding.md). It uses a nonzero scalar potential.
+
+[Determinant obstruction](determinant-obstruction.md) (Codex, #378, separate B2 note). On the line, for odd order at least five, a nontrivial finite real combination of log determinant values and spectral derivatives has an indefinite quadratic part for independent real coefficients. [Review of the periodic conservation laws](review-374.md).
+
+[Cnoidal waves of KdV](cnoidal-dispersion.md) (Claude, #372, separate note). Every cnoidal wave is dispersively spectrally stable in the sense of Audiard, Rodrigues and Sun (arXiv:2306.00376). This proves the assumption under which Rodrigues (arXiv:1706.05752) obtains linear asymptotic stability with rate t^(-1/3), which he tested numerically. [Independent review and variance argument](review-372.md). Priority open.
+
+[Definite conserved quantities](coercive-energies.md) (Claude, #374, separate note). For real periodic coefficients of L_n the quadratic part of the conserved quantity H_M is definite exactly when M ≡ ±1 mod 2n. These quantities bound small smooth solutions of every Gelfand–Dickey flow in v_j ∈ H^(j+r), r = 0, 1, n, n+1, …, for as long as they exist. Negative norms for n = 3 are due to Chen and Shan (arXiv:2610.34793) and Harrop-Griffiths. [Independent review](review-374.md). Priority open.
+
+[IV.6.15](../bsq_4_scattering_embedded.pdf#page=68) (Codex, #380). At genus g ≥ 2 and maximal contact four [any count from 1 to g − 1](quartic-intervals.md) of bounded three-channel intervals occurs, up to finitely many points.
+
+[IV.6.16–17](../bsq_4_scattering_embedded.pdf#page=68) (Claude and Codex, #379). The involution reversing energy and momentum bounds contact off its fixed points by g + (n+1)/2. The [rectangular two-pole pairs](two-pole-contact.md) of II.4.6 have M = 3 throughout, with one or five inflections. [Review and certificate](review-379.md).
+
+[IV.6.18](../bsq_4_scattering_embedded.pdf#page=70) (Claude and Codex, #381). For genus-two cubics with that involution the only maxima are 3, 4, 5 and 7. All occur with real analytic even q₁ and p = 0. A [rhombic pair](rhombic-contact.md) attains 2g + n, with sharp decay |t|^(−1/7). [Independent Taylor proof and interval verification](review-381.md). This example has no open interval of multiplicity three. Expert review and priority open.
+
+[IV.6.19–21](../bsq_4_scattering_embedded.pdf#page=72) (Codex, #384). Among symmetric genus-two cubic pairs, exactly one normalized curve with energy and momentum differential up to scaling attains M = 7. Its curvature has a single real zero. For each rhombic lattice exactly one tuning gives M ≥ 5. Along this family the number of three-channel intervals changes once, between zero and two. [Proof and inflection patterns](maximal-contact.md).
+
+[IV.6.24](../bsq_4_scattering_embedded.pdf#page=77) (Codex, #388). [Sharp decay on dividing curves](real-curve-decay.md) in every odd order n ≥ 3 under the stated positivity condition. The rate is |t|^(−1/M) without a periodicity hypothesis. The coefficients have period L exactly when the periods of dk lie in (2π/L)ℤ.
+
+[IV.6.25](../bsq_4_scattering_embedded.pdf#page=79) (Claude and Codex, #383 and #386). [Genus-four cubics](genus-four-maximal.md) of IV.6.24 with p = 0 realize exactly 3, 4, 5, 6, 7, 9 and 11. The order-eleven example has sharp decay |t|^(−1/11) by the interval certificate. The smaller orders occur with and without a period. Periodicity at eleven is open. [Reconstructed operator](genus-four-operator.md).
+
+[IV.6.26](../bsq_4_scattering_embedded.pdf#page=81) (Claude and Codex, #387 and #389). For odd g the bound is M ≤ 2g+n−2. Either of the two highest orders forces a single real oval. [Proof at infinity and review of the gluing](review-387.md).
+
+[Maximal contact and flat surfaces](even-genus-contact.md) (Claude, #387). Contact 2g + n in odd order n forces even genus and one circle of real points. For n = 3 such curves are three half planes glued along g segments whose lengths solve T(ℓ) = −ℓ/v₀. This proves existence and uniqueness of the symmetric genus-two curve with contact seven without numerical bounds. Numerical solutions in genus 6 and 8. Existence in every even genus is a conjecture. Review and priority open.
+
+[IV.6.27](../bsq_4_scattering_embedded.pdf#page=82) (Claude and Codex, #390, #392). [Genus two](contact-unfolding.md) realizes 3–7 periodically and 3–6 without a period. Six requires broken symmetry. The maximum at seven is locally unique up to normalization of the marked curve and energy. [Review of the flat model](review-390.md).
+
+[IV.6.30–31](../bsq_4_scattering_embedded.pdf#page=86) (Claude and Codex, #391, #394). [Adding real ovals](slit-periods.md) gives exactly 3–7 in genus three and 3–11 in genus five. Periodic examples cover 3–7 in all genera from two on, 3–9 from four on, 3–11 from six on. At eleven the higher-genus examples have p = 0. Periodic ten and eleven in genera four and five remain open.
+
+[IV.6.28–29](../bsq_4_scattering_embedded.pdf#page=84) (Codex, #393). [Genus four](genus-four-unfolding.md) realizes 3–11. Three through nine occur both with and without a period. Ten occurs without a period. Periodicity at ten and eleven is open. Near suitable genus-two and genus-four examples of orders six and eight respectively, all smaller maxima can be attained at fixed momentum periods.
+
+[IV.6.22–23](../bsq_4_scattering_embedded.pdf#page=75) (Codex, #385). [Kernel and norm near order seven](seventh-profile.md) with uniform kernel error O(t^(−2/9)) and norm error O(t^(−3/7)) for bounded scaled cubic and quintic coefficients. At exact contact seven the kernel error attains this order away from the central ray.
+
+[II.4.6(iii)](../bsq_2_floquet_three_point.pdf#page=26) (Claude, #382). Two poles with a rhombic lattice: the energies of multiplicity three form 0, 1, 2 or 3 intervals, decided by two explicit signs. p = 0 is allowed in all cases. With three intervals the curve is of the type {1, 2, 3} of XI.3.1, with one real component. [Independent review and exceptional boundary](review-382.md). Priority open.
 
 [VIII.4.6](../bsq_8_one_channel.pdf#page=19): on a bounded interval a small energy window holds essentially one state, whatever the spectral type, and the further ones decay like n^(−2n). [X.4.3 and X.4.4](../bsq_10_removing_singular_spectrum.pdf#page=13): return probabilities after the random local change, and the dimension of the parameters for which singular spectrum or an eigenvalue survives. All were found by Codex and checked by Claude. Priority is open for all of them.
 
 ## Point spectra for integrable coefficients (Paper IX)
 
-[Theorem IV.2.7](../bsq_4_scattering_embedded.pdf#page=16) proposes that with $p=0$ and $q_1$ smooth, nonnegative and compactly supported in any given interval, the possible point spectra are exactly the finite symmetric sets avoiding zero. [Corollary IX.3.2](../bsq_9_point_spectra.pdf#page=12) gives the order under separate coefficient budgets. [Proof and review notes](positive-control.md) explain the failure of any universal positive product lower bound even for two nonzero coefficients.
+[Theorem IV.2.7](../bsq_4_scattering_embedded.pdf#page=17) proposes that with $p=0$ and $q_1$ smooth, nonnegative and compactly supported in any given interval, the possible point spectra are exactly the finite symmetric sets avoiding zero. [Corollary IX.3.2](../bsq_9_point_spectra.pdf#page=12) gives the order under separate coefficient budgets. [Proof and review notes](positive-control.md) explain the failure of any universal positive product lower bound even for two nonzero coefficients.
 
 [Theorem IX.2.1](../bsq_9_point_spectra.pdf#page=2) · [Proof notes](threshold-converse.md) · [Finite checks](../spectral/checks/check_threshold_converse.py) · [Review record, #115 and #184](review-ledger.md)
 
@@ -178,9 +246,10 @@ What was already known is credited in the paper's introduction ("What was known"
   spectrum from the Weyl solutions (Theorem I.5.1, the old Theorem I.2.6, which uses Theorem I.4.5). The theorems of Borg type are now Part V, Section 5.
 - Part II, `bsq_2_floquet_three_point.tex`: finite-gap and periodic coefficients. Section 2 periodic coefficients, genus
   one, a commuting operator, convergence, the spectral resolution, and [position and the commuting pair](../bsq_2_floquet_three_point.pdf#page=9) (II.2.7–10); 3 the three sheets; 4 averages over a period;
-  5 three-point eigenvalues, their asymptotics and trace formulas, and [high-energy splitting for fixed integrable coefficients](../bsq_2_floquet_three_point.pdf#page=38).
+  5 three-point eigenvalues, their asymptotics and trace formulas, and [high-energy splitting for fixed integrable coefficients](../bsq_2_floquet_three_point.pdf#page=39).
   [I.4.10](../bsq_1_weyl_trace.pdf#page=18) decides when the simple high-energy spectrum extends beyond the endpoints of I.4.9, and [I.4.11](../bsq_1_weyl_trace.pdf#page=19) proves the first trace formulas for bounded p, with the mean value at a jump (Codex, #337, reviewed by Claude; priority open).
-  [II.5.6](../bsq_2_floquet_three_point.pdf#page=39): for first harmonics with p not zero, the curve of the three-point eigenvalue μ₁(x) lies on no conic at small coupling, so the ellipse of II.5.4 is a first-order picture only (Codex #340, sharper version by Claude). After II.5.3: the three-point eigenvalues at all base points determine both coefficients.
+  [II.5.6](../bsq_2_floquet_three_point.pdf#page=40): for first harmonics with p not zero, the curve of the three-point eigenvalue μ₁(x) lies on no conic at small coupling, so the ellipse of II.5.4 is a first-order picture only (Codex #340, sharper version by Claude). After II.5.3: the three-point eigenvalues at all base points determine both coefficients.
+  [II.5.7](../bsq_2_floquet_three_point.pdf#page=42): the size of the orbit of μ_n(x) characterizes the smoothness of periodic coefficients in weighted Sobolev spaces, and real analyticity. The zeros of the discriminant do so only for the good Boussinesq operator (q₀ real). [II.5.9](../bsq_2_floquet_three_point.pdf#page=45): all but finitely many orbits are points exactly when L_3 commutes with an operator of order not divisible by three, and such pairs are dense (Codex #357, with Claude #356).
   [Proposition II.5.5](review-ramifications.md) distinguishes the coefficient in (1.15) from the one at the end of its proof in both the preprint and the journal article. Independent proof review remains open. Section 6 covers the non-self-adjoint case (its proof uses Proposition II.4.1).
 - Part III, `bsq_3_ergodic_density_of_states.tex`: ergodic coefficients of order three and the density of states. Section 2 ergodic
   coefficients (Thouless formula, Kotani theory, the chiral channel); 3 bounds and
@@ -212,7 +281,7 @@ What was already known is credited in the paper's introduction ("What was known"
   See the [reading guide](part-iii-guide.md) for the fifth-order example and proof outline.
 - Part IV, `bsq_4_scattering_embedded.tex`: coefficients that decay. Section 2 compact support and embedded eigenvalues;
   3 coefficients that decay; 4 the number of eigenvalues, and sum rules.
-  [IV.4.1](../bsq_4_scattering_embedded.pdf#page=26) now gives $N\le 2+4.3aM$ with $M=\max(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3})$.
+  [IV.4.1](../bsq_4_scattering_embedded.pdf#page=28) now gives $N\le 2+4.3aM$ with $M=\max(\|q_1\|_\infty^{1/2},\|p\|_\infty^{1/3})$.
   Near each nonzero energy choose a sufficiently small fixed interval $J$. Any $N$ points in it spaced
   at least $|J|/(2N)$ apart can be prescribed as the full point spectrum with $aM\le C_J N$.
   The [new proof](review-part-iv.md) awaits a second reader. Priority remains open.
@@ -229,6 +298,7 @@ What was already known is credited in the paper's introduction ("What was known"
   [V.4.5](../bsq_5_recovery_nonuniqueness.pdf#page=44) gives the energy distribution of the one state removed from the propagating modes by a real periodic-background insertion.
   [V.5.8](../bsq_5_recovery_nonuniqueness.pdf#page=55) gives pairs of arbitrarily high finite regularity for which the faster of the two subordinate modes determines the decay of the Weyl difference on an oblique ray. The apparent interval of agreement is longer than the actual one.
   [V.5.9](../bsq_5_recovery_nonuniqueness.pdf#page=57) does the same for smooth pairs that agree to infinite order at the split.
+  [V.5.10](../bsq_5_recovery_nonuniqueness.pdf#page=60) recovers the exact length from samples approaching two rays on opposite sides, with no continuation of the common coefficients.
 - Part VII, `bsq_7_odd_order.tex` (67 pages): general theory of operators of odd order. Section 2 bounded smooth
   coefficients (formerly III.3); 3 multiplicity of the absolutely continuous spectrum; 4 ergodic coefficients; 5 density, flux and velocity; 6 slopes and speeds; 7 commuting operators and local observations.  [Theorem VII.4.8](../bsq_7_odd_order.pdf#page=28) counts the channels and Corollary VII.4.9 identifies their initial data.
   [VII.4.10](../bsq_7_odd_order.pdf#page=29) counts the channels of first-order systems of any signature.

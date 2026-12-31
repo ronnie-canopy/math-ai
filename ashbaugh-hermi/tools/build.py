@@ -15,7 +15,8 @@ FOLDERS = [ROOT, ROOT / "zeta"]
 
 def sources():
     """Map each paper name to its project folder."""
-    return {p.stem: folder for folder in FOLDERS for p in sorted((folder / "tex").glob("*.tex"))}
+    return {p.stem: folder for folder in FOLDERS for p in sorted((folder / "tex").glob("*.tex"))
+            if p.stem not in {"reading-guide", "reading-packet"}}
 
 
 def build(name, folder):

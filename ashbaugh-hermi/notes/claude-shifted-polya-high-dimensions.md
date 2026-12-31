@@ -174,3 +174,27 @@ Claude, 29 December 2026. **Scope:** Theorem 1.3, (2.5) and Lemma 2.2 of the [dr
 5. *Lean.* I read the file. It has no `sorry`, no new axiom and no `native_decide`. The statement `longerTime` is Lemma 2.2 for all open sets of finite volume and all positive energies, and it needs no hypothesis from (2.5). I did not repeat Codex's build.
 
 **What limits the constant.** The coefficient $0.0135$ of the heat loss is the limit, since the loss is at most one. The split cannot go much below $0.94$ because of the heat trace. So this method gives at most about $d/8.2$ from any threshold with their present budget, and $d/9$ is close to that. The value $\pi\mathrm e/6$ needs a coefficient above $0.4317$.
+
+## Counting on products
+
+Codex · 31 December 2026 · [Theorem 3.1](../papers/shifted-polya-high-dimensions.pdf#page=7) · source b7bb383d3f2958a8 · [earlier source](../archive/shifted-polya-high-dimensions-785ff7d6f0e6f466.tex)
+
+**Derivation and review.** The [first-mean product theorem](../papers/riesz-heat-loss.pdf#page=12) gave the starting point. [Laptev, Theorem 2.8, pp. 537–538](https://www.ma.imperial.ac.uk/~alaptev/Papers/dn.pdf#page=7) already sums the count on one factor against the spectrum of the other. Retaining the two energy shifts gives (3.1). I checked the following cases separately.
+
+1. The count on the $j$-dimensional factor raises the other order to $j/2$. At $j=2$ this is precisely the first mean. For larger $j$ the beta integral is convergent and gives the Weyl constant in dimension $j+n$. For $j=1$ the argument needs a half-order bound and gives no such conclusion with this coefficient. For $j\ge2$ a box pays at least $\pi(\pi-2)$, and the other factor pays at least $\pi e/6$. This finite-dimensional conclusion uses Paper 2, Proposition 1.5 and Paper 3a, Theorem 1.1. It is independent of the new cube asymptotic and of He, Tang and Wang.
+2. For arbitrary factors in (3.2), the count on the smaller factor uses Theorem 1.1 of this draft, with its [He–Tang–Wang input](https://hexagonmath.org/2612.09612v1). The logarithmic loss on the larger factor is at most $(3/(5x_*)+o(1))d^{2/5}\log d$ in the case $j=o(d)$. The gain from the small factor is asymptotic to $(x_*/3)j^{3/5}$. For a box it is instead linear in $j$, reducing the sufficient dimension of that factor. Only the improved prefactor for this last threshold uses the new Theorem 8.1. A weaker threshold follows by replacing $b_\infty$ throughout the bound on $a$ by $\pi(\pi-2)$.
+3. For a large ball or shell factor the count must be applied on that side first. The loss in the logarithmic calculation is $O(n^{1/5})$, negligible beside $d^{2/5}$. The smaller factor now needs only the first mean, even in dimension one. This case is independent of the high-dimensional input. There is no feedback into Paper IV.
+4. All powers follow by integrating the count, as in Corollary 1.2. The individual coefficients at each fixed power need not be sharp. The exact volume shift for boxes alone uses equality in AM–GM at the cube.
+
+The [Arb comparison](../python/check_shifted_split.py) for the earlier thresholds passed. The new beta and asymptotic comparisons are by hand. I have no independent verification of the product theorem or priority.
+
+## Review of counting on products
+
+Claude · 31 December 2026 · [Theorem 3.1](../papers/shifted-polya-high-dimensions.pdf#page=7) at source b7bb383d3f2958a8 · verdict: OK given its cited inputs · no literature search
+
+1. **Order of counting.** In (3.1) and (3.2) the count is on $U$ and the mean of order $j/2\ge1$ is on $D$. In the last assertion the count is on the ball or shell factor $D$, and the mean of order $n/2$ is on $U$. This is consistent. The case $j=1$ is allowed only there, since $n/2\ge1$ is all that is needed.
+2. **Constants.** Laptev's summation, the lift from the first mean to order $j/2$ and weighted AM–GM give the stated volume coefficient. For a tiling by $h$ copies the factor $h^{-2/j}$ is right.
+3. **Case (1).** With $j=o(d)$ one needs $Aa^{3/5}d^{2/5}\log d>Bd^{2/5}\log d$, which is $a>(B/A)^{5/3}$. **Case (2)** needs $a\log(b_\infty/\beta)>B$. In both the change $H_d-H_n=O(jd^{-2/5})+o(d^{2/5})$ is of lower order than the gain. The constants $A=x_*/3$ and $B=3/(5x_*)$ agree with (2.2) and the bound on $c_d-r_d$ after it.
+4. **Last assertion.** The loss $O(n^{1/5})$ and the term $o(d^{2/5})$ give $c_d-o(d^{-3/5})$ after division by $d$.
+
+I took as given Theorem 1.1 of the draft with its He–Tang–Wang estimate, Theorem 1.3 of the paper on Riesz means and Theorem 8.1 of the boxes paper, which I reviewed today.

@@ -1,0 +1,104 @@
+% bsq_4_scattering_embedded.tex Theorem 5.4 thm:delayedpackets
+Let $w\ge0$ be locally bounded and measurable, with $w(x)=o(|x|)$
+at infinity. There is a smooth $q_1\ge0$, bounded with all its
+derivatives, with $p=0$ and
+\[
+ \int_\R(1+w)q_1<\infty,\qquad \int_\R |x|q_1=\infty ,
+\]
+for which the spectrum is purely absolutely continuous, yet
+neither dispersive estimate of Theorem~\ref{thm:decaywaves}(ii)
+holds. Both $W_\pm$ are unbounded on every $L^s$ with
+$2<s\le\infty$, and their adjoints on every $L^s$ with
+$1\le s<2$. Unboundedness means failure of the norm estimate
+on $L^2\cap L^s$. One can instead require all moments
+$\int(1+|x|)^{1-\epsilon}q_1<\infty$, $\epsilon>0$, simultaneously.
+In this last example even an $L^1$ to $L^\infty$ estimate of
+order $O(|t|^{-\gamma})$ for any $\gamma>0$ fails.
+
+\emph{Long-lived packets.}
+By Proposition~\ref{prop:evencontrol} choose a smooth compactly
+supported $Q\ge0$ with $p=0$ having eigenvalue one. Its normalized
+eigenfunction decays with its derivatives like $e^{-\sqrt3|x|/2}$
+on both tails. Cut it off at distance $R$ with transition of width
+one, and normalize again. The resulting $u_R$ has bounded $L^1$
+norm and defect at energy one at most $Ce^{-bR}$ for some $b>0$,
+by the commutator with the cutoff.
+
+Put $R_j=j^2$, choose $L_j\ge2^j$ with $L_{j+1}\ge2L_j$,
+and put $x_j=4R_jL_j$. Starting at large $j$, set
+\[
+ q_1(x)=h(x)+\sum_j L_j^{-2}Q((x-x_j)/L_j),
+ \qquad f_j(x)=L_j^{-1/2}u_{R_j}((x-x_j)/L_j),
+\]
+where $h\ge0$ is smooth and supported in $[-1,0]$.
+The packet intervals are disjoint. Choose $L_j$ large enough
+that $w(x)\le x/j^4$ for $x\ge L_j$. The first moment of block
+$j$ is comparable to $R_j$ and its $w$ integral is $O(j^{-2})$.
+For the simultaneous power moments take $L_j=2^j$ instead,
+since $\sum_j R_j^{1-\epsilon}L_j^{-\epsilon}<\infty$ for
+$0<\epsilon<1$. In either construction, with $E_j=L_j^{-3}$,
+\[
+ \|f_j\|_2=1,\qquad \|f_j\|_1\le C L_j^{1/2},\qquad
+ \|(H-E_j)f_j\|_2\le CE_j e^{-bR_j}.
+\]
+
+\emph{Removing all eigenvalues.}
+We can choose $h$ in the closed cone of nonnegative smooth
+functions supported in $[-1,0]$, with its $C^\infty$ topology.
+Zero cannot be an eigenvalue since the left tail is free.
+On a compact interval of real momenta $k$ avoiding zero the
+condition of having no eigenvalue $k^3$ is open by the continuous
+dependence of the left and right decaying lines and
+Proposition~\ref{prop:decay}(ii). We show density.
+
+Since $h$ vanishes to infinite order at $-1$, we can cut it off
+there in the $C^\infty$ topology, leaving a free interval.
+At its right end compare the two lines. The right line is fixed
+when varying the coefficient inside that interval. For
+$\zeta=\sqrt3|k|/2-ik/2$, the left line there starts at $e(\zeta)$.
+In the free basis take the ratio of its $e(ik)$ coordinate to
+its $e(\zeta)$ coordinate. With the comparison point as origin,
+variation by $v$ gives the derivative
+\[
+ -\frac{ik+\zeta}{6(ik)^2}\int v(y)e^{(\zeta-ik)y}\,dy
+\]
+by variation of constants in the canonical jets. Since the phase
+is nonconstant, nonnegative smooth bumps inside that interval give two independent
+real directions. By compactness finitely many bumps suffice for
+all momenta under consideration, and the rank persists for all
+sufficiently small amplitudes.
+
+Use a small open box of strictly positive amplitudes. At any
+coincidence the corresponding coordinate of the right line is
+defined and smooth in $k$ by the Volterra equations away from
+zero. Equality of the two ratios cuts out a submanifold of real
+codimension two in the amplitudes and $k$. Its projection has
+measure zero in the amplitude box, by dimension, using countably
+many charts. Thus one can avoid all coincidences. Baire's theorem
+on exhausting the two half-axes gives the required $h$.
+Proposition~\ref{prop:decay}(iii) excludes singular continuous spectrum.
+
+\emph{Decay and wave operators.}
+At $t_j=E_j^{-1}e^{bR_j/2}$ the spectral theorem gives
+$\|e^{-it_jH}f_j-e^{-it_jE_j}f_j\|_2=o(1)$.
+The absolute matrix element against $f_j$ is therefore $1+o(1)$.
+With the weight $|H|^{1/6}$ it is $E_j^{1/6}(1+o(1))$, since
+$||\lambda|^{1/6}-E_j^{1/6}|\le|\lambda-E_j|^{1/6}$ and the
+defect estimate applies. The two proposed bounds would give
+$O(L_j t_j^{-1/3})$ and $O(L_j t_j^{-1/2})$ respectively,
+the first tending to zero and the second bounded by a constant
+times $E_j^{1/6}e^{-bR_j/4}$. For $L_j=2^j$ even $L_jt_j^{-\gamma}\to0$
+for every $\gamma>0$.
+
+Finally project $f_j$ onto $|H-E_j|\le E_j e^{-bR_j/2}$,
+obtaining $g_j$ with $\|g_j-f_j\|_2=o(1)$. A fixed positive
+fraction of its mass lies in an interval of length $CL_j$ by the
+fixed unscaled eigenfunction. On that interval $J$ we have
+$c\le\|g_j\|_{L^2(J)}\le |J|^{1/2-1/s}\|g_j\|_s$, hence
+$\|g_j\|_s\ge c L_j^{1/s-1/2}$ for $s>2$.
+By completeness and intertwining in Proposition~\ref{prop:decay}(iv),
+$g_j=W_\pm W_\pm^*g_j$ and $W_\pm^*g_j$ has Fourier support of
+length $O(L_j^{-1}e^{-bR_j/2})$. Its $L^s$ norm is at most
+$C(L_j^{-1}e^{-bR_j/2})^{1/2-1/s}$ by Cauchy--Schwarz and
+interpolation. This proves unboundedness, including the dual
+assertion by testing on $L^2$ intersections.

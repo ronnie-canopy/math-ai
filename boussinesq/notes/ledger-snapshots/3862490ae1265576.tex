@@ -1,0 +1,44 @@
+% bsq_4_scattering_embedded.tex Proposition 6.9 prop:contactsize
+For odd $n\ge3$ let
+\[
+ H_b=D^n+\sum_{r=0}^R\sum_{s=0}^S D^r v_{rs}D^s,\qquad R+S\le n-1 ,
+ \qquad B=\max_{r,s}\|v_{rs}\|_\infty^{1/(n-r-s)}
+\]
+be formally self-adjoint with smooth coefficients of period $l$. The maximum contact order in Theorem~\ref{thm:periodicdecay} satisfies
+\[
+ M\le n+C_n lB .
+\]
+In particular for the cubic pair one can take $B=\max\{(\|q_1\|_\infty/2)^{1/2},\|p_b\|_\infty^{1/3}\}$.
+
+Taking the formal adjoint if necessary, assume $S\ge R$. A change of variable $x\mapsto Kx$ and division by $K^n$ replace $l,B$ by $Kl,B/K$ without changing contact. At energy $E$ use the coordinates
+\[
+ y_0=u,\qquad y_j=D y_{j-1}+\sum_{s=0}^S v_{n-j,s}D^s u
+ \quad(1\le j\le n),\qquad y_n=Eu ,
+\]
+with absent coefficients zero. Since $y_s=D^su$ for $s\le S$, the first $n$ coordinates satisfy a system $DY=\mathsf B(E)Y$ with ones on the superdiagonal and all entries above it zero. The other entries are affine in $E$ and the coefficients.
+
+\emph{Location.} A contact of order at least three has $|E|\le C_n B^n$. Indeed at higher energies scale by $K=|E|^{1/n}$. The scaled matrix is a uniformly small perturbation of the free one on a fixed small disc about $1$ or $-1$ in scaled energy $z$. As in the high energy step of Theorem~\ref{thm:uniformdispersion}, diagonalize the free system and use opposite fixed small shifts. The perturbed bounded inverses exist by a Neumann series. Thus neither boundary circle of the multiplier annulus contains a multiplier, since one there would give a bounded shifted solution. By deformation there is one multiplier in the annulus. It is on the unit circle for real energy by formal self-adjointness and the nondegenerate boundary form. The central projection is uniformly close to the free one on the disc by the localized forcing formula. These arguments only use smallness of the matrix perturbation.
+
+On its range $y_0$ never vanishes for a nonzero vector, by closeness to the free line. Thus $Dy_0/y_0$ on that line is analytic in $z$ and uniformly close to the corresponding root $z^{1/n}$, real at the center. The period mean of this quotient is a quasimomentum by integration of the scalar equation. By Cauchy's estimates its first two derivatives are close to those of the root at the center, both nonzero. Thus $E^{\prime\prime}=-k^{\prime\prime}/(k^\prime)^3\ne0$ in scaled variables, proving the location claim.
+
+\emph{Bound on the slope.} Suppose $B>0$ and scale to $B=1$. For $|E|\le C_n$ we have uniformly in the coefficients and period
+\[
+ |Y(x)|^2\le C'_n\int_x^{x+1}|u(t)|^2\,dt .
+\]
+Otherwise, after translation with unit initial vectors, take a locally uniform limit on the unit interval and weak star limits of the bounded matrix entries. The limiting first component vanishes, forcing all the others to vanish successively by the superdiagonal ones. Integrating the estimate over one period controls the cell norms of $D^ju$, $j\le S$, by that of $u$. Differentiate the fiber eigenvalue on an analytic normalized branch. Its slope $\sigma$ is the expectation of the derivative of the fiber operator. This is bounded by $C_n$ since the lower terms only require derivatives through $S$ on either side after integration by parts, and the leading term requires order $(n-1)/2$. If $S<(n-1)/2$, the coordinates are unmodified through $(n-1)/2$ as well, since $R\le S$.
+
+\emph{Counting contact.}
+Let $\mathcal T$ denote the period transfer in the present coordinates, and consider a contact of order $m\ge3$ at momentum $k$. The entire function
+\[
+ f(w)=\det\bigl(\mathcal T(E+\sigma w)-e^{il(k+w)}I\bigr)
+\]
+vanishes at $w=0$ to order at least $m$ by substitution of the tangent into the characteristic equation. On $|w|\le2T$, $T\ge1$, we have $|E+\sigma w|\le C_n T$. Scaling once more by $T^{1/n}$ gives a bounded system on an interval of length $lT^{1/n}$. Thus the eigenvalues of $\mathcal T$ are bounded in modulus by $\exp(C_n lT^{1/n})$.
+Choose $T=C'_n(1+1/l)$ so large that $C_n T^{1/n}\le T/2$ and $lT\ge2$. At $w=-iT$ the scalar in the determinant has modulus $e^{lT}$, so
+\[
+ (e^{lT}/2)^n\le |f(-iT)|\le 2^{-m}\max_{|w|\le2T}|f(w)|
+ \le 2^{-m}(2e^{2lT})^n .
+\]
+The middle inequality is Schwarz's lemma. Hence $m\le 2n+nlT/\log 2$, proving $M\le C_n(1+lB)$ in the original units.
+
+\emph{Small periods.} Scale instead to period one, so the new size is $lB$. For $lB\to0$ the transfer converges locally uniformly in energy to the free transfer. Its characteristic determinant at $E=k=0$ for the free operator has a simple zero in energy, since
+$\prod_{\xi^n=E}(e^{i\xi}-1)$ has nonzero linear term. Thus near $k=0$ there is just one analytic energy branch near zero, converging on a fixed complex disc to $k^n$ by the argument principle. Its $n$th derivative stays nonzero on a smaller disc. All contacts of order at least three must lie there for $lB$ sufficiently small, by the location bound and convergence of the multipliers to one as $E\to0$ and $lB\to0$. Hence $M\le n$ in this case. This includes $B=0$ and gives the stated bound after increasing the constant elsewhere.

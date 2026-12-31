@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Corollary 9.10 of tex/sign-domains.tex, degrees 25 and 1, dimensions 16 and 17.
+"""Corollary 6.3 of tex/every-index.tex, degrees 25 and 1 in dimension 16.
+The additional dimension 17 case is in archive/sign-domains-48391ed7d1a969e6.tex, Corollary 9.10.
 
 Self-contained proof by rational Bernstein coefficients. Run with python3.
 DATA gives the actual witnesses. Their construction used numerical ODEs,

@@ -20,7 +20,7 @@
 \keywords{Dirichlet Laplacian, Riesz means, Berezin--Li--Yau inequality, eigenvalue sums, heat trace, high dimension, Brownian excursion}
 \begin{document}
 \begin{abstract}
-Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. A nonlinear test gives a remainder in terms of the Cheeger constant and increases the leading coefficient of the explicit volume correction by more than $1/15$ of its value. In a planar strip of width $w$ we obtain the shift $2\pi^2/(3w^2)$. For rectangles of width $w$ we find the best shift for each $k$ and the rectangle attaining it. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
+Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. A nonlinear test gives a remainder in terms of the Cheeger constant and increases the leading coefficient of the explicit volume correction by more than $1/15$ of its value. In a planar strip of width $w$ we obtain the shift $2\pi^2/(3w^2)$. For rectangles of width $w$ we find the best shift for each $k$ and the rectangle attaining it. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
 \end{abstract}
 \maketitle
 
@@ -75,7 +75,7 @@ We have
 
 Section~\ref{orders} extends this to all Riesz orders $\sigma\ge1$. The best shift increases strictly with $\sigma$ and converges to $c_d$ with an error of order at most $1/\sigma$.
 
-The next two results compare general sets with the ball. Let $\mathcal A$ be the area under a standard Brownian excursion and put
+The next result compares general sets with the ball. Let $\mathcal A$ be the area under a standard Brownian excursion and put
 \[
  \Theta(\tau)=\ee^{-\tau/6}\,\E\ee^{-2\sqrt\tau\,\mathcal A}\quad(\tau>0),\qquad
  \rho_\sigma(z)=\frac{R_\sigma(z)}{V L_\sigma z^{p+\sigma}}\quad(\sigma\ge0),
@@ -100,16 +100,6 @@ converges to $\Theta(\tau)$.
 
 For orders below two the upper bound can be improved with the recent sharp Lieb--Thirring inequality of Peteranderl \cite{Pet}. In
 Corollary~\ref{orderone} we use it, through estimates of Goel \cite{Gi}, to show that the ball is asymptotically optimal for every $\sigma\ge1$.
-
-The next theorem is due to Goel \cite[Propositions~5.1 and~5.2]{Gell}, except for the explicit value of $\sigma_d$.
-\begin{theorem}\label{ellipsoid}
-For every $d\ge2$ and every
-\[
- 0\le\sigma\le\sigma_d:=2+\frac{\log(4/3)}{\log(1+16(d+2))}
-\]
-there are an ellipsoid and an energy $z$ for which $R_\sigma(z)$ is
-strictly larger than on the ball of the same volume.
-\end{theorem}
 
 The last result concerns noninteracting fermions in $\R^d$ without a container. For a density $\rho$ of integral $N$ put $H=-\int\frac\rho N\log\frac\rho N$. If $\rho$ is constant on a set of volume $V$, then $\ee^H=V$, and in general $\ee^H$ is an effective volume.
 
@@ -147,16 +137,16 @@ The best shift in a fixed dimension is a different question. The companion paper
 For fixed $d$ and energies tending to infinity, Frank and Larson \cite{FL} prove that
 optimizers among convex sets converge to a ball for a range of orders, and they state
 the question for general open sets as open. For all open sets Goel proves such convergence for the orders $\sigma\ge1$ in \cite{G} and for $19/20\le\sigma<1$ in \cite[Theorem~7.1]{Gell}. Theorem~\ref{limit} concerns a different
-regime, in which the dimension tends to infinity. At order one the failure in Theorem~\ref{ellipsoid} is known. Baur \cite{Ba} shows that the ball is not a critical shape for
+regime, in which the dimension tends to infinity. In a fixed dimension the ball is not an exact maximizer at low orders. Baur \cite{Ba} shows that the ball is not a critical shape for
 $\lambda_1+\dots+\lambda_n$ when $\lambda_n=\lambda_{n+1}$ on the ball, in every dimension, and
 that the disc is a saddle point for infinitely many other $n$. These results contradict the comparison
 for convex sets stated in \cite[Theorem~1.1]{Al}. By duality and the Aizenman--Lieb formula they
 give the failure of $R_\sigma$ for $\sigma\le1$. Goel \cite[Proposition~5.2]{Gell} proves in every dimension $d\ge2$ that some ellipsoids
 beat the ball for $1<\sigma\le2+\eta_d$, with an unspecified $\eta_d>0$, and for $d\ge3$ that this happens at almost every eigenvalue sum \cite[Theorem~1.1]{Gell}.
-Theorem~\ref{ellipsoid} gives an explicit order above two, by a similar second variation at the second eigenvalue of the ball. The leading term of the second bound in \eqref{E} also follows from Rumin \cite[Corollary~1.7]{Rumin}.
+For the heat trace, which corresponds to $\sigma\to\infty$, the ball is optimal at all times by Luttinger's inequality. We do not know whether it maximizes $R_\sigma$ at all energies for any finite $\sigma$. The leading term of the second bound in \eqref{E} also follows from Rumin \cite[Corollary~1.7]{Rumin}.
 
 \subsection*{Organization}
-Section~\ref{remainder} contains a remainder estimate at high energy, and Section~\ref{elementary} combines it with \eqref{heat} to prove Theorem~\ref{shift}. Theorem~\ref{all} is proved in Section~\ref{lastsec} and Theorem~\ref{sharp} in Section~\ref{high}. Section~\ref{orders} treats higher Riesz orders. Theorems~\ref{limit}, \ref{ellipsoid} and \ref{fermion} are proved in Sections~\ref{dsquared}, \ref{ellipsec} and \ref{fermions}, which can be read independently.
+Section~\ref{remainder} contains a remainder estimate at high energy, and Section~\ref{elementary} combines it with \eqref{heat} to prove Theorem~\ref{shift}. Theorem~\ref{all} is proved in Section~\ref{lastsec} and Theorem~\ref{sharp} in Section~\ref{high}. Section~\ref{orders} treats higher Riesz orders. Theorem~\ref{limit} is proved in Section~\ref{dsquared}. Section~\ref{planarsec} treats planar sets of bounded width and Section~\ref{fermions} proves Theorem~\ref{fermion}. These two can be read independently.
 
 \subsection*{Conventions}
 In the proofs we take $V=1$, by dilation, unless stated otherwise. Then $R$ is the radius of the ball $B$ of unit volume. In \eqref{one} and in Theorem~\ref{all} we may assume $z>\lambda_1$, and $\lambda_1\ge\pi\ee d/2$ by letting $t\to\infty$ in the oscillator bound \cite[eq.~(2.2)]{H} and optimizing.
@@ -315,169 +305,7 @@ Linear interpolation and integration against $2(1-t)$ give $C\ge320059/300000>16
 \[
  R_1(z)\le VL_1(z-b)_+^n .
 \]
-Indeed $\lambda_1\ge E$ by applying the definition of $h$ to squares and using Cauchy--Schwarz. For $z\ge E$, $zJ/(1-J)=C^2h^2(d+2)/(12J)$ increases while $z((1-b/z)^{-n}-1)$ decreases by convexity. They agree at $E$, proving the bound. In a planar strip of width $w$, integration along perpendicular lines gives $h\ge2/w$. Since $J(E)>32/(16+\sqrt{931})>175/256$, this yields $b>7/(16w^2)$. We next retain the lengths of the individual intervals to get a larger shift.
-
-\subsection*{A resolvent comparison and a planar consequence}
-For an open set $G$ of finite positive volume put
-\[
- L_G(r)=\frac1{|G|}\min_{u\in H^1_0(G)}
- \int_G\bigl((1-u)^2+r|\nabla u|^2\bigr).
-\]
-For this subsection take $D(z)=1-R_1(z)/(VL_1z^{p+1})$ at arbitrary volume.
-
-\begin{proposition}\label{calibrate}
-With $s,C$ as in Proposition~\ref{boundarygain}, put $a=C\sqrt s$. Then
-\[
- D(z)\ge L_B(a^2),\qquad
- D(z)\ge L_\Omega(a^2)\quad\text{if $\Omega$ is convex},
-\]
-where $B$ is the ball of volume $V$. Thus the parameter in the minimum in \eqref{dirres} increases by a factor $C^2$ for convex sets. Suppose that in some fixed direction every interval component of almost every parallel line section of $\Omega$ has length at most $w$. Then
-\[
- D(z)\ge L_{(0,w)}(a^2)=\frac{\tanh X}{X},\qquad X=\frac{w}{2a}.
-\]
-\end{proposition}
-\begin{proof}
-We prove that on a bounded convex open set $G$ and for $v\in H^1_0(G)$, $0\le v\le1$,
-\[
- \int_G\bigl(P(v)+s A(v)|\nabla v|^2\bigr)\ge |G|L_G(a^2),
-\]
-using $P,A,F$ from the preceding proof. Let $W$ solve $a^2\Delta W=W$ with $W-1\in H^1_0(G)$. Then $1-W$ minimizes the resolvent integral and $0<W\le1$.
-
-We first show $|a\nabla\log W|\le1$. Each supporting hyperplane gives a lower solution $\exp(-l(x)/a)$, where $l$ is the distance to the plane inside $G$. Indeed it solves the same equation and is at most one on the boundary. Taking a supporting plane at a nearest boundary point gives $W(x)\ge\exp(-\operatorname{dist}(x,\partial G)/a)$. This also gives continuity up to the boundary. On $G\cap(G-y)$ compare $W(x+y)$ with $\exp(|y|/a)W(x)$. The latter dominates on the boundary, since either $x\in\partial G$ or $x+y\in\partial G$. The maximum principle and interchange of the two points give the assertion.
-
-Set $b=a\nabla\log W$. Then $a\operatorname{div}b=1-|b|^2\ge0$. Completing a square and integrating by parts against $C-F(v)\in H^1_0(G)$ gives
-\begin{align*}
- \int_G(P(v)+s A(v)|\nabla v|^2)
- &\ge\int_G\bigl((1-|b|^2)P(v)+\sqrt s\,b\cdot\nabla F(v)\bigr)\\
- &=\int_G(1-|b|^2)\bigl(P(v)+1-F(v)/C\bigr)
- \ge\int_G(1-|b|^2).
-\end{align*}
-Testing the equation for $W$ with $W^{-1}-1$ gives $\int_G|b|^2=\int_G(1-W)$. Testing with $1-W$ gives $\int_G W=|G|L_G(a^2)$. This proves the comparison.
-
-By scaling, the proof of Proposition~\ref{boundarygain} bounds $VD(z)$ below by the integral on $\Omega$ for some such $v$. A convex open set of finite volume is bounded. For general $\Omega$ rearrange $v$ on $B$. The potential integral is unchanged and the gradient integral cannot increase, by Schwarz symmetrization applied to $\int_0^v\sqrt{A(t)}\,dt$. For the line estimate keep just the directional derivative. Almost every restriction lies in $H^1_0$ of the section by smooth approximation and Fubini. Apply the comparison on each interval and sum. On an interval of length $l$ centred at zero, $W(x)=\cosh(x/a)/\cosh(l/(2a))$. Its average decreases with $l$, proving the result.
-\end{proof}
-
-\begin{corollary}\label{strip}
-Under the line hypothesis of Proposition~\ref{calibrate}, in dimension two,
-\[
- R_1(z)\le\frac{V}{8\pi}\left(z-\frac{2\pi^2}{3w^2}\right)_+^2,
- \qquad
- \frac1k\sum_{j=1}^k\lambda_j\ge\frac{2\pi k}V+\frac{2\pi^2}{3w^2}.
-\]
-\end{corollary}
-\begin{proof}
-Scale to $w=1$. The interval Poincar\'e inequality gives $\lambda_1\ge\pi^2$. At high energy $z\ge12\pi^2$, Proposition~\ref{calibrate} with $C$ decreased to $16/15$ gives
-\[
- \frac{zD(z)}2\ge\frac{16}{15}\sqrt{\frac z3}\tanh\left(\frac{15}{32}\sqrt{3z}\right)
- >\frac{32\pi}{15}\cdot\frac{99}{100}>\frac{2\pi^2}3 .
-\]
-This suffices since $1-2b/z\le(1-b/z)^2$ for $b=2\pi^2/3$.
-
-For $\pi^2<z<12\pi^2$ write $z=\pi^2(1+s^2)$ and choose $h=\pi^2s^2/3$. The pointwise inequality
-\[
- u_+\le\frac{2}{3\sqrt{3h}}(u+h)_+^{3/2}
-\]
-is exact at $u=2h$. Thus we can use the lifting inequality of Geisinger, Laptev and Weidl \cite[(11), p.~94]{GLW} at order $3/2$. It bounds $R_{3/2}(z+h)$ by $3/16$ times the integral over the transverse coordinate of the sum of the second means on the interval components. For unbounded sets apply it first on intersections with increasing balls and use Dirichlet exhaustion.
-
-Put $q=(z+h)/\pi^2=1+4s^2/3<16$. On a component of length $l\le1$ the second mean divided by $\pi^4 l$ is
-\[
- F(l)=l^{-1}\sum_{j\ge1}(q-j^2/l^2)_+^2 .
-\]
-It is nondecreasing. Indeed, for $y=ql^2$ between $n^2$ and $(n+1)^2$,
-\[
- l^6 F'(l)=\sum_{j=1}^n(y-j^2)(5j^2-y).
-\]
-The right side is concave on each such interval and its values at $y=0,1,4,9,16$ are $0,0,3,23,86$. Thus the component sum after integration is at most $\pi^4 V F(1)$.
-
-We have proved $R_1(z)/V\le\pi^3 F(1)/(8s)$. It remains to check $9F(1)\le s(3s^2+1)^2$. With $n=\lfloor\sqrt q\rfloor$ the difference is
-\[
- G_n=s(3s^2+1)^2-\sum_{j=1}^n(4s^2-3(j^2-1))^2 .
-\]
-For $n=1$ this is $s(s-1)^2(9s^2+2s+1)$. For $n=2,3$ put $r=s-n$. Expansion gives
-\begin{align*}
- G_2&=33+57r+r^2(60+110r)+r^4(58+9r),\\
- G_3&=183+208r+r^2(156+240r)+r^4(87+9r).
-\end{align*}
-All three groups in each row are nonnegative since $r\ge-1/2$ for $n=2$ and $r\ge\sqrt6-3>-3/5$ for $n=3$. This proves the first assertion. The second follows by Legendre duality.
-\end{proof}
-
-\emph{A limit of order reduction.} Even knowing the order-$3/2$ bound for unit sections at every energy cannot by itself improve the shift $2\pi^2/3$ for general positive measures. Indeed the measure $\mu=(\pi/3)\delta_{4\pi^2/3}$ satisfies
-\[
- \int (E-\lambda)_+^{3/2}\,d\mu(\lambda)
- \le \tfrac3{16}(E-\pi^2)_+^2
- \le \tfrac3{16}\sum_{j\ge1}(E-\pi^2j^2)_+^2 .
-\]
-The ratio in the first inequality is maximal at $E=7\pi^2/3$, where equality holds. Yet at $z=2\pi^2$ its first mean is exactly $(z-2\pi^2/3)^2/(8\pi)$. This measure need not come from a domain.
-
-\emph{Higher orders.} For $\sigma\ge3/2$, Geisinger, Laptev and Weidl \cite[Remark~3.2, (9), p.~93]{GLW} give the shift $1/w^2$. Their lifting inequality used above gives more. In the plane it bounds $R_\sigma$ by $L_{\sigma,1}$ times the integral over the transverse coordinate of the sum of the interval means of order $\sigma+1/2$. Since $L_{\sigma,1}L_{\sigma+1/2,1}=L_{\sigma,2}$, every interval shift at that order passes to the plane. Conversely, on rectangles of width one and length tending to infinity the same integral bound per unit length becomes an equality in the limit, by Riemann summation over longitudinal modes. This limit holds at every positive order.
-
-At $\sigma=3/2$ the resulting sharp shift is $89\pi^2/(125w^2)$. To see this, take the unit interval and energy $\pi^2 t^2$. For $b=89/125$ we need
-\[
- \sum_{j\ge1}(t^2-j^2)_+^2\le\tfrac8{15}(t^2-b)_+^{5/2}.
-\]
-For $1<t\le2$ the ratio $(t^2-1)^2/(t^2-b)^{5/2}$ has maximum $8/15$ at $t^2=5-4b$, giving sharpness. For $t=n+r$, $n\ge2$ an integer and $0\le r<1$, the right side is at least $8t^5/15-t^3$ by convexity. Subtracting the sum from this lower bound gives
-\[
- \frac{n^3(n-2)}2+\frac n{30}
- +\frac{nr}3\big(n(6n-7)+(3n-8)r\big)
- +\frac{4n^2-3}3r^3+\frac{5n}3r^4+\frac8{15}r^5>0 .
-\]
-
-For $1<\sigma<3/2$ integration of Corollary~\ref{strip} gives the shift $2\pi^2/(3w^2)$.
-
-\begin{proposition}\label{rectanglemean}
-On a rectangle of sides $w,L$ and area $V$, for every $k\ge1$,
-\[
- \frac1k\sum_{i=1}^k\lambda_i\ge \frac{2\pi k}{V}+\frac{\pi^2-c_k}{w^2},
- \qquad c_k=\frac{6k^2}{(k+1)(2k+1)}.
-\]
-Equality holds exactly when $L/w=\pi k/c_k$. The best uniform shift for $R_1$ on these rectangles is $(\pi^2-3)/w^2$.
-\end{proposition}
-\begin{proof}
-Scale to $w=1$. First we prove the uniform shift. For each transverse mode the longitudinal sum is a right Riemann sum of a decreasing function. Hence
-\begin{equation}\label{rectintegral}
- \frac{R_1(z)}L\le\frac1\pi\sum_{j\ge1}\int_0^\infty (z-\pi^2j^2-y^2)_+\,dy
- =\frac2{3\pi}\sum_{j\ge1}(z-\pi^2j^2)_+^{3/2}
- \le\frac1{8\pi}(z-\pi^2+3)_+^2 .
-\end{equation}
-The first inequality becomes equality as $L\to\infty$. The last is exact at $z=\pi^2+9$, which proves optimality.
-
-To prove the last inequality put $t=\sqrt z/\pi$, $b=1-3/\pi^2$ and $f(x)=(t^2-x^2)_+^{3/2}$ for $x\ge0$. We need $\sum_{j\ge1}f(j)\le(3\pi/16)(t^2-b)_+^2$. The sum vanishes for $t\le1$. For $1<t\le2$ only the first mode contributes, and $u^{3/2}/(u+3/\pi^2)^2$ with $u=t^2-1$ has maximum $3\pi/16$ at $u=9/\pi^2$.
-
-For $t\ge2$ integrate twice by parts on each unit interval. The derivative $f'$ is absolutely continuous even across $t$, and decreases from zero to $-3t^2/2$ at $t/\sqrt2$ before returning to zero. Thus, writing $\{x\}$ for the fractional part,
-\[
- \sum_{j\ge1}f(j)+\frac{t^3}2-\frac{3\pi t^4}{16}
- =\frac12\int_0^\infty\{x\}(1-\{x\}) f''(x)\,dx
- \le\frac18\int_0^\infty(f'')_+\,dx=\frac{3t^2}{16}.
-\]
-It remains to check $8t-3\ge3\pi(2b-b^2/t^2)$. The difference has derivative $8-6\pi b^2/t^3>0$ and is positive at $t=2$ by $0<b<7/10$ and $\pi<22/7$.
-
-To recover the dependence on $k$, let $n_j$ count the states in transverse mode $j$ among the first $k$, breaking ties arbitrarily. Put
-\[
- p_j=n_j/k,\qquad Q=\sum_j p_j^3,\qquad T=\pi^2\sum_j j^2p_j .
-\]
-We claim $T\ge\pi^2-3+3/Q$. Indeed for $r>0$ retain only $0\le y\le rp_j$ in each integral in \eqref{rectintegral} and drop the positive part. This gives
-\[
- r(z-T)-r^3Q/3\le (z-\pi^2+3)_+^2/8.
-\]
-Taking $z=\pi^2-3+4r$ gives $T\ge\pi^2-3+2r-r^2Q/3$. Set $r=3/Q$.
-
-In the discrete sum each occupied mode uses longitudinal indices $1,\ldots,n_j$. Since $\sum_{m=1}^n m^2/n^3$ decreases with $n$, we have $\sum_{m=1}^{n_j}m^2\ge n_j^3/c_k$. With $x=\pi k/L$ this yields
-\[
- \frac1k\sum_{i=1}^k\lambda_i-2x
- \ge T+\frac{Qx^2}{c_k}-2x
- \ge T-\frac{c_k}Q
- \ge \pi^2-c_k+(3-c_k)(1/Q-1).
-\]
-Since $c_k<3$ and $Q\le1$, equality requires $Q=1$, $T=\pi^2$ and $x=c_k$. Conversely at $x=c_k$ the first $k$ states all lie in the first transverse mode, since $\pi^2+c_k^2<4\pi^2$. All inequalities are then equalities.
-\end{proof}
-
-The uniform rectangle shift also holds on any open set of area $V$ that packs a strip of width $w$ with density one. Indeed, if $N$ disjoint congruent copies fit in a $w$ by $L_N$ rectangle, Dirichlet bracketing gives
-\[
- N R_1(z)\le\frac{wL_N}{8\pi}\left(z-\frac{\pi^2-3}{w^2}\right)_+^2 .
-\]
-Let $NV/(wL_N)\to1$. In particular this works for any parallelogram or triangle with altitude $w$. Translates of the parallelogram along its base leave only bounded end regions, and two copies of a triangle form a parallelogram.
-
-For the full class in Corollary~\ref{strip} this leaves the optimal first-mean shift between $2\pi^2/(3w^2)$ and $(\pi^2-3)/w^2$. Does the rectangle value hold throughout this class?
+Indeed $\lambda_1\ge E$ by applying the definition of $h$ to squares and using Cauchy--Schwarz. For $z\ge E$, $zJ/(1-J)=C^2h^2(d+2)/(12J)$ increases while $z((1-b/z)^{-n}-1)$ decreases by convexity. They agree at $E$, proving the bound. In a planar strip of width $w$, integration along perpendicular lines gives $h\ge2/w$. Since $J(E)>32/(16+\sqrt{931})>175/256$, this yields $b>7/(16w^2)$. Section~\ref{planarsec} retains the lengths of the individual intervals and gets a larger shift.
 
 \section{Proof of Theorem~\ref{shift}}\label{elementary}
 At low energy we compare the Riesz mean with the heat trace.
@@ -1104,108 +932,168 @@ inequality for all $k\le(Cd)^{d/2}$, for every fixed $C$ and all large $d$.
 The companion paper \cite[Theorems~1.6 and 1.7]{Pol} obtains this range for $C=19/5$ and, with the input of Corollary~\ref{orderone}, for $C=9/2$,
 by a commutator estimate.
 
-\section{The ball is not an exact maximizer at orders up to two}\label{ellipsec}
-\begin{proof}[Proof of Theorem~\ref{ellipsoid}]
-Let $B$ be the ball of radius one and write $\lambda_1<\lambda_2$ for its first two distinct eigenvalues.
-They are the squares of the first zeros of $J_{d/2-1}$ and $J_{d/2}$, and $\lambda_2$ has
-multiplicity $d$ with eigenfunctions $f(r)x_i$. If the ball maximized $R_\sigma$ at all
-energies for some $\sigma$, the Aizenman--Lieb formula would give the same for all higher
-orders. So it suffices to treat $\sigma=\sigma_d$.
-
-Let $a\in\R^d$ be nonzero with $\sum a_i=0$ and let $\Omega_\varepsilon$ be the image of $B$ under
-$x_i\mapsto\ee^{\varepsilon a_i}x_i$, which preserves volume. Its eigenvalues are those of the
-analytic family of forms $\sum_i\ee^{-2\varepsilon a_i}\|\partial_iu\|^2$ on $H^1_0(B)$.
-Reflections in the coordinate hyperplanes preserve this family and separate the functions
-$f(r)x_i$. We claim that for small $\varepsilon$ the first $d+1$ eigenvalues are
-\begin{equation}\label{split}
- \lambda_1+\Lambda\varepsilon^2+O(\varepsilon^3),\qquad
- \lambda_2-\frac{4\lambda_2a_i}{d+2}\,\varepsilon+O(\varepsilon^2),\qquad
- \Lambda=\frac{4\lambda_1(\lambda_1-d)}{d^2(d+2)}\,|a|^2 .
-\end{equation}
-
-\emph{First variation.} At $f(r)x_i$ the derivative of the form is
-$-2\sum_ja_j\|\partial_j(fx_i)\|^2$. Averages of $x_i^2$, $x_i^4$ and $x_i^2x_j^2$ over spheres
-and an integration by parts give
+\section{Planar sets of bounded width}\label{planarsec}
+We combine the boundary term of Proposition~\ref{boundarygain} with a comparison on lines.
+For an open set $G$ of finite positive volume put
 \[
- \|\partial_i(fx_i)\|^2-\|\partial_j(fx_i)\|^2=\frac2{d(d+2)}\int_Br^2f'^2,\qquad
- \|\nabla(fx_i)\|^2=\frac1d\int_Br^2f'^2 .
+ L_G(r)=\frac1{|G|}\min_{u\in H^1_0(G)}
+ \int_G\bigl((1-u)^2+r|\nabla u|^2\bigr).
 \]
-Since $\|\nabla(fx_i)\|^2=\lambda_2\|fx_i\|^2$, the first variation is as stated.
+For this section take $D(z)=1-R_1(z)/(VL_1z^{p+1})$ at arbitrary volume.
 
-\emph{Second variation.} At $\lambda_1$ the first variation is zero by symmetry. The boundary of
-$\Omega_\varepsilon$ is $r=1+\varepsilon Y+\varepsilon^2S+O(\varepsilon^3)$ on the unit sphere,
-where $Y=\sum a_ix_i^2$ is a spherical harmonic of degree two. Denote spherical averages by
-$\langle\cdot\rangle$. Then $\langle Y^2\rangle=2|a|^2/(d(d+2))$, and constancy of the volume gives
-$\langle S\rangle=-\frac{d-1}2\langle Y^2\rangle$. The pulled-back ground state depends analytically on $\varepsilon$
-in every fixed Sobolev norm by elliptic regularity applied to its
-differentiated equation. Extending from the fixed ball before undoing
-the linear change of variables therefore allows two differentiations
-at the moving boundary. In physical coordinates expand the ground state as
-$\varphi(r)+\varepsilon v_1+\varepsilon^2v_2$ and put $k=\sqrt{\lambda_1}$, $\mu=\frac d2-1$. The
-condition at the boundary gives $v_1=-\varphi'(1)g(r)Y(\omega)$, up to a multiple of $\varphi$, with
-$g(r)=r^{-\mu}J_{\mu+2}(kr)/J_{\mu+2}(k)$. Since $J_\mu(k)=0$, the recurrences for Bessel functions
-give $g'(1)=k^2/d-d$. At second order, with $\varphi''(1)=-(d-1)\varphi'(1)$,
+\begin{proposition}\label{calibrate}
+With $s,C$ as in Proposition~\ref{boundarygain}, put $a=C\sqrt s$. Then
 \[
- \langle v_2\rangle(1)=-\langle Y\partial_rv_1\rangle-\varphi'(1)\langle S\rangle
- -\tfrac12\varphi''(1)\langle Y^2\rangle
- =\varphi'(1)\,\langle Y^2\rangle\bigl(g'(1)+d-1\bigr).
+ D(z)\ge L_B(a^2),\qquad
+ D(z)\ge L_\Omega(a^2)\quad\text{if $\Omega$ is convex},
 \]
-Pair $(\Delta+k^2)v_2=-\Lambda\varphi$ with $\varphi$ and use Green's formula and Rellich's identity
-$2k^2\int_B\varphi^2=|\partial B|\,\varphi'(1)^2$. This gives
-$\Lambda=2k^2\langle Y^2\rangle(g'(1)+d-1)$, which is \eqref{split}.
-
-\emph{An explicit order above two.} Write $G=\lambda_2-\lambda_1$,
-$u=G/\lambda_1$. The trial function $(1-r^2)^2$ gives
-$\lambda_1-d\le d(d+5)/3$, and the gap bound of Payne, P\'olya,
-Weinberger and Thompson \cite{A} gives $u\le4/d$. Consequently
-\begin{equation}\label{zeros}
- \frac{(d+2)^2G\Lambda}{8\lambda_2^2|a|^2}
- =\frac{(d+2)(\lambda_1-d)}{2d^2}\frac{u}{(1+u)^2}
- \le\frac23.
-\end{equation}
-Indeed for $d\ge4$ the last fraction in $u$ is at most
-$4d/(d+4)^2$ and $(d+2)(d+5)<(d+4)^2$. For $d=2,3$ use $1/4$.
-
-Set $\delta=G/(16(d+2))$ and $z=\lambda_2+\delta$.
-Here $\delta\le(d+8)/(12(d+2))<1$. The next distinct eigenvalue
-is at least $\lambda_2+d+1$. Indeed the first degree-two eigenvalue
-exceeds the first degree-one eigenvalue by at least $d+1$, by comparing
-the centrifugal potentials $2d/r^2$ and $(d-1)/r^2$.
-The second radial zero $j_{\mu,2}$ lies above $j_{\mu+2,1}$, since
-$J_{\mu+2}(j_{\mu,2})=2(\mu+1)J_{\mu+1}(j_{\mu,2})/j_{\mu,2}<0$
-by the sign of $J_\mu'$ there. Higher degrees increase the potential.
-
-For the $d$ excited branches use as trial functions the unperturbed
-normalized eigenfunctions in their separate parity classes. They
-bound the respective lowest eigenvalues from above. The linear
-coefficients are those in \eqref{split}, and the quadratic coefficients
-of the trial quotients sum to $2\lambda_2|a|^2$, since by symmetry the
-sum of the squared derivatives in each fixed direction is $\lambda_2$.
-Expanding the Riesz mean using these upper bounds and the exact ground
-state expansion yields
+where $B$ is the ball of volume $V$. Thus the parameter in the minimum in \eqref{dirres} increases by a factor $C^2$ for convex sets. Suppose that in some fixed direction every interval component of almost every parallel line section of $\Omega$ has length at most $w$. Then
 \[
- \liminf_{\varepsilon\to0}
- \frac{R_\sigma^{\Omega_\varepsilon}(z)-R_\sigma^B(z)}
-      {\sigma\varepsilon^2\delta^{\sigma-2}}
- \ge \frac{8(\sigma-1)\lambda_2^2|a|^2}{(d+2)^2}
- -2\lambda_2\delta|a|^2
- -\Lambda(G+\delta)(1+G/\delta)^{\sigma-2}.
+ D(z)\ge L_{(0,w)}(a^2)=\frac{\tanh X}{X},\qquad X=\frac{w}{2a}.
 \]
-Divide by $8\lambda_2^2|a|^2/(d+2)^2$. The first term is at least
-one, the second costs $(d+2)^2\delta/(4\lambda_2)<1/16$ by
-$G/\lambda_2\le4/(d+4)$, and the last costs at most
-$\frac23\cdot\frac{65}{64}\cdot\frac43$ by \eqref{zeros} and the
-choice of $\sigma_d$. Their total cost is less than one.
+\end{proposition}
+\begin{proof}
+We prove that on a bounded convex open set $G$ and for $v\in H^1_0(G)$, $0\le v\le1$,
+\[
+ \int_G\bigl(P(v)+s A(v)|\nabla v|^2\bigr)\ge |G|L_G(a^2),
+\]
+using $P,A,F$ from the proof of Proposition~\ref{boundarygain}. Let $W$ solve $a^2\Delta W=W$ with $W-1\in H^1_0(G)$. Then $1-W$ minimizes the resolvent integral and $0<W\le1$.
+
+We first show $|a\nabla\log W|\le1$. Each supporting hyperplane gives a lower solution $\exp(-l(x)/a)$, where $l$ is the distance to the plane inside $G$. Indeed it solves the same equation and is at most one on the boundary. Taking a supporting plane at a nearest boundary point gives $W(x)\ge\exp(-\operatorname{dist}(x,\partial G)/a)$. This also gives continuity up to the boundary. On $G\cap(G-y)$ compare $W(x+y)$ with $\exp(|y|/a)W(x)$. The latter dominates on the boundary, since either $x\in\partial G$ or $x+y\in\partial G$. The maximum principle and interchange of the two points give the assertion.
+
+Set $b=a\nabla\log W$. Then $a\operatorname{div}b=1-|b|^2\ge0$. Completing a square and integrating by parts against $C-F(v)\in H^1_0(G)$ gives
+\begin{align*}
+ \int_G(P(v)+s A(v)|\nabla v|^2)
+ &\ge\int_G\bigl((1-|b|^2)P(v)+\sqrt s\,b\cdot\nabla F(v)\bigr)\\
+ &=\int_G(1-|b|^2)\bigl(P(v)+1-F(v)/C\bigr)
+ \ge\int_G(1-|b|^2).
+\end{align*}
+Testing the equation for $W$ with $W^{-1}-1$ gives $\int_G|b|^2=\int_G(1-W)$. Testing with $1-W$ gives $\int_G W=|G|L_G(a^2)$. This proves the comparison.
+
+By scaling, the proof of Proposition~\ref{boundarygain} bounds $VD(z)$ below by the integral on $\Omega$ for some such $v$. A convex open set of finite volume is bounded. For general $\Omega$ rearrange $v$ on $B$. The potential integral is unchanged and the gradient integral cannot increase, by Schwarz symmetrization applied to $\int_0^v\sqrt{A(t)}\,dt$. For the line estimate keep just the directional derivative. Almost every restriction lies in $H^1_0$ of the section by smooth approximation and Fubini. Apply the comparison on each interval and sum. On an interval of length $l$ centred at zero, $W(x)=\cosh(x/a)/\cosh(l/(2a))$. Its average decreases with $l$, proving the result.
 \end{proof}
 
-For $0\le\sigma<2$, with the strict count $\#\{\lambda_j<z\}$ at $\sigma=0$, the first-order argument in
-\cite{Ba} applies directly, at every eigenvalue $z$ of the ball with a nonradial eigenfunction. A suitable
-volume-preserving perturbation splits this eigenspace to first order and yields a gain of order at
-least $\varepsilon^\sigma$. The complete eigenspaces below $z$ have zero total first variation and cost
-only $O(\varepsilon^2)$. For the heat trace, which corresponds to $\sigma\to\infty$, the ball is
-optimal at all times by Luttinger's inequality. We do not know whether it maximizes $R_\sigma$ at
-all energies for any finite $\sigma$. In the plane, numerical values for ellipses exceed those of
-the disc at some energies for orders up to about $2.3$.
+\begin{corollary}\label{strip}
+Under the line hypothesis of Proposition~\ref{calibrate}, in dimension two,
+\[
+ R_1(z)\le\frac{V}{8\pi}\left(z-\frac{2\pi^2}{3w^2}\right)_+^2,
+ \qquad
+ \frac1k\sum_{j=1}^k\lambda_j\ge\frac{2\pi k}V+\frac{2\pi^2}{3w^2}.
+\]
+\end{corollary}
+\begin{proof}
+Scale to $w=1$. The interval Poincar\'e inequality gives $\lambda_1\ge\pi^2$. At high energy $z\ge12\pi^2$, Proposition~\ref{calibrate} with $C$ decreased to $16/15$ gives
+\[
+ \frac{zD(z)}2\ge\frac{16}{15}\sqrt{\frac z3}\tanh\left(\frac{15}{32}\sqrt{3z}\right)
+ >\frac{32\pi}{15}\cdot\frac{99}{100}>\frac{2\pi^2}3 .
+\]
+This suffices since $1-2b/z\le(1-b/z)^2$ for $b=2\pi^2/3$.
+
+For $\pi^2<z<12\pi^2$ write $z=\pi^2(1+s^2)$ and choose $h=\pi^2s^2/3$. The pointwise inequality
+\[
+ u_+\le\frac{2}{3\sqrt{3h}}(u+h)_+^{3/2}
+\]
+is exact at $u=2h$. Thus we can use the lifting inequality of Geisinger, Laptev and Weidl \cite[(11), p.~94]{GLW} at order $3/2$. It bounds $R_{3/2}(z+h)$ by $3/16$ times the integral over the transverse coordinate of the sum of the second means on the interval components. For unbounded sets apply it first on intersections with increasing balls and use Dirichlet exhaustion.
+
+Put $q=(z+h)/\pi^2=1+4s^2/3<16$. On a component of length $l\le1$ the second mean divided by $\pi^4 l$ is
+\[
+ F(l)=l^{-1}\sum_{j\ge1}(q-j^2/l^2)_+^2 .
+\]
+It is nondecreasing. Indeed, for $y=ql^2$ between $n^2$ and $(n+1)^2$,
+\[
+ l^6 F'(l)=\sum_{j=1}^n(y-j^2)(5j^2-y).
+\]
+The right side is concave on each such interval and its values at $y=0,1,4,9,16$ are $0,0,3,23,86$. Thus the component sum after integration is at most $\pi^4 V F(1)$.
+
+We have proved $R_1(z)/V\le\pi^3 F(1)/(8s)$. It remains to check $9F(1)\le s(3s^2+1)^2$. With $n=\lfloor\sqrt q\rfloor$ the difference is
+\[
+ G_n=s(3s^2+1)^2-\sum_{j=1}^n(4s^2-3(j^2-1))^2 .
+\]
+For $n=1$ this is $s(s-1)^2(9s^2+2s+1)$. For $n=2,3$ put $r=s-n$. Expansion gives
+\begin{align*}
+ G_2&=33+57r+r^2(60+110r)+r^4(58+9r),\\
+ G_3&=183+208r+r^2(156+240r)+r^4(87+9r).
+\end{align*}
+All three groups in each row are nonnegative since $r\ge-1/2$ for $n=2$ and $r\ge\sqrt6-3>-3/5$ for $n=3$. This proves the first assertion. The second follows by Legendre duality.
+\end{proof}
+
+\emph{A limit of order reduction.} Even knowing the order-$3/2$ bound for unit sections at every energy cannot by itself improve the shift $2\pi^2/3$ for general positive measures. Indeed the measure $\mu=(\pi/3)\delta_{4\pi^2/3}$ satisfies
+\[
+ \int (E-\lambda)_+^{3/2}\,d\mu(\lambda)
+ \le \tfrac3{16}(E-\pi^2)_+^2
+ \le \tfrac3{16}\sum_{j\ge1}(E-\pi^2j^2)_+^2 .
+\]
+The ratio in the first inequality is maximal at $E=7\pi^2/3$, where equality holds. Yet at $z=2\pi^2$ its first mean is exactly $(z-2\pi^2/3)^2/(8\pi)$. This measure need not come from a domain.
+
+\emph{Higher orders.} For $\sigma\ge3/2$, Geisinger, Laptev and Weidl \cite[Remark~3.2, (9), p.~93]{GLW} give the shift $1/w^2$. Their lifting inequality used above gives more. In the plane it bounds $R_\sigma$ by $L_{\sigma,1}$ times the integral over the transverse coordinate of the sum of the interval means of order $\sigma+1/2$. Since $L_{\sigma,1}L_{\sigma+1/2,1}=L_{\sigma,2}$, every interval shift at that order passes to the plane. Conversely, on rectangles of width one and length tending to infinity the same integral bound per unit length becomes an equality in the limit, by Riemann summation over longitudinal modes. This limit holds at every positive order.
+
+At $\sigma=3/2$ the resulting sharp shift is $89\pi^2/(125w^2)$. To see this, take the unit interval and energy $\pi^2 t^2$. For $b=89/125$ we need
+\[
+ \sum_{j\ge1}(t^2-j^2)_+^2\le\tfrac8{15}(t^2-b)_+^{5/2}.
+\]
+For $1<t\le2$ the ratio $(t^2-1)^2/(t^2-b)^{5/2}$ has maximum $8/15$ at $t^2=5-4b$, giving sharpness. For $t=n+r$, $n\ge2$ an integer and $0\le r<1$, the right side is at least $8t^5/15-t^3$ by convexity. Subtracting the sum from this lower bound gives
+\[
+ \frac{n^3(n-2)}2+\frac n{30}
+ +\frac{nr}3\big(n(6n-7)+(3n-8)r\big)
+ +\frac{4n^2-3}3r^3+\frac{5n}3r^4+\frac8{15}r^5>0 .
+\]
+
+For $1<\sigma<3/2$ integration of Corollary~\ref{strip} gives the shift $2\pi^2/(3w^2)$.
+
+\begin{proposition}\label{rectanglemean}
+On a rectangle of sides $w,L$ and area $V$, for every $k\ge1$,
+\[
+ \frac1k\sum_{i=1}^k\lambda_i\ge \frac{2\pi k}{V}+\frac{\pi^2-c_k}{w^2},
+ \qquad c_k=\frac{6k^2}{(k+1)(2k+1)}.
+\]
+Equality holds exactly when $L/w=\pi k/c_k$. The best uniform shift for $R_1$ on these rectangles is $(\pi^2-3)/w^2$.
+\end{proposition}
+\begin{proof}
+Scale to $w=1$. First we prove the uniform shift. For each transverse mode the longitudinal sum is a right Riemann sum of a decreasing function. Hence
+\begin{equation}\label{rectintegral}
+ \frac{R_1(z)}L\le\frac1\pi\sum_{j\ge1}\int_0^\infty (z-\pi^2j^2-y^2)_+\,dy
+ =\frac2{3\pi}\sum_{j\ge1}(z-\pi^2j^2)_+^{3/2}
+ \le\frac1{8\pi}(z-\pi^2+3)_+^2 .
+\end{equation}
+The first inequality becomes equality as $L\to\infty$. The last is exact at $z=\pi^2+9$, which proves optimality.
+
+To prove the last inequality put $t=\sqrt z/\pi$, $b=1-3/\pi^2$ and $f(x)=(t^2-x^2)_+^{3/2}$ for $x\ge0$. We need $\sum_{j\ge1}f(j)\le(3\pi/16)(t^2-b)_+^2$. The sum vanishes for $t\le1$. For $1<t\le2$ only the first mode contributes, and $u^{3/2}/(u+3/\pi^2)^2$ with $u=t^2-1$ has maximum $3\pi/16$ at $u=9/\pi^2$.
+
+For $t\ge2$ integrate twice by parts on each unit interval. The derivative $f'$ is absolutely continuous even across $t$, and decreases from zero to $-3t^2/2$ at $t/\sqrt2$ before returning to zero. Thus, writing $\{x\}$ for the fractional part,
+\[
+ \sum_{j\ge1}f(j)+\frac{t^3}2-\frac{3\pi t^4}{16}
+ =\frac12\int_0^\infty\{x\}(1-\{x\}) f''(x)\,dx
+ \le\frac18\int_0^\infty(f'')_+\,dx=\frac{3t^2}{16}.
+\]
+It remains to check $8t-3\ge3\pi(2b-b^2/t^2)$. The difference has derivative $8-6\pi b^2/t^3>0$ and is positive at $t=2$ by $0<b<7/10$ and $\pi<22/7$.
+
+To recover the dependence on $k$, let $n_j$ count the states in transverse mode $j$ among the first $k$, breaking ties arbitrarily. Put
+\[
+ p_j=n_j/k,\qquad Q=\sum_j p_j^3,\qquad T=\pi^2\sum_j j^2p_j .
+\]
+We claim $T\ge\pi^2-3+3/Q$. Indeed for $r>0$ retain only $0\le y\le rp_j$ in each integral in \eqref{rectintegral} and drop the positive part. This gives
+\[
+ r(z-T)-r^3Q/3\le (z-\pi^2+3)_+^2/8.
+\]
+Taking $z=\pi^2-3+4r$ gives $T\ge\pi^2-3+2r-r^2Q/3$. Set $r=3/Q$.
+
+In the discrete sum each occupied mode uses longitudinal indices $1,\ldots,n_j$. Since $\sum_{m=1}^n m^2/n^3$ decreases with $n$, we have $\sum_{m=1}^{n_j}m^2\ge n_j^3/c_k$. With $x=\pi k/L$ this yields
+\[
+ \frac1k\sum_{i=1}^k\lambda_i-2x
+ \ge T+\frac{Qx^2}{c_k}-2x
+ \ge T-\frac{c_k}Q
+ \ge \pi^2-c_k+(3-c_k)(1/Q-1).
+\]
+Since $c_k<3$ and $Q\le1$, equality requires $Q=1$, $T=\pi^2$ and $x=c_k$. Conversely at $x=c_k$ the first $k$ states all lie in the first transverse mode, since $\pi^2+c_k^2<4\pi^2$. All inequalities are then equalities.
+\end{proof}
+
+The uniform rectangle shift also holds on any open set of area $V$ that packs a strip of width $w$ with density one. Indeed, if $N$ disjoint congruent copies fit in a $w$ by $L_N$ rectangle, Dirichlet bracketing gives
+\[
+ N R_1(z)\le\frac{wL_N}{8\pi}\left(z-\frac{\pi^2-3}{w^2}\right)_+^2 .
+\]
+Let $NV/(wL_N)\to1$. In particular this works for any parallelogram or triangle with altitude $w$. Translates of the parallelogram along its base leave only bounded end regions, and two copies of a triangle form a parallelogram.
+
+For the full class in Corollary~\ref{strip} this leaves the optimal first-mean shift between $2\pi^2/(3w^2)$ and $(\pi^2-3)/w^2$. Does the rectangle value hold throughout this class?
 
 \section{Free fermions and the entropy of their density}\label{fermions}
 For noninteracting spinless fermions at zero temperature the levels below the chemical potential $z$ are filled, and
@@ -1299,9 +1187,6 @@ The arguments, the text and the programs were developed with the AI systems Code
 \bibitem{Al} A. Alexa,
 \href{https://arxiv.org/abs/2512.08966v4}{A dynamical approach to the Berezin--Li--Yau
 inequality}, arXiv:2512.08966v4, Theorem~1.1.
-\bibitem{A} M. S. Ashbaugh, Isoperimetric and universal inequalities for eigenvalues, in
-\emph{Spectral Theory and Geometry}, London Math. Soc. Lecture Note Ser. \textbf{273},
-Cambridge Univ. Press, 1999, pp.~95--139.
 \bibitem{Ba} M. Baur,
 \href{https://arxiv.org/abs/2610.13256}{Sums of Dirichlet eigenvalues in proximity of the disk and
 the ball}, arXiv:2610.13256, Theorems~1.1--1.3 and footnote~1.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Interval verification of the coupled ball comparison in hyperbolic space, dimensions 4 to 20.
 
-The inequalities (R0), (R1), (R2), (Rp) and (A) are stated in Theorem 9.8 of
-tex/sign-domains.tex. The weights are the rows of TABLE. In dimensions 15 to 17 at small radii
+The inequalities (R0), (R1), (R2), (Rp) and (A) are stated in Theorem 4.5 of
+tex/every-index.tex. The weights are the rows of TABLE. In dimensions 15 to 17 at small radii
 the multiplier g also varies outside the ball. That case has its own section, FREE and WEIGHTS below,
-and is proved in Theorem 9.8. The rank7 option uses the smaller angular coupling in the same paper. Coordinate s=log(r/R), X=-s
+and is proved in Theorem 4.5. The rank7 option uses the smaller angular coupling in the same paper. Coordinate s=log(r/R), X=-s
 inside the ball. Arrays have shape (mesh cells, radius cells). Interval endpoints are rounded outward. Mesh and trial slopes may be proposed in floating point.
 Special functions are evaluated with Arb. Needs numpy and python-flint.
 
@@ -743,7 +743,7 @@ def main(arg):
 
 
 # M, the Hermite ordinates for Y_i, P_0, Y_o and G, then beta_0.
-# The original rank5 data also cover ranks six and seven by Lemma 9.12.
+# The original rank5 data also cover ranks six and seven by Lemma 6.4 of every-index.tex.
 RANK5="""
 3.055000 0.900157 0.779922 0.691163 0.632125 0.616742 0.731926 0.335792 0.439844 1.173934 1.343775 1.622685 1.868642 1.800825 1.624156 1.352298 0.704712 0.186906 0.796610 0.607236 0.414498 0.226004 0.130828 0.119727 0.145165 0.168677 4.774184 5.008102 4.961959 3.601585 2.504088 1.581404 0.756926 0.519194 0.717881
 """.split()

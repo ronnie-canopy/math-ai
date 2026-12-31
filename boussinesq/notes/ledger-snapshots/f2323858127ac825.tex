@@ -1,0 +1,22 @@
+% bsq_4_scattering_embedded.tex Corollary 6.21 cor:seventhshape
+In Corollary~\ref{cor:symmetricdata} with $M=7$, the point of contact seven is the only zero of the band curvature, counting modulo the reciprocal lattice. The velocity has a strictly positive minimum there.
+
+In the rhombic family with $p_b=0$, fix $\kappa=-1$ and allow the period to vary. Near the order-seven example there are centered real analytic coordinates $(a,b)$ such that all real zeros of curvature are given, with multiplicity, by
+\[
+ k(k^4+ak^2+b)=0
+\]
+in momentum centered at $P_-$ and continued along the real curve. In this scale any two sufficiently small distinct positive momenta can be prescribed as the only positive zeros, both simple.
+
+At contact seven the parameter $t$ of Theorem~\ref{thm:maximalcontact} exceeds $3/2$. Indeed at $3/2$ we have $X=-15/4$, $Y=-5/32$, $-1/4<e<0$ and $R=7/4$. The average in that proof is at most the value of $D-U$ at $r=0$, so $c\le\sqrt{3e^2-X/4}-e<7/4$.
+
+Use the curvature numerator $T$ of Theorem~\ref{thm:twopolecontact}, with argument $-1-y^2$ in $C$ and with $c=R$. Dividing
+$[6(t-1)]^2T(y,w)T(y,-w)$ by $9(t-3)^4(t+3)^3$ gives a polynomial in $y^2$ with coefficients in ascending order
+\[
+ \begin{aligned}
+ &t^2(t+3)^3,\quad 4(t+3)^2(8t^2-3t-9),\\
+ &4(53t^3+213t^2-117t-405),\quad 192(t+3)(3t-4),\quad 576(t-1).
+ \end{aligned}
+\]
+All are positive for $t>3/2$. For finite real $y$, $w$ never vanishes and $B=w\,dk/dy\ne0$ by Theorem~\ref{thm:contactgenus}. Thus there is no zero of curvature there. The two signs of $w$ join at the two infinities to give one real circle. On deleting $P_+$ the integral of $dk$ maps this arc bijectively onto $\R$, since $dk$ has no zeros there and a double pole at $P_+$. The velocity tends to $+\infty$ at $P_+$, and its only critical point elsewhere is $P_-$, with velocity $G/(\kappa-2c)>0$.
+
+For nearby parameters compactness excludes new zeros away from $P_-$ and $P_+$, and the pole of the curvature at $P_+$ remains simple. At $P_-$ apply Weierstrass preparation to $\lambda_{kk}/k$ as a function of $z=k^2$. Its order is two, so the prepared polynomial is $z^2+az+b$. Its constant and linear coefficients are local coordinates, since multiplication by the analytic unit acts on these two coefficients at the origin by an invertible triangular matrix and Theorem~\ref{thm:maximalcontact} gives transversality. Take the two roots to be the squares of the prescribed distinct positive momenta.

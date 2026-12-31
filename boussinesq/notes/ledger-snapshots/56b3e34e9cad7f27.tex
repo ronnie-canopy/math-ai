@@ -1,0 +1,117 @@
+% bsq_4_scattering_embedded.tex Theorem 6.8 thm:uniformdispersion
+Let $n\ge3$ be odd, $A\ge1$ and
+\[
+ H=D^n+\tfrac12(aD+Da)-p,\qquad 1\le a\le A,\quad |p|\le A ,
+\]
+where $a,p$ are smooth real functions bounded with all derivatives. There are $C$ and an integer $N\ge n$, depending only on $n,A$, such that
+\[
+ \|e^{-itH}\|_{L^1\to L^\infty}\le C
+ \begin{cases}|t|^{-1/n},&0<|t|\le1,\\
+ |t|^{-1/N},&|t|\ge1 .
+ \end{cases}
+\]
+One can choose $N\le \exp(C_n A^{n/(n-1)})$, and $N\le \exp(C_n A)$ for $a=1$. One can take $N=n$ if $\|a-a_0\|_\infty+\|p-p_0\|_\infty$ is sufficiently small in terms of $n,A$ for some constants $a_0,p_0$ in the same ranges.
+In particular every periodic pair in the class has $M\le N$ in Theorem~\ref{thm:periodicdecay}, independently of its period and Fourier degree.
+
+It suffices to prove the estimate for periodic coefficients with arbitrary period $l$. On expanding intervals take smooth cutoffs $0\le\chi\le1$ equal to one on growing compact sets. Repeat $a_0+\chi(a-a_0)$ and $p_0+\chi(p-p_0)$ periodically. Use the comparison constants in the small perturbation assertion, and $(1,0)$ otherwise. The ranges and the sup norm bounds on the differences are preserved. On $C_c^\infty$ the operators eventually agree with $H$. This is a core by relative boundedness with bound zero with respect to $D^n$, so the groups converge strongly at each time by strong resolvent convergence. Test the estimates in pairings.
+
+\emph{One multiplier in an annulus.}
+Use the jet $Y=(u,Du,\ldots,D^{n-2}u,D^{n-1}u+au/2)^T$, indexed from zero. Then $DY=B(z)Y$ at energy $z$, where $B$ has ones on the superdiagonal, $z+p$ at $(n-1,0)$, $-a/2$ at $(n-2,0),(n-1,1)$ and zeros elsewhere. Write $J$ for the reversal matrix. At a real energy $E$, $JB(E)$ is Hermitian, so $Y^*JY$ is conserved.
+
+Fix a small $b>0$ depending only on $n$. For $\beta=\pm b$ and real $\xi$,
+\[
+ \beta^{-1}\operatorname{Im}(\xi+i\beta)^n\ge-1/2 ,
+\]
+since the minimum is $b^{n-1}$ times the minimum of an even polynomial with positive leading term. Consequently, for $|\operatorname{Im}z|<b/4$,
+\begin{equation}\label{eq:shiftcoercive}
+ \|(H(D+i\beta)-z)f\|_2\ge (b/4)\|f\|_2 .
+\end{equation}
+Here every $D$ is shifted. Take the imaginary part of the quadratic form and use $a\ge1$. The estimate holds on the line and on cells with unitary boundary phase. Hence no multiplier has modulus $e^{\pm bl}$. At $z=0$, $a=1$, $p=0$, just one lies between these circles, by the roots of $k^n+k=0$ and smallness of $b$. By deformation the same holds throughout the strip for every pair. This multiplier is simple and for real energy has modulus one by conservation of $J$. Write $P(x,z)$ for its projection in the jets based at $x$.
+
+\emph{Uniform projection bounds.} On compact subsets of the strip, $P$ is holomorphic in $z$ and bounded independently of $x,l,a,p$. We give the details of uniformity. For $\beta=\pm b$, the shifted system
+\[
+ (D+i\beta-B(z))Y=F
+\]
+has a unique bounded solution for bounded forcing on the line. Indeed the shifted period matrix has no unit multiplier. Integrate in the contracting directions from the left and in the expanding directions from the right, summing geometric series over periods. The inverse norm in the supremum norm is uniform. Otherwise translate and normalize a sequence with $\|Y\|_\infty=1$, $|Y(0)|\ge1/2$ and $\|F\|_\infty\to0$. Equicontinuity and weak star compactness of the coefficients give a nonzero bounded solution of the limiting homogeneous system, with the same coefficient bounds. Its first component $u$ and its derivatives through order $n-1$ are bounded, and it solves the shifted scalar equation distributionally. For a smooth cutoff $\chi$ equal to one near zero and of compact support, $f=\chi(x/R)u$ has residual of norm $O(R^{-1/2})$ by the commutator, since no derivative of $a$ occurs there. Estimate~\eqref{eq:shiftcoercive} still applies. Indeed $f\in H^{n-1}$, the residual lies in $L^2$, and the form pairing is continuous on $H^{n-1}$ also for bounded measurable coefficients. Letting $R\to\infty$ forces $u=0$, hence $Y=0$.
+
+For clarity, let $U(s,x)$ propagate the shifted system and let $Q(x)$ be its stable projection. Use forcing $F(s)=-i\chi_0(s-x)U(s,x)v$ with $\chi_0$ smooth of integral one supported in $(-1,0)$. The bounded solution at $x$ is $Q(x)v$. The propagation over a unit interval is uniformly bounded, proving the assertion since $P$ is the difference of the two stable projections. This formula and the identity $T_1^{-1}-T_2^{-1}=T_1^{-1}(B_1-B_2)T_2^{-1}$ for $T_j=D+i\beta-B_j$ give uniform continuity of the projections in the sup norm of the coefficients.
+
+\emph{High energies.}
+Set $K=|E|^{1/n}$ and rescale space to $Kx$. The new coefficients are $K^{1-n}a,K^{-n}p$ evaluated at $x$ in the old variable. The jet is transformed by $S_K=\operatorname{diag}(K^{-j})_{j=0}^{n-1}$. For $|z-E|<c_n K^n$ the scaled system is close to the free system at scaled energy $z/K^n$ near $1$ or $-1$. Use fixed small shifts separating the single real root at the center from all the other roots in imaginary part. The free shifted inverses on bounded functions are uniformly bounded on this disc, by diagonalization and exponential integration. For $K$ sufficiently large in terms of $n,A$, a Neumann series and the preceding projection formula show that the scaled central projection differs from the free one by $O_A(K^{1-n})$ there. Indeed the local propagation in the formula changes by the same order. It agrees with $S_K P S_K^{-1}$ on real energies in the disc by uniqueness of the unit multiplier, hence gives its analytic continuation. For the free jet $(1,\xi,\ldots,\xi^{n-1})^T$ the flux is $n\xi^{n-1}$. Thus, writing
+\[
+ \rho(x,z)=P(x,z)_{0,n-1},
+\]
+we have on the disc, with the root real at the center,
+\begin{equation}\label{eq:localrho}
+ \rho(x,z)=\frac{1}{n(z^{1/n})^{n-1}}+O_A(K^{2-2n}).
+\end{equation}
+The errors can be differentiated by Cauchy's estimates on smaller discs.
+
+\emph{The phase.}
+On the real axis choose a Bloch solution $Y$ with $Y^*JY=1$. Indeed the central line is nondegenerate by simplicity and $J$-unitarity, and positive by continuation from high energy. Thus $P=YY^*J$ and $\rho=|u|^2$. Write the multiplier $e^{ilk(E)}$. Differentiation of the equation gives
+\[
+ \partial_x(Y^*J\partial_E Y)=i|u|^2,\qquad
+ lk'(E)=\int_0^l\rho(s,E)\,ds>0 .
+\]
+In particular the spectral kernel of the group, initially truncated to $|E|\le\Lambda$, is
+\[
+ \frac1{2\pi}\int e^{-itE}u(x,E)\overline{u(y,E)}\,dE .
+\]
+Indeed in the Bloch formula the squared cell norm with mean measure is $k'(E)$, cancelling the Jacobian. Each energy has only one unit multiplier, so unfolding counts it once.
+
+Extract a real phase $\Phi$ with
+\[
+ \partial_E\Phi=\int_y^x \rho(s,E)\,ds .
+\]
+Then $e^{-i\Phi}Y(x)Y(y)^*$ and its first energy derivative are uniformly bounded on compact energy intervals. To see this, $Y$ is bounded by the projection formula, and
+\[
+ \partial_E Y=P_E Y+Y(Y^*J\partial_E Y).
+\]
+The last scalar is purely imaginary, and its difference at the endpoints cancels the derivative of the phase. These identities are local in energy and independent of the chosen common phase of $Y$.
+
+\emph{Bounded energies.}
+Fix the threshold for the tails as below, depending only on $n,A$, and use the remaining compact energy interval. For $x\ne y$ the functions
+\[
+ F(z)=\frac1{x-y}\int_y^x \rho(s,z)\,ds
+\]
+form a locally bounded holomorphic family on the strip. No locally uniform limit is constant, by the uniform positive leading term in \eqref{eq:localrho} and decay at infinity. Consequently on every fixed compact real interval there are $d>0$ and an integer $N\ge n$ such that
+\[
+ \max_{1\le j<N}|F^{(j)}(E)|\ge d .
+\]
+Otherwise take a converging subsequence of points and a locally uniformly converging subsequence of the functions to obtain a limit with every positive derivative zero at one point. For pairs close in sup norm to constants one can take $N=n$ on this interval. Indeed for constants $F$ is the derivative of the inverse of $k^n+a_0 k-p_0$. Its first derivative is nonzero except at $k=0$, where its derivative of order $n-1$ is nonzero. Use compactness of the constant parameters, continuity of the projections and Cauchy's estimates.
+
+For $|t|\ge1$ and $|x-y|\le c|t|$ with $c$ small, integrate once by parts in the phase $\Phi-tE$ to obtain $O(|t|^{-1})$, using also $|\Phi''|\le C|x-y|$. Otherwise a derivative of order between two and $N$ has modulus at least $d|x-y|$ at each point. Uniform bounds on the next derivatives of $F$ give a subdivision into a bounded number of intervals with one such lower bound halved on each. Van der Corput's lemma gives $O(|t|^{-1/N})$. For shorter times use the bounded amplitude.
+
+\emph{Tails.}
+Set $E=k^n$ and consider a dyadic piece $R\le |k|\le2R$ on either tail. Here $k$ denotes the real root, not the preceding Floquet exponent. With $\Phi$ composed with this change of variable, \eqref{eq:localrho} gives
+\[
+ \Phi_k=(x-y)(1+O_A(R^{1-n})),\qquad
+ \Phi_{kk}=O_A(|x-y|R^{-n}).
+\]
+The amplitude $n k^{n-1}e^{-i\Phi}u(x)\overline{u(y)}$ is uniformly bounded with derivative $O_A(R^{-1})$. Indeed apply the same phase cancellation to $R^{(n-1)/2}S_RY$ on this piece. This constant change preserves $J$, and the scaled projections have $k$ derivative $O_A(R^{-1})$ by the high energy disc estimates.
+
+If $|x-y|\ge C_n|t|R^{n-1}$ with $C_n$ large, integration by parts bounds the integral by $C/|x-y|$. Otherwise the second derivative of $\Phi-tk^n$ has modulus at least $c_n|t|R^{n-2}$ for sufficiently large $R$ depending only on $n,A$. Thus when $|t|R^n\ge1$ either bound is at most $C(|t|R^{n-2})^{-1/2}$. Sum the geometric series, using the length bound $CR$ on pieces with $|t|R^n<1$. This gives $O(|t|^{-1/2})$ for long times and $O(|t|^{-1/n})$ for short times. These bounds hold uniformly for the truncations. Pass to the limit by strong $L^2$ convergence in pairings on $L^1\cap L^2$. The bound on contact follows from the lower bound in Theorem~\ref{thm:periodicdecay}.
+
+\emph{Size of the exponent.}
+We show that one can take
+\[
+ N\le \exp(C_n L),\qquad L=\max\{\|a\|_\infty^{n/(n-1)},\|p\|_\infty\}
+\]
+when the coefficient bounds are fixed at these sup norms. Equivalently use the class $1\le a\le L^{1-1/n}$, $|p|\le L$, $L\ge1$. In the tail argument one can start at $R=C_n L^{1/n}$, since the two scaled coefficients are bounded by $L^{1-1/n}R^{1-n}$ and $LR^{-n}$. In particular on the bounded part $|E|\le E_*=C'_n L$ we need only bound the multiplicity of a zero of $F'$ for limits along $|x-y|\to\infty$. Indeed for bounded distances integration by parts applies once $|t|$ is large enough, and the bounded amplitude suffices for the intervening times. If the finite derivative test fails for every lower distance cutoff, take a sequence with distances tending to infinity.
+
+Write $G(z)=\int_0^z F(w)\,dw$ and $T=U_0(x,y,z)P(y,z)$, where $U_0$ propagates the unshifted system. For real energies $T=Y(x)Y(y)^*J$. The phase identity above and analytic continuation give
+\[
+ Z_z=P_z(x,z) Z+ZP_z(y,z),\qquad
+ Z=e^{-i(x-y)G(z)}T .
+\]
+At zero energy the norm of $Z$ is bounded above and below by positive constants since $Y^*JY=1$. The differential equation preserves two-sided bounds on compact subsets of the strip uniformly in the endpoints. On the same sets $\|T\|\le C e^{b|x-y|}$, by the shifted stable propagation for $x\ge y$ and unstable propagation for $x\le y$. Indeed for the shift $-b$ the central line is stable, and the localized forcing used to recover its stable projection also bounds the subsequent shifted solution. For the shift $b$ use forcing on the right and propagate backwards. Use the estimate also with $x,y$ exchanged, which leaves $F,G$ unchanged. Since $\|Z\|=e^{(x-y)\operatorname{Im}G}\|T\|$, the constants depending on $n,L$ and the compact set contribute only $O(1/|x-y|)$ to the bound on $|\operatorname{Im}G|$. Thus every limiting primitive along distances tending to infinity has $|\operatorname{Im}G|\le b$ on the strip.
+
+Consequently for every such limit $|F'|=|G''|\le C_n$ on $|\operatorname{Im}z|<b/8$, by interior derivative estimates for the bounded harmonic imaginary part. By the scaled estimates and differentiation, increasing $C'_n$ if necessary,
+\[
+ |F'(E_*)|\ge c_n E_*^{1/n-2}.
+\]
+Indeed there the relative errors in the scaled projection and its derivative in the scaled energy are arbitrarily small. If $F'$ has a zero of order $r$ at $E_0$ with $|E_0|\le E_*$, map the smaller strip to the unit disc by $\tanh(2\pi(z-E_0)/b)$. Schwarz's lemma gives
+\[
+ c_n E_*^{1/n-2}\le C_n\tanh(4\pi E_*/b)^r .
+\]
+Since $-\log\tanh s\ge2e^{-2s}$ for $s>0$, we obtain $r+2\le\exp(C_n L)$ after enlarging $C_n$. Taking $N$ to be the maximum of $n$ and two plus the largest possible multiplicity therefore gives the finite derivative test for some $d>0$ at all sufficiently large distances. The prefactor in the decay estimate is not evaluated.

@@ -1,0 +1,313 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,comment}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\excludecomment{status}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title[Local decay at a cubic threshold]{Local decay and the ranks of the time coefficients at a threshold of a third-order operator}
+\author{Ronnie Dickson}
+\date{}
+\begin{document}
+\begin{abstract}
+At an energy where the spectral multiplicity changes from one to three,
+a wave can still pass through the interaction region in one direction.
+For a third-order operator with periodic coefficients on the two tails
+we give the local time expansion near such an energy. At a regular
+threshold the coefficients have ranks $2,4,6,\ldots$, starting at
+$t^{-3/2}$. At a resonance they have ranks $1,3,5,\ldots$, starting at
+$t^{-1/2}$. We characterize the data for which any given number of
+terms vanish. The periodic backgrounds may differ, provided the three
+channels open on the same side of the common threshold.
+\end{abstract}
+\maketitle
+
+\section{The two tails and the expansion}
+Let $D=-i\partial_x$ and
+\[
+ H=D^3-\tfrac12(QD+DQ)-P
+\]
+on $H^3(\R)$, with real smooth $Q,P$, periodic on each of $x\le L$
+and $x\ge R$, $L<R$. This is self-adjoint by relative boundedness with
+relative bound zero. At a common threshold $E_*$ of the two backgrounds
+we study the kernel of $e^{-itH}\chi(H)$ on bounded intervals, with
+$\chi$ a smooth energy cutoff. The first question is whether the wave
+whose velocity vanishes at the threshold can be matched across $[L,R]$
+without a component in the remaining channel. We show that this decides
+the leading decay rate. The higher coefficients determine exactly how
+many conditions on the initial data give each improvement in decay.
+
+Use jets $(u,Du,D^2u)^t$. The flux at $x$ is $[v,w]_x=v^*B(x)w$, where
+\[
+ B(x)=\begin{pmatrix}-Q(x)&0&1\\0&1&0\\1&0&0\end{pmatrix}.
+\]
+For the jet $v$ of a solution at energy $E$, direct differentiation
+gives $[v,v]_x'=-2\operatorname{Im}E\,|u|^2$.
+At real energy the transfer preserves this form, of signature $(2,1)$.
+
+Write $E=E_*+\sigma s^2$, $\sigma=\pm1$, choosing the same sign on
+both tails. We state the hypotheses on the background solutions at
+each endpoint $X=L,R$. For small positive $s$ assume there are three
+independent Bloch solutions with jets
+\[
+ p_X(s),\quad p_X(-s),\quad q_X(s^2),
+\]
+analytic at zero, mutually flux orthogonal, with
+\[
+ [p_X(s),p_X(s)]_X=-\beta_X s+O(s^2),\qquad
+ \beta_X>0,\qquad [q_X(0),q_X(0)]_X>0.
+\]
+Thus the first wave moves left, the second and third right.
+The third is called the fast wave. Section~\ref{sec:tails} verifies
+these assumptions for simple zeros of the Floquet discriminant, constant
+coefficients and a genus-one family.
+
+Denote by $\phi(s,x)$ and $b(s,x)$ the solutions on the whole line
+with jet $p_L(s)$ at $L$ and $p_R(s)$ at $R$, respectively.
+Call the threshold resonant if $\phi(0,\cdot)=\tau b(0,\cdot)$ for
+some $\tau\ne0$. This requires a pure slow wave on both tails.
+Put $m=1$ at resonance and $m=0$ otherwise. Write $b_k$ and $\phi_k$
+for the Taylor coefficients in $s$.
+
+\begin{theorem}\label{thm:thresholdrank}
+The spectrum near $E_*$ is purely absolutely continuous. On compact
+spatial sets the outgoing kernel $(H-E-i0)^{-1}$ has a convergent
+Laurent expansion $\sum_{j\ge-m}G_j(x,y)s^j$ with $s>0$ on the
+three-channel side and $s=i\sigma\sqrt{|E-E_*|}$ on the other side.
+At resonance
+\begin{equation}\label{eq:residue}
+ G_{-1}(x,y)=
+ \frac{2i\,\phi_0(x)\overline{\phi_0(y)}}{\beta_L+|\tau|^2\beta_R}.
+\end{equation}
+Let $\chi\in C_c^\infty(\R)$ be real, supported sufficiently near
+$E_*$ and equal to one near it. As $t\to+\infty$, locally uniformly
+in $x,y$, the kernel of $e^{-itH}\chi(H)$ has the expansion
+\begin{equation}\label{eq:decay}
+ e^{-itE_*}\sum_{\substack{j\ge-m\\j\ {\rm odd}}}
+ \frac{\Gamma(1+j/2)}{\pi i}
+ e^{-i\sigma\pi(1+j/2)/2}\,t^{-1-j/2}G_j(x,y).
+\end{equation}
+The remainder after any term is of the order of the next term.
+For each such $j$, the operator with kernel $G_j$ between any
+two bounded intervals of positive length has rank $j+m+1$.
+
+For compactly supported $f\in L^2(\R)$ the following are equivalent:
+\begin{enumerate}
+\item[(i)] $e^{-itH}\chi(H)f=O(t^{-2-j/2})$ uniformly on some nonempty bounded open interval;
+\item[(ii)] $\int_\R\overline{b_k(y)}f(y)\,dy=0$ for $0\le k\le j+m$.
+\end{enumerate}
+Then (i) holds on every bounded interval. For $t\to-\infty$ take
+adjoints in the expansion and replace $b_k$ by $\phi_k$ in (ii).
+\end{theorem}
+
+\begin{proof}
+\emph{The outgoing kernel.}
+Use the branch of $s$ specified in the statement. At real energies
+on the three-channel side the signs of the flux select the waves
+decaying at the two ends on continuation into the upper half-plane.
+Indeed integration over a period shows that a wave of positive flux
+has multiplier of modulus less than one just above the axis. Negative
+flux gives modulus greater than one. No multiplier has modulus one
+at nonreal energy, so the assignments persist in the small upper
+half-disk. Analytic continuation of each Bloch line follows by
+continuing the monodromy eigenvector equation.
+
+Write $p_X=p_X(0)$, $v_X=p_X'(0)$. Differentiating orthogonality
+of $p_X(s)$ and $p_X(-s)$ shows that $[p_X,v_X]_X$ is real, hence
+equal to $-\beta_X/2$. Let $U(x,E)$ be the solution matrix normalized
+at $L$ and $T(E)=U(R,E)$. Define
+\[
+ d(s)=p_R(\bar s)^*B(R)T(E)p_L(s).
+\]
+The outgoing plane at $R$ is the kernel of $p_R(\bar s)^*B(R)$:
+this holds for $s>0$ by orthogonality and continues analytically.
+At zero the plane is spanned by $p_R$ and $q_R(0)$. Its only null
+line is spanned by $p_R$. Since $T(E_*)p_L$ is null, $d(0)=0$
+precisely at resonance. In that case
+\[
+ p_R^*B(R)T(E_*)=p_L^*B(L)/\bar\tau,\qquad
+ d'(0)=-\tfrac12(\tau\beta_R+\beta_L/\bar\tau)\ne0 .
+\]
+Thus the matching is invertible for all sufficiently small nonzero $s$.
+
+Let $e_1,e_2,e_3$ be the coordinate vectors. A unit point source
+at $y$ gives the jet jump $i e_3$. Propagate it to the right and
+subtract on both sides its projection on the left outgoing line
+along the right outgoing plane. The projection at $L$ is
+$p_L(s)p_R(\bar s)^*B(R)T(E)/d(s)$. This gives the kernel
+\begin{equation}\label{eq:outer}
+ G(s;x,y)=i\mathbf1_{x>y}e_1^t U(x,E)U(y,E)^{-1}e_3
+ -i\,\frac{\phi(s,x)\overline{b(\bar s,y)}}{d(s)} .
+\end{equation}
+Indeed $p_R(\bar s)^*B(R)T(E)U(y,E)^{-1}e_3=\overline{b(\bar s,y)}$
+by flux preservation for real $s$, $B(y)e_3=e_1$, and continuation.
+The first term is even in $s$. The formula proves the Laurent
+expansion and \eqref{eq:residue}. For compactly supported vectors the
+resolvent matrix elements are bounded by $C|E-E_*|^{-1/2}$ in the
+upper half-disk. Stone's formula and dominated convergence give
+absolute continuity there on the real axis, first for this dense
+set and hence for the whole space.
+
+\emph{The two sides of the threshold.}
+For real $E$ the spectral density is $(G-G^*)/(2\pi i)$, where the
+adjoint interchanges the two arguments and conjugates. In particular
+the constant coefficient is the same on both sides. Put
+$\nu=1+j/2$ and $z_j=e^{-i\sigma\pi\nu/2}$. After removing
+$e^{-itE_*}\Gamma(\nu)t^{-\nu}/(2\pi i)$ the two half-line Fourier
+integrals for the term of degree $j$ give
+\[
+ z_j(G_j-G_j^*)+\bar z_j\big((i\sigma)^jG_j-(-i\sigma)^jG_j^*\big).
+\]
+This vanishes for even $j$ and is $2z_jG_j$ for odd $j$.
+The factors follow from the gamma integral with Abel damping.
+Cutting off a power away from zero changes its transform at large
+positive times by a rapidly decreasing term, by repeated integration
+by parts. After retaining terms through degree $j+2$, the residual
+at distance $h$ from the edge has derivatives of order $l$ bounded by
+$C_l h^{(j+3)/2-l}$ near zero. Integrate directly to $1/t$ and
+by parts on smooth dyadic pieces above $1/t$, with more than
+$(j+5)/2$ derivatives. This gives $O(t^{-(j+5)/2})$, proving
+\eqref{eq:decay} with the stated remainder.
+
+\emph{Ranks.}
+Put $A(s,x)=-i s^m\phi(s,x)/d(s)$ and write $A_k$ for its Taylor
+coefficients. For odd $j$ formula~\eqref{eq:outer} gives
+\[
+ G_j(x,y)=\sum_{k=0}^{j+m} A_{j+m-k}(x)\overline{b_k(y)} .
+\]
+Each of the sequences $A_k$ and $b_k$ is linearly independent on
+every open interval. Indeed the first two members are independent
+solutions at $E_*$ since $p_X,v_X$ are independent, and multiplication
+by the analytic scalar $-i s^m/d(s)$ preserves independence of the
+first two. For either sequence $u_k$,
+\[
+ (H-E_*)u_k=\sigma u_{k-2},\qquad u_{-1}=u_{-2}=0.
+\]
+Applying the highest relevant power of $H-E_*$ to a finite relation
+isolates the last pair or the last single even term. Uniqueness of
+solutions and descending induction prove independence. This proves
+the rank formula. Vanishing of $G_j f$ on an interval is precisely
+(ii), which kills all earlier terms. Conversely (i) forces successive
+coefficients through order $j$ to vanish. For negative times use
+adjoints and the invertible triangular change from $\phi_k$ to $A_k$.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issue 360. Proved above.
+\texttt{check\_threshold\_rank.py} compares the kernel with the density from
+incoming waves on both sides of both edges. The residue and leading regular
+coefficient are checked on constant and elliptic backgrounds. Contour
+extraction tests the ranks and moment spaces through degree three at the
+lower edge. \texttt{check\_two\_edges.py} compares the first two regular
+terms from both edges with a numerical spectral integral at one pair of
+points for a compact perturbation of a constant background.
+Claude reviewed the equal-background note and
+the two-background proof. Independent review of the check is open.
+No priority claim. The time expansion to all orders is analytic only.
+\end{status}
+
+\section{Periodic backgrounds}\label{sec:tails}
+\begin{proposition}\label{prop:thresholdjets}
+The hypotheses on either tail hold at a simple real zero of the
+discriminant of the characteristic polynomial of its period
+monodromy, with $\sigma$ pointing towards the side with three
+multipliers of modulus one.
+\end{proposition}
+\begin{proof}
+A simple discriminant zero gives a double multiplier separated
+from the third. Indeed at a triple root the depressed cubic has
+both coefficients zero and its discriminant vanishes at least
+quadratically. On the two-dimensional spectral subspace the
+matrix cannot be scalar at the double point, since subtracting
+half the trace would again give at least a double zero. The two
+roots are analytic in $s$, exchanged by $s\mapsto-s$, with nonzero
+opposite derivatives at zero. An analytic eigenvector $p(s)$ is
+obtained from a nonvanishing column of the adjugate. Differentiating
+the eigenvector equation shows that $p(0),p'(0)$ form a Jordan chain
+up to rescaling.
+
+For real energies the third multiplier stays on the unit circle
+by reciprocal conjugation, as it is isolated. The double multiplier
+is also on that circle at the edge. The square of the difference
+of the other two roots divided by their product is real, changes
+sign, and is negative on the side with three unit multipliers.
+There the three lines are flux orthogonal. At the edge $p(0)$
+is null and perpendicular to the third line. Thus $[p(0),p'(0)]$
+is nonzero by nondegeneracy, and real by differentiation of
+$[p(s),p(-s)]=0$. The two crossing fluxes therefore have opposite
+nonzero slopes. Choose the branch with negative slope. The remaining
+line has positive flux by the signature.
+\end{proof}
+\begin{status}
+Codex, 28 December 2026, issue 360. Proved above.
+\texttt{check\_threshold\_rank.py} brackets two edges of a nonconstant
+periodic example and tests the discriminant, multiplier moduli and
+flux slopes at three scales. Numerical only. Claude reviewed
+the proof. Priority open.
+\end{status}
+
+The jet hypotheses also allow coincident multipliers caused by
+the choice of period. Here are two direct verifications.
+
+\subsection*{Constants}
+For $Q=c>0$, $P=d$, put $a=\pm\sqrt{c/3}$,
+$E_*=-2a^3-d$, $\sigma=\operatorname{sign}a$.
+The dispersion is $E=k^3-ck-d$. Since $E-E_*=(k-a)^2(k+2a)$,
+take $p(s)=(1,k,k^2)^t$ with
+$k=a-\sigma s/\sqrt{3|a|}+O(s^2)$. The fast root starts at $-2a$.
+The three jets are orthogonal by the divided difference of the
+dispersion, and the flux $3k^2-c$ gives $\beta=2\sqrt{3|a|}$.
+
+\subsection*{Genus one}
+Take $Q=-3W$, $P=0$, $W(x)=\wp(x+\omega_3)$ as in
+\cite[Section 2]{II}, with distinct real roots
+$e_1>e_2>e_3$ of $4y^3-g_2y-g_3$, using $e_j$ here for lattice
+values. Then $e_3\le W\le e_2$. Take the exterior endpoint
+at a minimum of $W$. Put
+\[
+ r=\sqrt{g_2/12},\qquad \lambda_c=\sqrt{2r^3+g_3/4},\qquad
+ E_*=\pm\lambda_c,\qquad \sigma=-\operatorname{sign}E_* .
+\]
+On the curve $(y-r)^2(y+2r)=\lambda_c^2-E^2$, use the branch
+$y=r+\sqrt{2\lambda_c/(3r)}\,s+O(s^2)$. Its endpoint jet is
+\[
+ p(s)=\bigl(1,-E/(y-e_3),-y-2e_3\bigr)^t .
+\]
+Indeed all three roots stay away from the range of $W$ since
+$r>e_2$ and $-2r<e_3$. Integrate $u'/u=(-iE-W'/2)/(y-W)$.
+This gives a Bloch solution, since substitution using
+$(W')^2=4W^3-g_2W-g_3$ and $W''=6W^2-g_2/2$ gives
+$u''=(y+2W)u$ and then $Hu=Eu$. Orthogonality follows from
+$\sum y_j=0$ and $\prod(y_j-e_3)=-E^2$ for the three roots.
+The flux and slope are
+\[
+ [p(s),p(s)]=\frac{g_2/4-3y^2}{y-e_3},\qquad
+ \beta=\frac{6r}{r-e_3}\sqrt{\frac{2\lambda_c}{3r}} .
+\]
+The root starting at $-2r$ gives positive flux.
+
+\subsection*{Smooth resonant transitions}
+Let $a(x)$ be real and smooth, equal on the two tails to constants $a_L,a_R$
+of the same nonzero sign, and let $h$ be real, smooth and compactly
+supported in $(L,R)$. For any $E_*$ put
+\[
+ Q=3a^2-2h'-h^2,\qquad
+ P=a^3-3a(h'+h^2)-3a'h-a''-Qa-E_* .
+\]
+A solution at $E_*$ is
+$\phi_0(x)=\exp\bigl(\int_L^x(h+ia)\bigr)$, by differentiation.
+Both tails have a threshold there and $|\tau|=\exp(\int_L^R h)$.
+Thus the two slopes in \eqref{eq:residue} can differ, and the
+amplitude ratio can have arbitrary positive modulus.
+
+\section*{Acknowledgments}
+Under the author's direction, OpenAI's ChatGPT/Codex developed the
+argument and wrote the draft. Anthropic's Claude reviewed the
+proofs.
+\begin{thebibliography}{9}
+\bibitem{II} R. Dickson, \emph{The Boussinesq Lax operator. II.
+Floquet theory and three-point eigenvalues}, companion paper.
+\end{thebibliography}
+\end{document}

@@ -49,6 +49,8 @@ For periodic coefficients the numerator of their product, before cancellation, l
 the eigenvalues of the three-point problem $u(x)=u(x+1)=u(x+2)=0$ and their conjugates.
 We obtain trace formulas of every order against the zeros of the Floquet discriminant.
 The first gives an absolute form of the difference formula of Badanin and Korotyaev.
+The smoothness of the coefficients can be read from the distance over which the three-point
+eigenvalues move as $x$ varies, though not from the zeros of the discriminant.
 We also determine the transition to multiplicity one for constant $0<q_1\le1$ and
 $p=M\cos 2\pi x$.
 \end{abstract}
@@ -90,6 +92,14 @@ expansion of the eigenvalues is independent of $x$ to every algebraic order
 in contrast to \cite[(13)]{BK2}. The constant-coefficient calculation already
 distinguishes the two expansions.
 
+For Hill's equation a smooth potential has short gaps, and conversely. For $H$ the zeros of the
+discriminant do not detect smoothness, because the free curve belongs to many rough
+coefficients \cite{Iso}. What takes the place of a gap is the set that a three-point eigenvalue
+covers as $x$ varies. Its size decays exponentially if and only if the coefficients are real
+analytic, with a corresponding statement for weighted Sobolev spaces (Theorem~\ref{thm:orbitsmooth}).
+All but finitely many of these sets are points if and only if $L_3$ commutes with an operator of
+order not divisible by three (Theorem~\ref{thm:finitemotion}).
+
 The flux of a Bloch wave gives a direct test for the disappearance of the interval
 of multiplicity three. It is the negative of the period average of the velocity
 form for $-3\partial^2-q_1$. Nonnegativity of this operator suffices for multiplicity
@@ -116,7 +126,7 @@ Section~\ref{sec:fg} treats periodic coefficients, genus one, a commuting operat
 genus, the spectral resolution at all energies, and the motion of the position; Section~\ref{sec:sheets} the three sheets of the curve, for a commuting
 operator and for periodic coefficients; Section~\ref{sec:avg} averages over a period, conditions for multiplicity one, and the opening and closing of the
 multiplicity-three interval, with an example of genus two; Section~\ref{sec:threepoint} the
-three-point eigenvalues and their trace formulas; and Section~\ref{sec:nsa} the non-self-adjoint case.
+three-point eigenvalues, their trace formulas and the smoothness of the coefficients; and Section~\ref{sec:nsa} the non-self-adjoint case.
 
 \section{Finite-gap and periodic coefficients}\label{sec:fg}
 For algebro-geometric coefficients, take $\operatorname{Im}\lambda>0$ and $z=-i\lambda$ on a simple
@@ -1876,17 +1886,19 @@ the transition point itself. Independent review and priority open.
 
 \subsection*{A family of genus two with two poles}
 The next example has a commuting operator, $p\ne0$, and an explicit spectrum of multiplicity three with one, two, three or no
-intervals. Let $\tau\in i(0,\infty)$, let $\wp$ have the periods $1$ and $\tau$, let $e_1>e_2>e_3$ be the zeros of
-$C(t)=4t^3-g_2t-g_3$, and put $\kappa_0=(g_2/3)^{1/2}$. For a real number $\kappa$ let
+intervals. Let $\wp$ have the periods $1$ and $\tau$, where $\tau$ or $\tau-\frac12$ lies in $i(0,\infty)$, and let
+$C(t)=4t^3-g_2t-g_3$. If $\tau\in i(0,\infty)$ let $e_1>e_2>e_3$ be the zeros of $C$, and put $\kappa_0=(g_2/3)^{1/2}$. If
+$\tau-\frac12\in i(0,\infty)$ let $e$ be the only real zero of $C$. For a real number $\kappa$ let
 \begin{equation}\label{eq:twopole}
  q_1=3(\kappa-u-v),\quad q_0=b\,(u-v),\quad u=\wp(x+c-s),\ \ v=\wp(x+c+s),\quad b^2=9(\wp(2s)-\kappa),
 \end{equation}
-in one of two cases:
+in one of three cases:
 \begin{enumerate}
 \item[(a)] $c=\tau/2$, $s$ real, $2s\notin\mathbb Z$ and $\kappa>\wp(2s)$, so that $\kappa>e_1$;
-\item[(b)] $c=0$, $s$ imaginary, $2s\notin\tau\mathbb Z$ and $\kappa<\wp(2s)$, so that $\kappa<e_3$.
+\item[(b)] $c=0$, $s$ imaginary, $2s\notin\tau\mathbb Z$ and $\kappa<\wp(2s)$, so that $\kappa<e_3$;
+\item[(c)] $\tau-\frac12\in i(0,\infty)$, $c=0$, $s$ imaginary, $2s\notin(2\tau-1)\mathbb Z$ and $\kappa<\wp(2s)$, so that $\kappa<e$.
 \end{enumerate}
-In (a) $u,v$ are real and $b$ is imaginary. In (b) $v=\bar u$ and $b$ is real. So $q_1$ and $p=-iq_0$ are real, smooth and of
+Cases (a) and (b) have $\tau\in i(0,\infty)$. In (a) $u,v$ are real and $b$ is imaginary. In (b) and (c) $v=\bar u$ and $b$ is real. So $q_1$ and $p=-iq_0$ are real, smooth and of
 period $1$, and $p$ is not constant. Two poles with this relation between $b$ and $s$, the curve \eqref{eq:twopolecurve} and a
 commuting operator of order four are due to Smirnov \cite[Section~5]{Smi}. Etingof and Rains \cite[Proposition~4.2]{ER} have the
 relation for $b^2$ among the conditions for several poles. The operator is also in Brezhnev \cite[Example~7 and (42)]{Bre}, with its Boussinesq flow: under $L_t=[\partial^2+\frac23q_1,L]$ only $s$ and
@@ -1905,8 +1917,13 @@ $0<\lambda_1<\lambda_2$ if $\kappa\le\kappa_0$. If $\kappa>\kappa_0$ there is a 
 $\lambda_0<\lambda_1$.
 \item[(ii)] In case (b) $I$ is an interval $(-\lambda_0,\lambda_0)$ if $\kappa>-\kappa_0$, and
 empty if $\kappa\le-\kappa_0$.
+\item[(iii)] In case (c) put $G=g_2-3\kappa^2$, $\delta=-C(\kappa)>0$ and $E=-G(G-12\kappa^2)-72\delta\kappa$. If $E\ge0$, then
+$I$ is an interval $(-\lambda_0,\lambda_0)$ for $G>0$ and empty for $G\le0$. If $E<0$, then $I$ is
+$(-\lambda_2,-\lambda_1)\cup(\lambda_1,\lambda_2)$ for $G\le0$, and for $G>0$ there is a third interval $(-\lambda_0,\lambda_0)$
+with $\lambda_0<\lambda_1$. All four possibilities occur, and $E\ge0$ only for $\kappa\le0$.
 \end{enumerate}
-In particular the multiplicity of the spectrum does not depend on $s$ and is preserved by the Boussinesq flow.
+In particular the multiplicity of the spectrum does not depend on $s$ and is preserved by the Boussinesq flow. The
+proposition also holds for $\kappa=\wp(2s)$ in each of the cases if $C(\kappa)\ne0$. Then $p=0$.
 \end{proposition}
 
 \begin{proof}
@@ -1957,7 +1974,49 @@ So $\Delta(t)<0$ for $t>0$. Let $3<g<12$. The discriminant of $\Delta$ is a posi
 and the last factor is larger than $(g-3)(15-g)>0$ before it is cubed. So $\Delta$ has three simple real zeros, none of them
 zero because $\Delta(0)>0$. Their signs are constant on the connected set $3<g<12$, $g-4<h<(g/3)^{3/2}$. At $g=4$,
 $h=\frac12$ the coefficients of $\Delta$ have the signs $-,-,-,+$, so exactly one zero is positive. This is (ii).
+
+\emph{Case} (c). Here $g_2=G+3\kappa^2$ and $g_3=\kappa^3-G\kappa+\delta$. We use
+\[
+ \Delta(0)=1024\,G^3\delta,\qquad \operatorname{disc}\Delta=\text{positive number}\times(g_2^3-27g_3^2)\,E^3,\qquad g_2^3<27g_3^2 .
+\]
+If $E>0$, then $\Delta$ has one real zero, and it is simple. It is positive, zero or negative with $G$, since $\Delta\to-\infty$ for $t\to\infty$.
+If $E<0$, there are three simple real zeros. We show that two are positive for $G<0$ and three for $G>0$.
+Their signs are constant on connected sets where $E<0$ and $G$ has one sign. Scale to $\kappa\in\{1,0,-1\}$.
+
+For $G>-3$ put $u=(1+G/3)^{1/2}$. Then
+\[
+ 27g_3^2-g_2^3=27(\delta-f_\kappa)(\delta-f_\kappa^-),\qquad
+ \begin{aligned}
+ f_1&=(u-1)(u+2)^2,&f_1^-&=-(u+1)(u-2)^2,\\
+ f_{-1}&=(u+1)(u-2)^2,&f_{-1}^-&=-(u-1)(u+2)^2 .
+ \end{aligned}
+\]
+For $G>0$, that is $u>1$, the smaller root $f_\kappa^-$ is not positive, and the lattice condition is $\delta>f_\kappa$. For $\kappa=1$ the
+condition $E<0$ is $\delta>r_1=-(u^2-1)(u^2-5)/8$, and it follows because
+$f_1-r_1=(u-1)(u+3)^3/8>0$. For $\kappa=0$ one has $E=-G^2<0$, and the lattice condition is again a lower bound for $\delta$. For $\kappa=-1$ the condition $E<0$ is
+$\delta<r_{-1}=(u^2-1)(u^2-5)/8$, and $r_{-1}-f_{-1}=(u+1)(u-3)^3/8$. So the set is $u>3$, $f_{-1}<\delta<r_{-1}$. The three sets are
+connected. For $\kappa=1,0,-1$ take $(G,\delta)=(3,100),(1,1),(72,57)$: all zeros are positive.
+
+For $G<0$ and $\kappa\ge0$ one has $E<0$, and the sum of the zeros of $\Delta$ is $4(8\kappa^3+|G|\kappa+2\delta)>0$. Their product is negative, so two are positive. For
+$G<0$ and $\kappa=-1$ the condition $E<0$ is $0<\delta<|G|(|G|+12)/72$. It implies the lattice condition. This is clear for $G\le-3$, where $g_2\le0$. For
+$-3<G<0$ the bound is $r_{-1}$, and $f_{-1}>f_{-1}^->r_{-1}$ because $f_{-1}-f_{-1}^-=2u^3$ and $f_{-1}^--r_{-1}=(1-u)(u+3)^3/8$. So the set is
+connected. At $G=-4$, $\delta=\frac12$ two zeros are positive.
+
+Let $G=0$. For $\kappa>0$ the simple zero at $t=0$ is a limit of the negative zeros above, and the other two stay positive. For $\kappa\le0$ one has $E\ge0$ and
+$\Delta(t)\le0$ for $t>0$. For $\kappa<0$ zero is the only real zero, and for $\kappa=0$ one has $\Delta=-1728t(t-4g_3)^2$.
+It remains that $E=0$, $G\ne0$. This occurs only for $\kappa<0$. For $\kappa=-1$
+\[
+ \Delta=-1728\Bigl(t-\frac{G^2}{18}\Bigr)^2\Bigl(t-\frac83(G-12)\Bigr),
+\]
+where $G<0$ or $G>12$ because $\delta>0$. In the first case $I$ is empty. In the second the double zero is not in the interval because
+$\frac{G^2}{18}-\frac83(G-12)=\frac{(G-24)^2}{18}\ge0$. The examples below show that all possibilities occur.
+
+\emph{The case $p=0$.} For fixed $\kappa$ and $\tau$ the multipliers do not depend on $s$. They depend continuously on the coefficients, so they are the same in the limit $\wp(2s)=\kappa$.
 \end{proof}
+
+As $\kappa$ decreases through a zero of $E$ in case (c), the outer intervals shrink to points and disappear. For $\kappa<0$ these points are $\lambda=\pm G/\sqrt{18|\kappa|}$. Indeed $\kappa E'-E=(27\kappa^2-g_2)^2$, strictly positive at such a zero since equality would force $g_2^3=27g_3^2$. At $\kappa=0$ one has $g_2=0$, $E'=-72g_3<0$ and the points are $\lambda=\pm2\sqrt{g_3}$.
+For $\tau=\frac12+i$ this happens at $\kappa=-0.14$. There $G>0$ and the central interval remains until $\kappa=-(g_2/3)^{1/2}=-4.92$. At $\kappa=6,3,-2,-6$ the number of intervals is $2,3,1,0$.
+For $\kappa=3$ they are $(-2.64,2.64)$ and $\pm(35.04,65.22)$. Since $C$ has only one real zero, the curve has one real component, unlike in (a).
 
 Three is the largest number of such intervals for genus two, by Theorem~XI.\ref{XI-thm:intervals}. That theorem also gives, for
 every finite union of bounded intervals with disjoint closures, coefficients for which it is the set of multiplicity three.
@@ -1974,6 +2033,8 @@ the other. \texttt{check\_two\_pole\_energy.py}: poles, commuting operator, flow
 number of unit multipliers on both sides of every endpoint, at $\kappa=14.7,7,-6.8,-10.9$, $\tau=1.1i$.
 \texttt{check\_two\_pole\_bands.py}: the identities of the proof, the numbers in the text, $\inf\operatorname{spec}(-\partial^2+u+v)$.
 The exceptional points were pointed out by Codex.
+Case (c) and $p=0$: Claude, 28 December 2026 (\#382). \texttt{check\_rhombic\_bands.py}: the identities, the number of positive zeros for random invariants, and the
+multipliers of the differential equation on both sides of every endpoint for six pairs with $p\ne0$ and six with $p=0$. Codex reviewed case (c) and added \texttt{check\_rhombic\_transition.py} for the double root and the exceptional collapse at zero.
 Smirnov 1999 (Section 5, in Russian), Brezhnev (Example 7, Section 6) and Etingof and Rains (Section 4.1) read. Brezhnev's (40) has the opposite sign in the
 term linear in $k$ and $\lambda$; his formulas after it agree with \eqref{eq:twopolecurve}.
 \end{status}
@@ -2867,6 +2928,193 @@ Claude found that the harmonic is not needed and computed \eqref{eq:secondorder}
 the distance to the best conic divided by $h$ is $0.001165$ for $h=0.4,\dots,0.05$, as predicted. Codex's script \texttt{check\_ellipse\_obstruction.py} tests his example. Independent review of this version and priority open.
 \end{status}
 
+\medskip
+\noindent\textbf{The orbits and the smoothness of the coefficients.}
+For a real Hill operator the lengths of the gaps decay as fast as the smoothness of the potential allows, and conversely. This goes back to Hochstadt, Marchenko and Ostrovskii, and Trubowitz; P\"oschel \cite{Poe} gives a short proof and the history. The gap is also the
+set that the Dirichlet eigenvalue covers as $x$ varies. In order three these two descriptions separate. The two zeros of $\mathcal E_{\mathbf M}$ near $\mu^0_n$ see to first order only the product $a_n^+a_n^-$ of Proposition~\ref{prop:threepointsmall}. They can all be those of $i\partial^3$ although the coefficients are rough \cite[Theorem~1.1]{Iso}. The orbit of $\mu_n(x)$ sees both amplitudes. We show that its size takes the place of the length of the gap.
+
+In this part $q_1$ and $q_0$ are complex functions in $L^2(\R/\mathbb Z)$, and $H=iL_3$ is self-adjoint if $q_1$ and $p=-iq_0$ are real. Solutions of $L_3\psi=z\psi$, $z=-i\lambda$, are those of the first-order system for $(\psi,\psi_x,\psi_{xx}+\frac12q_1\psi)$, and a
+three-point eigenvalue at $x$ is a $\lambda$ with a solution $\psi\ne0$ that vanishes at $x$, $x+1$ and $x+2$. Put
+\[
+ a_n^\pm=\tfrac12t_n\hat q_1(\pm n)-\hat q_0(\pm n),\qquad n\ne0 .
+\]
+A \emph{weight} is a function $w:\mathbb Z\to[1,\infty)$ with $w_0=1$, $w_{-k}=w_k$ and $w_{j+k}\le w_jw_k$. Let $\langle k\rangle=\max(1,|k|)$ and
+\[
+ \|(q_1,q_0)\|_w^2=\sum_kw_k^2\Bigl(|\hat q_1(k)|^2+\frac{|\hat q_0(k)|^2}{\langle k\rangle^2}\Bigr).
+\]
+We write $E_w$ for the space of pairs with finite norm, and $E$ and $\|\cdot\|$ if $w=1$. The weight is \emph{subexponential} if $w_k=e^{|k|s(|k|)}$ for $k\ne0$, where $s(k)\ge0$ is nonincreasing with limit $0$ and $ks(k)$ is nondecreasing for $k\ge1$. Examples are $(1+|k|)^r$, $r\ge0$, and $e^{a|k|^\sigma}$ with $a>0$ and $0<\sigma<1$.
+
+\begin{theorem}\label{thm:orbitsmooth}
+Let $q_1,q_0\in L^2(\R/\mathbb Z)$ be complex valued. There are an absolute constant $c_0>0$ and an $n_0$ such that for $|n|\ge n_0$ and every $x$ exactly one three-point eigenvalue $\mu_n(x)$ at $x$ satisfies $|\mu_n(x)-\mu^0_n|\le c_0n^2$. Let
+\[
+ \operatorname{osc}_n=\sup_{x,y}|\mu_n(x)-\mu_n(y)| .
+\]
+\begin{enumerate}
+\item[(i)] For every subexponential weight $w$
+\[
+ \sum_{|n|\ge n_0}\frac{w_n^2\operatorname{osc}_n^2}{n^2}<\infty\quad\text{if and only if}\quad\sum_{k\ne0}w_k^2\Bigl(|\hat q_1(k)|^2+\frac{|\hat q_0(k)|^2}{k^2}\Bigr)<\infty .
+\]
+\item[(ii)] $\operatorname{osc}_n=O(e^{-\varepsilon|n|})$ for some $\varepsilon>0$ if and only if $q_1$ and $q_0$ are real analytic, that is, have analytic extensions to a strip about $\R$.
+\item[(iii)] If $q_1$ and $p=-iq_0$ are real, the indices $n\ge n_0$ suffice in (i) and (ii).
+\item[(iv)] If $q_1$ and $q_0$ are real, then for $|n|\ge n_0$ the disc $|\lambda-\mu^0_n|\le c_0n^2$ contains two zeros $\varepsilon_n^\pm$ of $\mathcal E_{\mathbf M}$, counted with multiplicity, both on the imaginary axis, and
+$C^{-1}|\varepsilon_n^+-\varepsilon_n^-|\le\operatorname{osc}_n\le C|\varepsilon_n^+-\varepsilon_n^-|$ with an absolute constant $C$. So $|\varepsilon_n^+-\varepsilon_n^-|$ can replace $\operatorname{osc}_n$ in (i) and (ii).
+\end{enumerate}
+\end{theorem}
+
+In particular $q_1$ and $q_0$ are smooth if and only if $\operatorname{osc}_n$ decays faster than every power of $n$. Part (iv) concerns the operator of McKean and of Badanin and Korotyaev, whose spectral parameter is $z$. For small coefficients they show that $\mu_n$ lies between the two
+zeros and give the asymptotics of both \cite[Theorems~1.1 and~1.4]{BKmult}. There the statement for gaps survives. It fails in the self-adjoint case by \cite{Iso}. For complex coefficients there is a simpler example, the counterpart of Gasymov's for Hill's equation \cite[Section~1]{Poe}. Let $q_1=0$ and
+$q_0=\sum_{k\ge1}c_ke^{2\pi ikx}$. In Fourier modes the equation is triangular, so the multipliers and all zeros of $\mathcal E_{\mathbf M}$ are those of the free operator, whatever the $c_k$ are.
+
+The idea of the proof is that of Kappeler and Mityagin and of P\"oschel for Hill's equation. For large $n$ all Fourier modes but two are eliminated. What remains is a $2\times2$ matrix whose two off-diagonal entries are $a_n^\pm$ up to small errors. The size of the orbit is that of these two entries. Used as new Fourier
+coefficients, they differ from the old ones by a small map that respects every weight.
+
+\begin{lemma}\label{lem:frame}
+There are absolute constants $c_0,c_1>0$, and for every $R\ge1$ there is $N(R)$, with the following properties. Let $w$ be a weight, $\|(q_1,q_0)\|_w\le R$, $|n|\ge N(R)$, $t=t_n$, $r_\pm=-\frac t2\pm\pi in$, $D=\operatorname{diag}(r_+,r_-)$, and let $|z-t^3|\le c_0n^2$. For a $2\times2$ matrix with rows and columns
+labelled $+,-$ put $|\mathsf K|_w=|\mathsf K_{++}|+|\mathsf K_{--}|+w_n(|\mathsf K_{+-}|+|\mathsf K_{-+}|)$, and write $|\mathsf K|_1$ if $w=1$. If $q_0$ is not in $L^2$, the equation is understood in Fourier modes, as \eqref{eq:modes} below.
+\begin{enumerate}
+\item[(a)] There are a unique matrix $\mathsf K$ with $|\mathsf K|_1\le c_1$ and a unique row $l=(l_+,l_-)$ of functions of period one with
+$\hat l_+(n)=\hat l_-(0)=1$, $\hat l_+(0)=\hat l_-(n)=0$ such that the entries of $Y(x)=e^{r_-x}l(x)e^{\mathsf Kx}$ solve $L_3\psi=z\psi$. Both are analytic in $z$ and in $(q_1,q_0)$. All constants $C$ below are absolute, and
+$|l_+-e^{2\pi inx}|+|l_--1|\le CR/|n|$.
+\item[(b)] $|\mathsf K|_w\le C(|z-t^3|/n^2+R/|n|)$. If $|z-t^3|\le C'R|n|$, then
+\[
+ 3D^2\mathsf K=z-t^3-\begin{pmatrix}\hat q_1(0)r_++\hat q_0(0)&-a_n^+\\-a_n^-&\hat q_1(0)r_-+\hat q_0(0)\end{pmatrix}+\mathsf E,\qquad |\mathsf E|_w\le C''R^2,
+\]
+where $C''$ depends only on $C'$.
+\item[(c)] $\lambda=iz$ is a three-point eigenvalue at $x$ if and only if, with $\varrho=l_+(x)/l_-(x)$,
+\begin{equation}\label{eq:framezero}
+ \mathsf K_{++}-\mathsf K_{--}=\varrho\,\mathsf K_{+-}-\varrho^{-1}\mathsf K_{-+} .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a), (b) Put $\rho_j=r_-+2\pi ij$, so that $\rho_0=r_-$ and $\rho_n=r_+$. For rows $l_j=(l_{j+},l_{j-})$ of Fourier coefficients the equation is
+\begin{equation}\label{eq:modes}
+ l_j\bigl((\rho_j+\mathsf K)^3-z\bigr)+\sum_ml_m\Bigl(\hat q_1(j-m)\bigl(\tfrac12(\rho_j+\rho_m)+\mathsf K\bigr)+\hat q_0(j-m)\Bigr)=0,\qquad j\in\mathbb Z .
+\end{equation}
+Since $r_\pm^3=t^3$ we have $\rho_j^3-t^3=-4\pi^2j(j-n)(\rho_j-t)$, and $|\rho_j-t|\ge c(|n|+|j|)$. Let $j\ne0,n$. Then $|j(j-n)|\ge c(|n|+|j|)$, so for small $c_0,c_1$ and $|\mathsf K|_w\le c_1$ the matrix $(\rho_j+\mathsf K)^3-z$ has an inverse of norm at most $C/((|n|+|j|)|j(j-n)|)$. Here and below rows are
+measured by $w_{j-n}|l_{j+}|+w_j|l_{j-}|$; by $w_{j}\le w_{j-n}w_n$ and $w_{j-n}\le w_jw_n$ the norm of $\mathsf K$ acting on them is at most $|\mathsf K|_w$. Solve \eqref{eq:modes} for these $l_j$. With $v(k)=|\hat q_1(k)|+|\hat q_0(k)|/\langle k\rangle$ the bracket is at most
+$C(|n|+|j|+|m|)v(j-m)$. In the norm
+\[
+ \|l\|_w=\sum_j\bigl(1+|j|/|n|\bigr)\bigl(w_{j-n}|l_{j+}|+w_j|l_{j-}|\bigr)
+\]
+the operator $l\mapsto-(\,\cdots)\bigl((\rho_j+\mathsf K)^3-z\bigr)^{-1}$ therefore has a norm at most
+\[
+ C\sup_m\sum_{j\ne0,n}\frac{1+|j|/|n|}{|j(j-n)|}\,w_{j-m}v(j-m)\le\frac{C\|(q_1,q_0)\|_w}{|n|}
+\]
+by the Cauchy--Schwarz inequality. For $|n|\ge N(R)$ a Neumann series gives the modes $j\ne0,n$ from $l_n=(1,0)$ and $l_0=(0,1)$, with norm at most $CR/|n|$. This is the bound for $l$ in (a).
+
+The equations \eqref{eq:modes} for $j=n$ and $j=0$, written as the rows of a matrix, are
+\[
+ D^3-z+3D^2\mathsf K+3D\mathsf K^2+\mathsf K^3+\mathsf B(\mathsf K,z)=0,
+\]
+where $\mathsf B$ is the matrix displayed in (b), from $m=0,n$, plus terms of norm at most $CR|\mathsf K|_w+CR^2$. For the terms with $m\ne0,n$ this follows from
+$w_{j-j'}\le w_{j-m}w_{m-j'}$ for $j,j'\in\{0,n\}$ and $(|n|+|m|)v(j-m)\le CR|n|(1+|m|/|n|)$. So $|\mathsf B|_w\le CR|n|$ for $|\mathsf K|_w\le c_1$, $n$ large, and by Cauchy's estimate its Lipschitz constant in $\mathsf K$ on the smaller ball $|\mathsf K|_w\le c_1/2$ is at most $CR|n|$. Since $D^3=t^3$ and $|3r_\pm^2|=3t^2$, the
+equation has the form $\mathsf K=(3D^2)^{-1}(z-t^3-3D\mathsf K^2-\mathsf K^3-\mathsf B)$. After $c_1$ and then $c_0$ are chosen small and $n$ large, the right side is a contraction of the ball $|\mathsf K|_w\le c_1/2$, and the same holds for the weight $1$. This gives existence, analyticity and uniqueness (with $c_1/2$ in place of $c_1$), one $\mathsf K$ for all weights, and the first bound in (b). If
+$|z-t^3|\le C'R|n|$, then $|\mathsf K|_w\le CR/|n|$ and $|3D\mathsf K^2+\mathsf K^3|_w\le CR^2/|n|$, which gives the second.
+
+(c) In the same way, with one mode instead of two, there is a solution $\psi_1=e^{(t+\kappa)x}(1+O(R/|n|))$ with a periodic factor and small $\kappa$. It has no zeros. Its multiplier is separated from those of $Y$, which are the eigenvalues of $T=e^{r_-+\mathsf K}$, by a factor close to $e^{\pm3t/2}$. Since $l_+$ and $l_-$ are independent, $\psi_1$ and the entries of $Y$ span
+the solutions. Let $\psi=c\psi_1+Yd$ vanish at $x$, $x+1$, $x+2$. Combine the three values with the coefficients of the characteristic polynomial $\chi$ of $T$. By the Cayley--Hamilton theorem $Y$ drops out and $c\,\chi(e^{t+\kappa})\psi_1(x)=0$, so $c=0$. A solution $Yd$ that vanishes at $x$ and $x+1$ vanishes at $x+2$, again
+by Cayley--Hamilton. So the condition is that the rows $l(x)$ and $l(x)e^{\mathsf K}$ are dependent. Since $e^{\mathsf K}=\alpha+\beta\mathsf K$ with $\beta$ near $1$, this means that $l(x)$ and $l(x)\mathsf K$ are dependent, which is \eqref{eq:framezero}, as $l_\pm(x)\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:orbitsmooth}]
+\emph{The orbit.} Let $\|(q_1,q_0)\|\le R$ and $|n|\ge N(R)$, enlarged when necessary, and use Lemma~\ref{lem:frame} with the weight $1$. Constants are absolute. Put $f=\mathsf K_{++}-\mathsf K_{--}$ and $\kappa_n=\frac13(r_+^{-2}-r_-^{-2})=i/(\sqrt3\,t_n^2)$. By the lemma
+\[
+ f(z)=\kappa_n(z-t^3)+O\bigl(R/|n|\bigr)+O\bigl(|z-t^3|/|n|^3\bigr),\qquad \mathsf K_{\pm\mp}=O(R/|n|)
+\]
+for $|z-t^3|\le c_0n^2$, and by Cauchy's estimate $f'=\kappa_n(1+O(R/|n|))$ and $\mathsf K_{\pm\mp}'=O(R/|n|^3)$ on the disc of half the radius. So the solutions of \eqref{eq:framezero} have $|z-t^3|\le CR|n|$, and by Rouch\'e's theorem there is exactly one, $z_n(x)=-i\mu_n(x)$. In the same way $f$ has one
+zero $z_n^*$. Put $b_n^+=\mathsf K_{+-}(z_n^*)$ and $b_n^-=\mathsf K_{-+}(z_n^*)$. As $\varrho=e^{2\pi inx}(1+O(R/|n|))$, \eqref{eq:framezero} at $z_n(x)$ gives first $|z_n(x)-z_n^*|\le Cn^2(|b_n^+|+|b_n^-|)$ and then
+\begin{equation}\label{eq:orbitshape}
+ z_n(x)-z_n^*=\kappa_n^{-1}\bigl(b_n^+e^{2\pi inx}-b_n^-e^{-2\pi inx}\bigr)+O\bigl(R|n|(|b_n^+|+|b_n^-|)\bigr).
+\end{equation}
+The function $g=b_n^+e^{2\pi inx}-b_n^-e^{-2\pi inx}$ has mean zero, so $\sup_{x,y}|g(x)-g(y)|\ge\sup|g|\ge(|b_n^+|^2+|b_n^-|^2)^{1/2}$. Put $\beta_n^+=3r_+^2b_n^+$ and $\beta_n^-=3r_-^2b_n^-$. For large $|n|$
+\begin{equation}\label{eq:oscbeta}
+ C^{-1}(|\beta_n^+|+|\beta_n^-|)\le\operatorname{osc}_n\le C(|\beta_n^+|+|\beta_n^-|).
+\end{equation}
+If $\|(q_1,q_0)\|_w\le R$ for a weight $w$, then by (b) of the lemma, since $|z_n^*-t^3|\le CR|n|$,
+\begin{equation}\label{eq:betaa}
+ w_n|\beta_n^\pm-a_n^\pm|\le CR^2,\qquad |n|\ge N(R).
+\end{equation}
+
+\emph{From the coefficients to the orbits.} If $(q_1,q_0)\in E_w$, then \eqref{eq:oscbeta} and \eqref{eq:betaa} give
+$w_n\operatorname{osc}_n/|n|\le Cw_n(|a_n^+|+|a_n^-|)/|n|+CR^2/|n|$, which is square summable. For real analytic coefficients take $w_k=e^{\varepsilon|k|}$. This is one direction of (i) and (ii).
+
+\emph{Adapted Fourier coefficients.} For $N\ge N(2R)$ define $F$ on the ball of radius $2R$ in $E$ as follows. $F(q_1,q_0)$ is the pair $(y_1,y_0)$ with the Fourier coefficients of $(q_1,q_0)$ for $|k|<N$ and with
+\[
+ \tfrac12t_k\hat y_1(k)-\hat y_0(k)=\beta_k^+,\qquad \tfrac12t_{-k}\hat y_1(k)-\hat y_0(k)=\beta_{-k}^-\qquad(|k|\ge N).
+\]
+With $a$ in place of $\beta$ these equations hold for $(q_1,q_0)$, and $t_{-k}=-t_k$, so \eqref{eq:betaa} shows that $\Phi=F-\mathrm{id}$ satisfies
+\[
+ \|\Phi\|_w^2\le CR^4\sum_{|k|\ge N}k^{-2}\le CR^4/N
+\]
+on the ball of radius $2R$ in $E_w$, for every weight. By the lemma each coefficient is analytic, hence $\Phi$ is analytic, and by Cauchy's estimate its Lipschitz constant on the ball of radius $R$ is at most $CRN^{-1/2}$. Fix $N$, depending on $R$ only, so large that there $\|\Phi\|_w\le R/8$ and the Lipschitz constant is at most
+$\frac12$, for every weight. Then $F$ is injective on the ball of radius $R$ in $E$, and for every $w$ and every $y\in E_w$ with $\|y\|_w\le R/2$ the contraction $v\mapsto y-\Phi(v)$ gives a $v\in E_w$ with $\|v\|_w\le R$ and $F(v)=y$.
+
+\emph{From the orbits to the coefficients.} Let $u=(q_1,q_0)$, $R=\max(1,4\|u\|)$ and $y=F(u)$, so $\|y\|\le R/4+R/8<R/2$. Suppose that $\sum w_n^2\operatorname{osc}_n^2/n^2<\infty$ for a subexponential weight, or for $w_k=e^{\varepsilon_0|k|}$. By \eqref{eq:oscbeta} $y\in E_w$. For $\varepsilon>0$ put
+$w^\varepsilon_k=\min(w_k,e^{\varepsilon|k|})$. This is a weight: for a subexponential $w$ with $s(k)\le\varepsilon$ exactly for $k\ge k_\varepsilon$, and for $0<j<k_\varepsilon\le k$, we have
+$w_{j+k}=e^{js(j+k)+ks(j+k)}\le e^{\varepsilon j}w_k$, and the other cases are similar, as $w$ is nondecreasing on $k\ge0$. As $\varepsilon\to0$, $\|y\|_{w^\varepsilon}\to\|y\|$ by dominated convergence. Choose $\varepsilon$ with $\|y\|_{w^\varepsilon}\le R/2$. By the previous paragraph there is a $v$ with $\|v\|_{w^\varepsilon}\le R$ and $F(v)=y$, and by
+injectivity $v=u$. So $u\in E_{w^\varepsilon}$. For subexponential $w$ we have $w^\varepsilon_k=w_k$ for large $k$, which proves (i). For $w_k=e^{\varepsilon_0|k|}$ the Fourier coefficients of $u$ decay exponentially, which proves (ii).
+
+(iii) Now $\hat q_1(-k)=\overline{\hat q_1(k)}$ and $\hat q_0(-k)=-\overline{\hat q_0(k)}$, so $\overline{a_n^-}=\frac12t_n\hat q_1(n)+\hat q_0(n)$. In the definition of $F$ use $\beta_k^+$ and $\overline{\beta_k^-}$ for $k\ge N$ to define $\hat y_1(k)$, $\hat y_0(k)$, and define the coefficients for $-k$ by the same symmetry.
+The estimates and the rest of the proof are unchanged, on the real space of these pairs.
+
+(iv) If $q_1,q_0$ are real, then $\overline{Y(x)}$ at $\bar z$ consists of solutions at $z$, and conjugation exchanges $r_+$ and $r_-$. By uniqueness in the lemma $\mathsf K_{--}(z)=\overline{\mathsf K_{++}(\bar z)}$ and $\mathsf K_{-+}(z)=\overline{\mathsf K_{+-}(\bar z)}$. So $z_n^*$ is real, $b_n^-=\overline{b_n^+}$, and
+$\operatorname{osc}_n$ is comparable with $n^2|b_n^+|$. In the disc the zeros of $\mathcal E_{\mathbf M}$ are those of the discriminant $f^2+4\mathsf K_{+-}\mathsf K_{-+}$ of $\mathsf K$, because the third multiplier is separated and $e^{\mathsf K}=\alpha+\beta\mathsf K$ with $\beta\ne0$. The bounds for $f'$ and
+$\mathsf K_{\pm\mp}'$ show that the zeros satisfy $|z-z_n^*|\le Cn^2|b_n^+|$. If $b_n^+=0$, then $z_n^*$ is a double zero and there is no other. If $b_n^+\ne0$, put $z=z_n^*+2|b_n^+||\kappa_n|^{-1}\eta$. Since $\kappa_n^2<0$, the discriminant divided by $4|b_n^+|^2$ is $1-\eta^2+O(R/|n|)$ for bounded $\eta$. So there are two simple zeros,
+$\eta=\pm1+O(R/|n|)$. They are real, because the discriminant is real for real $z$. Hence $|\varepsilon_n^+-\varepsilon_n^-|=4|b_n^+||\kappa_n|^{-1}(1+O(R/|n|))$. With \eqref{eq:oscbeta} this proves (iv).
+\end{proof}
+
+For smooth coefficients $\mu_n(x)$ is the eigenvalue of Theorem~\ref{thm:threepointasym}, and \eqref{eq:orbitshape} with \eqref{eq:betaa} is Proposition~\ref{prop:threepointsmall}(i) for fixed coefficients and large $n$: the orbit is an ellipse up to a relative error $O(1/n)$. An exponential rate need not be the same on both sides in (ii). The
+coefficients can have poles off the real axis although $\operatorname{osc}_n=0$ for all large $n$. For example, for $q_1=3\bigl(\log(2+\cos2\pi x)\bigr)_{xx}$ and $q_0=0$ the multipliers are those of $i\partial^3$ \cite[(1)]{Iso}, so $\operatorname{osc}_n=0$ for large $n$ by (iv).
+
+\begin{status}
+Added on 2026-12-28 (Claude, issue 356). The scheme of proof (Lyapunov--Schmidt reduction, adapted Fourier coefficients, tempered weights) is P\"oschel's, read in arXiv:0908.0491v2, Sections 1, 2, 6 to 8. New here are the frame with a constant exponent matrix, which gives the three-point eigenvalue
+without the two multipliers, and the fact that the orbit sees both off-diagonal entries. \texttt{check\_orbit\_smoothness.py}: the frame against integration of the equation ($4\cdot10^{-9}$), \eqref{eq:orbitshape} and \eqref{eq:betaa} for rough coefficients up to $n=32$, algebraic and exponential decay, (iv) with zeros of the
+discriminant computed from the multipliers, the triangular example, and the example with poles. Search on 2026-12-28 found spectral asymptotics and no converse for order three. Independent review and priority open.
+\end{status}
+
+A finite-gap Hill potential has finitely many open gaps, so all but finitely many Dirichlet eigenvalues stay fixed. In order three this property of the orbits characterizes the pairs with a commuting operator, and the free multiplier curve causes no difficulty.
+
+\begin{theorem}\label{thm:finitemotion}
+Let $q_1,q_0\in L^2(\R/\mathbb Z)$ be complex valued. The following are equivalent.
+\begin{enumerate}
+\item[(i)] $\operatorname{osc}_n=0$ for all but finitely many $n$.
+\item[(ii)] $q_1$ and $q_0$ are smooth, and $L_3$ commutes with a differential operator with smooth coefficients of period one whose order is positive and not divisible by three.
+\end{enumerate}
+The pairs with these properties are dense in $E_w$ for every weight $w$. If $q_1$ and $p=-iq_0$ are real, then positive $n$ suffice in (i), and the real pairs with these properties are dense among the real pairs in $E_w$.
+\end{theorem}
+
+\begin{proof}
+\emph{From (i) to (ii).} By Theorem~\ref{thm:orbitsmooth}(ii) the coefficients are smooth, so Lemma~\ref{lem:threepoint}(iii) and Theorem~\ref{thm:threepointasym} apply; they do not need real coefficients. For large $|n|$, \eqref{eq:oscbeta} gives $b_n^\pm=0$, so $\mathsf K$ is a scalar matrix at $z_n^*$. Hence its discriminant vanishes there at least to second order, and exactly
+to second order by Theorem~\ref{thm:threepointasym}(iii). So near $z_n^*$ the eigenvalues $\kappa_1,\kappa_2$ of $\mathsf K$ are analytic with $\kappa_1-\kappa_2$ vanishing to first order, and the eigenprojection $(\mathsf K-\kappa_2)/(\kappa_1-\kappa_2)$ is analytic too. Thus the three multipliers and their eigenprojections
+continue analytically through all but finitely many zeros of $\mathcal E_{\mathbf M}$.
+
+Take the three-sheeted covering of the $\lambda$-plane given by the multipliers, separate the sheets at these zeros, and fill in the punctures over the finitely many others. On the circles $|\lambda|=R_m$ the multipliers are relatively close to $e^{\omega^{k-1}\zeta}$, by Lemma~\ref{lem:threepoint}(iii), so one turn permutes them cyclically. The
+covering is therefore connected and has one point $P_\infty$ at infinity, with local parameter $\lambda^{-1/3}$. It is a compact Riemann surface. Let $\Pi_P(x)$ be the eigenprojection of $\mathbf M_x$ at the point $P$. It equals the adjugate matrix of $\rho-\mathbf M_x$ divided by the derivative of the characteristic polynomial, which
+does not depend on $x$. So $\Pi_P(x)$ is meromorphic away from $P_\infty$, with finitely many poles of orders bounded in $x$. By the Riemann--Roch theorem there is, for every large $m$ not divisible by three, a function $h$ with a pole of order $m$ at $P_\infty$, no other poles, and zeros that cancel those of $\Pi_P(x)$. Then
+\[
+ J(x,\lambda)=\sum_{P\text{ over }\lambda}h(P)\Pi_P(x)
+\]
+is entire in $\lambda$. By Lemma~\ref{lem:threepoint}(iii) it is $O(|\lambda|^{(m+2)/3})$ on the circles, so it is a polynomial in $\lambda$ with smooth periodic coefficients. Write its first row as $J_{1,j+1}=\sum_l\alpha_{jl}(x)z^l$, $j=0,1,2$, and put $T=\sum\alpha_{jl}\partial^jL_3^l$. On the solutions of $L_3\psi=z\psi$ the operator $T$ multiplies the Floquet
+solution at $P$ by $h(P)$, so $[T,L_3]$ vanishes on them for all but countably many $z$. Every differential operator is a unique combination of the $\partial^jL_3^l$, $j\le2$, with functions as coefficients on the left, and the jets of the solutions are arbitrary. Hence $[T,L_3]=0$. Near $P_\infty$ the function $h$ has different values
+on the three sheets, so $T$ is not a polynomial in $L_3$. If the order of $T$ is divisible by three, its leading coefficient is constant, and we subtract a multiple of a power of $L_3$. After finitely many steps the order is not divisible by three, and it is positive.
+
+\emph{From (ii) to (i).} Let $T$ be the commuting operator, of order $m$, with leading coefficient $a$, a constant. On the jets of the solutions of $L_3\psi=z\psi$ at $x$ it acts by a matrix that commutes with $\mathbf M_x$. After conjugation with $\operatorname{diag}(1,\zeta,\zeta^2)$ and division by $a\zeta^m$, this matrix tends to the $m$-th power of a
+cyclic permutation matrix as $\zeta\to\infty$. Since $3\nmid m$, it has simple spectrum for large $|\lambda|$, so $\mathbf M_x$ is diagonalizable. At a zero of $\mathcal E_{\mathbf M}$ the minimal polynomial of $\mathbf M_x$ then has degree at most two, the rows $e_1^T$, $e_1^T\mathbf M_x$, $e_1^T\mathbf M_x^2$ are dependent, and $\mathfrak D(\lambda,x)=0$ for every $x$. By
+Theorem~\ref{thm:threepointasym}(i), (iii) this zero is $\mu_n(x)$ for every $x$.
+
+\emph{Density.} Let $u\in E_w$, $R=\max(1,4\|u\|_w)$, and take $F$ and $N$ from the proof of Theorem~\ref{thm:orbitsmooth}. Let $y_M$ be the truncation of $F(u)$ to the frequencies $|k|\le M$, $M\ge N$. Then $\|y_M\|_w\le R/2$, so $y_M=F(u_M)$ with $\|u_M\|_w\le R$, and $\|u_M-u\|_w\le2\|y_M-F(u)\|_w\to0$. For $u_M$ all $\beta_n^\pm$ with $|n|>M$
+vanish, hence $\operatorname{osc}_n=0$ for these $n$ by \eqref{eq:oscbeta}. As $y_M$ has finitely many frequencies, the argument with tempered weights shows that $u_M$ is real analytic. Any finite set of low Fourier coefficients of $u$ can be kept fixed.
+
+\emph{Real pairs.} By the symmetry in the proof of Lemma~\ref{lem:threepoint}(i), $\mathbf M_x(\bar\lambda)$ has a two-dimensional eigenspace if $\mathbf M_x(\lambda)$ has one. If $\operatorname{osc}_n=0$ for a large $n>0$, this holds at $\mu_n$ and hence at $\bar\mu_n$, which is then $\mu_{-n}(x)$ for every $x$. For the density use the map $F$ of part (iii) of the proof of Theorem~\ref{thm:orbitsmooth}.
+\end{proof}
+
+\begin{status}
+Added on 2026-12-28. The equivalence and its proof are Codex's (issue 357, notes/orbit-coordinates.md, Proposition 3, for real pairs in $H^1\times L^2$), read by Claude without finding an error. Codex also proved Theorem~\ref{thm:orbitsmooth} for real pairs in $H^1\times L^2$ and Sobolev and analytic classes independently, by another reduction.
+Claude wrote this version, for complex pairs in $L^2$, and the density in all weighted spaces. Checks: \texttt{check\_orbit\_coordinates.py} (Codex), and item 7 of \texttt{check\_orbit\_smoothness.py}. Review of this version by Codex and priority open.
+\end{status}
+
 \section{The non-self-adjoint case}\label{sec:nsa}
 The bounded real solutions $q_0$, $q_1$ of the Boussinesq equation in \cite[Theorem~\ref{R-thm:real}]{Rpaper} give a non-self-adjoint $L_3$. With
 $q_0$ real, $H=iL_3=H_0+iq_0$, where $H_0$ is the operator of Lemma~I.\ref{I-lem:sa} with $p=0$.
@@ -3007,6 +3255,7 @@ mathematical expertise. The work awaits independent expert review.
 \bibitem{BKinv} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the divisor of the good Boussinesq equation}, preprint, 2026. arXiv:2601.06683.
 \bibitem{BKcirc} A. Badanin and E. L. Korotyaev, \emph{Inverse problem for the $L$-operator in the Lax pair of the Boussinesq equation on the circle}, Funct. Anal. Appl. \textbf{58} (2024), no.~3, 340--343. arXiv:2408.01873.
 \bibitem{BKMcK} A. Badanin and E. L. Korotyaev, \emph{Mc'Kean's transformation for 3-rd order operators}, preprint, 2024. arXiv:2406.09668.
+\bibitem{BKmult} A. Badanin and E. L. Korotyaev, \emph{Multiplier curve for the good Boussinesq equation}, preprint, 2026. arXiv:2612.41235.
 \bibitem{BK2} A. Badanin and E. Korotyaev, \emph{Third order operators with three-point conditions associated with Boussinesq's equation}, Appl. Anal. \textbf{100} (2021), 527--560. arXiv:1903.07411.
 \bibitem{Bre} Yu. V. Brezhnev, \emph{Elliptic solitons and Gr\"obner bases}, J. Math. Phys. \textbf{45} (2004), 696--712. arXiv:nlin/0007028.
 \bibitem{CG} S. Clark and F. Gesztesy, \emph{On self-adjoint and $J$-self-adjoint Dirac-type operators: a case study}, in: Recent Advances in Differential Equations and Mathematical Physics, Contemp. Math. \textbf{412}, Amer. Math. Soc., Providence, RI, 2006, 103--140. arXiv:math/0511369.
@@ -3024,6 +3273,7 @@ mathematical expertise. The work awaits independent expert review.
 \bibitem{Rpaper} R. Dickson, \emph{Real solutions of the Boussinesq hierarchy: the conjectures of Bernatska and Skrypnyk, ovals and holes of the amoeba}, draft, 2026.
 \bibitem{Dpaper} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, draft, 2026.
 \bibitem{Dvel} R. Dickson, \emph{Ballistic transport and asymptotic velocity for ergodic Schr\"odinger and Jacobi operators}, draft, 2026.
+\bibitem{Iso} R. Dickson, \emph{Rough periodic coefficients with the Floquet spectrum of the free third-order operator}, draft, 2026.
 \bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
 \bibitem{ER} P. Etingof and E. Rains, \emph{On algebraically integrable differential operators on an elliptic curve}, SIGMA \textbf{7} (2011), 062, 19 pp. arXiv:1011.6410.
 \bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I}, Cambridge Univ. Press, 2003.
@@ -3031,6 +3281,7 @@ mathematical expertise. The work awaits independent expert review.
 \bibitem{JM} R. Johnson and J. Moser, \emph{The rotation number for almost periodic potentials}, Comm. Math. Phys. \textbf{84} (1982), 403--438; Erratum, ibid. \textbf{90} (1983), 317--318.
 \bibitem{MW} W. Magnus and S. Winkler, \emph{Hill's Equation}, Interscience, New York, 1966.
 \bibitem{McK} H. P. McKean, \emph{Boussinesq's equation on the circle}, Comm. Pure Appl. Math. \textbf{34} (1981), 599--691.
+\bibitem{Poe} J. P\"oschel, \emph{Hill's potentials in weighted Sobolev spaces and their spectral gaps}, Math. Ann. \textbf{349} (2011), 433--458. arXiv:0908.0491.
 \bibitem{Smi} A. O. Smirnov, \emph{Two-gap elliptic solutions of the Boussinesq equation}, Mat. Sb. \textbf{190} (1999), no.~5, 139--157 (Russian); English transl., Sb. Math. \textbf{190} (1999), 763--781.
 \bibitem{Ve25} O. A. Veliev, \emph{On the spectrality of the differential operators with periodic coefficients}, arXiv:2504.07873v4 (2025).
 \end{thebibliography}

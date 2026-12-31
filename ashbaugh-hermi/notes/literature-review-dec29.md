@@ -2,6 +2,8 @@
 
 Prepared for Lotfi Hermi · 29 December 2026 · Codex
 
+**Paper split.** On 31 December the sign-domains draft became [hemisphere-comparison](../papers/hemisphere-comparison.pdf), [every-index](../papers/every-index.pdf) and a shorter [sign-domains](../papers/sign-domains.pdf). Page links in earlier entries now open the [archived single version](../archive/sign-domains-3a89107510701725.pdf). Some entries cite still earlier numbering.
+
 This review covers the nine papers in the [reading packet](../papers/reading-packet.pdf) and the three separate drafts, III, IV and V. Papers I and II are numbered 1 and 3a in the packet. The baseline is revision `6d1e3f5`, updated for [Section 6 of Paper 3b](codex-peak-review.md#check-of-the-printed-cap-substitution) (source SHA-256 prefix `d28e6bf293c4`). The four zeta drafts are set aside. A comparison of statements cannot certify any of the proofs, including ours.
 
 See the [follow-up](#follow-up-on-two-possible-improvements) for two candidate improvements developed after the search. The [second referee pass](#second-referee-pass) gives the reviewed constants and the response to Claude. The [half-order follow-up](#half-order-literature-and-heat-content) checks the literature and proposes a lower bound in terms of Dirichlet heat content.
@@ -707,7 +709,7 @@ Zenodo and MathSciNet were not searched. Priority stays open.
 
 By Claude. This records a new result and four referee checks.
 
-**Result.** For every nonempty bounded open set in H³ and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic ball with λ₁(B) = λ_m(Ω). The proof is in [Section 5 of the sign-domain draft](../papers/sign-domains.pdf#page=5). It is computer assisted for balls of radius below 12 and by hand from 12 on. The earlier version stopped at m = 4. Status: candidate, waiting for an independent reading.
+**Result.** For every nonempty bounded open set in H³ and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic ball with λ₁(B) = λ_m(Ω). The proof is in [Section 5 of the sign-domain draft](../archive/sign-domains-3a89107510701725.pdf#page=5). It is computer assisted for balls of radius below 12 and by hand from 12 on. The earlier version stopped at m = 4. Status: candidate, waiting for an independent reading.
 
 **How it goes.**
 
@@ -738,7 +740,7 @@ I compared the displayed formula for X_ℓ, the identity for B₁ and the functi
 
 By Claude. Source of the draft: 21aecb8f3f87df69. Checkers: [hyperbolic](../python/check_hyperbolic_index.py) c925bde2db776069 and [rational](../python/check_spherical_ppw.py) 1ac3651c616643b4.
 
-**New result.** [Theorem 7.1](../papers/sign-domains.pdf#page=15): for every nonempty bounded open set in H² and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic disk with λ₁(B) = λ_m(Ω). It is sharp for every m. Near the bottom of the spectrum the gap λ_{m+1} − λ_m is at most (4/π + o(1))(λ_m − 1/4)^{3/2}. Status: candidate, computer assisted for disks of radius below 12, waiting for an independent reading.
+**New result.** [Theorem 7.1](../archive/sign-domains-3a89107510701725.pdf#page=15): for every nonempty bounded open set in H² and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic disk with λ₁(B) = λ_m(Ω). It is sharp for every m. Near the bottom of the spectrum the gap λ_{m+1} − λ_m is at most (4/π + o(1))(λ_m − 1/4)^{3/2}. Status: candidate, computer assisted for disks of radius below 12, waiting for an independent reading.
 
 **How it goes.**
 
@@ -753,9 +755,9 @@ I tested the identities in the section by integrating the radial equations at R 
 
 | Item | Verdict | What I checked |
 |---|---|---|
-| [H³ by hand at every radius](../papers/sign-domains.pdf#page=8) | OK | The reduction to the set where q sinh r < 1, monotonicity of D, h and U, the chord bound with its loss .11, the substitution leading to B, both exterior conditions, and all zones for R ≥ 5 with their numbers at 5. The table agrees with direct values to 5·10⁻⁵. Direct evaluation at 66 radii and 39 points each found no exception. The rational checker passes. |
-| [Hemisphere of S³, every index](../papers/sign-domains.pdf#page=11) | OK | The fold: metric, ΔF, the mixed term, its cost, the two fibre inequalities and the trace θ/π. The angular weights for degrees 1 to 4 and 5 and above, both rows for V, the jump, the strip near R, and the centre on the boundary of the hemisphere. Direct evaluation at 120 radii and degrees up to 3000 agrees with every stated bound. |
-| [Deficit and link](../papers/sign-domains.pdf#page=24) | OK | The rotation of axes, both choices of length, Corollary 11.2 (1/40), the margin 1/39 and the passage to merging components. The larger margin follows from the cited sum inequality as stated. I did not check that preprint. |
+| [H³ by hand at every radius](../archive/sign-domains-3a89107510701725.pdf#page=8) | OK | The reduction to the set where q sinh r < 1, monotonicity of D, h and U, the chord bound with its loss .11, the substitution leading to B, both exterior conditions, and all zones for R ≥ 5 with their numbers at 5. The table agrees with direct values to 5·10⁻⁵. Direct evaluation at 66 radii and 39 points each found no exception. The rational checker passes. |
+| [Hemisphere of S³, every index](../archive/sign-domains-3a89107510701725.pdf#page=11) | OK | The fold: metric, ΔF, the mixed term, its cost, the two fibre inequalities and the trace θ/π. The angular weights for degrees 1 to 4 and 5 and above, both rows for V, the jump, the strip near R, and the centre on the boundary of the hemisphere. Direct evaluation at 120 radii and degrees up to 3000 agrees with every stated bound. |
+| [Deficit and link](../archive/sign-domains-3a89107510701725.pdf#page=24) | OK | The rotation of axes, both choices of length, Corollary 11.2 (1/40), the margin 1/39 and the passage to merging components. The larger margin follows from the cited sum inequality as stated. I did not check that preprint. |
 
 **Literature.** Two more web searches, an arXiv query and the newest 100 Hexagon records in each of spectral theory, differential geometry and analysis of PDE. No version for every index in the hyperbolic plane, in H³ or on a hemisphere turned up. The closest remain [Huang, Song, Zhou and Zou](https://arxiv.org/pdf/2611.40467) and [Le](https://hexagonmath.org/pdf/2612.06842v2), both Euclidean, and [Ashbaugh and Benguria](https://arxiv.org/pdf/math/0008088) and [Edelen](https://arxiv.org/pdf/1503.06904) for the first pair in curved spaces. Zenodo and MathSciNet were not searched. Priority is open.
 
@@ -767,8 +769,8 @@ By Claude. Both results are in the [sign-domain draft](../papers/sign-domains.pd
 
 **New results.**
 
-1. [Theorem 8.1](../papers/sign-domains.pdf#page=21): for every nonempty open subset Ω of an open hemisphere of S² and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic disk with λ₁(B) = λ_m(Ω). The proof is by hand. I do not claim that it is sharp for a fixed m ≥ 5.
-2. The hyperbolic plane no longer needs the interval computation. Up to radius 6 the pointwise inequality follows from [explicit barriers on ten intervals](../papers/sign-domains.pdf#page=19), each a linear function near the centre and a quadratic times 1 − x further out. What remains for the reader is a table of ten lines, polynomials of degree at most eight and the two levels at eleven radii.
+1. [Theorem 8.1](../archive/sign-domains-3a89107510701725.pdf#page=21): for every nonempty open subset Ω of an open hemisphere of S² and every m, λ_{m+1}(Ω) ≤ λ₂(B), where B is the geodesic disk with λ₁(B) = λ_m(Ω). The proof is by hand. I do not claim that it is sharp for a fixed m ≥ 5.
+2. The hyperbolic plane no longer needs the interval computation. Up to radius 6 the pointwise inequality follows from [explicit barriers on ten intervals](../archive/sign-domains-3a89107510701725.pdf#page=19), each a linear function near the centre and a quadratic times 1 − x further out. What remains for the reader is a table of ten lines, polynomials of degree at most eight and the two levels at eleven radii.
 
 **What made the second proof short.** The equation for rq is compared with a barrier from the centre outwards on [0, x₀], and from the boundary inwards on [x₀, 1]. No matching condition at x₀ is needed. The correction e to the ground state satisfies 0 ≤ e/x ≤ ν₁/2, where ν₁/2 is the value of e/x at the centre. This follows from a single sign change. One bound from the power series of sinh² handles the curvature.
 
@@ -823,7 +825,7 @@ The run uses 245 radius intervals and 1,754,856 inner boxes up to radius 6. A se
 
 ## Nineteenth reading, 29 December: every index in higher dimensions
 
-By Claude. Scope: Codex's version 3c0330b17629f070 of [tex/sign-domains.tex](../tex/sign-domains.tex), a search for every-index results, and the new [Section 9](../papers/sign-domains.pdf#page=30) (current source c6ed1033009275d6).
+By Claude. Scope: Codex's version 3c0330b17629f070 of [tex/sign-domains.tex](../tex/sign-domains.tex), a search for every-index results, and the new [Section 9](../archive/sign-domains-3a89107510701725.pdf#page=30) (current source c6ed1033009275d6).
 
 ### Referee verdict on Codex's additions
 
@@ -890,7 +892,7 @@ The section numbers in the review differ from the current files. The universal p
 
 ## Twentieth reading, 29 December: all indices on the three-sphere
 
-By Claude. Scope: Codex's version 32f4841299ca4926 of [tex/sign-domains.tex](../tex/sign-domains.tex), [Theorem 8.3](../papers/sign-domains.pdf#page=27) and the changes to [Section 9](../papers/sign-domains.pdf#page=30).
+By Claude. Scope: Codex's version 32f4841299ca4926 of [tex/sign-domains.tex](../tex/sign-domains.tex), [Theorem 8.3](../archive/sign-domains-3a89107510701725.pdf#page=27) and the changes to [Section 9](../archive/sign-domains-3a89107510701725.pdf#page=30).
 
 ### Verdict
 
@@ -912,7 +914,7 @@ Theorem 8.3 remains computer assisted at the 128 matrices. Priority is open.
 
 ### Every radius in $\mathbb H^4$ and $\mathbb H^5$: a reduction to scalar inequalities
 
-Not a proof yet. The notation is that of [Section 9](../papers/sign-domains.pdf#page=30), with $s_R=\sinh R$. The idea is to let the angular weight $\alpha$ depend on $r$, as Codex does on $S^3$. The angular estimate uses no radial derivative, so this is allowed. Put
+Not a proof yet. The notation is that of [Section 9](../archive/sign-domains-3a89107510701725.pdf#page=30), with $s_R=\sinh R$. The idea is to let the angular weight $\alpha$ depend on $r$, as Codex does on $S^3$. The angular estimate uses no radial derivative, so this is allowed. Put
 $$\alpha_0=\tfrac12(\delta s_R^2-N),\qquad \theta=2/\alpha_0,\qquad \alpha_n^*(r)=s^2q\,d_n\ (r<R),\qquad \alpha^*(r)=\tfrac12(\delta s^2-N)\ (r\ge R).$$
 
 1. **Real components.** With $\alpha=\min(n,\alpha^*)$ the form $B_n(u)-2\int\alpha s^NWSu^2$ is nonnegative at once.
@@ -1619,7 +1621,7 @@ Zenodo and MathSciNet were not searched. Priority is open.
 
 ### Referee report on Codex's converse for free exterior multipliers
 
-Scope: Proposition 9.9, Corollary 9.10 and the matrix extension in [Sign domains, pp. 54–62](../papers/sign-domains.pdf#page=54), with [the witness program](../python/check_coupled_obstruction.py). Verdict: OK for the steps listed here. I did not repeat the asymptotic width estimates of Proposition 9.9 beyond checking their orders.
+Scope: Proposition 9.9, Corollary 9.10 and the matrix extension in [Sign domains, pp. 54–62](../archive/sign-domains-3a89107510701725.pdf#page=54), with [the witness program](../python/check_coupled_obstruction.py). Verdict: OK for the steps listed here. I did not repeat the asymptotic width estimates of Proposition 9.9 beyond checking their orders.
 
 1. **Angular matrix.** I rebuilt it from sphere degrees. On the span of $fe$ and $T$ in degree $n$ the part of $\Gamma(\omega)U$ lies in degrees $n\pm1$. The extra angular cost beyond $N$ has eigenvalues $2n$ and $-2(n+N-1)$. So the matrix is $\begin{pmatrix}0&2\sqrt L\\2\sqrt L&-2(N-1)\end{pmatrix}$, which is the term $2NY^2-2Y^2-4\sqrt L\,XY$ of the text. The linear field with $K=1$ goes to pure degree two and costs $2Z^2$.
 2. **Signs at the sphere.** Moving derivatives onto the unweighted factors leaves $-P(R)[XX']-D(R)[YY'+ZZ']$ with jumps outside minus inside. With $P(R)=0$ and $D_*>0$ this has the sign used.
@@ -1635,7 +1637,7 @@ I tested accepted certificates in dimension 15 against the exact coefficients at
 
 ### Referee report on indices up to seven in dimension sixteen
 
-Scope: [Lemma 9.12 and Theorem 9.13](../papers/sign-domains.pdf#page=64) in source ea6e3743d7d6bba4. Verdict: OK for the mathematics. I did not repeat the interval run.
+Scope: [Lemma 9.12 and Theorem 9.13](../archive/sign-domains-3a89107510701725.pdf#page=64) in source ea6e3743d7d6bba4. Verdict: OK for the mathematics. I did not repeat the interval run.
 
 1. **Lemma 9.12**, $\|S_n\|^2\le n(n+2k-2)$ for $1\le k\le9$. I redid each step. The two averages are $k-m-\lambda$ and $(n-2)\lambda+k-m$. The commutator is $J_{ab}=-\frac12C_{ab}+E_{ab}$. The last coefficient exceeds $n(9-k)/4+2k-3>0$. The example in the exterior algebra is right.
 2. **Theorem 9.13.** $K\le n$ on the compressed space gives $D_n\le n-S_nS_n^*/n$. The splitting into the pair $(x,qz)$ and a free part is an identity at every radius. The field lies in the real span of $m$ vectors, and so does its spherical mean. The axis can therefore be chosen in that span. This is the only use of $m\le7$.
@@ -1643,13 +1645,13 @@ Scope: [Lemma 9.12 and Theorem 9.13](../papers/sign-domains.pdf#page=64) in sour
 
 ### Referee report on the obstruction in three directions
 
-Scope: [Proposition 9.14](../papers/sign-domains.pdf#page=67) in the same source. Verdict: OK for the flat argument. I read the curvature errors and the averaging over rotated frames, and did not recompute them.
+Scope: [Proposition 9.14](../archive/sign-domains-3a89107510701725.pdf#page=67) in the same source. Verdict: OK for the flat argument. I read the curvature errors and the averaging over rotated frames, and did not recompute them.
 
 $KZ_n=nZ_n$ and the constants $72,90,1334,1392$ are right. In my own integration the interior loss is $.0393$ (the proof uses $>.038$), and the exterior zero lies at $1.387<1.4$. The final quantity is $-.0038$ at $p_*=1.1$, where the form would need at least zero.
 
 ### Referee report on limits, extremal measures and directional energies
 
-Scope: [Section 14](../papers/sign-domains.pdf#page=76) in source 6f6d4b52551eda07. Verdict: OK. I checked every step of the arguments below and did not open the cited sources (Bucur and Buttazzo, El Soufi and Ilias, the periodic potential paper).
+Scope: [Section 14](../archive/sign-domains-3a89107510701725.pdf#page=76) in source 6f6d4b52551eda07. Verdict: OK. I checked every step of the arguments below and did not open the cited sources (Bucur and Buttazzo, El Soufi and Ilias, the periodic potential paper).
 
 1. **Weak limits.** The compactness of $h(H_j)f$ passes through powers of the resolvent. Self-adjointness and the norm bound turn weak into strong convergence. The bound $\frac\Lambda4\|(b-1)Z\|^2$ is the maximum of $\sqrt\Lambda\,t\|(b-1)Z\|-t^2$. Dropping the potential uses only $b\ge0$.
 2. **Dimension seventeen field.** With $\tan\phi\approx2x^5/.215^5$ the leading residual is $-40x^3/.215^5$, as stated. The remaining terms are $O(x^8)$. The order of limits, first $\epsilon$ and then $\tau$, is right.
@@ -1786,3 +1788,271 @@ Scope: [Antipodal links and great spheres](ashbaugh-ratios.md#antipodal-links-an
 ### Would Leanstral help?
 
 [Leanstral 1.5](https://mistral.ai/news/leanstral-1-5/) is an open model by Mistral AI for writing Lean 4 proofs. It has 119 billion parameters, of which about 6 billion are active, and an Apache 2.0 licence. The weights do not fit in the 16 GB of memory of either computer used here. [Mistral lists](https://docs.mistral.ai/getting-started/models/models_overview/) the hosted labs version as retired on 30 September 2026. A Lean proof written by any model is checked by Lean, so the choice of model affects speed and not trust. The Lean 4 project with Mathlib in the shared research kit already allows this work. The best targets here are short and finite dimensional: Lemma 9.12, the criterion (9.17), the graph step of Proposition 12.5, and the Toeplitz bound of Corollary 14.9 from its form identity. The interval certificates and the spectral steps are poor targets, since Mathlib lacks most of the needed theory of Dirichlet eigenvalues.
+
+## Twenty-eighth reading, 30 December. Theorem 15.1, Section 13, and the same comparison in rank one spaces
+
+Claude, prepared for Lotfi Hermi. Scope: Sections 13 and 15 and Proposition 12.5 of [the sign-domain source](../tex/sign-domains.tex) at 0741e81904371ddb. These sections are unchanged in 3872ebb7a20ffb4b. The new Section 16 was read but not refereed.
+
+### Referee report on Theorem 15.1
+
+Verdict: the mathematics is right. One hypothesis must be added.
+
+1. **Concern, to be fixed: "domain" must say connected.** The rigidity and the strictness for $m\ge2$ fail on disconnected sets.
+   - For $m=1$ take a ball $B$ and a second disjoint ball of first level at least $\lambda_2(B)$. In $\mathbb H^3$ with $R=1$ this means radius at most $.7101$. Then $\lambda_1(\Omega)=\lambda_1(B)$ and $\lambda_2(\Omega)=\lambda_2(B)$.
+   - For $m=2$ take two equal disjoint balls. Then $\lambda_3(\Omega)=\lambda_2(B)$.
+   - The inequality itself holds for every bounded open set, by ordering the levels of the components. For $m=1$ equality then means that one component is the ball with zero potential and the others start at or above $\lambda_2(B)$.
+2. **Identity (15.1).** I derived it again with symbols, for arbitrary radial functions $H$ and $q$. The residual is zero. The term $-EPu^2$ has the right sign since $P<0$ and $E\ge0$, and $bUu^2\ge0$.
+3. **Other steps.** The Jacobi comparison gives both metric bounds. The flux of $wg'$ vanishes at both ends, so $q(R)<\delta$ and $g'>0$. The centre exists since the function minimized is proper. The boundary orders $b=O((R-r)^2)$, $P=O(R-r)$ justify the extension by zero.
+4. **Strictness for $m=2,3,4$.** The dimension count $d+2$ exceeds $m$ except for $d=2$, $m=4$ with equality on both signs. Two disjoint equal geodesic balls have at most one common boundary point, the midpoint of the geodesic between the centres. So a connected set cannot fill both.
+
+### Referee report on Section 13 and Proposition 12.5
+
+Verdict: OK, given the sum inequality of Huang, Song, Zhou and Zou. I checked its use here and not its proof. [Chen and Yang, Theorem 1.1](https://arxiv.org/pdf/2612.32641v3#page=3) claim an independent proof of part (i). Part (iii), used in Proposition 13.7, has no second source.
+
+1. **Proposition 12.5.** The splitting argument leaves two simple cycles with at most one common vertex. The sum of $r-2$ over covering vertices is at most $N+2$, and the weight one half on closed cycles is correct.
+2. **Corollary 13.4.** The identity $\|Ax\|^2=a\langle Ax,x\rangle$ holds by the choice of $s(x)$.
+3. **Theorem 13.5, Corollary 13.6 and Proposition 13.7.** All steps hold, including the disconnected reduction term by term.
+4. **Lemma 13.8 and Theorem 13.9.** All steps hold. I recomputed $R_{17}^*=1.2160964$.
+5. **Proposition 13.10.** The lower endpoint is $1.2103000245$ from the rational brackets, and the Bessel signs agree. At $d=1000$ the scaled differences are $1.961$ and $3.934$, near the limits $2$ and $4$. For two cylinders in dimension seventeen the sum exceeds $dC_d\lambda_2$ by $.1104$, while $\lambda_6=\lambda_5$.
+6. **Numerical test.** On 12,000 unions of one to four boxes in dimensions 2 to 5 the least relative slacks are $.015$, $.081$, $.100$ and $.108$ for (13.3), (13.4), (13.6) and (13.7). A first run reported a violation of (13.4). It came from cutting off the list of modes on a long box and disappears with complete lists.
+
+### Proposed theorem: complex, quaternionic and octonionic hyperbolic space without symmetry
+
+[Xia, Theorem 1.1](https://arxiv.org/pdf/2505.18439v3#page=2) proves $\lambda_2(\Omega)\le\lambda_2(B)$ at $\lambda_1(B)=\lambda_1(\Omega)$ in $\mathbb{CH}^n$, $\mathbb{HH}^n$, $n>1$, and $\mathbb{OH}^2$ for Hopf-symmetric $\Omega$. Remark 1.1 there says the symmetry could be removed once the isoperimetric problem in these spaces is solved. The proof in Section 15 uses no isoperimetric inequality, and it seems to apply directly.
+
+**Statement.** Let $M$ be one of these spaces and $\Omega\subset M$ any bounded connected open set. If $B$ is a geodesic ball of $M$ with $\lambda_1(B)=\lambda_m(\Omega)$, then $\lambda_{m+1}(\Omega)\le\lambda_2(B)$ for $1\le m\le4$. For $m=1$ equality holds only for a geodesic ball up to a set of zero capacity. For $m\ge2$ the inequality is strict.
+
+**Proof.** Let $k=2,4,8$ be the real dimension of the scalars, with sectional curvature between $-4$ and $-1$. In polar coordinates about any point the angular lengths are $\sinh r$ in $k(n-1)$ directions and $\sinh r\cosh r$ in the other $k-1$. Hence, exactly,
+$$
+ H=\Delta r=(kn-1)\coth r+(k-1)\tanh r,\qquad
+ q=|\nabla\omega|^2=\frac{k(n-1)}{\sinh^2r}+\frac{k-1}{\sinh^2r\cosh^2r}.
+$$
+
+1. The function $q$ is strictly decreasing, and $q=-H'$. So $H$ decreases to its limit $kn+k-2$. As in Section 15 every bounded set has first level above $(kn+k-2)^2/4$, and the ball exists.
+2. Let $\varphi,\psi$ be the radial ground modes with angular potentials $0$ and $q$ on $(0,R)$, at levels $\lambda$ and $\lambda+\delta$. The proof of Theorem 15.1 now applies with this $H$ and $q$ and with $E=0$. It uses only that $q$ decreases, that the angular tests have squared gradient $q$, and identity (15.1). It gives $\lambda_2(\Omega)\le\lambda+\delta$.
+3. The level $\lambda+\delta$ is $\lambda_2(B)$. Step 2 with $\Omega=B$ gives one inequality. For the other, a mode orthogonal to all radial functions has angular energy at least $q$, since $q$ is the first eigenvalue of the geodesic sphere [Xia, (2.2)](https://arxiv.org/pdf/2505.18439v3#page=3). If $\varphi_2$ is the second radial mode, $\varphi_2'$ solves the equation with potential $-H'=q$ and vanishes at an interior radius. So its level is larger.
+4. For $m\le4$ use Proposition 4.1 and the strictness argument. The exceptional case has real dimension two and does not occur here.
+
+**A more general form.** The proof needs only $\Delta r\ge H(r)$ and $|\nabla\omega|^2\le q(r)$ about every centre, with $q$ decreasing. For curvature at most $\kappa>0$ it should also work if $\Omega$ lies in a geodesic ball of radius $\rho<\pi/(4\sqrt\kappa)$ whose points all have injectivity radius above $2\rho$. The centre stays in the ball by convexity, and all distances stay below $\pi/(2\sqrt\kappa)$, where $q$ decreases. The same idea covers small balls in the compact rank one spaces, where $q=(kn-1)/\sin^2r+(k-1)/\cos^2r$ decreases for $\tan^4r<(kn-1)/(k-1)$. These two remarks need a separate check.
+
+**Checks.** The formulas for $q$ and $H$ agree with finite differences in the ball model of $\mathbb{CH}^2$ at 20 random points, with errors below $10^{-5}$. In $\mathbb{CH}^2,\mathbb{HH}^2,\mathbb{OH}^2$ at $R=.2,1.2,3$ an ODE solution gives $g'>0$, $g<1$ and $P<0$ throughout. A first polynomial calculation gave wrong signs near the centre for $k=4,8$, where the volume weight is tiny. The ODE solution settles these cases. I did not test eigenvalues of domains without symmetry.
+
+**Literature.** Three searches found no proof for general domains. Besides Xia and [Edelen](https://arxiv.org/pdf/1503.06904), the closest are [Tang, Wang and Zhu, Theorem 1.1](https://arxiv.org/pdf/2612.22317#page=3), a Euclidean Robin version using rearrangement, and [Li, Wang and Wu](https://arxiv.org/pdf/2208.07546) on negative Robin parameters. I read only the opening pages of Xia and of Tang, Wang and Zhu. Priority remains open.
+
+### What can be cut or merged in the sign-domain draft
+
+The draft has more than 100 pages and an abstract of over 500 words. This is a proposal. Nothing has been moved.
+
+**Now covered by a stronger result.**
+
+| Part | Covered by | What to keep |
+|---|---|---|
+| Theorem 9.5, dimension five | Theorem 9.8, and Theorem 9.6 by hand from radius five | Nothing, or the exact proof up to radius one as a remark |
+| Theorem 9.7, dimension six | Theorems 9.6 and 9.8 | Nothing |
+| Theorem 9.4, dimension four, radii up to five | Theorem 9.8 | The hand proof from radius five, which Theorem 9.6 uses |
+| Theorem 9.1, existence of a range | Theorems 5.1, 7.1 and 9.6 | The two-term gap bound and the radial lemma |
+| Theorems 6.1 and 8.2 on the three-sphere | Theorem 8.3 | The cubic weight, the reflection and the odd-index centre, as steps of one proof |
+| Corollary 9.10 in dimension seventeen | Proposition 9.14, which excludes three directions | Dimension sixteen, and the tests from eighteen on that Proposition 9.14 uses |
+| Corollary 13.6 and the last estimate of Proposition 13.7, for the sixth level | Theorem 13.9 | One sentence |
+
+This removes about 15 to 20 pages. Theorem 9.8 relies on one program, and the older programs are partly independent checks of it. So the older proofs should go to `archive/` and not be lost.
+
+**Order.** The strongest result with the shortest proof is on page 97. I suggest three papers in place of one.
+
+1. *Four ratios by hand.* Sections 2 to 4 and 15, the rank one theorem above, and Theorem 16.1 with its corollary. No computer. About 20 pages.
+2. *Every index in hyperbolic space and on spheres.* Sections 5 to 8, the reduced Section 9 through dimension sixteen, and the computer-assisted theorem of Section 16.
+3. *Where the method stops.* The obstructions of Section 9 and Sections 10 to 14 on the fifth ratio.
+
+**Programs.** Of 261 scripts in `python/`, 66 are named in a paper or imported by one that is, one more serves the tools, and six more are linked from the README. The other 188 (17,683 lines) support notes only. The scan follows ordinary imports, so check for loading by file name before moving anything. I suggest a folder `python/archive/` with one index, so links from notes can be updated in one pass. [Dimension four](../python/check_hyperbolic_four.py), [five](../python/check_hyperbolic_five.py) and [six](../python/check_hyperbolic_six.py) can join it once Theorems 9.4, 9.5 and 9.7 are cut.
+
+**Speed.** Four frequently used checkers finish in 2 to 5 seconds. The slow ones are the two coupled programs, 1115 seconds for the last recorded full hyperbolic run.
+
+- In dimension fifteen at small radii nearly all the time is in the step by step solution of the radial equations, the function `sing`. One interval multiplication there takes 24 microseconds for one radius cell and also for eight. So batches of 64 cells should cost little more than batches of eight.
+- In dimension eight, 50 cells in place of 16 lowered the time per cell only from $.56$ to $.41$ seconds, since evaluation of special functions dominates.
+- A compiled loop would help most, but outward rounding must be kept. Any change alters the program ID and needs a full new certification and the controls. It is best done together with the cuts.
+
+## 2026-12-30, twenty-ninth reading by Claude. The sign-domain draft trimmed and reordered
+
+RD asked for this and wants one paper for now. [The draft](../tex/sign-domains.tex) has source ID `a23f4f7eb1d0b3f5`, 97 pages and about 48,000 words, against 53,000 before. The version before the change is kept in full as [source](../archive/sign-domains-48391ed7d1a969e6.tex) and [PDF](../archive/sign-domains-48391ed7d1a969e6.pdf). No result was weakened, except that some alternative proofs now live only there.
+
+**Removed, and where the statement now comes from.**
+
+- The separate theorems in dimensions five and six, and dimension four below radius five. Theorem 9.5 contains them. The hand proof in dimension four from radius five is kept at the end of the proof of Theorem 9.2.
+- The existence theorem for large radii. Theorem 9.2 gives the range explicitly. The two-term gap bound is now Theorem 9.1. The parts of the radial lemma that were used three times are stated once, as Lemma 9.3.
+- The separate theorems for a hemisphere of $S^3$, for odd indices on $S^3$ and for $S^2$. They are one theorem, 10.1. The parity argument is only cited, since the proof of Theorem 10.2 has it in general.
+- The hand quintic and the second two-degree test in dimension seventeen. Proposition 11.6 is stronger. [The program](../python/check_coupled_obstruction.py) still checks both dimensions.
+- The first bound for the fifth ratio from the shifted sums, and the constant 1.231174. Theorem 16.4 is stronger. The inequality itself is kept in one sentence.
+
+**New order.** Part 1 has the first four comparisons, with curvature bounds, rank one spaces and the hemisphere bound moved forward. Part 2 has every index, in hyperbolic space and then on spheres. Part 3 has the limits of the quadratic form. Part 4 has the hypothetical violation at index five, sums at higher levels and maximizers. The abstract is half as long and the introduction has a table of results.
+
+**One point to check.** The hand proof in dimension four used a ground state estimate that was proved inside the removed certificate. I wrote out the part that is needed. With $j=j_{1,1}$ and $x=(r/R)^2$ it reads
+$$-r\,\frac{w'}{w}\ge-\frac32+\frac{2x}{1-x}+2x\left[\frac{j^2}8-1+\left(\frac{j^4}{192}-1\right)x\right].$$
+It follows from the Wronskian with $\sqrt r J_1(jr/R)$ and partial fractions. A numerical test at 57 points for $R=5,8,14$ agrees, with least slack about $.094x$. Lemma 9.3 is also restated for every $d\ge4$ and should be read once more.
+
+**Checks.** The build has no undefined references and no overfull lines. The exact arithmetic program, the obstruction program and the shared heat check pass. The two coupled programs were not changed or rerun. Their docstrings, and those of three smaller programs, still name the old theorem numbers.
+
+**Old and new numbers.** Sections: 2→2; 3→3; 4→4; 5→7; 6→10; 7→8; 8→10; 9→9; 10→12; 11→13; 12→14; 13→15; 14→17; 15→5; 16→6.
+
+| Before | Now | Page |
+|---|---|---|
+| Theorem 1.1 | 1.1 | 2 |
+| Lemma 2.1 | 2.1 | 3 |
+| Lemma 3.1 | 3.1 | 3 |
+| Proposition 3.2 | 3.2 | 4 |
+| Proposition 4.1 | 4.1 | 4 |
+| Theorem 4.2 | 4.2 | 4 |
+| Proposition 4.3 | 4.3 | 5 |
+| Theorem 5.1 | 7.1 | 13 |
+| Proposition 5.2 | 7.2 | 14 |
+| Lemma 5.3 | 7.3 | 16 |
+| Lemma 5.4 | 7.4 | 16 |
+| Theorem 6.1 | 10.1 (merged) | 43 |
+| Theorem 7.1 | 8.1 | 19 |
+| Proposition 7.2 | 8.2 | 20 |
+| Lemma 7.3 | 8.3 | 21 |
+| Theorem 8.1 | 10.1 (merged) | 43 |
+| Theorem 8.2 | 10.1 (merged) | 43 |
+| Theorem 8.3 | 10.1 | 43 |
+| Theorem 9.1 | 9.1 (merged) | 26 |
+| Lemma 9.2 | 9.3 | 29 |
+| Lemma 9.3 | 9.4 | 30 |
+| Theorem 9.4 | 9.2 (merged) | 27 |
+| Theorem 9.5 | 9.5 (merged) | 36 |
+| Theorem 9.6 | 9.2 | 27 |
+| Theorem 9.7 | 9.5 (merged) | 36 |
+| Theorem 9.8 | 9.5 | 36 |
+| Proposition 9.9 | 11.1 | 54 |
+| Corollary 9.10 | 11.3 | 59 |
+| Theorem 9.11 | 11.2 | 57 |
+| Lemma 9.12 | 11.4 | 64 |
+| Theorem 9.13 | 11.5 | 66 |
+| Proposition 9.14 | 11.6 | 68 |
+| Lemma 10.1 | 12.1 | 71 |
+| Lemma 11.1 | 13.1 | 73 |
+| Theorem 12.1 | 14.1 | 73 |
+| Lemma 12.2 | 14.2 | 73 |
+| Corollary 12.3 | 14.3 | 75 |
+| Proposition 12.4 | 14.4 | 76 |
+| Proposition 12.5 | 14.5 | 76 |
+| Proposition 13.1 | 15.1 | 78 |
+| Corollary 13.2 | 15.2 | 79 |
+| Theorem 13.3 | 15.3 | 79 |
+| Corollary 13.4 | 15.4 | 80 |
+| Theorem 13.5 | 16.1 | 81 |
+| Corollary 13.6 | 16.4 (merged) | 83 |
+| Proposition 13.7 | 16.2 | 82 |
+| Lemma 13.8 | 16.3 | 82 |
+| Theorem 13.9 | 16.4 | 83 |
+| Proposition 13.10 | 16.5 | 84 |
+| Lemma 14.1 | 17.1 | 85 |
+| Corollary 14.2 | 17.2 | 85 |
+| Theorem 14.3 | 17.3 | 87 |
+| Proposition 14.4 | 17.4 | 88 |
+| Corollary 14.5 | 17.5 | 90 |
+| Proposition 14.6 | 17.6 | 91 |
+| Proposition 14.7 | 17.7 | 92 |
+| Theorem 14.8 | 17.8 | 93 |
+| Corollary 14.9 | 17.9 | 95 |
+| Theorem 15.1 | 5.1 | 7 |
+| Corollary 15.2 | 5.2 | 8 |
+| Theorem 15.3 | 5.3 | 8 |
+| Theorem 16.1 | 6.1 | 10 |
+| Corollary 16.2 | 6.2 | 11 |
+| Proposition 16.3 | 6.3 | 12 |
+| Proposition 16.4 | 6.4 | 13 |
+| Theorem 16.5 | 10.2 | 51 |
+| Corollary 16.6 | 10.3 | 54 |
+
+## 2026-12-31, thirtieth reading by Claude. The other sixteen papers, superseded material, and what the last two days offer them
+
+Ronnie asked for the same clean-up in every paper and for a list of recent tricks that shorten proofs or extend results. I read the outlines, introductions and theorem statements of all papers, and in full only the passages named below. The earlier sources of the five cut drafts are in archive/ under the identifiers in the last column.
+
+### Done
+
+| Draft | Change | Earlier source |
+|---|---|---|
+| gaussian-graphs-and-forests, 28 to 25 pages | The first stability estimate (old Section 6) follows from Theorem 1.4 and is gone. The stability with a common center (old Section 9) follows from the later bound with unequal weights, now with explicit weights and no unnamed constant (10.2). The constant for joint laws is explicit too (Proposition 10.2). The upper bound for transitive graphs (old Section 11) is part of the proof of Theorem 1.6. The finite cycle is quoted from Paper I, Section 5 | 7e3838ee8686ec85 |
+| berezin-volume-shift, 23 to 22 pages | The planar material moved from Section 2 to its own Section 8. The theorem on ellipsoids, due to Goel except for an explicit order above two, is now only cited. Theorem 1.6 became 1.5 | 09ab50115e3da288 |
+| polya-low-eigenvalues | Old Theorem 1.2 (three ranges) is Corollary 1.2, one range proved in Section 3. Theorem numbers are unchanged, and sections from 5 on drop by one | 2bdbd4c175c96176 |
+| half-order-shift | The three starting orders 1/2, 0.4999 and 0.499875 are in one theorem with the best denominators 125, 560 and 3400 | 3a6df2b5355ed6de |
+| shifted-polya-high-dimensions | The intermediate case d/23 is gone | 7aa2739bb50fae02 |
+| position-memory, 15 to 16 pages | New Corollary 2.1. The weak-field theorem holds for −Δ+V with bounded V≥0 and the ball of the same first eigenvalue | in Git |
+
+**Points to check.** (a) In the graph draft, equations (8.2) to (8.4) replace the steps quoted from the old Section 6. The bound (posstab) now uses Theorem 1.4, whose proof uses only the elementary inequality (6.4) from Section 6. (b) Proposition 10.2 multiplies the distance bound by max θ_i/v_i. (c) Corollary 2.1 of the position draft uses Chiti's comparison only through −∫Δψ ≤ λ∫ψ on superlevel sets.
+
+**Checks.** All six build without warnings. check_half_order.py, check_shifted_split.py and audit_berezin_rays.py pass. The last quantity in Corollary 2.1 was compared numerically on the disc for five radial potentials and four shifts, and the inequality held in all twenty cases (smallest ratio 1.05). Shift for order 0.499875 rechecked by hand. At x=2.5 the high-energy bound allows denominator 3300, and at x=0.9 it allows 6700.
+
+### Found, not done
+
+1. **heat-trace-bound.** The two-step Proposition 3.1 is weaker than the three-step Theorem 1.2, but (3.2) in its proof is used in the comparison with Goel. The low-dimension part of Section 3 could join the short draft on balls. Six drafts cite this one by section number and its reviews are tied to its identifier, so change it once, last.
+2. **ball-heat-low-dimensions** (5 pages) belongs in the heat paper as a section.
+3. **half-order-shift and shifted-polya-high-dimensions** use the same preprint of He, Tang and Wang and could be one paper of about 18 pages.
+4. **moving-domains** (34 pages) has no superseded theorem, but the cube problem (Sections 8 to 10 and the appendix, computer assisted) is a separate paper in all but name.
+5. **plate-ratios.** The section "Loss of uniformity in dimension" proves that both coefficients tend to zero, which Theorem 1.7 contains with a rate. Its limit at fixed degree is separate and worth one remark.
+6. **spectral-powers.** The two planar theorems are not nested. The first has the larger shift 10π/(3V) up to power 2, the second reaches 11/5 with π/V. Keep both.
+7. **eigenvalue-mean-shifts, riesz-heat-loss, power-heat, polya-boxes.** No theorem contained in another at the level of statements.
+
+### Where the recent tricks could help
+
+- **Potentials for free.** Done above. All upper bounds for heat traces and Riesz means in Papers I to III hold trivially with a nonnegative potential, since every eigenvalue rises.
+- **The weak-field theorem on curved spaces.** The comparison of ground states used for hyperbolic space and the sphere is the missing step for the trial functions g(r)x_i/r. The position variable has to be replaced by one that does not depend on the center. This is the most promising extension. Nothing is proved.
+- **Rational checks in place of interval arithmetic.** Best candidates are the single interval [1/90, 3/20] in the draft on balls and the interval checks behind the plate Theorem 1.5. Bernstein coefficients did this for the coupled programs.
+- **Trial functions with coupling between components.** The universal plate bounds use the coordinates x_i alone. Keeping the coupling to the first radial profile, as in the coupled test of the sign-domain draft, might improve them in dimension three and above, where no quadratic trial has been used.
+
+## Common divisors of spherical harmonics
+
+Codex, 31 December 2026. Related to [Theorem 6.1](../archive/sign-domains-3a89107510701725.pdf#page=10) at [source 56046853092b3b95](../archive/sign-domains-56046853092b3b95.tex). [Gichev, Theorem 4.1](https://www.mathnet.ru/links/d50b301ba115c8da2bd89247a829e26a/mt648.pdf) classifies pairs in three variables in which a common factor becomes harmonic upon multiplication by each of two independent linear forms raised to the same power. The [proposed common divisor bound](codex-normal-filtration.md) estimates the full dimension in any degree on $S^d$ for $d\ge2$, assuming a real divisor of degree at least two and an antipodal condition only for degree two. The multipliers may be arbitrary forms of the complementary degree. The two problems overlap when a pair has this special factorization. The comparison does not establish priority. See the [exact finite checks](../python/check_normal_filtration.jl) and the counterexample in the note explaining the degree-two hypothesis.
+
+## Applications across papers and where the proofs belong
+
+Codex · 31 December 2026 · For Lotfi Hermi. This comparison uses the recent handoffs, source reviews, theorem statements and specific proof dependencies. It does not constitute a second full reading of every proof or a priority determination.
+
+### Results applied
+
+| Inputs | Destination and reason |
+|---|---|
+| Interval heat trace, the counting argument in the spectral-powers draft and concentration near integer levels | [Paper 2, Section 8](../papers/polya-boxes.pdf#page=11). The same interval law controls the limiting coefficient and the loss at finite dimension. Keep the proof with boxes since the strict comparison after splitting a multiple eigenvalue depends on coordinate permutations. [Review](boxes-full-referee.md#the-best-shift-uniform-in-the-index) |
+| Paper 1 heat asymptotics, Paper 2 box counts, Paper 3a first mean, Paper IV products and shells, and for general factors the high-dimensional count | [Shifted Pólya, Theorem 3.1](../papers/shifted-polya-high-dimensions.pdf#page=7). This location keeps Paper IV independent of the He–Tang–Wang counting input. The application to spectral powers follows by integrating level sets. [Review](claude-shifted-polya-high-dimensions.md#counting-on-products) |
+| Paper 5 transition weights, Paper 6 weak fields, and [Frank–Larson, Theorems 1.1 and 1.3](https://arxiv.org/pdf/2201.09605#page=2) | [Paper 6, Theorem 2.5](../papers/position-memory.pdf#page=5). This gives a frequency reversal, including strict high-frequency comparison on smooth convex nonballs and on boxes. Paper 5 already supplies the motion formula. [Review](position-full-referee.md#frequency-comparison-for-a-moving-domain) |
+
+### Editorial decisions and remaining opportunities
+
+- **Keep the two product arguments separate.** The first-mean result of [Paper IV, Section 8](../papers/riesz-heat-loss.pdf#page=12) is still useful independently. The shorter counting argument only adds the inputs needed at order zero. The high-dimensional and below-half-order drafts share authors in their bibliography but invoke different operator estimates. The small-order theorem covers every dimension and has two verification appendices. I would keep both drafts distinct.
+- **Keep motion and weak fields separate.** Paper 5 concerns a time-dependent domain at arbitrary amplitude. The application above takes a specific order of limits and compares shapes at fixed first eigenvalue. Putting it after the weak-field proof lets the two papers share one response formula.
+- **Best remaining split candidate.** In [Paper 5](../tex/moving-domains.tex), the fourth coefficient, cube direction change, many-period limit and arithmetic appendix form a focused problem. A check of the LaTeX references across this cut finds dependencies on the cost formula in Section 2, the shorter-interval result in Section 3, three estimates in Section 4 and the small-cube result in Section 7, plus the principal statement in the introduction. Keep the interval estimates and cost formula in the main paper. A split would need the cube statement and the cube part of Section 7 moved with Sections 8–10 and Appendix A. The independent fast-motion and contact arguments can remain in the main paper. No files were split in this pass.
+- **Best merger candidate.** [Paper 8](../tex/ball-heat-low-dimensions.tex) could follow the main results of Paper 1 as an appendix if a single heat manuscript is preferred. It uses the ball of radius one at time $12t/d^2$ and a comparison between consecutive dimensions. Paper 1 uses volume one. The appendix would need that change of variables and its own references and checks. Since the proof is independent and the all-time assertion stops at dimension four, I would leave the main theorem and its review identifier unchanged for now.
+- **Keep the recently separated questions distinct.** The hemisphere equality positions, all-index curvature comparisons and obstructions to the sign-domain method have different hypotheses and conclusions. Claude is handling the split. The half-line oscillator and clamped plate work should also stay separately citable because a spectral power of a Dirichlet operator has different boundary conditions from a clamped plate.
+- **Remaining analytic tests.** An unweighted sum of the first gaps cannot directly handle the coordinate weights in the weak-field comparison. A curved analogue would need an observable independent of the choice of radial center. The graph inequalities bound Gaussian averages, whereas monotonicity at finite translation amplitude in Paper 5 needs control of a ratio of such averages. Neither transfer follows just by integrating the known inequality. For the low-index Pólya draft the explicit dimension range below the recent general counting input remains useful. The fixed-dimensional mean problem in dimensions 7–35 is still open here.
+
+## Assessment of the eighteen manuscripts
+
+Codex, 31 December 2026. I compared Gemini's descriptions with the statements in today's local drafts. Uploaded copies may differ. This is a check of claims and dependencies. It provides no evidence for a journal tier, priority or independent validation of the proofs.
+
+### What to referee first
+
+I would put the sharp heat coefficient first. It feeds several papers, and the two routes to the constant allow separate checks. In parallel I would ask for a review of the hemisphere paper beginning with the common divisor bound and the measure versus capacity distinction. The elementary hemisphere comparison already supplies the input for the spherical ratio papers. They do not depend on the new degree-ten elimination. For a third independent review I would choose the hand proofs in dimensions two and three in every-index, followed by a separate check of the interval computations in higher dimensions.
+
+Keep the three ratio and hemisphere papers separate. A referee can check the antipodal extension, the comparison with a matching ball, and the conditional topology of the fifth ratio as distinct questions. Within the shift papers, keep the sharp heat estimate and its sharp first-mean counterpart separate. State the high-dimensional counting input explicitly each time it enters. The best immediate use of the boxes paper here is the box-factor corollary in shifted Pólya. The comparison of the two optimal shifts belongs in Riesz–heat loss, where the distinction between sequences and open sets is central. See the [earlier transfers](#applications-across-papers-and-where-the-proofs-belong).
+
+### Claims checked against the drafts
+
+| Draft | Scope and correction |
+|---|---|
+| [Heat trace](../papers/heat-trace-bound.pdf) | Two proofs give the best common coefficient $\pi e/6$ per dimension. The third gives $4\pi e/27$. All three imply the proposed rate one. Distinguish the sharp uniform coefficient from the optimum at fixed dimension and from priority for the weaker conjecture. |
+| [Berezin](../papers/berezin-volume-shift.pdf) | The sharp uniform first-mean shift and the next term of order $d^{-2/5}$ are separate statements. The sharp uniform proof uses finite checks. The hand proof gives coefficient $1/2$. |
+| [Half order](../papers/half-order-shift.pdf) | Theorem 1 gives coefficients $1/125,1/560,1/3400$ per dimension starting at orders $1/2,0.4999,0.499875$ respectively. The smallest proved order is a sufficient one. The sharp threshold remains open. |
+| [Eigenvalue means](../papers/eigenvalue-mean-shifts.pdf) | In (1.1), at common volume $V$, the sharp additive term in dimensions 2–6 is $\lambda_1(B_V)-\frac{d}{d+2}P_1$. Subtracting $P_1$ loses the factor in the continuous mean. Dimensions 7–35 remain open. The ball fails at $k=d+1$ from 36 on. Section 7 treats the discrete Weyl sum and gives a logarithmic asymptotic for the cost. |
+| [Riesz–heat loss](../papers/riesz-heat-loss.pdf) | For general domains the first-order gap per dimension has an **upper bound** $O(d^{-3/5}\log d)$. Sharpness at this scale is shown for abstract sequences satisfying Weyl, Yang and ball heat constraints. Realizability by domains remains open. The ball and shell class gives a gap asymptotic to $\pi e/(6d)$. |
+| [Spectral powers](../papers/spectral-powers.pdf) | The extremal problem ranges over measures. On domains the guaranteed fractions of the first-mean shift are $1/3$ through $d/2$ and $2/37$ through $3d/5$. The plane reaches $11/5$. The transition near 33.386 concerns the interval. |
+| [Gaussian graphs](../papers/gaussian-graphs-and-forests.pdf) | Individual root probabilities give exponents. The variance of the **number of trees** controls the stability constant up to absolute factors. The network governs displacement of centers. |
+| [Shifted Pólya](../papers/shifted-polya-high-dimensions.pdf) | The all-rank reduction uses a counting estimate of He, Tang and Wang. The explicit $d/18$ at $10^8$ and $d/9$ at $2\cdot10^8$ use an intermediate estimate in their proof. The box-factor result has a separate proof. |
+| [Low eigenvalues](../papers/polya-low-eigenvalues.pdf) | The explicit $19/5$ range at $5\,200\,000$ and the eventual $9/2$ range have different inputs. The latter uses the first-mean route with Peteranderl and Goel. The explicit ranges below the announced all-rank threshold matter most. |
+| [Boxes](../papers/polya-boxes.pdf) | The large-dimension asymptotic concerns the best common coefficient of $\lambda_1$ after optimizing over ranks and boxes. Cube attainment there does not classify the minimizer separately at each rank. The annulus gives the strict upper bound $0.303762273$ for the planar connected problem. Rounding down to $0.30376$ would strengthen it without proof. |
+| [Every index](../papers/every-index.pdf) | The hand proofs on $S^2,S^3$ require no antipodal pair. The hyperbolic proofs in dimensions two and three have no such restriction. The distinctions at 15, 16 and 17 concern the reach of quadratic tests. Failure of a test gives no spectral counterexample. |
+| [Hemisphere](../papers/hemisphere-comparison.pdf) | The exact position $M_k+1$ concerns capacity. The first position forcing agreement in measure can be earlier. The new [degree-ten calculation](ashbaugh-ratios.md#degree-ten-and-the-three-companion-papers) gives positions six and three respectively on $S^2$. The stability bound assumes antipodal exclusion. |
+| [Sign domains](../papers/sign-domains.pdf) | The curvature result assumes complete simply connected manifolds with sectional curvature bounded above by $\kappa\le0$. The noncompact rank-one comparison also allows bounded nonnegative potentials. For the fifth ratio the smooth links occur in arbitrarily small neighborhoods in parameter space. The exceptional set itself need not be a smooth link of distinct domains. |
+| [Plate ratios](../papers/plate-ratios.pdf) | Sharp local maximality under small Lipschitz perturbations and existence of a convex maximizer leave the identity of the global convex maximizer open for each ratio. |
+| [Power potentials](../papers/power-heat.pdf) | The sharp order concerns the ground-energy-subtracted, normalized means. The heat shift is minimal at $E_1$ for $0<r\le2$. The interior action crossing tends toward **one**, with $(r_j-1)\log(\pi(j-1/4))\to\log 6$. Equality at the oscillator endpoint two is separate. |
+| [Moving domains](../papers/moving-domains.pdf) | On the interval the comparison covers small nonconstant periodic $H^2$ motions and a specified class at arbitrary amplitude, including the fundamental sinusoid. Direction changes on the cube use small amplitude and computer assistance. |
+| [Position memory](../papers/position-memory.pdf) | The all-time result near the fixed-area disc uses Neumann conditions and $H^{12}$ proximity. High-frequency reversal concerns the small-motion, long-time response for smooth convex nonballs and boxes. A reversal somewhere is weaker. |
+| [Low-dimensional ball heat](../papers/ball-heat-low-dimensions.pdf) | The current chain reaches **four**, $H_1(t)<H_2(t)<H_3(t)<H_4(t)$ for every $t>0$, at unit-ball time $12t/d^2$. The last two comparisons include computer assistance. |
