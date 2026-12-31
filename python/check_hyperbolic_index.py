@@ -6,12 +6,17 @@ is positive on 0 <= r <= R, that R^2 X_1 is positive there too, and that the two
 The boxes cover R = 0, where everything is the Euclidean limit. The draft has a proof by hand for every R in that section, so this part is an independent check.
 The hand proof in the hyperbolic plane uses only the levels at eleven radii from this file (level_table). The flow certificate below 6 and
 the test from 6 to 12 check the plane inequality independently of that proof. The lemma behind the flow certificate is recorded in
-notes/literature-review-dec29.md, eighteenth reading. Run with --quick for the level table and a comparison of the formulas with direct values.
+notes/literature-review-dec29.md, eighteenth reading. The four-space certificate covers 3 <= R <= 10 by radial log derivatives. Run with --four alone for that part.
+Run with --quick for the level table and a comparison of the formulas with direct values.
 """
+from functools import lru_cache
 import sys, time
 from fractions import Fraction as Q
 from multiprocessing import Pool
 from flint import acb, arb, ctx, fmpq
+
+if not __debug__:
+    raise RuntimeError("Run the check with assertions enabled.")
 
 ctx.prec = 80
 PI = arb.pi()
@@ -261,9 +266,144 @@ def compare_plane():
     print('plane: flow formulas against the radial equations, largest relative difference', '%.1e' % worst); return worst < 1e-2
 
 
+# ---------------------------------------------------------------- hyperbolic four-space
+def hyper4(r, k, n, deriv=False):
+    z = acb(-((r / 2).sinh() ** 2))
+    u = arb(3) / 2 + n
+    a = acb(u, k)
+    b = acb(u, -k)
+    f = z.hypgeom_2f1(a, b, acb(2 + n)).real
+    if not deriv:
+        return f
+    assert f > 0
+    return (
+        u * r.coth()
+        - r.sinh()
+        / 2
+        * (u * u + k * k)
+        / (2 + n)
+        * z.hypgeom_2f1(a + 1, b + 1, acb(3 + n)).real
+        / f
+    )
+
+
+@lru_cache(None)
+def four_frequency(R, n):
+    # The second scaled frequency is at least 2 pi in either radial equation.
+    r = ball(R)
+    lo, hi = bisect(lambda x: hyper4(r, x / r, n), Q(3), Q(53, 10), 36)
+    assert hi - lo < Q(1, 10**10)
+    return hull(ball(lo), ball(hi))
+
+
+@lru_cache(None)
+def four_slope(R, t, n):
+    r = ball(R)
+    v = r * hyper4(r * ball(t), four_frequency(R, n) / r, n, True)
+    assert v.is_finite(), (R, t, n)
+    return v
+
+
+def four_cell(l, h):
+    L, H = ball(l), ball(h)
+    R = hull(L, H)
+    a, b = [hull(four_frequency(l, j), four_frequency(h, j)) for j in range(2)]
+    gap = (b * b - a * a) / (R * R)
+    lam = arb(9) / 4 + (a / R) ** 2
+    c = ball(Q(13, 5)) * lam / gap
+    theta = 2 / c
+    if not (
+        gap > 0
+        and c > 3
+        and lam - 2 > gap * (1 + ball(Q(1, 2)).cosh())
+        and gap * (L - ball(Q(3, 20))).sinh() ** 2 > 3 * (c + 1)
+        and gap
+        > theta * (lam + 9 * L.coth() * (L.coth() - 1)) + (3 + c / 2) / L.sinh() ** 2
+        and (a / L) ** 2 < 2
+    ):
+        return None
+    count = 0
+
+    # U and V are decreasing in both scaled distance and ball radius.
+    def test(x, y, level):
+        nonlocal count
+        X, Y = ball(x), ball(y)
+        t = hull(X, Y)
+        if H * Y <= ball(Q(1, 2)) or H * (1 - X) <= ball(Q(3, 20)):
+            return True
+        if x == 0 or y == 1:
+            return split(x, y, level)
+        r = t * R
+        C = R * r.coth()
+        S = (R / r.sinh()) ** 2
+        U = hull(four_slope(h, y, 0), four_slope(l, x, 0))
+        V = hull(four_slope(h, y, 1), four_slope(l, x, 1))
+        # Second derivative enclosure, linear interpolation of the difference
+        u1 = 3 * S / 4 - a * a - U * U
+        v1 = 15 * S / 4 - b * b - V * V
+        second = -6 * C * S - 2 * V * v1 + 2 * U * u1
+        lo = (
+            min(low(four_slope(h, i, 1) - four_slope(l, i, 0)) for i in [x, y])
+            - abs(second).upper() * (Y - X) ** 2 / 8
+        )
+        if lo > 0 and (
+            lo**2 > S
+            or (
+                (c + 1) * lo**2 - (c - 3) * S + (2 * C - 4 * U) * lo > b * b - a * a
+                and (c + 1) * lo + C - 2 * U > 0
+            )
+        ):
+            count += 1
+            return True
+        return split(x, y, level)
+
+    def split(x, y, level):
+        if level >= 12:
+            return False
+        mid = (x + y) / 2
+        return test(x, mid, level + 1) and test(mid, y, level + 1)
+
+    if test(Q(0), Q(1), 0):
+        return count
+    return None
+
+
+def four_interval(arg):
+    l, h, depth = arg
+    n = four_cell(l, h)
+    if n is not None:
+        return 1, n
+    assert depth < 13, (l, h, depth)
+    m = (l + h) / 2
+    u, v = four_interval((l, m, depth + 1))
+    a, b = four_interval((m, h, depth + 1))
+    return u + a, v + b
+
+
+def verify_four():
+    # Negative control. The second exterior inequality fails at 2 for this c.
+    assert four_cell(Q(2), Q(2)) is None
+    assert four_frequency(Q(10), 1) < ball(Q(359, 100))
+    results = [four_interval((Q(j, 8), Q(j + 1, 8), 0)) for j in range(24, 80)]
+    radii, interior = map(sum, zip(*results))
+    print(
+        "four-space, 3 <= R <= 10:",
+        radii,
+        "radius boxes,",
+        interior,
+        "interior boxes certified",
+    )
+    four_slope.cache_clear()
+    four_frequency.cache_clear()
+
+
 if __name__ == '__main__':
+    if "--four" in sys.argv:
+        verify_four()
+        sys.exit(0)
     start = time.time(); good = compare(); good = compare_plane() and level_table() and good
     if '--quick' not in sys.argv:
+        verify_four()
         jobs = [(a + i * h, a + (i + 1) * h, w, 6) for a, b, h, w in RANGES for i in range(int((b - a) / h))]
         with Pool(8) as pool: res = pool.map(run, jobs[::-1], chunksize=1)
         bad = sum((r[2] for r in res), [])
