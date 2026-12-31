@@ -1,0 +1,307 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ee}{\mathrm e}
+\title[Heat traces of power potentials]{The optimal energy shift for the heat trace of a power potential on the half-line}
+\date{Draft of 29 December 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+We ask when subtracting the ground energy makes the heat trace of a Dirichlet power potential increasing after classical normalization. For $x^r$ we obtain the full range $0<r\le2$ by proving a stronger inequality for Riesz means of order at least three. For the linear and quadratic potentials the Riesz result holds down to the optimal order one. For powers above two no constant heat shift suffices. The proof bounds the errors in the classical action at each eigenvalue and averages the resulting staircase. It also gives a sharp bound on the thermal energy above the classical mean.
+\end{abstract}
+\maketitle
+
+\section{The energy shift}
+Let $H_r=-\partial_x^2+x^r$ on $x>0$ with Dirichlet condition at zero, $r>0$. Write $E_1<E_2<\cdots$ for its eigenvalues, and put
+\[
+ \gamma=\tfrac12+\tfrac1r,\quad Z(t)=\sum_{j\ge1}\ee^{-tE_j},
+ \quad U(t)=-(\log Z)'(t),\quad W_a(t)=t^\gamma\ee^{at}Z(t).
+\]
+Scaling position and momentum gives the classical partition function
+\[
+ C_rt^{-\gamma},\qquad C_r=(4\pi)^{-1/2}\int_0^\infty\ee^{-x^r}\,dx.
+\]
+Its mean energy at inverse temperature $t$ is $\gamma/t$.
+
+\begin{theorem}\label{main}
+For $0<r\le2$ and $t>0$,
+\begin{equation}\label{energy}
+ 0<U(t)-\gamma/t<E_1 .
+\end{equation}
+Consequently $W_a$ is increasing on $(0,\infty)$ exactly for $a\ge E_1$. For $r>2$ no real $a$ makes $W_a$ increasing, and $U(t)-\gamma/t$ is unbounded above near zero.
+\end{theorem}
+
+The lower inequality holds for every $r>0$. It follows from the commutator method of Harrell and Stubbe \cite[Corollary 2.7 and Proposition 3.1]{HS} with the virial identity. We give the short calculation for strictness. The upper inequality reverses the monotonicity after a shift. The linear potential arose in the study of a limiting boundary response in \emph{Local maximality of the ball for two clamped plate eigenvalue ratios}, in the section on the Airy limit. The quadratic endpoint is immediate from the odd oscillator levels $4j-1$, which give $W_{E_1}(t)=t/(1-\ee^{-4t})$.
+
+We obtain the shifted bound from a stronger assertion for truncated powers.
+\begin{theorem}\label{riesz}
+For $0<r\le2$ and $\sigma\ge3$, the function
+\[
+ M_\sigma(z)=z^{-\gamma-\sigma}\sum_{j\ge1}(z-E_j+E_1)_+^\sigma
+\]
+is strictly decreasing for $z>0$. For $r=1,2$ the exact range of positive orders with this property is $\sigma\ge1$.
+\end{theorem}
+
+The key estimate places each eigenvalue within a bounded distance of its index when measured in units of classical action. Section~\ref{phase} gives these bounds including the singular slope at the origin when $r<1$. Section~\ref{avg} uses the average error of an integer part to control the derivative. Section~\ref{end} proves the converse and the lower inequality. Section~\ref{first} treats order one by a spacing argument.
+
+\section{Classical action at the eigenvalues}\label{phase}
+Write
+\[
+ P(E)=\frac1\pi\int_0^{E^{1/r}}\sqrt{E-x^r}\,dx
+ =\frac{I_r}{\pi}E^\gamma,\qquad I_r=\int_0^1\sqrt{1-u^r}\,du,
+ \qquad A=P(E_1).
+\]
+We use the usual half-line oscillation theorem. The potential tends to infinity, so the form domain embeds compactly in $L^2$ by the potential bound on the tail. The $j$th eigenfunction has $j-1$ interior zeros. For $x\ge E_j^{1/r}$ it has constant sign and is strictly decreasing in absolute value by convexity of the decaying branch. On each nodal interval there is exactly one stationary point, before the turning point, by strict concavity after choosing the positive sign.
+
+\begin{lemma}\label{actions}
+For all $j\ge1$ we have
+\[
+ \begin{array}{c|c|c}
+ &P(E_j)& A\\ \hline
+ r\ge1 & j-1/2<P(E_j)\le j & A>1/2\\
+ 0<r<1 & j-1<P(E_j)<j+1/20 & A>1/2 .
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Fix $E=E_j$, let $u$ be the eigenfunction with $u'(0)>0$, and set
+\[
+ k=\sqrt{E-x^r},\qquad s=\int_0^x k\,dx,\qquad
+ S=\pi P(E),\qquad g=-\frac{k_x}{2k^2}=\frac{r x^{r-1}}{4k^3}
+\]
+on the allowed interval. Subscripts denote derivatives. The continuous angle $\theta=\arg(u_s+\mathrm i u)$ starts at zero and satisfies
+\[
+ \theta_s=1-g\sin(2\theta).
+\]
+At zeros and stationary points the angle crosses each successive multiple of $\pi/2$ in the positive direction. The first stationary point has $s\ge\pi/2$, proving $A>1/2$. To bound the action at subsequent ones, put $D=\theta-s$. Two equivalent identities are
+\[
+ D_s=-g(\sin^2\theta)_s-g^2\sin^2(2\theta)
+     =g(\cos^2\theta)_s-g^2\sin^2(2\theta).
+\]
+Where $g$ increases, integration of the second identity shows that $D$ cannot increase between successive stationary points. This proves the first lower bound since $g$ increases for $r\ge1$ and the last stationary point has angle $(j-1/2)\pi$.
+
+For $0<r<1$, $g$ first decreases and then increases, as follows by differentiating its formula. On the decreasing part $D\le0$ by the first identity, since $g\sin^2\theta\to0$ at zero. On the increasing part, up to its first stationary point of $u$, the angle can gain at most $\pi/2$ relative to $s$. Indeed $D$ can increase only from a stationary point to the next zero, over an angular interval of length $\pi/2$, and at most one such partial interval occurs before the first stationary point on this part. Thereafter the second identity applies between stationary points. Thus at the last stationary point $D\le\pi/2$, giving $S>(j-1)\pi$.
+
+For the upper bounds put $w=\sqrt{k}\,u$. Direct differentiation gives
+\[
+ w_{ss}+(1+Q)w=0,\qquad Q=g_s-g^2
+ =\frac{r(r-1)x^{r-2}}{4k^4}+\frac{5r^2x^{2r-2}}{16k^6}.
+\]
+The continuous angle $\varphi=\arg(w_s+\mathrm i w)$ satisfies $\varphi_s=1+Q\sin^2\varphi$. Its limits at $0,S$ are $0,j\pi$ since $w$ has the same interior zeros and vanishes at the turning point like a nonzero multiple of $(S-s)^{1/6}$. For $r\ge1$, $Q\ge0$, giving $S\le j\pi$.
+
+For $r<1$ the negative part of $Q$ is confined to an initial interval. There set $h=r x^r/k^2<4(1-r)/5$. By Cauchy--Schwarz,
+\[
+ \frac{s^2}{x^2 k^2}\le 1+\frac{h}{1+r},\qquad
+ s^2|Q|\le (1+h)\left(\frac h4-\frac{5h^2}{16}\right)\le\frac3{40}.
+\]
+For $h\le1/2$ use $1+h\le3/2$ and a quadratic maximum of $1/20$. For $h\ge1/2$ the product decreases. On this initial interval $0\le\varphi\le s$ by the crossing direction at zero and $\varphi_s\le1$. Thus the total loss of angle there is bounded by
+\[
+ \frac3{40}\int_0^\infty \frac{\min(s^2,1)}{s^2}\,ds
+ =\frac3{20}<\frac{\pi}{20}.
+\]
+The angle gains relative to $s$ on the remaining interval. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{ground}
+For $1\le r\le2$, $A>33/50$.
+\end{lemma}
+\begin{proof}
+First the ground energy $L$ for $r=1$ exceeds $23/10$. Indeed the second energy is at least $(9\pi/4)^{2/3}>7/2$ by Lemma~\ref{actions}. For the normalized trial function proportional to $x\ee^{-x^2/4}$ the mean and variance of $H_1$ are
+\[
+ m=\tfrac34+2\sqrt{2/\pi},\qquad v=\tfrac38+3-8/\pi-\sqrt{2/\pi}.
+\]
+Here $H_1$ acts on the trial function by multiplication by $3/2+x-x^2/4$. Thus $2.34<m<2.35$ and $v<0.04$. Averaging $(H_1-L)(H_1-7/2)\ge0$ yields $L\ge m-v/(7/2-m)>23/10$.
+
+For a normalized ground state of $H_r$ write $K$ for kinetic energy and $\langle\cdot\rangle$ for spatial expectation. Dilation gives $K=rE_1/(r+2)$ and $\langle x^r\rangle=2E_1/(r+2)$. Minimizing $\lambda^2 K+\lambda^{-1}\langle x\rangle$ over dilations gives $K\langle x\rangle^2\ge4L^3/27$. Jensen's inequality therefore gives
+\[
+ A\ge \frac{2L^{3/2}}{3\sqrt3\pi}\sqrt{\frac{r+2}{r}}\,
+ (1+r/2)^{1/r} I_r .
+\]
+Concavity in $r$ gives $1-u^r\ge(1-u)(1+(r-1)u)$ on $[1,2]$. Taking the chord lower bound for $\sqrt{1+v}$ on $[0,1]$ gives $I_r\ge(2/3)(1+b(r-1))$ with $b=2(\sqrt2-1)/5$. The logarithmic derivative of $\sqrt{(r+2)/r}(1+r/2)^{1/r}$ is $-\log(1+r/2)/r^2\le-(\log2)/4<-b$, by concavity of the logarithm. The product with $1+b(r-1)$ is therefore minimized at $2$. Substitution gives $A\ge8L^{3/2}(1+b)/(9\sqrt3\pi)>33/50$.
+\end{proof}
+
+\section{Averaging the counting error}\label{avg}
+For $0<r\le2$ the function $P$ is convex. Use the shifted action $y=P(E)-A$, so the ground state has $y=0$. Write
+\[
+ y_j=P(E_j)-A,\quad N(y)=\#\{j:y_j\le y\},\quad
+ T=3E_1/z,\quad v(y)=T\big((1+y/A)^{1/\gamma}-1\big).
+\]
+Then $v(y_j)=3(E_j-E_1)/z$, and $v$ is increasing and concave. Define
+\[
+ q(v)=\big(\gamma-(\gamma+3)v/3\big)(1-v/3)_+^2,\qquad F(y)=q(v(y)).
+\]
+The negative logarithmic-scale derivative $-z\,d/dz$ of the normalized cubic mean in Theorem~\ref{riesz} is $z^{-\gamma}\sum_j F(y_j)$. Since
+\[
+ q'(v)=(1-v/3)_+\big((\gamma+3)v/3-\gamma-1\big),
+\]
+$F$ decreases convexly from $\gamma$ to $-\delta$ on $[0,Y]$, where
+\[
+ v(Y)=3(\gamma+1)/(\gamma+3),\qquad \delta=4/(\gamma+3)^2 .
+\]
+Indeed $q$ is convex and decreasing up to its minimum, and $v$ is concave. Beyond $Y$, $F$ increases to zero and stays there.
+
+\begin{lemma}\label{stair}
+Suppose $j-a\le P(E_j)\le j+b$ for each $j$, and set $D=1+b-A\ge0$. Then
+\begin{equation}\label{master}
+ \sum_j F(y_j)\ge I+(A-\tfrac12-b)\gamma
+ -(a+\tfrac12+b)\delta
+ +\tfrac12\big(\gamma-F(\min(D,Y))\big),
+\end{equation}
+where
+\begin{equation}\label{integral}
+ I=\int_0^\infty F(y)\,dy
+ = A\gamma(\gamma-1)\int_0^\infty (1+x)^{\gamma-2}(1-Tx/3)_+^3\,dx .
+\end{equation}
+In \eqref{master} one may add $\delta/2-T/(32\gamma A)$ to the right side.
+\end{lemma}
+\begin{proof}
+Use $x=E/E_1-1$ and $q(Tx)=\gamma f(x)+xf'(x)$ with $f(x)=(1-Tx/3)_+^3$. Integration by parts gives \eqref{integral}. Set $R=N-y$. Integration by parts, including the ground atom at zero, gives
+\[
+ \sum_jF(y_j)= I+\int_0^\infty R(y)(-F'(y))\,dy .
+\]
+Since $R\le A+a$, the part beyond $Y$ costs at most $(A+a)\delta$. On $[0,D)$ we have $R\ge1-y\ge1-D$. For $y\ge D$, $y_j\le j-1+D$ gives
+\[
+ R(y)\ge 1-D-\{y-D\},
+\]
+where braces denote fractional part. On $[D,Y]$ when nonempty the weighted mean of this fractional part against the nonnegative decreasing weight $-F'$ is at most $1/2$. Indeed the integral of $\{w\}-1/2$ from zero to any nonnegative endpoint is nonpositive, so integration by parts proves the assertion. Thus up to $Y$ we can use the bound $1/2-D$ in the integral and add $1/2$ up to $\min(D,Y)$. Since $\int_0^Y(-F')=\gamma+\delta$, the result follows.
+
+To refine the estimate beyond $Y$, use $N(y)\le\lfloor y+A+a\rfloor$. The integral of $1/2-\{y+A+a\}$ over any interval is at most $1/8$, since a periodic primitive has range $[0,1/8]$. The superlevel sets of $F'$ on this tail at positive heights are intervals. Indeed on $v(Y)<v<3$ the function $q'(v)$ is a positive quadratic arch. Multiplication by $v'(y)$, proportional to $(T+v)^{1-\gamma}$, preserves unimodality here. The sign of the logarithmic derivative in $v$, after multiplication by $v-v(Y)$, is the sign of
+\[
+ 1-\frac{v-v(Y)}{3-v}-(\gamma-1)\frac{v-v(Y)}{T+v},
+\]
+which decreases strictly. Also $\max_{v\ge v(Y)}q'(v)=1/(\gamma+3)\le1/4$ and $v'\le T/(\gamma A)$. Integration over the superlevel intervals therefore gives
+\[
+ \int_Y^\infty R F'\,dy\le (A+a-1/2)\delta+\frac{T}{32\gamma A}.
+\]
+This proves the refinement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{riesz}]
+First take order three. Put $\rho=T/\gamma$. Since $v(D)\ge\rho\log((1+b)/A)$ and $q(v)\le\gamma\ee^{-v}$, we have
+\begin{equation}\label{extra}
+ F(\min(D,Y))\le\gamma(A/(1+b))^\rho .
+\end{equation}
+This includes $D>Y$ since $F(Y)<0$.
+
+For $1\le r\le2$ use $a=1/2$, $b=0$ in Lemma~\ref{stair}. Here $\gamma\ge1$, $\delta\le1/4$ and $A>33/50$ by Lemma~\ref{ground}. If $\rho\le2/3$, the refined bound gives
+\[
+ \gamma^{-1}\sum_jF(y_j)\ge A-\tfrac12-\tfrac18-\frac1{48A}>0.
+\]
+If $\rho\ge2/3$, the first bound with \eqref{extra} gives
+\[
+ \gamma^{-1}\sum_jF(y_j)\ge A-\tfrac14-\tfrac12 A^{2/3}>0,
+\]
+since the last expression increases on $[33/50,1]$ and is positive at its left endpoint.
+
+For $0<r<1$ take $a=1$, $b=1/20$. Then $\gamma>3/2$, $A>1/2$ and $\delta\le16/81$. By \eqref{master} and \eqref{extra}, with $h=\min(\rho,1)$,
+\[
+ \gamma^{-1}\sum_j F(y_j)
+ \ge I/\gamma+A-b-\tfrac12(A/(1+b))^h-(a+\tfrac12+b)\delta/\gamma .
+\]
+The terms involving $A$ outside $I$ are increasing in $A$ since $h\le1$. Taking $A=1/2$ there and using $1-w^h\ge h(1-w)$ for $0<w<1$, the right side is at least
+\[
+ I/\gamma+\frac{11}{42}h-\frac1{20}-\frac{31}{20}\frac{32}{243}.
+\]
+This is positive for $\rho\ge1$. For $\rho\le1$ use $(1+x)^{\gamma-2}\ge(1+x)^{-1/2}$ and Jensen's inequality for the probability density $(4T/3)(1-Tx/3)_+^3$, of mean $3/(5T)$. We obtain
+\[
+ I/\gamma\ge\frac{3A(\gamma-1)}{4\sqrt{T(T+1)}}
+ \ge \frac{3/16}{3\rho/2+1/2}.
+\]
+The second bound uses $\sqrt{T(T+1)}\le T+1/2$ and monotonicity of $(\gamma-1)/(\gamma\rho+1/2)$ in $\gamma$. The arithmetic-geometric mean inequality gives
+\[
+ \frac{3/16}{3\rho/2+1/2}+\frac{11}{42}\rho
+ \ge 2\sqrt{\frac{11}{336}}-\frac{11}{126}>\frac{27}{100}.
+\]
+This proves strict positivity in the remaining case.
+
+For $\sigma>3$, integrate the cubic mean at $uz$ against $u^{\gamma+3}(1-u)^{\sigma-4}\,du$ on $(0,1)$. The beta integral yields the normalized mean of order $\sigma$ times $\mathrm B(4,\sigma-3)$, proving strict decrease.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{main}]
+Let $M_3$ denote the normalized cubic mean. The Laplace integral gives
+\[
+ W_{E_1}(t)=\frac16\int_0^\infty\ee^{-u}u^{\gamma+3}M_3(u/t)\,du .
+\]
+The derivative is strictly positive by the cubic case just proved. Indeed Lemma~\ref{actions} gives $M_3(z)+|zM_3'(z)|=O(1+z^{-\gamma})$, justifying differentiation.
+\end{proof}
+
+\section{The converse and the unshifted trace}\label{end}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Lemma~\ref{actions} gives $\#\{j:E_j\le E\}=P(E)+O(1)$ for all $r>0$. Thus all differentiated heat sums converge for positive time and
+\[
+ t^\gamma Z(t)=C_r+O(t^\gamma)\qquad(t\downarrow0),
+\]
+by integration against the counting function. The constant follows by interchanging integration in the action integral and the Laplace transform. Also $U(t)\to E_1$ as $t\to\infty$. Since $(\log W_a)'=a+\gamma/t-U(t)$, no shift less than $E_1$ can suffice.
+
+For $r>2$ the wall gives a larger correction than any constant shift. Golden--Thompson on a finite interval, followed by domination by the free half-line Dirichlet heat kernel and passage to the limit, gives
+\[
+ t^\gamma Z(t)
+ \le C_r-\frac{t^\gamma}{\sqrt{4\pi}}
+ \int_0^\infty\ee^{-z^2-t^{1+r/2}z^r}\,dz.
+\]
+Indeed the free diagonal is $(4\pi t)^{-1/2}(1-\ee^{-x^2/t})$ and $x=\sqrt t\,z$ in the reflected term. Finite interval Dirichlet eigenvalues decrease to the half-line ones by the form core property. The subtracted term is asymptotic to $t^\gamma/4$. Since $\gamma<1$, $W_a(t)<C_r=W_a(0+)$ for all sufficiently small positive $t$ for any fixed $a$. A finite upper bound on $U-\gamma/t$ near zero would give an increasing $W_a$ there, a contradiction.
+
+For completeness let $u_i$ be normalized real eigenfunctions, $X_{ij}=\langle xu_i,u_j\rangle$, $p_i=\ee^{-tE_i}$. Expansion of $(H_r-E_i)xu_i=-2u_i'$ and an integration by parts give
+\[
+ \sum_j(E_j-E_i)|X_{ij}|^2=1,\qquad
+ \sum_j(E_j-E_i)^2|X_{ij}|^2=4\|u_i'\|_2^2=2E_i/\gamma .
+\]
+The last identity follows by dilation. These operations are justified by exponential decay of each eigenfunction on the forbidden tail, by comparison once $x^r-E_i\ge1$. For absolute summation split at $j=i$. The negative part of the first sum is bounded by $E_i\|xu_i\|_2^2$. The latter norm grows at most polynomially in $E_i$ by splitting at $x=(E_i+1)^{1/r}$ and using the exponential comparison with $\|u_i\|_\infty^2\le2\|u_i'\|_2$ there. Thus the sums may be paired to obtain
+\[
+ Z(t)=\sum_{i<j}(p_i-p_j)(E_j-E_i)|X_{ij}|^2
+ <\frac t2\sum_i p_i\sum_j(E_j-E_i)^2|X_{ij}|^2
+ =\frac{t}{\gamma}Z(t)U(t).
+\]
+The strict inequality is the trapezoid bound for the exponential, and some off-diagonal entry is nonzero by the first sum. This proves the lower bound.
+\end{proof}
+
+\begin{corollary}
+For $0<r<2$ both constants in \eqref{energy} are optimal. For $r=2$ the optimal lower constant is $1$.
+\end{corollary}
+\begin{proof}
+The upper endpoint follows from the ground state limit. For $\gamma>1$ the counting estimate above gives $\log(t^\gamma Z(t))=\log C_r+O(t^\gamma)$. By the mean value theorem its derivative tends to zero along a sequence tending to zero. For $r=2$ the excess equals $1+2\coth(2t)-1/t$, which is greater than $1$ and tends to $1$ at zero.
+\end{proof}
+
+\section{Order one at the linear and quadratic potentials}\label{first}
+The following criterion also gives a test at the other powers. Write $d_n=E_{n+1}-E_1$ for $n\ge0$ and $\alpha=1/\gamma\le1$.
+\begin{lemma}\label{firsttest}
+The function $M_1$ decreases strictly if and only if
+\begin{equation}\label{atlevels}
+ \sum_{k=0}^n d_k\le\frac{n+1}{1+\alpha}d_n\qquad(n\ge1).
+\end{equation}
+It suffices that $d_n/n^\alpha$ be nondecreasing for $n\ge1$.
+\end{lemma}
+\begin{proof}
+On $(d_n,d_{n+1})$ the derivative has the sign of $(1+\gamma)\sum_{k=0}^n d_k-\gamma(n+1)z$. Thus the right limits at the levels decide the assertion, by continuity. Under the sufficient condition concavity of $x^\alpha$ and the trapezoid inequality give
+\[
+ \sum_{k=0}^n d_k/d_n\le\sum_{k=0}^n(k/n)^\alpha
+ \le n/(1+\alpha)+1/2\le (n+1)/(1+\alpha).
+\]
+\end{proof}
+
+\begin{proof}[Proof of the order assertion in Theorem~\ref{riesz}]
+For the oscillator $d_n=4n$. For the linear potential the energies are the positive zeros in $x$ of $\operatorname{Ai}(-x)$, by translation of the decaying solution. Put $s=2x^{3/2}/3$. Then
+\[
+ w=x^{1/4}\operatorname{Ai}(-x),\qquad
+ w_{ss}+(1+5/(36s^2))w=0 .
+\]
+The coefficient is strictly decreasing, so consecutive zero spacings in $s$ increase by Sturm comparison. Indeed translate the later interval to the left to start at the preceding zero. The translated equation has smaller coefficient and hence its solution has a later next zero. Thus $b_n=(E_{n+1}^{3/2}-E_1^{3/2})/n$ is nondecreasing. With $c_n=E_1^{3/2}/n$,
+\[
+ d_n/n^{2/3}=(b_n+c_n)^{2/3}-c_n^{2/3}
+\]
+is nondecreasing since $c_n$ decreases. Lemma~\ref{firsttest} applies to both spectra. Integrating as at the end of Section~\ref{avg}, now with weight $u^{\gamma+1}(1-u)^{\sigma-2}$, gives all $\sigma>1$. For every power, if $0<\sigma<1$ the new term at $z=d_1$ has derivative tending to positive infinity on the right. Hence the order cannot be lowered further.
+\end{proof}
+
+For the remaining powers $0<r<2$ the validity of \eqref{atlevels} would extend the conclusion to every $\sigma\ge1$. For $r>2$ no positive order has this monotonicity, since Laplace integration with weight $\ee^{-u}u^{\gamma+\sigma}/\Gamma(1+\sigma)$ would make $W_{E_1}$ nondecreasing.
+
+\section*{Use of AI systems}
+OpenAI Codex developed the proof and drafted the text. The arguments await independent verification.
+
+\begin{thebibliography}{9}
+\bibitem{HS} E.~M. Harrell II and J. Stubbe, \href{https://arxiv.org/abs/0808.1133}{Universal bounds and semiclassical estimates for eigenvalues of abstract Schr\"odinger operators}, arXiv:0808.1133.
+\end{thebibliography}
+\end{document}

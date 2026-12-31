@@ -1,0 +1,61 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,microtype,xcolor}
+\usepackage[pdfauthor={},pdftitle={Dirichlet eigenvalues and the heat trace. Reading guide for Lotfi Hermi}]{hyperref}
+\definecolor{ink}{HTML}{16304A}
+\definecolor{sea}{HTML}{006862}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\linespread{1.12}
+\setlength\parskip{8pt}
+\newcommand{\entry}[3]{\par\bigskip{\large\bfseries\color{ink}#1\quad #2}\hfill{\small\sffamily\color{sea}#3}\par}
+\begin{document}
+{\sffamily\bfseries\color{sea} FOR LOTFI HERMI\hfill 25 DECEMBER 2026}\par
+\vspace{6pt}{\color{sea}\hrule height 1pt}
+\vspace{12pt}
+{\huge\bfseries\color{ink} Dirichlet eigenvalues and the heat trace}\par
+{\large\color{ink} Three drafts for mathematical review}\par
+\medskip
+The starting question is whether the volume of a domain alone forces an
+exponential improvement in Kac's heat trace bound. For an open set of
+volume $0<V<\infty$ in dimension $d$, our proposed estimate is
+\[
+ \sum_{j\ge1}e^{-t\lambda_j}\le
+ \frac{V}{(4\pi t)^{d/2}}\exp\!\left(-\frac{\pi e}{6}\,d\,t\,V^{-2/d}\right)
+ \qquad (t>0).
+\]
+If you have time for one argument, please start with the first two pages
+of the heat paper. Does the product-domain comparison establish the
+claimed shift, and does the matching lower bound settle sharpness across
+dimensions?
+
+\entry{01}{Heat trace and transforms}{7 pages}
+Taking Cartesian powers lets the comparison ball grow in dimension.
+An adjustable harmonic oscillator then gives the bound above. Section~3
+returns to the transform and spectral zeta conjectures in your paper with
+Evans Harrell. Section~6 gives a second route to the scaling limit using
+Brownian bridges.
+
+\entry{02}{P\'olya's inequality for low eigenvalues}{14 pages}
+Theorem~6 proposes the range $k\le(15d/4)^{d/2}$ for every sufficiently
+large $d$, uniformly over domains. Section~8 gives the argument. Its key
+step estimates how much of a Fourier kernel remains inside the domain.
+The starting dimension for this result is unknown. The explicit ranges
+in Theorems~4 and 5 have separate arithmetic certificates.
+
+\entry{03}{Riesz means and the ball}{10 pages}
+Theorem~1 proposes an additive correction $dV^{-2/d}/3$ to the lower
+bound for the mean of the first $k$ eigenvalues. Sections~8 and 9 ask
+when the ball maximizes a Riesz mean. They distinguish the high-dimensional
+limit from the effect of a small ellipsoidal deformation in fixed dimension.
+
+\medskip
+{\color{sea}\hrule}
+\smallskip
+{\small\color{ink}
+These AI-assisted drafts are provided for discussion. Independent
+mathematical review and priority checks remain open. Feedback on earlier
+proofs, missing hypotheses or a step that needs more explanation would
+be especially helpful. Each paper retains its own numbering.}
+\end{document}

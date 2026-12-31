@@ -1,0 +1,1952 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\av}{\mathrm{av}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Local bounds for two plate ratios]{Local maximality of the ball for two clamped plate eigenvalue ratios}
+\date{Draft of 29 December 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+We study the ratio of the second eigenvalue to the first under smooth perturbations of a ball. For both buckling and vibration we obtain a quadratic lower bound for the relative deficit in every dimension. We characterize the sharp local coefficients by the infimum of explicit mode coefficients and evaluate both in the plane. The same sharp coefficients hold for all perturbations of small Lipschitz norm, and so for all convex domains close to the ball, in every dimension. At the other extreme we show that both ratios tend to one on long convex domains. Hence each has a maximizer among convex domains. Any such maximizer with real analytic boundary must have a multiple second eigenvalue. In the plane the disk beats every convex domain whose diameter is at least $8.5$ times its width. For arbitrary bounded domains we give a strict improvement of Tanaka's buckling bound for the supremum in each fixed dimension and improve the vibration bounds there in every dimension. In the plane an independent computer-assisted verification of Tanaka's additional certificates gives the improved bounds $1.9816$ and $5.00176$, respectively. For buckling we also show by hand that $\lambda_2+\dots+\lambda_{d+1}\le(d+4-\frac{16(\sqrt2-1)d}{d^2+3d-2})\lambda_1$ in every dimension $d\ge2$, where Ashbaugh had $d+4$. For vibration the corresponding constant $d+24$ becomes $d+120/13$. By a finite rational calculation, the buckling coefficient equals its planar value $2$ through dimension $16$ and is smaller from dimension $17$ on. The vibration coefficient first falls below $3/5$ in dimension $1105$. Both sharp coefficients decay as $d^{-4/9}$. We obtain the first two terms and show that the minimizing harmonic degree grows as $d^{5/9}$. A second-order transformation of the vibration equation lets us compare the two problems by the same variational argument. The proof separates the linear splitting of the second level from the second variation of its mean.
+\end{abstract}
+\maketitle
+\section{Local bounds}
+On $H^2_0(\Omega)$ consider the two Rayleigh quotients
+\[
+ \frac{\int_\Omega(\Delta u)^2}{\int_\Omega|\nabla u|^2},
+ \qquad
+ \frac{\int_\Omega(\Delta u)^2}{\int_\Omega u^2}.
+\]
+Write $\lambda_i$ for the ordered eigenvalues with multiplicity, using $p=2$ for buckling ($\Lambda_i$) and $p=4$ for vibration ($\Gamma_i$). Put $F_p=\lambda_2/\lambda_1$. Ashbaugh \cite[(4.6), (4.8)]{A} proposed the ball as a global maximizer. Dai, Sun and Zhang \cite{DSZb,DSZv} report counterexamples with interior holes and ask about convex domains. Here we vary the outer boundary of a ball. We also treat all convex domains close to a ball and those far from it. The global convex questions remain open.
+
+Let $\Omega_f$ have radial function $1+f$ on $S^{d-1}$, with $d\ge2$. Use probability surface measure for all sphere norms and orthogonal projections $\Pi_j$ onto degree $j$ spherical harmonics. Set $\nu=d/2-1$ and $m=\lfloor(d-1)/2\rfloor+3$. We take smooth $f$ with $\Pi_0 f=\Pi_1 f=0$. These conditions fix the scale and center locally. Indeed, the linearized changes in the radial function from dilation and translation at the ball span $1,\theta_1,\ldots,\theta_d$. The implicit function theorem applied to the corresponding moments gives the normalization. The transformed graph still tends to zero in $H^{3m}$ as the original graph does, by the chain rule for the radial reparametrization and Sobolev embedding.
+
+Measure local stability by
+\begin{equation}\label{def}
+ D_p(d)=\liminf_{\substack{0<\norm f_{H^{3m}}\to0\\ \Pi_0 f=\Pi_1 f=0}}
+ \frac{1-F_p(\Omega_f)/F_p(B)}{\norm f_2^2},
+\end{equation}
+where $B$ is the unit ball. Thus each positive number below $D_p(d)$ is a valid quadratic coefficient in a sufficiently small neighborhood.
+\begin{theorem}\label{main}
+For buckling $D_2(d)\ge 6/(\nu+3)$ in every dimension and $D_2(2)=2$. For vibration $D_4(d)\ge3/(2d)$ in every dimension and
+\[
+ D_4(2)=4\big(P_1(k_1)-P_0(k_0)\big)>0,
+\]
+where $P_\ell$ and the first vibration wavenumbers $k_\ell$ are given in Section~\ref{ball}.
+\end{theorem}
+The coefficients do not change when smoothness is dropped.
+\begin{theorem}\label{convex}
+Let $d\ge2$. For both problems, among Lipschitz $f\ne0$ with $\Pi_0f=\Pi_1f=0$,
+\begin{equation}\label{lip}
+ \liminf_{\norm f_\infty+\norm{\nabla f}_\infty\to0}\frac{1-F_p(\Omega_f)/F_p(B)}{\norm f_2^2}=D_p(d).
+\end{equation}
+The same holds for convex $\Omega_f$ as $\norm f_\infty\to0$, with no condition on the slope. In particular there is $\delta>0$, depending on $d$, such that $F_p(\Omega)<F_p(B)$ for every convex $\Omega$ within Hausdorff distance $\delta$ of $B$ that is not a ball.
+\end{theorem}
+The two normalizations cost nothing. The ratio is invariant under dilation and translation, and a small translation achieves $\Pi_1f=0$ by Brouwer's theorem. The constants in the plane are $2$ and $4(P_1(k_1)-P_0(k_0))=6.347\ldots$. These are limiting coefficients. For example, dilate an ellipse of semiaxes $1,b$ to have mean radius one. Before dilation its radial function is $(\cos^2\theta+b^{-2}\sin^2\theta)^{-1/2}$. Its squared radius has mean $b$ by the area formula, while the mean radius is $O(b\log(1/b))$ as $b\downarrow0$ by integration on a quadrant. Thus after dilation $\norm f_2^2\to\infty$ and $\Pi_1 f=0$ by symmetry. Since the numerator in \eqref{lip} is at most one, neither limiting coefficient holds on all convex domains. Beyond Theorem~\ref{main} the proof in Section~\ref{rough} uses no computation.
+
+Long convex domains are also excluded, by an explicit bound. The width of a convex domain is the least distance between two parallel supporting hyperplanes.
+\begin{theorem}\label{far}
+Let $\Omega\subset\mathbf R^d$, $d\ge2$, be bounded, open and convex with diameter $D$, let $0<\theta<1$ and put
+\[
+ Y=\frac{8\pi^2(1-\theta)^2}{\theta^2D^2\lambda_1(\Omega)^{2/p}} .
+\]
+Then
+\begin{equation}\label{farbound}
+ F_2(\Omega)\le(1-\theta)^{-2}(1+Y),\qquad
+ F_4(\Omega)\le(1-\theta)^{-4}\Big(1+Y+\frac{Y^2}{12}\Big).
+\end{equation}
+Thus $F_p(\Omega)\to1$ as the ratio of diameter to width tends to infinity, and $F_p$ attains its maximum among bounded convex domains in $\mathbf R^d$. In the plane $F_p(\Omega)<F_p(B)$ for both problems whenever the diameter is at least $8.5$ times the width.
+\end{theorem}
+Together with Theorem~\ref{convex} this leaves a compact family of convex shapes in each dimension, up to similarity. Theorem~\ref{multiple} further shows that an analytic convex maximizer must have a multiple second level. The distance $\delta$ in Theorem~\ref{convex} is not explicit, since its proof uses compactness. The proof of Theorem~\ref{far} is in Section~\ref{long} and uses no computation beyond elementary arithmetic.
+
+The classical estimates of Hile and Yeh \cite{HY} give the bounds reported in \cite[(3.63)--(3.64), (3.69)]{A}. Tanaka \cite[Theorems 1 and 2]{Ta} improves both using Gram matrices. We give a Fourier proof of Tanaka's buckling bound with a strict gap even for the supremum in each fixed dimension, and improve the vibration estimate for every parameter allowed by the cubic test there. The key step for vibration is a sharp uncertainty inequality governed by a quartic oscillator.
+\begin{theorem}\label{universal}
+In each dimension $d\ge2$,
+\[
+ \sup_\Omega F_2(\Omega)<1+\frac{4(d+4)^2}{(d+2)\big(\sqrt{d(d+2)}+2\sqrt2\big)^2}
+ <\frac{d^2+8d+20}{(d+2)^2} .
+\]
+The supremum is over all nonempty bounded open sets in the given dimension. In the plane this implies $F_2(\Omega)<17/8$. For vibration,
+\[
+ F_4(\Omega)<1+\frac{2d+4}{d^2/4+19d/50}.
+\]
+More precisely $F_4(\Omega)\le768/143<5.371$ in the plane and $F_4(\Omega)\le16847/4347<3.876$ in dimension three.
+\end{theorem}
+The proof in Section~\ref{univ} is by hand. The separate planar bounds $1.982$ and $5.002$ of \cite{TaP} use additional quadratic trials and are stronger in dimension two. Section~\ref{planar} checks and improves those bounds by exact rational computation. The coordinate functions also control sums of buckling eigenvalues. Theorem~\ref{sumbound} improves Ashbaugh's bound $\lambda_2+\dots+\lambda_{d+1}\le(d+4)\lambda_1$ \cite[(3.65)]{A} in every dimension. The constants $6$ and $7$ in dimensions two and three become $4.29$ and $5.68$. Theorem~\ref{vibsum} improves the bounds \cite[(3.66)--(3.67)]{A} for vibration. In particular $\lambda_2+\dots+\lambda_{d+1}<(d+120/13)\lambda_1$ in every dimension, where the earlier constant is $d+24$.
+
+The next result gives a stronger lower bound in a finite range. Dimensions two through ten follow by hand. The proof of Theorem~\ref{main} is independent of the numerical checks.
+\begin{theorem}[Computer assisted]\label{comp}
+For $2\le d\le1104$, $D_4(d)>3/5$, and $D_4(1105)<3/5$. In dimensions $1104$ and $1105$ the unique minimizing degree is $46$.
+\end{theorem}
+The buckling coefficient has a sharp change of behavior.
+\begin{theorem}[Computer assisted]\label{thresh}
+$D_2(d)=2$ for $2\le d\le16$ and $D_2(d)<2$ for every $d\ge17$.
+\end{theorem}
+
+The following asymptotic uses no interval checks. Let $a_1$ be the first negative zero of the Airy function $\operatorname{Ai}$, closest to zero, and put
+\[
+ \alpha=2^{2/3}|a_1|,\qquad c=p/2,\qquad
+ z_c=\left(\frac{\alpha\sqrt c}{3\sqrt2}\right)^{2/3}.
+\]
+\begin{theorem}\label{asymptotic}
+For either problem, as $\nu=d/2-1\to\infty$,
+\[
+ D_p(d)=\frac{3p z_c}{\sqrt c}\,\nu^{-4/9}
+ -\frac{p}{2z_c}\,\nu^{-5/9}+O(\nu^{-11/18}).
+\]
+Any minimizing harmonic degree in Proposition~\ref{reduc} satisfies $n\sim z_c\nu^{5/9}$.
+\end{theorem}
+
+For the Dirichlet Laplacian, Huang, Zhou and Zou \cite[Theorem 1.1 and Corollary 1.5]{HZZ} obtain a sharp $H^{-1/2}$ stability estimate for the first ratio on convex domains with fixed volume and barycenter. The plate problems here have a different high-frequency behavior. With the smooth local topology of \eqref{def}, the optimal Sobolev exponent for both quadratic estimates is zero (Corollary~\ref{sobolev}). For buckling there is also a direct relation to the Dirichlet cluster calculation of Huang, Song, Zhou and Zou \cite[Lemmas 6.4 and 6.5]{HSZZ} in dimension $d+2$, explained after Lemma~\ref{bucklemma}.
+
+Buoso \cite[Theorems 3 and 5]{Bu} establishes analyticity and ball criticality for symmetric functions of biharmonic eigenvalues under the appropriate constraints. The distinction between the mean of the second cluster and its lowest member matters here. A quadrupole lowers the latter at first order. On the remaining directions a comparison of two boundary responses controls the mean at second order. Sections~\ref{ball} and \ref{var} derive this comparison. Sections~\ref{buck} and \ref{vib} prove the required signs. Section~\ref{rough} proves Theorem~\ref{convex} with corrected trial functions. Section~\ref{cert} gives the supplementary numerical bound. Section~\ref{change} proves Theorem~\ref{thresh}, using a finite table of Bessel zeros and polynomial comparisons. Section~\ref{high} computes the fixed-degree limit. Section~\ref{rate} locates the minimum and proves Theorem~\ref{asymptotic}. At intermediate degrees both problems have the same completely monotone limiting response. Section~\ref{quantum} derives this response from a heat trace and gives a sharp bound for the mean area of a tilted Brownian excursion. Section~\ref{long} treats long convex domains and Section~\ref{univ} arbitrary bounded domains.
+
+\section{Radial boundary data}\label{ball}
+Let $J_h,I_h$ denote the Bessel and modified Bessel functions of the first kind, and let $j_{h,s}$ denote the $s$th positive zero of $J_h$. Write $c=p/2$ and set
+\begin{align*}
+ R_j(k)&=kJ_{\nu+j+1}(k)/J_{\nu+j}(k),&
+ H_j(k)&=kI_{\nu+j+1}(k)/I_{\nu+j}(k),\\
+ A_j(r,k)&=r^{-\nu}J_{\nu+j}(kr)/J_{\nu+j}(k),&
+ T_j(r,k)&=\begin{cases}r^j,&p=2,\\
+ r^{-\nu}I_{\nu+j}(kr)/I_{\nu+j}(k),&p=4.
+ \end{cases}
+\end{align*}
+Primes on radial profiles denote $r$ derivatives. Put
+\[
+ P_j(k)=T_j'(1,k)=j+(c-1)H_j(k),\qquad
+ U_j=(T_j-A_j)/(ck^2).
+\]
+The factorizations $\Delta(\Delta+k^2)$ and $(\Delta-k^2)(\Delta+k^2)$ give the equations at eigenvalue $k^p$. In angular degree $j$, the two regular radial solutions $T_j,A_j$ span the solution space, using the unnormalized Bessel function at a pole. A pole cannot be clamped since the zero of $J_{\nu+j}$ is simple. Elsewhere the clamped condition reduces to
+\begin{equation}\label{root}
+ U'_j(1,k)=\frac{R_j(k)+(c-1)H_j(k)}{ck^2}=0 .
+\end{equation}
+
+\begin{lemma}\label{levels}
+The first root $k_j$ is $j_{\nu+j+1,1}$ for buckling and lies strictly between $j_{\nu+j,1}$ and $j_{\nu+j+1,1}$ for vibration. The first two distinct ball levels are $k_0^p,k_1^p$ with multiplicities $1,d$. Writing $p_\ell=P_\ell(k_\ell)$, one has at $k=k_\ell$
+\begin{equation}\label{boundary}
+ U_\ell''(1)=1,\qquad U_\ell'''(1)=p_\ell-d+1,\qquad
+ \partial_k U_\ell'(1)=1/k_\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Interlacing of consecutive Bessel orders gives the root intervals by sign. Indeed $R_j$ starts positive, jumps to $-\infty$ at its first pole and next vanishes at the first zero of the numerator. Each root of \eqref{root} is an upward crossing, since
+\[
+ k\partial_k R_j=k^2-2(\nu+j)R_j+R_j^2,\qquad
+ k\partial_k H_j=k^2-2(\nu+j)H_j-H_j^2 .
+\]
+This proves the last identity and uniqueness before the second pole. The first roots increase with $j$. Also $j_{\nu+2,1}<j_{\nu,2}$ since $J_{\nu+2}$ is negative at $j_{\nu,2}$ by recurrence. This excludes a second radial root below $k_1$. The first two identities of \eqref{boundary} follow by evaluating the radial Laplacian of $U_\ell$ and its derivative at one, where $T_\ell,A_\ell$ have common value and common slope.
+\end{proof}
+
+For $j\ge2$ and $k=k_0,k_1$, let $S_j$ be the regular profile with trace zero and slope one. Dividing $U_j$ by its slope gives
+\begin{equation}\label{resp}
+ M_j(k)=S_j''(1,k)=1-d+\frac{ck^2}{R_j+(c-1)H_j}.
+\end{equation}
+Use continuity at a pole. With $a_j=d+2j$ the recurrences are
+\begin{equation}\label{rec}
+ R_j=\frac{k^2}{a_j-R_{j+1}},\qquad H_j=\frac{k^2}{a_j+H_{j+1}}.
+\end{equation}
+In particular $M_j(k)=2j+1+o(1)$ for fixed $k$ as $j\to\infty$, by the Bessel series.
+
+\section{Splitting and averaging}\label{var}
+Suppress the index $p$ on $F_p$. Define
+\begin{align}
+ F_{\av}&=\frac{\lambda_2+\dots+\lambda_{d+1}}{d\lambda_1},&
+ w_n&=\frac{n}{2n+d-2},\nonumber\\
+ G_n&=p_1-p_0+M_n(k_0)-w_nM_{n-1}(k_1)
+ -(1-w_n)M_{n+1}(k_1).\label{gap}
+\end{align}
+\begin{proposition}\label{reduc}
+For either problem,
+\[
+ D_p(d)=p\inf_{n\ge3}G_n .
+\]
+
+\end{proposition}
+
+\begin{proof}
+We first justify the perturbation expansions. Pull back by $r\theta\mapsto(r+\chi(r)f(\theta))\theta$, where $\chi$ is smooth, zero near zero and one near the boundary. On the fixed space $H^2_0(B)$ with the unperturbed energy inner product, the numerator and denominator give bounded self-adjoint operators $A(f),C(f)$ analytic in $C^2$ near zero. Indeed their coefficients involve derivatives through order two and inverse Jacobians with determinant bounded away from zero. Here $A(0)=1$ and $C(f)$ is compact by compact embedding. Thus $A^{-1/2}CA^{-1/2}$ is analytic and has the reciprocal spectrum. For each isolated cluster project a fixed orthonormal basis by the Riesz projection and orthonormalize by the inverse square root of its Gram matrix. Invert the resulting finite matrix to recover the original eigenvalues. This gives analytic symmetric matrices with Taylor remainders controlled in $C^2$, including when eigenvalues split.
+
+On a ray $tf$ take analytic eigenbranches by Rellich's theorem \cite[Chapter II, \S6]{K}. For the coefficient calculation take $f$ to be a finite harmonic sum. In physical coordinates write, through second order,
+\[
+ k(t)=k_\ell(1+\alpha t+\beta t^2)+O(t^3),\quad
+ u(t)=U_\ell(r,k_\ell)Y+t u_1+t^2u_2+\cdots ,
+\]
+where $Y$ is a unit harmonic of degree $\ell=0,1$. Initial angular vectors form an orthonormal basis after a common scaling in each cluster. The coefficients in physical coordinates are obtained by undoing the pullback order by order. The first correction subtracts the transport of the smooth initial function and is in $H^2$. Differentiation on compact subsets gives the differentiated equation in distributions. The first correction is then smooth up to the sphere by its separated solution with finite boundary data. This justifies undoing the transport also at second order in $H^2$ and taking both boundary traces.
+
+The clamped conditions on a radial graph are equivalent to vanishing trace and radial derivative. At first order on the unit sphere,
+\[
+ u_1=0,\qquad u_1'=-fY.
+\]
+Subtracting $k_\ell\alpha\partial_k U_\ell\,Y$ leaves a solution of the homogeneous interior equation. In the resonant degree $\ell$ every such solution has slope $p_\ell$ times its trace. Thus \eqref{boundary} gives
+\begin{equation}\label{split}
+ \alpha Y=-\Pi_\ell(fY).
+\end{equation}
+For $\ell=0$ this vanishes. For $\ell=1$ the compression of multiplication by $f$ depends only on $f_2=\Pi_2 f$ and has trace zero since $\sum_i(\sqrt d\,\theta_i)^2=d$. The map on degree two is injective since the products $\theta_i\theta_j$ span the quadratics. Its largest eigenvalue is therefore at least $b_d\norm{f_2}_2$ for some $b_d>0$ by compactness. The matrix Taylor estimate and the minimum principle give
+\begin{equation}\label{lin}
+ 1-F(\Omega_f)/F(B)\ge p b_d\norm{f_2}_2-O(\norm f_{C^2}^2).
+\end{equation}
+
+Now suppose $f_2=0$. Both levels have $\alpha=0$. The solution at first order is
+\[
+ u_1=-\sum_{j\ge2} S_j(r,k_\ell)\Pi_j(fY)+U_\ell(r,k_\ell)\widetilde Y
+\]
+with $\widetilde Y$ of degree $\ell$. Expanding the boundary conditions one more time yields
+\[
+ u_2=\tfrac12 f^2Y,\qquad u_2'=-fu_1''-\tfrac12 f^2(p_\ell-d+1)Y.
+\]
+Now $u_2-k_\ell\beta\partial_k U_\ell\,Y$ solves the homogeneous equation. Hence $\Pi_\ell u_2'=p_\ell\Pi_\ell u_2+\beta Y$. Pair with $Y$ and use \eqref{split} to remove the free kernel term. This gives
+\begin{equation}\label{beta}
+ \beta=\sum_{j\ge2}M_j(k_\ell)\norm{\Pi_j(fY)}_2^2+
+ \left(\frac{d-1}{2}-p_\ell\right)\norm{fY}_2^2.
+\end{equation}
+
+The mean of this quadratic form over a basis is basis independent. Take $Y_i=\sqrt d\,\theta_i$ for $\ell=1$. For $f_n=\Pi_n f$ the lower harmonic in $\theta_i f_n$ is $\partial_i(r^nf_n)/(2n+d-2)$ on the sphere by applying the Euclidean Laplacian. Its squared norm summed over $i$ is $w_n\norm{f_n}_2^2$, since the integrated squared gradient of $r^nf_n$ on the sphere is $(n^2+n(n+d-2))\norm{f_n}_2^2$. The rest has degree $n+1$. Two distinct input degrees can share at most one output degree. The sum over $i$ of the cross terms there is zero by $\sum_i\theta_i^2=1$ and orthogonality. Subtracting the mean of \eqref{beta} from the radial coefficient yields
+\begin{equation}\label{avg}
+ 1-F_{\av}(\Omega_f)/F(B)
+ =p\sum_{n\ge3}G_n\norm{f_n}_2^2+O(\norm f_{C^2}^3).
+\end{equation}
+The factor $p$ converts wavenumbers to eigenvalues. Equations \eqref{lin} and \eqref{avg} extend to smooth inputs by approximation since $G_n$ is bounded.
+
+Along any sequence in \eqref{def} with bounded above quotient, \eqref{lin} forces $\norm{f_2}_2=O(\norm f_{C^2}^2)$. The linear term of the mean vanishes by the trace calculation. Restoring $f_2$ in \eqref{avg} thus costs only $O(\norm{f_2}_2\norm f_{C^2})$, by boundedness of the Hessian and finite dimensionality. Sobolev embedding and interpolation give
+\[
+ \norm f_{C^2}^3\le C\norm f_{H^m}^3
+ \le C\norm f_2^2\norm f_{H^{3m}}=o(\norm f_2^2).
+\]
+Since $F\le F_{\av}$ and $\norm{f_2}_2^2=o(\norm f_2^2)$, the lower bound follows.
+
+For the reverse bound fix a unit harmonic $Y$ of degree $n\ge3$ and use $f=tY+t^2Z$, with $Z$ of degree two. Divide the analytic second cluster matrix by $\lambda_1$ and by $F(B)$. At $t=0$ this matrix is the identity. Its linearization in a degree two direction $Z$ is traceless by \eqref{split} and injective by the same compression argument. Since the space of degree two harmonics has dimension $d(d+1)/2-1$, this linearization maps onto all traceless symmetric matrices. Choose $Z$ to cancel the traceless part of the quadratic coefficient along $tY$. The resulting matrix is scalar through order two, with unchanged quadratic mean by vanishing of the first variation of that mean. Thus the ratio in \eqref{def} tends to $pG_n$ by \eqref{avg}. Taking the infimum proves equality.
+\end{proof}
+
+\begin{corollary}\label{sobolev}
+For either problem and fixed $d$, no uniform positive multiple of $\norm f_{H^\sigma}^2$ for $\sigma>0$ can bound the relative deficit from below, even on arbitrarily small smooth strictly convex perturbations satisfying the two normalizations.
+\end{corollary}
+\begin{proof}
+For the paths used in Proposition~\ref{reduc}, the deficit divided by $\norm f_{H^\sigma}^2$ tends to $pG_n/(1+n(n+d-2))^\sigma$ with the spectral Sobolev norm. Each path is strictly convex for sufficiently small amplitude. The displayed quotient tends to zero with $n$ because $G_n$ is bounded.
+\end{proof}
+
+\section{Buckling in every dimension}\label{buck}
+Here $p_1-p_0=1$. For $b=\nu+1$ put $h=b+n$. Equations \eqref{resp} and \eqref{rec} give
+\[
+ M_j(k)=2j+1-R_{j+1}(k)=j-\nu+m_{b+j}(k),\qquad
+ m_s(k)=kJ_s'(k)/J_s(k).
+\]
+\begin{lemma}\label{bucklemma}
+For $n\ge3$ one has
+\begin{equation}\label{ineq}
+ w_nm_{h-1}(k_1)+(1-w_n)m_{h+1}(k_1)\le m_h(k_0).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $0<k<j_{s,1}$, $m_s(k)$ is the minimum of
+\[
+ Q_{s,k}(z)=\int_0^1\left(rz'^2+(s^2/r-k^2r)z^2\right)\,dr,\qquad z(1)=1,
+\]
+over finite energy profiles. The minimizer is $J_s(kr)/J_s(k)$ by integration by parts and positivity on zero boundary data. All three pairs in \eqref{ineq} are below their first zeros.
+
+Set $\phi=J_b(k_0r)$ and let $\psi$ be a positive multiple of $J_{b+1}(k_1r)$ chosen so that $\psi'(1)=\phi'(1)$. These functions are positive inside and vanish at one. Their quotient $g=\psi/\phi$ satisfies $g(1)=1$, $g'(1)=0$ since the two second derivatives at one equal the negatives of their respective first derivatives. Moreover
+\[
+ (r\phi^2 g')'=\left((2b+1)/r-(k_1^2-k_0^2)r\right)\phi^2g .
+\]
+The flux vanishes at both ends. Its derivative starts positive and changes sign only once, so $0<g\le1$.
+
+Let $y=J_h(k_0r)/J_h(k_0)$. Test both minima on the left of \eqref{ineq} with $gy$. To subtract the energies, use the identity
+\[
+ rz'^2+(s^2/r-k^2r)z^2
+ =r\phi^2((z/\phi)')^2+(s^2-b^2)z^2/r+(rz^2\phi'/\phi)'
+\]
+for $k=k_0$, and its counterpart with $\psi,b+1,k_1$. Subtract on a truncated interval before taking limits. The boundary difference
+\[
+ r y^2\big((g^2-1)\phi'/\phi+gg'\big)
+\]
+tends to zero at both ends, using $g^2-1=O((1-r)^2)$ at one. The derivative terms leave $r(g^2-1)\phi^2((y/\phi)')^2\le0$. The remaining integrand is $(Ag^2-B)y^2/r$, where
+\[
+ A=w_n(h-1)^2+(1-w_n)(h+1)^2-(b+1)^2,\qquad B=h^2-b^2 .
+\]
+Here $A>0$ and $A-B=2h\nu/(n+\nu)-2b=-2n/(n+\nu)$. Both differences are integrable. This proves \eqref{ineq}.
+\end{proof}
+
+Consequently $G_n\ge1-\nu/(n+\nu)=n/(n+\nu)$ by \eqref{gap}. Proposition~\ref{reduc} gives the buckling bound. In the plane $G_n\to1$ by the large order expansion of $M_j$, giving equality.
+
+For comparison, Huang, Song, Zhou and Zou \cite[(6.2)--(6.3)]{HSZZ} obtain the same neighboring-degree weights in the linearization for a sum of Dirichlet ratios on coordinate-reflection invariant perturbations. Denote their multiplier at degree $n$ in dimension $d+2$ by $h_n(d+2)$. Since the first two Dirichlet wavenumbers there are exactly $k_0,k_1$ for buckling here, their formula gives, for even $n\ge4$ and $w'=n/(2n+d)$,
+\[
+ G_n=2w_n+\tfrac12 h_n(d+2)
+ +(w_n-w')\big(m_{h+1}(k_1)-m_{h-1}(k_1)\big).
+\]
+The last difference is positive by the minimum formula for $m$. Thus in these even degrees Lemma~\ref{bucklemma} also follows from positivity in \cite[Lemma 6.5]{HSZZ}. Conversely the comparison above gives a short proof of positivity of the expression in \cite[(6.2)]{HSZZ} extended to all $n\ge3$. Indeed using $w'$ instead of $w_n$ makes $A-B=0$ in that proof. The integrand $(Ag^2-B)y^2/r$ remains strictly negative inside. This statement about the scalar formula requires no extension of the symmetry class in \cite{HSZZ}.
+
+\section{Vibration}\label{vib}
+In this case $p_1>p_0$. Indeed $P_j(k)$ is the minimum over $z(1)=1$ of
+\[
+ \int_0^1\left(z'^2+\left(j(j+d-2)/r^2+k^2\right)z^2\right)r^{d-1}\,dr
+\]
+by the modified Bessel equation. Comparing the minimizers gives strict increase from $(0,k_0)$ to $(1,k_1)$.
+
+\begin{lemma}\label{series}
+For $j\ge2$, $0<k\le k_1$, put $L_j(k)=2j+1-M_j(k)$. This is increasing in $k$ and convex as a sequence in $j$. If $k_1/k_0\ge1+2/a_n$ for $n\ge3$, then
+\[
+ L_{n-1}(k_1)\ge L_{n+1}(k_1)\ge L_n(k_0).
+\]
+\end{lemma}
+\begin{proof}
+With $E_j=(R_j+H_j)/2$ and $C_j=(R_j-H_j)/2$, the harmonic mean in \eqref{resp} gives
+\begin{equation}\label{loss}
+ L_j=C_{j+1}+\frac{E_{j+1}^2}{a_j-C_{j+1}} .
+\end{equation}
+Expand $R_j$ at zero in powers of $k^2$. The series converges up to the first pole, beyond $k_1$ for $j\ge2$. Indeed a nonzero complex zero of $J_{\nu+j}$ would give its square as a positive Dirichlet eigenvalue by the radial equation. Recurrence \eqref{rec} gives positive coefficients by geometric expansion, and $H_j(k)=-R_j(ik)$ keeps the odd powers of $k^2$ in $E_j$ and the even powers in $C_j$. Since $R_{j+1}<a_j$ in this range, the geometric expansion of \eqref{loss} also converges.
+
+Each resulting term of degree $q$ in $k^2$ is a positive multiple of
+\[
+ k^{2q}\prod_{i=1}^{2q-1}(d+2j+2t_i)^{-1},\qquad t_i\ge0,
+\]
+with indices independent of $j$. Indeed in $k^2 R_{j+1}^s/a_j^{s+1}$ the number of factors is $2(q-1)-s+s+1$, and in $E_{j+1}^2 C_{j+1}^s/a_j^{s+1}$ it is $2q-(s+2)+s+1$. Each product is decreasing and log convex in $j$. Moving from $n$ to $n+1$ increases each denominator by a factor at most $1+2/a_n$, which proves the last assertion term by term.
+\end{proof}
+
+In the plane $w_n=1/2$. Thus $G_n\ge p_1-p_0$ by convexity and monotonicity, and $G_n\to p_1-p_0$. This proves the planar formula.
+
+\subsection{Small orders}
+Write $K_s$ for the first clamped vibration wavenumber of Bessel order $s$, so $K_{\nu+\ell}=k_\ell$. We compare the roots after a normalization that makes the first two terms of their equation independent of $s$. Put $A_s=(s+1)(s+2)(s+3)$. We claim
+\begin{equation}\label{scaledroot}
+ 1<\frac{K_s^4}{16A_s}<\frac{K_{s+1}^4}{16A_{s+1}}
+ \qquad(0\le s\le4).
+\end{equation}
+
+Let a dot denote $x\,d/dx$ and put $P=J_s I_s$, $Q=\dot J_s I_s-J_s\dot I_s$. The Bessel equations give
+\[
+ \dot Q=-2x^2P,\qquad \dddot P-4s^2\dot P=2x^2Q .
+\]
+The first positive zero of $Q$ is $K_s$. Dividing $Q$ by its leading term at zero, a negative multiple of $x^{2s+2}$, gives the series
+\[
+ \Phi_s(Z)=\sum_{m\ge0}(-1)^m T_m,\quad Z=\frac{x^4}{16A_s},\quad
+ T_0=1,\quad T_{m+1}=Zr_m T_m,
+\]
+\[
+ r_m=\frac{A_s}{(m+1)(s+m+1)(s+2m+2)(s+2m+3)} .
+\]
+Indeed the series of $x^{-2s}P$ is even in $x^2$ by the opposite signs in the two Bessel series. Substitution in the two differential identities gives the displayed recurrence.
+
+For $0\le s\le5$ one has $\Phi_s(2)<0$. Indeed $r_1\le4/15$ and $r_3\le r_3(5)<1/16$. By alternation
+\[
+ \Phi_s(2)\le -1+4r_1\big(1-2r_2(1-2r_3)\big).
+\]
+This is negative if $r_1\le1/4$. Otherwise $s>4$ since $r_1(4)\le1/4$, so use $r_2>r_2(4)>1/12$ in the same estimate. Thus the first root in $Z$ is below two. It exceeds one since $r_0=1$ and the tail starting with $T_2$ is positive for $0<Z\le1$ by alternation.
+
+For fixed $0<Z\le2$, $\Phi_s(Z)$ increases strictly with $s$ on this order interval. To see this, $r_m$ increases in $s$ for $m\ge1$ and decreases in $m$. Write $l_m=\partial_s\log r_m$. Each of its three terms has the form $1/u-1/(u+cm)$ with $c=1$ or $2$, so $0<l_m\le2l_{m-1}$ for $m\ge2$. Hence
+\[
+ \frac{\partial_s T_{m+1}}{\partial_s T_m}
+ = Zr_m\left(1+\frac{l_m}{l_1+\cdots+l_{m-1}}\right)
+ \le6r_2(5)<1,\qquad m\ge2 .
+\]
+Thus every difference $T_{2j}-T_{2j+1}$ for $j\ge1$ increases, while $1-Z$ stays fixed. Comparing at the first zero of $\Phi_{s+1}$ proves \eqref{scaledroot}.
+
+Now let $s=\nu\in[0,4]$, $a=2s+1$, $b=k_1^2-k_0^2$. By \eqref{scaledroot},
+\[
+ \frac b{k_0^2}>\sqrt{\frac{s+4}{s+1}}-1\ge\frac{6}{4s+7},
+ \qquad b>4\sqrt{(s+2)(s+3)}(\sqrt{s+4}-\sqrt{s+1})
+ >6\sqrt{s+2}\ge b_0:=8+5s/3 .
+\]
+Use the arithmetic mean to bound $\sqrt{s+4}+\sqrt{s+1}$, and concavity for the last inequality, checking zero and four.
+
+Put $i_j(x)=xI'_j(x)/I_j(x)$, $S(r)=i_{s+1}(k_1r)+i_s(k_0r)$ and let $D(r)$ be their difference in the same order. The Riccati equation $x i_j'=j^2+x^2-i_j^2$ gives $rD'+SD=a+br^2$. Each $i_j$ increases by the radial minimum principle, so $i_j(x)\le\sqrt{j^2+x^2}$. Consequently
+\[
+ S(r)\le S(1)\le H(b):=\sqrt{4s^2+4s+2+(8s+20)b/3}
+\]
+by Cauchy's inequality and the bound for $b/k_0^2$. Integration gives
+\[
+ p_1-p_0=D(1)\ge\int_0^1(a+br^2)r^{H(b)-1}\,dr
+ =\frac{a}{H(b)}+\frac{b}{2+H(b)} .
+\]
+The last sum increases for $b\ge b_0$. The derivative of its second term is at least $1/(2(2+H))$ since $bH'\le H/2$, whereas the loss in the first is at most $a/(2bH)$. Here $a(1+2/H)<b$ since $H>5$ and $b_0>7a/5$. As $H(b_0)\le8+8s/3$ by squaring, we get
+\[
+ p_1-p_0\ge \frac{2s+1}{8+8s/3}+\frac{8+5s/3}{10+8s/3}.
+\]
+
+Finally the weighted mean of $n-1,n+1$ in \eqref{gap} is $n+\tau$ with $\tau=s/(n+s)$. By \eqref{scaledroot},
+\[
+ k_1/k_0>(8/5)^{1/4}>13/12\ge 1+\tau/(s+n+1).
+\]
+Apply Jensen's inequality to each product in Lemma~\ref{series}. Moving from $n$ to $n+\tau$ enlarges each denominator by at most $1+\tau/(s+n+1)$, and the numerator has one more power of $k$ than there are factors. Thus $w_nL_{n-1}(k_1)+(1-w_n)L_{n+1}(k_1)\ge L_n(k_0)$. Thus for every $n\ge3$,
+\begin{equation}\label{smallexplicit}
+ 4G_n\ge4\left(p_1-p_0-\frac{2s}{s+3}\right)
+ \ge\frac{333+18s-20s^2}{2(s+3)(4s+15)}\ge\frac{3}{4(s+1)} .
+\end{equation}
+The last comparison reduces to $531+621s-16s^2-40s^3\ge0$, true by concavity and the endpoints. The middle fraction is also at least $3/5$ up to $s=3$ by the same test after clearing denominators.
+
+\subsection{A second-order equation for vibration}
+We now assume $\nu\ge9/2$. A dot denotes $r\,d/dr$, or differentiation in $\rho=\log r$. For $s\ge\nu$, $x=kr$, put
+\[
+ i_s(x)=x I_s'(x)/I_s(x),\quad B_s(x)=i_s(x)-\dot i_s(x),\qquad
+ V_{s,k}(r)=s^2+1-x^2+2B_s(x).
+\]
+Consider the regular solution
+\[
+ z_{s,k}(r)=r^{-1}\big(i_s(kr)J_s(kr)-\dot J_s(kr)\big).
+\]
+It is positive near zero, of order $r^{s+1}$, and its first zero occurs at $kr=K_s$ by \eqref{root}. We claim
+\begin{equation}\label{transform}
+ \ddot z_{s,k}=V_{s,k}z_{s,k},\qquad
+ M_j(k)=2-d+i_s(k)+\frac{\dot z_{s,k}(1)}{z_{s,k}(1)},\qquad s=\nu+j ,
+\end{equation}
+where the second formula is used for $j\ge2$ and $k=k_0,k_1$. Indeed, writing $y=rz$ gives $\dot y=2x^2J_s-i_sy$ by the two Bessel equations. Differentiate once more and use $\dot i_s=s^2+x^2-i_s^2$ to obtain the first identity. The first derivative formula and \eqref{resp} give the second. Also $p_\ell=i_{\nu+\ell}(k_\ell)-\nu$.
+
+\begin{lemma}\label{bounds}
+Write $a=2\nu+1$, $b=k_1^2-k_0^2$, $S=i_{\nu+1}(k_1r)+i_\nu(k_0r)$ and $t=br^2/a$. Then
+\begin{equation}\label{S}
+ \frac{t-1}{t+1}\le\frac{\dot S}{1+S}<1,\qquad \ddot S\le2\dot S \qquad(0<r\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First we bound the change of wavenumber. In angular order $s$ write the radial function as $r^{-\nu}r w(\rho)$. Integration by parts in the clamped quotient gives
+\[
+ K_s^4=\inf_w\frac{\int_{-\infty}^0
+ ((w'')^2+2(s^2+1)(w')^2+(s^2-1)^2w^2)\,d\rho}
+ {\int_{-\infty}^0 \ee^{4\rho}w^2\,d\rho}.
+\]
+Here primes denote $\rho$ derivatives and one may use smooth compactly supported tests. Indeed the regular eigenfunction gives $w=O(\ee^{(s-1)\rho})$ with the same decay for its derivatives, and both traces vanish at zero, so cutoffs approximate it in energy. Comparing the three coefficients at $\nu$ and $\nu+1$ gives $k_1^2/k_0^2\le((\nu+1)^2-1)/(\nu^2-1)$. Equivalently,
+\begin{equation}\label{ks}
+ b/a\le K_s^2/(s^2-1),\qquad s=\nu,\nu+1.
+\end{equation}
+The trial profile $r^{s-\nu}(1-r^2)^2$ gives $K_s^4\le 8(s+1)(s+2)(s+4)(s+5)/3$. Hence $K_s\le 21s/10$ by checking $s=9/2$ after division by $s^4$.
+
+For $i=i_s(x)$ we have
+\[
+ \ddot i+2i\dot i=2x^2,\qquad
+ \frac{x^2}{1+i}\le\dot i<i+\tfrac12,\qquad i\le\sqrt{s^2+x^2}.
+\]
+Indeed the differential equation gives $\dot i>0$ by integration from $-\infty$. Bounding the earlier values of $i$ by the current one in that integral gives the lower bound, hence $\ddot i\le2\dot i$. For the strict upper bound compare $i$ with $v=\sqrt{s^2-1/4+x^2}-1/2$. Initially $i>v$, and at contact $\dot i=v+1/2>\dot v$, which excludes contact. The last bound follows from the Riccati equation.
+
+For $s=\nu,\nu+1$ we now have
+\[
+ (1+i)(1/2+i)\le x^2+s^2+\tfrac32\sqrt{s^2+K_s^2}+\tfrac12
+ \le x^2+2(s^2-1)
+\]
+since $s^2\ge 5/2+(3/2)s\sqrt{1+(21/10)^2}$ for $s\ge9/2$. Thus $\dot i/(1/2+i)\ge t/(t+2)\ge(t-1)/(t+1)$ by \eqref{ks}. Summing proves \eqref{S}.
+\end{proof}
+
+\begin{lemma}\label{inc}
+For $U=i$ or $B$, $s=\nu+n$, $n\ge3$, and $0<r\le1$,
+\begin{align}
+ &w_n U_{s-1}(k_1r)+(1-w_n)U_{s+1}(k_1r)-U_s(k_0r)\nonumber\\
+ &\hspace{35mm}\le U_{\nu+1}(k_1r)-U_\nu(k_0r).\label{incineq}
+\end{align}
+For $i$ the inequality is strict. Both $i$ and $B$ increase with order.
+\end{lemma}
+\begin{proof}
+At fixed $x$ both functions are concave and increasing in $u=s^2$. To see this, put $P=\partial_u i_{\sqrt u}$, $Q=-\partial_u^2 i_{\sqrt u}$. Differentiating the Riccati equation gives
+\[
+ \dot P+2iP=1,\qquad \dot Q+2iQ=2P^2.
+\]
+The bounded solutions are obtained by integration from $-\infty$ with kernel $\exp(-2\int_\sigma^\rho i\,d\rho')$. Thus $P\ge1/(2i)$, $\dot P\le0$, and $Q\ge 2P^3$. Consequently $\partial_u B=(1+2i)P-1>0$ and $\partial_u^2 B=2P^2-(1+2i)Q<0$.
+
+The weighted mean of $(s-1)^2,(s+1)^2$ is $s^2+a$. By concavity it suffices to compare simultaneous increments of squared order and squared wavenumber. For $h=s^2-\nu^2>0$ let
+\[
+ i_{\ell,h}=i_{\sqrt{(\nu+\ell)^2+h}}(k_\ell r),\qquad
+ S_h=i_{1,h}+i_{0,h},\qquad D_h=i_{1,h}-i_{0,h}.
+\]
+Use the same notation at $h=0$, so $S_0=S$. Put $L=D_0-D_h$. Subtraction gives
+\begin{equation}\label{DL}
+ \dot D_h+S_hD_h=a+br^2,\qquad
+ \dot L+SL=F,\qquad F=(S_h-S)D_h .
+\end{equation}
+Both $D_h$ and $L$ are strictly positive by integration from $-\infty$. This proves the strict comparison for $i$. The required inequality for $B$ is $L-\dot L\ge0$.
+
+The difference $S_h-S$ decreases in $r$ since $\dot P\le0$. Also $\dot D_h/D_h\le2t/(1+t)$. Indeed in the integral for $D_h$ write the earlier radius as $r v$, $0<v<1$. The kernel $\exp(-\int_v^1 S_h(rw)\,dw/w)$ decreases in $r$ and the logarithmic derivative of $a+br^2v^2$ is at most $2t/(1+t)$. Thus $\dot F/F\le1+\dot S/(1+S)$ by \eqref{S}. It follows that $W=F/(1+S)$ satisfies $\dot W+SW\le F$. Comparing bounded solutions from $-\infty$ gives $L\ge W$, as required.
+\end{proof}
+
+\begin{lemma}\label{flux}
+The difference $V_{\nu+1,k_1}-V_{\nu,k_0}$ changes sign just once, from positive to negative.
+\end{lemma}
+\begin{proof}
+With $D=D_0$ the difference equals
+\[
+ a(1-t)+2(D-\dot D)=2(1+S)(D-D_*),\qquad
+ D_*=\frac{a(1+3t)}{2(1+S)} .
+\]
+It is positive for $t<1$ by the bound on $\dot D_h/D_h$ in the preceding proof at $h=0$. For $t\ge1$,
+\[
+ \frac{1+3t}{D_*}\big(\dot D_*+S D_*-a(1+t)\big)
+ =(t-1)(S+4)+2-(1+3t)\frac{\dot S}{1+S}.
+\]
+The right hand side is strictly increasing in $t$. In fact $U=\dot S/(1+S)$ satisfies $0<U<1$ and $dU/dt\le U/t$ by \eqref{S}. Thus the derivative is at least $S+4-3-(1+3t)/t\ge S-3>0$. By \eqref{DL}, after multiplication by a positive integrating factor $D-D_*$ first increases and then decreases, allowing either interval to be empty. Hence the potential difference can change sign at most once.
+
+Take $\phi=z_{\nu,k_0}$ and $\psi$ a positive multiple of $z_{\nu+1,k_1}$ with matching slope at one. Their Wronskian $\phi\dot\psi-\psi\dot\phi$ vanishes at both ends and has derivative in $\rho$ equal to $(V_{\nu+1,k_1}-V_{\nu,k_0})\phi\psi$. Both profiles are positive in the interior. Thus the sign change is necessary.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+With the normalization just used, $g=\psi/\phi$ increases to one by Lemma~\ref{flux} and the Wronskian identity. Moreover $\dot g(1)=0$ since both second derivatives in $\rho$ vanish there. For $s=\nu+n$, $n\ge3$, let $y=z_{s,k_0}/z_{s,k_0}(1)$. The logarithmic slope in \eqref{transform} minimizes
+\[
+ \int_{-\infty}^0\big(\dot u^2+V_{s,k}u^2\big)\,d\rho,\qquad u(1)=1
+\]
+in radial notation, for each of the three pairs $(s,k_0),(s-1,k_1),(s+1,k_1)$. Indeed in each case $z_{s,k}$ with the corresponding indices is positive through the endpoint. Completing the square with its logarithmic derivative gives the assertion directly.
+
+Test the two neighboring minima with $gy$ and subtract the middle energy at $y$. Complete the squares with $\psi$ and $\phi$, respectively, as in Section~\ref{buck}. The boundary difference vanishes since $g-1=O(\rho^2)$ at zero and the profiles decay at $-\infty$. The derivative contribution is $(g^2-1)\phi^2(\partial_\rho(y/\phi))^2\le0$. The remaining term is $(g^2 A-C)y^2$, where
+\[
+ A=w_n V_{s-1,k_1}+(1-w_n)V_{s+1,k_1}-V_{\nu+1,k_1},
+ \qquad C=V_{s,k_0}-V_{\nu,k_0}.
+\]
+Here $0\le A\le C$ by Lemma~\ref{inc} for $B$ and the identity for the weighted squared orders. Hence the mean of the neighboring logarithmic slopes is at most the middle slope. Keeping the difference in the concavity argument for $i$ in Lemma~\ref{inc}, we get $G_n\ge L(1)$ by \eqref{transform}.
+
+To quantify this gain put $m=\nu+1$, $R=\sqrt{m^2+k_1^2}\le7m/3$ by the trial bound in Lemma~\ref{bounds}, and $R_h=\sqrt{R^2+h}$. Then $S\le2R$, $S_h\le2R_h$, and $S_h-S\ge h/R_h$ by integrating $P\ge1/(2i)$ in the squared order for both terms. The first equation of \eqref{DL} gives $D_h\ge a/(2R_h)$ by integration from $-\infty$. The second gives $L\ge ah/(4R R_h^2)$. Since $h=n(2\nu+n)\ge6m+3$,
+\[
+ 4G_n\ge\frac{a}{R}\frac{h}{R^2+h}
+ \ge \frac{3(2m-1)}{7m}\frac{6m+3}{49m^2/9+6m+3}
+ \ge\frac{3}{4m} .
+\]
+Indeed $89m^2/9-42m-33>0$ for $m\ge11/2$. Together with \eqref{smallexplicit} this proves the theorem.
+\end{proof}
+
+For vibration when $d>2$ the infimum is attained at a finite degree. Indeed \eqref{rec} and \eqref{loss} give $L_j=O(j^{-3})$ at fixed $k$, so $G_n=p_1-p_0-2\nu/(n+\nu)+O(n^{-3})$ approaches its limit from below.
+
+\section{Lipschitz perturbations and convex domains}\label{rough}
+We prove Theorem~\ref{convex}. The Taylor expansion in Section~\ref{var} needs smooth norms, so we use trial functions and boundary identities whose constants depend only on the slope of the boundary. Integrals over the sphere use normalized measure, and integrals over domains are normalized to match. Constants $C,c>0$ depend on $d$ and $p$.
+
+Put $\kappa_\ell=k_\ell^p$. Let $[u,v]_D$ be $\int_D\nabla u\cdot\nabla v$ for $p=2$ and $\int_D uv$ for $p=4$, and let
+\[
+ a^\ell_D(u,v)=\int_D\Delta u\,\Delta v-\kappa_\ell[u,v]_D,\qquad \ell=0,1 .
+\]
+Denote by $\mathcal L_\ell$ the corresponding fourth order operator. Omit $D$ when $D=B$. Let $\Omega$ have boundary $r=1+f(\theta)$ and put
+\[
+ \rho=\norm f_2,\qquad \varepsilon=\norm f_\infty+\norm{\nabla f}_\infty .
+\]
+We consider sequences with $f\ne0$ and $\varepsilon\to0$.
+
+\subsection{Reductions}
+For two radial graphs whose radii are bounded below by $1/2$, a uniform difference $\delta$ gives inclusion of either domain in the $(1+2\delta)$-dilate of the other. Thus fixed eigenvalues converge by domain monotonicity and scaling. We also need convergence of the first eigenfunction at the ball. Indeed each function in $C_c^\infty(B)$ is eventually admissible on $\Omega$, and weak $H^2$ limits of functions in $H^2_0(\Omega)$, extended by zero, vanish outside $B$ and so belong to $H^2_0(B)$. Hence $\lambda_1(\Omega)$ is simple with a uniform gap above it. By compactness in $H^1$, the first eigenfunctions normalized in $[\,,]$ converge up to sign in $H^1$, and convergence of the energies gives strong $H^2$ convergence after zero extension. Replace $f$ by $\ee^{t\Delta_S}f$, where $\Delta_S$ is the Laplacian of the sphere and $t$ is small depending on $f$. This does not increase $\norm f_\infty$ or $\norm{\nabla f}_\infty$ by the maximum principle and the Bochner identity on the sphere. It preserves $\Pi_0f=\Pi_1f=0$ and it changes the quotient in \eqref{def} as little as desired. Thus we may assume that every $f$ is smooth, as long as the constants depend only on $\varepsilon$.
+
+Dilate $\Omega$ so that $\lambda_1(\Omega)=\kappa_0$. The factor $l$ satisfies $|l-1|\le C\norm f_\infty$ by inclusion between balls. The new function is $l(1+f)-1$. It still has $\Pi_1f=0$ and $\varepsilon\to0$, and its squared norm is $l^2\norm f_2^2+(l-1)^2$ in terms of the given $f$. We write $f$ and $\rho$ for the new function until the end of the proof.
+
+\subsection{Boundary identities}
+The following estimates are elementary cases of those for Lipschitz domains in \cite{DKV}. Let $\mathbf n$ be the outer normal, $x_T$ the tangential part of $x$ on $\partial\Omega$ and $\nabla_T$ the tangential gradient. For small $\varepsilon$ we have $x\cdot\mathbf n\ge1/2$ and $|x_T|\le C\varepsilon$.
+\begin{lemma}\label{rellich}
+Let $\varepsilon$ be small and let all functions be smooth on $\overline\Omega$.
+\begin{enumerate}
+\item If $H$ is harmonic with boundary values $G$, then $\norm{\partial_{\mathbf n} H}_{L^2(\partial\Omega)}+\norm H_{H^1(\Omega)}\le C\norm G_{H^1(\partial\Omega)}$. Moreover $|\int_{\partial\Omega}G'\partial_{\mathbf n} H|\le C\norm{G'}_{H^1(\partial\Omega)}\norm G_{L^2(\partial\Omega)}$ for smooth $G'$.
+\item If $\xi$ is biharmonic, then $\norm{\Delta\xi}_{L^2(\partial\Omega)}+\norm\xi_{H^1(\Omega)}\le CN$, where $N=\norm\xi_{L^2(\partial\Omega)}+\norm{\nabla\xi}_{H^1(\partial\Omega)}$.
+\item If $z\in H^2_0(\Omega)$, then
+\[
+ \int_{\partial\Omega}(\Delta z)^2\,x\cdot\mathbf n=(4-d)\int_\Omega(\Delta z)^2-2\int_\Omega\Delta^2z\;x\cdot\nabla z .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first part multiply $\Delta H=0$ by $x\cdot\nabla H$ and integrate by parts. This gives
+\[
+ \int_{\partial\Omega}\Big(\tfrac12x\cdot\mathbf n\big((\partial_{\mathbf n} H)^2-|\nabla_TG|^2\big)+\partial_{\mathbf n} H\,x_T\cdot\nabla_TG\Big)=\Big(1-\frac d2\Big)\int_\Omega|\nabla H|^2\le0 ,
+\]
+which bounds $\partial_{\mathbf n} H$. The energy is $\int_{\partial\Omega}G\,\partial_{\mathbf n} H$. The $L^2$ norm follows by integrating $\operatorname{div}(xH^2)$ and using Cauchy--Schwarz. The last claim follows from Green's identity with the harmonic extension of $G'$.
+
+Now let $h=\Delta\xi$. This function is harmonic when $\xi$ is biharmonic. For any smooth $\xi$ integration by parts gives
+\begin{equation}\label{poho}
+ \int_\Omega\Delta^2\xi\;x\cdot\nabla\xi=\Big(2-\frac d2\Big)\int_\Omega h^2+\tfrac12\int_{\partial\Omega}h^2\,x\cdot\mathbf n+\int_{\partial\Omega}\big(\partial_{\mathbf n} h\;x\cdot\nabla\xi-h\,\partial_{\mathbf n}(x\cdot\nabla\xi)\big).
+\end{equation}
+Write the Laplacian on $\partial\Omega$ as the second normal derivative plus tangential derivatives of the components of $\nabla\xi$. Then $\partial_{\mathbf n}(x\cdot\nabla\xi)=h\,x\cdot\mathbf n+\omega$, where $\norm\omega_{L^2(\partial\Omega)}\le CN$. When $\xi$ is biharmonic the left side of \eqref{poho} is zero, so
+\[
+ \tfrac12\int_{\partial\Omega}h^2\,x\cdot\mathbf n=\Big(2-\frac d2\Big)\int_\Omega h^2+\int_{\partial\Omega}\partial_{\mathbf n} h\;x\cdot\nabla\xi-\int_{\partial\Omega}h\omega .
+\]
+Also $\int_\Omega h^2=\int_{\partial\Omega}(h\,\partial_{\mathbf n}\xi-\xi\,\partial_{\mathbf n} h)$. By the first part every term on the right is at most $C\norm h_{L^2(\partial\Omega)}N$. This bounds $h$ on $\partial\Omega$ and in $L^2(\Omega)$. Subtract from $\xi$ the harmonic extension of its boundary values. The remainder vanishes on $\partial\Omega$ and has Laplacian $h$, so its $H^1$ norm is at most $C\norm h_{L^2(\Omega)}$.
+
+For smooth $z\in H^2_0(\Omega)$ we have $\nabla z=0$ and $\partial_{\mathbf n}(x\cdot\nabla z)=\Delta z\,x\cdot\mathbf n$ on $\partial\Omega$. The third part is \eqref{poho}.
+\end{proof}
+
+\subsection{The first eigenfunction}
+Write $U=U_0$ and $T=T_0$ at $k=k_0$, extended past $r=1$ as solutions. Let $u$ be a first eigenfunction on $\Omega$ and $w=u-U$. Choose the multiple of $u$ so that
+\begin{equation}\label{unorm}
+ \int_\Omega\nabla w\cdot\nabla u=0 .
+\end{equation}
+By the convergence of eigenfunctions this is possible, and $\norm u_{H^2}\le C$. We have $\mathcal L_0w=0$ in $\Omega$, and on $\partial\Omega$
+\begin{equation}\label{wdata}
+ w=-U=-\tfrac12f^2+O(|f|^3),\qquad\nabla w=-\nabla U=-f\theta+O(f^2).
+\end{equation}
+In particular $\norm w_{H^1(\partial\Omega)}\le C\varepsilon\rho$ since $|f\nabla f|\le\varepsilon|f|$. Also $a^0_\Omega(w,\varphi)=0$ for $\varphi\in H^2_0(\Omega)$.
+
+\begin{lemma}\label{energy}
+\begin{enumerate}
+\item If $\varphi$ is smooth on $\overline\Omega$, then
+\[
+ |a^0_\Omega(\varphi,w)|\le C\big(\rho+\norm w_{H^1(\Omega)}\big)\big(\norm\varphi_{L^2(\partial\Omega)}+\norm{\nabla\varphi}_{H^1(\partial\Omega)}\big).
+\]
+\item $\norm w_{H^1(\Omega)}\le C\rho$. For fixed $0<t<1/2$ and $\varepsilon\le t$ one has $\norm w_{H^1(\Omega\setminus B_{1-t})}\le C(t^{1/2}+\varepsilon)\rho$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\xi$ be the biharmonic function with the same trace and normal derivative as $\varphi$. Then $\varphi-\xi\in H^2_0(\Omega)$ and
+\[
+ a^0_\Omega(\varphi,w)=a^0_\Omega(\xi,w)=\int_{\partial\Omega}\big(\Delta\xi\,\partial_{\mathbf n} w-w\,\partial_{\mathbf n}\Delta\xi\big)-\kappa_0[\xi,w]_\Omega .
+\]
+The first part follows from \eqref{wdata} and Lemma~\ref{rellich}.
+
+For the second part let $\Sigma$ be $\Omega$ or $\Omega\setminus B_{1-t}$, with $t=1$ in the first case. Take $V\in C_c^\infty(\Sigma;\mathbf R^d)$ and put $V'=V-\beta\nabla u$, where $\beta$ makes $\int V'\cdot\nabla u=0$. For $\varphi\in H^2_0(\Omega)$ we have $\norm{\nabla\varphi}_{L^2(\Sigma)}\le Ct\norm\varphi_{H^2}$ by integration from the boundary. Thus $|\beta|\le Ct\norm V_2$ and $|\int V'\cdot\nabla\varphi|\le Ct\norm V_2\norm\varphi_{H^2}$. By the spectral gap on the complement of $u$ there is $z\in H^2_0(\Omega)$ with
+\[
+ \mathcal L_0z=\operatorname{div}V',\qquad \norm z_{H^2}\le Ct\norm V_2 .
+\]
+The compatibility condition is $\int V'\cdot\nabla u=0$ for both problems. Smoothness holds on each smooth domain by clamped boundary regularity. Since $V'=0$ on $\partial\Omega$, the third part of Lemma~\ref{rellich} and one integration by parts give
+\[
+ \norm{\Delta z}_{L^2(\partial\Omega)}^2\le C\big(\norm z_{H^2}^2+\norm{V'}_2\norm z_{H^2}\big)\le Ct\norm V_2^2 .
+\]
+By \eqref{unorm} and $a^0_\Omega(w,z)=0$,
+\[
+ \int_\Omega\nabla w\cdot V=\int_\Omega\nabla w\cdot V'=-\int_\Omega w\,\mathcal L_0z
+ =\int_{\partial\Omega}(\Delta z\,\partial_{\mathbf n} w-w\,\partial_{\mathbf n}\Delta z).
+\]
+The first boundary term is at most $Ct^{1/2}\rho\norm V_2$. For the second let $H$ be the harmonic extension of $w|_{\partial\Omega}$, so $\norm H_{H^1(\Omega)}\le C\varepsilon\rho$. Then
+\[
+ \int_{\partial\Omega}w\,\partial_{\mathbf n}\Delta z=\int_{\partial\Omega}\Delta z\,\partial_{\mathbf n} H+\int_\Omega H\Delta^2z .
+\]
+Here $\Delta^2z$ is $\operatorname{div}V'$ plus $\kappa_0z$ or $-\kappa_0\Delta z$. An integration by parts bounds both terms by $C\varepsilon\rho\norm V_2$. Taking the supremum over $V$ bounds $\nabla w$ in $L^2(\Sigma)$. The bound for $w$ itself follows by integration from the boundary.
+\end{proof}
+
+\begin{lemma}\label{trace}
+Suppose $f/\rho\rightharpoonup\hat f$ weakly in $L^2$. Then $\Pi_0\hat f=\Pi_1\hat f=0$ and $w/\rho\to W$ in $H^1$ in the sense that $\norm{w/\rho-W}_{H^1(\Omega\cap B)}+\norm{w/\rho}_{H^1(\Omega\setminus B)}\to0$, where
+\[
+ W=-\sum_{n\ge2}S_n(r,k_0)\,\Pi_n\hat f .
+\]
+\end{lemma}
+\begin{proof}
+On each fixed interior ball, Lemma~\ref{energy} and interior regularity give subsequential strong $H^1$ convergence. The strip bound in that lemma, first sending $\varepsilon$ to zero and then the strip thickness to zero, gives the stated convergence of a diagonal subsequence to a solution $W\in H^1(B)$ of $\mathcal L_0W=0$, and $\int_B\nabla W\cdot\nabla U=0$ by \eqref{unorm}. We identify $W$ by degrees. Let $\varphi$ be smooth on a neighborhood of $\overline B$ with $\varphi=\partial_r\varphi=0$ on $\partial B$. On $\partial\Omega$ we have $|\varphi|\le Cf^2$, $|\nabla\varphi|\le C|f|$ and $|\nabla_T\nabla\varphi|\le C$. More precisely $\nabla\varphi=f\,\partial_r^2\varphi\,\theta+O(f^2)$ with tangential derivative $O(\varepsilon)$, so $a^0_\Omega(\varphi,w)=O(\varepsilon\rho)$ by Lemma~\ref{energy}. Green's identity and \eqref{wdata} therefore give
+\[
+ \int_\Omega w\,\mathcal L_0\varphi=-\int_{\partial\Omega}\Delta\varphi\,\partial_{\mathbf n} w+O(\varepsilon\rho),\qquad\text{hence}\qquad
+ \int_BW\mathcal L_0\varphi=\int_{\partial B}\Delta\varphi\,\hat f .
+\]
+With $\varphi=U$ this gives $\Pi_0\hat f=0$. Also $\Pi_1\hat f=0$ by assumption. The series in the statement satisfies the same identity by Green's identity in each degree. In each degree the difference $D$ from $W$ is a regular solution, smooth up to $\partial B$, with $\int_{\partial B}(D\,\partial_r\Delta\varphi-\Delta\varphi\,\partial_rD)=0$ for all these $\varphi$. As $\Delta\varphi$ and $\partial_r\Delta\varphi$ are arbitrary on $\partial B$, $D$ is clamped. Thus $D$ is a multiple of $U$, and it vanishes by the orthogonality to $U$. The limit does not depend on the subsequence.
+\end{proof}
+The power series of the Bessel functions gives $S_n(r,k_0)=\frac12r^n(r^2-1)e_n(r^2)$ with $e_n\to1$ in $C^2$ as $n\to\infty$. Hence $\norm{S_nY}_{H^1}^2\le C/n$ for a unit harmonic $Y$ of degree $n$, and the series for $W$ converges in $H^1$.
+
+\subsection{Trial functions}
+Let $g=U_1(r,k_1)/U_0(r,k_0)$ and $P_i=g(r)\theta_i$. Here $U_0>0$ for $r<1$. Indeed $A_0(r,k_0)<1$ for buckling. For vibration this is clear where $A_0\le0$, and where $A_0>0$ the equation $(r^{d-1}A_0^2(T_0/A_0)')'=2k_0^2r^{d-1}A_0T_0$ shows that $T_0/A_0$ decreases to one. By \eqref{boundary} the function $g$ is smooth past $r=1$ with
+\[
+ g(1)=1,\qquad g'(1)=(p_1-p_0)/3 .
+\]
+Hence $P_i$ is smooth and $P_iu\in H^2_0(\Omega)$. For a smooth function $P$, with $X_u=u\Delta P+2\nabla u\cdot\nabla P$, direct expansion gives
+\[
+ (\Delta(uP))^2=\Delta u\,\Delta(uP^2)+X_u^2-2u\Delta u|\nabla P|^2 .
+\]
+Integrate by parts in the last term. For $p=2$ use also $|\nabla(uP)|^2=\nabla u\cdot\nabla(uP^2)+u^2|\nabla P|^2$. Since $u$ is an eigenfunction, $a^0_\Omega(u,uP^2)=0$ and
+\begin{equation}\label{oneform}
+ a^1_\Omega(uP,uP)=q^P_\Omega[u],
+\end{equation}
+where $q^P_\Omega$ is the integral over $\Omega$ of a quadratic form in $(u,\nabla u)$ with smooth coefficients. No second derivatives remain. Let $Q^P_\Omega$ be its polarization. Put $q=\sum_iq^{P_i}$ and $Q=\sum_iQ^{P_i}$. Suppose $u,v$ are regular solutions of $\mathcal L_0u=\mathcal L_0v=0$ in $B$, smooth up to the boundary, with $u=0$ on $\partial B$, and with $\partial_ru=0$ or $v=0$ there. The boundary terms in the integration by parts vanish and
+\begin{equation}\label{polar}
+ a^1(uP,vP)=Q^P[u,v]+\tfrac12a^0(u,vP^2)+\tfrac12a^0(v,uP^2).
+\end{equation}
+\begin{lemma}\label{constants}
+On the ball $q^P[U]=0$ for $P=\eta\cdot(P_1,\dots,P_d)$, $\eta\in\mathbf R^d$. Moreover $Q[U,T]=-(p_1-p_0)$, and for a harmonic $Y$ of degree $n\ge2$
+\[
+ Q^P[U,S_nY]=\tfrac12\int_{\partial B}(\eta\cdot\theta)^2Y .
+\]
+\end{lemma}
+\begin{proof}
+Each $P_iU=U_1\theta_i$ is an eigenfunction, which gives the first claim. On $\partial B$ we have $\Delta(U_\ell Y)=Y$ and $\partial_r\Delta(U_\ell Y)=p_\ell Y$ in degree $\ell=0,1$ by \eqref{boundary}. By Green's identity $a^\ell(U_\ell Y,v)=\int_{\partial B}Y(\partial_rv-p_\ell v)$. With $v=T$ in \eqref{polar} and summation over $i$, the left side is $g'(1)+p_0-p_1=-\frac23(p_1-p_0)$. The second term on the right is $\frac12(2g'(1)+p_0-p_0)=\frac13(p_1-p_0)$ and the third vanishes. This gives the second claim. For $v=S_nY$ the left side is $\int(\eta\cdot\theta)^2Y$, the second term on the right is half of it and the third vanishes.
+\end{proof}
+
+\begin{lemma}\label{linear}
+If $f/\rho\rightharpoonup\hat f$ weakly in $L^2$, then
+\[
+ q_\Omega[u]=\rho^2\big(q[W]-(p_1-p_0)+o(1)\big).
+\]
+\end{lemma}
+\begin{proof}
+Expand $q_\Omega[U+w]$. The integrand of $q_\Omega[U]$ is $O((1-r)^2)$ near $r=1$ and $q[U]=0$, so $q_\Omega[U]=O(\int|f|^3)=O(\varepsilon\rho^2)$. Lemma~\ref{trace} gives $q_\Omega[w]=\rho^2(q[W]+o(1))$. It remains to show that $2Q_\Omega[U,w]=-(p_1-p_0)\rho^2+o(\rho^2)$.
+
+Integrate by parts to write $Q_\Omega[U,w]=\int_\Omega\ell w+O(\int|f|^3)$ with a smooth radial $\ell$. The boundary terms have this size since $w=O(f^2)$ and $|U|+|\nabla U|=O(|f|)$ on $\partial\Omega$. On $B$ we have $\int\ell U=q[U]=0$. Thus there is a smooth radial solution of
+\[
+ \mathcal L_0\psi=\ell,\qquad \psi(1)=\psi'(1)=\psi''(1)=0 ,
+\]
+where the last condition is met by adding a multiple of $U$. Extend it past $r=1$ by the equation. Green's identity against $T$ gives $\psi'''(1)=\int\ell T=Q[U,T]=-(p_1-p_0)$ by Lemma~\ref{constants}.
+
+Now apply Green's identity in $\Omega$. The normal is $\theta+O(\varepsilon)$ and the surface density is $1+O(\varepsilon)$. On $\partial\Omega$ we have $\Delta\psi=\psi'''(1)f+O(f^2)$ and $\nabla\psi=O(f^2)$. With \eqref{wdata},
+\[
+ \int_\Omega\ell w=a^0_\Omega(\psi,w)+\int_{\partial\Omega}(w\,\partial_{\mathbf n}\Delta\psi-\Delta\psi\,\partial_{\mathbf n} w)+O(\varepsilon\rho^2)
+ =a^0_\Omega(\psi,w)+\tfrac12\psi'''(1)\rho^2+O(\varepsilon\rho^2).
+\]
+It remains to bound $a^0_\Omega(\psi,w)$. This is the only place where the high frequencies of $f$ could enter at second order. Since $\psi$ vanishes to third order at $r=1$, the boundary values satisfy $|\psi|+|\nabla\psi|\le Cf^2$ and $|\nabla_T\nabla\psi|\le C(|f||\nabla f|+f^2)\le C\varepsilon|f|$. Lemma~\ref{energy} gives $|a^0_\Omega(\psi,w)|\le C\varepsilon\rho^2$.
+\end{proof}
+
+\subsection{Correction of the trial functions}
+\begin{lemma}\label{correct}
+Let $n\ge3$, let $Y$ be a unit harmonic of degree $n$ and $V=S_n(r,k_0)Y$. Then
+\[
+ q[V]+\min_{z_1,\dots,z_d}\sum_{i=1}^d\big(2a^1(P_iV,z_i)+a^1(z_i,z_i)\big)=p_1-p_0-G_n ,
+\]
+where $z_i$ ranges over the functions in $H^2_0(B)$ with all degrees at least two.
+\end{lemma}
+\begin{proof}
+Since $V=0$ on $\partial B$, \eqref{polar} gives
+\[
+ \sum_ia^1(P_iV,P_iV)=q[V]+a^0(V,g^2V)=q[V]+M_n(k_0)+d-1,
+\]
+because $\Delta V=(M_n(k_0)+d-1)Y$ on $\partial B$. The functions $P_iV+z_i$ range over those with degrees at least two, zero trace and normal derivative $\theta_iY$. On $H^2_0(B)$ the form $a^1$ is positive in these degrees. The minimum of $a^1$ is attained at $\sum_jS_j(r,k_1)\Pi_j(\theta_iY)$ and equals $\sum_j(M_j(k_1)+d-1)\norm{\Pi_j(\theta_iY)}_2^2$. Sum over $i$ with the weights found before \eqref{avg} and subtract. The definition \eqref{gap} gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{convex}]
+Take a sequence along which the quotient tends to its lower limit and make the reductions above. Pass to a subsequence with $f/\rho\rightharpoonup\hat f$. Then $\norm{\hat f}_2\le1$ and $\hat f$ has only degrees at least two. Since $\Pi_0f=o(\rho)$, the dilation has changed the given function uniformly by $o(\rho)$. So the quotient may be computed with the new $f$.
+
+Let $v\in H^2_0(\Omega)$ and $\mu=[v,u]_\Omega/[u,u]_\Omega$. Since $v-\mu u$ is a trial function for $\lambda_2$,
+\begin{equation}\label{second}
+ (\lambda_2(\Omega)-\kappa_1)[v-\mu u,v-\mu u]_\Omega\le a^1_\Omega(v,v)+(\kappa_1-\kappa_0)\mu^2[u,u]_\Omega .
+\end{equation}
+For $v=P_iu$ the number $\mu$ is $o(\rho)$. Indeed $[P_iU,U]=0$ on $B$ by degree, the change of domain costs $O(\varepsilon\rho^2)$, and the part linear in $w$ is $o(\rho)$ since $W$ has no component of degree one.
+
+Suppose first that $\Pi_2\hat f\ne0$. The quadratic form $\eta\mapsto\int(\eta\cdot\theta)^2\Pi_2\hat f$ is nonzero and traceless, so it is positive at some unit vector $\eta$. Take $v=Pu$ with $P=\eta\cdot(P_1,\dots,P_d)$. By \eqref{oneform}, Lemma~\ref{constants} and convergence in $H^1$,
+\[
+ a^1_\Omega(v,v)=2\rho\,Q^P[U,W]+o(\rho)=-\rho\int_{\partial B}(\eta\cdot\theta)^2\Pi_2\hat f+o(\rho).
+\]
+Only degree two contributes since $(\eta\cdot\theta)^2$ has degrees zero and two. The deficit is at least $c\rho$ and the quotient tends to infinity.
+
+Now suppose $\Pi_2\hat f=0$. Fix $z_i\in C_c^\infty(B)$, each a finite sum of degrees at least two, and use $v_i=P_iu+\rho z_i$. Again $\mu=o(\rho)$ since $[z_i,U]=0$. We have $a^1(P_iU,z_i)=0$ and $a^1_\Omega(P_iw,z_i)=\int P_iw\,\mathcal L_1z_i$. Lemmas~\ref{trace} and \ref{linear} give
+\[
+ \sum_ia^1_\Omega(v_i,v_i)=\rho^2\Big(q[W]-(p_1-p_0)+\sum_i\Big(2\int P_iW\,\mathcal L_1z_i+a^1(z_i,z_i)\Big)+o(1)\Big).
+\]
+Sum \eqref{second} over $i$. The normalizing sum tends to $\sum_i[U_1\theta_i,U_1\theta_i]$. This equals $1/(p\kappa_1)$ by Hadamard's formula for dilations of the ball, since $U_1''(1)=1$. Thus the limit of the quotient is at least
+\begin{equation}\label{limitform}
+ p\Big(p_1-p_0-q[W]-\sum_i\Big(2\int P_iW\,\mathcal L_1z_i+a^1(z_i,z_i)\Big)\Big).
+\end{equation}
+Let $z_i^N$ be the minimizers in Lemma~\ref{correct} for the part of $W$ in degrees at most $N$, by linearity. They can be approximated in $H^2$ by admissible $z_i$ with the same degrees. These pair with $P_iW$ only through finitely many degrees of $W$, so \eqref{limitform} also holds in the limit $z_i=z_i^N$. The sums over $i$ are quadratic forms in $\hat f$ invariant under the orthogonal group. Different degrees therefore do not interact and each degree contributes a multiple of $\norm{\Pi_n\hat f}_2^2$. As $q[S_nY]=O(1/n)$ for unit $Y$, letting $N\to\infty$ gives the lower bound
+\[
+ p\Big((p_1-p_0)\big(1-\norm{\hat f}_2^2\big)+\sum_{n\ge3}G_n\norm{\Pi_n\hat f}_2^2\Big)\ge p\inf_{n\ge3}G_n=D_p(d).
+\]
+The inequality uses $G_n\to p_1-p_0$, and the last equality is Proposition~\ref{reduc}. The constant cannot be larger, since the perturbations in \eqref{def} are admissible here. This proves \eqref{lip}.
+
+Now let $\Omega$ be convex and close to $B$ in Hausdorff distance. After a small translation $\Pi_1f=0$ and after a dilation $\Pi_0f=0$, still with $\norm f_\infty\to0$. The gauge $|x|/(1+f(x/|x|))$ is convex. Subtract $|x|$ and restrict to the tangent plane at a point of the sphere. In these coordinates $-f/(1+f)$, multiplied by the smooth factor $|x|$, has second derivatives bounded below by $-C$. Moving a distance $\norm f_\infty^{1/2}$ in the direction of its gradient gives $\norm{\nabla f}_\infty\le C\norm f_\infty^{1/2}$. Thus $\varepsilon\to0$ and \eqref{lip} applies. Smooth perturbations that are small in $C^2$ are convex, so the constant is the same. As $D_p(d)>0$ by Theorem~\ref{main}, the ratio is strictly smaller than that of $B$ unless $f=0$.
+\end{proof}
+
+
+\section{Finite certificate for Theorem~\ref{comp}}\label{cert}
+\emph{Small dimensions.} For $2\le d\le8$ the middle fraction in \eqref{smallexplicit} exceeds $3/5$ strictly by the endpoint test there. For $d=9,10$ put $s=\nu=7/2,4$, respectively. On $0\le Z\le4/3$ the alternating lower estimate gives
+\[
+ \Phi_s(Z)\ge 1-Z+r_1 Z^2(1-r_2 Z)
+ \ge 1-Z+\frac{11}{50}\left(1-\frac4{33}\right)Z^2>0.
+\]
+Indeed $r_1\ge11/50$, $r_2\le1/11$ and the last quadratic decreases to a positive value at $4/3$. Thus $K_s^4>16 A_s(4/3)$. Using this in the comparison \eqref{scaledroot} gives, for $b=k_1^2-k_0^2$,
+\[
+ b>4\sqrt{(4/3)(s+2)(s+3)}(\sqrt{s+4}-\sqrt{s+1})
+ > b_*,
+ \quad b_*=17,\ 35/2
+\]
+respectively, by squaring.
+
+For $j=s,s+1$ and $x=K_j$ put $I=\sqrt{j^2+x^2}$. The Riccati bound of Lemma~\ref{bounds}, whose proof of $\dot i\ge x^2/(1+i)$ works for every positive order, gives
+\[
+ I-i_j(x)\ge x^2/(2I(1+I))\ge1/4 .
+\]
+Here $x^4>16A_j>50^2$ by the series estimate of Section~5.1 and $j\le5$, so $x^2\ge j^2+I$. Hence $S(1)\le H(b)-1/2$ in Section 5.1. This yields
+\[
+ p_1-p_0\ge\frac{2s+1}{H(b)-1/2}+\frac{b}{H(b)+3/2}.
+\]
+The right side increases for $b\ge b_*$. Indeed, differentiating and using $bH'\le H/2$, it suffices that
+\[
+ b\frac{H+3}{(H+3/2)^2}>(2s+1)\frac{H}{(H-1/2)^2}.
+\]
+This follows from $H>18$, $b\ge17$ and $2s+1\le9$ by bounding $(H+3/2)/(H-1/2)\le39/35$. Since $H(b_*)<18.4,19.7$ respectively, the lower bounds for $4(p_1-p_0-2s/(s+3))$ are $415424/463073$ and $1797/2968$, both above $3/5$. This proves the claim by \eqref{smallexplicit}.
+
+\emph{Large degrees.} For $m=d/2=\nu+1\ge11/2$ and every integer $n\ge10+3d/25$ we show that $4G_n>601/1000$. As at the end of Section~\ref{vib} put $a=2m-1$, $h=n(2\nu+n)$, $R=\sqrt{m^2+k_1^2}$, $R_h=\sqrt{R^2+h}$. Retain the forcing $br^2$ in both integrations of \eqref{DL} and integrate the order derivative before replacing its denominator by a constant. We have
+\[
+ S_h-S\ge 2(R_h-R),\qquad
+ D_h(r)\ge\frac a{2R_h}+\frac{br^2}{2R_h+2}.
+\]
+The first bound integrates $\partial_u i_{\sqrt u}\ge1/(2\sqrt{u+x^2})$ from the base squared order through an increment $h$ for both terms. For the second, the integrating factor from $rv$ to $r$ is at least $v^{2R_h}$. Integrating the equation for $L$ with $S\le2R$ now gives
+\begin{equation}\label{tailv}
+ 4G_n\ge4L(1)\ge2\left(\frac1R-\frac1{R_h}\right)
+ \left(a+b\frac{R R_h}{(R+1)(R_h+1)}\right).
+\end{equation}
+Two variational estimates suffice to evaluate \eqref{tailv}. First subtract the clamped quotients of Lemma~\ref{bounds} at orders $m$ and $m-1$ on the same test. The derivative term has nonnegative difference and the denominator is at most the unweighted squared norm. Taking infima gives
+\[
+ k_1^4-k_0^4\ge a(2m^2-2m-1),\qquad
+ b\ge\frac{a(2m^2-2m-1)}{2k_1^2}.
+\]
+Second, $k_1<j_{m+1,1}$ by Lemma~\ref{levels}. In the Dirichlet radial quotient at order $m+1$ change variable to $t=-\log r$ and use $t^{3/2}\exp(-\alpha(m+1)t)$. Its squared derivative integrates to $\alpha^2(m+1)^2/2$ times its squared norm, and the denominator has weight $\exp(-2t)$. Thus
+\[
+ \frac{k_1^2}{m^2}
+ \le(1+1/m)^2(1+\alpha^2/2)\left(1+\frac1{\alpha(m+1)}\right)^4 .
+\]
+All table entries are exact. For $u\le m\le v$ the right side above decreases in $m$, so adding one to its right side at $u$ and comparing with $r_*^2$ gives $R/m<r_*$.
+\[
+\begin{array}{c|rrrrrr}
+ u&5.5&7.5&11.5&19&33&58\\
+ v&7.5&11.5&19&33&58&101\\
+ \alpha&.9&.82&.7&.6&.5&.4\\
+ r_*&2.166&1.984&1.808&1.674&1.582&1.523\\ \hline
+ u&101&170&310&608&2300\\
+ v&170&310&608&2300&\infty\\
+ \alpha&.34&.3&.24&.19&.12\\
+ r_*&1.487&1.464&1.447&1.435&1.423
+\end{array}
+\]
+Since $R_h\ge R\ge m$, the last parenthesis in \eqref{tailv} divided by $m$ is at least
+\[
+ C=(2-1/u)\left(1+\frac{1-1/u-1/(2u^2)}{(r_*^2-1)(1+1/u)^2}\right).
+\]
+Moreover $h/m^2\ge H=(.24+10/v)(2.24+8/v)$, with $1/\infty=0$. The difference of reciprocal radii in \eqref{tailv} decreases with $R$ and increases with $h$. Thus
+\[
+ 4G_n\ge2C\left(1/r_*-(r_*^2+H)^{-1/2}\right)>601/1000 .
+\]
+For direct verification, $e=1/r_*-601/(2000C)$ is positive and $e^2(r_*^2+H)>1.0001$ in each column by rational multiplication.
+
+\emph{Remaining degrees.} The supplementary file \texttt{check\_ashbaugh\_ratios.py} certifies the $81{,}372$ comparisons
+\begin{equation}\label{checks}
+ 4G_n>3/5\qquad (11\le d\le1104,\quad 3\le n<10+3d/25).
+\end{equation}
+In dimensions $1104$ and $1105$ it also verifies $G_n>G_{46}$ for all $n\ne46$ in the indicated degree range and encloses $4G_{46}$ in
+\[
+ (.6000682,.6000684),\qquad (.5998216,.5998218),
+\]
+respectively. Both upper endpoints are below $601/1000$, so the large degrees cannot compete. Proposition~\ref{reduc} now proves the theorem. This calculation does not decide whether $D_4(d)$ ever returns to $3/5$ after its first crossing.
+
+Here are the enclosure details. For $\ell=0,1$ bracket the first positive root of
+\[
+ R_{\ell+1}-H_{\ell+1}-2a_\ell=0 .
+\]
+Below the first pole of $R_{\ell+1}$ this equation is equivalent to \eqref{root} by \eqref{rec}. At a solution $a_\ell-R_{\ell+1}=-a_\ell-H_{\ell+1}<0$, so there is no spurious pole. Bisection in floating point only proposes endpoints. The program rounds outwards by at least one unit of $2^{-30}$ and checks both strict endpoint signs afresh with 160-bit Arb ball arithmetic.
+
+For every evaluation, including the whole root enclosure, start the downward recurrence \eqref{rec} at $s=2d+60$ with both ratios enclosed by $[0,\sup k]$. The test $\sup k<\nu+s$ ensures that for $j\ge s$ there are no poles by the radial Dirichlet energy bound $j_{\nu+j,1}>\nu+j$. Both ratios tend to zero as $j\to\infty$ and the interval $[0,k]$ propagates down to $s$ since $a_j>2k$ there. At each subsequent step the program requires $a_j-R_{j+1}>0$ on the enclosure. At the upper endpoint this also certifies absence of earlier poles by downward induction, since each positive continued fraction is increasing from zero as long as its denominators stay positive. Thus the signs enclose the first root by Lemma~\ref{levels}. The program uses the full enclosing intervals in \eqref{loss} and \eqref{gap}, with strict interval comparisons in \eqref{checks}. No decimal approximation to a gap is used for a decision.
+
+\section{The buckling coefficient near dimension sixteen}\label{change}
+In this section $p=2$, so $k_\ell=j_{\nu+\ell+1,1}$ and $L_j=2j+1-M_j=R_{j+1}$ by \eqref{resp} and \eqref{rec}. Put $M=n+\nu$, $\tau=\nu/M$ and $\Delta=k_1^2-k_0^2$. Then \eqref{gap} becomes
+\begin{equation}\label{buckgap}
+ G_n-1=-2\tau+w_nR_n(k_1)+(1-w_n)R_{n+2}(k_1)-R_{n+1}(k_0).
+\end{equation}
+Since $R_j(k)=k^2/(2j)+O(j^{-2})$ at fixed $k$,
+\begin{equation}\label{bucktail}
+ G_n\to1,\qquad \lim_{n\to\infty}n(G_n-1)=\tfrac12\Delta-2\nu .
+\end{equation}
+Proposition~\ref{reduc} therefore gives $D_2(d)\le2$ in every dimension. Equality holds precisely when $G_n\ge1$ for all $n\ge3$.
+
+\begin{lemma}\label{jensen}
+If $k_1/k_0\ge1+\tau/(M+2)$ for some $n\ge3$, then
+\begin{equation}\label{firstterm}
+ M(G_n-1)\ge\frac{M\big(\Delta(M+2)-k_0^2\tau\big)}{2(M+2)(M+2+\tau)}-2\nu .
+\end{equation}
+The hypothesis and the lower bound improve as $n$ increases.
+\end{lemma}
+\begin{proof}
+As in the proof of Lemma~\ref{series}, the term of degree $q$ in $k^2$ in the series of $R_j$ is a sum of positive multiples of $k^{2q}T(j)$, where $T(j)=\prod_{i=1}^{2q-1}(a_j+2t_i)^{-1}$ with $t_i\ge0$ independent of $j$. The function $T$ is decreasing and convex in real $j$. The weighted mean of $n$ and $n+2$ is $n+2(1-w_n)=n+1+\tau$, so Jensen's inequality gives
+\[
+ w_nT(n)+(1-w_n)T(n+2)\ge T(n+1+\tau)\ge
+ \Big(1+\frac{\tau}{M+2}\Big)^{-(2q-1)}T(n+1),
+\]
+because $a_{n+1}=2(M+2)$. By hypothesis the terms with $q\ge2$ contribute a nonnegative amount to \eqref{buckgap}. For $q=1$ the term of $R_j$ is $k^2/a_j$. The first inequality bounds its contribution below by
+\[
+ \frac{k_1^2}{2(M+2+\tau)}-\frac{k_0^2}{2(M+2)}
+ =\frac{\Delta(M+2)-k_0^2\tau}{2(M+2)(M+2+\tau)} .
+\]
+This proves \eqref{firstterm}. As $M$ increases, $\tau/(M+2)$ decreases, $M/(M+2+\tau)=1/(1+2/M+\nu/M^2)$ increases and $(M+2)(M+2+\nu/M)$ increases.
+\end{proof}
+
+\subsection{A finite rational test for all degrees}
+The first term alone in Lemma~\ref{jensen} controls the tail. To handle every degree at once we retain the three-level continued fraction
+\[
+ F(u,X)=\frac{X}{2u-\dfrac{X}{2(u+1)-\dfrac{X}{2(u+2)}}}.
+\]
+Under the same hypothesis as in Lemma~\ref{jensen},
+\begin{equation}\label{triple}
+ M(G_n-1)\ge M\big(F(M+2+\tau,k_1^2)-F(M+2,k_0^2)\big)-2\nu .
+\end{equation}
+Indeed $F(\nu+j+1,k^2)$ is obtained from $R_j$ by setting $R_{j+3}=0$ in the recurrence. Its expansion retains a subset of the positive terms from the geometric expansions, with the same subset for every $j$. All omitted terms have nonnegative weighted difference by the proof of Lemma~\ref{jensen}. Apply the first Jensen comparison to the retained terms. Their sum converges also at the intermediate order by convexity, which proves \eqref{triple}.
+
+\begin{proof}[Proof of Theorem~\ref{thresh}]
+The case $d=2$ is Theorem~\ref{main}. We give the rational checks explicitly. They are implemented in \texttt{exact\_threshold} in the supplementary file. Only four root brackets are needed. For $d=16,17,18,19$, respectively,
+\[
+ K_d<100j_{d/2,1}^2<K_d+1,\qquad
+ (K_{16},K_{17},K_{18},K_{19})=(14945,16360,17833,19365).
+\]
+Here the integers $K_d$ are local to this proof. At $X=K_d/100,(K_d+1)/100$ start with $[0,15]$ at Bessel order $d/2+13$ and apply
+\[
+ R\longmapsto X/(d+2j+2-R),\qquad j=12,\ldots,1 .
+\]
+The starting bound follows as in Section~\ref{cert} since $\sqrt X<\min(15,d/2+13)$. At each step the denominator is positive. At the end the interval lies strictly below $d+2$ for the lower endpoint and strictly above it for the upper endpoint. By \eqref{rec} this tests the sign of $\sqrt X J_{d/2}(\sqrt X)/J_{d/2+1}(\sqrt X)$. The positive denominators up to the upper endpoint exclude any earlier pole of this quotient, so interlacing brackets the first zero. Similarly $j_{1,1}^2>14$ by starting at order five with upper bound $4$ and descending to order two at $X=14$, which gives a ratio below $4$.
+
+\emph{Reduction to a single polynomial.} Write $s=\nu$, $x=k_0^2$. The minimum formula
+\[
+ j_{\mu,1}^2=\min_z\frac{\int_0^1(rz'^2+\mu^2z^2/r)\,dr}{\int_0^1rz^2\,dr}
+\]
+makes the squared zero concave in $\mu^2$. For $0\le s\le7$ this gives
+\[
+ A:=14+2.15s(s+2)\le x\le41+1.7(s+1)^2,\qquad
+ \Delta\ge h:=1.698(2s+3).
+\]
+Indeed the lower chord joins squared orders $1$ and $64$, while the secant from $64$ to $81$ has slope at least $(178.33-149.46)/17>1.698$. Extend this secant to the left for the upper bound. We also have $x\le2(s+2)(s+4)$ by testing with $r^{s+1}(1-r^2)$.
+
+Put $u=M+2$ and $\tau=s/M$. For $0<s\le7$,
+\[
+ x+h\le\tfrac98 u(u+2),\qquad h/\tau>3(u+\tau+1).
+\]
+For the first comparison use the trial bound up to $s=2$ and the secant bound thereafter. In both intervals the difference at $u=s+5$ is concave with positive endpoint values. For the second, $\tau\le.7$ and
+\[
+ h/\tau-3M=(.396+5.094/s)M
+ \ge6.282+.396s+15.282/s>11.1 .
+\]
+In particular $h/x>2\tau/u+(\tau/u)^2$ since $u\ge5$, giving the hypothesis of Lemma~\ref{jensen}.
+
+We can replace $(k_0^2,k_1^2)$ in \eqref{triple} by $(A,A+h)$ for a lower bound. First decrease $k_1^2$ to $x+h$ by monotonicity. To justify decreasing both arguments together it suffices to prove $F_X(u+\tau,X+h)\ge F_X(u,X)$ for $A\le X\le x$. Put $z=X/(2u(u+2))$. Then
+\[
+ 4F_X(u,X)=\frac1{u+1}\left(1+\frac{u+2}{u(1-z)^2}\right).
+\]
+Along the segment from $(u,X)$ to $(u+\tau,X+h)$ we have $0\le z\le9/16$, using the running coordinates. Differentiation shows that $F_X$ increases if the slope $h/\tau$ exceeds
+\[
+ 4(u+1)z+2(1-z)+\frac{u(u+2)}{u+1}(1-z)+\frac{u^2}{u+1}(1-z)^3 .
+\]
+This is convex in $z$. At zero it equals $2(u+1)$, and at $9/16$ it is bounded by $(u+1)(9/4+7/16+(7/16)^3)+7/8<3(u+1)$. This proves the comparison.
+
+Now set $Y=n-3$, $M=s+3+Y$, and
+\[
+ \begin{split}
+ N(u,v,X)&=Xv\big(4(u+v)(u+2v)-Xv^2\big),\\
+ D(u,v,X)&=2(u+v)\big(4u(u+2v)-2Xv^2\big).
+ \end{split}
+\]
+Their ratio is $F(u/v,X)$. Evaluate $(N_0,D_0)$ at $(M+2,1,A)$ and $(N_1,D_1)$ at $(M(M+2)+s,M,A+h)$. The denominators are positive by the bound on $z$. Clearing them leaves the condition
+\[
+ P(s,Y):=M(N_1D_0-N_0D_1)-2sD_0D_1>0 .
+\]
+For the finite coefficient check put $Q(T,Y)=(1+T)^{10}P(7/(1+T),Y)$ and $q(Y)=Q(0,Y)$. Direct rational expansion gives degrees $10,9$ in $T,Y$ respectively and
+\begin{align*}
+ [T^jY^i]Q&>163 &&(1\le j\le10,\ 0\le i\le9),\\
+ [Y^i]q(16+Y)&>27\cdot10^{9-i} &&(0\le i\le9),\\
+ [Y^i](1+Y)^9q(16Y/(1+Y))&>155\cdot10^9 &&(0\le i\le9).
+\end{align*}
+The last two rows cover $[16,\infty)$ and $[0,16)$ respectively. Thus $Q>0$ throughout the nonnegative quadrant. Taking $T=7/s-1$ proves $G_n>1$ in all the required dimensions.
+
+For $d=17$ the degree $n=25$ suffices. Let $T_j(X,r)$ be the result of starting at $r$ and applying $u\mapsto X/(17+2i-u)$ for $i=j+3,j+2,j+1,j$. With $X=19366/100$, $Y_0=16360/100$, \eqref{buckgap} gives
+\[
+ G_{25}-1\le
+ \frac{25T_{25}(X,15)+40T_{27}(X,15)-30}{65}
+ -T_{26}(Y_0,0)<-\frac8{1000}.
+\]
+Here $0$ and $15$ bound the omitted ratios by the same large-order argument. The brackets also give $\Delta>30$, so the tail alone would miss this change.
+
+Finally the secant slope $\Delta/(2s+3)$ decreases with $s$, whereas $4s/(2s+3)$ increases. At $d=17$ the slope is less than $(193.66-163.60)/18<32/19$, the latter being the comparison value at $d=18$. Thus $\Delta<4s$ for $d\ge18$ and \eqref{bucktail} proves the assertion.
+\end{proof}
+
+\section{Loss of uniformity in dimension}\label{high}
+\begin{proposition}
+For both plate problems and every fixed $n\ge3$,
+\[
+ \lim_{d\to\infty}G_n=\frac1n+\frac1{n-2}.
+\]
+Consequently $D_2(d)$ and $D_4(d)$ tend to zero as $d\to\infty$.
+\end{proposition}
+\begin{proof}
+First $k_\ell/\nu\to1$ for $\ell=0,1$, and $k_1-k_0\to1$. For vibration use the quotient in the proof of Lemma~\ref{bounds}. Dropping both derivative terms gives the lower bound $(s^2-1)^2$ for $K_s^4$. Testing with a fixed smooth profile supported in $-\epsilon<\rho<0$, taking $s\to\infty$ and then letting $\epsilon$ decrease to zero proves $K_s/s\to1$. Moreover
+\[
+ k_1^4-k_0^4\ge ((\nu+1)^2-1)^2-(\nu^2-1)^2
+\]
+by subtracting the two numerators at a common test and using $\ee^{4\rho}\le1$. This lower bound and \eqref{ks} give the difference limit. For buckling use the Dirichlet Bessel quotient
+\[
+ j_{s,1}^2=\inf_w\frac{\int_{-\infty}^0((w')^2+s^2w^2)\,d\rho}
+ {\int_{-\infty}^0\ee^{2\rho}w^2\,d\rho},\qquad s=\nu+1,\nu+2.
+\]
+The same localization gives $j_{s,1}/s\to1$. Subtraction gives $j_{s+1,1}^2-j_{s,1}^2\ge2s+1$ and coefficient comparison gives $j_{s+1,1}/j_{s,1}\le(s+1)/s$.
+
+For vibration we also use, uniformly for $x>0$ as $s\to\infty$,
+\begin{equation}\label{approxI}
+ i_s(x)=D-\frac{x^2}{2D^2}+O(s^{-1}),\qquad D=\sqrt{s^2+x^2}.
+\end{equation}
+Indeed the proposed approximation $v$ satisfies $\dot v+v^2-D^2=O(1)$ since $\dot D=x^2/D$ and the correction and its logarithmic derivative are bounded. The error solves a first-order equation with damping $i_s+v\ge s$ and zero limit at $x=0$. Integration gives \eqref{approxI}.
+
+We compare pairs of quantities $U_\ell$ with $U_\ell/\nu\to u$ and $U_1-U_0\to u$. These two limits hold with $u=1$ for $k_\ell$ and $\nu+\ell+m$ at any fixed offset $m$. They propagate through every smooth homogeneous function of degree one near the limiting arguments. Indeed, divide the arguments by $\nu$ and use the mean value formula and Euler's identity. In particular \eqref{approxI} gives both limits with $u=\sqrt2-1$ for $H_{\ell+m}(k_\ell)$, since the bounded correction has the same limit for both inputs. Thus $p_1-p_0\to\sqrt c$ for $c=p/2$.
+
+Put $s=\nu+\ell$ and $X_{\ell,m}=k_\ell^2/R_{\ell+m}(k_\ell)$ for $m\ge1$, extended at poles. In buckling $X_{\ell,1}=0$. In vibration \eqref{root} and \eqref{rec} give
+\[
+ X_{\ell,1}=\frac{k_\ell^2}{2(s+1)+k_\ell^2/H_\ell(k_\ell)} .
+\]
+For either problem $X_{\ell,m+1}=k_\ell^2/(2(s+m+1)-X_{\ell,m})$. Hence both limits for $X_{\ell,m}$ equal
+\[
+ x_m=1-\frac{1}{m+1-1/\sqrt c},
+\]
+since $x_{m+1}=1/(2-x_m)$. By \eqref{resp} the pair
+$U_{\ell,m}=M_{\ell+m}(k_\ell)+d-1$ has both limits equal to
+\[
+ \frac{c\,x_m}{1+(\sqrt c-1)x_m}=\sqrt c-\frac1m .
+\]
+Here we use the expression $cX_{\ell,m}/(1+(c-1)X_{\ell,m}H_{\ell+m}(k_\ell)/k_\ell^2)$, regular also at $X_{\ell,m}=0$.
+
+Finally \eqref{gap} reads
+\[
+ G_n=p_1-p_0-(U_{1,n}-U_{0,n})+w_n(U_{1,n}-U_{1,n-2}).
+\]
+Since $\nu w_n\to n/2$, the two contributions after cancellation are $1/n$ and $1/(n-2)$. By Proposition~\ref{reduc} the limsup of $D_p(d)$ is bounded by $p$ times this sum for every fixed $n$. Letting $n$ increase proves the assertion without interchanging an infimum and a limit.
+\end{proof}
+
+\section{The minimizing degree and the sharp rate}\label{rate}
+We turn to degrees that grow with dimension. We use the notation of Theorem~\ref{asymptotic}. The proof below applies to both plate problems. Its two main terms come from different parts of the boundary response. The explicit boundary term costs about $n/(\sqrt c\,\nu)$, while comparing the two radial slopes costs about $2\alpha\nu^{1/3}/(3\sqrt{2\nu n})$.
+
+\subsection{A common half-line problem}
+Use $t=-\log r$ and let primes in this section denote $t$ derivatives. Define
+\[
+ V(s,k;t)=s^2-k^2\ee^{-2t}+E(s,k;t),\qquad
+ E(s,k;t)=
+ \begin{cases}2s+1,&p=2,\\ 1+2B_s(k\ee^{-t}),&p=4.\end{cases}
+\]
+Write $I(s,k)=s$ for buckling and $I(s,k)=i_s(k)$ for vibration. For $s=\nu+j$, $j\ge2$ and $k=k_0,k_1$, the regular solution of $y''=Vy$ with $y(0)=1$ decays at infinity and has boundary slope $m(s,k)=-y'(0)$. Sections~\ref{buck} and \ref{vib} give $M_j(k)=I(s,k)+m(s,k)-2\nu$ in either case. For $s=\nu+n$ let angular brackets denote the average over $\eta=-1,1$ with weights $w_n,1-w_n$. Thus
+\begin{align}
+ G_n&=J_n+H_n^*,\nonumber\\
+ J_n&=I(\nu+1,k_1)-I(\nu,k_0)+I(s,k_0)-\langle I(s+\eta,k_1)\rangle,\label{decomp}\\
+ H_n^*&=m(s,k_0)-\langle m(s+\eta,k_1)\rangle.\nonumber
+\end{align}
+Both terms are nonnegative by the comparisons already proved.
+
+\begin{lemma}\label{spacing}
+With $b=k_1^2-k_0^2$ one has
+\begin{equation}\label{airyspacing}
+ k_0^2=\nu^2+\alpha\nu^{4/3}+O(\nu),\qquad
+ b=2\nu+\tfrac43\alpha\nu^{1/3}+O(\nu^{1/6}).
+\end{equation}
+Uniformly in $n\ge3$,
+\begin{equation}\label{explicitcost}
+ J_n=\begin{cases}
+ 1-\nu/s,&p=2,\\
+ \sqrt2-2\nu/\sqrt{s^2+\nu^2}+O(\nu^{-2/3}),&p=4 .
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{approxI} and the Riccati equation, for $s\ge\nu$, $k\le k_1$,
+\begin{equation}\label{Eapprox}
+ B_s(x)=\frac{s^2}{\sqrt{s^2+x^2}}+O(1),\qquad x=k\ee^{-t}.
+\end{equation}
+Indeed squaring the approximation for $i_s$ gives $\dot i_s=x^2/\sqrt{s^2+x^2}+O(1)$ since $x=O(s)$. Thus $E=O(s)$ and changing the order by one and $k_0$ to $k_1$ changes $E$ by $O(1)$ uniformly, using $k_1-k_0\to1$.
+
+Freeze $E_0(t)=E(\nu,k_0;t)$ and define the concave function
+\[
+ L(u)=\inf_{v\in H^1_0(0,\infty),\ v\ne0}
+ \frac{\int_0^\infty (v'^2+(u+E_0)v^2)\,dt}
+      {\int_0^\infty\ee^{-2t}v^2\,dt}.
+\]
+The positive ground profiles in Sections~\ref{buck} and \ref{vib} vanish at $t=0$ and give $L(\nu^2)=k_0^2$. Replacing $E_0$ by $E(\nu+1,k_1;t)$ gives $k_1^2$ at $u=(\nu+1)^2$. At either of these potentials and also at potential zero, for $u\asymp\nu^2$ the quotient is $O(\nu^2)$ on a fixed compactly supported test and the numerator controls $\nu^2\int v^2$ up to a constant. Thus changing the potential by $O(1)$ in supremum norm changes the infimum by $O(1)$, by testing on minimizing sequences in both directions. In particular $L((\nu+1)^2)=k_1^2+O(1)$. Comparison with potential zero similarly gives
+\[
+ L(u)=j_{\sqrt u,1}^2+O(\nu)=u+\alpha u^{2/3}+O(\nu)
+ \qquad (u\asymp\nu^2)
+\]
+by the classical large-order expansion \cite[(10.21.25), (10.21.32)]{DLMF}.
+
+For the secant from $\nu^2$ to $(\nu+1)^2$, concavity bounds its slope between those of the adjacent intervals, one on each side, of length $\nu^{11/6}$. On each such interval the slope equals
+\[
+ 1+\tfrac23\alpha\nu^{-2/3}
+ +O\big(\nu^{11/6}\nu^{-8/3}+\nu/\nu^{11/6}\big).
+\]
+Multiplication by $2\nu+1$ gives \eqref{airyspacing}. This avoids differencing two errors of size $O(\nu)$.
+
+Now $k_1-k_0=1+O(\nu^{-2/3})$. For vibration the correction $-x^2/(2D^2)$ in \eqref{approxI} changes by $O(\nu^{-1})$ under each step. Taylor expansion of $\sqrt{s^2+k^2}$ gives the weighted increment $(s\langle\eta\rangle+\nu)/\sqrt{s^2+\nu^2}+O(\nu^{-2/3})$, uniformly since $s\ge\nu$ and $k_0=\nu+O(\nu^{1/3})$. Here $\langle\eta\rangle=\nu/s$. The base increment is $\sqrt2+O(\nu^{-2/3})$. Buckling is immediate.
+\end{proof}
+
+\subsection{Degrees below the minimizing range}
+\begin{lemma}\label{lowmode}
+For all sufficiently large $\nu$ and all $n\ge3$ there is an absolute constant $c_0>0$ such that
+\[
+ H_n^*\ge c_0\frac{\nu^{1/3}}{\sqrt{\nu^{4/3}+s^2-\nu^2}} .
+\]
+\end{lemma}
+\begin{proof}
+Normalize the two positive ground profiles $\phi,\psi$ at $(\nu,k_0),(\nu+1,k_1)$ to have derivative one at $t=0$. Put $g=\psi/\phi$, $h=s^2-\nu^2$, $C=V(s,k_0;t)-V(\nu,k_0;t)$. In both problems $h\le C\le C_1 h$ by monotonicity in order and \eqref{Eapprox}, since $n\ge3$. Let $y$ be the normalized solution at $(s,k_0)$. Retaining the nonnegative terms in the test with $gy$ in Sections~\ref{buck} and \ref{vib} gives
+\begin{equation}\label{retain}
+ H_n^*\ge\int_0^\infty (1-g^2)
+ \left[\frac{(\phi y'-\phi' y)^2}{\phi^2}+C y^2\right]dt .
+\end{equation}
+Indeed the weighted increment of the neighboring potentials above the second ground potential is at most $C$.
+
+Fix a sufficiently small absolute $\epsilon>0$ and put $\ell=\epsilon(\nu^{4/3}+h)^{-1/2}$. On $[0,\ell]$ the ground potentials are $O(\nu^{4/3})$ by \eqref{airyspacing}. Hence $\phi(t),\psi(t)$ both lie between $t/2$ and $2t$, by integrating their equations twice using $\ell^2\nu^{4/3}\le\epsilon^2$. Also
+\[
+ V(\nu+1,k_1;t)-V(\nu,k_0;t)
+ =-\tfrac43\alpha\nu^{1/3}+O(\nu^{1/6}+\nu t)
+ \le -c_1\nu^{1/3}
+\]
+for some $c_1>0$ after decreasing $\epsilon$. Integration of $(\phi^2g')'=(V(\nu+1,k_1;t)-V(\nu,k_0;t))\phi\psi$ from zero shows $1-g^2\ge c_2\nu^{1/3}t^2$ there.
+
+Write $W=\phi y'-\phi' y$. Then $W(0)=-1$ and $W'=C\phi y$. For $0\le t\le\ell$,
+\[
+ |W(t)+1|^2\le
+ \left(\int_0^\ell C\phi^2/u^2\,du\right)
+ \left(\int_0^\ell C u^2 y^2\,du\right)
+ \le 4 C_1 h\ell\int_0^\ell C u^2 y^2\,du .
+\]
+Integrating $1\le2W(t)^2+2|W(t)+1|^2$ and using $h\ell^2\le\epsilon^2$ gives
+$\int_0^\ell(W^2+Ct^2y^2)\,dt\ge c_3\ell$. Substitution in \eqref{retain} proves the lemma.
+\end{proof}
+
+
+\subsection{Expansion on the minimizing scale}
+\begin{lemma}\label{window}
+Uniformly for $z=n/\nu^{5/9}$ in a fixed compact subinterval of $(0,\infty)$,
+\begin{equation}\label{windoweq}
+ G_n=\nu^{-4/9}\left(\frac{z}{\sqrt c}+\frac{2\alpha}{3\sqrt{2z}}\right)
+ -\frac{1}{2n}+O(\nu^{-11/18}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{explicitcost}, $J_n=n/(\sqrt c\,\nu)+O(\nu^{-2/3})$. Put $q=\sqrt{2\nu n}\asymp\nu^{7/9}$, $V=V(s,k_0;t)$, and $P_\eta=V(s+\eta,k_1;t)-V$. All three potentials are at least $q^2/2$ for large $\nu$, since $s^2-k_0^2=q^2+O(n^2+\nu^{4/3})$. Moreover
+\begin{align}
+ |V-q^2|&\le C(\nu^{4/3}+\nu^2 t),\nonumber\\
+ |P_{+1}|&\le C(n+\nu t),\qquad |P_{-1}|\le C\nu,\label{step}\\
+ -\langle P_\eta\rangle&=\tfrac43\alpha\nu^{1/3}-4\nu t+
+ O(\nu^{1/6}+\nu^{1/3}t+\nu t^2).\nonumber
+\end{align}
+Indeed $\langle(s+\eta)^2\rangle-s^2=2\nu+1$ and the changes of $E$ are bounded. The rest follows from \eqref{airyspacing} and the expansion of $\ee^{-2t}$.
+
+The minimizing profile $y$ at $V$ satisfies $0<y\le\ee^{-qt/\sqrt2}$ by comparison. If $y_\eta$ minimizes at $V+P_\eta$, then $y_\eta-y$ has zero trace and solves
+\[
+ (-\partial_t^2+V+P_\eta)(y_\eta-y)=-P_\eta y .
+\]
+Testing with the difference bounds its energy at $V+P_\eta$ by $2q^{-2}\int P_\eta^2 y^2$. This energy is exactly the excess of the test $y$ over the neighboring minimum. Thus
+\[
+ 0\le H_n^*+\int_0^\infty\langle P_\eta\rangle y^2\,dt
+ \le C q^{-3}(n^2+\nu^2/q^2+w_n\nu^2)=O(\nu^{-7/9}).
+\]
+The factor $w_n=O(n/\nu)$ is essential in this estimate.
+
+For the first two moments of $y^2$ we may replace $y$ by $v=\ee^{-qt}$. Indeed $(-\partial_t^2+V)(y-v)=(q^2-V)v$ with zero trace, so
+\[
+ \norm{y-v}_2\le C q^{-5/2}(\nu^{4/3}+\nu^2/q)
+ =O(q^{-1/2}\nu^{-2/9}).
+\]
+Here the norm is on the half-line. Cauchy--Schwarz and exponential decay give
+\[
+ \int_0^\infty t^j(y^2-v^2)\,dt=O(q^{-1-j}\nu^{-2/9}),\qquad j=0,1.
+\]
+Inserting \eqref{step} yields
+\[
+ H_n^*=\frac{2\alpha\nu^{1/3}}{3q}-\frac{\nu}{q^2}+O(\nu^{-11/18}).
+\]
+The stated error includes $\nu^{1/6}/q$ from the wavenumber spacing. Since $\nu/q^2=1/(2n)$, this proves \eqref{windoweq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{asymptotic}]
+At $n$ nearest to $\nu^{5/9}$ we have $G_n=O(\nu^{-4/9})$. The limit of $G_n$ as $n\to\infty$ at fixed dimension is $p_1-p_0$, which tends to $\sqrt c$ as $\nu\to\infty$. Thus a minimizing integer exists in all sufficiently large dimensions. By \eqref{explicitcost} and nonnegativity of $H_n^*$, any minimizer has $n=O(\nu^{5/9})$, since $J_n$ is bounded below by a positive multiple of $\min(n/\nu,1)$ minus $O(\nu^{-2/3})$. Lemma~\ref{lowmode} then gives $n\ge c_4\nu^{5/9}$ for some $c_4>0$. Indeed $\nu^{4/3}+2\nu n+n^2$ must be at least a positive multiple of $\nu^{14/9}$.
+
+On this compact range of $z$, the leading function
+\[
+ f(z)=z/\sqrt c+2\alpha/(3\sqrt{2z})
+\]
+has unique minimum $3z_c/\sqrt c$ at $z_c$. Lemma~\ref{window} forces $n/\nu^{5/9}\to z_c$ by comparison with the integer nearest to $z_c\nu^{5/9}$. For the second term, on a compact interval containing these values and $z_c$ the function $f(z)-f(z_c)$ dominates a positive multiple of $(z-z_c)^2$, whereas $1/z$ is Lipschitz. Completing the square shows that minimizing $f(z)-\nu^{-1/9}/(2z)$ improves its value at $z_c$ by at most $O(\nu^{-2/9})$. Rounding $z_c\nu^{5/9}$ to the nearest integer changes this expression by $O(\nu^{-5/9})$ at most. Applying Proposition~\ref{reduc} to \eqref{windoweq} proves the formula.
+\end{proof}
+
+\section{An Airy limit and a heat trace}\label{quantum}
+Between fixed degrees and the minimizing degrees lies another scale, $n\asymp\nu^{1/3}$. Both plates have the same limiting response there. The operator that determines it is the quantum bouncer, a particle on the half-line in a linear potential with a Dirichlet wall. In our normalization it is
+\[
+ \mathcal L=-\partial_x^2+2x,\qquad
+ \alpha_j=2^{2/3}|a_j|,\qquad
+ Z(t)=\sum_{j\ge1}\exp\big(-t(\alpha_j-\alpha)/2\big),
+\]
+where the $a_j$ are the negative Airy zeros in decreasing order and $\alpha=\alpha_1$. The eigenvalues follow by translation and scaling of the decaying Airy solution.
+
+\begin{theorem}\label{profile}
+If $n/\nu^{1/3}\to u\in(0,\infty)$, then for either problem
+\begin{equation}\label{laplaceprofile}
+ \nu^{1/3}G_n\longrightarrow
+ \mathcal F(u)=\frac43\int_0^\infty \ee^{-ut}
+ \big(\tfrac32 Z(t)+tZ'(t)\big)\,dt .
+\end{equation}
+The density in parentheses is strictly positive. Thus $(-1)^k\mathcal F^{(k)}(u)>0$ for every integer $k\ge0$. The two ends satisfy
+\[
+ \mathcal F(u)=2/u+O(u)\quad(u\downarrow0),\qquad
+ \mathcal F(u)=\frac{2\alpha}{3\sqrt{2u}}-\frac1{2u}+O(u^{-3/2})
+ \quad(u\to\infty).
+\]
+\end{theorem}
+
+\subsection{A shifted heat inequality}
+\begin{lemma}\label{airyheat}
+For $t>0$, $\tfrac32 Z(t)+t Z'(t)>0$. The exponent $3/2$ is the smallest $\gamma$ for which $t^\gamma Z(t)$ is increasing.
+\end{lemma}
+\begin{proof}
+Rescale the gaps by a constant so that the levels to be summed are $x_j=|a_j|/|a_1|-1$. Put $A=|a_1|$, $B=2A^{3/2}/(3\pi)$ and $N(x)=\#\{j:x_j\le x\}$. We first show
+\begin{equation}\label{aircount}
+ 0\le N(x)-P(x)\le 11/10,\qquad
+ P(x)=B((1+x)^{3/2}-1),\qquad x\ge0.
+\end{equation}
+The first eigenvalue of $-\partial_y^2+y$ lies between $1$ and $5/2$. The lower bound follows from $\int_0^1(1-y)v^2\,dy\le\frac16\int_0^1(v')^2\,dy$ for $v(0)=0$, the upper from $y\ee^{-y}$. Thus $1/5<B<1$. Set $\xi=2y^{3/2}/3$. Direct differentiation gives
+\[
+ w''+\left(1+\frac5{36\xi^2}\right)w=0,\qquad
+ w(\xi)=y^{1/4}\operatorname{Ai}(-y)
+\]
+with derivatives in $\xi$. The continuous angle of $w'+\mathrm i w$, measured from the first zero $\xi_1=2A^{3/2}/3$, has derivative $1+5\sin^2(\theta)/(36\xi^2)$. Consequently
+\[
+ \xi-\xi_1\le\theta(\xi)\le\xi-\xi_1+5/(36\xi_1).
+\]
+Taking $1+\lfloor\theta/\pi\rfloor$ at $y=A(1+x)$ proves \eqref{aircount}.
+
+Write $q(v)=(3/2-v)\ee^{-v}$. The desired inequality after rescaling is $\int q(tx)\,dN(x)>0$, counting the atom at zero. Integration by parts gives
+\[
+ \int q(tx)\,dP(x)
+ =\frac{3B}{4}\int_0^\infty\frac{\ee^{-tx}}{\sqrt{1+x}}\,dx
+ \ge\frac{3B}{4\sqrt{t(t+1)}}
+\]
+by Jensen's inequality for an exponential random variable. The remainder is $-\int_0^\infty (N-P)tq'(tx)\,dx$. It is nonnegative up to $tx=5/2$ and its subsequent contribution is at least $-(11/10)\ee^{-5/2}$. For $t\le1$ the displayed main term already exceeds this loss. For $t\ge1$ use also $N-P\ge1/2$ on $0\le tx\le1/5$ by $B<1$. This part alone contributes at least $(q(0)-q(1/5))/2>(11/10)\ee^{-5/2}$. Finally \eqref{aircount} gives $Z(t)\sim C t^{-3/2}$ for some $C>0$ as $t\downarrow0$, proving sharpness.
+\end{proof}
+
+\subsection{The limiting boundary calculation}
+\begin{proof}[Proof of Theorem~\ref{profile}]
+In the half-line coordinate of Section~\ref{rate}, rescale $t=\nu^{-2/3}x$. Denote the middle and neighboring profiles at this argument by $Y_\nu$ and $Y_{\nu,\eta}$. All three rescaled potentials $\nu^{-4/3}V$ converge uniformly on compact intervals to $2x+2u-\alpha$ by \eqref{airyspacing}. They are at least one for $x\ge R$ with $R$ fixed sufficiently large and $\nu$ large. Indeed the part $s^2-k^2\ee^{-2t}$ with the corresponding indices is increasing, and the remaining part is uniformly $O(\nu)$.
+
+All three profiles converge locally in $C^1$ to
+\[
+ Y(x)=\frac{\operatorname{Ai}(2^{1/3}(x+u)+a_1)}
+ {\operatorname{Ai}(2^{1/3}u+a_1)} .
+\]
+To justify this, let $U$ be any of the profiles. Positivity and comparison give $U(x)\le U(R)\ee^{R-x}$ on the tail. If the initial slopes were unbounded, division by their absolute values and continuous dependence for the initial value problem would give a nonzero decaying solution with zero trace at energy $\alpha-2u<\alpha$, impossible. Bounded slopes now give the stated convergence by uniqueness and a common exponential tail bound.
+
+The Wronskian identity for each pair of profiles gives
+\[
+ \nu^{1/3}H_n^*=-\int_0^\infty
+ \left\langle\nu^{-1/3} P_\eta(\nu^{-2/3}x)Y_\nu(x)Y_{\nu,\eta}(x)\right\rangle dx ,
+\]
+where $P_\eta$ is the potential difference defined before \eqref{step}. From \eqref{airyspacing} and \eqref{Eapprox}, the two weighted differences after multiplication by $\nu^{-1/3}$ tend respectively to $-2u$ for $\eta=-1$ and $2u+4x-4\alpha/3$ for $\eta=1$. Each weighted difference is bounded by $C(1+x)$ by $1-\ee^{-2t}\le2t$. Since $\nu^{1/3}J_n\to0$, dominated convergence gives
+\begin{equation}\label{virial}
+ \lim\nu^{1/3}G_n=4\int_0^\infty(\alpha/3-x)Y^2\,dx
+ =\tfrac23(2u m'(u)-m(u)),\qquad m(u)=-Y'(0).
+\end{equation}
+Indeed differentiation in $u$ and the Wronskian give $m'=2\int Y^2$. Multiplication of the equation by $Y$ and by $xY'$ and integration by parts give $6\int xY^2=m+2(\alpha-2u)\int Y^2$. The term $m$ records the nonzero boundary value.
+
+At zero the simple Airy zero and vanishing second derivative give $m=-1/u+O(u)$ by a Laurent expansion. For large $u$ replace $Y$ by $\exp(-\sqrt{2u}\,x)$ in the integral in \eqref{virial}. The $L^2$ error in the profile is $O(u^{-5/4})$ by the zero-trace energy estimate with lower potential $2u-\alpha$ and forcing $(\alpha-2x)\exp(-\sqrt{2u}\,x)$. Comparison also gives $Y\le\exp(-\sqrt{2u-\alpha}\,x)$. Cauchy--Schwarz therefore gives an error $O(u^{-3/2})$ in the integral. These computations give both endpoint formulas.
+
+For an orthonormal Dirichlet eigenbasis $\phi_j$ of $\mathcal L$, multiplication of its equation by $\phi_j'$ gives $|\phi_j'(0)|^2=2$. Green's identity gives $(\alpha_j-\alpha+2u)\int Y\phi_j=\phi_j'(0)$. Parseval now gives
+\[
+ m'(u)=\sum_{j\ge1}\frac1{(u+(\alpha_j-\alpha)/2)^2}
+ =\int_0^\infty t\ee^{-ut}Z(t)\,dt.
+\]
+Differentiate the last expression in \eqref{virial} and integrate by parts in $t$. This yields
+\[
+ -\mathcal F'(u)=\frac43\int_0^\infty t\ee^{-ut}
+ \big(\tfrac32 Z(t)+tZ'(t)\big)\,dt ,
+\]
+where $\mathcal F$ denotes the limit in \eqref{virial}. The count \eqref{aircount} justifies differentiation and the boundary terms. By Lemma~\ref{airyheat} the integrand is positive. Integrating from $u$ to infinity and using Tonelli's theorem gives \eqref{laplaceprofile} and all the strict derivative signs.
+\end{proof}
+
+\subsection{Brownian excursion area}
+Let $\mathcal A$ be the area under a standard Brownian excursion of duration one. The same transform, with $s=2\sqrt{\tau}$ and Airy eigenvalues divided by $2^{2/3}$, appears in the companion draft \cite[Section~9]{Heat}. The Darling--Louchard identity \cite[(80)]{Janson} reads in the present units
+\[
+ L(s)=\mathbb E\exp(-s\mathcal A)
+ =\sqrt{2\pi}\,s\exp(-\alpha s^{2/3}/2)\,Z(s^{2/3}).
+\]
+For the tilted expectation $\mathbb E_s X=\mathbb E[X\exp(-s\mathcal A)]/L(s)$ this gives the sharp bounds
+\[
+ \frac{\alpha}{3}-s^{-2/3}<s^{1/3}\mathbb E_s\mathcal A<\frac{\alpha}{3}
+ \qquad(s>0).
+\]
+Indeed the logarithmic derivative of $L$ gives the middle term as $\alpha/3-s^{-2/3}-(2/3)Z'(s^{2/3})/Z(s^{2/3})$. Use $Z'<0$ and Lemma~\ref{airyheat}. The logarithmic derivative of $Z$ decays exponentially at infinity, so the upper constant and the coefficient of $s^{-2/3}$ in the lower bound are optimal.
+
+There is an equivalent energy interpretation. At inverse temperature $\beta>0$ let $U(\beta)$ be the mean of $\alpha_j$ with weights proportional to $\exp(-\beta\alpha_j)$. The classical energy for the Hamiltonian $\xi^2+2x$ on $x>0$ is $3/(2\beta)$, since its phase integral scales as $\beta^{-3/2}$. Setting $s=(2\beta)^{3/2}$ gives
+\[
+ 0<U(\beta)-\frac{3}{2\beta}
+ =3s^{1/3}\mathbb E_s\mathcal A<\alpha.
+\]
+Thus the quantum correction lies between zero and the ground energy. Both bounds are sharp, by the finite mean area at zero tilt and ground state dominance at low temperature. In particular the density in \eqref{laplaceprofile} is $tZ(t)/2$ times the distance of this correction from its upper bound at $\beta=t/2$.
+
+\section{Long convex domains}\label{long}
+Here we prove Theorem~\ref{far}. We use that a convex set contains $(1-\theta)A+\theta A'$ whenever it contains $A$ and $A'$.
+
+\subsection{Two copies of a slab}
+Let $u$ be a first eigenfunction on $\Omega$ and $\lambda=\lambda_1(\Omega)$. Fix a unit vector $e$ and $\ell>0$, and let
+\[
+ \eta_a(x)=\cos^2\big(\pi(x\cdot e-a)/\ell\big)\quad\text{if }|x\cdot e-a|<\ell/2,\qquad\eta_a(x)=0\quad\text{otherwise}.
+\]
+Then $\eta_au\in H^2_0(\Omega)$. For fixed $x$ the integrals over $a$ of $\eta\eta'$ and $\eta'\eta''$ vanish, and that of $\eta\eta''$ is minus that of $\eta'^2$. Relative to the integral of $\eta^2$, those of $\eta'^2$ and $\eta''^2$ are
+\[
+ \alpha=\frac{4\pi^2}{3\ell^2},\qquad\beta=\frac{16\pi^4}{3\ell^4}.
+\]
+Write $\langle\cdot\rangle$ for the integral over $a$ divided by the integral of $\eta^2$. Expanding $\Delta(\eta u)=\eta\Delta u+2\eta'\partial_eu+\eta''u$ gives
+\begin{align*}
+ \Big\langle\int(\Delta(\eta_au))^2\Big\rangle&=\int(\Delta u)^2+4\alpha\int(\partial_eu)^2+2\alpha\int|\nabla u|^2+\beta\int u^2,\\
+ \Big\langle\int|\nabla(\eta_au)|^2\Big\rangle&=\int|\nabla u|^2+\alpha\int u^2,\qquad
+ \Big\langle\int(\eta_au)^2\Big\rangle=\int u^2 .
+\end{align*}
+Some $a$ with $\eta_au\ne0$ has Rayleigh quotient at most the quotient of the averages. For buckling that is at most the larger of $\lambda+6\alpha$ and $\beta/\alpha=3\alpha$. For vibration it is at most $\lambda+6\alpha\lambda^{1/2}+\beta$ since $(\int|\nabla u|^2)^2\le\int u^2\int(\Delta u)^2$. Let $v=\eta_au$ for this $a$.
+
+Let $P,Q\in\overline\Omega$ with $|P-Q|=D$ and take $e=(Q-P)/D$. The sets $(1-\theta)\Omega+\theta P$ and $(1-\theta)\Omega+\theta Q$ lie in $\Omega$. Transplant $v$ to both by dilation and translation. The two copies are supported in slabs orthogonal to $e$ of thickness $(1-\theta)\ell$, one the translate of the other by $\theta De$. For $\ell=\theta D/(1-\theta)$ their interiors are disjoint. The copies then span a plane in $H^2_0(\Omega)$ on which the quotient is constant, so
+\[
+ \lambda_2(\Omega)\le(1-\theta)^{-p}(\lambda+6\alpha)\quad(p=2),\qquad
+ \lambda_2(\Omega)\le(1-\theta)^{-p}(\lambda+6\alpha\lambda^{1/2}+\beta)\quad(p=4).
+\]
+Since $6\alpha\lambda^{-2/p}=Y$ and $\beta/\lambda=Y^2/12$ for $p=4$, this is \eqref{farbound}.
+
+\subsection{Existence of a maximizer}
+Let $w$ be the width. In a slab of thickness $w$, the one-dimensional Poincar\'e inequality across the slab for $u$ and for each derivative of $u$ gives
+\begin{equation}\label{slab}
+ \lambda_1(\Omega)\ge(\pi/w)^p .
+\end{equation}
+Thus $Y\le8(1-\theta)^2w^2/(\theta D)^2$. Letting $D/w\to\infty$ and then $\theta\to0$ gives $F_p\to1$. Now take a maximizing sequence of convex domains. The supremum is at least $F_p(B)>1$, so $D/w$ stays bounded along it. After dilation to unit width and translation, a subsequence converges in Hausdorff distance to a convex body of unit width. Its interior $\Omega$ contains a ball, about which nearby convex domains and $\Omega$ are each contained in a dilate of the other by a factor tending to one. The eigenvalues converge by domain monotonicity, so $\Omega$ is a maximizer.
+
+More generally take $k\ge2$ equally spaced centers along $[P,Q]$, including the endpoints, with $\ell=\theta D/((k-1)(1-\theta))$. This replaces $Y$ in \eqref{farbound} by $(k-1)^2Y$ for $\lambda_k/\lambda_1$. If $z=(k-1)w/D$ is small, the choice $\theta=z^{2/3}$ gives
+\[
+ 1\le\lambda_k/\lambda_1\le1+O(z^{2/3})
+\]
+with an absolute constant, even for growing $k$. The same compactness argument gives a convex maximizer for each fixed $k$. The exponent $2/3$ is sharp for vibration, even on right triangles, by the tapered plate limit in \cite[Section~8]{Pow}. For related existence results with a perimeter constraint, Carriero, Cito and Leaci \cite[Theorem 1.2]{CCL} minimize a single buckling eigenvalue over convex domains.
+
+\subsection{The plane}
+For the explicit aspect ratio we need a better bound than \eqref{slab}. For vibration, a Fourier transform along the strip gives $\lambda_1(\Omega)\ge b^4/w^4$, where $b$ is the first positive root of $\cos b\cosh b=1$. Indeed for $g\in H^2_0$ on the cross section
+\[
+ \int|g''-\xi^2g|^2=\int|g''|^2+2\xi^2\int|g'|^2+\xi^4\int|g|^2 .
+\]
+Here $b>4.73$, so $\lambda_1(\Omega)>500.5/w^4$. For buckling the lowest frequency along the strip is not zero.
+\begin{lemma}\label{strip}
+If $\Omega\subset\mathbf R^2$ lies in a strip of width $w$, its first buckling eigenvalue is at least $4(\xi_*^2+\mu_*^2)/w^2>37/w^2$, where
+\[
+ \xi_*\tanh\xi_*=1,\quad \xi_*>0,\qquad
+ -\mu_*\tan\mu_*=1,\quad \pi/2<\mu_*<\pi.
+\]
+This constant is sharp for the infinite strip.
+\end{lemma}
+\begin{proof}
+Scale to $w=2$. Extend by zero and Fourier transform along the strip. At frequency $\xi\ge0$ the lowest quotient is the least $\Lambda$ for which
+\[
+ (\partial_y^2-\xi^2)(\partial_y^2-\xi^2+\Lambda)g=0
+\]
+has a nonzero solution clamped at $y=\pm1$. The preceding energy identity gives $\Lambda>\xi^2$. Put $\mu=(\Lambda-\xi^2)^{1/2}$. The even and odd determinants obtained from hyperbolic and trigonometric solutions give respectively
+\[
+ \xi\tanh\xi=-\mu\tan\mu,\qquad \xi\coth\xi=\mu\cot\mu,
+\]
+with continuous limits at $\xi=0$ and no solutions at the trigonometric poles. For $0<\mu<\pi$ the odd equation is impossible since $\mu\cot\mu<1\le\xi\coth\xi$. For $\xi>0$ the even equation has exactly one root in $(\pi/2,\pi)$, as $-\mu\tan\mu$ decreases from infinity to zero. At $\xi=0$ this branch ends at $\mu=\pi$.
+
+Write $a=\xi\tanh\xi=-\mu\tan\mu$. Then $\xi a'=\xi^2+a-a^2$ and $\mu\,da/d\mu=-(\mu^2+a^2-a)$. Thus along the lowest branch
+\[
+ \frac{d}{d\xi}(\xi^2+\mu^2)
+ =\frac{2(\xi^2+\mu^2)a(a-1)}{\xi(\mu^2+a^2-a)} .
+\]
+The minimum occurs at $a=1$. Substitution gives $\xi_*>1.199$ and $\mu_*>2.798$, proving the bound. For sharpness multiply the minimizing transverse solution by $\cos(\xi_*x)\chi(x/R)$ with a nonzero smooth compactly supported cutoff. As $R\to\infty$, terms with differentiated cutoff are lower order and the squared oscillations average to $1/2$, giving convergence to the minimum.
+\end{proof}
+
+\subsection{Rectangles from a diameter and a transverse chord}
+Take $w=1$ by scaling and $D\ge17/2$. There is a unit segment $S$ perpendicular to $PQ$ in $K=\overline\Omega$. Indeed the support function of $K-K$ is the directional width of $K$, hence $K-K$ contains the closed unit disk by separation. Representing a unit vector perpendicular to $PQ$ as a difference gives $S$. For every $0<h<1$ the rectangle $hS+(1-h)[P,Q]$ lies in $K$ by convexity. Its interior lies in $\Omega$.
+
+On such a rectangle of height $h$ and length $L$ (or a shorter one) use two products $v_i(x)g(y)$ with opposite parity about $x=L/2$. All three forms are diagonal on their span. Write $A_f=\int|f'|^2/\int f^2$, $B_f=\int|f''|^2/\int f^2$. The vibration quotient is $B_v+2A_vA_g+B_g$ and the buckling quotient is this divided by $A_v+A_g$.
+
+For buckling take $h=4/5$, $L=17/10$ and
+\[
+ v_1=\sin^2(\pi x/L),\quad v_2=\sin(\pi x/L)\sin(2\pi x/L),\quad
+ g=\sin^2(\pi y/h).
+\]
+The pairs $(L^2 A_v,L^4 B_v)$ are $(4\pi^2/3,16\pi^4/3)$ and $(5\pi^2,41\pi^4)$, and $g$ has the first pair at scale $h$. Both quotients are below $65.1$, giving $F_2(\Omega)<65.1/37<1.76$.
+
+For vibration take $h=.77$, $L=.23D$, $f(t)=t^2(1-t)^2$ and
+\[
+ v_1=f(x/L),\qquad v_2=(2x/L-1)f(x/L),\qquad g=f(y/h).
+\]
+The pairs are now $(12,504)$ and $(44,3960)$, with the first pair for $g$. For the lower bound enclose $\Omega$ in a rectangle of sides $1,D$ along a strip of minimum width. The pure transverse second derivative contributes at least $500.5\int u^2$. For the mixed derivative apply the interval Poincar\'e inequality in each direction successively to get $\int u_{xy}^2\ge\pi^4 D^{-2}\int u^2$. Hence
+\[
+ F_4(\Omega)\le
+ \frac{504/h^4+1056/(h^2L^2)+3960/L^4}{500.5+2\pi^4/D^2}<4.32 .
+\]
+Indeed the numerator minus $4.32$ times the denominator is convex in $D^{-2}$. It is negative at zero and at $D=17/2$, where the numerator is below $2171$ and the scaled denominator above $2173$. On the disk $F_2(B)=(j_{2,1}/j_{1,1})^2=1.796\ldots$ and $F_4(B)=(k_1/k_0)^4=4.331\ldots$. This proves Theorem~\ref{far}.
+
+\subsection{Multiplicity at a convex maximizer}\label{mult}
+\begin{theorem}\label{multiple}
+For either plate problem in every dimension $d\ge2$, a convex maximizer with real analytic boundary satisfies
+\[
+ \lambda_1<\lambda_2=\lambda_3 .
+\]
+More precisely, the square of the normalized boundary Laplacian of the first mode is a convex combination of those of second modes, and no single second mode suffices.
+\end{theorem}
+
+\begin{proof}
+Write $A$ for the bilinear form of the numerator, $B$ for that of the denominator, and $G(f,g)=\int\nabla f\cdot\nabla g$. Normalize eigenfunctions by $B(u,u)=1$ and their boundary Laplacians by $\Delta u/\sqrt{\lambda}$. Put $r=\lambda_2/\lambda_1$. Comparison with the ball gives $r>1$, so the first eigenfunction $u$ is unique up to sign.
+
+First we explain the stationarity condition. On the open portion of positive principal curvatures all smooth normal speeds $f$ of compact support are allowed, with both signs. Indeed a sufficiently small deformation there preserves nonnegative curvature and hence convexity. This portion is nonempty by contact with an enclosing ball. The derivative of the logarithm of a simple level is $-\int_{\partial\Omega} f(\Delta u)^2/\lambda$. For a cluster the lowest right derivative is the minimum of this expression over unit vectors in the eigenspace. To see the latter statement use the analytic finite-dimensional reduction of Section~\ref{var} along the deformation. Each initial branch vector $v$ has physical derivative $v'$ with zero trace and normal derivative $-f\Delta v$. Testing the differentiated equation with any vector $w$ in the same eigenspace and integrating by parts gives
+\[
+ \lambda' B(v,w)=-\int_{\partial\Omega} f\,\Delta v\,\Delta w .
+\]
+Thus the branch vectors diagonalize this form.
+
+Consequently $(\Delta u)^2/\lambda_1$ belongs on this portion to the convex hull of $(\Delta v)^2/\lambda_2$ for unit second modes $v$. Otherwise strict separation gives a speed increasing the ratio. Indeed the span of the traces in question is finite dimensional, the hull is compact and integration against smooth speeds realizes its full dual, since such tests separate functions. All the traces are analytic by analytic boundary regularity \cite[\S6.7]{Mo} (the principal clamped conditions kill both decaying modes $(a+bt)\exp(-|\xi|t)$ in the normal variable). Connectedness of the boundary extends the same identity to the entire boundary.
+
+Suppose now that one vector $v$ suffices. Analyticity and connectedness give $\Delta v=\sqrt r\,\Delta u$ on the boundary after a choice of sign. Set
+\[
+ z=u-v/\sqrt r,\qquad w_i=\partial_i z,\qquad Q=A-\lambda_2 B .
+\]
+The clamped conditions leave only the normal-normal entry of the Hessian on the boundary. Thus $D^2z=0$ there, so every $w_i$ is itself clamped. Differentiating the interior equations gives for every clamped test $\phi$
+\begin{equation}\label{diffmode}
+ Q(w_i,\phi)=-(\lambda_2-\lambda_1)B(\partial_i u,\phi).
+\end{equation}
+Here $B(\partial_i u,u)=0$ by integration by parts. Taking $\phi=u$ shows $B(w_i,u)=0$, hence $Q$ is nonnegative on their span.
+
+For buckling this is impossible. Taking $\phi=w_i$ and summing gives
+\[
+ 0\le\sum_i Q(w_i,w_i)=-(\lambda_2-\lambda_1)A(u,z)
+ =-(\lambda_2-\lambda_1)\lambda_1 ,
+\]
+using the equality of the integrated Hessian and Laplacian products on clamped functions.
+
+For vibration put $g=G(u,u)$, $t=G(u,v)/(\sqrt r\,g)$ and $\delta=\lambda_2-\lambda_1$. Translate so $\int x_i u^2=0$ for every $i$. By \eqref{diffmode},
+\[
+ \sum_i Q(w_i,w_i)=\delta g(t-1),\qquad
+ \sum_i Q(w_i,x_i u)=\delta d/2 .
+\]
+Also $\sum_i Q(x_i u,x_i u)=(2d+4)g-\delta\int|x|^2u^2$ by the calculation in Lemma~\ref{coord}. Cauchy's inequality for $Q$ on the $L^2$ complement of $u$ gives $t>1$ and
+\[
+ \delta d^2/4\le (2d+4)g^2(t-1).
+\]
+For $h=u+tv/\sqrt r$, Cauchy's inequality for $G$ gives $G(h,h)\ge G(u,h)^2/g=g(1+t^2)^2$. On the other hand,
+\[
+ G(h,h)^2\le A(h,h)\int h^2=\lambda_1(1+t^2)(1+t^2/r).
+\]
+Thus $g^2\le\lambda_1/(1+t^2)^2$. Since $(1+t^2)^2\ge4t^2\ge16(t-1)$,
+\begin{equation}\label{statgap}
+ r-1\le(d+2)/(2d^2).
+\end{equation}
+
+The ball exceeds this bound. For $d\le10$, \eqref{scaledroot} gives $k_1^4/k_0^4>1+6/d$. For $m=d/2\ge11/2$ the two clamped quotient estimates in Sections~\ref{vib} and~\ref{cert} give
+\[
+ k_0^4\le\tfrac83 m(m+1)(m+3)(m+4)<9m^4,\qquad
+ k_1^4-k_0^4\ge(2m-1)(2m^2-2m-1)>\tfrac{27}{10}m^3 .
+\]
+Divide by the corresponding powers of $m$ and check $m=11/2$. Hence $k_1^4/k_0^4-1>3/(10m)>(m+1)/(4m^2)$, contradicting \eqref{statgap}.
+\end{proof}
+
+The contradiction for proportional traces uses no analyticity. For buckling it excludes even a local maximum with simple second level on a smooth positively curved domain if the first boundary Laplacian is nowhere zero. Indeed the squared identity then has a constant choice of sign. The argument gives no regularity of a maximizing convex body.
+
+\section{Universal bounds}\label{univ}
+Here $\Omega$ is any bounded domain and $u\in H^2_0(\Omega)$ is a real first eigenfunction. Write
+\begin{align*}
+ N&=\int u^2,& G&=\int|\nabla u|^2,& A&=\int(\Delta u)^2,\\
+ J&=\int|x|^2u^2,& I&=\int|x|^2|\nabla u|^2 .
+\end{align*}
+Bounding these quantities by separate Cauchy inequalities loses, since the equality cases exclude each other. Here one sharp inequality treats them together.
+
+\subsection{The coordinate trial functions}
+\begin{lemma}\label{coord}
+Let $\lambda=\lambda_1(\Omega)$. After a translation,
+\[
+ (\lambda_2-\lambda)I\le(2d+4)G-d\lambda N\quad(p=2),\qquad
+ (\lambda_2-\lambda)J\le(2d+4)G\quad(p=4).
+\]
+\end{lemma}
+\begin{proof}
+Integration by parts gives $\int u\,x\cdot\nabla u=-\frac d2N$ and $\int\Delta u\,x\cdot\nabla u=(\frac d2-1)G$. Hence
+\[
+ \sum_i\int(\Delta(x_iu))^2=\int|x|^2(\Delta u)^2+4\int\Delta u\,x\cdot\nabla u+4G=\int|x|^2(\Delta u)^2+2dG .
+\]
+Test the equation of $u$ with $|x|^2u\in H^2_0(\Omega)$. Since $\Delta(|x|^2u)=|x|^2\Delta u+4x\cdot\nabla u+2du$,
+\[
+ \int\Delta u\,\Delta(|x|^2u)=\int|x|^2(\Delta u)^2-4G ,
+\]
+and the right side of the equation gives $\lambda(I-dN)$ for buckling and $\lambda J$ for vibration. Thus $\sum_i\int(\Delta(x_iu))^2$ is $\lambda(I-dN)+(2d+4)G$ or $\lambda J+(2d+4)G$. The corresponding denominators are $\sum_i\int|\nabla(x_iu)|^2=I$ and $\sum_i\int(x_iu)^2=J$. The function $x_iu$ is orthogonal to $u$ in the relevant form when $\int x_i|\nabla u|^2=0$ or $\int x_iu^2=0$, which a translation achieves.
+\end{proof}
+
+\subsection{Buckling}
+\begin{lemma}\label{square}
+For $u\in H^2_0(\Omega)$ and $\sigma>0$,
+\[
+ A\big(I+\sigma(\sigma+d)N\big)\ge\Big(\frac{d+2+2\sigma}2\Big)^2G^2 ,
+\]
+with strict inequality if $u\ne0$.
+\end{lemma}
+\begin{proof}
+By density let $u\in C_c^\infty(\Omega)$. Let $\varphi$ be the unitary Fourier transform of $u$ and $r=|\xi|$. Then $N,G,A$ are the integrals of $|\varphi|^2,r^2|\varphi|^2,r^4|\varphi|^2$. Also $I=\int r^2|\nabla\varphi|^2$, because
+\[
+ \sum_{j,k}|\partial_k(\xi_j\varphi)|^2=r^2|\nabla\varphi|^2+\xi\cdot\nabla|\varphi|^2+d|\varphi|^2
+\]
+and the last two terms have integral zero. For $b>0$,
+\begin{align*}
+ 0&\le\int\Big|r\nabla\varphi+\Big(br-\frac\sigma r\Big)\xi\varphi\Big|^2\\
+ &=I+\int(br^2-\sigma)^2|\varphi|^2-\int\big((d+2)br^2-d\sigma\big)|\varphi|^2\\
+ &=I+\sigma(\sigma+d)N-(d+2+2\sigma)bG+b^2A .
+\end{align*}
+Taking $b=(d+2+2\sigma)G/(2A)$ gives the inequality, which extends to $H^2_0(\Omega)$ by continuity. In case of equality the squared vector vanishes, so $\varphi$ is a multiple of $r^\sigma\ee^{-br^2/2}$. Then $u$ is real analytic, which is impossible for a nonzero function of compact support.
+\end{proof}
+Choose
+\[
+ \sigma=\frac{(d+2)\big(\sqrt{2d(d+2)}-d\big)}{2(d+4)},\qquad R=\frac d{\sigma(\sigma+d)} .
+\]
+This $\sigma$ is the positive root of $d(d+2+2\sigma)^2=8(d+2)\sigma(\sigma+d)$, so Lemma~\ref{square} reads $A(RI+dN)>(2d+4)G^2$. Since $\lambda=A/G$, Lemma~\ref{coord} gives $(\lambda_2-\lambda)I<R\lambda I$, that is, $F_2(\Omega)<1+R$. Simplification gives
+\[
+ R=\frac{8(d+2)}{(d+2+2\sigma)^2}=\frac{4(d+4)^2}{(d+2)\big(\sqrt{d(d+2)}+2\sqrt2\big)^2} .
+\]
+For $d=2$ we have $\sigma=2/3$ and $R=9/8$. The comparison with $4(d+4)/(d+2)^2$ reduces to $d<\sqrt{2d(d+2)}$.
+
+\subsection{Vibration}
+Let $e_d(\mu)$ be the ground energy of $-\Delta+|\xi|^4-\mu|\xi|^2$ on $\mathbf R^d$.
+\begin{lemma}\label{quartic}
+If $\mu,e>0$ and $e\le e_d(\mu)$, then $AJ\ge\mu e\,GN$. Hence
+\begin{equation}\label{vibuniv}
+ F_4(\Omega)\le1+\frac{2d+4}{\max_{\mu>0}\mu e_d(\mu)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here $J=\int|\nabla\varphi|^2$. Dilating the oscillator inequality gives, for every $\tau>0$,
+\[
+ \tau J+\tau^{-2}A\ge\mu\tau^{-1}G+eN\ge2(\mu e\,GN/\tau)^{1/2} .
+\]
+Take $\tau^3=A/J$ and square. Now $\lambda=A/N$ and Lemma~\ref{coord} give $\lambda_2-\lambda\le(2d+4)G/J\le(2d+4)\lambda/(\mu e)$.
+\end{proof}
+The maximum in \eqref{vibuniv} is attained. The simple ground energy depends analytically on $\mu$ by form perturbation since $|\xi|^2$ is infinitesimally form bounded relative to the quartic potential. It starts positive and eventually becomes negative by testing a fixed function. Write
+\[
+ C_d=\max_{\mu>0}\mu e_d(\mu),\qquad
+ P=\frac d2+\sqrt2-1,\qquad p=\frac{P+\sqrt{P^2-4/5}}2 .
+\]
+In fact $C_d$ is the best constant in $AJ\ge C_d GN$ on $C_c^\infty(\mathbf R^d)$. At a maximizing $\mu$ the oscillator ground state satisfies $\mu G=e_dN$ by differentiation in $\mu$, and $J-2A+\mu G=0$ by dilation. With $J+A=\mu G+e_dN$ this gives $J=A=\mu G$. The inverse Fourier transform realizes equality in the form domain and can be approximated in $H^2$ and the weighted norm $J^{1/2}$ by cutoff and smoothing.
+
+\begin{proposition}\label{oscconst}
+For $d\ge2$,
+\[
+ p^2\le C_d\le P^2,\qquad C_d>\frac{d^2}4+\frac{19d}{50}.
+\]
+In particular the bound in \eqref{vibuniv} has expansion
+$1+8/d+(48-32\sqrt2)/d^2+O(d^{-3})$.
+\end{proposition}
+\begin{proof}
+For the upper bound take $\varphi(\xi)=|\xi|^{t-d/2}\ee^{-t|\xi|^2/2}$ with $t>1$, normalizing $N=1$. Gamma integration gives $G=1$, $A=1+1/t$ and $J=t(1+(d/2-1)^2/(t-1))$. Minimize at $t-1=\sqrt2(d/2-1)$, taking the limit for $d=2$.
+
+For the lower bound expand $\int|\nabla\varphi+g\xi\varphi|^2\ge0$ with $g=g(z)$ and $z=|\xi|^2$. By testing first on smooth compactly supported functions, $e_d(\mu)\ge e$ whenever
+\begin{equation}\label{riccati}
+ z^2-\mu z-e+dg+2zg'-zg^2\ge0\qquad(z\ge0).
+\end{equation}
+Choose $\mu=p^{2/3},\ e=\mu^2$ and $g(z)=\sqrt\mu\,F(x)$, $x=z/\mu$. Dividing by $\sqrt\mu$ gives
+\[
+ p(x^2-x-1-xF^2)+dF+2xF'.
+\]
+To cancel the terms of order $p$ solve $x^2-x-1-xf^2+2f=0$. Taking the branch finite at zero and setting $v=\sqrt{1+x}$, $\alpha=\sqrt2-1$, gives
+\[
+ f=v-\frac1{v+1},\qquad xf-1=(x-1)v .
+\]
+The next term is removable at $x=1$ because $f(1)=1$ and $f'(1)=\alpha$. Set
+\[
+ u=\frac{xf'-\alpha f}{xf-1}
+ =\frac{(3/2-\sqrt2)(v^2+(1+\sqrt2)v+4+3\sqrt2)}
+ {v^2(v+1)(v+\sqrt2)},\qquad F=f+u/p .
+\]
+Since $d=2p-2\alpha+2/(5p)$, the expression to bound is
+\[
+ \frac{2f/5-W}{p}+\frac{2u}{5p^2},\quad
+ W=xu^2+2\alpha u-2xu'
+ =\frac{v^4+2\sqrt2 v^3+13v^2-2\sqrt2 v-10}{4v^4(v+\sqrt2)^2}.
+\]
+For clarity, multiplying $2f/5-W$ by $4v^4(v+\sqrt2)^2(v+1)$ and expanding at $v=1+y$ gives constant, linear and quadratic coefficients
+\[
+ \frac{16(\sqrt2-1)}5,\qquad
+ \frac{88\sqrt2-136}5,\qquad \frac{236+336\sqrt2}5 .
+\]
+These give a positive quadratic, bounded below for $y\ge0$ by $1-3y+100y^2$. All higher coefficients are positive by expansion. Thus $C_d\ge\mu e=p^2$. For $d\ge7$, $p\ge d/2$ and
+\[
+ p^2=P^2-2/5-1/(25p^2)>d^2/4+19d/50
+\]
+using $1.4142<\sqrt2<1.4143$.
+
+For $2\le d\le6$ a rational test gives stronger bounds. Set $e=da$ and $g=(ma+bz)/(m+z)$. Then \eqref{riccati} has left side
+\[
+ \frac{z}{(m+z)^2}\left[z(z+C/2)^2+(B-C^2/4)z+A_0\right]
+\]
+where
+\[
+ C=2m-\mu-b^2,\quad B=m^2-2m\mu+d(b-a)-2mab,\quad
+ A_0=(d+2)m(b-a)-m^2(\mu+a^2).
+\]
+The decimals in the table are exact. The penultimate column gives strict lower bounds.
+\[
+\begin{array}{c|c@{\quad}c@{\quad}c@{\quad}c|ccc}
+ d&\mu&a&m&b&A_0&B-C^2/4>&\mu e\\ \hline
+ 2&1.43&.64&8&4.32&.0256&.05&1.8304\\
+ 3&1.68&.69&9&4.58&.4059&.12&3.4776\\
+ 4&2&.70&9&4.45&.81&.31&5.6\\
+ 5&2.2&.75&10&4.7&.25&.64&8.25\\
+ 6&2.375&.80&11&4.95&.385&.58&11.4
+\end{array}
+\]
+These give the remaining assertions, including the small-dimensional bounds in Theorem~\ref{universal}. The expansion follows by substituting $C_d=P^2+O(1)$ in \eqref{vibuniv}.
+\end{proof}
+
+\subsection{Comparison with the cubic test}
+Tanaka \cite[Definition 1 and Theorem 2]{Ta} obtains the bound $1+(2d+4)/Y$ for admissible $Y$. We compare with the entire test. Write $Y=d^2/4+bd$. Admissibility requires $0<b<1/2$ and implies positivity on $s\ge0$ of
+\[
+ s^3+(1+d/2)s^2-bd((1+b)d+3)s
+       +d^2(1/4-b/2)((1+b)d+3).
+\]
+Indeed condition (2) of \cite{Ta} says that the discriminant is negative. The unique real zero is negative by the positive constant term. At $s=7d/25$ the cubic divided by $d^2$ is
+\[
+ d\left[(7/25)^3+(7/25)^2/2+(1+b)(1/4-39b/50)\right]
+ +(7/25)^2+3(1/4-39b/50).
+\]
+Both the bracket and the constant term are negative at $b=19/50$ and decreasing thereafter. Hence every admissible $Y$ is smaller than $d^2/4+19d/50$, proving the strict improvement. This comparison uses only the stated algebraic test.
+
+For the separate planar comparison we obtain
+\[
+\begin{array}{c|ccc}
+ &\text{Theorem~\ref{universal} (hand)}&\text{Tanaka \cite{TaP}}&\text{Theorem~\ref{planarbound}}\\\hline
+ F_2&2.125&1.982&1.9816\\
+ F_4&768/143&5.002&5.00176
+\end{array}
+\]
+Solving the radial oscillator numerically, without error bounds, gives the values of \eqref{vibuniv} in the last block. The bounds of Hile and Yeh for vibration are the roots of the cubic \cite[(3.69)]{A}.
+\begin{center}
+\begin{tabular}{r|ccc|ccc}
+ &\multicolumn{3}{c|}{$F_2$}&\multicolumn{3}{c}{$F_4$}\\
+$d$&ball&Theorem~\ref{universal}&\cite{HY}&ball&\eqref{vibuniv}&\cite{HY}\\\hline
+2&1.796&2.125&2.500&4.331&5.324&7.103\\
+3&1.645&1.873&2.120&3.239&3.842&4.792\\
+4&1.543&1.715&1.889&2.691&3.110&3.703\\
+8&1.336&1.416&1.480&1.864&2.034&2.209
+\end{tabular}
+\end{center}
+\subsection{A uniform gap from the uncertainty bounds}
+The sharpness of the two Fourier inequalities raises the question whether their constants can be approached by first eigenfunctions on varying domains. The equation itself prevents this. Write $R$ for the buckling constant above, so that the ratio bound is $1+R$.
+
+\begin{theorem}\label{univgap}
+For every fixed $d\ge2$, taking suprema over all nonempty bounded open sets in $\mathbf R^d$ gives
+\[
+ \sup_\Omega F_2(\Omega)<1+R,\qquad
+ \sup_\Omega F_4(\Omega)<1+\frac{2d+4}{C_d}.
+\]
+\end{theorem}
+\begin{proof}
+Suppose a sequence approaches one of the displayed bounds. Rescale the domains to first eigenvalue one and center the functions as in Lemma~\ref{coord}. Extend each by zero and normalize $A=1$. Thus $G=1$ for buckling and $N=1$ for vibration. In what follows subscripts denote members of the sequence. Write $r_n=\lambda_{2,n}-1$.
+
+For buckling, Lemmas~\ref{coord} and \ref{square} give
+\[
+ r_n I_n+dN_n\le2d+4\le R I_n+dN_n.
+\]
+Since $r_n\to R>0$, both $I_n$ and $N_n$ are bounded and $RI_n+dN_n\to2d+4$. Pass to a weak $H^2(\mathbf R^d)$ limit $u$. The bound on $I_n$ controls the $L^2$ tail of $\nabla u_n$ outside radius $T$ by $O(T^{-1})$ in norm. Local compactness then gives strong convergence of the gradients and $G=1$ for the limit. Lower semicontinuity and the whole-space square inequality give
+\[
+ 2d+4\le A(RI+dN)\le RI+dN\le2d+4.
+\]
+The Fourier square applies directly by Plancherel to $u$ with $I<\infty$, or by cutoffs at radius $T$ followed by smoothing, since the weighted gradient of the cutoff error costs at most a constant times the $L^2$ tail of $u$ in addition to the weighted gradient tail. Equality forces $A=1$ and equality in both lower semicontinuity bounds for $I,N$. Thus $u_n\to u$ strongly in $H^2$, and $u$ is smooth by the equality form in Lemma~\ref{square}.
+
+For vibration we have
+\[
+ r_nJ_n\le(2d+4)G_n,\qquad C_d G_n\le J_n,\qquad G_n\le1.
+\]
+Here $r_n\to(2d+4)/C_d$, so $J_n$ is bounded and $J_n-C_dG_n\to0$. As before take a weak $H^2$ limit. The bound on $J_n$ gives strong $L^2$ convergence, hence strong $H^1$ convergence by interpolation. Thus $N=1$, $G>0$ and
+\[
+ C_d G\le AJ\le J\le C_d G .
+\]
+Again $A=1$ gives strong $H^2$ convergence. This time smoothness follows from the Euler equation of $AJ-C_d GN$ at equality,
+\[
+ J\Delta^2u+A|x|^2u=C_d(-N\Delta u+Gu),
+\]
+by interior elliptic regularity.
+
+In either case take a real $\psi\in C_c^\infty(\mathbf R^d)$. The test $\psi u_n$ belongs to $H^2_0(\Omega_n)$ regardless of the changing domains. Strong $H^2$ convergence passes the weak equation with this test to the limit. Integrating by parts gives
+\[
+ u(\Delta^2u+\Delta u)=0\quad\text{or}\quad u(\Delta^2u-u)=0
+\]
+respectively. The factor in parentheses vanishes wherever $u\ne0$ and in the interior of the zero set, hence everywhere by continuity. Its Fourier multiplier vanishes only on a set of measure zero, impossible for a nonzero $L^2$ solution.
+\end{proof}
+
+This gives no numerical size for the remaining gap.
+The examples with holes in \cite{DSZb,DSZv} and Theorem~\ref{univgap} leave the exact suprema open.
+
+\subsection{Sums of buckling eigenvalues}\label{sumsec}
+Ashbaugh's bound $\sum_{i=1}^d\lambda_{i+1}\le(d+4)\lambda_1$ \cite[(3.65)]{A} also comes from the functions $x_iu$. We improve it by estimating the whole matrix of integrals. In this subsection $\lambda_j$ are the buckling eigenvalues.
+\begin{theorem}\label{sumbound}
+For every nonempty bounded open set in $\mathbf R^d$, $d\ge2$,
+\[
+  S:=\sum_{i=1}^d\frac{\lambda_{i+1}-\lambda_1}{\lambda_1}
+ \le T_d:=4-\frac{16(\sqrt2-1)d}{d^2+3d-2} .
+\]
+Moreover $\lambda_2+\lambda_3<4.29\lambda_1$ in the plane and $\lambda_2+\lambda_3+\lambda_4<5.68\lambda_1$ in dimension three.
+\end{theorem}
+In particular $\lambda_3<3.29\lambda_1$ in the plane. The sums for the disk and the ball in $\mathbf R^3$ are $3.593\lambda_1$ and $4.936\lambda_1$. For the ball $S=d(j_{d/2+1,1}^2/j_{d/2,1}^2-1)$ tends to $4$ as $d\to\infty$. Hence the supremum of $S$ over domains in $\mathbf R^d$ also tends to $4$.
+
+The theorem also strengthens Jost, Li-Jost, Wang and Xia \cite[(4.21)]{JLWX}, who give $4$ on the right of the following estimate. Indeed the smallest gap is at most the average, so
+\[
+ S+\frac4{d+4}\frac{\lambda_2-\lambda_1}{\lambda_1}
+ \le \left(1+\frac4{d(d+4)}\right)T_d<4 ,
+\]
+where the last inequality follows from $(\sqrt2-1)(d+2)^2>d+3$ for $d\ge2$.
+\begin{proof}
+Let $\varphi$ be the Fourier transform of $u$ as in Lemma~\ref{square} and translate as in Lemma~\ref{coord}. Define symmetric matrices by $\mathcal I_{ij}=\int\nabla(x_iu)\cdot\nabla(x_ju)$ and $\mathcal G_{ij}=\int\partial_iu\,\partial_ju$. Testing the equation of $u$ with $(e\cdot x)^2u$ for a unit vector $e$, as in Lemma~\ref{coord}, gives
+\[
+ \int(\Delta(e\cdot x\,u))^2-\lambda_1\int|\nabla(e\cdot x\,u)|^2=4\,e\cdot\mathcal Ge+2G-\lambda_1N .
+\]
+The $d$ functions $x_iu$ are independent and orthogonal to $u$. By the trace form of the min--max principle
+\begin{equation}\label{sumtrace}
+ \sum_{i=1}^d(\lambda_{i+1}-\lambda_1)\le\operatorname{tr}\big(\mathcal I^{-1}(4\mathcal G+(2G-\lambda_1N)\mathbf 1)\big),
+\end{equation}
+where the second factor is nonnegative since $\lambda_1$ is the least eigenvalue.
+
+Rotate the axes so that $\mathcal I$ is diagonal. Normalize $G=N=1$ by a dilation and a multiple of $u$, so that $\lambda_1=A=y$, say. Put
+\[
+ g_i=\int\xi_i^2|\varphi|^2,\qquad n_i=\int\frac{\xi_i^2}{r^2}|\varphi|^2,\qquad a_i=\int r^2\xi_i^2|\varphi|^2 ,
+\]
+with $\sum g_i=\sum n_i=1$ and $\sum a_i=y\ge1$. By Plancherel $\mathcal I_{ii}=\int r^2|\partial_i\varphi|^2$. For real $\alpha,\sigma$ put $\psi=(\alpha r-\sigma/r)\xi_i\varphi$. Integration by parts and Cauchy's inequality give
+\[
+ \frac14\big(\alpha(1+2g_i)-\sigma\big)^2
+ =\Big(\operatorname{Re}\int r\partial_i\varphi\,\overline\psi\Big)^2
+ \le\mathcal I_{ii}(a_i\alpha^2-2g_i\alpha\sigma+n_i\sigma^2).
+\]
+Minimizing the quadratic form at $\alpha(1+2g_i)-\sigma=1$ yields
+\begin{equation}\label{suminverse}
+ (\mathcal I^{-1})_{ii}\le\frac{4n_i\delta_i}{q_i^2+\delta_i},\qquad \delta_i=a_in_i-g_i^2>0,\quad q_i=n_i(1+2g_i)-g_i .
+\end{equation}
+Strict positivity of $\delta_i$ follows by Cauchy since the nonzero density $\xi_i^2|\varphi|^2$ cannot be supported on one sphere. Write $m_i=4g_i+2-y\ge0$ and let $S$ be the left side of \eqref{sumtrace} divided by $\lambda_1$. Since $a_i=(g_i^2+\delta_i)/n_i$, the variables satisfy
+\[
+ y=1+\sum_i\frac{(g_i-n_i)^2+\delta_i}{n_i} .
+\]
+For $\kappa>0$ the supremum over $\delta>0$ of $4mn\delta/(q^2+\delta)-\kappa\delta/n$ is the square of the positive part of $2\sqrt{mn}-|q|\sqrt{\kappa/n}$. Therefore
+\begin{equation}\label{sumsplit}
+ yS\le\kappa(y-1)+\sum_i\Psi(g_i,n_i),\quad
+ \Psi(g,n)=\Big(2\sqrt{mn}-|q|\sqrt{\kappa/n}\Big)_+^2-\frac{\kappa(g-n)^2}n .
+\end{equation}
+
+Taking $\sigma_i=0$ instead gives $(\mathcal I^{-1})_{ii}\le4a_i/(1+2g_i)^2$. As $4(2s-y)/s^2\le4/y$ at $s=1+2g_i$, it follows that $S\le4/y$. This already contains Ashbaugh's bound. The improvement comes from keeping the second test direction $\xi_i\varphi/r$ when $y$ is close to one.
+
+\emph{Dimensions two and three.} Let $T=2.29$ for $d=2$ and $T=2.68$ for $d=3$. It remains to show $S<T$ up to $y=1.75$ and $1.50$, respectively. Use the following pairs of rows. Each pair holds $\kappa$ fixed over an interval of $y$. The decimals are exact.
+\[
+\begin{array}{c|c|c|rrr}
+ d&\kappa& y & A_0 & B_0 & C_0\\\hline
+ 2&3.85&1&-3.618&3.563&1.172\\
+ 2&3.85&1.52&-3.211&3.185&.751\\\hline
+ 2&3.70&1.52&-3.18&3.23&.752\\
+ 2&3.70&1.75&-2.94&3.01&.58\\\hline
+ 3&4.70&1&-4.3&5.22&.58\\
+ 3&4.70&1.30&-3.982&4.77&.427\\\hline
+ 3&4.50&1.30&-3.934&4.824&.414\\
+ 3&4.50&1.50&-3.687&4.495&.319
+\end{array}
+\]
+In each row $Ty-\kappa(y-1)-A_0-B_0-dC_0\ge .001$. We claim
+\[
+ \Psi(g,n)\le A_0 n+B_0 g+C_0\quad(0\le g\le1,\ 0<n\le1).
+\]
+Since $\Psi$ is a supremum of affine functions of $y$, linear interpolation of the three coefficients gives the same bound throughout each interval. Summation in \eqref{sumsplit} will give the result.
+
+Where the positive part vanishes, divide the desired inequality by $n$ and use
+\[
+ \kappa(1-g/n)^2+A_0+B_0 g/n+C_0/n
+ \ge A_0+B_0+C_0-B_0^2/(4\kappa)>0,
+\]
+since $4\kappa(A_0+B_0+C_0)-B_0^2>.08$ in every row. Where it is active, on each side of $q=0$ the expression $\Psi$ is affine in $n$, since the two terms $\kappa g^2/n$ cancel. For $g>0$ the positive part vanishes near $n=0$, and $g=0$ follows by continuity. Thus only two further endpoints need checking, $n=g/(1+2g)$ and $n=1$.
+
+At the first, multiply the inequality by $1+2g$. At the second, with active positive part, it suffices that $4\sqrt{\kappa m}(1+g)$ dominate $(16+4\kappa-B_0)g+8-4y-A_0-C_0$. Thus it suffices to check positivity for $g\ge0$ of the two cubics
+\begin{align*}
+ &4\kappa g^3+(2B_0-16)g^2+(2C_0+B_0+A_0-8+4y)g+C_0,\\
+ &16\kappa(1+g)^2(4g+2-y)-\big[(16+4\kappa-B_0)g+8-4y-A_0-C_0\big]^2 .
+\end{align*}
+Both leading coefficients are positive. Direct substitution of the eight rows gives constant coefficients at least $.319$ and $3.5104$ and discriminants below $-14$ and $-10^6$, respectively, using $18abcd-4b^3d+b^2c^2-4ac^3-27a^2d^2$ for $ax^3+bx^2+cx+d$. Each cubic has just one real root, which is negative.
+
+\emph{Dimensions $d\ge4$.} The two preceding bounds imply $S\le T_d$ for $d=2,3$. For larger $d$ set $a=\sqrt2-1$, $D=d^2+3d-2$, $x=1/d$ and $\kappa=8d/(d+2)$. We need only $1\le y\le4/T_d$. At $n=1$ the positive part always vanishes, since
+\[
+ \frac{4(4g+2-y)}{(1+g)^2}\le\frac{16}{2+y}\le\kappa .
+\]
+The first inequality follows by squaring $2g-y$. Thus we need only the first cubic and the inequality where the positive part vanishes.
+
+Choose the coefficients so the cubic touches zero at the mean $g=x$ and the sum of the majorants equals $yT_d-\kappa(y-1)$. At the two endpoints indexed by $j=0,1$ put
+\[
+ E=D-4jad,\qquad y=D/E,\qquad
+ w=\frac1{d+2}\left(1+\frac{ad^2(d+2-4j)}{2E}\right)>0 .
+\]
+Take
+\[
+ C_0=4\kappa x^2w,\quad B_0=8+2\kappa(w-2x),\quad
+ A_0=yT_d-\kappa(y-1)-B_0-dC_0 .
+\]
+Then the first cubic is $4\kappa(g-x)^2(g+w)$. To check the remaining inequality set $H=A_0+B_0+C_0-B_0^2/(4\kappa)$. Substitution gives
+\[
+ H=6-4y+\frac{12}d-\left(8+\frac{32(d+1)}{d(d+2)}\right)w-\frac{8d}{d+2}w^2 .
+\]
+Using $a^2+2a=1$ gives $3d(d+2)^3E^2 H=V_j+(17-12\sqrt2)W_j$, with
+\begin{align*}
+ V_0&=5d^7+36d^6+76d^5+160d^4+544d^3-224d^2-768d+384,\\
+ V_1&=d^7+8d^6+4d^5-96d^4-32d^3-288d^2-128d+384,\\
+ W_0&=11d^7+66d^6+124d^5+64d^4-32d^3-32d^2,\\
+ W_1&=31d^7+206d^6+484d^5+576d^4+544d^3+288d^2-128d .
+\end{align*}
+All four are positive for $d\ge4$. For $V_1$ divide by $d^4$ and bound the negative terms in magnitude by $96+8+18+2$, less than $8d^2$. For the other three the lowest positive power above the negative terms already dominates them. Since $17^2>2\cdot12^2$, this proves $H>0$. Interpolation and summation finish the proof.
+\end{proof}
+
+\emph{What the coordinate trace can detect.} Let $M_d$ be the supremum of the right side of \eqref{sumtrace} divided by $\lambda_1$ when we replace the first eigenfunction by any nonzero real $u\in C_c^\infty(\mathbf R^d)$, center as before and set $\lambda_1=A/G$. Then
+\[
+ dR\le M_d\le T_d,\qquad
+ M_d=4-\frac{16(\sqrt2-1)}d+O(d^{-2}).
+\]
+Indeed the upper proof uses no equation after \eqref{sumtrace}. If some $m_i$ are negative, discard those summands in the proof of $4/y$ and use $\sum a_i=y$. In the remaining range $y\le4/T_d<2$ all $m_i$ are positive. For the lower bound use the radial equality functions $|\xi|^\sigma\ee^{-b|\xi|^2/2}$ in Fourier space. Both matrices are scalar and the normalized trace is $((2d+4)G^2/A-dN)d/I=dR$ by equality in the square. Cutoff and smoothing preserve the limiting value as in Theorem~\ref{univgap}. Expanding $dR$ and $T_d$ gives the asserted asymptotic. This determines the first correction for the relaxed trace. Its value for the supremum over domains remains open.
+
+Is $M_d=dR$ in each dimension? The lower bound is $9/4$ in the plane and $2.618\ldots$ in dimension three. A numerical search over anisotropic functions in the plane found nothing larger than $9/4$.
+
+\subsection{Sums of vibration eigenvalues}\label{vibsumsec}
+Here $\lambda_j$ are the vibration eigenvalues. Ashbaugh \cite[(3.66)--(3.67)]{A} states
+\[
+ \sum_{i=1}^d\sqrt{\lambda_{i+1}}\le(d+4)\sqrt{\lambda_1},\qquad \sum_{i=1}^d\lambda_{i+1}\le(d+24)\lambda_1 .
+\]
+Proofs are due to Cheng, Ichikawa and Mametsuka, see \cite[(1.2)--(1.3)]{CHW}. We improve both. The constant $24$ is more than halved in every dimension.
+\begin{theorem}\label{vibsum}
+For every nonempty bounded open set in $\mathbf R^d$, $d\ge2$,
+\[
+ \sum_{i=1}^d\lambda_{i+1}<(d+120/13)\lambda_1
+\]
+and
+\begin{equation}\label{freqsum}
+ \sum_{i=1}^d\sqrt{\lambda_{i+1}}\le\Big(d+4-\frac{16(\sqrt2-1)}{d+28}\Big)\sqrt{\lambda_1} .
+\end{equation}
+\end{theorem}
+For the ball $\sum_{i=1}^d(\lambda_{i+1}-\lambda_1)/\lambda_1\to8$ as $d\to\infty$, so $120/13$ cannot be replaced by a number below $8$ for all $d$. For the square roots the corresponding limit is $4$.
+\begin{proof}
+Translate as in Lemma~\ref{coord} and diagonalize the matrix $\int x_ix_ju^2$, with diagonal entries $J_i>0$. Normalize $N=G=1$ and write $\lambda_1=A=y\ge1$. With $\varphi$ and $r$ as in Lemma~\ref{square} write $\langle h\rangle=\int h|\varphi|^2$ and $t_i=\langle\xi_i^2\rangle$. Testing the equation of $u$ with $x_i^2u$ gives $\int(\Delta(x_iu))^2-\lambda_1J_i=4t_i+2$. Since the $x_iu$ are orthogonal to $u$ and to each other, the trace form of the min--max principle gives
+\begin{equation}\label{vibtrace}
+ yS\le\sum_{i=1}^d\frac{4t_i+2}{J_i},\qquad S=\sum_{i=1}^d\frac{\lambda_{i+1}-\lambda_1}{\lambda_1} .
+\end{equation}
+
+\emph{The eigenvalues.} Put $b_i=(4J_i)^{-1}$ and $\beta=\sum b_i$. The natural frequency scale here is set by the spatial moments. Write
+\[
+ X=r^2/\beta,\qquad T=\sum_i b_i\xi_i^2/\beta^2,\qquad 0\le T\le X.
+\]
+The right side of \eqref{vibtrace} is $8\beta^2\langle X+2T\rangle$, while $y=\beta^2\langle X^2\rangle$. We estimate the weighted sum directly by completing one square in each direction with a common radial factor $V$. Indeed $\int|\partial_i\varphi|^2=J_i$ and integration by parts give
+\[
+ \frac2\beta\sum_i\int\Big|2b_i\partial_i\varphi+
+ \tfrac12\xi_i V(X)\varphi\Big|^2
+ =\big\langle 2+XV(X)^2/2-2V(X)-4TV'(X)\big\rangle .
+\]
+The $V$ below has both $V$ and $xV'$ bounded, so cutoffs justify this identity. It suffices to find $V$ such that, with $k=13/15$,
+\begin{equation}\label{radialv}
+ x^2-k(x+2t)+2V(x)+4tV'(x)-2-xV(x)^2/2>0\qquad(0\le t\le x).
+\end{equation}
+Taking expectations then gives $S<8/k=120/13$.
+
+Only $t=0,x$ need checking. Use the exact numbers
+\[
+ p=1.0795,\qquad q=.4804,\qquad h=.05752,\qquad
+ D=1+hx,\quad P=pD+qx,\quad V=P/D .
+\]
+Multiplication by $D^2$ gives the two quartics
+\[
+ F_0=(x^2-kx-2)D^2+2PD-xP^2/2,\qquad F_1=F_0+4qx-2kxD^2 .
+\]
+Here is a short check by rational arithmetic. For $j=0,1$ take $a=.184,.398$ respectively and let $b$ be the cubic coefficient of $F_j$ divided by $2h$. Write
+\[
+ F_j-(hx^2+bx+a)^2=Cx^2+Lx+E.
+\]
+Direct substitution gives
+\[
+\begin{array}{c|ccc}
+ j&E&\text{lower bound for }C&\text{lower bound for }4CE-L^2\\ \hline
+ 0&.125144&.25&.00016\\
+ 1&.000596&.000042&.000000026
+\end{array}
+\]
+so both quadratics are positive. This proves \eqref{radialv}.
+
+\emph{The frequencies.} With the same $b_i$, integration by parts gives
+\[
+ \int|\xi_i\varphi+2b_i\partial_i\varphi|^2=t_i-b_i .
+\]
+Put $\ell=1-\sum b_i\ge0$, $\eta=y-1\ge0$ and $\zeta=\ell+\eta$. The functions $x_iu/\sqrt{J_i}$ are orthonormal, and the diagonal entries of the clamped energy form on them are $y+8(1+2t_i)b_i$. By the min--max principle and concavity of the square root on the eigenvalues of this matrix,
+\[
+ F:=\sum_{i=1}^d\Big(\sqrt{\lambda_{i+1}/\lambda_1}-1\Big)\le\sum_{i=1}^d\Big(\sqrt{1+8(1+2t_i)b_i/y}-1\Big).
+\]
+At $b_i/y=t_i$ the summand is $4t_i$. Using its tangent there and $m=\max t_i$ we get
+\begin{equation}\label{freqone}
+ 1-\frac F4\ge\sum_i\frac{1+2t_i}{1+4t_i}\Big(t_i-\frac{b_i}y\Big)\ge\frac{1+2m}{1+4m}\,\frac{\zeta}{1+\eta} .
+\end{equation}
+
+We show that $\zeta$ cannot be small. Let $k=(1+\sqrt2)/2$, $s=r^2$, $v=\sqrt{1+s}$ and $f(s)=2k(s-1)/(1+v)$. Then
+\[
+ (s-1)f+\frac{sf^2}{4k}=k(s-1)^2,\qquad f\le s-1,\qquad f'=\frac kv\Big(1+\frac1{(1+v)^2}\Big).
+\]
+We have $\langle s\rangle=1$ and $\langle(s-1)^2\rangle=\eta$. Set $p_i=\big(b_i\langle\xi_i^2f'\rangle\big)^{1/2}$. Pair $\xi_i\varphi+2b_i\partial_i\varphi$ with $\xi_if\varphi$, integrate by parts and sum. Since $\langle f\rangle\le0$, Cauchy's inequality gives
+\begin{equation}\label{freqtwo}
+ 2\sum p_i^2\le\langle(s-1)f\rangle+\sqrt{\ell\langle sf^2\rangle}\le\langle(s-1)f\rangle+k\ell+\frac{\langle sf^2\rangle}{4k}=k\zeta .
+\end{equation}
+Let $\omega=\sqrt{f'}$. It is decreasing in $s$ with $\omega\le2$ and $\omega(1)=1$. It is convex, being $\sqrt k$ times the Euclidean norm of $v^{-1/2}$ and $v^{-1/2}(1+v)^{-1}$, which are decreasing convex functions of the concave function $v(s)$. Finally $s\omega^2=k(v-2/(v(v+1)))$ increases, so $\omega'(1)\ge-\frac12$. By Cauchy $p_i\ge(b_i/t_i)\langle\xi_i^2\omega\rangle$. Hence
+\begin{equation}\label{freqthree}
+ \sum p_i\ge\langle s\omega\rangle-2\ell\ge1-\tfrac12\eta-2\ell\ge1-2\zeta .
+\end{equation}
+Since $\omega\ge s^{-1/2}$ for $s\ge1$, we have $(1-\omega)_+\le(s-1)_+/(2\sqrt s)$ and
+\[
+ t_i-p_i\le t_i-b_i+\langle\xi_i^2(1-\omega)_+\rangle\le\ell+\tfrac12\sqrt{t_i\eta}\le\zeta+\tfrac14t_i .
+\]
+Let $p=p_i$ for an index with $t_i=m$. Then $2m\le3(p+\zeta)$.
+
+Put $c=2/k=4(\sqrt2-1)$. By \eqref{freqone} and $\eta\le\zeta$,
+\[
+ \Big(1-\frac F4\Big)^{-1}\le\Big(1+\frac1\zeta\Big)\frac{1+4m}{1+2m}.
+\]
+If $\zeta\ge1/8$ this is at most $15$, which is less than $(d+28)/c$. If $\zeta<1/8$ then \eqref{freqtwo}, \eqref{freqthree} and Cauchy's inequality give $d\zeta\ge c(1-2\zeta)^2\ge c/2$. Treating the selected index separately we also get
+\[
+ \frac\zeta c\ge p^2+\frac{(1-2\zeta-p)_+^2}d\ge p^2+\frac{1-4\zeta-2p}d .
+\]
+As $(1+4m)/(1+2m)\le\min(\frac53,1+2m)$,
+\[
+ \Big(1-\frac F4\Big)^{-1}\le\frac53+\frac{1+3p+3\zeta}\zeta\le\frac dc+9+\frac{5p-dp^2}\zeta\le\frac dc+9+\frac{25}{4d\zeta}\le\frac{d+28}c ,
+\]
+since $9c+\frac{25}2<28$. This is \eqref{freqsum}.
+\end{proof}
+The optimal constant for the trace in \eqref{vibtrace} remains open. Numerically, without error bounds, the right side of \eqref{vibtrace} stays below $8.85y$ in every dimension tested. This value is approached by functions concentrated in one frequency direction. For the relaxed frequency estimate on arbitrary centered test functions the term of order $1/d$ in \eqref{freqsum} is optimal. Indeed the radial functions of Proposition~\ref{oscconst} make the upper bound for $F$ used in the proof at least
+\[
+ d\left(\sqrt{1+\frac{2d+4}{(d/2+\sqrt2-1)^2}}-1\right)=4-\frac{16(\sqrt2-1)}d+O(d^{-2}).
+\]
+
+\section{The planar certificates}\label{planar}
+Tanaka's separate planar manuscript \cite[Theorem 1.1]{TaP} reports $1.982$ and $5.002$, improving the planar values from the coordinate tests alone. We verify the underlying inequalities independently using the rational data of that manuscript. A bound on how fast the trial matrix can lose positivity then gives a small improvement without solving any new optimization problem.
+
+\begin{theorem}[Computer assisted]\label{planarbound}
+Over all nonempty bounded open sets in the plane,
+\[
+ \sup_\Omega F_2(\Omega)<1.9816,\qquad
+ \sup_\Omega F_4(\Omega)<5.00176 .
+\]
+\end{theorem}
+\begin{proof}
+Write $a$ and $b$ for the numerator and denominator forms and normalize $b(u,u)=1$ and $\lambda_1=L$ for a first eigenfunction $u$. Use $(L,t)=(15,1.982)$ for buckling and $(100,5.002)$ for vibration. Center as in Lemma~\ref{coord}. Rotate so $b((x^2-y^2)u,u)=0$, possible since a quarter turn reverses its sign. Put $\kappa=b((x^2+y^2)u,u)$, equal to $I-2N$ or $J$, respectively.
+
+The data divide the $\kappa$ axis into closed intervals with disjoint interiors. On a bounded interval of midpoint $k$ and half-length $h$ take the polynomials
+\[
+ (P_i)=(x,y,x^2-y^2,x^2+y^2-k).
+\]
+Use just $x,y$ on either unbounded interval. Write $Q_s$ for the matrix of $a/L-sb$ on $(P_i u)$ and put $T=Q_t+(t-1)h^2 E_{44}$, omitting the correction on the unbounded intervals. Here $E_{44}$ has a single unit entry. Set $Z$ equal to the second certificate matrix for this interval. The exact check described below gives
+\begin{equation}\label{certtrace}
+ Z>0,\qquad \operatorname{tr}(ZT)\le-c,\qquad c>0 .
+\end{equation}
+
+Let $\rho=\lambda_2/L>1$. Project the trial functions off $u$ in the $b$ inner product. This leaves $Q_1$ unchanged and increases $Q_t$ by at most $(t-1)h^2 E_{44}$, since only the fourth function can have nonzero overlap and $|\kappa-k|\le h$. On the projected span $a/L-b\ge(\rho-1)b$. Thus $\rho\ge t$ would contradict \eqref{certtrace}, and for $\rho<t$,
+\[
+ T\ge-\frac{t-\rho}{\rho-1}Q_1 .
+\]
+Consequently any $H\ge\operatorname{tr}(ZQ_1)$ gives
+\begin{equation}\label{gain}
+ t-\rho\ge\frac{(t-1)c}{H+c}.
+\end{equation}
+
+\emph{Bounding the trace.} Set $z_i=\sum_j|Z_{ij}|$, so $Z\le\operatorname{diag}(z_i)$ by the elementary product inequality. Since $Q_1\ge0$, we need only its diagonal. The sum of the first two entries is $8G/L-2N$ or $8G/L$ by the coordinate calculation. It is bounded by $6/15$ or $80/100$ respectively, since $G^2\le AN$. For either quadratic $P$ test with $P^2u$ and expand to obtain
+\begin{align*}
+ a(Pu,Pu)-a(u,P^2u)
+ &=4\int(\nabla P\cdot\nabla u)^2+2\int|\nabla P|^2|\nabla u|^2\\
+ &\quad-\int\big((\Delta P)^2+\Delta|\nabla P|^2\big)u^2
+ \le24I-c_iN ,
+\end{align*}
+where $c_3=16$, $c_4=32$. This uses $|\nabla P|^2=4(x^2+y^2)$ and constant $\Delta P$. The corresponding difference for $b$ is $4J$ or zero. As before the identities extend by density. With $\kappa_+$ the upper interval endpoint this gives the following upper bounds $q_i$ on $(Q_1)_{ii}$:
+\[
+ \begin{array}{c|cc}
+ &q_3&q_4\\ \hline
+ \text{buckling}&24\kappa_+/15+64/225&24\kappa_+/15+16/225\\
+ \text{vibration}&(24\cdot5.5-16)/100&(24\cdot5.5-32)/100 .
+ \end{array}
+\]
+Indeed for buckling use $I=\kappa+2N$ and $J\ge N^2$ by $\int u\,x\cdot\nabla u=-N$ with $G=1$ (here $x$ denotes the position vector), then maximize the resulting quadratic in $N$. For vibration $J=\kappa\le1/5$ on bounded intervals. The coordinate calculation gives $\int |x|^2(\Delta u)^2=LJ+4G$, so $I\le2+\sqrt{J(LJ+4G)}<5.5$. Thus take $H$ equal to the bound for the first two entries' sum times $\max(z_1,z_2)$ plus $z_3q_3+z_4q_4$ when present.
+
+\emph{Exact verification.} The supplementary program \texttt{check\_planar\_certificates.py} uses only the data file \texttt{certificates.json.gz} from \cite[\S10]{TaP}, at the commit specified there. It checks the digest before reading the rational entries. There are 35 buckling and 16 vibration intervals, covering the line in each case. We describe the check so that it can be reproduced without the original programs.
+
+Let $\mathcal G$ be the Gram matrix in $L^2$ of the functions $x^i y^j\partial^\alpha u$ with $i+j\le n$, $|\alpha|\le2$. Here $n=2$ on bounded intervals and $1$ otherwise. For buckling omit the rows with $i+j=n$ and $|\alpha|=0$. In the ordering of \cite[\S7]{TaP} let $Z_1$ be the first certificate matrix. Both matrices $Z_1,Z$ have strictly positive pivots by rational symmetric elimination. The check adds to
+$\operatorname{tr}(Z_1\mathcal G)+\operatorname{tr}(ZT)$ the indicated nonnegative multiples of the finite endpoint inequalities $\kappa-\kappa_-\ge0$, $\kappa_+-\kappa\ge0$ and the indicated multiples of the identities
+\[
+ a(u,Pu)-Lb(u,Pu)=0\quad(\deg P\le2n),\qquad
+ b(u,P_i u)=0\quad(i\le\min(3,2n)),\qquad b(u,u)-1=0 .
+\]
+The result is the constant $-c$. To check cancellation of the integral terms, symmetrize each product of derivatives of $u$ and integrate all derivatives off its first factor. Each coefficient of the resulting polynomial differential operator applied to the second factor vanishes exactly. These operations are first made on test functions, then the original forms extend by $H^2$ density. This eliminates the need to check individual multipliers for divergence and null identities in \cite{TaP}. Positivity of $\mathcal G$ now gives \eqref{certtrace}. The program checks $c>0$ and the lower bound in \eqref{gain} strictly above $.0004$ and $.00024$ respectively on every interval. There are finitely many intervals, proving the strict supremum bounds.
+\end{proof}
+
+\section*{Use of AI systems}
+OpenAI Codex developed the argument, drafted the text and wrote the interval checks. Anthropic Claude reviewed an earlier version and suggested the fixed-degree limit in Section~\ref{high} and supplied the original threshold proof and checks in Section~\ref{change}. Codex replaced the enumeration of degrees by one polynomial comparison across dimensions and the small-order table by a normalized series argument. Claude also observed the two leading scaling exponents numerically and supplied Theorems~\ref{convex} and \ref{far} with their proofs in Sections~\ref{rough} and \ref{long}. Claude supplied the Fourier proof for buckling and the quartic oscillator reduction in Section~\ref{univ}, and the initial version of the reduction to two variables in Theorem~\ref{sumbound}. Codex supplied the reduction to cubics and the constants in dimensions two and three. Claude supplied a first bound in all dimensions and Codex the sharper one stated here. In Theorem~\ref{vibsum} Claude obtained $d+39/4$ for the eigenvalues. Codex supplied a piecewise multiplier giving $d+435/46$ and the frequency bound. Claude checked both arguments. Codex then obtained $d+120/13$ by the weighted squares above. Codex checked these arguments and supplied Proposition~\ref{oscconst}, the improved rational tests, the comparison with Tanaka, Theorem~\ref{univgap} and the independent verification and improved estimates in Section~\ref{planar}. Codex supplied Theorem~\ref{multiple} and reviewed the long-domain proof. Codex computed the strip minimum and reduced the planar threshold from ten widths to $8.5$. Codex reviewed the Lipschitz argument and added details and the ellipse example. Codex supplied the asymptotic argument of Section~\ref{rate} and the Airy analysis in Section~\ref{quantum}. The proofs and software await independent verification.
+
+\begin{thebibliography}{99}
+\bibitem{A} M.~S. Ashbaugh, \emph{Isoperimetric and universal inequalities for eigenvalues}, arXiv:math/0008087.
+\bibitem{Bu} D. Buoso, \emph{Analyticity and criticality results for the eigenvalues of the biharmonic operator}, arXiv:1603.02923.
+\bibitem{CHW} Q.-M. Cheng, G. Huang and G. Wei, \emph{Estimates for lower order eigenvalues of a clamped plate problem}, arXiv:0906.5192.
+\bibitem{CCL} M. Carriero, S. Cito and A. Leaci, \emph{Minimization of the buckling load of a clamped plate with perimeter constraint}, arXiv:2307.02856.
+\bibitem{DSZb} G. Dai, Y. Sun and Y. Zhang, \emph{Counterexamples to the buckling eigenvalue-ratio conjecture in every dimension}, arXiv:2611.13018, Remark 6.1(ii).
+\bibitem{DSZv} G. Dai, Y. Sun and Y. Zhang, \emph{Counterexamples to the vibrating clamped plate eigenvalue ratio conjecture}, arXiv:2611.17606, p.~33.
+\bibitem{DKV} B.~E.~J. Dahlberg, C.~E. Kenig and G.~C. Verchota, \emph{The Dirichlet problem for the biharmonic equation in a Lipschitz domain}, Ann. Inst. Fourier (Grenoble) \textbf{36} (1986), 109--135.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.21#vii}{\S10.21(vii)}, Large Order.
+\bibitem{Mo} C.~B. Morrey, Jr., \emph{Multiple Integrals in the Calculus of Variations}, Springer, 1966, \S6.7.
+\bibitem{Heat} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion draft, December 2026.
+\bibitem{HY} G.~N. Hile and R.~Z. Yeh, \emph{Inequalities for eigenvalues of the biharmonic operator}, Pacific J. Math. \textbf{112} (1984), 115--133.
+\bibitem{HSZZ} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the Payne--P\'olya--Weinberger conjecture for the sum of Dirichlet eigenvalue ratios}, arXiv:2612.39193.
+\bibitem{HZZ} L.-H. Huang, Y. Zhou and W. Zou, \emph{Sharp quantitative stability of the Ashbaugh--Benguria inequality}, arXiv:2610.31223.
+\bibitem{Janson} S. Janson, \href{https://doi.org/10.1214/07-PS104}{Brownian excursion area, Wright's constants in graph enumeration, and other Brownian areas}, Probab. Surv. \textbf{4} (2007), 80--145.
+\bibitem{JLWX} J. Jost, X. Li-Jost, Q. Wang and C. Xia, \emph{Universal bounds for eigenvalues of the polyharmonic operators}, arXiv:0910.2067, Theorem~4.2.
+\bibitem{K} T. Kato, \emph{Perturbation Theory for Linear Operators}, 2nd ed., Springer, 1976.
+\bibitem{Pow} \emph{Sharp Riesz orders and heat trace shifts for power potentials on the half-line}, companion draft, December 2026.
+\bibitem{Ta} T. Tanaka, \href{https://hexagonmath.org/pdf/2612.00376v1}{Closed-form upper bounds in every dimension for the ratio of the first two eigenvalues of the buckling and clamped plate problems}, Hexagon 2612.00376v1 (2026).
+\bibitem{TaP} T. Tanaka, \href{https://github.com/tomato414941/truth-mines/blob/main/papers/buckling-plate-eigenvalue-ratio-bounds/main.tex}{Universal upper bounds for the ratio of the first two eigenvalues of the buckling and clamped plate problems in the plane}, manuscript (2026), \href{https://github.com/tomato414941/truth-mines/tree/b1af94d39838e39119c3044a0d65557fdd409a8f/experiments/buckling-plate-eigenvalue-ratio-bounds}{certificate data}.
+\end{thebibliography}
+\end{document}

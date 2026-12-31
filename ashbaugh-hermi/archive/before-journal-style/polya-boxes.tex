@@ -1,0 +1,312 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=0.97in,vmargin=0.90in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\title{Sharp shifted P\'olya inequalities for rectangles and boxes}
+\author{Research draft for Lotfi Hermi}
+\date{28 December 2026. Independent verification and priority review pending.}
+\begin{document}
+\begin{abstract}
+P\'olya's inequality bounds the $k$th Dirichlet eigenvalue of a rectangle from below by $4\pi k$ divided by the area. We find, for every $k$, the
+largest multiple of the first eigenvalue that can be added to this bound, and the rectangles for which equality holds. We also find the best constants
+in the corresponding inequalities with the diameter and with the perimeter. For rectangular boxes in $\R^d$ the analogous formula, with one long side and $d-1$ equal short
+sides as extremal shape, holds for every $k$ exactly when $2\le d\le212$. From $d=213$ on it is violated by the cube at $k=d+1$. The proof for $3\le d\le212$ uses a finite computation in rational arithmetic. The counterexample for $d\ge213$ is proved analytically.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $0<\lambda_1\le\lambda_2\le\cdots$ be the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of finite volume $V$, repeated according to multiplicity, and put
+\[
+ P_k=4\pi\,\Gamma(1+\tfrac d2)^{2/d}\Bigl(\frac kV\Bigr)^{2/d}.
+\]
+P\'olya proved $\lambda_k\ge P_k$ for sets that tile the plane, in particular for rectangles \cite{P}, and boxes satisfy it in every dimension. We ask how much of $\lambda_1$ can be added on the right.
+
+\begin{theorem}\label{rect}
+For every $k\ge1$ every rectangle satisfies
+\[
+ \lambda_k\ \ge\ \frac{4\pi k}V+c_k\lambda_1,\qquad c_k=\tfrac12\Bigl(k^2+1-\sqrt{(k^2-1)^2+16k^2/\pi^2}\Bigr).
+\]
+Equality holds exactly when the ratio of the long side to the short side is $\frac{2k}{\pi(1-c_k)}$. The numbers $c_k$ increase strictly from $c_1=1-\frac2\pi$ to $c_\infty=1-\frac4{\pi^2}$.
+\end{theorem}
+
+\begin{theorem}\label{diam}
+Let $D$ be the length of the diagonal and $L$ the perimeter. For every $k\ge1$ every rectangle satisfies
+\[
+ V\lambda_k-4\pi k\ \ge\ (\pi-2)\,D\sqrt{\lambda_k}\qquad\text{and}\qquad V\lambda_k-4\pi k\ \ge\ \frac{\pi-2}{2\sqrt2}\,L\sqrt{\lambda_k}.
+\]
+In both inequalities equality holds only for the square and $k=1$. For $k\ge2$ the best constants are $\frac{5\pi-12}{\sqrt{10}}$ and $\frac{5\pi-12}{4\sqrt5}$,
+with equality only for the square and $k=3$.
+\end{theorem}
+
+For $d\ge2$ let
+\[
+ B_d=\frac{4\,\Gamma(1+d/2)^{2/d}}{\pi d}<1 ,
+\]
+and let $b_{d,k}\in(0,1)$ be the solution of
+\begin{equation}\label{b}
+ b^{\,d-1}\Bigl(1-\frac{1-b}{k^2}\Bigr)=B_d^{\,d}.
+\end{equation}
+The left side increases in $b$. Hence $b_{d,1}=B_d$, and $b_{d,k}$ decreases strictly in $k$ to $G_d=B_d^{d/(d-1)}$. For $d=2$ we have $1-b_{2,k}=c_k$.
+
+\begin{theorem}[computer assisted]\label{box}
+\textup{(i)} Let $2\le d\le212$. For every $k\ge1$ every rectangular box in $\R^d$ satisfies
+\begin{equation}\label{boxineq}
+ \lambda_k\ \ge\ P_k+(1-b_{d,k})\,\lambda_1 .
+\end{equation}
+Equality holds exactly for the boxes similar to one with side lengths $\bigl((k^2-1+b_{d,k})/b_{d,k}\bigr)^{1/2},1,\dots,1$, in any order.
+
+\textup{(ii)} For every $d\ge213$ the cube violates \eqref{boxineq} at $k=d+1$.
+\end{theorem}
+
+For $k=1$ the extremal box is the cube. For $k\ge2$ the extremal box is so long that its first $k$ eigenfunctions oscillate in the long direction only.
+Above dimension 212 the classification for arbitrary indices remains open. The following bound covers all dimensions.
+
+\begin{proposition}\label{all}
+In every dimension $d\ge2$ and for every $k\ge1$ every rectangular box satisfies
+\[
+ \lambda_k\ge P_k+C_d\lambda_1,\qquad C_d=\frac{2c_1+(d-2)c_\infty}d .
+\]
+The same inequality holds for every finite or countable disjoint union of boxes of finite total volume. For $d=2$ and unions the constant $C_2=1-\frac2\pi$ is best possible for every $k$.
+\end{proposition}
+
+\begin{remark}
+A shift by a multiple of $\lambda_1$ is a delicate question for general sets. Among all sets the coefficient cannot exceed the one for $k$ equal balls, in the plane $1-4/j_{0,1}^2=0.308\ldots$.
+Here $j_{0,1}$ is the first positive zero of $J_0$. Even for connected planar sets this coefficient is too large. The annulus $1/15<|x|<1$ has a radial eigenvalue in $(9.925,9.926)$, which is $\lambda_1$ since $\lambda_2>11$ by Krahn--Szeg\H o, and a double one below $15.0685$. So $\lambda_3<15.0685$, but $P_3+(1-4/j_{0,1}^2)\lambda_1>12.053+3.060$ (rational arithmetic in \texttt{certify\_annulus.py}).
+Taking inner radius $3311/50000$ instead gives $\lambda_1>9.910867975$ and
+$\lambda_3<15.063400607$ by the same argument with interval bounds
+(\texttt{check\_boxes\_referee.py}). Hence any coefficient valid for all
+connected planar sets must be smaller than $0.303762273$.
+\end{remark}
+
+\emph{Related work.} Antunes and Freitas \cite{AF} and Gittins and Larson \cite{GL} study boxes of given volume that minimise $\lambda_k$ and show that they converge to the cube. Lemma 2.1 of \cite{GL} is an upper bound for
+the counting function with three terms and unspecified constants. We use the same slicing, which goes back to Laptev \cite{La}. For long side $a$, the bound $V\lambda_k-4\pi k\ge C a\sqrt{\lambda_k}$ follows with $C=2-\sqrt3$ from \cite[Prop.~10]{LL} and with $C=2/3$ from \cite[Thm.~1.10]{JL}.
+Fathi \cite[Cor.~2.2]{Fa} gives $C=4c_*\simeq1.524031$ by counting along $a$ and bounding each floor by its argument. This is sharp for each $k$. Indeed in \eqref{count} below take $t=k/\sqrt{y_*-1}$ where $1<y_*<2$ solves $y_*^2(y_*-1)=16/\pi^2$. Then $y=\sqrt{y_*}<2$, the single row contains exactly $k$ points and $\delta(y)=c_*$. Blanchi \cite{Bl} obtains the same constant asymptotically for stretched domains. Converting via $a\ge D/\sqrt2$ or $a\ge L/4$ loses sharpness. For planar convex domains
+Peng and Wu \cite{PW} announce $V\lambda_k-4\pi k\ge4\pi c\,L\sqrt{\lambda_k}$ with an absolute constant $c>0$, and Liu \cite{Li} states the corresponding inequality with the diameter. Theorem~\ref{diam} gives the best constants for rectangles.
+We found no earlier statement of Theorems~\ref{rect}--\ref{box}. The search was limited.
+
+\section{The sum over rows}\label{row}
+For $y\ge1$ let
+\[
+ \delta(y)=\frac{\pi y}4-\sum_{1\le j\le y}\sqrt{1-\frac{j^2}{y^2}} .
+\]
+\begin{lemma}\label{delta}
+We have $\delta(y)>0.38$ for $1\le y<2$, $\delta(y)>0.41$ for $2\le y<3$, and $\delta(y)\ge\frac5{12}$ for $y\ge3$.
+\end{lemma}
+\begin{proof}
+Let $m=\lfloor y\rfloor$, $h=y-m$ and $f(s)=\sqrt{1-s^2/y^2}$, so that $\int_0^yf=\pi y/4$. By concavity $\int_0^mf$ is at least the trapezoidal sum. The function $f^2$ is concave and vanishes at $y$, so
+$f(s)\ge f(m)\sqrt{(y-s)/h}$ on $[m,y]$ if $h>0$. Therefore
+\[
+ \delta(y)\ge\tfrac12-\bigl(\tfrac12-\tfrac{2h}3\bigr)f(m).
+\]
+Here $f(m)\le\sqrt{2h/y}$, and $\sqrt h\,(\frac12-\frac{2h}3)$ is at most $\frac16$, its value at $h=\frac14$. So $\delta(y)\ge\frac12-\frac1{3\sqrt{2y}}$, which is at least $\frac5{12}$ for $y\ge8$.
+
+Let $1\le m\le7$. On $[m,m+1]$ the function $\delta$ is convex, because each $\sqrt{1-j^2/y^2}$ is concave in $y$. So $\delta$ lies above its tangent at any point of the interval. Take the point $1.273$ for $m=1$, $2.286$ for $m=2$ and $m+0.29$ for $m\ge3$.
+At both ends of the interval the tangent is larger than $0.38$, $0.41$ and $0.42$, respectively. The program \texttt{check\_rectangle\_shift.py} verifies these fourteen inequalities in rational arithmetic.
+\end{proof}
+
+\section{Rectangles}
+By scaling take the sides $1$ and $1/t$ with $t\ge1$. Then $\lambda_k=\pi^2r^2$, where $r^2$ is the $k$th smallest of the numbers $i^2+t^2j^2$, $i,j\ge1$. Put $y=r/t$. We have $V=1/t$ and $\lambda_1=\pi^2(1+t^2)$. The number of pairs with
+$i^2+t^2j^2\le r^2$ is at least $k$, and the row $j$ contains at most $\sqrt{r^2-t^2j^2}$ of them. Hence
+\begin{equation}\label{count}
+ k\le r\sum_{1\le j\le y}\sqrt{1-j^2/y^2}=r\Bigl(\frac{\pi y}4-\delta(y)\Bigr),\qquad\text{that is}\qquad r^2-\frac{4kt}\pi\ge\frac{4t^2}\pi\,y\,\delta(y).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{rect}]
+We have to minimise $q=(r^2-4kt/\pi)/(1+t^2)$.
+
+\emph{One row.} Suppose that only the row $j=1$ is occupied up to $r$. Then $r^2=k^2+t^2$, and
+\[
+ k^2+t^2-\frac{4kt}\pi-c_k(1+t^2)=(1-c_k)\Bigl(t-\frac{2k}{\pi(1-c_k)}\Bigr)^2,
+\]
+because $c_k$ is the smaller root of $(k^2-c)(1-c)=4k^2/\pi^2$. This proves $q\ge c_k$ and the statement about equality. At the minimising $t$ we have $t\ge k$, since $1-c_k\le\frac2\pi$. So
+$k^2+t^2<1+4t^2$, the second row is empty and the value is attained. Writing the equation as $(1-c_k)(1-c_k/k^2)=4/\pi^2$ shows that $c_k$ increases strictly to $c_\infty$.
+
+\emph{Several rows.} Let the second row be occupied, so that $y\ge2$. We show that $q>c_k$. For $k=2$ a tie between rows is possible only at $t=1$, away from the minimising ratio.
+
+If $y\ge3$, then \eqref{count} and Lemma~\ref{delta} give $q\ge\frac2\pi y\,\delta(y)\ge\frac5{2\pi}>c_\infty$, since $t^2/(1+t^2)\ge\frac12$.
+
+Let $2\le y<3$, and let $m$ and $n$ be the numbers of points in the two rows. Then $r^2\ge m^2+t^2$, $r^2\ge n^2+4t^2$ and $m+n\ge k$, so
+\[
+ r^2\ge\tfrac12(m^2+n^2+5t^2)\ge\tfrac14k^2+\tfrac52t^2 .
+\]
+If $k\ge4$, then $\frac14k^2+\frac52t^2-\frac4\pi kt-c_\infty(1+t^2)>0$ for all $t$, because
+$\frac14-\frac{c_\infty}{k^2}-\frac4{\pi^2(5/2-c_\infty)}$ is positive for $k=4$, where it exceeds $10^{-4}$, and increases with $k$. If $k=3$, then $r^2\ge1+4t^2$ and
+\[
+ q\ge\frac{1+4t^2-12t/\pi}{1+t^2}\ge\frac{5-12/\pi}2>0.57>c_3,
+\]
+since the quotient increases for $t\ge1$. If $k\le2$, then $r^2=k^2+t^2$ in all cases and the computation for one row applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{diam}]
+Put
+\[
+ Q=\frac{V\lambda_k-4\pi k}{D\sqrt{\lambda_k}}=\frac{\pi r^2-4kt}{r\sqrt{1+t^2}}\ge\frac{4\,\delta(y)}{\sqrt{1+t^{-2}}} .
+\]
+For $k=1$ this is $\pi-4t/(1+t^2)\ge\pi-2$, with equality only for $t=1$. Let $k\ge2$ and $Q_0=(5\pi-12)/\sqrt{10}=1.1725\ldots$. Lemma~\ref{delta} gives $Q>Q_0$ if $y\ge3$, if $2\le y<3$ and $t\ge\frac{21}{20}$, and if $y<2$ and $t\ge\frac54$.
+In the remaining cases $i<3$ for all occupied points and there are at most two rows, so $k\le4$. If $k=2$, then $t\le\frac54$, $r^2=4+t^2$ and $(4+t^2)(1+t^2)\ge9t^2$. Hence $Q\ge\pi\sqrt{89/41}-\frac83>Q_0$.
+If $k=3$, then $r^2=1+4t^2$ and
+\[
+ Q=\pi\sqrt{\frac{1+4t^2}{1+t^2}}-\frac{12}{\sqrt{4t^2+5+t^{-2}}} .
+\]
+Both terms increase strictly for $t\ge1$, and $Q=Q_0$ at $t=1$. If $k=4$, then $r^2=4+4t^2$ and $Q=2\pi-\frac{8t}{1+t^2}\ge2\pi-4>Q_0$. The numerical comparisons are verified by the same program.
+
+For the perimeter, $L=2(1+1/t)$ and $D=(1+t^{-2})^{1/2}$ give $L\le2\sqrt2\,D$, with equality only for the square. So the inequalities with $D$ imply those with $L$, and the cases of equality are the same.
+\end{proof}
+
+\section{All dimensions}
+\begin{proof}[Proof of Proposition~\ref{all}]
+First, for $u\ge0$,
+\begin{equation}\label{half}
+ \sum_{j\ge1}(u-j^2)_+^{1/2}\le\frac\pi4(u-c_\infty)_+ .
+\end{equation}
+This is clear for $u\le1$. For $1\le u\le4$ the right side is the tangent of $\sqrt{u-1}$ at $u=1+4/\pi^2$. For $u\ge4$ the difference between $\frac{\pi u}4$ and the left side is $\sqrt u\,\delta(\sqrt u)\ge0.82>\frac\pi4c_\infty$.
+Integrating against the kernel $(u-w)_+^{p-3/2}$ gives, for $p>\frac12$,
+\[
+ \sum_{j\ge1}(u-j^2)_+^p\le\frac{\sqrt\pi\,\Gamma(p+1)}{2\,\Gamma(p+3/2)}\,(u-c_\infty)_+^{p+1/2} .
+\]
+Let $L_1\ge L_2\ge\cdots\ge L_d$ be the side lengths and $e_i=\pi^2/L_i^2$. For the rectangle with sides $L_1,L_2$, Theorem~\ref{rect} bounds the number of eigenvalues up to $z$ by $\frac{L_1L_2}{4\pi}(z-c_1(e_1+e_2))_+$. Adding the side $L_j$ replaces $z$ by $z-e_jl^2$ with $l\ge1$ and sums over $l$.
+By the last display each step produces the Weyl constant of the next dimension and adds $c_\infty e_j$ to the shift. The final shift is
+$c_1(e_1+e_2)+c_\infty\sum_{i\ge3}e_i\ge C_d\sum_ie_i=C_d\lambda_1$, since $c_1<c_\infty$ and $e_1,e_2$ are the two smallest.
+
+For a union, reduce the shift of each component to $C_d$ times the infimum of the first eigenvalues and add the counting functions. If $d=2$, equality holds for $k$ equal squares.
+\end{proof}
+
+\section{Boxes in dimension at most 212}\label{sec:box}
+\subsection*{Notation} Let $e_i=\pi^2/L_i^2$, $S=\sum_ie_i=\lambda_1$ and $E=(\prod_ie_i)^{1/d}$. Then $P_k=dB_dE\,k^{2/d}$. Let $N(z)$ be the number of $n\in\mathbb N^d$ with $\sum_i(n_i^2-1)e_i\le z$. This is the number of eigenvalues up to $S+z$.
+We call the coordinate $i$ \emph{active} at $z$ if $3e_i\le z$, that is, if $n_i=2$ occurs.
+
+The proof is by induction on $d$. Along with \eqref{boxineq} we prove a stronger inequality when all coordinates are active. The program \texttt{certify\_box\_index.py} contains rational numbers $H_2=0.41$ and $H_d$, $3\le d\le212$. We show that
+\begin{equation}\label{active}
+ dB_dE\,N(z)^{2/d}\le z+H_dS\qquad\text{for } z\ge3\max_ie_i .
+\end{equation}
+The program verifies that $H_d<G_d$ for $3\le d\le212$ and that $H_d\le H_{d-1}\le B_{d-1}$ and $G_d<G_{d-1}$ in this range.
+
+For $d=2$, \eqref{boxineq} is Theorem~\ref{rect}. In \eqref{active} the second row is occupied and $N(z)\ge3$. The proof of Theorem~\ref{rect} then gives $\lambda_N\ge P_N+0.59\,\lambda_1$, because $\frac12(5-12/\pi)>0.59$ and $c_\infty>0.59$. This is \eqref{active} with $H_2=0.41$.
+
+\subsection*{Step 1. Reduction to active coordinates} Fix $d\ge3$. We show that \eqref{active} in dimensions $2,\dots,d$ implies \eqref{boxineq} in dimension $d$.
+Let $z=\lambda_k-S$, so that $N(z)\ge k$, and let $j$ be the number of active coordinates. We have to show $z+b_{d,k}S\ge dB_dE\,k^{2/d}$.
+
+If $j=0$, then $k=1$ and $z=0$, and the claim is the inequality between the arithmetic and the geometric mean. If only the first coordinate is active, then $z=(k^2-1)e_1$. With $b=b_{d,k}$ the same inequality for the numbers $(k^2-1+b)e_1,be_2,\dots,be_d$ and \eqref{b} give the claim. Equality holds only if these
+numbers are equal, which is the shape in the theorem. For that shape $3e_2>(k^2-1)e_1$, so the first $k$ eigenvalues do come from the first coordinate and equality is attained.
+
+Let $2\le j<d$, and let $S_j,E_j$ be the sum and the geometric mean of the active $e_i$. Put $g=G_d$. We claim
+\begin{equation}\label{sub}
+ z+gS_j\ge j\,g^{(j-1)/j}E_j\,N(z)^{2/j}.
+\end{equation}
+By \eqref{active} in dimension $j$ we have $z+H_jS_j\ge jB_jE_jN(z)^{2/j}$. If $g\ge H_j$, then \eqref{sub} follows from $g\le G_j$, which says $g^{(j-1)/j}\le B_j$. If $g<H_j$, use $z/S_j\ge3/j$. It suffices that
+\[
+ \frac{3/j+g}{3/j+H_j}\,B_j\ge g^{(j-1)/j}.
+\]
+The quotient $(3/j+g)\,g^{-(j-1)/j}$ decreases for $0<g<1$. If $j\ge3$ the inequality therefore follows from its case $g=H_j$, which holds since $H_j<G_j$. If $j=2$ we have $g\le G_3<0.37$, and the program verifies the case $g=0.37$.
+
+Add $ge_i$ for the inactive coordinates to \eqref{sub}. The arithmetic mean of $d$ numbers, $j$ of them equal to $g^{(j-1)/j}E_jN^{2/j}$ and the others equal to $ge_i$, is at least their geometric mean. This gives
+\[
+ z+gS\ge d\,\bigl(g^{d-1}E^dN(z)^2\bigr)^{1/d}=dB_dE\,N(z)^{2/d}.
+\]
+Since $b_{d,k}>g$, \eqref{boxineq} holds with strict inequality. If $j=d$ this follows directly from \eqref{active} and $H_d<G_d<b_{d,k}$.
+
+\subsection*{Step 2. Slicing} It remains to prove \eqref{active} in dimension $d\ge3$. Assume \eqref{boxineq} and \eqref{active} in dimension $m=d-1$. Scale so that $\max_ie_i=e_d=1$, and put
+\[
+ p=\tfrac m2,\quad X=S-1\le m,\quad g=H_d,\quad h=H_m,\quad b=B_m,\quad U=z+g(1+X),\quad z\ge3 .
+\]
+In the slice $n_d=1$ all remaining coordinates are active, and we use \eqref{active}. In the slices $n_d=l\ge2$ we use \eqref{boxineq} with $b_{m,k}\le B_m$. For each nonempty slice use its own count as index. Empty slices contribute zero. Since $\Lambda=(mB_m)^p/(dB_d)^{d/2}$ and $e_d=1$, the volume factors cancel and \eqref{active} follows from
+\begin{equation}\label{slices}
+ (z+hX)^p+\sum_{l\ge2}\alpha_l\,(z+1-l^2+bX)_+^p\ \le\ \Lambda\,U^{p+1/2},\qquad\Lambda=\frac{\sqrt\pi\,\Gamma(1+p)}{2\,\Gamma(\frac32+p)},
+\end{equation}
+with $\alpha_l=1$. For $d\ge31$ this is slightly too weak, and we improve $\alpha_2$.
+
+\subsection*{Step 3. The second slice in high dimension} Let $d\ge31$. All coordinates are active, so $N(z)\ge d+1$. If $N(z)=d+1$, then \eqref{active} follows from $E\le S/d$, $z\ge3S/d$ and the inequality $(3/d+g)^d>B_d^d(d+1)^2$, which the program verifies.
+Otherwise there is a further point. Either two coordinates are excited or one $n_i$ is at least $3$, so $\min_ie_i\le z/6$. In the region $z<5$, $X>\frac{17}{20}m$ we may take $\alpha_2=\frac{19}{20}$:
+\begin{itemize}
+\item If the second slice contains at least two points, \eqref{boxineq} applies with $b_{m,2}$ instead of $b$. The quotient of the two bounds increases in $z$ and decreases in $X$, so it is at most
+$\bigl(\frac{2+17b_{m,2}m/20}{2+17bm/20}\bigr)^p<\frac{19}{20}$.
+\item If it contains one point, this number divided by the bound used in \eqref{slices} equals
+\[
+ \Bigl(\frac{bX}{z-3+bX}\Bigr)^p\Bigl(\frac{\prod_{i\le m}e_i}{(X/m)^m}\Bigr)^{1/2}.
+\]
+Both factors are at most $1$. For $z\ge3.1$ the first is at most $(bm/(0.1+bm))^p<\frac{19}{20}$. For $z<3.1$ the smallest $e_i$ is $r$ times the mean $X/m$ with $r\le\frac{3.1/6}{17/20}=\frac{31}{51}$. By the inequality of the means for the other $m-1$ numbers the square of the second factor is at most $r\,\ee^{1-r}<(\frac{19}{20})^2$.
+\item An empty slice contributes nothing.
+\end{itemize}
+
+\subsection*{Step 4. Reduction to one variable} So it suffices to prove \eqref{slices} for $z\ge z_0$ and $X\le M$ with $(z_0,M,\alpha_2)=(3,m,1)$ if $d<31$, and with each of $(3,\frac{17}{20}m,1)$, $(5,m,1)$, $(3,m,\frac{19}{20})$ if $d\ge31$.
+Fix $U$. Since $z=U-g(1+X)$ and $g\le h\le b$, every term on the left of \eqref{slices} increases in $X$. We may therefore put $X=\min\bigl(M,(U-z_0-g)/g\bigr)$.
+
+\emph{Large $U$.} Let $U\ge1024p$ and $Y=U+2$. The program verifies $1-g+(b-g)m<2$. So the left side of \eqref{slices} is at most $\sum_{l\ge1}f(l)$ with $f(x)=(Y-x^2)_+^p$. We have $\int_0^\infty f=\Lambda Y^{p+1/2}$ and
+\[
+ \int_0^\infty f\,dx-\sum_{l\ge1}f(l)=\int_0^\infty(x-\lfloor x\rfloor)\bigl(-f'(x)\bigr)\,dx .
+\]
+Let $J=\lfloor\sqrt{Y/(2p)}\rfloor$. On $[0,J]$ the function $-f'$ increases, so the last integral is at least $\frac12(f(0)-f(J))\ge\frac12(1-\ee^{-pJ^2/Y})Y^p>0.15\,Y^p$, because $pJ^2/Y\ge0.4$. On the other hand $\Lambda\le\sqrt\pi/(2\sqrt p)<p^{-1/2}$, and
+\[
+ \Lambda\bigl(Y^{p+1/2}-U^{p+1/2}\bigr)\le\frac{2p+1}{\sqrt{pY}}\,Y^p\le\tfrac3{32}Y^p .
+\]
+This proves \eqref{slices}.
+
+\emph{Bounded $U$.} Divide \eqref{slices} by $U^p$ and put $w=1/U$. On either side of the point $w=1/(z_0+g(1+M))$ the product $wX$ is affine in $w$. So the left side is a sum of powers $p\ge1$ of positive parts of affine functions, and it is convex. The right side is $\Lambda w^{-1/2}$, which lies above its tangents.
+On a subinterval it is enough to compare the left side with the tangent at the midpoint at the two ends. The program bisects until this succeeds. It uses integers and fractions only and accepts $15\,998$ intervals for $3\le d\le212$. This completes the proof of Theorem~\ref{box}(i).
+
+\section{Boxes in dimension at least 213}
+Take the cube with $e_i=1$ for all $i$, and $k=d+1$. Then $\lambda_1=d$, $\lambda_{d+1}=d+3$ and $E=1$. Inequality \eqref{boxineq} fails if and only if
+\begin{equation}\label{cube}
+ \Bigl(\frac3d+b_{d,d+1}\Bigr)^d<B_d^{\,d}(d+1)^2 .
+\end{equation}
+Here is a proof for the entire range without a dimension sweep.
+Write $b=b_{d,d+1}$, $L=\log(d+1)$, $J=1.42$ and
+$B_0=2(\pi d)^{1/d}/(\pi\ee)$. The standard Stirling bounds give
+$B_0<B_d<B_0\exp(1/(3d^2))$. By \eqref{b},
+\[
+ (d-1)\log(b/B_d)
+ =\log B_d-\log\bigl(1-(1-b)/(d+1)^2\bigr)
+ <\log B_d+\frac1{d(d+2)}<-J .
+\]
+Indeed $\log(\pi d)/d$ decreases and at $d=213$ we have
+$\log(\pi\ee/2)>1.4515$ and $\log(213\pi)<6.51$.
+Thus $d(1-b/B_d)>J$, since $1-\ee^{-x}\ge x-x^2/2$ at
+$x=J/(d-1)$ and $J<2(d-1)/d$.
+Expanding $\exp(2L/d)$ through the cubic term gives
+\[
+ d\bigl(B_d(d+1)^{2/d}-b\bigr)>B_0 F(d),\qquad
+ F(d)=J+2L+\frac{2L^2}{d}+\frac{4L^3}{3d^2}.
+\]
+The product on the right increases for real $d\ge213$. Indeed
+$F<3L$, and
+\[
+ dF'\ge\frac{2d}{d+1}-\frac{2L^2}{d}-\frac{8L^3}{3d^2}>1.6,
+ \qquad
+ -d\,\frac{B_0'}{B_0}F<\frac{3L\log(\pi d)}d<0.5 .
+\]
+The three logarithmic quotients in these bounds decrease by differentiation,
+so the numerical comparisons need only $L(213)<5.37$ and $\log(213\pi)<6.51$.
+At $213$, $L>5.3659$ and $B_0>0.24145$, whence $B_0F>3.0004$.
+These decimals follow from $3.14159<\pi<3.14160$ and the exponential
+series through degree 30 with the tail bounded by twice the first omitted
+term for arguments between zero and seven. This proves \eqref{cube}.\qed
+
+At the transition the margins are small. The difference $\frac3d+b_{d,d+1}-B_d(d+1)^{2/d}$ is about $1.6\cdot10^{-6}$ for $d=212$ and $-6.5\cdot10^{-6}$ for $d=213$.
+
+\section{Verification}
+Two programs are part of the proofs, \texttt{check\_rectangle\_shift.py} and \texttt{certify\_box\_index.py}. They use the Python standard library and exact integers and fractions, with outward rounding of square roots. The second program also repeats \eqref{cube} for $213\le d<700$, which the proof above no longer needs. There floating point only proposes a rational separator. All comparisons are exact. Run both programs with assertions enabled.
+As a separate check, a floating-point search over aspect ratios reproduces $c_k$ and its extremal rectangle for all $k\le400$, and minimisation over random boxes in dimensions $2$ to $8$ with $k\le200$ found no violation of \eqref{boxineq}.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{10}
+\bibitem{AF} P. R. S. Antunes and P. Freitas, \href{https://doi.org/10.1098/rspa.2012.0492}{Optimal spectral rectangles and lattice ellipses}, Proc. R. Soc. Lond. Ser. A \textbf{469} (2013), 20120492.
+\bibitem{Bl} L. Blanchi, \href{https://lucablanchi.it/ai-math/narrow-passages}{A sharp P\'olya inequality for stretched planar domains}, online manuscript, Section~2, equation (6).
+\bibitem{Fa} K. Fathi, \href{https://doi.org/10.5281/zenodo.23643387}{P\'olya bounds from rectangular geometry}, Zenodo, 2026.
+\bibitem{JL} R. Jiang and F. Lin, \href{https://arxiv.org/abs/2507.04307}{P\'olya's conjecture up to $\epsilon$-loss and quantitative estimates for the remainder of Weyl's law}, arXiv:2507.04307.
+\bibitem{LL} R. S. Laugesen and S. Liu, \href{https://arxiv.org/abs/1609.06172}{Optimal stretching for lattice points and eigenvalues}, Ark. Mat. \textbf{56} (2018).
+\bibitem{GL} K. Gittins and S. Larson, \href{https://arxiv.org/abs/1703.10249}{Asymptotic behaviour of cuboids optimising Laplacian eigenvalues}, Integral Equations Operator Theory \textbf{89} (2017), 607--629.
+\bibitem{La} A. Laptev, Dirichlet and Neumann eigenvalue problems on domains in Euclidean spaces, J. Funct. Anal. \textbf{151} (1997), 531--545.
+\bibitem{Li} M. Liu, \href{https://hexagonmath.org/pdf/2612.06638v1}{A diameter remainder in P\'olya's inequality for convex planar domains}, Hexagon 2612.06638v1, December 2026.
+\bibitem{PW} Q. Peng and P. Wu, \href{https://doi.org/10.5281/zenodo.25319548}{A uniform perimeter deficit for the Dirichlet counting function on planar convex domains}, Zenodo, December 2026.
+\bibitem{P} G. P\'olya, On the eigenvalues of vibrating membranes, Proc. London Math. Soc. \textbf{11} (1961), 419--433.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193955}
+\definecolor{sea}{HTML}{07665F}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily LOTFI HERMI\quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\small\color{ink}\sffamily 28 DECEMBER 2026}
+\fancyfoot[L]{\small\color{sea}\sffamily \shorttitle}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newcommand{\heading}[1]{\par\bigskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\start}[1]{\clearpage\section{#1}}
+\newcommand{\draft}[1]{\begin{document}
+{\color{sea}\sffamily\bfseries RESEARCH SUPPLEMENT\quad / \quad FOR INDEPENDENT REVIEW}\par\medskip
+{\sffamily\bfseries\color{ink}\LARGE #1\par}\medskip}
+\newcommand{\shorttitle}{Sharp shifts for Dirichlet eigenvalue means}
+\hypersetup{pdftitle={Sharp shifts for Dirichlet eigenvalue means}}
+\draft{Sharp shifts for Dirichlet eigenvalue means}
+How much can one add to the Li--Yau lower bound if only the volume and dimension are given? The first eigenvalue of a ball sets a ceiling. We propose a proof that the shift fixed by the first eigenvalue works at every index in dimensions two to five.
+
+\heading{The proposed bound}
+Let $\Omega$ be open with the volume $\omega_d$ of the unit ball $B$. Put $p=d/2$, $P_k=(2\pi)^2(k/\omega_d^2)^{1/p}$ and $M_k=k^{-1}\sum_{i\le k}\lambda_i(\Omega)$ for the Dirichlet Laplacian.
+
+\textbf{Theorem (candidate, computer assisted).} For $2\le d\le5$ and every $k\ge1$,
+\[
+ M_k\ \ge\ M_*(k):=\frac{p}{p+1}P_k+A,\qquad A=\lambda_1(B)-\frac{p}{p+1}P_1 .
+\]
+For general finite positive volume $V$ multiply the right side by $(\omega_d/V)^{2/d}$. Equality holds for $B$ at $k=1$, so $A$ cannot be increased. This is a claim about averages. It does not settle P\'olya's conjecture for individual eigenvalues. The same statement is false for every $d\ge36$, by the ball itself at $k=d+1$ (see \texttt{notes/shift-threshold.md}).
+
+\begin{center}\begin{tabular}{ccccc}\toprule
+$d$ & $A$ & Small $k$ & Heat trace & Resolvent\\\midrule
+2 & $3.7832$ & 1 & 2--21 & 12 onward\\
+3 & $6.3616$ & 1--2 & 3--153 & 48 onward\\
+4 & $9.3486$ & 1--4 & 5--1361 & 214 onward\\
+5 & $12.7229$ & 1--5 & 6--10100 & 1032 onward\\\bottomrule
+\end{tabular}\end{center}
+
+Small $k$ means the bounds of Faber--Krahn and Hong--Krahn--Szeg\H o, with an extra argument at $k=4$ in dimension four and at $k=4,5$ in dimension five.
+
+\heading{How to read the arguments}
+Section 1 treats all large $k$ on one page. Section 2 gives the heat trace bound in dimensions three to five and the special small indices. Section 3 treats the plane.
+
+These are candidate arguments prepared for Lotfi Hermi. They build on Goel's Fourier method, Luttinger's heat trace inequality and the Harrell--Hermi monotonicity theorem. Independent mathematical review and a priority check remain pending. An earlier version closed the middle indices with Fourier multipliers and linear programming. It is kept in the archive of the accompanying research folder.
+\tableofcontents
+
+\start{Large indices}
+
+Let $R_1(z)=\sum_i(z-\lambda_i)_+$. At volume $\omega_d$ the classical bound is $R_1(z)\le\frac{z}{p+1}(z/P_1)^p$. The companion draft \emph{A volume shift in the Berezin inequality uniform in dimension} (\texttt{riesz.pdf}, end of Section 10) proves the improvement
+\[
+ R_1(z)\le\frac{z}{p+1}\Bigl(\frac z{P_1}\Bigr)^p\bigl(1-D(z)\bigr),\qquad
+ D(z)=\frac{2d}{d+\sqrt{d^2+48z/(d+2)}} . \tag{1}
+\]
+It follows \href{https://doi.org/10.5281/zenodo.25701028}{Goel, Theorem 3.2 and (7.2)}, and the draft contains a complete proof. The idea is that plane waves below and above the energy $z$ are not orthogonal in $L^2(\Omega)$. The relative deficit in the classical bound is at least
+\[
+ \frac{1}{\omega_d}\min_{v\in H^1_0(\Omega)}\int_\Omega\bigl(|1-v|^2+s|\nabla v|^2\bigr)\,dx,\qquad s=\frac{d+2}{12z},
+\]
+which symmetrization bounds from below by its value on the ball.
+
+\textbf{Proposition.} If $z_0>A$ and $z_0D(z_0)\ge(p+1)A$, then $M_k\ge M_*(k)$ for every $k$ with $P_k\ge z_0-A$.
+
+\emph{Proof.} Put $z=A+P_k$. The function $zD(z)$ increases with $z$, so $zD(z)\ge(p+1)A$. Bernoulli's inequality gives $1-D(z)\le1-(p+1)A/z\le(1-A/z)^{p+1}$. With $z-A=P_k$ and $P_k=P_1k^{1/p}$, (1) becomes
+\[
+ R_1(z)\le\frac{P_k}{p+1}\Bigl(\frac{P_k}{P_1}\Bigr)^p=\frac{kP_k}{p+1}.
+\]
+Since $kM_k\ge kz-R_1(z)$, this gives $M_k\ge A+P_k-P_k/(p+1)$, as claimed.\hfill$\square$
+
+One index settles all larger ones. In dimension three this can be done by hand. There $A<6.3617$ and $P_1>5.84$. At $z_0=84$ we have $z_0D(z_0)=504/(3+\sqrt{815.4})>15.95$, while $5A/2<15.91$. This covers $k\ge49$. The starting indices in the table come from \texttt{python3 python/check\_dirichlet\_shift.py} in ball arithmetic at two precisions. It gives $12$, $48$, $214$ and $1032$ in dimensions two to five.
+
+\start{The heat trace bound in dimensions three to five}
+
+This section covers $k\le153$, $k\le1361$ and $k\le10100$ in dimensions three, four and five. The method is the same in all three, and we first give the details for three and four.
+
+\heading{A heat bound with two choices of time}
+
+Write $M=M_k$, $s=1+2/p$, $u=s-1$. For $Q(v)=\sum_i(v-\lambda_i/M)_+^2/k$, Jensen gives $Q(v)\ge(v-1)_+^2$. By \href{https://arxiv.org/abs/0712.4088}{Harrell and Hermi}, $Q(v)/v^{p+2}$ is nondecreasing. Use $Q(v)\ge u^2(v/s)^{p+2}$ above $s$. Integrating against $x^3e^{-xv}/2$ and applying Luttinger's heat trace inequality gives
+\[
+ Z_B(x/M)\ge k F(x),\quad
+ F(x)=e^{-x}-e^{-sx}(1+xu+(xu)^2/2)
+ +\frac{u^2\Gamma(p+3,sx)}{2x^p s^{p+2}} .
+\]
+Here $Z_B$ is the heat trace. The gamma function is upper incomplete. It suffices to show $Z_B(x/M_*(k))<k F(x)$, since the left side increases with the trial mean. The checker rounds the target up using the upper endpoint for $\lambda_1(B)$.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{llll}\toprule Dimension  &  Interval  &  $x$  &  Heat trace evaluations for interpolation\\\midrule 3  &  3--12  &  12/5  &  6\\
+3  &  12--153  &  11/10  &  14\\
+4  &  5--30  &  3  &  5\\
+4  &  30--1361  &  281/200  &  16\\\bottomrule\end{tabular}\end{center}
+
+For $k=1$ use Faber--Krahn. For $2\le k<d$ use the \href{https://cvgmt.sns.it/media/doc/paper/520/HKSp_final_rev.pdf}{Hong--Krahn--Szegő bound} $\lambda_2\ge2^{1/p}\lambda_1(B)$ together with Faber--Krahn.
+
+\textbf{The exceptional index $d=k=4$.} Suppose $M\le M_*(4)$. Let $y=2^{1/p}\lambda_1(B)/M_*(4)>1$. The last three normalized eigenvalues average at least $y$. In the part of the integral below $s$, keep all four modes and apply Jensen to the last three. For any convex function $f$, $f(4-3y)+3f(y)$ increases with $y\ge1$. Thus we can use the four trial values $4-3y,y,y,y$ in place of four ones. They are all positive and below $s$. Extending the gain integral to infinity and subtracting the excess above $s$ gives an \textbf{exact} gain
+\[
+ e^{-x(4-3y)}+3e^{-xy}-4e^{-x}
+ -\tfrac{x^2}{2}e^{-sx}\,12(y-1)^2 .
+\]
+For the tail we can also use $4Q(s)\ge4u^2+12(y-1)^2$. Its additional contribution dominates the subtracted term since $(v/s)^{p+2}\ge1$ for $v\ge s$. Hence adding just the first three exponential terms to $4F(x)$ is valid. At $x=333/100$ the gap exceeds $0.0035$. The checker uses a lower endpoint for $y$.
+
+\heading{Checking an interval at once}
+
+For a fixed $x$ allow real $k$ only in the scalar comparison. Write $t=x/M_*(k)$ with the rounded target, and $\bar A$ for its rounded shift. The function $\log Z_B(t)$ is convex by Hölder. Meanwhile
+\[
+ (\log(k F(x)))''=p(1/t^2-\bar A^2/(x-\bar A t)^2)\le p/t^2
+\]
+with derivatives in $t$. Hence on $[t_0,t_1]$ it suffices for both endpoint log gaps to exceed $p(t_1/t_0-1)^2/8$ by the linear interpolation error bound. The checker bisects in $k$ until this holds. The interpolation applies to the true trace, with upper bounds used only at the nodes.
+
+The unit ball frequencies are the positive zeros of $J_{\ell+p-1}$ with multiplicities $2\ell+1$ or $(\ell+1)^2$. For $\nu=\ell+p-1\ge1/2$, $\sqrt r J_\nu(r)$ solves the normal equation with coefficient $1-(\nu^2-1/4)/r^2\le1$. Consecutive zeros are at least $\pi$ apart by Sturm comparison. The solution starts positive and increasing and cannot vanish before $\sqrt{\nu^2-1/4}$. This also excludes $\ell\ge72$ up to radius 72. A grid of step two with rigorous signs therefore finds all roots below 72. Each bracket is bisected 38 times. For the remaining modes the free heat bound gives
+\[
+ \sum_{\lambda\ge72^2}e^{-t\lambda}
+ \le e^{-3t72^2/4} Z_B(t/4)
+ \le e^{-3t72^2/4}\omega_d(\pi t)^{-p}.
+\]
+There are 630 and 619 brackets respectively, before multiplicity.
+
+\heading{The heat bound in dimension five}
+
+Write $\lambda_B=\lambda_1(B)$. For $k=1$ use Faber--Krahn. For $k=2,3$ the bound $\lambda_B(1+(k-1)2^{1/p})/k$ from the first two eigenvalues suffices. For the rest use the heat argument and interpolation proof, which apply with $p=5/2$. In particular, if $M=M_k\le M_*(k)$, then with $s=1+2/p$, $b=s-1$,
+\[
+ Z_B(x/M_*)\ge kF(x),\quad
+ F(x)=e^{-x}-e^{-sx}(1+bx+(bx)^2/2)+
+ \frac{b^2\Gamma(p+3,sx)}{2x^p s^{p+2}}.
+\]
+This uses the \href{https://arxiv.org/abs/0712.4088}{Harrell--Hermi monotonicity} and Luttinger's heat trace inequality. The checker excludes this inequality on the following entire intervals. The log interpolation only concerns the scalar comparison.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lll}\toprule Interval  &  $x$  &  Nodes\\\midrule 6--40  &  4  &  7\\
+40--200  &  5/2  &  3\\
+200--10100  &  33/20  &  8\\\bottomrule\end{tabular}\end{center}
+
+The spectrum uses orders $\ell+3/2$ and multiplicities $(\ell+1)(\ell+2)(2\ell+3)/6$. The step-two Sturm grid finds 1503 root brackets below frequency 112. Frequencies above the cutoff contribute at most $\exp(-3t\,112^2/4)\omega_5/(\pi t)^p$. All comparisons use outward bounds, including the upper bracket endpoint in $M_*$.
+
+\heading{Two small indices where dispersion is essential}
+
+Suppose $k=4$ or $5$ and $M\le M_*$. Put $\rho=9/10$, $y=(k-\rho)/(k-1)$. If $\lambda_1/M\le\rho$, convexity gives at least the contribution of the normalized list $(\rho,y,\ldots,y)$ to every second Riesz mean. Indeed at fixed mean the sum for that list decreases as its first entry increases toward one. All test entries are below $s$. The gain over $kF(x)$ is at least
+\[
+ e^{-\rho x}+(k-1)e^{-yx}-ke^{-x}.
+\]
+Above $s$ the gain in the second Riesz mean of the test list is constant, and monotonicity propagates at least this much from $s$ as in the exceptional case of dimension four. At $x=9/2$ the resulting lower bound exceeds the ball trace by about $0.000229$ and $0.000580$ respectively. Thus $\lambda_1>0.9M$.
+
+For $k=4$ this already contradicts Hong--Krahn--Szeg\H o.
+Indeed $\lambda_2/M\ge2^{2/5}\lambda_B/M_*(4)>31/30$, so $\lambda_1/M<4-3(31/30)=0.9$.
+Here $\lambda_B>20.19$, $P_1<10.46$, $2^{2/5}>1.319$ and $4^{2/5}<1.742$ suffice.
+
+For $k=5$ we average over cones as explained below, using volume fractions.
+We include $k=4$ as a second check. For the first $k$ real orthonormal modes set $\Psi=(u_i)$, $R=k^{-1}\int|\nabla|\Psi||^2\ge\lambda_1$. Use $g(v)=(v-3/5)_+(v+2/5)$ on the direction sphere $S^{k-1}$. With $v$ its first coordinate put
+\[
+ \Lambda=\frac{\mathbb E[(1-v^2)g'(v)^2]}{\mathbb E[g(v)^2]},\qquad L=\Lambda/(k-1).
+\]
+If the normalized weighted cap intersection $\kappa(t)$ defined there is at most $a+c t^2$, orthonormality and averaged Faber--Krahn yield
+\[
+ \lambda_B(a+c/k)^{-1/p}\le R+L(M-R)
+ \le M_*(\rho+(1-\rho)L)
+\]
+since $L>1$. The following bounds contradict this inequality. The last column is the left side minus the right side divided throughout by $M_*$, rounded for display.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lllll}\toprule $k$  &  $a$  &  $c$  &  $\Lambda$  &  Gap\\\midrule 4  &  .016  &  1.154  &  10.50108  &  .01284\\
+5  &  .009  &  1.113  &  15.21107  &  .06519\\\bottomrule\end{tabular}\end{center}
+
+\textbf{Cap verification.} Write the angle between cap centers as $\psi$. By reflection $\kappa(\cos\psi)$ decreases with $\psi$. The checker uses 300 equal intervals on $[0,\pi/2]$, bounding $\kappa$ at each left endpoint against the quadratic at the right endpoint. The endpoint $\pi/2$ covers negative inner products. At fixed polar angle $\theta$ about the first center, the second cap requires a transverse coordinate exceeding
+\[
+ q=\frac{3/5-\cos\theta\cos\psi}{\sin\theta\sin\psi}.
+\]
+For $-1<q<1$ the tail is $(1-q)/2$ in the $k=4$ case and $(\arccos q-q\sqrt{1-q^2})/\pi$ for $k=5$, by slicing $S^2$ and $S^3$. Split $[0,\arccos(3/5)]$ into 160 equal intervals. Lower-bound the numerator at the left endpoint. For a positive bound use the largest denominator, otherwise the smallest, allowing probability one at the pole. Integrate the weight $g(\cos\theta)^2\sin^{k-2}\theta$ exactly up to interval rounding, by reducing powers of cosine and integrating sine powers by parts. This also gives $\Lambda$. These checks use no fitted constants during verification.
+
+\clearpage
+\heading{Why the cone estimate works}
+Here are the details of the averaging step used above. Let $r=|\Psi|$ and $\omega=\Psi/r$ on the active set $r>0$. For a uniform direction $e$ on the unit sphere of $\mathbb R^k$, take $G_e=r g(e\cdot\omega)$ and extend it by zero where $r=0$. This Lipschitz function of the eigenfunction vector belongs to $H^1_0$. All gradients vanish almost everywhere on the common zero set.
+
+Write $v=e\cdot\omega$. Conditional on $v$, the tangent projection of $e$ has mean zero and covariance $(1-v^2)I/(k-1)$ in the tangent space. Thus the mixed term in the gradient energy vanishes after averaging. Since
+$|\nabla\Psi|^2=|\nabla r|^2+r^2|\nabla\omega|^2$ on the active set, we obtain
+\[
+ \frac{\mathbb E_e\int |\nabla G_e|^2}{k\mathbb E g(v)^2}=R+L(M-R).
+\]
+Let $A_e$ be the volume fraction of the active set where $e\cdot\omega>3/5$, and set $m_e=\int G_e^2/(k\mathbb E g(v)^2)$. We have $\mathbb E_e m_e=1$. Faber--Krahn on the support in its rearrangement form, followed by weighted Jensen, bounds this normalized energy below by
+\[
+ \lambda_B\,\mathbb E_e[m_e A_e^{-1/p}]
+ \ \ge\ \lambda_B(\mathbb E_e[m_e A_e])^{-1/p}.
+\]
+Directions with zero weight may be omitted. For unit vectors $u,u'$ with $u\cdot u'=t$ the intersection function is
+\[
+ \kappa(t)=\frac{\mathbb E_e[g(e\cdot u)^2\,\mathbf1_{\{e\cdot u'>3/5\}}]}
+                     {\mathbb E_e g(e\cdot u)^2}.
+\]
+Reflection across the hyperplane that exchanges two target directions pairs the two hemispheres. The direction closer to $u$ pairs the larger indicator with the larger value of $g^2$, proving the required monotonicity. By Fubini, with both spatial integrals restricted to the active set,
+\[
+ \mathbb E_e[m_e A_e]=\frac1{kV}\iint r(x)^2\kappa(\omega(x)\cdot\omega(y))\,dx\,dy
+ \le a+\frac ck.
+\]
+Indeed $\int r^2=k$ and $\int r^2\omega\omega^\top=I_k$ by orthonormality. This proves the estimate without any boundary regularity assumption on the cone preimages.
+
+\heading{Verification}
+
+Run \texttt{check\_heat\_range.py} for dimensions three and four and \texttt{check\_odd\_multiplier.py} for dimension five, both in the folder \texttt{python} and with python-flint. Only comparisons of ball enclosures determine acceptance. An independent check of the cap step for $k=5$ uses a linear cutoff and rational arithmetic. See \texttt{notes/low-shift-audit.md} and \texttt{python/check\_five\_cap\_rational.py}. The candidate needs independent review, especially the special small indices.
+
+\start{The plane}
+
+\heading{A heat bound that keeps the tail}
+
+Normalize the area to $\pi$. Then $P_k=4k$ and the claim is $M_k\ge2k+j_{0,1}^2-2$.
+
+Let $M=M_k$ and $v=k^{-1}\sum_{i\le k}(\lambda_i/M-1)^2$. Put $Q(s)=R_2(Ms)/(kM^2)$. Convexity gives $Q(s)\ge(s-1)_+^2$. The \href{https://arxiv.org/pdf/0712.4088}{Harrell--Hermi monotonicity theorem} gives $Q(s)/s^3$ nondecreasing. The best point to switch bounds is the maximum of $(s-1)^2/s^3$ for $s\ge1$, namely $3$.
+
+In fact $\lambda_k\le3M$. At $z=\lambda_{k+1}$ the derivative inequality $2zR_1(z)\ge3R_2(z)$ gives $z^2-4Mz+3M^2(1+v)\le0$, including ties. Thus $Q(3)\ge4+v$, because modes after $k$ can contribute. It follows that for $s\ge3$,
+\[
+ Q(s)-(s-1)^2\ge (s-3)^2/3+4(s-3)^3/27+vs^3/27 .
+\]
+Integrate against $x^3e^{-xs}/2$ on the positive half-line, using just the convexity bound below 3. By Luttinger, with $B$ the unit disk,
+\[
+ \frac{Z_B(x/M)}k\ \ge\ \frac{Z_\Omega(x/M)}k\ \ge\
+ e^{-x}+e^{-3x}\left[\frac13+\frac4{9x}
+ +\frac{v}{9x}\left(1+3x+\frac{(3x)^2}2+\frac{(3x)^3}6\right)\right].
+\]
+The left side increases with $M$. This improves the Jensen step in \href{https://doi.org/10.5281/zenodo.25628498}{Goel, Lemma 5.5}. The extra term is the contribution forced by the higher modes.
+
+For $k=1$ use Faber--Krahn. For the other small indices the checker substitutes the following trial values. The right side strictly exceeds the left at each listed index, which excludes every $M$ at most the trial value.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lllp{.50\linewidth}}\toprule $k$  &  Trial $M-2k$  &  Trial $v$  &  $x$\\\midrule 2--21  &  3.7832  &  0  &  successive hundredths 172, 136, 119, 109, 102, 97, 94, 91, 89, 87, 85, 84, 83, 82, 81, 81, 80, 80, 79, 79\\\bottomrule\end{tabular}\end{center}
+
+\heading{Verification}
+
+Run \texttt{python3 python/check\_planar\_shift.py} with SciPy and python-flint. SciPy proposes brackets only. At 180 bits Arb checks all signs and final strict comparisons. For $0\le l<56$ it isolates the first 17 roots each. No root precedes $\max(2,l)$ by the radial Rayleigh quotient for $l\ge2$ and the alternating Bessel series for $l=0,1$. Beyond 2 the transformed equation for $\sqrt x J_l(x)$ gives spacing at least $\pi/\sqrt{17/16}>3$. The sign samples are at most two apart.
+
+For the omitted terms use $j_{l,k}^2\ge l^2+\pi^2(k-1/4)^2$. For each omitted coordinate the first Gaussian term and its geometric majorant bound the tail. The unrestricted sums in the opposite coordinate are bounded by $1+\sqrt{\pi/t}$ for angular orders including multiplicity and $1+1/(2\sqrt{\pi t})$ for radial indices, by integral comparison. The doubly omitted corner is harmlessly counted twice.
+
+In the notation of the Riesz draft the result in the plane is $r_2=\pi(j_{0,1}^2-2)/2$.
+
+\heading{What the proofs rest on}
+
+Luttinger's inequality, Schwarz symmetrization, Faber--Krahn, Hong--Krahn--Szeg\H o and the monotonicity theorem of Harrell and Hermi are published. Inequality (1) of Section 1 is proved in the Riesz draft and follows a recent preprint of Goel. The numerical parts are the finite comparisons in the scripts named above. The arguments were written and checked with AI tools. No mathematician has reviewed them, and the search for earlier work was limited.
+\end{document}

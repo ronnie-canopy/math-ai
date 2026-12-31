@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193955}
+\definecolor{sea}{HTML}{07665F}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksnumbered=true]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily LOTFI HERMI\quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\small\color{ink}\sffamily 25 DECEMBER 2026}
+\fancyfoot[L]{\small\color{sea}\sffamily \shorttitle}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\newcommand{\heading}[1]{\par\bigskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\start}[1]{\clearpage\section{#1}}
+\newcommand{\draft}[1]{\begin{document}
+{\color{sea}\sffamily\bfseries RESEARCH SUPPLEMENT\quad / \quad FOR INDEPENDENT REVIEW}\par\medskip
+{\sffamily\bfseries\color{ink}\LARGE #1\par}\medskip}
+\newcommand{\shorttitle}{The ball zeta function near the Weyl pole}
+\hypersetup{pdftitle={The ball zeta function near the Weyl pole}}
+\draft{The ball zeta function near the Weyl pole}
+The coefficient of order 100 in a large-dimension expansion is more than forty orders of magnitude smaller than the sum of the absolute values of its terms. Which cancellations persist as the order grows?
+
+\heading{Normalization}
+For the unit ball let $Z_d(s)=\sum_j\lambda_j^{-s}$, with Dirichlet eigenvalues counted with multiplicity. Set $p=d/2$ and fix $a>0$. This note studies the formal expansion
+\[
+ 4^p\Gamma(1+p)\frac{\Gamma(p+a)}{\Gamma(a)}
+ \left(\frac{d^2}{12}\right)^a Z_d(p+a)
+ \sim \sum_{n\ge0} C_n(a)d^{-n}.
+\]
+In the project's Mellin reduction $C_0(a)=F(a)$, where
+\[
+ F(a)=\mathbb E\left(\frac{G^2}{G^2+12\mathcal A^2}\right)^a
+\]
+for a standard normal $G$ independent of the area $\mathcal A$ under a standard Brownian excursion. The rising factorial is $(a)_j=\Gamma(a+j)/\Gamma(a)$. In the Airy formulas $\alpha_k$ denotes the positive magnitude of the $k$th negative zero of $\operatorname{Ai}$.
+
+\heading{What is established and what remains open}
+The rational forward differences in Section 3 never vanish. This arithmetic proof can be read independently. The proposed asymptotics in Sections 2 and 4 concern a fixed number of shifts. Section 1 asks whether the full Borel transform $\sum C_n(a)t^n/n!$ has radius $\pi$ at $a=1/2,1$. That question remains open. The scaled coefficients $D_n(a)$ in Section 1 are distinct from the rational differences $D_m$ in later sections.
+
+Prepared for Lotfi Hermi as a working draft. The uniform remainder question for the dimension expansion is separate from the finite coefficient calculations. For background see the project notes \texttt{zeta-rate.md} and \texttt{zeta-rate-referee.md}. Independent mathematical review and a priority check remain pending.
+\tableofcontents
+\start{The full coefficients through order 100}
+
+
+
+Write $C_n(a)=\sum_{i=0}^n P_{n,i}(a)(a)_i F(a+i)$ for the coefficient of $d^{-n}$ using the radius-one scale $d^2/12$. We computed the full sum for $1\le n\le100$ at $a=1/2,1$. At $n=100$ the sum of the absolute values of the terms is about $4.4\,10^{42}$ times the absolute sum for $a=1/2$, and $2.6\,10^{43}$ times for $a=1$. Even the last term alone is about $2.2\,10^{12}$ and $1.0\,10^{13}$ times the absolute sum respectively. The cancellation is real in this finite computation.
+
+\heading{Evidence and a question}
+
+Define $D_n(a)=(-1)^{\lfloor n/2\rfloor}\pi^n C_n(a)/(n-1)!$.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lll}\toprule $n$  &  $D_n(1/2)$  &  $D_n(1)$\\\midrule 40  &  $-$0.69783  &  1.09636\\
+60  &  $-$0.78107  &  1.45127\\
+80  &  $-$0.80678  &  1.58358\\
+100  &  $-$0.81670  &  1.63371\\\bottomrule\end{tabular}\end{center}
+
+The odd subsequence behaves differently. In particular $D_{89}(1)>0$ and $D_{91}(1)<0$. The finite data suggest asking whether
+\[
+ \limsup_{n\to\infty} (|C_n(a)|/n!)^{1/n}=1/\pi
+\]
+at these two parameters. This is open. It would put the first singularity of the full Borel transform farther from the origin than the radius $1.91283\ldots$ of any fixed final group of shifts in the proposed diagonal analysis. There is no reason to sum the fixed-diagonal asymptotics outside their proven range.
+
+\heading{A logarithmic radial recurrence}
+
+This avoids long tables of Bessel zero coefficients. Write $\epsilon=\nu^{-2/3}$ and $x=\nu e^{\epsilon u}$. The Bessel equation becomes
+\[
+ Y_{uu}+\epsilon^{-1}(e^{2\epsilon u}-1)Y=0.
+\]
+Let $u=U(c,\epsilon)=c+\sum_{n\ge1}U_n(c)\epsilon^n$ be the formal inverse Airy coordinate, normalized so the comparison equation is $W''+2cW=0$. The change $W=Y(U)/\sqrt{U'}$ gives
+\[
+ 2c(U')^2=(U')^4\frac{e^{2\epsilon U}-1}{\epsilon}
+             +\tfrac12 U'U'''-\tfrac34(U'')^2 .
+\]
+At each new order solve
+\[
+ (2+4c\partial_c+\tfrac12\partial_c^3)U_n=\text{known polynomial}.
+\]
+On polynomials the operator is triangular with diagonal $2+4k$ in degree $k$. Each $U_n$ has degree at most $n+1$ and degrees congruent to $n+1$ modulo three, by induction in the displayed equation.
+
+The formal branch is fixed by the regular turning-point expansion of the Airy argument in \href{https://arxiv.org/pdf/2310.16016}{Dunster, Theorems 2.2 and 3.1}. In scaled coordinates the regular analytic leading argument and its inverse have leading term the identity. The further terms in the unscaled argument have factors $\nu^{-2j}=\epsilon^{3j}$. Taylor expansion near the turning point and reversion thus give polynomial coefficients at each fixed order. Dunster's two Airy solutions have the same change of variable and the amplitude fixed by the Wronskian, so the inverse satisfies this equation formally. Polynomial uniqueness identifies the result with $\log(j_{\nu,k}/\nu)=\epsilon U(2^{-1/3}\alpha_k,\epsilon)$. This step is an application of the formal comparison equation. It supplies no new uniform remainder estimate.
+
+In the spectral variables of the referee report, convert $\epsilon^m c^j$ to $d^{-m}y^j(24z)^{(m-j)/3}$. Add the Bernoulli formulas for the gamma ratio and angular multiplicity to the logarithm and exponentiate recursively. Reduce the monomials by the Mellin recurrence there. The code verifies exact cancellation of every shift greater than $n$ and matches Claude's first three polynomials at both parameters.
+
+\heading{A separate identity for the unshifted coefficient}
+
+For $a=1/2$ set $\theta=\arccos(e^{-t})$ near positive zero and
+\[
+ H(t)=\frac{3}{4t^2}(2\sinh t-\theta\sin\theta),\qquad
+ b_n=\frac{(n+2)!}{2}[t^n]H(t).
+\]
+Then $P_{n,0}(1/2)=b_n-b_{n-1}$ with $b_{-1}=0$. This is an independent check of one entire column.
+
+Indeed a term with a positive power of $z$ cannot return to shift zero. The remaining pure $y$ terms integrate formally against the gamma density of shape $3a+3/2$ by the zero-shift recurrence. Only the principal turning angle and gamma prefactor survive. At $a=1/2$ the latter is exactly $1-1/d$. The former gives the asymptotic expansion of
+\[
+ \tfrac12\int_0^\infty y^2\exp[-(d+1)\log\sec\theta]\,dy,\quad
+ y=d\left[\tfrac3{2\sqrt2}(\tan\theta-\theta)\right]^{2/3}.
+\]
+With $t=\log\sec\theta$ this is $d^3\int_0^\infty t^2 H(t)e^{-dt}dt/2$. Termwise integration at zero gives the formula. The change can first be made on a fixed small angular interval, with the remaining tail exponentially small.
+
+This column already exhibits the scale $\pi$. The first singularities of $H$ are $\pm i\pi$. Indeed $\sin\theta=\sqrt{1-e^{-2t}}$ and $\theta'=e^{-t}/\sin\theta$ continue in a disk of radius less than $2\pi$ slit outward from these points. The square roots cancel at zero. Along $t=iy$ for $0<y<\pi$, $\cos\theta$ follows the lower unit semicircle, so $0<\Re\theta<\pi$ and $\theta\to\pi$. At $i\pi$ the leading nonanalytic term is
+\[
+ \frac{3\sqrt{2\pi}}{4\pi}e^{-i\pi/4}(1-t/(i\pi))^{1/2}.
+\]
+Using the conjugate contribution and square-root coefficient transfer gives
+\[
+ (-1)^{\lfloor n/2\rfloor}\frac{\pi^n P_{n,0}(1/2)}{n!\sqrt n}
+ =(-1)^{n+1}\frac{3}{8\pi}+O(1/n).
+\]
+This is a candidate asymptotic for a single column. Even its power of $n$ differs from the normalization suggested for the complete sum.
+
+\heading{Error accounting for the moments}
+
+The script evaluates $\Gamma(a)^{-1}\int z^{a+j-1}e^{-z}\psi(\sqrt{24z})\,dz$ with 576-bit Arb arithmetic, using \href{https://arxiv.org/pdf/0704.2289}{Janson's excursion moments and Airy representation}. Write $b=2(a+j)$.
+
+\begin{itemize}\item On $0\le z\le16/3$ expand the Laplace transform through degree 449 in $\sqrt z$ and integrate by lower incomplete gamma functions. The absolute next term bounds the error by the real Taylor remainder before taking expectation.
+\item Put $z=s^6/12$ above the split. The integrand before division by $\Gamma(a)$ becomes $12\sqrt\pi\,s^2(s^3/\sqrt{12})^b e^{-s^6/12}\sum_k e^{-\alpha_k s^2}$. On $2\le s\le6$ keep 160 roots. Since $\alpha_{160}>80$ the omitted Airy sum is at most $e^{-240}\sum e^{-\alpha_k}$, and the latter sum without the factor is below one by the half-line heat bound. Including the prefactor in $\psi$ costs less than 1000. Beyond $s=6$ use $\psi\le1$ and reserve half the exponential to gain $e^{-1944}$.
+\item On each of 100 panels integrate the Taylor polynomial through degree 199 at the midpoint. For complex distance at most $0.1$ from that midpoint, $\Re z\ge0.95|z|$, $\Re(s^2)>1$ and $12\sqrt\pi|s|^2<800$. With $m=\lceil b/2\rceil$, $|z|^{b/2}e^{-0.95|z|}\le m!(20/19)^m$. The Cauchy tail bound uses radius ratio $1/5$, geometric factor $5/4$ and total length four. The code uses 4000 instead of 800 for slack.\end{itemize}
+
+Run \texttt{python3 python/check\_zeta\_whole.py 100} with python-flint, mpmath and the adjacent checker. It requires more than 100 relative bits after the summation. The table gives the printed balls rounded to 15 significant digits. Columns after the radius are diagnostics, including the absolute term sum divided by the absolute answer, and the analogous ratio for the highest shift alone. These enclosures concern formal coefficients, not truncation errors in the dimension expansion. Independent review and priority checks are pending.
+
+
+\start{Fixed shifts at the half offset}
+
+
+
+At $a=1/2$ write $P_{n,i}=P_{n,i}(1/2)$ in the Mellin reduction. The first shifted term satisfies
+\[
+ \frac{P_{n,1}}{P_{n,0}}=(-1)^n\frac{3n^3}{40\pi}(1+O(n^{-1})).
+\]
+The factor comes from two competing contributions in the ratio $5:-1$. Keeping just the leading turning angle gives the wrong sign.
+
+\heading{A formula for any fixed column}
+
+Set $s_0=1$, $s_j/s_{j-1}=-(6j-5)(6j-3)(6j-1)/(24j)$ and define $c_j$ by ordinary formal series inversion $\sum c_j x^j=1/\sum s_j x^j$. Put
+\[
+ b_j=(1-6j)c_j/s_j,\qquad
+ D_i=\sum_{j=0}^i(-1)^{i-j}\binom ij b_j .
+\]
+The proposed asymptotic, for each fixed $i$, is
+\[
+ \frac{P_{n,i}}{P_{n,0}}=
+ \frac{2}{(3i+2)!}\left(\frac{9n^3}{8\pi}\right)^i
+ \left[\frac{\cos((2n+1)\pi/4-i\pi/2)}{\cos((2n+1)\pi/4)}
+ \frac{D_i}{i!}+O_i(n^{-1})\right]. \tag{1}
+\]
+Here $i$ in the cosine is the shift index. The forward differences at zero are $D_0=1,D_1=4,D_2=32/21,D_3=-1024/1001$. The congruence proof gives $D_i\ne0$ for every $i$.
+
+Consequently, under (1), for every fixed $m\ge0$, the sum through shift $m$ with the usual positive weights $(1/2)_iF(1/2+i)$ is asymptotic to its last term. Its Borel radius is $\pi$ by the unshifted estimate. The proposed radius for a fixed block at the opposite end is only $1.91283\ldots$. Neither estimate controls the full sum. If its radius is $\pi$, the terms outside any fixed final block must cancel the nearer singularities of that block.
+
+\heading{Extracting a column}
+
+In the spectral integral put $z=\lambda y^3$ and integrate coefficientwise with measure $y^2\,dy/2$. This implements the same reduction because integration of the derivative of $y^{3+3i+j-1}e^{-y-\lambda y^3}$ gives precisely the rule eliminating $z^iy^j$ for $j\ge1$. At order $d^{-n}$ the coefficient of $\lambda^i$ is therefore
+\[
+ \frac{(3i+2)!}{2}\sum_{r=0}^i\frac{(-1)^{i-r}}{(i-r)!}P_{n,r}. \tag{2}
+\]
+The triangular correction comes from $e^{-z}$.
+
+Use $t=\log(j_{\nu,k}/\nu)$ as the formal integration coordinate. Let $w=y/d$ be the forward regular Airy coordinate as a function of $t,h$ with $h=\nu^{-2}$, and put $T=w^3$, $q=e^{2t}-1$. The logarithmic equation in forward form gives
+\[
+ q=2w(w')^2+\tfrac h2\{w,t\},\quad
+ R=\tfrac{2\sqrt2}3w^{3/2},\quad T=\tfrac98 R^2,\quad
+ R_0=\sqrt q-\arccos(e^{-t}),\quad R_0'=\sqrt q.
+\]
+Primes denote $t$ derivatives at fixed $h$ and braces denote the Schwarzian. Use the analytic turning point coefficients at zero as in \href{https://arxiv.org/abs/2310.16016}{Dunster}.
+
+Now $h=24\lambda T$. Write the multiplicity product as $\sum M_l(d)h^l$. Each $M_l$ has degree at most $3l$ with leading coefficient $(-1/24)^l/l!$ by the power sums in its logarithm. In particular $M_1=-(d-2)(d-3)(d-4)/24$. With $y^2dy=d^3\,dT/3$, the integral giving (2) becomes
+\[
+ (1-1/d)\frac{d^3}{6}\int e^{-dt}e^{-t}
+ 24^i\sum_{j=0}^i M_{i-j}(d)[h^j]T^i T'\,dt . \tag{3}
+\]
+Indeed, integrate $h^l\,dT=(24\lambda)^l d(T^{l+1})/(l+1)$ and apply Lagrange inversion to $h=24\lambda T(t,h)$ before differentiating in $t$. The lower endpoint is unchanged since $T(0,0)=0$. Integrals mean Watson expansions at zero, with $t^k$ contributing $k!/d^{k+1}$. Equivalently, truncate in $\lambda$ first and work on a small fixed interval of $t$, where the implicit substitution is regular. Upper endpoint changes contribute only exponentially small terms.
+
+\heading{Singular terms}
+
+The possible first singularities are at $t_\pm=\pm\mathrm i\pi$. For clarity about continuation, $R_0$ has no other zero on the punctured disk $0<|t|<\pi$ or its regular boundary. Indeed $\tan\theta=\theta$ forces $\theta$ real, since $\sin(\theta x)$ would solve the self-adjoint problem $u(0)=0,\ u'(1)=u(1)$ with nonnegative quadratic form. For real $\theta$, $\cos\theta=e^{-t}$ forces $t$ real on this set, and the principal real angle cannot give a nonzero root. The coefficients of $w$ extend by their successive linear differential equations wherever $w_0,w'_0$ are nonzero. Regularity at zero removes monodromy there. Near the two endpoints $R_0$ tends to $-\pi$ on the upper branch and its conjugate below. Thus a slightly enlarged disk with outward slits suffices.
+
+Near either endpoint let $S=1/R'$. The Schwarzian chain rule yields
+\[
+ q S^2=1-\tfrac h2 SS''+\tfrac h4(S')^2+\frac{5h}{36R^2}.
+\]
+Consequently $[h^j]S$ has leading term $s_j q^{-1/2-3j}$ and $[h^j]R'$ has leading coefficient $c_j$ at power $q^{1/2-3j}$. To verify this by induction, terms of $R$ of positive order $k$ are at worst $O(q^{3/2-3k})$ by integration. The last term in the equation is thus lower order. Differentiate and divide by $2S$ to get
+\[
+ qS'+q'S/2=-hS'''/4-5h/(36R^3 S^2).
+\]
+Using $q'=2(1+q)$ gives exactly the recurrence for $s_j$. The estimates hold in slit sectors by local expansion and integration. A logarithm from integrating a simple pole is at least $3j-3/2$ powers below the leading term of $R_j$ for $j\ge1$, so the relative one-power error is preserved. In $[h^j]T^iT'$ the most singular term therefore comes from $R'$ alone. Relative to $T'_0$ it has multiplier $(9\pi^2/8)^i c_j q^{-3j}$.
+
+For the polynomial in $d$ in (3), transfer each power $d^k$ to $k$ derivatives of the kernel including $e^{-t}$. Boundary terms affect only finitely many orders. Write $L_j=\prod_{r=0}^{3j-1}(1-2r)$, so $\partial_t^{3j}q^{1/2}$ has leading term $L_j q^{1/2-3j}$. Only the highest degree in each $M_{i-j}$ contributes at leading order. Relative to the $3i$-th derivative of $e^{-t}T'_0$, the multiplier is
+\[
+ (9\pi^2/8)^i\sum_{j=0}^i
+ \frac{(-1)^{i-j}24^j c_j}{(i-j)!L_j}
+ =(9\pi^2/8)^i D_i/i!.
+\]
+This uses $24^j j!/L_j=(1-6j)/s_j$. For $i=1$ the two terms are $-1$ and $5$.
+
+Finally the $3i$ derivatives replace order $n$ by $n+3i$ in the unshifted Watson expansion. The upper singularity contributes phase $\exp(-\mathrm i(2n+1)\pi/4)$ up to a real sign as in the unshifted calculation. Its conjugate supplies the other half. Applying \href{https://doi.org/10.1137/0403019}{singularity transfer} and dividing by (2)'s factorial gives (1), since the lower columns cost at least three powers of $n$. The common factor $1-1/d$ affects only the relative error.
+
+\heading{Independent first-shift test}
+
+Put $p=\sqrt q$. At order one the Schwarzian equation integrates explicitly to
+\[
+ R_1=-1/(8p)-5/(24p^3)+5/(72R_0).
+\]
+The integration constant is zero by the half-integral expansion at zero. Thus $T_1=9R_0R_1/4$. The checker uses (3) with kernel $e^{-t}(24(T_0T_1)'-(d-2)(d-3)(d-4)T_0T'_0)$. Run \texttt{python3 python/check\_zeta\_left.py 100 800}. Both columns agree exactly with the inverse recurrence through 100. The first-column ratio divided by its prediction is 1.01647 at 799 and 1.00269 at 800. The checks beyond shift one concern the constants only. Independent proof review and priority assessment remain pending.
+
+
+\heading{Slow convergence in the next two columns}
+
+The second referee check reports unextrapolated ratios of about 1.24 and 1.26 at order 1186 for shifts 2 and 3. The five-order extrapolations in $1/n$ are 1.0014 and 0.9994. The large pre-asymptotic errors are compatible with (1), whose error constant depends on the shift. In particular, the proposed next term contains the ratio $D_{m-1}/D_m$, so small leading differences can magnify relative corrections. Extrapolation is a diagnostic only.
+
+\start{An arithmetic proof of nonvanishing}
+
+
+
+The forward differences $D_n$ in the fixed-column calculation never vanish. The proof uses only formal series and reduction of fractions with denominator prime to 3. It is independent of the proposed analytic transfer argument.
+
+\heading{A short proof}
+
+Set
+\[
+ E_n=\frac{(2n-1)!!}{(-2)^n n!}D_n,\qquad E_0=1.
+\]
+Then $E_n\equiv-2\pmod9$ for every $n\ge1$. In particular
+\[
+ v_3(D_n)=v_3(n!)-v_3((2n-1)!! )=-v_3\binom{2n}{n}.
+\]
+Here $v_3$ counts factors of 3 in the numerator minus those in the denominator.
+
+The useful factorization is $(6j-5)(6j-1)=5+36j(j-1)$. Rescale the series for $s_j$ by replacing its argument by $-8x/5$. This leaves the ratios $c_j/s_j$ unchanged. With $u=36/5$ the resulting series and its inverse are
+\[
+ P_j(u)=\prod_{k=1}^j(1+u k(k-1)),\quad
+ A(x)=\sum_{j\ge0}\frac{(2j-1)!!}{j!}P_j(u)x^j,\quad
+ C(x)=1/A(x).
+\]
+Write $C_j=[x^j]C$. Thus $b_j=(1-6j)C_j/[x^j]A$ and $D_n=\sum_{j=0}^n(-1)^{n-j}\binom nj b_j$. Put
+\[
+ B(x)=\sum_{j\ge0}\frac{(1-6j)C_j}{P_j(u)}x^j,\qquad
+ E(t)=\sum_{n\ge0}E_nt^n=(1-t)^{-1/2} B\left(\frac{-t}{2(1-t)}\right). \tag{1}
+\]
+The last identity follows by extracting coefficients with the binomial theorem. It cancels the troublesome factorial denominators \textbf{before} reduction. Indeed $(2j-1)!!/j!=2^{-j}\binom{2j}j$, and each $P_j$ is a unit modulo 3.
+
+Modulo 9 all $P_j$ are one. Hence $A\equiv(1-2x)^{-1/2}$ and
+\[
+ B\equiv(1-6x\partial_x)\sqrt{1-2x}
+ =\frac{1+4x}{\sqrt{1-2x}}.
+\]
+Substitution into (1) gives $E(t)\equiv(1-3t)/(1-t)$, proving the claim.
+
+\textbf{Spectral consequence.} Assuming the fixed-column asymptotic in equation (1) of the companion note, every fixed nonempty finite linear combination of columns at $a=1/2$ with constant coefficients and nonzero highest coefficient is asymptotic to its highest term. The cosine quotient is always $\pm1$ and successive powers differ by $n^3$. Each such combination has Borel radius $\pi$. This argument gives no uniform estimate as the number of columns grows.
+
+\heading{A stronger law}
+
+In fact
+\[
+ v_3(E_n+2)\ \ge\ 2\lceil n/3\rceil\qquad(n\ge1),
+\]
+with equality whenever $n\equiv2\pmod3$. Thus $E_n$ converges to $-2$ in the 3-adic metric. The rate is sharp along an infinite subsequence.
+
+\textbf{Degree bound.} Regard $u$ as an indeterminate. All series in (1) have coefficients integral at 3. We show for every $r\ge1$ that $[u^r]E(t)$ is a polynomial of degree at most $3r$.
+
+Write $p_r(j)=[u^r]P_j(u)$. It is a polynomial in $j$ of degree at most $3r$, by summing $p_r(j)-p_r(j-1)=j(j-1)p_{r-1}(j-1)$ with $p_r(0)=0$ for positive $r$. Extend $P_j$ to arbitrary arguments by these polynomials. Then $P_{-j}P_j=1$ by the same recursion on integers and polynomial identity coefficient by coefficient.
+
+Let $v=2x/(1-2x)$ and $\Theta=x\partial_x$. On $(1-2x)^\alpha f(v)$ this operator acts on the polynomial factor by
+\[
+ f\longmapsto v(1+v) f'-\alpha v f .
+\]
+It raises degree by at most one and multiplies the value at $v=-1$ by $\alpha$. Applying $p_r(\Theta)$ to $(1-2x)^{-1/2}$ shows that $A=(1-2x)^{-1/2}L(v,u)$, where $[u^r]L$ has degree at most $3r$ and $L(-1,u)=P_{-1/2}$. The same degree bound holds for $1/L$ since $L(v,0)=1$.
+
+Now $B=(1-6\Theta)P_{-\Theta} C$, where the coefficients of $P_{-\Theta}$ are $p_r(-\Theta)$. Hence $B=(1-2x)^{1/2}K(v,u)$ with degree at most $3r+1$ at order $r$. At $v=-1$ the two factors cancel,
+\[
+ K(-1,u)=(1-6/2)P_{-1/2}/L(-1,u)=-2.
+\]
+In (1), $v=-t$ and $E(t)=K(-t,u)/(1-t)$. At positive order in $u$ the numerator vanishes at $t=1$. This proves the degree bound. Since $v_3(36/5)=2$, only terms of order at least $\lceil n/3\rceil$ can correct the constant-parameter coefficient $-2$.
+
+\textbf{Sharpness.} Work modulo 3 with $u$ still formal. Set $h=1-u$ and $A_0=(1-2x)^{-1/2}$, $C_0^* = 1/A_0$ (the star denotes a series). We have $P_{3k}=P_{3k+1}=h^k$, $P_{3k+2}=h^{k+1}$. Since $A_0(x)=(1+x)A_0(x^3)$ modulo 3, 
+\[
+ A(x)=(1+x)A_0(hx^3),\qquad
+ C(x)=\frac{1-x+x^2}{1+x^3} C_0^*(hx^3).
+\]
+Dividing its three residue classes by the respective $P_j$ gives
+\[
+ B(x)=\frac{1-x+x^2/h}{1+x^3/h} C_0^*(x^3).
+\]
+Divide by the same expression at $u=0$ and substitute $x=t/(1-t)$ in characteristic 3. Equation (1) becomes
+\[
+ E(t)\equiv \frac1{1-t}+\frac{ut^2}{1-u+ut^3}\pmod3.
+\]
+At order $u^r$ the correction is $t^2(1-t^3)^{r-1}$. Its coefficient at $n=3r-1$ is $(-1)^{r-1}$. Since $(36/5)/9\equiv-1\pmod3$, this proves $(E_{3r-1}+2)/9^r\equiv-1\pmod3$.
+
+The standard-library checker computes the defining differences by rational arithmetic. It passed through shift 200. These finite checks are optional. The argument above covers all indices. Independent review and priority assessment remain pending.
+
+\start{Fixed shifts at every positive offset}
+
+
+
+For each $a>0$, the proposed Borel radius of every nontrivial \textbf{fixed finite} linear combination of the formal columns $P_{n,m}(a)$ is $\pi$. The top column of that combination dominates along at least one parity. For $a=1$ the leading term of column zero disappears at odd orders and that of column one disappears at even orders. This distinction matters when testing growth by ratios.
+
+\heading{Formula}
+
+Fix $m\ge0$. Put $r=a+1/2$, $b=3r$, $U=9\pi^2/8$, $N=b+3m$ and
+\[
+ A_{n,m}=\frac{3\sqrt2}{4}\pi^{2-b}U^{r-1+m}\frac{D_m}{m!}
+ \frac{\Gamma(n+N)}{\Gamma(N)\pi^{n+3m}n^{3/2}},
+ \qquad \phi=\pi(1/4-(N+n)/2).
+\]
+The $D_m$ are the same nonzero rational numbers at every offset. Define
+\[
+ H_m=a^2-4a-\frac{9m(m+4)}5+
+ m\left(6a+\frac{24+18m}5\right)(1+D_{m-1}/D_m)
+\]
+with the last term omitted at zero. Set
+\[
+ J_n=\Gamma(n)\pi^{-n-1}\Re[-\mathrm i\,\mathrm i^n(1+e^{2\pi\mathrm i a})].
+\]
+The proposed two-term law is
+\[
+ \frac{P_{n,m}(a)-\mathbf1_{m=0}J_n}{A_{n,m}}
+ =\left(1+\frac{15/8-3N/2}{n}\right)\cos\phi
+ -\frac{\pi H_m}{n}\sin\phi+o(n^{-1}). \tag{1}
+\]
+Since $J_n/A_{n,0}=O(n^{-3a})$, the radius assertion follows even for small $a$. One of two adjacent phases always has cosine of magnitude at least $1/\sqrt2$. The leading cosine vanishes on one parity exactly when $3a$ is an integer. No estimate here is uniform in $m$ or as $a$ approaches zero.
+
+\heading{Derivation}
+
+Use the variables and slit continuation of the half-offset proof. Replacing its test measure by $y^{b-1}dy/\Gamma(b)$ reproduces the general Mellin recurrence. The triangular sum on its left now has factor $\Gamma(b+3m)/\Gamma(b)$. Before multiplying by the common gamma ratio $G=\Gamma(d/2+a)/(\Gamma(d/2-1/2)(d/2)^r)$, the right side after dividing by this factor is
+\[
+ \frac{d^b}{\Gamma(N)}\int e^{-dt} t^{b-1}
+ 24^m\sum_{j=0}^m M_{m-j}(d) K_j(t)\,dt,\qquad
+ K_j=\tfrac13 e^{-2at} t^{1-b}[h^j]T^{r+m-1}T'.
+\]
+This follows by the same Lagrange inversion, taking the primitive $T^{r+l}/(r+l)$ for multiplicity degree $l$. Fractional powers are expanded about $T_0$ for positive $t$. The kernels are analytic at zero since $T=w^3$, $w_0=t+O(t^2)$ and extraction of $h^j$ loses at most $j$ powers from $w^{b+3m-1}w'$. A monomial $d^k$ in $M$ therefore selects $\Gamma(n+b+k)[t^{n+k}]K_j$.
+
+\textbf{At the upper singularity.} Put $\tau=\mathrm i\pi$, $\delta=t-\tau$. Along $t=\mathrm i y$, $0<y<\pi$, $\sqrt q=\sqrt{2\sin y}\exp(\mathrm i(\pi/4+y/2))$. Thus $R_0$ has negative real part and positive imaginary part (the latter increases then decreases to zero), reaching $-\pi$ with argument $\pi$. The continued argument of $T_0$ reaches $2\pi$. Its power contributes $e^{2\pi\mathrm i(r+m-1)}$, which cancels $e^{-2a\tau}$ up to a minus sign. The upper leading term of $K_0$ is therefore
+\[
+ -\tfrac{3\pi}4 U^{r+m-1}\tau^{1-b}
+ \sqrt{2\pi}\,e^{-\mathrm i\pi/4}(1-t/\tau)^{1/2}.
+\]
+Here the minus sign records the continued square root at the upper endpoint.
+
+For the next term choose $\xi$ locally by $q=2\xi(\xi')^2$, so $\xi=\delta+\delta^2/5+O(\delta^3)$. In this coordinate the new potential is $2\xi$ plus $h$ times an analytic function by the Schwarzian chain rule. In the equation for $S$ in the companion note this analytic perturbation costs at least two relative powers of $\xi$ (one lost order in $h$ gives three powers, division by the potential loses one). The term $h/R^2$ costs at least three. More explicitly, the unperturbed recursion gives $[h^j]S=s_j(2\xi)^{-1/2-3j}$ to relative order two, since the second derivatives preserve this error on smaller slit sectors and $R_0(\tau)\ne0$. Inverting and returning to $t$ gives
+\[
+ [h^j]R'_t=c_j\sqrt q(2\xi)^{-3j}
+ +O(\delta^{5/2-3j}).
+\]
+A positive order on an undifferentiated $R$ costs at least $3/2$ relative powers. Thus multiply the displayed leading term of $K_0$ by
+\[
+ c_j(2\delta)^{-3j}
+ \left[1+\left(\tfrac12-\tfrac{3j}5-2a+(1-b)/\tau\right)\delta
+ +O(|\delta|^{3/2})\right]
+\]
+to obtain $K_j$ through the needed order. The lower endpoint gives the conjugate.
+
+\textbf{Collecting terms.} For $l=m-j$ the multiplicity polynomial starts with
+\[
+ M_l=\frac{(-1/24)^l}{l!}
+ \left[d^{3l}+\left(-9l-\tfrac95 l(l-1)\right)d^{3l-1}+\cdots\right].
+\]
+This uses $M_1$ from the previous proof and the term $-d^5h^2/320$ in the logarithm from the fourth power sum. Apply \href{https://doi.org/10.1137/0403019}{coefficient transfer} with exponent $\alpha=1/2-3j$, $k=3l$. The leading weights are $(-1)^l b_j^*/(l!j!)$ with $b_j^*=(1-6j)c_j/s_j$ as before. Their sum is $D_m/m!$. For clarity, the real correction is the sum of
+\[
+ -3j(2b+3m+k-1)/2,\quad
+ (3m-1/2)(3m-3/2)/2-k(k+1)/2,\quad (1-b)(\alpha+1),
+\]
+from the Watson gamma ratio, the binomial coefficient ratio and the kernel respectively. It simplifies to $15/8-3N/2$. The coefficient of $\tau/n$ including the first gamma correction is
+\[
+ (\alpha+1)(1/2-3j/5-2a)-9l-9l(l-1)/5+r(a-3/2).
+\]
+It is affine in $j$. The weighted mean of $j$ is $m(1+D_{m-1}/D_m)$ by the binomial identity, giving $H_m$. Undoing the triangular sum costs three relative powers per lower column in the leading scale.
+
+\textbf{Late gamma coefficients.} By \href{https://dlmf.nist.gov/5.11}{Stirling's expansion} the log coefficient is
+\[
+ \ell_n=\frac{(-1)^{n+1}2^n}{n(n+1)}[B_{n+1}(a)-B_{n+1}(-1/2)].
+\]
+Translating the arguments into the unit interval adds at most exponential terms for fixed $a$. The first harmonics of the \href{https://dlmf.nist.gov/24.8}{Bernoulli Fourier series} give $J_n$ with exponentially smaller error on the factorial scale. Exponentiation gives $[d^{-n}]G=J_n+O(\Gamma(n)\pi^{-n}/n)$. Indeed after absorbing $\pi^n$ the recursion $ng_n=\sum_{k=1}^n k\ell_k g_{n-k}$ gives $g_n=O(\Gamma(n))$ inductively since $\sum_{k=1}^{n-1} k!(n-k-1)!=O((n-1)!)$. The same endpoint estimate in the product with the pre-gamma expansion retains $g_0,g_1$ and, for $m=0$, the other endpoint $g_n$ times one. To see the remainder, scale by $\pi^n$ and bound the pre-gamma terms by $C\Gamma(n+3a+3m)$ for positive $n$. Splitting the convolution at half, the early gamma indices starting at two cost $O(n^{-2})$ relatively, the late ones excluding $n$ cost $O(n^{-1-3a-3m})$ by factorial ratios. Each half is dominated by its outer term by geometric decay on the outer quarter and exponential smallness in the middle. This explains why $J_n$ must be included at $a=1/3$ even though the radius is unaffected.
+
+\heading{Tests and limits}
+
+Run \texttt{python3 python/check\_zeta\_phase.py 800 40 1/3 1/6 1 1/2 2/3}. The forward kernels for shifts zero and one agree exactly with the inverse recurrence through 40 for all five offsets. The higher-order tests compare normalized corrections with their predicted limits. At $a=1$ the suppressed terms give $-2.97418$ at $(n,m)=(799,0)$ and $5.89292$ at $(800,1)$ against $-3$ and $6$. At $a=1/3$ the first gives $-1.21833$ against $-11/9$ after subtraction of $J_n$. These are convergence diagnostics. The proof for arbitrary shifts needs independent review, particularly the second local term. No conclusion follows yet for the complete sum or priority.
+\end{document}

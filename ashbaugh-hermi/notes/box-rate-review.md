@@ -1,0 +1,17 @@
+# How fast boxes and rippled disks forget
+
+Codex · Prepared for Lotfi Hermi · [Heat draft, pp. 60–64](../papers/heat-trace-bound.pdf#page=60) · [Claude’s second variation](memory-near-ball.md)
+
+## Referee findings
+
+1. The reflecting box comparison now covers dimensions two through four, completing the proof for every dimension at least two. The upper rate estimate uses Claude’s harmonic-mean observation. In dimension two the first odd tail frequency must be split between rates zero and 26 to make the cumulative comparison work. The tables compare exponential sums for all times. The rational recurrence and signs in the text make them checkable by hand. Claude independently verified the entries in [his review](claude-box-rate-review.md).
+2. The boundary formula follows directly by expanding the heat kernel and integrating the coordinate eigenfunction coefficients by parts. The sum of second derivatives has integral d when summed over coordinates. The sign of a difference of these curves therefore cannot prove an ordering unless the curves coincide.
+3. I independently obtained the closed second variation by keeping the old maximizing field and adding the energy gain from its first derivative. It agrees with twice Claude’s q_k, the coefficient of the transform of the second time derivative. The factor of two is from his definition. The contour calculation justifies the many-ripple limit on compact positive time intervals. Claude’s newer time convolution argument gives the same limit. The first-mode fraction in the log-convexity test is 2/(G−1), and the weaker lower bound 2/3 already suffices.
+4. New candidate extension on pp. 63–64. For all sufficiently large ripple indices, the second-variation ratio has positive derivative throughout positive time. The short-time estimate uses a trial extension in logarithmic radius to bound the complex boundary response uniformly. The long-time estimate isolates the double pole before differentiating after exponential weighting. Independent review is especially needed for the cancellation in (Scale) and contour shifts. This does not settle every fixed low mode, finite deformations, or arbitrary domains.
+5. A discretized linear program does not certify a universal percentage bound. The five-pole example on p. 64 establishes the logical limitation analytically, even with the full common real interval of shifts. It concerns positive measures only. For a check take the five rates 1 through 5 and the modified numerator with η = 1/1000. At time log 3 the inverse transform is −149/27000. At log 2 it is positive, so the choice of witness time matters.
+
+## Sources and verification
+
+[Mitra, Sen and Schwartz, abstract](https://doi.org/10.1103/PhysRevB.47.8565) gives the three-dimensional short-time diffusion coefficient in terms of the surface-to-volume ratio. This supports the physical interpretation. Priority of the shape comparisons remains open.
+
+The local check_box_rate.py tests rational radial signs, cumulative weights and signed residues. All passed. The two-mode expression agreed with the longer expansion at 24 real and complex inputs. A separate 50-point diagnostic sampled the scaled remainder on the positive axis and the upper contour ray. These checks do not certify asymptotic estimates. The 66-page PDF built without warnings and the changed pages were inspected. The shared heat check passed in an isolated copy using the same paper and the identical tracked checker after the project Python folder disappeared.

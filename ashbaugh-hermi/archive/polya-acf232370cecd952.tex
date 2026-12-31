@@ -1,0 +1,641 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{P\'olya's inequality for low eigenvalues in high dimension}
+\author{Research draft for Lotfi Hermi}
+\date{25 December 2026. Independent verification and priority review pending.}
+\begin{document}
+\begin{abstract}
+A dimension-uniform heat trace bound gives a lower bound for every
+Dirichlet eigenvalue of every open set of finite volume $V$ in $\R^d$, namely
+$\lambda_k\ge V^{-2/d}\bigl(\tfrac{2\pi d}{\ee}k^{2/d}+\tfrac{\pi\ee d}{6}\bigr)$.
+Both constants are optimal among constants independent of dimension.
+Combined with the monotonicity of Riesz means due to Harrell and Stubbe, the
+heat trace bound shows that P\'olya's conjectured inequality holds on every such
+set for all $k\le(Cd)^{d/2}$, for each fixed $C<2.028$ and all large $d$. The
+Faber--Krahn inequality alone gives a range of size $(\ee/2)^{d(1+o(1))}$.
+With computations in ball arithmetic we prove P\'olya's inequality for all
+$k\le d^{d/2}$ in every dimension $d\ge9$, for all $k\le(2d)^{d/2}$ when
+$d\ge140000$, and for the first $14$, $50$ and $196$ eigenvalues when $d=4$, $5$
+and $6$.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $\Omega\subset\R^d$ be open with $0<V=|\Omega|<\infty$, let
+$\lambda_1\le\lambda_2\le\cdots$ be its Dirichlet eigenvalues with
+multiplicity, and set $Z_\Omega(t)=\sum_j\ee^{-t\lambda_j}$. Put
+\[
+ h(a)=(1+a)\log(1+a)-a\log a,\qquad h(0)=0,\qquad
+ \Phi(\kappa)=2\pi\ee\bigl(h^{-1}(\log\kappa)+\tfrac12\bigr)^2
+ \quad(\kappa\ge1).
+\]
+The function $h$ increases from $0$ to $\infty$, so $\Phi$ is well defined.
+
+\begin{theorem}\label{eig}
+For every $d\ge1$, every $\Omega$ as above and every $k\ge1$,
+\begin{equation}\label{eigbound}
+ \lambda_k\ \ge\ \frac{d}{V^{2/d}}\,\Phi(k^{1/d})
+ \ >\ \frac{1}{V^{2/d}}\Bigl(\frac{2\pi d}{\ee}\,k^{2/d}
+ +\frac{\pi\ee d}{6}\Bigr).
+\end{equation}
+The first bound is optimal on the scale $k=\kappa^d$. For each $\kappa>1$, the
+unit-volume balls satisfy $\lambda_{\lceil\kappa^d\rceil}/d\to\Phi(\kappa)$
+as $d\to\infty$. In the second bound, among constants independent of $d$, the factor
+$2\pi/\ee$ of $d\,k^{2/d}$ cannot be increased, and once it is fixed the factor
+$\pi\ee/6$ of $d$ cannot be increased either.
+\end{theorem}
+
+P\'olya's conjecture states that
+\begin{equation}\label{polya}
+ \lambda_k\ge P_k:=4\pi\,\Gamma(1+\tfrac d2)^{2/d}\Bigl(\frac kV\Bigr)^{2/d}
+ =\frac{2\pi d}{\ee}\,G_d\,\Bigl(\frac kV\Bigr)^{2/d},\qquad
+ G_d:=\frac{2\ee}{d}\,\Gamma(1+\tfrac d2)^{2/d}.
+\end{equation}
+Stirling's formula with remainder, for real arguments, gives
+\begin{equation}\label{G}
+ (\pi d)^{1/d}<G_d<(\pi d)^{1/d}\exp\frac1{3d^2}.
+\end{equation}
+
+\begin{theorem}\label{main}
+Inequality \eqref{polya} holds for every open $\Omega\subset\R^d$ of finite
+volume in each of the following ranges.
+\begin{enumerate}
+\item[(a)] $d\ge1$ and $k^{2/d}\le\dfrac{\ee^2}{12\,(G_d-1)}$.
+\item[(b)] $d\ge5$ and $k\le\exp(d\,h(a_d))$, where $a_d>0$ is the unique
+solution of $(a+\tfrac12)^2\ee^{2-2h(a)}=G_d$. This range contains the one in (a).
+\item[(c)] $d\ge10$ and $k\le\Bigl(\dfrac{d}{2\log(\pi d)}\Bigr)^{d/2}$.
+\end{enumerate}
+The largest $k$ allowed in (a), call it $K_d$, satisfies
+$\log K_d=\frac d2\bigl(\log d-\log\log d+2-\log12+o(1)\bigr)$.
+\end{theorem}
+
+The logarithm in (c) comes from discarding the eigenvalues above $\lambda_k$.
+The next theorem removes it. Let $\mathcal A$ be the area under a standard
+Brownian excursion of duration one, and put
+\[
+ \Theta(x)=\ee^{-x/6}\,\mathbb E\,\ee^{-2\sqrt x\,\mathcal A}\qquad(x\ge0).
+\]
+This function decreases strictly and continuously from $1$ to $0$. Let $X_*$
+be the solution of $\Theta(X_*)=2\ee^{-2}$ and $C_*=\ee^2/(4X_*)$. Numerically
+$X_*=0.91049\ldots$ and $C_*=2.0288589\ldots$.
+
+\begin{theorem}\label{nolog}
+Let $\Omega\subset\R^d$ be open with finite volume.
+\begin{enumerate}
+\item[(i)] For every $d\ge1$, inequality \eqref{polya} holds whenever
+$k^{2/d}\le\dfrac{\ee^2d}{48\,G_d}$.
+\item[(ii)] For every $C$ with $0<C<C_*$ there is $d_C$ such that \eqref{polya} holds
+for all $d\ge d_C$ and all $k\le(Cd)^{d/2}$. In particular it holds for all
+$k\le(2d)^{d/2}$ when $d$ is large.
+\end{enumerate}
+\end{theorem}
+
+The conjecture is known for all $k$ on tiling domains and on balls \cite{FLPS}.
+For arbitrary sets, Freitas \cite{F} used the Faber--Krahn inequality to
+obtain a range that grows exponentially with $d$. Substituting
+$\lambda_k\ge\lambda_1\ge\lambda_1(B)$ gives \eqref{polya} for
+\[
+ k\le F_d:=\frac{j_{d/2-1,1}^{\,d}}{2^d\,\Gamma(1+d/2)^2}
+ =(\ee/2)^{d(1+o(1))}.
+\]
+Separately, the Krahn--Szeg\H o inequality for $\lambda_2$ doubles this to $2F_d$.
+The ranges above grow faster than any exponential.
+Additive corrections to the Li--Yau inequality of the type introduced by
+Melas, for example in \cite{GJL}, involve the moment of inertia of $\Omega$ and
+give no range that is uniform over sets of given volume.
+
+In a given dimension the method yields a criterion, Proposition~\ref{crit}, that
+can be verified by computer.
+
+\begin{theorem}[computer assisted]\label{low}
+Inequality \eqref{polya} holds for every open $\Omega\subset\R^d$ of finite volume
+and all $1\le k\le K$ in the following cases.
+\[
+\begin{array}{c|ccccccc}
+ d & 4&5&6&7&8&9&10\\ \hline
+ K & 14&50&196&847&3969&20017&107836
+\end{array}
+\]
+\end{theorem}
+
+The proof is in Section~\ref{comp}. Table~\ref{tab} compares the ranges. The next
+result makes Theorem~\ref{nolog}(ii) explicit for several values of $C$.
+
+\begin{theorem}[computer assisted]\label{power}
+Inequality \eqref{polya} holds for every open $\Omega\subset\R^d$ of finite volume and
+all $k\le d^{d/2}$ if $d\ge9$. More generally it holds for all $k\le(Cd)^{d/2}$ and all
+$d\ge D$ in the following cases.
+\[
+\begin{array}{c|cccccc}
+ C & 1&5/4&3/2&7/4&19/10&2\\ \hline
+ D & 9&125&275&1000&5100&140000
+\end{array}
+\]
+\end{theorem}
+
+The proof is in Section~\ref{unif}. For $C=1$ one computation with an explicit bound
+covers all $d\ge200$, and one further computation is made in each lower dimension.
+Only $D=9$ comes from the exact spectrum of the ball. The other values of $D$ are
+close to the least that our explicit bound allows. For $d=8$ the range in Theorem~\ref{low} ends at $3969$, just below $8^4=4096$.
+
+\begin{table}[ht]
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & $2F_d$ & Theorem \ref{main}(b) & criterion, rate $\pi\ee d/6$ & criterion, ball trace\\
+\midrule
+4 & 6 & -- & -- & 14 \\
+5 & 10 & 1 & -- & 50 \\
+6 & 15 & 1 & -- & 196 \\
+8 & 37 & 4 & 2 & 3\,969 \\
+10 & 85 & 15 & 10 & $1.0\cdot10^{5}$ \\
+15 & 656 & 580 & 700 & $1.0\cdot10^{9}$ \\
+20 & 4\,713 & $4.3\cdot10^{4}$ & $1.1\cdot10^{5}$ & $3.0\cdot10^{13}$ \\
+30 & $2.1\cdot10^{5}$ & $1.0\cdot10^{9}$ & $2.3\cdot10^{10}$ & $1.8\cdot10^{23}$ \\
+50 & $3.2\cdot10^{8}$ & $3.1\cdot10^{19}$ & $1.7\cdot10^{23}$ & $1.7\cdot10^{45}$ \\
+100 & $1.2\cdot10^{16}$ & $2.2\cdot10^{51}$ & $6.4\cdot10^{62}$ & $5.7\cdot10^{107}$ \\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Upper ends of ranges of $k$ in which \eqref{polya} holds on every
+open set of finite volume. All entries are rounded down, those
+above $10^4$ to two significant digits. The last two columns come from
+Proposition~\ref{crit}. The last one is certified in ball arithmetic as in
+Section~\ref{comp}. The other columns were evaluated in floating point. In
+dimensions two and three the criterion gives no index beyond those covered by $2F_d$.}\label{tab}
+\end{table}
+
+\section{The heat trace bound}
+We recall the estimate from the companion draft \cite{H}, with its short proof.
+
+\begin{proposition}\label{heat}
+Let $V=1$, $s>0$ and $y=\pi\ee s$, and let $u>0$ solve $u\tanh u=y$. Then
+\[
+ Z_\Omega(s)^{1/d}\le H(s):=\frac{\exp(\frac12u\coth u)}{2\sinh u}
+ <\frac{\ee^{-\pi\ee s/6}}{\sqrt{4\pi s}} .
+\]
+Moreover $\log H(s)=\max_{a\ge0}\bigl(h(a)-2y(a+\tfrac12)^2\bigr)$, attained at
+$a=(\ee^{2u}-1)^{-1}$.
+\end{proposition}
+\begin{proof}
+Let $D=md$ and let $B_D$ be the ball of unit volume in $\R^D$, of radius $R_D$.
+Separation of variables and Luttinger's inequality \cite{L} give
+$Z_\Omega(s)^m=Z_{\Omega^m}(s)\le Z_{B_D}(s)$. Extending ball modes by zero in
+the form of $-\Delta+\omega^2|x|^2$ on $\R^D$, whose heat trace is
+$(2\sinh s\omega)^{-D}$, gives
+$Z_{B_D}(s)\le\ee^{s\omega^2R_D^2}(2\sinh s\omega)^{-D}$ by min--max. Take $D$th
+roots and let $m\to\infty$, using $R_D^2/D\to1/(2\pi\ee)$. With $v=s\omega$ this
+reads $\log Z_\Omega(s)^{1/d}\le v^2/(2y)-\log(2\sinh v)$, which is smallest at
+$v=u$. For $L=\log(H\sqrt{4\pi s})$ as a function of $y$ one finds $L(0+)=0$
+and $L'(y)=(1-u\coth u)/(2y)<-1/6$, because
+$u(2+\cosh2u)-\frac32\sinh2u$ vanishes at $u=0$ and has derivative
+$4\sinh u(u\cosh u-\sinh u)>0$.
+
+Since $h$ is strictly concave, so is the objective $h(a)-2y(a+\tfrac12)^2$. Its
+critical point satisfies $\log(1+1/a)=4y(a+\frac12)$. For
+$a=(\ee^{2u}-1)^{-1}$ the left side is $2u$ and $a+\frac12=\frac12\coth u$, so
+the equation is $u\tanh u=y$. There $h(a)=u\coth u-\log(2\sinh u)$, and the
+value is $\log H(s)$.
+\end{proof}
+
+\section{Proof of Theorem \ref{eig}}
+Take $V=1$ and write $E(a)=2\pi\ee(a+\frac12)^2$, so that
+$2y(a+\frac12)^2=sE(a)$.
+
+\emph{First bound.} Let $k\ge2$ and choose $a>0$ with $h(a)=\frac1d\log k$.
+Take the $s$ for which this $a$ is the maximizer in Proposition~\ref{heat}.
+Such an $s$ exists since $u\mapsto(\ee^{2u}-1)^{-1}$ maps $(0,\infty)$ onto itself. Then
+\[
+ k\le\ee^{s\lambda_k}Z_\Omega(s)\le\ee^{s\lambda_k}H(s)^d
+ =\exp\bigl(s\lambda_k+d\,h(a)-sd\,E(a)\bigr),
+\]
+so $\lambda_k\ge dE(a)=d\,\Phi(k^{1/d})$. For $k=1$ use
+$\ee^{-s\lambda_1}\le H(s)^d$. As $s\to\infty$ we have $u-y\to0$ and
+$\log H(s)=-u/2+o(1)$, which gives $\lambda_1\ge\pi\ee d/2=d\,\Phi(1)$.
+
+\emph{Second bound.} Let $a\ge0$ and $E=E(a)\ge\pi\ee/2$. By
+Proposition~\ref{heat}, for every $s>0$,
+\[
+ h(a)\le sE+\log H(s)<s\Bigl(E-\frac{\pi\ee}6\Bigr)-\frac12\log(4\pi s).
+\]
+At $s=\frac12(E-\pi\ee/6)^{-1}$ this says
+$2h(a)<1+\log\frac{E-\pi\ee/6}{2\pi}$, that is
+$E(a)>\frac{2\pi}\ee\ee^{2h(a)}+\frac{\pi\ee}6$. Put $\ee^{h(a)}=k^{1/d}$.
+
+\emph{Optimality.} Fix $\kappa>1$, let $h(a)=\log\kappa$ and take $a'>b>a$.
+On the unit-volume ball in $\R^d$ consider functions
+$r^{-(d-1)/2}f(r)Y$, where $Y$ runs over spherical harmonics of degree
+$\ell=\lfloor bd\rfloor$ and $f$ is the first Dirichlet sine on
+$((1-\eta)R_d,R_d)$ with $\eta=d^{-1/3}$. These span a space of dimension
+$\exp(d(h(b)+o(1)))$, on which the Rayleigh quotient is at most
+\[
+ \frac1{R_d^2}\Bigl(\frac{\pi^2}{\eta^2}
+ +\frac{(\ell+\frac{d-2}2)^2-\frac14}{(1-\eta)^2}\Bigr)
+ =d\,(E(b)+o(1)).
+\]
+The dimension exceeds $\lceil\kappa^d\rceil$ for large $d$, so
+$\lambda_{\lceil\kappa^d\rceil}\le dE(a')$ for large $d$. Let $a'\downarrow a$
+and combine with the first bound. This proves the limit. If
+$\lambda_k\ge d(c_1k^{2/d}+c_2)$ held for unit volume and all $d$ and $k$, the limit
+would give $\Phi(\kappa)\ge c_1\kappa^2+c_2$ for every $\kappa>1$. As
+$a\to\infty$,
+\[
+ h(a)=1+\log(a+\tfrac12)-\frac1{24(a+\frac12)^2}+O(a^{-4}),
+\]
+hence $\Phi(\kappa)=\frac{2\pi}{\ee}\kappa^2+\frac{\pi\ee}6+o(1)$ as
+$\kappa\to\infty$. So $c_1\le2\pi/\ee$, and $c_2\le\pi\ee/6$ when
+$c_1=2\pi/\ee$.\qed
+
+\section{Proof of Theorem \ref{main}}
+The equality in \eqref{polya} is $4\pi^2\omega_d^{-2/d}=4\pi\Gamma(1+\frac d2)^{2/d}$
+with $\omega_d=\pi^{d/2}/\Gamma(1+\frac d2)$. In \eqref{G} apply
+$1<\Gamma(1+x)/(\sqrt{2\pi x}\,(x/\ee)^x)<\ee^{1/(12x)}$ with $x=d/2$.
+In particular $G_d>1$.
+
+(a) By \eqref{eigbound} it suffices that
+$\frac{2\pi d}{\ee}(G_d-1)k^{2/d}\le\frac{\pi\ee d}6$.
+
+(b) By \eqref{eigbound} it suffices that $\Phi(k^{1/d})\ge\frac{2\pi}\ee G_dk^{2/d}$.
+With $k^{1/d}=\ee^{h(a)}$ this is $q(a):=(a+\frac12)^2\ee^{2-2h(a)}\ge G_d$. Here
+\[
+ (\log q)'(a)=2\Bigl(\frac1{a+1/2}-\int_a^{a+1}\frac{dx}x\Bigr)<0
+\]
+by strict convexity of $1/x$, while $q(0)=\ee^2/4$ and $q(\infty)=1$. The
+upper bound in \eqref{G} decreases for $d\ge1$. At $d=5$ it is below
+$1.76<\ee^2/4$. So $a_d$ exists and is unique for $d\ge5$, and
+the condition is $a\le a_d$. If $k$ satisfies the condition in (a), the
+second inequality in \eqref{eigbound} shows that it satisfies the condition here.
+
+(c) Let $x_0=\frac1d\log(\pi d)$ and $x=x_0+\frac1{3d^2}$. By \eqref{G},
+\[
+ \frac{G_d-1}{x_0}<\frac{\ee^x-1}x\cdot\Bigl(1+\frac1{3d\log(\pi d)}\Bigr).
+\]
+Both factors decrease in $d\ge1$, and at $d=10$ the product is less than
+$1.21<\ee^2/6$. Hence $\frac1{2x_0}<\frac{\ee^2}{12(G_d-1)}$ and (a) applies.
+The asymptotic formula follows from $G_d-1=\frac{\log(\pi d)}d(1+o(1))$.\qed
+
+\section{Removing the logarithm}
+Write $R_2(z)=\sum_j(z-\lambda_j)_+^2$. Harrell and Stubbe \cite{HS} and Harrell
+and Hermi \cite[Theorem 2.1]{HH} show that $z^{-2-d/2}R_2(z)$ is nondecreasing
+for $z>0$. This is equivalent to Yang's inequality. For an open set of finite volume it
+follows from the case of bounded sets by exhaustion, since each eigenvalue
+converges and $R_2(z)$ is a finite sum.
+
+For $v\ge w>0$ let $g_w(v)=\max_{w\le r\le v}(r-w)^2(v/r)^{2+d/2}$. The maximum is
+attained at $r=\min\{v,(1+\frac4d)w\}$. Define
+\[
+ \varphi_d(w)=\frac12\int_w^\infty g_w(v)\,\ee^{-v}\,dv,\qquad
+ \psi_d(w)=\frac{w^{d/2}\varphi_d(w)}{\Gamma(1+d/2)} .
+\]
+
+\begin{lemma}\label{lower}
+For all $k\ge1$ and $t>0$ we have $Z_\Omega(t)\ge k\,\varphi_d(t\lambda_k)$. The
+function $\varphi_d$ is nonincreasing, and if $\Gamma_q$ denotes a gamma variable
+of shape $q$ and scale one,
+\begin{equation}\label{psi}
+ \psi_d(w)\ge A_d\,\mathbb P\bigl(\Gamma_{3+d/2}>(1+\tfrac4d)w\bigr),
+ \qquad A_d=\frac{2(1+2/d)}{(1+4/d)^{1+d/2}}\ge 2\ee^{-2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At least $k$ eigenvalues are at most $E=\lambda_k$, so $R_2(r)\ge k(r-E)^2$ for
+$r\ge E$. Monotonicity gives $R_2(z)\ge k\,g_E(z)$ for $z\ge E$. Insert this in
+$Z_\Omega(t)=\frac{t^3}2\int_0^\infty R_2(z)\ee^{-tz}dz$ and substitute $v=tz$.
+Since $g_w(v)$ is nonincreasing in $w$, so is $\varphi_d$. Keeping only
+$v>(1+\frac4d)w$ in the integral gives
+\[
+ \psi_d(w)\ge\frac12\Bigl(\frac4d\Bigr)^2\Bigl(1+\frac4d\Bigr)^{-2-d/2}
+ \frac{\Gamma(3+\frac d2)}{\Gamma(1+\frac d2)}\,
+ \mathbb P\bigl(\Gamma_{3+d/2}>(1+\tfrac4d)w\bigr),
+\]
+which is \eqref{psi}. For the last inequality put $x=2/d$. The claim is
+$q(x):=x\log(1+x)-(1+x)\log(1+2x)+2x\ge0$. Here $q(0)=q'(0)=0$ and
+\[
+ q''(x)=\frac1{(1+x)^2}+\frac2{(1+2x)^2}-\frac1{(1+x)(1+2x)}>0. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}\label{crit}
+Let $B$ be the unit-volume ball in $\R^d$. Inequality \eqref{polya} holds for the
+index $k$ on every open set of volume one if for some $t>0$
+\[
+ (4\pi t)^{d/2}Z_B(t)<\psi_d(tP_k).
+\]
+By Proposition~\ref{heat} the left side may be replaced by $\ee^{-\pi\ee dt/6}$.
+\end{proposition}
+\begin{proof}
+Suppose $\lambda_k<P_k$. Luttinger's inequality and Lemma~\ref{lower} give
+$Z_B(t)\ge Z_\Omega(t)\ge k\varphi_d(tP_k)$ for every $t>0$. By \eqref{polya} with $V=1$ we have
+$k=(P_k/4\pi)^{d/2}/\Gamma(1+\frac d2)$, so
+$(4\pi t)^{d/2}k\varphi_d(tP_k)=\psi_d(tP_k)$. This contradicts the hypothesis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{nolog}]
+Take $V=1$.
+
+(i) Choose $t=d/(2P_k)$, so that $w=tP_k=d/2$ and $(1+\frac4d)w=2+\frac d2$. The
+density of $\Gamma_{m+1}$ with $m=2+\frac d2$ is proportional to $v^m\ee^{-v}$. For
+$0<r<m$ its value at $m+r$ exceeds its value at $m-r$, because
+$\log\frac{1+r/m}{1-r/m}>\frac{2r}m$. So $\mathbb P(\Gamma_{m+1}>m)>\frac12$ and
+$\psi_d(d/2)>\ee^{-2}$. By Proposition~\ref{crit} it suffices that
+$\pi\ee dt/6\ge2$, that is $P_k\le\pi\ee d^2/24$. This is the stated
+condition by \eqref{polya}.
+
+(ii) Let $x=\pi\ee dt$. The companion draft \cite[Theorem 6]{H} shows that
+$(4\pi t)^{d/2}Z_B(t)\to\Theta(x)$ as $d\to\infty$, uniformly for $x$ in compact
+subsets of $(0,\infty)$. By (i) and $G_d\to1$ we may assume
+$\frac1{10}\le k^{2/d}/d\le C$. Choose $t=\frac d{2P_k}(1-d^{-1/4})$. Then
+$(1+\frac4d)tP_k$ lies below the mean of $\Gamma_{3+d/2}$ by a multiple of
+$d^{3/4}$, while the standard deviation is of order $d^{1/2}$. Chebyshev's
+inequality and \eqref{psi} give $\psi_d(tP_k)\ge2\ee^{-2}-o(1)$ uniformly in $k$.
+On the other hand
+\[
+ x=\frac{\pi\ee d^2}{2P_k}(1+o(1))=\frac{\ee^2d}{4k^{2/d}}(1+o(1))
+ \ge\frac{\ee^2}{4C}(1+o(1)),
+\]
+and $x$ stays bounded. Since $\ee^2/(4C)>X_*$, the limit
+$\Theta(x)$ is at most a constant smaller than $2\ee^{-2}$ for large $d$, uniformly in $k$.
+Proposition~\ref{crit} applies.
+\end{proof}
+
+The value of $C_*$ quoted above was enclosed by computer. The bound that matters has a
+short proof.
+
+\begin{proposition}\label{four}
+$C_*>2.028$.
+\end{proposition}
+\begin{proof}
+Since $\Theta$ decreases, it suffices to show $\Theta(x)<2\ee^{-2}$ for $x=0.9108$, because
+$\ee^2/(4x)>2.02817$. Let $U=2\sqrt x\,\mathcal A$ and $r=\sqrt{2\pi x}$. The first four
+moments of $\mathcal A$ \cite[eqs.~(6)--(7)]{J} give
+\[
+ \mathbb EU=\frac r2,\qquad \mathbb EU^2=\frac{5x}3,\qquad
+ \mathbb EU^3=\frac{15xr}{16},\qquad \mathbb EU^4=\frac{221x^2}{63}.
+\]
+Let $P$ be the quartic that agrees with $\ee^{-u}$ at $u=0$ and agrees with it to first
+order at $u=1$ and $u=\frac53$, namely
+\[
+ P(u)=\frac{(u-1)^2(3u-5)^2}{25}+\ee^{-1}\,\frac{u^2(3u-5)^2}4
+ +\ee^{-5/3}\,\frac{9u(u-1)^2(130-69u)}{100}.
+\]
+For $u\ge0$ the remainder $\ee^{-u}-P(u)$ equals
+$-\frac{\ee^{-\xi}}{120}u(u-1)^2(u-\frac53)^2\le0$ for some $\xi\ge0$. Hence
+$\mathbb E\ee^{-U}\le\mathbb EP(U)$. With $2.392221807<r<2.392221808$ the expectations of
+the three polynomials multiplying $1$, $\ee^{-1}$ and $\ee^{-5/3}$ are positive and below
+$0.005833$, $0.715135$ and $0.244140$. So $\mathbb E\ee^{-U}<0.31503$, while
+$2\ee^{x/6-2}>0.31504$. This is the claim.
+\end{proof}
+
+\begin{remark}
+The method compares $k$ with the Weyl term and loses a factor that tends to
+$\ee^2/2$. The gain from the boundary of the ball must pay for this loss, and
+it is of constant size only while $k^{2/d}$ is at most of order $d$. For
+$k^{2/d}/d\to\infty$ the argument gives nothing beyond a constant factor, so
+it does not approach the full conjecture.
+\end{remark}
+
+\section{Certification in fixed dimension}\label{comp}
+Theorem~\ref{low} and the last column of Table~\ref{tab} are proved by the program
+\texttt{certify\_polya.py}, which verifies the hypothesis of
+Proposition~\ref{crit}. It uses the ball arithmetic library Arb \cite{A}. Every
+inequality on which the proof relies is decided in ball arithmetic. Floating
+point is used only to propose values of $t$ and approximate zeros.
+
+\emph{Upper bound for $Z_B(t)$.} The levels of $B$ are $j_{\nu,m}^2/R_d^2$ with
+$\nu=\ell+\frac d2-1$ and multiplicity $M_{d,\ell}$, the dimension of the space of
+spherical harmonics of degree $\ell$. For $d\ge4$ we have $\nu\ge1$. Then $J_\nu$
+has no zero in $(0,\nu]$, and consecutive zeros are more than $\pi$
+apart. The program certifies the sign of $J_\nu$ on a grid that starts at $\nu$ and
+has steps smaller than $\pi$. An interval of the grid contains
+one zero if the signs at its ends differ and none otherwise, so no zero is
+missed. Each zero below a cutoff is replaced by a certified lower bound. The levels above
+the corresponding energy $\Lambda$ contribute at most
+$\ee^{-(t-s)\Lambda}(4\pi s)^{-d/2}$ for any $0<s<t$, by Kac's inequality at time $s$.
+
+\emph{Lower bound for $\psi_d$.} Let $q=3+\frac d2$ and $r=(1+\frac4d)w$. Splitting the
+integral at $r$ gives
+\[
+ \varphi_d(w)=\ee^{-w}-\ee^{-r}\Bigl(1+(r-w)+\frac{(r-w)^2}2\Bigr)
+ +\frac{(r-w)^2}{2\,r^{2+d/2}}\,\Gamma(q,r),
+\]
+where $\Gamma(q,r)$ is the upper incomplete gamma function. This is evaluated in balls.
+
+\emph{Blocks.} For large ranges consecutive indices $k_1\le k\le k_2$ are treated
+together. Since $\varphi_d$ is nonincreasing, $k_1\varphi_d(tP_{k_2})>Z_B(t)$ implies
+$k\varphi_d(tP_k)>Z_B(t)$ for all of them.
+
+For $d\le10$ the value $K$ is where this procedure stops, and we do not claim that
+the criterion fails at $K+1$. For $d\ge15$ the program was run up to the tabulated value.
+
+\section{Explicit dimensions}\label{unif}
+We first note that one test covers all smaller indices. Substituting $z=v/t$ in the
+formula for $Z_\Omega$ in the proof of Lemma~\ref{lower} gives
+\[
+ t^{d/2}Z_\Omega(t)=\frac12\int_0^\infty t^{2+d/2}R_2(v/t)\,\ee^{-v}\,dv,
+\]
+which is nonincreasing in $t$ by the monotonicity of $z^{-2-d/2}R_2(z)$. This is known
+\cite{HH}. Define $P_K$ by \eqref{polya} with $V=1$ for real $K>0$ too. Suppose
+\begin{equation}\label{one}
+ (4\pi t)^{d/2}Z_B(t)<\psi_d(tP_K)
+\end{equation}
+for some $t>0$. If $1\le k\le K$, put $t'=tP_K/P_k\ge t$. The left side of \eqref{one}
+does not increase when $t$ is replaced by $t'$, and $t'P_k=tP_K$. So
+Proposition~\ref{crit} applies to $k$.
+
+Next we bound the ball trace explicitly. Let $\alpha_1<\alpha_2<\cdots$ be the zeros
+of $\operatorname{Ai}(-x)$, which are the Dirichlet eigenvalues of
+$-\partial_x^2+x$ on the half-line. For $0<\beta<6d$ put $c=\beta^{1/3}$ and
+\begin{gather*}
+ E_d(\beta)=2\sqrt{\pi\beta}\,\exp\Bigl(-\frac\beta6+\frac{3\beta}{2d}
+ +\frac{\beta}{4d^2}+\frac{\beta}{12(1-\beta/(6d))}\Bigr),\\
+ g_d(s)=\Bigl(\frac d2\Bigr)^{s}\frac{\Gamma(\frac{d-1}2-s)}{\Gamma(\frac{d-1}2)}
+ \biggl(1+\frac1d\sqrt{\frac{2\beta(d-1-2s)}{\pi(d-2-2s)}}\,\biggr)
+ \qquad\Bigl(0\le s<\frac{d-2}2\Bigr).
+\end{gather*}
+
+\begin{proposition}\label{explicit}
+Let $d\ge4$, $0<\beta<6d$ and $t=\beta R_d^2/d^2$, where $R_d$ is the radius of the
+unit-volume ball $B$. Let $0<\eta\le1-(d-2)^{-2}$, $J\ge1$, $\sigma=c\eta/4$,
+$\theta=1/(2\sqrt{\pi\sigma})$ and $e=\frac12c\eta\alpha_{J+1}$. Then
+$(4\pi t)^{d/2}Z_B(t)\le U_d(\beta)$, where
+\begin{align*}
+ U_d(\beta)=E_d(\beta)\Bigl[&\sum_{j\le J}\ee^{-c\eta\alpha_j}
+ g_d\bigl(\tfrac23c\eta\alpha_j\bigr)\\
+ &+\ee^{-\frac34c\eta\alpha_{J+1}}\Bigl(g_d(e)+\theta\, g_d(e+\tfrac13)
+ +\frac{g_d(e+\frac23)}\sigma+\frac{\theta\, g_d(e+1)}\sigma\Bigr)\Bigr],
+\end{align*}
+provided every argument of $g_d$ is less than $(d-2)/2$. For fixed $\beta$, $\eta$ and
+$J$ the function $U_d(\beta)$ is nonincreasing in $d$. The bound stays true if the
+$\alpha_j$ are replaced by positive lower bounds.
+\end{proposition}
+\begin{proof}
+Let $b=\beta/d^2$. The trace is $\sum_\ell M_{d,\ell}\sum_j\ee^{-bj_{\nu,j}^2}$ with
+$\nu=\ell+\frac d2-1$. Put $A=\nu^2-\frac14$. The $j_{\nu,j}^2$ are the eigenvalues of
+$-\partial_r^2+A/r^2$ on $(0,1)$. Since $r^{-2}\ge1+2(1-r)$, min--max gives
+\[
+ j_{\nu,j}^2\ge A+(2A)^{2/3}\alpha_j\ge\nu^2-\tfrac14+\eta(2\nu^2)^{2/3}\alpha_j .
+\]
+The second step uses $(1-\frac1{4\nu^2})^{2/3}\ge1-\frac1{4\nu^2}$ and
+$\nu\ge\frac{d-2}2$.
+
+\emph{Multiplicities.} We have
+\[
+ M_{d,\ell}=\frac{2\nu}{\Gamma(d-1)}\prod_i(\nu+i),
+\]
+where $i$ runs in unit steps from $-(\frac d2-2)$ to $\frac d2-2$. Pairing $i$ with $-i$
+and using $1-i^2/\nu^2\le\ee^{-i^2/\nu^2}$ gives
+\[
+ M_{d,\ell}\le\frac{2\nu^{d-2}}{\Gamma(d-1)}\,\ee^{-S/\nu^2},\qquad
+ S=\frac{(d-2)(d-3)(d-4)}{24}\in\Bigl[\frac{d^3-9d^2}{24},\frac{d^3}{24}\Bigr].
+\]
+Let $x_0=d^3/(2\beta)$. The tangent line of $1/x$ at $x_0$ gives
+$1/\nu^2\ge2/x_0-\nu^2/x_0^2$. Therefore
+\[
+ \ee^{-S/\nu^2}\le\exp\Bigl(-\frac\beta6+\frac{3\beta}{2d}\Bigr)\ee^{(b-b')\nu^2},
+ \qquad b'=b\Bigl(1-\frac\beta{6d}\Bigr).
+\]
+
+\emph{Radial factor.} By the choice of $x_0$ we have $b(2x_0)^{2/3}=c$. Put
+$X=\nu^2/x_0$. The radial sum is at most
+$\ee^{-b(\nu^2-1/4)}\sum_j\exp(-c\eta\alpha_jX^{2/3})$. For $j\le J$ use
+$X^{2/3}\ge1+\frac23\log X$, so the term is at most
+$\ee^{-c\eta\alpha_j}X^{-\frac23c\eta\alpha_j}$. For $j>J$ write $v=c\eta X^{2/3}$. Then
+\[
+ \sum_{j>J}\ee^{-v\alpha_j}\le\ee^{-\frac34v\alpha_{J+1}}\sum_j\ee^{-\frac14v\alpha_j}
+ \le\ee^{-\frac34v\alpha_{J+1}}\Bigl(1+\frac1{2\sqrt{\pi v/4}}\Bigr)
+ \Bigl(1+\frac4v\Bigr).
+\]
+The last step decouples the half-line at the integers with Neumann conditions and
+replaces the potential $x$ by its integer part. Expand the product and use
+$X^{2/3}\ge1+\frac23\log X$ in the exponential. This leaves the powers $X^{-e-\delta}$ with
+$\delta=0,\frac13,\frac23,1$ and the coefficients in $U_d$.
+
+\emph{Summation.} It remains to bound $\sum_\nu\nu^{d-2}\ee^{-b'\nu^2}X^{-s}$ over a
+sequence of unit step. The function $\nu^a\ee^{-b'\nu^2}$ with $a=d-2-2s>0$ is unimodal,
+so its sum is at most its integral over $(0,\infty)$ plus its maximum. The integral is
+$\frac12b'^{-(a+1)/2}\Gamma(\frac{a+1}2)$, and
+\[
+ \frac{\text{maximum}}{\text{integral}}
+ =\frac{2\sqrt{b'}\,(a/(2\ee))^{a/2}}{\Gamma(\frac{a+1}2)}
+ \le\sqrt{\frac{2b'(a+1)}{\pi a}}\le\frac1d\sqrt{\frac{2\beta(a+1)}{\pi a}} .
+\]
+Here we used $\Gamma(z+\frac12)\ge\Gamma(z+1)(z+\frac12)^{-1/2}$, which is log convexity, and
+Stirling's lower bound for $\Gamma(z+1)$ with $z=a/2$. Since $x_0b'\le x_0b=\frac d2$, the
+sum is at most $\frac12b'^{-(d-1)/2}\Gamma(\frac{d-1}2)\,g_d(s)$. Finally
+$(4\pi t)^{d/2}=(4b)^{d/2}\Gamma(1+\frac d2)$, and the duplication formula gives
+\[
+ (4b)^{d/2}\Gamma(1+\tfrac d2)\,\frac{2}{\Gamma(d-1)}\cdot
+ \tfrac12b'^{-(d-1)/2}\Gamma(\tfrac{d-1}2)
+ =2\sqrt{\pi\beta}\,\Bigl(\frac b{b'}\Bigr)^{(d-1)/2}.
+\]
+With $y=\beta/(6d)$ we have $-\log(1-y)\le y/(1-y)$, so
+$(b/b')^{(d-1)/2}\le\exp\frac{\beta}{12(1-y)}$. The factor $\ee^{b/4}$ supplies the
+term $\beta/(4d^2)$. This proves the bound. Only lower bounds for $\alpha_j$ were used.
+
+\emph{Monotonicity.} Each term in the exponent of $E_d$ and the last factor of $g_d$ are
+nonincreasing in $d$. For the rest put $z=d/2$, $u=z-\frac12$ and let $\Psi_0$ be the digamma
+function. Its derivative decreases and exceeds $1/u$ at $u$, so
+$\Psi_0(u)-\Psi_0(u-s)\ge s/u\ge s/z$. This says that $z^s\Gamma(u-s)/\Gamma(u)$ is nonincreasing.
+\end{proof}
+
+As $d\to\infty$ and then $J\to\infty$, with $\eta=1-(d-2)^{-2}$, the bound tends to
+$2\sqrt{\pi\beta}\,\ee^{-\beta/12}\sum_j\ee^{-\beta^{1/3}\alpha_j}=\Theta(\beta/2)$, by
+the Airy series for $\Theta$ in \cite[Section 6]{H}. So nothing is lost in the limit.
+
+\begin{proof}[Proof of Theorem \ref{power} for $C=1$]
+Take $V=1$ and $K=d^{d/2}$, so $P_K=4\pi^2R_d^2d$. In \eqref{one} choose
+$t=\omega d/(2P_K)$ with $0<\omega<1$. Since $R_d^2=G_dd/(2\pi\ee)$, this is
+$t=\beta R_d^2/d^2$ with $\beta=\omega\ee^2/(2G_d^2)$, and $tP_K=\omega d/2$. The program
+\texttt{certify\_power.py} verifies \eqref{one} in ball arithmetic, with $J=10$ and certified
+lower bounds for $\alpha_1,\dots,\alpha_{11}$.
+
+\emph{Dimensions $d\ge200$.} Take $\omega=\frac45$. By \eqref{G},
+$1<G_d<G^*:=(200\pi)^{1/200}\exp\frac1{120000}$, so
+$\beta$ lies in $I=[\frac{2\ee^2}{5G^{*2}},\frac{2\ee^2}5]$. Let $\eta=1-198^{-2}$. By
+Proposition~\ref{explicit} the left side of \eqref{one} is at most
+$\max_{I}U_{200}$. On the other side put $q=3+\frac d2$. Then
+$(1+\frac4d)\frac{\omega d}2\le\omega q$, and \eqref{psi} with Chernoff's bound gives
+\[
+ \psi_d\Bigl(\frac{\omega d}2\Bigr)\ge2\ee^{-2}\bigl(1-\ee^{-q(\omega-1-\log\omega)}\bigr)
+ \ge2\ee^{-2}\bigl(1-\ee^{-103(\omega-1-\log\omega)}\bigr).
+\]
+The program covers $I$ by $200$ intervals and finds this to exceed $U_{200}$ on each one, by
+a factor of at least $1.17$.
+
+\emph{Dimensions $75\le d\le199$.} The program compares $U_d(\beta)$ with an enclosure of
+$\psi_d(\omega d/2)$ for some $\omega$ in $\{0.70,0.75,\dots,0.95\}$. The ratio is at least
+$1.025$.
+
+\emph{Dimensions $9\le d\le74$.} Here $\omega=0.95$ up to rounding of $t$, and the ball trace
+is bounded as in Section~\ref{comp}. The ratio is least at $d=9$, where it exceeds $1.0027$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{power} for $C>1$]
+Take $K=(Cd)^{d/2}$, so that $P_K=4\pi^2R_d^2\,Cd$. With $t=\omega d/(2P_K)$ we again have
+$tP_K=\omega d/2$ and $t=\beta R_d^2/d^2$, now with $\beta=\omega\ee^2/(2CG_d^2)$. In high
+dimension $\omega$ must be close to $1$ and Chernoff's bound is too weak. We use instead, for
+$q>1$ and $1-\omega>1/q$,
+\begin{equation}\label{tail}
+ \mathbb P(\Gamma_q\le\omega q)\le\delta_\omega(q):=
+ \frac{\ee^{-q(\omega-1-\log\omega)}}{\sqrt{2\pi q}\,(1-\omega-1/q)} .
+\end{equation}
+Indeed the density $v^{q-1}\ee^{-v}/\Gamma(q)$ is log concave, and its logarithm has slope
+$s=(1-\omega-1/q)/\omega$ at $v=\omega q$. So the probability is at most $1/s$ times the density
+there, and $\Gamma(q)\ge\sqrt{2\pi/q}\,(q/\ee)^q$. Clearly $\delta_\omega(q)$ decreases in $q$.
+
+Let $d_1\le d\le d_2\le\infty$ and fix $\omega$. By \eqref{G} and since $(\pi d)^{1/d}$ decreases
+for $d\ge1$,
+\[
+ (\pi d_2)^{1/d_2}<G_d<(\pi d_1)^{1/d_1}\exp\tfrac1{3d_1^2},
+\]
+with the left side replaced by $1$ if $d_2=\infty$. This confines $\beta$ to an interval $I$. By
+Proposition~\ref{explicit} with $\eta=1-(d_1-2)^{-2}$, and by \eqref{psi} and \eqref{tail}, the
+inequality
+\[
+ \max_IU_{d_1}<2\ee^{-2}\bigl(1-\delta_\omega(3+\tfrac{d_1}2)\bigr)
+\]
+proves \eqref{one} for all $d$ in the block. The program \texttt{certify\_larger.py} verifies this
+in ball arithmetic for finitely many blocks that cover $[D,\infty)$. Where a block consists of a
+single dimension it uses $G_d$ and $\psi_d$ themselves. For $C=2$ the last block starts below
+$d=10^6$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{A} F. Johansson, Arb: efficient arbitrary-precision midpoint-radius
+interval arithmetic, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+\bibitem{F} P. Freitas,
+\href{https://doi.org/10.1007/s00013-018-1258-x}{A remark on P\'olya's
+conjecture at low frequencies}, Arch. Math. (Basel) \textbf{112} (2019),
+305--311.
+\bibitem{FLPS} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher,
+\href{https://arxiv.org/abs/2203.07696}{P\'olya's conjecture for Euclidean
+balls}, Invent. Math. \textbf{234} (2023), 129--169.
+\bibitem{GJL} Z. Gan, R. Jiang and F. Lin,
+\href{https://arxiv.org/abs/2507.20330}{Improved Berezin--Li--Yau inequality
+and Kr\"oger inequality and consequences}, arXiv:2507.20330.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures of
+Harrell and Hermi}, research draft, file \texttt{heat.tex}, 2026.
+\bibitem{HH} E. M. Harrell II and L. Hermi,
+\href{https://arxiv.org/abs/0705.3673}{Differential inequalities for Riesz
+means and Weyl-type bounds for eigenvalues}, J. Funct. Anal. \textbf{254} (2008),
+3173--3191.
+\bibitem{HS} E. M. Harrell II and J. Stubbe, On trace identities and universal
+eigenvalue estimates for some partial differential operators, Trans. Amer.
+Math. Soc. \textbf{349} (1997), 1797--1809.
+\bibitem{J} S. Janson,
+\href{https://arxiv.org/abs/0704.2289}{Brownian excursion area, Wright's constants in
+graph enumeration, and other Brownian areas}, Probab. Surv. \textbf{4} (2007), 80--145.
+\bibitem{L} J. M. Luttinger, Generalized isoperimetric inequalities,
+J. Math. Phys. \textbf{14} (1973), 586--593.
+\end{thebibliography}
+\end{document}

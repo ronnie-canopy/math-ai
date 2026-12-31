@@ -1,0 +1,686 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\ee}{\mathrm e}
+\title[Heat traces of power potentials]{Sharp Riesz orders and heat trace shifts for power potentials on the half-line}
+\date{Draft of 29 December 2026, prepared for Lotfi Hermi}
+\begin{document}
+\begin{abstract}
+For the Dirichlet potential $x^r$ on the half-line we study the Riesz means after subtraction of the ground energy and normalization by the classical power of energy. We obtain strict decrease precisely for $0<r\le2$ and orders at least one. In this range of powers the ground energy is the least constant shift that makes the normalized heat trace increasing. For $r>2$ no constant shift suffices. We compare the classical actions at different exponents using a hypervirial identity and a positive integral representation. At each higher odd oscillator level we also obtain a power strictly between one and two for which the Bohr--Sommerfeld energy is exact. For all sufficiently large indices $j$ this power is unique and decreases to one with leading excess $\log 6/\log j$. At fixed $1<r<2$ the next term after the leading action correction has order $j^{-r}$ and changes sign with parity. Tapered clamped plates realize these operators in the limit, with estimates for growing indices and for every heat trace derivative.
+\end{abstract}
+\maketitle
+
+\section{The energy shift}
+Let $H_r=-\partial_x^2+x^r$ on $x>0$ with Dirichlet condition at zero, $r>0$. Write $E_1<E_2<\cdots$ for its eigenvalues, and put
+\[
+ \gamma=\tfrac12+\tfrac1r,\quad Z(t)=\sum_{j\ge1}\ee^{-tE_j},
+ \quad U(t)=-(\log Z)'(t),\quad W_a(t)=t^\gamma\ee^{at}Z(t).
+\]
+Scaling position and momentum gives the classical partition function
+\[
+ C_rt^{-\gamma},\qquad C_r=(4\pi)^{-1/2}\int_0^\infty\ee^{-x^r}\,dx.
+\]
+Its mean energy at inverse temperature $t$ is $\gamma/t$.
+
+\begin{theorem}\label{main}
+For $0<r\le2$ and $t>0$,
+\begin{equation}\label{energy}
+ 0<U(t)-\gamma/t<E_1 .
+\end{equation}
+Consequently $W_a$ is increasing on $(0,\infty)$ exactly for $a\ge E_1$. For $r>2$ no real $a$ makes $W_a$ increasing, and $U(t)-\gamma/t$ is unbounded above near zero.
+\end{theorem}
+
+The lower inequality holds for every $r>0$. It follows from the commutator method of Harrell and Stubbe \cite[Corollary 2.7 and Proposition 3.1]{HS} with the virial identity. Equivalently the Schr\"odinger inequality in Harrell and Hermi \cite[(21)--(22)]{HH} gives the non-strict bound. In dimension one use $T_j=E_j/(2\gamma)$ there and integrate in the energy cutoff against $\ee^{-tz}$ to get $Z(t)\le tU(t)Z(t)/\gamma$. We give the short commutator calculation for strictness. The upper inequality reverses the monotonicity after a shift. The linear potential arose in the study of a limiting boundary response in \emph{Local maximality of the ball for two clamped plate eigenvalue ratios}, in the section on the Airy limit. The quadratic endpoint is immediate from the odd oscillator levels $4j-1$, which give $W_{E_1}(t)=t/(1-\ee^{-4t})$.
+
+We obtain the shifted bound from a stronger assertion for truncated powers.
+\begin{theorem}\label{riesz}
+For $r,\sigma>0$, the function
+\[
+ M_\sigma(z)=z^{-\gamma-\sigma}\sum_{j\ge1}(z-E_j+E_1)_+^\sigma
+\]
+is strictly decreasing for $z>0$ if and only if $0<r\le2$ and $\sigma\ge1$.
+\end{theorem}
+
+The proof compares the classical action at each eigenvalue with that of the harmonic oscillator. We need uniform control as $r$ approaches two since the first-order inequality becomes an equality at every level there. Section~\ref{phase} gives preliminary phase estimates. Section~\ref{variation} differentiates the actions in the power and uses a hypervirial identity to cancel the classical part of the derivative. Section~\ref{first} applies the resulting bounds at the spectral levels. Section~\ref{end} proves the obstruction and the lower energy inequality. Section~\ref{oscillator} distinguishes the first and higher odd levels in the Bohr--Sommerfeld comparison near power two. Section~\ref{cross} locates the crossings at high energy. Section~\ref{taper} returns to clamped plates and shows that the exponent $2/3$ in the long-domain bound for vibration ratios is sharp.
+
+\section{Classical action at the eigenvalues}\label{phase}
+Write
+\[
+ P(E)=\frac1\pi\int_0^{E^{1/r}}\sqrt{E-x^r}\,dx
+ =\frac{I_r}{\pi}E^\gamma,\qquad I_r=\int_0^1\sqrt{1-u^r}\,du,
+ \qquad A=P(E_1).
+\]
+We use the usual half-line oscillation theorem. The potential tends to infinity, so the form domain embeds compactly in $L^2$ by the potential bound on the tail. The $j$th eigenfunction has $j-1$ interior zeros. For $x\ge E_j^{1/r}$ it has constant sign and is strictly decreasing in absolute value by convexity of the decaying branch. On each nodal interval there is exactly one stationary point, before the turning point, by strict concavity after choosing the positive sign.
+
+\begin{lemma}\label{actions}
+For all $j\ge1$ we have
+\[
+ \begin{array}{c|c|c}
+ &P(E_j)& A\\ \hline
+ r\ge1 & j-1/2<P(E_j)\le j & A>1/2\\
+ 0<r<1 & j-1<P(E_j)<j+1/20 & A>1/2 .
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Fix $E=E_j$, let $u$ be the eigenfunction with $u'(0)>0$, and set
+\[
+ k=\sqrt{E-x^r},\qquad s=\int_0^x k\,dx,\qquad
+ S=\pi P(E),\qquad g=-\frac{k_x}{2k^2}=\frac{r x^{r-1}}{4k^3}
+\]
+on the allowed interval. Subscripts denote derivatives. The continuous angle $\theta=\arg(u_s+\mathrm i u)$ starts at zero and satisfies
+\[
+ \theta_s=1-g\sin(2\theta).
+\]
+At zeros and stationary points the angle crosses each successive multiple of $\pi/2$ in the positive direction. The first stationary point has $s\ge\pi/2$, proving $A>1/2$. To bound the action at subsequent ones, put $D=\theta-s$. Two equivalent identities are
+\[
+ D_s=-g(\sin^2\theta)_s-g^2\sin^2(2\theta)
+     =g(\cos^2\theta)_s-g^2\sin^2(2\theta).
+\]
+Where $g$ increases, integration of the second identity shows that $D$ cannot increase between successive stationary points. This proves the first lower bound since $g$ increases for $r\ge1$ and the last stationary point has angle $(j-1/2)\pi$.
+
+For $0<r<1$, $g$ first decreases and then increases, as follows by differentiating its formula. On the decreasing part $D\le0$ by the first identity, since $g\sin^2\theta\to0$ at zero. On the increasing part, up to its first stationary point of $u$, the angle can gain at most $\pi/2$ relative to $s$. Indeed $D$ can increase only from a stationary point to the next zero, over an angular interval of length $\pi/2$, and at most one such partial interval occurs before the first stationary point on this part. Thereafter the second identity applies between stationary points. Thus at the last stationary point $D\le\pi/2$, giving $S>(j-1)\pi$.
+
+For the upper bounds put $w=\sqrt{k}\,u$. Direct differentiation gives
+\[
+ w_{ss}+(1+Q)w=0,\qquad Q=g_s-g^2
+ =\frac{r(r-1)x^{r-2}}{4k^4}+\frac{5r^2x^{2r-2}}{16k^6}.
+\]
+The continuous angle $\varphi=\arg(w_s+\mathrm i w)$ satisfies $\varphi_s=1+Q\sin^2\varphi$. Its limits at $0,S$ are $0,j\pi$ since $w$ has the same interior zeros and vanishes at the turning point like a nonzero multiple of $(S-s)^{1/6}$. For $r\ge1$, $Q\ge0$, giving $S\le j\pi$.
+
+For $r<1$ the negative part of $Q$ is confined to an initial interval. There set $h=r x^r/k^2<4(1-r)/5$. By Cauchy--Schwarz,
+\[
+ \frac{s^2}{x^2 k^2}\le 1+\frac{h}{1+r},\qquad
+ s^2|Q|\le (1+h)\left(\frac h4-\frac{5h^2}{16}\right)\le\frac3{40}.
+\]
+For $h\le1/2$ use $1+h\le3/2$ and a quadratic maximum of $1/20$. For $h\ge1/2$ the product decreases. On this initial interval $0\le\varphi\le s$ by the crossing direction at zero and $\varphi_s\le1$. Thus the total loss of angle there is bounded by
+\[
+ \frac3{40}\int_0^\infty \frac{\min(s^2,1)}{s^2}\,ds
+ =\frac3{20}<\frac{\pi}{20}.
+\]
+The angle gains relative to $s$ on the remaining interval. This proves the lemma.
+\end{proof}
+
+\section{Variation of the classical action}\label{variation}
+Set $\alpha=1/\gamma=2r/(2+r)$, $C=1+r/2$, and abbreviate $P_j=P(E_j)$, regarding $P_j$ as a function of the exponent. We compare this dimensionless quantity at different powers. The classical density on the allowed interval, after scaling the turning point to one, is proportional to $(1-x^r)^{-1/2}$. Denote expectation under it by $\langle\cdot\rangle_c$.
+
+\begin{lemma}\label{der}
+Put $\lambda=E_j^\gamma$ and let $u$ be the real normalized eigenfunction rescaled to satisfy
+\[
+ u''+\lambda^2 q u=0,\qquad q=1-x^r,\qquad u(0)=0.
+\]
+Use $\langle\cdot\rangle$ for expectation under $u^2\,dx$. Then
+\begin{equation}\label{FH}
+ \frac{d\log P_j}{dr}=\frac{\gamma}{r}
+ \left(\langle x^r\log(x^r)\rangle-\langle x^r\log(x^r)\rangle_c\right).
+\end{equation}
+If $f$ satisfies
+\begin{equation}\label{transport}
+ q f'+\tfrac12 q'f=x^r\log(x^r)-\langle x^r\log(x^r)\rangle_c ,
+\end{equation}
+the difference of expectations in \eqref{FH} equals $-\langle f'''\rangle/(4\lambda^2)$, provided $f$ is smooth on $(0,\infty)$, $f=O(x)$, $f'=O(1)$, $f''=O(x^{-1})$, $f'''=O(x^{-2})$ at zero and these functions grow at most polynomially at infinity.
+\end{lemma}
+\begin{proof}
+For clarity, differentiating a simple eigenvalue with respect to the exponent gives $E_j'=\int X^r\log X\,|u_j(X)|^2\,dX$ in the original coordinate. Fix $0<r_0<r<r_1$ and keep both exponents $r,r+h$ in $[r_0,r_1]$. Compactly supported trials bound the first $j$ levels there by a common $C$. The normalized states are bounded in $H^1$, hence in $L^\infty$. Beyond $X_0=(C+1)^{1/r_0}$ the potential exceeds each level by at least one, so comparison with a constant times $\ee^{-(X-X_0)}$ bounds both signs uniformly. Compactness, the weak equation on compact tests and min--max give convergence of the ordered levels and of the eigenfunctions in $L^2$ after fixing their signs. More explicitly, limits of the first $j$ functions are orthonormal eigenfunctions, and compact approximations to the limiting first $j$ states give the reverse bound. Subtract the two eigenvalue equations tested against each other's states, divide by $h$ and pass to the limit. The potential difference quotient is bounded by $(X^{r_0}+X^{r_1})|\log X|$, integrable against the common squared envelope. This gives the stated derivative and its continuity.
+
+In $X=E_j^{1/r}x$ the virial identity from dilation gives $\langle x^r\rangle=1/C$ and $\|u'\|_2^2=\lambda^2\alpha/2$. The terms in $\log E_j$ cancel in differentiating $\log\lambda$. Also $\int_0^1 q^{-1/2}=2\gamma I_r$ by integration by parts. Differentiating $\log I_r$ now gives the classical term in \eqref{FH}. Finally multiply the equation for $u$ by $fu'+f'u/2$ and integrate by parts. Substituting $\int f'u'^2=\lambda^2\langle q f'\rangle+\langle f'''\rangle/2$ gives
+\[
+ \lambda^2\langle qf'+q'f/2\rangle=-\langle f'''\rangle/4 .
+\]
+The endpoint conditions suffice since $u=O(x)$ at zero.
+\end{proof}
+
+\subsection{A positive integral representation}
+The purpose of the next construction is to remove the classical term exactly. It gives a sign for the third derivative below the linear potential and a quantitative estimate up to the oscillator.
+
+\begin{lemma}\label{transportbound}
+There is a solution of \eqref{transport} with the regularity of Lemma~\ref{der}. For $x>0$ it satisfies
+\begin{align*}
+ f'''(x)&>0 &&(0<r\le1),\\
+ |f'''(x)|&\le (8/5)\alpha x^{\alpha-2} &&(1\le r\le2).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Write $t=x^r$. Define for $s>0$
+\[
+ h(s)=\int_0^1\frac{v^r\,dv}{\sqrt{1+s}\sqrt{1+sv^r}},
+ \qquad m(s)=(s h(s))',\qquad
+ H(t)=\int_0^\infty\frac{t}{t+s}h(s)\,ds.
+\]
+The function $s h(s)$ increases from zero to $1/C$ by inspection and dominated convergence. Also $h(s)\le1/(C(1+s))$ by $1+sv^r\ge v^r(1+s)$. The crucial identity is
+\[
+ (1+Cs)h(s)+r(1+s)m(s)=1 .
+\]
+Indeed, writing $h_v$ for the integrand, the combined integrand is $(1+s)\partial_v(vh_v)$.
+
+Set $\mathcal B b=(1-Ct)b+rt(1-t)b'$. Integration by parts gives $tH'(t)=\int_0^\infty t m(s)/(t+s)\,ds$. Subtract the expression at $t=1$ from $\mathcal B H(t)/t$ to get
+\[
+ \frac{\mathcal B H(t)}t-\mathcal B H(1)=
+ \int_0^\infty\left(\frac1{t+s}-\frac1{1+s}\right)
+ \big((1+Cs)h(s)+r(1+s)m(s)\big)\,ds=-\log t .
+\]
+Thus for $b(t)=-\mathcal B H(1)/C-H(t)$ the function $f(x)=xb(x^r)$ satisfies $qf'+q'f/2=\mathcal B b(t)=b(0)+t\log t$. On $(0,1)$ we have $q^{-1/2}(qf'+q'f/2)=(\sqrt q f)'$. Its integral is zero since $f(0)=0$ and $f$ is bounded at one. Thus $b(0)=-\langle t\log t\rangle_c$, proving \eqref{transport}.
+
+With $D=x\partial_x$ and $w=t/(t+s)$ we have $Db=-r\int w m(s)\,ds$. The boundedness of the first three logarithmic derivatives of $b$, its finite limit at zero and at most logarithmic growth at infinity give the required regularity. In particular,
+\begin{equation}\label{rep}
+ x^2f'''=(D^3-D)b=r\int_0^\infty w\big(1-r^2(1-w)(1-2w)\big)m(s)\,ds .
+\end{equation}
+This is positive for $0<r\le1$.
+
+For $1\le r\le2$ put $\beta=1/C=\alpha/r$. By integration by parts and the beta integral,
+\[
+ \int_0^\infty s^{-\beta}m(s)\,ds
+ =\beta\int_0^\infty s^{-\beta}h(s)\,ds
+ \le\frac1C\frac{\pi\beta}{\sin(\pi\beta)} .
+\]
+Since $w/(1-w)=t/s$, it remains to bound
+\[
+ \frac{\pi\beta}{\sin(\pi\beta)}
+ w^{1-\beta}(1-w)^\beta\big|1-r^2(1-w)(1-2w)\big|
+ \le 8/5.
+\]
+Here are elementary details. The first factor increases with $\beta$. It is below $49/20$ for $1\le r\le3/2$ and below $19/10$ for $3/2\le r\le2$, by $\beta\le2/3$ and $\beta\le4/7$ respectively (use $\cos(\pi/14)\ge1-\pi^2/392$). For a nonnegative bracket and $w\le1/2$ the bracket is at most one and the middle factor is at most $(4/27)^{1/3}$, using $\beta\le2/3$. For $w\ge1/2$ the middle factor is at most $1/2$ and the bracket is at most $1+r^2/8$. These bounds suffice on both ranges of $r$.
+
+A negative bracket requires $w<1/2$. For $r\le3/2$ the last two factors together are at most $w^{1/3}(5/4-9w/2)\le1/2$. For $r\ge3/2$ and $w\ge1/4$ the absolute bracket is at most $1/2$. For $r\ge3/2$ and $w<1/4$ use $(1-w)(1-2w)\le1-5w/2$ to bound the last two factors by $w^{3/7}(3-10w)\le4/5$, whose maximum occurs at $w=9/100$. This proves the estimate.
+\end{proof}
+
+\begin{lemma}\label{actioncomparison}
+Let $c=3/4$. For $k\ge0$ the following bounds hold.
+\begin{align}
+ k+c\le P_{k+1}&\le k+c+3/10 &&(0<r\le1),\label{smallpower}\\
+ \left|P_{k+1}^{\alpha}-(k+c)^\alpha\right|
+ &\le \tfrac15\alpha(1-\alpha)
+ \begin{cases}4/3,&k=0,\\1,&k\ge1\end{cases}
+ &&(1\le r\le2).\label{largepower}
+\end{align}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{der} and \eqref{rep} show that each $P_j$ decreases with $r$ up to $1$. At $r=1$ the energies are the positive zeros in $x$ of $\operatorname{Ai}(-x)$. The transformation $s=2x^{3/2}/3$, $w=x^{1/4}\operatorname{Ai}(-x)$ gives $w_{ss}+(1+5/(36s^2))w=0$. The zero spacings in $s$ are at most $\pi$ by Sturm comparison. Since $P_j=s_j/\pi=j-1/4+o(1)$ by \cite[(9.9.6), (9.9.18)]{DLMF}, $P_j-j\ge-1/4$ at every index. Lemma~\ref{actions} gives the upper bound in \eqref{smallpower}.
+
+For $1\le r\le2$ we use a weighted Hardy inequality. For real smooth compactly supported $u$ on $(0,\infty)$ and $0<a\le1$, integration by parts gives
+\[
+ \|u'-u/x\|_2^2=\|u'\|_2^2,\qquad
+ 2\int (u'-u/x)x^{a-1}u=-(1+a)\int x^{a-2}u^2 .
+\]
+Both identities extend to $H^1_0$ by density, since $\|u/x\|_2\le2\|u'\|_2$ by the first identity and the triangle inequality. Cauchy's inequality for normalized $u$ gives
+\[
+ (1+a)\langle x^{a-2}\rangle\le 2\|u'\|_2\langle x^{2a-2}\rangle^{1/2}.
+\]
+By Jensen's inequality this implies $\langle x^{a-2}\rangle\le (2\|u'\|_2/(1+a))^{2-a}$. Use $a=\alpha$, $dr/d\alpha=4/(2-\alpha)^2$ and Lemmas~\ref{der} and \ref{transportbound}. The result is
+\[
+ \left|\frac{dP_j}{d\alpha}\right|
+ \le \frac85 B(\alpha)P_j^{1-\alpha},\qquad
+ B(a)=\frac{4^{-a}}{2a(2-a)}
+ \left(\frac{\sqrt{2a}}{1+a}\right)^{2-a}.
+\]
+Indeed $|d\log P_j/d\alpha|=|\langle f'''\rangle|/(2\alpha^2(2-\alpha)\lambda^2)$ and $P_j/\lambda=I_r/\pi\le I_2/\pi=1/4$.
+
+Fix the target exponent $\alpha\in[2/3,1)$. Write $P_j[a]$ for the action at exponent $a$ in this parametrization. Integrate the derivative of $P_j[a]^\alpha$ from $\alpha$ to $1$. By Lemma~\ref{actions}, $P_j[a]^{\alpha-a}\le1$ for $j\ge2$ and at most $2^{1/3}<4/3$ for $j=1$. The mean of $B(a)$ on $[\alpha,1]$ is less than $1/8$. In fact $\sqrt{2a}/(1+a)\le1/\sqrt2$ and $a(2-a)\ge8/9$ give $B(a)\le (9/32)2^{-3a/2}$. The mean of this decreasing convex majorant is at most the mean of its endpoint values on $[2/3,1]$, less than $1/8$. The oscillator has $P_{k+1}[1]=k+c$. This proves \eqref{largepower}.
+\end{proof}
+
+\section{From the action bounds to order one}\label{first}
+Assume $0<r\le2$. Write $d_n=E_{n+1}-E_1$ and $c=3/4$ as above. On $(d_n,d_{n+1})$ the derivative of $M_1$ has the sign of $(1+\gamma)\sum_{k=0}^n d_k-\gamma(n+1)z$. Thus by continuity, $M_1$ decreases strictly if and only if
+\begin{equation}\label{atlevels}
+ \sum_{k=0}^n d_k\le\frac{n+1}{1+\alpha}d_n\qquad(n\ge1).
+\end{equation}
+For $n=1$ this holds since $\alpha\le1$. For $n\ge2$ put
+\[
+ B=\frac{n-\alpha}{1+\alpha},\qquad C_0=\frac{n\alpha-1}{1+\alpha},\qquad
+ L(X)=B X_n+C_0 X_0-\sum_{k=1}^{n-1}X_k .
+\]
+Here $B+C_0=n-1$. By homogeneity of the action, \eqref{atlevels} is precisely $L(X)\ge0$ for $X_k=P_{k+1}^\alpha$.
+
+\begin{lemma}\label{margin}
+For $F_k=(k+c)^\alpha$, put $b=c-(1-\alpha)/2$ and $g(x)=(1+x/c)^{\alpha-1}$. Then
+\[
+ \frac{L(F)}{\alpha c^{\alpha-1}}\ge
+ \frac{nc-b\int_0^n g(x)\,dx}{1+\alpha}.
+\]
+\end{lemma}
+\begin{proof}
+By concavity, $\sum_{k=1}^{n-1}F_k\le\int_0^n (x+c)^\alpha\,dx-(F_0+F_n)/2$. Substitution gives $(1+\alpha)L(F)\ge n\alpha F_0-b(F_n-F_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{riesz} for $0<r\le2$]
+First take $2/3\le\alpha\le1$. By the weighted arithmetic-geometric mean inequality,
+\[
+ g(x)\le\alpha+(1-\alpha)c/(x+c),\qquad
+ c\log(1+n/c)\le n/2 .
+\]
+The second inequality holds at $n=2$ since $\log(11/3)<4/3$, and persists by differentiation. Thus Lemma~\ref{margin} gives
+\[
+ L(F)\ge n\alpha(1-\alpha)\frac{1+b}{2(1+\alpha)}
+ \ge \tfrac7{16}n\alpha(1-\alpha).
+\]
+Here $C_0\ge0$ and $C_0\le n/2$. By \eqref{largepower},
+\[
+ |L(X)-L(F)|\le \tfrac15\alpha(1-\alpha)
+ \big(2(n-1)+C_0/3\big)\le\tfrac{13}{30} n\alpha(1-\alpha).
+\]
+Since $13/30<7/16$, this proves \eqref{atlevels}.
+
+For $0<\alpha\le2/3$, we have $g(x)\le(1+x/c)^{-1/3}$. Integrating the positive part above height $h=11/20$ gives
+\[
+ \int_0^n g(x)\,dx\le hn+c(1/(2h^2)-3/2+h)
+ \le 11n/20+53/100 .
+\]
+By \eqref{smallpower} and concavity,
+\[
+ 0\le\frac{X_k-F_k}{\alpha c^{\alpha-1}}\le\tfrac3{10}g(k).
+\]
+As $B>0$ and $g(1)\le(3/7)^{1/3}<23/30$, these estimates give
+\begin{equation}\label{smallmargin}
+ \frac{L(X)}{\alpha c^{\alpha-1}}\ge
+ \frac{nc-b(11n/20+53/100)}{1+\alpha}
+ -\frac{23}{100}(n-1)-\frac3{10}(-C_0)_+ .
+\end{equation}
+The first fraction on the right decreases in $\alpha$, since $b=1/4+\alpha/2$. For $1/2\le\alpha\le2/3$ the last term vanishes and substitution of $2/3$ in the fraction gives a positive lower bound after subtraction. For $1/3\le\alpha\le1/2$ substitute $1/2$ and use $(-C_0)_+\le1/4$. For $0<\alpha\le1/3$ substitute $1/3$ and use $(-C_0)_+\le1$. The resulting affine bounds in $n$ are positive at $n=2$ and have positive slopes. This proves \eqref{atlevels} in all cases.
+
+For $\sigma>1$ the beta integral gives
+\[
+ \int_0^1 u^{\gamma+1}(1-u)^{\sigma-2}M_1(uz)\,du
+ =\mathrm B(2,\sigma-1) M_\sigma(z),
+\]
+so every such mean decreases strictly. If $0<\sigma<1$ the new term at $z=d_1$ has derivative tending to positive infinity on the right. This proves optimality.
+\end{proof}
+
+\begin{proof}[Passage between the Riesz and heat inequalities]
+For every $\sigma>0$,
+\[
+ W_{E_1}(t)=\frac1{\Gamma(1+\sigma)}
+ \int_0^\infty\ee^{-u}u^{\gamma+\sigma}M_\sigma(u/t)\,du .
+\]
+For $0<r\le2$ take $\sigma=1$. The derivative is strictly positive since $M_1'<0$ between successive levels. Lemma~\ref{actions} gives $M_1(z)+|zM_1'(z)|=O(1+z^{-\gamma})$ off the levels. Local absolute continuity and this bound justify differentiation under the integral. This proves the upper inequality in Theorem~\ref{main}. For $r>2$ a nonincreasing $M_\sigma$ would give a nondecreasing $W_{E_1}$, excluded in Section~\ref{end} below.
+\end{proof}
+
+\section{The converse and the unshifted trace}\label{end}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Lemma~\ref{actions} gives $\#\{j:E_j\le E\}=P(E)+O(1)$ for all $r>0$. Thus all differentiated heat sums converge for positive time and
+\[
+ t^\gamma Z(t)=C_r+O(t^\gamma)\qquad(t\downarrow0),
+\]
+by integration against the counting function. The constant follows by interchanging integration in the action integral and the Laplace transform. Also $U(t)\to E_1$ as $t\to\infty$. Since $(\log W_a)'=a+\gamma/t-U(t)$, no shift less than $E_1$ can suffice.
+
+For $r>2$ the wall gives a larger correction than any constant shift. Golden--Thompson on a finite interval, followed by domination by the free half-line Dirichlet heat kernel and passage to the limit, gives
+\[
+ t^\gamma Z(t)
+ \le C_r-\frac{t^\gamma}{\sqrt{4\pi}}
+ \int_0^\infty\ee^{-z^2-t^{1+r/2}z^r}\,dz.
+\]
+Indeed the free diagonal is $(4\pi t)^{-1/2}(1-\ee^{-x^2/t})$ and $x=\sqrt t\,z$ in the reflected term. Finite interval Dirichlet eigenvalues decrease to the half-line ones by the form core property. The subtracted term is asymptotic to $t^\gamma/4$. Since $\gamma<1$, $W_a(t)<C_r=W_a(0+)$ for all sufficiently small positive $t$ for any fixed $a$. A finite upper bound on $U-\gamma/t$ near zero would give an increasing $W_a$ there, a contradiction.
+
+For completeness let $u_i$ be normalized real eigenfunctions, $X_{ij}=\langle xu_i,u_j\rangle$, $p_i=\ee^{-tE_i}$. Expansion of $(H_r-E_i)xu_i=-2u_i'$ and an integration by parts give
+\[
+ \sum_j(E_j-E_i)|X_{ij}|^2=1,\qquad
+ \sum_j(E_j-E_i)^2|X_{ij}|^2=4\|u_i'\|_2^2=2E_i/\gamma .
+\]
+The last identity follows by dilation. These operations are justified by exponential decay of each eigenfunction on the forbidden tail, by comparison once $x^r-E_i\ge1$. For absolute summation split at $j=i$. The negative part of the first sum is bounded by $E_i\|xu_i\|_2^2$. The latter norm grows at most polynomially in $E_i$ by splitting at $x=(E_i+1)^{1/r}$ and using the exponential comparison with $\|u_i\|_\infty^2\le2\|u_i'\|_2$ there. Thus the sums may be paired to obtain
+\[
+ Z(t)=\sum_{i<j}(p_i-p_j)(E_j-E_i)|X_{ij}|^2
+ <\frac t2\sum_i p_i\sum_j(E_j-E_i)^2|X_{ij}|^2
+ =\frac{t}{\gamma}Z(t)U(t).
+\]
+The strict inequality is the trapezoid bound for the exponential, and some off-diagonal entry is nonzero by the first sum. This proves the lower bound.
+\end{proof}
+
+\begin{corollary}
+For $0<r<2$ both constants in \eqref{energy} are optimal. For $r=2$ the optimal lower constant is $1$.
+\end{corollary}
+\begin{proof}
+The upper endpoint follows from the ground state limit. For $\gamma>1$ the counting estimate above gives $\log(t^\gamma Z(t))=\log C_r+O(t^\gamma)$. By the mean value theorem its derivative tends to zero along a sequence tending to zero. For $r=2$ the excess equals $1+2\coth(2t)-1/t$, which is greater than $1$ and tends to $1$ at zero.
+\end{proof}
+
+\section{The sign of the action correction near the oscillator}\label{oscillator}
+Odd states of the full-line potential $|X|^r$ restrict to the present Dirichlet problem. At the $j$th such state the Bohr--Sommerfeld prescription reads $P(E)=j-1/4$, by symmetry of the two halves of the action. The comparison in \cite[abstract and p.~4]{DT} suggests a common direction of the comparison for odd states below power two. The following fixed-level calculation gives opposite signs already at the first two odd states. The large-level coefficient in the later addendum \cite[(37)]{DT} also has negative sign for $1<r<2$. The two limits are different.
+
+\begin{theorem}\label{sign}
+At $r=2$, $dP_1/dr<0$ and $dP_j/dr>0$ for each $j\ge2$. Thus for each fixed $j\ge2$ and $r<2$ sufficiently close to two, the exact energy is below its Bohr--Sommerfeld value. For $j=1$ it is above. For each fixed $j\ge2$ there is at least one power in $(1,2)$ where the prescription is exact.
+\end{theorem}
+\begin{proof}
+Let $\psi=\Gamma'/\Gamma$ and $a=j-1/4$. We claim
+\begin{equation}\label{dig}
+ \left.\frac{d\log P_j}{dr}\right|_{r=2}
+ =\frac14\left(\psi(j+1/2)-\log a-\frac1{4a}\right).
+\end{equation}
+At $r=2$ the original energy is $4a$. With $z=X^2$ the probability density of the odd oscillator state is proportional to $z^\nu\ee^{-z}L_n^\nu(z)^2$, where $n=j-1$, $\nu=1/2$ and $L_n^\nu$ is the Laguerre polynomial. This follows by substituting $X\ee^{-X^2/2}L_n^\nu(X^2)$ in the oscillator equation. For variable $\nu$ the squared norm of the polynomial in this weight is $h_n=\Gamma(n+\nu+1)/n!$ and the integral with one extra $z$ is $(2n+\nu+1)h_n$ by the three-term recurrence. Differentiate the latter identity in $\nu$. The derivative of the polynomial has degree at most $n-1$, with coefficient one on $L_{n-1}^\nu$ for $n\ge1$ by its two leading coefficients. Hence the two differentiated polynomial terms contribute $-2nh_n$ by the same recurrence. We obtain
+\[
+ \mathbb E[z\log z]=(2n+\nu+1)\psi(n+\nu+1)+2n+1 .
+\]
+In \eqref{FH} use $x^2=z/(4a)$ and $\langle x^2\log(x^2)\rangle_c=(1-2\log 2)/2$ by the beta integral. Simplification gives \eqref{dig}.
+
+We record elementary bounds to resolve the small sign difference. The digamma integral gives
+\[
+ \psi(j+1/2)-\log j=\int_0^\infty \ee^{-jt}
+ \left(\frac1t-\frac1{2\sinh(t/2)}\right)dt.
+\]
+Equivalently, the difference of the right sides at $j$ and $j+1$ is $\log(1+1/j)-1/(j+1/2)$ and both sides tend to zero. The parenthesis lies between $t/24-t^3/576$ and $t/24$. For the lower bound use $\sinh v/v\ge1+v^2/6$, and for the upper use $\sinh v/v\le(1-v^2/6)^{-1}$ for $v<\sqrt6$ by the series, taking $v=t/2$. Thus
+\[
+ \frac1{24j^2}-\frac1{96j^4}
+ \le \psi(j+1/2)-\log j\le\frac1{24j^2}.
+\]
+The quantity to compare with this is
+\[
+ \log(a/j)+1/(4a)=\sum_{k=2}^\infty(1-1/k)y^k,\qquad y=1/(4j).
+\]
+For $j=1$ the first two terms sum to $1/24$. For $j\ge2$, bounding the series by $y^2/2+2y^3/3+y^4/(1-y)$ and multiplying by $j^2$ gives at most $1/32+1/192+1/896<1/24-1/384$. This proves both derivative signs. Finally the Airy spacings used in Lemma~\ref{actioncomparison} are strictly less than $\pi$ by strict Sturm comparison. Hence at $r=1$ we have $P_j>j-1/4$, proving the last assertion by continuity.
+\end{proof}
+
+\section{Where the quantization rule becomes exact}\label{cross}
+Put $K_j=\pi(j-1/4)$. For a fixed power strictly between one and two the first correction at large $j$ comes from an integral over the allowed region. As the power tends to one, a second contribution from the Dirichlet endpoint becomes comparable to the first. Their ratio at power one is six.
+
+\begin{theorem}\label{large}
+For all sufficiently large $j$ there is exactly one $r_j\in(1,2)$ for which $\pi P(E_j)=K_j$. These powers eventually decrease strictly, with
+\[
+ (r_j-1)\log K_j\longrightarrow\log 6,\qquad
+ r_j-r_{j+1}\sim\frac{\pi\log 6}{K_j\log^2 K_j}.
+\]
+\end{theorem}
+
+The argument gives no explicit first index. We first construct a phase test at a prescribed action $k$. In the scaled coordinate $x=X/E^{1/r}$ the equation becomes
+\[
+ u''+k^2q u=0,\qquad k=I_rE^\gamma,\qquad q=(1-x^r)/I_r^2.
+\]
+On $0<x<1$ set $s=\int_0^x\sqrt q\,dx$ and $w=q^{1/4}u$. Then $0<s<1$ and
+\[
+ w_{ss}+(k^2+Q)w=0,\qquad Q=\frac{5(q')^2}{16q^3}-\frac{q''}{4q^2}.
+\]
+For the Dirichlet solution increasing at zero take $\theta_L=\arg(w_s+ik w)$ starting at zero. For the solution decaying at infinity and positive there take $\theta_R=\arg(-w_s+ik w)$ on $1/3\le s\le2/3$, choosing the branch close to $k(1-s)+\pi/4$ as justified below. Fix a smooth probability density $\omega$ compactly supported in $(1/3,2/3)$, write $\langle f\rangle=\int f(b)\omega(b)\,db$ in this section, and set
+\[
+ F(k,r)=2k\langle\theta_L(b)+\theta_R(b)-k-\pi/4\rangle .
+\]
+
+\begin{lemma}\label{matched}
+Uniformly for $1\le r\le2$ and large real $k$, the two angles differ from $kb$ and $k(1-b)+\pi/4$ respectively by $O(k^{-1})$. Moreover
+\begin{equation}\label{balance}
+ F=B(r)-D(r)k^{1-r}+H(k,r)+O(k^{-2}),\qquad
+ |H|+|k\partial_k H|=O(k^{-1}),
+\end{equation}
+where
+\[
+ B=\frac{I_r r\Gamma(2-1/r)\Gamma(-1/2)}{24\Gamma(1/2-1/r)},
+ \qquad D=\frac{\Gamma(1+r)}2(I_r/2)^r\sin(\pi r/2).
+\]
+The reciprocal gamma function is taken by continuity. On $1<r<2$,
+\[
+ \partial_r(F-B+Dk^{1-r})=O(k^{-1}\log^2 k)
+\]
+uniformly, and $F$ is continuous up to both endpoints.
+\end{lemma}
+
+\begin{proof}
+\emph{The wall.} Write $\delta=r-1$. On $0<s\le 2/3$ we have
+\[
+ Q=A_r s^{\delta-1}+T(s),\qquad A_r=r\delta I_r^r/4,\qquad
+ |(s\partial_s)^m\partial_r^i T|\le C s^{2\delta}(1+|\log s|)^i
+\]
+for $0\le m\le3$ and $i=0,1$. Indeed, $s=x f_r(x^r)/I_r$ with $f_r$ analytic near zero, smooth in $r$ and $f_r(0)=1$. Solving for $x/(I_rs)$ by the implicit function theorem gives the same regularity in $s^r$. Substitution gives the stated bounds. In particular $Q$ and $sQ_s$ have uniformly bounded integrals in absolute value, including at $\delta=0$ where the singular term vanishes.
+
+The angle equation $\theta_L'=k+k^{-1}Q\sin^2\theta_L$ gives $\theta_L=ks+O(k^{-1})$ and $|\theta_L|\le Cks$ by Gronwall's inequality using $\sin^2 v\le |v|$. Differentiating the integral equation gives $|\partial_r\theta_L|\le C k^{-1}\log^2 k$, since
+\[
+ \int_0^{2/3}|\partial_r Q|\min(ks,1)\,ds\le C\log^2 k,
+ \qquad \partial_r Q=O((1+|\log s|)/s).
+\]
+Here differentiation is local in $1<r<2$ with integrable coefficients. The small-$s$ bound on the angle gives continuity at $r=1$ by dominated convergence in the integral equation and Gronwall's inequality.
+
+Put $\chi(s)=\int_s^\infty\omega(b)\,db$. Expanding the sine squared once and reinserting the integral equation gives
+\begin{align*}
+ 2k\langle\theta_L(b)-kb\rangle
+ &=\int_0^{2/3}\chi Q(1-\cos 2ks)\,ds+J/k+O(k^{-2}),\\
+ J&=\int_0^{2/3}\chi Q\sin(2ks)\int_0^s Q(t)(1-\cos 2kt)\,dt\,ds .
+\end{align*}
+Indeed the first substitution for $\theta_L-ks$ costs $O(k^{-2})$ in the angle increment, and its square is of the same order. Both $J$ and $k\partial_kJ$ are bounded. To see the second bound change both variables to $ks,kt$ before differentiating, so only the Jacobian, cutoff and Euler derivatives of $Q$ enter. The derivative in $r$ of the entire difference between the left side and the first integral is $O(k^{-1}\log^2 k)$ directly, using
+$|\sin^2\theta_L-\sin^2(ks)|\le Ck^{-1}\min(ks,1)$.
+
+For $\delta>0$ the first integral equals
+\[
+ \int_0^{2/3}\chi Q\,ds-Dk^{-\delta}+H_1,\qquad
+ |H_1|+|k\partial_k H_1|\le C/k,\quad |\partial_r H_1|\le Ck^{-1}\log k .
+\]
+Indeed the Abel integral of $s^{\delta-1}\cos(2ks)$ on the positive axis is $\Gamma(\delta)\cos(\pi\delta/2)(2k)^{-\delta}$ by exponential damping. Multiplication by $A_r$ gives $Dk^{-\delta}$. The complementary tail with $1-\chi$ is $O(k^{-2})$ after two integrations by parts, also after an $r$ derivative or after replacing the amplitude $f$ by $-(sf)'$ for $k\partial_k$. The second derivatives of these amplitudes are integrable uniformly at infinity, which justifies the integrations in the Abel limit. For the cosine integral of $\chi T$, split at $1/k$ and integrate twice by parts above it. The bounds on $T$ give $O(k^{-1})$ also for $-(s\chi T)'$, with at most an extra $\log k$ for an $r$ derivative. At $\delta=0$ take the limit of the combined expression. In particular the limit of $\int\chi Q$ includes the additional mass $\lim A_r/\delta=I_1/4$ at zero, precisely cancelled by $D(1)$.
+
+\emph{The turning point.} We give the error argument since a pointwise first-order expansion alone would not resolve consecutive levels. Use the decreasing variable $z$ with the sign of $1-x$ defined by
+\[
+ \tfrac23|z|^{3/2}=\left|\int_1^x\sqrt{|q|}\,dx\right|.
+\]
+Then $q=z(z')^2$, and $U=|z'|^{1/2}u$ satisfies
+\[
+ U_{zz}+(k^2z+R)U=0,\qquad R=\frac{(|z'|^{-1/2})_{xx}}{|z'|^{3/2}}.
+\]
+All estimates here are on the region from $s=1/4$ through the turning point to infinity. At $x=1$ factoring $|x-1|^{3/2}$ out of the integral gives a smooth coordinate with nonzero derivative uniformly in $r$. For large $x$, $|z|\asymp x^{(r+2)/3}$ and $|z'|\asymp |z|/x$. Each fixed number of $x\partial_x$ derivatives of the integral is $O(x^{(r+2)/3})$ by differentiating its integrand at the upper limit. One $r$ derivative costs at most a factor $1+\log x$, also at fixed $z$ since $|(\partial_r x)_z|=O(x\log x)$. Thus
+\[
+ |\partial_z^m\partial_r^i R|\le C_m(1+|z|)^{-2-m}(1+\log(1+|z|))^i,\quad i=0,1.
+\]
+To remove $R$ to first order put
+\[
+ h(z)=\int_0^1 R(v^2z)\,dv,\qquad h+2zh'=R,\qquad Z=z+k^{-2}h(z).
+\]
+The integral gives $\partial_z^m\partial_r^i h=O((1+|z|)^{-1/2-m})$ by scaling $v$ by $\sqrt{|z|}$ for $|z|\ge1$. In particular $Z'>0$ for large $k$, with primes now in $z$. The equation for $V=(Z')^{1/2}U$ is
+\[
+ V_{ZZ}+(k^2Z+G)V=0,\qquad
+ (Z')^2G=k^2z+R-k^2Z(Z')^2+(Z')^{1/2}((Z')^{-1/2})'' .
+\]
+The terms of order one cancel. Expanding the products gives $|G|+|(\partial_r G)_Z|\le Ck^{-2}(1+|Z|)^{-2}$.
+
+Normalize the decaying branch by the Airy solution $a(Z)=\operatorname{Ai}(-k^{2/3}Z)$ at $-\infty$. Write $d(Z)=\operatorname{Bi}(-k^{2/3}Z)$,
+$M=(1+k^{2/3}|Z|)^{-1/4}$ and $L=\exp(2k(-Z)_+^{3/2}/3)$. By \cite[\S9.7]{DLMF}, $|a|\le CM/L$ and $|d|\le CML$. Variation of constants gives a Volterra equation with free term $a$ and kernel, up to sign,
+\[
+ \pi k^{-2/3}(a(Z)d(t)-d(Z)a(t))G(t),\qquad t\le Z .
+\]
+In the norm $\sup |V|L/M$ its operator norm is at most
+\[
+ Ck^{-2/3}k^{-2}\int_{-\infty}^{Z_{\max}}M(t)^2(1+|t|)^{-2}\,dt
+ =O(k^{-3}),
+\]
+since $L(Z)\le L(t)$ and the integral is $O(k^{-1/3})$. Here $Z_{\max}$ can be any fixed upper bound just beyond the matching interval within the coordinate region. The same estimate holds for the kernel differentiated in $r$. On a compact positive interval containing the matching points we have $L=1$ and $M\asymp k^{-1/6}$. Thus
+$V-a$ and its $r$ derivative at fixed $Z$ are $O(k^{-1/6}k^{-3})$, also after applying $k^{-1}\partial_Z$ by the Airy derivative estimates and the vanishing diagonal of the kernel. For $k^{-2}\partial_Z^2$ the bound follows from the equation. These estimates allow evaluation at $Z(z,r)$ since $(\partial_r Z)_z=O(k^{-2})$.
+
+At $s=b$ put $z_b=(3(1-b)/2)^{2/3}$, independent of $r$. Using $w=z^{1/4}(Z')^{-1/2}V$ and the oscillatory Airy expansions \cite[(9.7.9)--(9.7.10)]{DLMF} gives
+\begin{align*}
+ w&=\pi^{-1/2}k^{-1/6}\big[(1+c(b,r)/k^2)\sin\Phi+O(k^{-3})\big],\\
+ \Phi&=k(1-b)+\pi/4+p(b,r)/k,\qquad
+ p=\sqrt{z_b}\,h(z_b)-\frac5{72(1-b)} .
+\end{align*}
+Indeed the phase $2kZ^{3/2}/3$ contributes the $h$ term and the first Airy cosine coefficient contributes $-5/72$ divided by $k(1-b)$. All second-order terms multiply the sine and give a smooth $c$. The remainder bound holds with an $r$ derivative and with $k^{-1}\partial_b$, also together, by the differentiated expansion and the equation. Consequently
+\[
+ \theta_R=\Phi+\frac{\partial_b p}{2k^2}\sin(2\Phi)+O(k^{-3}).
+\]
+The oscillatory term averages to $O(k^{-3})$ by one integration by parts in $b$, also after one $r$ derivative. It follows that
+$2k\langle\theta_R-k(1-b)-\pi/4\rangle=2\langle p\rangle+O(k^{-2})$
+with the same derivative control.
+
+\emph{Adding the phases.} On the allowed side $w=z^{1/4}U$ gives $Q=5/(36(1-s)^2)+R(z)/z$. Since $2\sqrt z\,h(z)=\int_0^z R(t)t^{-1/2}\,dt$, we get
+\[
+ 2p(b,r)=\lim_{\epsilon\downarrow0}
+ \left(\int_b^{1-\epsilon}Q\,ds-\frac5{36\epsilon}\right).
+\]
+Adding the wall term $\int\chi Q$ therefore gives the finite part of $\int_0^1Q\,ds$ for $r>1$, independent of $\omega$. Substituting $y=x^r$ gives
+\[
+ I_r\left[\frac{r-1}{4}\mathrm B(1-1/r,-1/2)
+       +\frac{5r}{16}\mathrm B(2-1/r,-3/2)\right]=B(r).
+\]
+Indeed, subtracting the divergent powers at $y=1$ gives the continued beta integrals by Taylor subtraction. Their primitives have only half-integer powers besides the constant at that end, and $1-s$ is $(1-y)^{3/2}$ times a smooth positive factor. Thus the change of cutoff preserves the constant. Taking $H=H_1+J/k$ and passing to the limit at $r=1$ proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+At $k=K_j$ the angle sum is within $O(1/k)$ of $j\pi$ throughout the matching interval. It equals $j\pi$ somewhere exactly when the two solutions are proportional, by the Wronskian. In this case equality holds everywhere. Otherwise the difference has constant strict sign, so averaging preserves the zero test. Lemma~\ref{actions} fixes the eigenvalue index as $j$. In particular $F(K_j,2)=0$.
+
+Both $B$ and $D$ are positive on $[1,2)$ with simple zeros at two, and $B(1)=1/36$, $D(1)=1/6$. Near two $F_r$ converges uniformly to $B'$, which is strictly negative there. On compact subintervals of $(1,2)$ we have $F\to B$. Hence all interior zeros tend to one, and \eqref{balance} forces $(r-1)\log k\to\log 6$. Existence follows from Theorem~\ref{sign}. In any fixed small neighborhood of $\log 6$ in the variable $(r-1)\log k$,
+\[
+ F_r=Dk^{1-r}\log k+O(1)>0
+\]
+for large $k$, proving uniqueness.
+
+At $r=r_j$ and $k=K_j$, the change in $H$ over a step $\pi$ is $O(k^{-2})$. Thus
+\[
+ F(k+\pi,r_j)=Dk^{1-r_j}\big[1-(1+\pi/k)^{1-r_j}\big]+O(k^{-2})
+ \sim\frac{\pi B(1)\log6}{k\log k}.
+\]
+Between $r_j$ and $r_{j+1}$ we have $F_r(k+\pi,r)\sim B(1)\log k$. The mean value theorem gives the asserted spacing.
+\end{proof}
+
+In particular there is a \emph{common} interval $(2-\eta,2)$ where every odd state except the first lies below its prescribed energy. Indeed the interior zeros for large $j$ stay away from two, and Theorem~\ref{sign} handles the signs and the finitely many remaining indices. The first odd state lies above its prescribed energy there, decreasing $\eta$ if necessary.
+
+There is also a counting interpretation. Let $M(r)$ count odd states whose energy is strictly above the prescribed value. For $r>1$ sufficiently close to one they form an initial segment, and
+\[
+ M(r)\sim \frac{\exp(2-\gamma_{\rm E})}{12\pi}\,6^{1/(r-1)}
+ \qquad(r\downarrow1),
+\]
+where $\gamma_{\rm E}$ is Euler's constant. Indeed, the first finitely many signs are positive by the strict Airy comparison and continuity. Thereafter the sign is positive exactly for $r<r_j$ by Theorems~\ref{sign} and \ref{large}. At a crossing, with $\delta_j=r_j-1$, \eqref{balance} gives
+\[
+ \log K_j=\frac{\log 6}{\delta_j}+(\log(D/B))'(1)+o(1)
+\]
+since $K_j\delta_j\to\infty$. Logarithmic differentiation gives $(\log(D/B))'(1)=\psi(2)+\log(I_1/2)-1-\psi(1)+\psi(-1/2)=2-\gamma_{\rm E}-\log12$. Squeezing between the consecutive crossings at indices $M(r)$ and $M(r)+1$ proves the claim.
+
+\subsection{A fractional power in the full-line correction}
+Let $\mathcal E_N$ denote the full-line energies numbered from $N=0$, put $I=N+1/2$ and write $\Delta_N=2P(\mathcal E_N)-I$. The correction in \cite{DT} is $\Delta_N$. At fixed $1<r<2$ the wall contribution gives a second term between orders $I^{-1}$ and $I^{-2}$.
+
+\begin{corollary}
+For $1<r<2$ as $N\to\infty$,
+\[
+ \Delta_N=\frac{(r-1)\cot(\pi/r)}{6\pi(r+2)I}
+     +(-1)^{N+1}\frac{2^r D(r)}{\pi^{r+1}I^r}+O(I^{-2}).
+\]
+\end{corollary}
+\begin{proof}
+At an odd eigenvalue $k=\pi P(E_j)$ the angle sum is within $\pi/4+O(1/k)$ of $j\pi$ by Lemma~\ref{actions}, so it equals $j\pi$. This gives $F=2k(\pi I/2-k)$. For an even eigenvalue use the Neumann solution at zero. Since $q'(0)=0$, its initial angle is $\pi/2$. Subtract this constant from the left angle in the definition of $F$. The subtracted angle starts at zero and satisfies the wall equation with $\cos^2$ in place of $\sin^2$. As $\int_0^{2/3}|Q|\,ds$ is bounded, replacing that angle by $ks$ costs $O(k^{-1})$ in the scaled phase. Thus $1-\cos 2ks$ becomes $1+\cos 2ks$ in the first integral, reversing the sign of the $D$ term. The actual angle sum at the $j$th Neumann eigenvalue is $j\pi$ for large $j$. Indeed its $k$ lies between the Dirichlet actions $K_{j-1}+O(j^{-1})$ and $K_j+O(j^{-1})$ by interlacing, and the sum is $k+3\pi/4+O(k^{-1})$. The modified $F$ therefore again equals $2k(\pi I/2-k)$.
+
+For either parity $k=\pi I/2+O(I^{-1})$ and $\Delta_N=-F/(\pi k)$. Substitution and gamma reflection, which gives $-2B/\pi^2=(r-1)\cot(\pi/r)/(6\pi(r+2))$, prove the formula.
+\end{proof}
+
+The leading coefficient agrees with \cite[(37)]{DT}. The expansion proposed in \cite[(36)]{DT} in odd inverse powers cannot hold throughout this range, even on a single parity subsequence. For example, at $r=3/2$ the next term has order $I^{-3/2}$ with nonzero coefficient. This concerns the expansion, independently of how one interpolates the discrete data in \cite[(35)]{DT}. At $r=1$ the wall term has the same order as the integral term, explaining why continuing the latter alone to one gives the wrong sign for odd states.
+
+\section{Power potentials from tapered clamped plates}\label{taper}
+There is a geometric realization of the whole family $H_r$. Consider the plate
+\[
+ \Omega_L=\{(X,y):0<X<L,\ 0<y<1-(X/L)^r\},\qquad L\to\infty .
+\]
+It is convex for $r\ge1$. Let $\Gamma_j(L)$ denote its clamped vibration eigenvalues, given by the form $\int|\Delta u|^2$ on $H^2_0(\Omega_L)$ with the $L^2$ norm. Let $\beta$ and $\phi$ be the first eigenvalue and a real normalized first eigenfunction of the clamped beam on $(0,1)$, with form $\int|\phi''|^2$. Put
+\[
+ a=2\int_0^1|\phi'|^2,\quad b=4\beta,\quad
+ c=a^{r/(r+2)}b^{2/(r+2)},\quad
+ \epsilon=L^{-1/\gamma},\qquad
+ \mu_j=\frac{\Gamma_j(L)-\beta}{c\epsilon}.
+\]
+The constant $a$ comes from the two mixed derivatives in the Hessian. The potential comes from the cost $\beta h^{-4}$ of fitting a clamped mode into width $h$.
+
+For the Dirichlet Laplacian, Friedlander and Solomyak \cite[Theorem 1.1]{FS} obtain a power potential at an interior width maximum, and Dauge and Raymond \cite[Theorem 2.4]{DR} obtain Airy zeros for triangles. For the biharmonic problem Bakharev and Nazarov \cite{BN} study clamped rectangles and junctions. Here the width maximum is at a clamped end. We give estimates uniform in the level so as to pass to the trace.
+
+\begin{theorem}\label{taperlimit}
+Fix $r>0$. There is $\eta>0$ such that, uniformly for $1\le j\le\eta L$,
+\begin{equation}\label{movingindex}
+ \mu_j=E_j+O(\sqrt\epsilon\, E_j^{3/2}).
+\end{equation}
+In particular $\mu_j/E_j\to1$ whenever $j=o(L)$. For each nonnegative integer $m$ and all $t>0$,
+\begin{equation}\label{movingtrace}
+ \left|\sum_{j\ge1}\mu_j^m\ee^{-t\mu_j}-(-1)^m Z^{(m)}(t)\right|
+ \le C_m\sqrt{\epsilon/t}\ t^{-\gamma-m}.
+\end{equation}
+Constants may depend on $r$.
+\end{theorem}
+
+\begin{proof}
+Set $s=\sqrt\epsilon X$ and $h(s)=1-\epsilon s^r$. Use zero extension to the fixed strip $s>0$, $0<y<1$. After unitary rescaling the form with eigenvalues $c\mu_j$ is
+\[
+ Q(u)=\epsilon\|u_{ss}\|^2+2\|u_{sy}\|^2+
+ \epsilon^{-1}(\|u_{yy}\|^2-\beta\|u\|^2).
+\]
+Indeed $\int|\Delta u|^2=\int|D^2u|^2$ by density. The last term dominates $b\int s^r|u|^2$ by the beam inequality and $(1-z)^{-4}\ge1+4z$. The comparison form on the half-line is
+\[
+ q(f)=a\|f'\|^2+b\int s^r|f|^2,\qquad f(0)=0 ,
+\]
+on its natural finite-energy domain. Its eigenvalues are $cE_j$ by dilation.
+
+\emph{Moment estimates.} Throughout let $M\ge1$ and $g=(1+s)^r$. For a unit vector in a spectral subspace of $Q$ with eigenvalues at most $M$ we have
+\begin{equation}\label{mom}
+ \|gu\|\le CM .
+\end{equation}
+In fact $|Q(u,gu)|\le M\|gu\|$, where the second slot denotes polarization. The transverse part is at least $b\int gs^r|u|^2$. The other two terms after taking real parts are bounded below by
+\[
+ \tfrac{\epsilon}{2}\int g|u_{ss}|^2+\int g|u_{sy}|^2
+ -C\int g\big(\epsilon|u_s|^2+\epsilon|u|^2+|u_y|^2\big).
+\]
+This follows by the product rule and $|g'|+|g''|\le Cg$. Absorb the $u_s$ term by transverse Poincar\'e for small $\epsilon$. Also $\int g|u_y|^2\le\|gu\|\|u_{yy}\|$ and $\|u_{yy}\|^2\le\beta+\epsilon M$. Since $s^r\ge c_0g-1$ for some $c_0>0$, this proves \eqref{mom}. The same test for a unit vector with $q$-spectrum at most $M$ gives
+\begin{equation}\label{momhalf}
+ \|gf\|+\|f''\|\le CM,\qquad
+ \int g|f'|^2\le CM^2,\qquad |f'(0)|^2\le CM^{3/2}.
+\end{equation}
+Indeed test first with $\min(g,n)f$, absorb the mixed term and pass to the limit. Then use the differential equation with right side of norm at most $M$ and $|f'(0)|^2\le2\|f'\|\|f''\|$.
+
+\emph{Upper bound.} Take $M=\max(1,cE_j)$ and $\epsilon M$ sufficiently small. For $f$ in the first $j$ modes we need to meet both clamped conditions at the wide end. Extend $f$ by zero and convolve with a smooth probability density supported in $(\ell,2\ell)$, obtained by scaling a fixed one, where $\ell=\sqrt\epsilon$. Multiply the result by a smooth cutoff in $\epsilon s^r$ equal to one up to $1/4$ and zero from $1/2$ on. Denote the result by $F$. The convolution samples only $f(s-y)$ with $y>\ell$, so $F=0$ for $s\le\ell$ and both clamped traces vanish at zero. Also $h\ge1/2$ on its support. For $\|f\|=1$,
+\begin{align}
+ \|F-f\|&\le C\sqrt{\epsilon M},&
+ \|gF\|&\le CM,& \int g|F'|^2&\le CM^2, \nonumber\\
+ \|F'\|&\le\|f'\|+C\epsilon M,&
+ \epsilon\|F''\|^2&\le C\sqrt\epsilon\,M^{3/2}. \label{smoothing}
+\end{align}
+For the first estimate use translation in $H^1$ and the tail bound $C\epsilon M$ from \eqref{momhalf}. The weight changes by at most a constant factor under these translations. The cutoff derivatives are bounded and supported where $g\ge 1/(4\epsilon)$. For the last estimate the distributional second derivative of the zero extension has an additional mass $f'(0)$ at zero. After convolution this costs at most $C\ell^{-1/2}|f'(0)|$ in norm, giving \eqref{smoothing}. In particular
+$q(F)\le q(f)+C\sqrt\epsilon M^{3/2}$ by pairing $F-f$ with $s^r(F+f)$ for real functions.
+
+Use $u=F(s)\phi_h(y)$, where $\phi_h=h^{-1/2}\phi(y/h)$ on $(0,h)$ and zero elsewhere. This is admissible by the clamped traces and the compact support in $s$ away from both ends. Its norm is $\|F\|$. The transverse term is $b\int s^r|F|^2+O(\epsilon M^2)$ by Taylor expansion on $\epsilon s^r\le1/2$. To check the derivatives, the first two $h$ derivatives of $\phi_h$ in $L^2$ and the first in $H^1$ are bounded for $1/2\le h\le1$ by the clamped traces. On the support, $|h'|+|h''|\le C$ and
+\[
+ \|h'F\|\le C(\sqrt\epsilon+\epsilon M)
+\]
+by splitting at $s=1$ and using $s\ge\sqrt\epsilon$. Consequently
+\begin{align*}
+ 2\|u_{sy}\|^2
+ &\le a\int h^{-2}|F'|^2+C\|F'\|\|h'F\|+C\|h'F\|^2
+ \le a\|F'\|^2+C\sqrt\epsilon M^{3/2},\\
+ \epsilon\|u_{ss}\|^2&\le C\epsilon(\|F''\|^2+\|F'\|^2+\|F\|^2)
+ \le C\sqrt\epsilon M^{3/2}.
+\end{align*}
+Thus the linear trial map is injective by \eqref{smoothing} and the min--max principle gives $c\mu_j\le cE_j+C\sqrt\epsilon M^{3/2}$.
+
+\emph{Lower bound.} The first $j$ modes of $Q$ now have eigenvalues at most $CM$. For a unit vector $u$ in their span write $u=f_0(s)\phi(y)+v$ by orthogonal projection in $y$. The spectral gap of the unit beam in the transverse term gives $\|v\|\le C\sqrt{\epsilon M}$. For the kinetic energy use instead the projection
+\[
+ f(s)=\frac{2}{a}\int_0^1 u_y(s,y)\phi'(y)\,dy .
+\]
+It vanishes at zero, $a\|f'\|^2\le2\|u_{sy}\|^2$, and integrating by parts gives $\|f-f_0\|\le C\|v\|$ and $\|gf\|\le C\|gu\|$. Thus $\|f\|\ge1-C\sqrt{\epsilon M}$ and
+\[
+ q(f)\le Q(u)+C\|f-f_0\|(\|gf\|+\|gf_0\|)
+ \le Q(u)+C\sqrt\epsilon M^{3/2}
+\]
+by \eqref{mom}. Applying min--max in the opposite direction proves \eqref{movingindex} whenever $\epsilon M$ is sufficiently small. Lemma~\ref{actions} gives $E_j\asymp j^{1/\gamma}$ and hence the stated index range.
+
+\emph{Trace.} Decrease $\eta$ so that $\mu_j\ge E_j/2$ in that range. For $j>\eta L$, monotonicity gives $\mu_j\ge c_1/\epsilon$ with $c_1>0$. The count of all $\mu_j\le z$ is $O(z^\gamma)$ uniformly. Indeed for $z<c_1/\epsilon$ this follows from the low levels. Otherwise enclose the plate in the $L$ by $1$ rectangle and enlarge the form domain to the domain of its Dirichlet Laplacian. Counting pairs of positive integers for the square of that Laplacian gives at most
+$CL(\beta+c\epsilon z)^{1/2}\le C' z^\gamma$.
+For $j\le\eta L$ the mean value theorem bounds the difference of the two summands by
+$C_m\sqrt\epsilon E_j^{m+1/2}\ee^{-tE_j/4}$.
+Summing by the count gives \eqref{movingtrace}. Both remaining tails are bounded by $C_m t^{-\gamma-m}\exp(-c_2 t/\epsilon)$ for some $c_2>0$, which suffices.
+\end{proof}
+
+\begin{corollary}\label{triangle}
+On the right triangles $\Omega_L$ with $r=1$,
+\[
+ \frac{\Gamma_j(L)}{\Gamma_1(L)}-1
+ \sim \frac{c}{\beta} L^{-2/3}(E_j-E_1)
+ \qquad (2\le j=o(L)),
+\]
+where the $E_j$ are the positive numbers with $\operatorname{Ai}(-E_j)=0$.
+\end{corollary}
+\begin{proof}
+Apply \eqref{movingindex} at $j$ and $1$, using $E_j-E_1\ge(1-E_1/E_2)E_j$.
+\end{proof}
+
+The diameter is $\sqrt{L^2+1}$ and the minimum width is the altitude to the hypotenuse, $L/\sqrt{L^2+1}$. Thus the order $((j-1)w/D)^{2/3}$ for the excess of the vibration ratio on long convex domains in \cite[Section~12]{Plate} is sharp, including for growing $j$.
+
+For $0<r\le2$, \eqref{movingtrace} with $m=0,1$ and Theorem~\ref{main} imply that $t^\gamma\sum_j\ee^{-t(\mu_j-\mu_1)}$ has positive derivative on any prescribed compact interval in $(0,\infty)$ once $L$ is sufficiently large. For $r>2$ the limit has negative derivative somewhere, hence so do all sufficiently long plates. The compact-interval qualification matters since the estimate loses relative precision when $t$ is comparable to $\epsilon$.
+
+\section*{Use of AI systems}
+OpenAI Codex developed the proof and drafted the text. Anthropic Claude reviewed the order-one proof and Sections~\ref{oscillator} and \ref{cross}, corrected the counting prefactor and independently suggested the two competing corrections and the limit $\log 6$. Independent mathematical verification remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{BN} F.~L. Bakharev and S.~A. Nazarov, \href{https://doi.org/10.1070/SM9008}{Eigenvalue asymptotics of long Kirchhoff plates with clamped edges}, Sb. Math. \textbf{210} (2019), no.~4.
+\bibitem{DR} M. Dauge and N. Raymond, \href{https://arxiv.org/abs/1201.6471}{Plane waveguides with corners in the small angle limit}, arXiv:1201.6471.
+\bibitem{FS} L. Friedlander and M. Solomyak, \href{https://arxiv.org/abs/0705.4058}{On the spectrum of the Dirichlet Laplacian in a narrow strip}, arXiv:0705.4058.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/9.7}{\S9.7} and \href{https://dlmf.nist.gov/9.9}{\S9.9}, Airy expansions and zeros.
+\bibitem{DT} J.~C. del Valle and A.~V. Turbiner, \href{https://arxiv.org/abs/2108.00327}{Power-like potentials: from the Bohr--Sommerfeld energies to exact ones}, arXiv:2108.00327, including the addendum.
+\bibitem{HH} E.~M. Harrell II and L. Hermi, \href{https://arxiv.org/abs/0712.4088}{On Riesz means of eigenvalues}, arXiv:0712.4088.
+\bibitem{HS} E.~M. Harrell II and J. Stubbe, \href{https://arxiv.org/abs/0808.1133}{Universal bounds and semiclassical estimates for eigenvalues of abstract Schr\"odinger operators}, arXiv:0808.1133.
+\bibitem{Plate} \emph{Local maximality of the ball for two clamped plate eigenvalue ratios}, companion draft, December 2026.
+\end{thebibliography}
+\end{document}

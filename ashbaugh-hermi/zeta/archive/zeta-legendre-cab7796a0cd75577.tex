@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{126762}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} SPECTRAL THEORY \quad / \quad RESEARCH DRAFT}
+\fancyhead[R]{\sffamily\small 25 December 2026}
+\fancyfoot[L]{\small Prepared for Lotfi Hermi \quad\textit{Independent review pending}}
+\fancyfoot[R]{\thepage}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} Why the Legendre proof stops at three\par}\medskip
+The same integral isolates every odd zeta value, yet its rate of decay changes
+abruptly after $\zeta(3)$. We give a spectral presentation of the classical
+proof at three and compute the obstruction at every higher odd order.
+A fixed linear combination of neighboring modes can improve the power
+of decay but cannot restore exponential smallness.
+
+\textbf{Scope.} This argument is independent of algebraic independence
+results for odd zeta values. The proof at three is a version of
+\href{https://doi.org/10.1112/blms/11.3.268}{Beukers' argument}
+(Bull. London Math. Soc. 11 (1979), 268--272).
+The double integral at five already appears in
+\href{https://www.csun.edu/~hcmth017/zeta.pdf}{\emph{Yet another failed attempt to prove the Irrationality of $\zeta(5)$}},
+Section 2, Proposition 1. Priority for the asymptotic statements has
+not been established.
+
+\section{The spectrum and the arithmetic}
+On the unit disc the Dirichlet-to-Neumann operator sends the boundary
+mode $e^{ik\theta}$ to $|k|e^{ik\theta}$ by harmonic extension.
+Keep only positive frequencies and call the restriction $S$.
+Thus $\operatorname{Tr}(S^{-s})=\zeta(s)$ for $s>1$. For $u=xy$ and
+$t=-\log u$, the kernel
+\[
+ K_r(x,y)=\frac{t^r}{1-u}=t^r\operatorname{Tr}(e^{-t(S-1)})
+\]
+is built from its heat trace. For an integer polynomial $P$ of degree
+$N$ let $I_r(P)=\int_{[0,1]^2}P(x)P(y)K_r(x,y)\,dx\,dy$.
+In particular $I_r(1)=(r+1)!\,\zeta(r+2)$.
+Set $d_N=\operatorname{lcm}(1,\ldots,N)$.
+For integers $r\ge1$,
+\[
+ \frac{I_r(P)}{r!}=(r+1)\sum_{i=0}^N \big([x^i]P\big)^2\,\zeta(r+2)+b,
+ \qquad d_N^{r+2}b\in\mathbb Z.
+\]
+Indeed replace $t^r$ by $u^s$ then apply $(-\partial_s)^r$ at zero.
+The monomial pair $x^iy^j$ gives before differentiation
+$\sum_{k\ge1}(k+i+s)^{-1}(k+j+s)^{-1}$.
+After differentiation and division by $r!$ its contribution is
+\[
+ \begin{cases}
+ (r+1)(\zeta(r+2)-H_i^{(r+2)}),&i=j,\\
+ (H_j^{(r+1)}-H_i^{(r+1)})/(j-i),&i<j ,
+ \end{cases}
+\]
+where $H_i^{(a)}=\sum_{k=1}^i k^{-a}$. The second line follows by
+telescoping and the case $i>j$ by symmetry. Differentiation is justified
+by absolute convergence near zero. Only the diagonal knows the zeta value.
+
+\clearpage
+\section{A positive resolvent integral at three}
+Use the shifted Legendre eigenfunctions
+\[
+ P_n(x)=\frac1{n!}\frac{d^n}{dx^n}\{x^n(1-x)^n\},
+ \quad LP_n=n(n+1)P_n,\quad L=-\partial_x x(1-x)\partial_x.
+\]
+These have integer coefficients $(-1)^j\binom nj\binom{n+j}j$
+and $|P_n|\le1$ on $[0,1]$ by the Legendre bound.
+Partial fractions give
+\[
+ K_1(x,y)=\int_0^\infty\frac{dv}{(x+v)(1+vy)}.
+\]
+Each factor depends on just one of the two spatial variables.
+Integrate by parts $n$ times in each. All boundary terms vanish,
+and the two signs from differentiating the resolvents cancel the
+integration signs. Hence
+\[
+ I_1(P_n)=\int_0^\infty\!\!\int_0^1\!\!\int_0^1
+ \left(\frac{vx(1-x)y(1-y)}{(x+v)(1+vy)}\right)^n
+ \frac{dx\,dy\,dv}{(x+v)(1+vy)}.
+\]
+Fubini before the integrations follows from $I_1(1)<\infty$.
+With $a=\sqrt{xy}$, elementary arithmetic--geometric means give
+\[
+ (x+v)(1+vy)/v\ge(1+a)^2,\qquad (1-x)(1-y)\le(1-a)^2 .
+\]
+Maximizing $a(1-a)/(1+a)$ at $a=\sqrt2-1$ now gives
+\[
+ 0<I_1(P_n)\le 2\zeta(3)(\sqrt2-1)^{4n}.
+\]
+If $\zeta(3)=p/q$ with $q>0$, Section 1 makes $q d_n^3 I_1(P_n)$
+a positive integer. But $\log d_n=n+o(n)$ by the prime number theorem
+and $e^3(\sqrt2-1)^4<1$. The integer tends to zero, a contradiction.
+
+\paragraph{What changes for higher powers?}
+The heat trace itself is unchanged. Higher powers of time probe higher
+derivatives of the same Mellin transform. Orthogonality gives a double
+zero after squaring. A first derivative cannot see it, whereas the
+third derivative already produces a term of order $(\log n)/n^4$.
+The next section makes this statement uniform over any fixed finite
+choice of neighboring modes.
+
+\clearpage
+\section{A sharp obstruction for fixed combinations}
+Fix real coefficients $c_0,\ldots,c_b$, not all zero, and put
+\[
+ U_n=\sum_{j=0}^b c_jP_{n+j},\quad
+ q=\min\{a\ge0:\mu_a\ne0\},\qquad
+ \mu_a=\sum_{j=0}^b c_jj^a
+\]
+with $j^0=1$. Vandermonde invertibility gives $q\le b$.
+For every fixed integer $r\ge2$,
+\[
+ \boxed{\displaystyle
+ I_r(U_n)\sim
+ r(r-1)(q+1)^2\mu_q^2
+ \frac{(4\log n)^{r-2}}{n^{4+2q}}.}
+\]
+Thus for odd $r\ge3$ even the fastest fixed combination of $b+1$
+consecutive modes only gives a power of $n$ times a logarithmic factor.
+In particular $d_{n+b}^{r+2}I_r(U_n)$ grows without bound.
+This rules out the small-integer step with that multiplier.
+It leaves open sharper arithmetic reductions and families that vary with $n$.
+
+\paragraph{Proof.}
+Rodrigues' formula and the beta integral give the Mellin transform
+\[
+ M_n(s)=\int_0^1x^sP_n(x)\,dx
+ =\frac{(-s)_n}{(1+s)_{n+1}}
+ =\frac{\Gamma(1+s)}{\Gamma(-s)}
+   \frac{\Gamma(n-s)}{\Gamma(n+s+2)}
+\]
+with rising factorials. First integrate for $\Re s>n$ then continue
+to $\Re s>-1$. Write $M(s)=\sum c_j M_{n+j}(s)$.
+Uniformly near each fixed nonnegative integer $k$,
+\[
+ M(s)=\frac{\Gamma(1+s)}{\Gamma(-s)}
+ n^{-2s-2-q}\left(\frac{(-1)^q(2s+2)_q}{q!}\mu_q+O(n^{-1})\right).
+\]
+For a direct justification, expand the finite shifts by Newton's formula
+$\sum c_j M_{n+j}=\sum_{h=0}^b(\sum_j c_j\binom jh)\Delta^h M_n$.
+Induction gives
+$\Delta^h M_n=(-1)^h M_n(2s+2)_h/(n+s+2)_h$.
+The first surviving coefficient is $\mu_q/q!$.
+The remaining gamma ratio uses Stirling uniformly on a fixed small disc.
+The error inside parentheses is analytic there and Cauchy's estimate
+gives the same order for any fixed derivative on a smaller disc.
+
+Split $1/(1-u)=\sum_{k=0}^{m-1}u^k+u^m/(1-u)$ with fixed $m>q+2$.
+Each finite term contributes $(-\partial_s)^r M(s)^2|_{s=k}$.
+At zero $\Gamma(1+s)/\Gamma(-s)=-s+O(s^2)$.
+Exactly two derivatives must strike the double zero for a nonzero
+leading term, leaving $r-2$ derivatives on $n^{-4s}$.
+This gives the boxed constant. Every fixed $k\ge1$ has the same double
+zero and contributes $O(n^{-4k-4-2q}(1+\log n)^{r-2})$.
+
+\clearpage
+\paragraph{The tail.}
+Apply $L_x^m L_y^m$ to $u^m K_r$. The result is integrable.
+Indeed the kernel is smooth at $u=1$, and near either axis each
+application in that variable lowers its power by at most one,
+leaving at worst a polynomial in the two logarithms after $m$ steps.
+Before the last integration by parts the power is at least one,
+so $x(1-x)$ or $y(1-y)$ kills every boundary term.
+Moving these operators onto the kernel costs a factor
+$[(n+i)(n+i+1)(n+j)(n+j+1)]^{-m}$ for the pair $P_{n+i},P_{n+j}$.
+The Legendre bound now makes the entire tail $O(n^{-4m})$.
+This proves the formula.
+
+\section{What the first mode contributes at five}
+For $P_n$ alone, the exact derivative at $s=0$ gives
+\[
+ I_3(P_n)=\frac{12(H_{n-1}+H_{n+1})}{n^2(n+1)^2}
+               +O(n^{-8}\log n),
+\]
+where $H_j=H_j^{(1)}$. Indeed the linear factor in $M_n(s)$ is
+$-s/(n(n+1))$ and after removing it the logarithmic derivative at
+zero is $-H_{n-1}-H_{n+1}$. Take $m=3$ in the preceding proof.
+In particular $I_3(P_n)\sim24\log n/n^4$.
+
+One can subtract that rational contribution exactly. More generally,
+removing any fixed number $h$ of terms of the heat trace leaves
+the same derivative at $s=h$ as the leading term. For $P_n$ the result is
+\[
+ r(r-1)(h!)^4(4\log n)^{r-2}n^{-4h-4}(1+o(1)),
+ \qquad r\ge2,
+\]
+by the simple zero of $1/\Gamma(-s)$ there, taking $m>h+1$.
+Thus removing finitely many frequencies also fails to restore exponential
+decay. A successful variant must change this mechanism or the arithmetic.
+
+\paragraph{Checks and limits.}
+The script \path{python/check_zeta_legendre.py} computes the rational
+part exactly, then encloses the small differences with Arb. It checks
+the degree-one logarithm bound and tests $r=3,5$ for the original
+modes and their first two forward differences through sample order 200.
+The argument above uses no numerical certificates.
+No irrationality proof at five or above, or transcendence proof,
+is obtained by this method.
+\end{document}

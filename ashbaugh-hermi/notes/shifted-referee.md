@@ -1,0 +1,11 @@
+# Review of the shifted Pólya question
+
+For Lotfi Hermi · 25 December 2026
+
+**The proposed planar shift fails.** The [annulus proof](annulus-counterexample.md) gives a rational counterexample at index three and connected examples at every multiple of three. The question for simply connected domains remains open in this project.
+
+**The linear estimate survives.** I checked the [cube argument](shifted-polya.md). Writing $b=k-1\ge1$, the cell estimate uses $(1-1/(10b))^{-2}\le1+1/(4b)$, which follows on multiplying out. Small pieces merged to first reach one half have mass below one. Leftovers have mass strictly below one half. Thus $k-1$ completed groups and the leftovers have total strictly below $k-1+1/4+1/2$, as required. Use half-open cells to assign boundary points. The residual cutoff is a cosine in the boundary layer and zero in the core, hence Lipschitz. The group functions are sums on disjoint positive sets, so mass and energy add. The coefficient before division by group mass is $\pi^2 k/(4w^2)=80\pi^2k^6(k-1)$, giving the stated $160\pi^2 k^5(k-1)^2$ after division and the mean-gap bound. Use quasi-continuous zero extensions to justify Dirichlet admissibility on the positive sets. I have not independently checked the high-dimensional threshold table here.
+
+A [random partition argument](random-cut.md) reduces the explicit constant to $500k^3$. A separate transfer from a recent graph preprint may yield polylogarithmic dependence.
+
+**Numerical search.** Run python3 python/test_shifted_plane.py. The [diagnostic](../python/test_shifted_plane.py) uses a radial tridiagonal discretization for 48 annuli. For three disks it uses a square mesh with the last axial edge shortened to the physical boundary and computes the area separately. The score is $(\lambda_k-4\pi k/V)/\lambda_1-(1-4/j_{0,1}^2)$ for indices 3 through 12. The annular grid minimum at radius 0.07 was −0.004482 and −0.004479 at 500 and 1500 radial intervals. The three-disk samples with overlaps and thin strips gave positive minima at mesh spacings 1/20 and 1/40. The closest equal-disk example had score 0.00481 and 0.00509. An initial staircase approximation gave spurious negative scores for thin strips. No chain result is certified.

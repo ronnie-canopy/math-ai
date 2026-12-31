@@ -1,0 +1,1368 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{Tr}}
+\title[A volume shift in the Berezin inequality]{A volume shift in the Berezin inequality uniform in dimension}
+\date{Draft of December 29, 2026, prepared for Lotfi Hermi}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 47A75, 60J65, 81Q10}
+\keywords{Dirichlet Laplacian, Riesz means, Berezin--Li--Yau inequality, eigenvalue sums, heat trace, high dimension, Brownian excursion}
+\begin{document}
+\begin{abstract}
+Berezin's inequality bounds the Riesz means of the Dirichlet eigenvalues of an open set $\Omega\subset\R^d$ of volume $V$ by their semiclassical value. We show that for the first Riesz mean the energy in this bound can be lowered by $\frac{\pi\ee}6\,dV^{-2/d}$ in every dimension, and that $\pi\ee/6$ is the largest constant independent of the dimension. Equivalently, the Li--Yau bound for the mean of the first $k$ eigenvalues holds with an additive term of this size. The numerical constants in the proof are verified in ball arithmetic. A shorter argument gives the constant $1/2$. A nonlinear test gives a remainder in terms of the Cheeger constant and increases the leading coefficient of the explicit volume correction by more than $1/15$ of its value. In a planar strip of width $w$ we obtain the shift $2\pi^2/(3w^2)$. For rectangles of width $w$ we find the best shift for each $k$ and the rectangle attaining it. We determine the second term of the best shift as $d\to\infty$. At energies proportional to $d^2V^{-2/d}$ the ball is asymptotically optimal as $d\to\infty$ for each Riesz order at least two, and with a recent theorem of Peteranderl for each order at least one, while in each fixed dimension $d\ge2$ some ellipsoids have larger Riesz means than the ball at some energies, for all orders up to and slightly beyond two. For free fermions in $\R^d$ we prove an analogous inequality in which the entropy of the density replaces the volume.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\Omega\subset\R^d$ be open with finite volume $V$, let $\lambda_1\le\lambda_2\le\cdots$ be the eigenvalues of its Dirichlet Laplacian, and write
+\[
+ p=\frac d2,\qquad R_\sigma(z)=\sum_i(z-\lambda_i)_+^\sigma,\qquad L_\sigma=\frac{\Gamma(\sigma+1)}{(4\pi)^p\,\Gamma(p+\sigma+1)} .
+\]
+Berezin's inequality states that $R_\sigma(z)\le VL_\sigma z^{p+\sigma}$ for $\sigma\ge1$. At $\sigma=1$ it is equivalent to the Li--Yau bound for the sum of the first $k$ eigenvalues. The leading constant is sharp as $z\to\infty$, and Weyl's two-term law suggests a gain at lower order. We ask by how much the energy on the right can be lowered when only $d$ and $V$ are known.
+
+\begin{theorem}\label{all}
+Let $d\ge1$ and $\beta=\pi\ee/6$. For every open $\Omega\subset\R^d$ of finite volume $V$ and every $z>0$,
+\[
+ R_1(z)\le V L_1\bigl(z-\beta dV^{-2/d}\bigr)_+^{p+1}.
+\]
+Equivalently, for every $k\ge1$,
+\[
+ \frac1k\sum_{i=1}^k\lambda_i\ge\frac d{d+2}\,4\pi\Gamma(1+p)^{1/p}\Bigl(\frac kV\Bigr)^{1/p}+\frac{\pi\ee}6\,dV^{-2/d}.
+\]
+No constant larger than $\pi\ee/6$ has this property in all dimensions.
+\end{theorem}
+
+The equivalence is Legendre duality, by $\sum_{i\le k}\lambda_i=\sup_z(kz-R_1(z))$ and the reverse formula, in which the maximum over integers $k\ge0$ is relaxed to real $k$. The upper bound for the constant follows from the heat trace. Integrating the first inequality against $t^2\ee^{-tz}\,dz$ gives $(4\pi t)^pZ(t)\le V\ee^{-\beta dtV^{-2/d}}$ for $Z(t)=\sum_i\ee^{-t\lambda_i}$, and the constant $\pi\ee/6$ is best possible there by \cite[Theorem~1.1]{H}. The heat trace bound itself,
+\begin{equation}\label{heat}
+ (4\pi t)^p Z(t)\le V\exp\bigl(-\beta dtV^{-2/d}\bigr),\qquad \beta=\pi\ee/6,
+\end{equation}
+is one of our main tools at low energy.
+
+A shorter proof gives a smaller constant.
+
+\begin{theorem}\label{shift}
+For every $d\ge1$ and $z>0$,
+\begin{equation}\label{one}
+ R_1(z)\le V L_1\left(z-\tfrac d2 V^{-2/d}\right)_+^{p+1}.
+\end{equation}
+\end{theorem}
+
+Let $r_d$ be the best shift in dimension $d$, that is, the largest number that can replace $1/2$ in \eqref{one} for all $\Omega$ and $z$, and let $c_d$ be the largest number that can replace $\beta$ in \eqref{heat} in dimension $d$. Let $\alpha=2.338\ldots$ be the first zero of $\operatorname{Ai}(-x)$ and put
+\[
+ \kappa=\pi\ee,\qquad x_*=(30\cdot2^{1/3}\alpha)^{3/5}.
+\]
+
+\begin{theorem}\label{sharp}
+We have
+\[
+ 0\le\limsup_{d\to\infty}\frac{d^{3/5}}{\log d}(c_d-r_d)
+ \le\frac{\kappa}{10x_*},\qquad
+ r_d=\beta+\frac{\kappa x_*}{18}d^{-2/5}
+       +O(d^{-3/5}\log d).
+\]
+\end{theorem}
+
+Section~\ref{orders} extends this to all Riesz orders $\sigma\ge1$. The best shift increases strictly with $\sigma$ and converges to $c_d$ with an error of order at most $1/\sigma$.
+
+The next two results compare general sets with the ball. Let $\mathcal A$ be the area under a standard Brownian excursion and put
+\[
+ \Theta(\tau)=\ee^{-\tau/6}\,\E\ee^{-2\sqrt\tau\,\mathcal A}\quad(\tau>0),\qquad
+ \rho_\sigma(z)=\frac{R_\sigma(z)}{V L_\sigma z^{p+\sigma}}\quad(\sigma\ge0),
+\]
+where $R_0$ is the counting function. The function $\Theta$ decreases from $1$ to $0$. We write $\rho_\sigma^\Omega$ to indicate the set, and set
+\[
+ \kappa_\sigma=\frac{\sigma^\sigma\ee^{2-\sigma}}{2\,\Gamma(\sigma+1)}
+ \quad(0\le\sigma\le2),\qquad \kappa_\sigma=1\quad(\sigma\ge2),
+\]
+so that $\kappa_0=\ee^2/2$, $\kappa_1=\ee/2$ and $\kappa_2=1$. Here $0^0=1$.
+
+\begin{theorem}\label{limit}
+Fix $\sigma\ge0$ and let $z=\frac{\pi\ee d^2}{2\tau}V^{-2/d}$. As $d\to\infty$, uniformly for $\tau$ in compact subsets of
+$(0,\infty)$,
+\begin{equation}\label{sup}
+ \Theta(\tau)+o(1)=\rho_\sigma^{B}(z)\le
+ \sup_{0<|\Omega|<\infty}\rho_\sigma^\Omega(z)\le\kappa_\sigma\Theta(\tau)+o(1),
+\end{equation}
+where $B$ is a ball. In particular, for $\sigma\ge2$ the ball is asymptotically optimal and the supremum
+converges to $\Theta(\tau)$.
+\end{theorem}
+
+For orders below two the upper bound can be improved with the recent sharp Lieb--Thirring inequality of Peteranderl \cite{Pet}. In
+Corollary~\ref{orderone} we use it, through estimates of Goel \cite{Gi}, to show that the ball is asymptotically optimal for every $\sigma\ge1$.
+
+The next theorem is due to Goel \cite[Propositions~5.1 and~5.2]{Gell}, except for the explicit value of $\sigma_d$.
+\begin{theorem}\label{ellipsoid}
+For every $d\ge2$ and every
+\[
+ 0\le\sigma\le\sigma_d:=2+\frac{\log(4/3)}{\log(1+16(d+2))}
+\]
+there are an ellipsoid and an energy $z$ for which $R_\sigma(z)$ is
+strictly larger than on the ball of the same volume.
+\end{theorem}
+
+The last result concerns noninteracting fermions in $\R^d$ without a container. For a density $\rho$ of integral $N$ put $H=-\int\frac\rho N\log\frac\rho N$. If $\rho$ is constant on a set of volume $V$, then $\ee^H=V$, and in general $\ee^H$ is an effective volume.
+
+\begin{theorem}\label{fermion}
+Let $0\le\gamma\le1$ be a one-particle density matrix on $L^2(\R^d)$ with $\tr\gamma=N\ge1$, finite kinetic energy $K=\tr(-\Delta\gamma)$ and position density $\rho$ such that $\rho\log\rho$ is integrable. With $h(a)=(1+a)\log(1+a)-a\log a$ and $h(0)=0$,
+\begin{equation}\label{E}
+ \frac{K}{dN}\,\ee^{2H/d}\ \ge\
+ 2\pi\ee\left(h^{-1}\Bigl(\frac{\log N}d\Bigr)+\frac12\right)^2
+ \ \ge\ \frac{2\pi}\ee N^{2/d}+\frac{\pi\ee}6 .
+\end{equation}
+The first inequality is asymptotically an equality as $d\to\infty$ with $\frac{\log N}d$ convergent, for suitable projections $\gamma$. Neither constant in the last expression can be increased for all $d$ and $N$, the second with the first fixed.
+\end{theorem}
+
+\subsection*{Related work}
+Frank, Larson and Pfeiffer \cite[Theorem~1]{FLP} obtain a multiplicative
+improvement of Berezin's inequality depending only on $d$ and $\sqrt z\,V^{1/d}$.
+Wang and Xie \cite[eqs.~(1.7), (1.10)]{WX} give a volume-only additive
+term with a coefficient that decays in high dimension. Goel
+\cite[Theorem~1.1, Lemma~2.1]{G} obtains a remainder of boundary order
+for arbitrary open sets with constants depending on the dimension.
+
+Two further preprints of Goel are close to Theorem~\ref{shift}. Let $R$ be the radius of the ball of volume $V$. For $d\ge2$, \cite[Theorem~1.1]{G2} gives
+\begin{equation}\label{goelone}
+ R_1(z)\le V L_1 z^{p+1}\Bigl(1-\frac d{\sqrt{(d+1)^2+48zR^2/(d+2)}}\Bigr).
+\end{equation}
+The paper \cite{G3} keeps the Dirichlet condition in the comparison function, which almost doubles the gain at high energies. This estimate is our main tool at high energy. Proposition~\ref{boundarygain} increases the leading coefficient of its explicit volume bound by a factor greater than $16/15$.
+We prove it in Section~\ref{remainder}, so that Theorems~\ref{all} to \ref{fermion} do not depend on these preprints. Goel also proves \cite[Theorem~1.4]{G2} that the sum of the first
+$k$ eigenvalues is at least $\sum_{i\le k}4\pi\Gamma(1+p)^{1/p}(i/V)^{1/p}$, which improves the mean bound in Theorem~\ref{all} when $d$ and $k$ are small, and \cite[Theorem~1.1]{G3} that Berezin's inequality holds for every $\sigma\ge19/20$. Neither paper considers shifts proportional to the dimension.
+
+A third preprint of Goel \cite{Gi} concerns the energies of Theorem~\ref{limit}. For $\sigma=0$ it contains the upper bound in \eqref{sup}, with the same
+limit function in another form and also with the smaller factor $\ee$ in place of $\kappa_0=\ee^2/2$ \cite[Sections~2, 4 and 5]{Gi}. The other orders and the limit for the ball are not considered there.
+
+The best shift in a fixed dimension is a different question. The companion paper \cite{shifts} determines $r_d$ for $2\le d\le6$, where it is given by the first eigenvalue of the ball, and shows that this formula fails for $d\ge36$.
+
+For fixed $d$ and energies tending to infinity, Frank and Larson \cite{FL} prove that
+optimizers among convex sets converge to a ball for a range of orders, and they state
+the question for general open sets as open. For all open sets Goel proves such convergence for the orders $\sigma\ge1$ in \cite{G} and for $19/20\le\sigma<1$ in \cite[Theorem~7.1]{Gell}. Theorem~\ref{limit} concerns a different
+regime, in which the dimension tends to infinity. At order one the failure in Theorem~\ref{ellipsoid} is known. Baur \cite{Ba} shows that the ball is not a critical shape for
+$\lambda_1+\dots+\lambda_n$ when $\lambda_n=\lambda_{n+1}$ on the ball, in every dimension, and
+that the disc is a saddle point for infinitely many other $n$. These results contradict the comparison
+for convex sets stated in \cite[Theorem~1.1]{Al}. By duality and the Aizenman--Lieb formula they
+give the failure of $R_\sigma$ for $\sigma\le1$. Goel \cite[Proposition~5.2]{Gell} proves in every dimension $d\ge2$ that some ellipsoids
+beat the ball for $1<\sigma\le2+\eta_d$, with an unspecified $\eta_d>0$, and for $d\ge3$ that this happens at almost every eigenvalue sum \cite[Theorem~1.1]{Gell}.
+Theorem~\ref{ellipsoid} gives an explicit order above two, by a similar second variation at the second eigenvalue of the ball. The leading term of the second bound in \eqref{E} also follows from Rumin \cite[Corollary~1.7]{Rumin}.
+
+\subsection*{Organization}
+Section~\ref{remainder} contains a remainder estimate at high energy, and Section~\ref{elementary} combines it with \eqref{heat} to prove Theorem~\ref{shift}. Theorem~\ref{all} is proved in Section~\ref{lastsec} and Theorem~\ref{sharp} in Section~\ref{high}. Section~\ref{orders} treats higher Riesz orders. Theorems~\ref{limit}, \ref{ellipsoid} and \ref{fermion} are proved in Sections~\ref{dsquared}, \ref{ellipsec} and \ref{fermions}, which can be read independently.
+
+\subsection*{Conventions}
+In the proofs we take $V=1$, by dilation, unless stated otherwise. Then $R$ is the radius of the ball $B$ of unit volume. In \eqref{one} and in Theorem~\ref{all} we may assume $z>\lambda_1$, and $\lambda_1\ge\pi\ee d/2$ by letting $t\to\infty$ in the oscillator bound \cite[eq.~(2.2)]{H} and optimizing.
+
+\section{A remainder estimate}\label{remainder}
+Put
+\[
+ D(z)=1-\frac{R_1(z)}{L_1z^{p+1}} .
+\]
+The following estimate is due to Goel \cite[Section~2, Theorem~3.2 and (7.2)]{G3}, with the multiplier
+estimate of \cite[Lemma~3.1]{G2}. We include a proof.
+
+\begin{proposition}[Goel]\label{goel}
+Let $d\ge1$, $V=1$, $z>0$ and $s=(d+2)/(12z)$. Then
+\begin{equation}\label{dirres}
+ D(z)\ \ge\ \min_{v\in H_0^1(\Omega)}\int_\Omega\bigl(|1-v|^2+s|\nabla v|^2\bigr)dx
+ \ >\ \frac{2d}{d+\sqrt{d^2+48zR^2/(d+2)}} .
+\end{equation}
+\end{proposition}
+The last quantity exceeds $d\bigl((d+1)^2+48zR^2/(d+2)\bigr)^{-1/2}$, so \eqref{dirres} contains \eqref{goelone}.
+\begin{proof}
+\emph{(a) One Dirichlet function.} Let $d\sigma(\xi)=(2\pi)^{-d}d\xi$ and $\widehat f(\xi)=\int\ee^{-ix\cdot\xi}f(x)\,dx$. Let $P$ project onto the
+Dirichlet modes below $z$ in $L^2(\Omega)$, and set $e_\xi(x)=\ee^{ix\cdot\xi}$ on $\Omega$. Put $a(\xi)=(z-|\xi|^2)_+$,
+$b(\xi)=(|\xi|^2-z)_+$ and $\ell=\int a\,d\sigma=L_1z^{p+1}$. Plancherel's formula for the zero extensions of the modes and their gradients gives
+\begin{equation}\label{deficit}
+ \ell D(z)=\int a(\xi)\|(1-P)e_\xi\|^2\,d\sigma(\xi)+\int b(\eta)\|Pe_\eta\|^2\,d\sigma(\eta).
+\end{equation} Let $v_\xi=\ee^{-ix\cdot\xi}Pe_\xi$, extended by zero, and
+$u=\ell^{-1}\int a(\xi)v_\xi\,d\sigma(\xi)$. Then $u\in H^1_0(\Omega)$. Since $\widehat{v_\xi}(q)=\langle e_{\xi+q},Pe_\xi\rangle$,
+we can write \eqref{deficit} as
+\[
+ \ell D(z)=\iint\Bigl(a(\xi)\bigl|\widehat{\mathbf1_\Omega}(q)-\widehat{v_\xi}(q)\bigr|^2
+ +b(\xi+q)|\widehat{v_\xi}(q)|^2\Bigr)d\sigma(\xi)\,d\sigma(q).
+\]
+Keep only $|\xi|^2<z$ and expand the square. With $\Theta(q)=\ell^{-1}\int_{|\xi|^2<z} a(\xi)^2/(a(\xi)+b(\xi+q))\,d\sigma(\xi)$, Cauchy--Schwarz gives
+$|\widehat u(q)|^2\le \Theta(q)\,\ell^{-1}\int_{|\xi|^2<z}(a(\xi)+b(\xi+q))|\widehat{v_\xi}(q)|^2d\sigma(\xi)$. Hence
+\[
+ D(z)\ge\int\Bigl(\bigl|\widehat{\mathbf1_\Omega}-\widehat u\bigr|^2+\bigl(\Theta^{-1}-1\bigr)|\widehat u|^2\Bigr)d\sigma .
+\]
+If $\Theta(q)^{-1}-1\ge s|q|^2$, Plancherel's formula gives the first inequality in \eqref{dirres}.
+
+\emph{(b) The multiplier.} Scale to $z=1$ and put $y=|q|/2$. Let $\varphi(x)=(1-x^2)_+^{(d+3)/2}$ and let
+$H(y)$ be the principal value of $\int\varphi(x)(y-x)^{-1}dx$. We claim $\Theta=g(y):=H(y)/(yH'(0))$. Let $\xi=(\tau,\eta)$ with first
+axis along $q$, let $c=|\xi+q|^2-|\xi|^2=4y(\tau+y)$, and write $a'=1-|\xi+q|^2$.
+Extend the integrand of $\Theta$ by zero outside the unit ball. Inside, $a'=a-c$.
+The extended integrand equals $a$ for $c\le0$ and
+$a^2/c-(a')_+-(a')_+^2/c$ for $c>0$. Integrate over $\eta\in\R^{d-1}$. The terms of first order in $a$ and $a'$ cancel by the reflection
+$\tau\mapsto-\tau-2y$. The quadratic terms give a constant times $\varphi(\tau)$ and $\varphi(\tau+2y)$. With $x=\tau+y$ the result is proportional to
+$y^{-1}\int_0^\infty(\varphi(x-y)-\varphi(x+y))\,dx/x=H(y)/y$ for $y>0$.
+Dominated convergence gives $\Theta\to1$ as $y\to0$, fixing the constant.
+
+For $d\ge1$, $\varphi'$ is Lipschitz. Thus the difference integral defining $H$ may be differentiated locally in $y$: the derivative of its numerator is $O(x)$ at zero by evenness of $\varphi$ and Lipschitz continuity of $\varphi'$, and the integrand has locally uniform compact support in $x$.
+Since $(1-x^2)\varphi'=-(d+3)x\varphi$ and $1-y^2=(1-x^2)-(y-x)(y+x)$, we get
+$(1-y^2)H'+(d+3)yH=(d+4)\int\varphi$, that is,
+\[
+ y(1-y^2)g'+\bigl(1+(d+2)y^2\bigr)g=1 .
+\]
+For $h(y)=(1+\frac{d+2}3y^2)^{-1}$ the left side is $1+\frac{2(d+2)}3\bigl(1+\frac{d+2}3\bigr)y^4h^2\ge1$. We have
+$g(0)=h(0)=1$ by continuity, and both functions vanish at infinity, since $H(y)=O(1/y)$ there.
+If $g-h$ were positive anywhere, it would attain a positive maximum at some $y>0$.
+There $g'=h'$, and subtracting the inequality for $h$ from the equation for $g$ gives
+$(1+(d+2)y^2)(g-h)\le0$, a contradiction. So $g\le h$, which is $\Theta^{-1}-1\ge(d+2)|q|^2/12$.
+
+\emph{(c) The volume bound.} We may assume $v\ge0$. Schwarz symmetrization keeps $\int v$ and $\int v^2$ and does not increase $\int|\nabla v|^2$, so the minimum in
+\eqref{dirres} is smallest for the ball $B$. Let $v$ be the minimizer there and $w=1-v$, which equals $1$ on $\partial B$. The divergence theorem gives
+$\int_B(dw^2+2w\,x\cdot\nabla w)\,dx=R|\partial B|=d$. Choose $\beta_0>0$ with $R^2\beta_0^2+d\sqrt s\,\beta_0=1$. Expanding the square gives
+\[
+ \int_B(w^2+s|\nabla w|^2)=d\sqrt s\,\beta_0+\int_B\Bigl(|\sqrt s\,\nabla w-\beta_0xw|^2+\beta_0^2(R^2-|x|^2)w^2\Bigr)>d\sqrt s\,\beta_0 .
+\]
+Here $d\sqrt s\,\beta_0=2d/(d+\sqrt{d^2+4R^2/s})$, and $4R^2/s=48zR^2/(d+2)$.
+\end{proof}
+
+\begin{corollary}\label{simple}
+For $d\ge1$, $V=1$ and $z>0$,
+\begin{equation}\label{B}
+ D(z)>\frac{2d}{d+\sqrt{d^2+4z}},\qquad\text{that is}\qquad zD(z)>\frac d2\bigl(\sqrt{d^2+4z}-d\bigr).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Among sets of volume one the ball centred at the origin has the least moment of inertia. Comparison with the unit cube gives $\frac{dR^2}{d+2}=\int_B|x|^2dx\le\frac d{12}$.
+So $48R^2/(d+2)\le4$ in \eqref{dirres}.
+\end{proof}
+
+\subsection*{A larger boundary term}
+The comparison in part (b) is sharp at zero frequency. We use the surplus at other frequencies to control the transition of the Dirichlet function from zero at the boundary towards one in the interior.
+
+\begin{proposition}\label{boundarygain}
+Let $V=1$, $s=(d+2)/(12z)$ and let $h$ be the Cheeger constant
+\[
+ h=\inf_{0\ne f\in C_c^\infty(\Omega)}
+ \frac{\int_\Omega|\nabla f|}{\int_\Omega|f|}\ge\frac dR .
+\]
+Put $m(t)=1-2t^2/5$, $A(t)=(43-32t-8t^2)/25$ and
+\[
+ C=2\int_0^1(1-t)\sqrt{m(t)A(t)}\,dt>\frac{16}{15}.
+\]
+For every $d\ge1$ and $z>0$,
+\[
+ D(z)\ge\max\left\{
+ 1-\left(1-\frac{\pi\ee d}{6z}\right)_+^{p+1},
+ \frac{2}{1+\sqrt{1+4/(C^2 h^2s)}}\right\}.
+\]
+For general volume normalize the mean by $VL_1z^{p+1}$, replace $z$ in the first entry by $zV^{2/d}$ and use $h$ and $s$ as defined on the original domain and energy in the second.
+\end{proposition}
+
+Even with $h=d/R$ the second entry improves the explicit bound in \eqref{dirres} at every energy. Its leading term as $z\to\infty$ is $C(d/R)\sqrt{(d+2)/(12z)}$, a gain by a factor $C$ over that bound and $2C$ over \eqref{goelone}. The domain-dependent minimum in \eqref{dirres} can give more. On the ball the second Weyl coefficient multiplying $d/(R\sqrt z)$ is $L_{1,d-1}/(4L_{1,d})\sim\sqrt{\pi d/8}$, where $L_{1,d}=L_1$. The fraction recovered as $d\to\infty$ increases from $\sqrt{2/(3\pi)}$ to $C\sqrt{2/(3\pi)}$.
+
+\begin{proof}
+The first entry follows from Theorem~\ref{all}, proved below without this proposition. For the second put $Q=s|q|^2$. We first sharpen part (b) to
+\[
+ \Theta^{-1}-1\ge Q+\frac{2Q^2}{5+Q}.
+\]
+Indeed the differential equation there in the new variable has left side
+$\mathcal L g=2Q(1-3Q/(d+2))g'+(1+3Q)g$.
+Take $H=1+Q+2Q^2/(5+Q)$. Then
+\[
+ H^2(\mathcal L(1/H)-1)
+ =(1+3Q)H-H^2-2QH'+\frac6{d+2}Q^2 H'
+ =\frac{24Q^3}{(5+Q)^2}+\frac6{d+2}Q^2 H'\ge0.
+\]
+The same maximum argument gives $g\le1/H$. The coefficient of $Q$ cannot be increased pointwise. Indeed in the original variable $(yg)'=1+y^2(1-(d+3)g)/(1-y^2)$, so integration gives $g=1-Q+o(Q)$.
+
+Take the real part of $u$ in part (a), which can only decrease the quadratic integral since the multiplier is even. Write $v=\min(1,\max(0,u))$ and $\phi(t)=t(1-t)/5$. The test function $w=\phi(v)$ belongs to $H^1_0(\Omega)$ since $\phi(0)=0$. Use the square
+\[
+ \frac{2Q^2}{5+Q}|\widehat u|^2
+ \ge 4Q\Re(\widehat u\,\overline{\widehat w})-2(5+Q)|\widehat w|^2 .
+\]
+Plancherel and the chain rule give
+\begin{align*}
+ D(z)&\ge\int_\Omega\bigl((1-u)^2-10w^2+
+ s(|\nabla u|^2+4\nabla u\cdot\nabla w-2|\nabla w|^2)\bigr)\\
+ &\ge\int_\Omega\bigl(P(v)+s A(v)|\nabla v|^2\bigr),\qquad P(t)=(1-t)^2m(t).
+\end{align*}
+Indeed $\nabla u\cdot\nabla w=\phi'(v)|\nabla v|^2$ and $A=1+4\phi'-2(\phi')^2$. The truncation is made only in the test function before applying Plancherel.
+
+Set $F(t)=2\int_t^1\sqrt{P(r)A(r)}\,dr$. We claim $F(t)\le C P(t)$ on $[0,1]$. In fact $F'/P'$ is positive and decreasing. Its square is
+\[
+ \frac{(5-2t^2)(43-32t-8t^2)}{5(5+2t-4t^2)^2}.
+\]
+With $y=1-t$ its derivative in $t$ has the sign of $16y^4-36y^3-36y^2-9y-18<0$. Thus $F(t)/P(t)$, the average of $F'/P'$ on $[t,1]$ with weight $-P'$, is at most $F(0)/P(0)=C$.
+
+By coarea and the isoperimetric inequality, $h\ge d/R$, since all level sets have volume at most one. The defining inequality for $h$ extends by density to $H^1_0(\Omega)$ since $V=1$. Apply it to $C-F(v)$, which vanishes at $v=0$. For $0<\lambda<1$,
+\[
+ D(z)\ge (1-\lambda^2)\int_\Omega P(v)+\lambda\sqrt s\int_\Omega|\nabla F(v)|
+ \ge (1-\lambda^2)\int_\Omega P(v)+\lambda C h\sqrt s\left(1-\int_\Omega P(v)\right).
+\]
+Choosing $1-\lambda^2=\lambda C h\sqrt s$ gives the second entry.
+
+Finally $\sqrt{mA}$ is concave, since the geometric mean is concave and increasing in each argument and both factors are positive and concave. At $t=j/10$, $0\le j\le10$, lower bounds for $2000\sqrt{mA}$, checked by squaring, are
+\[
+ 2622,\ 2515,\ 2389,\ 2245,\ 2081,\ 1897,\ 1692,\ 1464,\ 1209,\ 913,\ 536 .
+\]
+Linear interpolation and integration against $2(1-t)$ give $C\ge320059/300000>16/15$.
+\end{proof}
+
+\emph{A shift from the Cheeger constant.} Write $J(z)$ for the second entry in Proposition~\ref{boundarygain}. Put $n=p+1$, $E=h^2/4$ and $b=E[1-(1-J(E))^{1/n}]$. Then
+\[
+ R_1(z)\le VL_1(z-b)_+^n .
+\]
+Indeed $\lambda_1\ge E$ by applying the definition of $h$ to squares and using Cauchy--Schwarz. For $z\ge E$, $zJ/(1-J)=C^2h^2(d+2)/(12J)$ increases while $z((1-b/z)^{-n}-1)$ decreases by convexity. They agree at $E$, proving the bound. In a planar strip of width $w$, integration along perpendicular lines gives $h\ge2/w$. Since $J(E)>32/(16+\sqrt{931})>175/256$, this yields $b>7/(16w^2)$. We next retain the lengths of the individual intervals to get a larger shift.
+
+\subsection*{A resolvent comparison and a planar consequence}
+For an open set $G$ of finite positive volume put
+\[
+ L_G(r)=\frac1{|G|}\min_{u\in H^1_0(G)}
+ \int_G\bigl((1-u)^2+r|\nabla u|^2\bigr).
+\]
+For this subsection take $D(z)=1-R_1(z)/(VL_1z^{p+1})$ at arbitrary volume.
+
+\begin{proposition}\label{calibrate}
+With $s,C$ as in Proposition~\ref{boundarygain}, put $a=C\sqrt s$. Then
+\[
+ D(z)\ge L_B(a^2),\qquad
+ D(z)\ge L_\Omega(a^2)\quad\text{if $\Omega$ is convex},
+\]
+where $B$ is the ball of volume $V$. Thus the parameter in the minimum in \eqref{dirres} increases by a factor $C^2$ for convex sets. Suppose that in some fixed direction every interval component of almost every parallel line section of $\Omega$ has length at most $w$. Then
+\[
+ D(z)\ge L_{(0,w)}(a^2)=\frac{\tanh X}{X},\qquad X=\frac{w}{2a}.
+\]
+\end{proposition}
+\begin{proof}
+We prove that on a bounded convex open set $G$ and for $v\in H^1_0(G)$, $0\le v\le1$,
+\[
+ \int_G\bigl(P(v)+s A(v)|\nabla v|^2\bigr)\ge |G|L_G(a^2),
+\]
+using $P,A,F$ from the preceding proof. Let $W$ solve $a^2\Delta W=W$ with $W-1\in H^1_0(G)$. Then $1-W$ minimizes the resolvent integral and $0<W\le1$.
+
+We first show $|a\nabla\log W|\le1$. Each supporting hyperplane gives a lower solution $\exp(-l(x)/a)$, where $l$ is the distance to the plane inside $G$. Indeed it solves the same equation and is at most one on the boundary. Taking a supporting plane at a nearest boundary point gives $W(x)\ge\exp(-\operatorname{dist}(x,\partial G)/a)$. This also gives continuity up to the boundary. On $G\cap(G-y)$ compare $W(x+y)$ with $\exp(|y|/a)W(x)$. The latter dominates on the boundary, since either $x\in\partial G$ or $x+y\in\partial G$. The maximum principle and interchange of the two points give the assertion.
+
+Set $b=a\nabla\log W$. Then $a\operatorname{div}b=1-|b|^2\ge0$. Completing a square and integrating by parts against $C-F(v)\in H^1_0(G)$ gives
+\begin{align*}
+ \int_G(P(v)+s A(v)|\nabla v|^2)
+ &\ge\int_G\bigl((1-|b|^2)P(v)+\sqrt s\,b\cdot\nabla F(v)\bigr)\\
+ &=\int_G(1-|b|^2)\bigl(P(v)+1-F(v)/C\bigr)
+ \ge\int_G(1-|b|^2).
+\end{align*}
+Testing the equation for $W$ with $W^{-1}-1$ gives $\int_G|b|^2=\int_G(1-W)$. Testing with $1-W$ gives $\int_G W=|G|L_G(a^2)$. This proves the comparison.
+
+By scaling, the proof of Proposition~\ref{boundarygain} bounds $VD(z)$ below by the integral on $\Omega$ for some such $v$. A convex open set of finite volume is bounded. For general $\Omega$ rearrange $v$ on $B$. The potential integral is unchanged and the gradient integral cannot increase, by Schwarz symmetrization applied to $\int_0^v\sqrt{A(t)}\,dt$. For the line estimate keep just the directional derivative. Almost every restriction lies in $H^1_0$ of the section by smooth approximation and Fubini. Apply the comparison on each interval and sum. On an interval of length $l$ centred at zero, $W(x)=\cosh(x/a)/\cosh(l/(2a))$. Its average decreases with $l$, proving the result.
+\end{proof}
+
+\begin{corollary}\label{strip}
+Under the line hypothesis of Proposition~\ref{calibrate}, in dimension two,
+\[
+ R_1(z)\le\frac{V}{8\pi}\left(z-\frac{2\pi^2}{3w^2}\right)_+^2,
+ \qquad
+ \frac1k\sum_{j=1}^k\lambda_j\ge\frac{2\pi k}V+\frac{2\pi^2}{3w^2}.
+\]
+\end{corollary}
+\begin{proof}
+Scale to $w=1$. The interval Poincar\'e inequality gives $\lambda_1\ge\pi^2$. At high energy $z\ge12\pi^2$, Proposition~\ref{calibrate} with $C$ decreased to $16/15$ gives
+\[
+ \frac{zD(z)}2\ge\frac{16}{15}\sqrt{\frac z3}\tanh\left(\frac{15}{32}\sqrt{3z}\right)
+ >\frac{32\pi}{15}\cdot\frac{99}{100}>\frac{2\pi^2}3 .
+\]
+This suffices since $1-2b/z\le(1-b/z)^2$ for $b=2\pi^2/3$.
+
+For $\pi^2<z<12\pi^2$ write $z=\pi^2(1+s^2)$ and choose $h=\pi^2s^2/3$. The pointwise inequality
+\[
+ u_+\le\frac{2}{3\sqrt{3h}}(u+h)_+^{3/2}
+\]
+is exact at $u=2h$. Thus we can use the lifting inequality of Geisinger, Laptev and Weidl \cite[(11), p.~94]{GLW} at order $3/2$. It bounds $R_{3/2}(z+h)$ by $3/16$ times the integral over the transverse coordinate of the sum of the second means on the interval components. For unbounded sets apply it first on intersections with increasing balls and use Dirichlet exhaustion.
+
+Put $q=(z+h)/\pi^2=1+4s^2/3<16$. On a component of length $l\le1$ the second mean divided by $\pi^4 l$ is
+\[
+ F(l)=l^{-1}\sum_{j\ge1}(q-j^2/l^2)_+^2 .
+\]
+It is nondecreasing. Indeed, for $y=ql^2$ between $n^2$ and $(n+1)^2$,
+\[
+ l^6 F'(l)=\sum_{j=1}^n(y-j^2)(5j^2-y).
+\]
+The right side is concave on each such interval and its values at $y=0,1,4,9,16$ are $0,0,3,23,86$. Thus the component sum after integration is at most $\pi^4 V F(1)$.
+
+We have proved $R_1(z)/V\le\pi^3 F(1)/(8s)$. It remains to check $9F(1)\le s(3s^2+1)^2$. With $n=\lfloor\sqrt q\rfloor$ the difference is
+\[
+ G_n=s(3s^2+1)^2-\sum_{j=1}^n(4s^2-3(j^2-1))^2 .
+\]
+For $n=1$ this is $s(s-1)^2(9s^2+2s+1)$. For $n=2,3$ put $r=s-n$. Expansion gives
+\begin{align*}
+ G_2&=33+57r+r^2(60+110r)+r^4(58+9r),\\
+ G_3&=183+208r+r^2(156+240r)+r^4(87+9r).
+\end{align*}
+All three groups in each row are nonnegative since $r\ge-1/2$ for $n=2$ and $r\ge\sqrt6-3>-3/5$ for $n=3$. This proves the first assertion. The second follows by Legendre duality.
+\end{proof}
+
+\emph{A limit of order reduction.} Even knowing the order-$3/2$ bound for unit sections at every energy cannot by itself improve the shift $2\pi^2/3$ for general positive measures. Indeed the measure $\mu=(\pi/3)\delta_{4\pi^2/3}$ satisfies
+\[
+ \int (E-\lambda)_+^{3/2}\,d\mu(\lambda)
+ \le \tfrac3{16}(E-\pi^2)_+^2
+ \le \tfrac3{16}\sum_{j\ge1}(E-\pi^2j^2)_+^2 .
+\]
+The ratio in the first inequality is maximal at $E=7\pi^2/3$, where equality holds. Yet at $z=2\pi^2$ its first mean is exactly $(z-2\pi^2/3)^2/(8\pi)$. This measure need not come from a domain.
+
+\emph{Higher orders.} For $\sigma\ge3/2$, Geisinger, Laptev and Weidl \cite[Remark~3.2, (9), p.~93]{GLW} give the shift $1/w^2$. Their lifting inequality used above gives more. In the plane it bounds $R_\sigma$ by $L_{\sigma,1}$ times the integral over the transverse coordinate of the sum of the interval means of order $\sigma+1/2$. Since $L_{\sigma,1}L_{\sigma+1/2,1}=L_{\sigma,2}$, every interval shift at that order passes to the plane. Conversely, on rectangles of width one and length tending to infinity the same integral bound per unit length becomes an equality in the limit, by Riemann summation over longitudinal modes. This limit holds at every positive order.
+
+At $\sigma=3/2$ the resulting sharp shift is $89\pi^2/(125w^2)$. To see this, take the unit interval and energy $\pi^2 t^2$. For $b=89/125$ we need
+\[
+ \sum_{j\ge1}(t^2-j^2)_+^2\le\tfrac8{15}(t^2-b)_+^{5/2}.
+\]
+For $1<t\le2$ the ratio $(t^2-1)^2/(t^2-b)^{5/2}$ has maximum $8/15$ at $t^2=5-4b$, giving sharpness. For $t=n+r$, $n\ge2$ an integer and $0\le r<1$, the right side is at least $8t^5/15-t^3$ by convexity. Subtracting the sum from this lower bound gives
+\[
+ \frac{n^3(n-2)}2+\frac n{30}
+ +\frac{nr}3\big(n(6n-7)+(3n-8)r\big)
+ +\frac{4n^2-3}3r^3+\frac{5n}3r^4+\frac8{15}r^5>0 .
+\]
+
+For $1<\sigma<3/2$ integration of Corollary~\ref{strip} gives the shift $2\pi^2/(3w^2)$.
+
+\begin{proposition}\label{rectanglemean}
+On a rectangle of sides $w,L$ and area $V$, for every $k\ge1$,
+\[
+ \frac1k\sum_{i=1}^k\lambda_i\ge \frac{2\pi k}{V}+\frac{\pi^2-c_k}{w^2},
+ \qquad c_k=\frac{6k^2}{(k+1)(2k+1)}.
+\]
+Equality holds exactly when $L/w=\pi k/c_k$. The best uniform shift for $R_1$ on these rectangles is $(\pi^2-3)/w^2$.
+\end{proposition}
+\begin{proof}
+Scale to $w=1$. First we prove the uniform shift. For each transverse mode the longitudinal sum is a right Riemann sum of a decreasing function. Hence
+\begin{equation}\label{rectintegral}
+ \frac{R_1(z)}L\le\frac1\pi\sum_{j\ge1}\int_0^\infty (z-\pi^2j^2-y^2)_+\,dy
+ =\frac2{3\pi}\sum_{j\ge1}(z-\pi^2j^2)_+^{3/2}
+ \le\frac1{8\pi}(z-\pi^2+3)_+^2 .
+\end{equation}
+The first inequality becomes equality as $L\to\infty$. The last is exact at $z=\pi^2+9$, which proves optimality.
+
+To prove the last inequality put $t=\sqrt z/\pi$, $b=1-3/\pi^2$ and $f(x)=(t^2-x^2)_+^{3/2}$ for $x\ge0$. We need $\sum_{j\ge1}f(j)\le(3\pi/16)(t^2-b)_+^2$. The sum vanishes for $t\le1$. For $1<t\le2$ only the first mode contributes, and $u^{3/2}/(u+3/\pi^2)^2$ with $u=t^2-1$ has maximum $3\pi/16$ at $u=9/\pi^2$.
+
+For $t\ge2$ integrate twice by parts on each unit interval. The derivative $f'$ is absolutely continuous even across $t$, and decreases from zero to $-3t^2/2$ at $t/\sqrt2$ before returning to zero. Thus, writing $\{x\}$ for the fractional part,
+\[
+ \sum_{j\ge1}f(j)+\frac{t^3}2-\frac{3\pi t^4}{16}
+ =\frac12\int_0^\infty\{x\}(1-\{x\}) f''(x)\,dx
+ \le\frac18\int_0^\infty(f'')_+\,dx=\frac{3t^2}{16}.
+\]
+It remains to check $8t-3\ge3\pi(2b-b^2/t^2)$. The difference has derivative $8-6\pi b^2/t^3>0$ and is positive at $t=2$ by $0<b<7/10$ and $\pi<22/7$.
+
+To recover the dependence on $k$, let $n_j$ count the states in transverse mode $j$ among the first $k$, breaking ties arbitrarily. Put
+\[
+ p_j=n_j/k,\qquad Q=\sum_j p_j^3,\qquad T=\pi^2\sum_j j^2p_j .
+\]
+We claim $T\ge\pi^2-3+3/Q$. Indeed for $r>0$ retain only $0\le y\le rp_j$ in each integral in \eqref{rectintegral} and drop the positive part. This gives
+\[
+ r(z-T)-r^3Q/3\le (z-\pi^2+3)_+^2/8.
+\]
+Taking $z=\pi^2-3+4r$ gives $T\ge\pi^2-3+2r-r^2Q/3$. Set $r=3/Q$.
+
+In the discrete sum each occupied mode uses longitudinal indices $1,\ldots,n_j$. Since $\sum_{m=1}^n m^2/n^3$ decreases with $n$, we have $\sum_{m=1}^{n_j}m^2\ge n_j^3/c_k$. With $x=\pi k/L$ this yields
+\[
+ \frac1k\sum_{i=1}^k\lambda_i-2x
+ \ge T+\frac{Qx^2}{c_k}-2x
+ \ge T-\frac{c_k}Q
+ \ge \pi^2-c_k+(3-c_k)(1/Q-1).
+\]
+Since $c_k<3$ and $Q\le1$, equality requires $Q=1$, $T=\pi^2$ and $x=c_k$. Conversely at $x=c_k$ the first $k$ states all lie in the first transverse mode, since $\pi^2+c_k^2<4\pi^2$. All inequalities are then equalities.
+\end{proof}
+
+The uniform rectangle shift also holds on any open set of area $V$ that packs a strip of width $w$ with density one. Indeed, if $N$ disjoint congruent copies fit in a $w$ by $L_N$ rectangle, Dirichlet bracketing gives
+\[
+ N R_1(z)\le\frac{wL_N}{8\pi}\left(z-\frac{\pi^2-3}{w^2}\right)_+^2 .
+\]
+Let $NV/(wL_N)\to1$. In particular this works for any parallelogram or triangle with altitude $w$. Translates of the parallelogram along its base leave only bounded end regions, and two copies of a triangle form a parallelogram.
+
+For the full class in Corollary~\ref{strip} this leaves the optimal first-mean shift between $2\pi^2/(3w^2)$ and $(\pi^2-3)/w^2$. Does the rectangle value hold throughout this class?
+
+\section{Proof of Theorem~\ref{shift}}\label{elementary}
+At low energy we compare the Riesz mean with the heat trace.
+
+\begin{lemma}\label{lowlemma}
+Put $n=p+1$ and $m=n+1$, let $V=1$, and let $Y$ be gamma distributed with shape $m+1$ and unit scale. For all $z,t>0$,
+\begin{equation}\label{lowgen}
+ \frac{R_1(z)}{L_1z^n}\le\frac{(1+1/n)^n}2\,\frac{(4\pi t)^pZ(t)}{\mathbb P(Y\ge tzm/n)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $R_2(v)/v^{p+2}$ is nondecreasing by \cite[Theorem~2.3]{HH}, which passes to open sets of finite volume
+by exhaustion. In the identity
+\begin{equation}\label{laplace}
+ Z(t)=\frac{t^3}2\int_0^\infty R_2(v)\ee^{-tv}\,dv
+\end{equation}
+retain $v\ge w$ and apply the monotonicity. This gives
+\[
+ \frac{R_2(w)}{L_2 w^{p+2}}\,\mathbb P(Y\ge tw)\le(4\pi t)^p Z(t).
+\]
+Put $h=z/n$ and $w=z+h=zm/n$. Then $R_1(z)\le R_2(w)/(4h)$, because $(x+h)^2\ge4xh$ for $x\ge0$. Since $L_2/L_1=2/m$, the factors combine to $\frac{L_2w^m}{4hL_1z^n}=\frac12(m/n)^n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shift}]
+Put $z_0=\frac1{16}(d+2)(5d+2)$, so that $\sqrt{d^2+4z_0}=\frac{3d+2}2$.
+
+\emph{High energies, $z\ge z_0$.} By \eqref{B} we have $zD(z)\ge\frac d2\cdot\frac{d+2}2=\frac d2(p+1)$. Bernoulli's inequality gives
+$1-D(z)\le1-(p+1)\frac d{2z}\le(1-\frac d{2z})^{p+1}$, which is \eqref{one}. In dimension one $z_0=\frac{21}{16}<\pi^2\le\lambda_1$, so this covers all energies.
+
+\emph{Low energies, $d\ge2$ and $\lambda_1<z<z_0$.}
+Take $t=n/z$ in Lemma~\ref{lowlemma}, so that $tzm/n=m$, and use \eqref{heat}.
+Then $\mathbb P(Y\ge m)\ge\frac12$. Indeed the
+density at $m+x$ dominates that at $m-x$ for $0<x<m$ since
+$\log((1+x/m)/(1-x/m))\ge2x/m$. Thus
+\[
+ \frac{R_1(z)}{L_1 z^{p+1}}
+ \le (1+1/n)^n\ee^{-\beta dt}
+ \le \exp(1-\beta dt)\le \exp\bigl(-(\beta-\tfrac34)dt\bigr).
+\]
+In the last step $dt=d(p+1)/z\ge8d/(5d+2)\ge\frac43$. Since $z>4d$, we have
+$-(p+1)\log(1-\frac d{2z})\le\frac{dt/2}{1-1/8}=\frac47dt$, and $\beta-\frac34>\frac47$.
+This proves \eqref{one} in the remaining range.
+\end{proof}
+
+\section{The sharp uniform shift}\label{lastsec}
+In this section we prove Theorem~\ref{all}. Let $V=1$, $n=p+1$, $m=p+2$, $\kappa=\pi\ee$ and
+\[
+ T(t)=(4\pi t)^pZ_B(t),\qquad S(z)=\frac{R_1(z)}{L_1z^n}=1-D(z).
+\]
+By Luttinger's inequality \cite{L,BLL}, \cite[Corollary~6]{Fra}, $(4\pi t)^pZ(t)\le T(t)$ for every $\Omega$. For the zeros of Bessel functions we use the estimate of Qu and Wong \cite{QW},
+\begin{equation}\label{qw}
+ j_{\nu,k}>\nu+\alpha_k(\nu/2)^{1/3}\qquad(\nu>0),
+\end{equation}
+where $0<\alpha_1<\alpha_2<\cdots$ are the zeros of $\operatorname{Ai}(-x)$.
+
+\subsection{The heat trace of the ball}
+\begin{lemma}\label{explicit}
+Let $d\ge3$, $\tau=t/R^2$, $Q=(d-2)(d-3)(d-4)/24$, $\alpha=\alpha_1$ and $X>0$. Put
+\[
+ w=(4\tau^3X^2)^{1/3},\qquad s=\tfrac23\alpha w,\qquad r=Q/X,\qquad g=\tfrac d2-1+r-s .
+\]
+If $w\ge1.9$ and $g>0$, then
+\[
+ T(t)\le\frac{2(4\pi t)^{d/2}}{\Gamma(d-1)}\,1.3\,\ee^{-\alpha w-r}X^{s-r}
+ \Bigl(\tfrac12\tau^{-g-1/2}\,\Gamma(g+\tfrac12)+\bigl(\tfrac g{\ee\tau}\bigr)^{g}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+The eigenvalues of $B$ are $j_{\nu,k}^2/R^2$ with $\nu=l+p-1$, $l\ge0$, and multiplicity
+\[
+ \frac{2\nu}{(d-2)!}\prod_{i=1}^{d-3}(l+i)=\frac{2\nu}{(d-2)!}\prod_{|j|\le p-2}(\nu+j)\le\frac{2\nu^{d-2}}{(d-2)!}\,\ee^{-Q/\nu^2},
+\]
+where $j$ runs through $p-2,p-3,\dots,2-p$. Here we paired $\pm j$ and used $\sum_{j>0}j^2=Q$. By \eqref{qw}
+$j_{\nu,k}^2\ge\nu^2+2^{2/3}\alpha_k\nu^{4/3}$. Put $w(\nu)=2^{2/3}\tau\nu^{4/3}=w\cdot(\nu^2/X)^{2/3}$. We claim
+\begin{equation}\label{airysum}
+ \sum_k\ee^{-\alpha_kw(\nu)}\le1.3\,\ee^{-\alpha w}\bigl(w(\nu)/w\bigr)^{-\alpha w}=1.3\,\ee^{-\alpha w}(\nu^2/X)^{-s}.
+\end{equation}
+For $w(\nu)\ge0.9$ the sum is at most $1.3\,\ee^{-\alpha w(\nu)}$. It suffices to check this at $0.9$, since the ratio decreases. We give a short phase estimate.
+
+We first bound $2.338<\alpha<2.339$ without tabulated zeros.
+For the Dirichlet operator $H=-\partial_x^2+x$ on the positive half-line
+take $v=P(x)\ee^{-x^2/4}$ with
+\[
+ 10^5 P(x)=x(100000-264x-12971x^2+7090x^3-1467x^4+139x^5).
+\]
+Writing $\mu=\langle Hv,v\rangle/\|v\|^2$, we get
+$2.33810<\mu<2.33812$ and
+$\|(H-2.338)v\|^2/\|v\|^2<10^{-5}$.
+Indeed replace $P$ by $-P''+xP'+(1/2+x-x^2/4)P$ for $Hv$ and
+integrate polynomials against $\ee^{-x^2/2}$ using
+$I_0=\sqrt{\pi/2}$, $I_1=1$, $I_{j+2}=(j+1)I_j$.
+The three integrals $\|v\|^2,\langle Hv,v\rangle,\|(H-2.338)v\|^2$
+are within $10^{-6}$ of $1.000239,2.338668,0.0000075$ respectively.
+Neumann bracketing at $5/2$ gives $\alpha_2\ge5/2$.
+Indeed the second mixed eigenvalue on the left is at least $(3\pi/5)^2$
+and the potential on the right is at least $5/2$.
+Averaging $(H-\alpha)(H-5/2)\ge0$ in $v$ gives
+$(\mu-\alpha)(5/2-\mu)<10^{-5}$, proving the bounds.
+
+Put $a=2.35$. By Sturm comparison the $j$th positive zero of the solution of
+$y''+(x+a)y=0$, $y(0)=0$, $y'(0)=1$, is at most $\alpha_{j+1}-\alpha$.
+With $s=2(x+a)^{3/2}/3$, $s_0=2a^{3/2}/3$, the function $Y=(x+a)^{1/4}y$ satisfies
+$Y''+(1+5/(36s^2))Y=0$ in $s$. The angle of $(Y',Y)$ starts at zero and has derivative between $1$ and $1+5/(36s^2)$. At angle $j\pi$ we therefore have
+\[
+ s\ge s_0+j\pi-\frac5{36}\left(\frac1{s_0}-\frac1{s_0+j\pi}\right).
+\]
+Using $s_0>2.401$ and $\pi>3.14159$, the first three gaps exceed $1.737,3.168,4.433$ respectively, by cubing. Their exponentials at $0.9$ sum to less than $.210+.058+.019$.
+
+For $j\ge4$ omit the positive fraction in the bound for $s$. The resulting upper bound on the exponential is convex in $j$, so its sum is at most the integral from $3.5$ to infinity. Changing variables to $v=(3s/2)^{2/3}$ gives a lower endpoint above $7.36$. By the tangent to the square root this tail is at most
+\[
+ \frac{\sqrt{7.36}\,\ee^{-.9(7.36-a)}}{.9\pi}
+ \left(1+\frac1{1.8\cdot7.36}\right)<.012 .
+\]
+The exponential comparisons follow by summing the positive series for $\exp(x)$ through degree twelve. This proves the factor $1.3$. Now
+$x\ge1+\log x$ with $x=w(\nu)/w$ gives the claim. For $w(\nu)<0.9$ the sum is the trace of $\exp(-w(\nu)(-\partial_x^2+x))$ on
+the half-line with a Dirichlet condition. By the Golden--Thompson inequality it is at most $1/(2\sqrt\pi\,w(\nu)^{3/2})$. Since $\alpha w>3/2$, it suffices
+to compare this with \eqref{airysum} at $w(\nu)=0.9$. The right side there increases with $w$, so $w=1.9$ is the worst case, where the left side is below $.34$ and the right side exceeds $.37$ by $\log(19/9)>.74$ and $\alpha<2.35$. In the same way $\ee^{-Q/\nu^2}\le\ee^{-r}(\nu^2/X)^r$. Hence
+\[
+ Z_B(t)\le\frac2{(d-2)!}\,1.3\,\ee^{-\alpha w-r}X^{s-r}\sum_{l\ge0}\nu^{2g}\ee^{-\tau\nu^2}.
+\]
+The points $\nu$ have spacing one and the summand is unimodal, so the sum is at most its integral over $(0,\infty)$ plus its maximum.
+\end{proof}
+
+In moderate dimensions we use linear lower bounds for the eigenvalues. Let $c=1.855$, $F(\nu)=(\nu+c\nu^{1/3})^2$ and
+\[
+ M_d=\frac1{2\pi\ee}\exp\Bigl(\frac{\log\pi d}d+\frac1{3d^2}\Bigr),\qquad\text{so that}\qquad R^2\le dM_d
+\]
+by Stirling's formula. Since $2^{1/3}c<\alpha_1$, \eqref{qw} gives $j_{\nu,1}^2\ge F(\nu)$.
+
+\begin{lemma}\label{linear}
+Let $d$ belong to the first column of a row of Table~\ref{rows}. The eigenvalue of $B$ with angular degree $j\ge0$ and radial index $k\ge1$ is at least $Ad+Sj+53(k-1)$. Moreover $\lambda_1(B)>5.7\,d$ for $11\le d\le18$
+and $\lambda_1(B)>5.37\,d$ for $19\le d\le44$.
+\end{lemma}
+\begin{table}[ht]
+\small
+\begin{tabular}{ccccccccccccc}
+$d$ & $z/d$ & $t$ & $S$ & $A$ & $h$ & \multicolumn{2}{c}{$P$ at the ends} & \multicolumn{2}{c}{slopes of $\mathcal L,\mathcal U$} & \multicolumn{2}{c}{$\mathcal L,\mathcal U$ at the left end}\\\hline
+11--18 & 6--10 & 0.070 & 26 & 5.29 & 0.17 & 5.393 & 5.294 & 0.122 & 0.166 & 0.074 & 0.041\\
+19--44 & 5.5--10 & 0.072 & 26 & 4.75 & 0.19 & 5.269 & 4.765 & 0.075 & 0.119 & 0.130 & 0.101\\
+15--23 & 10--14 & 0.042 & 32 & 3.52 & 0.37 & 3.741 & 3.538 & 0.088 & 0.109 & 0.128 & 0.118\\
+24--44 & 10--14 & 0.042 & 32 & 3.05 & 0.37 & 3.511 & 3.065 & 0.068 & 0.088 & 0.449 & 0.447\\
+24--44 & 14--18 & 0.030 & 36 & 1.31 & 0.50 & 1.787 & 1.321 & 0.058 & 0.070 & 0.191 & 0.197\\
+33--44 & 18--23.5 & 0.023 & 40 & $-0.93$ & 0.62 & $-0.677$ & $-0.916$ & 0.049 & 0.059 & 0.379 & 0.406
+\end{tabular}
+\medskip
+\caption{Parameters for $11\le d\le44$. The last six columns are lower bounds.}\label{rows}
+\end{table}
+\begin{proof}
+\emph{(a) Reduction to the ends of the range of $d$.} Put $\rho=1/d$, $x=\frac12+j/d$ and
+\[
+ f=x-\rho+c\rho^{2/3}(x-\rho)^{1/3},\qquad g=\rho\log\frac\pi\rho+\frac{\rho^2}3 .
+\]
+With $\nu=\frac d2-1+j$ we have $F(\nu)/(d^2M_d)=2\pi\ee f^2\ee^{-g}$. Fix $x\in[\frac12,1.55]$ and let $\rho$ vary in $[\frac1{44},\frac1{11}]$. Then $\log(f^2\ee^{-g})$ is concave. Its second derivative is
+$2f''/f-2(f'/f)^2+\frac1\rho-\frac23$, and with $\eta=(\rho/(x-\rho))^{1/3}$ we find
+\[
+ -\frac{2\rho f''}f=\frac{4c}{9\rho^{1/3}(x-\rho)^{2/3}}\cdot\frac{(1+\eta^3)^2}{1+c\eta^2}\ge\frac{4c\cdot11^{1/3}}{9\cdot1.55^{2/3}}\cdot\frac34>1 .
+\]
+Here $(1+\eta^3)^2\ge\frac34(1+c\eta^2)$, since $\frac34c\eta^2-2\eta^3\le(\frac34c)^3/27<\frac14$. So for fixed $x$ the minimum of $F(\nu)/(d^2M_d)$ over a range of dimensions is attained at an end. For $x\ge1.55$ the derivative of $F(\nu)/(d^2M_d)$ in $x$ exceeds $40$,
+since it is at least $(2v+\frac83 c v^{1/3}44^{-2/3})/M_{11}$
+with $v=1.55-1/11$.
+Since $S\le40$, the inequality $F(\nu)\ge d^2M_d(A+Sj/d)$ holds in a whole row for all $j\ge0$ if it holds at the two end dimensions for all real $j\ge0$.
+
+\emph{(b) The end dimensions.} We have $F''(\nu)=2+\frac89c\nu^{-2/3}-\frac29c^2\nu^{-4/3}\ge2$ for $\nu\ge4.5$. Let $\nu_*=\frac d2-1+hd$. Taylor's formula at $\nu_*$ and completing the square give
+\[
+ \frac{F(\nu)}{d^2M_d}-\frac{Sj}d\ \ge\ P:=\frac{F(\nu_*)}{d^2M_d}-Sh-\frac{M_d}4\Bigl(\frac{F'(\nu_*)}{dM_d}-S\Bigr)^2 .
+\]
+The table shows that $P>A$ at both ends. This proves the bound for $k=1$. For the first eigenvalue take $x=\frac12$ and the dimensions $11$, $18$, $19$ and $44$.
+
+\emph{(c) Radial indices.} The function $\sqrt r\,J_\nu(r)$ solves $f''+(1-(\nu^2-\frac14)/r^2)f=0$. So consecutive positive zeros of $J_\nu$ are at least $\pi$ apart, and $j_{\nu,k}^2\ge j_{\nu,1}^2+(k-1)\pi(2j_{\nu,1}+\pi)$. Since $j_{\nu,1}^2\ge5.37\,dR^2$ and $M_d$ decreases,
+\[
+ \frac{\pi(2j_{\nu,1}+\pi)}{R^2}\ge\pi\Bigl(2\sqrt{\frac{5.37}{M_{11}}}+\frac\pi{44M_{11}}\Bigr)>53 .\qedhere
+\]
+\end{proof}
+
+\subsection{High and low energies}
+For a shift $b>0$ and $z>b$ put
+\[
+ y(z)=\Bigl(1-\frac bz\Bigr)^n,\qquad \Lambda(z)=\frac{12zR^2}{d^2(d+2)},
+\]
+and let $J(z)$ be the minimum in \eqref{dirres} for the ball $B$. By part (c) of the proof of Proposition~\ref{goel}, $D(z)\ge J(z)$ for every $\Omega$.
+\begin{lemma}\label{ends}
+Let $d\ge2$, $V=1$ and $z_1>b>0$. Suppose that
+\[
+ \textup{(L)}\quad n\lambda_1(B)\ge(n-1)z_1+b\qquad\text{and}\qquad \textup{(H)}\quad J(z_1)\ge1-y(z_1).
+\]
+Then $R_1(z)\le L_1(z-b)_+^{n}$ for all $\Omega$ and all $z>0$. Condition \textup{(H)} alone gives this for all $z\ge z_1$. Condition \textup{(L)} alone gives it for all $z\le z_1$, if it holds at $z_1$.
+Each of the following implies \textup{(H)}, with $y=y(z_1)$, $\Lambda=\Lambda(z_1)$ and $a=\frac{d+4}9$:
+\[
+ \textup{(i)}\ \ \Lambda\le\frac y{(1-y)^2};\qquad
+ \textup{(ii)}\ \ \Psi\Bigl(\frac1y-1\Bigr)\le1,\quad \Psi=\frac{4a^2}{d(d+4)}+\frac{d\Lambda}{d+2}\Bigl(1-\frac{4a}{d+4}+\frac{8a^2}{(d+4)(d+6)}\Bigr).
+\]
+\end{lemma}
+\begin{proof}
+By (L) and the Faber--Krahn inequality $\lambda_1\ge\lambda_1(B)>b$, so there is nothing to prove for $z\le b$. For $b<z\le z_1$ each quotient $(z-\lambda_i)_+/(z-b)^n$ is nondecreasing in $z$. Where it is positive, its derivative has the sign of
+$n\lambda_i-(n-1)z-b\ge0$. This proves the claim for $z\le z_1$.
+
+For $z\ge z_1$ it suffices that $J(z)\ge1-y(z)$. Let $v\in H^1_0(B)$ with $\int v=1$. Minimizing \eqref{dirres} over the multiples of $v$ gives $1-(\int v^2+s\int|\nabla v|^2)^{-1}$, and functions of mean zero give at least one. Hence
+\[
+ \frac{zJ(z)}{1-J(z)}=\inf_{\int v=1}\Bigl(\frac{d+2}{12}\int_B|\nabla v|^2+z\Bigl(\int_Bv^2-1\Bigr)\Bigr).
+\]
+This is nondecreasing in $z$, since $\int v^2\ge1$ by the Cauchy--Schwarz inequality. On the other hand $z(1-y)/y=b\,\bigl((1-x)^{-n}-1\bigr)/x$ with $x=b/z$. This is $b$ times a secant slope of a convex function, so it decreases in $z$. Therefore $J\ge1-y$ persists from $z_1$ to all larger $z$.
+
+(i) By \eqref{dirres}, $J>D_0=2/(1+\sqrt{1+4\Lambda})$, which satisfies $(1-D_0)/D_0^2=\Lambda$. As $t\mapsto(1-t)/t^2$ decreases on $(0,1]$, condition (i) gives $D_0\ge1-y$.
+
+(ii) The field $F(x)=x\bigl(1+a(|x|^2/R^2-1)\bigr)$ equals $x$ on $\partial B$. For $w=1-v$ with $v\in H^1_0(B)$ the divergence theorem gives $d=\int_B(w\operatorname{div}F+F\cdot\nabla w)$, so
+\[
+ d^2\le\int_B\bigl(w^2+s|\nabla w|^2\bigr)\int_B\bigl((\operatorname{div}F)^2+s^{-1}|F|^2\bigr).
+\]
+Since $\int_B(|x|/R)^{2j}=\frac d{d+2j}$, the last integral is $d^2(1+\Psi)$. Hence $J\ge(1+\Psi)^{-1}$, which is at least $1-y$ by (ii).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{all}}
+\begin{proof}
+The optimality of $\pi\ee/6$ was shown in the introduction.
+
+\emph{Dimension one.} P\'olya's inequality gives $\lambda_i\ge\pi^2i^2$, and
+$\frac1k\sum_{i\le k}\pi^2i^2-\frac{\pi^2k^2}3=\pi^2\bigl(\frac k2+\frac16\bigr)\ge\frac{2\pi^2}3>\beta$.
+
+\emph{Dimensions $2\le d\le10$.} Put $\beta'=1.424>\beta$. Lemma~\ref{ends} applies with $b=\beta'd$ and $z_1=7.8\,d$. Rayleigh's formula
+\[
+ s_4:=\sum_kj_{p-1,k}^{-8}=\frac{5p+6}{256\,p^4(p+1)^2(p+2)(p+3)}
+\]
+gives the lower bound $\lambda=s_4^{-1/4}/R^2$ for $\lambda_1(B)=j_{p-1,1}^2/R^2$. The table shows lower bounds for the slack ${n\lambda-(n-1)z_1-b}$ in (L) and upper bounds for the left side of (ii).
+\begin{center}
+\begin{tabular}{lccccccccc}
+$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\hline
+slack in (L) $>$ & 17.8 & 24.6 & 29.5 & 32.2 & 32.5 & 30.2 & 25.2 & 17.4 & 6.6\\
+left side of (ii) $<$ & 0.66 & 0.68 & 0.70 & 0.74 & 0.78 & 0.82 & 0.87 & 0.92 & 0.98
+\end{tabular}
+\end{center}
+
+\emph{The gamma tail.} From now on we also use \eqref{lowgen}. Let $r\ge1$. The density of $Y$ at $m$ is at least $(2\pi m)^{-1/2}\ee^{-1/(12m)}$.
+To the right of $mr$ its logarithm falls by at most $(1-\frac1r)x+x^2/(2m)$ over a distance $x$. With $b=(1-\frac1r)\sqrt m$ and $\int_0^\infty\ee^{-bx-x^2/2}dx\ge2/(b+\sqrt{b^2+4})$, this gives
+\begin{equation}\label{tail}
+ -\log\bigl(2\,\mathbb P(Y\ge mr)\bigr)\le m(r-1-\log r)+\frac1{12m}+\tfrac12\log2\pi-\log2+\operatorname{arsinh}\frac b2 .
+\end{equation}
+For the integral bound, write $M=\int_0^\infty\ee^{-bx-x^2/2}dx$.
+In $M^2$ replace $x^2+y^2$ by $(x+y)^2$ and integrate at fixed
+$x+y$ to obtain $M^2\ge\int_0^\infty x\ee^{-bx-x^2/2}dx=1-bM$.
+For $r\le1$ we have $\mathbb P(Y\ge mr)\ge\frac12$, since the median of $Y$ exceeds $m$.
+
+\emph{Dimensions $11\le d\le44$.} Write $z=wd$. We prove the claim again with $\beta'$ in place of $\beta$. Let $d$ and $w$ lie in the ranges of a row of Table~\ref{rows}, $d_1\le d\le d_2$ and $w_1\le w\le w_2$. The multiplicities $\mu_j$ of the spherical harmonics
+satisfy $\sum_j\mu_jq^j=(1-q^2)(1-q)^{-d}$, since a homogeneous polynomial of degree $j$ is $|x|^2$ times one of degree $j-2$ plus a harmonic one. With $q=\ee^{-tS}$ Lemma~\ref{linear} gives
+\[
+ \log T(t)\le C-dH,\qquad C=\log\frac{1-q^2}{1-\ee^{-53t}},\qquad H=tA+\log(1-q)-\tfrac12\log(4\pi t).
+\]
+Since $n\log(1+\frac1n)<1$, the claim follows from \eqref{lowgen} and
+\begin{equation}\label{concave}
+ dH-C-1+n\log\Bigl(1-\frac{\beta'}w\Bigr)+\log\bigl(2\,\mathbb P(Y\ge mtwd/n)\bigr)\ge0 .
+\end{equation}
+For fixed $d$ the left side is concave in $w$, since the density of $Y$ is log-concave and hence so is its tail. So it is enough to take $w=w_1$ and $w=w_2$. Put $\eta=tw_2d_2/(\frac{d_2}2+1)$. In each row $\eta>1>tw_1d_2/(\frac{d_2}2+1)$. At $w_1$ the last term
+is nonnegative. At $w_2$ it is at least $-W-mI$ by \eqref{tail} and $\operatorname{arsinh}x\le x$, where
+\[
+ I=\eta-1-\log\eta,\qquad W=\tfrac12\log2\pi-\log2+\frac1{12(\frac{d_1}2+2)}+\frac12\Bigl(1-\frac1\eta\Bigr)\sqrt{\tfrac{d_2}2+2} .
+\]
+Hence it suffices that the two affine functions of $d$
+\[
+ \mathcal L=dH-C-1+n\log\Bigl(1-\frac{\beta'}{w_1}\Bigr),\qquad \mathcal U=dH-C-1+n\log\Bigl(1-\frac{\beta'}{w_2}\Bigr)-W-mI
+\]
+are positive. The table shows that they are positive at $d_1$ and increase.
+
+For each $d$ the ranges of $w$ in the table form one interval. Below it we use Lemma~\ref{ends} with $b=\beta'd$ and (L), since $n\lambda_1(B)/d>(n-1)w_1+\beta'$ by Lemma~\ref{linear}. This condition is affine in $d$. Above it we use (i) at the upper end $w$, with $dM_d$ in place of $R^2$. With $\theta=-\log(1-\beta'/w)$ this reads
+\[
+ \frac{48\,wM_d}{d+2}\,\sinh^2\frac{(d+2)\theta}4\le1 .
+\]
+Since $x\coth x\ge1$, the logarithmic derivative of the left side in $d$ is at least $\frac1{d+2}-\frac{\log\pi d-1}{d^2}-\frac2{3d^3}>0$. So it is enough to check $(d,w)=(14,10)$, $(23,14)$, $(32,18)$ and $(44,23.5)$, where the left side is less than $0.992$.
+
+\emph{Dimensions $d\ge45$.} For $z>\lambda_1\ge\kappa d/2$ put
+\[
+ a=\beta d/z<\tfrac13,\qquad t=\frac n{z-\beta d},\qquad u=\kappa dt,\qquad U=u/\sqrt d.
+\]
+Then $u/6=na/(1-a)$ and $u<3n$. The target satisfies $(1-a)^n\ge\ee^{-u/6}$.
+
+\emph{Step 1, $u\le8.5$.} Stirling's formula gives $R^2\le(1+\varepsilon)d/(2\kappa)$ with $1+\varepsilon=\exp(\frac{\log\pi d}d+\frac1{3d^2})$. By Lemma~\ref{ends} with $b=\beta d$ it is enough to have (i).
+Since $(1-a)^n\ge\ee^{-u/6}$ and $y\mapsto y/(1-y)^2$ increases, this follows from $4\Lambda(z)\sinh^2(u/12)\le1$. With $z=\frac{\kappa dn}u\bigl(1+\frac u{6n}\bigr)$ the condition follows from
+\[
+ 12(1+\varepsilon)\Bigl(1+\frac u{6n}\Bigr)\sinh^2\frac u{12}\le u .
+\]
+The quotient of the two sides increases with $u$ and decreases with $d$. For $d=45$ and $u=8.5$ the left side is less than $8.45$.
+
+\emph{Step 2, the needed gain.} In \eqref{lowgen} we have $tzm/n=mr$ with $r=1/(1-a)$, and
+\[
+ r-1-\log r=\frac a{1-a}+\log(1-a)\le\tfrac12-\log\tfrac32,\qquad \frac b2=\frac{a\sqrt m}2\le\frac{u\sqrt m}{12n}\le\frac{\sqrt2}{12}\,U .
+\]
+Since $m=n+1$, the claim $S(z)\le(1-a)^n$ follows from \eqref{tail} if $-\log T(t)-\frac u6\ge1.325+\operatorname{arsinh}(\sqrt2\,U/12)$. The tangent of $\operatorname{arsinh}$ at $\frac32$ shows that it is enough to have
+\begin{equation}\label{need}
+ -\log T(t)-\frac u6\ \ge\ 1.69+0.0655\,U .
+\end{equation}
+
+\emph{Step 3, $U\ge13$.} Put $y=u/d<3n/d=\frac32+\frac3d$. In the oscillator bound \cite[eq.~(2.2)]{H} take $v^2=y(1+0.3y)$. From
+$\log\frac{\sinh v}v\ge\frac{v^2}6-\frac{v^4}{180}$ and $\theta-\log(1+\theta)\le\theta^2/2$ we get
+\[
+ \frac1d\log T(t)+\frac y6\le y^2\Bigl(\frac{0.09}4-\frac{0.3}6+\frac{(1+0.3y)^2}{180}\Bigr)<-0.01549\,y^2.
+\]
+So the left side of \eqref{need} is at least $0.01549\,U^2$. At $U=13$ this exceeds $2.61$, while the right side is less than $2.55$, and the left side grows faster.
+
+\emph{Step 4, $8.5\le u\le13\sqrt d$.} Apply Lemma~\ref{explicit} with $N=(d-1)/2$ and $X=N/\tau$. The estimates
+\[
+ \frac{2u}{d^2(1+\varepsilon)}\le\tau\le\frac{2u}{d^2},\qquad \frac{(d-2)(d-3)(d-4)}{(d-1)d^2}\ge1-\frac9d
+\]
+give, with $\ell=(9.01+\log\pi d)/d<0.32$,
+\[
+ (1-\ell)\frac u6\le r\le\frac u6,\qquad 2.22\,(2u)^{1/3}\le\alpha w\le2.34\,(2u)^{1/3},\qquad w>1.9 .
+\]
+Hence $s-r\le1.56(2u)^{1/3}-0.68\,u/6<3.2$ and $g=\frac d2-1+r-s>18$. The duplication formula turns the bound of the lemma into
+\[
+ T\le1.3\,\ee^{-\alpha w-r}\cdot2\sqrt\pi\,d\sqrt\tau\cdot\frac{\Gamma(N+r-s)}{\Gamma(N)N^{r-s}}\,(1+\mu),
+ \qquad \mu\le\frac{1.2\sqrt u}d .
+\]
+The maximum term is $\mu$, estimated by $\Gamma(g+\frac12)\ge\Gamma(g+1)(g+\frac12)^{-1/2}$ and Stirling's formula. For the gamma quotient we integrate $\log x-1/x\le\psi(x)\le\log x$.
+If $r\ge s$, its logarithm is at most $(r-s)^2/(2N)$. If $\delta=s-r>0$, it is at most $(\delta^2+2\delta)/(2(N-\delta))<0.45$. As $s\ge1.48(2u)^{1/3}$, in both cases it is at most
+\[
+ J=\max\Bigl\{0.45,\ \frac{(u/6-1.48(2u)^{1/3})_+^2}{d-1}\Bigr\}.
+\]
+So \eqref{need} follows from
+\begin{equation}\label{last}
+ 2.22\,(2u)^{1/3}\ \ge\ \log1.3+\tfrac12\log(8\pi u)+\frac{\ell u}6+\frac{1.2\sqrt u}d+J+1.69+0.0655\,\frac u{\sqrt d}.
+\end{equation}
+Divide by $u^{1/3}$. The right side becomes a convex function of $x=\log u$. This is clear for the exponentials $\ee^{\gamma x}$. The constants and the logarithm give $(C+\frac x2)\ee^{-x/3}$ with $C+\frac x2>3$, which is convex. The second entry of $J$
+gives a multiple of $\ee^{x/3}(\frac16\ee^{2x/3}-1.48\cdot2^{1/3})_+^2$, a product of nonnegative increasing convex functions. Hence it is enough to check \eqref{last} at $u=8.5$ and at $u=13\sqrt d$.
+
+At $u=8.5$ no term on the right increases with $d$. At $u=13\sqrt d$ the difference of the left side and $\frac12\log(8\pi u)$ has a derivative in $\log d$ of at least $\frac{2.22}6(26\sqrt d)^{1/3}-\frac14>1.8$. The second entry of $J$ is
+$\frac d{d-1}\bigl(\frac{13}6-1.48(26/d)^{1/3}\bigr)_+^2$, with a derivative of at most $\frac{45}{44}\cdot\frac16(\frac{13}6)^2<0.81$, and the other terms do not increase. So $d=45$ is the worst case at both ends. There the left side of \eqref{last} exceeds the
+right side by more than $0.02$ at $u=8.5$ and by more than $0.1$ at $u=13\sqrt d$.
+
+This proves the theorem.
+\end{proof}
+
+
+\section{The optimal shift in high dimension}\label{high}
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Laplace integration gives $r_d\le c_d$ in each dimension.
+For the reverse estimate write
+$T(t)=(4\pi t)^p Z_B(t)$ for the normalized ball trace, which
+dominates the normalized trace on every unit-volume domain by
+Luttinger's inequality. We record the inputs from \cite[Sections~8 and 9]{H}.
+With $y=\kappa t$, $u=dy$, we have
+\[
+ T(t)\le\ee^{-c_d dt},\qquad
+ c_d=\beta+\kappa d^{-2/5}f(x_*)+O(d^{-3/5}\log d),
+ \quad f(x)=x/45+2^{1/3}\alpha x^{-2/3}.
+\]
+Locally uniformly in $x=d^{2/5}y>0$,
+$-\log T(t)/(dy)=1/6+d^{-2/5}(f(x)+o(1))$.
+The unique minimum of $f$ is $f(x_*)=x_*/18$.
+For $1/2\le u\le d^{3/5}$, the excursion formula and the oscillator
+bound on its leading factor give
+\[
+ T(t)\le(1+o(1))\ee^{-u/6}\Psi(u),\qquad
+ \Psi(u)=\E\exp(-2\sqrt u\,\mathcal A),
+\]
+where $\mathcal A$ is standard Brownian excursion area.
+The Airy series in \cite[Section~9]{H} gives
+$\log\Psi(u)=-\alpha(2u)^{1/3}+O(\log u)$ as $u\to\infty$.
+
+We need a strict inequality at just one point. In the bridge
+representation of $\ee^{-1/6}\Psi(1)$ in \cite[Section~9]{H},
+restrict the maximum of the standard bridge plus $s(1-s)$ to
+$s=0,1/2$. Write $B_1(1/2)=N/2$ since its variance is $1/4$. With $N$ standard normal and $\Phi$ its distribution
+function, completing the square gives
+\[
+ \ee^{-1/6}\Psi(1)\le \E\ee^{-(N+1/2)_+}
+ =2\Phi(-1/2)\le 1-\frac{23}{24\sqrt{2\pi}}<2\ee^{-7/6}.
+\]
+Here we integrated $\ee^{-v^2/2}\ge1-v^2/2$ up to $1/2$.
+Thus $\ee\Psi(1)/2<1$.
+
+Set $n=p+1$, $m=n+1$, $\tau=\kappa d^2/(2z)$ and fix
+$A>\kappa/(10x_*)$. Test the shift
+$c=c_d-A d^{-3/5}\log d$. Put $a=cd/z$, so $0<a<1/2$
+for large $d$ and $z>\lambda_1$. Suppose along a sequence $d\to\infty$
+that $S=R_1(z)/(L_1 z^n)>(1-a)^n$. Pass to subsequences as needed.
+
+If $\tau\le1$, then $4z/d^2=2\kappa/\tau$, and \eqref{B} gives
+\[
+ 1-S\ge\frac{2\tau}{\tau+\sqrt{\tau^2+2\kappa\tau}}\ge\frac{2\tau}{1+\sqrt{1+2\kappa}}
+ >\frac\tau3>na\ge1-(1-a)^n
+\]
+for large $d$, since $na=\tau/6+o(\tau)$. This is
+a contradiction. Otherwise apply \eqref{lowgen} with
+$t=\rho n/z$ for a suitable $\rho>0$. It gives
+\begin{equation}\label{transfer}
+ S\le\frac{(1+1/n)^n}{2}\frac{T(t)}{\mathbb P(Y\ge \rho m)},
+ \qquad u=\rho(1+2/d)\tau .
+\end{equation}
+For bounded $\tau\ge1$ take $\rho=1-d^{-1/4}$. The probability
+tends to one by Chebyshev's inequality. Since $na=\tau/6+o(1)$,
+continuity and monotonicity of $\Psi$ give
+$\limsup S/(1-a)^n\le\ee\Psi(1)/2<1$.
+
+If $\tau\to\infty$ and $\tau=o(d^{3/5})$, take $\rho=1$.
+The probability is at least $1/2$ and
+\[
+ \log\frac{S}{(1-a)^n}
+ \le -\alpha(2\tau)^{1/3}
+ +O(\log\tau+\tau d^{-2/5}+\tau^2/d).
+\]
+Indeed $na=cu/\kappa$ and $na^2=O(\tau^2/d)$.
+All errors are $o(\tau^{1/3})$.
+
+Finally suppose $\tau/d^{3/5}\to x\in(0,\infty]$.
+Choose $\rho=1/(1-a)$, so $t=n/(z-cd)$. The gamma tail now costs
+a polynomial factor after cancellation. Explicitly, with
+$I=\rho-1-\log\rho$,
+\[
+ \mathbb P(Y\ge \rho m)\ge
+ C\frac{\exp(-m I)}{1+a\sqrt m}
+\]
+for an absolute $C>0$. Indeed Stirling bounds the density at $m$
+below by a constant times $m^{-1/2}$, and the density ratio at
+$\rho m$ to that at $m$ is $\exp(-m I)$. To the right of $\rho m$
+the log density has initial slope $-a$ and second derivative
+at least $-1/m$. On a segment of length $\sqrt m/(1+a\sqrt m)$
+it therefore drops by at most $3/2$.
+Since $cdt=n(\rho-1)$ and $m-n=1$, \eqref{transfer} gives
+\[
+ \log\frac{S}{(1-a)^n}
+ \le O(1)+\log(1+a\sqrt m)+\log T(t)+cdt .
+\]
+Here the residual $I$ is bounded. For $x=\infty$ the last two
+terms are at most $-(A/\kappa)(u/d^{3/5})\log d$, which dominates
+the logarithmic loss. For finite $x$, $u/d^{3/5}\to x$ and the
+loss is $(1/10)\log d+O(1)$. If $x\ne x_*$ the trace expansion gives
+\[
+ \log T(t)+cdt=-d^{1/5}\big[x(f(x)-f(x_*))+o(1)\big].
+\]
+At $x=x_*$ use instead the optimal heat bound, giving at most
+$-(Ax_*/\kappa+o(1))\log d$. Both contradict the assumed failure.
+Letting $A$ decrease to $\kappa/(10x_*)$ proves the assertion.
+\end{proof}
+
+\section{Higher orders and the heat limit}\label{orders}
+
+For real $\sigma\ge1$ let $r_{d,\sigma}$ be the largest $a$ such that
+\begin{equation}\label{higher}
+ R_\sigma(z)\le V L_\sigma(z-adV^{-2/d})_+^{p+\sigma}
+\end{equation}
+for all domains and energies in dimension $d$. Thus $r_{d,1}=r_d$.
+
+\begin{theorem}\label{order}
+At each fixed dimension, for $1\le\sigma<\gamma<\infty$,
+\[
+ \tfrac12\le r_{d,\sigma}<r_{d,\gamma}<c_d,\qquad
+ c_d-r_{d,\gamma}=O_d(\gamma^{-1})\quad(\gamma\to\infty).
+\]
+Consequently the expansion for $r_d$ in Theorem~\ref{sharp} holds
+uniformly over all orders $\sigma\ge1$.
+\end{theorem}
+
+\begin{proof}
+Take $V=1$ and write $\lambda_B=\lambda_1(B)$. The standard
+Aizenman--Lieb integration formula
+\[
+ R_\gamma(z)=
+ \frac{\Gamma(\gamma+1)}{\Gamma(\sigma+1)\Gamma(\gamma-\sigma)}
+ \int_0^z (z-v)^{\gamma-\sigma-1}R_\sigma(v)\,dv
+\]
+follows term by term from the beta integral. The same identity holds
+for the shifted right sides of \eqref{higher}. Thus admissible shifts
+pass to higher orders. Integrating \eqref{higher} against
+$t^{\sigma+1}\ee^{-tz}/\Gamma(\sigma+1)$ bounds every admissible
+$a$ by $c_d$. The supremum is admissible by continuity. Moreover
+$dc_d<\lambda_B$ and the ball attains the heat bound at a finite
+positive time by \cite[Theorem~8.1 and its proof]{H}. Equality
+$r_{d,\sigma}=c_d$ would contradict this attainment, since the ball
+has strict slack on $(dc_d,\lambda_B)$ in the Laplace integral.
+
+We first control high energies uniformly in $\gamma>1$.
+Put $N=p+\gamma$ and $G(v)=2d/(d+\sqrt{d^2+4v})$, which is a convex decreasing function of $v>0$. Apply the integration formula
+from order one to the deficit relative to the unshifted bound.
+Corollary~\ref{simple} gives, for $U$ beta distributed with parameters
+$p+2,\gamma-1$,
+\[
+ 1-\frac{R_\gamma(z)}{L_\gamma z^N}
+ \ge \E\,G(zU)
+ \ge G\Bigl(\frac{z(p+2)}{N+1}\Bigr).
+\]
+Choose $M_d>dc_d$
+so large that $G((p+2)s)\ge dc_d/s$ for all
+$s\ge M_d$. For $z\ge M_d N$ the deficit is therefore at least
+$Ndc_d/z$. Bernoulli's inequality gives \eqref{higher} with $a=c_d$
+throughout this range.
+
+For strict increase fix $\sigma<\gamma$ and put $a=r_{d,\sigma}$.
+On $\lambda_B\le z\le M_d N$, the integration formula gives a
+uniformly positive gap below the shifted bound at order $\gamma$.
+Indeed restrict the integral of the gap to any fixed nontrivial
+closed interval inside $(da,\lambda_B)$. There $R_\sigma(v)=0$
+by Faber--Krahn, and the kernel has a positive minimum over the
+resulting compact rectangle. Thus by uniform continuity one can
+increase $a$ slightly, keeping it below $c_d$. Below $\lambda_B$
+the left side vanishes, and above $M_d N$ the previous estimate
+applies. This proves strict increase.
+
+For the rate put $a=c_d-D/\gamma$ with $D>0$ fixed and take
+$\gamma$ large enough that $a>0$. On the remaining range
+$\lambda_B\le z\le M_d N$, put $q=z-da>0$ and $t=N/q\ge1/M_d$.
+Using $u_+^\gamma\le(\gamma/(\ee t))^\gamma\ee^{tu}$ termwise
+and applying the optimal heat inequality gives
+\[
+ \frac{R_\gamma(z)}{L_\gamma q^N}
+ \le \frac{\Gamma(N+1)\ee^p\gamma^\gamma}
+          {\Gamma(\gamma+1)N^N}
+       \exp(-dtD/\gamma).
+\]
+By Stirling the logarithm of the prefactor is
+$\tfrac12\log(1+p/\gamma)+O_d(\gamma^{-2})$.
+Taking $D>M_d p/(2d)$ proves the rate. The final assertion follows
+by squeezing between $r_d$ and $c_d$.
+\end{proof}
+
+\section{Energies of order \texorpdfstring{$d^2$}{d squared} in high dimension}\label{dsquared}
+\begin{proof}[Proof of Theorem~\ref{limit}]
+Take $V=1$. All limits are uniform for $\tau$ in a fixed compact set.
+
+\emph{Order two, upper bound.} The function $\rho_2$ is nondecreasing by
+\cite[Theorem~2.3]{HH}. For $Y$ gamma distributed with shape $p+3$ and unit scale, the
+identity \eqref{laplace} reads
+\begin{equation}\label{average}
+ (4\pi t)^pZ(t)=\E\,\rho_2(Y/t).
+\end{equation}
+Take $t=(p/z)(1-d^{-1/4})$. Then $\mathbb P(Y\ge tz)\to1$ by Chebyshev's inequality, so
+monotonicity and Luttinger's inequality give
+\[
+ \rho_2(z)\,(1-o(1))\le(4\pi t)^pZ(t)\le(4\pi t)^pZ_B(t).
+\]
+Since $\pi\ee dt=\tau(1+o(1))$, the right side tends to $\Theta(\tau)$ by
+\cite[Theorem~9.1]{H}. The $o(1)$ on the left does not depend on $\Omega$.
+
+\emph{Order two, ball.} Take $t=(p/z)(1+d^{-1/4})$ in \eqref{average} for $B$. Since
+$\rho_2\le1$ by Berezin's inequality,
+\[
+ \Theta(\tau)+o(1)=\E\,\rho^B_2(Y/t)\le\rho^B_2(z)+\mathbb P(Y>tz)=\rho_2^B(z)+o(1).
+\]
+
+\emph{Orders above two.} The Aizenman--Lieb formula gives
+$\rho_\sigma(z)=\E\,\rho_2(zU)$ with $U$ beta distributed with parameters $p+3$ and
+$\sigma-2$. So $\rho_\sigma(z)\le\rho_2(z)$. Since $\E(1-U)=O_\sigma(1/d)$, we have
+$\mathbb P(U\ge1-d^{-1/2})\to1$ and
+$\rho^B_\sigma(z)\ge(1-o(1))\,\rho_2^B(z(1-d^{-1/2}))$, which tends to $\Theta(\tau)$.
+
+\emph{Orders below two, upper bound.} Let $0\le\sigma<2$. For $h>0$ and real $x$ we have
+$x_+^\sigma\le\frac14\sigma^\sigma(2-\sigma)^{2-\sigma}h^{\sigma-2}(x+h)_+^2$, by maximizing
+$x^\sigma(x+h)^{-2}$ at $x=\sigma h/(2-\sigma)$. Take $h=(2-\sigma)z/p$ and sum over
+eigenvalues. This gives
+\[
+ \rho_\sigma(z)\le\frac{\sigma^\sigma}4\,p^{2-\sigma}\,\frac{L_2}{L_\sigma}
+ \Bigl(1+\frac{2-\sigma}p\Bigr)^{p+2}\rho_2(z+h).
+\]
+Here $L_2/L_\sigma=2p^{\sigma-2}(1+O_\sigma(1/p))/\Gamma(\sigma+1)$, and the bracket tends to
+$\ee^{2-\sigma}$. The scaled energy of $z+h$ is $\tau(1+O(1/d))$, so the bound for order two
+applies.
+
+\emph{Orders below two, ball.} For $v$ in a compact interval put
+$f_d(v)=R_2^B(z(1+v/p))/(L_2z^{p+2})$. By the result for order two,
+$f_d(v)\to\Theta(\tau)\ee^v$ locally uniformly. The functions $f_d$ are convex, so their
+derivatives converge as well. Since $R_2'=2R_1$ and $2L_1=(p+2)L_2$, this says that
+$R_1^B(z(1+v/p))/(L_1z^{p+1})\to\Theta(\tau)\ee^v$. These functions are convex too, and
+$R_1'=R_0$ off the eigenvalues, $L_0=(p+1)L_1$. Monotonicity of $R_0$ takes care of the
+eigenvalues, and $\rho_0^B(z)\to\Theta(\tau)$. For $0<\sigma<2$ write
+$\rho_\sigma^B(z)=\E\,\rho_0^B(zU)$ with $U$ beta distributed with parameters $p+1$ and
+$\sigma$. Here $U\to1$ in probability, and $\rho^B_0$ is bounded by Berezin's inequality for
+$R_1$ at $z(1+1/p)$, uniformly in $d$.
+Hence $\rho_\sigma^B(z)\to\Theta(\tau)$. Uniformity in $\tau$ follows by passing to
+convergent subsequences of $\tau$.
+\end{proof}
+
+\begin{corollary}\label{orderone}
+Assume the operator-valued Lieb--Thirring inequality of \cite[Theorem~1(ii)]{Pet}. Then in \eqref{sup} one may take $\kappa_\sigma=1$ for all $\sigma\ge1$ and
+$\kappa_\sigma=\sigma^\sigma\ee^{1-\sigma}/\Gamma(\sigma+1)$ for $0\le\sigma\le1$. In particular the ball is asymptotically optimal for every $\sigma\ge1$.
+\end{corollary}
+\begin{proof}
+Take $V=1$ and fix a codimension $m\ge d_0$, where $d_0$ is the threshold in \cite[Theorem~1(ii)]{Pet}. The preliminary estimate $d_0=10^{10^{15}}$ suggested in the remark following that theorem gives an indication of the scale only.
+Put $t=(1-d^{-1/4})p/z$. For a $(d-m)$-plane $P$ put $S_y=\{x\in P:x+y\in\Omega\}$.
+By \cite[(2.2)--(2.3)]{Gi}, with the sharp order-one constant in dimension $m$,
+\[
+ \rho_1^\Omega(z)\,\mathbb P(G_{p+2}\ge tz)
+ \le (4\pi t)^{(d-m)/2}\int_{P^\perp} Z_{S_y}(t)\,dy ,
+\]
+where $G_{p+2}$ is gamma of shape $p+2$ and unit scale. Indeed the section order is $1+m/2$, so the gamma shape is $1+m/2+(d-m)/2+1$. The probability tends to one by Chebyshev's inequality. One may first use bounded subsets and then exhaust $\Omega$, by monotone convergence of the traces.
+
+Bound the right side by the probability that a bridge of duration $t$ in the directions of $P$, with generator $\Delta_P$ and starting point uniform in $\Omega$, lies in $\Omega$ at a fixed finite grid of relative times. Average this probability over $P$. For at most $d$ interior times the ball maximizes the average \cite[Theorem~3.1]{Gi}.
+Along any sequence $\tau\to\tau_0>0$, Stirling gives $R\sqrt z/d^{3/2}\to1/(2\sqrt{\tau_0})$. Thus for fixed $a<2\sqrt{\tau_0}$, $a>0$, the ball probability is bounded above by its value at $R\sqrt z=d^{3/2}/a$ by dilation. Take the dimension limsup first and then refine nested grids. The section dimension tends to infinity and the expected squared length lost by projecting a uniform unit vector onto $P$ is $m/d\to0$, as required in the bridge limit. By \cite[Section~4 and Lemma~5.1]{Gi} and \cite[Section~9]{H} the resulting upper bound is $\Theta(a^2/4)$. Letting $a\uparrow2\sqrt{\tau_0}$ proves the assertion uniformly on compact sets by subsequences. The factor $\ee$ in the counting estimate of \cite{Gi} enters only upon passing from the first mean to the count.
+
+For $\sigma>1$ the Aizenman--Lieb formula writes $\rho_\sigma(z)$ as an average of $\rho_1(zU)$ with $U\to1$ in probability, and $\rho_1\le1$.
+For $0\le\sigma<1$ use $x_+^\sigma\le\sigma^\sigma(1-\sigma)^{1-\sigma}h^{\sigma-1}(x+h)_+$ with $h=(1-\sigma)z/p$. Since $L_1/L_\sigma=p^{\sigma-1}(1+O_\sigma(1/p))/\Gamma(\sigma+1)$, this gives
+$\rho_\sigma(z)\le(1+o(1))\,\sigma^\sigma\ee^{1-\sigma}\Gamma(\sigma+1)^{-1}\rho_1(z+h)$.
+\end{proof}
+
+Berezin's inequality states $\rho_\sigma\le1$ for $\sigma\ge1$. At these energies it exceeds
+the truth by the factor $1/\Theta(\tau)$ when $\sigma\ge2$, and by at least
+$2/(\ee\,\Theta(\tau))$ when $\sigma=1$. The ball is not the only asymptotic maximizer.
+A disjoint union of $m$ equal balls has the normalized mean of one ball at
+$\tau m^{2/d}$. So it has the same limit whenever $\log m=o(d)$, and the limit
+$\Theta(\tau\ee^{2a})$ if $\log m/d\to a$.
+
+For single eigenvalues the case $\sigma=0$ determines the minimum up to a bounded multiple of
+$d\,V^{-2/d}$. Let $P_k=4\pi\Gamma(1+p)^{1/p}(k/V)^{1/p}$ be the bound conjectured by P\'olya.
+
+\begin{proposition}\label{window}
+Fix $C>0$ and let $k=\lfloor(Cd)^{d/2}\rfloor$ and $\tau=\ee^2/(4C)$. As $d\to\infty$,
+\[
+ \log\frac1{\Theta(\tau)}-(2-\log2)+o(1)\ \le\
+ \frac{\ee\,V^{2/d}}{4\pi Cd}\Bigl(\inf_\Omega\lambda_k(\Omega)-P_k\Bigr)\ \le\
+ \log\frac1{\Theta(\tau)}+o(1),
+\]
+where the infimum is over open sets of volume $V$. The upper bound is attained by the ball.
+\end{proposition}
+\begin{proof}
+Take $V=1$ and $z=P_k(1+v/p)$ with $v$ fixed. By Stirling's formula
+$P_k=2\pi\ee^{-1}Cd^2(1+o(1))$, so the scaled energy of $z$ tends to $\ee^2/(4C)$. Also
+$L_0z^p=k\,\ee^v(1+o(1))$. Theorem~\ref{limit} with $\sigma=0$ gives
+$R_0(z)\le(\frac{\ee^2}2\Theta(\tau)+o(1))\ee^vk$ on every $\Omega$ and
+$R_0^B(z)=(\Theta(\tau)+o(1))\ee^vk$ on the ball. If
+$v<\log\frac1{\Theta(\tau)}-\log\frac{\ee^2}2$ the first is less than $k$ for large $d$, so
+$\lambda_k\ge z$. If $v>\log\frac1{\Theta(\tau)}$ the second exceeds $k$ and
+$\lambda_k(B)\le z$. If $v<\log\frac1{\Theta(\tau)}$ it is less than $k$. Finally
+$P_k/p=4\pi\ee^{-1}Cd(1+o(1))$.
+\end{proof}
+
+The left side in Proposition~\ref{window} is positive exactly when $\Theta(\tau)<2\ee^{-2}$. With Corollary~\ref{orderone} the constant $2-\log2$ becomes $1$. We do not know whether the
+ball is asymptotically optimal for orders below one. For $\sigma=0$ this would give P\'olya's
+inequality for all $k\le(Cd)^{d/2}$, for every fixed $C$ and all large $d$.
+The companion paper \cite[Theorems~1.6 and 1.7]{Pol} obtains this range for $C=19/5$ and, with the input of Corollary~\ref{orderone}, for $C=9/2$,
+by a commutator estimate.
+
+\section{The ball is not an exact maximizer at orders up to two}\label{ellipsec}
+\begin{proof}[Proof of Theorem~\ref{ellipsoid}]
+Let $B$ be the ball of radius one and write $\lambda_1<\lambda_2$ for its first two distinct eigenvalues.
+They are the squares of the first zeros of $J_{d/2-1}$ and $J_{d/2}$, and $\lambda_2$ has
+multiplicity $d$ with eigenfunctions $f(r)x_i$. If the ball maximized $R_\sigma$ at all
+energies for some $\sigma$, the Aizenman--Lieb formula would give the same for all higher
+orders. So it suffices to treat $\sigma=\sigma_d$.
+
+Let $a\in\R^d$ be nonzero with $\sum a_i=0$ and let $\Omega_\varepsilon$ be the image of $B$ under
+$x_i\mapsto\ee^{\varepsilon a_i}x_i$, which preserves volume. Its eigenvalues are those of the
+analytic family of forms $\sum_i\ee^{-2\varepsilon a_i}\|\partial_iu\|^2$ on $H^1_0(B)$.
+Reflections in the coordinate hyperplanes preserve this family and separate the functions
+$f(r)x_i$. We claim that for small $\varepsilon$ the first $d+1$ eigenvalues are
+\begin{equation}\label{split}
+ \lambda_1+\Lambda\varepsilon^2+O(\varepsilon^3),\qquad
+ \lambda_2-\frac{4\lambda_2a_i}{d+2}\,\varepsilon+O(\varepsilon^2),\qquad
+ \Lambda=\frac{4\lambda_1(\lambda_1-d)}{d^2(d+2)}\,|a|^2 .
+\end{equation}
+
+\emph{First variation.} At $f(r)x_i$ the derivative of the form is
+$-2\sum_ja_j\|\partial_j(fx_i)\|^2$. Averages of $x_i^2$, $x_i^4$ and $x_i^2x_j^2$ over spheres
+and an integration by parts give
+\[
+ \|\partial_i(fx_i)\|^2-\|\partial_j(fx_i)\|^2=\frac2{d(d+2)}\int_Br^2f'^2,\qquad
+ \|\nabla(fx_i)\|^2=\frac1d\int_Br^2f'^2 .
+\]
+Since $\|\nabla(fx_i)\|^2=\lambda_2\|fx_i\|^2$, the first variation is as stated.
+
+\emph{Second variation.} At $\lambda_1$ the first variation is zero by symmetry. The boundary of
+$\Omega_\varepsilon$ is $r=1+\varepsilon Y+\varepsilon^2S+O(\varepsilon^3)$ on the unit sphere,
+where $Y=\sum a_ix_i^2$ is a spherical harmonic of degree two. Denote spherical averages by
+$\langle\cdot\rangle$. Then $\langle Y^2\rangle=2|a|^2/(d(d+2))$, and constancy of the volume gives
+$\langle S\rangle=-\frac{d-1}2\langle Y^2\rangle$. The pulled-back ground state depends analytically on $\varepsilon$
+in every fixed Sobolev norm by elliptic regularity applied to its
+differentiated equation. Extending from the fixed ball before undoing
+the linear change of variables therefore allows two differentiations
+at the moving boundary. In physical coordinates expand the ground state as
+$\varphi(r)+\varepsilon v_1+\varepsilon^2v_2$ and put $k=\sqrt{\lambda_1}$, $\mu=\frac d2-1$. The
+condition at the boundary gives $v_1=-\varphi'(1)g(r)Y(\omega)$, up to a multiple of $\varphi$, with
+$g(r)=r^{-\mu}J_{\mu+2}(kr)/J_{\mu+2}(k)$. Since $J_\mu(k)=0$, the recurrences for Bessel functions
+give $g'(1)=k^2/d-d$. At second order, with $\varphi''(1)=-(d-1)\varphi'(1)$,
+\[
+ \langle v_2\rangle(1)=-\langle Y\partial_rv_1\rangle-\varphi'(1)\langle S\rangle
+ -\tfrac12\varphi''(1)\langle Y^2\rangle
+ =\varphi'(1)\,\langle Y^2\rangle\bigl(g'(1)+d-1\bigr).
+\]
+Pair $(\Delta+k^2)v_2=-\Lambda\varphi$ with $\varphi$ and use Green's formula and Rellich's identity
+$2k^2\int_B\varphi^2=|\partial B|\,\varphi'(1)^2$. This gives
+$\Lambda=2k^2\langle Y^2\rangle(g'(1)+d-1)$, which is \eqref{split}.
+
+\emph{An explicit order above two.} Write $G=\lambda_2-\lambda_1$,
+$u=G/\lambda_1$. The trial function $(1-r^2)^2$ gives
+$\lambda_1-d\le d(d+5)/3$, and the gap bound of Payne, P\'olya,
+Weinberger and Thompson \cite{A} gives $u\le4/d$. Consequently
+\begin{equation}\label{zeros}
+ \frac{(d+2)^2G\Lambda}{8\lambda_2^2|a|^2}
+ =\frac{(d+2)(\lambda_1-d)}{2d^2}\frac{u}{(1+u)^2}
+ \le\frac23.
+\end{equation}
+Indeed for $d\ge4$ the last fraction in $u$ is at most
+$4d/(d+4)^2$ and $(d+2)(d+5)<(d+4)^2$. For $d=2,3$ use $1/4$.
+
+Set $\delta=G/(16(d+2))$ and $z=\lambda_2+\delta$.
+Here $\delta\le(d+8)/(12(d+2))<1$. The next distinct eigenvalue
+is at least $\lambda_2+d+1$. Indeed the first degree-two eigenvalue
+exceeds the first degree-one eigenvalue by at least $d+1$, by comparing
+the centrifugal potentials $2d/r^2$ and $(d-1)/r^2$.
+The second radial zero $j_{\mu,2}$ lies above $j_{\mu+2,1}$, since
+$J_{\mu+2}(j_{\mu,2})=2(\mu+1)J_{\mu+1}(j_{\mu,2})/j_{\mu,2}<0$
+by the sign of $J_\mu'$ there. Higher degrees increase the potential.
+
+For the $d$ excited branches use as trial functions the unperturbed
+normalized eigenfunctions in their separate parity classes. They
+bound the respective lowest eigenvalues from above. The linear
+coefficients are those in \eqref{split}, and the quadratic coefficients
+of the trial quotients sum to $2\lambda_2|a|^2$, since by symmetry the
+sum of the squared derivatives in each fixed direction is $\lambda_2$.
+Expanding the Riesz mean using these upper bounds and the exact ground
+state expansion yields
+\[
+ \liminf_{\varepsilon\to0}
+ \frac{R_\sigma^{\Omega_\varepsilon}(z)-R_\sigma^B(z)}
+      {\sigma\varepsilon^2\delta^{\sigma-2}}
+ \ge \frac{8(\sigma-1)\lambda_2^2|a|^2}{(d+2)^2}
+ -2\lambda_2\delta|a|^2
+ -\Lambda(G+\delta)(1+G/\delta)^{\sigma-2}.
+\]
+Divide by $8\lambda_2^2|a|^2/(d+2)^2$. The first term is at least
+one, the second costs $(d+2)^2\delta/(4\lambda_2)<1/16$ by
+$G/\lambda_2\le4/(d+4)$, and the last costs at most
+$\frac23\cdot\frac{65}{64}\cdot\frac43$ by \eqref{zeros} and the
+choice of $\sigma_d$. Their total cost is less than one.
+\end{proof}
+
+For $0\le\sigma<2$, with the strict count $\#\{\lambda_j<z\}$ at $\sigma=0$, the first-order argument in
+\cite{Ba} applies directly, at every eigenvalue $z$ of the ball with a nonradial eigenfunction. A suitable
+volume-preserving perturbation splits this eigenspace to first order and yields a gain of order at
+least $\varepsilon^\sigma$. The complete eigenspaces below $z$ have zero total first variation and cost
+only $O(\varepsilon^2)$. For the heat trace, which corresponds to $\sigma\to\infty$, the ball is
+optimal at all times by Luttinger's inequality. We do not know whether it maximizes $R_\sigma$ at
+all energies for any finite $\sigma$. In the plane, numerical values for ellipses exceed those of
+the disc at some energies for orders up to about $2.3$.
+
+\section{Free fermions and the entropy of their density}\label{fermions}
+For noninteracting spinless fermions at zero temperature the levels below the chemical potential $z$ are filled, and
+\[
+ \inf_{0\le n_i\le1}\sum_i(\lambda_i-z)n_i=-R_1(z).
+\]
+The restriction $n_i\le1$ is the Pauli principle. At fixed particle number the lowest levels are filled. This is the physical meaning of the two formulations of Theorem~\ref{all}. In this section the container is replaced by the density of the particles.
+
+\begin{proof}[Proof of Theorem~\ref{fermion}]
+\emph{The bounds.} The first inequality in \eqref{E} is the entropy inequality for mixed states \cite[Theorem~1.2]{GF} applied to $\gamma/N$. Every eigenvalue of $\gamma/N$ is at
+most $1/N$, so its von Neumann entropy is at least $\log N$. For infinite rank,
+truncate $\gamma$ in its eigenbasis, replacing $N$ by the partial
+trace before normalizing. The position entropies converge, since the
+unnormalized partial densities divided by $N$ have the form
+$\theta\rho/N$ with $0\le\theta\uparrow1$ on $\{\rho>0\}$ and
+$|\theta\log\theta|\le1/\ee$. This also avoids assuming a finite
+von Neumann entropy. For the second inequality put $a=h^{-1}((\log N)/d)$,
+$b=a+1/2$ and $x=1/(2b)$. Integrating the series for $1+\log v$
+over $[a,a+1]$ gives
+\[
+ 2(h(a)-1-\log b)=-\sum_{k\ge1}\frac{x^{2k}}{k(2k+1)}
+ \le\log(1-x^2/3),
+\]
+since $3^k\ge2k+1$. At $a=0$ take the limit by continuity.
+Thus $\exp(2h(a)-2)\le b^2-1/12$, as required.
+
+\emph{Asymptotic equality.}
+Fix $a>0$ and let $\gamma$ be the projection onto the product Hermite functions of
+$-\Delta+|x|^2$ with total excitation at most $m=\lfloor ad\rfloor$.
+Counting weak compositions and using Stirling's formula gives
+\[
+ N=\binom{m+d}{d},\qquad \frac{\log N}{d}\longrightarrow h(a).
+\]
+For a function of excitation $j$, kinetic and potential energy both
+equal $j+d/2$ by the virial identity. Hence
+\[
+ \frac{K}{dN}=\frac1{dN}\int |x|^2\rho(x)\,dx\le\frac md+\frac12 .
+\]
+The Gaussian maximizes entropy at fixed second moment, so
+$\ee^{2H/d}\le2\pi\ee(m/d+1/2)$. The resulting upper bound for the
+left side of \eqref{E} tends to $2\pi\ee(a+1/2)^2$, which matches the first
+lower bound. The ground state gives $a=0$.
+
+\emph{The constants.} Let $a\to\infty$ after the dimension limit. With $b=a+1/2$,
+integrating $1+\log x$ over $[b-1/2,b+1/2]$ gives
+$h(a)=1+\log b-1/(24b^2)+O(b^{-4})$. Consequently
+\[
+ 2\pi\ee b^2-\frac{2\pi}\ee\ee^{2h(a)}
+ \longrightarrow\frac{\pi\ee}6 .
+\]
+So the additive constant is best possible for this
+leading coefficient, even among orthogonal
+projections. The ratio of the first bound to $N^{2/d}$ tends to $2\pi/\ee$, so the leading coefficient cannot be increased.
+\end{proof}
+
+\begin{remark}
+The analogy between $\ee^H$ and the volume is not complete. Putting $V=\ee^H$ in the eigenvalue bound of Theorem~\ref{all}
+would replace $2\pi/\ee$ in \eqref{E} by
+$4\pi\Gamma(1+d/2)^{2/d}/(d+2)$. For $N=1$ a normalized Gaussian
+has left side $\pi\ee/2$. Thus the substitution fails whenever
+\[
+ \frac{4\Gamma(1+d/2)^{2/d}}{d+2}>\frac\ee3 .
+\]
+This holds for $1\le d\le6$ by the formulas for the gamma function at half-integers,
+using $\pi>3.14$ and $\ee<2.719$ and raising to the power $d$.
+In the closest case $d=6$ it reduces to $6>(2\ee/3)^3$.
+\end{remark}
+
+\subsection*{Supplementary material}
+\begin{sloppypar}
+For a rational check of the rounded bounds in Section~\ref{lastsec},
+use $3.14159265358979<\pi<3.14159265358980$ and bracket positive
+roots by raising decimal endpoints to integer powers. For logarithms
+reduce the argument by powers of two to $1\le v\le2$. With
+$q=(v-1)/(v+1)$ use
+\[
+ 0\le\log v-2\sum_{j=0}^{12}\frac{q^{2j+1}}{2j+1}
+ \le\frac{2q^{27}}{27(1-q^2)}.
+\]
+For exponentials halve the absolute argument to at most one, sum
+through degree 16 with error at most $2/17!$, then square back and
+take reciprocals as needed. For example the first row uses
+$\nu_*=6.37,11.06$ in $P$ and $\eta=1.26$ in $\mathcal U$.
+The program \texttt{audit\_berezin\_rays.py} checks arithmetic in Proposition~\ref{boundarygain} and Corollary~\ref{strip} and independently tests Proposition~\ref{rectanglemean} through $k=32$. The program \texttt{certify\_shift\_endpoints.py} verifies the numerical values in Section~\ref{lastsec} in ball arithmetic. The program \texttt{certify\_shift.py} is an independent check of Theorem~\ref{all} for $11\le d\le119$. It covers the energies by 999 intervals and does not use Lemmas~\ref{linear} and \ref{ends}.
+\end{sloppypar}
+
+\subsection*{Use of AI systems}
+The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic). Codex developed the refinements from Proposition~\ref{boundarygain} through Proposition~\ref{rectanglemean}.
+
+\begin{thebibliography}{99}
+\bibitem{Al} A. Alexa,
+\href{https://arxiv.org/abs/2512.08966v4}{A dynamical approach to the Berezin--Li--Yau
+inequality}, arXiv:2512.08966v4, Theorem~1.1.
+\bibitem{A} M. S. Ashbaugh, Isoperimetric and universal inequalities for eigenvalues, in
+\emph{Spectral Theory and Geometry}, London Math. Soc. Lecture Note Ser. \textbf{273},
+Cambridge Univ. Press, 1999, pp.~95--139.
+\bibitem{Ba} M. Baur,
+\href{https://arxiv.org/abs/2610.13256}{Sums of Dirichlet eigenvalues in proximity of the disk and
+the ball}, arXiv:2610.13256, Theorems~1.1--1.3 and footnote~1.
+\bibitem{BLL} H. J. Brascamp, E. H. Lieb and J. M. Luttinger,
+\href{https://doi.org/10.1016/0022-1236(74)90013-5}{A general rearrangement inequality for multiple integrals},
+J. Funct. Anal. \textbf{17} (1974), 227--237.
+\bibitem{Fra} R. L. Frank,
+\href{https://arxiv.org/abs/2207.05153}{Rearrangement methods in the work of Elliott Lieb},
+arXiv:2207.05153 (2022).
+\bibitem{FL} R. L. Frank and S. Larson,
+\href{https://arxiv.org/abs/2604.18262}{An asymptotic shape optimization problem for Riesz
+means of Laplace eigenvalues}, arXiv:2604.18262, Theorems~1.1 and 1.2.
+\bibitem{FLP} R. L. Frank, S. Larson and P. Pfeiffer,
+\href{https://arxiv.org/pdf/2502.02388}{Improved semiclassical eigenvalue
+estimates for the Laplacian and the Landau Hamiltonian},
+J. Spectr. Theory \textbf{16} (2026), 243--270, Theorem~1.
+\bibitem{GLW} L. Geisinger, A. Laptev and T. Weidl,
+\href{https://doi.org/10.4171/JST/4}{Geometrical versions of improved Berezin--Li--Yau inequalities},
+J. Spectr. Theory \textbf{1} (2011), 87--109.
+\bibitem{G} D. Goel,
+\href{https://hexagonmath.org/pdf/2612.07153v1}{Fixed-volume shapes
+minimizing the sum of the first $N$ Dirichlet eigenvalues converge to
+a ball as $N$ grows}, Hexagon 2612.07153, 24 December 2026, pp.~2--4.
+\bibitem{G2} D. Goel,
+\href{https://doi.org/10.5281/zenodo.25628498}{P\'olya's (1954) conjecture holds for sums of
+Dirichlet eigenvalues on every finite-volume open set}, Zenodo, version~1, 25 December 2026,
+Theorems~1.1 and 1.4, Lemma~3.1.
+\bibitem{G3} D. Goel,
+\href{https://doi.org/10.5281/zenodo.25701028}{A positive fraction of every drum's modes obeys
+P\'olya's (1954) conjecture, and so do all Riesz means from order $19/20$}, preprint, version~3,
+December 2026, Theorems~1.1 and 3.2, Lemma~3.1, (7.2).
+\bibitem{Gell} D. Goel,
+\href{https://doi.org/10.5281/zenodo.25708388}{Drums with the best tone averages become round, yet in 3D and higher
+ellipsoids beat the ball at almost every eigenvalue sum}, preprint, version~3, 28 December 2026. Theorem~1.1 and Proposition~5.2 are in
+\href{https://doi.org/10.5281/zenodo.25651652}{version~1}, 26 December 2026.
+\bibitem{Gi} D. Goel,
+\href{https://hexagonmath.org/pdf/2612.09361v1}{High-dimensional drums of any shape obey
+P\'olya's (1954) conjecture at every tone up to a superexponential rank},
+\href{https://doi.org/10.5281/zenodo.25688167}{preprint, version~3}, 27 December 2026.
+\bibitem{HH} E. M. Harrell II and L. Hermi,
+\href{https://arxiv.org/pdf/0712.4088}{On Riesz means of eigenvalues},
+arXiv:0712.4088, Theorem~2.3.
+\bibitem{H} \emph{A dimension-uniform heat trace bound and the conjectures
+of Harrell and Hermi}, companion paper.
+\bibitem{GF} \emph{Gaussian inequalities on graphs, confining potentials
+and rooted forests}, companion paper.
+\bibitem{L} J. M. Luttinger, \href{https://doi.org/10.1063/1.1666363}{Generalized isoperimetric inequalities},
+J. Math. Phys. \textbf{14} (1973), 586--593.
+\bibitem{Pet} J. W. Peteranderl,
+\href{https://arxiv.org/abs/2612.37724}{Sharp Lieb--Thirring inequalities via compensated dimensional lifting}, arXiv:2612.37724.
+\bibitem{QW} C. K. Qu and R. Wong, ``Best possible'' upper and lower bounds for the zeros of the Bessel
+function $J_\nu(x)$, Trans. Amer. Math. Soc. \textbf{351} (1999), 2833--2859.
+\bibitem{Rumin} M. Rumin,
+\href{https://arxiv.org/pdf/1008.1674#page=6}{Balanced distribution-energy
+inequalities and related entropy bounds}, Corollary~1.7.
+\bibitem{WX} Y. Wang and H. Xie,
+\href{https://arxiv.org/pdf/2611.01741}{Improved Berezin--Li--Yau
+bounds for Dirichlet eigenvalues via Fourier coupling and frequency
+concentration}, arXiv:2611.01741, pp.~3--4.
+\bibitem{Pol} \emph{P\'olya's inequality for low eigenvalues in high dimension},
+companion paper.
+\bibitem{shifts} \emph{Sharp shifts for Dirichlet eigenvalue means in dimensions two to six}, companion paper.
+\end{thebibliography}
+\end{document}

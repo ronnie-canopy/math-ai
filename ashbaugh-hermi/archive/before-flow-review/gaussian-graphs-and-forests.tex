@@ -1,0 +1,2141 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title[Gaussian inequalities on graphs and rooted forests]{Gaussian inequalities on graphs, confining potentials and rooted forests}
+\date{Draft of December 27, 2026, prepared for Lotfi Hermi}
+\subjclass[2020]{Primary 26D15, 81Q10; Secondary 35P15, 39B62, 47A63, 60C05, 60G15}
+\keywords{Golden--Thompson inequality, logarithmic Sobolev inequality, Brascamp--Lieb inequality, stability, random spanning forests, determinantal processes, Gaussian free field, entropy}
+\begin{document}
+\begin{abstract}
+We study a sharp heat trace bound through Gaussian variables on graphs. Replacing the volume of a domain by the entropy of a position density gives an uncertainty inequality for mixed quantum states, with equality for thermal oscillators. Placing Gaussian variables on a cycle graph gives a second proof, and a one-parameter family of sharp inequalities for confining potentials that connects the Golden--Thompson inequality with an inequality of Frank for the ground-state energy. On a general weighted graph the exponents of the corresponding inequality are the root probabilities of a random spanning forest. We prove dimension-free stability estimates for near equality. The constant is given, up to absolute factors, by the variance of the number of trees, and the cost of different centers by an electrical network. We deduce stability for confining potentials and for quantum states, and we treat traps whose center or width depends on time.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For an open set $\Omega\subset\R^d$ of finite volume $V$ let
+$Z_\Omega(t)=\sum_j\ee^{-t\lambda_j}$ be its Dirichlet heat trace. For $s>0$
+let $u>0$ solve $u\tanh u=\pi\ee s$ and put
+\[
+ H(s)=\frac{\exp(\frac12u\coth u)}{2\sinh u}
+ =\min_{v>0}\frac{\exp(v^2/(2\pi\ee s))}{2\sinh v}.
+\]
+Our starting point is the following result.
+
+\begin{theorem}[{\cite[Theorem~1.1]{heatmain}}]\label{main}
+For every $t>0$, with $s=tV^{-2/d}$,
+\[
+ Z_\Omega(t)^{1/d}\le H(s)<\frac{\exp(-\pi\ee s/6)}{\sqrt{4\pi s}},
+\]
+and at each fixed $s$ the first bound is sharp as a supremum over all
+dimensions and domains.
+\end{theorem}
+
+The proof in \cite{heatmain} takes powers of the trace and compares with a ball in high
+dimension. Here we show that the bound belongs to a family of Gaussian inequalities on graphs, and we study their cases of equality and their stability.
+
+\subsection*{Entropy in place of volume}
+Let $h(a)=(1+a)\log(1+a)-a\log a$ for $a>0$ and $h(0)=0$. This is the entropy of an oscillator level with
+mean occupation $a$. Let a quantum state on $\R^d$ have orthonormal modes $\psi_j\in H^1$
+with probabilities $p_j>0$, and write
+\[
+ \rho=\sum_jp_j|\psi_j|^2,\quad
+ H_x=-\int\rho\log\rho,\quad S=-\sum_jp_j\log p_j,\quad
+ K=\sum_jp_j\|\nabla\psi_j\|_2^2 .
+\]
+
+\begin{theorem}\label{thm:mixed}
+Assume that $\rho\log\rho$ is integrable and that $S$ and $K$ are finite.
+With $a=h^{-1}(S/d)$,
+\begin{equation}\label{mixed}
+ \frac Kd\,\ee^{2H_x/d}\ \ge\
+       2\pi\ee\Bigl(a+\frac12\Bigr)^2 .
+\end{equation}
+Equality holds for the thermal states and the ground state of the oscillator $-\Delta+\omega^2|x|^2$.
+\end{theorem}
+
+The entropy $S$ is the
+von Neumann entropy, and the modes need not be eigenfunctions of an operator. For a pure state \eqref{mixed} is the sharp Euclidean logarithmic Sobolev
+inequality in entropy form. For a state supported in $\Omega$ we have
+$H_x\le\log V$, and Theorem~\ref{main} follows.
+
+\subsection*{Confining potentials}
+Fix $t>0$ and $\beta>1$, and choose $u>0$ by $\beta=u\coth u$.
+For a real continuous function $W$ bounded below on $\R^d$ put
+$I_\beta=\int_{\R^d}\ee^{-tW/\beta}$ and $H_W=-\Delta+W$.
+
+\begin{theorem}\label{thm:pot}
+If $I_\beta<\infty$, then
+\begin{equation}\label{pot}
+ \Tr \ee^{-tH_W}\le C_\beta(t)^d\, I_\beta^\beta,\qquad
+ C_\beta(t)=\frac1{2\sinh u}
+       \left(\frac{u^2}{\pi\beta t}\right)^{\beta/2}.
+\end{equation}
+Equality holds if and only if $W(x)=(u/t)^2|x-x_0|^2+c$ for some $x_0\in\R^d$ and $c\in\R$.
+\end{theorem}
+
+As $\beta\to1$ this becomes the Golden--Thompson bound. As $\beta\to\infty$ with $t/\beta$ fixed it becomes Frank's inequality for the lowest eigenvalue \cite{Frank}. The family \eqref{pot} is equivalent to \eqref{mixed}, see Section~\ref{sec:pot}.
+
+Near equality the potential is close to an optimal one. Write $D_H(P,Q)=\|\sqrt P-\sqrt Q\|_2$ for densities with respect
+to a common measure, and let $g_b$ be the density of the normal law with mean $b$ and variance $\sigma^2=t\coth u/(2u)$ per coordinate.
+
+\begin{theorem}\label{thm:stab}
+There is an absolute constant $c>0$ such that, under the assumptions of Theorem~\ref{thm:pot},
+\begin{equation}\label{linstab}
+ \log\frac{C_\beta(t)^d\, I_\beta^\beta}{\Tr \ee^{-tH_W}}
+ \ \ge\ c\,(\beta-1)\inf_{b\in\R^d}D_H\bigl(\ee^{-tW/\beta}/I_\beta,\,g_b\bigr)^2 .
+\end{equation}
+For every $\beta$ the best coefficient in this inequality is at most $2(\beta-1)$.
+\end{theorem}
+
+The inequality controls the state as well. For a state $\Gamma$ as in Theorem~\ref{thm:mixed} let
+\[
+ \mathcal E(\Gamma)=tK+\beta H_x+d\log C_\beta(t)-S ,
+\]
+and let $\Lambda_b$ be the Gibbs state of trace one at inverse temperature $t$ of $-\Delta+(u/t)^2|x-b|^2$. Then $\mathcal E(\Lambda_b)=0$.
+
+\begin{theorem}\label{thm:quant}
+There is an absolute constant $C$ such that, in trace norm,
+\begin{equation}\label{quantabs}
+ \inf_b\|\Gamma-\Lambda_b\|_1^2
+ \le \frac{C\beta}{\beta-1}\,\mathcal E(\Gamma).
+\end{equation}
+Consequently equality in \eqref{mixed} with $S>0$ holds only for translated thermal states of an oscillator.
+\end{theorem}
+
+\subsection*{Graphs and forests}
+Let $L$ be the weighted Laplacian of a finite connected graph with $m\ge2$ vertices, let $x_i>0$ and $X=\operatorname{diag}(x_i)$. The weights define a random rooted spanning forest, in which $\theta_i=x_i[(L+X)^{-1}]_{ii}$ is the probability that vertex $i$ is a root. Let $N$ be the number of trees and
+\[
+ A=X^{1/2}(L+X)^{-1}X^{1/2},\qquad v_i=\theta_i-(A^2)_{ii} .
+\]
+Then $\theta_i=A_{ii}$, and $v_i$ is the covariance of $N$ with the event that $i$ is a root. Let $Z_i$ be standard Gaussian vectors in $\R^d$ with cross covariances $A_{ij}I_d/\sqrt{\theta_i\theta_j}$, let $\gamma$ be the standard Gaussian measure, $G_b(x)=\ee^{b\cdot x-|b|^2/2}$, and for a probability density $f$ relative to $\gamma$ put $H_f^2=\inf_bD_H(f,G_b)^2$.
+
+\begin{theorem}\label{thm:var}
+For probability densities $f_1,\dots,f_m$ relative to $\gamma$ we have $\mathbb E\prod_i f_i(Z_i)^{\theta_i}\le1$, and
+\begin{equation}\label{fullvar}
+ -\log\mathbb E\prod_i f_i(Z_i)^{\theta_i}
+ \ge c_0\sum_i v_i H_{f_i}^2
+\end{equation}
+with an absolute constant $c_0>0$. If all $f_i$ are equal to $f$, the best constant $\mathcal K$ in $-\log\mathbb E\prod_i f(Z_i)^{\theta_i}\ge\mathcal K H_f^2$ satisfies
+\begin{equation}\label{varbound}
+ c_0\operatorname{Var}N\le\mathcal K\le2\operatorname{Var}N .
+\end{equation}
+\end{theorem}
+
+The first bound is a case of the Gaussian H\"older inequality \cite{CDP}. In \eqref{fullvar} each density has its own center. The next result includes the cost of different centers.
+
+\begin{theorem}\label{thm:align}
+In the situation of Theorem~\ref{thm:var} put $\mathcal L_A=-\log\mathbb E\prod_i f_i(Z_i)^{\theta_i}$, and for $b=(b_i)$ with $b_i\in\R^d$ let $w_i=\sqrt{\theta_i}\,b_i$ and
+$Q_A(b)=\langle w,((I-A)\otimes I_d)w\rangle$. There is an absolute constant $c>0$ with
+\begin{equation}\label{align}
+ \mathcal L_A\ \ge\ c\inf_{b_1,\ldots,b_m}
+ \left\{\sum_i v_i D_H(f_i,G_{b_i})^2+Q_A(b)\right\}.
+\end{equation}
+\end{theorem}
+
+If $f_i=G_{b_i}$ for all $i$, then $\mathcal L_A=Q_A(b)/2$. The form $Q_A$ is the energy of an electrical network (Section~\ref{sec:align}). Theorems~\ref{thm:var} and \ref{thm:align} hold for every real symmetric matrix $0\le A\le I$ with positive diagonal. Then the forest is replaced by a determinantal point process, and for free fermions the variance is a derivative of the particle number (Section~\ref{sec:full}). The passage to the limit on long cycles gives Theorem~\ref{thm:stab} and results on time-dependent traps (Sections~\ref{sec:moving} and \ref{sec:width}).
+
+\subsection*{Related work}
+In one dimension the inequality behind Theorem~\ref{thm:pot} is the periodic Gaussian decoupling inequality of Klein, Landau and Shucker \cite{KLS}, in the continuous form stated by Weber \cite[Lemma~4.1]{Weber}. The mixed-state logarithmic Sobolev inequality of Dolbeault, Felmer, Loss and Paturel \cite{DFLP} is compared with \eqref{mixed} in Section~\ref{sec:mixed}, together with the entropic uncertainty principle of Frank and Lieb \cite{FL}. Our stability estimates rest on the stability of the logarithmic Sobolev inequality due to Dolbeault, Esteban, Figalli, Frank and Loss \cite{DEFFL}. In fixed dimension a qualitative form of one of our results follows from Ammari's stability theorem for Brascamp--Lieb inequalities \cite{Ammari}, as we explain in Section~\ref{sec:common}. For hypercontractivity compare Bez, Nakamura and Tsuji \cite{BNT}. Entropy duality is due to Carlen and Cordero-Erausquin \cite{CCE}. For random forests see \cite{ACGM}.
+
+\subsection*{Organization}
+Theorem~\ref{thm:mixed} is proved in Section~\ref{sec:mixed}, and again in Section~\ref{sec:cycle} on a cycle graph. Theorem~\ref{thm:pot} is proved in Sections~\ref{sec:pot} and \ref{sec:equality}. Section~\ref{sec:stab} contains a first stability estimate, from which Section~\ref{sec:quant} derives the estimate for states. Sections~\ref{sec:forest} to \ref{sec:joint} treat general graphs with constants that may depend on the graph. Theorem~\ref{thm:var} is proved in Sections~\ref{sec:var} and \ref{sec:full}, and Theorem~\ref{thm:align} in Section~\ref{sec:align}. Sections~\ref{sec:gap} and \ref{sec:hessian} identify the best constants for a common center, and Section~\ref{sec:hessian} completes the proof of Theorem~\ref{thm:stab}. Sections~\ref{sec:moving} to \ref{sec:limits} study time-dependent traps and limiting cases.
+
+\section{The entropy inequality for mixed states}\label{sec:mixed}
+The entropy $h$ enters through the function $H$ of the introduction by
+\begin{equation}\label{Ent}
+ h(a)=\min_{s>0}\bigl(sE(a)+\log H(s)\bigr),\qquad
+ E(a)=2\pi\ee(a+\tfrac12)^2 .
+\end{equation}
+For $a>0$ the minimum occurs at $u=\frac12\log(1+1/a)$.
+At $a=0$ take the infimum instead. Indeed the joint objective in
+$s,v$ then equals
+\[
+ \frac{(\pi\ee s-v)^2}{2\pi\ee s}-\log(1-\ee^{-2v}).
+\]
+It is positive and tends to zero along $v=\pi\ee s\to\infty$.
+
+\begin{proof}[Proof of the inequality \eqref{mixed}]
+Start with finitely many modes supported in a common compact subset of
+an open cube $U$. Choose a strictly positive smooth density $q$ on
+$\overline U$ of integral one, set $f=-\log q$ and $c=\int_U\rho f$.
+For $m$ copies put $F=m^{-1}\sum_{i=1}^m f(x_i)$. The open set
+$G=\{x\in U^m:F<c+\epsilon\}$ has volume at most
+$\ee^{m(c+\epsilon)}$, since $\prod_i q(x_i)\ge \ee^{-m(c+\epsilon)}$
+there. This converts a probability statement into a volume bound.
+
+Choose a smooth cutoff $0\le\chi\le1$ depending on $F$, equal to one
+below $c+\epsilon/3$ and zero above $c+2\epsilon/3$. Its squared
+gradient is $O_{q,\epsilon}(1/m)$. For a tuple $J$ let $\psi_J,p_J$
+be the products of the respective modes and probabilities, and set
+$v_J=\chi\psi_J\in H^1_0(G)$, $a_J=\|v_J\|_2^2$. The law of large numbers
+under $\rho^{\otimes m}$ gives $A=\sum_Jp_Ja_J\to1$. Furthermore
+\[
+ B=\sum_Jp_J\|\nabla v_J\|_2^2
+ \le\bigl(\sqrt{mK}+O_{q,\epsilon}(m^{-1/2})\bigr)^2,
+ \qquad
+ C=\sum_J p_Ja_J\log(1/p_J)=mS+o(m).
+\]
+The first estimate is the triangle inequality in the weighted sum of
+gradient spaces. For the second the loss is at most
+$m(1-A)\max_j\log(1/p_j)$.
+
+The cutoff products satisfy Bessel's inequality since multiplication
+by $\chi$ is a contraction. Spectral Jensen
+followed by Jensen with weights $p_Ja_J/A$ yields, for each $t>0$,
+\[
+ Z_G(t)\ge\sum_{a_J>0}a_J \ee^{-t\|\nabla v_J\|^2/a_J}
+       \ge A\exp((C-tB)/A).
+\]
+Apply Theorem~\ref{main} in dimension $md$. The function $H$ is decreasing,
+by its definition as a minimum. Taking logarithms, dividing by
+$m$ and passing to the limit gives
+\[
+ S-tK\le d\log H\bigl(t \ee^{-2(c+\epsilon)/d}\bigr).
+\]
+We can take $c$ arbitrarily close to $H_x$. Indeed truncate $\rho$
+between $1/N$ and $N$, smooth on the cube by convolution after bounded
+extension, then normalize. For fixed $N$ dominated convergence applies
+to the log against $\rho$. As $N\to\infty$ use integrability of
+$\rho|\log\rho|$ and convergence of the normalizing integrals to one.
+Let $\epsilon\downarrow0$. Taking $t=\ee^{2H_x/d}s$ and using
+\eqref{Ent} proves \eqref{mixed}, including $S=0$ by $s\to\infty$.
+
+For arbitrary finite families multiply every mode by the same smooth
+spatial cutoff $\eta_R$, one on the ball of radius $R$, zero outside
+radius $2R$, with $0\le\eta_R\le1$ and gradient $O(1/R)$.
+Normalize the resulting positive operator
+$\sum_jp_j|\eta_R\psi_j\rangle\langle\eta_R\psi_j|$ to trace one and
+diagonalize. Its nonzero eigenvalues are those of the normalized Gram
+matrix of $\sqrt{p_j}\eta_R\psi_j$, which converges to
+$\operatorname{diag}(p_j)$. Thus the entropies converge. Kinetic energy
+converges by $H^1$ approximation and invariance of the form trace under
+diagonalization. The position density before normalization is
+$\eta_R^2\rho$. Its entropy converges by dominated convergence, using
+$|x\log x|\le1/\ee$ on $[0,1]$ for the cutoff factor.
+Finally truncate the original mixture to its first $N$ modes and
+normalize. The unnormalized density is $\theta_N\rho$ with
+$0\le\theta_N\uparrow1$ wherever $\rho>0$, so the same argument works.
+The other two quantities converge by their defining sums.
+\end{proof}
+
+\subsection*{Equality and comparison with earlier inequalities}
+The thermal oscillator has mean occupation $a$ in each coordinate,
+position variance $(a+1/2)/\omega$ and kinetic energy per coordinate
+$\omega(a+1/2)$ by the oscillator virial identity. Its entropy is
+$dh(a)$. The Gaussian entropy formula therefore gives equality for
+every $a>0$, as does the ground state for $a=0$. This completes the proof of Theorem~\ref{thm:mixed}. The cases of equality for $a>0$ are determined in Section~\ref{sec:quant}.
+
+The closest direct comparison is the mixed-state logarithmic Sobolev
+inequality of Dolbeault, Felmer, Loss and Paturel
+\cite[Corollary~18]{DFLP}. At total mass one their scaled inequality is
+\[
+ \frac Kd \ee^{2H_x/d}\ge\frac{2\pi}{\ee}\ee^{2S/d}.
+\]
+The coefficient is optimal for a bound of this form. Indeed at large
+occupation $h(a)=1+\log a+o(1)$, so the ratio of the right side
+of \eqref{mixed} to $\ee^{2S/d}$ tends to $2\pi/\ee$.
+
+Frank and Lieb \cite[Theorem~2.1]{FL} bound the sum of the position
+and Fourier entropies below by $S$ in the $2\pi$ Fourier convention.
+Bounding the Fourier entropy by that of a Gaussian with the given
+second moment gives $(K/d)\ee^{2H_x/d}\ge(2\pi/\ee)\ee^{2S/d}$ when their
+hypotheses apply. The second inequality of Theorem~\ref{main}, used in the proof above, gives
+\[
+ \frac Kd \ee^{2H_x/d}\ge \frac{2\pi}{\ee}\ee^{2S/d}+\frac{\pi\ee}{6}
+\]
+by optimizing at $s=\ee^{1-2S/d}/(4\pi)$. This comparison concerns the
+kinetic energy only. We do not bound the sum of the two entropies.
+
+
+\section{A second proof on a cycle graph}\label{sec:cycle}
+We give a second proof of Theorems~\ref{main} and \ref{thm:mixed}. Instead of increasing the
+dimension, we divide the time interval into $m$ steps and close
+them into a cycle. The constant eigenvector of the cycle Laplacian
+selects the exponent in a Gaussian inequality. This proof does not use
+Luttinger's comparison.
+
+\subsection{The finite cycle}
+Fix $u,t>0$ and an integer $m\ge3$. Put $v=u/m$, $r=t/m$,
+$\gamma=\sinh^2(v)/r$. Write $g_r(x)=(4\pi r)^{-d/2}\ee^{-|x|^2/(4r)}$.
+With $x_{m+1}=x_1$ use the Gaussian weight
+\[
+ \prod_{i=1}^m g_r(x_i-x_{i+1})\ee^{-\gamma|x_i|^2}\,dx_i .
+\]
+Its mass is $(2\sinh u)^{-d}$. Indeed in each coordinate the precision
+matrix is $(L_m+4\sinh^2(v)I)/(2r)$, where $L_m$ is the cycle Laplacian.
+Its determinant calculation reduces to
+\[
+ \prod_{j=0}^{m-1}(2\cosh(2v)-2\cos(2\pi j/m))
+ =\ee^{2mv}(1-\ee^{-2mv})^2=4\sinh^2u,
+\]
+by factoring over the roots of unity. Differentiating the log mass
+with respect to $\gamma$ at fixed $r,m$ gives the common coordinate
+variance $\sigma_m^2=r\coth u/\sinh(2v)$. The largest covariance
+eigenvalue is $1/(2\gamma)$, coming from the constant vector.
+Put
+\[
+ p_m=(2\gamma\sigma_m^2)^{-1},\qquad
+ \beta_m=m/p_m=m\tanh(v)\coth u .
+\]
+Thus the covariance is bounded above by $p_m$ times its block diagonal.
+
+For a bounded compactly supported probability density $q$ define
+$A_m=q^{1/(2p_m)}\ee^{r\Delta}q^{1/(2p_m)}$ on the whole space.
+Its kernel is Hilbert--Schmidt and nonnegative, and the operator is
+positive. Writing the trace of its $m$th power as a cyclic integral
+and applying the Gaussian H\"older inequality
+\cite[Theorem~1(i)]{CDP} to the normalized Gaussian above gives
+\[
+ \Tr A_m^m\le (2\sinh u)^{-d}(2\pi\sigma_m^2)^{-d\beta_m/2}.
+\]
+Indeed each factor is $q(x_i)^{1/p_m}\ee^{\gamma|x_i|^2}$.
+Its $p_m$th power cancels the Gaussian density's exponential exactly,
+leaving the integral of $q$ times the normalizing constant.
+In one dimension this is also the inequality of Klein, Landau and Shucker \cite[Theorem~3]{KLS} for
+stationary Gaussian vectors on a cycle, with the same exponent.
+
+\subsection{The Dirichlet heat trace}
+Choose $q={\bf1}_\Omega/V$. For unbounded $\Omega$ of finite volume
+use monotone convergence in the cyclic integral, truncating the set and
+passing to the limit in its volume. The kernel killed at the boundary
+is bounded by the free kernel. The semigroup law therefore gives
+$V^{-\beta_m}Z_\Omega(t)\le\Tr A_m^m$.
+Now $\beta_m\to\beta=u\coth u$ and $\sigma_m^2\to t\coth u/(2u)$.
+Choose $u\tanh u=\pi\ee t V^{-2/d}$. Then
+$2\pi\sigma_m^2\to V^{2/d}/\ee$, so
+\[
+ Z_\Omega(t)\le(2\sinh u)^{-d}\ee^{d\beta/2}=H(tV^{-2/d})^d.
+\]
+This is the first inequality of Theorem~\ref{main}. The argument does not need convergence of discrete killing to
+continuous killing, only domination at every step.
+
+\subsection{Mixed states}
+For the finite compactly supported family in Section~\ref{sec:mixed}, take $q$
+smooth and positive on the cube, extended by zero outside. For each
+mode the quadratic form limit of the free heat semigroup gives
+\[
+ m(\langle\psi_j,A_m\psi_j\rangle-1)
+ \longrightarrow \beta\int|\psi_j|^2\log q-t\|\nabla\psi_j\|_2^2 .
+\]
+Indeed on the common support the multipliers have the expansion
+$1+(\beta/2m)\log q+o(1/m)$ uniformly. Use strong continuity for the
+cross terms and the form limit for the unweighted term.
+Convexity of $x^m$ on $[0,\infty)$ bounds $\Tr A_m^m$ below by
+$\sum_j\langle\psi_j,A_m\psi_j\rangle^m$. Pass to the limit and use
+the log-sum inequality with weights $p_j$ to get
+\[
+ S-tK+\beta\int\rho\log q
+ \le-d\log(2\sinh u)-\tfrac{d\beta}{2}\log(\pi t\coth u/u).
+\]
+Approximate $\rho$ by $q$ as before. Choose $t=\ee^{2H_x/d}u\tanh u/(\pi\ee)$.
+The terms involving $H_x$ cancel. Thus $S-tK\le d\log H(t \ee^{-2H_x/d})$.
+The same optimization and truncation complete the second proof of \eqref{mixed}.
+
+
+\section{Confining potentials}\label{sec:pot}
+\subsection{The inequality}
+For $W(x)=(u/t)^2|x-x_0|^2+c$ both sides of \eqref{pot} equal
+$\ee^{-tc}(2\sinh u)^{-d}$.
+
+\begin{proof}[Proof of the inequality \eqref{pot}]
+A constant shift lets us suppose $W\ge0$. In the cycle calculation take
+$q$ proportional to $\ee^{-tW/\beta_m}$, using compact truncations if
+needed. Undoing the normalization gives
+\[
+ \int\prod_{i=1}^m g_r(x_i-x_{i+1})\ee^{-rW(x_i)}\,dx_i
+ \le (2\sinh u)^{-d}(2\pi\sigma_m^2)^{-d\beta_m/2}
+           \left(\int \ee^{-tW/\beta_m}\right)^{\beta_m}.
+\]
+The right side converges by domination since $\beta_m\le\beta$.
+For every $m$ the left side uses the same underlying measure, namely
+$g_t(0)\,dx$ times the probability law of a bridge from $x$ to $x$
+of duration $t$ with generator $\Delta$. On continuous paths the sampled
+potential sums converge to the time integral. Fatou's lemma and the
+Feynman--Kac formula give the trace as a lower bound on the liminf.
+The diagonal integral equals the trace by the semigroup identity at
+$t/2$ and the Hilbert--Schmidt norm squared, allowing infinity first.
+\end{proof}
+
+\subsection{The endpoints}
+At $\beta=1$ Jensen's inequality in bridge time gives the
+Golden--Thompson bound $(4\pi t)^{-d/2}I_1$ by translation invariance
+of $dx$. When $I_{1+\eta}<\infty$ for some $\eta>0$, taking
+$\beta=1+\epsilon$ improves this bound for small $\epsilon>0$.
+Indeed $u^2\sim3\epsilon$ and
+$\log C_{1+\epsilon}(t)-\log C_1(t)=\frac12\epsilon\log\epsilon+O(\epsilon)$,
+while the log of the integral factor changes by $O(\epsilon)$.
+At the other end, fix $\tau>0$, take $t=\beta\tau$ and suppose
+$\int \ee^{-\tau W}<\infty$. Use $\ee^{-t\inf\operatorname{spec}H_W}\le
+\Tr \ee^{-tH_W}$ and $u/\beta\to1$. Dividing logs by $t$ and passing
+to the limit gives Frank's inequality \cite[eq.~(1)]{Frank},
+\[
+ \inf\operatorname{spec}H_W\ge
+ \frac d\tau\bigl(1+\tfrac12\log(\pi\tau)\bigr)
+ -\frac1\tau\log\int \ee^{-\tau W}.
+\]
+Here the time grows with $\beta$.
+
+\subsection{Equivalence with the entropy inequality}
+We show that \eqref{pot} for all $\beta>1$ implies \eqref{mixed}, and conversely.
+For the compact family of modes in Section~\ref{sec:mixed} choose a
+smooth positive probability density $q$ with Gaussian tails and take
+$W=-(\beta/t)\log q$. Spectral Jensen on these modes and the log-sum
+inequality give $S-tK+\beta\int\rho\log q\le d\log C_\beta(t)$.
+As before one can approximate $\rho$ in cross entropy. For example,
+convolve the bounded truncations on a cube containing the supports in
+its interior, extending by zero outside, then add a vanishing Gaussian
+before normalization. Take the smoothing limit at fixed truncation and
+fixed positive Gaussian weight first. The preceding optimization and
+finite-rank approximation prove \eqref{mixed}.
+
+Conversely write $z=S/d$, $a=h^{-1}(z)$ and $E(z)=2\pi\ee(a+1/2)^2$
+in this paragraph only. By \eqref{mixed}, $K/d\ge E(z)\ee^{-2H_x/d}$. Maximizing
+$S-tK-\beta H_x$ first over $H_x$ therefore gives at most
+\[
+ d\left[z-\frac{\beta}{2}
+             \left(1+\log\frac{2tE(z)}{\beta}\right)\right].
+\]
+Its derivative divided by $d$ is $1-\beta/(v\coth v)$ with
+$v=\frac12\log(1+1/a)$. As $z$ increases, $v$ decreases from infinity
+to zero, so the maximum occurs at $v=u$ and equals $d\log C_\beta(t)$.
+Relative entropy against $\ee^{-tW/\beta}/I_\beta$ gives
+$\beta H_x\le t\int W\rho+\beta\log I_\beta$.
+On each bounded cube apply the result to finite mixtures of its
+Dirichlet eigenfunctions for $H_W$, extended by zero, with weights
+proportional to $\ee^{-t\lambda_j}$. These have finite position entropy
+by Sobolev embedding. This bounds every partial trace by the right side
+of \eqref{pot}. Exhaust space by cubes and use the increasing killed bridge
+integrals to obtain \eqref{pot}. No entropy assumption on the full Gibbs state
+is required.
+
+\section{The cases of equality for potentials}\label{sec:equality}
+In this section we complete the proof of Theorem~\ref{thm:pot}.
+Strict inequality on each finite cycle does not imply
+strictness in the limit, so we keep the loss in Gaussian H\"older's
+inequality.
+
+Weight the free bridge measure above by
+$\exp(-(u/t)^2\int_0^t |X_s|^2\,ds)$ and normalize. Its mass before
+normalization is $(2\sinh u)^{-d}$. In time coordinates rescaled to
+$[0,1]$ this gives a continuous stationary centered Gaussian loop with
+independent coordinates and scalar covariance
+\[
+ C(a,b)=\sigma^2\frac{\cosh(u(1-2|a-b|))}{\cosh u},
+ \qquad \sigma^2=\frac{t\coth u}{2u}.
+\]
+Indeed the finite-dimensional densities are cyclic products of
+oscillator kernels by Feynman--Kac. Mehler's formula makes these
+Gaussian, and multiplication of the two kernels at times $t|a-b|$
+and $t(1-|a-b|)$ gives this covariance.
+Write $\mu$ for the one-point law, $g$ for its density and set
+$f=\ee^{-tW/\beta}/(I_\beta g)$. Since $\beta/(2\sigma^2)=u^2/t$,
+the ratio of the left and right sides of \eqref{pot} is exactly
+\[
+ J(f)=\mathbb E\exp\left(\beta\int_0^1\log f(X_a)\,da\right),
+ \qquad \int f\,d\mu=1 .
+\]
+
+In one spatial dimension the
+bound $J(f)\le(\int f\,d\mu)^\beta$ for bounded positive $f$ with bounded
+logarithm is the periodic Gaussian decoupling inequality
+of Klein, Landau and Shucker as stated by Weber
+\cite[Lemma~4.1]{Weber}. Indeed its parameter for this process is
+$\int_0^1 C(0,a)/\sigma^2\,da=\tanh u/u=1/\beta$.
+Apply it to $\beta\log f$ on the whole circle. Independent coordinates
+give the vector version by iteration, integrating one coordinate at a
+time. Truncation extends it to the present $f$. This gives another
+derivation of \eqref{pot}. The following argument also gives the cases of equality.
+
+Let $P_l$ be the Ornstein--Uhlenbeck semigroup with generator
+$\sigma^2\Delta-x\cdot\nabla$. First take a continuous function $f$
+bounded above and bounded away from zero, allowing arbitrary mass.
+Set $F_l=\log P_l f$ and $D_l=\nabla F_l$.
+At $m$ equally spaced times $a_i=i/m$, the row sums of the sampled
+covariance are $\sigma^2\tanh u\,\coth(u/m)=m\sigma^2/\beta_m$.
+With $U_l=(\beta_m/m)\sum_i F_l(X_{a_i})$, Gaussian integration by
+parts gives for $l>0$
+\[
+ \frac{d}{dl}\mathbb E \ee^{U_l}
+ =\frac{\beta_m^2}{2m^2}\mathbb E\left[\ee^{U_l}
+ \sum_{i,j}C(a_i,a_j)|D_l(X_{a_i})-D_l(X_{a_j})|^2\right].
+\]
+Indeed $\partial_l F_l=(\sigma^2\Delta-x\cdot\nabla)F_l+
+\sigma^2|\nabla F_l|^2$. Integration of the linear generator term
+produces the negative covariance quadratic form, and the row sums
+complete the squares.
+
+Integrate from zero to infinity, taking endpoint limits by bounded
+convergence. Pass to $m\to\infty$ by path continuity and Fatou, with
+$U_l^\infty=\beta\int_0^1 F_l(X_a)\,da$. This gives
+\[
+ \left(\int f\,d\mu\right)^\beta-J(f)\ge
+ \frac{\beta^2}{2}\int_0^\infty\!\mathbb E\left[
+ \ee^{U_l^\infty}\int_0^1\!\!\int_0^1
+ C(a,b)|D_l(X_a)-D_l(X_b)|^2\,da\,db\right]dl .
+\]
+For the actual $f$, truncate above at $N$ and below at $\epsilon$.
+First send $\epsilon$ to zero at fixed $N$ by bounded convergence,
+then $N$ to infinity by monotone convergence on the left.
+On the right use Fatou at both steps. For each $l>0$ the Mehler
+kernel of $P_l$ relative to $\mu$ and its first derivatives in the
+starting point are bounded uniformly in the endpoint for starting
+points in a compact set. Thus smoothing and its gradient converge
+locally uniformly under these $L^1(\mu)$ approximations. Positivity
+permits logarithms on each compact path.
+
+If equality holds, for almost every $l>0$ the difference of gradients
+vanishes almost surely for almost every pair of times. The covariance
+is strictly positive and the two-point Gaussian has full support at
+distinct times in $(0,1)$. Continuity forces $D_l$ to be constant
+in space. Let such $l$ decrease to zero. The functions $P_l f$ converge
+locally uniformly to $f$ by continuity and the Gaussian kernel
+(the tail outside a larger ball tends uniformly to zero against
+$f\,d\mu$). Hence $\log f$ is affine. Completing the square gives
+$W(x)=(u/t)^2|x-x_0|^2+c$.\qed
+
+
+\section{A first stability estimate}\label{sec:stab}
+The proof of equality does not control the distance to the optimizers. We first prove an estimate with a constant that depends on $\beta$ in an explicit way. Its order for large and small $\beta$ is improved in Section~\ref{sec:full}, but the notation and the main steps are used there again.
+
+\begin{proposition}\label{prop:stab}
+For every $\beta>1$ there is $c_\beta>0$, independent of $d$, such that
+\begin{equation}\label{stab}
+ 1-\frac{\Tr \ee^{-tH_W}}{C_\beta(t)^d I_\beta^\beta}
+ \ \ge\ c_\beta\inf_bD_H\bigl(\ee^{-tW/\beta}/I_\beta,\,g_b\bigr)^2 .
+\end{equation}
+\end{proposition}
+The distance compares normalized Boltzmann densities. It does not
+control the size of $W$ in regions of low probability.
+
+\begin{proof}
+\emph{Step 1. Separating a part of the constant mode.}
+Rescale the loop to unit marginal variance. Write $\gamma$ for standard
+Gaussian measure, $f$ for the rescaled density ratio from the equality
+proof, and $P_s$ for the standard Ornstein--Uhlenbeck semigroup
+with correlation $\ee^{-s}$. At $m$ equally spaced times the covariance
+has largest eigenvalue $\lambda_0=m/\beta_m$ in the constant direction.
+Its second largest eigenvalue satisfies
+\begin{equation}\label{fourier}
+ 1-\lambda_1/\lambda_0=
+ \frac{\sin^2(\pi/m)}{\sin^2(\pi/m)+\sinh^2(u/m)}=:2y_m.
+\end{equation}
+Indeed the discrete Fourier transform of the sampled covariance is
+proportional to $(\sinh^2(u/m)+\sin^2(\pi j/m))^{-1}$, by summing the
+two geometric series in the hyperbolic cosine.
+
+Set $a_m=y_m/\beta_m$. Each sampled vector can be written jointly as
+$\sqrt{a_m}Z+Y_i$, with $Z$ standard Gaussian independent of the residual
+vectors. Subtraction of $a_m$ from every covariance entry removes
+$y_m\lambda_0$ from the constant eigenvalue only. Hence the largest
+remaining eigenvalue is $(1-y_m)\lambda_0$ and each marginal variance
+is $1-a_m$. Conditional on $Z$, apply Gaussian H\"older to the residual
+vectors with exponent $(1-y_m)m/(\beta_m(1-a_m))$. For bounded continuous
+$f$ separated from zero this gives, with $q_m=(1-y_m)/(1-a_m)$,
+\[
+ \mathbb E\prod_i f(\sqrt{a_m}Z+Y_i)^{\beta_m/m}
+ \le\int\left(P_{-\frac12\log a_m} f^{q_m}\right)^{\beta_m/q_m}d\gamma .
+\]
+Let $m\to\infty$ using path continuity on the left and bounded
+convergence on the right. Write
+\[
+ y=\frac{\pi^2}{2(\pi^2+u^2)},\quad a=y/\beta,\quad
+ q=\frac{1-y}{1-a},\quad p=1/q,\quad T=-\tfrac12\log a,\quad R=\beta p .
+\]
+Then $1<p<R=1+(p-1)\ee^{2T}$ and
+\[
+ J(f)\le \|P_T f^{1/p}\|_R^R .
+\]
+As before remove the lower cutoff at fixed upper cutoff, then let the
+upper cutoff increase. The resulting norms are finite by Gaussian
+hypercontractivity. Thus the problem reduces to stability of a single
+Gaussian smoothing step with exponents independent of dimension.
+
+\emph{Step 2. An overlap that is preserved by smoothing.}
+For a probability density $F$ relative to $\gamma$, define
+\[
+ B_\theta(F)=\sup_{b\in\R^d}\int F^\theta G_b^{1-\theta}\,d\gamma,
+ \qquad G_b(x)=\ee^{b\cdot x-|b|^2/2},\quad 0<\theta<1.
+\]
+These are overlaps with all translated standard Gaussians. For fixed
+$b$ the integral is convex in $\theta$ with endpoint values one
+for positive $F$. Comparing its chords through $1/2$ gives
+\begin{equation}\label{chord}
+ 2\min(\theta,1-\theta)(1-B_{1/2}(F))
+ \le1-B_\theta(F)\le 2(1-B_{1/2}(F)).
+\end{equation}
+The same bounds follow by approximation if $F$ vanishes.
+
+Let $h=f^{1/p}$, $\|h\|_p=1$, and put
+$r=1+(p-1)\ee^{2s}$, $N(s)=\|P_s h\|_r$,
+$F_s=(P_s h/N(s))^r$. We have the identity
+\begin{equation}\label{overlap}
+ N(s) B_{1/r}(F_s)=B_{1/p}(f)=:B.
+\end{equation}
+Indeed self-adjointness moves $P_s$ to $G_b^{1-1/r}$.
+The Gaussian integral gives exactly $G_{b'}^{1-1/p}$ where
+$b'=\ee^{-s}(1-1/r)b/(1-1/p)$. The constant terms agree because
+$r-1=(p-1)\ee^{2s}$, and the map on translations is onto.
+In particular $N(s)\ge B$.
+
+\emph{Step 3. Integration of the logarithmic Sobolev deficit.}
+For $F$ of integral one set
+$\mathcal D(F)=2\int|\nabla\sqrt F|^2d\gamma-\int F\log F\,d\gamma$.
+After scaling to unit covariance, Dolbeault, Esteban, Figalli, Frank
+and Loss \cite[Corollary~1.2]{DEFFL} give an absolute $c_*>0$ with
+\[
+ \mathcal D(F)\ge c_*(1-B_{1/2}(F)^2).
+\]
+Indeed minimizing their squared distance over the scalar multiple of
+each exponential gives the squared projection error on its span.
+Differentiation and Gaussian integration by parts give
+\begin{equation}\label{Nprime}
+ -N'(s)=\frac{r'}{r^2}N(s)\mathcal D(F_s)
+ \ge\frac{c_*r'}{2r^2}(N(s)-B).
+\end{equation}
+For this calculation take $h$ bounded above and away from zero first
+and differentiate at $s>0$. Integrating from zero to $T$ yields
+\begin{equation}\label{intnorm}
+ 1-N(T)\ge\left(1-\ee^{-(c_*/2)(1/p-1/R)}\right)(1-B).
+\end{equation}
+Truncation and normalization extend this to all nonnegative $h$ in
+the unit sphere of $L^p$. Hypercontractivity gives convergence of
+the terminal norms. The supremum defining $B$ changes by at most the
+$L^p$ distance of the inputs by H\"older's inequality.
+
+Finally $1-J(f)\ge1-N(T)^R\ge1-N(T)$ and the squared distance in
+\eqref{stab} is $2(1-B_{1/2}(f))$. Thus one may take
+\[
+ c_\beta=\min(q,1-q)\left(1-\ee^{-(c_*/2)(1/p-1/R)}\right)>0. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+In Step 1 the split may be chosen differently. In the preceding argument replace
+$y_m$ by $\eta_m/(2-\eta_m)$ where $\eta_m$ is the full relative gap
+$2y_m$ in the Fourier formula. This is at most $\eta_m$, so the constant
+direction still dominates. Now $y=\pi^2/(\pi^2+2u^2)$ and as
+$\beta\downarrow1$, $q\to6/(6+\pi^2)$ since $\beta-1\sim u^2/3$.
+Thus $1/p-1/R=q(1-1/\beta)$ gives a lower bound for the best
+$c_\beta$ of order $\beta-1$. This order is necessary. Take the
+normalized Boltzmann density to be centered Gaussian with variance
+$4\sigma^2$ in one dimension. The trace ratio is
+$2^{-\beta}\sinh u/\sinh(u/2)=1-O(\beta-1)$ while the squared
+distance to the closest translate is $2(1-\sqrt{4/5})$.
+\end{remark}
+
+\subsection*{Mixed states}
+The spectral Jensen argument of Section~\ref{sec:pot}, now using
+$\log(1-z)\le-z$, gives
+\begin{equation}\label{posstab}
+ \mathcal E(\Gamma)=tK+\beta H_x+d\log C_\beta(t)-S
+ \ \ge\ c_\beta\inf_bD_H(\rho,g_b)^2 .
+\end{equation}
+Use the same smooth approximations $q$ to $\rho$ as before. They also
+converge in $L^1$, hence their square roots converge in $L^2$.
+The cutoffs and rank truncations in Section~\ref{sec:mixed} have the same property.
+
+\section{Stability for quantum states}\label{sec:quant}
+Two wave functions can have the same position density and different
+phases. For example, multiplying a real normalized wave function by
+$\ee^{ik\cdot x}$ preserves the density and adds $|k|^2$ to the kinetic
+energy. The kinetic energy in $\mathcal E$ allows us to control
+the full density operator.
+
+\begin{proposition}\label{prop:quant}
+If \eqref{posstab} holds with the constant $c_\beta$, then
+\begin{equation}\label{quant}
+ \inf_b\|\Gamma-\Lambda_b\|_1^2
+ \le (8+16\beta/c_\beta)\,\mathcal E(\Gamma).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Mix two states $A,B$ in equal proportions. Write $J_Q(A,B)$ for
+the entropy of their average minus their average entropy, and $J_X$
+for the same difference using position densities $p,q$. These are
+the quantum and classical Jensen--Shannon divergences
+\cite{BH}. Linearity of kinetic energy gives
+\begin{equation}\label{mixing}
+ J_Q(A,B)+\mathcal E((A+B)/2)
+ =\tfrac12(\mathcal E(A)+\mathcal E(B))+\beta J_X(p,q).
+\end{equation}
+We first work in the finite span of two finite-rank states. With
+$M=(A+B)/2$, $J_Q$ averages $D(A\Vert M)$ and $D(B\Vert M)$.
+For eigenpairs $(a_i,e_i)$ of $A$ and $(m_j,v_j)$ of $M$ on the
+support of $M$, the scalar inequality
+$x\log(x/y)-x+y\ge(\sqrt x-\sqrt y)^2$ summed with weights
+$|\langle e_i,v_j\rangle|^2$ gives
+\[
+ D(A\Vert M)\ge\|\sqrt A-\sqrt M\|_2^2
+ \ge\tfrac14\|A-M\|_1^2 .
+\]
+The second inequality follows by expanding $A-M$ as
+$\sqrt A(\sqrt A-\sqrt M)+(\sqrt A-\sqrt M)\sqrt M$
+and using Hilbert--Schmidt Cauchy--Schwarz. Thus
+$J_Q\ge\|A-B\|_1^2/16$. In the other direction, $\log x\le x-1$
+applied to the two classical relative entropies gives
+\begin{equation}\label{midpoint}
+ J_X(p,q)\le\int\frac{(p-q)^2}{2(p+q)}\le D_H(p,q)^2 ,
+\end{equation}
+with zero integrand at common zeros. Drop the nonnegative midpoint
+deficit. Truncate both states separately as in \eqref{mixed} and pass to the
+limit in the resulting inequality. The states converge in trace norm,
+their individual deficits converge, and their position densities
+converge in $L^1$. No continuity of entropy in trace norm is assumed.
+Take $A=\Gamma$, $B=\Lambda_b$, then minimize over $b$ and use \eqref{posstab}.
+\end{proof}
+Theorem~\ref{thm:stab}, which is proved in Section~\ref{sec:hessian}, gives \eqref{posstab} with $c_\beta$ replaced by $c(\beta-1)$, by the same spectral Jensen argument. This proves \eqref{quantabs}.
+
+For $S>0$ take $a=h^{-1}(S/d)$, $u=\tfrac12\log(1+1/a)$,
+$\beta=u\coth u$ and $t=\ee^{2H_x/d}u\tanh u/(\pi\ee)$. Then
+\[
+ \mathcal E(\Gamma)=\frac{\beta d}{2}
+ \left(\frac{(K/d)\ee^{2H_x/d}}{2\pi\ee(a+1/2)^2}-1\right).
+\]
+Thus equality in \eqref{mixed} at positive entropy forces a translated thermal
+oscillator, as stated in Theorem~\ref{thm:quant}. Indeed trace norm convergence implies convergence of
+position densities in $L^1$ by testing against bounded multiplication
+operators. Escaping centers would contradict tightness, and translations
+are continuous in trace norm by finite-rank approximation.
+
+\subsection*{The Gibbs state of a potential}
+Put $Z=\Tr \ee^{-tH_W}$ and $\Gamma_W=\ee^{-tH_W}/Z$. Then
+\[
+ \log(C_\beta(t)^d I_\beta^\beta/Z)
+ =\mathcal E(\Gamma_W)+\beta D(\rho_W\Vert \ee^{-tW/\beta}/I_\beta),
+\]
+where $\rho_W$ is the position density. Hence \eqref{quant} also bounds the
+trace distance squared by a multiple of the log deficit in \eqref{pot}.
+To justify finiteness, shift $W$ to be nonnegative. Golden--Thompson
+at time $t/\beta<t$ gives a finite trace there, hence finite mean
+energy and entropy at $t$. The positive part of $\rho_W\log\rho_W$
+is integrable by Sobolev embedding applied to the modes and the
+triangle inequality in some $L^{1+\epsilon}$ for their weighted
+squared moduli. The negative part is controlled by
+$-x\log x\le (tW/\beta)x+\ee^{-1-tW/\beta}$.
+
+\subsection*{The Dirichlet problem}
+Take $s=tV^{-2/d}$, $u\tanh u=\pi\ee s$, $\beta=u\coth u$
+and $U={\bf1}_\Omega/V$. Then $\sigma^2=V^{2/d}/(2\pi\ee)$.
+Use the first $N$ Dirichlet modes, extended by zero, with probabilities
+proportional to $\ee^{-t\lambda_j}$. If their position density is $\rho_N$
+and their partial trace is $Z_N$, then $S-tK=\log Z_N$.
+The position entropy is finite by Sobolev embedding and finite volume.
+Since $C_\beta(t)^d V^\beta=H(s)^d$, the preceding inequality gives
+\[
+ d\log H(s)-\log Z_N
+ \ge \beta D_H(\rho_N,U)^2+c_\beta\inf_b D_H(\rho_N,g_b)^2 .
+\]
+Here $\log V-H_x=D(\rho_N\Vert U)\ge D_H(\rho_N,U)^2$ by Jensen.
+By the triangle inequality, followed by $N\to\infty$,
+\[
+ d\log H(s)-\log Z_\Omega(t)\ge
+ \frac{\beta c_\beta}{\beta+c_\beta}\inf_b D_H(U,g_b)^2 .
+\]
+In fact the distance squared tends to its maximum of two uniformly
+over domains. Radial monotonicity maximizes the overlap
+$\int\sqrt{Ug_b}$ on the volume-$V$ ball centered at $b$.
+For its radius $R$ put $k=R^2/\sigma^2=d+\log(\pi d)+o(1)$ by Stirling.
+In radial coordinates write the radius as $R\ee^{-z/d}$. Then
+\[
+ \sup_{|\Omega|=V,\,b}\int\sqrt{Ug_b}
+ =\ee^{(d-k)/4}\int_0^\infty \ee^{-z+k(1-\ee^{-2z/d})/4}\,dz
+ \sim 2(\pi d)^{-1/4}.
+\]
+Indeed the integrand tends to $\ee^{-z/2}$ and is bounded by $\ee^{-z/4}$
+for large $d$. In each finite dimension the ball overlap is strictly
+less than one since the Gaussian has positive mass outside the ball.
+Thus at fixed $s$ the log deficit is bounded below uniformly in $d$.
+After division by $d$ it tends to zero, in agreement with the sharpness in Theorem~\ref{main}.
+The Airy calculation in \cite{heatmain} gives a stronger large-$d$ estimate.
+
+\section{A Gaussian inequality on graphs}\label{sec:forest}
+\subsection{Root probabilities as exponents}
+The exponent in Section~\ref{sec:cycle} has a combinatorial meaning. Take any
+finite connected undirected graph with $m\ge2$ vertices, edge weights
+$w_{ij}>0$ and weighted Laplacian $L$. Give each tree in a spanning
+forest one distinguished vertex, its root. Weight the forest by the
+product of its edge weights and a factor $x_i>0$ for each root $i$.
+With $X=\operatorname{diag}(x_i)$ the normalizing sum and root
+probabilities are
+\[
+ Z_F=\det(L+X),\qquad
+ \theta_i=x_i\partial_{x_i}\log Z_F=x_i[(L+X)^{-1}]_{ii}.
+\]
+Indeed join each vertex to a new vertex by an edge of weight $x_i$
+and apply the matrix-tree theorem. Deleting the new vertex leaves
+exactly a rooted forest. See also \cite[Theorems~1, 3]{ACGM} for
+the common-weight formulation. The sum of the $\theta_i$ is the
+expected number of components.
+
+Put $p_i=1/\theta_i$ and $\sigma_i^2=2r\theta_i/x_i$. For nonnegative
+functions $f_i$ on $\R^d$ and $r>0$ we have the following bound.
+\begin{proposition}\label{prop:graph}
+\begin{equation}\label{graph}
+ \int \ee^{-\sum_{ij\in E}w_{ij}|z_i-z_j|^2/(4r)}
+       \prod_i f_i(z_i)\,dz_1\cdots dz_m
+ \le \frac{(4\pi r)^{md/2}}{Z_F^{d/2}}
+       \prod_i\left[(2\pi\sigma_i^2)^{-d\theta_i/2}\|f_i\|_{p_i}\right],
+\end{equation}
+with equality for $f_i(z)=\ee^{-x_i|z-z_0|^2/(4r)}$, $z_0\in\R^d$.
+\end{proposition}
+\begin{proof}
+Insert the Gaussian weight
+$\ee^{-\sum_i x_i|z_i|^2/(4r)}$ and compensate in the functions.
+Per coordinate the covariance is $2r(L+X)^{-1}\le 2r X^{-1}$,
+whose upper bound has entries $p_i\sigma_i^2$ on the diagonal.
+The same Gaussian H\"older inequality applies. Each compensating
+factor raised to $p_i$ cancels its marginal Gaussian exponential.
+The case of equality follows by translation.
+\end{proof}
+For the three-vertex path with unit weights and $x_i=1$, the eight
+rooted forests give root probabilities $(5,4,5)/8$. Thus the end
+vertices take exponent $8/5$ and the central vertex takes exponent $2$.
+
+\subsection{The range of the exponents}
+Every vector $0<\theta_i<1$ with $\sum_i\theta_i>1$ occurs uniquely
+for fixed edge weights. Indeed put $x_i=\ee^{b_i}$ and minimize
+$\log Z_F-\theta\cdot b$. All nonempty root sets occur, by growing
+a forest outwards simultaneously from the specified roots.
+Their indicator vectors have convex hull
+$[0,1]^m\cap\{\sum_i y_i\ge1\}$, as seen by checking its vertices.
+The Hessian is their covariance, positive definite since they
+affinely span $\R^m$. The objective tends to infinity at least
+linearly in $|b|$, since a small ball about $\theta$ lies in this
+convex hull. The unique minimum gives the requested probabilities.
+
+
+\subsection{Boundary exponents and the best constant}
+Allow $0\le\theta_i=1/p_i\le1$ with $1/0=\infty$. Write
+$\Phi(b)=\log\det(L+\operatorname{diag}(\ee^{b_i}))$.
+The graph integral divided by $\prod_i\|f_i\|_{p_i}$ has finite
+supremum $K_\theta$ exactly when $\sum_i\theta_i\ge1$. On this
+closed region, with $0\log0=0$,
+\[
+ \frac2d\log K_\theta
+ =(m-\textstyle\sum_i\theta_i)\log(4\pi r)
+  -\sum_i\theta_i\log\theta_i+
+    \sup_b\{\theta\cdot b-\Phi(b)\}.
+\]
+Indeed Gaussian tests with $x_i=\ee^{b_i}$ give the right side as a
+lower bound, even for $p_i=\infty$. When $\sum_i\theta_i<1$, sending
+all $b_i$ to $-\infty$ together makes it infinite, since every forest
+has at least one root. On the root polytope it is finite by the
+finite exponential sum for the determinant. For interior points
+equality follows from the preceding choice of root weights.
+Approach a boundary point along a line segment from an interior point.
+The supremum of affine functions is convex and lower semicontinuous,
+so its finite values converge along this segment by the chord bound.
+For bounded functions of bounded support the norms converge, including
+at infinity. Pass to general inputs by increasing truncations.
+This proves sharpness as a supremum without asserting attainment
+at the boundary.
+
+For example, if $\sum_i\theta_i=1$, the terms of the determinant
+from single trees are $\mathcal T\sum_i \ee^{b_i}$, where $\mathcal T$
+is the total weight of spanning trees. These terms alone give the
+supremum since a common negative shift suppresses every other term.
+Maximizing over the relative weights gives
+$K_\theta=((4\pi r)^{m-1}/\mathcal T)^{d/2}$.
+
+There is a direct second proof on this face. Write $z_i=z_1+h_i$,
+$h_1=0$. For each fixed set of displacements, ordinary H\"older
+in $z_1$ gives the product of the norms. Integrating the remaining
+Gaussian in the displacements gives the stated constant since its
+Laplacian minor has determinant $\mathcal T$ by the matrix-tree theorem.
+For sharpness take all inputs equal to the indicator of the same
+expanding ball. The relative volume of the intersection of any fixed
+translates tends to one, so dominated convergence gives the bound
+in the limit.
+
+\subsection{Prescribed marginals}
+Let $G$ denote the normalized joint Gaussian used in the graph proof
+and $G_i$ its one-vertex marginals. For any joint law $P$ with marginals
+$P_i$, relative entropy satisfies
+\[
+ D(P\Vert G)\ge\sum_i\theta_i D(P_i\Vert G_i).
+\]
+Indeed, for bounded test functions $h_i$, Gaussian H\"older gives
+$\log\mathbb E_G \ee^{\sum_i\theta_i h_i}
+ \le\sum_i\theta_i\log\mathbb E_{G_i}\ee^{h_i}$.
+Subtract from $\sum_i\theta_i\mathbb E_{P_i}h_i$ and optimize each
+test independently. This is the entropy duality of Carlen and
+Cordero-Erausquin \cite[Theorem~2.1]{CCE}. Minimizing the left side
+over couplings with fixed marginals is a multimarginal Schr\"odinger
+problem on the graph. If all prescribed marginals are translated by
+the same vector $b$ from $G_i$, translating the entire joint Gaussian
+attains the lower bound. Both sides equal $|b|^2\sum_i x_i/(4r)$
+because $L$ annihilates constants.
+
+
+\section{A common center on a fixed graph}\label{sec:common}
+We now prove stability of \eqref{graph} for fixed root and edge weights.
+\begin{proposition}\label{prop:common}
+Normalize $\|f_i\|_{p_i}=1$ and let
+$\delta$ be one minus the left side of \eqref{graph} divided by the right side.
+If $g_{i,b}$ is the density of $N(b,\sigma_i^2 I)$, then
+\begin{equation}\label{common}
+ \inf_{b\in\R^d}\sum_i D_H(f_i^{p_i},g_{i,b})^2\le C\delta ,
+\end{equation}
+where $C$ depends on the weighted graph and the root weights, but not on $d$.
+\end{proposition}
+The constant is not uniform as the reciprocal exponents approach a face of the polytope. We first explain the relation to known results.
+
+\subsection{Reduction to a Brascamp--Lieb inequality in fixed dimension}
+For each fixed $d$, \eqref{common} follows from Ammari
+\cite[Theorem~1.4 and Corollary~1.5]{Ammari}. See also Ammari and
+Figalli \cite{AF} for data without optimizers. The
+reduction is as follows.
+Include the extra root vertex $o$, pinned at zero. Choose one orientation per edge. For each
+edge $e$ write $l_e$ for its incidence column with row $o$ deleted,
+and $w_e$ for its weight, including $w_{io}=x_i$. Set
+\[
+ D=L+X,\qquad \pi_e=w_e l_e^\top D^{-1}l_e,\qquad
+ u_e=\sqrt{w_e/\pi_e}\,D^{-1/2}l_e .
+\]
+By logarithmic differentiation of the tree sum, $\pi_e$ is the
+probability that $e$ belongs to the weighted spanning tree.
+The $u_e$ are unit vectors with $\sum_e\pi_e u_eu_e^\top=I$.
+Thus the maps $C_e=u_e^\top\otimes I_d$ give geometric
+Brascamp--Lieb data. Changing variables $z=(D^{-1/2}\otimes I_d)y$
+and rescaling each output by $\sqrt{\pi_e/w_e}$ shows that
+\[
+ \int\prod_e h_e(l_e^\top z)^{\pi_e}\,dz
+ \le\left(\frac{\prod_e(w_e/\pi_e)^{\pi_e}}{\det D}\right)^{d/2}
+ \qquad\left(\int h_e=1,\ h_e\ge0\right).
+\]
+In fact the log of the parenthesis is
+$-\sum_e\pi_e\log\pi_e$ minus the entropy of the random spanning
+tree, by taking the expected log of its probability.
+Use $h_{io}=f_i^{p_i}$ with root edges oriented toward $o$, and fix
+ordinary edge densities to be centered Gaussians of covariance
+$2r(\pi_e/w_e)I_d$. This gives exactly the normalized ratio in \eqref{common}.
+
+We describe the extremizers. The root directions form a basis
+with pairwise nonzero inner products since $D^{-1}$ is entrywise
+positive by connectedness (expand the inverse in a Neumann series
+after scaling by the diagonal). Consequently no nonzero vector can
+lie in the range or kernel of every projection $C_e^\top C_e$,
+choosing one alternative per edge. Such a vector would have to lie in
+one root range and could belong to neither alternative for another
+root. Hence there is no independent subspace and the cited corollary
+forces Gaussian extremizers.
+
+In geometric coordinates their precisions $P_e$ have a common value.
+Indeed put $B=\sum_e\pi_e C_e^\top P_e C_e$. Equality requires
+$\log\det B=\sum_e\pi_e\log\det P_e$ and compatible means $C_e y_0$
+by completing squares. To verify the determinant assertion, apply
+scalar log concavity in each unit eigenvector $v$ of $B$, with
+weights $\pi_e|\langle C_e v,w\rangle|^2$ over eigenvectors $w$ of
+$P_e$, then sum over $v$. Equality requires $P_e C_e=C_e B$.
+Thus $P_e C_e C_f^\top=C_e C_f^\top P_f$. Nonorthogonal directions
+have equal precisions, and every direction meets some root direction.
+
+Returning to the original variables, the approximating extremizers
+given by Ammari have means $b_i-b_j$ with $b_o=0$ and covariances
+$(\pi_e/w_e)Q$ for a single positive matrix $Q$. The fixed ordinary
+edges therefore give $\|Q-2rI\|_{\rm HS}+|b_i-b_j|=O(\sqrt\delta)$
+for small $\delta$. Indeed after rescaling the target to $N(0,I)$,
+the Gaussian overlap for mean $v$ and covariance $R$ is
+\[
+ \ee^{-v^\top(I+R)^{-1}v/4}
+ \prod_{\lambda\in\operatorname{spec}R}
+ \left(\frac{2\sqrt\lambda}{1+\lambda}\right)^{1/2}.
+\]
+Each factor must be near one and its loss is quadratic at the maximum.
+Following paths gives a common center to the same accuracy.
+The triangle inequality on the root edges proves \eqref{common} for fixed $d$.
+For larger deficits the left side is bounded by $2m$.
+The cited theorem allows dependence on the full datum, including $d$.
+
+\subsection{Proof with a constant independent of the dimension}
+
+\begin{proof}[Proof of Proposition~\ref{prop:common}]
+Let $Z$ have law $G$ and define $F_i$ relative to standard Gaussian
+measure by $F_i(z)=f_i(\sigma_i z)^{p_i}/g_{i,0}(\sigma_i z)$.
+Then $1-\delta=\mathbb E\prod_i F_i(Z_i/\sigma_i)^{\theta_i}$
+by cancellation of the inserted Gaussian. Put $M=\sum_i x_i$ and
+$\lambda_i=x_i/M$ in this proof. The matrix
+$A=X^{1/2}(L+X)^{-1}X^{1/2}$ has simple top eigenvalue one, with
+unit eigenvector $v_i=\sqrt{\lambda_i}$. Indeed it is the inverse of
+$I+X^{-1/2}LX^{-1/2}$. Its diagonal satisfies
+$\theta_i=A_{ii}>\lambda_i$ since all other eigenvalues are positive
+and $m\ge2$.
+
+Choose $0<y<1-\lambda_2(A)$, with eigenvalues ordered decreasingly.
+Split off a common independent standard Gaussian vector $Z_0$ by writing
+$Z_i=\sqrt{\tau}Z_0+Y_i$, $\tau=2ry/M$.
+Per coordinate the covariance of $Y$ is
+$2r X^{-1/2}(A-yvv^\top)X^{-1/2}\le2r(1-y)X^{-1}$.
+Set
+\[
+ a_i=\tau/\sigma_i^2=y\lambda_i/\theta_i,\quad
+ q_i=(1-y)/(1-a_i),\quad s_i=-\tfrac12\log a_i,\quad
+ R_i=\frac{\theta_i}{q_i\lambda_i}
+    =1+\frac{1/q_i-1}{a_i}.
+\]
+All $q_i$ lie strictly between zero and one. Apply Gaussian H\"older
+conditionally to $Y$ with exponents $q_i/\theta_i$. They are at least
+one by the diagonal covariance comparison. Writing
+$V_i=P_{s_i}F_i^{q_i}$, $N_i=\|V_i\|_{R_i}\le1$ and
+$B_i=(V_i/N_i)^{R_i}$, we get
+\[
+ 1-\delta\le\prod_i N_i^{\theta_i/q_i}
+               \int\prod_i B_i^{\lambda_i}\,d\gamma\le1 .
+\]
+Each $1-N_i$ is therefore $O(\delta)$, and the integral is at least
+$1-\delta$. By the weighted arithmetic-geometric mean applied to
+$\sqrt{B_i}$,
+\[
+ \sum_{i<j}\lambda_i\lambda_j
+       \|\sqrt{B_i}-\sqrt{B_j}\|_2^2
+ =1-\int\left(\sum_i\lambda_i\sqrt{B_i}\right)^2d\gamma\le\delta .
+\]
+
+To align centers, the integrated norm estimate \eqref{intnorm}
+gives $1-B_{q_1}(F_1)=O(\delta)$, using the overlap notation there.
+For any $\epsilon>0$ choose a translation within $\epsilon$ of the
+supremum. The overlap identity before taking suprema reads
+\[
+ N_i\int B_i^{1/R_i}G_z^{1-1/R_i}d\gamma
+ =\int F_i^{q_i}G_{\sqrt{\tau}z/(y\sigma_i)}^{1-q_i}d\gamma .
+\]
+Indeed the dilation on translations is
+$\ee^{-s_i}(1-1/R_i)/(1-q_i)=\sqrt{a_i}/y$.
+Choose $z$ to give the selected translation for vertex one.
+By the chord bounds for that fixed translation,
+$\|\sqrt{B_1}-\sqrt{G_z}\|_2^2=O(\delta+\epsilon)$.
+The pairwise bound gives the same conclusion for every $B_i$.
+Pulling the overlaps back through the identity and using the chord
+bounds again gives the claimed distances with a single
+center $b=\sqrt{\tau}z/y$. Send $\epsilon$ to zero.
+\end{proof}
+
+\section{Joint laws near equality}\label{sec:joint}
+There is a classical counterpart of \eqref{quant}. Let $G^b$ be $G$ translated
+by $b$ at every vertex. For $D(P\Vert G)<\infty$ put
+\[
+ E(P)=D(P\Vert G)-\sum_i\theta_iD(P_i\Vert G_i).
+\]
+\begin{proposition}
+With the constant $C$ of \eqref{common},
+\[
+ \inf_b D_H(P,G^b)^2\le (2+4C) E(P).
+\]
+\end{proposition}
+Here $D_H$ uses densities in the full product space. In particular
+the estimate detects changes in dependence even with fixed marginals.
+
+\begin{proof}
+Set $F_i=dP_i/dG_i$ and
+$Z=\mathbb E_G\prod_i F_i^{\theta_i}$. This is the normalized graph
+integral for $f_i$ equal to the Lebesgue density of $P_i$ raised to
+$\theta_i$. It is positive since the product is positive $P$-almost
+surely and $P\ll G$. Relative entropy against the probability law
+$Z^{-1}\prod_i F_i^{\theta_i}\,dG$ is $E(P)+\log Z$. Hence
+$1-Z\le-\log Z\le E(P)$ and \eqref{common} controls the sum of the marginal
+distances squared. Now mix $P$ and $G^b$ equally. Expanding relative
+entropies as in \eqref{mixing}, using $E(G^b)=0$ and discarding the nonnegative
+midpoint deficit, gives
+\[
+ J_X(P,G^b)\le E(P)/2+\sum_i\theta_i J_X(P_i,G_i^b).
+\]
+The scalar inequality before \eqref{midpoint} and the triangle inequality give
+$J_X(P,G^b)\ge D_H(P,G^b)^2/4$. Use the upper bound on each marginal
+divergence and minimize over $b$. This argument requires no lower
+bound on the densities.
+\end{proof}
+
+\subsection*{The number of trees on a cycle}
+For the unweighted cycle take $x_i=x=4\sinh^2(u/m)$. The determinant
+is $4\sinh^2u$. Logarithmic differentiation gives mean component
+count $\beta_m=m\tanh(u/m)\coth u$, exactly the exponent on the
+integral in the cycle proof. If $N_m$ counts trees, its probability
+generating function at $0\le z\le1$ satisfies
+\[
+ \mathbb E z^{N_m}=\frac{\det(L_m+zxI)}{\det(L_m+xI)}
+ =\frac{\sinh^2(m\operatorname{arsinh}(\sqrt z\sinh(u/m)))}{\sinh^2u}
+ \longrightarrow\frac{\cosh(2u\sqrt z)-1}{\cosh(2u)-1}.
+\]
+The limit is the law of half a Poisson variable of mean $2u$
+conditioned to be positive and even. Its mean is $\beta$.
+A uniform tree
+on a complete graph occurs in \cite{heatmain} in the correction near the boundary.
+
+\section{The variance of the number of trees}\label{sec:var}
+In Section~\ref{sec:stab} we retained
+only the constant Fourier mode of the loop. We now split off an independent Gaussian
+field with a smaller root weight, whose covariance has contributions
+from every mode. In this section we prove the upper bound in \eqref{varbound}, and a lower bound of a weaker order for transitive graphs that is already sufficient for the limit of long cycles.
+
+Let the connected weighted graph be vertex transitive, with common
+root weight $x>0$, and write
+\[
+ A=x(L+xI)^{-1},\qquad B=\Tr A,\qquad V_F=\Tr(A-A^2).
+\]
+If $N$ is the number of trees, $\mathbb E z^N=\det(I+(z-1)A)$
+by the forest formula. Thus $N$ has the law of a sum of independent
+Bernoulli variables whose probabilities are the eigenvalues of $A$
+\cite[p.~7]{ACGM}. In particular $B=\mathbb E N$ and
+$V_F=\operatorname{Var}N=x\,dB/dx$. The constant mode contributes
+one to $B$ and zero to $V_F$, so $0<V_F\le B-1$.
+
+Let $X_i$ be standard Gaussian vectors with joint covariance
+$(m/B)A\otimes I_d$, using transitivity for the diagonal.
+For a probability density $f$ relative to $\gamma$ define
+\[
+ J_x^{\rm graph}(f)=\mathbb E\prod_i f(X_i)^{B/m},
+ \qquad H_f^2=\inf_b D_H(f,G_b)^2 .
+\]
+The same input is used at every vertex. Gaussian H\"older gives
+$J_x^{\rm graph}\le1$. Let $K_x$ be the best
+constant in $-\log J_x^{\rm graph}(f)\ge K_x H_f^2$.
+\begin{proposition}\label{prop:weak}
+There is an absolute constant $c_1>0$ with
+\[
+ \frac{c_1V_F^2}{B-1}\le K_x\le 2V_F .
+\]
+\end{proposition}
+The lower bound is improved to $c_0V_F$ in Section~\ref{sec:full}. The difference matters even on a fixed graph.
+As $x$ grows, $B-1$ tends to $m-1$ while $V_F$ tends to zero.
+
+\begin{proof}
+Use primes for the weight $x/4$ and set $\Delta=B-B'$. For each
+positive Laplacian eigenvalue $\lambda$ the ratio of its contribution
+to $\Delta$ to that in $V_F$ is $3(\lambda+x)/(4\lambda+x)$.
+Thus $3V_F/4\le\Delta\le3V_F$. Let $\lambda_*$ be the first positive
+eigenvalue. Choose
+\[
+ \kappa=\min\left\{\frac{\lambda_*+x/4}{\lambda_*+x},
+                         \frac{B}{B+\Delta}\right\},
+ \qquad a=\kappa B'/B.
+\]
+Then $0\le A-\kappa A'\le(1-\kappa)I$. Positivity follows from
+$A'\le A$. For the upper bound compare $I-A$ to $\kappa(I-A')$
+on each nonconstant mode. The smallest ratio occurs at $\lambda_*$.
+
+Write $X_i=\sqrt a\,X'_i+Y_i$ with $X'$ independent of $Y$.
+The residual has variance $1-a$ and covariance norm $m(1-\kappa)/B$.
+Put
+\[
+ q=\frac{1-\kappa}{1-a},\quad p=1/q,\quad T=-\tfrac12\log a,
+ \qquad R=Bp/B'=1+(p-1)/a .
+\]
+Apply Gaussian H\"older first to $Y$ conditionally, with exponent
+$mq/B$, then to $X'$ with exponent $m/B'$. This gives
+\[
+ J_x^{\rm graph}(f)\le
+ \mathbb E\prod_i (P_T f^q)(X'_i)^{B/(mq)}
+ \le\|P_T f^q\|_R^{Bp}.
+\]
+The integrated norm estimate \eqref{intnorm} and $-\log z\ge1-z$ now give
+\[
+ -\log J_x^{\rm graph}(f)\ge
+ \frac Bq\min(q,1-q)\bigl(1-\ee^{-(c_*/2)q\Delta/B}\bigr)H_f^2 .
+\]
+The coefficient is at least an absolute multiple of
+$\Delta\min(q,1-q)$. Our second cap on $\kappa$ gives $q\ge1/2$.
+If that cap is attained, $q=1/2$. Otherwise $\kappa\ge1/4$ and
+\[
+ 1-q=\frac{\kappa\Delta}{B(1-\kappa)+\kappa\Delta},
+ \qquad 1-\kappa\le\tfrac34\min(1,B-1),
+\]
+since $x/(\lambda_*+x)$ occurs in $B-1$. The denominator is at
+most $5(B-1)/2$, proving the weaker lower bound.
+
+For the upper bound vary one coordinate from variance one to $v$
+and keep the others standard. Gaussian integration gives
+\[
+ J_x^{\rm graph}=v^{-B/2}\det(I+(v^{-1}-1)A)^{-1/2},
+ \qquad H_f^2=2-2\sqrt{2\sqrt v/(1+v)}.
+\]
+At $v=1$ the leading terms of the log deficit and distance squared
+are $V_F(v-1)^2/4$ and $(v-1)^2/8$, respectively.
+\end{proof}
+
+\section{Proof of the variance bound}\label{sec:full}
+The loss of a factor $V_F/(B-1)$ in the first proof comes from the
+overlap comparison when $q$ approaches one. It is avoided by using
+a common test function for two densities, as in the mixing argument
+for quantum states.
+
+\subsection{A uniform estimate for Gaussian smoothing}
+\begin{proposition}\label{prop:smooth}
+Let $1<p<\infty$, $q=1/p$, $r(s)=1+(p-1)\ee^{2s}$ and $R=r(T)$ for
+$T>0$. Then for every probability density $f$ relative to $\gamma$
+\begin{equation}\label{smooth}
+ 1-\|P_T f^q\|_R\ \ge\
+ c_0\min\{q-1/R,1-q\}\,H_f^2 .
+\end{equation}
+with an absolute constant $c_0>0$.
+\end{proposition}
+The proof uses the same logarithmic Sobolev
+stability input as Proposition~\ref{prop:stab}.
+
+For comparison, Bez, Nakamura and Tsuji
+\cite[Theorem~1.4]{BNT} obtain Gaussian comparisons under additional
+curvature hypotheses. Here the input is any probability density.
+
+\begin{proof}
+Put $\eta=1-q$, $\ell=\min(q-1/R,\eta)$ and
+$\epsilon=1-\|P_T f^q\|_R$. Stop at $S\le T$ with $q-1/r(S)=\ell$.
+Write $N(s)=\|P_s f^q\|_{r(s)}$ and $F_s=(P_s f^q/N(s))^{r(s)}$.
+For $0<s\le S$ abbreviate $r=r(s)$ and $\xi=1-1/r$.
+Then $\eta\le\xi\le2\eta$.
+
+Choose any translated Gaussian density $G=G_b$ relative to $\gamma$.
+There is a translated Gaussian density $G_{\rm in}$ with $P_s G_{\rm in}^q=G^{1/r}$.
+Indeed take its translation vector to be $b \ee^s/(qr)$ and evaluate
+the Gaussian integral, using $r-1=(p-1)\ee^{2s}$.
+
+\emph{Case $1<p\le2$.}
+Put $M=(F_s+G)/2$ and $U=P_s M^\xi$. By dual hypercontractivity
+$\|U\|_{1/\eta}\le1$. Normalize $U$ to have norm one and write the
+result as $L^\eta$ with $L$ a probability density. Self-adjointness
+and Jensen's inequality give
+\[
+ \int f^q L^\eta\,d\gamma
+ \ge N(s)\int F_s^{1-\xi}M^\xi\,d\gamma
+ \ge N(s)\ee^{-\xi D(F_s\Vert M)}.
+\]
+For $G_{\rm in}$ the same lower bound holds with $N(s)$ replaced by one
+and $F_s$ by $G$. The point of using $M$ is that both relative
+entropies are finite, even for densities that vanish on large sets.
+
+The chord bound \eqref{chord} for a fixed pair of densities $P,L$ says
+$\eta D_H(P,L)^2\le1-\int P^q L^\eta\,d\gamma$.
+Apply it to both comparisons. Since $1-N(s)\le\epsilon$, the
+triangle inequality and the midpoint estimate \eqref{midpoint} give
+\[
+ \begin{split}
+ \eta D_H(f,G_{\rm in})^2
+ &\le2\epsilon+2\xi\bigl(D(F_s\Vert M)+D(G\Vert M)\bigr)\\
+ &\le2\epsilon+8\eta D_H(F_s,G)^2 .
+ \end{split}
+\]
+Taking the infimum over $G$ yields
+$H_f^2\le2\epsilon/\eta+8H_{F_s}^2$.
+
+\emph{Case $p>2$.}
+Here $q<1/2$ and $\eta>1/2$. Instead use $U=P_s F_s^\xi$,
+again normalized to $L^\eta=U/\|U\|_{1/\eta}$. Pairing with $f^q$
+now gives exactly $N(s)$ before normalization. Hence
+$q D_H(f,L)^2\le\epsilon$ by the chord bound.
+To compare $L$ with $G_{\rm in}$, define the positive operator
+\[
+ \mathcal K v=G_{\rm in}^{-\eta} P_s(G^\xi v).
+\]
+It preserves constants because $P_sG^\xi=G_{\rm in}^\eta$ by the
+Gaussian identity behind \eqref{overlap}. Also $\int\mathcal K v\,G_{\rm in}\,d\gamma
+=\int v G\,d\gamma$ by self-adjointness. Since $1/(2\eta)<1$,
+Jensen's inequality and $\|U\|_{1/\eta}\le1$ give
+\[
+ \int\sqrt{L G_{\rm in}}\,d\gamma
+ \ge\int\left(\mathcal K[(F_s/G)^\xi]\right)^{1/(2\eta)}
+                G_{\rm in}\,d\gamma
+ \ge\int(F_s/G)^{\xi/(2\eta)} G\,d\gamma .
+\]
+The last overlap has exponent in $[1/2,1)$. Its loss is at most
+$D_H(F_s,G)^2$ by the other bound in \eqref{chord}. The triangle
+inequality gives $H_f^2\le2\epsilon/q+4H_{F_s}^2$.
+
+\emph{Integration.}
+Assume $\epsilon\le1/2$, since otherwise \eqref{smooth} follows from $H_f^2\le2$.
+Integrate the applicable estimate for $H_f^2$ against $r'(s)/r(s)^2$ up to $S$.
+By \eqref{Nprime},
+$-N'\ge(c_*/4)(r'/r^2)H_{F_s}^2$ since $N\ge1/2$.
+Consequently
+\[
+ \ell H_f^2\le2\epsilon\ell/\min(q,\eta)+32\epsilon/c_* .
+\]
+This proves \eqref{smooth} with $c_0=(2+32/c_*)^{-1}$. As in the proof of Proposition~\ref{prop:stab} one can
+first differentiate for bounded inputs separated from zero and then
+pass by $L^p$ approximation.
+\end{proof}
+
+\subsection{The order of the constant, and a second proof}
+Set $z=\ee^{-2T}$ and $\omega=q(1-q)(1-z)$. The minimum in \eqref{smooth}
+lies between $\omega$ and $2\omega$. Indeed $q-1/R=
+\omega/(1-q+qz)$ and $(1-q+qz)+q(1-z)=1$.
+Test a centered Gaussian of variance $v$ in one coordinate, keeping
+all other coordinates standard. With $\xi=1-1/R$ Gaussian integration
+gives
+\[
+ -\log N(T)=\tfrac{\xi}{2}\log(1+(\eta/\xi)(v-1))
+                 -\tfrac{\eta}{2}\log v
+ \sim\tfrac14\omega(v-1)^2 \qquad(v\to1).
+\]
+Since $H_f^2\sim(v-1)^2/8$, the order in both parameters is necessary.
+
+A second proof of \eqref{smooth} follows a translated Gaussian
+as the density evolves. Start with smooth $f$ bounded above and away
+from zero with bounded derivatives. Put $k=1-1/r(s)$, choose
+$b'=(2k-1)b$ and use coordinates $y=x-b(s)$. The ratio
+$\rho(y)=F_s(y+b)/G_b(y+b)$ is a density relative to $\gamma$.
+Differentiating and using \eqref{Nprime} gives
+\[
+ \partial_s\rho=(\Delta-y\cdot\nabla)\rho
+ -k\rho(|\nabla\log\rho|^2-2\log\rho)+2k\mathcal D(F_s)\rho .
+\]
+Here $\mathcal D(\rho)=\mathcal D(F_s)$ by translation of the
+underlying probability law, as follows by Gaussian integration by parts.
+
+Let $\psi(v)=v\log v-v+1$ up to $4$ and continue by its tangent
+line thereafter. Then $\psi(v)$ is comparable to $(\sqrt v-1)^2$
+by continuity of the ratio at one and its positive limits at zero
+and infinity. Put $\Phi=\int\psi(\rho)d\gamma$, $I=|\nabla\rho|^2/\rho$.
+We need the localized bound
+\[
+ \int_{\rho\le4} I\,d\gamma\le2\mathcal D(\rho)+C\Phi.
+\]
+Indeed apply the Gaussian logarithmic Sobolev inequality to
+$\max(\sqrt\rho,2)$. Its squared norm is $4+O(\Phi)$ since on
+$\rho>4$ the mass is $O(\Phi)$. Subtracting the constant contribution
+gives $\int_{\rho>4}\rho\log\rho\le\tfrac12\int_{\rho>4}I+C\Phi$.
+On $\rho\le4$ use $\int_{\rho\le4}(\rho-1)\le0$ to bound the entropy
+there by $\Phi$. All integrals here use $\gamma$.
+
+Integration by parts now gives
+\[
+ -\Phi'=\int_{\rho\le4} I
+ +k\int\psi'(\rho)(I-2\rho\log\rho)
+ -2k\mathcal D(F_s)\int\rho\psi'(\rho)
+ \le C(\mathcal D(F_s)+\Phi).
+\]
+Indeed below four the middle integral is at most $\log4$ times the
+localized information. Above four its contribution is at most
+$(\log4)(2\mathcal D(\rho)+2\Phi)$ by subtraction. The final integral
+is bounded below by $-1/\ee$. The tangent continuation has continuous
+first derivative, so no boundary term occurs at four. On compact time
+intervals the growth of the translated ratios and their derivatives
+is at most exponential in $|y|$, allowing spatial cutoffs.
+
+For each $0<s\le S_0=\min(1,T)$ choose the terminal center at time
+$s$ nearly optimal and solve the linear equation for $b$ backwards.
+Integrating the differential inequality and using log-Sobolev stability
+at $s$ yields, after taking the infimum,
+\[
+ H_f^2\le C\left(\mathcal D(F_s)+\int_0^s\mathcal D(F_v)\,dv\right).
+\]
+Average over $s$ and use $r'/r^2\ge 2\ee^{-2}q(1-q)$ on this interval
+in the derivative of $-\log N$. Thus $-\log N(T)\ge c\omega H_f^2$.
+As $\omega H_f^2\le1$, exponentiation gives \eqref{smooth} up to an absolute
+constant. Approximation as above, smoothing the bounded truncations
+with $P_\epsilon$ first, removes the regularity assumptions.
+
+\subsection{Proof of Theorem~\ref{thm:var}}
+Consider a general connected graph with arbitrary positive root
+weights. Use $A=X^{1/2}(L+X)^{-1}X^{1/2}$ as before, and write
+\[
+ \theta_i=A_{ii},\qquad t_i=(A^2)_{ii},\qquad v_i=\theta_i-t_i .
+\]
+These weights have a probabilistic interpretation. Multiply all root
+weights by $\ee^s$. Differentiating $A$ at zero gives $A-A^2$, while
+differentiating the forest probabilities gives
+\[
+ v_i=\operatorname{Cov}({\bf1}_{\{i\ {\rm is\ a\ root}\}},N),
+ \qquad \sum_i v_i=\operatorname{Var}N .
+\]
+In particular $v_i>0$ since $A$ is positive definite and only the
+direction proportional to $(\sqrt{x_i})_i$ has eigenvalue one.
+
+To prove \eqref{fullvar}, we split the covariance before normalizing the diagonal:
+\[
+ A=\tfrac12 A^2+(A-\tfrac12 A^2),\qquad
+ 0\le A-\tfrac12 A^2\le\tfrac12 I .
+\]
+The upper bound is just $(I-A)^2\ge0$. Thus we may write
+$Z_i=\sqrt{a_i}Z'_i+Y_i$ with independent fields, where $Z'$ has
+the normalized covariance of $A^2$ and
+\[
+ a_i=t_i/(2\theta_i),\quad q_i=1/(2(1-a_i)),\quad
+ p_i=1/q_i,\quad T_i=-\tfrac12\log a_i,\quad R_i=\theta_i/(q_i t_i).
+\]
+Since $0<t_i<\theta_i$, we have $1<p_i<2$ and
+$R_i=1+(p_i-1)/a_i$. Conditional on $Z'$, Gaussian H\"older applies
+to $Y$ with exponents $q_i/\theta_i$ by the residual bound above.
+For $Z'$ use exponents $1/t_i$ since $A^2\le I$. Hence
+\[
+ \mathbb E\prod_i f_i(Z_i)^{\theta_i}
+ \le\mathbb E\prod_i (P_{T_i} f_i^{q_i})(Z'_i)^{\theta_i/q_i}
+ \le\prod_i\|P_{T_i} f_i^{q_i}\|_{R_i}^{\theta_i/q_i}.
+\]
+Both arguments of the minimum in \eqref{smooth} equal $q_i v_i/\theta_i$.
+Taking negative logarithms proves \eqref{fullvar}. Identical inputs give
+the lower bound in \eqref{varbound}. The upper bound follows as in Proposition~\ref{prop:weak}, also for unequal
+weights with $B=\Tr A$, since the same Gaussian determinant occurs.\qed
+
+\subsection{Determinantal processes and free fermions}
+The covariance proof of \eqref{fullvar} applies to every real symmetric matrix
+$0\le A\le I$ with positive diagonal, even with negative off-diagonal
+entries. If $v_i=0$, then $q_i=R_i=1$, and the smoothing norm at
+that site is simply its integral one. This includes singular Gaussian
+laws since Gaussian H\"older permits degenerate joint covariance.
+
+Such a matrix defines a determinantal random subset $\mathcal S$ of
+the sites, meaning $\Pr(J\subseteq\mathcal S)=\det A_{J,J}$.
+For a construction when $A<I$, set $D=A(I-A)^{-1}$ and give
+each subset $J$ probability $\det D_{J,J}/\det(I+D)$. Expansion by
+principal minors gives, for $Z=\operatorname{diag}(z_i)$,
+\[
+ \mathbb E\prod_{i\in\mathcal S}(1+z_i)
+ =\frac{\det(I+D(I+Z))}{\det(I+D)}=\det(I+AZ).
+\]
+Read off coefficients and pass to the limit from $(1-\epsilon)A$
+if needed. For distinct sites the covariance of their occupation
+indicators is $-A_{ij}^2$ by the two-site minor. Thus $v_i$ is
+again the covariance with
+the total count. The two-sided estimate \eqref{varbound} holds for identical
+standardized inputs with $V_F$ replaced by $\operatorname{Var}|\mathcal S|$.
+For a projection the count is fixed and the best constant is zero,
+as the common Gaussian variance test shows.
+
+For example, let $H$ be a real symmetric one-particle Hamiltonian on
+a finite lattice, $\mu$ a chemical potential and $t>0$ the inverse
+temperature. The grand canonical free fermion kernel
+$A=(I+\ee^{t(H-\mu I)})^{-1}$ has occupation probabilities
+$(1+\ee^{t(E_j-\mu)})^{-1}$ in its energy basis. The total count has
+the law of the sum of independent Bernoulli variables with these
+probabilities by the determinant identity with all $z_i$ equal
+\cite[Theorem~7]{HKPV}. In particular
+\[
+ \partial_\mu\mathbb E|\mathcal S|=t\operatorname{Var}|\mathcal S|.
+\]
+The response of the expected particle number to a chemical potential
+change therefore measures the stability of the associated Gaussian
+inequality, after division by $t$ and up to absolute factors.
+
+\subsection{Iteration}
+Write $A_k=A^{2^k}$, starting at $k=0$ with inputs $f_i^{(0)}=f_i$.
+At each step take the quantities $T_i,q_i,R_i$ in the proof of \eqref{fullvar}
+for the current matrix. Use as next density the $R_i$th power of
+$P_{T_i}[(f_i^{(k)})^{q_i}]$ after normalizing in $L^{R_i}$, where the
+power $q_i$ is applied before smoothing. In the first conditional
+bound, extracting the norms leaves exactly the normalized integral
+for $A_{k+1}$ since $\theta_i/(q_i R_i)=t_i$. Keeping that integral
+and iterating gives
+\[
+ -\log\mathbb E\prod_i f_i(Z_i)^{\theta_i}
+ \ge c_0\sum_{k\ge0}\sum_i(A_k-A_{k+1})_{ii}H_{f_i^{(k)}}^2 .
+\]
+Each finite remainder is nonnegative, so no convergence of the
+densities is needed. The weights telescope to $\Tr A-\dim\ker(I-A)$
+in total. For a connected forest model this is $B-1$. The distances
+themselves change at every step.
+
+\subsection{Entropy loss and the energy of the means}
+For the joint law $P$ of Section~\ref{sec:joint}, return to physical
+coordinates with reference covariance $2r(L+X)^{-1}$ per coordinate.
+Let $m_i$ be the marginal means and let $P^\circ$ subtract these
+means separately. Finite relative entropy against a Gaussian gives
+finite second moments by testing against small positive multiples
+of the truncated squared norm. Expanding the Gaussian quadratic forms
+in the relative entropies gives an exact identity
+\[
+ E(P)=E(P^\circ)+\frac1{4r}\sum_{ij\in E}w_{ij}|m_i-m_j|^2 .
+\]
+Indeed the marginal terms subtract precisely the diagonal contribution
+of $X$ since $\theta_i/\sigma_i^2=x_i/(2r)$. Applying \eqref{fullvar} to the
+centered law via the tilt argument above, and using translation
+invariance of the distance to all translates, gives
+\[
+ E(P)\ge c_0\sum_i v_i\inf_b D_H(P_i,g_{i,b})^2
+         +\frac1{4r}\sum_{ij\in E}w_{ij}|m_i-m_j|^2 .
+\]
+Thus the edge energy of the means is paid in addition to the cost
+of non-Gaussian marginal shapes.
+
+For vertices $i,j$ let $R_{ij}$ denote effective resistance with
+conductances $w_{kl}$ on the original graph. Its reciprocal is the
+minimum edge energy for a scalar voltage difference one between
+$i$ and $j$. Applying this variational formula in the direction of
+$m_i-m_j$ gives
+\[
+ |m_i-m_j|^2\le 4r R_{ij} E(P).
+\]
+The coefficient is exact. Translate $G$ at each vertex by a minimizing
+voltage times a fixed vector. Then $P^\circ=G$ and both inequalities
+are equalities. So the means can be far apart across a weak connection at a small cost.
+
+\section{The cost of different centers}\label{sec:align}
+The mean of a density is not a good center for our purpose. A small amount of mass far
+away changes the mean substantially while it hardly changes the
+Hellinger distance. In this section we prove Theorem~\ref{thm:align}, in which the centers describe the bulk of
+the densities. The proof applies to every real symmetric matrix $0\le A\le I$ with $\theta_i=A_{ii}>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:align}]
+Take smooth probability densities bounded above and away from zero
+with bounded derivatives. Represent $Z_i=C_i X$ for a standard
+Gaussian $X$ on a larger Euclidean space, with $C_i C_i^\top=I_d$.
+The map $D$ with block rows $\sqrt{\theta_i}C_i$ satisfies
+$DD^\top=A\otimes I_d$. Tilt the law of $X$ by the density
+$F=\ee^{\mathcal L_A}\prod_i f_i(C_i X)^{\theta_i}$, and denote its
+marginal densities relative to $\gamma$ by $h_i$. Writing
+$\operatorname{Ent}(h)=\int h\log h\,d\gamma$, we have
+\[
+ \mathcal L_A=\mathcal E(F)+\sum_i\theta_i D(h_i\Vert f_i),
+ \qquad \mathcal E(F)=\operatorname{Ent}(F)
+                        -\sum_i\theta_i\operatorname{Ent}(h_i)\ge0 .
+\]
+This follows by expanding the logarithm and using entropy duality.
+By \eqref{fullvar}, $v_i\le\theta_i$ and $D_H^2\le D$, we can choose translations
+$z_i$ such that, for arbitrary $\epsilon>0$,
+\[
+ \sum_i v_i\bigl(D_H(f_i,G_{z_i})^2+D_H(h_i,G_{z_i})^2\bigr)
+ \le C\mathcal L_A+\epsilon .
+\]
+
+\emph{Step 1. A quadratic form from entropy dissipation.}
+Run the Ornstein--Uhlenbeck flow $F_s=P_s F$ in the larger space.
+The marginals are $h_{i,s}=P_s h_i$ by the Gaussian transition formula.
+Under $F_s\,d\gamma$ write $U=\nabla\log F_s(X)$ and
+$u_i=\nabla\log h_{i,s}(C_i X)$. Differentiating the marginal
+integral gives $u_i=\mathbb E_s[C_i U\mid C_i X]$. Thus with
+$w_i=\sqrt{\theta_i}u_i$,
+\[
+ -\frac{d}{ds}\mathcal E(F_s)
+ =\mathbb E_s\bigl[|U|^2-|w|^2\bigr]
+ =\mathbb E_s\bigl[|U-D^\top w|^2+Q_A(u)\bigr].
+\]
+The first identity is Gaussian integration by parts. The second uses
+$\mathbb E_s\langle DU,w\rangle=\mathbb E_s|w|^2$.
+This is the Fisher information argument for entropy subadditivity
+\cite[Section~3]{CCE}, retaining the quadratic remainder.
+In particular $\int_0^1\mathbb E_s Q_A(u)\,ds\le\mathcal L_A$.
+
+\emph{Step 2. Large logarithmic gradients on small sets.}
+Let $h_s=P_s h$, $g_s=P_sG_z=G_{\ee^{-s}z}$. Differentiating their
+overlap and integrating by parts gives
+\[
+ -\frac{d}{ds}D_H(h_s,g_s)^2
+ =\tfrac12\int\sqrt{h_s g_s}\,
+                 |\nabla\log h_s-\ee^{-s}z|^2\,d\gamma .
+\]
+On $h_s\le4g_s$ we have $h_s\le2\sqrt{h_sg_s}$. On the complement
+$h_s\le4(\sqrt{h_s}-\sqrt{g_s})^2$. Integrating the two bounds gives
+\[
+ \int_0^1\!\!\int h_s\min\{1,|\nabla\log h_s-\ee^{-s}z|^2\}\,d\gamma\,ds
+ \le8D_H(h,G_z)^2 .
+\]
+The minimum lets us separate the two regions. The comparison on the
+second region controls probability mass without requiring any bound
+on its logarithmic gradient.
+
+\emph{Step 3. Choice of the centers.}
+Use the random centers $b_i=\ee^s u_i$ at a common time $s$ and a
+common sample $X$. Since
+$D_H(G_b,G_z)^2=2(1-\ee^{-|b-z|^2/8})$, Step 2 bounds
+$\int_0^1\mathbb E_s D_H(G_{b_i},G_{z_i})^2\,ds$
+by $C D_H(h_i,G_{z_i})^2$. Step 1 bounds the corresponding average
+of $Q_A(b)$ by $\ee^2\mathcal L_A$. The triangle inequality now bounds
+the average of the expression in braces in \eqref{align} by
+$C(\mathcal L_A+\epsilon)$. Its infimum is no larger. Let $\epsilon$
+decrease to zero.
+
+For general inputs approximate in $L^1(\gamma)$ by normalized smooth
+truncations. Gaussian H\"older and telescoping give convergence
+of the joint integral, since
+$\|f_i^{\theta_i}-\tilde f_i^{\theta_i}\|_{1/\theta_i}
+\le\|f_i-\tilde f_i\|_1^{\theta_i}$. The distances squared converge
+uniformly in all centers by the triangle inequality. A vanishing
+joint integral makes \eqref{align} automatic.
+\end{proof}
+
+\subsection*{An electrical network}
+For the forest matrix put $b_i=\sqrt{x_i/\theta_i}\,y_i$. Then
+\[
+ Q_A(b)=\min_{h_1,\ldots,h_m}
+ \left\{\sum_i x_i|y_i-h_i|^2+
+                \sum_{ij\in E}w_{ij}|h_i-h_j|^2\right\}.
+\]
+Here $w_{ij}$ again denotes edge conductance. Indeed the minimizing
+internal voltages solve $(L+X)h=Xy$. Thus the centers prescribe
+terminal voltages, each connected to its vertex by conductance $x_i$.
+This distinguishes the cost of fitting the input centers from the
+energy of the actual means in Section~\ref{sec:full}.
+
+\section{A common center. Variance and spectral gap}\label{sec:gap}
+On a vertex-transitive graph with common root weight $x$, let
+$g=1-\lambda_2(A)$ and write $K_{\rm all}$ for the best constant in
+\[
+ \mathcal L_A\ge K_{\rm all}\inf_z\frac1m
+             \sum_i D_H(f_i,G_z)^2 .
+\]
+Unlike in \eqref{varbound}, the inputs may differ.
+\begin{proposition}\label{prop:gap}
+With an absolute constant $c'>0$,
+\begin{equation}\label{gapbound}
+ c'\min(V_F,Bg)\le K_{\rm all}\le2\min(V_F,Bg) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We have $v_i=V_F/m$, $\theta_i=B/m$ and
+$Q_A(b)\ge (Bg/m)\sum_i|b_i-\bar b|^2$ by orthogonal projection
+off the constants. Use $z=\bar b$ in the triangle inequality and
+$D_H(G_{b_i},G_z)^2\le|b_i-z|^2/4$ in \eqref{align}. For the upper bound use
+the common variance variation in \eqref{varbound}, then take
+$f_i=G_{\epsilon b_i}$ with $b$ a second eigenvector along one
+spatial axis. The numerator is $\epsilon^2 Bg\sum_i|b_i|^2/(2m)$.
+The denominator is asymptotic to $\epsilon^2\sum_i|b_i|^2/(4m)$.
+Indeed projection onto the convex hull of the centers can only
+decrease all distances, so the quadratic expansion is uniform there
+and the mean is zero.
+\end{proof}
+
+\subsection*{Unequal root weights}
+The same reasoning gives a spectral characterization without transitivity.
+In the standardized coordinates a common physical center has the form
+$b_i=\ell_i z$ with $\ell_i=\sqrt{x_i/\theta_i}$, absorbing the
+common factor $1/\sqrt{2r}$ into $z$. For scalar vectors $b$ define
+\[
+ \Lambda=\inf_{b\notin\operatorname{span}(\ell)}
+ \frac{Q_A(b)}{\min_z\sum_i v_i|b_i-\ell_i z|^2}.
+\]
+This is a positive generalized eigenvalue since the kernel of $Q_A$
+is precisely the line spanned by $\ell$. The best constant in
+\[
+ \mathcal L_A\ge K_{\rm weighted}
+       \inf_z\sum_i v_i D_H(f_i,G_{\ell_i z})^2
+\]
+lies between absolute multiples of $\min(1,\Lambda)$.
+Indeed the Rayleigh quotient applies coordinate by coordinate in \eqref{align}.
+For the reverse bounds vary all Gaussian widths together, giving
+$K_{\rm weighted}\le2$, then translate along a minimizing vector,
+giving $K_{\rm weighted}\le2\Lambda$. In the latter expansion one
+projects $z$ onto the convex hull of the scaled centers
+$\epsilon b_i/\ell_i$ before applying Taylor's formula.
+
+Since $v_i\le\theta_i$, projection off the top eigenvector gives
+$\Lambda\ge g$ where $g=1-\lambda_2(A)$.
+If $\lambda$ is the first positive eigenvalue of $X^{-1/2}LX^{-1/2}$,
+then $g=\lambda/(1+\lambda)$. Thus a constant times $\min(1,\lambda)$
+always suffices with these weights. In the transitive case
+$\Lambda=Bg/V_F$, which can be much larger than $g$.
+For example, on two vertices with unit edge weight and common root
+weight $x$, one has $g=2/(2+x)$ and $V_F=2x/(2+x)^2$.
+As $x\downarrow0$ the gap tends to one but \eqref{gapbound} tends to zero.
+So the gap alone does not control the constant without the weights.
+Conversely as $x\to\infty$ on the same graph, $g\to0$ but
+$\Lambda=Bg/V_F\to2$. The gap alone then underestimates the best
+weighted coefficient by an unbounded factor.
+
+\section{Second variation, and the limit of long cycles}\label{sec:hessian}
+\subsection{The second variation}
+The two tests for the upper bound in \eqref{gapbound} are optimal at second order.
+\begin{proposition}\label{prop:hess}
+The best coefficient for the
+quadratic forms obtained by expanding both sides at the constant
+inputs is
+\[
+ 2\min(V_F,Bg)\quad\text{in \eqref{gapbound}},\qquad
+ 2\min(1,\Lambda)\quad\text{with the unequal weights }v_i .
+\]
+\end{proposition}
+The optimal global constants are not known. For the Hermite method in Brascamp--Lieb stability
+compare Ammari \cite[Section~3]{Ammari}.
+
+\begin{proof}
+Take $f_i=1+\epsilon h_i$ with bounded mean-zero $h_i$.
+Put $\rho_{ij}=A_{ij}/\sqrt{\theta_i\theta_j}$. Expanding first
+the logarithms and then the exponential gives
+\[
+ 2\mathcal L_A=\epsilon^2\left(
+ \sum_i\theta_i\|h_i\|_2^2-
+ \mathbb E\Big(\sum_i\theta_i h_i(Z_i)\Big)^2\right)+O(\epsilon^3).
+\]
+Use orthonormal Hermite polynomials for standard Gaussian measure.
+Two evaluations at sites $i,j$ are orthogonal for different
+multi-indices and have expectation of their product $\rho_{ij}^k$
+for a common multi-index of degree $k$. This follows by expanding
+$\mathbb E[G_s(Z_i)G_t(Z_j)]=\ee^{\rho_{ij}s\cdot t}$.
+Thus the coefficient vector $a$ of each such polynomial contributes
+\[
+ Q_k(a)=\sum_i\theta_i a_i^2-
+               \sum_{i,j}\theta_i\theta_j\rho_{ij}^k a_i a_j .
+\]
+Degree one gives $Q_A(a)$. Degree two gives an exact decomposition
+\[
+ Q_2(a)=\sum_i v_i a_i^2+\sum_{i<j}A_{ij}^2(a_i-a_j)^2
+       =\operatorname{Var}\left(\sum_{i\in S}a_i\right),
+\]
+where $S$ is the random root set. The last equality uses the
+two-site covariance formula. Since $|\rho_{ij}|\le1$, every
+$k\ge2$ satisfies $Q_k(a)\ge Q_2(|a|)$, with absolute values
+taken coordinatewise. Constant coefficients in degree two attain
+the resulting bound.
+
+For the squared distances, $\sqrt{f_i}=1+\epsilon h_i/2+O(\epsilon^2)$
+in $L^2$, while $\sqrt{G_z}=1+z\cdot x/2+O(|z|^2)$ there.
+Near minimizers with error $o(\epsilon^2)$ have $|z|=O(|\epsilon|)$
+by comparison with zero, the triangle inequality and the explicit
+Gaussian overlap. Thus minimization simply projects the degree-one
+coefficients off the allowed translations in the weighted norm,
+leaving all higher degrees unchanged. The factor $1/4$ in the
+distance and $1/2$ in the loss give the factor two in both answers.
+The form comparison extends to mean-zero $L^2$ directions by density,
+so the Hermite tests may be truncated and recentered.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:stab}}
+In the notation of Section~\ref{sec:equality}, and in coordinates where the loop has unit variance, \eqref{linstab} reads
+\[
+ -\log J(f)\ge c(\beta-1)H_f^2 .
+\]
+On the cycle with $x=4\sinh^2(u/m)$ the normalized covariance is
+exactly the sampled loop covariance, by the Fourier transform computed before \eqref{fourier}.
+Here $B=\beta_m$, and differentiating in $x$ before substituting gives
+\[
+ V_F=\tfrac m2\tanh(u/m)\,\frac{d\beta_m}{du}
+ \longrightarrow \tfrac12(\beta-u^2/\sinh^2u)\ge(\beta-1)/2 .
+\]
+The inequality uses $\sinh u\ge u$. Apply \eqref{varbound} before taking the
+limit. For bounded continuous $f$ separated from zero, path continuity
+and bounded convergence suffice. For general inputs truncate
+between positive constants and normalize. Remove the lower cutoff
+first and then raise the upper cutoff, using bounded and monotone
+convergence on the unnormalized loop integrals. The normalizers
+converge to one and $L^1$ convergence implies convergence of square
+roots in $L^2$. This proves \eqref{linstab}. The upper bound for the best coefficient follows from the variance test in Section~\ref{sec:limits}.\qed
+
+\section{Time-dependent traps. The center}\label{sec:moving}
+We now allow the density to vary around the loop. For positive, jointly
+continuous, periodic $f_s(y)$ with $\int f_s\,d\gamma=1$, set
+\[
+ J_{\rm mov}=\mathbb E\exp\left(\beta\int_0^1\log f_s(X_s)\,ds\right),
+ \quad
+ V_\infty=\tfrac12(\beta-u^2/\sinh^2u),\qquad
+ g_\infty=\frac{\pi^2}{u^2+\pi^2}.
+\]
+Here the loop has unit marginal variance.
+\begin{proposition}\label{prop:moving}
+With absolute constants $c',c''>0$,
+\[
+ -\log J_{\rm mov}\ge c'\min(V_\infty,\beta g_\infty)
+             \inf_z\int_0^1 D_H(f_s,G_z)^2\,ds
+\]
+and
+\[
+ -\log J_{\rm mov}\ge c''\inf_{h\in H^1_{\rm per}([0,1];\R^d)}
+ \left\{V_\infty\int_0^1D_H(f_s,G_{h(s)})^2\,ds
+        +\frac{\beta}{4u^2}\int_0^1|h'(s)|^2\,ds\right\}.
+\]
+\end{proposition}
+\begin{proof}
+We pass to the limit of long cycles in \eqref{gapbound}. The cycle gap tends to $g_\infty$ by \eqref{fourier}. The densities depend continuously on $s$ in $L^1(\gamma)$
+by pointwise convergence and equality of their integrals. Hence the
+Riemann sums of the squared distances converge uniformly in $z$ by
+the triangle inequality. On the left Fatou's lemma gives the required
+direction for the sampled exponentials, with no domination hypothesis.
+
+For the second bound use \eqref{align} and the terminal voltage formula on the cycle.
+Rescale the internal voltages to the standardized coordinates of $b_i$.
+The two electrical costs become
+$(B/m)\sum_i|b_i-h_i|^2$ and
+$B/(mx)\sum_i|h_{i+1}-h_i|^2$.
+The first cost and the fitting term in \eqref{align} control
+$(V_F/m)\sum_i D_H(f_{i/m},G_{h_i})^2$ by the triangle inequality.
+For the periodic linear interpolant the second cost equals
+$B/(m^2x)$ times its integrated squared derivative, and
+$m^2x\to4u^2$. Near minimizers have bounded derivative norm by
+comparison with the zero path. The variation within a mesh interval
+is therefore $O(m^{-1/2})$ by Cauchy--Schwarz. The preceding uniform
+Riemann estimate applies to these paths as well. Each interpolant
+is admissible in the infimum, which gives the claim.
+\end{proof}
+
+\subsection*{An exactly solvable example}
+Put $f_s=G_{b(s)}$ for a continuous periodic vector $b$. In the
+original units this shifts the oscillator center by $\sigma b(s)$
+in imaginary time, with a scalar normalization of the potential.
+The random part of the exponent is Gaussian. With Fourier coefficients
+$\widehat b_j=\int_0^1 b(s)\ee^{-2\pi i js}\,ds$ the covariance gives
+\[
+ -\log J_{\rm mov}
+ =\frac{\beta}{2}\sum_{j\in\mathbb Z}
+       \frac{\pi^2 j^2}{u^2+\pi^2 j^2}|\widehat b_j|^2
+ =\frac{\beta}{2}\min_{h\in H^1_{\rm per}}
+       \int_0^1\left(|b-h|^2+\frac{|h'|^2}{4u^2}\right)ds .
+\]
+Indeed the covariance eigenvalues are
+$u^2/(\beta(u^2+\pi^2 j^2))$ by integrating the hyperbolic cosine.
+Minimize the last expression one Fourier mode at a time.
+A constant displacement costs nothing. A sinusoid of amplitude $a$
+and frequency one costs $\beta g_\infty a^2/4$. Sending $a$ to zero
+gives the upper factor $2\beta g_\infty$ for the common-center bound,
+as in \eqref{gapbound}. The time-independent width test gives $2V_\infty$.
+Thus for large $u$ a common center for time-dependent inputs has a
+best coefficient of order $1/u$, whereas \eqref{linstab} for a single repeated
+input has order $u$.
+
+\section{Time-dependent traps. The width}\label{sec:width}
+The cost of a change of width can be expressed through the law of the roots of the random forest.
+
+\subsection{An exact identity on a connected graph}
+Work first in one spatial coordinate. Let $f_i$ be the density of
+$N(b_i,1/p_i)$ relative to the standard Gaussian, using $p_i>0$ for
+precision in this calculation only. Write $\mathbb P$ for the root
+set law with weights $x_i$ and $\mathbb P_p$ for the law with
+weights $p_i x_i$. Put $M=X^{-1/2}LX^{-1/2}$,
+$P=\operatorname{diag}(p_i)$ and $w_i=\sqrt{\theta_i}b_i$.
+\begin{proposition}\label{prop:width}
+\begin{equation}\label{widthid}
+ 2\mathcal L_A=D(\mathbb P\Vert\mathbb P_p)
+     +\min_h\{h^\top M h+(w-h)^\top P(w-h)\}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $Y_i=\sqrt{\theta_i}Z_i$. Its precision matrix is
+$I+M$. Multiplication by the input powers cancels the identity
+part of this matrix and leaves the quadratic expression in braces.
+Completing the square gives its minimum and the remaining term
+\[
+ \log\frac{\det(M+P)}{\det(M+I)}-\sum_i\theta_i\log p_i .
+\]
+But the determinant ratio is $\mathbb E_{\mathbb P}\prod_{i\in S}p_i$
+for the random root set $S$. Dividing that product by its expectation
+gives $d\mathbb P_p/d\mathbb P$, proving \eqref{widthid}.
+\end{proof}
+Both terms add across
+independent spatial coordinates. In particular, for $b_i=0$ and
+$p_i=\ee^{\epsilon a_i}$ the loss is
+\[
+ \mathcal L_A=\frac{\epsilon^2}{4}
+       \operatorname{Var}\left(\sum_{i\in S}a_i\right)+O(\epsilon^3).
+\]
+At a common precision the count $N$ alone is sufficient to compute
+the relative entropy, since the likelihood ratio depends only on $N$.
+
+\subsection{The roots on a long cycle}
+At $x=4\sinh^2(u/m)$ the limiting number of roots was found above.
+Their locations are obtained as follows. Draw a Poisson number
+of points of mean $2u$, conditional on a positive even count. Place
+them independently and uniformly on the unit circle. Keep alternate
+points in cyclic order, choosing either parity with equal probability.
+Denote the law of the retained set by $\mathbb P_u$.
+
+Indeed a rooted forest with $k$ trees consists of $k$ deleted edges
+and $k$ distinguished vertices, alternating around the cycle. Given
+$k$, all such configurations have the same weight. Place the cuts at
+edge midpoints. For fixed $k$, the two alternating orders on $[0,1)$
+give Riemann sums on the same ordered $2k$-point simplex, on grids
+offset by half a mesh. Both have limiting volume $1/(2k)!$ after
+division of their counts by $m^{2k}$. Since $m^2x\to4u^2$, their
+combined weight tends to $2(2u)^{2k}/(2k)!$. This also gives another
+proof of the count law. The sum over $k$ is justified even with a
+bounded factor per root: choose the cuts and roots separately to bound
+the weighted count by $(m^2 x C)^k/(k!)^2$ for a factor bounded by $C$.
+
+\subsection{A periodic differential equation}
+For continuous periodic $p(s)>0$ put
+\[
+ Z_p=\mathbb E_{\mathbb P_u}\prod_{s\in S}p(s),\qquad
+ \frac{d\mathbb P_{u,p}}{d\mathbb P_u}=Z_p^{-1}\prod_{s\in S}p(s).
+\]
+A second way to compute $Z_p$ uses the matrix solution
+\[
+ U'(s)=2u\begin{pmatrix}0&1\\p(s)&0\end{pmatrix}U(s),
+ \quad U(0)=I,\qquad
+ Z_p=\frac{\Tr U(1)-2}{2(\cosh(2u)-1)} .
+\]
+Indeed expand the integral equation by iteration. Odd products have
+zero trace. In every product of length $2k$ the two diagonal entries
+give exactly the two alternating choices, and the constant term has
+trace two. The series converges absolutely by boundedness. Equivalently
+the first component solves $y''=4u^2p(s)y$. This is the periodic
+determinant formula in transfer matrix form, compare
+\cite[eq.~(20)]{Dunne}, including the periodic example there. The common sign
+in the two determinants cancels in the ratio.
+
+For continuous periodic $b(s)$ and $f_s$ the standardized density
+ratio of $N(b(s),1/p(s))$, we obtain the following formula.
+\begin{proposition}\label{prop:widthloop}
+\begin{equation}\label{widthloop}
+ \begin{split}
+ -2\log J_{\rm mov}
+ &=\log Z_p-\beta\int_0^1\log p(s)\,ds\\
+ &\quad+\beta\min_{h\in H^1_{\rm per}}\int_0^1
+        \left(p(s)|b(s)-h(s)|^2+\frac{|h'(s)|^2}{4u^2}\right)ds .
+ \end{split}
+\end{equation}
+\end{proposition}
+\begin{proof}
+We apply \eqref{widthid} on long cycles. The first line is $D(\mathbb P_u\Vert\mathbb P_{u,p})$ by rotation
+invariance and mean count $\beta$. For the minimum in \eqref{widthid}, rescale
+$h_i$ by $\sqrt{B/m}$. The derivative term converges as in the moving
+center bound. The positive minimum of $p$ bounds the discrete mean
+square of minimizing paths, so the derivative bound also gives a
+uniform supremum bound. The fitting sums then converge to the
+corresponding integrals along the interpolants, giving the lower
+limit. Sampling smooth periodic paths and using their density in
+$H^1_{\rm per}$ gives the upper limit.
+
+It remains to show convergence of the loop expectations. Choose $\alpha<1$ positive with
+$\log f_s(y)\le C+\alpha y^2/2$ uniformly, possible since
+$\min p>0$. Take $\nu>1$ with $\nu\alpha<1$. Gaussian H\"older bounds
+the $\nu$th moment of the sampled product by
+$(\int \ee^{\nu(C+\alpha y^2/2)}d\gamma)^B$ uniformly in the mesh.
+This gives uniform integrability and proves \eqref{widthloop}.
+\end{proof}
+For constant $p$
+and zero center, $Z_p=\sinh^2(u\sqrt p)/\sinh^2u$, recovering the
+oscillator formula.
+
+\subsection{The width that minimizes the determinant}
+Fix the geometric mean
+\[
+ p_*=\exp\int_0^1\log p(s)\,ds .
+\]
+By rotation invariance
+\[
+ \mathbb E\Bigl[\sum_{s\in S}\log p(s)\,\Big|\,|S|=k\Bigr]=k\log p_* .
+\]
+Jensen's inequality therefore gives $Z_p\ge Z_{p_*}$ and hence
+\[
+ \Tr U(1)\ge 2\cosh(2u\sqrt{p_*}).
+\]
+Equality forces a constant width, since the event $|S|=1$ has
+positive probability and the single root is uniform. This argument
+also bounds $Z_p-Z_{p_*}$ below by
+$\Pr(|S|=1)(\int_0^1 p(s)\,ds-p_*)$.
+
+There is also a proof with differential equations.
+The matrix $U(1)$ has positive entries and determinant one. Its larger
+eigenvalue is $\ee^\lambda>1$ with a positive eigenvector. Starting with
+that vector gives a first component $y$ with $y,y'>0$. Then
+$z=y'/y$ is periodic, $\int_0^1 z=\lambda$ and
+$z'+z^2=4u^2p$. Divide by $z$ and integrate. Cauchy--Schwarz gives
+\[
+ \lambda=4u^2\int_0^1 p/z,\qquad
+ \lambda\ge 2u\int_0^1\sqrt p\ge 2u\sqrt{p_*}.
+\]
+The stronger lower bound for $\lambda$ is the two-dimensional case of
+Mierczy\'nski's periodic estimate \cite[Example~1.4]{Mier}. In fact
+we can keep the remainders at both ends:
+\[
+ \lambda-2u\int_0^1\sqrt p
+ =\tfrac12\int_0^1\frac{(z-2u\sqrt p)^2}{z},\qquad
+ 4u^2\int_0^1p-\lambda^2=\int_0^1(z-\lambda)^2 .
+\]
+The second identity follows by integrating the equation for $z$.
+Since $\Tr U(1)=2\cosh\lambda$, this also gives the maximum trace
+at fixed arithmetic mean of $p$, attained only by a constant.
+
+\section{Comparison of center and width, and limiting cases}\label{sec:limits}
+\subsection{The second variation for a loop}
+The exact second-variation coefficient for the moving loop with one
+common comparison center is
+\[
+ 2\min(V_\infty,\beta g_\infty).
+\]
+Indeed expand $f_s=1+\epsilon h_s$ for bounded continuous directions
+of Gaussian mean zero at every time. The same Hermite calculation
+applies with the time integral in place of the vertex average.
+For degree one the nonconstant Fourier modes have costs
+$\beta\pi^2 j^2/(u^2+\pi^2j^2)$ in the second derivative,
+so frequency one is least costly. For degree $k\ge2$ let
+$C(s)=\cosh(u(1-2s))/\cosh u$ on $[0,1]$ with periodic extension.
+The subtracted convolution has kernel $\beta^2 C(s)^k$ and norm
+at most $\beta^2\int_0^1 C^2$. The constant time mode in degree
+two attains this norm. Direct integration gives
+$\beta-\beta^2\int_0^1 C^2=V_\infty$. The distance expansion follows
+as on the graph by projection off constant translations.
+
+There is exactly one crossover. It solves
+\[
+ \frac12\left(1-\frac{2u}{\sinh(2u)}\right)
+ =\frac{\pi^2}{u^2+\pi^2}.
+\]
+The left side increases from zero to $1/2$ and the right side
+decreases from one to zero. The solution exceeds $\pi$ and is
+numerically about $3.20820$. Below it
+a static change of width costs least at second order. Above it
+a sinusoidal translation costs least.
+
+\subsection{The second variation does not give the global constant}
+In the common precision test $p=\ee^t$ let $\kappa_3$ be the third
+central moment of the count, either on a finite graph or for the
+alternating points. Write $V$ for its variance in this paragraph.
+By \eqref{widthid} or \eqref{widthloop}, twice the loss is $\log\mathbb E \ee^{tN}-t\mathbb E N$.
+The squared distance to the best translate in that coordinate is
+$2(1-\cosh(t/2)^{-1/2})$. Consequently
+\[
+ \frac{\text{log deficit}}{\text{squared distance}}
+ =2V+\tfrac23\kappa_3 t+O(t^2).
+\]
+Whenever $\kappa_3\ne0$, one sign of $t$ strictly improves the upper
+bound $2V$. For the loop,
+$\kappa_3=(u/2)\,dV_\infty/du>0$ by the generating function, since
+$\beta$ increases and $u/\sinh u$ decreases. A slightly wider trap
+therefore gives a smaller ratio than the second variation predicts
+on the width branch. The crossover above concerns only infinitesimal
+changes.
+
+\subsection{Upper bounds for the constants}
+Since $0\le H_f^2\le2$, concavity gives the admissible constant
+\[
+ c_\beta=\tfrac12(1-\ee^{-2c(\beta-1)})\quad\text{in Proposition~\ref{prop:stab}}.
+\]
+The best constant in \eqref{stab} therefore tends to $1/2$ as $\beta\to\infty$:
+it is at most $1/2$ by taking $v\to\infty$ in the Gaussian test.
+For \eqref{linstab} the one-dimensional variance test has ratio
+$J=v^{-\beta/2}\sinh u/\sinh(u/\sqrt v)$ by the oscillator trace.
+Expanding at $v=1$ bounds the best coefficient of $H_f^2$ in the
+log deficit by $\beta-u^2/\sinh^2u\le2(\beta-1)$, the last inequality
+also following from $V_F\le B-1$. Taking $v=16/5$ and then
+$\beta\to\infty$ gives a separate restriction on the absolute
+constant in \eqref{linstab},
+\[
+ c\le\left.\frac{v^{-1/2}-1+\tfrac12\log v}{2-2\sqrt{2\sqrt v/(1+v)}}\right|_{v=16/5}\simeq0.91234 .
+\]
+
+\subsection{Small root weights}
+Fix the graph and let $x\downarrow0$. For smooth $f$ bounded above
+and away from zero with bounded first two derivatives,
+\[
+ \lim_{x\downarrow0}\frac{-\log J_x^{\rm graph}(f)}{B-1}
+ =2\int|\nabla\sqrt f|^2d\gamma-\int f\log f\,d\gamma .
+\]
+Indeed use $B$ as parameter. At $B=1$ all vectors coincide, and
+differentiating the powers contributes $\int f\log f\,d\gamma$
+to the derivative of $J_x^{\rm graph}$. The scalar covariance
+$C=mA/B$ has fixed diagonal and every row sums to $m/B$.
+By Gaussian integration by parts the covariance contribution is
+\[
+ \frac1{2m^2}\sum_{i\ne j}\frac{d C_{ij}}{dB}
+      \int f|\nabla\log f|^2d\gamma
+ =-\tfrac12\int f|\nabla\log f|^2d\gamma
+ \quad\text{at } B=1.
+\]
+Differentiate first at $x>0$. The spectral formula makes $C$ smooth
+down to zero and $dB/dx$ has a positive finite limit, so bounded
+convergence gives the endpoint derivative. Since $V_F/(B-1)\to1$,
+\eqref{varbound} recovers a Gaussian logarithmic Sobolev stability estimate.
+That inequality was used in the proof.
+
+\subsection{Large root weights}
+Scale arbitrary root weights to $t x_i$ and let $t\to\infty$.
+Write $\delta_t$ for the log deficit on the left of \eqref{fullvar},
+$d_i=\sum_j w_{ij}$ for the weighted degree and
+$\mu_i=\int y f_i(y)\,d\gamma(y)$. Under the same smoothness and
+boundedness assumptions as at the one-tree endpoint,
+\[
+ \lim_{t\to\infty}t\delta_t
+ =\sum_i\frac{d_i}{x_i}D(f_i\Vert G_{\mu_i})
+ +\tfrac12\sum_{ij\in E}w_{ij}
+       \left|\frac{\mu_i}{\sqrt{x_i}}-\frac{\mu_j}{\sqrt{x_j}}\right|^2 .
+\]
+Indeed with $h=1/t$ the matrix is
+$I-hX^{-1/2}LX^{-1/2}+O(h^2)$. At $h=0$ all inputs are independent.
+Differentiating their powers in the negative log gives the sum of
+$(d_i/x_i)D(f_i\Vert1)$. The normalized covariance has derivative
+$w_{ij}/\sqrt{x_i x_j}$ off the diagonal and zero on it. Its contribution
+is therefore $-\sum_{ij\in E}w_{ij}\mu_i\cdot\mu_j/\sqrt{x_i x_j}$
+by Gaussian integration by parts, since $\int\nabla f_i\,d\gamma=\mu_i$.
+Complete squares using $D(f_i\Vert G_{\mu_i})=
+D(f_i\Vert1)-|\mu_i|^2/2$.
+For common weights and identical inputs the edge term vanishes.
+Since $t\operatorname{Var}N\to\sum_i d_i/x_i$, division by the
+variance then gives relative entropy to the Gaussian of matching
+mean.
+\subsection{Zero temperature}
+Take $t=\beta\tau$ with $\tau$ fixed as at the endpoint of \eqref{pot}.
+The Gaussian variance tends to $\tau/2$. Convergence of the square roots
+in $L^2$ is uniform over simultaneous translations, so the infimum
+passes to the limit. With $P=\ee^{-\tau W}/\int \ee^{-\tau W}$ and
+$g_b^\tau$ the density of $N(b,(\tau/2)I)$, \eqref{linstab} gives
+\[
+ \inf\operatorname{spec}H_W\ge
+ \frac{d(1+\frac12\log(\pi\tau))-\log\int \ee^{-\tau W}}{\tau}
+ +\frac c\tau\inf_b D_H(P,g_b^\tau)^2 .
+\]
+This implies the $L^1$ estimate of Frank \cite[Theorem~1]{Frank}
+under our assumptions, since $\|P-Q\|_1\le2D_H(P,Q)$.
+At finite temperature $c_\beta$ may be replaced by $c(\beta-1)$ also in the estimate for the Dirichlet problem in Section~\ref{sec:quant}.
+
+\subsection*{Use of AI systems}
+The arguments, the text and the programs were developed with the AI systems Codex (OpenAI) and Claude (Anthropic).
+
+\begin{thebibliography}{99}
+\bibitem{HKPV} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag,
+\href{https://arxiv.org/pdf/math/0503110#page=5}{Determinantal processes
+and independence},
+arXiv:math/0503110, Theorem~7.
+\bibitem{BNT} N. Bez, S. Nakamura and H. Tsuji,
+\href{https://arxiv.org/pdf/2201.12478#page=8}{Stability of hypercontractivity,
+the logarithmic Sobolev inequality, and Talagrand's cost inequality},
+arXiv:2201.12478,
+Theorem~1.4.
+\bibitem{BH} J. Bri\"et and P. Harremo\"es,
+\href{https://arxiv.org/abs/0806.4472}{Properties of classical and
+quantum Jensen--Shannon divergence},
+arXiv:0806.4472, 2009.
+\bibitem{Ammari} B. Ammari,
+\href{https://arxiv.org/abs/2611.39551}{Sharp quantitative stability of
+extremizable Brascamp--Lieb inequalities},
+arXiv:2611.39551, November 2026.
+\bibitem{AF} B. Ammari and A. Figalli,
+\href{https://arxiv.org/abs/2612.02326}{Quantitative stability without
+optimizers. Sharp Gaussian approximation for Brascamp--Lieb inequalities},
+arXiv:2612.02326, December 2026.
+\bibitem{DEFFL} J. Dolbeault, M. J. Esteban, A. Figalli,
+R. L. Frank and M. Loss,
+\href{https://arxiv.org/pdf/2209.08651#page=5}{Sharp stability for Sobolev
+and log-Sobolev inequalities, with optimal dimensional dependence},
+arXiv:2209.08651,
+Corollary~1.2.
+\bibitem{KLS} A. Klein, L. J. Landau and D. S. Shucker,
+\href{https://doi.org/10.1214/aop/1176993778}{Decoupling inequalities for stationary Gaussian
+processes}, Ann. Probab. 10 (1982), 702--708, Theorem~3, as quoted by M. J. G. Weber,
+\href{https://arxiv.org/abs/2504.11198}{arXiv:2504.11198}, Theorem~2.1.
+\bibitem{Weber} M. J. G. Weber,
+\href{https://arxiv.org/pdf/1104.2786#page=12}{On small deviations of
+stationary Gaussian processes and related analytic inequalities},
+arXiv:1104.2786,
+Lemma~4.1, quoting Klein, Landau and Shucker, Theorem~3.
+\bibitem{Mier} J. Mierczy\'nski,
+\href{https://arxiv.org/pdf/1305.6198#page=6}{Lower estimates of top
+Lyapunov exponent for cooperative random systems of linear ODEs},
+arXiv:1305.6198,
+Theorem~1.3 and Example~1.4.
+\bibitem{Dunne} G. V. Dunne,
+\href{https://arxiv.org/pdf/0711.1178#page=6}{Functional determinants
+in quantum field theory},
+arXiv:0711.1178, equation (20) and the periodic example.
+\bibitem{CCE} E. A. Carlen and D. Cordero-Erausquin,
+\href{https://arxiv.org/abs/0710.0870}{Subadditivity of the entropy and
+its relation to Brascamp--Lieb type inequalities},
+arXiv:0710.0870, Theorem~2.1 and Section~3.
+\bibitem{ACGM} L. Avena, F. Castell, A. Gaudilli\`ere and C. M\'elot,
+\href{https://arxiv.org/pdf/1711.01635}{Random forests and networks analysis},
+arXiv:1711.01635,
+Theorems~1 and 3.
+\bibitem{Frank} R. L. Frank,
+\href{https://doi.org/10.1515/ans-2023-0169}{Minimizing Schr\"odinger
+eigenvalues for confining potentials}, 2025, inequality (1) and Theorem~1.
+\bibitem{CDP} W.-K. Chen, N. Dafnis and G. Paouris,
+\href{https://arxiv.org/pdf/1306.2410}{Improved H\"older and reverse
+H\"older inequalities for correlated Gaussian random vectors},
+arXiv:1306.2410, Theorem~1(i).
+\bibitem{DFLP} J. Dolbeault, P. Felmer, M. Loss and E. Paturel,
+\href{https://arxiv.org/pdf/math-ph/0506052#page=20}{Lieb--Thirring type
+inequalities and Gagliardo--Nirenberg inequalities for systems},
+arXiv:math-ph/0506052,
+Corollary~18.
+\bibitem{FL} R. L. Frank and E. H. Lieb,
+\href{https://arxiv.org/abs/1109.1209}{Entropy and the uncertainty principle},
+arXiv:1109.1209,
+Theorem~2.1.
+\bibitem{heatmain} \emph{A dimension-uniform heat trace bound and the conjectures of Harrell and Hermi}, companion paper.
+\end{thebibliography}
+\end{document}

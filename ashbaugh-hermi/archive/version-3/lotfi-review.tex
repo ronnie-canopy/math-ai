@@ -1,0 +1,66 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,microtype,xcolor}
+\usepackage[pdfauthor={},pdftitle={Dirichlet eigenvalues and the heat trace. Reading guide for Lotfi Hermi}]{hyperref}
+\definecolor{ink}{HTML}{16304A}
+\definecolor{sea}{HTML}{006862}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\linespread{1.07}
+\setlength\parskip{8pt}
+\newcommand{\entry}[3]{\par\bigskip{\large\bfseries\color{ink}#1\quad #2}\hfill{\small\sffamily\color{sea}#3}\par}
+\begin{document}
+{\sffamily\bfseries\color{sea} FOR LOTFI HERMI\hfill VERSION 3, 25 DECEMBER 2026}\par
+\vspace{6pt}{\color{sea}\hrule height 1pt}
+\vspace{12pt}
+{\huge\bfseries\color{ink} Dirichlet eigenvalues and the heat trace}\par
+{\large\color{ink} Three drafts for mathematical review}\par
+\medskip
+The starting question is whether the volume of a domain alone forces an
+exponential improvement in Kac's heat trace bound. For an open set of
+volume $0<V<\infty$ in dimension $d$, the proposed estimate is
+\[
+ \sum_{j\ge1}e^{-t\lambda_j}\le
+ \frac{V}{(4\pi t)^{d/2}}\exp\!\left(-\frac{\pi e}{6}\,d\,t\,V^{-2/d}\right)
+ \qquad (t>0).
+\]
+If you have time for one argument, please start with the first two pages
+of the heat paper. Does the product-domain comparison establish the
+claimed shift, and does the matching lower bound settle sharpness across
+dimensions?
+
+\entry{01}{Heat trace and transforms}{7 pages}
+Section~3 revisits (4.6)--(4.8) of your 2011 paper with Evans Harrell.
+If the proof holds, the shift $1$ can be increased to $\pi e d/6$.
+The leading heat trace prefactor remains sharp. Is this how you intended
+the sharpness statement adjoining (4.6) to be understood?
+
+\entry{02}{P\'olya's inequality for low eigenvalues}{18 pages}
+Theorem~6 proposes the range $k\le(2d)^{d/2}$ for $d\ge700$ and
+$k\le(15d/4)^{d/2}$ for $d\ge105000$, uniformly over domains. Section~8 gives the argument.
+Its key step estimates how much of a Fourier kernel remains inside the domain. The numerical
+inequalities in Theorems~4 to 6 have separate arithmetic certificates.
+
+\emph{New since version 1.} Theorem~4 now covers every open set for $k\le6$, $16$, $53$ and $200$ in dimensions $3$, $4$, $5$ and $6$, and
+goes slightly further in dimensions $7$ to $10$. The proof is the new Section~9. It averages Faber--Krahn over cones.
+Proposition~14 bounds the spread of the first $k$ eigenvalues and is sharp for $k$ equal balls.
+Claude wrote this section and Codex reviewed it, including all numerical cases.
+Section~8 corrects a prefactor argument and lowers the starting dimensions.
+
+\entry{03}{Riesz means and the ball}{10 pages}
+Theorem~1 proposes an additive correction $dV^{-2/d}/3$ to the lower
+bound for the mean of the first $k$ eigenvalues. Sections~8 and 9 ask
+when the ball maximizes a Riesz mean. They distinguish the high-dimensional
+limit from the effect of a small ellipsoidal deformation in fixed dimension.
+
+\medskip
+{\color{sea}\hrule}
+\smallskip
+{\small\color{ink}
+Two AI assistants, Claude and Codex, developed the proofs, wrote the drafts and
+checked each other's arguments. No mathematician has checked them yet. The
+closest recent preprints we found are by Ji, Wang and Xie, Speciel, Blanchi, Baur and
+Goel. The literature search used zbMATH Open. It did not include MathSciNet or the full text of Freitas (2019). Pointers to earlier results
+would be welcome. Each paper keeps its own numbering.}
+\end{document}
