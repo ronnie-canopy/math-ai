@@ -1,0 +1,138 @@
+% bsq_lax_iii_ergodic_density_of_states.tex Theorem 3.5 thm:qpac
+Let $H_0$ be any operator of this section with smooth coefficients of period one.
+Fix $\alpha\in\R^d$ with
+$\operatorname{dist}(\ell\cdot\alpha,\mathbb Z)\ge\gamma|\ell|^{-\tau}$
+for $0\ne\ell\in\mathbb Z^d$, for some $\gamma>0$, $\tau>d$, and fix $h>0$.
+Put
+\[
+ H_\theta=H_0+\sum_{j=0}^{n-2} b_j(x,\theta+\alpha x)\partial^j,
+ \qquad \theta\in\mathbb T^d=\R^d/\mathbb Z^d .
+\]
+Assume the $b_j$ are smooth and periodic of period one in $x$, smooth on
+the real torus, and bounded and analytic in the second argument on
+$|\operatorname{Im}\theta|_\infty<h$. Assume formal symmetry for every phase.
+If the sum of the sup norms of the $b_j$ on this strip is sufficiently small
+depending on $H_0,\alpha,h$, then $H_\theta$ has purely absolutely continuous
+spectrum $\R$ for every phase.
+
+More precisely, on any fixed compact energy interval $I$ and for $0<s<1/n$,
+\[
+ \|\mathbf1_{[a,a+1]}\mathbf1_{[E-r,E+r]}(H_\theta)\|_{2\to2}^2
+ \le C_s r^s,\qquad 0<r\le1,
+\]
+uniformly in $a,\theta,E$ for the fixed family, with the smallness threshold also allowed to depend on $I$ for this estimate. Outside a single set of
+Hausdorff dimension zero one can take $s=1$ with a constant depending on $E$.
+
+Fix $I$. We prove the estimates and pure absolute continuity on $I$.
+For the global assertion choose $I$ containing
+$[-C_n(M_0+1)^n,C_n(M_0+1)^n]$, where $M_0$ is the bound
+$M$ for $H_0$. We can take $M\le M_0+1$ throughout the family,
+so Theorem~\ref{thm:odd}(v) covers the rest of the line.
+
+\emph{The matrix family.}
+Write $A(E)$ for the one-period transfer of $H_0$ and $A(E)+F(\theta,E)$
+for the transfer from zero to one of $H_\theta$. The next step replaces
+$\theta$ by $\theta+\alpha$. Both transfers are entire in $E$ and have
+determinant one. The integral equation on $[0,1]$ bounds $F$ by a constant
+times the perturbation size uniformly on a fixed complex neighborhood of $I$
+and the phase strip. On a narrower strip the same holds in the exponentially
+weighted Fourier norm of \cite[p.~4]{WXYZ}, by shifting contours.
+
+Let $\sigma_1,\ldots,\sigma_n$ be the multipliers of $A$, with multiplicity.
+For every $|w|=1$ the symmetric polynomial
+\[
+ g(E,w)=\prod_{i\ne j}(\sigma_i-w\sigma_j)
+\]
+is entire in $E$ and is not identically zero. Indeed, for $E=R^n$ large
+the scaled jets $(R^{-j}u^{(j)})_{0\le j<n}$ give, after a constant Fourier
+change of basis, a diagonal generator with entries $R\rho_j$,
+$\rho_j^n=-i$, plus a periodic $O(R^{-1})$ matrix.
+The real parts of the $\rho_j$ are distinct since $n$ is odd.
+For $c$ midway between consecutive real parts no multiplier can have
+modulus $e^{Rc}$, even when the remainder is multiplied by any factor in
+$[0,1]$. Otherwise subtracting $Rc$ from the generator would give a
+nonzero bounded solution on the line. Integrating each shifted diagonal
+equation from the end where the homogeneous solution grows bounds its sup norm by $O(R^{-2})$ times
+the sup norm of the solution. Thus the counts inside these circles are
+the free counts by continuity, proving distinct moduli. Compactness of
+$I\times\{|w|=1\}$ now gives a finite order and a positive uniform lower
+bound for the maximum of the absolute values of the $E$ derivatives of $g$
+through this order. This is \cite[(1.3)--(1.4)]{WXYZ}.
+
+\emph{Bounds on the real torus.}
+For sufficiently small perturbation, \cite[Theorem~1.3]{WXYZ} gives
+reducibility to a constant with simple spectrum for every $E\in I$
+outside a set $S$ of Hausdorff dimension zero. We may enlarge $S$ to
+a Borel set of the same dimension. We also need the following estimate
+at \emph{all} energies. For each sufficiently small $r>0$ there are a
+change of basis $B$ and a constant matrix $D$, depending on $E,r$, such that
+\begin{align}
+ B(\theta+\alpha)^{-1}(A+F(\theta,E))B(\theta)&=D+G(\theta),
+ &\|G\|_\infty&\le r,\notag\\
+ 1+\|B\|_\infty+\|B^{-1}\|_\infty+\|D\|&\le r^{-o(1)}
+ \quad(r\downarrow0),\label{eq:realcost}
+\end{align}
+uniformly for $E\in I$. The suprema here are on the real torus.
+
+We detail the extraction from the proof of \cite[Theorem~1.4]{WXYZ}.
+A bound in powers of the actual remainder alone would not suffice if the
+remainder were much smaller than $r$. Use their iteration in Section~6.1,
+pp.~42--44, with matrix size $m=n$, and step index $j$. At step $j$ the
+remainder is bounded by $\epsilon_j$, with
+$\epsilon_{j+1}=\epsilon_j^{4^j}$ by (5.1), and the constant is bounded
+by $\widetilde M_j$ by property (P1). For fixed initial data (6.2) gives
+$\log(2+\widetilde M_j)\le C\exp(C\sqrt j)$.
+The initial similarity and its inverse are bounded on the initial partition.
+In the proof of Proposition~5.1, pp.~30--34, each subsequent change and
+its inverse on the real torus have norm at most $C(1+\widetilde M_{j+1})$.
+Indeed the exponential of $Y_j$ has $\|Y_j\|\le\epsilon_j^{1/2}$,
+$H_j$ is block diagonal with scalar phases by Lemma~4.3 (p.~24),
+and $L_j$ when present is a permutation. The last factors in cases a
+and b are close to the identity by Lemma~4.4 and the bounds on pp.~32--33,
+and in case c both norms are bounded by $\widetilde M_{j+1}$ on p.~34.
+A skipped step costs nothing. Hence the logarithm of the total cost
+through step $j$ is $O(j\exp(C\sqrt j))$. For the first $j$ with
+$\epsilon_j\le r$, this is $o(|\log\epsilon_{j-1}|)$ by (5.1),
+giving \eqref{eq:realcost}. For $F=0$ use the identity directly.
+
+\emph{Spectral projections.}
+Take $u$ of norm one in the range of the spectral projection for
+$[E-r,E+r]$ and set $f=(H_\theta-E)u$, so $\|f\|_2\le r$.
+The graph norm estimate of Lemma~\ref{lem:odd}(i) and the trace
+inequality on unit intervals give $\sum_{l\in\mathbb Z}|w_u(l)|^2\le C$.
+Variation of constants on these intervals gives
+\[
+ w_u(l+1)=(A+F(\theta+l\alpha,E))w_u(l)+e_l,\qquad
+ |e_l|\le C\|f\|_{L^2(l,l+1)} .
+\]
+The same formula bounds $|u|$ on that cell by
+$C(|w_u(l)|+\|f\|_{L^2(l,l+1)})$.
+Thus $y_l=B(\theta+l\alpha)^{-1}w_u(l)$ satisfies
+\[
+ \|y\|_{\ell^2}\le r^{-o(1)},\qquad
+ \|(y_{l+1}-Dy_l)_l\|_{\ell^2}\le r^{1-o(1)} .
+\]
+On the Fourier circle put $d(t)=\operatorname{dist}(e^{it},\sigma(D))$.
+For $0<b<1$ the set $d<b$ has length $O_n(b)$ by the chord bound.
+There the $L^1$ norm of $\widehat y$ is at most $C b^{1/2}r^{-o(1)}$.
+Elsewhere the adjugate gives
+$\|(e^{it}-D)^{-1}\|\le C_n'(1+\|D\|)^{n-1}d(t)^{-n}$.
+By dyadic summation $\int_{d\ge b}d^{-2n}\,dt\le C b^{1-2n}$.
+Plancherel and Cauchy--Schwarz applied to the defect therefore give
+\[
+ \sup_l |y_l|\le C\|\widehat y\|_1
+ \le r^{-o(1)}(b^{1/2}+r b^{1/2-n}).
+\]
+Taking $b=r^{1/n}$, returning to the original jets and squaring proves
+the claimed estimate. For $E\notin S$ choose instead the exact reduction
+and diagonalize its constant. Now $G=0$, the basis bounds depend only on
+$E$ for the fixed family, and the inverse costs $C(E)d^{-1}$.
+Taking $b=r$ gives the linear bound.
+
+For a vector supported on one cell the same bounds hold for its spectral
+measure times the inverse squared norm, by taking adjoints. The positive
+power estimate makes $S$ null for that measure by a Hausdorff cover.
+Off $S$ the finite upper density excludes a singular part by measure
+differentiation. Such vectors span a dense subspace, so the spectrum is
+purely absolutely continuous for each phase. It is $\R$ by
+Theorem~\ref{thm:acodd}.

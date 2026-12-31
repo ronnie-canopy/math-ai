@@ -1,0 +1,77 @@
+% boussinesq_spectral_v.tex Theorem 3.5 thm:two
+\begin{enumerate}
+\item[(i)] Fix $x_0$ and the data $\xi(\cdot,x_0)$ in any of the finite lists of
+Propositions~\ref{prop:divisor}, \ref{prop:nsolitons} or Theorem~\ref{thm:background},
+with their respective hypotheses; for the soliton lists this includes the hypothesis of their
+converse parts that no inserted eigenfunction of any pair on the list vanishes at $x_0$. For all but at most finitely
+many real $c$, the single number
+\[
+                       q_1(x_1)+c\,p(x_1)
+\]
+distinguishes the pairs on the list outside a discrete set of $x_1$ depending on the
+list and $c$. In particular every sufficiently close $x_1\ne x_0$ works, and the two
+$\xi$-functions determine the pair on the list.
+\item[(ii)] Among real smooth bounded coefficients with all derivatives bounded, fix
+any pair and any two different points $x_0,x_1$. Infinitely many distinct pairs in this
+class have the same $\xi$-functions at both points and unitarily equivalent operators.
+Even the four values $G_H(x_j,x_k,\lambda)$, $j,k=0,1$, agree throughout the upper half-plane.
+\end{enumerate}
+
+(i) The stationary backgrounds are real analytic by Lemma~I.\ref{I-lem:analytic}(ii)
+and the representation by commuting operators, or by the explicit genus-one formula.
+The $f_j$ solve linear equations with analytic coefficients. The derivative of each
+entry of $M$ is real analytic, and $M$ dominates the positive diagonal matrix of
+the $1/c_j$. Thus the transformed coefficients are real analytic too, including the
+constant background case. For two distinct pairs the difference of $q_1+c\,p$
+can vanish identically for at most one $c$. Exclude these finitely many choices.
+The union of the real zero sets of the remaining differences is locally finite by
+analyticity. Theorem~I.\ref{I-thm:trace}(i),(iii) gives the two coefficient values from
+$\xi$ at each observation point.
+
+(ii) Translate and order the points as $0,l$ with $l>0$. We will produce
+$\lambda_0=i r^3$ in the upper half-plane and a nonzero $f\in N_+(\lambda_0)$
+vanishing at both points, for a sequence
+\[
+ r=r_n^0+O(n^{-1}),\qquad r_n^0=\frac{2\pi n}{\sqrt3\,l},\qquad n\to\infty .
+\]
+To keep the two decreasing modes comparable, put $\zeta=e^{2\pi i/3}$,
+$S=((1,\alpha,\alpha^2)^T)_{\alpha=1,\zeta,\zeta^2}$ (columns) and write
+\[
+ (f,r^{-1}f',r^{-2}(f''+q_1f/2))^T=e^{-rx/2}S w(x).
+\]
+Direct substitution gives
+\[
+ w'=\operatorname{diag}(3r/2,i\sqrt3\,r/2,-i\sqrt3\,r/2)w+C_r(x)w,\qquad
+ C_r=S^{-1}\begin{pmatrix}
+ 0&0&0\\-q_1/(2r)&0&0\\-ip/r^2&-q_1/(2r)&0
+ \end{pmatrix}S .
+\]
+Uniformly for $|\operatorname{Im}r|<1$ and $\operatorname{Re}r$ large,
+$\|C_r\|_\infty=O(1/|r|)$. Write $w=(w_0,w_c)$ with $w_c$ the last two coordinates,
+and $D_c$ for the corresponding diagonal block. For $a\in\C^2$ solve on $x\ge0$
+\begin{align*}
+ w_0(x)&=-\int_x^\infty e^{3r(x-y)/2}(C_rw)_0(y)\,dy,\\
+ w_c(x)&=e^{D_c x}a+\int_0^x e^{D_c(x-y)}(C_rw)_c(y)\,dy .
+\end{align*}
+In the norm $\sup_{x\ge0}e^{-2x}\|w(x)\|$ the two integral operators have bounds
+$\|C_r\|_\infty/(3\operatorname{Re}r/2-2)$ and $\|C_r\|_\infty/(2-\sqrt3/2)$.
+Thus the convergent Neumann series gives solutions holomorphic in $r$ at fixed $x$,
+by locally uniform convergence and dominated integration. They give square integrable
+$f$ at $+\infty$, and on $[0,l]$ one has $w=(0,e^{D_c x}a)^T+O_l(\|a\|/|r|)$.
+
+Take the two coordinate vectors for $a$ and form the determinant of the values of
+$e^{rx/2}f$ with rows at $0,l$. It equals
+$-2i\sin(\sqrt3\,rl/2)+O_l(1/|r|)$.
+On $|r-r_n^0|=K/n$ the sine term dominates the error for $K$ sufficiently large
+and then $n$ sufficiently large. Rouch\'e's theorem gives a zero inside. The two
+solutions are independent since $w_c(0)=a$, so a nontrivial combination has the
+required zeros. Extend it to the left by the equation.
+
+Apply Theorem~\ref{thm:transform} to this $f$. At each point $q_{1,x}$ changes by
+$-12\operatorname{Im}\lambda_0$, and these changes are unbounded.
+For the off-diagonal assertion, $U$ from that theorem preserves evaluation at both
+points on continuous $L^2$ functions since $f$ vanishes there. In
+$R^\sharp=URU^*$ evaluate first at $x_j$. It follows that
+$\overline{G_{H^\sharp}(x_j,\cdot,\lambda)}=U\overline{G_H(x_j,\cdot,\lambda)}$
+as $L^2$ vectors. The rows are continuous by the Green formula and adjoint symmetry,
+and the integral defining $U$ preserves continuity. Evaluation at $x_k$ proves the claim.

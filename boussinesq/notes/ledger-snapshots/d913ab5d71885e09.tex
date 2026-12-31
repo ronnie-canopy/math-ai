@@ -1,0 +1,106 @@
+% boussinesq_spectral_ii.tex Proposition 3.2 prop:persheets
+\begin{enumerate}
+\item[(i)] $\mathcal E_{\mathbf M}(\bar\lambda)=\overline{\mathcal E_{\mathbf M}(\lambda)}$, and
+$\mathcal E_{\mathbf M}$ has only finitely many real zeros. Let $\lambda$ be real with
+$\mathcal E_{\mathbf M}(\lambda)\ne0$. Then $\lambda\in\mathfrak S_3$ if and only if
+$\mathcal E_{\mathbf M}(\lambda)<0$; and if $\mathcal E_{\mathbf M}(\lambda)>0$, then one multiplier lies outside the
+unit circle, one inside and one on it. Let $\mathfrak S_1=\{\lambda\in\R:\mathcal E_{\mathbf M}(\lambda)>0\}$.
+\item[(ii)] For every $\lambda$ with $\mathcal E_{\mathbf M}(\lambda)\ne0$ and the three points $P_1,P_2,P_3$ over it,
+\[
+\sum_{k=1}^3\mathcal G(P_k,x)=0,\qquad\mathcal G(\tau P,x)=-\overline{\mathcal G(P,x)},\qquad
+\mathcal G(P,x)=\frac{i\,\psi_P(x)\,\overline{\psi_{\tau P}(x)}}{B(\psi_P,\psi_{\tau P})} ,
+\]
+and for $\operatorname{Im}\lambda>0$, $G_H(x,x,\lambda)=\mathcal G(P_-(\lambda),x)$, where $P_-(\lambda)=(\lambda,\rho_-)$
+and $\rho_-$ is the multiplier outside the unit circle. The three values are the roots of
+$\mathcal G^3+e_2\mathcal G-e_3=0$ with
+\[
+e_3=\frac{i\,\mathcal N(\lambda,x)}{\mathcal E_{\mathbf M}(\lambda)},\qquad
+\mathcal N(\lambda,x)=\prod_{k=1}^3N(x;\lambda,\rho_k)=\det\bigl(m_{13}\mathbf M_x+m_{12}m_{23}-m_{13}m_{22}\bigr),
+\]
+where $\mathcal N(\cdot,x)$ is entire and $\mathcal N(\bar\lambda,x)=\overline{\mathcal N(\lambda,x)}$. A point $\mu$
+with $\mathcal E_{\mathbf M}(\mu)\ne0$ is a zero of $\mathcal N(\cdot,x)$ if and only if a Floquet solution at $\mu$ or
+at $\bar\mu$ vanishes at $x$.
+\item[(iii)] Let $\lambda\in\mathfrak S_3$. Then $\mathcal G(P_k,x)=i\,|\psi_k(x)|^2/B(\psi_k,\psi_k)$ for the three
+Floquet solutions: one value in $i(0,\infty)$, which is $G_H(x,x,\lambda+i0)$, and two in $-i[0,\infty)$. Let
+$\lambda\in\mathfrak S_1$, and let $\psi$, $\chi$, $\varphi$ be the Floquet solutions with the multiplier outside, inside
+and on the unit circle. Then
+\[
+B(\psi,\psi)=B(\chi,\chi)=B(\varphi,\psi)=B(\varphi,\chi)=0,\qquad B(\psi,\chi)\ne0,\qquad B(\varphi,\varphi)<0 ,
+\]
+$G_H(x,x,\cdot)$ extends continuously to $\lambda$ from the upper half plane, and with $G=G_H(x,x,\lambda+i0)$ the
+values of $\mathcal G$ at the points of $\psi$, $\chi$ and $\varphi$ are
+\[
+G,\qquad-\overline G,\qquad-2i\operatorname{Im}G=\frac{i\,|\varphi(x)|^2}{B(\varphi,\varphi)} .
+\]
+So $0<\xi(\lambda,x)<1$ if $\varphi(x)\ne0$, and then $s=\sin^2\pi\xi(\lambda,x)$ is the only solution in $(0,1]$ of
+$4s\,e_2^3+(4s-1)^3e_3^2=0$.
+\item[(iv)] Let $e$ be an end point of an interval of $\mathfrak S_3$ and a simple zero of $\mathcal E_{\mathbf M}$, and
+suppose that $N(x;e,\rho_e)\ne0$ for the double multiplier $\rho_e$ at $e$. Then the interval of
+$\{\mathcal E_{\mathbf M}\ne0\}$ on the other side of $e$ belongs to $\mathfrak S_1$, and there is $a>0$ such that on
+it, as $\lambda\to e$,
+\[
+G_H(x,x,\lambda+i0)=\mp\frac a{|\lambda-e|^{1/2}}+O(1),
+\]
+with the upper sign if $\mathfrak S_3$ lies to the left of $e$ and the lower sign if it lies to the right. So
+$\xi(\lambda,x)\to1$ as $\lambda\downarrow e$ at the right end of an interval of $\mathfrak S_3$, and
+$\xi(\lambda,x)\to0$ as $\lambda\uparrow e$ at its left end, with a difference $O(|\lambda-e|^{1/2})$.
+\end{enumerate}
+
+(i) By Proposition~\ref{prop:per}(i) the multipliers at $\bar\lambda$ are the numbers $1/\bar\rho_k$ for the
+multipliers $\rho_k$ at $\lambda$. So
+\[
+\mathcal E_{\mathbf M}(\bar\lambda)=\prod_{j<k}\Bigl(\frac1{\bar\rho_j}-\frac1{\bar\rho_k}\Bigr)^2
+=\overline{\prod_{j<k}\frac{(\rho_k-\rho_j)^2}{(\rho_j\rho_k)^2}}=\overline{\mathcal E_{\mathbf M}(\lambda)},
+\]
+because $\prod_{j<k}(\rho_j\rho_k)^2=(\rho_1\rho_2\rho_3)^4=1$. For real $\lambda$ with $|\lambda|\ge CM^3$ the three
+lines of solutions of Theorem~I.\ref{I-thm:ac} are determined by their growth, so they are invariant under the
+translation by a period; they consist of Floquet solutions with multipliers outside, on and inside the unit circle.
+So the real zeros of $\mathcal E_{\mathbf M}$ form a bounded set, and an entire function that is not identically zero
+has finitely many zeros in a bounded set. If $\lambda\in\mathfrak S_3$ and $\rho_k=e^{i\theta_k}$, then
+$(\rho_j-\rho_k)^2=-4e^{i(\theta_j+\theta_k)}\sin^2\frac{\theta_j-\theta_k}2$, and since $\rho_1\rho_2\rho_3=1$,
+\[
+\mathcal E_{\mathbf M}(\lambda)=-64\prod_{j<k}\sin^2\frac{\theta_j-\theta_k}2<0 .
+\]
+Let $\lambda$ be real with distinct multipliers that are not all of modulus one. The set of multipliers is invariant
+under $\rho\mapsto1/\bar\rho$. If $\rho_1=re^{i\theta}$ with $r>1$, then $\rho_2=e^{i\theta}/r$ is another multiplier, and
+the third is fixed by the map, so it has modulus one, and it is $\rho_3=1/(\rho_1\rho_2)=e^{-2i\theta}$. Then
+$(\rho_1-\rho_2)^2=e^{2i\theta}(r-\frac1r)^2$ and
+$(\rho_1-\rho_3)(\rho_2-\rho_3)=e^{-i\theta}\bigl(2\cos3\theta-r-\frac1r\bigr)$, so
+\[
+\mathcal E_{\mathbf M}(\lambda)=\Bigl(r-\frac1r\Bigr)^2\Bigl(2\cos3\theta-r-\frac1r\Bigr)^2>0 .
+\]
+
+(ii) Let $u$ be a Floquet solution at $\lambda$ with the multiplier $\rho$, and $v$ one at $\bar\lambda$ with the
+multiplier $\rho'$. By (I.\ref{I-eq:lagrange}), $B(u,v)$ is constant, and $B(u,v)(x+1)=\rho\bar\rho'B(u,v)(x)$; so
+$B(u,v)=0$ unless $\rho'=1/\bar\rho$. This is the statement of Lemma~\ref{lem:Q}(ii) with multipliers in place of the
+eigenvalues of $Q$, and the first paragraph of the proof of Proposition~\ref{prop:sheets}(i) applies word for word:
+$u\mapsto\psi_P\,B(u,\psi_{\tau P})/B(\psi_P,\psi_{\tau P})$ is the eigenprojection, which gives the third formula, then
+the second, and the first from $\sum_k\Pi_{P_k}=1$. For $\operatorname{Im}\lambda>0$ the only multiplier at $\bar\lambda$
+inside the unit circle is $1/\bar\rho_-$, so $\chi_+=\psi_{\tau P_-}$, and Proposition~\ref{prop:per}(ii) with $x'=x$
+is the third formula at $P_-(\lambda)$. Since $\prod_k\partial_\rho\mathcal F_{\mathbf M}(\lambda,\rho_k)=-\mathcal E_{\mathbf M}$
+and $i^3=-i$, the product of the three values is $i\mathcal N/\mathcal E_{\mathbf M}$. With $c=m_{13}$ and
+$c'=m_{12}m_{23}-m_{13}m_{22}$ we have $\prod_k(c\rho_k+c')=\det(c\,\mathbf M_x+c')$, which is entire. By the second formula
+$e_3(\bar\lambda)=-\overline{e_3(\lambda)}$, and with (i) this gives
+$\mathcal N(\bar\lambda,x)=\overline{\mathcal N(\lambda,x)}$. The last statement follows from the third formula.
+
+(iii) For $\lambda\in\mathfrak S_3$ the points over $\lambda$ are fixed by $\tau$, the formula is that of (ii), and the
+signs and the value of $G_H$ are those of Proposition~\ref{prop:per}(iii). Let $\lambda\in\mathfrak S_1$. Then $\tau$
+exchanges the points of $\psi$ and $\chi$ and fixes that of $\varphi$, so by the first step of (ii) only
+$B(\varphi,\varphi)$, $B(\psi,\chi)$ and $B(\chi,\psi)$ can be different from zero, and the rest of the pattern
+follows from the signature of $B$, as in the proof of Theorem~I.\ref{I-thm:ac}(ii). Near $\lambda$ the multipliers are
+distinct analytic functions. For $\operatorname{Im}\lambda'>0$ near $\lambda$ the multiplier $\rho_-(\lambda')$ is one
+of them, the same one in a half disc, and its limit at $\lambda$ has modulus at least one; so $\psi_-(\cdot,\lambda')$,
+with its jet at $x$ normalized, tends to a multiple of $\psi$ or of $\varphi$. By Lemma~I.\ref{I-lem:weyl}(i),
+$B(\psi_-,\psi_-)>0$, so the limit has $B\ge0$, and it is not $\varphi$. Hence $P_-(\lambda')$ tends to the point of
+$\psi$, where the eigenprojection is continuous, and $G_H(x,x,\lambda')$ tends to the value of $\mathcal G$ there. The
+value at the point of $\chi$ is $-\overline G$ by (ii), the three values add up to zero, and the value at the point of
+$\varphi$ is also given by the third formula of (ii). The statement on $s$ is proved as in
+Proposition~\ref{prop:sheets}(iii).
+
+(iv) By (i), $\mathcal E_{\mathbf M}$ changes sign at $e$, and the other side belongs to $\mathfrak S_1$. The proof of
+Proposition~\ref{prop:sheets}(iv) applies with $\rho$, $\mathcal F_{\mathbf M}$, $\mathcal E_{\mathbf M}$ in place of
+$\eta$, $\mathcal F_Q$, $\mathcal E$: there is a local parameter $t$ at $P_e=(e,\rho_e)$ with $\lambda=e+\sigma t^2$ and
+$\rho=\rho_e+c_1t+O(t^2)$, $c_1\ne0$, and $\mathcal G(P(t),x)=A/t+O(1)$ with $A\ne0$; for small real $t\ne0$ the point
+$P(t)$ lies over a point of $\mathfrak S_3$, where all three values are purely imaginary by (iii), so $A$ is purely
+imaginary; and $P_-(\lambda)$ is continuous for $\operatorname{Im}\lambda>0$, where $\rho_-$ is a simple multiplier,
+and up to the real axis except at $e$, by (iii).

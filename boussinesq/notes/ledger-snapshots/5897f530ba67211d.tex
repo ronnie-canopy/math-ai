@@ -1,0 +1,49 @@
+% bsq_2_floquet_three_point.tex Proposition 5.6 prop:noconic
+Let $q_1=hQ$, $p=hP$ with $Q=2\operatorname{Re}(\alpha e^{2\pi ix})$, $P=2\operatorname{Re}(\beta e^{2\pi ix})$, and suppose that $a_1^+a_1^-\ne0$ in Proposition~\ref{prop:threepointsmall}. If $\beta=0$, then $\mu_1(x)$ is purely imaginary for small $h$. If $\beta\ne0$,
+then for all sufficiently small $h\ne0$ the set $\{\mu_1(x):x\in\R\}$ is not contained in the zero set of any real polynomial of degree at most two in the plane.
+
+If $p=0$, complex conjugation takes $H$ to $-H$, so $-\overline{\mu_1(x)}$ is a three-point eigenvalue as well, and by uniqueness it is $\mu_1(x)$. Let $\beta\ne0$. Write $t=t_1$, $w=e^{2\pi ix}$, $\lambda=it^3+\delta$, $r_\pm=-\frac t2\pm\pi i$ and $a_\pm=a_1^\pm$.
+
+\emph{The equation for $\mu_1$.} For small $h,\delta$ the solutions that belong to the two multipliers near $e^{r_-}$ have a basis $Y(x)=e^{r_-x}\,l(x)\,e^{\mathsf Kx}$, where $\mathsf K$ is a small $2\times2$ matrix and $l=(l_+,l_-)$ has period one. We normalize it so that the Fourier coefficients of $l$ of index $1$ and $0$
+are $(1,0)$ and $(0,1)$. The third Floquet solution has no zeros. Hence there is a solution that vanishes at $x$, $x+1$, $x+2$ exactly when $l(x)$ and $l(x)e^{\mathsf K}$ are dependent, that is, when $l(x)$ and $l(x)\mathsf K$ are. With $\varrho=l_+/l_-$ this is
+\begin{equation}\label{eq:frameeq}
+ \varrho\,\mathsf K_{+-}+\mathsf K_{--}-\mathsf K_{++}-\varrho^{-1}\mathsf K_{-+}=0 .
+\end{equation}
+Compare the Fourier coefficients of index $1$ and $0$ in $\psi_{xxx}=(t^3-i\delta)\psi-h(Q\psi_x+\frac12Q_x\psi+iP\psi)$. With $D=\operatorname{diag}(r_+,r_-)$,
+\[
+ 3D^2\mathsf K+3D\mathsf K^2+i\delta+h(V+\hat Q\mathsf K)=O(h^2)+O\bigl((|h|+|\delta|)^3\bigr),\quad
+ V=-\begin{pmatrix}0&a_+\\a_-&0\end{pmatrix},\quad \hat Q=\begin{pmatrix}0&\alpha\\\bar\alpha&0\end{pmatrix},
+\]
+where the term $O(h^2)$, from the other modes, does not depend on $x$ or $\delta$ to this order. Solve for $\mathsf K$, put $b_+=\frac t2\alpha+i\beta$, $b_-=\frac t2\bar\alpha+i\bar\beta$, and multiply \eqref{eq:frameeq} by $\sqrt3t^2$. This gives, up to third-order terms,
+\[
+ -\delta+h\Bigl(A\varrho+\frac B\varrho\Bigr)-\frac{i\delta^2}{3t^3}+\frac{ih\delta}{3\sqrt3\,t^3}\Bigl(b_+\varrho-\frac{b_-}\varrho\Bigr)+h^2\Bigl(c_1\varrho+c_2+\frac{c_3}\varrho\Bigr)=0,
+\]
+with constants $c_i$ and $A=\omega a_+/\sqrt3$, $B=-\omega^2a_-/\sqrt3$. The first corrections to $l_+$ and $l_-$ come from the modes of index $2$ and $-1$. For these $(r_++2\pi i)^3-t^3=-18\omega t^3$ and $(r_--2\pi i)^3-t^3=-18\omega^2t^3$, so
+\[
+ \varrho=w\bigl(1+h(\kappa_+w-\kappa_-w^{-1})\bigr)+O(h^2),\quad
+ \kappa_+=\frac{(-\frac12+i\sqrt3)t\alpha+i\beta}{18\omega t^3},\quad \kappa_-=\frac{(-\frac12-i\sqrt3)t\bar\alpha+i\bar\beta}{18\omega^2t^3}.
+\]
+
+\emph{The second order.} So $\mu_1-it^3=hF+h^2G+O(h^3)$, where $F=Aw+Bw^{-1}$ and $G$ has frequencies between $-2$ and $2$. Its coefficients at $w^{2}$ and $w^{-2}$ are $Am_+$ and $Bm_-$ with
+\[
+ m_+=\frac{i(b_+-\omega a_+)}{3\sqrt3\,t^3}+\kappa_+,\qquad m_-=\frac{-i(b_--\omega^2a_-)}{3\sqrt3\,t^3}+\kappa_- .
+\]
+Since $\bar b_+=a_-$ and $\bar a_+=b_-$, the terms in $\alpha$ cancel in the following difference:
+\begin{equation}\label{eq:secondorder}
+ m_--\overline{m_+}=\frac{\omega\bar\beta\,(i-2\sqrt3)}{9t^3}\ne0 .
+\end{equation}
+
+\emph{No conic, $|A|\ne|B|$.} Suppose that real polynomials $f_h\ne0$ of degree at most two vanish on the sets $(\mu_1-it^3)/h$ for a sequence $h\to0$. Use the real linear coordinate $U(\cdot)$ in which $U(F)=w$, that is $U(\eta)=(\bar A\eta-B\bar\eta)/(|A|^2-|B|^2)$, and normalize the coefficient vectors
+of the polynomials to length one. A limit $f$ vanishes on the unit circle, so $f=c(|\eta|^2-1)$, $c\ne0$. Now $0=f_h(w)+h\,df_h(w)[U(G)]+O(h^2)$, and $f_h(w)$ has frequencies between $-2$ and $2$. Hence the coefficient of $\operatorname{Re}(\bar wU(G))$ at $w^{-3}$ is zero. But
+it is
+\[
+ \frac{\bar ABm_--B\bar A\overline{m_+}}{2(|A|^2-|B|^2)}\ne0 .
+\]
+
+\emph{No conic, $|A|=|B|$.} Here $F$ moves on a segment, $e^{-i\phi}F=A'w+\bar A'w^{-1}$ is real for some $\phi$, and by Proposition~\ref{prop:threepointsmall} $\alpha=qe^{i\theta}$, $\beta=se^{i\theta}$ with real $q$ and $s\ne0$. In the coordinates $\operatorname{Re}\eta$ and $h^{-1}\operatorname{Im}\eta$ of $\eta=e^{-i\phi}(\mu_1-it^3)/h$ the
+curves converge to $(X,Y)$ with $X=e^{-i\phi}F$, $Y=\operatorname{Im}(e^{-i\phi}G)$. By \eqref{eq:secondorder} the coefficient of $Y$ at $w^2$ is
+\[
+ Y_2=\frac{A'(m_+-\overline{m_-})}{2i}=\frac{A'\omega^2\beta(i+2\sqrt3)}{18i\,t^3}.
+\]
+As $A'^2=A\bar B=-\frac{\omega^2}3e^{2i\theta}(\frac14t^2q^2+s^2)$, the quotient $Y_2/A'^2$ is a real multiple of $\omega(i+2\sqrt3)=\frac12(-3\sqrt3+5i)$, which is not real. A polynomial of degree at most two that vanishes on the limit curve therefore vanishes identically: compare
+the coefficients of $w^4$, $w^3$, $w^2$ and $w$ in this order. For $w^2$ note that $Y_2$ and $A'^2$ are linearly independent over $\R$. As before, compactness excludes conics for small $h\ne0$.

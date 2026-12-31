@@ -1,0 +1,62 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 2.4 thm:kotani
+Keep the setting of Proposition~\ref{prop:ergodic}, and let $A=\{\lambda\in\R:\gamma(\lambda)=0\}$.
+\begin{enumerate}
+\item[(i)] For $P$-almost every $\omega$, $H_\omega$ is reflectionless at almost every $\lambda\in A$.
+\item[(ii)] For $P$-almost every $\omega$ the absolutely continuous spectrum of $H_\omega$ has multiplicity three at almost every $\lambda\in A$.
+\item[(iii)] If $A$ has positive measure, the coefficients are deterministic: there is a set $\Omega_0$ of full measure such that
+two $\omega,\omega'\in\Omega_0$ whose coefficients agree on $(-\infty,0]$ have the same coefficients on $\R$.
+\item[(iv)] If the coefficients are not deterministic, then $\gamma>0$ almost everywhere, and for $P$-almost every $\omega$ the
+absolutely continuous spectrum of $H_\omega$ has multiplicity one almost everywhere.
+\end{enumerate}
+
+Let $\lambda=E+i\varepsilon$, $\varepsilon>0$, and
+\[
+a=\frac{|v_1|^2}{B(v,v)},\qquad b=\frac{|u_1|^2}{B(u,u)},\qquad G=G_{H_\omega}(0,0,\lambda)=\frac{i\,v_1\overline{u_1}}{B(v,u)} ,
+\]
+which do not depend on the normalization of $v$ and $u$ (the last formula is Lemma~I.\ref{I-lem:weyl}).
+
+\emph{Step 1: $\mathbb E[a]=\mathbb E[b]=\gamma(\lambda)/\varepsilon$.} With $a(x)$ defined by the jets at $x$, $a(x,\omega)=a(0,T_x\omega)$ and
+$(\log B(\psi_-,\psi_-))_x=2\varepsilon a(x)$. Since $|w(x)|\le C\|\psi_-\|_{L^2(x-1,x)}$ for the jet $w$ (as in the proof of
+Proposition~\ref{prop:ip}(iv)), $a\le C/\varepsilon$, and $\frac1x\log B(\psi_-,\psi_-)(x)\to2\gamma(\lambda)$ by Proposition~\ref{prop:ergodic}(ii);
+Birkhoff's theorem gives $\mathbb E[a]=\gamma/\varepsilon$. In the same way $(\log B(\chi,\chi))_x=-2\varepsilon b(x)$, and $\chi$ decays at $+\infty$ at the
+rate $T(\bar\lambda)=T(\lambda)=\gamma(\lambda)$ of Proposition~\ref{prop:thouless}(i): at $\bar\lambda$ the exponents are those at $\lambda$ with
+the opposite signs, and $N_+(\bar\lambda)$ is the line of the one negative exponent. So $\mathbb E[b]=\gamma/\varepsilon$.
+
+\emph{Step 2: the inequality.} $B$ has signature $(1,2)$, so for $B(v,v)>0$ it is negative definite on the $B$-orthogonal complement of
+$v$; writing $u=cv+n$ with $n$ in this complement gives $|B(v,u)|^2\ge B(v,v)B(u,u)$, with equality only if $[u]=[v]$. Hence
+\[
+\operatorname{Im}G\le|G|\le\sqrt{ab}\le\tfrac12(a+b),
+\]
+with equality throughout only if $[u]=[v]$.
+
+\emph{Step 3: the deficit.} By Proposition~\ref{prop:ergodic}(iii), $\partial_\varepsilon\gamma(E+i\varepsilon)=\operatorname{Re}(iw')=f(\varepsilon)$ with
+$f(\varepsilon)=\mathbb E[\operatorname{Im}G]$. By Steps~1 and~2 the deficit $d(\varepsilon)=\mathbb E[\frac12(a+b)-\operatorname{Im}G]$ is
+$\gamma/\varepsilon-f=-\varepsilon\,\partial_\varepsilon(\gamma/\varepsilon)\ge0$. Let $E\in A$ be such that the Herglotz function $\mathbb E[G]$ has a finite
+boundary value at $E$ (almost every $E$). Since $\gamma(E+i\varepsilon)\downarrow\gamma(E)=0$ (Proposition~\ref{prop:thouless}(ii)),
+$\gamma(E+i\varepsilon)/\varepsilon=\frac1\varepsilon\int_0^\varepsilon f$ tends to $\operatorname{Im}\mathbb E[G](E+i0)<\infty$. Since $f$ itself tends to that limit,
+$d(\varepsilon)=\gamma/\varepsilon-f(\varepsilon)\to0$. For any sequence
+$\varepsilon_n\downarrow0$ the expectations of both $a$ and $b$ stay bounded.
+
+\emph{Step 4: boundary values.} For fixed $\omega$, $\lambda\mapsto[v(\lambda)]$ is a holomorphic map of the upper half plane into
+$\mathbb D$, and $\lambda\mapsto[u(\lambda)]$ an antiholomorphic one, since $N_+(\bar\lambda)$ is the $B$-orthogonal complement of $N_+(\lambda)$. In
+the chart of $\mathbb D$ both are bounded, so by Fatou's theorem they have limits at almost every real $E$, also along every vertical
+sequence. By Fubini's theorem, for almost every $E$ the limits exist for almost every $\omega$. The limit line is that of the jet of a
+solution at $E$, and by stationarity the probability that its first component vanishes is the same at every $x$; for each $\omega$ it vanishes
+only at isolated $x$, because a solution that vanishes at the points of a convergent sequence vanishes with its first two derivatives at the limit.
+So the first components of the limits are not zero, almost surely. By Fatou's lemma $\mathbb E[\liminf_na(E+i\varepsilon_n)]<\infty$, and since
+$a\to\infty$ at a line on the boundary of $\mathbb D$ with $v_1\ne0$, the limit of $[v]$ lies in $\mathbb D$; so does that of $[u]$. On
+$\mathbb D\times\mathbb D$, with nonzero first components, $\frac12(a+b)-\operatorname{Im}G$ is continuous, so by Fatou's lemma again it
+vanishes at the limits for almost every $\omega$. By Step~2 the limits are equal. This is (i).
+
+(ii) By Fubini, for almost every $\omega$ the limit lines are positive and equal at almost every $E\in A$, so $B(v,u)\ne0$ there. By Theorem~I.\ref{I-thm:acmult}(ii), (iii) the multiplicity at almost every such $E$ is $1+1+1=3$.
+
+(iii) Let $\Omega_0$ be the set of $\omega$ for which (i) holds on $A$ minus a null set, and let $\omega,\omega'\in\Omega_0$ have the same
+coefficients on $(-\infty,0]$. Then $[v]$ is the same for both, since $N_-(\lambda)$ depends only on the coefficients on $(-\infty,0]$, and by (i)
+the boundary values of $[u]$ agree on a subset of $A$ of positive measure. Bounded holomorphic functions on a half plane whose boundary values
+agree on a set of positive measure are equal (Privalov's uniqueness theorem); so $[u(\lambda)]$ is the same for all $\operatorname{Im}\lambda>0$. The
+reflection $x\mapsto-x$ takes $H$ to the operator with the coefficients $q_1(-x)$, $-p(-x)$, takes $\lambda$ to $-\lambda$, and takes
+$N_+(\bar\lambda)$ to the space $N_-(-\bar\lambda)$ of the reflected operator, with the jets $(u_1,-u_2,u_3)$. So the Weyl functions of the half line
+$(-\infty,0]$ of the reflected operators agree, and by Theorem~V.\ref{V-thm:localbm} the reflected coefficients agree on $(-\infty,0]$: the
+coefficients agree on $[0,\infty)$.
+
+(iv) By (iii), $A$ is a null set. Off $A$ the multiplicity is almost everywhere at most one by Proposition~\ref{prop:ip}(iv) and at least one by Theorem~I.\ref{I-thm:acmult}(iii).

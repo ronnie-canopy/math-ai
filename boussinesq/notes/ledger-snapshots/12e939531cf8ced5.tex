@@ -1,0 +1,54 @@
+% bsq_7_odd_order.tex Theorem 3.12 thm:pureodd
+\begin{enumerate}
+\item[(i)] Let $H$ be as in Lemma~\ref{lem:odd}. In every nonempty open interval there are arbitrarily small $C_c^\infty$ perturbations of the coefficients that keep $H$ formally symmetric and give
+purely absolutely continuous spectrum $\R$, with the same absolutely continuous multiplicity almost everywhere. For the perturbed operator the spectral measure of every $f\in C_c^\infty(\R)$ has a density in $L^s_{\rm loc}(\R)$ for every $s<2$.
+\item[(ii)] Let $D=iJ\partial-R$ be as in Theorem~\ref{thm:indexchannels}(ii), with $J$ of signature $(p,q)$ and $p\ne q$. The same holds for arbitrarily small Hermitian $C_c^\infty$ perturbations of $R$, with densities in $L^s_{\rm loc}$ for every $s<1+|p-q|$.
+\end{enumerate}
+
+Choose $[b,c]$ in the given interval. Let $t=(t_1,t_2,\dots)$ be independent and uniform on $[-1,1]$, and add $\sum_jt_jf_j$ to the coefficients. In (ii) the $f_j$ are Hermitian matrix functions. In (i) the perturbation of $H$ is
+\[
+ \sum_{0\le 2m\le n-2}(-1)^m\partial^mg_{2m}\partial^m+\sum_{1\le 2m+1\le n-2}i(-1)^m\bigl(\partial^mg_{2m+1}\partial^{m+1}+\partial^{m+1}g_{2m+1}\partial^m\bigr)
+\]
+with real $g_0,\dots,g_{n-2}$, and the $f_j$ are vectors $(g_0,\dots,g_{n-2})$. Take $f_j\in C_c^\infty((b,c))$ with a span that is dense in $L^1$, and scale them so that $\sum_j\|f_j\|_{C^m}$ is finite for every $m$ and as small as desired for a given finite list of $m$.
+
+\emph{Contractions.} We may assume $p\le q$, replacing the form by its negative. Put $d=q-p$; in (i) $d=1$. Choose bases of the jet spaces at $b$ and at $c$ in which the form is $\operatorname{diag}(1_p,-1_q)$. The perturbation does not change the forms at $b$ and $c$.
+A nonnegative $p$-plane is a graph $\{(a,Xa)\}$ with a $q\times p$ contraction $X$. For $z=E+iy$, $y>0$, consider the jets at $b$ of the solutions at $z$ that are square integrable at $-\infty$, and the jets at $c$ of those at $\bar z$ that are square integrable at $+\infty$.
+Take these spaces, or their orthogonal complements for the form, so that they are positive of dimension $p$, and describe them by contractions $X^-(z)$ and $Y(z)$. They do not depend on $t$. Let $X=X_t$ describe the transport of the first space from $b$ to $c$.
+The flux of a solution at $z$ is nondecreasing in $x$, and that of a solution at $\bar z$ nonincreasing. So the transport maps contractions to contractions, with norm less than one if $y>0$. As in the proof of Theorem~\ref{thm:acodd}(i), the resolvent at $z$ is given by the projection of the jet space at $c$ onto the left space along the complement of the right one. So for $f\in C_c^\infty$ and $E$ in a compact interval
+\begin{equation}\label{eq:pureresolvent}
+ |\langle f,(H-z)^{-1}f\rangle|\le C_f\bigl(1+\|S^{-1}\|\bigr),\qquad S=1-Y^*X,\quad 0<y\le1,
+\end{equation}
+uniformly in $t$, and the same for $D$. If the complements are used, the pairing is $1-XY^*$, and $\|(1-XY^*)^{-1}\|\le1+\|S^{-1}\|$. For $p=0$ there is no $S$ and the bound is trivial.
+
+\emph{The variations.} At a real energy the derivatives in $t$ of the transfer matrix $T$ from $b$ to $c$, multiplied by $T^{-1}$, span at least the trace-free part of the Lie algebra of the form, for any smooth coefficients. In (ii) concentrate $\delta R$ near one point. In (i) let $u_1,\dots,u_n$ be a basis of the solutions of $Hu=Eu$. By
+Lemma~\ref{lem:odd}(ii) the variation, as a Hermitian form, has up to a constant factor the entries $\int\bar u_\alpha\,\delta H\,u_\beta=\sum_j\int g_jD_j(u_\alpha,u_\beta)$, with $D_{2m}(v,u)=\bar v^{(m)}u^{(m)}$ and $D_{2m+1}(v,u)=i(\bar v^{(m)}u^{(m+1)}-\bar v^{(m+1)}u^{(m)})$. A real functional that vanishes on all of them is given by a Hermitian matrix $(C_{\alpha\beta})$ with
+$\sum C_{\alpha\beta}D_j(u_\alpha,u_\beta)=0$ on $[b,c]$ for $j\le n-2$. Put
+\[
+ K(x,x')=\sum_{\alpha,\beta} C_{\alpha\beta}u_\beta(x)\overline{u_\alpha(x')},\qquad K_{lm}(x)=\partial_x^l\partial_{x'}^mK(x,x')|_{x'=x}.
+\]
+Then $K_{lm}=0$ for $l+m\le n-2$. Indeed, if this holds for $l+m=j-1$, differentiation along the diagonal gives $K_{l+1,m}=-K_{l,m+1}$. So the entries with $l+m=j$ are equal up to sign, and the condition for $D_j$ makes them zero.
+Hence for fixed $x'$ the solution $K(\cdot,x')$ has a zero of order at least $n-1$ at $x'$, and $K(x,x')=\kappa(x')R(x,x')$, where $R(\cdot,x')$ is the solution with the jet $ie_n$ at $x'$. From the proof of Theorem~\ref{thm:acodd}(i), $R(x,x')=i\,e_1^T\Phi(x,E)\mathbf B^{-1}\Phi(x',E)^*e_1$. As $K$ and $-iR$ are Hermitian kernels, $i\kappa$ is
+real and constant, and $C$ is a multiple of the inverse of the matrix of the form in the basis $(u_\alpha)$. This functional is the trace.
+
+\emph{A probability bound.} We claim that for every compact interval $I$, uniformly for $E\in I$, $0\le y\le1$ and arbitrary contractions $X^-$ and $Y$,
+\begin{equation}\label{eq:pureprob}
+ \mathbb P\bigl\{\|S^{-1}\|>1/h\bigr\}\le Ch^{1+d},\qquad 0<h<1 .
+\end{equation}
+The set of all $(E,y,X^-,Y,t)$ is compact, and so is its subset where $S$ is singular. It suffices to prove the bound near each point of this subset, for finitely many selected $t_j$ in a box, uniformly in the other data. The derivatives of the transfer matrix in finitely many $t_j$ are continuous, also slightly outside $[-1,1]$.
+
+Consider such a point and let $\mathcal N=\ker S$, of dimension $\mu\ge1$. For $a\in\mathcal N$ we have $Y^*Xa=a$ with contractions. So $|Xa|=|a|$ and $Xa=Ya$, hence $y=0$, and $X^*Ya=Y^*Ya=a$. Thus $\mathcal N$ reduces $Y^*X$. Near the point write $S$ in blocks for $\mathcal N\oplus\mathcal N^\perp$. The block on $\mathcal N^\perp$ has a bounded inverse. For $a\in\mathcal N$ let
+$\tilde a=a+a^\perp$, $a^\perp\in\mathcal N^\perp$, be the vector for which $S\tilde a\in\mathcal N$, and $Ma=S\tilde a$. Then $M$ is the Schur complement, and $\|S^{-1}\|>1/h$ implies $|Ma|<Ch$ for some unit vector $a\in\mathcal N$. Let $e_1,\dots,e_d\in\C^q$ be orthonormal and orthogonal to a $p$-dimensional space that contains the range of $Y$. We include this space in the compact data and choose the $e_i$ continuously near the point.
+
+Suppose $|Ma|<Ch$ with $|a|=1$. Then $\operatorname{Re}\langle X\tilde a,Y\tilde a\rangle\ge|\tilde a|^2-C'h$, hence $|X\tilde a-Y\tilde a|^2\le2C'h$ and
+\begin{equation}\label{eq:purecoords}
+ |\langle X\tilde a,e_i\rangle|\le C''h^{1/2},\qquad |\operatorname{Im}\langle Ma,a\rangle|\le Ch,\qquad |\langle Ma,a_l\rangle|\le Ch,
+\end{equation}
+where $a,a_1,\dots,a_{\mu-1}$ is an orthonormal basis of $\mathcal N$. These are $2d+2\mu-1$ real coordinates. As functions of $t$ they have a derivative of full rank at the point. Indeed the Lie algebra contains $\operatorname{diag}(0,W)$ for every skew-Hermitian $W$ of trace zero, and $q\ge2$. So $\delta X\,a=WXa$ takes every value in the tangent space of the sphere $S^{2q-1}$ at $Xa=Ya$.
+Take it in the real span of $iYa$ and the complex multiples of the $Ya_l$ and $e_i$. Then $Y^*\delta X\,a\in\mathcal N$, so $\delta\tilde a=0$. The coordinates change by $\langle\delta X\,a,e_i\rangle$, $-\operatorname{Im}\langle\delta X\,a,Ya\rangle$ and $-\langle\delta X\,a,Ya_l\rangle$, which are arbitrary.
+
+Hence near the point, for all unit $a$ in a finite cover, these coordinates can replace as many of the $t_j$ in a box, with Jacobians bounded from below. For one $a$ the event \eqref{eq:purecoords} has probability at most $C(h^{1/2})^{2d}h^{2\mu-1}=Ch^{d+2\mu-1}$. The left sides are Lipschitz in $a$, and a phase factor of $a$ does not matter, so it suffices to let $a$ run through $Ch^{-2(\mu-1)}$ points. The sum of the
+probabilities is at most $Ch^{1+d}$. This proves \eqref{eq:pureprob}.
+
+\emph{Conclusion.} By \eqref{eq:pureprob} $\mathbb E\|S^{-1}\|^s\le C_s$ for $s<1+d$, uniformly for $E\in I$ and $0<y\le1$. For fixed $s>1$ and $I$ Fatou's lemma gives, almost surely, a sequence $y_l\downarrow0$ along which $\int_I\|S(E+iy_l)^{-1}\|^s\,dE$ is bounded. By \eqref{eq:pureresolvent} and Stieltjes inversion the spectral measure of every
+$f\in C_c^\infty$ has a density in $L^s$ on the interior of $I$. Take countably many $I$ and $s$. As $C_c^\infty$ is dense, the spectrum is purely absolutely continuous. The transport between $b$ and $c$ at real energies preserves the form, so the radicals of the limits keep their dimensions, and with them the multiplicity
+(Theorems~\ref{thm:acodd}(iii) and~\ref{thm:systemlimits}).

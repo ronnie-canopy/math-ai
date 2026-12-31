@@ -1,0 +1,24 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Proposition 9.3 prop:dsjacobi
+For $J_\omega$ as above and $\operatorname{Im}z>0$,
+\[
+ 2\bar a\,\sin\bigl(\pi\kappa(z)\bigr)\sinh\gamma(z)\ge\operatorname{Im}z,\qquad
+ \pi\kappa(z)=-\int\arg(\lambda-z)\,dk(\lambda)\in(0,\pi),
+\]
+with $\arg(\lambda-z)\in(-\pi,0)$. Consequently $2\bar a\sin(\pi k(E))\,\pi k'(E)\ge1$, that is, $v(E)\le2\bar a\sin(\pi k(E))$,
+for almost every $E\in Z$, and $|Z\cap(c_1,c_2)|\le2\bar a\bigl(\cos\pi k(c_1)-\cos\pi k(c_2)\bigr)\le4\bar a$.
+
+Put $\beta(z)=\E[\log f_1]-\int\log(\lambda-z)\,dk(\lambda)$ with the branch of the logarithm used above. By the Thouless formula
+$\gamma(z)=-\E[\log f_1]+\int\log|\lambda-z|\,dk(\lambda)$ \cite[Theorem~5.15]{Te00}, $\beta=-\gamma+i\pi\kappa$. Let
+$F(z)=-2\bar a\cosh\beta(z)$. Then $\operatorname{Im}F=2\bar a\sin(\pi\kappa)\sinh\gamma\ge0$. For $|z|$ large,
+$\int\log(\lambda-z)\,dk=\log(-z)-\E[f_2]/z+O(|z|^{-2})$ by $\int\lambda\,dk=\E[f_2]$ \cite[(5.72)]{Te00}, so
+$\bar ae^{-\beta}=-z+\E[f_2]+O(|z|^{-1})$ and $\bar ae^{\beta}=O(|z|^{-1})$; hence $F(z)=z-\E[f_2]+O(|z|^{-1})$ uniformly in the
+upper half-plane. The function $\operatorname{Im}F(z)-\operatorname{Im}z+\epsilon$ is harmonic on
+$\{|z|<R,\ \operatorname{Im}z>\epsilon\}$, nonnegative on the segment $\operatorname{Im}z=\epsilon$ and at least
+$\epsilon-O(R^{-1})$ on the arc; by the minimum principle and $R\to\infty$, then $\epsilon\downarrow0$, $\operatorname{Im}F\ge\operatorname{Im}z$.
+
+At $z=E+i\varepsilon$ divide by $\varepsilon$. As $\varepsilon\downarrow0$, $\pi\kappa(E+i\varepsilon)\to\pi k(E)$ since $k$ is continuous;
+$\gamma(E+i\varepsilon)$ decreases to $\gamma(E)=0$ for $E\in Z$ by monotone convergence in the Thouless formula, so
+$\sinh\gamma/\gamma\to1$; and $\gamma(E+i\varepsilon)/\varepsilon=\varepsilon^{-1}\int_0^\varepsilon\operatorname{Im}g(E+is)\,ds\to\pi k'(E)$ at
+almost every $E$ by \cite[(5.70)]{Te00} and the boundary values of the Borel transform of $dk$. This gives
+$2\bar a\sin(\pi k)\pi k'\ge1$. Finally $E\mapsto-2\bar a\cos\pi k(E)$ is nondecreasing with derivative $2\bar a\pi\sin(\pi k)k'\ge1$
+almost everywhere on $Z$, and the integral of the derivative of a monotone function is at most its increment.

@@ -1,0 +1,76 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 3.5 thm:dospolar
+For the ergodic families of Theorem~\ref{thm:plateau} with $q_1\le0$,
+the possible sets
+\[
+ P=\left\{E\in\R:\lim_{h\downarrow0}\frac{\nu(I_h(E))}{2h}=+\infty\right\}
+\]
+are exactly the bounded $G_\delta$ sets polar for the kernel $|x-y|^{-2/3}$.
+Every such set occurs with $q_1=0$, smooth nonconstant potentials, positive
+Lyapunov exponent everywhere and continuous positive sample densities.
+
+\emph{Idea.} For blocks with labels $a_j$ and weights $w_j$ the density of states is comparable to the potential $\sum_jw_j|E-a_j|^{-2/3}$, cut off at heights that tend to infinity with the plateau lengths.
+So the question becomes on which sets such a potential can be infinite, and these are the polar sets.
+
+\emph{Necessity.} By Theorem~\ref{thm:dospoint}, $P=\{d=+\infty\}$. The sample density is
+lower semicontinuous, including at the pole of a free translate. Fatou's
+lemma gives the same for $d$, so $P$ is a countable intersection of open
+sets. The real part $s(0)$ of the left slope at energy zero in the proof
+of Theorem~\ref{thm:dosdimension} is uniformly bounded by
+Proposition~\ref{prop:ergodic}(i) at $i$ and
+Theorem~I.\ref{I-thm:cubicmod}. Thus \eqref{eq:slopeseparation} forces
+$s(E)\ge c|E|^{1/3}$ at sufficiently large $|E|$, uniformly in the sample.
+The pairing bound then gives boundedness of $P$.
+Apply \eqref{eq:dosenvelope} on a compact interval containing $P$ to
+obtain polarity.
+
+\emph{From the polar set to a potential.} Conversely let $P$ be a nonempty bounded polar $G_\delta$ set.
+By Hansen and Netuka \cite[Theorem~1.3, (i) and (iii)]{HNpolar} there
+is a probability measure carried by a countable subset of $P$ whose
+potential is infinite \emph{exactly} on $P$. Indeed take a countable
+dense subset of $P$ and normalize the resulting finite measure.
+The kernel on $\R$ meets their assumptions since it is an inverse power
+of distance. Split every atom into infinitely many positive pieces and
+enumerate the pieces as $(a_j,w_j)$ with $\sum_jw_j=1$. Thus
+\[
+ P=\left\{E:\sum_j w_j |E-a_j|^{-2/3}=+\infty\right\}.
+\]
+\emph{The family.} Choose powers of two $L_j\ge2$ with $w_j L_j^2\ge1$.
+Use the smooth blocks of Theorem~\ref{thm:plateau}, with label $a_j$ and
+plateau length $L_j$. Draw the indices independently from block to block,
+with probabilities $w_j/(L_j B)$, where $B=\sum_j w_j/L_j$.
+The mean block length is $1/B+3$. Under the stationary suspension the
+weight of the middle half of plateau $j$ is $w_j/(2(1+3B))$ and the
+weight of the whole block is at most $C w_j$. The bounded labels give
+uniform bounds on every derivative. The fixed bumps exclude constant
+samples, so Theorems~I.\ref{I-thm:nonpositive} and~\ref{thm:plateau}
+give the asserted sample properties and positive exponent.
+
+\emph{The density in one block.} On each compact energy interval put $k=|E-a_j|^{1/3}$. Uniformly in
+the neighboring blocks we have
+\begin{equation}\label{eq:polarblock}
+ \begin{split}
+ D_x(E)&\le C\min(L_j^2,k^{-2})\quad\text{throughout the block},\\
+ D_x(E)&\ge c\min(L_j^2,k^{-2})\quad\text{on the middle half of the plateau}.
+ \end{split}
+\end{equation}
+The upper bound is the pair of deterministic estimates in the proof of
+Theorem~\ref{thm:plateaukernel}. For the lower bound, when $k L_j$ is large
+use the free comparison on the middle half. When $k L_j$ is bounded,
+the normalized first and second derivatives there are $O(L_j^{-1})$ and
+$O(L_j^{-2})$ by comparison with the constant pair over distance $L_j/4$
+in Theorem~I.\ref{I-thm:cubicmod}. This includes $k=0$. Hence
+$|b|\le C L_j^{-2}$, while the preceding bump gives
+$\operatorname{Re}b\ge c L_j^{-2}$ as in Theorem~\ref{thm:plateaukernel}.
+The formula $\pi D_x=\operatorname{Re}b/|b|^2$ proves the bound.
+
+\emph{Conclusion.} It follows that $d(E)$ is bounded above and below by positive multiples of
+\[
+ \sum_j w_j\min(L_j^2,|E-a_j|^{-2/3}).
+\]
+Outside $P$ the untruncated series is finite. In $P$ each term of the
+display is at least $\min(1,w_j|E-a_j|^{-2/3})$. This series diverges:
+at a label there are infinitely many repeated pieces, and elsewhere
+truncating finite positive terms at one preserves divergence.
+Theorem~\ref{thm:dospoint} now gives the required limits.
+For the empty set use a fixed smooth nonconstant periodic $p$ with uniform
+phase and $q_1=0$. Continuity on a period gives finite density everywhere.

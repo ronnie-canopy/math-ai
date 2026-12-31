@@ -1,0 +1,27 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Lemma 3.1 lem:weyl
+Let $(E,\omega)\in\mathcal G_0$ and $\eta=\operatorname{Im}m_+(E+i0,\omega)>0$. Define $\psi(0)=1$ and
+$\psi(n+1)=-m_+(E+i0,T^n\omega)\psi(n)$ for all $n\in\Z$, and $\varphi=\psi/\sqrt{2\eta}$. Then
+\begin{enumerate}
+\item[(i)] $\psi(n+1)+\psi(n-1)+V_\omega(n)\psi(n)=E\psi(n)$ for every $n$;
+\item[(ii)] $W_n(\overline\varphi,\varphi)=i$ for every $n$;
+\item[(iii)] $G_\omega(n,m;E+i0)=\lim_{\delta\downarrow0}G_\omega(n,m;E+i\delta)$ exists and equals
+$i\,\overline{\varphi(\min(n,m))}\,\varphi(\max(n,m))$;
+\item[(iv)] $|\varphi(n)|^2=\operatorname{Im}G_\omega(n,n;E+i0)=g_E(T^n\omega)$ with
+$g_E(\omega)=(2\operatorname{Im}m_+(E+i0,\omega))^{-1}$, and $\E[g_E]=\pi k'(E)<\infty$.
+\end{enumerate}
+
+(i) The recursion $m_+(z,T^n\omega)=V_\omega(n)-z-1/m_+(z,T^{n-1}\omega)$ \cite[(12)]{Da07} passes to the limit $z=E+i0$,
+all limits being nonzero. Multiplying by $-\psi(n)$ and using $\psi(n)=-m_+(E+i0,T^{n-1}\omega)\psi(n-1)$ gives (i).
+
+(ii) $W_0(\overline\psi,\psi)=\overline{\psi(1)}-\psi(1)=m_+-\overline{m_+}=2i\eta$, and $W_n(\overline\psi,\psi)$ does not
+depend on $n$ by \eqref{eq:wronski} with $z_1=z_2=E$.
+
+(iii) Normalize $u_\pm(0,z)=1$. By the second formula for $m_\pm$, $u_+(n,E+i\delta)\to\psi(n)$ for every $n$. By (K2),
+$-\overline{\psi(-1)}=-\bigl(E-V_\omega(0)+\overline{m_+}\bigr)=m_-(E+i0,\omega)$, using (i) at $n=0$; the same identity at
+$T^n\omega$, for which the solution is $\psi(n+\cdot)/\psi(n)$, gives $u_-(n,E+i\delta)\to\overline{\psi(n)}$. In
+\eqref{eq:green} the denominator tends to $\psi(1)-\overline{\psi(1)}=-2i\eta$, so for $n\le m$ the limit is
+$\overline{\psi(n)}\psi(m)/(-2i\eta)=i\overline{\varphi(n)}\varphi(m)$.
+
+(iv) The diagonal of (iii) is $i|\varphi(n)|^2$. The Weyl solution at $T^n\omega$ is $\psi(n+\cdot)/\psi(n)$, so (ii)
+gives $2\operatorname{Im}m_+(E+i0,T^n\omega)=2\eta/|\psi(n)|^2$, that is, $g_E(T^n\omega)=|\varphi(n)|^2$. Finally
+$\E[g_E]=\pi k^{(\rm ac)}(E)=\pi k'(E)$ by (K3), finite by (K1).

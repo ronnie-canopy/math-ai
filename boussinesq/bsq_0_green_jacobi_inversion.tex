@@ -1,0 +1,2436 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\renewcommand{\bibliofont}{\footnotesize\linespread{0.96}\selectfont}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[R-]{bsq_0r_real_curves}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\Dd}{\mathcal{D}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\re}{\operatorname{Re}}
+
+\title[Green's functions and Jacobi inversion for Boussinesq]{Green's functions and Jacobi inversion for the Boussinesq hierarchy}
+\author{Ronnie Dickson}
+\date{Draft, December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $L_3$ be the third-order Lax operator of the Boussinesq hierarchy, and let $P_m$, $3\nmid m$, commute with it. We show that the diagonal Green's function of $L_3$, multiplied by $dz$, is the sum, over the sheets selected by decay at $\pm\infty$, of the differential $(F_my+\alpha_m)\,dz/\cF_y$ on the Burchnall--Chaundy curve $\cF(z,y)=0$. This differential has one double pole, at infinity, and on a smooth curve it vanishes exactly at the Dirichlet divisors of $L_3$ and of its adjoint. A similar statement holds for operators of any order. Since a spectral projector has rank one, the Green's function and a companion function satisfy a nonlinear differential system, which determines the high-energy expansion by a recursion without integrations. This proves the expansion conjectured by K.~Unterkofler for the selected sheet. For algebro-geometric potentials the expansion converges, and its coefficients are second logarithmic derivatives of a tau function. On a nonsingular curve $F_my+\alpha_m$ is the first Jacobi inversion polynomial. This gives the whole time-dependent hierarchy through Kleinian $\wp$-functions, with all constants polynomial in the coefficients of the curve, and solves the algebro-geometric initial value problem for complex data. Real solutions and the conjectures of Bernatska and Skrypnyk are treated in a companion paper.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For the Schr\"odinger operator $L_2=\partial^2+u$ with an algebro-geometric potential, the diagonal Green's function is $F(z,x)/2y$. Here $F$ is a polynomial in $z$ whose zeros are the Dirichlet eigenvalues, and $y^2=R(z)$ is the Korteweg--de Vries (KdV) curve. This one formula links the spectral theory of $L_2$, the recursion that defines the hierarchy, and the curve; see \cite{GH}. The present paper is about the same formula for the operator of the Boussinesq hierarchy,
+\begin{equation}\label{eq:L3}
+L_3=\partial^3+q_1\partial+\tfrac12q_{1,x}+q_0 .
+\end{equation}
+Derivatives with respect to $x$ of the coefficients, of the eigenfunctions and of other scalar functions of $(z,x)$ are written as subscripts, $q_{1,x}$, $\psi_x$, $F_{xx}$ and so on, and $q_1^{(j)}$, $\psi^{(j)}$ are the derivatives of order $j$. For vectors and matrices, and for functions of one variable, a prime denotes the derivative.
+
+The algebro-geometric solutions of this hierarchy were treated in \cite{DGU1,DGU2}. Unterkofler's Habilitationsschrift \cite{U} has a short last chapter on the diagonal Green's function. It contains a formula in terms of the curve, a fourth-order nonlinear differential equation, and a conjecture on the expansion as $|z|\to\infty$. These results are the starting point here.
+
+\medskip
+Let $[P_m,L_3]=0$, $3\nmid m$, and subtract a polynomial in $L_3$ from $P_m$ to make its action trace-free. On $\ker(L_3-z)$ the operator $P_m$ reduces to $F\partial^2+(G-\tfrac12F_x)\partial+H$, with $F=F_m$ and $G=G_m$ polynomials in $z$, and its characteristic polynomial is $\cF(z,y)=y^3+S_m(z)y-T_m(z)$.
+
+The three solutions of $\cF(z,y)=0$ give three contributions to the Green function.
+To separate them we represent $P_m$ by a matrix $J$ on the solution space of $L_3-z$.
+Its characteristic polynomial gives the Wronskian formulas of \cite{DGU1}
+(Section~\ref{sec:J}). On a simple sheet the contribution is
+
+\begin{equation}\label{eq:intro}
+f=\frac{F\,y+\alpha}{\partial\cF/\partial y},\qquad \alpha=G^2+\tfrac13q_1F^2+\tfrac13FF_{xx}-\tfrac14F_x^2,
+\end{equation}
+The differential $f\,dz$ has divisor $\Dd(x)+\Dd^*(x)-2P_\infty$. The two Krylov
+determinants separate the projections of the divisors with their multiplicities, even at
+ramification points (Section~\ref{sec:green}). On the normalization of a singular curve
+a correction is needed at the singularities (Proposition~\ref{prop:singular}).
+
+The numerator in \eqref{eq:intro} has a second interpretation. On a nonsingular curve it
+is the first Jacobi inversion function, with coefficients $\wp_{1k}$. To pass from the
+resolvent to inversion we retain a companion function $h$ alongside $f$. The coupled
+equations in Section~\ref{sec:nonlin} give the conjectured expansion at infinity.
+Its coefficients are $\partial_x\partial_{t_m}\log\tau$. This identifies the directions
+of the hierarchy on the Jacobian and gives the solution in terms of second logarithmic
+derivatives of $\sigma$ (Theorem~\ref{thm:hier}).
+
+The initial value problem for complex algebro-geometric data has a unique global
+meromorphic solution. For almost all initial divisors its real singular points are isolated
+double poles (Theorem~\ref{thm:ivp}). The corresponding problem for the Toda hierarchy
+was treated by Gesztesy, Holden and Teschl \cite{GHT}. Real solutions and the questions
+of Bernatska and Skrypnyk \cite{BS} are treated in \cite{Rpaper}.
+
+For higher orders the first row of the adjugate takes the place of the cubic numerator.
+Section~\ref{sec:rows} gives a polynomial system valid through zeros and recovers the
+matrix $(\wp_{jk})$ from two points. Even without a plane model one can recover the
+Green differential from the trace pairing of a rank-one commutative ring
+(Proposition~\ref{prop:tracegreen} and Theorem~\ref{thm:weierstrass}).
+Conversely the joint projector determines the saturated operator ring inside
+the generic spectral algebra. On a smooth curve two rows suffice, and the first
+row alone loses the divisor of degree $g$ (Theorem~\ref{thm:projectorlattice}).
+On singular curves $p-1$ rows suffice, and some rings need that many (Theorem~\ref{thm:rownumber}).
+
+\medskip
+
+\noindent\textbf{What order three shows.} Several features of these formulas are invisible for $L_2$, and short remarks after the theorems explain where they come from. The numerator of the Green's function depends on the sheet, because the adjugate of a $3\times3$ matrix is quadratic in $y$ (after Corollary~\ref{cor:green3}). The zeros of $f\,dz$ form two divisors, those of $\psi$ and of $\psi^*$; for $L_2$ the second is the mirror image of the first, for $L_3$ it is not, although it is still determined by the first (after Theorems~\ref{thm:diff} and~\ref{thm:sigma}). The condition that a projector has rank one is one scalar equation for $L_2$ and two for $L_3$, in the two functions $f$ and $h$ (after Theorem~\ref{thm:nonlin}). The cube roots of unity remove every third coefficient of the expansion, and the two classes that remain are the two Boussinesq sequences, where the signs $\pm\zeta$ leave the one KdV sequence (after Theorem~\ref{thm:formal}).
+
+\medskip
+\noindent\textbf{Resolvent expansions and Jacobi inversion.}
+\begin{itemize}
+\item Formula \eqref{eq:intro}, up to notation, and the result of eliminating $h$ from the nonlinear system are Lemma 5.3 and Theorem 5.5 of \cite{U}.
+\item At the level of formal series, the diagonal of the resolvent of an operator of order $p$ is built from the residues of its fractional powers. This goes back to Gelfand and Dickey \cite{GD,Di}; a recent form, for the heat kernel, is in \cite{Il}. After Proposition~\ref{prop:higher} we identify the normalization of the Green's differential with this expansion in every order. The formal part of Unterkofler's conjecture can be read off from it.
+\item The resolvent as a matrix series, its normalization by quadratic relations, and the resulting formula for a tau function are due to Drinfeld and Sokolov \cite{DS} and, in the form closest to ours, to Bertola, Dubrovin and Yang \cite{BDY}; our nonlinear system is a scalar form of the rank-one condition in that setting. Zhou \cite{Z} applied this to algebro-geometric solutions of the Gelfand--Dickey hierarchies, and showed that the $N$-point functions built from traces of products of the spectral projectors at $N\ge2$ points of the curve are $N$-th logarithmic derivatives of $\theta$, with Fay's normalized bidifferential added for $N=2$ \cite[Theorem 1]{Z}; for matrix polynomials whose leading coefficient has distinct eigenvalues this is the Main Theorem of Dubrovin \cite{Du20}. Our Green's differential is one entry of one such projector (the remark after Theorem~\ref{thm:sigma}).
+\item For first-order matrix operators that depend linearly on the spectral parameter $\lambda$, Dubrovin \cite{Du77,Du} found the matrix form of \eqref{eq:intro} and of its divisor. Let $M(\lambda)$ be the matrix of the commuting flow and $R(\lambda,\nu)=\det(\nu-M)$. The contribution of one sheet to Green's matrix on the diagonal is the spectral projector $\adj(\nu-M)/R_\nu$, and a linear combination of its entries, multiplied by $d\lambda$, has double poles at the points at infinity and vanishes at the poles of the eigenfunction and of the dual eigenfunction \cite[Lemma 4.4 and (4.33)]{Du}. Theorems~\ref{thm:green} and~\ref{thm:diff} are the counterparts for scalar operators of order $p$, where the curve has one point at infinity.
+\item For a nonspecial divisor $\Dd$ of poles, Cherednik \cite[Proposition~2.2]{Ch78} constructs the dual Baker--Akhiezer function with poles $\Dd^*$ and a normalized differential with divisor $\Dd+\Dd^*-2P_\infty$. Multiplication by the two functions gives the divisor in Theorem~\ref{thm:diff}(ii) in substance. See also \cite[Theorem~2.3 and Lemma~2.7]{Ch78}, \cite[(3.3), (3.22)]{DN} and Krichever and Shiota (arXiv:1111.0164, Section~3). Cherednik \cite[Remark~1.8(3)]{Ch78} points to Gelfand and Dickey \cite[Section~8, Theorem~6]{GD77} for a linear system for the diagonal jets of the formal resolvent. For first-order systems their products of solutions and adjoint solutions are a formal counterpart of Theorem~\ref{thm:green}. For background on finite-gap solutions see \cite{Kr77,Du81}.
+\item The determinants in \eqref{eq:krylov} are the separating determinants of Diener and Dubrovin \cite[(9)--(11)]{DD} and Dubrovin and Skrypnyk \cite[(1.18), Lemma~1.2]{DuSk}. Writing $B_v(M)=\det(v,Mv,\dots,M^{p-1}v)$ gives $\Delta^*=B_{e_p}(J)$ and $\Delta=B_{e_1}(J^t)$. For $J$ with first row $(a,b)$ and trailing block $d$, expansion along the first row of the determinant for $\Delta$ and triangular row operations give the determinant with rows $b,bd,\ldots,bd^{p-2}$ of Smirnov and Zeitlin \cite[Section~4.1]{SZ}. Diener and Dubrovin assume simple determinant zeros after (11), and Lemma~1.2 of \cite{DuSk} assumes distinct projections. Theorem~\ref{thm:diff}(iii) computes the orders also at ramification and coincident projections.
+\item For both trigonal families Buchstaber, Enolskii and Leykin \cite[Theorem~4.1, (5.1)]{BEL00} construct the three polynomials of weights $2g$, $2g+1$, $2g+2$, solve Jacobi inversion for generic divisors and obtain the Boussinesq equation for $2\wp_{11}$. See also \cite{EEMOP,BEGO,BL}. Thus the formulas for $F_m,G_m,q_1$ in Theorem~\ref{thm:sigma} follow from known results once $F_my+\alpha_m$ is identified with the first inversion polynomial.
+\item In the journal version of Bernatska and Skrypnyk \cite[(32), (44)]{BS}, $m=3N+1$ and $J=\widetilde L_N$. Indeed the spatial matrix is $U$ with $q_1=3\beta_{3;1}$ and $q_0=3\beta_{2;1}-q_{1,x}/2$, so the row recursion of Section~\ref{sec:bsq} applies. Write $(a_{ij})=\adj(y-J)$. Expanding the minors in their journal equations (45), (47a), (64)--(65) gives
+\[
+ R_{6N+1}=a_{23},\qquad R_{6N}=a_{13},\qquad J_{23}a_{13}-J_{13}a_{23}=-\Delta^* .
+\]
+Their pair uses the last column, hence the dual divisor in our convention. In Section~\ref{sec:tau} the first row gives $a_{12}$ in place of $a_{23}$. This exchange reverses the sign of the third logarithmic derivatives under $u\mapsto-u$. For cofactor elimination after transposition see Bernatska and Holod \cite[after (22)]{BH}. The corner entry shared by both pairs is the numerator of the scalar Green kernel on each sheet selected by decay (Theorem~\ref{thm:green}).
+\item Nakayashiki \cite{Na} showed that the sigma function of such a curve is, up to the exponential of a quadratic form, a tau function of the KP hierarchy, in which the times enter linearly through the expansion of the holomorphic differentials at $P_\infty$. Theorem~\ref{thm:hier} is the explicit form of this for the Boussinesq flows of \cite{DGU1,DGU2}, with all constants.
+\end{itemize}
+
+Section~\ref{sec:J} treats the matrix $J$ for operators of any order, and Section~\ref{sec:bsq} specializes to $L_3$. Section~\ref{sec:green} identifies the Green's function with a differential on the curve, Section~\ref{sec:nonlin} derives the nonlinear system, and Section~\ref{sec:asym} the expansion for large $|z|$. Section~\ref{sec:tau} relates the coefficients to tau and sigma functions and recovers the constant coefficient from the divisor, and Section~\ref{sec:hier} gives the time-dependent hierarchy and the initial value problem. Section~\ref{sec:four} writes out the cases $m=2,4,5$. Real solutions, the conjectures of Bernatska and Skrypnyk \cite{BS} and the ovals of these curves are in the companion paper \cite{Rpaper}. Section~\ref{sec:rows} returns to arbitrary order, and Section~\ref{sec:q} extends the row and cycle formulas to singular curves (Theorems~\ref{thm:singularrows} and~\ref{thm:singulartheta}).
+
+\section{The matrix \texorpdfstring{$J$}{J} and the Wronskian formulas}\label{sec:J}
+
+Let $L_p=\partial^p+\sum_{j=0}^{p-1}u_j\partial^j$ and let $P_m$ be a monic operator of order $m$, with $[L_p,P_m]=0$. For $\psi\in\ker(L_p-z)$ put $w=(\psi,\psi_x,\dots,\psi^{(p-1)})^T$. Then $w'=Uw$, where $U$ is the companion matrix with ones above the diagonal and last row $(z-u_0,-u_1,\dots,-u_{p-1})$. Since $P_m$ maps $\ker(L_p-z)$ to itself, there is a unique matrix $J=J(z,x)$, polynomial in $z$, with
+\begin{equation}\label{eq:J}
+\bigl(P_m\psi,(P_m\psi)_x,\dots,(P_m\psi)^{(p-1)}\bigr)^T=J\,w,\qquad J'=[U,J].
+\end{equation}
+Its first row is the remainder of $P_m$ on right division by $L_p-z$, and its rows $\rho_i$ satisfy $\rho_{i+1}=\rho_i'+\rho_iU$.
+
+\begin{theorem}\label{thm:wronsk}
+Let $\psi_1,\dots,\psi_p$ be a basis of $\ker(L_p-z)$ with Wronskian $W$, and write $\det(y-J)=y^p+\sum_{k=1}^p(-1)^k\sigma_ky^{p-k}$. Then
+\begin{equation}\label{eq:sigma}
+\sigma_k=\frac1W\sum_{|A|=k}W(\psi_1^A,\dots,\psi_p^A),\qquad \psi_j^A=P_m\psi_j\ (j\in A),\quad \psi_j^A=\psi_j\ (j\notin A),
+\end{equation}
+where $A$ runs over the $k$-element subsets of $\{1,\dots,p\}$. The $\sigma_k$ are polynomials in $z$ that do not depend on $x$, and $\cF(z,y)=\det(y-J)$ satisfies $\cF(L_p,P_m)=0$.
+\end{theorem}
+
+\begin{proof}
+Let $\bW$ be the Wronskian matrix of the $\psi_j$. The columns of $J\bW$ are the jets of the functions $P_m\psi_j$, so $W\det(y-J)=\det(y\bW-J\bW)$. Expanding the right side column by column gives \eqref{eq:sigma}. By \eqref{eq:J}, $\tr J^k$ is constant in $x$ for every $k$, and hence so are the $\sigma_k$. By the Cayley--Hamilton theorem $\cF(L_p,P_m)$ annihilates $\ker(L_p-z)$ for every $z$, so it is zero. Indeed, on any interval on which its leading coefficient were nonzero it would have finite-dimensional kernel. The spaces $\ker(L_p-z)$ for distinct $z$ are in direct sum even on that interval, by applying polynomials in $L_p$.
+\end{proof}
+
+For $p=3$ and $\sigma_1=0$, \eqref{eq:sigma} gives
+\begin{align*}
+S_m&=\frac{W(P_m\psi_1,P_m\psi_2,\psi_3)+W(\psi_1,P_m\psi_2,P_m\psi_3)+W(P_m\psi_1,\psi_2,P_m\psi_3)}{W(\psi_1,\psi_2,\psi_3)},\\
+T_m&=\frac{W(P_m\psi_1,P_m\psi_2,P_m\psi_3)}{W(\psi_1,\psi_2,\psi_3)},
+\end{align*}
+which are (5.27) and (5.28) of \cite{DGU1}. Unterkofler had found $S_m$ and $T_m$ before, by integrating factors. Theorem~\ref{thm:J3}(iii) below shows that the two derivations use the same matrix.
+
+\medskip
+Let $\epsilon_1$ be the first unit row vector and $e_p$ the last unit column vector, and put
+\begin{equation}\label{eq:krylov}
+\Delta=\det\begin{pmatrix}\epsilon_1\\ \epsilon_1J\\ \vdots\\ \epsilon_1J^{p-1}\end{pmatrix},\qquad
+\Delta^*=\det\bigl(e_p,\,Je_p,\,\dots,\,J^{p-1}e_p\bigr).
+\end{equation}
+Suppose $P_m$ has distinct eigenvalues $y_1,\dots,y_p$ on $\ker(L_p-z)$, with eigenfunctions $\psi_j$. Let $\psi_j^*$ be the entries of the last column of $\bW^{-1}$; they solve the adjoint equation $L_p^*\psi^*=z\psi^*$. With $V=\prod_{j<l}(y_l-y_j)$,
+\begin{equation}\label{eq:products}
+\prod_j\psi_j=\frac{W}{V}\,\Delta,\qquad \prod_j\psi_j^*=\frac{1}{WV}\,\Delta^* .
+\end{equation}
+Indeed, $\epsilon_1J^k\bW$ is the row $(y_j^k\psi_j)_j$, and $\bW^{-1}J^ke_p$ is the column $(y_j^k\psi_j^*)_j$. Taking determinants gives \eqref{eq:products}. If $\gcd(p,m)=1$, then $\Delta$ and $\Delta^*$ are polynomials in $z$ of degree $g=(p-1)(m-1)/2$ with constant leading coefficients. This follows from homogeneity and the case of zero potentials, where $\psi_j=e^{\zeta_jx}$ with $\zeta_j^p=z$. The zeros of $\Delta$ generalize the Dirichlet eigenvalues. For $p=3$, $\Delta$ is up to sign the polynomial $D_{m-1}$ of \cite{DGU1,DGU2}.
+
+\section{The Boussinesq case}\label{sec:bsq}
+
+Let $L_3$ be as in \eqref{eq:L3} and $m=3n+\varepsilon$ with $\varepsilon\in\{1,2\}$, that is, $3\nmid m$.
+We use the trace-free normalization $P_m\mapsto P_m-\tfrac13(\tr J)(L_3)$.
+Here $\deg_z\tr J\le\lfloor m/3\rfloor$ by reduction of the jets, so the leading term is unchanged. On $\ker(L_3-z)$,
+\begin{equation}\label{eq:P}
+P_m=F\partial^2+\widetilde G\,\partial+H,\qquad \widetilde G=G-\tfrac12F_x,\quad H=\tfrac16F_{xx}+\tfrac23q_1F-G_x .
+\end{equation}
+For arbitrary functions $F$ and $G$ of $x$, define $J=J(F,G)$ by taking $(H,\widetilde G,F)$ as first row and applying $\rho_{i+1}=\rho_i'+\rho_iU$. This matrix is linear in $(F,G)$ and has trace zero, and
+\begin{equation}\label{eq:rowtwo}
+J_{12}=G-\tfrac12F_x,\qquad J_{13}=F,\qquad J_{23}=G+\tfrac12F_x .
+\end{equation}
+The condition $J'=[U,J]$ is the pair of linear equations $E_1=E_2=0$, where
+\begin{align}
+E_1&=2G_{xxx}+2q_1G_x+q_{1,x}G-3(z-q_0)F_x+2q_{0,x}F,\label{eq:E1}\\
+E_2&=\tfrac16F_{xxxxx}+\tfrac56q_1F_{xxx}+\tfrac54q_{1,x}F_{xx}+\bigl(\tfrac34q_{1,xx}+\tfrac23q_1^2\bigr)F_x+\bigl(\tfrac16q_{1,xxx}+\tfrac23q_1q_{1,x}\bigr)F\notag\\
+&\quad+3(z-q_0)G_x-q_{0,x}G .\label{eq:E2}
+\end{align}
+For later use we record two remarks. Let $M$ be any trace-free matrix function with $M'=[U,M]$. Then $M=J(F,G)$ with $F=M_{13}$ and $G=\tfrac12(M_{12}+M_{23})$, because the first row determines the others and the trace condition determines $M_{11}$. Second, let
+\begin{align}
+\alpha&=\alpha[F,G]=G^2+\tfrac13q_1F^2+\tfrac13FF_{xx}-\tfrac14F_x^2,\label{eq:alpha}\\
+\beta&=\beta[F,G]=\tfrac23q_1FG-(z-q_0)F^2+FG_{xx}-\tfrac12F_xG_x+\tfrac16F_{xx}G,\label{eq:beta}\\
+S&=S[F,G]=-\tfrac16F_{xxxx}F+\tfrac16F_{xxx}F_x-\tfrac1{12}F_{xx}^2-\tfrac56q_1F_{xx}F-\tfrac5{12}q_{1,x}F_xF+\tfrac5{12}q_1F_x^2\notag\\
+&\quad-\tfrac13\bigl(\tfrac12q_{1,xx}+q_1^2\bigr)F^2+2G_{xx}G-G_x^2+q_1G^2-3(z-q_0)FG,\label{eq:S}
+\end{align}
+and let $T[F,G]$ be the cubic expression (2.24) of \cite{DGU2}.
+
+\begin{theorem}\label{thm:J3}
+For arbitrary $F$ and $G$:
+\begin{enumerate}
+\item[(i)] the $(1,3)$ entry of $\adj(y-J)$ is $Fy+\alpha$, and half the sum of its $(1,2)$ and $(2,3)$ entries is $Gy-\beta$;
+\item[(ii)] $\det(y-J)=y^3+S\,y-T+\tfrac12E_1(Fy+\alpha)$;
+\item[(iii)] $S_x=G\,E_1-F\,E_2$ and $T_x=\beta\,E_1+\alpha\,E_2$.
+\end{enumerate}
+In particular, if $E_1=E_2=0$, then $\cF(z,y)=y^3+S_m(z)y-T_m(z)$.
+\end{theorem}
+
+\begin{proof}
+Put $A=\adj(y-J)$ and $K=J+\tfrac12E_1e_3e_1^T$. This changes only entry $(3,1)$ of $J$,
+so the three cofactors $A_{13},A_{12},A_{23}$ in (i) are unchanged. Expanding their two-by-two
+minors gives (i). Since $\tr K=0$, the coefficient of $y$ in $\det(y-K)$ is
+$K_{11}K_{22}-K_{12}K_{21}+K_{11}K_{33}-K_{13}K_{31}+K_{22}K_{33}-K_{23}K_{32}$.
+Substitution of the rows gives $S$, and expansion of $\det K$ gives $T$ of \cite[(2.24)]{DGU2}.
+Linearity in entry $(3,1)$ now gives (ii).
+
+For (iii), the row recursion gives
+$J'-[U,J]=e_3(E_2-\tfrac12 E_{1,x},-E_1,0)$. The correction cancels the derivative and gives
+\[
+ K'-[U,K]=E_2e_3e_1^T-\tfrac12 E_1(e_2e_1^T+e_3e_2^T).
+\]
+Since $\adj(y-K)$ commutes with $K$, the commutator contributes zero to the derivative of the determinant. Thus
+\[
+ S_xy-T_x=-E_2 A_{13}+\tfrac12 E_1(A_{12}+A_{23})
+ =-E_2(Fy+\alpha)+E_1(Gy-\beta).
+\]
+Comparing coefficients proves both identities.
+\end{proof}
+
+The factors $G$, $-F$, $\beta$, $\alpha$ in (iii) are the integrating factors by which $S_m$ and $T_m$ were first obtained. In \cite{DGU1} the factor $\beta$ is printed without the terms $FG_{xx}-\tfrac12F_xG_x+\tfrac16F_{xx}G$. This misprint does not affect $S_m$ or $T_m$.
+
+The coefficients in \eqref{eq:P} have a simple origin. If $J$ is built from any first row $(H,\widetilde G,F)$, then $\tr J=3H+3\widetilde G_x+F_{xx}-2q_1F$, so $H$ is fixed by $\tr J=0$; this is where $\tfrac16=\tfrac12-\tfrac13$ comes from. The choice $\widetilde G=G-\tfrac12F_x$ gives $J_{12}=G-\tfrac12F_x$ and $J_{23}=G+\tfrac12F_x$, and it reflects a symmetry. Let a hat denote the substitution $q_0\mapsto-q_0$, $z\mapsto-z$. The transpose of $L_3$ (the formal adjoint without complex conjugation) is $L_3^t=-\widehat L_3$, so $L_3^t\chi=z\chi$ is the hatted equation. Let
+\[
+B=\begin{pmatrix}q_1&0&1\\0&-1&0\\1&0&0\end{pmatrix}.
+\]
+Then $B_x+BU+\widehat U^TB=0$, so $v^TBw$ is constant if $w$ is the jet of a solution of $L_3\psi=z\psi$ and $v$ that of a solution of $L_3^t\chi=z\chi$; this is the Lagrange identity. For arbitrary $F$ and $G$,
+\[
+B\,J(F,G)+\widehat J(-F,G)^TB=-E_1\,e_1e_1^T,
+\]
+where $\widehat J(-F,G)$ is $J(-F,G)$ built with the hatted coefficients, and $e_1$ is the first unit column vector. So if $E_1=0$, then $J$ is skew for this pairing, with $F$ odd and $G$ even: $G$ is the even part of $J_{12}$ and $J_{23}$ under the transposition, and $\tfrac12F_x$ the odd part. No other choice of the signs of $F$ and $G$ gives such an identity.
+
+\section{The Green's function as a differential on the curve}\label{sec:green}
+
+Let the coefficients of $L_p$ be smooth and bounded on $\R$, together with their derivatives, and let $z$ be such that the system $w'=Uw$ of Section~\ref{sec:J} has an exponential dichotomy on $\R$ \cite{Co}. This means that $\ker(L_p-z)=K_+\oplus K_-$ and that, for a Wronskian matrix $\bW$ and the projection $\Pi_0$ onto $K_+$ along $K_-$ in the corresponding basis,
+\[
+|\bW(x)\Pi_0\bW(x')^{-1}|\le Ke^{-a(x-x')}\quad(x\ge x'),\quad |\bW(x)(1-\Pi_0)\bW(x')^{-1}|\le Ke^{-a(x'-x)}\quad(x\le x'),
+\]
+with constants $K,a>0$. Then the elements of $K_\pm$ and their derivatives decay exponentially as $x\to\pm\infty$, and $L_p-z$ has a bounded inverse on $L^2(\R)$, whose kernel is the Green's function $G(z,x,x')$. Decay of the elements of $K_\pm$ alone would not be enough, because it need not be uniform. The dichotomy holds for the $z$ in Theorem~\ref{thm:smooth}. To avoid confusion with the polynomial $G$, we always write its arguments.
+
+\begin{theorem}\label{thm:green}
+Let $p\ge2$ and $[L_p,P_m]=0$, and let $P_m$ have distinct eigenvalues $y_1,\dots,y_p$ on $\ker(L_p-z)$. Assume that the remainder of $P_m$ modulo $L_p-z$ has bounded coefficients. Let $A$ be the set of $j$ with $\psi_j\in K_+$. Then
+\begin{equation}\label{eq:green}
+G(z,x,x)=\sum_{j\in A}f_j(z,x),\qquad f_j=\psi_j\psi_j^*=\frac{[\adj(y_j-J)]_{1p}}{\partial_y\cF(z,y_j)},\qquad \sum_{j=1}^pf_j=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $u\in K_\pm$ the bounded remainder gives exponential decay of $P_m u$ at the corresponding end. This is again a solution, so its whole jet decays there. Indeed the jet at $x$ is bounded by a uniform constant times the supremum of the solution on $[x,x+1]$. Otherwise translate to zero and take unit initial jets with suprema tending to zero. The derivative bounds give a subsequence of coefficients converging uniformly on $[0,1]$, and the limiting solution would vanish with a unit initial jet. The dichotomy now puts $P_m u$ in $K_\pm$, since a nonzero component in the opposite space grows exponentially there. Thus the projection commutes with $P_m$ and acts by zero or one on each simple eigenline. Let $\Pi_+$ be the projection onto $K_+$ along $K_-$, acting on jets at $x$. Then
+\[
+G(z,x,x')=\begin{cases}\epsilon_1\bW(x)\,\Pi\,\bW(x')^{-1}e_p,&x>x',\\ -\epsilon_1\bW(x)\,(1-\Pi)\,\bW(x')^{-1}e_p,&x<x',\end{cases}
+\]
+where $\Pi=\diag(1_{j\in A})$: this solves the equation off the diagonal and decays, its derivatives of order less than $p-1$ are continuous at $x=x'$, and the derivative of order $p-1$ jumps by $\epsilon_pe_p=1$, where $\epsilon_p$ is the last unit row vector. At $x=x'$ both expressions equal $[\Pi_+]_{1p}$, because $\epsilon_1e_p=0$. Now $\Pi_+=\sum_{j\in A}\Pi_j$ with $\Pi_j=\bW E_{jj}\bW^{-1}$, whose $(1,p)$ entry is $\psi_j\psi_j^*$. Since $\Pi_j$ is the spectral projector of $J$ for the simple eigenvalue $y_j$, it equals $\adj(y_j-J)/\partial_y\cF(z,y_j)$. Finally $\sum_j\Pi_j=1$ has $(1,p)$ entry zero.
+\end{proof}
+
+The denominator in \eqref{eq:green} is the derivative of the Burchnall--Chaundy polynomial. This is what makes the Green's function a geometric object: holomorphic differentials on a plane curve are written over the same denominator, as $\varphi(z,y)\,dz/\cF_y$. For first-order matrix operators the formula $\adj(\nu-M)/R_\nu$ is due to Dubrovin; see \cite[(4.27)]{Du}. The Green's matrix used there vanishes on one side of the diagonal and is a sum over all sheets. The inverse on $L^2(\R)$ requires the subset $A$.
+
+\begin{corollary}\label{cor:green3}
+For $p=3$ with the trace-free normalization \eqref{eq:P},
+\begin{equation}\label{eq:green3}
+f_j=\frac{F_m(z,x)\,y_j+\alpha_m(z,x)}{3y_j^2+S_m(z)} .
+\end{equation}
+\end{corollary}
+
+This follows by Theorem~\ref{thm:J3}(i), (ii) with $E_1=0$.
+For $p=2$ with $\tr J=0$ the same formula gives $F/2y$. In \cite{U} the Green's function is defined by $-W(\psi_1,\psi_2)\psi_3/W$, which is $-f_3$.
+
+\emph{Why the numerator depends on $y$.} The Green's function is the $(1,p)$ entry of a projector because the source $\delta(x-x')$ makes the derivative of order $p-1$ jump, which is the last unit vector $e_p$, and the Green's function is the first component of the jet, which is read off by $\epsilon_1$. The projector is $\adj(y-J)/\cF_y$, and by the Cayley--Hamilton theorem the adjugate is a polynomial in $y$ and $J$. For a trace-free matrix,
+\[
+\adj(y-J)=y^2+yJ+J^2+S\quad(p=3),\qquad \adj(y-J)=y+J\quad(p=2),
+\]
+where $\det(y-J)=y^3+Sy-T$ in the first case. The terms $y^2$ and $S$ are multiples of the identity and do not reach the $(1,3)$ entry, which is therefore $yJ_{13}+(J^2)_{13}=Fy+\alpha$. For $p=2$ the $(1,2)$ entry is $J_{12}=F$, with no $y$ at all. So for $L_2$ the sheet enters the Green's function only through the denominator $2y$, and for $L_3$ it enters the numerator as well; $\alpha=(J^2)_{13}$ is the first term in which $J$ acts twice. For every $p\ge3$ an off-diagonal entry of $\adj(y-J)$ has degree at most $p-2$ in $y$. Its coefficient at that power is the corresponding entry of $J$.
+
+\begin{proposition}\label{prop:norm}
+With $\Delta$ and $\Delta^*$ as in \eqref{eq:krylov},
+\begin{equation}\label{eq:norm}
+\prod_{j=1}^p[\adj(y_j-J)]_{1p}=(-1)^{p(p-1)/2}\,\Delta\,\Delta^* .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:green}, the left side is $\prod_j\partial_y\cF(z,y_j)\prod_j\psi_j\psi_j^*$. The first product is $(-1)^{p(p-1)/2}V^2$, and the second is $\Delta\Delta^*/V^2$ by \eqref{eq:products}. This argument uses only that $J$ is a $p\times p$ matrix with distinct eigenvalues. Both sides are polynomials in the entries of $J$, so the identity holds for every matrix.
+\end{proof}
+
+Now let $\gcd(p,m)=1$ and let the affine curve $\cF=0$ be nonsingular. Its compactification $\mathcal K$ has one point $P_\infty$ at infinity, with local parameter $\kappa=\zeta^{-1}$, where $\zeta^p=z$ and $y=\zeta^m(1+o(1))$. The genus is $g=(p-1)(m-1)/2$.
+
+\begin{theorem}\label{thm:diff}
+Fix $x$ where the coefficients defining $J$ are regular. On the affine curve take local nowhere vanishing right and left eigenvectors $w$ and $v$ of $J$, holomorphic in the point of the curve. Let $\Dd(x)$ count the zeros of $\epsilon_1w$ and $\Dd^*(x)$ those of $ve_p$, with orders in a local parameter. These are local eigenline coordinates. Changing either frame by a holomorphic unit leaves the orders unchanged. Put $\Omega(x)=f\,dz$, where $f=[\adj(y-J)]_{1p}/\cF_y$. Then:
+\begin{enumerate}
+\item[(i)] $\Omega(x)$ is a meromorphic differential on $\mathcal K$ that is holomorphic except for a double pole at $P_\infty$, where $\Omega(x)=d\zeta\,(1+O(\zeta^{-1}))$.
+\item[(ii)] Its divisor is $\Dd(x)+\Dd^*(x)-2P_\infty$, with the zero divisors of the eigenfunction and its dual understood in these local frames.
+\item[(iii)] Both divisors have degree $g$. At every finite $z_0$,
+\[
+ \operatorname{ord}_{z_0}\Delta=\sum_{z(P)=z_0}\Dd(x)(P),\qquad
+ \operatorname{ord}_{z_0}\Delta^*=\sum_{z(P)=z_0}\Dd^*(x)(P).
+\]
+In particular a simple zero gives exactly one point, with multiplicity one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) On a nonsingular affine curve $dz/\cF_y=-dy/\cF_z$ is holomorphic, and the numerator is a polynomial in $z$ and $y$. Give $z$, $y$, $\partial$, $u_j^{(i)}$ the weights $p$, $m$, $1$, $p-j+i$, and the coefficients of $P_m$ the weights that make $P_m$ homogeneous of weight $m$. Then $[\adj(y-J)]_{1p}$ is homogeneous of weight $(p-1)(m-1)=2g$. So its leading behavior at $P_\infty$ is that of zero potentials, for which $\psi_j\psi_j^*=1/(p\zeta^{p-1})$. Hence $f\,dz=d\zeta\,(1+O(\zeta^{-1}))$.
+
+(ii) If $y-J$ had corank at least two at a point of the curve, then $\adj(y-J)=0$ and $d\cF=\tr(\adj(y-J)\,d(y-J))=0$ there, so the point would be singular. Hence $\adj(y-J)$ has rank one at every point of the affine curve. Using a nonzero entry as pivot factors the adjugate locally as $w\,v$ in the stated frames, up to a unit. The differential $dz/\cF_y$ is nonvanishing there. Hence the orders of the first and last coordinates add. The inverse Wronskian row on a simple sheet is normalized by pairing to one with the right column. At ramification such a row can have a pole, which is why we use regular frames for the divisors. The degree of $\Omega(x)$ is $2g-2$, so there are $2g$ zeros.
+
+(iii) Fix a fibre $z=z_0$. By (ii) each eigenvalue of $J(z_0,x)$
+has one Jordan block. There is a row $\ell$ for which the matrix
+$K_\ell$ with rows $\ell J^k$, $0\le k<p$, is invertible at $z_0$.
+Indeed, in a Jordan basis choose the first coordinate row on each upper Jordan block and
+add them. A polynomial annihilating this row must be divisible by the
+full power of each eigenvalue factor, so has degree at least $p$ unless zero.
+Near $z_0$ we can therefore write $\epsilon_1=\ell A_z(J)$, where $A_z$
+is a polynomial of degree less than $p$ with holomorphic coefficients.
+Thus $K_{\epsilon_1}=K_\ell A_z(J)$ and
+\[
+ \Delta=\det K_\ell\prod_{j=1}^p A_z(y_j).
+\]
+On each branch $\ell w$ is a unit, since otherwise $K_\ell w$ would
+vanish at the point. Thus $A_z(y)$ has the order of $\epsilon_1w$.
+If $z-z_0=t^e$ in a local parameter and $A_z(y)=t^d$ times a unit,
+multiplication over the $e$ choices of $t$ gives order $d$ in $z-z_0$.
+Summing over the fibre proves the first formula. Apply it to $J^T$
+with row $e_p^T$ for the second. Both determinants have degree $g$ by
+\eqref{eq:krylov} and the calculation following \eqref{eq:products}.
+\end{proof}
+
+So the divisor $\Dd(x)+\Dd^*(x)$ determines the contributions of all sheets to the Green's function, and is determined by them: the quotient of two differentials with the same divisor is constant, and (i) fixes the constant. The Green's function itself is the sum of $\Omega(x)/dz$ over the sheets in $A$.
+
+\emph{Why a double pole, and why two divisors.} For $L_p=\partial^p$ the eigenfunctions are $e^{\zeta_jx}$ with $\zeta_j^p=z$, the projector onto the jet $(1,\zeta_j,\dots,\zeta_j^{p-1})$ has $(1,p)$ entry $1/\prod_{l\ne j}(\zeta_j-\zeta_l)=1/(p\zeta_j^{p-1})$, and $dz=p\zeta^{p-1}d\zeta$. So $\Omega=d\zeta=-d\kappa/\kappa^2$ exactly: the double pole at $P_\infty$ is that of the coordinate $\zeta$, and the coefficients of $L_p$ only add terms of lower weight. A differential with a double pole at one point has $2g$ zeros, and (ii) divides them between $\psi$ and $\psi^*$. For $L_2$ the adjoint equation is the same equation, the last column of $\bW^{-1}$ is $(-\psi_2,\psi_1)^T/W$, and so $\psi^*$ on one sheet is $\psi$ on the other: $\Dd^*(x)$ is the image of $\Dd(x)$ under $y\mapsto-y$, and $F/2y$ vanishes on both sheets at an unramified Dirichlet value. At a simple branch value where $F$ has a simple zero in $z$, the function has order one and the differential has order two at the single point above it. For $L_3$ the adjoint equation is a different equation (the transpose replaces $q_0$ by $-q_0$ and $z$ by $-z$; Section~\ref{sec:bsq}), and $\Dd^*(x)$ is a second divisor. It is still determined by $\Dd(x)$; see the remark after Theorem~\ref{thm:sigma}.
+
+\subsection*{Singular curves}
+Solitons and rational solutions have singular curves: nodes for solitons, cusps for rational solutions. Theorem~\ref{thm:diff} extends to them, with one correction at each singular point. Let $\gcd(p,m)=1$, let the affine curve $\cF=0$ be irreducible, and let $\Sigma$ be its set of singular points. Let $\widetilde{\mathcal K}$ be the compact Riemann surface obtained from the normalization of the affine curve by adding $P_\infty$; this is one point, with local parameter $\kappa=\zeta^{-1}$ as before, because $\gcd(p,m)=1$. Let $\tilde g$ be its genus, $g=(p-1)(m-1)/2$ as before, and $\delta=g-\tilde g$. A point $Q$ of $\widetilde{\mathcal K}$ over a point of $\Sigma$ is called a singular preimage. Put $\phi=[\adj(y-J)]_{1p}$, a polynomial in $z$ and $y$ whose coefficients depend on $x$, so that $\Omega(x)=\phi\,dz/\cF_y$.
+
+\begin{proposition}\label{prop:singular}
+Fix $x$ where the coefficients defining $J$ are regular.
+\begin{enumerate}
+\item[(i)] On $\widetilde{\mathcal K}$ the differential $dz/\cF_y$ has divisor $(2g-2)P_\infty-\mathfrak c$, where $\mathfrak c=\sum_Qc_QQ$ is a sum over the singular preimages, with $c_Q\ge1$ and $\deg\mathfrak c=2\delta$.
+\item[(ii)] $\Omega(x)=d\zeta\,(1+O(\zeta^{-1}))$ at $P_\infty$, and
+\[
+\operatorname{div}\Omega(x)=\Dd(x)+\Dd^*(x)-2P_\infty+\sum_Q(\operatorname{ord}_Q\phi-c_Q)\,Q,
+\]
+where $\Dd(x)$ and $\Dd^*(x)$ are the divisors of zeros of $\psi(P,x)$ and $\psi^*(P,x)$ on the nonsingular part of the affine curve. Hence $\deg\Dd(x)+\deg\Dd^*(x)=2g-\sum_Q\operatorname{ord}_Q\phi$.
+\item[(iii)] If $\phi$ does not vanish at the points of $\Sigma$, then $\operatorname{div}\Omega(x)=\Dd(x)+\Dd^*(x)-2P_\infty-\mathfrak c$. In this case the two order formulas and the degree conclusion of Theorem~\ref{thm:diff}(iii) still hold, including on fibres containing singular points.
+\item[(iv)] If $\ker(L_p-z_0)$ contains two linearly independent eigenfunctions of $P_m$ with the same eigenvalue $y_0$, then $\adj(y_0-J)=0$ at $z=z_0$, and $\phi$ vanishes at $(z_0,y_0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) On the nonsingular part of the affine curve, $dz/\cF_y=-dy/\cF_z$ is holomorphic and has no zeros, since $z$ or $y$ is a local coordinate there. At $P_\infty$, $\cF_y=\prod_{k\ne j}(y_j-y_k)$ is $p\,\zeta^{(p-1)m}(1+O(\zeta^{-1}))$ up to a constant factor, and $dz=p\zeta^{p-1}d\zeta$, so $dz/\cF_y$ is a constant multiple of $\zeta^{-2g}(1+O(\zeta^{-1}))\,d\zeta$, which has order $2g-2$ in $\kappa$. Let $Q$ be a singular preimage over $(z_0,y_0)\in\Sigma$, with local parameter $\tau$, and let $a=\operatorname{ord}_Q(z-z_0)$ and $b=\operatorname{ord}_Q(y-y_0)$. If $a\le b$, then $dz$ has order $a-1$, while $\cF_y$, which vanishes at $(z_0,y_0)$, has order at least $\min(a,b)=a$, so $dz/\cF_y$ has a pole at $Q$. If $b<a$, the same argument applies to $-dy/\cF_z$. The degree of a differential on $\widetilde{\mathcal K}$ is $2\tilde g-2$, so $\deg\mathfrak c=2g-2-(2\tilde g-2)=2\delta$.
+
+(ii) The behavior at $P_\infty$ comes from the weights, as in the proof of Theorem~\ref{thm:diff}(i), which does not use that the curve is nonsingular. At a nonsingular point of the affine curve the proof of Theorem~\ref{thm:diff}(ii) applies without change. At a singular preimage, $\operatorname{ord}_Q\Omega(x)=\operatorname{ord}_Q\phi-c_Q$ by (i). The degree of $\operatorname{div}\Omega(x)$ is $2\tilde g-2$, which gives the last statement.
+
+(iii) The divisor follows from (ii). At each singular point the nonzero entry $\phi$ ensures corank one,
+so the same cyclic row exists even for a fibre containing singular points.
+On each normalized branch above such a point the pivot $\phi$ gives
+frames with both observed coordinates units. Thus these branches add
+zero to both orders. The product calculation of
+Theorem~\ref{thm:diff}(iii) on the normalization proves the assertion.
+
+(iv) The jets of the two eigenfunctions are linearly independent eigenvectors of $J$ for the eigenvalue $y_0$, so $y_0-J$ has rank at most $p-2$ and its adjugate is zero.
+\end{proof}
+
+The correction $\mathfrak c$ depends only on the curve. Whether $\phi$ vanishes at a singular point depends on the operator, through (iv): at a node whose two branches carry the same eigenfunction (up to a factor), $J$ has a Jordan block and $\phi$ is in general not zero; at a node whose branches carry independent eigenfunctions, $\phi=0$. Since $\Omega(x)/dz=\psi\psi^*$ does not depend on the choice of $P_m$, this is how the Green's function ignores singular points that come from $P_m$ rather than from $L_3$; then $\Dd(x)$ and $\Dd^*(x)$ have fewer than $2g$ points together.
+
+For $m=2$ the example of Section~\ref{sec:four} gives both kinds of degeneration. On the cuspidal curve $y^3=z^2$ ($s_0=t_0=0$), $\wp(v)=1/v^2$ and $q_1=-3/(x+c)^2$. With $k=-1/v$, $z=k^3$, $y=k^2$ and $c=0$, the Green's differential is
+\[
+\Omega(x)=\Bigl(k^2-\frac1{x^2}\Bigr)\frac{dk}{k^2},
+\]
+with zeros at $k=\pm1/x$, which are $\Dd(x)$ and $\Dd^*(x)$, and a pole of order $2=2\delta$ at the cusp $k=0$, where $\phi=-1/x^2\ne0$. On the nodal curve with $\wp(v)=a^2/\sin^2(av)-a^2/3$, put $w=e^{2iav}$. Then $dz/\cF_y=dv=dw/(2iaw)$ has simple poles at $w=0$ and $w=\infty$, the two preimages of the node $(z,y)=(0,-a^2/3)$, and $\phi=\wp(v)-\wp(x+c)$. For $a=i\kappa$ with $\kappa>0$ and the half period $c=\pi/(2a)$, the coefficient $q_1=3\kappa^2\operatorname{sech}^2(\kappa x)-\kappa^2$ is real and bounded, and $\phi=\kappa^2\operatorname{sech}^2(\kappa x)$ at the node, which never vanishes. So both are cases of (iii), with one point in each of $\Dd(x)$ and $\Dd^*(x)$. For larger $m$ the curve of a pair can be more singular than the operator $L_3$ requires. In the examples computed at the end of the paper (operators obtained from $\partial^3$ and $\partial^m$ by a dressing transformation), $\phi$ then vanishes at singular points. For two solitons and $m=4$ the curve has three nodes, two of which glue the branches of the solitons; $\phi$ vanishes at the third, and $\Dd(x)$ and $\Dd^*(x)$ have two points each, while $g=3$. For the rational operator whose dressing kernel is spanned by $x$ and $x^4+ax+b$, and $m=5$, the curve is $y^3=z^5$, with a cusp, and $\Dd(x)$, $\Dd^*(x)$ have two and three points, while $g=4$.
+
+\section{The nonlinear system}\label{sec:nonlin}
+
+From now on $p=3$. For $\psi\in\ker(L_3-z)$ and a solution $\psi^*$ of the adjoint equation
+\[
+\psi^*_{xxx}=-q_1\psi^*_x-\bigl(\tfrac12q_{1,x}-q_0+z\bigr)\psi^*,
+\]
+the expression $\psi_{xx}\psi^*-\psi_x\psi^*_x+\psi\psi^*_{xx}+q_1\psi\psi^*$ does not depend on $x$. We call the pair normalized if it equals $1$, and put
+\begin{equation}\label{eq:fh}
+f=\psi\psi^*,\qquad h=\tfrac12(\psi_x\psi^*-\psi\psi^*_x) .
+\end{equation}
+
+\begin{theorem}\label{thm:nonlin}
+Let $f$ and $h$ be smooth on an interval. The following are equivalent:
+\begin{enumerate}
+\item[(i)] $f$ and $h$ are given by \eqref{eq:fh} with a normalized pair $\psi$, $\psi^*$;
+\item[(ii)] with $\alpha$ and $S$ from \eqref{eq:alpha} and \eqref{eq:S},
+\begin{equation}\label{eq:system}
+\alpha[f,h]=\tfrac13f,\qquad S[f,h]=-\tfrac13 ,
+\end{equation}
+and $q_0=z$ on the interior of the zero set of $h$.
+\end{enumerate}
+In this case $(f,h)$ also satisfies the linear equations $E_1=E_2=0$, and $T[f,h]=\tfrac2{27}$.
+\end{theorem}
+
+\begin{proof}
+Assume (i). Let $w$ be the jet of $\psi$, and let $w^*$ be the row with $w^{*\prime}=-w^*U$ and last entry $\psi^*$. Then $\Pi=ww^*$ satisfies $\Pi'=[U,\Pi]$. Computing $w^*$ from its last entry, one finds that $w^*w$ is the constant expression above. So $\Pi$ has trace one and $\Pi^2=\Pi$. The trace-free matrix $M=\Pi-\tfrac13$ also satisfies $M'=[U,M]$, so $M=J(f,h)$ by the first remark after \eqref{eq:E2}, since $\Pi_{13}=\psi\psi^*$, $\Pi_{12}+\Pi_{23}=\psi_x\psi^*-\psi\psi^*_x$. Therefore $E_1=E_2=0$. The eigenvalues of $M$ are $\tfrac23,-\tfrac13,-\tfrac13$, which gives $S=-\tfrac13$ and $T=\tfrac2{27}$. For a trace-free matrix $\adj(y-M)=y^2+yM+M^2+S$, so $\alpha=(M^2)_{13}$. From $M^2=\tfrac13\Pi+\tfrac19$ we get $\alpha=\tfrac13f$.
+On an open interval where $h=0$, the two solutions are locally proportional wherever their product is nonzero. Subtracting their equations there gives $q_0=z$. The product is nonzero on a dense subset by uniqueness for the two linear equations, so the identity extends by continuity.
+
+Assume (ii). The first equation in \eqref{eq:system} gives
+\begin{equation}\label{eq:hsq}
+h^2=\tfrac13f-\tfrac13q_1f^2-\tfrac13ff_{xx}+\tfrac14f_x^2 .
+\end{equation}
+The function $f$ cannot vanish on an interval, since there $h=0$ by \eqref{eq:hsq} and then $S=0$. On a component of $\{f\ne0\}$ take a solution $\psi$ without zeros of $\psi_x/\psi=(\tfrac12f_x+h)/f$, and put $\psi^*=f/\psi$. Then \eqref{eq:fh} holds. Let $C$ be the expression $\psi_{xx}\psi^*-\psi_x\psi^*_x+\psi\psi^*_{xx}+q_1\psi\psi^*$. One finds $f(C-1)=3\alpha[f,h]-f=0$, so $C=1$. Now put
+\[
+ \hat q_0=z-\frac{\psi_{xxx}+q_1\psi_x}\psi-\tfrac12q_{1,x} .
+\]
+Then $\psi$ is a solution for the coefficient $\hat q_0$ in place of $q_0$, and $C_x=0$ says that $\psi^*$ solves the adjoint equation for the same $\hat q_0$. By the first part $S[f,h]=-\frac13$ with $\hat q_0$ in place of $q_0$. In \eqref{eq:S} the coefficient $q_0$ enters only through $-3(z-q_0)fh$, so
+\[
+ (q_0-\hat q_0)fh=0 .
+\]
+Hence $\hat q_0=q_0$ where $h\ne0$. On an interval with $h=0$ the first part gives $\hat q_0=z$, which is $q_0$ by assumption. By continuity $\hat q_0=q_0$ on the component, and $\psi,\psi^*$ is a normalized pair there.
+
+Put $\Pi=J(f,h)+\tfrac13 I$. On the dense open set the
+forward argument gives $\Pi'=[U,\Pi]$, $\Pi^2=\Pi$ and $\tr\Pi=1$,
+hence these identities hold everywhere. Factor $\Pi$ at one point as
+a column times a row with pairing one. Evolve the column by $w'=Uw$
+and the row by $w^{*\prime}=-w^*U$. Their product is $\Pi$ throughout
+by uniqueness. The first entry of the column and last entry of the row
+give the required normalized pair by \eqref{eq:rowtwo} and \eqref{eq:fh}.
+\end{proof}
+
+The extra condition is needed only on open intervals of zeros. Take
+$q_1=3$, $q_0=0$, $z=1$, $f=1/3$ and $h=0$, all constant.
+Then $\alpha=1/9$ and $S=-1/3$ but no normalized pair exists, since
+proportional solutions would force $q_0=z$.
+
+The analogue for $L_2=\partial^2+u$ is the familiar equation $(z-u)f^2-\tfrac12ff_{xx}+\tfrac14f_x^2=\tfrac14$. In both cases the equation says that a projector has rank one. \emph{Why two equations.} Let $M=\Pi-\tfrac13$, as in the proof. A projector of trace one satisfies $M^2=\tfrac13M+\tfrac29$. The $(1,3)$ entry of this identity is $\alpha=\tfrac13f$, because $(M^2)_{13}=\alpha$, $M_{13}=f$ and the identity matrix has $(1,3)$ entry zero; the second equation is the value of the invariant $S$ of $M$. The invariants alone do not suffice: the matrix $\diag(\tfrac23,-\tfrac13,-\tfrac13)+E_{23}$ has $S=-\tfrac13$ and $T=\tfrac2{27}$, but $M+\tfrac13$ is not a projector. Theorem~\ref{thm:nonlin} uses the scalar equations for $\alpha$ and $S$ and the condition on zero intervals. For arbitrary $f,h$, Theorem~\ref{thm:J3}(ii) includes an $E_1$ correction to the characteristic polynomial. For $L_2$ one equation suffices because a trace-free $2\times2$ matrix satisfies $M^2=-\det M$, so $M^2=\tfrac14$ is the single scalar condition $\det M=-\tfrac14$. This is one of several places where order three needs two functions, here $f$ and $h$, where order two needs one. Where $fh\ne0$, eliminating $h$ from \eqref{eq:system} gives a single fourth-order equation for $f$, which is Theorem 5.5 of \cite{U}. The system is easier to use, because it is polynomial and of low degree.
+
+\section{The expansion for large \texorpdfstring{$|z|$}{|z|}}\label{sec:asym}
+
+Let $\hat f_j^{(\varepsilon)},\hat g_j^{(\varepsilon)}$, $\varepsilon\in\{1,2\}$, be the homogeneous coefficients of the Boussinesq recursion: $(\hat f_0^{(1)},\hat g_0^{(1)})=(0,1)$, $(\hat f_0^{(2)},\hat g_0^{(2)})=(1,0)$, and for $j\ge1$ the pair $(3\hat f_{j,x},3\hat g_{j,x})$ is the linear expression in $(\hat f_{j-1},\hat g_{j-1})$ obtained from \eqref{eq:E1} and \eqref{eq:E2}, with all integration constants zero (equation (2.3) of \cite{DGU2}). That these are differential polynomials in $q_0$ and $q_1$ is usually derived separately; it is also part of the next theorem. Let $q_1^{(i)}$ and $q_0^{(i)}$ have the weights $2+i$ and $3+i$.
+
+\begin{theorem}\label{thm:formal}
+There is exactly one pair of formal series
+\begin{equation}\label{eq:series}
+3f=\sum_{k\ge1}a_k\zeta^{-k},\quad 3h=\sum_{k\ge1}b_k\zeta^{-k},\qquad \zeta^3=z,\quad a_1=0,\ a_2=1,\ b_1=1,
+\end{equation}
+that satisfies \eqref{eq:system}. The $a_k$ and $b_k$ are differential polynomials in $q_0,q_1$ with rational coefficients, homogeneous of weights $k-2$ and $k-1$. They are given without integrations by $a_{k+1}=\tfrac13(A_k+2B_k)$ and $b_k=\tfrac13(B_k-A_k)$ for $k\ge2$, where
+\begin{align}
+A_k&=\sum_{i=2}^{k-1}b_ib_{k+1-i}+\sum_{i=2}^{k-1}\Bigl(\tfrac13q_1a_ia_{k+1-i}+\tfrac13a_ia_{k+1-i,xx}-\tfrac14a_{i,x}a_{k+1-i,x}\Bigr),\label{eq:Ak}\\
+B_k&=\tfrac13S^{\circ}_{k-1}-\sum_{i=3}^{k}a_ib_{k+2-i},\label{eq:Bk}
+\end{align}
+and $S^\circ_{k-1}$ is the coefficient of $\zeta^{-(k-1)}$ in $S[3f,3h]+3z\cdot3f\cdot3h$. Moreover
+\begin{equation}\label{eq:ident}
+a_{3j+1}=\hat f_j^{(1)},\quad a_{3j+2}=\hat f_j^{(2)},\quad b_{3j+1}=\hat g_j^{(1)},\quad b_{3j+2}=\hat g_j^{(2)},\quad a_{3j}=b_{3j}=0 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Uniqueness and recursion.} By homogeneity \eqref{eq:system} is equivalent to $\alpha[3f,3h]=3f$ and $S[3f,3h]=-3$. The coefficient of $\zeta^{-(k+1)}$ in the first equation is $2b_k+A_k=a_{k+1}$, because $a_1=0$ and $b_1=1$. The term $-3z\cdot3f\cdot3h$ contributes $-3(a_{k+1}+b_k+\sum_{i=3}^ka_ib_{k+2-i})$ to the coefficient of $\zeta^{-(k-1)}$ in the second equation, so $a_{k+1}+b_k=B_k$ for $k\ge2$. The sums $A_k$ and $B_k$ contain only $a_i$ with $i\le k$ and $b_i$ with $i\le k-1$. The two linear equations have determinant $3$ and the stated solution. For $k=1$ both equations hold by the choice of $a_2$ and $b_1$. The weights follow by induction.
+
+\emph{Existence.} Let $\omega=e^{2\pi i/3}$, $\Omega=\diag(1,\omega,\omega^2)$, $D=\diag(1,\zeta,\zeta^2)$ and $V=(\omega^{(i-1)(j-1)})_{i,j}$. With $w=DVv$, the equation $w'=Uw$ becomes $v'=(\zeta\Omega+B)v$, where $B$ is a polynomial in $\zeta^{-1}$ without constant term whose coefficients are linear in $q_1$ and $\tfrac12q_{1,x}+q_0$. There are formal series $T=1+\sum_{k\ge1}T_k\zeta^{-k}$, with $T_k$ zero on the diagonal, and $\Lambda=\sum_{k\ge1}\Lambda_k\zeta^{-k}$, with $\Lambda_k$ diagonal, such that $T'+T(\zeta\Omega+\Lambda)=(\zeta\Omega+B)T$. Indeed, the coefficient of $\zeta^{-k}$ reads
+\[
+[T_{k+1},\Omega]=\sum_{i\ge1}B_iT_{k-i}-\sum_{i\ge1}T_{k-i}\Lambda_i-T_k',
+\]
+and since the entries of $\Omega$ are distinct, its off-diagonal part determines $T_{k+1}$ and its diagonal part determines $\Lambda_k$, both as differential polynomials. Put $\Pi_j=DVT\,E_{jj}\,T^{-1}V^{-1}D^{-1}$. Since $E_{jj}$ commutes with $\zeta\Omega+\Lambda$, we get $\Pi_j'=[U,\Pi_j]$. Also $\Pi_j^2=\Pi_j$ and $\tr\Pi_j=1$. Only the algebraic implication in Theorem~\ref{thm:nonlin} is needed here. Namely $\Pi_1-\tfrac13=J(f,h)$ by the commutator, so $E_1=E_2=0$ before we read off $S$ from the determinant. Thus $f=(\Pi_1)_{13}$ and $h=\tfrac12((\Pi_1)_{12}+(\Pi_1)_{23})$ satisfy \eqref{eq:system} and $E_1=E_2=0$. Their leading terms are those for $T=1$, namely $\tfrac13\zeta^{-2}$ and $\tfrac13\zeta^{-1}$. So this is the solution \eqref{eq:series}.
+
+\emph{Identification.} The equations $E_1=E_2=0$ are linear and contain only integral powers of $z$. So they hold separately for the parts of $(f,h)$ with exponents $k\equiv0,1,2\pmod3$. For each part they are the Boussinesq recursion in $j$. The starting values are $(a_1,b_1)=(0,1)$ for the first class and $(a_2,b_2)=(1,0)$ for the second, because $b_2$ has weight one and there is no differential polynomial of weight one. The third class starts with $a_{3,x}=b_{3,x}=0$. A differential polynomial of positive weight whose derivative is zero vanishes. So all integration constants are zero in the first two classes, and $a_{3j}=b_{3j}=0$ for all $j$ in the third. This gives \eqref{eq:ident}.
+\end{proof}
+
+The first coefficients are $a_4=\tfrac13q_1$, $a_5=\tfrac23q_0$, $b_4=\tfrac13q_0$ and $b_5=-\tfrac1{18}q_{1,xx}-\tfrac19q_1^2$.
+
+\emph{Why every third coefficient vanishes.} The proof uses weights; the cube roots of unity give a second reason. The system \eqref{eq:system} contains $\zeta$ only through $z=\zeta^3$, so the uniqueness statement holds for each of the cube roots $\omega^{j-1}\zeta$ in place of $\zeta$. The projector $\Pi_j$ of the existence proof has leading terms $(\Pi_j)_{13}=\tfrac13(\omega^{j-1}\zeta)^{-2}+\cdots$ and $\tfrac12((\Pi_j)_{12}+(\Pi_j)_{23})=\tfrac13(\omega^{j-1}\zeta)^{-1}+\cdots$, so these entries are $f(\omega^{j-1}\zeta)$ and $h(\omega^{j-1}\zeta)$. The three projectors add up to the identity, which has $(1,3)$ entry zero and $(1,2)$, $(2,3)$ entries zero. Hence $\sum_jf(\omega^j\zeta)=\sum_jh(\omega^j\zeta)=0$, and since $\sum_j\omega^{-jk}=0$ unless $3$ divides $k$, $a_{3j}=b_{3j}=0$. For $L_2$ the two roots are $\pm\zeta$, the same argument removes the even powers, and $F/2y$ is $\zeta^{-1}$ times a series in $z^{-1}$: one sequence of coefficients, the KdV hierarchy. For $L_3$ two residue classes survive, $k\equiv1$ and $k\equiv2\pmod3$, and they are the two Boussinesq sequences $\hat f^{(1)}_j$ and $\hat f^{(2)}_j$, which belong to the operators $P_m$ with $m=3n+1$ and $m=3n+2$. For constant coefficients $f=1/(3k^2+q_1)$, where $k^3+q_1k+q_0=z$ and $k=\zeta+O(\zeta^{-1})$, and the expansion can be checked directly.
+
+In the next theorem $f=(Fy+\alpha)/\cF_y$ is analytic wherever the discriminant is nonzero, including at zeros of its numerator.
+
+\begin{theorem}\label{thm:conv}
+Let $[P_m,L_3]=0$ with $3\nmid m$, in the normalization \eqref{eq:P}. For each $x$ at which $q_0$ and $q_1$ are finite, the function \eqref{eq:green3} on the sheet $y=\zeta^m(1+o(1))$ is, for large $|z|$, the sum of the convergent series
+\begin{equation}\label{eq:conj}
+f=\frac13\Bigl[z^{-1/3}\sum_{j\ge0}\hat f_j^{(1)}(x)\,z^{-j}+z^{-2/3}\sum_{j\ge0}\hat f_j^{(2)}(x)\,z^{-j}\Bigr],\qquad z^{1/3}=\zeta .
+\end{equation}
+It converges for $|z|>R$, if all zeros of the discriminant of $\cF(z,\cdot)$ lie in $|z|\le R$. The other two sheets are obtained by replacing $\zeta$ by $\omega\zeta$ and $\omega^2\zeta$.
+\end{theorem}
+
+\begin{proof}
+Since $3\nmid m$, the three sheets are permuted cyclically near $z=\infty$, and $f$ is a single-valued analytic function of $\zeta$ for $|\zeta|^3>R$ with at most a pole at $\zeta=\infty$. The same holds for $h=(Gy-\beta)/\cF_y$, by Theorem~\ref{thm:J3}(i). As the entries of a spectral projector, $f$ and $h$ satisfy \eqref{eq:system} identically in $x$. It remains to find the leading terms. If $m=3n+1$, then $G=z^n+\cdots$, $F=O(z^{n-1})$ and $\cF_y=3\zeta^{2m}(1+o(1))$, so $Fy+\alpha\sim z^{2n}$ and $Gy-\beta\sim z^ny$. If $m=3n+2$, then $F=z^n+\cdots$ and $G=O(z^n)$, so $Fy+\alpha\sim z^ny$ and $Gy-\beta\sim z^{2n+1}$. In both cases $3f\sim\zeta^{-2}$ and $3h\sim\zeta^{-1}$. The denominators and the branches $y$ are independent of $x$, so on any circle $|\zeta|^3>R$ the Laurent coefficient integrals may be differentiated in $x$ wherever the potentials are regular. Thus the series may be substituted in \eqref{eq:system}, and Theorem~\ref{thm:formal} applies.
+\end{proof}
+
+The uniqueness in Theorem~\ref{thm:formal} explains why no integration constants of $P_m$ enter the expansion. With $\psi_3$ on the indicated sheet and $\psi_1,\psi_2$ on the other two, the quotient in \cite[(5.2), p.~75]{U} equals $-f$. Thus \eqref{eq:conj} gives Conjecture~5.6 of \cite[(5.12), p.~77]{U} for this choice, with convergence. The choice matters. For $\partial^3$ and $\zeta>0$ take the exponentials with exponents $\omega\zeta,\omega^2\zeta,\zeta$, in that order. Replacing $\psi_3$ by $\psi_3+\psi_1$ leaves the Wronskian denominator unchanged but doubles the quotient at $x=0$. For the whole-line resolvent the decay spaces specify the choice. The next theorem gives its expansion even without a curve.
+
+\begin{theorem}\label{thm:smooth}
+Let $q_0,q_1\in C^\infty(\R)$ be bounded with all their derivatives, and let $\Sigma$ be a closed sector in the $z$-plane that does not meet $i\R\setminus\{0\}$. For $z\in\Sigma$ with $|z|$ large, $z$ is in the resolvent set of $L_3$, and as $|z|\to\infty$ in $\Sigma$,
+\begin{equation}\label{eq:smooth}
+G(z,x,x)\sim\frac13\sum_{\zeta^3=z,\ \re\zeta<0}\ \sum_{k\ge2}a_k(x)\,\zeta^{-k},
+\end{equation}
+uniformly in $x\in\R$.
+\end{theorem}
+
+\begin{proof}
+Let $T_N$ and $\Lambda_N$ be the partial sums, up to $\zeta^{-N}$, of the series in the proof of Theorem~\ref{thm:formal}. Their coefficients are bounded with all derivatives, so $T_N$ is invertible for large $|\zeta|$. With $v=T_Nu$ we get
+\[
+u'=(\zeta\Omega+\Lambda_N+R_N)u,\qquad R_N=O(\zeta^{-N}),\quad \Lambda_N=O(\zeta^{-1}),
+\]
+uniformly in $x$. For $z\in\Sigma$ no cube root of $z$ is purely imaginary, and $|\re\zeta\omega^j|\ge c|\zeta|$ for $j=0,1,2$ with $c>0$. So the diagonal system with $R_N=0$ has an exponential dichotomy on $\R$ with rate $\tfrac12c|\zeta|$, constant one, and projector $E_A=\sum_{j\in A}E_{jj}$, where $A$ is the set of cube roots with negative real part. To quantify the change of projector, let $K_0(x,y)$ be the diagonal Green matrix, taken from the right at the jump, and put $a=c|\zeta|/2$. Then $\|K_0(x,y)\|\le e^{-a|x-y|}$. For fixed $y$ solve
+\[
+ K(x,y)=K_0(x,y)+\int_\R K_0(x,t)R_N(t)K(t,y)\,dt .
+\]
+In the norm $\sup_x e^{a|x-y|/2}\|K(x,y)\|$ the integral operator has norm at most $4\|R_N\|_\infty/a$ by the triangle inequality. Thus the Neumann series converges uniformly in $y$ in these norms, and the correction is continuous at $x=y$ and $O(|\zeta|^{-N-1})$. The jump is the identity. The right and negative left limits therefore split each initial vector into data decaying at $+\infty$ and $-\infty$, respectively. Their intersection is zero since any bounded homogeneous solution satisfies the same integral equation without $K_0(x,y)$ by variation of constants, a contraction also in the unweighted supremum norm. Hence $K(y+,y)$ is the dichotomy projector, with the exponential bounds supplied by the weighted norm. Thus $z$ is in the resolvent set, and
+\[
+\Pi_+=DVT_N\bigl(E_A+O(\zeta^{-N-1})\bigr)T_N^{-1}V^{-1}D^{-1}.
+\]
+The $(1,3)$ entry of a matrix $DXD^{-1}$ is $\zeta^{-2}X_{13}$. So $G(z,x,x)=[\Pi_+]_{13}$ agrees, up to $O(\zeta^{-N-3})$, with the sum over $j\in A$ of the $(1,3)$ entries of the formal projectors $\Pi_j$; replacing $T$ by $T_N$ in $\Pi_j$ causes an error of the same order. By Theorem~\ref{thm:formal} these entries are the series $\tfrac13\sum_ka_k\zeta^{-k}$ with $\zeta$ replaced by the corresponding cube root of $z$. As $N$ is arbitrary, the theorem follows.
+\end{proof}
+
+\section{Tau functions and \texorpdfstring{$\wp$}{p}-functions}\label{sec:tau}
+
+\subsection*{The tau function}
+Work locally in any finite set of times $t_1=x,t_2,t_4,t_5,\dots$ containing $t_1,t_2$.
+Let $q_0,q_1$ depend on these times and solve the homogeneous flows
+\begin{equation}\label{eq:flows}
+\partial_{t_m}q_1=3\hat f_{n+1,x}^{(\varepsilon)},\qquad \partial_{t_m}q_0=3\hat g_{n+1,x}^{(\varepsilon)},\qquad m=3n+\varepsilon .
+\end{equation}
+Write $f[m]=\hat f_{n+1}^{(\varepsilon)}$ and $g[m]=\hat g_{n+1}^{(\varepsilon)}$. So $f[1]=\tfrac13q_1$ and $f[2]=\tfrac23q_0$.
+
+\begin{proposition}\label{thm:tau}
+\begin{enumerate}
+\item[(i)] $f[m]=\res L_3^{m/3}$.
+\item[(ii)] On a simply connected time domain there is a nonvanishing function $\tau$ with
+\begin{equation}\label{eq:tau}
+f[m]=\partial_x\partial_{t_m}\log\tau,\qquad g[m]=\tfrac12\,\partial_{t_2}\partial_{t_m}\log\tau
+\end{equation}
+for the included times. In particular $q_1=3\,\partial_x^2\log\tau$ and $q_0=\tfrac32\,\partial_x\partial_{t_2}\log\tau$.
+\item[(iii)] With time derivatives interpreted coefficientwise as the differential polynomials of (ii), the formal series of Theorem~\ref{thm:formal} are
+\[
+3f=\zeta^{-2}+\sum_m\zeta^{-m-3}\,\partial_x\partial_{t_m}\log\tau,\qquad
+3h=\zeta^{-1}+\tfrac12\sum_m\zeta^{-m-3}\,\partial_{t_2}\partial_{t_m}\log\tau .
+\]
+\end{enumerate}
+\end{proposition}
+
+These are the usual residue and tau relations of the Gelfand--Dickey hierarchy, in the normalization of \eqref{eq:flows}. The proof fixes the constants used in Theorem~\ref{thm:hier}.
+
+\begin{proof}
+(i) Work in the ring of differential polynomials before evaluating on a solution.
+The homogeneous operator $\hat P_m$ of the hierarchy is the differential part of $L_3^{m/3}$.
+Indeed both are monic of weight $m$ with commutator with $L_3$ of order at most one,
+by the flow equations for the former and the negative-part identity below for the latter.
+If their difference has order $l<m$ with leading coefficient $b$, the coefficient of
+$\partial^{l+2}$ in its commutator with $L_3$ is $-3b_x$. Hence $b$ is constant,
+impossible at weight $m-l>0$. From $[L_3^{m/3},L_3]=0$ we get $[(L_3^{m/3})_+,L_3]=[L_3,(L_3^{m/3})_-]$, whose leading term is $3(\res L_3^{m/3})_x\partial$. Comparison with \eqref{eq:flows} shows that $f[m]$ and $\res L_3^{m/3}$ have the same derivative. The kernel of the total $x$-derivative there consists of constants, and both polynomials have weight $m+1>0$.
+
+(ii) Let $X=L_3^{k/3}$ and $Y=L_3^{m/3}$. Then $\partial_{t_k}f[m]=\res[X_+,Y]=\res[X_+,Y_-]$ and $\partial_{t_m}f[k]=\res[Y_+,X_-]$. Taking the residue of $0=[X,Y]$, where $[X_+,Y_+]$ and $[X_-,Y_-]$ do not contribute, shows that the two are equal. The residue of a commutator is an $x$-derivative. So $\partial_{t_k}f[m]=\Omega_{km,x}$ with a unique homogeneous differential polynomial $\Omega_{km}=\Omega_{mk}$, and $\Omega_{1m}=f[m]$. The flows commute as derivations of that ring. Indeed $\partial_{t_k}Y=[X_+,Y]$ by uniqueness
+of the monic formal root, and taking positive parts in $[X,Y]=0$ gives
+$\partial_{t_k}Y_+-\partial_{t_m}X_+=[X_+,Y_+]$. Thus $(\partial_{t_l}\Omega_{km})_x=\partial_{t_l}\partial_{t_k}f[m]$ is symmetric in $k,l,m$, and by homogeneity so is $\partial_{t_l}\Omega_{km}$. Integrating the closed rows and then the resulting closed one-form gives a function $\log\tau$ with $\partial_{t_k}\partial_{t_m}\log\tau=\Omega_{km}$. For $k=1$ this is the first equation in \eqref{eq:tau}. For $k=2$ we have $\Omega_{2m,x}=\partial_{t_m}f[2]=\tfrac23\partial_{t_m}q_0=2g[m]_x$, and so $\Omega_{2m}=2g[m]$, again by homogeneity.
+
+(iii) This is \eqref{eq:ident}, since $a_k$ with $k=m+3$ is $f[m]$, and similarly for $b_k$.
+\end{proof}
+
+\subsection*{The curve}
+Let now $\cF(z,y)=y^3+S_m(z)y-T_m(z)$ define a nonsingular curve, of genus $g=m-1$, and let $m\ge4$. By a shift of $z$, that is, of $q_0$ by a constant, we can assume that the coefficient of $z^{m-1}$ in $T_m$ is zero. If $m=3n+2$, we also assume that the coefficient of $z^{2n+1}$ in $S_m$ is zero; this means that $P_m$ contains no multiple of $P_{m-1}$.
+
+Let $k_1=1<k_2=2<\dots<k_g=2g-1$ be the gaps at $P_\infty$, that is, the positive integers that are not of the form $3a+mb$. For a gap $k$ let $\varphi_k=z^ay^b$, $b\in\{0,1\}$, be the monomial of weight $3a+mb=2g-1-k$, and let $\varphi_{2g},\varphi_{2g+1}$ be the monomials of weights $2g$ and $2g+1$. Then
+\begin{equation}\label{eq:du}
+du_k=-\frac{\varphi_k\,dz}{\cF_y}=\kappa^{k-1}(1+O(\kappa))\,d\kappa
+\end{equation}
+is a basis of the holomorphic differentials. Let $u(\Dd)=\sum_{P\in\Dd}\int_{P_\infty}^Pdu$ be the Abel map, let $\sigma(u)$ be the sigma function of the curve \cite{BEL,Na}, and let
+\[
+\wp_{ij}(u)=-\partial_{u_i}\partial_{u_j}\log\sigma(u),\qquad \wp_{ijl}=\partial_{u_l}\wp_{ij},
+\]
+where the subscripts are gaps. For a nonspecial effective divisor $\Dd$ of degree $g$ away from $P_\infty$, the Jacobi inversion polynomials \cite{BEL00,EEMOP,BL} vanish on $\Dd$ with its multiplicities. Proposition~\ref{prop:invfibre} specifies when they have further common zeros. They are
+\begin{align}
+R_{2g}(z,y;u)&=\varphi_{2g}-\sum_k\wp_{1k}(u)\,\varphi_k,\label{eq:R1}\\
+R_{2g+1}(z,y;u)&=2\varphi_{2g+1}-\sum_k\bigl(\wp_{2k}(u)-\wp_{11k}(u)\bigr)\varphi_k,\qquad u=u(\Dd).\label{eq:R2}
+\end{align}
+
+\emph{Normalization and inversion.} We give the residue argument for the two rows that we use,
+to fix the quadratic exponential in $\sigma$ and the signs in \eqref{eq:R1}--\eqref{eq:R2}.
+Write $A(P)=\int_{P_\infty}^Pdu$. Take
+\[
+ dr_1=\varphi_{2g}\,dz/\cF_y,\qquad dr_2=2\varphi_{2g+1}\,dz/\cF_y .
+\]
+Their only poles are at infinity. Their primitives have principal parts $\kappa^{-1},\kappa^{-2}$
+respectively, since the normalized curve has no coefficients of weight one.
+There is no residue by the residue theorem. Choose $\sigma$ so that the increment of
+$\partial_{u_j}\log\sigma$ along each period is the corresponding period of $dr_j$, $j=1,2$.
+
+Here is why this prescription is consistent. Start with the theta function translated by the
+Riemann constant in the coordinates $u$, so its zeros represent effective divisors of degree $g-1$.
+Its logarithmic gradient has zero increments on the $a$-cycles and increments given by the
+columns of $-2\pi i\,A_a^{-T}$ on the $b$-cycles, where $A_a$ is the matrix of $a$-periods of $du$
+with cycles indexing columns. The bilinear relations give the same increments for $dr_j$
+after its $a$-periods are killed, since $\res_{P_\infty} A_k\,dr_j=-\delta_{kj}$.
+Restoring the $a$-periods amounts to adding rows of a symmetric matrix times $du$.
+Indeed the two prescribed rows are compatible by the bilinear relation for $dr_1,dr_2$,
+since $\res_{P_\infty} r_1\,dr_2=0$ (there is no coefficient of weight three or one).
+Complete these rows symmetrically and multiply theta by the corresponding quadratic exponential.
+Only the prescribed rows enter the inversion formulas.
+
+On a real curve we choose a real completion, also when prescribing just the first row.
+Indeed $\sigma^\#(u)=\overline{\sigma(\bar u)}$ has the same zero divisor by conjugation
+of effective divisors, and the same prescribed increments since $du_k,dr_j$ are real.
+Thus $\sigma^\#/\sigma=e^Q$ with $Q$ entire. Its Hessian is periodic, hence constant,
+with the prescribed rows zero. Since $Q+Q^\#=0$ (exponentiate and restrict to real $u$),
+replacing $\sigma$ by $e^{Q/2}\sigma$ gives $\sigma^\#=\sigma$ without changing those rows.
+The second logarithmic derivatives are even since the theta characteristic at
+$P_\infty$ is a half-characteristic ($du_{2g-1}$ has divisor $(2g-2)P_\infty$)
+and a quadratic exponential adds only constants to them.
+
+For a generic divisor $\sum_i P_i$ with Abel image $u$, let $\delta$ vary it and put
+$h(P)=\delta_u\log\sigma(u-A(P))$, differentiating in the direction $\delta u$.
+The integral of $r_j\,d_Ph$ round a fundamental polygon is zero. Indeed the boundary integral
+is the alternating pairing of the periods of $dr_j$ and $d_Ph$, which vanishes since the
+increments of the logarithmic gradient form an isotropic matrix by theta quasi-periodicity
+and symmetry of the quadratic correction. At a simple zero $P_i$ of $\sigma(u-A(P))$,
+in a local coordinate $v$, $h$ has principal part $-\delta v_i/(v-v_i)$.
+Thus the residue there is $dr_j(P_i)\,\delta P_i$. At infinity, Taylor expansion gives
+\[
+ d_Ph=\sum_k\delta u_k\bigl(\wp_{1k}+(\wp_{2k}-\wp_{11k})\kappa+O(\kappa^2)\bigr)d\kappa ,
+\]
+since $A_1=\kappa+O(\kappa^3)$ and $A_2=\kappa^2/2+O(\kappa^3)$.
+The sum of residues is zero. Varying one $P_i$ at a time and using \eqref{eq:du} gives
+\eqref{eq:R1} and \eqref{eq:R2} on the divisor. Vanishing with multiplicities follows by continuity
+on the symmetric product, by taking the remainder in a local coordinate modulo the monic
+polynomial of the points in each coordinate disc. This argument for the first row needs only
+$\res A_k\,dr_1=-\delta_{k1}$ and works without the extra normalization of $S_m$.
+
+\begin{theorem}\label{thm:sigma}
+Let $u(x)=u(\Dd(x))$, where $\Dd(x)$ is the Dirichlet divisor of Theorem~\ref{thm:diff}. Then $u(x)=u(x_0)+(x-x_0,0,\dots,0)$, and
+\begin{align}
+F_m\,y+\alpha_m&=\varphi_{2g}-\sum_k\wp_{1k}(u(x))\,\varphi_k,\label{eq:main1}\\
+G_m\,y-\beta_m&=\varphi_{2g+1}-\tfrac12\sum_k\wp_{2k}(u(x))\,\varphi_k.\label{eq:main2}
+\end{align}
+Consequently the Green's differential is
+\begin{equation}\label{eq:greendiff}
+\Omega(x)=\frac{\varphi_{2g}\,dz}{\cF_y}+\sum_k\wp_{1k}(u(x))\,du_k ,
+\end{equation}
+and $q_0=-\tfrac32\wp_{12}(u(x))$, $q_1=-3\wp_{11}(u(x))+s$, where $s$ is the coefficient of $z^{2n}$ in $S_m$ if $m=3n+1$, and $s=0$ if $m=3n+2$.
+\end{theorem}
+
+\begin{proof}
+\emph{The shift.} Transport a local eigenvector frame at $x_0$ by the jet equation. Its first-coordinate
+ratio $\psi(P,x)/\psi(P,x_0)$ has finite divisor $\Dd(x)-\Dd(x_0)$, including common points.
+At infinity the logarithmic derivative $\psi_x/\psi$ equals $\zeta+O(1)$ by the jet ratios
+in the lemma below. Integrating in $x$ shows that the ratio is $e^{(x-x_0)\zeta}$ times a holomorphic
+unit there. The expansion is locally uniform along a compact regular $x$-interval by the
+nonzero leading coefficient of the adjugate entry. We apply the residue theorem on the cut surface to the differential
+\[
+\Bigl(\int_{P_\infty}^Pdu_k\Bigr)\,d\log\frac{\psi(P,x)}{\psi(P,x_0)} .
+\]
+Modulo periods, the result is
+\[
+u_k(\Dd(x))-u_k(\Dd(x_0))=(x-x_0)\,\frac{du_k}{d\kappa}(P_\infty),
+\]
+which is $x-x_0$ for $k=1$ and zero otherwise.
+
+\emph{First formula.} By \eqref{eq:alpha} and the degrees of $F$ and $G$, $F_my+\alpha_m-\varphi_{2g}$ is a combination of monomials $z^ay^b$ with $b\le1$ and weight at most $2g-2$. These are the $\varphi_k$. By Theorem~\ref{thm:diff}, $F_my+\alpha_m$ vanishes on $\Dd(x)$, and so does \eqref{eq:R1} with $u=u(x)$. The difference is a combination of the $\varphi_k$ that vanishes on $\Dd(x)$, so it gives a holomorphic differential vanishing on $\Dd(x)$. Since $\Dd(x)$ is nonspecial for every $x$, by the lemma below, the difference is zero.
+
+\emph{Lemma: $\Dd(x)$ has degree $g$, and no nonzero meromorphic function has poles bounded by $\Dd(x)$ and a zero at $P_\infty$. So $\Dd(x)$ is nonspecial and $\sigma(u(\Dd(x)))\ne0$.} Let $w$ be the column of the proof of Theorem~\ref{thm:diff}(ii) at $x$, and $\chi_j=w_{j+1}/w_1$ for $j=0,1,2$, so that $(1,\chi_1,\chi_2)$ is the jet of $\psi(P,\cdot)/\psi(P,x)$ at $x$. Since $w$ has no zeros, $\chi_j$ is meromorphic on the affine curve with poles bounded by the zero divisor $\Dd(x)$ of $w_1$. The columns of $\adj(y-J)$ are multiples of $w$, so $\chi_j=[\adj(y-J)]_{j+1,3}/[\adj(y-J)]_{13}$, and these entries are homogeneous of the weights $2g$, $2g+1$, $2g+2$; as in the proof of Theorem~\ref{thm:diff}(i), $\chi_j=\zeta^j(1+O(\zeta^{-1}))$ at $P_\infty$. So the $k+1$ functions $z^a\chi_j$ with $3a+j\le k$ have different pole orders at $P_\infty$; they are linearly independent elements of $\mathcal L(\Dd(x)+kP_\infty)$, and every nonzero combination of them has a pole or a nonzero value at $P_\infty$. By Theorem~\ref{thm:diff}(iii), $\deg\Dd(x)=g$.
+For $k\ge g-1$ the Riemann--Roch theorem therefore gives dimension $k+1$, so these functions
+are a basis. A function with poles bounded by $\Dd(x)$ and a zero at $P_\infty$ must then vanish.
+Hence $\dim\mathcal L(\Dd(x))\le1$, that is, $\Dd(x)$ is nonspecial. Finally, $\sigma$ is the theta function translated by the Riemann constant times a nowhere vanishing exponential, and the Abel image of $P_\infty$ is zero, so $\sigma(u)=0$ exactly when $u=u(\Dd'+P_\infty)$ with $\Dd'$ effective of degree $g-1$; if $u(\Dd(x))$ were of this form, a function with divisor $\Dd'+P_\infty-\Dd(x)$ would contradict what was just shown. The argument uses only $J$ at the point $x$ and works for $L_p$ of any order, with $\chi_0,\dots,\chi_{p-1}$ and $z^a\chi_j$, $pa+j\le k$. It is the familiar statement that the divisor of the Baker--Akhiezer function of an operator is nonspecial; we give the short proof in full.
+
+\emph{Second formula.} By \eqref{eq:beta} and the normalization, $G_my-\beta_m-\varphi_{2g+1}$ is a combination of the $\varphi_k$. Let $(a_{ij})=\adj(y-J)$. Since $\adj(y-J)'=[U,\adj(y-J)]$, we have $a_{13,x}=a_{23}-a_{12}$. On $\Dd(x)$ the first row of $\adj(y-J)$ vanishes, so there
+\[
+2(G_my-\beta_m)=a_{12}+a_{23}=a_{13,x}=-\sum_k\wp_{11k}(u(x))\,\varphi_k
+\]
+by \eqref{eq:main1}. With \eqref{eq:R2} this shows that $2(G_my-\beta_m)-2\varphi_{2g+1}+\sum_k\wp_{2k}\varphi_k$ vanishes on $\Dd(x)$. As for the first formula, it is a combination of the $\varphi_k$, so it gives a holomorphic differential vanishing on the nonspecial divisor $\Dd(x)$, and it is zero.
+
+\emph{The potentials.} Compare coefficients in \eqref{eq:main1} and \eqref{eq:main2}. If $m=3n+1$, the coefficient of $z^{n-1}y$ in \eqref{eq:main1} gives $\tfrac13q_1+c=-\wp_{11}$ and \eqref{eq:S} gives $s=-3c$, where $c$ is the integration constant. The coefficient of $z^{n-1}y$ in \eqref{eq:main2} gives $\tfrac13q_0+d=-\tfrac12\wp_{12}$, and the coefficient $3d$ of $z^{m-1}$ in $T_m$ is zero. If $m=3n+2$, the coefficient of $z^{2n}$ in \eqref{eq:main1} gives $\tfrac13q_1=-\wp_{11}$, and that of $z^{n-1}y$ gives $\tfrac23q_0+c=-\wp_{12}$, where again $3c$ is the coefficient of $z^{m-1}$ in $T_m$ and vanishes.
+\end{proof}
+
+Formula \eqref{eq:main1} is the trigonal counterpart of the classical statement for KdV that $F(z)=z^g-\wp_{gg}z^{g-1}-\cdots-\wp_{g1}$ is the polynomial that solves the hyperelliptic inversion problem \cite{BEL}. It shows at once that $F_m$ and $G_m$ are given by the $\wp_{1k}$ and $\wp_{2k}$:
+\begin{equation}\label{eq:FG}
+F_m=\delta_{\varepsilon2}\,z^n-\sum_{\varphi_k=z^ay}\wp_{1k}\,z^a,\qquad
+G_m=\delta_{\varepsilon1}\,z^n-\tfrac12\sum_{\varphi_k=z^ay}\wp_{2k}\,z^a .
+\end{equation}
+For $m=3n+1$ compare (61) of \cite{BS}.
+
+\emph{Why the first inversion polynomial is fixed by the divisor.} Both sides of \eqref{eq:main1} are functions on $\mathcal K$ with a pole of order $2g$ at $P_\infty$ and leading term $\varphi_{2g}$, and both vanish on $\Dd(x)$. There is only one such function. Indeed $dz/\cF_y$ has divisor $(2g-2)P_\infty$, so $(2g-2)P_\infty$ is canonical, and the Riemann--Roch theorem gives $\dim\mathcal L(2gP_\infty-\Dd(x))=1+\dim\mathcal L(\Dd(x)-2P_\infty)=1$ by the lemma. The Green's function reaches this function through the operator, the inversion problem through the Abel map. The function has $2g$ zeros: $g$ of them are $\Dd(x)$, and by Theorem~\ref{thm:diff}(ii) the other $g$ are $\Dd^*(x)$. So $\Dd^*(x)$ is determined by $\Dd(x)$, as the rest of the zero divisor of this function. For KdV the function is $F(z)$, its zeros lie on both sheets over the Dirichlet eigenvalues, and the rest of the divisor is the image of $\Dd(x)$ under $y\mapsto-y$. For $L_3$ it is a divisor of its own, the one seen by the adjoint equation.
+
+Comparing \eqref{eq:greendiff} with Proposition~\ref{thm:tau}(iii) gives the known relation between $\tau$ and $\sigma$ \cite{Na}, restricted to second derivatives in which one variable is $x$. If $P_m$ does contain a multiple of $P_{m-1}$ for $m=3n+2$, \eqref{eq:main1} still holds, but $\partial_{t_2}$ is no longer $\partial_{u_2}$, and the formulas for $q_0$ and $q_1$ change; see Theorem~\ref{thm:hier}(iii).
+
+Products of the projectors $\Pi(P)=\adj(y-J)/\cF_y$ at several points give the other derivatives. Following Dubrovin \cite[Main Theorem]{Du20} and Zhou \cite[Theorem 1]{Z}, we obtain the following identity (proved for our curves in Theorem~\ref{thm:rowkernel}).
+\begin{align*}
+&\frac{(-1)^{N+1}}N\sum_{s\in S_N}\frac{\tr\bigl(\Pi(P_{s_1})\cdots\Pi(P_{s_N})\bigr)\,dz_1\cdots dz_N}{(z_{s_1}-z_{s_2})\cdots(z_{s_N}-z_{s_1})}\\
+&\qquad=\sum_{k_1,\dots,k_N}\partial_{k_1}\cdots\partial_{k_N}\log\theta(u)\;\omega_{k_1}(P_1)\cdots\omega_{k_N}(P_N)
+\end{align*}
+for $N\ge3$, and for $N=2$ the right side has Fay's normalized bidifferential added. In the normalization used here the right side is $\sum\partial_{k_1}\cdots\partial_{k_N}\log\sigma(u(x))\,du_{k_1}\cdots du_{k_N}$ for $N\ge3$. We tested this in genus one for $p=2$ (KdV) and $p=3$ ($m=2$), where $\wp_{11}(u(x))=e_2-u_{p-2}/p$ by Proposition~\ref{prop:higher}(iii): the $x$-derivative of the left side for $N=2$ is $-\partial_x\wp_{11}\,du(P_1)\,du(P_2)$, and the left side for $N=3$ and $N=4$ is $-\partial_x^{N-2}\wp_{11}\,du(P_1)\cdots du(P_N)$ (Computations).
+
+The polynomials of Buchstaber, Enolskii and Leykin \cite{BEL00} are entries of $\adj(y-J)$. Write $(a_{ij})=\adj(y-J)$, with the normalization of Theorem~\ref{thm:sigma}. By Theorem~\ref{thm:J3}(i), $a_{13,x}=a_{23}-a_{12}$, \eqref{eq:main1} and \eqref{eq:main2},
+\begin{align*}
+a_{13}&=\varphi_{2g}-\sum_k\wp_{1k}\,\varphi_k,\\
+2a_{12}&=2\varphi_{2g+1}-\sum_k(\wp_{2k}-\wp_{11k})\,\varphi_k,\qquad
+2a_{23}=2\varphi_{2g+1}-\sum_k(\wp_{2k}+\wp_{11k})\,\varphi_k .
+\end{align*}
+In \cite[Theorem 4.1]{BEL00} these are $\tau$ and, up to sign and the order of the pair, $\rho^{\pm}$. There the variables of weights one and two are called $v_g$ and $v_{g-1}$, so that $\wp_{1k}$ and $\wp_{2k}$ are written $\wp_{g,k}$ and $\wp_{g-1,k}$. The first row of $\adj(y-J)$ vanishes on $\Dd(x)$ and its last column on $\Dd^*(x)$. This is why one of $\rho^{\pm}$ vanishes on a divisor and the other on its image under $u\mapsto-u$. The quadratic identity (2.6) of \cite{BEL00}, which on the curve reads $\rho^+\rho^-=2\tau\,(\cdots)$, is the vanishing of the minor $a_{12}a_{23}-a_{13}a_{22}$ of a matrix of rank one. In \cite{BEL00} the polynomials are constructed from the curve, as a symmetric matrix of rank at most four. Here they come from the commuting operator, and $a_{13}$ is the numerator of the Green's function.
+
+Formula \eqref{eq:main1} is not special to order three.
+
+\begin{proposition}\label{prop:anyp}
+Let $[L_p,P_m]=0$ with orders $p,m\ge2$, $\gcd(p,m)=1$, let $\cF(z,y)=0$ be nonsingular, and let $\tr J=0$, which can be achieved by adding a polynomial in $L_p$ to $P_m$. Then $\Dd(x)$ is the divisor of common zeros of the first row of $\adj(y-J)$, it is nonspecial, and
+\begin{equation}\label{eq:anyp}
+[\adj(y-J)]_{1p}=\varphi_{2g}-\sum_k\wp_{1k}(u(x))\,\varphi_k,
+\end{equation}
+where $\varphi_{2g}$ is the monomial of weight $2g$ with $y$-degree below $p$, $k$ runs over the $g$ gaps, $\varphi_k$ is the monomial $z^ay^b$, $b\le p-1$, of weight $pa+mb=2g-1-k$, and we use the first-row normalization above with $du_k=-\varphi_k\,dz/\cF_y$ and
+$dr_1=\varphi_{2g}\,dz/\cF_y$ as in the inversion argument of \cite{BL}.
+\end{proposition}
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:diff}(ii), $\adj(y-J)$ is locally $w\,v$ with $w$ and $v$ without zeros. Its first row is $w_1v$, so its divisor of common zeros is the zero divisor of $w_1$, which is $\Dd(x)$. The entry $[\adj(y-J)]_{1p}$ is a polynomial of degree at most $p-1$ in $y$, and by the weights in the proof of Theorem~\ref{thm:diff}(i) it is $\varphi_{2g}$ plus a combination of monomials of weight less than $2g$. Since $2g-1$ is a gap, these are the $\varphi_k$. The first-row argument preceding Theorem~\ref{thm:sigma} applies here too
+(cf.\ \cite[Theorem 2, proof]{BL}). Indeed $dr_1$ has only a double pole at infinity, hence
+zero residue, with primitive $\kappa^{-1}+O(1)$, $\kappa=z^{-1/p}$. Thus $\res A_k\,dr_1=-\delta_{k1}$,
+which fixes the first row of the quadratic correction. This gives vanishing of the right side
+of \eqref{eq:anyp} on $\Dd(x)$, also when $m<p$. By the lemma in the proof of Theorem~\ref{thm:sigma}, which holds for every $p$, $\Dd(x)$ is a nonspecial divisor of degree $g$. The difference is a combination of the $\varphi_k$ that vanishes on it, so it is zero.
+\end{proof}
+
+The entries $(1,p),(1,p-1),\dots,(1,2)$ have the weights $2g,2g+1,\dots,2g+p-2$. These are the weights of the $p-1$ inversion functions of \cite{BL}. The last entry in order of increasing weight, $(1,1)$, resolves the ambiguity described in Proposition~\ref{prop:invfibre}.
+
+For $p=3$ the coefficients of $L_3$ were read off from the Green's differential through the pair $(f,h)$ of Theorem~\ref{thm:nonlin}. For $p\ge4$ a scalar substitute is the logarithmic derivative $r=\psi_x/\psi$. Put $B_0=1$, $B_{i+1}=B_{i,x}+rB_i$, so that $\psi^{(i)}=B_i\psi$, and
+\[
+R(r)=\sum_{j=0}^pu_jB_j,\qquad b_k=\sum_{j\ge k}\binom jk u_jB_{j-k},\qquad Q_r=\sum_{k=1}^pb_k\,\partial^{k-1},
+\]
+with $u_p=1$, so that $\psi^{-1}(L_p-z)\psi=R(r)-z+Q_r\partial$ by the Leibniz rule.
+
+\begin{proposition}\label{prop:higher}
+Let $[L_p,P_m]=0$ with $p\ge2$ and $u_{p-1}=0$, let $(a_{ij})=\adj(y-J)$, and let $\psi$ be the eigenfunction and $r=\psi_x/\psi$.
+\begin{enumerate}
+\item[(i)] On a simple sheet, where $\psi\ne0$, $a_{i+1,k}=B_i(r)\,a_{1k}$, so $r=a_{2k}/a_{1k}$ whenever $a_{1k}\ne0$, and the entries $M_j=a_{1,p-j}$ of the first row satisfy
+\[
+M_{j+1}=(r-\partial_x)M_j+u_{p-j-1}M_0,\qquad j=0,\dots,p-2 .
+\]
+\item[(ii)] Let $\gcd(p,m)=1$ and let the curve be nonsingular. With $f=a_{1p}/\cF_y$ and $\zeta^p=z$ at $P_\infty$, the pair $(r,f)$ satisfies
+\[
+R(r)=z,\qquad Q_r^*f=\sum_{k=1}^p(-\partial_x)^{k-1}(b_kf)=1,
+\]
+and it is the only pair of formal series $r=\zeta+O(1)$, $f=\frac{1}{p\zeta^{p-1}}\bigl(1+\sum_{s\ge1}K_s\zeta^{-s}\bigr)$ that does. The coefficients $K_s$ are differential polynomials in the $u_j$, homogeneous of weight $s$, and $K_1=0$, $K_2=u_{p-2}/p$. For $p=4$,
+\[
+u_2=4K_2,\qquad u_1=u_{2,x}+2K_3,\qquad u_0=\tfrac43K_4+\tfrac18u_2^2-\tfrac1{12}u_{2,xx}+\tfrac12u_{1,x}.
+\]
+\item[(iii)] Under the assumptions of Proposition~\ref{prop:anyp}, define $c_{k,l}$ and $e_j$ by the expansions $\varphi_{2g}\,dz/\cF_y=\sum_{j\ge0}e_j\zeta^{-j}\,d\zeta$ and $\varphi_k\,dz/\cF_y=\sum_{l\ge k}c_{k,l}\zeta^{-l-1}\,d\zeta$ at $P_\infty$ (for $p=3$ these are the constants of \eqref{eq:expand} in Section~\ref{sec:hier}, with $\kappa=\zeta^{-1}$). Then $c_{k,k}=1$, $e_0=1$, $e_1=0$, and
+\[
+K_s=e_s-\sum_kc_{k,s-1}\,\wp_{1k}(u(x)).
+\]
+In particular $u_{p-2}=pe_2-p\,\wp_{11}(u(x))$, and for $p=4$ the coefficients $u_2,u_1,u_0$ are polynomials in the $\wp_{1k}(u(x))$ and their $x$-derivatives, with coefficients determined by the curve.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Where $y$ is a simple eigenvalue of $J$, $\adj(y-J)=\cF_y\,w\,v$, where $w$ is the jet of $\psi$ and $v$ is the row of $\bW^{-1}$ dual to $\psi$ in a basis completed
+by the complementary generalized eigenspaces. Thus $vw=1$, $v'=-vU$, and the last entry of $v$ is $\psi^*$. Hence $a_{i+1,k}=\cF_y\psi^{(i)}v_k=B_i(r)a_{1k}$. The entries $k\ge2$ of $v'=-vU$ read $v_{k,x}=-v_{k-1}+u_{k-1}v_p$. Multiplied by $\cF_y\psi$, with $k=p-j$, this is $M_{j+1}=rM_j-M_{j,x}+u_{p-j-1}M_0$. These identities extend meromorphically on each component with a generically simple eigenvalue.
+For a repeated characteristic factor there need be no simple sheet at all, as $P_m=L_p$ illustrates.
+
+(ii) $R(r)=z$ is $L_p\psi=z\psi$ divided by $\psi$, so $\psi^{-1}(L_p-z)\psi=Q_r\partial$. For a smooth $u$ with jet $w_u$ we have $w_u'=Uw_u+((L_p-z)u)\,e_p$, so $(vw_u)'=\psi^*(L_p-z)u$. Take $u=\psi h$ and write $vw_{\psi h}=\sum_{i=0}^{p-1}c_ih^{(i)}$, with $c_0=vw=1$. Then
+\[
+\sum_{i\ge1}(c_{i-1}+c_{i,x})\,h^{(i)}=\psi^*(L_p-z)(\psi h)=f\sum_{i\ge1}b_ih^{(i)}
+\]
+for every $h$, where $f=\psi\psi^*=a_{1p}/\cF_y$ by Theorem~\ref{thm:green}. So $fb_i=c_{i-1}+c_{i,x}$, with $c_p=0$, and the sum $Q_r^*f=\sum_i(-\partial_x)^{i-1}(c_{i-1}+c_{i,x})$ telescopes to $c_0=1$. At $P_\infty$, $r=\zeta(1+O(\zeta^{-1}))$ by the lemma in the proof of Theorem~\ref{thm:sigma}, and $f$ has the stated form by Theorem~\ref{thm:diff}(i). In $R(r)$ the coefficient $r_k$ of $\zeta^{-k}$ in $r$ ($k\ge0$) first appears in the term $\zeta^{p-1-k}$, with the factor $p$, since $u_{p-1}=0$ and each $x$-derivative lowers the order. So $r_0=0$, and $r_k$ is determined by $r_0,\dots,r_{k-1}$. In the same way $b_1=p\zeta^{p-1}+O(\zeta^{p-2})$ and $b_kf=O(\zeta^{1-k})$, so the coefficient of $\zeta^{-s}$ in $Q_r^*f-1$ is $K_s$ plus terms in $K_1,\dots,K_{s-1}$. This proves uniqueness and the weights. The first coefficients are $r_1=-u_{p-2}/p$, $b_1=p\zeta^{p-1}-u_{p-2}\zeta^{p-3}+O(\zeta^{p-4})$ and $(-\partial_x)^{k-1}(b_kf)=O(\zeta^{-3})$ for $k\ge2$ (because $r_0=0$), which give $K_1=0$ and $K_2=u_{p-2}/p$. For $p=4$ the recursion gives $K_3=\tfrac12(u_1-u_{2,x})$ and $K_4=\tfrac34u_0-\tfrac3{32}u_2^2+\tfrac1{16}u_{2,xx}-\tfrac38u_{1,x}$, which are solved as stated.
+
+(iii) Divide \eqref{eq:anyp} by $\cF_y$ and expand at $P_\infty$ in $\kappa=\zeta^{-1}$. As in the proof of Theorem~\ref{thm:diff}(i), the leading term at $P_\infty$ is that of zero potentials, for which $y^p=z^m$ and $\cF_y=py^{p-1}$; since $\varphi_k$ has weight $2g-1-k$, this gives $\varphi_k\,dz/\cF_y=\zeta^{-k-1}(1+O(\zeta^{-1}))\,d\zeta$, that is, $du_k=\kappa^{k-1}(1+O(\kappa))\,d\kappa$ as in \eqref{eq:du}, and $c_{k,k}=1$; in the same way $e_0=1$. The coefficient of $\zeta^{-s}$ is the formula for $K_s$, and $K_1=0$ gives $e_1=0$. For $s=2$ only $k=1$ contributes, so $K_2=e_2-\wp_{11}$, and (ii) gives $u_{p-2}$. For $p=4$ use (ii), with $\wp_{1k,x}=\wp_{11k}$ by the shift in the proof of Theorem~\ref{thm:sigma}, which does not depend on $p$.
+\end{proof}
+
+For $p=3$, $K_{l+1}=f[l]$ by Proposition~\ref{thm:tau}(iii), and (iii) contains Theorem~\ref{thm:hier}(ii) at $t=0$; the formula for $u_{p-2}=q_1$ is $q_1=3e_2-3\wp_{11}$, as there. For $p=4$ it is the expected one: Nakayashiki \cite{Na} showed that $\sigma$ is a tau function of the KP hierarchy, and England and Eilbeck \cite[Theorem 8.1]{EE} showed that $\wp_{gg}$ in their numbering, which is $\wp_{11}$ in ours (their $u_g$ has weight one), satisfies a KP equation for every $(n,s)$-curve with $n\ge4$. They work with the curve alone, with no operator $L_4$, so the formulas for $u_1$ and $u_0$ are not in \cite{EE}.
+
+\emph{Residues in every order.} For the formal coefficients of (ii), even without a commuting operator,
+\[
+ K_{s+1}=\res L_p^{s/p}\quad(s\ge0),\qquad K_{jp+1}=0\quad(j\ge0).
+\]
+To verify the normalization, write $L_p=W\partial^pW^{-1}$ with $W=1+O(\partial^{-1})$
+and set $\Psi=We^{x\zeta}$, $\Psi^\dagger=(W^{-1})^*e^{-x\zeta}$.
+By \cite[(4.15), (5.6)--(5.7)]{Il},
+\[
+ D=\Psi\Psi^\dagger=1+\sum_{s\ge0}(\res L_p^{s/p})\zeta^{-s-1}.
+\]
+Now $\Psi_x/\Psi=r$ by formal uniqueness. Taking the adjoint of
+$\Psi^{-1}(L_p-z)\Psi=Q_r\partial$ gives $\partial_x(Q_r^*D)=0$
+since $L_p^*\Psi^\dagger=z\Psi^\dagger$. This holds for arbitrary coefficients:
+the dressing equation $L_pW=W\partial^p$ determines successive coefficients of $W$ by integration,
+with leading derivative multiplier $p$. But $Q_r^*D$ has differential polynomial coefficients,
+since the monic $p$th root with leading term $\partial$ is obtained by algebraic recursion.
+Only constants have zero total derivative in the free jet algebra. Setting all $u_j$ with $j<p$ to zero
+therefore gives $Q_r^*D=p\zeta^{p-1}$ identically. By (ii), $D=p\zeta^{p-1}f$.
+The vanishing follows because integer powers are differential operators.
+For $1\le s<p$ the term in $u_{p-s-1}$ is $(s/p)u_{p-s-1}$, with the rest involving only
+higher coefficients and their derivatives: weight $s+1$ allows only this linear occurrence,
+and constant coefficients give its multiplier by the binomial expansion.
+
+% Status 2026-12-26, Codex after Claude. Iliev (4.15), (5.6) and the following residue
+% computation checked. The identification with the normalized Q equation and the
+% flow paragraph after Theorem 8.1 await independent review. No priority claim.
+% check_residue_orders.py tests variable coefficients exactly through s=8 for
+% p=2,3,5,6,7, including the triangular multiplier. It does not test the flows.
+
+Proposition~\ref{prop:anyp} determines the Green differential on the curve. Here we recover the coefficients of $L_p$ from that differential.
+
+The ratio $r$ may have poles at zeros of $\psi$. Section~\ref{sec:rows} replaces it by $p-2$ smooth companions of $f$ and gives polynomial equations for these $p-1$ functions.
+
+\subsection*{When do the inversion polynomials determine the divisor?}
+For a finite point $P$ put $F_P=(z-z(P))_0$, the whole fibre with
+ramification multiplicities. Write $\ell(A)=\dim\mathcal L(A)$.
+
+\begin{proposition}\label{prop:invfibre}
+Let $z$ have pole divisor $pP_\infty$, $p\ge2$, on a smooth curve of genus $g$
+with canonical divisor $(2g-2)P_\infty$. Let $D$ be an effective nonspecial
+divisor of degree $g$ away from $P_\infty$. Put
+\[
+ W_j=\mathcal L((2g+j)P_\infty-D).
+\]
+Then $W_{p-2}$ has dimension $p-1$. The common finite zero divisor of a
+basis, taking the minimum of the orders at each point, is
+\[
+ D+\sum_{P\ne P_\infty} b_P P,\qquad
+ b_P=\max\{b\in\mathbb Z_{\ge0}: b(F_P-P)\le D\}.
+\]
+Adjoining any element of $W_{p-1}$ of pole order $2g+p-1$ gives common
+zero divisor exactly $D$.
+\end{proposition}
+
+\begin{proof}
+Since $\ell(D)=1$, $\ell(D+jP)=j+1$ for finite $P$ and $j\ge0$ by
+Riemann--Roch. Also $\ell(D-kP_\infty)=0$ for $k>0$. Thus $\dim W_j=j+1$
+for $j\ge0$. For $b\ge1$, Riemann--Roch gives
+\[
+ \ell((2g+p-2)P_\infty-D-bP)=p-1-b+\ell(D+bP-F_P).
+\]
+There are at least $b$ extra zeros at $P$ precisely when
+\[
+ \mathcal L(D+bP-F_P)=\mathcal L(D+(b-1)P),
+\]
+since the left space lies in the right one and the right has dimension $b$.
+If $D+bP\ge bF_P$, the left space contains $(z-z(P))^{-j}$,
+$0\le j<b$, giving equality. Conversely, suppose there are at least $b$
+extra zeros. By induction $D+(b-1)P\ge(b-1)F_P$, trivially for $b=1$.
+Hence $(z-z(P))^{1-b}$ is in the right space and so in the left.
+This gives $D+bP\ge bF_P$.
+
+An extra zero of $W_{p-1}$ at $P$ would similarly give a nonzero
+$h\in\mathcal L(D+P-(p+1)P_\infty)$. Then $1,h,zh$ would be independent
+in $\mathcal L(D+P)$, since the last two vanish at infinity. This
+contradicts $\ell(D+P)=2$.
+\end{proof}
+
+For Proposition~\ref{prop:anyp} the entries of the first row, starting
+at the right, have successive pole orders $2g,\ldots,2g+p-1$ and vanish
+on $\Dd(x)$. Thus the first $p-1$ in this order span $W_{p-2}$.
+For $p=3$ these are, up to normalization, the two inversion polynomials
+\eqref{eq:R1} and \eqref{eq:R2}. Bernatska and Kopeliovich
+\cite[Definition 2, Lemmas 3 and 5, Theorem 4]{BKtri} single out the
+condition excluding two points in the same trigonal fibre. The distinction
+matters in applying \cite[Theorems 1, 3 and 4]{BL} to repeated projections.
+The determinant in the proof of \cite[Theorem 1]{BL} counts projected
+points with multiplicities. At a rank drop it need not specify the points
+above them.
+
+Indeed, on $y^3-y=z^4-z$, take $(1,0)$ and any two of $(0,-1),(0,0),(0,1)$.
+The curve is smooth since the two polynomials have disjoint critical values.
+Each divisor is nonspecial by evaluation of $1,z,y$. All three give the
+same normalized polynomials $z(z-1)$ and $2zy$ by interpolation.
+Their determinant in $1,y$ is $2z^2(z-1)$, but all three points over zero
+solve both equations. The vanishing on $D$ proved before
+Theorem~\ref{thm:sigma} is all that its proof requires.
+
+\subsection*{A trace formula without spatial derivatives}
+
+In Example~2 of \cite[pp.~1661--1662]{Br02}, Brezhnev asks for a compact
+expression for the constant coefficient $v$ of $\partial^3+u\partial+v$
+in terms of the divisor coordinates alone. Here $u=q_1$ and
+$v=q_0+q_{1,x}/2$. Combining the first inversion polynomial with the first
+trace identity of \cite[Lemma~6.5]{DGU1} gives such an expression.
+For the other coefficient, Brezhnev \cite[(15)]{Br10} gives a rational
+formula for $u$ in the two divisor coordinates without derivatives, for the
+genus-four reduction $\partial^3+u\partial-\frac12u_x$.
+We keep the integration constants since the origin of the $z$-coordinate
+matters.
+
+\begin{corollary}\label{cor:divisortrace}
+Suppose $m=3n+\varepsilon$, $n\ge1$, and the curve is nonsingular.
+Use the trace-free monic normalization of Section~\ref{sec:bsq}.
+Write $M=\sum_{P}\Dd(x)(P)z(P)$ and let $R=F_my+\alpha_m$ be the
+first inversion polynomial. Denote the coefficients of $z^{n-1}$ in
+$F_m,G_m$ by $f_1,g_1$, respectively.
+\begin{enumerate}
+\item[(i)] For $\varepsilon=1$ write $g_1=q_0/3+d_1$ and set
+$B=[z^{2n-1}]R$. Then
+\[
+ v=6B+3M-3d_1.
+\]
+\item[(ii)] For $\varepsilon=2$ write $h=[z^n]G_m$ and
+$f_1=(2q_0+hq_1)/3+c_1$. Set $A=[z^{2n}]R$ and
+$B=[z^{n-1}y]R$. Then
+\[
+ v=6(B-hA)+3M+3h^3+3c_1.
+\]
+\end{enumerate}
+Here $d_1,h,c_1$ are the fixed constants of the recursion in
+\cite[(5.2)--(5.4)]{DGU1}. The formulas include coincident projections
+and ramification, with divisor multiplicities.
+\end{corollary}
+
+\begin{proof}
+The leading monomial of $R$ is $z^{2n}$ in (i) and $z^ny$ in (ii).
+All other terms have weight at most $2g-2$, with $g=m-1$.
+They are determined by requiring $R$ to vanish on $\Dd(x)$ with its
+multiplicities. Indeed the difference of two such polynomials times
+$dz/\cF_y$ would be a holomorphic differential vanishing on the
+nonspecial divisor, as in the proof of Theorem~\ref{thm:sigma}.
+Thus the indicated coefficients require only linear interpolation
+in local parameters.
+
+For clarity the first trace identities \cite[(6.60)--(6.61)]{DGU1} are
+\[
+ M=\tfrac16q_{1,x}-q_0+
+ \begin{cases}
+ -3d_1,&\varepsilon=1,\\
+ h^3-3c_1,&\varepsilon=2 .
+ \end{cases}
+\]
+They continue to hold with multiplicities by Theorem~\ref{thm:diff}(iii).
+Indeed, put $F=F_m$ and $W=G_m-F_x/2$. Then
+$\Delta=W^2J_{23}+WF(J_{33}-J_{22})-F^2J_{32}$ by \eqref{eq:krylov}.
+Its two highest coefficients give the displayed identities by
+$J_{23}=G_m+F_x/2$, $J_{33}-J_{22}=G_{m,x}+F_{xx}/2$ and
+\[
+ J_{32}=(z-q_0-q_{1,x}/6)F-q_1G_m-q_1 F_x/6-F_{xxx}/6-G_{m,xx}.
+\]
+In (i), $G_m$ is monic of degree $n$ and $\deg F_m\le n-1$, so
+\eqref{eq:alpha} gives $B=2g_1$. In (ii), $F_m$ is monic of degree $n$
+and $\deg G_m\le n$, giving $A=h^2+q_1/3$ and $B=f_1$.
+Eliminating $q_{1,x}$ and $q_0$ gives the two assertions.
+\end{proof}
+
+In Brezhnev's example $m=4$ and the commuting bundle is three times
+\eqref{eq:P} with $F=u/3$, $G=z+q_0/3+c/3$. Thus his coordinates are
+$(\gamma_k,\mu_k)=(z_k,3y_k)$. Write
+$R=z^2+Bz+(u/9)\mu+C_0$. When the three projections are distinct,
+interpolate $\mu_k=a\gamma_k^2+b\gamma_k+d$. Then $a=-9/u$,
+$b/a=B$, and
+\[
+ v=6b/a+3(\gamma_1+\gamma_2+\gamma_3)-c.
+\]
+The leading sign agrees with \cite[p.~4]{Br01} and the interpolation
+sum for $9/u$ in \cite[p.~1662]{Br02}. The preceding display for $\mu_k$
+in the latter prints the opposite leading sign. The formula using $B$
+still works at $u=0$, when interpolation of $\mu$ as a function of $z$
+can fail.
+
+The extra sum $M$ cannot in general be dropped, even if the curve is known.
+On $y^3-y=z^4-z$ as in the example after Proposition~\ref{prop:invfibre}, take the two divisors
+\[
+ (0,0)+(0,1)+(1,1),\qquad (1,0)+(1,1)+(0,1).
+\]
+Evaluation of $1,z,y$ is invertible in each case, so both are nonspecial
+and Theorem~\ref{thm:ivp} realizes them. Both give $R=z(z-1)$ by
+interpolation. Here $d_1=0$ since $T_4$ has no cubic term.
+The two sums $M$ are $1$ and $2$, so $v$ is respectively $-3$ and $0$.
+
+Even the pair $(R,M)$ does not determine its own $x$-derivative.
+Take $(0,0)+(0,s)+(1,s)$ for $s=\pm1$. Again both divisors are
+nonspecial, with $R=z(z-1)$ and $M=1$. Thus $F=0$, $G=z-1/2$
+and $F_x=q_{1,x}/3=-1$ by the first trace identity.
+Since $J_{12}=z$, at $z=0$ the omitted eigenvalue is $J_{11}=-s$,
+while at $z=1$ the eigenvector for $s$ has its first two entries zero,
+so $J_{33}=s$. The row recursion gives $J_{11}=F_{xx}/6-G_x$
+and $J_{33}=F_{xx}/6+G_x$, hence $F_{xx}=0$ and $G_x=s$.
+Consequently \eqref{eq:alpha} and the trace identity give
+$R_x=s(2z-1)-y$ and $M_x=-3s$.
+
+\section{The time-dependent hierarchy}\label{sec:hier}
+In \cite{DGU2} the algebro-geometric solutions of the stationary equations and of the time-dependent flows are written with the Riemann theta function. In terms of $\sigma$ the same solutions have a shorter form, in which every constant is a polynomial in the coefficients of the curve. Here $m\ge2$, $3\nmid m$, $T_m$ is monic of degree $m$ with zero coefficient at $z^{m-1}$,
+and $\deg S_m\le\lfloor 2m/3\rfloor$. For $m=2$ the sole gap is $1$. In that case omit
+$\partial_{u_2}$ and set the absent $\wp_{12}$ term equal to zero. Expand at $P_\infty$, in the parameter $\kappa=z^{-1/3}$,
+\begin{equation}\label{eq:expand}
+du_k=\sum_{r\ge k}c_{k,r}\,\kappa^{r-1}\,d\kappa,\qquad \frac{\varphi_{2g}\,dz}{\cF_y}=-\sum_{j\ge0}e_j\,\kappa^{j-2}\,d\kappa ,
+\end{equation}
+so that $c_{k,k}=1$ and $e_0=1$. Put $c_{k,r}=0$ for $r<k$ and $U_r=(c_{k,r})_k\in\C^g$, where $k$ runs over the gaps. The $c_{k,r}$ and $e_j$ are polynomials with rational coefficients in the coefficients of $S_m$ and $T_m$, homogeneous of weights $r-k$ and $j$. They are found by solving $\cF=0$ for $y$ as a series in $\kappa$.
+
+\begin{theorem}\label{thm:hier}
+Let $[P_m,L_3]=0$ with a nonsingular curve. Evolve the commuting pair by finitely many
+homogeneous Lax flows, so $\partial_{t_r}L_3=[\hat P_r,L_3]$ as in \eqref{eq:flows},
+$\partial_{t_r}P_m=[\hat P_r,P_m]$ and $t_1=x$. The time derivatives for additional
+indices mean the corresponding hierarchy derivations as in Proposition~\ref{thm:tau}. Then
+\begin{enumerate}
+\item[(i)] $u(\Dd(t))=u_0+\sum_rt_rU_r$. Here $U_1=(1,0,\dots,0)$, and $U_r=0$ if $3$ divides $r$.
+\item[(ii)] For every $r\ge1$ that is not divisible by $3$,
+\begin{equation}\label{eq:hier}
+f[r]=\partial_x\partial_{t_r}\log\tau=e_{r+1}-\sum_kc_{k,r}\,\wp_{1k}(u)=e_{r+1}+\partial_x\partial_{t_r}\log\sigma\Bigl(u_0+\sum_st_sU_s\Bigr).
+\end{equation}
+In particular
+\[
+q_1=3e_2+3\,\partial_x^2\log\sigma(u),\qquad q_0=\tfrac32e_3+\tfrac32\,\partial_x\partial_{t_2}\log\sigma(u),\qquad \partial_{t_2}=\partial_{u_2}+c_{1,2}\,\partial_{u_1} .
+\]
+\item[(iii)] If $m=3n+1$, then $c_{1,2}=e_3=0$, and $3e_2=s$ is the coefficient of $z^{2n}$ in $S_m$. If $m=3n+2$ and $s_*$ is the coefficient of $z^{2n+1}$ in $S_m$, then $c_{1,2}=\tfrac13s_*$, $e_2=-\tfrac19s_*^2$ and $e_3=-\tfrac4{81}s_*^3$, so that
+\[
+q_1=-3\wp_{11}-\tfrac13s_*^2,\qquad q_0=-\tfrac32\wp_{12}-\tfrac12s_*\wp_{11}-\tfrac2{27}s_*^3 .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Transport a common eigenfunction by $\partial_{t_r}\psi=\hat P_r\psi$ as in \cite{DGU2}.
+On jets these are compatible linear systems by the Lax equations and the commutation
+calculation in Proposition~\ref{thm:tau}. In particular the matrices $J$ are conjugate along
+the flows, and the finite divisor of the ratio of first coordinates is $\Dd(t)-\Dd(t^0)$.
+At infinity $(\hat P_r\psi)/\psi=\zeta^r+O(\zeta^{-1})$. Indeed the jet ratios have
+Laurent expansions there, and formally the monic cube root of $L_3$ acts on this branch
+by $\zeta$. To see this, divide by the exponential $e^{x\zeta}$ as in the shift proof of
+Theorem~\ref{thm:sigma}. On Laurent amplitudes the conjugated root has leading term
+$\zeta$, so the other factor in the difference of cubes has invertible leading term
+$3\zeta^2$. The negative part of $L_3^{r/3}$ contributes only negative powers.
+Thus the quotient has exponential factor $\exp\sum_r(t_r-t_r^0)\zeta^r$ times a unit.
+The residue computation in the proof of Theorem~\ref{thm:sigma}, now with $d\zeta^r=-r\kappa^{-r-1}d\kappa$, gives the shift $\sum_r(t_r-t_r^0)c_{k,r}$ of $u_k$. If $r=3j$, then $c_{k,r}$ is the residue at $P_\infty$ of $z^j\,du_k$. This differential has no other pole, so the residue is zero.
+
+(ii) The flows do not change the curve. Thus \eqref{eq:main1} holds at every regular time by the first-row argument,
+which needs no normalization of $S_m$ and includes $m=2$ by Proposition~\ref{prop:anyp}. Hence $\Omega(x)=\varphi_{2g}\,dz/\cF_y+\sum_k\wp_{1k}(u)\,du_k$. On the other hand, by Theorem~\ref{thm:conv} and Proposition~\ref{thm:tau}(iii),
+\[
+\Omega(x)=f\,dz=-\sum_{j\ge2}a_j\,\kappa^{j-4}\,d\kappa,\qquad a_{r+3}=f[r] .
+\]
+Comparing the coefficients of $\kappa^{r-1}\,d\kappa$ with \eqref{eq:expand} gives the first equality in \eqref{eq:hier}. The second follows from (i), since $\partial_x=\partial_{u_1}$ and $\partial_{t_r}=\sum_kc_{k,r}\partial_{u_k}$. The potentials are $q_1=3f[1]$ and $q_0=\tfrac32f[2]$. The coefficient of $\kappa^{-1}d\kappa$ gives $e_1=a_3=0$.
+
+(iii) Put $y=\kappa^{-m}Y$. If $m=3n+2$, then $Y^3+s_*\kappa Y=1+O(\kappa^4)$, so $Y=1-\tfrac13s_*\kappa+\tfrac1{81}s_*^3\kappa^3+O(\kappa^4)$, and $du_1=3\,d\kappa/(3Y^2+s_*\kappa+\cdots)$, $\varphi_{2g}\,dz/\cF_y=-3Y\kappa^{-2}d\kappa/(3Y^2+s_*\kappa+\cdots)$. Expanding gives the three constants. If $m=3n+1$, then $Y=1-\tfrac13s\kappa^2+O(\kappa^4)$, and the same computation gives $e_2=\tfrac13s$; there are no coefficients of weights one and three.
+\end{proof}
+
+So every flow of the hierarchy is a straight line on the Jacobian, in a direction that is read off from the expansion of the holomorphic differentials at $P_\infty$, and each $f[r]$ differs from a second logarithmic derivative of $\sigma$ by a constant. The theta function representation in \cite{DGU2} contains the same information in terms of a homology basis: the periods of the normalized differentials of the second kind give the directions, and the vector of Riemann constants enters the argument. None of these appear in Theorem~\ref{thm:hier}, since $\sigma$ does not depend on the homology basis. For numerical values one still writes $\sigma$ as an exponential factor times a theta function, as in the proof of Proposition~\ref{R-prop:conj} of \cite{Rpaper}. By \eqref{eq:hier}, $\tau$ and $\sigma(u_0+\sum t_sU_s)$ differ by the exponential of a quadratic form in the times, as far as derivatives containing $x$ are concerned; the full statement is in \cite{Na}.
+
+\emph{Other orders.} Under the hypotheses of Proposition~\ref{prop:higher}(iii), with $u_{p-1}=0$,
+transport the pair by $B_r=(L_p^{r/p})_+$, so that $\partial_{t_r}A=[B_r,A]$ for $A=L_p,P_m$.
+At regular times, with $t_1=x$ and $U_r=(c_{k,r})_k$,
+\[
+ u=u_0+\sum_rt_rU_r,\qquad
+ \res L_p^{r/p}=e_{r+1}+\partial_x\partial_{t_r}\log\sigma(u),\qquad r\ge1 .
+\]
+Indeed the compatibility calculation in (i) uses only that the full powers commute and the negative
+parts form a Lie algebra. On the formal eigenfunction $B_r\Psi/\Psi=\zeta^r+O(\zeta^{-1})$
+by the dressing above. The jet transport and residue argument of (i) thus give the same shift,
+with $U_{pj}=0$ by the residue of $z^jdu_k$. Now apply Proposition~\ref{prop:higher}(iii)
+and the residue identity following it, using $U_1=(1,0,\dots,0)$.
+
+With $t=t_2$, the flow \eqref{eq:flows} is $\partial_tq_1=2q_{0,x}$, $\partial_tq_0=-\tfrac16q_{1,xxx}-\tfrac23q_1q_{1,x}$, so that
+\begin{equation}\label{eq:bsq}
+3\,\partial_t^2q_1+q_{1,xxxx}+2(q_1^2)_{xx}=0 .
+\end{equation}
+
+For the flow $t_2$, part (iii) can be compared with \cite{BEL00}. The curve there is $y^3-P_1y-P_0=0$, so $P_1=-S_m$. Equation (5.1) of \cite{BEL00} states that $U=2\wp_{11}$, as a function of the variables $\xi$ and $\eta$ of weights one and two, satisfies
+\[
+3U_{\eta\eta}+(U_{\xi\xi\xi}-6UU_\xi)_\xi-a\,U_{\xi\eta}-b\,U_{\xi\xi}=0,
+\]
+where $a=0$ and $b=-4s$ if $m=3n+1$, and $a=-2s_*$ and $b=s_*^2$ if $m=3n+2$. Put $\partial_t=\partial_\eta-\tfrac16a\,\partial_\xi$ and $\tilde U=U+\tfrac16b+\tfrac1{72}a^2$. Then $3\tilde U_{tt}+(\tilde U_{\xi\xi\xi}-6\tilde U\tilde U_\xi)_\xi=0$, which is \eqref{eq:bsq} for $-\tfrac32\tilde U$. In both cases $\partial_t$ is $\partial_{t_2}$ of part (ii), and $-\tfrac32\tilde U$ is $q_1$ of part (iii). (Our $u$ is $-v$ in the notation of \cite{BEL00}; this changes neither the equation nor the line.) So for $q_1$ and the flow $t_2$, part (iii) is contained in \cite{BEL00}, and the agreement is a check of the constants. The formula for $q_0$ and the flows $t_r$ with $r\ge4$ are not given there: the authors state that the relations of higher weight between the $\wp$-functions lead to the Boussinesq hierarchy, and leave the details to later publications.
+
+For example, let $\mathbf e_k$ be the unit vector that belongs to the gap $k$, and let $s_2$ be the coefficient of $z^2$ in $S_m$. For $m=4$ we get $U_2=\mathbf e_2$, $U_4=\tfrac13s_2\mathbf e_2$ and $U_5=\mathbf e_5-\tfrac19s_2^2\mathbf e_1$. For $m=5$ with $s_*=0$ we get $U_2=\mathbf e_2$, $U_4=\mathbf e_4$ and $U_5=\tfrac13s_2\mathbf e_1$. That $U_m$ is a combination of the $U_r$ with $r<m$ expresses that the flow of $P_m$ is stationary.
+
+\subsection*{The initial value problem for complex-valued data}
+For the Toda and Ablowitz--Ladik hierarchies, Gesztesy, Holden, Michor and Teschl \cite{GHT,GHMT} solved the algebro-geometric initial value problem for complex-valued initial data. The Dirichlet points may then collide or go to infinity, so the Dubrovin equations break down. They replaced these equations by a first-order system for the symmetric functions of the points, and showed that the solution is global in time for a set of initial divisors of full measure. For the continuous models in the book of Gesztesy and Holden \cite{GH} (the KdV, sine-Gordon, AKNS and Camassa--Holm hierarchies and the classical massive Thirring system; see Theorem 1.48 there for KdV) and for the Camassa--Holm hierarchy in \cite{GH03}, the solution is constructed locally, on an open connected set where the points stay distinct; the notes to Appendix F of \cite{GH} refer to work of Birnir (1986--87) on desingularized Dubrovin equations for complex-valued periodic KdV solutions. We found no statement of the kind of (ii) and (iii) below in \cite{GH}. The book does not treat the Boussinesq hierarchy of $L_3$: its preface leaves it, with the Gelfand--Dickey hierarchies, to a later project. In the Boussinesq case Theorems~\ref{thm:sigma} and~\ref{thm:hier} give the corresponding statement directly. The symmetric functions are the coefficients $\wp_{1k}$, $\wp_{2k}$ of $F_m$ and $G_m$, and collisions play no role. Since $x$ and $t$ are both continuous, singularities cannot be avoided in general, but they are as simple as possible.
+
+\begin{theorem}\label{thm:ivp}
+Let $\cF=y^3+S(z)y-T(z)$ define a nonsingular curve, with the coefficient of $z^{m-1}$ in $T$ equal to zero, let $\Dd_0$ be a nonspecial effective divisor of degree $g$ that does not contain $P_\infty$, let $u_0=u(\Dd_0)$, and let $r\ge1$ with $3\nmid r$. Put $u(x,t)=u_0+(x-x_0)U_1+(t-t_0)U_r$ and define $q_1,q_0$ by the formulas of Theorem~\ref{thm:hier}(ii).
+\begin{enumerate}
+\item[(i)] $q_1$ and $q_0$ are meromorphic on $\C^2$. For each $t$ they are a stationary solution with the curve $\cF$, they solve the flow $t_r$, and at $(x_0,t_0)$ the divisor is $\Dd_0$. Every solution with these properties that is holomorphic on a connected open set $V\subset\C^2$ containing $(x_0,t_0)$ agrees with $q_1,q_0$ on $V$.
+\item[(ii)] For $u_0$ outside a set of measure zero, the set $Z=\{(x,t)\in\R^2:\sigma(u(x,t))=0\}$ of real singular points is closed and discrete in $\R^2$. At each $(x_*,t_*)\in Z$ the derivative $\partial_x\sigma(u)$ is nonzero, so that $q_1(x,t_*)=-3(x-x_*)^{-2}+O(1)$, and $\sigma\circ u$, as a map from $\R^2$ to $\R^2$, has winding number $\pm1$ around $(x_*,t_*)$.
+\item[(iii)] For $u_0$ outside a set of measure zero, $q_1(\cdot,t_0)$ and $q_0(\cdot,t_0)$ have no poles on $\R$.
+\end{enumerate}
+Since the Abel map from divisors of degree $g$ to the Jacobian is birational, ``outside a set of measure zero'' may equally be read in the space of initial divisors.
+\end{theorem}
+
+\begin{proof}
+(i) \emph{Existence near the initial point.} We give the inverse construction, following
+Krichever \cite[Lemma 1.1 and Theorem 1.1]{Kr77}. Write
+$\Xi=(x-x_0)\zeta+(t-t_0)\zeta^r$ with $\zeta=\kappa^{-1}$ (for $r=1$ the two
+translations add). Take the degree-$g$ line bundle whose sections away from infinity are
+functions $\psi$ with poles bounded by $\Dd_0$ and whose expression near infinity is
+$e^{-\Xi}\psi$. At the initial point its space of sections is spanned by $1$, and no
+nonzero section vanishes at infinity. By semicontinuity and Riemann--Roch these properties
+persist locally. Hence there is a unique section with $e^{-\Xi}\psi=1+O(\kappa)$, holomorphic
+in the parameters by cohomology and base change \cite[Theorem 6.7.4 and Corollary 6.7.12]{Gui}.
+Here the projection from the product with the compact curve is proper and the glued
+line bundle is flat over the smooth parameter domain.
+
+The functions $\partial_x^j\psi$, after removal of $e^{\Xi}$, start with $\zeta^j$.
+For $a=z,y$ successively cancel the nonnegative powers of $e^{-\Xi}a\psi$ by these functions.
+The remainder is a section vanishing at infinity, hence zero. This gives monic operators
+$L_3,P_m$ with eigenvalues $z,y$. The $\partial^2$ coefficient of $L_3$ vanishes since
+$e^{-\Xi}(\partial_x^3-z)\psi=O(\zeta)$. The same cancellation gives
+$\partial_t\psi=\hat P_r\psi$, since the formal root argument in Theorem~\ref{thm:hier}(i)
+gives $e^{-\Xi}(\partial_t-\hat P_r)\psi=O(\zeta^{-1})$.
+The commutator and both Lax equations follow by applying the operators to $\psi$,
+since a nonzero differential operator cannot annihilate this family by its leading power at infinity.
+On a generic fibre these functions are nonzero and have distinct eigenvalues $y$
+for $P_m$. Hence the characteristic polynomial is $\cF$.
+
+The three entries of the jet $(\psi,\psi_x,\psi_{xx})$ in a local frame of the bundle have no common finite zero.
+Indeed $\psi,\dots,\partial_x^N\psi$ form a basis after allowing an additional pole
+$NP_\infty$ for $N$ large, by their distinct orders and Riemann--Roch. This enlarged system
+has no base point, again by Riemann--Roch. A common zero of the three entries would
+force all later ones to vanish by $L_3\psi=z\psi$. Hence these jets give a regular
+eigenvector frame, and the section divisor is the Dirichlet divisor, initially $\Dd_0$
+with its full multiplicities. Theorem~\ref{thm:hier} now identifies the local coefficients
+with the stated sigma formulas.
+
+\emph{Continuation.} Since $\sigma(u_0)\ne0$, the formulas are meromorphic on $\C^2$.
+To justify every fixed time slice, the bundle above has Abel class $u(x,t)$ relative to
+$gP_\infty$ by the same cut-surface computation as in Theorem~\ref{thm:hier}(i).
+Indeed Riemann--Roch always gives a nonzero section. If its expression at infinity
+vanishes to order $b$, the extra $b\,d\kappa/\kappa$ in the logarithmic differential
+contributes no residue after multiplication by the Abel integral vanishing there.
+Write $M_x$ for its twist by $-P_\infty$ at fixed $t$. Thus $\sigma(u(x,t))=0$
+exactly when $h^0(M_x)>0$. If this held for all $x$, choose a disc where this dimension
+is constant and minimal, and a holomorphic family of nonzero sections by base change.
+Shrink the disc so that the order $a$ at infinity of this family, measured in the frame of $M_x$, is constant.
+Differentiation in the outside frame acts near infinity by $\partial_x+\zeta$.
+Consequently the derivatives of orders $a,\ldots,a+N$ have distinct orders
+$0,-1,\ldots,-N$ there. They give $N+1$ independent sections of $M_x(NP_\infty)$,
+whose dimension for large $N$ is $N$ since $\deg M_x=g-1$. This contradiction
+excludes an entire singular slice. Wherever $\sigma(u)\ne0$ the normalized section
+construction applies, giving stationarity and the flow there and hence as meromorphic identities.
+
+\emph{Uniqueness.} On the initial slice the shift and trace formulas of
+Theorem~\ref{thm:hier} with just the spatial variable recover the same germ from $\Dd_0$.
+The flow \eqref{eq:flows} then determines all time derivatives inductively from the
+spatial germ. Holomorphic uniqueness and the identity principle on $V$ give the assertion.
+
+(ii) Let $\Theta\subset\C^g$ be the zero set of $\sigma$, $\Theta_{\rm reg}$ its smooth part and $\Theta_{\rm sing}$ the rest. By the Riemann singularity theorem $\Theta_{\rm sing}$ is a translate of $W^1_{g-1}$, which has dimension at most $g-3$ by Martens' theorem \cite{Ma}, in the form stated by Coppens \cite[Introduction]{Cop}: $\dim W^j_d\le d-2j$ for $2j\le d\le g-1+j$; here $j=1$, $d=g-1$ and $g\ge3$. (For $g=1$ the zeros of $\sigma$ are simple, and $\Theta_{\rm sing}$ is empty.) The image of $\R^2\times\Theta_{\rm sing}$ under $(x,t,\theta)\mapsto\theta-(x-x_0)U_1-(t-t_0)U_r$ has real dimension at most $2g-4$, so it has measure zero. The map $\Phi(x,t,\theta)=\theta-(x-x_0)U_1-(t-t_0)U_r$ on $\R^2\times\Theta_{\rm reg}$ goes between manifolds of the same real dimension $2g$, so by Sard's theorem almost every $u_0$ is a regular value. For such $u_0$, outside the first set, the points of $Z$ correspond to points of $\Phi^{-1}(u_0)$, and $\Phi$ is a local diffeomorphism there. So $Z$ is discrete, and it is closed as the zero set of a continuous function. That $d\Phi$ is onto at such a point means that the real-linear map $(a,b)\mapsto a\,\partial_{U_1}\sigma+b\,\partial_{U_r}\sigma$ from $\R^2$ to $\C$ is onto, since $d\sigma\ne0$ on $\Theta_{\rm reg}$. So $\partial_{U_1}\sigma=\partial_x(\sigma\circ u)\ne0$, the zero in $x$ is simple, and the winding number is the sign of the determinant of this map. The formula for $q_1$ follows from $q_1=3e_2+3\partial_x^2\log\sigma(u)$.
+
+(iii) The set of $u_0$ for which the line $u_0+\R U_1$ meets $\Theta$ is the image of $\R\times\Theta$, of real dimension at most $2g-1$.
+\end{proof}
+
+The theorem is a statement about generic complex initial data. The six zeros found in \cite[Section~\ref{R-sec:real}]{Rpaper} for a curve of Bernatska and Skrypnyk have winding number $-1$, as in (ii), although $u[K]$ is a special point. By \cite[Theorem~\ref{R-thm:real}]{Rpaper}, $Z$ is empty for the real solutions on curves with $g+1$ ovals.
+
+\section{Examples}\label{sec:four}
+
+\subsection*{The cases \texorpdfstring{$m=4$ and $m=5$}{m=4 and m=5}}
+For $\cF=y^3+(s_2z^2+s_1z+s_0)y-(z^4+t_2z^2+t_1z+t_0)$ the gaps are $1,2,5$, with $\varphi_1=y$, $\varphi_2=z$, $\varphi_5=1$, $\varphi_6=z^2$, $\varphi_7=zy$, and Theorem~\ref{thm:sigma} gives
+\[
+F_4=-\wp_{11},\qquad G_4=z-\tfrac12\wp_{12},\qquad
+\Omega(x)=\frac{z^2-\wp_{11}y-\wp_{12}z-\wp_{15}}{3y^2+s_2z^2+s_1z+s_0}\,dz .
+\]
+For $\cF=y^3+(s_2z^2+s_1z+s_0)\,y-(z^5+t_3z^3+t_2z^2+t_1z+t_0)$, of genus four, the gaps are $1,2,4,7$, with $\varphi_1=z^2$, $\varphi_2=y$, $\varphi_4=z$, $\varphi_7=1$, $\varphi_8=zy$, $\varphi_9=z^3$, and
+\[
+F_5=z-\wp_{12},\qquad G_5=-\tfrac12\wp_{22},\qquad
+\Omega(x)=\frac{zy-\wp_{11}z^2-\wp_{12}y-\wp_{14}z-\wp_{17}}{3y^2+s_2z^2+s_1z+s_0}\,dz .
+\]
+In both cases $q_1=-3\wp_{11}$ and $q_0=-\tfrac32\wp_{12}$ (for $m=4$ take $s_2=0$). The coefficients of $\alpha_m$, $S_m$, $T_m$ and $\beta_m$ then become relations between $\wp$-functions, so the stationary recursion generates the relations on the Jacobian for every $m$; conversely, \eqref{eq:system} with $f=\Omega(x)/dz$ is a system of differential equations for the $\wp_{1k}$. For $m=4$ this reproduces the relations for $s_1$ and $\wp_{15}$ found in \cite{EEMOP} by expanding the sigma function. For $m=5$ and the cyclic curve of Baldwin, Eilbeck, Gibbons and \^Onishi \cite{BEGO}, the numerator of $\Omega(x)$ is their inversion formula (4.8), and the recursion gives the relations for $Q_{4444}$, $Q_{3444}$ and $Q_{3344}$ of \cite[Proposition 7.1]{BEGO}, the first of which, differentiated twice, is \eqref{eq:bsq}. Here these relations hold for every $S_5$ without the term $z^3$, and the agreement is an independent check of Theorem~\ref{thm:sigma} and of \eqref{eq:main2} for $m=3n+2$. (The variables $u_1,u_2,u_5$ are $u_3,u_2,u_1$ in \cite{EEMOP}, and $u_1,u_2,u_4,u_7$ are $u_4,u_3,u_2,u_1$ in \cite{BEGO}.)
+
+\subsection*{The case \texorpdfstring{$m=2$}{m=2}}
+The simplest case is $m=2$, which was excluded in Theorem~\ref{thm:sigma} because $2$ is then not a gap. The curve is $y^3+s_0y=z^2+t_0$, of genus one, and $F_2=1$, $G_2=0$, $\alpha_2=\tfrac13q_1$. The formulas for $S_2$ and $T_2$ give $q_0=0$ and $q_1=-3\wp(x+c)$ with the Weierstrass function for $g_2=-4s_0$, $g_3=4t_0$. So $L_3=\partial^3-3\wp\,\partial-\tfrac32\wp'$ and $P_2=\partial^2-2\wp$, the Lam\'e operator. With $y=\wp(v)$, $z=\tfrac12\wp'(v)$ the numerator of the Green's function and the Green's differential are
+\[
+F_2\,y+\alpha_2=\wp(v)-\wp(x+c),\qquad \Omega(x)=\bigl(\wp(v)-\wp(x+c)\bigr)\,dv .
+\]
+The zeros $v=\pm(x+c)$ are the divisors $\Dd(x)$ and $\Dd^*(x)$. If the cubic $y^3+s_0y-t_0$ has three real roots, the curve has $g+1=2$ ovals. Then $c$ equal to the imaginary half-period puts the point of $\Dd(x)$ on the finite oval, and $q_1$ is real and bounded; for $c=0$ it is real with double poles. This is the case $g=1$ of Theorems~\ref{R-thm:real} and~\ref{R-thm:class} of \cite{Rpaper}.
+
+\section{A polynomial system and inversion formulas in arbitrary order}\label{sec:rows}
+
+\subsection*{One sheet, including its zeros}
+Fix $z$ and let $U$ be the companion matrix of Section~\ref{sec:J} for $L_p$,
+$p\ge2$, with smooth coefficients on an interval. Write
+\[
+ Db=b_x+bU,\qquad M(b)=
+ \begin{pmatrix} b\\ Db\\ \vdots\\ D^{p-1}b\end{pmatrix},
+ \qquad \tau(b)=\tr M(b)
+\]
+for a row $b$. A normalized pair consists of a column $w$ and a row $v$
+with $w_x=Uw$, $v_x=-vU$, $vw=1$. Thus $w$ is the jet of $\psi=w_1$,
+and $\psi^*=v_p$ solves the formal adjoint equation.
+
+\begin{theorem}\label{thm:rowclosure}
+Given $p-1$ smooth functions $b_2,\ldots,b_p=f$, put
+\[
+ b_1=\frac{1-\tau(0,b_2,\ldots,b_p)}p,\qquad
+ A(t)=\sum_{j=1}^p b_j t^{j-1},\qquad B(t)=\sum_{j=1}^p(Db)_j t^{j-1}.
+\]
+Then $b=\psi v$ for a normalized pair if and only if
+\begin{equation}\label{eq:rowwr}
+ A(t)B'(t)-A'(t)B(t)=0\qquad\text{identically in }t .
+\end{equation}
+These are $2p-3$ equations of degree at most two in the functions and
+their derivatives through order $p$. They require no conditions at zeros.
+The whole projector is $M(b)$.
+\end{theorem}
+
+\begin{proof}
+For a scalar $c$, $\tau(c e_1^T)=pc$, since the last possible nonzero
+entry of $D^i(c e_1^T)$ for $i<p$ is $c$ in position $i+1$.
+Thus the formula for $b_1$ is exactly $\tau(b)=1$.
+If $b=\psi v$, then $D^i b=\psi^{(i)}v$, so $M(b)=wv$, of trace one,
+and \eqref{eq:rowwr} holds.
+
+Conversely the polynomial Wronskian vanishes just when the two rows
+$b,Db$ are dependent. Indeed if $A\ne0$ then $(B/A)'=0$.
+The set where $b\ne0$ is dense since a zero interval contradicts $\tau(b)=1$.
+Locally on this set $Db=r b$ for a smooth $r$. Take a nonvanishing
+solution of $\psi_x=r\psi$ and put $v=b/\psi$. Then $v_x=-vU$ and,
+with $w$ the jet of $\psi$, $M(b)=wv$. Differentiation gives
+\[
+ 0=(vw)_x=v_p(L_p-z)\psi .
+\]
+If $v_p$ vanished on an interval, the dual equations read backwards
+would give $v=0$ there. Thus $w_x=Uw$ by continuity.
+
+It follows that $M(b)^2=M(b)$ and $M(b)_x=[U,M(b)]$ on a dense set,
+hence everywhere. At one point factor the trace-one projector as $wv$.
+Evolve the two factors by the linear equations. Uniqueness for the
+commutator equation gives this factorization on the whole interval.
+\end{proof}
+% Status, Codex, 20 December 2026. Proved above. check_row_closure.py:
+% p=2 identity and p=2..8 free zeros, ODE jets and coefficient counts.
+% The converse rests on the proof. Classical Wronski map [EG].
+% Priority of the differential system not checked.
+
+On a simple sheet take $b_j=[\adj(y-J)]_{1j}/\cF_y$ by
+Theorem~\ref{thm:green}. Selection by decay and summation over sheets
+are separate steps. For $p=2$, $u_1=0$, this gives the equation after
+Theorem~\ref{thm:nonlin}. For $p=3$, $u_2=0$, $h=b_2+f_x/2$,
+so three polynomial equations in the same two functions suffice even on
+intervals where $h=0$. For $p=4,5$ the counts are five and seven.
+
+The count is sharp for a pointwise test of dependence of two arbitrary
+complex rows by fixed linear combinations of their minors. The coefficients
+in \eqref{eq:rowwr} are such combinations, the classical Wronski map
+\cite[Section~1]{EG}. Nonzero wedges up to scale form the Grassmannian
+of two-planes in $\C^p$, of dimension $2(p-2)$ by its matrix charts.
+Any $2(p-2)$ hyperplanes have a common point on it by the projective
+dimension theorem \cite[Tag 0B2R]{Stacks}. This argument gives no lower
+bound for differential systems. If $f$ is only assumed not to vanish identically, $p-1$ equations suffice
+(Proposition~\ref{prop:pivots}).
+
+\subsection*{The inversion polynomials from the same row}
+Assume now the hypotheses of Proposition~\ref{prop:anyp} and $u_{p-1}=0$.
+Write $a_{ij}=[\adj(y-J)]_{ij}$, $d\lambda=dz/\cF_y$, $M_j=a_{1,p-j}$
+as in Proposition~\ref{prop:higher}, and
+\[
+ A(P)=\int_{P_\infty}^Pdu=\sum_{s\ge1}V_s\kappa^s/s,\qquad
+ \kappa=1/\zeta,\quad \zeta^p=z .
+\]
+Thus $(V_s)_k=c_{k,s}$, $V_1=e_1$. Write a vector index on $\wp$ for
+contraction in that index. Use the sigma function of
+Proposition~\ref{prop:anyp}, with any fixed symmetric completion.
+
+\begin{proposition}\label{prop:rowinversion}
+For $1\le s\le p-1$ there is a unique differential $\eta_s$ obtained
+from $M_{s-1}\,d\lambda$ by subtracting a linear combination of the
+preceding entries $M_j\,d\lambda$, $j<s-1$, so that its polar part at
+infinity is $\zeta^{s-1}d\zeta$. At $u=u(\Dd(x))$ it is
+\begin{equation}\label{eq:rowshift}
+ \eta_s=d\Omega_s+\sum_k H_{sk}\,du_k,\qquad
+ H_{sk}=[\kappa^s]\,\partial_{u_k}\log\sigma(u-A(P)).
+\end{equation}
+Here $d\Omega_s$ has just the prescribed polar part, no other poles,
+and periods equal to the increments of $s^{-1}\partial_{V_s}\log\sigma$.
+In particular, for $p\ge3$ and $p\ge4$, respectively,
+\begin{align*}
+ (a_{1,p-1}+a_{2p})\,d\lambda
+   &=2d\Omega_2+\sum_k\wp_{V_2,k}\,du_k,\\
+ \bigl(a_{1,p-2}+a_{2,p-1}+a_{3p}
+       +(\tfrac3p-1)u_{p-2}a_{1p}\bigr)\,d\lambda
+   &=3d\Omega_3+\sum_k\wp_{V_3,k}\,du_k .
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+At infinity $M_0\,d\lambda=(1+O(\zeta^{-2}))d\zeta$ and
+$r=\zeta+O(\zeta^{-1})$. The recursion of Proposition~\ref{prop:higher}(i)
+now gives $M_j\,d\lambda=(\zeta^j+O(\zeta^{j-1}))d\zeta$.
+There are no finite poles, hence no residue at infinity.
+Successive subtraction therefore gives $\eta_s$ uniquely. In particular,
+using $r_1=-K_2=-u_{p-2}/p$,
+\[
+ \eta_1=M_0\,d\lambda,\qquad \eta_2=M_1\,d\lambda,\qquad
+ \eta_3=\bigl(M_2-(1-1/p)u_{p-2}M_0\bigr)\,d\lambda
+\]
+whenever defined. Each $\eta_s$ vanishes on $\Dd(x)$ with multiplicities,
+which determines it among differentials with the given poles and polar
+parts. Indeed the difference is holomorphic and the divisor is nonspecial.
+
+We apply the residue argument of \cite[Theorem~2, (17)--(18)]{BL}
+with the normalization of Section~\ref{sec:tau}.
+To obtain $d\Omega_s$, first subtract holomorphic differentials from
+$\eta_s$ to kill the $a$-periods. Since
+$\res_{P_\infty} A_k\,\eta_s=-(V_s)_k/s$, the bilinear relations give
+exactly the required $b$-periods for translated theta. Add the
+holomorphic differential prescribed by the quadratic exponential of
+$\sigma$. This also proves uniqueness, even when $V_s=0$.
+
+For a generic divisor vary its points and put
+$h(P)=\delta_u\log\sigma(u-A(P))$ as in Section~\ref{sec:tau}.
+The boundary integral of $\Omega_s\,d_Ph$ vanishes by the same
+isotropy of the increments. At $P_i$ the residue is
+$d\Omega_s(P_i)\,\delta P_i$. At infinity $\Omega_s=\kappa^{-s}/s+O(1)$,
+so the residue is $\sum_k H_{sk}\delta u_k$. Varying one point at a time
+proves that the right side of \eqref{eq:rowshift} vanishes on the divisor.
+The argument with remainders in Section~\ref{sec:tau} gives multiplicities
+by continuity. Uniqueness proves \eqref{eq:rowshift}.
+
+Finally Taylor expansion gives $H_{1k}=\wp_{1k}$ and
+\[
+ 2H_{2k}=\wp_{V_2,k}-\wp_{11k},\qquad
+ 3H_{3k}=\wp_{V_3,k}-\tfrac32\wp_{1,V_2,k}+\tfrac12\wp_{111k}.
+\]
+Since $u_x=e_1$, the higher derivatives cancel in
+$2\eta_2+\partial_x\eta_1$ and
+$3\eta_3+3\partial_x\eta_2+\partial_x^2\eta_1$.
+Substitution of $(a_{ij})_x=[U,(a_{ij})]$ gives the two displayed
+combinations of entries.
+\end{proof}
+% Status, Codex, 20 December 2026. Proved above. check_row_closure.py:
+% (4,5) polar parts, first regular coefficients and both combinations.
+% No independent evaluation of sigma. BL Theorem 2 and (17)--(18) read.
+% Priority of the adjugate formulas not checked.
+
+For the normalization of Theorem~\ref{thm:sigma}, $V_2=e_2$ and
+$2d\Omega_2=dr_2$ when $m\ge4$, giving \eqref{eq:main2}.
+The row operations preserve the common zero scheme of the first $p-1$
+polynomials. The excess zeros of Proposition~\ref{prop:invfibre} remain.
+
+\begin{corollary}\label{cor:rowrecovery}
+For $2\le s\le p$ the coefficients of Proposition~\ref{prop:higher} satisfy
+\[
+ K_s=\frac{s-1}{p}u_{p-s}
+   +\text{a differential polynomial in }u_{p-2},\ldots,u_{p-s+1}.
+\]
+Thus the first inversion polynomial as a function of $x$ and the curve
+determine every coefficient of $L_p$ by differentiation and polynomial
+operations.
+\end{corollary}
+
+\begin{proof}
+Since $u_j$ has weight $p-j$ and $\partial_x$ raises weight by one,
+only the multiplier of $u_{p-s}$ needs computation. Set just this
+coefficient equal to a constant $c$ and the other lower coefficients to
+zero. With $l(t)=t^p+ct^{p-s}$ the formal equations give $l(r)=\zeta^p$
+and $f=1/l'(r)$. To first order in $c$,
+$r=\zeta-c\zeta^{1-s}/p$ and $p\zeta^{p-1}f=1+(s-1)c\zeta^{-s}/p$.
+Apply Proposition~\ref{prop:higher}(iii) successively for $s=2,\ldots,p$.
+\end{proof}
+% Status, Codex, 20 December 2026. Proved above. check_row_closure.py:
+% nonconstant formal recursion through s=p for p=2..5. Elementary
+% consequence of Proposition 7.4 and classical resolvent theory [GD,Di].
+% No priority claim.
+
+\subsection*{All second derivatives from two points}
+For the combinations involving only second logarithmic derivatives there
+is a single rule, including indices beyond $p-1$. Put
+$\Pi(P)=\adj(y-J)/\cF_y$ and write $t=\kappa(Q)$ near infinity.
+
+\begin{theorem}\label{thm:rowkernel}
+Under the hypotheses of Proposition~\ref{prop:rowinversion}, the
+$N$-point formula following Theorem~\ref{thm:sigma} holds for all $N\ge2$.
+For every $s\ge1$ put
+\[
+ C_s(z)=[t^{s-1}]\frac{p\,t^{p-1}\Pi(Q)}{(1-zt^p)^2}.
+\]
+Then $C_s$ is a matrix polynomial in $z$ and, with the same period
+prescription for $d\Omega_s$ as in Proposition~\ref{prop:rowinversion},
+\begin{equation}\label{eq:rowall}
+ \tr\bigl(\adj(y-J)C_s(z)\bigr)\,d\lambda
+     =s\,d\Omega_s+\sum_k\wp_{V_s,k}(u)\,du_k .
+\end{equation}
+Taking $s$ through the gaps determines the full matrix $(\wp_{jk})$
+once the curve and the sigma normalization are fixed.
+\end{theorem}
+
+\begin{proof}
+We give the determinant argument to cover arbitrary coprime orders.
+The leading matrix in \cite[(1.1)]{Du20} has distinct eigenvalues,
+and \cite[(4)--(7)]{Z} uses the cyclic form with second order congruent to $1$ modulo $p$.
+Take a right eigenvector $w(P)$ with first entry one and let $b(P)$
+be the first row of $\Pi(P)$, so $\Pi(P)=w(P)b(P)$. Put
+\[
+ K(P,Q)=\frac{b(P)w(Q)}{z(P)-z(Q)}\,dz(P).
+\]
+Write $\Theta$ for translated theta in the $u$ coordinates before the
+quadratic correction, $E$ for the prime form, and
+$T(P)=\Theta(u-A(P))/E(P,P_\infty)$. The Fay determinant in these
+coordinates is
+\begin{align*}
+ \det(K(P_i,Q_j))_{i,j=1}^N
+ &=\frac{\Theta(u+\sum_i(A(P_i)-A(Q_i)))}{\Theta(u)}
+    \prod_i\frac{T(P_i)}{T(Q_i)}\\
+ &\quad{}\times
+ \frac{\prod_{i<j}E(P_i,P_j)E(Q_j,Q_i)}
+      {\prod_{i,j}E(P_i,Q_j)} .
+\end{align*}
+Indeed, fix all $P_i$ and $Q_1,\ldots,Q_{N-1}$ generically
+and vary $Q_N$. The left side vanishes at infinity since
+$w_j(Q_N)=O(t^{1-j})$. Away from $\Dd(x)$ it has possible poles only
+at $P_i$, since $b(P_i)$ annihilates the other eigenlines in the fibre.
+The right side is single-valued by theta quasi-periodicity and the prime
+form transformation law \cite[Section~4.3]{EO}. It too vanishes at
+infinity, with possible poles bounded by $\Dd(x)+\sum P_i$, since
+$\Theta(u-A(Q))$ has zero divisor $\Dd(x)$.
+At $Q_N=P_N$ both principal parts are the preceding determinant times
+$dz(P_N)/(z(P_N)-z(Q_N))$, by induction from the empty determinant
+and the diagonal expansion of $E$. Alternation handles every $P_i$.
+Their difference therefore lies in $\mathcal L(\Dd(x)-P_\infty)=0$.
+
+Divide by the product of the diagonal entries and let each $P_i$
+approach $Q_i$ in its own local coordinate. Take the mixed derivative
+of the logarithm once in each $P_i$ at coincidence.
+On the left the trace expansion of $\log\det$ leaves only cycles
+visiting each index once, with sign $(-1)^{N+1}$ and the factor $1/N$
+for cyclic repetition. The eigenvector factors multiply to the trace
+of the product of projectors. On the right only the theta derivative
+survives for $N\ge3$. For $N=2$ there is also
+$B(P,Q)=d_Pd_Q\log E(P,Q)$. This proves the formula of
+Section~\ref{sec:tau}, with the normalized coordinates there.
+
+Let $S$ be the Hessian of the quadratic correction. In the $u$
+coordinates the two-point identity reads
+\[
+ \frac{\tr(\Pi(P)\Pi(Q))\,dz(P)\,dz(Q)}{(z(P)-z(Q))^2}
+ =B(P,Q)-du(P)^T S\,du(Q)-\sum_{j,k}\wp_{jk}\,du_j(P)\,du_k(Q).
+\]
+In $B(P,Q)-du(P)^T S\,du(Q)$, the coefficient of $t^{s-1}dt$ is $-s\,d\Omega_s$.
+Indeed the diagonal term $d\kappa(P)\,dt/(\kappa(P)-t)^2$ gives the
+polar part, and integration in $P$ gives the required periods since
+$B$ has zero $a$-periods and $b$-periods $2\pi i$ times the normalized
+holomorphic differentials. On the left $z(Q)=t^{-p}$ gives the negative
+of the left side of \eqref{eq:rowall}. The entries of $t^{p-1}\Pi(Q)$
+are regular by the weights in Theorem~\ref{thm:diff}(i), proving
+polynomiality. Finally $(c_{k,s})$ on gap indices is triangular with
+unit diagonal by Proposition~\ref{prop:higher}(iii).
+\end{proof}
+% Status, Codex, 20 December 2026. Proved above. check_row_kernel.py:
+% exact free cases p=2,3,4,5,7. Elliptic determinant and cycles to N=5
+% and sampled coefficients s=1..9 at 75 digits, errors below 2e-62.
+% check_row_five.py verifies C4 on formal jets and the rational dressing
+% derivative rule for s=1..12. Higher-genus theta functions not evaluated. Du20, Z, EO passages
+% recorded in notes/literature.md. No priority claim for Fay identities.
+
+For $s<p$ one simply takes the coefficient of $\zeta^{p-s}$ in
+$p\Pi(Q)$, where $\zeta=1/t$. Thus the formulas of
+Proposition~\ref{prop:rowinversion} for $s=2,3$ continue without
+further differentiation. Subtracting \eqref{eq:rowall} at two values
+of $x$ removes $d\Omega_s$ and determines the change in every
+$\wp_{jk}$ without computing any periods.
+
+Equivalently, with $[\,\cdot\,]_+$ denoting the polynomial part in $z$,
+\[
+ C_s(z)=\partial_z\left[\sum_{\xi^p=z}\xi^s\Pi(Q_\xi)\right]_+,
+ \qquad \kappa(Q_\xi)=1/\xi .
+\]
+Indeed summation keeps just the powers divisible by $p$, with factor
+$p$, and differentiation supplies the coefficients of $(1-zt^p)^{-2}$.
+Compare the matrix resolvents in \cite[(61)--(62)]{Z}.
+
+\emph{Order five.} Write $a=u_3$, $b=u_2$. For $s=4$ the numerator in
+\eqref{eq:rowall} is
+\[
+ a_{12}+a_{23}+a_{34}+a_{45}
+ -\tfrac15\bigl(a(a_{14}+a_{25})+(b+a_x)a_{15}\bigr).
+\]
+Here are details of the correction. In Proposition~\ref{prop:higher},
+comparison through weight three in $R(r)=z$ and $Q_r^*f=1$ gives
+$r_1=-a/5$, $r_2=(2a_x-b)/5$, $K_2=a/5$, $K_3=(2b-3a_x)/5$.
+For $C_4$ take the coefficient of $\zeta$ in $5\Pi$.
+The leading terms give ones on the first subdiagonal and the weight-one
+terms vanish. The two entries on the third subdiagonal are
+$K_2+7r_1+a$. In the corner $(5,1)$, use $5B_4 M_4/\cF_y$.
+The terms $6r_{1,x}$ from $B_4$ and $-6r_{1,x}$ from the row recursion
+cancel, leaving $K_3+8r_2-4K_{2,x}+b-2a_x=-(b+a_x)/5$.
+
+\subsection*{The converse from first integrals and one jet}
+Return to the companion system of Theorem~\ref{thm:rowclosure}.
+For a solution of the linear matrix equation the characteristic polynomial
+is constant. Its coefficients alone can miss a nilpotent block at zero.
+The following test uses only part of the first row of the defect. The smaller the rank of the defect is known to be,
+the fewer entries are needed, at the price of more derivatives.
+
+\begin{theorem}\label{thm:rowdefect}
+\begin{enumerate}
+\item[(i)] Let $N_x=[U,N]$ and $\operatorname{rank}N\le h$, $1\le h\le p$. Then $N=0$ if and only if, at one point $a$,
+\[
+ \partial_x^\ell N_{1j}(a)=0,\qquad p-h<j\le p,\quad 0\le\ell\le2p-1-h .
+\]
+\item[(ii)] Let $p\ge3$, $M_x=[U,M]$ and $\det(tI-M)=t^{p-1}(t-1)$. Then $M=wv$ for a normalized pair on the interval
+if and only if $N=M^2-M$ satisfies this condition with $h=p-2$, that is, for $3\le j\le p$ and $0\le\ell\le p+1$.
+\end{enumerate}
+For every $h$ the order $2p-1-h$ cannot be lowered. For $h\le p-2$ the terminal segment of the first row cannot be shortened even if
+observed on the whole interval, also for defects $N=M^2-M$ as in (ii).
+\end{theorem}
+
+\begin{proof}
+In (ii) the two eigenspaces lie in the kernel of $N$, so $\operatorname{rank}N\le p-2$, and $N=0$ suffices by factorization at $a$.
+It remains to prove (i). Write $F_x=UF$, $F(a)=I$, so that $N(x)=F(x)N(a)F(x)^{-1}$.
+Set $a=0$ by translation and consider
+\[
+ K(s,t)=e_1^T F(s)N(0)F(t)^{-1}e_p .
+\]
+The rows obtained by differentiating $e_1^T F$ through order $p-1$
+are the rows of $F$. The $k$th derivative of $F^{-1}e_p$ is $F^{-1}$
+times $(-1)^k e_{p-k}$ plus terms in the later columns of $F^{-1}$,
+for $0\le k<p$. Put $L=2p-1-h$. The hypotheses imply that
+$(\partial_t^k K)(x,x)$ vanishes through order $L$ for $0\le k<h$.
+
+Suppose $N(0)\ne0$. The Taylor coefficient matrix of $K$ has rank
+$\operatorname{rank} N(0)$ already in its first $p$ rows and columns,
+by the two bases just described. Let $\sum_j c_j s^{d-j}t^j$ be its
+first nonzero homogeneous part. Both exponents are below $p$, since
+each later row or column is a combination of the first $p$. So $d\le2p-2$ and $j\ge\max(0,d-p+1)$.
+There are at most $h$ nonzero terms, since their rows and columns
+give a triangular minor after reversal. Put $m=\max(0,d-L)$.
+The diagonal conditions give
+\[
+ \sum_j \binom jk c_j=0,\qquad m\le k\le\min(d,h-1).
+\]
+There are enough equations: for $m=0$ there are $\min(d+1,h)$,
+and otherwise $2p-1-d$, the number of possible exponents $j$.
+All such $j$ satisfy $j\ge m$, since $L\ge p-1$. Dividing the columns by $\binom jm$
+gives polynomials in $j$ of consecutive degrees starting at zero.
+Vandermonde invertibility contradicts the choice of $d$.
+
+For sharpness take $a=0$ and $U$ the upper shift, so $F=\exp(xU)$. First let $N(0)=e_pe_1^T$, which for $p\ge3$ is $M(0)^2-M(0)$ with $M(0)=e_2e_2^T-e_pe_1^T$. Then
+\[
+ N_{1j}(x)=\frac{x^{p-1}(-x)^{j-1}}{(p-1)!(j-1)!},
+\]
+and the first detection in the last $h$ columns occurs at the order $2p-1-h$.
+Now let $h\le p-2$ and $c=p-1-h$, and let $D$ have only the entries $D_{i,i+c}=i-1$, $2\le i\le h+1$.
+Then $[U,D]=U^{c+1}$, and $N=D+xU^{c+1}$ has the first row $x e_{p-h+1}^T$, which vanishes in the last $h-1$ columns. Choose a polynomial $H$ in $D$ without constant
+term with $H^2-H=D$, by solving successively in powers of the
+nilpotent $D$. Taking $M(0)=e_1e_1^T+H$ gives the required spectrum
+and $M^2-M=N$, since $D$ kills the first coordinate on both sides.
+\end{proof}
+% (i) in this generality: Codex, 28 December 2026, issue 339; read by Claude.
+% Status, Codex, 21 December 2026. Proved above. check_row_defect.py
+% tests free transport and variable Taylor jets for p=2..8, both sharp
+% examples and binomial minors for p=3..8. General bounds by proof.
+% Johnson (3.13) compared in notes/literature.md. Priority unchecked.
+
+For $p=3$ take $M=J(f,h)+I/3$ on the linear system of
+Section~\ref{sec:nonlin}. The entry tested is $\alpha-f/3$.
+Here the linear equations and both characteristic invariants are assumed.
+Theorem~\ref{thm:nonlin} starts instead from two nonlinear identities
+and a condition on zero intervals.
+
+\subsection*{Commuting rings without a plane curve}
+Let $\mathcal A$ be a commutative algebra of differential operators that
+contains $L_p$ and is a free $\C[L_p]$-module of rank $p$, with basis
+$h_1=1,h_2,\ldots,h_p$. For $A\in\mathcal A$ let $J_A$ be its matrix on
+jets as in \eqref{eq:J}, so $A\mapsto J_A$ is a homomorphism over $\C[z]$,
+$z=L_p$. Assume that for generic $z$ the matrices $J_A$ have $p$ distinct
+joint eigenlines. Call them the points $P_1,\ldots,P_p$ over $z$, write
+$A(P_j)$ for the eigenvalues and $f_j=\psi_j\psi_j^*$ as in
+Theorem~\ref{thm:green}. Let $\operatorname{Tr}$ be the trace of
+multiplication on $\mathcal A$ over $\C[z]$, and $h_i^\vee$ the dual basis
+in $\mathcal A\otimes\C(z)$, $\operatorname{Tr}(h_i^\vee h_k)=\delta_{ik}$.
+Its $\C[z]$-span is the complementary module of Dedekind
+\cite[Section~2.1, (4.1)]{KMPc}.
+
+\begin{proposition}\label{prop:tracegreen}
+\begin{enumerate}
+\item[(i)] For every $A\in\mathcal A$, $(J_A)_{1p}=\sum_jA(P_j)f_j$.
+If $A$ takes one value $c$ at the points over $z$ other than $P_j$, then
+$(J_A)_{1p}=(A(P_j)-c)f_j$.
+\item[(ii)] $f_j=\sum_i(J_{h_i})_{1p}\,h_i^\vee(P_j)$.
+\item[(iii)] If $\mathcal A=\C[L_p,P_m]$ and $h_i=P_m^{i-1}$, then
+$h_{i+1}^\vee=b_i(y)/\cF_y$, where $\cF(z,Y)-\cF(z,y)=(Y-y)\sum_ib_i(y)Y^i$,
+and (ii) is \eqref{eq:green}.
+\item[(iv)] If the affine curve with coordinate ring $\mathcal A$ is
+nonsingular, the differential equal to $f_j\,dz$ on the sheet of $P_j$ is
+regular at every finite point.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) $J_A=\sum_jA(P_j)\Pi_j$ with the projectors of the proof of
+Theorem~\ref{thm:green}, whose $(1,p)$ entries are $f_j$ and add up to zero.
+(ii) If $\sum_ic_ih_i$, $c_i\in\C(z)$, had $J=0$, then after clearing
+denominators $c_i\in\C[z]$ and $\sum_ic_i(L_p)h_i\in\mathcal A$ would
+annihilate $\ker(L_p-z)$ for all $z$, hence vanish, as in the proof of
+Theorem~\ref{thm:wronsk}. So $\mathcal A\otimes\overline{\C(z)}$ is a
+$p$-dimensional algebra of commuting matrices, diagonal in the joint
+eigenbasis, hence the algebra of all diagonal matrices. Its characters are
+the $P_j$, and $\operatorname{Tr}B=\sum_jB(P_j)$. Let $\phi$ be the element
+with $\phi(P_j)=f_j$. By (i), $\operatorname{Tr}(h_k\phi)=(J_{h_k})_{1p}$,
+and $\phi=\sum_i\operatorname{Tr}(h_i\phi)h_i^\vee$.
+(iii) By Lagrange interpolation
+$Y^k=\sum_jy_j^k\cF(z,Y)/((Y-y_j)\cF_y(z,y_j))$ for $k<p$; the coefficient of
+$Y^i$ gives $\operatorname{Tr}(y^kb_i(y)/\cF_y)=\delta_{ik}$. Put $Y=J$ in
+the polynomial identity defining the $b_i$: since $\cF(z,J)=0$ by
+Cayley--Hamilton, $(y-J)\sum_ib_i(y)J^i=\cF(z,y)I$, so
+$\sum_ib_i(y)J^i=\adj(y-J)$.
+(iv) Suppose $f\,dz$ has a pole of order $k\ge1$ at a finite point $Q$
+over $z_0$. The coordinate ring of a nonsingular affine curve is a Dedekind
+domain, so some $B\in\mathcal A$ vanishes to order $k-1$ at $Q$ and to high
+order at the other points over $z_0$. Then $Bf\,dz$ has a simple pole at $Q$
+and is regular at the other points over $z_0$. Its trace
+$\sum_jB(P_j)f_j\,dz=(J_B)_{1p}\,dz$ is polynomial in $z$ by (i), but has
+residue at $z_0$ equal to the sum of the residues over $z_0$, which is not
+zero.
+\end{proof}
+% Status, Claude, 24 December 2026. Proved above. check_cubic_ring.py:
+% Euler form of (iii) for random 3x3 and 4x4 matrices; p=2 gives F/2y; the
+% dual-basis projector is idempotent, of trace one and a joint eigenprojector
+% in the ring of the smooth (3,4,5) frame (one x) and of the cusp operators
+% of [RZ, (47)-(48)] (all x), where the corner equals psi psi^* exactly;
+% regularity checked in a Puiseux chart over a total ramification point.
+% Formula (ii) was proposed in Codex's research note (notes/paper0-frontiers.md,
+% review #99). Dedekind's complementary module [KMPc] read; priority of the
+% operator form not checked.
+
+For $p=3$ call $\mathcal A$ saturated if $Q(L_3-z_0)\in\mathcal A$ for an
+operator $Q$ and $z_0\in\C$ implies $Q\in\mathcal A$. The centralizer of
+$L_3$ is saturated, since $[Q,L_3](L_3-z_0)=[Q(L_3-z_0),L_3]$; for
+coefficients in a differential field it is free of rank three over
+$\C[L_3]$ when it is larger than $\C[L_3]$ \cite[(1), from a theorem of
+Goodearl]{RZ}. Binary cubic forms over $\C[z]$ carry the twisted action
+$(\gamma f)(X,Y)=\det(\gamma)^{-1}f((X,Y)\gamma)$ of $GL_2(\C[z])$.
+
+\begin{theorem}\label{thm:cubicform}
+Let $p=3$ and let $\mathcal A$ be as above and saturated.
+\begin{enumerate}
+\item[(i)] $\mathcal A$ has a basis $1,\omega,\theta$ over $\C[L_3]$ with
+$\omega\theta\in\C[L_3]$, and then, for some $a,b,c,d\in\C[z]$,
+\[
+ \omega\theta=-ad,\qquad \omega^2=-ac-b\omega+a\theta,\qquad
+ \theta^2=-bd-d\omega+c\theta .
+\]
+The form $f_{\mathcal A}(X,Y)=aX^3+bX^2Y+cXY^2+dY^3$ is determined by
+$\mathcal A$ up to the action of $GL_2(\C[z])$, and its discriminant is
+$\det\operatorname{Tr}(h_ih_k)$.
+\item[(ii)] Let $P=e+X\omega+Y\theta$ with $e,X,Y\in\C[L_3]$ and
+$\cF_P(z,y)=\det(y-J_P)$. Then
+$\operatorname{disc}_y\cF_P=f_{\mathcal A}(X,Y)^2\operatorname{Disc}f_{\mathcal A}$.
+If $f_{\mathcal A}(X,Y)\ne0$, then
+$\dim_\C\mathcal A/\C[L_3,P]=\deg f_{\mathcal A}(X,Y)$. In particular
+$\mathcal A=\C[L_3,P]$ exactly when $f_{\mathcal A}(X,Y)$ is a nonzero constant.
+\item[(iii)] $f_{\mathcal A}(X,Y)(z_0)=0$ exactly when $\ker(L_3-z_0)$
+contains two linearly independent eigenfunctions of $P$ with the same
+eigenvalue $y_0$. Then $\adj(y_0-J_P)=0$ at $z_0$, so the Green numerator
+of the pair $(L_3,P)$ vanishes at $(z_0,y_0)$, as in
+Proposition~\ref{prop:singular}(iv).
+\item[(iv)] For $\mathcal A=\C[L_3,P_m]$ with the normalization of
+Section~\ref{sec:bsq}, $\omega=P_m$, $\theta=P_m^2+S_m(L_3)$ is such a basis,
+and $f_{\mathcal A}(X,Y)=X^3+S_mXY^2-T_mY^3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $\omega\theta=n+s\omega+t\theta$, replace $\omega,\theta$ by
+$\omega-t,\theta-s$. Write $\omega^2=n_1-b\omega+a\theta$ and
+$\theta^2=n_2-d\omega+c\theta$. The coefficients of $(\omega^2)\theta=
+\omega(\omega\theta)$ and $\omega\theta^2=(\omega\theta)\theta$ give the
+three constants without division. This is the argument of Delone and Faddeev,
+as refined by Gan, Gross and Savin, in the form of \cite[Theorem~9,
+(10)--(11)]{BST}; it uses nothing about the base ring. As there, for
+$r=X\omega+Y\theta$, $1\wedge r\wedge r^2=f_{\mathcal A}(X,Y)\,
+1\wedge\omega\wedge\theta$, which gives the invariance, and the discriminant
+is a polynomial identity in $a,b,c,d$ \cite[Proposition~10]{BST}.
+
+(ii) By the proof of Proposition~\ref{prop:tracegreen}(ii) the
+characteristic polynomials of $J_P$ and of multiplication by $P$ agree, so
+$\operatorname{disc}_y\cF_P=\det\operatorname{Tr}(P^{i+k})_{i,k=0}^2$. The
+change from $1,\omega,\theta$ to $1,P,P^2$ has determinant
+$f_{\mathcal A}(X,Y)$ by the wedge identity, since $e$ does not change
+$1\wedge P\wedge P^2$. The length of the torsion module
+$\mathcal A/\C[L_3,P]$ is the degree of this determinant.
+
+(iii) The map $\mathcal A/(L_3-z_0)\mathcal A\to\operatorname{End}
+\ker(L_3-z_0)$ is injective. Indeed, if $c_1+c_2\omega+c_3\theta$ with
+$c_i\in\C$ annihilates the kernel, right division by $L_3-z_0$ leaves a
+remainder of order at most two that annihilates three independent solutions,
+hence zero. Saturation puts the quotient in $\mathcal A$, and freeness gives
+$c_i=0$. So $P$ in this three-dimensional algebra and the matrix $J_P(z_0)$
+have the same minimal polynomial. Its degree is below three exactly when
+$1,P,P^2$ are dependent there, that is when $f_{\mathcal A}(X,Y)(z_0)=0$,
+and for a $3\times3$ matrix exactly when some eigenvalue $y_0$ has two
+independent eigenvectors, that is when $\adj(y_0-J_P)=0$.
+
+(iv) The powers $1,P_m,P_m^2$ have orders distinct modulo three and span
+$\C[L_3,P_m]$ by Theorem~\ref{thm:wronsk}. So $P_m(P_m^2+S_m)=T_m$, and the
+coefficients are read off.
+\end{proof}
+% Status, Claude, 24 December 2026. Proved above. check_cubic_ring.py: the
+% table, the wedge identity and disc = f^2 Disc for symbolic a,b,c,d; (iv)
+% for symbolic S, T; on the smooth (3,4,5) frame: disc_y F_P = f(X,Y)^2 Disc
+% and gcd of the 3x3 minors of (I, J_P, J_P^2) equal to f(X,Y) for three
+% random P, minors of (I, J, K) with constant gcd; on the cusp operators,
+% independence of I, J, K at z = 0 for all x. BST Section 2 read (pp. 4-6);
+% Gan-Gross-Savin and Delone-Faddeev not read; RZ (1) and Theorem A.7 read
+% as quoted there. Priority for the operator reading not checked.
+
+Thus for $\C[L_3,P_m]$ the cubic form is the homogenized Burchnall--Chaundy
+polynomial, and a ring with three generators replaces it by a form whose
+values measure how far each pair $(L_3,P)$ is from generating. The
+singular points that the curve of a pair acquires from $P$ alone, and at which
+the Green numerator vanishes, lie over the zeros of $f_{\mathcal A}(X,Y)$.
+
+\emph{Example.} Let $\mathcal A$ have generators $y,w$ of orders four and five
+with $y^2=zw$, $yw=zB(z)$ and $w^2=By$, where $B$ is monic quadratic. Rueda
+and Zurro \cite[(47)--(48)]{RZ} give such a centralizer with $B=z^2$, after
+replacing their spectral parameter by $z+1$. Here $a=z$, $b=c=0$, $d=-B$ and
+$f_{\mathcal A}=zX^3-BY^3$. The two terms have degrees $1$ and $2$ modulo
+three, so $f_{\mathcal A}(X,Y)$ is never a nonzero constant, and no single
+operator generates $\mathcal A$ together with $L_3$. The pair $(L_3,y)$ has
+the curve $y^3=z^2B$, singular over $z=0$, where its local ring has colength
+one in the ring generated by $z,y,w$; its $\delta$-invariant there is one if
+$B(0)\ne0$ and three if $B(0)=0$. The pair $(L_3,w)$ has $w^3=zB^2$, singular
+over the roots of $B$. Since $b=c=0$ the dual basis is
+$1/3$, $\theta/(3\omega\theta)$, $\omega/(3\omega\theta)$, so
+Proposition~\ref{prop:tracegreen}(ii) reads
+\[
+ f=\frac{(J_y)_{13}\,w+(J_w)_{13}\,y}{3zB(z)} .
+\]
+For $B=z^2$, on the branch $z=t^3$, $y=t^4$, $w=t^5$, this is
+$(1-2(xt)^{-2}+4(xt)^{-3})/(3t^2)=\psi\psi^*$.
+
+\emph{Sigma functions on general curves.} By Krichever's theorem
+\cite[Theorem~2.2, p.~194]{Kr77}, a commutative ring $\mathcal A$ containing two
+operators of coprime orders is the ring of functions on a curve $X$ with
+poles only at one smooth point $P_\infty$, and the orders of its elements
+form the Weierstrass semigroup $H$ of $X$ at $P_\infty$. Assume $X$
+nonsingular and $u_{p-1}=0$. The genus $g$ is the number of gaps of $H$. For
+each gap $k$ there is a holomorphic differential $du_k=\kappa^{k-1}(1+O(\kappa))
+\,d\kappa$, $\kappa=\zeta^{-1}$, and these form a basis. Assume $g>0$. Write
+$A(P)=\int_{P_\infty}^Pdu$, and let $\sigma$ be the theta function translated by
+Riemann's constant times a quadratic exponential, as in Section~\ref{sec:tau},
+so that its zeros are $A(\operatorname{Sym}^{g-1}X)$ modulo periods. In the
+notation of \cite[Section~4.1 and Definition~4.8]{KMP}, whose sigma vanishes on the
+shifted image $w_s(\operatorname{Sym}^{g-1}X)$, $w_s=w+s$, this is
+$\sigma(u)=\sigma_{\rm KMP}(Cu+s)$ with $w=CA$. Let
+$\wp_{jk}=-\partial_{u_j}\partial_{u_k}\log\sigma$. A factor
+$\exp(u^{\mathsf T}Su/2)$ changes $\wp_{1k}$ by $-S_{1k}$ and $d\Omega_1$ below by
+$\sum_kS_{1k}du_k$, so the formulas below do not depend on it. Let $d\Omega_1$ be the differential of the second kind with polar
+part $d\zeta$ at $P_\infty$ whose periods are the increments of
+$\partial_{u_1}\log\sigma$, and write $d\Omega_1=(1+e_2\zeta^{-2}+O(\zeta^{-3}))
+\,d\zeta$.
+
+\begin{theorem}\label{thm:weierstrass}
+Let $\Omega(x)$ be the Green's differential of Proposition~\ref{prop:tracegreen}
+and $\Dd(x)$ the divisor of zeros of the first coordinate of a holomorphic
+joint eigenframe.
+\begin{enumerate}
+\item[(i)] $\Dd(x)$ is nonspecial of degree $g$, $\operatorname{div}\Omega(x)
+=\Dd(x)+\Dd^*(x)-2P_\infty$, and $u(\Dd(x))=u(\Dd(x_0))+(x-x_0)e_1$.
+\item[(ii)] With $u=u(\Dd(x))$ and $k$ running over the gaps,
+\[
+ \Omega(x)=d\Omega_1+\sum_k\wp_{1k}(u)\,du_k .
+\]
+\item[(iii)] $u_{p-2}=pe_2-p\,\wp_{11}(u(\Dd(x)))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The joint eigenline extends holomorphically over the nonsingular affine
+curve, so it has nonvanishing local frames $w$, and the left eigenline frames
+$v$. The entries of $\Pi\,dz$, where $\Pi=\sum_iJ_{h_i}h_i^\vee=wv/(vw)$ at
+generic points, are regular at finite points by the argument for
+Proposition~\ref{prop:tracegreen}(iv), since $\operatorname{Tr}(a\Pi)=J_a$.
+So $\eta=dz/(vw)$ is regular there and $\Omega=w_1v_p\eta$. Take one $A\in
+\mathcal A$ whose order is prime to $p$. At generic points $\Pi$ is the
+projector of $J_A$, so the weight argument in the proofs of
+Theorem~\ref{thm:diff}(i) and Proposition~\ref{prop:singular}(ii) gives
+$\Omega=d\zeta(1+O(\zeta^{-1}))$. The functions $z^a\chi_j$ of the lemma in the
+proof of Theorem~\ref{thm:sigma}, built from $J_A$, have all pole orders
+$0,\ldots,k$ in $\mathcal L(\Dd(x)+kP_\infty)$, so $\deg\Dd(x)\ge g$ by the
+Riemann--Roch theorem. The same holds for
+$\Dd^*(x)$ by transposition. As $\Omega$ has degree $2g-2$ and order $-2$ at
+$P_\infty$, both degrees are $g$, $\eta$ has no zeros, and the divisor is as
+stated. Nonspeciality and the linear motion follow as in the proof of
+Theorem~\ref{thm:sigma}, which uses only the frames and $du_k/d\kappa(P_\infty)
+=\delta_{k1}$.
+
+(ii) The proof of Proposition~\ref{prop:rowinversion} for $s=1$ applies.
+Both sides have polar part exactly $d\zeta$, since the coefficient of
+$\zeta^{-1}d\zeta$ is a residue. Both vanish on $\Dd(x)$: the left side by (i),
+the right side by the residue argument, which uses only that the zeros of
+$\sigma(u-A(P))$ in $P$ form $\Dd$ for a nonspecial $\Dd$
+\cite[Theorem~4.9(3)]{KMP} and the isotropy of the increments. The difference
+is holomorphic and vanishes on a nonspecial divisor of degree $g$.
+
+(iii) Compare the coefficients of $\zeta^{-2}d\zeta$, using
+$du_1=-\zeta^{-2}(1+O(\zeta^{-1}))d\zeta$ and $du_k=O(\zeta^{-3})d\zeta$ for $k\ge2$.
+The coefficient on the left is $u_{p-2}/p$ by the formal computation in the
+proof of Proposition~\ref{prop:higher}(ii), which uses only $L_p$.
+\end{proof}
+% Status, Claude, 24 December 2026. Proved above; answers the second half of
+% Question 1. check_weierstrass_green.py: exact on the monomial curves of the
+% semigroups <3,4,5> (the operator of [RZ]), <3,5,7> (non-symmetric), <3,4>
+% (plane, Theorem 7.2) and <4,5,6,7> (order four), at general phases, with
+% sigma the Schur function of the semigroup [KMP, Theorem 4.9(5)] computed as
+% a Wronskian; control by dropping a gap term. A smooth non-plane curve with
+% numerical theta functions is not tested. Kr77 Theorem 2.2, KMP Definition
+% 4.8 and Theorem 4.9, Na Theorems 4-6 read 24 December. (iii) for the KP
+% potential is classical; no page located. Priority of (ii) not checked.
+% Revised the same night after Codex's referee report (notes/review-claude-green.md,
+% #112/#116): the sigma convention is explicit (KMP Section 4.1 and Theorem 4.9(3)
+% re-read: their zeros are on the shifted image w_s), the delta-invariant in the
+% example is corrected (3 for B = z^2), and the monomial case is stated as an
+% exactly verified identity with sigma defined as the Wronskian. Identifying that
+% Wronskian with tau of Theorem tau (Sato) is not done here; no source read.
+
+For the plane curves of Section~\ref{sec:tau}, (ii) is \eqref{eq:greendiff}.
+The monomial curve of $H$ is singular, so Theorem~\ref{thm:weierstrass} does
+not apply to it, but the formula persists. There $\mathcal A=\C[\partial^h:h\in H]$
+is conjugated by an operator whose kernel $V$ is a space of polynomials. Let
+$\sigma(u)$ be the Wronskian of $e^{\sum_ku_k\partial^k}V$; at $V=\operatorname{span}
+\{x^k:k\notin H\}$ it is the Schur function $s_\lambda$ of the partition of $H$,
+the leading term of \cite[Theorem~4.9(5)]{KMP}. With the regular differentials
+$du_k=\kappa^{k-1}d\kappa$ and $d\Omega_1=d\zeta$,
+\[
+ p\,\zeta^{p-1}\psi\psi^*=1-\sum_k\wp_{1k}(u)\,\zeta^{-k-1},
+\]
+by Proposition~\ref{prop:wronskian} below. For $p=3$ it is the expansion of $3f$ in Proposition~\ref{thm:tau} once
+$\sigma$ is identified with $\tau$.
+For the example above with $B=z^2$ this is the formula for $\psi\psi^*$ with
+$\sigma=u_1^2/2-u_2$, the Schur function of the partition $(1,1)$.
+At $u=(x,0,\dots,0)$, where the kernel is spanned by the $x^k$ with $k$ a gap,
+Frobenius' expansion of $s_\lambda$ in the variables $u_k=p_k/k$
+\cite[(2.3)]{Ok} gives
+\[
+ p\,\zeta^{p-1}\psi\psi^*=1-\frac{n}{(x\zeta)^{2}}
+ -\sum_{k=2}^{n}\frac{k^2\,\omega_\lambda(k)}{(x\zeta)^{k+1}},\qquad n=|\lambda|,
+\]
+where $\omega_\lambda(k)$ is the eigenvalue of the sum of all $k$-cycles of
+$S_n$ on the irreducible representation $\lambda$. So
+$\omega_\lambda(2)$ is the sum of the contents of $\lambda$, and
+$\omega_\lambda(h)=0$ for $h\in H$, $2\le h\le n$, because $\partial^h$ maps the kernel into itself and is nilpotent there.
+% Status, Claude, 24 December 2026. Frobenius' formula read as quoted in
+% Okounkov, (2.3), p. 5, in the Miwa variables t_k = p_k/k, which are our u_k.
+% check_weierstrass_green.py checks the display for eight semigroups (orders
+% 3, 4, 5, |lambda| <= 8), with characters by Murnaghan-Nakayama. The
+% vanishing for h in H also follows from Keith and Nath, arXiv:1011.1945,
+% Theorem 4: the hook lengths of the partition of a numerical set S are the
+% complement of its atom monoid, so lambda of a semigroup H is an h-core for
+% every h in H, and chi^lambda vanishes on h-cycles by Murnaghan-Nakayama.
+% No novelty claimed for the remark; it is a dictionary entry.
+
+\subsection*{Recovering the ring from rows of the projector}
+
+In Proposition~\ref{prop:tracegreen} we used the ring to compute an entry of
+the joint projector. Conversely the entries of the projector, regarded as
+functions in the given generic spectral algebra, determine which elements
+act by polynomial matrices. On a smooth curve the obstruction to doing this
+with the first row alone is exactly the moving divisor.
+
+Put $R=\C[z]$, $F=\mathcal A\otimes_R\C(z)$ and
+$D^\vee=\{b\in F:\operatorname{Tr}(bD)\subset R\}$ for an $R$-lattice $D$
+in $F$. Work at an ordinary point $x$, with differential operators over a
+differential field and the coefficients of $L_p$ and of a basis of
+$\mathcal A$ regular there. Let $S$ consist of those $b\in F$ represented
+by differential operators, that is, $b=A/d(z)$ with $A\in\mathcal A$ and
+$A=Qd(L_p)$ for a differential operator $Q$ and a nonzero $d\in R$.
+
+\begin{theorem}\label{thm:projectorlattice}
+In the setting of Proposition~\ref{prop:tracegreen}, let $M$ be the $R$-span
+of the entries of $\Pi=\sum_i J_{h_i}h_i^\vee$.
+\begin{enumerate}
+\item[(i)] $M=S^\vee$, and the torsion modules
+$\mathcal A^\vee/M$ and $S/\mathcal A$ have the same elementary divisors.
+\item[(ii)] In the setting of Theorem~\ref{thm:weierstrass} let $M_1$ be
+the $R$-span of the first row of $\Pi$, and $I_{\Dd(x)}$ the ideal of
+functions in $\mathcal A$ vanishing on $\Dd(x)$ with multiplicities. Then
+\[
+ M_1=I_{\Dd(x)}M,\qquad \dim_\C M/M_1=g .
+\]
+For almost every constant complex row $c\in\C^{1\times p}$ the entries
+of the first row and of $c\Pi$ together generate $M$ over $R$,
+simultaneously for all $x$ in any given real interval of regularity.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) The trace pairing is nondegenerate and
+$\operatorname{Tr}(b\Pi)=J_b$ entry by entry. The representation is
+faithful by Proposition~\ref{prop:tracegreen}, so $M$ has full rank and
+$M^\vee$ consists of the $b$ for which $J_b$ has entries in $R$.
+Every $Q$ as above commutes with $L_p$ by cancellation and is regular at
+$x$ by division by the monic operator $d(L_p)$ after scaling $d$ to be
+monic. Thus $J_b=J_Q$ is polynomial.
+
+Conversely suppose $J_b$ is polynomial and write $b=A/d(z)$. At any root
+$z_0$ of $d$, $J_A(z_0)=0$. Since $A$ commutes with $L_p$, it takes every
+solution at $z_0$ to a solution with zero initial jet. The remainder on
+right division by $L_p-z_0$ annihilates a fundamental system, so is zero.
+The quotient commutes with $L_p$ and has matrix $J_A/(z-z_0)$. Repeating
+for every factor, including repetitions, gives $b\in S$. Thus $M^\vee=S$.
+Dualizing gives the first assertion. In Smith bases for $\mathcal A\subset S$
+the same diagonal factors describe $S^\vee\subset\mathcal A^\vee$ in
+the dual bases.
+
+(ii) Both spans are $\mathcal A$-modules since $a\Pi=\Pi J_a$ for
+$a\in\mathcal A$. Locally at any finite point write $\Pi=wv/(vw)$
+with nonvanishing right and left frames as in Theorem~\ref{thm:weierstrass}.
+Some component of each frame is a unit. The fractional ideal of all entries
+is therefore generated locally by $1/(vw)$ and that of the first row by
+$w_1/(vw)$. This gives the ideal identity, and the length is the sum of
+the vanishing orders of $w_1$, namely $g$. The same calculation for
+$c\Pi$ shows that it suffices to avoid $cw=0$ wherever $w_1=0$.
+
+For clarity, the exceptional rows remain a null set even as $x$ varies.
+Propagating a local eigenframe from one initial point makes $w$ smooth in
+$x$ and holomorphic in a local curve parameter $t$. Near a zero of
+multiplicity $k$ in $t$, all zeros of that same multiplicity lie on the
+smooth graph obtained by solving $\partial_t^{k-1}w_1=0$ for $t$.
+These graphs admit a countable cover by such charts, taking multiplicities
+separately. On each graph solve $cw=0$ for one complex entry of $c$ using
+a nonzero component of $w$. The exceptional rows lie in countably many
+smooth images of real dimension at most $1+2(p-1)<2p$, as claimed.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 330. Proved above.
+% check_projector_lattice.py tests Smith factors for free rings in orders
+% two to six and two smooth genus-two frames, with a bad second row as a
+% control. It does not test the simultaneous-in-x assertion. The complementary
+% module reference is as in Proposition 10.6. Priority not checked.
+
+\subsection*{The number of rows}
+Theorem~\ref{thm:projectorlattice}(ii) concerns smooth curves and prescribes the first row. If no row is prescribed, the number of rows that are needed can be read off from the
+matrices of the saturated ring $S$, on singular curves too.
+
+\begin{theorem}\label{thm:rownumber}
+In the setting of Theorem~\ref{thm:projectorlattice} let $d$ be the largest dimension of a common eigenspace of the matrices $J_s(z_0)$, $s\in S$, for $z_0\in\C$. It does not depend on $x$, and $d\le p-1$.
+\begin{enumerate}
+\item[(i)] For almost every complex matrix $C$ with $p$ columns and $\max(2,d)$ rows the entries of $C\Pi$ generate $M$ over $R$, simultaneously for all $x$ in any given real interval of regularity.
+In particular, $p-1$ rows suffice for $p\ge3$, and two rows for $p=3$.
+\item[(ii)] For every $p\ge3$ there is a ring for which the entries of $C\Pi$ do not generate $M$, at any point $x$, if $C$ has fewer than $p-1$ rows.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The matrices at two points are conjugate by the transfer matrix, so $d$ does not depend on $x$. If $J_s(z_0)=0$ for some $s\in S$, then $J_{s/(z-z_0)}$ is polynomial, and $s/(z-z_0)\in S$ by Theorem~\ref{thm:projectorlattice}(i).
+So $S/(z-z_0)S$, which has dimension $p$, is mapped injectively, and the matrices $J_s(z_0)$ are not all scalar. Hence $d\le p-1$.
+
+(i) Let $M_C$ be the span of the entries of $C\Pi$. As $\operatorname{Tr}(bC\Pi)=CJ_b$, the dual $M_C^\vee$ consists of the $b\in F$ for which $CJ_b$ is polynomial. Suppose that $\ker C$ contains no common eigenvector of the $J_s(z_0)$, for any $z_0$.
+If $b\in M_C^\vee$ and $J_b$ had a pole at $z_0$ with leading coefficient $A$, then $CA=0$, and $A$ would commute with all $J_s(z_0)$. So the image of $A$ would be an invariant subspace in $\ker C$, which contains a common eigenvector, a contradiction. Thus
+$J_b$ is polynomial and $M_C^\vee=S$. If $M_C$ did not have full rank, $M_C^\vee$ would contain a line over $\C(z)$. So $M_C$ is a lattice and $M_C=S^\vee=M$.
+
+Let $C$ have $l\ge\max(2,d)$ rows. Off finitely many $z_0$ the common eigenspaces are $p$ lines, depending smoothly on $z_0$ and $x$, locally. For a line the condition $Cw=0$ is $2l$ real conditions, and there are three real parameters. At each of the
+remaining $z_0$ there are finitely many common eigenspaces. The lines in one of dimension $d'$, with $x$, have $1+2(d'-1)<2l$ real parameters. So the exceptional $C$ lie in countably many smooth images of smaller dimension than $2lp$.
+
+(ii) Let $x>0$, $W=\partial-(p-1)/x$, with kernel spanned by $x^{p-1}$. For $k\ge p$ the operator $\partial^k$ vanishes on the kernel, so $A_k=W\partial^kW^{-1}$ is a differential operator. These operators span with $1$ a ring isomorphic to $\C[t^p,\ldots,t^{2p-1}]$, and it equals $S$,
+since no other combination of the powers $\partial^k$ maps $x^{p-1}$ into its span. Take $L_p=A_p$. A basis of $\ker L_p$ is $w_j=Wx^j/j!$, $j=0,\ldots,p-2$ and $j=2p-1$. For $1\le i\le p-1$ the operator $A_{p+i}$ maps $w_{2p-1}$ to $w_{p-1-i}$ and the other basis elements to zero. So the matrices $J_{A_{p+i}}(0)$
+have rank one, with the same kernel, and their images span a hyperplane. If $C$ has fewer than $p-1$ rows, a combination $A\ne0$ of these operators satisfies $CJ_A(0)=0$ and $J_A(0)\ne0$. Then $A/z\in M_C^\vee$ and $A/z\notin S$.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 339. Proved above; proof read by Claude (ledger #339).
+% check_paper_zero_extensions.py tests the example of (ii) for p=3..9. Priority not checked.
+
+\subsection*{Fewer equations for one sheet}
+Theorem~\ref{thm:rowclosure} makes no assumption on the zeros of $f$. If $f$ does not vanish identically, the minors with the last column suffice.
+
+\begin{proposition}\label{prop:pivots}
+In Theorem~\ref{thm:rowclosure} let the interval be connected and $f\not\equiv0$. Then $b=\psi v$ for a normalized pair if and only if
+\[
+ b_j(Db)_p-b_p(Db)_j=0,\qquad 1\le j<p .
+\]
+\end{proposition}
+
+\begin{proof}
+Necessity is clear. Conversely, let $\Omega$ be the open set where $f\ne0$. There $Db$ is a multiple of $b$, and Theorem~\ref{thm:rowclosure} applies locally. Suppose that $f$ vanishes on an open interval. As $\Omega$ is not empty, the interval can be chosen with an end point $y$ in the closure of $\Omega$.
+There all derivatives of $f$ vanish. By continuity $M(b)$ is a projector of trace one at $y$, and $M(b)_x-[U,M(b)]$ vanishes at $y$ with all its derivatives. Factor $M(b)(y)=wv$ and extend $w$, $v$ by the linear equations. Then all derivatives of $f$ at $y$ agree with
+those of $w_1v_p$. But the first $p$ derivatives, from order zero, of $w_1$ at $y$ determine $w(y)\ne0$, and those of $v_p$ determine $v(y)$. So $w_1$ and $v_p$ have zeros of order at most $p-1$ at $y$, a contradiction. Hence $\Omega$ is dense, \eqref{eq:rowwr} holds everywhere, and Theorem~\ref{thm:rowclosure} applies.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 339. Proof read by Claude.
+
+The condition on $f$ is needed for $p\ge3$: $b=(\frac1p,0,\ldots,0)$ satisfies the equations. For $p=3$, $u_2=0$, put $a=\frac13+\frac16f_{xx}+\frac23q_1f-h_x$. The two equations are
+\[
+ \alpha[f,h]=\tfrac13f,\qquad a\bigl(h+\tfrac12f_x\bigr)-f\bigl(a_x+(z-q_0-\tfrac12q_{1,x})f\bigr)=0 .
+\]
+The second has order three and replaces both the equation for $S$, of order four, and the condition on the zeros of $h$ in Theorem~\ref{thm:nonlin}.
+
+\subsection*{Polynomial kernels}
+We prove the formula used after Theorem~\ref{thm:weierstrass}. It needs neither a plane model nor a symmetric semigroup.
+
+\begin{proposition}\label{prop:wronskian}
+Let $V$ be a finite-dimensional space of polynomials with $\partial^pV\subset V$. Let $\sigma(u)$ be the Wronskian of a basis of $V$ moved by $e^{\sum_ku_k\partial^k}$, $x=u_1$, and let $W$ be the monic operator that annihilates the moved space, where $\sigma\ne0$. Then $L=W\partial^pW^{-1}$ is a
+differential operator, and the normalized product of $\psi=We^{x\zeta}$ and its adjoint solution at $z=\zeta^p$ is given by
+\[
+ p\,\zeta^{p-1}\psi\psi^*=1+\sum_{k\ge1}\zeta^{-k-1}\,\partial_x\partial_{u_k}\log\sigma .
+\]
+The sum is finite. If $\partial^hV\subset V$ for all $h$ in a numerical semigroup $H$, only the gaps $k\notin H$ occur.
+\end{proposition}
+
+\begin{proof}
+The moved space is invariant under $\partial^p$, so $W\partial^p$ is divisible by $W$ on the right. Let $N$ exceed the degrees in $V$ and write $\partial^N=BW$. With the formal transpose put $v=\zeta^{-N}B^te^{-x\zeta}$. From $W^tB^t=(-\partial)^N$ and $BL=\partial^pB$ we get $W^tv=e^{-x\zeta}$ and $L^tv=\zeta^pv$. Let $C_A$ be the
+bilinear concomitant, $\partial_xC_A(f,g)=(Af)g-f\,A^tg$. Then $C_{AB}(f,g)=C_A(Bf,g)+C_B(f,A^tg)$. Apply this to $LW=W\partial^p$ and the pair $e^{x\zeta},v$. The two terms with $C_W$ are equal, and
+\[
+ C_L(\psi,v)=C_{\partial^p}(e^{x\zeta},e^{-x\zeta})=p\,\zeta^{p-1}.
+\]
+So the left side of the assertion is $\psi v$, a polynomial in $\zeta^{-1}$ with constant term $1$.
+
+For operators $A$, $C$ the coefficient of $\zeta^{-1}$ in $(Ae^{x\zeta})(Ce^{-x\zeta})$ is $\operatorname{res}AC^t$, the coefficient of $\partial^{-1}$. This is seen on monomials. Hence the coefficient of $\zeta^{-k-1}$ in $\psi v$ is
+$\operatorname{res}W\partial^k\partial^{-N}B=\operatorname{res}W\partial^kW^{-1}$, which is zero for $k=0$. For $k\ge1$ differentiation of $Wf=0$ in $u_k$ shows that $W_{u_k}+W\partial^k$ annihilates the moved space, so it is divisible by $W$ on the right, and the residue equals $-\operatorname{res}W_{u_k}W^{-1}$.
+The second coefficient of $W$ is $-\partial_x\log\sigma$. This gives $\partial_{u_k}\partial_x\log\sigma$. If $\partial^kV\subset V$, the flow of $u_k$ does not change the space, so $W_{u_k}=0$.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 339. Proof read by Claude. check_paper_zero_extensions.py compares with the
+% inverse of the jet matrix for three kernels, two of them not monomial. Before, the formula was only verified for four semigroups.
+
+\section{Singular curves and the theta section}\label{sec:q}
+
+Which parts of Theorem~\ref{thm:nonlin} and Section~\ref{sec:rows}
+survive on singular curves? There are two different issues. At a fixed
+spectral parameter the normalized-pair equivalences of
+Theorems~\ref{thm:nonlin} and~\ref{thm:rowclosure} use only the ordinary
+differential equations. They apply unchanged on simple sheets. For the
+joint projector the resulting identities continue as meromorphic
+identities on the normalization, including the linear equations and the
+two invariant values in order three. The extra condition on intervals
+where $h=0$ applies to actual smooth pairs as before. One cannot in general
+substitute a singular point into the projector. We give a formulation
+that avoids such substitution.
+
+Keep the assumptions of Theorem~\ref{thm:projectorlattice}(i), with
+$u_{p-1}=0$ and a monic commuting operator of order coprime to $p$.
+Let $X$ be the integral curve of $\mathcal A$ completed by one smooth
+point at infinity, with pole orders equal to operator orders there.
+Write $g_a$ for the number of gaps and $W$ for the space of global
+regular differentials in the residue sense. At a finite point the
+sum over its branches of the residues after multiplication by any
+local regular function must vanish. Write $M_1$ for the first-row
+span as in Theorem~\ref{thm:projectorlattice}.
+
+\begin{theorem}\label{thm:singularrows}
+\begin{enumerate}
+\item[(i)] There is a direct sum of complex vector spaces
+\[
+ \mathcal A^\vee dz=M_1 dz\oplus W,\qquad
+ \dim_\C W=g_a,\qquad
+ \dim_\C M/M_1=g_a-\dim_\C S/\mathcal A .
+\]
+Every residue-free polar part at infinity has a unique representative
+in $M_1 dz$. The representative of $d\zeta$, $\zeta^p=z$, is
+$\Pi_{1p}\,dz$. Its expansion as a function of $x$ recovers all
+coefficients of $L_p$ by Corollary~\ref{cor:rowrecovery}.
+\item[(ii)] Denote the cyclic sum on the left of the $N$-point
+formula following Theorem~\ref{thm:sigma} by $F_N(x)$.
+Then
+\[
+ F_2(x)-F_2(x_0)\in\operatorname{Sym}^2 W,\qquad
+ F_N(x)\in\operatorname{Sym}^N W\quad(N\ge3).
+\]
+In each variable it suffices to retain the coefficients of
+$\kappa^{k-1}d\kappa$ at the gaps $k$, where $\kappa=1/\zeta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A rational differential $b\,dz$ is regular at finite points exactly
+when $b\in\mathcal A^\vee$. Indeed the residue of
+$\operatorname{Tr}(ab)dz$ at $z_0$ is the sum of residues upstairs,
+as follows by summing Laurent series in local roots of $z-z_0$.
+Testing also with $(z-z_0)^j a$, $j\ge0$, detects the entire principal
+part of the trace. Conversely global $a\in\mathcal A$ suffice for
+the local tests by the Chinese remainder theorem applied to high powers
+of the maximal ideals over $z_0$. In particular the residue at infinity
+is zero by the residue theorem on the normalization.
+
+For each residue $r$ modulo $p$ choose a monic element $h_r$ of least
+order $n_r\equiv r$. Subtracting leading terms gives an $R$-basis.
+On the $p$ sheets near infinity the leading terms are
+$(\epsilon\zeta)^{n_r}$, $\epsilon^p=1$, after choosing the root
+consistent with the operator orders. Inverting this scaled Fourier
+matrix gives $h_r^\vee\sim\zeta^{-n_r}/p$. Thus
+$z^j h_r^\vee dz$, $j\ge0$, have distinct leading powers
+$pj+p-1-n_r$ of $\zeta$ times $d\zeta$. Those regular at infinity
+correspond exactly to the positive gaps $k=n_r-p(j+1)$, and start
+with $-\kappa^{k-1}d\kappa$. This proves the dimension and the
+triangular coefficient test.
+
+Likewise $\Pi_{1j}dz\sim\zeta^{p-j}d\zeta$. Indeed scale jet
+coordinate $i$ by $\zeta^{1-i}$. In these coordinates the companion
+matrix divided by $\zeta$ tends to the cyclic shift. The matrix of
+the monic commuting operator of order $m$, divided by $\zeta^m$,
+tends to its $m$th power by successive differentiation of the scalar
+equation, since differentiating coefficients contributes only lower
+orders. The limiting spectrum is simple, with Fourier eigenvectors.
+Undoing the scaling gives the assertion and
+$\Pi_{ij}=O(\zeta^{i-j})$. The first row times powers of $z$ therefore
+has each nonnegative leading power exactly once. Successive subtraction
+proves the splitting, and Theorem~\ref{thm:projectorlattice}(i)
+gives the last dimension. The same scaling gives $r=\psi_x/\psi
+\sim\zeta$, so the formal recursion of Proposition~\ref{prop:higher}(ii)
+and the triangular weight calculation of Corollary~\ref{cor:rowrecovery}
+apply without finite smoothness.
+
+For (ii) expand each projector in the trace-dual basis of
+Proposition~\ref{prop:tracegreen}. Each coefficient now has the same
+cycle formula with $\Pi(P_i)$ replaced by $J_{h_{r_i}}(z_i)$.
+For $N\ge3$ each possible diagonal pole is simple. Pair the cycles
+in which the two indices are adjacent by swapping them. At equality
+their matrices commute, and the two residues cancel. Hence these
+coefficients are polynomials. For $N=2$ the numerator is
+$\tr(J_a(z)J_b(w))$. Its $x$-derivative is
+\[
+ \tr\bigl((U(z)-U(w))[J_a(z),J_b(w)]\bigr),
+\]
+divisible by $(z-w)^2$ since both factors vanish on the diagonal.
+The difference between two positions thus again has polynomial
+coefficients. This proves finite regularity in each variable even
+over singular fibres. At infinity with the other variables generic,
+the two incident denominators give $O(\zeta^{-2p})$, the projector
+$O(\zeta^{p-1})$ and $dz=p\zeta^{p-1}d\zeta$. Thus each variable
+is regular there too. Expanding in the distinct leading powers above
+leaves only basis terms from $W$ in each slot. Symmetry finishes the proof.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 332. Author proof.
+% check_singular_rows.py tests the free and dressed (3,4,5) examples
+% through three points. See Theorem 11.2 below for theta.
+
+For example, on $\C[t^3,t^4,t^5]$ the two regular differentials
+$t^{-2}dt,t^{-3}dt$ have poles on the normalization. The example
+following Theorem~\ref{thm:cubicform} gives both terms in the Green
+differential. For the same ring realized by constant coefficient
+operators $t=\partial$, the saturation is $\C[t]$ and $M_1=M$.
+Thus the two dimensions in (i) can differ even on this small curve.
+
+\subsection*{The theta section along a generalized Jacobian orbit}
+
+Let $\pi=z:X\to{\mathbb P}^1$. Use the compactified Jacobian of
+rank-one torsion-free sheaves $E$ with $\chi(E)=0$, and its determinant
+theta section \cite[Section~3]{Est}. Locally, if cohomology is computed
+by a map of vector bundles of equal rank, the section is its determinant.
+Call $E$ acyclic if $H^0(E)=H^1(E)=0$. Work on the additive universal
+cover of $\operatorname{Pic}^0 X$, acting by tensor product on a fixed
+acyclic sheaf. Its cotangent space is $W$ by residue duality. In
+particular the tangent of $R-R'$ with the local coordinate of $R'$
+equal to that of $R$ minus $\delta$ pairs with a differential by
+evaluation at $R$ in that coordinate. Write $A(Q)=\int_{P_\infty}^Q du$
+near infinity for a basis $du$ of $W$.
+
+For acyclic $E$, $\pi_*E\simeq\mathcal O(-1)^p$ by splitting on the
+line. Use an affine basis from this splitting and form the projectors
+of multiplication on the fibres, as in Proposition~\ref{prop:tracegreen}.
+Changing this basis gives constant conjugation. Use these projectors
+in $F_N(E)$ of Theorem~\ref{thm:singularrows}. Fix once for the curve
+$B=F_2(E_*)$ for any one acyclic sheaf $E_*$, with the option of adding
+a fixed element of $\operatorname{Sym}^2 W$.
+
+\begin{theorem}\label{thm:singulartheta}
+On the additive cover the pulled-back theta section has a holomorphic
+representative $\sigma$, unique up to the exponential of an affine
+function for fixed $B$, such that at every acyclic twist $E=E(u)$
+\[
+ \nabla^2\log\sigma(u)=F_2(E)-B,\qquad
+ \nabla^N\log\sigma(u)=F_N(E)\quad(N\ge3).
+\]
+Here derivatives are written as tensors of regular differentials.
+For the spectral sheaf specified below let $\eta_s$ be the unique lift
+of $\zeta^{s-1}d\zeta$ in Theorem~\ref{thm:singularrows}(i). Then
+for every $s\ge1$, with $t=\kappa(Q)$,
+\[
+ \eta_s(P)=d\Omega_s(P)+
+ [t^s]\sum_k du_k(P)\,\partial_{u_k}\log\sigma(u-A(Q)),
+ \qquad
+ d\Omega_s(P)=-[t^s]\int_{P_\infty}^Q B(P,T).
+\]
+No local freeness at the singularities is required.
+\end{theorem}
+
+\begin{proof}
+\emph{The kernel.} In a local frame at smooth points let $w(Q)$ be
+the column of values of the affine basis and $v(P)$ its dual row on
+the fibre, so $\Pi(P)=w(P)v(P)$. Then
+\[
+ K_E(P,Q)=\frac{v(P)w(Q)}{z(P)-z(Q)}\,dz(P)
+\]
+as a section in $Q$ is uniquely prescribed by its simple pole at $P$
+with local model $dr(P)/(r(P)-r(Q))$ in a smooth coordinate $r$.
+Indeed for a generic $P$ the numerator cancels the other poles in
+the fibre and division by $z(P)-z(Q)$ gives the required behavior at
+infinity by the splitting. Existence and uniqueness at any smooth $P$
+follow from acyclicity applied to $E(P)$. The construction varies
+holomorphically there by the same principal part isomorphism. Denote
+the diagonal constant term after subtraction of the local model by
+$\alpha_E(P)$, using fixed coordinates and frames in comparisons.
+In particular $F_2(E)=-K_E(P,Q)K_E(Q,P)$.
+
+The difference $F_2(E)-B$ belongs to $\operatorname{Sym}^2 W$ even
+for unrelated acyclic sheaves. In the trace-dual expansion of the
+preceding proof, the value and first $w$-derivative of
+$\tr(J_a(z)J_b(w))$ at $w=z$ are $\sum_i a_i b_i$ and
+$\sum_i a_i b_i'$ on simple sheets. Differentiating the diagonalizing
+basis contributes a commutator with zero diagonal. Thus the difference
+is divisible by $(z-w)^2$. At infinity, with the other point generic,
+the projectors have growth $O(\zeta^{p-1})$: multiplication by any
+fixed $h_r$ in the splitting basis has polynomial degree at most
+$\lceil n_r/p\rceil$, since its poles are bounded by
+$\pi^*(\lceil n_r/p\rceil\cdot\infty)$. Multiply by $h_r^\vee$
+as in the preceding proof. This gives the same regularity at infinity.
+
+\emph{Variation.} In the direction $D_R$ of $R-R'$ above, identify
+the sheaves away from the twisting disc by the divisor trivialization.
+For distinct points, suppressing the coordinate differential at $R$,
+\[
+ D_R K_E(P,Q)=-K_E(P,R)K_E(R,Q),\qquad
+ D_R\alpha_E(P)=F_2(E)(P,R).
+\]
+Indeed the new section must vanish at $R'$ and may have a pole at $R$.
+Its first variation has principal part $K_E(P,R)/(r(Q)-r(R))$
+and is regular at $P$, proving the formula by uniqueness. The second
+identity follows on the diagonal. These directions span the tangent
+space since smooth evaluations separate $W$. Differentiating a cycle
+inserts $R$ in each edge with a minus sign. Each cyclic ordering with
+the new point occurs once after division by the cyclic multiplicity.
+Thus $\nabla F_N=F_{N+1}$ for $N\ge2$. Symmetry gives a local potential
+for $F_2-B$ as a Hessian.
+
+\emph{Identification of the section.} We check the normalization across
+theta, where integrating a Hessian on the acyclic set alone would
+not identify the section. Near any parameter choose disjoint lists of
+smooth points $A_i,B_j$ of equal length with
+$G=E(\sum B_j-\sum A_i)$ acyclic throughout the neighborhood. Indeed
+adding enough distinct points kills $H^1$ by duality and successive
+evaluation on the dual sheaf, and then as many generic evaluations
+kill $H^0$. A nonzero section of a torsion-free sheaf of rank one
+is nonzero at a general point. Openness gives the neighborhood.
+
+Use tangent coordinates given by a basis of evaluations at further
+distinct points $R_l$. They are additive coordinates by gluing on
+punctured discs with factors $\exp(u_l/(r-r(R_l)))$ converting inside
+sections to outside ones. To first order this is precisely the twist
+above. Use the resulting fixed outside frames at the two lists.
+A local representative of theta is
+\[
+ L=\det C,\qquad C_{ij}=K_G(A_i,B_j),
+\]
+with coordinate factors suppressed. Indeed the kernels at $A_i$ give
+a principal part basis of sections of $G(\sum A_i)$, whose $H^1$
+vanishes. Evaluation at the $B_j$ computes cohomology of $E$.
+Where $L\ne0$, writing lists as matrix indices, we have
+\[
+ K_E(P,Q)=K_G(P,Q)-K_G(P,B_\bullet)C^{-1}K_G(A_\bullet,Q).
+\]
+The correction imposes the zeros at the $B_j$ and allows the extra
+poles at the $A_i$. Differentiating the determinant now gives
+$D_{R_l}\log L=(\alpha_E-\alpha_G)(R_l)$, using the frames identified
+by the fixed divisor. The difference is independent of simultaneous
+frame changes, since the two diagonal singular parts agree.
+Differentiating again gives
+\[
+ \nabla^2\log L=F_2(E)-F_2(G).
+\]
+For repeated directions one may take the limit from a distinct point:
+the diagonal difference is regular, and the common frame change inside
+the twisting disc cancels. Thus multiplying $L$ by the exponential of
+a local potential for the holomorphic tensor $F_2(G)-B$ gives exactly
+the desired local representative, including its zero scheme.
+On overlaps the normalized frames differ by exponentials of affine
+functions, first off theta and then by continuation. These transitions
+are locally constant as elements of the group of exponential affine
+functions in the global additive coordinates, so they trivialize on
+the simply connected cover. This proves the derivative assertion.
+
+\emph{The spectral sheaf and the shift.} Normalize the joint jet
+column by $w_1=1$. On the affine curve take the module spanned over
+$R$ by $w_1,\ldots,w_p$. It is stable under $\mathcal A$ by
+$J_aw=aw$, and the elements are independent over $\C(z)$ by the
+generic eigenbasis. At infinity take the lattice of functions vanishing
+there. Since $w_i\sim\zeta^{i-1}$, the $z^{-1}w_i$ form a basis of
+this lattice over the completed local ring of the base at infinity
+by their distinct orders $1,\ldots,p$. This defines an acyclic
+torsion-free sheaf with precisely the original projectors.
+
+Apply the one-point correction above to $E(P_\infty-Q)$ starting
+from $E$. In the affine meromorphic frame the ratio
+$K_E(P_\infty,P)/K_E(P_\infty,Q)$ is one, since the section with
+a simple pole allowed at infinity is spanned by $w_1=1$.
+Thus the change of diagonal constant term at $P$ is $-K_E(P,Q)$.
+Along this shift the frames at a generic $P$ stay fixed. Integrating
+the variation formula and the Hessian identity gives
+\[
+ \sum_k du_k(P)\,\partial_{u_k}
+ \log\frac{\sigma(u-A(Q))}{\sigma(u)}
+ =-K_E(P,Q)+\int_{P_\infty}^Q B(P,T).
+\]
+The coefficient of $t^s$ in $-K_E(P,Q)$ belongs to $M_1 dz$
+by geometric expansion of the denominator. The integral on the right
+has coefficient with polar part $-\zeta^{s-1}d\zeta$, since $B$
+has diagonal part $d\kappa(P)\,dt/(\kappa(P)-t)^2$ with regular
+remainder near infinity. The left side is regular in $P$. Uniqueness
+in Theorem~\ref{thm:singularrows}(i) proves the shift formula.
+\end{proof}
+% Status, Codex, 28 December 2026, issue 333. Author proof.
+% check_singular_rows.py tests the Hessian, three-point tensor and full
+% shifted kernel on the (3,4,5) curve and its partial normalization.
+% Est Section 3 for the theta section. Claude reviewed the proof on
+% 28 December 2026, no error, and added the motion in x and the potential
+% (check_sheaf_theta.py: u_1 on two sheaves). Priority open.
+
+\emph{The motion in $x$ and the potential.} The spectral sheaf moves
+along a straight line,
+\begin{equation}\label{eq:singularmotion}
+ u(x)=u(x_0)+(x-x_0)\frac{du}{d\kappa}(P_\infty),\qquad
+ u_{p-2}(x)=c+p\,\partial_x^2\log\sigma(u(x)),
+\end{equation}
+with a constant $c$. Indeed the matrix taking jets at $x_0$ to jets at $x$
+is entire in $z$ with entire inverse, so both jet frames span the same
+analytic module over the affine curve. Only the trivialization at infinity
+changes, by the factor
+$\psi(x)/\psi(x_0)=e^{(x-x_0)\zeta}(1+O(\zeta^{-1}))$. This is the gluing
+factor of the proof with $R=P_\infty$ and $r=\kappa$. The second formula
+compares the coefficients of $\zeta^{-2}d\zeta$ in the shift formula for
+$s=1$, as in the proof of Theorem~\ref{thm:weierstrass}(iii).
+
+Segal and Wilson attach a tau function to every rank-one torsion-free sheaf
+and treat the straight-line motion \cite[Section~6]{SW}. They compare it with
+a theta function on smooth curves \cite[Theorem~9.11]{SW}, and remark that on a
+singular curve one would need a theta function for each orbit of the
+generalized Jacobian \cite[p.~44]{SW}. The function $\sigma$ above plays this role.
+Klein, L\"ubcke, Schmidt and Simon \cite[Section~8]{KLSS} construct the Baker--Akhiezer function for generalized divisors on a
+singular curve, locally free or not, outside an analytic set of times. That set is the zero set of $\sigma$.
+
+\emph{Two orbits on the same curve.} On
+$\C[t^3,t^4,t^5]$ take the normalization with coordinate $t$ and use
+$du=(-dt/t^2,-dt/t^3)$. Put $e(t)=1+xt+(x^2/2+y)t^2$.
+Inside the pushforward of $\mathcal O(n-1)$ impose at zero the conditions
+\[
+ [t^i]e(t)f(t)=0\quad(i\in I),\qquad
+ (n,I)=(2,\{1,2\})\quad\hbox{or}\quad(1,\{2\}).
+\]
+Both sheaves have Euler characteristic zero. The coordinates $(x,y)$
+are additive twist parameters: for a divisor $P-Q$ the normalized
+rational factor $(1-t/Q)/(1-t/P)$ adds
+$(1/P-1/Q,(1/P^2-1/Q^2)/2)$ to them by multiplication modulo $t^3$.
+At zero, after removing the unit, the first module is the local ring.
+The second is spanned modulo $t^3$ by $1,t$, so needs two generators.
+Its multiplier ring is still the local ring, since multiplication must
+preserve both $1$ and $t$ modulo $t^3$.
+
+Write $e_i=[t^i]e$ and $D=(e_{i-j})_{i\in I,\,0\le j<n}$.
+Evaluating the conditions on $1,\ldots,t^{n-1}$ computes cohomology,
+so $2\det D$ gives respectively $x^2-2y$ and $x^2+2y$.
+These representatives already have the same normalization
+$B=da\,db/(a-b)^2$. Indeed at $P=a,Q=b$ the kernel divided by $da$ is
+\[
+ k(a,b)=\frac1{a-b}-(1,b,\ldots,b^{n-1})D^{-1}
+ \left(\sum_{j=0}^i e_{i-j}a^{-j-1}\right)_{i\in I}
+\]
+by imposing the conditions in $b$. Substitution gives
+$-k(a,b)k(b,a)-(a-b)^{-2}
+=(a^{-2}\partial_x+a^{-3}\partial_y)
+(b^{-2}\partial_x+b^{-3}\partial_y)\log\det D$.
+The two zero sets are parabolas with opposite leading coefficients
+in $y$ as a function of $x$, hence are not translates.
+
+Trace formulas and a replacement for the Krein spectral shift function, built on the diagonal Green's function of Theorem~\ref{thm:green}, are the subject of a sequel.
+
+\section*{Computations}
+The supplementary programs check the polynomial identities on finite examples.
+For instance, on $y^3=z^4+6z^2+1$ with divisor $2(0,1)+(1,2)$,
+they verify the $t_2$ equations at the initial point in symmetric
+coordinates and the vanishing of the adjugate row with multiplicities
+over $\mathbb Q$. This tests the collision in Theorem~\ref{thm:ivp}(i).
+
+\section*{Acknowledgments}
+This paper continues joint work with Fritz Gesztesy and Karl Unterkofler, and Section~\ref{sec:asym} answers a question from Unterkofler's Habilitationsschrift. It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{BEGO} S. Baldwin, J. C. Eilbeck, J. Gibbons, and Y. \^Onishi, \emph{Abelian functions for cyclic trigonal curves of genus 4}, J. Geom. Phys. \textbf{58} (2008), 450--467. arXiv:math/0612654. The equation and proposition numbers cited here are the same in both versions.
+
+\bibitem{BH} J. Bernatska and P. Holod, \emph{Orbit approach to separation of variables in $\mathfrak{sl}(3)$-related integrable systems}, Comm. Math. Phys. \textbf{333} (2015), 905--929. arXiv:1312.1975v2.
+
+\bibitem{BKtri} J. Bernatska and Y. Kopeliovich, \emph{Addition via reduction algorithm on trigonal curves}, arXiv:2006.11838.
+\bibitem{BL} J. Bernatska and D. Leykin, \emph{Solution of the Jacobi inversion problem on non-hyperelliptic curves}, Lett. Math. Phys. \textbf{113} (2023), 110. arXiv:2212.14492.
+
+\bibitem{BS} J. Bernatska and T. Skrypnyk, \emph{Algebro-geometric integration of the Boussinesq hierarchy}, preprint, 2025. arXiv:2507.19179v2. Published as \emph{Classical $R$-matrices, orbit method and finite-gap integration of the Boussinesq hierarchy}, J. Math. Phys. \textbf{67} (2026), no. 5, 053502. Numbering follows arXiv v2 unless the journal is specified.
+
+\bibitem{BDY} M. Bertola, B. Dubrovin, and D. Yang, \emph{Simple Lie algebras, Drinfeld--Sokolov hierarchies, and multi-point correlation functions}, preprint, 2016, revised 2023. arXiv:1610.07534.
+
+\bibitem{BST} M. Bhargava, A. Shankar, and J. Tsimerman, \emph{On the Davenport--Heilbronn theorems and second order terms}, preprint, 2010, revised 2012. arXiv:1005.0672v3.
+
+\bibitem{Br01} Yu. V. Brezhnev, \emph{On the Dubrovin equations for the finite-gap potentials}, arXiv:nlin/0106024v2 (2001).
+
+\bibitem{Br02} Yu. V. Brezhnev, \emph{Finite-band potentials with trigonal curves}, Theoret. and Math. Phys. \textbf{133} (2002), 1657--1662.
+
+\bibitem{Br10} Yu. V. Brezhnev, \emph{Transcendental trace formulas for finite-gap potentials}, Theoret. and Math. Phys. \textbf{164} (2010), 920--928. arXiv:1201.2826.
+
+\bibitem{BEL00} V. M. Buchstaber, V. Z. Enolskii, and D. V. Leykin, \emph{Uniformization of Jacobi varieties of trigonal curves and nonlinear differential equations}, Funct. Anal. Appl. \textbf{34} (2000), 159--171. Russian original: Funktsional. Anal. i Prilozhen. \textbf{34} (2000), no. 3, 1--16.
+
+\bibitem{BEL} V. M. Buchstaber, V. Z. Enolskii, and D. V. Leykin, \emph{Multi-dimensional sigma-functions}, preprint, 2012. arXiv:1208.0990.
+
+\bibitem{Ch78} I. V. Cherednik, \emph{Differential equations for the Baker--Akhiezer functions of algebraic curves}, Funktsional. Anal. i Prilozhen. \textbf{12} (1978), no.~3, 45--54 (in Russian); English transl. in Funct. Anal. Appl. \textbf{12} (1978), 195--203.
+
+\bibitem{Co} W. A. Coppel, \emph{Dichotomies in Stability Theory}, Lecture Notes in Math. \textbf{629}, Springer, Berlin, 1978.
+
+\bibitem{Cop} M. Coppens, \emph{A study of H. Martens' theorem on chains of cycles}, preprint, 2023. arXiv:2312.10804.
+
+\bibitem{Di} L. A. Dickey, \emph{Soliton Equations and Hamiltonian Systems}, 2nd ed., Adv. Ser. Math. Phys. \textbf{26}, World Scientific, River Edge, NJ, 2003.
+
+\bibitem{DGU1} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{A new approach to the Boussinesq hierarchy}, Math. Nachr. \textbf{198} (1999), 51--108.
+
+\bibitem{DGU2} R. Dickson, F. Gesztesy, and K. Unterkofler, \emph{Algebro-geometric solutions of the Boussinesq hierarchy}, Rev. Math. Phys. \textbf{11} (1999), 823--879. arXiv:solv-int/9809004.
+
+\bibitem{DD} P. Diener and B. A. Dubrovin, \emph{Algebraic-geometrical Darboux coordinates in $R$-matrix formalism}, SISSA preprint 88/94/FM, 1994.
+
+\bibitem{DS} V. G. Drinfeld and V. V. Sokolov, \emph{Lie algebras and equations of Korteweg--de Vries type}, J. Soviet Math. \textbf{30} (1985), 1975--2036.
+
+\bibitem{Du77} B. A. Dubrovin, \emph{Completely integrable Hamiltonian systems connected with matrix operators and Abelian manifolds}, Funktsional. Anal. i Prilozhen. \textbf{11} (1977), no. 4, 28--41 (in Russian).
+
+\bibitem{Du} B. A. Dubrovin, \emph{Matrix finite-zone operators}, J. Soviet Math. \textbf{28} (1985), 20--50. Russian original: Itogi Nauki i Tekhniki, Sovrem. Probl. Mat. \textbf{23} (1983), 33--78.
+
+\bibitem{Du20} B. Dubrovin, \emph{Algebraic spectral curves over $\Q$ and their tau-functions}, in: R. Donagi and T. Shaska (eds.), Integrable Systems and Algebraic Geometry, vol.~2, Cambridge University Press, 2020, 41--91. arXiv:1807.11258.
+
+\bibitem{Du81} B. A. Dubrovin, \emph{Theta functions and non-linear equations}, Russian Math. Surveys \textbf{36}:2 (1981), 11--92.
+
+\bibitem{DN} B. A. Dubrovin and S. M. Natanzon, \emph{Real theta-function solutions of the Kadomtsev--Petviashvili equation}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{52} (1988), no.~2; English transl.: Math. USSR-Izv. \textbf{32} (1989), 269--288.
+
+\bibitem{DuSk} B. Dubrovin and T. Skrypnyk, \emph{Separation of variables for linear Lax algebras and classical $r$-matrices}, J. Math. Phys. \textbf{59} (2018), 091405. doi:10.1063/1.5031769.
+
+\bibitem{EEMOP} J. C. Eilbeck, V. Z. Enolski, S. Matsutani, Y. \^Onishi, and E. Previato, \emph{Abelian functions for trigonal curves of genus three}, Int. Math. Res. Not. (2008). arXiv:math/0610019.
+
+\bibitem{EE} M. England and J. C. Eilbeck, \emph{Abelian functions associated with a cyclic tetragonal curve of genus six}, J. Phys. A: Math. Theor. \textbf{42} (2009), 095210. arXiv:0806.2377.
+
+\bibitem{EG} A. Eremenko and A. Gabrielov, \emph{Degrees of real Wronski maps}, arXiv:math/0108133v4.
+
+\bibitem{Est} E. Esteves, \emph{Very ampleness for Theta on the compactified Jacobian}, arXiv:alg-geom/9709005, 1997.
+
+\bibitem{EO} B. Eynard and S. Oukassi, \emph{Hirota, Fay and geometry}, Lett. Math. Phys. \textbf{115} (2025), 92. doi:10.1007/s11005-025-01978-1.
+
+\bibitem{GD} I. M. Gelfand and L. A. Dickey, \emph{Fractional powers of operators and Hamiltonian systems}, Funct. Anal. Appl. \textbf{10} (1976), 259--273.
+
+\bibitem{GD77} I. M. Gelfand and L. A. Dickey, \emph{The resolvent and Hamiltonian systems}, Funktsional. Anal. i Prilozhen. \textbf{11} (1977), no.~2, 11--27 (in Russian); English transl. in Funct. Anal. Appl. \textbf{11} (1977).
+
+\bibitem{GH} F. Gesztesy and H. Holden, \emph{Soliton Equations and Their Algebro-Geometric Solutions. Vol. I: $(1+1)$-Dimensional Continuous Models}, Cambridge Stud. Adv. Math. \textbf{79}, Cambridge Univ. Press, 2003.
+
+\bibitem{GH03} F. Gesztesy and H. Holden, \emph{Algebro-geometric solutions of the Camassa--Holm hierarchy}, Rev. Mat. Iberoam. \textbf{19} (2003), 73--142.
+
+\bibitem{GHMT} F. Gesztesy, H. Holden, J. Michor, and G. Teschl, \emph{The algebro-geometric initial value problem for the Ablowitz--Ladik hierarchy}, Discrete Contin. Dyn. Syst. \textbf{26} (2010), 151--196. arXiv:0706.3370.
+
+\bibitem{GHT} F. Gesztesy, H. Holden, and G. Teschl, \emph{The algebro-geometric Toda hierarchy initial value problem for complex-valued initial data}, Rev. Mat. Iberoam. \textbf{24} (2008), 117--182. arXiv:nlin/0601039.
+
+\bibitem{Gui} B. Gui, \emph{Notes on Complex Analytic Geometry}, April 2025,
+Section 6.7, \href{https://binguimath.github.io/Files/2022_CAG.pdf}{online notes}.
+
+\bibitem{Il} P. Iliev, \emph{Higher-order heat equation and the Gelfand--Dickey hierarchy}, Bull. Sci. Math. \textbf{191} (2024), 103399. arXiv:2108.10857.
+
+\bibitem{KMP} J. Komeda, S. Matsutani, and E. Previato, \emph{Algebraic construction of the sigma function for general Weierstrass curves}, Mathematics \textbf{10} (2022), no. 16, 3010. arXiv:2207.02690.
+
+\bibitem{KMPc} J. Komeda, S. Matsutani, and E. Previato, \emph{Complementary modules of Weierstrass canonical forms}, SIGMA \textbf{18} (2022), 098. arXiv:2207.01905.
+
+\bibitem{KLSS} S. Klein, E. L\"ubcke, M. U. Schmidt, and T. Simon, \emph{Singular curves and Baker--Akhiezer functions}, arXiv:1609.07011v2, 2020.
+
+\bibitem{Kr77} I. M. Krichever, \emph{Methods of algebraic geometry in the theory of non-linear equations}, Russian Math. Surveys \textbf{32}:6 (1977), 185--213.
+
+\bibitem{Ma} H. H. Martens, \emph{On the varieties of special divisors on a curve}, J. Reine Angew. Math. \textbf{227} (1967), 111--120.
+
+\bibitem{Rpaper} R. Dickson, \emph{Real solutions of the Boussinesq hierarchy: the conjectures of Bernatska and Skrypnyk, ovals and holes of the amoeba}, draft, 2026.
+\bibitem{Na} A. Nakayashiki, \emph{Sigma function as a tau function}, Int. Math. Res. Not. (2010). arXiv:0904.0846.
+
+\bibitem{Ok} A. Okounkov, \emph{Infinite wedge and random partitions}, Selecta Math. (N.S.) \textbf{7} (2001). arXiv:math/9907127.
+
+\bibitem{RZ} S. L. Rueda and M.-A. Zurro, \emph{Computing defining ideals of space spectral curves for algebro-geometric third order ODOs}, preprint, 2023. arXiv:2311.09988.
+
+\bibitem{SW} G. Segal and G. Wilson, \emph{Loop groups and equations of KdV type}, Publ. Math. IH\'ES \textbf{61} (1985), 5--65.
+
+\bibitem{SZ} F. A. Smirnov and V. Zeitlin, \emph{Affine Jacobians of spectral curves and integrable models}, preprint, 2002. arXiv:math-ph/0203037v2.
+
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, Tag 0B2R, \url{https://stacks.math.columbia.edu/tag/0B2R}.
+
+\bibitem{U} K. Unterkofler, \emph{A New Approach to the Boussinesq Hierarchy and its Algebro-Geometric Solutions}, Habilitationsschrift, Technische Universit\"at Graz, December 1999.
+
+\bibitem{Z} Z. Zhou, \emph{On algebro-geometric solutions to the Gelfand--Dickey hierarchy}, J. Phys. A \textbf{59} (2026), 385201. Numbering as in arXiv:2603.07636.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,11 @@
+% bsq_4_scattering_embedded.tex Proposition 4.3 prop:delayonly
+In Proposition~\ref{prop:sumrules} the time delay $\tau=-2\pi\xi_K'$ alone determines $N$, the number $m$ and the eigenvalues. Put $s_0=N-\frac{2-m}3$, $s_j=\sum_i\lambda_i^j$ for $j\ge1$, and
+\[
+ I_j(R)=-\frac1{2\pi}\int_{-R}^Rt^j\tau(t)\,dt,\qquad
+ \prod_{\substack{-3K<l<3j\\3\,\nmid\,l}}\frac{z-2^l}{1-2^l}=\sum_bw_bz^b .
+\]
+Then $\sum_bw_bI_j(8^bR)=s_j+O(R^{-K})$ for all $j\ge0$ and $K\ge1$.
+
+Keep the decaying powers in the proof of Proposition~\ref{prop:sumrules}(ii). For $j\ge1$ the arc and the boundary terms are sums of multiples of $R^{(3j-m')/3}$, $m'\ge1$, up to a remainder $O(R^{-K})$, and $A_{m'+3}=0$ if $3\mid m'$. So $I_j(R)=s_j+\sum_lc_lR^{l/3}+O(R^{-K})$ with $-3K<l<3j$, $3\nmid l$. For $j=0$ this holds by integration of $\xi_K'$ and the expansion of $\xi_K(\pm R)$. Replacing $R$ by $8R$ multiplies $R^{l/3}$ by $2^l$, and the polynomial vanishes at $2^l$ and is one at $1$.
+
+The number $m$ is $0$ or $2$. The possible values $N-\frac23$ and $N$ of $s_0$ are all different and at least $\frac13$ apart, so $s_0$ gives $N$ and $m$. The numbers $s_1,\dots,s_N$ determine $\prod_i(1-\lambda_iz)=\exp(-\sum_js_jz^j/j)$ through order $N$.

@@ -1,0 +1,19 @@
+% bsq_5_lax_recovery_nonuniqueness.tex Theorem 5.2 thm:const
+The following are equivalent.
+\begin{enumerate}
+\item[(i)] $q_1$ and $p$ are constant.
+\item[(ii)] For almost every real $\lambda$, $\xi(\lambda,x)$ does not depend on $x$.
+\item[(iii)] For all $x$ and $x'$, $\xi(\lambda,x)-\xi(\lambda,x')=o(\lambda^{-8/3})$ as $\lambda\to+\infty$.
+\end{enumerate}
+
+If (i) holds, $H$ commutes with translations, so $G_H(x,x,\lambda)$ does not depend on $x$. If (ii) holds, then by
+the continuity in Corollary~I.\ref{I-cor:xi}(ii) the difference in (iii) vanishes for large $\lambda$. Assume (iii).
+Then the coefficients of $\lambda^{-2/3}$, $\lambda^{-5/3}$ and $\lambda^{-8/3}$ in the expansion of $\xi$ are constant
+functions of $x$: $q_1=c$, $p_{xx}+cp=k$, and $d_8$ is constant. If $c<0$, the only bounded solution of $p_{xx}+cp=k$ is
+the constant $k/c$. If $c=0$, a bounded solution of $p_{xx}=k$ exists only for $k=0$, and it is constant. If $c>0$, then
+$p=k/c+A\cos(\sqrt c\,x+\varphi)$, and by Lemma~I.\ref{I-lem:d8} with $q_1=c$
+\[
+d_8=-\tfrac{11}{972}c^4-\tfrac5{27}cp^2-\tfrac{10}{27}pp_{xx}-\tfrac7{27}p_x^2
+=\mathrm{const}+\tfrac49\,cA^2\cos^2(\sqrt c\,x+\varphi),
+\]
+which is constant only if $A=0$.

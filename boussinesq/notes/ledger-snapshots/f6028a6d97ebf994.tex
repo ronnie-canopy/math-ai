@@ -1,0 +1,20 @@
+% boussinesq_spectral_i.tex Lemma 2.4 lem:adj
+Let $q_1$ be real and $q_0=ip$ with $p$ real. Then $L_3^*=-L_3$, and for every $r\ge1$
+\[
+\bigl(L_3^{r/3}\bigr)^*=(-1)^rL_3^{r/3},\qquad P_r^*=(-1)^rP_r,\qquad[P_r,L_3]^*=(-1)^r[P_r,L_3].
+\]
+So the flow $\partial_{t_r}L_3=[P_r,L_3]$ keeps $q_1$ real and $q_0$ imaginary in real time $t_r$ if $r$ is odd, and in
+imaginary time $t_r=i\tau$ if $r$ is even. If $Q=i^m\sum_rc_rP_r$, then $Q^*=Q$ exactly when $c_r$ is real for
+$r\equiv m$ and purely imaginary for $r\not\equiv m\pmod 2$.
+
+$L_3^*=-\partial^3-\partial\circ q_1+\frac12q_{1,x}+\bar q_0=-\partial^3-q_1\partial-\frac12q_{1,x}-q_0=-L_3$. A monic cube root of
+$L_3$ is unique: if $A$ and $B=A+C$ both have the leading term $\partial$ and $A^3=B^3$, and $C$ has the leading term
+$c\,\partial^k$ with $k\le0$ and $c\ne0$, then $B^3-A^3$ has the leading term $3c\,\partial^{k+2}\ne0$. The operator
+$A=-(L_3^{1/3})^*$ has the leading term $\partial$ and $A^3=-\bigl((L_3^{1/3})^3\bigr)^*=-L_3^*=L_3$, so
+$A=L_3^{1/3}$, and $(L_3^{r/3})^*=(-1)^rL_3^{r/3}$. The adjoint of $a\partial^{-k}$, $k\ge1$, is
+$(-1)^k\partial^{-k}\circ\bar a$, which has only negative powers of $\partial$; so $^*$ maps differential operators to
+differential operators and the negative part to the negative part, and $\bigl(X_+\bigr)^*=\bigl(X^*\bigr)_+$. This
+gives $P_r^*=(-1)^rP_r$, and then $[P_r,L_3]^*=L_3^*P_r^*-P_r^*L_3^*=(-1)^r[P_r,L_3]$. A third-order operator
+$\partial^3+u_1\partial+u_0$ is skew-adjoint exactly when $u_1$ is real and $u_0-\frac12u_1'$ is imaginary; so a flow
+is tangent to the set of skew-adjoint $L_3$ when its velocity $\partial_tL_3$ is skew-adjoint there, which is the
+case for $[P_r,L_3]$ with odd $r$ and for $i[P_r,L_3]$ with even $r$. The last statement follows from $(i^mc_rP_r)^*=i^m(-1)^{m+r}\bar c_rP_r$.

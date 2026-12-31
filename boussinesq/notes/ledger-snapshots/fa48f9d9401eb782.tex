@@ -1,0 +1,65 @@
+% bsq_7_odd_order.tex Theorem 2.18 thm:oddmultiplicity
+Let $n=2k+1\ge3$. Use only $r_0,g_0$ in \eqref{eq:divform}.
+\begin{enumerate}
+\item[(i)] In Theorem~\ref{thm:oddtransfer}(ii) one may prescribe the bounded interval $J$ of positive length. Consequently every finite set avoiding zero can be realized with arbitrary multiplicities $1,\ldots,k$ by smooth coefficients supported inside $J$.
+\item[(ii)] In Theorem~\ref{thm:oddpoint} one may prescribe independently at \emph{every} point of $\mathcal S$, including zero if present, any multiplicity from $1$ to $k$. This is the full range even if all the coefficients of \eqref{eq:divform} are allowed.
+\end{enumerate}
+
+The bound $k$ follows also at zero from the isotropy of the eigenfunction jets. We first obtain the control needed to make a multiple eigenvalue with a small cost. Write $N=\mathsf N$, $Y=\mathsf Y$, and $X=e_{n-1}e_1^T+e_ne_2^T$. The generator is
+$N-i\lambda Y+i r_0Y-g_0X$.
+
+\emph{(i) Transfers in short intervals.} At a fixed finite list of energies let $S$ be the closed semigroup of limits of piecewise constant transfers in lengths tending to zero. Put
+\[
+ C=\{Z:\exp(tZ)\in S\text{ for all }t\ge0\},\qquad D=C\cap(-C).
+\]
+Use the product formula as in Theorem~IV.\ref{IV-thm:control}, Step 1. Thus $C$ is a closed convex cone and $D$ is a Lie algebra. Write $A=(N-i\lambda_jY)_j$, and identify a single matrix with its diagonal copy in the product. For $U\in D$, $W\in C$ and $h>0$, the exponential of $h\operatorname{Ad}(\exp U)A+W$ is approximable in lengths tending to $h$: alternate conjugated free flights and zero-length limits for $W$. Consequently any limit of such generators as $h\downarrow0$ belongs to $C$, even when $U,W$ vary, by applying the assertion also to positive multiples. Pulses give $iY,X\in D$.
+
+\emph{The lower diagonals.} Degree $d>0$ means the $d$th subdiagonal. Its entries $u_j$ satisfy $u_{n-d+1-j}=(-1)^{d+1}\bar u_j$. Encode them by $\sum_j u_j z^{j-1}$. Bracketing on the left by $N$ multiplies by $1-z$, hence maps degree $d+1$ bijectively onto the zero-sum part of degree $d$. Denote the sum by $\ell_d(U)=\operatorname{tr}(N^dU)$.
+
+Assume all degrees greater than $d$ are in $D$. For $U\in D$ of degree $p$ with $2p-1>d$, expand
+$\operatorname{Ad}(\exp(tU))A$. Since $[U,Y]=0$, terms of order two and higher have degrees at least $2p-1$. Subtract them using $D$, divide by $|t|$ and let $t\to\pm\infty$. This gives $[N,U]\in D$. In particular we have the zero-sum part in degree $d$. The pulses thus settle $d=n-1,n-2$.
+
+For $2\le d\le n-3$ the same rule lets us descend from degree $d+1$ as far as $a=\lceil d/2\rceil$. In the following lists pad both sides with equally many zeros.
+\begin{itemize}
+\item For $d=2a$, descend by $a+1$ brackets with $N$ from $(1,1)$ and $(i,-i)$ to $U,V$. Then
+$\ell_d([U,V])=(-1)^{a+1}2ia(2a+3)\ne0$.
+\item For $d=2a-1$, descend by $a$ brackets from $i(x,y,x)$, $x,y$ real, to $U$. In the adjoint expansion above subtract terms of order at least three and divide by $t^2/2$. This gives $[U,[U,N]]\in C$. With $b=2a+1$,
+\[
+ \frac{\ell_d([U,[U,N]])}{2(-1)^{a+1}}=
+ \left(2b+\binom b3\right)x^2-2\left(1+\binom b2\right)xy+by^2 .
+\]
+The determinant is $-(b+2)(b^3-2b^2-9b+6)/12<0$ for $b\ge5$.
+\end{itemize}
+For the two calculations use $\ell_{p+q}(UV)=\sum_j u_{j+q}v_j$ in degrees $p,q$, with zero extension. In the even case, after division by $(-1)^{a+1}2i$, this extracts $[z^2](1-z)^{2a+2}(1-z^2)$. In the odd case use twice the difference of the correlations at lags $a$ and $a-1$, giving $-[z^3](1-z)^b(x+yz+xz^2)^2$ after the indicated division. Thus in both cases $C$ contains both signs modulo the zero-sum part, giving all of degree $d$ in $D$.
+
+\emph{The first subdiagonal.} For $n\ge5$ take a nonzero real zero-sum $U$ there. The double bracket as above has sum $-\operatorname{tr}([U,N]^2)<0$, since $[U,N]$ is nonzero real diagonal. Therefore $-F\in C$ for $F_{j+1,j}=j(n-j)$, $1\le j<n$, all other entries zero. For $n=3$ this follows from $X$. To get the reverse pulse, note that $\exp(2\pi(N-F))=1$: on the basis $x^{n-1-j}y^j/j!$, $0\le j<n$, the generator is $x\partial_y-y\partial_x$.
+Put $P_\delta=\operatorname{diag}(\delta^{-j})_{j=0}^{n-1}$. For fixed $c>0$ use $A-\delta^{-2}F$ for time $\delta(2\pi-c\delta)$ in the approximation above. In one factor this gives
+\[
+ P_\delta\exp\big((2\pi-c\delta)(N-F-i\lambda\delta^nY)\big)P_\delta^{-1}
+ \longrightarrow \exp(cF).
+\]
+Indeed dropping the energy costs $O(\delta^n)$ before conjugation and $O(\delta)$ afterwards. Thus $F\in D$, giving all of degree one.
+
+\emph{The full product.} Now the adjoint expansion with $F$ gives $H=[N,F]/2\in D$, the diagonal with entries $k,k-1,\ldots,-k$. Conjugating $A$ by $\exp(tH)$ and dividing by $e^t$ at $+\infty$, or by $e^{-(n-1)t}$ at $-\infty$, puts $N$ and $(-i\lambda_jY)_j$ in $C$. The periodicity of $N-F$ gives its negative in $C$, so $N\in D$. The diagonal copy of $\mathfrak g$ lies in $D$: for example, the one-energy derivative of Theorem~\ref{thm:oddtransfer}(i) at zero shows that $N,iY$ generate it, since every conjugated variation lies in the generated Lie algebra. Hence the diagonal group lies in $S$. Conjugate the energy tuple by the flux matrix $\mathbf B_0$ adjusted by a scalar to determinant one and add. The resulting tuple $(-i\lambda_j(Y+Y^T))_j$ is skew-Hermitian, so recurrence puts its negative in $C$. Adding back the conjugate shows $(-i\lambda_jY)_j\in D$. Thus $A\in D$. The same derivative argument for the full list gives $D=\mathfrak g^N$ where the superscript denotes the number of energies. By connectedness $S$ is the entire product.
+
+Fix a regular first subinterval as in Theorem~\ref{thm:oddtransfer}(i). On the remaining interval approximate any desired transfer in arbitrarily short lengths at its start, accounting for the limiting free flight over the remainder. Smooth the approximation and correct the error on the first subinterval. This proves (i), including the multiplicities by the removal argument there.
+
+\emph{(ii) Small blocks.} At $0<|E|\le1$ set $L=|E|^{-1/(n-1)}$. On $0\le x\le L$ take
+\[
+ r_0(x)=E+L^{-n}R(x/L),\qquad g_0(x)=L^{-(n-1)}B(x/L).
+\]
+Smoothly turn the constant $E$ on and off just outside the interval over unit lengths with fixed cutoff shapes. In $y=x/L$ the core transfer is that at energy zero for $R,B$ on $[0,1]$. The free exponents in these units have common modulus $L|E|^{1/n}\to\infty$, so both exterior planes tend to the last $k$ coordinate plane by the Vandermonde minors. The transition layers preserve this limit: each has length $1/L$ in $y$ with a bounded drift and a term of size $O(L)$ in the direction $iY$. In stretched coordinates its transfer tends, for each sign, to a shear fixing that plane.
+
+Choose a core transfer giving the required intersection dimension for the limiting planes. By (i) realize it with a regular subinterval. A smooth local section of the transfer map adjusts this transfer for the actual planes by small changes in $R$, using the transitive action as above. Thus $R,B$ stay bounded in every smooth norm and
+\[
+ \int(|r_0|+|g_0|)\le C\bigl(|E|L+L^{-(n-2)}\bigr).
+\]
+Every fixed smooth sup norm tends to zero. The finitely many larger levels use (i) directly. In every block impose transversality at zero and remove other eigenvalues by arbitrarily small changes fixing the whole transfer at $E$. The derivative on the regular subinterval still applies since $r_0$ there is a constant plus the rescaled steps, which merely shifts the energies. Thus the blocks can be used in the joining proof of Theorem~\ref{thm:oddpoint}.
+
+\emph{Multiplicity at zero.} If zero is wanted, replace its two tails there by $g_0=\gamma |x|^{-2k}$, $r_0=0$, with $2\gamma=(-1)^k M^{2k}$ for large $M$. In the indicial equation above, the noncentral roots $z/M$ tend to the simple roots of $Z^{2k}=(-1)^{k+1}$, none imaginary. Thus $k$ exponents $s$ have real part below $-1/2$ and all others above it. Join the two tails through fixed smooth transitions and a free interval on which (i) prescribes the transfer giving the desired intersection of the decaying planes at zero. Retain a regular subinterval.
+
+We detail the zero matching when inserting a block at distance $R$ on the right. At $R$ pull the right decaying plane back from the far end of the block. Its last $k$ rows form an invertible minor in a frame converging to a basis of the limiting plane. Indeed at the far end the plane tends to $V^0$, by the leading Vandermonde minor. The limiting inverse block transfer sends $V^0$ transverse to $V^0$, so the bottom projection is injective by isotropy. Multiply the rows at $R$ by $R^j$, $0\le j<n$, and normalize the bottom minor to the identity. The remaining rows are $O(R^{-1})$. In these coordinates the Euler columns are $R^s v_s$ with $v_s$ the falling factorial column, last entry shifted by $\gamma$ since the last jet entry is $u^{(n-1)}+g_0u$. Projection of the last $k$ coordinate plane to the decaying coefficients in the constant basis $(v_s)$ is invertible by the complementary Vandermonde minor in the first $k+1$ rows.
+
+Consequently for fixed coefficients of the decaying powers, the coefficients of the other powers $x^s$ before the block are $O(R^{-a-\operatorname{Re}s})$, where $-a<-1/2$ is the largest real part of a decaying exponent. The same graph estimates hold with first parameter derivatives, since the two limiting minors stay invertible. This gives convergence of the right plane on the old core. Each added power contributes $O(R^{1-2a})$ to the squared norm on the gap. The rescaled rows at $R$ are $O(R^{-a})$, so the ordinary jet there is at most $O(R^{-a-k-1})$ by the bounded inverse bottom minor before row scaling. The same holds across the block. On the new tail the coefficients of its decaying powers in the basis $(x/(R+b))^s$, with $b$ the block length, are $O(R^{-a})$ by the first $k$ rows at $R+b$. Thus the squared tail norm is also $O(R^{1-2a})$.
+
+Use the same transfer corrections as in Theorem~\ref{thm:oddpoint}, lifting nearby planes by group elements close to the identity. This preserves the exact intersection dimensions at each stage. At nonzero targets the planes converge by $L^1$ continuity, and one again reserves neighborhoods preventing an increase of dimension. At zero track a basis of the \emph{whole} right decaying plane normalized in a fixed chart at a section on the unchanged left tail. The estimates just proved apply to every vector in this basis. On the fixed old core the solutions vary continuously with the data and coefficients. Thus one can require summably small changes both of the frame there and of the solutions in $L^2$ on the right half-line, while keeping the frame in a closed neighborhood within the chart. The limits are independent $L^2$ solutions by local convergence. They exhaust the right decaying space since its jets are isotropic (use a smooth cutoff at the finite endpoint and the same regularity argument as above). Its intersection with the fixed left plane therefore has the prescribed dimension: it cannot decrease on taking limits, and the same neighborhood reservation prevents an increase. The exclusion of unwanted energies is unchanged.

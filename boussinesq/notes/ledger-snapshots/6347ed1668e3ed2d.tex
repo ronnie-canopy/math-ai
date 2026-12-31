@@ -1,0 +1,17 @@
+% bsq_7_odd_order.tex Lemma 3.5 lem:split
+Let $\operatorname{Im}\lambda=\varepsilon>0$. Then $\C^n=V\oplus N_+$, and both spaces are carried by the cocycle: $\Phi(x,\lambda,\omega)V(\lambda,\omega)=V(\lambda,T_x\omega)$, and
+the same for $N_+$. There is $c>0$, independent of $x$ and $\omega$, with $B\ge c$ on unit vectors of $V$ and $B\le-c$ on unit vectors of
+$N_+$, and unit vectors $v\in V$, $m\in N_+$ have $|v-m|\ge c/\sup_x\|\mathbf B(x)\|$. The exponents of the cocycle on $V$ are $\ge0$ and those on
+$N_+$ are $\le0$, so $\kappa_i(\lambda)=\gamma_i(\lambda)$ for $i\le p_+$. In particular $\operatorname{Re}w=T$ in Theorem~\ref{thm:kotaniodd}(i),
+and $\kappa_1+\dots+\kappa_j$ is subharmonic in the upper half plane for every $j\le p_+$.
+
+By the proof of Theorem~\ref{thm:kotaniodd}, $B(u,u)(x)=2\varepsilon\int_{-\infty}^x|u|^2\ge c|w_u(x)|^2$ for $u\in N_-(\lambda)$, and in the same
+way $B(u,u)(x)=-2\varepsilon\int_x^\infty|u|^2\le-c|w_u(x)|^2$ for $u\in N_+(\lambda)$. So $V\cap N_+=0$, and the dimensions add up to $n$. For unit
+vectors $v\in V$ and $m\in N_+$, $2c\le B(v,v)-B(m,m)=B(v-m,v)+B(m,v-m)\le2\|\mathbf B\|\,|v-m|$. For $x\ge0$ the function $B(u,u)(x)$ is increasing,
+so $|w_u(x)|^2\ge B(u,u)(0)/\|\mathbf B\|$ for $u\in N_-(\lambda)$, and $c|w_u(x)|^2\le|B(u,u)(0)|$ for $u\in N_+(\lambda)$: the exponents on $V$ are
+$\ge0$ and those on $N_+$ are $\le0$. Let $S(x)$ map $\C^{p_+}\oplus\C^{p_-}$ onto $\C^n$ by orthonormal bases of $V(\lambda,T_x\omega)$ and of
+$N_+(\lambda,T_x\omega)$. Then $\|S(x)\|\le\sqrt2$, $\|S(x)^{-1}\|$ is bounded by the angle, and $\Phi(x)=S(x)\bigl(\Phi_V(x)\oplus\Phi_N(x)\bigr)S(0)^{-1}$
+with the restrictions written in these bases. So the singular values of $\Phi(x)$ are those of $\Phi_V(x)\oplus\Phi_N(x)$ up to bounded factors, and
+the exponents of $\Phi$ are those of $\Phi_V$ together with those of $\Phi_N$. The former are the $p_+$ largest. Hence $\operatorname{Re}w$, the sum of
+the exponents on $V$ (proof of Theorem~\ref{thm:kotaniodd}(i)), is $T(\lambda)$, and $\kappa_1+\dots+\kappa_j=\lim_x\frac1x\mathbb E\log\|\wedge^j\Phi(x,\lambda,\cdot)\|$
+is subharmonic by the argument of Proposition~III.\ref{III-prop:thouless}(i) with $\wedge^j\Phi$ in place of $\Phi$ \cite[Theorems~1.3 and~1.4]{CS83}.

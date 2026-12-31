@@ -1,0 +1,20 @@
+% boussinesq_spectral_ii.tex Proposition 2.4 prop:Q
+Let $\lambda\in\mathfrak S_3^Q$, and let $\psi_1,\psi_2,\psi_3$ be the eigenfunctions of $Q$ in $\ker(H-\lambda)$.
+\begin{enumerate}
+\item[(i)] They are orthogonal for $B$, and exactly one of them, $\psi$, has $B(\psi,\psi)>0$.
+\item[(ii)] $\psi$ has no zeros, and for every $x$
+\[
+G_H(x,x,\lambda+i0)=\frac{i\,|\psi(x)|^2}{B(\psi,\psi)},\qquad\xi(\lambda,x)=\tfrac12 .
+\]
+\end{enumerate}
+
+(i) Orthogonality is Lemma~\ref{lem:Q}(ii). Since $B$ is nondegenerate, no $B(\psi_j,\psi_j)$ vanishes, and by the
+signature of $B$ exactly one is positive. (ii) Near $\lambda$ the three eigenvalues are distinct analytic functions
+$\eta_j(\lambda')$, real on the real axis, so $\overline{\eta_j(\lambda')}=\eta_j(\bar\lambda')$. For
+$\operatorname{Im}\lambda'>0$ the jet at $x$ of $G_H(\cdot,x,\lambda')$ from the left is analytic in $\lambda'$ by
+Lemma~I.\ref{I-lem:weyl}(iv), and it spans $N_-(\lambda')$ by the proof of Lemma~I.\ref{I-lem:weyl}(ii). By Lemma~\ref{lem:Q}(iv) it is an eigenvector of
+$\mathcal J(x,\lambda')$; by continuity its eigenvalue is $\eta_j(\lambda')$ with the same $j$ in a half disc around
+$\lambda$, and $\chi_+$ has the eigenvalue $\eta_j(\bar\lambda')$. The eigenvalues are simple, so as $\lambda'\to\lambda$
+both Weyl solutions tend to multiples of $\psi_j$, and Lemma~I.\ref{I-lem:weyl}(iii) gives
+$G_H(x,x,\lambda+i0)=i|\psi_j(x)|^2/B(\psi_j,\psi_j)$. As in Proposition~\ref{prop:per}(iii), the limit line is
+nonnegative for $B$, hence positive by (i). At a zero one would have $B(\psi_j,\psi_j)=-|\psi_j'|^2\le0$.

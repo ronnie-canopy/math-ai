@@ -1,0 +1,50 @@
+% bsq_4_scattering_embedded.tex Proposition 4.2 prop:sumrules
+Let $q_1$ and $p$ be real and smooth with compact support, or as in Proposition~\ref{prop:momentdelay}(iii). Let
+$\lambda_1,\dots,\lambda_N$ be the eigenvalues of $H$, and let $\log D$ and $\xi_K$ be as in
+Proposition~\ref{prop:cs}(v).
+\begin{enumerate}
+\item[(i)] For every $n\ge1$ the function $\zeta_+(t)^n\log D(t+i0)/t$ is integrable on bounded intervals, and
+\[
+\lim_{R\to\infty}\Bigl(\int_{-R}^{R}\zeta_+(t)^n\,\log D(t+i0)\,\frac{dt}t-\Gamma_n(R)\Bigr)=\frac{i\pi}n\,A_{n+3} .
+\]
+For $n=3j$ the right side is zero.
+\item[(ii)] For every $j\ge1$, with the integral over $[-R,R]\cap\Sigma'$,
+\[
+\sum_{i=1}^N\lambda_i^j=\lim_{R\to\infty}\Bigl(\int_{-R}^{R}t^j\,\xi_K'(t)\,dt-R^j\xi_K(R)+(-R)^j\xi_K(-R)
++\frac j\pi\operatorname{Im}\bigl(i^j\,\Gamma_{3j}(R)\bigr)\Bigr).
+\]
+\end{enumerate}
+
+(i) The function $w_n(\lambda)=\zeta_+(\lambda)^n/\lambda$ is analytic in the upper half plane, with
+$|w_n(\lambda)|=|\lambda|^{n/3-1}$. By the proof of Proposition~\ref{prop:cs}(v),
+$\log D$ is analytic in the upper half plane and continuous up to the real axis except at $0$ and the $\lambda_i$, where it
+has at most logarithmic singularities: $D=c\,\zeta^{m-2}(1+o(1))$ near $0$, and $D$ is analytic with a simple zero at
+each $\lambda_i$. So $w_n\log D$ is integrable near these points, since $n\ge1$, and Cauchy's theorem on the half disc
+$\{|\lambda|<R,\ \operatorname{Im}\lambda>0\}$, with small half circles around $0$ and the $\lambda_i$, whose contributions tend
+to zero, gives
+\[
+\int_{-R}^{R}w_n(t)\log D(t+i0)\,dt=-\int_{C_R}w_n\log D\,d\lambda ,
+\]
+where $C_R$ is the half circle $\lambda=Re^{i\theta}$, $0\le\theta\le\pi$. By Proposition~\ref{prop:scat}(v) (or
+Proposition~\ref{prop:momentdelay}(ii)), for every $M\ge n+3$, $\log D=-\sum_{m=1}^{M-3}\frac{A_{m+3}}m\zeta_+^{-m}+O(R^{-(M-2)/3})$
+uniformly on $C_R$. The remainder contributes $O(R^{(n-M+2)/3})\to0$. On $C_R$, $\zeta_+=R^{1/3}e^{i(\theta-\pi/2)/3}$, so with
+$\gamma=\frac{n-m}3$,
+\[
+\int_{C_R}\zeta_+^{n-m}\,\frac{d\lambda}\lambda=iR^\gamma\int_0^\pi e^{i\gamma(\theta-\pi/2)}\,d\theta=
+\begin{cases}2iR^\gamma\sin(\pi\gamma/2)/\gamma,&\gamma\ne0,\\ i\pi,&\gamma=0.\end{cases}
+\]
+The terms with $m<n$ give $\Gamma_n(R)$, those with $m>n$ tend to zero, and the term $m=n$ gives $i\pi A_{n+3}/n$.
+
+(ii) For $n=3j$ and real $t$, $w_n(t)=(-i)^jt^{j-1}$, and $A_{3j+3}=0$. So by (i)
+\[
+\pi\int_{-R}^{R}t^{j-1}\xi_K(t)\,dt=\operatorname{Im}\int_{-R}^{R}t^{j-1}\log D(t+i0)\,dt
+=\operatorname{Im}\bigl(i^j\Gamma_{3j}(R)\bigr)+o(1).
+\]
+On each interval of $\Sigma'$ the function $\xi_K$ is smooth, and $\xi_K'$ is integrable near the end points: it is bounded
+near each $\lambda_i$ since the pole $1/(t-\lambda_i)$ of $D'/D$ is real on the punctured real interval.
+Near zero it is integrable by Proposition~\ref{prop:momentdelay}(iii). The function $\xi_K$ jumps by $-1$ at each $\lambda_i$ and by $\frac{2-m}3$ at $0$. For positive $R$ larger than all $|\lambda_i|$, integration by
+parts on each interval gives
+\[
+j\int_{-R}^{R}t^{j-1}\xi_K\,dt=R^j\xi_K(R)-(-R)^j\xi_K(-R)-\int_{-R}^{R}t^j\xi_K'\,dt+\sum_i\lambda_i^j ,
+\]
+where the jump at $0$ does not contribute, because $j\ge1$. Together with the previous display this is (ii).

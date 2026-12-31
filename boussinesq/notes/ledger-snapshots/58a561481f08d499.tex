@@ -1,0 +1,83 @@
+% bsq_5_lax_recovery_nonuniqueness.tex Theorem 5.5 thm:weylfibres
+Let $q_1,p$ be real and smooth on $(-\infty,0]$, bounded with all derivatives.
+Fix $(c_1,c_2)\in\C^2\setminus\{0\}$. There are families with arbitrarily many
+independent real parameters through this pair for which
+$c_1m_1+c_2m_2$ is unchanged on the entire upper half plane.
+Any two distinct members differ on every interval $[-a,0]$, $a>0$.
+
+More precisely, the following changes of Weyl data are realized in the same coefficient class,
+where $\alpha\in\R$, $t>0$ and $h\in\C$.
+\begin{enumerate}
+\item[(i)] Keeping $m_1$ fixed, one can replace $m_2$ by $m_2+i/(t(\lambda-\alpha))$.
+\item[(ii)] Keeping $m_2-hm_1$ fixed, one can replace $m_1$ by $m_1^\sharp$ with
+\[
+ m_1^\sharp-\bar h=
+ \frac{\lambda-\alpha-i\nu}{\lambda-\alpha+i\nu}(m_1-\bar h),
+ \qquad \nu=\frac1{2t}.
+\]
+In particular $h=0$ preserves $m_2$.
+\end{enumerate}
+
+We adapt the local calculation of double commutation in Theorem~\ref{thm:transform}.
+Only the left half line is used. Let $Hf=\lambda_0 f$ with the following data at zero:
+\[
+\begin{array}{c|c|c}
+ &\lambda_0 &(f,f_x,f_{xx})(0)\\ \hline
+ {\rm (i)} &\alpha &(0,0,1)\\
+ {\rm (ii)} &\alpha+i\nu &(0,1,h)
+\end{array}
+\qquad
+ \tau(x)=t+\int_x^0 |f(y)|^2\,dy .
+\]
+There is no condition on $f$ at infinity. In both cases
+$B(f,f)=-2\operatorname{Im}(\lambda_0)\tau$ by the initial values and
+Lemma~I.\ref{I-lem:lagrange}. Put
+\[
+ q_1^\sharp=q_1+3(\log\tau)_{xx},\qquad
+ p^\sharp=p-3\left(\frac{\operatorname{Im}(f_x\bar f)}{\tau}\right)_x .
+\]
+These coefficients are real and smooth. For $x\le-1$ the local estimate in the proof of
+Lemma~I.\ref{I-lem:weyl} on $[x,x+1]$ bounds the first three jet entries at $x$ by
+$C\sqrt{\tau(x)}$. The equation gives this bound for every fixed derivative of $f$.
+Since $\tau_x=-|f|^2$, all derivatives of $f^{(j)}\overline{f^{(k)}}/\tau$ are bounded.
+This proves the required bounds, including those for $(\log\tau)_x$ and its derivatives.
+Near zero $\tau\ge t$ suffices. When whole-line coefficients are wanted, one can extend
+the original smooth pair across zero, continue the construction a short distance while
+$\tau>0$, and cut off on the right.
+
+Normalize the left Weyl solution $u$ by $u(0)=1$. For $\operatorname{Im}\lambda>0$ put
+\[
+ X=-\frac{i B(u,f)}{\lambda-\bar\lambda_0},\qquad u^\sharp=u-fX/\tau .
+\]
+Then $X_x=-\bar f u$. To verify the equation, differentiation gives
+\[
+ (H^\sharp-\lambda)u^\sharp=
+ \frac f\tau\bigl((\lambda-\bar\lambda_0)X+iB(u,f)\bigr)
+ -\frac{fX}{\tau}\left(\lambda_0-\bar\lambda_0+\frac{iB(f,f)}{\tau}\right)=0 .
+\]
+This is the identity in the proof of Theorem~\ref{thm:transform}, obtained using
+$(X/\tau)_x=-\bar f u^\sharp/\tau$. Also
+\[
+ |u^\sharp|^2=|u|^2+\left(\frac{|X|^2}{\tau}\right)_x .
+\]
+Thus $\int_{-R}^0|u^\sharp|^2\le\int_{-\infty}^0|u|^2+|X(0)|^2/t$ for every $R>0$.
+Since $f(0)=0$, we have $u^\sharp(0)=1$ and $(X/\tau)_x(0)=0$.
+Consequently $u^\sharp$ is the normalized left Weyl solution and
+\[
+ (m_1^\sharp,m_2^\sharp)=(m_1,m_2)-\frac{X(0)}t(f_x(0),f_{xx}(0)).
+\]
+Here $B(u,f)(0)$ equals $1$ in (i) and $\bar h-m_1$ in (ii). This proves both formulas,
+including at $\lambda=\lambda_0$ in (ii).
+
+For $c_2=0$ iterate (i) at distinct real $\alpha_j$. Otherwise take $h=-c_1/c_2$
+and iterate (ii) at distinct real $\alpha_j$. In (i) the changes add, and in (ii) the
+factors multiply. The positive parameters $1/t_j$ are recovered from the residues in (i)
+or the zeros of the rational product in (ii). A zero parameter means omitting that step,
+so the original pair is included. The formulas for the coefficients depend smoothly on
+these parameters on compact spatial intervals, including at zero, by writing
+$1/\tau=(1/t)/(1+t^{-1}\int_x^0|f|^2)$ and using smooth dependence for the initial value problem.
+In (ii) division by $m_1-\bar h$ is legitimate at high energy since
+$m_1(i\kappa)=\kappa^{1/3}+O(\kappa^{-1/3})$ by the cone estimate.
+Two distinct parameter lists give a nonzero rational difference in (i) or such a
+difference times $m_1-\bar h$ in (ii). Neither can decay exponentially in $\kappa^{1/3}$.
+Theorem~\ref{thm:localbm}(ii) therefore excludes agreement on any $[-a,0]$.

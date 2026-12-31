@@ -1,0 +1,60 @@
+% bsq_1_weyl_trace.tex Theorem 5.7 thm:onesidedcone
+Under the hypotheses of Theorem~\ref{thm:acmult} let $m_*=\inf\sigma(-3\partial^2-q_1)$, of either sign, and $U_t=e^{-itH}$.
+\begin{enumerate}
+\item[(i)] For $s>0$, $t\ge0$ and $f\in L^2(\R)$ with $e^{-sx}f\in L^2(\R)$,
+\[
+ \|e^{-sx}U_tf\|\le e^{-s(m_*-s^2)t}\,\|e^{-sx}f\| .
+\]
+\item[(ii)] For $v<m_*$, $a\in\R$ and $t\ge0$,
+\[
+ \bigl\|\mathbf 1_{(-\infty,a+vt]}\,U_t\,\mathbf 1_{[a,\infty)}\bigr\|\le\exp\Bigl(-2\bigl(\tfrac{m_*-v}3\bigr)^{3/2}t\Bigr).
+\]
+\item[(iii)] Suppose $m_*>0$, and put $s=(m_*/3)^{1/2}$, $\delta=2(m_*/3)^{3/2}$. Then $|(f,U_tg)|\le e^{-\delta t}\|e^{sx}f\|\,\|e^{-sx}g\|$
+for $t\ge0$. The kernel $G_H(x,x',z)$ continues holomorphically from $\operatorname{Im}z>0$ to $\operatorname{Im}z>-\delta$,
+and is there jointly continuous. On $\operatorname{Im}z\ge-\delta'$, $\delta'<\delta$, $|z|\le R$, it is at most
+$Ce^{s(x-x')}$, where $C$ depends only on $\delta',R,m_*$ and the bounds of $q_1,q_{1,x},p$.
+In particular $D_x(E)$ is holomorphic in $|\operatorname{Im}E|<\delta$.
+\end{enumerate}
+For constant coefficients neither the exponent in (ii) nor the strip in (iii) can be improved.
+
+(i) Let $f\in W^{3,2}(\R)$ and $u=U_tf$, so $u_t=u_{xxx}+q_1u_x+\frac12q_{1,x}u+ipu$. For $\rho$ bounded with bounded
+derivatives, integration by parts gives
+\[
+ \frac{d}{dt}\int\rho|u|^2=\int\rho'\bigl(3|u_x|^2-q_1|u|^2\bigr)-\int\rho'''|u|^2 .
+\]
+If $\rho'=-\eta^2$, the right side is $-(\eta u,A\eta u)+\int(2\eta'^2-\eta\eta'')|u|^2$. Take
+$\rho_\varepsilon=(\varepsilon+e^{2sx})^{-1}$, so that $\eta=(2s)^{1/2}e^{sx}(\varepsilon+e^{2sx})^{-1}$ is a multiple of a
+translate of $\operatorname{sech}(sx)$. Then exactly
+\[
+ 2\eta'^2-\eta\eta''=s^2\eta^2,\qquad \eta^2=2s\rho_\varepsilon(1-\varepsilon\rho_\varepsilon).
+\]
+Hence $y_\varepsilon(t)=\int\rho_\varepsilon|u|^2$ satisfies $y_\varepsilon'\le-(m_*-s^2)\|\eta u\|^2$. If $m_*\le s^2$, then
+$y_\varepsilon'\le2s(s^2-m_*)y_\varepsilon$, and $\varepsilon\downarrow0$ gives (i). If $m_*>s^2$, then $y_\varepsilon$ does not
+increase, so $\|e^{-sx}u(t)\|\le\|e^{-sx}f\|$ for $t\ge0$. With $c=2s(m_*-s^2)$ we have
+$y_\varepsilon'\le-cy_\varepsilon+c\int\varepsilon\rho_\varepsilon^2|u|^2$. Here $\varepsilon\rho_\varepsilon^2\le e^{-2sx}$ tends to
+zero pointwise, so the last integral is bounded in time and tends to zero for each $t$. Integration and
+$\varepsilon\downarrow0$ give (i) again. For general $f$ approximate in $L^2(\R)$ and in the weighted space, and use Fatou's lemma.
+
+(ii) For $f$ supported in $[a,\infty)$, (i) bounds $\|\mathbf 1_{(-\infty,a+vt]}U_tf\|$ by
+$\exp\bigl(s^3t-s(m_*-v)t\bigr)\|f\|$. Take $s=((m_*-v)/3)^{1/2}$.
+
+(iii) The first bound is (i), since $s(m_*-s^2)=\delta$. By (i), $T_t=e^{-sx}U_te^{sx}$ extends from $C_c^\infty(\R)$ to
+$L^2(\R)$ with $\|T_t\|\le e^{-\delta t}$, and is a strongly continuous semigroup, being weakly continuous. Its generator
+extends $-iH_s$ on $C_c^\infty(\R)$, where $H_s=e^{-sx}He^{sx}$. Indeed for $v\in C_c^\infty(\R)$ multiply $U_tu-u=\int_0^tU_r(-iHu)\,dr$, $u=e^{sx}v$, by $e^{-sx}$ and test with $C_c^\infty(\R)$.
+This gives $T_tv-v=\int_0^tT_r(-iH_sv)\,dr$. The symbol $(k-is)^3-iM$ of the leading part is at least
+$c(|k|^3+M)$ in modulus for large $M$, so $H_s$ is closed on $W^{3,2}(\R)$ and $H_s-iM$ is invertible for large $M$. Hence the
+generator is $-iH_s$ on $W^{3,2}(\R)$. Therefore $R(z)=(H_s-z)^{-1}$ is holomorphic for
+$\operatorname{Im}z>-\delta$ with $\|R(z)\|\le(\operatorname{Im}z+\delta)^{-1}$. For $\operatorname{Im}z>0$ the Laplace transform
+gives $R(z)=e^{-sx}(H-z)^{-1}e^{sx}$ on $C_c^\infty(\R)$, so its kernel is $e^{-s(x-x')}G_H(x,x',z)$.
+By ellipticity $R(z)$ and $R(z)^*$ map $L^2(\R)$ into $W^{3,2}(\R)$, with norms bounded as stated for $C$. By duality and
+interpolation $R(z)$ maps $W^{-1,2}(\R)$ into $W^{2,2}(\R)$, with the same kind of bound. The point masses $\delta_x$ depend continuously on $x$
+in $W^{-1,2}(\R)$ and have constant norm. So the kernel $(\delta_x,R(z)\delta_{x'})$ is jointly continuous, holomorphic in $z$, and bounded.
+This proves the claims for $G_H$, and
+$2\pi iD_x(z)=G_H(x,x,z)-\overline{G_H(x,x,\bar z)}$ gives the last one.
+
+\emph{Constant coefficients.} Let $q_1=-m$ and $p=0$, so $m_*=m$ and the symbol is $k^3+mk$. The kernel of $U_t$ at $x-x'=vt$ is
+$(3t)^{-1/3}\operatorname{Ai}\bigl((m-v)t(3t)^{-1/3}\bigr)$, which for $v<m$ is positive and decays at the rate
+$\frac23\,3^{-1/2}(m-v)^{3/2}=2((m-v)/3)^{3/2}$. Applying $U_t$ to $\mathbf 1_{[a,a+1]}$ gives the same rate in (ii).
+As $z\to-i\delta$ along the imaginary axis, the root $k$ of $k^3+mk=z$ that is real for real $z$ meets a second one at
+$-i(m/3)^{1/2}$, and $G_H(x,x,z)$, which is $-i/(3k_-^2+m)$ with $k_-$ the root in the lower half plane for
+$\operatorname{Im}z>0$, is unbounded.

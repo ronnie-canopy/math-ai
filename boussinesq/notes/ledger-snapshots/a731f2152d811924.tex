@@ -1,0 +1,65 @@
+% bsq_4_scattering_embedded.tex Theorem 5.7 thm:infsolitons
+Let $S\subset\R\setminus\{0\}$ with $\sum_{E\in S}|E|^{1/3}<\infty$, and let $c_E>0$, $E\in S$, be arbitrary. For finite $S'\subset S$ let $(q_{S'},p_{S'})$ be the pair of Proposition~V.\ref{V-prop:nsolitons} with $c=p_\infty=0$ and the numbers $k_E,c_E$, $E\in S'$.
+\begin{enumerate}
+\item[(i)] Along every exhaustion of $S$ by finite subsets the pairs converge, in $L^1(\R)$ and locally uniformly with all derivatives, to one pair $(q_1,p)$. It is smooth and bounded with all derivatives, and
+\[
+ q_1\ge0,\quad |p|\le\tfrac12\max_S|E|^{1/3}\,q_1,\quad \int q_1=3\sqrt3\sum_{E\in S}|E|^{1/3},\quad \int p=-\tfrac{3\sqrt3}2\sum_{E\in S}\operatorname{sgn}(E)|E|^{2/3}.
+\]
+\item[(ii)] The point spectrum of $H$ is exactly $S$, and $D$ is the product in Theorem~\ref{thm:pzero}(ii). The eigenfunction with $u(x)e^{-ik_Ex}\to1$ at $+\infty$ has $\|u\|^2=1/c_E$. So the pair determines the constants, and $D$ does not.
+\item[(iii)] With $c_E(t)=c_E\exp(\sqrt3\operatorname{sgn}(E)|E|^{2/3}t)$ the pairs are smooth on $\R^2$ and solve the Boussinesq system
+\[
+ q_{1,t}=2p_x,\qquad p_t=\tfrac16q_{1,xxx}+\tfrac23q_1q_{1,x} .
+\]
+If $S=-S$ and $c_E=c_{-E}$, then $p=0$, and with $c_E(t)=c_E\exp(9\sqrt3\,|E|^{5/3}t)$ the coefficient $q_1$ solves the Kaup--Kupershmidt equation
+\[
+ q_{1,t}+q_{1,xxxxx}+5q_1q_{1,xxx}+\tfrac{25}2q_{1,x}q_{1,xx}+5q_1^2q_{1,x}=0 .
+\]
+\end{enumerate}
+
+(i) Let $S'$ be finite, $g_E(y)=\sqrt{c_E}\,e^{ik_Ey}$ in $L^2(x,\infty)$, $\mathsf L=(\langle g_E,g_{E'}\rangle)$ the Gram matrix, and $K=\mathsf L(1+\mathsf L)^{-1}$. With the matrix $M$ and the functions $h_E$ of Proposition~V.\ref{V-prop:nsolitons}, $1+\mathsf L=\operatorname{diag}(\sqrt{c_E})\,M\operatorname{diag}(\sqrt{c_E})$. The principal minors of $\mathsf L$ are positive. Give $A\subset S'$ the probability $\det(\mathsf L_{EE'})_{E,E'\in A}/\det(1+\mathsf L)$. Then $K_{EE}$ is the probability of $E\in A$. The minors are constants times $\exp(-b_Ax)$, where $b_A=\sum_{E\in A}b_E$. Put $w_A=\sum_{E\in A}b_Eu_E$. The derivative of an expectation is minus the covariance with $b_A$. As $M_x=-ee^*$ and $h=M^{-1}e$,
+\begin{equation}\label{eq:solitontrace}
+ \begin{gathered}
+ K_{EE,x}=-|h_E|^2/c_E,\\
+ q_{S'}=-3\Bigl(\sum b_EK_{EE}\Bigr)_x=3\sum\frac{b_E|h_E|^2}{c_E},\qquad
+ p_{S'}=-3\Bigl(\sum b_Eu_EK_{EE}\Bigr)_x=3\sum\frac{b_Eu_E|h_E|^2}{c_E} .
+ \end{gathered}
+\end{equation}
+For the last formula put $\kappa=\operatorname{diag}(k_E)$. Then $ee^*=-i(\kappa M-M\kappa^*)-\operatorname{diag}(b_E/c_E)$ gives
+\[
+ \operatorname{Re}e^*\kappa^*M^{-1}e=\operatorname{Re}\operatorname{tr}(\kappa^*M^{-1}ee^*)=\sum b_Eu_EK_{EE},
+\]
+because $\operatorname{tr}(\kappa^*M^{-1}\kappa M)$ is real. This gives the signs and the bound for $p_{S'}$. All derivatives are cumulants of $b_A$ and $w_A$, hence bounded uniformly in $S'$ and $x$.
+
+\emph{The limit.} Let $A_{S'}=\sum_{E\in S'}\langle g_E,\cdot\rangle g_E$. Then $K_{EE}=\langle g_E,(1+A_{S'})^{-1}g_E\rangle$. The operators $(1+A_{S'})^{-1}$ decrease along the finite subsets and converge strongly, although $A_{S'}$ need not converge. So each $K_{EE}(x)$ has a limit independent of the exhaustion. Since $0\le K_{EE}\le1$ and $\sum b_E(1+|u_E|)<\infty$, the sums in \eqref{eq:solitontrace} converge pointwise, and by the uniform bounds with all derivatives.
+
+\emph{The mass.} As $x\to+\infty$, $K_{EE}\le\|g_E\|^2\to0$. Let $\delta_E$ be the distance in $L^2(0,\infty)$ of $e^{ik_Ey}$ from the span of the other exponentials of $S$. A Schur complement gives
+\[
+ (1-K_{EE})^{-1}\ge1+c_Ee^{-b_Ex}\delta_E^2,\qquad
+ \delta_E^2=\frac1{b_E}\prod_{E'\ne E}\Bigl|\frac{k_E-k_{E'}}{k_E-\bar k_{E'}}\Bigr|^2 ,
+\]
+by Cauchy's determinant. Each factor is $1-b_Eb_{E'}/|k_E-\bar k_{E'}|^2\ge1-4b_{E'}/b_E$, and $k_{E'}\neq k_E$, so $\delta_E>0$. Hence $K_{EE}\to1$ as $x\to-\infty$, also in the limit $S'\to S$. By dominated convergence $\int q_{S'}$ and $\int q_1$ are $3\sum b_E$, over $S'$ and over $S$, and similarly for $p$. Since $q_{S'}\ge0$ converges pointwise together with its integral, it converges in $L^1$. As $|p_{S'}|$ is bounded by a fixed multiple of $q_{S'}$, so does $p_{S'}$.
+
+(ii) For finite $S'$ the product is computed in the proof of Theorem~\ref{thm:pzero}, where the symmetry of $S$ is not used. By the Volterra equations \eqref{eq:volterra} the determinants converge locally uniformly in the closed upper half-plane away from zero. In the sector of Theorem~\ref{thm:pzero}(ii) the angle between $k$ and $k_E$ is at least $\frac{2\pi}3$, so $|k-k_E|\ge|k|$ and each factor differs from one by at most $2|E|^{1/3}/|k|$. The product therefore converges, with zeros exactly at the points of $S$. By Proposition~\ref{prop:decay}(ii) these are the nonzero eigenvalues.
+
+\emph{Zero is not an eigenvalue.} For finite $S'$ let $W(k)=e^{-ikx}\psi(x,k)\,\overline{e^{-i\bar kx}\psi(x,\bar k)}$. It tends to one at infinity, has simple poles at most at $k_E,\bar k_E$, and by \eqref{eq:solitontrace} and $h_E=c_E\psi(x,k_E)$
+\[
+ W(k)=1-\sum_{E\in S'}\frac{b_E|h_E(x)|^2/c_E}{(k-k_E)(k-\bar k_E)} .
+\]
+As $W(0)\ge0$, $\sum b_E|h_E|^2/(c_E|k_E|^2)\le1$. For $t>0$ and $r=|k_E|$,
+\[
+ |(-it-k_E)(-it-\bar k_E)|^2=(t^2-\tfrac12r^2)^2+\tfrac34r^4\ge\tfrac34r^4 .
+\]
+So $|W(-it)|\le1+2/\sqrt3<3$, and Proposition~V.\ref{V-prop:nsolitons}(ii) with $\lambda=it^3$ gives $|G(x,x,it^3)|\le t^{-2}$, uniformly in $x$, $S'$ and the constants. The kernel of $\operatorname{Im}(H-it^3)^{-1}$ is continuous and positive, so it is bounded by $t^{-2}$ everywhere. For $f\in C_c^\infty(\R)$ therefore
+\[
+ \Bigl\langle f,\frac{t^6}{H^2+t^6}f\Bigr\rangle=t^3\operatorname{Im}\langle f,(H-it^3)^{-1}f\rangle\le t\,\|f\|_1^2 .
+\]
+This passes to the limit $S'\to S$ by strong resolvent convergence. For $t\downarrow0$ the left side tends to the norm squared of the projection of $f$ to the kernel of $H$, which is therefore zero.
+
+\emph{Norms.} For finite $S'$ the assertion is Proposition~V.\ref{V-prop:nsolitons}(i). For fixed $E$ the solutions that decay at $+\infty$ and at $-\infty$, normalized there, converge with exponential weights by \eqref{eq:volterra}. They are proportional for each $S'\ni E$, with factors that converge. So the norms converge.
+
+(iii) Let $S'$ be finite and $\Lambda_3=H/i=\partial^3+q_1\partial+\frac12q_{1,x}+ip$. Let $P(x,k)$ be the monic polynomial $e^{-ikx}\psi(x,k)\prod(k-\bar k_E)$ of degree $N$, and $\mathsf S$ the monic differential operator with $\mathsf Se^{ikx}=i^NPe^{ikx}$. Then $\Lambda_3\mathsf S=\mathsf S\partial^3$. The residues in Proposition~V.\ref{V-prop:nsolitons} say that $\mathsf S$ annihilates the $N$ functions $\exp(i\bar k_Ex)-d_Ec_E\exp(ik_Ex)$ with $d_E$ independent of $x$ and of the constants. Let $\mathsf A_0=-i\partial^2$ or $9\partial^5$, with symbol $a(k)$. The exponents in (iii) are $a(k_E)-a(\bar k_E)$ times $t$. So these functions, multiplied by $\exp(a(\bar k_E)t)$, solve $\theta_t=\mathsf A_0\theta$, and $\mathsf S_t+\mathsf S\mathsf A_0$ annihilates them. Division gives a differential operator $\mathsf A$ with $\mathsf S_t+\mathsf S\mathsf A_0=\mathsf A\mathsf S$, and then $\Lambda_{3,t}=[\mathsf A,\Lambda_3]$. The coefficients of $\mathsf A-\mathsf A_0$ vanish at $+\infty$. Comparing orders from the top determines $\mathsf A$, respectively as
+\[
+ -i\bigl(\partial^2+\tfrac23q_1\bigr),\qquad
+ 9\partial^5+15q_1\partial^3+\tfrac{45}2q_{1,x}\partial^2+\bigl(\tfrac{35}2q_{1,xx}+5q_1^2\bigr)\partial+5q_{1,xxx}+5q_1q_{1,x} ,
+\]
+and the commutators are the stated equations. A time derivative of an expectation in (i) is a covariance with the sum of the exponents over $A$, which is bounded since $\sum|E|^{2/3}<\infty$. So all mixed derivatives are bounded uniformly in $S'$, and the equations pass to the limit.

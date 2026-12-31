@@ -1,0 +1,74 @@
+--- a/Mathlib/LinearAlgebra/Matrix/PosDef.lean
++++ b/Mathlib/LinearAlgebra/Matrix/PosDef.lean
+@@ -14,6 +14,7 @@
+ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+ 
+ import Mathlib.Data.Int.Interval
++import Mathlib.LinearAlgebra.Matrix.SchurComplement
+ import Mathlib.LinearAlgebra.Matrix.Vec
+ 
+ /-! # Positive Definite Matrices
+@@ -38,6 +39,8 @@
+   positive definite, then `[A B; Bᴴ D]` is positive semidefinite if and only if `D - Bᴴ A⁻¹ B` is
+   positive semidefinite.
+ * `Matrix.PosDef.isUnit`: A positive definite matrix in a field is invertible.
++* `Matrix.IsHermitian.posDef_iff_forall_det_submatrix_castLE_pos`: Sylvester's criterion
++  for positive definiteness in terms of leading principal minors.
+ -/
+ 
+ @[expose] public section
+@@ -769,6 +772,54 @@
+ 
+ end PosDef
+ 
++section Sylvester
++
++variable {K : Type*} [Field K] [PartialOrder K] [StarRing K] [StarOrderedRing K]
++  [IsOrderedRing K] [PosMulReflectLT K]
++
++/-- **Sylvester's criterion**. A Hermitian matrix is positive definite if and only if
++all its leading principal minors are positive. -/
++theorem IsHermitian.posDef_iff_forall_det_submatrix_castLE_pos {n : ℕ}
++    {M : Matrix (Fin n) (Fin n) K} (hM : M.IsHermitian) :
++    M.PosDef ↔ ∀ k (hk : k ≤ n), 0 < (M.submatrix (Fin.castLE hk) (Fin.castLE hk)).det := by
++  refine ⟨fun h _ hk ↦ (h.submatrix (Fin.castLE_injective hk)).det_pos, ?_⟩
++  induction n with
++  | zero => exact fun _ ↦ ⟨hM, fun x hx ↦ (hx (Subsingleton.elim x 0)).elim⟩
++  | succ n ih =>
++    intro h
++    have hdet : 0 < M.det := h (n + 1) le_rfl
++    -- Split off the last row and column. The Schur complement has size one.
++    let e : Fin n ⊕ Fin 1 ≃ Fin (n + 1) := finSumFinEquiv
++    let N := M.submatrix e e
++    have hA : N.toBlocks₁₁.PosDef :=
++      ih (hM.submatrix Fin.castSucc) fun k hk ↦ h k (hk.trans n.le_succ)
++    have hB : N.toBlocks₂₁ = N.toBlocks₁₂ᴴ := by
++      ext i j
++      exact ((hM.submatrix e).apply _ _).symm
++    have hblock := fromBlocks_toBlocks N
++    rw [hB] at hblock
++    let _ := hA.isUnit.invertible
++    let S := N.toBlocks₂₂ - N.toBlocks₁₂ᴴ * N.toBlocks₁₁⁻¹ * N.toBlocks₁₂
++    have hprod : M.det = N.toBlocks₁₁.det * S.det := by
++      rw [← det_submatrix_equiv_self e M]
++      change N.det = _
++      exact (congrArg det hblock.symm).trans (by rw [det_fromBlocks₁₁, invOf_eq_nonsing_inv])
++    have hS : 0 < S.det :=
++      lt_of_mul_lt_mul_left (by rwa [mul_zero, ← hprod]) hA.det_pos.le
++    refine (PosSemidef.posDef_iff_det_ne_zero ?_).mpr hdet.ne'
++    rw [← posSemidef_submatrix_equiv e]
++    change N.PosSemidef
++    rw [← hblock, PosDef.fromBlocks₁₁ _ _ hA]
++    change S.PosSemidef
++    have hdiag : S = diagonal fun _ ↦ S 0 0 := by
++      ext i j
++      simp [Fin.fin_one_eq_zero i, Fin.fin_one_eq_zero j]
++    rw [hdiag, posSemidef_diagonal_iff]
++    rw [det_fin_one] at hS
++    exact fun _ ↦ hS.le
++
++end Sylvester
++
+ end Matrix
+ 
+ namespace QuadraticForm

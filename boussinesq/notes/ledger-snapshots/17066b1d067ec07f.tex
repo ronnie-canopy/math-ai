@@ -1,0 +1,163 @@
+% boussinesq_spectral_iii.tex Theorem 3.2 thm:odd
+Let $C_n=T_n^{n/2}$, where $T_n$ is the positive root of
+$\sum_{m=1}^{n-1}T^{-m}=\frac14\sin^2\frac\pi n\,T$; so $C_3=4.4440\ldots$, $C_5=30.659\ldots$, $C_7=307.12\ldots$, and
+$T_n=2n/\pi+O(1)$ as $n\to\infty$. The following holds for every real $\lambda$ with $|\lambda|>C_nM^n$ (so $\lambda\ne0$; at $\lambda=0$ and $M=0$ the solutions are polynomials). Let
+$\mu=\frac12\sin\frac\pi n\,|\lambda|^{1/n}$.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is $K^u\oplus K^c\oplus K^{ss}$, of dimensions $k$, $1$, $k$: on
+$K^u$, $e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ is bounded on $[0,\infty)$; on $K^c$,
+$e^{-\mu|x|}w_u$ is bounded on $\R$.
+\item[(ii)] $B$ vanishes on $K^u\times K^u$, on $K^{ss}\times K^{ss}$ and on $K^c\times(K^u\oplus K^{ss})$, it pairs
+$K^u$ with $K^{ss}$ nondegenerately, and for $\varphi\ne0$ in $K^c$ the sign of $B(\varphi,\varphi)$ is $(-1)^k$.
+\item[(iii)] $\varphi$ is bounded. There are constants $C_1>C_n$ and $C_2$ that depend only on $n$ such that, if
+$|\lambda|\ge C_1M^n$ and $|B(\varphi,\varphi)|=1$, then
+$\bigl|\,n|\lambda|^{(n-1)/n}|\varphi(x)|^2-1\bigr|\le C_2M^2|\lambda|^{-2/n}$ for all $x$.
+Throughout $|\lambda|>C_nM^n$ every nonzero $\varphi\in K^c$ has no zeros.
+\item[(iv)] As $\lambda'\to\lambda$ with $\operatorname{Im}\lambda'>0$, $N_-(\lambda')$ tends to $K^u\oplus K^c$ if $k$ is
+even and to $K^u$ if $k$ is odd, and $N_+(\lambda')$ to the other summands. With $r=|\lambda|^{1/n}$ and
+$\Delta^2=\sum_{j=0}^{n-2}\|h_j\|_\infty^2r^{-2(n-1-j)}$, the upper Green kernel at each $x,x'$ continues
+holomorphically to $|\nu-\lambda|<r^{n-1}(\mu-\Delta)$, and
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)
+=\frac{\varphi(x)\overline{\varphi(x')}}{2\pi\,|B(\varphi,\varphi)|} .
+\]
+In particular the local density $D_x(\lambda)=\pi^{-1}\operatorname{Im}G_H(x,x,\lambda+i0)$ is strictly positive
+and real analytic there. For each fixed integer $l\ge0$, uniformly in $x$ as $|\lambda|\to\infty$,
+\[
+ D_x^{(l)}(\lambda)=\frac1{2\pi n}\frac{d^l}{d\lambda^l}|\lambda|^{-(n-1)/n}
+ +O_{n,l}\bigl(M^2|\lambda|^{-(n+1)/n-l}\bigr).
+\]
+\item[(v)] On $\{|\lambda|>C_nM^n\}$ the spectrum of $H$ is purely absolutely continuous and of multiplicity one, with
+the eigenfunction expansion of Theorem~I.\ref{I-thm:ac}(vi), $|B(\varphi,\varphi)|=1$ in place of $B(\varphi,\varphi)=-1$.
+\end{enumerate}
+
+\emph{Scaling.} With $\tilde h_j(x)=s^{n-j}h_j(sx)$ and $\tilde u(x)=u(sx)$, $\tilde H\tilde u=s^n(Hu)(s\,\cdot)$, $\tilde
+M=sM$, and $B$ is multiplied by $s^{n-1}$. For $M>0$ take $s=1/M$, and for $M=0$ take $s$ large.
+Thus we may take $M\le1$ and $|\lambda|>C_n$. Then $\|h_j\|_\infty\le1$ for all $j$.
+
+\emph{(i).} Let $\zeta$ be an $n$-th root of $z=-i\lambda$, $\omega=e^{2\pi i/n}$, $\Omega=\operatorname{diag}(\omega^b)$,
+$D=\operatorname{diag}(\zeta^b)$ and $V=(\omega^{ab})$, $0\le a,b\le n-1$. For $w_u=DVv$ the equation becomes
+$v'=(\zeta\Omega+R_1)v$, where $R_1=V^{-1}D^{-1}AD\,V$ and $A$ carries the terms $-h_j/i$ in the last row; its entries
+are $O(|\zeta|^{j-(n-1)})=O(|\zeta|^{-1})$. Since $z$ is purely imaginary and $n$ is odd, exactly one root
+$\zeta\omega^b$ is purely imaginary; the others are its rotations by the angles $\frac{2\pi j}n$, $1\le j\le n-1$, with
+the real parts $\pm|\zeta|\sin\frac{2\pi j}n$, and $|\sin\frac{2\pi j}n|\ge\sin\frac\pi n$. So $k$ of them have real
+part at least $\sin\frac\pi n|\zeta|=2\mu$ and $k$ at most $-2\mu$. Since $V/\sqrt n$ is unitary, $\|R_1\|$ is the length of
+the last row of $D^{-1}AD$, which is $\bigl(\sum_{j\le n-2}|h_j|^2|\zeta|^{-2(n-1-j)}\bigr)^{1/2}\le\bigl(\sum_{m=1}^{n-1}T^{-m}\bigr)^{1/2}=:\delta$
+with $T=|\lambda|^{2/n}$. After the shift by $\mu$ or by $-\mu$ the real parts are at least $\gamma=\mu$ or at most $-\gamma$, and
+$\delta<\gamma$ follows from $|\lambda|>C_n$, since $C_n$ is defined by $\bigl(\sum_mT^{-m}\bigr)^{1/2}=\gamma$ and the left side decreases while $\gamma$ increases with $T$; the inequality must be strict for the cones. From here the proof of Theorem~I.\ref{I-thm:ac}(i) by cones applies word
+for word, with the two shifts. For the stated asymptotic of $T_n$, its first summand gives
+$T_n\ge2/\sin(\pi/n)$ and the infinite geometric sum gives $T_n(T_n-1)\le4/\sin^2(\pi/n)$.
+
+\emph{(ii).} The vanishing follows from the rates, as in Theorem~I.\ref{I-thm:ac}(ii), since $\mathbf B$ is bounded. In
+a basis of $K^u$, $\varphi$, a basis of $K^{ss}$ the matrix of $B$ is
+$\left(\begin{smallmatrix}0&0&X\\0&b&0\\X^*&0&0\end{smallmatrix}\right)$, so $X$ is invertible and $b\ne0$, and on
+$K^u\oplus K^{ss}$ the signature is $(k,k)$. So $b>0$ if $p_+=k+1$, and $b<0$ if $p_+=k$.
+
+\emph{(iv), the kernel identity.} We prove this first, without using (iii).
+Fix $D,V$ at the real center $\lambda$ and write $v=e^{s x}\tilde v$, with $s=-\mu$ for $k$ even and
+$s=\mu$ for $k$ odd. The shifted diagonal has gap $\mu$ and the perturbation has norm at most $\Delta<\mu$.
+Changing the energy to $\nu$ adds only $-i(\nu-\lambda)$ to the bottom left entry of the jet matrix,
+at cost $|\nu-\lambda|/r^{n-1}$ in the transformed norm. The jump construction in the proof of
+Theorem~I.\ref{I-thm:boundary} applies in every finite dimension. Thus throughout the stated disc the
+projector onto forward bounded shifted data along backward bounded shifted data is holomorphic,
+uniformly bounded in $x'$ on smaller discs. Its rank is $p_-$.
+
+For $\operatorname{Im}\nu>0$ and $k$ even, forward bounded shifted data give exponentially decaying
+unshifted jets at $+\infty$, hence give $N_+(\nu)$ by dimension. The backward bounded shifted data
+contain $N_-(\nu)$ since the shift damps the jets there, hence equal it. For $k$ odd the backward
+bounded data give exponential decay at $-\infty$ and the forward bounded data contain $N_+(\nu)$.
+This identifies both spaces for either parity. At the center they are the indicated sums by (i).
+Transport back by $DV$ and apply Lemma~\ref{lem:odd}(iv) and the entire dependence of the transfer
+matrix on $\nu$ to obtain the continuation. For the formula, let $U$ and $S$ be the limits of $N_-$ and $N_+$, and let $u$
+be the solution with the jet $e_n$ at $x'$; then $B(u,v)=\overline{v(x')}$, because $\mathbf E$ vanishes in the
+last column and $\mathbf B_0$ has the entry $1$ at the place $(0,n-1)$. With bases $\{u_i\}$ of $U$ and $\{u_i^*\}$ of the $B$-orthogonal complement of $S$, dual
+in the sense $B(u_i,u_j^*)=\delta_{ij}$, we get $(1-P)u=\sum_iu_i\,\overline{u_i^*(x')}$, and in the same way $Pu$. By
+(ii), if $k$ is even, $U=K^u\oplus K^c$, the complement of $S=K^{ss}$ is $K^{ss}\oplus K^c$, the dual of $\varphi$ is
+$\varphi/B(\varphi,\varphi)$, and the dual of a basis $\psi_i$ of $K^u$ is the basis $\chi_i$ of $K^{ss}$ with
+$B(\psi_i,\chi_j)=\delta_{ij}$; the complement of $U$ is $K^u$, and the dual of $\chi_j$ is $\psi_j$. Hence, for
+$x<x'$,
+\[
+G_H(x,x',\lambda+i0)=\frac{i\,\varphi(x)\overline{\varphi(x')}}{B(\varphi,\varphi)}+i\sum_i\psi_i(x)\overline{\chi_i(x')},
+\qquad
+\overline{G_H(x',x,\lambda+i0)}=i\sum_i\psi_i(x)\overline{\chi_i(x')} ,
+\]
+and the difference is $i\varphi(x)\overline{\varphi(x')}/B(\varphi,\varphi)$ with $B(\varphi,\varphi)>0$. If $k$ is
+odd, $\varphi$ belongs to $S$ instead, and the same computation gives $-i\varphi(x)\overline{\varphi(x')}/B(\varphi,
+\varphi)$ with $B(\varphi,\varphi)<0$; for $n=3$ this is Theorem~I.\ref{I-thm:ac}(v). Both sides are Hermitian in
+$(x,x')$, which gives $x>x'$, and continuity gives the diagonal.
+
+\emph{The estimates in (iii) and (iv).} The diagonal is $-i[P]_{1n}$ and the projector is bounded
+uniformly in the base point. Hence the kernel identity gives boundedness of $\varphi$, and its jet is
+bounded by the local estimate in Lemma~\ref{lem:odd}. For the free operator the central plane wave
+of modulus one has $B(\varphi,\varphi)=n(-1)^kr^{n-1}$ by the antidiagonal formula. To compare the
+two diagonals take $|\nu-\lambda|\le c_n|\lambda|$ with $c_n>0$ sufficiently small and $r$ large
+compared to $M$. Keep the shift fixed but now use $D(\nu)$ with the continued root. The leading exponents
+change by $O_n(c_nr)$, leaving a gap of at least $\mu/2$. The perturbation is $O_n(M^2/r)$, so
+the projector estimate of Theorem~I.\ref{I-thm:boundary} gives a difference $O_n(M^2/r^2)$ from the
+free projector in these coordinates. Entry $(1,n)$ gains the factor $O_n(r^{1-n})$ on returning to jets.
+Cauchy's formula on this smaller disc and the free diagonal give the derivative estimates. Taking $l=0$
+in the kernel identity gives (iii)'s asymptotic bound without any bounds on derivatives in its constants.
+
+\emph{Absence of zeros for $n=3,5$.} For $n=3$ the strict cone calculation of
+Theorem~I.\ref{I-thm:ac}(iii) uses only $\Delta<\mu$, which holds here. For $n=5$ measure distance in
+units of $1/\mu$. Order the diagonal real parts as $2,1+\sqrt5,0,-2,-1-\sqrt5$.
+Remove constant phases so that $V^{-1}e_n$ has equal components. With $P_0$ the orthogonal projection
+on the constant vector, the scaled perturbation $R$ satisfies $R=P_0R(1-P_0)$ and $\|R\|<1$.
+Put
+\[
+ A=\operatorname{diag}(7,52/5,-1,-1/3,-1/3),\qquad
+ D_*=\operatorname{diag}(2,323/100,0,-2,-323/100).
+\]
+For the jet of $\varphi$ in these coordinates, write $u(t)=e^{-23t/20}v(t/\mu)$.
+The perturbation in $(u^*Au)'$ is bounded in modulus by
+$2|P_0Au|\,|(1-P_0)u|\le |P_0Au|^2/2+2|(1-P_0)u|^2$.
+Since $1+\sqrt5>323/100$, we obtain $(u^*Au)'\ge u^*Lu$ with
+\[
+ L=2A(D_*-23/20)-AP_0A/2-2(1-P_0).
+\]
+Its leading minors are $27/5,74528/625,3836/3125,9604/46875,76839/390625$, all positive.
+Since $v$ is bounded, $u$ tends to zero at $+\infty$. Thus $v^*Av<0$.
+Reversing time and exchanging the positive and negative groups gives the other inequality.
+Write $v_{\pm j}$ for the two components with the $j$-th absolute real part, $j=1,2$,
+and $v_c$ for the center. Addition gives
+\[
+ \sum_{j=1}^2 b_j(|v_{+j}|^2+|v_{-j}|^2)<2|v_c|^2,\qquad
+ (b_1,b_2)=(7-1/3,52/5-1/3).
+\]
+As $4\sum_j b_j^{-1}<1$, Cauchy--Schwarz bounds the sum of the four moduli strictly below $|v_c|$.
+The first row of the change of coordinates has entries of modulus one, so $\varphi$ cannot vanish.
+
+\emph{Orders $n\ge7$.} Suppose $\varphi$ vanishes at zero, after translation. Again set $t=\mu x$,
+write $y(t)=v(t/\mu)$, and let $\sigma=3/7$ and $W=\sup_t e^{-\sigma|t|}|y(t)|$, finite and positive.
+The absolute real parts off the center, in some order, are
+$d_j=2\sin(\pi j/n)/\sin(\pi/n)$, $1\le j<n$, since multiplication by two permutes the nonzero residues.
+Every component of the forcing is bounded by $W e^{\sigma|t|}/\sqrt n$, since its range is the line
+of $V^{-1}e_n$ and the scaled norm is below one. Integrate each noncentral equation from the end where
+its homogeneous mode grows. With $b_j=(d_j-\sigma)^{-1}$ and $S_a=\sum_j b_j^a$ this gives
+\[
+ |y_j(t)|\le b_j W e^{\sigma|t|}/\sqrt n,\qquad |y_c(0)|\le S_1W/\sqrt n .
+\]
+The second bound uses cancellation in the first row at zero. Integrating the central equation from zero yields
+\[
+ e^{-\sigma|t|}|y_c(t)|\le\frac W{\sqrt n}
+ \left(S_1 e^{-\sigma|t|}+\frac{1-e^{-\sigma|t|}}\sigma\right).
+\]
+Squaring and taking the supremum forces $n\le S_2+\max(S_1,1/\sigma)^2$.
+
+For $n=7,9$ the right side is less than $6.87,8.36$, respectively. Indeed lower bounds for
+$d_1,\dots,d_k$ are $(2,3.60,4.49)$ and $(2,3.75,5.06,5.75)$, repeated in reverse.
+These follow from $d_0=0$, $d_{j+1}=2\cos(\pi/n)d_j-d_{j-1}$ using the degree-six lower Taylor
+bound for cosine at $22/(7n)$. For $n\ge11$,
+\[
+ \sum_jd_j^{-2}=\frac{(n^2-1)\sin^2(\pi/n)}{12}<\frac{\pi^2}{12},
+ \qquad \sum_jd_j^{-1}\le\log\cot\frac{\pi}{4n}<\log(4n/\pi).
+\]
+The first formula follows by differentiating the logarithm of the sine multiplication formula twice
+and taking the constant term at zero. For the second, convexity of $\csc t$ on $(0,\pi)$ bounds its midpoint values by the
+averages on intervals of width $\pi/n$ and integrate from $\pi/(2n)$ to $\pi-\pi/(2n)$.
+Since $d_j\ge2$, $b_j\le(14/11)d_j^{-1}$ and $b_j-d_j^{-1}\le(6/11)d_j^{-2}$.
+Thus $S_2<1.34$ and $S_1<\log(4n/\pi)+0.45$. But
+$1.34+(\log(4n/\pi)+0.45)^2<n$ at $11$ and the derivative of the left side is below one thereafter.
+This contradiction proves nonvanishing in every case.
+
+\emph{(v).} The proof of Theorem~I.\ref{I-thm:ac}(vi) applies.

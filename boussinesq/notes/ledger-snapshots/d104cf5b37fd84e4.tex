@@ -1,0 +1,78 @@
+% bsq_7_odd_order.tex Theorem 2.6 thm:regulararcs
+The self-adjoint realizations of $H,Q$ commute strongly. Their joint spectral measure is supported on
+$F=0$. For $f,g\in C_c^\infty(\R)$ the joint measure $\mu_{f,g}$ has a smooth density with respect to
+arc length near every regular real point of this curve, including vertical tangencies.
+If $F$ is square-free, $H$ has no singular continuous spectrum and its eigenvalues lie among the
+first coordinates of the real singular points. In particular, a smooth real locus gives purely
+absolutely continuous spectrum in the square-free case.
+
+The realizations on $W^{n,2}$ and $W^{m,2}$ are self-adjoint by relative boundedness with bound zero.
+Their nonreal resolvents preserve $\bigcap_{j\ge0} W^{j,2}$ by the differential equations.
+On this dense space the inverses commute since the operators commute, hence the resolvents commute everywhere.
+
+Write $w_u'=Aw_u$, $E=A_z=c^{-1}e_ne_1^T$. Reduction by $Hu=zu$ makes $J$ polynomial in $z$,
+and $J_x=[A,J]$ proves the independence of $F$ from $x$. For real $z$, $J$ is symmetric for the
+nondegenerate boundary form of $H$. Indeed, writing $B_T$ for the concomitant with derivative
+$(Tu)\bar v-u\overline{T^*v}$, expand $B_{HQ}=B_{QH}$ by the product rule. The terms
+$B_Q(u,Hv)$ and $B_Q(Hu,v)$ cancel on the solution space. The product rule is exact since
+a local bilinear expression with identically vanishing derivative vanishes on compactly supported
+functions and hence on arbitrary jets. The matrix of $B_H$ is invertible by its nonzero anti-diagonal.
+Thus $J$ is similar to its adjoint for real $z$, giving the reality assertion.
+
+\emph{A differential commutator.} We extend the cubic calculation of Part~II to arbitrary orders.
+Put $S=\operatorname{adj}(yI-J)$, $B=S_y$, $D=J_z$, $a=\operatorname{tr}(SE)$ and
+$h(x,z,y)=\int_0^x a(t,z,y)\,dt$. Form $M$ from the first row of $hI+BD$ by replacing each
+term $b(x)z^k y^\ell$ in column $j+1$ by $b(x)\partial^j H^kQ^\ell$ and adding.
+Its coefficients and all their derivatives grow at most linearly. We claim
+\[
+ F(H,Q)=0,\qquad [H,M]=F_y(H,Q),\qquad [Q,M]=-F_z(H,Q).
+\]
+For matrix polynomials use right evaluation $\langle T\rangle=\sum_j T_j J^j$ if $T=\sum_j T_j y^j$.
+For any matrix $N$ independent of $y$,
+$\langle SN\rangle=\langle\operatorname{tr}(SN)I\rangle$.
+Indeed for simple spectrum apply both sides to each eigenvector, using that at its eigenvalue
+$S$ is $F_y$ times the corresponding rank-one projection. Polynomial continuation in the entries of $J$
+gives the general case.
+
+Set $R=\langle hI+BD\rangle$. The derivation $\nabla T=T_x-[A,T]$ commutes with right evaluation,
+$\nabla B=0$ and $\nabla D=[E,J]$. Since $(yI-J)B=F_y I-S$ and $BJ=JB$,
+\[
+ \nabla R=\langle aI+B[E,J]\rangle
+ =\langle aI+(F_yI-S)E\rangle=E F_y(z,J).
+\]
+Thus $(Rw_u)'=A Rw_u+E F_y(z,J)w_u$. The first component of $Rw_u$ is $Mu$ by construction.
+The first $n-1$ equations identify the whole vector with $w_{Mu}$, and the last gives
+$(H-z)Mu=F_y(z,Q)u$. For $(H-z)v=b$ with $(H-z)b=0$ one has $w_{Qv}=Jw_v+D w_b$.
+Indeed differentiate a solution family through $b$ in $z$ with fixed initial jet, obtaining
+a particular solution, then add a homogeneous solution. Hence the jet of $[Q,M]u$ is
+\[
+ (JR-RJ+D F_y(z,J))w_u=\langle SD\rangle w_u=-F_z(z,J)w_u .
+\]
+Cayley--Hamilton gives $F(z,Q)u=0$. These identities on all solution spaces prove the differential
+identities, since a nonzero differential operator has finite-dimensional kernel on an interval where
+its leading coefficient does not vanish, and solutions at distinct energies are independent.
+The joint spectral theorem now gives the support assertion by testing on $C_c^\infty$.
+
+\emph{Differentiating the measure.} With the inner product linear in the second argument set
+$\int \phi\,d\mu_{f,g}=(f,\phi(H,Q)g)$. For $\phi\in C_c^\infty(\R^2)$ we have
+\begin{equation}\label{eq:tangentmeasure}
+ \int D_F\phi\,d\mu_{f,g}=\int\phi\,d(\mu_{f,Mg}-\mu_{M^*f,g}),
+\end{equation}
+where $M^*$ denotes the formal adjoint. To see this first take $\phi=e^{i(tz+sy)}$.
+Put $T=tH+sQ$ in the joint calculus. Differentiate
+$(f,e^{i(1-v)T}\chi(x/L)M e^{ivT}g)$ for $0\le v\le1$, with $\chi$ smooth, compactly supported
+and equal to one near zero. All evolved vectors have uniformly bounded Sobolev norms of every order
+by commutation with powers of $H$ and ellipticity. In the integrated identity
+$[T,\chi(x/L)]M$ tends strongly to zero on each such vector by the linear coefficient bound
+and the escaping support of the differentiated cutoff. The integrands are uniformly bounded.
+The other term gives $i(tF_y-sF_z)e^{iT}$ after taking the difference of the values at zero and one.
+Fourier inversion gives \eqref{eq:tangentmeasure} since the polynomial moments are finite.
+
+Near a regular real point take a smooth coordinate along the curve in which $D_F$ is ordinary
+differentiation. Compactly supported tests in this coordinate extend smoothly to the plane locally.
+By iteration of \eqref{eq:tangentmeasure} every distributional derivative of the measure in this
+coordinate is locally a measure, since both $M$ and $M^*$ preserve test functions. After smooth
+localization its Fourier transform therefore decays faster than every power, proving smoothness.
+For square-free $F$, monicity in $y$ implies that $F$ and $F_y$ meet at only finitely many points.
+Elsewhere projection onto $z$ is a local diffeomorphism. Regular points in the exceptional fibres
+carry no atoms. Projecting and using density of the test vectors proves the remaining assertions.

@@ -1,0 +1,55 @@
+% bsq_4_scattering_embedded.tex Theorem 5.3 thm:clustercost
+Let $r\downarrow0$ and prescribe $N$ distinct energies $E_j(r)$ with
+$E_j(r)/r^2\to\lambda_j\ne0$. The $\lambda_j$ may repeat. Suppose for each pair
+\[
+          |E_i(r)-E_j(r)|/r^3\longrightarrow 0\quad\text{or}\quad\infty .
+\]
+For the coefficients of Theorem~\ref{thm:pointspectrum} realizing these eigenvalues, the possible finite limits
+$(Q,P)$ of $(\|q_1\|_1,\|p\|_1)/r$ are exactly the positive pairs with
+\[
+           QP\ge16T^2,\qquad T=\sum_{j=1}^N\sqrt{|\lambda_j|}.
+\]
+The same holds for compact support and exactly the prescribed point spectrum. The infimum of the combined norm is $(8T+o(1))r$.
+
+\emph{The scaled states.} Write $y=rx$, $V=q_1/r^2$, $W=-p/r^2$ and $\ell_j=E_j/r^2$. Work along any sequence giving finite limiting costs. Normalize the eigenfunctions $U_j$ in $L^2(dy)$, so they are orthonormal. Both $\|U_j'\|_2$ and $\|U_j\|_\infty$ are uniformly bounded, since
+\[
+ 3\|U_j'\|_2^2\le\|V\|_1\|U_j\|_\infty^2,\qquad
+ \|U_j\|_\infty^2\le2\|U_j'\|_2 .
+\]
+Here and below primes denote $y$ derivatives. With $Z_j=U_j''+VU_j/2$,
+\[
+ Z_j'=-i(\ell_j-W)U_j/r-VU_j'/2,\qquad \|U_j'\|_\infty=O(r^{-1/2})
+\]
+by the unit interval estimate of Theorem~\ref{thm:cost}. Thus in any translated coordinates where $W\,dy$ converges vaguely to $\mu$ and the $U_j$ locally uniformly to $u_j$, we have $u_j(\lambda_j\,dy-d\mu)=0$.
+
+Group indices into classes by $|E_i-E_j|=o(r^3)$, and denote the common limit of $\ell_j$ in a class by $\lambda$. We first show that no unit combination $U=\sum c_jU_j$ in one class can have $\|U\|_\infty\to0$. Take $g$ to be the convolution of $U$ with a fixed smooth nonnegative mollifier of integral one and sufficiently small support. The uniform derivative bound in $L^2$ gives $\|U-g\|_2\le1/2$, while $\|g'''\|_2$ and $\|g'\|_\infty$ are bounded. Pair the equations for $rZ_j'$ with $g$ and sum with weights $c_j$. Integration by parts bounds the contribution from $rZ_j'$ by $O(r)$ and that from $rVU_j'$ by $O(\sqrt r)$. Since $\ell_j\to\lambda$,
+\[
+ |\lambda|/2\le|\lambda\langle U,g\rangle|
+ \le\|W\|_1\|U\|_\infty^2+o(1).
+\]
+This proves the assertion, including for varying unit coefficient vectors.
+
+\emph{Finitely many translations.} Choose translated coordinates and subsequences so that in the resulting collection of limits the map from each class of coefficients to its collection of limiting functions is injective. Indeed, whenever a nonzero vector remains in the kernel for a class, normalize it and translate to a maximum of the corresponding combination. This center escapes every bounded neighborhood of the earlier centers by local uniform convergence and the preceding bound. Extract local limits of all states and vague limits of $V_+\,dy,W\,dy$ in the new coordinates by the uniform bounds. This reduces the kernel dimension, so at most $N$ translations suffice. Regard the corresponding copies of the line as disjoint. The limiting measures $\nu,\mu$ of $V_+\,dy,W\,dy$ on their union have total variations at most $Q,P$, respectively, by first testing on fixed compact windows, which eventually separate in the original coordinates.
+
+\emph{Separating the classes.} In each copy the mixed flux satisfies
+\[
+ B_{ij}=Z_i\bar U_j-U_i'\bar U_j'+U_i\bar Z_j,\qquad
+ B_{ij}'=-i(E_i-E_j)U_i\bar U_j/r^3 .
+\]
+The $B_{ij}$ are bounded in distributions, by substituting for $Z_i,Z_j$ and integrating once by parts. Between different classes the gap hypothesis therefore implies $u_i\bar u_j=0$. Within a class $B_{ij}=o(1)$ uniformly by integration from $-\infty$ and Cauchy--Schwarz. In particular the open sets $\Omega$ where some limiting function of a class is nonzero are disjoint between classes. On each such set $\mu=\lambda\,dy$, so its total length is finite.
+
+\emph{Counting a class of dimension $m$.} For any fixed combination in the class let $u$ be its limit and $f=|u|^{1/2}$. Wherever $u\ne0$,
+\[
+                           4f''\ge-f\,\nu
+\]
+in distributions. Indeed the flux of the combination before passage to the limit is uniformly $o(1)$. Writing that combination as $F^2e^{i\theta}$ gives flux $F^3(4F''+(V-3(\theta')^2)F)$. On compact subintervals in question $F$ stays bounded below, so the inequality follows by passage to the limit.
+
+On any component $I$ of $\{u\ne0\}$ of length $L$, the continuous function $f$ vanishes at the endpoints. With $G$ the Dirichlet Green function of $-\partial_y^2$ there, $4f-G(f\nu)$ is convex with zero endpoint values. Since $0\le G(y,t)\le L/4$, evaluation at a maximum gives
+\[
+                              L\nu(I)\ge16 .
+\]
+Only the open interval is charged. In particular each basis function has finitely many such components, and $\Omega$ is a finite union of intervals.
+
+Fix $a,b>0$. On $\Omega$ put $\sigma=a\nu+b|\lambda|\,dy$. Every such $I$ has $\sigma(I)\ge8\sqrt{ab|\lambda|}$. If $\sigma(\Omega)<8m\sqrt{ab|\lambda|}$, concatenate its intervals and cut at the $m-1$ quantiles of $\sigma$ of orders $j/m$, $1\le j<m$. Repeated cuts at atoms count just once. Each open piece has mass at most $\sigma(\Omega)/m$, since atoms at the cuts are excluded. By dimension there is a nonzero combination vanishing at all cuts, with interval endpoints already zeros. Injectivity gives a nonzero limiting function somewhere. Its nonzero components lie in the open pieces, a contradiction. Thus summing over the classes gives $aQ+bP\ge8\sqrt{ab}\,T$. Varying the weights gives the product bound.
+
+\emph{Construction.} Allocate to index $j$ the fraction $\sqrt{|\lambda_j|}/T$ of each budget. In units of $\sqrt{|E_j|}$ the desired limiting pair is $(Q/T,P/T)$, admissible by Theorem~\ref{thm:cost}. For each fixed $r$ join the resulting compact blocks as in Theorem~\ref{thm:pointspectrum}, with the left exterior free. After each join apply Steps 1 and 2 of Theorem~\ref{thm:exact}(ii) on an interval strictly enclosing the support to keep exactly the targets so far. Thus the next target is absent. For this finite list the sum of the $L^1$ corrections can be made less than $r^2$, since separations are unrestricted and the energies are distinct at each step. The untranslated costs add on disjoint supports. This upper bound needs no gap hypothesis. Taking $Q=P=4T$ and using subsequence compactness for bounded normalized costs proves the infimum formula.

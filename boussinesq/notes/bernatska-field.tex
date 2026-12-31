@@ -1,0 +1,273 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=.89in,vmargin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\title{One row of the logarithmic Hessian on a Jacobian}
+\author{Research draft for Ronnie Dickson}
+\date{}
+\begin{document}
+\begin{abstract}
+For a smooth complex nonhyperelliptic curve of genus $g$, one row of
+the logarithmic Hessian of theta, taken in an Abel tangent direction,
+defines a map of degree $\binom{2g}{g}$. One more logarithmic derivative
+generates the entire function field over that row. A second derivative in two
+directions transverse to the chosen line generates the even subfield. This gives the
+function-field assertion of Bernatska's Conjecture~1 for the specified
+trigonal basis. We distinguish rational generation from separation at
+every point of the theta complement.
+\end{abstract}
+\maketitle
+
+\section{The field}
+Let $X$ be a smooth projective complex nonhyperelliptic curve of genus
+$g\ge3$, $J$ its Jacobian and $P\in X$. Fix a local parameter $t$ at $P$.
+In normalized Abel coordinates put $U=((\omega_i/dt)(P))_i$, where this
+notation means evaluation of the normalized holomorphic differentials
+on $\partial/\partial t$ at $P$. For constant vectors $V,W$ set
+\[
+ H_V=-\partial_U\partial_V\log\theta,\qquad
+ T_W=-\partial_U^2\partial_W\log\theta .
+\]
+These are meromorphic functions on $J$. Take the ordinary Riemann theta
+function, centered so that it is even. A common translation, a linear
+coordinate change with the corresponding change of vectors, or a
+quadratic exponential factor preserves the field assertion. The last
+operation adds constants to the $H_V$.
+
+\begin{theorem}\label{thm:field}
+For a basis $V_1,\ldots,V_g$ put $F=\C(H_{V_1},\ldots,H_{V_g})$. Then
+\[
+ [\C(J):F]=\binom{2g}{g},\qquad
+ \C(J)=F(T_W)\quad\text{for every }W\ne0.
+\]
+In fact any meromorphic function on $J$ which is not invariant under
+$u\mapsto-u$ generates $\C(J)$ over $F$.
+\end{theorem}
+
+\begin{proof}
+\emph{The row as a differential.}
+Identify $J$ with $\operatorname{Pic}^{g-1}X$ by a theta characteristic so that
+$u\mapsto-u$ corresponds to $L\mapsto K_X L^{-1}$ and theta parametrizes
+effective bundles. For $h^0(L)=0$ the Szegő kernel $S_L(Q,P)$ in
+the variable $Q$ is a section of $L$ with its sole pole simple at $P$.
+The reverse kernel is a section of $K_X L^{-1}$ with the same pole.
+See \cite[(2.10)--(2.12)]{KK}. Fay's product identity in
+\cite[(2.26)]{KK} gives, with $B$ the normalized fundamental bidifferential,
+\[
+ \Omega_u(Q)=-\frac{S_L(Q,P)S_L(P,Q)}{dt(P)}
+ =\frac{B(Q,P)}{dt(P)}-\sum_i H_{e_i}(u)\,\omega_i(Q).
+\]
+Here $e_i$ are the coordinate vectors. Interchanging the kernel
+conventions simply exchanges the two factors. Thus the row gives exactly
+the coordinates of a differential with sole pole at $P$ and principal
+part $dt/t^2$. Its zero divisor is $D+D'$ with
+\[
+ D\in|L(P)|,\qquad D'\in|K_X L^{-1}(P)|.
+\]
+Both systems consist of one divisor by Riemann--Roch and
+$h^0(L)=h^0(K_X L^{-1})=0$.
+
+\emph{The generic fibre.}
+On the open set of degree-$g$ effective divisors $D$ disjoint from $P$
+with $h^0(D)=1$, the bundle $L=\mathcal O(D-P)$ has no sections.
+Conversely the first kernel recovers $D$ from $L$. A holomorphic
+differential vanishing on $D$ is zero by Riemann--Roch. Hence there
+is a unique differential with the stated principal part vanishing on
+$D$, namely $\Omega_u$. The resulting rational map to this affine chart of
+$|K_X(2P)|$ is dominant: its fibres are finite since $D$ is a subdivisor
+of the zeros, and both dimensions are $g$.
+
+The complete system $|K_X(2P)|$ has no base point, including at $P$
+by the double pole. Its map is birational since projecting to the
+canonical subsystem recovers the canonical embedding off $P$.
+The image has degree $2g$ and is integral. By the sectional monodromy
+theorem \cite[Proposition~1.1]{Ka} the generic hyperplane cuts $2g$
+distinct points with full symmetric group. The affine chart above
+has the same generic point. At least one $g$-subset is nonspecial by
+dominance, so all are by transitivity. Each gives a distinct $L$.
+This proves the degree assertion and identifies inversion with taking
+the complementary subset.
+
+\emph{Separation.}
+Suppose a function takes equal values on distinct generic subsets $A,B$.
+If they are not complementary, transpose a point of $A\cap B$ with
+one of $A\setminus B$. This fixes $A$ and gives equality for two
+subsets differing by one exchange. The symmetric group gives every
+such equality. Successive exchanges connect all subsets, so in
+particular complementary values agree. Thus failure to separate
+implies invariance under inversion. In characteristic zero separation
+on the geometric generic fibre is equivalent to generating the extension.
+
+Finally $T_W$ is odd and nonzero. Indeed the irreducible reduced theta
+divisor of a Jacobian cannot be everywhere tangent on its smooth locus
+to a fixed nonzero direction. Otherwise its translation stabilizer
+would have positive dimension, contrary to ampleness. Thus there is a
+smooth point transverse to both $U$ and $W$, since the two open
+conditions intersect. There the coefficient of $\theta^{-3}$ in $T_W$
+is $-2(\partial_U\theta)^2\partial_W\theta\ne0$.
+\end{proof}
+% Status: author-model proof, 21 December 2026. check_bernatska_field.py
+% tests the divisor calculation in genera 3 and 6. No theta evaluation.
+% Independent review and priority are open.
+
+\section{Bernatska's conjecture}
+In \cite[Definition~1, (51b), Conjecture~1]{Be} the trigonal functions
+are indexed by the gaps $w$ and are
+\[
+ p_{w+1}=\wp_{1,w},\qquad q_{w+2}=\wp_{1,1,w}-\wp_{2,w}.
+\]
+Here the subscripts on $\wp$ indicate negative logarithmic derivatives
+of sigma. In the coordinates of \cite[(7), (25), (30), (36)]{Be},
+$du_w$ has order $w-1$ at infinity: the monomial has pole order
+$2g-1-w$ and $dx/f_y$ has zero order $2g-2$. Thus the Abel tangent
+is a nonzero multiple of the first coordinate vector. Sigma differs
+from theta in normalized coordinates by translation and an exponential
+of degree at most two.
+
+\begin{corollary}
+For every smooth nonhyperelliptic trigonal curve in the setting of
+\cite[(51b)]{Be}, all the $p$'s and any one of the $q$'s generate
+the abelian function field over $\C$. In particular
+$\wp_{1,1,1}=q_3+p_3$ suffices over the first row.
+\end{corollary}
+
+\begin{proof}
+After centering, the second derivative in $q_{w+2}$ is even and the
+third derivative is odd and nonzero by Theorem~\ref{thm:field}.
+Apply its last assertion. Gap 2 occurs since the curve is nonhyperelliptic.
+\end{proof}
+% Status: same review and checks as Theorem 1.
+
+\emph{Scope.} The field here consists of meromorphic functions on the
+compact Jacobian. In particular the conclusion applies to abelian
+functions with poles confined to theta. It also gives the analogous
+choice of generators for every pointed nonhyperelliptic curve, whether
+or not a plane model or a particular sigma normalization is supplied.
+If meromorphic functions on the open complement in \cite[Conjecture~1]{Be}
+are taken in the unrestricted analytic sense, the answer is negative.
+For example $\exp(\wp_{1,1})$ is holomorphic there and has an essential
+singularity on a transverse disc at a general smooth point of theta.
+A rational expression in the basis functions extends meromorphically.
+
+\emph{An exceptional fibre.}
+On $y^3-y=x^4-x$ take $(1,0)$ and any two of
+$(0,-1),(0,0),(0,1)$. The quartic is smooth: at a finite singularity
+$3y^2=4x^3=1$ and $8y=9x$, which are incompatible, and the homogeneous
+equation is regular at infinity. For each triple the evaluation matrix
+of $y,x,1$ is invertible. By \cite[(20)]{Be} the three divisors are
+nonspecial and hence distinct as classes. The two interpolation
+polynomials of \cite[(45) and the following determinants]{Be} are
+$x^2-x$ and $2xy$ in all three cases. Thus all six basis coordinates
+coincide. One can also take limits from distinct projected coordinates
+since the evaluation determinant stays nonzero. Rational generation
+allows such exceptional fibres.
+
+\newpage
+\section{A second derivative for the Kummer variety}
+Ben-Zvi and Biswas \cite[Corollary~4.4.1]{BB} prove finiteness onto
+the image for the full logarithmic Hessian on the complement of theta.
+Theorem~\ref{thm:evenfield} gives a choice of $g+1$ entries that
+recover a general unordered
+pair $\{u,-u\}$. Keep the coordinates of Theorem~\ref{thm:field} and
+write $\Theta$ for the zero divisor of $\theta$.
+
+\begin{theorem}\label{thm:evenfield}
+Let $f$ be even with poles bounded by $2\Theta$. Then
+\[
+ F(f)=\C(J)^{\{\pm1\}}
+ \quad\Longleftrightarrow\quad
+ f\notin\operatorname{span}_{\C}\{1,H_{V_1},\ldots,H_{V_g}\}.
+\]
+In particular $f=-\partial_V\partial_W\log\theta$ suffices precisely
+when neither $V$ nor $W$ belongs to $\C U$.
+In gap coordinates as above one may take $\wp_{2,2}$.
+\end{theorem}
+
+\begin{proof}
+\emph{The image in codimension one.}
+The row maps $J\setminus\Theta$ to the affine chart of Theorem~\ref{thm:field}.
+Every differential there with at least $2g-1$ distinct zeros is attained.
+Indeed the evaluations of holomorphic differentials on those points have
+rank $g$, since a nonzero canonical form has only $2g-2$ zeros counted
+with multiplicity. Choose $g$ independent evaluations and use their
+divisor $D$ in the proof of Theorem~\ref{thm:field}.
+
+Here is a dimension check for the remaining differentials. In the affine
+chart, with variable $\alpha$, the incidence
+\[
+ \{(\alpha,Q): Q\ne P,\ \operatorname{ord}_Q\alpha\ge2\}
+\]
+is an affine bundle of rank $g-2$ over $X\setminus\{P\}$ since the
+canonical system separates first jets. Its projection has finite fibres,
+so its image has irreducible closure of dimension $g-1$. At a general
+smooth point of this hypersurface the projection has full rank at
+every preimage, by generic smoothness in characteristic zero and the
+dimension bound on the image of the critical locus. A triple zero would
+give a vertical tangent vector by varying $Q$ alone. At a double zero
+the tangent hyperplane to the image consists of variations vanishing
+at $Q$, by differentiating the incidence equations. Two different
+double zeros would therefore give the same canonical point, impossible
+for a nonhyperelliptic curve. This proves the assertion in codimension
+one without any assumption on more degenerate fibres.
+
+\emph{Pole orders.}
+If $f\in F$, write it as a reduced quotient of polynomials in the row.
+Any irreducible denominator factor has a general zero in the image
+where the numerator is nonzero. Clearing denominators at a preimage
+contradicts regularity off $\Theta$. Thus $f$ is polynomial in the row.
+
+The Gauss map of $\Theta$ is dominant. Indeed the conormal at a smooth
+theta point gives a canonical form vanishing on its unique effective
+divisor of degree $g-1$, by differentiating the Abel map there.
+A fixed form has only finitely many such subdivisors, so the image has
+dimension $g-1$. At a smooth theta point with gradient $\ell$ the
+leading coefficients of the row at order two are $\ell(U)\ell(V_i)$.
+Their projective classes are therefore dense, so every nonzero
+polynomial of degree $d$ in the row has pole order $2d$ along $\Theta$.
+It follows that $f\in F$ exactly for the stated affine span.
+
+\emph{Generation.}
+For even $f$ outside $F$ the exchange argument of
+Theorem~\ref{thm:field} excludes equality on any two noncomplementary
+generic subsets. Thus $[F(f):F]=\binom{2g}{g}/2$, as required.
+For the mixed derivative, membership in the affine span would give
+$\ell(V)\ell(W)=\ell(U)\ell(V')$ for some $V'$ and all covectors
+$\ell$. Divisibility by the linear form $\ell(U)$ forces one direction
+to be proportional to $U$. The converse follows by linearity.
+\end{proof}
+% Status: Codex, 21 December 2026. check_bernatska_field.py tests
+% complementary interpolation sums on 10 and 462 pairs. No evaluation
+% of theta. The dimension argument and priority need independent review.
+
+\emph{An algebraic check.}
+For a fixed row with simple zeros consider the two factors
+$S_L(Q,P)$ and $S_L(P,Q)$ in the proof of Theorem~\ref{thm:field}.
+Differentiate their product in the local parameter of $P$ with $L$
+fixed, using the local half-differential frame at $P$. Each summand
+has a triple pole with the same leading coefficient and vanishes on
+the divisor of the undifferentiated factor. Normalize each by adding
+a multiple of $\Omega_u$ to remove the double-pole term. This gives
+the unique differential with the prescribed triple principal part
+vanishing on that half, by nonspeciality. The sum of the corrections
+is independent of the choice of half since the principal part of
+$B$ is fixed. Thus the sum tests the Hessian row in the direction
+$(d/dt)(\omega_i/dt)(P)$, up to fixed terms and sign.
+On curves of types $(3,4)$ and $(4,5)$ the separate interpolations
+use leading monomials $xy$ and $x^2y$, respectively. In the examples
+the coefficient at gap 2 separates all 10 and 462 complementary pairs.
+
+\begin{thebibliography}{9}
+\bibitem{BB} D. Ben-Zvi and I. Biswas, \emph{Opers and theta functions},
+\href{https://arxiv.org/abs/math/0204301}{arXiv:math/0204301}.
+\bibitem{Be} J. Bernatska, \emph{Abelian function fields on Jacobian varieties},
+Axioms \textbf{14} (2025), 90. \href{https://doi.org/10.3390/axioms14020090}{doi:10.3390/axioms14020090}.
+\bibitem{Ka} B. Kadets, \emph{Sectional monodromy groups of projective curves},
+\href{https://arxiv.org/abs/1809.07293}{arXiv:1809.07293}.
+\bibitem{KK} C. Kalla and D. Korotkin, \emph{Baker--Akhiezer spinor kernel
+and tau-functions on moduli spaces of meromorphic differentials},
+\href{https://arxiv.org/abs/1307.0481}{arXiv:1307.0481}.
+\end{thebibliography}
+\end{document}

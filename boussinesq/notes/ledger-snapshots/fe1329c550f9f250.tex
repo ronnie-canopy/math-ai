@@ -1,0 +1,35 @@
+% bsq_9_point_spectra.tex Theorem 3.4 thm:criticalpair
+Let $E_+>E_-$, $E_\pm/r^2\to\lambda\ne0$ and $(E_+-E_-)/r^3\to d\in(0,\infty)$ as $r\downarrow0$. There are smooth compactly supported real pairs with point spectrum exactly $\{E_+,E_-\}$ for which the limiting costs of Theorem~\ref{thm:clustercost} satisfy
+\[
+ QP<47.824\,|\lambda|.
+\]
+For $\lambda=1$ and $d=2(23/35)^3$ they also satisfy $Q+P<13.832$.
+
+\emph{Scaling.} Put $e=(23/10)^3$, $a=(d/(2e))^{1/3}$, $y=arx$ and $\bar E=(E_++E_-)/2$. On $[0,2]$ in $y$ take
+\[
+ q_1=(ar)^2 V,\qquad p=-\bar E\chi_r+(ar)^3H,
+\]
+with all three functions symmetric about $1$, smooth and supported in $[0,2]$. Take $0\le\chi_r\le1$ equal to one except within $r^2$ of the endpoints. For the jet $(U,U',U''+VU/2)$, primes in $y$, the limiting generator off the pulses is
+$A_\pm=\mathsf E\mp e\mathsf Y$. Indeed the energy term is $(E_\pm-\bar E)/(ar)^3\to\pm e$ and the cutoff error has integral $O(r)$. The left decaying free line tends to $[e_3]$, since the free exponent in $y$ has modulus $|E_\pm|^{1/3}/(ar)\to\infty$.
+
+\emph{The matching conditions.} Use two pulses of $V$ of mass $m$ each at $t,2-t$, $0<t<1$. At the same positions put pulses of $H$ of mass $b$ each, and at $1$ one of mass $c$. First take the zero-width limit. At the midpoint the plus jet is
+\[
+ (u,v,w)^T=\exp(-c\mathsf Y/2)\exp((1-t)A_+)
+ \exp(-m\mathsf X/2-b\mathsf Y)\exp(tA_+)e_3.
+\]
+Use the two real tests $F_+=(\operatorname{Re}(v\bar u),\operatorname{Im}(w\bar u))$ from the example after Proposition~IV.\ref{IV-prop:cs}. Conjugate the minus jet before taking the tests. As $\mathsf X,\mathsf E$ are real and $\mathsf Y$ is purely imaginary, this gives
+$F_-(t,m,b,c)=F_+(t,m,-b,-c)$.
+
+\emph{A certified zero.} At $b=c=0$ the plus tests have a simple common zero $(t_*,m_*)$ in the closed box of radius $10^{-10}$ in maximum norm about
+\[
+ (0.611422529393286,\ 11.955951698254907).
+\]
+Here are bounds for the ball arithmetic certificate. On this box $|u|>0.062$, the determinant in $(t,m)$ is below $-0.0029$, and $\partial_b\operatorname{Re}(v\bar u)>0.006$. The map subtracting the tests multiplied by a fixed approximate inverse of the center Jacobian has derivative norm below $10^{-6}$ and image within $10^{-12}$ of the center. This proves existence by contraction. For the derivatives with respect to $t,m,b$, replace the middle pulse matrix $D$ in the formula for the jet by $DA_+-A_+D,-\mathsf XD/2,-\mathsf YD$, respectively. The $c$ column of the tests is $(0,-|u|^2/2)^T$. Thus the derivative in $(b,c)$ is invertible too. Taking the sum and difference of the two pairs of tests proves rank four.
+
+\emph{Smooth pulses.} Now use translates of a single even smooth nonnegative bump of integral one supported in $(-r^2,r^2)$, obtained by rescaling a fixed bump. The exact tests, with left input normalized by its third coordinate, converge in $C^1$ in the four parameters to the tests above. Indeed, on each stretched pulse the free generator is multiplied by $r^2$ and the remaining matrix is the fixed bump times the indicated pulse generator. Between pulses only free flight lengths vary with $t$. The initial cutoff layer is independent of all four parameters. The integral equation and its parameter derivative therefore give the assertion. The simple zero persists with parameters tending to $(t_*,m_*,0,0)$. Nonvanishing of the first coordinate and conjugate reflection give both eigenvalues.
+
+\emph{The costs.} Apply the two perturbation steps of Theorem~IV.\ref{IV-thm:exact}(ii) at each fixed $r$, keeping the desired eigenvalues and removing any others at combined cost below $r^2$. Thus
+\[
+ Q=2am_*,\qquad P=2|\lambda|/a,\qquad QP=4m_*|\lambda|.
+\]
+The box gives the product bound, and $a=2/7$ in the last assertion.

@@ -1,0 +1,120 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Theorem 9.4 thm:finitegapvelocity
+For every $\omega\in\Omega$ there is a bounded self-adjoint operator $\mathcal V_\omega$ on $\ell^2(\Z)$
+with trivial kernel, given in the representation of Proposition~\ref{prop:rep} by
+$\operatorname{diag}(v,-v)$, $v=1/(\pi k')$ on the open bands. As $t\to\pm\infty$,
+\[
+ \frac1t\int_0^t U_s^* A U_s f\,ds\longrightarrow\mathcal V_\omega f
+ \quad(f\in\ell^2(\Z)),\qquad
+ \frac1t U_t^* X U_t f\longrightarrow\mathcal V_\omega f\quad(f\in D(X)).
+\]
+Both limits are in norm, uniformly in $\omega$ for each fixed $f$. In particular every nonzero
+$f\in D(X)$ exhibits strong ballistic transport.
+
+\emph{Band data.}
+We use the finite-gap formulas of Teschl
+\cite[(1.100), Theorem~8.10, (8.64)--(8.66), Theorem~8.17 and (9.28), (9.48)]{Te00}.
+The coefficients are quasi-periodic with $\inf a>0$. Thus the hull is a compact abelian group
+with the shift a translation by a generator (take the closure of the cyclic group of phases
+and divide by the common stabilizer of the coefficients).
+Put $R(z)=\prod_{j=0}^{2r+1}(z-E_j)$, $w=\sqrt R\sim z^{r+1}$ at infinity. With this sign of the root,
+\[
+ g_n(z)=G(n,n;z)=-P_n(z)/w(z),\qquad
+ h_n(z)=2a(n)G(n,n+1;z)-1=-H_n(z)/w(z).
+\]
+Here $P_n$ is monic with one zero in each closed gap $[E_{2j-1},E_{2j}]$, $1\le j\le r$,
+and $H_n$ is real monic of degree $r+1$. These identities pass from translates to the hull:
+interpolate at fixed nonreal points, using norm continuity of the resolvent. The polynomial
+coefficients at site $n$ are continuous functions of $T^n\omega$. All diagonal spectral
+measures are absolutely continuous on the bands by inversion, with no mass elsewhere
+(the endpoint singularities are at worst inverse square roots).
+
+In what follows take upper boundary values on the band interiors. Then $g_n=i d_n$ with
+$d_n=|P_n|/\sqrt{|R|}>0$, and $h_n$ is purely imaginary. The right and left Weyl ratios
+at $n$ are respectively
+\[
+ \rho_n=\frac{1+h_n}{2a(n)g_n},\qquad
+ \frac{h_n-1}{2a(n)g_n}=\overline{\rho_n}
+\]
+by the Green kernel and its Wronskian. On any compact interval $K$ inside one band,
+$d_n,\rho_n$ and their reciprocals are bounded with all energy derivatives, uniformly in $n,\omega$:
+the gap zeros stay away from $K$ and $|\operatorname{Im}\rho_n|=1/(2a(n)d_n)$.
+Take $\varphi(0)=\sqrt{d_0}$ and $\varphi(n+1)=\rho_n\varphi(n)$. Then
+$W(\overline\varphi,\varphi)=i$ at zero and hence everywhere, giving $|\varphi(n)|^2=d_n$.
+The Green kernel now gives Proposition~\ref{prop:rep} for every phase on the open bands
+with the Jacobi determinant $-i/a(0)$ as in Theorem~\ref{thm:jacobi}.
+
+\emph{Growth of the energy derivative.}
+A dot denotes $\partial_E$. Since $(J_\omega-E)\dot\varphi=\varphi$, the Wronskian identity gives
+\[
+ W_n(\dot\varphi,\overline\varphi)-W_{n-1}(\dot\varphi,\overline\varphi)=d_n,\qquad
+ W_n(\dot\varphi,\overline\varphi)=-i\frac{\dot\varphi(n)}{\varphi(n)}+B_n,\quad
+ B_n=a(n)d_n\dot\rho_n .
+\]
+Pairing instead with $\varphi$ gives the cancellation
+$\sum_{j=L}^M\varphi(j)^2=[a(j)\varphi(j)^2\dot\rho_j]_{L-1}^M$.
+For the velocity we use the first pairing. Put $S_0=0$, $S_n-S_{n-1}=d_n$ for all $n$,
+so $S_{-1}=-d_0$.
+Then
+\begin{equation}\label{eq:fgderivative}
+ \frac{\dot\varphi(n)}{\varphi(n)}
+ = i S_n+D_n,\qquad
+ D_n=\frac{\dot\varphi(0)}{\varphi(0)}+i(B_0-B_n).
+\end{equation}
+The $D_n$ are uniformly bounded on $K$ with all derivatives.
+Set $m(E)=\int_\Omega d_0(E)\,d\mu=\pi k'(E)$ and $p_\ell(E)=E^\ell/\sqrt{|R(E)|}$.
+In both directions
+\[
+ S_n=n m+\sum_{\ell=0}^{r-1} c_{\ell,n}(\omega)\,p_\ell(E),\qquad
+ \sup_\omega |c_{\ell,n}(\omega)|=o(|n|).
+\]
+Indeed the sign of $P_n$ on the band is fixed, its leading coefficient cancels in $d_n-m$,
+and the remaining coefficients have uniform forward and backward means. For a continuous
+function on the hull this follows by approximating by characters and summing geometric
+series, since only the trivial character is one on the generator. Averaging the diagonal
+spectral measures identifies $m$. In particular $m$ is smooth and positive inside the bands.
+The bound $v=1/m\le 2\|a\|_\infty$ follows already from $d_nd_{n+1}\ge 1/(4a(n)^2)$
+by averaging $d_n+d_{n+1}$.
+
+\emph{Packets.}
+In the first channel put
+\[
+ F_t(q)(n)=\frac1{\sqrt{2\pi}}\int_K e^{-itE}\varphi(n,E) q(E)\,dE,
+ \qquad q\in C_c^\infty(K^\circ).
+\]
+This is $U_t F_0(q)$ and has norm $\|q\|_2$. For a sufficiently large fixed $C_K$,
+\[
+ |F_t(q)(n)|\le C_q |n|^{-2}\qquad (|n|> C_K(1+|t|))
+\]
+uniformly on the hull. Indeed, write the integrand with amplitude $\sqrt{d_n}\,q$.
+By \eqref{eq:fgderivative} its phase derivative is $S_n+\operatorname{Im}D_n-t$.
+Since $d_j$ has a common positive lower bound on $K$, the absolute value is at least
+$c_K |n|$ there, and the next two phase derivatives are $O_K(|n|)$. Two integrations
+by parts give the bound. Thus $F_0(q)\in D(X)$ with uniformly bounded position norm.
+
+Integrate by parts once on $F_t(vq)$ using $mv=1$ and
+$t e^{-itE}=i\partial_E e^{-itE}$. For $t\ne0$,
+\[
+ \frac nt F_t(q)(n)-F_t(vq)(n)
+ =-\sum_{\ell=0}^{r-1}\frac{c_{\ell,n}}t F_t(p_\ell vq)(n)
+ +\frac{i}{t}\bigl(F_t((vq)')(n)+F_t(D_n vq)(n)\bigr).
+\]
+On $|n|\le C_K(1+|t|)$ the maximum of $|c_{\ell,n}/t|$ tends uniformly to zero
+by splitting off finitely many $n$. Each fixed packet has bounded norm. The last packet
+depends on $n$, but each displayed coordinate is bounded before division by $t$, so
+its contribution in norm is $O(|t|^{-1/2})$. Outside this interval the two terms on
+the left tend to zero in norm by the tail bound applied to $q$ and $vq$.
+This proves the position limit on first-channel packets. Conjugating and reversing time
+gives the second channel with speed $-v$.
+
+\emph{Uniform extension.}
+By the bounded commutator identity in the proof of Theorem~\ref{thm:velocity},
+the averaged current differs from $U_t^*XU_t/t$ on $D(X)$ by $-X/t$.
+Thus the current limit holds uniformly on these phase-dependent packets.
+Their initial values depend continuously in norm on $\omega$ by coordinate continuity
+and the uniform tail bound. At each phase finite sums of such packets are dense
+by Proposition~\ref{prop:rep}. Given a fixed vector and an error tolerance, a packet sum
+approximating it at one phase still approximates it in a neighbourhood with twice the
+tolerance. A finite subcover and the common norm bound $2\|a\|_\infty$ for the averaged
+currents and the proposed limits prove uniform convergence for each fixed vector.
+Adding $Xf/t$ gives the position assertion. Positivity of $v$ almost everywhere gives
+the trivial kernel.

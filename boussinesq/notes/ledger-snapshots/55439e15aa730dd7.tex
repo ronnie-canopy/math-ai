@@ -1,0 +1,26 @@
+% bsq_7_odd_order.tex Proposition 3.4 prop:window
+For $\ell=0,\dots,p_+$,
+\[
+2L\,(\kappa_{\ell+1}+\dots+\kappa_{p_+})\ \ge\ \mathbb E\Bigl[\,\sum_{i>\ell}\log(1+2\varepsilon\rho_i)\Bigr],
+\]
+with equality for $\ell=0$, where both sides are $2L\operatorname{Re}w(\lambda)$. The same holds for $U$, with $\kappa^U$ and the window $[-L,0]$.
+
+Let $W(x)=\Phi(x,\lambda,\omega)W(0)$ with orthonormal columns $W(0)$, and $\Gamma(x)=W(x)^*\mathbf B(x)W(x)$. By the proof of
+Theorem~\ref{thm:kotaniodd}, $cW^*W\le\Gamma\le\|\mathbf B\|W^*W$ with $c>0$ independent of $x$ and $\omega$. So the limit of $\frac1x\log\|\wedge^\ell\Gamma(x)\|$ is
+$2(\kappa_1+\dots+\kappa_\ell)$. Moreover $\Gamma'=2\varepsilon W^*e_1e_1^TW$. Hence, in these bases, $\Gamma$ grows over the window by
+$2\varepsilon O(T_x\omega)$, that is
+\[
+\Gamma(x+L)=\Gamma(x)^{1/2}\bigl(1+2\varepsilon R\bigr)\Gamma(x)^{1/2},\qquad R=\Gamma(x)^{-1/2}O\,\Gamma(x)^{-1/2},
+\]
+and $R$ has the eigenvalues $\rho_i(T_x\omega)$. Since $\|\wedge^\ell(A\,Y\!A^*)\|\le\|\wedge^\ell A\|^2\|\wedge^\ell Y\|$,
+\[
+\log\|\wedge^\ell\Gamma(x+L)\|\le\log\|\wedge^\ell\Gamma(x)\|+\sum_{i\le\ell}\log\bigl(1+2\varepsilon\rho_i(T_x\omega)\bigr),
+\]
+with equality for $\ell=p_+$, where the norms are determinants. For fixed $\lambda$ the $\rho_i$ are bounded, since the transfer matrix on
+an interval of length $L$ is uniformly bounded and $O\le C_LW(x)^*W(x)$. Sum over $x=0,L,\dots,(N-1)L$ and take expectations. By stationarity each increment on the right has the same
+expectation. On the left the logarithms telescope. After division by $N$, the initial term tends to zero and the terminal
+term converges in expectation by dominated convergence. Indeed, the fundamental matrix and its inverse grow at most
+exponentially with uniform constants for fixed $\lambda$, so the comparison with $W^*W$ bounds the normalized logarithms
+uniformly. Thus $2L(\kappa_1+\dots+\kappa_\ell)\le\mathbb E[\sum_{i\le\ell}\log(1+2\varepsilon\rho_i)]$,
+with equality for $\ell=p_+$, where the left side is $2L\operatorname{Re}w$ by the proof of Theorem~\ref{thm:kotaniodd}(i). Subtracting gives the claim.
+For $U$ the same argument applies to $x\to-\infty$, since $\Gamma_U'=-2\varepsilon W_U^*e_1e_1^TW_U$.

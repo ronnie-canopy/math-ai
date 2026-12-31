@@ -1,0 +1,55 @@
+% bsq_6_ballistic_transport.tex Theorem 9.10 thm:continuumcuts
+Under Theorem~\ref{thm:continuumhull}, suppose the common spectrum has open gaps accumulating inside $I$ or
+escaping to $+\infty$ in $I$. This includes any infinite family of gaps when $I=\R$.
+On $\mathcal D_\omega=H^1\cap P_\omega L^2$ with the $H^1$ norm put $Y_\omega(t)=\int_0^t U_s^*AU_s\,ds-t\mathcal V_\omega$. Then
+\[
+ \lim_{T\to\infty}\inf_{\omega\in\Omega,\ s\in\R}
+ \frac1T\int_s^{s+T}\|Y_\omega(t)\|_{\mathcal D_\omega\to L^2}\,dt=+\infty .
+\]
+
+Let $J$ be a nonempty bounded spectral piece in $I$ cut out by gaps, $\Delta$ its distance to the rest,
+$P=\mathbf1_J(H)$ and $B=(1+\sup_\omega\|V_\omega\|_\infty+\sup J)^{1/2}$. Then $\|Pf\|_{H^1}\le B\|f\|$ by the energy form.
+Conjugating $H$ by $e^{iuX}$ shifts momentum by a constant, giving a polynomial from $H^2$ to $L^2$.
+Hence the conjugated Riesz projection is norm differentiable by the resolvent formula. In particular $P$ preserves $D(X)$
+(by differentiating on that domain) and $C=(1-P)XP$ extends boundedly with $\|C\|=\|[X,P]\|$.
+
+The position identity on $PD(X)$ and commutation of $\mathcal V$ with $P$ give \eqref{eq:cuterror} also here.
+Indeed the upper block integral there still converges by the gap, and testing against vectors in the domain of
+the upper restriction justifies both differentiations in the weak sense. Thus
+\[
+ B\left\langle\|Y(t)\|_{\mathcal D_\omega\to L^2}\right\rangle_{s,T}
+ \ge \left(1-\frac{2\sqrt2}{T\Delta}\right)\|C\|.
+\]
+It suffices to make $\|C\|/B$ arbitrarily large uniformly in phase, fixing the cut before taking $T$ large.
+
+\emph{Gaps accumulating at finite energy.}
+Take cuts between pairs of gaps approaching the same energy, so $\operatorname{diam}J\to0$.
+The supremum $a_J$ of $|f(x)|^2$ over all phases, points and unit vectors in $\operatorname{ran}P$ tends to zero.
+Otherwise translate the points to zero and pass to convergent phases and a weak $H^2$ limit
+(the energies and potentials are bounded). Local uniform convergence of the vectors by compact embedding
+and of the translated potentials by continuity gives a nonzero $L^2$ eigenfunction at the limiting energy,
+since the spectral residuals tend to zero. This contradicts absolute continuity.
+
+For every such unit vector and $b\in\R$, $\|(X-b)f\|^2\ge 1/(12a_J^2)$, by filling the interval
+of length $1/a_J$ centered at $b$ at density $a_J$ before placing mass farther away.
+The self-adjoint operator $X-C-C^*$ on $D(X)$ reduces $P$. Take unit approximate eigenvectors at any spectral
+point $b$ of its restriction to $\operatorname{ran}P$. On these vectors $(X-b)f=Cf+o(1)$,
+so $\|C\|\ge1/(\sqrt{12}\,a_J)$ while $B$ stays bounded.
+
+\emph{Gaps escaping to infinity.}
+Fix $a$ in a gap in $I$ and cut out the spectrum between $a$ and a higher gap point $k^2\in I$. Fix $\eta>0$.
+Approximate $V_\omega$ within $\eta/16$ uniformly by real smooth $p$ with $p,p'$ bounded uniformly in phase
+by mollification, using uniform continuity of the sampling along the compact flow.
+For a unit $\chi\in C_c^\infty(\R)$ take $L=k^2$ and $f_\pm(x)=L^{-1/2}\chi(x/L)e^{i\theta_\pm(x)}$
+with $\theta_\pm(0)=0$ and $\theta_\pm'=k+(\pm\eta-p)/(2k)$. For large $k$,
+\[
+ \|(H-k^2\mp\eta)f_\pm\|
+ \le\frac{\eta}{16}+\frac{(\eta+\|p\|_\infty)^2}{4k^2}
+ +\frac{\|p'\|_\infty}{2k}+O_\chi(k/L+L^{-2})\le\frac\eta4 .
+\]
+Since $k^2-\eta-a>\eta$ eventually, $\|Pf_+\|,\|(1-P)f_-\|\le1/4$. Since $f_+=e^{i\eta X/k}f_-$,
+\[
+ \frac78\le\|Pf_-\|^2-\|Pf_+\|^2
+ \le\|P-e^{-i\eta X/k}Pe^{i\eta X/k}\|\le\frac\eta k\|C\|.
+\]
+Now $B\le k+O(k^{-1})$ and $\eta$ was arbitrary.

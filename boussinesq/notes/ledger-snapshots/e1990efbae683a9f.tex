@@ -1,0 +1,40 @@
+% boussinesq_spectral_ii.tex Proposition 2.1 prop:per
+\begin{enumerate}
+\item[(i)] If $\rho$ is a multiplier at $\lambda$, then $1/\bar\rho$ is a multiplier at $\bar\lambda$. For
+$\operatorname{Im}\lambda>0$ no multiplier has modulus one, and exactly one lies outside the unit circle.
+\item[(ii)] For $\operatorname{Im}\lambda>0$ let $\psi_-$ be the Floquet solution at $\lambda$ whose multiplier lies
+outside the unit circle, and $\chi_+$ the Floquet solution at $\bar\lambda$ whose multiplier lies inside. Then
+\[
+G_H(x,x',\lambda)=\frac{i\,\psi_-(x)\,\overline{\chi_+(x')}}{B(\psi_-,\chi_+)},\qquad x\le x' .
+\]
+\item[(iii)] Let $\lambda\in\mathfrak S_3$. Exactly one Floquet solution $\psi$ at $\lambda$ has $B(\psi,\psi)>0$.
+It has no zeros, and for every $x$
+\[
+G_H(x,x,\lambda+i0)=\frac{i\,|\psi(x)|^2}{B(\psi,\psi)},\qquad \xi(\lambda,x)=\tfrac12 .
+\]
+\end{enumerate}
+
+(i) By (I.\ref{I-eq:lagrange}), $B(u,v)$ is constant if $Hu=\lambda u$ and $Hv=\bar\lambda v$. With the matrix
+$\mathbf B$ of $B$ at one point this is $\mathbf M(\bar\lambda)^*\,\mathbf B\,\mathbf M(\lambda)=\mathbf B$, so $\mathbf M(\bar\lambda)^*$ is
+similar to $\mathbf M(\lambda)^{-1}$. If $u$ is a Floquet solution with $|\rho|=1$, then $B(u,u)$ has period $1$, and
+integrating (I.\ref{I-eq:lagrange}) with $v=u$ over a period gives $(\lambda-\bar\lambda)\int_0^1|u|^2dx=0$, so $\lambda$
+is real. Hence the number of multipliers outside the unit circle is constant for $\operatorname{Im}\lambda>0$, and
+it does not change when $q_1$, $p$ are replaced by $sq_1$, $sp$ with $0\le s\le1$. For $s=0$ the multipliers are
+$e^{ik}$ with $k^3=\lambda$, and exactly one $k$ has negative imaginary part.
+
+(ii) Let $g=G_H(\cdot,x',\lambda)$ and $v=\chi_+$. Then $(H-\lambda)g=\delta_{x'}$, and (I.\ref{I-eq:lagrange}) gives
+$i\,B(g,v)'=\overline{v(x')}\,\delta_{x'}$. For $x>x'$ both $g$ and $v$ decay, so $B(g,v)=0$ there, and
+$B(g,v)=i\,\overline{v(x')}$ for $x<x'$. For $x<x'$ the function $g$ decays at $-\infty$, so by (i) it is a multiple
+$c\,\psi_-$ of $\psi_-$, and $c\,B(\psi_-,\chi_+)=i\,\overline{\chi_+(x')}$.
+
+(iii) The Floquet solutions $\psi_1,\psi_2,\psi_3$ at $\lambda$ satisfy $B(\psi_j,\psi_k)(x+1)=\rho_j\bar\rho_k
+B(\psi_j,\psi_k)(x)$, and $\rho_j\bar\rho_k=\rho_j/\rho_k\ne1$ for $j\ne k$. So they are orthogonal for $B$, and
+by the signature of $B$ exactly one of the numbers $B(\psi_j,\psi_j)$ is positive and two are negative. As
+$\lambda'\to\lambda$ from the upper half plane, the multiplier of $\psi_-(\cdot,\lambda')$ tends to some $\rho_j$, and
+by (i) that of $\chi_+(\cdot,\bar\lambda')$ tends to $1/\bar\rho_j=\rho_j$. The multipliers are simple, so both
+solutions tend to multiples of $\psi_j$, and (ii) gives $G_H(x,x,\lambda+i0)=i|\psi_j(x)|^2/B(\psi_j,\psi_j)$. This is
+analytic in $\lambda\in\mathfrak S_3$ and purely imaginary, and $\operatorname{Im}G_H\ge0$, so
+$B(\psi_j,\psi_j)>0$. If $\psi_j(x)$ vanished at some $\lambda_0\in\mathfrak S_3$, then $h=-iG_H(x,x,\cdot+i0)\ge0$
+would have a zero of even order there. But $-1/G_H$ is a Herglotz function with boundary values $i/h$, and the
+density $1/(\pi h)$ of its measure must be locally integrable. So $\psi_j(x)\ne0$, and
+$\xi=\frac1\pi\arg G_H=\frac12$.

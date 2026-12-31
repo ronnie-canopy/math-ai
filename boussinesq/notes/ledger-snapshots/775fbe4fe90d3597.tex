@@ -1,0 +1,66 @@
+% bsq_1_weyl_trace.tex Theorem 5.2 thm:nonpositive
+Under the hypotheses of Theorem~\ref{thm:acmult}, suppose $q_1\le0$ almost everywhere.
+Then $H$ has purely absolutely continuous spectrum $\R$ of multiplicity one.
+Unless $q_1=0$ and $p$ is constant, the upper Green kernel extends continuously
+to the real axis, locally uniformly in the spatial variables, and
+$D_x(\lambda)=\pi^{-1}\operatorname{Im}G_H(x,x,\lambda+i0)>0$ for every $x,\lambda$.
+If $q_1\le-\epsilon$ for some $\epsilon>0$, the upper kernel continues holomorphically
+across every real energy.
+
+\emph{Idea.} For $q_1\le0$ the function $|u|^2$ is convex along every solution that is square integrable at one end and has $\operatorname{Im}\lambda>0$. Convexity passes to the limit at real energies.
+So the limits of the Weyl solutions stay bounded at their end and have flux zero, and the signature $(1,2)$ allows only one such line. The Weyl lines are therefore continuous up to the real axis, which leaves no
+room for singular spectrum.
+
+\emph{A convexity identity.} For any solution $u$ at any complex energy, put $S=\operatorname{Re}(\bar u u')$.
+The definition of $B$ gives
+\begin{equation}\label{eq:convexjet}
+ (|u|^2)''=2S'=3|u'|^2-q_1|u|^2+B(u,u).
+\end{equation}
+At a real energy $B(u,u)$ is constant. Every solution bounded on a half-line
+therefore has $B(u,u)\le0$, since a strictly positive lower bound on
+$(|u|^2)''$ would contradict boundedness.
+
+\emph{Limits at real energies.} Fix $\lambda\in\R$. As $\nu\to\lambda$ from above take any subsequential
+limit of the lines $N_-(\nu)$ in the jets at zero. Such limits exist by
+compactness. The solutions with converging initial jets converge on compact
+intervals. Before passage to the limit, $B(u,u)>0$ at every point by
+Lemma~\ref{lem:weyl}(i), so $|u|^2$ is convex and nondecreasing since it
+vanishes at $-\infty$. The limiting solution is thus bounded on the left,
+with $B(u,u)\ge0$, hence null. Its line is unique. Indeed, two distinct null
+lines span a plane containing a positive vector by signature $(1,2)$, and
+their linear combinations are still bounded on the left. Similarly
+$N_+(\bar\nu)$ has a unique null limit with $|u|^2$ nonincreasing.
+This gives continuous extensions of both lines to the closed upper half-plane.
+For example, convergence along the boundary follows by approximating each
+boundary line in a sequence by one at a nearby interior point.
+
+\emph{The spectrum.} Neither limiting solution can vanish at a finite point, since then it would
+vanish on a half-line. If the two lines coincide, $|u|$ is constant and
+\eqref{eq:convexjet} forces $u'=0$ and $q_1=0$, hence $p=-\lambda$.
+This exceptional operator is a translate of the free one, for which the
+spectral assertion follows by Fourier transformation. In all other cases
+the pairing of the limiting lines is nonzero. The kernel formulas in the
+proof of Theorem~\ref{thm:acmult}(i) therefore extend continuously at every
+real energy, locally uniformly in $x,x'$. For compactly supported $f$ the
+imaginary part of $\langle f,(H-\nu)^{-1}f\rangle$ consequently converges
+locally uniformly in energy. Stieltjes inversion gives an absolutely continuous
+spectral measure for $f$, hence pure absolute continuity by density.
+The two null limits give multiplicity one by Theorem~\ref{thm:acmult}(iii).
+
+\emph{Strict positivity.} To see strict positivity, normalize the two limiting solutions at $x$ to
+value one. Write $r_L,r_R$ for their derivatives there and $b$ for their
+pairing in this order. As in Theorem~\ref{thm:onesided},
+$G_H(x,x,\lambda+i0)=i/b$ and $2\operatorname{Re}b=|r_L-r_R|^2$.
+If $r_L=r_R$, their real parts must both vanish by monotonicity.
+Convexity then makes each modulus constant on its respective half-line.
+By \eqref{eq:convexjet} both solutions are constant on those half-lines,
+$q_1=0$ and $p=-\lambda$ almost everywhere, again the exceptional case.
+
+\emph{Continuation.} Finally, for $q_1\le-\epsilon$ the identity \eqref{eq:convexjet} on null
+solutions gives $2S'\ge3|u'|^2+\epsilon|u|^2$. In particular $S>0$ persists
+forward, and after a unit interval $S\ge\kappa|y|^2$ for some $\kappa>0$ in
+the modified jet. Indeed the compactness argument of Theorem~\ref{thm:onesided}
+would otherwise give a limiting jet of norm one at zero with $S=0$ on
+$[-1,0]$, forcing $u\equiv0$ there. Starting with any null jet with $S>0$
+and repeating the construction of the two outer solutions and the shifted
+kernel in that proof gives holomorphic continuation.

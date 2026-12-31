@@ -1,0 +1,55 @@
+% bsq_7_odd_order.tex Proposition 3.14 prop:oddparity
+Let $H$ be as in Corollary~\ref{cor:onecoefficient} with $H/i$ real, $j=2m+1\ge3$, and $U$ an open interval.
+In the real solution space at zero let $L,R$ be the spaces square integrable at the left and right ends, respectively. Put $C=L\cap R$ and $W=(L+R)^\perp$ using the flux form.
+Let $P$ consist of the elements of $W$ that are polynomials of degree less than $m$ on $U$, and put $d=\dim(C\cap P)$. The minimum multiplicity of zero under real changes $\mathcal M_j(g)$, $g\in C_c^\infty(U)$, is
+\[
+ \begin{cases}
+ d+1 & \text{if } W=C+P\ \text{and }\dim C-d\text{ is odd},\\
+ d & \text{otherwise}.
+ \end{cases}
+\]
+Arbitrarily small changes attain it. For $j=3$ they can simultaneously remove all other singular spectrum.
+
+For each change use the same notation for the new spaces. Polynomial solutions on $U$ are unchanged there and extend unchanged to both ends. Their pairings with the exterior spaces are unchanged by evaluation beyond the support on the respective sides. Thus $P$, $C\cap P$ and the form on $P$ are fixed.
+Also $C\subset W$ by isotropy, and
+\[
+ \dim W-\dim C=n-\dim L-\dim R
+\]
+is constant by transfer. Hence $W=C+P$ is invariant.
+
+Suppose this equality holds. Let $N$ be the radical of $P$. Since $L,R\subset P^\perp$, it contains $L\cap P$ and $R\cap P$, whose dimensions $a,b$ are fixed. Hence $a+b-d\le\dim N$.
+The form is nondegenerate on $P^\perp/N$, of dimension
+\[
+ n-\dim P-\dim N=\dim L+\dim R-d-\dim N ,
+\]
+and the images of $L,R$ there are isotropic of dimensions $\dim L-a$ and $\dim R-b$. Each is at most half the total, so $\dim N+d\le a+b$.
+Thus $N=L\cap P+R\cap P$, both images have half the dimension, and the signature is split. Their intersection is $(C+N)/N$, isomorphic to $C/(C\cap P)$.
+Along the straight path of changes evaluate all jets beyond the support on the right, so $P^\perp/N$ is fixed.
+The orthogonal graph argument in Corollary~\ref{cor:onecoefficient}(iv) makes $\dim C-d$ constant modulo two.
+
+\emph{Avoiding polynomial jets.} We give the argument also at a real energy $E$ with complex coefficients, for use in Theorem~\ref{thm:thirdcriterion}. Take a minimum of the intersection dimension, or of the sum for a finite set as in Corollary~\ref{cor:onecoefficient}. Suppose a common solution $u$ has $u^{(m)}\ne0$ somewhere in $U$. On any relatively compact open interval $I$ in $U$ containing such a point, we can, by an arbitrarily small further change preserving the minimum, arrange that
+\[
+ (u^{(m)},\ldots,u^{(n-1)})\ne0\quad\text{everywhere on }I .
+\]
+Continue $u$ by the same minor as in Corollary~\ref{cor:onecoefficient}, keeping $u^{(m)}$ nonzero at the chosen point. Use a small series of smooth directions supported in $\overline I$ with independent uniform parameters as in Theorem~\ref{thm:pureodd}. Choose the span dense in the $C^j$ norm among test functions on $I$ supported away from the selected point if a jet is fixed. The series preserves that jet. If required, the minimum persists by approximation with finite sums and upper semicontinuity of the multiplicities, together with the upper bounds from the fixed minors.
+
+Consider a parameter and $x\in I$ where the displayed vector vanishes but $u^{(m)}$ is nonzero arbitrarily close on one side, say the left. Work in the jet space at $x$, over the reals for a real equation and real solution, otherwise over $\C$. Let $A$ be the $m$-plane of jets with the displayed entries zero.
+For variations supported to the left of $x$ in $I$, avoiding any fixed point, let $Z$ be the span of the variations of the jet of $u$ at $x$ with initial data fixed to the left of $I$. Then $Z\supset A^\perp$.
+Indeed Green's identity gives $D_j(v,u)=0$ to the left for $v$ with jet in $Z^\perp$. If this jet were outside $A$, $\overline{v^{(m)}}$ would have finite vanishing order at most $n-1-m$ at $x$. On a left neighborhood $u^{(m)}$ would be a constant multiple of it, necessarily zero by the jet of $u$. This contradicts the choice of side.
+
+For the continued common solution the jet derivative differs from the fixed-data derivative by a vector in $L$ and lies in $R$. Thus modulo $A$ its rank is at least the dimension of the image of $A^\perp$ modulo $L+T$, where $T=R\cap A$. Indeed projection from $R$ to the latter quotient factors through $R/T$.
+Put $B=A\cap L^\perp$. The image has dimension at least
+\[
+ n-\dim L-\dim B-\dim T+\dim(L\cap T)
+ \ \ge\ k+1-m\ \ge\ 2 .
+\]
+The first bound uses $(A^\perp+L)^\perp=B$. For the second, $B+T\subset A$ and $L+(B\cap T)$ is isotropic, so their dimensions are at most $m$ and $k$. The same argument interchanges the ends. In the complex case the rank of the complex span is a lower bound for the real rank.
+
+By continuous dependence in $C^j$, two series parameters therefore give rank two in two real components of the displayed vector. Locally their simultaneous zeros determine those parameters as $C^1$ functions of $x$ with the others fixed. The projected curve has area zero. A countable cover of these neighborhoods and Fubini exclude all such pairs almost surely. Here the finite parameter derivatives and the $x$ derivative are jointly continuous in the product topology by smooth convergence of the series and the fixed minor.
+Since $u^{(m)}$ is nonzero somewhere in $I$, any open interval of zeros would have a boundary point of the excluded kind in $I$. This proves the assertion.
+
+\emph{Conclusion.} Return to the real equation at zero. If the minimum exceeds $d$, choose $u\in C\setminus P$. Take $I$ as above large enough that every polynomial of degree less than $m$ solving $Hp=0$ on $I$ solves it throughout $U$. Such an $I$ exists by finite dimensionality along an exhaustion.
+After the further change, the zeros of $u^{(m)}$ in $I$ have finite order. For $v\in W$ the first variation gives $(v^{(m)}/u^{(m)})'=0$ off the zeros. The constants on adjacent intervals agree by differentiating up to the order of the intervening zero. Thus $v$ differs from a multiple of $u$ by a polynomial on $I$, hence on $U$ by the choice of $I$ and uniqueness.
+Consequently $W=\R u+P$, forcing $W=C+P$ and $\dim C=d+1$. Together with the parity lower bound this proves the formula.
+
+For $j=3$ use the finite exceptional set in Corollary~\ref{cor:onecoefficient}, adjoining zero and minimizing the sum there with the selected jet fixed. The same variation identity holds by continuity across that point. A surviving nonzero energy $E$ would require a nonzero constant solution on a subinterval, impossible since $H1$ is purely imaginary. The final random changes preserve the upper bounds on these multiplicities.

@@ -1,0 +1,47 @@
+% bsq_4_scattering_embedded.tex Theorem 5.4 thm:pzero
+Let $p=0$ and let $q_1$ be real and integrable, smooth and bounded with all derivatives.
+\begin{enumerate}
+\item[(i)] The set $S$ of nonzero eigenvalues satisfies $S=-S$, $\pi|E|^{1/3}\le\|q_1\|_1$ for $E\in S$ and
+\[
+              \sum_{E\in S}|E|^{1/3}\le5200\,\|q_1\|_1 .
+\]
+\item[(ii)] Let $S=-S\subset\R\setminus\{0\}$ with $\sum_{E\in S}|E|^{1/3}<\infty$. There is such a $q_1\ge0$ for which the point spectrum of $H$ is exactly $S$ and $\|q_1\|_1=3\sqrt3\sum_{E\in S}|E|^{1/3}$. With $\lambda=k^3\ne0$, $\operatorname{Im}k\le0$ and $-\frac{2\pi}3\le\arg k\le-\frac\pi3$, it can be chosen so that
+\[
+       D(\lambda)=\prod_{E\in S}\frac{k-\bar k_E}{k-k_E},\qquad k_E^3=E,\quad \operatorname{Im}k_E>0 .
+\]
+\item[(iii)] For $S=\{\kappa^3,-\kappa^3\}$, $\kappa>0$, one can take, with $s=\sqrt3\,\kappa x$,
+\[
+ q_1=9\kappa^2\,\frac{1+2\cosh s}{(2+\cosh s)^2},\qquad
+ u=e^{-i\kappa x/2}\,\frac{\cosh(\frac s2-\frac{i\pi}6)}{2+\cosh s},\qquad Hu=\kappa^3u,\quad H\bar u=-\kappa^3\bar u .
+\]
+Here $\|q_1\|_1=6\sqrt3\,\kappa$.
+\end{enumerate}
+
+(i) Conjugation maps the solutions at $E$ to those at $-E$. The bounds are \eqref{eq:invariantcost} with $P=0$.
+
+(iii) and finite $S$. Consider the pairs $\mathcal S_{2N}$ of Proposition~V.\ref{V-prop:nsolitons} with $c=p_\infty=0$, the numbers $k_E$ for $E\in S$ and equal constants $c_E=c_{-E}$. Since $k_{-E}=-\bar k_E$, conjugation exchanges the exponentials of $E$ and $-E$. Hence the sum in the formula for $p$ is minus its conjugate, and $p=0$. The eigenvalues are exactly the points of $S$. The wave $\psi(x,k)$ there satisfies $\psi e^{-ikx}\to1$ at $+\infty$. At $-\infty$ this quotient tends to a rational function of $k$ with value one at infinity and poles at most at the $\bar k_E$. It vanishes at each $k_E$, because $\psi(\cdot,k_E)$ is bounded and $e^{-ik_Ex}\to0$. So it is $\prod(k-k_E)/(k-\bar k_E)$, and its reciprocal is $D$ by the normalization in Proposition~\ref{prop:decay}(i).
+
+For one pair and $c_E=1/\alpha$ put $X=e^{-\sqrt3\kappa x}/(\frac{\sqrt3}2\kappa\alpha)$. The $2\times2$ matrix has determinant
+\begin{equation}\label{eq:kkdet}
+                         \alpha^2\bigl(1+X+\tfrac1{16}X^2\bigr).
+\end{equation}
+Its center is at $X=4$. Taking $3(\log\det)_{xx}$ and solving for the eigenfunction gives (iii) after a translation. The integral of $q_1\ge0$ is the change of $3(\log\det)_x$.
+
+\emph{Positive minors and infinite $S$.} For any finite or countable $S$ as in (ii), choose $c_E=c_{-E}=|E|^{2/3}$ and put $b_E=2\operatorname{Im}k_E$, $B=\sum_E b_E<\infty$. For finite $S$ multiply the determinant of Proposition~V.\ref{V-prop:nsolitons} by $\prod_E c_E$. Its principal minor expansion is
+\[
+ F(x)=\sum_{A\subset S,\ A\ {\rm finite}} d_A e^{-b_A x},\quad
+ b_A=\sum_{E\in A}b_E,\qquad
+ d_A=\det\left(\frac{i}{k_E-\bar k_{E'}}\right)_{E,E'\in A}\prod_{E\in A}c_E .
+\]
+Here $d_\varnothing=1$. The matrix is the Gram matrix of distinct exponentials on the positive half-line. Thus $0<d_A\le\prod_{E\in A}(c_E/b_E)$ by Hadamard's inequality. Since $\sum_E c_E/b_E<\infty$, the same series for infinite $S$ and all its derivatives converge locally uniformly. In particular $q_1=3(\log F)''$ is the local smooth limit along any exhaustion by finite symmetric subsets.
+
+With probabilities $d_Ae^{-b_Ax}/F(x)$, $-(\log F)'$ is the mean of $b_A$ and $q_1$ is three times its variance. All derivatives are bounded since the moments of order $j$ are bounded by $B^j$ and differentiation of a moment gives minus its covariance with $b_A$.
+The mean tends to zero at $+\infty$ by dominated convergence and to $B$ at $-\infty$: for every $\eta>0$ the terms with $b_A\le B-\eta$ are dominated there by any one term with $b_A>B-\eta/2$. Thus $\int q_1=3B$ for both finite and infinite lists. Nonnegativity and convergence of the integrals give $L^1$ convergence by integrating the minimum with the limit.
+Also $\int_0^\infty xq_1(x)\,dx=3\log F(0)$ by integrating the mean, since $F(+\infty)=1$. Proposition~\ref{prop:moments}(i) excludes zero.
+
+Let $D_n$ denote the determinants for the finite symmetric exhaustion.
+By the Volterra equations \eqref{eq:volterra} $D_n\to D$ locally uniformly in the closed upper half-plane away from zero. Throughout the stated sector the angle between $k$ and $k_E$ is at least $\frac{2\pi}3$, so $|k-k_E|\ge|k|$ and
+\[
+ \Bigl|\frac{k-\bar k_E}{k-k_E}-1\Bigr|\le\frac{2|E|^{1/3}}{|k|} .
+\]
+The product therefore converges locally uniformly away from zero, and its zeros are exactly the points of $S$. By Proposition~\ref{prop:decay}(ii) these are the nonzero eigenvalues.

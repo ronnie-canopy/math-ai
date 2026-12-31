@@ -1,0 +1,172 @@
+% bsq_7_odd_order.tex Theorem 4.1 thm:meanflux
+Under the hypotheses of Theorem~\ref{thm:strip}, for almost every realization and Lebesgue-almost every
+$E$, put $d=n-2r(E)$ and let the columns of $X_0$ be any basis of $Z$ in Corollary~\ref{cor:center}.
+Write $X(x)=\Phi(x,E)X_0$, $y(x)=e_1^TX(x)$ and $J=X_0^*\mathbf B(0)X_0$.
+Then the two limits
+\[
+ M=\lim_{L\to\infty}\frac1L\int_0^L y(x)^*y(x)\,dx
+  =\lim_{L\to\infty}\frac1L\int_{-L}^0 y(x)^*y(x)\,dx
+\]
+exist, agree and are positive definite. Choose coordinates in this basis by solving
+\[
+ Jc_j=b_jMc_j,\qquad c_i^*Mc_j=\delta_{ij},\qquad 1\le j\le d .
+\]
+All $b_j$ are real and nonzero. With $v_j=X_0c_j$ and $\psi_j(x)=y(x)c_j$ we have
+\[
+ V\cap Z=U\cap Z=\operatorname{span}\{v_j:b_j>0\},\qquad
+ \mathcal K(E+i0)=\frac12\sum_{j=1}^d\frac{v_jv_j^*}{|b_j|}.
+\]
+In particular
+\[
+ \operatorname{Im}G_{H_\omega}(x,x,E+i0)
+ =\frac12\sum_{j=1}^d\frac{|\psi_j(x)|^2}{|b_j|},\qquad
+ (2\mathcal K\mathbf B(0))^2|_Z=1_Z .
+\]
+
+\emph{An integrable choice of frame.} Fix an energy at which the preceding almost everywhere conclusions
+hold almost surely, by Fubini. Write $K(\omega)=\mathcal K(E+i0,\omega)$. We may also assume
+$\mathbb E[e_1^*Ke_1]<\infty$ by the Herglotz bound in Proposition~\ref{prop:ipodd}(iv), integrated in
+$\omega$ (the resolvent estimate at $i$ is uniform by the uniform coefficient bounds).
+The boundary spaces at $T_x\omega$ are the images under $\Phi(x,E,\omega)$ of the ones at $\omega$.
+The Lagrange identity and the formula for $\mathcal K$ therefore give
+\[
+ K(T_x\omega)=\Phi(x,E,\omega)K(\omega)\Phi(x,E,\omega)^* .
+\]
+Indeed both $P$ and $P^\dagger$ transform by similarity, and $\mathbf B^{-1}$ by congruence.
+In particular, where the two boundary spaces exist and pair nondegenerately, their transport gives
+this identity along the entire orbit, without taking an uncountable intersection of events.
+Choose measurably a full column rank $X_0$ with $X_0X_0^*=K$, for example by applying $K^{1/2}$ to a
+measurable orthonormal basis of its range. Thus $\|y(x)\|^2=e_1^*K(T_x\omega)e_1$.
+The local jet estimate in Proposition~III.\ref{III-prop:ip}(iv), summed over the columns, gives
+$\operatorname{tr}K\le C\int_0^1\|y(x)\|^2dx$, so $\mathbb E[\operatorname{tr}K]<\infty$.
+
+\emph{The two means.} Write $\Phi(1,E,\omega)X_0(\omega)=X_0(T_1\omega)R(\omega)$.
+The two frames have the same product with their respective adjoints, so $R$ exists and is unitary
+and measurable (apply a measurable left inverse of $X_0(T_1\omega)$). We work on the full measure
+set where this holds at every integer translate.
+The invertible map $(\omega,Q)\mapsto(T_1\omega,R(\omega)Q)$ preserves the product of $P$ with
+normalized Haar measure on the unitary group of degree $d$. Apply the pointwise ergodic theorem
+\cite[Theorem~4.3.1]{Ho13} in both directions to
+\[
+ Q^*A(\omega)Q,\qquad A(\omega)=\int_0^1 y(x)^*y(x)\,dx .
+\]
+This is integrable. The two limits agree since the map and its inverse have the same invariant sets.
+They dominate the conditional expectation of the smallest eigenvalue of $A$ times the identity.
+This eigenvalue is strictly positive since a solution vanishing on $[0,1]$ is zero, so its conditional
+expectation is positive almost surely. The iterates sum the integrals over successive unit intervals
+conjugated by the initial $Q$. Removing that conjugation gives the assertion for $X_0$, by Fubini.
+For the backward mean start at iterate $-1$. Positivity squeezes arbitrary lengths between consecutive
+integers. A constant change of basis gives the assertion for every frame. In particular $J$ is nonsingular by
+Corollary~\ref{cor:center}, and diagonalizing $M^{-1/2}JM^{-1/2}$ gives the indicated coordinates.
+
+For the rest of the proof we use the original frame with $X_0X_0^*=K$. This entails no loss:
+under $X_0\mapsto X_0C$ the forms transform by congruence and $c_j\mapsto C^{-1}c_j$, leaving $v_j$ unchanged.
+Inside a repeated eigenspace a unitary change preserves the sum of outer products.
+
+\emph{Selection by a half-line.} We show that both Weyl spaces select the same signs of $b_j$ in $Z$.
+Use $\sigma=1$ for $V$ and $\sigma=-1$ for $U$. Take a jet $v$ in the corresponding intersection
+with $Z$, and jets $v_\varepsilon\to v$ in the corresponding nonreal spaces.
+Let $u_\varepsilon$ have initial jet $v_\varepsilon$ and energy $E+i\sigma\varepsilon$.
+For $t\ge0$ put $x=-\sigma t/\varepsilon$ and set
+\[
+ w_\varepsilon(t)=w_{u_\varepsilon}(x),\qquad
+ a_\varepsilon(t)=J^{-1}X(x)^*\mathbf B(x)w_\varepsilon(t).
+\]
+Integrating the Lagrange identity on the decaying
+half-line gives $2\int_0^\infty|e_1^Tw_\varepsilon(t)|^2dt=v_\varepsilon^*\mathbf B(0)v_\varepsilon$.
+The local jet estimate on a unit interval pointing into that half-line and Fubini give
+$\int_0^\infty\|w_\varepsilon(t)\|^2dt\le C$ independently of small $\varepsilon$.
+The mixed Lagrange identity, with a column of $X$ at energy $E$, gives exactly
+\[
+ J a_\varepsilon'(t)=-y(x)^*e_1^Tw_\varepsilon(t).
+\]
+Indeed, differentiation in $x$ gives the factor $\sigma\varepsilon$ and $dx/dt=-\sigma/\varepsilon$.
+Thus for $0\le s<t$,
+\[
+ \|a_\varepsilon(t)-a_\varepsilon(s)\|
+ \le C\left(\int_s^t\|y(-\sigma u/\varepsilon)\|^2du\right)^{1/2},
+\]
+where $C$ is independent of the interval and of small $\varepsilon$. On every bounded $t$-interval the primitives
+$\int_0^t y(-\sigma s/\varepsilon)^*y(-\sigma s/\varepsilon)\,ds$ converge uniformly to $tM$,
+by the means just proved (apply monotonicity to quadratic forms). Taking traces in this convergence
+gives equicontinuity on compact intervals along any sequence $\varepsilon\downarrow0$.
+Since $a_\varepsilon(0)$ converges, a diagonal subsequence converges locally uniformly to a function $a$
+on $[0,\infty)$. The same estimate gives $\|a(t)-a(0)\|\le C\sqrt{t\,\operatorname{tr}M}$ for all $t\ge0$.
+
+\emph{Discarding the other directions.} Along our orbit use $Z(T_x\omega)=\operatorname{ran}K(T_x\omega)=\Phi(x,E,\omega)Z(\omega)$
+by covariance. This agrees with the zero exponent space since translating the origin by a finite distance
+preserves the two growth rates. The projection onto $Z(T_x\omega)$ along its $B$-orthogonal complement is $\Pi_x=X(x)J^{-1}X(x)^*\mathbf B(x)$. Thus $\Pi_x w_\varepsilon=X(x)a_\varepsilon$.
+We claim that for each $T<\infty$
+\[
+ \int_0^T\|y(x)\|\,\|w_\varepsilon(t)-X(x)a_\varepsilon(t)\|\,dt\longrightarrow0 .
+\]
+For each positive integer $N$ introduce the quadratic form and its associated quotient
+\begin{align*}
+ q_N(\omega,z)&=\|z\|^2+\|\Pi_0 z\|^2+
+   \|\Phi(N,E,\omega)z\|^2+\|\Phi(-N,E,\omega)z\|^2,\\
+ D_N(\omega)&=\sup_{z\ne0}\frac{\|(1-\Pi_0)z\|^2}{q_N(\omega,z)} .
+\end{align*}
+The term $\|\Pi_0z\|^2$ gives $0\le D_N\le2$ even when the projection has large norm.
+The quotient is measurable by taking the supremum over a countable dense set on the unit sphere.
+Moreover $D_N\to0$ almost surely. Indeed, otherwise at a fixed regular realization we could take
+unit vectors $z_N$ along a subsequence with quotient bounded below. Both endpoint jets would be
+bounded since $\Pi_0$ is fixed. For $r>0$ the projection of $z_N$ onto the first $r$ right singular
+directions of $\Phi(\pm N)$ has norm at most $\|\Phi(\pm N)z_N\|/s_r(\Phi(\pm N))\to0$ at either end.
+The complementary projections tend to the orthogonal projections onto the two nonpositive flags
+as shown before Proposition~III.\ref{III-prop:ip}. Any limit vector thus belongs to their intersection $Z$,
+contradicting the lower bound since $q_N(\omega,z_N)\ge1$. For $r=0$ the numerator is zero.
+
+Fix $N$ first. On $N\varepsilon\le t\le T$, the endpoint terms in $q_N(T_x\omega,w_\varepsilon(t))$
+are controlled by
+\[
+ \|\Phi(\pm N,E,T_x\omega)w_\varepsilon(t)\|
+ \le \|w_\varepsilon(t\mp\sigma N\varepsilon)\|+C_N\varepsilon\|w_\varepsilon(t)\|.
+\]
+This follows by variation of constants over a distance $N$ between the two energies, uniformly
+in the base point by the coefficient bounds. The constant $C_N$ may grow with $N$.
+For the projection term we have
+$\|\Pi_x w_\varepsilon(t)\|\le\|X(x)\|\sup_{[0,T]}\|a_\varepsilon\|$.
+The squared norm of $X(x)$ is bounded by $\operatorname{tr}K(T_x\omega)$, integrable in the base.
+Thus the ergodic theorem and the global $L^2$ bound on $w_\varepsilon$ give
+\[
+ \limsup_{\varepsilon\downarrow0}
+ \int_{N\varepsilon}^T q_N(T_x\omega,w_\varepsilon(t))\,dt\le C_T
+\]
+with $C_T$ independent of $N$. In particular the terms involving $C_N\varepsilon$ disappear
+before $N$ varies.
+
+Put $f(\omega)=e_1^*K(\omega)e_1$, so $\|y(x)\|^2=f(T_x\omega)$.
+Let $R_\varepsilon(T)$ denote the integral in the claim. On $[0,N\varepsilon]$ its contribution
+is $o(1)$ for fixed $N$ by Cauchy--Schwarz, the local bounds on $X$ for $|x|\le N$ and the bound
+on $a_\varepsilon$. On the rest apply Cauchy--Schwarz to $\sqrt{fD_N}$ and $\sqrt{q_N}$. This gives
+\[
+ \limsup_{\varepsilon\downarrow0} R_\varepsilon(T)^2
+ \le C_T\lim_{\varepsilon\downarrow0}\int_0^T(fD_N)(T_{-\sigma t/\varepsilon}\omega)\,dt
+ = C_T T\,\mathbb E[fD_N].
+\]
+The flow ergodic theorem applies simultaneously to $\operatorname{tr}K$ and all the $fD_N$ in
+both directions, since this family is countable. Now $0\le fD_N\le2f$ and $f$ is integrable.
+Dominated convergence as $N\to\infty$ proves the claim.
+
+\emph{The limiting equation.} Integrate the mixed identity and use the claim. Uniform convergence of
+$a_\varepsilon$ on compact intervals and convergence of the matrix primitives now give
+\[
+ J(a(t)-a(0))=-\int_0^t M a(s)\,ds,\qquad X_0a(0)=v.
+\]
+Indeed, approximate $a$ uniformly by step functions, using the bounded integrals of $\|y\|^2$ in the scaled
+variable. In the coordinates $c_j$ the solutions are multiples of $\exp(-t/b_j)$.
+The bound $O(1+\sqrt t)$ excludes every $b_j<0$. This proves both inclusions into the positive span.
+
+\emph{Dimension and normalization.} By Theorem~\ref{thm:acodd}(iii) and Corollary~\ref{cor:center},
+$Z^\perp=\ker(\mathcal K\mathbf B)=V_0\oplus U_0$, where $\perp$ refers to $B$.
+On this sum $P$ is the identity on $V_0$ and zero on $U_0$, and $P^\dagger$ acts oppositely.
+Thus both preserve $Z$ as well. Their ranges there are $V\cap Z$ and $U\cap Z$,
+each of dimension $p_+-r$, exactly the number of positive $b_j$ by inertia. The inclusions are equalities.
+Since the two restricted projections are adjoints for $B$ with the same nondegenerate range, both are
+the $B$-orthogonal projection onto that range. It follows that $2\mathcal K\mathbf B=P+P^\dagger-1$
+acts by the sign of $b_j$ on $v_j$ and by zero on $Z^\perp$. As $v_i^*\mathbf Bv_j=b_j\delta_{ij}$,
+this gives the asserted formula for $\mathcal K$. The diagonal follows from Theorem~\ref{thm:acodd}(i).
+Finally, the means can be tested at integer lengths in a measurable frame. The positive spectral
+projection of $M^{-1/2}JM^{-1/2}$ and the inverse of its absolute value are measurable, so the
+assertions do not require a choice of eigenvectors on a common set of energies. Fubini gives the
+stated order of the almost everywhere quantifiers.

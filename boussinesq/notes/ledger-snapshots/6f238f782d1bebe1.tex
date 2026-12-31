@@ -1,0 +1,102 @@
+% bsq_7_odd_order.tex Theorem 2.2 thm:odd
+Let $\lambda\ne0$ be real with $|\lambda|\ge(2M)^n$. Put $r=|\lambda|^{1/n}$, $\mu=\frac12\sin\frac\pi n\,r$ and
+$\delta=\sum_{j=0}^{n-2}\|h_j\|_\infty r^{j-n}$, so that $\delta\le\sum_{m=2}^n2^{-m}<\frac12$.
+\begin{enumerate}
+\item[(i)] The space of solutions of $Hu=\lambda u$ is $K^u\oplus K^c\oplus K^{ss}$, of dimensions $k$, $1$, $k$: on
+$K^u$, $e^{-\mu x}w_u$ is bounded on $(-\infty,0]$; on $K^{ss}$, $e^{\mu x}w_u$ is bounded on $[0,\infty)$; on $K^c$,
+$e^{-\mu|x|}w_u$ is bounded on $\R$.
+\item[(ii)] $B$ vanishes on $K^u\times K^u$, on $K^{ss}\times K^{ss}$ and on $K^c\times(K^u\oplus K^{ss})$, it pairs
+$K^u$ with $K^{ss}$ nondegenerately, and for $\varphi\ne0$ in $K^c$ the sign of $B(\varphi,\varphi)$ is $(-1)^k$.
+\item[(iii)] $\varphi$ is bounded. There are constants $C_1\ge2^n$ and $C_2$ that depend only on $n$ such that, if
+$|\lambda|\ge C_1M^n$ and $|B(\varphi,\varphi)|=1$, then
+$\bigl|\,n|\lambda|^{(n-1)/n}|\varphi(x)|^2-1\bigr|\le C_2M^2|\lambda|^{-2/n}$ for all $x$.
+If $|\lambda|\ge(4M^2\log n)^{n/2}$, then every nonzero $\varphi\in K^c$ has no zeros.
+\item[(iv)] As $\lambda'\to\lambda$ with $\operatorname{Im}\lambda'>0$, $N_-(\lambda')$ tends to $K^u\oplus K^c$ if $k$ is
+even and to $K^u$ if $k$ is odd, and $N_+(\lambda')$ to the other summands. The upper Green kernel at each $x,x'$ continues
+holomorphically to $|\nu-\lambda|<|\lambda|(\frac12-\delta)$, and
+\[
+\frac1{2\pi i}\Bigl(G_H(x,x',\lambda+i0)-\overline{G_H(x',x,\lambda+i0)}\Bigr)
+=\frac{\varphi(x)\overline{\varphi(x')}}{2\pi\,|B(\varphi,\varphi)|} .
+\]
+In particular the local density $D_x(\lambda)=\pi^{-1}\operatorname{Im}G_H(x,x,\lambda+i0)$ is real analytic there, and strictly positive
+where $\varphi$ has no zeros. For each fixed integer $l\ge0$, uniformly in $x$ as $|\lambda|\to\infty$,
+\[
+ D_x^{(l)}(\lambda)=\frac1{2\pi n}\frac{d^l}{d\lambda^l}|\lambda|^{-(n-1)/n}
+ +O_{n,l}\bigl(M^2|\lambda|^{-(n+1)/n-l}\bigr).
+\]
+\item[(v)] On $\{|\lambda|>(2M)^n\}$ the spectrum of $H$ is purely absolutely continuous and of multiplicity one, with
+the eigenfunction expansion of Theorem~I.\ref{I-thm:ac}(vi), $|B(\varphi,\varphi)|=1$ in place of $B(\varphi,\varphi)=-1$.
+\end{enumerate}
+
+\emph{Scaling.} With $\tilde h_j(x)=r^{j-n}h_j(x/r)$ and $\tilde u(x)=u(x/r)$ we have $\tilde H\tilde u=r^{-n}(Hu)(\cdot/r)$, and $B$ is multiplied by a positive factor.
+Thus we may take $r=1$ and $\lambda=\tau=\pm1$. Then $\delta=\sum_j\|h_j\|_\infty<\frac12$ and $\mu=\frac12\sin\frac\pi n$.
+
+\emph{The shifted operator is invertible.} For $\alpha=\pm\mu$ put $D_\alpha=\partial+\alpha$ and $H_\alpha=e^{-\alpha x}He^{\alpha x}=iD_\alpha^n+\sum_jh_jD_\alpha^j$. We claim that
+\begin{equation}\label{eq:symbolgap}
+ |iz^n-\tau|\ge\tfrac12\max(1,|z|^n),\qquad z=\alpha+i\xi,\ \xi\in\R .
+\end{equation}
+Let $\rho=|z|$. If $\rho^n\ge2$ or $\rho^n\le\frac12$, this is the triangle inequality. Otherwise $\frac34<\rho<\frac43$, and $z$ is at the angle $\beta=\arcsin(\mu/\rho)$ from the imaginary axis. Since $n$ is odd, $iz^n$ is at the angle $n\beta$ from the real axis. Here $\mu/\rho<\frac1{\sqrt3}$, and on $[0,\frac1{\sqrt3}]$ we have
+$t\le\arcsin t\le\frac54t$. As $\frac{3\sqrt3}2\le n\sin\frac\pi n\le\pi$,
+\[
+ \frac\pi6<\frac{9\sqrt3}{16}<n\beta<\frac54\cdot\frac23\,\pi=\frac{5\pi}6 .
+\]
+So $\sin n\beta>\frac12$. The distance of $iz^n$ from the real number $\tau$ is at least $\rho^n\sin n\beta$, and the distance of $\tau$ from the line through $0$ and $iz^n$ is $\sin n\beta$. This proves \eqref{eq:symbolgap}.
+
+By Plancherel's theorem $\|D_\alpha^j(iD_\alpha^n-\tau)^{-1}\|\le2$ on $L^2(\R)$ for $0\le j\le n$. Hence for complex $\nu$ with $|\nu-\tau|<\frac12-\delta$ the operator $H_\alpha-\nu$ is invertible from $W^{n,2}(\R)$ to $L^2(\R)$, with an inverse holomorphic in $\nu$. The same holds with $th_j$ in place of $h_j$, $0\le t\le1$.
+
+\emph{From the inverse to the splitting.} Given a point $x'$ and a vector $b$ there is exactly one $v\in L^2(\R)$ that solves $(H_\alpha-\nu)v=0$ off $x'$, is in $W^{n,2}$ on each side, and whose jet has the jump $b$ at $x'$. Indeed take a function $g$ of support near $x'$, smooth on each side, with this jump and with norm at most $C|b|$, and subtract from it $(H_\alpha-\nu)^{-1}f$, where $f$ is $(H_\alpha-\nu)g$ computed off $x'$. Two such $v$ differ by an element of $W^{n,2}(\R)$ in the kernel, so by zero.
+Let $S_\alpha(\nu)$ be the space of the solutions $u$ of $Hu=\nu u$ for which $e^{-\alpha x}u$ is square integrable at $+\infty$, and $U_\alpha(\nu)$ that for $-\infty$. We have shown that $S_\alpha(\nu)\oplus U_\alpha(\nu)$ is the space of all solutions, and that the projector on the jets of the first at $x'$ along those of the second is holomorphic in $\nu$, continuous in $t$, and bounded uniformly in $x'$ on smaller discs. Its rank is therefore that for $t=0$, $\nu=\tau$. The equation $i\kappa^n=\tau$ has one purely imaginary root and $k$ roots on each side, with $|\operatorname{Re}\kappa|\ge\sin\frac\pi n=2\mu$. So $\dim S_{-\mu}=k$ and $\dim S_\mu=k+1$.
+
+\emph{(i).} The operators $H_\alpha-\nu$ remain invertible for $\alpha$ close to $\pm\mu$. As $\alpha$ increases, $S_\alpha$ increases and $U_\alpha$ decreases, and the dimensions are locally constant. So $S_\alpha$ and $U_\alpha$ are constant near $\alpha=\pm\mu$. A jet at $x$ is bounded by a constant times the $L^2$ norm of the solution on $[x,x+1]$. Hence for some $\epsilon>0$ the jets of the solutions in $S_{\pm\mu}$ are $O(e^{(\pm\mu-\epsilon)x})$ at $+\infty$, those in $U_{\pm\mu}$ are $O(e^{(\pm\mu+\epsilon)x})$ at $-\infty$, and every solution whose jet is $O(e^{\pm\mu x})$ at one end belongs to the corresponding space. For $\nu=\tau$ put $K^{ss}=S_{-\mu}$, $K^u=U_\mu$ and $K^c=S_\mu\cap U_{-\mu}$. Since $S_{-\mu}\subset S_\mu$ and $S_{-\mu}\oplus U_{-\mu}$ is everything, $S_\mu=K^{ss}\oplus K^c$ and $\dim K^c=1$. Now $S_\mu\oplus U_\mu$ is everything, which proves (i).
+
+\emph{(ii).} The vanishing follows from the rates in (i), which are strict, since $B$ is constant and $\mathbf B$ is bounded. In
+a basis of $K^u$, $\varphi$, a basis of $K^{ss}$ the matrix of $B$ is
+$\left(\begin{smallmatrix}0&0&X\\0&b&0\\X^*&0&0\end{smallmatrix}\right)$, so $X$ is invertible and $b\ne0$, and on
+$K^u\oplus K^{ss}$ the signature is $(k,k)$. So $b>0$ if $p_+=k+1$, and $b<0$ if $p_+=k$.
+
+\emph{(iv), the kernel identity.} We prove this first, without using (iii).
+Let $\operatorname{Im}\nu>0$ and $|\nu-\tau|<\frac12-\delta$. If $k$ is even, $S_{-\mu}(\nu)\subset N_+(\nu)$ and $N_-(\nu)\subset U_{-\mu}(\nu)$, and the dimensions agree by Lemma~\ref{lem:odd}(iii). If $k$ is odd, $U_\mu(\nu)\subset N_-(\nu)$ and $N_+(\nu)\subset S_\mu(\nu)$, with the same conclusion. So the projector $P(x',\nu)$ of Lemma~\ref{lem:odd}(iv) continues holomorphically to the disc $|\nu-\tau|<\frac12-\delta$. With the entire dependence of the transfer
+matrix on $\nu$ this gives the continuation of the kernel, and at the center the spaces are the indicated sums by (i). For the formula, let $U$ and $S$ be the limits of $N_-$ and $N_+$, and let $u$
+be the solution with the jet $e_n$ at $x'$; then $B(u,v)=\overline{v(x')}$, because $\mathbf E$ vanishes in the
+last column and $\mathbf B_0$ has the entry $1$ at the place $(0,n-1)$. With bases $\{u_i\}$ of $U$ and $\{u_i^*\}$ of the $B$-orthogonal complement of $S$, dual
+in the sense $B(u_i,u_j^*)=\delta_{ij}$, we get $(1-P)u=\sum_iu_i\,\overline{u_i^*(x')}$, and in the same way $Pu$. By
+(ii), if $k$ is even, $U=K^u\oplus K^c$, the complement of $S=K^{ss}$ is $K^{ss}\oplus K^c$, the dual of $\varphi$ is
+$\varphi/B(\varphi,\varphi)$, and the dual of a basis $\psi_i$ of $K^u$ is the basis $\chi_i$ of $K^{ss}$ with
+$B(\psi_i,\chi_j)=\delta_{ij}$; the complement of $U$ is $K^u$, and the dual of $\chi_j$ is $\psi_j$. Hence, for
+$x<x'$,
+\[
+G_H(x,x',\lambda+i0)=\frac{i\,\varphi(x)\overline{\varphi(x')}}{B(\varphi,\varphi)}+i\sum_i\psi_i(x)\overline{\chi_i(x')},
+\qquad
+\overline{G_H(x',x,\lambda+i0)}=i\sum_i\psi_i(x)\overline{\chi_i(x')} ,
+\]
+and the difference is $i\varphi(x)\overline{\varphi(x')}/B(\varphi,\varphi)$ with $B(\varphi,\varphi)>0$. If $k$ is
+odd, $\varphi$ belongs to $S$ instead, and the same computation gives $-i\varphi(x)\overline{\varphi(x')}/B(\varphi,
+\varphi)$ with $B(\varphi,\varphi)<0$; for $n=3$ this is Theorem~I.\ref{I-thm:ac}(v). Both sides are Hermitian in
+$(x,x')$, which gives $x>x'$, and continuity gives the diagonal.
+
+\emph{The estimates in (iii) and (iv).} The diagonal is $-i[P]_{1n}$ and the projector is bounded
+uniformly in the base point. Hence the kernel identity gives boundedness of $\varphi$, and its jet is
+bounded by the local estimate in Lemma~\ref{lem:odd}. For the free operator the central plane wave
+of modulus one has $B(\varphi,\varphi)=n(-1)^k$ by the antidiagonal formula. After the scaling
+$\|h_j\|_\infty\le(M/r)^2$ for $r\ge M$. So for $M/r$ small and $|\nu-\tau|\le\frac14$ the inverses of $H_\alpha-\nu$ and of its free counterpart, and with them the two projectors, differ by $O_n(M^2/r^2)$.
+Cauchy's formula on this disc and the free diagonal give the derivative estimates. Undoing the scaling multiplies the diagonal by $r^{1-n}$ and each energy derivative by $r^{-n}$. Taking $l=0$
+in the kernel identity gives (iii)'s asymptotic bound without any bounds on derivatives in its constants.
+
+\emph{Absence of zeros.} For $n=3$ this is contained in Theorem~I.\ref{I-thm:onesided}. Let $n\ge5$. With $\zeta^n=-i\tau$, $\omega=e^{2\pi i/n}$, $\Omega=\operatorname{diag}(\omega^b)$, $D=\operatorname{diag}(\zeta^b)$ and $V=(\omega^{ab})$, $0\le a,b\le n-1$, the substitution $w_u=DVv$ gives
+$v'=(\zeta\Omega+F)v$. Here $F=V^{-1}(D^{-1}AD)V$, where $A$ has the entries $ih_j$ in its last row and zeros elsewhere. The last column of $V^{-1}$ has entries of modulus $\frac1n$, so all entries of $F$ have modulus at most $\delta/n$.
+One diagonal entry of $\zeta\Omega$ is imaginary. The absolute real parts of the others are, in some order, $\mu d_j$ with
+$d_j=2\sin(\pi j/n)/\sin(\pi/n)\ge2$, $1\le j<n$, since multiplication by two permutes the nonzero residues.
+
+Suppose that $\varphi$ vanishes at $0$, after translation. Let $v$ belong to $\varphi$ and put $W=\sup_xe^{-\mu|x|/2}\sum_j|v_j(x)|$, which is finite and positive. Integrate each noncentral equation from the end where its homogeneous solution grows. With $S=\sum_{j=1}^{n-1}(d_j-\frac12)^{-1}$ the noncentral components satisfy $\sum_j|v_j(x)|\le\frac{\delta}{n\mu}\,SW\,e^{\mu|x|/2}$. The first row of $DV$ consists of ones, so $\sum_jv_j(0)=\varphi(0)=0$ and the central component has $|v_c(0)|\le\frac\delta{n\mu}SW$. Integration of its equation from $0$ gives
+\[
+ e^{-\mu|x|/2}|v_c(x)|\le\frac{\delta W}{n\mu}\bigl(Se^{-\mu|x|/2}+2(1-e^{-\mu|x|/2})\bigr).
+\]
+Adding and taking the supremum we get $n\mu\le\delta\,(S+\max(S,2))$.
+
+This is false if $R:=r/M\ge2\sqrt{\log n}$ in the original units. First $\delta\le\sum_{m\ge2}R^{-m}=\frac1{R(R-1)}$, and $n\mu=\frac n2\sin\frac\pi n\ge\frac52\sin\frac\pi5>1.469$. Next $d_j-\frac12\ge\frac34d_j$. By convexity of $1/\sin$ the values at the midpoints are at most the averages over intervals of length $\frac\pi n$, so
+\[
+ \sum_{j=1}^{n-1}\frac1{d_j}\le\frac{n\sin(\pi/n)}{2\pi}\int_{\pi/(2n)}^{\pi-\pi/(2n)}\frac{dt}{\sin t}\le\log\cot\frac\pi{4n}<\log\frac{4n}\pi .
+\]
+Hence $S<\frac43\log\frac{4n}\pi$. With $L=\log n$ it remains to see that $1.469\,(4L-2\sqrt L)$ exceeds both $\frac83(L+\log\frac4\pi)$ and $\frac43(L+\log\frac4\pi)+2$. At $n=5$ the three numbers are $5.73$, $4.94$ and $4.47$, up to rounding, and for larger $L$ the derivative of the first, at least $4.7$, is the largest.
+
+\emph{(v).} The proof of Theorem~I.\ref{I-thm:ac}(vi) applies.

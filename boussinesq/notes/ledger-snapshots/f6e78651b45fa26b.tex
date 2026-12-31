@@ -1,0 +1,45 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 12.8 thm:weierstrass
+Let $\Omega(x)$ be the Green's differential of Proposition~\ref{prop:tracegreen}
+and $\Dd(x)$ the divisor of zeros of the first coordinate of a holomorphic
+joint eigenframe.
+\begin{enumerate}
+\item[(i)] $\Dd(x)$ is nonspecial of degree $g$, $\operatorname{div}\Omega(x)
+=\Dd(x)+\Dd^*(x)-2P_\infty$, and $u(\Dd(x))=u(\Dd(x_0))+(x-x_0)e_1$.
+\item[(ii)] With $u=u(\Dd(x))$ and $k$ running over the gaps,
+\[
+ \Omega(x)=d\Omega_1+\sum_k\wp_{1k}(u)\,du_k .
+\]
+\item[(iii)] $u_{p-2}=pe_2-p\,\wp_{11}(u(\Dd(x)))$.
+\end{enumerate}
+
+(i) The joint eigenline extends holomorphically over the nonsingular affine
+curve, so it has nonvanishing local frames $w$, and the left eigenline frames
+$v$. The entries of $\Pi\,dz$, where $\Pi=\sum_iJ_{h_i}h_i^\vee=wv/(vw)$ at
+generic points, are regular at finite points by the argument for
+Proposition~\ref{prop:tracegreen}(iv), since $\operatorname{Tr}(a\Pi)=J_a$.
+So $\eta=dz/(vw)$ is regular there and $\Omega=w_1v_p\eta$. Take one $A\in
+\mathcal A$ whose order is prime to $p$. At generic points $\Pi$ is the
+projector of $J_A$, so the weight argument in the proofs of
+Theorem~\ref{thm:diff}(i) and Proposition~\ref{prop:singular}(ii) gives
+$\Omega=d\zeta(1+O(\zeta^{-1}))$. The functions $z^a\chi_j$ of the lemma in the
+proof of Theorem~\ref{thm:sigma}, built from $J_A$, have all pole orders
+$0,\ldots,k$ in $\mathcal L(\Dd(x)+kP_\infty)$, so $\deg\Dd(x)\ge g$ by the
+Riemann--Roch theorem. The same holds for
+$\Dd^*(x)$ by transposition. As $\Omega$ has degree $2g-2$ and order $-2$ at
+$P_\infty$, both degrees are $g$, $\eta$ has no zeros, and the divisor is as
+stated. Nonspeciality and the linear motion follow as in the proof of
+Theorem~\ref{thm:sigma}, which uses only the frames and $du_k/d\kappa(P_\infty)
+=\delta_{k1}$.
+
+(ii) The proof of Proposition~\ref{prop:rowinversion} for $s=1$ applies.
+Both sides have polar part exactly $d\zeta$, since the coefficient of
+$\zeta^{-1}d\zeta$ is a residue. Both vanish on $\Dd(x)$: the left side by (i),
+the right side by the residue argument, which uses only that the zeros of
+$\sigma(u-A(P))$ in $P$ form $\Dd$ for a nonspecial $\Dd$
+\cite[Theorem~4.9(3)]{KMP} and the isotropy of the increments. The difference
+is holomorphic and vanishes on a nonspecial divisor of degree $g$.
+
+(iii) Compare the coefficients of $\zeta^{-2}d\zeta$, using
+$du_1=-\zeta^{-2}(1+O(\zeta^{-1}))d\zeta$ and $du_k=O(\zeta^{-3})d\zeta$ for $k\ge2$.
+The coefficient on the left is $u_{p-2}/p$ by the formal computation in the
+proof of Proposition~\ref{prop:higher}(ii), which uses only $L_p$.

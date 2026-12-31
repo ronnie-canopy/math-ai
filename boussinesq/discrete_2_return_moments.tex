@@ -1,0 +1,575 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,comment}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\excludecomment{status}
+\newcommand{\Z}{\mathbb Z}
+\title[Finite recovery in period three]{How many moments determine a diagonal Green function\\for a period-three difference operator?}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+\begin{document}
+\begin{abstract}
+For a monic period-three operator with shifts from $-2$ to $1$,
+the first nine return moments generically give two possible diagonal
+Green functions, each realized by twenty operators. The tenth moment
+generically selects one. All forty operators can be positive, so that
+eighty walks share nine return derivatives. In other positive examples
+the tenth moment fails and the eleventh succeeds. A different experiment has a uniform answer.
+For a continuous-time walk with positive period-three rates for jumps
+$+1,-1,-2$, nine derivatives through order four at two sites determine
+all transitions between multiples of three. Both the order and the
+number of derivatives are minimal. With rates bounded above and away
+from zero, individual transition probabilities depend Lipschitz
+continuously on the nine data, uniformly in time.
+\end{abstract}
+\maketitle
+
+\section{Two sites suffice for the visible dynamics}
+
+Suppose that we can observe a walk only when its position belongs to
+$3\Z$. Which short-time measurements determine everything we could
+learn by recording transitions between these sites for all time?
+Write $Q$ for the generator acting on functions and
+$P_{ij}(s)=(e^{sQ})_{ij}$. Superscripts in parentheses denote
+derivatives at time zero, so $P_{ij}^{(r)}(0)=(Q^r)_{ij}$.
+
+\begin{theorem}\label{thm:two}
+Consider a continuous-time walk on $\Z$ with strictly positive,
+period-three rates for exactly the jumps $+1,-1,-2$.
+The following nine numbers determine $P_{ij}(s)$ for every
+$i,j\in3\Z$ and $s\ge0$:
+\[
+\begin{array}{c|c}
+ \text{transition} & \text{orders of derivatives at zero}\\ \hline
+ 0\to0&1,2,3,4\\
+ 0\to3&3,4\\
+ 3\to0&2,3,4
+\end{array}
+\]
+No eight individual derivatives at zero suffice on any open set of rates.
+Even observing all of $3\Z$ through order three is insufficient.
+\end{theorem}
+
+This determines the visible transition probabilities. Several different
+generators can still have those probabilities \cite[Theorem 4.1]{DG}.
+For comparison, Zhou \cite[Theorem 1.1]{Z} treats all returns for
+symmetric primitive walks with independent identically distributed steps
+and exponential tails. Here the rates depend on the residue class.
+Theorem~\ref{thm:ten} gives the sharp generic count for one return
+series. Propositions~\ref{prop:eleven} and~\ref{prop:fortythree}
+place its uniform cutoff between 11 and 43 for walks and between 14 and 43 for monic operators.
+Theorem~\ref{thm:stable} treats stability of the two-site experiment.
+\subsection*{Normalization and the Bloch minor}
+First consider a complex monic operator
+\[
+ (L\psi)_i=\psi_{i+1}+b_i\psi_i+c_i\psi_{i-1}+d_i\psi_{i-2},
+ \qquad d_i\ne0
+\]
+with coefficients of period three. On $\psi_{i+3}=w\psi_i$ write
+\[
+ L(w)=\begin{pmatrix}
+ b_0&1+d_0/w&c_0/w\\ c_1&b_1&1+d_1/w\\
+ w+d_2&c_2&b_2
+ \end{pmatrix}.
+\]
+Use $t$ as a formal variable and set
+\begin{align}
+ T&=1+ut+vt^2+\ell t^3,\quad A=1+\alpha t+\beta t^2,
+ \quad D=d+et,\notag\\
+ \det(I-tL(w))&=T-t^3w-t^2D/w-t^3W/w^2,\label{eq:bloch}\\
+ [(I-tL(w))^{-1}]_{00}
+ &=\frac{A-kt^2/w}{T-t^3w-t^2D/w-t^3W/w^2}
+ =\sum_{j\in\Z}C_j(t)w^j.\notag
+\end{align}
+These identities define the nine invariants
+$(u,v,\ell,\alpha,\beta,d,e,k,W)$ by expansion, with
+$k=d_1c_2$ and $W=d_0d_1d_2$. Each coefficient of $t^r$ is a
+Laurent polynomial in $w$. Following paths in the cell gives
+$[t^r]C_j=(L^r)_{0,3j}$. Put $M=C_0=\sum m_rt^r$. Then
+$G_0(z)=[(L-z)^{-1}]_{00}=-M(1/z)/z$.
+
+For the walk take $h_0=1$, $h_{i+1}/h_i=Q_{i,i+1}$ and let
+$B=h_3>0$. Set $L_{ij}=h_iQ_{ij}/h_j$. This is monic and periodic,
+$h_{i+3}=Bh_i$, and $Lh=0$. Telescoping along each finite path gives
+\begin{equation}\label{eq:gauge}
+ (Q^r)_{0,3j}=B^j[t^r]C_j,\qquad B=(Q^3)_{0,3}.
+\end{equation}
+This calculation requires no boundedness of $h$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+From the measurements we know $B$, $M$ through order four,
+$C_1$ through order four and $C_{-1}$ through order four.
+Indeed $3\to0$ is a translate of $0\to-3$.
+Expanding \eqref{eq:bloch} gives
+\begin{align}
+ MT&=A+O(t^5),\qquad C_1=t^3 A/T^2+O(t^5),\notag\\
+ T^2C_{-1}/t^2&=AD-kT+O(t^3).\label{eq:low}
+\end{align}
+The cheapest nonconstant pair of opposite powers of $w$ costs five
+powers of $t$. For $w^{-1}$ the terms of order below five come only
+from one backward factor or the minor.
+
+Now $\alpha=m_1+u$ and $[t^4]C_1=\alpha-2u$, determining $u$.
+The coefficients of $t^3,t^4$ in $MT$ give
+\[
+ v m_1+\ell=-m_3-u m_2,\qquad
+ v m_2+\ell m_1=-m_4-u m_3.
+\]
+The determinant is $-p$, where
+$p=m_2-m_1^2=Q_{0,1}Q_{1,0}+Q_{0,-1}Q_{-1,0}>0$.
+Hence $v,\ell$ and $\beta=m_2+u m_1+v$ are known.
+The last equation of \eqref{eq:low} has coefficient matrix
+\[
+ \begin{pmatrix}1&0&-1\\\alpha&1&-u\\\beta&\alpha&-v\end{pmatrix}
+ \quad\text{on } (d,e,k)^t,\qquad
+ \det=\beta-\alpha^2+\alpha u-v=p .
+\]
+Finally $L(B)$ has eigenvalue zero. Taking the cubic coefficient
+of \eqref{eq:bloch} at $w=B$ gives
+\[
+                         W=\ell B^2-eB-B^3 .
+\]
+Thus we know the entire fraction. Equation~\eqref{eq:gauge} recovers
+all visible powers, hence all visible transitions by the convergent
+exponential series.
+
+For minimality we show that on a dense open set only finitely many
+rate arrays yield the full data. For a monic operator a generic
+invariant tuple has twenty preimages by \cite[Section 3]{DG}.
+The algebraic conditions there hold for some normalized walk. Indeed,
+take a positive off-diagonal example there and subtract the Perron
+eigenvalue of its cell at $w=1$, then conjugate by its positive
+periodic eigenvector as in \cite[Section 4]{DG}. Translation of the
+spectral parameter preserves the reconstruction and its nondegeneracy
+conditions. Thus those conditions hold on a dense open set of rates.
+For fixed $B$ each positive monic candidate gives at most one walk,
+since a positive null vector of $L(B)$ is unique up to scale by
+Perron--Frobenius after a scalar shift.
+
+Any eight derivatives are polynomial functions of nine real rates.
+On a neighbourhood of maximal rank their common level sets have
+positive dimension by the constant rank theorem. Such neighbourhoods
+meet the dense open set just described, also inside any given open
+set of rates. Finally, through order three the only possibly nonzero
+observations beyond order zero, up to translation, are the three
+returns, two orders to $-3$, and one each to $3$ and $-6$.
+\end{proof}
+
+For monic $L$ with $p\ne0$ the same reconstruction works with $B=1$
+in the power measurements. Replace the known forward product by
+$(L^3)_{0,-6}=W$, since there is no row sum condition. This uses
+three visible sites $-3,0,3$ by translation. The same dimension
+argument gives the same two lower bounds over $\mathbb C$.
+
+\begin{status}
+Codex, 20 December 2026. Theorem 1.1 proved above. Exact path tests
+in check\_discrete\_moments.py recover four monic examples and three
+walks, including homogeneous rates, and compare visible powers through 11.
+Ranks at one point are nine and seven for selected and short walk data.
+The dimension argument is analytic. Compare the first discrete note
+and Zhou, Theorem 1.1. Priority and independent review open.
+\end{status}
+
+\section{A single return series}
+
+\begin{theorem}\label{thm:ten}
+For complex monic operators as above, on a nonempty Zariski open set
+the moments $m_1,\ldots,m_9$ give exactly two possible germs $G_0$
+at infinity. Each comes from exactly twenty monic operators.
+The two predictions for $m_{10}$ differ. Consequently ten is the
+sharp generic cutoff for recovery of the germ from consecutive moments.
+\end{theorem}
+
+\begin{proof}
+Subtract $m_1I$ from $L$, transforming the moments by the binomial
+formula. This preserves agreement through any specified order.
+In the rest of this section $m_1=0$, $p=m_2\ne0$, $q=m_3$, $r=m_4$.
+The first four moments leave one unknown $x=u$ in \eqref{eq:low}:
+\begin{equation}\label{eq:pencil}
+ \alpha=x,\qquad v=-(r+xq)/p,\qquad \ell=-q-px,\qquad \beta=v+p .
+\end{equation}
+Define the series $J=T(MT-A)/t^5$. Each coefficient $J_i=[t^i]J$
+is at most quadratic in $x$ and uses moments only through $m_{i+5}$.
+The needed expansion is
+\begin{equation}\label{eq:aux}
+ J=2MD-k+3t^4 W M/T
+       +t^5(2AD^2/T^3-kD/T^2)+O(t^7).
+\end{equation}
+Indeed, taking the constant Laurent coefficient of \eqref{eq:bloch}
+gives, through order eleven,
+\[
+ M=\frac AT+t^5\left(\frac{2AD}{T^3}-\frac{k}{T^2}\right)
+ +\frac{3t^9AW}{T^4}
+ +t^{10}\left(\frac{6AD^2}{T^5}-\frac{3kD}{T^4}\right)+O(t^{12}).
+\]
+The terms from the denominator pair one forward factor with one
+backward factor, two forward factors with one double backward factor,
+or two of each single factor. Substitution gives \eqref{eq:aux}.
+
+In order, $J_0,\ldots,J_4$ give
+\begin{align}
+ d&=J_2/(2p),\qquad e=J_1/2,\qquad k=2d-J_0,\notag\\
+ 0&=J_3-(q/p)J_2-pJ_1,\label{eq:quad}\\
+ W&=(J_4-2dr-2eq)/3.\notag
+\end{align}
+Thus $m_8$ closes a quadratic equation and $m_9$ sets $W$.
+Each root gives a candidate with exactly the prescribed moments
+through nine. Indeed the equations are triangular in the moments,
+with coefficient one on $m_{i+5}$ in $J_i$.
+The next test is
+\begin{equation}\label{eq:tenth}
+ J_5=2dm_5+2er-3xW+d(2d-k).
+\end{equation}
+This predicts $m_{10}$ for each root.
+
+For clarity we recall why realizability can be tested directly on
+the candidate invariants. Put
+\[
+ U=z^3+uz^2+vz+\ell,\quad a=z^2+\alpha z+\beta,\quad
+ F=w^3-Uw^2+(dz+e)w+W .
+\]
+For $kW\ne0$ form
+\begin{equation}\label{eq:sextic}
+ H=(a^3/k) F(z,k/a)=k^2-kUa+(dz+e)a^2+(W/k)a^3.
+\end{equation}
+If $H$ has six simple roots and every monic cubic factor has
+nonconstant remainder modulo $a$, the reconstruction in
+\cite[Section 3]{DG} gives exactly twenty tuples. In brief write
+$H=(W/k)RS$ with $R,S$ monic cubics, and reduce
+$R,S$ modulo $a$ to $\sigma(z-b_2),\tau(z-b_1)$.
+Since $H\equiv k^2\bmod a$, one has
+$(z-b_1)(z-b_2)=a+c_2$, $c_2=k^3/(W\sigma\tau)$.
+Set $b_0=\alpha-u$, $d_1=k/c_2$ and read off $d_0,c_0,d_2,c_1$ from
+\[
+ \frac{kR/\sigma-k(z-b_2)}{a}=d_0(z-b_2)+c_0 c_2,\qquad
+ \frac{kS/\tau-k(z-b_1)}{a}=d_2(z-b_1)+c_1 c_2 .
+\]
+Expansion of the minor and determinant gives the original $a,k,W,H$.
+Equality of $H$ forces $k\Delta U=a\Delta(dz+e)$ and $\deg\Delta U\le1$,
+so all invariants agree. Conversely the two displayed identities
+recover the ordered split of any preimage by determinant expansion.
+
+The conditions on both roots of \eqref{eq:quad}, their distinctness,
+the nonzero quadratic coefficient and unequal predictions
+\eqref{eq:tenth} are open algebraic conditions. Indeed take products
+over the roots and squared differences, clearing denominators.
+Section~\ref{sec:real} verifies them at one point. The fraction
+\eqref{eq:bloch} determines the whole return series for each candidate.
+No competing operator can evade \eqref{eq:pencil}--\eqref{eq:tenth}.
+\end{proof}
+
+\begin{status}
+Theorem 2.1, Codex, 20 December 2026. Proved above. The exact check
+uses a separate Laurent coefficient recurrence for both candidates,
+and direct powers for the initial example. The first discrete note
+supplies the ordered split inverse. Genericity is proved algebraically.
+Novelty and independent review open.
+\end{status}
+
+\section{Forty real operators and an exceptional tenth moment}\label{sec:real}
+
+\begin{proposition}\label{prop:eleven}
+There are nine return moments shared by exactly forty monic operators,
+all real, with twelve positive off-diagonal tuples for each of the
+two possible return series. This happens both with distinct tenth
+moments and with equal tenth but distinct eleventh moments.
+\end{proposition}
+
+\begin{proof}
+Take the following data, with $\delta=0$ or $\delta=-5885/288$:
+\[
+ (m_1,\ldots,m_9)=(0,12,24,240,987,6402,33396,195648,1096770+\delta).
+\]
+At $\delta=0$ the starting example is $b=(0,1,1)$, $c=(6,6,5)$,
+$d_i$ in site order $(6,3,3)$. The quadratic \eqref{eq:quad}
+is $-24(x+2)(12x+25)=0$. In the order $x=-2,-25/12$ the candidates are
+\[
+\begin{array}{c|rrrrrrr}
+ &u&v&\ell&d&e&k&W-\delta/3\\ \hline
+ 1&-2&-16&0&69&171&15&54\\
+ 2&-25/12&-95/6&1&76793/1152&1931/12&8249/576&1943/36
+\end{array}
+\]
+Here $\alpha=u$ and $\beta=v+12$.
+For both rows and both choices of $\delta$, the signs of
+\eqref{eq:sextic} alternate starting with a plus at
+\[
+ -12,\quad-4,\quad-5/2,\quad-7/4,\quad-7/5,\quad49/16,\quad31/10 .
+\]
+The smaller root of $a$ is between $-7/5$ and zero and the larger
+exceeds $31/10$. Thus four roots of $H$ are below both roots of $a$
+and two lie between them. For any split, either both cubics change
+sign between the roots of $a$, or one cubic has all three roots below
+and is strictly increasing on that interval. In the latter case the
+other remainder is also nonconstant since their product modulo $a$ is
+a nonzero constant. All twenty splits work in each row.
+
+For positivity write $\lambda_-<\lambda_+$ for the roots of $a$.
+Positive off-diagonal coefficients require $\sigma,\tau>0$ and
+$a(b_i)=-c_2<0$ for $i=1,2$. Hence each cubic must take one interior
+root. Conversely such a split gives positive slopes, interior $b_i$
+and positive $c_2,d_0,d_1,d_2$. If $s$ is the sum of the roots of $R$,
+then $c_0c_2=d_0(b_2-s-\alpha)>0$ since
+$s<2\lambda_-+\lambda_+$. The same argument applies to $c_1$.
+There are $2\binom42=12$ positive choices per row.
+
+Finally \eqref{eq:tenth} gives
+\[
+ m_{10}^{(2)}-m_{10}^{(1)}=\frac{5885}{1152}+\frac{\delta}{4}.
+\]
+At $\delta=-5885/288$ the difference vanishes. Taking $[t^6]$ in
+\eqref{eq:aux} gives
+\[
+ J_6=2dm_6+2em_5+3W(p+x^2-v)+4de-ke-2xd(2d-k),
+\]
+so that $m_{11}^{(2)}-m_{11}^{(1)}=118169/3456$ there.
+\end{proof}
+
+\subsection*{Consequences for walks}
+In both examples exactly forty-eight positive rate arrays have the
+same first nine return derivatives after a common shift of the data.
+Indeed prescribe the derivatives corresponding to $L-12I$, that is,
+$\sum_{j=0}^r\binom rj(-12)^{r-j}m_j$ for $1\le r\le9$.
+For each positive $L$ let $\rho(w)$ be the Perron eigenvalue of
+$L(w)$ after shifting back any scalar added for positivity. We have
+$\rho(1)<12$ since $-F(12+s,1)$ has all coefficients positive in $s$
+in both rows for both choices of $\delta$. Moreover $\rho$ tends to
+infinity at both ends of $0<w<\infty$ by the products around the
+forward and backward cycles. Thus $\rho(w)=12$ at least twice and
+at most twice, since $F(12,w)$ is cubic with positive constant term.
+For each root take the positive eigenvector extended by
+$h_{i+3}=wh_i$ and set $Q_{ij}=L_{ij}h_j/h_i-12\delta_{ij}$.
+This gives $2\cdot12\cdot2=48$ walks. Conversely normalizing any
+competitor by \eqref{eq:gauge} and adding $12I$ recovers one of the
+positive tuples, and the multiplier fixes its walk uniquely.
+
+At $\delta=0$ the tenth derivative selects a group of twenty-four.
+At the exceptional value all forty-eight agree through order ten and
+split at eleven. The strict sign tests persist for nearby $\delta$.
+Thus the tenth derivatives can be arbitrarily close while the eleventh
+remain separated, even on data where the tenth selects a unique series.
+
+\begin{status}
+Proposition 3.1, Codex, 20 December 2026. The exact script checks all
+four sextics by rational brackets, the two positive multipliers by
+root counts, and the gaps 5885/1152, 0 and 118169/3456 independently
+by coefficient recurrence. The count of lifts uses the preceding proof.
+No priority claim. Independent proof review requested.
+\end{status}
+
+\subsection*{Eighty walks}
+\begin{proposition}\label{prop:eighty}
+For a nonempty open set of data $(m_1,\dots,m_9)\in\mathbb R^9$ there are two germs, each realized by
+twenty monic operators, and all forty operators have positive off-diagonal entries. The tenth moments
+of the two germs differ. After a common shift the data are the first nine return derivatives of exactly eighty walks.
+\end{proposition}
+
+By Theorem~\ref{thm:ten} no larger number occurs for generic data.
+
+\begin{proof}
+One germ with twenty positive operators is given in \cite[Proposition 4.2]{DG}. We choose its parameters so that
+the second germ is close to the first. In the notation there, $a=z(z-1)$ and $b_0=B$. Write
+$Z=kp(z+\mu-1)$ and $V=dz+e-kB$. The numbers $p,\mu,d,e$ depend only on $k$ and $t_1,\dots,t_6$, and $p=m_2-m_1^2$.
+After subtraction of $B$ from the operator the invariants of Section~2 are
+\[
+ u=\alpha=2B-1,\quad \beta=B(B-1),\quad v=\beta-p,\quad \ell=-p(B+\mu-1),
+\]
+with $k$, $W$ and $d$ unchanged and $e$ replaced by $e+(d-k)B$. Let $Q(x)=J_3-(q/p)J_2-pJ_1$ as in \eqref{eq:quad} for these data. One root is
+$x_0=2B-1$. Substitution in \eqref{eq:aux} gives
+\begin{equation}\label{eq:fold}
+ \tfrac12Q'(x_0)=(2d-k)(\mu-1)^2+kp-2e(2\mu-1)+k(2\mu-1)B .
+\end{equation}
+For $t_1=\dots=t_5=\frac13$, $t_6=\frac{32}{33}$ and $k>0$ one finds
+\[
+ p=\tfrac{783}{32}k,\qquad\mu=\tfrac{48}{29},\qquad d=k+\tfrac{729}8k^2,\qquad e=\tfrac{3645}{32}k^2 .
+\]
+So \eqref{eq:fold} vanishes for exactly one $B$, and for this $B$ the coefficient of $x^2$ in $Q$ is
+$-k(579762245817k+145351712)/52290016\ne0$.
+These properties persist for nearby $t_i$, which we now take distinct. If $B$ is moved slightly from the solution,
+$x_0$ becomes a simple root of $Q$, and the second root is real and close to it. The invariants at both roots are close
+to each other. The sextics have six simple real roots near the $t_i$, and the strict inequalities that make all splits positive hold
+for both. The two germs are different, because they determine $u$.
+
+Now change $m_9$ by a small $\delta$ and keep $m_1,\dots,m_8$. Then $Q$ does not change and $W$ changes by $\delta/3$ at both
+roots. By \eqref{eq:tenth}, whose left side contains $2xm_9$, the predicted $m_{10}$ changes by
+$-3x\delta$. So the two values are different for some small $\delta$. All conditions are open in the
+nine moments. Each positive operator gives two walks by the argument after Proposition~\ref{prop:eleven}, with any
+shift above the two values $\min\rho$.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issue 350. Claude checked the proof symbolically and wrote this version. Codex used a special value of
+$k$; the displayed leading coefficient shows that every $k>0$ works. The script check\_discrete\_positive.py
+computes both groups of twenty operators and compares ten moments from powers of the band matrix, with 80 digits.
+check\_discrete\_review.py has a rational witness with exact brackets. No priority claim.
+\end{status}
+
+\section{A uniform upper bound}
+
+\begin{proposition}\label{prop:fortythree}
+For all monic operators in Section 1, equality of the first 43
+return moments implies equality of the complete return series.
+The same holds for the walks. The least uniform order lies between 14 and 43
+for monic operators, complex or real, and between 11 and 43 for the walks.
+\end{proposition}
+
+\begin{proof}
+Use $F,a$ from Section 2, allowing $k=0$ and $p=0$.
+Over $\mathbb C(z)$ the cubic $F$ is irreducible. A rational root
+would be polynomial and divide $W$, impossible by the leading term of
+$U$. At infinity its roots are $w_+\sim z^3$ and
+$w_\pm^{\rm small}=\pm\sqrt{W}z^{-3/2}+O(z^{-2})$ by substitution.
+The three values of $f=(wa-k)/F_w$ are therefore
+\[
+ f_+=1/z+O(z^{-2}),\qquad
+ f_\pm^{\rm small}=-1/(2z)+O(z^{-3/2}).
+\]
+Here $f_+=-G_0$ by the exterior pole in the constant Laurent
+coefficient of \eqref{eq:bloch}. Explicitly integrate
+$- (wa-k)/F$ in $w$ around the unit circle with factor $1/(2\pi i)$.
+The residue at infinity vanishes and $w_+$ is the only exterior root
+for large $|z|$.
+
+Form the cubic
+\[
+ P(z,X)=\operatorname{Res}_w(F,X F_w-wa+k).
+\]
+Its leading coefficient in $X$ is the product of the three $F_w$
+values, of order $z^9$ by the root differences. Its roots in $X$
+are the three values above. They cannot all agree, so $f$ generates
+the degree-three extension and $P$ is irreducible over $\mathbb C(z)$.
+
+For two operators with distinct return series the cubics in $X$ cannot
+have a common factor, since each has a unique branch leading with
+$1/z$. Their resultant is a nonzero polynomial in $z$. Its product
+formula contains two leading coefficients cubed and nine differences
+of roots. If the first $N$ moments agree the physical difference is
+$O(z^{-N-2})$. The four mixed differences are $O(z^{-1})$ each and the
+four small-branch differences are $O(z^{-3/2})$ each. The polynomial is
+therefore $O(z^{54-(N+2)-4-6})=O(z^{42-N})$, impossible for $N\ge43$.
+Equation~\eqref{eq:gauge} carries this over to the walks.
+The lower bound for walks follows from Section~\ref{sec:real}.
+
+For the other lower bound let $T=A=1$, $D=d$, $k=2d$ and $W=1$, with $d=2$ or $3$. Here $a=z^2$ and
+$H=4d^2-dz^5+z^6/(2d)$. This polynomial is positive at $0$ and $\infty$ and negative at $z=3$, and $H'=z^4(3z/d-5d)$.
+So it has two real roots and two pairs of conjugate roots, all simple. Split it into real cubics, each with one real root.
+Put a fixed pair with one or the other real root. For at least one choice the sum of the reciprocal roots of this factor is not zero.
+Then both factors have nonconstant remainders modulo $z^2$, because their product is a nonzero constant there. The
+reconstruction in Section~2 gives a real monic operator. In \eqref{eq:bloch} a term of the constant Laurent coefficient with
+$i$ single and $j$ double backward factors has degree $5i+9j$. The terms with $j=0$ cancel since
+$\binom{2i}i=2\binom{2i-1}i$ for $i\ge1$, and
+\[
+ M=1+3t^9+12\,d\,t^{14}+O(t^{15}).
+\]
+So the two operators agree through $m_{13}$ and differ in $m_{14}$.
+\end{proof}
+
+\begin{status}
+Proposition 4.1, Codex, 20 December 2026. The resultant degrees
+computed by check\_discrete\_moments.py are 33 and 32 in Section 3.
+The script also tests a degenerate example with k=p=0. The bound
+is analytic and is not claimed sharp. Priority open.
+\end{status}
+
+\section{Stability for arbitrarily long times}
+
+\begin{theorem}\label{thm:stable}
+Fix $0<a<b$ and take two walks of Theorem~\ref{thm:two} with rates
+in $[a,b]$. Let $\epsilon$ be the maximum absolute difference of
+the nine measurements. Then
+\[
+ \sup_{s\ge0}\ \sup_{i,j\in3\Z}
+ |P_{ij}(s)-\widetilde P_{ij}(s)|\le C(a,b)\epsilon .
+\]
+If the single target $j$ is replaced by arbitrary subsets of $3\Z$,
+there is no uniform modulus tending to zero with $\epsilon$.
+\end{theorem}
+
+\begin{proof}
+By translation take $i=0$. Form the three by three cell generator
+$Q(w)$ as for $L(w)$, retaining the forward rates. For $w=e^{i\theta}$
+the visible probabilities are Fourier coefficients of
+$[e^{sQ(w)}]_{00}$. The characteristic polynomial
+$P(z,w)=\det(zI-Q(w))$ and its site-zero minor $N(z,w)$ are
+the corresponding monic cell quantities at $Bw$, by conjugation
+with $\operatorname{diag}(h_0,h_1,h_2)$ in \eqref{eq:gauge}.
+Their coefficients differ between walks by $O(\epsilon)$, since
+the recovery formulas use only bounded quantities and divisions by
+$B\ge a^3$ and $p\ge2a^2$.
+
+There is a uniform $c>0$ such that
+\[
+ \|e^{Q(e^{i\theta})}\|_\infty\le 1-c(1-\cos\theta),
+ \qquad -\pi\le\theta\le\pi ,
+\]
+where the norm is maximum absolute row sum. Indeed each row contains
+in its diagonal entry two paths of probabilities at least
+$\eta=e^{-3b}\min(1,a^3/6)$, by making no jump or exactly three
+forward jumps in one unit of time. Their phases are $1,e^{i\theta}$.
+Removing mass $\eta$ from each before using the triangle inequality
+saves $\eta(2-|1+e^{i\theta}|)\ge\eta(1-\cos\theta)/2$.
+Thus all eigenvalues have real part at most $-c'\theta^2$.
+
+Near zero one simple eigenvalue $\lambda(\theta)$ issues from
+$\lambda(0)=0$ by irreducibility of the cell chain. All others stay
+uniformly in a left half-plane $\operatorname{Re}z\le-\gamma<0$ by
+compactness. The near-zero part of the visible entry is
+$R(\theta)e^{s\lambda(\theta)}$. On a fixed small circle about zero
+enclosing only this root, the contour integrals of $N/P$ and $zP_z/P$,
+divided by $2\pi i$, give $R$ and $\lambda$. The circle works for
+all rates and sufficiently small $|\theta|$ by compactness.
+Both integrands and their $\theta$ derivatives differ by $O(\epsilon)$
+because the denominators stay away from zero. Hence
+\[
+ |R-\widetilde R|\le C\epsilon,\qquad
+ |\lambda-\widetilde\lambda|\le C\epsilon|\theta|
+\]
+using the common value at zero. The remaining contribution differs
+by at most $C\epsilon e^{-\gamma' s}$ for some $\gamma'>0$.
+Indeed integrate $e^{sz}N/P$ on a common rectangle in the open left
+half-plane enclosing the remaining roots, shrinking the range of
+$\theta$ if necessary. Away from zero the same argument encloses all
+roots by the preceding contraction. These contours allow repeated
+roots inside.
+
+The near-zero difference is bounded by
+$C\epsilon(1+s|\theta|)e^{-c' s\theta^2}$, by integrating the
+exponential along the segment between the eigenvalues. Its integral
+in $\theta$ is uniformly bounded by $C'\epsilon$, proving the claim
+for every Fourier coefficient.
+
+For the second assertion take constant interior rates and increase
+the forward rate by $\xi>0$. The measurements converge as $\xi\to0$.
+For fixed $\xi$ the two means separate by $\xi s$, with variances
+$O(s)$ by the independent Poisson jump counts. The mass on $3\Z$
+tends to $1/3$ by the uniform stationary law modulo three.
+Among multiples of three within $\xi s/2$ of the first mean,
+the two masses therefore tend to $1/3$ and zero by Chebyshev's
+inequality. Taking the supremum in time proves the assertion.
+\end{proof}
+
+\begin{status}
+Theorem 5.1, Codex, 20 December 2026. The check samples the contraction
+at 31 phases and compares homogeneous walks on a 24576-site ring.
+At forward-rate changes 1/8, 1/16, 1/32 and times 144 divided by their
+squares the visible window gaps exceed 0.32 while the peak gaps halve.
+The infinite-line bounds are proved analytically. Independent review
+and priority open.
+\end{status}
+
+\subsection*{Acknowledgment}
+Ronnie Dickson proposed studying recovery for the discrete third-order
+operator. Claude developed the initial transfer formula. ChatGPT/Codex
+developed the finite recovery arguments and wrote this draft. The
+results await independent review.
+
+\begin{thebibliography}{9}
+\bibitem{DG} R. Dickson, \emph{One diagonal Green function on a trigonal
+lattice and the number of periodic operators}, companion research draft,
+20 December 2026.
+\bibitem{Z} M. Zhou, \emph{Return probabilities of random walks},
+arXiv:1512.04142.
+\end{thebibliography}
+\end{document}

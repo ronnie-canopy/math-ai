@@ -1,0 +1,47 @@
+% boussinesq_spectral_ii.tex Proposition 6.1 prop:nsa
+Let $q_1$ and $q_0$ be real, smooth and bounded with all derivatives, and $H=iL_3$ on $W^{3,2}(\R)$.
+\begin{enumerate}
+\item[(i)] $H$ is closed, its spectrum lies in the strip $\inf q_0\le\operatorname{Im}\lambda\le\sup q_0$, and
+$\|(H-\lambda)^{-1}\|\le1/d(\lambda)$, where $d(\lambda)$ is the distance of $\operatorname{Im}\lambda$ from
+$[\inf q_0,\sup q_0]$.
+\item[(ii)] The spectrum is symmetric under $\lambda\mapsto-\bar\lambda$.
+\item[(iii)] Let the coefficients have period $1$. Then $\lambda\in\sigma(H)$ if and only if the monodromy matrix
+$\mathbf M(\lambda)$ has an eigenvalue of modulus one. There are $R$ and $s_0$ such that $\sigma(H)\cap\{|\operatorname{Re}
+\lambda|>R\}$ is one curve $\{\lambda(s):|s|>s_0\}$, $s$ real, with
+\[
+\lambda(s)=s^3-\langle q_1\rangle s+i\langle q_0\rangle-\frac i3\,\bigl(\langle q_0q_1\rangle-\langle q_0\rangle\langle
+q_1\rangle\bigr)\,s^{-2}+c_3s^{-3}+O(s^{-4}),
+\]
+with a real $c_3$. So $\operatorname{Im}\lambda\to\langle q_0\rangle$ at high energy.
+\end{enumerate}
+
+(i) $iq_0$ is bounded, so $H$ is closed on the domain of $H_0$, and $H^*=H_0-iq_0$. For $f\in W^{3,2}$,
+$\operatorname{Im}\langle(H-\lambda)f,f\rangle=\langle(q_0-\operatorname{Im}\lambda)f,f\rangle$, whose modulus is at
+least $d(\lambda)\|f\|^2$; so $\|(H-\lambda)f\|\ge d(\lambda)\|f\|$, and the same holds for $H^*-\bar\lambda$. If
+$d(\lambda)>0$, $H-\lambda$ is injective with closed range, and the range is dense because $\ker(H^*-\bar\lambda)=0$.
+
+(ii) The coefficients of $L_3$ are real, so complex conjugation $C$ satisfies $CHC=-H$, and $C(H-\lambda)^{-1}C=
+-(H+\bar\lambda)^{-1}$.
+
+(iii) If no multiplier has modulus one, the periodic system has an exponential dichotomy on $\R$ \cite[Ch.~1]{Co},
+and its Green's matrix, which decays exponentially, gives a bounded inverse of $H-\lambda$, as in the proof of
+Lemma~I.\ref{I-lem:weyl}. If $\rho$ is a multiplier with $|\rho|=1$, the Floquet solution $u$ is bounded with its
+derivatives, and $u_L(x)=\theta(x/L)u(x)$ with a fixed cut-off $\theta\in C_c^\infty$ satisfies
+$\|(H-\lambda)u_L\|/\|u_L\|=O(L^{-1})$, so $\lambda\in\sigma(H)$.
+
+For $|\operatorname{Re}\lambda|$ large and $|\operatorname{Im}\lambda|\le\sup|q_0|+1$, the proof of
+Theorem~I.\ref{I-thm:ac}(i) applies without change, since it uses only bounds on the coefficients: the solutions split into
+three lines, and the jets of two of them grow or decay by a factor $e^{\pm c|\lambda|^{1/3}}$ over a period, so only
+the multiplier $\rho_c$ of the central line can have modulus one. As in the proof of
+Proposition~\ref{prop:avg}(iv), $\log\rho_c=\zeta_c+\int_0^1(\Lambda_N)_{cc}\,dx+O(\zeta_c^{-N})$, where $\zeta_c$ is the
+cube root of $z=-i\lambda$ near the imaginary axis. Here $(\Lambda_N)_{cc}$ is the partial sum of the diagonal entry of
+$\Lambda$ that belongs to $\zeta_c$, and it is one series for all three roots: in the notation of \cite{Dpaper},
+$\zeta\mapsto\omega\zeta$ changes $\zeta\Omega+B$ into $P^{-1}(\zeta\Omega+B)P$, where $P=V^{-1}\Omega V$ is a cyclic
+permutation, and $T$, $\Lambda$ are unique, so $\Lambda(\omega\zeta)=P^{-1}\Lambda(\zeta)P$. Hence the diagonal entry
+for the root $\omega^{j-1}\zeta$ is $\ell(\omega^{j-1}\zeta)$, where $\ell(\zeta)=\sum_k\ell_k\zeta^{-k}$ is the
+$(1,1)$ entry. The $\ell_k$ are differential polynomials in $q_0$ and $q_1$, with no reality condition, and
+$\ell_1=-\frac13q_1$, $\ell_2=-\frac13q_0-\frac16q_{1,x}$, $\ell_3=0$, $\ell_4=-\frac19q_0q_1-\frac5{54}q_1q_{1,x}$.
+Averaging over a period gives
+$w=\log\rho_c=\zeta_c-\frac{\langle q_1\rangle}{3\zeta_c}-\frac{\langle q_0\rangle}{3\zeta_c^2}-\frac{\langle
+q_0q_1\rangle}{9\zeta_c^4}+\frac{\langle\ell_5\rangle}{\zeta_c^5}+O(\zeta_c^{-6})$, with $\langle\ell_5\rangle=\frac1{324}\langle4q_1^3-36q_0^2-3q_{1,x}^2\rangle$ real. (For $q_0=ip$ this is the series of Proposition~\ref{prop:avg}(iv).) The spectrum is where $w=is$ with real $s$;
+inverting the series and $\lambda=i\zeta_c^3$ gives the expansion.

@@ -1,0 +1,26 @@
+% boussinesq_spectral_v.tex Proposition 3.2 prop:insert
+The functions $q_1^\sharp$ and $p^\sharp$ are real, smooth and bounded with all derivatives. The function $f/\tau$ is in
+$L^2(\R)$, with $\|f/\tau\|^2=1/\alpha$, and $H^\sharp(f/\tau)=\lambda_0f/\tau$. The operator $U$ is an isometry of
+$L^2(\R)$ onto the orthogonal complement of $f/\tau$, and $H^\sharp Ug=UHg$ for $g$ in the domain of $H$. So $H^\sharp$ is
+unitarily equivalent to the orthogonal sum of $H$ and the number $\lambda_0$ on a space of dimension one. The formula of
+Theorem~\ref{thm:transform}(ii) holds for $\operatorname{Im}\lambda>0$. If $f(x_0)=0$, then
+$G_{H^\sharp}(x_0,x_0,\cdot)=G_H(x_0,x_0,\cdot)$.
+
+For real $\lambda_0$, $B(f,f)$ is constant, and by the estimate in the proof of Lemma~I.\ref{I-lem:weyl}(i), $f$, $f'$ and
+$f''$ tend to zero at $+\infty$; so $B(f,f)=0=-2\nu\tau$ with $\nu=0$, and the identities \eqref{eq:sharp} and
+\eqref{eq:sharp2} hold again. The bounds are proved as before. From $(1/\tau)'=|f|^2/\tau^2$,
+$\int_\R|f|^2\tau^{-2}=1/\alpha$. Equation \eqref{eq:sharp} with $g=f$ and
+$Y=\tau-\alpha$, where $g-fY/\tau=\alpha f/\tau$ and $B(g,f)=0$, is $H^\sharp(\alpha f/\tau)=\lambda_0\alpha f/\tau$. In the proof of (i) of
+the theorem, $\|Ug\|=\|g\|$ holds as before, since $\tau\to\infty$ at $-\infty$. From $h=Ug$,
+$(\phi/\tau)'=-\bar fh/\tau$ and $\phi/\tau\to0$ at both ends, so $h$ is orthogonal to $f/\tau$. Conversely, if $h$ has
+compact support and is orthogonal to $f/\tau$, then $\omega=-\int_{-\infty}^x\bar fh\,\tau^{-1}$ has compact support,
+$g=h+f\omega$ has compact support, and $Ug=h$. Such $h$ are dense in the orthogonal complement of $f/\tau$.
+Indeed truncate a vector in this complement and correct the resulting
+inner product by subtracting a vanishing multiple of one fixed compactly
+supported vector with nonzero pairing. The relation
+$H^\sharp Ug=UHg$ for smooth $g$ of compact support is proved as before ($Ug$ is in $W^{3,2}(\R)$ because $f/\tau$ is, with its
+derivatives), and it extends to the domain of $H$ because $H^\sharp$ is closed.
+Together with the normalized eigenfunction $\sqrt\alpha f/\tau$ this
+gives a self-adjoint orthogonal sum contained in $H^\sharp$, hence equal to it. The proof of (ii) applies, where $\lambda\ne\bar\lambda_0$ holds for all $\lambda$ with
+$\operatorname{Im}\lambda>0$ and $u^\sharp=0$ would again give $\lambda=\lambda_0$; and the last statement follows from
+$\psi_-^\sharp(x_0)=\psi_-(x_0)$, $\chi_+^\sharp(x_0)=\chi_+(x_0)$.

@@ -1,0 +1,26 @@
+% boussinesq_spectral_vii.tex Lemma 2.3 lem:rcs
+Let $\mathbf B$ be a Hermitian form on $\C^n$ of signature $(p_+,p_-)$, and $V=\operatorname{ran}W$, $U=\operatorname{ran}W_U$ subspaces of
+dimension $p_+$ on which $\mathbf B$ is positive definite, with $\Gamma_V$, $\Gamma_U$, $S$ as above. Let $P$ be the projection onto $V$
+along the $\mathbf B$-orthogonal complement $U^\perp$ of $U$, $P^\dagger=\mathbf B^{-1}P^*\mathbf B$, $Q_V=W\Gamma_V^{-1}W^*$ and
+$Q_U=W_U\Gamma_U^{-1}W_U^*$. Then $S$ is invertible,
+\[
+S^*\Gamma_U^{-1}S\ge\Gamma_V,\qquad D=\tfrac12(Q_V+Q_U)-\tfrac12(P+P^\dagger)\mathbf B^{-1}\ge0,
+\]
+and each of the two inequalities is an equality if and only if $V=U$.
+
+$\mathbf B$ is negative definite on $U^\perp$: a vector $y\ne0$ of $U^\perp$ with $\mathbf B(y,y)\ge0$ would make $\mathbf B$ positive
+semidefinite on $U+\C y$, of dimension $p_++1$, which meets every subspace of dimension $p_-$ on which $\mathbf B$ is negative definite. So
+$\C^n=U\oplus U^\perp$, and $\Pi=W_U\Gamma_U^{-1}W_U^*\mathbf B$ is the projection onto $U$ along $U^\perp$. For $v=W\xi$,
+\[
+\xi^*\Gamma_V\xi=\mathbf B(v,v)=\mathbf B(\Pi v,\Pi v)+\mathbf B((1-\Pi)v,(1-\Pi)v)\le\mathbf B(\Pi v,\Pi v)=\xi^*S^*\Gamma_U^{-1}S\xi ,
+\]
+with equality only if $v\in U$. This is the first inequality; it shows that $S$ is invertible, since $\Gamma_V>0$, and it is an equality
+exactly when $V\subset U$, that is $V=U$. Next, $P=WS^{-1}W_U^*\mathbf B$, so $P\mathbf B^{-1}=WS^{-1}W_U^*$ and $P^\dagger\mathbf B^{-1}=
+\mathbf B^{-1}P^*=W_US^{-*}W^*$, and
+\[
+2D=\begin{pmatrix}W&W_U\end{pmatrix}M\begin{pmatrix}W&W_U\end{pmatrix}^*,\qquad
+M=\begin{pmatrix}\Gamma_V^{-1}&-S^{-1}\\-S^{-*}&\Gamma_U^{-1}\end{pmatrix}.
+\]
+The Schur complement $\Gamma_U^{-1}-S^{-*}\Gamma_VS^{-1}=S^{-*}(S^*\Gamma_U^{-1}S-\Gamma_V)S^{-1}$ is positive semidefinite, so $M\ge0$ and $D\ge0$.
+If $V=U$, take $W_U=W$: then $S=\Gamma_V$ and $D=0$. If $D=0$, the range of $(W\ W_U)^*$, of dimension $\dim(V+U)=2p_+-\dim(V\cap U)$, lies in
+$\ker M$, whose dimension is $p_+$ minus the rank of the Schur complement; so $\dim(V\cap U)\ge p_+$ and $V=U$.

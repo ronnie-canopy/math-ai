@@ -1,0 +1,29 @@
+% bsq_7_odd_order.tex Corollary 3.9 cor:center
+In the setting of Theorem~\ref{thm:strip}, for almost every $\omega$ and Lebesgue-almost every $E$, let $Z$ be
+the zero exponent subspace of initial jets. Then
+\[
+ \operatorname{ran}\mathcal K(E+i0)=Z,\qquad
+ \dim V_0=\dim U_0=r,\qquad
+ B|_Z\ \text{has signature }(p_+-r,p_--r).
+\]
+In particular, where $r=k$, let $\psi$ be any solution with nonzero initial jet $v\in Z$. Then
+\[
+ \mathcal K(E+i0)=\frac{vv^*}{2|B(\psi,\psi)|},\qquad
+ \operatorname{Im}G_{H_\omega}(x,x,E+i0)=\frac{|\psi(x)|^2}{2|B(\psi,\psi)|}\quad(x\in\R).
+\]
+
+The columns of $\mathcal K^{1/2}$ belong to $Z$ by the weighted integral estimate in
+Proposition~\ref{prop:ipodd}(iv) and the two-sided splitting in (iii). They span $\operatorname{ran}\mathcal K$,
+whose dimension is $\dim Z$ by Theorem~\ref{thm:strip}. The proof there bounds each radical dimension by $r$,
+and their sum is $2r$ by Theorem~\ref{thm:acodd}(iii).
+
+The positive and negative exponent spaces, each of dimension $r$, are totally isotropic and orthogonal to
+$Z$ for $B$. Indeed, evaluate the conserved pairing at the end where the corresponding space decays
+exponentially, while the jets in $Z$ grow at most subexponentially. The two spaces pair nondegenerately
+with each other since a vector in the kernel of this pairing would be orthogonal to the entire splitting.
+Their sum therefore has signature $(r,r)$, giving the claimed signature on its orthogonal complement $Z$.
+
+Finally, $\operatorname{tr}(\mathcal K\mathbf B)=\tfrac12\operatorname{tr}(P+P^\dagger-1)=p_+-n/2=\pm1/2$.
+If $r=k$, positivity and the range identity give $\mathcal K=c\,vv^*$ with $c>0$.
+Taking the absolute value of the trace gives $c|v^*\mathbf Bv|=1/2$.
+The kernel formula of Theorem~\ref{thm:acodd}(i) gives the second identity.

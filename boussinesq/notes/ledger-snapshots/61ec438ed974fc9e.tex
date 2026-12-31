@@ -1,0 +1,73 @@
+% boussinesq_spectral_ii.tex Proposition 4.1 prop:avg
+\begin{enumerate}
+\item[(i)] For $\operatorname{Im}\lambda>0$,
+\[
+\int_0^1G_H(x,x,\lambda)\,dx=-w'(\lambda).
+\]
+\item[(ii)] For real $\lambda_1<\lambda_2$,
+$\nu\bigl((\lambda_1,\lambda_2)\bigr)=-\frac1\pi\lim_{\varepsilon\downarrow0}\operatorname{Im}\bigl(w(\lambda_2+i\varepsilon)-w(\lambda_1+i\varepsilon)\bigr)$.
+\item[(iii)] Let $\Lambda$ be the finite set of real $\lambda$ at which two multipliers coincide. Off $\Lambda$,
+$w$ extends continuously to the real axis, and the Lyapunov exponent $\gamma(\lambda)=\operatorname{Re}w(\lambda+i0)$
+is zero where the three multipliers have modulus one and positive where only one has: then $e^\gamma$ is the
+largest modulus of a multiplier. Thus off $\Lambda$ the spectrum of multiplicity three is the set where $\gamma$ vanishes.
+\item[(iv)] The branch of $w$ can be chosen so that, for every $N\ge4$, as $|\lambda|\to\infty$ with
+$\operatorname{Im}\lambda\ge0$,
+\[
+w(\lambda)=\zeta_+-\sum_{k=4}^N\frac{\langle a_k\rangle}{k-3}\,\zeta_+^{3-k}+O\bigl(|\lambda|^{-(N-2)/3}\bigr),
+\]
+with the $a_k$ of Theorem~I.\ref{I-thm:boundary}. In particular
+\[
+w(\lambda)=\zeta_+-\frac{\langle q_1\rangle}{3\zeta_+}-\frac{i\langle p\rangle}{3\zeta_+^2}
+-\frac{i\langle q_1p\rangle}{9\zeta_+^4}
++\Bigl(\frac{\langle q_1^3\rangle}{81}+\frac{\langle p^2\rangle}9-\frac{\langle q_{1,x}^2\rangle}{108}\Bigr)\zeta_+^{-5}
++O(\zeta_+^{-6}).
+\]
+\end{enumerate}
+
+(i) Let $\psi=\psi_-(\cdot,\lambda)$, normalized by a jet at $0$ that is analytic in $\lambda$ (the eigenvector of a
+simple eigenvalue), let $\dot\psi=\partial_\lambda\psi$, and let $\chi=\chi_+(\cdot,\bar\lambda)$, with the multiplier
+$\sigma$. By Proposition~\ref{prop:per}(i), $\sigma=1/\bar\rho_-$. Differentiating $H\psi=\lambda\psi$ gives
+$(H-\lambda)\dot\psi=\psi$, and differentiating $\psi(x+1)=\rho_-\psi(x)$ gives
+$\dot\psi(x+1)=\rho_-\dot\psi(x)+\rho_-'\psi(x)$. The identity $(Hf)\bar g-f\,\overline{Hg}=iB(f,g)'$ with $f=\dot\psi$,
+$g=\chi$ gives $\psi\bar\chi=iB(\dot\psi,\chi)'$, and so
+\[
+\int_0^1\psi\bar\chi\,dx=i\bigl(B(\dot\psi,\chi)(1)-B(\dot\psi,\chi)(0)\bigr)=i\,\bar\sigma\rho_-'\,B(\psi,\chi)
+=i\,\frac{\rho_-'}{\rho_-}\,B(\psi,\chi),
+\]
+because $B(\dot\psi,\chi)(1)=\bar\sigma\rho_-B(\dot\psi,\chi)(0)+\bar\sigma\rho_-'B(\psi,\chi)$ and $\bar\sigma\rho_-=1$.
+By Lemma~I.\ref{I-lem:weyl}(iii), $\int_0^1G_H(x,x,\lambda)\,dx=i\int_0^1\psi\bar\chi\,dx/B(\psi,\chi)=-\rho_-'/\rho_-$.
+
+(ii) $\langle G_H\rangle$ is a Herglotz function, and its measure is $\nu$. Integrating (i) along
+$[\lambda_1,\lambda_2]+i\varepsilon$ gives $\frac1\pi\int_{\lambda_1}^{\lambda_2}\operatorname{Im}\langle
+G_H(\lambda+i\varepsilon)\rangle\,d\lambda=-\frac1\pi\operatorname{Im}\bigl(w(\lambda_2+i\varepsilon)-w(\lambda_1+i\varepsilon)\bigr)$,
+and by the Stieltjes inversion formula the left side tends to
+$\nu((\lambda_1,\lambda_2))+\frac12\nu(\{\lambda_1\})+\frac12\nu(\{\lambda_2\})$. To see directly that $\nu$ has no atoms,
+fix $a\in\R$. Even at a collision $\rho_-$ has a nonzero limit from above. Indeed the roots
+near $a$ lie in arbitrarily small disjoint discs about the distinct roots at $a$, all nonzero,
+and the continuous branch stays in one disc on a connected upper half-disc.
+Thus $w$ has a finite limit, using a local logarithm. Cauchy's estimate on the circle of radius
+$\varepsilon/2$ about $a+i\varepsilon$, after subtraction of this limit, gives
+$\varepsilon w'(a+i\varepsilon)=o(1)$. By (i) the atom
+$\nu(\{a\})=\lim_{\varepsilon\downarrow0}\varepsilon\operatorname{Im}\langle G_H(a+i\varepsilon)\rangle$
+therefore vanishes.
+
+(iii) Near a real $\lambda\notin\Lambda$ the multipliers are distinct analytic functions in a whole disc, and $\rho_-$
+is one of them on the half disc, so it extends analytically across the real axis and $|\rho_-(\lambda+i0)|\ge1$. If
+the three multipliers have modulus one, $\gamma=0$. If only one has, Proposition~\ref{prop:persheets}(iii)
+shows that $\psi_-$ does not tend to the bounded Floquet
+solution, so $\rho_-(\lambda+i0)$ is the multiplier of modulus greater than one.
+
+(iv) With $\lambda=i\zeta^3$, $\zeta=\zeta_+$, part (i) and Theorem~I.\ref{I-thm:boundary}(iv), averaged over $x$, give
+\[
+\frac{dw}{d\zeta}=-3i\zeta^2\langle G_H\rangle=\sum_{k=2}^N\langle a_k\rangle\zeta^{2-k}+O(\zeta^{1-N}),
+\]
+uniformly for $\operatorname{Im}\lambda\ge0$; here $a_2=1$ and $a_3=0$. Integrating along rays gives the expansion up
+to a constant $c$. It is the same on all rays since $d(w-\zeta)/d\zeta=O(|\zeta|^{-2})$
+and the joining arcs have length $O(|\zeta|)$. To see that $e^c=1$, use the proof of Theorem~I.\ref{I-thm:boundary}: write the jet of $\psi_-$ as $DVT_Nv$; then $v$ lies in the kernel of the projector $E_A+O(\zeta^{-N-1})$, so $v=v_1(e_1+O(\zeta^{-N-1}))$, and the
+first row of the equation gives $(\log v_1)'=\zeta+(\Lambda_N)_{11}+O(\zeta^{-N})$ with $(\Lambda_N)_{11}=O(\zeta^{-1})$.
+The matrix $DVT_N$ has period one, so $v(x+1)=\rho_-v(x)$, and
+$\log\rho_-=\zeta+\int_0^1(\Lambda_N)_{11}dx+O(\zeta^{-N})=\zeta+O(\zeta^{-1})$ modulo $2\pi i$. In the special case,
+$a_4=\frac13q_1$, $a_5=\frac23q_0$, $a_6=0$ and $a_7=\frac49q_0q_1+\frac29q_{0,xx}$; and $a_8$, the coefficient of
+$\zeta^{-6}$ in $\exp\sum_kb_k\zeta^{-k}$ with $b_k=i^kd_k$, is
+$-\frac5{81}q_1^3-\frac59p^2-\frac1{324}(60q_1q_{1,xx}+45q_{1,x}^2+12q_{1,xxxx})$ by Lemma~I.\ref{I-lem:d8}, whose average is
+$-\frac5{81}\langle q_1^3\rangle-\frac59\langle p^2\rangle+\frac5{108}\langle q_{1,x}^2\rangle$.

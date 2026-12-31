@@ -1,0 +1,142 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 4.2 thm:hidden
+Fix $\lambda_0\in\R$ and a nonempty set $D\subset\R$. In the class of real smooth
+bounded pairs with all derivatives bounded the following are equivalent.
+\begin{enumerate}
+\item[(i)] There is a $d>0$ such that any two distinct points of $D$ are at
+least $d$ apart.
+\item[(ii)] Some pair has $\lambda_0$ as an invisible eigenvalue on $D$.
+\item[(iii)] There is a real analytic pair for which $\lambda_0$ is not an eigenvalue
+and a continuum of distinct real analytic pairs for which it is a simple embedded
+eigenvalue, all with the same $G_H|_{D\times D}$ at every nonreal energy.
+The zero set of each added eigenfunction is exactly $D$.
+\end{enumerate}
+Given (i), the coefficients in (iii) admit a common bound for each derivative
+depending only on its order, $d$ and $\lambda_0$. For finite $D$ and $\lambda_0\ne0$ all the coefficients and their
+derivatives can be taken exponentially decreasing at both ends.
+
+\emph{Necessity.} At real energy the space of solutions square integrable at
+$+\infty$ has dimension at most one. Their jets tend to zero there by the estimate
+in Lemma~I.\ref{I-lem:weyl}(i), so the conserved form of signature $(1,2)$
+vanishes on the space. In particular any eigenvalue is simple. For its normalized
+eigenfunction $\psi$ the mass at $\lambda_0$ of the diagonal measure at $x$ is
+$|\psi(x)|^2$. Indeed, for $z=\lambda_0+i\delta$ and $R(z)=(H-z)^{-1}$,
+\[
+ \delta\operatorname{Im}G_H(x,x,z)
+      =\|\delta\,\operatorname{ev}_x R(z)\|^2
+      \longrightarrow |\psi(x)|^2 .
+\]
+The equality follows from the resolvent identity. For the limit apply the
+spectral theorem to the bounded functional $\operatorname{ev}_x R(i)$ and
+the multipliers $\delta(t-i)/(t-z)$, uniformly bounded for $0<\delta<1$.
+Thus (iii) implies (ii).
+
+At each zero of $\psi$, $B(\psi,\psi)=0$ forces $\psi_x=0$, so $\psi_{xx}\ne0$
+by uniqueness. Put
+\[
+ M=\max\{1,\|q_1\|_\infty^{1/2},(|\lambda_0|+\|p\|_\infty)^{1/3}\}.
+\]
+In the variable $t=M(x-x_0)$ based at a zero, write $Q=q_1/M^2$ and scale the
+solution $y$ so that $y_{tt}(0)=1$. The jet $v=(y,y_t,y_{tt}+Qy/2)^T$ satisfies
+\[
+ v_t=(v_2,v_3-Qv_1/2,-i(\lambda_0+p)v_1/M^3-Qv_2/2)^T .
+\]
+The maximum row sum is at most $3/2$. Hence for $|t|\le1/4$,
+$\|v(t)-v(0)\|_\infty\le e^{3/8}-1$ and
+$|y_{tt}-1|\le(3/2)(e^{3/8}-1)<1$. The real part of $y$ is strictly convex
+there. Thus the distance to any other zero exceeds $1/(4M)$, proving (ii)
+implies (i).
+
+\emph{Prescribing the zeros.} Assume (i). Choose $b$ by $-8b^3=\lambda_0$
+if $\lambda_0\ne0$, and take $b=1$ otherwise. Set $\kappa=\sqrt3\,|b|$.
+Enumerate $D=\{x_j\}$ and put
+\[
+ w(x)=\prod_j\epsilon_j\tanh(x-x_j),\qquad
+ \epsilon_j=\begin{cases}-1&x_j>0,\\1&x_j\le0.\end{cases}
+\]
+The signs give normal convergence on compact subsets of $|\operatorname{Im}x|<\pi/4$,
+since the tail errors are $O(e^{-2|x_j|})$ there. Each factor has modulus at most
+one in the strip, so all real derivatives are uniformly bounded by Cauchy's estimates.
+Let $w_j$ denote the product omitting factor $j$. For $|x-x_j|\le d/3$ on the real line,
+\[
+        |w_j(x)|\ge\prod_{n\ge1}\tanh(nd-d/3)^2>0 .
+\]
+The product is positive by exponential convergence. The same estimate with
+distances $d/3+nd$, $n\ge0$, bounds $|w|$ below away from these neighbourhoods.
+In particular the only real zeros are the prescribed ones and they are simple.
+
+Put
+\[
+ \begin{split}
+ h(x)&=\sum_j\left(\frac\kappa2-\frac{w_j'(x_j)}{w_j(x_j)}\right)
+ (x-x_j)e^{-4(x-x_j)^2}\frac{w_j(x)^2}{w_j(x_j)^2},\\
+ g(x)&=-\kappa x/2+h(x),\qquad u=e^g w .
+ \end{split}
+\]
+The Gaussian sum converges locally uniformly and is bounded throughout the strip
+by separation. Hence $h$ has uniform real derivative bounds as well. At $x_j$
+all other summands vanish to second order. Since $w''(x_j)/(2w'(x_j))=w_j'(x_j)/w_j(x_j)$,
+we have $u''(x_j)=0$.
+
+\emph{Reconstructing the coefficients.} Define
+\[
+ A=u^2,\quad k=b w^2,\quad \phi(x)=\int_0^x k(s)\,ds,\quad f=Ae^{i\phi},
+\]
+\[
+ q_1=-4\frac{u''}u+3k^2,\qquad
+ p=-\lambda_0-3k\frac{A''}A-3k'\frac{A'}A-k''+k^3-q_1 k .
+\]
+These real quotients have removable singularities. Indeed
+$u''/u=g''+(g')^2+(w''+2g'w')/w$. Near $x_j$ divide numerator and denominator
+of the last quotient by $x-x_j$ using the integral of the first derivative.
+The resulting denominator is uniformly bounded away from zero by the product
+estimate. This gives uniform bounds for every derivative. In the formula for $p$,
+substitution of $A=e^{2g}w^2$ cancels all denominators involving $w$.
+Thus both coefficients are real analytic with the asserted bounds.
+
+In $e^{-i\phi}(H-\lambda_0)f$ the real part vanishes by the choice of $p$.
+The imaginary part is
+\[
+ A'''+(q_1-3k^2)A'+(q_{1,x}/2-3kk')A=0 ,
+\]
+by $A=u^2$ and $q_1-3k^2=-4u''/u$. On each interval of length $2d$ there
+is a subinterval of length at least $d/3$ at distance at least $d/3$ from $D$.
+Indeed, if $[x,x+d]$ contains a site, take the interval from $d/3$ to $2d/3$
+to its right. Otherwise use the middle third of $[x,x+d]$. Consequently, uniformly in $x$,
+\[
+ c e^{-2\kappa x}\le \int_x^\infty |f|^2
+     =\int_x^\infty e^{-2\kappa s+4h(s)}w(s)^4\,ds\le C e^{-2\kappa x}.
+\]
+So $f$ spans the right square integrable solution space and fails to be square
+integrable on the left. This excludes $\lambda_0$ as an eigenvalue.
+
+\emph{Insertion and observation.} Use Proposition~\ref{prop:insert} with
+$1\le\alpha\le2$. The new eigenfunction $f/\tau$ has precisely the prescribed
+zeros. The eigenvalue is embedded by Theorem~I.\ref{I-thm:acmult}.
+All derivatives of $\tau$ of positive order are $O(e^{-2\kappa x})$.
+Together with the lower bound this gives uniform bounds on all derivatives
+of $\tau'/\tau$ and of $\operatorname{Im}(f'\bar f)/\tau=-k\tau'/\tau$.
+The transformed pair is real analytic. At any $x_j$, writing
+$f(x)=a_j(x-x_j)^2+O((x-x_j)^3)$ with $a_j\ne0$, we have
+\[
+ q_1^\sharp-q_1=3(\log\tau)''=
+ -\frac{12|a_j|^2}{\tau(x_j)}(x-x_j)^3+O((x-x_j)^4).
+\]
+This distinguishes every choice of $\alpha$.
+
+With $P$ the orthogonal projection onto $f/\tau$, the resolvent is
+$U R(z)U^*+(\lambda_0-z)^{-1}P$. At $x_j$ the projection term vanishes and
+evaluation after $U$ is unchanged by its integral formula. Thus the row at $x_j$
+is $\operatorname{ev}_{x_j}R(z)U^*$. Its representing vector is $U$ applied to
+the old representing vector, which again has unchanged values at every $x_k$.
+The rows are continuous by the Green formula and the integral in $U$ is locally
+continuous by Cauchy--Schwarz. This proves equality of every entry, hence also
+equality of the $\xi$-functions at all sites.
+
+Finally for finite $D$, $w^2=1+O(e^{-2|x|})$ and $h$ decays faster than any
+exponential, also after differentiation. The limiting coefficients are
+$-\kappa^2+3b^2=0$ and $-\lambda_0-3b\kappa^2+b^3=0$ when $\lambda_0\ne0$.
+At $+\infty$, $\tau=\alpha+O(e^{-2\kappa x})$. At $-\infty$,
+$e^{2\kappa x}\tau=1/(2\kappa)+O(e^{\varepsilon x})$ for any
+$0<\varepsilon<\min(2,2\kappa)$, by integration. Both estimates hold with
+derivatives by $\tau'=-A^2$. The two ratios in the transformation therefore
+approach constants exponentially with all derivatives, proving the decay claim.

@@ -1,0 +1,112 @@
+% boussinesq_spectral_iv.tex Proposition 3.3 prop:moments
+Let $q_1$, $p$ be as in Proposition~\ref{prop:decay}.
+\begin{enumerate}
+\item[(i)] If $\int_{-\infty}^0\bigl(|x||q_1(x)|+x^2|p(x)|\bigr)dx<\infty$, then every solution $u\ne0$ of $Hu=0$ satisfies
+$u(x)=c|x|^j(1+o(1))$ as $x\to-\infty$ for some $j\in\{0,1,2\}$ and $c\ne0$; so no such solution is square integrable near
+$-\infty$. The same holds at $+\infty$. In particular, if one of the two integrals is finite, $0$ is not an eigenvalue of $H$, and the eigenvalues of $H$ are
+exactly the points of $Z$ (Proposition~\ref{prop:decay}(iii)).
+\item[(ii)] Suppose $\int_\R(|x||q_1(x)|+x^2|p(x)|)\,dx<\infty$. Then $Z$ is finite.
+In the closed sector $|\arg\zeta|\le\pi/6$, $n=3\zeta^2D$ extends continuously to zero with
+$n(0)=B(\psi_0,\chi_0)$, where $\psi_0,\chi_0$ solve $Hu=0$ with jets tending to $e_1=(1,0,0)^T$
+at $-\infty,+\infty$, respectively. If $n(0)\ne0$ then $|D(\lambda)|\to\infty$.
+If $n(0)=0$, equivalently if there is a nonzero bounded solution at zero, then $\psi_0=c\chi_0$ and
+\[
+ \lim_{\zeta\to0} D(i\zeta^3)=\tfrac13(c+\bar c/c+1/\bar c),\qquad
+ \left|\lim_{\zeta\to0}D(i\zeta^3)\right|\ge\tfrac13 .
+\]
+This bound is sharp even for compact support and any prescribed finite point spectrum avoiding zero.
+\item[(iii)] Under the hypotheses of (ii), let $\Delta\arg D$ be the sum of the changes of a continuous
+argument on the components of $\R\setminus(Z\cup\{0\})$, each traversed from left to right. Then
+\[
+ |Z|=\frac{\Delta\arg D}{\pi}+
+ \begin{cases}2/3,&n(0)\ne0,\\0,&n(0)=0.\end{cases}
+\]
+\end{enumerate}
+
+(i) On $x\le-1$ let $\tau=\log|x|$ and $V=(v_1,xv_2,x^2v_3)^T$, with the jets $v$ of \eqref{eq:canonical} at $\lambda=0$, which
+satisfy $v_1'=v_2$, $v_2'=v_3-\frac12q_1v_1$, $v_3'=-\frac12q_1v_2-ipv_1$. Since $dV/d\tau=x\,dV/dx$,
+\[
+\frac{dV}{d\tau}=(\mathsf A_0+\mathsf R)V,\qquad
+\mathsf A_0=\begin{pmatrix}0&1&0\\0&1&1\\0&0&2\end{pmatrix},\qquad
+\mathsf R=-\begin{pmatrix}0&0&0\\\frac12x^2q_1&0&0\\ix^3p&\frac12x^2q_1&0\end{pmatrix},
+\]
+and $\int^\infty\|\mathsf R\|\,d\tau\le C\int_{-\infty}^{-1}\bigl(|x||q_1|+x^2|p|\bigr)dx<\infty$. The constant matrix $\mathsf A_0$ has
+the distinct eigenvalues $0$, $1$, $2$, with the eigenvectors $(1,0,0)^T$, $(1,1,0)^T$, $(1,2,2)^T$. By Levinson's theorem, in the
+form whose construction is recalled in the proof of Proposition~\ref{prop:decay}(ii) (diagonalize $\mathsf A_0$; for the
+eigenvalue $j$ integrate the components with eigenvalue at least $j$ from $\tau=\infty$ and the others from a large $\tau_0$),
+there are solutions $V_j=e^{j\tau}(f_j+o(1))$, $j=0,1,2$, with $f_j$ these eigenvectors. They are independent, since a vanishing
+combination divided by $e^{J\tau}$, $J$ the largest index with a nonzero coefficient, would give $f_J=0$. So every solution is
+$\sum_jc_jV_j$, and its first component is $u=\sum_jc_j|x|^j(1+o(1))=c_J|x|^J(1+o(1))$, because the first component of each
+$f_j$ is $1$. At $+\infty$ use $\tau=\log x$.
+
+(ii) \emph{Frames at zero.} At each end take the three solutions in (i), rescaled to have leading
+terms $1,x,x^2/2$, and let $U_\pm(x)$ be their matrices of canonical jets. Number the rows and columns
+from $1$ to $3$. The asymptotics of $V_j$ in (i) give
+\[
+ (U_\pm)_{jk}=(e^{x\mathsf E})_{jk}+o(|x|^{k-j})\qquad(x\to\pm\infty).
+\]
+In particular the first columns are the jets of $\psi_0,\chi_0$ at the respective ends $-,+$.
+Each determinant is constant and equals one by these asymptotics. The constant Gram matrix of the columns
+for $B_0$ agrees with the matrix of $B_0$ in positions $j+k\le4$, by taking the limit at the given end.
+Add a multiple of column 2 to column 3 to make them orthogonal, then a real multiple of column 1 to
+column 3 to make the last column null. This preserves the asymptotics and gives $U_\pm(x)\in G$.
+
+\emph{Matching at distance of order $1/|\zeta|$.} Let $r=|\zeta|>0$, $D_r=\operatorname{diag}(1,r,r^2)$
+and $e(s)=(1,s,s^2)^T$. We claim that at $x=0$ the jets satisfy
+\[
+ \begin{aligned}
+ D_r^{-1}U_-(0)^{-1}v_\psi(0)&=e(\zeta/r)+o(1),\\
+ D_r^{-1}U_+(0)^{-1}v_\chi(0)&=e(-\bar\zeta/r)+o(1).
+ \end{aligned}
+\]
+The error is uniform in the sector. To prove both statements let $(U,v,\theta)$ be
+$(U_-,v_\psi,\zeta)$ or $(U_+,v_\chi,-\bar\zeta)$. Fix $0<\eta\le1$ and put $b=-\eta/r$ on the left,
+$b=\eta/r$ on the right. On the tail beyond $b$, the free propagator for
+$e^{-\theta x}D_r^{-1}v(x)$ is uniformly bounded in the direction from infinity towards $b$.
+Indeed its eigenvectors are $e(\omega^j\theta/r)$, $j=0,1,2$, a uniformly conditioned basis, and the
+exponents $(\omega^j-1)\theta$ have the required sign of their real parts. The perturbation has integral
+norm at most
+\[
+ C\int_{|x|\ge\eta/r}\left(\frac{|q_1|}{r}+\frac{|p|}{r^2}\right)dx
+ \le C\eta^{-2}\int_{|x|\ge\eta/r}(|x||q_1|+x^2|p|)\,dx=o(1)
+\]
+for fixed $\eta$. The Volterra equation thus gives
+$D_r^{-1}v(b)=e^{\theta b}(e(\theta/r)+o(1))$.
+Also $D_r^{-1}U(b)D_r=e^{rb\mathsf E}+o(1)$. Consequently
+$h=D_r^{-1}U^{-1}v$ satisfies $h(b)=e(\theta/r)+O(\eta)+o(1)$.
+
+Between $b$ and zero, variation of constants gives
+\[
+ h'=\theta^3 D_r^{-1}U^{-1}e_{31}U D_r h .
+\]
+Here $e_{31}$ denotes the matrix with a single one in the bottom left corner.
+The row $e_1^T U D_r$ is bounded uniformly since the first-row entries of $U$ grow at most as
+$1,1+|x|,1+x^2$. Since $U$ preserves $B_0$, $U^{-1}e_3$ consists of these first-row entries in
+reverse order, conjugated, with the middle sign changed. Thus $\|D_r^{-1}U^{-1}e_3\|\le Cr^{-2}$.
+The differential equation for $h$ has coefficient of norm at most $Cr$, with $C$ independent of $\eta$.
+It follows that $h(0)-h(b)=O(\eta)$ for sufficiently small $r$. First let $r\to0$ with $\eta$ fixed,
+then $\eta\downarrow0$. This proves the claim.
+
+\emph{The two alternatives.} Put $g=U_+^{-1}U_-\in G$, a constant matrix, and
+$u_-=U_-(0)^{-1}v_\psi(0)$, $u_+=U_+(0)^{-1}v_\chi(0)$. Then
+$n=B_0(gu_-,u_+)\to g_{31}=B(\psi_0,\chi_0)$.
+If $g_{31}=0$, the triangular calculation in the proof of Theorem~\ref{thm:exact}(iv)
+gives $ge_1=ce_1$ and diagonal $c,\bar c/c,1/\bar c$. This is exactly $\psi_0=c\chi_0$, equivalent
+by (i) to a nonzero bounded solution on the line. The claim gives
+\[
+ u_-=(1+o(1),\zeta+o(r),\zeta^2+o(r^2))^T,\qquad
+ u_+=(1+o(1),-\bar\zeta+o(r),\bar\zeta^2+o(r^2))^T .
+\]
+Only the diagonal of $g$ contributes through order two, so
+$n=\zeta^2(c+\bar c/c+1/\bar c)+o(r^2)$. The lower bound follows as in that theorem.
+In either case $D$ has no zeros near zero. Now Proposition~\ref{prop:decay}(iii) gives finiteness.
+For sharpness prescribe the transfer $\operatorname{diag}(-1,1,-1)$ at zero, with any allowed finite
+point spectrum, by Theorem~\ref{thm:exact}(iv). The threshold calculation there gives $D(0)=-1/3$ by continuity.
+
+(iii) Follow the real axis from left to right with small semicircles in the upper half-plane about zero
+and the eigenvalues, and close by a large upper semicircle. The total argument change is zero by
+Proposition~\ref{prop:decay}(i). The large arc contributes $o(1)$ since $D\to1$ uniformly, and each
+eigenvalue contributes $-\pi+o(1)$ by simplicity and analytic continuation. On the clockwise arc about
+zero the argument of $\zeta$ decreases by $\pi/3$. If $n(0)\ne0$ then $D\sim n(0)/(3\zeta^2)$ and
+the contribution is $2\pi/3+o(1)$. Otherwise it is $o(1)$ by (ii). These uniform equivalents and the
+simple zeros also give finite one-sided limits of each argument. Adding the changes proves (iii).

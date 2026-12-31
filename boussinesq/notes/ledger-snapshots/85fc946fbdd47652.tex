@@ -1,0 +1,52 @@
+% bsq_0_green_jacobi_inversion.tex Corollary 9.1 cor:divisortrace
+Suppose $m=3n+\varepsilon$, $n\ge1$, and the curve is nonsingular.
+Use the trace-free monic normalization of Section~\ref{sec:bsq}.
+Write $M=\sum_{P}\Dd(x)(P)z(P)$ and let $R=F_my+\alpha_m$ be the
+first inversion polynomial. Denote the coefficients of $z^{n-1}$ in
+$F_m,G_m$ by $f_1,g_1$, respectively.
+\begin{enumerate}
+\item[(i)] For $\varepsilon=1$ write $g_1=q_0/3+d_1$ and set
+$B=[z^{2n-1}]R$. Then
+\[
+ v=6B+3M-3d_1.
+\]
+\item[(ii)] For $\varepsilon=2$ write $h=[z^n]G_m$ and
+$f_1=(2q_0+hq_1)/3+c_1$. Set $A=[z^{2n}]R$ and
+$B=[z^{n-1}y]R$. Then
+\[
+ v=6(B-hA)+3M+3h^3+3c_1.
+\]
+\end{enumerate}
+Here $d_1,h,c_1$ are the fixed constants of the recursion in
+\cite[(5.2)--(5.4)]{DGU1}. The formulas include coincident projections
+and ramification, with divisor multiplicities.
+
+The leading monomial of $R$ is $z^{2n}$ in (i) and $z^ny$ in (ii).
+All other terms have weight at most $2g-2$, with $g=m-1$.
+They are determined by requiring $R$ to vanish on $\Dd(x)$ with its
+multiplicities. Indeed the difference of two such polynomials times
+$dz/\cF_y$ would be a holomorphic differential vanishing on the
+nonspecial divisor, as in the proof of Theorem~\ref{thm:sigma}.
+Thus the indicated coefficients require only linear interpolation
+in local parameters.
+
+For clarity the first trace identities \cite[(6.60)--(6.61)]{DGU1} are
+\[
+ M=\tfrac16q_{1,x}-q_0+
+ \begin{cases}
+ -3d_1,&\varepsilon=1,\\
+ h^3-3c_1,&\varepsilon=2 .
+ \end{cases}
+\]
+They continue to hold with multiplicities by Theorem~\ref{thm:diff}(iii).
+Indeed, put $F=F_m$ and $W=G_m-F_x/2$. Then
+$\Delta=W^2J_{23}+WF(J_{33}-J_{22})-F^2J_{32}$ by \eqref{eq:krylov}.
+Its two highest coefficients give the displayed identities by
+$J_{23}=G_m+F_x/2$, $J_{33}-J_{22}=G_{m,x}+F_{xx}/2$ and
+\[
+ J_{32}=(z-q_0-q_{1,x}/6)F-q_1G_m-q_1 F_x/6-F_{xxx}/6-G_{m,xx}.
+\]
+In (i), $G_m$ is monic of degree $n$ and $\deg F_m\le n-1$, so
+\eqref{eq:alpha} gives $B=2g_1$. In (ii), $F_m$ is monic of degree $n$
+and $\deg G_m\le n$, giving $A=h^2+q_1/3$ and $B=f_1$.
+Eliminating $q_{1,x}$ and $q_0$ gives the two assertions.

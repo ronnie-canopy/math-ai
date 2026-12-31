@@ -1,0 +1,42 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 8.1 thm:hier
+Let $[P_m,L_3]=0$ with a nonsingular curve. Evolve the commuting pair by finitely many
+homogeneous Lax flows, so $\partial_{t_r}L_3=[\hat P_r,L_3]$ as in \eqref{eq:flows},
+$\partial_{t_r}P_m=[\hat P_r,P_m]$ and $t_1=x$. The time derivatives for additional
+indices mean the corresponding hierarchy derivations as in Theorem~\ref{thm:tau}. Then
+\begin{enumerate}
+\item[(i)] $u(\Dd(t))=u_0+\sum_rt_rU_r$. Here $U_1=(1,0,\dots,0)$, and $U_r=0$ if $3$ divides $r$.
+\item[(ii)] For every $r\ge1$ that is not divisible by $3$,
+\begin{equation}\label{eq:hier}
+f[r]=\partial_x\partial_{t_r}\log\tau=e_{r+1}-\sum_kc_{k,r}\,\wp_{1k}(u)=e_{r+1}+\partial_x\partial_{t_r}\log\sigma\Bigl(u_0+\sum_st_sU_s\Bigr).
+\end{equation}
+In particular
+\[
+q_1=3e_2+3\,\partial_x^2\log\sigma(u),\qquad q_0=\tfrac32e_3+\tfrac32\,\partial_x\partial_{t_2}\log\sigma(u),\qquad \partial_{t_2}=\partial_{u_2}+c_{1,2}\,\partial_{u_1} .
+\]
+\item[(iii)] If $m=3n+1$, then $c_{1,2}=e_3=0$, and $3e_2=s$ is the coefficient of $z^{2n}$ in $S_m$. If $m=3n+2$ and $s_*$ is the coefficient of $z^{2n+1}$ in $S_m$, then $c_{1,2}=\tfrac13s_*$, $e_2=-\tfrac19s_*^2$ and $e_3=-\tfrac4{81}s_*^3$, so that
+\[
+q_1=-3\wp_{11}-\tfrac13s_*^2,\qquad q_0=-\tfrac32\wp_{12}-\tfrac12s_*\wp_{11}-\tfrac2{27}s_*^3 .
+\]
+\end{enumerate}
+
+(i) Transport a common eigenfunction by $\partial_{t_r}\psi=\hat P_r\psi$ as in \cite{DGU2}.
+On jets these are compatible linear systems by the Lax equations and the commutation
+calculation in Theorem~\ref{thm:tau}. In particular the matrices $J$ are conjugate along
+the flows, and the finite divisor of the ratio of first coordinates is $\Dd(t)-\Dd(t^0)$.
+At infinity $(\hat P_r\psi)/\psi=\zeta^r+O(\zeta^{-1})$. Indeed the jet ratios have
+Laurent expansions there, and formally the monic cube root of $L_3$ acts on this branch
+by $\zeta$. To see this, divide by the exponential $e^{x\zeta}$ as in the shift proof of
+Theorem~\ref{thm:sigma}. On Laurent amplitudes the conjugated root has leading term
+$\zeta$, so the other factor in the difference of cubes has invertible leading term
+$3\zeta^2$. The negative part of $L_3^{r/3}$ contributes only negative powers.
+Thus the quotient has exponential factor $\exp\sum_r(t_r-t_r^0)\zeta^r$ times a unit.
+The residue computation in the proof of Theorem~\ref{thm:sigma}, now with $d\zeta^r=-r\kappa^{-r-1}d\kappa$, gives the shift $\sum_r(t_r-t_r^0)c_{k,r}$ of $u_k$. If $r=3j$, then $c_{k,r}$ is the residue at $P_\infty$ of $z^j\,du_k$. This differential has no other pole, so the residue is zero.
+
+(ii) The flows do not change the curve. Thus \eqref{eq:main1} holds at every regular time by the first-row argument,
+which needs no normalization of $S_m$ and includes $m=2$ by Proposition~\ref{prop:anyp}. Hence $\Omega(x)=\varphi_{2g}\,dz/\cF_y+\sum_k\wp_{1k}(u)\,du_k$. On the other hand, by Theorems~\ref{thm:conv} and~\ref{thm:tau}(iii),
+\[
+\Omega(x)=f\,dz=-\sum_{j\ge2}a_j\,\kappa^{j-4}\,d\kappa,\qquad a_{r+3}=f[r] .
+\]
+Comparing the coefficients of $\kappa^{r-1}\,d\kappa$ with \eqref{eq:expand} gives the first equality in \eqref{eq:hier}. The second follows from (i), since $\partial_x=\partial_{u_1}$ and $\partial_{t_r}=\sum_kc_{k,r}\partial_{u_k}$. The potentials are $q_1=3f[1]$ and $q_0=\tfrac32f[2]$. The coefficient of $\kappa^{-1}d\kappa$ gives $e_1=a_3=0$.
+
+(iii) Put $y=\kappa^{-m}Y$. If $m=3n+2$, then $Y^3+s_*\kappa Y=1+O(\kappa^4)$, so $Y=1-\tfrac13s_*\kappa+\tfrac1{81}s_*^3\kappa^3+O(\kappa^4)$, and $du_1=3\,d\kappa/(3Y^2+s_*\kappa+\cdots)$, $\varphi_{2g}\,dz/\cF_y=-3Y\kappa^{-2}d\kappa/(3Y^2+s_*\kappa+\cdots)$. Expanding gives the three constants. If $m=3n+1$, then $Y=1-\tfrac13s\kappa^2+O(\kappa^4)$, and the same computation gives $e_2=\tfrac13s$; there are no coefficients of weights one and three.

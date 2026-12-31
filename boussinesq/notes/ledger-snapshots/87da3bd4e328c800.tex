@@ -1,0 +1,97 @@
+% boussinesq_spectral_iv.tex Theorem 2.6 thm:exact
+Let $a>0$.
+\begin{enumerate}
+\item[(i)] Let $(q_1,p)\ne0$ be a smooth real pair with compact support in $(-a,a)$. For all different real $\lambda_1,\dots,\lambda_N$ the derivative at
+$(q_1,p)$ of the map from $C_c^\infty((-a,a),\R^2)$ to $G^N$ that takes the coefficients to the transfer matrices from $-a$ to $a$ at
+$\lambda_1,\dots,\lambda_N$ is onto.
+\item[(ii)] For every finite set of real numbers different from $0$ there are smooth real $q_1$, $p$ with support in $(-a,a)$ for which the set of the
+eigenvalues of $H$ is \emph{equal} to this set.
+\item[(iii)] Let $\mathfrak B$ be the Banach space of the real pairs $q_1\in C^1$, $p\in C^0$ with support in $[-a,a]$. The pairs in $\mathfrak B$ for which $H$ has no
+eigenvalue contain an open and dense subset of $\mathfrak B$. Let $(q_1,p)\ne0$ be as in (i), let $\lambda_1,\dots,\lambda_N$ be the eigenvalues of $H$, and let $\psi_{0,xx}(a)\ne0$ in the
+notation of Proposition~\ref{prop:cs}(i). Then in a neighborhood of $(q_1,p)$ in $\mathfrak B$ there are smooth submanifolds $M_1,\dots,M_N$ of codimension two through $(q_1,p)$, in general position, such that for every
+pair in this neighborhood the number of eigenvalues is the number of the $M_j$ that contain it. The eigenvalue that belongs to $M_j$ is close to $\lambda_j$.
+\item[(iv)] Let $F\subset\R$ and $S\subset\R\setminus\{0\}$ be finite and prescribe transfers $g_\lambda\in G$
+at $\lambda\in F$. There is a smooth real pair supported in $(-a,a)$ with these transfers and point spectrum
+exactly $S$ if and only if for every nonzero $\lambda\in F$,
+\[
+ \lambda\in S\quad\Longleftrightarrow\quad
+ g_\lambda e(\zeta)\in\C e(-\bar\zeta),\qquad e(s)=(1,s,s^2)^T,\quad \zeta=\zeta_+(\lambda).
+\]
+There is no restriction on the transfer at zero.
+\end{enumerate}
+
+(i) If $q_1$ and $p$ were real analytic on $(-a,a)$, they would vanish there, since they vanish near $\pm a$. So this is Proposition~\ref{prop:onto}(ii).
+
+\emph{A coordinate.} Let $\lambda\ne0$ be real. Near a point with $\beta\ne0$ let
+\[
+\gamma=\Bigl(\frac{\operatorname{Im}(\zeta^2D\bar\beta)}{|\beta|^2},\ \frac\alpha\beta\Bigr)\in\R\times\C=\R^3 .
+\]
+By the relation of Proposition~\ref{prop:cs}(i), $\operatorname{Re}(\zeta^2D\bar\beta)=\frac12k^2|\alpha|^2$. So $\gamma$ is a coordinate on the set of the lines spanned by
+$(D,\alpha,\beta)$, that is, by null vectors of $B_0$, and $D=0$ if and only if $\gamma=0$. For a pair in $\mathfrak B$, $\gamma=\gamma(\lambda)$ is a smooth function of $\lambda$ and of the
+pair, because the transfer matrix is analytic in $\lambda$ and in $(q_1,p)$. If $\gamma(\lambda_0)=0$, then $\partial_\lambda \gamma(\lambda_0)\ne0$: there $\alpha=0$,
+the derivative of the relation gives $\operatorname{Re}(\zeta^2D'\bar\beta)=0$, and $D'\ne0$ by Proposition~\ref{prop:cs}(ii), so
+$\operatorname{Im}(\zeta^2D'\bar\beta)\ne0$. The group $G$ acts transitively on the null lines. So by (i), for a pair as in (i) the derivative of
+$(\gamma(\lambda_1),\dots,\gamma(\lambda_N))$ with respect to the coefficients is onto $\R^{3N}$.
+
+\emph{Where eigenvalues can be.} The parts of Propositions~\ref{prop:scat} and~\ref{prop:cs} that are used here, $D=0$ at the eigenvalues, $D'\ne0$ there and the
+entire function $n$, hold with the same proofs for pairs in $\mathfrak B$. By Theorem~I.\ref{I-thm:ac}(vi) there is no
+eigenvalue with $|\lambda|>CM^3$, where $M$ is bounded on bounded subsets of $\mathfrak B$. If $n(0)=\psi_{0,xx}(a)\ne0$, then $n\ne0$ for small $|\zeta|$, also for all
+pairs close to the given one; so they have no eigenvalues close to $0$. On the remaining compact set of $\lambda$ the function $D$
+depends continuously on the pair.
+
+(ii) Let the set be $\{\lambda_1,\dots,\lambda_N\}$. If it is empty, take $q_1=p=0$. Otherwise let $w=(q_1,p)$ be a pair as in Theorem~\ref{thm:control}(iii), for which these numbers
+are eigenvalues. It is not zero, because $i\partial^3$ has no eigenvalue.
+
+\emph{Step 1: we can assume that $n(0)\ne0$.} Let $n(0)=0$. The jet of $\psi_0$ at $a$ is a null vector of $B_0$ with the third component $n(0)=0$. So its second component is zero too, and it is $v_1(1,0,0)^T$ with
+$v_1\ne0$. By (i) for the energies $0,\lambda_1,\dots,\lambda_N$ and the implicit function theorem in a suitable space of finite dimension, there is a smooth curve $w_\varepsilon=w+O(\varepsilon)$
+of pairs in $C_c^\infty((-a,a))$ for which the transfer matrices at $\lambda_1,\dots,\lambda_N$ do not change and that at $0$ is multiplied by $1+\varepsilon\mathsf Y+O(\varepsilon^2)$ from
+the left. Then $n(0)=i\varepsilon v_1+O(\varepsilon^2)\ne0$ for small $\varepsilon\ne0$, and $\lambda_1,\dots,\lambda_N$ are still eigenvalues.
+
+\emph{Step 2: the other eigenvalues can be removed.} Let $n(0)\ne0$, and let $\mu_1,\dots,\mu_r$ be the other eigenvalues of $H$; there are finitely many. Choose vectors
+$e_l\in\R^3$ that are not multiples of $\partial_\lambda \gamma(\mu_l)$. By (i) for the energies $\lambda_1,\dots,\lambda_N,\mu_1,\dots,\mu_r$ there is
+a smooth curve $w_\varepsilon$ as before, $w_0=w$, for which $\gamma(\lambda_j)$ stays zero for every $j$ and the derivative of $\gamma(\mu_l)$ at $\varepsilon=0$ is $e_l$. Near $(\mu_l,0)$,
+\[
+\gamma(\lambda)=(\lambda-\mu_l)\,\partial_\lambda \gamma(\mu_l)+\varepsilon\,e_l+O\bigl((|\lambda-\mu_l|+|\varepsilon|)^2\bigr),
+\]
+and the two vectors are linearly independent, so $|\gamma(\lambda)|\ge\delta(|\lambda-\mu_l|+|\varepsilon|)$ with $\delta>0$ for $\lambda$ close to $\mu_l$ and small $\varepsilon$. So for small $\varepsilon\ne0$
+there is no eigenvalue near $\mu_l$. Near $\lambda_j$ choose a real linear functional on $\R^3$ nonzero on $\partial_\lambda\gamma(\lambda_j)$ at $\varepsilon=0$.
+Applied to $\gamma$, it gives a scalar function strictly monotone in $\lambda$ on a fixed interval about $\lambda_j$ for all sufficiently small $\varepsilon$, by continuity of the derivative. Its zero stays at $\lambda_j$, excluding any other eigenvalue there. Elsewhere there is none for small $\varepsilon$ by the preceding paragraph and by compactness. So $w_\varepsilon$ has
+exactly the eigenvalues $\lambda_1,\dots,\lambda_N$.
+
+(iii) Let $\mathfrak B_0$ be the set of the pairs in $\mathfrak B$ with $n(0)\ne0$ and without eigenvalues. It is open, by compactness as above. It is dense: the pairs in $C_c^\infty((-a,a))$ that are not zero are dense in $\mathfrak B$, and
+by the two steps above with $N=0$ there are pairs of $\mathfrak B_0$ arbitrarily close to each of them.
+
+Let $(q_1,p)$ be as in the second statement. The derivative of $\gamma(\lambda_j)$ with respect to the pair is onto also on $\mathfrak B$. Let $\ell_j$ be a linear form on $\R^3$ with
+$\ell_j(\partial_\lambda \gamma(\lambda_j))=1$. For pairs near $(q_1,p)$ the equation $\ell_j(\gamma(\lambda))=0$ has a unique solution $\lambda$ near $\lambda_j$, a smooth function of the pair, and there is an
+eigenvalue near $\lambda_j$ if and only if the two remaining components of $\gamma$, along the kernel of $\ell_j$, vanish at this $\lambda$. The derivative of these two functions with respect to the pair, at $(q_1,p)$, is the
+projection along $\partial_\lambda \gamma(\lambda_j)$ to the kernel of $\ell_j$ of the derivative of $\gamma(\lambda_j)$. Together for all $j$ these derivatives are onto $\R^{2N}$. So the equations define
+submanifolds $M_j$ of codimension two in general position. By compactness there are no other eigenvalues for pairs close to $(q_1,p)$.
+
+(iv) The two lines in the condition are the free lines decaying at the left and the right, respectively.
+Thus the condition is necessary. To prove sufficiency, enlarge $F$ to include $S$ and zero, choosing compatible
+transfers at the added energies by the null-vector argument of Theorem~\ref{thm:control}(ii).
+Include also one unused nonzero energy with transfer equal to the identity. Its two free lines differ, and its
+free transfer has an eigenvalue of modulus greater than one. Thus a pair realizing the enlarged list by
+Theorem~\ref{thm:control}(i) is nonzero.
+
+\emph{The threshold with transfer fixed.} Write $T(\lambda)$ for the transfer across $(-a,a)$ in this proof
+and $g=T(0)$. The formula for $n$ in the proof of Proposition~\ref{prop:cs}(i) gives
+\[
+ e^{2a\zeta}n(\zeta)=(\zeta^2,\zeta,1)\,T(i\zeta^3)e(\zeta).
+\]
+If $g_{31}\ne0$, $n(0)\ne0$. Otherwise the nullity of the first column gives $g_{21}=0$. Pairing this
+column with the others and using $\det g=1$ shows that $g$ is upper triangular with diagonal
+$c,\bar c/c,1/\bar c$, where $c=g_{11}\ne0$. Hence
+\[
+ e^{2a\zeta}n(\zeta)=\zeta^2(c+\bar c/c+1/\bar c)+O(|\zeta|^3).
+\]
+The coefficient has modulus at least $|c|+1/|c|-1\ge1$. The remainder is uniform for nearby pairs with
+$T(0)=g$, by analytic dependence of the transfer. Thus for such pairs a fixed punctured neighborhood of
+zero contains no eigenvalue. Zero itself is never an eigenvalue by the free equation on the tails.
+
+Now list the eigenvalues outside $S$. All lie outside the enlarged $F$. By (i) at the union of the two lists
+we can keep the full transfers on $F$ fixed while moving the unwanted null lines in the transverse directions
+of Step 2 of (ii). Indeed the map to these transfers and the unwanted $\gamma$ coordinates has onto derivative,
+so restrict to a finite-dimensional space as in Step 1. The estimate in Step 2 removes the unwanted eigenvalues
+and the monotone coordinate there precludes additional ones near $S$. The uniform threshold exclusion just
+proved, the high-energy bound and compactness exclude all others.

@@ -1,0 +1,50 @@
+% bsq_7_odd_order.tex Theorem 3.8 thm:finitecount
+Let $H$ be as in Lemma~\ref{lem:odd}, and let $\gamma_L(E)$ be the least eigenvalue of $C_L(E)$.
+\begin{enumerate}
+\item[(i)] For almost every $E$ the multiplicity of the absolutely continuous spectrum is
+\[
+ d(G_-+G_+)=d(G_-)+d(G_+)-n .
+\]
+\item[(ii)] The set where $\limsup_{L\to\infty}\gamma_L>0$ has full Lebesgue measure, and all spectral measures are absolutely continuous on it.
+\item[(iii)] For $f\in C_c^\infty(\R)$ with spectral measure $\mu_f$, locally uniformly in $E$,
+\[
+ \mu_f\bigl([E-\tfrac1L,E+\tfrac1L]\bigr)\le\frac{C_f}{L\,\gamma_L(E)} ,
+\]
+and $L\gamma_L(E)\to0$ if $E$ is an eigenvalue.
+\end{enumerate}
+
+\emph{Mixed flux.} Let $z=E+i/L$, let $w$ be a jet in $V(z)$, and let $v\in\C^n$. Then
+\begin{equation}\label{eq:mixedflux}
+ |B(w,v)|^2\le C_E\,B(w,w)\,v^*G_-v ,
+\end{equation}
+and $|B(w,v)|^2\le-C_EB(w,w)\,v^*G_+v$ if $w$ is the jet of an element of $N_+(z)$. Indeed let $f,g$ be the solutions at $z$ and at $E$ with the jets $w,v$ at zero. By Lemma~\ref{lem:odd}(ii)
+$|B(f,g)'|=|fg|/L$, so on $[-L,0]$ the value $B(f,g)(0)$ differs from the mean by at most $\|f\|\|g\|/L$ with the norms of $L^2(-L,0)$. The mean has the same bound up to a constant, by the local jet estimate in the
+proof of Lemma~\ref{lem:odd}(iii). As $B(w,w)=\frac2L\int_{-\infty}^0|f|^2$, squaring gives \eqref{eq:mixedflux}.
+
+(i) Take $E$ as in Theorem~\ref{thm:acodd}(i). Suppose that $L_j\to\infty$, $v_j\to v$ and that $v_j^*G_-(E,L_j)v_j$ is bounded. For $w\in V_0$ choose $w_j\in V(E+i/L_j)$ with $w_j\to w$. Then $B(w_j,w_j)\to0$, and
+\eqref{eq:mixedflux} gives $B(w,v)=0$. So $v\in V_0^\perp$. In the same way bounded means on the right give $v\in U_0^\perp$, since $U_0$ is the radical of $B$ on the limit $U^\perp$ of the jets of $N_+(z)$.
+
+Conversely, for almost every $E$ there is one sequence $L_j$ along which the means are bounded on the unit balls of $V_0^\perp$ and of $U_0^\perp$. Let $\mathcal K_-$ be the matrix $\widetilde{\mathcal K}$ of
+\eqref{eq:rangeV}, for a replacement on the right, and $\mathcal K_+$ its counterpart for a replacement on the left. Work on a bounded interval where both replacements have simple real frequencies on the replaced tails, then take a countable cover. The ranges are $V_0^\perp$ and $U_0^\perp$ almost everywhere there. The trace $\operatorname{tr}(G_\pm\mathcal K_\pm)$ is $\pi$ times the mean
+of a spectral density over the unchanged half-line. So its integral over a bounded energy interval is bounded uniformly in $L$, and Fatou's lemma, applied to the sum of the two traces, gives the sequence, since $\mathcal K_\pm$ is bounded below on its range.
+
+By the min-max principle $d(G_-)\ge\dim V_0^\perp$. If one more eigenvalue were bounded along a sequence, a limit of orthonormal frames of eigenvectors would give more orthonormal vectors in $V_0^\perp$ than its dimension. So $d(G_-)=n-\dim V_0$, and likewise
+$d(G_+)=n-\dim U_0$ and $d(G_-+G_+)=\dim(V_0^\perp\cap U_0^\perp)$. This is $n-\dim V_0-\dim U_0$, because $V_0\cap U_0=0$. Theorem~\ref{thm:acodd}(iii) proves (i).
+
+(ii), (iii) By completing squares, $\gamma_L\ge c$ holds exactly if every unit vector is a sum $v_-+v_+$ with
+\[
+ v_-^*(1+G_-)v_-+v_+^*(1+G_+)v_+\le1/c .
+\]
+Since $V_0^\perp+U_0^\perp=\C^n$, the common sequence gives full measure in (ii).
+
+Let $P$ be the projection onto $V(z)$ along the jets of $N_+(z)$, $z=E+i/L$. We claim $\gamma_L\|P\|\le C$. Choose a unit vector $x$ with $\|Px\|=\|P\|=:p\ge1$ and put $w=Px$, $w'=w-x$. Then
+$B(w,w)-B(w',w')=2\operatorname{Re}B(w,x)-B(x,x)\le Cp$, and both terms on the left are nonnegative. Take a unit vector $v$ with $|B(w,v)|\ge cp$ and split it as above with cost $1/\gamma_L$. In
+\[
+ B(w,v)=B(w,v_-)+B(w',v_+)+B(x,v_+)
+\]
+the squares of the three terms are at most $Cp$ times the parts of the cost, by \eqref{eq:mixedflux}. So $c^2p^2\le C'p/\gamma_L$, which is the claim. By the formula for $G_H$ in the proof of Theorem~\ref{thm:acodd}(i),
+$\operatorname{Im}\langle f,(H-z)^{-1}f\rangle\le C_fp$, and the Poisson kernel is at least $L/2$ on $[E-\frac1L,E+\frac1L]$. This gives the bound in (iii). The imaginary part of the resolvent form tends to infinity at almost every point with respect to the singular part of $\mu_f$.
+Where $\limsup\gamma_L>0$ it is bounded along a sequence. This proves (ii).
+
+Let $E$ be an eigenvalue, $y$ an eigenfunction and $a$ its jet at zero. For a solution $g$ at $E$ with jet $v$ the flux $B(y,g)$ is constant. Averaging over the outer halves of the intervals gives
+$|B(a,v)|^2\le\frac CL\|y\|^2_{L^2(|x|\ge L/2)}\,v^*G_\pm v$. For $v=(1+G_\pm)^{-1}\mathbf Ba$ this yields $(\mathbf Ba)^*(1+G_\pm)^{-1}\mathbf Ba=o(1/L)$. Add the two.

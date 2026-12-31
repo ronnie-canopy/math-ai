@@ -1,0 +1,41 @@
+% bsq_7_odd_order.tex Proposition 3.14 prop:oddparity
+Let $H$ be as in Corollary~\ref{cor:onecoefficient} with $H/i$ real, $j=2m+1\ge3$, and $U$ an open interval.
+Suppose there is an open subinterval $J\subset U$ such that any polynomial of degree less than $m$ solving $Hp=0$ on any open subinterval of $J$ solves it throughout $U$.
+This holds for coefficients analytic on $U$ and always for $j=3$.
+
+In the real solution space at zero let $L,R$ be the spaces square integrable at the left and right ends, respectively. Put $C=L\cap R$ and $W=(L+R)^\perp$ using the flux form.
+Let $P$ consist of the elements of $W$ that are polynomials of degree less than $m$ on $U$, and put $d=\dim(C\cap P)$. The minimum multiplicity of zero under real changes $\mathcal M_j(g)$, $g\in C_c^\infty(U)$, is
+\[
+ \begin{cases}
+ d+1 & \text{if } W=C+P\ \text{and }\dim C-d\text{ is odd},\\
+ d & \text{otherwise}.
+ \end{cases}
+\]
+Arbitrarily small changes attain it. For $j=3$ they can simultaneously remove all other singular spectrum.
+
+For $m=1$ take $J$ where $H1$ never vanishes if $H1$ is not identically zero on $U$.
+For each change use the same notation for the new spaces. Polynomial solutions on $U$ are unchanged there and extend unchanged to both ends. Their pairings with the exterior spaces are unchanged by evaluation beyond the support on the respective sides. Thus $P$, $C\cap P$ and the form on $P$ are fixed.
+Also $C\subset W$ by isotropy, and
+\[
+ \dim W-\dim C=n-\dim L-\dim R
+\]
+is constant by transfer. Hence $W=C+P$ is invariant.
+
+Suppose this equality holds. Let $N$ be the radical of $P$. Since $L,R\subset P^\perp$, it contains $L\cap P$ and $R\cap P$, whose dimensions $a,b$ are fixed. Hence $a+b-d\le\dim N$.
+The form is nondegenerate on $P^\perp/N$, of dimension
+\[
+ n-\dim P-\dim N=\dim L+\dim R-d-\dim N ,
+\]
+and the images of $L,R$ there are isotropic of dimensions $\dim L-a$ and $\dim R-b$. Each is at most half the total, so $\dim N+d\le a+b$.
+Thus $N=L\cap P+R\cap P$, both images have half the dimension, and the signature is split. Their intersection is $(C+N)/N$, isomorphic to $C/(C\cap P)$.
+Along the straight path of changes evaluate all jets beyond the support on the right, so $P^\perp/N$ is fixed.
+The orthogonal graph argument in Corollary~\ref{cor:onecoefficient}(iv) makes $\dim C-d$ constant modulo two.
+
+Minimize $\dim C$ among arbitrarily small changes. If $\dim C>d$, choose $u\in C\setminus P$. Its $m$th derivative cannot vanish throughout $J$, since the polynomial there would solve the original equation on $U$ by hypothesis and hence agree with $u$ by uniqueness for the perturbed equation.
+On a smaller interval where $u^{(m)}$ never vanishes, the first variation in Corollary~\ref{cor:onecoefficient} gives
+\[
+ \bigl(v^{(m)}/u^{(m)}\bigr)'=0\qquad(v\in W).
+\]
+Thus $v$ differs from a multiple of $u$ by a polynomial there. Again this polynomial extends throughout $U$ by the hypothesis and uniqueness. Hence $W=\R u+P$, forcing both $W=C+P$ and $\dim C=d+1$. Together with the parity lower bound this proves the formula.
+
+For $j=3$ use the finite exceptional set in Corollary~\ref{cor:onecoefficient}, adjoining zero and minimizing the sum there with the selected jet fixed. The same variation identity holds by continuity across that point. A surviving nonzero energy $E$ would require a nonzero constant solution on a subinterval, impossible since $H1$ is purely imaginary. The final random changes preserve the upper bounds on these multiplicities.

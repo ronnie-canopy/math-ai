@@ -1,0 +1,80 @@
+% bsq_7_odd_order.tex Theorem 2.7 thm:oddcommute
+Let $H$ be as in Lemma~\ref{lem:odd}, $n=2k+1$. At distinct points $x_j$ prescribe positive integers
+$d_j$ with $\sum_jd_j\le k$. There are infinitely many distinct operators $H^\sharp$ of the same form,
+unitarily equivalent to $H$, with
+\[
+ \partial_x^r\partial_y^s G_{H^\sharp}(x_i,x_j,z)
+ =\partial_x^r\partial_y^s G_H(x_i,x_j,z)
+ \quad(0\le r<d_i,\ 0\le s<d_j,\ z\notin\R).
+\]
+Here derivatives are taken before evaluation. For one point $x_0$ with $d_0=k$ the construction
+at $\lambda=\mu+i\nu$, $\nu\ne0$, gives
+\[
+ (h_{n-2}^\sharp-h_{n-2})^{(2k-1)}(x_0)
+ =2in(-1)^k\binom{2k}{k}\nu ,
+\]
+with all lower derivatives of the difference zero.
+
+Choose the end $e$ at which the space of square integrable solutions of $Hf=\lambda f$ has dimension
+$k+1$. By Lemma~\ref{lem:odd}(iii) this is $+\infty$ if $(-1)^k\nu<0$ and $-\infty$ otherwise
+(the signs of the form reverse in the lower half-plane). The homogeneous conditions
+$f^{(r)}(x_j)=0$, $0\le r<d_j$, leave a nonzero solution.
+Use oriented integrals throughout:
+\[
+ Ig=\int_x^e\bar f g,\quad \tau=If=-B(f,f)/(2\nu),\quad b=f/\tau,\quad Ug=g-bIg .
+\]
+Then $\tau$ has constant sign, tends to zero at $e$ and has infinite absolute limit at the other end
+by self-adjointness. The local jet estimate of Lemma~\ref{lem:odd} on the unit interval toward $e$
+and the equation give $|f^{(l)}|\le C_l|\tau|^{1/2}$ at every order. Differentiating
+$\tau'=-|f|^2$ gives $|b^{(l)}|\le C_l|\tau|^{-1/2}$.
+
+For $g\in C_c^\infty$, $|Ug|^2=|g|^2+(|Ig|^2/\tau)'$ gives an isometry.
+For $v\in C_c^\infty$ its inverse is
+\[
+ g=v+f\int_x^{-e}\bar b v .
+\]
+Indeed this $g$ is in $L^2$, and multiplying the integral by $\tau$ gives $Ig$ by differentiation
+and the limit at $e$. Thus $U$ extends to a unitary. The inverse takes tests into $W^{n,2}$ by
+the local jet estimate integrated toward $e$. Also $Ug\in W^{n,2}$ for tests $g$:
+the only tail is a multiple of $b$ at $-e$. There $b$ is square integrable by
+$(1/\tau)'=|b|^2$. For derivatives use
+\[
+ |b^{(l)}(x)|^2\le C_l|\tau(x)|^{-2}\sum_{j=0}^l |f^{(j)}(x)|^2
+ \le C'_l\int_{J_x}|b(y)|^2\,dy ,
+\]
+where $J_x$ is the unit interval toward $e$ and $|\tau(y)|\le|\tau(x)|$ there.
+
+We construct the differential expression directly. Integration by parts gives
+$I(Hg)=\bar\lambda Ig-iB(g,f)$ for tests and also for $g=f$.
+For a differential expression $P$ set $C_Pg=P(bIg)-(Pb)Ig$.
+This is local of order at most $\operatorname{ord}P-1$ by $(Ig)'=-\bar f g$.
+Choose $P$ recursively by
+\[
+ Pg-C_Pg=Hg+ibB(g,f).
+\]
+Matching coefficients downwards determines them uniquely, starting with $i$ at order $n$.
+All are smooth bounded with bounded derivatives since the products $b^{(l)}\bar f^{(j)}$ are.
+At order $n-1$ the terms $ib\bar f$ cancel. At order $n-2$ the left side contributes,
+besides the coefficient of $P$, $i(nb'\bar f+(n-1)b\bar f')$, and the right contributes
+$h_{n-2}-ib\bar f'$. Thus
+\[
+ h_{n-2}^\sharp=h_{n-2}-in(b\bar f)' .
+\]
+Now $PUg-UHg=(\bar\lambda b-Pb)Ig$. Taking $g=f$ gives $Pb=\bar\lambda b$ since $Uf=0$
+as a pointwise identity. Hence $PU=UH$ on tests. On $W^{n,2}$ the operator $P$ is closed by
+relative boundedness of its lower terms. It contains $UHU^{-1}$ by the core property.
+Since $U^{-1}$ takes tests into $W^{n,2}$, $P$ is symmetric on tests, hence on $W^{n,2}$ by density.
+Thus $P=UHU^{-1}=H^\sharp$.
+
+Write $E$ for the vector of the prescribed evaluations. We have $EU=E$ on tests by the zeros of $b$.
+The graph norms give boundedness of $U$ and its inverse on $W^{n,2}$, hence by interpolation on $W^{k,2}$,
+where $E$ is continuous. By duality $U^*E^*=E^*$ in $W^{-k,2}$.
+Both resolvents map $W^{-k,2}$ to $W^{n-k,2}$ by interpolation between the $L^2\to W^{n,2}$
+bound and its dual. Thus conjugation preserves $E(H-z)^{-1}E^*$, the asserted matrix.
+
+At a zero of order $l$, the first nonzero derivative of $h_{n-2}^\sharp-h_{n-2}$ has order $2l-1$
+and equals $-in\binom{2l}{l}|f^{(l)}|^2/\tau$ there. Necessarily $l\le k$ since $B(f,f)\ne0$.
+For $l=k$ only the central entry $(-1)^k$ of the antidiagonal contributes to $B(f,f)$, giving the formula.
+For several points iterate at fixed $\lambda$. At any one prescribed point the first nonzero derivatives
+of the increments all have the same imaginary sign. In every finite sum the lowest such order survives,
+so no two iterates agree.

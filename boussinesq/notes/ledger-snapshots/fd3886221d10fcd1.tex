@@ -1,0 +1,43 @@
+% bsq_7_odd_order.tex Theorem 4.18 thm:gaptaylor
+In Theorem~\ref{thm:zeroslope} suppose $S\ge\delta I$ for some $\delta>0$. Near zero $H$ has purely absolutely continuous spectrum almost surely. There are strictly positive numbers $C_j$, $j\ge0$, with $C_0=\mathbb E G(0)^m/(2(r!)^2)$, such that
+\[
+ \operatorname{Im}\mathbb E\,G_H(0,0,ih)=\sum_{j\ge0}(-1)^j C_j h^j,\qquad
+ \pi\,\frac{d\nu}{dE}(E)=\sum_{j\ge0}(-1)^j C_{2j} E^{2j}
+\]
+for small $h>0$ and small real $E$, with convergent series. In particular the density has a strict local maximum at zero and
+\[
+ \nu((-h,h))=\frac{2C_0}{\pi}h-\frac{2C_2}{3\pi}h^3+O(h^5).
+\]
+
+Put $s=(-1)^r$, $c=1/(r!)^2$, $W=G^r$ and $\tau=\log(y_+/y_-)$ as in Step~2 above. Thus $\tau'=1/G$. The gap and the form bound on the potential give $0<c_1\le G\le c_2$: compare the form of $S$ with the $H^1$ norm squared in the evaluation formula of Corollary~\ref{cor:formthreshold}. The positive solutions $y_\pm$ have uniformly bounded logarithmic derivatives by comparison with $y''=\|Q\|_\infty y$.
+
+\emph{A positive kernel.} Use the norm $\|e^{s\beta x}u\|_2$ with $0<\beta<1/(2c_2)$. In this space the inverse of $L_N$ is $-K$, where
+\[
+ K(x,t)=cW(x)W(t)
+ \begin{cases}
+ B(e^{-|\tau(x)-\tau(t)|}),&s(x-t)\ge0,\\
+ 1-B(e^{-|\tau(x)-\tau(t)|}),&s(x-t)<0,
+ \end{cases}
+ \quad B(u)=1-r\int_0^1(1-v)^{r-1}(1-uv)^r\,dv .
+\]
+Indeed the homogeneous columns are the jets of $We^{p\tau}$ for $-r\le p\le r$. After dividing each column by $e^{p\tau}$ their matrix and its inverse are uniformly bounded, by the logarithmic derivative bounds and the separation $1/G$. In these scaled coordinates $b_p$ the equation $L_Nu=f$ reads
+\[
+ b_p'=(p/G)b_p+a_{r+p}Wf,\qquad u=W\sum_p b_p ,
+\]
+by expansion of the causal kernel in Theorem~\ref{thm:prescribed}. Integrate from $-\infty$ for $p<0$ and from $+\infty$ for $p>0$. For $p=0$ integrate from $s\infty$, as dictated by the weight. This gives $-K$ since $a_r=sc$ and
+\[
+ B(u)=-\sum_{p=1}^r(a_{r+p}/a_r)u^p
+\]
+by the binomial theorem and integration. Thus $0<B(u)\le B(1)=1/2$ for $0<u\le1$. In particular $K$ is continuous and strictly positive. Its conjugate $e^{s\beta(x-t)}K(x,t)$ is bounded by $C e^{-\beta|x-t|}$.
+
+\emph{Choice of boundary value.} For small $h>0$ the weighted inverse of $L_N-h$ agrees on compactly supported data with the ordinary inverse. To see this, replace $f$ in the coordinate equations by $f+hu$ and solve the central equation first:
+\[
+ b_0'-hscW^2 b_0=scWf+hscW^2\sum_{p\ne0} b_p .
+\]
+In both norms its scalar inverse integrates from $s\infty$ and has norm at most $C/h$ by exponential decay of the integrating factor in that direction of propagation. The other scalar inverses have norm at most $C$ in both norms. Hence, after substitution for $b_0$, the equations for the remaining coordinates give a contraction with constant $Ch$ in the sum of the two norms. The solution belongs to both spaces, and the jet equations give the required domain regularity. This proves the agreement.
+
+\emph{Expansion.} Since $H=iL_N$, the upper half-plane resolvent at $ih$ now has kernel
+\[
+ i\sum_{j\ge0}(-h)^j K^{j+1}(x,t),
+\]
+where powers denote composition. The conjugated kernel bound gives locally uniform convergence for complex $h$ near zero, uniformly in the sample, by the $L^1$ and $L^\infty$ bounds on the exponential. Analytic continuation from positive $h$ gives the resolvent for $\operatorname{Re}h>0$ in this disk. The resulting boundary values give absolute continuity there by inversion on compactly supported test functions and density. Taking $C_j=\mathbb E K^{j+1}(0,0)>0$ and then $h=-iE$ in the continued kernel gives the two series by Stieltjes inversion.

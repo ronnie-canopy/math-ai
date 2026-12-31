@@ -1,0 +1,61 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 12.7 thm:cubicform
+Let $p=3$ and let $\mathcal A$ be as above and saturated.
+\begin{enumerate}
+\item[(i)] $\mathcal A$ has a basis $1,\omega,\theta$ over $\C[L_3]$ with
+$\omega\theta\in\C[L_3]$, and then, for some $a,b,c,d\in\C[z]$,
+\[
+ \omega\theta=-ad,\qquad \omega^2=-ac-b\omega+a\theta,\qquad
+ \theta^2=-bd-d\omega+c\theta .
+\]
+The form $f_{\mathcal A}(X,Y)=aX^3+bX^2Y+cXY^2+dY^3$ is determined by
+$\mathcal A$ up to the action of $GL_2(\C[z])$, and its discriminant is
+$\det\operatorname{Tr}(h_ih_k)$.
+\item[(ii)] Let $P=e+X\omega+Y\theta$ with $e,X,Y\in\C[L_3]$ and
+$\cF_P(z,y)=\det(y-J_P)$. Then
+$\operatorname{disc}_y\cF_P=f_{\mathcal A}(X,Y)^2\operatorname{Disc}f_{\mathcal A}$.
+If $f_{\mathcal A}(X,Y)\ne0$, then
+$\dim_\C\mathcal A/\C[L_3,P]=\deg f_{\mathcal A}(X,Y)$. In particular
+$\mathcal A=\C[L_3,P]$ exactly when $f_{\mathcal A}(X,Y)$ is a nonzero constant.
+\item[(iii)] $f_{\mathcal A}(X,Y)(z_0)=0$ exactly when $\ker(L_3-z_0)$
+contains two linearly independent eigenfunctions of $P$ with the same
+eigenvalue $y_0$. Then $\adj(y_0-J_P)=0$ at $z_0$, so the Green numerator
+of the pair $(L_3,P)$ vanishes at $(z_0,y_0)$, as in
+Proposition~\ref{prop:singular}(iv).
+\item[(iv)] For $\mathcal A=\C[L_3,P_m]$ with the normalization of
+Section~\ref{sec:bsq}, $\omega=P_m$, $\theta=P_m^2+S_m(L_3)$ is such a basis,
+and $f_{\mathcal A}(X,Y)=X^3+S_mXY^2-T_mY^3$.
+\end{enumerate}
+
+(i) If $\omega\theta=n+s\omega+t\theta$, replace $\omega,\theta$ by
+$\omega-t,\theta-s$. Write $\omega^2=n_1-b\omega+a\theta$ and
+$\theta^2=n_2-d\omega+c\theta$. The coefficients of $(\omega^2)\theta=
+\omega(\omega\theta)$ and $\omega\theta^2=(\omega\theta)\theta$ give the
+three constants without division. This is the argument of Delone and Faddeev,
+as refined by Gan, Gross and Savin, in the form of \cite[Theorem~9,
+(10)--(11)]{BST}; it uses nothing about the base ring. As there, for
+$r=X\omega+Y\theta$, $1\wedge r\wedge r^2=f_{\mathcal A}(X,Y)\,
+1\wedge\omega\wedge\theta$, which gives the invariance, and the discriminant
+is a polynomial identity in $a,b,c,d$ \cite[Proposition~10]{BST}.
+
+(ii) By the proof of Proposition~\ref{prop:tracegreen}(ii) the
+characteristic polynomials of $J_P$ and of multiplication by $P$ agree, so
+$\operatorname{disc}_y\cF_P=\det\operatorname{Tr}(P^{i+k})_{i,k=0}^2$. The
+change from $1,\omega,\theta$ to $1,P,P^2$ has determinant
+$f_{\mathcal A}(X,Y)$ by the wedge identity, since $e$ does not change
+$1\wedge P\wedge P^2$. The length of the torsion module
+$\mathcal A/\C[L_3,P]$ is the degree of this determinant.
+
+(iii) The map $\mathcal A/(L_3-z_0)\mathcal A\to\operatorname{End}
+\ker(L_3-z_0)$ is injective. Indeed, if $c_1+c_2\omega+c_3\theta$ with
+$c_i\in\C$ annihilates the kernel, right division by $L_3-z_0$ leaves a
+remainder of order at most two that annihilates three independent solutions,
+hence zero. Saturation puts the quotient in $\mathcal A$, and freeness gives
+$c_i=0$. So $P$ in this three-dimensional algebra and the matrix $J_P(z_0)$
+have the same minimal polynomial. Its degree is below three exactly when
+$1,P,P^2$ are dependent there, that is when $f_{\mathcal A}(X,Y)(z_0)=0$,
+and for a $3\times3$ matrix exactly when some eigenvalue $y_0$ has two
+independent eigenvectors, that is when $\adj(y_0-J_P)=0$.
+
+(iv) The powers $1,P_m,P_m^2$ have orders distinct modulo three and span
+$\C[L_3,P_m]$ by Theorem~\ref{thm:wronsk}. So $P_m(P_m^2+S_m)=T_m$, and the
+coefficients are read off.

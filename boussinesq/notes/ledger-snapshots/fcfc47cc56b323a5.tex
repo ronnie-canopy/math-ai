@@ -1,0 +1,63 @@
+% bsq_2_floquet_three_point.tex Proposition 4.6 prop:twopole
+The set $\mathfrak S_3$ is $I=\{\lambda\in\R:\ \Delta(\lambda^2)>0\}$ without finitely many points, at which multipliers
+coincide. Here $\Delta$ is the cubic polynomial
+\begin{align*}
+ \Delta(t)=&-1728t^3+6912(3\kappa^3+g_2\kappa+2g_3)t^2+1024(3\kappa^2-g_2)^3C(\kappa)\\
+ &-256\bigl(g_2^3-18g_2^2\kappa^2+108g_2g_3\kappa-27g_2\kappa^4+108g_3^2-540g_3\kappa^3+324\kappa^6\bigr)t .
+\end{align*}
+\begin{enumerate}
+\item[(i)] In case (a) $I$ is $(-\lambda_2,-\lambda_1)\cup(\lambda_1,\lambda_2)$ with
+$0<\lambda_1<\lambda_2$ if $\kappa\le\kappa_0$. If $\kappa>\kappa_0$ there is a third interval $(-\lambda_0,\lambda_0)$, and
+$\lambda_0<\lambda_1$.
+\item[(ii)] In case (b) $I$ is an interval $(-\lambda_0,\lambda_0)$ if $\kappa>-\kappa_0$, and
+empty if $\kappa\le-\kappa_0$.
+\end{enumerate}
+In particular the multiplicity of the spectrum does not depend on $s$ and is preserved by the Boussinesq flow.
+
+\emph{The curve.} Let $\phi(x)=e^{(\zeta(a)+X)x}\sigma(a-x)/(\sigma(a)\sigma(x))$. By \cite[(5.2)--(5.5)]{Smi}, with
+$c,k,b$ there equal to $\kappa,X,-\frac23b$, for generic $\lambda$ the three Floquet solutions are combinations of
+$\phi(x+c-s)$ and $\phi(x+c+s)$, where
+\[
+ X^2=\wp(a)-\kappa,\qquad -i\lambda=4X^3+6\kappa X-2\wp'(a),\qquad \rho=e^{\zeta(a)+X-2\zeta(1/2)a}
+\]
+is the multiplier. Put $X=iy$ and $w=-i\wp'(a)$. Then $w^2=-C(\kappa-y^2)$ and $\lambda=4y^3-6\kappa y+2w$, or, without $w$,
+\begin{equation}\label{eq:twopolecurve}
+ -8\lambda y^3-4(3\kappa^2-g_2)y^2+12\kappa\lambda y+\lambda^2+4C(\kappa)=0 .
+\end{equation}
+For $\lambda\ne0$ this cubic in $y$ determines $w$ as well. Its discriminant is $\Delta(\lambda^2)$. For large $|\lambda|$ the
+three points have $a\to0$, $X\sim1/a$ and $\log\rho\sim2/a$ with $(2/a)^3\sim-i\lambda$, so the multipliers are distinct
+except at isolated points.
+
+\emph{Real points.} If $\lambda$ is real, the map $(y,w)\mapsto(\bar y,\bar w)$ acts on the solutions of
+\eqref{eq:twopolecurve}. It is $(a,X)\mapsto(-\bar a,-\bar X)$ and takes $\rho$ to $1/\bar\rho$. So $|\rho|=1$ at a real
+point. At a nonreal point $|\rho|=1$ would give two equal multipliers. Hence, if the multipliers are distinct,
+$\lambda\in\mathfrak S_3$ exactly when the three roots $y$ are real and different, that is $\Delta(\lambda^2)>0$. As $\Delta(t)\to-\infty$ for $t\to\infty$, the set $I$ is bounded,
+and it contains finitely many coincidences.
+
+\emph{Case} (a). Here $C(\kappa)>0$. The real points with $e_2\le\kappa-y^2\le e_1$ form two ovals, one for each sign of $y$. They
+are exchanged by $(y,w)\mapsto(-y,-w)$, which changes the sign of $\lambda$. The image of an oval under $\lambda$ is a compact
+interval, and each of its values is taken at least twice on the oval, with multiplicity. As $\lambda$ has degree three on the
+curve, the two images are disjoint. So they are $\pm[\lambda_1,\lambda_2]$ with $\lambda_1>0$. Over the interior of these
+intervals the third root is real too, and at an endpoint two of three real roots become nonreal. So $\lambda_1^2$ and
+$\lambda_2^2$ are zeros of $\Delta$ with a change of sign, hence simple, and $\Delta>0$ between them. The leading
+coefficient of $\Delta$ is negative. So the third zero is less than $\lambda_1^2$, and it has the sign of
+$\Delta(0)$, which is that of $\kappa-\kappa_0$. This is (i).
+
+\emph{Case} (b). Now $\kappa<0$. Divide $y$ by $|\kappa|^{1/2}$ and $\lambda$ by $|\kappa|^{3/2}$, so that $\kappa=-1$, with
+$g=g_2/\kappa^2$ and $h=g_3/|\kappa|^3$ in place of $g_2,g_3$. As $\kappa<e_3$, $C(\kappa)<0<C'(\kappa)$, that is $g-4<h$ and
+$g<12$. Also $h^2<(g/3)^3$. The coefficients of $t^2$, $t$, $1$ in $\Delta$ are
+\[
+ 6912(2h-3-g),\qquad -256B,\qquad 1024(3-g)^3(g-4-h),
+\]
+$B=g^3-18g^2-27g+324+(540-108g)h+108h^2$. Let $g\le3$, that is $\kappa\le-\kappa_0$, and $\gamma=(g/3)^{1/2}\le1$. Then
+$2h\le2$, $B$ is increasing in $h\ge-\gamma^3$, and
+\[
+ B|_{h=-\gamma^3}=27(1-\gamma)^2(2+\gamma)(6+9\gamma+12\gamma^2+5\gamma^3)\ge0 .
+\]
+So $\Delta(t)<0$ for $t>0$. Let $3<g<12$. The discriminant of $\Delta$ is a positive number times
+\[
+ (g^3-27h^2)\,(243-54g-g^2+72h)^3,
+\]
+and the last factor is larger than $(g-3)(15-g)>0$ before it is cubed. So $\Delta$ has three simple real zeros, none of them
+zero because $\Delta(0)>0$. Their signs are constant on the connected set $3<g<12$, $g-4<h<(g/3)^{3/2}$. At $g=4$,
+$h=\frac12$ the coefficients of $\Delta$ have the signs $-,-,-,+$, so exactly one zero is positive. This is (ii).

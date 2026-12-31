@@ -1,0 +1,24 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 6.1 thm:formal
+There is exactly one pair of formal series
+\begin{equation}\label{eq:series}
+3f=\sum_{k\ge1}a_k\zeta^{-k},\quad 3h=\sum_{k\ge1}b_k\zeta^{-k},\qquad \zeta^3=z,\quad a_1=0,\ a_2=1,\ b_1=1,
+\end{equation}
+that satisfies \eqref{eq:system}. The $a_k$ and $b_k$ are differential polynomials in $q_0,q_1$ with rational coefficients, homogeneous of weights $k-2$ and $k-1$. They are given without integrations by $a_{k+1}=\tfrac13(A_k+2B_k)$ and $b_k=\tfrac13(B_k-A_k)$ for $k\ge2$, where
+\begin{align}
+A_k&=\sum_{i=2}^{k-1}b_ib_{k+1-i}+\sum_{i=2}^{k-1}\Bigl(\tfrac13q_1a_ia_{k+1-i}+\tfrac13a_ia_{k+1-i,xx}-\tfrac14a_{i,x}a_{k+1-i,x}\Bigr),\label{eq:Ak}\\
+B_k&=\tfrac13S^{\circ}_{k-1}-\sum_{i=3}^{k}a_ib_{k+2-i},\label{eq:Bk}
+\end{align}
+and $S^\circ_{k-1}$ is the coefficient of $\zeta^{-(k-1)}$ in $S[3f,3h]+3z\cdot3f\cdot3h$. Moreover
+\begin{equation}\label{eq:ident}
+a_{3j+1}=\hat f_j^{(1)},\quad a_{3j+2}=\hat f_j^{(2)},\quad b_{3j+1}=\hat g_j^{(1)},\quad b_{3j+2}=\hat g_j^{(2)},\quad a_{3j}=b_{3j}=0 .
+\end{equation}
+
+\emph{Uniqueness and recursion.} By homogeneity \eqref{eq:system} is equivalent to $\alpha[3f,3h]=3f$ and $S[3f,3h]=-3$. The coefficient of $\zeta^{-(k+1)}$ in the first equation is $2b_k+A_k=a_{k+1}$, because $a_1=0$ and $b_1=1$. The term $-3z\cdot3f\cdot3h$ contributes $-3(a_{k+1}+b_k+\sum_{i=3}^ka_ib_{k+2-i})$ to the coefficient of $\zeta^{-(k-1)}$ in the second equation, so $a_{k+1}+b_k=B_k$ for $k\ge2$. The sums $A_k$ and $B_k$ contain only $a_i$ with $i\le k$ and $b_i$ with $i\le k-1$. The two linear equations have determinant $3$ and the stated solution. For $k=1$ both equations hold by the choice of $a_2$ and $b_1$. The weights follow by induction.
+
+\emph{Existence.} Let $\omega=e^{2\pi i/3}$, $\Omega=\diag(1,\omega,\omega^2)$, $D=\diag(1,\zeta,\zeta^2)$ and $V=(\omega^{(i-1)(j-1)})_{i,j}$. With $w=DVv$, the equation $w'=Uw$ becomes $v'=(\zeta\Omega+B)v$, where $B$ is a polynomial in $\zeta^{-1}$ without constant term whose coefficients are linear in $q_1$ and $\tfrac12q_{1,x}+q_0$. There are formal series $T=1+\sum_{k\ge1}T_k\zeta^{-k}$, with $T_k$ zero on the diagonal, and $\Lambda=\sum_{k\ge1}\Lambda_k\zeta^{-k}$, with $\Lambda_k$ diagonal, such that $T'+T(\zeta\Omega+\Lambda)=(\zeta\Omega+B)T$. Indeed, the coefficient of $\zeta^{-k}$ reads
+\[
+[T_{k+1},\Omega]=\sum_{i\ge1}B_iT_{k-i}-\sum_{i\ge1}T_{k-i}\Lambda_i-T_k',
+\]
+and since the entries of $\Omega$ are distinct, its off-diagonal part determines $T_{k+1}$ and its diagonal part determines $\Lambda_k$, both as differential polynomials. Put $\Pi_j=DVT\,E_{jj}\,T^{-1}V^{-1}D^{-1}$. Since $E_{jj}$ commutes with $\zeta\Omega+\Lambda$, we get $\Pi_j'=[U,\Pi_j]$. Also $\Pi_j^2=\Pi_j$ and $\tr\Pi_j=1$. Only the algebraic implication in Theorem~\ref{thm:nonlin} is needed here. Namely $\Pi_1-\tfrac13=J(f,h)$ by the commutator, so $E_1=E_2=0$ before we read off $S$ from the determinant. Thus $f=(\Pi_1)_{13}$ and $h=\tfrac12((\Pi_1)_{12}+(\Pi_1)_{23})$ satisfy \eqref{eq:system} and $E_1=E_2=0$. Their leading terms are those for $T=1$, namely $\tfrac13\zeta^{-2}$ and $\tfrac13\zeta^{-1}$. So this is the solution \eqref{eq:series}.
+
+\emph{Identification.} The equations $E_1=E_2=0$ are linear and contain only integral powers of $z$. So they hold separately for the parts of $(f,h)$ with exponents $k\equiv0,1,2\pmod3$. For each part they are the Boussinesq recursion in $j$. The starting values are $(a_1,b_1)=(0,1)$ for the first class and $(a_2,b_2)=(1,0)$ for the second, because $b_2$ has weight one and there is no differential polynomial of weight one. The third class starts with $a_{3,x}=b_{3,x}=0$. A differential polynomial of positive weight whose derivative is zero vanishes. So all integration constants are zero in the first two classes, and $a_{3j}=b_{3j}=0$ for all $j$ in the third. This gives \eqref{eq:ident}.

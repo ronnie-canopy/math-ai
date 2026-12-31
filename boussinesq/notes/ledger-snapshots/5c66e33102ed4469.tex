@@ -1,0 +1,57 @@
+% boussinesq_spectral_i.tex Theorem 4.7 thm:higher
+Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}. For each integer $j\ge0$ put
+\[
+D_j(R)=\sum_{2\le k<3j+3}\bigl(\varphi_k^++(-1)^j\varphi_k^-\bigr)\,\frac{R^{\,j+1-k/3}}{j+1-k/3}.
+\]
+Then for every $x$,
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda^j\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda-D_j(R)\Bigr]=-d_{3j+3}(x).
+\]
+For $j=0$ this recovers the limit in Theorem~\ref{thm:trace}(ii), since $D_0=0$ and $d_3=-\frac23p$. For $j=1$,
+$D_1(R)=\frac{\sqrt3}{4\pi}q_1R^{4/3}-\frac{\sqrt3}{12\pi}q_1^2R^{2/3}$, and by Lemma~\ref{lem:d8}
+\[
+\lim_{R\to\infty}\Bigl[\int_{-R}^R\lambda\,(\xi-\xi_0)\,d\lambda-D_1(R)\Bigr]
+=-\frac{108p^2+16q_1^3+60q_1q_{1,xx}+45q_{1,x}^2+12q_{1,xxxx}}{324}.
+\]
+For $j=2$, $D_2(R)=\frac{\sqrt3}{2\pi}\bigl(-\frac32d_5R^{4/3}+3d_7R^{2/3}\bigr)$ with $d_7$ from
+Lemma~\ref{lem:d8}, and the limit is
+\[
+\begin{aligned}
+-d_9=\tfrac1{162}\bigl(&36p^3+16pq_1^3+60pq_1q_{1,xx}+45pq_{1,x}^2+12pq_{1,xxxx}+80p_xq_1q_{1,x}+28p_xq_{1,xxx}\\
+&+36p_{xx}q_1^2+52p_{xx}q_{1,xx}+48p_{xxx}q_{1,x}+24p_{xxxx}q_1+4p_{xxxxxx}\bigr).
+\end{aligned}
+\]
+
+Fix $x$ and write $F(\mu)=\log G_H(x,x,\mu)-\log G_0(x,x,\mu)$ in the upper half-plane.
+For all sufficiently large $|\mu|$ there, $G_H/G_0=1+O(|\mu|^{-2/3})$ by Theorem~\ref{thm:boundary}(iv).
+Since $|\operatorname{Im}F|<\pi$, $F$ is then the principal logarithm of this ratio and extends continuously
+to both real tails by Theorem~\ref{thm:boundary}(iii).
+
+Fix such a large $R$ and let $\Gamma_R$ be the arc $\mu=Re^{i\theta}$, $0\le\theta\le\pi$.
+For $\varepsilon>0$ the function $\mu^jF(\mu+i\varepsilon)$ is holomorphic in a neighborhood of the closed
+upper half-disk of radius $R$. Thus
+\[
+\int_{-R}^R\lambda^j F(\lambda+i\varepsilon)\,d\lambda
+=-\int_{\Gamma_R}\mu^j F(\mu+i\varepsilon)\,d\mu .
+\]
+Take imaginary parts before letting $\varepsilon\downarrow0$. On the diameter the weight is real, so the
+imaginary part of the integrand is bounded by $\pi|\lambda|^j$ and tends almost everywhere to
+$\pi\lambda^j(\xi-\xi_0)$ by Lemma~\ref{lem:exp}. On the arc the convergence is uniform by continuity,
+including at the endpoints. Dominated convergence gives
+\[
+\pi\int_{-R}^R\lambda^j(\xi-\xi_0)\,d\lambda=-\operatorname{Im}\int_{\Gamma_R}\mu^jF(\mu)\,d\mu .
+\]
+By Theorem~\ref{thm:boundary}(iv), for every $K$, $F=\sum_{2\le k<K}b_k\zeta_+^{-k}+O(R^{-K/3})$ uniformly on the half
+circle, where $b_k=i^kd_k$ (since $\kappa=-i\zeta_+$). Take $K>3j+3$, so that the remainder contributes
+$O(R^{j+1-K/3})\to0$. On the half circle $z=-i\mu=Re^{i(\theta-\pi/2)}$, and with $\alpha=j+1-k/3$,
+\[
+\int_0^\pi(Re^{i\theta})^j\zeta_+^{-k}\,iRe^{i\theta}\,d\theta=iR^\alpha e^{i\pi k/6}\int_0^\pi e^{i\alpha\theta}d\theta=
+\begin{cases}R^\alpha e^{i\pi k/6}(e^{i\pi\alpha}-1)/\alpha,&\alpha\ne0,\\ i\pi\,i^{\,j+1},&k=3j+3.\end{cases}
+\]
+The terms with $\alpha<0$ tend to zero. Take imaginary parts and divide by $-\pi$. Since
+$e^{i\pi k/6}e^{i\pi\alpha}=(-1)^{j+1}e^{-i\pi k/6}$, a term with $\alpha>0$ contributes
+$(\varphi_k^++(-1)^j\varphi_k^-)R^\alpha/\alpha$, and the term with $k=3j+3$ contributes
+$-\operatorname{Re}(i^{j+1}b_{3j+3})=-d_{3j+3}$. For $j=1$, $d_3$ and $d_5$ enter only the even part, so
+$\varphi_k^+=\varphi_k^-$ for $k=3,5$, and $k=2,4$ give the two terms of $D_1$. For $j=2$ only the odd $k$ enter, and
+$\epsilon_3=0$, $\epsilon_5^\pm=-1$, $\epsilon_7^\pm=1$. The formula for $d_9$ comes from the recursion of
+\cite[Theorem 6.1]{Dpaper}, as in the proof of Lemma~\ref{lem:d8}.

@@ -1,0 +1,42 @@
+% boussinesq_spectral_i.tex Theorem 4.4 thm:trace
+Let $q_1$ and $p$ be as in Theorem~\ref{thm:boundary}, and $q_0=ip$. For every $x\in\R$:
+\begin{enumerate}
+\item[(i)] As $y\to\infty$,
+\[
+\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda
+=\tfrac23\,p(x)+\tfrac29\,(p_{xx}+q_1p)(x)\,y^{-2/3}+O(y^{-4/3}).
+\]
+\item[(ii)] As $R\to\infty$,
+\[
+\int_{-R}^{R}\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\,d\lambda
+=\tfrac23\,p(x)+\frac{\sqrt3}{3\pi}\,(p_{xx}+q_1p)(x)\,R^{-2/3}+O(R^{-4/3}).
+\]
+In particular $\lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23\operatorname{Im}q_0(x)$.
+\item[(iii)] As $y\to\infty$,
+\[
+y^{2/3}\int_\R\bigl(\xi(\lambda,x)-\xi_0(\lambda)\bigr)\Bigl(\frac{\lambda}{\lambda^2+y^2}-\frac{\lambda}{\lambda^2+64y^2}\Bigr)d\lambda
+=\tfrac14\,q_1(x)-\tfrac5{96}\,q_1(x)^2\,y^{-2/3}+O(y^{-4/3}).
+\]
+\end{enumerate}
+All remainders are uniform in $x$. The kernels in (i) and (ii) are even and that in (iii) is odd, so $p$ is
+determined by the even part of $\xi-\xi_0$ and $q_1$ by the odd part.
+
+(i) By \eqref{eq:exact} the integral is $y\operatorname{Im}\log(G_H/G_0)(x,x,iy)$. At $\lambda=iy$ we have $z=y$ and
+$\zeta_+=y^{1/3}>0$, and for large $y$ the difference of the two logarithms is the principal logarithm of the
+quotient. In \eqref{eq:logexp} the coefficients $a_4$ and $a_4^2$ are real, and $a_5=\frac{2i}3p$ and $c_5$ are
+purely imaginary. So $\operatorname{Im}\log(G_H/G_0)(iy)=\frac23p\,y^{-1}+\frac29(p_{xx}+q_1p)\,y^{-5/3}+O(y^{-7/3})$; the coefficient of $y^{-2}$ is real by Theorem~\ref{thm:boundary}(v).
+
+(ii) Let $e(\lambda)=(\xi-\xi_0)(\lambda)+(\xi-\xi_0)(-\lambda)$ for $\lambda>0$. Then $|e|\le2$, and by
+Corollary~\ref{cor:xi}(iii) $e(\lambda)=-\frac{2\sqrt3}{9\pi}(p_{xx}+q_1p)\lambda^{-5/3}+O(\lambda^{-7/3})$, so $e$ is
+integrable on $(0,\infty)$. The kernel in (i) is even, so the integral in (i) is
+$\int_0^\infty e(\lambda)\,y^2(\lambda^2+y^2)^{-1}d\lambda$, which tends to $\int_0^\infty e\,d\lambda$ by dominated
+convergence. Hence $\int_0^\infty e\,d\lambda=\frac23p(x)$, and
+$\int_{-R}^R(\xi-\xi_0)\,d\lambda=\frac23p(x)-\int_R^\infty e\,d\lambda$.
+
+(iii) Subtract the representations of Lemma~\ref{lem:exp} for $G_H$ and $G_0$, take real parts at $\mu=iy$ and at
+$\mu=8iy$, where $\operatorname{Re}(\lambda-\mu)^{-1}=\lambda/(\lambda^2+|\mu|^2)$, and subtract. The constants and the
+terms $\lambda/(1+\lambda^2)$ cancel. The remaining kernel is $O(y^2|\lambda|^{-3})$ and absolutely integrable, and the
+integral in (iii) is $y^{2/3}\bigl(\operatorname{Re}\log(G_H/G_0)(iy)-\operatorname{Re}\log(G_H/G_0)(8iy)\bigr)$. In
+\eqref{eq:logexp} with $\zeta_+=y^{1/3}$ the terms with $a_5$ and $c_5$ are imaginary, and the coefficient of
+$\zeta_+^{-6}$ is real, so $\operatorname{Re}\log(G_H/G_0)(iy)=\frac13q_1y^{-2/3}-\frac1{18}q_1^2y^{-4/3}+O(y^{-2})$.
+Since $8^{-2/3}=\frac14$ and $8^{-4/3}=\frac1{16}$, the difference is $\frac14q_1y^{-2/3}-\frac5{96}q_1^2y^{-4/3}+O(y^{-2})$.

@@ -1,0 +1,24 @@
+% bsq_10_removing_singular_spectrum.tex Proposition 4.2 prop:localremoval
+Let $H$ be as in Lemma~VII.\ref{VII-lem:odd} and $b<c$. Let $M_1,M_2,\dots$ be formally symmetric differential operators of order at most $n-2$, with smooth coefficients supported in $(b,c)$, such that the sum of the $C^m$ norms of all these coefficients is finite for every $m$. Let $t_1,t_2,\dots$ be independent and uniformly distributed in $[-1,1]$, and $H_t=H+\sum_jt_jM_j$.
+Let $F\subset\R$ be closed, and suppose that for every real $E\notin F$ and every $t$ the matrices $\partial_{t_j}T\,T^{-1}$, $j\ge1$, span the trace-free Lie algebra of the flux form at $c$ over $\R$, where $T$ is the transfer matrix of $H_t$ from $b$ to $c$ at $E$. Then for almost every $t$ the following hold.
+\begin{enumerate}
+\item[(i)] The singular spectral measures of $H_t$ are supported on $F$. If $F$ is finite, the singular spectrum consists of eigenvalues in $F$.
+\item[(ii)] The spectral measures of every $f\in L^2(\R)$ of compact support and of $\delta_x$ for every $x$ have densities in $L^s_{\rm loc}(\R\setminus F)$ for every $1\le s<2$.
+\item[(iii)] The absolutely continuous multiplicity is that of $H$ almost everywhere.
+\end{enumerate}
+
+Let $I\subset\R\setminus F$ be a compact interval. In the product topology $T$ and its derivatives in the $t_j$ are continuous in $(E,t)$. So near each $(E,t)$ finitely many $j$ suffice to span, and by compactness of $I\times[-1,1]^{\mathbb N}$ one finite list, say $1\le j\le N$, suffices everywhere.
+
+For $z=E+iy$ with $E\in I$ and $0<y\le1$ let $V_c(z)$ be the space of the jets at $c$ of the solutions of $H_tu=zu$ that are square integrable at $-\infty$, and $U_c(z)$ that of the solutions at $\bar z$ that are square integrable at $+\infty$. In a basis in which the form at $c$ is $\pm(|a|^2-|b|^2)$, with $a\in\C^k$ and $b\in\C^{k+1}$, they give contractions $X,Y$ of $\C^k$ into $\C^{k+1}$ as in \cite{Lead}. (For the lower sign replace $H_t$, $I$, $F$ by their negatives.) Put $S=1-Y^*X$. All coefficient jets of the perturbation vanish at both endpoints, and the exterior equations are unchanged. Thus
+$Y$ and the corresponding contraction $X_0$ at $b$ do not depend on $t$. Apply \cite[Proposition~\ref{L-lead:prob}]{Lead} to the parameters $t_1,\dots,t_N$, where the compact space $\mathcal Z$ consists of the points $(E+iy,t_{N+1},t_{N+2},\dots)$ with $E\in I$ and $0\le y\le1$. For $y=0$ the transfer matrix preserves the form and the span condition holds, and for $y>0$ the flux increases strictly. Hence
+\[
+ \mathbb P\{\|S(E+iy)^{-1}\|>1/h\}\le C_Ih^2,\qquad E\in I,\ 0<y\le1,\ 0<h<1 .
+\]
+For $1<s<2$ the means of $\|S^{-1}\|^s$ are therefore bounded, and by Fatou's lemma, for almost every $t$ the integrals of $\|S(E+iy)^{-1}\|^s$ over $I$ are bounded along a sequence $y\downarrow0$. By \cite[Lemma~\ref{L-lead:res}]{Lead}
+\begin{equation}\label{eq:pureresolvent}
+ |\langle f,(H_t-z)^{-1}f\rangle|\le C\Bigl(\int|f|\,dx\Bigr)^2\bigl(1+\|S(z)^{-1}\|\bigr),
+\end{equation}
+where $C$ depends only on $I$, $t$ and a bounded interval that contains the support of $f$. By Stieltjes inversion and weak compactness the spectral measure of $f$ has a density in $L^s$ on the interior of $I$. For $\delta_x$ approximate the point mass by nonnegative smooth functions of integral one supported near $x$. After spectral projection onto $I$ they converge in $L^2$ to the vector representing evaluation at $x$ on this spectral subspace. Indeed its unit ball is bounded in $W^{n,2}$ by the graph norm estimate, hence equicontinuous. The imaginary part of the resolvent pairing can only decrease under this projection. Thus \eqref{eq:pureresolvent} bounds the Poisson integral of the diagonal measure restricted to $I$, up to a constant, and the same subsequence works for every $x$.
+Countably many $I$ and $s$ suffice, and the case $s=1$ is contained in these. This proves (ii), and (i) follows since the functions of compact support are dense.
+
+At real energies the transfer from $b$ to $c$ preserves the form for $H$ and for $H_t$. So the radicals of the limits of the exterior spaces keep their dimensions, and Theorem~VII.\ref{VII-thm:acodd}(iii) gives (iii).

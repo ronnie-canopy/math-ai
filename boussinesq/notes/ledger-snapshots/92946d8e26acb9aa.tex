@@ -1,0 +1,161 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 5.8 thm:obliquedepth
+Let $k\ge2$ be an integer and $\ell>0$. There are two compactly supported real
+pairs with $q_1\in C^{k-1}$ and $p\in C^{k-2}$, zero on $[-\ell,\infty)$
+and different arbitrarily close to $-\ell$ on the left, with the following
+property. For $\lambda=iz^3$, $z=R e^{i\theta}$, $0<\theta<\pi/6$, put
+\[
+ g_\pm=\tfrac32\cos\theta\pm\tfrac{\sqrt3}2\sin\theta .
+\]
+Then as $R\to\infty$,
+\[
+ \frac{|\Delta m_1(\lambda)|}{R}+\frac{|\Delta m_2(\lambda)|}{R^2}
+ \asymp R^{-k-2}\exp(-\ell g_+R).
+\]
+For negative angles the same conclusion holds with $|\theta|$ in place of
+$\theta$ and both potentials $p$ reversed in sign.
+
+First place the split at zero and write $y=-x$ to its left.
+Put $K=k+2$, $\alpha=e^{-2\pi i/3}$, $\gamma=\bar\alpha$,
+$s=1-\alpha$, $t=1-\gamma$ and $d=|s|=|t|=\sqrt3$.
+We use the two signs $\eta=\pm1$ in the series
+\[
+ q_1=\sum_{n\ge1} f_n\eta^n y^{Kn-2},\qquad
+ p=-q_{1,x}/(2\sqrt3)+P,\qquad
+ P=\sum_{n\ge1} h_n\eta^n y^{Kn-3}.
+\]
+Take $f_1=1$, all other odd $f_n=0$, and $h_1=0$ with all even $h_n=0$.
+We first determine the remaining coefficients formally.
+
+\emph{The two modes.} For a solution $w$ use the jet
+$(w,w_x/z,(w_{xx}+bq_1w)/z^2)^T$ with $b=(1-i/\sqrt3)/2$.
+In the basis $(1,j,j^2)^T$, $j=1,\alpha,\gamma$, the evolution
+matrix in $x$ is
+\[
+ z\operatorname{diag}(1,\alpha,\gamma)+
+ \frac{q_1}{3z}\begin{pmatrix}-1&\gamma&0\\0&-\gamma&\alpha\\1&0&-\alpha\end{pmatrix}
+ -\frac{iP}{3z^2}(1,\alpha,\gamma)^T(1,1,1).
+\]
+Indeed $b$ cancels the term in $q_{1,x}$. Divide the last two coordinates
+by the first and denote the ratios by $u,v$. Put $Y=zy$, $\tau=\eta z^{-K}$
+and write $(u,v)=\sum_{n\ge1}\tau^n(U_n,V_n)(Y)$. With
+$F=\sum f_n\tau^n Y^{Kn-2}$ and $G=\sum h_n\tau^n Y^{Kn-3}$ the equations are
+\begin{align*}
+ (s-\partial_Y)u&=\tfrac13 F\bigl(\alpha v+(1-\gamma)u-\gamma u^2\bigr)
+ -\tfrac i3 G(\alpha-u)(1+u+v),\\
+ (t-\partial_Y)v&=\tfrac13 F\bigl(1+(1-\alpha)v-\gamma uv\bigr)
+ -\tfrac i3 G(\gamma-v)(1+u+v).
+\end{align*}
+Take the unique polynomial solution at each order, using
+$(a-\partial_Y)^{-1}L=\sum_{j\ge0}L^{(j)}/a^{j+1}$ on polynomials.
+In particular $U_1=0$ and $V_1(0)=k!/(3t^{k+1})$.
+
+\emph{Reality of the recursion.} We want $U_n(0)=0$ at every odd order.
+Work at $z=e^{-i\pi/6}$, where the energy is real. Put
+$u_n=z^{-Kn}U_n(0)$, $v_n=z^{-Kn}V_n(0)$ and $\kappa=3e^{i\pi/3}$.
+For real coefficients the formal series at zero satisfy
+\[
+ 2\operatorname{Re}(\kappa u)=3|v|^2 .
+\]
+To see this, the modified jet absorbs the $q_1$ term of the flux since
+$b+\bar b=1$. The flux of the normalized column $(1,u,v)^T$ in the modal
+basis is the left side minus the right side. Its $y$ derivative is the
+flux times twice the real part of the logarithmic $x$ derivative of the
+first unnormalized coordinate. The multiplier has constant term
+$2\operatorname{Re}z\ne0$. A first nonzero coefficient of the flux
+would therefore be a nonzero polynomial equal to a constant times
+its derivative. This proves the identity order by order.
+
+At even $n\ge2$ choose $f_n$ to kill the coefficient of $\eta^{n+1}$
+in $|v|^2$ at zero. Only $v_1,\ldots,v_n$ enter. The part of $v_n$
+linear in $f_n$ is
+\[
+ \frac{(Kn-2)!}{3z(tz)^{Kn-1}}f_n .
+\]
+Its pairing with $v_1$ has cosine $\cos((n-1)K\pi/3)$, of absolute
+value at least $1/2$. At the next order the real part of
+$\kappa u_{n+1}$ is consequently zero even with $h_{n+1}=0$.
+For odd $j=n+1$ the contribution of $h_j$ to $\kappa u_j$ is
+$-i(Kj-3)!\,h_j/d^{Kj-2}$. Thus a real $h_j$ kills the imaginary part
+as well. Since $U_j(0)$ is independent of $z$, the cancellation holds
+in every direction.
+
+\emph{Convergence of the coefficients.} Use coefficientwise majorization
+in $Y$, denoted by $\preceq$, and put
+\[
+ B_m(Y)=m!\,d^{-m}\sum_{l=0}^m(dY)^l/l! .
+\]
+Then $B_j B_m\preceq B_{j+m}$ by the binomial identity, and
+$\sum_{l\ge0}d^{-l-1}B_m^{(l)}\preceq B_{m+1}$.
+In the first inequality the coefficient at degree $a$ uses only those
+terms of the binomial sum with indices at most $j$ and $m$.
+Let $C_n$ be the least common bound for $|f_n|,|h_n|$ and the constants
+in $U_n\preceq C_n B_{Kn-3}$, $V_n\preceq C_n B_{Kn-2}$, taking
+absolute values of coefficients.
+
+Every nonlinear term at order $n$ before polynomial inversion has weight
+index at most $Kn-4$, since it contains at least two factors.
+Inversion increases the index by one. Thus, with $C(X)=\sum C_nX^n$,
+the nonlinear contributions to both bounds are at most a fixed constant
+times $[X^n](C^2+C^3)$. Here increasing the index by one costs at most
+$d$ in the bound. The linear monomials upon inversion have absolute
+coefficients exactly proportional to the corresponding $B_m$, with
+factor $1/(3d)$ for the $f_n$ term of $V_n$ and the $h_n$ term of $U_n$.
+The latter monomial also contributes to $V_n$ with the smaller index.
+Thus division in the odd step costs only a constant. In the even step
+the additional products $v_j\bar v_{n+1-j}$ cost at most a constant
+times $C_jC_{n+1-j}$ after division, because
+\[
+ (Kj-2)!\,(K(n+1-j)-2)!\le (K-2)!\,(Kn-2)!,\qquad 1\le j\le n ,
+\]
+by log convexity, and the powers of $d$ match. The terms with $j=1,n$
+are the linear pairing and the already bounded nonlinear part of $v_n$.
+Consequently for $n\ge2$,
+\[
+ C_n\le C_*[X^n](C^2+C^3)+C_*\sum_{j=2}^{n-1} C_j C_{n+1-j}.
+\]
+The series $C/X$ is majorized by the analytic solution near zero of
+\[
+ L=C_1+C_*\bigl(X L^2+X^2 L^3+(L-C_1)^2\bigr),\qquad L(0)=C_1,
+\]
+by the implicit function theorem. Hence $C_n\le D^n$ for some $D$.
+This proves convergence of the coefficient profiles on a neighborhood
+of zero.
+
+\emph{Exponential accuracy.} Keep the profiles on $0\le y\le\rho$ and
+cut them off smoothly farther to the left within their interval of
+convergence. Put them equal to zero for $x>0$. Truncate the ratio series
+at $N=\lfloor c_0R\rfloor$. For $m=Kn-2$ or $Kn-3$,
+\[
+ R^{-m}B_m(Ry)\le \sum_{l=0}^m (m/(dR))^{m-l} y^l
+ \le (y+m/(dR))^m .
+\]
+Choose $\rho,c_0>0$ so small that on $0\le y\le\rho$, $n\le N$,
+the bounds just proved give convergent geometric majorants even for
+$|\eta|\le2$. The truncated ratios are then $O(R^{-2})$.
+Their residuals in the two equations vanish through degree $N$ in
+$\eta$ and are uniformly bounded on $|\eta|=2$, since the derivative
+of $B_m$ is majorized by $d B_m$. Thus the residuals for $\eta=\pm1$
+are $O(2^{-N})$ in $Y$, or $O(R2^{-N})$ in $x$.
+
+The true ratios from the left are $O(R^{-2})$ by integration from
+the free end, since the two linear rates in $x$ are $-sz,-tz$ with
+real parts bounded above by $-cR$ and the remaining forcing and its
+Lipschitz constant on the unit ball are $O(R^{-1})$. The same estimate
+on the difference equation shows that the initial error at $y=\rho$
+is damped by $e^{-cR\rho/2}$ and the residual contributes $O(2^{-N})$
+at zero. These estimates are uniform for $0\le\theta\le\pi/6$.
+At zero the odd $U_n$ vanish, whereas the difference of the $v$ ratios
+is $2z^{-K}V_1(0)+o(R^{-K})$. Indeed the bounds at $y=0$ for consecutive
+terms $D^n R^{-Kn}B_{Kn-2}(0)$ have ratio at most $1/2$ on decreasing
+$c_0$.
+
+\emph{The free interval.} Translate the split to $-\ell$. The two
+differences acquire factors $e^{-sz\ell}$ and $e^{-tz\ell}$,
+of moduli $e^{-Rg_-\ell}$ and $e^{-Rg_+\ell}$. For sufficiently small
+$\ell>0$ the first difference remains exponentially smaller than the
+second. Passing to $(m_1/z,m_2/z^2)$ preserves comparability of distances
+since the fixed change of projective coordinates is invertible near
+the dominant line. Dilation $(q_1(x),p(x))\mapsto
+(h^2q_1(hx),h^3p(hx))$ divides the length by $h$ and replaces $z$ by
+$z/h$ in the normalized data. This gives every length. Conjugation of
+the solution and reversal of $p$ give the assertion for negative angles.

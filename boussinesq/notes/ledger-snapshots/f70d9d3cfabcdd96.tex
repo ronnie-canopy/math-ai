@@ -1,0 +1,111 @@
+% bsq_4_scattering_embedded.tex Proposition 3.2 prop:expdecay
+Let $q_1$, $p$ be as in Proposition~\ref{prop:decay}, with $|q_1(x)|+|p(x)|\le Ce^{-c|x|}$ for some $c>0$.
+\begin{enumerate}
+\item[(i)] $n$ is the restriction to the sector of a function that is analytic on $\{|\zeta|<\frac c2\}$ together with a
+neighborhood of the rest of the closed sector, and $n(0)=\lim_{x\to+\infty}\psi_{0,xx}(x)$, where $\psi_0$ is the solution of
+$L_3\psi_0=0$ with $\psi_0\to1$ at $-\infty$. The set $Z$ of real zeros of $D$ is finite, and $0$ is not an eigenvalue
+of $H$. For real $\lambda\ne0$, with $\psi=D\,u_++\alpha\varphi_++\beta\chi$ in the solutions of the proof of
+Proposition~\ref{prop:decay}(ii),
+\[
+k^2|\alpha|^2=2\operatorname{Re}\bigl(\zeta^2D\,\bar\beta\bigr) .
+\]
+\item[(ii)] Part (ii) of Proposition~\ref{prop:scat} holds: for $\operatorname{Im}\lambda>0$, and for real
+$\lambda\notin Z\cup\{0\}$ with $G_H(x,x,\lambda+i0)$,
+\[
+\int_\R\bigl(G_H(x,x,\lambda)-G_0(\lambda)\bigr)\,dx=-\frac{D'(\lambda)}{D(\lambda)},
+\]
+with an absolutely convergent integral; and so does part (iv), the time delay, at real $\lambda\notin Z\cup\{0\}$.
+\item[(iii)] If moreover every derivative of $q_1$ and $p$ is $O(e^{-c|x|})$, then part (v) of
+Proposition~\ref{prop:scat} holds: for every $N\ge4$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+\log D(\lambda)=-\sum_{k=4}^N\frac{A_k}{k-3}\,\zeta_+^{3-k}+O\bigl(|\lambda|^{-(N-2)/3}\bigr),\qquad A_k=\int_\R a_k\,dx .
+\]
+\item[(iv)] Part (v) of Proposition~\ref{prop:cs} holds, with $\lambda_1,\dots,\lambda_N$ the points of $Z$ and $m$ the
+order of the zero of $n$ at $\zeta=0$, again $0$ or $2$, and with the trace of the difference of the resolvents replaced by
+$\int_\R(G_H-G_0)\,dx$; the expansion of $\xi_K$ at infinity needs the hypothesis of (iii). In particular
+\[
+\int_\R\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)dx\,d\lambda=2\pi\Bigl(\frac{2-m}3-N\Bigr) .
+\]
+\end{enumerate}
+
+(i) In the jets of \eqref{eq:canonical}, $\mathsf A=\mathsf E-i\zeta^3\mathsf Y$ is a polynomial in $\zeta$, and
+$\mathsf Ae(\zeta)=\zeta e(\zeta)$ for every $\zeta$, also outside the sector. Let
+\[
+w(x)=e(\zeta)+\int_{-\infty}^xe^{(\mathsf A-\zeta)(x-y)}\,\mathsf Q(y)\,w(y)\,dy,\qquad v=e^{\zeta x}w .
+\]
+The eigenvalues of $\mathsf A-\zeta$ are $\omega^j\zeta-\zeta$, of modulus at most $2|\zeta|$, and on each fixed disc $|\zeta|\le r$ the Schur form gives
+$\|e^{(\mathsf A-\zeta)t}\|\le C_r(1+t)^2e^{2|\zeta|t}$ for $t\ge0$.
+Indeed the strictly upper triangular part is bounded on the disc, and the iterated
+integral expansion about the diagonal terminates after two insertions of that part.
+For $y\le x\le0$ and $|\zeta|\le r<\frac c2$ the kernel is therefore at most
+$C(1+|y|)^2e^{(c-2r)y}$, which is integrable; so the Neumann series converges uniformly on $(-\infty,0]$, $w$ is analytic in
+$\zeta$, $v'=(\mathsf A+\mathsf Q)v$, and $|w(x)-e(\zeta)|\le C(1+|x|)^2e^{cx}$. For $\operatorname{Im}\lambda>0$ this $v$ is the
+jet of the $\psi$ of Proposition~\ref{prop:decay}: the difference of the two is a solution with $v\,e^{-\zeta x}\to0$ at
+$-\infty$, and it vanishes, because $\operatorname{Re}\zeta$ is the largest of the real parts of the three roots, so that
+every other solution of Levinson's basis at $-\infty$ grows faster than $e^{\zeta x}$ there. By continuity the two agree
+on the closed sector. The construction at $+\infty$ for $\chi$ is the same with $\sigma=-\bar\zeta$ in place of $\zeta$, because
+the matrix for $\bar\lambda$ is $\mathsf E-i\sigma^3\mathsf Y$; so the jet of $\chi$ at $0$ is analytic in $\sigma$, and its
+conjugate is analytic in $\zeta$. Hence $n=B_0(v_\psi(0),v_\chi(0))$ is analytic on $|\zeta|<\frac c2$. Near the rest of the
+closed sector $n=3\zeta^2D$ is analytic by Proposition~\ref{prop:decay}(i).
+
+At $\zeta=0$ the jets of $\psi_0$ and $\chi_0$ are $e^{\mathsf Ex}(\tilde w+o(1))$ at $+\infty$ and $e_1+O((1+x)^2e^{-cx})$, where
+$\tilde w$ is a constant vector, by the same Volterra equation with $\mathsf A=\mathsf E$ (writing $v=e^{\mathsf Ex}\tilde w(x)$,
+$\tilde w'=e^{-\mathsf Ex}\mathsf Qe^{\mathsf Ex}\tilde w$, whose coefficient is integrable). Since $B_0(a,e_1)=a_3$ and the third
+component of the jet of $\psi_0$ is $\psi_{0,xx}+\frac12q_1\psi_0$, with $\psi_0$ of polynomial growth, $n(0)=\lim\psi_{0,xx}$.
+
+$n$ is not identically zero, since $D\ne0$ in the upper half plane, so its zeros in $|\zeta|\le\frac c4$ are finitely many;
+the zeros of $D$ on the real axis away from $0$ can accumulate only at $0$ by Proposition~\ref{prop:decay}(iii), and they are
+bounded. So $Z$ is finite. Every nonzero solution of $Hu=0$ has, at $-\infty$, the jet $e^{\mathsf Ex}(\tilde w+O(e^{-c|x|/2}))$ with a
+constant $\tilde w\ne0$, by the same equation; its first component is $u=\tilde w_1+\tilde w_2x+\frac12\tilde w_3x^2+O(e^{-c|x|/4})$,
+and a polynomial that is not zero is not square integrable near $-\infty$. So $0$ is not an eigenvalue. Finally,
+$B(\psi,\psi)=0$, because $\psi$ decays at $-\infty$; at $+\infty$ the relations in the proof of
+Proposition~\ref{prop:decay}(ii) give $B(\psi,\psi)=3\zeta^2D\bar\beta+3\bar\zeta^2\beta\bar D-3k^2|\alpha|^2$.
+
+(ii) Let $\lambda_0\ne0$ with $\operatorname{Im}\lambda_0\ge0$. As in the proof of Proposition~\ref{prop:decay}(ii), but now
+also for non-real $\lambda_0$: for each root $\theta_j$ integrate in \eqref{eq:volterra} (with $\theta_j$, $e_j$ in place of $\zeta$,
+$e_1$) from $+\infty$ the components $l$ with $\operatorname{Re}(\theta_l-\theta_j)(\lambda_0)>-\frac c4$, and from $x_0$ the
+others. On a neighborhood $U$ of $\lambda_0$ on which the real parts of the differences of the roots move by less than
+$\frac c8$, the kernels are at most $e^{c(y-x)/2}$ for $y\ge x$ and $e^{-c(x-y)/8}$ for $y\le x$, so for large $x_0$ the
+equation is a contraction, and it gives solutions $u_{\theta_j}$ with
+$|v_{\theta_j}e^{-\theta_jx}-e(\theta_j)|\le Ce^{-cx/8}$ on $[x_0,\infty)$, analytic in $\lambda\in U$; by Cauchy's estimate the
+same bound holds for the $\lambda$-derivative of $v_{\theta_j}e^{-\theta_jx}-e(\theta_j)$ on a smaller neighborhood. The same holds at
+$-\infty$, where $\psi$ itself is such a solution. Write $\psi=D\,u_\zeta+c_1u_{\omega\zeta}+c_2u_{\omega^2\zeta}$ near $+\infty$, with
+coefficients analytic on $U\cap\{\operatorname{Im}\lambda\ge0\}$ (the coefficient of $u_\zeta$ is $B(\psi,\chi)/(3\zeta^2)$, since
+$B(u_\theta,\chi)=0$ for $\theta\ne\zeta$ as in the proof of Proposition~\ref{prop:decay}(ii)). Now the proof of
+Proposition~\ref{prop:scat}(ii) applies with $u_\theta$ in place of $e^{\theta x}$: the terms that it computes from the
+exponentials change by $O\bigl((1+|x|)e^{-c|x|/8}\bigr)$, and the others tend to zero because
+$\operatorname{Re}(\omega^j-1)\zeta\le-\frac{\sqrt3}2|\zeta|$. This gives
+$B(\dot\psi,\chi)(b)=3\zeta^2D'+D\dot\zeta(3\zeta+3\zeta^2b)+o(1)$ and $B(\dot\psi,\chi)(-b)=D\dot\zeta(3\zeta-3\zeta^2b)+o(1)$, and so
+the formula. The same estimates give $|G_H(x,x,\lambda)-G_0|=\bigl|\frac i{3\zeta^2}\bigl(\psi\bar\chi/D-1\bigr)\bigr|\le Ce^{-c'|x|}$ with some
+$c'>0$, uniformly on $U\cap\{\operatorname{Im}\lambda>0\}$ when $D(\lambda_0)\ne0$. With the continuity of the Green's function up to
+the real axis (Proposition~\ref{prop:decay}(ii)) this gives the absolute convergence and the formula at real
+$\lambda\notin Z\cup\{0\}$. The time delay follows from it as in the proof of Proposition~\ref{prop:scat}(iv), with
+Theorem~I.\ref{I-thm:ac}(v) at $\lambda$ from Proposition~\ref{prop:decay}(ii) and the analyticity of $D$ near $\lambda$ from
+Proposition~\ref{prop:decay}(i).
+
+(iii) Use the proof of Theorem~I.\ref{I-thm:boundary}: for the jets $w=(u,u',u'')^T$ and $w=\Delta VT_Nv$, with $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$ (written $D$ there), the equation becomes
+$v'=(\zeta\Omega+\Lambda_N+R_N)v$. Here $T_N-1$, $\Lambda_N$ and $\zeta^NT_NR_N$ are polynomials in $\zeta^{-1}$ whose coefficients are
+differential polynomials in $q_1$, $p$ without constant term, because for $q_1=p=0$ the diagonalization is $\Delta V$ itself;
+so they are $O(e^{-c|x|})$ for $|\zeta|\ge1$. For large $|\zeta|$ the inverse of $T_N=1+O(|\zeta|^{-1})$
+is uniformly bounded, giving $R_N=O(|\zeta|^{-N}e^{-c|x|})$. Shift by $\mu=\frac{\sqrt3}4|\zeta|$ as there, with
+$\Theta=\zeta\Omega-\mu$ and the perturbation $\Lambda_N+R_N=O(|\zeta|^{-1})$. For large
+$|\lambda|$ the projector onto the solutions bounded at $+\infty$ along those bounded at $-\infty$ differs by $\rho=O(|\zeta|^{-2})$ from its free value, the projector on the second and third components. It annihilates the jets of $\psi$, which decays at $-\infty$, so
+$|(v_2,v_3)|\le\rho|v|$ and
+$|v_2|+|v_3|\le2\rho|v_1|$ on $\R$. So $v_1$ has no zeros, and the first row of the equation gives
+\[
+(\log v_1)'=\zeta+(\Lambda_N)_{11}+O\bigl(|\zeta|^{-N}e^{-c|x|}\bigr).
+\]
+As $x\to-\infty$, $e^{-\zeta x}w\to e(\zeta)=\Delta Ve_1$ and $T_N\to1$, so $e^{-\zeta x}v_1\to1$; as $x\to+\infty$,
+$e^{-\zeta x}w\to D\,e(\zeta)$ by (ii), so $e^{-\zeta x}v_1\to D$. Hence $\log D=\int_\R(\Lambda_N)_{11}dx+O(|\zeta|^{-N})$, with the
+branch that tends to zero. Write $(\Lambda_N)_{11}=\sum_j\ell_j\zeta^{-j}$. It remains to see that $\int\ell_j=-A_{j+3}/j$. For
+coefficients of compact support this is the proof of Proposition~\ref{prop:scat}(v). Apply it to $q_1(x)\vartheta(x/R)$,
+$p(x)\vartheta(x/R)$, with a smooth $\vartheta$ of compact support equal to $1$ near $0$: the derivatives of these are
+$O(e^{-c|x|})$ uniformly in $R\ge1$, and $\ell_j$, $a_{j+3}$ are differential polynomials without constant term, so both
+integrals converge to those for $q_1$, $p$ as $R\to\infty$, by dominated convergence.
+
+(iv) The proof of Proposition~\ref{prop:cs}(v) uses: $D$ has no zeros in the upper half plane and is continuous up to
+$\R\setminus(Z\cup\{0\})$ (Proposition~\ref{prop:decay}(i)); $Z$ is finite, by (i); $D$ is analytic near each
+$\lambda_j$ (Proposition~\ref{prop:decay}(i)), with a simple zero (Proposition~\ref{prop:decay}(iv)); $D=c\,\zeta^{m-2}(1+O(\zeta))$ near $0$ with $c\ne0$, by (i);
+$\log D=O(|\lambda|^{-1/3})$ at infinity (Proposition~\ref{prop:decay}(i)); $T=\bar D/D$ (Proposition~\ref{prop:decay}(ii));
+the time delay, by (ii); and, for the expansion of $\xi_K$, the expansion of $\log D$, by (iii). All of these hold, so the
+proof applies.

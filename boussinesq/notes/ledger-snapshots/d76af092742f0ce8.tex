@@ -1,0 +1,78 @@
+% bsq_7_odd_order.tex Theorem 4.5 thm:chiralcorrection
+Each of the following hypotheses suffices:
+\begin{enumerate}
+\item[(i)] $\delta_l\ge c(1+|l|)^{-\nu}$ for some $c,\nu>0$ and all $l\ne0$.
+\item[(ii)] The sampling functions are real analytic and for every $\epsilon>0$
+there is $c_\epsilon>0$ with $\delta_l\ge c_\epsilon e^{-\epsilon|l|}$ for all $l\ne0$.
+\end{enumerate}
+At every phase there is a bounded self-adjoint $K$, uniformly bounded in phase, such that
+for $f\in PL^2\cap W^{2,2}$,
+\[
+ Y(t)f:=\int_0^t U_s^*AU_s f\,ds-tv(H)f=(K-U_t^*KU_t)f .
+\]
+Thus $U_t^*(Q+K)U_tf=(Q+K)f+tv(H)f$ if also $f\in D(Q)$.
+One can choose $K$ with $\|K\mathbf1_{\{|H|>L\}}\|=O(L^{-2/3})$.
+
+Constant coefficients are immediate. Otherwise, in the whole-line case the exceptional set
+of Theorem~I.\ref{I-thm:flatlimit} is empty by compactness of the phase torus and density of
+every orbit. On the tails use Theorem~I.\ref{I-thm:ac}, taking $R$ strictly above its threshold.
+By these results and the proof of Theorem~I.\ref{I-thm:densityspeed} the normalized central wave
+has nonvanishing first component, and gives the scalar spectral expansion with measure $dE/(2\pi)$.
+Write $c(\theta,E)>0$ for its modulus at zero, and $b(\theta,E)$ for the imaginary part of
+its logarithmic derivative there. By translation, the wave is
+\[
+ c(\theta+\alpha x,E)\exp\left(i\int_0^x b(\theta+\alpha s,E)\,ds\right)
+\]
+up to a constant phase.
+
+We detail the parameter bounds. On compact energy intervals the shifted dichotomies of Part~I
+depend smoothly on $(\theta,E)$, analytically for analytic sampling. Indeed the bounded inverse
+of the shifted first-order system on bounded functions persists by a Neumann series, since its
+coefficients have this parameter dependence in sup norm. The projections at zero are recovered
+by solving with a prescribed jump there, subtracting a fixed compactly supported piecewise
+smooth function with that jump. Intersecting the two planes and normalizing the first component
+and flux therefore give the same regularity for $b,c$.
+
+For $E=r^3$ with real $|r|$ large one has
+\[
+ b=r+O(|r|^{-1}),\qquad c=(\sqrt3|r|)^{-1}(1+O(|r|^{-2})).
+\]
+The errors inside and outside parentheses gain a factor $|r|^{-1}$ upon $r$-differentiation,
+in each fixed torus smooth norm or on a fixed smaller complex strip. Indeed, freeze $r_0$
+and scale the jet by $(1,|r_0|^{-1},|r_0|^{-2})$ and distance by $|r_0|$.
+For $|r-r_0|<\varepsilon|r_0|$ the free exponents in the new variable are the three
+cube roots of $-i(r/r_0)^3$. Shifts by $\pm1/2$ separate their real parts uniformly
+from zero for small $\varepsilon$. The perturbation has size $O(|r_0|^{-2})$ in the indicated
+norms. The free inverse is uniformly bounded by integration of the decaying exponentials.
+The same Neumann series and jump construction thus give $O(|r_0|^{-2})$ changes of the
+scaled projections and central line, with the original sampling argument fixed during
+differentiation. Undo the scaling and use the free flux $-3r^2$ for first component one.
+Cauchy's estimate gives the derivative bounds, taking conjugates in real-analytic expressions
+by reflection of the parameters.
+
+Put $k(E)=\langle b\rangle$. The differentiated flux identity in the proof of
+Theorem~I.\ref{I-thm:densityspeed}, divided by distance and averaged, gives
+$k'(E)=\langle c^2\rangle>0$. Here the torus and spatial means agree.
+Solve $\alpha\cdot\nabla h=b-k$ with mean zero by dividing the nonconstant Fourier coefficients
+by $i l\cdot\alpha$. Under (i) one loses finitely many derivatives for each required norm,
+and under (ii) an arbitrarily small strip width. The same estimates apply after differentiation.
+In particular $h=O(|r|^{-1})$ and $h_r=O(|r|^{-2})$.
+
+In the variable $k$ the unitary synthesis $T$ onto $PL^2$ has waves
+\[
+ e^{ikx}a(\theta+\alpha x,k),\qquad a=c\,e^{ih}/\sqrt{\langle c^2\rangle},
+ \qquad\text{measure } dk/(2\pi).
+\]
+Use a separate copy of the parameter interval for each tail. Since $dk/dr\to1$,
+$a_k=O(|r|^{-2})$ in every fixed smooth norm. Let $S$ be synthesis with amplitude $-ia_k$.
+This is bounded into $L^2(\R)$ by Plancherel: each Fourier mode shifts frequency by
+$l\cdot\alpha$ and has norm at most the supremum of its coefficient. These suprema sum,
+also after weighting by $(1+|E|)^{2/3}$.
+
+On smooth compactly supported packets integration by parts gives $QTg+Sg=T(i g')$.
+Thus $C=ST^*$ is symmetric on $PL^2$ in the sense that $PCP$ is self-adjoint.
+Take $K=C+C^*(1-P)$, which agrees with $C$ there. Conjugating the packet identity by
+multiplication by $e^{-itE(k)}$ adds $tE'(k)=tv(E)$.
+The position cutoff argument of Theorem~\ref{thm:velocity} gives the current identity,
+which extends by density in the graph norm of $(1+|H|)^{2/3}$, equivalent to the $W^{2,2}$
+norm. The same cutoff gives the stated position formula on its full indicated domain.

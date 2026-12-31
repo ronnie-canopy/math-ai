@@ -1,0 +1,65 @@
+% bsq_5_lax_recovery_nonuniqueness.tex Theorem 5.6 thm:weylresponse
+For a pair as in Theorem~\ref{thm:weylfibres} write $q=q_1$ and define
+\[
+ (\dot q,\dot p)=(-2p_x,-q_{xxx}/6-2qq_x/3),\qquad
+ \dot m_1=\left.\frac{d}{ds}m_1(q+s\dot q,p+s\dot p)\right|_{s=0}.
+\]
+This derivative exists for $\operatorname{Im}\lambda>0$ and satisfies
+\begin{equation}\label{eq:weylresponse}
+ \dot m_1=i\bigl(z-qm_1+q_x/6-ip-m_1m_2\bigr),\qquad z=-i\lambda,
+\end{equation}
+where the coefficients on the right are evaluated at zero.
+For two such pairs and any $a>0$, agreement of both coefficients on $[-a,0]$
+is equivalent to
+\[
+ |m_1-\tilde m_1|+|\dot m_1-\dot{\tilde m}_1|
+ =O\bigl(\kappa^N e^{-\frac32 a\kappa^{1/3}}\bigr)
+ \quad(\lambda=i\kappa,\ \kappa\to+\infty)
+\]
+for some $N$. In particular, the first ratio and its indicated variation on a tail of
+this ray determine the pair on the half line.
+
+Put $A=i(\partial^2+2q/3)$. Direct differentiation gives
+$\dot H=[A,H]$ for the stated direction. Let $u$ be the left Weyl solution with
+$u(0)=1$. Its derivatives of every order are square integrable on the half line by
+the local jet estimate of Lemma~I.\ref{I-lem:weyl} and the equation.
+
+To justify differentiation, extend the coefficients and the direction across zero
+with bounded derivatives, and put $H_s=H+s\dot H$ on the line.
+A left square integrable solution for $H_s$ is
+\[
+ u-s(H_s-\lambda)^{-1}\mathbf1_{(-\infty,0)}\dot H u
+ \quad\text{restricted to }(-\infty,0].
+\]
+Here the indicator means extension of the forcing by zero.
+By Lemma~I.\ref{I-lem:sa} the resolvent maps $L^2$ into $W^{3,2}$ and depends
+analytically on small $s$ by the Neumann series for the bounded operator
+$\dot H(H-\lambda)^{-1}$. Normalize the displayed solution at zero.
+Its derivative and $Au$ both solve $(H-\lambda)w=-\dot H u$ on the half
+line, so their difference is a multiple of $u$. Hence
+$\dot m_1=(Au)_x(0)-m_1(Au)(0)$, giving \eqref{eq:weylresponse}.
+
+For clarity we show how the first ratio supplies all three endpoint constants.
+On the ray put $\zeta=\kappa^{1/3}$ and
+\[
+ b=\zeta-\frac{q}{3\zeta}+\frac{q_x/6-ip/3}{\zeta^2},
+ \qquad w(x)=\exp\int_0^x b(y)\,dy .
+\]
+Substitution in the Riccati equation gives $(H-i\kappa)w=O(\zeta^{-1})w$
+uniformly. Since $\operatorname{Re}b\ge\zeta/2$ for large $\zeta$, the residual
+has $L^2$ norm $O(\zeta^{-3/2})$. Apply the whole-line resolvent to this residual
+extended by zero, calling the result $v$. Self-adjointness and the graph norm
+bound give $\|v\|_2=O(\zeta^{-9/2})$ and $\|v'''\|_2=O(\zeta^{-3/2})$.
+Rescaling to $v(\cdot/\zeta)$ gives $W^{3,2}$ norm $O(\zeta^{-4})$, so
+$v^{(j)}(0)=O(\zeta^{j-4})$ for $0\le j\le2$.
+Taking ratios for $w-v$ gives
+\[
+ m_1=b(0)+O(\zeta^{-3}),\qquad m_2=\zeta^2+O(1).
+\]
+Thus exponential agreement of $m_1$ forces equality of $q,q_x,p$ at zero
+by reality. Subtract \eqref{eq:weylresponse} for the two pairs and divide by
+$m_1\sim\zeta$ to get the same exponential rate for the difference of $m_2$,
+up to a polynomial factor. Theorem~\ref{thm:localbm} gives agreement on the
+interval. Conversely, agreement there gives the same endpoint constants and
+the two estimates of that theorem, hence the asserted bound by
+\eqref{eq:weylresponse}.

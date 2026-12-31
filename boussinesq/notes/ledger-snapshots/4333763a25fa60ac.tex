@@ -1,0 +1,71 @@
+% bsq_7_odd_order.tex Theorem 3.12 thm:pureodd
+\begin{enumerate}
+\item[(i)] Let $H$ be as in Lemma~\ref{lem:odd}. In every nonempty open interval there are arbitrarily small $C_c^\infty$ real perturbations of $h_0$ alone, of either prescribed sign, that give
+purely absolutely continuous spectrum $\R$, with the same absolutely continuous multiplicity almost everywhere. For the perturbed operator the spectral measure of every $f\in C_c^\infty(\R)$ has a density in $L^s_{\rm loc}(\R)$ for every $1<s<2$.
+\item[(ii)] Let $D=iJ\partial-R$ be as in Theorem~\ref{thm:indexchannels}(ii), with $J$ of signature $(p,q)$ and $p\ne q$. The same holds for arbitrarily small Hermitian $C_c^\infty$ perturbations of $R$, with densities in $L^s_{\rm loc}$ for every $1<s<1+|p-q|$.
+\end{enumerate}
+
+Choose $[b,c]$ inside the given interval. We arrange that at every real energy the variations of the transfer from $b$ to $c$, translated to the identity, span at least the trace-free Lie algebra of the flux form.
+For systems this follows by concentrating a Hermitian variation near one point, since multiplication by $-iJ^{-1}$ takes Hermitian matrices onto the Lie algebra.
+
+\emph{Scalar variations in odd order.} In ordinary jets put $Y=i e_ne_1^T$, and let $T'=AT$ be the jet equation at energy $E$.
+As in Theorem~V.\ref{V-thm:purejoin}, varying $h_0$ by real functions gives the real span of $T^{-1}YT$, and we may base $T$ at any interior point $s$.
+We first find a fixed list of $n^2-1$ derivative orders for which the determinant of the corresponding derivatives at $s$ is a nonzero polynomial in the jets of a real scalar perturbation $g$.
+Use trace-free matrix coordinates, omitting the last diagonal entry.
+
+For a model take $E=0$, all background coefficients zero, and $g$ equal to two distinct nonzero constants on adjacent intervals. Base the transfer at their junction.
+On either side $A=N+gY$ with $N$ the upper shift. Its eigenvalues form a regular $n$-gon, and the nonzero ordered differences are distinct since two equal directed chords would give antipodal vertices, impossible for odd $n$.
+In the eigenbasis $(1,z,\ldots,z^{n-1})^T$ every entry of $Y$ is nonzero by the inverse Vandermonde formula.
+Hence a trace-free matrix annihilating $T^{-1}YT$ under the trace pairing is diagonal in this basis by independence of the exponentials.
+It commutes with both constant matrices, hence with $N$ and $Y$, and is zero since only scalar polynomials in $N$ commute with $Y$.
+Thus finitely many values span the complex trace-free matrices.
+
+This independence persists upon approximating the step by a real polynomial in $L^1$ on the finite interval.
+For polynomial coefficients analyticity implies that the derivatives at an interior point span as well. Choose a list giving a nonzero determinant there.
+For arbitrary smooth coefficients the derivatives at the base point are obtained by iterating $V\mapsto V'+VA-AV$ on $Y$.
+Assign weight $n-j$ to $h_j$, weight $n$ to $E,g$, and add one per derivative.
+The $(a,b)$ entry after $l$ iterations has weight $l+1-n+a-b$, by induction. The determinant is therefore homogeneous for these weights.
+Its part involving only the jets of $g$ is nonzero by the model, and has strictly higher weight in those jets than every term involving the background or $E$.
+Thus at each fixed energy the determinant is a nonzero polynomial in the perturbation jets for every background.
+
+At one point choose arbitrarily small real jets of $g$ making the determinant nonzero at zero energy. It then has finitely many real zeros as a polynomial in $E$.
+At a second point choose arbitrarily small jets avoiding the zero sets for those energies. Realize the jets by cutoffs of Taylor polynomials.
+The span now has real dimension $n^2-1$ at every real energy since it contains the independent derivatives at one of the points and lies in the trace-free real form.
+
+\emph{Parameters.} Add $\sum_j t_j f_j$ with independent uniform $t_j\in[-1,1]$ and smooth compactly supported directions on $(b,c)$ of dense span in $L^1$, real scalar in (i) and Hermitian in (ii).
+In (i) choose each direction supported away from both selected points. Scale them so that $\sum_j\|f_j\|_{C^m}$ is finite for each $m$ and arbitrarily small for a prescribed finite list of $m$.
+For the sign in (i) include in the background before choosing the jets a small smooth bump of that sign supported in the given interval and constant and nonzero on $[b,c]$, dominating the subsequent changes.
+At every parameter and real energy finitely many parameter derivatives give the required span by continuity of the variation formula in $L^1$.
+
+\emph{Contractions.} For the remainder we may assume $p\le q$ by replacing the operator and the flux form together by their negatives if necessary. This reflects the energy axis and preserves the conclusions.
+Put $d=q-p$; in (i) $d=1$. Choose bases at $b$ and $c$ in which the form is $\operatorname{diag}(1_p,-1_q)$. The perturbation does not change the forms at the ends.
+A nonnegative $p$-plane is a graph $\{(a,Xa)\}$ with a $q\times p$ contraction $X$. For $z=E+iy$, $y>0$, consider the jets at $b$ of the solutions at $z$ that are square integrable at $-\infty$, and the jets at $c$ of those at $\bar z$ that are square integrable at $+\infty$.
+These spaces are positive of dimension $p$. Describe them by contractions $X^-(z)$ and $Y(z)$. They do not depend on $t$. Let $X=X_t$ describe the transport of the first space from $b$ to $c$.
+The flux of a solution at $z$ is nondecreasing in $x$, and that of a solution at $\bar z$ nonincreasing. So the transport maps contractions to contractions, with norm less than one if $y>0$. As in the proof of Theorem~\ref{thm:acodd}(i), the resolvent at $z$ is given by the projection of the jet space at $c$ onto the left space along the complement of the right one. So for $f\in C_c^\infty$ and $E$ in a compact interval
+\begin{equation}\label{eq:pureresolvent}
+ |\langle f,(H-z)^{-1}f\rangle|\le C_f\bigl(1+\|S^{-1}\|\bigr),\qquad S=1-Y^*X,\quad 0<y\le1,
+\end{equation}
+uniformly in $t$, and the same for $D$. Indeed the projection sends $(a,b)$ to $(v,Xv)$ with $v=S^{-1}(a-Y^*b)$, and transfers on compact intervals are uniformly bounded. For $p=0$ there is no $S$ and the bound is trivial.
+
+\emph{A probability bound.} We claim that for every compact interval $I$, uniformly for $E\in I$, $0\le y\le1$ and arbitrary contractions $X^-$ and $Y$,
+\begin{equation}\label{eq:pureprob}
+ \mathbb P\bigl\{\|S^{-1}\|>1/h\bigr\}\le Ch^{1+d},\qquad 0<h<1 .
+\end{equation}
+The set of all $(E,y,X^-,Y,t)$ is compact, and so is its subset where $S$ is singular. It suffices to prove the bound near each point of this subset, for finitely many selected $t_j$ in a box, uniformly in the other data. The derivatives of the transfer matrix in finitely many $t_j$ are continuous, also slightly outside $[-1,1]$.
+
+Consider such a point and let $\mathcal N=\ker S$, of dimension $\mu\ge1$. For $a\in\mathcal N$ we have $Y^*Xa=a$ with contractions. So $|Xa|=|a|$ and $Xa=Ya$, hence $y=0$, and $X^*Ya=Y^*Ya=a$. Thus $\mathcal N$ reduces $Y^*X$. Near the point write $S$ in blocks for $\mathcal N\oplus\mathcal N^\perp$. The block on $\mathcal N^\perp$ has a bounded inverse. For $a\in\mathcal N$ let
+$\tilde a=a+a^\perp$, $a^\perp\in\mathcal N^\perp$, be the vector for which $S\tilde a\in\mathcal N$, and $Ma=S\tilde a$. Then $M$ is the Schur complement, and $\|S^{-1}\|>1/h$ implies $|Ma|<Ch$ for some unit vector $a\in\mathcal N$. Let $e_1,\dots,e_d\in\C^q$ be orthonormal and orthogonal to a $p$-dimensional space that contains the range of $Y$. We include this space in the compact data and choose the $e_i$ continuously near the point.
+
+Suppose $|Ma|<Ch$ with $|a|=1$. Then $\operatorname{Re}\langle X\tilde a,Y\tilde a\rangle\ge|\tilde a|^2-C'h$, hence $|X\tilde a-Y\tilde a|^2\le2C'h$ and
+\begin{equation}\label{eq:purecoords}
+ |\langle X\tilde a,e_i\rangle|\le C''h^{1/2},\qquad |\operatorname{Im}\langle Ma,a\rangle|\le Ch,\qquad |\langle Ma,a_l\rangle|\le Ch,
+\end{equation}
+where $a,a_1,\dots,a_{\mu-1}$ is an orthonormal basis of $\mathcal N$. These are $2d+2\mu-1$ real coordinates. As functions of $t$ they have a derivative of full rank at the point. Indeed the Lie algebra contains $\operatorname{diag}(0,W)$ for every skew-Hermitian $W$ of trace zero, and $q\ge2$. So $\delta X\,a=WXa$ takes every value in the tangent space of the sphere $S^{2q-1}$ at $Xa=Ya$.
+Take it in the real span of $iYa$ and the complex multiples of the $Ya_l$ and $e_i$. Then $Y^*\delta X\,a\in\mathcal N$, so $\delta\tilde a=0$. The coordinates change by $\langle\delta X\,a,e_i\rangle$, $-\operatorname{Im}\langle\delta X\,a,Ya\rangle$ and $-\langle\delta X\,a,Ya_l\rangle$, which are arbitrary.
+
+Hence near the point, for all unit $a$ in a finite cover, these coordinates can replace as many of the $t_j$ in a box, with Jacobians bounded from below. For one $a$ the event \eqref{eq:purecoords} has probability at most $C(h^{1/2})^{2d}h^{2\mu-1}=Ch^{d+2\mu-1}$. Take smooth local frames for $a^\perp$ in $\mathcal N$ on finitely many projective charts. Since $|Ma|$ is phase invariant and uniformly Lipschitz in $a$, a mesh of size $h$ in these charts gives $O(h^{-2(\mu-1)})$ tests with a larger constant in \eqref{eq:purecoords}. The sum of the
+probabilities is at most $Ch^{1+d}$. This proves \eqref{eq:pureprob}.
+
+\emph{Conclusion.} By \eqref{eq:pureprob} $\mathbb E\|S^{-1}\|^s\le C_s$ for $0<s<1+d$, uniformly for $E\in I$ and $0<y\le1$. For fixed $s>1$ and $I$ Fatou's lemma gives, almost surely, a sequence $y_l\downarrow0$ along which $\int_I\|S(E+iy_l)^{-1}\|^s\,dE$ is bounded. By \eqref{eq:pureresolvent} and Stieltjes inversion the spectral measure of every
+$f\in C_c^\infty$ has a density in $L^s$ on the interior of $I$. Take countably many $I$ and $s$. As $C_c^\infty$ is dense, the spectrum is purely absolutely continuous. The transport between $b$ and $c$ at real energies preserves the form, so the radicals of the limits keep their dimensions, and with them the multiplicity
+(Theorems~\ref{thm:acodd}(iii) and~\ref{thm:systemlimits}).

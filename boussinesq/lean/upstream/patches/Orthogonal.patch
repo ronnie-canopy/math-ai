@@ -1,0 +1,50 @@
+--- a/Mathlib/LinearAlgebra/SesquilinearForm/Orthogonal.lean
++++ b/Mathlib/LinearAlgebra/SesquilinearForm/Orthogonal.lean
+@@ -38,15 +38,9 @@
+ variable {S T : Submodule R₁ M₁}
+ 
+ variable (B S) in
+-/--
+-The orthogonal complement of a submodule `N` with respect to some bilinear map is the set of
+-elements `x` which are orthogonal to all elements of `N`; i.e., for all `y` in `N`, `B x y = 0`.
+-
+-Note that for general (neither symmetric nor antisymmetric) bilinear maps this definition has a
+-chirality; in addition to this "left" orthogonal complement one could define a "right" orthogonal
+-complement for which, for all `y` in `N`, `B y x = 0`.  This variant definition is not currently
+-provided in mathlib.
+--/
++/-- The orthogonal complement of `S` with respect to `B` consists of the vectors `y`
++such that `B x y = 0` for every `x ∈ S`. To take the orthogonal complement in the
++other argument, use `B.flip`. -/
+ def orthogonalBilin : Submodule R₂ M₂ where
+   carrier := {y | ∀ x ∈ S, B x y = 0}
+   zero_mem' := by simp
+@@ -209,6 +203,28 @@
+ end Submodule
+ 
+ namespace LinearMap
++
++section AdjointPair
++
++variable [CommSemiring R] [AddCommMonoid M] [Module R M]
++  [AddCommMonoid M₁] [Module R M₁] [AddCommMonoid M₂] [Module R M₂]
++  {I : R →+* R} {B : M₁ →ₗ[R] M₁ →ₛₗ[I] M} {B' : M₂ →ₗ[R] M₂ →ₛₗ[I] M}
++  {f : M₁ →ₗ[R] M₂} {g : M₂ →ₗ[R] M₁}
++
++/-- For an adjoint pair, taking orthogonal complements turns images into preimages. -/
++theorem IsAdjointPair.orthogonalBilin_map (h : B.IsAdjointPair B' f g) (S : Submodule R M₁) :
++    (S.map f).orthogonalBilin B' = (S.orthogonalBilin B).comap g := by
++  ext y
++  simp [h _ _]
++
++/-- The orthogonal complement of the range is the kernel of the adjoint
++if the pairing on the domain separates points in its second argument. -/
++theorem IsAdjointPair.orthogonalBilin_range (h : B.IsAdjointPair B' f g)
++    (hB : B.SeparatingRight) : f.range.orthogonalBilin B' = g.ker := by
++  rw [← Submodule.map_top, h.orthogonalBilin_map, Submodule.orthogonalBilin_top_eq_ker,
++    separatingRight_iff_flip_ker_eq_bot.mp hB, Submodule.comap_bot]
++
++end AdjointPair
+ 
+ section Orthogonal
+ 

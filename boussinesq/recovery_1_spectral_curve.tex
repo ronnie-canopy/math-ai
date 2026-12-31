@@ -1,0 +1,422 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\usepackage{comment}
+\excludecomment{status}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\title[Recovery from one diagonal]{Recovery of a spectral curve from a diagonal Green function at one point}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+\begin{document}
+\begin{abstract}
+For a smooth spectral curve of coprime orders, the physical diagonal combines several sheets.
+We show how one germ at infinity determines the normalized equation in odd order and leaves at most
+the transpose choice in even order. The even argument compares directed chords of a regular polygon.
+It does not require full symmetric monodromy. We give finite bounds and, in a real family of fifth-order
+operators, a sharp cutoff. Two examples agree through exponent fifteen yet have different monodromy groups.
+\end{abstract}
+\maketitle
+
+\section{The measurement}
+
+We seek the equation of the pointed cover. Recovery of the potential or an individual divisor is a separate problem.
+The coefficients of a commuting ring and finitely many of their derivatives at one point are classical
+data for the spectral curve \cite[remark after (3.21)]{K}. Here one observes only the scalar
+whole-line diagonal in a high-energy sector. Theorem~\ref{thm:cover} treats its germ,
+Proposition~\ref{prop:invisible} describes the holomorphic differentials it misses and
+Proposition~\ref{prop:finite} bounds the required number of terms.
+Theorem~\ref{thm:sharpfive} gives the sharp last exponent for a symmetric set of five real band edges.
+For arbitrary centered real edges the companion paper \cite[Theorem 1.1]{Five}
+gives exponent 28. Its Theorems 3.1 and 3.2 treat the sign choices in genus $g$.
+Once the edges and projected coordinates are known, $g$ scalar observations
+from the first spatial derivative recover the signs, and $g-1$ from the
+second recover them up to reflection. Both counts are sharp for continuous data.
+
+Let $p,m>1$ be coprime. Consider an irreducible smooth affine curve $P(z,y)=0$,
+monic of degree $p$ in $y$, with the $y^{p-1}$ coefficient zero. Its smooth completion $X$ has
+a single point above infinity, where
+\[
+ z=\zeta^p,\qquad y\sim\zeta^m,\qquad t=\zeta^{-1}.
+\]
+Take a meromorphic differential $\Omega=f\,dz$ regular at all finite points, with
+$\Omega\sim d\zeta$ at infinity. Write $\omega=\exp(2\pi i/p)$ and use indices modulo $p$.
+Suppose
+\[
+ f_j=f(\omega^{-j}t)=\frac{\omega^j}{p}t^{p-1}+O(t^p),\qquad
+ \sum_{j=0}^{p-1}f_j=0 .
+\]
+The data are the germ of a sum of consecutive terms in this order, with the starting index
+and the number of terms known. Negating the sum if necessary and taking the complementary block,
+then choosing the starting index as zero, gives
+\[
+ g=g_0,\qquad g_j=g(\omega^{-j}t)=\sum_{l=0}^{q-1} f_{j+l},
+ \qquad q=\lfloor p/2\rfloor .
+\]
+The substitutions rotate a single Laurent expansion. No measurements in other sectors are required.
+
+\subsection*{Why this is the physical sum}
+For monic commuting scalar operators $L_p,Q_m$ with smooth bounded coefficients and bounded
+derivatives, use the hypotheses and projector convention of \cite[Theorems 4.1 and 4.4]{D}.
+The equation is the characteristic equation for $Q_m$ on $L_p u=zu$,
+with trace removed by subtracting a polynomial in $L_p$. Fix the observation point $x$.
+Then $f_j$ is the first-row, last-column entry of the corresponding eigenprojection on jets,
+and $G(z,x,x)$ for $(L_p-z)^{-1}$ is the sum for decay at the right end.
+
+Indeed scale derivative $k$ by $\zeta^{-k}$, $0\le k<p$. On the scaled jets $Q_m/\zeta^m$
+is the $m$th power of the cyclic companion matrix of $D^p=1$ up to $O(|\zeta|^{-1})$,
+uniformly on the real line. This follows by reducing the finitely many higher derivatives
+with the differentiated equation. The limiting eigenvalues are distinct by coprimality.
+Each joint solution can therefore be normalized at any point to a scaled jet
+$(1,\omega^j,\ldots,\omega^{(p-1)j})^t+O(|\zeta|^{-1})$. In particular
+$u'_j/u_j=\zeta\omega^j+O(1)$ uniformly. Away from the rays
+$\operatorname{Re}(\zeta\omega^j)=0$, the uniformly conditioned basis and exponential estimates
+give a dichotomy. Negative real parts select a consecutive block of size $q$ or $p-q$.
+
+\section{The equation and the missing differentials}
+
+\begin{theorem}\label{thm:cover}
+For fixed $p$ the germ $g$ determines $m$ and the normalized equation $P(z,y)$
+in odd order. In even order the only possible equations are $P(z,y)$ and $P(z,-y)$.
+In either case the normal closure of $\C(z,g)$ is the splitting field of $P$.
+\end{theorem}
+
+\begin{proof}
+All the branches of $f$ have distinct leading coefficients, so
+$\C(z,f)=\C(z,y)$ by counting conjugates. Observe that
+\[
+                     g_j-g_{j+1}= f_j-f_{j+q}.
+\]
+In odd order $q$ generates $\Z/p\Z$. The differences and zero trace determine every $f_j$.
+In even order put $\bar j=j+q$ (an index shift, not conjugation). The rotation of $g$ gives
+all the diameter differences $f_j-f_{\bar j}$. An automorphism fixing all the conjugates of $g$
+must fix these differences. Their leading coefficients $2\omega^j/p$ occur for unique ordered
+pairs of vertices, by equality in the triangle inequality. Thus this automorphism fixes every
+sheet, proving the normal closure assertion in even order as well.
+
+Compare two sets of data giving the same germ. Work in the common splitting field inside
+the field of Laurent series in $t$. Denote the second set of sheets by $F_i$ with the
+same indexing of leading coefficients. The rotation acts simultaneously on both lists.
+For each field automorphism over $\C(z)$ let $\sigma,\tau$ be its permutations on the
+two lists. In even order
+\[
+ f_{\sigma i}-f_{\sigma\bar i}=F_{\tau i}-F_{\tau\bar i}.
+\]
+Equal nonzero directed chords of a regular even polygon have either the same endpoints
+in the same order or the antipodal endpoints in reverse order. In fact the initial point lies
+on two unit circles with centers separated by the chord vector. There are at most two choices,
+interchanged by reversing and taking antipodes.
+
+If every $\sigma$ preserves the antipodal pairs as a system, all displayed differences
+have diameter leading terms. Then $\sigma=\tau$ for every automorphism.
+Otherwise choose one image $(a,b)$ of an ordered diameter which is not a diameter.
+By the chord observation we have $f_a-f_b=F_a-F_b$ after, if necessary, replacing
+the entire second list once by $F_i^{\rm new}=-F_{\bar i}$. This replacement
+preserves the leading coefficients and the diameter differences. Write $\tau$
+for the action on the resulting list. With $r=b-a$, rotations now give
+\[
+ f_i-f_{i+r}=F_i-F_{i+r},\qquad f_i-f_{i-r}=F_i-F_{i-r}
+ \quad\hbox{for all }i .
+\]
+Apply any automorphism. If $\tau i\ne\sigma i$, the second chord choice would force
+$\tau i$ to equal both $\overline{\sigma(i+r)}$ and $\overline{\sigma(i-r)}$.
+This is impossible because $2r\ne0$ modulo $p$. Hence the two actions agree everywhere.
+
+The aligned lists thus have identical stabilizers at index zero and generate the same
+subfield there. This also holds in odd order by direct recovery. Its point over infinity
+is fixed. By affine smoothness the functions regular off that point form the coordinate ring,
+with basis $1,y,\ldots,y^{p-1}$ over $\C[z]$. The pole orders $pj+mk$ for $j\ge0$,
+$0\le k<p$ are distinct. Thus $m$ is the least pole order outside $p\Z$.
+The function with sole pole there, leading term $\zeta^m$ and trace zero is unique,
+since any two differ by a polynomial in $z$ with zero trace. The only possible reindexing
+above shifted the second list by $q$ in even order. It changes the leading term of
+the second generator to $-\zeta^m$ since $m$ is odd. Negating this generator gives the
+second equation in the statement.
+\end{proof}
+
+Both choices in even order occur already for differentials. Transport $-\Omega$
+under $(z,y)\mapsto(z,-y)$. Since $m$ is odd, the new normalized parameter
+is $-t$. The new sheet function is $\widetilde f(t)=-f(-t)$, so
+$\widetilde f_j=-f_{j+q}$. Its consecutive half-sum equals the original by
+zero trace, although the individual sheet functions can differ.
+
+For even order the formal transpose pair $(L_p^t,-Q_m^t)$ realizes the sign change.
+Here transpose is bilinear. Transposing the polynomial identity gives the new relation
+and transposing the resolvent kernel preserves its diagonal. The two equations describe
+isomorphic covers over $z$. They differ when the polynomial is not even in $y$.
+
+\begin{status}
+Draft proof, 19 December 2026. The exact test \texttt{check\_spectral\_recovery.py}
+checks the chord alternatives and the two-neighbor consistency test for all permutations
+in orders four, six and eight and the transpose block identity in even
+orders four through sixteen. The projector input is from \cite{D}.
+Claude reviewed the proof before the added transpose remark. Priority is open.
+\end{status}
+
+\begin{proposition}\label{prop:invisible}
+Fix the normalized cover in even order. Join two vertices when they are an image
+of an antipodal pair under monodromy. Let the connected components have size $b$,
+and let $X\to Y\to\mathbb P^1$ be the intermediate cover corresponding to these blocks.
+The kernel on holomorphic differentials of the consecutive half-sum is the pullback
+of the holomorphic differentials on $Y$. Its dimension is
+\[
+                      \frac{(p/b-1)(m-1)}{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+The components are a block system since the graph is invariant. Equivalently take the
+subfield fixed by the set stabilizer of the component of zero, which contains the point
+stabilizer. The degree of $X\to Y$ is $b$ by transitivity on the component.
+For a holomorphic differential $h\,dz$ in the kernel, consecutive differences give
+$h_i=h_{\bar i}$. Continuation makes $h$ constant on each component, so it descends.
+The descended differential is holomorphic since a pole of order $k\ge1$ pulls back
+under local degree $e$ to a pole of order $e(k-1)+1$. Conversely any pullback agrees
+on antipodes. Its full trace is holomorphic on the sphere and therefore zero.
+Indeed at a branch value with $z-z_0=w^e$ the trace of $w^j\,dw$ for $j\ge0$
+vanishes unless $e$ divides $j+1$, in which case the resulting power is nonnegative.
+A consecutive half-sum is half the trace.
+
+The map $X\to Y$ is totally ramified at the unique point above infinity.
+A pole order $l$ on $Y$ at that point lifts to $bl=pj+mk$ on $X$,
+so $b$ divides $k$. Conversely $z$ and the product of the $b$ branches of $y$
+in the component of zero descend to $Y$, regular at finite points, with pole orders
+$p/b$ and $m$. Thus the pole semigroup is generated by these two coprime integers.
+For $a=p/b$, the least elements in each residue class modulo $a$ are $jm$,
+$0\le j<a$. Counting the missing orders gives $(a-1)(m-1)/2$, which is the genus
+by Riemann--Roch.
+\end{proof}
+
+The difference of two admissible differentials with the same principal leading term
+is holomorphic, since the only possible simple pole has zero residue. The proposition
+describes the ambiguity at the level of differentials. Realization of every variation
+by operators is a separate issue.
+
+\begin{status}
+Draft proof, 19 December 2026. The script checks the smooth quartic
+$(y^2-2)^2=z^3+1$. The antipodes have the same $u=y^2-2$ by their asymptotics
+and continuation preserves that pairing. Adding $c y$ to the numerator $y^2$
+over $P_y$ adds $c\,dz/(4u)$ to the differential. The test verifies cancellation
+for each choice of one sheet from each pair. The quotient is elliptic.
+Claude reviewed the proof on 19 December 2026. Priority is open.
+\end{status}
+
+\section{A finite bound}
+
+\begin{proposition}\label{prop:finite}
+Suppose $m\le M$, and set $s=p-1$, $D=sM$. For the conclusion of
+Theorem~\ref{thm:cover} it suffices to know the expansion of $g$ through $t^K$, where
+\[
+ K=\begin{cases}
+ s+p(2D-s), & p\ \text{odd},\\
+ s+p(p-1)^2(4D-s), & p\ \text{even}.
+ \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+For odd $p$ compare two candidates for $f_0$, recovered to this order by the cyclic
+differences. For even $p$ compare the candidates for $f_0-f_q=g_0-g_1$.
+Knowledge of the latter germ suffices in Theorem~\ref{thm:cover} since all its rotations
+are then known.
+
+Let the degrees of these two functions be $n,n'$. They are at most $N=p$ in odd order
+and $N=p(p-1)$ in even order. At each finite point of local degree $e$ over $z_0$,
+regularity of $f\,dz$ bounds each branch pole order in $z-z_0$ by $(e-1)/e$.
+The total over the $e$ local branches costs at most $e-1$. The finite ramification sum
+is $(p-1)m$, by Riemann--Hurwitz and the pole semigroup from the proof of
+Theorem~\ref{thm:cover}, or by the discriminant and affine smoothness.
+Thus the total finite pole order summed over all conjugates is at most $rnD/p$,
+where $r=1$ in odd order and $r=2$ in even order. For differences, list the ordered
+pairs in the orbit of $(0,q)$. Each index occurs equally often in each position.
+The pole cost of a difference is bounded by the sum of the costs at its two ends.
+If some differences coincide, every distinct value occurs equally often by transitivity.
+
+Form the product of all $nn'$ cross-differences between the two lists of conjugates.
+It is rational in $z$ with finite pole order at most $2rnn'D/p$. Every factor at infinity
+is $O(t^s)$, and at least $p$ distinct factors are $O(t^{K+1})$ by rotation
+of the given agreement. The $p$ leading coefficients of the rotated functions are
+distinct. Hence, if nonzero, the product has order at infinity at least
+\[
+          nn's/p + K+1-s > 2rnn'D/p
+\]
+since $K=s+N^2(2rD-s)/p$. This is impossible. The two irreducible polynomials
+therefore agree. The prescribed leading term distinguishes a unique branch in each list,
+by the diameter property in even order. This proves the assertion.
+\end{proof}
+
+\begin{status}
+Draft proof, 19 December 2026. The script checks sample pole bounds for cyclic edge
+orbits through degree sixteen. The general bound is only sufficient. For $(p,M)=(5,2)$
+it gives $64$, improving the direct coefficient comparison bound $76$ in the earlier
+project note. No numerical stability is inferred. Claude reviewed the proof
+on 19 December 2026. Priority is open.
+\end{status}
+
+\section{A sharp cutoff for a family of fifth-order operators}
+
+Let $0<u<v$ and write
+\[
+ R(\eta)=\eta(\eta^2-u^2)(\eta^2-v^2)=\eta^5+a\eta^3+b\eta .
+\]
+Take the stationary KdV pair with Schr\"odinger operator $L$ of band edges
+$-v,-u,0,u,v$ and a commuting monic fifth-order operator $B$ with $B^2=-R(L)$.
+We give the construction below, including the allowed endpoint data.
+In monic coordinates the measured operator is $B$, its partner is $-L$, and
+$R(y)=z^2$. Multiplication of $B$ by $-i$ gives the self-adjoint convention with
+$z=i\lambda$ and a fixed rescaling of the diagonal.
+
+\begin{theorem}\label{thm:sharpfive}
+In this family, at an arbitrary observation point, the physical expansion through $t^{16}$
+determines $u,v$ and the unordered two gap coordinates at that point.
+Except at the simultaneous endpoints $(-u,u)$, exponent $14$ suffices and is sharp even
+among strictly interior observations.
+Uniformly in the family exponent $16$ is necessary even to decide between the groups
+$D_5$ of order ten and $S_5$.
+\end{theorem}
+
+\subsection*{Construction and sheet convention}
+For the stationary identities compare \cite[(3.7)--(3.10), (5.1a)]{GH}.
+The usual Schr\"odinger diagonal is given in \cite[(3.35)]{GRT}.
+Here we observe the other member of the pair.
+Let $\mu_1\in[-u,0]$, $\mu_2\in[u,v]$. Take any compatible initial points and solve
+\[
+ \mu'_j=\frac{2v_j}{\mu_j-\mu_k},\qquad
+ v'_j=-\frac{R'(\mu_j)}{\mu_j-\mu_k},\qquad v_j^2=-R(\mu_j),\qquad k\ne j.
+\]
+The vector field is smooth and tangent on the product of the two disjoint compact ovals.
+At a turning point the $v_j$ derivative is nonzero. The solutions and all their derivatives
+are bounded for all real $x$. Set
+\[
+ F(\eta)=(\eta-\mu_1)(\eta-\mu_2)=\sum_{k=0}^2 b_k\eta^k,\quad
+ V=-2(\mu_1+\mu_2),\quad L=-\partial_x^2+V .
+\]
+Then $R=(\eta-V)F^2+FF_{xx}/2-F_x^2/4$. Indeed the difference has degree at most three
+and vanishes at the two moving zeros. Its partial $x$ derivative contains the factor $F$,
+so both roots are double away from turning points. Continuity handles the turning points.
+Differentiation gives $F_{xxx}+4(\eta-V)F_x-2V'F=0$.
+
+On $L\phi=\eta\phi$ the expression
+$B=\sum_k(b_k\partial_x-b'_k/2)L^k$ acts by $F\partial_x-F_x/2$.
+The last two identities show that this action preserves the solution space and squares to
+$-R(\eta)$. They give $[B,L]=0$ and $B^2=-R(L)$ since a nonzero differential expression
+cannot annihilate these solution spaces at infinitely many distinct energies.
+Also $C=-B^t$ has the same leading term and square as $B$. The top coefficient
+in $B(B-C)+(B-C)C=0$ forces $B=C$. Thus $-iB$ is formally symmetric and self-adjoint
+on $H^5(\R)$ by the relative bound zero of the lower terms. The relation $R(y)=z^2$
+is irreducible by squarefreeness, hence is the degree-five characteristic equation
+for the partner.
+
+The sheet entry is
+\[
+             f=\frac{F(-y)}{R'(-y)}
+               =\frac{y^2+cy+d}{5y^4+3ay^2+b},
+ \qquad c=\mu_1+\mu_2,\qquad d=\mu_1\mu_2 .
+\]
+For the sign, let $\phi,\psi$ be joint solutions for $L$ at $\eta=-y$ and $B$ at
+$z,-z$, respectively. Use the bilinear concomitant defined by integration by parts,
+$\partial_x C_T(\phi,\psi)=\psi T\phi-\phi T^t\psi$. The product rule
+$C_{TU}(\phi,\psi)=C_T(U\phi,\psi)+C_U(\phi,T^t\psi)$ gives
+$2zC_B=-R'(\eta)C_L$ and $C_L=\phi\psi'-\phi'\psi=-2z\phi\psi/F$.
+By the same rule applied to $BL=LB$, $C_B(\cdot,\psi)$ kills the other partner lines.
+It takes value $\psi$ on the last unit jet since $B$ is monic. Hence the projection
+entry is $\phi\psi/C_B=F/R'$, first at generic points and then by continuation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharpfive}]
+For $p=5$ the zero trace gives $f_j=-g_{j+1}-g_{j+3}$, so the physical and sheet expansions
+determine one another to the same order. Write $r=t^2$ and
+\[
+                   5f=r^2\sum_{n\ge0} H_n r^n .
+\]
+In fact $R(y)=r^{-5}$ and $ry\to1$ give an analytic branch in $r$.
+Changing variables in the coefficient residue, using $R'(y)\,dy=-5r^{-6}\,dr$, yields
+\[
+ H_n=[X^n](1+cX+dX^2)(1+aX^2+bX^4)^{(n-3)/5}.
+\]
+Indeed $5f\,r^{-n-3}dr=-(y^2+cy+d)R(y)^{(n-3)/5}\,dy$ and the local variable at
+infinity can be taken to be $X=1/y$.
+
+Put $h=H_2$ and $k=H_4$. Expansion gives
+\begin{align*}
+ H_0&=1,\quad H_1=c,\quad h=d-a/5,\quad H_3=0,\\
+ 5k&=b-a^2/5+ah,\qquad H_5=c(h^2+2k-d^2),\\
+ 125H_6&=a^3+15ha^2-75(h^2+k)a+375hk .
+\end{align*}
+The gaps give $c\ge0$ and $d\le0$. If $c>0$ then
+\[
+ d=-\sqrt{h^2+2k-H_5/c},\qquad a=5(d-h),\qquad b=5k+a^2/5-ah .
+\]
+The roots of $R$ and of $F$ give the desired parameters. This uses terms only through
+$r^7=t^{14}$.
+
+If $c=0$ the gap constraints force $(\mu_1,\mu_2)=(-u,u)$, so $d=-u^2$,
+$b=d(a-d)$ and
+\[
+           125k=-25h^2+40ha-a^2=375h^2-(a-20h)^2 .
+\]
+If there are two distinct candidates $a_1,a_2$, they sum to $40h$. Subtracting their
+two expressions for $125H_6$ and dividing by $a_1-a_2$ gives
+$2100h^2-200k>0$, since $k<3h^2$ for distinct candidates. Thus $H_6$ separates them.
+
+For sharpness put $s=\sqrt5$. Take $c=0$, $b=d(a-d)$ and the two rows
+\[
+ (a,d)=\left(-5,\frac{s-5}{2}\right),\qquad
+ (a,d)=\left(20s-55,\frac{9s-25}{2}\right).
+\]
+Both have $0<-d<d-a$, so take $u^2=-d$, $v^2=d-a$ and start at $(-u,u)$.
+Both give $h=(s-3)/2$, $k=-h$. Their expansions agree through $t^{15}$,
+whereas the second $H_6$ minus the first is $2348s-5260\ne0$.
+
+For the first quintic $R(w+w^{-1})=w^5+w^{-5}$. Continuation acts by rotations
+and reflections on the five inverse values, as for the Chebyshev polynomial \cite{BCG}.
+The base change by $z^2$ retains a five-cycle at infinity and a double transposition at
+a preimage of $2$, giving $D_5$. For the second quintic the discriminant in $y$
+of $R(y)-z^2$ is squarefree. To see this directly, the four critical points are simple
+by interlacing. Their values are nonzero and occur in opposite pairs. Equality of
+two values would force the two maxima and the two minima to agree in pairs.
+Then $R^2-C^2$ for the common absolute value $C$ has four double roots and two
+simple roots $\pm l$, giving $25(R^2-C^2)=(y^2-l^2)(R')^2$.
+Comparing coefficients of $y^8,y^6$ gives $a^2=5b$. But here
+$a^2-5b=625-275s\ne0$. Thus a loop about a finite simple branch value gives
+a transposition. Its conjugates by the five-cycle connect all five vertices,
+giving $S_5$.
+
+For sharpness in the interior take $c=3/4$ and the two triples
+\[
+ (a,b,d)=(-5,5,-9/8),\qquad (-49/10,9629/2000,-221/200).
+\]
+In both cases the roots of $X^2-cX+d$ satisfy $-u<\mu_1<0<u<\mu_2<v$,
+as one checks by the quadratic formula. Both have $h=-1/8$, $k=1/8$,
+so agreement holds through $t^{13}$. The second $H_5$ minus the first is $669/20000$.
+The first quintic is again dihedral, and $a^2\ne5b$ gives $S_5$ for the second.
+\end{proof}
+
+\begin{status}
+Draft proof, 19 December 2026. The exact check \texttt{check\_spectral\_recovery.py}
+compares the coefficient formula with independent formal inversion over $\mathbb Q(\sqrt5)$,
+checks both sharpness pairs, their discriminants and four further recovery examples.
+Claude reviewed the construction and checked the projector entries
+on jets and the group orders by numerical continuation in
+\texttt{check\_spectral\_recovery\_independent.py}. See the separate
+review of 19 December 2026. The classical formulas are cited above.
+Priority for the cutoff is open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper was produced with AI models. Under the author's direction, OpenAI's ChatGPT/Codex developed
+and wrote the proofs and the computations, and Anthropic's Claude reviewed them. The author takes responsibility for any
+errors. The work awaits independent expert review.
+
+\begin{thebibliography}{9}
+\bibitem{BCG} I. Bauer, F. Catanese and F. Grunewald, \emph{Chebycheff and Belyi polynomials, dessins d'enfants, Beauville surfaces and group theory}, Mediterr. J. Math. \textbf{3} (2006), 121--146.
+\bibitem{Five} R. Dickson, \emph{A sharp cutoff for recovery of five real band edges from the fifth-order Green function}, companion paper, 2026.
+\bibitem{D} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, companion paper, 2026.
+\bibitem{GH} F. Gesztesy and H. Holden, \emph{Dubrovin equations and integrable systems on hyperelliptic curves}, arXiv:solv-int/9807006.
+\bibitem{GRT} F. Gesztesy, R. Ratnaseelan and G. Teschl, \emph{The KdV hierarchy and associated trace formulas}, preprint, University of Vienna electronic archive.
+\bibitem{K} I. Krichever, \emph{Integrable linear equations and the Riemann--Schottky problem}, author's electronic copy.
+\end{thebibliography}
+\end{document}

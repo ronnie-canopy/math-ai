@@ -1,0 +1,48 @@
+% bsq_2_floquet_three_point.tex Theorem 2.9 thm:pairvelocity
+The operator $g_*(H,Q)$ has a bounded inverse, and with
+\[
+ \mathcal V=\mathcal F_\eta(H,Q)\,g_*(H,Q)^{-1}
+\]
+there is a bounded self-adjoint operator $K$ on $L^2(\R)$ such that for all real $t$
+\[
+ U_t^*(X+K)U_t=X+K+t\,\mathcal V\qquad\text{on }W^{2,2}(\R)\cap D(X).
+\]
+Consequently, for $f\in W^{2,2}(\R)$ and for $f\in W^{2,2}(\R)\cap D(X)$, respectively, and $t\ne0$,
+\[
+ \Bigl\|\frac1t\int_0^tU_s^*AU_sf\,ds-\mathcal Vf\Bigr\|\le\frac{2\|K\|\,\|f\|}{|t|},\qquad
+ \Bigl\|\frac1tU_t^*XU_tf-\mathcal Vf\Bigr\|\le\frac{\|Xf\|+2\|K\|\,\|f\|}{|t|}.
+\]
+The first bound cannot be improved to $o(1/|t|)\|f\|$ unless $q_1$ and $p$ are constant.
+
+\emph{$g_*$ has no real zero on the curve.} Let $(\lambda,\eta)$ be a real point and $\psi$ its eigenfunction. Here $\mathcal K\ne0$. Otherwise
+$\eta$ has geometric multiplicity at least two, and $\det(\eta'-\mathcal J(x,\lambda'))$ vanishes to second order at the point. So $\mathcal K$ has rank one and range
+$\C\Psi$. By Lemma~\ref{lem:Q}(i) it is symmetric for $B$, so $\mathcal K=\kappa\,B(\cdot,\psi)\,\psi$ on $\ker(H-\lambda)$ with a real constant $\kappa\ne0$. The
+solution with the jet $(0,0,1)$ at $x$ has $B$-product $\overline{\psi(x)}$ with $\psi$, hence
+\[
+ g(x,\lambda,\eta)=-\kappa\,|\psi(x)|^2 .
+\]
+If $g_*(\lambda,\eta)=0$, then $\int_0^x|\psi|^2$ is bounded by \eqref{eq:meang}, so $\psi\in L^2(\R)$. Then $\lambda$ is an eigenvalue, and by the proof of
+Theorem~\ref{thm:noeigen} the point $(\lambda,\eta)$ is singular, a contradiction.
+
+\emph{The inverse.} Give $\lambda$, $\eta$ and $\partial$ the weights $3$, $m$ and $1$, and a differential polynomial in the coefficients its positive weight. Then $g$ has
+weight $2m-2$. Its terms of highest order form one monomial with constant coefficient, equal to $k^{2m-2}$ at $\lambda=k^3$, $\eta=(-1)^mk^m$. So $N=g_*(H,Q)$ is symmetric and elliptic of order $2m-2$, hence self-adjoint on $W^{2m-2,2}(\R)$ with the core $C_c^\infty(\R)$. For large $|\lambda|$ there is one real point over
+$\lambda$, and there $g_*\sim|\lambda|^{(2m-2)/3}$. As the real points form a closed set on which $g_*\ne0$, $|g_*|\ge c>0$ on it. By
+Theorem~\ref{thm:noeigen} the transform of Proposition~\ref{prop:res}(iii) is unitary on all of $L^2(\R)$. It carries $H$ and $Q$ to the
+multiplications by $\lambda$ and $\eta_k(\lambda)$. So $N^{-1}$ is bounded on $L^2(\R)$, and by elliptic regularity from $W^{j,2}$ to $W^{j+2m-2,2}$.
+
+\emph{The correction.} Write $M=XN+L$. By \eqref{eq:meang} the coefficients of $L$ are bounded. The entry $\mathcal J_{ij}$ has
+weight at most $m+i-j$, so the $j$th entry of the row in $\mathcal R$ has weight at most $2m-2-j$ and stands before $\partial^{j-1}$. Hence $\mathcal R$ has order at most $2m-3$, and
+the order of $L$ is less than $2m-2$. So $\widetilde K=LN^{-1}$ is
+bounded on $L^2(\R)$ and on $W^{3,2}(\R)$. Multiplying \eqref{eq:pairflow} by $N^{-1}$ from the right gives $A+i[H,\widetilde K]=\mathcal V$ on $W^{3,2}(\R)$. Let
+$K=\frac12(\widetilde K+\widetilde K^*)$. Since $A$ and $\mathcal V$ are symmetric, $i[H,K]=\mathcal V-A$ as a form on $W^{3,2}(\R)$, and
+\begin{equation}\label{eq:pairint}
+ \int_0^tU_s^*AU_sf\,ds=t\,\mathcal Vf-(U_t^*KU_t-K)f
+\end{equation}
+for $f\in W^{3,2}(\R)$. Both $A$ and $\mathcal V$ map $W^{2,2}$ to $L^2$. The $U_s$ are uniformly bounded on $W^{2,2}$ by interpolation between $L^2$ and
+$D(H)=W^{3,2}$, so \eqref{eq:pairint} holds on $W^{2,2}(\R)$. For $f\in W^{2,2}\cap D(X)$ apply $\frac{d}{ds}U_s^*h_\varepsilon U_sf=U_s^*i[H,h_\varepsilon]U_sf$ with
+the bounded functions $h_\varepsilon=x(1+\varepsilon x^2)^{-1/2}$. As $\varepsilon\to0$ the commutators converge to $A$ strongly from $W^{2,2}$ to $L^2$ with uniform
+bounds. So $U_tf\in D(X)$ and $U_t^*XU_tf=Xf+\int_0^tU_s^*AU_sf\,ds$, which with \eqref{eq:pairint} gives the remaining claims.
+
+\emph{Sharpness.} If $Y(t)=U_t^*KU_t-K$ tends to zero in norm as $t\to\infty$ or $t\to-\infty$, then $Y(t+s)-U_s^*Y(t)U_s=Y(s)$ gives $Y\equiv0$. So $A=\mathcal V$
+commutes with $H$, that is $[L_3,3\partial^2+q_1]=0$. The coefficient of $\partial^2$ is $-3q_{1,x}$. So $q_1$ is constant, and then the coefficient of
+$\partial$ gives $p_x=0$.

@@ -1,0 +1,92 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 3.3 thm:plateaukernel
+For the construction of Theorem~\ref{thm:plateau}, at every $E$,
+\begin{equation}\label{eq:plateaucriterion}
+ \lim_{h\downarrow0}\frac{\nu(I_h(E))}{2h}=d(E),\qquad
+ d(E)=+\infty\quad\Longleftrightarrow\quad
+ \int K(|E-a|)\,d\sigma(a)=+\infty .
+\end{equation}
+Both one-sided averages have the same limit. There is a nonatomic choice
+of $\sigma$ for which the set of infinite density is a Cantor set of
+Hausdorff dimension $2/3$. At every point of this set the symmetric average
+is bounded above and below by positive multiples of $\log\log(1/h)$ for
+all sufficiently small $h$, with uniform constants.
+
+\emph{Idea.} A sample near energy $a$ on a plateau with label $a$ looks like the free operator at distance $k^3=|t-a|$ from its zero energy, with density of order $k^{-2}$, as soon as the plateau is longer than
+$1/k$. The plateaus of length at least $1/k$ have total weight of order $1/\log(1/k)$. The product of the two is the kernel $K$.
+
+\emph{The averaged density for one label.} Fix the current label $a$ and average the sample density at $t$ over
+everything else, including the position and length of the current block.
+Denote the result by $W(t,a)$, using the product and length weights in
+Theorem~\ref{thm:plateau}. Then $d(t)=\int W(t,a)\,d\sigma(a)$.
+We prove, uniformly in $a$ in the compact support,
+\begin{equation}\label{eq:plateaukernel}
+ W(t,a)\sim \frac{\log 2}{2\pi(1+3A)}K(|t-a|)
+ \qquad(0<|t-a|\to0),\qquad A=1-\log 2.
+\end{equation}
+
+\emph{Two bounds.} Work on a compact energy interval and put $k=|t-a|^{1/3}$.
+The short-block bound $D_x(t)\le C L_n^2$ holds throughout each block.
+For $k>0$ we also have
+\[
+ D_x(t)\le C k^{-2}.
+\]
+Indeed on the plateau at least one side contains a constant segment from
+$x$ of length $2^{n-1}$. If $k2^n$ is large enough, locality in
+Theorem~I.\ref{I-thm:cubicmod} gives the corresponding outward growth rate
+$\operatorname{Re}r_L$ or $-\operatorname{Re}r_R$ at least $\sqrt3 k/4$,
+since the free rate is $\sqrt3 k/2$. This suffices by the pairing formula.
+For a point in either end piece use the estimate at the adjacent plateau
+endpoint, propagating the rate from the plateau over at most two units. By convexity of the modulus
+as in Theorem~\ref{thm:plateau}, a rate $c k$ gives at least
+$c k/(1+2c k)$, comparable to $k$ on our compact interval. When $k2^n$ is
+bounded the short-block bound suffices. Thus $W(t,a)$ is continuous in $t$
+off $a$ by dominated convergence.
+
+\emph{The asymptotics.} Put $m=\lfloor\log_2(1/k)\rfloor$ for small $k$. The contribution of $n\le m$
+is $O(k^{-2}/m^2)$ by summing the short-block bound.
+For $n>m$ retain the points at distance at least $m/k$ from both plateau
+ends as in Theorem~\ref{thm:plateau} with $h=k^3$. The discarded weight
+$O((\log m)/m^2)$ now costs $o(k^{-2}/m)$ by the second bound.
+On the retained part, of weight asymptotic to $1/((1+3A)m)$, the relative
+error from the free density $1/(6\pi k^2)$ is $O(1/m)$.
+This proves \eqref{eq:plateaukernel} since $\log(1/k^3)\sim3m\log 2$.
+
+\emph{The value at the label.} At $t=a$, on the middle half of the plateau, locality against the constant
+solution gives first derivatives $O(2^{-n})$ and second derivatives
+$O(4^{-n})$ for the normalized jets. Thus the pairing $b$ has modulus
+at most $C4^{-n}$. The lower rate from the preceding bump gives
+$\operatorname{Re}b\ge c4^{-n}$, so $D_x(a)\ge c'4^n$ there.
+The weights of these middle halves are $1/(2(1+3A)n(n+1))$.
+Consequently $W(a,a)=+\infty$.
+
+\emph{The criterion and the limits.} These bounds prove the equivalence in \eqref{eq:plateaucriterion}.
+When $d(E)$ is infinite, Fatou's lemma for the continuous sample densities
+gives both one-sided limits. Otherwise use
+\[
+ \frac1{2h}\int_{I_h(E)} K(|t-a|)\,dt
+ \le C K(|E-a|).
+\]
+Indeed $K$ is decreasing, $K(r/2)\le 2^{2/3}K(r)$, and
+$\int_0^r K(u)\,du\le 3r K(r)$. Split at $|E-a|=2h$.
+Dominated convergence in $a$ now applies to both one-sided averages
+of $W$, since $\sigma(\{E\})=0$.
+
+\emph{The Cantor set.} Finally take the law of $\sum_{j\ge1} b_j8^{-j}$ for independent digits
+uniform on $\{0,2,4,7\}$. Each level $j$ consists of $4^j$ separated
+intervals of length $8^{-j}$ and mass $4^{-j}$. Hence on the support
+$\sigma(I_r(E))$ is between fixed positive multiples of $r^{2/3}$ for
+$0<r<1$, by taking $8^{-j}\le r<8^{1-j}$. The level covers and the upper
+mass bound applied to arbitrary interval covers give dimension $2/3$.
+
+\emph{The growth on the Cantor set.} For a fixed small $r_0>0$, the average of $K(|t-a|)$ over $I_h(E)$ is
+between constant multiples of $K(\max(h,|E-a|))$, by the same splitting
+and monotonicity. Use \eqref{eq:plateaukernel} for $|E-a|<r_0$ and
+$h<r_0/2$. The remaining labels contribute a bounded amount.
+Up to constant factors and a bounded term the average is therefore
+\[
+ \int_h^{r_0}(-K'(r))\,\sigma(I_r(E))\,dr ,
+\]
+by writing the truncated kernel as $K(r_0)$ plus the integral of $-K'$
+and interchanging integrals. Since $-rK'(r)/K(r)\to2/3$, this grows
+between positive multiples of $\int_h^{r_0}dr/(r\log(1/r))$.
+Off the support the density is finite, completing the proof.

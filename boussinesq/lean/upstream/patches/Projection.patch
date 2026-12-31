@@ -1,0 +1,29 @@
+--- a/Mathlib/LinearAlgebra/Projection.lean
++++ b/Mathlib/LinearAlgebra/Projection.lean
+@@ -698,6 +698,26 @@
+ 
+ alias ⟨_, IsIdempotentElem.ext⟩ := IsIdempotentElem.ext_iff
+ 
++/-- Two idempotents agree precisely on the sum of their common range and common kernel.
++They need not commute. -/
++theorem IsIdempotentElem.ker_sub {E : Type*} [AddCommGroup E] [Module S E]
++    {p q : E →ₗ[S] E} (hp : IsIdempotentElem p) (hq : IsIdempotentElem q) :
++    ker (p - q) = (range p ⊓ range q) ⊔ (ker p ⊓ ker q) := by
++  refine le_antisymm ?_ (sup_le ?_ ?_)
++  · intro x hx
++    have h : p x = q x := sub_eq_zero.mp (mem_ker.mp hx)
++    have hp' : p (p x) = p x := DFunLike.congr_fun hp.eq x
++    have hq' : q (q x) = q x := DFunLike.congr_fun hq.eq x
++    refine Submodule.mem_sup.mpr ⟨p x, ⟨⟨x, rfl⟩, ⟨x, h.symm⟩⟩, x - p x, ⟨?_, ?_⟩,
++      add_sub_cancel ..⟩
++    · exact mem_ker.mpr (by rw [map_sub, hp', sub_self])
++    · exact mem_ker.mpr (by rw [map_sub, h, hq', sub_self])
++  · intro x hx
++    rw [mem_ker, LinearMap.sub_apply, (mem_range_iff hp).mp hx.1, (mem_range_iff hq).mp hx.2,
++      sub_self]
++  · intro x hx
++    rw [mem_ker, LinearMap.sub_apply, mem_ker.mp hx.1, mem_ker.mp hx.2, sub_self]
++
+ theorem IsIdempotentElem.range_eq_ker {E : Type*} [AddCommGroup E] [Module S E]
+     {p : E →ₗ[S] E} (hp : IsIdempotentElem p) : LinearMap.range p = LinearMap.ker (id - p) :=
+   le_antisymm

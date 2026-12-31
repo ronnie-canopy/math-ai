@@ -1,0 +1,17 @@
+% lead_1_unequal_channels.tex Proposition 2.3 lead:ac
+Let $p\neq q$. The absolutely continuous spectrum of $D$ is $\R$ and has multiplicity at least $|p-q|$ almost everywhere. If $Q$ is bounded, Hermitian and of compact support, then the absolutely continuous parts of $D$ and $D+Q$ are unitarily equivalent.
+
+Let $\mathcal H_1=L^2((0,\infty);\C^n)$, and let $S_1$ be the restriction of $D$ to the functions in its domain that vanish on $(-\infty,0]$. It is closed and symmetric in $\mathcal H_1$. The tests $Uh$ above with $h$ supported in $(0,\infty)$ give density and identify adjoint solutions in the interior. Conversely, integration by parts against the zero boundary value at $0$ gives no boundary term there or at infinity, by the flux argument of Lemma~\ref{lead:weyl}. Thus the complement of $\operatorname{ran}(S_1-z)$ in $\mathcal H_1$ consists of the square integrable solutions of $Dy=\bar zy$ on $(0,\infty)$.
+By Lemma~\ref{lead:weyl} $M_-=\operatorname{ran}(S_1-i)$ has codimension $p$, and $M_+=\operatorname{ran}(S_1+i)$ has codimension $q$. The unitary operator $W=(D+i)(D-i)^{-1}$ maps $M_-$ onto $M_+$. Since $p<q$, its restriction to $M_-$ extends to an isometry $V$ of $\mathcal H_1$ into itself, whose range has codimension $d$.
+
+There is a unitary extension $\widehat W$ of $V$ to $L^2(\R;\C^n)$ that differs from $W$ by an operator of finite rank. Indeed, for $\mathcal C=\mathcal H_1\ominus M_-$ the space $V\mathcal C$ is orthogonal to $M_+$, so $\mathcal C$ and $W^{-1}V\mathcal C$ are both orthogonal to $M_-$. Extend $W^{-1}V\colon\mathcal C\to W^{-1}V\mathcal C$ to a unitary operator of the sum of
+these two spaces and then by the identity to a unitary operator $K$ of $L^2(\R;\C^n)$, and put $\widehat W=WK$.
+
+Let $\mathcal L=\mathcal H_1\ominus V\mathcal H_1$, a space of dimension $d$. For $j\ge1$ the space $\widehat W^j\mathcal L=V^j\mathcal L$ is orthogonal to $\mathcal L$. As $\widehat W$ is unitary, the spaces $\widehat W^j\mathcal L$, $j\in\mathbb Z$, are mutually orthogonal, and $\widehat W$ acts on their sum as a bilateral shift of multiplicity $d$. So its absolutely continuous spectrum is the
+circle, with multiplicity at least $d$. By the theorem of Birman and Krein \cite{BK62} the same is true for $W$. This is the first assertion.
+
+For the second let $\chi$ be the characteristic function of a bounded interval that contains the support of $Q$. Variation of constants, with an average over the initial point, gives $\sup|\chi y|\le C(\|y\|+\|Dy\|)$. So the rows of the kernel of $\chi(D-z)^{-1}$ are bounded in $L^2$, and $\chi(D-z)^{-1}$ is a Hilbert--Schmidt operator for nonreal $z$. The same holds for $D+Q$. Hence
+\[
+ (D+Q-z)^{-1}-(D-z)^{-1}=-\bigl(\chi(D+Q-\bar z)^{-1}\bigr)^*\,Q\,\chi(D-z)^{-1}
+\]
+is of trace class. So the Cayley transforms of $D$ and $D+Q$ differ by an operator of trace class, and \cite{BK62} applies again.

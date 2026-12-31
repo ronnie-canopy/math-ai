@@ -1,0 +1,80 @@
+% boussinesq_spectral_iii.tex Proposition 2.1 prop:ergodic
+\begin{enumerate}
+\item[(i)] For $\operatorname{Im}\lambda>0$, $\psi_-(x,\lambda,\omega)\ne0$ for all $x$. The function
+$m(x,\lambda,\omega)=\psi_{-,x}/\psi_-$ satisfies $m(x,\lambda,\omega)=m(0,\lambda,T_x\omega)$, is analytic in $\lambda$, and is bounded on every
+compact subset of the upper half plane, uniformly in $x$ and $\omega$. So $w(\lambda)=\mathbb E\bigl[m(0,\lambda,\cdot)\bigr]$ is analytic.
+\item[(ii)] For every $\lambda$ and $P$-almost every $\omega$, $\frac1x\bigl(\log\psi_-(x)-\log\psi_-(0)\bigr)\to w(\lambda)$ as
+$x\to\pm\infty$, with the continuous branch of the logarithm along $x$. So $\gamma(\lambda)=\operatorname{Re}w(\lambda)\ge0$ is the
+rate of growth of $\psi_-$ (its Lyapunov exponent), and $\operatorname{Im}w(\lambda)$ is the mean rate of rotation of
+$\arg\psi_-$.
+\item[(iii)] $w'(\lambda)=-\mathbb E\bigl[G_{H_\cdot}(0,0,\lambda)\bigr]$.
+\item[(iv)] Let $\nu$ be the measure in the Herglotz representation of $\mathbb E[G_{H_\cdot}(0,0,\cdot)]$ (the density of
+states). Then $\nu_{\mathrm r}=\nu-\nu_0$ is a finite signed measure with $\int\log(2+|t|)\,d|\nu_{\mathrm r}|(t)<\infty$ and $\nu_{\mathrm r}(\R)=0$, and
+\[
+w(\lambda)=\zeta_+(\lambda)+\int_\R\log(t-\lambda)\,d\nu_{\mathrm r}(t),\qquad
+\gamma(\lambda)=\operatorname{Re}\zeta_+(\lambda)+\int_\R\log|t-\lambda|\,d\nu_{\mathrm r}(t),
+\]
+with $-\pi<\arg(t-\lambda)<0$.
+\item[(v)] If $\nu_{\mathrm r}(\{\lambda\})=0$, then $\operatorname{Im}w(\lambda+i\varepsilon)\to\operatorname{Im}\zeta_+(\lambda)-\pi\,\nu_{\mathrm r}\bigl((-\infty,\lambda)\bigr)$
+as $\varepsilon\downarrow0$: the integrated density of states, relative to that of $i\partial^3$, is a rotation number.
+\end{enumerate}
+For coefficients of period one ($\Omega$ the circle) $w$ is the Floquet exponent of Proposition~II.\ref{II-prop:avg}, and (iii)
+is Proposition~II.\ref{II-prop:avg}(i).
+
+(i) Put $\psi=\psi_-$ and take $0\ne\chi\in N_+(\bar\lambda)$.
+For $u=\psi$ or $\chi$, the half-line identity and the unit interval
+estimate of Lemma~I.\ref{I-lem:weyl}(i) give
+\[
+ c|w_u(x)|^2\le B(u,u)(x)
+ \le (2+\|q_1\|_\infty)|u(x)|\,|w_u(x)|,\qquad
+ w_u=(u,u',u'')^T .
+\]
+Indeed $B$ is $2\operatorname{Im}\lambda$ times the squared norm on the
+decaying half-line from $x$. Thus $c>0$ can be chosen uniformly on compact
+subsets of the upper half-plane. Both solutions are nowhere zero and both
+jets divided by their first components are uniformly bounded there.
+By Lemma~I.\ref{I-lem:weyl}(iii), (iv) the left jet at the source of the
+Green function, divided by its nonzero first component, is
+$(1,m,\psi_{xx}/\psi)^T$, analytic in $\lambda$. These ratios are
+measurable in the paths by the resolvent argument before
+Proposition~\ref{prop:ip}, and translation of the Weyl lines gives stationarity.
+
+(ii) $\log\psi_-(x)-\log\psi_-(0)=\int_0^xm(0,\lambda,T_y\omega)\,dy$, and Birkhoff's ergodic theorem applies to the bounded
+function $m(0,\lambda,\cdot)$. Since $\psi_-$ is square integrable on $(-\infty,0]$ and $|(|\psi_-|^2)_x|\le2C|\psi_-|^2$,
+$\psi_-(x)\to0$ as $x\to-\infty$, so the limit of $\frac1x\log|\psi_-(x)|$ there, which is $\gamma(\lambda)$, is not negative.
+
+(iii) Fix $\omega$ and normalize $\psi=\psi_-$ by $\psi(0,\lambda)=1$; then $\psi(x,\lambda)=\exp\int_0^xm$ is analytic in $\lambda$. Let
+$\dot\psi=\partial_\lambda \psi$, so that $(H-\lambda)\dot\psi=\psi$ and $\dot\psi/\psi=\int_0^x\partial_\lambda m$. Lemma~I.\ref{I-lem:lagrange}
+with $f=\dot\psi$, $g=\chi$ gives $\psi\bar\chi=iB(\dot\psi,\chi)'$. So $c(x)=B(\dot\psi,\chi)(x)/B(\psi,\chi)$ satisfies
+$c'=-i\psi\bar\chi/B(\psi,\chi)=-G_H(x,x,\lambda)$. Put $S=\dot\psi/\psi-c$.
+Multiplication of $\psi$ by a nonzero analytic scalar adds the same
+logarithmic derivative to both terms, so $S$ is independent of normalization.
+At a fixed $x$ normalize $\psi(x,\lambda)=1$ before differentiating.
+With $n=\psi_{xx}/\psi$ we then have $w_{\dot\psi}(x)=(0,\partial_\lambda m,\partial_\lambda n)^T$.
+Evaluating the Lagrange form gives
+\[
+ S(x)=iG_H(x,x,\lambda)
+ \left(\partial_\lambda n(x)-\overline{\chi_x(x)/\chi(x)}\,\partial_\lambda m(x)\right),
+ \qquad \partial_\lambda m=-G_H(x,x,\lambda)+S'(x).
+\]
+Here $S'$ is the spatial derivative with the original normalization at zero.
+The formula shows that $S$ is stationary and bounded, by (i), Cauchy's
+estimate and the uniform resolvent bound before Lemma~I.\ref{I-lem:weyl}.
+Integrate the last identity over $[0,1]$ and take expectations.
+The two endpoint expectations cancel by stationarity. This proves (iii)
+since the local uniform bound in (i) permits differentiation under the expectation.
+
+(iv) The constants of Theorem~I.\ref{I-thm:boundary} depend only on bounds for finitely many derivatives of $q_1$ and $p$.
+So, uniformly in $\omega$, $G_H(0,0,\cdot)$ extends continuously to $\{|\lambda|\ge R,\ \operatorname{Im}\lambda\ge0\}$ and
+$G_H-G_0=O(\zeta_+^{-4})=O(|\lambda|^{-4/3})$ there, since $a_2=1$ and $a_3=0$ in Theorem~I.\ref{I-thm:boundary}(iv). By the
+Stieltjes inversion formula $\nu$ has the density $\frac1\pi\operatorname{Im}\mathbb E[G_H(0,0,t+i0)]$ on $|t|>R$, so $|\nu_{\mathrm r}|$ has a
+density $O(|t|^{-4/3})$ there and is finite. The difference of the Herglotz representations of $\mathbb E[G_H]$ and $G_0$ is a
+constant plus $\int d\nu_{\mathrm r}(t)/(t-\lambda)$; both tend to zero along $\lambda=iy$, so the constant is zero, and since
+$\mathbb E[G_H]-G_0=o(1/y)$ while $iy\int d\nu_{\mathrm r}/(t-iy)\to-\nu_{\mathrm r}(\R)$, $\nu_{\mathrm r}(\R)=0$. Now $\zeta_+'=-\frac i3\zeta_+^{-2}=-G_0$, so by
+(iii) $w-\zeta_+$ and $\int\log(t-\lambda)\,d\nu_{\mathrm r}$ have the same derivative $-\int d\nu_{\mathrm r}/(t-\lambda)$. Both tend to zero along $\lambda=iy$: the
+integral is $\int\log(1+it/y)\,d\nu_{\mathrm r}$ because $\nu_{\mathrm r}(\R)=0$, and dominated convergence applies; and by
+(I.\ref{I-eq:Pis}) the jet of $\psi_-$ at $x$ is a multiple of $DVT_N(e_1+O(\zeta_+^{-N-1}))$, and $T_1=0$ because $L_3$ has no
+term of order two, so $m=\zeta_+(1+O(\zeta_+^{-2}))$ uniformly in $x$ and $\omega$.
+
+(v) $\operatorname{Im}\log(t-\lambda-i\varepsilon)$ tends to $0$ for $t>\lambda$ and to $-\pi$ for $t<\lambda$, and is
+bounded; $\nu_{\mathrm r}$ is finite.

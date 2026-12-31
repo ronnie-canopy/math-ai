@@ -1,0 +1,90 @@
+% boussinesq_spectral_iii.tex Proposition 2.3 prop:thouless
+\begin{enumerate}
+\item[(i)] The limit $T(\lambda)$ exists for every complex $\lambda$. $T$ is subharmonic on $\C$, $T(\bar\lambda)=T(\lambda)$,
+$T(\lambda)=\operatorname{Re}w(\lambda)$ for $\operatorname{Im}\lambda>0$, and $T(\lambda)=\gamma(\lambda)$, the exponent of
+Proposition~\ref{prop:ip}, for real $\lambda$. There is a real constant $c$ with $T=c+U$ on $\C$.
+\item[(ii)] For every real $\lambda$ the integral $\int\log|t-\lambda|\,d\nu_{\mathrm r}(t)$ converges absolutely,
+\[
+\gamma(\lambda)=\tfrac{\sqrt3}2|\lambda|^{1/3}+\int_\R\log|t-\lambda|\,d\nu_{\mathrm r}(t),
+\]
+and $\operatorname{Re}w(\lambda+i\varepsilon)$ decreases to $\gamma(\lambda)$ as $\varepsilon\downarrow0$.
+\item[(iii)] $\nu$ has no atoms. For every $R>0$ there is $C$ such that $\nu([\lambda_0-\delta,\lambda_0+\delta])\le C/\log(1/\delta)$
+for $|\lambda_0|\le R$ and $0<\delta\le\frac12$. So (v) of Proposition~\ref{prop:ergodic} holds at every real $\lambda$, and the
+integrated density of states relative to that of $i\partial^3$ is log-H\"older continuous.
+\item[(iv)] For $P$-almost every $\omega$, for every real $\lambda$ and every solution $u\ne0$ of $H_\omega u=\lambda u$,
+\[
+\limsup_{|x|\to\infty}\frac1{|x|}\log|w_u(x)|\le\gamma(\lambda),\qquad\liminf_{|x|\to\infty}\frac1{|x|}\log|w_u(x)|\ge-\gamma(\lambda).
+\]
+In particular, at every $\lambda$ with $\gamma(\lambda)=0$ all solutions grow and decay subexponentially in both directions.
+\end{enumerate}
+
+(i) Let $f_x(\lambda,\omega)=\log\max(\|\Phi(x,\lambda,\omega)\|,\|\Phi(x,\lambda,\omega)^{-1}\|)$. Since $\det\Phi=1$, $f_x\ge0$, and
+$f_x\le C_Kx$ for $\lambda$ in a compact set $K$, uniformly in $\omega$, because the coefficients are bounded. Since
+$\max(\|AB\|,\|(AB)^{-1}\|)\le\max(\|A\|,\|A^{-1}\|)\max(\|B\|,\|B^{-1}\|)$ and $\Phi$ is a cocycle, $f$ is subadditive, and Kingman's
+theorem gives the limit $T(\lambda)$ almost surely and in mean. For any $x>0$, subadditivity at multiples of $x$
+gives $T(\lambda)\le\frac1x\mathbb E f_x(\lambda,\cdot)$, hence $T$ is the infimum of these quotients.
+Along $x=2^n$ the quotients of expectations decrease. $\Phi(x,\cdot,\omega)$ and $\Phi(x,\cdot,\omega)^{-1}$ are entire, so $f_x$ is continuous and subharmonic in
+$\lambda$ \cite[Theorem~1.4]{CS83}, and so is $\mathbb Ef_x$ (submean by Fubini's theorem, continuous by dominated
+convergence). A decreasing limit of subharmonic functions is subharmonic \cite[Theorem~1.3]{CS83}.
+
+\emph{Symmetry.} By Lemma~I.\ref{I-lem:lagrange} with $\mu=\bar\lambda$, $B(u,v)$ is constant for $Hu=\lambda u$, $Hv=\bar\lambda v$;
+so $\Phi(x,\bar\lambda,\omega)^*\mathbf B(x)\Phi(x,\lambda,\omega)=\mathbf B(0)$ and $\Phi(x,\lambda,\omega)^{-1}=\mathbf B(0)^{-1}
+\Phi(x,\bar\lambda,\omega)^*\mathbf B(x)$. The matrices $\mathbf B(x)^{\pm1}$ are bounded uniformly, so $f_x(\lambda,\omega)-
+f_x(\bar\lambda,\omega)$ is bounded uniformly, and $T(\bar\lambda)=T(\lambda)$.
+
+\emph{The upper half plane.} Take a basis consisting of $\psi_-$ and
+two elements of $N_+(\lambda)$, using the direct sum after
+Lemma~I.\ref{I-lem:weyl}. The first jet has exponential rate
+$\operatorname{Re}w\ge0$ almost surely by Proposition~\ref{prop:ergodic}(i), (ii).
+The other two tend to zero by the unit interval estimate. Thus the norm
+of $\Phi$ has rate $\operatorname{Re}w$. Each exterior product of two
+columns in this basis contains at most one growing column, so
+$\|\wedge^2\Phi\|$ has upper rate at most $\operatorname{Re}w$.
+The change of initial basis costs only a fixed factor for each sample,
+and $\|\Phi^{-1}\|=\|\wedge^2\Phi\|$ since $|\det\Phi|=1$.
+Hence $T=\operatorname{Re}w$. On the real axis the exponents are $\gamma$, $0$, $-\gamma$
+(Proposition~\ref{prop:ip}(i)), so $T=\gamma$ there.
+
+\emph{The representation.} By Proposition~\ref{prop:ergodic}(iv), $\operatorname{Re}w=\operatorname{Re}\zeta_++\int\log|t-\lambda|\,d\nu_{\mathrm r}$
+on the upper half plane. There $\zeta_+'=-G_0=-\int d\nu_0(t)/(t-\lambda)$, which is also the derivative of
+$\int(\log(t-\lambda)-\log(t-i))\,d\nu_0(t)$; so $\operatorname{Re}\zeta_+=c_0+U_0$ with $U_0$ defined as $U$ with $\nu_0$ in place of $\nu$,
+and $T=\operatorname{Re}w=c+U$ on the upper half plane, with $c=c_0+\int\log|t-i|\,d\nu_{\mathrm r}$. Both sides are symmetric, so
+$T=c+U$ on $\C\setminus\R$. $U$ is subharmonic on $\C$: for $|\lambda|<R$ the part of the integral over $|t|>2R+1$ is harmonic
+in $\lambda$, its integrand being $O(R/|t|)$, and the part over $|t|\le2R+1$ is the potential of a finite measure, which is
+subharmonic by the argument of \cite[Lemma~4.1]{CS83}. Two subharmonic functions that agree almost everywhere agree everywhere
+\cite[Theorem~1.1]{CS83}; so $T=c+U$ on $\C$.
+
+(ii) At real $\lambda$, $U(\lambda)=\gamma(\lambda)-c>-\infty$, so $\int_{|t-\lambda|<1}|\log|t-\lambda||\,d\nu<\infty$. The density of
+$\nu_0$ is integrable against $|\log|t-\lambda||$ near $\lambda$, and $\int\log(2+|t|)\,d|\nu_{\mathrm r}|<\infty$; so
+$\int\log|t-\lambda|\,d\nu_{\mathrm r}$ converges absolutely. The identity $\operatorname{Re}\zeta_+=c_0+U_0$ extends to the real axis by
+the same monotone limit as for $U$ below, where $\operatorname{Re}\zeta_+(\lambda)=\frac{\sqrt3}2|\lambda|^{1/3}$; this gives the formula. As $\varepsilon\downarrow0$,
+$\log|t-\lambda-i\varepsilon|$ decreases to $\log|t-\lambda|$, so $U(\lambda+i\varepsilon)$ decreases to $U(\lambda)$ by monotone
+convergence applied to the difference from the integrand at height one.
+
+(iii) As in \cite[Theorem~5.1]{CS83}, use $0\le\gamma(\lambda_0)=c+U(\lambda_0)$.
+For $|\lambda_0|\le R$ and $|t-\lambda_0|>1$ the integrand of $U$
+is bounded above by $C_R/(1+|t|)$, since $|t-\lambda_0|\le|t-i|+R$.
+On $|t-\lambda_0|\le1$ use $|t-i|\ge1$. Thus
+\[
+ \sup_{|\lambda_0|\le R}\int_\R\log^+\frac1{|t-\lambda_0|}\,d\nu(t)<\infty .
+\]
+Restricting to $|t-\lambda_0|\le\delta$ proves the interval bound and excludes atoms.
+The free measure of such an interval is $O(\delta^{1/3})$, which gives the
+same logarithmic modulus for the relative distribution function.
+
+(iv) Following \cite[Theorem~2.3]{CS83}, first use Fubini on the complex
+plane. For almost every sample, $f_n(z,\omega)/n\to T(z)$ at area-almost
+every $z$. Fix any such sample. At \emph{every} real $\lambda$ and every
+$r>0$, the disk submean inequality and dominated convergence give
+\[
+ \limsup_{n\to\infty}\frac{f_n(\lambda,\omega)}n
+ \le \frac1{\pi r^2}\int_{|z-\lambda|<r}T(z)\,d^2z .
+\]
+The right side tends to $T(\lambda)=\gamma(\lambda)$ as $r\downarrow0$
+by subharmonicity. The transfer and its inverse on intervals of length
+at most one are uniformly bounded locally in energy, so the same upper
+bound holds as real $x\to+\infty$.
+So $\frac1x\log\|\Phi(x,\lambda,\omega)\|$ and $\frac1x\log\|\Phi(x,\lambda,\omega)^{-1}\|$ have $\limsup\le\gamma(\lambda)$, and
+$|w_u(x)|\le\|\Phi(x)\|\,|w_u(0)|$, $|w_u(0)|\le\|\Phi(x)^{-1}\|\,|w_u(x)|$ give the claim as $x\to+\infty$. For $x\to-\infty$ use
+the reversed flow: $\Phi(-x,\lambda,\omega)$, $x>0$, is a cocycle over $T_{-x}$ with the same distribution as $\Phi(x,\lambda,\cdot)^{-1}$,
+and $f$ does not change when $\Phi$ is replaced by $\Phi^{-1}$; so the function $T$ is the same.

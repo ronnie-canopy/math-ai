@@ -1,0 +1,27 @@
+% bsq_6_ballistic_transport.tex Lemma 9.4 lem:hullmeans
+Let $K\subset Z$ be compact and disjoint from a null set that carries the singular part of $dk$. Then, uniformly in $\omega$, as $L\to\infty$
+\begin{equation}\label{eq:hullmeans}
+ \int_K\Bigl|\frac{D_L(\omega)}L-m\Bigr|\,dE\longrightarrow0,\qquad\int_K\frac{B_L(\omega)}L\,dE\longrightarrow0 .
+\end{equation}
+
+\emph{Upper bound.} Let $\rho_\omega(\chi)=\operatorname{Tr}\mathbf 1_{[0,1)}(X)\chi(H_\omega)\mathbf 1_{[0,1)}(X)$ for $\chi\in C_c(\R)$. This is a positive measure, continuous in $\omega$, with
+$\int\rho_\omega\,d\mu=dk$, and its absolutely continuous part has the density $D_1(\omega)/\pi$ on $Z$. On the line, vague continuity follows by Herglotz inversion from locally uniform convergence of the diagonal resolvent integrated over $[0,1)$.
+Take $\chi\ge\mathbf 1_K$. Integrating unit blocks with starting points in $[0,L)$ counts each point of $[1,L)$ with weight one, and the initial unit contributes a uniformly bounded error. Thus $\int_KD_L\,dE\le\pi\int\rho_{T_x\omega}(\chi)\,dx+O(1)$ over $x\in[0,L)$, uniformly in $\omega$, and unique ergodicity gives
+\[
+ \limsup_{L\to\infty}\sup_\omega\int_K\frac{D_L(\omega)}L\,dE\le\pi\int\chi\,dk .
+\]
+The infimum over $\chi$ is $\pi k(K)=\int_Km\,dE$, because $K$ avoids the singular part.
+
+\emph{Lower bound.} Let $Y_L=D_L-B_L\ge0$. Since $\varphi_{T_x\omega}$ is $\varphi_\omega(x+\cdot)$ up to a factor of modulus one,
+$Y_{L+M}(\omega)\ge Y_L(\omega)+Y_M(T_L\omega)$. Divide $[0,L)$ into blocks of length $l$ and average over the position of the first one: for every $R>0$
+\[
+ \frac{Y_L(\omega)}L\ge\frac1{lL}\int_{[0,L-l)}\min\bigl(Y_l(T_x\omega),R\bigr)\,dx .
+\]
+By Lemma~\ref{lem:hullwaves} the map $\omega\mapsto\min(Y_l(\omega),R)\in L^1(K)$ is continuous. Averages of a continuous function along orbits converge uniformly to its
+mean by unique ergodicity, also for values in $L^1(K)$, by approximation with finite sums of scalar functions times fixed vectors. So the right side converges
+in $L^1(K)$, uniformly in $\omega$, to $c_{l,R}=\E\min(Y_l,R)/l\le\E D_l/l=m$. By Theorem~\ref{thm:means} in the settings of Sections~\ref{sec:continuum} and~\ref{sec:jacobi},
+$Y_l/l\to m$ for almost every phase and energy, and Fatou's lemma gives $c_{l,R}\to m$ in $L^1(K)$ if first $R\to\infty$ and then $l\to\infty$.
+Hence the negative part of $Y_L/L-m$ tends to zero in $L^1(K)$, uniformly in $\omega$.
+
+Since $Y_L\le D_L$, the upper bound shows that the positive parts of $Y_L/L-m$ and $D_L/L-m$ tend to zero as well. So both quotients converge
+to $m$, and $B_L=D_L-Y_L$.

@@ -1,0 +1,62 @@
+% bsq_7_odd_order.tex Theorem 2.13 thm:systemlimits
+For every signature $(p,q)$, with $n=p+q$, these boundary values exist almost everywhere and
+\[
+ N_D(E)=n-\dim V_0(E)-\dim U_0(E).
+\]
+Let $D^-$ be another such system with the same $J$. Suppose along $x_j\to-\infty$
+\[
+ \Phi(x_j+\cdot,0)\Phi(x_j,0)^{-1}\longrightarrow\Phi_-(\cdot,0)
+ \quad\text{in }L^2_{\rm loc}.
+\]
+Then $n-2\dim V_0\le N_{D^-}$ almost everywhere. At $+\infty$ the corresponding
+bound holds with $U_0$. In particular, on a compact minimal translation hull
+of potentials in $L^1_{\rm loc}$ the multiplicity function is the same modulo
+null sets at every phase and has the parity of $n$ almost everywhere.
+
+The two spaces have dimension $p$ by Theorem~\ref{thm:indexchannels}(ii).
+The Green kernel at $z$ is
+\[
+ i\Phi(x,z)\bigl(P-\mathbf1_{\{x>y\}}1\bigr)J^{-1}\Phi(y,\bar z)^*,
+\]
+where $P$ projects onto $V$ along $U^{\perp_J}$. Indeed the latter complement
+is the right square integrable space at $z$ by the constant pairing and dimensions,
+and the jump is $-iJ^{-1}$. Evaluation at zero is graph continuous by the local
+change of variables in the preceding proof. Thus testing on either side of zero
+as in Theorem~\ref{thm:acodd}(i) gives analytic frames locally for $V$ and
+antianalytic ones for $U$. The integrals against $\Phi(y,\bar z)^*$ span the
+whole space even on a single open interval by invertibility.
+
+The graph contraction and boundary determinant argument there now applies with
+$\mathbf B=J$. The jump cancels in the imaginary part of the resolvent.
+Consequently the matrix density for the transforms $\int\Phi(x,E)^*f(x)\,dx$ is
+\[
+ \pi^{-1}\mathcal K,\qquad
+ \mathcal K=\tfrac12(P+J^{-1}P^*J-1)J^{-1}
+\]
+at the boundary. The proof of Theorem~\ref{thm:acodd}(ii)--(iii) applies verbatim
+with interval tests in each coordinate, giving the first assertion.
+
+Replace $R$ on the right half-line by zero. The new right space is the positive
+spectral subspace of $J$ even at the boundary, so its radical vanishes.
+For the translates of this modified system write $T_j$ for the fundamental
+matrices at zero energy. On any compact interval they eventually agree with the
+original translated matrices. Put $T=\Phi_-(\cdot,0)$. Since
+$T_j^{-1}=J^{-1}T_j^*J$, the inverses also converge locally in $L^2$.
+For any $h\in C_c^\infty$ the graph pairs
+\[
+ (T_j h,iJT_j h')\longrightarrow (T h,iJT h')
+\]
+converge in $L^2\oplus L^2$. The limiting pairs form a core by the preceding
+proof, so the resolvents converge strongly by applying them to the dense set
+of vectors $iJT h'-iT h$ and using their uniform bound at $i$.
+Writing $\Phi_j=T_j W_j$ gives
+$W_j'=-izT_j^{-1}J^{-1}T_j W_j$, $W_j(0)=1$.
+The coefficients converge in $L^1_{\rm loc}$ uniformly on bounded energy sets,
+so $W_j$ converge locally uniformly and $\Phi_j$ in $L^2_{\rm loc}$.
+Thus all the test matrices of Theorem~\ref{thm:fluxlimits} converge uniformly
+on compact energy intervals. Its conserved matrix and projection estimates apply
+with $J$ in place of $\mathbf B$ on each stratum of positive rank. At rank zero
+the inequality is automatic. Exchange ends for the other bound.
+Local $L^1$ convergence of potentials implies local uniform convergence of
+the zero energy matrices by the integral equation. The minimal hull argument
+of Theorem~\ref{thm:fluxlimits} therefore gives $N_D=n-2\dim V_0$ there.

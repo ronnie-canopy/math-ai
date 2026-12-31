@@ -1,0 +1,77 @@
+% bsq_7_odd_order.tex Theorem 3.8 thm:strip
+In the setting of Proposition~\ref{prop:ipodd}, for $P$-almost every $\omega$ the multiplicity of the absolutely continuous spectrum of $H_\omega$
+is $m_\omega(\lambda)=n-2r(\lambda)$ for almost every $\lambda\in\R$. So for $j=0,\dots,k$ the set $\{\lambda:r(\lambda)=j\}$ is, up to null sets, the
+set where the absolutely continuous spectrum has multiplicity $n-2j$. There is no absolutely continuous spectrum of even multiplicity.
+
+Furthermore, for almost every real $E$ all ordered Lyapunov exponents have finite one-sided normal
+derivatives. Put $d_i=D_+\gamma_i(E)$ and $r=r(E)$. Then
+\[
+ d_i>0\quad(r<i\le p_+),\qquad d_i<0\quad(p_+<i\le n-r).
+\]
+Let $T_j=\gamma_1+\cdots+\gamma_j$, $T_0=0$, and let $\sigma_j$ be the density of the absolutely
+continuous part of $(\Delta T_j)|_\R$, with the convention of Lemma~\ref{lem:sublip}.
+For the representing measure $\nu$ of the averaged diagonal Green function,
+\begin{equation}\label{eq:normalsum}
+ 2\pi\frac{d\nu_{\rm ac}}{dE}(E)
+ =\sum_{i=r+1}^{n-r}|d_i|+\sigma_r(E).
+\end{equation}
+Here one takes the Laplacian at each fixed index $j$ before selecting $j=r(E)$.
+
+Set $T_0=0$. For $\lambda\in\C$ and $1\le j\le n$ let $T_j(\lambda)=\lim_{x\to\infty}\frac1x\mathbb E\log\|\wedge^j\Phi(x,\lambda,\cdot)\|$, which exists by Kingman's theorem
+and is the almost sure limit. For fixed length the log norm of the exterior power is subharmonic
+by analyticity. Uniform local bounds on the transfer and its inverse permit expectation.
+At lengths $2^m$ the normalized expectations decrease by submultiplicativity and stationarity,
+and are locally bounded below. Thus each $T_j$ is subharmonic on the whole plane, including the
+real axis, as in Proposition~III.\ref{III-prop:thouless}(i) and \cite[Lemma~6.1]{KS88}.
+For $\operatorname{Im}\lambda>0$ and $j\le p_+$,
+$T_j(\lambda)=\kappa_1(\lambda)+\dots+\kappa_j(\lambda)$ by Lemma~\ref{lem:split}(i), and $T_{p_+}=\operatorname{Re}w$.
+
+\emph{The central exponents.} By Lemma~\ref{lem:sublip}, applied to the finitely many $T_j$ on
+intervals exhausting $\R$, all the derivatives $D_\pm T_j$ exist and are finite almost everywhere.
+Taking successive differences gives the assertion for $\gamma_i$. At such an $E$,
+$T_{p_+}(E)=T_r(E)$ since $r\le p_+\le n-r$. Therefore
+\[
+ \kappa_{r+1}+\cdots+\kappa_{p_+}
+ =T_{p_+}(E+i\varepsilon)-T_r(E+i\varepsilon)=O_E(\varepsilon).
+\]
+
+\emph{The exponents on $U$.} For $u\in N_+(\bar\lambda)$, $B(u,u)(x)=2\varepsilon\int_x^\infty|u|^2\ge c|w_u(x)|^2$ increases as $x$ decreases, and
+for $u\in N_-(\bar\lambda)$, $B(u,u)(x)=-2\varepsilon\int_{-\infty}^x|u|^2\le-c|w_u(x)|^2$ (proof of Theorem~\ref{thm:kotaniodd}). As in the proof of
+Lemma~\ref{lem:split}(i), the jets split into these two spaces at a uniform angle, the exponents of $\Phi(x,\bar\lambda)$ as $x\to-\infty$ are $\ge0$ on
+$U$ and $\le0$ on the jets of $N_-(\bar\lambda)$, and $\kappa^U_1+\dots+\kappa^U_\ell=\lim_{x\to\infty}\frac1x\log\|\wedge^\ell\Phi(-x,\bar\lambda,\omega)\|$
+for $\ell\le p_+$. Since $B(u,v)$ is constant for $u$ at $\lambda$ and $v$ at $\bar\lambda$, $\Phi(x,\bar\lambda,\omega)^*\mathbf B(x)\Phi(x,\lambda,\omega)=\mathbf B(0)$,
+so $\Phi(x,\bar\lambda,\omega)^{-1}=\mathbf B(0)^{-1}\Phi(x,\lambda,\omega)^*\mathbf B(x)$. With $\Phi(-x,\bar\lambda,\omega)=\Phi(x,\bar\lambda,T_{-x}\omega)^{-1}$
+and the uniform bounds on $\mathbf B$ and $\mathbf B^{-1}$,
+$\bigl|\log\|\wedge^\ell\Phi(-x,\bar\lambda,\omega)\|-\log\|\wedge^\ell\Phi(x,\lambda,T_{-x}\omega)\|\bigr|$ is bounded uniformly in $x$; taking
+expectations and using the invariance of $P$ gives $\kappa^U_1+\dots+\kappa^U_\ell=T_\ell(\lambda)$. So the same bound holds for
+$\kappa^U_{r+1}+\dots+\kappa^U_{p_+}$.
+
+\emph{Multiplicity.} Use the fixed sequence $\varepsilon_m=1/m$, discarding finitely many terms at each $E$.
+By Theorem~\ref{thm:acodd}(i) and Fubini's theorem, for almost every $E$ the two boundary spaces exist almost surely.
+At each such energy where the bounds hold, Proposition~\ref{prop:window}(ii) gives the dimension bounds almost surely.
+Applying Fubini again to the measurable boundary ranks gives, for almost every $\omega$ and almost every $E$, $\dim V_0\le r$ and
+$\dim U_0\le r$, and $m_\omega=n-\dim V_0-\dim U_0\ge n-2r$ almost everywhere. Proposition~\ref{prop:ipodd}(iv) gives the reverse inequality. Since
+$n$ is odd, $n-2r$ is odd.
+
+\emph{Strict slopes and the density.} The local estimate on $[x,x+1]$ bounds the squared jet
+at either endpoint by $C\int_x^{x+1}|u|^2$, uniformly for $\lambda=E+i\varepsilon$ in a compact set.
+On $V$ write $b(x)=B(u,u)(x)>0$. Since $b(x+1)-b(x)=2\varepsilon\int_x^{x+1}|u|^2$,
+\[
+ b(x+1)\ge(1+c\varepsilon)b(x)
+\]
+with $c>0$ independent of the path and height. On $N_+$ one has instead
+$-b(x)\ge(1+c\varepsilon)(-b(x+1))$. Iterating at fixed positive height, where the two
+definite forms are uniformly comparable to squared jet norms by Lemma~\ref{lem:split}(i),
+gives $\gamma_{p_+}\ge\tfrac12\log(1+c\varepsilon)$ and
+$\gamma_{p_++1}\le-\tfrac12\log(1+c\varepsilon)$. This gives the stated signs at every zero
+exponent where the derivatives exist.
+
+The conserved pairing at conjugate energies and $\det\Phi=1$ give
+$T_j(\bar\lambda)=T_{n-j}(\lambda)$, since the top $j$ singular values of the inverse
+have product equal to the product of the top $n-j$ singular values of the transfer.
+Consequently $D_+T_r+D_+T_{n-r}=\sigma_r$. Also, by Theorem~\ref{thm:kotaniodd}(i),
+$\partial_\varepsilon T_{p_+}(E+i\varepsilon)=\operatorname{Im}\mathbb E G_{H_\cdot}(0,0,E+i\varepsilon)$.
+This tends almost everywhere to $\pi\,d\nu_{\rm ac}/dE$. Since $T_{p_+}$ is vertically continuous
+there by Lemma~\ref{lem:sublip}, integration gives the same value for $D_+T_{p_+}$.
+Finally, the sum of the absolute slopes in \eqref{eq:normalsum} equals
+$2D_+T_{p_+}-D_+T_r-D_+T_{n-r}$ by the signs just proved.

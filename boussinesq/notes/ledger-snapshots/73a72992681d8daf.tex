@@ -1,0 +1,111 @@
+% bsq_6_ballistic_transport.tex Theorem 9.7 thm:mixedhull
+In the continuous strictly ergodic families of
+Theorems~\ref{thm:hulltransport} and~\ref{thm:continuumhull},
+drop all assumptions of pure absolute continuity.
+At every phase the transport conclusions of
+Theorems~\ref{thm:jacobi} and~\ref{thm:continuum}, respectively,
+hold on $\mathcal H_{\rm ac}$ with the same domains and speeds.
+In particular pure absolute continuity at the phase in question
+suffices for transport on the whole space with those domains.
+
+The common support and reflectionless arguments in the two hull
+proofs precede the use of pure absolute continuity. Thus we have
+the waves and the unitary representation of the absolutely continuous
+part at every phase, with common support $Z$ modulo null sets.
+In spatial integrals use counting measure on the lattice and integer
+block lengths there. Take compact $K\subset Z$ missing a carrier of
+the singular part of $dk$. An increasing sequence of such sets
+covers $Z$ up to a Lebesgue null set. Put
+\[
+ D_L=\int_{[0,L)}|\varphi(x)|^2dx,\quad
+ B_L=\left|\int_{[0,L)}\varphi(x)^2dx\right|,\quad
+ M_K=\int_K m(E)\,dE=\pi k(K),
+\]
+where $k(K)$ denotes the mass of $K$ under $dk$.
+
+\emph{Continuity in measure.} For fixed $L$ the Herglotz function
+$F(z)=\int_{[0,L)}G(x,x;z)\,dx$ varies locally uniformly with
+the phase by the resolvent formulas above. Its boundary value
+on $K$ is $iD_L$ almost everywhere, by convergence of the
+fundamental solutions on bounded blocks. In fact for any such
+Herglotz functions $F_j\to F$ and heights $\delta_j\ge0$ tending
+to zero, with boundary values almost everywhere on $K$ in
+$i(0,\infty)$ for all these functions,
+\[
+ F_j(E+i\delta_j)\longrightarrow F(E+i0)\quad
+ \text{in measure on }K .
+\]
+Indeed set $q_j=(F_j^{1/4}-F^{1/4})/(F_j^{1/4}+F^{1/4})$
+using principal powers. Then $|q_j|<1$ and $q_j$ is real on
+$K$ in boundary values. Thus
+$|\operatorname{Im}q_j(E+i\delta_j)|\le(P_{\delta_j}*
+\mathbf 1_{\R\setminus K})(E)$ for positive heights, tending
+to zero at density points. Also $q_j(\cdot+i\delta_j)^2$
+tends weak-star to zero on the boundary: its Poisson integrals
+tend to zero by local uniform convergence, so every weak-star
+limit vanishes. Integrating
+$|q_j|^2=\operatorname{Re}(q_j^2)+2(\operatorname{Im}q_j)^2$
+over $K$ gives convergence to zero in $L^2(K)$ for the shifted
+$q_j$. Inverting the ratio proves the assertion, in particular
+continuity of $D_L$ in measure at height zero.
+
+The same continuity holds for $B_L$, since
+\[
+ D_L^2-B_L^2=\tfrac12\int_{[0,L)^2}
+       (2\operatorname{Im}\overline{\varphi(x)}\varphi(y))^2\,dx\,dy .
+\]
+By the Wronskian the expression squared is, up to sign before
+squaring, the real solution at $y$ with value zero at $x$ and
+derivative one there (next value $1/a(x)$ on the lattice).
+It depends continuously on the coefficients.
+
+\emph{Upper and lower bounds.} The representing measure of $F$
+for $L=1$ varies vaguely continuously, has density $D_1/\pi$
+on $K$, and averages to $dk$ by the density of states formula.
+By additivity and covariance,
+\[
+ \limsup_{L\to\infty}\sup_\omega\int_K D_L/L\,dE\le M_K .
+\]
+Indeed majorize $\mathbf 1_K$ by continuous compactly supported
+functions and use uniform ergodic averaging on their measure
+integrals. In the flow case integrating unit blocks over starting
+points in $[0,L]$ changes the integral by a bounded end error,
+since the unit block masses on $K$ are uniformly bounded.
+
+For fixed $l,R$ the maps $\min(D_l,R)$ and
+$\min(D_l-B_l,R)$ are continuous into $L^1(K)$.
+Both untruncated quantities are nonnegative and superadditive
+under concatenation, by covariance up to a phase. Thus $Y_L/L$ dominates the truncated block average
+\[
+ \frac1{lL}\int_{[0,L-l)}\min(Y_l(T_x\omega),R)\,dx,
+ \qquad Y=D\ \text{or}\ D-B ,
+\]
+by averaging the starting offset modulo $l$. These converge
+uniformly in phase in $L^1(K)$ to $\E\min(Y_l,R)/l$.
+For $Y=D$, take $l=1$ and then $R\to\infty$.
+Since $\E D_1=m$, the negative part of $D_L/L-m$ tends to
+zero in $L^1$, and the upper bound gives the positive part.
+For $Y=D-B$, let $R\to\infty$ and then $l\to\infty$.
+The almost-sure means proved earlier give $Y_l/l\to m$
+almost everywhere in phase and energy. Fatou's lemma and the
+same upper bound give $\int_K B_L/L\,dE\to0$. Both conclusions
+are uniform in phase, hence apply also to left blocks.
+
+\emph{Transport.} Fix the phase. Along any sequence of heights
+decreasing to zero, the two means just proved give the subsequence
+of frame primitives in the preceding hull proofs, by diagonal
+selection over the compact sets and rational scaled lengths.
+Monotonicity of diagonal primitives and domination of off-diagonal
+increments by diagonal ones give uniform convergence on bounded
+scaled intervals. The resolvent boundary values now concern only
+one operator. Thus for compactly supported $g$ and $0\le h\le1$
+continuous, the same truncated profiles and Fatou argument give
+the lower bound for the exponential averages with spectral data
+$\mathcal U P_{\rm ac}g$, discarding all other energies.
+This inequality extends to every $g$ by density: the prelimit and comparison
+forms have norm at most $1/(2a)$
+for exponential weight $e^{-2as}$. For $g\in\mathcal H_{\rm ac}$
+the bounds for $h$ and $1-h$ exhaust $\|g\|^2/(2a)$, giving
+convergence. The passage to individual times, current and position
+in Theorems~\ref{thm:velocity} and~\ref{thm:continuum} uses only
+this convergence on $\mathcal H_{\rm ac}$ and the stated domains.

@@ -1,0 +1,17 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Lemma 3.3 lem:frame
+Let $(E,\omega)\in\mathcal G_0$, $\delta>0$, and let $u$ satisfy the difference equation with value $z=E+i\delta$ at every
+site $n\ge n_0$. Put $a_1(n)=-iW_n(\overline\varphi,u)$ and $a_2(n)=iW_n(\varphi,u)$ for $n\ge n_0-1$. Then
+$u(n)=y(n)a(n)$ and $u(n+1)=y(n+1)a(n)$ for $n\ge n_0-1$, and
+\begin{equation}\label{eq:frame}
+ a(n)-a(n-1)=-\delta\,C(n)\,a(n),\qquad \|a(n)-a(n-1)\|\le\sqrt2\,\delta\,|\varphi(n)|\,|u(n)|\qquad(n\ge n_0).
+\end{equation}
+If moreover $u$ is square summable at $+\infty$, then
+$\delta\sum_{n\ge n_0}|u(n)|^2=W_{n_0-1}(\overline u,u)/(2i)$.
+
+The vectors $(\varphi(n+1),\varphi(n))$ and $(\overline{\varphi(n+1)},\overline{\varphi(n)})$ form a basis, since their
+determinant is $W_n(\varphi,\overline\varphi)=-i$. Pairing the expansion of $(u(n+1),u(n))$ with $W_n(\overline\varphi,\cdot)$
+and $W_n(\varphi,\cdot)$ and using Lemma~\ref{lem:weyl}(ii) gives the coefficients. By \eqref{eq:wronski},
+$W_n(\overline\varphi,u)-W_{n-1}(\overline\varphi,u)=-i\delta\,\overline{\varphi(n)}u(n)$ and
+$W_n(\varphi,u)-W_{n-1}(\varphi,u)=-i\delta\,\varphi(n)u(n)$; insert $u(n)=a_1(n)\varphi(n)+a_2(n)\overline{\varphi(n)}$.
+For the last claim, \eqref{eq:wronski} with $f=\overline u$ (value $\bar z$) gives
+$W_n(\overline u,u)-W_{n-1}(\overline u,u)=-2i\delta|u(n)|^2$; sum over $n\ge n_0$ and use $W_n(\overline u,u)\to0$.

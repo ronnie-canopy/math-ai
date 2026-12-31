@@ -1,0 +1,31 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 2.13 thm:periodicintervals
+\begin{enumerate}
+\item[(i)] Let $J$ and $Z$ be as in Theorem~\ref{thm:intervals}, and fix at most three of the end points of $J$. There are $C$ and $T_0$ such that for every
+$T\ge T_0$ there is a pair of period $T$ and genus $N-1$ with the same $Z$, for which $J(H)$ consists of $N$ intervals whose end points differ from those of $J$ by at most $C/T$
+and agree with the fixed ones. For a suitable choice even $N+1$ end points can be fixed.
+\item[(ii)] Let $J=-J$ and let a curve of Theorem~\ref{thm:intervalreflection} be given, of genus $g$. For every large $T$ there is a pair of period $T$ and genus $g$ with $p=0$, the same $c$ and the same gluing,
+for which $J(H)=-J(H)$ consists of $N$ intervals whose end points differ from those of $J$ by at most $C/T$.
+\end{enumerate}
+
+\emph{The periods.} Since $\operatorname{Im}\theta_*=du$ and $u$ is single valued, all periods of $\theta_*$ are real. They form a vector $\Pi$ in the space $E$ of the
+classes in $H^1(\mathcal K,\R)$ fixed by $\tau^*$. This space has dimension $g$, and the integral classes in it form a lattice of full rank. If
+$T\,\Pi\in2\pi H^1(\mathcal K,\mathbb Z)$, let $F$ be a primitive of $\theta_*$ with $F=-\kappa+O(\kappa^{-1})$ at $P_\infty$. Then $e^{-iTF}$ is single
+valued, and $e^{-iTF}\psi(x,\cdot)$ and $\psi(x+T,\cdot)$ have the same allowed poles and the same normalization. So they are equal, and the
+coefficients have the period $T$.
+
+\emph{Moving the end points.} Let $d>2g-2$ of the end points move, with the gluing fixed. Then $\Pi$, with respect to fixed cycles away from the branch points, is a smooth
+function of them, because the Dirichlet problem for $u$ depends smoothly on the surface. We show that its derivative is onto $E$. Near the branch point over $e$ let $z^2=\lambda-e$ and $\theta_*=f(z)\,dz$. The
+derivative at fixed $\lambda$ for the velocity $\dot e$ is
+\[
+\dot\theta=\Bigl(\dot f(z)-\partial_z\frac{\dot e f(z)}{2z}\Bigr)dz=\Bigl(\frac{\dot e f(0)}{2z^2}+O(1)\Bigr)dz ,\qquad f(0)\ne0,
+\]
+and $\dot\theta$ has no other poles. If the periods of $\dot\theta$ vanish, then $\dot\theta=dh$ with a real function $h$ that has at most simple poles, at the $d$ branch points. Their
+principal parts determine all $\dot e$. By the theorem of Riemann and Roch these $h$ form, modulo constants, a real space of dimension $d-g$. So the rank of the derivative is
+at least $g$.
+
+(i) There are $2g+2$ end points, so $d\ge2g-1$ of them can move. Round $T\,\Pi/2\pi$ to a lattice point of $E$. This changes $\Pi$ by $O(1/T)$, and by the rank the change is that of
+end points moved by $O(1/T)$. When all end points move, some $g$ of them already give the full rank, and the other $g+2=N+1$ can be fixed. Theorem~\ref{thm:intervals} gives the pair.
+
+(ii) For even $N$ there are $2g$ end points, which is enough. Let $s$ reflect the list of end points. The lift $\rho$ of the reflection gives $\Pi(s(e))=-\rho^*\Pi(e)$, because $\kappa\circ\rho=-\bar\kappa$. So for symmetric end points $\Pi$ lies in the subspace of $E$ fixed by $-\rho^*$, which
+also has a lattice of full rank. The derivative of $\Pi$ satisfies the same relation. So if it maps a motion to a vector of this subspace, it maps the average of the motion and its reflection to the same vector, and symmetric motions map onto the subspace. Take the divisor of
+Theorem~\ref{thm:intervalreflection}.

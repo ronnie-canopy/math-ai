@@ -1,0 +1,38 @@
+% bsq_1_weyl_trace.tex Theorem 4.11 thm:roughtrace
+Let $q_1,p$ be real with $q_1,q_{1,x},p$ bounded.
+\begin{enumerate}
+\item[(i)] Uniformly in $x\in\R$, as $R\to\infty$,
+\[
+ \int_{-R}^R(\xi-\xi_0)(\lambda,x)\,d\lambda=R^{1/3}\int_\R K(R^{1/3}|s|)\,p(x+s)\,ds+O(R^{-2/3}),
+\]
+\[
+ K(r)=\frac1{\sqrt3\,\pi r}\Bigl(e^{-\sqrt3r}-2e^{-\sqrt3r/2}\cos\bigl(\tfrac32r+\tfrac\pi3\bigr)\Bigr),\qquad\int_\R K(|r|)\,dr=\tfrac23 .
+\]
+\item[(ii)] Let $a,b$ be such that $\frac1r\int_0^r|p(x-s)-a|\,ds$ and $\frac1r\int_0^r|p(x+s)-b|\,ds$ tend to zero as $r\downarrow0$. Then
+\[
+ \lim_{R\to\infty}\int_{-R}^R(\xi-\xi_0)\,d\lambda=\lim_{y\to\infty}\int_\R(\xi-\xi_0)\,\frac{y^2}{\lambda^2+y^2}\,d\lambda=\frac{a+b}3 .
+\]
+For almost every $x$ this is $\frac23p(x)$.
+\item[(iii)] For every $x$, $\displaystyle y^{2/3}\int_\R(\xi-\xi_0)\,\frac\lambda{\lambda^2+y^2}\,d\lambda=\tfrac13q_1(x)+O(y^{-1/3})$ as $y\to\infty$.
+\end{enumerate}
+
+\emph{Idea.} Changing the sign of $p$ reflects $\xi$, so an even kernel sees only the part of $\log G_H$ that is odd in $p$. In this part the terms in $q_1$ alone, which are not small enough, cancel.
+
+Write $F_p=\log G_H-\log G_0$ on the diagonal at $x$, $k=|\mu|^{1/3}$ and $\zeta=\zeta_+(\mu)$. We show that uniformly in $x$ and on $\operatorname{Im}\mu\ge0$, as $k\to\infty$,
+\begin{equation}\label{eq:roughlog}
+ F_p=\frac{q_1(x)}{3\zeta^2}+O(k^{-3}),\qquad
+ \frac{F_p-F_{-p}}2=\frac{-i}{3\zeta^2}\sum_{v=\omega,\omega^2}v\int_\R e^{-(1-v)\zeta|s|}p(x+s)\,ds+O(k^{-5}) .
+\end{equation}
+Scale lengths by $k$, so that the energy has modulus one and the perturbation of $i\partial^3$ is $\frac i2(q\partial+\partial q)-r$ with $q=O(k^{-2})$, $q'=O(k^{-3})$ and $r=O(k^{-3})$. After conjugation with $e^{\sqrt3t/4}$ the symbol of the free operator minus the energy is bounded away from zero, uniformly on the closed half circle, as in the proof of Theorem~\ref{thm:boundary}. So the resolvent series applied to a point mass converges in $W^{2,2}$, uniformly, and its value at the point is the diagonal of $G_H$, by the characterization of the two spaces there. The linear term in $q$ changes by $O(k^{-3})$ if $q$ is replaced by its value at the point, since the free kernels decay exponentially. For constant $q_1$ it is the term $a_4\zeta^{-2}$ of \eqref{eq:logexp}. All other terms are $O(k^{-3})$. In the difference $F_p-F_{-p}$ only terms odd in $p$ remain. They are the linear term in $p$ and products with at least one more factor, which are $O(k^{-5})$. In the original scale the free kernels at $x-x'=-\rho$ and $x-x'=\rho$, $\rho>0$, are
+\[
+ \frac i{3\zeta^2}e^{-\zeta\rho},\qquad\frac{-i}{3\zeta^2}\sum_{v=\omega,\omega^2}v\,e^{v\zeta\rho}.
+\]
+Their product, divided by the diagonal $\frac i3\zeta^{-2}$, gives the linear term in \eqref{eq:roughlog}.
+
+Complex conjugation takes $H$ to minus the operator with $-p$. Hence $F_{-p}(-\bar\mu)=\overline{F_p(\mu)}$, and $\xi-\xi_0$ for $-p$ is minus the reflection of $\xi-\xi_0$ for $p$. For an even kernel $F_p$ may therefore be replaced by $(F_p-F_{-p})/2$.
+
+(i) As in the proof of Theorem~\ref{thm:higher} for $j=0$, $\pi\int_{-R}^R(\xi-\xi_0)\,d\lambda=-\operatorname{Im}\int_{\Gamma_R}F_p\,d\mu$. Insert \eqref{eq:roughlog} and $d\mu=3i\zeta^2d\zeta$. The remainder contributes $O(R\,k^{-5})$, and the integral over $\zeta$ from $ke^{-i\pi/6}$ to $ke^{i\pi/6}$ is elementary. With $1-\omega=\sqrt3e^{-i\pi/6}$ this gives $K$. Its integral follows from constant $p$ and Theorem~\ref{thm:trace}(ii).
+
+(ii) Since $\operatorname{Re}(1-v)\zeta\ge\frac{\sqrt3}2k$, the kernels decay exponentially on the scale $k^{-1}$. A decomposition into dyadic intervals shows that $p$ may be replaced by $a$ and $b$ on the two sides with an error $o(k^{-1})$ in the integrals of (i) and of \eqref{eq:roughlog}. This proves the first limit. As $\sum v/(1-v)=-1$, it also gives $\frac12(F_p-F_{-p})(iy)=\frac{i(a+b)}{3y}+o(y^{-1})$, and \eqref{eq:exact} gives the second limit. By the Lebesgue differentiation theorem $a=b=p(x)$ almost everywhere.
+
+(iii) By \eqref{eq:roughlog} $\xi-\xi_0=O(|\lambda|^{-2/3})$, so the integral converges absolutely. Take the difference of real parts in the proof of Theorem~\ref{thm:trace}(iii) at the heights $y$ and $y'$ and let $y'\to\infty$. The integral is $\operatorname{Re}F_p(iy)$, and $\zeta^2=y^{2/3}$.

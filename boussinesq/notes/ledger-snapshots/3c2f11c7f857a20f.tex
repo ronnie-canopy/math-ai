@@ -1,0 +1,207 @@
+% boussinesq_spectral_v.tex Proposition 2.3 prop:divisor
+Let $(q_1,p)\in\mathcal C_m$, with the operator $Q$, and let $x_0\in\R$.
+\begin{enumerate}
+\item[(i)] $\mathcal K\setminus\mathcal K_\R$ is the union of two disjoint open sets $\mathcal K^+$ and
+$\tau\mathcal K^+$, where $\mathcal K^+$ contains the points $P_-(\lambda)$, $\operatorname{Im}\lambda>0$, of
+Proposition~II.\ref{II-prop:sheets}(i). The set $\mathcal K_\R$ is a finite union of smooth closed curves, and
+$\mathcal K^+\cup\mathcal K_\R$ is a compact surface with the boundary $\mathcal K_\R$. With the orientation of
+$\mathcal K_\R$ as this boundary,
+\begin{equation}\label{eq:stokes}
+\int_{\mathcal K_\R}\vartheta=0\qquad\text{for every holomorphic differential $\vartheta$ on $\mathcal K$.}
+\end{equation}
+At a real point $R=(\lambda,\eta)$ with $\mathcal E(\lambda)\ne0$ the positive direction on $\mathcal K_\R$ is that of
+increasing $\lambda$ if $B(\psi_R,\psi_R)>0$ and that of decreasing $\lambda$ if $B(\psi_R,\psi_R)<0$, and there
+$\theta(x)=|\psi_R(x)|^2\,d\lambda/B(\psi_R,\psi_R)$. So $\theta(x)\ge0$ on $\mathcal K_\R$ for every $x$. Near the real
+points close to $P_\infty$ the set $\mathcal K^+$ lies over the lower half plane; so it is the same for all pairs in
+$\mathcal C_m$ with the curve $\mathcal F_Q$.
+\item[(ii)] Let $\mathcal P$ be the set of the polynomials $n\in\nu+V$ with real coefficients for which
+$\theta_n=n\,d\lambda/\partial_\eta\mathcal F_Q$ is nonnegative on $\mathcal K_\R$. It is convex and compact, and it
+contains $N(x;\cdot)$ for every $x$.
+\item[(iii)] Let $n\in\mathcal P$. The divisor of zeros of $n$ on $\mathcal K\setminus\{P_\infty\}$ has degree $2g$ and
+is invariant under $\tau$, and its real points have even multiplicity; so there are effective divisors
+$\mathcal D^\sharp$ of degree $g$ such that $\mathcal D^\sharp+\tau\mathcal D^\sharp$ is this divisor. Every such
+$\mathcal D^\sharp$ is nonspecial. The coefficients $q_1^\sharp$ and $q_0^\sharp=ip^\sharp$ that are determined by
+the curve and by $\mathcal D^\sharp(x_0)=\mathcal D^\sharp$ \cite[Theorem 8.2(i)]{Dpaper} have no poles on $\R$, the pair
+$(q_1^\sharp,p^\sharp)$ belongs to $\mathcal C_m$ with an operator $Q^\sharp$ such that
+$\mathcal F_{Q^\sharp}=\mathcal F_Q$, and $N^\sharp(x_0;\cdot)=n$. By (i) and (ii), every pair in $\mathcal C_m$ with the
+curve $\mathcal F_Q$ arises in this way.
+\item[(iv)] Let $n=N(x_0;\cdot)$ in (iii), so that
+$\mathcal D^\sharp+\tau\mathcal D^\sharp=\mathcal D(x_0)+\tau\mathcal D(x_0)$. Then
+$\mathcal G^\sharp(\cdot,x_0)=\mathcal G(\cdot,x_0)$ on the curve, $G_{H^\sharp}(x_0,x_0,\lambda)=G_H(x_0,x_0,\lambda)$
+for $\operatorname{Im}\lambda>0$, and $\xi^\sharp(\lambda,x_0)=\xi(\lambda,x_0)$ for almost every real $\lambda$.
+Different divisors $\mathcal D^\sharp$ give different pairs; $\mathcal D(x_0)$ gives $(q_1,p)$, and
+$\tau\mathcal D(x_0)$ gives the reflected pair $(\hat q_1,\hat p)$ of Proposition~\ref{prop:onepoint}. If the $2g$
+points of $\mathcal D(x_0)+\tau\mathcal D(x_0)$ are distinct, these are $2^g$ pairs.
+\item[(v)] Conversely, let $(\tilde q_1,\tilde p)\in\mathcal C_{\tilde m}$ for some $\tilde m$, with
+$\tilde\xi(\lambda,x_0)=\xi(\lambda,x_0)$ for almost every real $\lambda$. Then $\tilde m=m$, and
+$(\tilde q_1,\tilde p)$ is one of the pairs of (iv).
+\item[(vi)] There are affine functions $\ell_1$, $\ell_2$ on $\nu+V$, which depend only on the curve, such that
+$q_1(x)=\ell_1(N(x;\cdot))$ and $p(x)=\ell_2(N(x;\cdot))$ for all coefficients with this curve. So the values
+$(q_1(x),p(x))$, $x\in\R$, of the pairs in $\mathcal C_m$ with the curve $\mathcal F_Q$ fill the compact convex set
+$(\ell_1,\ell_2)(\mathcal P)\subset\R^2$.
+\end{enumerate}
+
+(i) For $\operatorname{Im}\lambda>0$ the jet at $x'$ of $G_H(\cdot,x',\lambda)$ from the left spans $N_-(\lambda)$ and
+is analytic in $\lambda$ (Lemma~I.\ref{I-lem:weyl}), and it is an eigenvector of $\mathcal J(x',\lambda)$
+(Lemma~II.\ref{II-lem:Q}(iv)). So its eigenvalue $\eta_-(\lambda)$ is analytic, and $P_-(\lambda)=(\lambda,\eta_-(\lambda))$ is a
+holomorphic map of the upper half plane into the curve with $\lambda\circ P_-=\mathrm{id}$. Its image $X_-$ is open,
+and it is closed in the set $\lambda^{-1}(\C_+)$ of all points over the upper half plane $\C_+$, because a limit
+$P$ of points $P_-(\lambda_j)$ in this set is $P_-(\lambda(P))$. So $Y=\lambda^{-1}(\C_+)\setminus X_-$ is open. Let
+$P=(\lambda,\eta)$ be a point of the curve with $\lambda$ real and $\eta$ not real. Then $\bar\eta\ne\eta$ is a root of
+the real cubic $\mathcal F_Q(\lambda,\cdot)$ too, and the third root is real; so $\lambda\in\mathfrak S_1^Q$, and by
+Proposition~II.\ref{II-prop:res}(i) exactly one of $P$, $\tau P$ is the limit of $P_-(\lambda')$ as $\lambda'\to\lambda$ from
+above. Let $A$ be the set of these limits, for $\lambda\in\mathfrak S_1^Q$, and
+\[
+\mathcal K^+=X_-\cup A\cup\tau Y .
+\]
+Then $\mathcal K\setminus\mathcal K_\R$ is the disjoint union of $\mathcal K^+$ and $\tau\mathcal K^+=\tau X_-\cup\tau A\cup Y$.
+To see that $\mathcal K^+$ is open, let $a\in A$ lie over $\lambda_0$. Over a small disc $U$ around $\lambda_0$ the
+curve consists of three disjoint discs, the images of holomorphic maps $s_1,s_2,s_3$ with $\lambda\circ s_k=\mathrm{id}$.
+On $U\cap\C_+$ the map $P_-$ is one of them, say $s_1$; then $s_1(\lambda_0)=a$ and $s_1(U\cap\R)\subset A$. The map
+$\lambda\mapsto\tau s_1(\bar\lambda)$ is another one, since it passes through $\tau a\ne a$, and its values on the lower
+half of $U$ are the points of $\tau X_-$ over that half. So the values of $s_1$ there do not belong to $\tau X_-$, hence
+they belong to $\tau Y$, and $s_1(U)\subset\mathcal K^+$.
+
+Every point $R\in\mathcal K_\R$ has a local coordinate $t$ with $t(R)=0$ and $t\circ\tau=\bar t$: at a real point of
+the curve $\lambda-\lambda(R)$ or $\eta-\eta(R)$, because the curve is nonsingular there, and at $P_\infty$ the function
+$\lambda^a/\eta^b$ with integers $a,b\ge0$ such that $mb-3a=1$, which has a simple zero there. In such a coordinate
+$\mathcal K_\R$ is the set where $t$ is real, so $\mathcal K_\R$ is a compact one-dimensional manifold. Each of the two
+half discs $\pm\operatorname{Im}t>0$ is connected and contained in the union of the disjoint open sets $\mathcal K^+$
+and $\tau\mathcal K^+$, so it lies in one of them; and $\tau$ exchanges the half discs and the two sets. So
+$\mathcal K^+$ lies on one side of $\mathcal K_\R$ at each of its points, $\mathcal K^+\cup\mathcal K_\R$ is a compact
+surface with boundary, and \eqref{eq:stokes} is Stokes' theorem for the closed form $\vartheta$.
+
+Let $R=(\lambda_0,\eta_0)$ be a real point with $\mathcal E(\lambda_0)\ne0$, and $s$ the holomorphic map with
+$\lambda\circ s=\mathrm{id}$ and $s(\lambda_0)=R$, near $\lambda_0$. Its values over $\C_+$ lie in $X_-$ if and only if
+$R$ is the limit of $P_-(\lambda')$ as $\lambda'\to\lambda_0$ from above. By Proposition~II.\ref{II-prop:res}(i) and the proof of
+Proposition~II.\ref{II-prop:Q}(ii) this is so exactly if $\lambda_0\in\mathfrak S_3^Q$ and $B(\psi_R,\psi_R)>0$. Then
+$\mathcal K^+$ lies over $\C_+$ near $R$, and the boundary orientation is that of increasing $\lambda$. In all other
+cases $B(\psi_R,\psi_R)<0$ (Propositions~II.\ref{II-prop:Q}(i) and~II.\ref{II-prop:res}(i)), the values of $s$ over $\C_+$ lie
+in $Y$, those over the lower half plane in $\tau Y\subset\mathcal K^+$, and the orientation is that of decreasing
+$\lambda$. By Proposition~II.\ref{II-prop:sheets}(i) with $\tau R=R$, $\mathcal G(R,x)=i|\psi_R(x)|^2/B(\psi_R,\psi_R)$, which
+gives the formula for $\theta(x)=-i\mathcal G\,d\lambda$; so $\theta(x)\ge0$ at these points, and by continuity on
+$\mathcal K_\R$. For large real $|\lambda|$ there is one real point over $\lambda$, with $B<0$
+(Theorem~I.\ref{I-thm:ac}(ii)).
+
+(ii) Convexity and closedness are clear. Let $n_j\in\mathcal P$ with norms $|n_j|\to\infty$, for some norm on the
+polynomials. A subsequence of $n_j/|n_j|$ converges to some $v\in V$, $v\ne0$, with real coefficients, and the
+holomorphic differential $v\,d\lambda/\partial_\eta\mathcal F_Q$ is nonnegative on $\mathcal K_\R$. By
+\eqref{eq:stokes} its integral over $\mathcal K_\R$ is zero; so it vanishes on $\mathcal K_\R$, hence identically, and
+$v=0$. So $\mathcal P$ is bounded. By Proposition~II.\ref{II-prop:sheets}(i), $\mathcal G(\tau P,x)=-\overline{\mathcal G(P,x)}$,
+and $\partial_\eta\mathcal F_Q$ is real; so the polynomial $\overline{N(x;\bar\lambda,\bar\eta)}-N(x;\lambda,\eta)$, of
+degree at most one in $\eta$, vanishes on the curve. Since $\mathcal F_Q$ is irreducible, it is zero: $N(x;\cdot)$
+has real coefficients, and it belongs to $\mathcal P$ by (i).
+
+(iii) \emph{The divisor is nonspecial.} The differential $\theta_n$ has a double pole at $P_\infty$, as $\theta(x)$ has,
+and $n-N(x;\cdot)\in V$. So it has $2g$ zeros, none of them at $P_\infty$. Their divisor is invariant under $\tau$
+because $n$ is real, and a real zero has even order because $\theta_n$ does not change sign on $\mathcal K_\R$. Let
+$\mathcal D^\sharp+\tau\mathcal D^\sharp$ be this divisor, and suppose that a holomorphic differential
+$\vartheta\ne0$ vanishes on $\mathcal D^\sharp$. The function $h=\vartheta/\theta_n$ has poles at most on
+$\tau\mathcal D^\sharp$ and a zero of order at least two at $P_\infty$, and $h^\tau=\overline{h\circ\tau}$ is
+meromorphic with poles at most on $\mathcal D^\sharp$. So $h^\tau\vartheta=h\,h^\tau\theta_n$ is a holomorphic
+differential, and on $\mathcal K_\R$ it is $|h|^2\theta_n\ge0$. By \eqref{eq:stokes} it vanishes on $\mathcal K_\R$, so
+$h=0$ there and then everywhere, a contradiction.
+
+\emph{The coefficients are real near $x_0$.} By \cite[Theorem 8.2(i)]{Dpaper} there are functions $q_1^\sharp$,
+$q_0^\sharp=ip^\sharp$, meromorphic on $\C$, and an operator $Q^\sharp=i^mP_m^\sharp$ of the hierarchy that commutes with
+$H^\sharp$ and has the curve $\mathcal F_Q$, such that the divisor of zeros of its eigenfunctions at $x_0$ is
+$\mathcal D^\sharp$; and they are unique near $x_0$. The polynomials $N^\sharp(x_0;\cdot)$ and $n$ both lie in
+$\nu+V$ and vanish on $\mathcal D^\sharp$, so their difference is an element of $V$ that vanishes on a nonspecial
+divisor: $N^\sharp(x_0;\cdot)=n$. Hence the divisor of the dual eigenfunctions at $x_0$ is $\tau\mathcal D^\sharp$. Now
+consider, on a real interval around $x_0$ without poles, the formal adjoints $(H^\sharp)^*$ and $(Q^\sharp)^*$. They
+commute, $(H^\sharp)^*$ is the operator with the coefficients $\overline{q_1^\sharp}$ and $\overline{p^\sharp}$, and by
+the proof of Lemma~I.\ref{I-lem:adj}, $(Q^\sharp)^*$ is $i^m$ times an operator of the hierarchy of $(H^\sharp)^*$. The
+proof of Lemma~II.\ref{II-lem:Q}(i) gives $B(Q^\sharp u,v)=B(u,(Q^\sharp)^*v)$ if $H^\sharp u=\lambda u$ and
+$(H^\sharp)^*v=\bar\lambda v$, with $q_1^\sharp$ in place of $q_1$ in $B$. So the curve of the adjoint pair is the image
+of $\mathcal F_Q=0$ under $\tau$, which is the same curve. The pairing also
+identifies the zero divisors, including at ramification. In jets $(u,u_x,u_{xx})$
+let $v$ be a local nonvanishing column frame of the adjoint eigenline at $\tau P$.
+Then $v^*\mathbf B$ is a nonvanishing holomorphic left frame at $P$, since the
+pairing matrix $\mathbf B$ is invertible. Its last entry is the conjugate of
+the first entry of $v$. By the local factorization of the adjugate
+\cite[Theorem 4.4(ii)]{Dpaper}, the zero divisor of that last entry is precisely
+the dual divisor, with multiplicities. Thus at $x_0$ the adjoint pair has divisor
+$\tau(\tau\mathcal D^\sharp)=\mathcal D^\sharp$. Uniqueness gives
+$\overline{q_1^\sharp}=q_1^\sharp$ and $\overline{p^\sharp}=p^\sharp$ near $x_0$.
+
+\emph{The operator $Q^\sharp$ is formally symmetric.} Let $I$ be the largest
+open interval containing $x_0$ without a pole of the coefficients of $H^\sharp$.
+Those coefficients $q_1^\sharp,p^\sharp$ are real throughout $I$ by continuation.
+For either commuting pair the eigenfunction normalized at $x_0$ has finite poles
+bounded by $\mathcal D^\sharp$ and expansion
+$e^{\zeta(x-x_0)}(1+O(\zeta^{-1}))$ at infinity, with $\zeta^3=-i\lambda$
+and $\eta\sim i^m\zeta^m$ \cite[proof of Theorem 8.1(i)]{Dpaper}.
+By uniqueness of the normalized section in the proof of
+\cite[Theorem 8.2(i)]{Dpaper} these eigenfunctions coincide near $x_0$.
+Thus $Q^\sharp-(Q^\sharp)^*$ annihilates the common family. A nonzero
+differential operator cannot do this, by its leading power of $\zeta$ at
+infinity. Hence $Q^\sharp=(Q^\sharp)^*$ near $x_0$ and on $I$ by analyticity.
+Write $\mathcal D^\sharp(x)$ for the divisor of the common eigenfunctions at $x$.
+In particular the zeros of $N^\sharp(x;\cdot)$ have divisor
+$\mathcal D^\sharp(x)+\tau\mathcal D^\sharp(x)$ on $I$.
+
+\emph{Positivity on $I$.} Let $x\in I$, $\psi(P)=\psi^\sharp_P(x)/\psi^\sharp_P(x_0)$ and
+$\psi^\tau=\overline{\psi\circ\tau}$. At $P_\infty$, $\psi=e^{\zeta(x-x_0)}(1+o(1))$, where $\zeta^3=-i\lambda$ and
+$\eta=i^m\zeta^m(1+o(1))$ \cite[proof of Theorem 8.1(i)]{Dpaper}. These two relations give $\zeta\circ\tau=-\bar\zeta$, so
+$\psi\,\psi^\tau\to1$ at $P_\infty$. Hence $\psi\,\psi^\tau$ and $N^\sharp(x;\cdot)/n$ are meromorphic functions on
+$\mathcal K$ with the same zeros and poles and the value one at $P_\infty$, and they are equal. On $\mathcal K_\R$ away from the zeros of $n$ this gives
+\[
+N^\sharp(x;R)=n(R)\,|\psi(R)|^2 .
+\]
+So $N^\sharp(x;\cdot)$ is real on $\mathcal K_\R$, has real coefficients as in (ii), and belongs to $\mathcal P$ by continuity of the differential across those zeros.
+
+\emph{No poles, and bounds.} By \cite[Theorem 8.1(ii) and its proof]{Dpaper} the coefficients are affine functions
+of the coefficients of the numerator, with constants that depend only on the curve; this is the first statement of
+(vi). So $q_1^\sharp$ and $p^\sharp$ are bounded on $I$, because $\mathcal P$ is bounded. A meromorphic function that is
+bounded on an interval has no pole at its end points, so $I=\R$. Let $\mathcal S$ be the set of all effective
+divisors $\mathcal D'$ of degree $g$ for which $\mathcal D'+\tau\mathcal D'$ is the divisor of zeros of some element of
+$\mathcal P$. It is a compact subset of the symmetric product of $g$ copies of $\mathcal K$, since $\mathcal P$ is
+compact, and by the first step its elements are nonspecial and do not contain $P_\infty$. So its image in the
+Jacobian is a compact set on which the sigma function does not vanish \cite[proof of Theorem 8.2]{Dpaper}. This
+image contains the image of $\mathcal D^\sharp(x)$ for every real $x$, by the previous step. The derivatives of
+$q_1^\sharp$ and $q_0^\sharp$ of all orders are the values there of derivatives of second logarithmic derivatives of
+the sigma function \cite[Theorem 8.1(ii)]{Dpaper}, which are continuous functions on the Jacobian off the zeros of the
+sigma function. So they are bounded, and so are the coefficients of $Q^\sharp$, which are differential polynomials in
+them. Hence $(q_1^\sharp,p^\sharp)\in\mathcal C_m$. The last statement of (iii) follows from (i) and (ii), applied to
+the other pair, and the uniqueness in \cite[Theorem 8.2(i)]{Dpaper}.
+
+(iv) Both $\mathcal G^\sharp(\cdot,x_0)$ and $\mathcal G(\cdot,x_0)$ are $i\,n/\partial_\eta\mathcal F_Q$. By
+Proposition~II.\ref{II-prop:sheets}(i), $G_H(x_0,x_0,\lambda)$ and $G_{H^\sharp}(x_0,x_0,\lambda)$ are the values of this
+function at $P_-(\lambda)$ and at the corresponding point $P_-^\sharp(\lambda)$. For $\lambda=iy$ with large $y$ the
+three values over $\lambda$ are $G_0(\omega^k\zeta_+)(1+o(1))$, $k=0,1,2$, with a cube root of unity $\omega\ne1$ (the
+proof of Proposition~II.\ref{II-prop:sheets}(ii)), and both Green's functions are $G_0(\zeta_+)(1+o(1))$
+(Theorem~I.\ref{I-thm:boundary}(iv)). So $P_-^\sharp(iy)=P_-(iy)$ for large $y$, the two Green's functions agree there and
+then on the upper half plane, and the functions $\xi$ agree. Let two divisors give the same pair, with operators
+$Q^\sharp$ and $Q^\flat$. For $\operatorname{Im}\lambda>0$ the Weyl solution $\psi_-(\cdot,\lambda)$ is an eigenfunction of
+both, and the two points $(\lambda,\eta)$ that it defines on the curve have the same value of
+$\mathcal G(\cdot,x_0)$, namely the Green's function. This function takes three different values over all but
+finitely many $\lambda$ (Proposition~II.\ref{II-prop:sheets}(ii)), so the two points agree, $Q^\sharp-Q^\flat$ annihilates
+$\psi_-(\cdot,\lambda)$ for these $\lambda$, and $Q^\sharp=Q^\flat$; then the divisors agree. The divisor
+$\mathcal D(x_0)$ gives $(q_1,p)$ by the uniqueness. For the reflection let $U$ be the map in the proof of
+Proposition~\ref{prop:onepoint}. Then $UL_3U=-\hat L_3$, so $UP_rU=(-1)^r\hat P_r$ by the uniqueness of the cube root
+in the proof of Lemma~I.\ref{I-lem:adj}, and $UQU=i^m\sum_r(-1)^{m+r}\bar c_r\hat P_r=i^m\sum_rc_r\hat P_r$. So the reflected
+pair belongs to $\mathcal C_m$ with the operator $UQU$; and $U$ takes $\psi_P$ to its eigenfunction at $\tau P$, so
+its curve is the same and its divisor at $x_0$ is $\tau\mathcal D(x_0)$. If the $2g$ points are distinct, none of
+them is real, by (iii), and there are $2^g$ ways to choose one point from each pair $\{P,\tau P\}$.
+
+(v) By Proposition~II.\ref{II-prop:sheets}(v) there is a birational map $\Phi$ of the curve of $Q$ to that of
+$\tilde Q$ that preserves $\lambda$ and takes $\mathcal G(\cdot,x_0)$ to $\tilde{\mathcal G}(\cdot,x_0)$. It is an
+isomorphism of $\mathcal K$ and $\tilde{\mathcal K}$ that takes $P_\infty$ to $\tilde P_\infty$, so the genus is the
+same and $\tilde m=m$. The function $\tilde\eta\circ\Phi$ has no pole on the affine curve and a pole of order $m$ at
+$P_\infty$. The functions without poles on a nonsingular affine curve are the polynomials in $\lambda$ and $\eta$,
+and $\lambda^a\eta^b$, $b\le2$, has a pole of order $3a+mb$ at $P_\infty$; these orders are distinct. So
+$\tilde\eta\circ\Phi=\alpha\eta+b(\lambda)$ with a constant $\alpha\ne0$ and a polynomial $b$, and as in the proof of
+Proposition~\ref{prop:genusone}(ii), $\mathcal F_{\tilde Q}(\lambda,\alpha\eta+b(\lambda))=\alpha^3\mathcal F_Q(\lambda,\eta)$.
+The right side has no term with $\eta^2$, and on the left its coefficient is $3\alpha^2b(\lambda)$; so $b=0$. At
+$P_\infty$ there is exactly one local parameter $\kappa$ with
+$\lambda=i\kappa^{-3}$ and $\eta=i^m\kappa^{-m}(1+o(1))$, and then $\mathcal G(\cdot,x_0)=\frac i3\kappa^2(1+o(1))$
+\cite[Theorem 4.4(i)]{Dpaper}; the same holds on $\tilde{\mathcal K}$ with $\tilde\kappa$. Since $\Phi$ preserves
+$\lambda$, $\tilde\kappa\circ\Phi=\omega^j\kappa$ with a cube root of unity $\omega\ne1$; since it preserves $\mathcal G$,
+$\omega^{2j}=1$, so $j\equiv0$; and then $\tilde\eta\circ\Phi=\eta\,(1+o(1))$, so $\alpha=1$. Hence
+$\mathcal F_{\tilde Q}=\mathcal F_Q$, $\Phi$ is the identity, and $\tilde N(x_0;\cdot)=N(x_0;\cdot)$. So the divisor
+$\tilde{\mathcal D}(x_0)$ is one of the divisors $\mathcal D^\sharp$ of (iv), and it is nonspecial by (iii); by the
+uniqueness in \cite[Theorem 8.2(i)]{Dpaper} the pair is the one that belongs to it.
+
+(vi) The first statement was shown in the proof of (iii). By (ii), applied to any pair in $\mathcal C_m$ with this
+curve, its values lie in $(\ell_1,\ell_2)(\mathcal P)$; and by (iii) every point of this set is the value at $x_0$
+of such a pair.

@@ -1,0 +1,57 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 3.10 thm:doshull
+Fix $c<0$, $b\in\R$, $h>0$ and a finite or countably infinite rationally independent family of positive frequencies $\omega_j$.
+There are real analytic Bohr almost periodic pairs with $m_*>0$ and the density of states of $(c,b)$,
+arbitrarily close to $(c,b)$ uniformly on $|\operatorname{Im}x|\le h$, for which every $\omega_j$ occurs in $q_1$.
+The phase distribution is Haar measure on the product of circles.
+
+\emph{Idea.} Double commutation at a nonreal energy inserts a seed that changes the coefficients but not the Floquet multipliers, hence not the density of states. Each seed brings in one
+frequency $\omega_j=2t_j$. Infinitely many frequencies are adjoined one at a time, by changes so small that every frequency already present survives.
+
+\emph{Finitely many frequencies.} First take finitely many distinct frequencies. Write $t_j=\omega_j/2$, $\alpha_j=((t_j^2-c)/3)^{1/2}$ and
+\[
+ r_j^\pm=-\alpha_j\pm it_j,\qquad f_j=e^{r_j^-x}+A_je^{i\theta_j}e^{r_j^+x},\qquad
+ M=\int_x^\infty f(y)f(y)^*\,dy
+\]
+with $f$ a column and $A_j$ complex. As in Theorem~\ref{thm:dosinterval}(iv) the energies
+$-b+2i\alpha_j(\alpha_j^2+t_j^2)$ are in the upper half-plane and distinct. Successive applications of
+Theorem~V.\ref{V-thm:transform} give in any order
+\[
+ q_1=c+3(\log\det M)'',\qquad p=b-3\partial_x\operatorname{Im}(f^*M^{-1}f').
+\]
+Indeed $M=D G(\theta+\omega x)D^*$ with $D_{jj}=e^{r_j^-x}$ diagonal and $G$ the Gram matrix at zero,
+uniformly positive on the torus by independence of distinct exponentials. With $R$ the remaining indices,
+$\tau=M_{11}$ and $v=M_{R1}/\tau$, the remaining solutions become $F=f_R-vf_1$ by right decay.
+Their Gram matrix is the Schur complement, by differentiation and decay. Factoring out $D$ at each step shows that right decay persists
+and that the coefficients are analytic functions of the phases. The determinant formula follows by multiplication of the pivots.
+Block inversion splits $f^*M^{-1}f'$ into $\bar f_1 f_1'/\tau$ and the pairing of $F$ with $f_R'-vf_1'$ through the inverse Schur complement.
+Replacing the latter vector by $F'$ changes only the real part since $v'=-F\bar f_1/\tau$.
+
+\emph{The density of states.} For rational multiples of $2\pi$ all seeds are Floquet solutions for a common period and the subtraction above preserves their multipliers.
+Part (iv) of the same transformation theorem (rescale the period to one) preserves the background multipliers.
+Hence for each starting phase the period mean of the diagonal resolvent is the background value by Proposition~II.\ref{II-prop:avg}.
+Averaging in phase gives the same identity by translation invariance. Approximate arbitrary finite lists by such lists of distinct frequencies.
+The coefficients converge locally with all derivatives and are uniformly bounded with their derivatives by compactness and positivity of $G$.
+At fixed nonreal energy the resolvents converge strongly on $L^2$ by the common core $C_c^\infty$.
+Their uniform $L^2\to H^3$ bound by the equation and interpolation of lower derivatives gives,
+by duality and interpolation, a uniform $H^{-1}\to H^2$ bound. Approximating $\delta_0$ in $H^{-1}$ thus gives convergence
+of diagonal values and dominated convergence of their averages. This proves equality of the densities of states and applies also to the limit below.
+
+\emph{Adjoining a frequency.} To adjoin one frequency, first give it amplitude zero and apply its transformation first.
+Its pure exponential $e^{rx}$ leaves the constants fixed and multiplies every remaining exponential $e^{zx}$ by
+$d_r(z)=(z-r)/(z+\bar r)$ by direct integration. Thus replacing each old $A_j$ by
+$A_jd_r(r_j^-)/d_r(r_j^+)$ recovers the previous pair exactly, since constant rescalings of seeds cancel.
+The new $\det G$ is the previous one times a positive constant by the pivot formula, also upon analytic continuation in the phases.
+
+\emph{Keeping every mode.} Starting from the empty list, keep $\det G$ zero-free on $|\operatorname{Im}\theta_j|\le h\omega_j$.
+After each such adjunction perturb the amplitudes slightly. Compactness preserves this condition and permits arbitrarily small changes of both
+coefficients there. Each first Fourier coefficient of $q_1$ in a coordinate direction is real analytic in the amplitudes on the entire
+finite complex parameter space by positivity on real phases. None vanishes identically. Indeed, take all other seeds pure and apply them first.
+For the one remaining seed the linear term at frequency $\omega_j$ in the normalized pivot is
+$-A_j/(r_j^++\overline{r_j^-})$ up to a nonzero factor, and two derivatives preserve nonvanishing.
+Thus a dense open set of perturbations keeps all these modes nonzero.
+
+\emph{The limit.} At step $n$ take the uniform change smaller than $2^{-n}$ times the minimum of the desired tolerance and all previously retained mode
+moduli at step $n-1$. Each mode then survives the uniform limit on the product torus.
+Cauchy's estimates give convergence of all spatial derivatives on the real axis.
+Translation by $\omega x$ is ergodic by rational independence, and uniform trigonometric approximation identifies the torus coefficients
+with the Bohr coefficients for every starting phase, up to phase factors. Taking the tolerance below $|c|$ ensures $m_*>0$.

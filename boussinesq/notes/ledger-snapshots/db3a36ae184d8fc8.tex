@@ -1,0 +1,64 @@
+% bsq_7_odd_order.tex Theorem 2.10 thm:velessential
+Let $H$ be as in Lemma~\ref{lem:odd}, of order $n=2k+1$.
+\begin{enumerate}
+\item[(i)] If both ends are good, the absolutely continuous spectrum of $H$ is $\R$ with multiplicity one almost everywhere. If one end is good, the
+multiplicity is at most $k+1$ almost everywhere.
+\item[(ii)] Let the coefficients be ergodic as in Proposition~\ref{prop:ipodd}. If for every $j\in\mathbb N$ the inequality $(g,Ag)\ge-\frac1j\|g\|^2$ holds
+for all $g\in C_c^\infty((0,j))$ with positive probability, then for almost every energy all Lyapunov exponents except the middle one are different
+from zero. If $A\ge m$ on the whole line for some $m\ge0$, then moreover the velocity of the one channel in Theorem~\ref{thm:velocity} satisfies
+$-\sigma_nb(E)\ge m$.
+\end{enumerate}
+
+\emph{The equivalence.} Translate the centers of the $I_j$ to zero and take a locally convergent subsequence. Every fixed test function is eventually
+supported in the translated interval. Conversely, let the translates by $x_i$ converge to $H^\infty$ with $A^\infty\ge0$. On a fixed interval the forms of
+the translates of $A$ and of $A^\infty$ differ by $o(1)\|g\|_{W^{k,2}}^2$, and $\|g\|^2_{W^{k,2}}\le C((g,A^\infty g)+\|g\|^2)$ by ellipticity. So the lower
+bound on that interval tends to at least zero. Take longer intervals successively. If $\inf\sigma_{\rm ess}(A)\ge0$ and an end were not good, then
+for some $c,\ell>0$ every interval of length $\ell$ near that end would carry a test function with quotient at most $-c$. Disjoint supports would
+give infinitely many orthogonal ones, a contradiction since $A$ is local.
+
+(i) We show that $\dim V_0=k$ if the left end is good. On the right one exchanges $V$ and $U$ and obtains $\dim U_0=k$. Then (i) follows from
+Theorem~\ref{thm:acodd}(iii). Let
+\[
+ W=V(E+i0)\quad\text{if }\sigma_n=1,\qquad W=V(E+i0)^\perp\quad\text{if }\sigma_n=-1 .
+\]
+In both cases $\dim W=k$, $\sigma_nB\ge0$ on $W$, and the radical of $B$ on $W$ is $V_0$. So we have to show that $B(v,v)=0$ for $v\in W$.
+
+\emph{A replacement on the right.} The space $V(E+i0)$ depends only on the coefficients on $(-\infty,0)$. Fix $E_0$ and the constant symbol
+$\sigma(\xi)=E_0+\sigma_n\prod_j(\xi-a_j)$ with $n$ distinct real $a_j$ of sum zero, and let $H_0$ be its operator. With a smooth step $\chi$, zero for $x<0$ and one for
+$x>1$, put $\widetilde H=H+\frac12(\chi(H_0-H)+(H_0-H)\chi)$, which is again of the form of Lemma~\ref{lem:odd}. For $E$ in a neighborhood $I$ of $E_0$ the
+symbol has $n$ simple real roots at height $E$. The $p_+$ plane waves with $\sigma'(\xi)<0$ span $\widetilde U(E+i0)$ on the tail, and $B$ is positive definite
+there, since they are $B$-orthogonal with $B(e^{i\xi x},e^{i\xi x})=-\sigma'(\xi)$. So $\widetilde U_0=0$.
+By Theorem~\ref{thm:acodd}(iii) the kernel of the $B$-self-adjoint matrix $1-\widetilde P-\widetilde P^\dagger$ is $V_0$. Hence
+\begin{equation}\label{eq:rangeV}
+ \operatorname{ran}\widetilde{\mathcal K}(E+i0)=V_0^\perp\supset V+V^\perp\supset W\qquad\text{for almost every }E\in I .
+\end{equation}
+
+\emph{Bounded means.} Let $\widetilde{\mathcal K}_x=\Phi(x,E)\widetilde{\mathcal K}(E+i0)\Phi(x,E)^*$. The spectral density of $\widetilde H$ at $x$ is
+$\pi^{-1}e_1^T\widetilde{\mathcal K}_xe_1$, and its integral over $I$ is bounded uniformly in $x$ by the bound of the Green's function at
+$z=i$. By the local jet estimate in the proof of Lemma~\ref{lem:odd}(iii), $\operatorname{tr}\widetilde{\mathcal K}_x\le C\int_x^{x+1}e_1^T\widetilde{\mathcal K}_ye_1\,dy$.
+So the integrals over $E\in I$ of the means of $\operatorname{tr}\widetilde{\mathcal K}_x$ over $I_j$ are bounded, and by Fatou's lemma these means
+have a finite lower limit for almost every $E\in I$. Fix such an $E$ for which \eqref{eq:rangeV} also holds, and let $v\in W$.
+Then $v=\widetilde{\mathcal K}^{1/2}c$ for some $c$, and the solution $u$ of $Hu=Eu$ on $(-\infty,0)$ with jet $v$ at zero satisfies
+\[
+ \int_{I_j}|w_u(x)|^2dx\le|c|^2\int_{I_j}\operatorname{tr}\widetilde{\mathcal K}_x\,dx\le C_uL_j
+\]
+along a subsequence.
+
+\emph{Flux as velocity density.} Let $\beta=\sigma_nB(v,v)\ge0$, which is $\sigma_nB(u,u)$ at every $x<0$. Take $f=u$, $g=Qu$ in Lemma~\ref{lem:odd}(ii).
+Since $HQu=EQu-i\sigma_nAu$,
+\begin{equation}\label{eq:fluxvelocity}
+ u\,\overline{Au}=-\sigma_nB(u,Qu)',\qquad \sigma_nB(u,Qu)=x\beta+\Gamma(u),\quad|\Gamma(u)|\le C|w_u|^2 ,
+\end{equation}
+because the jet of $Qu$ is $xw_u$ plus a constant matrix applied to $w_u$. Choose a real nonzero $\eta\in C_c^\infty((0,1))$ with $|\eta|\le1$, scale it to
+$\eta_j(x)=\eta((x-\inf I_j)/L_j)$ and put $g=\eta_ju$. The commutator $[A,\eta_j]$ has order at most $n-2$ and coefficients $O(L_j^{-1})$. Integrating by parts,
+along the subsequence,
+\[
+ -\epsilon_jC_uL_j\le(g,Ag)=\int\eta_j^2\,\bar u\,Au\,dx+O(1)=-\beta L_j\int\eta^2\,ds+O(1).
+\]
+So $\beta=0$ for every $v\in W$. Countably many intervals $I$ cover $\R$.
+
+(ii) The event for $j$ is measurable, by a countable dense set of test functions. By the ergodic theorem its translates occur arbitrarily far in both
+directions almost surely, for all $j$ simultaneously. So both ends are good, and (i) and Theorem~\ref{thm:strip} give $n-2r=1$, that is $r=k$, almost
+everywhere. Under $A\ge m$, Theorem~\ref{thm:velocity} says that
+$\sigma_n(f,\mathcal Vf)$ is the limit of the means over time of $(U_sf,AU_sf)\ge m\|f\|^2$ for $f\in D(\mathcal V)$, and
+$\sigma_n\mathcal V$ is multiplication by $-\sigma_nb(E)$.

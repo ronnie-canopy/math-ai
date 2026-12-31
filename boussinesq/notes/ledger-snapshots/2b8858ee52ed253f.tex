@@ -1,0 +1,91 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 2.11 thm:intervals
+\begin{enumerate}
+\item[(i)] For a pair of genus $g$ the set $J(H)$ has at most $g+1$ components.
+\item[(ii)] Let $J$ be the union of $N\ge1$ bounded open intervals $J_1<\dots<J_N$ with disjoint closures. There are real pairs
+$(q_1,p)$ of genus $N-1$, smooth and bounded with all derivatives, with $J(H)=J$. By (i) no smaller genus is possible.
+\item[(iii)] The curves with the function $\lambda$ that belong to the pairs in (ii) are, up to isomorphism, in
+one-to-one correspondence with the subsets $Z\subset\{1,\dots,N\}$ with an odd number of elements. So there are
+$2^{N-1}$ of them. Over $J_k$ with $k\notin Z$ lies a real oval, and the other real points form one more closed
+curve, through $P_\infty$. The curve has $N+1-|Z|$ real components.
+\item[(iv)] If $p=0$ in (ii), then $J=-J$ and $Z$ is invariant under $k\mapsto N+1-k$. So $N$ is odd, and $0\in J$.
+\end{enumerate}
+
+\emph{The gluing.} Let $\mathcal K$ belong to a pair of genus $g$. The function $\lambda$ has degree three and its only pole
+is $P_\infty$, so by the formula of Riemann and Hurwitz its ramification over $\C$ has total order
+$(2g-2)+6-2=2g+2$. Let $e$ be an end of a component of $J(H)$. On one side of $e$ the three sheets are real, and on the
+other $\tau$ exchanges two of them. If $\mathcal K$ were unramified over $e$, the three local inverses $s$ of $\lambda$ would satisfy
+$\tau s(\bar\lambda)=s(\lambda)$ on one side, hence near $e$. So there is ramification over $e$. The ends of the
+components are distinct, because $J(H)$ is the interior of its closure. This proves (i). If there are $N=g+1$
+components, the ramification is simple over their $2N$ ends and there is no other over $\C$.
+
+Consider this case. Let $J_1<\dots<J_N$ be the components, and $I_0,\dots,I_N$ the components of $\R\setminus\overline J$, from
+left to right. Over the upper half plane $\C_+$ there are three inverses $s_1,s_2,s_3$ of $\lambda$, and over the lower one the inverses
+$\tau s_i(\bar\lambda)$. Across $J_k$ each $s_i$ continues to $\tau s_i(\bar\lambda)$. Across $I_k$ it continues to $\tau s_{\sigma_k(i)}(\bar\lambda)$, where
+$\sigma_k$ is a transposition. By the proof of Proposition~\ref{prop:divisor}(i), which applies here, one of the
+inverses, say $s_1=P_-$, has nonreal limits on all $I_k$. So $\sigma_k=(1\,b_k)$ with $b_k\in\{2,3\}$. The monodromy around $P_\infty$ is
+$\sigma_0\sigma_N$ up to inversion. It is a three-cycle, so $b_0\ne b_N$.
+
+Conversely, let $b_0,\dots,b_N\in\{2,3\}$ with $b_0\ne b_N$. Glue three copies of $\C_+$ and three of the lower half plane by
+these rules. At the ends of the $J_k$ this gives simple ramification, and at infinity one point $P_\infty$ with a triple pole
+of $\lambda$. The result is a compact connected surface $\mathcal K$ of genus $N-1$ with the antiholomorphic involution
+$\tau$ that exchanges the copies with the same number. An isomorphism of two such surfaces that preserves $\lambda$
+and $\tau$ renumbers the sheets over $\C_+$ and fixes the number $1$, the only one moved by all $\sigma_k$. So the
+surfaces correspond to the sequences $(b_k)$ up to the exchange of $2$ and $3$, hence to the sets
+$Z=\{k:b_{k-1}\ne b_k\}$, and $b_0\ne b_N$ means that $|Z|$ is odd. Over $I_k$ the sheet $s_i$ with $i\ne1,b_k$ is real. At the left end of
+$J_k$ the real sheets $1$ and $b_{k-1}$ meet, at its right end the sheets $1$ and $b_k$. If $b_{k-1}=b_k$, they form an oval, and the third sheet
+continues to both sides. If $b_{k-1}\ne b_k$, the real sheet over $I_{k-1}$ is $b_k$. It runs to the right end of $J_k$, back
+on the sheet $1$, and forward on the sheet $b_{k-1}$, which is real over $I_k$. This proves the statements on the curves in (iii), once
+each of them is shown to belong to a pair.
+
+\emph{A positive differential.} In $\mathcal K$ let $\mathcal K^+$ consist of the open sheet $1$ over $\C_+$, the open sheets $2$ and $3$ over the lower
+half plane, and the points over the $I_k$ between them. By the form of $\sigma_k$, the set $\mathcal K\setminus\mathcal K_\R$ is the
+disjoint union of the open sets $\mathcal K^+$ and $\tau\mathcal K^+$, and as in Proposition~\ref{prop:divisor}(i) $\mathcal K^+$ is
+the interior of a compact surface with the boundary $\mathcal K_\R$, which we orient as this boundary. Near $P_\infty$ let $\kappa$ be the cube root of
+$\lambda$ with $\kappa\circ\tau=\bar\kappa$. For large $|\lambda|$ the real points belong to the sheets $2$ and $3$, so $\mathcal K^+$ is the
+side $\operatorname{Im}\kappa<0$.
+
+Let $u$ be the harmonic function on $\mathcal K^+$ with boundary values zero on $\mathcal K_\R\setminus\{P_\infty\}$ for which
+$u+\operatorname{Im}\kappa$ is bounded near $P_\infty$; it exists by the solution of the Dirichlet problem. By the maximum principle $u>0$.
+By reflection, $u\circ\tau=-u$, it extends to a harmonic function on $\mathcal K\setminus\{P_\infty\}$. The differential $\theta_*=2i\,\partial u$
+is holomorphic there, and $\theta_*=-(1+O(\kappa^{-2}))\,d\kappa$ at $P_\infty$, because $u+\operatorname{Im}\kappa$ is harmonic there after reflection. It satisfies
+$\overline{\tau^*\theta_*}=\theta_*$. In a local coordinate $s+it$ with $\mathcal K^+=\{t>0\}$ one has $\theta_*=u_t\,ds$ on
+$\mathcal K_\R$, and $u_t>0$ by Hopf's lemma. So $\theta_*$ is positive on $\mathcal K_\R\setminus\{P_\infty\}$.
+
+Let $\mathcal P$ be the set of the differentials $\theta=-(1+O(\kappa^{-2}))\,d\kappa$, holomorphic on $\mathcal K\setminus\{P_\infty\}$, with $\overline{\tau^*\theta}=\theta$ and
+$\theta\ge0$ on $\mathcal K_\R$. The proof of Proposition~\ref{prop:divisor}(ii) shows that it is compact and convex. By the
+proof of Proposition~\ref{prop:divisor}(iii), if $\mathcal D+\tau\mathcal D$ is the divisor of zeros of a $\theta\in\mathcal P$, then
+$\mathcal D$ is nonspecial. The zeros of $\theta_*$ are not real, so there is such a $\mathcal D$ for $\theta_*$.
+
+\emph{The pair.} Let $\psi(x,\cdot)$ be the Baker--Akhiezer function with poles at most at $\mathcal D$ and
+$\psi=e^{i\kappa x}(1+O(\kappa^{-1}))$ at $P_\infty$. For $x$ near $0$ it exists and is unique, and
+$L_3\psi=-i\lambda\psi$ with coefficients $q_1$, $q_0$ that are meromorphic on $\C$ \cite{Du81}. Put
+$\psi^\tau=\overline{\psi\circ\tau}$. For real $x$ the differentials $(\partial_x^j\psi)\,\psi^\tau\,\theta_*$ have no pole outside $P_\infty$, so
+their residues at $P_\infty$ vanish. Write $\psi=e^{i\kappa x}(1+a_1\kappa^{-1}+a_2\kappa^{-2}+\dots)$,
+$\theta_*=-(1+c\,\kappa^{-2}+\dots)\,d\kappa$, with real $c$. The residues for $j=0,1$ give
+\[
+\operatorname{Re}a_1=0,\qquad 2\operatorname{Re}a_2=-|a_1|^2+ia_{1,x}-c .
+\]
+In $L_3\psi=-i\lambda\psi$ the terms with $\kappa^1$ and $\kappa^0$ give $q_1=-3ia_{1,x}$, which is real, and
+$q_0=3a_{2,x}-3ia_{1,xx}-iq_1a_1-\frac12q_{1,x}$, whose real part vanishes by the second relation. So $q_0=ip$ with real $p$. With the residue for $j=2$,
+\begin{equation}\label{eq:thetacoef}
+\psi\,\psi^\tau\,\theta_*=-\bigl(1+e_2\kappa^{-2}+e_3\kappa^{-3}+\dots\bigr)\,d\kappa,\qquad q_1=-3e_2,\qquad p=-\tfrac32e_3 .
+\end{equation}
+
+On $\mathcal K_\R$ the differential $\theta(x)=\psi\psi^\tau\theta_*$ equals $|\psi|^2\theta_*\ge0$, so $\theta(x)\in\mathcal P$. Since $\mathcal P$ is compact, $q_1$ and $p$ are
+bounded on the largest interval around $0$ without poles. Being meromorphic they have no pole at its ends, so it is $\R$. The divisor of zeros of $\theta(x)$ is
+$\mathcal D(x)+\tau\mathcal D(x)$, where $\mathcal D(x)$ is that of the zeros of $\psi(x,\cdot)$, and the pair translated by $x$ is the pair of
+$\mathcal D(x)$. The divisors that split the zeros of elements of $\mathcal P$ form a compact set of nonspecial
+divisors, on which the derivatives of the coefficients at $0$ are continuous. So all derivatives of $q_1$ and $p$ are bounded.
+
+For large $m$ not divisible by $3$ there is a function $\eta$ on $\mathcal K$ with $\eta\circ\tau=\bar\eta$ whose only pole is $P_\infty$, of
+order $m$, and an operator $Q$ of the hierarchy with $Q\psi=\eta\psi$. Its coefficients are differential polynomials in
+those of $L_3$. If $\eta=\kappa^m+\sum_{r<m}c_r\kappa^r$ at $P_\infty$, then the $c_r$ are real, and $Q$ is formally symmetric (Lemma~I.\ref{I-lem:adj}).
+The pole orders $3$ and $m$ are relatively prime, so $\lambda$ and $\eta$ generate the functions on $\mathcal K$, and
+$\eta$ takes three different values over all but finitely many $\lambda$. Hence $\mathcal K$ is the normalization of the curve
+of $Q$, the genus is $N-1$, and $\mathfrak S_3^Q$ is $J$ without finitely many points. This proves (ii) and (iii).
+
+(iv) If $p=0$, then $L_3$ and the operators $P_r$ are real. If $\psi$ is a common eigenfunction of $H$ and $Q$ with energy $\lambda$, then $\bar\psi$ is one of $H$
+and $\overline Q$ with energy $-\bar\lambda$, and $\overline Q$ lies in the commutative ring of the operators of the hierarchy that commute with $H$. So $\mathcal K$ has an antiholomorphic involution over $\lambda\mapsto-\bar\lambda$. It takes the sheet of
+$P_-$ to itself, because it preserves the decay at $-\infty$, and it takes $I_k$ to $I_{N-k}$. So $b_{N-k}=\pi(b_k)$ with a permutation $\pi$ of $\{2,3\}$,
+which gives the symmetry of $Z$. A symmetric set with an odd number of elements contains a $k$ with $k=N+1-k$; then $N$ is odd
+and $J_k=-J_k$.

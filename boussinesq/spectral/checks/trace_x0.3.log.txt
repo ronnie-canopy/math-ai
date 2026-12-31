@@ -1,0 +1,31 @@
+x0 = 0.3, q1(x0) = -2.411638, q0(x0) = 0.000000+2.639644j  target (2/3) Im q0 = 1.759763
+
+== check of g0 against the integral at lam = 1 + i
+   g0 = -0.132283420997+0.229121606166j  integral = -0.132283420997+0.229121606166j
+
+== A: expansion side, y Im log(G_H/G_0)(i y) and y^(2/3) Re log(G_H/G_0)(i y) / (q1/3)
+   y =      50   y Im = 1.272685 (target 1.759763)   y^(2/3) Re / (q1/3) = 0.46646 (-> 1)
+   y =     200   y Im = 1.725228 (target 1.759763)   y^(2/3) Re / (q1/3) = 0.72395 (-> 1)
+   y =     800   y Im = 1.860914 (target 1.759763)   y^(2/3) Re / (q1/3) = 0.90642 (-> 1)
+   y =    2000   y Im = 1.841280 (target 1.759763)   y^(2/3) Re / (q1/3) = 0.96483 (-> 1)
+
+== B, C: spectral side, xi on a grid
+   6001 values of xi in 16 s; min 0.0672, max 0.9437
+   y =    25   int (xi - xi0) y^2/(lam^2+y^2) = 1.036220   (target 1.759763)
+   y =    50   int (xi - xi0) y^2/(lam^2+y^2) = 1.274916   (target 1.759763)
+   y =   100   int (xi - xi0) y^2/(lam^2+y^2) = 1.528728   (target 1.759763)
+   y =   200   int (xi - xi0) y^2/(lam^2+y^2) = 1.727523   (target 1.759763)
+   symmetric integral up to    300: 1.890394
+   symmetric integral up to   1000: 1.881160
+   symmetric integral up to   3000: 1.825068
+   odd part check: (xi - xi0)(lam) + (xi - xi0)(-lam) at |lam| ~ 1000 : -5.74e-05; odd part times lam^(2/3) / q1: 0.08726 (sqrt3/(6 pi) = 0.09189)
+
+== D: second trace formula, q1(x) = 4 lim y^(2/3) int (xi - xi0) [lam/(lam^2+y^2) - lam/(lam^2+64 y^2)] dlam
+   target q1(x0) = -2.411638
+   y =    5   spectral side = -0.19567   4 y^(2/3) [Re log(G/G0)(iy) - Re log(G/G0)(8iy)] = -0.19548
+   y =   10   spectral side = -0.23569   4 y^(2/3) [Re log(G/G0)(iy) - Re log(G/G0)(8iy)] = -0.23562
+   y =   20   spectral side = -0.42372   4 y^(2/3) [Re log(G/G0)(iy) - Re log(G/G0)(8iy)] = -0.42376
+   y =   40   spectral side = -0.72175   4 y^(2/3) [Re log(G/G0)(iy) - Re log(G/G0)(8iy)] = -0.72215
+   y =   100   expansion side only: -1.19955   (-> q1 = -2.41164)
+   y =   300   expansion side only: -1.75368   (-> q1 = -2.41164)
+   y =  1000   expansion side only: -2.17516   (-> q1 = -2.41164)

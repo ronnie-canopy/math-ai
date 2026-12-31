@@ -1,0 +1,25 @@
+% bsq_2_floquet_three_point.tex Theorem 2.10 thm:perposition
+Let $q_1$ and $p$ be real, smooth and of period $1$. There is a bounded self-adjoint operator $K$ such that the linear motion, the two
+bounds and the last statement of Theorem~\ref{thm:pairvelocity} hold, where $\mathcal V$ acts on a Bloch wave as the multiplication by its group velocity $dE/dk$.
+
+Put $\hat f(k,x)=\sum_nf(x+n)e^{-ik(x+n)}$ and $\varkappa=k-i\partial$ on $L^2(\R/\mathbb Z)$. Then $X$ becomes $i\partial_k$, and $H$ and $A$ become
+\[
+ H_k=\varkappa^3+T_k,\quad T_k=-\tfrac12(q_1\varkappa+\varkappa q_1)-p,\qquad A_k=\partial_kH_k=3\varkappa^2-q_1 .
+\]
+This is an analytic family with compact resolvent. By Rellich's theorem there are eigenvalues $E_j(k)$ and orthonormal bases of eigenfunctions $u_j(k)$, analytic on
+$\R$. No two $E_j$ agree identically, since two Floquet multipliers coincide only at finitely many real energies (Proposition~\ref{prop:perres}). For $j\ne l$ put
+\[
+ K_{lj}=-i\langle u_l,\partial_ku_j\rangle=\frac{-i\langle u_l,A_ku_j\rangle}{E_j-E_l},\qquad K_{jj}=0 .
+\]
+The second form shows that $K$ is Hermitian and does not depend on the choice of the bases, and that $i[H_k,K]$ has the entries of $\mathcal V-A_k$, where $\mathcal V$ is
+diagonal with entries $E_j'=\langle u_j,A_ku_j\rangle$. It remains to bound $K$ uniformly for $|k|\le\pi$. The rest is then the proof of Theorem~\ref{thm:pairvelocity} from
+\eqref{eq:pairint} on.
+
+For $|n|$ large there is one eigenvalue $E=\varkappa_n^3+O(|\varkappa_n|)$ with $\varkappa_n=k+2\pi n$, and the finitely many others are bounded. Label the
+eigenvalues accordingly and put $w_j=1+\varkappa_j^2$ for the first kind and $w_j=1$ for the others. If one of $j\ne l$ is large, then $|E_j-E_l|\ge c\,(w_j+w_l)$. Moreover
+$\|\varkappa^2u_j\|\le Cw_j$, and $[\varkappa^2,H_k]=[\varkappa^2,T_k]$ has order two. So
+\[
+ |\langle u_l,\varkappa^2u_j\rangle|=\frac{|\langle u_l,[\varkappa^2,T_k]u_j\rangle|}{|E_j-E_l|}\le\frac{Cw_j}{|E_j-E_l|}\le C',\qquad
+ |K_{lj}|\le\frac{C''}{w_j+w_l} .
+\]
+These entries are square summable, uniformly in $k$. For the finitely many remaining pairs $\langle u_l,\partial_ku_j\rangle$ is continuous in $k$, also where $E_j=E_l$.

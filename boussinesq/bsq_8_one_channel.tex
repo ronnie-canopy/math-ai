@@ -1,0 +1,1626 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+% References such as II.\ref{II-thm:transform} are to Part II of this series, read from its .aux file
+% (sh tools/build_pdf.sh builds the papers it needs first).
+\externaldocument[I-]{bsq_1_weyl_trace}
+\externaldocument[III-]{bsq_3_ergodic_density_of_states}
+\externaldocument[V-]{bsq_5_recovery_nonuniqueness}
+\externaldocument[VII-]{bsq_7_odd_order}
+\externaldocument[XII-]{bsq_12_cells_zero_energy}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+% Status notes (what is proved, what is tested, what was read) are printed by default. To leave them out, for a
+% copy to send, build with  sh tools/build_pdf.sh --no-status bsq_8_one_channel
+\usepackage{comment}
+\newif\ifdraftnotes\draftnotestrue
+\ifdefined\nostatus\draftnotesfalse\fi
+\ifdraftnotes\newtheorem*{status}{Status}\else\excludecomment{status}\fi
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Dd}{\mathcal{D}}
+
+\title[One channel at third order]{One channel at third order: averaged embedded spectra, Lyapunov exponents and localized states in the absolutely continuous spectrum}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+
+
+\begin{document}
+
+\begin{abstract}
+We study ergodic operators $H=iL_3=i\partial^3+iq_1\partial+\tfrac i2q_{1,x}-p$ of the Boussinesq hierarchy with smooth
+coefficients bounded with all their derivatives, in the regime where the absolutely continuous spectrum has multiplicity
+one. For the smooth random cells of Paper~XII the density of states is $1/(2\pi v)$ in terms of the chiral speed $v$.
+Smooth ergodic families with embedded eigenvalues realize, as the mean of the sample singular measures and up to scale,
+exactly the probability measures on $[1,2]$ with bounded logarithmic potential; the Lyapunov exponents, continued off the
+real axis, recover this measure and the speed separately. The largest exponent can have any countable union of closed
+nowhere dense subsets of $[1,2]$ as discontinuity set. A limit-periodic family and smooth two-frequency families have
+exponentially localized states dense in an interval of the absolutely continuous spectrum at every phase, and we give
+the complete spectral decomposition of the limit-periodic example.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro1}
+Does the speed of the only propagating wave determine the density of states?
+For a third-order ergodic operator with one positive Lyapunov exponent there is
+just one absolutely continuous channel. Its speed $v$ contributes $1/(2\pi v)$
+to the density. For the smooth random cells of Theorem~XII.\ref{XII-thm:cell}
+this accounts for the whole density (Corollary~\ref{cor:cubicdos}).
+
+An embedded eigenvalue carries no current. Its energy can nevertheless vary
+from one realization to another, and averaging the resulting point masses can
+give a density. In Section~\ref{sec:onechannel} we construct a family in which
+this extra density is $w/L$ for any bounded probability density $w$ on $[1,2]$
+and all sufficiently large $L$ (Theorem~\ref{thm:solitondensity}). The largest
+Lyapunov exponent vanishes only at zero. Thus the discrepancy occurs in a
+region with a single propagating channel.
+
+Section~\ref{sec:measure} characterizes the possible averaged singular measures
+on $[1,2]$ up to scale. Section~\ref{sec:localized} asks what a single realization
+can exhibit. For smooth two-frequency coefficients we obtain exponentially
+localized states dense in an interval of absolutely continuous spectrum at every
+phase (Theorem~\ref{thm:qpembedded}).
+
+We use the notation of \cite{PartI,PartIII} and the multiplicity and flux formulas
+of \cite[Theorems~\ref{VII-thm:strip}, \ref{VII-thm:meanflux} and~\ref{VII-thm:velocity}]{PartVII}.
+
+\medskip
+
+\noindent\textbf{Soliton gases.} The construction of Section~\ref{sec:onechannel} is a cubic soliton gas. For the
+Korteweg--de Vries equation, limits of $N$-soliton solutions as $N\to\infty$ were studied by Gesztesy, Karwowski and Zhao
+\cite{GKZ92,GKZ92D}; soliton gases and their hydrodynamics are surveyed in \cite{TW22,BD24,Do26}. Each comparison is made
+where the result is stated.
+
+\section{Density, speed and an averaged embedded spectrum}\label{sec:onechannel}
+\subsection*{Which density does the speed determine?}
+
+\begin{corollary}\label{cor:cubicdos}
+In the cubic setting of Proposition~III.\ref{III-prop:ergodic} put $\rho=\mathbb E[(\nu_\omega)_{\rm s}]$
+with the diagonal measures of Theorem~XII.\ref{XII-thm:cell}.
+For almost every $E$ the velocities $-b_j$ of Theorem~VII.\ref{VII-thm:velocity} satisfy
+\[
+ \frac{d\nu_{\rm ac}}{dE}
+  =\frac1{2\pi}\sum_j\frac1{|b_j|}+\frac{d\rho_{\rm ac}}{dE}.
+\]
+The last term vanishes almost everywhere on $\{\gamma=0\}$.
+On $\{\gamma>0\}$ we have $2\pi v\,d\nu_{\rm ac}/dE\ge1$ with $v=|b_1|$.
+For the random cells of Theorem~XII.\ref{XII-thm:cell} we have
+$2\pi v(E)\,d\nu/dE=1$ almost everywhere on $\R$.
+\end{corollary}
+
+\begin{proof}
+At almost every fixed $E$, $\operatorname{Im}G_{H_\omega}(0,0,E+i0)$ is integrable over
+phases by Fatou and differentiation of the averaged measure. By covariance and Birkhoff
+its expectation equals the spatial mean of $\operatorname{Im}G_{H_\omega}(x,x,E+i0)$.
+By Theorem~VII.\ref{VII-thm:meanflux} this mean is $\frac12\sum_j1/|b_j|$, since each of its
+solutions has mean square one. In particular the sum is deterministic almost surely.
+Tonelli applied to the densities of $(\nu_\omega)_{\rm ac}$ proves the formula.
+
+By Theorem~III.\ref{III-thm:kotani}(i) and the Green formula in its proof, for almost every
+sample the diagonal Green function has purely imaginary boundary values almost everywhere
+on $A=\{\gamma=0\}$. If $A$ has positive measure, Poltoratski and Remling
+\cite[Theorem~1.1(a)]{PR08} imply that $(\nu_\omega)_{\rm s}$ is carried by the
+set where $A$ has density zero. This carrier is independent of the sample, so $\rho$
+also gives no mass to the density-one points of $A$. These exhaust $A$ up to a null set.
+The remaining claims follow by positivity and Theorem~XII.\ref{XII-thm:cell}.
+\end{proof}
+
+Under (E) in Theorem~XII.\ref{XII-thm:zerodos}, the harmonic mean speed on $(-h,h)$
+is $2h/(2\pi\nu((-h,h)))\sim\sqrt h/(2\pi K)$. Thus $v$ is positive almost
+everywhere and has essential infimum zero in every neighbourhood of zero.
+Without (E), Theorem~XII.\ref{XII-thm:zerotail} gives instead a positive limiting
+harmonic mean $1/(2\mathbb E\operatorname{Im}G_*)$.
+These conclusions give no pointwise power law for $v(E)$.
+
+For the free cubic $v=3|E|^{2/3}$ and $d\nu/dE=|E|^{-2/3}/(6\pi)$, as required.
+The diagonal Green function already has a nonzero real part in this example.
+The next theorem shows that $\rho_{\rm ac}$ can be nonzero on
+$\{\gamma>0\}$.
+
+\begin{status}
+Added on 2026-12-18. The script \texttt{check\_cubic\_dos.py} checks the factor $2\pi$
+for the free operator and compares the sum of reciprocal speeds with Floquet phase
+derivatives and twice the averaged imaginary part of the Green function for constant
+and smooth nonconstant periodic coefficients with one and three channels.
+The Green comparison after two-height extrapolation has error below $4\cdot10^{-9}$
+in the eight tests. Periodic examples do not test the possible averaged singular term.
+Theorem~1.1(a) of \cite{PR08} was checked. Priority remains open.
+\end{status}
+
+\subsection*{An ergodic family with an extra density}
+
+\begin{theorem}\label{thm:solitondensity}
+Let $w$ be any bounded probability density supported on $[1,2]$. For all
+sufficiently large $L$ there are ergodic coefficients as in
+Proposition~III.\ref{III-prop:ergodic} for which the averaged singular part in
+Corollary~\ref{cor:cubicdos} is
+\[
+              \rho(dE)=L^{-1}w(E)\,dE .
+\]
+The averaged measure $\nu$ is absolutely continuous. Almost everywhere on
+$\{w>0\}$ the exponent $\gamma$ is positive, the absolutely continuous
+multiplicity is one and
+\[
+           \frac{d\nu}{dE}=\frac1{2\pi v(E)}+\frac{w(E)}L .
+\]
+For $k=\sqrt[3]{E}$ and $\kappa(t)=e^{2\pi i/3}t^{1/3}$, the moving
+channel contributes on that set
+\[
+ \frac1{2\pi v(E)}
+ =\frac{1}{6\pi k^2}\left(1-\frac1L
+       \int_1^2\frac{2\operatorname{Im}\kappa(t)}{|k-\kappa(t)|^2}w(t)\,dt\right).
+\]
+In particular the reciprocal speed can miss a strictly positive density.
+For $w=\mathbf1_{[1,2]}$ the samples have embedded eigenvalues dense in
+$[1,2]$.
+\end{theorem}
+
+\begin{proof}
+We use the finite solitons of Proposition~V.\ref{V-prop:nsolitons} on the
+free background. There are two issues in passing to infinitely many.
+The norming constants must compensate the cumulative displacement due to
+the other solitons, and spectral mass at the moving eigenvalues must
+survive in the limit.
+
+\emph{Finite identities.}
+For a finite interval $J$ of integer indices take distinct $E_j\in[1,2]$,
+$k_j=e^{2\pi i/3}E_j^{1/3}=u_j+iv_j$, $e_j(x)=e^{ik_jx}$ and $c_j>0$.
+With $M_{ij}=\delta_{ij}/c_i+i e_i\bar e_j/(k_i-\bar k_j)$ and $Mh=e$ put
+\[
+ m_j(x)=|h_j(x)|^2/c_j,\qquad
+ r_{ij}=\left|\frac{k_i-k_j}{k_i-\bar k_j}\right|^2\quad(i\ne j).
+\]
+Thus $m_j$ is the squared modulus of the normalized eigenfunction.
+Expansion by principal minors and the Cauchy determinant give
+\[
+ Z=(\det M)\prod_{j\in J}c_j
+ =\sum_{s\in\{0,1\}^J}
+ \prod_{j\in J}\left(\frac{c_j e^{-2v_jx}}{2v_j}\right)^{s_j}
+ \prod_{i<j}r_{ij}^{s_i s_j}.
+\]
+Denote expectation with these positive weights divided by $Z$ by
+$\langle\cdot\rangle$. Differentiating in $\log c_j$ and then in $x$ gives
+\[
+ \langle s_j\rangle=1-(M^{-1})_{jj}/c_j,\qquad
+ m_j=-\partial_x\langle s_j\rangle ,
+\]
+since $(M^{-1})'=hh^*$. In particular the coefficients are
+\[
+       q_1=6\sum_j v_j m_j,\qquad p=6\sum_j u_jv_j m_j .
+\]
+Indeed $q_1=3\partial_x^2\log Z$. For the second formula replace $e_j$
+by $e^{ik_jx+ik_j^2 t}$ in the Gram matrix (keeping the diagonal constants).
+Then $\partial_t M_{ij}=-(k_i+\bar k_j)e_i\bar e_j$ at $t=0$, so
+$\partial_t\log Z=-2\operatorname{Re}\sum_j\bar k_j\bar e_j h_j$.
+In the sum for $Z$ each occupied index acquires the factor
+$e^{-4u_jv_jt}$. Apply $\tfrac32\partial_x$ to obtain the formula for $p$.
+
+There is also an identity for the full diagonal measure at $x$,
+\begin{equation}\label{eq:gasmeasure}
+ \nu_{J,x}=\sum_j m_j(x)\delta_{E_j}
+   +(k\mapsto k^3)_*\left(R_x(k)\frac{dk}{2\pi}\right),\qquad
+ R_x(k)=1-\sum_j\frac{2v_jm_j(x)}{(k-k_j)(k-\bar k_j)} .
+\end{equation}
+In fact the rational function $\psi(x,k)\overline{\psi(x,\bar k)}$
+of Proposition~V.\ref{V-prop:nsolitons} tends to one and has residue
+$-i c_j|\psi(x,k_j)|^2=-i m_j(x)$ at $\bar k_j$ by the residue identity
+in its proof. The conjugate residues give exactly $R_x$, so $0\le R_x\le1$
+on the real axis. For $\operatorname{Im}z>0$ close the integral of
+$R_x(k)/(k^3-z)$ on the real line in the lower half-plane. With the
+factor $1/(2\pi)$, the unique lower root $\kappa$ of $\kappa^3=z$ contributes
+$-iR_x(\kappa)/(3\kappa^2)$, the diagonal Green function by part (ii)
+of that proposition. Each $\bar k_j$ contributes $-m_j(x)/(E_j-z)$.
+This proves \eqref{eq:gasmeasure} by uniqueness.
+
+\emph{Choice and separation of the energies.}
+Let $Q$ be the quantile of $w\,dE$, with $Q(0)$ the left endpoint of
+the support, and $B=\|w\|_\infty\ge1$. For $0\le\theta<1$ take
+\[
+ \alpha=(\sqrt5-1)/2,\qquad E_j=Q(\{\theta+j\alpha\}),\quad j\in\mathbb Z ,
+\]
+where braces mean fractional part. The bound
+$|Q(t)-Q(s)|\ge |t-s|/B$ follows from the Lipschitz bound on the
+distribution function. Write $\|t\|_{\mathbb T}$ for distance to the nearest
+integer. For $l\ge1$ we have $\|l\alpha\|_{\mathbb T}\ge1/(3l)$ by taking
+the integer norm of $l\alpha$ minus its nearest integer in the quadratic
+field. Indeed the conjugate factor has modulus at most $\sqrt5 l+1/2$.
+Thus the energies are distinct and, for integers $D\ge1$,
+\[
+ \sum_{0<|j-i|\le D}\log r_{ij}^{-1}\le 4D\log(90eB).
+\]
+To see this, $r_{ij}^{-1/2}\le15B/\|(i-j)\alpha\|_{\mathbb T}$ by the
+bounds on $k$ and on the derivative of the cube root. Among $l=1,\ldots,D$
+the $a$-th smallest distance $\|l\alpha\|_{\mathbb T}$ is at least
+$a/(6D)$, by spacing of the points including zero. Sum the logs on each
+side and use $D!\ge(D/e)^D$.
+
+\emph{Choice of the constants and the limit.}
+On each $J$ set
+\[
+ c_j=2v_j e^{2v_j jL}\prod_{\substack{l\in J\\l>j}} r_{jl}^{-1}.
+\]
+The summand in $Z$ becomes
+\[
+ \exp\left(-2\sum_j v_j(x-jL)s_j\right)
+ \prod_{\substack{i<j\\s_i=1,\ s_j=0}} r_{ij}^{-1}.
+\]
+At $nL\le x\le(n+1)L$ divide by the weight of the reference sequence
+$s_j^0=\mathbf1_{\{j>n\}}$. Call an index changed if $s_j\ne s_j^0$.
+Each pair in the product has a changed endpoint farthest from $n$.
+Indeed on the left it is $i$, on the right it is $j$, and across the
+cut both are changed. Charge the pair to that endpoint, breaking ties
+arbitrarily. At distance $d=|j-n|$ the charged pairs span at most $2d$,
+so their total log cost is at most $8d\log(90eB)$. The exponential factor
+relative to the reference costs at most $\exp(-\sqrt3 L(d-1))$ per change,
+using $2v_j\ge\sqrt3$ and a trivial bound at $d=0$.
+Choose $\eta=\sqrt3 L-8\log(90eB)>0$. The relative weight is at most
+\[
+                 \prod_{j\ {\rm changed}} e^{\sqrt3 L-\eta |j-n|}.
+\]
+This is summable over all finite sets of changes, uniformly in $\theta,n$,
+even after multiplying by any fixed power of the number of changes.
+Indeed the sum without powers is bounded by the convergent product
+$\prod_{d\in\mathbb Z}(1+e^{\sqrt3 L-\eta |d|})$, and a constant factor
+per change absorbs powers. Derivatives in $x$ only bring powers of a
+sum over the changes with bounded summands.
+
+For each finite set of changes the relative weight stabilizes as $J$
+exhausts $\mathbb Z$, since all its contributing pairs lie in a finite
+interval. The relative partition sum is at least one. Hence the expectations
+and all derivatives converge locally uniformly in $x$, independently of
+the exhaustion, using either adjacent reference at a grid point.
+More precisely, for every $b\ge0$,
+\[
+ \left|\partial_x^b(\langle s_j\rangle-s_j^0)\right|
+       \le C_b e^{-\eta |j-n|}
+\]
+on each such closed cell with its fixed reference, since the numerator
+requires a change at $j$. The bounds hold also before passage to the limit.
+Consequently the $m_j$ converge with all derivatives to nonnegative functions
+$m_j^\theta$ with the same localization bound, and the coefficient sums
+converge locally smoothly with uniform global bounds on all derivatives.
+For each $j$, the limiting occupation tends to one at $-\infty$ and zero
+at $+\infty$. Therefore $\int_\R m_j^\theta(x)\,dx=1$.
+
+\emph{Spectral and ergodic limits.}
+The measure formula \eqref{eq:gasmeasure} passes to the limit term by term
+at each $x$ by the localization bounds, using $0\le R_x\le1$ for the
+integral of $(k^3-z)^{-1}$. To identify it with the actual diagonal measure,
+let $G(\cdot,x,z)$ be the limiting operator's Green function. It belongs
+to $W^{2,2}$ as recalled before Lemma~I.\ref{I-lem:weyl}. Then
+$(H-H_J)G(\cdot,x,z)\to0$ in $L^2$ by dominated convergence. The resolvents
+of $H_J$ map $L^2$ to $W^{3,2}$ uniformly for fixed nonreal $z$, by the
+uniform coefficient bounds and interpolation. Applying $(H_J-z)^{-1}$
+to the difference of the two Green equations proves convergence on the
+diagonal by Sobolev embedding. This proves the identity for the limit.
+In particular its only singular part consists of the displayed atoms.
+Each $E_j$ is an eigenvalue since some $m_j^\theta(x)>0$ and a diagonal
+atom implies an eigenprojection (apply the spectral theorem to
+$(H-i)^{-1}\delta_x$). The absolutely continuous spectrum is $\R$ by
+Theorem~I.\ref{I-thm:acmult}.
+
+The coefficients are measurable in $\theta$ as limits of finite sums.
+Translation by $L$ reindexes $j$ to $j-1$ and changes $\theta$ to
+$\{\theta+\alpha\}$, by the relative weights. In particular
+$m_j^\theta(x+L)=m_{j-1}^{\{\theta+\alpha\}}(x)$. Use the coefficients at
+$x+s$ with $(\theta,s)$ uniform on $[0,1)\times[0,L)$. Translation adds
+to $s$ and advances the irrational rotation on crossing each cell.
+This flow preserves the product probability and is ergodic, since invariant
+functions are independent of $s$ and then invariant under the rotation.
+
+For every nonnegative bounded Borel function $f$, Tonelli and reindexing give
+\[
+ \begin{split}
+ \int f\,d\rho
+ &=\frac1L\int_0^1\sum_j f(E_j(\theta))\int_0^L m_j^\theta(s)\,ds\,d\theta\\
+ &=\frac1L\int_0^1 f(Q(\theta))\int_\R m_0^\theta(x)\,dx\,d\theta
+ =\frac1L\int f(E)w(E)\,dE .
+ \end{split}
+\]
+In the second line use $\theta\mapsto\{\theta+j\alpha\}$ and $x=s-jL$.
+The remaining averaged measure is absolutely continuous by
+\eqref{eq:gasmeasure}. For fixed real $k$ repeat the preceding calculation
+with $f(t)=2\operatorname{Im}\kappa(t)/|k-\kappa(t)|^2$ on $[1,2]$.
+This gives the averaged $R_x(k)$, and $dk=dE/(3k^2)$ gives the stated
+density of the moving part. Corollary~\ref{cor:cubicdos} forces $\gamma>0$
+almost everywhere on $\{w>0\}$ and gives the asserted formula there,
+with multiplicity one by Corollary~III.\ref{III-cor:mult3}. For uniform $w$
+the orbit energies are dense by irrationality.
+\end{proof}
+
+For KdV, Gesztesy, Karwowski and Zhao \cite[Theorem~5.9]{GKZ92D} constructed an infinite soliton limit whose
+eigenvalues lie below the absolutely continuous spectrum $[0,\infty)$. Here the eigenvalues are embedded in the absolutely
+continuous spectrum, and their contribution per unit length survives ergodic averaging. Descriptions of soliton gases by
+phase shifts \cite[(13)--(16)]{BD24}, \cite[(2.38)]{Do26} concern the weights; here we need the local spectral measures,
+including their atoms.
+
+\begin{status}
+Proved above on 2026-12-18. The script \texttt{check\_soliton\_density.py}
+tests the one-soliton mass and compares three-soliton weights with the
+Gram solve, both coefficients and the Green integral to within $2\cdot10^{-8}$.
+The cubic eigenfunction residual by finite differences is below $3\cdot10^{-6}$.
+It checks translation and normalization on finite arrays. For uniform
+$w$, $L=36$, five sites and 48 phases the first moment of the averaged
+atoms is $0.041666667$ against $1.5/36$, and the correction to the
+wave weight at $k=1$ agrees within $2\cdot10^{-7}$. These calculations
+do not test the infinite limit or ergodicity. The finite solitons are from
+Part~V. For two solitons, \texttt{check\_soliton\_green\_ode.py} also
+checks the Green formula by direct integration of the differential equation.
+For the KdV comparison we checked Theorem~1 of \cite{GKZ92} and, in the
+full paper \cite{GKZ92D} (read on 2026-12-19), hypotheses (H.3.1)--(H.3.2),
+Theorems 5.1, 5.2 and 5.9 and (1.27). The additional claims here concern embedded
+eigenvalues of a third-order operator and their density of states.
+Priority for the ergodic construction remains open.
+\end{status}
+
+\begin{corollary}\label{cor:solitonexponent}
+For the family constructed in Theorem~\ref{thm:solitondensity}, take
+$\sqrt3 L>8\log(90e\|w\|_\infty)$. For real $E\ne0$ let $b$ be the root
+of $b^3=E$ in the upper half-plane, and put $b=0$ for $E=0$.
+With $\kappa(t)=e^{2\pi i/3}t^{1/3}$, at every real energy
+\[
+ \gamma(E)=\frac{\sqrt3}{2}|E|^{1/3}
+ -\frac1L\int_1^2\log\frac{|\kappa(t)-\bar b|}{|\kappa(t)-b|}\,w(t)\,dt
+ \ \ge\ \frac{\sqrt3}{4}|E|^{1/3}.
+\]
+Thus $\gamma$ vanishes only at zero. The absolutely continuous multiplicity
+is one almost everywhere on $\R$, and the two density formulas in
+Theorem~\ref{thm:solitondensity} hold almost everywhere on $\R$.
+\end{corollary}
+
+\begin{proof}
+The averaged measure calculation in the preceding proof and the real
+Thouless formula of Proposition~III.\ref{III-prop:thouless}(ii) give the correction
+to the free exponent as the average against $w(t)\,dt/L$ of
+\[
+ \log|t-E|-\int_\R\log|k^3-E|\,
+           \frac{\operatorname{Im}\kappa(t)}{\pi|k-\kappa(t)|^2}\,dk .
+\]
+The logarithmic singularities are locally integrable, $w$ is bounded
+and the Poisson densities are uniformly bounded by $C/(1+k^2)$, so
+Fubini applies. For $z$ in the upper half-plane the Poisson average
+of $\log|k-u|$ at $z$ equals
+$\log\max\{|z-u|,|\bar z-u|\}$. Indeed
+$k=\operatorname{Re}z+\operatorname{Im}z\cot\theta$ gives uniform measure
+on $(0,\pi)$, and
+\[
+ k-u=\frac{(z-u)e^{2i\theta}-(\bar z-u)}{e^{2i\theta}-1}.
+\]
+Use the circular mean of $\log|1-re^{i\phi}|$, zero for $0\le r\le1$
+by the power series and integrable logarithmic domination as $r\uparrow1$.
+Factor both cubics, using $t=\kappa(t)^3$. The real root and $\bar b$
+cancel from the difference, leaving
+$\log|\kappa(t)-b|-\log|\kappa(t)-\bar b|$. At zero all three factors cancel.
+
+For the bound put $a=|E|^{1/3}$, $r=t^{1/3}$, $B=\|w\|_\infty$.
+For $0<a<1/2$ or $a>2$ the logarithm subtracted in the statement is
+at most $\log((r+a)/|r-a|)\le4a$, since $1\le r\le\sqrt[3]2$.
+For $1/2\le a\le2$ we have $|\kappa(t)-\bar b|\le4$ and
+$|t-E|\le9|\kappa(t)-b|$ by factoring the difference of cubes. Thus
+the integral subtracted before division by $L$ is at most
+\[
+ \log36+\int_0^\infty \min(1,2B e^{-s})\,ds
+ =\log(72eB).
+\]
+Here the integral bounds the mean of the positive part of $-\log|t-E|$.
+In both ranges the correction has magnitude at most $\sqrt3 a/4$ by
+the choice of $L$. Corollaries~III.\ref{III-cor:mult3} and~\ref{cor:cubicdos}
+now apply off a null set on the whole line.
+\end{proof}
+
+\begin{status}
+Added on 2026-12-18 as a second check of the channel count, using the
+averaged measure of Theorem~\ref{thm:solitondensity}.
+The script \texttt{check\_soliton\_exponent.py} compares direct real-line
+quadrature with the root formula at nine energies including $0,1,3/2,2$.
+For one pole away from the test energies and for the uniform and triangular
+laws the discrepancies were below $2\cdot10^{-8}$. This checks the integral
+identity only. Independent review and priority remain open.
+\end{status}
+
+The bounded density assumption above entered twice, in estimating the
+interaction of nearby energies and in bounding the logarithm in the
+Thouless formula. Both estimates depend on the mass of small intervals
+around a common centre, summed over scales. The same quantity is forced
+by nonnegativity of the exponent for every ergodic family. This gives
+a criterion even when the desired measure is singular.
+
+\section{The averaged singular measure and the Lyapunov exponents}\label{sec:measure}
+\subsection*{Prescribing the averaged singular measure}
+
+\begin{theorem}\label{thm:solitonmeasure}
+Let $\mu$ be a probability measure on $[1,2]$, and write
+\[
+ P_\mu(x)=\int\log^+\frac1{|t-x|}\,d\mu(t),\qquad
+ M=\sup_{x\in\R}P_\mu(x).
+\]
+Some positive multiple of $\mu$ occurs as the averaged singular part
+$\rho$ of Corollary~\ref{cor:cubicdos} for smooth ergodic coefficients
+as in Proposition~III.\ref{III-prop:ergodic} if and only if $M<\infty$.
+
+In fact, for $\sqrt3 L>8(\log36+3M)$ one can realize $\rho=\mu/L$
+by averaging embedded point masses, with $\nu_{\rm s}=\mu_{\rm s}/L$.
+The moving density formula of Theorem~\ref{thm:solitondensity} holds
+almost everywhere on $\R$ and the exponent formula and lower bound of
+Corollary~\ref{cor:solitonexponent} hold everywhere on $\R$, with
+$w(t)\,dt$ replaced by $d\mu(t)$ in both integrals.
+\end{theorem}
+
+\begin{proof}
+For necessity use $\rho\le\nu$ and Proposition~III.\ref{III-prop:thouless}(i).
+For $x\in[1,2]$ the integrand of $U(x)$ is at most
+$-\log(1/|t-x|)$ on $[1,2]$ and bounded above elsewhere by
+$C/(1+|t|)$, uniformly in $x$. Since $0\le\gamma(x)=c+U(x)$,
+the logarithmic integral over $[1,2]$ against $\nu$ is uniformly bounded
+in the convention of $P_\mu$. Projecting $x$ onto $[1,2]$ can only
+increase $P_\mu(x)$. This proves necessity.
+
+Conversely $M<\infty$ excludes atoms. Use the quantile $Q$ of $\mu$
+in Theorem~\ref{thm:solitondensity}, with the same endpoint convention.
+It is strictly increasing since the continuous distribution function
+takes the value $u$ at $Q(u)$. The new point is to control all close
+pairs without any power bound on the mass of small intervals.
+
+Fix $i$ and $D\ge1$ integral. The $2D+1$ phases with $|j-i|\le D$
+are separated by at least $1/(6D)$ by the quadratic irrational estimate
+in that proof. For $s\ge0$ put $I_s=[E_i-e^{-s},E_i+e^{-s}]$.
+The interval $Q^{-1}(I_s)$ has length $\mu(I_s)$ and contains the
+central phase. Consequently
+\[
+ \#\{j:0<|j-i|\le D,\ E_j\in I_s\}\le 6D\mu(I_s).
+\]
+Including the central phase before counting removes the additive one.
+Integrating in $s$ gives
+\[
+ \sum_{0<|j-i|\le D}\log\frac1{|E_j-E_i|}
+ \le 6D P_\mu(E_i).
+\]
+Since $r_{ij}^{-1/2}\le15/|E_i-E_j|$, the sum of $\log r_{ij}^{-1}$
+is at most $4D(\log15+3M)$. Thus the relative weights in the preceding
+construction have the same summable bound with
+$\eta=\sqrt3 L-8(\log15+3M)>0$. All the differentiation, localization
+and resolvent estimates there use only this bound and $1\le E_j\le2$.
+Reindexing and integrating over the phase now give
+$\int_0^1 f(Q(u))\,du=\int f\,d\mu$. Hence $\rho=\mu/L$ and the
+remaining measure is the absolutely continuous wave term of
+\eqref{eq:gasmeasure} averaged as before.
+
+For every real $E$ the logarithm of $|t-E|$ is absolutely integrable
+against $\mu$ by hypothesis. The wave integral still has the uniform
+Poisson majorant of Corollary~\ref{cor:solitonexponent}, so the same
+calculation applies. For $1/2\le |E|^{1/3}\le2$ its correction before
+division by $L$ is bounded in magnitude by $\log36+M$. Outside this
+range the earlier bound $4|E|^{1/3}$ is unchanged. This proves the
+assertions about $\gamma$ and hence the one-channel formula by
+Corollaries~III.\ref{III-cor:mult3} and~\ref{cor:cubicdos}.
+\end{proof}
+
+A related inverse problem for Jacobi matrices is treated by Hur and
+Remling \cite[(3.1), Definition~3.1(1) and Theorem~5.4]{HR11}.
+They realize an admissible density of states and geometric mean of the
+off-diagonal coefficient by an invariant measure. Their logarithmic
+inequality, with the geometric mean free to vary, gives the same
+boundedness condition on probabilities supported on $[1,2]$.
+Here the flow is ergodic and we prescribe the contribution of the
+embedded point spectrum up to scale. The moving channel supplies the
+other part of the density of states.
+
+For instance the singular continuous part of $\nu$ can be nonzero
+and carried by a compact set of Hausdorff dimension zero. Starting
+with $[1,2]$ keep two end intervals of length $\ell_n=2^{-2n(n+1)}$
+per parent at step $n\ge1$, dividing the mass equally.
+The $2^n$ intervals give dimension zero since $2^n\ell_n^s\to0$
+for every $s>0$. Gaps at level $n$ exceed $2\ell_n$, so a ball of
+radius $\ell_n$ has mass at most $2^{-n}$. Integrating the ball masses
+as above gives $M\le\sum_{n\ge0}2^{-n}\log(\ell_n/\ell_{n+1})<\infty$.
+Each sample in the construction has only atoms in the singular part
+of its diagonal measures.
+
+\begin{status}
+Proved above on 2026-12-18. The script \texttt{check\_soliton\_measure.py}
+checks the phase count and pair estimate for uniform and middle-thirds
+Cantor quantiles up to $D=987$, and the last example's gaps through
+level 11 in rational arithmetic. It does not check the infinite limit.
+The cited Jacobi statements were checked. Independent review and priority remain open.
+\end{status}
+
+\begin{corollary}\label{cor:solitondiscontinuity}
+Let $F\subset[1,2]$ be a countable union of closed nowhere dense sets.
+There are smooth ergodic coefficients as in Proposition~III.\ref{III-prop:ergodic}
+for which the set of discontinuities of $\gamma$ on $\R$ is exactly $F$.
+One can require $\nu$ absolutely continuous, $\gamma(E)\ge
+\sqrt3|E|^{1/3}/4$ everywhere and absolutely continuous multiplicity one
+almost everywhere. For nonempty $F$ one can simultaneously attain the
+uniform logarithmic order in Proposition~III.\ref{III-prop:thouless}(iii):
+\[
+ \limsup_{\delta\downarrow0}\log(1/\delta)
+     \sup_{x\in[1,2]}\nu([x-\delta,x+\delta])>0 .
+\]
+\end{corollary}
+
+\begin{proof}
+The countable union condition is necessary. The real exponent
+is upper semicontinuous by Proposition~III.\ref{III-prop:thouless}(i). For each
+$\varepsilon>0$ the points of oscillation below $\varepsilon$ form an open
+dense set. Indeed in any open interval choose a point within
+$\varepsilon/2$ of the infimum, then a neighbourhood where the values
+are below that infimum plus $\varepsilon$. The sets of points with
+oscillation at least $1/n$ are thus closed and nowhere dense.
+
+In Theorem~\ref{thm:solitonmeasure}, $\gamma+P_\mu/L$ is continuous.
+Indeed near $[1,2]$ the only singularity in the root formula is
+$\log|t-E|$, since for $a=E^{1/3}>0$, $r=t^{1/3}$,
+\[
+ \log\frac{|\kappa(t)-b|}{|\kappa(t)-\bar b|}
+    =\log|t-E|-\tfrac32\log(r^2+ra+a^2).
+\]
+Off the interval the original kernel is locally continuous uniformly in
+$t$, including at zero. Thus it suffices to prescribe the discontinuities
+of a bounded $P_\mu$ for an absolutely continuous probability $\mu$.
+
+First take a nonempty closed nowhere dense set $K\subset[1,2]$.
+Choose distinct $x_n\in(1,2)\setminus K$ with cluster set exactly $K$
+by approximating successive finite $1/j$-nets of $K$ within $1/j$.
+Choose disjoint open intervals of radii $d_n<1$ about $x_n$ with
+closures in $(1,2)\setminus K$ and $d_n\to0$. This is possible since
+each centre has positive distance from the others. Choose masses
+$m_n>0$ so small that
+\[
+ m_n\le 2^{-n-1},\qquad m_n\log(2/d_n)\le2^{-n},
+ \qquad h_n=e^{-1/m_n}<d_n/2,\quad n\ge1 .
+\]
+Spread $m_n$ uniformly on $[x_n-h_n,x_n+h_n]$ and put the remaining
+mass uniformly on $[1,2]$. Call the resulting probability $\mu_K$.
+
+Each individual potential is continuous by local integrability of the
+logarithm. The contribution $p_n$ of the $n$-th small interval is at
+most $2^{-n}$ outside the $d_n$-neighbourhood of the centre. Its maximum
+is at the centre, since every centred ball captures the largest possible
+length of the interval for its radius. There
+\[
+ p_n(x_n)=m_n(1+\log(1/h_n))=1+m_n .
+\]
+At most one exceptional neighbourhood contains a given point. Thus
+$P_{\mu_K}$ is bounded by an absolute constant, and the series converges
+locally uniformly off $K$ since the centres accumulate only on $K$.
+If $x_{n_j}\to x\in K$, omit $p_{n_j}$ at $x_{n_j}$. The remaining
+terms converge in sum to $P_{\mu_K}(x)$ by the summable bounds and
+continuity of each fixed term. Hence
+$P_{\mu_K}(x_{n_j})\to P_{\mu_K}(x)+1$.
+
+For $F=\bigcup_{l\ge1}K_l$ take $\mu=\sum_{l\ge1}2^{-l}\mu_{K_l}$,
+using the uniform law for an empty set. The series of potentials converges
+uniformly, giving continuity off $F$. At a point of $K_l$ use its
+sequence of centres. The remaining potential is lower semicontinuous
+by Fatou, so the increase in the limit inferior is at least $2^{-l}$.
+This gives exactly $F$. Finally at the centres of any nonempty component
+the interval of radius $h_n$ has $\nu$-mass at least $2^{-l}m_n/L$.
+Multiplication by $\log(1/h_n)=1/m_n$ proves the uniform lower bound.
+\end{proof}
+
+The centres in this last estimate move. At every fixed $x$ the product
+of the interval mass and $\log(1/\delta)$ tends to zero by local
+logarithmic integrability. For discrete limit-periodic Schr\"odinger
+operators compare Gan and Kr\"uger \cite[Theorem~1.2]{Gan09} on the
+optimality of logarithmic continuity and \cite[Corollary~1.2]{Gan10}
+on discontinuities of the exponent on a set of positive measure.
+
+\begin{status}
+Proved above on 2026-12-18. The script \texttt{check\_soliton\_measure.py}
+compares logarithmic interval averages with quadrature to within
+$10^{-11}$. For $x_n=1+2^{-n}$, $m_n=4^{-n-1}$, $L=128$, the first
+40 intervals give $L(\gamma(1)-\gamma(x_{32}))$ within $2\cdot10^{-8}$
+of one. This tests a truncation for one cluster point. The two cited
+preprint statements were checked. Independent review and priority for
+the prescribed set remain open.
+\end{status}
+
+\subsection*{Separating the moving and localized contributions by complex growth}
+
+For the preceding families the two terms of VII.\eqref{VII-eq:normalsum} can be identified separately.
+The largest exponent recovers the entire averaged singular part, including any singular continuous mass.
+
+\begin{theorem}\label{thm:solitonslopes}
+Use the construction and spacing of Corollary~\ref{cor:solitonexponent} with
+$d\mu(t)=w(t)\,dt$, or those of Theorem~\ref{thm:solitonmeasure}.
+Put $\kappa(t)=e^{2\pi i/3}t^{1/3}$ and
+\[
+ A(a,t)=\frac{a-\kappa(t)}{a-\overline{\kappa(t)}},\qquad
+ g(a)=-\operatorname{Im}a-\frac1L\int\log|A(a,t)|\,d\mu(t).
+\]
+For each $z\notin\R$ the three Lyapunov exponents are the three values $g(a)$ for
+$a^3=z$, in decreasing order. The limits of the normalized logarithms of the singular
+values hold for every phase and grid shift. Moreover, as measures on $\R$,
+\begin{equation}\label{eq:solitonjump}
+              \frac1{2\pi}(\Delta\gamma_1)|_\R=\frac{\mu}{L}=\rho .
+\end{equation}
+Here $\Delta$ acts in the complex energy plane and $\rho$ is the average of the singular
+parts of the sample measures.
+
+For real $k$ write
+\[
+ W(k)=1-\frac1L\int\frac{2\operatorname{Im}\kappa(t)}{|k-\kappa(t)|^2}\,d\mu(t).
+\]
+At every energy $E=k^3$ each sample has a bounded solution with flux $-3k^2$
+and mean squared modulus $W(k)$ in both directions, including at the embedded eigenvalues.
+At every $E\ne0$ the middle exponent $\gamma_2(z)$ is harmonic in a neighborhood of $E$, and
+\[
+              -D_+\gamma_2(E)=\frac{W(k)}{3k^2}.
+\]
+Thus $|D_+\gamma_2|=1/v$ almost everywhere, and the correction $\sigma_1$
+in VII.\eqref{VII-eq:normalsum} equals $2\pi\,d\rho_{\rm ac}/dE$ almost everywhere.
+\end{theorem}
+
+\begin{proof}
+\emph{A normalized frame.}
+Work first without the grid shift. For the finite interval $J$ of the proof of
+Theorem~\ref{thm:solitondensity} the wave of Proposition~V.\ref{V-prop:nsolitons} satisfies
+\[
+ e^{-iax}\psi_J(x,a)=\left\langle\prod_{j\in J} A(a,E_j)^{s_j}\right\rangle .
+\]
+Indeed for the row $l_j=i\bar e_j/(a-\bar k_j)$ the left side is
+$1-lM^{-1}e=\det(M-el)/\det M$. In the Cauchy summand of $M$ the subtraction multiplies row $i$ by
+$a-k_i$ and column $j$ by $1/(a-\bar k_j)$. Expanding in principal minors gives the identity.
+
+On $nL\le x\le(n+1)L$ put $R_{J,n}(a)=\prod_{j\in J,\ j>n} A(a,E_j)$.
+Divide the jet of $\psi_J$ by $e^{iax}R_{J,n}(a)$ and call the resulting column $F_{J,n}(x,a)$.
+Its first component is the same expectation with $s_j$ replaced by
+$s_j-s_j^0$, $s_j^0=\mathbf1_{\{j>n\}}$. The other components follow by applying
+$\partial_x+ia$ once and twice with this fixed reference. For $a^3\notin\R$ or $a$ real,
+$A$ and its inverse are bounded on the support of $\mu$. Hence the extra product costs
+at most a constant per changed site. The summable product estimate in the construction
+absorbs this factor and all fixed orders of differentiation. The columns converge locally
+smoothly on their closed cells to $F_n$, bounded uniformly in $n$ and phase at fixed $a$.
+
+Take the three roots of a fixed nonreal $z$ as column indices. Their sum is zero and
+$\prod_{a^3=z} A(a,t)=1$ since $\kappa(t)^3=\overline{\kappa(t)}^3=t$.
+Thus the determinant of the normalized columns equals the original Wronskian.
+The latter is constant in $x$ since the equation has no second derivative term.
+At $+\infty$ for fixed $J$ the waves after removal of the exponentials tend to one
+with their derivatives of positive order tending to zero, by the finite sum. Hence
+\[
+ \det[F_n(x,a)]_{a^3=z}=\det[(1,ia,-a^2)^t]_{a^3=z}\ne0 .
+\]
+Both the limiting frame and its inverse are uniformly bounded at fixed $z$.
+
+For $x\ge0$, $n=\lfloor x/L\rfloor$, the transfer therefore satisfies
+\[
+ \Phi(x,z) F_0(0,a)= F_n(x,a)\,e^{iax}\prod_{j=1}^n A(a,E_j)^{-1}.
+\]
+This follows first for finite $J$ containing $0,\ldots,n$ by the ratio of the
+references, then by local convergence of the coefficients and jets. The formula
+holds also for real $a$ with $z=a^3$. In the other direction the factors are reversed
+and inverted. The function $u\mapsto\log|A(a,Q(u))|$ is bounded and Riemann integrable
+since $Q$ is monotone. Equidistribution of the irrational rotation gives its mean
+$\int\log|A(a,t)|\,d\mu(t)$ for every phase. For nonreal $z$ the bounded frames change
+each singular value by at most bounded factors, so the ordered limits are as claimed.
+Shifting the grid changes the endpoints by a bounded length and gives the same limits.
+
+\emph{Real waves.}
+For $a=k$ real the factors have modulus one. The solution with initial jet $F_0(0,k)$
+is bounded and has flux $-3k^2$ by passage from the finite waves, whose flux can be
+evaluated at $+\infty$. Its squared modulus is the limit of $R_x(k)$ in
+\eqref{eq:gasmeasure}. Each $m_j^\theta$ has integral one and decays exponentially
+in cell distance from $j$. Thus on $[0,NL]$ replacing its integral by
+$\mathbf1_{\{1\le j\le N\}}$ costs $O(1)$ in total over $j$, by summing the two
+geometric tails at the endpoints. Equidistribution applied to the bounded continuous
+weight $2\operatorname{Im}\kappa(t)/|k-\kappa(t)|^2$ composed with $Q$ gives the mean
+$W(k)$, and likewise to the left. This is positive since the weight is at most
+$4/\sqrt3<L$. A bounded shift preserves the means.
+
+\emph{Ordering at the axis.}
+At $E\ne0$ let $a_0,a_-,a_+$ be the local analytic cube roots taking respectively
+the real, lower and upper values at $E$. On the axis the three values of $g$ are
+$0,\gamma(E),-\gamma(E)$ respectively by Corollary~\ref{cor:solitonexponent}
+and Theorem~\ref{thm:solitonmeasure}, with $\gamma(E)>0$.
+Away from $[1,2]$ the branches are harmonic near $E$ and the order persists.
+On $[1,2]$ continuity of the logarithmic potential cannot be assumed.
+For $a=a_-(z)$ close to the lower root there, $|a|<2$ and
+\[
+ |a-\kappa(t)|\,|a^2+a\overline{\kappa(t)}+\overline{\kappa(t)}^2|<36 .
+\]
+Factoring $z-t$ gives $\log|A(a,t)|\le\log36+\log^+(1/|\operatorname{Re}z-t|)$.
+Consequently $g(a_-)\ge-\operatorname{Im}a_--(\log36+M)/L$, uniformly positive
+near the interval by the spacing assumption. In the bounded density case
+$M\le1+\log(2\|w\|_\infty)$ by integrating
+$\min(1,2\|w\|_\infty e^{-s})$ over $s>0$, so the same conclusion holds.
+Conjugation negates $g$, giving a uniform negative bound for $g(a_+)$.
+The real branch is harmonic after composition with $g$ and vanishes on the axis.
+This proves the ordering on both sides, using the complex formula off the axis
+and the known real exponents on it.
+
+Differentiate $g(a_0(E+i\varepsilon))$ at zero using $a_0'(E)=1/(3k^2)$.
+The derivative of $\log|A(k+iy,t)|$ in $y$ at zero is
+$-2\operatorname{Im}\kappa(t)/|k-\kappa(t)|^2$. This gives the asserted slope,
+and the speed follows from the moving density in Theorem~\ref{thm:solitondensity}
+and its extension in Theorem~\ref{thm:solitonmeasure}.
+
+Finally near $[1,2]$, factoring $z-t$ as above gives
+\[
+ \gamma_1(z)=g(a_-(z))=h(z)+\frac1L\int\log|z-t|\,d\mu(t)
+\]
+with $h$ harmonic locally. Indeed the remaining factors are uniformly separated from
+zero there. Thus $\Delta\log|z-t|=2\pi\delta_t$ gives \eqref{eq:solitonjump}
+near the interval. Elsewhere on the real line the largest exponent is harmonic
+locally except possibly at zero. Its Laplacian has no atom at zero because
+$\gamma_1$ is subharmonic and finite there, by the local Riesz decomposition.
+This proves the measure identity and its density assertion.
+\end{proof}
+
+In a different spectral problem, the complex dispersion relation for focusing nonlinear
+Schr\"odinger breather gases in Tovbis and Wang \cite[(1.14)]{TW22} also contains a
+logarithmic ratio involving a spectral point and its conjugate. Here the product comes
+from the three exact solutions of a scalar cubic equation. The restriction in
+\eqref{eq:solitonjump} retains even the singular continuous part of $\mu/L$.
+
+\begin{status}
+Proved above on 2026-12-19. The script \texttt{check\_soliton\_slopes.py} tests one,
+three and five sites against the Gram formula and direct jet integration across a
+grid point (errors below $2\cdot10^{-9}$). It checks the Wronskian and real flux,
+and integrates the five-site wave deficit including a seed energy (error below
+$2\cdot10^{-9}$). A product over $46368$ sites agrees with the integral to
+$1.1\cdot10^{-7}$. For $L=36$ and uniform and linear densities at $E=1.27,1.61$,
+the two-sided increment of the largest exponent divided by height $10^{-4}$
+agrees with $2\pi w(E)/L$ to $1.1\cdot10^{-5}$. A contour integral recovers
+one half of a truncated Cantor law to $10^{-10}$. These finite tests do not check
+the infinite-volume passage. The comparison with \cite[(1.14)]{TW22} is limited
+to the kernel. An independent reading (Claude, 2026-12-19) found no gap; the script
+\texttt{check\_soliton\_product.py}, written separately, tests the principal-minor identity
+for five sites to $10^{-16}$, the slope formula against $W(k)/(3k^2)$ to eight digits at
+four energies, and the jump of the normal derivatives of $\gamma_1$ against $2\pi w/L$ to
+$3\cdot10^{-5}$. The infinite-volume passage was not re-derived. Priority remains open.
+\end{status}
+
+\section{Localized states dense in the absolutely continuous spectrum}\label{sec:localized}
+\subsection*{How close energies separate in space}
+Two ingredients in the construction above are the choice of norming
+constants and the separation of the energies. Here is what happens
+at a collision. First we give an estimate that uses neither the soliton
+representation nor ergodicity.
+
+\begin{proposition}\label{prop:collisionmass}
+For the third-order operator of Part~I, let $f_1,f_2$ be orthonormal
+eigenfunctions with energies in a fixed compact interval at distance
+$\delta\le1$. For every interval $I$ of length $R\ge1$,
+\[
+ \int_I(|f_1|^2+|f_2|^2)\,dx\le 1+C\delta e^{CR}.
+\]
+Here $C$ depends only on the energy interval and upper bounds on
+$\|q_1\|_\infty,\|p\|_\infty$. The logarithmic length scale as
+$\delta\downarrow0$ is attained up to constants by the two-soliton
+construction.
+\end{proposition}
+
+\begin{proof}
+Use the jets $Y_j=(f_j,f_j',f_j''+q_1f_j/2)^t$.
+In these coordinates the Lagrange matrix has eigenvalues $1,-1,-1$.
+The jets vanish at infinity by Sobolev regularity. Integration of
+Lemma~I.\ref{I-lem:lagrange} gives $B(f_j,f_j)=0$ and
+$|B(f_1,f_2)|\le\delta$ by Cauchy--Schwarz. At the left endpoint
+choose $|a_1|^2+|a_2|^2=1$ to cancel the single positive coordinate
+of $Y=a_1Y_1+a_2Y_2$. There
+$\|Y\|^2=-B(Y,Y)\le 2|a_1a_2|\delta\le\delta$.
+The first-order system at the first energy has bounded coefficients
+in these jets. For $Y$ its forcing is in the last coordinate and has
+modulus at most $\delta |f_2|$. Hence
+\[
+ \sup_I\|Y\|\le e^{C_0R}(\sqrt\delta+\delta\sqrt R).
+\]
+Complete the combination to a unitary change of the two functions.
+The other combination has total squared norm one. Integration proves
+the estimate, and also simplicity on letting $R$ increase when $\delta=0$.
+
+Now use the two sites $0,1$ of Theorem~\ref{thm:solitondensity}
+with fixed $L$, energies in $[1,2]$ and $r=r_{01}$.
+Then $r$ is bounded above and below by positive multiples of $\delta^2$.
+Write $A=e^{-2v_0 x}$, $B=e^{-2v_1(x-L)}$. In the order
+$00,10,01,11$ the four occupation weights are
+\[
+                 1,\quad A/r,\quad B,\quad AB .
+\]
+On every fixed compact interval the second term dominates, so both
+mass densities tend locally uniformly to zero. Put
+\[
+ x_0=\frac{\log(1/r)}{2v_0},\qquad
+ x_1=L-\frac{\log(1/r)}{2v_1}.
+\]
+At $x_0+s$ only the first two weights survive after normalization,
+with ratio $(A/r)/1=e^{-2v_0s}$. At $x_1+s$ only the second and
+fourth survive, with ratio $AB/(A/r)=e^{-2v_1s}$.
+The neglected normalized weights and their first derivatives tend
+uniformly to zero for bounded $s$. Consequently for $j=0,1$,
+\[
+ m_j(x_j+s)-\frac{v_j}{2\cosh^2(v_js)}\longrightarrow0
+\]
+locally uniformly and in $L^1(ds)$, since both densities have mass one
+and the comparison profiles have uniformly small tails. Thus an interval
+of length $O(\log(1/\delta))$ captures, for instance, three quarters of
+each mass. The coefficient bounds are uniform since $m_j$ is minus the
+derivative of an occupation mean with four bounded logarithmic slopes.
+\end{proof}
+
+In particular, a continuous real energy label $E(\theta)$ on a connected
+phase torus cannot give distinct states at $E(\theta)$ and
+$E(\theta+\alpha)$ almost everywhere with uniform localization about two
+fixed neighbouring sites. Indeed their difference has mean zero and
+therefore vanishes somewhere. Every neighbourhood of that phase meets
+the full-measure set, contradicting the estimate on a fixed interval
+carrying more than half of each mass by a fixed margin. This obstruction
+concerns the labelling and uniform localization. It does not rule out
+quasi-periodic operators with embedded eigenvalues.
+
+\begin{status}
+Proved above, Codex, 20 December 2026. The script
+\texttt{check\_soliton\_collision.py} uses the original two by two Gram
+system at 100 digits. For gaps from $10^{-3}$ to $10^{-16}$ it tests the
+jet cancellation and both recentered profiles at three points each.
+At the smallest gap the centres are near $44.44,-41.44$ for $L=3$,
+with profile errors below $3\cdot10^{-32}$. The general interval estimate
+is analytic. Priority and independent review open.
+\end{status}
+
+\subsection*{A limit-periodic realization}
+A different phase space avoids the collision obstruction. We use
+P\"oschel's binary sequence as presented by Damanik and Fillman
+\cite[p.~5]{DF18}. The separation bound there is essential.
+The continuous energy labels below live on the section at the cell
+boundaries. The spatial flow is the suspension of that section.
+
+\begin{theorem}\label{thm:dyadicgas}
+Let $\mu$ be as in Theorem~\ref{thm:solitonmeasure}, with $M<\infty$.
+Suppose that on every gap of its support the constant value of its
+distribution function is a dyadic rational. If
+\[
+                  \sqrt3 L>8(\log36+16M),
+\]
+the conclusion of that theorem holds with smooth limit-periodic
+coefficients, uniformly approximable with every fixed number of
+derivatives by periodic coefficients of periods $2^nL$.
+For every phase the operator has absolutely continuous spectrum $\R$
+and exponentially localized eigenfunctions with distinct energies dense
+in $\operatorname{supp}\mu$. The localized masses have uniform exponential
+bounds in cell distance. The conclusions of Theorem~\ref{thm:solitonslopes}
+hold as well.
+
+In particular one can take uniform measure on $[1,2]$ and $L=160$.
+The averaged embedded mass then contributes $1/L$ to the density almost
+everywhere on this entire interval, in addition to the moving channel.
+\end{theorem}
+
+\begin{proof}
+The construction of Theorem~\ref{thm:solitonmeasure} needs the energies in nearby cells to be separated, by an amount that may decrease with the distance between the cells. With the binary integers as phase space
+this holds at every phase. A shift by $j$ changes one of the first digits, up to a number of digits of the order of $\log|j|$, and flipping alternate digits ensures that different integers do not receive the same label.
+
+\emph{The labels.} Use binary integers $\theta=\sum_{n\ge0}\theta_n2^n$ with addition by
+one with carries, and independent fair bits as Haar measure. Write
+$\mathbb Z_2$ for this compact group. Read the bits in the other direction,
+flipping alternate bits:
+\[
+ b_n=\begin{cases}\theta_n& n\ \text{even},\\1-\theta_n&n\ \text{odd},\end{cases}
+ \qquad u(\theta)=\sum_{n\ge0}2^{-n-1}b_n .
+\]
+This continuous function has uniform law on $[0,1]$. On ordinary integers
+it is exactly the sequence on p.~5 of \cite{DF18}, so by density and
+continuity
+\[
+ |u(\theta+j)-u(\theta)|\ge(16|j|)^{-1}\qquad(j\ne0).
+\]
+Without the flips the two integers $-2,1$ would both give $1/2$.
+
+Take $E(\theta)=Q(u(\theta))$ for the quantile of $\mu$, with a
+one-sided convention. At a dyadic value use the left limit for the
+expansion ending in ones and the right limit for the expansion ending
+in zeros, using the interior limits at zero and one. The only jumps of
+the quantile occur at gaps. A sufficiently long common prefix there
+approaches the selected endpoint from the prescribed side, so $E$ is
+continuous. It has law $\mu$ and its range is exactly the support.
+In fact the gap condition is necessary for any continuous map from this
+group with law $\mu$: the preimage below a gap is clopen, hence a finite
+union of cylinders of one depth. This necessity is specific to this
+choice of phase space.
+
+\emph{Separation of the energies.} Put $E_j=E(\theta+j)$. The distribution function takes $E_j$ to
+$u(\theta+j)$ since $\mu$ has no atoms. These values are distinct.
+For $0<|j-i|\le D$ all phases in the block, including its centre,
+are separated in the $u$ coordinate by at least $1/(32D)$.
+Thus for $I_s=[E_i-e^{-s},E_i+e^{-s}]$ there are at most
+$32D\mu(I_s)$ other labels in $I_s$. Integrating as in
+Theorem~\ref{thm:solitonmeasure} gives
+\[
+ \sum_{0<|j-i|\le D}\log r_{ij}^{-1}
+       \le 4D(\log15+16M).
+\]
+The relative weights of Theorem~\ref{thm:solitondensity} therefore
+satisfy its summable estimate with
+$\eta=\sqrt3 L-8(\log15+16M)>0$.
+
+\emph{Convergence at every phase.} The uniform bound has two uses here. First it gives exactly
+the local smooth convergence, exponential localization, unit masses
+and diagonal resolvent limit of that proof, at every phase. Each
+$E_j$ is an eigenvalue. Every orbit visits every binary cylinder, so
+the labels are dense in the support. The absolutely continuous assertion
+follows from Theorem~I.\ref{I-thm:acmult}.
+Second, on a closed cell the finite relative sums are continuous in
+$\theta$ and the convergence with all fixed derivatives is uniform
+in $\theta$. The limiting coefficients are therefore continuous in
+phase in every cell norm. Reindexing translates the cell by $L$ when
+the phase increases by one. Agreement modulo $2^n$ is preserved under
+all integer translations, so the continuity estimate holds uniformly
+on the whole line. Averaging the coefficients over one residue class
+modulo $2^n$ gives smooth $2^nL$-periodic approximants converging in
+each stated norm.
+
+\emph{The averages.} Finally the time averages under addition by one converge uniformly to
+Haar integrals for continuous functions, first on cylinders by periodicity,
+then by uniform approximation. Suspend with the uniform grid shift as
+before. This gives ergodicity and replaces the rotation averages in
+Theorems~\ref{thm:solitonmeasure} and~\ref{thm:solitonslopes}, including
+those of the logarithms for nonreal energy. All remaining arguments
+use the same separation sum, the law $\mu$ and the stated lower bound
+on $L$. For the uniform law $M=1+\log2$ by direct integration.
+\end{proof}
+
+\begin{status}
+Proved above, Codex, 20 December 2026. The binary coding and its
+separation are classical, checked in Damanik--Fillman, p.~5.
+\texttt{check\_soliton\_collision.py} tests separation on all $2^{14}$
+cylinders at displacements 1 to 256, allowing both endpoints. Seven-site
+occupation sums for the uniform law at depths 6, 10 and 14 differ from
+depth 21 by at most 0.0082, 0.00045 and 0.000015 on the sample.
+These are finite tests. The infinite construction, gap criterion and
+spectral conclusions require independent review. Priority open.
+\end{status}
+
+\begin{corollary}\label{cor:gasunitary}
+For every phase and grid shift of the families constructed in
+Theorems~\ref{thm:solitondensity}, \ref{thm:solitonmeasure}
+and~\ref{thm:dyadicgas}, one has the unitary equivalence
+\[
+ H\simeq i\partial^3\ \oplus\ \operatorname{diag}(E_j)_{j\in\mathbb Z}
+ \quad\text{on } L^2(\R)\oplus\ell^2(\mathbb Z).
+\]
+The absolutely continuous spectrum is simple on $\R$, the listed simple
+eigenvalues exhaust the point spectrum, and there is no singular
+continuous spectrum, even when the averaged measure has such a part.
+\end{corollary}
+
+\begin{proof}
+For finitely many inserted eigenvalues double commutation gives the equivalence explicitly. In the limit no mass is lost, since the eigenfunctions have uniform exponential tails. Nothing is missing from the
+range either, since the wave at a nonzero energy carries flux and cannot vanish.
+
+\emph{Finitely many eigenvalues.} It suffices to take grid shift zero. We pass to the limit in the spectral
+measures of arbitrary compactly supported $g\in L^2$, retaining the
+phase of the wave across different cells. For a finite interval $J$ put
+$\phi_{J,j}=h_j/\sqrt{c_j}$ and
+$\Psi_J(x,k)=\psi_J(x,k)/R_{J,0}(k)$ for real $k$, with the reference
+product of the proof of Theorem~\ref{thm:solitonslopes}. The spectral
+measure of $g$ is
+\[
+ (k\mapsto k^3)_*\left(
+ \left|\int_\R\overline{\Psi_J(x,k)}g(x)\,dx\right|^2\frac{dk}{2\pi}
+ \right)
+ +\sum_{j\in J}\left|\int_\R\overline{\phi_{J,j}(x)}g(x)\,dx\right|^2
+ \delta_{E_j}.
+\]
+Indeed, Propositions~V.\ref{V-prop:insert} and~V.\ref{V-prop:nsolitons}
+insert one normalized eigenfunction at a time. At each insertion
+the wave transforms by the same isometry as a Fourier packet, since
+$X(x)=\int_x^\infty\bar f(t)\psi^\circ(t,k)\,dt$ in the latter proof.
+For a smooth compactly supported packet in $k$ the interchange of
+integrals follows from exponential decay of the finite seed at
+$+\infty$ and $|\psi^\circ|\le1$ by \eqref{eq:gasmeasure}.
+This identifies the continuous transform by duality. The reference
+is unimodular and independent of $x$.
+
+\emph{The limit.} As $J$ exhausts the integers, $\Psi_J$ converges locally smoothly in
+$x$ for each real $k$ to a wave $\Psi$. Indeed on cell $n$ the ratio
+$R_{J,n}/R_{J,0}$ stabilizes and the normalized columns converge as in
+Theorem~\ref{thm:solitonslopes}. In particular $|\Psi_J|\le1$ and the
+limiting flux is $-3k^2$. For each fixed $j$ the eigenfunctions are
+bounded in $W^{3,2}$ by the equation and interpolation, and their
+squared moduli have uniformly summable exponential tails in cell
+distance from $j$. Compactness on bounded intervals and diagonal
+extraction therefore give a common subsequence with strong $L^2$
+limits $\phi_j$ of norm one. For $g$ supported in a compact interval
+$I$ the squared overlaps are bounded by
+$\|g\|^2\int_I m_j(x)\,dx$, summable uniformly by the same cell estimate.
+
+Local convergence of the coefficients gives strong resolvent convergence
+by testing on the common core $C_c^\infty(\R)$. Testing the measures
+against continuous functions of compact support now gives the displayed
+formula for $H$ with $\Psi,\phi_j$ and all integer indices, by dominated
+convergence. Taking total masses, the two transforms together extend to
+an isometry into $L^2(dk/(2\pi))\oplus\ell^2(\mathbb Z)$.
+
+\emph{The transform is onto.} This isometry is onto. For each Borel set the measure
+identity and polarization give the spectral projection of $H$ as the
+compression of the corresponding multiplication projection. Since the
+compression is a projection, the projected vectors are already in the
+range, by equality of norms. Thus the range reduces all these projections.
+As $k\mapsto k^3$ is one-to-one and the distinct atoms lie in a null
+set for the continuous measure, these include all indicator multipliers
+up to null sets. Hence the range is the space supported on a measurable
+subset (apply its orthogonal projection to indicators of increasing
+sets of finite measure). Every atomic coordinate occurs since
+$\|\phi_j\|=1$. On the omitted continuous set all pairings with a
+countable dense family of tests on each $[-n,n]$ would vanish almost
+everywhere. This would force $\Psi(\cdot,k)=0$ there, impossible for
+$k\ne0$ by the flux. Fourier inversion finishes the proof.
+\end{proof}
+
+\begin{status}
+Codex, 20 December 2026. The three-packet finite Parseval test in
+\texttt{check\_soliton\_collision.py} has error below $2\cdot10^{-12}$.
+The proof uses a common phase for all cells. Independent review of the
+infinite transform and a priority search remain open.
+\end{status}
+
+\subsection*{A smooth two-frequency construction}
+
+We now allow a localized state to be prescribed only on an arc of a
+circle section. The return map to the section is an irrational rotation.
+Near a return to the same phase the energy separation is small, but the
+distance travelled before that return is large. We use the latter to
+control the matching of the two decaying solutions. We adjust three real parameters of a compact
+piece of the differential equation at each phase.
+
+For discrete quasi-periodic Schr\"odinger operators, Bjerkl\"ov and
+Krikorian \cite[Theorem~A]{BjK19} give examples with disjoint absolutely
+continuous and pure point components. Here the absolutely continuous spectrum already fills $\R$ by Part~I. The
+problem is to put localized states throughout an interval inside it,
+while keeping the coefficients smooth on a finite-dimensional torus.
+
+The construction has two steps. First we match a single state in each
+of a family of isolated cells. We then correct the coefficients for the
+effect of the surrounding cells, solving simultaneously on the whole
+section. At a close return the matching error can be very small. The
+two long intervals on either side of that cell will supply enough
+expansion to continue the construction.
+
+\begin{theorem}\label{thm:qpembedded}
+Put $\alpha=(\sqrt5-1)/2$. There are real $C^\infty$ functions on
+$\mathbb T^2=(\R/\mathbb Z)^2$ which, sampled along the flow with
+velocity $(1,\alpha)/D$ for some $D>0$, give coefficients $q_1,p$
+of the cubic operator with the following properties.
+For some $0<a<1/4$ and $s>0$, at section phase $t\in\mathbb T$ there
+is a simple eigenvalue
+\[
+             s t_j,\qquad t_j=t+j\alpha\pmod1,\quad |t_j|<a,
+             \qquad j\in\mathbb Z ,
+\]
+for every indicated $j$, using representatives in $[-1/2,1/2)$.
+Its normalized eigenfunction is bounded by $C e^{-c|x-jD|}$, with
+uniform $c,C>0$. Consequently at \emph{every} phase there are
+exponentially localized eigenstates dense in energy in $I=(-sa,sa)$,
+embedded in the absolutely continuous spectrum $\R$.
+
+With Haar phase, $\rho\ge (sD)^{-1}\mathbf1_I\,dE$ in
+Corollary~\ref{cor:cubicdos}. Almost everywhere on $I$ the exponent is
+positive, there is almost surely just one absolutely continuous channel,
+and
+\[
+          \frac{d\nu_{\rm ac}}{dE}\ge
+                 \frac1{2\pi v(E)}+\frac1{sD}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{A controllable cell.}
+In the jets of Proposition~\ref{prop:collisionmass} the coefficient
+matrix and the preserved Hermitian form are
+\[
+ \begin{pmatrix}0&1&0\\-q_1/2&0&1\\-i(E+p)&-q_1/2&0\end{pmatrix},
+ \qquad J=\begin{pmatrix}0&0&1\\0&-1&0\\1&0&0\end{pmatrix}.
+\]
+Outside a core $[-1,1]$ use $q_1=-1$, $p=0$. At zero energy take
+a smooth positive $f$ with $f_x/f=g$, where $g=1$ on $(-\infty,-1]$ and $g=-1$ on $[1,\infty)$. Set
+$q_1=-2g_x-g^2$, $p=0$. Direct substitution gives $Hf=0$.
+
+For real $E$ close to zero use the exterior eigenbasis, growing,
+oscillatory, decaying, scaled smoothly so the form remains $J$.
+Indeed the exponents solve $\lambda^3-\lambda=-iE$ and the first
+and third lines are paired null lines. Take the basis real at zero.
+Write $e_1,e_2,e_3$ for the coordinate vectors in this basis.
+A null line near $e_3$ has representative $(u,z,1)^t$ with
+$2\operatorname{Re}u=|z|^2$. Use the real chart
+$\chi=(\operatorname{Re}z,\operatorname{Im}z,\operatorname{Im}u)$.
+Write $A$ for the transfer across the core in the exterior basis.
+At the cell just constructed $[Ae_1]=[e_3]$ at zero.
+
+Three smooth real controls supported inside the core make $\chi(Ae_1)$
+local coordinates for the controls at $E=0$. In fact, pair the variation
+of the outgoing jet with the jets of $f$ and an independent real
+solution $w$ orthogonal to $f$ for $J$ at zero. For $y=f,w$ the
+pairings, up to the incident normalization, are
+\[
+ \int_{-1}^1\left\{\tfrac12(y_x f-y f_x)\delta q_1-i y f\,\delta p\right\}dx .
+\]
+This follows by varying the equation and integrating by parts. The two
+imaginary functionals are independent since $f>0$, and the real one
+for $w$ is nonzero. These pairings detect the tangent vector modulo the
+outgoing line. Moreover $\partial_E\chi(Ae_1)$ at zero is nonzero.
+Differentiate the solution decaying on the left and the one decaying
+on the right, normalized to agree with $f$ at zero. Pair their derivative
+difference at the right endpoint with $f$. Integration from the two
+infinities gives $-i\int_\R f^2\,dx$ since the differentiated exterior
+tails still decay on their respective sides. A change of basis
+contributes equally to both derivatives.
+
+Apply a fixed real invertible change to the chart so the last derivative
+is the first coordinate vector in $\R^3$. Use $b=\chi(Ae_1)$ at
+$E=0$ as control coordinates and write $A(b,E)$, $d(b,E)=\chi(A(b,E)e_1)$.
+In a small neighbourhood $d(b,0)=b$ and $\partial_E d_1>3/4$.
+
+\emph{Prescription on the section.}
+Take $0<a<a'<a''<1/4$ with $a''-a'>10^{-3}$ and put $K=[-a'',a'']$.
+Choose a smooth $h$ on $K$ zero on $[-a,a]$ and equal to a small
+positive constant $h_0$ for $|t|\ge a'$. Take a smooth cutoff
+$\xi$ supported in the interior of $K$, equal to one for $|t|\le a'$.
+For $s>0$ small choose smooth periodic controls $b_*(t)$ satisfying
+\[
+              d(b_*(t),st)=(0,h(t),0)\qquad(t\in K).
+\]
+Use the local inverse in $b$. Outside $K$ keep the second component
+of $d(b_*(t),E)$ above $h_0/2$ for $|E|\le 2s$.
+For instance extend $h$ by $h_0$ and replace $t$ in the prescription
+by a smooth periodic extension equal to $t$ on $K$, then take $s$
+sufficiently small. All controls below stay near $b_*$.
+
+Surround each core by two constant pieces of length $L$ and set
+$D=2+2L$. The cell matrix is $G A G$, with $G$ diagonal and the
+moduli of its diagonal entries $e^{\kappa L},1,e^{-\kappa L}$.
+Take $s$ so small that $.999<\kappa<1.001$ on $|E|\le 2s$.
+From now on only $L$ increases. All constants below can depend on
+the fixed core and prescription. The product over integer cells
+$[l,r)$ uses controls $b(t+j\alpha)$, $l\le j<r$, in propagation order.
+
+\emph{Estimates for products.}
+We give the details since a nearly vanishing entry in one cell can
+invalidate a uniform single-cell cone estimate. Use a fixed small ball
+$\|y\|\le 1/10$ of columns $(1,y)^t$ in the forward direction, and
+interchange first and third coordinates for inverse propagation.
+For either direction write $P$ for the matrix in this order and
+$F_P(y)$ for the last two coordinates after dividing the output by its
+first coordinate. Derivatives in the data mean real derivatives in
+energy and in all cell controls, with the maximum norm on variations.
+For a product of length $n\ge1$ we will use the following bounds in
+both directions, with $\epsilon=1/20$ and $\lambda\ge1.98L$:
+\begin{equation}\tag{C}\label{eq:qpbounds}
+\begin{split}
+ |(P(1,y)^t)_1|&\ge e^{\lambda n},\qquad
+ \|F_P(y)\|\le\epsilon(1-e^{-Ln/2}),\\
+ \|\partial_y F_P\|&\le e^{-Ln/2},\qquad
+ \|\partial_{\rm data} F_P\|\le\epsilon(1-e^{-Ln/2}).
+\end{split}
+\end{equation}
+The last factor makes all four estimates stable under concatenation
+with the smaller rate. For arbitrary products the norms of $P$ and its
+first data derivative are at most $e^{2.02Ln}$ for large $L$, by
+the product rule and the bounds on $\kappa$.
+
+Here are two useful consequences. Put $a_P=P_{11}$ and write
+\[
+ \frac P{a_P}=\binom{1}{u_P}(1,v_P)+
+                      \begin{pmatrix}0&0\\0&S_P\end{pmatrix}.
+\]
+The first column and row are bounded with bounded first data derivatives
+by \eqref{eq:qpbounds}, since $P^{-1}=JP^*J$ gives the row from
+the opposite direction. In particular $\|u_P\|,\|v_P\|\le\epsilon$.
+The entries of $S_P$ are minors of order two divided by $a_P^2$.
+The minors are linear in conjugate entries of $P$ since $\det P=1$.
+The crude upper bound just given and $|a_P|\ge e^{1.98Ln}$ imply
+\[
+             \|S_P\|+\|\partial_{\rm data}S_P\|
+                      \le e^{-1.8Ln}.
+\]
+Also, for two null lines near $e_3$, their representatives with last
+coordinate one satisfy
+\[
+           |w^*Jz|\ge c\,|\chi(w)-\chi(z)|^2 .
+\]
+Indeed the real part is half the squared difference of the middle
+coordinates and the imaginary part controls the difference of the
+imaginary first coordinates up to a bounded multiple of that middle
+difference.
+
+\emph{A cell with two long buffers.}
+In a window $[-N,N)$ write $P$ for the left product $[-N,0)$ and
+$Q$ for the right product $[1,N)$. Suppose both satisfy
+\eqref{eq:qpbounds}. The mismatch at the core is the real vector
+\[
+ M_N(t,E;b)=
+ \chi(A(b(t),E)G P e_1)-\chi(G^{-1}Q^{-1}e_3).
+\]
+The chart acts on lines. The two exterior pieces send the output
+cones of the buffers within $O(e^{-.99L})$ of $e_1,e_3$ respectively,
+also in first data derivatives, since only ratios of diagonal entries
+occur. Hence $M_N-d(b(t),E)=O(e^{-.98L})$ with first data derivatives.
+
+If $N\ge 8$ and $|M_N|\ge c_0/N$ for a fixed $c_0>0$, then the
+whole window satisfies \eqref{eq:qpbounds} at rate
+\[
+           \min(\lambda,1.99L)-C\log(N)/N
+\]
+provided this rate is at least $1.98L$. Here and below $C$ is
+independent of $N,L$. To see this, normalize $G A G$ by $e^{2\kappa L}$
+and call the result $B$. Its norm and first derivatives are $O(1+L)$.
+The scalar
+\[
+                     (1,v_Q) B \binom{1}{u_P}
+\]
+has modulus at least $c/N^2$ by the null-line estimate. Indeed
+$(1,v_Q)$ is the $J$-pairing with the normalized inverse line of
+$Q$, and moving the outer $G$ across the pairing uses $G^{-1}$.
+The two factors gained in normalizing the incident and inverse lines
+are both $e^{\kappa L}$, and the last coordinate after $A$ is bounded
+away from zero. The same modulus occurs backwards since the top entry
+of the reversed inverse in the exchanged basis is the conjugate of
+the forward top entry, also for $P,Q$ separately.
+
+For any input in the ball replace $u_P$ in this scalar by $F_P(y)$.
+This costs at most $C e^{-L(N-1)/2}$ in either direction, so the scalar still has modulus
+at least $c'/N^2$. Thus the top gain is at least
+$e^{\lambda(2N-1)}e^{2\kappa L}c'/N^2$, as required.
+If $(z_1,z')^t=B(1,F_P(y))^t$, the normalized output is
+\[
+                 u_Q+S_Q z'/(z_1+v_Q z').
+\]
+The correction and its first derivatives in data and input are bounded
+by $C(1+L)^2 N^4 e^{-1.8L(N-1)}$. This fits both the input derivative
+bound and the slack in the data derivative bound for length $2N$,
+also backwards with the two lengths exchanged. The image bound follows by the
+same estimate from $\|u_Q\|\le\epsilon(1-e^{-L(N-1)/2})$. This proves the window assertion.
+
+\emph{Scales and cuts.}
+Let $F_j$ now denote Fibonacci numbers, $F_1=F_2=1$, and set
+\[
+ N_m=F_{6m+12}/2,\qquad \beta_m=10^{-4}/N_m,\qquad m\ge0.
+\]
+Then $17<N_{m+1}/N_m<19$ and
+$\|N_m\alpha-1/2\|_{\mathbb T}<.2/N_m$ by the convergents
+$F_{j-1}/F_j$ (the numerator here is odd). Call $j$ a return of
+level $m$ if $\|j\alpha\|_{\mathbb T}<\beta_m$. Permit a cut at
+$k=0,1$ or when $\|k\alpha-1/2\|_{\mathbb T}\le 1/N_m$.
+An $m$-interval has both ends at permitted cuts of level $m$
+and contains no level $m$ return. Intervals are half open.
+
+Every $(m+1)$-interval splits into $m$-intervals and disjoint windows
+$[j-N_m,j+N_m)$ around its level $m$ returns. Indeed distinct returns
+are more than $2N_m$ apart by $\|l\alpha\|_{\mathbb T}\ge1/(3|l|)$
+for $l\ne0$. Their window ends are permitted cuts of level $m$.
+No level $m+1$ cut near $1/2$ can be within $N_m$ of such a return:
+$\|l\alpha-1/2\|_{\mathbb T}\ge1/(12|l|)$ by doubling, whereas
+$1/N_{m+1}+\beta_m<1/(12N_m)$. The cuts at 0 and 1 cause no problem
+since 0 itself is a return excluded from the interval.
+In coordinates centred at any site the two buffers of radius $N_m$
+are $m$-intervals, and for $m\ge1$ also $(m-1)$-intervals,
+since $1/(3N_m)>\beta_{m-1}$. This last observation will allow
+detuning the energy before using a larger window.
+
+Lemma~\ref{lem:qpscales} below gives a smooth limiting control $b$ and controls $b_m\to b$
+matching $M_{N_m}(t,st;b_m)=0$ on $|t|<a$. Both $b$ and $b_m$ satisfy the level $m$
+buffer estimates at those energies, with rate at least $1.98L$.
+
+\emph{The two tails and the spectrum.}
+For $|t|<a$ at $E=st$, the incoming left lines and outgoing right
+lines for the buffers of radius $N_m$ converge for $b$ by the same
+contraction comparison as in the lemma.
+Indeed, the added annuli between consecutive radii are intervals at the smaller level, so their
+products preserve the cones. The inner buffers then contract the line differences by
+$e^{-L(N_m-1)/2}$. Their mismatch
+tends to zero since it vanishes for $b_m$ and the data derivatives
+are bounded. They therefore give a common nonzero solution.
+Normalize its jet at the left edge of the central cell to have norm one.
+At the left edge of cell $-N_m$ its jet has norm at most
+$C_L e^{-1.98LN_m}$: for every longer buffer the input there lies
+in the forward cone, so this bound passes to the limit. The backward
+estimate at the left edge of cell $N_m$ is the same with $N_m-1$
+in the exponent, with a bounded central-cell factor absorbed into $C_L$.
+For $N_m\le n\le N_{m+1}$ propagate from the farther endpoint, using
+the crude upper bound. At either index $\pm n$ the result is at most
+\[
+ C'_L\exp\{L(.04N_{m+1}-2.02n)\}\le C'_L e^{-Ln}
+\]
+since $N_{m+1}<19N_m$. Within cells the transfers are uniformly bounded
+at fixed $L$. The $L^2$ norm is bounded below uniformly by compactness
+of the central cell data and uniqueness for the equation. This gives
+the claimed normalized eigenfunctions, with simplicity by
+Proposition~\ref{prop:collisionmass}.
+
+Use the cell of phase $t+j\alpha$ at $jD$. At position $x$ the torus
+coordinates are $(x/D,t+\alpha x/D)$ modulo one. On a fundamental
+cell recover the control phase by subtracting $\alpha$ times the signed
+first coordinate from the second. The coefficients are constant near
+the seam, so this defines smooth functions on the torus. Irrationality
+gives dense visits to the arc from every phase, also after any spatial
+shift. Theorem~I.\ref{I-thm:acmult} gives absolutely continuous spectrum
+$\R$ for each sample. In particular the coefficients cannot be periodic,
+since an invertible period matrix has no nonzero orbit tending to zero
+in both directions.
+
+Finally let $m_t(x)$ be the squared modulus of the normalized central
+state for $|t|<a$, measurable by the converging lines above.
+With uniform section phase and uniform shift in one cell, the selected
+atoms contribute, for a nonnegative test function $f$,
+\[
+ \frac1D\int_{-a}^a f(st)\sum_{j\in\mathbb Z}
+ \int_{-D/2}^{D/2}m_t(x-jD)\,dx\,dt
+       =\frac1{sD}\int_I f(E)\,dE .
+\]
+Here we changed section phase by $j\alpha$ in the $j$th summand and
+used distinctness of the labels. The remaining singular contribution
+is nonnegative. The assertions now follow from
+Corollaries~\ref{cor:cubicdos} and~III.\ref{III-cor:mult3}.
+\end{proof}
+
+The interval of coexistence can be moved and scaled arbitrarily.
+Indeed the coefficients $r^2q_1(rx),r^3p(rx)-c$ give the energy
+change $E\mapsto r^3 E+c$ by dilation for $r>0$. In particular
+one can arrange dense embedded eigenvalues in $[1,2]$.
+
+The restriction to an arc is important. At its boundary the matching
+condition can be turned off in a transverse direction. There is no
+continuous global labelling of a uniformly localized state at each
+site as in the obstruction following Proposition~\ref{prop:collisionmass}.
+We have not identified the remaining spectral measures or obtained
+analytic sampling.
+
+\begin{status}
+Codex, 20 December 2026. Proved above, independent review requested.
+The script \texttt{check\_qp\_operator.py} tests the zero-energy jet,
+three controls (least singular value 0.1309), the energy derivative
+against the integrated mass (difference below $10^{-9}$), and eight
+simultaneous finite matches in 41 cells with four zero targets
+(residual below $2\cdot10^{-13}$). It also checks the first cut scales and the exterior transfer against
+ordinary jets.
+It does not test the infinite induction or smoothness of the limit.
+Compare the small analytic regime in Section~VII.\ref{VII-sec:odd} of \cite{PartVII} and the
+cell argument of Theorem~XII.\ref{XII-thm:cell}. Priority open.
+\end{status}
+
+
+\subsection*{The induction for simultaneous matching}
+
+\begin{lemma}\label{lem:qpscales}
+With the core, prescription and cuts above, put
+\[
+ b_{-1}=b_*,\quad r_{-1}=e^{-L/4},\quad r_m=e^{-LN_m/10},\qquad
+ \lambda_m=1.99L-C_*\sum_{j<m,\ j\ge0}\frac{\log N_j}{N_j}.
+\]
+There are $C_*,c_0>0$ independent of $L$ such that for all sufficiently large $L$
+there are smooth controls $b_m$, $m\ge0$, with the following properties.
+Write $\mathcal B_j$ for the closed uniform ball of radius $r_j$ about $b_j$.
+\begin{enumerate}
+\item[(i)] Every $m$-interval satisfies \eqref{eq:qpbounds} at rate $\lambda_m\ge1.98L$
+for $b\in\mathcal B_{m-1}$, $t\in K$, $|E-st|\le s\beta_m/4$.
+\item[(ii)] $\mathcal B_m\subset\mathcal B_{m-1}$ and
+$M_{N_m}(t,st;b_m)=(0,h(t),0)$ for $|t|\le a'$.
+\item[(iii)] In an $(m+1)$-interval at the data of (i) for level $m+1$,
+a level $m$ return with recentered phase $u\in K$ has
+$|M_{N_m}(u,E;b)|\ge c_0/N_m$.
+\end{enumerate}
+The $b_m$ converge in every $C^r$ norm.
+\end{lemma}
+
+\begin{proof}
+\emph{Base rate $\lambda_0=1.99L$.}
+For level zero each site of such an
+interval has phase $u=t+j\alpha$ separated from $t$ by at least
+$\beta_0$. If $u\in K$, use the first coordinate of $d$ at $su$
+and $\partial_E d_1>3/4$ to obtain $|d(b(u),E)|\ge c s\beta_0$.
+Outside $K$ use the second coordinate. Thus $|A_{11}|$ is bounded
+below by a positive constant by the null-line estimate against $e_3$.
+For a single $G A G$ this proves the bounds by dividing by its expanding entry. Indeed the other
+entries relative to it are $O(e^{-\kappa L})$ with derivatives
+$O((1+L)e^{-\kappa L})$, and the same holds backwards. Concatenate.
+The same single-site proof applies to the two radius $N_0$ buffers
+even for $|E-st|\le 2s\beta_0$ by $1/(3N_0)>4\beta_0$.
+
+\emph{Matching at level $m$.}
+Assume (i) at level $m$ and (ii) through level $m-1$. Use $M_{N_m}$ at energy $st$. For each $t\in K$
+freeze the two buffers of $b$, and solve for the central control $b^\circ$
+so that the mismatch is $(0,h(t),0)$. This is the local inverse used
+above with the two incident lines perturbed by $O(e^{-.99L})$.
+Define
+\[
+       \mathcal T_m b=b_*+\xi(b^\circ-b_*)\quad\hbox{on } K,
+       \qquad \mathcal T_m b=b_* \quad\hbox{off } K .
+\]
+The cutoff may be taken between zero and one. The map has Lipschitz
+constant $O(e^{-.98L})<1/2$ on the indicated ball by the first data
+bounds for the buffers and the implicit function theorem. At level
+zero it moves $b_*$ by $O(e^{-.99L})$. For $m\ge1$ it moves the preceding
+fixed point $b_{m-1}$ by at most
+$C e^{-L(N_{m-1}-1)/2}$. Indeed the added outer intervals
+$[-N_m,-N_{m-1})$ and $[N_{m-1},N_m)$ are $(m-1)$-intervals:
+both ends are permitted at that level and
+$1/(3N_m)>\beta_{m-1}$. Their outputs lie in the input balls of
+the old buffers, which contract by \eqref{eq:qpbounds}. Thus the map takes
+the ball into itself, with fixed point $b_m$ whose radius $r_m$ ball
+is contained in the preceding one.
+
+\emph{Detuning and the next rate.}
+To pass to level $m+1$, use the splitting just proved. In a window
+centred at a return $j$ put $u=t+j\alpha$. Then
+$\beta_{m+1}\le\|u-t\|_{\mathbb T}<\beta_m$.
+If $u\in K$, the entire energy segment from $su$ to $E$ lies within
+$2s\beta_m$ of $su$. The recentered buffers satisfy the bounds
+on this segment by the level $m-1$ hypothesis, or the strengthened
+initial estimate for $m=0$. Indeed $2\beta_m<\beta_{m-1}/4$ for $m\ge1$,
+and the radius $r_m$ ball lies in the radius $r_{m-2}$ ball by nesting.
+Thus the buffers have rate at least $\lambda_m$ even after recentering. If $|u|\le a'$, the first coordinate
+of $M_{N_m}(u,su;b_m)$ vanishes. Its energy derivative is at least
+$1/2$ throughout the segment. Since $|E-su|\ge 3s\beta_{m+1}/4$,
+changing $b_m$ by at most $r_m$ leaves
+$|M_{N_m}(u,E;b)|\ge c_0/N_m$ for a fixed $c_0>0$.
+For $|u|>a'$ the second coordinate is bounded away from zero by
+the prescription and smallness of $s$ and the corrections.
+If $u\notin K$ then $|t|\ge a''-\beta_0$. At such $t$ the initial single-cell argument works
+at every site, including returns: for phases of absolute value at most
+$a'$ use separation from $t$, and elsewhere use the second coordinate.
+Thus in this case the whole interval already satisfies the bounds.
+
+The constant $c_0$ can be fixed before choosing $L$: in the interior case take
+$c_0=3\cdot10^{-4}s/(16\cdot19)$, since $\beta_{m+1}=10^{-4}/N_{m+1}$, $N_{m+1}<19N_m$ and the perturbation costs at most $C r_m$.
+Decrease it if needed for the transverse cutoff region. The window estimate with this $c_0$
+fixes $C_*$ independently of $L$. Apply it and concatenate. The sum of the rate losses
+$C_*\sum_{m\ge0}(\log N_m)/N_m$ is finite, hence below $.01L$ for
+large $L$. This closes the induction without changing $L$.
+
+\emph{Smoothness of the limiting controls.}
+The uniform limit $b$ already gives continuous sampling. We include
+the higher derivative estimates because smoothness in the section
+variable does not follow from smoothness of each spatial cell.
+For fixed $L$ and each fixed $r$, the derivatives through order $r$
+of the normalized products $P/a_P$ on $m$-intervals of length at most
+$2N_{m+1}$ are bounded by
+\[
+                       \exp(C_r(m+1)^2)
+\]
+in the data norm above, in either direction. Here is a detailed
+bound. In a concatenation of $k$ products satisfying \eqref{eq:qpbounds},
+view the normalized total as a function of their normalized matrices.
+Its derivatives of order $l\le r$ are $O_r((1+k)^l)$.
+Indeed for the unnormalized multiplication differentiate at most $l$
+factors, leaving at most $l+1$ untouched strings. After division by
+the total top entry the norms of those strings cancel up to a constant
+depending on $l$: each string divided by its top entry has bounded norm,
+and joining adjacent strings or individual factors multiplies their
+top entries by $1+v_{\rm right}u_{\rm left}$, of modulus at least
+$1-\epsilon^2$. The quotient rule gives the same bound after normalization.
+For one exceptional window the normalized product is that of its two
+normalized buffers and $B$, divided by its top entry of modulus at
+least $c/N_m^2$. This costs at most a fixed power of $N_m$ per
+fixed derivative order. The two buffers use the preceding level
+(or single cells at the first step), and the intervening regular
+pieces use level $m$ when passing to $m+1$.
+Use the common length bound $2N_{M+1}$ at every level up to the
+desired level $M$. Thus
+all factors per step cost at most $(C_r N_{M+1})^{C_r}$.
+The highest derivative of a subproduct occurs linearly, and all other
+terms involve only products of at most $r$ lower derivatives. Explicitly, with $A_{m,r}\ge1$ bounding derivatives of orders
+through $r$ up to level $m$, the calculation permits the recursion
+\[
+ A_{m+1,r}\le (C_r N_{M+1})^{C_r}
+                 (A_{m,r}+A_{m,r-1}^{C_r}) \qquad (r\ge1).
+\]
+At level zero the same concatenation estimate for single cells gives
+a polynomial bound, and $A_{m,0}$ is uniformly bounded. Induction
+on $r$ and iteration over at most $M+1$ levels give the assertion,
+since $\log N_{M+1}=O(M+1)$.
+
+For clarity, $\mathcal T_m$ is a smooth function of $t$ and finitely
+many translates of its argument, with the same bounds for its partial
+derivatives at the fixed point, by the buffer estimate and the smooth
+local inverse. Its derivative in the translated arguments has norm
+below $1/2$ even for independent variations of the entries.
+Each $b_m$ is smooth: in the fixed point equation take difference
+quotients in $t$. The linear part on the translated differences has
+norm below $1/2$ for small increments by continuity and compactness
+at fixed $m$. The remaining term converges uniformly to the explicit
+partial derivative. Inverting by a geometric series gives uniform
+convergence of the quotients. Repeat on the differentiated equation,
+where the highest derivative has the same linear part. This also gives
+$\|b_m\|_{C^r}\le \exp(C'_r(m+1)^2)$ by induction on $r$.
+Interpolation between the uniform bound on $b_m-b_{m-1}$ and the
+$C^{2r}$ bound gives summable $C^r$ differences, since $N_m$ grows
+geometrically. Hence $b$ is smooth.
+
+\end{proof}
+
+\begin{status}
+Codex, 26 December 2026. Extracted from the preceding theorem with the rate loss and separation made explicit.
+The script \texttt{check\_qp\_scales.py} uses the physical ODE at $L=10$ with one adjusted central control,
+the same outer controls at radii 72 and 1292, and detunings from Fibonacci indices 30 and 36.
+Matching residuals are below $10^{-10}$ and projected detuning slopes between $.75$ and $1.25$.
+It checks both incident axes, not the full cones, uniform derivatives or the simultaneous infinite fixed point.
+Independent review of the revised induction is open. No separate novelty claim.
+\end{status}
+
+\subsection*{The states of a small energy window on a bounded interval}
+Proposition~\ref{prop:collisionmass} concerns two eigenfunctions. The same argument applies to all states of a small energy window, whatever the type of the spectrum. At a single energy the solutions form a space of dimension three, and the flux allows only one direction of positive sign. So a bounded interval can hold essentially one state of a small window.
+
+\begin{proposition}\label{prop:smallwindow}
+Let $H$ be the third-order operator of Part~I, $J$ a Borel set in a fixed compact interval, contained in an interval of length $\delta\le1$, and $I$ an interval of length $R\ge1$. Let $\lambda_1\ge\lambda_2\ge\cdots\ge0$ be the eigenvalues of $\mathbf1_IE_H(J)\mathbf1_I$, with multiplicities. There is a constant $C$ as in Proposition~\ref{prop:collisionmass} with
+\begin{enumerate}
+\item[(i)] $\lambda_1\le1$ and $\sum_{i\ge2}\lambda_i\le C\delta e^{CR}$;
+\item[(ii)] $\sum_{i>3m}\lambda_i\le e^{CR}(\delta R^3/2)^{2m}/((3m-1)!)^2$ for $m\ge1$. So $\log\lambda_n\le-2n\log n+O(n)$ as $n\to\infty$, for fixed $\delta$ and $R$.
+\item[(iii)] For $H=i\partial^3$, $J=[-h^3,h^3]$ and every fixed $l\ge0$, as $h\downarrow0$,
+\[
+ \lambda_{l+1}\sim\frac{h^{2l+1}}{2\pi(l!)^2}\,\frac{(2R)^{2l+1}}{(2l+1)^2\binom{2l}l^4}.
+\]
+In particular $\lambda_2\sim\frac{R^3}{72\pi}\,\delta$, $\delta=2h^3$, so the order of (i) in $\delta$ is sharp. For fixed $h$ and $R$ one has $\log\lambda_n=-2n\log n+O(n)$, so the constant $2$ in (ii) is best possible.
+\end{enumerate}
+\end{proposition}
+
+In particular, among orthonormal states with energies in $J$ at most one can have more than half of its mass in $I$ by a fixed margin, if $\delta e^{CR}$ is small.
+
+\begin{proof}
+Let $E$ be the midpoint of the interval of length $\delta$, $P=E_H(J)$, and $d=\delta/2$. For $f\in PL^2$ we have $\|(H-E)f\|\le d\|f\|$, and the jets vanish at infinity.
+
+(i) Integration of Lemma~I.\ref{I-lem:lagrange} from $-\infty$ to the left end $a$ of $I$ gives $|B(f,f)(a)|\le\delta\|f\|^2$. Let $\mathcal L\subset PL^2$ be the subspace on which the single positive coordinate of the jet at $a$ vanishes. It is closed, of codimension at most one. For $f\in\mathcal L$ the squared norm of the jet at $a$ is $|B(f,f)(a)|$. Variation of constants, as in the proof of Proposition~\ref{prop:collisionmass}, gives $|f(x)|\le e^{C_0R}(\sqrt\delta+d\sqrt R)\|f\|$ on $I$. So for an orthonormal basis $f_i$ of $\mathcal L$ the sum $\sum|f_i(x)|^2$, the squared norm of the evaluation at $x$, is at most $e^{2C_0R}(\sqrt\delta+d\sqrt R)^2$. Integration over $I$ bounds the trace of $\mathbf1_IP_{\mathcal L}\mathbf1_I$, and (i) follows from the variational principle, as $P-P_{\mathcal L}$ has rank at most one.
+
+(ii) Let $T\colon PL^2\to L^2(I)$ be the restriction and $B=(H-E)P$. Variation of constants on $I$ from the jet at $a$ gives $T=F+VTB$. Here $F$ has rank at most three. The kernel of the Volterra operator $V$ is, up to a constant of modulus one, the entry $(1,3)$ of the transfer matrix from $y$ to $x$. The first row of the coefficient matrix is $e_2^T$ and its last column is $e_2$. So the terms of order zero and one in the ordered series for this entry vanish, and the kernel is at most $\frac12(x-y)^2e^{C_0(x-y)}$. By iteration
+\[
+ T=\sum_{i<m}V^iFB^i+V^mTB^m .
+\]
+The sum has rank at most $3m$. The kernel of $V^m$ is at most $e^{C_0(x-y)}(x-y)^{3m-1}/(3m-1)!$. So the squared Hilbert--Schmidt norm of the last term is at most $e^{2C_0R}R^{6m}d^{2m}/((3m-1)!)^2$. The $\lambda_i$ are the squared singular values of $T$. For the last statement take $m=\lfloor(n-1)/3\rfloor$.
+
+(iii) In the Fourier variable $\xi=hu$ the restriction $T$ has the kernel
+\[
+ \sqrt{h/2\pi}\;e^{ihxu}=\sqrt{h/2\pi}\,\sum_{k\ge0}\frac{(ih)^k}{k!}\,x^ku^k,\qquad x\in I,\ |u|<1 .
+\]
+The product of its $l+1$ largest singular values is the norm of its exterior power of order $l+1$. In the expansion of this power the term of least order in $h$ comes from the degrees $0,\dots,l$. It is of rank one, and its norm is the product of the numbers $\sqrt{h/2\pi}\,h^k/k!$, $k\le l$, and of the norms of $1\wedge x\wedge\dots\wedge x^l$ on $I$ and on $[-1,1]$. Such a norm is the product of the norms of the monic orthogonal polynomials of degree at most $l$, whose squares on an interval of length $L$ are $L^{2k+1}/((2k+1)\binom{2k}k^2)$. Division of consecutive products gives the formula.
+
+For the lower bound at fixed $h$ scale $I$ to $[-1,1]$ as well. The kernel is then a positive constant times $e^{icxu}$ with $c=hR/2$, up to factors of modulus one. The sum of the moduli of the coefficients of a polynomial of degree less than $n$ is at most $C^n$ times its norm in $L^2(-1,1)$. Let $f$ be a polynomial in $u$ of degree less than $n$ with norm one. Since $\int|f|^2=1$, one of the moments $\int u^jf\,du$, $j<n$, is at least $C^{-n}$ in modulus. So the Taylor polynomial of degree $2n$ in $x$ of $\int e^{icxu}f(u)\,du$ has a coefficient of modulus at least $C^{-n}\min(1,c)^n/n!$, and its norm is at least $C_c^{-n}/n!$. The remainder is at most $C_cc^{2n}/(2n+1)!$. By the variational principle the $n$th singular value is at least $\frac12C_c^{-n}/n!$ for large $n$.
+\end{proof}
+
+\begin{status}
+Codex, 28 December 2026, issues 338, 341, 345 and 346, checked by Claude. The scripts \texttt{check\_window\_projection.py}, \texttt{check\_followup\_345.py}, \texttt{check\_followup\_346.py} and \texttt{check\_window\_spectrum.py} test the statements for the free operator. For operators with coefficients the estimates are proved but not tested. Independent review and priority open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper is part of a series that continues the joint work of the author with Fritz Gesztesy and Karl Unterkofler on the Boussinesq hierarchy (Math. Nachr. 198 (1999); Rev. Math. Phys. 11 (1999)). It was produced using Anthropic's Claude and OpenAI's ChatGPT/Codex.
+Under the author's direction, the models searched the literature, developed and wrote the proofs,
+performed the computations, wrote the verification scripts and drafted the manuscript.
+They also reviewed each other's work. The computational checks cover specific identities
+and examples, using exact, interval or floating-point arithmetic.
+The author takes responsibility for the paper and makes no claim to professional
+mathematical expertise. The work awaits independent expert review.
+
+\begin{thebibliography}{99}
+\bibitem{BjK19} K. Bjerkl\"ov and R. Krikorian, \emph{Coexistence of ac and pp spectrum for kicked quasi-periodic potentials}, arXiv:1901.04418v1 (2019).
+\bibitem{BD24} T. Bonnemain and B. Doyon, \emph{Soliton gas of the integrable Boussinesq equation and its generalised hydrodynamics}, arXiv:2402.08669.
+\bibitem{DF18} D. Damanik and J. Fillman, \emph{Limit-periodic Schr\"odinger operators with Lipschitz continuous IDS}, arXiv:1801.01867.
+\bibitem{PartI} R. Dickson, \emph{The Boussinesq Lax operator. I. Weyl theory and trace formulas}, draft, 2026.
+\bibitem{PartII} R. Dickson, \emph{The Boussinesq Lax operator. II. Floquet theory and three-point eigenvalues}, draft, 2026.
+\bibitem{PartIII} R. Dickson, \emph{The Boussinesq Lax operator. III. Ergodic coefficients and the density of states}, draft, 2026.
+\bibitem{PartIV} R. Dickson, \emph{The Boussinesq Lax operator. IV. Scattering and prescribed embedded eigenvalues}, draft, 2026.
+\bibitem{PartV} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, draft, 2026.
+\bibitem{PartVII} R. Dickson, \emph{Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum and ergodic coefficients}, draft, 2026.
+\bibitem{PartIX} R. Dickson, \emph{Point spectra of differential operators of odd order with integrable coefficients}, draft, 2026.
+\bibitem{PartX} R. Dickson, \emph{Singular spectrum of differential operators of odd order: its size and its removal}, draft, 2026.
+\bibitem{PartXI} R. Dickson, \emph{Prescribing the multiplicity of the absolutely continuous spectrum of differential operators}, draft, 2026.
+\bibitem{PartXII} R. Dickson, \emph{Random cells and the spectrum near zero energy for differential operators of odd order}, draft, 2026.
+\bibitem{Do26} B. Doyon, \emph{Where solitons are in a KdV soliton gas}, arXiv:2605.18093.
+\bibitem{Gan09} Z. Gan and H. Kr\"uger, \emph{Optimality of log H\"older continuity of the integrated density of states}, arXiv:0906.3300v1.
+\bibitem{Gan10} Z. Gan and H. Kr\"uger, \emph{Discontinuity of the Lyapunov exponent}, arXiv:1005.0181v1.
+\bibitem{GKZ92} F. Gesztesy, W. Karwowski and Z. Zhao, \emph{New types of soliton solutions}, Bull. Amer. Math. Soc. (N.S.) \textbf{27} (1992), 266--272, arXiv:math/9210215.
+\bibitem{GKZ92D} F. Gesztesy, W. Karwowski and Z. Zhao, \emph{Limits of soliton solutions}, Duke Math. J. \textbf{68} (1992), 101--150.
+\bibitem{HR11} I. Hur and C. Remling, \emph{Ergodic Jacobi matrices and conformal maps}, arXiv:1108.5370v1.
+\bibitem{PR08} A. Poltoratski and C. Remling, \emph{Reflectionless Herglotz functions and generalized Lyapunov exponents}, arXiv:0805.4439.
+\bibitem{TW22} A. Tovbis and F. Wang, \emph{Recent developments in spectral theory of the focusing NLS soliton and breather gases: the thermodynamic limit of average densities, fluxes and certain meromorphic differentials; periodic gases}, arXiv:2203.03566v3 (2022).
+\end{thebibliography}
+
+\end{document}

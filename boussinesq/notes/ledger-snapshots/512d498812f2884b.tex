@@ -1,0 +1,59 @@
+% boussinesq_spectral_iii.tex Proposition 2.2 prop:ip
+\begin{enumerate}
+\item[(i)] For every real $\lambda$ the Lyapunov exponents
+\[
+\gamma_j(\lambda)=\lim_{x\to\infty}\tfrac1x\log s_j\bigl(\Phi(x,\lambda,\omega)\bigr),\qquad s_1\ge s_2\ge s_3\text{ the singular values},
+\]
+exist and are the same for $P$-almost every $\omega$, and they are $\gamma(\lambda)$, $0$, $-\gamma(\lambda)$ with
+$\gamma(\lambda)\ge0$. The same holds as $x\to-\infty$, with $1/|x|$ in the limit.
+\item[(ii)] For every real $\lambda$, $\lambda$ is an eigenvalue of $H_\omega$ for $P$-almost no $\omega$.
+\item[(iii)] Let $\lambda$ be real with $\gamma(\lambda)>0$. For $P$-almost every $\omega$ there is, up to a factor, exactly
+one nonzero solution of $H_\omega u=\lambda u$ with $\frac1{|x|}\log|w_u(x)|\to0$ as $x\to+\infty$ and as $x\to-\infty$.
+\item[(iv)] For $P$-almost every $\omega$, the absolutely continuous part of $H_\omega$ restricted to
+$\{\lambda:\gamma(\lambda)>0\}$ has multiplicity at most one. So the absolutely continuous spectrum of multiplicity two or
+three is contained in the essential closure of $\{\lambda:\gamma(\lambda)=0\}$, which does not depend on $\omega$.
+\end{enumerate}
+
+(i) The transfer matrices form a cocycle, $\Phi(x+y,\lambda,\omega)=\Phi(y,\lambda,T_x\omega)\Phi(x,\lambda,\omega)$, and
+$\log\|\Phi(x,\lambda,\omega)\|\le C|x|$, $\log\|\Phi(x,\lambda,\omega)^{-1}\|\le C|x|$ with $C$ independent of $\omega$, since
+the coefficients are bounded. Kingman's subadditive ergodic theorem, applied to $\log\|\wedge^k\Phi\|$ for $k=1,2,3$, gives
+the limits, constant almost surely by ergodicity; and $\det\Phi=1$, because the equation $u'''=(-i\lambda-ip-\frac12q_{1,x})u
+-q_1u'$ has no term $u''$, so $\gamma_1+\gamma_2+\gamma_3=0$. For real $\lambda$ the form $B$ is constant
+(Lemma~I.\ref{I-lem:lagrange}): $\Phi(x)^*\mathbf B(x)\Phi(x)=\mathbf B(0)$, so
+$\Phi(x)^{-1}=\mathbf B(0)^{-1}\Phi(x)^*\mathbf B(x)$, and $\mathbf B(x)$, $\mathbf B(x)^{-1}$ are bounded uniformly. The
+singular values of $\Phi(x)^{-1}$ are $1/s_3\ge1/s_2\ge1/s_1$, and those of $\Phi(x)^*$ are $s_1\ge s_2\ge s_3$, so
+$|\log s_j+\log s_{4-j}|$ is bounded uniformly in $x$. Hence $\gamma_1=-\gamma_3$ and $\gamma_2=0$. For $x\to-\infty$ apply the
+same to the flow $T_{-x}$; the exponents agree with those as $x\to+\infty$ because $\Phi(-x,\lambda,\omega)=
+\Phi(x,\lambda,T_{-x}\omega)^{-1}$, whose singular values are $1/s_3$, $1/s_2$, $1/s_1$ of a matrix with the same
+distribution as $\Phi(x,\lambda,\omega)$.
+
+(ii) Let $\mathcal P_\omega$ be the projection onto the eigenspace of $H_\omega$ at $\lambda$; its dimension is at most three, because
+an eigenfunction solves $H_\omega u=\lambda u$. Its kernel is $\mathcal P_\omega(x,y)=\sum_ju_j(x)\overline{u_j(y)}$ for an orthonormal
+basis $(u_j)$ of the eigenspace, so $f_\omega(x)=\mathcal P_\omega(x,x)$ is continuous, and $f_\omega(x)=f_{T_x\omega}(0)$, since
+translation by $x$ conjugates $H_\omega$ to $H_{T_x\omega}$. Then for every $L>0$
+\[
+L\,\mathbb E[f_\cdot(0)]=\mathbb E\int_0^Lf_\cdot(x)\,dx\le \mathbb E[\operatorname{tr}\mathcal P_\cdot]\le3,
+\]
+so $\mathbb E[f_\cdot(0)]=0$, and by Fubini $f_\omega(x)=0$ for almost every $x$, almost surely; then $\mathcal P_\omega=0$.
+
+(iii) In the two-sided splitting let $\mathcal L^+$ and $\mathcal L^-$ be the lines of rates $-\gamma$ and
+$\gamma$ at $+\infty$, respectively. Their rates at $-\infty$ are $\gamma$ and $-\gamma$. The planes
+$\mathcal V^\pm$ of jets of nonpositive growth rate at the respective ends are the sums of $\mathcal L^\pm$
+with the zero exponent line. Their intersection is exactly that line. Here we used the comparison with the singular value limits above.
+
+(iv) We first record a local estimate.
+Uniformly in $x,\omega$ and on compact energy sets, the jet at $x$ is bounded by a constant times
+$\|u\|_{L^2(x,x+1)}$ or $\|u\|_{L^2(x-1,x)}$. Otherwise translate to $x=0$ and take solutions with unit initial
+jets and norms tending to zero. The translated coefficients are precompact on $[-1,1]$ by the derivative bounds.
+Passing to convergent subsequences of the coefficients and jets gives a solution with unit jet vanishing on an
+interval, a contradiction. The argument works unchanged in every order.
+
+By Fubini, fix a realization where (iii) and the splitting hold at almost every energy with $\gamma>0$.
+By Theorem~I.\ref{I-thm:acmult} the solutions $u_j(x)=e_1^T\Phi(x,\lambda)\mathcal K^{1/2}e_j$
+satisfy $\sum_j|u_j(x)|^2=\operatorname{Im}G_H(x,x,\lambda+i0)$ and their initial jets span the range of
+the spectral density matrix. The Herglotz representation bounds the integral of this sum against
+$d\lambda/(\pi(1+\lambda^2))$ by $\operatorname{Im}G_H(x,x,i)$, uniformly bounded in $x$ by the resolvent
+identity and bounded point evaluation on $W^{1,2}$. Integrating against $dx/(1+x^2)$ and using Tonelli gives
+$\int |u_j(x)|^2\,dx/(1+x^2)<\infty$ for almost every energy. The local estimate gives
+$|w_{u_j}(x)|=O(1+|x|)$, so the jets at zero lie in $\mathcal V^+\cap\mathcal V^-$ where $\gamma>0$.
+Thus the rank, which is the absolutely continuous multiplicity, is at most one there almost everywhere.

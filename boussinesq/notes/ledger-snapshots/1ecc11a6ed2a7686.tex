@@ -1,0 +1,26 @@
+% bsq_7_odd_order.tex Corollary 3.13 cor:onecoefficient
+Let $H$ be as in Lemma~\ref{lem:odd}.
+\begin{enumerate}
+\item[(i)] In every nonempty open interval there are arbitrarily small $g\in C_c^\infty$ for which the singular spectrum of $H+\mathcal M_j(g)$ consists of eigenvalues at finitely many energies.
+\item[(ii)] For $n=3$, $j=1$, the change of $q_1$ alone, $g$ can be chosen such that the spectrum is purely absolutely continuous.
+\item[(iii)] For $n\ge5$ and $j\ge2$ the exception in (i) is necessary. There is an $H$ and a nonempty open interval such that zero is an eigenvalue of $H+\mathcal M_j(g)$ for all $g$ supported there.
+\end{enumerate}
+In (i) and (ii) the absolutely continuous multiplicity does not change.
+
+(i) The variations are now given by the integrals of $g\,D_j(u_\alpha,u_\beta)$ for solutions $u_\alpha$, with $D_{2m}(v,u)=\bar v^{(m)}u^{(m)}$ and $D_{2m+1}(v,u)=i(\bar v^{(m)}u^{(m+1)}-\bar v^{(m+1)}u^{(m)})$. We first show that they span the trace-free Lie algebra for the operator $i\partial^n+\mathcal M_j(\varepsilon f)$ at each $E\ne0$, on an interval that is larger than the support of a suitable real $f\in C_c^\infty$, if $\varepsilon>0$ is small.
+On the two free pieces use the basis $e^{\zeta_ax}$, $i\zeta_a^n=E$. The $\zeta_a$ form a regular $n$-gon, invariant under $\zeta\mapsto-\bar\zeta$. So the exponents $\zeta_a+\bar\zeta_b$ of the products are zero for one $b$ for each $a$, and otherwise different from each other and from zero, because $n$ is odd. Their coefficients in $D_j$ are not zero, since
+$\zeta_a=\bar\zeta_b$ contradicts $\zeta_a^n=-\bar\zeta_b^n$. Hence a matrix $C$ that annihilates all variations under the trace pairing is diagonal in the basis of the exponentials at the left end, and $MCM^{-1}$ is diagonal at the right end, where $M$ is the transfer matrix between the free pieces with the free propagation removed. Here $M=1+\varepsilon X+O(\varepsilon^2)$, and for generic $f$ all off-diagonal entries of $X$ are different from zero, since they are nonzero multiples of $\int f(x)e^{sx}dx$ with the exponents $s\ne0$.
+If $C=\operatorname{diag}(c_a)$ has trace zero and norm one, some $c_a-c_b$ is bounded below. The entry $(a,b)$ of $MCM^{-1}$ is $\varepsilon X_{ab}(c_b-c_a)+O(\varepsilon^2)$, a contradiction for small $\varepsilon$.
+
+As in the proof of Theorem~\ref{thm:pureodd}, approximation by polynomials gives $n^2-1$ orders of derivatives whose determinant is a nonzero polynomial in $E$ and the jets of $g$. With the weight $n-j$ for $g$ its part without the background is again the part of the highest weight in $E$ and the jets of $g$. So for given background, small generic jets of $g$ at one point make it a nonzero polynomial in $E$. The variations then span the trace-free Lie algebra for all real $E$ outside a finite set $F$. The rest of the proof of Theorem~\ref{thm:pureodd} applies to compact intervals $I\subset\R\setminus F$. So the singular spectral measures are carried by $F$.
+
+(ii) Put $P=p+E$. In the modified jets of Part~IV the matrix is $A=N-\frac12q_1N^T-iPe_{31}$, and the variations at a point $s$ are $V_l=D^lN^T$ with $DV=V'+VA-AV$. Omit the last entry and let $\Delta$ be the determinant of $V_0,\dots,V_7$. The entry $(a,b)$ of $V_l$ has the weight $l-1+a-b$, so $\Delta$ has the weight $28-8=20$. If all derivatives of $P$ vanish at $s$, the $V_l$ lie in the span of $N^T$, $[N^T,N]$ and $N$, of dimension three. So every monomial of $\Delta$ contains at least
+five factors $P^{(i)}$, of weight at least $15$ together, and exactly $15$ only for $P^5$. Therefore the part of weight five in the jets of $q_1$ is a multiple of $P^5$, and a computation gives
+\[
+ -139968\,i\,P^5q_1q_{1,x}-34992\,i\,P^5q_{1,xxx} .
+\]
+Hence at every $s$ with $p(s)\ne-E$ generic jets of $q_1$ give $\Delta\ne0$. Choose such jets at one point, which leaves finitely many energies, and then at one more point for each of these. Only an energy $E_0$ with $p=-E_0$ on the whole interval can remain.
+At this energy the transfer matrices lie in the image of $SL(2,\R)$ under the symmetric square, whose Lie algebra is spanned by $N^T$, $[N^T,N]$ and $N$. These are the combinations of $V_0,V_1,V_2$, so the derivative in the parameters is onto, and the random transfer matrix $T$ has an absolutely continuous distribution on this group.
+The square integrable solutions at $\mp\infty$ at the energy $E_0$ form isotropic spaces, so their jets at $b$ and $c$ lie on lines $\C v$ and $\C u$, which do not depend on the parameters. As the group is connected and acts irreducibly on $\C^3$, $\{T:Tv\in\C u\}$ is a proper analytic subset. So almost surely $E_0$ is not an eigenvalue.
+
+(iii) Let $u>0$ be smooth with $u=1$ on $[0,1]$ and $u=e^{-|x|}$ for large $|x|$. As $n$ is odd, $uu^{(n)}=w'$ with a quadratic polynomial $w$ in the derivatives of $u$, each term of which contains a derivative of positive order. Put $g_1=-w/u^2$. It is bounded with all derivatives and zero on $[0,1]$, and $u^{(n)}+2g_1u'+g_1'u=0$. So $Hu=0$ for $H=i\partial^n+\mathcal M_1(g_1)$, and $\mathcal M_j(g)u=0$ for $j\ge2$ and $g$ supported in $(0,1)$.

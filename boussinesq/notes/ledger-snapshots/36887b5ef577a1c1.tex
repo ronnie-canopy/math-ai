@@ -1,0 +1,31 @@
+% boussinesq_0_curves_green_sigma.tex Proposition 10.8 prop:count
+Let the curve be as in Theorem~\ref{thm:class}, with $r$ ovals. Modulo periods, exactly $2^{r-1}$ translates of $\R^g$
+have all $\wp_{ij}$ and $\wp_{ijk}$ real wherever defined, and exactly $2^{r-1}$ translates of $i\R^g$ have all $\wp_{ij}$
+real and all $\wp_{ijk}$ purely imaginary. Every such translate contains a half-period.
+
+Write $\Lambda$ for the period lattice, $c$ for conjugation and $\Lambda^\pm$ for the sublattices with $c\lambda=\pm\lambda$.
+First the common periods of the $\wp_{ij}$ are exactly $\Lambda$. Indeed, if $d$ is such a period,
+the Hessian of $\log(\sigma(u+d)/\sigma(u))$ vanishes locally off the zeros. Hence
+$\sigma(u+d)=\exp(L(u)+b)\sigma(u)$ there and then everywhere, with $L$ linear.
+In normalized theta coordinates, removing the exponential quadratic factor of sigma and absorbing the fixed characteristic
+into the argument gives $\theta(v+h)=\exp(a^Tv+b')\theta(v)$, with $h$ the normalized shift.
+Translation by the unit vectors gives $a=2\pi i n$ with $n\in\mathbb Z^g$. Translation by the columns of the Riemann matrix
+$\tau$ gives $\exp(-2\pi i h_j)=\exp(2\pi i(\tau n)_j)$, so $h+\tau n\in\mathbb Z^g$ as required.
+
+On $d+\R^g$ reality of the $\wp_{ij}$ means $\wp_{ij}(d+s)=\wp_{ij}(\bar d+s)$ for real $s$.
+This extends meromorphically to complex $s$ by the identity theorem in each coordinate.
+Thus $d-\bar d\in\Lambda$. On $d+i\R^g$ evenness gives instead $d+\bar d\in\Lambda$.
+Both conditions suffice, including for the third derivatives by differentiation along the respective directions.
+Consequently the translates are represented by $\lambda/2$ for $\lambda\in\Lambda^-$ and $\lambda\in\Lambda^+$ respectively.
+Two representatives give the same translate precisely when their doubled difference belongs to
+$(1-c)\Lambda$ and $(1+c)\Lambda$, respectively.
+
+Both $\Lambda^\pm$ have rank $g$ since $\Lambda$ is conjugation invariant and spans $\C^g$ over $\R$.
+The maps $1\pm c$ induce isomorphisms
+\[
+ \Lambda/(\Lambda^++\Lambda^-)\ \longrightarrow\
+ (1\pm c)\Lambda/2\Lambda^\pm .
+\]
+Indeed $(1\pm c)\lambda=2\mu$ with $\mu\in\Lambda^\pm$ implies $\lambda-\mu\in\Lambda^\mp$.
+Thus $\Lambda^\pm/(1\pm c)\Lambda$ have the same order. The real translates are exactly the components of the real Jacobian,
+so Theorem~\ref{thm:class}(i) gives the asserted count for both.

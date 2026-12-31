@@ -1,0 +1,13 @@
+% bsq_2_floquet_three_point.tex Theorem 2.8 thm:noeigen
+If $\lambda$ is an eigenvalue of $H$, then the curve has a singular real point $(\lambda,\eta)$. In
+particular, if no real point is singular, the spectrum of $H$ is purely absolutely continuous.
+
+The eigenspace has finite dimension, its elements have square integrable derivatives of all orders, and the symmetric operator $Q$ maps it to
+itself. So it contains $\psi\ne0$ with $Q\psi=\eta\psi$, $\eta\in\R$. Let $\chi_R(x)=\chi(x/R)$ with $\chi\in C_c^\infty(-2,2)$, $\chi=1$ on
+$[-1,1]$. By \eqref{eq:pairflow},
+\[
+ -i\mathcal F_\eta(\lambda,\eta)\int\chi_R|\psi|^2=\langle(H-\lambda)M\psi,\chi_R\psi\rangle=\langle M\psi,[H,\chi_R]\psi\rangle
+\]
+with the inner product linear in the first entry. The coefficients of $[H,\chi_R]$ are $O(1/R)$ and live on $R\le|x|\le2R$, where those of $M$ are $O(R)$. So
+the right side is bounded by integrals over $|x|\ge R$ of squares of derivatives of $\psi$, and tends to zero. Hence $\mathcal F_\eta(\lambda,\eta)=0$. The second identity
+gives $\mathcal F_\lambda(\lambda,\eta)=0$ in the same way. The last statement follows from Proposition~\ref{prop:res}(iii).

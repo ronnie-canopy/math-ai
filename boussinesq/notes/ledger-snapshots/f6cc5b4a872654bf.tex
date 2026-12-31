@@ -1,0 +1,20 @@
+% boussinesq_0_curves_green_sigma.tex Theorem 6.3 thm:smooth
+Let $q_0,q_1\in C^\infty(\R)$ be bounded with all their derivatives, and let $\Sigma$ be a closed sector in the $z$-plane that does not meet $i\R\setminus\{0\}$. For $z\in\Sigma$ with $|z|$ large, $z$ is in the resolvent set of $L_3$, and as $|z|\to\infty$ in $\Sigma$,
+\begin{equation}\label{eq:smooth}
+G(z,x,x)\sim\frac13\sum_{\zeta^3=z,\ \re\zeta<0}\ \sum_{k\ge2}a_k(x)\,\zeta^{-k},
+\end{equation}
+uniformly in $x\in\R$.
+
+Let $T_N$ and $\Lambda_N$ be the partial sums, up to $\zeta^{-N}$, of the series in the proof of Theorem~\ref{thm:formal}. Their coefficients are bounded with all derivatives, so $T_N$ is invertible for large $|\zeta|$. With $v=T_Nu$ we get
+\[
+u'=(\zeta\Omega+\Lambda_N+R_N)u,\qquad R_N=O(\zeta^{-N}),\quad \Lambda_N=O(\zeta^{-1}),
+\]
+uniformly in $x$. For $z\in\Sigma$ no cube root of $z$ is purely imaginary, and $|\re\zeta\omega^j|\ge c|\zeta|$ for $j=0,1,2$ with $c>0$. So the diagonal system with $R_N=0$ has an exponential dichotomy on $\R$ with rate $\tfrac12c|\zeta|$, constant one, and projector $E_A=\sum_{j\in A}E_{jj}$, where $A$ is the set of cube roots with negative real part. To quantify the change of projector, let $K_0(x,y)$ be the diagonal Green matrix, taken from the right at the jump, and put $a=c|\zeta|/2$. Then $\|K_0(x,y)\|\le e^{-a|x-y|}$. For fixed $y$ solve
+\[
+ K(x,y)=K_0(x,y)+\int_\R K_0(x,t)R_N(t)K(t,y)\,dt .
+\]
+In the norm $\sup_x e^{a|x-y|/2}\|K(x,y)\|$ the integral operator has norm at most $4\|R_N\|_\infty/a$ by the triangle inequality. Thus the Neumann series converges uniformly in $y$ in these norms, and the correction is continuous at $x=y$ and $O(|\zeta|^{-N-1})$. The jump is the identity. The right and negative left limits therefore split each initial vector into data decaying at $+\infty$ and $-\infty$, respectively. Their intersection is zero since any bounded homogeneous solution satisfies the same integral equation without $K_0(x,y)$ by variation of constants, a contraction also in the unweighted supremum norm. Hence $K(y+,y)$ is the dichotomy projector, with the exponential bounds supplied by the weighted norm. Thus $z$ is in the resolvent set, and
+\[
+\Pi_+=DVT_N\bigl(E_A+O(\zeta^{-N-1})\bigr)T_N^{-1}V^{-1}D^{-1}.
+\]
+The $(1,3)$ entry of a matrix $DXD^{-1}$ is $\zeta^{-2}X_{13}$. So $G(z,x,x)=[\Pi_+]_{13}$ agrees, up to $O(\zeta^{-N-3})$, with the sum over $j\in A$ of the $(1,3)$ entries of the formal projectors $\Pi_j$; replacing $T$ by $T_N$ in $\Pi_j$ causes an error of the same order. By Theorem~\ref{thm:formal} these entries are the series $\tfrac13\sum_ka_k\zeta^{-k}$ with $\zeta$ replaced by the corresponding cube root of $z$. As $N$ is arbitrary, the theorem follows.

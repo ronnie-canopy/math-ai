@@ -1,0 +1,12 @@
+% lead_1_unequal_channels.tex Lemma 2.2 lead:res
+Let $f\in L^2$ have compact support, and let $K\subset\C$ be compact. There is a constant $C$ with
+\[
+ |\langle f,(D-z)^{-1}f\rangle|\le C\bigl(1+\|P_c(z)\|\bigr),\qquad z\in K,\ \operatorname{Im}z>0 .
+\]
+
+Let $u=(D-z)^{-1}f$, so $u'=-iJ^{-1}(z-R)u-iJ^{-1}f$. With $T(x)=T_z(x,c)$,
+\[
+ u(x)=T(x)\Bigl(u(c)-i\int_c^xT(s)^{-1}J^{-1}f(s)\,ds\Bigr).
+\]
+Put $f_-=\int_{-\infty}^cT^{-1}J^{-1}f\,ds$ and $f_+=\int_c^\infty T^{-1}J^{-1}f\,ds$. Since $u$ is square integrable and solves the homogeneous equation outside a compact set, $u(c)+if_-\in V_c(z)$ and $u(c)-if_+\in U_c(z)^\perp$. The difference of these vectors is $i(f_-+f_+)$, so $u(c)=iP_c(z)(f_-+f_+)-if_-$.
+The matrices $T(x)^{\pm1}$ are bounded for $z\in K$ and $x$ in the support of $f$.

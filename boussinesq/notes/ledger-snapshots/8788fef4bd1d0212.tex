@@ -1,0 +1,30 @@
+% bsq_9_point_spectra.tex Theorem 4.1 thm:pzero
+Let $p=0$ and let $q_1$ be real and integrable, smooth and bounded with all derivatives.
+\begin{enumerate}
+\item[(i)] The set $S$ of nonzero eigenvalues satisfies $S=-S$, $\pi|E|^{1/3}\le\|q_1\|_1$ for $E\in S$ and
+\[
+              \sum_{E\in S}|E|^{1/3}\le5200\,\|q_1\|_1 .
+\]
+\item[(ii)] Let $S=-S\subset\R\setminus\{0\}$ with $\sum_{E\in S}|E|^{1/3}<\infty$. There is such a $q_1\ge0$ for which the point spectrum of $H$ is exactly $S$ and $\|q_1\|_1=3\sqrt3\sum_{E\in S}|E|^{1/3}$. With $\lambda=k^3\ne0$, $\operatorname{Im}k\le0$ and $-\frac{2\pi}3\le\arg k\le-\frac\pi3$, it can be chosen so that
+\[
+       D(\lambda)=\prod_{E\in S}\frac{k-\bar k_E}{k-k_E},\qquad k_E^3=E,\quad \operatorname{Im}k_E>0 .
+\]
+\item[(iii)] For $S=\{\kappa^3,-\kappa^3\}$, $\kappa>0$, one can take, with $s=\sqrt3\,\kappa x$,
+\[
+ q_1=9\kappa^2\,\frac{1+2\cosh s}{(2+\cosh s)^2},\qquad
+ u=e^{-i\kappa x/2}\,\frac{\cosh(\frac s2-\frac{i\pi}6)}{2+\cosh s},\qquad Hu=\kappa^3u,\quad H\bar u=-\kappa^3\bar u .
+\]
+Here $\|q_1\|_1=6\sqrt3\,\kappa$.
+\end{enumerate}
+
+(i) Conjugation maps the solutions at $E$ to those at $-E$. The bounds are \eqref{eq:invariantcost} with $P=0$.
+
+(iii) and finite $S$. Theorem~\ref{thm:infsolitons} gives the mass and the signs. Consider the pairs $\mathcal S_{2N}$ of Proposition~V.\ref{V-prop:nsolitons} with $c=p_\infty=0$, the numbers $k_E$ for $E\in S$ and equal constants $c_E=c_{-E}$. Since $k_{-E}=-\bar k_E$, conjugation exchanges the exponentials of $E$ and $-E$. Hence the sum in the formula for $p$ is minus its conjugate, and $p=0$. The eigenvalues are exactly the points of $S$. The wave $\psi(x,k)$ there satisfies $\psi e^{-ikx}\to1$ at $+\infty$. At $-\infty$ this quotient tends to a rational function of $k$ with value one at infinity and poles at most at the $\bar k_E$. It vanishes at each $k_E$, because $\psi(\cdot,k_E)$ is bounded and $e^{-ik_Ex}\to0$. So it is $\prod(k-k_E)/(k-\bar k_E)$, and its reciprocal is $D$ by the normalization in Proposition~IV.\ref{IV-prop:decay}(i).
+
+For one pair and $c_E=1/\alpha$ put $X=e^{-\sqrt3\kappa x}/(\frac{\sqrt3}2\kappa\alpha)$. The $2\times2$ matrix has determinant
+\begin{equation}\label{eq:kkdet}
+                         \alpha^2\bigl(1+X+\tfrac1{16}X^2\bigr).
+\end{equation}
+Its center is at $X=4$. Taking $3(\log\det)_{xx}$ and solving for the eigenfunction gives (iii) after a translation. The integral of $q_1\ge0$ is the change of $3(\log\det)_x$.
+
+\emph{Infinite $S$.} This is Theorem~\ref{thm:infsolitons} with any constants $c_E=c_{-E}>0$, since $p=0$ holds for the finite symmetric subsets.

@@ -1,0 +1,57 @@
+% bsq_7_odd_order.tex Theorem 2.10 thm:velessential
+Let $H$ be as in Lemma~\ref{lem:odd}, of order $n=2k+1$.
+\begin{enumerate}
+\item[(i)] If $\kappa_+\ge0$ and $\kappa_-\ge0$, in other words if $\inf\sigma_{\rm ess}(A)\ge0$, then the absolutely continuous
+spectrum of $H$ is $\R$ with multiplicity one almost everywhere. If only one of the two numbers is nonnegative, the multiplicity is
+at most $k+1$ almost everywhere.
+\item[(ii)] Let the coefficients be ergodic as in Proposition~\ref{prop:ipodd}, with $A\ge m$ for some $m\ge0$. Then for almost every
+energy all Lyapunov exponents except the middle one are different from zero, and the velocity of the one channel in
+Theorem~\ref{thm:velocity} satisfies $-\sigma_nb(E)\ge m$.
+\end{enumerate}
+
+(i) The equality of the two hypotheses is Persson's argument: $A$ is local, so test functions with disjoint supports escaping to infinity
+and quotients at most $-c<0$ span an infinite-dimensional space on which $A\le-c$; conversely a Weyl sequence below zero can be cut off near infinity
+at small cost, by interpolation.
+
+Reflection $x\mapsto-x$ exchanges the two signs of $i\partial^n$, the two ends, and $\kappa_+$ with $\kappa_-$. It replaces $B$ by $-B$ and
+preserves the multiplicity. So we may assume $\sigma_n=1$, which means $p_+=k$. We show that $\kappa_-\ge0$ implies $V_0=V$ almost everywhere.
+The same argument on the right gives $U_0=U$ if $\kappa_+\ge0$. Both spaces have dimension $k$, so (i) follows from Theorem~\ref{thm:acodd}(iii).
+
+\emph{A replacement on the right.} The space $V(E+i0)$ depends only on the coefficients on $(-\infty,0)$. Fix $E_0$ and a real polynomial
+$\prod_j(\xi-a_j)+E_0$ with $n$ distinct $a_j$ of sum zero. Let $\widetilde H$ agree with $H$ for $x<0$, have this constant symbol
+for $x>1$ and be interpolated smoothly between. For $E$ in a neighborhood $I$ of $E_0$ the symbol has $n$ simple real roots
+at height $E$, with $k$ negative derivatives. The corresponding plane waves span $\widetilde U(E+i0)$, and $B$ is positive definite there
+since they are $B$-orthogonal with $B(e^{i\xi x},e^{i\xi x})=-\sigma'(\xi)>0$, where $\sigma$ is the symbol. So $\widetilde U_0=0$.
+By Theorem~\ref{thm:acodd}(iii) the kernel of the $B$-self-adjoint matrix $1-\widetilde P-\widetilde P^\dagger$ is $V_0$. Hence
+\begin{equation}\label{eq:rangeV}
+ \operatorname{ran}\widetilde{\mathcal K}(E+i0)=V_0^\perp\supset V(E+i0)\qquad\text{for almost every }E\in I .
+\end{equation}
+
+\emph{Bounded means.} Let $\widetilde{\mathcal K}_x=\Phi(x,E)\widetilde{\mathcal K}(E+i0)\Phi(x,E)^*$. The spectral density of $\widetilde H$ at $x$ is
+$\pi^{-1}e_1^T\widetilde{\mathcal K}_xe_1$, and its integral over $I$ is bounded uniformly in $x$ by the bound of the Green's function at
+$z=i$. By the local jet estimate in the proof of Lemma~\ref{lem:odd}(iii), $\operatorname{tr}\widetilde{\mathcal K}_x\le C\int_x^{x+1}e_1^T\widetilde{\mathcal K}_ye_1\,dy$.
+So $\int_I\frac1L\int_{-2L}^{-L}\operatorname{tr}\widetilde{\mathcal K}_x\,dx\,dE$ is bounded for large $L$, and by Fatou's lemma the inner mean
+has a finite lower limit as $L\to\infty$ for almost every $E\in I$. Fix such an $E$ for which \eqref{eq:rangeV} also holds, and let $v\in V(E+i0)$.
+Then $v=\widetilde{\mathcal K}^{1/2}c$ for some $c$, and the solution $u$ of $Hu=Eu$ on $(-\infty,0)$ with jet $v$ at zero satisfies
+\[
+ \int_{-2L}^{-L}|w_u(x)|^2dx\le|c|^2\int_{-2L}^{-L}\operatorname{tr}\widetilde{\mathcal K}_x\,dx\le CL
+\]
+along a sequence $L\to\infty$.
+
+\emph{Flux as velocity density.} Let $\beta=B(v,v)\ge0$, which is $B(u,u)$ at every $x<0$. Take $f=u$, $g=Qu$ in Lemma~\ref{lem:odd}(ii). Since
+$HQu=EQu-iAu$,
+\begin{equation}\label{eq:fluxvelocity}
+ u\,\overline{Au}=-B(u,Qu)',\qquad B(u,Qu)=x\beta+\Gamma(u),\quad|\Gamma(u)|\le C|w_u|^2 ,
+\end{equation}
+because the jet of $Qu$ is $xw_u$ plus a constant matrix applied to $w_u$. Choose a real nonzero $\eta\in C_c^\infty((-2,-1))$ with $|\eta|\le1$ and
+put $\eta_L(x)=\eta(x/L)$, $g=\eta_Lu$. The commutator $[A,\eta_L]$ has order at most $n-2$ and coefficients $O(L^{-1})$. Integrating by parts,
+along the sequence,
+\[
+ (g,Ag)=\int\eta_L^2\,\bar u\,Au\,dx+O(1)=-\beta L\int\eta^2\,ds+O(1),\qquad\|g\|^2\le CL .
+\]
+If $\beta>0$, then $(g,Ag)\le-c\|g\|^2$ for a fixed $c>0$ and all large $L$ in the sequence, with supports tending to $-\infty$. This contradicts
+$\kappa_-\ge0$. So $B(v,v)=0$ for every $v\in V(E+i0)$, and $V_0=V$ by polarization. Countably many intervals $I$ cover $\R$.
+
+(ii) Here $\kappa_\pm\ge0$, so (i) and Theorem~\ref{thm:strip} give $n-2r=1$, that is $r=k$, almost everywhere. By Theorem~\ref{thm:velocity},
+$\sigma_n(f,\mathcal Vf)$ is the limit of the means over time of $(U_sf,AU_sf)\ge m\|f\|^2$ for $f\in D(\mathcal V)$, and
+$\sigma_n\mathcal V$ is multiplication by $-\sigma_nb(E)$.

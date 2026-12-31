@@ -1,0 +1,51 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 10.5 thm:rowdefect
+\begin{enumerate}
+\item[(i)] Let $N_x=[U,N]$ and $\operatorname{rank}N\le h$, $1\le h\le p$. Then $N=0$ if and only if, at one point $a$,
+\[
+ \partial_x^\ell N_{1j}(a)=0,\qquad p-h<j\le p,\quad 0\le\ell\le2p-1-h .
+\]
+\item[(ii)] Let $p\ge3$, $M_x=[U,M]$ and $\det(tI-M)=t^{p-1}(t-1)$. Then $M=wv$ for a normalized pair on the interval
+if and only if $N=M^2-M$ satisfies this condition with $h=p-2$, that is, for $3\le j\le p$ and $0\le\ell\le p+1$.
+\end{enumerate}
+For every $h$ the order $2p-1-h$ cannot be lowered. For $h\le p-2$ the terminal segment of the first row cannot be shortened even if
+observed on the whole interval, also for defects $N=M^2-M$ as in (ii).
+
+In (ii) the two eigenspaces lie in the kernel of $N$, so $\operatorname{rank}N\le p-2$, and $N=0$ suffices by factorization at $a$.
+It remains to prove (i). Write $F_x=UF$, $F(a)=I$, so that $N(x)=F(x)N(a)F(x)^{-1}$.
+Set $a=0$ by translation and consider
+\[
+ K(s,t)=e_1^T F(s)N(0)F(t)^{-1}e_p .
+\]
+The rows obtained by differentiating $e_1^T F$ through order $p-1$
+are the rows of $F$. The $k$th derivative of $F^{-1}e_p$ is $F^{-1}$
+times $(-1)^k e_{p-k}$ plus terms in the later columns of $F^{-1}$,
+for $0\le k<p$. Put $L=2p-1-h$. The hypotheses imply that
+$(\partial_t^k K)(x,x)$ vanishes through order $L$ for $0\le k<h$.
+
+Suppose $N(0)\ne0$. The Taylor coefficient matrix of $K$ has rank
+$\operatorname{rank} N(0)$ already in its first $p$ rows and columns,
+by the two bases just described. Let $\sum_j c_j s^{d-j}t^j$ be its
+first nonzero homogeneous part. Both exponents are below $p$, since
+each later row or column is a combination of the first $p$. So $d\le2p-2$ and $j\ge\max(0,d-p+1)$.
+There are at most $h$ nonzero terms, since their rows and columns
+give a triangular minor after reversal. Put $m=\max(0,d-L)$.
+The diagonal conditions give
+\[
+ \sum_j \binom jk c_j=0,\qquad m\le k\le\min(d,h-1).
+\]
+There are enough equations: for $m=0$ there are $\min(d+1,h)$,
+and otherwise $2p-1-d$, the number of possible exponents $j$.
+All such $j$ satisfy $j\ge m$, since $L\ge p-1$. Dividing the columns by $\binom jm$
+gives polynomials in $j$ of consecutive degrees starting at zero.
+Vandermonde invertibility contradicts the choice of $d$.
+
+For sharpness take $a=0$ and $U$ the upper shift, so $F=\exp(xU)$. First let $N(0)=e_pe_1^T$, which for $p\ge3$ is $M(0)^2-M(0)$ with $M(0)=e_2e_2^T-e_pe_1^T$. Then
+\[
+ N_{1j}(x)=\frac{x^{p-1}(-x)^{j-1}}{(p-1)!(j-1)!},
+\]
+and the first detection in the last $h$ columns occurs at the order $2p-1-h$.
+Now let $h\le p-2$ and $c=p-1-h$, and let $D$ have only the entries $D_{i,i+c}=i-1$, $2\le i\le h+1$.
+Then $[U,D]=U^{c+1}$, and $N=D+xU^{c+1}$ has the first row $x e_{p-h+1}^T$, which vanishes in the last $h-1$ columns. Choose a polynomial $H$ in $D$ without constant
+term with $H^2-H=D$, by solving successively in powers of the
+nilpotent $D$. Taking $M(0)=e_1e_1^T+H$ gives the required spectrum
+and $M^2-M=N$, since $D$ kills the first coordinate on both sides.

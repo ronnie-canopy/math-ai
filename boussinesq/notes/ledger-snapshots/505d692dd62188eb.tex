@@ -1,0 +1,12 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Theorem 3.5 thm:means
+For $(E,\omega)\in\mathcal G$ the mean $\nu$ of $\varphi^2$ in Lemma~\ref{lem:means} is zero on both half-lines. Thus
+$D=\operatorname{diag}(m,-m)$ with $m=m(E)=\pi k'(E)$.
+
+Let $u_\delta=u_+(\cdot,E+i\delta,\omega)$ with $u_\delta(0)=1$, and $n_0=1$. Then $(u_\delta(1),u_\delta(0))\to(\psi(1),\psi(0))$,
+so $a_\delta(0)\to a^0=(\sqrt{2\eta},0)$, and $\delta\sum_{n\ge1}|u_\delta(n)|^2=W_0(\overline{u_\delta},u_\delta)/(2i)\to\eta$
+by Lemma~\ref{lem:frame}. Lemma~\ref{lem:averaging} gives $A(r)=e^{-rD}a^0=O(1+\sqrt r)$. Now
+$D^2=(m^2-|\nu|^2)I$ and $|\nu|\le m$. If $|\nu|<m$, put $\lambda=(m^2-|\nu|^2)^{1/2}>0$; then
+$e^{-rD}=\cosh(\lambda r)I-\lambda^{-1}\sinh(\lambda r)D$, and the second component of $A(r)$ is
+$\sqrt{2\eta}\,\nu\,\lambda^{-1}\sinh(\lambda r)$, which is $O(1+\sqrt r)$ only if $\nu=0$. If $|\nu|=m>0$, then
+$e^{-rD}=I-rD$ and the second component is $\sqrt{2\eta}\,\nu r$, contradicting the $O(1+\sqrt r)$ bound. So $\nu=0$ for the forward mean, and the
+backward mean is the same by Lemma~\ref{lem:means}.

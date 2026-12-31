@@ -1,0 +1,169 @@
+% bsq_6_ballistic_transport.tex Theorem 9.1 thm:finitegapvelocity
+For every $\omega\in\Omega$ there are bounded self-adjoint operators $\mathcal V_\omega,K_\omega$
+on $\ell^2(\Z)$ such that
+\[
+ A=\mathcal V_\omega+i[J_\omega,K_\omega],\qquad
+ \mathcal U\mathcal V_\omega\mathcal U^{-1}=\operatorname{diag}(v,-v),\qquad v=1/(\pi k')
+\]
+in the representation of Proposition~\ref{prop:rep} on the open bands. The kernel of
+$\mathcal V_\omega$ is trivial. With $C$ depending only on the band edges, for $t\ne0$,
+\[
+ \left\|\frac1t\int_0^t U_s^* A U_s\,ds-\mathcal V_\omega\right\|\le \frac C{|t|},
+ \qquad
+ \left\|\frac1tU_t^* X U_t f-\mathcal V_\omega f\right\|
+ \le\frac{\|Xf\|+C\|f\|}{|t|}\quad(f\in D(X)).
+\]
+The first estimate is in operator norm. Its error is $o(1/|t|)$ only for constant coefficients.
+The entries of $K_\omega$ decay exponentially in the distance to the diagonal.
+In particular every nonzero $f\in D(X)$ exhibits
+strong ballistic transport for every reflectionless Jacobi matrix with spectrum $\mathfrak e$.
+
+\emph{Band data.}
+We use the finite-gap formulas of Teschl
+\cite[(1.100), Theorem~8.10, (8.64)--(8.66), Theorem~8.17 and (9.28), (9.48)]{Te00}.
+The coefficients are quasi-periodic. The bounds on $a$ and $1/a$ in (9.28), (9.48)
+are uniform over the compact Dirichlet torus. Thus the hull is a compact abelian group
+with the shift a translation by a generator (take the closure of the cyclic group of phases
+and divide by the common stabilizer of the coefficients).
+Put $R(z)=\prod_{j=0}^{2r+1}(z-E_j)$, $w=\sqrt R\sim z^{r+1}$ at infinity. With this sign of the root,
+\[
+ g_n(z)=G(n,n;z)=-P_n(z)/w(z),\qquad
+ h_n(z)=2a(n)G(n,n+1;z)-1=-H_n(z)/w(z).
+\]
+Here $P_n$ is monic with one zero in each closed gap $[E_{2j-1},E_{2j}]$, $1\le j\le r$,
+and $H_n$ is real monic of degree $r+1$. These identities pass from translates to the hull:
+interpolate at fixed nonreal points, using norm continuity of the resolvent. The polynomial
+coefficients at site $n$ are continuous functions of $T^n\omega$. They are bounded in terms
+of the edges alone by the same interpolation, since $\|J_\omega\|=\max_{\mathfrak e}|E|$. All diagonal spectral
+measures are absolutely continuous on the bands by inversion, with no mass elsewhere
+(the endpoint singularities are at worst inverse square roots).
+
+In what follows take upper boundary values on the band interiors. Then $g_n=i d_n$ with
+$d_n=|P_n|/\sqrt{|R|}>0$, and $h_n$ is purely imaginary. The right and left Weyl ratios
+at $n$ are respectively
+\[
+ \rho_n=\frac{1+h_n}{2a(n)g_n},\qquad
+ \frac{h_n-1}{2a(n)g_n}=\overline{\rho_n}
+\]
+by the Green kernel and its Wronskian. On any compact interval $K$ inside one band,
+$d_n,\rho_n$ and their reciprocals are bounded with all energy derivatives, uniformly in $n,\omega$:
+the gap zeros stay away from $K$ and $|\operatorname{Im}\rho_n|=1/(2a(n)d_n)$.
+Take $\varphi(0)=\sqrt{d_0}$ and $\varphi(n+1)=\rho_n\varphi(n)$. Then
+$W(\overline\varphi,\varphi)=i$ at zero and hence everywhere, giving $|\varphi(n)|^2=d_n$.
+The Green kernel now gives Proposition~\ref{prop:rep} for every phase on the open bands
+with the Jacobi determinant $-i/a(0)$ as in Theorem~\ref{thm:jacobi}.
+
+\emph{Growth of the energy derivative.}
+A dot denotes $\partial_E$. Since $(J_\omega-E)\dot\varphi=\varphi$, the Wronskian identity gives
+\[
+ W_n(\dot\varphi,\overline\varphi)-W_{n-1}(\dot\varphi,\overline\varphi)=d_n,\qquad
+ W_n(\dot\varphi,\overline\varphi)=-i\frac{\dot\varphi(n)}{\varphi(n)}+B_n,\quad
+ B_n=a(n)d_n\dot\rho_n .
+\]
+Pairing instead with $\varphi$ gives the cancellation
+$\sum_{j=L}^M\varphi(j)^2=[a(j)\varphi(j)^2\dot\rho_j]_{L-1}^M$.
+For the velocity we use the first pairing. Put $S_0=0$, $S_n-S_{n-1}=d_n$ for all $n$,
+so $S_{-1}=-d_0$. Then
+\begin{equation}\label{eq:fgderivative}
+ \frac{\dot\varphi(n)}{\varphi(n)}
+ = i S_n+D_n,\qquad
+ D_n=\frac{\dot\varphi(0)}{\varphi(0)}+i(B_0-B_n).
+\end{equation}
+On each compact subinterval of a band, $D_n$ is uniformly bounded.
+
+\emph{A bounded polynomial primitive.}
+Let $P_*=\int_\Omega P_0\,d\mu$, a monic polynomial of degree $r$. Averaging the diagonal
+measures gives $m=\pi k'=iP_*/w$ on each open band. Each closed gap contains a zero of $P_*$
+by the alternating signs. No endpoint of a gap can be a zero: all $P_0$ have the same weak
+sign there, so a zero of the average would by continuity and full support be a zero at
+every site. This contradicts $d_nd_{n+1}\ge 1/(4a(n)^2)$ from the Wronskian as the endpoint
+is approached. Thus all $r$ zeros lie in open gaps.
+
+Define polynomials $Q_n$ of degree at most $r-1$ by
+\[
+ Q_0=0,\qquad Q_n-Q_{n-1}=P_n-P_*,\qquad S_n=nm+iQ_n/w .
+\]
+We claim their coefficients are bounded uniformly, even over the entire isospectral torus.
+For $r=0$ they vanish. For $r>0$ fix a point $E$ inside a band. The Baker--Akhiezer formula
+\cite[(9.16), (9.20)--(9.26), (9.29)--(9.31)]{Te00} gives locally, on the right Weyl sheet,
+\[
+ \frac{\varphi(n,E)}{\varphi(0,E)}
+ = C(n,0)\frac{\theta(z(p,n))}{\theta(z(p,0))}\exp(n\,\Lambda(p)),\qquad
+ \Lambda(p)=\int_{p_0}^p\widehat\omega_{\infty_+,\infty_-},
+\]
+where $p$ lies over $E$ and $C(n,0)$ is independent of $E$.
+The logarithmic derivative of the theta quotient is bounded independently of $n$ and the
+initial divisor. Indeed, in $z(p,n)$ the divisor translates on the real torus of
+\cite[Lemma~9.1]{Te00}. The imaginary part of the Abel sum is fixed by (9.26) there,
+and real parts can be reduced modulo integers by theta periodicity.
+On this compact set the theta factors stay away from zero by (9.23) there,
+since all divisor points lie over closed gaps. The derivative of the Abel map at $p$
+is independent of the divisor.
+
+Consequently \eqref{eq:fgderivative} gives $iS_n=n\dot\Lambda+O_E(1)$.
+Averaging over the hull and dividing by $n\to+\infty$ identifies $\dot\Lambda=i m$.
+In particular $P_*$ depends only on the edges. For all $n\in\Z$ this gives
+$Q_n(E)=O_E(1)$. Interpolation at $r$ fixed distinct interior energies proves the
+claim. This step requires no derivative bound at the edges.
+
+\emph{The correction.}
+Suppress $\omega$ and define a real finite-band operator $L$ by
+\[
+ (Lf)(n)=\big[(\tfrac12 H_n'-Q_n)(J)f\big](n)
+       -a(n)\big[P_n'(J)f\big](n+1).
+\]
+Primes denote polynomial derivatives and in both terms the coefficients are those at $n$.
+The coefficient bounds above give a common norm bound for $L$.
+We first compute on the formal solutions at interior energies, where all rows are finite.
+Since $\rho_n=(H_n-w)/(2a(n)P_n)$ and $d_n=iP_n/w$,
+\[
+ v=-iw/P_*,\qquad vB_n=\frac{H_n'-\dot w-2a(n)\rho_n P_n'}{2P_*}.
+\]
+Substitute in \eqref{eq:fgderivative}, using $v S_n=n+Q_n/P_*$. This yields
+\[
+ L\varphi=P_*\bigl(X\varphi+i v\dot\varphi+c(E)\varphi\bigr),\qquad
+ c(E)=\frac{\dot w}{2P_*}-i v\frac{\dot\varphi(0)}{\varphi(0)}+v B_0.
+\]
+Here the scalar $c(E)$ is independent of the site and disappears on applying $J-E$.
+Using $(J-E)\dot\varphi=\varphi$ once more we obtain
+\[
+ \bigl(A P_*(J)-i[J,L]\bigr)\varphi=P_* v\varphi .
+\]
+The operator on the left has purely imaginary entries, so the conjugate solution has
+eigenvalue $-P_* v$. These row identities imply the bounded operator identity
+\[
+ A P_*(J)-i[J,L]=\mathcal V_\omega P_*(J).
+\]
+Indeed, apply $\mathcal U$ to the adjoint of the left side acting on a finitely supported
+vector and move the finite sums onto the two solutions. The multipliers are real,
+and $v$ is bounded and positive on band interiors by its formula and the gap location
+of the zeros of $P_*$.
+
+Now $P_*(J)$ has a bounded inverse with norm depending only on $\mathfrak e$.
+Multiply on the right by this inverse and take the self-adjoint part to get the
+asserted decomposition with
+\[
+ K_\omega=\tfrac12\bigl(LP_*(J)^{-1}+P_*(J)^{-1}L^*\bigr).
+\]
+Since $\mathcal V_\omega$ commutes with $J$, integration gives
+\[
+ \int_0^t U_s^* A U_s\,ds=t\mathcal V_\omega+U_t^*K_\omega U_t-K_\omega .
+\]
+This proves the estimates with $C=2\sup_\omega\|K_\omega\|$, by the position identity
+on $D(X)$ in Lemma~\ref{lem:motion}(ii). The bounds used for this supremum
+apply to every initial divisor for the given edges. To see the exponential decay, take
+$M>\max_{\mathfrak e}P_*^2$ and expand
+\[
+ P_*(J)^{-1}=\frac{P_*(J)}M\sum_{j\ge0}\bigl(I-P_*(J)^2/M\bigr)^j .
+\]
+The summands decay geometrically in norm and their bandwidths grow at most linearly.
+Multiplication by the finite-band $L$ preserves exponential decay.
+
+\emph{Sharpness.}
+Write $Y(t)=U_t^*K_\omega U_t-K_\omega$. If the first error is $o(1/|t|)$ as
+$t\to+\infty$, then $\|Y(t)\|\to0$. But $Y(t+s)-Y(t)=U_t^*Y(s)U_t$, hence
+$Y(s)=0$ for every $s$. Differentiating at zero gives $A=\mathcal V_\omega$, so
+$[J,A]=0$. Its $(n,n)$ and $(n,n+1)$ entries are $2i(a(n-1)^2-a(n)^2)$ and
+$ia(n)(b(n)-b(n+1))$, respectively. Positivity of $a$ forces both coefficients
+to be constant. Conversely constant coefficients give $[J,A]=0$ and the averaged
+current is exact. The same argument works as $t\to-\infty$.

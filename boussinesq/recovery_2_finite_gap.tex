@@ -1,0 +1,454 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,microtype,comment}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+
+\excludecomment{status}
+\title[Five real edges]{A sharp cutoff for recovery of five real band edges from the fifth-order Green function}
+\author{Ronnie Dickson}
+\date{Draft, December 2026.}
+\begin{document}
+\begin{abstract}
+For a stationary KdV pair of orders two and five, the diagonal resolvent of the
+fifth-order operator at one point determines the five centered band edges and two
+Dirichlet coordinates through exponent 28 in the inverse fifth root of energy.
+Two distinct curves attain this bound with both coordinates strictly inside their gaps.
+The proof uses a primitive of the sheet function as a local parameter.
+In genus $g$ we give a finite bound and show that exactly $g$ additional continuous
+real measurements are needed for uniform recovery of the sheets.
+Up to reflection the sharp count drops to $g-1$. Second spatial derivatives of
+the diagonal attain it, with a sharp last exponent on every fixed curve.
+The inverse on reflection classes has a sharp square-root modulus in genus at least two.
+\end{abstract}
+\maketitle
+
+\section{The measurement}
+
+How many terms of the diagonal resolvent at a single point determine the five
+band edges of the commuting second-order operator? With the symmetry imposed
+in \cite[Theorem 4.1]{S}, the last exponent needed is 16. Without that
+symmetry two different curves can agree through exponent 27. The next
+coefficient separates them. To fix the freedom to translate the edges, write
+\[
+ R(y)=\prod_{j=1}^5(y-e_j)=y^5+a y^3+\cdots,\qquad
+ e_1<e_2<e_3<e_4<e_5,\qquad \sum_j e_j=0 .
+\]
+These are the edges in the coordinate $y=-\eta$ for the partner $-L$.
+Thus the Schr\"odinger polynomial is $P(\eta)=-R(-\eta)$. At the observation point let
+\[
+ \gamma_1\in[e_1,e_2],\qquad \gamma_2\in[e_3,e_4],\qquad
+ N(y)=(y-\gamma_1)(y-\gamma_2)=y^2+cy+d .
+\]
+The two Dirichlet coordinates for $L$ are $-\gamma_j$.
+We take the monic operator $B$ with $B^2=-P(L)$ as in \cite[Section 4]{S}.
+Write $z=t^{-5}$, $r=t^2$ and choose a fixed sector away from the rays $\operatorname{Re}(\omega^j/t)=0$,
+$\omega=\exp(2\pi i/5)$.
+On the branch with $ry\to1$ put
+\[
+ R(y)=r^{-5},\qquad f(t)=\frac{N(y)}{R'(y)},\qquad
+ 5f=r^2\sum_{n\ge0}H_n r^n .
+\]
+Here $H_0=1$, $H_1=c$ and $H_2=d-a/5$ by substitution.
+
+\begin{theorem}\label{thm:fivegeneral}
+The diagonal of $(B-z)^{-1}$ at one point through $t^{28}$ determines $R$ and $N$.
+Even for strictly interior data, terms through $t^{27}$ need not determine $R$.
+\end{theorem}
+
+The centering is necessary since a translation of the partner shifts all its edges.
+Theorem~\ref{thm:fivegeneral} concerns the curve and projected coordinates.
+Theorem~\ref{thm:oddprimitive} gives a sufficient bound in every genus and treats
+the remaining choices of sheets. Theorem~\ref{thm:reflection} shows what can be
+recovered without choosing a direction on the line. For five edges, once the
+diagonal is known, one second derivative distinguishes the two reflection classes
+when both coordinates are interior. Corollary~\ref{cor:reflectstable} locates
+the loss of Lipschitz stability at simultaneous endpoints.
+
+\subsection*{Realization and sign}
+For completeness take $s_j^2=R(\gamma_j)$ and evolve the initial data by
+\[
+ \gamma_{j,x}=\frac{2s_j}{\gamma_j-\gamma_k},\qquad
+ s_{j,x}=\frac{R'(\gamma_j)}{\gamma_j-\gamma_k},\qquad k\ne j .
+\]
+These are smooth equations on the product of two disjoint compact ovals.
+Set $V=2(\gamma_1+\gamma_2)$, $L=-\partial_x^2+V$ and
+$F(\eta)=N(-\eta)=\sum b_j\eta^j$.
+As in \cite[(3.7)--(3.10)]{GH} and \cite[Section 4]{S},
+\[
+ P=(\eta-V)F^2+\tfrac12 FF_{xx}-\tfrac14 F_x^2,\qquad
+ B=\sum_{j=0}^2(b_j\partial_x-b_{j,x}/2)L^j .
+\]
+Indeed the polynomial difference has degree at most three and vanishes at $-\gamma_j$.
+Its spatial derivative is divisible by $F$, giving double zeros when the coordinates
+move, hence everywhere by continuity. Differentiation gives the stationary equation
+for $F$. The verification of commutation, $B^2=-P(L)$ and $B^t=-B$ in \cite[Section 4]{S}
+uses only this identity and the monic leading terms. With bounded smooth coefficients
+and bounded derivatives the domains of $B,B^2$ are $H^5,H^{10}$, respectively,
+by the leading derivative and Sobolev interpolation. In particular $-iB$ is
+self-adjoint by relative bound zero of the lower terms.
+
+Here is an alternative way to obtain the sheet sum in \cite[Theorem 4.1]{D}.
+Transposition preserves the kernel diagonal and changes $B$ to $-B$. Taking half the
+difference of the resolvents at $z$ and $-z$ gives on the diagonal
+\[
+ G_B(z,x,x)=-z\sum_{R(y_j)=z^2}\frac{G_L(-y_j,x,x)}{R'(y_j)} .
+\]
+This follows by partial fractions of $(P(L)+z^2)^{-1}$.
+Let $k_j=\omega^j/t$, with $y_j\sim k_j^2$.
+On $L\phi=-y_j\phi$ the two logarithmic derivatives are
+$(F_x/2\pm z)/F$ at $\eta=-y_j$, asymptotic to $\pm k_j$ uniformly in $x$.
+Their Wronskian gives $G_L(-y_j,x,x)=\operatorname{sgn}(\operatorname{Re}k_j)N(y_j)/(2z)$,
+in agreement with \cite[(3.35)]{GRT}. Since $\sum_j N(y_j)/R'(y_j)=0$
+by partial fractions of $N/(R-z^2)$, precisely the terms with
+$\operatorname{Re}k_j<0$ remain, each with positive sign.
+Complementing and negating a block of three if necessary, and rotating the known
+starting index to zero, gives $g_j=f_j+f_{j+1}$ with $f_j=f(\omega^{-j}t)$.
+Then $f_j=-g_{j+1}-g_{j+3}$. These operations preserve the truncation order.
+
+\section{The cutoff}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fivegeneral}]
+Center the numerator by $w=y+c/2$. Put $A=c^2/4-d>0$ and
+$Q(w)=R(w-c/2)$. Thus $N=w^2-A$. Use a primitive with arbitrary real constant $B_0$,
+\[
+ U^3=w^3-3Aw+B_0,\qquad U\sim r^{-1},\qquad
+ \frac{dU^3}{dr}=-15r^{-6}f .
+\]
+In the last expression $f$ is viewed as a function of $r$. Since $U^3$ is
+meromorphic at $r=0$, its derivative has zero residue. Thus $H_3=0$ and
+termwise integration introduces no logarithm.
+Write $Q(w(U))=\sum_{n\ge0}T_n U^{5-n}$. For $l\ge4$, agreement through $H_l$
+is equivalent to agreement through $T_l$ for some choices of the two constants.
+Indeed, the derivatives of the primitives then differ by $O(r^{l-3})$.
+Match their constant terms to make the primitives differ by $O(r^{l-2})$.
+The two $U$'s differ by $O(r^l)$, so the inverse functions $r^{-1}(U)$ differ by
+$O(U^{-l})$ since their leading terms are $U$. Taking fifth powers gives
+$O(U^{4-l})$. Each step reverses by extracting the root with prescribed leading
+term, inverting and differentiating. A common shift of both primitives is free.
+
+Write $(T_0,\ldots,T_5)=(1,C,L_0,M,K,J)$.
+Only $A$ and $B_0$ are now unknown. Indeed
+\begin{align*}
+ Q(w)={}&w^5+Cw^4+(L_0-5A)w^3+(M-4AC+5B_0/3)w^2\\
+ &+(K+5A^2-3AL_0+4B_0 C/3)w\\
+ &+J+2A^2 C-10AB_0/3-2AM+B_0 L_0 .
+\end{align*}
+This triangular comparison and the calculations below follow from one coefficient
+formula. Change variables in the residue of $Q(w(U))U^{n-5}\,dU/U$ to obtain
+\[
+ T_n=[X^n]\,X^5 Q(1/X)(1-AX^2)
+           (1-3AX^2+B_0X^3)^{(n-8)/3}.
+\]
+In particular $T_8=T_{11}=0$. For reconstruction one may set the constant
+term of $U^3$ in $r$ to zero, revert the resulting series, then solve the coefficient
+equations for $A>0,B_0\in\mathbb R$. The following comparison proves uniqueness.
+
+Suppose two candidates agree through $T_{12}$. Shift the primitives together
+so their constants sum to zero. A common positive change of unit in $w,U$
+and the corresponding fifth-power scaling of $Q$ set the mean of the two $A$'s
+to one. Write $A_\pm=1\pm v$ and $B_{0,\pm}=\pm3b$.
+If $v=0$, half the differences at indices $7,9$ are
+$b(5-K)$ and $b(3K-15-10b^2)/3$. Hence $b=0$.
+
+Otherwise set
+\[
+ q=b/v,\quad W=v^2\in(0,1),\quad X_0=q^2,\quad h=2C-5q,\quad m=M-2C .
+\]
+Let $D_n=(T_{n,+}-T_{n,-})/(2v)$. The equation $D_6=0$ gives
+$K=5+5W/3+2qm$. Substitution in the coefficient formula gives
+\begin{align*}
+ D_7/2&=(1-X_0)m-Wh/3,\\
+ 3(D_7+D_9)/(2W)&=(3X_0+1)h-m+10q(X_0-1),\\
+ 3D_{10}/(4W)&=qm-q(X_0+3)h+5(1-X_0^2)+W/3,\\
+ 3(D_{12}+2D_{10})/(8W)&=qWh+q(X_0-1)m-4W/3 .
+\end{align*}
+All four right sides vanish. The first and last give $qh=2$.
+The second then gives $qm=10X_0^2-4X_0+2$, and the third yields
+$W=3(1-X_0)(5X_0-1)$. In particular $X_0\ne1$.
+Multiplying the first by $q$ gives $qm=2(5X_0-1)$, so
+$(X_0-1)(5X_0-2)=0$. But $X_0=2/5$ gives $W=9/5$, impossible.
+Thus $A,B_0$ and $Q$ agree. Finally $c=-2C/5$ by centering of $R$, recovering
+both original polynomials after undoing the common scaling.
+
+For sharpness use the displayed formula for $Q$ without scaling, with
+\[
+ (C,L_0,M,K,J)=\left(-\frac{53}{22},3,-\frac{33027}{7381},
+                        \frac{1942581}{450241},-5\right),\qquad
+ A_\pm=\frac{623\pm24}{671},\quad B_{0,\pm}=\mp\frac{72}{671}.
+\]
+The quintics differ in their coefficients of $w^3$. For each quintic the signs at
+$-2,-1,-3/4,0,3/4,1,2,3$ are respectively $-,+,+,-,+,+,-,+$.
+This accounts for five distinct real zeros. Since $3/4<\sqrt{A_\pm}<1$,
+the points $\pm\sqrt{A_\pm}$ are strictly inside the required intervals.
+Translation to $y=w+C/5$ preserves these inequalities.
+Substitution gives equality through $T_{11}$ and
+\[
+ T_{12,+}-T_{12,-}=-\frac{38730203136}{91271485923347521}.
+\]
+Thus the first difference in $5f$ occurs at $r^{14}=t^{28}$, and the
+physical expansion distinguishes the two curves at exactly that exponent.
+\end{proof}
+
+\begin{status}
+Draft proof, Codex, 19 December 2026. The script check\_recovery\_extension.py
+verifies the elimination identities, both rational examples and the physical
+order by independent quintic reversion. It checks the free limit, partial
+fractions and four oval data. On the asymmetric curve with roots
+$-9,-3,1,4,7$ it constructs the jet matrix of $-L$ on $Bu=zu$ for
+$\gamma_1=-8,\gamma_2=3$ and all four choices of signs. Its characteristic
+polynomial is $R(y)-z^2$ and the $(1,5)$ adjugate entry is $(y+8)(y-3)$.
+Claude's independent review and check\_recovery\_extension\_independent.py
+found no error in the two theorems reviewed under issue 85.
+Compared \cite{GH,GRT}. Priority open.
+\end{status}
+
+\section{Arbitrary genus and the remaining sign choices}
+
+Let $p=2g+1$, $g\ge1$. Use a centered monic $R$ with $p$ distinct real roots
+$e_1<\cdots<e_p$ and $N=\prod_{j=1}^g(y-\gamma_j)$ with
+$\gamma_j\in[e_{2j-1},e_{2j}]$. Keep $P(\eta)=-R(-\eta)$,
+$V=2\sum_j\gamma_j$ and $L=-\partial_x^2+V$. In the oval equations replace
+$\gamma_j-\gamma_k$ by $N'(\gamma_j)$. Now $F(\eta)=(-1)^gN(-\eta)$
+and the sum defining $B$ runs to $g$ and is multiplied by $(-1)^g$ to make it monic.
+The same double-zero proof applies since the difference has degree at most $2g-1$.
+The two signs $(-1)^g$ cancel in the logarithmic derivatives, so the diagonal
+calculation gives
+\[
+ z=t^{-p},\qquad R(y)=r^{-p},\qquad
+ pf=p\,N(y)/R'(y)=r^g\sum_{n\ge0}H_n r^n,\qquad r=t^2 .
+\]
+The $g$ consecutive terms determine the sheet to the same order, since
+$1+X+\cdots+X^{g-1}$ is coprime to $X^p-1$. Apply the inverse polynomial
+modulo $X^p-1$ to the cyclic shifts of the measured sum.
+
+Write $k=g+1$, $N^*(u)=u^gN(1/u)$ and $R^*(u)=u^pR(1/u)$. Then
+\begin{equation}\label{eq:residueH}
+ H_n=[u^n]N^*(u)R^*(u)^{(n-k)/p}.
+\end{equation}
+Indeed substitute $u=1/y$ and $r=uR^*(u)^{-1/p}$ in the residue of
+$pf\,r^{-g-n}\,dr/r$, using $p\,dr/r=-R'(y)\,dy/R(y)$.
+In particular $H_k=0$. For fixed $R$ the first $g$ coefficients after $H_0$
+recover the descending coefficients of $N$ by a unit triangular system.
+
+\begin{theorem}\label{thm:oddprimitive}
+In this family, the diagonal through $t^{p^2+2p-1}$ determines $R,N$.
+If $j$ coordinates are interior, exactly $2^j$ initial data yield the same
+entire diagonal at the point. On every fixed curve, $g$ additional continuous
+real scalar observations suffice and fewer cannot always distinguish the data.
+One may take $H_{1,x},\ldots,H_{g,x}$.
+\end{theorem}
+
+\begin{proof}
+Take a monic polynomial $S$ with $S'=kN$.
+For $U^k=S(y)$ with $U\sim r^{-1}$ one has
+$dS/dr=-kp r^{-p-1}f$. As in Section 2, agreement through $H_l$,
+$l=kp$, gives, after matching constants, agreement of $R(y(U))$ through
+$U^{p-l}$. Indeed the primitives differ by $O(r^{l+1-k})$, so the
+parameters differ by $O(r^l)$.
+
+For two candidates take the product of
+$R_1(y_1)-R_2(y_2)$ over all $k^2$ pairs satisfying
+$S_1(y_1)=S_2(y_2)=u$. This is a polynomial in $u$ by separate symmetry.
+At $u=U^k$ all factors are $O(U^p)$. The $k$ pairs with matching leading
+terms are $O(U^{p-l-1})$ by the preceding comparison and its rotations.
+The product is therefore $O(U^{pk^2-k(l+1)})=O(U^{-k})$, hence zero.
+
+One factor vanishes identically as a Laurent series. In the two resulting
+rational function fields, $S_i$ and $R_i$ generate the full field, since
+the index of their joint field divides both $k$ and $p$. Thus
+$\mathbb C(y_1)=\mathbb C(y_2)$ inside the Laurent series field.
+The generators differ by a fractional linear transformation fixing infinity,
+hence by an affine transformation. Its slope has both $k$th and $p$th powers
+one by monicity. Centering $R_i$ removes the translation, so $R_1=R_2$
+and $S_1=S_2$. Differentiating gives $N_1=N_2$.
+
+The diagonal depends only on $R,N$, first in a sector and then by analytic
+continuation and transposition. Each interior coordinate admits either sign
+of $s_j$. Moving both arguments together differentiates just the numerator
+in the sheet formula. Since $ry\to1$ and $R'$ has leading coefficient $p$,
+the map from the descending coefficients of $N_x$ to
+$H_{1,x},\ldots,H_{g,x}$ is triangular with diagonal one. Now
+\[
+                      N_x(\gamma_i)=-N'(\gamma_i)\gamma_{i,x}=-2s_i .
+\]
+This separates every choice, so the resulting operators are distinct.
+The smooth oval equations determine them globally.
+
+Finally, near any simultaneous endpoint the $s_i$ are local coordinates
+by simplicity of the edges. Reversing all signs fixes the projected data.
+On a small sphere in these coordinates any $g-1$ continuous real functions
+take identical values at some antipodal pair by Borsuk--Ulam
+\cite[Theorem 1.1]{Powell}. For $g=1$ this is immediate.
+\end{proof}
+
+For $g=2$ the two measurements are $c_x,d_x$ and $2s_i=-(c_x\gamma_i+d_x)$.
+Here the first derivative suffices because the roots stay in disjoint intervals.
+Compare the trigonal case in \cite[Theorem 2.8]{V}. The lower bound above
+allows reflection-related choices. On a particular trigonal curve,
+\cite[Theorem 2.7]{V} gives indistinguishable choices even after identifying reflections.
+
+\begin{status}
+Draft proof, Codex, 19 December 2026. The same script checks the block inverse,
+two resultant degrees and all sign patterns in the interpolation identity
+for genera one through five. For the sharp pair the product has degree three
+in $u$. It also checks the stationary identity and slope recovery at four
+genus-two data, including turning points. The general bound is sufficient
+and gives 34 in order five. The Borsuk--Ulam statement was checked in
+\cite[Theorem 1.1]{Powell}. Claude reviewed Theorem 3.1 under issue 85.
+Priority remains open.
+\end{status}
+
+\subsection*{Recovery without an orientation}
+Fix the observation point $x_0$. Reflection means replacing $V(x)$ by
+$V(2x_0-x)$. On initial data this fixes every $\gamma_i$ and reverses
+all $s_i$ together, by the oval equations and uniqueness. Spatial derivatives
+below move both arguments of the kernel along the diagonal.
+
+\begin{theorem}\label{thm:reflection}
+Once $R,N$ are known, exactly $g-1$ additional continuous real scalar
+observations are necessary and sufficient for uniform recovery up to reflection
+on each fixed curve. One may take
+\[
+                        H_{2,xx},\ldots,H_{g,xx}.
+\]
+For $g\ge2$ the sharp last exponent in the second spatial derivative of the
+physical diagonal is $4g$. For oriented recovery from the first derivative
+the sharp last exponent is also $4g$, for $g\ge1$. Both sharpness statements
+hold on every fixed curve, even with all coordinates interior and the full
+undifferentiated diagonal given.
+\end{theorem}
+
+\begin{proof}
+The stationary identity at $\eta=-y$ gives
+\begin{equation}\label{eq:recoverSquare}
+          N_x^2=4R-4(y+V)N^2+2NN_{xx}.
+\end{equation}
+Compare \cite[(3.9)]{GH}. Since $\deg N_x\le g-1$, the coefficient of
+$y^{2g-1}$ on the right vanishes. This fixes the leading coefficient
+$[y^{g-1}]N_{xx}=H_{1,xx}$ from $R,N$, since $V=2\sum\gamma_i$.
+Equation~\eqref{eq:residueH} now gives all of $N_{xx}$ from the indicated
+$g-1$ numbers. The polynomial square on the left determines $N_x$ up to a
+single overall sign. Evaluating $N_x(\gamma_i)=-2s_i$ recovers exactly the
+reflection class, including coordinates at endpoints. In genus one there is
+only one class for given projected data.
+
+For necessity let $g\ge2$. Fix the first coordinate in the interior with
+$s_1>0$. Near endpoints of the other ovals take a small sphere in
+$(s_2,\ldots,s_g)$. Antipodes have identical projections, because locally
+$\gamma_i$ depends only on $s_i^2$. They are distinct even modulo reflection
+since $s_1$ has not changed. Borsuk--Ulam on $S^{g-2}$ gives a collision for
+any $g-2$ continuous scalar observations \cite[Theorem 1.1]{Powell}.
+For $g=2$ the two points of $S^0$
+already give the collision with no observations.
+
+The index $n$ corresponds to $t^{2g+2n}$, and passage to the physical sum is
+invertible to each order. To see why the last coefficient is needed for the
+second derivative, keep the first coordinate as above. For $i>1$ choose
+interior points with
+\[
+                    s_i=b(\gamma_i-\gamma_1)
+\]
+for the same small $b>0$. These exist near any chosen endpoints by solving
+$R(y)=b^2(y-\gamma_1)^2$ there, since the endpoint roots are simple.
+Keep $s_1$ fixed and compare these data with those obtained by reversing
+all the other signs. Interpolation at the $\gamma_i$ gives
+\[
+ N_{x,\pm}=A\pm D,\qquad
+ A=\frac{-2s_1N(y)}{N'(\gamma_1)(y-\gamma_1)},\qquad
+ D=-2b(y-\gamma_1).
+\]
+Both interpolants have degree at most $g-1$. Subtracting
+\eqref{eq:recoverSquare} gives
+\[
+ N_{xx,+}-N_{xx,-}=\frac{2AD}{N}=\frac{8bs_1}{N'(\gamma_1)}\ne0 .
+\]
+This is constant in $y$, so only at $H_{g,xx}$ do the second derivatives
+first differ. For oriented recovery choose instead $s_i=b$ for every $i$,
+again possible near simple endpoints. Then $N_x=-2b$ by interpolation.
+Reflection changes it to $2b$, and the first difference is at $H_{g,x}$.
+\end{proof}
+
+\begin{status}
+Theorem 3.2, Codex, 19 December 2026. Exact check\_recovery\_reflection.py
+compares the residue with reversion and computes the second derivatives from
+the oval equations for interior, mixed and endpoint data in genera one to six.
+It checks both last coefficients on examples, not the general existence
+or the topological lower bound. Stationary identity and Borsuk--Ulam as above.
+Independent review requested. Novelty not established.
+\end{status}
+
+\begin{corollary}\label{cor:reflectstable}
+Fix $R$ and $g\ge2$. Equip the data
+$J=(H_1,\ldots,H_g,H_{2,xx},\ldots,H_{g,xx})$ with Euclidean distance.
+In the quotient distance
+\[
+ \rho=\min_{\epsilon=\pm1}\|(\gamma,s)-(\widetilde\gamma,\epsilon\widetilde s)\|
+\]
+the inverse satisfies $\rho\le C_R\|J-\widetilde J\|^{1/2}$.
+It is Lipschitz on compact sets avoiding simultaneous endpoints. No exponent
+greater than $1/2$ works on any neighborhood of a simultaneous endpoint.
+\end{corollary}
+
+\begin{proof}
+Write $A=N_x$ and $\delta=\|J-\widetilde J\|$. By the triangular systems
+and \eqref{eq:recoverSquare}, the coefficients of $N$ and $A^2$ depend
+polynomially on $J$. The data range is compact. Roots of $N$ stay in disjoint
+closed intervals, so evaluating $\widetilde N$ at $\gamma_i$ and bounding the
+other factors below gives $\|\gamma-\widetilde\gamma\|\le C_R\delta$.
+
+For polynomials of degree at most $g-1$ the coefficient norms satisfy
+$\|PQ\|\ge c_g\|P\|\|Q\|$ with $c_g>0$, by compactness of the two unit
+spheres and absence of zero divisors. Hence
+\[
+ \|A-\widetilde A\|\,\|A+\widetilde A\|
+ \le c_g^{-1}\|A^2-\widetilde A^2\|\le C_R\delta .
+\]
+The smaller factor is $O_R(\sqrt\delta)$. On a compact set avoiding $s=0$
+the larger factor is bounded below by $\|A\|$, uniformly positive there.
+Evaluation at the moving roots via $2s_i=-A(\gamma_i)$ gives both bounds.
+
+Near any simultaneous endpoint use the local coordinates $s$ of
+Theorem~\ref{thm:oddprimitive}. Compare $(h,h,0,\ldots,0)$ and
+$(h,-h,0,\ldots,0)$ for small $h>0$. Their projections agree and $\rho=2h$.
+Every component of $J$ is smooth and even under simultaneous reversal, so
+its differential at the origin vanishes. Thus $\delta=O(h^2)$, ruling out
+any larger exponent. This obstruction holds for any finite collection of
+twice continuously differentiable reflection-invariant observations.
+\end{proof}
+
+For example, if $g=2$ the only additional datum is $H_{2,xx}=d_{xx}$
+in the notation $N=y^2+cy+d$ of Section 1. Reversing only $s_2$ gives
+\[
+ H_{2,xx}(s_1,s_2)-H_{2,xx}(s_1,-s_2)
+                 =-\frac{8s_1s_2}{(\gamma_1-\gamma_2)^2}.
+\]
+This follows from the interpolation calculation with $b=s_2/(\gamma_2-\gamma_1)$.
+For $R=y(y^2-1)(y^2-4)$ and $(\gamma_1,\gamma_2)=(-2+u,u)$,
+$u\downarrow0$, the squared heights are asymptotic to $24u$ and $4u$.
+The quotient distance squared divided by the absolute change in $H_{2,xx}$
+therefore tends to $\sqrt{2/3}$.
+
+\begin{status}
+Corollary 3.3, Codex, 19 December 2026. The exact endpoint test in
+check\_recovery\_reflection.py differentiates the product of the two
+coordinates using the oval equations and checks the squared ratio limit.
+This is a fixed-curve statement. No bound for recovery of $R$ is claimed.
+The product estimate is elementary. Independent review and priority open.
+\end{status}
+
+\section*{Acknowledgments}
+This paper was produced with AI models. Under the author's direction, OpenAI's ChatGPT/Codex developed
+and wrote the proofs and the computations, and Anthropic's Claude reviewed them and checked the computations independently. The author takes responsibility for any
+errors. The work awaits independent expert review.
+
+\begin{thebibliography}{9}
+\bibitem{S} R. Dickson, \emph{Recovery of a spectral curve from a diagonal Green function at one point}, companion paper, 2026.
+\bibitem{D} R. Dickson, \emph{Green's functions and Jacobi inversion for the Boussinesq hierarchy}, companion paper, 2026.
+\bibitem{V} R. Dickson, \emph{The Boussinesq Lax operator. V. Recovery and nonuniqueness from local spectral data}, companion paper, 2026.
+\bibitem{GH} F. Gesztesy and H. Holden, \emph{Dubrovin equations and integrable systems on hyperelliptic curves}, arXiv:solv-int/9807006.
+\bibitem{GRT} F. Gesztesy, R. Ratnaseelan and G. Teschl, \emph{The KdV hierarchy and associated trace formulas}, University of Vienna electronic archive.
+\bibitem{Powell} M. Powell, \emph{The Borsuk--Ulam theorem}, notes, 14 May 2010.
+\end{thebibliography}
+\end{document}

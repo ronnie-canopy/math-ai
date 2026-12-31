@@ -1,0 +1,62 @@
+% bsq_7_odd_order.tex Theorem 7.5 thm:multfunction
+\begin{enumerate}
+\item[(i)] For almost every $\lambda$ the multiplicity of the spectrum at $\lambda$ is $m_H(\lambda)$. After a change at finitely many points $m_H$ is a step
+function with odd values between $1$ and $n$, it is $1$ near $\pm\infty$, and its total variation satisfies
+\[
+ \operatorname{Var}m_H\le4g+2(n-1).
+\]
+\item[(ii)] Let $m$ be any step function with finitely many jumps, odd values between $1$ and $n$, and the value $1$ near $\pm\infty$. There is an
+$H$ with $m_H=m$ outside a finite set, of genus $\max\bigl(0,\frac14\operatorname{Var}m-k\bigr)$. By (i) this is the least possible genus.
+\end{enumerate}
+
+(i) Let $\lambda_0$ be real with distinct eigenvalues $y$. They are analytic in $\lambda$ near $\lambda_0$. For $\operatorname{Im}\lambda>0$ the spaces
+$N_\pm(\lambda)$ are invariant under $Q$ and span all solutions, so each is spanned by eigenfunctions of $Q$, and the $n$ eigenvalues are divided
+between them. The partition is locally constant by continuity and simplicity. By the proof of Theorem~\ref{thm:acodd}(i), the upper limits of the jets of $N_-$ and $N_+$ are $V$ and $W=U^\perp$, respectively.
+By the proof of Theorem~\ref{thm:regulararcs}, $Q$ is symmetric for $B$ on $\ker(H-\lambda_0)$. Thus each real eigenline is nondegenerate and each nonreal conjugate pair spans a nondegenerate indefinite plane, orthogonal to the other summands.
+Since $B\ge0$ on $V$ and $B\le0$ on $W$, each such pair contributes one line to each radical. Now $W\cap W^\perp=U\cap U^\perp=U_0$, so Theorem~\ref{thm:acodd} gives the multiplicity $n-\dim V_0-\dim U_0=m_H(\lambda_0)$. It is $1$ at high energy by
+Theorem~\ref{thm:odd}.
+
+The function $\lambda$ on $\mathcal K$ has degree $n$ and its only pole is $P_\infty$. By the formula of Riemann and Hurwitz its ramification over $\C$
+has total order $2g+n-1$. A real point over $e\in\R$ with odd ramification index lies on one real sheet on each side of $e$. With even
+index it lies on two on one side and none on the other. So the jump of $m_H$ at $e$ is at most twice the ramification over $e$, and the sum over $e$ gives (i).
+
+(ii) \emph{The curve.} We construct the leading term $(-i\partial)^n$. If its sign differs from $i\partial^n$, conjugate both operators by $f(x)\mapsto f(-x)$ at the end. This preserves the energy and multiplicity. Let $I_0,\dots,I_M$ be the intervals of constancy
+of $m$ from left to right, with $m=n-2r_j$ on $I_j$, so $r_0=r_M=k$. Let $R=\sum_j|r_{j+1}-r_j|=\frac12\operatorname{Var}m$. This is an even number. If $R<2k$, choose
+$k-R/2$ further points in $I_M$, regard each as an interval with $r=k-1$, and include them in the list. This raises $R$ to $2k$.
+
+We glue $n$ copies of the closed upper half plane, numbered $a_1,\dots,a_k,b_1,\dots,b_{k+1}$, to $n$ copies of the lower one with the same
+numbers. Across $I_j$ the gluing exchanges the numbers in $r_j$ disjoint pairs $\{a,b\}$ and fixes the other numbers. Start with the pairs
+$\{a_i,b_i\}$. When $r_j$ decreases, dissolve pairs $\{a_i,b_i\}$ in the order of decreasing $i$, and when there are none left, pairs $\{a_i,b_{i+1}\}$. When it
+increases, form pairs $\{a_i,b_{i+1}\}$ for the largest $i$ with $a_i$ free. Then $b_{i+1}$ is free too. There are $R/2\ge k$ dissolutions, so all pairs are $\{a_i,b_{i+1}\}$ in the
+end. Between neighbouring intervals the gluing changes by $|r_{j+1}-r_j|$ disjoint pairs, which gives as many simple ramification points, and at
+an added point one of index three. The first and the last system of pairs together form the path
+$b_1a_1b_2a_2\dots a_kb_{k+1}$. So the monodromy at infinity is an $n$-cycle. We obtain a compact connected surface $\mathcal K$ with the function $\lambda$, one point $P_\infty$ over infinity
+and total ramification $R$ over $\C$. Its genus is $\frac12R-k$. The exchange of the copies with the same number is an antiholomorphic involution $\tau$. Its fixed points $\mathcal K_\R$ are the points over $\R$ in copies whose number is
+fixed by the gluing, with their limits. So there are $m(\lambda)$ of them over almost every real $\lambda$.
+
+Let $\mathcal K^+$ consist of the open copies $a_i$ of the upper half plane, the open copies $b_i$ of the lower one and the points of
+$\lambda^{-1}(\R)\setminus\mathcal K_\R$ between them. Every pair consists of an $a$ and a $b$, so $\mathcal K\setminus\mathcal K_\R$ is the disjoint union of the open sets
+$\mathcal K^+$ and $\tau\mathcal K^+$. Let $\kappa^n=\lambda$ near $P_\infty$ with $\kappa\circ\tau=\bar\kappa$. All $a_i$ are paired over $I_0$ and $I_M$, so the real sheet there
+is a $b$, and $\mathcal K^+$ is the side $\operatorname{Im}\kappa<0$.
+
+\emph{The operator.} These are the properties of the curve used in the proof of Theorem~V.\ref{V-thm:intervals}. As there, the harmonic function on
+$\mathcal K^+$ that vanishes on $\mathcal K_\R$ and is $-\operatorname{Im}\kappa+O(1)$ at $P_\infty$ gives a differential $\theta_*=-(1+O(\kappa^{-2}))\,d\kappa$, holomorphic outside $P_\infty$ and
+positive on $\mathcal K_\R\setminus\{P_\infty\}$, with the divisor of zeros $\mathcal D+\tau\mathcal D$. Let $\psi(x,\cdot)$ be the Baker--Akhiezer function
+with poles at most at $\mathcal D$ and $\psi=e^{i\kappa x}(1+O(\kappa^{-1}))$ at $P_\infty$. It satisfies $H\psi=\lambda\psi$ with a unique
+$H=(-i\partial)^n+\sum_{j\le n-2}h_j\partial^j$. The argument there with the compact set of divisors that split the zeros of
+positive differentials shows that $\psi$ is regular for all real $x$ and that all derivatives of the $h_j$ are bounded.
+
+It remains to see that $H$ is formally symmetric. Let $\psi^\tau=\overline{\psi\circ\tau}$ and
+\[
+ S(x,x',\lambda)=\sum_{\lambda(P)=\lambda}\psi(x,P)\,\psi^\tau(x',P)\,\frac{\theta_*}{d\lambda}(P).
+\]
+The differentials $\partial_x^i\psi\,\partial_x^j\psi^\tau\,\theta_*$ have no pole outside $P_\infty$. So their sums over the fibres are polynomials in $\lambda$ times
+$d\lambda$. The polynomials are $O(\kappa^{i+j+1-n})$. Hence $\partial_x^i\partial_{x'}^jS$ vanishes at $x'=x$ for $i+j<n-1$, and for $i+j=n-1$ it is a constant $\pm1$ or $\pm i$ different from zero.
+As a function of $x$, $S$ solves $(H-\lambda)S=0$. So it is a constant multiple of the Cauchy function of $H-\lambda$, which as a function of $x'$ satisfies the equation $(H^t-\lambda)S=0$ of
+the transposed operator. On the other hand $\psi^\tau$ satisfies $\overline H\psi^\tau=\lambda\psi^\tau$, where $\overline H$ has the conjugate coefficients. So $S$ satisfies the equation of $\overline H$ in $x'$ too. The functions
+$\partial_x^iS(x,\cdot,\lambda)$, $i<n$, are linearly independent, so $\overline H-\lambda$ and $H^t-\lambda$ have the same solutions. They have the same leading coefficient. So $\overline H=H^t$, that is, $H=H^*$.
+
+For large $l$ prime to $n$ there is a function $\eta=\kappa^l+\sum_{r<l}c_r\kappa^r$ on $\mathcal K$ with $\eta\circ\tau=\bar\eta$ and no pole outside $P_\infty$. The $c_r$ are real. The formal $n$th root
+$H^{1/n}=-i\partial+\dots$ is unique, hence symmetric. So $Q=\sum_{r\le l}c_r(H^{r/n})_+$, with $c_l=1$, is formally symmetric, and $Q\psi=\eta\psi$. The functions $\lambda$ and $\eta$ generate the field of $\mathcal K$, because their pole orders are relatively
+prime. So $\mathcal K$ is the normalization of the curve of $H$ and $Q$, and $m_H$ is the number of points of $\mathcal K_\R$ over
+$\lambda$ outside a finite set.

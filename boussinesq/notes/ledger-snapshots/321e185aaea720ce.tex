@@ -1,0 +1,60 @@
+% bsq_7_odd_order.tex Theorem 3.10 thm:ergodicsystems
+For real $E$ one has $\gamma_j=-\gamma_{n+1-j}$ and $r(E)\le\min(p,q)$. For almost every $\omega$ and almost every $E$ the multiplicity of the
+absolutely continuous spectrum is
+\[
+ N_{D_\omega}(E)=p+q-2r(E),\qquad \dim V_0(E)=\dim U_0(E)=r(E).
+\]
+In particular it is $|p-q|$ almost everywhere on the set where only $|p-q|$ exponents vanish.
+
+Write $T_j=\gamma_1+\dots+\gamma_j$, $T_0=0$, and $B(u,v)=v^*Ju$.
+
+\emph{Real energy.} Here $\Phi^*J\Phi=J$, so $\Phi^{-1}=J^{-1}\Phi^*J$ and the exponents are symmetric. The solutions that decay
+exponentially at $-\infty$ form the sum of the Oseledets spaces of positive exponents, of dimension $r$. The form $B$ is constant on
+pairs of them, hence zero, so $r\le\min(p,q)$.
+
+\emph{Nonreal energy.} Let $\lambda=E+i\varepsilon$ with $\varepsilon>0$, and let $V$ and $N$ be the initial data of the solutions square integrable at $-\infty$
+and at $+\infty$. By Theorem~\ref{thm:indexchannels}(ii) and its proof they have the dimensions $p$ and $q$, and $B$ is positive on $V$ and negative on $N$. Both move with the flow. Let the
+columns of $W$ be a basis of $V$ with $W^*JW=1$, and put $M=W^*W$. Its eigenvalues do not depend on the basis, and $M\ge\|J\|^{-1}$.
+Write $\Phi(x)W(\omega)=W(T_x\omega)C(x)$. Then $C^*C=W^*\Phi^*J\Phi W$, and $B(y,y)'=2\varepsilon|y|^2$ gives
+\begin{equation}\label{eq:systemgrowth}
+ (C^*C)'=2\varepsilon\,C^*M(T_x\omega)C,\qquad (\log\det C^*C)'=2\varepsilon\operatorname{tr}M(T_x\omega).
+\end{equation}
+Since $C^*C\le\|J\|\,\|\Phi W\|^2$, the integral of the second identity and Birkhoff's theorem give $\varepsilon\,\mathbb E\operatorname{tr}M\le p\gamma_1(\lambda)<\infty$.
+Consequently $\log\operatorname{tr}M(T_m\omega)=o(m)$ along the integers, and $C$ has the same exponents as $\Phi$ on $V$. They are at least
+$\varepsilon/\|J\|$ by \eqref{eq:systemgrowth}. In the same way, with $x\to-\infty$ in the integrability step, those of $\Phi$ on $N$ are at most $-\varepsilon/\|J\|$. So $N$ is the space of
+solutions with negative exponent. Each space $\{v:\limsup\frac1x\log|\Phi(x)v|\le\mu\}$ with $\mu\ge0$ contains $N$, so it is the sum of $N$ and its intersection with $V$, and
+the exponents on $V$ are $\gamma_1,\dots,\gamma_p$. By \eqref{eq:systemgrowth},
+\[
+ T_p(\lambda)=\varepsilon\,\mathbb E\operatorname{tr}M .
+\]
+The logarithm of the norm of $\wedge^jC$ applied to a decomposable vector grows at a rate at most $\varepsilon$ times the sum of the $j$ largest eigenvalues of
+$M$. Taking $j=r$ and subtracting, with $r=r(E)$ and $s_\ell(M)$ the sum of the $\ell$ smallest eigenvalues,
+\begin{equation}\label{eq:systemsmall}
+ \varepsilon\,\mathbb E\,s_{p-r}(M)\le T_p(\lambda)-T_r(\lambda),\qquad
+ \varepsilon\,\mathbb E\,s_{q-r}(M_N)\le T_p(\lambda)-T_{n-r}(\lambda).
+\end{equation}
+For the second bound take $W_N$ for $N$ with $W_N^*JW_N=-1$ and $M_N=W_N^*W_N$. Then $(C_N^*C_N)'=-2\varepsilon C_N^*M_NC_N$,
+so the $q-r$ largest exponents on $N$, which are $\gamma_{p+1},\dots,\gamma_{n-r}$, have sum at most $-\varepsilon\,\mathbb E\,s_{q-r}(M_N)$.
+
+\emph{Lower bound.} The functions $T_j$ are subharmonic on $\C$, as in the proof of Theorem~\ref{thm:strip}. The logarithms there have an integrable
+bound because $\log\|\Phi(1,\lambda,\omega)\|\le\|J^{-1}\|\int_0^1(|R_\omega|+|\lambda|)dx$, and $T_j\ge\frac jnT_n=\frac jn\operatorname{Im}\lambda\operatorname{tr}J^{-1}$
+bounds them below. At a real energy $E$ one has $T_r(E)=T_p(E)=T_{n-r}(E)$. By
+Lemma~\ref{lem:sublip} the right sides of \eqref{eq:systemsmall} are therefore at most $C(E)\varepsilon$ for almost every $E$ and small
+$\varepsilon$. Fatou's lemma for $\varepsilon=1/m$ shows that almost surely $s_{p-r}(M)$ stays bounded on a subsequence. So there are
+subspaces of $V(E+i\varepsilon)$ of dimension $p-r$ on which $B(u,u)\ge c|u|^2$ with a fixed $c>0$. A limit of them is a subspace of the boundary value of $V$ on which $B$ is positive
+definite, and it meets the radical $V_0$ only in zero. Hence $\dim V_0\le r$. Similarly the radical of the boundary value of $N$ has dimension at most $r$.
+Since $N$ is the $J$-orthogonal complement of $U$, this radical is $U_0$. By Theorem~\ref{thm:systemlimits}
+$N_{D_\omega}=n-\dim V_0-\dim U_0\ge n-2r$ almost everywhere.
+
+\emph{Upper bound.} Let $P$ be the projection onto $V$ along $N$ and $\mathcal K=\frac12(PJ^{-1}+J^{-1}P^*-J^{-1})$, as in
+Theorem~\ref{thm:systemlimits}. If $J^{-1}\xi=v+w$ with $v\in V$ and $w\in N$, then $\xi^*\mathcal K\xi=\frac12(B(v,v)-B(w,w))\ge0$. Moreover
+$0\ge B(w,w)$ gives $B(v,v)\le\|J\|(2|v||v+w|+|v+w|^2)$, while $B(v,v)\ge|v|^2/\operatorname{tr}M$, so $\|P\|\le3\|J\|\operatorname{tr}M$ and
+$\mathbb E\operatorname{tr}\mathcal K(\lambda)<\infty$ at each fixed $\lambda$ in the upper half-plane. As $\mathcal K$ is a nonnegative harmonic function of $\lambda$ there, Poisson's formula gives
+$\mathbb E\int_I\operatorname{tr}\mathcal K(E+i0)\,dE<\infty$ on every bounded interval $I$. The value of $\mathcal K$ for the translate $T_x\omega$ is
+$\Phi(x,E,\omega)\mathcal K\Phi(x,E,\omega)^*$. By stationarity and Tonelli's theorem, almost surely and for almost every $E$,
+\[
+ \int_\R\frac{|\Phi(x,E,\omega)\mathcal K(E+i0)^{1/2}|^2}{1+x^2}\,dx<\infty .
+\]
+A solution with a positive exponent at either end violates this. So the range of $\mathcal K$ lies in the space of dimension $n-2r$ where the
+exponents at both ends are zero, and $N_{D_\omega}=\operatorname{rank}\mathcal K\le n-2r$. The two bounds give the multiplicity and, with
+$\dim V_0,\dim U_0\le r$, the dimensions of the radicals.

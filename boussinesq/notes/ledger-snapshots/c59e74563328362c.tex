@@ -1,0 +1,121 @@
+% bsq_7_odd_order.tex Theorem 5.10 thm:oddphase
+In Theorem~\ref{thm:qpac}, for sufficiently small perturbations, the conclusions
+of Theorem~\ref{thm:velocity} hold at every phase. Use for $Z$ the initial jets
+of solutions bounded on the whole line. For each fixed state in the respective
+domain the limits are uniform in phase, for both signs of time.
+
+More generally, take a compact metric family as in Lemma~\ref{lem:odd} with
+uniform coefficient bounds of all orders and continuous dependence in
+$C^\infty_{\rm loc}$. Suppose that for almost every real $E$ the following
+conditions hold uniformly over the family.
+\begin{enumerate}
+\item[(a)] The real-energy jet space splits invariantly into stable, central
+and unstable spaces with bounded projections, continuous in the parameter at
+zero. Stable jets decay exponentially forward, unstable jets exponentially
+backward, and central transfers are bounded in both directions. These bounds
+hold from every starting point.
+\item[(b)] In local continuous frames of the center at zero the two means
+in Theorem~\ref{thm:meanflux} exist uniformly and agree.
+\end{enumerate}
+Then the same conclusions hold on the absolutely continuous subspace at each
+parameter, uniformly for continuous sections in the respective domain norms
+($L^2$, $W^{n-1,2}$, and additionally the graph norm of $Q$ for position).
+
+Fix such an $E$. The stable and unstable spaces are isotropic and orthogonal
+to the center for the flux, by conservation and decay. They therefore pair
+nondegenerately with each other, have equal dimensions, and $J$ on the center
+is nonsingular. The unit interval jet estimate and bounded inverse central
+transfer give $M>0$. The mean is continuous in the parameter by uniformity.
+
+\emph{Selection at a moving parameter.}
+Let the parameter tend to a fixed member while $\delta\downarrow0$.
+Consider unit initial jets of solutions at $E+i\sigma\delta$ square integrable
+towards end $h$, where $\sigma,h=\pm1$. Pass to a convergent subsequence of
+initial jets. In the variable $t=h\delta x\ge0$ the jets $w_\delta(t)$
+are bounded in $L^2(dt)$ by the integrated flux and the unit interval estimate
+as in Theorem~\ref{thm:meanflux}. Their initial limit has no component growing
+towards $h$. Indeed, variation of constants for the real equation expresses the growing
+component at zero by integrating the perturbation from infinity. The terminal
+term vanishes along a sequence by square integrability. Thus its norm is bounded by
+\[
+ C\delta\int_0^\infty e^{-cs}\|w_\delta(\delta s)\|\,ds=O(\sqrt\delta).
+\]
+
+Use the moving central frame $X$ and $a_\delta=J^{-1}X(x)^*\mathbf B(x)w_\delta$.
+The mixed identity gives $Ja_\delta'=\sigma h y(x)^*e_1^Tw_\delta$.
+The noncentral part tends to zero in $L^2(dt)$: the outward decaying
+initial term has norm $O(\sqrt\delta)$, and the two forced terms are bounded by
+convolution with $C\delta e^{-c|x|}$ in the original coordinate, hence have
+scaled norm $O(\delta)$. For the growing part integrate from infinity, justified
+by square integrability. Thus $a_\delta$ is bounded in $H^1(0,\infty)$.
+By local compactness and (b), every limit satisfies
+\[
+ Ja'=\sigma h Ma,\qquad a\in L^2(0,\infty)
+\]
+with the limiting matrices. Indeed the primitives of the rescaled Gram matrices
+converge locally uniformly to $tM$. Only $\sigma h b_j<0$ can occur at zero.
+Together with the outward decaying space these channels have exactly the
+required dimension by inertia. Applying this to converging orthonormal bases
+proves convergence of the half-line spaces. The two limits are complementary,
+so the projections along the opposite space converge as well.
+
+\emph{From selection to motion.}
+At a fixed parameter the normalization in Theorem~\ref{thm:meanflux} now gives
+$2\mathcal K=\sum_j v_jv_j^*/|b_j|$, since on the paired decaying spaces
+the two flux-adjoint projections add to the identity. Thus $Z=\operatorname{ran}\mathcal K$
+admits measurable frames by Theorem~\ref{thm:acodd}, and $M$ is measurable by
+integer averages. For a compact source the continued exterior jets in the
+proof of Theorem~\ref{thm:velocity} converge at zero by the projection limit.
+The same scaled estimates apply to these bounded initial data. On bounded
+$t$-intervals the limiting amplitudes are therefore
+$i\sigma g_j(E)e^{-t/|b_j|}/|b_j|$ in the selected channels.
+Here the coefficients refer to the limiting member, and the waves used to
+reconstruct the solution use the moving frame. The fixed source interval
+costs $O(\delta)$ in squared scaled norm by local transfer bounds.
+
+Consequently the resolvent integral against a nonnegative continuous
+position test has the lower bound of Theorem~\ref{thm:velocity} by first
+restricting to bounded scaled distances and then using Fatou in energy.
+As in Theorem~VI.\ref{VI-thm:hulltransport}, extend the integrated lower
+bound to all sources by resolvent Plancherel and density. For sources in the
+limiting absolutely continuous subspace the complementary test gives equality.
+The varying-operator form of Lemma~VI.\ref{VI-lem:motion} applies first to
+fixed vectors in this subspace in $W^{n,2}$, since the commutator and cutoff
+estimates in Theorem~\ref{thm:velocity} are uniform. Its high-energy and domain
+arguments apply verbatim at each parameter. Spectral truncation at the
+limiting member and uniform boundedness of the averaged current from
+$W^{n-1,2}$ to $L^2$ give the moving limit on the stated domains, using also
+$Qf/t\to0$ for position. This implies continuity of each limiting section
+by choosing times large enough at each member of any converging sequence
+to approximate its own limit. Compactness then gives uniformity.
+
+\emph{Verification for Theorem~\ref{thm:qpac}.}
+First take $R=|E|^{1/n}$ sufficiently large in terms of uniform coefficient
+bounds. In the scaled jets used there and coordinate $Rx$ the equation has
+constant diagonal part with roots of $\rho^n=-i\operatorname{sgn}E$ and
+remainder $O(R^{-2})$. The real parts are distinct. Each coordinate line
+continues to an invariant graph of size $O(R^{-2})$: divide by its coordinate,
+and solve for the other ratios by inverting
+$\partial_{Rx}-(\rho_l-\rho_j)$ on bounded functions by integration from
+the decaying end of the kernel. The remaining polynomial of degree at most
+two has size and Lipschitz constant $O(R^{-2})$ on the unit ball, giving a
+contraction. Iteration gives continuous graphs on the compact translation
+torus. All lines except the middle one have uniform exponential estimates
+in the indicated direction. On the middle line the flux divided by $R^{n-1}$
+is bounded away from zero on unit scaled jets by the free plane wave formula
+and the graph estimate. Conservation gives both bounds on central transfer.
+After normalization to unit absolute flux the squared solution value is
+a continuous function on the translation torus. Its two averages agree
+uniformly by rational independence.
+
+On the remaining fixed compact interval use the smallness threshold there
+in the proof of Theorem~\ref{thm:qpac}. Outside a null set the unit transfer
+is continuously conjugate to a constant with simple eigenvalues by
+\cite[Theorem~1.3]{WXYZ}. Group the eigenvectors by modulus below, equal to
+and above one. Bounded transfer within a cell gives (a). In this basis each
+entry of the central Gram integral on cell $m$ is
+$(\overline{\lambda_i}\lambda_j)^m F_{ij}(\theta+m\alpha)$ with continuous
+$F_{ij}$ and unit multipliers $\lambda_i,\lambda_j$. Approximate by trigonometric
+polynomials. Each resulting geometric progression has the same uniform mean
+in both directions, including ratio one. Partial cells cost $O(1)$, proving (b).
+Pure absolute continuity from Theorem~\ref{thm:qpac} finishes the proof.

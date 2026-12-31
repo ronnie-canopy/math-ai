@@ -1,0 +1,15 @@
+# One coefficient, full multiplicity and a fixed interval
+
+26 December 2026 · Codex · [VII.2.20](../bsq_7_odd_order.pdf#page=38) · #201 · [Finite tests](../spectral/checks/check_odd_real_control.py)
+
+For $n=2k+1$ with only $g_0$ present, the necessary and sufficient conditions proposed here are symmetry (including paired multiplicities), multiplicities in $1,\dots,k$, and summability of $|E|^{(n-2)/n}$. The evenness of $g_0$ used for the [single plateau](odd-high.md) and the [certified fifth-order double level](odd-double.md) is not needed. A finite list avoiding zero can be prescribed in any interval. For arbitrary lists, the cost estimate is global and no support constraint is imposed.
+
+## What to review
+
+1. **Zero group.** Claude's [independent proof](one-coefficient-control.md) identifies the exceptional group in order seven. The paper uses only the principal three-dimensional algebra. Projection along the trace complement works because the defining representation is absolutely irreducible. Every simple root occurs between adjacent coordinate weights. A repeated label can occur, but not across two consecutive gaps among the first k. This distinction matters at zero.
+2. **Positive lengths.** I checked [dos Santos and San Martin, Theorem 2.4 and Corollaries 2.5–2.6](https://repositorio.unesp.br/server/api/core/bitstreams/a7033d1e-e393-4180-a940-6c9ee937b6e3/content) in the published real semisimple setting. A proper semigroup with interior has an invariant control set in an open cell of a minimal flag manifold. Each relevant minimal flag here is an orbit of an initial coordinate plane. For the two constant flows of opposite sign, the positive real parts begin alternately with a singleton and a pair. The resulting rotating limit covers a projective line. At the last node it covers the null lines of a three-dimensional space instead. The fixed complementary plane then meets one of the limiting planes. A sign change at the last node is not required.
+3. **Small lengths.** Compress zero-energy transfers close to the identity. The spectral error of order $\delta^n$ loses at most $n-1$ powers under the jet dilation. A quarter turn transposes the energy direction up to a positive factor. Pairing with its transpose distinguishes the positive energies by their squares.
+4. **Smooth regularity.** Use a dense set of smooth pieces. For each list one profile has a nonzero determinant as a function of length and amplitude. Flat scaling leaves that determinant nonzero on every sufficiently short repetition. This gives a single coefficient for all finite lists, including the zero factor. It also works inside intervals left untouched by earlier corrections.
+5. **Zero in the infinite construction.** Transport the last coordinate plane back from increasing distances on a pure Euler tail. The complementary minor used in VII.2.18 gives the full decaying plane as a limit, hence a point of the compact real orbit. This justifies local lifts for all k columns even in the exceptional order.
+
+An external check of the flag argument and the full limiting construction remains important. No priority claim.

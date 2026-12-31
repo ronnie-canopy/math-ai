@@ -1,0 +1,142 @@
+% bsq_8_one_channel.tex Lemma 4.5 lem:qpscales
+With the core, prescription and cuts above, put
+\[
+ b_{-1}=b_*,\quad r_{-1}=e^{-L/4},\quad r_m=e^{-LN_m/10},\qquad
+ \lambda_m=1.99L-C_*\sum_{j<m,\ j\ge0}\frac{\log N_j}{N_j}.
+\]
+There are $C_*,c_0>0$ independent of $L$ such that for all sufficiently large $L$
+there are smooth controls $b_m$, $m\ge0$, with the following properties.
+Write $\mathcal B_j$ for the closed uniform ball of radius $r_j$ about $b_j$.
+\begin{enumerate}
+\item[(i)] Every $m$-interval satisfies \eqref{eq:qpbounds} at rate $\lambda_m\ge1.98L$
+for $b\in\mathcal B_{m-1}$, $t\in K$, $|E-st|\le s\beta_m/4$.
+\item[(ii)] $\mathcal B_m\subset\mathcal B_{m-1}$ and
+$M_{N_m}(t,st;b_m)=(0,h(t),0)$ for $|t|\le a'$.
+\item[(iii)] In an $(m+1)$-interval at the data of (i) for level $m+1$,
+a level $m$ return with recentered phase $u\in K$ has
+$|M_{N_m}(u,E;b)|\ge c_0/N_m$.
+\end{enumerate}
+The $b_m$ converge in every $C^r$ norm.
+
+\emph{Base rate $\lambda_0=1.99L$.}
+For level zero each site of such an
+interval has phase $u=t+j\alpha$ separated from $t$ by at least
+$\beta_0$. If $u\in K$, use the first coordinate of $d$ at $su$
+and $\partial_E d_1>3/4$ to obtain $|d(b(u),E)|\ge c s\beta_0$.
+Outside $K$ use the second coordinate. Thus $|A_{11}|$ is bounded
+below by a positive constant by the null-line estimate against $e_3$.
+For a single $G A G$ this proves the bounds by dividing by its expanding entry. Indeed the other
+entries relative to it are $O(e^{-\kappa L})$ with derivatives
+$O((1+L)e^{-\kappa L})$, and the same holds backwards. Concatenate.
+The same single-site proof applies to the two radius $N_0$ buffers
+even for $|E-st|\le 2s\beta_0$ by $1/(3N_0)>4\beta_0$.
+
+\emph{Matching at level $m$.}
+Assume (i) at level $m$ and (ii) through level $m-1$. Use $M_{N_m}$ at energy $st$. For each $t\in K$
+freeze the two buffers of $b$, and solve for the central control $b^\circ$
+so that the mismatch is $(0,h(t),0)$. This is the local inverse used
+above with the two incident lines perturbed by $O(e^{-.99L})$.
+Define
+\[
+       \mathcal T_m b=b_*+\xi(b^\circ-b_*)\quad\hbox{on } K,
+       \qquad \mathcal T_m b=b_* \quad\hbox{off } K .
+\]
+The cutoff may be taken between zero and one. The map has Lipschitz
+constant $O(e^{-.98L})<1/2$ on the indicated ball by the first data
+bounds for the buffers and the implicit function theorem. At level
+zero it moves $b_*$ by $O(e^{-.99L})$. For $m\ge1$ it moves the preceding
+fixed point $b_{m-1}$ by at most
+$C e^{-L(N_{m-1}-1)/2}$. Indeed the added outer intervals
+$[-N_m,-N_{m-1})$ and $[N_{m-1},N_m)$ are $(m-1)$-intervals:
+both ends are permitted at that level and
+$1/(3N_m)>\beta_{m-1}$. Their outputs lie in the input balls of
+the old buffers, which contract by \eqref{eq:qpbounds}. Thus the map takes
+the ball into itself, with fixed point $b_m$ whose radius $r_m$ ball
+is contained in the preceding one.
+
+\emph{Detuning and the next rate.}
+To pass to level $m+1$, use the splitting just proved. In a window
+centred at a return $j$ put $u=t+j\alpha$. Then
+$\beta_{m+1}\le\|u-t\|_{\mathbb T}<\beta_m$.
+If $u\in K$, the entire energy segment from $su$ to $E$ lies within
+$2s\beta_m$ of $su$. The recentered buffers satisfy the bounds
+on this segment by the level $m-1$ hypothesis, or the strengthened
+initial estimate for $m=0$. Indeed $2\beta_m<\beta_{m-1}/4$ for $m\ge1$,
+and the radius $r_m$ ball lies in the radius $r_{m-2}$ ball by nesting.
+Thus the buffers have rate at least $\lambda_m$ even after recentering. If $|u|\le a'$, the first coordinate
+of $M_{N_m}(u,su;b_m)$ vanishes. Its energy derivative is at least
+$1/2$ throughout the segment. Since $|E-su|\ge 3s\beta_{m+1}/4$,
+changing $b_m$ by at most $r_m$ leaves
+$|M_{N_m}(u,E;b)|\ge c_0/N_m$ for a fixed $c_0>0$.
+For $|u|>a'$ the second coordinate is bounded away from zero by
+the prescription and smallness of $s$ and the corrections.
+If $u\notin K$ then $|t|\ge a''-\beta_0$. At such $t$ the initial single-cell argument works
+at every site, including returns: for phases of absolute value at most
+$a'$ use separation from $t$, and elsewhere use the second coordinate.
+Thus in this case the whole interval already satisfies the bounds.
+
+The constant $c_0$ can be fixed before choosing $L$: in the interior case take
+$c_0=3\cdot10^{-4}s/(16\cdot19)$, since $\beta_{m+1}=10^{-4}/N_{m+1}$, $N_{m+1}<19N_m$ and the perturbation costs at most $C r_m$.
+Decrease it if needed for the transverse cutoff region. The window estimate with this $c_0$
+fixes $C_*$ independently of $L$. Apply it and concatenate. The sum of the rate losses
+$C_*\sum_{m\ge0}(\log N_m)/N_m$ is finite, hence below $.01L$ for
+large $L$. This closes the induction without changing $L$.
+
+\emph{Smoothness of the limiting controls.}
+The uniform limit $b$ already gives continuous sampling. We include
+the higher derivative estimates because smoothness in the section
+variable does not follow from smoothness of each spatial cell.
+For fixed $L$ and each fixed $r$, the derivatives through order $r$
+of the normalized products $P/a_P$ on $m$-intervals of length at most
+$2N_{m+1}$ are bounded by
+\[
+                       \exp(C_r(m+1)^2)
+\]
+in the data norm above, in either direction. Here is a detailed
+bound. In a concatenation of $k$ products satisfying \eqref{eq:qpbounds},
+view the normalized total as a function of their normalized matrices.
+Its derivatives of order $l\le r$ are $O_r((1+k)^l)$.
+Indeed for the unnormalized multiplication differentiate at most $l$
+factors, leaving at most $l+1$ untouched strings. After division by
+the total top entry the norms of those strings cancel up to a constant
+depending on $l$: each string divided by its top entry has bounded norm,
+and joining adjacent strings or individual factors multiplies their
+top entries by $1+v_{\rm right}u_{\rm left}$, of modulus at least
+$1-\epsilon^2$. The quotient rule gives the same bound after normalization.
+For one exceptional window the normalized product is that of its two
+normalized buffers and $B$, divided by its top entry of modulus at
+least $c/N_m^2$. This costs at most a fixed power of $N_m$ per
+fixed derivative order. The two buffers use the preceding level
+(or single cells at the first step), and the intervening regular
+pieces use level $m$ when passing to $m+1$.
+Use the common length bound $2N_{M+1}$ at every level up to the
+desired level $M$. Thus
+all factors per step cost at most $(C_r N_{M+1})^{C_r}$.
+The highest derivative of a subproduct occurs linearly, and all other
+terms involve only products of at most $r$ lower derivatives. Explicitly, with $A_{m,r}\ge1$ bounding derivatives of orders
+through $r$ up to level $m$, the calculation permits the recursion
+\[
+ A_{m+1,r}\le (C_r N_{M+1})^{C_r}
+                 (A_{m,r}+A_{m,r-1}^{C_r}) \qquad (r\ge1).
+\]
+At level zero the same concatenation estimate for single cells gives
+a polynomial bound, and $A_{m,0}$ is uniformly bounded. Induction
+on $r$ and iteration over at most $M+1$ levels give the assertion,
+since $\log N_{M+1}=O(M+1)$.
+
+For clarity, $\mathcal T_m$ is a smooth function of $t$ and finitely
+many translates of its argument, with the same bounds for its partial
+derivatives at the fixed point, by the buffer estimate and the smooth
+local inverse. Its derivative in the translated arguments has norm
+below $1/2$ even for independent variations of the entries.
+Each $b_m$ is smooth: in the fixed point equation take difference
+quotients in $t$. The linear part on the translated differences has
+norm below $1/2$ for small increments by continuity and compactness
+at fixed $m$. The remaining term converges uniformly to the explicit
+partial derivative. Inverting by a geometric series gives uniform
+convergence of the quotients. Repeat on the differentiated equation,
+where the highest derivative has the same linear part. This also gives
+$\|b_m\|_{C^r}\le \exp(C'_r(m+1)^2)$ by induction on $r$.
+Interpolation between the uniform bound on $b_m-b_{m-1}$ and the
+$C^{2r}$ bound gives summable $C^r$ differences, since $N_m$ grows
+geometrically. Hence $b$ is smooth.

@@ -1,0 +1,156 @@
+% boussinesq_spectral_v.tex Theorem 2.8 thm:greenjets
+In Proposition~\ref{prop:divisor} let $\xi(\cdot,x_0)$ be given and write
+$n=N(x_0;\cdot)=A(\lambda)\eta+C(\lambda)$. List the distinct real numbers
+$a_1,\ldots,a_k$ at which $A=C=0$ and the cubic in $\eta$ has a nonreal
+pair. Then the following hold.
+\begin{enumerate}
+\item[(i)] Given also $G^{[1]},G^{[2]}$, there are exactly $2^k$ coefficient pairs.
+The choices consist in exchanging the two nonreal points over any subset
+of the $a_j$. In particular there is uniqueness for simple zeros of $n$.
+One has $k\le\lfloor(m-2)/3\rfloor$.
+\item[(ii)] Adding $G^{[3]}$ gives uniqueness without exception. In fact
+$\lceil k/2\rceil$ values of $G^{[3]}$ at distinct upper half-plane energies
+outside a finite exceptional set suffice. For $k=1$ one can use just
+$q_{1,xxx}(x_0)$ instead.
+\item[(iii)] On the genus-four curve of Theorem~\ref{thm:realloop} there
+are data with $k=1$. Thus order three is sharp among successive spatial
+derivatives of the diagonal Green function.
+\end{enumerate}
+
+By Proposition~\ref{prop:divisor} we know the curve and $n$. Knowing
+$G^{[j]}$ is equivalent to knowing $N_{x^j}(x_0;\cdot)$, where $x^j$ denotes
+$j$ differentiations. Indeed $G^{[j]}$ is $iN_{x^j}/\partial_\eta\mathcal F_Q$
+on the distinguished sheet by Proposition~II.\ref{II-prop:sheets}(i).
+This sheet is fixed by the data, as in the proof of
+Proposition~\ref{prop:divisor}(iv). Restriction to an open set determines
+the polynomial since its degree in $\eta$ is at most one.
+
+\emph{The first two derivatives.}
+For a selected divisor $D$ take a local nonvanishing column of eigenjets
+$(u,u_x,u_{xx})^t$, continued in $x$ by the equation. Put
+\[
+ r=u_x/u,\qquad s=u_{xx}/u,\qquad
+ h=N(r-r^\tau)/2,\qquad f^\tau(P)=\overline{f(\tau P)} .
+\]
+The ratios are meromorphic, independent of the frame. At infinity
+$r=\zeta+O(\zeta^{-1})$, $s=\zeta^2-2q_1/3+O(\zeta^{-1})$,
+where $i\zeta^3=\lambda$, $\eta\sim i^m\zeta^m$. This follows by
+substitution in $r_{xx}+3rr_x+r^3+q_1r+q_{1,x}/2+ip=-i\lambda$
+and $s=r_x+r^2$, using the leading term of \cite[Section 7]{Dpaper}.
+Since $\zeta^\tau=-\zeta$, we have $h/N\sim\zeta$.
+
+The adjugate is locally a column times a row, with the row proportional
+to the conjugate jet at $\tau P$ paired by $\mathbf B$
+(Lemma~II.\ref{II-lem:Q}). Its $(1,3)$ entry is $N$, and its trace is
+$\partial_\eta\mathcal F_Q$. The product formula in the proof of
+Proposition~\ref{prop:divisor}(iii) and this trace give
+\[
+ N_x/N=r+r^\tau,\qquad
+ s+s^\tau-rr^\tau+q_1=\partial_\eta\mathcal F_Q/N .
+\]
+As $N_{xx}/N=s+s^\tau+2rr^\tau$, we obtain
+\begin{equation}\label{eq:jetroot}
+ h^2=\tfrac13N(\partial_\eta\mathcal F_Q-q_1 N-N_{xx})+\tfrac14N_x^2,
+ \qquad r=(h+N_x/2)/N .
+\end{equation}
+These are meromorphic identities, including at ramification.
+The sign at infinity selects a unique square root in the function
+field, and $q_1(x_0)$ is known. Thus $G^{[1]},G^{[2]}$ determine $r$ at $x_0$.
+Conversely $n,r$ determine $N_x,N_{xx}$ there by the same identities.
+
+\emph{The poles that are lost.}
+Let $L$ be the finite pole divisor of $r$ at $x_0$. We have $L\le D$.
+A point of $D-L$ has $u=u_x=0$, so its jet spans the third coordinate
+axis. Hence the third column of $\mathcal J(x_0,\lambda)$ has zero
+first two entries. The $(1,3)$ entry of the adjugate then
+vanishes identically in $\eta$, so $A=C=0$ there. This is impossible
+at a nonreal energy. Indeed a factor $\lambda-a$ in $n$ would give
+a zero of the Herglotz function $G^{[0]}$ in the upper half-plane, using
+conjugation if needed. The distinguished sheet there is unramified
+since it is a holomorphic section.
+
+Over $a_j$ denote the real point by $T$ and the other two by $P,\tau P$.
+The zero at $T$ is even, so $T$ occurs in every split. The zeros at
+$P,\tau P$ must each be simple. Otherwise there is a split containing
+all three points, contrary to nonspeciality since $1/(\lambda-a_j)$
+would have poles bounded by that split. Thus exactly one of $P,\tau P$
+belongs to $D$. At that point $B(u,u)=0$ by Lemma~II.\ref{II-lem:Q}(ii)
+since $\eta$ is nonreal. As $u=0$, this gives $-|u_x|^2=0$.
+Consequently $r$ is regular there and also at the unselected point.
+
+Any other split $D'$ giving the same data must contain $L$. Real
+multiplicities are forced, and at every nonreal point outside the listed
+fibres $L$ already accounts for the whole multiplicity in $D$.
+Conversely, each of the $2^k$ exchanges gives $D'\ge L$. Its ratio $r'$
+satisfies $r'-r\in\mathcal L(D')$ and $r'-r$ vanishes at infinity,
+so $r'=r$ by nonspeciality. This proves the count.
+
+The polynomial $A$ cannot vanish identically. Otherwise $n=C$ has a
+root, necessarily real. Some real point of that cubic fibre has odd
+ramification index, so the root has even multiplicity by positivity.
+One could then split the zeros so as to contain the entire fibre,
+again impossible. The weight bound for $N$ now gives the stated bound
+on $k$, since $3\deg A+m\le2g=2m-2$.
+
+\emph{The third derivative.}
+Compare two splits giving the same $n,N_x,N_{xx}$ and use $\delta$ for
+first minus second at $x_0$. For each index $j$ where they differ let
+$P_j=(a_j,\eta_j)$ be the point of the first split. Then
+\begin{equation}\label{eq:jetdiff}
+ \delta s=\sum_{j}\frac{c_j}{\lambda-a_j},\qquad
+ c_j=\frac{\eta_j-\bar\eta_j}{A'(a_j)},\qquad
+ \delta N_{xxx}=-6h\,\delta s ,
+\end{equation}
+where only changed indices occur. Indeed $\delta s$ has poles bounded
+by $D+\sum_j\tau P_j$. At $P_j$ the first $s^\tau$ is regular, as are
+$r,r^\tau$ and the second $s$. By the trace identity the coefficient
+of $(\lambda-a_j)^{-1}$ in $\delta s$ is
+$\partial_\eta\mathcal F_Q(P_j)/n_\lambda(P_j)$. As $n$ has at least a
+double zero at the real point $(a_j,\eta_0)$,
+$n_\lambda(a_j,\eta)=A'(a_j)(\eta-\eta_0)$, with $A'(a_j)\ne0$ by
+simplicity at $P_j$. This gives $c_j$. At $\tau P_j$ the coefficient
+is the same, since $\delta s^\tau=-\delta s$ and $c_j$ is purely imaginary.
+Subtracting the sum in \eqref{eq:jetdiff} leaves poles bounded by $D$
+and a zero at infinity, hence zero. Finally $\delta r_x=\delta s$
+and $\delta h_x=n\,\delta s$. Differentiate \eqref{eq:jetroot}, using
+$\delta q_{1,x}=0$ by Proposition~\ref{prop:divisor}(vi), to get
+the last identity.
+
+For unequal splits the sum in \eqref{eq:jetdiff} is nonzero. After
+multiplication by $i\prod_{j=1}^k(\lambda-a_j)$ it is a real polynomial
+of degree at most $k-1$. Each upper half-plane zero costs two degrees
+by conjugation. Avoiding the finitely many zeros of $h$ on the distinguished
+sheet therefore suffices for the sampling assertion. Finally, in the
+coordinates of the proof of Proposition~\ref{prop:slopes},
+$i^{-2m}h\sim\zeta^{2g+1}$. Comparing the coefficient of $\zeta^{2g-2}$
+in $i^{-2m}\delta N_{xxx}$ gives
+\[
+                  \delta q_{1,xxx}=18i\sum_j c_j ,
+\]
+since $q_1=3(e_2+b_1)$. For a single exchange this is nonzero.
+
+\emph{An exceptional numerator.}
+Use the curve and the strictly admissible $n_0=\lambda\eta+4\lambda^2-1920996/625$
+of Proposition~\ref{prop:slopes}. Let $a$ be the unique real root of
+$\mathcal F_Q(\lambda,-6\lambda-180)$ and put
+\[
+ n=(\lambda-a)(\eta+6\lambda+180).
+\]
+Here are rational root counts sufficient to check admissibility. The
+substituted quintic is square-free and has just one real root, in $(10,11)$.
+The discriminant in $\eta$ has six real roots, one in each of
+$(1,2),(20,21),(24,25)$ and their negatives. It is positive at zero
+and negative at $a$. Thus the only real zero of $n$ is the real point
+over $a$, of order two. Each component of the real locus meets a fibre
+over $0$ or $\pm22$, or contains infinity. Indeed a compact affine
+component projects to an interval bounded by branch values, with at
+least two real points above each interior regular value. The three
+intervals with three real roots contain $0,22,-22$, respectively.
+
+At zero the three roots lie in $(-123,123)$, and at $22$ they lie in
+$(-401,-400)$, $(183,184)$ and $(216,217)$. At $-22$ use the negatives.
+On each of these fibres $n$ and $n_0$ have the same signs pointwise
+by substitution, and $n/n_0\to1$ at infinity. The double zero does
+not change the sign, so $n\in\mathcal P$. There are two further
+nonreal pairs from the line. Thus there are eight splits, grouped
+in four pairs by the first two derivatives. Here $k=1$ and $A'(a)=1$.

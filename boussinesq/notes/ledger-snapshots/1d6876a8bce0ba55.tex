@@ -1,0 +1,38 @@
+% bsq_9_point_spectra.tex Theorem 5.7 thm:onehigher
+Let $n=2k+1\ge3$, let the coefficients be smooth, integrable and bounded with all derivatives, and put $\kappa_E=|E|^{1/n}$, $p_j=n-1-j$.
+\begin{enumerate}
+\item[(i)] Suppose that some $c_j\ne0$ with $j\ge1$. Let $a$ be the least $p_j$ with $c_j\ne0$. Let $\beta$ be the greatest one if $r_0=0$, and $\beta=n(n-2)/(n-1)$ if $r_0\ne0$. Then for every $s>0$, with multiplicities,
+\begin{equation}\label{eq:mixedcost}
+ \sum_{E\ne0}\min\bigl\{(\kappa_E/s)^a,(\kappa_E/s)^\beta\bigr\}\le C_n\sum_js^{-p_j}\|c_j\|_1 .
+\end{equation}
+If only one $c_j$, $j\ge1$, is present, then $\sum_E|E|^{(n-1-j)/n}\le C_n\|c_j\|_1$.
+\item[(ii)] Fix $1\le j\le n-2$. A set $\mathcal S\subset\R\setminus\{0\}$ is the point spectrum of $H$ for some $c_j$ alone if and only if
+\[
+ \sum_{E\in\mathcal S}|E|^{(n-1-j)/n}<\infty,\qquad\text{and $\mathcal S=-\mathcal S$ if $j$ is odd.}
+\]
+All eigenvalues can be made simple, and the infimum of $\|c_j\|_1$ is comparable to the sum, with constants depending on $n$ and $j$.
+\item[(iii)] For $j=n-2$ every $E\ne0$ is an eigenvalue of $H$ for some $c_j$ alone, with support in any prescribed open interval.
+\end{enumerate}
+[Proof of (i)]
+By dilation let $s=1$. Put $b=\beta$ if $r_0=0$ and $b=n-2$ otherwise, and
+\[
+ F(t)=\max(t^a,t^b),\quad D=1/F,\quad R(t)=t^{2k}D(t),\quad W=\sum_j|c_j| .
+\]
+For a small fixed $\varepsilon>0$ define $l$ by $F(l(x))\int_{x-l(x)}^{x+l(x)}W=\varepsilon$. As for Theorem~\ref{thm:oddeigen}, $l$ has Lipschitz constant one, and the selection of disjoint intervals gives $\int D(l)/l\le C\varepsilon^{-1}\int W$, since $a\ge1$. On the cells $I$ of that proof, of length $h_I\le l$ comparable to $l$, we have $\int_IW\le C\varepsilon D(h_I)$. Take a smooth $\lambda$ comparable to $R(l)$ with $|\lambda^{(i)}|\le C_iR(l)l^{-i}$. For finitely many orthonormal eigenfunctions $u_i$ with nonzero energies put
+\[
+ A=\sum_i\int R(l)|u_i^{(k)}|^2,\qquad B=\sum_i\int D(l)|u_i|^2 .
+\]
+
+\emph{Local bounds.} On an interval of length $h$ let $\sum_jh^{p_j}\int|c_j|$ be small and $\kappa_Eh\le2$. By variation of constants in \eqref{eq:oddcanonical} the scaled jet is close to that of a free solution. By compactness for the free equation
+\begin{equation}\label{eq:mixedlocal}
+ h^i\sup|u^{(i)}|\le Ch^{-1/2}\|u\|\quad(0\le i\le k),\qquad \|u\|\le Ch^k\|u^{(k)}\|\ \text{ if also }\kappa_Eh\ge1 .
+\end{equation}
+In the second bound a free polynomial of degree below $k$ at nonzero energy vanishes.
+
+\emph{Flux.} Test the commutator with $\phi$, $\phi'=\lambda$. The free terms are treated as before. The scalar term cancels. The term of order $j\ge1$ consists of integrals of $c_j\phi^{(q)}u^{(m)}\bar u^{(r)}$ with $q\ge1$, $m,r\le k$, $m+r+q=j$. On a subinterval of length $h\le h_I$ to which \eqref{eq:mixedlocal} applies each is at most
+\[
+ CR(h_I)h^{-2k}\Bigl(h^{p_j}\int|c_j|\Bigr)\int|u|^2 .
+\]
+Reserve $r_0\ne0$, $h_I>1$, $\kappa_E<1$ for the last case. Otherwise, if $\kappa_Eh_I\le1$, take $h=h_I$ and get $C\varepsilon D(h_I)\int_I|u|^2$. If $\kappa_Eh_I>1$ outside the last case, divide $I$ into pieces with $1\le\kappa_Eh\le2$ and get $C\varepsilon R(h_I)\int_I|u^{(k)}|^2$ from both bounds in \eqref{eq:mixedlocal}. The scaled mass is small in these cases, as $h^{p_j}\le F(h_I)$ if $r_0=0$ or $h_I\le1$, and as $h\le2$ otherwise. In the reserved case use \eqref{eq:mixedlocal} on unit intervals. With $R(h_I)=h_I$ the cost is at most $C\varepsilon h_ID(h_I)\sup_I|u|^2$, which interpolation on $I$ bounds by the two local terms. For small $\varepsilon$ all this is absorbed and $A\le CB$. The counting argument for Theorem~\ref{thm:oddeigen} on cells of length $\eta l$ gives $B\le C\eta^{-1}\int D(l)/l+C\eta^{2k}A$. So $A+B\le C\int W$.
+
+\emph{The weight.} In the first case the summand of \eqref{eq:mixedcost} is at most $D(h_I)$. In the second it is at most $R(h_I)\kappa_E^{2k}$, because $R$ is increasing, and the second bound in \eqref{eq:mixedlocal} applies on the pieces. In the last case put $\varrho=|E|^{1/(n-1)}$, so that the summand is $\varrho^{n-2}$. If $\varrho h_I<G$, it is at most $G^{n-2}D(h_I)$. Otherwise \eqref{eq:oddoscillate} holds on pieces with $G\le\varrho h<2G$, with the same proof, as unit intervals control the derivatives of order at most $k$. Summation proves \eqref{eq:mixedcost}. For a single coefficient $a=\beta$, and $s$ cancels.

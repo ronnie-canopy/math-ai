@@ -1,0 +1,383 @@
+% bsq_7_odd_order.tex Theorem 5.10 thm:qpembedded
+Put $\alpha=(\sqrt5-1)/2$. There are real $C^\infty$ functions on
+$\mathbb T^2=(\R/\mathbb Z)^2$ which, sampled along the flow with
+velocity $(1,\alpha)/D$ for some $D>0$, give coefficients $q_1,p$
+of the cubic operator with the following properties.
+For some $0<a<1/4$ and $s>0$, at section phase $t\in\mathbb T$ there
+is a simple eigenvalue
+\[
+             s t_j,\qquad t_j=t+j\alpha\pmod1,\quad |t_j|<a,
+             \qquad j\in\mathbb Z ,
+\]
+for every indicated $j$, using representatives in $[-1/2,1/2)$.
+Its normalized eigenfunction is bounded by $C e^{-c|x-jD|}$, with
+uniform $c,C>0$. Consequently at \emph{every} phase there are
+exponentially localized eigenstates dense in energy in $I=(-sa,sa)$,
+embedded in the absolutely continuous spectrum $\R$.
+
+With Haar phase, $\rho\ge (sD)^{-1}\mathbf1_I\,dE$ in
+Corollary~\ref{cor:cubicdos}. Almost everywhere on $I$ the exponent is
+positive, there is almost surely just one absolutely continuous channel,
+and
+\[
+          \frac{d\nu_{\rm ac}}{dE}\ge
+                 \frac1{2\pi v(E)}+\frac1{sD}.
+\]
+
+\emph{A controllable cell.}
+In the jets of Proposition~\ref{prop:collisionmass} the coefficient
+matrix and the preserved Hermitian form are
+\[
+ \begin{pmatrix}0&1&0\\-q_1/2&0&1\\-i(E+p)&-q_1/2&0\end{pmatrix},
+ \qquad J=\begin{pmatrix}0&0&1\\0&-1&0\\1&0&0\end{pmatrix}.
+\]
+Outside a core $[-1,1]$ use $q_1=-1$, $p=0$. At zero energy take
+a smooth positive $f$ with $f_x/f=g$, where $g=1$ on $(-\infty,-1]$ and $g=-1$ on $[1,\infty)$. Set
+$q_1=-2g_x-g^2$, $p=0$. Direct substitution gives $Hf=0$.
+
+For real $E$ close to zero use the exterior eigenbasis, growing,
+oscillatory, decaying, scaled smoothly so the form remains $J$.
+Indeed the exponents solve $\lambda^3-\lambda=-iE$ and the first
+and third lines are paired null lines. Take the basis real at zero.
+Write $e_1,e_2,e_3$ for the coordinate vectors in this basis.
+A null line near $e_3$ has representative $(u,z,1)^t$ with
+$2\operatorname{Re}u=|z|^2$. Use the real chart
+$\chi=(\operatorname{Re}z,\operatorname{Im}z,\operatorname{Im}u)$.
+Write $A$ for the transfer across the core in the exterior basis.
+At the cell just constructed $[Ae_1]=[e_3]$ at zero.
+
+Three smooth real controls supported inside the core make $\chi(Ae_1)$
+local coordinates for the controls at $E=0$. In fact, pair the variation
+of the outgoing jet with the jets of $f$ and an independent real
+solution $w$ orthogonal to $f$ for $J$ at zero. For $y=f,w$ the
+pairings, up to the incident normalization, are
+\[
+ \int_{-1}^1\left\{\tfrac12(y_x f-y f_x)\delta q_1-i y f\,\delta p\right\}dx .
+\]
+This follows by varying the equation and integrating by parts. The two
+imaginary functionals are independent since $f>0$, and the real one
+for $w$ is nonzero. These pairings detect the tangent vector modulo the
+outgoing line. Moreover $\partial_E\chi(Ae_1)$ at zero is nonzero.
+Differentiate the solution decaying on the left and the one decaying
+on the right, normalized to agree with $f$ at zero. Pair their derivative
+difference at the right endpoint with $f$. Integration from the two
+infinities gives $-i\int_\R f^2\,dx$ since the differentiated exterior
+tails still decay on their respective sides. A change of basis
+contributes equally to both derivatives.
+
+Apply a fixed real invertible change to the chart so the last derivative
+is the first coordinate vector in $\R^3$. Use $b=\chi(Ae_1)$ at
+$E=0$ as control coordinates and write $A(b,E)$, $d(b,E)=\chi(A(b,E)e_1)$.
+In a small neighbourhood $d(b,0)=b$ and $\partial_E d_1>3/4$.
+
+\emph{Prescription on the section.}
+Take $0<a<a'<a''<1/4$ with $a''-a'>10^{-3}$ and put $K=[-a'',a'']$.
+Choose a smooth $h$ on $K$ zero on $[-a,a]$ and equal to a small
+positive constant $h_0$ for $|t|\ge a'$. Take a smooth cutoff
+$\xi$ supported in the interior of $K$, equal to one for $|t|\le a'$.
+For $s>0$ small choose smooth periodic controls $b_*(t)$ satisfying
+\[
+              d(b_*(t),st)=(0,h(t),0)\qquad(t\in K).
+\]
+Use the local inverse in $b$. Outside $K$ keep the second component
+of $d(b_*(t),E)$ above $h_0/2$ for $|E|\le 2s$.
+For instance extend $h$ by $h_0$ and replace $t$ in the prescription
+by a smooth periodic extension equal to $t$ on $K$, then take $s$
+sufficiently small. All controls below stay near $b_*$.
+
+Surround each core by two constant pieces of length $L$ and set
+$D=2+2L$. The cell matrix is $G A G$, with $G$ diagonal and the
+moduli of its diagonal entries $e^{\kappa L},1,e^{-\kappa L}$.
+Take $s$ so small that $.999<\kappa<1.001$ on $|E|\le 2s$.
+From now on only $L$ increases. All constants below can depend on
+the fixed core and prescription. The product over integer cells
+$[l,r)$ uses controls $b(t+j\alpha)$, $l\le j<r$, in propagation order.
+
+\emph{Estimates for products.}
+We give the details since a nearly vanishing entry in one cell can
+invalidate a uniform single-cell cone estimate. Use a fixed small ball
+$\|y\|\le 1/10$ of columns $(1,y)^t$ in the forward direction, and
+interchange first and third coordinates for inverse propagation.
+For either direction write $P$ for the matrix in this order and
+$F_P(y)$ for the last two coordinates after dividing the output by its
+first coordinate. Derivatives in the data mean real derivatives in
+energy and in all cell controls, with the maximum norm on variations.
+For a product of length $n\ge1$ we will use the following bounds in
+both directions, with $\epsilon=1/20$ and $\lambda\ge1.98L$:
+\begin{equation}\label{eq:qpbounds}
+\begin{split}
+ |(P(1,y)^t)_1|&\ge e^{\lambda n},\qquad
+ \|F_P(y)\|\le\epsilon(1-e^{-Ln/2}),\\
+ \|\partial_y F_P\|&\le e^{-Ln/2},\qquad
+ \|\partial_{\rm data} F_P\|\le\epsilon(1-e^{-Ln/2}).
+\end{split}
+\end{equation}
+The last factor makes all four estimates stable under concatenation
+with the smaller rate. For arbitrary products the norms of $P$ and its
+first data derivative are at most $e^{2.02Ln}$ for large $L$, by
+the product rule and the bounds on $\kappa$.
+
+Here are two useful consequences. Put $a_P=P_{11}$ and write
+\[
+ \frac P{a_P}=\binom{1}{u_P}(1,v_P)+
+                      \begin{pmatrix}0&0\\0&S_P\end{pmatrix}.
+\]
+The first column and row are bounded with bounded first data derivatives
+by \eqref{eq:qpbounds}, since $P^{-1}=JP^*J$ gives the row from
+the opposite direction. In particular $\|u_P\|,\|v_P\|\le\epsilon$.
+The entries of $S_P$ are minors of order two divided by $a_P^2$.
+The minors are linear in conjugate entries of $P$ since $\det P=1$.
+The crude upper bound just given and $|a_P|\ge e^{1.98Ln}$ imply
+\[
+             \|S_P\|+\|\partial_{\rm data}S_P\|
+                      \le e^{-1.8Ln}.
+\]
+Also, for two null lines near $e_3$, their representatives with last
+coordinate one satisfy
+\[
+           |w^*Jz|\ge c\,|\chi(w)-\chi(z)|^2 .
+\]
+Indeed the real part is half the squared difference of the middle
+coordinates and the imaginary part controls the difference of the
+imaginary first coordinates up to a bounded multiple of that middle
+difference.
+
+\emph{A cell with two long buffers.}
+In a window $[-N,N)$ write $P$ for the left product $[-N,0)$ and
+$Q$ for the right product $[1,N)$. Suppose both satisfy
+\eqref{eq:qpbounds}. The mismatch at the core is the real vector
+\[
+ M_N(t,E;b)=
+ \chi(A(b(t),E)G P e_1)-\chi(G^{-1}Q^{-1}e_3).
+\]
+The chart acts on lines. The two exterior pieces send the output
+cones of the buffers within $O(e^{-.99L})$ of $e_1,e_3$ respectively,
+also in first data derivatives, since only ratios of diagonal entries
+occur. Hence $M_N-d(b(t),E)=O(e^{-.98L})$ with first data derivatives.
+
+If $N\ge 8$ and $|M_N|\ge c_0/N$ for a fixed $c_0>0$, then the
+whole window satisfies \eqref{eq:qpbounds} at rate
+\[
+           \min(\lambda,1.99L)-C\log(N)/N
+\]
+provided this rate is at least $1.98L$. Here and below $C$ is
+independent of $N,L$. To see this, normalize $G A G$ by $e^{2\kappa L}$
+and call the result $B$. Its norm and first derivatives are $O(1+L)$.
+The scalar
+\[
+                     (1,v_Q) B \binom{1}{u_P}
+\]
+has modulus at least $c/N^2$ by the null-line estimate. Indeed
+$(1,v_Q)$ is the $J$-pairing with the normalized inverse line of
+$Q$, and moving the outer $G$ across the pairing uses $G^{-1}$.
+The two factors gained in normalizing the incident and inverse lines
+are both $e^{\kappa L}$, and the last coordinate after $A$ is bounded
+away from zero. The same modulus occurs backwards since the top entry
+of the reversed inverse in the exchanged basis is the conjugate of
+the forward top entry, also for $P,Q$ separately.
+
+For any input in the ball replace $u_P$ in this scalar by $F_P(y)$.
+This costs at most $C e^{-LN/2}$, so the scalar still has modulus
+at least $c'/N^2$. Thus the top gain is at least
+$e^{\lambda(2N-1)}e^{2\kappa L}c'/N^2$, as required.
+If $(z_1,z')^t=B(1,F_P(y))^t$, the normalized output is
+\[
+                 u_Q+S_Q z'/(z_1+v_Q z').
+\]
+The correction and its first derivatives in data and input are bounded
+by $C(1+L)^2 N^4 e^{-1.8L(N-1)}$. This fits both the input derivative
+bound and the slack in the data derivative bound for length $2N$,
+also backwards with the two lengths exchanged. The image bound follows by the
+same estimate from $\|u_Q\|\le\epsilon(1-e^{-L(N-1)/2})$. This proves the window assertion.
+
+\emph{Scales and cuts.}
+Let $F_j$ now denote Fibonacci numbers, $F_1=F_2=1$, and set
+\[
+ N_m=F_{6m+12}/2,\qquad \beta_m=10^{-4}/N_m,\qquad m\ge0.
+\]
+Then $17<N_{m+1}/N_m<19$ and
+$\|N_m\alpha-1/2\|_{\mathbb T}<.2/N_m$ by the convergents
+$F_{j-1}/F_j$ (the numerator here is odd). Call $j$ a return of
+level $m$ if $\|j\alpha\|_{\mathbb T}<\beta_m$. Permit a cut at
+$k=0,1$ or when $\|k\alpha-1/2\|_{\mathbb T}\le 1/N_m$.
+An $m$-interval has both ends at permitted cuts of level $m$
+and contains no level $m$ return. Intervals are half open.
+
+Every $(m+1)$-interval splits into $m$-intervals and disjoint windows
+$[j-N_m,j+N_m)$ around its level $m$ returns. Indeed distinct returns
+are more than $2N_m$ apart by $\|l\alpha\|_{\mathbb T}\ge1/(3|l|)$
+for $l\ne0$. Their window ends are permitted cuts of level $m$.
+No level $m+1$ cut near $1/2$ can be within $N_m$ of such a return:
+$\|l\alpha-1/2\|_{\mathbb T}\ge1/(12|l|)$ by doubling, whereas
+$1/N_{m+1}+\beta_m<1/(12N_m)$. The cuts at 0 and 1 cause no problem
+since 0 itself is a return excluded from the interval.
+In coordinates centred at any site the two buffers of radius $N_m$
+are $m$-intervals, and for $m\ge1$ also $(m-1)$-intervals,
+since $1/(3N_m)>\beta_{m-1}$. This last observation will allow
+detuning the energy before using a larger window.
+
+\emph{Simultaneous matching.}
+Write $b_{-1}=b_*$, $r_{-1}=e^{-L/4}$ and
+$r_m=e^{-LN_m/10}$ for $m\ge0$. We construct continuous $b_m$
+in nested closed balls of these radii about the successive controls
+in the uniform norm. Our induction hypothesis at level $m$ is
+\eqref{eq:qpbounds} for all $m$-intervals at
+\[
+       t\in K,\qquad |E-st|\le s\beta_m/4,\qquad
+                 \|b-b_{m-1}\|_\infty\le r_{m-1}.
+\]
+The initial rate is $1.99L$. For level zero each site of such an
+interval has phase $u=t+j\alpha$ separated from $t$ by at least
+$\beta_0$. If $u\in K$, use the first coordinate of $d$ at $su$
+and $\partial_E d_1>3/4$ to obtain $|d(b(u),E)|\ge c s\beta_0$.
+Outside $K$ use the second coordinate. Thus $|A_{11}|$ is bounded
+below by a positive constant by the null-line estimate against $e_3$.
+For a single $G A G$ this proves the bounds by dividing by its expanding entry. Indeed the other
+entries relative to it are $O(e^{-\kappa L})$ with derivatives
+$O((1+L)e^{-\kappa L})$, and the same holds backwards. Concatenate.
+The same single-site proof applies to the two radius $N_0$ buffers
+even for $|E-st|\le 2s\beta_0$ by $1/(3N_0)\gg\beta_0$.
+
+Given the hypothesis, use $M_{N_m}$ at energy $st$. For each $t\in K$
+freeze the two buffers of $b$, and solve for the central control $b^\circ$
+so that the mismatch is $(0,h(t),0)$. This is the local inverse used
+above with the two incident lines perturbed by $O(e^{-.99L})$.
+Define
+\[
+       \mathcal T_m b=b_*+\xi(b^\circ-b_*)\quad\hbox{on } K,
+       \qquad \mathcal T_m b=b_* \quad\hbox{off } K .
+\]
+The cutoff may be taken between zero and one. The map has Lipschitz
+constant $O(e^{-.98L})<1/2$ on the indicated ball by the first data
+bounds for the buffers and the implicit function theorem. At level
+zero it moves $b_*$ by $O(e^{-.99L})$. For $m\ge1$ it moves the preceding
+fixed point $b_{m-1}$ by at most
+$C e^{-L(N_{m-1}-1)/2}$. Indeed the added outer intervals
+$[-N_m,-N_{m-1})$ and $[N_{m-1},N_m)$ are $(m-1)$-intervals:
+both ends are permitted at that level and
+$1/(3N_m)>\beta_{m-1}$. Their outputs lie in the input balls of
+the old buffers, which contract by \eqref{eq:qpbounds}. Thus the map takes
+the ball into itself, with fixed point $b_m$ whose radius $r_m$ ball
+is contained in the preceding one.
+
+To pass to level $m+1$, use the splitting just proved. In a window
+centred at a return $j$ put $u=t+j\alpha$. Then
+$\beta_{m+1}\le\|u-t\|_{\mathbb T}<\beta_m$.
+If $u\in K$, the entire energy segment from $su$ to $E$ lies within
+$2s\beta_m$ of $su$. The recentered buffers satisfy the bounds
+on this segment by the level $m-1$ hypothesis, or the strengthened
+initial estimate for $m=0$. If $|u|\le a'$, the first coordinate
+of $M_{N_m}(u,su;b_m)$ vanishes. Its energy derivative is at least
+$1/2$ throughout the segment. Since $|E-su|\ge 3s\beta_{m+1}/4$,
+changing $b_m$ by at most $r_m$ leaves
+$|M_{N_m}(u,E;b)|\ge c_0/N_m$ for a fixed $c_0>0$.
+For $|u|>a'$ the second coordinate is bounded away from zero by
+the prescription and smallness of $s$ and the corrections.
+If $u\notin K$ then $|t|\ge a''-\beta_0$. At such $t$ the initial single-cell argument works
+at every site, including returns: for phases of absolute value at most
+$a'$ use separation from $t$, and elsewhere use the second coordinate.
+Thus in this case the whole interval already satisfies the bounds.
+
+Apply the window estimate and concatenate. The sum of the rate losses
+$C\sum_{m\ge0}(\log N_m)/N_m$ is finite, hence below $.01L$ for
+large $L$. This closes the induction without changing $L$.
+
+\emph{Smoothness of the limiting controls.}
+The uniform limit $b$ already gives continuous sampling. We include
+the higher derivative estimates because smoothness in the section
+variable does not follow from smoothness of each spatial cell.
+For fixed $L$ and each fixed $r$, the derivatives through order $r$
+of the normalized products $P/a_P$ on $m$-intervals of length at most
+$2N_{m+1}$ are bounded by
+\[
+                       \exp(C_r(m+1)^2)
+\]
+in the data norm above, in either direction. Here is a detailed
+bound. In a concatenation of $k$ products satisfying \eqref{eq:qpbounds},
+view the normalized total as a function of their normalized matrices.
+Its derivatives of order $l\le r$ are $O_r((1+k)^l)$.
+Indeed for the unnormalized multiplication differentiate at most $l$
+factors, leaving at most $l+1$ untouched strings. After division by
+the total top entry the norms of those strings cancel up to a constant
+depending on $l$: each string divided by its top entry has bounded norm,
+and joining adjacent strings or individual factors multiplies their
+top entries by $1+v_{\rm right}u_{\rm left}$, of modulus at least
+$1-\epsilon^2$. The quotient rule gives the same bound after normalization.
+For one exceptional window the normalized product is that of its two
+normalized buffers and $B$, divided by its top entry of modulus at
+least $c/N_m^2$. This costs at most a fixed power of $N_m$ per
+fixed derivative order. The two buffers use the preceding level
+(or single cells at the first step), and the intervening regular
+pieces use level $m$ when passing to $m+1$.
+Use the common length bound $2N_{M+1}$ at every level up to the
+desired level $M$. Thus
+all factors per step cost at most $(C_r N_{M+1})^{C_r}$.
+The highest derivative of a subproduct occurs linearly, and all other
+terms involve only products of at most $r$ lower derivatives. Induction
+on $r$ and iteration over at most $M+1$ levels thus give the asserted
+bound, since $\log N_{M+1}=O(M+1)$.
+
+For clarity, $\mathcal T_m$ is a smooth function of $t$ and finitely
+many translates of its argument, with the same bounds for its partial
+derivatives at the fixed point, by the buffer estimate and the smooth
+local inverse. Its derivative in the translated arguments has norm
+below $1/2$ even for independent variations of the entries.
+Each $b_m$ is smooth: in the fixed point equation take difference
+quotients in $t$. The linear part on the translated differences has
+norm below $1/2$ for small increments by continuity and compactness
+at fixed $m$. The remaining term converges uniformly to the explicit
+partial derivative. Inverting by a geometric series gives uniform
+convergence of the quotients. Repeat on the differentiated equation,
+where the highest derivative has the same linear part. This also gives
+$\|b_m\|_{C^r}\le \exp(C'_r(m+1)^2)$ by induction on $r$.
+Interpolation between the uniform bound on $b_m-b_{m-1}$ and the
+$C^{2r}$ bound gives summable $C^r$ differences, since $N_m$ grows
+geometrically. Hence $b$ is smooth.
+
+\emph{The two tails and the spectrum.}
+For $|t|<a$ at $E=st$, the incoming left lines and outgoing right
+lines for the buffers of radius $N_m$ converge for $b$ by the same
+contraction comparison used for the fixed points. Their mismatch
+tends to zero since it vanishes for $b_m$ and the data derivatives
+are bounded. They therefore give a common nonzero solution.
+Normalize its jet at the left edge of the central cell to have norm one.
+At the left edge of cell $-N_m$ its jet has norm at most
+$C_L e^{-1.98LN_m}$: for every longer buffer the input there lies
+in the forward cone, so this bound passes to the limit. The backward
+estimate at the left edge of cell $N_m$ is the same with $N_m-1$
+in the exponent, with a bounded central-cell factor absorbed into $C_L$.
+For $N_m\le n\le N_{m+1}$ propagate from the farther endpoint, using
+the crude upper bound. At either index $\pm n$ the result is at most
+\[
+ C'_L\exp\{L(.04N_{m+1}-2.02n)\}\le C'_L e^{-Ln}
+\]
+since $N_{m+1}<19N_m$. Within cells the transfers are uniformly bounded
+at fixed $L$. The $L^2$ norm is bounded below uniformly by compactness
+of the central cell data and uniqueness for the equation. This gives
+the claimed normalized eigenfunctions, with simplicity by
+Proposition~\ref{prop:collisionmass}.
+
+Use the cell of phase $t+j\alpha$ at $jD$. At position $x$ the torus
+coordinates are $(x/D,t+\alpha x/D)$ modulo one. On a fundamental
+cell recover the control phase by subtracting $\alpha$ times the signed
+first coordinate from the second. The coefficients are constant near
+the seam, so this defines smooth functions on the torus. Irrationality
+gives dense visits to the arc from every phase, also after any spatial
+shift. Theorem~I.\ref{I-thm:acmult} gives absolutely continuous spectrum
+$\R$ for each sample. In particular the coefficients cannot be periodic,
+since an invertible period matrix has no nonzero orbit tending to zero
+in both directions.
+
+Finally let $m_t(x)$ be the squared modulus of the normalized central
+state for $|t|<a$, measurable by the converging lines above.
+With uniform section phase and uniform shift in one cell, the selected
+atoms contribute, for a nonnegative test function $f$,
+\[
+ \frac1D\int_{-a}^a f(st)\sum_{j\in\mathbb Z}
+ \int_{-D/2}^{D/2}m_t(x-jD)\,dx\,dt
+       =\frac1{sD}\int_I f(E)\,dE .
+\]
+Here we changed section phase by $j\alpha$ in the $j$th summand and
+used distinctness of the labels. The remaining singular contribution
+is nonnegative. The assertions now follow from
+Corollaries~\ref{cor:cubicdos} and~III.\ref{III-cor:mult3}.

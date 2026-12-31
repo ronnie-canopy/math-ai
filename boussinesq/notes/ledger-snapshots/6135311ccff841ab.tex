@@ -1,0 +1,43 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 2.16 thm:zigzagbound
+In Theorem~\ref{thm:intervals}(ii) let $\ell$ be the shortest length among the zigzag intervals. Then for every $x$
+\[
+ q_1(x)\ge 3(\ell/4)^{2/3},
+\]
+strictly if $N>1$. If there is just one zigzag $(a,b)$ and $N>1$, put $m=(a+b)/2$ and $r=(\ell/4)^{1/3}$. Then
+\[
+ \frac{p(x)+m}{q_1(x)-3r^2}
+\]
+lies in the closed convex hull of $-\eta(t)/2$ for $t\in J\setminus(a,b)$, where $\eta(t)$ is the real root of $\eta^3-3r^2\eta=t-m$.
+
+In increasing order let $t_1,\ldots,t_{2k+1}$ be the centres of the zigzag intervals $I_1,\ldots,I_{2k+1}$. Set
+\[
+ R(z)=\frac{\prod_{j\ {\rm odd}}(z-t_j)}{\prod_{j\ {\rm even}}(z-t_j)}
+     =z+c-\sum_{j\ {\rm even}}\frac{a_j}{z-t_j},\qquad
+ 2r^3=\min_{j,\,t\in\partial I_j}|R(t)|.
+\]
+Interlacing gives $a_j>0$, so $R$ preserves both half planes and $R'\ge1$ on the real axis away from its poles.
+Between consecutive poles, including the two exterior pieces, $R$ has one zero. The two ends of the zigzag containing that zero have $|R|\ge\ell/2$.
+On either side of a pole the adjacent zigzag ends are even farther from zero in $R$-value.
+Thus $2r^3\ge\ell/2$. On every gap $|R|>2r^3$, and the sign changes precisely at the zigzags.
+
+On $\mathcal K^+$ choose the roots with negative imaginary part of
+\[
+ f^3-3r^2 f=R(\lambda).
+\]
+This defines one holomorphic function. Indeed over $\C_+$ there is one such root on sheet $1$.
+Over the lower half plane there are two, with opposite real parts since a purely negative imaginary root gives a value in $\C_+$.
+On a gap the nonreal lower root has real part of sign opposite to $R$, since it is minus half the real root.
+Hence after labelling sheets $2,3$ at the leftmost gap these branches glue on every gap by the zigzag rule.
+At infinity $f=\kappa+r^2/\kappa+c/(3\kappa^2)+O(\kappa^{-3})$, since the branch on sheet $1$ is asymptotic to $\kappa$.
+
+Fix $x$ and use the oriented positive differential $\theta=\theta(x)$ of Theorem~\ref{thm:intervals}.
+Integrate $f\theta$ and $f^2\theta$ around the boundary of $\mathcal K^+$ truncated at $|\kappa|=T$.
+Small indentations at the finitely many exceptional boundary points contribute zero in the limit, since the roots are bounded except over the simple poles of $R$ inside bands, where $f=O(|\lambda-t_j|^{-1/3})$.
+The outer semicircle runs from $-T$ to $T$ in the lower half plane. Taking imaginary parts and using \eqref{eq:thetacoef} gives
+\[
+ q_1(x)-3r^2=\frac3\pi\int_{\mathcal K_\R}(-\operatorname{Im}f)\,\theta,\qquad
+ p(x)-c=\frac3\pi\int_{\mathcal K_\R}(\operatorname{Re}f)(-\operatorname{Im}f)\,\theta .
+\]
+Indeed the coefficients of $d\kappa/\kappa$ in the two products are $-e_2-r^2$ and $-e_3-2c/3$.
+The first integral is nonnegative. It is positive if there is an even-indexed zigzag, by the pole in it, or a band without a zigzag, since there $|R|>2r^3$ on sheet $1$ and $f$ is nonreal.
+For a single zigzag $R(z)=z-m$. Only the other bands contribute and there $\operatorname{Re}f=-\eta/2$ wherever $\operatorname{Im}f<0$. Division gives the assertion.

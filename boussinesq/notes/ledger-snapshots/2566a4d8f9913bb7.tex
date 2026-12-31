@@ -1,0 +1,13 @@
+% lead_1_unequal_channels.tex Lemma 2.1 lead:weyl
+\begin{enumerate}
+\item[(i)] $D$ is self-adjoint on $\{y\in L^2: y\text{ locally absolutely continuous},\ Dy\in L^2\}$.
+\item[(ii)] Let $\operatorname{Im}z>0$. The solutions of $Dy=zy$ that are square integrable near $-\infty$ form a space of dimension $p$, on which $y^*Jy>0$ for $y\ne0$. Those square integrable near $+\infty$ form a space of dimension $q$, on which $y^*Jy<0$ for $y\neq0$. For $\operatorname{Im}z<0$ the solutions square integrable near $+\infty$
+form a space of dimension $p$, on which $y^*Jy>0$ for $y\ne0$.
+\end{enumerate}
+
+Let $y,u$ belong to the space in (i). Then $u^*Jy$ is integrable and has an integrable derivative, so it tends to zero at $\pm\infty$. Integration of its derivative gives $\langle u,Dy\rangle=\langle Du,y\rangle$. So $D$ is symmetric. The operator in (i) is the adjoint of the restriction $D_0$ of $D$ to $C_c^\infty(\R;\C^n)$,
+because a function $y\in L^2$ with $iJy'+Ry\in L^2$ in the sense of distributions has a locally integrable derivative. So $D_0^*$ is symmetric. Hence $D_0^*\subset D_0^{**}$, while $D_0\subset D_0^*$ gives $D_0^{**}\subset D_0^*$, and $D=D_0^*$ is self-adjoint.
+
+(ii) If a solution $y$ is square integrable near an end, then $y^*Jy$ is integrable there, with an integrable derivative by \eqref{lead:flux}, and tends to zero. As $y^*Jy$ is strictly increasing for $y\neq0$ and $\operatorname{Im}z>0$, it is positive if the end is $-\infty$ and negative if it is $+\infty$. So the dimensions are at most $p$ and $q$.
+Now let $y$ be any solution and $\chi$ a smooth function that is $0$ near $-\infty$ and $1$ near $+\infty$. Then $(D-z)(\chi y)=iJ\chi'y$ has compact support. Put $v=(D-z)^{-1}(iJ\chi'y)$. The solution $\chi y-v$ is square integrable near $-\infty$, the solution $(1-\chi)y+v$ near $+\infty$, and their sum is $y$. So the two spaces span all solutions, and the dimensions are $p$ and $q$.
+The last statement is proved in the same way.

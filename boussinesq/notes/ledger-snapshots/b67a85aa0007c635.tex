@@ -1,0 +1,47 @@
+% boussinesq_spectral_i.tex Lemma 2.3 lem:weyl
+Let $q_1$, $q_{1,x}$ and $p$ be bounded, and $\operatorname{Im}\lambda>0$.
+\begin{enumerate}
+\item[(i)] $B(u,u)>0$ for $u\ne0$ in $N_-(\lambda)$ or in $N_+(\bar\lambda)$, and $B(u,u)<0$ for $u\ne0$ in
+$N_+(\lambda)$ or in $N_-(\bar\lambda)$.
+\item[(ii)] $\dim N_-(\lambda)=\dim N_+(\bar\lambda)=1$.
+\item[(iii)] If $\psi_-$ spans $N_-(\lambda)$ and $\chi_+$ spans $N_+(\bar\lambda)$, then $B(\psi_-,\chi_+)\ne0$ and
+\[
+G_H(x,x',\lambda)=\frac{i\,\psi_-(x)\,\overline{\chi_+(x')}}{B(\psi_-,\chi_+)},\qquad x\le x' .
+\]
+\item[(iv)] For fixed $x'$ the jets of $G_H(\cdot,x',\lambda)$ at $x'$ from the left and from the right are analytic
+functions of $\lambda$ in the upper half plane.
+\end{enumerate}
+
+(i) Let $Hu=\lambda u$, and let $I$ be an interval of length one. By the interpolation inequality for
+intermediate derivatives \cite[Ch.~5]{AF}, for every $\varepsilon>0$ there is $C_\varepsilon$ such that
+$\|f^{(k)}\|_{L^2(I)}\le\varepsilon\|f'''\|_{L^2(I)}+C_\varepsilon\|f\|_{L^2(I)}$ for $k=1,2$ and $f\in W^{3,2}(I)$; by
+translation, $C_\varepsilon$ does not depend on $I$. The equation gives $u'''=-i(\lambda+p)u-q_1u'-\frac12q_{1,x}u$, so
+$\|u'''\|_{L^2(I)}\le K(\|u\|_{L^2(I)}+\|u'\|_{L^2(I)})$ with $K$ independent of $I$. With $\varepsilon K\le\frac12$ this gives
+$\|u'\|_{L^2(I)}\le C\|u\|_{L^2(I)}$, then the same for $u'''$ and $u''$, so $\|u\|_{W^{3,2}(I)}\le C\|u\|_{L^2(I)}$. By the
+Sobolev inequality on $I$, $\sup_I(|u|+|u'|+|u''|)\le C\|u\|_{L^2(I)}$. So if $u$ is square integrable near $-\infty$,
+then $u$, $u'$ and $u''$ tend to zero there. Integrating \eqref{eq:lagrange} with $v=u$ gives $B(u,u)(x)=2\operatorname{Im}\lambda\int_{-\infty}^x|u|^2$
+for $u\in N_-(\lambda)$. In the same way $B(u,u)(x)=-2\operatorname{Im}\lambda\int_x^\infty|u|^2$ for $u\in
+N_+(\lambda)$, and at $\bar\lambda$ the signs are reversed.
+
+(ii) By (i) and the signature of $B$, both dimensions are at most one. Let $g=G_H(\cdot,x',\lambda)$, and let $w_L$,
+$w_R$ be its jets at $x'$ from the left and from the right. They are the jets of elements of $N_-(\lambda)$ and
+$N_+(\lambda)$, and $w_R-w_L=(0,0,-i)^T$, because $ig''$ jumps by one. If $w_L=0$, then $B(w_R,w_R)=0$ by the matrix
+of $B$, which contradicts (i). So $N_-(\lambda)\ne0$. For $G_H(\cdot,x',\bar\lambda)$ the same argument with $w_R=0$
+shows that $N_+(\bar\lambda)\ne0$.
+
+(iii) Let $g$ be as in (ii) and $v=\chi_+$. Then $(H-\lambda)g=\delta_{x'}$, $(H-\bar\lambda)v=0$, and the Lagrange
+identity gives $i\,B(g,v)'=\overline{v(x')}\,\delta_{x'}$. For $x>x'$ both $g$ and $v$ tend to zero at $+\infty$ with
+their first two derivatives, so $B(g,v)=0$ there, and $B(g,v)=i\,\overline{v(x')}$ for $x<x'$. For $x<x'$ we have
+$g=c\,\psi_-$ by (ii), with $c$ depending on $x'$, and $c\,B(\psi_-,\chi_+)=i\,\overline{\chi_+(x')}$. Since $\chi_+$
+does not vanish identically, $B(\psi_-,\chi_+)\ne0$.
+
+(iv) The operator $(H-\lambda_0)^{-1}$ is bounded from $W^{-1,2}(\R)$ to $W^{2,2}(\R)$, so also on $W^{-1,2}(\R)$, and
+for $|\lambda-\lambda_0|$ small the series $(H-\lambda_0)^{-1}\sum_{n\ge0}(\lambda-\lambda_0)^n(H-\lambda_0)^{-n}$
+converges in the norm of bounded operators from $W^{-1,2}(\R)$ to $W^{2,2}(\R)$; it is a right inverse of $H-\lambda$,
+and $H-\lambda$ is injective on $W^{2,2}(\R)$ (a solution of $(H-\lambda)u=0$ there lies in $W^{3,2}(\R)$ by the
+equation, and $\lambda$ is not real), so it is $(H-\lambda)^{-1}$. Hence $g=(H-\lambda)^{-1}\delta_{x'}$ is an analytic function of $\lambda$ with values in
+$W^{2,2}(\R)\subset C^1(\R)$, and $g(y)$, $g'(y)$ are analytic for every $y$. For $t<y<x'$ the equation gives
+$i\bigl(g''(y)-g''(t)\bigr)=\int_t^y\bigl((\lambda+p)g-iq_1g'-\frac i2q_{1,x}g\bigr)ds$. Integrating over $t\in[y-1,y]$
+expresses $ig''(y)$ as $i\bigl(g'(y)-g'(y-1)\bigr)$ plus a double integral of an analytic integrand, so $g''(y)$ is
+analytic as well. The jet at $x'$ from the left is the jet at $y$ multiplied by the transfer matrix of the equation
+from $y$ to $x'$, which is an entire function of $\lambda$. The same argument applies from the right.

@@ -1,0 +1,21 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 10.10 thm:rownumber
+In the setting of Theorem~\ref{thm:projectorlattice} let $d$ be the largest dimension of a common eigenspace of the matrices $J_s(z_0)$, $s\in S$, for $z_0\in\C$. It does not depend on $x$, and $d\le p-1$.
+\begin{enumerate}
+\item[(i)] For almost every complex matrix $C$ with $p$ columns and $\max(2,d)$ rows the entries of $C\Pi$ generate $M$ over $R$, simultaneously for all $x$ in any given real interval of regularity.
+In particular, $p-1$ rows suffice for $p\ge3$, and two rows for $p=3$.
+\item[(ii)] For every $p\ge3$ there is a ring for which the entries of $C\Pi$ do not generate $M$, at any point $x$, if $C$ has fewer than $p-1$ rows.
+\end{enumerate}
+
+The matrices at two points are conjugate by the transfer matrix, so $d$ does not depend on $x$. If $J_s(z_0)=0$ for some $s\in S$, then $J_{s/(z-z_0)}$ is polynomial, and $s/(z-z_0)\in S$ by Theorem~\ref{thm:projectorlattice}(i).
+So $S/(z-z_0)S$, which has dimension $p$, is mapped injectively, and the matrices $J_s(z_0)$ are not all scalar. Hence $d\le p-1$.
+
+(i) Let $M_C$ be the span of the entries of $C\Pi$. As $\operatorname{Tr}(bC\Pi)=CJ_b$, the dual $M_C^\vee$ consists of the $b\in F$ for which $CJ_b$ is polynomial. Suppose that $\ker C$ contains no common eigenvector of the $J_s(z_0)$, for any $z_0$.
+If $b\in M_C^\vee$ and $J_b$ had a pole at $z_0$ with leading coefficient $A$, then $CA=0$, and $A$ would commute with all $J_s(z_0)$. So the image of $A$ would be an invariant subspace in $\ker C$, which contains a common eigenvector, a contradiction. Thus
+$J_b$ is polynomial and $M_C^\vee=S$. If $M_C$ did not have full rank, $M_C^\vee$ would contain a line over $\C(z)$. So $M_C$ is a lattice and $M_C=S^\vee=M$.
+
+Let $C$ have $l\ge\max(2,d)$ rows. Off finitely many $z_0$ the common eigenspaces are $p$ lines, depending smoothly on $z_0$ and $x$, locally. For a line the condition $Cw=0$ is $2l$ real conditions, and there are three real parameters. At each of the
+remaining $z_0$ there are finitely many common eigenspaces. The lines in one of dimension $d'$, with $x$, have $1+2(d'-1)<2l$ real parameters. So the exceptional $C$ lie in countably many smooth images of smaller dimension than $2lp$.
+
+(ii) Let $x>0$, $W=\partial-(p-1)/x$, with kernel spanned by $x^{p-1}$. For $k\ge p$ the operator $\partial^k$ vanishes on the kernel, so $A_k=W\partial^kW^{-1}$ is a differential operator. These operators span with $1$ a ring isomorphic to $\C[t^p,\ldots,t^{2p-1}]$, and it equals $S$,
+since no other combination of the powers $\partial^k$ maps $x^{p-1}$ into its span. Take $L_p=A_p$. A basis of $\ker L_p$ is $w_j=Wx^j/j!$, $j=0,\ldots,p-2$ and $j=2p-1$. For $1\le i\le p-1$ the operator $A_{p+i}$ maps $w_{2p-1}$ to $w_{p-1-i}$ and the other basis elements to zero. So the matrices $J_{A_{p+i}}(0)$
+have rank one, with the same kernel, and their images span a hyperplane. If $C$ has fewer than $p-1$ rows, a combination $A\ne0$ of these operators satisfies $CJ_A(0)=0$ and $J_A(0)\ne0$. Then $A/z\in M_C^\vee$ and $A/z\notin S$.

@@ -1,0 +1,137 @@
+% boussinesq_spectral_iv.tex Proposition 2.1 prop:scat
+\begin{enumerate}
+\item[(i)] $D$ is analytic for $\operatorname{Im}\lambda>0$ and continuous for $\operatorname{Im}\lambda\ge0$,
+$\lambda\ne0$. For $\operatorname{Im}\lambda>0$, $\psi$ spans $N_-(\lambda)$; the solution $\chi$ of
+$H\chi=\bar\lambda\chi$ with $\chi(x)=e^{-\bar\zeta x}$ for $x\ge a$ spans $N_+(\bar\lambda)$; and
+$B(\psi,\chi)=3\zeta^2D(\lambda)$. So $D$ has no zeros in the upper half plane.
+\item[(ii)] For $\operatorname{Im}\lambda>0$,
+\[
+\int_\R\bigl(G_H(x,x,\lambda)-G_0(\lambda)\bigr)\,dx=-\frac{D'(\lambda)}{D(\lambda)},
+\]
+and the integral converges absolutely. The same holds for $G_H(x,x,\lambda+i0)$ and $D(\lambda)$ at the real
+$\lambda$ of Theorem~I.\ref{I-thm:ac}, where $D(\lambda)\ne0$.
+\item[(iii)] Let $\lambda$ be real, as in Theorem~I.\ref{I-thm:ac}, and $k=\lambda^{1/3}\in\R$. The bounded solution
+$\varphi$ of Theorem~I.\ref{I-thm:ac} can be normalized so that
+\[
+\varphi(x)=e^{ikx}+c\,e^{\zeta x}\quad(x\le-a),\qquad\varphi(x)=T(\lambda)\,e^{ikx}+c'\,e^{-\bar\zeta x}\quad(x\ge a),
+\]
+and then
+\[
+T(\lambda)=\frac{\overline{D(\lambda)}}{D(\lambda)},\qquad|T(\lambda)|=1 .
+\]
+\item[(iv)] For these $\lambda$, with $\varphi$ normalized by $B(\varphi,\varphi)=-1$ instead,
+\[
+\int_\R\Bigl(|\varphi(x,\lambda)|^2-\tfrac13|\lambda|^{-2/3}\Bigr)\,dx=\frac{d}{d\lambda}\arg T(\lambda).
+\]
+\item[(v)] For every $N\ge4$, as $|\lambda|\to\infty$ with $\operatorname{Im}\lambda\ge0$,
+\[
+\log D(\lambda)=-\sum_{k=4}^N\frac{A_k}{k-3}\,\zeta_+^{3-k}+O\bigl(|\lambda|^{-(N-2)/3}\bigr),
+\]
+with the logarithm that tends to zero. In particular
+\[
+\log D=-\frac{\int q_1}{3\zeta_+}-\frac{i\int p}{3\zeta_+^2}-\frac{i\int q_1p}{9\zeta_+^4}
++\Bigl(\frac{\int q_1^3}{81}+\frac{\int p^2}9-\frac{\int q_{1,x}^2}{108}\Bigr)\zeta_+^{-5}+O(\zeta_+^{-6}).
+\]
+\item[(vi)] Let $H_0=i\partial^3$ and $V=H-H_0=iq_1\partial+\frac i2q_{1,x}-p$. For $\operatorname{Im}\lambda>0$ the
+operators $V(H_0-\lambda)^{-1}$ and $(H-\lambda)^{-1}-(H_0-\lambda)^{-1}$ are of trace class on $L^2(\R)$,
+\[
+\operatorname{tr}\bigl((H-\lambda)^{-1}-(H_0-\lambda)^{-1}\bigr)=\int_\R\bigl(G_H(x,x,\lambda)-G_0(\lambda)\bigr)\,dx,
+\qquad
+D(\lambda)=\det\bigl(1+V(H_0-\lambda)^{-1}\bigr) .
+\]
+\end{enumerate}
+
+(i) For $x\ge a$ the coefficients vanish and $\bar\chi=e^{-\zeta x}$, so for every function $f$
+\begin{equation}\label{eq:Bright}
+B(f,\chi)=(f''+\zeta f'+\zeta^2f)\,e^{-\zeta x},\qquad x\ge a .
+\end{equation}
+For $f=e^{\theta x}$ this is $(\theta^2+\zeta\theta+\zeta^2)e^{(\theta-\zeta)x}$, which is $3\zeta^2$ for $\theta=\zeta$ and
+zero for $\theta=\omega\zeta,\omega^2\zeta$. So $B(\psi,\chi)=3\zeta^2D$, a constant by the Lagrange identity (Lemma~I.\ref{I-lem:lagrange}). The jet of
+$\psi$ at $a$ is an entire function of $\zeta$, so \eqref{eq:Bright} at $x=a$ shows that $D$ is analytic in
+$\zeta\ne0$. For $\operatorname{Im}\lambda>0$ the functions $\psi$ and $\chi$ are square integrable at $-\infty$ and at
+$+\infty$, and $B(\psi,\chi)\ne0$ by Lemma~I.\ref{I-lem:weyl}.
+
+(ii) Let $\dot\psi=\partial_\lambda\psi$ and $\dot\zeta=\partial_\lambda\zeta=-i/(3\zeta^2)$; note that $G_0=-\dot\zeta$.
+As in the proof of Proposition~II.\ref{II-prop:avg}(i), $(H-\lambda)\dot\psi=\psi$ and $\psi\bar\chi=iB(\dot\psi,\chi)'$, so
+by Lemma~I.\ref{I-lem:weyl}(iii), for $b>a$,
+\[
+\int_{-b}^bG_H(x,x,\lambda)\,dx=-\frac{B(\dot\psi,\chi)(b)-B(\dot\psi,\chi)(-b)}{3\zeta^2D}.
+\]
+At $x=b$, $\dot\psi=(D'+D\dot\zeta x)e^{\zeta x}+\sum_{j=1,2}(c_j'+c_j\omega^j\dot\zeta x)e^{\omega^j\zeta x}$. By
+\eqref{eq:Bright}, $B(xe^{\theta x},\chi)=\bigl(2\theta+\zeta+x(\theta^2+\zeta\theta+\zeta^2)\bigr)e^{(\theta-\zeta)x}$,
+which is $3\zeta+3\zeta^2x$ for $\theta=\zeta$ and tends to zero as $x\to+\infty$ for $\theta=\omega^j\zeta$, since
+$\operatorname{Re}(\omega^j-1)\zeta<0$. So $B(\dot\psi,\chi)(b)=3\zeta^2D'+D\dot\zeta(3\zeta+3\zeta^2b)+o(1)$. For
+$x\le-a$, $\psi=e^{\zeta x}$ and $\dot\psi=\dot\zeta xe^{\zeta x}$, and $\bar\chi$ is a combination of $e^{-\eta x}$
+with $\eta^3=z$; the coefficient of $e^{-\zeta x}$ is $D$, because $B(e^{\zeta x},\chi)=3\zeta^2D$. In the same way
+$B(\dot\psi,\chi)(-b)=D\dot\zeta(3\zeta-3\zeta^2b)+o(1)$. Hence
+$\int_{-b}^bG_H\,dx=-D'/D-2b\dot\zeta+o(1)$, and $-2b\dot\zeta=\int_{-b}^bG_0\,dx$. For $x\ge a$,
+Lemma~I.\ref{I-lem:weyl}(iii) gives
+\[
+G_H(x,x,\lambda)-G_0(\lambda)=\frac{i}{3\zeta^2D}\bigl(c_1e^{(\omega-1)\zeta x}+c_2e^{(\omega^2-1)\zeta x}\bigr),
+\]
+with $\operatorname{Re}(\omega^j-1)\zeta\le-\frac{\sqrt3}2|\zeta|$, and there is a similar formula for $x\le-a$. So the
+integral converges absolutely, uniformly on compact sets of the closed upper half plane on which $D\ne0$. At the
+real $\lambda$ of Theorem~I.\ref{I-thm:ac}, $\psi$ spans $K^u$ and $\chi$ spans $K^{ss}$, so $D\ne0$ by
+Theorem~I.\ref{I-thm:ac}(ii), and both sides are continuous up to the real axis by Theorem~I.\ref{I-thm:ac}(iv).
+
+(iii) For real $\lambda$ the cube roots of $z$ are $\zeta$, $ik$ and $-\bar\zeta$. For $x\le-a$ the bounded solution
+has no term $e^{-\bar\zeta x}$, which grows at $-\infty$ faster than $e^{\mu|x|}$, and its coefficient of $e^{ikx}$ is
+not zero, since otherwise $\varphi\in K^u$. For $x\ge a$ it has no term $e^{\zeta x}$. This gives the two forms. For
+$x\le-a$ the coefficient of $e^{-\bar\zeta x}$ in $\chi$ is $\bar D$, by the proof of (ii). The equation has no term in
+$u''$, so the Wronskian determinant of $\psi,\varphi,\chi$ is constant. In terms of the Wronskian $W_0$ of
+$e^{\zeta x}$, $e^{ikx}$, $e^{-\bar\zeta x}$, which is constant because the exponents add up to zero, it is
+$\bar D\,W_0$ for $x\le-a$ and $D\,T\,W_0$ for $x\ge a$, since the matrices of coefficients are triangular.
+
+(iv) By Theorem~I.\ref{I-thm:ac}(v), $\operatorname{Im}G_H(x,x,\lambda+i0)=\frac12|\varphi|^2$, and
+$\operatorname{Im}G_0=\frac16|\lambda|^{-2/3}$. The imaginary part of (ii) on the real axis is
+$-\frac{d}{d\lambda}\arg D$, and $\arg T=-2\arg D$ by (iii).
+
+(v) As in the proof of Proposition~II.\ref{II-prop:avg}(iv), write the jet of $\psi$ as $\Delta VT_Nv$, with $\Delta=\operatorname{diag}(1,\zeta,\zeta^2)$
+and the matrices of the proof of Theorem~I.\ref{I-thm:boundary}. Here $\Delta$ denotes the scaling matrix called $D$ there, to distinguish it from the scattering function. Then $(\log v_1)'=\zeta+(\Lambda_N)_{11}+O(\zeta^{-N})$. Outside $[-a,a]$ the
+coefficients vanish, $T_N=1$ and $\Lambda_N=0$, so $v_1=e^{\zeta x}$ for $x\le-a$ and $v_1=D\,e^{\zeta x}$ for
+$x\ge a$. Hence $\log D=\int_{-a}^a(\Lambda_N)_{11}\,dx+O(\zeta^{-N})$. Here
+$(\Lambda_N)_{11}=\sum_{j\ge1}\ell_j\zeta^{-j}$ with differential polynomials $\ell_j$ in $q_1$, $p$ without constant
+term. By Proposition~II.\ref{II-prop:avg}(iv) and its proof, $\langle\ell_j\rangle=-\langle a_{j+3}\rangle/j$ for all smooth
+coefficients of period one, and by scaling for every period. Apply this to the periodic continuation of $q_1$, $p$
+with a period greater than $2a$: the integrals over a period are the integrals over $\R$.
+
+(vi) Write $R_0=(H_0-\lambda)^{-1}$ and $R=(H-\lambda)^{-1}$. On functions of $k$, the Fourier variable, $-i\partial$
+is the multiplication by $k$ and $R_0$ that by $(k^3-\lambda)^{-1}$. Let $\tau>0$. The operator
+$(-i\partial+i\tau)^{-1}$ has the kernel $-ie^{\tau(x-y)}$ for $y>x$ and $0$ for $y<x$, and its norm is $1/\tau$. Let
+$f$ be bounded with support in $[-a,a]$, and $\vartheta$ the indicator function of $[-a-1,a+1]$. Then
+\[
+f\,(-i\partial+i\tau)^{-2}=\bigl[f\,(-i\partial+i\tau)^{-1}\bigr]\bigl[\vartheta\,(-i\partial+i\tau)^{-1}\bigr]
++\bigl[f\,(-i\partial+i\tau)^{-1}(1-\vartheta)\bigr](-i\partial+i\tau)^{-1} .
+\]
+The first two brackets have square integrable kernels, with Hilbert--Schmidt norms $\|f\|_2(2\tau)^{-1/2}$ and
+$\|\vartheta\|_2(2\tau)^{-1/2}$. The third has the kernel $-if(x)e^{\tau x}\cdot e^{-\tau y}$ for $y>a+1$ and $0$
+otherwise, so it has rank one and norm at most $\|f\|_2e^{-\tau}(2\tau)^{-1/2}$. Hence $f\,(-i\partial+i\tau)^{-2}$ is of
+trace class, with trace norm $O(1/\tau)$. Now
+\[
+VR_0=-q_1\,(-i\partial+i\tau)^{-2}\,m_1(-i\partial)+\bigl(\tfrac i2q_{1,x}-p\bigr)(-i\partial+i\tau)^{-2}\,m_0(-i\partial),
+\]
+where
+\[
+m_1(k)=\frac{k(k+i\tau)^2}{k^3-\lambda},\quad m_0(k)=\frac{(k+i\tau)^2}{k^3-\lambda},
+\]
+and $m_1$, $m_0$ are bounded, and analytic in $\lambda$ for the supremum norm. So $VR_0$ is of trace class and analytic
+in $\lambda$ in the trace norm. For $\lambda=i\tau^3$ we have $m_1(\tau s)=s(s+i)^2/(s^3-i)$ and
+$m_0(\tau s)=\tau^{-1}(s+i)^2/(s^3-i)$, bounded uniformly in $\tau\ge1$; so the trace norm of $VR_0(i\tau^3)$ is
+$O(1/\tau)$, and $\det(1+VR_0(i\tau^3))\to1$ as $\tau\to\infty$.
+
+Since $H-\lambda=(1+VR_0)(H_0-\lambda)$, and $H-\lambda$ and $H_0-\lambda$ are bijections of $W^{3,2}(\R)$ onto
+$L^2(\R)$, the operator $1+VR_0$ is invertible, $R=R_0(1+VR_0)^{-1}$, and $R-R_0=-RVR_0$ is of trace class. By the
+properties of the determinant \cite{Si}, $\det(1+VR_0)$ is analytic without zeros, and since
+$\partial_\lambda(VR_0)=VR_0^2$,
+\[
+\frac{d}{d\lambda}\log\det(1+VR_0)=\operatorname{tr}\bigl((1+VR_0)^{-1}VR_0^2\bigr)
+=\operatorname{tr}\bigl(R_0(1+VR_0)^{-1}VR_0\bigr)=-\operatorname{tr}(R-R_0) .
+\]
+To compute this trace, write $R-R_0=-(R\vartheta)(VR_0)$, which holds because $V=\vartheta V$. The kernel
+$V_yG_0(y,x',\lambda)$ of $VR_0$ vanishes for $|y|>a$ and decays exponentially in $|y-x'|$, so $VR_0$ is a
+Hilbert--Schmidt operator. So is $\vartheta R_0(\bar\lambda)$, hence
+$\vartheta R(\bar\lambda)=\vartheta R_0(\bar\lambda)(1+VR_0(\bar\lambda))^{-1}$, and its adjoint $R\vartheta$. The trace of
+a product of two Hilbert--Schmidt operators is the integral over the diagonal of the composition of their kernels,
+which here is the continuous function $-(G_H-G_0)(x,x',\lambda)$. This gives the formula for the trace, and with
+(ii), $(\log\det(1+VR_0))'=D'/D$ in the upper half plane. Both $\det(1+VR_0)$ and $D$ tend to $1$ as
+$\lambda=i\tau^3\to\infty$, the second by (v). So they are equal.

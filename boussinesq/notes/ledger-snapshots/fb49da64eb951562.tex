@@ -1,0 +1,17 @@
+% bsq_0_green_jacobi_inversion.tex Corollary 12.3 cor:rowrecovery
+For $2\le s\le p$ the coefficients of Proposition~\ref{prop:higher} satisfy
+\[
+ K_s=\frac{s-1}{p}u_{p-s}
+   +\text{a differential polynomial in }u_{p-2},\ldots,u_{p-s+1}.
+\]
+Thus the first inversion polynomial as a function of $x$ and the curve
+determine every coefficient of $L_p$ by differentiation and polynomial
+operations.
+
+Since $u_j$ has weight $p-j$ and $\partial_x$ raises weight by one,
+only the multiplier of $u_{p-s}$ needs computation. Set just this
+coefficient equal to a constant $c$ and the other lower coefficients to
+zero. With $l(t)=t^p+ct^{p-s}$ the formal equations give $l(r)=\zeta^p$
+and $f=1/l'(r)$. To first order in $c$,
+$r=\zeta-c\zeta^{1-s}/p$ and $p\zeta^{p-1}f=1+(s-1)c\zeta^{-s}/p$.
+Apply Proposition~\ref{prop:higher}(iii) successively for $s=2,\ldots,p$.

@@ -1,0 +1,18 @@
+% bsq_12_cells_zero_energy.tex Proposition 7.3 prop:gapradius
+In Theorem~\ref{thm:gaptaylor} let $S\ge\delta>0$. There is a number $0<L<\infty$ with
+\[
+ \lim_{j\to\infty}C_j^{1/j}=L,\qquad \lim_{j\to\infty}K^j(0,0)^{1/j}=L\quad\text{almost surely}.
+\]
+The density of states near zero continues analytically to the disk $|E|<1/L$, and not to a neighborhood of either of the points $\pm i/L$.
+
+Since $y_\pm>0$ have bounded logarithmic derivatives, $G(x)$ is bounded above and below by positive constants, and
+\[
+ \frac{G(x,t)^2}{G(x)G(t)}=\exp\Bigl(-\Bigl|\int_x^t\frac{dv}{G(v)}\Bigr|\Bigr).
+\]
+So by \eqref{eq:gapkernel} and the bounds on $B$ at the end of the last proof, $K(x,t)$ changes at most by a constant factor if $x$ or $t$ moves by at most one, also across the diagonal. By positivity this holds for all powers $K^n$ with the same constant. Hence $A_n(x)=K^n(x,x)$ satisfies
+\[
+ A_{m+n}(x)\ge\int_x^{x+1}K^m(x,t)K^n(t,x)\,dt\ge c\,A_m(x)A_n(x)
+\]
+with $c>0$ independent of $x$ and of the sample. The bound for the conjugated kernel gives $A_n\le C^n$, and $A_1$ is bounded below. So $\log(cA_n(x))$ is superadditive, and $A_n(x)^{1/n}$ has a limit $L\in(0,\infty)$ with $A_n(x)\le L^n/c$ for all $n$. By the comparison the limit does not depend on $x$, and by ergodicity it is almost surely constant.
+
+As $C_j=\mathbb E\,A_{j+1}(0)$, we have $C_j\le L^{j+1}/c$. For $0<\varepsilon<L$ the probability of $A_{j+1}(0)\ge(L-\varepsilon)^{j+1}$ tends to one, so $\liminf C_j^{1/j}\ge L-\varepsilon$. Finally the density is a power series in $-E^2$ with positive coefficients and radius of convergence $L^{-2}$. By Pringsheim's theorem $-E^2=L^{-2}$ is a singular point.

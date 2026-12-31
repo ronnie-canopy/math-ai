@@ -1,0 +1,80 @@
+% boussinesq_spectral_vi_ergodic_velocity.tex Theorem 6.1 thm:velocity
+Let $\omega$ be as in Section~\ref{sec:representation} and let $\mathcal V=\mathcal U^{-1}\operatorname{diag}(v,-v)\,\mathcal U$
+on $\mathcal H_{\rm ac}$, with $v(E)=1/m(E)=1/(\pi k'(E))$. Then the conclusions of Theorem~\ref{thm:main} hold.
+
+\emph{Exponential averages.} Initially take the diagonal multiplier on its maximal domain. Its bounded
+functional calculus is available before the speed bound is proved. Let $f\in\mathcal H_{\rm ac}$, $a>0$, $T>0$, $\sigma=\pm1$, $\delta=a/T$, $h$ bounded
+continuous with $0\le h\le1$, and
+\[
+ F_T(s)=\langle U_{\sigma Ts}f,h(X/(\sigma T))U_{\sigma Ts}f\rangle .
+\]
+Put $R=(H_\omega-E-i\sigma\delta)^{-1}$. The Fourier transform in $s$, with frequency $\sigma TE$, of the function
+$\mathbf1_{s>0}e^{-as}h(X/(\sigma T))^{1/2}U_{\sigma Ts}f$ is $-(i\sigma/T)\,h(X/(\sigma T))^{1/2}Rf$, so Plancherel gives
+\begin{equation}\label{eq:plancherel}
+ \int_0^\infty e^{-2as}F_T(s)\,ds=\int_\R I_T(E)\,dE,\qquad
+ I_T(E)=\frac1{2\pi T}\bigl\langle R f,h(X/(\sigma T))Rf\bigr\rangle .
+\end{equation}
+Let first $f=P_{\rm ac}g$ with $g$ finitely supported. For almost every $E\in Z_\omega$ we have
+\[
+ I_T(E)=\frac1{2\pi a}\,\delta\sum_n|Rf(n)|^2h(\sigma\delta n/a).
+\]
+The sites $|n|\le K$ contribute $o(1)$, since $Rg(n)$ converges and $\delta\|R(g-f)\|^2\to0$. On the half-lines replace
+$Rf$ by the profiles of Proposition~\ref{prop:profile}; the error tends to zero by Cauchy--Schwarz. For $\sigma=1$ the right
+half-line gives
+\[
+ \frac1{2\pi a}|c_+|^2\int_0^\infty me^{-2mr}h(r/a)\,dr=|\hat g_1|^2\int_0^\infty e^{-2as}h(sv)\,ds
+\]
+after the substitution $r=avs$, and the left
+half-line gives $|\hat g_2|^2\int_0^\infty e^{-2as}h(-sv)\,ds$; for $\sigma=-1$ the two half-lines exchange the channels and
+the result is the same. Thus
+\[
+ I_T(E)\longrightarrow L(E)=|\hat g_1(E)|^2\int_0^\infty e^{-2as}h(sv(E))\,ds
+   +|\hat g_2(E)|^2\int_0^\infty e^{-2as}h(-sv(E))\,ds
+\]
+for almost every $E\in Z$. Put $L=0$ off $Z$. Apply this to $h$ and to $1-h$. Both $I_T$ are nonnegative, their sum
+integrates to $\|f\|^2/(2a)$ by \eqref{eq:plancherel}, and the sum of the limits integrates to
+$\int_Z|\hat g|^2dE/(2a)=\|f\|^2/(2a)$ by Proposition~\ref{prop:rep}. Fatou's lemma for $h$ and for $1-h$ then forces
+\[
+ \lim_{T\to\infty}\int_0^\infty e^{-2as}F_T(s)\,ds=\int_ZL(E)\,dE=\int_0^\infty e^{-2as}F(s)\,ds,\qquad
+ F(s)=\langle f,h(s\mathcal V)f\rangle .
+\]
+No bound uniform in $E$ is used. Since both sides are continuous in $f$ uniformly in $T$, and linear in $h$, this holds for
+every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $h$.
+
+\emph{Individual times.} Let $h\in C_c^\infty(\R)$ be real. Then $|F_T|\le\|h\|_\infty\|f\|^2$, and
+$F(s)=\int_Z\bigl(|\hat f_1|^2h(sv)+|\hat f_2|^2h(-sv)\bigr)dE$ is continuous in $s$ by dominated convergence, also before $v$ is
+known to be bounded. Since
+$\|[H_\omega,h(X/L)]\|\le2\|h'\|_\infty/|L|$, $|F_T'(s)|\le2\|h'\|_\infty\|f\|^2$ for all $T$. Let $p(s)=2^{-s}-4^{-s}$ and
+$k_j=p^j/\int_0^\infty p^j$. Each $p^j$ is a finite combination of the functions $e^{-2as}$ with $a>0$, so
+$\int k_j(F_T-F)\,ds\to0$ as $T\to\infty$ for fixed $j$. The function $p$ has its unique maximum $1/4$ at $s=1$ and tends to
+zero at $0$ and $\infty$, so $\int k_j(s)|s-1|\,ds\to0$; with the uniform Lipschitz bound,
+$\int k_jF_T\to F_T(1)$ uniformly in $T$, and $\int k_jF\to F(1)$ by continuity. Hence $F_T(1)\to F(1)$:
+$\langle U_tf,h(X/t)U_tf\rangle\to\langle f,h(\mathcal V)f\rangle$ as $t=\sigma T\to\pm\infty$. Uniform approximation gives
+$h\in C_c(\R)$; functions $h_R\in C_c$ with $0\le h_R\le1$ equal to one on $[-R,R]$ show tightness, which gives all
+bounded continuous $h$. Polarization gives the matrix elements between vectors of $\mathcal H_{\rm ac}$, and
+\[
+ \|U_t^*h(X/t)U_tf-h(\mathcal V)f\|^2=\langle f,U_t^*|h|^2(X/t)U_tf\rangle-2\operatorname{Re}\langle h(\mathcal V)f,U_t^*h(X/t)U_tf\rangle+\|h(\mathcal V)f\|^2\to0 .
+\]
+
+\emph{Current and position.} Let $\chi\in C_c^\infty(\R)$ be even, with $0\le\chi\le1$, nonincreasing on $[0,\infty)$, equal to one on $[-1,1]$,
+$X_L=X\chi(X/L)$ and $A_L=i[H_\omega,X_L]$. Then $U_t^*X_LU_tf-X_Lf=\int_0^tU_s^*A_LU_sf\,ds$. With $t=\sigma T$ and $L=RT$,
+$X_{RT}/t=h_{R}(X/t)$ for $h_R(x)=x\chi(x/R)$, which is bounded and continuous, and $\|X_{RT}f\|/T\to0$ by dominated
+convergence. So $\frac1t\int_0^tU_s^*A_{RT}U_sf\,ds\to h_R(\mathcal V)f$. The operator $A-A_L$ has the coefficients
+$1-(X_L(n+1)-X_L(n))$, which vanish unless $n$ or $n+1$ lies outside $[-L,L]$, and are bounded by a constant $c_\chi$. Let
+$\eta$ be smooth, $0\le\eta\le1$, zero on $[-\frac14,\frac14]$ and one outside $(-\frac12,\frac12)$. For $L\ge4$,
+$\|(A-A_L)U_sf\|\le2c_\chi\|\eta(X/L)U_sf\|$, and differentiating $\langle U_sf,\eta(X/L)^2U_sf\rangle$ gives
+$\|\eta(X/L)U_sf\|^2\le\|\eta(X/L)f\|^2+C|s|\|f\|^2/L$. Hence
+$\limsup_{T\to\infty}\sup_{|s|\le T}\|(A-A_{RT})U_sf\|\le C'R^{-1/2}\|f\|$. Consequently
+$\|h_R(\mathcal V)f\|\le\|A\|\|f\|+C'R^{-1/2}\|f\|$; letting $R\to\infty$, monotone convergence gives $\|\mathcal Vf\|\le2\|f\|$
+for all $f$, that is, $v\le2$ almost everywhere on $Z$. Then $h_R(\mathcal V)f\to\mathcal Vf$, and the three estimates give
+$\frac1t\int_0^tU_s^*AU_sf\,ds\to\mathcal Vf$. For $f\in D(X)$, $X_LU_tf=U_t\bigl(X_Lf+\int_0^tU_s^*A_LU_sf\,ds\bigr)$ converges in
+norm as $L\to\infty$, because $A_L\to A$ strongly with $\|A_L\|$ bounded; it converges pointwise to $XU_tf$, so
+$U_tf\in D(X)$ and $U_t^*XU_tf=Xf+\int_0^tU_s^*AU_sf\,ds$, and $t^{-1}U_t^*XU_tf\to\mathcal Vf$.
+
+\emph{The remaining assertions.} $\mathcal V$ is bounded, self-adjoint, commutes with $H_\omega$ by
+Proposition~\ref{prop:rep}, and has trivial kernel because $v>0$ almost everywhere on $Z$ (Lemma~\ref{lem:weyl}(iv)).
+For $f=P_{\rm ac}\delta_0$, $\hat f=(\overline{\varphi(0)},\varphi(0))/\sqrt{2\pi}$, so
+$\|\mathcal Vf\|^2=\frac1\pi\int_Zv^2|\varphi(0,E)|^2dE$. By Lemma~\ref{lem:weyl}(iv) and Tonelli,
+$\E\|\mathcal VP_{\rm ac}\delta_0\|^2=\int_Zv^2k'\,dE=\frac1{\pi^2}\int_ZdE/k'(E)$. If the spectrum is purely
+absolutely continuous, $P_{\rm ac}\delta_0=\delta_0\in D(X)$ and the position limit gives
+$\|XU_t\delta_0\|^2/t^2\to\|\mathcal V\delta_0\|^2$.

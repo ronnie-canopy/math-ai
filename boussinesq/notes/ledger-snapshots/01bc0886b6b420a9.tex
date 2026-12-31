@@ -1,0 +1,123 @@
+% bsq_8_one_channel.tex Theorem 3.3 thm:solitonslopes
+Use the construction and spacing of Corollary~\ref{cor:solitonexponent} with
+$d\mu(t)=w(t)\,dt$, or those of Theorem~\ref{thm:solitonmeasure}.
+Put $\kappa(t)=e^{2\pi i/3}t^{1/3}$ and
+\[
+ A(a,t)=\frac{a-\kappa(t)}{a-\overline{\kappa(t)}},\qquad
+ g(a)=-\operatorname{Im}a-\frac1L\int\log|A(a,t)|\,d\mu(t).
+\]
+For each $z\notin\R$ the three Lyapunov exponents are the three values $g(a)$ for
+$a^3=z$, in decreasing order. The limits of the normalized logarithms of the singular
+values hold for every phase and grid shift. Moreover, as measures on $\R$,
+\begin{equation}\label{eq:solitonjump}
+              \frac1{2\pi}(\Delta\gamma_1)|_\R=\frac{\mu}{L}=\rho .
+\end{equation}
+Here $\Delta$ acts in the complex energy plane and $\rho$ is the average of the singular
+parts of the sample measures.
+
+For real $k$ write
+\[
+ W(k)=1-\frac1L\int\frac{2\operatorname{Im}\kappa(t)}{|k-\kappa(t)|^2}\,d\mu(t).
+\]
+At every energy $E=k^3$ each sample has a bounded solution with flux $-3k^2$
+and mean squared modulus $W(k)$ in both directions, including at the embedded eigenvalues.
+At every $E\ne0$ the middle exponent $\gamma_2(z)$ is harmonic in a neighborhood of $E$, and
+\[
+              -D_+\gamma_2(E)=\frac{W(k)}{3k^2}.
+\]
+Thus $|D_+\gamma_2|=1/v$ almost everywhere, and the correction $\sigma_1$
+in VII.\eqref{VII-eq:normalsum} equals $2\pi\,d\rho_{\rm ac}/dE$ almost everywhere.
+
+\emph{A normalized frame.}
+Work first without the grid shift. For the finite interval $J$ of the proof of
+Theorem~\ref{thm:solitondensity} the wave of Proposition~V.\ref{V-prop:nsolitons} satisfies
+\[
+ e^{-iax}\psi_J(x,a)=\left\langle\prod_{j\in J} A(a,E_j)^{s_j}\right\rangle .
+\]
+Indeed for the row $l_j=i\bar e_j/(a-\bar k_j)$ the left side is
+$1-lM^{-1}e=\det(M-el)/\det M$. In the Cauchy summand of $M$ the subtraction multiplies row $i$ by
+$a-k_i$ and column $j$ by $1/(a-\bar k_j)$. Expanding in principal minors gives the identity.
+
+On $nL\le x\le(n+1)L$ put $R_{J,n}(a)=\prod_{j\in J,\ j>n} A(a,E_j)$.
+Divide the jet of $\psi_J$ by $e^{iax}R_{J,n}(a)$ and call the resulting column $F_{J,n}(x,a)$.
+Its first component is the same expectation with $s_j$ replaced by
+$s_j-s_j^0$, $s_j^0=\mathbf1_{\{j>n\}}$. The other components follow by applying
+$\partial_x+ia$ once and twice with this fixed reference. For $a^3\notin\R$ or $a$ real,
+$A$ and its inverse are bounded on the support of $\mu$. Hence the extra product costs
+at most a constant per changed site. The summable product estimate in the construction
+absorbs this factor and all fixed orders of differentiation. The columns converge locally
+smoothly on their closed cells to $F_n$, bounded uniformly in $n$ and phase at fixed $a$.
+
+Take the three roots of a fixed nonreal $z$ as column indices. Their sum is zero and
+$\prod_{a^3=z} A(a,t)=1$ since $\kappa(t)^3=\overline{\kappa(t)}^3=t$.
+Thus the determinant of the normalized columns equals the original Wronskian.
+The latter is constant in $x$ since the equation has no second derivative term.
+At $+\infty$ for fixed $J$ the waves after removal of the exponentials tend to one
+with their derivatives of positive order tending to zero, by the finite sum. Hence
+\[
+ \det[F_n(x,a)]_{a^3=z}=\det[(1,ia,-a^2)^t]_{a^3=z}\ne0 .
+\]
+Both the limiting frame and its inverse are uniformly bounded at fixed $z$.
+
+For $x\ge0$, $n=\lfloor x/L\rfloor$, the transfer therefore satisfies
+\[
+ \Phi(x,z) F_0(0,a)= F_n(x,a)\,e^{iax}\prod_{j=1}^n A(a,E_j)^{-1}.
+\]
+This follows first for finite $J$ containing $0,\ldots,n$ by the ratio of the
+references, then by local convergence of the coefficients and jets. The formula
+holds also for real $a$ with $z=a^3$. In the other direction the factors are reversed
+and inverted. The function $u\mapsto\log|A(a,Q(u))|$ is bounded and Riemann integrable
+since $Q$ is monotone. Equidistribution of the irrational rotation gives its mean
+$\int\log|A(a,t)|\,d\mu(t)$ for every phase. For nonreal $z$ the bounded frames change
+each singular value by at most bounded factors, so the ordered limits are as claimed.
+Shifting the grid changes the endpoints by a bounded length and gives the same limits.
+
+\emph{Real waves.}
+For $a=k$ real the factors have modulus one. The solution with initial jet $F_0(0,k)$
+is bounded and has flux $-3k^2$ by passage from the finite waves, whose flux can be
+evaluated at $+\infty$. Its squared modulus is the limit of $R_x(k)$ in
+\eqref{eq:gasmeasure}. Each $m_j^\theta$ has integral one and decays exponentially
+in cell distance from $j$. Thus on $[0,NL]$ replacing its integral by
+$\mathbf1_{\{1\le j\le N\}}$ costs $O(1)$ in total over $j$, by summing the two
+geometric tails at the endpoints. Equidistribution applied to the bounded continuous
+weight $2\operatorname{Im}\kappa(t)/|k-\kappa(t)|^2$ composed with $Q$ gives the mean
+$W(k)$, and likewise to the left. This is positive since the weight is at most
+$4/\sqrt3<L$. A bounded shift preserves the means.
+
+\emph{Ordering at the axis.}
+At $E\ne0$ let $a_0,a_-,a_+$ be the local analytic cube roots taking respectively
+the real, lower and upper values at $E$. On the axis the three values of $g$ are
+$0,\gamma(E),-\gamma(E)$ respectively by Corollary~\ref{cor:solitonexponent}
+and Theorem~\ref{thm:solitonmeasure}, with $\gamma(E)>0$.
+Away from $[1,2]$ the branches are harmonic near $E$ and the order persists.
+On $[1,2]$ continuity of the logarithmic potential cannot be assumed.
+For $a=a_-(z)$ close to the lower root there, $|a|<2$ and
+\[
+ |a-\kappa(t)|\,|a^2+a\overline{\kappa(t)}+\overline{\kappa(t)}^2|<36 .
+\]
+Factoring $z-t$ gives $\log|A(a,t)|\le\log36+\log^+(1/|\operatorname{Re}z-t|)$.
+Consequently $g(a_-)\ge-\operatorname{Im}a_--(\log36+M)/L$, uniformly positive
+near the interval by the spacing assumption. In the bounded density case
+$M\le1+\log(2\|w\|_\infty)$ by integrating
+$\min(1,2\|w\|_\infty e^{-s})$ over $s>0$, so the same conclusion holds.
+Conjugation negates $g$, giving a uniform negative bound for $g(a_+)$.
+The real branch is harmonic after composition with $g$ and vanishes on the axis.
+This proves the ordering on both sides, using the complex formula off the axis
+and the known real exponents on it.
+
+Differentiate $g(a_0(E+i\varepsilon))$ at zero using $a_0'(E)=1/(3k^2)$.
+The derivative of $\log|A(k+iy,t)|$ in $y$ at zero is
+$-2\operatorname{Im}\kappa(t)/|k-\kappa(t)|^2$. This gives the asserted slope,
+and the speed follows from the moving density in Theorem~\ref{thm:solitondensity}
+and its extension in Theorem~\ref{thm:solitonmeasure}.
+
+Finally near $[1,2]$, factoring $z-t$ as above gives
+\[
+ \gamma_1(z)=g(a_-(z))=h(z)+\frac1L\int\log|z-t|\,d\mu(t)
+\]
+with $h$ harmonic locally. Indeed the remaining factors are uniformly separated from
+zero there. Thus $\Delta\log|z-t|=2\pi\delta_t$ gives \eqref{eq:solitonjump}
+near the interval. Elsewhere on the real line the largest exponent is harmonic
+locally except possibly at zero. Its Laplacian has no atom at zero because
+$\gamma_1$ is subharmonic and finite there, by the local Riesz decomposition.
+This proves the measure identity and its density assertion.

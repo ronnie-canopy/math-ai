@@ -1,0 +1,18 @@
+% bsq_0_green_jacobi_inversion.tex Proposition 10.12 prop:wronskian
+Let $V$ be a finite-dimensional space of polynomials with $\partial^pV\subset V$. Let $\sigma(u)$ be the Wronskian of a basis of $V$ moved by $e^{\sum_ku_k\partial^k}$, $x=u_1$, and let $W$ be the monic operator that annihilates the moved space, where $\sigma\ne0$. Then $L=W\partial^pW^{-1}$ is a
+differential operator, and the normalized product of $\psi=We^{x\zeta}$ and its adjoint solution at $z=\zeta^p$ is given by
+\[
+ p\,\zeta^{p-1}\psi\psi^*=1+\sum_{k\ge1}\zeta^{-k-1}\,\partial_x\partial_{u_k}\log\sigma .
+\]
+The sum is finite. If $\partial^hV\subset V$ for all $h$ in a numerical semigroup $H$, only the gaps $k\notin H$ occur.
+
+The moved space is invariant under $\partial^p$, so $W\partial^p$ is divisible by $W$ on the right. Let $N$ exceed the degrees in $V$ and write $\partial^N=BW$. With the formal transpose put $v=\zeta^{-N}B^te^{-x\zeta}$. From $W^tB^t=(-\partial)^N$ and $BL=\partial^pB$ we get $W^tv=e^{-x\zeta}$ and $L^tv=\zeta^pv$. Let $C_A$ be the
+bilinear concomitant, $\partial_xC_A(f,g)=(Af)g-f\,A^tg$. Then $C_{AB}(f,g)=C_A(Bf,g)+C_B(f,A^tg)$. Apply this to $LW=W\partial^p$ and the pair $e^{x\zeta},v$. The two terms with $C_W$ are equal, and
+\[
+ C_L(\psi,v)=C_{\partial^p}(e^{x\zeta},e^{-x\zeta})=p\,\zeta^{p-1}.
+\]
+So the left side of the assertion is $\psi v$, a polynomial in $\zeta^{-1}$ with constant term $1$.
+
+For operators $A$, $C$ the coefficient of $\zeta^{-1}$ in $(Ae^{x\zeta})(Ce^{-x\zeta})$ is $\operatorname{res}AC^t$, the coefficient of $\partial^{-1}$. This is seen on monomials. Hence the coefficient of $\zeta^{-k-1}$ in $\psi v$ is
+$\operatorname{res}W\partial^k\partial^{-N}B=\operatorname{res}W\partial^kW^{-1}$, which is zero for $k=0$. For $k\ge1$ differentiation of $Wf=0$ in $u_k$ shows that $W_{u_k}+W\partial^k$ annihilates the moved space, so it is divisible by $W$ on the right, and the residue equals $-\operatorname{res}W_{u_k}W^{-1}$.
+The second coefficient of $W$ is $-\partial_x\log\sigma$. This gives $\partial_{u_k}\partial_x\log\sigma$. If $\partial^kV\subset V$, the flow of $u_k$ does not change the space, so $W_{u_k}=0$.

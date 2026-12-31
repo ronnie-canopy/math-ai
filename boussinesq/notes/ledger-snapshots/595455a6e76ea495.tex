@@ -1,0 +1,44 @@
+% bsq_7_odd_order.tex Proposition 4.1 prop:ipodd
+\begin{enumerate}
+\item[(i)] For every real $\lambda$ the Lyapunov exponents $\gamma_1(\lambda)\ge\dots\ge\gamma_n(\lambda)$, defined from the singular
+values of $\Phi(x,\lambda,\omega)$ as in Proposition~III.\ref{III-prop:ip}(i), exist and are the same for $P$-almost every $\omega$, and as
+$x\to-\infty$; they satisfy $\gamma_j=-\gamma_{n+1-j}$, so $\gamma_{k+1}=0$. Let $r(\lambda)$ be the number of $j\le k$ with
+$\gamma_j(\lambda)>0$.
+\item[(ii)] For every real $\lambda$, $\lambda$ is an eigenvalue of $H_\omega$ for $P$-almost no $\omega$.
+\item[(iii)] For every real $\lambda$ and $P$-almost every $\omega$, the solutions of $H_\omega u=\lambda u$ with
+$\frac1{|x|}\log|w_u(x)|\to0$ as $x\to+\infty$ and as $x\to-\infty$, together with the zero solution, form a space of dimension exactly $n-2r(\lambda)$.
+\item[(iv)] For $P$-almost every $\omega$, the multiplicity $m_\omega(\lambda)$ of the absolutely continuous spectrum of $H_\omega$
+satisfies, for Lebesgue-almost every $\lambda$,
+\[
+1\le m_\omega(\lambda)=n-\dim V_0-\dim U_0\le n-2r(\lambda),
+\]
+with $V_0$, $U_0$ as in Theorem~\ref{thm:acodd}(iii). In particular $m_\omega=1$ almost everywhere on $\{\lambda:r(\lambda)=k\}$, the set where
+no exponent but $\gamma_{k+1}$ vanishes, and the absolutely continuous spectrum of multiplicity at least $n-2j$ lies in the
+essential closure of $\{\lambda:r(\lambda)\le j\}$, which does not depend on $\omega$.
+\end{enumerate}
+
+(i) As in Proposition~III.\ref{III-prop:ip}(i). Kingman's theorem, applied to $\log\|\wedge^l\Phi\|$ for $l=1,\dots,n$, gives the limits; the
+equation $u^{(n)}=-i\bigl(\lambda u-\sum_{j\le n-2}h_ju^{(j)}\bigr)$ has no term $u^{(n-1)}$, so $\det\Phi=1$. By Lemma~\ref{lem:odd}(ii)
+$\Phi(x)^*\mathbf B(x)\Phi(x)=\mathbf B(0)$ for real $\lambda$, so $\Phi(x)^{-1}=\mathbf B(0)^{-1}\Phi(x)^*\mathbf B(x)$; $\mathbf B(x)$ is
+bounded uniformly, and so is $\mathbf B(x)^{-1}$, since $\det\mathbf B(x)=\pm1$. So $|\log s_j+\log s_{n+1-j}|$ is bounded uniformly in $x$,
+and $\gamma_j=-\gamma_{n+1-j}$. The limits as $x\to-\infty$ follow as there.
+
+(ii) The proof of Proposition~III.\ref{III-prop:ip}(ii), with $\operatorname{tr}\mathcal P_\omega\le n$.
+
+(iii) At a fixed real energy the comparison before Proposition~III.\ref{III-prop:ip} identifies the
+two-sided rates with the exponents in (i). Let $F^\pm_{\le0}$ be the jets with nonpositive growth rate at the indicated end, including zero.
+A vector with a positive-rate component grows exponentially at $+\infty$, and one with a negative-rate component
+grows exponentially at $-\infty$. Thus $F^+_{\le0}\cap F^-_{\le0}$ is precisely the zero exponent subspace,
+of dimension $n-2r$. Every nonzero vector in it has rate zero in both directions.
+
+(iv) The equality and the lower bound are Theorem~\ref{thm:acodd}(ii), (iii). By Fubini, (iii) holds for almost every
+$\omega$ and Lebesgue-almost every $\lambda$. Fix such an $\omega$ and put $u_j(x,\lambda)=e_1^T\Phi(x,\lambda)\mathcal K(\lambda+i0)^{1/2}e_j$, solutions of
+$H_\omega u=\lambda u$ whose jets at $0$ span the range of $\mathcal K(\lambda+i0)$. By Theorem~\ref{thm:acodd}(i), $\sum_j|u_j(x,\lambda)|^2=\operatorname{Im}G_{H_\omega}(x,x,\lambda+i0)$, and the
+Herglotz representation gives
+\[
+\frac1\pi\int_\R\sum_j|u_j(x,\lambda)|^2\,\frac{d\lambda}{1+\lambda^2}\le\operatorname{Im}G_{H_\omega}(x,x,i)=\int_\R|G_{H_\omega}(y,x,i)|^2\,dy ,
+\]
+which is bounded uniformly in $x$ by Lemma~\ref{lem:odd}(i). As in the proof of Proposition~III.\ref{III-prop:ip}(iv), it follows that $|w_{u_j}(x)|=O(1+|x|)$ for almost every $\lambda$. So
+the jets lie in $F^+_{\le0}\cap F^-_{\le0}$, and $m_\omega(\lambda)=\operatorname{rank}\mathcal K\le n-2r(\lambda)$. For $\lambda$ with
+$r(\lambda)\ge j+1$ this gives $m_\omega(\lambda)<n-2j$; so the set where $m_\omega\ge n-2j$ is contained, up to a null set, in
+$\{r\le j\}$, and the essential closure of $\{r\le j\}$ does not depend on $\omega$, since $r$ does not.

@@ -1,0 +1,81 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 3.5 thm:zerodisorder
+\begin{enumerate}
+\item[(i)] Let the coefficients be as in Proposition~\ref{prop:ergodic} with $p=0$. There is $C$, depending only on $\|q_1\|_\infty$, such that for $0<h\le1$
+\[
+ \frac12\int_\R\log\Bigl(1+\frac{h^2}{t^2}\Bigr)d\nu(t)\le\int_\R\log\Bigl(1+\frac{C^2h}{t^2}\Bigr)d\nu_S(t).
+\]
+In particular, if $\nu_S((-\delta,\delta))=O(\delta^\theta)$ as $\delta\downarrow0$ with $0<\theta<2$, then $\nu((-h,h))=O(h^{\theta/2})$.
+\item[(ii)] Let $p=0$ and $q_1=a\beta$ on each cell as in Theorem~\ref{thm:zerotail}, now with any compactly supported law of the independent amplitudes.
+Suppose that some amplitude $a$ has probability $P\in(0,1)$, that $T(a)$ has the eigenvalues $e^{\pm\kappa}$ up to a common sign, $\kappa>0$, and that a
+product $B=T(b_l)\cdots T(b_1)$, with amplitudes $b_i$ of positive probability, takes the expanding line of $T(a)$ to its contracting line. Then there is $c>0$ with
+\[
+ \nu((-h,h))\ge c\,h^{\alpha},\qquad \alpha=\frac{\log(1/P)}{2\kappa}\qquad(0<h\le\tfrac12).
+\]
+\item[(iii)] For every $a<0$ there is $b>0$ such that (ii) applies with $B=T(b)$ to all laws $P\delta_a+(1-P)\delta_b$, $0<P<1$. Here $\alpha\to0$ as $P\to1$.
+\end{enumerate}
+
+(i) \emph{A Riccati equation.} Let $h>0$ and let $g>0$ be the solution of $L_3g=hg$ that decays on the left, with the jet
+$(g,g_x,g_{xx}+\frac12q_1g)=g\,(1,2r,2(r^2+\sigma^2))$. Here $\sigma>0$, by the formula for $v_h$ in the proof of Theorem~\ref{thm:zerodos}, and
+$2\sigma^2=h\int_{-\infty}^x g^2/g(x)^2$. Substitution shows that $M=r+i\sigma$ satisfies exactly
+\begin{equation}\label{eq:zeroriccati}
+ M_x=-M^2-\frac{q_1}4+i\varepsilon,\qquad \varepsilon=\frac h{4\sigma}.
+\end{equation}
+Thus $M$ is the logarithmic derivative of a solution of $(S_\omega+i\varepsilon(x))y=0$ which decays on the left: $|y|^2$ is proportional to $g$. By compactness on the
+interval $[x-1,x]$ we have $\sigma\ge c\sqrt h\,(1+r^2+\sigma^2)$ with $c>0$ depending only on $\|q_1\|_\infty$. So $c\sqrt h\le\sigma\le1/(c\sqrt h)$, and
+\begin{equation}\label{eq:zeroabsorb}
+ c'h^{3/2}\le\varepsilon\le C\sqrt h .
+\end{equation}
+
+\emph{Monotonicity.} For a stationary bounded function $\varepsilon$ with a positive lower bound let $m_-,m_+$ be the logarithmic derivatives of the solutions of
+$(S_\omega+i\varepsilon)y=0$ that decay on the left and on the right. Taking imaginary parts shows that $S_\omega+i\varepsilon$ with a Dirichlet condition has a bounded inverse on
+each half-line. So $m_\pm$ are bounded, $\pm\operatorname{Im}m_\mp$ has a positive lower bound, and $m_\pm$ are differentiable along affine paths of such functions, with bounded derivatives.
+Put $\Gamma[\varepsilon]=\mathbb E\operatorname{Re}m_-(0)$. If $\varepsilon$ increases along such a path and the dot is the derivative, then with $k=1/(m_--m_+)$
+\[
+ \dot m_{-,x}=-2m_-\dot m_-+i\dot\varepsilon,\qquad k_x=(m_-+m_+)k,\qquad (k\dot m_-)_x=i\dot\varepsilon k-\dot m_- .
+\]
+The mean of the left side of the last equation is zero by stationarity. Hence
+\[
+ \mathbb E\operatorname{Re}\dot m_-=\mathbb E\,\dot\varepsilon\,\frac{\operatorname{Im}m_--\operatorname{Im}m_+}{|m_--m_+|^2}\ge0 ,
+\]
+so $\Gamma$ is increasing. For constant $\varepsilon=\delta$ the right side with $\dot\varepsilon=1$ is $\mathbb E\operatorname{Im}G_{S_\omega}(0,0,i\delta)$. Also $\Gamma[\delta]\ge0$, as the solution decays on the left. So the limit
+$\Gamma_0=\lim_{\delta\downarrow0}\Gamma[\delta]$ exists and
+\[
+ \Gamma[\delta]-\Gamma_0=\frac12\int_\R\log(1+\delta^2/t^2)\,d\nu_S(t).
+\]
+
+\emph{Conclusion.} Let $\varepsilon_h$ be the function in \eqref{eq:zeroriccati}. Proposition~\ref{prop:ergodic} gives $\operatorname{Re}w(ih)=2\mathbb E r=2\Gamma[\varepsilon_h]$ and
+$\frac{d}{dh}\operatorname{Re}w(ih)=\mathbb E\operatorname{Im}G_{H_\omega}(0,0,ih)$. By \eqref{eq:zeroabsorb} and monotonicity
+$\Gamma[c'h^{3/2}]\le\Gamma[\varepsilon_h]\le\Gamma[C\sqrt h]$. In particular $\Gamma[\varepsilon_h]\to\Gamma_0$, and
+\[
+ \frac12\int_\R\log(1+h^2/t^2)\,d\nu(t)=2\Gamma[\varepsilon_h]-2\Gamma_0\le2\Gamma[C\sqrt h]-2\Gamma_0 ,
+\]
+which is the claim. The left side is at least $\frac12\log2\;\nu((-h,h))$. If $\nu_S((-\delta,\delta))=O(\delta^\theta)$, dyadic summation bounds the right side by $O(h^{\theta/2}+h)$.
+
+(ii) \emph{Matrices.} Write a real jet $(g,g_x,g_{xx}+\frac12q_1g)$ as the symmetric matrix with the entries $X_{11}=g$, $X_{12}=\frac12g_x$, $X_{22}=\frac12(g_{xx}+\frac12q_1g)$.
+For $g=y^2$ it is the square of the vector $(y,y_x)$. So at $h=0$ a cell acts by $X\mapsto T(a)XT(a)^T$, and for small $h$ the action differs by $O(h)$. The left solution at $ih$ and
+the right solution at $-ih$ have positive definite matrices $X_\mp$ after a choice of sign. If $X_{11}=1$ then $X_{12}=r_h$ and $\det X=\frac12hn_h$, so \eqref{eq:zeroh} is
+\begin{equation}\label{eq:zerodet}
+ \operatorname{Im}G_{H_\omega}(0,0,ih)=\frac1{2(X_{-,12}-X_{+,12})^2+2\det X_-+2\det X_+}.
+\end{equation}
+Use the eigenbasis of $T(a)$, the expanding vector $e_1$ first, and normalize matrices at cell boundaries by trace one there.
+
+\emph{Entrance.} At cell boundaries the law of $X_-$ is stationary. We claim that $X_{-,11}\ge\epsilon$ in the eigenbasis with a probability bounded below for small $h$, if $\epsilon>0$ is small. If $X_{-,11}<\epsilon$, then
+$X_-$ is close to the square of $e_2$. Since $B$ is invertible and takes $e_1$ to a multiple of $e_2$, the vector $Be_2$ has a component along $e_1$. So for small fixed $\epsilon$ and small $h$ the word $B$ takes all these
+$X_-$ to matrices with $X_{11}\ge\epsilon$. If $\pi_B$ is the probability of the word, stationarity and independence give $\mathbf p\ge\pi_B(1-\mathbf p)$ for the probability $\mathbf p$ of $X_{-,11}\ge\epsilon$.
+On the right the same argument with $B^{-1}$ gives $X_{+,22}\ge\epsilon$.
+
+\emph{Two runs.} Let $n=\lceil\log(1/h)/(4\kappa)\rceil$. Prescribe $n$ cells with amplitude $a$, the word $B$, and $n$ more cells with amplitude $a$, and the two entrance events outside. By independence the probability is at least $cP^{2n}\ge c'h^\alpha$.
+On the left run divide each step by $e^{2\kappa}$. On $(X_{11},X_{12},X_{22})$ it acts by $\operatorname{diag}(1,\rho,\rho^2)+O(h)$, $\rho=e^{-2\kappa}$. Since $nh\to0$ and $\rho^n\le\sqrt h$, after $n$ steps $X_{11}$ is bounded above and below,
+$X_{12}=O(\sqrt h)$ and $X_{22}=O(h)$. So $X_-$ is within $O(\sqrt h)$ of a multiple of the square of $e_1$, with determinant $O(h)$. In the same way $X_+$ arrives at the other end of $B$ within $O(\sqrt h)$ of a multiple of the square of $e_2$, with determinant $O(h)$.
+
+\emph{The match.} Move both matrices to a point $x$ inside the word $B$. There the solutions $y$ of $S_\omega y=0$ that start with $e_1$ on the left and arrive at $e_2$ on the right agree up to a factor. Let $x$ range over a fixed interval where
+$y\ne0$. Normalize both matrices by $X_{11}=1$ in the original coordinates. Then $X_{-,12}-X_{+,12}=O(\sqrt h)$, and the determinants remain $O(h)$. By \eqref{eq:zerodet} $h\operatorname{Im}G_{H_\omega}(x,x,ih)\ge c_0>0$ on the event, for all these $x$.
+
+\emph{Intervals.} Let $\mu_x$ be the measure of $G_{H_\omega}(x,x,\cdot)$. Then $\int(1+t^2)^{-1}d\mu_x\le C$ uniformly. For $D\ge1$, $Dh\le1$ and $|t|\ge Dh$ we have $h^2/(t^2+h^2)\le2D^{-2}/(1+t^2)$. With $D$ large and fixed,
+\[
+ c_0\le\int\frac{h^2}{t^2+h^2}\,d\mu_x\le\mu_x((-Dh,Dh))+\tfrac12c_0
+\]
+on the event. Take the expectation and integrate over $x$. This gives $\nu((-Dh,Dh))\ge c\,h^\alpha$ for small $h$, and (ii) follows with another constant by monotonicity.
+
+(iii) For $a<0$ the entries of $T(a)$ are nonnegative and its trace exceeds two, as $y_{xx}=\frac14|a|\beta y$. As $b$ grows from zero, the angle of the image of a fixed vector under $T(b)$ decreases strictly, by the formula for $\partial_a\vartheta$ in the proof
+of Theorem~\ref{thm:zerotail}. It is unbounded: where $\beta$ is bounded below, the number of zeros of the solution tends to infinity with $b$ by Sturm comparison. So the image of the expanding line is the contracting line for some $b>0$.

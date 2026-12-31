@@ -1,0 +1,1833 @@
+
+=== page 1
+BALLISTIC TRANSPORT AND ASYMPTOTIC VELOCITY FOR ERGODIC
+SCHR¨ODINGER AND JACOBI OPERATORS
+RONNIE DICKSON
+Abstract. Let Hω be an ergodic family of discrete Schr¨odinger operators on ℓ2(Z) with
+bounded potential. For almost every ω the time-averaged velocity converges strongly on the ab-
+solutely continuous subspace to a bounded self-adjoint operator with trivial kernel. For almost
+every energy E where the Lyapunov exponent vanishes, the fibre eigenvalues are ±1/(πk′(E)),
+where k is the integrated density of states. On this subspace the Heisenberg position divided
+by time has the same strong limit on states with finite second moment of position. This makes
+quantitative the dynamical reflectionlessness of ergodic Jacobi matrices proved by Breuer, Ryck-
+man and Simon, which gives the direction of motion of the two channels. The ergodic proof uses
+only Kotani theory, the ergodic theorem and the eigenfunction expansion by the Weyl solutions
+(reproved here): the means along the orbit of the squared modulus and of the square of the
+normalized Weyl solution at real energy determine the resolvent at distances of order 1/δ from
+the source at energy E + iδ, and a time-frequency argument with Fatou’s lemma turns this into
+the dynamics without any estimate uniform in the energy. For −d2/dx2 + V on L2(R) the same
+speed formula holds, and convergence of the time-averaged velocity is proved for states of finite
+kinetic energy. The theorem extends to ergodic Jacobi matrices, with the speed bounded by
+2¯a sin(πk), ¯a the geometric mean of the off-diagonal coefficients. For a reflectionless finite-gap
+Jacobi matrix a bounded correction to position gives convergence of the averaged current in op-
+erator norm at rate O(1/|t|) for every phase, with a constant depending only on the band edges.
+This rate is sharp unless the coefficients are constant. For continuous strictly ergodic Jacobi
+families with purely absolutely continuous spectrum at every phase, we prove strong ballistic
+transport at every phase for every nonzero state of finite second position moment. Examples
+include reflectionless Jacobi matrices with homogeneous spectrum and the subcritical almost
+Mathieu operator at every irrational frequency. Infinitely many gaps preclude the inverse-time
+rate in operator norm. For Cantor spectrum even the squared error in linear motion from a
+single site has divergent time and phase average. In the continuum we prove strong ballistic
+transport at every phase, also for the part of a state in an energy interval of purely absolutely
+continuous spectrum. This covers the reflectionless potentials of Sodin and Yuditskii with homo-
+geneous spectrum, and quasi-periodic analytic potentials with Diophantine frequencies, at high
+energy without a smallness condition. For continuous strictly ergodic families in both settings
+the limits hold on the absolutely continuous subspace at every phase even in the presence of
+singular spectrum. For finite-gap Schr¨odinger operators the bounded correction to position is
+explicit, and the velocity is twice the commuting operator of odd order divided by a polynomial
+in the Hamiltonian.
+1. Introduction
+Let (Ω, µ) be a probability space, T : Ω → Ω an invertible ergodic transformation that
+preserves µ, and f : Ω → R bounded and measurable. Put Vω(n) = f(T nω) and
+(Hωu)(n) = u(n + 1) + u(n − 1) + Vω(n)u(n) on ℓ2(Z).
+This is the setting of Damanik’s survey of Kotani theory [8]. Let γ be the Lyapunov exponent,
+k the integrated density of states and Z = {E ∈ R : γ(E) = 0}. Let X be the position operator,
+Date: Draft, December 2026.
+1
+=== page 2
+2 RONNIE DICKSON
+(Xu)(n) = nu(n) on its maximal domain D(X), and
+A = i[Hω, X], (Au)(n) = i
+(︁
+u(n + 1) − u(n − 1)
+)︁
+, ∥A∥ ≤ 2,
+the velocity operator. Write Ut = e−itHω, Hac for the absolutely continuous subspace of Hω and
+Pac for the projection onto it. Inner products are linear in the second argument.
+Theorem 1.1. For µ-almost every ω there is a bounded self-adjoint operator V on Hac, com-
+muting with Hω, with trivial kernel and spectral representation described in Theorem 6.1: on the
+fibre at almost every energy E ∈ Z it has the eigenvalues
+v(E) = 1 πk′(E) and − v(E),
+each with multiplicity one, and 0 < v(E) ≤ 2 for almost every E ∈ Z. For every f ∈ Hac and
+every bounded continuous function h on R,
+lim
+t→±∞
+U ∗ t h(X/t) Utf = h(V)f, lim t→±∞ 1 t ∫︂ t 0 U ∗ s AUsf ds = Vf.
+If in addition f ∈ D(X), then Utf ∈ D(X) for all t and t−1U ∗ t XUtf → Vf. Finally,
+E∥VPacδ0∥2 = 1 π2
+∫︂
+Z
+dE
+k′(E);
+if the spectrum of Hω is purely absolutely continuous for almost every ω, this is the average over
+ω of limt→±∞ ∥XUtδ0∥2/t2.
+In the terminology of Damanik, Malinovitch and Young [10, Definition 2.1(1)], every nonzero
+f ∈ Hac ∩D(X) exhibits strong ballistic transport. The exceptional phases are unspecified. The
+theorem concerns only Hac. For periodic potentials (Ω a finite cycle with the uniform measure)
+every ω has positive measure, so the theorem holds for every phase.
+Why the velocity is 1/(πk′). For almost every E ∈ Z and almost every phase, the right Weyl
+solution ψ is the boundary value of the solution square summable at +∞ for E + iδ, δ > 0. By
+reflectionlessness it is the complex conjugate of the left boundary solution. It carries a conserved
+current, its Wronskian with ψ, and its squared modulus has a mean along the orbit. A wave
+packet built from such solutions moves at the ratio of current to density. Normalizing the current
+to one, the density is Im G(n, n, E + i0), whose mean is πk′(E) by a theorem of Kotani. For the
+free operator, ψ(n) = e−iθn with E = 2 cos θ, and 1/(πk′(E)) = 2 sin θ is the group velocity.
+Earlier results on the two channels. Deift and Simon [11, Theorem 7.1, (7.2)–(7.6)] con-
+structed, for almost every pair (ω, E) with γ(E) = 0, the two solutions normalized by their
+Wronskian, complex conjugate to each other, with |u+(x)|2 a function on the hull evaluated
+along the orbit and with a positive spatial mean; they proved this for −d2/dx2 + V and stated
+that it extends to the discrete case. Lemmas 3.1 and 3.2 below are the discrete form, with the
+mean identified as πk′(E) by a theorem of Kotani (K3). Deift and Simon could not control
+the phase of u+ and conjectured that u+(x)eiαx is a function on the hull [11, Section 7]; the
+vanishing mean of φ2 is a weaker statement about the phase. Avila, Last and Simon proved
+this for ergodic Jacobi matrices [5, Theorem 6.3 and the proof of Theorem 5]. We give another
+proof in Theorem 3.5 using the same averaging as for the resolvent profile. Deift and Simon
+also proposed [11, end of Section 7] that the absolutely continuous spectrum of almost periodic
+operators is reflectionless in the dynamical sense of Davies and Simon: states that are on the
+left in the distant past are on the right in the distant future. Breuer, Ryckman and Simon
+proved this for ergodic Jacobi matrices [6, Corollary 1.4], from an eigenfunction expansion by
+the Weyl solutions [6, Theorems 2.1 and 2.2] (Proposition 4.1 below is its reflectionless case)
+=== page 3
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 3
+and an identification of the states moving to the right with the channel of u+ [6, Theorem 2.3].
+Theorem 1.1 identifies the strong limit of the time-averaged velocity. It acts by multiplication
+by ±1/(πk′(E)) in these two channels.
+Earlier results on transport. Damanik, Malinovitch and Young [10, Section 4.3] survey what
+is known for one-dimensional operators with absolutely continuous spectrum. Strong ballistic
+transport was proved for periodic Schr¨odinger operators by Asch and Knauf [1, Theorem 2.3],
+and for periodic block Jacobi matrices by Damanik, Lukic and Yessen [9, Theorem 1.6(a)]. For
+limit-periodic Jacobi matrices Fillman [15, Theorem 1.1] and Han and Gomez Solis [21, Defini-
+tion 1.2 and Theorem 1.1] give sufficient rates of periodic approximation. For nested periods qn
+the latter use q3 n+1eηqn∥J − Jqn∥ → 0 in place of eηqn+1∥J − Jqn∥ → 0, with η sufficiently large
+for the coefficient bounds. Both exclude nonzero kernel vectors in ℓ1, which contains D(X) by
+Cauchy–Schwarz. For quasi-periodic operators, Kachkovskiy [22, Theorems 3.1 and 3.2] proved
+convergence of the time-averaged velocity along a sequence of times for almost every phase,
+when the cocycles are L2-reducible, with ∥Q(x)∥ = 1 π ess sup dE/dN; Ge and Kachkovskiy [16,
+Theorems 2.1 and 2.2] proved strong ballistic transport for every phase on sets of energies where
+the cocycles are smoothly reducible, globally under an integrability condition on the conjuga-
+tions. Cai, Lv and Wang [14, Theorem 1.2] verified their hypotheses for small C k potentials
+with Diophantine frequency, under an arithmetic condition on the rotation number. Zhang
+and Zhao [36, Theorem 1] proved ballistic transport in the exponent sense for analytic one-
+frequency potentials with purely absolutely continuous spectrum (the lower bound for almost
+every phase, the upper bound for every phase); Kachkovskiy [23, Theorem 2.4] proved strong
+ballistic transport for almost every phase of small analytic quasi-periodic potentials from expo-
+nential dynamical localization of the dual family. In the continuum, Young [34, Theorem 1.2]
+and Gomez Solis [20, Theorem 1.2] proved it for limit-periodic potentials approximated expo-
+nentially fast by periodic ones, for each such operator, on initial states of the class Ds, s > 2
+(regular and fast-decaying). Ge and Kachkovskiy write that they are not aware of results of this
+form for general Schr¨odinger operators with absolutely continuous spectrum, apart from decay-
+ing potentials [16, Section 1.1 and footnote 1]. In each of these classes the velocity operator is
+built from the structure of the potential (Bloch bands, the dual eigenvectors, limits of periodic
+approximants). Kachkovskiy relates it to the density of states: in the proof of his Theorem 3.2
+[22, Lemma 5.3, (5.1)–(5.3) and the end of Section 5], the limit operator of the dual family
+is diagonal in the dual eigenbasis, with entries of modulus 1 π (dN/dE)−1 at the corresponding
+energies. So for L2-reducible quasi-periodic families the speeds 1/(πk′) are already there, along
+a sequence of times and after averaging over phases; he calls the argument fairly standard and
+refers to Avila, Fayad and Krikorian for analytically reducible cocycles. What Theorem 1.1
+adds is the generality (every bounded ergodic potential, no duality or reducibility), convergence
+for all times, the fibrewise description for almost every single phase, and the position opera-
+tor. The survey asks whether purely absolutely continuous spectrum implies ballistic transport
+for every one-dimensional Schr¨odinger operator [10, Open Question 4]. Theorem 1.1 does not
+answer this question, which concerns each operator, but gives the ergodic almost-sure version
+for all bounded potentials, with the velocity identified. In the classes above it is weaker in one
+respect: the theorems for limit-periodic potentials hold for every operator of the class, not for
+almost every phase, and Fillman’s [15, Corollary 2.2] gives a rate t−1/5 in the periodic case,
+while Theorem 1.1 gives none. The survey also asks whether strong ballistic transport holds for
+all states in D(X) for every finite-gap Jacobi matrix [10, Open Question 5], and for a dense set
+of states for Jacobi matrices of the Sodin–Yuditskii class [10, Open Question 6]. Theorem 9.6
+gives an affirmative answer to Question 5 in the reflectionless setting of the survey. In fact a
+bounded correction K gives U ∗ t (X−K)Ut = X−K +tV on D(X). We obtain K from the energy
+=== page 4
+4 RONNIE DICKSON
+derivative of the wave and the finite-gap formula of Teschl [33, Theorem 9.2]. Theorem 9.1, with
+Corollary 9.5(a), answers Question 6 for all nonzero states in D(X). For discrete operators in
+continuous strictly ergodic families it also gives a special case of Question 4: the limit exists
+at every phase on the absolutely continuous subspace. The proof integrates over energy, where
+the waves depend continuously on the phase in measure, and uses a superadditive block average
+in place of the ergodic theorem at fixed energy. We obtain no rate in this generality. For the
+almost Mathieu operator we only need absolute continuity from Avila [2, Main Theorem]. For
+comparison, Ge and Kachkovskiy [16, Section 2.4 of the preprint] obtain local ballistic trans-
+port for this model when log |λ| < −β(α), where β(α) = lim supj(log qj+1)/qj for the continued
+fraction denominators of the frequency. Their Corollary 2.3, with application (2) after it, gives
+strong ballistic transport on all of ℓ2(Z) when β(α) < ∞ and |λ| is small depending on β(α).
+Corollary 9.5(b) removes the smallness and the condition on β(α).
+Theorem 9.8 shows that the inverse-time estimate for the averaged current characterizes finite-
+gap spectra within the homogeneous reflectionless class. For Cantor spectrum the remainder
+after subtracting the linear motion of δ0 has unbounded time mean square on a dense Gδ set
+of phases. Thus convergence after division by time is consistent with an unbounded remainder.
+We assert no almost-sure divergence.
+Theorem 9.1 covers −d2/dx2 + Vω as well. The survey notes that a continuum version of its
+Question 6 may be posed; Corollary 9.5(c) answers it for all nonzero states in H 1(R) ∩ D(X).
+Pure absolute continuity in an energy interval suffices for the states in its spectral subspace,
+which gives strong ballistic transport at high energy for every analytic quasi-periodic potential
+with Diophantine frequencies. For small potentials of this kind Zhao [37, Theorem 1] had proved
+linear upper and lower bounds. Theorem 9.7 is the counterpart of Theorem 9.6: for finitely
+many gaps the error is O(1/|t|), with a constant that depends only on the band edges. Its proof
+replaces the theta functions by the motion of the zeros of the Green’s function around the gaps,
+and it identifies the velocity with the commuting operator of the stationary KdV hierarchy. For
+infinitely many gaps Theorem 9.9 rules out this current estimate even with the H 1 norm on the
+right if the spectrum is purely absolutely continuous at every phase. If this holds only in an
+energy interval, it suffices that gaps accumulate inside the interval or escape to infinity in it. At
+a finite end point a logarithmic thickness condition is added.
+Method. The argument adapts the proof of a theorem for ergodic operators of odd order
+[12, Theorem 5.3], where it is complicated by growing and decaying solutions at energies with
+partially vanishing Lyapunov exponents. Here, on Z all exponents vanish and the argument is
+short. Its parts are: (i) the means of |φ|2 and φ2 along the orbit, where φ is the Weyl solution
+at E + i0 normalized by its Wronskian (Section 3); the second mean is zero (Theorem 3.5),
+which follows from an averaging argument for the solution at E + iδ over distances 1/δ; (ii) the
+same averaging gives the resolvent (Hω − E − iδ)−1g at distances of order 1/δ (Proposition 5.1);
+(iii) Plancherel in time, Fatou’s lemma applied to a test function and to its complement, and
+nonnegative kernels built from exponentials that concentrate at one time give the dynamics.
+Part (iii) does not depend on the class of operators and is Lemma 5.2.
+The continuum. Section 7 proves the same for −d2/dx2 + Vω on L2(R) (Theorem 7.1), from
+the Kotani theory of Kotani and Simon [24]. The velocity operator −2i d/dx is unbounded;
+an estimate of the kinetic energy outside a ball of radius Rt replaces ∥A∥ ≤ 2, and a Poisson
+integral argument gives the same speed 1/(πk′) as on the lattice, bounded above by both 2πk
+and 2
+√︁
+E + ∥V ∥∞.
+Jacobi matrices. Section 8 extends the theorem to ergodic Jacobi matrices (Theorem 8.1),
+with Kotani theory from Teschl’s book [33]. The speed is again 1/(πk′), and the complex-energy
+=== page 5
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 5
+inequality of Deift and Simon gives v ≤ 2¯a sin(πk), where ¯a is the geometric mean of the off-
+diagonal coefficients (Proposition 8.3). Remark 8.2 reads the speed in three ways: current over
+density, the reciprocal of ∂εγ(E + iε) at ε = 0, and, for periodic coefficients, two Wronskian
+identities that give both means of Section 3 in one line each. Section 9 passes from almost
+every phase to every phase for continuous strictly ergodic families, on the lattice and on the line
+(Theorem 9.1). It then gives the rate 1/t for finitely many gaps (Theorems 9.6 and 9.7) and
+shows that infinitely many gaps exclude it (Theorems 9.8 and 9.9). Section 10 describes the
+numerical tests.
+2. Kotani theory
+We use the following facts, in the notation of [8]. For Im z > 0 let u±(·, z, ω) be the solutions
+of u(n + 1) + u(n − 1) + Vω(n)u(n) = zu(n) that are square summable at ±∞, and
+m±(z, ω) = −u±(±1, z, ω) u±(0, z, ω) , m±(z, T nω) = −u±(n ± 1, z, ω) u±(n, z, ω)
+[8, (9), (10)]. For n ≤ m, Gω(n, m; z) = ⟨δn, (Hω − z)−1δm⟩ is
+(1) Gω(n, m; z) = u−(n) u+(m) u+(1)u−(0) − u−(1)u+(0)
+[8, (14)], [30, Section 2], and Gω(n, m; z) = Gω(m, n; z). Facts (K1) and (K2) are due to Simon
+[30, (3.5)–(3.7)], the discrete form of Kotani’s theorems.
+(K1) For almost every E ∈ Z: m±(E + i0, ω) = limδ↓0 m±(E + iδ, ω) exist for µ-almost every
+ω, and E
+[︁
+1/ Im m±(E + i0,·)
+]︁
+< ∞ [8, (21) and the sentences before it].
+(K2) For almost every (E, ω) ∈ Z × Ω, Im m+(E + i0, ω) = Im m−(E + i0, ω) and Re m+(E +
+i0, ω) + Re m−(E + i0, ω) + E − Vω(0) = 0 [8, (24), (25)].
+(K3) For almost every E ∈ Z, the density of the absolutely continuous part of dk is k(ac)(E) =
+E
+[︁
+(2π Im m+(E + i0,·))−1]︁ [8, Theorem 5 and (26)]; Damanik attributes Theorem 5 to
+Kotani (1997).
+(K4) For µ-almost every ω the absolutely continuous part of the spectral measure of δ0 for
+Hω has density zero at almost every E /∈ Z [8, Section 2, the display before Theorem 5].
+Since k is monotone, k′(E) = k(ac)(E) for almost every E. The note does not depend on
+Kotani’s paper for (K3): given (K1) and (K2), the Poisson argument of Section 7 proves it, in
+the form E Im Gω(0, 0; E + i0) = πk′(E), which is (K3) by the identity Im Gω(0, 0; E + i0) =
+(2 Im m+(E + i0, ω))−1 in Lemma 3.1(iv) below (its proof uses only (K1) and (K2)); this is (J3)
+of Section 8 with a ≡ 1. For two sequences f, g put Wn(f, g) = f(n + 1)g(n) − f(n)g(n + 1). If
+f and g satisfy the difference equation at the site n with the values z1 and z2, then
+(2) Wn(f, g) − Wn−1(f, g) = (z1 − z2)f(n)g(n),
+since the left side is g(n)
+(︁
+f(n + 1) + f(n − 1)
+)︁
+− f(n)
+(︁
+g(n + 1) + g(n − 1)
+)︁
+.
+3. The normalized Weyl solution and its means
+First restrict to the full-measure set of E ∈ Z in (K1) and (K3) with k′(E) = k(ac)(E). Let G0
+consist of pairs (E, ω) at such energies for which at every T nω, n ∈ Z, the limits m±(E+i0, T nω)
+exist, have positive imaginary part and satisfy (K2). At each such energy this condition holds
+for almost every phase: (K1) and (K2) hold for µ-almost every ω, and the set of ω at which
+they hold at every T nω is a countable intersection of sets of full measure, since T preserves µ.
+Let G be the subset where in addition the conclusions of Lemma 3.2 hold, including the stated
+values and agreement of forward and backward limits.
+=== page 6
+6 RONNIE DICKSON
+Measurability. The functions (E, ω) ↦→ m±(E + iδ, T nω) are measurable on R × Ω for each
+δ > 0 (continuous in E, measurable in ω), and continuous in δ. So the limit as δ ↓ 0 exists if
+and only if the Cauchy condition holds along rational δ, which is a countable combination of
+measurable conditions; the set where it exists is measurable, and so is the limit, as the limit along
+δ = 1/j. Positivity of the imaginary part and (K2) are measurable conditions on these limits.
+The Weyl solution ψ(n) of Lemma 3.1 is then a measurable function of (E, ω), and the sets
+where the averages of Lemma 3.2 converge, with the stated values, are measurable for the same
+reason. Hence G0 and G are measurable, and by that lemma and Fubini, Zω = {E : (E, ω) ∈ G}
+has full measure in Z for almost every ω.
+The next two lemmas are the discrete form of Theorem 7.1 of Deift and Simon [11], except
+for the identification of the mean with πk′(E), where they have the inequality (7.7′) and we use
+(K3); we include the short proofs.
+Lemma 3.1. Let (E, ω) ∈ G0 and η = Im m+(E + i0, ω) > 0. Define ψ(0) = 1 and ψ(n + 1) =
+−m+(E + i0, T nω)ψ(n) for all n ∈ Z, and φ = ψ/√2η. Then
+(i) ψ(n + 1) + ψ(n − 1) + Vω(n)ψ(n) = Eψ(n) for every n;
+(ii) Wn(φ, φ) = i for every n;
+(iii) Gω(n, m; E+i0) = limδ↓0 Gω(n, m; E+iδ) exists and equals i φ(min(n, m)) φ(max(n, m));
+(iv) |φ(n)|2 = Im Gω(n, n; E + i0) = gE(T nω) with gE(ω) = (2 Im m+(E + i0, ω))−1, and
+E[gE] = πk′(E) < ∞.
+Proof. (i) The recursion m+(z, T nω) = Vω(n) − z − 1/m+(z, T n−1ω) [8, (12)] passes to the
+limit z = E + i0, all limits being nonzero. Multiplying by −ψ(n) and using ψ(n) = −m+(E +
+i0, T n−1ω)ψ(n − 1) gives (i).
+(ii) W0(ψ, ψ) = ψ(1) − ψ(1) = m+ − m+ = 2iη, and Wn(ψ, ψ) does not depend on n by (2)
+with z1 = z2 = E.
+(iii) Normalize u±(0, z) = 1. By the second formula for m±, u+(n, E +iδ) → ψ(n) for every n.
+By (K2), −ψ(−1) = −
+(︁
+E−Vω(0)+m+
+)︁
+= m−(E+i0, ω), using (i) at n = 0; the same identity at
+T nω, for which the solution is ψ(n+·)/ψ(n), gives u−(n, E +iδ) → ψ(n). In (1) the denominator
+tends to ψ(1) − ψ(1) = −2iη, so for n ≤ m the limit is ψ(n)ψ(m)/(−2iη) = iφ(n)φ(m).
+(iv) The diagonal of (iii) is i|φ(n)|2. The Weyl solution at T nω is ψ(n + ·)/ψ(n), so (ii) gives
+2 Im m+(E + i0, T nω) = 2η/|ψ(n)|2, that is, gE(T nω) = |φ(n)|2. Finally E[gE] = πk(ac)(E) =
+πk′(E) by (K3), finite by (K1). □
+Lemma 3.2. For almost every E ∈ Z and µ-almost every ω, with φ as in Lemma 3.1, the limits
+m(E) = lim
+N→∞
+1
+N
+N−1∑︂
+n=0
+|φ(n)|2 = lim
+N→∞
+1
+N
+−1∑︂
+n=−N
+|φ(n)|2,
+ν = lim
+N→∞
+1
+N
+N−1∑︂
+n=0
+φ(n)2 = lim
+N→∞
+1
+N
+−1∑︂
+n=−N
+φ(n)2
+exist, m(E) = πk′(E) ∈ (0,∞), and |φ(n)|2/|n| → 0 as |n| → ∞.
+Proof. The first limits equal E[gE] by Birkhoff’s theorem for T and T −1, and |φ(n)|2/|n| → 0
+follows. For the second, write φ(n)2 = gE(T nω)ζn with |ζn| = 1. By the definition of ψ,
+ζn+1 = c(T nω)ζn with the measurable unimodular function c = (m+/|m+|)2 evaluated at E +i0.
+The map S(ω′, ζ) = (T ω′, c(ω′)ζ) of Ω×{|ζ| = 1} is invertible and preserves µ times normalized
+arc length, and F (ω′, ζ) = gE(ω′)ζ is integrable. By Birkhoff’s theorem for S and S−1, the
+forward and backward averages of F along S-orbits converge almost everywhere to the same
+conditional expectation. The averages at (ω′, ζ) are ζ times those at (ω′, 1), so they converge
+=== page 7
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 7
+for every ζ once they converge for one; by Fubini this holds for almost every ω′. At ω′ = ω and
+ζ = ζ0 the averages are those of φ(n)2. □
+The next lemma writes a solution at E + iδ in the frame φ, φ at energy E. Put y(n) =
+(φ(n), φ(n)) and
+C(n) =
+(︄
+|φ(n)|2 φ(n) 2
+−φ(n)2 −|φ(n)|2
+)︄
+.
+Lemma 3.3. Let (E, ω) ∈ G0, δ > 0, and let u satisfy the difference equation with value
+z = E +iδ at every site n ≥ n0. Put a1(n) = −iWn(φ, u) and a2(n) = iWn(φ, u) for n ≥ n0 − 1.
+Then u(n) = y(n)a(n) and u(n + 1) = y(n + 1)a(n) for n ≥ n0 − 1, and
+(3) a(n) − a(n − 1) = −δ C(n) a(n), ∥a(n) − a(n − 1)∥ ≤
+√
+2 δ |φ(n)||u(n)| (n ≥ n0).
+If moreover u is square summable at +∞, then δ ∑︁ n≥n0 |u(n)|2 = Wn0−1(u, u)/(2i).
+Proof. The vectors (φ(n + 1), φ(n)) and (φ(n + 1), φ(n)) form a basis, since their determinant
+is Wn(φ, φ) = −i. Pairing the expansion of (u(n + 1), u(n)) with Wn(φ,·) and Wn(φ,·) and
+using Lemma 3.1(ii) gives the coefficients. By (2), Wn(φ, u) − Wn−1(φ, u) = −iδ φ(n)u(n) and
+Wn(φ, u)−Wn−1(φ, u) = −iδ φ(n)u(n); insert u(n) = a1(n)φ(n)+a2(n)φ(n). For the last claim,
+(2) with f = u (value ¯z) gives Wn(u, u) − Wn−1(u, u) = −2iδ|u(n)|2; sum over n ≥ n0 and use
+Wn(u, u) → 0. □
+Lemma 3.4. Let (E, ω) ∈ G, n0 ∈ Z, and for each small δ > 0 let uδ and aδ be as in Lemma 3.3,
+with uδ square summable at +∞, aδ(n0 − 1) → a0 and δ ∑︁ n≥n0 |uδ(n)|2 ≤ S. Put Aδ(r) =
+aδ(n0 − 1 + ⌊r/δ⌋) for r ≥ 0. Then Aδ → A uniformly on compact subsets of [0,∞), where
+A(r) = e−rDa0, D =
+(︃
+m ν
+−ν −m
+)︃
+, m = m(E),
+and ∥A(r) − a0∥ ≤ √ 2Smr for all r ≥ 0. The same holds on the left half-line, for uδ square
+summable at −∞ and satisfying the equation at n ≤ n0, with aδ(n0) → a0, δ ∑︁ n≤n0 |uδ(n)|2 ≤ S,
+Aδ(r) = aδ(n0 − ⌊r/δ⌋) and A(r) = erDa0.
+Proof. The primitives Φδ(r) = δ ∑︁ n0≤n≤n0−1+r/δ C(n) converge to rD for every r, by
+Lemma 3.2. The entries with |φ|2 are monotone in r with continuous limit, so they con-
+verge uniformly on compact sets, and the other entries are dominated by them on every
+interval; hence the convergence is uniform on compact sets. By (3) and Cauchy–Schwarz,
+∥Aδ(r2) − Aδ(r1)∥ ≤
+√
+2 S1/2
+(︂
+δ
+∑︂
+n0−1+r1/δ<n≤n0−1+r2/δ
+|φ(n)|2
+)︂1/2
+=
+√
+2S
+(︁
+m(r2 − r1) + o(1)
+)︁1/2,
+uniformly for 0 ≤ r1 ≤ r2 ≤ R. So the Aδ are bounded on [0, R], and their oscillation on
+intervals of length h is at most
+√
+2Smh + o(1). Every sequence δj ↓ 0 has a subsequence along
+which Aδ converges uniformly on compact sets to a continuous A with ∥A(r) − a0∥ ≤ √ 2Smr.
+Summing (3), Aδ(r) = Aδ(0) −
+∫︁
+(0,r] dΦδ(s) Aδ(s). Replace Aδ by a step function close to
+A uniformly on [0, r]; the total variation of Φδ on [0, r] is at most 2mr + o(1). In the limit
+A(r) = a0 − ∫︁ r 0 DA(s) ds, so A(r) = e−rDa0 independently of the subsequence. On the left
+half-line (3) reads a(n − 1) = a(n) + δC(n)a(n), and the backward means of Lemma 3.2 give
+erD. □
+The next theorem is due to Avila, Last and Simon [5, Theorem 6.3 and the proof of Theorem 5]
+(whose normalization of the Wronskian differs by a factor of two, immaterial for vanishing); the
+proof below is different and uses the averaging of Lemma 3.4.
+=== page 8
+8 RONNIE DICKSON
+Theorem 3.5 (Avila, Last and Simon; another proof). For (E, ω) ∈ G the mean ν of φ2 in
+Lemma 3.2 is zero on both half-lines. Thus D = diag(m,−m) with m = m(E) = πk′(E).
+Proof. Let uδ = u+(·, E +iδ, ω) with uδ(0) = 1, and n0 = 1. Then (uδ(1), uδ(0)) → (ψ(1), ψ(0)),
+so aδ(0) → a0 = (√2η, 0), and δ ∑︁ n≥1 |uδ(n)|2 = W0(uδ, uδ)/(2i) → η by Lemma 3.3.
+Lemma 3.4 gives A(r) = e−rDa0 = O(1 + √r). Now D2 = (m2 − |ν|2)I and |ν| ≤ m. If
+|ν| < m, put λ = (m2 − |ν|2)1/2 > 0; then e−rD = cosh(λr)I − λ−1 sinh(λr)D, and the second
+component of A(r) is √2η ν λ−1 sinh(λr), which is O(1 + √r) only if ν = 0. If |ν| = m > 0,
+then e−rD = I − rD and the second component is √2η νr, contradicting the O(1 + √r) bound.
+So ν = 0 for the forward mean, and the backward mean is the same by Lemma 3.2. □
+4. The spectral representation
+Fix ω such that Zω has full measure in Z and (K4) holds at ω and T ω. For finitely supported
+g and E ∈ Zω put
+ˆg(E) = 1√ 2π (︁ ⟨φ(·, E), g⟩, ⟨φ(·, E), g⟩ )︁ ∈ C2.
+Proposition 4.1 is the reflectionless case of the eigenfunction expansion of Breuer, Ryckman
+and Simon [6, Theorems 2.1 and 2.2], which holds for every whole-line Jacobi matrix on the set
+where the absolutely continuous spectrum has multiplicity two; we give the short proof in our
+normalization.
+Proposition 4.1. The map Pacg ↦→ ˆg extends to a unitary operator U from Hac onto
+L2(Z, dE;C2) with Uh(Hω) = h(E)U for bounded Borel functions h.
+Proof. The absolutely continuous part of the spectral measure ρg of g has density 1 π Im⟨g, (Hω −
+E − i0)−1g⟩ at almost every E. For E ∈ Zω, Lemma 3.1(iii) gives the kernel Im G(n, m; E +
+i0) = 1 2 (︁ φ(n)φ(m) + φ(n)φ(m) )︁ , so this density is |ˆg(E)|2. Off Z the density vanishes almost
+everywhere: every finitely supported g is p(Hω)δ0 + q(Hω)δ1 with polynomials p, q, the spectral
+measure of δ1 for Hω is that of δ0 for HT ω, and (K4) applies at ω and T ω. Hence ∥Pacg∥2 =∫︁
+Z |ˆg|2dE, and the map is well defined and isometric on a dense set. It intertwines Hω with
+multiplication by E because ⟨φ, Hωg⟩ = E⟨φ, g⟩ for finitely supported g; by Weierstrass and
+a monotone class argument it intertwines h(Hω) with h(E). If F is orthogonal to the range,
+then
+∫︁
+h(E)⟨F (E), ˆg(E)⟩dE = 0 for all bounded h, so F (E) ⊥ ˆδ0(E), ˆδ1(E) for almost every E.
+These two vectors span C2, since φ(0)φ(1) − φ(0)φ(1) = −W0(φ, φ) = −i. So F = 0. □
+5. The resolvent at distances of order 1/δ
+Proposition 5.1. Let ω be as in Section 4, E ∈ Zω, m = πk′(E), g supported in [−K, K], and
+c+ = ⟨φ, g⟩, c− = ⟨φ, g⟩. For δ > 0 let uδ = (Hω − E − iδ)−1g. Then, as δ ↓ 0,
+δ
+∑︂
+n>K
+⃓⃓uδ(n) − ic+e−mδnφ(n) ⃓⃓2 → 0, δ ∑︂
+n<−K
+⃓⃓uδ(n) − ic−emδnφ(n) ⃓⃓2 → 0.
+For (Hω − E + iδ)−1g the same holds with −ic−e−mδnφ(n) on the right and −ic+emδnφ(n) on
+the left. If f = Pacg, all four statements hold for almost every E ∈ Zω with f in place of g on
+the left sides and the same c±.
+Proof. Right half-line, Im z > 0. For n ≥ K +1, uδ satisfies the equation with value E +iδ and is
+square summable. By Lemma 3.1(iii), uδ(n) → ∑︁ m G(n, m; E + i0)g(m) = ic+φ(n) for n ≥ K,
+so in Lemma 3.3 with n0 = K + 1, aδ(K) → (ic+, 0) and δ ∑︁ n>K |uδ|2 = WK(uδ, uδ)/(2i) →
+|c+|2W (φ, φ)/(2i) = |c+|2/2. By Lemma 3.4 and Theorem 3.5, Aδ(r) → (ic+e−mr, 0) uniformly
+on compact sets. Let Fδ(n) = ic+e−mδ(n−K)φ(n); since e−mδK → 1 it suffices to prove the claim
+=== page 9
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 9
+for Fδ. Expand |uδ − Fδ|2. First, δ ∑︁ n>K |uδ|2 → |c+|2/2. Second, by the uniform convergence
+of the primitives of |φ|2 and the bound δ ∑︁ K<n≤K+R/δ |φ(n)|2 ≤ C(1 + R) for 0 < δ ≤ 1,
+which controls the tail against the exponential, δ ∑︁ n>K |Fδ|2 → |c+|2 ∫︁ ∞ 0 me−2mrdr = |c+|2/2.
+Third, on K < n ≤ K + R/δ write uδ(n)Fδ(n) = ic+e−mδ(n−K)(︁ aδ,1(n)|φ(n)|2 + aδ,2(n)φ(n)2)︁ ;
+by the uniform convergence of Aδ and of the primitives, and ν = 0, its sum times δ tends to
+|c+|2 ∫︁ R 0 me−2mrdr. By Cauchy–Schwarz the remaining cross term is bounded in modulus by
+(︂
+δ
+∑︂
+n>K
+|uδ(n)|2
+)︂1/2(︂
+δ
+∑︂
+n>K+R/δ
+|Fδ(n)|2
+)︂1/2
+.
+The first factor stays bounded and the second tends to |c+|e−mR/ √ 2 by the same exponential
+tail estimate. Letting R → ∞ gives |c+|2/2 for the full mixed term, proving the claim by
+expansion of the square.
+Left half-line: the same argument with the left half of Lemma 3.4; now uδ(n) →
+ic−φ(n), aδ(−K − 1) → (0, ic−), and Lemma 3.3 summed to −∞ gives δ ∑︁ n<−K |uδ|2 =
+−W−K−1(uδ, uδ)/(2i) → |c−|2/2. For Im z < 0 use (Hω − E + iδ)−1g = (Hω − E − iδ)−1g and
+⟨φ, g⟩ = c−, ⟨φ, g⟩ = c+.
+Finally, δ∥(Hω − E ∓ iδ)−1(g − f)∥2 = ∫︁ δ dρ(λ)/((λ − E)2 + δ2), where ρ is the spectral
+measure of g − f, which is singular. At every E with ρ([E − s, E + s]) = o(s), which is almost
+every E, this tends to zero: the part |λ− E| ≤ δ is at most ρ([E − δ, E + δ])/δ, the dyadic shells
+2j−1δ < |λ− E| ≤ 2jδ ≤ s0 contribute at most 4 ∑︁ j 2−j sups≤s0 ρ([E − s, E + s])/s, and the rest
+at most 4δρ(R)/s2 0, since the last complete shell ends beyond s0/2 for δ < s0/2. □
+From the resolvent to the motion. The next lemma contains the whole passage from the
+resolvent to the time evolution. It is used for every class of operators below, and for operators
+of odd order in [12, Theorem 5.3]. For each class only its hypotheses have to be checked.
+Let Λ be Z or R, X the multiplication by x in L2(Λ), H a self-adjoint operator there and
+Ut = e−itH. Let Hac be the absolutely continuous subspace of H and U a unitary map from Hac
+onto a direct integral
+∫︁ ⊕
+Z Cd(E)dE that carries H to multiplication by E. Write ˆf = Uf. Let
+v1(E), . . . , vd(E)(E) be real and measurable, and V = U−1 diag(vj)U on its maximal domain.
+Fix smooth cutoffs: χ even with compact support, 0 ≤ χ ≤ 1, nonincreasing on [0,∞) and equal
+to one on [−2, 2]; 0 ≤ η ≤ 1, zero on [− 1 2, 1 2] and one outside (−1, 1). Put XL = Xχ(X/L).
+Lemma 5.2. (i) Suppose that:
+(a) for f in a dense subset of Hac, σ = ±1 and continuous k : R → [0, 1], the function
+uδ = (H − E − iσδ)−1f satisfies, for almost every E ∈ Z,
+lim
+δ↓0
+δ ⟨uδ, k(δX)uδ⟩ = 2π
+∑︂
+j
+| ˆfj(E)|2
+∫︂ ∞
+0
+e−2sk (︁ σs vj(E) )︁ ds;
+(b) for f in a dense subset D of Hac and real θ ∈ C∞(R) with θ′ of compact support,
+the function s ↦→ ⟨Usf, θ(X/L)Usf⟩ has the Lipschitz constant Cf,θ/L for all L ≥ 1.
+Then U ∗ t h(X/t)Utf → h(V)f as t → ±∞, for every f ∈ Hac and every bounded contin-
+uous h.
+(ii) Suppose in addition that f ∈ D and that A and AL, L ≥ 1, are linear operators defined
+on all Usf, such that AUsf and ALUsf are continuous in s, AUsf is bounded, and
+(c) U ∗ t XLUtf − XLf =
+∫︂ t
+0
+U ∗ s ALUsf ds and ∥(A − AL)Usf∥ ≤ Cf ∥η(X/L)Usf∥κ, with
+Cf and κ > 0 independent of s ∈ R, L ≥ 1.
+=== page 10
+10 RONNIE DICKSON
+Then f ∈ D(V), ∥Vf∥ ≤ sups ∥AUsf∥, and 1 t ∫︁ t 0 U ∗ s AUsf ds → Vf as t → ±∞. If also
+f ∈ D(X), then Utf ∈ D(X) for all t,
+U ∗ t XUtf = Xf +
+∫︂ t
+0
+U ∗ s AUsf ds and t−1U ∗ t XUtf → Vf.
+Reading (a). In the time 1/δ a channel of velocity vj covers the distance |vj|/δ. Hypothesis (a)
+says that the squared modulus of the resolvent is spread over this distance with an exponential
+law, on the side to which the channel moves. For k = 1 it is δ∥uδ∥2 → π| ˆf(E)|2.
+Proof. Step 1. Exponential averages. Let f be as in (a), h : R → [0, 1] continuous, a > 0, T > 0,
+σ = ±1, δ = a/T , and
+FT (s) = ⟨UσT sf, h(X/(σT ))UσT sf⟩, F (s) = ⟨f, h(sV)f⟩.
+Put R = (H − E − iσδ)−1. The Fourier transform in s, with frequency σT E, of the function
+1s>0e−ash(X/(σT ))1/2UσT sf is −(iσ/T ) h(X/(σT ))1/2Rf, so Plancherel gives
+(4)
+∫︂ ∞
+0
+e−2asFT (s) ds =
+∫︂
+R
+IT (E) dE, IT (E) = 1 2πT ⟨︁ Rf, h(X/(σT ))Rf ⟩︁ .
+For the lattice compare [7, (14)]. Here 1/T = δ/a and h(X/(σT )) = k(δX) with k(y) = h(σy/a).
+By (a), and s → as in the integral,
+IT (E) −→ Lh(E) =
+∑︂
+j
+| ˆfj(E)|2
+∫︂ ∞
+0
+e−2ash(svj(E)) ds for almost every E ∈ Z.
+Put Lh = 0 off Z, and apply this to h and to 1 − h. In both cases IT ≥ 0. The two integrals
+of IT add to ∥f∥2/(2a) by (4), and so do those of Lh and L1−h, since U is unitary. By Fatou’s
+lemma for h and for 1 − h,
+(5) lim
+T→∞
+∫︂ ∞
+0
+e−2asFT (s) ds =
+∫︂ ∞
+0
+e−2asF (s) ds.
+No bound uniform in E is used. Both sides are quadratic forms in f bounded by ∥h∥∞∥f∥2/(2a)
+for all T , and linear in h. So (5) holds for every f ∈ Hac and every bounded continuous h.
+Step 2. Individual times. Let f ∈ D and h ∈ C∞ c (R) be real. By (b) with θ(x) = h(σx)
+and L = T , the functions FT , T ≥ 1, have a common Lipschitz constant. They are bounded
+by ∥h∥∞∥f∥2, and F is continuous by dominated convergence. Let p(s) = 2−s − 4−s and kj =
+pj/ ∫︁ ∞ 0 pj. Each pj is a finite combination of functions e−2as with a > 0, so ∫︁ kj(FT − F ) ds → 0
+as T → ∞ for fixed j. The function p has its unique maximum 1/4 at s = 1 and tends to zero
+at 0 and ∞, so
+∫︁
+kj(s)|s−1| ds → 0. Hence
+∫︁
+kjFT → FT (1) as j → ∞, uniformly in T ≥ 1, and∫︁
+kjF → F (1). So FT (1) → F (1), that is, ⟨Utf, h(X/t)Utf⟩ → ⟨f, h(V)f⟩ as t = σT → ±∞. By
+density this holds for f ∈ Hac, and by uniform approximation for h ∈ Cc(R).
+Step 3. Strong convergence. Functions hR ∈ Cc(R) with 0 ≤ hR ≤ 1, equal to one on [−R, R],
+show that no mass escapes. This gives all bounded continuous h. Polarization gives the matrix
+elements between vectors of Hac, and
+∥U ∗ t h(X/t)Utf − h(V)f∥2 = ⟨f, U ∗ t |h|2(X/t)Utf⟩ − 2 Re⟨h(V)f, U ∗ t h(X/t)Utf⟩ + ∥h(V)f∥2 → 0.
+This is (i).
+Step 4. The current. Let f be as in (ii). By (b) with θ = η2, ∥η(X/L)Usf∥2 ≤ ∥η(X/L)f∥2 +
+C|s|/L. So (c) gives
+(6) sup
+|s|≤T
+∥(A − AL)Usf∥ ≤ Cf
+(︁
+∥η(X/L)f∥2 + CT/L )︁κ/2.
+=== page 11
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 11
+Let R ≥ 1, hR(x) = xχ(x/R) and t = σT . Then XRT /t = hR(X/t), and ∥XRT f∥/T → 0 as
+T → ∞ by dominated convergence. By (c) and (i), 1 t ∫︁ t 0 U ∗ s ART Usf ds → hR(V)f. By (6) with
+L = RT , replacing ART by A changes the left side by at most C′R−κ/2 in the limit T → ∞.
+Hence ∥hR(V)f∥ ≤ sups ∥AUsf∥ + C′R−κ/2. As R → ∞, |hR(v)| increases to |v|, so monotone
+convergence gives f ∈ D(V) and the bound for ∥Vf∥. Then hR(V)f → Vf, and the limit of the
+current follows.
+Step 5. The position. Let f ∈ D(X) and fix t. By (c), XLUtf = Ut
+(︁
+XLf +
+∫︁ t
+0 U ∗ s ALUsf ds )︁ .
+As L → ∞ the right side converges in norm to Ut
+(︁
+Xf +
+∫︁ t
+0 U ∗ s AUsf ds )︁ by (6), and the left side
+converges pointwise to XUtf. So Utf ∈ D(X), the identity holds, and division by t gives the
+last limit. □
+Varying operators. Let Hj vary along Tj → ∞. Suppose the sequences fj → f form a linear
+family with limits dense in the space of the fixed V. Assume (5) for each such sequence with
+f on the right and (b) uniformly in j. Step 2 applies, and Step 3 polarizes against the other
+sequences, replacing their initial vectors by their limits at cost o(1) by boundedness. Step 4 then
+applies to any member with uniform (c) and bounded supj,s ∥AjUj,sfj∥, since fj → f makes the
+initial cutoff errors uniform.
+6. Proof of the theorem
+Theorem 6.1. Let ω be as in Section 4 and let V = U−1 diag(v,−v)U on Hac, with v(E) =
+1/m(E) = 1/(πk′(E)). Then the conclusions of Theorem 1.1 hold.
+Proof. We check the hypotheses of Lemma 5.2 with H = Hω, U from Proposition 4.1, (v1, v2) =
+(v,−v) and D = Hac.
+(a). Let f = Pacg with g supported in [−K, K], so that ˆf = ˆg = (2π)−1/2(c+, c−). The sites
+|n| ≤ K contribute o(1), since (Hω−E∓iδ)−1g converges there and δ∥(Hω−E∓iδ)−1(g−f)∥2 →
+0. On the half-lines replace uδ by the profiles of Proposition 5.1; the error tends to zero by
+Cauchy–Schwarz. For σ = 1 the right half-line gives, since the mean of |φ|2 is m = 1/v,
+|c+|2
+∫︂ ∞
+0
+me−2mrk(r) dr = 2π| ˆf1|2
+∫︂ ∞
+0
+e−2sk(sv) ds,
+and the left one 2π| ˆf2|2 ∫︁ ∞ 0 e−2sk(−sv) ds. For σ = −1 the two half-lines exchange the channels.
+This is (a).
+(b). The commutator [Hω, θ(X/L)] has norm at most 2∥θ′∥∞/L.
+(c). Let AL = i[Hω, XL], a bounded operator. The integral formula follows by differentiation.
+The operator A − AL has the coefficients 1 − (XL(n + 1) − XL(n)), bounded by a constant
+cχ and zero unless n or n + 1 lies outside [−2L, 2L]. Then both have modulus at least L. So
+∥(A − AL)u∥ ≤ 2cχ∥η(X/L)u∥, and κ = 1.
+The lemma gives the limits in Theorem 1.1, and ∥Vf∥ ≤ ∥A∥∥f∥ ≤ 2∥f∥ for all f ∈ Hac, that
+is, v ≤ 2 almost everywhere on Z.
+The remaining assertions. V is bounded, self-adjoint, commutes with Hω by Proposition 4.1,
+and has trivial kernel because v > 0 almost everywhere on Z (Lemma 3.1(iv)). For f =
+Pacδ0, ˆf = (φ(0), φ(0))/ √ 2π, so ∥Vf∥2 = 1 π ∫︁ Z v2|φ(0, E)|2dE. By Lemma 3.1(iv) and Tonelli,
+E∥VPacδ0∥2 = ∫︁ Z v2k′ dE = 1 π2 ∫︁ Z dE/k′(E). If the spectrum is purely absolutely continuous,
+Pacδ0 = δ0 ∈ D(X) and the position limit gives ∥XUtδ0∥2/t2 → ∥Vδ0∥2. □
+Remark 6.2. The proof gives v ≤ 2 = ∥A∥. Deift and Simon proved the sharper inequality
+2 sin(πk) πk′ ≥ 1 at almost every E ∈ Z [11, Theorem 1.4, with α = πk from Section 2], that
+is, v(E) ≤ 2 sin(πk(E)): the speed is at most the group velocity of the free operator at the
+=== page 12
+12 RONNIE DICKSON
+same value of the integrated density of states, with equality for V = 0. Kachkovskiy’s formula
+∥Q(x)∥ = 1 π ess sup dE/dN [22, Theorem 3.2] is the norm of V under his hypotheses.
+7. The continuum
+In this section a prime on a function of x denotes d/dx; on k it remains the energy deriva-
+tive. Let {Tx}x∈R be a jointly measurable flow of measure preserving transformations of (Ω, µ),
+ergodic, and f : Ω → R bounded and measurable, with M = ∥f∥∞. Put Vω(x) = f(Txω) and
+Hω = − d2 dx2 + Vω on L2(R), D(Hω) = H2(R).
+Then Hω + M ≥ 0, the form domain is H1(R), and ∥u′∥2 ≤ ⟨u, (Hω + M)u⟩. Let γ, k, Z, X,
+Ut, Hac and Pac be as before, and let A = −2i d/dx on H1(R), so that formally A = i[Hω, X],
+and ∥Au∥ ≤ 2∥(Hω + M)1/2u∥. We use the notation of Kotani and Simon [24] with ℓ = 1. For
+Im z > 0 let u±(·, z, ω) be the solutions of −u′′ + Vωu = zu that are square integrable at ±∞,
+and m+(z, ω) = u′ +(0)/u+(0), m−(z, ω) = −u′ −(0)/u−(0); then m±(z, Txω) = ±u′ ±(x)/u±(x)
+[24, Section 2 and Proposition 2.3(c)]. With W (f, g) = fg′ − f ′g and u±(0) = 1, for x ≤ y
+(7) Gω(x, y; z) = u−(x) u+(y) W (u+, u−) = − u−(x) u+(y) m+(z, ω) + m−(z, ω)
+[24, Theorem 3.2], and W (f, g)′ = (z1 − z2)fg if f and g solve the equation with the values z1
+and z2.
+(C1) For ε > 0, E
+[︁
+1/ Im m±(E + iε,·)
+]︁
+= 2γ(E + iε)/ε [24, Theorem 6.2C(d)]; at almost
+every E ∈ Z the right side has a finite limit as ε ↓ 0 [24, Lemma 7.1]. The boundary
+values m±(E + i0, ω) exist for almost every E, for each ω, because m±(·, ω) are Herglotz
+functions; by Fubini, for almost every E they exist for µ-almost every ω. By Fatou’s
+lemma, E
+[︁
+1/ Im m±(E + i0,·)
+]︁
+< ∞ for almost every E ∈ Z; this is (7.5) of Deift and
+Simon [11].
+(C2) For almost every (E, ω) ∈ Z × Ω, m−(E + i0, ω) = −m+(E + i0, ω) [24, Theorem 7.3].
+(C3) For µ-almost every ω, Pac1R\Z(Hω) = 0 [24, Theorem 5.4 with ℓ = 1], the theorem of
+Pastur and Ishii.
+Put m(E) = E
+[︁
+Im Gω(0, 0; E + i0)
+]︁
+. By (C2) and (7), Im Gω(0, 0; E + i0) = (2 Im m+(E +
+i0, ω))−1, so m(E) < ∞ by (C1). Deift and Simon proved m(E) ≤ πk′(E) at almost every
+E ∈ Z [11, (7.7), with α = πk and their solutions u+ =
+√
+2 φ]. We show equality by adapting
+the reciprocal Poisson integral argument in [8, proof of Theorem 5] to the diagonal Green’s
+function.
+Identification of the density. Use the normalization dk(B) = E Tr(χ1B(Hω)χ) for bounded Borel
+B, where χ = 1[0,1](X). Write z = E +iδ, δ > 0, Pδ(t) = δ/(π(t2 +δ2)) and Fω(z) = Gω(0, 0; z).
+Then
+π(Pδ ∗ dk)(E) = δ E∥(Hω − z)−1χ∥2 HS = E Im Fω(z).
+The first identity follows by spectral calculus. For the second, integrate the identity
+δ
+∫︂
+R
+|Gω(x, y; z)|2 dx = Im Gω(y, y; z)
+over 0 ≤ y ≤ 1 and use stationarity. This diagonal resolvent identity follows by integrating the
+Green equation against the conjugate kernel and taking imaginary parts. The integrals are finite
+since the resolvent maps L2 to H2 uniformly in ω for fixed z, and evaluation at y is bounded
+there uniformly in y. This normalization of k is the one of Kotani and Simon, in which k enters
+=== page 13
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 13
+the Thouless formula and α = πk in Deift and Simon: the remark after Theorem 6.2C of [24]
+states E Gω(0, 0; z) =
+∫︁
+dk(λ)/(λ − z), which is the identity above again.
+By (C2), for almost every phase Fω(λ + i0) = igω(λ) with 0 < gω(λ) < ∞ for almost every
+λ ∈ Z. Extend gω by zero off Z. The Herglotz representation of Fω bounds Pδ ∗ gω from above
+by Im Fω(z) at E. Apply the same fact to −1/Fω, whose boundary imaginary part on Z is 1/gω.
+With cδ = (Pδ ∗ 1Z)(E), Cauchy–Schwarz gives
+c2 δ ≤ (Pδ ∗ gω)(E)
+∫︂
+Z
+Pδ(E − λ)
+gω(λ) dλ ≤ (Pδ ∗ gω)(E)Im Fω(z) |Fω(z)|2 .
+Since |Fω| ≥ Im Fω, we obtain
+c2 δ Im Fω(z) ≤ (Pδ ∗ gω)(E) ≤ Im Fω(z).
+Take expectations by Tonelli. The middle term becomes (Pδ ∗ (1Zm))(E). Both measures
+1Zm dE and dk integrate (1 + E2)−1 by the upper bound at z = i. At almost every E ∈ Z,
+Poisson differentiation now gives cδ → 1, (Pδ ∗ (1Zm))(E) → m(E) and (Pδ ∗ dk)(E) → k′(E).
+Thus m(E) = πk′(E) without exchanging a boundary limit with expectation.
+Theorem 7.1. For µ-almost every ω there is a self-adjoint operator V on Hac, commuting with
+Hω, with trivial kernel, which on the fibre at almost every energy E ∈ Z of the continuum
+representation constructed below has the eigenvalues ±v(E), v(E) = 1/m(E), and
+v(E) = 1 πk′(E) ≤ min{2πk(E), 2 √ E + M} for almost every E ∈ Z.
+(i) For every f ∈ Hac and every bounded continuous h, U ∗ t h(X/t)Utf → h(V)f as t → ±∞.
+(ii) If f ∈ Hac ∩ H1(R), then f ∈ D(V), ∥Vf∥ ≤ 2∥(Hω + M)1/2f∥, and 1 t ∫︁ t 0 U ∗ s AUsf ds →
+Vf.
+(iii) If moreover f ∈ D(X), then Utf ∈ D(X) for all t and t−1U ∗ t XUtf → Vf.
+So every nonzero f ∈ Hac ∩ H1(R) ∩ D(X) exhibits strong ballistic transport in the sense of
+[10, Definition 2.1(1)], for almost every ω. For periodic potentials this is the theorem of Asch
+and Knauf [1, Theorem 2.3], whose velocity is the group velocity of the Bloch bands, 1/(πk′) in
+our normalization, and whose domain condition ∥f ′∥2 +∥xf∥2 < ∞ is the one of (iii). For limit-
+periodic potentials approximated exponentially fast by periodic ones, Young [34, Theorem 1.2]
+and Gomez Solis [20, Theorem 1.2] proved strong ballistic transport on Ds, s > 2, for each such
+operator. In the periodic case the bound v ≤ 2
+√
+E + M of Theorem 7.1 follows from Asch and
+Knauf [1, Corollary 2.4] in the sharper form v ≤ 2
+√
+E − inf V . Apply their result to 1 2D2 + V/2
+at E/2 and double the velocity. Since v = 1/(πk′), the inequality 2π2kk′ ≥ 1 of Deift and Simon
+[11, Theorem 1.2, with α = πk] gives v(E) ≤ 2πk(E), the group velocity of −d2/dx2 at the same
+value of the integrated density of states.
+Proof. We go through Sections 3 to 5 and give the changes, and then apply Lemma 5.2.
+The Weyl solution. Let (E, ω) be such that E lies in the full-measure subset of Z given by
+(C1), the limits m±(E + i0, ω) exist with η = Im m+(E + i0, ω) > 0, (C2) holds at ω, and
+the limits of the means below exist. Let ψ solve −ψ′′ + Vωψ = Eψ with ψ(0) = 1, ψ′(0) =
+m+(E + i0, ω), and φ = ψ/√2η. Then W (φ, φ) = i at every x, so ψ has no zero. Since
+u+(·, E +iδ)/u+(0) has the initial values (1, m+(E +iδ, ω)), it converges to ψ with its derivative,
+uniformly on compact sets, as δ ↓ 0; hence m+(E + iδ, Txω) → ψ′(x)/ψ(x) for every x. By (C2),
+u′ −(0)/u−(0) = −m− → m+ = ψ′(0), so u−(·, E + iδ)/u−(0) → ψ in the same way, and
+(7) gives Gω(x, y; E + i0) = i φ(min(x, y)) φ(max(x, y)), with ∂xGω converging too, uniformly
+on compact subsets of {x ̸= y}. So the limits and (C2) hold at Txω for every x once they
+hold at ω; in the discrete case this was part of the definition of G. Since Im(ψψ′) = η and
+=== page 14
+14 RONNIE DICKSON
+ψ′(x)/ψ(x) = m+(E + i0, Txω), |φ(x)|2 = gE(Txω) with gE = (2 Im m+(E + i0,·))−1, and
+E[gE] = m(E). Birkhoff’s theorem for the flow gives the means of |φ|2 over [0, L] and [−L, 0],
+both m(E). For φ2 = gE(Txω)ζ(x) with |ζ| = 1, ζ′/ζ = 2i Im(ψ′/ψ) = i/gE(Txω), so ζ is
+carried by the skew-product flow (ω′, ζ) ↦→ (︁ Txω′, exp (︁ i ∫︁ x 0 gE(Tyω′)−1dy )︁ ζ )︁ on the invariant
+full-measure set of phases satisfying the boundary conditions above. There the integrand is
+continuous along each orbit since ψ never vanishes. The flow preserves µ times arc length, and
+the proof of Lemma 3.2 gives the means ν of φ2.
+The frame and the averaging. If −u′′ +Vωu = (E +iδ)u on (x0,∞), put a1 = −iW (φ, u), a2 =
+iW (φ, u). Then u = a1φ + a2φ, u′ = a1φ′ + a2φ′, and W (φ, u)′ = −iδ φu, W (φ, u)′ = −iδ φu
+give a′ = −δC(x)a with the matrix C of Lemma 3.3; if u ∈ L2(x0,∞), then δ ∫︁ ∞ x0 |u|2dx =
+W (u, u)(x0)/(2i). Lemma 3.4, with Aδ(r) = aδ(x0 + r/δ) and integrals in place of sums, and
+Theorem 3.5, with uδ = u+(·, E + iδ), uδ(0) = 1, x0 = 0, hold with the same proofs. So ν = 0.
+The representation. Fix ω such that the set Zω of E with (E, ω) as above has full
+measure in Z (Fubini) and (C3) holds. For g ∈ L2(R) of compact support put ˆg(E) =
+(2π)−1/2(⟨φ(·, E), g⟩,⟨φ(·, E), g⟩). By the uniform convergence of the kernel on compact sets,
+the density of the absolutely continuous part of the complex spectral measure of g1, g2 is
+1
+2πi
+(︁
+⟨g1, (Hω − E − i0)−1g2⟩ − ⟨g1, (Hω − E + i0)−1g2⟩ )︁ = ⟨ˆg1(E), ˆg2(E)⟩ on Zω, and zero almost
+everywhere off Z by (C3). So U : Pacg ↦→ ˆg extends to an isometry of Hac into L2(Z;C2) with
+⟨Uf1, hUf2⟩ = ⟨f1, h(Hω)f2⟩ for bounded Borel h. Then Uh(Hω)f2 − hUf2 is orthogonal to the
+range, so Uh(Hω)f2 is the projection of hUf2 onto the range; both have the norm ∥h(Hω)f2∥,
+so they are equal: the range is invariant under multiplication and Uh(Hω) = hU. If F is
+orthogonal to the range, then F (E) ⊥ ˆg(E) for almost every E and all g in a countable dense
+subset of L2(−1, 1), and these vectors span C2 because φ and φ are linearly independent on
+(−1, 1). So U is unitary, as in Proposition 4.1.
+The resolvent profile. Proposition 5.1 holds for g supported in (−K, K) (enlarge K), with
+δ
+∫︁
+x>K and δ
+∫︁
+x<−K in place of the sums: (uδ(K), u′ δ(K)) → ic+(φ(K), φ′(K)) by the conver-
+gence of Gω and ∂xGω, and the rest of the proof is unchanged.
+Dynamics. Apply Lemma 5.2 with D = Hac ∩ D(Hω). Hypothesis (a) follows from the profile
+as in the proof of Theorem 6.1. For (b) use i[Hω, θ(X/L)] = −iL−2θ′′(X/L) − 2iL−1θ′(X/L) d dx
+on H1, which gives Cf,θ = 2∥θ′∥∞∥(Hω + M)1/2f∥∥f∥ + ∥θ′′∥∞∥f∥2. This proves (i).
+For (c) let ξL(x) = xχ(x/L) and AL = i[Hω, XL] = −iξ′′ L(X) − 2iξ′ L(X) d dx, bounded from H1
+to L2 uniformly in L ≥ 1. The integral formula follows by differentiation. The coefficients of
+A − AL = −2i(1 − ξ′ L(X)) d dx + iξ′′ L(X) are bounded and vanish on [−2L, 2L], so (A − AL)Usf =
+(A − AL)w with w = η(X/L)Usf, and
+∥(A − AL)w∥ ≤ C∥w∥H1 ≤ C′∥w∥1/2∥w∥1/2 H2 ≤ C′′∥w∥1/2(︁ ∥Hωf∥ + ∥f∥ )︁1/2.
+So κ = 1 2. Since ∥AUsf∥ ≤ 2∥(Hω + M)1/2f∥, the lemma gives (ii) for f ∈ D, with ∥Vf∥ ≤
+2∥(Hω + M)1/2f∥. Applied to f = U−1(1Se) with S ⊂ Z bounded and e ∈ C2, this is v(E) ≤
+2
+√
+E + M almost everywhere on Z, so the bound holds on Hac ∩ H1. The limit of the current
+extends to Hac∩H1 because (1+ϵ(Hω +M))−1f → f in H1 as ϵ ↓ 0, and both ∥ 1 t ∫︁ t 0 U ∗ s AUsf ds∥
+and ∥Vf∥ are at most 2∥(Hω +M)1/2f∥. This is (ii). For (iii), the integral formula in (c) extends
+to f ∈ H1 in the same way. In XLUtf = Ut (︁ XLf + ∫︁ t 0 U ∗ s ALUsf ds )︁ let L → ∞: XLf → Xf,
+and ALw → Aw for w ∈ H1 with ∥ALw∥ ≤ C∥w∥H1, so the right side converges in L2 by
+dominated convergence, and the left side converges pointwise to XUtf.
+The remaining assertions. V = U−1 diag(v,−v)U is self-adjoint and commutes with Hω, and
+v > 0 because m(E) < ∞. The formula for m(E) above gives the stated speed. □
+=== page 15
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 15
+8. Jacobi matrices
+Let (Ω, µ, T ) be as in Section 1, and let f1, f2 : Ω → R be measurable with c ≤ f1 ≤ C and
+|f2| ≤ C for constants 0 < c ≤ C. Put a(n) = f1(T nω), b(n) = f2(T nω) and
+(Jωu)(n) = a(n)u(n + 1) + a(n − 1)u(n − 1) + b(n)u(n) on ℓ2(Z).
+Let γ, k, Z, X, Hac and Pac be defined for Jω as in Section 1, Ut = e−itJω, ∥a∥∞ = sup f1,
+¯a = expE[log f1], and
+A = i[Jω, X], (Au)(n) = i
+(︁
+a(n)u(n + 1) − a(n − 1)u(n − 1)
+)︁
+, ∥A∥ ≤ 2∥a∥∞.
+Breuer, Ryckman and Simon [6] and Avila, Last and Simon [5] work in this generality; the
+operator Hω of Section 1 is the case f1 = 1.
+Theorem 8.1. The conclusions of Theorem 1.1 hold for Jω in place of Hω, with the bound
+0 < v(E) ≤ 2 replaced by
+0 < v(E) = 1 πk′(E) ≤ 2¯a sin (︁ πk(E) )︁ ≤ 2∥a∥∞ for almost every E ∈ Z.
+In particular E∥VPacδ0∥2 = π−2 ∫︁ Z dE/k′(E), and the Lebesgue measure of Z is at most 4¯a.
+The inequality v ≤ 2¯a sin(πk) is Proposition 8.3 below; the proof of the theorem gives v ≤
+∥A∥ ≤ 2∥a∥∞ directly.
+Proof. We go through Sections 2 to 6 and give the changes. The source for Kotani theory is
+Chapter 5 of Teschl’s book [33].
+The setting. Teschl takes Ω = ΩZ 0 with the shift and an ergodic invariant measure, where
+Ω0 is a bounded Borel subset of (R \ {0}) × R [33, (5.1)–(5.4), Hypothesis H.5.1]. The map
+ω ↦→
+(︁
+(f1, f2)(T jω) )︁ j∈Z into ([c, C]×[−C, C])Z intertwines T with the shift (up to its direction),
+carries µ to an invariant ergodic measure, and Jω is Teschl’s operator at the image point. Every
+statement below that holds almost surely there holds for µ-almost every ω.
+Kotani theory. For Im z > 0 let u± be the solutions of Jωu = zu that are square summable
+at ±∞, and ˜m±(z, ω) = ∓u±(1)/(a(0)u±(0)) [33, (2.12)]. By (2.13) there, passage from the
+half-line m− to ˜m− scales the boundary imaginary part by a(−1)2/a(0)2 > 0, and ˜m+ = m+.
+With Wn(f, g) = a(n)
+(︁
+f(n + 1)g(n) − f(n)g(n + 1)
+)︁
+, the identity (2) holds verbatim, since the
+left side is g(n)
+(︁
+a(n)f(n + 1) + a(n − 1)f(n − 1)
+)︁
+− f(n)
+(︁
+a(n)g(n + 1) + a(n − 1)g(n − 1)
+)︁
+;
+and for n ≤ m, Gω(n, m; z) = u−(n)u+(m)/W (u+, u−) [33, (1.99)], where Teschl’s W (u−, u+)
+is our W (u+, u−). The facts (K1)–(K4) are replaced by the following. (J1) For almost every
+E ∈ Z, almost surely the limits ˜m±(E + i0, ω) exist and Im ˜m±(E + i0, ω) > 0 [33, (5.79)
+and the two sentences after it; Theorem B.8(ii)]. (J2) For almost every E ∈ Z, almost surely
+˜m+(E +i0, ω) = − ˜m−(E + i0, ω) [33, Lemma 5.18, (5.80), and the sentence after its proof]. (J3)
+m(E) = E Im Gω(0, 0; E + i0) equals πk′(E) for almost every E ∈ Z: the argument of Section 7
+(identification of the density) applies with Fω(z) = Gω(0, 0; z), using EFω(z) =
+∫︁
+dk(λ)/(λ − z)
+[33, (5.69)] in place of the Hilbert–Schmidt identity, and (J2), which makes Fω(λ + i0) purely
+imaginary. (J4) Almost surely the absolutely continuous parts of the spectral measures of
+the two half-line restrictions are supported by {γ = 0}: in the proof of [33, Theorem 3.16] the
+intersections Bf,± of the two boundary-condition supports carry the absolutely continuous parts,
+and γ± = 0 there for f(n) = (1 + |n|)−1, and γ± = γ almost everywhere almost surely by [33,
+Lemma 5.16]. Since Jω differs from the direct sum of the half-line restrictions by an operator of
+rank two, the Kato–Rosenblum theorem gives Pac1R\Z(Jω) = 0, as in (C3).
+The Weyl solution. For (E, ω) in the corresponding set G0, put ψ(0) = 1, ψ(n + 1) =
+−a(n) ˜m+(E + i0, T nω)ψ(n), η = a(0)2 Im ˜m+(E + i0, ω) and φ = ψ/√2η. Then W0(ψ, ψ) =
+=== page 16
+16 RONNIE DICKSON
+a(0)
+(︁
+ψ(1) − ψ(1)
+)︁
+= 2iη, so Wn(φ, φ) = i for all n. By (J2), u−(·, E + iδ)/u−(0) → ψ, and
+the Green’s function converges to i φ(min(n, m))φ(max(n, m)). As in Lemma 3.1(iv), |φ(n)|2 =
+gE(T nω) with gE = (2f 2 1 Im ˜m+(E + i0,·))−1, and E[gE] = m(E) = πk′(E) by (J3). The phase
+of φ(n)2 is carried by the skew product with c = ( ˜m+/| ˜m+|)2, since a(n) > 0; so Lemma 3.2
+holds.
+The frame and the averaging. The vectors (φ(n + 1), φ(n)) and (φ(n + 1), φ(n)) have deter-
+minant Wn(φ, φ)/a(n) = −i/a(n) ̸= 0. With a1 = −iWn(φ, u) and a2 = iWn(φ, u), Lemmas 3.3
+and 3.4 and Theorem 3.5 hold with the same proofs, the matrix C(n) being unchanged. So
+ν = 0.
+Representation, profile and dynamics. In Proposition 4.1, every finitely supported g is
+p(Jω)δ0 + q(Jω)δ1 since a(n) ̸= 0, and ˆδ0(E), ˆδ1(E) span C2 because φ(0)φ(1) − φ(0)φ(1) =
+−W0(φ, φ)/a(0) = −i/a(0). Proposition 5.1 is unchanged. The hypotheses of Lemma 5.2 are
+checked as in the proof of Theorem 6.1: in (b), ∥[Jω, θ(X/L)]∥ ≤ 2∥a∥∞∥θ′∥∞/L, and in (c) the
+coefficients of A − AL are a(n)
+(︁
+1 − (XL(n + 1) − XL(n))
+)︁
+, bounded by ∥a∥∞cχ. The lemma
+gives v ≤ ∥A∥ ≤ 2∥a∥∞. Finally E∥VPacδ0∥2 = ∫︁ Z v2k′ dE = π−2 ∫︁ Z dE/k′ as before. □
+Remark 8.2 (Three readings of the speed). (i) Current over density. The Wronskian Wn(φ, φ) =
+−2ia(n) Im
+(︁
+φ(n)φ(n + 1)
+)︁
+= i says that φ carries the same current through every bond, while
+its density |φ(n)|2 has the mean πk′(E). The speed v = 1/(πk′) is their ratio. Theorem 3.5 adds
+that the cross density φ2 has mean zero, so the two channels φ, φ do not interfere on average;
+heuristically, without it the speed would be (m2 − |ν|2)−1/2, the reciprocal of the exponent λ in
+the proof of Theorem 3.5, and that proof shows that this case cannot occur.
+(ii) Cauchy–Riemann. Differentiating the Thouless formula [33, (5.67), (5.69)] gives
+∂εγ(E + iε) =
+∫︂ ε dk(λ)
+(λ − E)2 + ε2 = Im
+∫︂ dk(λ)
+λ − E − iε.
+At almost every E ∈ Z this tends to πk′(E). Since γ(E) = 0 there, averaging over (0, ε) gives
+1
+v(E) = πk′(E) = lim ε↓0 γ(E + iε) ε .
+The solutions at E + iε decay like e−γ(E+iε)|n| ≈ e−ε|n|/v, which is how a packet that moves with
+speed v and is damped by e−εt is distributed in space. Proposition 5.1, with its profile e−mδn,
+is the precise form of this. In this reading the speed is the reciprocal of the rate at which the
+Lyapunov exponent grows as the energy leaves the real axis, and any lower bound on γ(E + iε)
+is a speed limit. Proposition 8.3 is one.
+(iii) Periodic coefficients: two lines. If a and b have period p, let ψE be the Floquet solution
+with ψE(0) = 1 and ψE(n+p) = eiθ(E)ψE(n) that is the Weyl solution (the boundary value from
+the upper half plane of the solution square summable at +∞; then θ′(E) > 0), and ˙ψ = ∂EψE.
+Since (J − E) ˙ψ = ψ, (2) gives Wn( ˙ψ, g) − Wn−1( ˙ψ, g) = ψ(n)g(n) for every solution g at energy
+E, while ˙ψ(n + p) = eiθ(︁ ˙ψ(n) + iθ′ψ(n) )︁ . With g = ψ and g = ψ this gives
+p∑︂
+n=1
+|φ(n)|2 = θ′(E),
+Np∑︂
+n=1
+ψ(n)2 = (︁ e2iNθ − 1 )︁ W0( ˙ψ, ψ),
+for φ normalized as above. The first is m = θ′/p = πk′; the second is bounded in N, so ν = 0
+inside the bands. The difference between the two lines is that W (ψ, ψ) ̸= 0 and W (ψ, ψ) = 0:
+the derivative in E produces a term that grows linearly against ψ, the current, and none against
+ψ. For ergodic coefficients ∂Eφ is not available, and Section 3 uses the solutions at E + iδ
+instead.
+=== page 17
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 17
+Proposition 8.3. For Jω as above and Im z > 0,
+2¯a sin
+(︁
+πκ(z)
+)︁
+sinh γ(z) ≥ Im z, πκ(z) = −
+∫︂
+arg(λ − z) dk(λ) ∈ (0, π),
+with arg(λ−z) ∈ (−π, 0). Consequently 2¯a sin(πk(E)) πk′(E) ≥ 1, that is, v(E) ≤ 2¯a sin(πk(E)),
+for almost every E ∈ Z, and |Z ∩ (c1, c2)| ≤ 2¯a
+(︁
+cos πk(c1) − cos πk(c2)
+)︁
+≤ 4¯a.
+For f1 = 1 this is Theorem 1.7, Theorem 1.4 and Corollary 1.5 of Deift and Simon [11], and
+the proof is theirs [11, Section 4], with the Thouless formula for Jacobi matrices. Equality holds
+for constant coefficients, where E = b − 2a cos(πk) and v = 2a sin(πk) inside the band. Indeed
+2¯a ≤ 2E[f1] ≤ ∥A∥ almost surely. The first inequality is Jensen’s, and for the second test A on
+N −1/2(−i)n11≤n≤N: the expectation is 2N −1 ∑︁N−1 n=1 a(n), which tends to 2E[f1] by ergodicity.
+Proof. Deift and Simon’s argument applies with two inputs from [33]: the Thouless formula [33,
+Theorem 5.15] and
+∫︁
+λ dk = E[f2] [33, (5.72)]. Put β = −γ+iπκ, so e−β = e−E[log f1] exp ∫︁ log(λ−
+z) dk. Then F = −2¯a cosh β has Im F = 2¯a sin(πκ) sinh γ ≥ 0 and F (z) = z − E[f2] + O(|z|−1)
+uniformly in the upper half-plane. Apply the minimum principle to Im(F − z) above Im z = δ
+in expanding half-discs, then let δ ↓ 0. At z = E + iε divide by ε. On Z, γ(E + iε) ↓ 0 and
+γ(E + iε)/ε → πk′(E) almost everywhere by Remark 8.2(ii). The bound on |Z ∩ (c1, c2)| follows
+because −2¯a cos πk is nondecreasing, with derivative at least one almost everywhere on Z. □
+9. Every phase and rates
+Theorems 1.1, 7.1 and 8.1 hold at almost every phase and give no rate. This section treats
+both points. For continuous strictly ergodic families, on the lattice and on the line, Theorem 9.1
+gives the limits at every phase, also along convergent phases and states. Corollary 9.5 lists
+applications. With finitely many gaps a bounded correction to the position gives the rate 1/t
+(Theorem 9.6 on the lattice, Theorem 9.7 on the line). With infinitely many gaps that rate fails
+in norm (Theorem 9.8 on the lattice, Theorem 9.9 on the line, with its conditions on where the
+gaps accumulate). The rates can be read independently of the first part.
+Call a Jacobi matrix J reflectionless on a set S if G(n, n; E + i0) is purely imaginary for
+almost every E ∈ S at every site n, and a Schr¨odinger operator on the line if the same holds for
+G(x, x; E + i0) at every x. Without a set we mean the spectrum.
+Every phase. Let Ω be a compact metric space. We consider two kinds of families.
+• Lattice. Hω = Jω as in Section 8, with f1 > 0 and f2 continuous and T a minimal
+uniquely ergodic homeomorphism. Put Λ = Z, Aω = i[Jω, X] and Q = ℓ2(Z).
+• Line. Hω = −d2/dx2 + Vω as in Section 7, with a continuous sampling function and
+a continuous, minimal and uniquely ergodic flow. Put Λ = R, Aω = −2i d/dx and
+Q = H1(R).
+Write Uω,t = e−itHω, and Hac(ω) for the absolutely continuous subspace of Hω. As before Z is
+the set of zeros of the Lyapunov exponent, m = πk′ and v = 1/m on Z.
+Theorem 9.1. (i) At every phase ω the map Pacg ↦→ ˆg of Sections 4 and 7 is defined
+and extends to a unitary operator Uω from Hac(ω) onto L2(Z;C2). The operator Vω =
+U−1 ω diag(v,−v)Uω has trivial kernel.
+(ii) Let ωj → ω, |tj| → ∞ and fj → f in L2(Λ) with f ∈ Hac(ω). Put Uj,s = Uωj,s. Then
+for every bounded continuous h
+U ∗ j,tj h(X/tj) Uj,tjfj −→ h(Vω)f.
+=== page 18
+18 RONNIE DICKSON
+If fj → f in Q, then
+1
+tj
+∫︂ tj
+0
+U ∗ j,sAωjUj,sfj ds −→ Vωf,
+and if also fj ∈ D(X) and ∥Xfj∥ = o(|tj|), then t−1 j U ∗ j,tjXUj,tjfj → Vωf.
+(iii) Let ω ↦→ fω ∈ Hac(ω) be continuous in L2(Λ). Then ω ↦→ h(Vω)fω is continuous, and
+U ∗ ω,th(X/t)Uω,tfω → h(Vω)fω uniformly in ω as t → ±∞. If ω ↦→ fω is continuous in
+Q, the same holds for the averaged current and Vωfω, and, if also supω ∥Xfω∥ < ∞, for
+t−1U ∗ ω,tXUω,tfω.
+With ωj = ω and fj = f part (ii) gives the conclusions of Theorems 8.1 and 7.1 at every phase.
+Only the limiting state has to be absolutely continuous. If the spectrum is purely absolutely
+continuous at every phase, a fixed f is allowed in (iii), so the limits are uniform in the phase. If
+it is so in an open interval I at every phase, the limits hold on the range of 1I(Hω), which lies
+in Hac(ω).
+The idea. The exceptional phases of Theorems 8.1 and 7.1 come from the ergodic theorem,
+used at fixed energy for the discontinuous functions |φ|2 and φ2 of the phase. Integrated over
+energy, these functions become continuous in the phase, in the sense of convergence in measure,
+and unique ergodicity then gives their means at every phase. For φ2 there is the additional phase
+of φ itself. We avoid it with
+∫︁
+|φ|2 − | ∫︁ φ2|, which is superadditive in the interval of integration
+and bounded by
+∫︁
+|φ|2. The three lemmas below carry this out: the convergence in measure,
+for the waves and for the resolvent at small heights, and the means.
+Lemma 9.2. Let Fj, F be analytic maps of the upper half-plane into itself, Fj → F locally
+uniformly, and let K ⊂ R have finite measure. Suppose the boundary values Fj(E+i0), F (E+i0)
+lie in i(0,∞) for almost every E ∈ K. If δj ≥ 0 and δj → 0, then Fj(E + iδj) → F (E + i0) in
+measure on K.
+Proof. With principal powers put qj = (F 1/4 j − F 1/4)/(F 1/4 j + F 1/4). The quotient F 1/4 j /F 1/4
+has its argument in (−π/4, π/4), so |qj| < 1. On K both powers have the argument π/8 in the
+limit, so qj has real boundary values there. Hence, with the Poisson kernel Pδ, | Im qj(E +iδj)| ≤
+(Pδj ∗ 1R\K)(E) for δj > 0, which tends to zero at the points of density of K, and the left side is
+zero for δj = 0. The Poisson integral of qj(· + iδj)2 at z is qj(z + iδj)2 → 0. So every weak-star
+limit of these functions in L∞(R) vanishes, and
+∫︂
+K
+|qj(E + iδj)|2dE = Re
+∫︂
+K
+qj(E + iδj)2dE + 2
+∫︂
+K
+(︁
+Im qj(E + iδj)
+)︁2dE −→ 0.
+Finally F 1/4 j = F 1/4(1+qj)/(1−qj) at E+iδj, and F (E+iδj) → F (E+i0) almost everywhere. □
+Lemma 9.3. At every phase and almost every E ∈ Z the boundary values of the Weyl functions
+satisfy (J2), respectively (C2), and have positive imaginary parts, and the absolutely continuous
+part of Hω is carried by Z. So the wave φω(x) = φω(x, E) with φω(0) > 0 is defined, with
+W (φω, φω) = i, Gω(x, y; E + i0) = i φω(min(x, y)) φω(max(x, y)).
+Let ωj → ω, δj ≥ 0, δj → 0 and let K ⊂ Z have finite measure. For all x, y ∈ Λ
+φωj(x) → φω(x), Gωj(x, y; E ± iδj) → Gω(x, y; E ± i0) in measure on K.
+On the line the convergence is uniform for x, y in bounded sets, and it holds also for the deriva-
+tives φ′ ωj and the one-sided derivatives of Gωj in x.
+=== page 19
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 19
+Proof. The common support. Write m± for the Weyl functions, ˜m± in Section 8. Let Sω be the
+union of the sets {Im m+(E + i0, ω) > 0} and {Im m−(E + i0, ω) > 0}. It carries the absolutely
+continuous part of Hω, and no set smaller by more than a null set does. By minimality any
+phase ω′ is a limit of Txjω with xj → +∞, and the coefficients then converge locally uniformly.
+So m+(E + i0, ω′) = −m−(E + i0, ω′) for almost every E in the first set, by Remling [28,
+Theorem 1.4], [27, Theorem 4.1], and by reflection also in the second. The function m+ + m−
+has nonzero boundary values almost everywhere, so Im m±(E + i0, ω′) > 0 for almost every
+E ∈ Sω. Hence Sω ⊂ Sω′ up to null sets, and by symmetry the two agree. For almost every
+phase Sω = Z up to a null set, by (J1), (J2) and (J4), respectively (C1)–(C3). This proves the
+first assertion. The formulas for φω follow as in Sections 7 and 8, where only this relation was
+used.
+Convergence. For fixed x the functions Gωj(x, x; z) converge locally uniformly in the up-
+per half-plane, on the line because m± do [27, Lemma 4.2]. Their boundary values on Z are
+i|φωj(x)|2, and φωj(x) ̸= 0 by the Wronskian. So Lemma 9.2 applies, and it remains to recover
+the other quantities from the diagonal.
+On the lattice put gn = G(n, n; z) and hn = 2a(n)G(n, n + 1; z) − 1. The formula for G in
+terms of u± and the resolvent equation at n give
+h2 n = 1 + 4a(n)2gngn+1, hn + hn−1 = 2(z − b(n))gn.
+At ωj and z = E + iδj the squares h2 n, h2 n−1 and the sum hn + hn−1 converge in measure. The
+limit of the sum is not zero for E ̸= b(n), so the difference hn − hn−1 = (h2 n − h2 n−1)/(hn + hn−1)
+converges too, and with it hn. The difference equation then gives all G(x, y), and φ(0) =
+(Im g0)1/2, φ(1) = −iG(0, 1)/φ(0) at height zero give the waves.
+On the line let c, s be the solutions with (c, c′)(0) = (1, 0), (s, s′)(0) = (0, 1). By (7)
+G(x, x; z) = c(x)2M11 + 2c(x)s(x)M12 + s(x)2M22,
+where M is the Weyl–Titchmarsh matrix
+M = −1 m+ + m−
+(︃
+1 1 2(m+ − m−) 1
+2(m+ − m−) −m+m−
+)︃
+.
+The values at x = 0, 1, 2 determine M: the determinant of this linear system is 2s(1)s(2)(c(1)s(2)−
+s(1)c(2)). This is an analytic function of z that vanishes only at the Dirichlet eigenvalues of Hω
+on (0, 1), (0, 2) and (1, 2). The functions c, s converge with their derivatives, uniformly for x and
+z in compact sets. So Mωj(E + iδj) converges in measure, and so does m±(E + iδj, ωj) since
+the limit of M11 is not zero. This gives the kernels, and at height zero φ(0) = (ImM11)1/2,
+φ′(0) = m+φ(0) give the waves. Heights below the axis follow by conjugation. □
+For the means let integrals over subsets of Λ = Z be sums, with integer end points, and for
+L > 0 put
+DL(ω) =
+∫︂
+[0,L)
+|φω(x)|2dx, BL(ω) = ⃓⃓⃓ ∫︂
+[0,L)
+φω(x)2dx ⃓⃓⃓.
+Lemma 9.4. Let K ⊂ Z be compact and disjoint from a null set that carries the singular part
+of dk. Then, uniformly in ω, as L → ∞
+(8)
+∫︂
+K
+⃓⃓⃓DL(ω) L − m ⃓⃓⃓ dE −→ 0, ∫︂ K BL(ω) L dE −→ 0.
+An increasing sequence of such sets covers Z up to a null set. By covariance the lemma holds
+for blocks with any starting point, on both half-lines.
+=== page 20
+20 RONNIE DICKSON
+Proof. Upper bound. Let ρω(χ) = Tr 1[0,1)(X)χ(Hω)1[0,1)(X) for χ ∈ Cc(R). This is a positive
+measure, continuous in ω, with
+∫︁
+ρω dµ = dk, and its absolutely continuous part has the density
+D1(ω)/π on Z. Take χ ≥ 1K. The block [0, L) is covered by unit blocks, so
+∫︁
+K DL dE ≤
+π
+∫︁
+ρTxω(χ) dx + O(1) over x ∈ [0, L), uniformly in ω, and unique ergodicity gives
+lim sup
+L→∞
+sup
+ω
+∫︂
+K
+DL(ω)
+L dE ≤ π
+∫︂
+χ dk.
+The infimum over χ is πk(K) =
+∫︁
+K m dE, because K avoids the singular part.
+Lower bound. Let YL = DL − BL ≥ 0. Since φTxω is φω(x + ·) up to a factor of modulus
+one, YL+M(ω) ≥ YL(ω) + YM(TLω). Divide [0, L) into blocks of length l and average over the
+position of the first one: for every R > 0
+YL(ω)
+L ≥ 1 lL ∫︂ [0,L−l) min (︁ Yl(Txω), R )︁ dx.
+By Lemma 9.3 the map ω ↦→ min(Yl(ω), R) ∈ L1(K) is continuous. Averages of a continuous
+function along orbits converge uniformly to its mean by unique ergodicity, also for values in
+L1(K), by approximation with finite sums of scalar functions times fixed vectors. So the right
+side converges in L1(K), uniformly in ω, to cl,R = E min(Yl, R)/l ≤ EDl/l = m. By Theorem 3.5
+in the settings of Sections 7 and 8, Yl/l → m for almost every phase and energy, and Fatou’s
+lemma gives cl,R → m in L1(K) if first R → ∞ and then l → ∞. Hence the negative part of
+YL/L − m tends to zero in L1(K), uniformly in ω.
+Since YL ≤ DL, the upper bound shows that the positive parts of YL/L − m and DL/L − m
+tend to zero as well. So both quotients converge to m, and BL = DL − YL. □
+Proof of Theorem 9.1. (i) By Lemma 9.3 the construction of the representation in Sections 7
+and 8 applies at every phase. The bound v ≤ 2∥a∥∞, respectively v ≤ 2
+√
+E + M, and v > 0
+hold almost everywhere on Z and do not depend on the phase.
+Exponential averages. Let ωj → ω, Tj → ∞, σ = ±1, a > 0, and let h : R → [0, 1] be
+continuous. We claim that for every g ∈ L2(Λ)
+(9) lim inf
+j→∞
+∫︂ ∞
+0
+e−2as⟨︁ Uj,σTjsg, h(X/(σTj))Uj,σTjsg ⟩︁ ds ≥ ∫︂ ∞
+0
+e−2as⟨Pacg, h(sVω)Pacg⟩ ds,
+where Pac is the projection onto Hac(ω). Both sides are quadratic forms bounded by ∥g∥2/(2a),
+so we may assume that g is supported in the open interval (−N, N). Put δj = a/Tj. By
+Lemmas 9.3 and 9.4 every subsequence has a further one along which, for almost every E ∈ Z:
+the waves φωj and the kernels Gωj(·,· ; E +iσδj) converge as in Lemma 9.3, and with the matrix
+Cj of Lemma 3.3, formed with φωj,
+δj
+∫︂
+[N,N+r/δj)
+Cj(x) dx −→ r diag(m,−m)
+for all rational r > 0, and likewise to the left of −N. The diagonal entries are monotone in r
+and dominate the increments of the others, so the convergence is uniform for r in bounded sets.
+Let σ = 1 and uj = (Hωj −E−iδj)−1g. With c+ = ⟨φω, g⟩, c− = ⟨φω, g⟩, the frame coefficients
+of uj converge to (ic+, 0) at N and to (0, ic−) at −N, and δj∥uj∥2 = Im⟨g, uj⟩ is bounded. The
+proof of Lemma 3.4 uses only this bound and the convergence of the primitives of Cj. So the
+frame coefficients at distance r/δj converge to (ic+e−mr, 0) on the right and to (0, ic−e−mr) on
+the left, uniformly for r ≤ R. Hence for continuous k : R → [0, 1]
+lim inf
+j→∞
+δj⟨uj, k(δjX)uj⟩ ≥
+∫︂ R
+0
+me−2mr(︁ |c+|2k(r) + |c−|2k(−r) )︁ dr,
+=== page 21
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 21
+and we let R → ∞. With r = vs and |c±|2 = 2π|ˆg±|2 this is the right side of hypothesis (a)
+of Lemma 5.2 at the phase ω. For σ = −1 use conjugation as in Proposition 5.1. By (4) for
+Hωj and Fatou’s lemma on Z, (9) holds along the subsequence, and therefore along the whole
+sequence.
+(ii) Let g ∈ Hac(ω). The left sides of (9) for h and 1 − h add to ∥g∥2/(2a) before the limit,
+and so do the right sides. So (9) is an equality with a limit on the left. This is (5) for the
+operators Hωj and the velocity Vω. We apply the extension of Lemma 5.2 to varying operators,
+stated after its proof, to the constant sequences g ∈ Hac(ω) ∩ D(Hω). Hypotheses (b) and (c)
+were checked in the proofs of Theorems 8.1 and 7.1, with constants depending only on ∥g∥,
+∥Hωjg∥ and the bounds of the coefficients. So the first two limits hold for these g. They extend
+to fj → f: the operators U ∗ j,th(X/t)Uj,t are bounded by ∥h∥∞, the averaged currents and Vω are
+bounded from Q, respectively Q ∩ Hac(ω), to L2(Λ) uniformly in j and t, and Hac(ω) ∩ D(Hω)
+is dense in Hac(ω) ∩ Q. For the position, U ∗ j,tXUj,tfj = Xfj + ∫︁ t 0 U ∗ j,sAωjUj,sfj ds on Q ∩ D(X),
+as in the same proofs.
+(iii) Let ωj → ω. For each j the limit in (ii) at the fixed phase ωj gives tj > j with
+∥U ∗ j,tjh(X/tj)Uj,tjfωj − h(Vωj)fωj∥ < 1/j. By (ii) the first term converges to h(Vω)fω, and so
+does the second. This is the continuity. If the convergence were not uniform, there would be
+phases ωj → ω and times |tj| → ∞ with differences bounded away from zero, against (ii) and
+the continuity. The current and the position are treated in the same way. □
+Spectral cutoffs. A continuous choice of states in (iii) need not come from purely absolutely
+continuous spectrum. Suppose that the spectrum is purely absolutely continuous in a bounded
+open interval I at every phase, and that no end point of I is an eigenvalue at any phase. Then
+for fixed g the states fω = 1I(Hω)g depend continuously on ω, by strong resolvent convergence
+and approximation of 1I by continuous functions, and on the line also in H 1(R), since they are
+bounded in H2(R).
+Corollary 9.5. In the following cases t−1U ∗ t XUtf converges in norm to a nonzero limit as
+t → ±∞, for every nonzero f ∈ D(X) on the lattice and every nonzero f ∈ H1(R) ∩ D(X) on
+the line, in case (e) with f = 1(E0,∞)(H)f.
+(a) Reflectionless Jacobi matrices on Z with positive off-diagonal coefficients and homo-
+geneous spectrum S: for some cS > 0, |S ∩ (E − r, E + r)| ≥ cSr for E ∈ S and
+0 < r < diam S.
+(b) The almost Mathieu operator a(n) = 1, b(n) = 2λ cos(2π(θ + nα)) for every irrational
+α, |λ| < 1 and every θ, uniformly in θ for fixed α, λ and f.
+(c) −d2/dx2 + V with V in the class SY (E) of Sodin and Yuditskii: V is reflectionless
+and the spectrum is a homogeneous set E of finite gap length [18, Definition 2.3]. This
+includes all bounded finite-gap potentials.
+(d) −d2/dx2 + V (θ + αx) with α ∈ Rd Diophantine and V real analytic on Td and small,
+depending on α and the width of analyticity, for every θ.
+(e) The operators in (d) without the smallness of V , for every θ, with E0 depending on V
+and α but not on θ.
+For (d) Zhao [37, Theorem 1] proved that ∥XUtf∥/t stays between two positive constants.
+The corollary gives its limit ∥Vωf∥ and the strong limit of the position operator.
+Proof. In each case we give a family as in Theorem 9.1 with purely absolutely continuous spec-
+trum at every phase, in (e) in (E0,∞).
+(a) By the theorem of Sodin and Yuditskii [32], as stated in [35, Theorem 1.3 and the para-
+graph following (1.10)], the coefficients are almost periodic. The closure of the translates in
+=== page 22
+22 RONNIE DICKSON
+the uniform norm is a compact abelian group on which the shift is translation by the gener-
+ator of a dense subgroup, hence minimal and uniquely ergodic. The spectrum is constant by
+norm convergence. On S we have G(n, n; E + i0) = idn(E) with 1/a(n) ≤ dn + dn+1 by the
+Wronskian and
+∫︁
+S dn dE ≤ π, so a(n) ≥ |S|/(2π). Reflectionlessness passes to the hull: the
+bounded harmonic functions arg G(n, n; z) converge in the upper half-plane along converging
+translates, so their boundary functions converge weak-star in L∞ and keep the value π/2 on S.
+Finally Gesztesy and Zinchenko [19, Definition 2.2, Hypothesis 2.3 and Theorem 2.4] give purely
+absolutely continuous spectrum for each member of the hull, since S has no isolated points and
+there are no eigenvalues outside S.
+(b) Irrational rotation of the circle is minimal and uniquely ergodic. For 0 < |λ| < 1 Avila [2,
+Main Theorem] gives purely absolutely continuous spectrum at every phase. The case λ = 0 is
+free.
+(c) By [18, Theorem 2.5], which rests on [31], V is uniformly almost periodic, and as in (a)
+the closure of its translates in the uniform norm carries a minimal uniquely ergodic flow, with
+evaluation at 0 continuous. Each W in the closure has the spectrum E and is reflectionless, by
+the argument in (a) for G(x, x; z). Thus W ∈ SY (E) by [18, Theorem 2.7], and its spectrum is
+purely absolutely continuous by [18, Theorem 3.4].
+(d), (e) The flow θ ↦→ θ + αx on Td is minimal and uniquely ergodic. Eliasson [13] proved
+that the spectrum is purely absolutely continuous if V is small, and in (E0,∞) in general. The
+smallness and E0 depend on V through its norm on a complex strip, which is the same for all
+translates. □
+Case (b) extends beyond homogeneous spectra. Put β(α) = lim supn q−1 n log qn+1 for the
+continued fraction denominators qn. For 0 < λ < 1 the spectrum is homogeneous if β(α) = 0
+by [25, Theorem 1.5(3)]. In contrast, for e−2β(α)/3 < λ < 1 it is not homogeneous, and for
+e−β(α)/3 < λ < 1 it even fails the Parreau–Widom condition [4, Theorem 3]. The uniform
+transport conclusion holds throughout both ranges.
+Finitely many gaps. Here finite-gap means a two-sided reflectionless Jacobi matrix with
+a(n) > 0 and spectrum e = ⋃︁r j=0[E2j, E2j+1], E0 < ··· < E2r+1. Write Ω for the closure
+of its translates in the uniform norm on the two coefficient sequences. Use normalized Haar
+measure on this hull to define k.
+Theorem 9.6. For every ω ∈ Ω there are bounded self-adjoint operators Vω, Kω on ℓ2(Z) such
+that
+A = Vω + i[Jω, Kω], UVωU−1 = diag(v,−v), v = 1/(πk′)
+in the representation of Proposition 4.1 on the open bands. The kernel of Vω is trivial. With C
+depending only on the band edges, for t ̸= 0,
+⃦⃦⃦⃦ 1 t ∫︂ t 0 U ∗ s AUs ds − Vω ⃦⃦⃦⃦ ≤ C |t|, ⃦⃦⃦⃦ 1 t U ∗ t XUtf − Vωf ⃦⃦⃦⃦ ≤ ∥Xf∥ + C∥f∥ |t| (f ∈ D(X)).
+The first estimate is in operator norm. Its error is o(1/|t|) only for constant coefficients. The
+entries of Kω decay exponentially in the distance to the diagonal. In particular every nonzero
+f ∈ D(X) exhibits strong ballistic transport for every reflectionless Jacobi matrix with spectrum
+e.
+Proof. Band data. We use the finite-gap formulas of Teschl [33, (1.100), Theorem 8.10, (8.64)–
+(8.66), Theorem 8.17 and (9.28), (9.48)]. The coefficients are quasi-periodic. The bounds on a
+and 1/a in (9.28), (9.48) are uniform over the compact Dirichlet torus. Thus the hull is a compact
+abelian group with the shift a translation by a generator (take the closure of the cyclic group
+=== page 23
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 23
+of phases and divide by the common stabilizer of the coefficients). Put R(z) = ∏︁2r+1 j=0 (z − Ej),
+w =
+√
+R ∼ zr+1 at infinity. With this sign of the root,
+gn(z) = G(n, n; z) = −Pn(z)/w(z), hn(z) = 2a(n)G(n, n + 1; z) − 1 = −Hn(z)/w(z).
+Here Pn is monic with one zero in each closed gap [E2j−1, E2j], 1 ≤ j ≤ r, and Hn is real
+monic of degree r + 1. These identities pass from translates to the hull: interpolate at fixed
+nonreal points, using norm continuity of the resolvent. The polynomial coefficients at site n
+are continuous functions of T nω. They are bounded in terms of the edges alone by the same
+interpolation, since ∥Jω∥ = maxe |E|. All diagonal spectral measures are absolutely continuous
+on the bands by inversion, with no mass elsewhere (the endpoint singularities are at worst inverse
+square roots).
+In what follows take upper boundary values on the band interiors. Then gn = idn with
+dn = |Pn|/
+√︁
+|R| > 0, and hn is purely imaginary. The right and left Weyl ratios at n are
+respectively
+ρn = 1 + hn 2a(n)gn , hn − 1 2a(n)gn = ρn
+by the Green kernel and its Wronskian. On any compact interval K inside one band, dn, ρn
+and their reciprocals are bounded with all energy derivatives, uniformly in n, ω: the gap zeros
+stay away from K and | Im ρn| = 1/(2a(n)dn). Take φ(0) = √d0 and φ(n + 1) = ρnφ(n). Then
+W (φ, φ) = i at zero and hence everywhere, giving |φ(n)|2 = dn. The Green kernel now gives
+Proposition 4.1 for every phase on the open bands with the Jacobi determinant −i/a(0) as in
+Theorem 8.1.
+Growth of the energy derivative. A dot denotes ∂E. Since (Jω − E) ˙φ = φ, the Wronskian
+identity gives
+Wn( ˙φ, φ) − Wn−1( ˙φ, φ) = dn, Wn( ˙φ, φ) = −i ˙φ(n) φ(n) + Bn, Bn = a(n)dn ˙ρn.
+Pairing instead with φ gives the cancellation ∑︁M j=L φ(j)2 = [a(j)φ(j)2 ˙ρj]M L−1. For the velocity
+we use the first pairing. Put S0 = 0, Sn − Sn−1 = dn for all n, so S−1 = −d0. Then
+(10) ˙φ(n) φ(n) = iSn + Dn, Dn = ˙φ(0) φ(0) + i(B0 − Bn).
+On each compact subinterval of a band, Dn is uniformly bounded.
+A bounded polynomial primitive. Let P∗ =
+∫︁
+Ω P0 dµ, a monic polynomial of degree r. Averag-
+ing the diagonal measures gives m = πk′ = iP∗/w on each open band. Each closed gap contains
+a zero of P∗ by the alternating signs. No endpoint of a gap can be a zero: all P0 have the same
+weak sign there, so a zero of the average would by continuity and full support be a zero at every
+site. This contradicts dndn+1 ≥ 1/(4a(n)2) from the Wronskian as the endpoint is approached.
+Thus all r zeros lie in open gaps.
+Define polynomials Qn of degree at most r − 1 by
+Q0 = 0, Qn − Qn−1 = Pn − P∗, Sn = nm + iQn/w.
+We claim their coefficients are bounded uniformly, even over the entire isospectral torus. For
+r = 0 they vanish. For r > 0 fix a point E inside a band. The Baker–Akhiezer formula [33,
+(9.16), (9.20)–(9.26), (9.29)–(9.31)] gives locally, on the right Weyl sheet,
+φ(n, E)
+φ(0, E) = C(n, 0)θ(z(p, n)) θ(z(p, 0)) exp(n Λ(p)), Λ(p) = ∫︂ p p0 ˆ︁ω∞+,∞−,
+where p lies over E and C(n, 0) is independent of E. The logarithmic derivative of the theta
+quotient is bounded independently of n and the initial divisor. Indeed, in z(p, n) the divisor
+=== page 24
+24 RONNIE DICKSON
+translates on the real torus of [33, Lemma 9.1]. The imaginary part of the Abel sum is fixed
+by (9.26) there, and real parts can be reduced modulo integers by theta periodicity. On this
+compact set the theta factors stay away from zero by (9.23) there, since all divisor points lie
+over closed gaps. The derivative of the Abel map at p is independent of the divisor.
+Consequently (10) gives iSn = n ˙Λ+OE(1). Averaging over the hull and dividing by n → +∞
+identifies ˙Λ = im. In particular P∗ depends only on the edges. For all n ∈ Z this gives
+Qn(E) = OE(1). Interpolation at r fixed distinct interior energies proves the claim. This step
+requires no derivative bound at the edges.
+The correction. Suppress ω and define a real finite-band operator L by
+(Lf)(n) =
+[︁
+( 1 2H′ n − Qn)(J)f ]︁ (n) − a(n) [︁ P ′ n(J)f ]︁ (n + 1).
+Primes denote polynomial derivatives and in both terms the coefficients are those at n. The
+coefficient bounds above give a common norm bound for L. We first compute on the formal
+solutions at interior energies, where all rows are finite. Since ρn = (Hn − w)/(2a(n)Pn) and
+dn = iPn/w,
+v = −iw/P∗, vBn = H′ n − ˙w − 2a(n)ρnP ′ n 2P∗ .
+Substitute in (10), using vSn = n + Qn/P∗. This yields
+Lφ = P∗
+(︁
+Xφ + iv ˙φ + c(E)φ
+)︁
+, c(E) = ˙w 2P∗ − iv ˙φ(0) φ(0) + vB0.
+Here the scalar c(E) is independent of the site and disappears on applying J − E. Using
+(J − E) ˙φ = φ once more we obtain
+(︁
+AP∗(J) − i[J, L]
+)︁
+φ = P∗vφ.
+The operator on the left has purely imaginary entries, so the conjugate solution has eigenvalue
+−P∗v. These row identities imply the bounded operator identity
+AP∗(J) − i[J, L] = VωP∗(J).
+Indeed, apply U to the adjoint of the left side acting on a finitely supported vector and move
+the finite sums onto the two solutions. The multipliers are real, and v is bounded and positive
+on band interiors by its formula and the gap location of the zeros of P∗.
+Now P∗(J) has a bounded inverse with norm depending only on e. Multiply on the right by
+this inverse and take the self-adjoint part to get the asserted decomposition with
+Kω = 1 2 (︁ LP∗(J)−1 + P∗(J)−1L∗)︁ .
+Since Vω commutes with J, integration gives ∫︂ t
+0
+U ∗ s AUs ds = tVω + U ∗ t KωUt − Kω.
+This proves the estimates with C = 2 supω ∥Kω∥, by the position identity on D(X) in
+Lemma 5.2(ii). The bounds used for this supremum apply to every initial divisor for the given
+edges. To see the exponential decay, take M > maxe P 2 ∗ and expand
+P∗(J)−1 = P∗(J) M ∑︂ j≥0 (︁ I − P∗(J)2/M )︁j.
+The summands decay geometrically in norm and their bandwidths grow at most linearly. Mul-
+tiplication by the finite-band L preserves exponential decay.
+Sharpness. Write Y (t) = U ∗ t KωUt − Kω. If the first error is o(1/|t|) as t → +∞, then
+∥Y (t)∥ → 0. But Y (t + s) − Y (t) = U ∗ t Y (s)Ut, hence Y (s) = 0 for every s. Differentiating
+=== page 25
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 25
+at zero gives A = Vω, so [J, A] = 0. Its (n, n) and (n, n + 1) entries are 2i(a(n − 1)2 − a(n)2)
+and ia(n)(b(n) − b(n + 1)), respectively. Positivity of a forces both coefficients to be constant.
+Conversely constant coefficients give [J, A] = 0 and the averaged current is exact. The same
+argument works as t → −∞. □
+The line. Now let H = −d2/dx2 + q on L2(R) with q a real bounded algebro-geometric
+potential [17, Remark 1.24] and σ(H) = ⋃︁r−1 j=0[E2j, E2j+1] ∪ [E2r,∞), E0 < ··· < E2r. Put
+R(z) = ∏︁2r i=0(z − Ei) and A = −2i d/dx. By Corollary 9.5(c) the conclusions of Theorem 7.1
+hold for every such q. Here the error is explicit, and the velocity is an algebraic function of two
+commuting differential operators.
+Theorem 9.7. There are a monic polynomial F∗ of degree r, depending only on the band edges
+and with one zero in each open gap, a formally symmetric differential operator P of order 2r +1
+with bounded coefficients, and a bounded self-adjoint operator K on L2(R) such that
+[P, H] = 0, P2 = R(H), V = 2P F∗(H)−1,
+U ∗ t (X + K)Ut = X + K + tV on H1(R) ∩ D(X), t ∈ R.
+Consequently, with C depending only on the band edges, for t ̸= 0
+⃦⃦⃦⃦ 1 t ∫︂ t 0 U ∗ s AUsf ds − Vf ⃦⃦⃦⃦ ≤ C∥f∥ |t| , ⃦⃦⃦⃦ 1 t U ∗ t XUtf − Vf ⃦⃦⃦⃦ ≤ ∥Xf∥ + C∥f∥ |t|
+for f ∈ H1(R) and f ∈ H1(R) ∩ D(X), respectively. The constant C in the first estimate can
+be replaced by a function of t tending to zero only if q is constant.
+For one gap K is the real part of
+(︁∫︁ x
+0 (µ∗ − µ) dy − d/dx
+)︁
+(H − µ∗)−1, where µ(x) is the
+zero of the diagonal Green’s function in the gap and µ∗ its mean. The reason for the bounded
+correction is that X +K acts on the waves as −iv ∂E up to a scalar, the generator of translations
+in quasimomentum. The position X itself differs from this only by the motion of the zeros µj,
+which go around the gaps with fixed mean frequencies.
+Proof. The zeros. For r = 0 take F∗ = 1, P = A/2 and K = 0 since q = E0. Suppose
+r ≥ 1. The diagonal Green’s function is iF/(2w) with w2 = R and F (z, x) = ∏︁r j=1(z − µj(x)),
+µj(x) ∈ [E2j−1, E2j], where
+(11) 1 2F Fxx − 1 4F 2 x − (q − z)F 2 = R, q = ∑︂
+i
+Ei − 2
+∑︂
+j
+µj.
+The µj move on circles that cover the gaps twice [17, (1.13), (1.66), (1.83) and Remark 1.24].
+Write µj = 1 2(E2j−1 + E2j) + 1 2(E2j − E2j−1) cos αj. By (11) at z = µj the Dubrovin equations
+are, after a choice of orientation of each circle,
+(12) α′ j = 2
+√︁
+mj(µj)∏︁
+k̸=j |µj − µk|, mj(µ) =
+∏︂
+i̸=2j−1,2j
+|µ − Ei|.
+This is a smooth vector field on a torus, with components bounded above and below by positive
+constants depending only on the edges. Hence q, the coefficients of F and all their x-derivatives
+are bounded in absolute value in terms of the edges.
+Bounded primitives. Let f be holomorphic near the closed gaps. The sign of ∏︁ k̸=j(µj − µk)
+is fixed, so by (12)
+r∑︂
+j=1
+f(µj)∏︁
+k̸=j(µj − µk) = d dx r∑︂ j=1 Φj(αj), Φj(α) = ± ∫︂ α 0 f(µj(β)) 2 √︁ mj(µj(β)) dβ,
+=== page 26
+26 RONNIE DICKSON
+and Φj(α) − cj(f)α is periodic. For f = µi, 0 ≤ i < r, the left side is 1 if i = r − 1 and zero
+otherwise. The matrix (cj(µi)) is invertible: a real polynomial of degree less than r in its left
+kernel would have mean zero against a positive weight over each of the r gaps, hence r zeros.
+Thus αj(x) = αj(0) + κjx + O(1) with κj depending only on the edges. For f = 1/(z − µ) the
+left side is 1/F (z, x) by partial fractions. Therefore
+(13)
+∫︂ x
+0
+dy
+F (z, y) = Λ(z)x + O(1)
+uniformly for z in compact sets away from the closed gaps, and by Cauchy’s estimate the same
+holds after differentiation in z.
+Derivative of the waves. On the interior of a band take w real with the sign of F , and put
+d = F 2w > 0, φ = √ d exp (︂ iw ∫︂ x 0 dy F )︂ , ρ = φx φ = Fx/2 + iw F .
+By (11) these solve Hφ = Eφ, with φφx − φxφ = i. They are the waves of Theorem 7.1. A dot
+denotes ∂E. Since (H − E) ˙φ = φ, the Wronskian φ ˙φx − ˙φφx = d ˙ρ + i ˙φ/φ has derivative −d.
+Hence
+(14) ˙φ φ = i 2w ∫︂ x 0 F dy + i d ˙ρ + c1(E).
+By (13) the left side is i ∂E(wΛ) x+O(1), and d ˙ρ is bounded. So
+∫︁ x
+0 F (E, y) dy = 2w ∂E(wΛ) x+
+O(1) at each interior energy. Interpolation in E gives a monic polynomial F∗ of degree r
+depending only on the edges, and a polynomial Q(x,·) of degree at most r − 1 with
+∫︂ x
+0
+F (z, y) dy = xF∗(z) + Q(x, z),
+whose coefficients are bounded in x in terms of the edges. At the two ends of a gap F has weakly
+opposite signs, and its means there are not zero because (12) keeps αj moving. So F∗ has a zero
+in each open gap, and v = 2w/F∗ > 0 on the open bands. This is the speed 1/(πk′), since πk′
+is the mean of d.
+The correction. Differentiate ρF = Fx/2 + iw in E and multiply (14) by −ivF∗φ. Writing
+F (z, x) = ∑︁r j=0 fj(x)zj and placing powers of H on the right, put
+L = Q(x, H) +
+r∑︂
+j=1
+j
+(︃
+1
+2f ′ j(x) − fj(x) d dx )︃ Hj−1, M = XF∗(H) + L.
+Then Mφ = F∗(E)
+(︁
+−iv ˙φ + c(E)φ
+)︁
+with a scalar c(E). Applying H − E gives
+(15) 2Pφ = 2wφ, 2P := i[H, M] = AF∗(H) + i[H, L].
+The order of L is at most 2r − 1, so P has order 2r + 1. Its coefficients are bounded and purely
+imaginary, hence Pφ = −wφ. The differential operators [P, H] and P2−R(H) annihilate φ(·, E)
+for all E in a band and therefore vanish. Pairing the formal adjoint P† on C∞ c (R) with the waves
+shows that it is multiplication by ±w in the representation U. So it is symmetric, and P † = P.
+Thus 2P = VF∗(H) on H2r+1(R).
+By the location of its zeros F∗(H) has a bounded inverse from L2 to H2r, with norm controlled
+by the edges. So ˜︁K = LF∗(H)−1 is bounded on L2 with such a bound and maps H2 to H3,
+and (15) gives A + i[H, ˜︁K] = V on H2(R). Let K = 1 2( ˜︁K + ˜︁K∗). As A and V are symmetric,
+i[H, K] = V − A as a form on H2(R). Integration along the evolution gives
+∫︂ t
+0
+U ∗ s AUsf ds = tVf − (︁ U ∗ t KUt − K )︁ f,
+=== page 27
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 27
+first for f ∈ H2(R) and then for f ∈ H1(R), where A and V are bounded into L2 and Us is
+uniformly bounded. The position identity on H 1(R) ∩ D(X) in the proof of Theorem 7.1 gives
+the rest, with C = 2∥K∥.
+Sharpness. If Y (t) = K − U ∗ t KUt tends to zero in norm along t → +∞ or t → −∞, then
+Y ≡ 0 as in Theorem 9.6. Hence A = V on H2(R) and 0 = [H, A] = 2iq′. □
+By [17, (1.18)] and (15), iP is the operator P2r+1 of the Lax pair of the stationary KdV
+hierarchy. The same is true on the lattice: in Theorem 9.6 the operator VωP∗(Jω) is a finite dif-
+ference operator that commutes with Jω, and its square is −R(Jω). In both cases the asymptotic
+velocity is a commuting operator of the hierarchy divided by a polynomial in the Hamiltonian,
+whose zeros are the critical points of the quasimomentum in the gaps.
+Infinitely many gaps. Write
+Yω(t) =
+∫︂ t
+0
+U ∗ s AUs ds − tVω.
+This is a bounded operator for each t and equals U ∗ t XUt − X − tVω on D(X). For the initial
+state δ0 it measures the entire error in the linear approximation to the Heisenberg position.
+Theorem 9.8. Let Jω be a lattice family as in Theorem 9.1 with purely absolutely continuous
+spectrum at every phase, and let Σ be the common closed spectrum. If Σ has infinitely many
+gaps, then at every phase
+lim
+T→∞
+1
+T
+∫︂ T
+0
+∥Yω(t)∥ dt = +∞.
+Thus among reflectionless Jacobi matrices with homogeneous spectrum, the averaged current has
+error O(1/t) in operator norm if and only if there are finitely many gaps.
+If Σ is a Cantor set, then
+(16) lim
+T→∞
+∫︂
+Ω
+MT (ω) dµ(ω) = +∞, MT (ω) = 1 T ∫︂ T 0 ∥Yω(t)δ0∥2 dt.
+Both divergence limits above hold uniformly in the starting time if [0, T ] is replaced by [s, s + T ].
+Moreover lim supT→∞ MT (ω) = +∞ on a dense Gδ set of phases. These conclusions apply to
+the almost Mathieu operator for every irrational frequency and 0 < |λ| < 1.
+Proof. A spectral cut. Minimality gives the same closed spectrum at all phases. Translates are
+unitarily equivalent and their strong limits have spectrum contained in the same closed set by
+continuous functional calculus. Interchange the phases for equality. Cut Σ at finitely many
+points of its open gaps. For a nonempty piece I between successive cuts (allowing exterior
+pieces) write P = PI = 1I(J) and
+α(I) = sup
+ω∈Ω
+⟨δ0, PI(Jω)δ0⟩, b(I) = α(I)−2 − 1 12 .
+By translation every diagonal entry of P is at most α(I). Uniformly as diam I → 0, α(I) → 0.
+Otherwise take converging subsequences of phases and points in the shrinking pieces. Weak
+convergence of the diagonal measures would give an atom at the limiting point, by testing with
+continuous functions equal to one near that point.
+The projection P preserves D(X) and [X, P ] is bounded uniformly in phase for each fixed
+cut. Indeed P is a smooth compactly supported function of J, and the Fourier formula applies
+since ∥[X, Us]∥ ≤ |s|∥A∥. Put C = (1 − P )XP , a bounded operator. We claim
+(17) ∥C∥2 ≥ b(I), ∥[X, P ]δ0∥2 ≥ b(I)⟨δ0, P δ0⟩.
+=== page 28
+28 RONNIE DICKSON
+For any unit vector ψ ∈ P ℓ2(Z) ∩ D(X), |ψ(n)|2 ≤ α(I) by Cauchy–Schwarz. Spread each
+such mass uniformly over the unit interval centered at n. Among probability densities bounded
+by α(I) the least second moment about x is 1/(12α(I)2), obtained by filling the interval of
+length 1/α(I) centered at x, since any displaced mass is farther away. Spreading adds 1/12 to
+the second moment, so ∥(X − x)ψ∥2 ≥ b(I). Apply this first to a normalized eigenvector of
+P XP on P ℓ2(Z) with eigenvalue x. Such a vector exists because X − C − C∗ is a bounded
+self-adjoint perturbation of X, hence self-adjoint with compact resolvent, and is reduced by P .
+Then (X − x)ψ = Cψ. For the second inequality take x = 0 and normalize P δ0 when it is
+nonzero.
+Write ⟨·⟩s,T for the time average on [s, s + T ]. If I is separated from the remaining spectrum
+by distance at least ∆ > 0, then, suppressing phase,
+(18) (1 − P )Y (t)P = U ∗ t CUt − C, ⃦⃦⟨U ∗ t CUt⟩s,T ⃦⃦ ≤ 2 √ 2 T ∆ ∥C∥.
+The identity follows since V commutes with P . Split the complement into its upper and lower
+parts. For an upper block C+ the integral D =
+∫︁ ∞
+0 e−sJ+C+esJI ds converges in norm by the
+gap and satisfies J+D − DJI = C+, with J+, JI the corresponding restrictions. Integrate the
+derivative of U ∗ t DUt after extending the block by zero. Since ∥D∥ ≤ ∥C+∥/∆, the averaged
+upper block has norm at most 2∥C+∥/(T ∆). For a lower block reverse the signs and negate the
+integral. The two ranges are orthogonal, giving (18). Thus
+⟨︁
+∥Y (t)∥
+⟩︁
+s,T ≥
+(︄
+1 − 2
+√
+2
+T ∆
+)︄
++
+√︁
+b(I).
+With infinitely many gaps there are nonempty pieces of arbitrarily small diameter, by taking two
+distinct gaps arbitrarily close together. This proves the first assertion and, with Theorem 9.6,
+the equivalence.
+A single initial site after phase averaging. For bounded measurable covariant families put
+τ(B) =
+∫︁
+Ω⟨δ0, Bωδ0⟩ dµ and ∥B∥2 2,τ = τ(B∗B). Covariance means that shifting the phase trans-
+lates both matrix indices. To verify traciality of τ, expand the product at (0, 0), translate each
+term by its summation index using invariance of µ, and reverse the index. Cauchy–Schwarz jus-
+tifies summation. All the bounded families used here are covariant, including Y (t) by the strong
+current limit, and [X, P ] since the translated position differs by a scalar. For the related use of
+the trace with currents and spectral functions see Schulz-Baldes and Bellissard [29, Section 2.7,
+(19)].
+Let Q project onto a nonempty piece of Σ, possibly all of Σ. Subdivide that piece by further
+gap cuts with projections Pi. Take ∆ > 0 no larger than the separation of any piece Ii from
+its complement in Σ. In ∥ · ∥2,τ the bound in (18) holds with 2 in place of 2
+√
+2. Indeed
+∥BCD∥2,τ ≤ ∥B∥∞∥C∥2,τ∥D∥∞ by traciality, where the outer norms are uniform operator
+bounds. Thus the same integral estimate applies using exponentials on the respective spectral
+blocks, and the squared norms of the upper and lower blocks add.
+Put cT = (1 − 2/(T ∆))+. By traciality ∥Y Q∥2 2,τ = ∑︁ i ∥Y Pi∥2 2,τ. Dropping the part of each
+Y Pi in the range of Pi and using (18) gives
+⟨︁
+∥Y (t)Q∥2 2,τ ⟩︁ s,T ≥ ∑︂
+i
+⟨︁
+∥(1 − Pi)Y (t)Pi∥2 2,τ ⟩︁ s,T
+≥ 2cT
+∑︂
+i
+∥(1 − Pi)XPi∥2 2,τ = cT ∑︂
+i
+∥[X, Pi]∥2 2,τ
+≥ cT τ(Q) min i b(Ii).
+=== page 29
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 29
+Indeed the two squares from the difference in (18) have equal trace, and the averaged cross
+term is controlled by the preceding estimate and Cauchy–Schwarz. The two blocks of [X, Pi]
+are negatives of one another’s adjoints. The last bound is (17). Here τ(Q) > 0 since otherwise
+all its diagonal entries vanish almost surely by covariance, contradicting Q ̸= 0. For a Cantor
+spectrum the mesh can be made arbitrarily small by choosing finitely many gap cuts. First let
+T → ∞ at fixed cuts, then refine. The lower bound diverges uniformly in s. For Q = 1 this
+proves (16).
+A dense Gδ set of phases. Each MT is continuous by strong continuity of Vω in Theorem 9.1.
+Suppose on some nonempty open set O that MT ≤ L for all T ≥ 1. Take d ≥ 1 and ω0 ∈ O with
+T dω0 ∈ O, writing T for the base transformation. Thus on a neighbourhood of ω0 the same
+time-mean bound holds at both sites 0, d by covariance.
+The recurrence gives δd = pω(J)δ1 + qω(J)δ0 with coefficients continuous in phase and pω of
+degree d − 1 with nonzero leading coefficient. Choose a nonempty piece of the Cantor spectrum
+away from the finitely many zeros of pω0 and denote its projection by Q. On a smaller open
+neighbourhood O′ the polynomials pω are bounded away from zero on this piece. Hence
+Qδ1 = gω(J)δd − (gωqω)(J)δ0,
+where gω is a smooth cutoff divided by pω, equal to 1/pω on the piece and zero on the remaining
+spectrum. Use a fixed cutoff supported where the denominator stays away from zero, so all
+derivatives are uniformly bounded.
+For any such spectral multiplier F , [Y (t), F ] = U ∗ t [X, F ]Ut − [X, F ] is uniformly bounded,
+by the same Fourier estimate as for P . We may therefore move the multipliers past Y (t)
+at bounded cost. The time means of ∥Y (t)Qδj∥2 for j = 0, 1 are uniformly bounded on O′.
+The Jacobi recurrence in both directions gives the same for each fixed j ∈ Z by polynomial
+multipliers. Finitely many translates of O′ cover Ω by minimality. Thus the bound for j = 0
+holds on all of Ω by covariance, contradicting the divergence just proved for Q. Consequently
+the closed sets {supT≥1 MT ≤ L} have empty interior. Baire’s theorem and boundedness on
+bounded time intervals prove the assertion.
+Finally, in the stated almost Mathieu case Corollary 9.5(b) applies and the spectrum is a
+Cantor set by Avila and Jitomirskaya [3, Main Theorem]. □
+The line.
+Theorem 9.9. Let Hω be a line family as in Theorem 9.1 with purely absolutely continuous
+spectrum in an open interval I at every phase, and Pω = 1I(Hω). Suppose the common spectrum
+has open gaps accumulating inside I or escaping to +∞ in I. This includes any infinite family
+of gaps when I = R. Accumulation from within I at a finite endpoint e also suffices if no phase
+has an eigenfunction in D(X) at e, or if
+∫︁
+Z∩(e−1,e+1) |E − e|−1 dE = ∞. On Dω = H1 ∩ PωL2
+with the H1 norm put Yω(t) = ∫︁ t 0 U ∗ s AUs ds − tVω. Then
+lim
+T→∞
+inf
+ω∈Ω, s∈R
+1
+T
+∫︂ s+T
+s
+∥Yω(t)∥Dω→L2 dt = +∞.
+Proof. Let J be a nonempty bounded spectral piece in I cut out by gaps, ∆ its distance to the
+rest, P = 1J(H) and B = (1 + supω ∥Vω∥∞ + sup J)1/2. Then ∥P f∥H1 ≤ B∥f∥ by the energy
+form. Conjugating H by eiuX shifts momentum by a constant, giving a polynomial from H 2 to
+L2. Hence the conjugated Riesz projection is norm differentiable by the resolvent formula. In
+particular P preserves D(X) (by differentiating on that domain) and C = (1 − P )XP extends
+boundedly with ∥C∥ = ∥[X, P ]∥.
+=== page 30
+30 RONNIE DICKSON
+The position identity on P D(X) and commutation of V with P give (18) also here. Indeed the
+upper block integral there still converges by the gap, and testing against vectors in the domain
+of the upper restriction justifies both differentiations in the weak sense. Thus
+B
+⟨︁
+∥Y (t)∥Dω→L2
+⟩︁
+s,T ≥
+(︄
+1 − 2
+√
+2
+T ∆
+)︄
+∥C∥.
+It suffices to make ∥C∥/B arbitrarily large uniformly in phase, fixing the cut before taking T
+large.
+Gaps accumulating at finite energy e. Take nonempty pieces J ⊂ I between pairs of these
+gaps with J ⊂ [e − r, e + r], r ↓ 0. The self-adjoint operator X − C − C∗ on D(X) reduces P .
+Thus there are unit vectors f ∈ P D(X) with ∥(X − b)f∥ ≤ ∥C∥ + ϵ for some real b, by taking
+approximate eigenvectors of its restriction at any spectral point b.
+If ∥C∥ stays bounded along a sequence of cuts and phases, translate such vectors by their
+centers b and pass to convergent translated phases. The vectors are bounded in H 2 by the energy
+cutoff and tight by their second moments. Local compactness gives a subsequence converging
+strongly in L2 to a unit vector in D(X). Since ∥(H − e)f∥ ≤ r before translation and the
+translated potentials converge locally uniformly, the limit is an eigenfunction at e. This is
+impossible inside I and also under the stated endpoint exclusion.
+For a quantitative estimate let g(z) = Gω(x, x; z) and Me = supω,x |g(e + i)| < ∞ by phase
+continuity at nonreal energy and translation. Write aJ for the supremum of |f(x)|2 over phases,
+points and unit vectors in ran P . For 0 < r < 1,
+1√
+12∥C∥ ≤ aJ ≤ 2Me exp
+(︃
+−1 2 ∫︂ Z−e |u| (︃ 1 u2 + r2 − 1 u2 + 1 )︃ du )︃ .
+Indeed the least second moment about b for a probability density bounded by aJ is 1/(12a2 J), by
+filling the centered interval of length 1/aJ. Apply this to the approximate eigenvectors above.
+For the other bound the squared norm of point evaluation on ran P is the diagonal spectral
+mass of J, at most 2r Im g(e + ir) by the Poisson kernel. As in the atom criterion of Poltoratski
+and Remling [26, Theorem 1.2 and Lemma 2.4], ξ = arg g(· + i0)/π lies in [0, 1] and equals 1/2
+almost everywhere on Z by reflectionlessness. The exponential Herglotz representation gives
+log |g(e + ir)| |g(e + i)| = ∫︂ R ξ(e + u) u (︃ 1 u2 + r2 − 1 u2 + 1 )︃ du.
+The maximum without the constraint on Z is log(1/r), attained for ξ(e + u) = 1u>0. Fixing
+ξ = 1/2 on Z costs half the absolute kernel integral there, as claimed. Thus the logarithmic
+divergence in the statement suffices by monotone convergence.
+Gaps escaping to infinity. Fix a in a gap in I and cut out the spectrum between a and a
+higher gap point k2 ∈ I. Fix η > 0. Approximate Vω within η/16 uniformly by real smooth p
+with p, p′ bounded uniformly in phase by mollification, using uniform continuity of the sampling
+along the compact flow. For a unit χ ∈ C∞ c (R) take L = k2 and f±(x) = L−1/2χ(x/L)eiθ±(x)
+with θ±(0) = 0 and θ′ ± = k + (±η − p)/(2k). For large k,
+∥(H − k2 ∓ η)f±∥ ≤ η 16 + (η + ∥p∥∞)2 4k2 + ∥p′∥∞ 2k + Oχ(k/L + L−2) ≤ η 4.
+Since k2 − η − a > η eventually, ∥P f+∥,∥(1 − P )f−∥ ≤ 1/4. Since f+ = eiηX/kf−,
+7
+8 ≤ ∥P f−∥2 − ∥P f+∥2 ≤ ∥P − e−iηX/kP eiηX/k∥ ≤ η k ∥C∥.
+Now B ≤ k + O(k−1) and η was arbitrary. □
+=== page 31
+BALLISTIC TRANSPORT FOR ERGODIC SCHR ¨ODINGER AND JACOBI OPERATORS 31
+10. Numerical tests
+The script spectral/checks/check schrodinger velocity.py tests Lemma 3.1, Theo-
+rem 3.5 and Theorem 1.1 on three examples. The free operator is a closed form. A period-three
+potential is the case where the theorem holds for every phase, and where the asymptotic velocity
+is known from Bloch theory [1, 9]; the test compares the prediction phase by phase with direct
+evolution. The almost Mathieu operator with coupling λ = 0.5 is the subcritical example in
+Corollary 9.5(b). Here the test is pathwise, for single phases, with the velocity taken from
+periodic approximants. Two numerical traps: the spacing of the eigenvalues of a truncated
+chain is a biased estimator of k′ (boundary states sit in the gaps), and phases must be sampled
+over [0, 1), not over [0, 1/p), when averaging an approximant of period p.
+Acknowledgments
+This note was produced with AI models: Anthropic’s Claude and OpenAI’s ChatGPT/Codex
+did the literature search, the computations and the check scripts, found and wrote the proofs,
+and drafted the text; they also reviewed each other’s work. Each result was checked by computer,
+by exact or interval arithmetic where possible and otherwise numerically. The author directed
+the work and takes responsibility for any errors, but does not claim the expertise of a working
+research mathematician; independent expert review has not yet taken place.
+References
+[1] J. Asch and A. Knauf, Motion in periodic potentials, Nonlinearity 11 (1998), 175–200, arXiv:cond-
+mat/9710169.
+[2] A. Avila, The absolutely continuous spectrum of the almost Mathieu operator, arXiv:0810.2965 (2008).
+[3] A. Avila and S. Jitomirskaya, The Ten Martini Problem, Ann. of Math. 170 (2009), 303–342.
+[4] A. Avila, Y. Last, M. Shamis and Q. Zhou, On the abominable properties of the almost Mathieu operator
+with well approximated frequencies, arXiv:2110.07974v2 (2023).
+[5] A. Avila, Y. Last and B. Simon, Bulk universality and clock spacing of zeros for ergodic Jacobi matrices with
+absolutely continuous spectrum, Anal. PDE 3 (2010), 81–108.
+[6] J. Breuer, E. Ryckman and B. Simon, Equality of the spectral and dynamical definitions of reflection, Comm.
+Math. Phys. 295 (2010), 531–550; arXiv:0905.3724.
+[7] D. Damanik and S. Tcheremchantsev, Power-law bounds on transfer matrices and quantum dynamics in one
+dimension, arXiv:math-ph/0206025.
+[8] D. Damanik, Lyapunov exponents and spectral analysis of ergodic Schr¨odinger operators: a survey of Kotani
+theory and its applications, in: Spectral Theory and Mathematical Physics: a Festschrift in Honor of Barry
+Simon’s 60th Birthday, Proc. Sympos. Pure Math. 76, Part 2, Amer. Math. Soc., Providence, RI, 2007,
+539–563; arXiv:math-ph/0605054.
+[9] D. Damanik, M. Lukic and W. Yessen, Quantum dynamics of periodic and limit-periodic Jacobi and block
+Jacobi matrices with applications to some quantum many body problems, Comm. Math. Phys. 337 (2015),
+1535–1561, arXiv:1407.5067.
+[10] D. Damanik, T. Malinovitch and G. Young, What is ballistic transport?, J. Spectral Theory 16 (2026),
+995–1032; arXiv:2403.19618 (2024).
+[11] P. Deift and B. Simon, Almost periodic Schr¨odinger operators. III. The absolutely continuous spectrum in
+one dimension, Comm. Math. Phys. 90 (1983), 389–411.
+[12] R. Dickson, Self-adjoint differential operators of odd order: trace formulas, absolutely continuous spectrum
+and ergodic coefficients, draft, 2026.
+[13] L. H. Eliasson, Floquet solutions for the 1-dimensional quasi-periodic Schr¨odinger equation, Comm. Math.
+Phys. 146 (1992), 447–482.
+[14] A. Cai, H. Lv and Z. Wang, Quantitative reducibility of Ck quasi-periodic cocycles, arXiv:2403.09132 (2024).
+[15] J. Fillman, Ballistic transport for limit-periodic Jacobi matrices with applications to quantum many-body
+problems, Comm. Math. Phys. 350 (2017), 1275–1297.
+[16] L. Ge and I. Kachkovskiy, Ballistic transport for one-dimensional quasiperiodic Schr¨odinger operators, Comm.
+Pure Appl. Math. 76 (2023), 2577–2612; arXiv:2009.02896.
+=== page 32
+32 RONNIE DICKSON
+[17] F. Gesztesy and H. Holden, Soliton Equations and Their Algebro-Geometric Solutions. Vol. I: (1 + 1)-
+Dimensional Continuous Models, Cambridge Stud. Adv. Math. 79, Cambridge Univ. Press, 2003.
+[18] F. Gesztesy and P. Yuditskii, Spectral properties of a class of reflectionless Schr¨odinger operators,
+arXiv:math/0603103 (2006).
+[19] F. Gesztesy and M. Zinchenko, Local spectral properties of reflectionless Jacobi, CMV, and Schr¨odinger
+operators, arXiv:0803.3177 (2008).
+[20] M. Gomez Solis, Two-scale band geometry and ballistic transport for limit-periodic Schr¨odinger operators,
+arXiv:2611.01303 (2026).
+[21] R. Han and M. Gomez Solis, On the ballistic transport for limit-periodic Jacobi matrices, arXiv:2509.16787
+(2025).
+[22] I. Kachkovskiy, On transport properties of isotropic quasiperiodic XY spin chains, Comm. Math. Phys. 345
+(2016), 659–673; arXiv:1505.07150.
+[23] I. Kachkovskiy, On the relation between strong ballistic transport and exponential dynamical localization,
+arXiv:2001.01314 (2020).
+[24] S. Kotani and B. Simon, Stochastic Schr¨odinger operators and Jacobi matrices on the strip, Comm. Math.
+Phys. 119 (1988), 403–429.
+[25] M. Leguil, J. You, Z. Zhao and Q. Zhou, Asymptotics of spectral gaps of quasi-periodic Schr¨odinger operators,
+arXiv:1712.04700v1 (2017).
+[26] A. Poltoratski and C. Remling, Reflectionless Herglotz functions and generalized Lyapunov exponents,
+arXiv:0805.4439.
+[27] C. Remling, The absolutely continuous spectrum of one-dimensional Schr¨odinger operators, arXiv:0710.4128
+(2007).
+[28] C. Remling, The absolutely continuous spectrum of Jacobi matrices, Ann. of Math. 174 (2011), 125–171.
+[29] H. Schulz-Baldes and J. Bellissard, Anomalous transport: a mathematical framework, arXiv:cond-
+mat/9706239 (1997).
+[30] B. Simon, Kotani theory for one dimensional stochastic Jacobi matrices, Comm. Math. Phys. 89 (1983),
+227–234.
+[31] M. Sodin and P. Yuditskii, Almost periodic Sturm–Liouville operators with Cantor homogeneous spectrum,
+Comment. Math. Helv. 70 (1995), 639–658.
+[32] M. Sodin and P. Yuditskii, Almost periodic Jacobi matrices with homogeneous spectrum, infinite-dimensional
+Jacobi inversion, and Hardy spaces of character-automorphic functions, J. Geom. Anal. 7 (1997), 387–435.
+[33] G. Teschl, Jacobi Operators and Completely Integrable Nonlinear Lattices, Math. Surveys Monogr. 72, Amer.
+Math. Soc., Providence, RI, 2000.
+[34] G. Young, Ballistic transport for limit-periodic Schr¨odinger operators in one dimension, J. Spectral Theory
+13 (2023), 451–489.
+[35] P. Yuditskii, On the Direct Cauchy Theorem in Widom domains: positive and negative examples,
+arXiv:1007.4901 (2010).
+[36] Z. Zhang and Z. Zhao, Ballistic transport and absolute continuity of one-frequency Schr¨odinger operators,
+Comm. Math. Phys. 351 (2017), 877–921; arXiv:1512.02195.
+[37] Z. Zhao, Ballistic transport in one-dimensional quasi-periodic continuous Schr¨odinger equation, J. Differential
+Equations 262 (2017), 4523–4566; arXiv:1604.00210.

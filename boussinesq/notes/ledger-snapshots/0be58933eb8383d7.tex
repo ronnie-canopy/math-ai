@@ -1,0 +1,79 @@
+% bsq_lax_iii_ergodic_density_of_states.tex Theorem 2.17 thm:velgapdos
+Assume $\inf\sigma(-3\partial^2-q_1)\ge0$ almost surely, in place of $q_1\le0$.
+Then $|\gamma(E_1)-\gamma(E_2)|\le21|E_1-E_2|^{1/3}$, and
+Theorems~\ref{thm:dosdimension}, \ref{thm:dospoint} and~\ref{thm:dospolar}
+hold with absolute constants.
+
+By Proposition~\ref{prop:ergodic}(iii) and Theorem~I.\ref{I-thm:velform},
+$|w'(E+iy)|\le3y^{-2/3}$. Join two real energies at distance $\delta$ by
+vertical segments of height $\delta$ and a horizontal one. The integral
+of this bound is $21\delta^{1/3}$, and Proposition~\ref{prop:thouless}(ii)
+gives the H\"older estimate.
+
+Free translates are handled as before, so fix a nonfree sample. Let
+$m=m_*$, $w$, $a=w'/w$ and $D=\partial-a$ be as in the proof of
+Theorem~I.\ref{I-thm:velform}. At a real energy normalize the two limiting
+solutions to one at zero and put $s=\operatorname{Re}(r_L-r_R)>0$. In the
+outward distance $t$ on either side, with $a$ reversed on the left,
+(I.\ref{I-eq:velsquare}) with $B=0$ gives for $Y=|u|^2$ and $F=Y'-3aY$
+\[
+ F'=3|Du|^2+mY,\qquad F=2\operatorname{Re}(\bar uDu)-aY,\qquad
+ -2s\le F(0)\le F(t)\le0 .
+\]
+
+\emph{Step 1.} Let $s\le S$, $c=1/1024$ and $R=c/S$. Then
+$\int_0^\infty(3|Du|^2+mY)\le2S$ and $|a||u|^2\le2|u||Du|+2S$, so
+$|u'|\le3|Du|+2S/|u|$. A continuity argument gives on $[0,R]$
+\[
+ |u-1|\le3\sqrt{2RS/3}+4RS<1/8,\qquad
+ \int_0^R|a|\le4\sqrt{2RS/3}+8RS .
+\]
+Every outward limiting solution $v$ on the same side, at any real energy,
+satisfies $(\log|v|^2)'\le3a$. Normalized at zero, it is therefore bounded
+on $[0,R]$ by an absolute constant.
+
+\emph{Step 2.} If $s(E_1),s(E_2)\le S$ then $|E_1-E_2|\le CS^3$. Indeed, for
+the two left solutions put $P=u_1\bar u_2$, $H=P'-3aP$ and
+$Q=3Du_1\overline{Du_2}+mP$. Polarizing (I.\ref{I-eq:velsquare}) gives
+$H'=B_{12}+Q$ and $B_{12}'=\pm i(E_1-E_2)P$. On $[0,R]$ Step 1 gives
+$\operatorname{Re}P\ge1/2$ and $\int|H|\le C$, and Cauchy--Schwarz gives
+$\int|Q|\le2S$. Test $B_{12}'=H''-Q'$ against $\phi(t/R)$ as in the proof
+of Theorem~\ref{thm:dosdimension}. That proof now applies with this $s$,
+since $D_0\le2/(\pi s^2)$ by the pairing formula.
+For Theorem~\ref{thm:dospolar}, if $s(E)\le c$, the left solution stays
+within $1/8$ of one on a unit interval. Pairing $Hu=Eu$ with a fixed
+nonnegative bump of integral one there bounds $|E|$. Outside a fixed
+compact interval, therefore, $s>c$ and the density is uniformly bounded.
+
+\emph{Step 3.} For real $t,E$ we have $|b_E|\le C(|b_t|+|t-E|^{2/3})$.
+Put $S=\sqrt{2|b_t|}+|t-E|^{1/3}\ge s(t)$, $R=c/S$ and $k=x(R-x)$ in the
+outward distance. For a diagonal or mixed product $P$ of the solutions at
+$t$ and $E$ on one side, integration by parts and Step~1 give
+$\int_0^RkH'=O(R)$. The diagonal pairings vanish, so $\int_0^RkQ_{jj}=O(R)$,
+and Cauchy--Schwarz bounds the mixed term likewise. Since
+$|B_{12}(x)-B_{12}(0)|\le C|t-E|x$, it follows that $|B_{12}(0)|\le CS^2$.
+With $\alpha=u_{xx}+\frac12q_1u$ at zero and $\Delta$ the change from $t$ to
+$E$, the vanishing diagonal pairings turn this into
+\[
+ |\Delta r|\le CS,\qquad |\Delta\alpha-\overline{r(t)}\Delta r|\le CS^2 .
+\]
+In the expansion of $b_E-b_t$ the linear slope terms carry the factor
+$r_L(t)-r_R(t)$, of modulus at most $\sqrt{2|b_t|}$. This proves the claim,
+which replaces the comparison of pairings in the proof of
+Theorem~\ref{thm:dospoint}.
+
+\emph{Step 4.} Let $\ell=|Z(0)|^{1/2}$ and $g=r_L-r_R$ along $x\ge0$. Step~1
+with $S=\sqrt2/\ell$ gives $|u_R-1|<1/8$ on $[0,c\ell]$. Moreover
+$|u_L/u_R|$ is nondecreasing, so $|Z(x)|\ge\ell^2/4$ there. Stop at the first
+$x\le R=c\ell$ with $|Z(x)|=4\ell^2$, or at $R$, and call this point $\tau$.
+At an early stop $|u_L/u_R|>2$, so $\int_0^\tau|g|\ge\log2$. Otherwise
+$|u_L|^2\le21$. Since $\operatorname{Re}r_R\le\frac32a\le\operatorname{Re}r_L$,
+we get $|F_j|\le2|g|Y_j$ and
+$|H_{LR}|=|r_L+\bar r_R-3a||u_L\bar u_R|\le4|g|$. Testing
+$H_{LR}'-Q_{LR}=b(0)$ against $k$ gives $R^3/(6\ell^2)\le46R\int_0^R|g|$.
+In both cases $\int_0^\tau|g|\ge c^2/276$. As
+$2\operatorname{Re}Z=|g|^2|Z|^2$, Cauchy--Schwarz gives
+$\int_0^\tau\operatorname{Re}Z\ge c^3\ell^3/(32\cdot276^2)$, with
+$\ell/2\le|Z|^{1/2}\le2\ell$ on $[0,\tau]$. This replaces the spatial
+estimate in the proof of Theorem~\ref{thm:dospoint}, and Tonelli gives
+\eqref{eq:dossector}.

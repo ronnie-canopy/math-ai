@@ -1,0 +1,161 @@
+% bsq_5_recovery_nonuniqueness.tex Theorem 5.7 thm:weylmeasure
+Let $\mu$ be any finite positive measure supported on
+$A\le |E|\le B$, where $0<A\le B$ and $B/A\le(23/17)^3$.
+There are real smooth $q_1,p$ on $(-\infty,0]$, bounded with all derivatives,
+whose Weyl functions in the upper half-plane are
+\[
+ m_1(\lambda)=\zeta_+(\lambda),\qquad
+ m_2(\lambda)=\zeta_+(\lambda)^2+i\int\frac{d\mu(E)}{\lambda-E}.
+\]
+For even $\mu$ one can take $p=0$.
+Distinct measures give coefficients differing on every $[-a,0]$, $a>0$.
+
+By dilation assume $1-d\le |E|^{1/3}\le1+d$, $d=3/20$.
+Indeed $q_1,p$ scale as $b^2q_1(bx),b^3p(bx)$, which changes the measure to
+$b^5$ times its image under $E\mapsto b^3E$. Take $b=(A^{1/3}+B^{1/3})/2$
+to restore the original scale.
+
+\emph{The endpoint.} In $\mathcal H=L^2(\mu)$ take the row with entries
+\[
+ F_E(x)=-\sum_{k^3=E}\frac{e^{ikx}}{3k^2},\qquad
+ S=I+\int_x^0 F^*F,\qquad U_{ij}=F^{(i)}S^{-1}F^{(j)*}.
+\]
+The initial jet of each entry is $(0,0,1)$. Set
+$q_1=-3U_{00}'$, $p=-3(\operatorname{Im} U_{10})'$.
+Conjugation at opposite energies gives the assertion for even data.
+For $u=e^{\zeta_+(\lambda)x}$ put
+\[
+ X_E=-i/(\lambda-E)+\int_x^0\overline{F_E}u,\qquad
+ w=u-FS^{-1}X .
+\]
+Then $Hw=\lambda w$. Indeed for atoms absorb square roots of masses in
+the entries of $F,X$ and iterate Theorem~\ref{thm:weylfibres}(i).
+To see the iteration, append a weighted seed $v$ and write
+$b=\int_x^0 F^*v$. Its transformed seed is $v_*=v-FS^{-1}b$ since
+the endpoint Lagrange pairing of two seeds vanishes. Its initial jet is
+unchanged. The Schur complement and the new component of the column are
+\[
+ 1+\int_x^0 |v|^2-b^*S^{-1}b=1+\int_x^0|v_*|^2,\qquad
+ (X_v-b^*S^{-1}X)'=-\bar v_*w ,
+\]
+by differentiation. Here $X_v$ denotes the entry of $X$ for the weighted seed $v$. The new component has the original endpoint value.
+Block inversion gives the displayed formula for $w$ and the scalar
+coefficient updates, since $v'-F'S^{-1}b=v_*'-U_{00}v_*$ and the
+extra multiple of $|v_*|^2$ is real. Step approximation as in
+Theorem~\ref{thm:measureinsert} gives the equation on compact intervals.
+Now $|w|^2=|u|^2+(X^*S^{-1}X)'$, so the integral of $|w|^2$ is bounded
+by that of $|u|^2$ plus $\|X(0)\|^2$. Its endpoint jet gives the stated
+ratios once the global coefficient bounds are proved.
+
+\emph{The growing exponential.} Write $F=g+h$ with $g_E=\gamma e^{-\tau x}$
+the upper-root term, $\gamma=-1/(3k^2)$, $\tau=-ik$.
+Thus $\tau$ lies on $K=c[1-d,1+d]\cup\bar c[1-d,1+d]$,
+$c=(\sqrt3+i)/2$. Put $T=I+\int_{-L}^\infty g^*g$ for $L>0$.
+We show that for some $\eta>0$, uniformly for $\langle T\xi,\xi\rangle\le1$,
+\[
+ \sup_{0\le s\le L}|h^{(j)}(-s)\xi|
+       +\|g(\cdot)\xi\|_{L^2(0,\infty)}\le C_j e^{-\eta L}
+ \qquad(j\ge0).                                                     \tag{*}
+\]
+For a strictly proper rational function $Q$ with poles in the open left
+half-plane, write $Q$ as a Laplace transform by partial fractions.
+Pair its inverse transform with $g(t-L)\xi$ for $t\ge0$. By Plancherel,
+\[
+ \left|\int\gamma e^{L\tau}Q(\tau)\xi\,d\mu\right|
+ \le \|Q(i\cdot)\|_{L^2(du/(2\pi))}.
+\]
+
+Let $\Gamma$ be two disjoint positively oriented ellipses in the right
+half-plane enclosing the respective segments. Below we construct a positive
+node measure $\nu$ on $K$ for which, with $\omega=e^{2\pi i/3}$,
+\[
+ P(z)=\operatorname{Re}z+\int\log\left|\frac{z-t}{z+\bar t}\right|d\nu(t),
+ \qquad D(z)=\max(0,\operatorname{Re}(\omega z),\operatorname{Re}(\bar\omega z)),
+\]
+\[
+ \max_K P<0,\qquad \min_\Gamma(P-D)>0.                            \tag{**}
+\]
+Choose nodes on $K$ with counting measures divided by $L$ converging weakly
+to $\nu$, and let $B_L$ be the product of the fractions in $P$ over the nodes.
+Then $\operatorname{Re}z+L^{-1}\log|B_L(z)|$ converges uniformly to $P$
+on $\Gamma$. On $K$ its maximum has limsup at most $\max_K P$.
+Indeed pass to a converging subsequence of maximizing points, truncate the
+numerator logarithm below at $-M$, take the limit and then let $M\to\infty$.
+
+For $\alpha=\omega,\bar\omega,-1$ and $0\le s\le L$ put
+\[
+ \Phi(z)=z^j e^{(s\alpha-L)z},\qquad
+ Q(w)=\frac1{2\pi i}\int_\Gamma
+ \frac{\Phi(z)}{B_L(z)}\,\frac{B_L(z)-B_L(w)}{z-w}\,dz.
+\]
+The divided difference makes $Q$ strictly proper with poles only at the
+reflected nodes. By $(**)$, $\sup_\Gamma|\Phi/B_L|$ and
+$\sup_K e^{L\operatorname{Re}z}|B_L(z)|$ decay exponentially.
+Since $|B_L(iu)|=1$ and $|B_L|\le1$ on $\Gamma$, the boundary norm of
+$Q$ decays exponentially by the uniform $L^2(du)$ bound on $(z-iu)^{-1}$
+for $z\in\Gamma$. Cauchy's formula bounds $|\Phi-Q|$ on $K$ by
+$C|B_L|\sup_\Gamma|\Phi/B_L|$. Thus the Laplace estimate also gives
+exponential decay with $\Phi$ in place of $Q$, since $\|\xi\|\le1$.
+The two rotations give the other roots with constant amplitude ratios.
+The choice $-1$ gives $g(s)\xi$ up to $L$, and beyond $L$ ordinary
+exponential decay suffices. This proves $(*)$ after decreasing $\eta$.
+
+\emph{Global bounds.} At $x=-L$, $(*)$ gives
+$\|T^{-1/2}(S-T)T^{-1/2}\|=O(e^{-\eta' L})$ for $0<\eta'<\eta$
+by Cauchy--Schwarz in space. Each $\|g^{(j)}(-L)T^{-1/2}\|$ grows at most
+polynomially. Indeed for the same $\xi$ approximate $g(-s)\xi$ on
+$[L-1,L]$ by its Taylor polynomial at $L$ of degree $\lceil L\rceil$.
+The factorial in the remainder beats $C e^{2L}2^{\lceil L\rceil}$.
+The polynomial has bounded $L^2$ norm, hence its supremum is $O(L)$
+by the orthonormal Legendre expansion, and Markov's inequality bounds its
+$j$th endpoint derivative by $O_j(L^{2j+1})$.
+
+Inverting the relative form shows that each $U_{ij}$ differs exponentially
+little from $g^{(i)}T^{-1}g^{(j)*}$. This holds with every derivative
+since both tables grow at most polynomially and obey
+$U_{ij}'=U_{i+1,j}+U_{i,j+1}+U_{i0}U_{0j}$.
+The growing row gives bounded coefficients with all derivatives by the
+construction in Theorem~\ref{thm:measureinsert}, now with $a=0$ since
+the support avoids zero. Absorb $|\gamma|^2$ into the measure and the
+phase into a unitary multiplier. This proves the bounds.
+Distinct measures differ in some moment by polynomial approximation,
+so their second ratios differ to finite order at infinity. Apply
+Theorem~\ref{thm:localbm}.
+
+\emph{Verification of $(**)$.} On each ray take the image under
+$r=1+d\cos\theta$ followed by multiplication by $c$ or $\bar c$ of
+\[
+ d\sigma=(b_0+b_1\cos\theta+b_2\cos2\theta)\,d\theta/\pi,\qquad
+ (b_0,b_1,b_2)=(2257,1123,23)/10000,\quad 0\le\theta\le\pi .
+\]
+This density places more nodes where $e^{L\operatorname{Re}\tau}$ grows faster. Midpoint quantiles with $\lfloor Lb_0\rfloor$ nodes per ray
+give the required weak convergence.
+
+Set $w=\rho e^{i\phi}$, $y=1+d(w+w^{-1})/2$. Use $z=cy$ with $\rho=1$
+for the segment and $\rho=7/5$ for its ellipse, and reflect in the real
+axis for the other sign. Since $|y-1|<0.16$, $cy$ is in the first quadrant
+and $D(cy)=\max(0,\operatorname{Im}y)$. With $\beta=\bar c^2$ and
+$J_a=\int\log|y-ar|\,d\sigma$ we have
+\[
+ P(cy)=\operatorname{Re}(cy)+J_1+J_\beta-J_{-1}-J_{-\beta}.
+\]
+For $a=1$ put $H=dw/2$, $u=1/w$. For the other three values $|y-a|>0.8$. Put
+\[
+ H=\tfrac12(y-a)\left(1+\sqrt{1-(ad/(y-a))^2}\right),\qquad u=ad/(2H)
+\]
+with principal square root, so $|u|<1$. In all cases
+$y-ar=H(1-ue^{i\theta})(1-ue^{-i\theta})$, whence
+\[
+ J_a=b_0\log|H|-b_1\operatorname{Re}u-\tfrac12 b_2\operatorname{Re}(u^2).
+\]
+Expand the logarithms for $|u|<1$ and use radial limits for $|u|=1$,
+justified by $|1-Re^{it}|^2=(1-R)^2+R|1-e^{it}|^2$ and integrability
+of the logarithmic singularity.
+
+For reproducibility, divide $[0,2\pi]$ into 8192 equal closed intervals.
+On each use the ball $\phi=\pi(2j+1+[-1,1])/8192$, $0\le j<8192$.
+Evaluating the formulas above by 96-bit Arb interval arithmetic gives
+$-P(cy)>1/2000$ for $\rho=1$ and both $P(cy)>1/2000$ and
+$P(cy)-\operatorname{Im}y>1/2000$ for $\rho=7/5$.
+The calculation uses $\operatorname{Re}u^j=\rho^{-j}\cos(j\phi)$
+for $a=1$. Conjugation finishes the verification.

@@ -1,0 +1,78 @@
+% bsq_lax_ii_floquet_three_point.tex Theorem 4.3 thm:velocityp
+For real smooth coefficients of period one choose any real smooth
+periodic $a$ of mean zero. Take nonnegative bounds
+\[
+ A\ge\|q\|_\infty,\quad U\ge\|p\|_\infty,\quad C\ge\|a\|_\infty,\qquad
+ \delta^2\ge\sup_x(q/3+a_x+a^2),\qquad K=C+\delta .
+\]
+If $\delta=0$, or if $K<\pi$ and
+\[
+ S:=\left(\left\|\tfrac12D^{-1}q+ia\right\|_2^2+
+                    \|D^{-2}p\|_2^2\right)^{1/2}\ge E ,
+\]
+then $\mathfrak S_3=\emptyset$ and the spectrum is purely absolutely
+continuous of multiplicity one. Here
+\[
+\begin{aligned}
+ R&=K(1-2K/d)^{-1/2},\qquad
+ L=K|\langle q\rangle|+\bigl(A/2+(KA+U)/d\bigr)R,\\
+ E&=\delta\sqrt{1+R^2/d^2}+(K+C)R/d+KA/d^2\\
+ &\qquad +\left(3K/d+(3K^2+A)/d^2+(KA+U+L)/d^3\right)R .
+\end{aligned}
+\]
+The test includes all cases of $m_*(q)\ge0$ and also, for instance,
+$q=1$, $p=M\cos 2\pi x$ with $|M|\ge64$.
+
+By Proposition~\ref{prop:velmult} and its proof it suffices to exclude
+a Bloch solution $e^{ikx}f$ of negative mean velocity, with $|k|\le\pi$
+and $f$ periodic. Suppose there is one. Completing the square gives
+\[
+ \|(D+k+ia)f\|_2^2
+ =\|(D+k)f\|_2^2+\langle(a_x+a^2)|f|^2\rangle
+ <\delta^2\|f\|_2^2 .
+\]
+This settles $\delta=0$. It covers $m_*(q)\ge0$ by taking $a=w_x/w$
+for a positive lowest periodic eigenfunction of $-3\partial^2-q$.
+Indeed minimization on the circle gives a nonnegative minimizer by
+compactness and passage to its absolute value, strictly positive by
+ODE uniqueness. Its eigenvalue is at least $m_*(q)$ by the cutoff
+argument of Proposition~\ref{prop:velmult}(i).
+
+Now $\|(D+k)f\|_2<K\|f\|_2$, so $|k|<K$. For $K<\pi$ the mean
+of $f$ cannot vanish, since all nonconstant modes have
+$|dn+k|\ge d-K>K$. Normalize $f=1+v$, $\langle v\rangle=0$,
+and set $y=Dv$, $r=\|y\|_2$. Then $\|v\|_2\le r/d$ and
+$(1-K/d)r<K\sqrt{1+r^2/d^2}$, whence $r<R$. Projecting the
+completed square estimate off the constants yields
+\[
+ \|y+ia\|_2<\delta\sqrt{1+R^2/d^2}+(K+C)R/d .
+\]
+
+On the other hand the equation for $f$ is
+\[
+ ((D+k)^3-\lambda)f=\tfrac12(qDf+D(qf))+(kq+p)f .
+\]
+Its mean gives $|\ell|\le L$ for $\ell=\lambda-k^3$, since the mean of
+$D(qf)$ vanishes. Applying $D^{-2}$ gives
+\[
+\begin{aligned}
+ y-\tfrac12D^{-1}q-D^{-2}p
+ &=-3kD^{-1}y-3k^2D^{-2}y+kD^{-2}q\\
+ &\quad+\tfrac12D^{-2}(qy)+\tfrac12D^{-1}(qv)
+                   +D^{-2}((kq+p+\ell)v).
+\end{aligned}
+\]
+By $\|D^{-j}\|\le d^{-j}$ the norm of this expression is bounded
+by the last two terms of $E$ starting with $KA/d^2$.
+Since $D^{-1}q$ is purely imaginary and $D^{-2}p$ real, the distance
+between the two centers for $y$ is exactly $S$. The triangle inequality
+gives $S<E$.
+
+For $q=1$ take $a=0$, $A=1$, $U=|M|$, $K=\delta=1/\sqrt3$.
+Using $6<d<6.3$ gives $K<0.58$, $R<0.65$, and
+\[
+ E<0.90+0.0034U,\qquad S=U/(\sqrt2\,d^2)>0.0175U\quad(U>0).
+\]
+Thus $U\ge64$ suffices even though $m_*=-1$. At $M=0$ the
+dispersion $\xi^3-\xi$ has three distinct real roots at energy zero
+with distinct multipliers.

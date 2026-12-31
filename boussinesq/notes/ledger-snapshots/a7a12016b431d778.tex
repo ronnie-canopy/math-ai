@@ -1,0 +1,74 @@
+% bsq_6_ballistic_transport.tex Lemma 5.2 lem:motion
+\begin{enumerate}
+\item[(i)] Suppose that:
+\begin{enumerate}
+\item[(a)] for $f$ in a dense subset of $\mathcal H_{\rm ac}$, $\sigma=\pm1$ and continuous $k:\R\to[0,1]$, the function $u_\delta=(H-E-i\sigma\delta)^{-1}f$ satisfies, for almost every $E\in Z$,
+\[
+ \lim_{\delta\downarrow0}\delta\,\langle u_\delta,k(\delta X)u_\delta\rangle
+ =2\pi\sum_j|\hat f_j(E)|^2\int_0^\infty e^{-2s}k\bigl(\sigma s\,v_j(E)\bigr)\,ds ;
+\]
+\item[(b)] for $f$ in a dense subset $\mathcal D$ of $\mathcal H_{\rm ac}$ and real $\theta\in C^\infty(\R)$ with $\theta'$ of compact support, the function
+$s\mapsto\langle U_sf,\theta(X/L)U_sf\rangle$ has the Lipschitz constant $C_{f,\theta}/L$ for all $L\ge1$.
+\end{enumerate}
+Then $U_t^*h(X/t)U_tf\to h(\mathcal V)f$ as $t\to\pm\infty$, for every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $h$.
+\item[(ii)] Suppose in addition that $f\in\mathcal D$ and that $A$ and $A_L$, $L\ge1$, are linear operators defined on all $U_sf$, such that $AU_sf$ and $A_LU_sf$ are continuous in $s$,
+$AU_sf$ is bounded, and
+\begin{enumerate}
+\item[(c)] $\displaystyle U_t^*X_LU_tf-X_Lf=\int_0^tU_s^*A_LU_sf\,ds$ and $\|(A-A_L)U_sf\|\le C_f\,\|\eta(X/L)U_sf\|^\kappa$, with $C_f$ and $\kappa>0$ independent of $s\in\R$, $L\ge1$.
+\end{enumerate}
+Then $f\in D(\mathcal V)$, $\|\mathcal Vf\|\le\sup_s\|AU_sf\|$, and $\frac1t\int_0^tU_s^*AU_sf\,ds\to\mathcal Vf$ as $t\to\pm\infty$.
+If also $f\in D(X)$, then $U_tf\in D(X)$ for all $t$,
+\[
+ U_t^*XU_tf=Xf+\int_0^tU_s^*AU_sf\,ds\qquad\text{and}\qquad t^{-1}U_t^*XU_tf\to\mathcal Vf .
+\]
+\end{enumerate}
+
+\emph{Step 1. Exponential averages.} Let $f$ be as in (a), $h:\R\to[0,1]$ continuous, $a>0$, $T>0$, $\sigma=\pm1$, $\delta=a/T$, and
+\[
+ F_T(s)=\langle U_{\sigma Ts}f,h(X/(\sigma T))U_{\sigma Ts}f\rangle,\qquad F(s)=\langle f,h(s\mathcal V)f\rangle .
+\]
+Put $R=(H-E-i\sigma\delta)^{-1}$. The Fourier transform in $s$, with frequency $\sigma TE$, of the function
+$\mathbf1_{s>0}e^{-as}h(X/(\sigma T))^{1/2}U_{\sigma Ts}f$ is $-(i\sigma/T)\,h(X/(\sigma T))^{1/2}Rf$, so Plancherel gives
+\begin{equation}\label{eq:plancherel}
+ \int_0^\infty e^{-2as}F_T(s)\,ds=\int_\R I_T(E)\,dE,\qquad
+ I_T(E)=\frac1{2\pi T}\bigl\langle R f,h(X/(\sigma T))Rf\bigr\rangle .
+\end{equation}
+For the lattice compare \cite[(14)]{DT02}. Here $1/T=\delta/a$ and $h(X/(\sigma T))=k(\delta X)$ with $k(y)=h(\sigma y/a)$. By (a), and $s\to as$ in the integral,
+\[
+ I_T(E)\longrightarrow L_h(E)=\sum_j|\hat f_j(E)|^2\int_0^\infty e^{-2as}h(sv_j(E))\,ds\qquad\text{for almost every }E\in Z .
+\]
+Put $L_h=0$ off $Z$, and apply this to $h$ and to $1-h$. In both cases $I_T\ge0$. The two integrals of $I_T$ add to $\|f\|^2/(2a)$ by \eqref{eq:plancherel}, and so do
+those of $L_h$ and $L_{1-h}$, since $\mathcal U$ is unitary. By Fatou's lemma for $h$ and for $1-h$,
+\begin{equation}\label{eq:expav}
+ \lim_{T\to\infty}\int_0^\infty e^{-2as}F_T(s)\,ds=\int_0^\infty e^{-2as}F(s)\,ds .
+\end{equation}
+No bound uniform in $E$ is used. Both sides are quadratic forms in $f$ bounded by $\|h\|_\infty\|f\|^2/(2a)$ for all $T$, and linear in $h$. So \eqref{eq:expav} holds for
+every $f\in\mathcal H_{\rm ac}$ and every bounded continuous $h$.
+
+\emph{Step 2. Individual times.} Let $f\in\mathcal D$ and $h\in C_c^\infty(\R)$ be real. By (b) with $\theta(x)=h(\sigma x)$ and $L=T$, the functions $F_T$, $T\ge1$, have a common
+Lipschitz constant. They are bounded by $\|h\|_\infty\|f\|^2$, and $F$ is continuous by dominated convergence. Let $p(s)=2^{-s}-4^{-s}$ and
+$k_j=p^j/\int_0^\infty p^j$. Each $p^j$ is a finite combination of functions $e^{-2as}$ with $a>0$, so
+$\int k_j(F_T-F)\,ds\to0$ as $T\to\infty$ for fixed $j$. The function $p$ has its unique maximum $1/4$ at $s=1$ and tends to
+zero at $0$ and $\infty$, so $\int k_j(s)|s-1|\,ds\to0$. Hence
+$\int k_jF_T\to F_T(1)$ as $j\to\infty$, uniformly in $T\ge1$, and $\int k_jF\to F(1)$. So $F_T(1)\to F(1)$, that is,
+$\langle U_tf,h(X/t)U_tf\rangle\to\langle f,h(\mathcal V)f\rangle$ as $t=\sigma T\to\pm\infty$. By density this holds for $f\in\mathcal H_{\rm ac}$, and by uniform approximation
+for $h\in C_c(\R)$.
+
+\emph{Step 3. Strong convergence.} Functions $h_R\in C_c(\R)$ with $0\le h_R\le1$, equal to one on $[-R,R]$, show that no mass escapes. This gives all
+bounded continuous $h$. Polarization gives the matrix elements between vectors of $\mathcal H_{\rm ac}$, and
+\[
+ \|U_t^*h(X/t)U_tf-h(\mathcal V)f\|^2=\langle f,U_t^*|h|^2(X/t)U_tf\rangle-2\operatorname{Re}\langle h(\mathcal V)f,U_t^*h(X/t)U_tf\rangle+\|h(\mathcal V)f\|^2\to0 .
+\]
+This is (i).
+
+\emph{Step 4. The current.} Let $f$ be as in (ii). By (b) with $\theta=\eta^2$, $\|\eta(X/L)U_sf\|^2\le\|\eta(X/L)f\|^2+C|s|/L$. So (c) gives
+\begin{equation}\label{eq:tail}
+ \sup_{|s|\le T}\|(A-A_L)U_sf\|\le C_f\bigl(\|\eta(X/L)f\|^2+CT/L\bigr)^{\kappa/2} .
+\end{equation}
+Let $R\ge1$, $h_R(x)=x\chi(x/R)$ and $t=\sigma T$. Then $X_{RT}/t=h_R(X/t)$, and $\|X_{RT}f\|/T\to0$ as $T\to\infty$ by dominated convergence. By (c) and (i),
+$\frac1t\int_0^tU_s^*A_{RT}U_sf\,ds\to h_R(\mathcal V)f$. By \eqref{eq:tail} with $L=RT$, replacing $A_{RT}$ by $A$ changes the left side by at most $C'R^{-\kappa/2}$ in the limit
+$T\to\infty$. Hence $\|h_R(\mathcal V)f\|\le\sup_s\|AU_sf\|+C'R^{-\kappa/2}$. As $R\to\infty$, $|h_R(v)|$ increases to $|v|$, so monotone convergence gives $f\in D(\mathcal V)$ and the bound for
+$\|\mathcal Vf\|$. Then $h_R(\mathcal V)f\to\mathcal Vf$, and the limit of the current follows.
+
+\emph{Step 5. The position.} Let $f\in D(X)$ and fix $t$. By (c), $X_LU_tf=U_t\bigl(X_Lf+\int_0^tU_s^*A_LU_sf\,ds\bigr)$. As $L\to\infty$ the right side converges in norm to
+$U_t\bigl(Xf+\int_0^tU_s^*AU_sf\,ds\bigr)$ by \eqref{eq:tail}, and the left side converges pointwise to $XU_tf$. So $U_tf\in D(X)$, the identity holds, and division by $t$ gives the last limit.

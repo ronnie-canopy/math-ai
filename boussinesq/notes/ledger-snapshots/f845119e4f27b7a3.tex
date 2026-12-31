@@ -1,0 +1,37 @@
+% boussinesq_spectral_ii.tex Proposition 2.2 prop:g1
+In this situation, for every $x\in\R$:
+\begin{enumerate}
+\item[(i)] $G_H(x,x,\lambda)=i\,(y_+-W(x))/(3y_+^2-\frac{g_2}4)$ for $\operatorname{Im}\lambda>0$.
+\item[(ii)] $\xi(\lambda,x)=\frac12$ for $0<|\lambda|<\lambda_c$.
+\item[(iii)] $\xi(-\lambda,x)=1-\xi(\lambda,x)$.
+\item[(iv)] As $\lambda\to+\infty$, $\xi(\lambda,x)=\frac56+\frac{\sqrt3}{6\pi}\,q_1(x)\,\lambda^{-2/3}+o(\lambda^{-2/3})$.
+\item[(v)] The band $(-\lambda_c,\lambda_c)$ is the part of the spectrum of multiplicity three in the sense of Badanin and Korotyaev \cite{BK3}: there all three Floquet multipliers have modulus one, outside it exactly one.
+\end{enumerate}
+
+(i) is \eqref{eq:GH}. (ii) For real $\lambda$ with $0<|\lambda|<\lambda_c$ all three $y$ are real, so the
+boundary value of the right side of (i) is purely imaginary. It is not zero: $y_+=W(x)$ would give
+$-4\lambda^2=R(W)=W'^2\ge0$. Since $G_H$ is a Herglotz function, $\operatorname{Im}G_H\ge0$, so $G_H(x,x,\lambda+i0)\in
+i(0,\infty)$ and $\xi=\frac12$. (iii) Since $q_0=0$, $L_3$ has real coefficients, so $\overline{G_{L_3}(z)}=G_{L_3}(\bar
+z)$; with $z=-i\lambda$ this gives $G_H(-\bar\lambda)=-\overline{G_H(\lambda)}$.
+(iv) By \cite[Theorem 6.3]{Dpaper}, $G_H(x,x,i\tau)/G_0(i\tau)\to1$ as $\tau\to+\infty$, and
+$G_0(i\tau)=\frac i3\tau^{-2/3}$. By (i), $G_H=\frac i{3y_+}(1+O(y_+^{-1}))$, so at $\lambda=i\tau$ the root $y_+$ is
+the positive one. For large $|\lambda|$ the three roots of $R(y)=-4\lambda^2$ are distinct, and $y_+$ depends
+continuously on $\lambda$ in the closed upper half plane, because exactly one Floquet solution grows at $+\infty$
+(Proposition~\ref{prop:per}(i)). Hence $y_+=(-i\lambda)^{2/3}(1+O(\lambda^{-4/3}))$ with the principal branch, which
+is $\lambda^{2/3}e^{-i\pi/3}(1+O(\lambda^{-4/3}))$ for $\lambda\to+\infty$. Then (i) gives
+\[
+\pi\xi=\arg G_H=\frac\pi2-\arg y_+-\operatorname{Im}\frac{W}{y_+}+O(\lambda^{-4/3})
+=\frac{5\pi}6-\frac{\sqrt3}2\,W\lambda^{-2/3}+O(\lambda^{-4/3}),
+\]
+and $W=-\frac13q_1$. So the remainder in (iv) is $O(\lambda^{-4/3})$. The constant $\frac{\sqrt3}{6\pi}$ is also
+the first-order term in $c$ of $\frac1\pi\arg\frac1{2\pi}\int_\R\frac{dk}{k^3-ck-\lambda}$, the case of a constant
+$q_1=c$.
+
+(v) The Floquet solution of $L_3\psi=z\psi$ on the sheet $y$ satisfies $P_2\psi=y\psi$ with $P_2=\partial^2-2W$, that
+is, the Lam\'e equation $-\psi_{xx}+2W\psi=-y\psi$. Its multiplier has modulus one exactly when $-y$ lies in the
+spectrum of the Hill operator $-\partial^2+2\wp(x+\omega_3)$, which is $[-e_1,-e_2]\cup[-e_3,\infty)$, the band
+edges $-e_j$ belonging to the periodic or antiperiodic eigenfunctions $(W-e_j)^{1/2}$ \cite{MW}. So the
+multiplier of the sheet $y$ has modulus one exactly when $y$ is real and $P(y)=4(y-e_1)(y-e_2)(y-e_3)\le0$. For
+real $\lambda$ every real root of $P(y)=-4\lambda^2$ has this property, and a root that is not real does not. When
+the three roots are distinct, the three sheets give three independent solutions. So the number of multipliers of
+modulus one is the number of real roots: three for $|\lambda|<\lambda_c$ and one for $|\lambda|>\lambda_c$.

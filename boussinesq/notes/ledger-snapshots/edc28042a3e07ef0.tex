@@ -1,0 +1,46 @@
+% bsq_6_ballistic_transport.tex Corollary 9.5 cor:continuumhull
+In the following cases $t^{-1}U_t^*XU_tf$ converges in norm to a nonzero limit as $t\to\pm\infty$, for every nonzero $f\in D(X)$ on the lattice and every nonzero
+$f\in H^1(\R)\cap D(X)$ on the line, in case (e) with $f=\mathbf 1_{(E_0,\infty)}(H)f$.
+\begin{enumerate}
+\item[(a)] Reflectionless Jacobi matrices on $\Z$ with positive off-diagonal coefficients and homogeneous spectrum $S$: for some $c_S>0$,
+$|S\cap(E-r,E+r)|\ge c_Sr$ for $E\in S$ and $0<r<\operatorname{diam}S$.
+\item[(b)] The almost Mathieu operator $a(n)=1$, $b(n)=2\lambda\cos(2\pi(\theta+n\alpha))$ for every irrational $\alpha$, $|\lambda|<1$ and every $\theta$,
+uniformly in $\theta$ for fixed $\alpha$, $\lambda$ and $f$.
+\item[(c)] $-d^2/dx^2+V$ with $V$ in the class $SY(\mathfrak E)$ of Sodin and Yuditskii: $V$ is reflectionless and the spectrum is a
+homogeneous set $\mathfrak E$ of finite gap length \cite[Definition~2.3]{GY06}. This includes all real bounded algebro-geometric finite-gap potentials.
+\item[(d)] $-d^2/dx^2+V(\theta+\alpha x)$ with $\alpha\in\R^d$ Diophantine and $V$ real analytic on $\T^d$ and small,
+depending on $\alpha$ and the width of analyticity, for every $\theta$.
+\item[(e)] The operators in (d) without the smallness of $V$, for every $\theta$, with a sufficiently large threshold $E_0=E_0(V,\alpha,\theta)$.
+\end{enumerate}
+
+We use Theorem~\ref{thm:hulltransport} at each phase, restricting to high energies in (e).
+
+(a) By the theorem of
+Sodin and Yuditskii \cite{SY97}, as stated in \cite[Theorem~1.3 and the paragraph
+following (1.10)]{Yu10}, the coefficients are almost periodic. The closure of the translates in the uniform norm is a compact
+abelian group on which the shift is translation by the generator of a dense subgroup, hence minimal and uniquely ergodic. The spectrum is constant by norm convergence.
+On $S$ we have $G(n,n;E+i0)=id_n(E)$ with $1/a(n)\le d_n+d_{n+1}$ by the Wronskian and $\int_Sd_n\,dE\le\pi$, so $a(n)\ge|S|/(2\pi)$. Reflectionlessness passes to the hull: the
+bounded harmonic functions $\arg G(n,n;z)$ converge in the upper half-plane along converging translates, so their boundary functions converge weak-star in
+$L^\infty$ and keep the value $\pi/2$ on $S$.
+Finally Gesztesy and Zinchenko \cite[Definition~2.2, Hypothesis~2.3 and Theorem~2.4]{GZ08}
+give purely absolutely continuous spectrum for each member of the hull, since $S$ has no isolated
+points and there are no eigenvalues outside $S$.
+
+(b) Irrational rotation of the circle is minimal and uniquely ergodic. For
+$0<|\lambda|<1$ Avila \cite[Main Theorem]{Av08} gives purely absolutely continuous
+spectrum at every phase. The case $\lambda=0$ is free.
+
+(c) By \cite[Theorem~2.5]{GY06}, which rests on \cite{SY95}, $V$ is uniformly almost periodic, and as in (a) the closure of its translates in the
+uniform norm carries a minimal uniquely ergodic flow, with evaluation at $0$ continuous. Each
+$W$ in the closure has the spectrum $\mathfrak E$ and is reflectionless, by the argument in (a) for $G(x,x;z)$. Thus $W\in SY(\mathfrak E)$ by \cite[Theorem~2.7]{GY06}, and its spectrum is purely absolutely
+continuous by \cite[Theorem~3.4]{GY06}.
+
+(d) The flow $\theta\mapsto\theta+\alpha x$ on $\T^d$ is minimal and uniquely ergodic.
+On a slightly narrower strip, contour translation bounds the Fourier coefficients by
+$\epsilon e^{-\kappa_0|n|}$ with $\epsilon$ the original strip norm and $0<\kappa_0\le1$ depending only on the width.
+Translations preserve their moduli. Thus \cite[(1.3)--(1.5), Section~6(i)]{BDGL15}
+gives purely absolutely continuous spectrum at every phase for sufficiently small $\epsilon$.
+
+(e) Apply Eliasson's upper-spectrum theorem \cite{El92} to the translated potential
+at the phase in question. The fixed-phase conclusion of Theorem~\ref{thm:hulltransport}(ii)
+only requires that the initial state belong to the absolutely continuous subspace there.

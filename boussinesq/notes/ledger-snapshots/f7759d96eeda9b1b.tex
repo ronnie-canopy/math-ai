@@ -1,0 +1,138 @@
+% bsq_1_weyl_trace.tex Theorem 4.9 thm:onesided
+Let $q_1,p$ be real with $q_1,q_{1,x},p$ bounded. Put
+\[
+ d=2\left(\frac{\max(0,\operatorname{ess\,sup}q_1)}3\right)^{3/2},
+ \qquad \Sigma_+=(-\operatorname{ess\,inf}p+d,\infty),\qquad
+ \Sigma_-=(-\infty,-\operatorname{ess\,sup}p-d).
+\]
+On $\Sigma_-\cup\Sigma_+$ the spectrum is purely absolutely continuous of multiplicity one
+with the expansion of Theorem~\ref{thm:ac}(vi). The upper Green kernel continues
+holomorphically across both intervals. The local density $D_x$ is real analytic there,
+and on every compact subset of these intervals it is bounded above and away from zero
+uniformly in $x$. Moreover, for every $x$,
+\[
+ 0<\xi(\lambda,x)<\tfrac12\quad(\lambda\in\Sigma_-),\qquad
+ \tfrac12<\xi(\lambda,x)<1\quad(\lambda\in\Sigma_+).
+\]
+For constant $q_1>0$ and constant $p$ the intervening open interval has multiplicity three.
+
+In particular all this holds for $|\lambda|>\bigl(1+\frac2{3\sqrt3}\bigr)M^3$ with $M$ as in Theorem~\ref{thm:ac}, and no smaller constant suffices.
+
+\emph{A forward invariant set.}
+Fix $\lambda\in\Sigma_+$. Choose $c>0$ so that
+\[
+ q_1\le3c^2,\qquad \lambda+p\ge 2c^3+\delta
+\]
+for some $\delta>0$. In the modified jet $y=(u,v,Y)^t$ the equations and null condition are
+\[
+ u'=v,\qquad v'=Y-q_1u/2,\qquad Y'=-i(\lambda+p)u-q_1v/2,\qquad
+ B(u,u)=2\operatorname{Re}(\bar uY)-|v|^2=0 .
+\]
+Write $S+iT=\bar u v$, $W=\operatorname{Im}(\bar uY)$ and set
+\[
+ Q=-2\operatorname{Im}(\bar vY)-3c^2T-2c^3|u|^2 .
+\]
+The three equations give
+\begin{equation}\label{eq:fluxcone}
+ T'=W,\qquad Q'=2(\lambda+p-2c^3)S-(3c^2-q_1)W .
+\end{equation}
+Where $u\ne0$, write $v/u=s+it$ and $w=\operatorname{Im}(Y/u)$. By nullity,
+\[
+ Q/|u|^2=t s^2+(t-2c)(t+c)^2-2s w .
+\]
+Thus $S>0$, $T<0$, $Q>0$ imply $W<0$. These three strict inequalities persist
+forward. Indeed $T$ decreases and $Q$ increases, and $S$ cannot first reach zero
+since then $Q\le0$ by the last display. If $u=0$ then nullity gives $v=0$ and
+again $Q=0$. The initial jet $(1,1-ic,(1+c^2)/2-i(c+1))^t$ is null and satisfies
+all three strict inequalities.
+
+\emph{Uniform growth.}
+There is a $\kappa>0$ such that after one unit of forward evolution in this set,
+$S\ge\kappa|y|^2$. Otherwise translate such unit intervals to $[-1,0]$, normalize
+$|y(0)|=1$ and pass to a limit with $S(0)=0$. The jets converge uniformly along a
+subsequence by the bounded system and the coefficients converge weakly star in
+$L^\infty$. The integral equations pass to the limit since the matrix is affine in
+the coefficients. The two coefficient inequalities persist. In the limit $S,Q\ge0$,
+$T,W\le0$. Thus $Q(0)=0$ by the same null calculation, and $Q'\ge2\delta S$ gives
+$S=Q=0$ throughout. Now $|u|$ is constant and nonzero, since $u\equiv0$ would
+force the whole jet to vanish. The formula for $Q$ gives $v/u=-ic$. Then $T$ is
+constant, $W=0$ and $Y/u=c^2/2$ by nullity. The last two equations of the system
+force $q_1=3c^2$ and $\lambda+p=2c^3$, a contradiction.
+
+Start with the displayed initial jet at $-n$, normalize at zero and let $n\to\infty$
+along a convergent subsequence. This gives a whole-line solution $\psi$ with
+$S\ge\kappa|y|^2$ everywhere. Since $(|u|^2)'=2S$, its jet satisfies
+\[
+ |y_\psi(x)|\le \kappa^{-1}e^{-\kappa(x'-x)}|y_\psi(x')|\qquad(x\le x').
+\]
+Here $|u|\ge\kappa|y|$ follows from $S\le |u|\,|y|$. Also $Q>0$ by
+\eqref{eq:fluxcone} on each preceding unit interval, so $W<0$ and $T<0$.
+Reflection and conjugation applied to the reflected coefficients give a solution
+$\chi$ decaying at $+\infty$ with the reversed estimate and $S<0$, $T<0$, $W>0$.
+For $\lambda\in\Sigma_-$ use the same construction at $-\lambda$ with $-p$ and
+conjugate. This keeps the signs of $S$ and reverses those of $T,W$.
+
+\emph{The splitting and the jump.}
+At any point divide each outer jet by its first entry, writing the results as
+$(1,r_j,z_j)^t$, $j=L,R$, for $\psi,\chi$ respectively. They are uniformly bounded.
+Their pairing $b$ satisfies
+\[
+ b=z_L+\overline{z_R}-r_L\overline{r_R},\qquad
+ \operatorname{Re}b=\tfrac12|r_L-r_R|^2\ge2\kappa^2
+\]
+by nullity and the opposite bounds on the real parts of $r_L,r_R$. Thus the two
+null lines span a plane of signature $(1,1)$ and its $B$-orthogonal complement
+is a negative line. Take the solution $\varphi$ on it with $B(\varphi,\varphi)=-1$.
+All three projections are uniformly bounded, as is the jet of $\varphi$. Indeed the
+normalized pairs range in a compact set with the stated separation, and $B$ in
+modified jets is a fixed form. Thus the negative line stays uniformly negative
+on unit vectors.
+
+For completeness we obtain continuation directly from these estimates. Let $U(x,t)$
+be the transfer at $\lambda$, and $P(t)$ the projection onto the central and right
+lines along the left line. For $0<\mu<\kappa$ put
+\[
+ K(x,t)=e^{-\mu(x-t)}U(x,t)
+ \begin{cases}P(t),&x\ge t,\\ P(t)-I,&x<t.\end{cases}
+\]
+Then $|K(x,t)|\le C e^{-\min(\mu,\kappa-\mu)|x-t|}$. Indeed the central transfer
+is bounded in both directions since the normalized jet is also bounded away from
+zero. Integration against $K$ solves the inhomogeneous system shifted by $-\mu I$
+on bounded jets. This follows by differentiation and the unit jump. Uniqueness
+follows from the splitting, since each nonzero component grows at one end after
+shifting and the projections are bounded.
+
+Keeping the shift fixed, write $E=-i(\nu-\lambda)e_3 e_1^t$. The bounded shifted
+jet with jump $-ie_3$ at $x'$ solves
+\[
+ f(x)=-iK(x,x')e_3+\int_{\R} K(x,t)E f(t)\,dt .
+\]
+For $\nu$ near $\lambda$ the Neumann series converges uniformly in $x,x'$ and is
+holomorphic in $\nu$. The same construction with any jump gives complementary
+spaces of shifted jets bounded on the right and left. Indeed the two one-sided
+values decompose each jump uniquely, since a bounded homogeneous solution is zero.
+The resulting projections are continuous in $\nu$, so the left space remains a line.
+Before shifting back, boundedness on the left implies that the unshifted jet
+$e^{\mu(x-x')}f(x)$ decays there. For $\operatorname{Im}\nu>0$ this left line
+therefore equals $N_-(\nu)$ by Lemma~\ref{lem:weyl}. The actual Green jet is
+bounded on the right before shifting by its Sobolev regularity away from the
+jump. Thus it satisfies both shifted bounds, and the unshifted first component
+of our solution is the continued upper kernel.
+
+At $\nu=\lambda$ the projection formulas in Theorem~\ref{thm:ac}(iv)--(v)
+now give
+\[
+ G_H(x,x,\lambda+i0)=i/b,\qquad
+ D_x(\lambda)=\frac{\operatorname{Re}b}{\pi|b|^2}
+             =\frac{|\varphi(x,\lambda)|^2}{2\pi}.
+\]
+In particular $\varphi$ never vanishes. The bounds are uniform on compact energy
+sets by the same argument with a common $c,\delta$ on each tail. On $\Sigma_+$,
+$\operatorname{Im}z_L<0<\operatorname{Im}z_R$ and
+$\operatorname{Im}(r_L\overline{r_R})>0$, so $\operatorname{Im}b<0$.
+On $\Sigma_-$ the signs reverse. This proves the assertions about $\xi$.
+The density is real analytic by continuation. Choosing $\varphi(0,\lambda)>0$
+gives a continuous normalization by the rank-one kernel formula in (v).
+The spectral expansion follows exactly as in (vi). Finally the constant symbol
+$k^3-q_1k-p$ has three real inverse branches between the two indicated endpoints
+when $q_1>0$. The last assertion follows from $d\le\frac2{3\sqrt3}M^3$ and the constants $q_1=1$, $p=-1$.

@@ -1,0 +1,38 @@
+% bsq_7_odd_order.tex Proposition 3.11 prop:localdims
+Let $n=2k+1$, and let $\mu_1\ge\dots\ge\mu_n$ be the eigenvalues of $M(1/L)$ in Theorem~\ref{thm:localmass}.
+\begin{enumerate}
+\item[(i)] If $\det A_L$ stays bounded, then $\mu_j\mu_{n+1-j}\asymp L^{-2}$ for all $j$. In particular $\mu_{k+1}\asymp L^{-1}$. If $\det A_L=L^{o(1)}$ the same holds up to factors $L^{\pm o(1)}$.
+\item[(ii)] For all $\frac12\ge s_1\ge\dots\ge s_k\ge0$ there are an operator as in Lemma~\ref{lem:odd}, with coefficients tending to constants, and a basis at $E=0$ for which $\det A_L=L^{o(1)}$ and, up to factors $r^{\pm o(1)}$,
+\[
+ M(r)\asymp\operatorname{diag}\bigl(r^{1-2s_1},\dots,r^{1-2s_k},\;r,\;r^{1+2s_k},\dots,r^{1+2s_1}\bigr).
+\]
+If $s_1<\frac12$, then $\det A_L$ is bounded and no such factors are needed.
+\end{enumerate}
+So at an energy where $\det A_L=L^{o(1)}$ and $\mu_j=r^{d_j+o(1)}$ as $r=1/L\to0$, the local dimensions satisfy $d_j+d_{n+1-j}=2$ and $d_{k+1}=1$, and all such lists in $[0,2]$ occur.
+
+(i) Let $\alpha_1\le\dots\le\alpha_n$ be the eigenvalues of $A_L$, and let $X$, $Y$ be spanned by the eigenvectors of the first $j$ and of the first $n+1-j$. By dimension $X\cap B_*Y$ contains a unit vector $x=B_*y$, $y\in Y$, and $\|y\|\le\|B_*^{-1}\|$.
+The averaged flux bound at the start of the proof of Theorem~\ref{thm:localmass} gives
+\[
+ 1=|x^*B_*y|^2\le C\,x^*A_Lx\;y^*A_Ly\le C'\alpha_j\alpha_{n+1-j}.
+\]
+The product of $\alpha_j\alpha_{n+1-j}$ over all $j$ is $(\det A_L)^2$, so also $\alpha_j\alpha_{n+1-j}\le C(\det A_L)^2$. Theorem~\ref{thm:localmass} and the min-max principle transfer this to $M(1/L)$. As $M$ is bounded, the exponents are at least zero, hence at most two.
+
+(ii) \emph{The tails.} Let $p(\xi)=(-1)^{k+1}\prod_{j=1}^n(\xi-\xi_j)$ with real $\xi_1<\dots<\xi_n$ of sum zero, for which the $k$ numbers $\delta_l=\xi_{2l}-\xi_{2l-1}$ differ from each other and from all other differences of two roots in absolute value. For large $|x|$ let
+\[
+ H=p(-i\partial)+\frac1{|x|}\sum_{l=1}^kc_l\cos(\delta_lx),\qquad c_l=2s_l\,|p'(\xi_{2l-1})\,p'(\xi_{2l})|^{1/2}.
+\]
+Write the jets of a solution of $Hu=0$ as $\sum_ja_j(x)$ times those of $e^{i\xi_jx}$. Variation of constants gives $a_j'=-iv e^{-i\xi_jx}u/p'(\xi_j)$, where $v$ is the sum above. For $x>0$ the terms without oscillation are $x^{-1}Na$, where $N$ couples only $a_{2l-1}$ and $a_{2l}$. On this pair
+\[
+ N=-\frac{ic_l}2\begin{pmatrix}0&1/p'(\xi_{2l-1})\\1/p'(\xi_{2l})&0\end{pmatrix},\qquad N^2=s_l^2,
+\]
+because $p'$ changes sign between neighbouring roots. The other terms are $x^{-1}$ times exponentials of nonzero frequency. A substitution $a\mapsto(1+O(x^{-1}))a$ removes them up to $O(x^{-2})$. In the variable $\log x$ this is an exponentially small perturbation of a constant system. So there is a basis
+of solutions with jets $O(x^{s})$, $s=\pm s_l,0$, that remain uniformly independent after division by these powers. For $x<0$ the same holds with $-N$, which has the same eigenvalues.
+
+\emph{Joining the ends.} At either end and for each $\sigma>0$ the solutions that are $O(|x|^{-\sigma})$ form an isotropic space, since their flux is constant and tends to zero. The solutions that are $O(|x|^s)$, $s\ge0$, are the flux complement of those that are $o(|x|^{-s})$: the flux vanishes, and the dimensions agree. So the growth at either end is determined by a flag of isotropic spaces, with the same dimensions at both ends.
+The group $G$ of Theorem~IX.\ref{IX-thm:oddtransfer} acts transitively on such flags, by the description of isotropic spaces as graphs of isometries in its proof. Between the tails first lead the coefficients smoothly to zero. By part (ii) of that theorem the remaining transfer at $E=0$ can be prescribed by compactly supported coefficients. Choose it so that the two flags agree.
+
+Then one basis $u_1,\dots,u_n$ has jets $O((1+|x|)^{\sigma_j})$ at both ends, where $\sigma_j$ runs through $-s_1,\dots,-s_k,0,s_k,\dots,s_1$. These numbers have sum zero and the jet equation has trace zero, so the jet matrix with columns divided by these powers is uniformly invertible. As for \eqref{eq:criticalgram},
+\[
+ LA_L\asymp\operatorname{diag}\Bigl(\int_1^Lx^{2\sigma_j}\,dx\Bigr)_j .
+\]
+The entries are comparable to $L^{1+2\sigma_j}$, or to $\log L$ if $\sigma_j=-\frac12$. So $\det A_L$ is bounded if $s_1<\frac12$, and at most $C\log^kL$ otherwise. Theorem~\ref{thm:localmass} gives the claim.

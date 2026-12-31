@@ -1,0 +1,43 @@
+% bsq_7_odd_order.tex Theorem 3.9 thm:localmass
+For $L$ sufficiently large and $R=DL$ with $D\ge C_0\log(2K_R)$,
+\[
+ c(RA_R)^{-1}\le M(1/L)\le C K_L^2(LA_L)^{-1}.
+\]
+If $\det A_{+,L}$ and $\det A_{-,L}$ stay bounded then $M(1/L)\asymp (LA_L)^{-1}$ in quadratic form order. If both are $L^{o(1)}$ the same holds up to factors $L^{\pm o(1)}$.
+
+The unit interval estimate gives $\int_{-L}^L U^*U\le CL A_L$ by a cover of bounded overlap, and the same on each half. Averaging the constant flux over a half gives $\|A_{\pm,L}^{-1/2}B_* A_{\pm,L}^{-1/2}\|\le C$. Taking determinants and bounding the least singular value by the product divided by the other factors gives $\det A_{\pm,L}\ge c$ and $K_L\le C\max_\pm\det A_{\pm,L}$.
+
+Put $T=H-E$, $f=\sum a_i f_i$ and $F_f(\eta)=\eta\|(T-i\eta)^{-1}f\|^2$. We first show
+\begin{equation}\label{eq:localpoisson}
+ c a^*A_L^{-1}a\le F_f(1/L)\le C\min_{a_++a_-=a}\sum_\pm a_\pm^*B_*^{-1} A_{\pm,L} B_*^{-1}a_\pm
+ \le C K_L^2 a^*A_L^{-1}a .
+\end{equation}
+Use a smooth cutoff $\chi_L(x)=\chi(x/L)$ in $[-L,L]$, equal to one on the middle half, $0\le\chi\le1$. For $u_v=\sum v_j u_j$ the commutator and the jet bound give
+$\|(T+i/L)\chi_L u_v\|^2\le C v^*A_Lv/L$. Pair with $(T-i/L)^{-1}f$ and maximize over $v$ for the first inequality. Let $a=a_++a_-$. By the Lagrange identity the jump of the coefficients in the basis $U$ across the support of $f$ is $-iB_*^{-1}a$. So $Tw=f$ has a solution with the coefficients $iB_*^{-1}a_-$ on the left of the supports and $-iB_*^{-1}a_+$ on the right. On the fixed intervening interval its jet is $O(|a_+|+|a_-|)$. Hence
+\[
+ \|\chi_Lw\|^2+L^2\|[T,\chi_L]w\|^2\le C L \sum_\pm a_\pm^* B_*^{-1} A_{\pm,L} B_*^{-1}a_\pm
+\]
+since $LA_{\pm,L}\ge A_{\pm,1}$. Apply the resolvent to $(T-i/L)\chi_L w=f+[T,\chi_L]w-i\chi_Lw/L$ for the second inequality. The last follows from $B_*^{-1}A_{\pm,L}B_*^{-1}\le K_L^2A_{\pm,L}^{-1}$ with $a_\pm=A_{\pm,L}A_L^{-1}a$. Since $\|\Pi_{1/L}f\|^2\le 2F_f(1/L)/L$, this proves the upper estimate.
+
+\emph{Localization.} Take $v=A_R^{-1}a$, $b=a^*v$ and $w=\chi_Ru_v$. Then
+\[
+ \langle f,w\rangle=b,\qquad \|w\|\le\sqrt{Rb},\qquad
+ \|Tw\|\le C\sqrt{b/R},\qquad Tw=0\quad(|x|<R/2).
+\]
+For $Q=(1+iLT)^{-1}$, \eqref{eq:localpoisson} and $A_{\pm,L}\le D A_{\pm,R}$ give
+$\|Q^*f\|^2=L^{-1}F_f(1/L)\le C(D/L)K_R^2 b$.
+
+Choose $W=\exp(\alpha D\psi(x/R))$ with $\psi$ smooth, $0\le\psi\le1$, $\psi(s)=0$ near $s=0$ and $\psi(s)=1$ for $|s|\ge\frac12$. For $S=1-iLT$ write $WSW^{-1}=S+V$. Conjugation replaces $\partial$ by $\partial-(\alpha/L)\psi'(x/R)$, so $V$ and its formal adjoint map $H^{n-1}$ to $L^2$ with norm $O(\alpha)$ for $D,L\ge1$ and $0<\alpha\le1$. By the graph norm estimate $\|g\|_{H^n}\le C(\|Tg\|+\|g\|)$, $\|V^*(S^*)^{-1}\|\le1/2$ for small fixed $\alpha$. Hence $\|S^{-1}V\|\le1/2$. Applying $S^{-1}$ to $(S+V)WQ^*f=f$ gives $\|WQ^*f\|\le2\|Q^*f\|$. Iteration gives $\|W(Q^*)^j f\|\le2^j\|Q^*f\|$.
+
+Since $1-Q^l=iL\sum_{j=1}^l Q^jT$ on the domain, and $|1+iLt|^{-1}\le2^{-1/2}$ for $|t|>1/L$,
+\[
+ \begin{aligned}
+ |\langle f,(1-Q^l)w\rangle|&\le C L2^l e^{-\alpha D}\|Q^*f\|\|Tw\|
+ \le C2^l e^{-\alpha D}K_R b,\\
+ |\langle f,(1-\Pi_{1/L})Q^l w\rangle|&\le 2^{-(l-1)/2}\|Q^*f\|\|w\|
+ \le C2^{-l/2}D K_R b .
+ \end{aligned}
+\]
+With $l=\lfloor\alpha D/(2\log2)\rfloor$ and $C_0$ large the sum is at most $b/2$. Thus $b/2\le\|\Pi_{1/L} f\|\sqrt{Rb}$, as required.
+
+Relative to $A_{\pm,L}$ each eigenvalue of $A_{\pm,R}$ is at least $1/D$ and their product is the quotient of the determinants. Hence $A_{\pm,R}\le C D^{n-1}(\det A_{\pm,R})A_{\pm,L}$. Add the two. Take $D$ a large constant in the bounded case and $D=\log L$ in the subpolynomial case.

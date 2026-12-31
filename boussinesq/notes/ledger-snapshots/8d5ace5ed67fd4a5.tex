@@ -1,0 +1,53 @@
+% bsq_0_green_jacobi_inversion.tex Theorem 12.5 thm:rowdefect
+Let $p\ge3$, $M_x=[U,M]$ and $\det(tI-M)=t^{p-1}(t-1)$.
+Put $N=M^2-M$. Then $M=wv$ for a normalized pair on the interval
+if and only if, at one point $a$,
+\[
+ \partial_x^\ell N_{1j}(a)=0,\qquad 3\le j\le p,\quad 0\le\ell\le p+1 .
+\]
+The terminal segment of the first row cannot be shortened even if observed
+on the whole interval. For this segment the uniform derivative bound
+cannot be lowered.
+
+Write $F_x=UF$, $F(a)=I$. Both $M$ and $N$ evolve by conjugation by $F$.
+Thus $N=0$ suffices by factorization at $a$ and is necessary.
+The two eigenspaces lie in the kernel of $N$, so $\operatorname{rank} N\le p-2$.
+Set $a=0$ by translation and consider
+\[
+ K(s,t)=e_1^T F(s)N(0)F(t)^{-1}e_p .
+\]
+The rows obtained by differentiating $e_1^T F$ through order $p-1$
+are the rows of $F$. The $k$th derivative of $F^{-1}e_p$ is $F^{-1}$
+times $(-1)^k e_{p-k}$ plus terms in the later columns of $F^{-1}$,
+for $0\le k<p$. Hence the hypotheses imply that
+$(\partial_t^k K)(x,x)$ vanishes through order $p+1$ for $0\le k\le p-3$.
+
+Suppose $N(0)\ne0$. The Taylor coefficient matrix of $K$ has rank
+$r=\operatorname{rank} N(0)$ already in its first $p$ rows and columns,
+by the two bases just described. Let $\sum_j c_j s^{d-j}t^j$ be its
+first nonzero homogeneous part. Both exponents are below $p$, since
+each later row or column is a combination of the first $p$.
+There are at most $r$ nonzero terms, since their rows and columns
+give a triangular minor after reversal. Put $m=\max(0,d-p-1)$.
+The diagonal conditions give
+\[
+ \sum_j \binom jk c_j=0,\qquad m\le k\le\min(d,p-3).
+\]
+There are enough equations: for $m=0$ there are $\min(d+1,p-2)$,
+and otherwise $2p-1-d$, the number of possible exponents $j$.
+All such $j$ satisfy $j\ge m$. Dividing the columns by $\binom jm$
+gives polynomials in $j$ of consecutive degrees starting at zero.
+Vandermonde invertibility contradicts the choice of $d$.
+
+For sharpness take $a=0$ and $U$ the upper shift, so $F=\exp(xU)$.
+Let $D$ have only $D_{i,i+1}=i-1$ for $1\le i<p$.
+Then $[U,D]=U^2$. Choose a polynomial $H$ in $D$ without constant
+term with $H^2-H=D$, by solving successively in powers of the
+nilpotent $D$. Taking $M(0)=e_1e_1^T+H$ gives the required spectrum
+and $N=D+xU^2$, since $D$ kills the first coordinate on both sides.
+The first row is $x e_3^T$.
+Finally take $M(0)=e_2e_2^T-e_pe_1^T$. Now $N(0)=e_pe_1^T$ and
+\[
+ N_{1j}(x)=\frac{x^{p-1}(-x)^{j-1}}{(p-1)!(j-1)!}.
+\]
+The first detection in the indicated segment occurs at order $p+1$.

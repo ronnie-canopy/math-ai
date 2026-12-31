@@ -1,0 +1,45 @@
+% bsq_3_ergodic_density_of_states.tex Theorem 4.9 thm:dosinterval
+In the setting of Proposition~\ref{prop:ergodic} let $m_*=\inf\sigma(-3\partial^2-q_1)$, which is almost surely constant, and
+\[
+ J=\mathbb E\bigl[\tfrac34q_{1,x}^2-q_1^3\bigr]+(\mathbb Eq_1)^3 .
+\]
+\begin{enumerate}
+\item[(i)] $J\ge3m_*\operatorname{Var}q_1$, for $m_*$ of either sign. The constant $3$ is best possible.
+\item[(ii)] If $m_*>0$, the restriction of $\nu$ to any nonempty open interval determines $\nu$, hence $\gamma$ and the numbers
+$\mathbb Eq_1$, $\mathbb Ep$, $\operatorname{Cov}(q_1,p)$ and $9\operatorname{Var}p-J$.
+\item[(iii)] Let $m_*>0$, and suppose that $\nu$ agrees on a nonempty open interval with the density of states of a constant pair $(c,b)$. Then $c<0$,
+$\mathbb Eq_1=c$, $\mathbb Ep=b$, and
+\[
+ \operatorname{Var}p=\tfrac19J\ge\tfrac13m_*\operatorname{Var}q_1 .
+\]
+In particular $q_1$ is constant if and only if $p$ is constant.
+\item[(iv)] For every $c<0$, $b\in\R$ and $\eta>0$ there are nonconstant real analytic $q_1,p$ of period one with
+$m_*>|c|-\eta$ that have the density of states of the constant pair $(c,b)$ on all of $\R$.
+\end{enumerate}
+
+(i) Let $m<m_*$. The solution of $-3\psi''-q_1\psi=m\psi$ that is square integrable at $-\infty$ is unique up to a factor and has no zeros.
+So $a=\psi'/\psi$ is stationary, and as a global solution of its Riccati equation it is bounded, with all derivatives. With $b=3a^2+m\ge m$ this equation is
+$-q_1=3a_x+b$. Means of $x$-derivatives of bounded stationary functions vanish. Hence $\mathbb E\,a_xg(a)=0$ for smooth $g$,
+$\mathbb Ea_x^3=-2\,\mathbb E\,aa_xa_{xx}$ and, with $\beta=\mathbb Eb=-\mathbb Eq_1$,
+\[
+ \operatorname{Var}q_1=9\,\mathbb Ea_x^2+\operatorname{Var}b,\qquad
+ J=27\,\mathbb E\bigl[(\tfrac12a_{xx}-aa_x)^2+3a^2a_x^2+ma_x^2\bigr]+\mathbb E(b-\beta)^2(b+2\beta).
+\]
+Since $b,\beta\ge m$, we get $J\ge3m\operatorname{Var}q_1$. Let $m\uparrow m_*$. For $q_1=-1+\varepsilon\cos\kappa x$ with random phase the quotient
+$J/(m_*\operatorname{Var}q_1)$ tends to $3+\frac34\kappa^2$ as $\varepsilon\to0$, so $3$ is best possible.
+
+(ii) By Corollary~\ref{cor:velformdos} $\nu$ has a real analytic density on $\R$, which one interval determines.
+By Proposition~\ref{prop:ergodic}(iv), $\nu$ determines $w$. The expansion of $w$ in Proposition~II.\ref{II-prop:avg}(iv)
+holds with $\mathbb E$ in place of the average over a period, by the same integration of the expansion of $\mathbb EG_H$.
+Its coefficients give $\mathbb Eq_1$, $\mathbb Ep$, $\mathbb E\,q_1p$ and $9\,\mathbb Ep^2-\mathbb E[\frac34q_{1,x}^2-q_1^3]$.
+
+(iii) The constant pair has the density $\frac1{2\pi}\sum1/|3k^2-c|$, summed over the real $k$ with $k^3-ck-b=E$. If $c\ge0$, continue it from the
+given interval along the real axis towards $k^2=c/3$. It is unbounded there, while the density of $\nu$ is bounded on bounded intervals. So $c<0$, the density of
+the constant pair is also analytic on $\R$, and (ii) applies to both. For the constant pair the last three numbers in (ii) vanish.
+This gives the displayed relation, with (i). If one of the two variances is zero, so is the other.
+
+(iv) Let $\alpha=((\pi^2-c)/3)^{1/2}$ and $f=e^{i(i\alpha-\pi)x}+\varepsilon e^{i(i\alpha+\pi)x}$, $\varepsilon>0$. For the constant pair, $Hf=\lambda_0f$ with
+$\lambda_0=-b+2i\alpha(\alpha^2+\pi^2)$, and $f$ is a Floquet solution in $N_+(\lambda_0)$. By
+Theorem~V.\ref{V-thm:transform}(iv) the transformed pair has period one and the multipliers of the constant pair, hence the same $w$ and $\nu$.
+Here $q_1=c+3(\log\tau)_{xx}$ with $\tau=\int_x^\infty|f|^2$, and $e^{2\alpha x}\tau$ is periodic and not constant, so $q_1$ is not constant. As
+$\varepsilon\to0$, $q_1\to c$ uniformly and $m_*\to-c$.

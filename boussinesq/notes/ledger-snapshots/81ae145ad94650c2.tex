@@ -1,0 +1,13 @@
+% bsq_10_removing_singular_spectrum.tex Corollary 4.3 cor:returns
+In Proposition~\ref{prop:localremoval} let $J\subset\R\setminus F$ be compact, $\varepsilon>0$ and $\varphi(u)=\log(e+u)\,(\log\log(e^e+u))^{1+\varepsilon}$. For almost every $t$ the density $w$ of the spectral measure of every $f\in L^2(\R)$ of compact support satisfies $\int_J w^2/\varphi(w)\,dE<\infty$. For all $f,g\in L^2(\R)$ of compact support and every Borel function $b$ with $|b|\le\mathbf1_J$
+\[
+ \sup_{s\in\R}\int_s^{s+T}\bigl|\langle f,e^{-i\sigma H_t}b(H_t)g\rangle\bigr|^2\,d\sigma=o(\varphi(T))\qquad(T\to\infty).
+\]
+
+Let $W(E)=1+\liminf_{l\to\infty}\|S(E+i/l)^{-1}\|$. The bound for $\|S^{-1}\|$ in the last proof and Fatou's lemma give $\mathbb P\{W(E)>u\}\le Cu^{-2}$ for $u\ge2$ and $E\in J$. Since $\int^\infty du/(u\,\varphi(u))<\infty$, the mean of $\int_JW^2/\varphi(W)\,dE$ is finite. So this integral is finite for almost every $t$. By \eqref{eq:pureresolvent} at the points $E+i/l$ the density $w$ is at most $C_fW$ almost everywhere on $J$. As $u^2/\varphi(u)$ is increasing for large $u$, the first assertion follows.
+
+By the Cauchy--Schwarz inequality the density of $\langle f,E_{H_t}(\cdot)b(H_t)g\rangle$ is at most $CW$ in modulus. Split it at $W=T$. By Plancherel's theorem the part with $W\le T$ contributes at most
+\[
+ C\int_{J\cap\{W\le T\}}W^2\,dE=C\varphi(T)\int_{J\cap\{W\le T\}}\frac{W^2}{\varphi(W)}\,\frac{\varphi(W)}{\varphi(T)}\,dE=o(\varphi(T))
+\]
+by dominated convergence. For large $u$ the quotient $\varphi(u)/u$ decreases, so $\int_{\{W>T\}}W\,dE\le\frac{\varphi(T)}T\int_{\{W>T\}}W^2/\varphi(W)\,dE=o(\varphi(T)/T)$. This bounds the Fourier transform of the other part, whose square contributes $o(\varphi(T)^2/T)$. A shift of the time multiplies the density by a function of modulus one.

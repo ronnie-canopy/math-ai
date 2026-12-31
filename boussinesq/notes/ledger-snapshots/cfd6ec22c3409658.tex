@@ -1,0 +1,59 @@
+% boussinesq_spectral_v.tex Theorem 2.6 thm:oddslope
+In the setting of Proposition~\ref{prop:slopes} let $K=\C(b)$.
+\begin{enumerate}
+\item[(i)] $[\C(J):K]=\binom{2g}{g}$. For $f\in\C(J)$ one has
+\[
+ K(f)=\C(J)\quad\Longleftrightarrow\quad f(u)\ne f(-u)
+ \quad\text{as rational functions}.
+\]
+\item[(ii)] For any nonzero complex linear functional $\ell$ on the coefficient
+vectors, $f=\partial_{u_1}\ell(b)$ generates $\C(J)$ over $K$.
+\item[(iii)] Fix real $A,B$ with $(A,B)\ne(0,0)$. For generic admissible
+numerators on the fixed curve the $2^g$ pairs with the same $\xi(\cdot,x_0)$
+are distinguished by the single real number
+\[
+                    A q_{1,x}(x_0)+B p_x(x_0).
+\]
+The exceptional set may depend on $A,B$.
+\end{enumerate}
+
+(i) The Abel map from the symmetric product of degree $g$ is birational
+by Riemann--Roch, since a nonspecial divisor of that degree is the only
+effective divisor in its class. By the interpolation and rank arguments of
+Proposition~\ref{prop:slopes}, over the generic numerator the representatives
+are exactly the $\binom{2g}{g}$ selections. This gives the degree in
+characteristic zero. Complementation acts by $u\mapsto-u$, since
+$(R)=D+D'-2gP_\infty$. In particular $b$ is even.
+If two distinct selections have the same value of $f$ at the generic point,
+either they are complementary, or the transposition argument in
+Proposition~\ref{prop:slopes} forces equality on every selection.
+In either case $f$ is even, by transitivity on complementary pairs.
+Conversely an even function cannot generate the field since inversion
+fixes $K$ and acts nontrivially on $J$.
+
+(ii) The derivative is odd and rational. Indeed the differentiation formula
+in Proposition~\ref{prop:slopes} gives $\partial_{u_1} b=M_D^{-1}e_1$
+on the generic divisor, a rational expression unchanged by reordering the points.
+To show the scalar derivative is nonzero write $\ell(b)=w^Tb$ and
+$\phi(P)=(\varphi_k(P))_k$. Choose $g-1$ finite points $P_j$ for which the
+columns $\phi(P_j)$ can be completed to a basis both by the first unit vector
+and by $w$. Each condition holds on a nonempty open set since the evaluation
+columns span $\C^g$. These sets meet by irreducibility. There is then a unique
+vector $v$ with $v_1=1$ and $\phi(P_j)^Tv=0$ for $j<g$, and $w^Tv\ne0$.
+The first $g-1$ interpolation equations give $b=b_1v+v_0$, with $v_0$ independent
+of the last point. Sending that point to infinity as in Proposition~\ref{prop:slopes}
+gives
+\[
+ \partial_{u_1}\ell(b)=2(w^Tv)\kappa^{-3}+O(\kappa^{-2}).
+\]
+Indeed the other points have bounded velocities in local coordinates, and
+$v,v_0$ depend holomorphically on them. Part (i) applies.
+
+(iii) In the notation of \cite[Theorem 8.1(ii)]{Dpaper},
+\[
+ q_1=3(e_2+b_1),\qquad ip=\tfrac32(e_3+b_2+c_{1,2}b_1).
+\]
+The two linear parts are independent, and the spatial derivative is
+$\partial_{u_1}$. Thus (ii) gives distinct values on all complex selections
+over the generic point. The real specialization argument of
+Proposition~\ref{prop:slopes} gives the assertion.

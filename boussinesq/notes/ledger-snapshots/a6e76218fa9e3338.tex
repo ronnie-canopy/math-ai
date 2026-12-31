@@ -1,0 +1,38 @@
+% bsq_5_recovery_nonuniqueness.tex Proposition 2.17 prop:intervalmean
+For the pairs constructed in Theorem~\ref{thm:intervals} the averages of $q_1,p$ over intervals of length $T$ converge with error $O(T^{-1})$ uniformly in the starting point. Their limits depend only on the curve with its energy map.
+If $J\subsetneq J'$ and the gluing transpositions agree outside $\overline{J'}$ after labelling, then
+$\langle q_1\rangle<\langle q_1'\rangle$, where the prime denotes the second pair.
+In particular, for $L=\sup J-\inf J$,
+\[
+ 0<\langle q_1\rangle\le 3(L/4)^{2/3},
+\]
+with equality on the right exactly for one interval.
+
+We show that the holomorphic differentials $\int_a^b(\theta(x)-\theta_*)\,dx$ are bounded independently of $a,b$.
+Otherwise take a sequence with norms tending to infinity. By compactness of $\mathcal P$ pass to a subsequence along which both endpoint differentials converge.
+Choose homology generators avoiding infinity, branch points, zeros of $\theta_*$ and zeros of the two endpoint limits.
+Write $U$ for the jet of $\psi(x,P)$ and $V$ for that of $\psi(x,\tau P)$.
+Differentiating in $P$ and applying the Lagrange identity as in Proposition~II.\ref{II-prop:avg}(i) gives
+\[
+ \int_a^b\theta(x)\,dx
+ =i\left[\frac{B(dU,V)}{B(U,V)}\right]_a^b ,
+\]
+since $B(U,V)$ is independent of $x$ and $d\lambda/B(U,V)=\theta_*$ by the proof of Theorem~\ref{thm:infiniteintervals}.
+
+At either endpoint divide $U,V$ by their respective first components.
+The normalized jets and their spectral derivatives are uniformly bounded on these cycles.
+Indeed the products $UV^*\theta_*/d\lambda$ are locally bounded there by the jet estimate of Theorem~\ref{thm:infiniteintervals}.
+Their first entry $\theta(x)/d\lambda$ is bounded away from zero on a neighbourhood of the cycles, so take ratios and apply Cauchy's estimate.
+The pairing of the normalized jets is $d\lambda/\theta(x)$.
+Consequently the quotient inside the brackets equals $d\log\psi(x,P)$ plus a bounded differential.
+The periods of $i\,d\log\psi$ and $\theta_*$ are real. Hence the imaginary parts of the periods of the integrated differences stay bounded.
+They determine a holomorphic differential by a real linear injection, since a differential with real periods has a single-valued harmonic imaginary primitive, necessarily constant.
+Finite dimensionality gives a contradiction. The two coefficient estimates follow by \eqref{eq:thetacoef}.
+
+Write $\theta_*=-(1+c\kappa^{-2}+\cdots)\,d\kappa$. Then $\langle q_1\rangle=-3c$ and
+$u=-\operatorname{Im}\kappa+c\operatorname{Im}(1/\kappa)+O(|\kappa|^{-2})$.
+For the larger set the half surface is obtained by cutting the first along the additional real bands, since the remaining gluings agree.
+Thus $u-u'$ is harmonic on the smaller domain, nonnegative on its boundary and positive on an open part of the new cuts.
+It vanishes at infinity, so Hopf's lemma in the coordinate $1/\kappa$ gives $c>c'$.
+Take $J'=(\inf J,\sup J)$ when $J$ has more than one component.
+The one-interval pair is constant, and the lower bound follows from Theorem~\ref{thm:zigzagbound}.

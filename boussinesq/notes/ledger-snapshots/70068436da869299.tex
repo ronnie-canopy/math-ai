@@ -1,0 +1,40 @@
+% bsq_7_odd_order.tex Theorem 3.15 thm:thirdcriterion
+Let $H,U$ be as in Corollary~\ref{cor:onecoefficient}, $n=2k+1\ge5$.
+Arbitrarily small changes $\mathcal M_3(g)$ supported in $U$ give purely absolutely continuous spectrum unless one of the following holds at a real energy $E$.
+Use the complex solution spaces $L,R$ at $E$ as in Proposition~\ref{prop:oddparity}, identified by jets in $U$.
+\begin{enumerate}
+\item[(a)] An eigenfunction of $H$ is constant on $U$.
+\item[(b)] On $U$, $(H-E)/i$ is real and annihilates $1$. The constant solution there has nonzero flux. Both $L,R$ are invariant under conjugation of jets, have dimension $k$ and are orthogonal to this solution. Their intersection has odd dimension.
+\end{enumerate}
+In either case $E$ persists under every such change and one can leave just a simple eigenvalue there as singular spectrum.
+
+More generally, for odd $j=2m+1$ the changes in Corollary~\ref{cor:onecoefficient}(i) can be chosen so that the span of the eigenfunctions of $H$ polynomial of degree less than $m$ on $U$ has codimension at most one in the remaining singular subspace. An extra dimension can occur only at an energy $E$ with $H+\overline H=2E$ throughout $U$, where the bar conjugates the coefficients.
+
+In (a) the change kills the eigenfunction. In (b) enclose its support between two points of $U$. Transfer between them stays real, preserves the constant and transports the left space into the fixed split complement of the constant at the right point. Thus intersection parity is fixed as in Corollary~\ref{cor:onecoefficient}(iv). The bound in (i) then gives the assertion about simplicity.
+
+\emph{Reality on an interval.} Use a minimizer from Corollary~\ref{cor:onecoefficient} at the finite exceptional set. Let $u$ be a common solution at $E$ and suppose $y=u^{(m)}$ never vanishes on an interval $I\subset U$. By $D_j(u,u)=0$ its phase is constant. We show that
+\[
+ H+\mathcal M_j(g)-E=iA+S,\qquad S=(H+\overline H)/2-E,
+\]
+with $A,S$ real, has $S=0$ on $I$.
+For each further variation $tf$ supported there away from the fixed jet, the differentiable family $u_t$ through $u$ still satisfies $D_j(u_t,u_t)=0$ since the multiplicities stay minimal. Normalize the phase at one point so $y$ is real and $w=\partial_tu_t|_{t=0}$ has real $m$th derivative on $I$. Indeed differentiation gives $(\operatorname{Im}w^{(m)}/y)'=0$.
+Writing $w=v+ip$ with $v$ real and $p$ a real polynomial of degree less than $m$, differentiation of the equation gives
+\[
+ Sv=Ap,\qquad Av+Sp=-(-1)^m\partial^m\bigl((fy^2)'/y\bigr).
+\]
+If $S$ is nonzero, restrict to an interval where its highest nonzero coefficient never vanishes, avoiding the fixed point. The first equation confines $v$ to a finite-dimensional space by ordinary differential equation uniqueness. But the right side of the second equation is injective in test functions supported there, since a compactly supported polynomial vanishes. This proves the claim.
+If $u^{(m)}$ is nonzero somewhere, apply the jet argument of Proposition~\ref{prop:oddparity} on successively larger relatively compact intervals containing that point. On each we obtain a possibly different minimizer with $u^{(m)}$ nonzero on a dense set. As $S$ is independent of the perturbation, $S=0$ throughout $U$. There is at most one such $E$.
+On a sufficiently large interval of the exhaustion, the polynomial solution space already agrees with that on $U$ by finite dimensionality. At the corresponding minimum, $D_j(v,u)=D_j(u,u)=0$ makes $v^{(m)}$ proportional to $u^{(m)}$ for every common solution $v$, with the same constant across the finite-order zeros as in Proposition~\ref{prop:oddparity}. Thus modulo polynomial solutions the common space has dimension at most one. The polynomial eigenfunctions persist under every change, and the final randomization preserves the upper bounds at the exceptional energies.
+
+\emph{Reality of the exterior spaces.} Let $j=3$ and suppose a common solution remains at the minimum. On every subinterval a nonzero constant solves the equation on some smaller interval by the polynomial argument of Corollary~\ref{cor:onecoefficient}. Hence $H1=E$ on $U$ by continuity. Excluding (a), $u'$ cannot vanish on any interval by uniqueness. Thus $S=0$ throughout $U$.
+
+Write $W=(L+R)^\perp$ for the perturbed spaces. On an interval with $u'\ne0$, $D_3(v,u)=0$ for $v\in W$ gives $\bar v'$ proportional to $u'$. After fixing the phase of $u'$ this gives $W\subset\operatorname{span}_{\C}\{1,u\}$ by uniqueness on $U$.
+Since $\dim W\ge1+\dim(L\cap R)$, equality holds and both exterior dimensions are $k$. If $1$ had zero flux, $W$ would be isotropic and by maximality contained in both $L$ and $R$, although $\dim(L\cap R)=1$. Thus $1$ has nonzero flux. Now $u$ is real on $U$ since its imaginary part is constant and it is orthogonal to $1$ for a real form.
+
+Choose $a<b$ in $U$ enclosing the minimizing perturbation and an interval where $u'\ne0$. Vary by real $f$ supported in that interval away from the fixed point. The common solutions $u_t$ can again be chosen real on $[a,b]$ by the same argument. Let $T$ be transfer from $a$ to $b$ and $Z_f$ its derivative applied to the fixed jet of $u$ at $a$. Differentiating the matching identity shows that
+\[
+ Z_f\in (R\cap\R^n)+T(L_a\cap\R^n),
+\]
+where $R$ is taken at $b$ and $L_a$ at $a$.
+The real span of these vectors has dimension $n-2$. Indeed its flux annihilator among real jets at $b$ consists by Green's identity of the solutions with $D_3(v,u)=0$ on the variation interval, precisely the real span of $1,u$.
+The two real spaces on the right share the line of $u$ and have dimensions at most $k$ each. Since $n-2=2k-1$, both have dimension $k$. Hence both complex spaces are invariant under conjugation. Undoing the minimizing perturbation preserves these conditions and the odd parity by the argument for (b).
