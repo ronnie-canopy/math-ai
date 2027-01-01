@@ -31,7 +31,18 @@ First results on 31 December 2026, medians of three runs on the iMac while other
 | Rational linear system of size 220 | 28 ms | 81 ms | Python (FLINT), 3 times |
 | Twenty Bessel zeros to 50 places | 20 ms | 2242 ms | Python (FLINT), 110 times |
 
-Use Wolfram for elimination and for symbolic work that SymPy does slowly. Keep certified numerics in Arb.
+Polynomial systems and root counts from the Boussinesq checks, same evening, one run each while other checks were running. All finished runs agreed on the number of solutions.
+
+| Calculation | SymPy | Wolfram | Singular | FLINT |
+|---|---:|---:|---:|---:|
+| Return moments, period 3, modulo 32003 (20 solutions) | over 100 s | 3.0 s | 0.32 s | |
+| Diagonal germ, period 3, rationals (20) | 0.98 s | 0.024 s | 0.056 s | |
+| Diagonal germ, period 4, modulo 32003 (70) | over 100 s | 9.9 s | 0.88 s | |
+| Diagonal germ, period 4, rationals (70) | not run | 57.8 s | over 200 s | |
+| Diagonal germ, period 5, modulo 32003 | not run | over 1500 s | over 1500 s | |
+| Ovals of a curve with m = 11, by certified roots | 90 s | 0.42 s | | 0.016 s |
+
+In Julia, 58 Boussinesq checks took 622 s in place of 7423 s in Python, with other work running ([table](../boussinesq/notes/julia-transfer.md#extension-to-the-other-slow-checks)). Six of them on a quieter machine took 31 s in place of 561 s. The guide on [choosing a system](SKILL.md#which-system-for-a-long-calculation) follows from these tables.
 
 See the [free engine terms](https://legal.wolfram.com/terms/wolfram-engine/) before using it beyond evaluation.
 

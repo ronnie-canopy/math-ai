@@ -21,6 +21,24 @@ Shared by the mathematics projects in `~/Documents/GitHub/math-ai`. A project's 
 
 Python is `~/Documents/GitHub/math-ai/.venv.nosync/bin/python`. Lean 4.33.0 with Mathlib is in `research-kit/lean`. The boussinesq project has its own Lean folder at the same version, because its files import each other, and reads the same Mathlib. For those files set `RESEARCH_LEAN_PROJECT` to `boussinesq/lean`. Upgrade both together.
 
+## Which system for a long calculation
+
+Choose before writing the script. Timings of 31 December 2026 are in [README.md](README.md#local-wolfram-evaluation).
+
+| Calculation | First choice | Notes |
+|---|---|---|
+| Gröbner basis or number of solutions, modulo a prime | Singular, through `research-kit/environments/sage.sh` | 10 times faster than Wolfram, over 100 times faster than SymPy. Gives evidence, not a proof over Q |
+| The same over the rationals | Wolfram Engine, `wolframscript -local` | The case with 12 unknowns took a minute; Singular had not finished after 200 s. SymPy is fine below about a second |
+| Real roots, signs at roots, resultants, exact linear algebra, expansion, Bessel zeros | python-flint | 3 to 100 times faster than Wolfram, and its balls give certified bounds |
+| Long ODE or transfer matrix loops in floating point | Julia | 12 times faster than Python over 58 Boussinesq checks, between 2 and 99 times for the slow ones. Little gain when the time goes into Fourier transforms, eigenvalues or quadrature. Not worth it below about 30 seconds, because of startup |
+| Small symbolic identities | SymPy | Build large polynomials with `sympy.ring`, not `expand` |
+
+- A proof uses an exact or certified result: Lean, FLINT or Arb, or an exact basis over Q. Floating point and modular counts only support it. Say in the paper which one was used.
+- Public checks must run without Wolfram. Offer it as an option, as `groebner_count.py` in boussinesq does.
+- Profile first. Slow SymPy scripts often spend their time in one call, and a change of library beats a change of language.
+- Compare the answers of two systems before trusting a new port. Time startup separately from repeated calls, and say if other jobs were running.
+- Before starting several checks together, set `PARALLEL=0`, since some scripts start their own pool of processes.
+
 ## Lean
 
 - State what Mathlib lacks as a hypothesis of the theorem, never as an `axiom`. List these hypotheses beside the result.
