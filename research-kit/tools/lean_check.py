@@ -3,7 +3,8 @@
 python3 lean_check.py FILE.lean [FILE.lean ...]
 
 Uses the Lean project in RESEARCH_LEAN_PROJECT, by default ../lean in this kit. For files that
-import a project's own modules, set it to that project's Lean folder. Add '#print axioms Name' lines to a file to have its axioms listed.
+import a project's own modules, set it to that project's Lean folder.
+Add '#print axioms Name' lines to a file to have its axioms listed.
 """
 import os
 import re

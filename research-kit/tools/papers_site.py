@@ -20,7 +20,8 @@ DATE = "2026/12/31"
 AUTHORS = {"boussinesq": "Ronnie Dickson", "ashbaugh-hermi": None}
 NOTE = ("Written with the AI models Claude and ChatGPT/Codex. The models have checked each other's work. "
         "No person has reviewed the proofs, and some results may already be known.")
-ACCENTS = {"'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303", "H": "\u030b", "c": "\u0327", "v": "\u030c"}
+ACCENTS = {"'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303", "H": "\u030b", "c": "\u0327",
+           "v": "\u030c"}
 STYLE = """body{font:17px/1.55 Georgia,serif;max-width:44rem;margin:2rem auto;padding:0 1rem;color:#1c1c1c;background:#fff}
 h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.2rem;margin-top:2.2rem}a{color:#0b4f8a}li{margin:.5rem 0}
 .note{border-left:3px solid #999;padding-left:.8rem;color:#444}mjx-container{overflow-x:auto;max-width:100%}
@@ -133,14 +134,20 @@ def build(out):
     about = (f"{len(urls)-1} draft papers in mathematics: spectral theory of differential operators, the Boussinesq hierarchy, "
              "orthogonal polynomials, eigenvalue inequalities, heat traces and quantum graphs, with check scripts and Lean proofs.")
     head = (f'<meta name="description" content="{about}">\n<link rel="canonical" href="{SITE}">\n' + mathjax({}))
-    body = (f'<h1>Mathematics written with AI models</h1>\n<p>{about}</p>\n<p class="note">{NOTE}</p>\n' + "\n".join(index)
+    body = (f'<h1>Mathematics written with AI models</h1>\n<p>{about}</p>\n<p class="note">{NOTE}</p>\n'
+            + "\n".join(index)
             + f'\n<p>Sources, check scripts and Lean files are <a href="{REPO}">on GitHub</a>. '
             f'To report an error, <a href="{REPO}/issues">open an issue</a>.</p>')
-    (out/"index.html").write_text(page("Mathematics written with AI models: papers on spectral theory", body, head), encoding="utf-8")
-    (out/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                  + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (out/"index.html").write_text(page("Mathematics written with AI models: papers on spectral theory", body, head),
+                                  encoding="utf-8")
+    (out/"sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n",
+                                   encoding="utf-8")
     print(f"{len(urls)-1} papers in {out}")
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+        sys.exit(__doc__)
     build(Path(sys.argv[1]))

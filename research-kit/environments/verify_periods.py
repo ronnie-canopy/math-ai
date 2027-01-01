@@ -13,7 +13,7 @@ def main():
     defect = max(abs(z) for z in (omega-omega.transpose()).list())
     assert defect < 1e-12
     imaginary = matrix(3, 3, [z.imag() for z in omega.list()])
-    assert all(imaginary[:k,:k].det() > 0 for k in (1,2,3))
+    assert all(imaginary[:k, :k].det() > 0 for k in (1, 2, 3))
     print("Genus three period matrix, symmetry defect", defect)
     print("ALL PASS")
 

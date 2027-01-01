@@ -6,8 +6,8 @@ import Arblib, Nemo
 
 function jet!(dy, y, p, t)
     dy[1] = y[2]
-    dy[2] = y[3] - y[1]/2
-    dy[3] = -y[2]/2
+    dy[2] = y[3] - y[1] / 2
+    dy[3] = -y[2] / 2
     nothing
 end
 
@@ -21,11 +21,11 @@ function direct_series()
     half = interval(0.5)
     for k in 1:20
         u, v, w = term
-        term = [v, w-half*u, -half*v] ./ interval(k)
+        term = [v, w - half * u, -half * v] ./ interval(k)
         total = total .+ term
-        bound *= interval(1.5)/interval(k)
+        bound *= interval(1.5) / interval(k)
     end
-    tail = interval(-2,2)*bound*interval(1.5)/interval(21)
+    tail = interval(-2, 2) * bound * interval(1.5) / interval(21)
     result = total .+ tail
     @assert all(isguaranteed.(result))
     @assert all(diam.(result) .< 1e-12)
@@ -37,18 +37,16 @@ function main()
     @assert Arblib.Arb(2)^3 == 8
     space = JetSpace(4, ["u", "v", "w"])
     initial = interval.([1.0, 0.0, -0.5])
-    sol = validated_integ(jet!, initial, 0.0, 1.125, 2, 16, 1e-18, space;
-                          parse_eqs=false)
+    sol = validated_integ(jet!, initial, 0.0, 1.125, 2, 16, 1e-18, space; parse_eqs=false)
     point = interval(1.0)
     centers = expansion_point(sol)
-    i = findfirst(k -> issubset_interval(point - centers[k], domain(sol,k)),
-                  eachindex(centers))
+    i = findfirst(k -> issubset_interval(point - centers[k], domain(sol, k)), eachindex(centers))
     @assert i !== nothing
     localtime = point - centers[i]
     model = get_xTM(sol, i)
     box = Vector(symmetric_box(3))
     enclosure = evaluate.(evaluate.(model, localtime), Ref(box))
-    expected = [cos(point), -sin(point), -cos(point)/2]
+    expected = [cos(point), -sin(point), -cos(point) / 2]
     @assert all(issubset_interval.(expected, enclosure))
     @assert all(diam.(enclosure) .< 1e-9)
     direct = direct_series()

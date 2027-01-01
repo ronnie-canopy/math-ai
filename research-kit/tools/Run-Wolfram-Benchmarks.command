@@ -3,6 +3,8 @@
 set -eu
 cd "${0:A:h}/../.."
 export PATH="/opt/homebrew/bin:$PATH"
+kernel="/Applications/Wolfram Engine.app/Contents/MacOS/WolframKernel"
+activated=0
 if ! command -v wolframscript >/dev/null; then
     echo "WolframScript was not found. Check the local Wolfram Engine installation."
     exit 1
@@ -18,14 +20,22 @@ else
             exit 1
             ;;
         5??)
-            echo "Wolfram Cloud is unavailable (HTTP $http_code). Skipping sign-in."
-            echo "Check https://www.wolframcloud.com/ and reopen this launcher once service returns."
-            exit 1
+            # The kernel accepts a key directly, without the cloud sign-in.
+            echo "Wolfram Cloud is unavailable (HTTP $http_code), so signing in will not work now."
+            echo "An activation key from your Wolfram Account (https://account.wolfram.com/) may still work."
+            printf "Paste the key here, or press Return to stop: "
+            read -rs key; echo
+            [[ -n "$key" ]] || exit 1
+            "$kernel" -activate "$key"
+            wolframscript -local -code '$Version'
+            activated=1
             ;;
     esac
-    print -r -- "$local_version" >&2
-    echo "Opening Wolfram's activation prompt. Sign in here only."
-    if ! wolframscript -activate || ! wolframscript -local -code '$Version'; then
+    if (( ! activated )); then
+        print -r -- "$local_version" >&2
+        echo "Opening Wolfram's activation prompt. Sign in here only."
+    fi
+    if (( ! activated )) && ! { wolframscript -activate && wolframscript -local -code '$Version' }; then
         echo "Local activation is still incomplete. Check the keys in your Wolfram Account."
         echo "For help with a free license, see https://www.wolfram.com/engine/faq/."
         exit 1

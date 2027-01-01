@@ -24,3 +24,23 @@ dev = [
 
 [tool.uv]
 package = false
+
+# `ruff check .` from the top of the repository. Layout is checked by rule, not by `ruff format`,
+# which would undo the alignment of formulas and tables.
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["ashbaugh-hermi/archive", "boussinesq/tools/_build"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "PLE", "UP"]
+ignore = [
+    "E501",   # long strings and tables of numbers
+    "E741", "E742", "E743",  # names such as l and I follow the papers
+    "E402",   # thread limits and search paths are set before some imports
+    "B007",   # loop variables that only name a case
+    "B905",   # zip of lists of equal length
+    "B023",   # functions used only inside the loop that defines them
+    "UP017",  # tools also run under the older python3 of macOS
+    "UP031",  # percent formatting
+]

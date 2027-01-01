@@ -34,6 +34,8 @@ def extract(raw: bytes) -> str:
 
 
 def main() -> None:
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
     raw = Path(sys.argv[1]).read_bytes()
     text = extract(raw=raw)
     Path(sys.argv[2]).write_text(text, encoding="utf-8")

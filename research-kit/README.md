@@ -16,11 +16,22 @@ Shared tools and guidance for the mathematics projects in [math-ai](../README.md
 
 ## Local Wolfram evaluation
 
-On an Apple silicon Mac with Wolfram Engine installed, double-click [Run-Wolfram-Benchmarks.command](tools/Run-Wolfram-Benchmarks.command) in Finder. The launcher tests local execution first. If that fails, it checks [Wolfram Cloud](https://www.wolframcloud.com/) before opening WolframScript’s sign-in prompt. A network failure or HTTP 5xx stops the launcher before sign-in. Once local execution works the comparison runs and prints the temporary results path. See the [activation FAQ](https://www.wolfram.com/engine/faq/) for help with license keys.
+On an Apple silicon Mac with Wolfram Engine installed, double-click [Run-Wolfram-Benchmarks.command](tools/Run-Wolfram-Benchmarks.command) in Finder. The launcher tests local execution first. If that fails, it checks [Wolfram Cloud](https://www.wolframcloud.com/) before opening WolframScript’s sign-in prompt. A network failure stops the launcher before sign-in. While the cloud returns HTTP 5xx, it asks for an activation key instead. Once local execution works the comparison runs and prints the temporary results path. See the [activation FAQ](https://www.wolfram.com/engine/faq/) for help with license keys.
 
 From the repository root, run `.venv.nosync/bin/python research-kit/tools/wolfram_bench.py` after activating a local Wolfram Engine. Pass `--python-only` for a baseline or `--json /private/tmp/wolfram-bench.json` to save the individual times and checks. The benchmark uses no project data.
 
 Each median covers three in-process runs. Startup, input construction and result checks are outside the timer. The systems can use different algorithms and internal caches. For Katsura-4, SymPy computes a graded basis then converts to lexicographic order. Wolfram is asked for lexicographic order directly. The checks compare the basis size and a univariate polynomial signature, expansion statistics, exact linear residuals and solution residues, and 20 Bessel zeros rounded to 50 decimal places. These are performance tests, not proof certificates.
+
+First results on 31 December 2026, medians of three runs on the iMac while other checks were running. All answers agreed.
+
+| Calculation | Python | Wolfram 15.0 | Faster |
+|---|---:|---:|---|
+| Gröbner basis, Katsura-4, lexicographic | 166 ms | 18 ms | Wolfram, 9 times |
+| Expansion of a polynomial power | 46 ms | 219 ms | Python (FLINT), 5 times |
+| Rational linear system of size 220 | 28 ms | 81 ms | Python (FLINT), 3 times |
+| Twenty Bessel zeros to 50 places | 20 ms | 2242 ms | Python (FLINT), 110 times |
+
+Use Wolfram for elimination and for symbolic work that SymPy does slowly. Keep certified numerics in Arb.
 
 See the [free engine terms](https://legal.wolfram.com/terms/wolfram-engine/) before using it beyond evaluation.
 
